@@ -1,0 +1,194 @@
+/* KaTeX theme harmonization & Reading/Math Scaling */
+.katex {
+  font-size: calc(1.04em * var(--math-scale, 1));
+  color: var(--ink);
+}
+
+.katex-display {
+  margin: 0.35em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+.math-display-block {
+  display: block;
+  margin: 6px 0;
+  overflow-x: auto;
+}
+
+.math-display-line {
+  display: block;
+  overflow-x: auto;
+  padding: 2px 0;
+}
+
+.math-inline {
+  display: inline;
+}
+
+/* Clickable inline theorem / lemma / definition references inside MathText prose */
+.theorem-inline-link {
+  display: inline;
+  padding: 0 2px;
+  margin: 0 -1px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  text-align: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2.5px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 62%, transparent);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, text-decoration-color 0.14s ease;
+}
+
+.theorem-inline-link:hover {
+  background: var(--accent-soft);
+  text-decoration-style: solid;
+  text-decoration-color: var(--accent);
+}
+
+.theorem-inline-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  background: var(--accent-soft);
+}
+
+.f-chip .katex {
+  font-size: calc(0.92em * var(--math-scale, 1));
+  color: inherit;
+}
+
+/* Algebraic Proof Whiteboard (full-canvas scroll so content freely grows/shrinks on zoom) */
+.algebraic-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: calc(var(--toolbar-bottom) + 12px) 24px 184px;
+  scroll-padding-top: calc(var(--toolbar-bottom) + 16px);
+  scroll-padding-bottom: 184px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+  user-select: text;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  transition: right 0.2s ease;
+}
+
+.algebraic-viewport > div {
+  width: 100%;
+  max-width: 920px;
+  margin-inline: auto;
+  zoom: calc(var(--content-zoom, 1) * var(--reading-scale, 1));
+}
+
+.algebraic-viewport.has-mode-toggle {
+  padding-top: calc(var(--toolbar-bottom) + 52px);
+  scroll-padding-top: calc(var(--toolbar-bottom) + 56px);
+}
+
+@media (min-width: 1180px) {
+  .whiteboard-stage.notes-open .algebraic-viewport:not(.split-pane) {
+    right: 468px;
+  }
+}
+
+.algebraic-viewport.split-pane {
+  inset: auto;
+  left: auto;
+  right: 16px;
+  top: calc(var(--toolbar-bottom) + 48px);
+  bottom: 188px;
+  width: min(560px, calc(47vw - 16px));
+  padding: 4px 8px 16px;
+  scroll-padding-top: 8px;
+  scroll-padding-bottom: 16px;
+}
+
+.algebraic-viewport.split-pane > div {
+  max-width: 100%;
+}
+
+@media (max-width: 979px) {
+  .algebraic-viewport {
+    padding: calc(var(--toolbar-bottom) + 10px) 12px calc(174px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-top: calc(var(--toolbar-bottom) + 14px);
+    scroll-padding-bottom: calc(174px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .whiteboard-stage.dock-collapsed .algebraic-viewport {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .algebraic-viewport.has-mode-toggle {
+    padding-top: calc(var(--toolbar-bottom) + 50px);
+    scroll-padding-top: calc(var(--toolbar-bottom) + 54px);
+  }
+
+  .algebraic-viewport.split-pane {
+    width: calc(100vw - 20px);
+    right: 10px;
+    top: calc(var(--toolbar-bottom) + 48px);
+    bottom: 172px;
+    background: var(--drawer-bg);
+    border-radius: 16px;
+    border: 1px solid var(--island-border);
+    box-shadow: var(--island-shadow);
+    padding: 10px;
+  }
+}
+
+/* Native Android Bottom Sheets for Drawers & Popovers on Phones */
+@media (max-width: 640px) {
+  .mobile-bottom-sheet {
+    top: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 82dvh !important;
+    border-radius: 20px 20px 0 0 !important;
+    border-bottom: none !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  #sliderIsland {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    justify-content: space-between;
+  }
+}
+
+/* Larger touch targets on Android phones, tablets and touchscreens */
+@media (pointer: coarse) {
+  .tool-btn {
+    min-height: 40px;
+    height: 40px;
+  }
+  .tool-btn.icon-only {
+    width: 40px;
+  }
+  .step-pill {
+    padding: 7px 12px;
+  }
+  input[type="range"].sketch-range::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+  }
+  input[type="range"].sketch-range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+  }
+}

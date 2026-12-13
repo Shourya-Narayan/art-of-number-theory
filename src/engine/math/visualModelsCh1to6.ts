@@ -1,0 +1,780 @@
+import { gcd, mod, modInverse, vp, isPrimeInt, eulerPhi } from './numberTheory';
+
+export interface EuclidStep {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  side: number;
+  count: number;
+  rem: number;
+  orientation: 'horizontal' | 'vertical';
+  dividend: number;
+  divisor: number;
+  squares: Array<{ x: number; y: number; side: number }>;
+}
+
+export function computeEuclidTiling(a: number, b: number): {
+  steps: EuclidStep[];
+  gcdVal: number;
+} {
+  let rx = 0;
+  let ry = 0;
+  let rw = Math.max(1, Math.round(a));
+  let rh = Math.max(1, Math.round(b));
+  const steps: EuclidStep[] = [];
+  let guard = 0;
+
+  while (rw > 0 && rh > 0 && guard < 24) {
+    guard++;
+    if (rw >= rh) {
+      const side = rh;
+      const count = Math.floor(rw / side);
+      const rem = rw - count * side;
+      const squares: Array<{ x: number; y: number; side: number }> = [];
+      for (let i = 0; i < count; i++) {
+        squares.push({ x: rx + i * side, y: ry, side });
+      }
+      steps.push({
+        x: rx,
+        y: ry,
+        w: rw,
+        h: rh,
+        side,
+        count,
+        rem,
+        orientation: 'horizontal',
+        dividend: rw,
+        divisor: side,
+        squares,
+      });
+      rx += count * side;
+      rw = rem;
+    } else {
+      const side = rw;
+      const count = Math.floor(rh / side);
+      const rem = rh - count * side;
+      const squares: Array<{ x: number; y: number; side: number }> = [];
+      for (let i = 0; i < count; i++) {
+        squares.push({ x: rx, y: ry + i * side, side });
+      }
+      steps.push({
+        x: rx,
+        y: ry,
+        w: rw,
+        h: rh,
+        side,
+        count,
+        rem,
+        orientation: 'vertical',
+        dividend: rh,
+        divisor: side,
+        squares,
+      });
+      ry += count * side;
+      rh = rem;
+    }
+  }
+
+  return { steps, gcdVal: gcd(a, b) };
+}
+
+/** Ch. 1: Frobenius coin problem for coprime (a, b) */
+export interface FrobeniusData {
+  a: number;
+  b: number;
+  coprime: boolean;
+  g: number; // ab - a - b
+  nonRep: number[];
+  repUpToG: number[];
+  isRep: (n: number) => boolean;
+}
+
+export function computeFrobenius(a: number, b: number): FrobeniusData {
+  const d = gcd(a, b);
+  const coprime = d === 1 && a > 0 && b > 0;
+  const g = coprime ? a * b - a - b : Number.POSITIVE_INFINITY;
+  const repSet = new Set<number>();
+  const finiteBound = coprime ? g : Math.max(0, a * b);
+  const maxCheck = finiteBound + Math.max(1, a) + Math.max(1, b) + 4;
+  if (a > 0 && b > 0) {
+    for (let x = 0; x * a <= maxCheck; x++) {
+      for (let y = 0; x * a + y * b <= maxCheck; y++) {
+        repSet.add(x * a + y * b);
+      }
+    }
+  }
+  const nonRep: number[] = [];
+  const repUpToG: number[] = [];
+  for (let n = 0; n <= finiteBound; n++) {
+    if (repSet.has(n)) repUpToG.push(n);
+    else nonRep.push(n);
+  }
+  return {
+    a,
+    b,
+    coprime,
+    g,
+    nonRep,
+    repUpToG,
+    isRep: (n: number) => {
+      if (n < 0 || !Number.isInteger(n)) return false;
+      if (coprime) return n > g || repSet.has(n);
+      if (d === 0 || n % d !== 0) return false;
+      const ap = a / d;
+      const bp = b / d;
+      const np = n / d;
+      const gp = ap * bp - ap - bp;
+      if (np > gp) return true;
+      return repSet.has(n);
+    },
+  };
+}
+
+export interface PadicTower {
+  p: number;
+  va: number;
+  vb: number;
+  minV: number;
+  maxV: number;
+}
+
+export function computePadicTowers(a: number, b: number, primes = [2, 3, 5, 7]): PadicTower[] {
+  return primes.map((p) => {
+    const va = vp(a, p);
+    const vb = vp(b, p);
+    return { p, va, vb, minV: Math.min(va, vb), maxV: Math.max(va, vb) };
+  });
+}
+
+/** Ch. 3: Powers of 10 mod 13 and alternating 3-digit block test */
+export function computeMod13Cycle(): Array<{ k: number; rem: number; signed: number }> {
+  const out: Array<{ k: number; rem: number; signed: number }> = [];
+  let r = 1;
+  for (let k = 0; k < 6; k++) {
+    const signed = r > 6 ? r - 13 : r;
+    out.push({ k, rem: r, signed });
+    r = (r * 10) % 13;
+  }
+  return out;
+}
+
+export function computeAlternatingBlockMod13(N: number): {
+  A: number;
+  B: number;
+  blocks: number[];
+  diff: number;
+  rem: number;
+  divisible: boolean;
+} {
+  const absN = Math.abs(Math.trunc(N));
+  const B = absN % 1000;
+  const A = Math.floor(absN / 1000);
+  const blocks: number[] = [];
+  let tmp = absN;
+  if (tmp === 0) {
+    blocks.push(0);
+  } else {
+    while (tmp > 0) {
+      blocks.push(tmp % 1000);
+      tmp = Math.floor(tmp / 1000);
+    }
+  }
+  let diff = 0;
+  for (let i = 0; i < blocks.length; i++) {
+    diff += i % 2 === 0 ? blocks[i] : -blocks[i];
+  }
+  const rem = mod(diff, 13);
+  return { A, B, blocks, diff, rem, divisible: rem === 0 };
+}
+
+/** Ch. 4: CRT Grid Z/15Z ≅ Z/5Z × Z/3Z */
+export function computeCRT15(x: number): {
+  x: number;
+  a: number; // x mod 5
+  b: number; // x mod 3
+  reconstructed: number;
+} {
+  const xMod = mod(Math.round(x), 15);
+  const a = xMod % 5;
+  const b = xMod % 3;
+  // e_5 = 6 ≡ (1, 0), e_3 = 10 ≡ (0, 1)
+  const reconstructed = mod(6 * a + 10 * b, 15);
+  return { x: xMod, a, b, reconstructed };
+}
+
+/** Ch. 5: Wilson's Inverse-Pairing Wheel */
+export function computeWilsonPairs(p: number): {
+  poles: [number, number];
+  pairs: Array<[number, number]>;
+} {
+  const seen = new Set<number>([1, p - 1]);
+  const pairs: Array<[number, number]> = [];
+  for (let a = 2; a <= p - 2; a++) {
+    if (seen.has(a)) continue;
+    const inv = modInverse(a, p);
+    if (inv > 0 && inv !== a) {
+      seen.add(a);
+      seen.add(inv);
+      pairs.push([a, inv]);
+    }
+  }
+  return { poles: [1, p - 1], pairs };
+}
+
+export interface DiophantineLatticePoint {
+  x: number;
+  y: number;
+  t: number;
+  nonneg: boolean;
+}
+
+export function computeLinearDiophantineLattice(
+  a: number,
+  b: number,
+  c: number
+): {
+  a: number;
+  b: number;
+  c: number;
+  d: number;
+  solvable: boolean;
+  dx: number;
+  dy: number;
+  x0: number;
+  y0: number;
+  nonnegSolutions: Array<[number, number]>;
+  latticePoints: DiophantineLatticePoint[];
+  intervalLen: number;
+  floorLen: number;
+  xIntercept: number;
+  yIntercept: number;
+} {
+  const d = gcd(a, b);
+  const solvable = c % d === 0;
+  const ap = a / d;
+  const bp = b / d;
+  const cp = c / d;
+  const dx = bp;
+  const dy = -ap;
+  const xIntercept = c / a;
+  const yIntercept = c / b;
+  const intervalLen = cp / (ap * bp);
+  const floorLen = Math.floor(intervalLen);
+
+  if (!solvable) {
+    return {
+      a,
+      b,
+      c,
+      d,
+      solvable: false,
+      dx,
+      dy,
+      x0: 0,
+      y0: 0,
+      nonnegSolutions: [],
+      latticePoints: [],
+      intervalLen,
+      floorLen,
+      xIntercept,
+      yIntercept,
+    };
+  }
+
+  // Find smallest x >= 0 solving ap * x ≡ cp (mod bp)
+  let baseX = 0;
+  const targetMod = ((cp % bp) + bp) % bp;
+  for (let x = 0; x < bp; x++) {
+    if ((ap * x) % bp === targetMod) {
+      baseX = x;
+      break;
+    }
+  }
+  const baseY = (cp - ap * baseX) / bp;
+
+  // All nonnegative solutions start at t = 0 while y >= 0
+  const maxT = baseY >= 0 ? Math.floor(baseY / ap) : -1;
+  const nonnegSolutions: Array<[number, number]> = [];
+  for (let t = 0; t <= maxT; t++) {
+    nonnegSolutions.push([baseX + bp * t, baseY - ap * t]);
+  }
+
+  // Include 1 out-of-quadrant neighbor on each side (matching Fig 1.2)
+  const startT = -1;
+  const endT = Math.max(maxT + 1, 1);
+  const latticePoints: DiophantineLatticePoint[] = [];
+  for (let t = startT; t <= endT; t++) {
+    const px = baseX + bp * t;
+    const py = baseY - ap * t;
+    latticePoints.push({ x: px, y: py, t, nonneg: px >= 0 && py >= 0 });
+  }
+
+  return {
+    a,
+    b,
+    c,
+    d,
+    solvable: true,
+    dx,
+    dy,
+    x0: baseX,
+    y0: baseY,
+    nonnegSolutions,
+    latticePoints,
+    intervalLen,
+    floorLen,
+    xIntercept,
+    yIntercept,
+  };
+}
+
+/** Ch. 1 (Fig 1.7 · CMI 2018 B6): Carrom Board Folded vs. Unfolded Billiard Ray */
+export function foldUnitCoord(u: number): number {
+  const fl = Math.floor(u);
+  const frac = u - fl;
+  return ((fl % 2) + 2) % 2 === 0 ? frac : 1 - frac;
+}
+
+export interface CarromCrossing {
+  s: number;
+  X: number;
+  Y: number;
+  fx: number;
+  fy: number;
+  kind: 'vertical' | 'horizontal' | 'corner';
+}
+
+export interface CarromTrajectoryResult {
+  p: number;
+  q: number;
+  gcdVal: number;
+  reducedP: number;
+  reducedQ: number;
+  x0: number;
+  y0: number;
+  unfoldedEnd: [number, number];
+  crossings: CarromCrossing[];
+  foldedPoints: Array<[number, number]>;
+  verticalBounces: number;
+  horizontalBounces: number;
+  totalBounces: number;
+  returnTime: number;
+  firstEdge: 'vertical' | 'horizontal' | 'corner';
+  firstBounceTime: number;
+  firstBounceVelocity: [number, number] | null;
+  hitCorner: boolean;
+  cornerPoint: [number, number] | null;
+  cornerUnfolded: [number, number] | null;
+  bouncesBeforeCorner: number;
+  cornerToCornerBounces: number;
+}
+
+export function computeCarromTrajectory(
+  p: number,
+  q: number,
+  x0 = 0.2,
+  y0 = 0.3
+): CarromTrajectoryResult {
+  const safeP = Math.max(0, Math.round(p));
+  const safeQ = Math.max(0, Math.round(q));
+  const g = Math.max(1, gcd(safeP, safeQ));
+  const reducedP = safeP / g;
+  const reducedQ = safeQ / g;
+  const vx = 2 * reducedP;
+  const vy = 2 * reducedQ;
+  const returnTime = 2 / g;
+  const unfoldedEnd: [number, number] = [x0 + vx, y0 + vy];
+
+  // Part (a): exact first edge hit & velocity right after first bounce
+  const tRight = safeP > 0 ? (1 - x0) / safeP : Number.POSITIVE_INFINITY;
+  const tTop = safeQ > 0 ? (1 - y0) / safeQ : Number.POSITIVE_INFINITY;
+  let firstEdge: 'vertical' | 'horizontal' | 'corner';
+  let firstBounceTime: number;
+  let firstBounceVelocity: [number, number] | null;
+  if (!Number.isFinite(tRight) && !Number.isFinite(tTop)) {
+    firstEdge = 'corner';
+    firstBounceTime = Number.POSITIVE_INFINITY;
+    firstBounceVelocity = null;
+  } else if (Math.abs(tRight - tTop) < 1e-7) {
+    firstEdge = 'corner';
+    firstBounceTime = tRight;
+    firstBounceVelocity = null;
+  } else if (tRight < tTop) {
+    firstEdge = 'vertical';
+    firstBounceTime = tRight;
+    firstBounceVelocity = [-safeP, safeQ];
+  } else {
+    firstEdge = 'horizontal';
+    firstBounceTime = tTop;
+    firstBounceVelocity = [safeP, -safeQ];
+  }
+
+  const raw: Array<{ s: number; kind: 'vertical' | 'horizontal' }> = [];
+  for (let i = 1; i <= vx; i++) {
+    const s = (i - x0) / vx;
+    if (s > 1e-9 && s < 1 - 1e-9) raw.push({ s, kind: 'vertical' });
+  }
+  for (let j = 1; j <= vy; j++) {
+    const s = (j - y0) / vy;
+    if (s > 1e-9 && s < 1 - 1e-9) raw.push({ s, kind: 'horizontal' });
+  }
+  raw.sort((a, b) => a.s - b.s);
+
+  const allCrossings: CarromCrossing[] = [];
+  for (const item of raw) {
+    const X = x0 + vx * item.s;
+    const Y = y0 + vy * item.s;
+    const fx = foldUnitCoord(X);
+    const fy = foldUnitCoord(Y);
+    const prev = allCrossings[allCrossings.length - 1];
+    if (prev && Math.abs(prev.s - item.s) < 1e-6) {
+      prev.kind = 'corner';
+      prev.X = Math.round(prev.X);
+      prev.Y = Math.round(prev.Y);
+      prev.fx = foldUnitCoord(prev.X);
+      prev.fy = foldUnitCoord(prev.Y);
+    } else {
+      allCrossings.push({ s: item.s, X, Y, fx, fy, kind: item.kind });
+    }
+  }
+
+  const cornerIdx = allCrossings.findIndex((c) => c.kind === 'corner');
+  const hitCorner = cornerIdx !== -1;
+  const crossings = hitCorner ? allCrossings.slice(0, cornerIdx + 1) : allCrossings;
+  const cornerCrossing = hitCorner ? allCrossings[cornerIdx] : null;
+
+  const foldedPoints: Array<[number, number]> = hitCorner
+    ? [[x0, y0], ...crossings.map((c) => [c.fx, c.fy] as [number, number])]
+    : [
+        [x0, y0],
+        ...crossings.map((c) => [c.fx, c.fy] as [number, number]),
+        [foldUnitCoord(unfoldedEnd[0]), foldUnitCoord(unfoldedEnd[1])],
+      ];
+
+  return {
+    p: safeP,
+    q: safeQ,
+    gcdVal: g,
+    reducedP,
+    reducedQ,
+    x0,
+    y0,
+    unfoldedEnd,
+    crossings,
+    foldedPoints,
+    verticalBounces: vx,
+    horizontalBounces: vy,
+    totalBounces: vx + vy,
+    returnTime,
+    firstEdge,
+    firstBounceTime,
+    firstBounceVelocity,
+    hitCorner,
+    cornerPoint: cornerCrossing ? [cornerCrossing.fx, cornerCrossing.fy] : null,
+    cornerUnfolded: cornerCrossing ? [cornerCrossing.X, cornerCrossing.Y] : null,
+    bouncesBeforeCorner: hitCorner ? cornerIdx : vx + vy,
+    cornerToCornerBounces: Math.max(0, reducedP + reducedQ - 2),
+  };
+}
+
+export interface Mod30Slot {
+  val: number;
+  residue: number;
+  status: 'div2' | 'div3' | 'div5' | 'prime' | 'coprime-composite';
+  coprime30: boolean;
+  isPrime: boolean;
+}
+
+export function computeMod30Wheel(n: number): {
+  n: number;
+  items: Mod30Slot[];
+  div2Count: number;
+  div3OnlyCount: number;
+  div5OnlyCount: number;
+  coprimeCount: number;
+  primeCount: number;
+  coprimeSurvivors: number[];
+  primeSurvivors: number[];
+} {
+  const start = Math.max(1, Math.round(n)) + 5; // n+6 .. n+35
+  const items: Mod30Slot[] = [];
+  let div2Count = 0;
+  let div3OnlyCount = 0;
+  let div5OnlyCount = 0;
+  const coprimeSurvivors: number[] = [];
+  const primeSurvivors: number[] = [];
+
+  for (let k = 1; k <= 30; k++) {
+    const val = start + k;
+    const residue = val % 30;
+    const isP = isPrimeInt(val);
+    let status: Mod30Slot['status'];
+    if (val % 2 === 0) {
+      status = 'div2';
+      div2Count++;
+    } else if (val % 3 === 0) {
+      status = 'div3';
+      div3OnlyCount++;
+    } else if (val % 5 === 0) {
+      status = 'div5';
+      div5OnlyCount++;
+    } else if (isP) {
+      status = 'prime';
+      coprimeSurvivors.push(val);
+      primeSurvivors.push(val);
+    } else {
+      status = 'coprime-composite';
+      coprimeSurvivors.push(val);
+    }
+
+    items.push({
+      val,
+      residue,
+      status,
+      coprime30: gcd(val, 30) === 1,
+      isPrime: isP,
+    });
+  }
+
+  return {
+    n: Math.max(1, Math.round(n)),
+    items,
+    div2Count,
+    div3OnlyCount,
+    div5OnlyCount,
+    coprimeCount: coprimeSurvivors.length,
+    primeCount: primeSurvivors.length,
+    coprimeSurvivors,
+    primeSurvivors,
+  };
+}
+
+/** Ch. 3 (Fig 3.5 · ISI UGA 2020 Q9): Power-of-2 Josephus Circle & Binary Left-Rotation */
+export interface JosephusRound {
+  round: number;
+  startList: number[];
+  deleted: number[];
+  survivors: number[];
+  startedWithSkip: boolean;
+}
+
+export function computeJosephusCircle(n: number): {
+  n: number;
+  m: number;
+  pow2: number;
+  ell: number;
+  survivor: number;
+  formulaSurvivor: number;
+  binaryN: string;
+  binaryRotated: string;
+  rounds: JosephusRound[];
+  eliminationOrder: number[];
+} {
+  const N = Math.max(1, Math.round(n));
+  const m = Math.floor(Math.log2(N));
+  const pow2 = 1 << m;
+  const ell = N - pow2;
+  const formulaSurvivor = 2 * ell + 1;
+
+  let alive = Array.from({ length: N }, (_, i) => i + 1);
+  const rounds: JosephusRound[] = [];
+  const eliminationOrder: number[] = [];
+  let skipNext = true; // First action: skip 1, delete 2
+  let roundNum = 1;
+
+  while (alive.length > 1) {
+    const startList = [...alive];
+    const startedWithSkip = skipNext;
+    const deleted: number[] = [];
+    const nextAlive: number[] = [];
+
+    for (const x of alive) {
+      if (skipNext) {
+        nextAlive.push(x);
+      } else {
+        deleted.push(x);
+        eliminationOrder.push(x);
+      }
+      skipNext = !skipNext;
+    }
+
+    rounds.push({
+      round: roundNum++,
+      startList,
+      deleted,
+      survivors: nextAlive,
+      startedWithSkip,
+    });
+    alive = nextAlive;
+  }
+
+  return {
+    n: N,
+    m,
+    pow2,
+    ell,
+    survivor: alive[0],
+    formulaSurvivor,
+    binaryN: N.toString(2),
+    binaryRotated: formulaSurvivor.toString(2),
+    rounds,
+    eliminationOrder,
+  };
+}
+
+export function computeEulerLasso(a: number, n: number): {
+  a: number;
+  n: number;
+  phiN: number;
+  preperiod: number;
+  period: number;
+  tail: Array<{ k: number; val: number }>;
+  cycle: Array<{ k: number; val: number }>;
+  evalMod: (k: number) => number;
+  reducedExp: (k: number) => number;
+} {
+  const phiN = eulerPhi(n);
+  const seen = new Map<number, number>();
+  const seq: number[] = [];
+  let cur = 1 % n;
+  let k = 0;
+
+  while (!seen.has(cur)) {
+    seen.set(cur, k);
+    seq.push(cur);
+    cur = (cur * a) % n;
+    k++;
+  }
+
+  const preperiod = seen.get(cur)!;
+  const period = k - preperiod;
+
+  const tail = seq.slice(0, preperiod).map((val, idx) => ({ k: idx, val }));
+  const cycle = seq.slice(preperiod).map((val, idx) => ({ k: preperiod + idx, val }));
+
+  const evalMod = (exp: number): number => {
+    if (exp < preperiod) return seq[exp];
+    return seq[preperiod + ((exp - preperiod) % period)];
+  };
+
+  const reducedExp = (exp: number): number => {
+    if (exp < phiN) return exp;
+    return phiN + (exp % phiN);
+  };
+
+  return { a, n, phiN, preperiod, period, tail, cycle, evalMod, reducedExp };
+}
+
+export interface LatticeTrianglePoint {
+  x: number;
+  y: number;
+  S: number; // ax + by
+  z: number; // ab - ax - by (positive iff below)
+  region: 'below' | 'on' | 'above';
+  partnerX: number; // b - x
+  partnerY: number; // a - y
+  partnerS: number; // 2ab - S
+}
+
+export function computeLatticeTriangleCount(
+  aIn: number,
+  bIn: number
+): {
+  a: number;
+  b: number;
+  ab: number;
+  d: number;
+  u: number; // a / d
+  v: number; // b / d
+  totalBox: number; // (a - 1)(b - 1)
+  onLineCount: number; // d - 1
+  belowCount: number; // ((a-1)(b-1) - (d-1)) / 2
+  aboveCount: number;
+  points: LatticeTrianglePoint[];
+  onLinePoints: Array<{ k: number; x: number; y: number }>;
+} {
+  const a = Math.max(1, Math.round(aIn));
+  const b = Math.max(1, Math.round(bIn));
+  const ab = a * b;
+  const d = gcd(a, b);
+  const u = a / d;
+  const v = b / d;
+  const points: LatticeTrianglePoint[] = [];
+
+  for (let x = 1; x < b; x++) {
+    for (let y = 1; y < a; y++) {
+      const S = a * x + b * y;
+      const z = ab - S;
+      const region: 'below' | 'on' | 'above' = z > 0 ? 'below' : z === 0 ? 'on' : 'above';
+      points.push({
+        x,
+        y,
+        S,
+        z,
+        region,
+        partnerX: b - x,
+        partnerY: a - y,
+        partnerS: 2 * ab - S,
+      });
+    }
+  }
+
+  const onLinePoints: Array<{ k: number; x: number; y: number }> = [];
+  for (let k = 1; k < d; k++) {
+    onLinePoints.push({ k, x: k * v, y: (d - k) * u });
+  }
+
+  const totalBox = (a - 1) * (b - 1);
+  const onLineCount = d - 1;
+  const belowCount = (totalBox - onLineCount) / 2;
+
+  return {
+    a,
+    b,
+    ab,
+    d,
+    u,
+    v,
+    totalBox,
+    onLineCount,
+    belowCount,
+    aboveCount: belowCount,
+    points,
+    onLinePoints,
+  };
+}
+
+// =========================================================================
+// Pure math helpers for upgraded LIVE visuals & curriculum theorems (Phases 2-3)
+// =========================================================================
+
+/** Ch. 4 (Fig 4.2 · Lem 4.9): Equal Sets scaling map x -> a*x (mod m) */
+export function computeEqualSetsMap(a: number, m: number): {
+  a: number;
+  m: number;
+  d: number;
+  isBijection: boolean;
+  mapping: Array<{ x: number; y: number }>;
+  image: number[];
+  fiberSize: number;
+} {
+  const modM = Math.max(1, Math.round(m));
+  const d = gcd(a, modM);
+  const mapping: Array<{ x: number; y: number }> = [];
+  const imgSet = new Set<number>();
+  for (let x = 0; x < modM; x++) {
+    const y = mod(a * x, modM);
+    mapping.push({ x, y });
+    imgSet.add(y);
+  }
+  return {
+    a,
+    m: modM,
+    d,
+    isBijection: d === 1,
+    mapping,
+    image: [...imgSet].sort((u, v) => u - v),
+    fiberSize: d,
+  };
+}

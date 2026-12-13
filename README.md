@@ -1,0 +1,136 @@
+# The Art of Number Theory
+
+> Interactive hand-drawn visual proofs, step-by-step KaTeX derivations, and an ISI / CMI / Olympiad study workbench covering all 12 chapters of *The Art of Number Theory*.
+
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
+![KaTeX](https://img.shields.io/badge/KaTeX-Math-1E293B?style=flat-square)
+![Canvas](https://img.shields.io/badge/HTML5-Canvas-E34F26?style=flat-square&logo=html5&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Firestore%20%2B%20Auth-DD2C00?style=flat-square&logo=firebase&logoColor=white)
+
+> **For contributors & AI agents:** Start with [`AGENTS.md`](./AGENTS.md) for fast commands, invariants, and task recipes, and [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the complete feature-to-file index.
+
+---
+
+## Why this exists
+
+Number theory textbooks are full of static diagrams you have to mentally animate: Euclidean square carvings, billiard reflections on a Carrom board, Pell hyperbola ladders, Eisenstein lattice counts, and Vieta jumping descents.
+
+This project turns the whole 12-chapter arc into a live, tactile whiteboard you can scrub, drag, scribble on with a stylus or mouse, and cross-examine alongside formal KaTeX proofs and past ISI / CMI exam questions.
+
+```
+┌──────────────────────────────────────────────────────────────────────────┐
+│  [Ch. 1] < Thm 1.10 >  │  ✋ 🖍 ✒️  ● ● ● ●  ↺ ⌫  │  📝 Notes  Sign in ⚙ │
+├──────────────────────────────────────────────────────────────────────────┤
+│  [Visual | Algebraic | Split]                      [Width a ──●── 56,21] │
+│                                                                          │
+│       a = 56                              ┌────────────────────────┐     │
+│   ┌───────────────┐                       │ EUCLID INVARIANT       │     │
+│ b │   56 × 21     ● (drag me)             │ 56 = 2·21 + 14         │     │
+│   └───────────────┘                       │ d = gcd(56, 21) = 7    │     │
+│                                           └────────────────────────┘     │
+├──────────────────────────────────────────────────────────────────────────┤
+│  Thm 1.10  The Euclidean Algorithm             0.5× ──●──  < ▶ Play > ↻  │
+│  [1 · Rectangle a×b] [2 · Carve b×b] [3 · Remainders] [4 · Exact d×d]    │
+│  [a = 56]  [b = 21]  [d | a, d | b ⇔ d | r]                              │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## What's inside
+
+- **28 live interactive HTML5 Canvas proofs** rendered with a custom deterministic sketchy geometry engine (`mulberry32` seeded strokes, hachure fills, animated step transitions, draggable handles, and spotlight tags).
+- **529 indexed theorems, lemmas, worked examples, 15 beginner Foundation Bridges, and ISI / CMI / Olympiad problems** across **Chapters 1–12**, each with full KaTeX statements, *Simplicity of Genius* Key Idea + Plain-English intuition strips, progressive algebraic steps, spoiler-free Practice Mode, and exam takeaways.
+- **Visual · Algebraic · Split views**: switch between the live canvas proof, the formal KaTeX derivation, or both side by side without losing your place.
+- **Whiteboard ink & navigation**: draw or highlight directly over diagrams and proofs in 4 colors, hold middle-mouse to pan the board, and use `Alt + Scroll` to zoom (click the `%` badge to reset to `100%`).
+- **Movable floating islands & personalizations**: freely repositionable toolbars with edge-snapping vertical rotation, per-island opacity & color tones (via Settings or right-click menu), curated surface themes, accent palettes, drafting grid styles, reading/math scaling, and typography controls.
+- **Notes drawer & local-first cloud sync**: bookmark theorems, track mastery status, and write personal KaTeX study notes with automatic local storage and optional Google Sign-In + Firestore cloud sync (or private Incognito mode).
+- **Chapter 12 Exam Command Center**: 10 master formula sheets, 36 rapid exam-hall trigger signals, 127 searchable ISI & CMI PYQs, a 4-week sprint planner, and a clickable dependency roadmap.
+- **Deep links & PWA**: shareable URLs (`#ch3/thm-3.8@3?view=algebraic`, `#ch11/vieta-jumping@2`, plus `view=split` and `solution=<n>`) and offline-capable PWA support.
+
+---
+
+## Chapters & live visual proofs
+
+| Ch. | Topic | Live Canvas Modules |
+| :-: | :--- | :--- |
+| **1** | Euclidean Structure, GCD & Ideals | Euclidean Square Carving (`thm-1.10`), Linear Diophantine Lattice (`thm-1.12`), Two-Coin Frobenius Mirror (`thm-1.13`), Lattice Triangle Counting (`we-1.26`), Carrom Board Billiard Unfolding (`l2.4`) |
+| **2** | Primes, FTA & Valuations | Prime-Power Towers (`thm-2.9`), Inclusion-Exclusion Sieve (`thm-2.13`), Mod-30 Primorial Wheel Sieve (`l2.9`) |
+| **3** | Base Systems, Digits & Repunits | Mod-13 Alternating Block Cycle (`thm-3.8`), Power-of-2 Josephus Circle (`l2.13`) |
+| **4** | Congruences & CRT | CRT $5 \times 3$ Bijection Grid (`thm-4.7`), Equal Sets Residue Scaling (`lem-4.9`) |
+| **5** | Fermat, Euler, Wilson & Lucas | Wilson Inverse Pairing (`thm-5.4`), Lucas Pascal Parity (`thm-5.13`), Non-Coprime Euler Lasso (`lem-5.15`) |
+| **6** | Divisor Sums & Möbius Inversion | Hasse Divisor Lattice & Möbius Inversion (`thm-6.15`) |
+| **7** | Floors, Gauss Lattice & Beatty | Gauss Lattice Counting (`thm-7.7`), Dirichlet Hyperbola Method (`thm-7.9`), Beatty Sequence Partition (`thm-7.10`) |
+| **8** | $p$-adic Valuations & LTE | Legendre Base-$p$ Formula (`thm-8.5`), Kummer Carry Counter (`thm-8.6`), LTE Valuation Tower (`thm-8.9`) |
+| **9** | Orders, Primitive Roots & Reciprocity | Primitive Root Cycle Wheel (`thm-9.8`), Eisenstein Quadratic Reciprocity Grid (`thm-9.15`), Thue's Pigeonhole $4 \times 4$ Grid (`lem-9.17`) |
+| **10** | Integer Polynomials & Algebraic Numbers | Newton Finite-Difference Table (`thm-10.11`) |
+| **11** | Nonlinear Diophantine Equations | IMO 1988 P6 Vieta Jumping (`thm-11.11`), Pell Hyperbola Power Ladder (`thm-11.15`) |
+| **12** | Exam Command Center | Interactive 12-Chapter Dependency Roadmap DAG (`nt-roadmap-dag`) |
+
+---
+
+## Keyboard & mouse shortcuts
+
+| Input | Action |
+| :--- | :--- |
+| `Space` | Play / Pause proof animation |
+| `←` / `→` | Previous / Next step |
+| `Alt+←` / `Alt+→` | Back / Forward through visited items |
+| `[` / `]` | Previous / Next item in chapter |
+| `A` | Cycle `Visual → Algebraic → Split` |
+| `P` / `H` | Toggle spoiler-free Practice mode |
+| `/` | Open Atlas & focus search |
+| `1` / `2` / `3` | Drag / Highlighter / Pen tool |
+| `S` / `-` / `+` | Cycle or nudge playback speed |
+| `G` / `D` | Toggle grid / Dark mode |
+| `C` | Copy shareable deep link |
+| `R` | Reset proof & clear ink |
+| `Esc` | Close open drawers & modals |
+| `Middle-Mouse Drag` | Pan Visual canvas / drag-scroll Algebraic board |
+| `Alt + Scroll` | Zoom board in / out (click `%` badge to reset) |
+
+---
+
+## Quick start
+
+```bash
+# 1. Install dependencies (Node 22+ or Bun 1.4+)
+npm install
+
+# 2. Optional environment configuration
+cp .env.example .env
+
+# 3. Start the dev server (Express + Vite frontend on http://localhost:3000)
+npm run dev
+```
+
+### Scripts & verification
+
+```bash
+npm run ai:inspect -- <query>  # Locate any item's exact data line, live renderer line & graph links
+npm run test:fast              # Fast unit tests (<500ms; skips 12-ch KaTeX sweep)
+npm run check                  # Strict unused-code tsc + prose hygiene + full unit test suite
+npm run build                  # Production Vite bundle -> dist/
+NODE_ENV=production npm start  # Serve built dist/ assets + /api/health via server.ts
+npm run lint                   # TypeScript typecheck (tsc --noEmit)
+npm test                       # Unit, server, KaTeX, syllabus & Firestore rule-invariant tests
+npm run test:emulator          # Firestore progress pagination/concurrency tests (requires Java 21)
+```
+
+Verify PWA manifest, icons, and service worker scope for both root (`/`) and GitHub Pages (`/art-of-number-theory/`) deployments:
+
+```bash
+VITE_BASE_PATH=/ npm run build && node scripts/verify-pwa.mjs /
+VITE_BASE_PATH=/art-of-number-theory/ npm run build && node scripts/verify-pwa.mjs /art-of-number-theory/
+```
+
+---
+
+## Deployment notes
+
+- **Proxies**: Set `TRUSTED_PROXY_CIDRS` to your reverse proxy CIDR(s)/IP(s) when deploying behind a load balancer.
+- **Full-stack Node hosting**: Run `npm run build` and start with `NODE_ENV=production npm start`.
+- **Firestore rules**: Deploy `firestore.rules` to your Firebase project whenever updating cloud progress/note schemas.
+- **GitHub Pages**: Pull requests and pushes to `main` run typechecking, unit tests, Firestore emulator tests, and PWA verification for `/` and `/art-of-number-theory/`; pushes to `main` deploy to GitHub Pages via `.github/workflows/deploy.yml`.

@@ -1,0 +1,640 @@
+import type { ProofItemData } from './types';
+
+/**
+ * Chapter 8: Theory & Core Theorems (12/12 items, zero stubs):
+ * def-8.1 through thm-8.13 (skipping 8.12), with LIVE canvases on thm-8.5, thm-8.6, and thm-8.9.
+ */
+export const CH08_THEORY_ITEMS: ProofItemData[] = [
+  {
+    id: 'def-8.1',
+    chapter: 8,
+    badge: 'Def 8.1',
+    title: 'p-adic Valuation on ℤ and ℚ, and the Local Ring ℤ₍ₚ₎',
+    kind: 'Def',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    page: 283,
+    statement:
+      'Let $p$ be a prime number. (a) For a nonzero integer $n \\in \\mathbb{Z} \\setminus \\{0\\}$, the $p$-adic valuation $v_p(n)$ is the unique nonnegative integer $k$ such that $p^k \\parallel n$ (i.e., $p^k \\mid n$ and $p^{k+1} \\nmid n$): $v_p(n) := \\max\\{k \\in \\mathbb{Z}_{\\ge 0} : p^k \\mid n\\} = v_p(|n|)$. (b) For a nonzero rational $r = \\frac{a}{b} \\in \\mathbb{Q}^\\times$, define $v_p(a/b) := v_p(a) - v_p(b) \\in \\mathbb{Z}$. (c) By convention, $v_p(0) := +\\infty$. (d) The localization of $\\mathbb{Z}$ at $p$ is $\\mathbb{Z}_{(p)} := \\{r \\in \\mathbb{Q} : v_p(r) \\ge 0\\} = \\{a/b : a \\in \\mathbb{Z},\\, b \\in \\mathbb{Z}_{>0},\\, p \\nmid b\\}$, and globally $\\mathbb{Z} = \\bigcap_{p\\text{ prime}} \\mathbb{Z}_{(p)}$.',
+    keyIdea:
+      'Isolating a single prime $p$ turns global divisibility into a single integer coordinate $v_p(r) \\in \\mathbb{Z} \\cup \\{+\\infty\\}$, where $v_p(r) \\ge 0$ detects whether $p$ avoids the reduced denominator of $r$.',
+    steps: [
+      {
+        label: '1. Verify well-definedness of vₚ(a/b) on ℚ×',
+        math: ['\\frac{a}{b} = \\frac{c}{d} \\implies ad = bc \\implies v_p(a) + v_p(d) = v_p(b) + v_p(c) \\implies v_p(a) - v_p(b) = v_p(c) - v_p(d)'],
+        note: 'Additivity of $v_p$ on nonzero integers (Thm 2.13(1)) guarantees that $v_p(r)$ depends only on the rational number $r$, never on which fraction represents it.',
+        isKeyManipulation: true,
+        tag: 'well-def',
+        chips: [{ text: '$v_p(a/b) = v_p(a) - v_p(b)$', tone: 'blue', tag: 'well-def' }],
+      },
+      {
+        label: '2. Extend conventions to 0 and characterize the local ring ℤ₍ₚ₎',
+        math: ['v_p(0) := +\\infty, \\qquad \\mathbb{Z}_{(p)} = \\{r \\in \\mathbb{Q} : v_p(r) \\ge 0\\} = \\left\\{\\frac{a}{b} : a \\in \\mathbb{Z},\\; p \\nmid b\\right\\}'],
+        note: 'With $k < +\\infty$, $k + (+\\infty) = +\\infty$, and $\\min(k, +\\infty) = k$, every valuation law extends cleanly to $0$.',
+        tag: 'local-ring',
+        chips: [{ text: '$r \\in \\mathbb{Z}_{(p)} \\iff p \\nmid \\text{reduced denom}$', tone: 'green', tag: 'local-ring' }],
+      },
+      {
+        label: '3. Local-to-global integrality and concrete check r = −75/28',
+        math: [
+          '\\mathbb{Z} = \\bigcap_{p\\text{ prime}} \\mathbb{Z}_{(p)} \\iff \\bigl(r \\in \\mathbb{Z} \\iff v_p(r) \\ge 0 \\; \\forall p\\bigr)',
+          'r = -\\frac{75}{28} = -\\frac{3 \\cdot 5^2}{2^2 \\cdot 7} \\implies v_2(r) = -2,\\; v_3(r) = 1,\\; v_5(r) = 2,\\; v_7(r) = -1',
+        ],
+        note: 'Here $r \\in \\mathbb{Z}_{(3)}$ and $r \\in \\mathbb{Z}_{(5)}$, whereas $r \\notin \\mathbb{Z}_{(2)}$ and $r \\notin \\mathbb{Z}_{(7)}$; finding a SINGLE prime $p$ with $v_p(r) < 0$ suffices to prove $r \\notin \\mathbb{Z}$!',
+        isKeyManipulation: true,
+        tag: 'local-global',
+        chips: [{ text: '$v_p(r) < 0 \\implies r \\notin \\mathbb{Z}$', tone: 'gold', tag: 'local-global' }],
+      },
+    ],
+    takeaway:
+      'To prove a rational number $r$ is NOT an integer, you never need its full reduced denominator, just exhibit ONE prime $p$ where $v_p(r) < 0$!',
+    refs: ['ch2/def-2.12', 'ch2/thm-2.13', 'thm-8.2', 'lem-8.4'],
+  },
+  {
+    id: 'thm-8.2',
+    chapter: 8,
+    badge: 'Thm 8.2',
+    title: 'Valuation Algebra on ℚ and Multi-Argument GCD/LCM Laws',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    page: 284,
+    statement:
+      'Let $p$ be a prime and let $a, b \\in \\mathbb{Q}$. (1) Logarithmic Laws: $v_p(ab) = v_p(a) + v_p(b)$ and $v_p(-a) = v_p(a)$ for all $a, b \\in \\mathbb{Q}$; moreover, for $a, b \\in \\mathbb{Q}^\\times$ and $m \\in \\mathbb{Z}$, $v_p(a/b) = v_p(a) - v_p(b)$ and $v_p(a^m) = m\\,v_p(a)$. (2) Divisibility & Perfect Powers: For $a, b \\in \\mathbb{Q}^\\times$, $b/a \\in \\mathbb{Z} \\iff v_p(a) \\le v_p(b)$ for every prime $p$; and $r \\in \\mathbb{Q}^\\times$ ($r > 0$ when $k$ is even) is a $k$-th power in $\\mathbb{Q}$ ($k \\ge 1$) iff $k \\mid v_p(r)$ for every prime $p$. (3) Multi-Argument GCD and LCM: For nonzero integers $a_1, \\dots, a_m$, $v_p(\\gcd(a_1, \\dots, a_m)) = \\min_{1 \\le i \\le m} v_p(a_i)$ and $v_p(\\operatorname{lcm}(a_1, \\dots, a_m)) = \\max_{1 \\le i \\le m} v_p(a_i)$.',
+    keyIdea:
+      'Extending the prime-exponent dictionary of FTA from $\\mathbb{Z}_{>0}$ to all of $\\mathbb{Q}^\\times$ converts multiplication into addition, integer powers into scaling, divisibility into $\\le$, and $m$-term $\\gcd$/$\\operatorname{lcm}$ into $\\min$/$\\max$!',
+    steps: [
+      {
+        label: '1. Prove logarithmic multiplication, negation, and integer powers on ℚ×',
+        math: [
+          'a = \\frac{x}{y},\\; b = \\frac{z}{w} \\implies v_p(ab) = v_p(xz) - v_p(yw) = \\bigl(v_p(x) - v_p(y)\\bigr) + \\bigl(v_p(z) - v_p(w)\\bigr) = v_p(a) + v_p(b)',
+          '2v_p(-1) = v_p(1) = 0 \\implies v_p(-1) = 0 \\implies v_p(-a) = v_p(a), \\qquad v_p(a^m) = m\\,v_p(a) \\; (m \\in \\mathbb{Z})',
+        ],
+        note: 'If $a = 0$ or $b = 0$, both sides equal $+\\infty$. Setting $b^{-1}$ gives $v_p(b^{-1}) = -v_p(b)$, and induction on $|m|$ yields $v_p(a^m) = m\\,v_p(a)$ for all $m \\in \\mathbb{Z}$.',
+        isKeyManipulation: true,
+        tag: 'log-laws',
+        chips: [{ text: '$v_p(ab) = v_p(a) + v_p(b),\\; v_p(a^m) = m v_p(a)$', tone: 'blue', tag: 'log-laws' }],
+      },
+      {
+        label: '2. Characterize divisibility and rational k-th powers coordinatewise',
+        math: ['\\frac{b}{a} = \\pm \\prod_p p^{v_p(b) - v_p(a)} \\in \\mathbb{Z} \\iff v_p(a) \\le v_p(b) \\; (\\forall p), \\qquad r = s^k \\; (r > 0 \\text{ if } k \\text{ even}) \\iff k \\mid v_p(r) \\; (\\forall p)'],
+        note: 'By uniqueness in FTA (Thm 2.7), $b/a$ has trivial denominator iff every exponent $v_p(b) - v_p(a) \\ge 0$; for $k$-th powers, set $s = \\operatorname{sgn}(r)\\prod_p p^{v_p(r)/k}$.',
+        isKeyManipulation: true,
+        tag: 'div-pow',
+        chips: [{ text: '$a \\mid b \\iff v_p(a) \\le v_p(b)\\; (\\forall p)$', tone: 'green', tag: 'div-pow' }],
+      },
+      {
+        label: '3. Lift pairwise GCD/LCM min–max laws to m nonzero integers',
+        math: ['v_p\\bigl(\\gcd(a_1, \\dots, a_m)\\bigr) = \\min_{1 \\le i \\le m} v_p(a_i), \\qquad v_p\\bigl(\\operatorname{lcm}(a_1, \\dots, a_m)\\bigr) = \\max_{1 \\le i \\le m} v_p(a_i)'],
+        note: 'Because $\\gcd(a_1, \\dots, a_m) = \\gcd(|a_1|, \\dots, |a_m|)$ and similarly for $\\operatorname{lcm}$, inducting on $m$ via Thm 2.13(3) yields the multi-argument formulas immediately.',
+        tag: 'gcd-lcm-m',
+        chips: [{ text: '$v_p(\\gcd) = \\min,\\; v_p(\\operatorname{lcm}) = \\max$', tone: 'gold', tag: 'gcd-lcm-m' }],
+      },
+    ],
+    takeaway:
+      'Any symmetric identity or divisibility involving products, quotients, powers, $\\gcd$, and $\\operatorname{lcm}$ collapses into a linear min/max inequality at a single arbitrary prime $p$ (see L2.6!).',
+    refs: ['def-8.1', 'ch2/thm-2.13', 'l2.6'],
+  },
+  {
+    id: 'thm-8.3',
+    chapter: 8,
+    badge: 'Thm 8.3',
+    title: 'The Ultrametric (Strong) Triangle Inequality',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    bookFigure: 'Fig 8.1 · Ultrametric Tower at p = 3: Lock vs. Cancellation Jump',
+    page: 285,
+    statement:
+      'Let $p$ be a prime and let $a, b \\in \\mathbb{Q}$. Then $v_p(a + b) \\ge \\min\\bigl(v_p(a), v_p(b)\\bigr)$. Moreover, if $v_p(a) \\neq v_p(b)$, then strict equality holds: $v_p(a + b) = \\min\\bigl(v_p(a), v_p(b)\\bigr)$. (Since $v_p(-b) = v_p(b)$, the exact same statement holds for $v_p(a - b)$.)',
+    keyIdea:
+      'Factor out the smaller prime power $p^\\alpha$ from $x + y = p^\\alpha(u + p^{\\beta - \\alpha} v)$: when $\\alpha < \\beta$, $p$ divides $p^{\\beta - \\alpha} v$ but NOT $u$, making cancellation modulo $p$ completely impossible!',
+    steps: [
+      {
+        label: '1. Factor out the smaller prime power pᵅ on nonzero integers',
+        math: ['x = p^\\alpha u, \\quad y = p^\\beta v \\quad (\\alpha \\le \\beta,\\; p \\nmid u, v) \\implies x + y = p^\\alpha\\bigl(u + p^{\\beta - \\alpha} v\\bigr)'],
+        note: 'If $a = 0$ or $b = 0$, both claims hold trivially via $v_p(0) = +\\infty$. For nonzero integers $x, y$, since $\\beta - \\alpha \\ge 0$, the parenthesized factor $u + p^{\\beta - \\alpha} v$ is an integer, immediately giving $p^\\alpha \\mid x + y$, i.e., $v_p(x + y) \\ge \\alpha = \\min(\\alpha, \\beta)$.',
+        isKeyManipulation: true,
+        tag: 'factor-pa',
+        chips: [{ text: '$x + y = p^\\alpha(u + p^{\\beta - \\alpha} v)$', tone: 'blue', tag: 'factor-pa' }],
+      },
+      {
+        label: '2. Prove strict equality whenever α < β (zero cancellation)',
+        math: ['\\alpha < \\beta \\implies \\beta - \\alpha \\ge 1 \\implies u + p^{\\beta - \\alpha} v \\equiv u \\not\\equiv 0 \\pmod{p} \\implies v_p(x + y) = \\alpha'],
+        note: 'When $\\alpha = \\beta$, cancellation CAN happen and make $v_p(x + y)$ jump upward, e.g., $v_3(12) = v_3(15) = 1$ yet $v_3(12 + 15) = v_3(27) = 3 > 1$!',
+        isKeyManipulation: true,
+        tag: 'strict-eq',
+        chips: [{ text: '$v_p(x) \\neq v_p(y) \\implies v_p(x+y) = \\min$', tone: 'green', tag: 'strict-eq' }],
+      },
+      {
+        label: '3. Lift from ℤ to arbitrary rationals via a common denominator z',
+        math: ['a = \\frac{x}{z},\\; b = \\frac{y}{z} \\implies v_p(a + b) = v_p(x + y) - v_p(z) \\ge \\min\\bigl(v_p(x), v_p(y)\\bigr) - v_p(z) = \\min\\bigl(v_p(a), v_p(b)\\bigr)'],
+        note: 'If $v_p(a) \\neq v_p(b)$, then $v_p(x) \\neq v_p(y)$, so equality holds in the middle step too. This also proves $\\mathbb{Z}_{(p)}$ is closed under addition and forms a subring of $\\mathbb{Q}$!',
+        tag: 'lift-q',
+        chips: [{ text: '$\\mathbb{Z}_{(p)}$ is a subring of $\\mathbb{Q}$', tone: 'gold', tag: 'lift-q' }],
+      },
+    ],
+    pitfall:
+      'Never claim $v_p(a + b) = \\min(v_p(a), v_p(b))$ when $v_p(a) = v_p(b)$! Equal valuations allow leading $p$-free parts to cancel mod $p$, causing a valuation jump (e.g., $v_2(3 + 5) = 3 > 0$).',
+    takeaway:
+      'In the $p$-adic world, two numbers of DIFFERENT valuations NEVER cancel; the smaller valuation strictly locks the valuation of their sum or difference.',
+    refs: ['def-8.1', 'thm-8.2', 'lem-8.4'],
+  },
+  {
+    id: 'lem-8.4',
+    chapter: 8,
+    badge: 'Lem 8.4',
+    title: 'Unique Minimum Principle',
+    kind: 'Lem',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    bookFigure: 'Fig 8.1 · Unique Minimum Principle on O₄ (p = 3)',
+    page: 285,
+    statement:
+      'Let $a_1, a_2, \\dots, a_m \\in \\mathbb{Q}$ and let $p$ be a prime. If there exists a unique index $i_0 \\in \\{1, \\dots, m\\}$ such that $v_p(a_{i_0}) < v_p(a_i)$ for all $i \\neq i_0$, then $v_p(a_1 + a_2 + \\dots + a_m) = v_p(a_{i_0})$. In particular, if $v_p(a_{i_0}) < 0$, then $a_1 + \\dots + a_m \\notin \\mathbb{Z}$ (and indeed $\\notin \\mathbb{Z}_{(p)}$).',
+    keyIdea:
+      'Bundle all remaining $m - 1$ terms into a single sum $B = \\sum_{i \\neq i_0} a_i$: by Thm 8.3, $v_p(B) \\ge \\min_{i \\neq i_0} v_p(a_i) > v_p(a_{i_0})$, so the strict-equality case of Thm 8.3 locks $v_p(a_{i_0} + B) = v_p(a_{i_0})$!',
+    steps: [
+      {
+        label: '1. Group all non-minimal terms into B and bound vₚ(B)',
+        math: ['B := \\sum_{i \\neq i_0} a_i \\implies v_p(B) \\ge \\min_{i \\neq i_0} v_p(a_i) > v_p(a_{i_0})'],
+        note: 'Applying Thm 8.3 inductively to the $m - 1$ terms in $B$ ensures $v_p(B)$ cannot drop below $\\min_{i \\neq i_0} v_p(a_i)$, which is strictly larger than $v_p(a_{i_0})$.',
+        isKeyManipulation: true,
+        tag: 'bundle-b',
+        chips: [{ text: '$v_p(B) > v_p(a_{i_0})$', tone: 'blue', tag: 'bundle-b' }],
+      },
+      {
+        label: '2. Fire strict ultrametric equality on aᵢ₀ + B',
+        math: ['v_p(a_{i_0}) \\neq v_p(B) \\implies v_p(a_1 + \\dots + a_m) = v_p(a_{i_0} + B) = \\min\\bigl(v_p(a_{i_0}), v_p(B)\\bigr) = v_p(a_{i_0})'],
+        note: 'No matter how wildly the terms in $B$ cancel among themselves, their combined valuation stays strictly above $v_p(a_{i_0})$, so the unique minimum dominates unconditionally!',
+        isKeyManipulation: true,
+        tag: 'lock-min',
+        chips: [{ text: '$v_p(\\sum a_i) = v_p(a_{i_0})$', tone: 'green', tag: 'lock-min' }],
+      },
+      {
+        label: '3. Immediate non-integrality corollary when vₚ(aᵢ₀) < 0',
+        math: ['v_p(a_{i_0}) < 0 \\implies v_p\\!\\left(\\sum_{i=1}^m a_i\\right) < 0 \\implies \\sum_{i=1}^m a_i \\notin \\mathbb{Z}_{(p)} \\supseteq \\mathbb{Z}'],
+        note: 'Every integer $z \\in \\mathbb{Z}$ satisfies $v_p(z) \\ge 0$, so a single negative unique minimum instantly kills integrality (driving WE 8.13, Lem 8.8, L1.5, L2.3, and L3.1!).',
+        tag: 'non-int',
+        chips: [{ text: 'Unique $v_p < 0 \\implies \\text{sum} \\notin \\mathbb{Z}$', tone: 'gold', tag: 'non-int' }],
+      },
+    ],
+    takeaway:
+      'The Unique Minimum Principle is one of the sharpest weapons in all of number theory: isolate a single term with strictly lowest $v_p$, and it locks the valuation of the entire sum in two lines!',
+    refs: ['thm-8.3', 'lem-8.8', 'we-8.13', 'l1.5', 'l2.3', 'l3.1'],
+  },
+  {
+    id: 'thm-8.5',
+    chapter: 8,
+    badge: 'Thm 8.5',
+    title: "Legendre's Formula (Both Forms)",
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'live',
+    liveModuleId: 'legendre-kummer',
+    priority: 'essential',
+    bookFigure: 'Fig 8.2 · Layer-Cake Indicator Matrix for v₂(12!) = 10',
+    page: 286,
+    statement:
+      'Let $p$ be a prime and let $n \\in \\mathbb{Z}_{>0}$. Write the base-$p$ expansion of $n$ (Thm 3.1) as $n = \\sum_{i=0}^m d_i p^i$ ($0 \\le d_i \\le p - 1,\\; d_m > 0$), and let $S_p(n) := \\sum_{i=0}^m d_i$ denote the sum of its base-$p$ digits. Then $v_p(n!) = \\sum_{k=1}^\\infty \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\sum_{k=1}^{\\lfloor \\log_p n \\rfloor} \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\frac{n - S_p(n)}{p - 1}$. (By convention $0! = 1$, so both formulas also yield $v_p(0!) = 0$.)',
+    keyIdea:
+      'Double-count the $m \\times n$ indicator matrix $x_{k,j} \\in \\{0, 1\\}$ ($x_{k,j} = 1$ iff $p^k \\mid j$) by columns ($v_p(n!)$) vs. rows ($\\sum \\lfloor n/p^k \\rfloor$), then strip base-$p$ digit tails to telescope $\\sum \\lfloor n/p^k \\rfloor$ into $\\frac{n - S_p(n)}{p - 1}$!',
+    whyItWorks:
+      'To count how many factors of $p$ hide inside $1 \\cdot 2 \\cdots n$, ask everyone to raise one hand if they are divisible by $p$ ($\\lfloor n/p \\rfloor$ hands), a second hand if divisible by $p^2$ ($\\lfloor n/p^2 \\rfloor$ hands), and so on. Summing hands row-by-row gives Legendre’s formula instantly, without ever factoring a single number!',
+    steps: [
+      {
+        label: '1. Build the m × n prime-power indicator matrix M = (xₖ,ⱼ)',
+        math: [
+          'm := \\lfloor \\log_p n \\rfloor \\qquad (1 \\le k \\le m,\\; 1 \\le j \\le n)',
+          'x_{k,j} := \\begin{cases} 1 & \\text{if } p^k \\mid j, \\\\ 0 & \\text{otherwise} \\end{cases}',
+        ],
+        note: 'For $n < p$, no integer $\\le n$ is divisible by $p$ so both sides equal $0$; for $n \\ge p$, every $j \\le n$ satisfies $v_p(j) \\le m$, so our $m \\times n$ table captures every factor of $p$ inside $n!$.',
+        tag: 'matrix-def',
+        chips: [{ text: '$x_{k,j} = 1$ iff $p^k \\mid j$', tone: 'blue', tag: 'matrix-def' }],
+      },
+      {
+        label: '2. Sum M by columns vs. rows (Layer-Cake Double Counting)',
+        math: [
+          '\\sum_{j=1}^n \\sum_{k=1}^m x_{k,j} = \\sum_{j=1}^n v_p(j) = v_p(n!)',
+          '\\sum_{k=1}^m \\sum_{j=1}^n x_{k,j} = \\sum_{k=1}^m \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\sum_{k=1}^\\infty \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor',
+        ],
+        note: 'Column $j$ holds $v_p(j)$ ones; row $k$ counts multiples of $p^k$ in $\\{1, \\dots, n\\}$, which is $\\lfloor n/p^k \\rfloor$ (and vanishes for $k > m$). Also gives the recursion $v_p(n!) = \\lfloor n/p \\rfloor + v_p(\\lfloor n/p \\rfloor!)$.',
+        isKeyManipulation: true,
+        tag: 'layer-cake',
+        chips: [{ text: '$v_p(n!) = \\sum_{k \\ge 1} \\lfloor n/p^k \\rfloor$', tone: 'green', tag: 'layer-cake' }],
+      },
+      {
+        label: '3. Collapse to the base-p digit-sum formula (n − Sₚ(n))/(p − 1)',
+        math: [
+          '\\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\sum_{i=k}^m d_i p^{i-k} \\implies v_p(n!) = \\sum_{i=1}^m d_i \\sum_{k=1}^i p^{i-k}',
+          '= \\sum_{i=0}^m d_i \\frac{p^i - 1}{p - 1} = \\frac{n - S_p(n)}{p - 1}',
+        ],
+        note: 'Because $0 \\le \\sum_{i=0}^{k-1} d_i p^i \\le p^k - 1 < p^k$, taking the floor strips the low $k$ base-$p$ digits cleanly, and summing the geometric series yields $\\frac{n - S_p(n)}{p - 1}$!',
+        isKeyManipulation: true,
+        tag: 'digit-form',
+        chips: [{ text: '$v_p(n!) = \\frac{n - S_p(n)}{p - 1}$', tone: 'gold', tag: 'digit-form' }],
+      },
+    ],
+    altSolutions: [
+      {
+        title: 'Proof 2 · Base-p Digit-Sum Derivation in Detail',
+        summary: 'Explicitly prove the tail-stripping bound and swap summation order on 1 ≤ k ≤ i ≤ m.',
+        steps: [
+          {
+            label: '1. Split n/pᵏ into high integer digits and strict < 1 tail',
+            math: [
+              '\\frac{n}{p^k} = \\sum_{i=k}^m d_i p^{i-k} + \\frac{1}{p^k}\\sum_{i=0}^{k-1} d_i p^i',
+              '0 \\le \\sum_{i=0}^{k-1} d_i p^i \\le (p - 1)\\sum_{i=0}^{k-1} p^i = p^k - 1 < p^k',
+            ],
+            note: 'The tail fraction sits strictly in $[0, 1)$, so taking $\\lfloor \\cdot \\rfloor$ discards it identically: $\\lfloor n/p^k \\rfloor = \\sum_{i=k}^m d_i p^{i-k}$.',
+            isKeyManipulation: true,
+            tag: 'tail-strip',
+          },
+          {
+            label: '2. Swap 1 ≤ k ≤ i ≤ m and sum each geometric block',
+            math: [
+              'v_p(n!) = \\sum_{k=1}^m \\sum_{i=k}^m d_i p^{i-k} = \\sum_{i=1}^m d_i \\sum_{k=1}^i p^{i-k}',
+              '= \\sum_{i=1}^m d_i \\frac{p^i - 1}{p - 1}',
+            ],
+            note: 'Each digit $d_i$ in position $i$ contributes $d_i(1 + p + \\dots + p^{i-1}) = d_i \\frac{p^i - 1}{p - 1}$ across levels $k = 1, \\dots, i$.',
+            isKeyManipulation: true,
+            tag: 'swap-geom',
+          },
+          {
+            label: '3. Reinsert i = 0 and check v₂(12!) = 10 & v₅(100!) = 24',
+            math: [
+              '\\sum_{i=0}^m d_i \\frac{p^i - 1}{p - 1} = \\frac{n - S_p(n)}{p - 1}',
+              '12 = (1100)_2 \\implies \\frac{12 - 2}{1} = 10, \\quad 100 = (400)_5 \\implies \\frac{100 - 4}{4} = 24',
+            ],
+            note: 'Reinserting $i = 0$ is valid since $(p^0 - 1)/(p - 1) = 0$. At $p = 2$, memorize $v_2(n!) = n - S_2(n)$!',
+            tag: 'check-12',
+          },
+        ],
+      },
+    ],
+    takeaway:
+      'Keep BOTH forms of Legendre at your fingertips: $\\sum \\lfloor n/p^k \\rfloor$ for quick numerical evaluations and inequalities, and $\\frac{n - S_p(n)}{p - 1}$ for inverse trailing-zero problems, binary bounds ($v_2(n!) = n - S_2(n)$), and Kummer’s Theorem!',
+    refs: ['ch3/thm-3.1', 'ch7/thm-7.4', 'thm-8.6', 'we-8.14', 'l1.1', 'l1.2'],
+  },
+  {
+    id: 'thm-8.6',
+    chapter: 8,
+    badge: 'Thm 8.6',
+    title: "Kummer's Theorem",
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'live',
+    liveModuleId: 'kummer-carries',
+    priority: 'essential',
+    bookFigure: 'Fig 8.3 · Kummer Carry Engine on C(100, 37) in Bases 2 and 5',
+    page: 288,
+    statement:
+      'Let $p$ be a prime and let $m, n \\in \\mathbb{Z}_{\\ge 0}$. Then $v_p\\!\\binom{m + n}{m}$ equals the exact number of carries that occur when adding $m$ and $n$ in base $p$. Equivalently, $v_p\\!\\binom{m + n}{m} = \\frac{S_p(m) + S_p(n) - S_p(m + n)}{p - 1}$. (Equivalently, for $0 \\le k \\le N$, $v_p\\!\\binom{N}{k}$ equals the number of carries in $k + (N - k)$, or the number of borrows when subtracting $N - k$ in base $p$.)',
+    keyIdea:
+      'Plug Legendre’s digit-sum formula (Thm 8.5) into $\\binom{m+n}{m} = \\frac{(m+n)!}{m!\\,n!}$ so $(m + n) - m - n$ cancels completely, then sum the column-by-column base-$p$ addition equations $a_i + b_i + c_{i-1} = s_i + p c_i$!',
+    whyItWorks:
+      'Every time you carry a $1$ while adding $m + n$ in base $p$, you trade $p$ units in one column for $1$ unit in the next, shrinking the digit sum by exactly $(p - 1)$. That is why $(S_p(m) + S_p(n) - S_p(m+n))/(p-1)$ literally counts the exact number of carries!',
+    steps: [
+      {
+        label: '1. Substitute Legendre’s digit-sum formula into C(m + n, m)',
+        math: ['v_p\\!\\binom{m + n}{m} = v_p((m + n)!) - v_p(m!) - v_p(n!) = \\frac{(m + n - S_p(m+n)) - (m - S_p(m)) - (n - S_p(n))}{p - 1} = \\frac{S_p(m) + S_p(n) - S_p(m + n)}{p - 1}'],
+        note: 'The linear terms $m + n - m - n$ vanish identically, leaving only the base-$p$ digit-sum defect divided by $p - 1$!',
+        isKeyManipulation: true,
+        tag: 'kum-digit',
+        chips: [{ text: '$v_p\\binom{m+n}{m} = \\frac{S_p(m)+S_p(n)-S_p(m+n)}{p-1}$', tone: 'blue', tag: 'kum-digit' }],
+      },
+      {
+        label: '2. Write the base-p column addition equations with carries cᵢ ∈ {0, 1}',
+        math: ['a_i + b_i + c_{i-1} = s_i + p\\,c_i \\qquad (0 \\le s_i \\le p - 1,\\; c_{-1} = 0,\\; c_i \\in \\{0, 1\\})'],
+        note: 'Let $r$ be the highest base-$p$ digit index of $m$ and $n$ (padding shorter expansions with $0$). Inductively, $a_i + b_i + c_{i-1} \\le (p-1) + (p-1) + 1 = 2p - 1 < 2p$, so every carry is strictly $0$ or $1$; at top position $r + 1$, $a_{r+1} = b_{r+1} = 0$ gives $s_{r+1} = c_r \\in \\{0, 1\\}$ and $c_{r+1} = 0$.',
+        tag: 'col-carry',
+        chips: [{ text: '$a_i + b_i + c_{i-1} = s_i + p c_i$', tone: 'green', tag: 'col-carry' }],
+      },
+      {
+        label: '3. Sum over i = 0..r + 1 to identify digit defect with carry count',
+        math: ['S_p(m) + S_p(n) + \\sum_{i=0}^r c_i = S_p(m + n) + p\\sum_{i=0}^r c_i \\implies \\frac{S_p(m) + S_p(n) - S_p(m + n)}{p - 1} = \\sum_{i=0}^r c_i'],
+        note: 'Because $c_{-1} = c_{r+1} = 0$, both carry sums equal $\\sum_{i=0}^r c_i$. Check on $\\binom{10}{3} = 120 = 2^3 \\cdot 3 \\cdot 5$: carries in $3 + 7$ give $3$ (base 2), $1$ (base 3), $1$ (base 5)!',
+        isKeyManipulation: true,
+        tag: 'carry-eq',
+        chips: [{ text: '$v_p\\binom{m+n}{m} = \\#$ base-$p$ carries', tone: 'gold', tag: 'carry-eq' }],
+      },
+    ],
+    takeaway:
+      'Kummer’s Theorem lets you read off $v_p\\!\\binom{N}{k}$ visually by adding $k + (N - k)$ in base $p$, and instantaneously explains Lucas’s Theorem ($p \\nmid \\binom{N}{k} \\iff$ zero carries $\\iff k_i \\le N_i$ for all $i$)!',
+    refs: ['ch3/thm-3.9', 'ch5/thm-5.13', 'thm-8.5', 'we-8.16', 'l1.3', 'l3.2'],
+  },
+  {
+    id: 'lem-8.7',
+    chapter: 8,
+    badge: 'Lem 8.7',
+    title: 'Baseline Valuation: Coprime Exponent (p ∤ n)',
+    kind: 'Lem',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    page: 290,
+    statement:
+      'Let $p$ be any prime (including $p = 2$), let $x, y \\in \\mathbb{Z}$ satisfy $p \\mid x - y$ and $p \\nmid x, p \\nmid y$, and let $n \\in \\mathbb{Z}_{>0}$ satisfy $p \\nmid n$. Then $v_p(x^n - y^n) = v_p(x - y)$. (Similarly, if $n$ is odd and $p \\mid x + y$ with $p \\nmid x, y$ and $p \\nmid n$, then $v_p(x^n + y^n) = v_p(x + y)$.)',
+    keyIdea:
+      'Factor $x^n - y^n = (x - y)\\sum_{j=0}^{n-1} x^{n-1-j} y^j$: since $x \\equiv y \\pmod{p}$, the cofactor reduces to $n x^{n-1} \\not\\equiv 0 \\pmod{p}$, contributing valuation $0$!',
+    steps: [
+      {
+        label: '1. Factor out (x − y) and reduce the geometric cofactor mod p',
+        math: ['x^n - y^n = (x - y)\\sum_{j=0}^{n-1} x^{n-1-j} y^j, \\qquad x \\equiv y \\pmod{p} \\implies \\sum_{j=0}^{n-1} x^{n-1-j} y^j \\equiv n x^{n-1} \\pmod{p}'],
+        note: 'Because $x \\equiv y \\pmod{p}$, every single one of the $n$ monomials $x^{n-1-j} y^j$ collapses to $x^{n-1} \\pmod{p}$, so their sum is just $n$ identical copies of $x^{n-1}$!',
+        isKeyManipulation: true,
+        tag: 'cofactor-modp',
+        chips: [{ text: '$\\sum x^{n-1-j} y^j \\equiv n x^{n-1} \\pmod p$', tone: 'blue', tag: 'cofactor-modp' }],
+      },
+      {
+        label: '2. Coprimality p ∤ n and p ∤ x forces cofactor valuation = 0',
+        math: ['p \\nmid n,\\; p \\nmid x \\implies n x^{n-1} \\not\\equiv 0 \\pmod{p} \\implies v_p\\!\\left(\\sum_{j=0}^{n-1} x^{n-1-j} y^j\\right) = 0'],
+        note: 'Notice this works for EVERY prime $p$, including $p = 2$ (where $2 \\nmid n$ means $n$ is odd)!',
+        tag: 'val-zero',
+        chips: [{ text: '$v_p(\\text{cofactor}) = 0$', tone: 'green', tag: 'val-zero' }],
+      },
+      {
+        label: '3. Apply additivity and substitute y ↦ −y for odd-n sums',
+        math: ['v_p(x^n - y^n) = v_p(x - y) + 0 = v_p(x - y); \\qquad n \\text{ odd} \\implies v_p(x^n + y^n) = v_p(x^n - (-y)^n) = v_p(x + y)'],
+        note: 'Thus any factor of the exponent $n$ that is coprime to $p$ can be stripped off immediately without changing $v_p$!',
+        isKeyManipulation: true,
+        tag: 'strip-coprime',
+        chips: [{ text: '$p \\nmid n \\implies v_p(x^n \\mp y^n) = v_p(x \\mp y)$', tone: 'gold', tag: 'strip-coprime' }],
+      },
+    ],
+    takeaway:
+      'In LTE, the coprime-to-$p$ part of $n$ is completely invisible to $v_p$; it strips away in one step for ALL primes including $p = 2$!',
+    refs: ['thm-8.2', 'lem-8.8', 'thm-8.9', 'thm-8.10'],
+  },
+  {
+    id: 'lem-8.8',
+    chapter: 8,
+    badge: 'Lem 8.8',
+    title: 'Fundamental Lifting Step: vₚ(xᵖ − yᵖ) = vₚ(x − y) + 1 for Odd p',
+    kind: 'Lem',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    bookFigure: 'Fig 8.4 · Odd Prime Unique Min vs. p = 2 Lifting Tie at v₂(x − y) = 1',
+    page: 290,
+    statement:
+      'Let $p$ be an odd prime, and let $x, y \\in \\mathbb{Z}$ satisfy $p \\mid x - y$ and $p \\nmid x, p \\nmid y$. Then $v_p(x^p - y^p) = v_p(x - y) + 1$.',
+    keyIdea:
+      'Write $x = y + d$ ($a = v_p(d) \\ge 1$) and expand $(y + d)^p - y^p = p y^{p-1} d + \\sum_{k=2}^{p-1} \\binom{p}{k} y^{p-k} d^k + d^p$: the $k = 1$ term has valuation $a + 1$, while EVERY higher term has valuation $\\ge a + 2$ because $p \\ge 3$ forces $pa \\ge 3a \\ge a + 2$!',
+    steps: [
+      {
+        label: '1. Substitute x = y + d (a = vₚ(d) ≥ 1) and expand binomially',
+        math: ['d := x - y,\\; a := v_p(d) \\ge 1 \\implies x^p - y^p = (y + d)^p - y^p = p y^{p-1} d + \\sum_{k=2}^{p-1} \\binom{p}{k} y^{p-k} d^k + d^p'],
+        note: 'If $x = y$, both sides are $+\\infty$. For $x \\neq y$, we evaluate $v_p$ of every term on the right-hand side.',
+        tag: 'binom-exp',
+        chips: [{ text: '$x = y + d,\\; v_p(d) = a \\ge 1$', tone: 'blue', tag: 'binom-exp' }],
+      },
+      {
+        label: '2. Compare valuations: k = 1 gives a + 1, while k ≥ 2 all give ≥ a + 2',
+        math: [
+          'k = 1: \\quad v_p(p y^{p-1} d) = 1 + 0 + a = a + 1',
+          '2 \\le k \\le p - 1: \\quad v_p\\!\\left(\\binom{p}{k} y^{p-k} d^k\\right) \\ge 1 + ka \\ge 1 + 2a \\ge a + 2',
+          'k = p \\; (p \\ge 3!): \\quad v_p(d^p) = pa \\ge 3a \\ge a + 2',
+        ],
+        note: 'Since $p \\mid \\binom{p}{k}$ for $1 \\le k \\le p - 1$ and $p \\nmid y$, the middle terms exceed $a + 1$; and **oddness $p \\ge 3$** guarantees $v_p(d^p) = pa \\ge 3a \\ge a + 2$!',
+        isKeyManipulation: true,
+        tag: 'term-vals',
+        chips: [{ text: '$k=1: a+1$ vs. $k \\ge 2: \\ge a+2$', tone: 'green', tag: 'term-vals' }],
+      },
+      {
+        label: '3. Unique Minimum Principle locks vₚ(xᵖ − yᵖ) = a + 1',
+        math: ['v_p(x^p - y^p) = a + 1 = v_p(x - y) + 1'],
+        note: 'By the Unique Minimum Principle (Lem 8.4), the lone term $k = 1$ with valuation $a + 1$ strictly beats every $k \\ge 2$ term ($\\ge a + 2$), locking $v_p(x^p - y^p) = a + 1$ with zero cancellation!',
+        isKeyManipulation: true,
+        tag: 'lift-plus1',
+        chips: [{ text: '$v_p(x^p - y^p) = v_p(x - y) + 1$', tone: 'gold', tag: 'lift-plus1' }],
+      },
+    ],
+    pitfall:
+      'Why does $p = 2$ break this proof at $a = 1$? For $p = 2$, $(y+d)^2 - y^2 = 2yd + d^2$: when $a = v_2(d) = 1$, $v_2(2yd) = 2$ TIES $v_2(d^2) = 2$, letting $v_2(3^2 - 1^2) = 3 \\neq 2$ jump! Once $a \\ge 2$ ($4 \\mid x - y$), $2a \\ge a + 2 > a + 1$ breaks the tie and restores $+1$ lifting!',
+    takeaway:
+      'Every extra factor of an odd prime $p$ in the exponent lifts $v_p(x^n - y^n)$ by EXACTLY $+1$, and seeing where $p \\ge 3$ enters ($pa \\ge a + 2$) explains why $4 \\mid x - y$ is the exact repair for $p = 2$!',
+    refs: ['lem-8.4', 'lem-8.7', 'thm-8.9', 'thm-8.10'],
+  },
+  {
+    id: 'thm-8.9',
+    chapter: 8,
+    badge: 'Thm 8.9',
+    title: 'Lifting the Exponent (LTE) Lemma for Odd Primes',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'live',
+    liveModuleId: 'lte-tower',
+    priority: 'essential',
+    bookFigure: 'Fig 8.5 · Complete LTE Decision Flowchart (Odd Primes & p = 2)',
+    page: 292,
+    statement:
+      'Let $p$ be an odd prime ($p \\ge 3$), let $x, y \\in \\mathbb{Z}$ be integers not divisible by $p$ ($p \\nmid x,\\; p \\nmid y$), and let $n \\in \\mathbb{Z}_{>0}$. (1) Difference Form: If $p \\mid x - y$, then $v_p(x^n - y^n) = v_p(x - y) + v_p(n)$. (2) Sum Form ($n$ odd): If $n$ is odd and $p \\mid x + y$, then $v_p(x^n + y^n) = v_p(x + y) + v_p(n)$.',
+    keyIdea:
+      'Factor $n = p^e m$ with $p \\nmid m$: strip the coprime exponent $m$ via Lem 8.7, then apply the fundamental $+1$ lifting step (Lem 8.8) $e = v_p(n)$ times by induction!',
+    whyItWorks:
+      'Think of $v_p(x^n - y^n)$ as a staircase: any factor of $n$ coprime to $p$ adds zero extra factors of $p$, while every factor of $p$ inside $n$ boosts the $p$-adic valuation by exactly $+1$ step; so the total height is simply your starting floor $v_p(x - y)$ plus the number of steps $v_p(n)$!',
+    steps: [
+      {
+        label: '1. Factor n = pᵉm (p ∤ m) and strip m via Lem 8.7',
+        math: ['n = p^e m \\; (e = v_p(n),\\; p \\nmid m) \\implies v_p(x^n - y^n) = v_p\\!\\left((x^{p^e})^m - (y^{p^e})^m\\right) = v_p(x^{p^e} - y^{p^e})'],
+        note: 'Since $x \\equiv y \\pmod{p}$, we also have $x^{p^e} \\equiv y^{p^e} \\pmod{p}$ and $p \\nmid x^{p^e}, y^{p^e}$, so Lem 8.7 strips $m$ cleanly.',
+        tag: 'strip-m',
+        chips: [{ text: '$v_p(x^n - y^n) = v_p(x^{p^e} - y^{p^e})$', tone: 'blue', tag: 'strip-m' }],
+      },
+      {
+        label: '2. Induct on k = 0..e using Lem 8.8 (+1 per factor of p)',
+        math: ['v_p(x^{p^{k+1}} - y^{p^{k+1}}) = v_p\\!\\left((x^{p^k})^p - (y^{p^k})^p\\right) = v_p(x^{p^k} - y^{p^k}) + 1 = v_p(x - y) + k + 1'],
+        note: 'At $k = 0$ the identity is tautological; setting $k = e = v_p(n)$ gives $v_p(x^n - y^n) = v_p(x - y) + v_p(n)$!',
+        isKeyManipulation: true,
+        tag: 'induct-e',
+        chips: [{ text: '$v_p(x^n - y^n) = v_p(x - y) + v_p(n)$', tone: 'green', tag: 'induct-e' }],
+      },
+      {
+        label: '3. Sum form via y ↦ −y (odd n only!) & precondition fallback',
+        math: [
+          'n \\text{ odd},\\; p \\mid x + y \\implies v_p(x^n + y^n) = v_p\\bigl(x^n - (-y)^n\\bigr) = v_p(x + y) + v_p(n)',
+          '\\text{Fallback when } p \\nmid x - y: \\; d = \\operatorname{ord}_p(xy^{-1}); \\; d \\nmid n \\Rightarrow v_p = 0, \\text{ else lift } (x^d)^{n/d} - (y^d)^{n/d}',
+        ],
+        note: 'Checks: $v_3(10^{27} - 1) = 2 + 3 = 5$; $v_5(3^{100} + 2^{100}) = 0$ (even $n$!); $v_5(3^{12} - 1) = v_5(81^3 - 1) = v_5(80) + v_5(3) = 1$.',
+        isKeyManipulation: true,
+        tag: 'sum-fallback',
+        chips: [{ text: 'Sum LTE requires ODD $n$!', tone: 'gold', tag: 'sum-fallback' }],
+      },
+    ],
+    pitfall:
+      'Two lethal traps: (1) NEVER apply Sum-LTE when $n$ is even ($3^{100} + 2^{100} \\equiv 2 \\cdot 2^{100} \\not\\equiv 0 \\pmod 5$, so $v_5 = 0$!); (2) NEVER apply LTE when $p \\nmid x - y$ (regroup by $d = \\operatorname{ord}_p(xy^{-1})$ first!).',
+    takeaway:
+      'Always run the 3-point checklist before firing odd-prime LTE: (i) $p \\ge 3$, (ii) $p \\nmid x, y$, (iii) $p \\mid x - y$ (or $p \\mid x + y$ with $n$ **odd**)!',
+    refs: ['lem-8.7', 'lem-8.8', 'thm-8.10', 'we-8.17', 'l1.4', 'l3.3', 'l3.5'],
+  },
+  {
+    id: 'thm-8.10',
+    chapter: 8,
+    badge: 'Thm 8.10',
+    title: 'LTE Lemma for p = 2',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    bookFigure: 'Fig 8.5 · Complete LTE Decision Flowchart (p = 2 Branches)',
+    page: 293,
+    statement:
+      'Let $x, y \\in \\mathbb{Z}$ be odd integers ($2 \\nmid x,\\; 2 \\nmid y$) and let $n \\in \\mathbb{Z}_{>0}$. (1) Strong Condition ($4 \\mid x - y$): If $4 \\mid x - y$, then $v_2(x^n - y^n) = v_2(x - y) + v_2(n)$. (2) General Even-$n$ Formula: If $n$ is even, then (regardless of whether $4 \\mid x - y$) $v_2(x^n - y^n) = v_2(x - y) + v_2(x + y) + v_2(n) - 1$. (3) Odd-$n$ Cases: If $n$ is odd, then $v_2(x^n - y^n) = v_2(x - y)$ and $v_2(x^n + y^n) = v_2(x + y)$. (4) Even-$n$ Sum Trap: If $n$ is even, then $x^n + y^n \\equiv 2 \\pmod{4}$, so $v_2(x^n + y^n) = 1$.',
+    keyIdea:
+      'For odd $n$, Lem 8.7 locks $v_2$ immediately; when $4 \\mid x - y$, $v_2(x + y) = 1$ gives a clean $+1$ lift on squaring; and for ANY even $n = 2k$, squaring to $(x^2)^k - (y^2)^k$ automatically forces $8 \\mid x^2 - y^2$, reducing directly to the strong case!',
+    steps: [
+      {
+        label: '1. Odd-n cases follow directly from Lem 8.7',
+        math: ['n \\text{ odd } (2 \\nmid n),\\; x, y \\text{ odd} \\implies v_2(x^n - y^n) = v_2(x - y), \\qquad v_2(x^n + y^n) = v_2(x + y)'],
+        note: 'When $n$ is odd, $2 \\nmid n$ and $2 \\mid (x - y)$, so Lemma 8.7 applies verbatim to $(x, y)$, and substituting $y \\mapsto -y$ handles the sum $x^n + y^n$ simultaneously!',
+        tag: 'p2-odd',
+        chips: [{ text: 'Odd $n$: $v_2(x^n \\mp y^n) = v_2(x \\mp y)$', tone: 'blue', tag: 'p2-odd' }],
+      },
+      {
+        label: '2. Strong condition 4 | x − y restores exact +1 squaring lift',
+        math: ['4 \\mid x - y \\implies x + y \\equiv 2y \\equiv 2 \\pmod{4} \\implies v_2(x^2 - y^2) = v_2(x - y) + 1 \\implies v_2(x^n - y^n) = v_2(x - y) + v_2(n)'],
+        note: 'Since $4 \\mid x - y$ implies $4 \\mid x^2 - y^2$, induction on $e = v_2(n)$ gives $v_2(x^{2^e} - y^{2^e}) = v_2(x - y) + e$, and stripping the odd factor $m = n/2^e$ via Step 1 finishes Part (1)!',
+        isKeyManipulation: true,
+        tag: 'p2-strong',
+        chips: [{ text: '$4 \\mid x-y \\implies v_2(x^n-y^n) = v_2(x-y)+v_2(n)$', tone: 'green', tag: 'p2-strong' }],
+      },
+      {
+        label: '3. General even n = 2k lifts via (x²)ᵏ − (y²)ᵏ (where 8 | x² − y²)',
+        math: ['n = 2k \\implies 4 \\mid x^2 - y^2 \\implies v_2(x^n - y^n) = v_2\\!\\left((x^2)^k - (y^2)^k\\right) = v_2(x^2 - y^2) + v_2(k) = v_2(x - y) + v_2(x + y) + v_2(n) - 1'],
+        note: 'Notice this single formula covers BOTH $4 \\mid x - y$ (where $v_2(x+y) = 1$ cancels $-1$) and $4 \\nmid x - y$ (where $v_2(x-y) = 1$, leaving $v_2(x+y) + v_2(n)$)!',
+        isKeyManipulation: true,
+        tag: 'p2-even',
+        chips: [{ text: 'Even $n$: $v_2(x-y)+v_2(x+y)+v_2(n)-1$', tone: 'gold', tag: 'p2-even' }],
+      },
+      {
+        label: '4. Even-n sum trap: x²ᵏ + y²ᵏ ≡ 1 + 1 = 2 (mod 4) never lifts',
+        math: ['n = 2k \\implies (x^k)^2 \\equiv (y^k)^2 \\equiv 1 \\pmod{4} \\implies x^n + y^n \\equiv 2 \\pmod{4} \\implies v_2(x^n + y^n) = 1'],
+        note: 'For odd $x, y$ and even $n$, $x^n + y^n$ is NEVER divisible by $4$, e.g. $v_2(3^6 + 1^6) = 1$ and $v_2(5^{24} + 3^{24}) = 1$!',
+        tag: 'p2-sum-trap',
+        chips: [{ text: 'Even $n$ sum: $v_2(x^n + y^n) = 1$ always!', tone: 'red', tag: 'p2-sum-trap' }],
+      },
+    ],
+    takeaway:
+      'At $p = 2$, branch on parity of $n$ FIRST: odd $n$ never lifts ($v_2(x \\mp y)$); even-$n$ sums freeze at $v_2 = 1$; even-$n$ differences always obey $v_2(x - y) + v_2(x + y) + v_2(n) - 1$!',
+    refs: ['lem-8.7', 'lem-8.8', 'thm-8.9', 'we-8.18', 'we-8.19', 'l1.4', 'l3.4'],
+  },
+  {
+    id: 'thm-8.11',
+    chapter: 8,
+    badge: 'Thm 8.11',
+    title: "Zsigmondy's Theorem on Primitive Prime Divisors",
+    kind: 'Thm',
+    stage: 'L3',
+    mode: 'algebraic',
+    priority: 'essential',
+    bookFigure: 'Fig 8.6 · Zsigmondy Primitive Prime Birth Chart for 2ⁿ − 1 and 2ⁿ + 1',
+    page: 295,
+    statement:
+      'Let $a > b \\ge 1$ be coprime integers ($\\gcd(a, b) = 1$) and let $n \\ge 2$. A prime $p$ is a primitive prime divisor of $a^n - b^n$ (resp. $a^n + b^n$) if $p \\mid a^n - b^n$ (resp. $p \\mid a^n + b^n$) and $p \\nmid a^k - b^k$ (resp. $p \\nmid a^k + b^k$) for every $1 \\le k < n$. (1) Difference Form ($a^n - b^n$): Exists EXCEPT in precisely two cases: $(a, b, n) = (2, 1, 6)$, or $n = 2$ with $a + b = 2^k$ ($k \\ge 2$). (2) Sum Form ($a^n + b^n$): Exists EXCEPT in the single case $(a, b, n) = (2, 1, 3)$. (3) Order & Congruence Bonus: Every primitive prime divisor $p$ of $a^n - b^n$ satisfies $p \\nmid b$, $\\operatorname{ord}_p(ab^{-1}) = n$, and $p \\equiv 1 \\pmod{n}$; every primitive prime divisor $p$ of $a^n + b^n$ is odd, satisfies $\\operatorname{ord}_p(ab^{-1}) = 2n$, and $p \\equiv 1 \\pmod{2n}$.',
+    keyIdea:
+      'Multiplicative order locks $\\operatorname{ord}_p(ab^{-1}) = n$ (or $2n$ for sums), forcing $p \\equiv 1 \\pmod{n}$ (or $\\pmod{2n}$); primitive primes of $a^n + b^n$ coincide identically with primitive primes of $a^{2n} - b^{2n}$, arising inside the cyclotomic polynomial factors $\\Phi_n(a, b)$ (see Ch. 9 Thm 9.4)!',
+    steps: [
+      {
+        label: '1. Prove order & congruence bonus p ≡ 1 (mod n) for differences',
+        math: ['p \\mid a^n - b^n \\text{ primitive} \\implies p \\nmid b,\\quad \\operatorname{ord}_p(ab^{-1}) = n \\implies n \\mid (p - 1) \\iff p \\equiv 1 \\pmod{n}'],
+        note: 'If $p \\mid b$, then $p \\mid a^n$ contradicts $\\gcd(a, b) = 1$; if $(ab^{-1})^k \\equiv 1 \\pmod{p}$ for $1 \\le k < n$, then $p \\mid a^k - b^k$, contradicting primitivity.',
+        isKeyManipulation: true,
+        tag: 'ord-diff',
+        chips: [{ text: 'Diff primitive: $p \\equiv 1 \\pmod n$', tone: 'blue', tag: 'ord-diff' }],
+      },
+      {
+        label: '2. Prove p is odd and p ≡ 1 (mod 2n) for sums aⁿ + bⁿ (n ≥ 2)',
+        math: ['(ab^{-1})^n \\equiv -1 \\pmod{p} \\implies d = \\operatorname{ord}_p(ab^{-1}) \\mid 2n,\\; d \\nmid n \\implies d = 2k,\\; (ab^{-1})^k \\equiv -1 \\implies k = n \\implies p \\equiv 1 \\pmod{2n}'],
+        note: 'Notice $p = 2$ cannot be primitive for $a^n + b^n$ ($n \\ge 2$) because $2 \\mid a^n + b^n$ forces $a, b$ odd and hence $2 \\mid a + b$ at $k = 1$.',
+        tag: 'ord-sum',
+        chips: [{ text: 'Sum primitive: $p \\equiv 1 \\pmod{2n}$', tone: 'green', tag: 'ord-sum' }],
+      },
+      {
+        label: '3. Reduce Sum Form (2) directly to Difference Form (1) via a²ⁿ − b²ⁿ',
+        math: ['p \\text{ primitive for } a^n + b^n \\iff p \\text{ primitive for } a^{2n} - b^{2n} \\implies \\text{sole sum exception } (a, b, 2n) = (2, 1, 6) \\iff (a, b, n) = (2, 1, 3)'],
+        note: 'Because $2n \\ge 4$, the $n = 2$ difference exception NEVER occurs for sums (and directly at $n = 2$: if $a, b$ have opposite parity then $a^2 + b^2 \\ge 5$ is odd, while if both are odd then $a^2 + b^2 \\equiv 2 \\pmod{4}$ with $a^2 + b^2 \\ge 3^2 + 1^2 = 10$, so in both cases an odd prime divides $a^2 + b^2$ and cannot divide $a + b$ since $\\gcd(a^2+b^2, a+b) \\mid 2b^2$).',
+        isKeyManipulation: true,
+        tag: 'sum-to-diff',
+        chips: [{ text: 'Exceptions: $(2,1,6)$, $(n=2, a+b=2^k)$, sum $(2,1,3)$', tone: 'gold', tag: 'sum-to-diff' }],
+      },
+    ],
+    pitfall:
+      'NEVER forget Zsigmondy’s three exact exceptions: $(2, 1, 6)$ for $a^n - b^n$, $(n = 2, a + b = 2^k)$ for $a^n - b^n$, and $(2, 1, 3)$ for $a^n + b^n$. Olympiad Diophantine solutions hide inside those exact cases!',
+    takeaway:
+      'Whenever an exponential equation restricts $a^n \\pm b^n$ to a small finite set of primes, Zsigmondy instantly collapses $n$ to the small indices (plus the three exceptions) in two lines (see WE 8.19 & L3.4)!',
+    refs: ['we-8.19', 'l3.4'],
+  },
+  {
+    id: 'thm-8.13',
+    chapter: 8,
+    badge: 'Thm 8.13',
+    title: 'Bertrand’s Postulate via vₚ(C(2n, n)) & Kummer’s Carry Bound',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    page: 296,
+    source: 'Curriculum Pillar · Erdős 1932 Elementary Proof',
+    statement:
+      'For every positive integer $n \\ge 1$, there exists at least one prime $p$ satisfying $n < p \\le 2n$. (Equivalently, for every integer $n \\ge 2$, there is a prime strictly between $n$ and $2n$.)',
+    keyIdea:
+      'Compare the lower bound $\\binom{2n}{n} \\ge \\frac{4^n}{2n}$ against its prime factorization: Kummer’s carry bound caps every prime power at $p^{v_p} \\le 2n$, Erdős’s middle gap eliminates EVERY prime in $(\\frac{2}{3}n, n]$, and Chebyshev’s bound $\\prod_{p \\le x} p < 4^x$ forces a prime in $(n, 2n]$ for all $n \\ge 468$!',
+    whyItWorks:
+      'The central binomial coefficient $\\binom{2n}{n}$ grows like $4^n$, so it needs huge prime-power building blocks. Erdős’s miracle observation is that ALL primes between $\\frac{2}{3}n$ and $n$ cancel out completely from $\\binom{2n}{n}$, leaving the smaller primes far too weak to reach $4^n$ unless at least one fresh prime appears in $(n, 2n]$!',
+    steps: [
+      {
+        label: '1. Lower Bound C(2n, n) ≥ 4ⁿ / (2n) from the Binomial Sum',
+        math: [
+          '4^n = (1 + 1)^{2n} = 2 + \\sum_{k=1}^{2n-1} \\binom{2n}{k} \\le 2n \\binom{2n}{n} \\implies \\binom{2n}{n} \\ge \\frac{4^n}{2n} \\quad (n \\ge 1)',
+        ],
+        note: 'Among the $2n + 1$ terms of $(1 + 1)^{2n}$, the central binomial coefficient $\\binom{2n}{n}$ is the unique maximum, and the two endpoints $\\binom{2n}{0} + \\binom{2n}{2n} = 2 \\le \\binom{2n}{n}$ combine into one extra copy.',
+        tag: 'lower-bound',
+        chips: [{ text: '$\\binom{2n}{n} \\ge \\frac{4^n}{2n}$', tone: 'blue', tag: 'lower-bound' }],
+      },
+      {
+        label: '2. Cap Every Prime Power at 2n and Clear the Middle Gap (2n/3, n]',
+        math: [
+          'v_p\\!\\binom{2n}{n} = \\sum_{j=1}^{\\lfloor \\log_p(2n) \\rfloor} \\underbrace{\\left(\\left\\lfloor \\frac{2n}{p^j} \\right\\rfloor - 2\\left\\lfloor \\frac{n}{p^j} \\right\\rfloor\\right)}_{\\in \\{0, 1\\}} \\le \\lfloor \\log_p(2n) \\rfloor \\implies p^{v_p\\binom{2n}{n}} \\le 2n',
+          '\\frac{2}{3}n < p \\le n \\; (n \\ge 3): \\quad 2p \\le 2n < 3p \\implies v_p\\!\\binom{2n}{n} = \\left\\lfloor \\frac{2n}{p} \\right\\rfloor - 2\\left\\lfloor \\frac{n}{p} \\right\\rfloor = 2 - 2 = 0',
+        ],
+        note: 'By Legendre (Thm 8.5) and Kummer (Thm 8.6), each carry bit is $0$ or $1$, so every prime power dividing $\\binom{2n}{n}$ is at most $2n$ and every prime $p > \\sqrt{2n}$ appears at most to the first power. For $n \\ge 3$ and $p \\in (\\frac{2}{3}n, n]$, we have $p^2 > 2n$ ($p^2 > \\frac{4}{9}n^2 > 2n$ for $n \\ge 5$, and $3^2 = 9 > 2n$ for $n = 3, 4$), so no $j \\ge 2$ term occurs and NO prime in $(\\frac{2}{3}n, n]$ divides $\\binom{2n}{n}$ at all!',
+        isKeyManipulation: true,
+        tag: 'erdos-gap',
+        chips: [
+          { text: '$p^{v_p} \\le 2n$', tone: 'green', tag: 'erdos-gap' },
+          { text: '$v_p = 0$ on $(\\frac{2}{3}n, n]$!', tone: 'gold', tag: 'erdos-gap' },
+        ],
+      },
+      {
+        label: '3. Contradict No Prime in (n, 2n] for n ≥ 468 via Chebyshev',
+        math: [
+          '\\frac{4^n}{2n} \\le \\binom{2n}{n} = \\prod_{p \\le \\sqrt{2n}} p^{v_p} \\cdot \\prod_{\\sqrt{2n} < p \\le \\frac{2}{3}n} p^{v_p} < (2n)^{\\sqrt{2n}} \\cdot \\prod_{p \\le \\frac{2}{3}n} p < (2n)^{\\sqrt{2n}} \\cdot 4^{2n/3}',
+          '4^{n/3} < (2n)^{\\sqrt{2n} + 1} \\iff \\frac{2}{3}n < (\\sqrt{2n} + 1)\\log_2(2n) \\quad (\\text{FALSE for all } n \\ge 468!)',
+        ],
+        note: 'The Chebyshev primorial bound $\\prod_{p \\le m} p < 4^m$ (Ch. 2 L3.4) caps the linear-exponent primes at $4^{2n/3}$, leaving $4^{n/3}$ exponentially beating $(2n)^{\\sqrt{2n}+1}$: at $n = 468$, $\\frac{2}{3}(468) = 312 > 311.85 \\approx (\\sqrt{936} + 1)\\log_2(936)$, and the gap widens strictly for all larger $n$!',
+        isKeyManipulation: true,
+        tag: 'asymptotic',
+        chips: [{ text: '$4^{n/3} > (2n)^{\\sqrt{2n}+1}$ for $n \\ge 468$', tone: 'violet', tag: 'asymptotic' }],
+      },
+      {
+        label: '4. Close n ≤ 467 with Landau’s 11-Prime Chain',
+        math: [
+          '2 < 3 < 5 < 7 < 13 < 23 < 43 < 83 < 163 < 317 < 631 \\qquad (p_{i+1} < 2p_i \\text{ at every step!})',
+        ],
+        note: 'For $n = 1$, $p = 2 \\in (1, 2]$ works directly; for any $2 \\le n \\le 467$, let $p_i$ be the largest prime in this chain with $p_i \\le n$, so $n < p_{i+1} < 2p_i \\le 2n$, completing the proof for ALL $n \\ge 1$ with zero analytic machinery!',
+        tag: 'landau-chain',
+        chips: [{ text: '11-prime chain covers $n \\le 467$', tone: 'green', tag: 'landau-chain' }],
+      },
+    ],
+    takeaway:
+      'Bertrand’s Postulate is a crowning application of $p$-adic valuations: whenever a problem needs a prime in a multiplicative window $(n, 2n]$ (e.g., proving $H_n = \\sum_{k=1}^n \\frac{1}{k}$ is never an integer for $n \\ge 2$, or $n!$ is never a $k$-th power!), invoke Theorem 8.13!',
+    pitfall:
+      'Erdős’s middle-gap vanishing $v_p\\binom{2n}{n} = 0$ holds on $(\\frac{2}{3}n, n]$ only for $n \\ge 3$ (at $n = 2$, $p = 2 \\in (\\frac{4}{3}, 2]$ still has $v_2\\binom{4}{2} = 1$ because $p^2 = 4 \\le 2n$ contributes at $j = 2$!); always isolate the finite base check with Landau’s chain!',
+    refs: ['ch2/l3.4', 'thm-8.5', 'thm-8.6'],
+  },
+];

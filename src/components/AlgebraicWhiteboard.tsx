@@ -1,0 +1,756 @@
+import 'katex/dist/katex.min.css';
+import {
+  AlertTriangle,
+  ArrowRight,
+  Award,
+  BookOpen,
+  CheckCircle2,
+  Compass,
+  Eye,
+  EyeOff,
+  GitBranch,
+  HelpCircle,
+  Lightbulb,
+  RotateCcw,
+  Sparkles,
+  Star,
+  XCircle,
+} from 'lucide-react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { ITEMS_BY_CHAPTER } from '../data/catalogIndex';
+import type { AlgebraicStep, ProofItemData, ProofSummary } from '../data/types';
+import { getNextLearningRecommendation } from '../engine/learningPath';
+import { getProofNeighborhood } from '../engine/proofGraph';
+import { MathBlock, MathText } from './MathText';
+import { ProofDependencyGraph } from './ProofDependencyGraph';
+import { StatementDiagram } from './StatementDiagram';
+import { StructuredMathText } from './StructuredMathText';
+
+const CALLOUT_PARSE_OPTIONS = {
+  detectChoices: false,
+  allowLooseIntro: false,
+} as const;
+
+interface AlgebraicWhiteboardProps {
+  item: ProofItemData;
+  steps: AlgebraicStep[];
+  activeStepIdx: number;
+  altSolIdx: number;
+  practiceMode: boolean;
+  keyIdeaVisible: boolean;
+  solutionRevealed: boolean;
+  revealAllSteps: boolean;
+  hoverTag: string | null;
+  splitMode?: boolean;
+  hasModeToggle?: boolean;
+  onSelectStep: (idx: number) => void;
+  onSelectAltSol: (idx: number) => void;
+  onTogglePracticeMode: () => void;
+  onShowKeyIdea: () => void;
+  onStartStepping: () => void;
+  onRevealAll: () => void;
+  onNavigateRef: (refItem: ProofSummary) => void;
+}
+
+export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
+  item,
+  steps,
+  activeStepIdx,
+  altSolIdx,
+  practiceMode,
+  keyIdeaVisible,
+  solutionRevealed,
+  revealAllSteps,
+  hoverTag,
+  splitMode = false,
+  hasModeToggle = false,
+  onSelectStep,
+  onSelectAltSol,
+  onTogglePracticeMode,
+  onShowKeyIdea,
+  onStartStepping,
+  onRevealAll,
+  onNavigateRef,
+}: AlgebraicWhiteboardProps) {
+  const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const depGraphWrapRef = useRef<HTMLDivElement | null>(null);
+  const middlePanRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    startScrollLeft: number;
+    startScrollTop: number;
+  } | null>(null);
+  const [isMiddlePanning, setIsMiddlePanning] = useState(false);
+  const [selectedCheckOption, setSelectedCheckOption] = useState<number | null>(null);
+
+  const handleMiddleMouseDown = (e: React.MouseEvent<HTMLElement>) => {
+    if (e.button === 1) {
+      e.preventDefault();
+    }
+  };
+
+  const handleMiddlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.button !== 1) return;
+    const el = containerRef.current;
+    if (!el) return;
+    e.preventDefault();
+    middlePanRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      startScrollLeft: el.scrollLeft,
+      startScrollTop: el.scrollTop,
+    };
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore if capture unavailable
+    }
+    setIsMiddlePanning(true);
+  };
+
+  const handleMiddlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const mp = middlePanRef.current;
+    const el = containerRef.current;
+    if (!mp || !el || e.pointerId !== mp.pointerId) return;
+    e.preventDefault();
+    el.scrollLeft = mp.startScrollLeft - (e.clientX - mp.startX);
+    el.scrollTop = mp.startScrollTop - (e.clientY - mp.startY);
+  };
+
+  const handleMiddlePointerUp = (e: React.PointerEvent<HTMLElement>) => {
+    const mp = middlePanRef.current;
+    if (!mp || e.pointerId !== mp.pointerId) return;
+    middlePanRef.current = null;
+    setIsMiddlePanning(false);
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {
+      // ignore
+    }
+  };
+
+  const prevStepScrollRef = useRef({
+    itemKey: `${item.chapter}/${item.id}/${altSolIdx}`,
+    stepIdx: activeStepIdx,
+    revealed: solutionRevealed,
+  });
+
+  // Scroll cleanly to top and reset self-check selection on item switch
+  useEffect(() => {
+    containerRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+    setSelectedCheckOption(null);
+  }, [item.chapter, item.id, altSolIdx]);
+
+  // Smoothly scroll active step into view ONLY on explicit step navigation or Practice reveal
+  useEffect(() => {
+    const itemKey = `${item.chapter}/${item.id}/${altSolIdx}`;
+    const prev = prevStepScrollRef.current;
+    prevStepScrollRef.current = { itemKey, stepIdx: activeStepIdx, revealed: solutionRevealed };
+
+    // On initial mount or switching to a different proof/solution, stay at the top
+    if (prev.itemKey !== itemKey) return;
+    if (!solutionRevealed && practiceMode) return;
+
+    const didStepChange = prev.stepIdx !== activeStepIdx;
+    const didRevealPractice = practiceMode && solutionRevealed && !prev.revealed;
+    if (!didStepChange && !didRevealPractice) return;
+
+    const node = stepRefs.current[activeStepIdx];
+    if (node) {
+      node.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [item.chapter, item.id, altSolIdx, activeStepIdx, solutionRevealed, practiceMode]);
+
+  const neighborhood = useMemo(() => getProofNeighborhood(item), [item]);
+  const hasDependencies =
+    neighborhood.dependsOn.length > 0 || neighborhood.usedBy.length > 0;
+  const nextRec = useMemo(
+    () =>
+      getNextLearningRecommendation(
+        item,
+        ITEMS_BY_CHAPTER[item.chapter] || [],
+        neighborhood.usedBy.map((n) => n.item)
+      ),
+    [item, neighborhood.usedBy]
+  );
+
+  const isConceptItem =
+    item.kind === 'Bridge' ||
+    item.kind === 'Def' ||
+    item.kind === 'Lem' ||
+    item.kind === 'Thm';
+  const showEssential = item.priority === 'essential' || item.priority === 'both';
+  const showLowProb = item.priority === 'low-prob' || item.priority === 'both';
+  const hasAltSolutions = Boolean(item.altSolutions && item.altSolutions.length > 0);
+  const showSteps = !practiceMode || solutionRevealed;
+  const maxVisibleStepIdx =
+    !practiceMode || revealAllSteps ? steps.length - 1 : activeStepIdx;
+  const showTakeaway = !practiceMode || revealAllSteps || activeStepIdx >= steps.length - 1;
+
+  return (
+    <section
+      ref={containerRef}
+      id="algebraicWhiteboard"
+      className={`algebraic-viewport ${splitMode ? 'split-pane' : ''} ${hasModeToggle ? 'has-mode-toggle' : ''} ${isMiddlePanning ? 'cursor-grabbing select-none' : ''}`}
+      aria-label={`${item.badge} Algebraic Proof Whiteboard`}
+      onMouseDown={handleMiddleMouseDown}
+      onAuxClick={(e) => {
+        if (e.button === 1) e.preventDefault();
+      }}
+      onPointerDown={handleMiddlePointerDown}
+      onPointerMove={handleMiddlePointerMove}
+      onPointerUp={handleMiddlePointerUp}
+      onPointerCancel={handleMiddlePointerUp}
+    >
+      <div className="space-y-3.5 pb-4">
+        {/* Header Strip */}
+        <div className="sketch-card px-4 py-3 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="proof-badge">{item.badge}</span>
+              <span className="px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[var(--btn-hover)] text-[var(--muted)] border border-[var(--chip-border)]">
+                Ch.{item.chapter} · {item.kind}
+              </span>
+              {item.source && (
+                <span className="px-2 py-0.5 rounded-md text-[10.5px] font-semibold bg-[var(--chip-bg)] text-[var(--ink)] border border-[var(--chip-border)]">
+                  {item.source}
+                </span>
+              )}
+              {item.isPyq && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[var(--red)]/12 text-[var(--red)] border border-[var(--red)]/35">
+                  <Award size={11} />
+                  PYQ
+                </span>
+              )}
+              {showEssential && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold)]/35">
+                  <Star size={10} fill="currentColor" />
+                  Essential
+                </span>
+              )}
+              {showLowProb && (
+                <span className="text-[11px] font-semibold text-[var(--muted)] px-1">
+                  Bonus Deep Proof
+                </span>
+              )}
+            </div>
+
+            <h2 className="hand-heading text-[24px] sm:text-[26px] font-bold text-[var(--ink)] leading-tight m-0">
+              {item.title}
+            </h2>
+
+            {item.bookFigure && (
+              <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent)]">
+                <BookOpen size={12} />
+                <span>{item.bookFigure}</span>
+              </div>
+            )}
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            {hasDependencies && showTakeaway && (
+              <button
+                type="button"
+                id="jumpToDepsBtn"
+                onClick={() =>
+                  depGraphWrapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }
+                className="tool-btn shrink-0 border border-[var(--island-border)] tabular-nums"
+                title={`Jump to Dependency Map (${neighborhood.dependsOn.length} prerequisites, ${neighborhood.usedBy.length} downstream uses)`}
+              >
+                <GitBranch size={13} className="text-[var(--accent)]" />
+                <span>
+                  Map ({neighborhood.dependsOn.length}→{neighborhood.usedBy.length})
+                </span>
+              </button>
+            )}
+
+            {/* Practice Mode Toggle (H hotkey) */}
+            <button
+              type="button"
+              id="practiceToggleBtn"
+              onClick={onTogglePracticeMode}
+              className={`tool-btn shrink-0 ${practiceMode ? 'active' : ''}`}
+              title="Toggle Practice Mode: hides solution until revealed (H)"
+              aria-pressed={practiceMode}
+            >
+              {practiceMode ? <EyeOff size={14} /> : <Eye size={14} />}
+              <span>{practiceMode ? 'Practice: ON' : 'Practice: OFF'}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Inline Learn-First Prerequisite Strip for Concept Items */}
+        {isConceptItem && neighborhood.dependsOn.length > 0 && (
+          <div
+            id="learnFirstStrip"
+            className="px-1 flex items-center gap-x-2 gap-y-1 flex-wrap text-[12px] text-[var(--muted)]"
+          >
+            <span className="font-bold uppercase tracking-wide text-[10.5px] text-[var(--muted)]">
+              Learn First:
+            </span>
+            {neighborhood.dependsOn.slice(0, 4).map((dep, idx) => (
+              <span key={dep.key} className="inline-flex items-center gap-2">
+                {idx > 0 && <span aria-hidden="true">·</span>}
+                <button
+                  type="button"
+                  onClick={() => onNavigateRef(dep.item)}
+                  className="font-semibold text-[var(--ink)] underline decoration-[var(--accent)]/45 underline-offset-2 hover:text-[var(--accent)] transition cursor-pointer text-left"
+                  title={`${dep.item.badge}: ${dep.item.title}`}
+                >
+                  {dep.item.badge} (
+                  {dep.item.title.length > 34
+                    ? `${dep.item.title.slice(0, 32)}…`
+                    : dep.item.title}
+                  )
+                </button>
+              </span>
+            ))}
+            {neighborhood.dependsOn.length > 4 && (
+              <button
+                type="button"
+                onClick={() =>
+                  depGraphWrapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }
+                className="text-[11.5px] font-semibold text-[var(--accent)] hover:underline cursor-pointer"
+              >
+                +{neighborhood.dependsOn.length - 4} more
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* Statement / Problem Box */}
+        <div className="sketch-card sketch-statement px-4 py-3.5">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)] mb-1.5">
+            {item.kind === 'Bridge'
+              ? 'Foundation Bridge · Intuition & Setup'
+              : item.kind === 'Def'
+                ? 'Definition'
+                : item.kind === 'Thm' || item.kind === 'Lem'
+                  ? 'Theorem Statement'
+                  : 'Problem Statement'}
+          </div>
+          <StructuredMathText
+            text={item.statement}
+            className="text-[14px] leading-relaxed text-[var(--ink)]"
+            variant="statement"
+            tone="accent"
+          />
+          {item.statementDiagram && <StatementDiagram kind={item.statementDiagram} />}
+        </div>
+
+        {/* Practice Mode Gate (when hiding solution) */}
+        {practiceMode && !solutionRevealed && (
+          <div className="sketch-card px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-dashed border-[var(--accent-border)]">
+            <div className="text-[12.5px] text-[var(--muted)] leading-snug">
+              <strong className="text-[var(--ink)]">Practice Mode active.</strong> Try sketching
+              the proof on the board (Pen{' '}
+              <kbd className="px-1 py-0.5 rounded bg-[var(--btn-hover)] border border-[var(--chip-border)] text-[10.5px] font-bold text-[var(--ink)]">
+                3
+              </kbd>{' '}
+              / Highlight{' '}
+              <kbd className="px-1 py-0.5 rounded bg-[var(--btn-hover)] border border-[var(--chip-border)] text-[10.5px] font-bold text-[var(--ink)]">
+                2
+              </kbd>
+              ) before revealing hints or steps.
+            </div>
+            <div className="flex items-center gap-2 flex-wrap shrink-0">
+              {!keyIdeaVisible && (
+                <button
+                  type="button"
+                  id="revealKeyIdeaBtn"
+                  onClick={onShowKeyIdea}
+                  className="tool-btn border border-[var(--blue)]/40 text-[var(--blue)] bg-[var(--blue)]/10 hover:bg-[var(--blue)]/15"
+                >
+                  <Lightbulb size={14} />
+                  <span>Key Idea</span>
+                </button>
+              )}
+              <button
+                type="button"
+                id="stepForwardPracticeBtn"
+                onClick={onStartStepping}
+                className="tool-btn active"
+              >
+                <ArrowRight size={14} />
+                <span>Step 1</span>
+              </button>
+              <button
+                type="button"
+                id="revealAllBtn"
+                onClick={onRevealAll}
+                className="tool-btn border border-[var(--chip-border)]"
+              >
+                <Eye size={14} />
+                <span>Reveal All</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Key Idea · Simplicity of Genius Callout */}
+        {(!practiceMode || keyIdeaVisible || solutionRevealed) && (
+          <div className="marker-wash-blue px-4 py-3 space-y-2">
+            <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--blue)]">
+              <Lightbulb size={13} />
+              <span>Key Idea · Simplicity of Genius</span>
+            </div>
+            <StructuredMathText
+              text={item.keyIdea}
+              className="text-[13.5px] leading-relaxed text-[var(--ink)]"
+              variant="compact"
+              tone="blue"
+              parseOptions={CALLOUT_PARSE_OPTIONS}
+            />
+            {item.whyItWorks && (
+              <div className="pt-2 border-t border-[var(--blue)]/20 text-[13px] leading-relaxed text-[var(--ink)]/90">
+                <span className="font-bold text-[var(--blue)]">Plain-English Picture: </span>
+                <MathText text={item.whyItWorks} />
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* See It With Small Numbers (Concrete Toy Example) */}
+        {(!practiceMode || solutionRevealed) && item.toyExample && (
+          <div id="toyExampleCard" className="sketch-card px-4 py-3.5 space-y-2.5">
+            <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--green)]">
+              <Compass size={13} />
+              <span>See It With Small Numbers · {item.toyExample.title}</span>
+            </div>
+            <div className="text-[13px] leading-relaxed text-[var(--ink)]">
+              <MathText text={item.toyExample.setup} />
+            </div>
+            {item.toyExample.math.length > 0 && (
+              <div className="px-3 py-2 rounded-lg bg-[var(--bg)]/75 border border-[var(--island-border)] space-y-1.5 overflow-x-auto">
+                {item.toyExample.math.map((latex, mIdx) => (
+                  <MathBlock key={mIdx} latex={latex} />
+                ))}
+              </div>
+            )}
+            <div className="text-[13px] leading-relaxed text-[var(--ink)]/92 pt-0.5">
+              <span className="font-bold text-[var(--green)]">What this shows: </span>
+              <MathText text={item.toyExample.result} />
+            </div>
+          </div>
+        )}
+
+        {/* Alt Solution Switcher Tabs */}
+        {showSteps && hasAltSolutions && (
+          <div className="flex items-center gap-2 flex-wrap" role="tablist" aria-label="Solution method">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={altSolIdx === 0}
+              onClick={() => onSelectAltSol(0)}
+              className={`step-pill ${altSolIdx === 0 ? 'active' : ''}`}
+            >
+              Main Solution ({item.steps.length} steps)
+            </button>
+            {item.altSolutions!.map((alt, i) => (
+              <button
+                key={alt.title}
+                type="button"
+                role="tab"
+                aria-selected={altSolIdx === i + 1}
+                onClick={() => onSelectAltSol(i + 1)}
+                className={`step-pill ${altSolIdx === i + 1 ? 'active' : ''}`}
+              >
+                <Sparkles size={11} />
+                <span>{alt.title}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Alt Solution Summary (if active) */}
+        {showSteps && altSolIdx > 0 && item.altSolutions?.[altSolIdx - 1]?.summary && (
+          <div className="px-3.5 py-2 rounded-xl text-[12.5px] text-[var(--muted)] bg-[var(--chip-bg)] border border-[var(--chip-border)]">
+            <MathText text={item.altSolutions[altSolIdx - 1].summary!} />
+          </div>
+        )}
+
+        {/* Step-by-Step Algebraic Derivation Cards */}
+        {showSteps && (
+          <div className="space-y-2.5">
+            {steps.slice(0, maxVisibleStepIdx + 1).map((step, idx) => {
+              const isActive = idx === activeStepIdx;
+              const isSpotlight = Boolean(hoverTag && step.tag && hoverTag === step.tag);
+              return (
+                <div
+                  key={`${step.label}-${idx}`}
+                  ref={(el) => {
+                    stepRefs.current[idx] = el;
+                  }}
+                  onClick={() => onSelectStep(idx)}
+                  className={`sketch-step-card px-4 py-3 cursor-pointer ${
+                    isActive ? 'is-active' : ''
+                  } ${step.isKeyManipulation ? 'is-key' : ''} ${
+                    isSpotlight ? 'is-spotlight' : ''
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+                    <span className="text-[12.5px] font-bold text-[var(--ink)] flex items-center gap-1.5">
+                      <span
+                        className={`inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-bold ${
+                          isActive
+                            ? 'bg-[var(--accent)] text-white'
+                            : 'bg-[var(--btn-hover)] text-[var(--muted)]'
+                        }`}
+                      >
+                        {idx + 1}
+                      </span>
+                      <span>{step.label}</span>
+                    </span>
+                    {step.isKeyManipulation && (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold)]/40">
+                        <Star size={10} fill="currentColor" />
+                        Key Manipulation
+                      </span>
+                    )}
+                  </div>
+
+                  {step.math && step.math.length > 0 && (
+                    <div className="my-2 px-3 py-2 rounded-lg bg-[var(--bg)]/75 border border-[var(--island-border)] space-y-1.5 overflow-x-auto">
+                      {step.math.map((latex, mIdx) => (
+                        <MathBlock key={mIdx} latex={latex} />
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="text-[13px] leading-relaxed text-[var(--ink)]/92">
+                    <MathText text={step.note} />
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Progressive step reveal footer when stepping inside Practice Mode */}
+            {practiceMode && !revealAllSteps && activeStepIdx < steps.length - 1 && (
+              <div className="flex items-center justify-between gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => onSelectStep(activeStepIdx + 1)}
+                  className="tool-btn active"
+                >
+                  <ArrowRight size={14} />
+                  <span>
+                    Next Step ({activeStepIdx + 2}/{steps.length})
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onRevealAll}
+                  className="tool-btn border border-[var(--chip-border)]"
+                >
+                  <Eye size={14} />
+                  <span>Reveal Remaining Steps</span>
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ★ Key Takeaway & Manipulation Band */}
+        {showTakeaway && (
+          <div className="marker-wash-gold px-4 py-3.5 space-y-1">
+            <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--gold)]">
+              <Star size={13} fill="currentColor" />
+              <span>Key Takeaway &amp; Manipulation</span>
+            </div>
+            <StructuredMathText
+              text={item.takeaway}
+              className="text-[13.5px] leading-relaxed text-[var(--ink)] font-medium"
+              variant="compact"
+              tone="gold"
+              parseOptions={CALLOUT_PARSE_OPTIONS}
+            />
+          </div>
+        )}
+
+        {/* Optional Pitfall Callout */}
+        {showTakeaway && item.pitfall && (
+          <div className="marker-wash-red px-4 py-3 space-y-1">
+            <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--red)]">
+              <AlertTriangle size={13} />
+              <span>Exam Pitfall</span>
+            </div>
+            <div className="text-[13px] leading-relaxed text-[var(--ink)]">
+              <MathText text={item.pitfall} />
+            </div>
+          </div>
+        )}
+
+        {/* Interactive 10-Second Understanding Check */}
+        {showTakeaway && item.quickCheck && (
+          <div id="quickCheckCard" className="sketch-card px-4 py-3.5 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--accent)]">
+                <HelpCircle size={13} />
+                <span>10-Second Understanding Check</span>
+              </div>
+              {selectedCheckOption !== null && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedCheckOption(null)}
+                  className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
+                >
+                  <RotateCcw size={12} />
+                  <span>Try again</span>
+                </button>
+              )}
+            </div>
+
+            <div className="text-[13.5px] leading-relaxed font-medium text-[var(--ink)]">
+              <MathText text={item.quickCheck.question} />
+            </div>
+
+            <div className="space-y-2" role="group" aria-label="Understanding check choices">
+              {item.quickCheck.options.map((optionText, optIdx) => {
+                const isSelected = selectedCheckOption === optIdx;
+                const isAnswered = selectedCheckOption !== null;
+                const isCorrectOption = optIdx === item.quickCheck!.answerIndex;
+                const letter = String.fromCharCode(65 + optIdx);
+
+                let optionClass =
+                  'bg-[var(--chip-bg)] border-[var(--chip-border)] text-[var(--ink)] hover:border-[var(--accent)]';
+                if (isAnswered) {
+                  if (isCorrectOption) {
+                    optionClass =
+                      'bg-[var(--green-soft)] border-[var(--green)] text-[var(--ink)]';
+                  } else if (isSelected) {
+                    optionClass =
+                      'bg-[var(--red)]/10 border-[var(--red)]/60 text-[var(--ink)]';
+                  } else {
+                    optionClass =
+                      'bg-[var(--chip-bg)] border-[var(--chip-border)] text-[var(--muted)] opacity-75';
+                  }
+                }
+
+                return (
+                  <button
+                    key={optIdx}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedCheckOption(optIdx)}
+                    className={`w-full text-left px-3 py-2.5 rounded-xl border transition cursor-pointer flex items-start justify-between gap-3 ${optionClass}`}
+                  >
+                    <span className="flex items-start gap-2.5 min-w-0">
+                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-md text-[11px] font-bold bg-[var(--bg)]/80 border border-[var(--island-border)] shrink-0 mt-0.5">
+                        {letter}
+                      </span>
+                      <span className="text-[13px] leading-snug">
+                        <MathText text={optionText} disableLinks />
+                      </span>
+                    </span>
+                    {isAnswered && isCorrectOption && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--green)] shrink-0 mt-0.5">
+                        <CheckCircle2 size={14} />
+                        <span>{isSelected ? 'Correct' : 'Answer'}</span>
+                      </span>
+                    )}
+                    {isAnswered && isSelected && !isCorrectOption && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--red)] shrink-0 mt-0.5">
+                        <XCircle size={14} />
+                        <span>Not quite</span>
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {selectedCheckOption !== null && (
+              <div
+                id="quickCheckFeedback"
+                className="pt-2.5 border-t border-[var(--island-border)] text-[13px] leading-relaxed text-[var(--ink)] space-y-1"
+              >
+                <div
+                  className={`inline-flex items-center gap-1.5 text-[12px] font-bold ${
+                    selectedCheckOption === item.quickCheck.answerIndex
+                      ? 'text-[var(--green)]'
+                      : 'text-[var(--red)]'
+                  }`}
+                >
+                  {selectedCheckOption === item.quickCheck.answerIndex ? (
+                    <>
+                      <CheckCircle2 size={14} />
+                      <span>Spot on!</span>
+                    </>
+                  ) : (
+                    <>
+                      <XCircle size={14} />
+                      <span>Good try, here is why:</span>
+                    </>
+                  )}
+                </div>
+                <div>
+                  <MathText text={item.quickCheck.explanation} />
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Interactive "Depends On / Used By" Mini-Graph (hidden in Practice Mode until revealed) */}
+        {hasDependencies && showTakeaway && (
+          <div ref={depGraphWrapRef} className="pt-1">
+            <ProofDependencyGraph
+              item={item}
+              onNavigate={onNavigateRef}
+              compact={splitMode}
+            />
+          </div>
+        )}
+
+        {/* Continue Learning Strip */}
+        {showTakeaway && (nextRec.nextInChapter || nextRec.recommendedPractice) && (
+          <div
+            id="continueLearningStrip"
+            className="sketch-card px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+          >
+            <div className="min-w-0">
+              <div className="text-[11px] font-bold uppercase tracking-wide text-[var(--muted)]">
+                Continue Learning
+              </div>
+              <div className="text-[12.5px] text-[var(--ink)]/90">
+                Keep momentum along Chapter {item.chapter} or test the idea on a problem.
+              </div>
+            </div>
+            <div className="flex items-center gap-2 flex-wrap shrink-0">
+              {nextRec.recommendedPractice && (
+                <button
+                  type="button"
+                  id="tryPracticeBtn"
+                  onClick={() => onNavigateRef(nextRec.recommendedPractice!)}
+                  className="tool-btn border border-[var(--chip-border)]"
+                  title={`${nextRec.recommendedPractice.badge}: ${nextRec.recommendedPractice.title}`}
+                >
+                  <span>Practice: {nextRec.recommendedPractice.badge}</span>
+                </button>
+              )}
+              {nextRec.nextInChapter && (
+                <button
+                  type="button"
+                  id="nextInPathBtn"
+                  onClick={() => onNavigateRef(nextRec.nextInChapter!)}
+                  className="tool-btn active max-w-full"
+                  title={`${nextRec.nextInChapter.badge}: ${nextRec.nextInChapter.title}`}
+                >
+                  <span className="truncate max-w-[240px]">
+                    Next: {nextRec.nextInChapter.badge} · {nextRec.nextInChapter.title}
+                  </span>
+                  <ArrowRight size={14} className="shrink-0" />
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+});

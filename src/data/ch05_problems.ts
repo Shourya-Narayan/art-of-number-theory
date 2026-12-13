@@ -1,0 +1,724 @@
+import type { ProofItemData } from './types';
+
+/**
+ * Chapter 5: Fermat's Little Theorem, Euler's, Wilson's & Binomial Congruences
+ * Level 2 Problems (10 items: L2.1–L2.10, including 7 official ISI/CMI PYQs)
+ * + Level 3 Olympiad Problems (5 items: L3.1–L3.5)
+ */
+export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
+  {
+    id: 'l2.1',
+    chapter: 5,
+    badge: 'L2.1',
+    title: 'CMI 2010, A5',
+    kind: 'L2',
+    stage: 'L2',
+    mode: 'algebraic',
+    source: 'CMI 2010, A5',
+    isPyq: true,
+    page: 197,
+    statement: 'Find the remainder given by $3^{89} \\times 7^{86}$ when divided by $17$.',
+    keyIdea:
+      'Prime modulus $17$ with large exponents triggers Fermat’s Little Theorem (Theorem 5.1): reduce both exponents $89$ and $86$ modulo $16$, then use signed least residues via repeated squaring.',
+    steps: [
+      {
+        label: '1. Reduce Both Exponents Modulo 16 via FLT',
+        math: [
+          '3^{16} \\equiv 1 \\pmod{17}, \\qquad 7^{16} \\equiv 1 \\pmod{17}',
+          '89 = 5 \\cdot 16 + 9,\\; 86 = 5 \\cdot 16 + 6 \\implies 3^{89} \\times 7^{86} \\equiv 3^9 \\times 7^6 \\pmod{17}',
+        ],
+        note: 'Because $17$ is prime and $17 \\nmid 3, 7$, Theorem 5.1(a) collapses the exponents immediately.',
+        tag: 'flt',
+        chips: [{ text: '$3^{89} \\cdot 7^{86} \\equiv 3^9 \\cdot 7^6$', tone: 'blue', tag: 'flt' }],
+      },
+      {
+        label: '2. Evaluate 3^9 and 7^6 Using Signed Least Residues [*]',
+        math: [
+          '3^2 = 9, \\quad 3^4 = 81 \\equiv -4, \\quad 3^8 \\equiv (-4)^2 = 16 \\equiv -1 \\implies 3^9 \\equiv -3 \\pmod{17}',
+          '7^2 = 49 = 3 \\cdot 17 - 2 \\equiv -2 \\implies 7^6 = (7^2)^3 \\equiv (-2)^3 = -8 \\pmod{17}',
+        ],
+        note: 'Using signed residues in $[-8, 8]$ turns $7^2 = 49$ into $-2 \\pmod{17}$, so cubing gives $(-2)^3 = -8$ in your head instead of wrestling with three-digit remainders.',
+        isKeyManipulation: true,
+        tag: 'signed',
+        chips: [
+          { text: '$3^9 \\equiv -3 \\pmod{17}$', tone: 'gold', tag: 'signed' },
+          { text: '$7^6 \\equiv -8 \\pmod{17}$', tone: 'violet', tag: 'signed' },
+        ],
+      },
+      {
+        label: '3. Multiply the Two Reduced Residues',
+        math: ['3^{89} \\times 7^{86} \\equiv (-3)(-8) = 24 = 17 + 7 \\equiv 7 \\pmod{17}'],
+        note: 'Multiplying the two signed survivors $(-3)$ and $(-8)$ yields $+24 = 17 + 7$, so the remainder upon division by $17$ is $7$.',
+        tag: 'ans',
+        chips: [{ text: 'Remainder $= 7$', tone: 'green', tag: 'ans' }],
+      },
+    ],
+    takeaway:
+      'After reducing exponents modulo $p - 1$, switch immediately to signed least residues ($\\pm 1, \\pm 2, \\pm 4$) by repeated squaring so intermediate products never exceed $p^2/4$.',
+    refs: ['thm-5.1', 'l1.1'],
+  },
+  {
+    id: 'l2.2',
+    chapter: 5,
+    badge: 'L2.2',
+    title: 'CMI 2016, A3',
+    kind: 'L2',
+    stage: 'L2',
+    mode: 'algebraic',
+    source: 'CMI 2016, A3',
+    isPyq: true,
+    priority: 'essential',
+    page: 198,
+    statement:
+      'Let $\\varphi(n)$ denote the number of positive integers less than $n$ that are relatively prime to $n$. In other words, $\\varphi(n)$ counts all $m$ such that $\\gcd(m, n) = 1$. The number $n = 110179$ is a product of two primes $p$ and $q$. We also know that $\\varphi(n) = 109480$. Find the values of $p$ and $q$.',
+    keyIdea:
+      'Rule out $p = q$ first, then expand $\\varphi(pq) = (p - 1)(q - 1) = n - (p + q) + 1$ (Theorem 5.8) to recover $p + q$ alongside $pq$ and solve for $|p - q|$.',
+    steps: [
+      {
+        label: '1. Rule Out p = q & Extract p + q from φ(pq) [*]',
+        math: [
+          'p = q \\implies p = n - \\varphi(n) = 699 = 3 \\cdot 233 \\text{ (not prime)} \\implies p \\ne q',
+          '\\varphi(n) = (p - 1)(q - 1) = n - (p + q) + 1 \\implies p + q = 110179 - 109480 + 1 = 700',
+        ],
+        note: 'The simplicity of RSA’s totient identity: expanding $\\varphi(pq) = (p-1)(q-1) = pq - (p+q) + 1$ exposes $p + q = n - \\varphi(n) + 1 = 700$ in a single subtraction, without ever factoring $110179$ first!',
+        isKeyManipulation: true,
+        tag: 'sum',
+        chips: [{ text: '$p + q = 700,\\; pq = 110179$', tone: 'blue', tag: 'sum' }],
+      },
+      {
+        label: '2. Compute the Discriminant (p − q)²',
+        math: [
+          '(p - q)^2 = (p + q)^2 - 4pq = 700^2 - 4(110179) = 490000 - 440716 = 49284',
+          '220^2 = 48400, \\qquad (220 + 2)^2 = 48400 + 880 + 4 = 49284 \\implies |p - q| = 222',
+        ],
+        note: 'Expanding $(220 + 2)^2$ identifies the exact square root $\\sqrt{49284} = 222$ cleanly by hand.',
+        tag: 'diff',
+        chips: [{ text: '$|p - q| = 222$', tone: 'gold', tag: 'diff' }],
+      },
+      {
+        label: '3. Solve for p, q and Confirm Primality',
+        math: ['p = \\frac{700 + 222}{2} = 461, \\qquad q = \\frac{700 - 222}{2} = 239, \\qquad 239 \\cdot 461 = 110179'],
+        note: 'Trial division by primes up to $\\sqrt{461} < 22$ ($2, 3, 5, 7, 11, 13, 17, 19$) confirms both $239$ and $461$ are prime. Thus $\\{p, q\\} = \\{239, 461\\}$.',
+        tag: 'ans',
+        chips: [{ text: '$\\{p, q\\} = \\{239, 461\\}$', tone: 'green', tag: 'ans' }],
+      },
+    ],
+    takeaway:
+      'This is the classic RSA key-recovery identity: knowing both $n = pq$ and $\\varphi(n) = (p - 1)(q - 1)$ immediately hands you $p + q = n - \\varphi(n) + 1$, solving the quadratic $(X - p)(X - q) = X^2 - (p + q)X + n = 0$ (and always rule out $p = q$ first).',
+    refs: ['thm-2.4', 'thm-5.8', 'l3.2'],
+  },
+  {
+    id: 'l2.3',
+    chapter: 5,
+    badge: 'L2.3',
+    title: 'ISI UGA 2023, Q4',
+    kind: 'L2',
+    stage: 'L2',
+    mode: 'algebraic',
+    source: 'ISI UGA 2023, Q4',
+    isPyq: true,
+    priority: 'essential',
+    page: 199,
+    statement:
+      'The number of consecutive zeroes adjacent to the digit in the unit’s place of $401^{50}$ is: (A) $3$   (B) $4$   (C) $49$   (D) $50$.',
+    keyIdea:
+      'Writing $401 = 1 + 400$ immediately converts $401^{50}$ into a rapidly terminating decimal binomial expansion modulo $10^5$ (in fact modulo $10^6$).',
+    steps: [
+      {
+        label: '1. Expand (1 + 400)^50 via the Binomial Theorem',
+        math: ['401^{50} = (1 + 400)^{50} = 1 + \\binom{50}{1}400 + \\binom{50}{2}400^2 + \\sum_{k=3}^{50} \\binom{50}{k}400^k'],
+        note: 'Writing $401 = 1 + 400$ makes the Binomial Theorem a laser beam: every extra factor of $400 = 4 \\cdot 10^2$ appends TWO more trailing zeros, killing almost the entire sum modulo $10^6$!',
+        tag: 'binom',
+        chips: [{ text: '$(1 + 400)^{50}$', tone: 'blue', tag: 'binom' }],
+      },
+      {
+        label: '2. Track Trailing Zeroes of Every Term for k ≥ 1 [*]',
+        math: [
+          'k = 1: \\quad \\binom{50}{1}\\cdot 400 = 50 \\cdot 400 = 20000',
+          'k = 2: \\quad \\binom{50}{2}\\cdot 400^2 = 1225 \\cdot 160000 = 196{,}000{,}000 \\equiv 0 \\pmod{10^6}',
+          'k \\ge 3: \\quad 400^k = 4^k \\cdot 10^{2k} \\equiv 0 \\pmod{10^6} \\quad (2k \\ge 6)',
+        ],
+        note: 'Every term with $k \\ge 2$ is divisible by $10^6$ (notice $\\binom{50}{2} = 1225$ contributes an extra factor of $25$ that pairs with $4^2$ to kill $10^6$!).',
+        isKeyManipulation: true,
+        tag: 'tail',
+        chips: [{ text: 'All $k \\ge 2$ vanish mod $10^6$', tone: 'gold', tag: 'tail' }],
+      },
+      {
+        label: '3. Read the Last Five Digits and Count Adjacent Zeroes',
+        math: ['401^{50} \\equiv 1 + 20000 = 20001 \\pmod{10^5}'],
+        note: 'Reading left from the units digit $1$ in $\\dots 20001$, there are exactly $3$ consecutive zeroes adjacent to the units digit. The correct option is (A).',
+        tag: 'ans',
+        chips: [{ text: '$\\dots 20001 \\implies$ (A) $3$', tone: 'green', tag: 'ans' }],
+      },
+    ],
+    takeaway:
+      'Whenever a base is $1 + c \\cdot 10^m$, expand $(1 + c \\cdot 10^m)^N$ via the binomial theorem: the higher terms pick up extra factors of $10$ from both $10^{mk}$ and any $10 \\mid \\binom{N}{k}$ factors, truncating the tail in two terms.',
+    refs: ['thm-4.2', 'l2.8'],
+  },
+  {
+    id: 'l2.4',
+    chapter: 5,
+    badge: 'L2.4',
+    title: 'ISI UGA 2022, Q21',
+    kind: 'L2',
+    stage: 'L2',
+    mode: 'algebraic',
+    source: 'ISI UGA 2022, Q21',
+    isPyq: true,
+    page: 199,
+    statement:
+      'Let $1, \\omega, \\omega^2$ be the cube roots of unity. Then the product $(1 - \\omega + \\omega^2)(1 - \\omega^2 + \\omega^{2^2})(1 - \\omega^{2^2} + \\omega^{2^3})\\cdots(1 - \\omega^{2^9} + \\omega^{2^{10}})$ equals: (A) $2^{10}$   (B) $3^{10}$   (C) $2^{10}\\omega$   (D) $3^{10}\\omega^2$.',
+    keyIdea:
+      'Exponents of $\\omega$ depend only on their residue modulo $3$; since $2^k \\equiv (-1)^k \\pmod{3}$ alternates between $1$ and $2$, each factor collapses via $1 + \\omega + \\omega^2 = 0$ into $-2\\omega$ or $-2\\omega^2$.',
+    steps: [
+      {
+        label: '1. Reduce Exponents 2^k Modulo 3',
+        math: ['\\omega^3 = 1, \\quad 1 + \\omega + \\omega^2 = 0, \\qquad 2^k \\equiv (-1)^k \\pmod{3}'],
+        note: 'Since $1, \\omega, \\omega^2$ are the three distinct cube roots of unity, $\\omega \\ne 1$, so $1 + \\omega + \\omega^2 = (\\omega^3 - 1)/(\\omega - 1) = 0$. For even $k$, $2^k \\equiv 1 \\pmod{3}$ and $2^{k+1} \\equiv 2 \\pmod{3}$; for odd $k$, they swap.',
+        tag: 'mod3',
+        chips: [{ text: '$2^k \\equiv (-1)^k \\pmod{3}$', tone: 'blue', tag: 'mod3' }],
+      },
+      {
+        label: '2. Collapse Even-k and Odd-k Factors via 1 + ω + ω² = 0 [*]',
+        math: [
+          'k \\in \\{0, 2, 4, 6, 8\\}: \\quad 1 - \\omega + \\omega^2 = (1 + \\omega + \\omega^2) - 2\\omega = -2\\omega',
+          'k \\in \\{1, 3, 5, 7, 9\\}: \\quad 1 - \\omega^2 + \\omega = (1 + \\omega + \\omega^2) - 2\\omega^2 = -2\\omega^2',
+        ],
+        note: 'There are $10$ factors in total: $5$ even-$k$ factors equal to $-2\\omega$ and $5$ odd-$k$ factors equal to $-2\\omega^2$.',
+        isKeyManipulation: true,
+        tag: 'factors',
+        chips: [
+          { text: 'Even $k \\to -2\\omega$', tone: 'gold', tag: 'factors' },
+          { text: 'Odd $k \\to -2\\omega^2$', tone: 'violet', tag: 'factors' },
+        ],
+      },
+      {
+        label: '3. Pair the 5 Even and 5 Odd Factors Together',
+        math: ['\\prod_{k=0}^{9} \\bigl(1 - \\omega^{2^k} + \\omega^{2^{k+1}}\\bigr) = (-2\\omega)^5(-2\\omega^2)^5 = (4\\omega^3)^5 = 4^5 = 2^{10}'],
+        note: 'Pairing each even-index factor $(-2\\omega)$ with an odd-index partner $(-2\\omega^2)$ gives $(-2\\omega)(-2\\omega^2) = 4\\omega^3 = 4$; five such pairs yield $4^5 = 2^{10}$, confirming option (A).',
+        tag: 'ans',
+        chips: [{ text: 'Product $= 2^{10}$ (A)', tone: 'green', tag: 'ans' }],
+      },
+    ],
+    takeaway:
+      'Roots of unity $\\zeta_m^N$ operate strictly through $N \\bmod m$: pairing alternating factors of $1 + \\omega + \\omega^2 = 0$ turns $(-2\\omega)(-2\\omega^2)$ into the real scalar $4\\omega^3 = 4$.',
+    refs: ['thm-4.2', 'thm-5.1'],
+  },
+  {
+    id: 'l2.5',
+    chapter: 5,
+    badge: 'L2.5',
+    title: 'ISI 2016 Sample UGA Q3 / 2015 Sample Q2',
+    kind: 'L2',
+    stage: 'L2',
+    mode: 'algebraic',
+    source: 'ISI 2016 Sample UGA Q3 / 2015 Sample Q2',
+    isPyq: true,
+    priority: 'essential',
+    page: 200,
+    statement:
+      'The last digit of $(2004)^5$ is: (A) $4$   (B) $8$   (C) $6$   (D) $2$.',
+    keyIdea:
+      'The last digit is the residue modulo $10$; reduce the base modulo $10$ first, then split via Theorem 4.7 modulo $2$ and modulo $5$ (using Theorem 5.1(b)).',
+    steps: [
+      {
+        label: '1. Reduce the Base Modulo 10',
+        math: ['2004 \\equiv 4 \\pmod{10} \\implies 2004^5 \\equiv 4^5 \\pmod{10}'],
+        note: 'Because $2004 = 200 \\cdot 10 + 4$, every higher place value vanishes modulo $10$, only the units digit $4$ can ever influence the last digit of $2004^5$.',
+        tag: 'base',
+        chips: [{ text: '$2004^5 \\equiv 4^5 \\pmod{10}$', tone: 'blue', tag: 'base' }],
+      },
+      {
+        label: '2. Split Modulo 2 and Modulo 5 via FLT [*]',
+        math: ['4^5 \\equiv 0 \\pmod{2}, \\qquad 4^5 \\equiv 4 \\pmod{5} \\;\\text{ (Theorem 5.1(b))}'],
+        note: 'Even more cleanly, $a^5 \\equiv a \\pmod{2}$ (same parity) and $a^5 \\equiv a \\pmod{5}$ (FLT) hold for EVERY integer $a$, which means the fifth power of any integer ALWAYS ends in the same digit as $a$!',
+        isKeyManipulation: true,
+        tag: 'crt',
+        chips: [{ text: '$a^5 \\equiv a \\pmod{2 \\cdot 5}$', tone: 'gold', tag: 'crt' }],
+      },
+      {
+        label: '3. Recombine Modulo 10',
+        math: ['x \\equiv 0 \\pmod{2},\\; x \\equiv 4 \\pmod{5} \\implies x \\equiv 4 \\pmod{10}'],
+        note: 'Both congruences ($0 \\pmod{2}$ and $4 \\pmod{5}$) lock uniquely onto $4 \\pmod{10}$, matching $4^5 = 1024$ and confirming last digit $4$, option (A).',
+        tag: 'ans',
+        chips: [{ text: 'Last digit $= 4$ (A)', tone: 'green', tag: 'ans' }],
+      },
+    ],
+    takeaway:
+      'For any integer $a$, $a^5 \\equiv a \\pmod{5}$ (FLT) and $a^5 \\equiv a \\pmod{2}$ (parity), so CRT guarantees $a^5 \\equiv a \\pmod{10}$; the $5$-th power always preserves the units digit!',
+    refs: ['thm-4.7', 'thm-5.1'],
+  },
+  {
+    id: 'l2.6',
+    chapter: 5,
+    badge: 'L2.6',
+    title: 'ISI 2016 Sample UGA Q67 / 2015 Sample Q21',
+    kind: 'L2',
+    stage: 'L2',
+    mode: 'algebraic',
+    source: 'ISI 2016 Sample UGA Q67 / 2015 Sample Q21',
+    isPyq: true,
+    page: 200,
+    statement:
+      'The digit in the unit’s place of the number $1! + 2! + 3! + \\cdots + 99!$ is: (A) $3$   (B) $0$   (C) $1$   (D) $7$.',
+    keyIdea:
+      'Notice $10 \\mid k!$ for every $k \\ge 5$, truncating the entire $99$-term factorial sum modulo $10$ to just its first four terms.',
+    steps: [
+      {
+        label: '1. Kill Every Factorial Term k! for k ≥ 5 Modulo 10',
+        math: ['k \\ge 5 \\implies 2 \\cdot 5 = 10 \\mid k! \\implies k! \\equiv 0 \\pmod{10}'],
+        note: 'The instant $k$ reaches $5$, the product $k!$ contains both $2$ and $5$ (hence a factor of $10$), so all $95$ giant terms from $5!$ through $99!$ end in $0$ and vanish completely modulo $10$.',
+        isKeyManipulation: true,
+        tag: 'trunc',
+        chips: [{ text: '$k! \\equiv 0 \\pmod{10}$ ($k \\ge 5$)', tone: 'blue', tag: 'trunc' }],
+      },
+      {
+        label: '2. Evaluate the Surviving 4-Term Prefix',
+        math: ['1! + 2! + 3! + \\cdots + 99! \\equiv 1! + 2! + 3! + 4! = 1 + 2 + 6 + 24 = 33 \\pmod{10}'],
+        note: 'With $95$ huge factorials vaporized modulo $10$, the entire $99$-term sum collapses to just four tiny numbers: $1 + 2 + 6 + 24 = 33$.',
+        tag: 'prefix',
+        chips: [{ text: '$1 + 2 + 6 + 24 = 33$', tone: 'gold', tag: 'prefix' }],
+      },
+      {
+        label: '3. Extract the Units Digit',
+        math: ['33 \\equiv 3 \\pmod{10}'],
+        note: 'Reading off the final digit of $33$ gives $3 \\pmod{10}$, so the units digit of the entire sum is $3$, confirming option (A).',
+        tag: 'ans',
+        chips: [{ text: 'Units digit $= 3$ (A)', tone: 'green', tag: 'ans' }],
+      },
+    ],
+    takeaway:
+      'Any factorial sum $\\sum_{k=1}^{N} k!$ evaluated modulo $m$ collapses immediately to the finite prefix $k < m$ (or even smaller if $m$ is composite, e.g., $k \\le 4$ for $m = 10$).',
+    refs: ['thm-4.2', 'l2.7'],
+  },
+  {
+    id: 'l2.7',
+    chapter: 5,
+    badge: 'L2.7',
+    title: 'ISI 2016 Sample UGA Q81',
+    kind: 'L2',
+    stage: 'L2',
+    mode: 'algebraic',
+    source: 'ISI 2016 Sample UGA Q81',
+    isPyq: true,
+    priority: 'essential',
+    page: 201,
+    statement:
+      'The last digit of $9! + 3^{9966}$ is: (A) $3$   (B) $9$   (C) $7$   (D) $1$.',
+    keyIdea:
+      'Discard $9! \\equiv 0 \\pmod{10}$ and apply Euler’s Theorem (Theorem 5.10) modulo $10$ ($\\varphi(10) = 4$) to $3^{9966}$.',
+    steps: [
+      {
+        label: '1. Eliminate 9! Modulo 10',
+        math: ['2 \\cdot 5 = 10 \\mid 9! \\implies 9! \\equiv 0 \\pmod{10}'],
+        note: 'Because $9! = 1 \\cdot 2 \\cdots 5 \\cdots 9$ contains both $2$ and $5$, it is a multiple of $10$ and contributes zero to the units digit.',
+        tag: 'fact',
+        chips: [{ text: '$9! \\equiv 0 \\pmod{10}$', tone: 'blue', tag: 'fact' }],
+      },
+      {
+        label: '2. Apply Euler’s Theorem to 3^9966 Modulo 10 [*]',
+        math: [
+          '\\gcd(3, 10) = 1, \\quad \\varphi(10) = \\varphi(2)\\varphi(5) = 4 \\implies 3^4 \\equiv 1 \\pmod{10}',
+          '9966 = 2491 \\cdot 4 + 2 \\implies 3^{9966} = (3^4)^{2491} \\cdot 3^2 \\equiv 1^{2491} \\cdot 9 = 9 \\pmod{10}',
+        ],
+        note: 'Since $\\varphi(10) = 4$ gives $3^4 = 81 \\equiv 1 \\pmod{10}$, we only need the exponent $9966$ mod $4$; checking its last two digits $66 = 16 \\cdot 4 + 2$ yields $3^{9966} \\equiv 3^2 = 9 \\pmod{10}$ instantly.',
+        isKeyManipulation: true,
+        tag: 'euler',
+        chips: [{ text: '$3^{9966} \\equiv 3^2 = 9 \\pmod{10}$', tone: 'gold', tag: 'euler' }],
+      },
+      {
+        label: '3. Combine Both Terms',
+        math: ['9! + 3^{9966} \\equiv 0 + 9 = 9 \\pmod{10}'],
+        note: 'Adding the two units-digit residues gives $9! + 3^{9966} \\equiv 0 + 9 = 9 \\pmod{10}$, so the final digit of $9! + 3^{9966}$ is $9$, confirming option (B).',
+        tag: 'ans',
+        chips: [{ text: 'Last digit $= 9$ (B)', tone: 'green', tag: 'ans' }],
+      },
+    ],
+    takeaway:
+      'Since $10 \\mid n!$ for $n \\ge 5$, factorials $\\ge 5!$ contribute zero to the units digit, leaving a pure Euler mod-$4$ exponent reduction on $3^{9966}$.',
+    refs: ['thm-5.10', 'l2.6'],
+  },
+  {
+    id: 'l2.8',
+    chapter: 5,
+    badge: 'L2.8',
+    title: 'Automatic Prime-Square Lifting from a^p ≡ b^p (mod p)',
+    kind: 'L2',
+    stage: 'L2',
+    mode: 'algebraic',
+    priority: 'essential',
+    page: 201,
+    statement:
+      'Let $p$ be a prime and let $a, b \\in \\mathbb{Z}$. Prove that if $a^p \\equiv b^p \\pmod{p}$, then $a^p \\equiv b^p \\pmod{p^2}$.',
+    keyIdea:
+      'Use Fermat’s Little Theorem (Theorem 5.1(b)) to pull $a^p \\equiv b^p \\pmod{p}$ down to $a \\equiv b \\pmod{p}$, then write $a = b + kp$ and expand $(b + kp)^p$ modulo $p^2$.',
+    steps: [
+      {
+        label: '1. Pull the Congruence Down to a ≡ b (mod p) via FLT',
+        math: ['a \\equiv a^p \\equiv b^p \\equiv b \\pmod{p} \\implies a = b + kp \\quad (k \\in \\mathbb{Z})'],
+        note: 'By Theorem 5.1(b), $a^p \\equiv a \\pmod{p}$ and $b^p \\equiv b \\pmod{p}$ unconditionally for all integers $a, b$.',
+        tag: 'pull',
+        chips: [{ text: '$a = b + kp$', tone: 'blue', tag: 'pull' }],
+      },
+      {
+        label: '2. Expand a^p = (b + kp)^p by the Binomial Theorem [*]',
+        math: ['a^p = (b + kp)^p = b^p + \\binom{p}{1} b^{p-1}(kp) + \\sum_{j=2}^{p} \\binom{p}{j} b^{p-j}(kp)^j'],
+        note: 'Peeling off $j = 0$ and $j = 1$ makes the $p^2$ divisibility leap off the page: the $j = 1$ term has $\\binom{p}{1} = p$ times $kp$ (giving $p^2$), and every $j \\ge 2$ term already carries $(kp)^j$, divisible by $p^2$!',
+        isKeyManipulation: true,
+        tag: 'expand',
+        chips: [{ text: 'Binomial lift $(b + kp)^p$', tone: 'gold', tag: 'expand' }],
+      },
+      {
+        label: '3. Verify Every Tail Term Is Divisible by p²',
+        math: [
+          'j = 1: \\quad \\binom{p}{1} b^{p-1}(kp) = k b^{p-1} p^2 \\equiv 0 \\pmod{p^2}',
+          'j \\ge 2: \\quad (kp)^j = k^j p^j \\equiv 0 \\pmod{p^2} \\implies a^p \\equiv b^p \\pmod{p^2}',
+        ],
+        note: 'Every term after $b^p$ carries at least two factors of $p$, upgrading $a \\equiv b \\pmod{p}$ automatically to $a^p \\equiv b^p \\pmod{p^2}$.',
+        tag: 'modp2',
+        chips: [{ text: '$a^p \\equiv b^p \\pmod{p^2}$', tone: 'green', tag: 'modp2' }],
+      },
+    ],
+    takeaway:
+      'Writing $a = b + kp$ and expanding $(b + kp)^p$ upgrades any prime congruence $a \\equiv b \\pmod{p}$ automatically to $a^p \\equiv b^p \\pmod{p^2}$ (a key prototype for Lifting the Exponent in Chapter 8).',
+    refs: ['thm-5.1', 'lem-5.11'],
+  },
+  {
+    id: 'l2.9',
+    chapter: 5,
+    badge: 'L2.9',
+    title: 'Prime Divisors of Fermat Numbers',
+    kind: 'L2',
+    stage: 'L2',
+    mode: 'algebraic',
+    priority: 'essential',
+    page: 202,
+    statement:
+      'Prove that every prime divisor $p$ of the Fermat number $F_n = 2^{2^n} + 1$ ($n \\ge 1$) satisfies $p \\equiv 1 \\pmod{2^{n+1}}$.',
+    keyIdea:
+      'Translate $p \\mid (2^{2^n} + 1)$ into $2^{2^n} \\equiv -1 \\pmod{p}$ and $2^{2^{n+1}} \\equiv 1 \\pmod{p}$; intersect with Theorem 5.1(a) ($2^{p-1} \\equiv 1 \\pmod{p}$) via $d = \\gcd(2^{n+1}, p - 1)$.',
+    steps: [
+      {
+        label: '1. Lift to 2^(2^(n+1)) ≡ 1 (mod p) Alongside FLT',
+        math: ['p \\mid (2^{2^n} + 1) \\implies p \\ge 3,\\; 2^{2^n} \\equiv -1 \\pmod{p} \\implies 2^{2^{n+1}} \\equiv 1 \\pmod{p}, \\quad 2^{p-1} \\equiv 1 \\pmod{p}'],
+        note: 'Since $F_n$ is odd, every prime divisor $p$ is odd, so $1 \\not\\equiv -1 \\pmod{p}$ and Theorem 5.1(a) gives $2^{p-1} \\equiv 1 \\pmod{p}$.',
+        tag: 'lift',
+        chips: [
+          { text: '$2^{2^n} \\equiv -1 \\pmod{p}$', tone: 'blue', tag: 'lift' },
+          { text: '$2^{2^{n+1}} \\equiv 1 \\pmod{p}$', tone: 'gold', tag: 'lift' },
+        ],
+      },
+      {
+        label: '2. Intersect Exponents via Bézout on d = gcd(2^(n+1), p − 1) [*]',
+        math: [
+          'd = \\gcd(2^{n+1}, p - 1) = 2^{n+1}x - (p - 1)y \\quad (x, y \\in \\mathbb{Z}_{>0})',
+          '2^d \\cdot (2^{p-1})^y = (2^{2^{n+1}})^x \\equiv 1 \\pmod{p} \\implies 2^d \\equiv 1 \\pmod{p}',
+        ],
+        note: 'Shift Bézout’s Identity (Theorem 1.7) to positive $x, y$; since $2^{p-1} \\equiv 1 \\pmod{p}$, we obtain $2^d \\equiv 1 \\pmod{p}$.',
+        isKeyManipulation: true,
+        tag: 'bezout',
+        chips: [{ text: '$2^d \\equiv 1 \\pmod{p}$', tone: 'violet', tag: 'bezout' }],
+      },
+      {
+        label: '3. Rule Out Every Smaller Power of 2 to Force 2^(n+1) | (p − 1)',
+        math: [
+          'd \\mid 2^{n+1} \\implies d = 2^m \\; (0 \\le m \\le n + 1)',
+          'm \\le n \\implies 2^{2^n} = (2^{2^m})^{2^{n-m}} \\equiv 1 \\pmod{p} \\; (\\text{contra.}) \\implies m = n + 1 \\implies p \\equiv 1 \\pmod{2^{n+1}}',
+        ],
+        note: 'Because $m \\le n$ would contradict $2^{2^n} \\equiv -1 \\not\\equiv 1 \\pmod{p}$, we must have $d = 2^{n+1} \\mid (p - 1)$.',
+        tag: 'force',
+        chips: [{ text: '$p \\equiv 1 \\pmod{2^{n+1}}$', tone: 'green', tag: 'force' }],
+      },
+    ],
+    takeaway:
+      'When $2^K \\equiv -1 \\pmod{p}$ for an odd prime $p$, $d = \\gcd(2K, p - 1)$ cannot divide $K$ (else $2^K \\equiv +1 \\pmod{p}$), forcing the full $2$-power $2^{n+1}$ to divide $p - 1$.',
+    refs: ['thm-1.7', 'thm-5.1', 'we-5.23'],
+  },
+  {
+    id: 'l2.10',
+    chapter: 5,
+    badge: 'L2.10',
+    title: 'Characterization of Prime Powers via Interior Binomials',
+    kind: 'L2',
+    stage: 'L2',
+    mode: 'algebraic',
+    page: 202,
+    statement:
+      'Let $p$ be a prime and $n \\ge 2$ an integer. Prove that $p \\mid \\binom{n}{k}$ for all $1 \\le k \\le n - 1$ if and only if $n = p^r$ for some integer $r \\ge 1$.',
+    keyIdea:
+      'Translate divisibility of $\\binom{n}{k}$ by $p$ into base-$p$ digit domination via Lucas’s Theorem (Theorem 5.13), and test $k = p^r$ (the largest power of $p$ strictly below $n$) when $n$ is not a prime power.',
+    steps: [
+      {
+        label: '1. Sufficiency (⇐): n = p^r Forces an Interior Digit Mismatch',
+        math: ['n = p^r = (100\\cdots 0)_p, \\quad 1 \\le k \\le p^r - 1 \\implies k_r = 0,\\; \\exists\\, i < r:\\; k_i \\ge 1 > 0 = n_i'],
+        note: 'By Theorem 5.13, the $i$-th digit factor $\\binom{n_i}{k_i} = \\binom{0}{k_i} = 0$, forcing $p \\mid \\binom{p^r}{k}$ for every $1 \\le k \\le p^r - 1$.',
+        tag: 'suff',
+        chips: [{ text: '$n = p^r \\implies \\binom{0}{k_i} = 0$', tone: 'blue', tag: 'suff' }],
+      },
+      {
+        label: '2. Necessity (⇒): Trap Non-Prime-Power n Between p^r and p^(r+1)',
+        math: ['p^r < n < p^{r+1} \\implies 1 \\le p^r \\le n - 1, \\qquad n = \\sum_{i=0}^{r} n_i p^i \\; (1 \\le n_r \\le p - 1)'],
+        note: 'Because $n \\ge 2$ is NOT a power of $p$, the left inequality $p^r < n$ is strict, so $k = p^r$ is a valid interior index in $\\{1, \\dots, n - 1\\}$.',
+        tag: 'trap',
+        chips: [{ text: 'Test $k = p^r \\in [1, n - 1]$', tone: 'gold', tag: 'trap' }],
+      },
+      {
+        label: '3. Evaluate C(n, p^r) Modulo p via Lucas’s Theorem [*]',
+        math: ['\\binom{n}{p^r} \\equiv \\binom{n_r}{1} \\prod_{i=0}^{r-1} \\binom{n_i}{0} = n_r \\not\\equiv 0 \\pmod{p}'],
+        note: 'Since $1 \\le n_r \\le p - 1$, $p \\nmid \\binom{n}{p^r}$, proving not all interior binomial coefficients are divisible by $p$.',
+        isKeyManipulation: true,
+        tag: 'witness',
+        chips: [{ text: '$\\binom{n}{p^r} \\equiv n_r \\not\\equiv 0 \\pmod{p}$', tone: 'green', tag: 'witness' }],
+      },
+    ],
+    takeaway:
+      'Whenever a prime $p$ must fail to divide some $\\binom{n}{k}$ ($1 \\le k \\le n - 1$), test $k = p^r$ where $p^r$ is the largest power of $p$ strictly below $n$: Lucas’s Theorem evaluates $\\binom{n}{p^r} \\equiv n_r \\not\\equiv 0 \\pmod{p}$ immediately.',
+    refs: ['thm-3.1', 'lem-5.11', 'thm-5.13', 'we-5.22'],
+  },
+  {
+    id: 'l3.1',
+    chapter: 5,
+    badge: 'L3.1',
+    title: 'Eventual Stability of Power Towers Modulo Any m',
+    kind: 'L3',
+    stage: 'L3',
+    mode: 'algebraic',
+    priority: 'essential',
+    page: 203,
+    statement:
+      'Define the sequence $(a_n)_{n \\ge 1}$ recursively by $a_1 = 2$ and $a_{n+1} = 2^{a_n}$ for $n \\ge 1$. Prove that for every positive integer $m$, the sequence $(a_n \\bmod m)_{n \\ge 1}$ is eventually constant.',
+    keyIdea:
+      'Use strong induction on the modulus $m$ (Theorem 1.2): split $m = 2^e u$ ($u$ odd) by Theorem 4.7 and step the exponent down to $\\varphi(u) < m$ via Theorem 5.10.',
+    steps: [
+      {
+        label: '1. Base Case & Strict Descent φ(u) < m [*]',
+        math: ['m = 1: \\; a_n \\equiv 0 \\pmod{1}; \\qquad m = 2^e u > 1 \\; (u \\text{ odd}) \\implies \\varphi(u) < m'],
+        note: 'If $u = 1$, then $\\varphi(1) = 1 < 2 \\le m$; if $u > 1$, then $\\varphi(u) \\le u - 1 < m$. By strong induction on $m$, there exist $N_1 \\ge 1$ and $r$ such that $a_n \\equiv r \\pmod{\\varphi(u)}$ for all $n \\ge N_1$.',
+        isKeyManipulation: true,
+        tag: 'descent',
+        chips: [{ text: '$m = 2^e u \\implies \\varphi(u) < m$', tone: 'blue', tag: 'descent' }],
+      },
+      {
+        label: '2. Kill the 2-Part via Unbounded Growth of a_n',
+        math: ['a_{n+1} = 2^{a_n} > a_n \\implies \\exists\\, N_2:\\; a_n \\ge e \\; (\\forall\\, n \\ge N_2) \\implies a_n = 2^{a_{n-1}} \\equiv 0 \\pmod{2^e}'],
+        note: 'Set $N = \\max(N_1, N_2) + 1$. For every $n \\ge N$, $a_{n-1} \\ge e$, freezing $a_n \\equiv 0 \\pmod{2^e}$.',
+        tag: 'twopart',
+        chips: [{ text: '$a_n \\equiv 0 \\pmod{2^e}$', tone: 'gold', tag: 'twopart' }],
+      },
+      {
+        label: '3. Freeze the Odd Part u via Euler & Merge by CRT',
+        math: ['\\gcd(2, u) = 1,\\; a_{n-1} \\equiv r \\pmod{\\varphi(u)} \\implies a_n = 2^{a_{n-1}} \\equiv 2^{r \\bmod \\varphi(u)} \\pmod{u}'],
+        note: 'For every $n \\ge N$, $a_n$ is constant modulo both $2^e$ and $u$; since $\\gcd(2^e, u) = 1$, Theorem 4.7 locks $a_n \\bmod m$ to a single constant value for all $n \\ge N$.',
+        tag: 'crt',
+        chips: [{ text: '$a_n \\bmod m$ freezes for $n \\ge N$', tone: 'green', tag: 'crt' }],
+      },
+    ],
+    takeaway:
+      'Because $\\varphi(u) < m$ whenever $m = 2^e u > 1$, splitting $m$ into its $2$-part (killed by growth $a_n \\ge e$) and odd part $u$ (reduced mod $\\varphi(u)$) forces every tetration tower $2^{2^{2^{\\dots}}}$ to freeze modulo $m$.',
+    refs: ['thm-1.2', 'thm-4.7', 'thm-5.10', 'lem-5.15'],
+  },
+  {
+    id: 'l3.2',
+    chapter: 5,
+    badge: 'L3.2',
+    title: 'Unique m-th Roots Modulo n',
+    kind: 'L3',
+    stage: 'L3',
+    mode: 'algebraic',
+    page: 203,
+    statement:
+      'Let $n \\ge 1$ and $m \\ge 1$ be positive integers such that $\\gcd(m, \\varphi(n)) = 1$. (a) Prove that for every integer $a$ with $\\gcd(a, n) = 1$, the congruence $x^m \\equiv a \\pmod{n}$ has a unique solution modulo $n$. (b) Suppose in addition that $n$ is square-free. Prove that $x^m \\equiv a \\pmod{n}$ has a unique solution modulo $n$ for every integer $a \\in \\mathbb{Z}$ (even if $\\gcd(a, n) > 1$).',
+    keyIdea:
+      'Invert $m$ modulo $\\varphi(n)$ via Bézout ($md = 1 + k\\varphi(n)$); for square-free $n$ in part (b), verify $y^{md} \\equiv y \\pmod{p}$ for each prime $p \\mid n$ individually (handling both $p \\mid y$ and $p \\nmid y$) and merge via CRT.',
+    steps: [
+      {
+        label: '1. Construct the Modular Inverse Exponent d via Bézout',
+        math: ['\\gcd(m, \\varphi(n)) = 1 \\implies \\exists\\, d \\ge 1,\\; k \\ge 0:\\; md = 1 + k\\varphi(n)'],
+        note: 'Take $mx_0 + \\varphi(n)y_0 = 1$ (Theorem 1.7) and shift $d = x_0 + t\\varphi(n) \\ge 1$ for sufficiently large $t$.',
+        tag: 'bezout',
+        chips: [{ text: '$md = 1 + k\\varphi(n)$', tone: 'blue', tag: 'bezout' }],
+      },
+      {
+        label: '2. Part (a): Existence & Uniqueness on Units (ℤ/nℤ)×',
+        math: [
+          'x_1 = a^d \\implies x_1^m = a^{md} = a \\cdot (a^{\\varphi(n)})^k \\equiv a \\pmod{n}',
+          'x^m \\equiv a \\implies \\gcd(x, n) = 1 \\implies x \\equiv x(x^{\\varphi(n)})^k = (x^m)^d \\equiv a^d \\pmod{n}',
+        ],
+        note: 'Theorem 5.10 proves both existence ($x_1 = a^d$) and uniqueness ($x \\equiv a^d \\pmod{n}$) whenever $\\gcd(a, n) = 1$.',
+        tag: 'parta',
+        chips: [{ text: 'Unique unit root $x \\equiv a^d$', tone: 'gold', tag: 'parta' }],
+      },
+      {
+        label: '3. Part (b): Universal Identity y^(md) ≡ y (mod n) for Square-Free n [*]',
+        math: [
+          'p \\mid n \\implies (p - 1) \\mid \\varphi(n): \\quad p \\mid y \\implies y^{md} \\equiv 0 \\equiv y; \\quad p \\nmid y \\implies y^{md} = y(y^{\\varphi(n)})^k \\equiv y \\pmod{p}',
+          'n \\text{ square-free} \\xrightarrow{\\text{CRT}} y^{md} \\equiv y \\pmod{n} \\quad (\\forall\\, y \\in \\mathbb{Z})',
+        ],
+        note: 'By Theorem 5.8 and Theorem 5.1(a), $y^{md} \\equiv y \\pmod{p}$ holds for EVERY integer $y$ and every prime $p \\mid n$; Theorem 4.7 promotes this to all of $\\mathbb{Z}/n\\mathbb{Z}$, proving $(a^d)^m \\equiv a$ (existence) and $x \\equiv x^{md} = (x^m)^d \\equiv a^d$ (uniqueness) for ALL $a \\in \\mathbb{Z}$.',
+        isKeyManipulation: true,
+        tag: 'partb',
+        chips: [{ text: '$y^{md} \\equiv y \\pmod{n}$ for all $y$', tone: 'green', tag: 'partb' }],
+      },
+    ],
+    takeaway:
+      'This is the RSA encryption/decryption mechanism: $md \\equiv 1 \\pmod{\\varphi(n)}$ makes $x \\mapsto x^m \\bmod n$ and $y \\mapsto y^d \\bmod n$ mutual inverses on $(\\mathbb{Z}/n\\mathbb{Z})^\\times$, and for square-free $n$ the universal identity $y^{md} \\equiv y \\pmod{n}$ holds on ALL of $\\mathbb{Z}/n\\mathbb{Z}$.',
+    refs: ['thm-1.7', 'thm-4.7', 'thm-5.1', 'thm-5.8', 'thm-5.10', 'l2.2'],
+  },
+  {
+    id: 'l3.3',
+    chapter: 5,
+    badge: 'L3.3',
+    title: 'IMO 2005, Problem 4',
+    kind: 'L3',
+    stage: 'L3',
+    mode: 'algebraic',
+    source: 'IMO 2005, Problem 4',
+    page: 204,
+    statement:
+      'Determine all positive integers relatively prime to every term of the infinite sequence $a_n = 2^n + 3^n + 6^n - 1$ ($n \\ge 1$).',
+    keyIdea:
+      'Check small primes $2, 3, 5$ directly on $a_1, a_2$; for every prime $p \\ge 5$, multiply $a_{p-2}$ by $6$ to turn $2^{p-2}, 3^{p-2}, 6^{p-2}$ into $(p - 1)$-th powers for Theorem 5.1(a) using $\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = 1$.',
+    steps: [
+      {
+        label: '1. Catch Small Primes p ∈ {2, 3, 5} on a₁ and a₂',
+        math: ['a_1 = 2 + 3 + 6 - 1 = 10 = 2 \\cdot 5, \\qquad a_2 = 4 + 9 + 36 - 1 = 48 = 16 \\cdot 3'],
+        note: 'Before building any general prime argument, test $n = 1$ and $n = 2$: $a_1 = 10 = 2\\cdot 5$ kills $2$ and $5$, while $a_2 = 48 = 16\\cdot 3$ kills $3$; leaving only primes $p \\ge 5$ (coprime to $6$) to handle via Fermat!',
+        tag: 'small',
+        chips: [{ text: '$2, 5 \\mid a_1,\\; 3 \\mid a_2$', tone: 'blue', tag: 'small' }],
+      },
+      {
+        label: '2. Clear Denominators on a_(p−2) for Every Prime p ≥ 5 [*]',
+        math: [
+          '6a_{p-2} = 6 \\cdot 2^{p-2} + 6 \\cdot 3^{p-2} + 6 \\cdot 6^{p-2} - 6 = 3 \\cdot 2^{p-1} + 2 \\cdot 3^{p-1} + 6^{p-1} - 6',
+          '6a_{p-2} \\equiv 3(1) + 2(1) + 1 - 6 = 0 \\pmod{p}',
+        ],
+        note: 'For any prime $p \\ge 5$, $p - 2 \\ge 3 \\ge 1$ is a valid index and $p \\nmid 2, 3, 6$, so Theorem 5.1(a) collapses all three powers to $1 \\pmod{p}$.',
+        isKeyManipulation: true,
+        tag: 'clear6',
+        chips: [{ text: '$6a_{p-2} \\equiv 3 + 2 + 1 - 6 = 0$', tone: 'gold', tag: 'clear6' }],
+      },
+      {
+        label: '3. Cancel 6 and Conclude Unique Answer k = 1',
+        math: ['\\gcd(6, p) = 1 \\implies p \\mid a_{p-2} \\quad (\\forall\\, p \\ge 5) \\implies \\text{unique answer is } 1'],
+        note: 'By Euclid’s Lemma (Lemma 2.6), EVERY prime $p$ divides some term $a_n$; hence no integer $k > 1$ can be coprime to all $a_n$, leaving $1$ as the unique answer.',
+        tag: 'ans',
+        chips: [{ text: 'Unique answer: $1$', tone: 'green', tag: 'ans' }],
+      },
+    ],
+    takeaway:
+      'Notice the hidden unit-fraction identity $\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = 1$: clearing denominators by $6$ turns $a_{p-2}$ into $3 \\cdot 2^{p-1} + 2 \\cdot 3^{p-1} + 6^{p-1} - 6 \\equiv 0 \\pmod{p}$ for every prime $p \\ge 5$!',
+    refs: ['lem-2.6', 'thm-5.1'],
+  },
+  {
+    id: 'l3.4',
+    chapter: 5,
+    badge: 'L3.4',
+    title: "Ljunggren's Congruence",
+    kind: 'L3',
+    stage: 'L3',
+    mode: 'algebraic',
+    page: 205,
+    statement:
+      'Let $p \\ge 5$ be a prime and let $a \\ge b \\ge 0$ be integers. Prove that $\\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p^3}$.',
+    keyIdea:
+      'Write $(1 + X)^p = (1 + X^p) + p\\,f(X)$ with $f(X) = \\sum_{k=1}^{p-1} \\frac{1}{p}\\binom{p}{k} X^k \\in \\mathbb{Z}[X]$, expand $(1 + X)^{ap}$ modulo $p^3$, and compare $[X^{bp}]$ across the three surviving terms.',
+    steps: [
+      {
+        label: '1. Expand (1 + X)^(ap) Modulo p³ in ℤ[X]',
+        math: [
+          'f(X) := \\sum_{k=1}^{p-1} \\frac{1}{p}\\binom{p}{k} X^k \\in \\mathbb{Z}[X], \\qquad (1 + X)^p = (1 + X^p) + p\\,f(X)',
+          '(1 + X)^{ap} \\equiv (1 + X^p)^a + ap(1 + X^p)^{a-1} f(X) + \\binom{a}{2} p^2 (1 + X^p)^{a-2} f(X)^2 \\pmod{p^3}',
+        ],
+        note: 'When $a \\le 1$ or $b \\in \\{0, a\\}$, both binomial coefficients equal $1$ directly. For $a \\ge 2$ and $1 \\le b \\le a - 1$, Lemma 5.11(1) ensures $f(X) \\in \\mathbb{Z}[X]$ and every term carrying $p^j$ ($j \\ge 3$) vanishes modulo $p^3$.',
+        tag: 'expand',
+        chips: [{ text: '3 surviving terms mod $p^3$', tone: 'blue', tag: 'expand' }],
+      },
+      {
+        label: '2. Extract [X^(bp)] from the First Two Terms',
+        math: ['[X^{bp}](1 + X^p)^a = \\binom{a}{b}, \\qquad [X^{bp}]\\bigl(ap(1 + X^p)^{a-1} f(X)\\bigr) = 0'],
+        note: 'Every monomial in $f(X)$ has degree $k \\in \\{1, \\dots, p - 1\\}$, and multiplying by $(1 + X^p)^{a-1}$ shifts degrees only by multiples of $p$, so NO term in the linear part has degree divisible by $p$!',
+        tag: 'linear',
+        chips: [{ text: 'Linear $pf(X)$ term $\\to 0$', tone: 'gold', tag: 'linear' }],
+      },
+      {
+        label: '3. Isolate [X^p](f(X)²) in the Quadratic p² Term [*]',
+        math: [
+          '2 \\le \\deg(f^2) \\le 2p - 2 \\implies [X^{bp}]\\bigl((1 + X^p)^{a-2} f(X)^2\\bigr) = \\binom{a - 2}{b - 1} [X^p]\\bigl(f(X)^2\\bigr)',
+          '[X^p]\\bigl(f(X)^2\\bigr) = \\sum_{k=1}^{p-1} \\left(\\frac{1}{p}\\binom{p}{k}\\right)\\left(\\frac{1}{p}\\binom{p}{p - k}\\right) = \\sum_{k=1}^{p-1} \\left(\\frac{1}{p}\\binom{p}{k}\\right)^2',
+        ],
+        note: 'The unique multiple of $p$ in $[2, 2p - 2]$ is $p$ itself, and $\\binom{p}{p - k} = \\binom{p}{k}$ turns the convolution into a sum of squares.',
+        isKeyManipulation: true,
+        tag: 'quad',
+        chips: [{ text: 'Unique multiple $d = p$', tone: 'violet', tag: 'quad' }],
+      },
+      {
+        label: '4. Kill [X^p](f(X)²) Modulo p Using p ≥ 5',
+        math: [
+          '\\frac{1}{p}\\binom{p}{k} = \\frac{1}{k}\\binom{p - 1}{k - 1} \\equiv \\frac{(-1)^{k-1}}{k} \\pmod{p}',
+          '[X^p]\\bigl(f(X)^2\\bigr) \\equiv \\sum_{k=1}^{p-1} \\frac{1}{k^2} \\equiv \\sum_{k=1}^{p-1} k^2 = \\frac{(p - 1)p(2p - 1)}{6} \\equiv 0 \\pmod{p}',
+        ],
+        note: 'By Lemma 5.11(2) and $\\gcd(6, p) = 1$ ($p \\ge 5$), $[X^p](f(X)^2) \\equiv 0 \\pmod{p}$; multiplying by $\\binom{a}{2}p^2$ makes the entire third term divisible by $p^3$, yielding $\\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p^3}$.',
+        tag: 'kill',
+        chips: [{ text: '$\\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p^3}$', tone: 'green', tag: 'kill' }],
+      },
+    ],
+    takeaway:
+      'Polynomial lifting $(1 + X)^{ap} = ((1 + X^p) + p\\,f(X))^a \\bmod p^3$ knocks out the linear $pf(X)$ term by degree ($p \\nmid \\deg$) and the quadratic $p^2 f(X)^2$ term via $\\sum_{k=1}^{p-1} k^{-2} \\equiv 0 \\pmod{p}$ ($p \\ge 5$).',
+    refs: ['lem-5.11', 'thm-5.12'],
+  },
+  {
+    id: 'l3.5',
+    chapter: 5,
+    badge: 'L3.5',
+    title: "Lerch's Power–Wilson Congruence",
+    kind: 'L3',
+    stage: 'L3',
+    mode: 'algebraic',
+    priority: 'essential',
+    page: 206,
+    statement:
+      'Prove that for every odd prime $p$, $\\sum_{k=1}^{p-1} k^{p-1} \\equiv p + (p - 1)! \\pmod{p^2}$.',
+    keyIdea:
+      'Introduce the Fermat quotients $q_p(k) = (k^{p-1} - 1)/p$ and evaluate $((p - 1)!)^{p-1} \\bmod p^2$ in two independent ways: once by multiplying $1 + p\\,q_p(k)$ and once by expanding $(-1 + p\\,w_p)^{p-1}$ from Theorem 5.4.',
+    steps: [
+      {
+        label: '1. Express the Power Sum via Fermat Quotients q_p(k)',
+        math: ['q_p(k) := \\frac{k^{p-1} - 1}{p} \\in \\mathbb{Z} \\implies k^{p-1} = 1 + p\\,q_p(k) \\implies \\sum_{k=1}^{p-1} k^{p-1} = (p - 1) + p\\sum_{k=1}^{p-1} q_p(k)'],
+        note: 'Because Fermat\'s Little Theorem guarantees $p \\mid (k^{p-1} - 1)$ for every $1 \\le k \\le p - 1$, each Fermat quotient $q_p(k)$ is an exact integer, letting us rewrite the whole power sum cleanly modulo $p^2$!',
+        tag: 'fquot',
+        chips: [{ text: '$k^{p-1} = 1 + p\\,q_p(k)$', tone: 'blue', tag: 'fquot' }],
+      },
+      {
+        label: '2. First Expansion of ((p − 1)!)^(p−1) mod p² [*]',
+        math: ['\\bigl((p - 1)!\\bigr)^{p-1} = \\prod_{k=1}^{p-1} \\bigl(1 + p\\,q_p(k)\\bigr) \\equiv 1 + p\\sum_{k=1}^{p-1} q_p(k) \\pmod{p^2}'],
+        note: 'All cross-products of two or more $p\\,q_p(k)$ terms carry at least $p^2$ and vanish modulo $p^2$.',
+        isKeyManipulation: true,
+        tag: 'exp1',
+        chips: [{ text: 'Product $\\to 1 + p\\sum q_p(k)$', tone: 'gold', tag: 'exp1' }],
+      },
+      {
+        label: '3. Second Expansion Using the Wilson Quotient w_p',
+        math: [
+          '(p - 1)! = -1 + p\\,w_p \\qquad \\left(w_p := \\frac{(p - 1)! + 1}{p} \\in \\mathbb{Z}\\right)',
+          '(-1 + p\\,w_p)^{p-1} \\equiv (-1)^{p-1} + (p - 1)(-1)^{p-2} p\\,w_p = 1 - (p - 1)p\\,w_p \\equiv 1 + p\\,w_p \\pmod{p^2}',
+        ],
+        note: 'Because $p$ is odd, $p - 1$ is even and $p - 2$ is odd, and $-(p - 1)p\\,w_p = p\\,w_p - p^2 w_p \\equiv p\\,w_p \\pmod{p^2}$.',
+        tag: 'exp2',
+        chips: [{ text: '$(-1 + p\\,w_p)^{p-1} \\equiv 1 + p\\,w_p$', tone: 'violet', tag: 'exp2' }],
+      },
+      {
+        label: '4. Equate Both Expansions and Substitute Back',
+        math: [
+          'p\\sum_{k=1}^{p-1} q_p(k) \\equiv p\\,w_p = (p - 1)! + 1 \\pmod{p^2}',
+          '\\sum_{k=1}^{p-1} k^{p-1} \\equiv (p - 1) + (p - 1)! + 1 = p + (p - 1)! \\pmod{p^2}',
+        ],
+        note: 'Substituting $p\\sum q_p(k) \\equiv (p - 1)! + 1 \\pmod{p^2}$ into Step 1 completes Lerch’s congruence.',
+        tag: 'equate',
+        chips: [{ text: '$\\sum k^{p-1} \\equiv p + (p - 1)! \\pmod{p^2}$', tone: 'green', tag: 'equate' }],
+      },
+    ],
+    takeaway:
+      'Whenever a mod-$p^2$ identity mixes $\\sum_{k=1}^{p-1} k^{p-1}$ with $(p - 1)!$, write $k^{p-1} = 1 + p\\,q_p(k)$ and $(p - 1)! = -1 + p\\,w_p$, then equate two expansions of $((p - 1)!)^{p-1} \\bmod p^2$.',
+    refs: ['thm-5.1', 'thm-5.4'],
+  },
+];

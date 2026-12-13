@@ -1,0 +1,85 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bun run lint
+
+      - name: Run full test suite
+        run: bun run test
+
+      - name: Test progress against Firestore rules
+        run: bun run test:emulator
+
+      - name: Verify root deployment
+        run: |
+          bun run build
+          node scripts/verify-pwa.mjs /
+
+      - name: Build production bundle for GitHub Pages
+        env:
+          VITE_BASE_PATH: /art-of-number-theory/
+        run: |
+          bun run build
+          node scripts/verify-pwa.mjs /art-of-number-theory/
+
+      - name: Strip uploaded PDFs from public Pages artifact
+        run: |
+          rm -rf dist/assets/aistudio
+          rmdir dist/assets 2>/dev/null || true
+          test ! -d dist/assets/aistudio
+          touch dist/.nojekyll
+
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      pages: write
+      id-token: write
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

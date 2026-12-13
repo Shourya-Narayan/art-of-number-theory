@@ -1,0 +1,6 @@
+{
+  "name": "The Art of Number Theory — Interactive Visual Proofs",
+  "description": "Full-viewport interactive visual proofs whiteboard and KaTeX walkthrough studio covering Chapters 1–12 of The Art of Number Theory with 23 live canvas proofs, seeded sketchy geometry, scribble overlays, and cross-chapter search.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

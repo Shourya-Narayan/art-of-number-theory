@@ -1,0 +1,460 @@
+import { clamp } from './core';
+import { gcd, mod, digitSumBaseP, popcount } from './numberTheory';
+
+export function computeGaussLattice(p: number, q: number): {
+  below: number;
+  above: number;
+  onDiagonal: number;
+  total: number;
+} {
+  const d = gcd(p, q);
+  const onDiagonal = Math.max(0, d - 1);
+  let below = 0;
+  for (let k = 1; k <= p - 1; k++) {
+    // Strictly below y = (q/p)x (points on diagonal counted separately in onDiagonal)
+    const exact = (k * q) % p === 0;
+    below += Math.floor((k * q) / p) - (exact ? 1 : 0);
+  }
+  let above = 0;
+  for (let j = 1; j <= q - 1; j++) {
+    const exact = (j * p) % q === 0;
+    above += Math.floor((j * p) / q) - (exact ? 1 : 0);
+  }
+  return { below, above, onDiagonal, total: (p - 1) * (q - 1) };
+}
+
+export function computeDirichletHyperbola(N: number): {
+  s: number;
+  wingCount: number;
+  overlap: number;
+  totalDivisorSum: number;
+} {
+  const s = Math.floor(Math.sqrt(N));
+  let wingCount = 0;
+  for (let d = 1; d <= s; d++) {
+    wingCount += Math.floor(N / d);
+  }
+  const overlap = s * s;
+  return { s, wingCount, overlap, totalDivisorSum: 2 * wingCount - overlap };
+}
+
+/** Ch. 8: Legendre Layer-Cake & Kummer carries (p=2) */
+export function computeLegendreBase2(n: number): {
+  layers: Array<{ power: number; count: number; multiples: number[] }>;
+  total: number;
+  digitSum: number;
+  carriesHalf: number;
+} {
+  const layers: Array<{ power: number; count: number; multiples: number[] }> = [];
+  let power = 2;
+  let total = 0;
+  while (power <= n) {
+    const count = Math.floor(n / power);
+    const multiples: number[] = [];
+    for (let m = power; m <= n; m += power) multiples.push(m);
+    layers.push({ power, count, multiples });
+    total += count;
+    power *= 2;
+  }
+  const digitSum = popcount(n);
+  // Carries when adding k + (n-k) in base 2 for k = floor(n/2)
+  const k = Math.floor(n / 2);
+  const m = n - k;
+  let carriesHalf = 0;
+  let carry = 0;
+  let a = k;
+  let b = m;
+  while (a > 0 || b > 0 || carry > 0) {
+    const sum = (a & 1) + (b & 1) + carry;
+    carry = sum >= 2 ? 1 : 0;
+    if (carry) carriesHalf++;
+    a >>>= 1;
+    b >>>= 1;
+  }
+  return { layers, total, digitSum, carriesHalf };
+}
+
+/** Ch. 9: Eisenstein Lattice for Quadratic Reciprocity */
+export function computeEisensteinQR(p: number, q: number): {
+  halfP: number;
+  halfQ: number;
+  muQP: number; // sum_{x=1}^{(p-1)/2} floor(q*x/p)
+  muPQ: number; // sum_{y=1}^{(q-1)/2} floor(p*y/q)
+  totalPts: number;
+  sign: 1 | -1;
+} {
+  const halfP = (p - 1) / 2;
+  const halfQ = (q - 1) / 2;
+  let muQP = 0;
+  for (let x = 1; x <= halfP; x++) muQP += Math.floor((q * x) / p);
+  let muPQ = 0;
+  for (let y = 1; y <= halfQ; y++) muPQ += Math.floor((p * y) / q);
+  const totalPts = halfP * halfQ;
+  const sign: 1 | -1 = totalPts % 2 === 0 ? 1 : -1;
+  return { halfP, halfQ, muQP, muPQ, totalPts, sign };
+}
+
+/** Ch. 10: Finite Difference Tree for P(n) = a * C(n, 2) + n + 1 */
+export function computeFiniteDiffRows(a: number, count = 6): number[][] {
+  const row0: number[] = [];
+  for (let n = 0; n < count; n++) {
+    row0.push((a * n * (n - 1)) / 2 + n + 1);
+  }
+  const rows: number[][] = [row0];
+  let curr = row0;
+  for (let d = 0; d < 3; d++) {
+    const next: number[] = [];
+    for (let i = 0; i < curr.length - 1; i++) {
+      next.push(curr[i + 1] - curr[i]);
+    }
+    rows.push(next);
+    curr = next;
+  }
+  return rows;
+}
+
+/** Ch. 11: Vieta Jumping Descent Staircase on a^2 + b^2 = k(ab + 1) */
+export function computeVietaChain(k: number, steps = 4): Array<[number, number]> {
+  if (!Number.isInteger(k) || k < 1) return [];
+  const c = Math.round(Math.sqrt(k));
+  if (c * c !== k) return [];
+  // Ascend from base (c, 0) using (a, b) -> (k*a - b, a) so we can show descending staircase
+  const asc: Array<[number, number]> = [[c, 0]];
+  let a = c;
+  let b = 0;
+  for (let i = 0; i < steps; i++) {
+    const nextA = k * a - b;
+    const nextB = a;
+    asc.push([nextA, nextB]);
+    a = nextA;
+    b = nextB;
+  }
+  return asc.reverse();
+}
+
+// =========================================================================
+// Pure math helpers for the 8 newly upgraded LIVE textbook figures
+// =========================================================================
+
+export function computeBeattyPartition(N: number): {
+  N: number;
+  seqA: number[];
+  seqB: number[];
+  goldenCells: Array<{ k: number; owner: 'A' | 'B'; nIndex: number }>;
+  rationalA: number[];
+  rationalB: number[];
+  rationalCells: Array<{
+    k: number;
+    inA: boolean;
+    inB: boolean;
+    status: 'A' | 'B' | 'collision' | 'gap';
+  }>;
+  collisions: number[];
+  gaps: number[];
+} {
+  const limit = Math.max(5, Math.round(N));
+  const phi = (1 + Math.sqrt(5)) / 2;
+  const phi2 = phi + 1;
+
+  const seqA: number[] = [];
+  const mapA = new Map<number, number>();
+  for (let n = 1; ; n++) {
+    const v = Math.floor(n * phi);
+    if (v > limit) break;
+    seqA.push(v);
+    mapA.set(v, n);
+  }
+
+  const seqB: number[] = [];
+  const mapB = new Map<number, number>();
+  for (let n = 1; ; n++) {
+    const v = Math.floor(n * phi2);
+    if (v > limit) break;
+    seqB.push(v);
+    mapB.set(v, n);
+  }
+
+  const goldenCells: Array<{ k: number; owner: 'A' | 'B'; nIndex: number }> = [];
+  for (let k = 1; k <= limit; k++) {
+    if (mapA.has(k)) {
+      goldenCells.push({ k, owner: 'A', nIndex: mapA.get(k)! });
+    } else {
+      goldenCells.push({ k, owner: 'B', nIndex: mapB.get(k) || 0 });
+    }
+  }
+
+  // Rational trap: alpha = 3/2, beta = 3
+  const rationalA: number[] = [];
+  const setRA = new Set<number>();
+  for (let n = 1; ; n++) {
+    const v = Math.floor((3 * n) / 2);
+    if (v > limit) break;
+    rationalA.push(v);
+    setRA.add(v);
+  }
+
+  const rationalB: number[] = [];
+  const setRB = new Set<number>();
+  for (let n = 1; ; n++) {
+    const v = 3 * n;
+    if (v > limit) break;
+    rationalB.push(v);
+    setRB.add(v);
+  }
+
+  const rationalCells: Array<{
+    k: number;
+    inA: boolean;
+    inB: boolean;
+    status: 'A' | 'B' | 'collision' | 'gap';
+  }> = [];
+  const collisions: number[] = [];
+  const gaps: number[] = [];
+
+  for (let k = 1; k <= limit; k++) {
+    const inA = setRA.has(k);
+    const inB = setRB.has(k);
+    let status: 'A' | 'B' | 'collision' | 'gap';
+    if (inA && inB) {
+      status = 'collision';
+      collisions.push(k);
+    } else if (!inA && !inB) {
+      status = 'gap';
+      gaps.push(k);
+    } else if (inA) {
+      status = 'A';
+    } else {
+      status = 'B';
+    }
+    rationalCells.push({ k, inA, inB, status });
+  }
+
+  return {
+    N: limit,
+    seqA,
+    seqB,
+    goldenCells,
+    rationalA,
+    rationalB,
+    rationalCells,
+    collisions,
+    gaps,
+  };
+}
+
+/** Ch. 9 (Fig 9.5 · Lem 9.17): Thue's Pigeonhole Grid {0, ..., k}^2 */
+export interface ThueCell {
+  x: number;
+  y: number;
+  r: number;
+}
+
+export interface ThueCollision {
+  r: number;
+  p1: [number, number];
+  p2: [number, number];
+  x0: number;
+  y0: number;
+  sumSq: number;
+}
+
+export function computeThueGrid(
+  p: number,
+  a: number
+): {
+  p: number;
+  a: number;
+  k: number;
+  gridSize: number;
+  totalCells: number;
+  cells: ThueCell[];
+  collisions: ThueCollision[];
+} {
+  const k = Math.floor(Math.sqrt(p));
+  const gridSize = k + 1;
+  const cells: ThueCell[] = [];
+  const byResidue = new Map<number, Array<[number, number]>>();
+
+  for (let x = 0; x <= k; x++) {
+    for (let y = 0; y <= k; y++) {
+      const r = (((a * x - y) % p) + p) % p;
+      cells.push({ x, y, r });
+      const list = byResidue.get(r) || [];
+      list.push([x, y]);
+      byResidue.set(r, list);
+    }
+  }
+
+  const collisions: ThueCollision[] = [];
+  for (const [r, pts] of byResidue.entries()) {
+    if (pts.length >= 2) {
+      // Normalize so p1 has larger x (giving x0 > 0)
+      const [aPt, bPt] = pts[0][0] >= pts[1][0] ? [pts[0], pts[1]] : [pts[1], pts[0]];
+      const x0 = aPt[0] - bPt[0];
+      const y0 = aPt[1] - bPt[1];
+      collisions.push({
+        r,
+        p1: aPt,
+        p2: bPt,
+        x0,
+        y0,
+        sumSq: x0 * x0 + y0 * y0,
+      });
+    }
+  }
+  collisions.sort((u, v) => u.r - v.r);
+
+  return {
+    p,
+    a,
+    k,
+    gridSize,
+    totalCells: gridSize * gridSize,
+    cells,
+    collisions,
+  };
+}
+
+/** Ch. 11 (Fig 11.5 · Thm 11.15): Pell Hyperbolas x^2 - d y^2 = ±1 & Unified Power Ladder */
+export interface PellLadderStep {
+  m: number;
+  x: number;
+  y: number;
+  norm: 1 | -1;
+}
+
+export function computePellLadder(
+  maxM: number,
+  d = 2,
+  u1 = 1,
+  v1 = 1
+): {
+  d: number;
+  u1: number;
+  v1: number;
+  steps: PellLadderStep[];
+} {
+  const M = Math.max(0, Math.round(maxM));
+  const steps: PellLadderStep[] = [{ m: 0, x: 1, y: 0, norm: 1 }];
+  let x = 1;
+  let y = 0;
+  for (let m = 1; m <= M; m++) {
+    const nx = x * u1 + d * y * v1;
+    const ny = x * v1 + y * u1;
+    const norm: 1 | -1 = nx * nx - d * ny * ny === 1 ? 1 : -1;
+    steps.push({ m, x: nx, y: ny, norm });
+    x = nx;
+    y = ny;
+  }
+  return { d, u1, v1, steps };
+}
+
+export function computeLegendreBaseP(n: number, p: number): {
+  n: number;
+  p: number;
+  layers: Array<{ power: number; count: number; multiples: number[] }>;
+  total: number;
+  digitSum: number;
+  digits: string;
+} {
+  const N = Math.max(1, Math.round(n));
+  const P = Math.max(2, Math.round(p));
+  const layers: Array<{ power: number; count: number; multiples: number[] }> = [];
+  let power = P;
+  let total = 0;
+  while (power <= N) {
+    const count = Math.floor(N / power);
+    const multiples: number[] = [];
+    for (let m = power; m <= N; m += power) multiples.push(m);
+    layers.push({ power, count, multiples });
+    total += count;
+    power *= P;
+  }
+  return {
+    n: N,
+    p: P,
+    layers,
+    total,
+    digitSum: digitSumBaseP(N, P),
+    digits: N.toString(P),
+  };
+}
+
+export function computeKummerCarries(m: number, k: number, p: number): {
+  m: number;
+  k: number;
+  n: number;
+  p: number;
+  digitsK: number[];
+  digitsRest: number[];
+  digitsSum: number[];
+  carries: number[];
+  totalCarries: number;
+} {
+  const N = Math.max(0, Math.round(m));
+  const K = clamp(Math.round(k), 0, N);
+  const R = N - K;
+  const P = Math.max(2, Math.round(p));
+  const digitsK: number[] = [];
+  const digitsRest: number[] = [];
+  const digitsSum: number[] = [];
+  const carries: number[] = [];
+  let a = K;
+  let b = R;
+  let carry = 0;
+  let totalCarries = 0;
+  while (a > 0 || b > 0 || carry > 0) {
+    const da = a % P;
+    const db = b % P;
+    const s = da + db + carry;
+    const nextCarry = s >= P ? 1 : 0;
+    digitsK.push(da);
+    digitsRest.push(db);
+    digitsSum.push(s % P);
+    carries.push(nextCarry);
+    totalCarries += nextCarry;
+    carry = nextCarry;
+    a = Math.floor(a / P);
+    b = Math.floor(b / P);
+  }
+  if (digitsK.length === 0) {
+    digitsK.push(0);
+    digitsRest.push(0);
+    digitsSum.push(0);
+    carries.push(0);
+  }
+  return {
+    m: N,
+    k: K,
+    n: R,
+    p: P,
+    digitsK,
+    digitsRest,
+    digitsSum,
+    carries,
+    totalCarries,
+  };
+}
+
+export function computePrimitiveRootCycle(p: number, g: number): {
+  p: number;
+  g: number;
+  powers: number[];
+  order: number;
+  isPrimitiveRoot: boolean;
+} {
+  const powers: number[] = [];
+  let cur = 1;
+  for (let k = 0; k < p - 1; k++) {
+    powers.push(cur);
+    cur = mod(cur * g, p);
+    if (cur === 1) break;
+  }
+  return {
+    p,
+    g,
+    powers,
+    order: powers.length,
+    isPrimitiveRoot: powers.length === p - 1,
+  };
+}

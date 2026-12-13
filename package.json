@@ -1,0 +1,52 @@
+{
+  "name": "art-of-number-theory",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Interactive hand-drawn visual proofs, KaTeX walkthroughs, and Olympiad/ISI-CMI study studio for The Art of Number Theory (Chapters 1–12).",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "node server.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "tsx --test server/backend.test.ts firestore.rules.test.ts src/engine/mathUtils.test.ts src/engine/theoremLinks.test.ts src/engine/learningPath.test.ts src/engine/statementLayout.test.ts src/data/syllabus.test.ts src/engine/navHistory.test.ts src/engine/proofGraph.test.ts src/engine/zoomControl.test.ts src/engine/touchGestures.test.ts src/engine/personalization.test.ts src/lib/localStudyStore.test.ts",
+    "test:fast": "tsx --test server/backend.test.ts firestore.rules.test.ts src/engine/mathUtils.test.ts src/engine/theoremLinks.test.ts src/engine/learningPath.test.ts src/engine/navHistory.test.ts src/engine/proofGraph.test.ts src/engine/zoomControl.test.ts src/engine/touchGestures.test.ts src/engine/personalization.test.ts src/lib/localStudyStore.test.ts",
+    "ai:inspect": "tsx scripts/ai-inspect.mjs",
+    "check": "node scripts/check-repo.mjs",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "test:emulator": "firebase emulators:exec --config firebase.emulator.json --only firestore --project demo-number-theory \"tsx --test tests/firestore-progress.emulator.test.ts\""
+  },
+  "dependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@google/genai": "^3.8.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/katex": "^0.16.8",
+    "@vitejs/plugin-react": "^6.1.1",
+    "dotenv": "^17.2.3",
+    "eslint": "^10.16.0",
+    "express": "^4.21.2",
+    "firebase": "^13.4.0",
+    "firebase-admin": "^14.6.0",
+    "firebase-tools": "^15.38.1",
+    "katex": "^0.19.1",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

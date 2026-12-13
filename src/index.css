@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/toolbar.css";
+@import "./styles/dock.css";
+@import "./styles/drawers.css";
+@import "./styles/whiteboard.css";
+@import "./styles/islands.css";

@@ -1,0 +1,456 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  carmichaelLambda,
+  computeAlternatingBlockMod13,
+  computeBeattyPartition,
+  computeCRT15,
+  computeCarromTrajectory,
+  computeContinuedFractionSqrt,
+  computeDirichletHyperbola,
+  computeEisensteinQR,
+  computeEqualSetsMap,
+  computeEuclidTiling,
+  computeEulerLasso,
+  computeFiniteDiffRows,
+  computeFrobenius,
+  computeGaussLattice,
+  computeJosephusCircle,
+  computeKummerCarries,
+  computeLatticeTriangleCount,
+  computeLegendreBase2,
+  computeLegendreBaseP,
+  computeLinearDiophantineLattice,
+  computeMod13Cycle,
+  computeMod30Wheel,
+  computePadicTowers,
+  computePanelLayout,
+  computePellLadder,
+  computePrimitiveRootCycle,
+  computeThueGrid,
+  computeVietaChain,
+  computeWilsonPairs,
+  digitSumBaseP,
+  eulerPhi,
+  formatHash,
+  gcd,
+  getDivisors,
+  isBinomOdd,
+  jacobiSymbol,
+  lcm,
+  mobius,
+  mulberry32,
+  parseHash,
+} from './mathUtils';
+
+test('mulberry32 is strictly deterministic for a given seed', () => {
+  const r1 = mulberry32(42);
+  const r2 = mulberry32(42);
+  const seq1 = Array.from({ length: 10 }, () => r1());
+  const seq2 = Array.from({ length: 10 }, () => r2());
+  assert.deepEqual(seq1, seq2);
+});
+
+test('panelLayout guarantees zero overlap at 1440x900 and 1080x760', () => {
+  for (const [w, h] of [
+    [1440, 900],
+    [1080, 760],
+  ]) {
+    const withSlider = computePanelLayout(w, h, true);
+    assert.ok(withSlider.safeTop >= 82, `safeTop >= 82 at ${w}x${h}`);
+    assert.ok(withSlider.safeBot <= h - 208, `safeBot <= h - 208 at ${w}x${h}`);
+    assert.ok(withSlider.cardY >= 126, `cardY >= 126 with slider at ${w}x${h}`);
+    assert.ok(withSlider.cardY + withSlider.cardH <= withSlider.safeBot + 1);
+    assert.ok(withSlider.leftX + withSlider.leftW < withSlider.cardX);
+
+    const noSlider = computePanelLayout(w, h, false);
+    assert.ok(noSlider.cardY >= 102, `cardY >= 102 without slider at ${w}x${h}`);
+  }
+});
+
+test('Ch.1 Euclid tiling & Frobenius mirror match nt.pdf values', () => {
+  const euclid = computeEuclidTiling(56, 21);
+  assert.equal(euclid.gcdVal, 7);
+  assert.equal(euclid.steps.length, 3);
+  assert.equal(euclid.steps[0].count, 2);
+  assert.equal(euclid.steps[0].rem, 14);
+  assert.equal(euclid.steps[1].rem, 7);
+  assert.equal(euclid.steps[2].rem, 0);
+
+  const frob = computeFrobenius(4, 7);
+  assert.equal(frob.g, 17);
+  assert.equal(frob.nonRep.length, 9);
+  assert.deepEqual(frob.nonRep, [1, 2, 3, 5, 6, 9, 10, 13, 17]);
+  for (let n = 0; n <= frob.g; n++) {
+    assert.notEqual(frob.isRep(n), frob.isRep(frob.g - n));
+  }
+});
+
+test('Ch.2 p-adic towers satisfy min + max = v_p(a) + v_p(b) and gcd*lcm = ab', () => {
+  const towers = computePadicTowers(600, 90);
+  for (const tw of towers) {
+    assert.equal(tw.minV + tw.maxV, tw.va + tw.vb);
+  }
+  assert.equal(gcd(600, 90), 30);
+  assert.equal(lcm(600, 90), 1800);
+  assert.equal(gcd(600, 90) * lcm(600, 90), 600 * 90);
+});
+
+test('Ch.3 mod 13 cycle has period 6 with 10^3 = -1 and alternating block test', () => {
+  const cyc = computeMod13Cycle();
+  assert.deepEqual(
+    cyc.map((c) => c.rem),
+    [1, 10, 9, 12, 3, 4]
+  );
+  assert.equal(cyc[3].signed, -1);
+  const b1 = computeAlternatingBlockMod13(143026);
+  assert.equal(b1.divisible, true);
+});
+
+test('Ch.4 CRT 5x3 bijection reconstructs every x in 0..14', () => {
+  const seen = new Set<string>();
+  for (let x = 0; x < 15; x++) {
+    const r = computeCRT15(x);
+    assert.equal(r.reconstructed, x);
+    seen.add(`${r.a},${r.b}`);
+  }
+  assert.equal(seen.size, 15);
+});
+
+test('Ch.5 Wilson inverse pairing and Lucas mod 2 parity', () => {
+  const w11 = computeWilsonPairs(11);
+  assert.equal(w11.pairs.length, 4);
+  for (const [a, inv] of w11.pairs) {
+    assert.equal((a * inv) % 11, 1);
+  }
+  // Row 7 and row 15 are completely odd
+  for (let k = 0; k <= 15; k++) {
+    assert.equal(isBinomOdd(15, k), true);
+  }
+  assert.equal(isBinomOdd(10, 3), false);
+  assert.equal(isBinomOdd(10, 2), true);
+});
+
+test('Ch.6 Hasse divisors of 36 and Mobius sum = 0', () => {
+  const divs = getDivisors(36);
+  assert.deepEqual(divs, [1, 2, 3, 4, 6, 9, 12, 18, 36]);
+  const sumMu = divs.reduce((acc, d) => acc + mobius(d), 0);
+  assert.equal(sumMu, 0);
+});
+
+test('Ch.7 Gauss lattice (7,5) & Dirichlet hyperbola (N=12)', () => {
+  const g = computeGaussLattice(7, 5);
+  assert.equal(g.below, 12);
+  assert.equal(g.above, 12);
+  assert.equal(g.below + g.above, g.total);
+
+  const d = computeDirichletHyperbola(12);
+  assert.equal(d.s, 3);
+  assert.equal(d.overlap, 9);
+  assert.equal(d.totalDivisorSum, 35);
+});
+
+test('Ch.8 Legendre v_2(12!) = 10 = 12 - s_2(12) and Kummer carries', () => {
+  const leg = computeLegendreBase2(12);
+  assert.equal(leg.total, 10);
+  assert.equal(leg.digitSum, 2);
+  assert.equal(leg.total, 12 - leg.digitSum);
+  assert.equal(leg.carriesHalf, 2); // 6 + 6 = 12 in binary: 0110 + 0110 has 2 carries
+});
+
+test('Ch.9 Eisenstein QR for (7, 11)', () => {
+  const qr = computeEisensteinQR(7, 11);
+  assert.equal(qr.muQP, 8);
+  assert.equal(qr.muPQ, 7);
+  assert.equal(qr.muQP + qr.muPQ, 15);
+  assert.equal(qr.sign, -1);
+});
+
+test('Ch.10 Finite Difference rows collapse to constant a at depth 2', () => {
+  for (let a = 1; a <= 5; a++) {
+    const rows = computeFiniteDiffRows(a, 6);
+    assert.ok(rows[2].every((v) => v === a));
+    assert.ok(rows[3].every((v) => v === 0));
+  }
+});
+
+test('Ch.11 Vieta Jumping chain lies on a^2 + b^2 = k(ab + 1) and descends to (sqrt(k), 0)', () => {
+  for (const k of [4, 9]) {
+    const chain = computeVietaChain(k, 3);
+    for (const [a, b] of chain) {
+      assert.equal(a * a + b * b, k * (a * b + 1));
+    }
+    const last = chain[chain.length - 1];
+    assert.deepEqual(last, [Math.sqrt(k), 0]);
+  }
+});
+
+test('8 newly upgraded LIVE textbook figures: pure math helpers match exact textbook values', () => {
+  // 1. Fig 1.2: 3x + 5y = 43 stepped by v = (5, -3)
+  const dio = computeLinearDiophantineLattice(3, 5, 43);
+  assert.equal(dio.solvable, true);
+  assert.equal(dio.dx, 5);
+  assert.equal(dio.dy, -3);
+  assert.deepEqual(dio.nonnegSolutions, [
+    [1, 8],
+    [6, 5],
+    [11, 2],
+  ]);
+  for (const [x, y] of dio.nonnegSolutions) {
+    assert.equal(3 * x + 5 * y, 43);
+  }
+  assert.ok(
+    dio.nonnegSolutions.length === dio.floorLen || dio.nonnegSolutions.length === dio.floorLen + 1
+  );
+
+  // 2. CMI 2018 Part B Q6: Carrom Striker Bounce Number (Parts a-d & examples)
+  const carrom = computeCarromTrajectory(2, 1, 0.2, 0.3);
+  assert.equal(carrom.verticalBounces, 4);
+  assert.equal(carrom.horizontalBounces, 2);
+  assert.equal(carrom.totalBounces, 6);
+  assert.equal(carrom.returnTime, 2);
+  assert.equal(carrom.hitCorner, false);
+  assert.equal(carrom.crossings.length, 6);
+  assert.deepEqual(carrom.unfoldedEnd, [4.2, 2.3]);
+  // End point folds right back to start (x0, y0)
+  const lastFolded = carrom.foldedPoints[carrom.foldedPoints.length - 1];
+  assert.ok(Math.abs(lastFolded[0] - 0.2) < 1e-9);
+  assert.ok(Math.abs(lastFolded[1] - 0.3) < 1e-9);
+
+  // CMI 2018 Ex. 1: [(0.5, 0.5); (1, 0)] -> bounce number 2, return time 2
+  const ex1 = computeCarromTrajectory(1, 0, 0.5, 0.5);
+  assert.equal(ex1.totalBounces, 2);
+  assert.equal(ex1.returnTime, 2);
+  assert.equal(ex1.firstEdge, 'vertical');
+  assert.deepEqual(ex1.firstBounceVelocity, [-1, 0]);
+  assert.equal(ex1.hitCorner, false);
+
+  // CMI 2018 Ex. 2: [(0.25, 0.75); (1, 1)] -> bounce number 4, return time 2
+  const ex2 = computeCarromTrajectory(1, 1, 0.25, 0.75);
+  assert.equal(ex2.totalBounces, 4);
+  assert.equal(ex2.returnTime, 2);
+  assert.equal(ex2.firstEdge, 'horizontal');
+  assert.deepEqual(ex2.firstBounceVelocity, [1, -1]);
+  assert.equal(ex2.hitCorner, false);
+
+  // Part (a): from (0.5, 0.5), p > q >= 0 hits vertical (-p, q); q > p >= 0 hits horizontal (p, -q)
+  const partAVert = computeCarromTrajectory(3, 1, 0.5, 0.5);
+  assert.equal(partAVert.firstEdge, 'vertical');
+  assert.deepEqual(partAVert.firstBounceVelocity, [-3, 1]);
+  const partAHoriz = computeCarromTrajectory(1, 3, 0.5, 0.5);
+  assert.equal(partAHoriz.firstEdge, 'horizontal');
+  assert.deepEqual(partAHoriz.firstBounceVelocity, [1, -3]);
+
+  // Part (c): [(x, y); (p, 0)] returns in 2/p time units with bounce number 2
+  const partC = computeCarromTrajectory(4, 0, 0.3, 0.7);
+  assert.equal(partC.totalBounces, 2);
+  assert.ok(Math.abs(partC.returnTime - 0.5) < 1e-9);
+  assert.equal(partC.hitCorner, false);
+
+  // Corner-pocket disappearance: [(0.5, 0.5); (1, 1)] hits corner (1, 1) immediately
+  const cornerHit = computeCarromTrajectory(1, 1, 0.5, 0.5);
+  assert.equal(cornerHit.hitCorner, true);
+  assert.equal(cornerHit.firstEdge, 'corner');
+  assert.equal(cornerHit.firstBounceVelocity, null);
+  assert.deepEqual(cornerHit.cornerPoint, [1, 1]);
+  assert.equal(cornerHit.bouncesBeforeCorner, 0);
+
+  // 3. Fig 2.4: Mod-30 primorial wheel sieve (ISI UGA 2024 Q11)
+  const w1 = computeMod30Wheel(1);
+  assert.equal(w1.items.length, 30);
+  assert.equal(w1.div2Count, 15);
+  assert.equal(w1.div3OnlyCount, 5);
+  assert.equal(w1.div5OnlyCount, 2);
+  assert.equal(w1.coprimeCount, 8);
+  assert.equal(w1.primeCount, 8);
+  assert.deepEqual(w1.primeSurvivors, [7, 11, 13, 17, 19, 23, 29, 31]);
+  // Never exceeds 8 primes for any n >= 1
+  for (let n = 1; n <= 25; n++) {
+    const wn = computeMod30Wheel(n);
+    assert.equal(wn.coprimeCount, 8);
+    assert.ok(wn.primeCount <= 8);
+  }
+
+  // 4. Fig 3.5: Power-of-2 Josephus Circle (ISI UGA 2020 Q9)
+  const j8 = computeJosephusCircle(8);
+  assert.equal(j8.survivor, 1);
+  assert.equal(j8.formulaSurvivor, 1);
+  assert.equal(j8.rounds.length, 3);
+  assert.deepEqual(j8.rounds[0].survivors, [1, 3, 5, 7]);
+  assert.equal(computeJosephusCircle(128).survivor, 1);
+  for (let n = 1; n <= 25; n++) {
+    const j = computeJosephusCircle(n);
+    assert.equal(j.survivor, j.formulaSurvivor);
+  }
+
+  // 5. Fig 5.4: Non-Coprime Euler Lasso (6^k mod 100)
+  assert.equal(eulerPhi(100), 40);
+  const lasso = computeEulerLasso(6, 100);
+  assert.equal(lasso.preperiod, 2);
+  assert.equal(lasso.period, 5);
+  assert.deepEqual(
+    lasso.tail.map((t) => t.val),
+    [1, 6]
+  );
+  assert.deepEqual(
+    lasso.cycle.map((c) => c.val),
+    [36, 16, 96, 76, 56]
+  );
+  // Lemma 5.15 identity: a^k === a^(phi(n) + (k mod phi(n))) (mod n) for all k >= phi(n)
+  for (const k of [40, 41, 100, 2025]) {
+    assert.equal(lasso.evalMod(k), lasso.evalMod(lasso.reducedExp(k)));
+  }
+  assert.equal(lasso.evalMod(2025), 76);
+
+  // 6. Fig 7.5: Golden Beatty Partition vs. Rational Trap (3/2, 3)
+  const beatty = computeBeattyPartition(13);
+  assert.deepEqual(beatty.seqA, [1, 3, 4, 6, 8, 9, 11, 12]);
+  assert.deepEqual(beatty.seqB, [2, 5, 7, 10, 13]);
+  assert.equal(beatty.seqA.length + beatty.seqB.length, 13);
+  assert.deepEqual(beatty.collisions, [3, 6, 9, 12]);
+  assert.deepEqual(beatty.gaps, [2, 5, 8, 11]);
+
+  // 7. Fig 9.5: Thue Pigeonhole Grid (p=13, a=5)
+  const thue = computeThueGrid(13, 5);
+  assert.equal(thue.k, 3);
+  assert.equal(thue.totalCells, 16);
+  assert.ok(thue.totalCells > thue.p);
+  assert.ok(thue.collisions.length >= 2);
+  for (const c of thue.collisions) {
+    assert.ok(c.x0 >= 1 && c.x0 < Math.sqrt(13));
+    assert.ok(Math.abs(c.y0) >= 1 && Math.abs(c.y0) < Math.sqrt(13));
+    assert.equal((((5 * c.x0 - c.y0) % 13) + 13) % 13, 0);
+    assert.equal(c.sumSq % 13, 0);
+  }
+  assert.ok(thue.collisions.some((c) => c.sumSq === 13));
+
+  // 8. Fig 11.5: Pell Hyperbolas x^2 - 2y^2 = +-1 Unified Power Ladder
+  const pell = computePellLadder(5, 2, 1, 1);
+  assert.deepEqual(
+    pell.steps.map((s) => [s.x, s.y, s.norm]),
+    [
+      [1, 0, 1],
+      [1, 1, -1],
+      [3, 2, 1],
+      [7, 5, -1],
+      [17, 12, 1],
+      [41, 29, -1],
+    ]
+  );
+});
+
+test('Deep link hash parsing and formatting', () => {
+  assert.deepEqual(parseHash('#ch11/vieta-jumping@3'), {
+    chapter: 11,
+    id: 'vieta-jumping',
+    step: 3,
+  });
+  assert.deepEqual(parseHash('#ch1/euclid-tiling'), {
+    chapter: 1,
+    id: 'euclid-tiling',
+    step: undefined,
+  });
+  assert.equal(formatHash(11, 'vieta-jumping', 3), '#ch11/vieta-jumping@3');
+  assert.equal(formatHash(1, 'euclid-tiling', 0), '#ch1/euclid-tiling');
+});
+
+test('WE 1.26 computeLatticeTriangleCount matches exact positive triple enumeration and pairing symmetry', () => {
+  // User worked example: a = 4, b = 6 -> 15 box points, (3, 2) on line, 7 below, 7 above
+  const ex = computeLatticeTriangleCount(4, 6);
+  assert.equal(ex.totalBox, 15);
+  assert.equal(ex.d, 2);
+  assert.equal(ex.onLineCount, 1);
+  assert.deepEqual(ex.onLinePoints, [{ k: 1, x: 3, y: 2 }]);
+  assert.equal(ex.belowCount, 7);
+  assert.equal(ex.aboveCount, 7);
+
+  // Brute-force verify formula, pairing symmetry, and on-line count across all 1 <= a, b <= 12
+  for (let a = 1; a <= 12; a++) {
+    for (let b = 1; b <= 12; b++) {
+      const res = computeLatticeTriangleCount(a, b);
+      let bruteBelow = 0;
+      let bruteOn = 0;
+      for (let x = 1; x < b; x++) {
+        for (let y = 1; y < a; y++) {
+          const z = a * b - a * x - b * y;
+          if (z > 0) bruteBelow++;
+          else if (z === 0) bruteOn++;
+        }
+      }
+      assert.equal(res.belowCount, bruteBelow, `belowCount mismatch for (${a},${b})`);
+      assert.equal(res.onLineCount, bruteOn, `onLineCount mismatch for (${a},${b})`);
+      assert.equal(res.onLinePoints.length, bruteOn, `onLinePoints length mismatch for (${a},${b})`);
+      for (const pt of res.points) {
+        assert.equal(pt.S + pt.partnerS, 2 * a * b, `pairing sum failed for (${a},${b}) at (${pt.x},${pt.y})`);
+      }
+    }
+  }
+});
+
+test('Phase 2-3 new math helpers: Equal Sets, Carmichael λ(n), base-p Legendre/Kummer, Jacobi, Primitive Roots & CF(√d)', () => {
+  // 1. Equal Sets map (Lem 4.9)
+  const eqBij = computeEqualSetsMap(5, 12);
+  assert.equal(eqBij.isBijection, true);
+  assert.equal(eqBij.fiberSize, 1);
+  assert.equal(eqBij.image.length, 12);
+
+  const eqCol = computeEqualSetsMap(4, 12);
+  assert.equal(eqCol.isBijection, false);
+  assert.equal(eqCol.d, 4);
+  assert.equal(eqCol.fiberSize, 4);
+  assert.deepEqual(eqCol.image, [0, 4, 8]);
+
+  // 2. Carmichael's reduced totient λ(n) (Thm 5.17)
+  assert.equal(carmichaelLambda(1), 1);
+  assert.equal(carmichaelLambda(2), 1);
+  assert.equal(carmichaelLambda(4), 2);
+  assert.equal(carmichaelLambda(8), 2);
+  assert.equal(carmichaelLambda(16), 4);
+  assert.equal(carmichaelLambda(24), 2);
+  assert.equal(carmichaelLambda(1000), 100);
+  assert.equal(carmichaelLambda(561), 80); // 80 | 560 (smallest Carmichael number)
+
+  // 3. Base-p digit sum, Legendre & Kummer carries (Thm 8.5 & Thm 8.6)
+  assert.equal(digitSumBaseP(100, 5), 4); // 400_5
+  const leg5 = computeLegendreBaseP(100, 5);
+  assert.equal(leg5.total, 24);
+  assert.equal(leg5.total, (100 - leg5.digitSum) / (5 - 1));
+
+  const kum3 = computeKummerCarries(12, 5, 3); // 5 + 7 = 12 in base 3: 12_3 + 21_3 = 110_3 (2 carries)
+  assert.equal(kum3.totalCarries, 2);
+  assert.equal(kum3.totalCarries, (digitSumBaseP(5, 3) + digitSumBaseP(7, 3) - digitSumBaseP(12, 3)) / 2);
+
+  // 4. Jacobi symbol (Thm 9.20)
+  assert.equal(jacobiSymbol(219, 383), 1);
+  assert.equal(jacobiSymbol(2, 15), 1); // (-1)*(-1) = +1 despite non-residue mod 15
+  assert.equal(jacobiSymbol(-1, 15), -1);
+  assert.equal(jacobiSymbol(6, 15), 0);
+
+  // 5. Primitive root cycle (Thm 9.8)
+  const pr13 = computePrimitiveRootCycle(13, 2);
+  assert.equal(pr13.isPrimitiveRoot, true);
+  assert.equal(pr13.order, 12);
+  assert.equal(new Set(pr13.powers).size, 12);
+
+  const nonPr13 = computePrimitiveRootCycle(13, 3);
+  assert.equal(nonPr13.isPrimitiveRoot, false);
+  assert.equal(nonPr13.order, 3);
+
+  // 6. Continued fraction of sqrt(d) & Pell fundamental solutions (Thm 11.16)
+  const cf7 = computeContinuedFractionSqrt(7);
+  assert.equal(cf7.a0, 2);
+  assert.deepEqual(cf7.period, [1, 1, 1, 4]);
+  assert.equal(cf7.periodLength, 4);
+  assert.deepEqual(cf7.fundamentalPell, [8, 3]);
+  assert.equal(cf7.negativePell, null);
+
+  const cf13 = computeContinuedFractionSqrt(13);
+  assert.equal(cf13.periodLength, 5);
+  assert.deepEqual(cf13.negativePell, [18, 5]);
+  assert.deepEqual(cf13.fundamentalPell, [649, 180]);
+
+  const cf34 = computeContinuedFractionSqrt(34);
+  assert.deepEqual(cf34.period, [1, 4, 1, 10]);
+  assert.deepEqual(cf34.fundamentalPell, [35, 6]);
+  assert.equal(cf34.negativePell, null);
+});
