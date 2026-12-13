@@ -142,6 +142,7 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 │   │   ├── zoomControl.ts            # Zoom bounds, stepping & persistence
 │   │   └── touchGestures.ts          # Two-finger pinch-zoom gesture tracker
 │   ├── lib/
+│   │   ├── chunkRecovery.ts          # Stale SW/HTML cache recovery & bounded auto-reload for lazy chunk updates
 │   │   ├── firebaseAuth.ts           # Lightweight Firebase App + Auth initializer (no Firestore in guest bundle)
 │   │   ├── firebase.ts               # Lazy Firestore initializer (loaded only when signed in)
 │   │   ├── localStudyStore.ts        # Local-first progress/notes persistence & local<->cloud merge planner

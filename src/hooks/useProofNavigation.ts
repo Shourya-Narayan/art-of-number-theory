@@ -11,6 +11,7 @@ import {
 import { loadProof, prefetchProof, type ProofPosition } from '../data/loadProof';
 import type { LiveViewMode, ProofItemData, ProofSummary } from '../data/types';
 import { parseHash } from '../engine/mathUtils';
+import { isChunkLoadError, recoverFromChunkError } from '../lib/chunkRecovery';
 import {
   canGoBackNav,
   canGoForwardNav,
@@ -146,7 +147,10 @@ export function useProofNavigation({
       let target: LoadedProof;
       try {
         target = await loadProof(entry, { ...opts, step: nextStep });
-      } catch {
+      } catch (err) {
+        if (isChunkLoadError(err)) {
+          void recoverFromChunkError(false);
+        }
         if (revision === navigationRevision.current) {
           pendingNavigationRef.current = false;
           window.history.replaceState(null, '', currentHashRef.current);

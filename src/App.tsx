@@ -38,6 +38,7 @@ import { useProofProgress } from './hooks/useProofProgress';
 import { useWorkspaceOverlays } from './hooks/useWorkspaceOverlays';
 import { useWorkspaceShortcuts } from './hooks/useWorkspaceShortcuts';
 import { toSafeItemKey } from './lib/studyValidation';
+import { isChunkLoadError, recoverFromChunkError } from './lib/chunkRecovery';
 import type { ThemeMode, ToolMode } from './types/proof';
 
 const AlgebraicWhiteboard = lazy(() =>
@@ -67,6 +68,9 @@ export default function App() {
         if (initialReq === revision) setInitial(loaded);
       },
       (error) => {
+        if (isChunkLoadError(error)) {
+          void recoverFromChunkError(false);
+        }
         if (initialReq === revision) setLoadError(error);
       }
     );
@@ -80,6 +84,9 @@ export default function App() {
           if (request === revision) setInitial(loaded);
         },
         (error) => {
+          if (isChunkLoadError(error)) {
+            void recoverFromChunkError(false);
+          }
           if (request === revision) setLoadError(error);
         }
       );

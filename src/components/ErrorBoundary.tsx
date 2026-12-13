@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { isChunkLoadError, recoverFromChunkError } from '../lib/chunkRecovery';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -17,6 +18,9 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBound
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error('Application ErrorBoundary caught:', error, info.componentStack);
+    if (isChunkLoadError(error)) {
+      void recoverFromChunkError(false);
+    }
   }
 
   render() {
@@ -34,7 +38,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBound
             <button
               type="button"
               className="tool-btn active self-start"
-              onClick={() => window.location.reload()}
+              onClick={() => void recoverFromChunkError(true)}
             >
               Reload Whiteboard
             </button>

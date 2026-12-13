@@ -120,17 +120,31 @@ export default defineConfig(() => {
         },
         workbox: {
           maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
+          cleanupOutdatedCaches: true,
+          navigateFallback: null,
           globPatterns: [
-            'index.html',
             'favicon.{ico,svg}',
             'apple-touch-icon.png',
             'pwa-*.png',
-            'assets/index-*.{js,css}',
             'assets/vendor-react-*.js',
-            'assets/vendor-katex-*.{js,css}',
             'assets/vendor-icons-*.js',
           ],
           runtimeCaching: [
+            {
+              urlPattern: ({ request }) => request.mode === 'navigate',
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'html-shell',
+                networkTimeoutSeconds: 3,
+                expiration: {
+                  maxEntries: 5,
+                  maxAgeSeconds: 60 * 60 * 24 * 7,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
             {
               urlPattern: ({ url }) =>
                 url.pathname.includes('/assets/') && /\.(?:js|css|woff2)$/i.test(url.pathname),
