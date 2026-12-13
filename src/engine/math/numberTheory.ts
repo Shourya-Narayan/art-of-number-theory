@@ -147,6 +147,29 @@ export function isPrimeInt(n: number): boolean {
   return true;
 }
 
+export interface PrimePower {
+  p: number;
+  exp: number;
+}
+
+export function primeFactorization(nIn: number): PrimePower[] {
+  let rem = Math.abs(Math.trunc(nIn));
+  const out: PrimePower[] = [];
+  if (rem < 2) return out;
+  for (let d = 2; d * d <= rem; d = d === 2 ? 3 : d + 2) {
+    if (rem % d === 0) {
+      let exp = 0;
+      while (rem % d === 0) {
+        rem /= d;
+        exp++;
+      }
+      out.push({ p: d, exp });
+    }
+  }
+  if (rem > 1) out.push({ p: rem, exp: 1 });
+  return out;
+}
+
 export function eulerPhi(n: number): number {
   let result = n;
   let temp = n;

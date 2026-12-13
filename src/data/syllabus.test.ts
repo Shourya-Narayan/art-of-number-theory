@@ -124,7 +124,7 @@ test('Chapter 2 complete inventory: 50/50 verified items (2 Bridges + 13 Def/Thm
   assert.equal(l3.length, 5);
   assert.equal(ch2Pyqs.length, 15);
 
-  // Verify unique IDs within Chapter 2 and 3-6 steps on every item
+  // Verify unique IDs, 3-6 steps, clean step labels, and matching Split-mode step counts on all Ch.2 live proofs
   const ids = new Set(CH02_ITEMS.map((it) => it.id));
   assert.equal(ids.size, 50);
   for (const item of CH02_ITEMS) {
@@ -133,13 +133,44 @@ test('Chapter 2 complete inventory: 50/50 verified items (2 Bridges + 13 Def/Thm
       item.steps.length >= 3 && item.steps.length <= 6,
       `Expected 3-6 steps on ${item.id}, got ${item.steps.length}`
     );
+    for (const st of item.steps) {
+      assert.ok(
+        !/[$\\]|_\{|_[a-zA-Z0-9]/.test(st.label),
+        `Raw LaTeX or underscore in step label on ch2/${item.id}: "${st.label}"`
+      );
+    }
+    if (item.mode === 'live') {
+      const mod = await loadRenderer(item);
+      assert.ok(mod, `Missing renderer for ch2/${item.id}`);
+      assert.equal(
+        mod.steps.length,
+        item.steps.length,
+        `Split-mode step count mismatch on ch2/${item.id}: canvas=${mod.steps.length}, alg=${item.steps.length}`
+      );
+    }
   }
 
-  // Verify LIVE canvas link on Thm 2.13 (sieve-venn) and legacy deep link resolution
+  // Verify LIVE canvas links across Chapter 2 (6 modules)
+  const thm29 = CH02_ITEMS.find((it) => it.id === 'thm-2.9');
   const thm213 = CH02_ITEMS.find((it) => it.id === 'thm-2.13');
+  const we221 = CH02_ITEMS.find((it) => it.id === 'we-2.21');
+  const l29ch2 = CH02_ITEMS.find((it) => it.id === 'l2.9');
+  const l34ch2 = CH02_ITEMS.find((it) => it.id === 'l3.4');
+  const l35ch2 = CH02_ITEMS.find((it) => it.id === 'l3.5');
+  assert.ok(thm29 && thm29.mode === 'live' && thm29.liveModuleId === 'euclid-primorial');
   assert.ok(thm213 && thm213.mode === 'live' && thm213.liveModuleId === 'sieve-venn');
+  assert.ok(we221 && we221.mode === 'live' && we221.liveModuleId === 'divisor-involution');
+  assert.ok(l29ch2 && l29ch2.mode === 'live' && l29ch2.liveModuleId === 'mod30-wheel');
+  assert.ok(l34ch2 && l34ch2.mode === 'live' && l34ch2.liveModuleId === 'chebyshev-primorial');
+  assert.ok(l35ch2 && l35ch2.mode === 'live' && l35ch2.liveModuleId === 'divisor-telescope');
+  assert.ok(await loadRenderer(thm29));
   assert.ok(await loadRenderer(thm213));
+  assert.ok(await loadRenderer(we221));
+  assert.ok(await loadRenderer(l29ch2));
+  assert.ok(await loadRenderer(l34ch2));
+  assert.ok(await loadRenderer(l35ch2));
   assert.equal(resolveProofItem(2, 'sieve-venn')?.id, 'thm-2.13');
+  assert.equal(resolveProofItem(2, 'euclid-primorial')?.id, 'thm-2.9');
 
   // Verify Alternative Solutions present on WE 2.19, WE 2.21, WE 2.22, L2.15
   for (const altId of ['we-2.19', 'we-2.21', 'we-2.22', 'l2.15']) {
@@ -835,7 +866,7 @@ test('Chapter 12 Exam Command Center: 10/10 formula cards, 36/36 signals, 101 IS
   }
 });
 
-test('Upgraded 12-chapter catalogIndex: 31 LIVE proofs, 20 Bridges, 531 items, zero stubs, dotted + legacy deep-link resolution', async () => {
+test('Upgraded 12-chapter catalogIndex: 35 LIVE proofs, 20 Bridges, 531 items, zero stubs, dotted + legacy deep-link resolution', async () => {
   assert.equal(CHAPTER_METAS.length, 12);
   assert.equal(ALL_PROOF_ITEMS.length, 531);
   const allBridges = ALL_PROOF_ITEMS.filter((it) => it.kind === 'Bridge');
@@ -844,8 +875,8 @@ test('Upgraded 12-chapter catalogIndex: 31 LIVE proofs, 20 Bridges, 531 items, z
     assert.ok(b.whyItWorks && b.whyItWorks.trim().length > 40, `Expected whyItWorks on ${b.id}`);
   }
   const liveModules = await Promise.all(LIVE_PROOF_ITEMS.map(loadRenderer));
-  assert.equal(new Set(liveModules.map((proof) => proof?.id)).size, 31);
-  assert.equal(LIVE_PROOF_ITEMS.length, 31);
+  assert.equal(new Set(liveModules.map((proof) => proof?.id)).size, 35);
+  assert.equal(LIVE_PROOF_ITEMS.length, 35);
   for (const mod of liveModules) {
     assert.ok(mod && mod.title.length <= 38, `Live ProofModule title exceeds 38 chars on ${mod?.id}: "${mod?.title}"`);
   }
@@ -868,7 +899,11 @@ test('Upgraded 12-chapter catalogIndex: 31 LIVE proofs, 20 Bridges, 531 items, z
     [1, 'l2.4', 'carrom-billiard'],
     [1, 'l2.9', 'reachability-cone'],
     [1, 'l3.4', 'harmonic-2adic'],
+    [2, 'thm-2.9', 'euclid-primorial'],
+    [2, 'we-2.21', 'divisor-involution'],
     [2, 'l2.9', 'mod30-wheel'],
+    [2, 'l3.4', 'chebyshev-primorial'],
+    [2, 'l3.5', 'divisor-telescope'],
     [3, 'thm-3.8', 'mod13-cycle'],
     [3, 'l2.13', 'josephus-circle'],
     [4, 'lem-4.9', 'equal-sets-map'],
@@ -900,7 +935,7 @@ test('Upgraded 12-chapter catalogIndex: 31 LIVE proofs, 20 Bridges, 531 items, z
 });
 
 test('Upgraded 11-filter Atlas search indexes badge, title, source, statement, keyIdea, whyItWorks, and takeaway', () => {
-  assert.equal(filterProofItems(ALL_PROOF_ITEMS, '', 'LIVE', atlasSearch).length, 31);
+  assert.equal(filterProofItems(ALL_PROOF_ITEMS, '', 'LIVE', atlasSearch).length, 35);
   const bridgeFiltered = filterProofItems(ALL_PROOF_ITEMS, '', 'Bridge', atlasSearch);
   assert.equal(bridgeFiltered.length, 20);
   assert.ok(bridgeFiltered.every((it) => it.kind === 'Bridge'));

@@ -6,10 +6,14 @@ import {
   computeBeattyPartition,
   computeCRT15,
   computeCarromTrajectory,
+  computeChebyshevStage,
   computeContinuedFractionSqrt,
   computeDirichletHyperbola,
+  computeDivisorInvolutionGrid,
+  computeDivisorTelescope,
   computeEisensteinQR,
   computeEqualSetsMap,
+  computeEuclidPrimorial,
   computeEuclidTiling,
   computeEulerLasso,
   computeFiniteDiffRows,
@@ -43,6 +47,7 @@ import {
   jacobiSymbol,
   lcm,
   mobius,
+  primeFactorization,
   mulberry32,
   parseHash,
 } from './mathUtils';
@@ -495,4 +500,65 @@ test('Ch.1 upgraded helpers: Frobenius fundamental rep, Ideal Ruler, Vector Cone
   assert.equal(harm.oddNumerator % 2, 1);
   const nonPeakInts = harm.terms.filter((t) => !t.isUniqueMax).every((t) => t.scaledDen === 1);
   assert.equal(nonPeakInts, true);
+});
+
+test('Ch.2 helpers: Euclid primorials, primeFactorization, divisor involution grid, Chebyshev bound, IMO 98 telescope', () => {
+  // 1. primeFactorization & Euclid's shifted primorial (Thm 2.9)
+  assert.deepEqual(primeFactorization(30031), [
+    { p: 59, exp: 1 },
+    { p: 509, exp: 1 },
+  ]);
+  const e6 = computeEuclidPrimorial([2, 3, 5, 7, 11, 13]);
+  assert.equal(e6.primorial, 30030);
+  assert.equal(e6.shifted, 30031);
+  assert.equal(e6.isPrime, false);
+  assert.equal(e6.smallestNewPrime, 59);
+  assert.ok(e6.remainders.every((r) => r.rem === 1));
+  assert.ok(e6.factors.every((f) => f.isNew));
+
+  // 2. Divisor involution grid d <-> n^2/d (WE 2.21 / AIME 1995)
+  for (const [a, b] of [
+    [1, 1],
+    [2, 1],
+    [3, 2],
+    [4, 3],
+  ]) {
+    const grid = computeDivisorInvolutionGrid(a, b, 2, 3);
+    assert.equal(grid.tauN2, (2 * a + 1) * (2 * b + 1));
+    assert.equal(grid.tauN, (a + 1) * (b + 1));
+    assert.equal(grid.lessThanN, (grid.tauN2 - 1) / 2);
+    const belowNonDiv = grid.cells.filter((c) => c.category === 'below-nondiv').length;
+    const aboveMir = grid.cells.filter((c) => c.category === 'above-mirrored').length;
+    const properN = grid.cells.filter((c) => c.category === 'proper-n').length;
+    assert.equal(belowNonDiv, a * b);
+    assert.equal(aboveMir, a * b);
+    assert.equal(properN, grid.properDivisorsOfN);
+  }
+
+  // 3. Erdos elementary Chebyshev bound P(n) < 4^n (L3.4)
+  for (let n = 1; n <= 13; n++) {
+    const cheb = computeChebyshevStage(n);
+    assert.ok(cheb.primorialN < cheb.bound4n, `Expected P(${n}) < 4^${n}`);
+    if (cheb.isOdd) {
+      assert.equal(cheb.centralBinom % cheb.midPrimeProd, 0);
+      assert.ok(cheb.centralBinom < cheb.pow4m);
+      assert.equal(cheb.primorialN, cheb.leftPrimorial * cheb.midPrimeProd);
+    }
+  }
+  const cheb7 = computeChebyshevStage(7);
+  assert.deepEqual(cheb7.midPrimes, [5, 7]);
+  assert.equal(cheb7.centralBinom, 35);
+
+  // 4. IMO 1998 P3 Binary-exponent telescoping construction (L3.5)
+  for (let k = 1; k <= 21; k += 2) {
+    const tel = computeDivisorTelescope(k);
+    assert.equal(tel.tauN2RatioCheck, k);
+  }
+  const tel5 = computeDivisorTelescope(5);
+  assert.equal(tel5.levels.length, 2);
+  assert.equal(tel5.levels[0].a, 2);
+  assert.deepEqual(
+    tel5.terms.map((t) => t.exp),
+    [2, 2, 4]
+  );
 });

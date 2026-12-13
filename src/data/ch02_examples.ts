@@ -2,7 +2,7 @@ import type { ProofItemData } from './types';
 
 export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
   // =========================================================================
-  // WORKED EXAMPLES 2.17 – 2.23 (7 items; WE 2.3 & WE 2.5 are in ch02_theory)
+  // WORKED EXAMPLES 2.17 – 2.23 (7 items; WE 2.5 is in ch02_theory)
   // =========================================================================
   {
     id: 'we-2.17',
@@ -240,7 +240,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     title: 'AIME 1995 / Titu Intro #10: Divisors of n² Less Than n Not Dividing n',
     kind: 'WE',
     stage: 'Ex',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'divisor-involution',
     source: 'AIME 1995 / Titu 104 Intro #10',
     page: 74,
     bookFigure: 'Fig 2.3 · Divisor-Pairing Involution d ↔ n²/d on 2457 Divisors of n²',
@@ -250,29 +251,41 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       'Pair every non-$n$ divisor $d$ of $n^2$ with $n^2/d$ to count all $\\dfrac{\\tau(n^2) - 1}{2}$ divisors of $n^2$ strictly below $n$, then subtract the $\\tau(n) - 1$ proper divisors of $n$.',
     steps: [
       {
-        label: '1. Count All Divisors of n² via Theorem 2.13(5)',
-        math: ['n^2 = 2^{62} \\cdot 3^{38} \\implies \\tau(n^2) = (62 + 1)(38 + 1) = 63 \\cdot 39 = 2457'],
-        note: 'Squaring $n = 2^{31}\\cdot 3^{19}$ simply doubles both prime exponents to $62$ and $38$, immediately giving $\\tau(n^2) = (62 + 1)(38 + 1) = 2457$ total divisors; an odd number because $n^2$ is a square!',
+        label: '1. Map Divisors of n² onto the Exponent Grid',
+        math: [
+          'n^2 = 2^{62} \\cdot 3^{38} \\implies \\tau(n^2) = (62 + 1)(38 + 1) = 63 \\cdot 39 = 2457',
+          'd \\mid n^2 \\iff d = p^x q^y \\;\\text{ with }\\; 0 \\le x \\le 2a,\\; 0 \\le y \\le 2b',
+        ],
+        note: 'Squaring $n = 2^{31}\\cdot 3^{19}$ doubles both prime exponents to $62$ and $38$, giving a $(2a+1)\\times(2b+1)$ lattice of $\\tau(n^2) = 2457$ divisors around the center point $d = n$.',
         tag: 'a95-tau',
         chips: [{ text: '$\\tau(n^2) = 2457$', tone: 'blue', tag: 'a95-tau' }],
       },
       {
         label: '2. Involution d ↔ n²/d Counts Divisors < n',
         math: ['d = \\frac{n^2}{d} \\iff d = n \\implies \\#\\{d \\mid n^2 : d < n\\} = \\frac{\\tau(n^2) - 1}{2} = \\frac{2457 - 1}{2} = 1228'],
-        note: 'The involution $d \\mapsto n^2/d$ has sole fixed point $d = n$ and bijectively pairs every divisor $d < n$ with $n^2/d > n$.',
+        note: 'The central reflection $(x, y) \\leftrightarrow (2a - x, 2b - y)$ corresponds to $d \\leftrightarrow n^2/d$ with unique fixed center $d = n$, splitting the remaining $\\tau(n^2)-1$ points equally across the diagonal line $d = n$.',
         isKeyManipulation: true,
         tag: 'a95-inv',
         chips: [{ text: '$(\\tau(n^2)-1)/2 = 1228$', tone: 'gold', tag: 'a95-inv' }],
       },
       {
-        label: '3. Subtract Proper Divisors of n & General Formula Check',
+        label: '3. Subtract All Proper Divisors of n',
         math: [
           '\\tau(n) = (31 + 1)(19 + 1) = 640 \\implies \\tau(n) - 1 = 639 \\text{ proper divisors of } n',
-          '1228 - 639 = 589 \\qquad \\Bigl(\\text{for } n = p^a q^b:\\; \\frac{(2a+1)(2b+1)-1}{2} - \\bigl((a+1)(b+1)-1\\bigr) = ab = 31\\cdot 19\\Bigr)',
+          '\\#\\{d \\mid n^2 : d < n,\\; d \\nmid n\\} = 1228 - 639 = 589',
         ],
-        note: 'Every proper divisor of $n$ divides $n^2$ and lies strictly below $n$; subtracting leaves $589$ divisors.',
+        note: 'Every proper divisor of $n$ fills the inner $[0, a]\\times[0, b]$ rectangle (minus $(a, b)$ itself), divides $n^2$, and satisfies $d < n$; removing those $639$ points leaves $589$ survivors.',
         tag: 'a95-sub',
-        chips: [{ text: '$1228 - 639 = 589 = ab$', tone: 'green', tag: 'a95-sub' }],
+        chips: [{ text: '$1228 - 639 = 589$', tone: 'violet', tag: 'a95-sub' }],
+      },
+      {
+        label: '4. Reveal the Disjoint a × b Rectangle Product ab',
+        math: [
+          '\\frac{(2a+1)(2b+1)-1}{2} - \\bigl((a+1)(b+1)-1\\bigr) = ab = 31 \\cdot 19 = 589',
+        ],
+        note: 'Removing the $d \\mid n$ box leaves two reflected $a\\times b$ wing rectangles $\\mathcal{A}$ and $\\mathcal{B}$ swapped bijectively by $d \\leftrightarrow n^2/d$, so exact half below the line $d = n$ is ALWAYS $ab = 31 \\cdot 19 = 589$.',
+        tag: 'a95-done',
+        chips: [{ text: 'Exact count $= ab = 589$', tone: 'green', tag: 'a95-done' }],
       },
     ],
     altSolutions: [
@@ -495,7 +508,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: '$n!(n+2)^2$', tone: 'gold', tag: 'l12-fact' }],
       },
       {
-        label: '2. Reduce to Parity of v_p(n!)',
+        label: '2. Reduce to Parity of Prime Valuations of n!',
         math: ['n!(n+2)^2 = m^2 \\iff n! \\text{ is a square} \\iff \\forall p,\\; 2 \\mid v_p(n!)'],
         note: 'By Theorem 2.13(5), since $(n+2)^2$ already has even valuation at every prime, squareness depends solely on $n!$.',
         tag: 'l12-vp',
@@ -631,7 +644,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\sqrt{pq} = \\frac{r^2-p-q}{2} \\in \\mathbb{Q}$', tone: 'blue', tag: 'l15-sq' }],
       },
       {
-        label: '2. Clear Denominators & Apply v_p Parity',
+        label: '2. Clear Denominators & Apply p-adic Parity',
         math: ['\\sqrt{pq} = \\frac{u}{v} \\; (u, v \\in \\mathbb{Z}_{>0}) \\implies pqv^2 = u^2', '1 + 2v_p(v) = v_p(pqv^2) = v_p(u^2) = 2v_p(u)'],
         note: 'Because $p$ and $q$ are distinct primes, $v_p(pq) = 1$, forcing an odd integer $1 + 2v_p(v)$ to equal an even integer $2v_p(u)$.',
         isKeyManipulation: true,
