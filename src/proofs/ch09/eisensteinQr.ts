@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeEisensteinQR,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeEisensteinQR } from '../../engine/math/models/ch09';
 import {
   dotPoint,
   drawSummaryCard,

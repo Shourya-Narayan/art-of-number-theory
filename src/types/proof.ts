@@ -82,7 +82,9 @@ export interface DragHandleHit {
 
 export interface InteractiveHitRegion {
   id: string;
+  /** Top-left X when `shape` is omitted/`'rect'`; center X when `shape === 'circle'`. */
   x: number;
+  /** Top-left Y when `shape` is omitted/`'rect'`; center Y when `shape === 'circle'`. */
   y: number;
   w: number;
   h: number;
@@ -120,10 +122,11 @@ export interface ProofModule {
   hint?: string;
   slider?: SliderConfig;
   defaultExtra?: Record<string, number>;
+  /** Set true when `render` reads `pointer` so WhiteboardCanvas repaints on passive hover. */
+  usesPointerHover?: boolean;
   steps: ProofStep[];
   /**
    * Deterministic canvas renderer using `src/engine/roughEngine.ts` helpers.
-   * If `render` reads `pointer`, register `id` in `POINTER_HOVER_PROOFS` inside `src/components/WhiteboardCanvas.tsx`.
    */
   render: (args: ProofRenderArgs) => void;
 }

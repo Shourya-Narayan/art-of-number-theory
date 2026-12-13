@@ -1,8 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { IslandStylePopover } from './components/IslandStylePopover';
 import { LiveModeToggle } from './components/LiveModeToggle';
-import { OfflineIndicator } from './components/OfflineIndicator';
-import type { SettingsTabId } from './components/SettingsModal';
 import { SliderIsland } from './components/SliderIsland';
 import { StoryDock } from './components/StoryDock';
 import { TopToolbar } from './components/TopToolbar';
@@ -10,12 +7,13 @@ import {
   WhiteboardCanvas,
   type WhiteboardCanvasHandle,
 } from './components/WhiteboardCanvas';
+import { WorkspaceOverlays } from './components/WorkspaceOverlays';
 import { ZoomIsland } from './components/ZoomIsland';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { TheoremLinkProvider } from './context/TheoremLinkContext';
 import { DEFAULT_INITIAL_ITEM, resolveProofItem } from './data/catalogIndex';
 import { loadProof, preloadInitialProof } from './data/loadProof';
-import type { AtlasFilterTag, LiveViewMode, ProofSummary } from './data/types';
+import type { LiveViewMode, ProofSummary } from './data/types';
 import { formatHash, parseHash } from './engine/mathUtils';
 import {
   getPenWidthPx,
@@ -37,13 +35,11 @@ import {
   type LoadedProof,
 } from './hooks/useProofNavigation';
 import { useProofProgress } from './hooks/useProofProgress';
+import { useWorkspaceOverlays } from './hooks/useWorkspaceOverlays';
 import { useWorkspaceShortcuts } from './hooks/useWorkspaceShortcuts';
 import { toSafeItemKey } from './lib/studyValidation';
 import type { ThemeMode, ToolMode } from './types/proof';
 
-const AtlasDrawer = lazy(() =>
-  import('./components/AtlasDrawer').then((m) => ({ default: m.AtlasDrawer }))
-);
 const AlgebraicWhiteboard = lazy(() =>
   import('./components/AlgebraicWhiteboard').then((m) => ({ default: m.AlgebraicWhiteboard }))
 );
@@ -51,12 +47,6 @@ const Chapter12CommandCenter = lazy(() =>
   import('./components/Chapter12CommandCenter').then((m) => ({
     default: m.Chapter12CommandCenter,
   }))
-);
-const NotesDrawer = lazy(() =>
-  import('./components/NotesDrawer').then((m) => ({ default: m.NotesDrawer }))
-);
-const SettingsModal = lazy(() =>
-  import('./components/SettingsModal').then((m) => ({ default: m.SettingsModal }))
 );
 
 export default function App() {
@@ -137,24 +127,36 @@ function WhiteboardApp({
   const [scribbleCount, setScribbleCount] = useState<number>(0);
   const [hoverTag, setHoverTag] = useState<string | null>(null);
 
-  // Drawers, modals & atlas filter state
-  const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
-  const [notesOpen, setNotesOpen] = useState<boolean>(false);
-  const [depsPopoverOpen, setDepsPopoverOpen] = useState<boolean>(false);
-  const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
-  const [settingsTab, setSettingsTab] = useState<SettingsTabId>('appearance');
-  const [dockCollapsed, setDockCollapsed] = useState<boolean>(
-    () => typeof window !== 'undefined' && window.innerWidth <= 640
-  );
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const [filterTag, setFilterTag] = useState<AtlasFilterTag>('All');
-  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  // Drawers, modals, search filters & transient toast state
+  const overlays = useWorkspaceOverlays();
+  const {
+    drawerOpen,
+    setDrawerOpen,
+    notesOpen,
+    setNotesOpen,
+    depsPopoverOpen,
+    setDepsPopoverOpen,
+    settingsOpen,
+    setSettingsOpen,
+    settingsTab,
+    dockCollapsed,
+    setDockCollapsed,
+    searchQuery,
+    setSearchQuery,
+    filterTag,
+    setFilterTag,
+    toastMsg,
+    focusAtlasSearch,
+    searchInputRef,
+    showToast,
+    closeDrawer,
+    handleOpenSettings,
+    handleFocusAtlasSearch,
+    resetSearchFilters,
+  } = overlays;
 
   const canvasRef = useRef<WhiteboardCanvasHandle | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
-  const focusAtlasSearch = useRef(false);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-  const toastTimerRef = useRef<number | null>(null);
   const currentHashRef = useRef<string>('');
   const currentStepRef = useRef<number>(initial.stepIdx);
   const stopPlaybackRef = useRef<() => void>(() => {});
@@ -165,14 +167,6 @@ function WhiteboardApp({
     if (el) {
       el.style.transform = `scaleX(${Math.max(0, Math.min(1, p))})`;
     }
-  }, []);
-
-  const showToast = useCallback((msg: string) => {
-    setToastMsg(msg);
-    if (toastTimerRef.current !== null) {
-      window.clearTimeout(toastTimerRef.current);
-    }
-    toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 1900);
   }, []);
 
   const {
@@ -214,7 +208,6 @@ function WhiteboardApp({
     showToast,
   });
 
-  const handleCloseDrawer = useCallback(() => setDrawerOpen(false), []);
   const handleStopPlaybackBridge = useCallback(() => stopPlaybackRef.current(), []);
   const handleProofCommitted = useCallback((target: LoadedProof) => {
     resetPlaybackForProofRef.current(target);
@@ -223,7 +216,7 @@ function WhiteboardApp({
     setPan({ x: 0, y: 0 });
     setHoverTag(null);
     setDepsPopoverOpen(false);
-  }, []);
+  }, [setDepsPopoverOpen]);
 
   const nav = useProofNavigation({
     initial,
@@ -232,7 +225,7 @@ function WhiteboardApp({
     currentStepRef,
     showToast,
     onStopPlayback: handleStopPlaybackBridge,
-    onCloseDrawer: handleCloseDrawer,
+    onCloseDrawer: closeDrawer,
     onProofCommitted: handleProofCommitted,
   });
 
@@ -278,21 +271,9 @@ function WhiteboardApp({
   }, [nav.syncHistoryStep, playback.clampedStepIdx, nav.liveViewMode, nav.altSolIdx]);
 
   useEffect(() => {
-    const onResize = () => {
-      if (window.innerWidth >= 768) setDockCollapsed(false);
-    };
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-
-  useEffect(() => {
     document.documentElement.style.setProperty('--content-zoom', String(zoom));
     if (!incognito) saveZoom(zoom);
   }, [zoom, incognito]);
-
-  useEffect(() => {
-    if (!drawerOpen) focusAtlasSearch.current = false;
-  }, [drawerOpen]);
 
   const handleZoomOut = useCallback(() => setZoom((curr) => stepZoomOut(curr)), []);
   const handleZoomIn = useCallback(() => setZoom((curr) => stepZoomIn(curr)), []);
@@ -325,24 +306,6 @@ function WhiteboardApp({
 
   const handleSetExtra = useCallback((k: string, v: number) => {
     setExtra((prev) => ({ ...prev, [k]: v }));
-  }, []);
-
-  const handleOpenSettings = useCallback((tab: SettingsTabId = 'appearance') => {
-    setDrawerOpen(false);
-    setNotesOpen(false);
-    setDepsPopoverOpen(false);
-    setSettingsTab(tab);
-    setSettingsOpen(true);
-  }, []);
-
-  const handleFocusAtlasSearch = useCallback(() => {
-    if (searchInputRef.current) {
-      searchInputRef.current.focus();
-      searchInputRef.current.select();
-    } else {
-      focusAtlasSearch.current = true;
-      setDrawerOpen(true);
-    }
   }, []);
 
   const handleUndoScribble = useCallback(() => {
@@ -586,53 +549,6 @@ function WhiteboardApp({
           />
         )}
 
-        {/* Notes Drawer */}
-        {notesOpen && (
-          <Suspense fallback={<p role="status">Loading…</p>}>
-            <NotesDrawer
-              open={notesOpen}
-              activeItem={nav.activeItem}
-              progressMap={progressMap}
-              progressState={progressState}
-              onRetryProgress={retryProgress}
-              onClose={() => setNotesOpen(false)}
-              onProgressUpdated={handleProgressUpdated}
-              onSelectProofItem={(item) => {
-                void nav.switchToItem(item, 0);
-                showToast(`Opened ${item.badge}`);
-              }}
-            />
-          </Suspense>
-        )}
-
-        {/* Collapsible 12-Chapter Atlas Drawer */}
-        {drawerOpen && (
-          <Suspense fallback={<p role="status">Loading…</p>}>
-            <AtlasDrawer
-              open={drawerOpen}
-              activeChapterTab={nav.activeChapterTab}
-              currentChapter={nav.activeItem.chapter}
-              currentItemId={nav.activeItem.id}
-              searchQuery={searchQuery}
-              filterTag={filterTag}
-              focusOnMount={focusAtlasSearch.current}
-              searchInputRef={searchInputRef}
-              onClose={() => setDrawerOpen(false)}
-              onSelectChapterTab={nav.setActiveChapterTab}
-              onChangeSearch={setSearchQuery}
-              onChangeFilter={setFilterTag}
-              onResetFilters={() => {
-                setSearchQuery('');
-                setFilterTag('All');
-              }}
-              onSelectItem={(item) => {
-                void nav.switchToItem(item, 0);
-                setDrawerOpen(false);
-              }}
-            />
-          </Suspense>
-        )}
-
         {/* Bottom Floating Story Dock */}
         <StoryDock
           badge={nav.activeItem.badge}
@@ -680,61 +596,52 @@ function WhiteboardApp({
           />
         )}
 
-        {/* Side-Edge Auto-Rotate Vertical Snap Ghost */}
-        {islandSnapSide && (
-          <div
-            id="toolbarSnapPreview"
-            className={`toolbar-snap-preview snap-${islandSnapSide}`}
-            aria-hidden="true"
-          >
-            <span className="toolbar-snap-label">
-              {islandSnapSide === 'left' ? 'Vertical Left' : 'Vertical Right'}
-            </span>
-          </div>
-        )}
-
-        {/* Quick Right-Click Floating Island Opacity & Color Tone Popover */}
-        {islandContextMenu && (
-          <IslandStylePopover
-            islandId={islandContextMenu.id}
-            anchorX={islandContextMenu.x}
-            anchorY={islandContextMenu.y}
-            settings={personalization}
-            theme={theme}
-            onUpdateIsland={handleUpdateIsland}
-            onResetIsland={handleResetSingleIsland}
-            onOpenAppearanceSettings={() => handleOpenSettings('appearance')}
-            onClose={() => setIslandContextMenu(null)}
-          />
-        )}
-
-        {/* Settings Page Modal */}
-        {settingsOpen && (
-          <Suspense fallback={null}>
-            <SettingsModal
-              open={settingsOpen}
-              initialTab={settingsTab}
-              onClose={() => setSettingsOpen(false)}
-              settings={personalization}
-              onUpdateSettings={handleUpdatePersonalization}
-              onUpdateIsland={handleUpdateIsland}
-              onResetIslandStyle={handleResetIslandStyle}
-              onResetAllIslandLayouts={handleResetAllIslandLayouts}
-              onPreviewIslandChange={setSettingsPreviewIsland}
-              onResetSettings={handleResetPersonalization}
-              theme={theme}
-              onSelectSurfaceTheme={handleSelectSurfaceTheme}
-            />
-          </Suspense>
-        )}
-
-        <OfflineIndicator />
-
-        {toastMsg && (
-          <div className="copy-toast" role="status" aria-live="polite">
-            {toastMsg}
-          </div>
-        )}
+        <WorkspaceOverlays
+          activeItem={nav.activeItem}
+          activeChapterTab={nav.activeChapterTab}
+          notesOpen={notesOpen}
+          drawerOpen={drawerOpen}
+          settingsOpen={settingsOpen}
+          settingsTab={settingsTab}
+          searchQuery={searchQuery}
+          filterTag={filterTag}
+          focusSearchOnMount={focusAtlasSearch.current}
+          searchInputRef={searchInputRef}
+          progressMap={progressMap}
+          progressState={progressState}
+          islandSnapSide={islandSnapSide}
+          islandContextMenu={islandContextMenu}
+          personalization={personalization}
+          theme={theme}
+          toastMsg={toastMsg}
+          onRetryProgress={retryProgress}
+          onProgressUpdated={handleProgressUpdated}
+          onSelectChapterTab={nav.setActiveChapterTab}
+          onChangeSearch={setSearchQuery}
+          onChangeFilter={setFilterTag}
+          onResetFilters={resetSearchFilters}
+          onCloseNotes={() => setNotesOpen(false)}
+          onCloseDrawer={closeDrawer}
+          onCloseSettings={() => setSettingsOpen(false)}
+          onCloseContextMenu={() => setIslandContextMenu(null)}
+          onSelectNoteItem={(item) => {
+            void nav.switchToItem(item, 0);
+            showToast(`Opened ${item.badge}`);
+          }}
+          onSelectAtlasItem={(item) => {
+            void nav.switchToItem(item, 0);
+            closeDrawer();
+          }}
+          onUpdateSettings={handleUpdatePersonalization}
+          onUpdateIsland={handleUpdateIsland}
+          onResetSingleIsland={handleResetSingleIsland}
+          onResetIslandStyle={handleResetIslandStyle}
+          onResetAllIslandLayouts={handleResetAllIslandLayouts}
+          onPreviewIslandChange={setSettingsPreviewIsland}
+          onResetSettings={handleResetPersonalization}
+          onSelectSurfaceTheme={handleSelectSurfaceTheme}
+          onOpenAppearanceSettings={() => handleOpenSettings('appearance')}
+        />
       </main>
     </TheoremLinkProvider>
   );

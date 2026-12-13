@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeWilsonPairs,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeWilsonPairs } from '../../engine/math/models/ch05';
 import {
   dotPoint,
   drawSummaryCard,

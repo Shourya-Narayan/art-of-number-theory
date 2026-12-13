@@ -42,6 +42,17 @@ function buildCompactAtlasModule(): string {
   ].join('\n');
 }
 
+function buildCompactAtlasSearchModule(): string {
+  const orderedTexts = atlasEntries.map(
+    (it) => atlasSearch[`${it.chapter}/${it.id}`] || ''
+  );
+  return [
+    `import { atlasEntries } from './atlasEntries';`,
+    `const T=${JSON.stringify(orderedTexts)};`,
+    `export const atlasSearch=Object.fromEntries(atlasEntries.map((it,i)=>[it.chapter+'/'+it.id,T[i]]));`,
+  ].join('\n');
+}
+
 function buildCompactPyqMetaModule(): string {
   const rows = pyqMeta.map((p) =>
     p.topicTag ? [p.chapter, p.targetId, p.label, p.topicTag] : [p.chapter, p.targetId, p.label]
@@ -60,7 +71,7 @@ export default defineConfig(() => {
         enforce: 'pre',
         transform(_source, id) {
           if (id.endsWith('/src/data/atlasEntries.ts')) return buildCompactAtlasModule();
-          if (id.endsWith('/src/data/atlasSearch.ts')) return `export const atlasSearch = ${JSON.stringify(atlasSearch)};`;
+          if (id.endsWith('/src/data/atlasSearch.ts')) return buildCompactAtlasSearchModule();
           if (id.endsWith('/src/data/pyqMeta.ts')) return buildCompactPyqMetaModule();
         },
       },
@@ -180,8 +191,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -190,6 +201,7 @@ export default defineConfig(() => {
       },
     ],
     build: {
+      chunkSizeWarningLimit: 600,
       rolldownOptions: {
         output: {
           codeSplitting: {
@@ -226,7 +238,7 @@ export default defineConfig(() => {
     },
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {

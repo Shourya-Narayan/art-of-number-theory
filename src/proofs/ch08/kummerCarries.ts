@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeKummerCarries,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeKummerCarries } from '../../engine/math/models/ch08';
 import {
   drawSummaryCard,
   handLabel,

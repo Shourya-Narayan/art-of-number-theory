@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeDirichletHyperbola,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeDirichletHyperbola } from '../../engine/math/models/ch07';
 import {
   dotPoint,
   drawSummaryCard,

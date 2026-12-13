@@ -1,10 +1,6 @@
-import {
-  clamp,
-  computePadicTowers,
-  easeOutCubic,
-  gcd,
-  lcm,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { gcd, lcm } from '../../engine/math/numberTheory';
+import { computePadicTowers } from '../../engine/math/models/ch02';
 import {
   drawSummaryCard,
   hachureRect,
@@ -65,7 +61,7 @@ export const sieveVennProof: ProofModule = {
       },
     },
     {
-      label: '2 · min(v_p) = gcd',
+      label: '2 · min(vₚ) = gcd',
       duration: 2500,
       chips: (idx) => {
         const [a, b] = PADIC_PAIRS[clamp(Math.round(idx), 0, PADIC_PAIRS.length - 1)];
@@ -76,7 +72,7 @@ export const sieveVennProof: ProofModule = {
       },
     },
     {
-      label: '3 · max(v_p) = lcm',
+      label: '3 · max(vₚ) = lcm',
       duration: 2500,
       chips: (idx) => {
         const [a, b] = PADIC_PAIRS[clamp(Math.round(idx), 0, PADIC_PAIRS.length - 1)];

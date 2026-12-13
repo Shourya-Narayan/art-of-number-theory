@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeLegendreBaseP,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeLegendreBaseP } from '../../engine/math/models/ch08';
 import {
   drawSummaryCard,
   hachureRect,

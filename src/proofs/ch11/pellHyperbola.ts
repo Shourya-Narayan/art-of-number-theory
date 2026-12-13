@@ -1,15 +1,12 @@
-import {
-  clamp,
-  computePellLadder,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computePellLadder } from '../../engine/math/models/ch11';
+import { drawPillBar } from '../../engine/canvasUi';
 import {
   dotPoint,
   drawSummaryCard,
   handLabel,
   roughArrow,
   roughCurvedArrow,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -91,34 +88,20 @@ export const pellHyperbolaProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Clickable power m pills
-    const pillY = layout.safeTop + 6;
-    const pillW = 72;
-    const gap = 8;
-    const pillStartX = layout.leftCx - (4 * (pillW + gap) - gap) / 2;
-    [2, 3, 4, 5].forEach((mVal, idx) => {
-      const bx = pillStartX + idx * (pillW + gap);
-      const active = maxM === mVal;
-      const isEven = mVal % 2 === 0;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? (isEven ? pal.blueSoft : pal.violetSoft) : pal.cardBg,
-        stroke: active ? (isEven ? pal.blue : pal.violet) : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 34010 + idx * 13,
-      });
-      handLabel(ctx, `m=${mVal} (${isEven ? '+1' : '−1'})`, bx + pillW / 2, pillY + 12, {
-        size: 11,
-        color: active ? (isEven ? pal.blue : pal.violet) : pal.muted,
-      });
-      registerRegion({
+    const { y: pillY } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      [2, 3, 4, 5].map((mVal) => ({
         id: `pell-m-${mVal}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
+        label: `m=${mVal} (${mVal % 2 === 0 ? '+1' : '−1'})`,
+        active: maxM === mVal,
+        tone: mVal % 2 === 0 ? 'blue' : 'violet',
         onClick: () => setParam?.(mVal),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 72, gap: 8, fontSize: 11, seedBase: 34010 },
+    );
 
     const maxX = lad.steps[maxM].x * 1.12;
     const maxY = Math.max(lad.steps[maxM].y * 1.18, maxX / Math.SQRT2);

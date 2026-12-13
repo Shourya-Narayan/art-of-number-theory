@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeCrtLatticeBlock,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeCrtLatticeBlock } from '../../engine/math/models/ch04';
 import {
   drawSummaryCard,
   hachureRect,

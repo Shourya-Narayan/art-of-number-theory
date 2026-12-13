@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeCRT15,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeCRT15 } from '../../engine/math/models/ch04';
 import {
   dotPoint,
   drawSummaryCard,

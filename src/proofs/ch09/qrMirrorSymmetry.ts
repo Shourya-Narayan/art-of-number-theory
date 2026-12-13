@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeQrMirrorSymmetry,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeQrMirrorSymmetry } from '../../engine/math/models/ch09';
 import {
   drawSummaryCard,
   handLabel,

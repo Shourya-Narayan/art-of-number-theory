@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeEuclidPrimorial,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeEuclidPrimorial } from '../../engine/math/models/ch02';
 import {
   drawSummaryCard,
   handLabel,

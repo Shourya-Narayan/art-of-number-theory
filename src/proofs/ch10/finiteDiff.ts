@@ -1,4 +1,6 @@
-import { clamp, computeFiniteDiffRows, easeOutCubic } from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeFiniteDiffRows } from '../../engine/math/models/ch10';
+import { drawPillBar } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   handLabel,
@@ -79,33 +81,20 @@ export const finiteDiffProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Clickable quick parameter pills for a = 1..5
-    const pillY = layout.safeTop + 6;
-    const pillW = 60;
-    const gap = 8;
-    const pillStartX = layout.leftCx - (5 * (pillW + gap) - gap) / 2;
-    [1, 2, 3, 4, 5].forEach((av, idx) => {
-      const bx = pillStartX + idx * (pillW + gap);
-      const active = a === av;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? pal.goldSoft : pal.cardBg,
-        stroke: active ? pal.gold : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 29810 + idx * 13,
-      });
-      handLabel(ctx, `a = ${av}`, bx + pillW / 2, pillY + 12, {
-        size: 12,
-        color: active ? pal.gold : pal.muted,
-      });
-      registerRegion({
+    const { y: pillY } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      [1, 2, 3, 4, 5].map((av) => ({
         id: `finitediff-a-${av}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
+        label: `a = ${av}`,
+        active: a === av,
+        tone: 'gold',
         onClick: () => setParam?.(av),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 60, gap: 8, seedBase: 29810 },
+    );
 
     const rowColors = [pal.blue, pal.violet, pal.gold, pal.green];
     const rowSofts = [pal.blueSoft, pal.violetSoft, pal.goldSoft, pal.greenSoft];

@@ -1,9 +1,5 @@
-import {
-  clamp,
-  computeFrobenius,
-  easeOutCubic,
-  findFundamentalFrobeniusRep,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeFrobenius, findFundamentalFrobeniusRep } from '../../engine/math/models/ch01';
 import {
   dotPoint,
   drawSummaryCard,
@@ -45,6 +41,7 @@ export const frobeniusLanesProof: ProofModule = {
     },
   },
   defaultExtra: { sel: -1 },
+  usesPointerHover: true,
   steps: [
     {
       label: '1 · b Residue Lanes',

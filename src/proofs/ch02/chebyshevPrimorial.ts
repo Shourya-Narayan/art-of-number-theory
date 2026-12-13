@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeChebyshevStage,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeChebyshevStage } from '../../engine/math/models/ch02';
 import {
   drawSummaryCard,
   hachureRect,

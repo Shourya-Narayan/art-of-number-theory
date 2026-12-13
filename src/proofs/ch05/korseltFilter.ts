@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeKorseltCheck,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeKorseltCheck } from '../../engine/math/models/ch05';
 import {
   drawSummaryCard,
   handLabel,

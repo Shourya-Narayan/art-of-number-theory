@@ -80,7 +80,7 @@ export const AtlasDrawer = memo(function AtlasDrawer({
   const isGlobalSearch = deferredQuery.trim().length > 0;
 
   useEffect(() => {
-    if (!open || !searchQuery.trim() || cachedAtlasSearch) return;
+    if (!open || cachedAtlasSearch) return;
     let cancelled = false;
     void loadAtlasSearchIndex().then((idx) => {
       if (!cancelled) setSearchIndex(idx);
@@ -88,7 +88,7 @@ export const AtlasDrawer = memo(function AtlasDrawer({
     return () => {
       cancelled = true;
     };
-  }, [open, searchQuery]);
+  }, [open]);
 
   const activeMeta = useMemo(
     () => CHAPTER_METAS.find((c) => c.number === activeChapterTab) || CHAPTER_METAS[0],
@@ -239,6 +239,11 @@ export const AtlasDrawer = memo(function AtlasDrawer({
             id="atlasSearch"
             type="text"
             value={searchQuery}
+            onFocus={() => {
+              if (!cachedAtlasSearch) {
+                void loadAtlasSearchIndex().then((idx) => setSearchIndex(idx));
+              }
+            }}
             onChange={(e) => onChangeSearch(e.target.value)}
             placeholder="Search all 12 chapters (e.g. ISI, Frobenius, Burton, vieta)…"
             className="w-full h-8 pl-8 pr-8 rounded-lg text-[12px] bg-[var(--chip-bg)] border border-[var(--chip-border)] text-[var(--ink)] placeholder:text-[var(--muted)] outline-none focus:border-[var(--accent)]"

@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeRepeatingBlock6,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeRepeatingBlock6 } from '../../engine/math/models/ch03';
 import {
   drawSummaryCard,
   handLabel,

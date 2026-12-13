@@ -1,9 +1,6 @@
-import {
-  clamp,
-  computeMod30Wheel,
-  easeOutCubic,
-  primeFactorization,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { primeFactorization } from '../../engine/math/numberTheory';
+import { computeMod30Wheel } from '../../engine/math/models/ch02';
 import {
   dotPoint,
   drawSummaryCard,

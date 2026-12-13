@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeBeattyPartition,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeBeattyPartition } from '../../engine/math/models/ch07';
 import {
   drawSummaryCard,
   hachureRect,

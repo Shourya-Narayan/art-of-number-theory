@@ -1,14 +1,11 @@
-import {
-  clamp,
-  computePrimitiveRootCycle,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computePrimitiveRootCycle } from '../../engine/math/models/ch09';
+import { drawPillBar } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   handLabel,
   roughCircle,
   roughCurvedArrow,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -115,35 +112,23 @@ export const primitiveRootCycleProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Quick preset pills
-    const pillW = 78;
-    const gap = 8;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((QUICK_PRIM_PILLS.length * (pillW + gap)) - gap) / 2;
-    QUICK_PRIM_PILLS.forEach((idxVal, k) => {
-      const item = PRIM_ROOT_PRESETS[idxVal];
-      const bx = startX + k * (pillW + gap);
-      const active = pIdx === idxVal;
-      const isPrim = item.note === 'primitive root';
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? (isPrim ? pal.greenSoft : pal.violetSoft) : pal.cardBg,
-        stroke: active ? (isPrim ? pal.green : pal.violet) : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 28010 + k * 17,
-      });
-      handLabel(ctx, `g=${item.g} % ${item.p}`, bx + pillW / 2, pillY + 12, {
-        size: 12,
-        color: active ? (isPrim ? pal.green : pal.violet) : pal.muted,
-      });
-      registerRegion({
-        id: `prim-preset-${idxVal}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
-        onClick: () => setParam?.(idxVal),
-      });
-    });
+    const { y: pillY } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      QUICK_PRIM_PILLS.map((idxVal) => {
+        const item = PRIM_ROOT_PRESETS[idxVal];
+        return {
+          id: `prim-preset-${idxVal}`,
+          label: `g=${item.g} % ${item.p}`,
+          active: pIdx === idxVal,
+          tone: item.note === 'primitive root' ? 'green' : 'violet',
+          onClick: () => setParam?.(idxVal),
+        };
+      }),
+      registerRegion,
+      { pillW: 78, gap: 8, seedBase: 28010 },
+    );
 
     const n = pr.p - 1;
     const cx = layout.leftCx + 4;

@@ -20,21 +20,22 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 | **Settings Modal (Appearance / Board / Reading / Account)** | `src/components/SettingsModal.tsx`, `src/components/settings/{AppearanceTab,BoardTab,ReadingTab,AccountTab}.tsx` | `#settingsModal`, surface themes, accents, island tones, grid styles, pen widths, reading/math scales, fonts, auth |
 | **Personalization state, CSS variables & DOM theme sync** | `src/hooks/usePersonalization.ts`, `src/engine/personalization.ts` | `usePersonalization`, `PersonalizationSettings`, `data-theme`, `data-surface`, `data-accent`, `--reading-scale`, `--math-scale` |
 | **Keyboard shortcuts & `Alt + Scroll` zoom** | `src/hooks/useWorkspaceShortcuts.ts` | `useWorkspaceShortcuts` (`Space`, `Left/Right`, `Alt+Left/Right`, `[/]`, `A`, `P`/`H`, `/`, `1/2/3`, `S/+/-`, `G`, `D`, `C`, `R`, `Esc`) |
-| **Interactive HTML5 Canvas (geometry + scribble ink + pan/zoom)** | `src/components/WhiteboardCanvas.tsx`, `src/engine/roughEngine.ts`, `src/engine/touchGestures.ts` | `#geometryCanvas`, `#scribbleCanvas`, on-demand RAF, `POINTER_HOVER_PROOFS`, zero-alloc `roughEngine` |
+| **Interactive HTML5 Canvas (geometry + scribble ink + pan/zoom)** | `src/components/WhiteboardCanvas.tsx`, `src/hooks/useScribbleInk.ts`, `src/hooks/useCanvasViewportGestures.ts`, `src/engine/roughEngine.ts`, `src/engine/canvasUi.ts`, `src/engine/touchGestures.ts` | `#geometryCanvas`, `#scribbleCanvas`, on-demand RAF, declarative `usesPointerHover`, `drawPillBar`, center-aware `hitTestRegion`, `roughEngine` |
 | **Formal Algebraic Proof Whiteboard & Practice Mode** | `src/components/AlgebraicWhiteboard.tsx`, `src/components/MathText.tsx`, `src/components/StatementDiagram.tsx` | `AlgebraicWhiteboard`, spoiler-free Practice Mode, Key Idea, worked examples, 10-second checks, cached KaTeX |
 | **Inline theorem auto-linking** | `src/engine/theoremLinks.ts`, `src/context/TheoremLinkContext.tsx` | Single-pass alternation regex `tokenizeTheoremLinks` + O(1) lookup table |
 | **Dependency Map (Depends On / Used By mini-graph)** | `src/components/ProofDependencyGraph.tsx`, `src/engine/proofGraph.ts`, `src/data/pyqMeta.ts` | `ProofDependencyGraph`, dense integer-indexed `buildProofGraph`, cached neighborhoods |
-| **12-Chapter Atlas Drawer & full-text search** | `src/components/AtlasDrawer.tsx`, `src/data/catalogIndex.ts`, `src/data/atlasEntries.ts`, `src/data/atlasSearch.ts` | `AtlasDrawer`, chapter tabs, kind/PYQ/LIVE filters, cached `filterProofItems`, hover prefetch |
+| **Workspace overlays, drawers, settings & toast chrome** | `src/components/WorkspaceOverlays.tsx`, `src/hooks/useWorkspaceOverlays.ts` | Lazy `NotesDrawer`, `AtlasDrawer`, `SettingsModal`, `IslandStylePopover`, snap preview & copy toast |
+| **12-Chapter Atlas Drawer & full-text search** | `src/components/AtlasDrawer.tsx`, `src/data/catalogIndex.ts`, `src/data/atlasEntries.ts`, `src/data/atlasSearch.ts` | `AtlasDrawer`, drawer-open/focus index prewarm, positional packed `atlasSearch`, cached `filterProofItems`, hover prefetch |
 | **Notes Drawer (Mastery status, Bookmarks, Personal Notes)** | `src/components/NotesDrawer.tsx`, `src/components/ProgressNotesTab.tsx` | `#notesDrawer`, local-first + Firestore synced study notes |
 | **Local-first + Incognito + Firestore progress sync** | `src/hooks/useProofProgress.ts`, `src/lib/localStudyStore.ts`, `src/lib/studyStore.ts`, `src/lib/firestoreProgress.ts` | `useProofProgress`, `computeProgressMergePlan`, paginated transactional Firestore writes |
 | **Google Auth, User Profile & Incognito mode** | `src/context/AuthContext.tsx`, `src/lib/firebaseAuth.ts`, `src/lib/firebase.ts`, `firestore.rules` | `AuthProvider`, `useAuth`, lazy Firestore init, `signInWithGoogle`, `enterIncognito`, `exitIncognito` |
 | **Chapter 12 Exam Command Center** | `src/components/Chapter12CommandCenter.tsx`, `src/components/ch12/{FormulaSheetTab,TriggersTab,PyqExplorerTab,SprintPlannerTab}.tsx`, `src/data/ch12_*.ts` | Formula sheets, trigger signals, 127 ISI/CMI PYQs, 4-week sprint planner |
-| **Math engine, visual models & deep-link routing** | `src/engine/mathUtils.ts`, `src/engine/math/{core,routing,numberTheory,visualModelsCh1to6,visualModelsCh7to11}.ts` | `parseHash`, `formatHash`, pure NT primitives & visual proof simulation models |
+| **Math engine, visual models & deep-link routing** | `src/engine/mathUtils.ts`, `src/engine/math/{core,routing,numberTheory,bigMath}.ts`, `src/engine/math/models/ch01.ts`..`ch11.ts` | `parseHash`, `formatHash`, pure NT + BigInt primitives & per-chapter visual proof simulation models |
 | **Live visual proof renderers (56 modules)** | `src/proofs/ch01/`..`ch11/`, `src/proofs/ch12.ts` | Lazy-loaded per chapter via `src/data/loadProof.ts` |
 | **Per-chapter bridges & learning aids** | `src/data/bridges/ch01.ts`..`ch11.ts`, `src/data/aids/ch01.ts`..`ch11.ts` | Per-chapter lazy bundles (eliminates shared 150 KB cross-chapter chunks) |
 | **Modular stylesheets & theme palettes** | `src/index.css`, `src/styles/{tokens,toolbar,dock,drawers,whiteboard,islands}.css` | Clean domain CSS partials imported in exact cascade order |
 | **Express server, Brotli/Gzip compression & security headers** | `server.ts`, `server/middleware.ts` | Dev Vite middleware + production cached `br`/`gzip` static hosting + `/api/health` |
-| **AI repo inspection, checks & PWA verification** | `scripts/ai-inspect.mjs`, `scripts/check-repo.mjs`, `scripts/verify-pwa.mjs`, `vite.config.ts` | `npm run ai:inspect`, `npm run check`, `npm run lint:rules`, build-time compact packing, `vite-plugin-pwa` |
+| **AI repo inspection, checks, smoke & PWA verification** | `scripts/ai-inspect.mjs`, `scripts/check-repo.mjs`, `scripts/verify-pwa.mjs`, `src/proofs/renderSmoke.test.ts`, `vite.config.ts` | `npm run ai:inspect`, `npm run check` (`strict` tsc), headless 56-module canvas smoke suite, build-time compaction, `vite-plugin-pwa` |
 
 ---
 
@@ -82,11 +83,15 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 │   │   ├── usePersonalization.ts     # Personalization state, CSS var syncing, island layout/style actions
 │   │   ├── useProofProgress.ts       # Local-first, Incognito & Firestore progress/note hydration + merge
 │   │   ├── useWorkspaceShortcuts.ts  # Global keyboard shortcuts + Alt+Scroll zoom listener
+│   │   ├── useWorkspaceOverlays.ts   # Drawers, modal tabs, search filters, resize collapse & transient toasts
+│   │   ├── useCanvasViewportGestures.ts # Middle-mouse pan, pinch zoom, handle drags & circle/rect region hit-tests
+│   │   ├── useScribbleInk.ts         # Per-proof pen/highlighter strokes, smoothing, resize rescale & ink persistence
 │   │   └── usePWAInstall.ts          # beforeinstallprompt listener & install trigger
 │   ├── components/
 │   │   ├── ch12/                     # Chapter 12 tabs: FormulaSheetTab, TriggersTab, PyqExplorerTab, SprintPlannerTab
 │   │   ├── settings/                 # SettingsModal tabs: AppearanceTab, BoardTab, ReadingTab, AccountTab
 │   │   ├── toolbar/                  # MobileToolbarSheets extracted from TopToolbar
+│   │   ├── WorkspaceOverlays.tsx     # Lazy drawers/modals shell, IslandStylePopover, snap ghost, OfflineIndicator & toast
 │   │   ├── LiveModeToggle.tsx        # Floating Visual/Algebraic/Split toggle + dependency map popover
 │   │   ├── LazyMath.tsx              # Browser-only lazy KaTeX + CSS wrapper for StoryDock chips
 │   │   ├── MathText.tsx              # Pure cached KaTeX inline/block renderer (Node-test safe)
@@ -121,13 +126,13 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 │   │   ├── ch01..ch12*.ts            # Chapter theory, worked examples, problems & Ch12 exam tables
 │   │   └── syllabus.test.ts          # 12-chapter inventory, strict KaTeX, deep-link & prose-hygiene tests
 │   ├── proofs/
-│   │   ├── ch01/                     # 8 focused Ch.1 canvas proofs
-│   │   ├── ch02/                     # 6 focused Ch.2 canvas proofs
-│   │   ├── ch03/                     # 7 focused Ch.3 canvas proofs
-│   │   └── ch01.ts .. ch12.ts        # 56 live interactive HTML5 Canvas proof renderers (lazy-loaded per chapter)
+│   │   ├── ch01/ .. ch11/            # Per-chapter folders holding 55 focused canvas renderers
+│   │   ├── ch01.ts .. ch12.ts        # 56 live interactive HTML5 Canvas proof renderers (lazy-loaded per chapter)
+│   │   └── renderSmoke.test.ts       # Headless CanvasRenderingContext2D smoke check across all 56 modules
 │   ├── engine/
-│   │   ├── math/                     # Focused math domain modules (core, routing, numberTheory, visualModels*)
-│   │   ├── mathUtils.ts              # Re-export barrel for `engine/math/*`
+│   │   ├── math/                     # Focused math modules (`core`, `routing`, `numberTheory`, `bigMath`, `models/ch01`..`ch11`)
+│   │   ├── mathUtils.ts              # Backward-compatible barrel re-export for `engine/math/*`
+│   │   ├── canvasUi.ts               # Shared `drawPillBar` UI helper & `hitTestRegion` (rect + circle)
 │   │   ├── roughEngine.ts            # Deterministic `mulberry32` zero-allocation hand-drawn canvas primitives
 │   │   ├── theoremLinks.ts           # Single-pass regex tokenizer + O(1) lookup table for theorem references
 │   │   ├── proofGraph.ts             # Dense integer-indexed dependency graph builder with cached neighborhoods

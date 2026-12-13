@@ -1,11 +1,5 @@
-import {
-  clamp,
-  easeOutCubic,
-  eulerPhi,
-  getDivisors,
-  getHasseEdges,
-  mobius,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { eulerPhi, getDivisors, getHasseEdges, mobius } from '../../engine/math/numberTheory';
 import {
   drawSummaryCard,
   handLabel,

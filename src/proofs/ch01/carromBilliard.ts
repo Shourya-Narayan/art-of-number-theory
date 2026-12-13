@@ -1,9 +1,5 @@
-import {
-  clamp,
-  computeCarromTrajectory,
-  easeOutCubic,
-  lerp,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic, lerp } from '../../engine/math/core';
+import { computeCarromTrajectory } from '../../engine/math/models/ch01';
 import {
   dotPoint,
   drawSummaryCard,
@@ -57,6 +53,7 @@ export const carromBilliardProof: ProofModule = {
   badge: 'L2.4',
   title: 'CMI 2018 Q6: Carrom Bounce Number',
   stage: 'L2',
+  usesPointerHover: true,
   hint: 'Drag P₀ = (x, y) inside the board or switch velocity preset (p, q)',
   slider: {
     label: 'Velocity (p, q)',

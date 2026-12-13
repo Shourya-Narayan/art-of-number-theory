@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeHermiteJumps,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeHermiteJumps } from '../../engine/math/models/ch07';
 import {
   dotPoint,
   drawSummaryCard,

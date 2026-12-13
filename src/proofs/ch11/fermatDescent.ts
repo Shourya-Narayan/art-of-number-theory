@@ -1,8 +1,6 @@
-import {
-  clamp,
-  computeFermatDescentStep,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeFermatDescentStep } from '../../engine/math/models/ch11';
+import { drawPillBar } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   handLabel,
@@ -84,33 +82,20 @@ export const fermatDescentProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Top seed pills
-    const pillY = layout.safeTop + 6;
-    const pillW = 78;
-    const gap = 8;
-    const startX = layout.leftCx - (4 * (pillW + gap) - gap) / 2;
-    SEED_PILLS.forEach((lbl, k) => {
-      const bx = startX + k * (pillW + gap);
-      const active = idx === k;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? pal.goldSoft : pal.cardBg,
-        stroke: active ? pal.gold : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 32010 + k * 17,
-      });
-      handLabel(ctx, lbl, bx + pillW / 2, pillY + 12, {
-        size: 12,
-        color: active ? pal.gold : pal.muted,
-      });
-      registerRegion({
+    const { y: pillY } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      SEED_PILLS.map((lbl, k) => ({
         id: `fermat-seed-${k}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
+        label: lbl,
+        active: idx === k,
+        tone: 'gold',
         onClick: () => setParam?.(k),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 78, gap: 8, seedBase: 32010 },
+    );
 
     const cardW = Math.min(layout.leftW - 44, 420);
     const cardX = layout.leftCx - cardW / 2;

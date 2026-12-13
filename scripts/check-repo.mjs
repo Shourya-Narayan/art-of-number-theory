@@ -4,7 +4,7 @@
  *   1. Strict TypeScript check (`tsc --noEmit --noUnusedLocals --noUnusedParameters`)
  *   2. Repo-wide prose & source hygiene check (zero em-dashes, zero banned buzzwords)
  *   3. Security rules lint (`eslint .` covering `firestore.rules`)
- *   4. Documentation, `.env.example`, and `POINTER_HOVER_PROOFS` integrity check
+ *   4. Documentation, `.env.example`, and `usesPointerHover` declaration check
  *   5. Full unit & syllabus test suite (`npm test`)
  */
 import { execFileSync } from 'node:child_process';
@@ -199,24 +199,17 @@ function runDocAndConfigCheck() {
     }
   }
 
-  // 3. Validate POINTER_HOVER_PROOFS in WhiteboardCanvas.tsx matches real live module IDs
-  const canvasPath = path.join(ROOT, 'src/components/WhiteboardCanvas.tsx');
-  const canvasText = fs.readFileSync(canvasPath, 'utf8');
-  const hoverMatch = canvasText.match(/const\s+POINTER_HOVER_PROOFS\s*=\s*new\s+Set\(\[([\s\S]*?)\]\)/);
-  if (!hoverMatch) {
-    errors.push('Missing POINTER_HOVER_PROOFS set in src/components/WhiteboardCanvas.tsx');
-  } else {
-    const liveIds = new Set();
-    for (const proofFile of walk(path.join(ROOT, 'src/proofs'), ['.ts'])) {
-      const proofText = fs.readFileSync(proofFile, 'utf8');
-      for (const m of proofText.matchAll(/\bid:\s*['"]([a-z0-9-]+)['"]/g)) {
-        liveIds.add(m[1]);
-      }
-    }
-    for (const m of hoverMatch[1].matchAll(/['"]([^'"]+)['"]/g)) {
-      if (!liveIds.has(m[1])) {
-        errors.push(`POINTER_HOVER_PROOFS contains unknown liveModuleId "${m[1]}"`);
-      }
+  // 3. Validate declarative usesPointerHover matches render({ ..., pointer }) usage across src/proofs/
+  for (const proofFile of walk(path.join(ROOT, 'src/proofs'), ['.ts'])) {
+    if (proofFile.endsWith('.test.ts')) continue;
+    const proofText = fs.readFileSync(proofFile, 'utf8');
+    const relProof = path.relative(ROOT, proofFile).split(path.sep).join('/');
+    const readsPointer = /render:\s*\(\{[^}]*\bpointer\b[^}]*\}\)/.test(proofText);
+    const declaresHover = /\busesPointerHover:\s*true\b/.test(proofText);
+    if (readsPointer && !declaresHover) {
+      errors.push(`${relProof} reads \`pointer\` in render() without \`usesPointerHover: true\``);
+    } else if (!readsPointer && declaresHover) {
+      errors.push(`${relProof} sets \`usesPointerHover: true\` without reading \`pointer\` in render()`);
     }
   }
 

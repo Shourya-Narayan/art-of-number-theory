@@ -1,4 +1,4 @@
-import { clamp, easeOutCubic } from '../engine/mathUtils';
+import { clamp, easeOutCubic } from '../engine/math/core';
 import {
   drawSummaryCard,
   handLabel,
@@ -93,6 +93,7 @@ export const ntRoadmapDagProof: ProofModule = {
   badge: 'Fig 12.1',
   title: 'NT Theorem Dependency DAG',
   stage: 'Thm',
+  usesPointerHover: true,
   hint: 'Hover to trace chains · Click node to jump',
   steps: [
     {

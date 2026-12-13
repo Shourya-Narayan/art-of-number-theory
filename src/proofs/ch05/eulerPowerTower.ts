@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeEulerPowerTower,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeEulerPowerTower } from '../../engine/math/models/ch05';
 import {
   drawSummaryCard,
   handLabel,

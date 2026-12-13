@@ -1,9 +1,5 @@
-import {
-  clamp,
-  computeDivisorTensor,
-  easeOutCubic,
-  type MultiplicativeFuncId,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeDivisorTensor, type MultiplicativeFuncId } from '../../engine/math/models/ch06';
 import {
   drawSummaryCard,
   hachureRect,

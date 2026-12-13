@@ -1,9 +1,6 @@
-import {
-  clamp,
-  computeEulerLasso,
-  easeOutCubic,
-  gcd,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { gcd } from '../../engine/math/numberTheory';
+import { computeEulerLasso } from '../../engine/math/models/ch05';
 import {
   drawSummaryCard,
   handLabel,

@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeHenselLiftTree,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeHenselLiftTree } from '../../engine/math/models/ch04';
 import {
   drawSummaryCard,
   handLabel,

@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeUltrametricOddHarmonic,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeUltrametricOddHarmonic } from '../../engine/math/models/ch08';
 import {
   drawSummaryCard,
   hachureRect,

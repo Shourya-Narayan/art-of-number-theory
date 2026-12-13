@@ -1,9 +1,5 @@
-import {
-  clamp,
-  easeOutCubic,
-  isBinomOdd,
-  popcount,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { isBinomOdd, popcount } from '../../engine/math/numberTheory';
 import {
   drawSummaryCard,
   handLabel,
@@ -23,6 +19,7 @@ export const lucasSierpinskiProof: ProofModule = {
   badge: 'Thm 5.13',
   title: "Lucas's Theorem & Pascal mod 2",
   stage: 'Thm',
+  usesPointerHover: true,
   hint: 'Drag row n or hover over any cell in Pascal’s triangle to check bitmask k ⊆ n',
   slider: {
     label: 'Row n',

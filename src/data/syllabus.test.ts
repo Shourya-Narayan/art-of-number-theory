@@ -38,902 +38,392 @@ import {
 } from './ch12';
 import { filterProofItems, formatHash, parseHash } from '../engine/mathUtils';
 
-test('Chapter 1 complete inventory: 51/51 verified items (2 Bridges + 19 Def/Thm/Lem + 7 WE + 6 L1 + 12 L2 + 5 L3)', async () => {
-  assert.equal(CH01_ITEMS.length, 51);
+interface ChapterInventorySpec {
+  chapter: number;
+  items: typeof CH01_ITEMS;
+  total: number;
+  bridges: number;
+  theory: number;
+  we: number;
+  l1: number;
+  l2: number;
+  l3: number;
+  pyqs: number;
+  liveLinks: Array<[string, string]>;
+  extraAidIds?: string[];
+  altIds?: string[];
+  sourceChecks?: Array<[number, string, string]>;
+  crossChapter?: { query: string; fallbackCh: number; expectedCh: number };
+}
 
-  const bridges = CH01_ITEMS.filter((it) => it.kind === 'Bridge');
-  const theory = CH01_ITEMS.filter(
-    (it) => it.kind === 'Def' || it.kind === 'Thm' || it.kind === 'Lem'
-  );
-  const we = CH01_ITEMS.filter((it) => it.kind === 'WE');
-  const l1 = CH01_ITEMS.filter((it) => it.kind === 'L1');
-  const l2 = CH01_ITEMS.filter((it) => it.kind === 'L2');
-  const l3 = CH01_ITEMS.filter((it) => it.kind === 'L3');
-  const ch1Pyqs = CH01_ITEMS.filter((it) => it.isPyq);
+const CHAPTER_SPECS: ChapterInventorySpec[] = [
+  {
+    chapter: 1,
+    items: CH01_ITEMS,
+    total: 51,
+    bridges: 2,
+    theory: 19,
+    we: 7,
+    l1: 6,
+    l2: 12,
+    l3: 5,
+    pyqs: 10,
+    liveLinks: [
+      ['thm-1.10', 'euclid-tiling'],
+      ['thm-1.12', 'linear-diophantine'],
+      ['thm-1.13', 'frobenius-lanes'],
+      ['thm-1.15', 'ideal-ruler'],
+      ['we-1.26', 'lattice-triangle'],
+      ['l2.4', 'carrom-billiard'],
+      ['l2.9', 'reachability-cone'],
+      ['l3.4', 'harmonic-2adic'],
+    ],
+  },
+  {
+    chapter: 2,
+    items: CH02_ITEMS,
+    total: 50,
+    bridges: 2,
+    theory: 13,
+    we: 8,
+    l1: 5,
+    l2: 17,
+    l3: 5,
+    pyqs: 15,
+    liveLinks: [
+      ['thm-2.9', 'euclid-primorial'],
+      ['thm-2.13', 'sieve-venn'],
+      ['we-2.21', 'divisor-involution'],
+      ['l2.9', 'mod30-wheel'],
+      ['l3.4', 'chebyshev-primorial'],
+      ['l3.5', 'divisor-telescope'],
+    ],
+    altIds: ['we-2.19', 'we-2.21', 'we-2.22', 'l2.15'],
+    sourceChecks: [
+      [1, 'l2.1', 'CMI 2015 Part A Q3'],
+      [2, 'l2.1', 'CMI 2010 Part A Q11'],
+    ],
+    crossChapter: { query: 'ch1/l3.4', fallbackCh: 2, expectedCh: 1 },
+  },
+  {
+    chapter: 3,
+    items: CH03_ITEMS,
+    total: 50,
+    bridges: 2,
+    theory: 13,
+    we: 9,
+    l1: 5,
+    l2: 16,
+    l3: 5,
+    pyqs: 15,
+    liveLinks: [
+      ['thm-3.8', 'mod13-cycle'],
+      ['thm-3.9', 'digit-sum-carry'],
+      ['we-3.22', 'pandigital-repunit'],
+      ['l2.13', 'josephus-circle'],
+      ['l2.15', 'repeating-block-power'],
+      ['l3.4', 'balanced-ternary-scale'],
+      ['l3.5', 'greedy-ap-base'],
+    ],
+    altIds: ['we-3.17', 'l2.7'],
+    sourceChecks: [[3, 'l2.1', 'ISI UGB 2021, Q3']],
+    crossChapter: { query: 'ch3/l2.7', fallbackCh: 1, expectedCh: 3 },
+  },
+  {
+    chapter: 4,
+    items: CH04_ITEMS,
+    total: 49,
+    bridges: 2,
+    theory: 16,
+    we: 7,
+    l1: 6,
+    l2: 13,
+    l3: 5,
+    pyqs: 11,
+    extraAidIds: ['l3.3'],
+    liveLinks: [
+      ['thm-4.7', 'crt-grid'],
+      ['lem-4.9', 'equal-sets-map'],
+      ['thm-4.16', 'hensel-lifting'],
+      ['l3.3', 'crt-lattice-block'],
+    ],
+    altIds: ['l2.2', 'l2.10'],
+    sourceChecks: [[4, 'l2.1', 'CMI 2021, Problem A2']],
+    crossChapter: { query: 'ch4/l2.2', fallbackCh: 1, expectedCh: 4 },
+  },
+  {
+    chapter: 5,
+    items: CH05_ITEMS,
+    total: 47,
+    bridges: 2,
+    theory: 18,
+    we: 7,
+    l1: 5,
+    l2: 10,
+    l3: 5,
+    pyqs: 7,
+    extraAidIds: ['we-5.18'],
+    liveLinks: [
+      ['thm-5.3', 'korselt-filter'],
+      ['thm-5.4', 'wilson-wheel'],
+      ['thm-5.13', 'lucas-sierpinski'],
+      ['lem-5.15', 'euler-lasso'],
+      ['we-5.18', 'euler-power-tower'],
+    ],
+    altIds: ['thm-5.1', 'thm-5.10', 'we-5.21'],
+    sourceChecks: [[5, 'l2.1', 'CMI 2010, A5']],
+    crossChapter: { query: 'ch5/l2.2', fallbackCh: 1, expectedCh: 5 },
+  },
+  {
+    chapter: 6,
+    items: CH06_ITEMS,
+    total: 46,
+    bridges: 2,
+    theory: 18,
+    we: 7,
+    l1: 5,
+    l2: 9,
+    l3: 5,
+    pyqs: 6,
+    liveLinks: [
+      ['thm-6.9', 'divisor-tensor'],
+      ['thm-6.10', 'totient-buckets'],
+      ['thm-6.15', 'hasse-divisors'],
+    ],
+    altIds: ['thm-6.10', 'l1.3'],
+    sourceChecks: [
+      [6, 'l2.1', 'ISI UGB 2022, Q5'],
+      [6, 'l2.6', 'CMI 2020, A8'],
+    ],
+    crossChapter: { query: 'ch6/l3.2', fallbackCh: 1, expectedCh: 6 },
+  },
+  {
+    chapter: 7,
+    items: CH07_ITEMS,
+    total: 40,
+    bridges: 1,
+    theory: 12,
+    we: 9,
+    l1: 5,
+    l2: 8,
+    l3: 5,
+    pyqs: 6,
+    extraAidIds: ['l2.1'],
+    liveLinks: [
+      ['thm-7.5', 'hermite-jumps'],
+      ['thm-7.7', 'gauss-hyperbola'],
+      ['thm-7.9', 'dirichlet-hyperbola'],
+      ['thm-7.10', 'beatty-partition'],
+      ['l2.1', 'offset-floor-descent'],
+    ],
+    altIds: ['thm-7.5', 'thm-7.7', 'thm-7.10', 'we-7.15'],
+    sourceChecks: [
+      [7, 'l2.1', 'CMI 2017 B4'],
+      [7, 'l2.6', 'ISI UGA 2024 Q2'],
+    ],
+    crossChapter: { query: 'ch7/l3.4', fallbackCh: 1, expectedCh: 7 },
+  },
+  {
+    chapter: 8,
+    items: CH08_ITEMS,
+    total: 36,
+    bridges: 1,
+    theory: 12,
+    we: 7,
+    l1: 5,
+    l2: 6,
+    l3: 5,
+    pyqs: 4,
+    liveLinks: [
+      ['lem-8.4', 'ultrametric-lock'],
+      ['thm-8.5', 'legendre-kummer'],
+      ['thm-8.6', 'kummer-carries'],
+      ['thm-8.9', 'lte-tower'],
+      ['thm-8.11', 'zsigmondy-birth'],
+    ],
+    altIds: ['thm-8.5', 'we-8.15', 'we-8.18', 'we-8.19'],
+    sourceChecks: [
+      [8, 'l2.1', 'CMI 2014, A6'],
+      [8, 'l2.4', 'ISI 2016 Sample UGA, Q85'],
+    ],
+    crossChapter: { query: 'ch8/l3.3', fallbackCh: 1, expectedCh: 8 },
+  },
+  {
+    chapter: 9,
+    items: CH09_ITEMS,
+    total: 44,
+    bridges: 2,
+    theory: 19,
+    we: 8,
+    l1: 5,
+    l2: 5,
+    l3: 5,
+    pyqs: 5,
+    liveLinks: [
+      ['thm-9.8', 'primitive-root-cycle'],
+      ['thm-9.12', 'qr-mirror-symmetry'],
+      ['lem-9.13', 'gauss-qr-lemma'],
+      ['thm-9.15', 'eisenstein-qr'],
+      ['lem-9.17', 'thue-pigeonhole'],
+    ],
+    altIds: ['we-9.21'],
+    sourceChecks: [
+      [9, 'l2.1', 'ISI UGB 2026, Q4'],
+      [9, 'l2.5', 'ISI 2016 Sample UGA, Q75'],
+    ],
+    crossChapter: { query: 'ch9/l3.3', fallbackCh: 1, expectedCh: 9 },
+  },
+  {
+    chapter: 10,
+    items: CH10_ITEMS,
+    total: 49,
+    bridges: 2,
+    theory: 21,
+    we: 8,
+    l1: 5,
+    l2: 8,
+    l3: 5,
+    pyqs: 8,
+    liveLinks: [
+      ['thm-10.5', 'poly-div-orbit'],
+      ['thm-10.11', 'finite-diff'],
+      ['thm-10.15', 'eisenstein-newton'],
+    ],
+    sourceChecks: [
+      [10, 'l2.1', 'ISI UGB 2019, Q7'],
+      [10, 'l2.2', 'CMI 2014, B2'],
+      [10, 'l2.8', 'ISI UGA 2022, Q6'],
+    ],
+    crossChapter: { query: 'ch10/l3.1', fallbackCh: 1, expectedCh: 10 },
+  },
+  {
+    chapter: 11,
+    items: CH11_ITEMS,
+    total: 64,
+    bridges: 2,
+    theory: 16,
+    we: 8,
+    l1: 5,
+    l2: 29,
+    l3: 4,
+    pyqs: 29,
+    liveLinks: [
+      ['thm-11.4', 'square-squeezing'],
+      ['thm-11.9', 'fermat-descent'],
+      ['thm-11.11', 'vieta-jumping'],
+      ['thm-11.15', 'pell-hyperbola'],
+    ],
+    altIds: ['we-11.19'],
+    sourceChecks: [
+      [11, 'l2.1', 'CMI 2018, A5'],
+      [11, 'l2.5', 'ISI UGB 2026, Q8'],
+      [11, 'l2.15', 'ISI UGA 2021, Q22'],
+      [11, 'l2.24', 'ISI UGA 2024, Q25'],
+      [11, 'l2.29', 'ISI 2016 Sample UGB, Q24'],
+      [11, 'l3.4', 'IMO 1986 / Titu Adv 6'],
+    ],
+    crossChapter: { query: 'ch11/l3.1', fallbackCh: 1, expectedCh: 11 },
+  },
+];
 
-  assert.equal(bridges.length, 2);
-  assert.equal(theory.length, 19);
-  assert.equal(we.length, 7);
-  assert.equal(l1.length, 6);
-  assert.equal(l2.length, 12);
-  assert.equal(l3.length, 5);
-  assert.equal(ch1Pyqs.length, 10);
+for (const spec of CHAPTER_SPECS) {
+  const { chapter, items } = spec;
+  test(
+    `Chapter ${chapter} complete inventory: ${spec.total}/${spec.total} verified items (${spec.bridges} ${spec.bridges === 1 ? 'Bridge' : 'Bridges'} + ${spec.theory} Def/Thm/Lem + ${spec.we} WE + ${spec.l1} L1 + ${spec.l2} L2 + ${spec.l3} L3)`,
+    async () => {
+      assert.equal(items.length, spec.total);
+      assert.equal(ALL_PROOF_ITEMS.filter((it) => it.chapter === chapter).length, spec.total);
 
-  // Verify unique IDs, 3-6 steps, clean step labels, and matching Split-mode step counts on all Ch.1 live proofs
-  const ch1Ids = new Set(CH01_ITEMS.map((it) => it.id));
-  assert.equal(ch1Ids.size, 51);
-  for (const item of CH01_ITEMS) {
-    assert.equal(item.chapter, 1);
-    assert.ok(
-      item.steps.length >= 3 && item.steps.length <= 6,
-      `Expected 3-6 steps on ch1/${item.id}, got ${item.steps.length}`
-    );
-    for (const st of item.steps) {
-      assert.ok(
-        !/[$\\]|_\{|_[a-zA-Z0-9]/.test(st.label),
-        `Raw LaTeX or underscore in step label on ${item.id}: "${st.label}"`
-      );
-    }
-    if (item.mode === 'live') {
-      const mod = await loadRenderer(item);
-      assert.ok(mod, `Missing renderer for ch1/${item.id}`);
+      assert.equal(items.filter((it) => it.kind === 'Bridge').length, spec.bridges);
       assert.equal(
-        mod.steps.length,
-        item.steps.length,
-        `Split-mode step count mismatch on ch1/${item.id}: canvas=${mod.steps.length}, alg=${item.steps.length}`
+        items.filter((it) => it.kind === 'Def' || it.kind === 'Thm' || it.kind === 'Lem').length,
+        spec.theory
       );
-    }
-  }
+      assert.equal(items.filter((it) => it.kind === 'WE').length, spec.we);
+      assert.equal(items.filter((it) => it.kind === 'L1').length, spec.l1);
+      assert.equal(items.filter((it) => it.kind === 'L2').length, spec.l2);
+      assert.equal(items.filter((it) => it.kind === 'L3').length, spec.l3);
+      assert.equal(items.filter((it) => it.isPyq).length, spec.pyqs);
 
-  // Verify LIVE canvas links across Chapter 1 (8 modules)
-  const thm110 = CH01_ITEMS.find((it) => it.id === 'thm-1.10');
-  const thm113 = CH01_ITEMS.find((it) => it.id === 'thm-1.13');
-  const thm115 = CH01_ITEMS.find((it) => it.id === 'thm-1.15');
-  const l29 = CH01_ITEMS.find((it) => it.id === 'l2.9');
-  const l34 = CH01_ITEMS.find((it) => it.id === 'l3.4');
-  assert.ok(thm110 && thm110.mode === 'live' && thm110.liveModuleId === 'euclid-tiling');
-  assert.ok(thm113 && thm113.mode === 'live' && thm113.liveModuleId === 'frobenius-lanes');
-  assert.ok(thm115 && thm115.mode === 'live' && thm115.liveModuleId === 'ideal-ruler');
-  assert.ok(l29 && l29.mode === 'live' && l29.liveModuleId === 'reachability-cone');
-  assert.ok(l34 && l34.mode === 'live' && l34.liveModuleId === 'harmonic-2adic');
-  assert.ok(await loadRenderer(thm110));
-  assert.ok(await loadRenderer(thm113));
-  assert.ok(await loadRenderer(thm115));
-  assert.ok(await loadRenderer(l29));
-  assert.ok(await loadRenderer(l34));
-});
+      assert.equal(new Set(items.map((it) => it.id)).size, spec.total);
 
-test('Chapter 2 complete inventory: 50/50 verified items (2 Bridges + 13 Def/Thm/Lem + 8 WE + 5 L1 + 17 L2 + 5 L3)', async () => {
-  assert.equal(CH02_ITEMS.length, 50);
+      for (const item of items) {
+        assert.equal(item.chapter, chapter);
+        assert.ok(
+          item.steps.length >= 3 && item.steps.length <= 6,
+          `Expected 3-6 steps on ch${chapter}/${item.id}, got ${item.steps.length}`
+        );
+        for (const st of item.steps) {
+          assert.ok(
+            !/[$\\]|_\{|_[a-zA-Z0-9\u0370-\u03ff]/.test(st.label),
+            `Raw LaTeX or underscore in step label on ch${chapter}/${item.id}: "${st.label}"`
+          );
+          assert.ok(st.note.trim().length >= 40, `Thin step note on ch${chapter}/${item.id}: "${st.label}"`);
+        }
+        if (item.mode === 'live') {
+          const mod = await loadRenderer(item);
+          assert.ok(mod, `Missing live ProofModule on ch${chapter}/${item.id}`);
+          assert.equal(
+            item.steps.length,
+            mod.steps.length,
+            `Split-mode step count mismatch on ch${chapter}/${item.id}: canvas=${mod.steps.length}, alg=${item.steps.length}`
+          );
+          for (const mst of mod.steps) {
+            assert.ok(
+              !/[$\\]|_\{|_[a-zA-Z0-9\u0370-\u03ff]/.test(mst.label),
+              `Bad canvas step label on ${mod.id}: "${mst.label}"`
+            );
+          }
+        }
+        if (
+          item.kind === 'Def' ||
+          item.kind === 'Thm' ||
+          item.kind === 'Lem' ||
+          spec.extraAidIds?.includes(item.id)
+        ) {
+          const { item: resolved } = await loadProof(item);
+          assert.ok(
+            resolved.whyItWorks && resolved.toyExample && resolved.quickCheck,
+            `Missing LEARNING_AIDS fields on ch${chapter}/${item.id}`
+          );
+        } else if (item.kind === 'Bridge') {
+          const { item: resolved } = await loadProof(item);
+          assert.ok(resolved.whyItWorks, `Missing whyItWorks on ch${chapter}/${item.id}`);
+        }
+        for (const alt of item.altSolutions || []) {
+          assert.ok(alt.title && alt.title.trim().length > 0, `Missing altSolutions title on ch${chapter}/${item.id}`);
+        }
+        for (const ref of item.refs || []) {
+          assert.ok(findProofItemById(ref, chapter), `Broken ref "${ref}" on ch${chapter}/${item.id}`);
+        }
+      }
 
-  const bridges = CH02_ITEMS.filter((it) => it.kind === 'Bridge');
-  const theory = CH02_ITEMS.filter(
-    (it) => it.kind === 'Def' || it.kind === 'Thm' || it.kind === 'Lem'
-  );
-  const we = CH02_ITEMS.filter((it) => it.kind === 'WE');
-  const l1 = CH02_ITEMS.filter((it) => it.kind === 'L1');
-  const l2 = CH02_ITEMS.filter((it) => it.kind === 'L2');
-  const l3 = CH02_ITEMS.filter((it) => it.kind === 'L3');
-  const ch2Pyqs = CH02_ITEMS.filter((it) => it.isPyq);
+      for (const [itemId, liveModuleId] of spec.liveLinks) {
+        const it = items.find((entry) => entry.id === itemId);
+        assert.ok(it && it.mode === 'live' && it.liveModuleId === liveModuleId, `Missing LIVE link ch${chapter}/${itemId}`);
+        assert.ok(await loadRenderer(it), `Failed loading renderer ${liveModuleId}`);
+        assert.equal(resolveProofItem(chapter, liveModuleId)?.id, itemId);
+      }
 
-  assert.equal(bridges.length, 2);
-  assert.equal(theory.length, 13);
-  assert.equal(we.length, 8);
-  assert.equal(l1.length, 5);
-  assert.equal(l2.length, 17);
-  assert.equal(l3.length, 5);
-  assert.equal(ch2Pyqs.length, 15);
+      for (const altId of spec.altIds || []) {
+        const it = items.find((x) => x.id === altId);
+        assert.ok(it?.altSolutions && it.altSolutions.length >= 1, `Missing altSolutions on ch${chapter}/${altId}`);
+      }
 
-  // Verify unique IDs, 3-6 steps, clean step labels, and matching Split-mode step counts on all Ch.2 live proofs
-  const ids = new Set(CH02_ITEMS.map((it) => it.id));
-  assert.equal(ids.size, 50);
-  for (const item of CH02_ITEMS) {
-    assert.equal(item.chapter, 2);
-    assert.ok(
-      item.steps.length >= 3 && item.steps.length <= 6,
-      `Expected 3-6 steps on ${item.id}, got ${item.steps.length}`
-    );
-    for (const st of item.steps) {
-      assert.ok(
-        !/[$\\]|_\{|_[a-zA-Z0-9]/.test(st.label),
-        `Raw LaTeX or underscore in step label on ch2/${item.id}: "${st.label}"`
-      );
-    }
-    if (item.mode === 'live') {
-      const mod = await loadRenderer(item);
-      assert.ok(mod, `Missing renderer for ch2/${item.id}`);
-      assert.equal(
-        mod.steps.length,
-        item.steps.length,
-        `Split-mode step count mismatch on ch2/${item.id}: canvas=${mod.steps.length}, alg=${item.steps.length}`
-      );
-    }
-  }
+      for (const [targetCh, targetId, expectedSource] of spec.sourceChecks || []) {
+        assert.equal(resolveProofItem(targetCh, targetId)?.source, expectedSource);
+      }
 
-  // Verify LIVE canvas links across Chapter 2 (6 modules)
-  const thm29 = CH02_ITEMS.find((it) => it.id === 'thm-2.9');
-  const thm213 = CH02_ITEMS.find((it) => it.id === 'thm-2.13');
-  const we221 = CH02_ITEMS.find((it) => it.id === 'we-2.21');
-  const l29ch2 = CH02_ITEMS.find((it) => it.id === 'l2.9');
-  const l34ch2 = CH02_ITEMS.find((it) => it.id === 'l3.4');
-  const l35ch2 = CH02_ITEMS.find((it) => it.id === 'l3.5');
-  assert.ok(thm29 && thm29.mode === 'live' && thm29.liveModuleId === 'euclid-primorial');
-  assert.ok(thm213 && thm213.mode === 'live' && thm213.liveModuleId === 'sieve-venn');
-  assert.ok(we221 && we221.mode === 'live' && we221.liveModuleId === 'divisor-involution');
-  assert.ok(l29ch2 && l29ch2.mode === 'live' && l29ch2.liveModuleId === 'mod30-wheel');
-  assert.ok(l34ch2 && l34ch2.mode === 'live' && l34ch2.liveModuleId === 'chebyshev-primorial');
-  assert.ok(l35ch2 && l35ch2.mode === 'live' && l35ch2.liveModuleId === 'divisor-telescope');
-  assert.ok(await loadRenderer(thm29));
-  assert.ok(await loadRenderer(thm213));
-  assert.ok(await loadRenderer(we221));
-  assert.ok(await loadRenderer(l29ch2));
-  assert.ok(await loadRenderer(l34ch2));
-  assert.ok(await loadRenderer(l35ch2));
-  assert.equal(resolveProofItem(2, 'sieve-venn')?.id, 'thm-2.13');
-  assert.equal(resolveProofItem(2, 'euclid-primorial')?.id, 'thm-2.9');
-
-  // Verify Alternative Solutions present on WE 2.19, WE 2.21, WE 2.22, L2.15
-  for (const altId of ['we-2.19', 'we-2.21', 'we-2.22', 'l2.15']) {
-    const it = CH02_ITEMS.find((x) => x.id === altId);
-    assert.ok(it?.altSolutions && it.altSolutions.length >= 1, `Missing altSolutions on ${altId}`);
-  }
-
-  // Verify cross-chapter disambiguation for shared problem IDs (l1.1, l2.1, l3.4)
-  assert.equal(resolveProofItem(1, 'l2.1')?.source, 'CMI 2015 Part A Q3');
-  assert.equal(resolveProofItem(2, 'l2.1')?.source, 'CMI 2010 Part A Q11');
-  assert.equal(findProofItemById('ch1/l3.4', 2)?.chapter, 1);
-  assert.equal(findProofItemById('l1.1', 2)?.chapter, 2);
-});
-
-test('Chapter 3 complete inventory: 50/50 verified items (2 Bridges + 13 Def/Thm/Lem + 9 WE + 5 L1 + 16 L2 + 5 L3)', async () => {
-  assert.equal(CH03_ITEMS.length, 50);
-
-  const bridges = CH03_ITEMS.filter((it) => it.kind === 'Bridge');
-  const theory = CH03_ITEMS.filter(
-    (it) => it.kind === 'Def' || it.kind === 'Thm' || it.kind === 'Lem'
-  );
-  const we = CH03_ITEMS.filter((it) => it.kind === 'WE');
-  const l1 = CH03_ITEMS.filter((it) => it.kind === 'L1');
-  const l2 = CH03_ITEMS.filter((it) => it.kind === 'L2');
-  const l3 = CH03_ITEMS.filter((it) => it.kind === 'L3');
-  const ch3Pyqs = CH03_ITEMS.filter((it) => it.isPyq);
-
-  assert.equal(bridges.length, 2);
-  assert.equal(theory.length, 13);
-  assert.equal(we.length, 9);
-  assert.equal(l1.length, 5);
-  assert.equal(l2.length, 16);
-  assert.equal(l3.length, 5);
-  assert.equal(ch3Pyqs.length, 15);
-
-  // Verify unique IDs, 3-6 steps, clean step labels, and matching Split-mode step counts on all Ch.3 live proofs
-  const ids = new Set(CH03_ITEMS.map((it) => it.id));
-  assert.equal(ids.size, 50);
-  for (const item of CH03_ITEMS) {
-    assert.equal(item.chapter, 3);
-    assert.ok(
-      item.steps.length >= 3 && item.steps.length <= 6,
-      `Expected 3-6 steps on ${item.id}, got ${item.steps.length}`
-    );
-    for (const st of item.steps) {
-      assert.ok(
-        !/[$\\]|_\{|_[a-zA-Z0-9]/.test(st.label),
-        `Raw LaTeX or underscore in step label on ch3/${item.id}: "${st.label}"`
-      );
-    }
-    if (item.mode === 'live') {
-      const mod = await loadRenderer(item);
-      assert.ok(mod, `Missing renderer for ch3/${item.id}`);
-      assert.equal(
-        mod.steps.length,
-        item.steps.length,
-        `Split-mode step count mismatch on ch3/${item.id}: canvas=${mod.steps.length}, alg=${item.steps.length}`
-      );
-    }
-  }
-
-  // Verify LIVE canvas links across Chapter 3 (7 modules)
-  const thm38 = CH03_ITEMS.find((it) => it.id === 'thm-3.8');
-  const thm39 = CH03_ITEMS.find((it) => it.id === 'thm-3.9');
-  const we322 = CH03_ITEMS.find((it) => it.id === 'we-3.22');
-  const l213ch3 = CH03_ITEMS.find((it) => it.id === 'l2.13');
-  const l215ch3 = CH03_ITEMS.find((it) => it.id === 'l2.15');
-  const l34ch3 = CH03_ITEMS.find((it) => it.id === 'l3.4');
-  const l35ch3 = CH03_ITEMS.find((it) => it.id === 'l3.5');
-  assert.ok(thm38 && thm38.mode === 'live' && thm38.liveModuleId === 'mod13-cycle');
-  assert.ok(thm39 && thm39.mode === 'live' && thm39.liveModuleId === 'digit-sum-carry');
-  assert.ok(we322 && we322.mode === 'live' && we322.liveModuleId === 'pandigital-repunit');
-  assert.ok(l213ch3 && l213ch3.mode === 'live' && l213ch3.liveModuleId === 'josephus-circle');
-  assert.ok(l215ch3 && l215ch3.mode === 'live' && l215ch3.liveModuleId === 'repeating-block-power');
-  assert.ok(l34ch3 && l34ch3.mode === 'live' && l34ch3.liveModuleId === 'balanced-ternary-scale');
-  assert.ok(l35ch3 && l35ch3.mode === 'live' && l35ch3.liveModuleId === 'greedy-ap-base');
-  assert.ok(await loadRenderer(thm38));
-  assert.ok(await loadRenderer(thm39));
-  assert.ok(await loadRenderer(we322));
-  assert.ok(await loadRenderer(l213ch3));
-  assert.ok(await loadRenderer(l215ch3));
-  assert.ok(await loadRenderer(l34ch3));
-  assert.ok(await loadRenderer(l35ch3));
-  assert.equal(resolveProofItem(3, 'mod13-cycle')?.id, 'thm-3.8');
-  assert.equal(resolveProofItem(3, 'digit-sum-carry')?.id, 'thm-3.9');
-
-  // Verify Alternative Solutions present on WE 3.17 and L2.7
-  for (const altId of ['we-3.17', 'l2.7']) {
-    const it = CH03_ITEMS.find((x) => x.id === altId);
-    assert.ok(it?.altSolutions && it.altSolutions.length >= 1, `Missing altSolutions on ${altId}`);
-  }
-
-  // Verify cross-chapter disambiguation for shared problem IDs across Ch.1, Ch.2, Ch.3
-  assert.equal(resolveProofItem(3, 'l2.1')?.source, 'ISI UGB 2021, Q3');
-  assert.equal(findProofItemById('ch3/l2.7', 1)?.chapter, 3);
-  assert.equal(findProofItemById('l1.1', 3)?.chapter, 3);
-});
-
-test('Chapter 4 complete inventory: 49/49 verified items (2 Bridges + 16 Def/Thm/Lem + 7 WE + 6 L1 + 13 L2 + 5 L3)', async () => {
-  assert.equal(CH04_ITEMS.length, 49);
-
-  const bridges = CH04_ITEMS.filter((it) => it.kind === 'Bridge');
-  const theory = CH04_ITEMS.filter(
-    (it) => it.kind === 'Def' || it.kind === 'Thm' || it.kind === 'Lem'
-  );
-  const we = CH04_ITEMS.filter((it) => it.kind === 'WE');
-  const l1 = CH04_ITEMS.filter((it) => it.kind === 'L1');
-  const l2 = CH04_ITEMS.filter((it) => it.kind === 'L2');
-  const l3 = CH04_ITEMS.filter((it) => it.kind === 'L3');
-  const ch4Pyqs = CH04_ITEMS.filter((it) => it.isPyq);
-
-  assert.equal(bridges.length, 2);
-  assert.equal(theory.length, 16);
-  assert.equal(we.length, 7);
-  assert.equal(l1.length, 6);
-  assert.equal(l2.length, 13);
-  assert.equal(l3.length, 5);
-  assert.equal(ch4Pyqs.length, 11);
-
-  // Verify unique IDs within Chapter 4 and 3-6 steps on every item
-  const ids = new Set(CH04_ITEMS.map((it) => it.id));
-  assert.equal(ids.size, 49);
-  for (const item of CH04_ITEMS) {
-    assert.equal(item.chapter, 4);
-    assert.ok(
-      item.steps.length >= 3 && item.steps.length <= 6,
-      `Expected 3-6 steps on ${item.id}, got ${item.steps.length}`
-    );
-    for (const st of item.steps) {
-      assert.ok(!/[$\\]|_\{|_[a-zA-Z0-9]/.test(st.label), `Raw LaTeX or underscore in step label on ${item.id}: "${st.label}"`);
-      assert.ok(st.note.trim().length >= 75, `Thin step note on ch4/${item.id}`);
-    }
-    if (item.mode === 'live' && item.liveModuleId) {
-      const mod = await loadRenderer(item);
-      assert.ok(mod, `Missing LIVE module for ch4/${item.id}`);
-      assert.equal(mod.steps.length, item.steps.length, `Split-mode step count mismatch on ch4/${item.id}`);
-      for (const mst of mod.steps) {
-        assert.ok(!/[$\\]|_\{|_[a-zA-Z0-9]/.test(mst.label), `Bad canvas step label on ${mod.id}: "${mst.label}"`);
+      if (spec.crossChapter) {
+        assert.equal(
+          findProofItemById(spec.crossChapter.query, spec.crossChapter.fallbackCh)?.chapter,
+          spec.crossChapter.expectedCh
+        );
+        assert.equal(findProofItemById('l1.1', chapter)?.chapter, chapter);
       }
     }
-    if (item.kind === 'Def' || item.kind === 'Thm' || item.kind === 'Lem' || item.id === 'l3.3') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks && resolved.toyExample && resolved.quickCheck, `Missing LEARNING_AIDS fields on ch4/${item.id}`);
-    } else if (item.kind === 'Bridge') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks, `Missing whyItWorks on ch4/${item.id}`);
-    }
-  }
-
-  // Verify LIVE canvas links on Thm 4.7, Lem 4.9, Thm 4.16 (hensel-lifting), and L3.3 (crt-lattice-block)
-  const thm47 = CH04_ITEMS.find((it) => it.id === 'thm-4.7');
-  const lem49 = CH04_ITEMS.find((it) => it.id === 'lem-4.9');
-  const thm416 = CH04_ITEMS.find((it) => it.id === 'thm-4.16');
-  const l33ch4 = CH04_ITEMS.find((it) => it.id === 'l3.3');
-  assert.ok(thm47 && thm47.mode === 'live' && thm47.liveModuleId === 'crt-grid');
-  assert.ok(lem49 && lem49.mode === 'live' && lem49.liveModuleId === 'equal-sets-map');
-  assert.ok(thm416 && thm416.mode === 'live' && thm416.liveModuleId === 'hensel-lifting');
-  assert.ok(l33ch4 && l33ch4.mode === 'live' && l33ch4.liveModuleId === 'crt-lattice-block');
-  assert.equal(resolveProofItem(4, 'crt-grid')?.id, 'thm-4.7');
-  assert.equal(resolveProofItem(4, 'equal-sets-map')?.id, 'lem-4.9');
-  assert.equal(resolveProofItem(4, 'hensel-lifting')?.id, 'thm-4.16');
-  assert.equal(resolveProofItem(4, 'crt-lattice-block')?.id, 'l3.3');
-
-  // Verify Alternative Solutions present on L2.2 and L2.10
-  for (const altId of ['l2.2', 'l2.10']) {
-    const it = CH04_ITEMS.find((x) => x.id === altId);
-    assert.ok(it?.altSolutions && it.altSolutions.length >= 1, `Missing altSolutions on ${altId}`);
-  }
-
-  // Verify cross-chapter disambiguation for shared problem IDs across Ch.1-Ch.4
-  assert.equal(resolveProofItem(4, 'l2.1')?.source, 'CMI 2021, Problem A2');
-  assert.equal(findProofItemById('ch4/l2.2', 1)?.chapter, 4);
-  assert.equal(findProofItemById('l1.1', 4)?.chapter, 4);
-});
-
-test('Chapter 5 complete inventory: 47/47 verified items (2 Bridges + 18 Def/Thm/Lem + 7 WE + 5 L1 + 10 L2 + 5 L3)', async () => {
-  assert.equal(CH05_ITEMS.length, 47);
-
-  const bridges = CH05_ITEMS.filter((it) => it.kind === 'Bridge');
-  const theory = CH05_ITEMS.filter(
-    (it) => it.kind === 'Def' || it.kind === 'Thm' || it.kind === 'Lem'
   );
-  const we = CH05_ITEMS.filter((it) => it.kind === 'WE');
-  const l1 = CH05_ITEMS.filter((it) => it.kind === 'L1');
-  const l2 = CH05_ITEMS.filter((it) => it.kind === 'L2');
-  const l3 = CH05_ITEMS.filter((it) => it.kind === 'L3');
-  const ch5Pyqs = CH05_ITEMS.filter((it) => it.isPyq);
-
-  assert.equal(bridges.length, 2);
-  assert.equal(theory.length, 18);
-  assert.equal(we.length, 7);
-  assert.equal(l1.length, 5);
-  assert.equal(l2.length, 10);
-  assert.equal(l3.length, 5);
-  assert.equal(ch5Pyqs.length, 7);
-
-  // Verify unique IDs within Chapter 5, 3-6 steps on every item, and clean Unicode step labels
-  const ids = new Set(CH05_ITEMS.map((it) => it.id));
-  assert.equal(ids.size, 47);
-  assert.ok(ids.has('thm-5.17'));
-  assert.ok(ids.has('thm-5.18'));
-  for (const item of CH05_ITEMS) {
-    assert.equal(item.chapter, 5);
-    assert.ok(
-      item.steps.length >= 3 && item.steps.length <= 6,
-      `Expected 3-6 steps on ${item.id}, got ${item.steps.length}`
-    );
-    for (const st of item.steps) {
-      assert.ok(!/[$\\]|_\{|_[a-zA-Z0-9]/.test(st.label), `Raw LaTeX or underscore in step label on ${item.id}: "${st.label}"`);
-      assert.ok(st.note.trim().length >= 75, `Thin step note on ch5/${item.id}`);
-    }
-    if (item.mode === 'live' && item.liveModuleId) {
-      const mod = await loadRenderer(item);
-      assert.ok(mod, `Missing LIVE module for ch5/${item.id}`);
-      assert.equal(mod.steps.length, item.steps.length, `Split-mode step count mismatch on ch5/${item.id}`);
-      for (const mst of mod.steps) {
-        assert.ok(!/[$\\]|_\{|_[a-zA-Z0-9]/.test(mst.label), `Bad canvas step label on ${mod.id}: "${mst.label}"`);
-      }
-    }
-    if (item.kind === 'Def' || item.kind === 'Thm' || item.kind === 'Lem' || item.id === 'we-5.18') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks && resolved.toyExample && resolved.quickCheck, `Missing LEARNING_AIDS fields on ch5/${item.id}`);
-    } else if (item.kind === 'Bridge') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks, `Missing whyItWorks on ch5/${item.id}`);
-    }
-  }
-
-  // Verify LIVE canvas links on Thm 5.3, Thm 5.4, Thm 5.13, Lem 5.15, and WE 5.18
-  const thm53 = CH05_ITEMS.find((it) => it.id === 'thm-5.3');
-  const thm54 = CH05_ITEMS.find((it) => it.id === 'thm-5.4');
-  const thm513 = CH05_ITEMS.find((it) => it.id === 'thm-5.13');
-  const we518 = CH05_ITEMS.find((it) => it.id === 'we-5.18');
-  assert.ok(thm53 && thm53.mode === 'live' && thm53.liveModuleId === 'korselt-filter');
-  assert.ok(thm54 && thm54.mode === 'live' && thm54.liveModuleId === 'wilson-wheel');
-  assert.ok(thm513 && thm513.mode === 'live' && thm513.liveModuleId === 'lucas-sierpinski');
-  assert.ok(we518 && we518.mode === 'live' && we518.liveModuleId === 'euler-power-tower');
-  assert.equal(resolveProofItem(5, 'korselt-filter')?.id, 'thm-5.3');
-  assert.equal(resolveProofItem(5, 'wilson-wheel')?.id, 'thm-5.4');
-  assert.equal(resolveProofItem(5, 'lucas-sierpinski')?.id, 'thm-5.13');
-  assert.equal(resolveProofItem(5, 'euler-power-tower')?.id, 'we-5.18');
-
-  // Verify Alternative Solutions present on Thm 5.1, Thm 5.10, and WE 5.21
-  for (const altId of ['thm-5.1', 'thm-5.10', 'we-5.21']) {
-    const it = CH05_ITEMS.find((x) => x.id === altId);
-    assert.ok(it?.altSolutions && it.altSolutions.length >= 1, `Missing altSolutions on ${altId}`);
-  }
-
-  // Verify cross-chapter disambiguation for shared problem IDs across Ch.1-Ch.5
-  assert.equal(resolveProofItem(5, 'l2.1')?.source, 'CMI 2010, A5');
-  assert.equal(findProofItemById('ch5/l2.2', 1)?.chapter, 5);
-  assert.equal(findProofItemById('l1.1', 5)?.chapter, 5);
-});
-
-test('Chapter 6 complete inventory: 46/46 verified items (2 Bridges + 18 Def/Thm/Lem + 7 WE + 5 L1 + 9 L2 + 5 L3)', async () => {
-  assert.equal(CH06_ITEMS.length, 46);
-  assert.equal(ALL_PROOF_ITEMS.filter((it) => it.chapter === 6).length, 46);
-
-  const bridges = CH06_ITEMS.filter((it) => it.kind === 'Bridge');
-  const theory = CH06_ITEMS.filter(
-    (it) => it.kind === 'Def' || it.kind === 'Thm' || it.kind === 'Lem'
-  );
-  const we = CH06_ITEMS.filter((it) => it.kind === 'WE');
-  const l1 = CH06_ITEMS.filter((it) => it.kind === 'L1');
-  const l2 = CH06_ITEMS.filter((it) => it.kind === 'L2');
-  const l3 = CH06_ITEMS.filter((it) => it.kind === 'L3');
-  const ch6Pyqs = CH06_ITEMS.filter((it) => it.isPyq);
-
-  assert.equal(bridges.length, 2);
-  assert.equal(theory.length, 18);
-  assert.equal(we.length, 7);
-  assert.equal(l1.length, 5);
-  assert.equal(l2.length, 9);
-  assert.equal(l3.length, 5);
-  assert.equal(ch6Pyqs.length, 6);
-
-  // Verify unique IDs within Chapter 6, 3-6 steps on every item, and clean Unicode step labels
-  const ids = new Set(CH06_ITEMS.map((it) => it.id));
-  assert.equal(ids.size, 46);
-  assert.ok(ids.has('thm-6.17'));
-  assert.ok(ids.has('thm-6.18'));
-  for (const item of CH06_ITEMS) {
-    assert.equal(item.chapter, 6);
-    assert.ok(
-      item.steps.length >= 3 && item.steps.length <= 6,
-      `Expected 3-6 steps on ${item.id}, got ${item.steps.length}`
-    );
-    for (const st of item.steps) {
-      assert.ok(!/[$\\]|_\{|_[a-zA-Z0-9]/.test(st.label), `Raw LaTeX or underscore in step label on ${item.id}: "${st.label}"`);
-      assert.ok(st.note.trim().length >= 75, `Thin step note on ch6/${item.id}`);
-    }
-    if (item.mode === 'live' && item.liveModuleId) {
-      const mod = await loadRenderer(item);
-      assert.ok(mod, `Missing LIVE module for ch6/${item.id}`);
-      assert.equal(mod.steps.length, item.steps.length, `Split-mode step count mismatch on ch6/${item.id}`);
-      for (const mst of mod.steps) {
-        assert.ok(!/[$\\]|_\{|_[a-zA-Z0-9]/.test(mst.label), `Bad canvas step label on ${mod.id}: "${mst.label}"`);
-      }
-    }
-    if (item.kind === 'Def' || item.kind === 'Thm' || item.kind === 'Lem') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks && resolved.toyExample && resolved.quickCheck, `Missing LEARNING_AIDS fields on ch6/${item.id}`);
-    } else if (item.kind === 'Bridge') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks, `Missing whyItWorks on ch6/${item.id}`);
-    }
-  }
-
-  // Verify LIVE canvas links on Thm 6.9 (divisor-tensor), Thm 6.10 (totient-buckets), Thm 6.15 (hasse-divisors)
-  const thm69 = CH06_ITEMS.find((it) => it.id === 'thm-6.9');
-  const thm610 = CH06_ITEMS.find((it) => it.id === 'thm-6.10');
-  const thm615 = CH06_ITEMS.find((it) => it.id === 'thm-6.15');
-  assert.ok(thm69 && thm69.mode === 'live' && thm69.liveModuleId === 'divisor-tensor');
-  assert.ok(thm610 && thm610.mode === 'live' && thm610.liveModuleId === 'totient-buckets');
-  assert.ok(thm615 && thm615.mode === 'live' && thm615.liveModuleId === 'hasse-divisors');
-  assert.equal(resolveProofItem(6, 'divisor-tensor')?.id, 'thm-6.9');
-  assert.equal(resolveProofItem(6, 'totient-buckets')?.id, 'thm-6.10');
-  assert.equal(resolveProofItem(6, 'hasse-divisors')?.id, 'thm-6.15');
-
-  // Verify Alternative Solutions present on Thm 6.10 and L1.3
-  for (const altId of ['thm-6.10', 'l1.3']) {
-    const it = CH06_ITEMS.find((x) => x.id === altId);
-    assert.ok(it?.altSolutions && it.altSolutions.length >= 1, `Missing altSolutions on ${altId}`);
-  }
-
-  // Verify cross-chapter disambiguation for shared problem IDs across Ch.1-Ch.6
-  assert.equal(resolveProofItem(6, 'l2.1')?.source, 'ISI UGB 2022, Q5');
-  assert.equal(resolveProofItem(6, 'l2.6')?.source, 'CMI 2020, A8');
-  assert.equal(findProofItemById('ch6/l3.2', 1)?.chapter, 6);
-  assert.equal(findProofItemById('l1.1', 6)?.chapter, 6);
-});
-
-test('Chapter 7 complete inventory: 40/40 verified items (1 Bridge + 12 Def/Thm/Lem + 9 WE + 5 L1 + 8 L2 + 5 L3)', async () => {
-  assert.equal(CH07_ITEMS.length, 40);
-
-  const bridges = CH07_ITEMS.filter((it) => it.kind === 'Bridge');
-  const theory = CH07_ITEMS.filter(
-    (it) => it.kind === 'Def' || it.kind === 'Thm' || it.kind === 'Lem'
-  );
-  const we = CH07_ITEMS.filter((it) => it.kind === 'WE');
-  const l1 = CH07_ITEMS.filter((it) => it.kind === 'L1');
-  const l2 = CH07_ITEMS.filter((it) => it.kind === 'L2');
-  const l3 = CH07_ITEMS.filter((it) => it.kind === 'L3');
-  const ch7Pyqs = CH07_ITEMS.filter((it) => it.isPyq);
-
-  assert.equal(bridges.length, 1);
-  assert.equal(theory.length, 12);
-  assert.equal(we.length, 9);
-  assert.equal(l1.length, 5);
-  assert.equal(l2.length, 8);
-  assert.equal(l3.length, 5);
-  assert.equal(ch7Pyqs.length, 6);
-
-  // Verify unique IDs within Chapter 7, 3-6 steps, and clean plain-text step labels
-  const ids = new Set(CH07_ITEMS.map((it) => it.id));
-  assert.equal(ids.size, 40);
-  assert.ok(ids.has('thm-7.12'));
-  for (const item of CH07_ITEMS) {
-    assert.equal(item.chapter, 7);
-    assert.ok(
-      item.steps.length >= 3 && item.steps.length <= 6,
-      `Expected 3-6 steps on ${item.id}, got ${item.steps.length}`
-    );
-    for (const st of item.steps) {
-      assert.ok(
-        !/[$\\]|_\{|_[a-zA-Z0-9]/.test(st.label),
-        `Raw LaTeX or underscore in step label on ${item.id}: "${st.label}"`
-      );
-      assert.ok(st.note.trim().length >= 75, `Thin step note on ch7/${item.id}`);
-    }
-    if (item.mode === 'live' && item.liveModuleId) {
-      const mod = await loadRenderer(item);
-      assert.ok(mod, `Missing LIVE module for ch7/${item.id}`);
-      assert.equal(mod.steps.length, item.steps.length, `Split-mode step count mismatch on ch7/${item.id}`);
-      for (const mst of mod.steps) {
-        assert.ok(!/[$\\]|_\{|_[a-zA-Z0-9]/.test(mst.label), `Bad canvas step label on ${mod.id}: "${mst.label}"`);
-      }
-    }
-    if (item.kind === 'Def' || item.kind === 'Thm' || item.kind === 'Lem' || item.id === 'l2.1') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks && resolved.toyExample && resolved.quickCheck, `Missing LEARNING_AIDS fields on ch7/${item.id}`);
-    } else if (item.kind === 'Bridge') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks, `Missing whyItWorks on ch7/${item.id}`);
-    }
-  }
-
-  // Verify LIVE canvas links on Thm 7.5, Thm 7.7, Thm 7.9, Thm 7.10, and L2.1
-  const thm75 = CH07_ITEMS.find((it) => it.id === 'thm-7.5');
-  const thm77 = CH07_ITEMS.find((it) => it.id === 'thm-7.7');
-  const thm79 = CH07_ITEMS.find((it) => it.id === 'thm-7.9');
-  const thm710 = CH07_ITEMS.find((it) => it.id === 'thm-7.10');
-  const l21ch7 = CH07_ITEMS.find((it) => it.id === 'l2.1');
-  assert.ok(thm75 && thm75.mode === 'live' && thm75.liveModuleId === 'hermite-jumps');
-  assert.ok(thm77 && thm77.mode === 'live' && thm77.liveModuleId === 'gauss-hyperbola');
-  assert.ok(thm79 && thm79.mode === 'live' && thm79.liveModuleId === 'dirichlet-hyperbola');
-  assert.ok(thm710 && thm710.mode === 'live' && thm710.liveModuleId === 'beatty-partition');
-  assert.ok(l21ch7 && l21ch7.mode === 'live' && l21ch7.liveModuleId === 'offset-floor-descent');
-  assert.equal(resolveProofItem(7, 'hermite-jumps')?.id, 'thm-7.5');
-  assert.equal(resolveProofItem(7, 'gauss-hyperbola')?.id, 'thm-7.7');
-  assert.equal(resolveProofItem(7, 'dirichlet-hyperbola')?.id, 'thm-7.9');
-  assert.equal(resolveProofItem(7, 'beatty-partition')?.id, 'thm-7.10');
-  assert.equal(resolveProofItem(7, 'offset-floor-descent')?.id, 'l2.1');
-
-  // Verify Alternative Solutions present on Thm 7.5, Thm 7.7, Thm 7.10, and WE 7.15
-  for (const altId of ['thm-7.5', 'thm-7.7', 'thm-7.10', 'we-7.15']) {
-    const it = CH07_ITEMS.find((x) => x.id === altId);
-    assert.ok(it?.altSolutions && it.altSolutions.length >= 1, `Missing altSolutions on ${altId}`);
-  }
-
-  // Verify cross-chapter disambiguation for shared problem IDs across Ch.1-Ch.7
-  assert.equal(resolveProofItem(7, 'l2.1')?.source, 'CMI 2017 B4');
-  assert.equal(resolveProofItem(7, 'l2.6')?.source, 'ISI UGA 2024 Q2');
-  assert.equal(findProofItemById('ch7/l3.4', 1)?.chapter, 7);
-  assert.equal(findProofItemById('l1.1', 7)?.chapter, 7);
-});
-
-test('Chapter 8 complete inventory: 36/36 verified items (1 Bridge + 12 Def/Thm/Lem + 7 WE + 5 L1 + 6 L2 + 5 L3)', async () => {
-  assert.equal(CH08_ITEMS.length, 36);
-
-  const bridges = CH08_ITEMS.filter((it) => it.kind === 'Bridge');
-  const theory = CH08_ITEMS.filter(
-    (it) => it.kind === 'Def' || it.kind === 'Thm' || it.kind === 'Lem'
-  );
-  const we = CH08_ITEMS.filter((it) => it.kind === 'WE');
-  const l1 = CH08_ITEMS.filter((it) => it.kind === 'L1');
-  const l2 = CH08_ITEMS.filter((it) => it.kind === 'L2');
-  const l3 = CH08_ITEMS.filter((it) => it.kind === 'L3');
-  const ch8Pyqs = CH08_ITEMS.filter((it) => it.isPyq);
-
-  assert.equal(bridges.length, 1);
-  assert.equal(theory.length, 12);
-  assert.equal(we.length, 7);
-  assert.equal(l1.length, 5);
-  assert.equal(l2.length, 6);
-  assert.equal(l3.length, 5);
-  assert.equal(ch8Pyqs.length, 4);
-
-  // Verify unique IDs within Chapter 8, 3-6 steps, and clean plain-text step labels
-  const ids = new Set(CH08_ITEMS.map((it) => it.id));
-  assert.equal(ids.size, 36);
-  assert.ok(ids.has('thm-8.13'));
-  for (const item of CH08_ITEMS) {
-    assert.equal(item.chapter, 8);
-    assert.ok(
-      item.steps.length >= 3 && item.steps.length <= 6,
-      `Expected 3-6 steps on ${item.id}, got ${item.steps.length}`
-    );
-    for (const st of item.steps) {
-      assert.ok(
-        !/[$\\]|_\{|_[a-zA-Z0-9]/.test(st.label),
-        `Raw LaTeX or underscore in step label on ${item.id}: "${st.label}"`
-      );
-      assert.ok(st.note.trim().length >= 75, `Thin step note on ch8/${item.id}`);
-    }
-    if (item.mode === 'live' && item.liveModuleId) {
-      const mod = await loadRenderer(item);
-      assert.ok(mod, `Missing LIVE module for ch8/${item.id}`);
-      assert.equal(mod.steps.length, item.steps.length, `Split-mode step count mismatch on ch8/${item.id}`);
-      for (const mst of mod.steps) {
-        assert.ok(!/[$\\]|_\{|_[a-zA-Z0-9]/.test(mst.label), `Bad canvas step label on ${mod.id}: "${mst.label}"`);
-      }
-    }
-    if (item.kind === 'Def' || item.kind === 'Thm' || item.kind === 'Lem') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks && resolved.toyExample && resolved.quickCheck, `Missing LEARNING_AIDS fields on ch8/${item.id}`);
-    } else if (item.kind === 'Bridge') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks, `Missing whyItWorks on ch8/${item.id}`);
-    }
-  }
-
-  // Verify LIVE canvas links on Lem 8.4, Thm 8.5, Thm 8.6, Thm 8.9, and Thm 8.11
-  const lem84 = CH08_ITEMS.find((it) => it.id === 'lem-8.4');
-  const thm85 = CH08_ITEMS.find((it) => it.id === 'thm-8.5');
-  const thm86 = CH08_ITEMS.find((it) => it.id === 'thm-8.6');
-  const thm89 = CH08_ITEMS.find((it) => it.id === 'thm-8.9');
-  const thm811 = CH08_ITEMS.find((it) => it.id === 'thm-8.11');
-  assert.ok(lem84 && lem84.mode === 'live' && lem84.liveModuleId === 'ultrametric-lock');
-  assert.ok(thm85 && thm85.mode === 'live' && thm85.liveModuleId === 'legendre-kummer');
-  assert.ok(thm86 && thm86.mode === 'live' && thm86.liveModuleId === 'kummer-carries');
-  assert.ok(thm89 && thm89.mode === 'live' && thm89.liveModuleId === 'lte-tower');
-  assert.ok(thm811 && thm811.mode === 'live' && thm811.liveModuleId === 'zsigmondy-birth');
-  assert.equal(resolveProofItem(8, 'ultrametric-lock')?.id, 'lem-8.4');
-  assert.equal(resolveProofItem(8, 'legendre-kummer')?.id, 'thm-8.5');
-  assert.equal(resolveProofItem(8, 'kummer-carries')?.id, 'thm-8.6');
-  assert.equal(resolveProofItem(8, 'lte-tower')?.id, 'thm-8.9');
-  assert.equal(resolveProofItem(8, 'zsigmondy-birth')?.id, 'thm-8.11');
-
-  // Verify Alternative Solutions present on Thm 8.5, WE 8.15, WE 8.18, and WE 8.19
-  for (const altId of ['thm-8.5', 'we-8.15', 'we-8.18', 'we-8.19']) {
-    const it = CH08_ITEMS.find((x) => x.id === altId);
-    assert.ok(it?.altSolutions && it.altSolutions.length >= 1, `Missing altSolutions on ${altId}`);
-  }
-
-  // Verify cross-chapter disambiguation for shared problem IDs across Ch.1-Ch.8
-  assert.equal(resolveProofItem(8, 'l2.1')?.source, 'CMI 2014, A6');
-  assert.equal(resolveProofItem(8, 'l2.4')?.source, 'ISI 2016 Sample UGA, Q85');
-  assert.equal(findProofItemById('ch8/l3.3', 1)?.chapter, 8);
-  assert.equal(findProofItemById('l1.1', 8)?.chapter, 8);
-});
-
-test('Chapter 9 complete inventory: 44/44 verified items (2 Bridges + 19 Def/Thm/Lem + 8 WE + 5 L1 + 5 L2 + 5 L3)', async () => {
-  assert.equal(CH09_ITEMS.length, 44);
-
-  const bridges = CH09_ITEMS.filter((it) => it.kind === 'Bridge');
-  const theory = CH09_ITEMS.filter(
-    (it) => it.kind === 'Def' || it.kind === 'Thm' || it.kind === 'Lem'
-  );
-  const we = CH09_ITEMS.filter((it) => it.kind === 'WE');
-  const l1 = CH09_ITEMS.filter((it) => it.kind === 'L1');
-  const l2 = CH09_ITEMS.filter((it) => it.kind === 'L2');
-  const l3 = CH09_ITEMS.filter((it) => it.kind === 'L3');
-  const ch9Pyqs = CH09_ITEMS.filter((it) => it.isPyq);
-
-  assert.equal(bridges.length, 2);
-  assert.equal(theory.length, 19);
-  assert.equal(we.length, 8);
-  assert.equal(l1.length, 5);
-  assert.equal(l2.length, 5);
-  assert.equal(l3.length, 5);
-  assert.equal(ch9Pyqs.length, 5);
-
-  // Verify unique IDs within Chapter 9, 3-6 steps, clean step labels, and valid altSolutions titles
-  const ids = new Set(CH09_ITEMS.map((it) => it.id));
-  assert.equal(ids.size, 44);
-  assert.ok(ids.has('thm-9.20'));
-  for (const item of CH09_ITEMS) {
-    assert.equal(item.chapter, 9);
-    assert.ok(
-      item.steps.length >= 3 && item.steps.length <= 6,
-      `Expected 3-6 steps on ${item.id}, got ${item.steps.length}`
-    );
-    for (const st of item.steps) {
-      assert.ok(
-        !/[$\\]|_\{|_[a-zA-Z0-9]/.test(st.label),
-        `Raw LaTeX or underscore in step label on ${item.id}: "${st.label}"`
-      );
-      assert.ok(st.note.trim().length >= 75, `Thin step note on ch9/${item.id}`);
-    }
-    if (item.mode === 'live' && item.liveModuleId) {
-      const mod = await loadRenderer(item);
-      assert.ok(mod, `Missing LIVE module for ch9/${item.id}`);
-      assert.equal(mod.steps.length, item.steps.length, `Split-mode step count mismatch on ch9/${item.id}`);
-      for (const mst of mod.steps) {
-        assert.ok(!/[$\\]|_\{|_[a-zA-Z0-9]/.test(mst.label), `Bad canvas step label on ${mod.id}: "${mst.label}"`);
-      }
-    }
-    if (item.kind === 'Def' || item.kind === 'Thm' || item.kind === 'Lem') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks && resolved.toyExample && resolved.quickCheck, `Missing LEARNING_AIDS fields on ch9/${item.id}`);
-    } else if (item.kind === 'Bridge') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks, `Missing whyItWorks on ch9/${item.id}`);
-    }
-    for (const alt of item.altSolutions || []) {
-      assert.ok(alt.title && alt.title.trim().length > 0, `Missing altSolutions title on ${item.id}`);
-    }
-  }
-
-  // Verify LIVE canvas links on Thm 9.8, Thm 9.12, Lem 9.13, Thm 9.15, and Lem 9.17
-  const thm98 = CH09_ITEMS.find((it) => it.id === 'thm-9.8');
-  const thm912 = CH09_ITEMS.find((it) => it.id === 'thm-9.12');
-  const lem913 = CH09_ITEMS.find((it) => it.id === 'lem-9.13');
-  const thm915 = CH09_ITEMS.find((it) => it.id === 'thm-9.15');
-  const lem917 = CH09_ITEMS.find((it) => it.id === 'lem-9.17');
-  assert.ok(thm98 && thm98.mode === 'live' && thm98.liveModuleId === 'primitive-root-cycle');
-  assert.ok(thm912 && thm912.mode === 'live' && thm912.liveModuleId === 'qr-mirror-symmetry');
-  assert.ok(lem913 && lem913.mode === 'live' && lem913.liveModuleId === 'gauss-qr-lemma');
-  assert.ok(thm915 && thm915.mode === 'live' && thm915.liveModuleId === 'eisenstein-qr');
-  assert.ok(lem917 && lem917.mode === 'live' && lem917.liveModuleId === 'thue-pigeonhole');
-  assert.equal(resolveProofItem(9, 'primitive-root-cycle')?.id, 'thm-9.8');
-  assert.equal(resolveProofItem(9, 'qr-mirror-symmetry')?.id, 'thm-9.12');
-  assert.equal(resolveProofItem(9, 'gauss-qr-lemma')?.id, 'lem-9.13');
-  assert.equal(resolveProofItem(9, 'eisenstein-qr')?.id, 'thm-9.15');
-  assert.equal(resolveProofItem(9, 'thue-pigeonhole')?.id, 'lem-9.17');
-
-  // Verify Alternative Solution present on WE 9.21
-  const we921 = CH09_ITEMS.find((x) => x.id === 'we-9.21');
-  assert.ok(we921?.altSolutions && we921.altSolutions.length >= 1, 'Missing altSolutions on we-9.21');
-
-  // Verify cross-chapter disambiguation for shared problem IDs across Ch.1-Ch.9
-  assert.equal(resolveProofItem(9, 'l2.1')?.source, 'ISI UGB 2026, Q4');
-  assert.equal(resolveProofItem(9, 'l2.5')?.source, 'ISI 2016 Sample UGA, Q75');
-  assert.equal(findProofItemById('ch9/l3.3', 1)?.chapter, 9);
-  assert.equal(findProofItemById('l1.1', 9)?.chapter, 9);
-});
-
-test('Chapter 10 complete inventory: 49/49 verified items (2 Bridges + 21 Def/Thm/Lem + 8 WE + 5 L1 + 8 L2 + 5 L3)', async () => {
-  assert.equal(CH10_ITEMS.length, 49);
-  assert.equal(ALL_PROOF_ITEMS.filter((it) => it.chapter === 10).length, 49);
-
-  const bridges = CH10_ITEMS.filter((it) => it.kind === 'Bridge');
-  const theory = CH10_ITEMS.filter(
-    (it) => it.kind === 'Def' || it.kind === 'Thm' || it.kind === 'Lem'
-  );
-  const we = CH10_ITEMS.filter((it) => it.kind === 'WE');
-  const l1 = CH10_ITEMS.filter((it) => it.kind === 'L1');
-  const l2 = CH10_ITEMS.filter((it) => it.kind === 'L2');
-  const l3 = CH10_ITEMS.filter((it) => it.kind === 'L3');
-  const ch10Pyqs = CH10_ITEMS.filter((it) => it.isPyq);
-
-  assert.equal(bridges.length, 2);
-  assert.equal(theory.length, 21);
-  assert.equal(we.length, 8);
-  assert.equal(l1.length, 5);
-  assert.equal(l2.length, 8);
-  assert.equal(l3.length, 5);
-  assert.equal(ch10Pyqs.length, 8);
-
-  // Verify unique IDs within Chapter 10, 3-6 steps, clean step labels, and valid altSolutions titles
-  const ids = new Set(CH10_ITEMS.map((it) => it.id));
-  assert.equal(ids.size, 49);
-  for (const item of CH10_ITEMS) {
-    assert.equal(item.chapter, 10);
-    assert.ok(
-      item.steps.length >= 3 && item.steps.length <= 6,
-      `Expected 3-6 steps on ${item.id}, got ${item.steps.length}`
-    );
-    for (const st of item.steps) {
-      assert.ok(
-        !/[$\\]|_\{|_[a-zA-Z0-9\u0370-\u03ff]/.test(st.label),
-        `Raw LaTeX or underscore in step label on ${item.id}: "${st.label}"`
-      );
-      assert.ok(st.note.trim().length >= 40, `Thin step note on ch10/${item.id}: "${st.label}"`);
-    }
-    if (item.mode === 'live') {
-      const mod = await loadRenderer(item);
-      assert.ok(mod, `Missing live ProofModule on ch10/${item.id}`);
-      assert.equal(item.steps.length, mod.steps.length, `Split step mismatch on ch10/${item.id}`);
-      for (const mst of mod.steps) {
-        assert.ok(!/[$\\]|_\{|_[a-zA-Z0-9\u0370-\u03ff]/.test(mst.label), `Bad canvas step label on ${mod.id}: "${mst.label}"`);
-      }
-    }
-    if (item.kind === 'Def' || item.kind === 'Thm' || item.kind === 'Lem') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks && resolved.toyExample && resolved.quickCheck, `Missing LEARNING_AIDS fields on ch10/${item.id}`);
-    } else if (item.kind === 'Bridge') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks, `Missing whyItWorks on ch10/${item.id}`);
-    }
-    for (const alt of item.altSolutions || []) {
-      assert.ok(alt.title && alt.title.trim().length > 0, `Missing altSolutions title on ${item.id}`);
-    }
-  }
-
-  // Verify LIVE canvas links on Thm 10.5 (poly-div-orbit), Thm 10.11 (finite-diff), and Thm 10.15 (eisenstein-newton)
-  const thm105 = CH10_ITEMS.find((it) => it.id === 'thm-10.5');
-  const thm1011 = CH10_ITEMS.find((it) => it.id === 'thm-10.11');
-  const thm1015 = CH10_ITEMS.find((it) => it.id === 'thm-10.15');
-  assert.ok(thm105 && thm105.mode === 'live' && thm105.liveModuleId === 'poly-div-orbit');
-  assert.ok(thm1011 && thm1011.mode === 'live' && thm1011.liveModuleId === 'finite-diff');
-  assert.ok(thm1015 && thm1015.mode === 'live' && thm1015.liveModuleId === 'eisenstein-newton');
-  assert.ok(await loadRenderer(thm105));
-  assert.ok(await loadRenderer(thm1011));
-  assert.ok(await loadRenderer(thm1015));
-  assert.equal(resolveProofItem(10, 'poly-div-orbit')?.id, 'thm-10.5');
-  assert.equal(resolveProofItem(10, 'finite-diff')?.id, 'thm-10.11');
-  assert.equal(resolveProofItem(10, 'eisenstein-newton')?.id, 'thm-10.15');
-
-  // Verify cross-chapter disambiguation for shared problem IDs across Ch.1-Ch.10
-  assert.equal(resolveProofItem(10, 'l2.1')?.source, 'ISI UGB 2019, Q7');
-  assert.equal(resolveProofItem(10, 'l2.2')?.source, 'CMI 2014, B2');
-  assert.equal(resolveProofItem(10, 'l2.8')?.source, 'ISI UGA 2022, Q6');
-  assert.equal(findProofItemById('ch10/l3.1', 1)?.chapter, 10);
-  assert.equal(findProofItemById('l1.1', 10)?.chapter, 10);
-});
-
-test('Chapter 11 complete inventory: 64/64 verified items (2 Bridges + 16 Def/Thm/Lem + 8 WE + 5 L1 + 29 L2 + 4 L3)', async () => {
-  assert.equal(CH11_ITEMS.length, 64);
-  assert.equal(ALL_PROOF_ITEMS.filter((it) => it.chapter === 11).length, 64);
-
-  const bridges = CH11_ITEMS.filter((it) => it.kind === 'Bridge');
-  const theory = CH11_ITEMS.filter(
-    (it) => it.kind === 'Def' || it.kind === 'Thm' || it.kind === 'Lem'
-  );
-  const we = CH11_ITEMS.filter((it) => it.kind === 'WE');
-  const l1 = CH11_ITEMS.filter((it) => it.kind === 'L1');
-  const l2 = CH11_ITEMS.filter((it) => it.kind === 'L2');
-  const l3 = CH11_ITEMS.filter((it) => it.kind === 'L3');
-  const ch11Pyqs = CH11_ITEMS.filter((it) => it.isPyq);
-
-  assert.equal(bridges.length, 2);
-  assert.equal(theory.length, 16);
-  assert.equal(we.length, 8);
-  assert.equal(l1.length, 5);
-  assert.equal(l2.length, 29);
-  assert.equal(l3.length, 4);
-  assert.equal(ch11Pyqs.length, 29);
-
-  // Verify unique IDs within Chapter 11, 3-6 steps, clean step labels, valid altSolutions titles, and valid refs
-  const ids = new Set(CH11_ITEMS.map((it) => it.id));
-  assert.equal(ids.size, 64);
-  assert.ok(ids.has('thm-11.16'));
-  assert.ok(ids.has('thm-11.17'));
-  for (const item of CH11_ITEMS) {
-    assert.equal(item.chapter, 11);
-    assert.ok(
-      item.steps.length >= 3 && item.steps.length <= 6,
-      `Expected 3-6 steps on ${item.id}, got ${item.steps.length}`
-    );
-    for (const st of item.steps) {
-      assert.ok(
-        !/[$\\]|_\{|_[a-zA-Z0-9\u0370-\u03ff]/.test(st.label),
-        `Raw LaTeX or underscore in step label on ${item.id}: "${st.label}"`
-      );
-      assert.ok(st.note.trim().length >= 40, `Thin step note on ch11/${item.id}: "${st.label}"`);
-    }
-    if (item.mode === 'live') {
-      const mod = await loadRenderer(item);
-      assert.ok(mod, `Missing live ProofModule on ch11/${item.id}`);
-      assert.equal(item.steps.length, mod.steps.length, `Split step mismatch on ch11/${item.id}`);
-      for (const mst of mod.steps) {
-        assert.ok(!/[$\\]|_\{|_[a-zA-Z0-9\u0370-\u03ff]/.test(mst.label), `Bad canvas step label on ${mod.id}: "${mst.label}"`);
-      }
-    }
-    if (item.kind === 'Def' || item.kind === 'Thm' || item.kind === 'Lem') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks && resolved.toyExample && resolved.quickCheck, `Missing LEARNING_AIDS fields on ch11/${item.id}`);
-    } else if (item.kind === 'Bridge') {
-      const { item: resolved } = await loadProof(item);
-      assert.ok(resolved.whyItWorks, `Missing whyItWorks on ch11/${item.id}`);
-    }
-    for (const alt of item.altSolutions || []) {
-      assert.ok(alt.title && alt.title.trim().length > 0, `Missing altSolutions title on ${item.id}`);
-    }
-    for (const ref of item.refs || []) {
-      assert.ok(findProofItemById(ref, 11), `Broken ref "${ref}" on ${item.id}`);
-    }
-  }
-
-  // Verify LIVE canvas links on Thm 11.4, Thm 11.9, Thm 11.11, and Thm 11.15
-  const thm114 = CH11_ITEMS.find((it) => it.id === 'thm-11.4');
-  const thm119 = CH11_ITEMS.find((it) => it.id === 'thm-11.9');
-  const thm1111 = CH11_ITEMS.find((it) => it.id === 'thm-11.11');
-  const thm1115 = CH11_ITEMS.find((it) => it.id === 'thm-11.15');
-  assert.ok(thm114 && thm114.mode === 'live' && thm114.liveModuleId === 'square-squeezing');
-  assert.ok(thm119 && thm119.mode === 'live' && thm119.liveModuleId === 'fermat-descent');
-  assert.ok(thm1111 && thm1111.mode === 'live' && thm1111.liveModuleId === 'vieta-jumping');
-  assert.ok(thm1115 && thm1115.mode === 'live' && thm1115.liveModuleId === 'pell-hyperbola');
-  assert.ok(await loadRenderer(thm114));
-  assert.ok(await loadRenderer(thm119));
-  assert.ok(await loadRenderer(thm1111));
-  assert.ok(await loadRenderer(thm1115));
-  assert.equal(resolveProofItem(11, 'square-squeezing')?.id, 'thm-11.4');
-  assert.equal(resolveProofItem(11, 'fermat-descent')?.id, 'thm-11.9');
-  assert.equal(resolveProofItem(11, 'vieta-jumping')?.id, 'thm-11.11');
-  assert.equal(resolveProofItem(11, 'pell-hyperbola')?.id, 'thm-11.15');
-
-  // Verify Alternative Solution present on WE 11.19
-  const we1119 = CH11_ITEMS.find((x) => x.id === 'we-11.19');
-  assert.ok(we1119?.altSolutions && we1119.altSolutions.length >= 1, 'Missing altSolutions on we-11.19');
-
-  // Verify cross-chapter disambiguation for Part A & Part B problem IDs across Ch.1-Ch.11
-  assert.equal(resolveProofItem(11, 'l2.1')?.source, 'CMI 2018, A5');
-  assert.equal(resolveProofItem(11, 'l2.5')?.source, 'ISI UGB 2026, Q8');
-  assert.equal(resolveProofItem(11, 'l2.15')?.source, 'ISI UGA 2021, Q22');
-  assert.equal(resolveProofItem(11, 'l2.24')?.source, 'ISI UGA 2024, Q25');
-  assert.equal(resolveProofItem(11, 'l2.29')?.source, 'ISI 2016 Sample UGB, Q24');
-  assert.equal(resolveProofItem(11, 'l3.4')?.source, 'IMO 1986 / Titu Adv 6');
-  assert.equal(findProofItemById('ch11/l3.1', 1)?.chapter, 11);
-  assert.equal(findProofItemById('l1.1', 11)?.chapter, 11);
-});
+}
 
 test('Chapter 12 Exam Command Center: 10/10 formula cards, 36/36 signals, 101 ISI + 26 CMI PYQs, 4-week/28-day sprint, zero broken links & strict KaTeX', () => {
   assert.equal(CH12_ITEMS.length, 5);

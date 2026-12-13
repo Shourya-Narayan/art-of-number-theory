@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeZsigmondyChart,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeZsigmondyChart } from '../../engine/math/models/ch08';
 import {
   drawSummaryCard,
   handLabel,

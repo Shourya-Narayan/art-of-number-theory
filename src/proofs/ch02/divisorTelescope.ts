@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeDivisorTelescope,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeDivisorTelescope } from '../../engine/math/models/ch02';
 import {
   drawSummaryCard,
   handLabel,

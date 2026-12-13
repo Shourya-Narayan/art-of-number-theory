@@ -288,3 +288,16 @@ export function computeContinuedFractionSqrt(d: number): {
   const pos = evalConv(L - 1);
   return { d, a0, period, periodLength: L, fundamentalPell: pos, negativePell: null };
 }
+
+export function modPowInt(base: number, exp: number, modN: number): number {
+  if (modN <= 1) return 0;
+  let result = 1 % modN;
+  let b = mod(base, modN);
+  let e = Math.max(0, Math.trunc(exp));
+  while (e > 0) {
+    if ((e & 1) === 1) result = Number((BigInt(result) * BigInt(b)) % BigInt(modN));
+    b = Number((BigInt(b) * BigInt(b)) % BigInt(modN));
+    e = Math.floor(e / 2);
+  }
+  return result;
+}

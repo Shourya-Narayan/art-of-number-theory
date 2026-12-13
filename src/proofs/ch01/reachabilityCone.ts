@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeVectorCone,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeVectorCone } from '../../engine/math/models/ch01';
 import {
   dotPoint,
   drawSummaryCard,

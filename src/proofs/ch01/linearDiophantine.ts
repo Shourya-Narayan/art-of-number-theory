@@ -1,10 +1,6 @@
-import {
-  clamp,
-  computeLinearDiophantineLattice,
-  easeOutCubic,
-  gcd,
-  lerp,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic, lerp } from '../../engine/math/core';
+import { gcd } from '../../engine/math/numberTheory';
+import { computeLinearDiophantineLattice } from '../../engine/math/models/ch01';
 import {
   dotPoint,
   dragHandle,

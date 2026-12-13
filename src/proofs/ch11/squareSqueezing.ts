@@ -1,8 +1,6 @@
-import {
-  clamp,
-  computeSquareSqueezing,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeSquareSqueezing } from '../../engine/math/models/ch11';
+import { drawPillBar } from '../../engine/canvasUi';
 import {
   dotPoint,
   drawSummaryCard,
@@ -79,33 +77,20 @@ export const squareSqueezingProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Top preset selector pills (uses setExtra)
-    const pillY = layout.safeTop + 6;
-    const pillW = Math.min(138, (layout.leftW - 36) / 3);
-    const gap = 8;
-    const startX = layout.leftCx - (3 * (pillW + gap) - gap) / 2;
-    PRESET_PILLS.forEach((lbl, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = presetIdx === idx;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? pal.goldSoft : pal.cardBg,
-        stroke: active ? pal.gold : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 31010 + idx * 19,
-      });
-      handLabel(ctx, lbl, bx + pillW / 2, pillY + 12, {
-        size: 11,
-        color: active ? pal.gold : pal.muted,
-      });
-      registerRegion({
+    const { y: pillY } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      PRESET_PILLS.map((lbl, idx) => ({
         id: `squeeze-preset-${idx}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
+        label: lbl,
+        active: presetIdx === idx,
+        tone: 'gold',
         onClick: () => setExtra?.('preset', idx),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 138, gap: 8, fontSize: 11, seedBase: 31010 },
+    );
 
     // Main interval ruler [Q(n)^2, (Q(n)+1)^2]
     const topSpace = pillY + 50;

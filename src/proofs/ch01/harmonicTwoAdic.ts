@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeHarmonicInterval,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeHarmonicInterval } from '../../engine/math/models/ch01';
 import {
   dragHandle,
   drawSummaryCard,

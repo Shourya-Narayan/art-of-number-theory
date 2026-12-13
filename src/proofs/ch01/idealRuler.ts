@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeIdealRuler,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeIdealRuler } from '../../engine/math/models/ch01';
 import {
   dotPoint,
   drawSummaryCard,

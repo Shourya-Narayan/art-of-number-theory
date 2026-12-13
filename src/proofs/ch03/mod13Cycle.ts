@@ -1,9 +1,5 @@
-import {
-  clamp,
-  computeAlternatingBlockMod13,
-  computeMod13Cycle,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeAlternatingBlockMod13, computeMod13Cycle } from '../../engine/math/models/ch03';
 import {
   dotPoint,
   drawSummaryCard,

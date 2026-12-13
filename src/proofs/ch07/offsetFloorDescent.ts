@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeOffsetFloorDescent,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeOffsetFloorDescent } from '../../engine/math/models/ch07';
 import {
   drawSummaryCard,
   handLabel,

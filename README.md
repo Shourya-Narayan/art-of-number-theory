@@ -59,14 +59,14 @@ This project turns the whole 12-chapter arc into a live, tactile whiteboard you 
 | **1** | Euclidean Structure, GCD & Ideals | Euclidean Square Carving (`thm-1.10`), Linear Diophantine Lattice (`thm-1.12`), Two-Coin Frobenius Mirror (`thm-1.13`), Ideal Subgroups Ruler (`thm-1.15`), Lattice Triangle Counting (`we-1.26`), Carrom Board Billiard Unfolding (`l2.4`), Vector Reachability Cone (`l2.9`), Harmonic 2-adic Peak (`l3.4`) |
 | **2** | Primes, FTA & Valuations | Euclid's Primorial Machine (`thm-2.9`), $p$-adic Bars & GCD/LCM (`thm-2.13`), Divisor Involution (`we-2.21`), Mod-30 Primorial Wheel Sieve (`l2.9`), Erdős's Primorial Bound (`l3.4`), IMO 1998 P3 Telescope (`l3.5`) |
 | **3** | Base Systems, Digits & Repunits | Mod-13 Alternating Block Cycle (`thm-3.8`), Digit Sum & Carry Conservation (`thm-3.9`), Pandigital Zero-Carry Pairs (`we-3.22`), Power-of-2 Josephus Circle (`l2.13`), Squarefree `xyxyxy` Power Trap (`l2.15`), Balanced Ternary 27-Weight Scale (`l3.4`), USAMO 95 Base-$p$ AP-Free Builder (`l3.5`) |
-| **4** | Congruences & CRT | CRT $5 \times 3$ Bijection Grid (`thm-4.7`), Equal Sets Residue Scaling (`lem-4.9`) |
-| **5** | Fermat, Euler, Wilson & Lucas | Wilson Inverse Pairing (`thm-5.4`), Lucas Pascal Parity (`thm-5.13`), Non-Coprime Euler Lasso (`lem-5.15`) |
-| **6** | Divisor Sums & Möbius Inversion | Hasse Divisor Lattice & Möbius Inversion (`thm-6.15`) |
-| **7** | Floors, Gauss Lattice & Beatty | Gauss Lattice Counting (`thm-7.7`), Dirichlet Hyperbola Method (`thm-7.9`), Beatty Sequence Partition (`thm-7.10`) |
-| **8** | $p$-adic Valuations & LTE | Legendre Base-$p$ Formula (`thm-8.5`), Kummer Carry Counter (`thm-8.6`), LTE Valuation Tower (`thm-8.9`) |
-| **9** | Orders, Primitive Roots & Reciprocity | Primitive Root Cycle Wheel (`thm-9.8`), Eisenstein Quadratic Reciprocity Grid (`thm-9.15`), Thue's Pigeonhole $4 \times 4$ Grid (`lem-9.17`) |
-| **10** | Integer Polynomials & Algebraic Numbers | Newton Finite-Difference Table (`thm-10.11`) |
-| **11** | Nonlinear Diophantine Equations | IMO 1988 P6 Vieta Jumping (`thm-11.11`), Pell Hyperbola Power Ladder (`thm-11.15`) |
+| **4** | Congruences & CRT | CRT $5 \times 3$ Bijection Grid (`thm-4.7`), Equal Sets Residue Scaling (`lem-4.9`), Hensel Lifting Tree (`thm-4.16`), Invisible $n \times n$ CRT Block (`l3.3`) |
+| **5** | Fermat, Euler, Wilson & Lucas | Korselt Carmichael Filter (`thm-5.3`), Wilson Inverse Pairing (`thm-5.4`), Lucas Pascal Parity (`thm-5.13`), Non-Coprime Euler Lasso (`lem-5.15`), Euler Power Tower (`we-5.18`) |
+| **6** | Divisor Sums & Möbius Inversion | Coprime Divisor Tensor (`thm-6.9`), Totient Fraction Buckets (`thm-6.10`), Hasse Divisor Lattice & Möbius Inversion (`thm-6.15`) |
+| **7** | Floors, Gauss Lattice & Beatty | Hermite Jump Anatomy (`thm-7.5`), Gauss Lattice Counting (`thm-7.7`), Dirichlet Hyperbola Method (`thm-7.9`), Beatty Sequence Partition (`thm-7.10`), Offset Floor Square Descent (`l2.1`) |
+| **8** | $p$-adic Valuations & LTE | Ultrametric Unique Minimum (`lem-8.4`), Legendre Base-$p$ Formula (`thm-8.5`), Kummer Carry Counter (`thm-8.6`), LTE Valuation Tower (`thm-8.9`), Zsigmondy Primitive Prime Birth (`thm-8.11`) |
+| **9** | Orders, Primitive Roots & Reciprocity | Primitive Root Cycle Wheel (`thm-9.8`), QR Mirror Symmetry (`thm-9.12`), Gauss's Lemma Sign-Flip (`lem-9.13`), Eisenstein Quadratic Reciprocity Grid (`thm-9.15`), Thue's Pigeonhole $4 \times 4$ Grid (`lem-9.17`) |
+| **10** | Integer Polynomials & Algebraic Numbers | Poly Orbit Cycle $\le 2$ (`thm-10.5`), Newton Finite-Difference Table (`thm-10.11`), Eisenstein Criterion & Newton Hull (`thm-10.15`) |
+| **11** | Nonlinear Diophantine Equations | Polynomial Square-Squeezing (`thm-11.4`), Fermat $n=4$ Infinite Descent (`thm-11.9`), IMO 1988 P6 Vieta Jumping (`thm-11.11`), Pell Hyperbola Power Ladder (`thm-11.15`) |
 | **12** | Exam Command Center | Interactive 12-Chapter Dependency Roadmap DAG (`nt-roadmap-dag`) |
 
 ---

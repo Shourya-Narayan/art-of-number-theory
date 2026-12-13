@@ -1,9 +1,6 @@
-import {
-  clamp,
-  computeGaussLattice,
-  easeOutCubic,
-  gcd,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { gcd } from '../../engine/math/numberTheory';
+import { computeGaussLattice } from '../../engine/math/models/ch07';
 import {
   dotPoint,
   drawSummaryCard,

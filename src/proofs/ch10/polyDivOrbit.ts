@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computePolyDivOrbit,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computePolyDivOrbit } from '../../engine/math/models/ch10';
 import {
   dotPoint,
   drawSummaryCard,

@@ -1,8 +1,6 @@
-import {
-  clamp,
-  computeEisensteinNewtonPolygon,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeEisensteinNewtonPolygon } from '../../engine/math/models/ch10';
+import { drawPillBar } from '../../engine/canvasUi';
 import {
   dotPoint,
   drawSummaryCard,
@@ -94,34 +92,20 @@ export const eisensteinNewtonProof: ProofModule = {
     const n = model.coeffsAsc.length - 1;
 
     // Top clickable preset pills
-    const pillY = layout.safeTop + 6;
-    const pillW = Math.min(82, (layout.leftW - 44) / 5);
-    const gap = 6;
-    const startX = layout.leftCx - (5 * (pillW + gap) - gap) / 2;
-    PILL_SHORT.forEach((lbl, k) => {
-      const bx = startX + k * (pillW + gap);
-      const active = idx === k;
-      const isFail = k === 3;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? (isFail ? pal.redSoft : pal.greenSoft) : pal.cardBg,
-        stroke: active ? (isFail ? pal.red : pal.green) : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 30010 + k * 17,
-      });
-      handLabel(ctx, lbl, bx + pillW / 2, pillY + 12, {
-        size: 11,
-        color: active ? (isFail ? pal.red : pal.green) : pal.muted,
-      });
-      registerRegion({
+    const { y: pillY } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      PILL_SHORT.map((lbl, k) => ({
         id: `eis-preset-${k}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
+        label: lbl,
+        active: idx === k,
+        tone: k === 3 ? 'red' : 'green',
         onClick: () => setParam?.(k),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 82, gap: 6, fontSize: 11, seedBase: 30010 },
+    );
 
     // Newton Polygon plot area
     const topSpace = pillY + 46;

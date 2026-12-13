@@ -1,9 +1,5 @@
-import {
-  clamp,
-  computeLatticeTriangleCount,
-  easeOutCubic,
-  lerp,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic, lerp } from '../../engine/math/core';
+import { computeLatticeTriangleCount } from '../../engine/math/models/ch01';
 import {
   dotPoint,
   dragHandle,

@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeTotientBuckets,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeTotientBuckets } from '../../engine/math/models/ch06';
 import {
   drawSummaryCard,
   handLabel,

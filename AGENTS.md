@@ -43,8 +43,8 @@ Prefer `npm run ai:inspect` with `--show` or `--chapter` over opening multi-thou
 3. **Mathematical notation rigor** (`src/data/syllabus.test.ts`): In curriculum data, aids, and Ch. 12 tables, never write `\mathbb{P}`, composite-base valuations (`v_4(...)`, `v_6(...)`, `v_{10}(...)`, etc.), `\square` or `□` shorthand, `\}` before `\pmod`, `\pmod{...} =`, multi-modulus `\pmod{a, b}`, bare Iverson brackets `[n=1]`, or bare `gcd(` (always use `\gcd(`).
 4. **Strict chapter-monotonic `refs` DAG & Bridge aids**: Item `refs` must never create cycles or point forward to a higher chapter (`ref.chapter <= item.chapter`, tested by `src/engine/proofGraph.test.ts`). Every `Bridge` item must have both `toyExample` and `quickCheck` in `src/data/aids/chXX.ts`.
 5. **Lazy KaTeX boundary (no CSS in `MathText.tsx`)**: `src/data/syllabus.test.ts` imports `src/components/MathText.tsx` directly under Node/`tsx`, and Visual-mode initial loads intentionally avoid bundling KaTeX. Never put `import 'katex/dist/katex.min.css'` inside `src/components/MathText.tsx` or `src/main.tsx`; keep KaTeX CSS inside browser-only lazy shells (`src/components/LazyMath.tsx`, `src/components/AlgebraicWhiteboard.tsx`, `src/components/Chapter12CommandCenter.tsx`, `src/components/NotesDrawer.tsx`).
-6. **Canvas strokes, hover registry & title cap**: Every hand-drawn shape in `src/proofs/` must draw through `src/engine/roughEngine.ts` seeded with `mulberry32`, staying deterministic and allocation-free. `ProofModule.title` must be `<= 38` characters (`src/types/proof.ts`). `WhiteboardCanvas` only runs `requestAnimationFrame` while playing, dragging, or hovering modules listed in `POINTER_HOVER_PROOFS` (`src/components/WhiteboardCanvas.tsx`); register any new module that reads `pointer`.
-7. **GPU-only hot-path animations & build compaction**: Progress bar ticks in `src/components/StoryDock.tsx` use CSS `transform: scaleX(...)` via `progressBarRef` rather than React state updates per frame. `vite.config.ts` compacts `src/data/atlasEntries.ts`, `src/data/atlasSearch.ts`, and `src/data/pyqMeta.ts` at build time; edit the underlying chapter sources instead.
+6. **Canvas strokes, hover declaration & title cap**: Every hand-drawn shape in `src/proofs/` must draw through `src/engine/roughEngine.ts` and shared `src/engine/canvasUi.ts` seeded with `mulberry32`, staying deterministic and allocation-free. `ProofModule.title` must be `<= 38` characters (`src/types/proof.ts`). `WhiteboardCanvas` only runs `requestAnimationFrame` while playing, dragging, or hovering modules declaring `usesPointerHover: true` inside their `ProofModule` (enforced against `render({ pointer })` usage by `scripts/check-repo.mjs`).
+7. **GPU-only hot-path animations & build compaction**: Progress bar ticks in `src/components/StoryDock.tsx` use CSS `transform: scaleX(...)` via `progressBarRef` rather than React state updates per frame. `vite.config.ts` compacts `src/data/atlasEntries.ts`, `src/data/atlasSearch.ts` (positional tuple array aligned with `atlasEntries`), and `src/data/pyqMeta.ts` at build time; edit the underlying chapter sources instead. `tsconfig.json` enforces `"strict": true`.
 8. **Lazy Firebase SDK split & island ID**: Keep `src/lib/firebaseAuth.ts` (Auth only, eager-safe) separate from `src/lib/firebase.ts` (Firestore, dynamically imported after sign-in). Do not rename floating island ID `'studio'` in `src/engine/personalization.ts` (`#studioIsland`), or existing users' saved `localStorage` coordinates will reset.
 9. **Security, metadata & environment**: Never weaken `firestore.rules`, keep `src/lib/studyValidation.ts` aligned with `firebase-blueprint.json`, never hardcode secrets, never rename `metadata.json`, set `DISABLE_HMR=true` (see `.env.example`) when running `npm run dev` during automated edits, and always run `npm run check` before finishing.
 
@@ -56,7 +56,7 @@ Prefer `npm run ai:inspect` with `--show` or `--chapter` over opening multi-thou
 - `src/App.tsx`: Thin workspace orchestrator composing hooks and top-level chrome
 - `src/hooks/useProofNavigation.ts`: Deep-link routing, history stack, chapter stepping, and idle neighbor prefetching
 - `src/hooks/usePlaybackController.ts`: Step playback, Algebraic RAF timer, Practice Mode, and speed presets
-- `src/hooks/usePersonalization.ts`, `src/hooks/useFloatingIsland.ts`, `src/hooks/useProofProgress.ts`, `src/hooks/useWorkspaceShortcuts.ts`, `src/hooks/usePWAInstall.ts`
+- `src/hooks/usePersonalization.ts`, `src/hooks/useFloatingIsland.ts`, `src/hooks/useProofProgress.ts`, `src/hooks/useWorkspaceShortcuts.ts`, `src/hooks/useWorkspaceOverlays.ts`, `src/hooks/useCanvasViewportGestures.ts`, `src/hooks/useScribbleInk.ts`, `src/hooks/usePWAInstall.ts`
 
 ### Styles (`src/index.css` -> `src/styles/*.css`)
 - `src/styles/tokens.css`: CSS variables, surface/accent themes, scrollbars, grid textures, stage & canvas base
@@ -70,7 +70,9 @@ Prefer `npm run ai:inspect` with `--show` or `--chapter` over opening multi-thou
 - `src/engine/math/core.ts`: `mulberry32`, `clamp`, `lerp`, `easeOutCubic`, `computePanelLayout`
 - `src/engine/math/routing.ts`: `parseHash`, `formatHash`, cached `filterProofItems`
 - `src/engine/math/numberTheory.ts`: Pure primitives (`gcd`, `lcm`, `mod`, `modInverse`, `extendedGcd`, `vp`, `mobius`, `eulerPhi`, `carmichaelLambda`, `jacobiSymbol`, `computeContinuedFractionSqrt`, etc.)
-- `src/engine/math/visualModelsCh1to6.ts` & `src/engine/math/visualModelsCh7to11.ts`: Simulation models for live canvases (re-exported via `src/engine/mathUtils.ts`)
+- `src/engine/math/bigMath.ts`: Shared BigInt helpers (`bigGcd`, `bigModInv`, `solveBigCrt`, `vpBig`, `distinctPrimeFactorsBig`)
+- `src/engine/math/models/ch01.ts` .. `ch11.ts`: Per-chapter simulation models for live canvases (also re-exported via `src/engine/mathUtils.ts` for tests)
+- `src/engine/canvasUi.ts`: Shared `drawPillBar` helper and circle/rect `hitTestRegion` geometry
 - `src/engine/theoremLinks.ts`: Single-pass compiled regex tokenizer + O(1) lookup map for inline theorem links
 - `src/engine/proofGraph.ts`: Dense integer-indexed dependency graph with cached neighborhoods (reads slim `src/data/pyqMeta.ts`)
 
@@ -88,7 +90,7 @@ Prefer `npm run ai:inspect` with `--show` or `--chapter` over opening multi-thou
 - `src/components/LazyMath.tsx` + `src/components/MathText.tsx` + `src/components/StructuredMathText.tsx`
 - `src/components/Chapter12CommandCenter.tsx` + `src/components/ch12/{FormulaSheetTab,TriggersTab,PyqExplorerTab,SprintPlannerTab}.tsx`
 - `src/components/SettingsModal.tsx` + `src/components/settings/{AppearanceTab,BoardTab,ReadingTab,AccountTab}.tsx`
-- `src/components/WhiteboardCanvas.tsx`, `src/components/AlgebraicWhiteboard.tsx`, `src/components/StoryDock.tsx`, `src/components/AtlasDrawer.tsx`, `src/components/NotesDrawer.tsx`, `src/components/ProofDependencyGraph.tsx`
+- `src/components/WhiteboardCanvas.tsx`, `src/components/WorkspaceOverlays.tsx`, `src/components/AlgebraicWhiteboard.tsx`, `src/components/StoryDock.tsx`, `src/components/AtlasDrawer.tsx`, `src/components/NotesDrawer.tsx`, `src/components/ProofDependencyGraph.tsx`
 
 ---
 
@@ -100,11 +102,11 @@ Prefer `npm run ai:inspect` with `--show` or `--chapter` over opening multi-thou
 3. Run `npm run check`.
 
 ### Add or upgrade a Live Visual Proof
-1. Put pure math helpers in `src/engine/math/visualModelsCh1to6.ts` or `src/engine/math/visualModelsCh7to11.ts` (exported via `src/engine/mathUtils.ts`) and add unit tests in `src/engine/mathUtils.test.ts`.
-2. Implement the `ProofModule` renderer in `src/proofs/ch01/` or `src/proofs/chXX.ts` using `src/engine/roughEngine.ts` helpers (`title.length <= 38`).
+1. Put pure math helpers in `src/engine/math/models/ch01.ts`..`ch11.ts` (for Chapter 1-11) and add unit tests in `src/engine/mathUtils.test.ts`.
+2. Implement the `ProofModule` renderer under `src/proofs/` (import directly from `src/engine/math/models/chXX`, `src/engine/math/core.ts`, `src/engine/roughEngine.ts`, and `src/engine/canvasUi.ts`; keep `title.length <= 38` and exact Split-mode step-count parity).
 3. Link the curriculum item in `src/data/chXX_*.ts` with `mode: 'live'` and `liveModuleId: '<module-id>'`.
-4. If the proof uses `pointer` hover highlights, add `<module-id>` to `POINTER_HOVER_PROOFS` in `src/components/WhiteboardCanvas.tsx`.
-5. Update counts/assertions in `src/data/syllabus.test.ts` if total live proof count changes, then run `npm run check`.
+4. If the proof reads `pointer` inside `render`, set `usesPointerHover: true` directly on its `ProofModule` object.
+5. Update `CHAPTER_SPECS` / global live proof counts in `src/data/syllabus.test.ts` if the live proof count changes, then run `npm run check`.
 
 ### Add a new workspace setting
 1. Add the field, default, and clamp/sanitizer in `src/engine/personalization.ts` and test it in `src/engine/personalization.test.ts`.

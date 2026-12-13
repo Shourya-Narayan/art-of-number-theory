@@ -1,8 +1,5 @@
-import {
-  clamp,
-  easeOutCubic,
-  vp,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { vp } from '../../engine/math/numberTheory';
 import {
   drawSummaryCard,
   hachureRect,

@@ -1,15 +1,12 @@
-import {
-  clamp,
-  computeVietaChain,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeVietaChain } from '../../engine/math/models/ch11';
+import { drawPillBar } from '../../engine/canvasUi';
 import {
   dotPoint,
   drawSummaryCard,
   handLabel,
   roughArrow,
   roughLine,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -108,34 +105,23 @@ export const vietaJumpingProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Clickable quotient k pills
-    const pillY = layout.safeTop + 6;
-    const pillW = 78;
-    const gap = 8;
-    const pillStartX = layout.leftCx - (VIETA_KS.length * (pillW + gap) - gap) / 2;
-    VIETA_KS.forEach((kv, idx) => {
-      const bx = pillStartX + idx * (pillW + gap);
-      const active = kIdx === idx;
-      const isSq = Math.round(Math.sqrt(kv)) ** 2 === kv;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? (isSq ? pal.greenSoft : pal.redSoft) : pal.cardBg,
-        stroke: active ? (isSq ? pal.green : pal.red) : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 33010 + idx * 13,
-      });
-      handLabel(ctx, `k = ${kv} ${isSq ? '□' : '✗'}`, bx + pillW / 2, pillY + 12, {
-        size: 12,
-        color: active ? (isSq ? pal.green : pal.red) : pal.muted,
-      });
-      registerRegion({
-        id: `vieta-k-${kv}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
-        onClick: () => setParam?.(idx),
-      });
-    });
+    const { y: pillY } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      VIETA_KS.map((kv, idx) => {
+        const isSq = Math.round(Math.sqrt(kv)) ** 2 === kv;
+        return {
+          id: `vieta-k-${kv}`,
+          label: `k = ${kv} ${isSq ? '□' : '✗'}`,
+          active: kIdx === idx,
+          tone: isSq ? 'green' : 'red',
+          onClick: () => setParam?.(idx),
+        };
+      }),
+      registerRegion,
+      { pillW: 78, gap: 8, seedBase: 33010 },
+    );
 
     // Use log-like compressed coordinate mapping so wide Vieta chains look crisp & geometric
     const maxCoord = isSquareK ? Math.max(8, chain[0][0]) : 16;

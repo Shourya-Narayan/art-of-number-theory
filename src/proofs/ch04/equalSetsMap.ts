@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeEqualSetsMap,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeEqualSetsMap } from '../../engine/math/models/ch04';
 import {
   drawSummaryCard,
   handLabel,

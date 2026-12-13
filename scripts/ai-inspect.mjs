@@ -265,17 +265,11 @@ function findLiveRendererLocation(liveModuleId) {
   );
 }
 
-function getPointerHoverProofSet() {
-  const canvasPath = path.join(ROOT, 'src/components/WhiteboardCanvas.tsx');
-  if (!fs.existsSync(canvasPath)) return new Set();
-  const content = readCached(canvasPath);
-  const match = content.match(/const\s+POINTER_HOVER_PROOFS\s*=\s*new\s+Set\(\[([\s\S]*?)\]\)/);
-  if (!match) return new Set();
-  const ids = [];
-  for (const m of match[1].matchAll(/['"]([^'"]+)['"]/g)) {
-    ids.push(m[1]);
-  }
-  return new Set(ids);
+function moduleDeclaresPointerHover(liveModuleId) {
+  if (!liveModuleId) return false;
+  const loc = findLiveRendererLocation(liveModuleId);
+  if (!loc) return false;
+  return /\busesPointerHover:\s*true\b/.test(readCached(loc.file));
 }
 
 function printFileMap(asJson) {
@@ -371,7 +365,6 @@ function printFileMap(asJson) {
 function printSummary(asJson) {
   const bridges = ALL_PROOF_ITEMS.filter((it) => it.kind === 'Bridge').length;
   const pyqs = ALL_PROOF_ITEMS.filter((it) => it.isPyq).length;
-  const hoverSet = getPointerHoverProofSet();
 
   const chapters = CHAPTER_METAS.map((ch) => {
     const items = ALL_PROOF_ITEMS.filter((it) => it.chapter === ch.number);
@@ -394,7 +387,7 @@ function printSummary(asJson) {
       liveModuleId: item.liveModuleId,
       data: data?.range ?? 'MISSING',
       renderer: renderer?.range ?? 'MISSING',
-      pointerHover: hoverSet.has(item.liveModuleId),
+      pointerHover: moduleDeclaresPointerHover(item.liveModuleId),
     };
   });
 
@@ -450,7 +443,6 @@ function printSummary(asJson) {
 }
 
 async function printLive(asJson) {
-  const hoverSet = getPointerHoverProofSet();
   const rows = await Promise.all(
     LIVE_PROOF_ITEMS.map(async (item) => {
       const mod = await loadRenderer(item);
@@ -473,7 +465,7 @@ async function printLive(asJson) {
             }
           : null,
         extraKeys: mod?.defaultExtra ? Object.keys(mod.defaultExtra) : [],
-        pointerHover: hoverSet.has(item.liveModuleId),
+        pointerHover: Boolean(mod?.usesPointerHover),
         data: data?.range ?? 'MISSING',
         renderer: renderer?.range ?? 'MISSING',
       };

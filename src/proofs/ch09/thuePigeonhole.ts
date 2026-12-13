@@ -1,8 +1,5 @@
-import {
-  clamp,
-  computeThueGrid,
-  easeOutCubic,
-} from '../../engine/mathUtils';
+import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeThueGrid } from '../../engine/math/models/ch09';
 import {
   drawSummaryCard,
   hachureRect,
