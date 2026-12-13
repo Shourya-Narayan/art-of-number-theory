@@ -9,6 +9,7 @@ import {
   computeCarromTrajectory,
   computeChebyshevStage,
   computeContinuedFractionSqrt,
+  computeCrtLatticeBlock,
   computeDigitSumCarry,
   computeDirichletHyperbola,
   computeDivisorInvolutionGrid,
@@ -18,13 +19,16 @@ import {
   computeEuclidPrimorial,
   computeEuclidTiling,
   computeEulerLasso,
+  computeEulerPowerTower,
   computeFiniteDiffRows,
   computeFrobenius,
   computeGaussLattice,
   computeGreedyApSequence,
   computeHarmonicInterval,
+  computeHenselLiftTree,
   computeIdealRuler,
   computeJosephusCircle,
+  computeKorseltCheck,
   computeKummerCarries,
   computeLatticeTriangleCount,
   computeLegendreBase2,
@@ -617,4 +621,63 @@ test('Ch.3 helpers: digit-sum carry conservation, pandigital 99999 blocks, xyxyx
   assert.equal(g3.intruderInSet, false);
   assert.equal(g3.witnessDiff, 13);
   assert.deepEqual(g3.witnessAp, [0, 13, 26]);
+});
+
+test('Ch.4 & Ch.5 helpers: Hensel lifting, CRT lattice square, Korselt criterion, Euler power tower', () => {
+  // 1. Hensel lifting (Thm 4.16): simple sqrt(2) mod 7^k vs singular sqrt(1) mod 2^k vs dead sqrt(-5) mod 2^k
+  const h7 = computeHenselLiftTree(2, 7, 3);
+  assert.deepEqual(h7.levels[0].map((n) => n.root), [3, 4]);
+  assert.ok(h7.levels[0].every((n) => n.isSimple && n.children.length === 1));
+  assert.deepEqual(h7.levels[1].map((n) => n.root), [10, 39]); // 10^2 = 100 = 2 mod 49; 39^2 = 1521 = 2 mod 49
+  assert.deepEqual(h7.levels[2].map((n) => n.root), [108, 235]); // 108^2 = 11664 = 34*343 + 2
+
+  const h2 = computeHenselLiftTree(1, 2, 3);
+  assert.deepEqual(h2.levels[0].map((n) => n.root), [1]);
+  assert.equal(h2.levels[0][0].status, 'singular-branch');
+  assert.deepEqual(h2.levels[1].map((n) => n.root), [1, 3]);
+  assert.deepEqual(h2.levels[2].map((n) => n.root), [1, 5, 3, 7]);
+
+  const hDead = computeHenselLiftTree(5, 2, 3); // x^2 - 5 has roots mod 4 {1,3}, 0 roots mod 8
+  assert.deepEqual(hDead.levels[1].map((n) => n.root), [1, 3]);
+  assert.ok(hDead.levels[1].every((n) => n.status === 'dead-singular'));
+  assert.equal(hDead.levels[2].length, 0);
+
+  // 2. CRT Invisible Lattice Square (L3.3 / USAMO 1995)
+  const crt2 = computeCrtLatticeBlock(2, false);
+  assert.equal(crt2.x0, 173n);
+  assert.equal(crt2.y0, 19n);
+  assert.equal(crt2.allNonCoprime, true);
+  assert.equal(computeCrtLatticeBlock(3, false).allNonCoprime, true);
+  assert.equal(computeCrtLatticeBlock(3, true).allNonCoprime, true);
+
+  // 3. Korselt Criterion & Counter-Witnesses (Thm 5.3)
+  const carm561 = computeKorseltCheck(561);
+  assert.equal(carm561.isCarmichael, true);
+  assert.equal(carm561.witnessBase, null);
+
+  const carm1105 = computeKorseltCheck(1105);
+  assert.equal(carm1105.isCarmichael, true);
+
+  const failSq = computeKorseltCheck(45); // 3^2 * 5 -> a = 1 + 45/3 = 16
+  assert.equal(failSq.isCarmichael, false);
+  assert.equal(failSq.isSquareFree, false);
+  assert.equal(failSq.witnessBase, 16);
+  assert.notEqual(failSq.witnessPowerModN, 1);
+
+  const failPrim = computeKorseltCheck(15); // 3 * 5 -> 4 ∤ 14
+  assert.equal(failPrim.isCarmichael, false);
+  assert.equal(failPrim.isSquareFree, true);
+  assert.ok(failPrim.witnessBase !== null && failPrim.witnessPowerModN !== 1);
+
+  // 4. Euler Power Tower (WE 5.18): 7^(7^(7^7)) mod 100 = 43
+  const tw = computeEulerPowerTower([7, 7, 7, 7], 100);
+  assert.equal(tw.finalValue, 43);
+  assert.equal(tw.tiers[0].exactOrder, 4);
+  assert.equal(tw.tiers[0].phi, 40);
+  assert.equal(tw.tiers[0].lambda, 20);
+  assert.equal(tw.coprimeChain, true);
+
+  // Non-coprime chain example: 3^(6^5) mod 20 (gcd(6, phi(20)=8)=2 -> phi(8)=4 -> 6^5 = 7776 = 0 mod 4 -> 3^(4) = 1 mod 20)
+  const twNc = computeEulerPowerTower([3, 6, 5], 20);
+  assert.equal(twNc.finalValue, 1);
 });

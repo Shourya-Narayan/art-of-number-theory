@@ -1,4 +1,4 @@
-import { digitSumBaseP, extendedGcd, gcd, lcm, mod, modInverse, vp, isPrimeInt, eulerPhi, primeFactorization, type PrimePower } from './numberTheory';
+import { carmichaelLambda, digitSumBaseP, extendedGcd, gcd, lcm, mod, modInverse, vp, isPrimeInt, eulerPhi, primeFactorization, type PrimePower } from './numberTheory';
 
 export interface EuclidStep {
   x: number;
@@ -1556,5 +1556,472 @@ export function computeGreedyApSequence(
     intruderDigitsP,
     witnessAp,
     witnessDiff,
+  };
+}
+
+function modPowInt(base: number, exp: number, modN: number): number {
+  if (modN <= 1) return 0;
+  let result = 1 % modN;
+  let b = mod(base, modN);
+  let e = Math.max(0, Math.trunc(exp));
+  while (e > 0) {
+    if ((e & 1) === 1) result = Number((BigInt(result) * BigInt(b)) % BigInt(modN));
+    b = Number((BigInt(b) * BigInt(b)) % BigInt(modN));
+    e = Math.floor(e / 2);
+  }
+  return result;
+}
+
+/** Ch. 4 (Thm 4.16): Hensel Lifting Tree for P(x) = x^2 - c modulo p^k */
+export interface HenselNode {
+  k: number;
+  modulus: number;
+  root: number;
+  parentRoot: number | null;
+  pVal: number;
+  deriv: number;
+  isSimple: boolean;
+  status: 'unique-lift' | 'singular-branch' | 'dead-singular';
+  tValues: number[];
+  children: number[];
+}
+
+export function computeHenselLiftTree(
+  cIn: number,
+  pIn: number,
+  maxKIn = 4
+): {
+  c: number;
+  p: number;
+  maxK: number;
+  levels: HenselNode[][];
+  allNodes: HenselNode[];
+} {
+  const p = isPrimeInt(pIn) ? Math.round(pIn) : 7;
+  const maxK = Math.max(2, Math.min(4, Math.round(maxKIn)));
+  const c = Math.trunc(cIn);
+
+  const level1: HenselNode[] = [];
+  for (let r = 0; r < p; r++) {
+    const pVal = r * r - c;
+    if (mod(pVal, p) === 0) {
+      const deriv = 2 * r;
+      const isSimple = mod(deriv, p) !== 0;
+      const tValues: number[] = [];
+      for (let t = 0; t < p; t++) {
+        const cand = r + t * p;
+        if (mod(cand * cand - c, p * p) === 0) tValues.push(t);
+      }
+      const status: HenselNode['status'] = isSimple
+        ? 'unique-lift'
+        : tValues.length > 0
+          ? 'singular-branch'
+          : 'dead-singular';
+      level1.push({
+        k: 1,
+        modulus: p,
+        root: r,
+        parentRoot: null,
+        pVal,
+        deriv,
+        isSimple,
+        status,
+        tValues,
+        children: tValues.map((t) => r + t * p),
+      });
+    }
+  }
+
+  const levels: HenselNode[][] = [level1];
+  for (let k = 2; k <= maxK; k++) {
+    const prev = levels[levels.length - 1];
+    const pk = Math.pow(p, k);
+    const nextMod = pk * p;
+    const curLevel: HenselNode[] = [];
+    for (const parent of prev) {
+      for (const root of parent.children) {
+        const pVal = root * root - c;
+        const deriv = 2 * root;
+        const isSimple = mod(deriv, p) !== 0;
+        const tValues: number[] = [];
+        if (k < maxK) {
+          for (let t = 0; t < p; t++) {
+            const cand = root + t * pk;
+            if (mod(cand * cand - c, nextMod) === 0) tValues.push(t);
+          }
+        } else {
+          // Inspect one lookahead step to distinguish dying singular leaves
+          for (let t = 0; t < p; t++) {
+            const cand = root + t * pk;
+            if (mod(cand * cand - c, nextMod) === 0) tValues.push(t);
+          }
+        }
+        const status: HenselNode['status'] = isSimple
+          ? 'unique-lift'
+          : tValues.length > 0
+            ? 'singular-branch'
+            : 'dead-singular';
+        curLevel.push({
+          k,
+          modulus: pk,
+          root,
+          parentRoot: parent.root,
+          pVal,
+          deriv,
+          isSimple,
+          status,
+          tValues,
+          children: tValues.map((t) => root + t * pk),
+        });
+      }
+    }
+    levels.push(curLevel);
+  }
+
+  return {
+    c,
+    p,
+    maxK,
+    levels,
+    allNodes: levels.flat(),
+  };
+}
+
+function bigGcd(aIn: bigint, bIn: bigint): bigint {
+  let a = aIn < 0n ? -aIn : aIn;
+  let b = bIn < 0n ? -bIn : bIn;
+  while (b !== 0n) {
+    const t = a % b;
+    a = b;
+    b = t;
+  }
+  return a;
+}
+
+function bigModInv(aIn: bigint, mIn: bigint): bigint {
+  let a = ((aIn % mIn) + mIn) % mIn;
+  let b = mIn;
+  let u = 1n;
+  let v = 0n;
+  while (b !== 0n) {
+    const q = a / b;
+    [a, b] = [b, a - q * b];
+    [u, v] = [v, u - q * v];
+  }
+  return ((u % mIn) + mIn) % mIn;
+}
+
+function solveBigCrt(residues: bigint[], moduli: bigint[]): { x: bigint; M: bigint } {
+  const M = moduli.reduce((acc, m) => acc * m, 1n);
+  let sum = 0n;
+  for (let i = 0; i < moduli.length; i++) {
+    const mi = moduli[i];
+    const Mi = M / mi;
+    const yi = bigModInv(Mi, mi);
+    const ri = ((residues[i] % mi) + mi) % mi;
+    sum = (sum + ri * Mi * yi) % M;
+  }
+  return { x: sum === 0n ? M : sum, M };
+}
+
+const CRT_GRID_PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53];
+
+/** Ch. 4 (L3.3 · Fig 4.5): USAMO 1995 CRT Invisible n x n Lattice Square */
+export interface CrtLatticeCell {
+  row: number;
+  col: number;
+  prime: number;
+  rowValStr: string;
+  colValStr: string;
+  gcdAtLeastP: boolean;
+  exactGcdMin: number;
+}
+
+export function computeCrtLatticeBlock(
+  nIn: number,
+  shuffled = false
+): {
+  n: number;
+  primes: number[][];
+  rowProducts: bigint[];
+  colProducts: bigint[];
+  x0: bigint;
+  y0: bigint;
+  modulusX: bigint;
+  modulusY: bigint;
+  cells: CrtLatticeCell[];
+  allNonCoprime: boolean;
+} {
+  const n = Math.max(2, Math.min(4, Math.round(nIn)));
+  const pool = CRT_GRID_PRIMES.slice(0, n * n);
+  const perm = shuffled && n === 2 ? [2, 7, 5, 3] : shuffled && n === 3 ? [2, 11, 5, 17, 3, 23, 7, 13, 19] : pool;
+
+  const primes: number[][] = [];
+  for (let i = 0; i < n; i++) {
+    primes.push(perm.slice(i * n, (i + 1) * n));
+  }
+
+  const rowProducts: bigint[] = [];
+  const rowRes: bigint[] = [];
+  for (let i = 0; i < n; i++) {
+    const prod = primes[i].reduce((acc, p) => acc * BigInt(p), 1n);
+    rowProducts.push(prod);
+    rowRes.push(BigInt(-(i + 1)));
+  }
+
+  const colProducts: bigint[] = [];
+  const colRes: bigint[] = [];
+  for (let j = 0; j < n; j++) {
+    let prod = 1n;
+    for (let i = 0; i < n; i++) prod *= BigInt(primes[i][j]);
+    colProducts.push(prod);
+    colRes.push(BigInt(-(j + 1)));
+  }
+
+  const { x: x0, M: modulusX } = solveBigCrt(rowRes, rowProducts);
+  const { x: y0, M: modulusY } = solveBigCrt(colRes, colProducts);
+
+  const cells: CrtLatticeCell[] = [];
+  let allNonCoprime = true;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      const rx = x0 + BigInt(i + 1);
+      const cy = y0 + BigInt(j + 1);
+      const g = bigGcd(rx, cy);
+      const p = primes[i][j];
+      const ok = rx % BigInt(p) === 0n && cy % BigInt(p) === 0n && g >= BigInt(p);
+      if (!ok) allNonCoprime = false;
+      cells.push({
+        row: i,
+        col: j,
+        prime: p,
+        rowValStr: rx.toString(),
+        colValStr: cy.toString(),
+        gcdAtLeastP: ok,
+        exactGcdMin: g > 999999n ? p : Number(g),
+      });
+    }
+  }
+
+  return {
+    n,
+    primes,
+    rowProducts,
+    colProducts,
+    x0,
+    y0,
+    modulusX,
+    modulusY,
+    cells,
+    allNonCoprime,
+  };
+}
+
+function findPrimitiveRootModPrime(p: number): number {
+  if (p === 2) return 1;
+  const phi = p - 1;
+  const facs = primeFactorization(phi);
+  for (let g = 2; g < p; g++) {
+    if (facs.every((f) => modPowInt(g, phi / f.p, p) !== 1)) {
+      return g;
+    }
+  }
+  return 2;
+}
+
+/** Ch. 5 (Thm 5.3 · Fig 5.1): Korselt's Criterion & Counter-Witness Generator */
+export interface KorseltPrimeCheck {
+  p: number;
+  exp: number;
+  pMinus1: number;
+  dividesNMinus1: boolean;
+  remainder: number;
+}
+
+export function computeKorseltCheck(nIn: number): {
+  n: number;
+  nMinus1: number;
+  isComposite: boolean;
+  isSquareFree: boolean;
+  allDivide: boolean;
+  isCarmichael: boolean;
+  primeChecks: KorseltPrimeCheck[];
+  witnessBase: number | null;
+  witnessPowerModN: number | null;
+  witnessReason: 'prime' | 'square-factor' | 'primitive-root-fail' | 'carmichael';
+} {
+  const n = Math.max(4, Math.round(nIn));
+  const nMinus1 = n - 1;
+  const isComposite = !isPrimeInt(n);
+  const factors = primeFactorization(n);
+  const isSquareFree = factors.every((f) => f.exp === 1);
+  const primeChecks: KorseltPrimeCheck[] = factors.map((f) => ({
+    p: f.p,
+    exp: f.exp,
+    pMinus1: f.p - 1,
+    dividesNMinus1: nMinus1 % (f.p - 1) === 0,
+    remainder: nMinus1 % (f.p - 1),
+  }));
+  const allDivide = primeChecks.every((c) => c.dividesNMinus1);
+
+  if (!isComposite) {
+    return {
+      n,
+      nMinus1,
+      isComposite,
+      isSquareFree,
+      allDivide,
+      isCarmichael: false,
+      primeChecks,
+      witnessBase: null,
+      witnessPowerModN: null,
+      witnessReason: 'prime',
+    };
+  }
+
+  const sqFactor = factors.find((f) => f.exp >= 2);
+  if (sqFactor) {
+    // Witness a = 1 + n / p has gcd(a, n) = 1 and a^p ≡ 1 (mod n), yet p ∤ (n - 1)
+    const a = 1 + Math.floor(n / sqFactor.p);
+    return {
+      n,
+      nMinus1,
+      isComposite,
+      isSquareFree,
+      allDivide,
+      isCarmichael: false,
+      primeChecks,
+      witnessBase: a,
+      witnessPowerModN: modPowInt(a, nMinus1, n),
+      witnessReason: 'square-factor',
+    };
+  }
+
+  const badDiv = primeChecks.find((c) => !c.dividesNMinus1);
+  if (badDiv) {
+    const p = badDiv.p;
+    const g = findPrimitiveRootModPrime(p);
+    const other = Math.floor(n / p);
+    const invOther = modInverse(other, p);
+    // CRT lift: a ≡ g (mod p), a ≡ 1 (mod n/p)
+    const a = other === 1 ? g : mod(1 + (g - 1) * invOther * other, n);
+    return {
+      n,
+      nMinus1,
+      isComposite,
+      isSquareFree,
+      allDivide,
+      isCarmichael: false,
+      primeChecks,
+      witnessBase: a,
+      witnessPowerModN: modPowInt(a, nMinus1, n),
+      witnessReason: 'primitive-root-fail',
+    };
+  }
+
+  return {
+    n,
+    nMinus1,
+    isComposite,
+    isSquareFree,
+    allDivide,
+    isCarmichael: true,
+    primeChecks,
+    witnessBase: null,
+    witnessPowerModN: null,
+    witnessReason: 'carmichael',
+  };
+}
+
+/** Ch. 5 (WE 5.18 · Fig 5.5): Euler / Carmichael Power Tower Collapse */
+export interface PowerTowerTier {
+  tier: number;
+  base: number;
+  modulus: number;
+  phi: number;
+  lambda: number;
+  exactOrder: number;
+  expValueModModulus: number;
+  result: number;
+}
+
+function multOrder(aIn: number, modN: number): number {
+  if (modN <= 1) return 1;
+  const a = mod(aIn, modN);
+  if (gcd(a, modN) !== 1) return 0;
+  let cur = a;
+  for (let k = 1; k <= modN; k++) {
+    if (cur === 1) return k;
+    cur = (cur * a) % modN;
+  }
+  return 0;
+}
+
+export function computeEulerPowerTower(
+  basesIn: number[],
+  modNIn: number
+): {
+  bases: number[];
+  modN: number;
+  tiers: PowerTowerTier[];
+  finalValue: number;
+  coprimeChain: boolean;
+} {
+  const modN = Math.max(2, Math.round(modNIn));
+  const bases = basesIn.map((b) => Math.max(1, Math.round(b)));
+  if (bases.length === 0) {
+    return { bases: [], modN, tiers: [], finalValue: 1 % modN, coprimeChain: true };
+  }
+
+  // Build modulus ladder via working period (exactOrder if coprime, else phi) top-down
+  const modLadder: number[] = [modN];
+  let coprimeChain = true;
+  for (let i = 0; i < bases.length - 1; i++) {
+    const m = modLadder[i];
+    const b = bases[i];
+    if (gcd(b, m) !== 1) coprimeChain = false;
+    const ord = multOrder(b, m);
+    const phi = eulerPhi(m);
+    const nextM = ord > 0 ? ord : phi;
+    modLadder.push(Math.max(1, nextM));
+  }
+
+  const tierResults = new Array<number>(bases.length);
+  tierResults[bases.length - 1] = mod(bases[bases.length - 1], modLadder[bases.length - 1]);
+
+  for (let i = bases.length - 2; i >= 0; i--) {
+    const expMod = tierResults[i + 1];
+    const m = modLadder[i];
+    const b = bases[i];
+    if (gcd(b, m) === 1) {
+      tierResults[i] = modPowInt(b, expMod, m);
+    } else {
+      // Lem 5.15 stabilization shift when base and tier modulus share a factor
+      const exactSmall = i === bases.length - 2 && bases[i + 1] < modLadder[i + 1] ? bases[i + 1] : null;
+      const effectiveExp = exactSmall !== null ? exactSmall : expMod + modLadder[i + 1];
+      tierResults[i] = modPowInt(b, effectiveExp, m);
+    }
+  }
+
+  const tiers: PowerTowerTier[] = bases.map((b, i) => {
+    const m = modLadder[i];
+    return {
+      tier: i,
+      base: b,
+      modulus: m,
+      phi: eulerPhi(m),
+      lambda: carmichaelLambda(m),
+      exactOrder: multOrder(b, m),
+      expValueModModulus: i + 1 < tierResults.length ? tierResults[i + 1] : 1,
+      result: tierResults[i],
+    };
+  });
+
+  return {
+    bases,
+    modN,
+    tiers,
+    finalValue: tierResults[0],
+    coprimeChain,
   };
 }

@@ -123,6 +123,8 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '4/lem-4.9': {
+    whyItWorks:
+      'Think of $\\{0, 1, \\dots, m - 1\\}$ as $m$ chairs around a circle: multiplying every chair number by $a$ deals each person cleanly to a new chair when $\\gcd(a, m) = 1$, whereas $\\gcd(a, m) = d > 1$ collapses $d$ different numbers onto every $d$-th chair!',
     toyExample: {
       title: 'Shuffling Mod 5 by Multiplying by 3',
       setup: 'Multiply $\\{0, 1, 2, 3, 4\\}$ by $a = 3$ (coprime to $5$):',
@@ -158,6 +160,185 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       ],
       answerIndex: 1,
       explanation: 'Non-vanishing derivative $P\'(r) \\not\\equiv 0 \\pmod{p}$ guarantees the linear equation for the lift digit $t$ has a unique inverse mod $p$.',
+    },
+  },
+  '4/thm-4.2': {
+    whyItWorks:
+      'Modular arithmetic groups integers into $m$ remainder buckets that respect addition, subtraction, multiplication, and powers: once you swap big numbers for small remainders in $[-m/2, m/2]$, every polynomial evaluates identically!',
+    toyExample: {
+      title: 'Evaluate 999¹⁰⁰ + 2·1001⁵ mod 10 in One Second',
+      setup: 'Since $999 \\equiv -1 \\pmod{10}$ and $1001 \\equiv 1 \\pmod{10}$, substitute straight into the polynomial:',
+      math: ['999^{100} + 2\\cdot 1001^5 \\equiv (-1)^{100} + 2(1)^5 = 1 + 2 = 3 \\pmod{10}'],
+      result: 'Ring compatibility lets you replace enormous inputs with $\\pm 1$ BEFORE raising to any power!',
+    },
+    quickCheck: {
+      question: 'If $a \\equiv b \\pmod{12}$, which smaller modulus MUST also give $a \\equiv b$?',
+      options: ['$12 \\cdot 2 = 24$', 'Every divisor $n \\mid 12$ (such as $3, 4, 6$)', 'Only primes larger than $12$'],
+      answerIndex: 1,
+      explanation: 'If $12 \\mid (a - b)$ and $n \\mid 12$, transitivity gives $n \\mid (a - b)$, so congruences pass freely downward to any divisor of $m$.',
+    },
+  },
+  '4/def-4.4': {
+    whyItWorks:
+      'Any set picking ONE representative from each of the $m$ residue buckets acts identically to $\\{0, 1, \\dots, m - 1\\}$ (complete residue system), while picking ONE from each coprime bucket gives the $\\varphi(m)$-element reduced system.',
+    toyExample: {
+      title: 'Least-Absolute CRS Mod 7 and RRS Mod 10',
+      setup: 'Balance remainders around $0$ mod $7$, and filter units coprime to $10$:',
+      math: ['\\text{Balanced CRS}_7 = \\{-3, -2, -1, 0, 1, 2, 3\\}, \\qquad \\text{RRS}_{10} = \\{1, 3, 7, 9\\} \\; (\\varphi(10) = 4)'],
+      result: 'Balanced signs like $\\{-3, \\dots, 3\\}$ cut mental multiplication sizes in half!',
+    },
+    quickCheck: {
+      question: 'Is $S = \\{0, 1, 4, 9, 16\\}$ a complete residue system mod $5$?',
+      options: [
+        'Yes, it has $5$ elements',
+        'No, because $1 \\equiv 16 \\equiv 1 \\pmod 5$ and $4 \\equiv 9 \\pmod 5$ (collides mod $5$)',
+        'Yes, because squares are distinct',
+      ],
+      answerIndex: 1,
+      explanation: 'Modulo $5$, the squares are $\\{0, 1, 4, 4, 1\\}$, missing $2$ and $3$; a CRS of size $5$ must hit ALL $5$ distinct classes.',
+    },
+  },
+  '4/lem-4.6': {
+    whyItWorks:
+      'Ordinary $2 \\times 2$ elimination multiplies by the cofactor matrix and divides by $\\Delta = ad - bc$. Modulo $m$, dividing by $\\Delta$ works iff $\\gcd(\\Delta, m) = 1$, handing you Cramer’s rule cleanly in $\\mathbb{Z}/m\\mathbb{Z}$!',
+    toyExample: {
+      title: 'Solve 2x + 3y ≡ 1 and 5x + y ≡ 4 (mod 7)',
+      setup: 'Compute determinant $\\Delta = 2\\cdot 1 - 3\\cdot 5 = -13 \\equiv 1 \\pmod 7$ (invertible!):',
+      math: ['x \\equiv 1^{-1}(1\\cdot 1 - 3\\cdot 4) = -11 \\equiv 3 \\pmod 7, \\qquad y \\equiv 1^{-1}(2\\cdot 4 - 5\\cdot 1) = 3 \\pmod 7'],
+      result: 'Check: $2(3)+3(3) = 15 \\equiv 1$, and $5(3)+3 = 18 \\equiv 4 \\pmod 7$!',
+    },
+    quickCheck: {
+      question: 'When is a $2 \\times 2$ linear congruence system with determinant $\\Delta = ad - bc$ GUARANTEED to have a unique solution mod $m$?',
+      options: ['$\\gcd(\\Delta, m) = 1$', '$\\Delta = 0$', '$\\gcd(a, m) = 1$'],
+      answerIndex: 0,
+      explanation: 'Invertibility of $\\Delta \\bmod m$ requires $\\gcd(\\Delta, m) = 1$, just like $\\Delta \\neq 0$ over $\\mathbb{R}$.',
+    },
+  },
+  '4/lem-4.10': {
+    whyItWorks:
+      'Every nonzero element in $\\mathbb{Z}/p\\mathbb{Z}$ has an inverse, and only $x^2 \\equiv 1 \\pmod p$ has self-inverses $x \\equiv \\pm 1$. Pairing distinct inverses leaves only $1$ and $p-1$ standing alone in $(p-1)!$.',
+    toyExample: {
+      title: 'Inverse Pairing in (ℤ/7ℤ)× Proves 6! ≡ −1 (mod 7)',
+      setup: 'Group $\\{2, 3, 4, 5\\}$ into inverse pairs mod $7$:',
+      math: ['(2 \\cdot 4) \\equiv 1, \\quad (3 \\cdot 5) \\equiv 1 \\pmod 7 \\implies 6! = 1 \\cdot (2\\cdot 4)(3\\cdot 5) \\cdot 6 \\equiv 6 \\equiv -1 \\pmod 7'],
+      result: 'Both middle chords cancel cleanly to $1$, leaving $1 \\cdot (-1) = -1$!',
+    },
+    quickCheck: {
+      question: 'Why does inverse pairing fail to give $(n-1)! \\equiv -1$ when $n = 15$?',
+      options: [
+        'Because $n = 15$ is composite, zero divisors like $3$ and $5$ sit in $\\{1,\\dots,14\\}$ so $3 \\cdot 5 = 15 \\equiv 0 \\pmod{15}$',
+        'Because $15$ is odd',
+        'Because $14$ is even',
+      ],
+      answerIndex: 0,
+      explanation: 'Every composite $n > 4$ places non-trivial divisors whose product equals $0 \\pmod n$ right inside $(n-1)!$.',
+    },
+  },
+  '4/def-4.11': {
+    whyItWorks:
+      'Whenever $\\gcd(a, m) = 1$, dividing by $a$ modulo $m$ has an exact, unambiguous meaning: multiply by $a^{-1} \\bmod m$. This lets you compute with rational expressions inside congruence problems without clearing denominators prematurely!',
+    toyExample: {
+      title: 'Evaluate 1/2 + 1/3 Modulo 7',
+      setup: 'Since $\\gcd(2, 7) = \\gcd(3, 7) = 1$, compute $2^{-1} \\equiv 4$ and $3^{-1} \\equiv 5 \\pmod 7$ (or add as $5/6$ first!):',
+      math: ['\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6} \\equiv \\frac{5}{-1} = -5 \\equiv 2 \\pmod 7 \\qquad (4 + 5 = 9 \\equiv 2)'],
+      result: 'Notice adding the fractions into $5/6$ and replacing $6 \\equiv -1$ is even faster than computing both inverses separately!',
+    },
+    quickCheck: {
+      question: 'Which modular fraction is WELL-DEFINED modulo $15$?',
+      options: ['$7/3 \\pmod{15}$', '$4/5 \\pmod{15}$', '$1/7 \\pmod{15}$ ($\\gcd(7,15)=1$)'],
+      answerIndex: 2,
+      explanation: 'Modular division $r/a \\pmod m$ requires $\\gcd(a, m) = 1$: since $3 \\mid 15$ and $5 \\mid 15$, only $a = 7$ is invertible mod $15$ ($7^{-1} \\equiv 13 \\pmod{15}$).',
+    },
+  },
+  '4/lem-4.12': {
+    whyItWorks:
+      'Fraction algebra depends only on commutative ring axioms and multiplying numerators/denominators by units, so $r/a + s/b = (rb+sa)/(ab)$ works identically modulo $m$ whenever all denominators are coprime to $m$!',
+    toyExample: {
+      title: 'Sum 1 + 1/2 + 1/3 Modulo 5 Using Fraction Addition',
+      setup: 'Combine $1 + 1/2 + 1/3 = 11/6$ directly in $\\mathbb{Z}_{(5)}$:',
+      math: ['\\frac{11}{6} \\equiv \\frac{1}{1} = 1 \\pmod 5 \\qquad (\\text{check: } 1 + 3 + 2 = 6 \\equiv 1 \\pmod 5)'],
+      result: 'Combining rational fractions BEFORE reducing modulo $5$ skips inverting every denominator individually!',
+    },
+    quickCheck: {
+      question: 'If $1 + 1/2 + 1/3 + 1/4 = 25/12$, why CANNOT we map $25/12$ into $\\mathbb{Z}/6\\mathbb{Z}$ via $\\pi_6$?',
+      options: [
+        'Because $25$ is a square',
+        'Because $\\gcd(12, 6) = 6 \\neq 1$ ($12$ is not a unit mod $6$, so $25/12 \\notin \\mathbb{Z}_{(6)}$)',
+        'Because sums of fractions exceed $6$',
+      ],
+      answerIndex: 1,
+      explanation: 'Localization $\\mathbb{Z}_{(m)}$ allows ONLY denominators coprime to $m$; mod $5$ it works ($12 \\equiv 2$), while mod $6$ division by $2$ and $3$ is forbidden.',
+    },
+  },
+  '4/lem-4.13': {
+    whyItWorks:
+      'Finite modulus $\\mathbb{Z}/m\\mathbb{Z}$ gives a finite pigeonhole box: $n+1$ prefix sums modulo $n$ force a zero difference subarray; $m^k + 1$ state $k$-tuples force recurrence periodicity; and $9$ vectors in $(\\mathbb{Z}/3\\mathbb{Z})^2$ kill any non-zero-sum triple!',
+    toyExample: {
+      title: 'Find a Zero-Sum Subarray Mod 4 Among {3, 1, 2, 3}',
+      setup: 'Form the $5$ prefix sums modulo $4$ ($P_0 = 0, P_1 = 3, P_2 = 0, P_3 = 2, P_4 = 1$):',
+      math: ['P_0 \\equiv P_2 \\equiv 0 \\pmod 4 \\implies a_1 + a_2 = 3 + 1 = 4 \\equiv 0 \\pmod 4'],
+      result: 'Five prefix sums in four residue buckets guarantee two collide immediately!',
+    },
+    quickCheck: {
+      question: 'Among any $n$ integers $a_1, \\dots, a_n$, what is the LARGEST number of prefix sums $P_0, P_1, \\dots, P_n$ modulo $n$?',
+      options: ['$n$ prefix sums', '$n + 1$ prefix sums in $n$ residue classes $\\implies$ guaranteed collision', '$n - 1$ prefix sums'],
+      answerIndex: 1,
+      explanation: 'Including the empty prefix $P_0 = 0$ creates $n + 1$ prefix sums, forcing at least one colliding pair $P_j \\equiv P_{i-1} \\pmod n$ with non-empty sum $a_i + \\dots + a_j$.',
+    },
+  },
+  '4/lem-4.14': {
+    whyItWorks:
+      'Think of Binomial Lifting as $(b + t m^k)^m$: every term past $b^m$ gets hit by the Binomial coefficient $\\binom{m}{1} = m$ (giving $t m^{k+1}$) or higher powers $m^{2k} \\ge m^{k+1}$, wiping out ALL correction terms mod $m^{k+1}$!',
+    toyExample: {
+      title: 'Step From 3 ≡ 1 (mod 2) Up Through Higher Powers of 2',
+      setup: 'Watch the modulus climb by one factor of $m = 2$ at every $m$-th power:',
+      math: ['3 \\equiv 1 \\pmod 2 \\implies 3^2 = 9 \\equiv 1 \\pmod 4 \\implies 9^2 = 81 \\equiv 1 \\pmod 8'],
+      result: 'Every squaring multiplies the exponent of $2$ in $x - 1$ cleanly (and works for ANY modulus $m$, even composite)!',
+    },
+    quickCheck: {
+      question: 'If $a \\equiv b \\pmod{100}$, modulo which higher modulus MUST $a^{10} \\equiv b^{10}$ hold by Binomial Lifting?',
+      options: ['$1000$ ($= 10^3$)', '$110$', '$200$'],
+      answerIndex: 0,
+      explanation: 'Lemma 4.14 with $m = 10, k = 2$ lifts $a \\equiv b \\pmod{10^2}$ directly to $a^{10} \\equiv b^{10} \\pmod{10^3 = 1000}$.',
+    },
+  },
+  '4/lem-4.15': {
+    whyItWorks:
+      'In prime moduli $\\mathbb{Z}/p\\mathbb{Z}$, a degree-$d$ polynomial can NEVER have more than $d$ roots because $\\mathbb{Z}/p\\mathbb{Z}$ has NO zero divisors ($ab \\equiv 0 \\implies a \\equiv 0$ or $b \\equiv 0$). Over composite moduli $m = \\prod p_i^{e_i}$, CRT multiplies roots across factors!',
+    toyExample: {
+      title: 'Compare Root Counts of x² ≡ 1 Modulo 7 vs. Modulo 15',
+      setup: 'Use zero-product property mod $7$, vs CRT combining $x^2 \\equiv 1 \\pmod 3$ and $\\pmod 5$:',
+      math: ['\\bmod 7:\\; x \\in \\{1, 6\\} \\; (2 \\text{ roots}); \\qquad \\bmod 15:\\; x \\in \\{1, 4, 11, 14\\} \\; (2 \\cdot 2 = 4 \\text{ roots!})'],
+      result: 'Modulo composite $15$, the quadratic $x^2 - 1 \\equiv 0$ splits across both primes to yield FOUR roots instead of two!',
+    },
+    quickCheck: {
+      question: 'How many solutions does the quadratic $x^2 - x \\equiv 0 \\pmod{105}$ have? ($105 = 3 \\cdot 5 \\cdot 7$.)',
+      options: ['$2$', '$2^3 = 8$', '$3$'],
+      answerIndex: 1,
+      explanation: 'At each prime $p \\in \\{3, 5, 7\\}$, $x(x-1) \\equiv 0$ has $2$ roots ($0$ and $1$), so CRT combines them in $2 \\cdot 2 \\cdot 2 = 8$ ways modulo $105$!',
+    },
+  },
+  '4/l3.3': {
+    whyItWorks:
+      'Any $n \\times n$ grid needs every entry $(x_0 + i, y_0 + j)$ to share SOME prime. Assigning $n^2$ distinct primes $p_{i,j}$ to every cell and packing each row product into $A_i$ and column product into $B_j$ guarantees row congruences are pairwise coprime and intersect precisely at $p_{i,j}$!',
+    toyExample: {
+      title: 'Build a 2 × 2 Invisible Block Using Primes {2, 3, 5, 7}',
+      setup: 'Arrange $p = \\begin{pmatrix} 2 & 3 \\\\ 5 & 7 \\end{pmatrix}$ so row products are $A_1 = 6, A_2 = 35$ and column products are $B_1 = 10, B_2 = 21$:',
+      math: [
+        'x_0 \\equiv -1 \\pmod{6},\\; x_0 \\equiv -2 \\pmod{35} \\implies x_0 = 173',
+        'y_0 \\equiv -1 \\pmod{10},\\; y_0 \\equiv -2 \\pmod{21} \\implies y_0 = 19',
+      ],
+      result: 'Verify all four $(173+i, 19+j)$ pairs: $\\gcd(174, 20) = 2 \\ge 2$, $\\gcd(174, 21) = 3 \\ge 3$, $\\gcd(175, 20) = 5 \\ge 5$, and $\\gcd(175, 21) = 7 \\ge 7$. None is coprime!',
+    },
+    quickCheck: {
+      question: 'Why must the $n^2$ primes $p_{i,j}$ be chosen DISTINCT across all $n^2$ cells in the USAMO CRT square?',
+      options: [
+        'So every pair $(A_i, A_{i\'})$ across rows and $(B_j, B_{j\'})$ across columns stays pairwise coprime for CRT',
+        'Because primes only divide consecutive integers if repeated',
+        'To make $x_0 = y_0$',
+      ],
+      answerIndex: 0,
+      explanation: 'Chinese Remainder Theorem requires pairwise coprime moduli $A_1, \\dots, A_n$ (and $B_1, \\dots, B_n$), which holds immediately when no prime appears twice in the $n \\times n$ grid!',
     },
   },
 };

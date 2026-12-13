@@ -499,7 +499,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$m = 2^e u \\implies \\varphi(u) < m$', tone: 'blue', tag: 'descent' }],
       },
       {
-        label: '2. Kill the 2-Part via Unbounded Growth of a_n',
+        label: '2. Kill the 2-Part via Unbounded Growth of aₙ',
         math: ['a_{n+1} = 2^{a_n} > a_n \\implies \\exists\\, N_2:\\; a_n \\ge e \\; (\\forall\\, n \\ge N_2) \\implies a_n = 2^{a_{n-1}} \\equiv 0 \\pmod{2^e}'],
         note: 'Set $N = \\max(N_1, N_2) + 1$. For every $n \\ge N$, $a_{n-1} \\ge e$, freezing $a_n \\equiv 0 \\pmod{2^e}$.',
         tag: 'twopart',
@@ -682,7 +682,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
       'Introduce the Fermat quotients $q_p(k) = (k^{p-1} - 1)/p$ and evaluate $((p - 1)!)^{p-1} \\bmod p^2$ in two independent ways: once by multiplying $1 + p\\,q_p(k)$ and once by expanding $(-1 + p\\,w_p)^{p-1}$ from Theorem 5.4.',
     steps: [
       {
-        label: '1. Express the Power Sum via Fermat Quotients q_p(k)',
+        label: '1. Express Power Sum via Fermat Quotients qₚ(k)',
         math: ['q_p(k) := \\frac{k^{p-1} - 1}{p} \\in \\mathbb{Z} \\implies k^{p-1} = 1 + p\\,q_p(k) \\implies \\sum_{k=1}^{p-1} k^{p-1} = (p - 1) + p\\sum_{k=1}^{p-1} q_p(k)'],
         note: 'Because Fermat\'s Little Theorem guarantees $p \\mid (k^{p-1} - 1)$ for every $1 \\le k \\le p - 1$, each Fermat quotient $q_p(k)$ is an exact integer, letting us rewrite the whole power sum cleanly modulo $p^2$!',
         tag: 'fquot',
@@ -697,7 +697,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Product $\\to 1 + p\\sum q_p(k)$', tone: 'gold', tag: 'exp1' }],
       },
       {
-        label: '3. Second Expansion Using the Wilson Quotient w_p',
+        label: '3. Second Expansion Using Wilson Quotient wₚ',
         math: [
           '(p - 1)! = -1 + p\\,w_p \\qquad \\left(w_p := \\frac{(p - 1)! + 1}{p} \\in \\mathbb{Z}\\right)',
           '(-1 + p\\,w_p)^{p-1} \\equiv (-1)^{p-1} + (p - 1)(-1)^{p-2} p\\,w_p = 1 - (p - 1)p\\,w_p \\equiv 1 + p\\,w_p \\pmod{p^2}',
