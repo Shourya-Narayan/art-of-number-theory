@@ -1,4 +1,4 @@
-import { gcd, mod, modInverse, vp, isPrimeInt, eulerPhi } from './numberTheory';
+import { extendedGcd, gcd, lcm, mod, modInverse, vp, isPrimeInt, eulerPhi } from './numberTheory';
 
 export interface EuclidStep {
   x: number;
@@ -129,6 +129,22 @@ export function computeFrobenius(a: number, b: number): FrobeniusData {
       return repSet.has(n);
     },
   };
+}
+
+/** Unique fundamental representation n = a*x + b*y with 0 <= x < b for coprime (a, b). */
+export function findFundamentalFrobeniusRep(
+  a: number,
+  b: number,
+  n: number
+): { x: number; y: number; reachable: boolean } {
+  const safeA = Math.max(1, Math.round(a));
+  const safeB = Math.max(1, Math.round(b));
+  const target = Math.round(n);
+  const inv = modInverse(safeA, safeB);
+  if (inv < 0) return { x: 0, y: 0, reachable: false };
+  const x = mod(inv * target, safeB);
+  const y = (target - safeA * x) / safeB;
+  return { x, y, reachable: y >= 0 };
 }
 
 export interface PadicTower {
@@ -776,5 +792,173 @@ export function computeEqualSetsMap(a: number, m: number): {
     mapping,
     image: [...imgSet].sort((u, v) => u - v),
     fiberSize: d,
+  };
+}
+
+/** Ch. 1 (Fig 1.4 · Thm 1.15): Additive Subgroups (Ideals) aZ + bZ = gcd(a,b)Z and aZ ∩ bZ = lcm(a,b)Z */
+export function computeIdealRuler(
+  aIn: number,
+  bIn: number,
+  limit = 30
+): {
+  a: number;
+  b: number;
+  d: number;
+  lcmVal: number;
+  bezoutX: number;
+  bezoutY: number;
+  marksA: number[];
+  marksB: number[];
+  marksSum: number[];
+  marksIntersection: number[];
+} {
+  const a = Math.max(1, Math.round(aIn));
+  const b = Math.max(1, Math.round(bIn));
+  const { g: d, x: bezoutX, y: bezoutY } = extendedGcd(a, b);
+  const lcmVal = lcm(a, b);
+  const bound = Math.max(1, Math.round(limit));
+
+  const multiplesIn = (step: number): number[] => {
+    const out: number[] = [];
+    for (let k = -bound; k <= bound; k++) {
+      if (k % step === 0) out.push(k);
+    }
+    return out;
+  };
+
+  return {
+    a,
+    b,
+    d,
+    lcmVal,
+    bezoutX,
+    bezoutY,
+    marksA: multiplesIn(a),
+    marksB: multiplesIn(b),
+    marksSum: multiplesIn(d),
+    marksIntersection: multiplesIn(lcmVal),
+  };
+}
+
+/** Ch. 1 (Fig 1.8 · L2.9 / ISI UGA 2019 Q12): Reachable Lattice Cone from v1=(1,2) and v2=(2,1) */
+export function computeVectorCone(
+  XIn: number,
+  YIn: number
+): {
+  X: number;
+  Y: number;
+  numA: number;
+  numB: number;
+  aExact: number;
+  bExact: number;
+  sumMod3: number;
+  divisible3: boolean;
+  inCone: boolean;
+  reachable: boolean;
+} {
+  const X = Math.round(XIn);
+  const Y = Math.round(YIn);
+  const numA = 2 * Y - X;
+  const numB = 2 * X - Y;
+  const sumMod3 = mod(X + Y, 3);
+  const divisible3 = sumMod3 === 0;
+  const inCone = numA >= 0 && numB >= 0;
+  return {
+    X,
+    Y,
+    numA,
+    numB,
+    aExact: numA / 3,
+    bExact: numB / 3,
+    sumMod3,
+    divisible3,
+    inCone,
+    reachable: divisible3 && inCone,
+  };
+}
+
+export interface HarmonicTermInfo {
+  j: number;
+  v2: number;
+  oddPart: number;
+  isUniqueMax: boolean;
+  scaledNum: number;
+  scaledDen: number;
+}
+
+/** Ch. 1 (Fig 1.12 · L3.4): Non-Integrality of Harmonic Intervals sum_{j=m}^{m+n} 1/j */
+export function computeHarmonicInterval(
+  mIn: number,
+  nIn: number
+): {
+  m: number;
+  n: number;
+  end: number;
+  kMax: number;
+  uniqueMaxJ: number;
+  oddLcmB: number;
+  multiplierM: number;
+  integerSum: number;
+  oddNumerator: number;
+  terms: HarmonicTermInfo[];
+} {
+  const m = Math.max(1, Math.round(mIn));
+  const n = Math.max(1, Math.round(nIn));
+  const end = m + n;
+
+  let kMax = 0;
+  let uniqueMaxJ = m;
+  let oddLcmB = 1;
+  const raw: Array<{ j: number; v2: number; oddPart: number }> = [];
+
+  for (let j = m; j <= end; j++) {
+    const e2 = vp(j, 2);
+    const oddPart = j / (1 << e2);
+    oddLcmB = lcm(oddLcmB, oddPart);
+    if (e2 > kMax) {
+      kMax = e2;
+      uniqueMaxJ = j;
+    }
+    raw.push({ j, v2: e2, oddPart });
+  }
+
+  const multiplierM = (1 << Math.max(0, kMax - 1)) * oddLcmB;
+  let integerSum = 0;
+  let oddNumerator = 1;
+
+  const terms: HarmonicTermInfo[] = raw.map((r) => {
+    const isUniqueMax = r.j === uniqueMaxJ;
+    const bOverOdd = oddLcmB / r.oddPart;
+    if (isUniqueMax) {
+      oddNumerator = bOverOdd;
+      return {
+        ...r,
+        isUniqueMax: true,
+        scaledNum: bOverOdd,
+        scaledDen: 2,
+      };
+    }
+    const twoPow = 1 << Math.max(0, kMax - 1 - r.v2);
+    const val = twoPow * bOverOdd;
+    integerSum += val;
+    return {
+      ...r,
+      isUniqueMax: false,
+      scaledNum: val,
+      scaledDen: 1,
+    };
+  });
+
+  return {
+    m,
+    n,
+    end,
+    kMax,
+    uniqueMaxJ,
+    oddLcmB,
+    multiplierM,
+    integerSum,
+    oddNumerator,
+    terms,
   };
 }

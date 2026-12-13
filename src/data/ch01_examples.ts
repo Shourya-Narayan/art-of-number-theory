@@ -1,8 +1,8 @@
 import type { ProofItemData } from './types';
 
 /**
- * Chapter 1: Worked Examples (WE 1.20–1.26, 7 items) & Level 1 Foundation Drills (L1.1–1.5, 5 items)
- * Total: 12 verified items from ch01.pdf
+ * Chapter 1: Worked Examples (WE 1.20–1.26, 7 items) & Level 1 Foundation Drills (L1.1–1.6, 6 items)
+ * Total: 13 verified items from ch01.pdf
  */
 export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
   // ---------- 7 WORKED EXAMPLES (WE 1.20 – WE 1.26) ----------
@@ -651,12 +651,22 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
         chips: [{ text: '$a\\mathbb{Z} \\cap b\\mathbb{Z} = \\operatorname{lcm}(a,b)\\mathbb{Z}$', tone: 'blue', tag: 'lcm-univ' }],
       },
       {
-        label: '2. Associativity of GCD (b)',
+        label: '2. Concrete Verification on (12, 18)',
+        math: [
+          '12 \\mid 108 \\; (108 = 12 \\cdot 9), \\quad 18 \\mid 108 \\; (108 = 18 \\cdot 6) \\implies \\operatorname{lcm}(12, 18) = 36 \\mid 108',
+          '\\text{Generally: } M = q \\cdot \\operatorname{lcm}(a,b) + r \\implies a, b \\mid r \\implies r = 0',
+        ],
+        note: 'Testing $(a, b) = (12, 18)$ shows why $\\operatorname{lcm}(12, 18) = 36$ divides every larger common multiple like $72, 108, 144$; no remainder $0 < r < 36$ can be a common multiple.',
+        tag: 'lcm-ex',
+        chips: [{ text: '$36 \\mid 108$', tone: 'gold', tag: 'lcm-ex' }],
+      },
+      {
+        label: '3. Associativity of GCD (b)',
         math: [
           'd_1 = \\gcd(a, b), \\quad d = \\gcd(d_1, c)',
           'x \\mid a, b, c \\iff (x \\mid a,\\, x \\mid b) \\land x \\mid c \\stackrel{\\text{Thm 1.8e}}{\\iff} x \\mid d_1 \\land x \\mid c \\iff x \\mid d',
         ],
-        note: 'With $a, b$ not both zero so $\\gcd(a, b) > 0$ is defined, the common divisors of $(a, b, c)$ match those of $(\\gcd(a, b), c)$, so their maxima coincide.',
+        note: 'With $a, b$ not both zero so $\\gcd(a, b) > 0$ is defined, the common divisors of $(a, b, c)$ match those of $(\\gcd(a, b), c)$, so their maxima coincide and multi-argument $\\gcd$ computes pairwise.',
         tag: 'gcd-assoc',
         chips: [{ text: '$\\gcd(a,b,c) = \\gcd(\\gcd(a,b),c)$', tone: 'green', tag: 'gcd-assoc' }],
       },

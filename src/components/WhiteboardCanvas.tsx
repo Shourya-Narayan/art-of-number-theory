@@ -72,7 +72,12 @@ function getInkHex(color: InkColor, theme: ThemeMode): string {
 }
 
 // Only these visual modules change canvas output on passive pointer hover.
-const POINTER_HOVER_PROOFS = new Set(['carrom-billiard', 'lucas-sierpinski', 'nt-roadmap-dag']);
+const POINTER_HOVER_PROOFS = new Set([
+  'carrom-billiard',
+  'frobenius-lanes',
+  'lucas-sierpinski',
+  'nt-roadmap-dag',
+]);
 
 export const WhiteboardCanvas = memo(forwardRef<WhiteboardCanvasHandle, WhiteboardCanvasProps>(
   function WhiteboardCanvas(

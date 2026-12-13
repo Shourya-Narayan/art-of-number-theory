@@ -64,6 +64,26 @@ export const CH01_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       explanation: 'Positive multiples of $7$ above $100$ form a nonempty subset of $\\mathbb{Z}_{\\ge 0}$, so WOP guarantees a least element (namely $105$).',
     },
   },
+  '1/thm-1.2': {
+    whyItWorks:
+      'Because any nonempty subset of $\\mathbb{Z}_{\\ge 0}$ has a smallest member, any hypothetical counterexample set would contain a FIRST counterexample $m$: strong induction already secures every case before $m$, making a failure at $m$ impossible.',
+    toyExample: {
+      title: 'Why $n = ab$ Needs Strong Induction',
+      setup: 'Prove every integer $n \\ge 2$ is divisible by a prime by checking $n = 12$:',
+      math: ['12 = 3 \\cdot 4 \\quad (2 \\le 3 < 12 \\text{ and } 2 \\le 4 < 12) \\implies 3 \\text{ is prime (or } 4 = 2\\cdot 2 \\text{ has prime } 2\\text{)}'],
+      result: 'Knowing only $P(11)$ gives zero leverage on $12$; Strong Induction hands you BOTH $P(3)$ and $P(4)$ automatically!',
+    },
+    quickCheck: {
+      question: 'To prove by the Archimedean Property that $na \\ge b$ for some $n \\ge 1$, which set is tested under Well-Ordering?',
+      options: [
+        '$S = \\{b - na > 0 : n \\in \\mathbb{Z}_{>0}\\}$ (assuming $na < b$ for all $n$)',
+        '$S = \\{na - b : n \\in \\mathbb{Z}\\}$ (all positive and negative integers)',
+        '$S = \\{b / (na) : n \\in \\mathbb{Z}_{>0}\\}$',
+      ],
+      answerIndex: 0,
+      explanation: 'Under the contradiction assumption $na < b$ for all $n$, $S = \\{b - na\\}$ lies in $\\mathbb{Z}_{>0}$, so its minimum $b - n_0 a$ is immediately beaten by $b - (n_0 + 1)a$.',
+    },
+  },
   '1/thm-1.3': {
     whyItWorks:
       'Stepping backwards from $a$ in jumps of size $b$ eventually drops you into the window $[0, b - 1]$, and because that window is strictly narrower than one jump $b$, you can only land in ONE spot.',
@@ -84,6 +104,26 @@ export const CH01_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       explanation: 'Check: $4(-5) + 1 = -20 + 1 = -19$, and $0 \\le 1 < 4$. Remainder $-3$ violates $r \\ge 0$.',
     },
   },
+  '1/def-1.4': {
+    whyItWorks:
+      'Writing $a \\mid b$ as $b = ac$ keeps everything inside the integers, so you never accidentally introduce fractions or cancel a factor before coprimality allows it.',
+    toyExample: {
+      title: 'Testing $0$, Negatives, and Non-Divisibility',
+      setup: 'Check three classic edge cases of the definition $b = ac$:',
+      math: ['0 = 5 \\cdot 0 \\implies 5 \\mid 0, \\qquad -18 = (-6) \\cdot 3 \\implies (-6) \\mid (-18), \\qquad 4 \\nmid 14 \\; (14/4 \\notin \\mathbb{Z})'],
+      result: 'Zero is divisible by every nonzero integer, signs never affect divisibility, and $a \\mid b$ always puts the divisor on the LEFT!',
+    },
+    quickCheck: {
+      question: 'Which statement is ALWAYS true for every nonzero integer $a$?',
+      options: [
+        '$0 \\mid a$',
+        '$a \\mid 0$',
+        'If $a \\mid bc$, then $a \\mid b$ or $a \\mid c$',
+      ],
+      answerIndex: 1,
+      explanation: 'Since $0 = a \\cdot 0$, $a \\mid 0$ always holds. Meanwhile $0 \\mid a$ is false for $a \\neq 0$, and $6 \\mid 4 \\cdot 3$ shows $a \\mid bc$ fails without coprimality.',
+    },
+  },
   '1/thm-1.5': {
     whyItWorks:
       'Writing $a \\mid b$ as $b = ak$ turns divisibility into multiplication, so transitivity, linear combinations, and size bounds ($|a| \\le |b|$ for $b \\neq 0$) follow immediately from ordinary integer arithmetic.',
@@ -102,6 +142,22 @@ export const CH01_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       ],
       answerIndex: 0,
       explanation: 'Compute $(3n + 4) - 3(n + 1) = 1$. Any common divisor $d$ divides this linear combination, so $d \\mid 1$.',
+    },
+  },
+  '1/def-1.6': {
+    whyItWorks:
+      'Every common divisor of $a$ and $b$ lies in $[-\\max(|a|,|b|), \\max(|a|,|b|)]$, so the greatest common divisor always exists; distinguishing mutual from pairwise coprimality guards against subtle overlap of primes across $3+$ numbers.',
+    toyExample: {
+      title: 'Mutually vs. Pairwise Coprime on (6, 10, 15)',
+      setup: 'Compare the overall GCD against all pairwise GCDs of $6, 10, 15$:',
+      math: ['\\gcd(6, 10, 15) = 1, \\qquad \\gcd(6, 10) = 2,\\quad \\gcd(10, 15) = 5,\\quad \\gcd(6, 15) = 3'],
+      result: 'Although $6, 10, 15$ all divide $30$, their product $900$ does NOT divide $30$ because they are only mutually coprime, not pairwise coprime!',
+    },
+    quickCheck: {
+      question: 'What is $\\gcd(0, -14)$ according to Definition 1.6?',
+      options: ['$-14$', '$0$', '$14$'],
+      answerIndex: 2,
+      explanation: 'Every nonzero integer divides $0$, so the common divisors of $0$ and $-14$ are all divisors of $-14$, whose greatest positive element is $|-14| = 14$.',
     },
   },
   '1/thm-1.7': {
@@ -142,6 +198,26 @@ export const CH01_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       ],
       answerIndex: 1,
       explanation: 'Divide both $6$ and $15$ by $\\gcd(6, 15) = 3$: $6 \\mid 15k \\iff 2 \\mid 5k$. Since $\\gcd(2, 5) = 1$, Euclid’s Lemma forces $2 \\mid k$ (test $k = 2$: $6 \\mid 30$!).',
+    },
+  },
+  '1/lem-1.9': {
+    whyItWorks:
+      'Every integer dividing both $a$ and $b$ also divides $a - kb$, and every integer dividing $b$ and $a - kb$ reconstructs $a = (a - kb) + kb$, so the two pairs share the exact same set of common divisors!',
+    toyExample: {
+      title: 'Kill n Instantly in gcd(3n + 7, n + 2)',
+      setup: 'Subtract $3(n + 2)$ from the first argument without changing the GCD:',
+      math: ['\\gcd(3n + 7,\\; n + 2) = \\gcd\\bigl((3n + 7) - 3(n + 2),\\; n + 2\\bigr) = \\gcd(1,\\; n + 2) = 1'],
+      result: 'Because $k = 3$ is valid for EVERY integer $n$, one subtraction drops a variable GCD straight to $1$!',
+    },
+    quickCheck: {
+      question: 'Using Lemma 1.9, what does $\\gcd(10n + 3,\\; 2n + 1)$ simplify to after subtracting $5(2n + 1)$?',
+      options: [
+        '$\\gcd(2n + 1,\\; 2)$',
+        '$\\gcd(2n + 1,\\; 3)$',
+        '$\\gcd(2n + 1,\\; 5)$',
+      ],
+      answerIndex: 0,
+      explanation: '$(10n + 3) - 5(2n + 1) = -2$, and $\\gcd(2n + 1, -2) = \\gcd(2n + 1, 2) = 1$ (since $2n + 1$ is odd).',
     },
   },
   '1/thm-1.10': {
@@ -232,6 +308,86 @@ export const CH01_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       ],
       answerIndex: 0,
       explanation: 'By Theorem 1.15, $I = d\\mathbb{Z}$. Since $12, 20 \\in d\\mathbb{Z}$, $d$ divides both $12$ and $20$, hence $d \\mid 4$ (so $I$ is $4\\mathbb{Z}$, $2\\mathbb{Z}$, or $\\mathbb{Z}$).',
+    },
+  },
+  '1/lem-1.16': {
+    whyItWorks:
+      'Coprime-factor elimination $\\gcd(xz, y) = \\gcd(z, y)$ (when $\\gcd(x, y) = 1$) works because no common divisor of $y$ and $z$ can hide inside $x$; you can strip any coprime multiplier out of a $\\gcd$ for free.',
+    toyExample: {
+      title: 'Strip Powers of 2 Inside gcd(360, 75)',
+      setup: 'Notice $360 = 8 \\cdot 45$ and $\\gcd(8, 75) = 1$:',
+      math: ['\\gcd(8 \\cdot 45,\\; 75) = \\gcd(45,\\; 75) = 15'],
+      result: 'Dropping the coprime factor $8$ immediately turns a bulky GCD into $\\gcd(45, 75) = 15$!',
+    },
+    quickCheck: {
+      question: 'If $\\gcd(a, b) = 1$, what are ALL possible values of $\\gcd(a + b,\\; a^2 - ab + b^2)$?',
+      options: [
+        '$\\{1, 2\\}$',
+        '$\\{1, 3\\}$',
+        'Only $\\{1\\}$',
+      ],
+      answerIndex: 1,
+      explanation: 'Since $a^2 - ab + b^2 = (a + b)^2 - 3ab$ and $\\gcd(a + b, ab) = 1$, stripping $ab$ leaves $\\gcd(a + b, 3) \\in \\{1, 3\\}$.',
+    },
+  },
+  '1/lem-1.17': {
+    whyItWorks:
+      'Writing $a^{qn+r} - b^{qn+r} = a^r(a^{qn} - b^{qn}) + b^{qn}(a^r - b^r)$ isolates a clean multiple of $a^n - b^n$ and a remainder scaled by coprime $b^{qn}$, moving Euclid’s algorithm straight into the exponents!',
+    toyExample: {
+      title: 'Collapse gcd(2¹² − 1, 2⁸ − 1) in One Line',
+      setup: 'Apply Lemma 1.17 directly to the exponents $12$ and $8$:',
+      math: ['\\gcd(2^{12} - 1,\\; 2^8 - 1) = 2^{\\gcd(12, 8)} - 1 = 2^4 - 1 = 15'],
+      result: 'Check directly: $\\gcd(4095, 255) = 15$, without factoring $4095$!',
+    },
+    quickCheck: {
+      question: 'What is $\\gcd(3^{15} - 1,\\; 3^{10} - 1)$?',
+      options: [
+        '$3^5 - 1 = 242$',
+        '$3^2 - 1 = 8$',
+        '$3^{15-10} + 1 = 244$',
+      ],
+      answerIndex: 0,
+      explanation: 'By Lemma 1.17 with $a = 3, b = 1$, $\\gcd(3^{15} - 1, 3^{10} - 1) = 3^{\\gcd(15, 10)} - 1 = 3^5 - 1 = 242$.',
+    },
+  },
+  '1/lem-1.18': {
+    whyItWorks:
+      'Every pair of adjacent Fibonacci numbers is coprime, and $F_{u+v} = F_{u-1}F_v + F_u F_{v+1}$ drops $F_u F_{v+1}$ modulo $F_u$ before stripping coprime $F_{u-1}$, running Euclidean descent directly on the Fibonacci indices!',
+    toyExample: {
+      title: 'Compute gcd(F₁₂, F₈) Without Listing Large Terms',
+      setup: 'Use $\\gcd(F_m, F_n) = F_{\\gcd(m, n)}$ on $(m, n) = (12, 8)$:',
+      math: ['\\gcd(F_{12}, F_8) = F_{\\gcd(12, 8)} = F_4 = 3 \\quad (\\text{check: } F_{12} = 144,\\; F_8 = 21,\\; \\gcd(144, 21) = 3)'],
+      result: 'Index descent cuts $(144, 21)$ straight down to $F_4 = 3$ in one step!',
+    },
+    quickCheck: {
+      question: 'Since $F_5 = 5$, for which indices $n \\ge 1$ is the Fibonacci number $F_n$ divisible by $5$?',
+      options: [
+        'Only when $n$ is a power of $5$',
+        'Whenever $5 \\mid n$',
+        'Only when $n$ is odd',
+      ],
+      answerIndex: 1,
+      explanation: '$5 \\mid F_n \\iff F_5 \\mid F_n \\iff \\gcd(F_5, F_n) = F_5 \\iff F_{\\gcd(5, n)} = F_5 \\iff 5 \\mid n$.',
+    },
+  },
+  '1/lem-1.19': {
+    whyItWorks:
+      'Modulo $an + b$, we have $an \\equiv -b$, so scaling $P(n)$ by $a^m$ clears every fraction in $P(-b/a)$ and eliminates $n$ completely; when $\\gcd(a, b) = 1$, factors of $a$ cannot divide $an + b$ and strip cleanly off the bound!',
+    toyExample: {
+      title: 'Bound gcd(n² + 1, 2n + 3) and Strip Powers of 2',
+      setup: 'Multiply $P(n) = n^2 + 1$ by $a^2 = 4$ and substitute $2n \\equiv -3 \\pmod{2n + 3}$:',
+      math: ['4(n^2 + 1) = (2n)^2 + 4 \\equiv (-3)^2 + 4 = 13 \\pmod{2n + 3} \\implies \\gcd(n^2 + 1,\\; 2n + 3) \\mid 13'],
+      result: 'Because $\\gcd(2, 2n + 3) = 1$, multiplying by $4$ changed zero common divisors and bounded the GCD to $\\{1, 13\\}$!',
+    },
+    quickCheck: {
+      question: 'Evaluating $2^2 P(-3/2)$ for $P(n) = 2n^2 + n + 1$ and $2n + 3$ gives $R = 16$. Since $2n + 3$ is odd, what is the TRUE bound on $\\gcd(P(n), 2n + 3)$?',
+      options: [
+        'It can reach $16$',
+        'It must divide $1$ (after stripping $2^4$ from $16$)',
+        'It must equal $8$',
+      ],
+      answerIndex: 1,
+      explanation: 'Since $\\gcd(2, 2n + 3) = 1$, every power of $2$ is stripped from $R = 16$, proving $\\gcd(2n^2 + n + 1, 2n + 3) = 1$ for all $n$!',
     },
   },
   '1/thm-1.20': {

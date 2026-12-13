@@ -195,6 +195,16 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         tag: 'div-zero',
         chips: [{ text: '$a \\mid 0$ always ($a\\neq 0$)', tone: 'green', tag: 'div-zero' }],
       },
+      {
+        label: '3. Sign Invariance & Cancellation Caution',
+        math: [
+          'a \\mid b \\iff (-a) \\mid b \\iff a \\mid (-b), \\qquad 6 \\mid 4 \\cdot 3 \\text{ yet } 6 \\nmid 4,\\; 6 \\nmid 3',
+        ],
+        note: 'Negating either integer only flips the sign of $c$ in $b = ac$, so divisibility ignores signs. However, $a \\mid bc$ does NOT imply $a \\mid b$ or $a \\mid c$ unless $\\gcd(a, b) = 1$ (Euclid\'s Lemma, Thm 1.8).',
+        isKeyManipulation: true,
+        tag: 'div-trap',
+        chips: [{ text: '$a\\mid bc \\not\\Rightarrow a\\mid b\\text{ or }c$', tone: 'red', tag: 'div-trap' }],
+      },
     ],
     takeaway:
       'Never write $a / b$ when you mean $a \\mid b$. Translating $a \\mid b$ into $b = ac$ turns divisibility logic into elementary algebra.',
@@ -282,6 +292,15 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'pairwise',
         chips: [{ text: '$(6,10,15)$ mutually $\\neq$ pairwise', tone: 'red', tag: 'pairwise' }],
+      },
+      {
+        label: '3. Pairwise Coprime Product Rule',
+        math: [
+          '\\gcd(a_i, a_j) = 1\\; (i \\neq j) \\;\\land\\; a_i \\mid N \\;(\\forall i) \\implies (a_1 a_2 \\cdots a_k) \\mid N',
+        ],
+        note: 'Whenever moduli are pairwise coprime, no prime can appear in two different $a_i$, so their prime-power budgets do not overlap and every $a_i \\mid N$ upgrades cleanly to product divisibility $(a_1\\cdots a_k) \\mid N$.',
+        tag: 'pairwise-prod',
+        chips: [{ text: 'Pairwise $\\Rightarrow \\prod a_i \\mid N$', tone: 'green', tag: 'pairwise-prod' }],
       },
     ],
     takeaway:
@@ -473,22 +492,32 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       'Picture tiling an $a \\times b$ floor with the largest possible square tiles. Slicing off $b \\times b$ squares never changes which tile sizes fit the leftover strip, so the final square that fits cleanly is $\\gcd(a, b)$.',
     steps: [
       {
-        label: '1. Strict Remainder Descent',
-        math: ['b > r_1 > r_2 > \\dots > r_n > r_{n+1} = 0'],
-        note: 'Since the remainders are strictly decreasing nonnegative integers, Well-Ordering forces some $r_{n+1} = 0$ in at most $b$ steps (in fact $O(\\log b)$ by Lamé).',
-        tag: 'euclid-desc',
-        chips: [{ text: '$b > r_1 > \\dots > r_n > 0$', tone: 'blue', tag: 'euclid-desc' }],
+        label: '1. Rectangle Division & First Square Carving',
+        math: ['a = q_1 b + r_1 \\quad (0 \\le r_1 < b), \\qquad \\gcd(a, b) = \\gcd(b, r_1)'],
+        note: 'Carving $q_1$ maximal $b \\times b$ squares from an $a \\times b$ rectangle leaves a $b \\times r_1$ strip; by Lemma 1.9, any common tile side $d$ dividing $a$ and $b$ also divides $r_1$ and vice versa.',
+        tag: 'euclid-rect',
+        chips: [{ text: '$d\\mid a, d\\mid b \\iff d\\mid r_1$', tone: 'blue', tag: 'euclid-rect' }],
       },
       {
-        label: '2. Chain of GCD Invariance',
-        math: ['\\gcd(a, b) = \\gcd(b, r_1) = \\gcd(r_1, r_2) = \\dots = \\gcd(r_n, 0) = r_n'],
-        note: 'For Fig 1.1 ($56 \\times 21$): $56 = 2\\cdot 21 + 14$, $21 = 1\\cdot 14 + 7$, $14 = 2\\cdot 7 + 0 \\implies \\gcd(56, 21) = 7$.',
+        label: '2. Strict Remainder Descent',
+        math: ['b > r_1 > r_2 > \\dots > r_n > r_{n+1} = 0'],
+        note: 'Since the remainders are strictly decreasing nonnegative integers, Well-Ordering forces some $r_{n+1} = 0$ in at most $b$ steps (in fact $O(\\log b)$ by Lamé, Thm 1.20).',
+        tag: 'euclid-desc',
+        chips: [{ text: '$b > r_1 > \\dots > r_n > 0$', tone: 'gold', tag: 'euclid-desc' }],
+      },
+      {
+        label: '3. Chain Collapse to Exact d×d Tile',
+        math: [
+          '\\gcd(a, b) = \\gcd(b, r_1) = \\gcd(r_1, r_2) = \\dots = \\gcd(r_n, 0) = r_n',
+          '56 = 2\\cdot 21 + 14, \\quad 21 = 1\\cdot 14 + 7, \\quad 14 = 2\\cdot 7 + 0 \\implies \\gcd(56, 21) = 7',
+        ],
+        note: 'Chaining Lemma 1.9 across every carving wave leaves the last nonzero remainder $r_n = \\gcd(a, b)$, which geometrically is the side length of the largest square tile fitting the entire $a \\times b$ rectangle.',
         isKeyManipulation: true,
         tag: 'euclid-chain',
         chips: [{ text: '$\\gcd(56,21) = \\gcd(21,14) = \\gcd(14,7) = 7$', tone: 'gold', tag: 'euclid-chain' }],
       },
       {
-        label: '3. Extended Euclidean Algorithm',
+        label: '4. Extended Euclidean Algorithm',
         math: [
           '12378 = 4\\cdot 3054 + 162, \\quad 3054 = 18\\cdot 162 + 138, \\quad 162 = 1\\cdot 138 + 24',
           '138 = 5\\cdot 24 + 18, \\quad 24 = 1\\cdot 18 + 6, \\quad 18 = 3\\cdot 6 + 0',
@@ -592,18 +621,25 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$x = x_0 + \\frac{b}{d}t,\\; y = y_0 - \\frac{a}{d}t$', tone: 'gold', tag: 'dio-param' }],
       },
       {
-        label: '3. Counting Nonnegative Solutions',
+        label: '3. Nonnegative Quadrant Constraint',
         math: [
           'x \\ge 0 \\;\\land\\; y \\ge 0 \\iff -\\frac{x_0}{b\'} \\le t \\le \\frac{y_0}{a\'}',
-          '\\text{Interval length} = \\frac{y_0}{a\'} + \\frac{x_0}{b\'} = \\frac{a\'x_0 + b\'y_0}{a\'b\'} = \\frac{c\'}{a\'b\'}',
+          '3x + 5y = 43:\\quad (x_0, y_0) = (1, 8) \\implies -\\frac{1}{5} \\le t \\le \\frac{8}{3} \\implies t \\in \\{0, 1, 2\\}',
         ],
-        note: 'A closed interval of length $L = c\'/(a\'b\')$ contains either $\\lfloor L \\rfloor$ or $\\lfloor L \\rfloor + 1$ integers. For Fig 1.2 ($3x+5y=43$), $L = 43/15 \\approx 2.87$ yields $3$ nonnegative solutions: $(1,8), (6,5), (11,2)$.',
+        note: 'Requiring both coordinates $x = x_0 + b\'t$ and $y = y_0 - a\'t$ to be nonnegative restricts $t$ to the closed interval $[-x_0/b\', y_0/a\']$; for Fig 1.2 ($3x+5y=43$), this picks out $(1,8), (6,5), (11,2)$.',
+        tag: 'dio-quad',
+        chips: [{ text: '$3x+5y=43 \\to t \\in \\{0,1,2\\}$', tone: 'green', tag: 'dio-quad' }],
+      },
+      {
+        label: '4. Interval Length & Exact Count',
+        math: [
+          'L = \\frac{y_0}{a\'} + \\frac{x_0}{b\'} = \\frac{a\'x_0 + b\'y_0}{a\'b\'} = \\frac{c\'}{a\'b\'}',
+          'N_{\\ge 0}(a, b; c) \\in \\{\\lfloor L \\rfloor,\\; \\lfloor L \\rfloor + 1\\} \\quad (L = 43/15 \\approx 2.87 \\Rightarrow 3\\text{ solns})',
+        ],
+        note: 'Because $a\'x_0 + b\'y_0 = c\'$, the interval endpoints cancel and the width depends ONLY on $c\'/(a\'b\')$; any closed interval of length $L$ captures either $\\lfloor L \\rfloor$ or $\\lfloor L \\rfloor + 1$ integer parameters $t$.',
         isKeyManipulation: true,
         tag: 'dio-count',
-        chips: [
-          { text: 'Length $= c\'/(a\'b\')$', tone: 'green', tag: 'dio-count' },
-          { text: '$3x+5y=43 \\to 3$ solns', tone: 'violet', tag: 'dio-count' },
-        ],
+        chips: [{ text: 'Length $= c\'/(a\'b\')$', tone: 'violet', tag: 'dio-count' }],
       },
     ],
     takeaway:
@@ -652,19 +688,25 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$g(a,b) = ab - a - b$', tone: 'red', tag: 'frob-num' }],
       },
       {
-        label: '3. Pairing Symmetry & Exact Count',
+        label: '3. Mirror Involution',
         math: [
           'g - n = (ab - a - b) - (ax + by) = a\\underbrace{(b - 1 - x)}_{\\in [0, b-1]} + b\\underbrace{(-1 - y)}_{y\'}',
           'y \\ge 0 \\iff y\' = -1 - y \\le -1 < 0',
-          '\\#\\{\\text{non-representable}\\} = \\frac{g + 1}{2} = \\frac{(a - 1)(b - 1)}{2}',
         ],
-        note: 'Exactly half of the $g + 1 = (a-1)(b-1)$ integers in $[0, g]$ are impossible. For Fig 1.3 $(4, 7)$: $g = 17$ and $9$ integers are impossible.',
+        note: 'Reflecting $n \\mapsto g - n$ reverses the sign condition cleanly inside the fundamental strip: whenever $n$ has $y \\ge 0$ (reachable), its mirror partner $g - n$ has $y\' < 0$ (unreachable), and vice versa!',
         isKeyManipulation: true,
         tag: 'frob-sym',
-        chips: [
-          { text: '$n \\leftrightarrow g - n$', tone: 'gold', tag: 'frob-sym' },
-          { text: '$\\#\\text{gaps} = \\frac{(a-1)(b-1)}{2}$', tone: 'green', tag: 'frob-sym' },
+        chips: [{ text: '$n \\leftrightarrow g - n$', tone: 'violet', tag: 'frob-sym' }],
+      },
+      {
+        label: '4. Exact Gap Count',
+        math: [
+          '\\#\\{\\text{non-representable}\\} = \\frac{g + 1}{2} = \\frac{(a - 1)(b - 1)}{2}',
+          '(a, b) = (4, 7) \\implies g = 17, \\quad \\#\\{\\text{gaps}\\} = \\frac{3 \\cdot 6}{2} = 9',
         ],
+        note: 'Because $n \\leftrightarrow g - n$ pairs the $g + 1 = (a - 1)(b - 1)$ integers in $[0, g]$ into one hit and one gap each, exactly half fail; for Fig 1.3 $(4, 7)$, $g = 17$ and $9$ totals are impossible.',
+        tag: 'frob-count',
+        chips: [{ text: '$\\#\\text{gaps} = \\frac{(a-1)(b-1)}{2}$', tone: 'green', tag: 'frob-count' }],
       },
     ],
     takeaway:
@@ -678,7 +720,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     title: 'Additive Subgroups (Ideals) of Z Are Always Multiples dZ',
     kind: 'Thm',
     stage: 'Thm',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'ideal-ruler',
     source: 'Abstract Algebra / Ch.1',
     priority: 'essential',
     page: 21,
@@ -691,35 +734,46 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       'A set closed under subtraction acts like evenly spaced marks on a ruler: once you find the smallest positive gap $d$ in the set, every other element must land on an exact multiple of $d$, or else the remainder would create a smaller gap.',
     steps: [
       {
-        label: '1. Minimal Positive Generator',
+        label: '1. Subgroup Multiples & Closure',
+        math: [
+          'x, y \\in I \\implies 0 = x - x \\in I,\\; -x = 0 - x \\in I,\\; x + y = x - (0 - y) \\in I',
+          '6\\mathbb{Z} = \\{\\dots, -6, 0, 6, 12, \\dots\\}, \\qquad 10\\mathbb{Z} = \\{\\dots, -10, 0, 10, 20, \\dots\\}',
+        ],
+        note: 'Any set $I \\subseteq \\mathbb{Z}$ closed under subtraction contains $0$, negatives, and all integer multiples $qd$ once $d \\in I$, so $d\\mathbb{Z} \\subseteq I$ for every generator $d$ inside $I$.',
+        tag: 'pit-sub',
+        chips: [{ text: '$d \\in I \\Rightarrow d\\mathbb{Z} \\subseteq I$', tone: 'blue', tag: 'pit-sub' }],
+      },
+      {
+        label: '2. Minimal Positive Generator',
         math: [
           'I = \\{0\\} \\implies I = 0\\mathbb{Z}; \\qquad I \\neq \\{0\\} \\implies I \\cap \\mathbb{Z}_{>0} \\neq \\varnothing \\implies d = \\min(I \\cap \\mathbb{Z}_{>0})',
+          'x \\in I \\implies x = qd + r,\\; 0 \\le r < d \\implies r = x - qd \\in I \\implies r = 0 \\implies I = d\\mathbb{Z}',
         ],
-        note: 'Subtraction closure gives $0 = x - x \\in I$ and $-x = 0 - x \\in I$. Thus $I = \\{0\\}$ takes $d = 0$, while any nonzero $x \\in I$ puts $|x| \\in I \\cap \\mathbb{Z}_{>0}$, so WOP picks $d$ (unique since $d_1\\mathbb{Z} = d_2\\mathbb{Z}$ with $d_1, d_2 \\ge 0$ implies $d_1 = d_2$).',
-        tag: 'pit-min',
-        chips: [{ text: '$d = \\min(I \\cap \\mathbb{Z}_{>0})$', tone: 'blue', tag: 'pit-min' }],
-      },
-      {
-        label: '2. Division Algorithm Forces I = dZ',
-        math: ['x \\in I \\implies x = qd + r,\\; 0 \\le r < d', 'r = x - qd \\in I \\implies r = 0 \\implies x \\in d\\mathbb{Z}'],
-        note: 'Because $x + y = x - (0 - y) \\in I$, induction gives $qd \\in I$ for all $q \\in \\mathbb{Z}$ (so $d\\mathbb{Z} \\subseteq I$); then $r = x - qd \\in I$ with $0 \\le r < d$ forces $r = 0$, giving $I \\subseteq d\\mathbb{Z}$ and locking $I = d\\mathbb{Z}$.',
+        note: 'Taking $d = \\min(I \\cap \\mathbb{Z}_{>0})$ via Well-Ordering and dividing any $x \\in I$ by $d$ puts the remainder $r = x - qd$ inside $I$; since $0 \\le r < d$, minimality forces $r = 0$, proving $I = d\\mathbb{Z}$.',
         isKeyManipulation: true,
-        tag: 'pit-eq',
-        chips: [{ text: '$I = d\\mathbb{Z}$', tone: 'gold', tag: 'pit-eq' }],
+        tag: 'pit-min',
+        chips: [{ text: '$I = d\\mathbb{Z}$', tone: 'gold', tag: 'pit-min' }],
       },
       {
-        label: '3. Ideal Sum = gcd, Intersection = lcm',
+        label: '3. Ideal Sum Equals gcd',
         math: [
           'a_1\\mathbb{Z} + \\dots + a_k\\mathbb{Z} = \\gcd(a_1, \\dots, a_k)\\mathbb{Z}',
+          '6\\mathbb{Z} + 10\\mathbb{Z} = 2\\mathbb{Z} \\quad (2 = 6(2) + 10(-1))',
+        ],
+        note: 'Because $a\\mathbb{Z} + b\\mathbb{Z}$ is closed under subtraction and contains $a$ and $b$, its minimal positive generator divides both $a$ and $b$ while remaining an integer combination $ax + by$, matching $\\gcd(a, b)\\mathbb{Z}$!',
+        isKeyManipulation: true,
+        tag: 'pit-sum',
+        chips: [{ text: '$a\\mathbb{Z} + b\\mathbb{Z} = \\gcd(a,b)\\mathbb{Z}$', tone: 'green', tag: 'pit-sum' }],
+      },
+      {
+        label: '4. Ideal Intersection Equals lcm',
+        math: [
           'a\\mathbb{Z} \\cap b\\mathbb{Z} = \\operatorname{lcm}(a, b)\\mathbb{Z}',
-          '6\\mathbb{Z} + 10\\mathbb{Z} = 2\\mathbb{Z}, \\qquad 6\\mathbb{Z} \\cap 10\\mathbb{Z} = 30\\mathbb{Z}',
+          '6\\mathbb{Z} \\cap 10\\mathbb{Z} = 30\\mathbb{Z} = \\{\\dots, -30, 0, 30, 60, \\dots\\}',
         ],
-        note: 'Ideal sums generalize Bézout directly to $k$ integers, and intersections yield the universal property of $\\operatorname{lcm}$.',
-        tag: 'pit-cor',
-        chips: [
-          { text: '$\\sum a_i\\mathbb{Z} = \\gcd\\,\\mathbb{Z}$', tone: 'green', tag: 'pit-cor' },
-          { text: '$a\\mathbb{Z}\\cap b\\mathbb{Z} = \\operatorname{lcm}\\,\\mathbb{Z}$', tone: 'violet', tag: 'pit-cor' },
-        ],
+        note: 'The intersection $a\\mathbb{Z} \\cap b\\mathbb{Z}$ is also closed under subtraction and holds all common multiples of $a$ and $b$, so its minimal positive generator is $\\operatorname{lcm}(a, b)$ and every common multiple is a multiple of $\\operatorname{lcm}(a, b)$.',
+        tag: 'pit-cap',
+        chips: [{ text: '$a\\mathbb{Z} \\cap b\\mathbb{Z} = \\operatorname{lcm}(a,b)\\mathbb{Z}$', tone: 'violet', tag: 'pit-cap' }],
       },
     ],
     takeaway:

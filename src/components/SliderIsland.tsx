@@ -6,11 +6,12 @@ import type { SliderConfig } from '../types/proof';
 interface SliderIslandProps {
   slider: SliderConfig;
   value: number;
+  extra?: Record<string, number>;
   islandController: FloatingIslandController;
   onChange: (v: number) => void;
 }
 
-export const SliderIsland = memo(function SliderIsland({ slider, value, islandController, onChange }: SliderIslandProps) {
+export const SliderIsland = memo(function SliderIsland({ slider, value, extra, islandController, onChange }: SliderIslandProps) {
   const sliderIsland = useFloatingIsland<HTMLDivElement>('slider', islandController);
   return (
     <div
@@ -35,7 +36,7 @@ export const SliderIsland = memo(function SliderIsland({ slider, value, islandCo
         aria-label={slider.label}
       />
       <span className="slider-island-value text-[12px] font-bold text-[var(--accent)] whitespace-nowrap tabular-nums min-w-[64px] text-right">
-        {slider.formatValue(value)}
+        {slider.formatValue(value, extra)}
       </span>
     </div>
   );

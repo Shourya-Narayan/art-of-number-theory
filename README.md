@@ -41,7 +41,7 @@ This project turns the whole 12-chapter arc into a live, tactile whiteboard you 
 
 ## What's inside
 
-- **28 live interactive HTML5 Canvas proofs** rendered with a custom deterministic sketchy geometry engine (`mulberry32` seeded strokes, hachure fills, animated step transitions, draggable handles, and spotlight tags).
+- **31 live interactive HTML5 Canvas proofs** rendered with a custom deterministic sketchy geometry engine (`mulberry32` seeded strokes, hachure fills, animated step transitions, draggable handles, and spotlight tags).
 - **531 indexed theorems, lemmas, worked examples, 20 beginner Foundation Bridges, and ISI / CMI / Olympiad problems** across **Chapters 1–12**, each with full KaTeX statements, *Simplicity of Genius* Key Idea + Plain-English intuition strips, progressive algebraic steps, spoiler-free Practice Mode, and exam takeaways.
 - **Visual · Algebraic · Split views**: switch between the live canvas proof, the formal KaTeX derivation, or both side by side without losing your place.
 - **Whiteboard ink & navigation**: draw or highlight directly over diagrams and proofs in 4 colors, hold middle-mouse to pan the board, and use `Alt + Scroll` to zoom (click the `%` badge to reset to `100%`).
@@ -56,7 +56,7 @@ This project turns the whole 12-chapter arc into a live, tactile whiteboard you 
 
 | Ch. | Topic | Live Canvas Modules |
 | :-: | :--- | :--- |
-| **1** | Euclidean Structure, GCD & Ideals | Euclidean Square Carving (`thm-1.10`), Linear Diophantine Lattice (`thm-1.12`), Two-Coin Frobenius Mirror (`thm-1.13`), Lattice Triangle Counting (`we-1.26`), Carrom Board Billiard Unfolding (`l2.4`) |
+| **1** | Euclidean Structure, GCD & Ideals | Euclidean Square Carving (`thm-1.10`), Linear Diophantine Lattice (`thm-1.12`), Two-Coin Frobenius Mirror (`thm-1.13`), Ideal Subgroups Ruler (`thm-1.15`), Lattice Triangle Counting (`we-1.26`), Carrom Board Billiard Unfolding (`l2.4`), Vector Reachability Cone (`l2.9`), Harmonic 2-adic Peak (`l3.4`) |
 | **2** | Primes, FTA & Valuations | Prime-Power Towers (`thm-2.9`), Inclusion-Exclusion Sieve (`thm-2.13`), Mod-30 Primorial Wheel Sieve (`l2.9`) |
 | **3** | Base Systems, Digits & Repunits | Mod-13 Alternating Block Cycle (`thm-3.8`), Power-of-2 Josephus Circle (`l2.13`) |
 | **4** | Congruences & CRT | CRT $5 \times 3$ Bijection Grid (`thm-4.7`), Equal Sets Residue Scaling (`lem-4.9`) |

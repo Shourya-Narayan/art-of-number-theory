@@ -1,12 +1,12 @@
 import type { ProofItemData } from './types';
 
 /**
- * Chapter 1: Level 2 ISI/CMI PYQs & Olympiad Problems (L2.1–2.13, 13 items)
+ * Chapter 1: Level 2 ISI/CMI PYQs & Olympiad Problems (L2.1–2.13 omitting L2.12, 12 items)
  *           + Level 3 Advanced Olympiad Problems (L3.1–3.5, 5 items)
- * Total: 18 verified items from ch01.pdf
+ * Total: 17 verified items from ch01.pdf
  */
 export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
-  // ---------- 13 LEVEL 2 PROBLEMS (10 ISI/CMI PYQs + 3 Titu 104) ----------
+  // ---------- 12 LEVEL 2 PROBLEMS (10 ISI/CMI PYQs + 2 Titu 104) ----------
   {
     id: 'l2.1',
     chapter: 1,
@@ -410,10 +410,18 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       'Minimizing group size is equivalent to MAXIMIZING the number of identical groups $k$, which must divide $60, 84,$ and $108$; so $k_{\\max} = \\gcd(60, 84, 108) = 12$!',
     steps: [
       {
-        label: '1. Translate to Common Divisor',
+        label: '1. Model Identical Groups as Common Divisors',
         math: [
-          'k \\mid 60, \\quad k \\mid 84, \\quad k \\mid 108 \\implies k \\mid \\gcd(60, 84, 108)',
-          '60 = 12\\cdot 5, \\quad 84 = 12\\cdot 7, \\quad 108 = 12\\cdot 9 \\implies k_{\\max} = 12',
+          'k \\text{ identical groups} \\implies k \\mid 60, \\quad k \\mid 84, \\quad k \\mid 108 \\implies k \\mid \\gcd(60, 84, 108)',
+        ],
+        note: 'Because every group receives the same integer number of students from each of the three classes, the total number of groups $k$ must simultaneously divide $60$, $84$, and $108$.',
+        tag: 'isi17-mod',
+        chips: [{ text: '$k \\mid 60, 84, 108$', tone: 'blue', tag: 'isi17-mod' }],
+      },
+      {
+        label: '2. Maximize Group Count via GCD',
+        math: [
+          '60 = 12\\cdot 5, \\quad 84 = 12\\cdot 7, \\quad 108 = 12\\cdot 9, \\qquad \\gcd(5, 7, 9) = 1 \\implies k_{\\max} = 12',
         ],
         note: 'Factoring out $12$ leaves the reduced counts $(5, 7, 9)$ with $\\gcd(5, 7, 9) = 1$, proving we cannot split the $252$ students into more than $k_{\\max} = 12$ identical groups.',
         isKeyManipulation: true,
@@ -421,9 +429,9 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         chips: [{ text: '$k_{\\max} = \\gcd(60,84,108) = 12$', tone: 'gold', tag: 'isi17-k' }],
       },
       {
-        label: '2. Compute Minimum Group Size',
+        label: '3. Compute Minimum Group Size',
         math: ['\\text{Min group size} = \\frac{60 + 84 + 108}{12} = 5 + 7 + 9 = 21'],
-        note: 'Each of the $12$ groups gets $5$ from class 1, $7$ from class 2, and $9$ from class 3; total $21$ students, Option (D)!',
+        note: 'Maximizing $k$ minimizes the size $252/k$: each of the $12$ groups gets $5 + 7 + 9 = 21$ students, giving Option (D) and avoiding the $k = 12$ distractor in Option (A)!',
         tag: 'isi17-ans',
         chips: [{ text: 'Option (D): $21$', tone: 'green', tag: 'isi17-ans' }],
       },
@@ -515,7 +523,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     title: 'ISI UGA 2019, Q12: Lattice Vector Reachability Cone',
     kind: 'L2',
     stage: 'L2',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'reachability-cone',
     source: 'ISI UGA 2019 Q12',
     isPyq: true,
     priority: 'essential',
@@ -527,27 +536,37 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       'Solve $a(1, 2) + b(2, 1) = (X, Y)$ explicitly: $(X, Y)$ is reachable iff BOTH (1) $3 \\mid (X + Y)$ (lattice congruence) AND (2) $\\frac{1}{2} X \\le Y \\le 2X$ (nonnegative cone $a, b \\ge 0$)!',
     steps: [
       {
-        label: '1. Invert the 2×2 Step Matrix',
+        label: '1. Span of Basis Vectors v₁ and v₂',
+        math: [
+          'a(1, 2) + b(2, 1) = (X, Y) \\quad (a, b \\in \\mathbb{Z}_{\\ge 0})',
+          '\\text{Cone constraint } a, b \\ge 0 \\iff \\frac{1}{2} X \\le Y \\le 2X',
+        ],
+        note: 'Every nonnegative move adds $(1, 2)$ or $(2, 1)$, trapping all reachable points inside the geometric wedge bounded by rays $Y = \\frac{1}{2}X$ and $Y = 2X$ and shifting $X + Y$ by $+3$ per step.',
+        tag: 'isi19-cone',
+        chips: [{ text: '$\\frac{1}{2} X \\le Y \\le 2X$', tone: 'blue', tag: 'isi19-cone' }],
+      },
+      {
+        label: '2. Invert the 2×2 Step Matrix',
         math: [
           'a + 2b = X, \\qquad 2a + b = Y',
           'a = \\frac{2Y - X}{3}, \\qquad b = \\frac{2X - Y}{3}',
         ],
-        note: 'Exact reachability condition: $a, b \\in \\mathbb{Z}_{\\ge 0} \\iff 3 \\mid (2Y - X)$, $2Y \\ge X$, and $2X \\ge Y$.',
+        note: 'Exact reachability condition: $a, b \\in \\mathbb{Z}_{\\ge 0} \\iff 3 \\mid (2Y - X)$ (equivalently $3 \\mid X + Y$), $2Y \\ge X$, and $2X \\ge Y$.',
         isKeyManipulation: true,
         tag: 'isi19-inv',
         chips: [{ text: '$a = \\frac{2Y-X}{3},\\; b = \\frac{2X-Y}{3}$', tone: 'gold', tag: 'isi19-inv' }],
       },
       {
-        label: '2. Test P = (30, 63)',
+        label: '3. Test P = (30, 63)',
         math: ['b = \\frac{2(30) - 63}{3} = \\frac{-3}{3} = -1 < 0 \\implies P \\text{ lies OUTSIDE the cone!}'],
-        note: 'Even though $3 \\mid (30 + 63) = 93$, $P$ requires $b = -1 < 0$ (slope $63/30 > 2$), so $P$ is unreachable.',
+        note: 'Even though $3 \\mid (30 + 63) = 93$ passes the modular invariant, $P$ requires $b = -1 < 0$ (slope $63/30 > 2$), placing it outside the nonnegative cone.',
         tag: 'isi19-p',
         chips: [{ text: '$P$: $b = -1 < 0$ (NO)', tone: 'red', tag: 'isi19-p' }],
       },
       {
-        label: '3. Test Q = (100, 100)',
+        label: '4. Test Q = (100, 100)',
         math: ['a = b = \\frac{200 - 100}{3} = \\frac{100}{3} \\notin \\mathbb{Z} \\implies Q \\text{ fails } 3 \\mid (X + Y)!'],
-        note: 'Point $Q$ fails the integer divisibility test ($3 \\nmid 200$) while $P$ fails the non-negativity cone test ($b = -1 < 0$), so neither $P$ nor $Q$ can be reached. Option **(D)**!',
+        note: 'Point $Q$ sits right on the center ray $Y = X$ inside the cone yet fails the integer divisibility check ($3 \\nmid 200$), so neither $P$ nor $Q$ is reachable. Option **(D)**!',
         tag: 'isi19-ans',
         chips: [{ text: 'Option (D): Neither $P$ nor $Q$', tone: 'green', tag: 'isi19-ans' }],
       },
@@ -731,19 +750,25 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       'Eliminate the leading term directly via Lem 1.9: for (a) subtract $(n+1)(n!+1)$ to leave $n$, which divides $n!$ so is coprime to $n! + 1$; for (b) $5(12n+1) - 2(30n+2) = 1$!',
     steps: [
       {
-        label: '1. Factorial Elimination (a)',
+        label: '1. Wipe Out (n+1)! to Expose n (a)',
         math: [
-          '(n+1)! + 1 - (n+1)(n! + 1) = -n',
+          '(n+1)! + 1 - (n+1)(n! + 1) = (n+1)! + 1 - (n+1)! - (n+1) = -n',
           '\\gcd(n! + 1,\\; (n+1)! + 1) = \\gcd(n! + 1,\\; n)',
-          'n \\mid n! \\implies \\gcd(n! + 1,\\; n) = \\gcd(1, n) = 1',
         ],
-        note: 'First subtract $(n + 1)$ copies of $n! + 1$ to wipe out $(n+1)!$ and leave $n$; then subtract $n!$ (which is already a multiple of $n$) to collapse the $\\gcd$ to $\\gcd(1, n) = 1$!',
+        note: 'Multiplying $n! + 1$ by $(n + 1)$ matches the leading factorial $(n+1)!$ exactly, so subtracting via Lemma 1.9 leaves only the tiny remainder $-n$!',
         isKeyManipulation: true,
         tag: 'fac-a',
-        chips: [{ text: '$\\gcd(n!+1, n) = 1$', tone: 'blue', tag: 'fac-a' }],
+        chips: [{ text: '$\\gcd(n!+1,\\, n)$', tone: 'blue', tag: 'fac-a' }],
       },
       {
-        label: '2. IMO 1959 P1: One-Line Bézout (b)',
+        label: '2. Collapse Remainder Using n | n! (a)',
+        math: ['n \\mid n! \\implies \\gcd(n! + 1,\\; n) = \\gcd((n! + 1) - n!,\\; n) = \\gcd(1, n) = 1'],
+        note: 'Because $n$ already divides $n!$ cleanly for every $n \\ge 1$, subtracting $n!$ collapses the remaining $\\gcd(n! + 1, n)$ straight down to $\\gcd(1, n) = 1$.',
+        tag: 'fac-done',
+        chips: [{ text: '$\\gcd(1, n) = 1$', tone: 'gold', tag: 'fac-done' }],
+      },
+      {
+        label: '3. IMO 1959 P1: One-Line Bézout (b)',
         math: ['5(12n + 1) - 2(30n + 2) = (60n + 5) - (60n + 4) = 1', '\\therefore\\; \\gcd(12n + 1,\\; 30n + 2) = 1'],
         note: 'By Thm 1.8(a), exhibiting $5A - 2B = 1$ proves the fraction $\\frac{12n+1}{30n+2}$ is in lowest terms for EVERY integer $n$.',
         isKeyManipulation: true,
@@ -923,7 +948,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     title: 'Non-Integrality of Harmonic Intervals (Titu 104 Adv #9)',
     kind: 'L3',
     stage: 'L3',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'harmonic-2adic',
     source: 'Titu 104 Adv #9',
     priority: 'essential',
     page: 54,
@@ -934,9 +960,18 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       'Find the UNIQUE integer in $[m, m + n]$ divisible by the highest power $2^k$; multiply $H$ by $2^{k-1} B$ (where $B$ is the $\\operatorname{lcm}$ of all odd parts) so EVERY term except one becomes an integer, leaving $\\text{integer} + \\frac{\\text{odd}}{2}$!',
     steps: [
       {
-        label: '1. Uniqueness of Maximal Power of 2',
+        label: '1. Inspect Interval [m, m+n] & Binary Powers',
         math: [
-          'k = \\max\\{v_2(j) : m \\le j \\le m + n\\} \\ge 1 \\quad (\\text{since } [m, m+n] \\text{ has } \\ge 2 \\text{ integers})',
+          'H = \\sum_{j=m}^{m+n} \\frac{1}{j} \\quad (n \\ge 1 \\implies |[m, m+n]| = n + 1 \\ge 2)',
+          'k = \\max\\{v_2(j) : m \\le j \\le m + n\\} \\ge 1',
+        ],
+        note: 'Any interval $[m, m + n]$ of length $\\ge 2$ contains at least one even integer, so the maximum 2-adic valuation $k = \\max v_2(j)$ across the denominators is at least $1$.',
+        tag: 'harm-int',
+        chips: [{ text: '$k = \\max v_2(j) \\ge 1$', tone: 'blue', tag: 'harm-int' }],
+      },
+      {
+        label: '2. Uniqueness of Maximal Power of 2',
+        math: [
           '\\text{Suppose } j_1 < j_2 \\in [m, m+n] \\text{ both have } 2^k \\mid j_i:',
           'j_1 = 2^k a,\\; j_2 = 2^k b \\; (a < b \\text{ odd} \\implies b \\ge a + 2) \\implies 2^k(a + 1) \\in (j_1, j_2) \\text{ is divisible by } 2^{k+1}!',
         ],
@@ -946,19 +981,19 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Unique $j^* = 2^k u \\in [m, m+n]$', tone: 'gold', tag: 'harm-uniq' }],
       },
       {
-        label: '2. Multiply by 2^(k-1) B to Isolate the Pole',
+        label: '3. Multiply by 2^(k-1) B to Isolate the Pole',
         math: [
           'B = \\operatorname{lcm}\\{\\text{odd parts of } m, m+1, \\dots, m+n\\} \\quad (B \\text{ odd})',
           'M = 2^{k-1} B \\implies \\frac{M}{j} \\in \\mathbb{Z} \\quad \\forall\\, j \\neq j^*',
           '\\frac{M}{j^*} = \\frac{2^{k-1} B}{2^k u} = \\frac{B / u}{2} \\quad (\\text{where } B/u \\text{ is an ODD integer!})',
         ],
-        note: 'Every denominator $j \\neq j^*$ has $v_2(j) \\le k - 1$ and odd part dividing $B$, so $M/j$ is an exact integer.',
+        note: 'Every denominator $j \\neq j^*$ has $v_2(j) \\le k - 1$ and odd part dividing $B$, so $M/j$ is an exact integer, whereas $M/j^*$ alone retains a surviving factor of $2$ in the denominator.',
         isKeyManipulation: true,
         tag: 'harm-iso',
-        chips: [{ text: '$M\\cdot H = \\text{int} + \\frac{\\text{odd}}{2}$', tone: 'blue', tag: 'harm-iso' }],
+        chips: [{ text: '$M\\cdot H = \\text{int} + \\frac{\\text{odd}}{2}$', tone: 'violet', tag: 'harm-iso' }],
       },
       {
-        label: '3. Contradiction',
+        label: '4. Contradiction',
         math: ['\\text{If } H \\in \\mathbb{Z},\\text{ then } M H \\in \\mathbb{Z} \\implies \\frac{B/u}{2} \\in \\mathbb{Z},\\text{ impossible since } B/u \\text{ is odd!}'],
         note: 'An integer $MH$ can never equal an integer plus a half-integer $\\text{odd}/2$, so our assumption $H \\in \\mathbb{Z}$ collapses; proving no partial harmonic sum of length $\\ge 2$ is ever an integer.',
         tag: 'harm-done',

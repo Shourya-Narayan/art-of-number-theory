@@ -17,6 +17,17 @@ import {
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
+const DIO_MODES: Array<{ id: number; a: number; b: number; label: string }> = [
+  { id: 0, a: 3, b: 5, label: '3x+5y=c (d=1)' },
+  { id: 1, a: 6, b: 9, label: '6x+9y=c (d=3)' },
+  { id: 2, a: 4, b: 7, label: '4x+7y=c (d=1)' },
+];
+
+function getDioCoefs(extra?: Record<string, number>): { id: number; a: number; b: number } {
+  const idx = clamp(Math.round(extra?.eqMode ?? 0), 0, DIO_MODES.length - 1);
+  return DIO_MODES[idx];
+}
+
 // 15. Ch. 1: Thm 1.12 (Fig 1.2): Linear Diophantine Lattice 3x + 5y = c
 // =========================================================================
 export const linearDiophantineProof: ProofModule = {
@@ -25,14 +36,17 @@ export const linearDiophantineProof: ProofModule = {
   badge: 'Thm 1.12',
   title: 'Linear Diophantine Lattice',
   stage: 'L1',
-  hint: 'Drag line handle, slide c, or toggle (3,5) vs (6,9)',
+  hint: 'Drag line handle, slide c, or switch equation preset',
   slider: {
     label: 'Target c',
     min: 15,
     max: 58,
     step: 1,
     defaultValue: 43,
-    formatValue: (v) => `3x + 5y = ${Math.round(v)}`,
+    formatValue: (v, extra) => {
+      const { a, b } = getDioCoefs(extra);
+      return `${a}x + ${b}y = ${Math.round(v)}`;
+    },
   },
   defaultExtra: { eqMode: 0 },
   steps: [
@@ -41,9 +55,7 @@ export const linearDiophantineProof: ProofModule = {
       duration: 2300,
       chips: (c, extra) => {
         const cv = clamp(Math.round(c), 15, 58);
-        const nonCop = Math.round(extra.eqMode ?? 0) === 1;
-        const a = nonCop ? 6 : 3;
-        const b = nonCop ? 9 : 5;
+        const { a, b } = getDioCoefs(extra);
         const d = gcd(a, b);
         const ok = cv % d === 0;
         return [
@@ -56,9 +68,7 @@ export const linearDiophantineProof: ProofModule = {
       label: '2 · Step Vector (+b/d, −a/d)',
       duration: 2600,
       chips: (c, extra) => {
-        const nonCop = Math.round(extra.eqMode ?? 0) === 1;
-        const a = nonCop ? 6 : 3;
-        const b = nonCop ? 9 : 5;
+        const { a, b } = getDioCoefs(extra);
         const lat = computeLinearDiophantineLattice(a, b, clamp(Math.round(c), 15, 58));
         if (!lat.solvable) {
           return [{ text: `No integer lattice points (d ∤ c)`, tag: 'line', tone: 'red' }];
@@ -73,9 +83,7 @@ export const linearDiophantineProof: ProofModule = {
       label: '3 · Nonnegative Quadrant',
       duration: 2700,
       chips: (c, extra) => {
-        const nonCop = Math.round(extra.eqMode ?? 0) === 1;
-        const a = nonCop ? 6 : 3;
-        const b = nonCop ? 9 : 5;
+        const { a, b } = getDioCoefs(extra);
         const lat = computeLinearDiophantineLattice(a, b, clamp(Math.round(c), 15, 58));
         if (!lat.solvable) {
           return [{ text: `0 solutions in ℤ²`, tag: 'nonneg', tone: 'red' }];
@@ -96,9 +104,7 @@ export const linearDiophantineProof: ProofModule = {
       isResult: true,
       chips: (c, extra) => {
         const cv = clamp(Math.round(c), 15, 58);
-        const nonCop = Math.round(extra.eqMode ?? 0) === 1;
-        const a = nonCop ? 6 : 3;
-        const b = nonCop ? 9 : 5;
+        const { a, b } = getDioCoefs(extra);
         const lat = computeLinearDiophantineLattice(a, b, cv);
         if (!lat.solvable) {
           return [
@@ -122,9 +128,7 @@ export const linearDiophantineProof: ProofModule = {
   ],
   render: ({ ctx, pal, layout, stepIdx, t, param, extra, hoverTag, registerHandle, registerRegion, setExtra }) => {
     const c = clamp(Math.round(param), 15, 58);
-    const nonCop = Math.round(extra.eqMode ?? 0) === 1;
-    const aCoef = nonCop ? 6 : 3;
-    const bCoef = nonCop ? 9 : 5;
+    const { id: activeModeId, a: aCoef, b: bCoef } = getDioCoefs(extra);
     const lat = computeLinearDiophantineLattice(aCoef, bCoef, c);
     const prog = easeOutCubic(t);
 
@@ -215,17 +219,13 @@ export const linearDiophantineProof: ProofModule = {
       handLabel(ctx, `${gy}`, ox - 14, sy, { size: 14, color: pal.muted, halo: pal.halo, align: 'right' });
     }
 
-    // Clickable equation mode toggle pills: (3,5) coprime vs (6,9) d=3 failure-mode explorer
-    const modes = [
-      { id: 0, label: '3x+5y=c (d=1)' },
-      { id: 1, label: '6x+9y=c (d=3)' },
-    ];
-    const pillW = 114;
+    // Clickable equation mode toggle pills: (3,5) vs (6,9) vs (4,7)
+    const pillW = 108;
     const pillH = 24;
     const pillY = Math.max(layout.safeTop + 2, py0 - 30);
-    modes.forEach((m, idx) => {
+    DIO_MODES.forEach((m, idx) => {
       const bx = px0 + idx * (pillW + 8);
-      const active = (nonCop ? 1 : 0) === m.id;
+      const active = activeModeId === m.id;
       roughRoundRect(ctx, bx, pillY, pillW, pillH, 8, {
         fill: active ? pal.blueSoft : pal.cardBg,
         stroke: active ? pal.blue : pal.cardBorder,
@@ -233,7 +233,7 @@ export const linearDiophantineProof: ProofModule = {
         seed: 15080 + idx * 17,
       });
       handLabel(ctx, m.label, bx + pillW / 2, pillY + pillH / 2, {
-        size: 13,
+        size: 12.5,
         color: active ? pal.blue : pal.muted,
       });
       registerRegion({
@@ -341,13 +341,45 @@ export const linearDiophantineProof: ProofModule = {
         dotPoint(ctx, sx, sy, pt.nonneg ? 7.2 : 5.5, fill, pal.bg, 2);
         const dyOff = pt.nonneg ? (idx % 2 === 0 ? -18 : 19) : -16;
         const dxOff = pt.x < 0 ? 16 : 20;
-        handLabel(ctx, `(${pt.x},${pt.y})`, sx + dxOff, sy + dyOff, {
-          size: pt.nonneg ? 17 : 14,
+        const ptLabel = stepIdx >= 2 && pt.nonneg ? `(${pt.x},${pt.y}) t=${pt.t}` : `(${pt.x},${pt.y})`;
+        handLabel(ctx, ptLabel, sx + dxOff, sy + dyOff, {
+          size: pt.nonneg ? 15.5 : 13.5,
           color: fill,
           halo: pal.halo,
         });
         ctx.restore();
       });
+    }
+
+    // Visual 1D t-parameter interval [-x0/b', y0/a'] bar in Step 2/3
+    if (stepIdx >= 2 && lat.solvable) {
+      const barY = py0 + plotH + 22;
+      const barX0 = px0 + 62;
+      const barW = Math.max(180, plotW - 92);
+      const ap = aCoef / lat.d;
+      const bp = bCoef / lat.d;
+      const tLow = -lat.x0 / bp;
+      const tHigh = lat.y0 / ap;
+      const tSpanMin = -0.8;
+      const tSpanMax = Math.max(2.6, Math.ceil(tHigh + 0.6));
+      const toT = (tv: number) => barX0 + ((tv - tSpanMin) / (tSpanMax - tSpanMin)) * barW;
+
+      handLabel(ctx, `t-window:`, px0 + 54, barY, { size: 13.5, color: pal.muted, align: 'right' });
+      roughLine(ctx, barX0, barY, barX0 + barW, barY, { stroke: pal.ghost, lw: 1.8, seed: 15810 });
+      const lxA = toT(tLow);
+      const lxB = toT(tHigh);
+      roughRoundRect(ctx, lxA, barY - 6, Math.max(4, lxB - lxA), 12, 4, {
+        fill: pal.greenSoft,
+        stroke: pal.green,
+        lw: hoverTag === 'count' ? 2.6 : 1.7,
+        seed: 15820,
+      });
+      for (let ti = 0; ti <= Math.ceil(tSpanMax); ti++) {
+        const tx = toT(ti);
+        const inside = ti >= tLow - 1e-9 && ti <= tHigh + 1e-9;
+        dotPoint(ctx, tx, barY, inside ? 4.8 : 3.2, inside ? pal.green : pal.ghost, pal.bg, 1.3);
+        handLabel(ctx, `${ti}`, tx, barY + 14, { size: 12, color: inside ? pal.green : pal.muted });
+      }
     }
 
     // Draggable handle on the x-intercept / mid-segment to slide c directly

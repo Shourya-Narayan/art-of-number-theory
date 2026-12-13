@@ -2,6 +2,7 @@ import {
   clamp,
   computeEuclidTiling,
   easeOutCubic,
+  extendedGcd,
 } from '../../engine/mathUtils';
 import {
   dragHandle,
@@ -14,55 +15,77 @@ import {
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
 // =========================================================================
-// 1. Ch. 1: Thm 1.10: Euclidean Square Tiling (56 x 21 default)
+// 1. Ch. 1: Thm 1.10: Euclidean Square Tiling ((56, 21) default)
 // =========================================================================
+const EUCLID_PRESETS: Array<{ a: number; b: number; label: string }> = [
+  { a: 56, b: 21, label: '56×21 (Fig 1.1)' },
+  { a: 34, b: 21, label: '34×21 (Lamé)' },
+  { a: 48, b: 18, label: '48×18 (d=6)' },
+];
+
+function getDims(param: number, extra: Record<string, number>): { a: number; b: number } {
+  return {
+    a: clamp(Math.round(param), 24, 72),
+    b: clamp(Math.round(extra.b ?? 21), 9, 36),
+  };
+}
+
 export const euclidTilingProof: ProofModule = {
   id: 'euclid-tiling',
   chapter: 1,
   badge: 'Thm 1.10',
   title: 'Euclidean Square Tiling',
   stage: 'Thm',
-  hint: 'Drag corner or slide a ∈ [28..72]',
+  hint: 'Drag corner (a, b), slide a, or click a preset rectangle',
   slider: {
     label: 'Width a',
-    min: 28,
+    min: 24,
     max: 72,
     step: 1,
     defaultValue: 56,
-    formatValue: (v) => `a = ${Math.round(v)}, b = 21`,
+    formatValue: (v, extra) => `a=${Math.round(v)}, b=${clamp(Math.round(extra?.b ?? 21), 9, 36)}`,
   },
+  defaultExtra: { b: 21 },
   steps: [
     {
       label: '1 · Rectangle a×b',
       duration: 2400,
-      chips: (a) => [
-        { text: `a = ${Math.round(a)}`, tag: 'rect', tone: 'blue' },
-        { text: `b = 21`, tag: 'rect', tone: 'ink' },
-        { text: `d | a, d | b ⇔ d | r`, tone: 'violet' },
-      ],
+      chips: (param, extra) => {
+        const { a, b } = getDims(param, extra);
+        return [
+          { text: `a = ${a}`, tag: 'rect', tone: 'blue' },
+          { text: `b = ${b}`, tag: 'rect', tone: 'ink' },
+          { text: `d | a, d | b ⇔ d | r`, tone: 'violet' },
+        ];
+      },
     },
     {
       label: '2 · Carve b×b',
       duration: 2600,
-      chips: (a) => {
-        const { steps } = computeEuclidTiling(a, 21);
+      chips: (param, extra) => {
+        const { a, b } = getDims(param, extra);
+        const { steps } = computeEuclidTiling(a, b);
         const s0 = steps[0];
         return [
           { text: `${s0.dividend} = ${s0.count}·${s0.divisor} + ${s0.rem}`, tag: 'step0', tone: 'blue' },
-          { text: `gcd(${Math.round(a)}, 21) = gcd(21, ${s0.rem})`, tag: 'rem0', tone: 'gold' },
+          { text: `gcd(${a}, ${b}) = gcd(${b}, ${s0.rem})`, tag: 'rem0', tone: 'gold' },
         ];
       },
     },
     {
       label: '3 · Carve Remainders',
       duration: 2600,
-      chips: (a) => {
-        const { steps } = computeEuclidTiling(a, 21);
-        const chips = steps.slice(0, 3).map((s, i) => ({
+      chips: (param, extra) => {
+        const { a, b } = getDims(param, extra);
+        const { steps } = computeEuclidTiling(a, b);
+        const chips = steps.slice(0, 4).map((s, i) => ({
           text: `${s.dividend} = ${s.count}·${s.divisor} + ${s.rem}`,
           tag: `step${i}`,
-          tone: (['blue', 'gold', 'violet'] as const)[i % 3],
+          tone: (['blue', 'gold', 'violet', 'red'] as const)[i % 4],
         }));
+        if (steps.length > 4) {
+          chips.push({ text: `+${steps.length - 4} more`, tag: 'tile', tone: 'blue' });
+        }
         return chips;
       },
     },
@@ -70,29 +93,64 @@ export const euclidTilingProof: ProofModule = {
       label: '4 · Exact d×d Tile',
       duration: 2800,
       isResult: true,
-      chips: (a) => {
-        const { gcdVal } = computeEuclidTiling(a, 21);
+      chips: (param, extra) => {
+        const { a, b } = getDims(param, extra);
+        const { gcdVal } = computeEuclidTiling(a, b);
+        const { x, y } = extendedGcd(a, b);
         return [
-          { text: `gcd(${Math.round(a)}, 21) = ${gcdVal}`, tag: 'tile', tone: 'green' },
-          { text: `${Math.round(a)}×21 = ${(Math.round(a) / gcdVal) * (21 / gcdVal)} × (${gcdVal}×${gcdVal})`, tag: 'tile', tone: 'blue' },
+          { text: `gcd(${a}, ${b}) = ${gcdVal}`, tag: 'tile', tone: 'green' },
+          { text: `${a}(${x}) + ${b}(${y}) = ${gcdVal}`, tag: 'bezout', tone: 'gold' },
           { text: `□`, tone: 'green' },
         ];
       },
     },
   ],
-  render: ({ ctx, pal, layout, stepIdx, t, param, hoverTag, registerHandle }) => {
-    const a = clamp(Math.round(param), 28, 72);
-    const b = 21;
+  render: ({ ctx, pal, layout, stepIdx, t, param, extra, hoverTag, registerHandle, registerRegion, setParam, setExtra }) => {
+    const { a, b } = getDims(param, extra);
     const { steps, gcdVal } = computeEuclidTiling(a, b);
+    const { x: bezX, y: bezY } = extendedGcd(a, b);
     const p = easeOutCubic(t);
 
-    const maxW = Math.max(220, layout.leftW - 64);
-    const maxH = Math.max(150, layout.safeH - 110);
-    const scale = Math.min(maxW / 72, maxH / 28);
+    const maxW = Math.max(220, layout.leftW - 76);
+    const maxH = Math.max(150, layout.safeH - 134);
+    const scale = Math.min(maxW / 72, maxH / 38);
     const rectW = a * scale;
     const rectH = b * scale;
     const rx = layout.leftCx - rectW / 2;
-    const ry = layout.leftCy - rectH / 2 + 6;
+    const ry = layout.leftCy - rectH / 2 + 12;
+
+    // Clickable textbook presets (Fig 1.1, Lamé Fibonacci worst case, non-coprime d=6)
+    const pillW = 112;
+    const pillH = 24;
+    const presetRowW = EUCLID_PRESETS.length * pillW + (EUCLID_PRESETS.length - 1) * 8;
+    const presetX0 = layout.leftCx - presetRowW / 2;
+    const presetY = layout.safeTop + 2;
+    EUCLID_PRESETS.forEach((pr, idx) => {
+      const px = presetX0 + idx * (pillW + 8);
+      const active = a === pr.a && b === pr.b;
+      roughRoundRect(ctx, px, presetY, pillW, pillH, 8, {
+        fill: active ? pal.blueSoft : pal.cardBg,
+        stroke: active ? pal.blue : pal.cardBorder,
+        lw: active ? 2 : 1.2,
+        seed: 190 + idx * 19,
+      });
+      handLabel(ctx, pr.label, px + pillW / 2, presetY + pillH / 2, {
+        size: 12.5,
+        color: active ? pal.blue : pal.muted,
+      });
+      registerRegion({
+        id: `euclid-preset-${idx}`,
+        x: px,
+        y: presetY,
+        w: pillW,
+        h: pillH,
+        cursor: 'pointer',
+        onClick: () => {
+          setParam?.(pr.a);
+          setExtra?.('b', pr.b);
+        },
+      });
+    });
 
     // Base outer rectangle
     const rectSpot = hoverTag === 'rect';
@@ -104,13 +162,13 @@ export const euclidTilingProof: ProofModule = {
     });
 
     // Dimension labels
-    handLabel(ctx, `a = ${a}`, rx + rectW / 2, ry - 20, {
-      size: 22,
+    handLabel(ctx, `a = ${a}`, rx + rectW / 2, ry - 18, {
+      size: 20,
       color: pal.blue,
       halo: pal.halo,
     });
     handLabel(ctx, `b = ${b}`, rx - 14, ry + rectH / 2, {
-      size: 20,
+      size: 19,
       color: pal.ink,
       halo: pal.halo,
       align: 'right',
@@ -119,7 +177,6 @@ export const euclidTilingProof: ProofModule = {
     const stepColors = [pal.blue, pal.gold, pal.violet, pal.red, pal.green];
     const stepSofts = [pal.blueSoft, pal.goldSoft, pal.violetSoft, pal.redSoft, pal.greenSoft];
 
-    // Determine how many carving waves to display
     const maxStepsToShow =
       stepIdx === 0 ? 0 : stepIdx === 1 ? 1 : steps.length;
 
@@ -133,7 +190,7 @@ export const euclidTilingProof: ProofModule = {
       const waveProg = isCurrentWave ? p : 1;
       const tag = `step${si}`;
       const isSpot = hoverTag === tag;
-      const isDim = Boolean(hoverTag && hoverTag !== tag && hoverTag !== 'tile' && hoverTag !== 'rect');
+      const isDim = Boolean(hoverTag && hoverTag !== tag && hoverTag !== 'tile' && hoverTag !== 'rect' && hoverTag !== 'bezout');
 
       st.squares.forEach((sq, qi) => {
         const localP = clamp(waveProg * st.squares.length - qi, 0, 1);
@@ -158,7 +215,7 @@ export const euclidTilingProof: ProofModule = {
 
         if (ss > 26 && localP > 0.75) {
           handLabel(ctx, `${sq.side}×${sq.side}`, sx + ss / 2, sy + ss / 2, {
-            size: clamp(ss * 0.24, 14, 22),
+            size: clamp(ss * 0.24, 13, 21),
             color,
             halo: pal.halo,
             alpha: isDim ? 0.3 : 1,
@@ -166,20 +223,22 @@ export const euclidTilingProof: ProofModule = {
         }
       });
 
-      // Highlight remaining strip after wave 0 during step 1
       if (stepIdx === 1 && si === 0 && st.rem > 0) {
-        const remX = rx + st.count * st.side * scale;
-        const remW = st.rem * scale;
+        const isHoriz = st.orientation === 'horizontal';
+        const remX = isHoriz ? rx + st.count * st.side * scale : rx;
+        const remY = isHoriz ? ry : ry + st.count * st.side * scale;
+        const remW = isHoriz ? st.rem * scale : rectW;
+        const remH = isHoriz ? rectH : st.rem * scale;
         const remSpot = hoverTag === 'rem0';
-        roughRoundRect(ctx, remX, ry, remW, rectH, 2, {
+        roughRoundRect(ctx, remX, remY, remW, remH, 2, {
           fill: remSpot ? pal.goldSoft : 'transparent',
           stroke: pal.gold,
           lw: remSpot ? 3 : 2,
           dash: [6, 5],
           seed: 888,
         });
-        handLabel(ctx, `r = ${st.rem}`, remX + remW / 2, ry + rectH + 22, {
-          size: 19,
+        handLabel(ctx, `r = ${st.rem}`, remX + remW / 2, remY + remH + 20, {
+          size: 18,
           color: pal.gold,
           halo: pal.halo,
         });
@@ -213,7 +272,6 @@ export const euclidTilingProof: ProofModule = {
         });
       }
 
-      // Highlight one canonical d x d tile in bottom-right
       const bx = rx + (cols - 1) * tileSize;
       const by = ry + (rows - 1) * tileSize;
       roughRoundRect(ctx, bx, by, tileSize, tileSize, 2, {
@@ -226,39 +284,43 @@ export const euclidTilingProof: ProofModule = {
 
       handLabel(
         ctx,
-        `d = gcd(${a}, ${b}) = ${gcdVal}`,
+        `d = gcd(${a}, ${b}) = ${gcdVal}  (${cols}×${rows} tiles)`,
         layout.leftCx,
-        ry + rectH + 34,
+        ry + rectH + 30,
         {
-          size: 24,
+          size: 21,
           color: pal.green,
           halo: pal.halo,
         }
       );
     }
 
-    // Draggable handle on right edge to resize `a`
+    // Draggable 2D corner handle (a, b) on bottom-right corner
     const hx = rx + rectW;
-    const hy = ry + rectH / 2;
-    dragHandle(ctx, hx, hy, pal, `a=${a}`);
+    const hy = ry + rectH;
+    dragHandle(ctx, hx, hy, pal, `(${a}, ${b})`, rectSpot);
     registerHandle({
-      id: 'euclid-width',
+      id: 'euclid-corner',
       x: hx,
       y: hy,
-      radius: 18,
-      onDrag: (nx, _ny, lay, setParam) => {
+      radius: 20,
+      onDrag: (nx, ny, lay, setP, setEx) => {
         const halfDist = Math.abs(nx - lay.leftCx);
-        const nextA = clamp(Math.round((halfDist * 2) / (scale || 1)), 28, 72);
-        setParam(nextA);
+        const halfH = Math.max(4, ny - (lay.leftCy + 12));
+        const nextA = clamp(Math.round((halfDist * 2) / (scale || 1)), 24, 72);
+        const nextB = clamp(Math.round((halfH * 2) / (scale || 1)), 9, 36);
+        setP(nextA);
+        setEx('b', nextB);
       },
     });
 
     // Right symbolic summary card
     const summary: SummaryLine[] = [
-      { text: `Rectangle: ${a} × ${b}`, color: pal.blue, tag: 'rect' },
-      ...steps.slice(0, Math.min(steps.length, stepIdx === 0 ? 1 : stepIdx === 1 ? 1 : 5)).map((s, i) => ({
+      { text: `Rectangle: ${a} × ${b} (${steps.length} div)`, color: pal.blue, tag: 'rect' },
+      ...steps.slice(0, Math.min(steps.length, stepIdx <= 1 ? 1 : 4)).map((s, i) => ({
         text: `${s.dividend} = ${s.count}·${s.divisor} + ${s.rem}`,
         color: stepColors[i % stepColors.length],
+        size: 18,
         tag: `step${i}`,
         highlight: stepIdx === 3 && s.rem === 0 ? pal.green : undefined,
       })),
@@ -270,10 +332,10 @@ export const euclidTilingProof: ProofModule = {
         highlight: stepIdx === 3 ? pal.green : undefined,
       },
       {
-        text: `Tiles: ${(a / gcdVal)} × ${(b / gcdVal)} = ${(a / gcdVal) * (b / gcdVal)}`,
-        color: pal.ink,
-        size: 19,
-        tag: 'tile',
+        text: `Bézout: ${a}(${bezX})+${b}(${bezY})=${gcdVal}`,
+        color: pal.gold,
+        size: 16.5,
+        tag: 'bezout',
       },
     ];
     drawSummaryCard(

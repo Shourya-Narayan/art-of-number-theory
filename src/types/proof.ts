@@ -63,7 +63,7 @@ export interface SliderConfig {
   max: number;
   step: number;
   defaultValue: number;
-  formatValue: (v: number) => string;
+  formatValue: (v: number, extra?: Record<string, number>) => string;
 }
 
 export interface DragHandleHit {

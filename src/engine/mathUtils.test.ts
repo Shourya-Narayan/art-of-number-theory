@@ -15,6 +15,8 @@ import {
   computeFiniteDiffRows,
   computeFrobenius,
   computeGaussLattice,
+  computeHarmonicInterval,
+  computeIdealRuler,
   computeJosephusCircle,
   computeKummerCarries,
   computeLatticeTriangleCount,
@@ -28,10 +30,12 @@ import {
   computePellLadder,
   computePrimitiveRootCycle,
   computeThueGrid,
+  computeVectorCone,
   computeVietaChain,
   computeWilsonPairs,
   digitSumBaseP,
   eulerPhi,
+  findFundamentalFrobeniusRep,
   formatHash,
   gcd,
   getDivisors,
@@ -453,4 +457,42 @@ test('Phase 2-3 new math helpers: Equal Sets, Carmichael λ(n), base-p Legendre/
   assert.deepEqual(cf34.period, [1, 4, 1, 10]);
   assert.deepEqual(cf34.fundamentalPell, [35, 6]);
   assert.equal(cf34.negativePell, null);
+});
+
+test('Ch.1 upgraded helpers: Frobenius fundamental rep, Ideal Ruler, Vector Cone, and Harmonic 2-adic Pole', () => {
+  // 1. Fundamental Frobenius strip representation for (4, 7)
+  const r17 = findFundamentalFrobeniusRep(4, 7, 17);
+  assert.equal(r17.reachable, false);
+  assert.equal(4 * r17.x + 7 * r17.y, 17);
+  assert.equal(r17.y, -1);
+  const r18 = findFundamentalFrobeniusRep(4, 7, 18);
+  assert.equal(r18.reachable, true);
+  assert.equal(4 * r18.x + 7 * r18.y, 18);
+
+  // 2. Ideal Ruler (Thm 1.15)
+  const id610 = computeIdealRuler(6, 10, 30);
+  assert.equal(id610.d, 2);
+  assert.equal(id610.lcmVal, 30);
+  assert.equal(6 * id610.bezoutX + 10 * id610.bezoutY, 2);
+  assert.deepEqual(id610.marksIntersection, [-30, 0, 30]);
+
+  // 3. Vector Cone (L2.9 / ISI UGA 2019 Q12)
+  assert.equal(computeVectorCone(30, 63).divisible3, true);
+  assert.equal(computeVectorCone(30, 63).inCone, false);
+  assert.equal(computeVectorCone(30, 63).reachable, false);
+  assert.equal(computeVectorCone(100, 100).inCone, true);
+  assert.equal(computeVectorCone(100, 100).divisible3, false);
+  assert.equal(computeVectorCone(100, 100).reachable, false);
+  const hit78 = computeVectorCone(7, 8);
+  assert.equal(hit78.reachable, true);
+  assert.equal(hit78.aExact, 3);
+  assert.equal(hit78.bExact, 2);
+
+  // 4. Harmonic 2-adic interval (L3.4)
+  const harm = computeHarmonicInterval(3, 6); // [3..9]
+  assert.equal(harm.kMax, 3);
+  assert.equal(harm.uniqueMaxJ, 8);
+  assert.equal(harm.oddNumerator % 2, 1);
+  const nonPeakInts = harm.terms.filter((t) => !t.isUniqueMax).every((t) => t.scaledDen === 1);
+  assert.equal(nonPeakInts, true);
 });

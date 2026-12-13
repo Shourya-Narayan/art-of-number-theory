@@ -34,6 +34,7 @@ const CARROM_PRESETS: CarromPreset[] = [
   { p: 1, q: 2, x0: 0.5, y0: 0.5, tag: 'Part (a) q>p' },
   { p: 3, q: 1, x0: 0.25, y0: 0.35, tag: 'Coprime (d)' },
   { p: 3, q: 2, x0: 0.2, y0: 0.3, tag: 'Coprime (d)' },
+  { p: 1, q: 1, x0: 0.5, y0: 0.5, tag: 'Corner Pocket!' },
 ];
 
 function getCarromPreset(idx: number): CarromPreset {
@@ -386,7 +387,7 @@ export const carromBilliardProof: ProofModule = {
       const ryEnd = lerp(uy1, uy2, pRay);
 
       roughArrow(ctx, ux1, uy1, rxEnd, ryEnd, {
-        stroke: traj.hitCorner ? pal.red : pal.red,
+        stroke: pal.red,
         lw: hoverTag === 'total' || hoverTag === 'target' ? 3.4 : 2.4,
         headSize: 8.5,
         seed: 16600,

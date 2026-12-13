@@ -440,7 +440,7 @@ function printSummary(asJson) {
   console.log('');
   console.log('Commands:');
   console.log('  npm run ai:inspect -- --files             Complete module & line-count map');
-  console.log('  npm run ai:inspect -- --live              All 28 live modules, sliders & hover flags');
+  console.log('  npm run ai:inspect -- --live              All live modules, sliders & hover flags');
   console.log('  npm run ai:inspect -- --bridges           All 20 Foundation Bridges & learning aids');
   console.log('  npm run ai:inspect -- --chapter <1..12>   Every item in a chapter with line ranges');
   console.log('  npm run ai:inspect -- --show <query>      Full item dump (statement, steps, aids)');
@@ -778,7 +778,7 @@ function printHelp() {
   console.log(`Zero-guesswork AI repo lookup CLI
 
 Usage:
-  npm run ai:inspect -- --summary [--json]       Totals, chapter summary & 28 live proofs
+  npm run ai:inspect -- --summary [--json]       Totals, chapter summary & live proofs
   npm run ai:inspect -- --files [--json]         Complete repo module map with line counts
   npm run ai:inspect -- --live [--json]          Live canvas proofs, sliders & hover flags
   npm run ai:inspect -- --bridges [--json]       All 20 Foundation Bridges & learning aids

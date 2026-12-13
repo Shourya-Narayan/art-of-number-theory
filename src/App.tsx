@@ -580,6 +580,7 @@ function WhiteboardApp({
           <SliderIsland
             slider={nav.liveModule.slider}
             value={param}
+            extra={extra}
             islandController={islandController}
             onChange={setParam}
           />
