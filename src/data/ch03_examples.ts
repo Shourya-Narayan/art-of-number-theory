@@ -426,7 +426,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     title: 'Pandigital 10-Digit Multiples of 11111',
     kind: 'WE',
     stage: 'Ex',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'pandigital-repunit',
     source: 'Titu Intro 32 / Russia 1998',
     priority: 'essential',
     page: 117,
@@ -442,24 +443,33 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'N := \\overline{abcdefghij} \\;(\\text{all 10 digits distinct}), \\qquad S(N) = 0 + 1 + \\dots + 9 = 45 \\implies 9 \\mid N',
           '\\gcd(9, 11111) = 1 \\implies 9 \\cdot 11111 = 99999 \\mid N',
         ],
-        note: 'Because $S(11111) = 5$ is coprime to $9$, Theorem 1.8(c) upgrades the divisor from $11111$ to $10^5 - 1 = 99999$.',
+        note: 'Because $S(11111) = 5$ is coprime to $9$ and $S(N) = 45$ makes every pandigital string divisible by $9$, Theorem 1.8(c) immediately upgrades the divisor from $11111$ to $10^5 - 1 = 99999$.',
         tag: 'pan-99999',
         chips: [{ text: '$99999 \\mid N$', tone: 'blue', tag: 'pan-99999' }],
       },
       {
-        label: '2. Split into Two 5-Digit Blocks & Force Zero Carries',
+        label: '2. Fold Into Five-Digit Blocks X + Y = 99999',
         math: [
-          'X := \\overline{abcde},\\; Y := \\overline{fghij}: \\quad N = 10^5 X + Y \\equiv X + Y \\equiv 0 \\pmod{99999}, \\quad 0 < X + Y < 2 \\cdot 99999 \\implies X + Y = 99999',
+          'X := \\overline{abcde},\\; Y := \\overline{fghij}: \\quad N = 10^5 X + Y \\equiv X + Y \\equiv 0 \\pmod{99999}',
+          '0 < X + Y < 2 \\cdot 99999 \\implies X + Y = 99999',
+        ],
+        note: 'Replacing $10^5 \\equiv 1 \\pmod{99999}$ folds the $10$-digit number into a $5$-digit addition $X + Y \\equiv 0 \\pmod{99999}$; strict positivity and $< 199998$ pin $X + Y = 99999$ uniquely.',
+        tag: 'pan-split',
+        chips: [{ text: '$X + Y = 99999$', tone: 'violet', tag: 'pan-split' }],
+      },
+      {
+        label: '3. Distinct Digits Bound Column Sum ≤ 17 (Zero Carries)',
+        math: [
           '\\text{Distinct digits} \\implies \\text{max column sum } 8 + 9 = 17 < 19 \\implies \\text{ZERO carries!}',
           'a + f = b + g = c + h = d + i = e + j = 9',
         ],
         note: 'If any column produced a carry, the rightmost such column (receiving carry $0$) would have to sum to $19$ to leave digit $9$ and carry $1$, impossible since two distinct digits sum to at most $17$. Thus every column sums to $9$.',
         isKeyManipulation: true,
         tag: 'pan-nocarry',
-        chips: [{ text: '$X + Y = 99999$, zero carries', tone: 'gold', tag: 'pan-nocarry' }],
+        chips: [{ text: 'Max sum $8+9=17 < 19$ ⇒ 0 carries', tone: 'gold', tag: 'pan-nocarry' }],
       },
       {
-        label: '3. Count Valid Permutations & Exclude Leading Zero a = 0',
+        label: '4. Count 5! · 2⁵ Minus Leading Zero a = 0 → 3456',
         math: [
           '\\text{5 pairs: } \\{0, 9\\},\\; \\{1, 8\\},\\; \\{2, 7\\},\\; \\{3, 6\\},\\; \\{4, 5\\} \\implies 5! \\cdot 2^5 = 120 \\cdot 32 = 3840 \\text{ strings}',
           '\\text{Exclude } a = 0 \\text{ (fraction } \\tfrac{1}{10} \\text{ by symmetry): } \\frac{9}{10} \\cdot 3840 = 3456',
@@ -510,7 +520,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: '$8 \\mid N \\iff 8 \\mid S_9(N)$', tone: 'gold', tag: 'b9-8' }],
       },
       {
-        label: '3. Test N = (447836)_9',
+        label: '3. Test N = (447836)₉',
         math: [
           'a_0 = 6 \\; (3 \\mid 6) \\implies 3 \\mid N',
           'S_9(N) = 4 + 4 + 7 + 8 + 3 + 6 = 32 = 8 \\cdot 4 \\implies 8 \\mid N',
@@ -562,7 +572,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: '$(-1)^{2m-1-i} = -(-1)^i$', tone: 'gold', tag: 'pal-pair' }],
       },
       {
-        label: '3. Exact Cancellation of S_alt(P) = 0',
+        label: '3. Exact Cancellation of Alternating Digit Sum',
         math: [
           'S_{\\text{alt}}(P) = \\sum_{i=0}^{m-1} \\bigl((-1)^i a_i + (-1)^{2m-1-i} a_{2m-1-i}\\bigr) = \\sum_{i=0}^{m-1} \\bigl((-1)^i - (-1)^i\\bigr) a_i = 0',
           'P \\equiv S_{\\text{alt}}(P) = 0 \\pmod{11} \\implies 11 \\mid P',
@@ -718,7 +728,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: '$k \\le 2$ (at most 3 base-7 digits)', tone: 'blue', tag: 'd710-cap' }],
       },
       {
-        label: '3. Part (b): Maximize 3-Digit Base-7 Solution (abc)_7',
+        label: '3. Part (b): Maximize 3-Digit Base-7 Solution (abc)₇',
         math: [
           '100a + 10b + c = 2(49a + 7b + c) \\iff 2a = 4b + c',
           'a = 6 \\implies 4b + c = 12 \\; (0 \\le b, c \\le 6) \\implies (b, c) \\in \\{(3, 0), (2, 4)\\}',

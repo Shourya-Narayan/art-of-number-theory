@@ -141,7 +141,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$D_b(N) = \\lfloor \\log_b N \\rfloor + 1$', tone: 'gold', tag: 'dc-floor' }],
       },
       {
-        label: '2. Sandwich Inequality for D_b(a^n)',
+        label: '2. Sandwich Inequality for Digit Count of a^n',
         math: [
           'D_b(a^n) = \\lfloor n \\log_b a \\rfloor + 1',
           'x - 1 < \\lfloor x \\rfloor \\le x \\implies n \\log_b a < D_b(a^n) \\le n \\log_b a + 1',
@@ -264,7 +264,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\{x\\} = \\frac{A}{b^t} + \\frac{B}{b^t(b^L - 1)}$', tone: 'green', tag: 'rad-geom' }],
       },
       {
-        label: '4. Splitting q = q_0 q_1 & Pigeonhole Existence of ord(b) mod q_1',
+        label: '4. Split q = q₀q₁ & Pigeonhole Order Mod q₁',
         math: [
           'q = q_0 q_1 \\quad (p \\mid q_0 \\Rightarrow p \\mid b,\\; \\gcd(q_1, b) = 1), \\qquad r_j = \\frac{p_j}{q},\\; p_j \\equiv b^j p \\pmod{q}',
           'q_1 \\mid (b^v - b^u) = b^u(b^{v-u} - 1) \\implies q_1 \\mid (b^{v-u} - 1) \\implies L = \\operatorname{ord}_{q_1}(b) \\text{ exists}',
@@ -475,7 +475,8 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     title: 'Properties and Inequalities of the Base-b Digit Sum',
     kind: 'Thm',
     stage: 'Thm',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'digit-sum-carry',
     source: 'Titu 104 / MONT',
     priority: 'essential',
     page: 105,
@@ -515,7 +516,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$S_b(mn) \\le S_b(m) S_b(n)$', tone: 'green', tag: 'ds-submul' }],
       },
       {
-        label: '4. Legendre Prime-Base Valuation Link v_p(n!) = (n - S_p(n))/(p - 1)',
+        label: '4. Legendre Prime-Base Valuation Formula',
         math: [
           'v_p(n!) = \\sum_{r=1}^{k} \\left\\lfloor \\frac{n}{p^r} \\right\\rfloor = \\sum_{r=1}^{k} \\sum_{i=r}^{k} a_i p^{i-r} = \\sum_{i=1}^{k} a_i \\sum_{r=1}^{i} p^{i-r}',
           'v_p(n!) = \\sum_{i=0}^{k} a_i \\frac{p^i - 1}{p - 1} = \\frac{n - S_p(n)}{p - 1}',
@@ -655,7 +656,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\gcd(R_n, 10) = 1$', tone: 'blue', tag: 'rpr-25' }],
       },
       {
-        label: '2. Exact 3-adic Lifting: v_3(R_(3^a)) = a by Induction',
+        label: '2. Exact 3-adic Lifting by Induction',
         math: [
           'R_1 = 1 \\implies v_3(R_{3^0}) = 0; \\qquad R_3 = 111 = 3 \\cdot 37 \\implies v_3(R_3) = 1',
           'x = 10^{3^a} = 1 + 9t \\implies \\frac{R_{3^{a+1}}}{R_{3^a}} = x^2 + x + 1 = 3(1 + 9t + 27t^2) \\implies v_3(x^2 + x + 1) = 1',
@@ -666,7 +667,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$x^2 + x + 1 = 3(1 + 9t + 27t^2)$', tone: 'gold', tag: 'rpr-v3ind' }],
       },
       {
-        label: '3. General n = 3^c u Gives v_3(R_n) = v_3(n)',
+        label: '3. General 3-adic Valuation Identity',
         math: [
           'n = 3^c u \\; (3 \\nmid u), \\quad y = 10^{3^c} \\equiv 1 \\pmod 3 \\implies R_n = R_{3^c} \\sum_{j=0}^{u-1} y^j',
           '\\sum_{j=0}^{u-1} y^j \\equiv u \\not\\equiv 0 \\pmod 3 \\implies v_3(R_n) = v_3(R_{3^c}) = c = v_3(n)',
@@ -729,7 +730,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\sum_{i=1}^t i \\cdot i! = (t+1)! - 1$', tone: 'gold', tag: 'fact-tele' }],
       },
       {
-        label: '3. Uniqueness of Length m and Every Digit f_i',
+        label: '3. Uniqueness of Length m and Factorial Digits',
         math: [
           'm! \\le N < (m + 1)! \\; \\text{and} \\; h! \\le N < (h + 1)! \\implies m = h',
           'r! \\le (f_r - g_r) r! = \\sum_{i=1}^{r-1} (g_i - f_i) i! \\le \\sum_{i=1}^{r-1} i \\cdot i! = r! - 1 < r!',

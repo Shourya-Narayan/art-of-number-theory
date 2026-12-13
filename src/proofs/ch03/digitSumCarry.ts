@@ -1,0 +1,374 @@
+import {
+  clamp,
+  computeDigitSumCarry,
+  easeOutCubic,
+} from '../../engine/mathUtils';
+import {
+  drawSummaryCard,
+  handLabel,
+  roughCurvedArrow,
+  roughLine,
+  roughRoundRect,
+} from '../../engine/roughEngine';
+import type { ProofModule, SummaryLine } from '../../types/proof';
+
+// =========================================================================
+// Ch. 3: Thm 3.9: Base-b Digit Sum Carry Conservation & Legendre Link
+// =========================================================================
+const CARRY_CASES: Array<{ m: number; n: number; base: number; label: string }> = [
+  { m: 68, n: 47, base: 10, label: '68 + 47 (c=2)' },
+  { m: 123, n: 456, base: 10, label: '123 + 456 (c=0)' },
+  { m: 999, n: 1, base: 10, label: '999 + 1 (c=3!)' },
+  { m: 248, n: 375, base: 10, label: '248 + 375 (c=2)' },
+  { m: 12, n: 5, base: 2, label: 'Base 2: 12+5' },
+  { m: 27, n: 19, base: 2, label: 'Base 2: 27+19' },
+];
+
+export const digitSumCarryProof: ProofModule = {
+  id: 'digit-sum-carry',
+  chapter: 3,
+  badge: 'Thm 3.9',
+  title: 'Digit Sum & Carry Conservation',
+  stage: 'Thm',
+  hint: 'Switch pair (m, n) or base b ∈ {2, 10} to track every carry drop −(b−1)',
+  slider: {
+    label: 'Case (m, n, b)',
+    min: 0,
+    max: CARRY_CASES.length - 1,
+    step: 1,
+    defaultValue: 0,
+    formatValue: (v) => {
+      const c = CARRY_CASES[clamp(Math.round(v), 0, CARRY_CASES.length - 1)];
+      return `${c.m} + ${c.n} (b=${c.base})`;
+    },
+  },
+  steps: [
+    {
+      label: '1 · Columnwise Addition',
+      duration: 2400,
+      chips: (idx) => {
+        const c = CARRY_CASES[clamp(Math.round(idx), 0, CARRY_CASES.length - 1)];
+        const info = computeDigitSumCarry(c.m, c.n, c.base);
+        return [
+          { text: `S_${c.base}(${c.m}) = ${info.sM}`, tag: 'ds-carry', tone: 'blue' },
+          { text: `S_${c.base}(${c.n}) = ${info.sN}`, tag: 'ds-carry', tone: 'violet' },
+        ];
+      },
+    },
+    {
+      label: '2 · Carry Drops by b−1',
+      duration: 2600,
+      chips: (idx) => {
+        const c = CARRY_CASES[clamp(Math.round(idx), 0, CARRY_CASES.length - 1)];
+        const info = computeDigitSumCarry(c.m, c.n, c.base);
+        return [
+          { text: `Carries c = ${info.carryCount}`, tag: 'ds-carry', tone: 'red' },
+          { text: `Loss = −${c.base - 1}·${info.carryCount} = −${(c.base - 1) * info.carryCount}`, tag: 'ds-carry', tone: 'gold' },
+        ];
+      },
+    },
+    {
+      label: '3 · Subadditivity & Product',
+      duration: 2600,
+      chips: (idx) => {
+        const c = CARRY_CASES[clamp(Math.round(idx), 0, CARRY_CASES.length - 1)];
+        const info = computeDigitSumCarry(c.m, c.n, c.base);
+        return [
+          { text: `S(m+n) = ${info.sSum} ≤ ${info.sM + info.sN}`, tag: 'ds-subadd', tone: info.carryCount === 0 ? 'green' : 'gold' },
+          { text: `S(mn) = ${info.sProd} ≤ ${info.sM * info.sN}`, tag: 'ds-submul', tone: 'blue' },
+        ];
+      },
+    },
+    {
+      label: '4 · Legendre Prime Valuation',
+      duration: 2800,
+      isResult: true,
+      chips: (idx) => {
+        const c = CARRY_CASES[clamp(Math.round(idx), 0, CARRY_CASES.length - 1)];
+        const info = computeDigitSumCarry(c.m, c.n, c.base);
+        return info.legendreM !== null
+          ? [
+              { text: `v_${c.base}(${c.m}!) = (${c.m}−${info.sM})/${c.base - 1} = ${info.legendreM}`, tag: 'ds-leg', tone: 'green' },
+              { text: `□`, tone: 'green' },
+            ]
+          : [
+              { text: `Switch to Base 2 preset for v₂(${c.m}!)`, tag: 'ds-leg', tone: 'violet' },
+              { text: `S(${info.sum}) = ${info.sSum} ✓`, tag: 'ds-carry', tone: 'green' },
+              { text: `□`, tone: 'green' },
+            ];
+      },
+    },
+  ],
+  render: ({ ctx, pal, layout, stepIdx, t, param, hoverTag, registerRegion, setParam }) => {
+    const idx = clamp(Math.round(param), 0, CARRY_CASES.length - 1);
+    const c = CARRY_CASES[idx];
+    const info = computeDigitSumCarry(c.m, c.n, c.base);
+    const prog = easeOutCubic(t);
+
+    // Preset pills at top (2 compact rows if needed, 3 per row for crisp fit)
+    const pillW = 114;
+    const pillH = 22;
+    const presetY = layout.safeTop;
+    CARRY_CASES.forEach((pr, i) => {
+      const row = Math.floor(i / 3);
+      const col = i % 3;
+      const bx = layout.leftCx - (3 * pillW + 14) / 2 + col * (pillW + 7);
+      const by = presetY + row * (pillH + 5);
+      const isCur = idx === i;
+      roughRoundRect(ctx, bx, by, pillW, pillH, 7, {
+        fill: isCur ? pal.blueSoft : pal.cardBg,
+        stroke: isCur ? pal.blue : pal.cardBorder,
+        lw: isCur ? 2 : 1.1,
+        seed: 39010 + i * 17,
+      });
+      handLabel(ctx, pr.label, bx + pillW / 2, by + pillH / 2, {
+        size: 11,
+        color: isCur ? pal.blue : pal.muted,
+      });
+      registerRegion({
+        id: `dscarry-preset-${i}`,
+        x: bx,
+        y: by,
+        w: pillW,
+        h: pillH,
+        cursor: 'pointer',
+        onClick: () => setParam?.(i),
+      });
+    });
+
+    // Columnar Addition Tableau (MSB on left, LSB col 0 on right)
+    const colsMsb = [...info.columns].reverse();
+    const numCols = colsMsb.length;
+    const cellW = clamp((layout.leftW - 110) / Math.max(4, numCols), 38, 66);
+    const cellH = 38;
+    const gap = 8;
+    const gridW = numCols * cellW + (numCols - 1) * gap;
+    const gridX = layout.leftCx - gridW / 2 + 16;
+    const topGridY = presetY + 66;
+
+    handLabel(ctx, `Columnar Addition in Base b = ${info.base}`, layout.leftCx, topGridY - 12, {
+      size: 14,
+      color: pal.ink,
+    });
+
+    const rowYCarry = topGridY + 18;
+    const rowYM = rowYCarry + 34;
+    const rowYN = rowYM + cellH + 6;
+    const lineY = rowYN + cellH + 8;
+    const rowYSum = lineY + 10;
+
+    handLabel(ctx, `ε:`, gridX - 18, rowYCarry + 10, { size: 13.5, color: pal.red, align: 'right' });
+    handLabel(ctx, `m:`, gridX - 18, rowYM + cellH / 2, { size: 15, color: pal.blue, align: 'right' });
+    handLabel(ctx, `+ n:`, gridX - 18, rowYN + cellH / 2, { size: 15, color: pal.violet, align: 'right' });
+    handLabel(ctx, `sum:`, gridX - 18, rowYSum + cellH / 2, { size: 15, color: pal.green, align: 'right' });
+
+    colsMsb.forEach((colObj, posIdx) => {
+      const cx = gridX + posIdx * (cellW + gap);
+      const colP = stepIdx === 1 ? prog : 1;
+
+      // Incoming carry badge above top row (step 1+)
+      if (stepIdx >= 1 && colObj.carryIn === 1) {
+        roughRoundRect(ctx, cx + cellW * 0.25, rowYCarry - 2, cellW * 0.5, 22, 6, {
+          fill: pal.redSoft,
+          stroke: pal.red,
+          lw: hoverTag === 'ds-carry' ? 2.4 : 1.7,
+          alpha: colP,
+          seed: 39100 + posIdx * 19,
+        });
+        handLabel(ctx, `+1`, cx + cellW / 2, rowYCarry + 9, {
+          size: 13,
+          color: pal.red,
+          alpha: colP,
+        });
+      }
+
+      // Digit boxes for m, n, and sum
+      roughRoundRect(ctx, cx, rowYM, cellW, cellH, 6, {
+        fill: pal.blueSoft,
+        stroke: pal.blue,
+        lw: 1.6,
+        seed: 39200 + posIdx * 13,
+      });
+      handLabel(ctx, `${colObj.dx}`, cx + cellW / 2, rowYM + cellH / 2, {
+        size: 18,
+        color: pal.blue,
+      });
+
+      roughRoundRect(ctx, cx, rowYN, cellW, cellH, 6, {
+        fill: pal.violetSoft,
+        stroke: pal.violet,
+        lw: 1.6,
+        seed: 39300 + posIdx * 13,
+      });
+      handLabel(ctx, `${colObj.dy}`, cx + cellW / 2, rowYN + cellH / 2, {
+        size: 18,
+        color: pal.violet,
+      });
+
+      roughRoundRect(ctx, cx, rowYSum, cellW, cellH, 6, {
+        fill: colObj.carryOut ? pal.goldSoft : pal.greenSoft,
+        stroke: colObj.carryOut ? pal.gold : pal.green,
+        lw: colObj.carryOut && stepIdx >= 1 ? 2.4 : 1.7,
+        seed: 39400 + posIdx * 13,
+      });
+      handLabel(ctx, `${colObj.dz}`, cx + cellW / 2, rowYSum + cellH / 2, {
+        size: 18,
+        color: colObj.carryOut && stepIdx >= 1 ? pal.gold : pal.green,
+      });
+
+      // Curved carry arrow leaping from overflow column leftwards into next column
+      if (stepIdx >= 1 && colObj.carryOut === 1 && posIdx > 0) {
+        const nextCx = gridX + (posIdx - 1) * (cellW + gap);
+        roughCurvedArrow(
+          ctx,
+          cx + cellW * 0.45,
+          rowYM - 2,
+          (cx + nextCx + cellW) / 2,
+          rowYCarry - 18,
+          nextCx + cellW * 0.55,
+          rowYCarry + 20,
+          {
+            stroke: pal.red,
+            lw: 1.9,
+            headSize: 7,
+            progress: colP,
+            alpha: colP,
+            seed: 39500 + posIdx * 23,
+          }
+        );
+      }
+
+      handLabel(ctx, `b^${colObj.col}`, cx + cellW / 2, rowYSum + cellH + 14, {
+        size: 11.5,
+        color: pal.muted,
+      });
+    });
+
+    // Horizontal sum bar
+    roughLine(ctx, gridX - 8, lineY, gridX + gridW + 8, lineY, {
+      stroke: pal.ink,
+      lw: 2.1,
+      seed: 39600,
+    });
+
+    // Bottom formula strip depending on step
+    const botY = rowYSum + cellH + 40;
+    const dropVal = (info.base - 1) * info.carryCount;
+    const bannerFill =
+      stepIdx >= 3 && info.legendreM !== null
+        ? pal.greenSoft
+        : stepIdx >= 2 && info.carryCount === 0
+        ? pal.greenSoft
+        : pal.goldSoft;
+    const bannerStroke =
+      stepIdx >= 3 && info.legendreM !== null
+        ? pal.green
+        : info.carryCount === 0
+        ? pal.green
+        : pal.gold;
+    const boxW = Math.min(layout.leftW - 44, 460);
+    roughRoundRect(ctx, layout.leftCx - boxW / 2, botY - 4, boxW, 50, 8, {
+      fill: bannerFill,
+      stroke: bannerStroke,
+      lw: 1.9,
+      seed: 39700,
+    });
+
+    if (stepIdx <= 1) {
+      handLabel(
+        ctx,
+        `S_${info.base}(${info.sum}) = ${info.sM} + ${info.sN} − (${info.base}−1)·${info.carryCount} = ${info.sSum}`,
+        layout.leftCx,
+        botY + 14,
+        { size: 14, color: pal.ink }
+      );
+      handLabel(
+        ctx,
+        `Each carry turns ${info.base} units into 1 unit (−${info.base - 1} each; total −${dropVal})`,
+        layout.leftCx,
+        botY + 34,
+        { size: 12, color: pal.red }
+      );
+    } else if (stepIdx === 2) {
+      handLabel(
+        ctx,
+        info.carryCount === 0
+          ? `Zero Carries! Equality holds: S(${info.sum}) = ${info.sSum} = ${info.sM} + ${info.sN}`
+          : `Subadditivity: S(${info.sum}) = ${info.sSum} < ${info.sM + info.sN} = S(${info.m}) + S(${info.n})`,
+        layout.leftCx,
+        botY + 14,
+        { size: 13.5, color: pal.ink }
+      );
+      handLabel(
+        ctx,
+        `Submultiplicativity check: S(${info.m}·${info.n}) = ${info.sProd} ≤ ${info.sM}·${info.sN} = ${info.sM * info.sN}`,
+        layout.leftCx,
+        botY + 34,
+        { size: 12.5, color: pal.blue }
+      );
+    } else {
+      const legMsg =
+        info.legendreM !== null
+          ? `Prime b=${info.base}: v_${info.base}(${info.m}!) = (${info.m} − S_${info.base}(${info.m}))/(${info.base}−1) = (${info.m}−${info.sM})/${info.base - 1} = ${info.legendreM} ✓`
+          : `At prime base p = 2: v₂(m!) = (m − S₂(m))/(2−1) (click Base 2 preset above!)`;
+      handLabel(ctx, legMsg, layout.leftCx, botY + 14, { size: 13, color: pal.green });
+      handLabel(
+        ctx,
+        `And addition carries c_${info.base}(m,n) = ${info.carryCount} extend straight to Kummer in Ch. 8!`,
+        layout.leftCx,
+        botY + 34,
+        { size: 12, color: pal.ink }
+      );
+    }
+
+    const summary: SummaryLine[] = [
+      { text: `${info.m} + ${info.n} = ${info.sum} (base ${info.base})`, color: pal.blue, tag: 'ds-carry' },
+      { text: `S(${info.m})=${info.sM},  S(${info.n})=${info.sN}`, color: pal.ink, size: 17, tag: 'ds-carry' },
+      {
+        text: `Carries c = ${info.carryCount}  (−${dropVal})`,
+        color: pal.red,
+        size: 17.5,
+        divider: true,
+        tag: 'ds-carry',
+        highlight: stepIdx === 1 ? pal.gold : undefined,
+      },
+      {
+        text: `S(m+n) = ${info.sSum} ${info.carryCount === 0 ? '=' : '<'} ${info.sM + info.sN}`,
+        color: info.carryCount === 0 ? pal.green : pal.gold,
+        size: 17,
+        tag: 'ds-subadd',
+        highlight: stepIdx === 2 ? pal.green : undefined,
+      },
+      {
+        text: `S(mn) = ${info.sProd} ≤ ${info.sM * info.sN}`,
+        color: pal.blue,
+        size: 16.5,
+        tag: 'ds-submul',
+      },
+      {
+        text:
+          info.legendreM !== null
+            ? `v_${info.base}(${info.m}!) = (${info.m}−${info.sM})/${info.base - 1} = ${info.legendreM}`
+            : `Base p: v_p(n!) = (n − S_p(n))/(p−1)`,
+        color: pal.green,
+        size: 15.5,
+        divider: true,
+        tag: 'ds-leg',
+        highlight: stepIdx === 3 ? pal.green : undefined,
+      },
+    ];
+
+    drawSummaryCard(
+      ctx,
+      pal,
+      layout.cardX,
+      layout.cardY,
+      layout.cardW,
+      layout.cardH,
+      'CARRY CONSERVATION LAW',
+      summary,
+      hoverTag,
+      39900
+    );
+  },
+};

@@ -3,11 +3,13 @@ import test from 'node:test';
 import {
   carmichaelLambda,
   computeAlternatingBlockMod13,
+  computeBalancedTernaryScale,
   computeBeattyPartition,
   computeCRT15,
   computeCarromTrajectory,
   computeChebyshevStage,
   computeContinuedFractionSqrt,
+  computeDigitSumCarry,
   computeDirichletHyperbola,
   computeDivisorInvolutionGrid,
   computeDivisorTelescope,
@@ -19,6 +21,7 @@ import {
   computeFiniteDiffRows,
   computeFrobenius,
   computeGaussLattice,
+  computeGreedyApSequence,
   computeHarmonicInterval,
   computeIdealRuler,
   computeJosephusCircle,
@@ -30,9 +33,11 @@ import {
   computeMod13Cycle,
   computeMod30Wheel,
   computePadicTowers,
+  computePandigitalBlocks,
   computePanelLayout,
   computePellLadder,
   computePrimitiveRootCycle,
+  computeRepeatingBlock6,
   computeThueGrid,
   computeVectorCone,
   computeVietaChain,
@@ -561,4 +566,55 @@ test('Ch.2 helpers: Euclid primorials, primeFactorization, divisor involution gr
     tel5.terms.map((t) => t.exp),
     [2, 2, 4]
   );
+});
+
+test('Ch.3 helpers: digit-sum carry conservation, pandigital 99999 blocks, xyxyxy squarefree block, balanced ternary scale, greedy AP-free', () => {
+  // 1. Digit-sum carry conservation S_b(m+n) = S_b(m) + S_b(n) - (b-1)*c (Thm 3.9)
+  const dc10 = computeDigitSumCarry(68, 47, 10);
+  assert.equal(dc10.sum, 115);
+  assert.equal(dc10.carryCount, 2);
+  assert.equal(dc10.sM + dc10.sN - 9 * dc10.carryCount, dc10.sSum);
+  assert.equal(dc10.legendreM, null);
+
+  const dc2 = computeDigitSumCarry(12, 5, 2);
+  assert.equal(dc2.legendreM, 10); // v_2(12!) = (12 - 2)/1 = 10
+  assert.equal(dc2.sM + dc2.sN - dc2.carryCount, dc2.sSum);
+
+  // 2. Pandigital X + Y = 99999 (WE 3.22)
+  const panValid = computePandigitalBlocks([1, 0, 2, 3, 4], 0);
+  assert.equal(panValid.X, 10234);
+  assert.equal(panValid.Y, 89765);
+  assert.equal(panValid.fullValue % 11111, 0);
+  assert.equal(panValid.isValid10Digit, true);
+
+  const panZeroLead = computePandigitalBlocks([0, 1, 2, 3, 4], 0);
+  assert.equal(panZeroLead.hasAllTenDistinct, true);
+  assert.equal(panZeroLead.isValid10Digit, false);
+
+  // 3. Repeating 6-digit xyxyxy = 10101 * xy (L2.15 / CMI 2013 B3)
+  const rep42 = computeRepeatingBlock6(4, 2);
+  assert.equal(rep42.nVal, 424242);
+  assert.ok(rep42.strandedOddPrimes.includes(13) && rep42.strandedOddPrimes.includes(37));
+  assert.deepEqual(rep42.missingForPower, [13, 37]);
+  assert.equal(computeRepeatingBlock6(1, 9).missingForPower.length, 4);
+
+  // 4. Balanced ternary scale decoding (L3.4 / St. Petersburg 2000)
+  for (const trial of [
+    [1, -1, 0, 1, -1],
+    [-1, -1, -1, -1, -1], // shifted sum = 0 edge case!
+    [0, 1, -1, 0, 1],
+  ]) {
+    const bt = computeBalancedTernaryScale(trial);
+    assert.deepEqual(bt.decodedTrits, trial);
+  }
+
+  // 5. Greedy p-term AP-free sequence & intruder AP builder (L3.5 / USAMO 1995)
+  const g3 = computeGreedyApSequence(3, 9, 26); // 26 = (222)_3 -> AP d = (111)_3 = 13: (0, 13, 26)
+  assert.deepEqual(
+    g3.terms.map((t) => t.value),
+    [0, 1, 3, 4, 9, 10, 12, 13, 27]
+  );
+  assert.equal(g3.intruderInSet, false);
+  assert.equal(g3.witnessDiff, 13);
+  assert.deepEqual(g3.witnessAp, [0, 13, 26]);
 });

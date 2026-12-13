@@ -1,4 +1,4 @@
-import { extendedGcd, gcd, lcm, mod, modInverse, vp, isPrimeInt, eulerPhi, primeFactorization, type PrimePower } from './numberTheory';
+import { digitSumBaseP, extendedGcd, gcd, lcm, mod, modInverse, vp, isPrimeInt, eulerPhi, primeFactorization, type PrimePower } from './numberTheory';
 
 export interface EuclidStep {
   x: number;
@@ -1264,5 +1264,297 @@ export function computeDivisorTelescope(kIn: number): {
     levels,
     terms,
     tauN2RatioCheck: prodDen === 1 ? prodNum : prodNum / prodDen,
+  };
+}
+
+// =========================================================================
+// Chapter 3 Visual Proof Models (Digit Sum/Carry, Pandigital, 10101 Block, Ternary Scale, Greedy AP)
+// =========================================================================
+export interface CarryColumn {
+  col: number; // 0 = units column
+  dx: number;
+  dy: number;
+  dz: number;
+  carryIn: number;
+  carryOut: number;
+}
+
+export function computeDigitSumCarry(
+  mIn: number,
+  nIn: number,
+  baseIn = 10
+): {
+  m: number;
+  n: number;
+  sum: number;
+  prod: number;
+  base: number;
+  columns: CarryColumn[]; // least-significant index 0 upwards
+  carryCount: number;
+  sM: number;
+  sN: number;
+  sSum: number;
+  sProd: number;
+  legendreM: number | null;
+} {
+  const base = Math.max(2, Math.min(16, Math.round(baseIn)));
+  const m = Math.max(0, Math.round(mIn));
+  const n = Math.max(0, Math.round(nIn));
+  const sum = m + n;
+  const prod = m * n;
+
+  const columns: CarryColumn[] = [];
+  let rm = m;
+  let rn = n;
+  let carryIn = 0;
+  let col = 0;
+  let carryCount = 0;
+
+  while (rm > 0 || rn > 0 || carryIn > 0 || col === 0) {
+    const dx = rm % base;
+    const dy = rn % base;
+    const raw = dx + dy + carryIn;
+    const dz = raw % base;
+    const carryOut = raw >= base ? 1 : 0;
+    carryCount += carryOut;
+    columns.push({ col, dx, dy, dz, carryIn, carryOut });
+    rm = Math.floor(rm / base);
+    rn = Math.floor(rn / base);
+    carryIn = carryOut;
+    col++;
+  }
+
+  const sM = digitSumBaseP(m, base);
+  const sN = digitSumBaseP(n, base);
+  const sSum = digitSumBaseP(sum, base);
+  const sProd = digitSumBaseP(prod, base);
+  const legendreM = isPrimeInt(base) ? Math.round((m - sM) / (base - 1)) : null;
+
+  return {
+    m,
+    n,
+    sum,
+    prod,
+    base,
+    columns,
+    carryCount,
+    sM,
+    sN,
+    sSum,
+    sProd,
+    legendreM,
+  };
+}
+
+export function computePandigitalBlocks(
+  topChoicesIn: number[] = [1, 0, 2, 3, 4],
+  flippedMask = 0
+): {
+  topDigits: number[];
+  botDigits: number[];
+  X: number;
+  Y: number;
+  fullString: string;
+  fullValue: number;
+  quotient11111: number;
+  quotient99999: number;
+  isValid10Digit: boolean;
+  hasAllTenDistinct: boolean;
+} {
+  const baseTop = topChoicesIn.length === 5 ? topChoicesIn : [1, 0, 2, 3, 4];
+  const topDigits = baseTop.map((d, idx) => ((flippedMask >> idx) & 1 ? 9 - d : d));
+  const botDigits = topDigits.map((d) => 9 - d);
+  const X = Number(topDigits.join(''));
+  const Y = Number(botDigits.join(''));
+  const fullString = `${topDigits.join('')}${botDigits.join('')}`;
+  const fullValue = X * 100000 + Y;
+  const uniqueCount = new Set([...topDigits, ...botDigits]).size;
+
+  return {
+    topDigits,
+    botDigits,
+    X,
+    Y,
+    fullString,
+    fullValue,
+    quotient11111: Math.round(fullValue / 11111),
+    quotient99999: X + 1,
+    isValid10Digit: topDigits[0] !== 0 && uniqueCount === 10,
+    hasAllTenDistinct: uniqueCount === 10,
+  };
+}
+
+export function computeRepeatingBlock6(
+  xIn: number,
+  yIn: number
+): {
+  x: number;
+  y: number;
+  xy: number;
+  nVal: number;
+  factors10101: number[];
+  nFactors: PrimePower[];
+  strandedOddPrimes: number[];
+  missingForPower: number[];
+} {
+  const x = Math.max(1, Math.min(9, Math.round(xIn)));
+  const y = Math.max(0, Math.min(9, Math.round(yIn)));
+  const xy = 10 * x + y;
+  const nVal = xy * 10101;
+  const factors10101 = [3, 7, 13, 37];
+  const nFactors = primeFactorization(nVal);
+  const strandedOddPrimes = nFactors.filter((f) => f.exp === 1).map((f) => f.p);
+  const missingForPower = factors10101.filter((p) => xy % p !== 0);
+
+  return {
+    x,
+    y,
+    xy,
+    nVal,
+    factors10101,
+    nFactors,
+    strandedOddPrimes,
+    missingForPower,
+  };
+}
+
+export function computeBalancedTernaryScale(signedTritsIn: number[]): {
+  weights: number[];
+  signedTrits: number[];
+  leftSum: number;
+  rightSum: number;
+  readingW: number;
+  offset: number;
+  shiftedSum: number;
+  base3Digits: number[];
+  decodedTrits: number[];
+} {
+  const len = Math.max(1, Math.min(7, signedTritsIn.length || 5));
+  const signedTrits = Array.from({ length: len }, (_, i) => {
+    const v = Math.round(signedTritsIn[i] ?? 0);
+    return v > 0 ? 1 : v < 0 ? -1 : 0;
+  });
+  const weights = signedTrits.map((_, i) => 3 ** i);
+
+  let leftSum = 0;
+  let rightSum = 0;
+  for (let i = 0; i < len; i++) {
+    if (signedTrits[i] > 0) leftSum += weights[i];
+    else if (signedTrits[i] < 0) rightSum += weights[i];
+  }
+
+  const readingW = leftSum - rightSum;
+  const offset = (3 ** len - 1) / 2;
+  const shiftedSum = readingW + offset;
+
+  const base3Digits: number[] = [];
+  let rem = shiftedSum;
+  for (let i = 0; i < len; i++) {
+    base3Digits.push(rem % 3);
+    rem = Math.floor(rem / 3);
+  }
+  const decodedTrits = base3Digits.map((d) => d - 1);
+
+  return {
+    weights,
+    signedTrits,
+    leftSum,
+    rightSum,
+    readingW,
+    offset,
+    shiftedSum,
+    base3Digits,
+    decodedTrits,
+  };
+}
+
+function toBaseDigitsMsb(n: number, base: number): number[] {
+  if (n === 0) return [0];
+  const digits: number[] = [];
+  let rem = Math.max(0, Math.trunc(n));
+  while (rem > 0) {
+    digits.push(rem % base);
+    rem = Math.floor(rem / base);
+  }
+  return digits.reverse();
+}
+
+export interface GreedyApTerm {
+  n: number;
+  basePm1Str: string;
+  basePStr: string;
+  value: number;
+}
+
+export function computeGreedyApSequence(
+  pIn: number,
+  countIn = 12,
+  intruderYIn?: number
+): {
+  p: number;
+  terms: GreedyApTerm[];
+  intruderY: number;
+  intruderInSet: boolean;
+  intruderDigitsP: number[];
+  witnessAp: number[];
+  witnessDiff: number;
+} {
+  const p = isPrimeInt(pIn) && pIn >= 3 ? Math.round(pIn) : 3;
+  const count = Math.max(3, Math.min(20, Math.round(countIn)));
+  const terms: GreedyApTerm[] = [];
+
+  for (let n = 0; n < count; n++) {
+    const bm1 = toBaseDigitsMsb(n, p - 1);
+    let val = 0;
+    for (const d of bm1) val = val * p + d;
+    terms.push({
+      n,
+      basePm1Str: bm1.join(''),
+      basePStr: bm1.join(''),
+      value: val,
+    });
+  }
+
+  const intruderY = Math.max(0, Math.round(intruderYIn ?? p - 1));
+  const intruderDigitsP = toBaseDigitsMsb(intruderY, p);
+  const badIndices = intruderDigitsP
+    .map((d, idx) => (d === p - 1 ? idx : -1))
+    .filter((idx) => idx >= 0);
+
+  if (badIndices.length === 0) {
+    return {
+      p,
+      terms,
+      intruderY,
+      intruderInSet: true,
+      intruderDigitsP,
+      witnessAp: [],
+      witnessDiff: 0,
+    };
+  }
+
+  const witnessAp: number[] = [];
+  for (let j = 0; j < p - 1; j++) {
+    let val = 0;
+    for (const d of intruderDigitsP) {
+      val = val * p + (d === p - 1 ? j : d);
+    }
+    witnessAp.push(val);
+  }
+  witnessAp.push(intruderY);
+
+  let witnessDiff = 0;
+  for (const d of intruderDigitsP) {
+    witnessDiff = witnessDiff * p + (d === p - 1 ? 1 : 0);
+  }
+
+  return {
+    p,
+    terms,
+    intruderY,
+    intruderInSet: false,
+    intruderDigitsP,
+    witnessAp,
+    witnessDiff,
   };
 }

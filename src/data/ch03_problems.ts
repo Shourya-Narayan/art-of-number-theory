@@ -82,7 +82,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$n = 10^{2t}$ works', tone: 'blue', tag: 'ugb23-c1' }],
       },
       {
-        label: '2. Case 2 (n Not a Power of 10): Irrationality of β = (1/2) log_10 n',
+        label: '2. Case 2: Irrationality of (1/2) log₁₀ n',
         math: [
           '\\log_{10} n = \\frac{p}{q} \\implies n^q = 10^p = 2^p 5^p \\implies n = 2^u 5^v,\\; qu = p = qv \\implies n = 10^u',
           '\\beta := \\frac{\\alpha}{2} \\notin \\mathbb{Q} \\implies \\{k\\beta\\} \\in (0, 1) \\;\\text{ and }\\; \\{\\beta\\} \\neq \\frac{1}{2} \\quad (\\forall k \\ge 1)',
@@ -181,7 +181,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       'Express $a_n = R_{3^n} = (x^3 - 1)/9$ with $x = 10^{3^{n-1}}$, factor $x^3 - 1 = (x - 1)(x^2 + x + 1)$, and note $x^2 + x + 1 \\equiv 1 + 1 + 1 \\equiv 0 \\pmod 3$.',
     steps: [
       {
-        label: '1. Write a_n = R_(3^n) and Set x = 10^(3^(n-1))',
+        label: '1. Expand Base-10 Block for 3^n Digits',
         math: [
           'a_n = R_{3^n} = \\frac{10^{3^n} - 1}{9} \\quad (a_0 = 1), \\qquad x := 10^{3^{n-1}}',
         ],
@@ -251,7 +251,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$n = 9(11a + b + q_m) + f(m)$', tone: 'gold', tag: 'c9-a' }],
       },
       {
-        label: '3. Part (b): Expand Product n_1 n_2 Modulo 9',
+        label: '3. Part (b): Expand Product n₁ n₂ Modulo 9',
         math: [
           'n_1 n_2 = (9q_1 + f(n_1))(9q_2 + f(n_2)) = 9\\bigl(9q_1 q_2 + q_1 f(n_2) + q_2 f(n_1)\\bigr) + f(n_1) f(n_2)',
           'f(n_1) f(n_2) = 9q_3 + f\\bigl(f(n_1) f(n_2)\\bigr) \\implies f(n_1 n_2) = f\\bigl(f(n_1) \\cdot f(n_2)\\bigr)',
@@ -376,7 +376,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
         summary: 'Write $N = R_{50} + (d - 1) \\cdot 10^{25}$ and reduce both $50$ and $25$ modulo the period $\\operatorname{ord}_{13}(10) = 6$.',
         steps: [
           {
-            label: '1. Reduce R_50 and 10^25 Modulo Period 6',
+            label: '1. Reduce 50-Digit Repunit & 10^25 Modulo Period 6',
             math: [
               'N = R_{50} + (d - 1) \\cdot 10^{25}',
               '13 \\mid R_6 \\mid R_{48} \\implies R_{50} = 100 R_{48} + 11 \\equiv 11 \\pmod{13}',
@@ -421,7 +421,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       'Factor $55 = 5 \\cdot 11$: divisibility by $5$ locks $d_0 = 5$, and bounding the alternating sum $E - O$ modulo $11$ uniquely forces $\\{d_2, d_4\\} = \\{7, 8\\}$ and $\\{d_1, d_3, d_5\\} = \\{2, 3, 4\\}$.',
     steps: [
       {
-        label: '1. Lock Units Digit d_0 = 5 via Mod 5',
+        label: '1. Lock Units Digit d₀ = 5 via Mod 5',
         math: [
           'N := \\overline{d_5 d_4 d_3 d_2 d_1 d_0}, \\qquad 55 = 5 \\cdot 11 \\; (\\gcd(5, 11) = 1) \\implies 5 \\mid N \\text{ and } 11 \\mid N',
           '0 \\notin \\{2, 3, 4, 5, 7, 8\\} \\implies d_0 = 5',
@@ -632,7 +632,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       'Split $6 = 2 \\cdot 3$: evenness pins the units digit to $2$, and because $3 \\equiv 9 \\equiv 0 \\pmod 3$, divisibility by $3$ depends ONLY on how many of the remaining $5$ digits equal $2$.',
     steps: [
       {
-        label: '1. Split 6 = 2 · 3 and Pin Units Digit d_0 = 2',
+        label: '1. Split 6 = 2 · 3 and Pin Units Digit d₀ = 2',
         math: [
           'N = \\overline{d_5 d_4 d_3 d_2 d_1 d_0} \\; (d_i \\in \\{2, 3, 9\\}), \\qquad 6 \\mid N \\iff 2 \\mid N \\text{ and } 3 \\mid S(N)',
           '\\text{Only even digit in } \\{2, 3, 9\\} \\text{ is } 2 \\implies d_0 = 2',
@@ -693,28 +693,39 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           '\\text{Circle of } 2^m \\text{ elements } (x_0, x_1, \\dots, x_{2^m - 1}):\\; \\text{skip } x_0, \\text{ delete } x_1, \\dots \\implies \\text{survivor is } x_0',
         ],
         note: 'Base case ($m = 0$): with $2^0 = 1$ element $(x_0)$ in the circle, the game ends immediately before any deletion happens, so $x_0$ is the lone survivor.',
-        tag: 'jos-base',
-        chips: [{ text: '$128 = 2^7$', tone: 'blue', tag: 'jos-base' }],
+        tag: 'ring',
+        chips: [{ text: '$128 = 2^7$', tone: 'blue', tag: 'ring' }],
       },
       {
-        label: '2. Halving Round Preserves Exact Starting Pointer x_0',
+        label: '2. Round 1 Deletes Evens & Resets to Head x₀',
         math: [
           '\\text{Skip } x_0, x_2, \\dots, x_{2^m - 2}; \\qquad \\text{Delete } x_1, x_3, \\dots, x_{2^m - 1}',
           'x_{2^m - 1} \\text{ deleted last} \\implies \\text{next action skips } x_0 \\text{ and deletes } x_2!',
         ],
-        note: 'Because $2^m$ is even, the final element right before $x_0$ is ALWAYS deleted on the first lap, so the pointer resets to skip $x_0$ again on the $2^{m-1}$ surviving elements $(x_0, x_2, \\dots, x_{2^m - 2})$.',
+        note: 'Because $2^m$ is even, the final element right before $x_0$ is ALWAYS deleted on the first lap, so the pointer resets to skip $x_0$ cleanly on the remaining $2^{m-1}$ elements.',
         isKeyManipulation: true,
-        tag: 'jos-ind',
-        chips: [{ text: '$2^m \\to 2^{m-1}$ with same head $x_0$', tone: 'gold', tag: 'jos-ind' }],
+        tag: 'round1',
+        chips: [{ text: '$2^m \\to 2^{m-1}$ with same head $x_0$', tone: 'gold', tag: 'round1' }],
       },
       {
-        label: '3. Specialize to 2^7 = 128 with x_0 = 1',
+        label: '3. Halve Repeatedly Down to Survivor J(128) = 1',
         math: [
           'm = 7,\\; 2^7 = 128,\\; x_0 = 1 \\implies J(128) = 1 \\quad \\text{(Option A)}',
         ],
-        note: 'By induction, $x_0 = 1$ survives every halving round and is the last number left, Option **(A)**.',
-        tag: 'jos-ans',
-        chips: [{ text: '$J(128) = 1$ · Option (A)', tone: 'green', tag: 'jos-ans' }],
+        note: 'Repeatedly halving $128 \\to 64 \\to 32 \\to \\dots \\to 1$ preserves the starting label $x_0 = 1$ after every complete pass, proving $J(128) = 1$, Option **(A)**.',
+        tag: 'surv',
+        chips: [{ text: '$J(128) = 1$ · Option (A)', tone: 'green', tag: 'surv' }],
+      },
+      {
+        label: '4. General Binary Left-Rotation Formula J(N) = 2ℓ + 1',
+        math: [
+          'N = 2^m + \\ell \\; (0 \\le \\ell < 2^m):\\quad \\text{first } \\ell \\text{ deletions land at } x_0\' = 2\\ell + 1 \\text{ with } 2^m \\text{ left!}',
+          'N = (1 b_{m-1}\\dots b_0)_2 \\implies J(N) = (b_{m-1}\\dots b_0 1)_2 = 2\\ell + 1',
+        ],
+        note: 'For general $N = 2^m + \\ell$, after $\\ell$ even elements fall, $2^m$ elements remain headed by $2\\ell + 1$, resetting to the power-of-$2$ invariant and rotating the leading binary bit to the units digit!',
+        isKeyManipulation: true,
+        tag: 'bits',
+        chips: [{ text: '$(1b\\dots)_2 \\mapsto (b\\dots 1)_2$', tone: 'violet', tag: 'bits' }],
       },
     ],
     takeaway:
@@ -780,7 +791,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     title: 'Repeating 6-Digit Integer xyxyxy Cannot Be a Perfect Power',
     kind: 'L2',
     stage: 'L2',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'repeating-block-power',
     source: 'CMI 2013, Part B, Q3',
     isPyq: true,
     priority: 'essential',
@@ -792,29 +804,37 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       'Factor $\\overline{xyxyxy} = 10101 \\cdot \\overline{xy}$ (Figure 3.2), compute $10101 = 3 \\cdot 7 \\cdot 13 \\cdot 37$ (squarefree!), and show $N = a^b$ ($b \\ge 2$) would force $10101 \\mid \\overline{xy} \\le 99$, contradiction.',
     steps: [
       {
-        label: '1. Base-100 Block Factorization & Prime Anatomy of 10101',
+        label: '1. Factor Three Copies via Base-100 Shift',
         math: [
           '10 \\le \\overline{xy} = 10x + y \\le 99 \\quad (1 \\le x \\le 9,\\; 0 \\le y \\le 9)',
           'N = \\overline{xyxyxy} = \\overline{xy} \\cdot (10^4 + 10^2 + 1) = \\overline{xy} \\cdot 10101',
-          '10101 = \\frac{10^6 - 1}{99} = \\frac{R_6}{11} = 3 \\cdot 7 \\cdot 13 \\cdot 37 \\quad (\\text{squarefree!})',
         ],
-        note: 'Using $R_6 = 111111 = 3 \\cdot 7 \\cdot 11 \\cdot 13 \\cdot 37$ (Problem L1.4(a)), $10101 = 3 \\cdot 7 \\cdot 13 \\cdot 37$ has four distinct primes, each with $v_p(10101) = 1$.',
+        note: 'Grouping every two decimal digits writes $\\overline{xyxyxy}$ in base $100$ as three identical copies of the two-digit block $\\overline{xy}$, factoring cleanly into $\\overline{xy} \\cdot 10101$.',
         tag: 'cmi13-fac',
-        chips: [{ text: '$10101 = 3 \\cdot 7 \\cdot 13 \\cdot 37$', tone: 'blue', tag: 'cmi13-fac' }],
+        chips: [{ text: '$N = \\overline{xy} \\cdot 10101$', tone: 'blue', tag: 'cmi13-fac' }],
       },
       {
-        label: '2. Valuation Forcing on Every Prime Divisor of 10101',
+        label: '2. Prime Anatomy of 10101 = 3 · 7 · 13 · 37 (Squarefree)',
+        math: [
+          '10101 = \\frac{10^6 - 1}{99} = \\frac{R_6}{11} = 3 \\cdot 7 \\cdot 13 \\cdot 37 \\quad (\\text{all exponents equal } 1!)',
+        ],
+        note: 'Using $R_6 = 111111 = 3 \\cdot 7 \\cdot 11 \\cdot 13 \\cdot 37$ (Problem L1.4(a)), stripping $11$ leaves four distinct prime factors $3, 7, 13, 37$, each entering $10101$ to the first power only.',
+        tag: 'cmi13-sf',
+        chips: [{ text: '$10101 = 3\\cdot 7\\cdot 13\\cdot 37$', tone: 'violet', tag: 'cmi13-sf' }],
+      },
+      {
+        label: '3. Valuation Forcing on Every Prime Divisor of 10101',
         math: [
           'N = a^b \\; (b \\ge 2), \\quad p \\in \\{3, 7, 13, 37\\} \\implies p \\mid N = a^b \\implies p \\mid a \\implies v_p(N) = b v_p(a) \\ge b \\ge 2',
           'v_p(\\overline{xy}) = v_p(N) - v_p(10101) \\ge 2 - 1 = 1 \\implies p \\mid \\overline{xy}',
         ],
-        note: 'Because each prime $p \\in \\{3, 7, 13, 37\\}$ enters $10101$ to the first power only, every one of them MUST also divide $\\overline{xy}$!',
+        note: 'Because each prime $p \\in \\{3, 7, 13, 37\\}$ enters $10101$ with exponent $1$, reaching exponent $\\ge b \\ge 2$ in $N = a^b$ forces EVERY one of those primes to divide $\\overline{xy}$!',
         isKeyManipulation: true,
         tag: 'cmi13-vp',
         chips: [{ text: '$v_p(\\overline{xy}) \\ge 2 - 1 = 1$', tone: 'gold', tag: 'cmi13-vp' }],
       },
       {
-        label: '3. Size Contradiction Against 10 <= xy <= 99',
+        label: '4. Size Contradiction Against 10 <= xy <= 99',
         math: [
           '3, 7, 13, 37 \\text{ distinct primes dividing } \\overline{xy} \\implies 3 \\cdot 7 \\cdot 13 \\cdot 37 = 10101 \\mid \\overline{xy}',
           '10 \\le \\overline{xy} \\le 99 < 10101 \\quad (\\text{contradicts Theorem 1.5(f)})',
@@ -928,7 +948,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Sharp at $x = 5$', tone: 'blue', tag: 'ds23-sh' }],
       },
       {
-        label: '3. Part (b): Construct 3 x_m = 10^m + 2 to Make S(x)/S(3x) Unbounded',
+        label: '3. Part (b): Build 3xₘ = 10^m + 2 Unbounded Family',
         math: [
           'x_m := \\frac{10^m + 2}{3} = \\underbrace{33\\dots 3}_{m - 1 \\text{ threes}}4, \\qquad 3 x_m = 10^m + 2 = 1\\underbrace{00\\dots 0}_{m - 1}2',
           'S(x_m) = 3(m - 1) + 4 = 3m + 1, \\quad S(3 x_m) = 1 + 2 = 3 \\implies \\frac{S(x_m)}{S(3 x_m)} = \\frac{3m + 1}{3} > m \\to \\infty',
@@ -1065,7 +1085,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     title: 'Balanced Ternary Weighing of 27 Powers of 3',
     kind: 'L3',
     stage: 'L3',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'balanced-ternary-scale',
     source: 'Titu 104, Adv #35 / St. Petersburg 2000',
     priority: 'essential',
     page: 135,
@@ -1075,18 +1096,26 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       'By uniqueness of balanced ternary (Section 3.3), a single reading $W = \\sum_{i=0}^{26} \\varepsilon_i 3^i$ ($\\varepsilon_i \\in \\{-1, 0, +1\\}$) reveals the exact pan placement of EVERY weight $3^i$; hence $3$ weighings assign each of the $3^3 = 27$ objects a unique length-$3$ ternary address, while $2$ weighings leave $\\ge \\lceil 27/3^2 \\rceil = 3$ objects indistinguishable.',
     steps: [
       {
-        label: '1. Decode a Single Weighing Losslessly via Balanced Ternary',
+        label: '1. Encode Pan Difference as Balanced Ternary Sum',
         math: [
           'W = \\sum_{i=0}^{26} \\varepsilon_i 3^i \\quad (\\varepsilon_i \\in \\{-1, 0, +1\\})',
-          'W + \\frac{3^{27} - 1}{2} = \\sum_{i=0}^{26} (\\varepsilon_i + 1) 3^i \\quad (\\varepsilon_i + 1 \\in \\{0, 1, 2\\})',
         ],
-        note: 'Each weighing partitions the $27$ objects into Left ($+1$), Aside ($0$), and Right ($-1$). If all $27$ weights sit in the right pan ($\\varepsilon_i = -1$), $W + (3^{27}-1)/2 = 0 = (0)_3$ still uniquely decodes all digits as $0$ (by Def 3.2, since Thm 3.1 assumes $N > 0$); for all $W + (3^{27}-1)/2 > 0$, Thm 3.1 applies directly, so $W$ uniquely reveals $\\varepsilon_i$ for ALL $0 \\le i \\le 26$ simultaneously!',
-        isKeyManipulation: true,
-        tag: 'bt-dec',
-        chips: [{ text: '1 reading decodes ALL 27 pan placements', tone: 'gold', tag: 'bt-dec' }],
+        note: 'Each weighing partitions the $27$ objects into Left ($+1$), Aside ($0$), and Right ($-1$); the signed scale reading $W$ weights each $3^i$ directly by its pan sign $\\varepsilon_i \\in \\{-1, 0, +1\\}$.',
+        tag: 'bt-sum',
+        chips: [{ text: '$W = \\sum \\varepsilon_i 3^i$', tone: 'blue', tag: 'bt-sum' }],
       },
       {
-        label: '2. Upper Bound: 3 Non-Adaptive Weighings Suffice',
+        label: '2. Shift +(3²⁷−1)/2 Unpacks All 27 Pans at Once',
+        math: [
+          'W + \\frac{3^{27} - 1}{2} = \\sum_{i=0}^{26} (\\varepsilon_i + 1) 3^i \\quad (\\varepsilon_i + 1 \\in \\{0, 1, 2\\})',
+        ],
+        note: 'Adding $(3^{27}-1)/2 = \\sum_{i=0}^{26} 3^i$ lifts every signed trit into canonical base-$3$ digits $\\{0, 1, 2\\}$ ($0$ gives all-$0$s by Def 3.2; $> 0$ uses Thm 3.1), so ONE reading uniquely decodes ALL $27$ pan states simultaneously!',
+        isKeyManipulation: true,
+        tag: 'bt-dec',
+        chips: [{ text: '1 reading decodes ALL 27 pans', tone: 'gold', tag: 'bt-dec' }],
+      },
+      {
+        label: '3. Upper Bound: 27 Unique Codewords in {−1, 0, +1}³',
         math: [
           '\\mathbf{v}_j = (v_{j,1}, v_{j,2}, v_{j,3}) \\in \\{-1, 0, +1\\}^3 \\quad (1 \\le j \\le 27 = 3^3)',
           '(W_1, W_2, W_3) \\longmapsto (\\varepsilon_{i,1}, \\varepsilon_{i,2}, \\varepsilon_{i,3}) = \\mathbf{v}_j \\; \\text{uniquely identifies object } j',
@@ -1096,14 +1125,14 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$3^3 = 27$ unique codewords', tone: 'green', tag: 'bt-up' }],
       },
       {
-        label: '3. Lower Bound: 2 Weighings Fail Even Adaptively',
+        label: '4. Lower Bound: 2 Weighings Fail via Pigeonhole',
         math: [
-          '\\text{Weighing 1 partition } (L_1, A_1, R_1) \\;(\\text{Left, Aside, Right}) \\implies \\max(|L_1|, |A_1|, |R_1|) \\ge \\lceil 27/3 \\rceil = 9',
+          '\\text{Weighing 1 partition } (L_1, A_1, R_1) \\implies \\max(|L_1|, |A_1|, |R_1|) \\ge \\lceil 27/3 \\rceil = 9',
           '\\text{Weighing 2 partition } (L_2, A_2, R_2) \\text{ of those } \\ge 9 \\implies \\ge \\lceil 9/3 \\rceil = 3 \\text{ share identical history}',
         ],
         note: 'Because $W_1$ reveals only the unordered set of true weights inside each pan, even an adaptive second weighing leaves at least $3$ objects with identical two-weighing pan histories; swapping weights among them leaves $(W_1, W_2)$ unchanged. Hence the minimum is **$3$**.',
         tag: 'bt-low',
-        chips: [{ text: 'Answer: $3$ weighings', tone: 'blue', tag: 'bt-low' }],
+        chips: [{ text: 'Answer: $3$ weighings', tone: 'violet', tag: 'bt-low' }],
       },
     ],
     takeaway:
@@ -1117,7 +1146,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     title: 'Greedy p-Term AP-Free Sequence in Base p',
     kind: 'L3',
     stage: 'L3',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'greedy-ap-base',
     source: 'Titu 104, Adv #45 / USAMO 1995',
     priority: 'essential',
     page: 136,
@@ -1161,7 +1191,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Replace all $(p-1)$-digits by $0, \\dots, p-2$', tone: 'violet', tag: 'ap-c2' }],
       },
       {
-        label: '4. Close Strong Induction a_n = b_n',
+        label: '4. Close Strong Induction aₙ = bₙ',
         math: [
           '\\{a_0, \\dots, a_{n-1}\\} = S \\cap [0, b_{n-1}], \\qquad y \\in (b_{n-1}, b_n) \\implies y \\notin S \\; (\\text{forbidden by Claim 2})',
           'b_n \\in S \\text{ avoids } p\\text{-term APs by Claim 1} \\implies a_n = b_n',

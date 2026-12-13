@@ -10,7 +10,7 @@ For the full feature-to-file index and data flow, see [`ARCHITECTURE.md`](./ARCH
 
 ```bash
 # 1. Inspect repo before reading large files (outputs exact file:start-end ranges)
-npm run ai:inspect -- --summary             # Totals, chapters & 35 live proofs
+npm run ai:inspect -- --summary             # Totals, chapters & 40 live proofs
 npm run ai:inspect -- --files               # Full module map with line counts
 npm run ai:inspect -- --live                # Live proof modules, sliders & hover flags
 npm run ai:inspect -- --bridges             # All 20 Foundation Bridges & learning aids
