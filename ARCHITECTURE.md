@@ -30,7 +30,7 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 | **Google Auth, User Profile & Incognito mode** | `src/context/AuthContext.tsx`, `src/lib/firebaseAuth.ts`, `src/lib/firebase.ts`, `firestore.rules` | `AuthProvider`, `useAuth`, lazy Firestore init, `signInWithGoogle`, `enterIncognito`, `exitIncognito` |
 | **Chapter 12 Exam Command Center** | `src/components/Chapter12CommandCenter.tsx`, `src/components/ch12/{FormulaSheetTab,TriggersTab,PyqExplorerTab,SprintPlannerTab}.tsx`, `src/data/ch12_*.ts` | Formula sheets, trigger signals, 127 ISI/CMI PYQs, 4-week sprint planner |
 | **Math engine, visual models & deep-link routing** | `src/engine/mathUtils.ts`, `src/engine/math/{core,routing,numberTheory,visualModelsCh1to6,visualModelsCh7to11}.ts` | `parseHash`, `formatHash`, pure NT primitives & visual proof simulation models |
-| **Live visual proof renderers (48 modules)** | `src/proofs/ch01/`..`ch07/`, `src/proofs/ch08.ts`..`ch12.ts` | Lazy-loaded per chapter via `src/data/loadProof.ts` |
+| **Live visual proof renderers (52 modules)** | `src/proofs/ch01/`..`ch09/`, `src/proofs/ch10.ts`..`ch12.ts` | Lazy-loaded per chapter via `src/data/loadProof.ts` |
 | **Per-chapter bridges & learning aids** | `src/data/bridges/ch01.ts`..`ch11.ts`, `src/data/aids/ch01.ts`..`ch11.ts` | Per-chapter lazy bundles (eliminates shared 150 KB cross-chapter chunks) |
 | **Modular stylesheets & theme palettes** | `src/index.css`, `src/styles/{tokens,toolbar,dock,drawers,whiteboard,islands}.css` | Clean domain CSS partials imported in exact cascade order |
 | **Express server, Brotli/Gzip compression & security headers** | `server.ts`, `server/middleware.ts` | Dev Vite middleware + production cached `br`/`gzip` static hosting + `/api/health` |
@@ -124,7 +124,7 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 │   │   ├── ch01/                     # 8 focused Ch.1 canvas proofs
 │   │   ├── ch02/                     # 6 focused Ch.2 canvas proofs
 │   │   ├── ch03/                     # 7 focused Ch.3 canvas proofs
-│   │   └── ch01.ts .. ch12.ts        # 48 live interactive HTML5 Canvas proof renderers (lazy-loaded per chapter)
+│   │   └── ch01.ts .. ch12.ts        # 52 live interactive HTML5 Canvas proof renderers (lazy-loaded per chapter)
 │   ├── engine/
 │   │   ├── math/                     # Focused math domain modules (core, routing, numberTheory, visualModels*)
 │   │   ├── mathUtils.ts              # Re-export barrel for `engine/math/*`

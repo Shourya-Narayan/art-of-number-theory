@@ -133,6 +133,8 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '8/thm-8.10': {
+    whyItWorks:
+      'Because $-1 \\equiv 1 \\pmod{2}$, odd squares create parity cancellation: in $x^2 - y^2 = (x - y)(x + y)$, one of $(x - y, x + y)$ is $2 \\pmod{4}$ and the other is divisible by $4$. Once $n$ hits an even power or $4 \\mid (x - y)$, the $p = 2$ lifting ladder behaves smoothly with slope $+v_2(n)$ after accounting for both $x - y$ and $x + y$!',
     toyExample: {
       title: 'Spot the −1 in p = 2 LTE on 3⁴ − 1⁴',
       setup: 'Here $x = 3, y = 1$ are odd and $n = 4$ is even:',
@@ -184,6 +186,62 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       ],
       answerIndex: 1,
       explanation: 'For $p \\in (\\frac{2}{3}n, n]$ and $n \\ge 3$, we have $p^2 > 2n$ (so no $j \\ge 2$ terms exist) and $2p \\le 2n < 3p$, so $p$ divides $(2n)!$ twice and $(n!)^2$ twice, yielding $v_p\\binom{2n}{n} = 2 - 2 = 0$!',
+    },
+  },
+  '8/thm-8.2': {
+    whyItWorks:
+      'Prime factorization acts like taking base-specific logarithms at each prime $p$: multiplication becomes addition ($v_p(ab) = v_p(a) + v_p(b)$), divisibility turns into coordinate-wise $\\le$, and $\\gcd$/$\\operatorname{lcm}$ simply take $\\min$/$\\max$ across every prime!',
+    toyExample: {
+      title: 'Check v_p(gcd) = min and v_p(lcm) = max at p = 2',
+      setup: 'Take $a = 24 = 2^3 \\cdot 3$ and $b = 36 = 2^2 \\cdot 3^2$, and read $2$-adic exponents:',
+      math: ['v_2(\\gcd(24, 36)) = v_2(12) = 2 = \\min(3, 2), \\qquad v_2(\\operatorname{lcm}(24, 36)) = v_2(72) = 3 = \\max(3, 2)'],
+      result: 'Because $\\min(x, y) + \\max(x, y) = x + y$, $\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$ holds prime by prime!',
+    },
+    quickCheck: {
+      question: 'When is a positive integer $n$ a perfect cube ($n = m^3$)?',
+      options: [
+        'When $n \\equiv 1 \\pmod{3}$',
+        'When $3 \\mid v_p(n)$ for EVERY prime $p$',
+        'When $\\sum_{p} v_p(n)$ is divisible by $3$',
+      ],
+      answerIndex: 1,
+      explanation: 'By unique factorization, $n = m^3$ holds if and only if EVERY prime exponent $v_p(n) = 3v_p(m)$ is a multiple of $3$.',
+    },
+  },
+  '8/lem-8.7': {
+    whyItWorks:
+      'Factor $x^n - y^n = (x - y)(x^{n-1} + x^{n-2}y + \\cdots + y^{n-1})$. Modulo $p$, since $x \\equiv y \\pmod{p}$, all $n$ terms in the second factor equal $y^{n-1} \\not\\equiv 0 \\pmod{p}$, summing to $n y^{n-1} \\not\\equiv 0 \\pmod{p}$ whenever $p \\nmid n$!',
+    toyExample: {
+      title: 'Baseline Valuation on v₃(7⁵ − 1⁵)',
+      setup: 'Here $3 \\mid (7 - 1) = 6$, $3 \\nmid 7, 1$, and $3 \\nmid 5$:',
+      math: ['7^4 + 7^3 + 7^2 + 7 + 1 \\equiv 1 + 1 + 1 + 1 + 1 = 5 \\not\\equiv 0 \\pmod{3} \\implies v_3(7^5 - 1) = v_3(6) = 1'],
+      result: 'With $p \\nmid n$, raising to the $n$-th power adds ZERO new factors of $p$!',
+    },
+    quickCheck: {
+      question: 'What is $v_5(11^7 - 1)$?',
+      options: ['$1$', '$2$', '$7$'],
+      answerIndex: 0,
+      explanation: 'Since $5 \\mid (11 - 1) = 10$ ($v_5(10) = 1$) and $5 \\nmid 7$, Baseline Valuation locks $v_5(11^7 - 1) = v_5(11 - 1) = 1$ immediately!',
+    },
+  },
+  '8/lem-8.8': {
+    whyItWorks:
+      'Expand $(y + d)^p - y^p$ by the Binomial Theorem ($p$ odd): the $k = 1$ term has valuation $v_p(d) + 1$, whereas every $k \\ge 2$ term picks up extra $d^k$ (or $d^p$ when $p$ is odd so $p v_p(d) > v_p(d) + 1$). Unique Minimum Principle locks the sum at $v_p(d) + 1$!',
+    toyExample: {
+      title: 'Watch Every Higher Binomial Term Sit Strictly Above v₃(x − y) + 1',
+      setup: 'Evaluate $v_3(4^3 - 1^3)$ via $4 = 1 + 3$ ($d = 3, v_3(d) = 1$):',
+      math: ['4^3 - 1^3 = \\binom{3}{1}3 + \\binom{3}{2}3^2 + 3^3 = 9 + 27 + 27 = 63 \\implies v_3 = \\min(2, 3, 3) = 2'],
+      result: 'Only for $p = 2, v_2(d) = 1$ do $k = 1$ ($v_2 = 2$) and $k = 2$ ($v_2 = 2$) tie and escape by cancellation!',
+    },
+    quickCheck: {
+      question: 'Why does Lemma 8.8 require $p$ to be an ODD prime ($p \\ge 3$) for $v_p(x^p - y^p) = v_p(x - y) + 1$?',
+      options: [
+        'Because even numbers have no binomial coefficients',
+        'Because for $p = 2$ and $v_2(x - y) = 1$, the two terms $2yd$ and $d^2$ TIE at valuation $2$, allowing higher cancellation ($3^2 - 1^2 = 8$ jumps to $v_2 = 3$)',
+        'Because $x^2 - y^2$ never factors modulo $2$',
+      ],
+      answerIndex: 1,
+      explanation: 'For $p \\ge 3$, $v_p(d^p) = p\\,v_p(d) \\ge v_p(d) + 2 > v_p(d) + 1$ unconditionally, preventing any tie with $k = 1$!',
     },
   },
 };

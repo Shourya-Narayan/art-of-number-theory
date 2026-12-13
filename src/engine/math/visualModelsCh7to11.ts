@@ -1,5 +1,5 @@
 import { clamp } from './core';
-import { gcd, mod, digitSumBaseP, popcount } from './numberTheory';
+import { gcd, isPrimeInt, mod, modInverse, digitSumBaseP, popcount, primeFactorization } from './numberTheory';
 
 export function computeGaussLattice(p: number, q: number): {
   below: number;
@@ -583,3 +583,271 @@ export function computeOffsetFloorDescent(startNIn: number): {
     stepsToSquare: nodes.length,
   };
 }
+
+function bigGcdLocal(aIn: bigint, bIn: bigint): bigint {
+  let a = aIn < 0n ? -aIn : aIn;
+  let b = bIn < 0n ? -bIn : bIn;
+  while (b !== 0n) {
+    const t = a % b;
+    a = b;
+    b = t;
+  }
+  return a;
+}
+
+function vpBig(valIn: bigint, p: number): number {
+  if (valIn === 0n) return 99;
+  let x = valIn < 0n ? -valIn : valIn;
+  const bp = BigInt(p);
+  let e = 0;
+  while (x % bp === 0n) {
+    x /= bp;
+    e++;
+  }
+  return e;
+}
+
+/** Ch. 8 (Lem 8.4 · Fig 8.1): Ultrametric Unique Minimum Principle vs Tie */
+export interface UltrametricTerm {
+  label: string;
+  num: number;
+  den: number;
+  vpVal: number;
+  isUniqueMin: boolean;
+}
+
+export function computeUltrametricOddHarmonic(
+  mIn: number,
+  pIn = 3
+): {
+  m: number;
+  p: number;
+  terms: UltrametricTerm[];
+  minVp: number;
+  minIndices: number[];
+  hasUniqueMin: boolean;
+  sumNumStr: string;
+  sumDenStr: string;
+  sumVp: number;
+} {
+  const m = Math.max(2, Math.min(10, Math.round(mIn)));
+  const p = isPrimeInt(pIn) && pIn >= 3 ? Math.round(pIn) : 3;
+
+  let lcmDen = 1n;
+  const dens: number[] = [];
+  for (let k = 1; k <= m; k++) {
+    const d = 2 * k - 1;
+    dens.push(d);
+    const bd = BigInt(d);
+    lcmDen = (lcmDen * bd) / bigGcdLocal(lcmDen, bd);
+  }
+
+  let totalNum = 0n;
+  for (const d of dens) totalNum += lcmDen / BigInt(d);
+  const g = bigGcdLocal(totalNum, lcmDen);
+  totalNum /= g;
+  const reducedDen = lcmDen / g;
+
+  const vpVals = dens.map((d) => {
+    let e = 0;
+    let x = d;
+    while (x % p === 0) {
+      x /= p;
+      e++;
+    }
+    return -e;
+  });
+  const minVp = Math.min(...vpVals);
+  const minIndices = vpVals.map((v, i) => (v === minVp ? i : -1)).filter((i) => i >= 0);
+  const hasUniqueMin = minIndices.length === 1;
+
+  const terms: UltrametricTerm[] = dens.map((d, i) => ({
+    label: d === 1 ? '1' : `1/${d}`,
+    num: 1,
+    den: d,
+    vpVal: vpVals[i],
+    isUniqueMin: hasUniqueMin && i === minIndices[0],
+  }));
+
+  return {
+    m,
+    p,
+    terms,
+    minVp,
+    minIndices,
+    hasUniqueMin,
+    sumNumStr: totalNum.toString(),
+    sumDenStr: reducedDen.toString(),
+    sumVp: vpBig(totalNum, p) - vpBig(reducedDen, p),
+  };
+}
+
+function distinctPrimeFactorsBig(valIn: bigint): number[] {
+  let rem = valIn < 0n ? -valIn : valIn;
+  const primes: number[] = [];
+  if (rem < 2n) return primes;
+  let d = 2n;
+  while (d * d <= rem) {
+    if (rem % d === 0n) {
+      primes.push(Number(d));
+      while (rem % d === 0n) rem /= d;
+    }
+    d = d === 2n ? 3n : d + 2n;
+  }
+  if (rem > 1n) primes.push(Number(rem));
+  return primes;
+}
+
+/** Ch. 8 (Thm 8.11 · Fig 8.6): Zsigmondy Primitive Prime Birth Chart */
+export interface ZsigmondyRow {
+  n: number;
+  valStr: string;
+  primes: Array<{ p: number; isPrimitive: boolean }>;
+  isException: boolean;
+}
+
+export function computeZsigmondyChart(
+  aIn: number,
+  bIn: number,
+  isSum: boolean,
+  maxNIn = 8
+): {
+  a: number;
+  b: number;
+  isSum: boolean;
+  rows: ZsigmondyRow[];
+} {
+  const a = Math.max(2, Math.round(aIn));
+  const b = Math.max(1, Math.min(a - 1, Math.round(bIn)));
+  const maxN = Math.max(2, Math.min(10, Math.round(maxNIn)));
+  const seenPrimes = new Set<number>();
+  const rows: ZsigmondyRow[] = [];
+
+  for (let n = 1; n <= maxN; n++) {
+    const ba = BigInt(a) ** BigInt(n);
+    const bb = BigInt(b) ** BigInt(n);
+    const val = isSum ? ba + bb : ba - bb;
+    const facs = val > 1n ? distinctPrimeFactorsBig(val) : [];
+    const primes = facs.map((p) => ({
+      p,
+      isPrimitive: n >= 2 && !seenPrimes.has(p),
+    }));
+    for (const p of facs) seenPrimes.add(p);
+
+    const hasPrim = primes.some((pr) => pr.isPrimitive);
+    const isException = n >= 2 && !hasPrim;
+    rows.push({
+      n,
+      valStr: val.toString(),
+      primes,
+      isException,
+    });
+  }
+
+  return { a, b, isSum, rows };
+}
+
+/** Ch. 9 (Thm 9.12 · Fig 9.2): Mirror Symmetry of Quadratic Residues around p/2 */
+export interface QrMirrorItem {
+  k: number;
+  isQR: boolean;
+  mirror: number;
+  mirrorIsQR: boolean;
+}
+
+export function computeQrMirrorSymmetry(pIn: number): {
+  p: number;
+  half: number;
+  pMod4: 1 | 3;
+  negOneIsQR: boolean;
+  items: QrMirrorItem[];
+  qrList: number[];
+  qnrList: number[];
+} {
+  const p = isPrimeInt(pIn) && pIn >= 3 ? Math.round(pIn) : 11;
+  const half = (p - 1) / 2;
+  const qrSet = new Set<number>();
+  for (let x = 1; x <= half; x++) qrSet.add(mod(x * x, p));
+
+  const items: QrMirrorItem[] = [];
+  const qrList: number[] = [];
+  const qnrList: number[] = [];
+  for (let k = 1; k < p; k++) {
+    const isQR = qrSet.has(k);
+    if (isQR) qrList.push(k);
+    else qnrList.push(k);
+    items.push({
+      k,
+      isQR,
+      mirror: p - k,
+      mirrorIsQR: qrSet.has(p - k),
+    });
+  }
+
+  return {
+    p,
+    half,
+    pMod4: (p % 4 === 1 ? 1 : 3),
+    negOneIsQR: p % 4 === 1,
+    items,
+    qrList,
+    qnrList,
+  };
+}
+
+/** Ch. 9 (Lem 9.13 · Fig 9.3): Gauss's Lemma Sign-Flip Map */
+export interface GaussFlipEntry {
+  j: number;
+  productModP: number;
+  overshoots: boolean;
+  foldedVal: number;
+}
+
+export function computeGaussQrLemma(
+  pIn: number,
+  aIn: number
+): {
+  p: number;
+  a: number;
+  m: number;
+  entries: GaussFlipEntry[];
+  overshootCount: number;
+  legendreSymbol: 1 | -1;
+  isExactPermutation: boolean;
+} {
+  const p = isPrimeInt(pIn) && pIn >= 3 ? Math.round(pIn) : 11;
+  const a = mod(Math.round(aIn), p) || 1;
+  const m = (p - 1) / 2;
+  const entries: GaussFlipEntry[] = [];
+  let overshootCount = 0;
+
+  for (let j = 1; j <= m; j++) {
+    const r = mod(j * a, p);
+    const overshoots = r > m;
+    if (overshoots) overshootCount++;
+    const foldedVal = overshoots ? p - r : r;
+    entries.push({
+      j,
+      productModP: r,
+      overshoots,
+      foldedVal,
+    });
+  }
+
+  const foldedSet = new Set(entries.map((e) => e.foldedVal));
+  const isExactPermutation = foldedSet.size === m && !foldedSet.has(0);
+
+  return {
+    p,
+    a,
+    m,
+    entries,
+    overshootCount,
+    legendreSymbol: overshootCount % 2 === 0 ? 1 : -1,
+    isExactPermutation,
+  };
+}
+
+// Unused helper imports check: modInverse & primeFactorization kept in shared header if needed
+void modInverse;
+void primeFactorization;

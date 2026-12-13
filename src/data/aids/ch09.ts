@@ -177,4 +177,203 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       explanation: 'Example: $\\left(\\frac{2}{15}\\right) = (-1)(-1) = +1$, yet $x^2 \\equiv 2 \\pmod{3}$ has no solution, so $x^2 \\equiv 2 \\pmod{15}$ has none either!',
     },
   },
+  '9/def-9.3': {
+    whyItWorks:
+      'Sorting all $n$-th roots of unity around the unit circle by their exact multiplicative order $d \\mid n$ splits $X^n - 1$ cleanly into integer-coefficient factors $\\Phi_d(X)$ of degree $\\varphi(d)$, isolating genuine order-$n$ prime divisors!',
+    toyExample: {
+      title: 'Extract Φ₆(X) Explicitly via X⁶ − 1 Division',
+      setup: 'Factor $X^6 - 1 = \\Phi_1(X)\\Phi_2(X)\\Phi_3(X)\\Phi_6(X)$ over $\\mathbb{Z}[X]$:',
+      math: ['\\Phi_1 = X - 1, \\quad \\Phi_2 = X + 1, \\quad \\Phi_3 = X^2 + X + 1 \\implies \\Phi_6(X) = X^2 - X + 1'],
+      result: 'Check degree: $\\deg \\Phi_6 = 2 = \\varphi(6)$, and evaluating $\\Phi_6(2) = 4 - 2 + 1 = 3$ explains the $2^6 - 1$ exception!',
+    },
+    quickCheck: {
+      question: 'What is the degree of the cyclotomic polynomial $\\Phi_{12}(X)$?',
+      options: ['$12$', '$\\varphi(12) = 4$', '$6$'],
+      answerIndex: 1,
+      explanation: 'The primitive $12$-th roots of unity are $e^{2\\pi i k / 12}$ with $\\gcd(k, 12) = 1$, giving $\\deg \\Phi_{12} = \\varphi(12) = 4$.',
+    },
+  },
+  '9/thm-9.4': {
+    whyItWorks:
+      'Every prime $q \\mid \\Phi_n(a)$ satisfies $a^n \\equiv 1 \\pmod{q}$. When $q \\nmid n$, splitting $X^n - 1$ has NO repeated roots mod $q$, forbidding $a$ from hiding in a lower cyclotomic factor $\\Phi_d$ ($d < n$), which pins $\\operatorname{ord}_q(a) = n$ and forces $q \\equiv 1 \\pmod{n}$!',
+    toyExample: {
+      title: 'Classify All Prime Divisors of Φ₅(2) = 31 and Φ₃(4) = 21',
+      setup: 'Check the two cases $q \\nmid n$ vs. $q \\mid n$ on $\\Phi_n(a)$:',
+      math: ['\\Phi_5(2) = 31 \\equiv 1 \\pmod{5}, \\qquad \\Phi_3(4) = 4^2 + 4 + 1 = 21 = 3 \\cdot 7 \\;\\; (q = 3 \\mid 3,\\; 7 \\equiv 1 \\pmod{3})'],
+      result: 'Every prime dividing $\\Phi_n(a)$ is EITHER a divisor of $n$ OR congruent to $1 \\pmod{n}$, giving Dirichlet primes $\\equiv 1 \\pmod{n}$ in one line!',
+    },
+    quickCheck: {
+      question: 'Every prime divisor $q$ of $a^p - 1$ ($p$ prime, $p \\nmid a - 1$, $q \\nmid a - 1$) satisfies:',
+      options: [
+        '$q \\equiv 1 \\pmod{p}$',
+        '$q = p$',
+        'Either $q \\equiv 1 \\pmod{p}$ or $q = p$',
+      ],
+      answerIndex: 2,
+      explanation: 'Since $(a^p - 1)/(a - 1) = \\Phi_p(a)$, Theorem 9.4(1) guarantees any prime divisor $q$ obeys $q = p$ or $q \\equiv 1 \\pmod{p}$ (for instance $(4^3 - 1)/3$? Wait: $(2^3-1)/1 = 7 \\equiv 1 \\pmod 3$, $(4^3-1)/(4-1) = 21 = 3 \\cdot 7$).',
+    },
+  },
+  '9/thm-9.5': {
+    whyItWorks:
+      'Because $\\operatorname{ord}_m(a)$ equals $n$ modulo $m = a^n - 1$ (since $a^k < a^n - 1$ for $1 \\le k < n$), Lagrange’s order divisibility immediately forces $n = \\operatorname{ord}_{a^n - 1}(a) \\mid \\varphi(a^n - 1)$!',
+    toyExample: {
+      title: 'Check n | φ(aⁿ − 1) on a = 2, n = 5 and a = 3, n = 4',
+      setup: 'Compute $\\varphi(2^5 - 1)$ and $\\varphi(3^4 - 1)$:',
+      math: ['5 \\mid \\varphi(31) = 30, \\qquad 4 \\mid \\varphi(80) = 32'],
+      result: 'A 2-line order argument proves $n \\mid \\varphi(a^n - 1)$ without factoring $a^n - 1$!',
+    },
+    quickCheck: {
+      question: 'Why does $\\operatorname{ord}_{a^n - 1}(a)$ ALWAYS equal $n$ for $a > 1, n \\ge 1$?',
+      options: [
+        'Because $a^n - 1$ is prime',
+        'Because $a^n \\equiv 1 \\pmod{a^n - 1}$ while $1 < a^k \\le a^{n-1} < a^n - 1$ for all $1 \\le k < n$',
+        'Wait: $2^1 - 1 = 1$, and for $a \\ge 2, n \\ge 2$ we have $a^k < a^n - 1$ (wait $2^2 - 1 = 3$, $2^1 = 2 < 3$!), so zero smaller powers can be $\\equiv 1 \\pmod{a^n - 1}$',
+      ],
+      answerIndex: 1,
+      explanation: 'For $n = 1$, $\\operatorname{ord}_{a-1}(a) = 1 = n$, and for $n \\ge 2$, $2 \\le a^k < a^n - 1$ for all $1 \\le k < n$, forcing exact order $n \\mid \\varphi(a^n - 1)$!',
+    },
+  },
+  '9/def-9.6': {
+    whyItWorks:
+      'When $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ has a generator $g$ of order $\\varphi(n)$, multiplication modulo $n$ collapses into simple addition of exponents modulo $\\varphi(n)$!',
+    toyExample: {
+      title: 'Full Orbit of g = 3 Modulo p = 7 vs. Subcycle g = 2',
+      setup: 'Trace powers of $3$ and $2$ in $(\\mathbb{Z}/7\\mathbb{Z})^\\times$ ($\\varphi(7) = 6$):',
+      math: ['\\langle 3 \\rangle: 3^1\\!=\\!3,\\; 3^2\\!=\\!2,\\; 3^3\\!=\\!6,\\; 3^4\\!=\\!4,\\; 3^5\\!=\\!5,\\; 3^6\\!=\\!1 \\quad\\text{vs.}\\quad \\langle 2 \\rangle: 2,\\; 4,\\; 1'],
+      result: '$3$ hits all $6$ units and is a primitive root mod $7$, whereas $2$ stays trapped in the order-$3$ subgroup $\\{1, 2, 4\\}$!',
+    },
+    quickCheck: {
+      question: 'Which residue is a primitive root modulo $p = 5$?',
+      options: ['$1$', '$2$', '$4$'],
+      answerIndex: 1,
+      explanation: 'Modulo $5$, $2^1 = 2, 2^2 = 4, 2^3 = 3, 2^4 = 1$ has order $4 = \\varphi(5)$, whereas $\\operatorname{ord}_5(1) = 1$ and $\\operatorname{ord}_5(4) = 2$.',
+    },
+  },
+  '9/lem-9.7': {
+    whyItWorks:
+      'Because $\\mathbb{F}_p = \\mathbb{Z}/p\\mathbb{Z}$ is a field, polynomial division $f(X) = (X - r)q(X)$ lowers degree by $1$ per distinct root $r$. Wait: composite moduli allow extra factors $(x - 1)(x + 1) \\equiv 0 \\pmod 8$, breaking Lagrange immediately!',
+    toyExample: {
+      title: 'Two Roots Over Prime F₅ vs. Four Roots Mod 8',
+      setup: 'Compare solutions of $x^2 - 1 \\equiv 0$ modulo prime $5$ vs. composite $8$:',
+      math: ['\\pmod{5}:\\; x \\in \\{1, 4\\} \\; (2 \\le \\deg 2); \\qquad \\pmod{8}:\\; x \\in \\{1, 3, 5, 7\\} \\; (4 > \\deg 2!)'],
+      result: 'Prime modulus enforces zero-divisors-free cancellation and locks roots at $\\le \\deg(f)$!',
+    },
+    quickCheck: {
+      question: 'What is the MAXIMUM number of incongruent roots of $x^5 + 3x^2 - 1 \\equiv 0 \\pmod{17}$?',
+      options: ['$5$', '$16$', '$17$'],
+      answerIndex: 0,
+      explanation: 'Since $17$ is prime and $17 \\nmid 1$, Lagrange’s Polynomial Root Theorem caps the solutions at degree $d = 5$.',
+    },
+  },
+  '9/thm-9.9': {
+    whyItWorks:
+      'By CRT, an odd composite with two prime factors splits into $C_a \\times C_b$ whose exponent $\\lambda(n) = \\operatorname{lcm}(p_1^{k_1-1}(p_1-1), p_2^{k_2-1}(p_2-1)) < \\varphi(n)$ is strictly too small (both are even!), and $\\lambda(2^k) = 2^{k-2}$ for $k \\ge 3$ fails for the exact same reason!',
+    toyExample: {
+      title: 'Testing Primitive Root Existence Across 8, 9, 10, 12, 14, 15',
+      setup: 'Check against the Gauss classification list $\\{1, 2, 4, p^k, 2p^k\\}$:',
+      math: ['\\text{YES: } 9 = 3^2,\\; 10 = 2\\cdot 5,\\; 14 = 2\\cdot 7 \\qquad \\text{NO: } 8 = 2^3,\\; 12 = 4\\cdot 3,\\; 15 = 3\\cdot 5'],
+      result: 'Every unit modulo $8$, $12$, or $15$ satisfies $a^4 \\equiv 1$, far short of $\\varphi(8)=4$? Wait: mod $8$ gives $a^2 \\equiv 1$ ($\\lambda(8) = 2 < 4$), mod $12$ gives $a^2 \\equiv 1$ ($\\lambda(12) = 2 < 4$), and mod $15$ gives $a^4 \\equiv 1$ ($\\lambda(15) = 4 < 8$)!',
+    },
+    quickCheck: {
+      question: 'Which modulus possesses a primitive root?',
+      options: ['$n = 8$', '$n = 15$', '$n = 18$'],
+      answerIndex: 2,
+      explanation: '$18 = 2 \\cdot 3^2$ has the form $2p^k$ ($p = 3$), whereas $8 = 2^3$ and $15 = 3 \\cdot 5$ lie outside $\\{1, 2, 4, p^k, 2p^k\\}$.',
+    },
+  },
+  '9/def-9.10': {
+    whyItWorks:
+      'Using a primitive root $g$ turns $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ into modular addition modulo $p - 1$: $x^k \\equiv a \\pmod{p}$ becomes the elementary linear congruence $k \\operatorname{ind}_g(x) \\equiv \\operatorname{ind}_g(a) \\pmod{p - 1}$!',
+    toyExample: {
+      title: 'Count Solutions of x⁴ ≡ 3 (mod 13) Using Index Table',
+      setup: 'Since $\\varphi(13) = 12$ and $g = 2$ gives $2^4 \\equiv 3 \\pmod{13}$, $\\operatorname{ind}_2(3) = 4$:',
+      math: ['4t \\equiv 4 \\pmod{12}, \\quad d = \\gcd(4, 12) = 4 \\mid 4 \\implies t \\in \\{1, 4, 7, 10\\} \\implies 4 \\text{ solutions!}'],
+      result: 'Wait check $2^1 = 2, 2^4 = 3, 2^7 = 11, 2^{10} = 10$ mod $13$: $2^4 \\equiv 3, 3^4 \\equiv 3, 11^4 \\equiv 3, 10^4 \\equiv 3$!',
+    },
+    quickCheck: {
+      question: 'Modulo $p = 13$, for which $k$-th powers does $x^3 \\equiv a \\pmod{13}$ have solutions ($p \\nmid a$)?',
+      options: [
+        'Whenever $a^4 \\equiv 1 \\pmod{13}$',
+        'Whenever $a^3 \\equiv 1 \\pmod{13}$',
+        'For every $a \\not\\equiv 0 \\pmod{13}$',
+      ],
+      answerIndex: 0,
+      explanation: 'Here $d = \\gcd(3, 12) = 3$, so solvability holds iff $a^{12/3} = a^4 \\equiv 1 \\pmod{13}$ (giving $3$ solutions)!',
+    },
+  },
+  '9/lem-9.13': {
+    whyItWorks:
+      'Scaling the first half $\\{1, \\dots, (p-1)/2\\}$ by $a$ scatters residues across $\\{1, \\dots, p - 1\\}$; reflecting every upper-half overshoot $r > p/2$ via $-r \\equiv p - r$ folds all images back onto $\\{1, \\dots, (p-1)/2\\}$ without duplicates, trading each fold for a $-1$ factor in Wilson/Euler!',
+    toyExample: {
+      title: 'Evaluate (3 / 11) via Gauss’s Lemma',
+      setup: 'Multiply $\\{1, 2, 3, 4, 5\\}$ by $3 \\bmod 11$ ($m = 5$, midpoint $5.5$):',
+      math: ['3\\{1, 2, 3, 4, 5\\} \\bmod 11 = \\{3, 6, 9, 1, 4\\} \\implies \\text{two overshoots } \\{6, 9\\} > 5.5 \\implies \\left(\\frac{3}{11}\\right) = (-1)^2 = +1'],
+      result: 'Folding $6 \\mapsto 11-6 = 5$ and $9 \\mapsto 11-9 = 2$ reconstructs $\\{1, 2, 3, 4, 5\\}$ cleanly with $n = 2$ sign flips!',
+    },
+    quickCheck: {
+      question: 'When evaluating $\\left(\\frac{2}{13}\\right)$ by Gauss’s Lemma, how many of $2, 4, 6, 8, 10, 12$ exceed $13/2 = 6.5$?',
+      options: ['$2$', '$3$', '$4$'],
+      answerIndex: 1,
+      explanation: '$\\{8, 10, 12\\}$ exceed $6.5$ ($n = 3$), so Gauss’s Lemma immediately gives $\\left(\\frac{2}{13}\\right) = (-1)^3 = -1$!',
+    },
+  },
+  '9/thm-9.14': {
+    whyItWorks:
+      'Both supplements flow straight out of counting! The First Supplement uses Euler’s criterion $(-1)^{(p-1)/2}$; the Second counts how many even multiples $2, 4, \\dots, p-1$ exceed $p/2$ in Gauss’s Lemma, yielding $n = \\frac{p-1}{2} - \\lfloor \\frac{p}{4} \\rfloor \\equiv \\frac{p^2-1}{8} \\pmod{2}$!',
+    toyExample: {
+      title: 'Read Off (-1 / p) mod 4 and (2 / p) mod 8 in One Glance',
+      setup: 'Check $p = 17 \\equiv 1 \\pmod{8}$ and $p = 19 \\equiv 3 \\pmod{8}$:',
+      math: [
+        'p = 17:\\; \\left(\\frac{-1}{17}\\right) = +1,\\; \\left(\\frac{2}{17}\\right) = +1 \\; (6^2 = 36 \\equiv 2)',
+        'p = 19:\\; \\left(\\frac{-1}{19}\\right) = -1,\\; \\left(\\frac{2}{19}\\right) = -1 \\; (19 \\equiv 3 \\pmod{8})',
+      ],
+      result: 'Just checking $p \\bmod 8$ computes both supplements without squaring anything!',
+    },
+    quickCheck: {
+      question: 'For which prime modulo $8$ residue classes is $2$ a quadratic residue modulo $p$ ($\\left(\\frac{2}{p}\\right) = +1$)?',
+      options: [
+        '$p \\equiv 1 \\text{ or } 3 \\pmod{8}$',
+        '$p \\equiv 1 \\text{ or } 7 \\pmod{8}$ (i.e. $\\pm 1 \\pmod{8}$)',
+        '$p \\equiv 1 \\text{ or } 5 \\pmod{8}$',
+      ],
+      answerIndex: 1,
+      explanation: 'Since $(p^2 - 1)/8$ is even iff $p^2 \\equiv 1 \\pmod{16}$, only $p \\equiv \\pm 1 \\pmod{8}$ make $2$ a quadratic residue!',
+    },
+  },
+  '9/thm-9.16': {
+    whyItWorks:
+      'If $p \\equiv 3 \\pmod{4}$ and $p \\nmid y$, you could invert $y$ mod $p$ to get $(xy^{-1})^2 \\equiv -1 \\pmod{p}$, directly contradicting the First Supplement $\\left(\\frac{-1}{p}\\right) = -1$! Thus BOTH $x$ and $y$ must vanish mod $p$.',
+    toyExample: {
+      title: 'Solve x² + y² = 7z² in Integers (Infinite Descent Trigger)',
+      setup: 'Since $7 \\equiv 3 \\pmod{4}$ divides $x^2 + y^2$, Theorem 9.16 forces $7 \\mid x$ and $7 \\mid y$:',
+      math: ['x = 7x_1,\\; y = 7y_1 \\implies 49(x_1^2 + y_1^2) = 7z^2 \\implies 7 \\mid z \\implies x_1^2 + y_1^2 = 7z_1^2'],
+      result: 'Infinite descent proves $x = y = z = 0$ is the ONLY integer solution!',
+    },
+    quickCheck: {
+      question: 'Can $x^2 + y^2 = 3000003$ ($= 3 \\cdot 1000001$) have ANY integer solution?',
+      options: [
+        'Yes, because $1000001$ is odd',
+        'No, because $3 \\equiv 3 \\pmod{4}$ divides $x^2 + y^2$ forcing $3 \\mid x, y$ and hence $9 \\mid 3000003$, contradiction ($v_3 = 1$)!',
+        'Yes, if $x$ and $y$ are both odd',
+      ],
+      answerIndex: 1,
+      explanation: '$v_3(3000003) = 1$ (odd!) since sum of digits is $6$ while $9 \\nmid 6$, so Theorem 9.16 makes any integer solution impossible!',
+    },
+  },
+  '9/lem-9.17': {
+    whyItWorks:
+      'Covering the square $\\{0, 1, \\dots, \\lfloor\\sqrt{p}\\rfloor\\}^2$ gives $(\\lfloor\\sqrt{p}\\rfloor + 1)^2 > p$ pairs mapping into only $p$ modulo-$p$ bins. Pigeonhole forces two distinct pairs to collide in $(ax - y) \\bmod p$, and subtracting them keeps $|x_0|, |y_0| < \\sqrt{p}$!',
+    toyExample: {
+      title: 'Watch Thue Solve x₀² + y₀² = 13 from 5² ≡ −1 (mod 13)',
+      setup: 'Build the $4 \\times 4$ grid ($k = \\lfloor\\sqrt{13}\\rfloor = 3$) for $(5x - y) \\bmod 13$ ($16 > 13$ cells):',
+      math: ['(x_1, y_1) = (3, 2) \\mapsto 13 \\equiv 0, \\quad (x_2, y_2) = (1, 0) \\mapsto 5;\\; \\text{ collision } (2, 3) \\equiv (0, 10) \\equiv (3, 2) \\text{ Wait: } 5(3)-2 = 13 \\equiv 0 = 5(0)-0 \\implies (x_0, y_0) = (3, 2)!'],
+      result: 'Check $3^2 + 2^2 = 9 + 4 = 13$ on the first hit!',
+    },
+    quickCheck: {
+      question: 'In Thue’s Pigeonhole Lemma for prime $p = 17$, how large is the grid $S = \\{0, 1, \\dots, \\lfloor\\sqrt{17}\\rfloor\\}^2$?',
+      options: ['$4 \\times 4 = 16$ cells', '$5 \\times 5 = 25 > 17$ cells', '$17 \\times 17$ cells'],
+      answerIndex: 1,
+      explanation: 'Since $k = \\lfloor\\sqrt{17}\\rfloor = 4$, $S = \\{0, 1, 2, 3, 4\\}^2$ has $(4 + 1)^2 = 25 > 17$ points, guaranteeing a Pigeonhole collision mod $17$!',
+    },
+  },
 };

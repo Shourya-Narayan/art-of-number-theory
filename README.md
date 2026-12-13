@@ -41,7 +41,7 @@ This project turns the whole 12-chapter arc into a live, tactile whiteboard you 
 
 ## What's inside
 
-- **48 live interactive HTML5 Canvas proofs** rendered with a custom deterministic sketchy geometry engine (`mulberry32` seeded strokes, hachure fills, animated step transitions, draggable handles, and spotlight tags).
+- **52 live interactive HTML5 Canvas proofs** rendered with a custom deterministic sketchy geometry engine (`mulberry32` seeded strokes, hachure fills, animated step transitions, draggable handles, and spotlight tags).
 - **531 indexed theorems, lemmas, worked examples, 20 beginner Foundation Bridges, and ISI / CMI / Olympiad problems** across **Chapters 1–12**, each with full KaTeX statements, *Simplicity of Genius* Key Idea + Plain-English intuition strips, progressive algebraic steps, spoiler-free Practice Mode, and exam takeaways.
 - **Visual · Algebraic · Split views**: switch between the live canvas proof, the formal KaTeX derivation, or both side by side without losing your place.
 - **Whiteboard ink & navigation**: draw or highlight directly over diagrams and proofs in 4 colors, hold middle-mouse to pan the board, and use `Alt + Scroll` to zoom (click the `%` badge to reset to `100%`).

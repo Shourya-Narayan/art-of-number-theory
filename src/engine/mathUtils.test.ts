@@ -24,6 +24,7 @@ import {
   computeFiniteDiffRows,
   computeFrobenius,
   computeGaussLattice,
+  computeGaussQrLemma,
   computeGreedyApSequence,
   computeHarmonicInterval,
   computeHenselLiftTree,
@@ -44,12 +45,15 @@ import {
   computePanelLayout,
   computePellLadder,
   computePrimitiveRootCycle,
+  computeQrMirrorSymmetry,
   computeRepeatingBlock6,
   computeThueGrid,
   computeTotientBuckets,
+  computeUltrametricOddHarmonic,
   computeVectorCone,
   computeVietaChain,
   computeWilsonPairs,
+  computeZsigmondyChart,
   digitSumBaseP,
   eulerPhi,
   findFundamentalFrobeniusRep,
@@ -726,4 +730,51 @@ test('Ch.6 & Ch.7 helpers: divisor tensor, totient buckets, Hermite jumps, and o
   );
   assert.equal(des15.hitSquare, 36);
   assert.equal(des15.stepsToSquare, 5); // 15 = 3^2 + 3 + 3 -> t = 3 -> 2t - 1 = 5 steps
+});
+
+test('Ch.8 & Ch.9 helpers: ultrametric unique min, Zsigmondy chart, QR mirror symmetry, Gauss sign-flip', () => {
+  // 1. Ultrametric Odd Harmonic (Lem 8.4, Fig 8.1)
+  const o4 = computeUltrametricOddHarmonic(4, 3); // 1 + 1/3 + 1/5 + 1/7 = 176/105
+  assert.equal(o4.hasUniqueMin, true);
+  assert.equal(o4.minVp, -1);
+  assert.equal(o4.sumVp, -1);
+  assert.equal(o4.sumNumStr, '176');
+  assert.equal(o4.sumDenStr, '105');
+
+  const o6 = computeUltrametricOddHarmonic(6, 3); // 1/3 (-1) and 1/9 (-2) -> unique -2 on 1/9
+  assert.equal(o6.hasUniqueMin, true);
+  assert.equal(o6.minVp, -2);
+  assert.equal(o6.sumVp, -2);
+
+  // 2. Zsigmondy Primitive Prime Birth (Thm 8.11, Fig 8.6)
+  const zDiff = computeZsigmondyChart(2, 1, false, 8);
+  assert.equal(zDiff.rows.find((r) => r.n === 6)?.isException, true); // 2^6 - 1 = 63 = 3^2 * 7
+  assert.equal(zDiff.rows.find((r) => r.n === 5)?.isException, false);
+  assert.equal(zDiff.rows.find((r) => r.n === 7)?.isException, false);
+
+  const zSum = computeZsigmondyChart(2, 1, true, 6);
+  assert.equal(zSum.rows.find((r) => r.n === 3)?.isException, true); // 2^3 + 1 = 9 = 3^2
+  assert.equal(zSum.rows.find((r) => r.n === 4)?.isException, false); // 2^4 + 1 = 17
+
+  // 3. QR Mirror Symmetry (Thm 9.12, Fig 9.2)
+  const mir11 = computeQrMirrorSymmetry(11);
+  assert.equal(mir11.pMod4, 3);
+  assert.equal(mir11.negOneIsQR, false);
+  assert.ok(mir11.items.every((it) => it.isQR !== it.mirrorIsQR));
+
+  const mir13 = computeQrMirrorSymmetry(13);
+  assert.equal(mir13.pMod4, 1);
+  assert.equal(mir13.negOneIsQR, true);
+  assert.ok(mir13.items.every((it) => it.isQR === it.mirrorIsQR));
+
+  // 4. Gauss's Lemma Sign-Flip (Lem 9.13, Fig 9.3)
+  const g11_3 = computeGaussQrLemma(11, 3);
+  assert.equal(g11_3.isExactPermutation, true);
+  assert.equal(g11_3.overshootCount, 2);
+  assert.equal(g11_3.legendreSymbol, 1); // (3/11) = +1
+
+  const g13_2 = computeGaussQrLemma(13, 2);
+  assert.equal(g13_2.isExactPermutation, true);
+  assert.equal(g13_2.overshootCount, 3);
+  assert.equal(g13_2.legendreSymbol, -1); // (2/13) = -1
 });
