@@ -5,8 +5,11 @@ export type ItemKind = 'Bridge' | 'Def' | 'Thm' | 'Lem' | 'WE' | 'L1' | 'L2' | '
 export type PriorityTag = 'essential' | 'low-prob' | 'both';
 
 export interface AlgebraicStep {
+  /** Plain Unicode label (no `$` delimiters, LaTeX backslashes, or `_subscript` syntax). */
   label: string;
+  /** Display-mode KaTeX strings rendered without surrounding `$$`. */
   math?: string[];
+  /** Mixed prose + `$...$` KaTeX explanation (must be >= 75 chars for Chapters 1 to 11). */
   note: string;
   isKeyManipulation?: boolean;
   tag?: string;
@@ -42,6 +45,7 @@ export interface ProofItemData {
   kind: ItemKind;
   stage: StageTag;
   mode: 'live' | 'algebraic';
+  /** Matches `ProofModule.id` in `src/proofs/chXX.ts` when `mode === 'live'`. */
   liveModuleId?: string;
   source?: string;
   isPyq?: boolean;
@@ -52,10 +56,15 @@ export interface ProofItemData {
   whyItWorks?: string;
   toyExample?: ToyExampleData;
   quickCheck?: QuickCheckData;
+  /** Ch. 2 to 11 items must contain 3 to 6 steps. */
   steps: AlgebraicStep[];
   altSolutions?: AltSolution[];
   takeaway: string;
   pitfall?: string;
+  /**
+   * Prerequisite IDs (`'thm-1.7'` or `'ch1/thm-1.7'`). Must form a strict
+   * chapter-monotonic DAG (`ref.chapter <= item.chapter`, no forward-chapter refs).
+   */
   refs?: string[];
   bookFigure?: string;
   statementDiagram?: 'carrom-examples';

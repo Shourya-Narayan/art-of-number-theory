@@ -3,7 +3,9 @@
  * Single-command verification gate for contributors and AI agents (`npm run check`):
  *   1. Strict TypeScript check (`tsc --noEmit --noUnusedLocals --noUnusedParameters`)
  *   2. Repo-wide prose & source hygiene check (zero em-dashes, zero banned buzzwords)
- *   3. Full unit test suite (`npm test`)
+ *   3. Security rules lint (`eslint .` covering `firestore.rules`)
+ *   4. Documentation, `.env.example`, and `POINTER_HOVER_PROOFS` integrity check
+ *   5. Full unit & syllabus test suite (`npm test`)
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -14,6 +16,7 @@ const BANNED_BUZZWORDS =
   /\b(effortlessly|effortless|superpower|superpowers|crush|crushes|crushed|devastating|seamless|seamlessly)\b/i;
 
 function walk(dir, exts) {
+  if (!fs.existsSync(dir)) return [];
   const files = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
@@ -30,23 +33,32 @@ function walk(dir, exts) {
 function runHygieneCheck() {
   const targets = [
     ...walk(path.join(ROOT, 'src'), ['.ts', '.tsx', '.css']),
+    ...walk(path.join(ROOT, 'server'), ['.ts']),
+    ...walk(path.join(ROOT, 'scripts'), ['.mjs']),
+    path.join(ROOT, 'server.ts'),
     path.join(ROOT, 'index.html'),
     path.join(ROOT, 'README.md'),
     path.join(ROOT, 'ARCHITECTURE.md'),
     path.join(ROOT, 'AGENTS.md'),
+    path.join(ROOT, 'CLAUDE.md'),
+    path.join(ROOT, '.github/copilot-instructions.md'),
+    path.join(ROOT, '.github/PULL_REQUEST_TEMPLATE.md'),
   ].filter((f) => fs.existsSync(f));
 
   const violations = [];
   for (const file of targets) {
-    const rel = path.relative(ROOT, file);
+    const rel = path.relative(ROOT, file).split(path.sep).join('/');
     const lines = fs.readFileSync(file, 'utf8').split('\n');
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
-      // Allow test regex/assertion lines that explicitly test for em-dash / buzzword prohibition
+      // Allow explicit prohibition regex/assertion lines in tests, AGENTS.md, and this script
       if (rel.endsWith('.test.ts') && (line.includes('em-dash') || line.includes('buzzRe'))) {
         continue;
       }
       if (rel === 'AGENTS.md' && line.includes('banned')) {
+        continue;
+      }
+      if (rel === 'scripts/check-repo.mjs' && (line.includes('BANNED_BUZZWORDS') || line.includes('effortlessly|effortless'))) {
         continue;
       }
       if (line.includes('\u2014')) {
@@ -64,6 +76,156 @@ function runHygieneCheck() {
     process.exit(1);
   }
   console.log(`[check] Hygiene OK (${targets.length} files scanned: zero em-dashes, zero buzzwords)`);
+}
+
+const ROOT_FILES = new Set([
+  'AGENTS.md',
+  'CLAUDE.md',
+  'ARCHITECTURE.md',
+  'README.md',
+  'package.json',
+  'tsconfig.json',
+  'vite.config.ts',
+  'eslint.config.js',
+  'firestore.rules',
+  'firestore.rules.test.ts',
+  'firebase-blueprint.json',
+  'firebase-applet-config.json',
+  'firebase.emulator.json',
+  'index.html',
+  'metadata.json',
+  'server.ts',
+  '.env.example',
+  '.gitignore',
+  '.editorconfig',
+  '.gitattributes',
+]);
+
+function expandBracePath(token) {
+  const m = token.match(/^(.*)\{([^{}]+)\}(.*)$/);
+  if (!m) return [token];
+  const [, prefix, inner, suffix] = m;
+  return inner
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .flatMap((part) => expandBracePath(`${prefix}${part}${suffix}`));
+}
+
+function isRepoPathCandidate(raw) {
+  if (!raw || /\s/.test(raw)) return false;
+  if (raw.includes('://') || raw.startsWith('#') || raw.startsWith('-')) return false;
+  const cleaned = raw.replace(/^\.\//, '').replace(/(?::\d+(?:-\d+)?|#.*)$/, '');
+  if (
+    !cleaned ||
+    cleaned.includes('*') ||
+    cleaned.includes('<') ||
+    cleaned.includes('>') ||
+    cleaned.includes('$') ||
+    cleaned.includes('..') ||
+    cleaned.includes('XX')
+  ) {
+    return false;
+  }
+  if (
+    cleaned.startsWith('dist/') ||
+    cleaned.startsWith('dev-dist/') ||
+    cleaned.startsWith('coverage/') ||
+    cleaned.startsWith('node_modules/') ||
+    cleaned === '.env'
+  ) {
+    return false;
+  }
+  if (
+    cleaned.startsWith('src/') ||
+    cleaned.startsWith('server/') ||
+    cleaned.startsWith('scripts/') ||
+    cleaned.startsWith('tests/') ||
+    cleaned.startsWith('public/') ||
+    cleaned.startsWith('.github/')
+  ) {
+    return true;
+  }
+  return ROOT_FILES.has(cleaned);
+}
+
+function runDocAndConfigCheck() {
+  const errors = [];
+
+  // 1. Validate .env.example exists and documents key env variables
+  const envExamplePath = path.join(ROOT, '.env.example');
+  if (!fs.existsSync(envExamplePath)) {
+    errors.push('Missing .env.example referenced in README.md');
+  } else {
+    const envText = fs.readFileSync(envExamplePath, 'utf8');
+    for (const key of ['PORT', 'TRUSTED_PROXY_CIDRS', 'DISABLE_HMR', 'VITE_BASE_PATH']) {
+      if (!new RegExp(`^${key}=`, 'm').test(envText)) {
+        errors.push(`.env.example is missing ${key}= entry`);
+      }
+    }
+  }
+
+  // 2. Validate backtick-quoted repo paths in documentation files exist on disk
+  const docFiles = [
+    'AGENTS.md',
+    'CLAUDE.md',
+    'ARCHITECTURE.md',
+    'README.md',
+    '.github/copilot-instructions.md',
+  ];
+  for (const relDoc of docFiles) {
+    const fullDoc = path.join(ROOT, relDoc);
+    if (!fs.existsSync(fullDoc)) continue;
+    const text = fs.readFileSync(fullDoc, 'utf8');
+    const lines = text.split('\n');
+    let inFence = false;
+    for (let li = 0; li < lines.length; li++) {
+      const line = lines[li];
+      if (line.trim().startsWith('```')) {
+        inFence = !inFence;
+        continue;
+      }
+      if (inFence) continue;
+      for (const m of line.matchAll(/`([^`]+)`/g)) {
+        const token = m[1].trim();
+        if (!isRepoPathCandidate(token)) continue;
+        const cleaned = token.replace(/^\.\//, '').replace(/(?::\d+(?:-\d+)?|#.*)$/, '');
+        for (const expanded of expandBracePath(cleaned)) {
+          if (!fs.existsSync(path.join(ROOT, expanded))) {
+            errors.push(`${relDoc}:${li + 1} references missing path \`${expanded}\``);
+          }
+        }
+      }
+    }
+  }
+
+  // 3. Validate POINTER_HOVER_PROOFS in WhiteboardCanvas.tsx matches real live module IDs
+  const canvasPath = path.join(ROOT, 'src/components/WhiteboardCanvas.tsx');
+  const canvasText = fs.readFileSync(canvasPath, 'utf8');
+  const hoverMatch = canvasText.match(/const\s+POINTER_HOVER_PROOFS\s*=\s*new\s+Set\(\[([\s\S]*?)\]\)/);
+  if (!hoverMatch) {
+    errors.push('Missing POINTER_HOVER_PROOFS set in src/components/WhiteboardCanvas.tsx');
+  } else {
+    const liveIds = new Set();
+    for (const proofFile of walk(path.join(ROOT, 'src/proofs'), ['.ts'])) {
+      const proofText = fs.readFileSync(proofFile, 'utf8');
+      for (const m of proofText.matchAll(/\bid:\s*['"]([a-z0-9-]+)['"]/g)) {
+        liveIds.add(m[1]);
+      }
+    }
+    for (const m of hoverMatch[1].matchAll(/['"]([^'"]+)['"]/g)) {
+      if (!liveIds.has(m[1])) {
+        errors.push(`POINTER_HOVER_PROOFS contains unknown liveModuleId "${m[1]}"`);
+      }
+    }
+  }
+
+  if (errors.length > 0) {
+    console.error('Doc & config integrity check failed:');
+    for (const e of errors) console.error(`  - ${e}`);
+    process.exit(1);
+  }
+  console.log('[check] Docs, .env.example & hover registry OK');
 }
 
 function runStep(label, cmd, args) {
@@ -84,6 +246,11 @@ runStep('Strict TypeScript', process.execPath, [
   '--noUnusedParameters',
 ]);
 runHygieneCheck();
+runStep('Security Rules ESLint', process.execPath, [
+  path.join(ROOT, 'node_modules', 'eslint', 'bin', 'eslint.js'),
+  '.',
+]);
+runDocAndConfigCheck();
 const [testRunner, ...testArgs] = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')
 ).scripts.test.split(/\s+/);

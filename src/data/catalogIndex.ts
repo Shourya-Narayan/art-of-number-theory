@@ -22,7 +22,7 @@ export const ITEMS_BY_CHAPTER: Record<number, ProofSummary[]> = Object.fromEntri
 );
 export const LIVE_PROOF_ITEMS = atlasEntries.filter((item) => item.mode === 'live');
 
-// Precomputed O(1) lookup tables (eliminates repeated 529-item scans during graph & hash resolution)
+// Precomputed O(1) lookup tables (eliminates repeated 531-item scans during graph & hash resolution)
 const BY_CHAPTER_ID = new Map<string, ProofSummary>();
 const BY_CHAPTER_LIVE_ID = new Map<string, ProofSummary>();
 const BY_GLOBAL_ID = new Map<string, ProofSummary>();

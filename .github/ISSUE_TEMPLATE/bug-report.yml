@@ -1,0 +1,35 @@
+name: Bug Report
+description: Report a rendering, math, navigation, or persistence bug
+labels: ["bug"]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Curriculum Item or Module
+      description: Deep-link key or liveModuleId if applicable (run `npm run ai:inspect -- <query>` to locate it)
+      placeholder: "#ch1/l2.4 (carrom-billiard) or src/components/WhiteboardCanvas.tsx"
+  - type: dropdown
+    id: view_mode
+    attributes:
+      label: View Mode
+      options:
+        - Visual
+        - Algebraic
+        - Split
+        - Chapter 12 Command Center
+        - Settings / Drawers / Auth
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of expected vs. actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open `#ch...`
+        2. Switch to ...
+        3. Observe ...

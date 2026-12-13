@@ -110,15 +110,21 @@ export interface ProofRenderArgs {
 }
 
 export interface ProofModule {
+  /** Unique live module identifier referenced by `ProofItemData.liveModuleId`. */
   id: string;
   chapter: number;
   badge: string;
-  title: string; // MUST be <= 38 chars
+  /** Short dock heading, strictly <= 38 characters. */
+  title: string;
   stage: StageTag;
   hint?: string;
   slider?: SliderConfig;
   defaultExtra?: Record<string, number>;
   steps: ProofStep[];
+  /**
+   * Deterministic canvas renderer using `src/engine/roughEngine.ts` helpers.
+   * If `render` reads `pointer`, register `id` in `POINTER_HOVER_PROOFS` inside `src/components/WhiteboardCanvas.tsx`.
+   */
   render: (args: ProofRenderArgs) => void;
 }
 

@@ -1,0 +1,26 @@
+name: Curriculum or Visual Proof Request
+description: Propose a new theorem explanation, learning aid, or live visual proof upgrade
+labels: ["enhancement"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Target Chapter & Item ID
+      description: Run `npm run ai:inspect -- --chapter <N>` to inspect existing items
+      placeholder: "#ch6/thm-6.15"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Proposed Change
+      description: Describe the mathematical figure, explanation upgrade, or interactive handle
+    validations:
+      required: true
+  - type: checkboxes
+    id: invariants
+    attributes:
+      label: Acceptance Criteria
+      options:
+        - label: "Passes `npm run check` (strict KaTeX, >= 75-char notes, notation rigor, zero em-dashes)"
+          required: true

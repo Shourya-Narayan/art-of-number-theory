@@ -2,45 +2,51 @@
 
 Concise operating manual for AI coding agents working on **The Art of Number Theory** (React 19 + Vite 8 + TypeScript + HTML5 Canvas + KaTeX + Express + Firebase).
 
-For the full feature-to-file index and data flow, also see [`ARCHITECTURE.md`](./ARCHITECTURE.md).
+For the full feature-to-file index and data flow, see [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 ---
 
-## 1. Fast Commands (Use These First)
+## 1. Fast Discovery & Verification Commands
 
 ```bash
-# Find exact file + line number for any theorem, problem, bridge, learning aid, or live proof
-npm run ai:inspect -- --summary
-npm run ai:inspect -- --files
-npm run ai:inspect -- carrom
-npm run ai:inspect -- thm-9.15
-npm run ai:inspect -- ch1/l2.4
+# 1. Inspect repo before reading large files (outputs exact file:start-end ranges)
+npm run ai:inspect -- --summary             # Totals, chapters & 28 live proofs
+npm run ai:inspect -- --files               # Full module map with line counts
+npm run ai:inspect -- --live                # Live proof modules, sliders & hover flags
+npm run ai:inspect -- --bridges             # All 20 Foundation Bridges & learning aids
+npm run ai:inspect -- --chapter 11          # Every item in a chapter with line ranges
+npm run ai:inspect -- --show carrom         # Full item dump without opening 1,000-line TS files
+npm run ai:inspect -- --graph ch1/thm-1.10  # Dependency graph & PYQ reach
+# Append --json to any command above for structured JSON output
 
-# Ultra-fast unit tests (<500ms: math, routing, graph, personalization, server, rules)
+# 2. Fast tests (<1s: skips the 12-chapter KaTeX sweep)
 npm run test:fast
 
-# Full verification gate (strict unused-code tsc + prose hygiene + all unit/KaTeX tests)
+# 3. Full verification gate (strict unused-code tsc + prose hygiene + ESLint rules + doc checks + all tests)
 npm run check
 
-# Production bundle (Vite + PWA + build-time compact atlas & pyqMeta transforms)
-npm run build
+# 4. Individual checks & builds
+npm run typecheck                           # tsc --noEmit --noUnusedLocals --noUnusedParameters
+npm run lint:rules                          # ESLint security rules check on firestore.rules
+npm run build                               # Production Vite + PWA + compact metadata build
+npm run verify:pwa -- /                     # Verify manifest, icons & service worker scope
 ```
 
-Prefer `npm run ai:inspect -- <query>` or `npm run ai:inspect -- --files` before running broad `grep` scans across `src/`.
+Prefer `npm run ai:inspect` with `--show` or `--chapter` over opening multi-thousand-line `src/data/chXX_*.ts` files directly.
 
 ---
 
 ## 2. Hard Invariants (Never Break These)
 
-1. **Zero em-dashes and clean math prose**: Never write the Unicode em-dash character (`\u2014`) or banned promotional buzzwords (`effortless`, `effortlessly`, `superpower`, `crush`, `devastating`, `seamless`, `seamlessly`) in `src/`, `index.html`, `README.md`, `ARCHITECTURE.md`, or `AGENTS.md`. Use commas, colons, parentheses, or short sentences instead.
-2. **Strict KaTeX & step depth**: Every `ProofItemData` field (`statement`, `keyIdea`, `whyItWorks`, `takeaway`, `pitfall`, `steps[].note`, `steps[].math[]`) must parse cleanly with `katex.renderToString(..., { throwOnError: true })` and contain zero stray unescaped `$`. For Chapters 1 to 11, every step `note` must be at least **75 characters** and explain *why* the move works ("simplicity of genius"). Step `label` strings must be plain Unicode text (no `$` or raw LaTeX backslashes).
-3. **Lazy KaTeX boundary (no CSS in `MathText.tsx`)**: `src/data/syllabus.test.ts` imports `MathText.tsx` directly under Node/tsx, and Visual-mode initial loads intentionally avoid bundling KaTeX. Never put `import 'katex/dist/katex.min.css'` inside `MathText.tsx` or `main.tsx`; keep KaTeX CSS inside browser-only lazy shells (`LazyMath.tsx`, `AlgebraicWhiteboard.tsx`, `Chapter12CommandCenter.tsx`, `NotesDrawer.tsx`).
-4. **Deterministic zero-allocation canvas strokes**: Every hand-drawn shape in `src/proofs/` must draw through `src/engine/roughEngine.ts` seeded with `mulberry32`, so redraws never jitter and stay allocation-free in hot draw paths.
-5. **On-demand canvas rendering**: `WhiteboardCanvas` only runs `requestAnimationFrame` while playing, actively dragging, or hovering a proof listed in `POINTER_HOVER_PROOFS` (`src/components/WhiteboardCanvas.tsx`). If you add hover highlights to a new live proof, register its `liveModuleId` in `POINTER_HOVER_PROOFS`.
-6. **GPU-only hot-path animations**: Progress bar ticks in `StoryDock` use CSS `transform: scaleX(...)` via `progressBarRef` rather than React state updates per frame.
-7. **Lazy Firebase SDK split**: Keep `src/lib/firebaseAuth.ts` (Auth only, eager-safe) separate from `src/lib/firebase.ts` (Firestore, dynamically imported only after sign-in) so guest first-paint bundles stay small.
-8. **Keep floating island ID `'studio'`**: Do not rename `'studio'` in `src/engine/personalization.ts` (`#studioIsland`), or existing users' saved `localStorage` island coordinates will reset.
-9. **Security & metadata**: Never weaken `firestore.rules`, never hardcode secrets, never rename `metadata.json`, and run `npm run check` before finishing.
+1. **Zero em-dashes and clean math prose**: Never write the Unicode em-dash character (`\u2014`) or banned promotional buzzwords (`effortless`, `effortlessly`, `superpower`, `crush`, `devastating`, `seamless`, `seamlessly`) in `src/`, `server/`, `scripts/`, `index.html`, `README.md`, `ARCHITECTURE.md`, `AGENTS.md`, `CLAUDE.md`, or `.github/` templates. Use commas, colons, parentheses, or short sentences instead.
+2. **Strict KaTeX & step depth**: Every `ProofItemData` field (`statement`, `keyIdea`, `whyItWorks`, `takeaway`, `pitfall`, `steps[].note`, `steps[].math[]`) must parse cleanly with `katex.renderToString(..., { throwOnError: true })` and contain zero stray unescaped `$`. Chapters 2 to 11 require 3 to 6 steps per item; Chapters 1 to 11 require `step.note.trim().length >= 75` explaining *why* the move works. Step `label` strings must be plain Unicode text (no `$`, `\`, `_{`, or `_letter/digit`).
+3. **Mathematical notation rigor** (`src/data/syllabus.test.ts`): In curriculum data, aids, and Ch. 12 tables, never write `\mathbb{P}`, composite-base valuations (`v_4(...)`, `v_6(...)`, `v_{10}(...)`, etc.), `\square` or `□` shorthand, `\}` before `\pmod`, `\pmod{...} =`, multi-modulus `\pmod{a, b}`, bare Iverson brackets `[n=1]`, or bare `gcd(` (always use `\gcd(`).
+4. **Strict chapter-monotonic `refs` DAG & Bridge aids**: Item `refs` must never create cycles or point forward to a higher chapter (`ref.chapter <= item.chapter`, tested by `src/engine/proofGraph.test.ts`). Every `Bridge` item must have both `toyExample` and `quickCheck` in `src/data/aids/chXX.ts`.
+5. **Lazy KaTeX boundary (no CSS in `MathText.tsx`)**: `src/data/syllabus.test.ts` imports `src/components/MathText.tsx` directly under Node/`tsx`, and Visual-mode initial loads intentionally avoid bundling KaTeX. Never put `import 'katex/dist/katex.min.css'` inside `src/components/MathText.tsx` or `src/main.tsx`; keep KaTeX CSS inside browser-only lazy shells (`src/components/LazyMath.tsx`, `src/components/AlgebraicWhiteboard.tsx`, `src/components/Chapter12CommandCenter.tsx`, `src/components/NotesDrawer.tsx`).
+6. **Canvas strokes, hover registry & title cap**: Every hand-drawn shape in `src/proofs/` must draw through `src/engine/roughEngine.ts` seeded with `mulberry32`, staying deterministic and allocation-free. `ProofModule.title` must be `<= 38` characters (`src/types/proof.ts`). `WhiteboardCanvas` only runs `requestAnimationFrame` while playing, dragging, or hovering modules listed in `POINTER_HOVER_PROOFS` (`src/components/WhiteboardCanvas.tsx`); register any new module that reads `pointer`.
+7. **GPU-only hot-path animations & build compaction**: Progress bar ticks in `src/components/StoryDock.tsx` use CSS `transform: scaleX(...)` via `progressBarRef` rather than React state updates per frame. `vite.config.ts` compacts `src/data/atlasEntries.ts`, `src/data/atlasSearch.ts`, and `src/data/pyqMeta.ts` at build time; edit the underlying chapter sources instead.
+8. **Lazy Firebase SDK split & island ID**: Keep `src/lib/firebaseAuth.ts` (Auth only, eager-safe) separate from `src/lib/firebase.ts` (Firestore, dynamically imported after sign-in). Do not rename floating island ID `'studio'` in `src/engine/personalization.ts` (`#studioIsland`), or existing users' saved `localStorage` coordinates will reset.
+9. **Security, metadata & environment**: Never weaken `firestore.rules`, keep `src/lib/studyValidation.ts` aligned with `firebase-blueprint.json`, never hardcode secrets, never rename `metadata.json`, set `DISABLE_HMR=true` (see `.env.example`) when running `npm run dev` during automated edits, and always run `npm run check` before finishing.
 
 ---
 
@@ -50,7 +56,7 @@ Prefer `npm run ai:inspect -- <query>` or `npm run ai:inspect -- --files` before
 - `src/App.tsx`: Thin workspace orchestrator composing hooks and top-level chrome
 - `src/hooks/useProofNavigation.ts`: Deep-link routing, history stack, chapter stepping, and idle neighbor prefetching
 - `src/hooks/usePlaybackController.ts`: Step playback, Algebraic RAF timer, Practice Mode, and speed presets
-- `src/hooks/usePersonalization.ts`, `useFloatingIsland.ts`, `useProofProgress.ts`, `useWorkspaceShortcuts.ts`, `usePWAInstall.ts`
+- `src/hooks/usePersonalization.ts`, `src/hooks/useFloatingIsland.ts`, `src/hooks/useProofProgress.ts`, `src/hooks/useWorkspaceShortcuts.ts`, `src/hooks/usePWAInstall.ts`
 
 ### Styles (`src/index.css` -> `src/styles/*.css`)
 - `src/styles/tokens.css`: CSS variables, surface/accent themes, scrollbars, grid textures, stage & canvas base
@@ -63,45 +69,49 @@ Prefer `npm run ai:inspect -- <query>` or `npm run ai:inspect -- --files` before
 ### Math & Graph Engine (`src/engine/`)
 - `src/engine/math/core.ts`: `mulberry32`, `clamp`, `lerp`, `easeOutCubic`, `computePanelLayout`
 - `src/engine/math/routing.ts`: `parseHash`, `formatHash`, cached `filterProofItems`
-- `src/engine/math/numberTheory.ts`: pure primitives (`gcd`, `lcm`, `mod`, `modInverse`, `extendedGcd`, `vp`, `mobius`, `eulerPhi`, `carmichaelLambda`, `jacobiSymbol`, `computeContinuedFractionSqrt`, etc.)
-- `src/engine/math/visualModelsCh1to6.ts` & `visualModelsCh7to11.ts`: simulation models for live canvases
+- `src/engine/math/numberTheory.ts`: Pure primitives (`gcd`, `lcm`, `mod`, `modInverse`, `extendedGcd`, `vp`, `mobius`, `eulerPhi`, `carmichaelLambda`, `jacobiSymbol`, `computeContinuedFractionSqrt`, etc.)
+- `src/engine/math/visualModelsCh1to6.ts` & `src/engine/math/visualModelsCh7to11.ts`: Simulation models for live canvases (re-exported via `src/engine/mathUtils.ts`)
 - `src/engine/theoremLinks.ts`: Single-pass compiled regex tokenizer + O(1) lookup map for inline theorem links
-- `src/engine/proofGraph.ts`: Dense integer-indexed dependency graph with cached neighborhoods (reads slim `pyqMeta`)
+- `src/engine/proofGraph.ts`: Dense integer-indexed dependency graph with cached neighborhoods (reads slim `src/data/pyqMeta.ts`)
 
 ### Curriculum Data (`src/data/`)
 - `src/data/types.ts`: `ProofItemData`, `ProofSummary`, `AlgebraicStep`, `LiveViewMode`
 - `src/data/bridges/ch01.ts` .. `ch11.ts` (barrel `src/data/bridges.ts`): Per-chapter Foundation Bridges
 - `src/data/aids/ch01.ts` .. `ch11.ts` (barrel `src/data/learningAids.ts`): Per-chapter worked examples and 10-second checks
-- `src/data/chXX_{theory,examples,problems}.ts` + barrel `src/data/chXX.ts`
+- `src/data/chXX_{theory,examples,problems}.ts` + barrel `src/data/chXX.ts` (`ch11` splits problems into `partA`/`partB`)
 - `src/data/ch12_{formulas,triggers,pyqs,sprint}.ts` + barrel `src/data/ch12.ts`
-- `src/data/catalogIndex.ts`, `atlasEntries.ts`, `atlasSearch.ts`, `pyqMeta.ts` (compact build-time packed), `loadProof.ts` (supports `preloadInitialProof` & `prefetchProof`)
+- `src/data/catalogIndex.ts`, `src/data/atlasEntries.ts`, `src/data/atlasSearch.ts`, `src/data/pyqMeta.ts`, `src/data/loadProof.ts`
 
 ### UI Components (`src/components/`)
 - `src/components/TopToolbar.tsx` + `src/components/toolbar/MobileToolbarSheets.tsx`
 - `src/components/LiveModeToggle.tsx`: Floating Visual / Algebraic / Split switcher + dependency map popover
-- `src/components/LazyMath.tsx` + `src/components/MathText.tsx`: Lazy KaTeX loader + cached renderer
+- `src/components/LazyMath.tsx` + `src/components/MathText.tsx` + `src/components/StructuredMathText.tsx`
 - `src/components/Chapter12CommandCenter.tsx` + `src/components/ch12/{FormulaSheetTab,TriggersTab,PyqExplorerTab,SprintPlannerTab}.tsx`
 - `src/components/SettingsModal.tsx` + `src/components/settings/{AppearanceTab,BoardTab,ReadingTab,AccountTab}.tsx`
-- `src/components/WhiteboardCanvas.tsx`, `AlgebraicWhiteboard.tsx`, `StoryDock.tsx`, `AtlasDrawer.tsx`, `NotesDrawer.tsx`, `ProofDependencyGraph.tsx`
+- `src/components/WhiteboardCanvas.tsx`, `src/components/AlgebraicWhiteboard.tsx`, `src/components/StoryDock.tsx`, `src/components/AtlasDrawer.tsx`, `src/components/NotesDrawer.tsx`, `src/components/ProofDependencyGraph.tsx`
 
 ---
 
 ## 4. Common Task Recipes
 
 ### Edit an existing theorem, bridge, learning aid, or problem
-1. Run `npm run ai:inspect -- <id-or-keyword>` to get the exact `data:`, `aid:`, and `renderer:` file and line numbers.
-2. Edit only that item. Keep step notes `>= 75` chars, KaTeX valid, and free of em-dashes.
+1. Run `npm run ai:inspect -- --show <id-or-keyword>` to read its current structure and get exact `data:`, `aid:`, and `renderer:` `file:start-end` line ranges.
+2. Read and edit only those lines. Keep step notes `>= 75` chars, step labels plain Unicode, KaTeX valid, notation rigorous, and prose free of em-dashes.
 3. Run `npm run check`.
 
 ### Add or upgrade a Live Visual Proof
-1. Put pure math computation helpers in `src/engine/math/visualModelsCh1to6.ts` or `visualModelsCh7to11.ts` (exported via `src/engine/mathUtils.ts`) and add unit tests in `src/engine/mathUtils.test.ts`.
-2. Implement the `ProofModule` renderer in `src/proofs/chXX/` or `src/proofs/chXX.ts` using `roughEngine.ts` helpers.
+1. Put pure math helpers in `src/engine/math/visualModelsCh1to6.ts` or `src/engine/math/visualModelsCh7to11.ts` (exported via `src/engine/mathUtils.ts`) and add unit tests in `src/engine/mathUtils.test.ts`.
+2. Implement the `ProofModule` renderer in `src/proofs/ch01/` or `src/proofs/chXX.ts` using `src/engine/roughEngine.ts` helpers (`title.length <= 38`).
 3. Link the curriculum item in `src/data/chXX_*.ts` with `mode: 'live'` and `liveModuleId: '<module-id>'`.
-4. If the proof uses pointer hover highlights, add `<module-id>` to `POINTER_HOVER_PROOFS` in `src/components/WhiteboardCanvas.tsx`.
+4. If the proof uses `pointer` hover highlights, add `<module-id>` to `POINTER_HOVER_PROOFS` in `src/components/WhiteboardCanvas.tsx`.
 5. Update counts/assertions in `src/data/syllabus.test.ts` if total live proof count changes, then run `npm run check`.
 
 ### Add a new workspace setting
 1. Add the field, default, and clamp/sanitizer in `src/engine/personalization.ts` and test it in `src/engine/personalization.test.ts`.
-2. Sync any CSS variable or `data-*` attribute in `src/hooks/usePersonalization.ts` and style it in the relevant partial under `src/styles/`.
+2. Sync any CSS variable or `data-*` attribute in `src/hooks/usePersonalization.ts` and style it under `src/styles/`.
 3. Add the UI control in the appropriate tab under `src/components/settings/`.
 4. Run `npm run test:fast` and `npm run check`.
+
+### Modify Firestore schema or security rules
+1. Update `firebase-blueprint.json`, `firestore.rules`, and `src/lib/studyValidation.ts` together so limits and field allowlists stay synchronized.
+2. Run `npm run lint:rules`, `npm run check`, and `npm run test:emulator` (requires Java 21).

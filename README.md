@@ -9,7 +9,7 @@
 ![Canvas](https://img.shields.io/badge/HTML5-Canvas-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-Firestore%20%2B%20Auth-DD2C00?style=flat-square&logo=firebase&logoColor=white)
 
-> **For contributors & AI agents:** Start with [`AGENTS.md`](./AGENTS.md) for fast commands, invariants, and task recipes, and [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the complete feature-to-file index.
+> **For contributors & AI agents:** Start with [`AGENTS.md`](./AGENTS.md) (or [`CLAUDE.md`](./CLAUDE.md)) for fast inspection (`npm run ai:inspect`), hard invariants, and task recipes, and [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the complete feature-to-file index.
 
 ---
 
@@ -42,7 +42,7 @@ This project turns the whole 12-chapter arc into a live, tactile whiteboard you 
 ## What's inside
 
 - **28 live interactive HTML5 Canvas proofs** rendered with a custom deterministic sketchy geometry engine (`mulberry32` seeded strokes, hachure fills, animated step transitions, draggable handles, and spotlight tags).
-- **529 indexed theorems, lemmas, worked examples, 15 beginner Foundation Bridges, and ISI / CMI / Olympiad problems** across **Chapters 1–12**, each with full KaTeX statements, *Simplicity of Genius* Key Idea + Plain-English intuition strips, progressive algebraic steps, spoiler-free Practice Mode, and exam takeaways.
+- **531 indexed theorems, lemmas, worked examples, 20 beginner Foundation Bridges, and ISI / CMI / Olympiad problems** across **Chapters 1–12**, each with full KaTeX statements, *Simplicity of Genius* Key Idea + Plain-English intuition strips, progressive algebraic steps, spoiler-free Practice Mode, and exam takeaways.
 - **Visual · Algebraic · Split views**: switch between the live canvas proof, the formal KaTeX derivation, or both side by side without losing your place.
 - **Whiteboard ink & navigation**: draw or highlight directly over diagrams and proofs in 4 colors, hold middle-mouse to pan the board, and use `Alt + Scroll` to zoom (click the `%` badge to reset to `100%`).
 - **Movable floating islands & personalizations**: freely repositionable toolbars with edge-snapping vertical rotation, per-island opacity & color tones (via Settings or right-click menu), curated surface themes, accent palettes, drafting grid styles, reading/math scaling, and typography controls.
@@ -109,14 +109,16 @@ npm run dev
 ### Scripts & verification
 
 ```bash
-npm run ai:inspect -- <query>  # Locate any item's exact data line, live renderer line & graph links
-npm run test:fast              # Fast unit tests (<500ms; skips 12-ch KaTeX sweep)
-npm run check                  # Strict unused-code tsc + prose hygiene + full unit test suite
-npm run build                  # Production Vite bundle -> dist/
-NODE_ENV=production npm start  # Serve built dist/ assets + /api/health via server.ts
-npm run lint                   # TypeScript typecheck (tsc --noEmit)
-npm test                       # Unit, server, KaTeX, syllabus & Firestore rule-invariant tests
-npm run test:emulator          # Firestore progress pagination/concurrency tests (requires Java 21)
+npm run ai:inspect -- --show <query>  # Inspect any item, exact file:start-end lines, renderer & graph links
+npm run test:fast                     # Fast unit tests (<1s; skips 12-ch KaTeX sweep)
+npm run check                         # Strict unused-code tsc + hygiene + ESLint rules + doc checks + full tests
+npm run typecheck                     # Strict TypeScript check (--noUnusedLocals --noUnusedParameters)
+npm run lint:rules                    # ESLint security rules check on firestore.rules
+npm run build                         # Production Vite bundle -> dist/
+NODE_ENV=production npm start         # Serve built dist/ assets + /api/health via server.ts
+npm run lint                          # TypeScript typecheck (tsc --noEmit)
+npm test                              # Unit, server, KaTeX, syllabus & Firestore rule-invariant tests
+npm run test:emulator                 # Firestore progress pagination/concurrency tests (requires Java 21)
 ```
 
 Verify PWA manifest, icons, and service worker scope for both root (`/`) and GitHub Pages (`/art-of-number-theory/`) deployments:

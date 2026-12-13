@@ -808,8 +808,12 @@ test('Upgraded 12-chapter catalogIndex: 28 LIVE proofs, 20 Bridges, 531 items, z
   for (const b of allBridges) {
     assert.ok(b.whyItWorks && b.whyItWorks.trim().length > 40, `Expected whyItWorks on ${b.id}`);
   }
-  assert.equal(new Set((await Promise.all(LIVE_PROOF_ITEMS.map(loadRenderer))).map(proof => proof?.id)).size, 28);
+  const liveModules = await Promise.all(LIVE_PROOF_ITEMS.map(loadRenderer));
+  assert.equal(new Set(liveModules.map((proof) => proof?.id)).size, 28);
   assert.equal(LIVE_PROOF_ITEMS.length, 28);
+  for (const mod of liveModules) {
+    assert.ok(mod && mod.title.length <= 38, `Live ProofModule title exceeds 38 chars on ${mod?.id}: "${mod?.title}"`);
+  }
 
   for (const item of ALL_PROOF_ITEMS) {
     assert.ok(item.statement.trim().length > 10, `Empty statement on ${item.id}`);

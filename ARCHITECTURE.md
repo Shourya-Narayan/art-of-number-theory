@@ -1,6 +1,6 @@
 # Codebase Architecture & AI Navigation Map
 
-This document is the authoritative map of **The Art of Number Theory** so contributors and AI assistants can jump straight to the right file without scanning the entire repository. For concise agent rules, invariants, and task recipes, see [`AGENTS.md`](./AGENTS.md).
+This document is the authoritative map of **The Art of Number Theory** so contributors and AI assistants can jump straight to the right file without scanning the entire repository. For concise agent rules, invariants, and task recipes, see [`AGENTS.md`](./AGENTS.md) or [`CLAUDE.md`](./CLAUDE.md).
 
 ---
 
@@ -34,7 +34,7 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 | **Per-chapter bridges & learning aids** | `src/data/bridges/ch01.ts`..`ch11.ts`, `src/data/aids/ch01.ts`..`ch11.ts` | Per-chapter lazy bundles (eliminates shared 150 KB cross-chapter chunks) |
 | **Modular stylesheets & theme palettes** | `src/index.css`, `src/styles/{tokens,toolbar,dock,drawers,whiteboard,islands}.css` | Clean domain CSS partials imported in exact cascade order |
 | **Express server, Brotli/Gzip compression & security headers** | `server.ts`, `server/middleware.ts` | Dev Vite middleware + production cached `br`/`gzip` static hosting + `/api/health` |
-| **AI repo inspection, checks & PWA verification** | `scripts/ai-inspect.mjs`, `scripts/check-repo.mjs`, `scripts/verify-pwa.mjs`, `vite.config.ts` | `npm run ai:inspect`, `npm run check`, build-time compact packing, `vite-plugin-pwa` |
+| **AI repo inspection, checks & PWA verification** | `scripts/ai-inspect.mjs`, `scripts/check-repo.mjs`, `scripts/verify-pwa.mjs`, `vite.config.ts` | `npm run ai:inspect`, `npm run check`, `npm run lint:rules`, build-time compact packing, `vite-plugin-pwa` |
 
 ---
 
@@ -42,15 +42,25 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 
 ```text
 ├── AGENTS.md                         # Concise AI agent handbook (commands, invariants, task recipes)
+├── CLAUDE.md                         # Claude Code root entry point importing AGENTS.md & ARCHITECTURE.md
 ├── ARCHITECTURE.md                   # This feature-to-file index & system data flow
+├── .env.example                      # Optional server, HMR & base-path environment variables
+├── .editorconfig                     # Cross-platform UTF-8, LF & 2-space indent defaults
+├── .gitattributes                    # Enforces LF line endings across Windows/Linux sandboxes
+├── eslint.config.js                  # ESLint flat config linting firestore.rules security invariants
+├── .github/
+│   ├── copilot-instructions.md       # GitHub Copilot repository instructions
+│   ├── PULL_REQUEST_TEMPLATE.md      # Verification checklist for PRs
+│   ├── ISSUE_TEMPLATE/               # Structured bug report & curriculum/proof request forms
+│   └── workflows/deploy.yml          # CI checks + GitHub Pages build & deployment
 ├── server.ts                         # Express entry point (port 3000; Vite in dev, br/gzip cached dist/ in prod)
 ├── server/
 │   ├── middleware.ts                 # Security headers, request IDs, IP rate-limiting & proxy resolution
 │   └── backend.test.ts               # Server health & middleware tests
 ├── scripts/
-│   ├── ai-inspect.mjs                # Zero-guesswork lookup CLI (`--summary`, `--files`, `<query>`)
+│   ├── ai-inspect.mjs                # Zero-guesswork lookup CLI (`--summary`, `--files`, `--live`, `--chapter`, `--show`, `--graph`, `--json`)
 │   ├── check-repo.mjs                # Single verification gate (`npm run check`)
-│   └── verify-pwa.mjs                # Verifies manifest, icons & service worker for `/` and `/Number-Theory/`
+│   └── verify-pwa.mjs                # Verifies manifest, icons & service worker for `/` and `/art-of-number-theory/`
 ├── src/
 │   ├── main.tsx                      # Kicks off preloadInitialProof() before React mount
 │   ├── App.tsx                       # Thin workspace shell composing hooks & UI chrome
@@ -80,6 +90,7 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 │   │   ├── LiveModeToggle.tsx        # Floating Visual/Algebraic/Split toggle + dependency map popover
 │   │   ├── LazyMath.tsx              # Browser-only lazy KaTeX + CSS wrapper for StoryDock chips
 │   │   ├── MathText.tsx              # Pure cached KaTeX inline/block renderer (Node-test safe)
+│   │   ├── StructuredMathText.tsx    # Structured multi-part list & MCQ statement renderer
 │   │   ├── Chapter12CommandCenter.tsx# Memoized Ch.12 tab shell
 │   │   ├── SettingsModal.tsx         # Split-pane settings dialog shell + left sidebar
 │   │   ├── TopToolbar.tsx            # Nav, Tools, Notes/Account, and Display floating islands
@@ -94,6 +105,8 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 │   │   ├── SliderIsland.tsx          # Live canvas parameter slider floating island
 │   │   ├── ZoomIsland.tsx            # Bottom-left workspace zoom & pan-reset floating island
 │   │   ├── StatementDiagram.tsx      # Inline SVG/canvas diagram previews inside problem statements
+│   │   ├── OfflineIndicator.tsx      # Offline connectivity status banner
+│   │   ├── PWAInstallButton.tsx      # Install prompt trigger button in toolbar & mobile sheet
 │   │   └── ErrorBoundary.tsx         # Top-level crash boundary
 │   ├── data/
 │   │   ├── types.ts                  # ProofItemData, ProofSummary, AlgebraicStep, LiveViewMode
@@ -156,9 +169,10 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 Run these after modifying code:
 
 ```bash
-npm run ai:inspect -- --files                              # Compact module & line-count architecture map
-npm run ai:inspect -- <query>                              # Locate item data line, aid line, renderer & graph links
-npm run test:fast                                          # Instant (<500ms) pure unit tests
-npm run check                                              # Strict unused-code tsc + prose hygiene + all unit tests
+npm run ai:inspect -- --files                              # Complete module & line-count architecture map
+npm run ai:inspect -- --show <query>                       # Full item inspection + exact file:start-end line ranges
+npm run test:fast                                          # Instant (<1s) pure unit tests
+npm run lint:rules                                         # ESLint security rules check on firestore.rules
+npm run check                                              # Strict unused-code tsc + hygiene + ESLint + doc checks + all tests
 npm run build                                              # Production Vite + PWA bundle
 ```

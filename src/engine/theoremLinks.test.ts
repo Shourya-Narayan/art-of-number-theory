@@ -89,7 +89,7 @@ test('tokenizeTheoremLinks suppresses self-links for the currently open item', (
   );
 });
 
-test('tokenizeTheoremLinks is 100% lossless across every text field in the 529-item curriculum', () => {
+test('tokenizeTheoremLinks is 100% lossless across every text field in the 531-item curriculum', () => {
   let totalLinks = 0;
   for (const item of ALL_PROOF_ITEMS) {
     const opts = {

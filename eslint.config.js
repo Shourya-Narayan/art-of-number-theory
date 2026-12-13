@@ -2,7 +2,22 @@ import firebaseRulesPlugin from '@firebase/eslint-plugin-security-rules';
 
 export default [
   {
-    ignores: ['dist/**/*', 'node_modules/**/*', 'src/**/*', 'server/**/*', 'server.ts', '*.ts', '*.tsx'],
+    ignores: [
+      'dist/**/*',
+      'dev-dist/**/*',
+      'node_modules/**/*',
+      'coverage/**/*',
+      '.aistudio/**/*',
+      'src/**/*',
+      'server/**/*',
+      'scripts/**/*',
+      'tests/**/*',
+      'server.ts',
+      '*.ts',
+      '*.tsx',
+      '*.mjs',
+      '*.js',
+    ],
   },
   firebaseRulesPlugin.configs['flat/recommended'],
 ];

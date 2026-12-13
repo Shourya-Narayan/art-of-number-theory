@@ -10,11 +10,14 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "tsx --test server/backend.test.ts firestore.rules.test.ts src/engine/mathUtils.test.ts src/engine/theoremLinks.test.ts src/engine/learningPath.test.ts src/engine/statementLayout.test.ts src/data/syllabus.test.ts src/engine/navHistory.test.ts src/engine/proofGraph.test.ts src/engine/zoomControl.test.ts src/engine/touchGestures.test.ts src/engine/personalization.test.ts src/lib/localStudyStore.test.ts",
-    "test:fast": "tsx --test server/backend.test.ts firestore.rules.test.ts src/engine/mathUtils.test.ts src/engine/theoremLinks.test.ts src/engine/learningPath.test.ts src/engine/navHistory.test.ts src/engine/proofGraph.test.ts src/engine/zoomControl.test.ts src/engine/touchGestures.test.ts src/engine/personalization.test.ts src/lib/localStudyStore.test.ts",
+    "test:fast": "tsx --test server/backend.test.ts firestore.rules.test.ts src/engine/mathUtils.test.ts src/engine/theoremLinks.test.ts src/engine/learningPath.test.ts src/engine/statementLayout.test.ts src/engine/navHistory.test.ts src/engine/proofGraph.test.ts src/engine/zoomControl.test.ts src/engine/touchGestures.test.ts src/engine/personalization.test.ts src/lib/localStudyStore.test.ts",
     "ai:inspect": "tsx scripts/ai-inspect.mjs",
     "check": "node scripts/check-repo.mjs",
-    "clean": "rm -rf dist server.js",
+    "clean": "node -e \"const fs = require('node:fs'); for (const p of ['dist', 'dev-dist', 'server.js']) fs.rmSync(p, { recursive: true, force: true });\"",
     "lint": "tsc --noEmit",
+    "lint:rules": "eslint .",
+    "typecheck": "tsc --noEmit --noUnusedLocals --noUnusedParameters",
+    "verify:pwa": "node scripts/verify-pwa.mjs",
     "test:emulator": "firebase emulators:exec --config firebase.emulator.json --only firestore --project demo-number-theory \"tsx --test tests/firestore-progress.emulator.test.ts\""
   },
   "dependencies": {
