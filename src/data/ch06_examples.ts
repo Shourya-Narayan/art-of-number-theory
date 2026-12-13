@@ -316,7 +316,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       'Count factors of $2$ in $\\sigma(n) = 2n$: since $v_2(2n) = 1$, EXACTLY ONE prime-power factor $\\sigma(p^a)$ can be even (and it must satisfy $\\sigma(p^a) \\equiv 2 \\pmod{4}$), forcing all other exponents even and pinning $p \\equiv a \\equiv 1 \\pmod{4}$. Then bound $\\sigma(n)/n < \\prod \\frac{p_i}{p_i - 1}$.',
     steps: [
       {
-        label: '1. Exact 2-adic valuation v_2(σ(n)) = 1',
+        label: '1. Exact 2-adic valuation v₂(σ(n)) = 1',
         math: ['n = \\prod_{i=1}^r p_i^{e_i} \\text{ odd}, \\quad \\sigma(n) = 2n \\implies v_2\\!\\left(\\prod_{i=1}^r \\sigma(p_i^{e_i})\\right) = v_2(2n) = 1'],
         note: 'Since $n$ is odd, $2n \\equiv 2 \\pmod{4}$, so $\\prod_{i=1}^r \\sigma(p_i^{e_i})$ is divisible by $2$ but NOT by $4$. Therefore, EXACTLY ONE factor $\\sigma(p^a)$ is even (with $\\sigma(p^a) \\equiv 2 \\pmod{4}$), and all other factors $\\sigma(q^{e})$ are odd.',
         isKeyManipulation: true,

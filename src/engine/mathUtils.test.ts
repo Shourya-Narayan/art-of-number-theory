@@ -14,6 +14,7 @@ import {
   computeDirichletHyperbola,
   computeDivisorInvolutionGrid,
   computeDivisorTelescope,
+  computeDivisorTensor,
   computeEisensteinQR,
   computeEqualSetsMap,
   computeEuclidPrimorial,
@@ -26,6 +27,7 @@ import {
   computeGreedyApSequence,
   computeHarmonicInterval,
   computeHenselLiftTree,
+  computeHermiteJumps,
   computeIdealRuler,
   computeJosephusCircle,
   computeKorseltCheck,
@@ -36,6 +38,7 @@ import {
   computeLinearDiophantineLattice,
   computeMod13Cycle,
   computeMod30Wheel,
+  computeOffsetFloorDescent,
   computePadicTowers,
   computePandigitalBlocks,
   computePanelLayout,
@@ -43,6 +46,7 @@ import {
   computePrimitiveRootCycle,
   computeRepeatingBlock6,
   computeThueGrid,
+  computeTotientBuckets,
   computeVectorCone,
   computeVietaChain,
   computeWilsonPairs,
@@ -680,4 +684,46 @@ test('Ch.4 & Ch.5 helpers: Hensel lifting, CRT lattice square, Korselt criterion
   // Non-coprime chain example: 3^(6^5) mod 20 (gcd(6, phi(20)=8)=2 -> phi(8)=4 -> 6^5 = 7776 = 0 mod 4 -> 3^(4) = 1 mod 20)
   const twNc = computeEulerPowerTower([3, 6, 5], 20);
   assert.equal(twNc.finalValue, 1);
+});
+
+test('Ch.6 & Ch.7 helpers: divisor tensor, totient buckets, Hermite jumps, and offset floor descent', () => {
+  // 1. Coprime Divisor Tensor (Thm 6.9, Fig 6.2)
+  const ten = computeDivisorTensor(4, 9, 'id');
+  assert.equal(ten.coprime, true);
+  assert.equal(ten.isBijection, true);
+  assert.equal(ten.sumM, 7); // sigma(4)
+  assert.equal(ten.sumN, 13); // sigma(9)
+  assert.equal(ten.sumMN, 91); // sigma(36) = 7 * 13
+  assert.ok(ten.cells.every((c) => c.fD1 * c.fD2 === c.fProd));
+
+  const tenNonCoprime = computeDivisorTensor(4, 6, 'phi');
+  assert.equal(tenNonCoprime.coprime, false);
+  assert.equal(tenNonCoprime.isBijection, false);
+
+  // 2. Reduced-Fraction Totient Buckets (Thm 6.10, Fig 6.3)
+  for (const n of [6, 12, 15, 18]) {
+    const bk = computeTotientBuckets(n);
+    assert.equal(bk.totalFractions, n);
+    assert.equal(bk.sumPhiD, n);
+    assert.ok(bk.buckets.every((b) => b.fractions.length === b.phiD));
+  }
+
+  // 3. Hermite Jump Anatomy (Thm 7.5, Fig 7.2)
+  const h5 = computeHermiteJumps(5, 2.7);
+  assert.equal(h5.binJ, 3); // 3/5 <= 0.7 < 4/5
+  assert.equal(h5.terms.filter((t) => t.jumpsOne).length, 3);
+  assert.equal(h5.lhsSum, h5.rhsFloor); // 13 = floor(5 * 2.7)
+
+  const hInt = computeHermiteJumps(4, 3.0);
+  assert.equal(hInt.lhsSum, 12);
+  assert.equal(hInt.rhsFloor, 12);
+
+  // 4. Iterated f(n) = n + floor(sqrt(n)) Descent (L2.1, Fig 7.7)
+  const des15 = computeOffsetFloorDescent(15);
+  assert.deepEqual(
+    des15.nodes.map((nd) => nd.val),
+    [15, 18, 22, 26, 31, 36]
+  );
+  assert.equal(des15.hitSquare, 36);
+  assert.equal(des15.stepsToSquare, 5); // 15 = 3^2 + 3 + 3 -> t = 3 -> 2t - 1 = 5 steps
 });

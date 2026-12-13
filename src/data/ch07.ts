@@ -8,10 +8,10 @@ import type { ProofItemData } from './types';
  * Chapter 7: Floor & Ceiling Functions, Fractional Parts, Beatty & Conjugates
  * Complete verified syllabus (40 items: 1 Bridge + 39 core items):
  * - 1 Foundation Bridge (bridge-7.0)
- * - 11 Def / Thm / Lem (def-7.1..thm-7.11; thm-7.7 linked to LIVE canvas `ch7/gauss-hyperbola`)
- * - 9 Worked Examples (we-7.12..we-7.20)
+ * - 12 Def / Thm / Lem (Thm 7.5 -> `hermite-jumps`, Thm 7.7 -> `gauss-hyperbola`, Thm 7.9 -> `dirichlet-hyperbola`, Thm 7.10 -> `beatty-partition`)
+ * - 9 Worked Examples (we-7.13..we-7.21)
  * - 5 Level 1 Problems (l1.1..l1.5)
- * - 9 Level 2 Problems (l2.1..l2.9, including 6 official ISI/CMI PYQs)
+ * - 8 Level 2 Problems (l2.1 -> `offset-floor-descent` .. l2.8, including official ISI/CMI PYQs)
  * - 5 Level 3 Olympiad Problems (l3.1..l3.5)
  */
 export const CH07_ITEMS: ProofItemData[] = [

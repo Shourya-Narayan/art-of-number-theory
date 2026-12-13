@@ -24,7 +24,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$f : \\mathbb{N} \\to \\mathbb{C}$', tone: 'blue', tag: 'arith-fn' }],
       },
       {
-        label: '2. Power-sum family σ_k(n) unifies τ and σ',
+        label: '2. Power-sum family σₖ(n) unifies τ and σ',
         math: ['\\sigma_k(n) = \\sum_{d \\mid n} d^k, \\qquad \\tau(n) = \\sigma_0(n) = \\sum_{d \\mid n} 1, \\qquad \\sigma(n) = \\sigma_1(n) = \\sum_{d \\mid n} d'],
         note: 'All sums range strictly over positive divisors $d \\ge 1$ of $n$. Negative divisors are excluded by convention.',
         isKeyManipulation: true,
@@ -82,7 +82,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\tau(n) = \\prod (e_i + 1)$', tone: 'green', tag: 'tau-prod' }],
       },
       {
-        label: '3. Distribute product of geometric sums for σ_k(n)',
+        label: '3. Distribute product of geometric sums for σₖ(n)',
         math: [
           '\\prod_{i=1}^r \\left(1 + p_i^k + p_i^{2k} + \\cdots + p_i^{k e_i}\\right) = \\sum_{0 \\le a_1 \\le e_1} \\cdots \\sum_{0 \\le a_r \\le e_r} \\left(p_1^{a_1} \\cdots p_r^{a_r}\\right)^k = \\sum_{d \\mid n} d^k',
         ],
@@ -194,7 +194,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$6, 28, 496, 8128$', tone: 'green', tag: 'perfect-list' }],
       },
       {
-        label: '3. Mersenne M_n and Fermat F_n families',
+        label: '3. Mersenne Mₙ and Fermat Fₙ families',
         math: ['M_n = 2^n - 1 \\; (n \\ge 1), \\qquad F_n = 2^{2^n} + 1 \\; (n \\ge 0)'],
         note: 'Notice that $M_{11} = 2047 = 23 \\cdot 89$ is composite even though $11$ is prime, and Euler factored $F_5 = 2^{32} + 1 = 641 \\cdot 6700417$.',
         isKeyManipulation: true,
@@ -280,7 +280,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       'Composite exponents factor $2^{ab} - 1$ algebraically, Euclidean descent on exponents gives $\\gcd(M_a, M_b) = M_{\\gcd(a,b)}$, and multiplicative order $\\operatorname{ord}_q(2) = p$ forces $p \\mid (q-1)$ while $2^{(p+1)/2}$ makes $2$ a square mod $q$.',
     steps: [
       {
-        label: '1. Composite exponent factors M_n',
+        label: '1. Composite exponent factors Mₙ',
         math: ['n = ab \\; (a,b > 1) \\implies 2^{ab} - 1 = (2^a - 1)\\bigl(2^{a(b-1)} + 2^{a(b-2)} + \\cdots + 1\\bigr)'],
         note: 'Since $M_1 = 1$ is not prime, $n \\ge 2$; if $n = ab$ ($a, b > 1$), both factors exceed $1$ since $2^a - 1 \\ge 3$ and the second factor exceeds $2^a \\ge 4$, so $M_{ab}$ is composite. Hence $M_n$ prime $\\implies n$ prime.',
         tag: 'comp-exp',
@@ -422,7 +422,8 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     title: 'Fundamental Sum-over-Divisors Theorem',
     kind: 'Thm',
     stage: 'Thm',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'divisor-tensor',
     priority: 'essential',
     page: 215,
     bookFigure: 'Fig 6.2 · Divisor Tensor Bijection d₁ | m, d₂ | n ↔ d₁d₂ | mn (m = 4, n = 9)',
@@ -466,7 +467,8 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     title: "Gauss's Identity for Euler's Totient Function",
     kind: 'Thm',
     stage: 'Thm',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'totient-buckets',
     priority: 'essential',
     page: 216,
     bookFigure: 'Fig 6.3 · Reduced-Fraction Buckets for ∑ (d | 12) φ(d) = 12',
@@ -557,7 +559,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$(f * g)(n) = \\sum_{ab=n} f(a)g(b)$', tone: 'blue', tag: 'conv-def' }],
       },
       {
-        label: '2. Elementary building blocks ε, 1, id_k',
+        label: '2. Elementary building blocks ε, 1, idₖ',
         math: ['\\varepsilon(n) = \\begin{cases} 1 & n = 1, \\\\ 0 & n > 1, \\end{cases} \\qquad \\mathbf{1}(n) = 1, \\qquad \\operatorname{id}_k(n) = n^k'],
         note: 'With these three atoms, divisor summation is simply convolution with $\\mathbf{1}$: $(f * \\mathbf{1})(n) = \\sum_{d \\mid n} f(d)$.',
         tag: 'atoms',
@@ -694,7 +696,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$n=1 \\implies 1$', tone: 'blue', tag: 'mu-base' }],
       },
       {
-        label: '2. Collapse n > 1 to square-free subsets of {p_1, …, p_r}',
+        label: '2. Collapse n > 1 to square-free subsets of {p₁, …, pᵣ}',
         math: ['n = p_1^{e_1} \\cdots p_r^{e_r} \\; (r \\ge 1) \\implies \\sum_{d \\mid n} \\mu(d) = \\sum_{k=0}^r \\binom{r}{k} (-1)^k = (1 - 1)^r = 0'],
         note: 'Any divisor $d$ divisible by $p_i^2$ has $\\mu(d) = 0$. The remaining divisors correspond to subsets of size $k$ from $\\{p_1, \\dots, p_r\\}$, each weighted $(-1)^k$, giving $(1-1)^r = 0$.',
         isKeyManipulation: true,
@@ -825,7 +827,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       'Once $\\tau, \\sigma, \\varphi$ are expressed as products of the generators $\\mathbf{1}, \\operatorname{id}, \\mu$, every classical identity becomes a 1-line cancellation in the commutative ring $(\\mathcal{A}, +, *)$.',
     steps: [
       {
-        label: '1. Direct inversions for τ, σ, and σ_k',
+        label: '1. Direct inversions for τ, σ, and σₖ',
         math: [
           '\\sum_{d \\mid n} \\mu(d)\\,\\tau\\!\\left(\\frac{n}{d}\\right) = 1, \\qquad \\sum_{d \\mid n} \\mu(d)\\,\\sigma\\!\\left(\\frac{n}{d}\\right) = n, \\qquad \\sum_{d \\mid n} \\mu(d)\\,\\sigma_k\\!\\left(\\frac{n}{d}\\right) = n^k',
         ],

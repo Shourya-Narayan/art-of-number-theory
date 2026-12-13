@@ -529,7 +529,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Only $R(3,1) = 3/5 < 1$', tone: 'green', tag: 'phase-table' }],
       },
       {
-        label: '3. Case 1: Every active prime satisfies R(p_i, b_i) = 1',
+        label: '3. Case 1: Every active prime satisfies R(pᵢ, bᵢ) = 1',
         math: [
           'R(p, b) = 1 \\iff (p, b) \\in \\{(3, 2),\\, (5, 1)\\}',
           'm \\in \\bigl\\{1,\\; 5^4 = 625,\\; 3^8 = 6561,\\; 3^8 \\cdot 5^4 = 4100625\\bigr\\}',
@@ -589,7 +589,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\tau(n^2)$ odd $\\implies k$ odd', tone: 'blue', tag: 'k-odd' }],
       },
       {
-        label: '2. Reformulate sufficiency using exponents e_i = y_i − 1',
+        label: '2. Reformulate sufficiency using exponents eᵢ = yᵢ − 1',
         math: ['y_i := e_i + 1 \\ge 2 \\implies \\frac{2e_i + 1}{e_i + 1} = \\frac{2y_i - 1}{y_i}'],
         note: 'Since there are infinitely many primes, any finite multiset of integers $y_1, \\dots, y_r \\ge 2$ can be assigned to distinct primes $p_1, \\dots, p_r$ with exponents $e_i = y_i - 1 \\ge 1$. Moreover, if $n_1, n_2$ are coprime, the ratio is multiplicative: $f(n_1 n_2) = f(n_1)f(n_2)$.',
         tag: 'y-reform',
@@ -607,7 +607,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$y_s = (2^s-1)u,\\; y_{j-1} = 2y_j - 1$', tone: 'gold', tag: 'chain-def' }],
       },
       {
-        label: '4. Compute y_0 = k(2^s − 1) and telescope the product to k/u',
+        label: '4. Compute y₀ = k(2ˢ − 1) and telescope the product to k/u',
         math: [
           'y_{j-1} - 1 = 2(y_j - 1) \\implies y_0 - 1 = 2^s(y_s - 1) = 2^s u(2^s - 1) - 2^s = (k+1)(2^s - 1) - 2^s = k(2^s - 1) - 1',
           '\\prod_{j=1}^s \\frac{2y_j - 1}{y_j} = \\prod_{j=1}^s \\frac{y_{j-1}}{y_j} = \\frac{y_0}{y_s} = \\frac{k(2^s - 1)}{(2^s - 1)u} = \\frac{k}{u}',
@@ -669,7 +669,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\gcd(A+1, B\') = 1,\\; d \\in \\{1, p\\}$', tone: 'green', tag: 'strip-d' }],
       },
       {
-        label: '3. Show m_p = (2^p + 1)/3 divides B′ and cap all primes dividing m_p',
+        label: '3. Show mₚ = (2ᵖ + 1)/3 divides B′ and cap all primes dividing mₚ',
         math: [
           'm_p := \\frac{2^p + 1}{3} \\ge 11, \\quad \\gcd(A + 1, 2^p + 1) = 2^{\\gcd(P, p)} + 1 = 3 \\implies \\gcd(A + 1, m_p) = 1 \\implies m_p \\mid B\'',
           'q \\mid m_p \\implies v_q(B\') = v_q(2^{Pp}+1) = v_q(2^p+1) + v_q(P) = v_q(m_p) + v_q(P) \\implies R := \\prod_{q \\mid m_p} q^{v_q(B\')} \\le m_p P',

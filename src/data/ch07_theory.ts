@@ -203,7 +203,8 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     title: "Hermite's Identity",
     kind: 'Thm',
     stage: 'Thm',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'hermite-jumps',
     priority: 'essential',
     page: 250,
     bookFigure: 'Fig 7.2 · Hermite Jump Anatomy (n = 5, {x} = 0.70)',
@@ -563,6 +564,16 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'beatty-finish',
         chips: [{ text: '$C(N) - C(N-1) = 1 \\implies A \\sqcup B = \\mathbb{Z}_{>0}$', tone: 'gold', tag: 'beatty-finish' }],
+      },
+      {
+        label: '4. Rational counterexample (3/2, 3): collisions and gaps',
+        math: [
+          '\\alpha = \\frac{3}{2},\\; \\beta = 3 \\implies \\frac{1}{\\alpha} + \\frac{1}{\\beta} = 1, \\quad \\text{yet } A = \\{1, 3, 4, 6, 7, 9, \\dots\\},\\; B = \\{3, 6, 9, \\dots\\}',
+          'A \\cap B = 3\\mathbb{Z}_{>0} \\ne \\emptyset, \\qquad (A \\cup B)^c = \\{2, 5, 8, 11, \\dots\\} \\ne \\emptyset',
+        ],
+        note: 'Whenever $\\alpha, \\beta$ are rational satisfying $1/\\alpha + 1/\\beta = 1$, integers exist where both $N/\\alpha$ and $N/\\beta$ land on integers simultaneously, causing $C(N) - C(N-1)$ to jump by $2$ (a collision in $A \\cap B$) followed by $0$ (a missing gap)!',
+        tag: 'rational-trap',
+        chips: [{ text: 'Rational $\\implies$ collisions $3k$ & gaps $3k+2$', tone: 'red', tag: 'rational-trap' }],
       },
     ],
     altSolutions: [

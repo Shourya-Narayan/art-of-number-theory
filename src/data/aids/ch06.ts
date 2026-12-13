@@ -161,4 +161,213 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       explanation: '$\\varphi(15) = 8$, so by Symmetry Pairing the sum is $\\frac{1}{2} \\cdot 15 \\cdot 8 = 60$.',
     },
   },
+  '6/def-6.1': {
+    whyItWorks:
+      'Packaging divisor counts, divisor sums, and power sums into a single indexed family $\\sigma_k(n) = \\sum_{d \\mid n} d^k$ reveals common algebraic laws: setting $k = 0$ gives $\\tau(n)$, $k = 1$ gives $\\sigma(n)$, and $\\sigma(n)/n$ measures divisor density.',
+    toyExample: {
+      title: 'Compute τ(12), σ(12), and σ₋₁(12)',
+      setup: 'List all divisors of $12$: $\\{1, 2, 3, 4, 6, 12\\}$ and sum their powers:',
+      math: [
+        '\\tau(12) = \\sigma_0(12) = 6, \\qquad \\sigma(12) = 1 + 2 + 3 + 4 + 6 + 12 = 28',
+        '\\sigma_{-1}(12) = \\sum_{d \\mid 12} \\frac{1}{d} = \\frac{\\sigma(12)}{12} = \\frac{28}{12} = \\frac{7}{3}',
+      ],
+      result: 'Notice $\\sigma(12) = 28 > 24 = 2 \\cdot 12$, confirming $12$ is the smallest abundant number!',
+    },
+    quickCheck: {
+      question: 'What is the value of $\\sum_{d \\mid 10} \\frac{1}{d}$?',
+      options: ['$\\frac{9}{5}$', '$\\frac{18}{10}$ (both A and B)', '$\\frac{4}{10}$'],
+      answerIndex: 0,
+      explanation: 'Since $\\sum_{d \\mid n} 1/d = \\sigma(n)/n$ and $\\sigma(10) = 1 + 2 + 5 + 10 = 18$, the sum simplifies to $18/10 = 9/5$.',
+    },
+  },
+  '6/def-6.4': {
+    whyItWorks:
+      'Comparing $\\sigma(n)$ against $2n$ classifies numbers by divisor abundance, while Mersenne numbers $M_n = 2^n - 1$ and Fermat numbers $F_n = 2^{2^n} + 1$ form the twin algebraic scaffolds governing powers of $2$ inside $\\sigma(n)$.',
+    toyExample: {
+      title: 'Classify n = 6, 10, 12 and Check M₅, F₄',
+      setup: 'Compare $\\sigma(n)$ against $2n$ and check the prime boundary of $F_n$:',
+      math: [
+        '\\sigma(6) = 12 = 2(6)\\;(\\text{perfect}), \\quad \\sigma(10) = 18 < 20\\;(\\text{deficient}), \\quad \\sigma(12) = 28 > 24\\;(\\text{abundant})',
+        'M_5 = 2^5 - 1 = 31\\;(\\text{prime}), \\qquad F_5 = 2^{32} + 1 = 641 \\cdot 6700417\\;(\\text{composite})',
+      ],
+      result: 'Euler disproved Fermat’s conjecture that every $F_n$ is prime by spotting $641 \\mid F_5$!',
+    },
+    quickCheck: {
+      question: 'Which number is the smallest abundant positive integer?',
+      options: ['$6$', '$10$', '$12$'],
+      answerIndex: 2,
+      explanation: '$6$ is perfect ($\\sigma(6) = 12$), every prime power and $10$ are deficient, and $12$ has $\\sigma(12) = 28 > 24$.',
+    },
+  },
+  '6/lem-6.6': {
+    whyItWorks:
+      'Writing $2^{ab} - 1 = (2^a)^b - 1$ lets $(2^a - 1)$ divide every composite exponent, while the Euclidean algorithm on exponents mirrors polynomial remainders directly inside $\\gcd(2^a - 1, 2^b - 1) = 2^{\\gcd(a, b)} - 1$.',
+    toyExample: {
+      title: 'Find gcd(M₁₂, M₁₈) Instantly Without Expanding',
+      setup: 'Use Lemma 6.6(2) $\\gcd(M_a, M_b) = M_{\\gcd(a, b)}$:',
+      math: ['\\gcd(2^{12} - 1,\\; 2^{18} - 1) = 2^{\\gcd(12, 18)} - 1 = 2^6 - 1 = 63'],
+      result: 'Meanwhile for prime $p = 11$, every prime divisor $q \\mid 2^{11} - 1 = 2047$ satisfies $q \\equiv 1 \\pmod{22}$ ($q = 23 = 22 + 1$ and $89 = 4(22) + 1$)!',
+    },
+    quickCheck: {
+      question: 'Every prime divisor $q$ of $M_7 = 2^7 - 1$ must satisfy $q \\equiv 1 \\pmod{14}$ because:',
+      options: [
+        '$\\operatorname{ord}_q(2) = 7$ is odd and forces $7 \\mid (q - 1)$, plus $q$ is odd so $14 \\mid (q - 1)$',
+        '$2^7 - 1$ is divisible by $14$',
+        '$q$ must equal $7$',
+      ],
+      answerIndex: 0,
+      explanation: 'Since $2^7 \\equiv 1 \\pmod{q}$ and $2 \\not\\equiv 1$, the prime order $\\operatorname{ord}_q(2)$ must equal $7$, forcing $7 \\mid (q - 1)$ and oddness forces $14 \\mid (q - 1)$.',
+    },
+  },
+  '6/thm-6.7': {
+    whyItWorks:
+      'Because $F_k = x_k + 1$ with $x_{k+1} = x_k^2$, multiplying $(F_0 - 2)$ by $F_0 F_1 \\cdots F_{n-1}$ creates a literal telescoping difference of squares collapsing right down to $F_n - 2$, forcing any shared divisor to divide $2$ (impossible since $F_k$ is odd!).',
+    toyExample: {
+      title: 'Telescope F₀ · F₁ · F₂ = F₃ − 2 Live',
+      setup: 'Multiply the first three Fermat numbers $3 \\cdot 5 \\cdot 17$:',
+      math: ['F_0 F_1 F_2 = 3 \\cdot 5 \\cdot 17 = 255 = 257 - 2 = F_3 - 2'],
+      result: 'Adding $2$ to the product gives $F_3$, so no odd prime can ever divide both $F_3$ and an earlier $F_k$!',
+    },
+    quickCheck: {
+      question: 'Why does Goldbach’s identity $\\prod_{k=0}^{n-1} F_k = F_n - 2$ prove $\\gcd(F_m, F_n) = 1$ for $m < n$?',
+      options: [
+        'Because any common divisor divides both $F_m$ and $F_n$, hence divides $2$, yet every $F_k$ is odd',
+        'Because Fermat numbers are always prime',
+        'Because $F_n - F_m$ is always $1$',
+      ],
+      answerIndex: 0,
+      explanation: 'A common prime $p \\mid F_m$ divides $\\prod_{k=0}^{n-1} F_k = F_n - 2$, so $p \\mid F_n$ forces $p \\mid 2$, contradicting that all $F_k = 2^{2^k} + 1$ are odd!',
+    },
+  },
+  '6/def-6.8': {
+    whyItWorks:
+      'Factoring an integer $n = \\prod p_i^{e_i}$ splits it into pairwise coprime prime powers; a multiplicative function respects that orthogonal splitting, cutting an infinite problem over $\\mathbb{Z}_{>0}$ down to single-prime columns $p^e$.',
+    toyExample: {
+      title: 'Multiplicative vs. Completely Multiplicative Check',
+      setup: 'Compare $\\varphi$ (multiplicative only) against $\\operatorname{id}_2(n) = n^2$ (completely multiplicative):',
+      math: [
+        '\\varphi(4) = 2 \\neq 1 \\cdot 1 = \\varphi(2)\\varphi(2), \\qquad \\varphi(12) = \\varphi(4)\\varphi(3) = 2 \\cdot 2 = 4',
+        '\\operatorname{id}_2(2 \\cdot 2) = 16 = \\operatorname{id}_2(2)\\operatorname{id}_2(2)',
+      ],
+      result: 'Most classical functions ($\\tau, \\sigma, \\varphi, \\mu$) are multiplicative ONLY, whereas $n^k$ and Legendre symbols are completely multiplicative!',
+    },
+    quickCheck: {
+      question: 'If $f$ is non-zero and multiplicative, what MUST $f(1)$ equal?',
+      options: ['$0$', '$1$', 'Any constant'],
+      answerIndex: 1,
+      explanation: 'Pick $n$ with $f(n) \\neq 0$; since $\\gcd(n, 1) = 1$, $f(n) = f(n \\cdot 1) = f(n)f(1)$ cancels to force $f(1) = 1$.',
+    },
+  },
+  '6/thm-6.10': {
+    whyItWorks:
+      'Every fraction $k/n$ ($1 \\le k \\le n$) reduces uniquely to lowest terms $m/d$ with denominator $d \\mid n$ and $\\gcd(m, d) = 1$. Sorting all $n$ fractions into denominator buckets puts exactly $\\varphi(d)$ fractions in bucket $d$, so total count equals $n$!',
+    toyExample: {
+      title: 'Sort All 12 Fractions k/12 Into Reduced Buckets',
+      setup: 'Reduce $1/12, 2/12, \\dots, 12/12$ by lowest denominator $d \\mid 12$:',
+      math: [
+        'd=1:\\; \\tfrac{1}{1}\\;(1),\\; d=2:\\; \\tfrac{1}{2}\\;(1),\\; d=3:\\; \\tfrac{1}{3},\\tfrac{2}{3}\\;(2),\\; d=4:\\; \\tfrac{1}{4},\\tfrac{3}{4}\\;(2),\\; d=6:\\; \\tfrac{1}{6},\\tfrac{5}{6}\\;(2),\\; d=12:\\; \\tfrac{1}{12},\\tfrac{5}{12},\\tfrac{7}{12},\\tfrac{11}{12}\\;(4)',
+        '1 + 1 + 2 + 2 + 2 + 4 = 12',
+      ],
+      result: 'No fraction is lost or duplicated, so $\\sum_{d \\mid n} \\varphi(d) = n$ is a literal bijection!',
+    },
+    quickCheck: {
+      question: 'In the reduced-fraction partition of $\\{1/20, 2/20, \\dots, 20/20\\}$, how many fractions land in the denominator-$5$ bucket?',
+      options: ['$\\varphi(4) = 2$', '$\\varphi(5) = 4$', '$5$'],
+      answerIndex: 1,
+      explanation: 'Reduced fractions with denominator $5$ are $\\frac{1}{5}, \\frac{2}{5}, \\frac{3}{5}, \\frac{4}{5}$, i.e. $\\varphi(5) = 4$ fractions (coming from $4/20, 8/20, 12/20, 16/20$).',
+    },
+  },
+  '6/def-6.11': {
+    whyItWorks:
+      'Dirichlet convolution $(f * g)(n) = \\sum_{d \\mid n} f(d)g(n/d)$ encodes multiplying formal Dirichlet series $\\sum f(n)n^{-s} \\cdot \\sum g(n)n^{-s}$, turning divisor-sum identities into clean algebraic multiplication.',
+    toyExample: {
+      title: 'Compute (id * 1)(6) Directly from Divisors',
+      setup: 'Evaluate $\\sum_{d \\mid 6} \\operatorname{id}(d)\\,\\mathbf{1}(6/d) = \\sum_{d \\mid 6} d$:',
+      math: ['(\\operatorname{id} * \\mathbf{1})(6) = 1 + 2 + 3 + 6 = 12 = \\sigma(6)'],
+      result: 'Convolving ANY function $f$ with $\\mathbf{1}$ simply takes its divisor summatory function $F(n) = \\sum_{d \\mid n} f(d)$!',
+    },
+    quickCheck: {
+      question: 'Which arithmetic function serves as the multiplicative identity $\\varepsilon$ under Dirichlet convolution $*$, so that $f * \\varepsilon = f$?',
+      options: ['The constant function $\\mathbf{1}(n) = 1$', '$\\varepsilon(1) = 1$ and $\\varepsilon(n) = 0$ for $n > 1$', '$\\operatorname{id}(n) = n$'],
+      answerIndex: 1,
+      explanation: 'In $(f * \\varepsilon)(n) = \\sum_{d \\mid n} f(d)\\varepsilon(n/d)$, only the $d = n$ term survives when $\\varepsilon(1) = 1$ and $\\varepsilon(>1) = 0$.',
+    },
+  },
+  '6/thm-6.12': {
+    whyItWorks:
+      'Symmetry of $(a, b) \\leftrightarrow (b, a)$ gives commutativity, triple sums $(abc = n)$ give associativity, and $(f * f^{-1})(n) = 0$ solves recursively for $f^{-1}(n) = -\\frac{1}{f(1)} \\sum_{d \\mid n, d < n} f(n/d)f^{-1}(d)$ whenever $f(1) \\neq 0$!',
+    toyExample: {
+      title: 'Compute the Dirichlet Inverse of id(n) = n on n = 1, 2, 6',
+      setup: 'Using $\\operatorname{id}^{-1}(1) = 1$ and the recursive inverse formula:',
+      math: [
+        'n = p:\\; \\operatorname{id}(p)\\operatorname{id}^{-1}(1) + \\operatorname{id}(1)\\operatorname{id}^{-1}(p) = 0 \\implies \\operatorname{id}^{-1}(p) = -p',
+        '\\text{Wait even cleaner: } \\operatorname{id} \\text{ is completely multiplicative, so } \\operatorname{id}^{-1}(n) = \\mu(n)\\,n',
+      ],
+      result: 'Check $n = 6$: $(\\operatorname{id} * (\\mu\\cdot\\operatorname{id}))(6) = 1(6) + 2(-3) + 3(-2) + 6(1) = 0 = \\varepsilon(6)$!',
+    },
+    quickCheck: {
+      question: 'When does an arithmetic function $f$ possess a Dirichlet inverse $f^{-1}$ satisfying $f * f^{-1} = \\varepsilon$?',
+      options: [
+        'Always, for every arithmetic function',
+        'If and only if $f(1) \\neq 0$',
+        'Only if $f$ is multiplicative',
+      ],
+      answerIndex: 1,
+      explanation: 'At $n = 1$, $(f * f^{-1})(1) = f(1)f^{-1}(1) = 1$ requires $f(1) \\neq 0$, and then strong induction uniquely defines $f^{-1}(n)$ for all $n \\ge 2$.',
+    },
+  },
+  '6/def-6.13': {
+    whyItWorks:
+      'Defining $\\mu(p) = -1$ and $\\mu(p^e) = 0$ ($e \\ge 2$) gives the exact Inclusion-Exclusion sign $(-1)^r$ over square-free combinations of distinct primes dividing $n$, ignoring prime-power duplicates.',
+    toyExample: {
+      title: 'Evaluate μ(n) Across Square-Free and Square-Hit Inputs',
+      setup: 'Count distinct primes only when every exponent is $1$:',
+      math: [
+        '\\mu(1) = +1, \\quad \\mu(6) = \\mu(2 \\cdot 3) = (-1)^2 = +1, \\quad \\mu(30) = \\mu(2 \\cdot 3 \\cdot 5) = (-1)^3 = -1',
+        '\\mu(12) = \\mu(2^2 \\cdot 3) = 0 \\quad (\\text{since } 2^2 \\mid 12)',
+      ],
+      result: 'Only square-free divisors ever carry non-zero Möbius weights $\\pm 1$!',
+    },
+    quickCheck: {
+      question: 'What is $\\mu(210)$? ($210 = 2 \\cdot 3 \\cdot 5 \\cdot 7$.)',
+      options: ['$+1$', '$-1$', '$0$'],
+      answerIndex: 0,
+      explanation: '$210$ is a product of $r = 4$ distinct primes (square-free), so $\\mu(210) = (-1)^4 = +1$.',
+    },
+  },
+  '6/lem-6.14': {
+    whyItWorks:
+      'Every non-zero term $\\mu(d)$ uses only subsets of the $r = \\omega(n)$ distinct prime divisors of $n$, collapsing $\\sum_{d \\mid n} \\mu(d)$ into the binomial sum $\\sum_{j=0}^r \\binom{r}{j}(-1)^j = (1 - 1)^r = 0$ for $r \\ge 1$!',
+    toyExample: {
+      title: 'Binomial Cancellation on n = 36 = 2² · 3²',
+      setup: 'Drop divisors with $2^2$ or $3^2$, keeping only subsets of $\\{2, 3\\}$:',
+      math: ['\\sum_{d \\mid 36} \\mu(d) = \\mu(1) + \\mu(2) + \\mu(3) + \\mu(6) = 1 - 1 - 1 + 1 = (1 - 1)^2 = 0'],
+      result: 'All $9$ divisors collapse to the $4$ square-free corners $\\{1, 2, 3, 6\\}$, canceling identically!',
+    },
+    quickCheck: {
+      question: 'What is $\\sum_{d \\mid n} \\mu(d)$ when $n = 2^5 \\cdot 3^4 \\cdot 7^2$?',
+      options: ['$1$', '$-1$', '$0$'],
+      answerIndex: 2,
+      explanation: 'For EVERY integer $n > 1$, $\\sum_{d \\mid n} \\mu(d) = \\varepsilon(n) = 0$ (here $(1 - 1)^3 = 0$).',
+    },
+  },
+  '6/thm-6.16': {
+    whyItWorks:
+      'Writing $\\tau = \\mathbf{1} * \\mathbf{1}$, $\\sigma_k = \\operatorname{id}_k * \\mathbf{1}$, and $\\varphi * \\mathbf{1} = \\operatorname{id}$ lets you invert ANY divisor-sum law simply by convolving with $\\mu = \\mathbf{1}^{-1}$, AND combine them: $\\varphi * \\tau = (\\operatorname{id} * \\mu) * (\\mathbf{1} * \\mathbf{1}) = \\operatorname{id} * \\mathbf{1} = \\sigma$!',
+    toyExample: {
+      title: 'Check (φ * τ)(6) = σ(6) and φ(10) = ∑ μ(d)(10/d)',
+      setup: 'Verify both ring identities directly on small integers:',
+      math: [
+        '(\\varphi * \\tau)(6) = \\varphi(1)\\tau(6) + \\varphi(2)\\tau(3) + \\varphi(3)\\tau(2) + \\varphi(6)\\tau(1) = 4 + 2 + 4 + 2 = 12 = \\sigma(6)',
+        '\\varphi(10) = \\mu(1)\\cdot 10 + \\mu(2)\\cdot 5 + \\mu(5)\\cdot 2 + \\mu(10)\\cdot 1 = 10 - 5 - 2 + 1 = 4',
+      ],
+      result: 'Dirichlet ring algebra turns tedious divisor identities into 1-line cancellations!',
+    },
+    quickCheck: {
+      question: 'Using associative ring algebra on $\\varphi = \\operatorname{id} * \\mu$ and $\\tau = \\mathbf{1} * \\mathbf{1}$, what does $(\\varphi * \\tau)(n)$ ALWAYS equal?',
+      options: ['$n\\,\\tau(n)$', '$\\sigma(n)$', '$\\varphi(n)^2$'],
+      answerIndex: 1,
+      explanation: '$\\varphi * \\tau = (\\operatorname{id} * \\mu) * (\\mathbf{1} * \\mathbf{1}) = \\operatorname{id} * (\\mu * \\mathbf{1}) * \\mathbf{1} = \\operatorname{id} * \\mathbf{1} = \\sigma$!',
+    },
+  },
 };

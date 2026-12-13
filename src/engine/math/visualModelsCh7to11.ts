@@ -458,3 +458,128 @@ export function computePrimitiveRootCycle(p: number, g: number): {
     isPrimitiveRoot: powers.length === p - 1,
   };
 }
+
+/** Ch. 7 (Thm 7.5 · Fig 7.2): Hermite Jump Anatomy */
+export interface HermiteShiftTerm {
+  k: number;
+  offset: number;
+  shiftedVal: number;
+  jumpsOne: boolean;
+  termFloor: 0 | 1;
+}
+
+export function computeHermiteJumps(
+  nIn: number,
+  xIn: number
+): {
+  n: number;
+  x: number;
+  floorX: number;
+  fracX: number;
+  binJ: number;
+  terms: HermiteShiftTerm[];
+  lhsSum: number;
+  rhsFloor: number;
+} {
+  const n = Math.max(2, Math.min(12, Math.round(nIn)));
+  const x = xIn;
+  const floorX = Math.floor(x);
+  const fracX = x - floorX;
+  const eps = 1e-10;
+  const binJ = Math.min(n - 1, Math.max(0, Math.floor(n * fracX + eps)));
+
+  const terms: HermiteShiftTerm[] = [];
+  let lhsSum = 0;
+  for (let k = 0; k < n; k++) {
+    const offset = k / n;
+    const shifted = fracX + offset;
+    const termFloor: 0 | 1 = shifted + eps >= 1 ? 1 : 0;
+    terms.push({
+      k,
+      offset,
+      shiftedVal: shifted,
+      jumpsOne: termFloor === 1,
+      termFloor,
+    });
+    lhsSum += floorX + termFloor;
+  }
+
+  return {
+    n,
+    x,
+    floorX,
+    fracX,
+    binJ,
+    terms,
+    lhsSum,
+    rhsFloor: Math.floor(n * x + eps),
+  };
+}
+
+/** Ch. 7 (L2.1 · Fig 7.7 · CMI 2017 B4): Two-Step Offset Descent f(n) = n + floor(sqrt(n)) */
+export interface OffsetDescentNode {
+  step: number;
+  val: number;
+  k: number;
+  blockLo: number;
+  blockHi: number;
+  zone: 'square' | 'lower' | 'upper';
+  offset: number; // r (0..k) for lower/square, t (1..k) for upper
+  nextVal: number | null;
+}
+
+export function computeOffsetFloorDescent(startNIn: number): {
+  startN: number;
+  nodes: OffsetDescentNode[];
+  hitSquare: number;
+  stepsToSquare: number;
+} {
+  let cur = Math.max(1, Math.min(500, Math.round(startNIn)));
+  const nodes: OffsetDescentNode[] = [];
+
+  for (let step = 0; step < 60; step++) {
+    const k = Math.floor(Math.sqrt(cur));
+    const sq = k * k;
+    const blockHi = (k + 1) * (k + 1) - 1;
+    if (cur === sq) {
+      nodes.push({
+        step,
+        val: cur,
+        k,
+        blockLo: sq,
+        blockHi,
+        zone: 'square',
+        offset: 0,
+        nextVal: null,
+      });
+      return {
+        startN: Math.max(1, Math.min(500, Math.round(startNIn))),
+        nodes,
+        hitSquare: cur,
+        stepsToSquare: step,
+      };
+    }
+    const diff = cur - sq;
+    const zone: 'lower' | 'upper' = diff <= k ? 'lower' : 'upper';
+    const offset = diff <= k ? diff : diff - k;
+    const nextVal = cur + k;
+    nodes.push({
+      step,
+      val: cur,
+      k,
+      blockLo: sq,
+      blockHi,
+      zone,
+      offset,
+      nextVal,
+    });
+    cur = nextVal;
+  }
+
+  return {
+    startN: Math.max(1, Math.min(500, Math.round(startNIn))),
+    nodes,
+    hitSquare: cur,
+    stepsToSquare: nodes.length,
+  };
+}

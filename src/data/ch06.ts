@@ -6,8 +6,13 @@ import { CH06_PROBLEM_ITEMS } from './ch06_problems';
 
 /**
  * Chapter 6: Multiplicative Functions, Divisor Sums, Dirichlet Convolution & Möbius Inversion
- * Complete 44-item catalog (1 Bridge + 17 Def/Thm/Lem + 7 WE + 5 L1 + 9 L2 [6 ISI/CMI PYQs] + 5 L3).
- * Source: ch06.pdf (original book PDF pages 209–244).
+ * Complete verified syllabus (46 items: 2 Bridges + 44 core items):
+ * - 2 Foundation Bridges (bridge-6.0..bridge-6.1)
+ * - 18 Def / Thm / Lem (Thm 6.9 -> `divisor-tensor`, Thm 6.10 -> `totient-buckets`, Thm 6.15 -> `hasse-divisors`)
+ * - 7 Worked Examples (we-6.19..we-6.25)
+ * - 5 Level 1 Problems (l1.1..l1.5)
+ * - 9 Level 2 Problems (l2.1..l2.9, including 6 official ISI/CMI PYQs)
+ * - 5 Level 3 Olympiad Problems (l3.1..l3.5)
  */
 export const CH06_ITEMS: ProofItemData[] = [
   ...CH06_BRIDGES,
