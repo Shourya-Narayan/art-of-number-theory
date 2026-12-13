@@ -4,7 +4,7 @@ Follow the operating rules in `AGENTS.md` and the architecture map in `ARCHITECT
 
 ## Fast Commands
 
-- `npm run ai:inspect -- --summary`: Totals, chapter list, and all 52 live proof locations.
+- `npm run ai:inspect -- --summary`: Totals, chapter list, and all 56 live proof locations.
 - `npm run ai:inspect -- --show <query>`: Inspect an item and get exact `file:start-end` ranges.
 - `npm run ai:inspect -- --files`: Complete module map with line counts.
 - `npm run test:fast`: Fast non-KaTeX unit tests (<1s).

@@ -795,17 +795,41 @@ test('Chapter 10 complete inventory: 49/49 verified items (2 Bridges + 21 Def/Th
         !/[$\\]|_\{|_[a-zA-Z0-9\u0370-\u03ff]/.test(st.label),
         `Raw LaTeX or underscore in step label on ${item.id}: "${st.label}"`
       );
+      assert.ok(st.note.trim().length >= 40, `Thin step note on ch10/${item.id}: "${st.label}"`);
+    }
+    if (item.mode === 'live') {
+      const mod = await loadRenderer(item);
+      assert.ok(mod, `Missing live ProofModule on ch10/${item.id}`);
+      assert.equal(item.steps.length, mod.steps.length, `Split step mismatch on ch10/${item.id}`);
+      for (const mst of mod.steps) {
+        assert.ok(!/[$\\]|_\{|_[a-zA-Z0-9\u0370-\u03ff]/.test(mst.label), `Bad canvas step label on ${mod.id}: "${mst.label}"`);
+      }
+    }
+    if (item.kind === 'Def' || item.kind === 'Thm' || item.kind === 'Lem') {
+      const { item: resolved } = await loadProof(item);
+      assert.ok(resolved.whyItWorks && resolved.toyExample && resolved.quickCheck, `Missing LEARNING_AIDS fields on ch10/${item.id}`);
+    } else if (item.kind === 'Bridge') {
+      const { item: resolved } = await loadProof(item);
+      assert.ok(resolved.whyItWorks, `Missing whyItWorks on ch10/${item.id}`);
     }
     for (const alt of item.altSolutions || []) {
       assert.ok(alt.title && alt.title.trim().length > 0, `Missing altSolutions title on ${item.id}`);
     }
   }
 
-  // Verify LIVE canvas link on Thm 10.11 (finite-diff) and legacy deep link resolution
+  // Verify LIVE canvas links on Thm 10.5 (poly-div-orbit), Thm 10.11 (finite-diff), and Thm 10.15 (eisenstein-newton)
+  const thm105 = CH10_ITEMS.find((it) => it.id === 'thm-10.5');
   const thm1011 = CH10_ITEMS.find((it) => it.id === 'thm-10.11');
+  const thm1015 = CH10_ITEMS.find((it) => it.id === 'thm-10.15');
+  assert.ok(thm105 && thm105.mode === 'live' && thm105.liveModuleId === 'poly-div-orbit');
   assert.ok(thm1011 && thm1011.mode === 'live' && thm1011.liveModuleId === 'finite-diff');
+  assert.ok(thm1015 && thm1015.mode === 'live' && thm1015.liveModuleId === 'eisenstein-newton');
+  assert.ok(await loadRenderer(thm105));
   assert.ok(await loadRenderer(thm1011));
+  assert.ok(await loadRenderer(thm1015));
+  assert.equal(resolveProofItem(10, 'poly-div-orbit')?.id, 'thm-10.5');
   assert.equal(resolveProofItem(10, 'finite-diff')?.id, 'thm-10.11');
+  assert.equal(resolveProofItem(10, 'eisenstein-newton')?.id, 'thm-10.15');
 
   // Verify cross-chapter disambiguation for shared problem IDs across Ch.1-Ch.10
   assert.equal(resolveProofItem(10, 'l2.1')?.source, 'ISI UGB 2019, Q7');
@@ -853,6 +877,22 @@ test('Chapter 11 complete inventory: 64/64 verified items (2 Bridges + 16 Def/Th
         !/[$\\]|_\{|_[a-zA-Z0-9\u0370-\u03ff]/.test(st.label),
         `Raw LaTeX or underscore in step label on ${item.id}: "${st.label}"`
       );
+      assert.ok(st.note.trim().length >= 40, `Thin step note on ch11/${item.id}: "${st.label}"`);
+    }
+    if (item.mode === 'live') {
+      const mod = await loadRenderer(item);
+      assert.ok(mod, `Missing live ProofModule on ch11/${item.id}`);
+      assert.equal(item.steps.length, mod.steps.length, `Split step mismatch on ch11/${item.id}`);
+      for (const mst of mod.steps) {
+        assert.ok(!/[$\\]|_\{|_[a-zA-Z0-9\u0370-\u03ff]/.test(mst.label), `Bad canvas step label on ${mod.id}: "${mst.label}"`);
+      }
+    }
+    if (item.kind === 'Def' || item.kind === 'Thm' || item.kind === 'Lem') {
+      const { item: resolved } = await loadProof(item);
+      assert.ok(resolved.whyItWorks && resolved.toyExample && resolved.quickCheck, `Missing LEARNING_AIDS fields on ch11/${item.id}`);
+    } else if (item.kind === 'Bridge') {
+      const { item: resolved } = await loadProof(item);
+      assert.ok(resolved.whyItWorks, `Missing whyItWorks on ch11/${item.id}`);
     }
     for (const alt of item.altSolutions || []) {
       assert.ok(alt.title && alt.title.trim().length > 0, `Missing altSolutions title on ${item.id}`);
@@ -862,11 +902,23 @@ test('Chapter 11 complete inventory: 64/64 verified items (2 Bridges + 16 Def/Th
     }
   }
 
-  // Verify LIVE canvas link on Thm 11.11 (vieta-jumping) and legacy deep link resolution
+  // Verify LIVE canvas links on Thm 11.4, Thm 11.9, Thm 11.11, and Thm 11.15
+  const thm114 = CH11_ITEMS.find((it) => it.id === 'thm-11.4');
+  const thm119 = CH11_ITEMS.find((it) => it.id === 'thm-11.9');
   const thm1111 = CH11_ITEMS.find((it) => it.id === 'thm-11.11');
+  const thm1115 = CH11_ITEMS.find((it) => it.id === 'thm-11.15');
+  assert.ok(thm114 && thm114.mode === 'live' && thm114.liveModuleId === 'square-squeezing');
+  assert.ok(thm119 && thm119.mode === 'live' && thm119.liveModuleId === 'fermat-descent');
   assert.ok(thm1111 && thm1111.mode === 'live' && thm1111.liveModuleId === 'vieta-jumping');
+  assert.ok(thm1115 && thm1115.mode === 'live' && thm1115.liveModuleId === 'pell-hyperbola');
+  assert.ok(await loadRenderer(thm114));
+  assert.ok(await loadRenderer(thm119));
   assert.ok(await loadRenderer(thm1111));
+  assert.ok(await loadRenderer(thm1115));
+  assert.equal(resolveProofItem(11, 'square-squeezing')?.id, 'thm-11.4');
+  assert.equal(resolveProofItem(11, 'fermat-descent')?.id, 'thm-11.9');
   assert.equal(resolveProofItem(11, 'vieta-jumping')?.id, 'thm-11.11');
+  assert.equal(resolveProofItem(11, 'pell-hyperbola')?.id, 'thm-11.15');
 
   // Verify Alternative Solution present on WE 11.19
   const we1119 = CH11_ITEMS.find((x) => x.id === 'we-11.19');
@@ -1025,7 +1077,7 @@ test('Chapter 12 Exam Command Center: 10/10 formula cards, 36/36 signals, 101 IS
   }
 });
 
-test('Upgraded 12-chapter catalogIndex: 52 LIVE proofs, 20 Bridges, 531 items, zero stubs, dotted + legacy deep-link resolution', async () => {
+test('Upgraded 12-chapter catalogIndex: 56 LIVE proofs, 20 Bridges, 531 items, zero stubs, dotted + legacy deep-link resolution', async () => {
   assert.equal(CHAPTER_METAS.length, 12);
   assert.equal(ALL_PROOF_ITEMS.length, 531);
   const allBridges = ALL_PROOF_ITEMS.filter((it) => it.kind === 'Bridge');
@@ -1034,8 +1086,8 @@ test('Upgraded 12-chapter catalogIndex: 52 LIVE proofs, 20 Bridges, 531 items, z
     assert.ok(b.whyItWorks && b.whyItWorks.trim().length > 40, `Expected whyItWorks on ${b.id}`);
   }
   const liveModules = await Promise.all(LIVE_PROOF_ITEMS.map(loadRenderer));
-  assert.equal(new Set(liveModules.map((proof) => proof?.id)).size, 52);
-  assert.equal(LIVE_PROOF_ITEMS.length, 52);
+  assert.equal(new Set(liveModules.map((proof) => proof?.id)).size, 56);
+  assert.equal(LIVE_PROOF_ITEMS.length, 56);
   for (const mod of liveModules) {
     assert.ok(mod && mod.title.length <= 38, `Live ProofModule title exceeds 38 chars on ${mod?.id}: "${mod?.title}"`);
   }
@@ -1078,7 +1130,11 @@ test('Upgraded 12-chapter catalogIndex: 52 LIVE proofs, 20 Bridges, 531 items, z
     [8, 'thm-8.9', 'lte-tower'],
     [9, 'thm-9.8', 'primitive-root-cycle'],
     [9, 'lem-9.17', 'thue-pigeonhole'],
+    [10, 'thm-10.5', 'poly-div-orbit'],
     [10, 'thm-10.11', 'finite-diff'],
+    [10, 'thm-10.15', 'eisenstein-newton'],
+    [11, 'thm-11.4', 'square-squeezing'],
+    [11, 'thm-11.9', 'fermat-descent'],
     [11, 'thm-11.15', 'pell-hyperbola'],
   ];
   for (const [ch, itemId, modId] of upgradedTargets) {
@@ -1099,7 +1155,7 @@ test('Upgraded 12-chapter catalogIndex: 52 LIVE proofs, 20 Bridges, 531 items, z
 });
 
 test('Upgraded 11-filter Atlas search indexes badge, title, source, statement, keyIdea, whyItWorks, and takeaway', () => {
-  assert.equal(filterProofItems(ALL_PROOF_ITEMS, '', 'LIVE', atlasSearch).length, 52);
+  assert.equal(filterProofItems(ALL_PROOF_ITEMS, '', 'LIVE', atlasSearch).length, 56);
   const bridgeFiltered = filterProofItems(ALL_PROOF_ITEMS, '', 'Bridge', atlasSearch);
   assert.equal(bridgeFiltered.length, 20);
   assert.ok(bridgeFiltered.every((it) => it.kind === 'Bridge'));

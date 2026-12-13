@@ -15,12 +15,14 @@ import {
   computeDivisorInvolutionGrid,
   computeDivisorTelescope,
   computeDivisorTensor,
+  computeEisensteinNewtonPolygon,
   computeEisensteinQR,
   computeEqualSetsMap,
   computeEuclidPrimorial,
   computeEuclidTiling,
   computeEulerLasso,
   computeEulerPowerTower,
+  computeFermatDescentStep,
   computeFiniteDiffRows,
   computeFrobenius,
   computeGaussLattice,
@@ -44,9 +46,11 @@ import {
   computePandigitalBlocks,
   computePanelLayout,
   computePellLadder,
+  computePolyDivOrbit,
   computePrimitiveRootCycle,
   computeQrMirrorSymmetry,
   computeRepeatingBlock6,
+  computeSquareSqueezing,
   computeThueGrid,
   computeTotientBuckets,
   computeUltrametricOddHarmonic,
@@ -777,4 +781,62 @@ test('Ch.8 & Ch.9 helpers: ultrametric unique min, Zsigmondy chart, QR mirror sy
   assert.equal(g13_2.isExactPermutation, true);
   assert.equal(g13_2.overshootCount, 3);
   assert.equal(g13_2.legendreSymbol, -1); // (2/13) = -1
+});
+
+test('Chapters 10-11 visual models: PolyDivOrbit, EisensteinNewton, SquareSqueezing, FermatDescent', () => {
+  // 1. Cycle Length <= 2 for Integer Polynomial Orbits (Thm 10.5, Fig 10.1)
+  const c2 = computePolyDivOrbit(2, 3);
+  assert.equal(c2.realizable, true);
+  assert.equal(c2.collisionIdx, null);
+  assert.equal(c2.realizingSum, 5); // a_1=1, a_2=4 -> P(X) = 5 - X swaps (1, 4)
+
+  const c3 = computePolyDivOrbit(3, 2);
+  assert.equal(c3.realizable, false);
+  assert.equal(c3.collisionIdx, 2);
+  assert.equal(c3.flippedVertices[0], c3.flippedVertices[2]);
+  assert.equal(c3.telescopingGap, 6);
+
+  // 2. Eisenstein Criterion & Newton Polygon (Thm 10.15, Fig 10.4)
+  const e0 = computeEisensteinNewtonPolygon(0); // p=3, X^4 + 6X^3 + 12X^2 + 18X + 6
+  assert.equal(e0.eisensteinValid, true);
+  assert.deepEqual(e0.hull, [
+    { deg: 0, vp: 1 },
+    { deg: 4, vp: 0 },
+  ]);
+
+  const eFail = computeEisensteinNewtonPolygon(3); // X^4 + 4 at p=2 -> v_2(4)=2
+  assert.equal(eFail.eisensteinValid, false);
+  assert.deepEqual(eFail.hull, [
+    { deg: 0, vp: 2 },
+    { deg: 4, vp: 0 },
+  ]);
+
+  const eGap = computeEisensteinNewtonPolygon(4); // X^5 + 2X + 2 at p=2 (missing terms ok)
+  assert.equal(eGap.eisensteinValid, true);
+  assert.equal(eGap.points[2].vp, null);
+
+  // 3. Polynomial Square-Squeezing (Thm 11.4, Fig 11.2)
+  const sq0At0 = computeSquareSqueezing(0, 0);
+  assert.equal(sq0At0.isExactSquare, true);
+  assert.equal(sq0At0.pVal, 1);
+
+  const sq0At3 = computeSquareSqueezing(0, 3);
+  assert.equal(sq0At3.isStrictlySqueezed, true);
+  assert.equal(sq0At3.isExactSquare, false);
+
+  const sqParityOdd = computeSquareSqueezing(1, 3); // n^4+n^3+2n^2+n+1 at n=3 -> 130 between 11^2 and 12^2
+  assert.equal(sqParityOdd.parity, 'odd');
+  assert.equal(sqParityOdd.pVal, 130);
+  assert.equal(sqParityOdd.qSq, 121);
+  assert.equal(sqParityOdd.qNextSq, 144);
+  assert.equal(sqParityOdd.isStrictlySqueezed, true);
+
+  // 4. Fermat's Last Theorem n=4 Descent Stage (Thm 11.9, Fig 11.3)
+  const fd0 = computeFermatDescentStep(0); // (p,q)=(4,3) -> s=25=5^2, t=24, y0=7, z0=1201
+  assert.equal(fd0.s, 25);
+  assert.equal(fd0.z0, 1201);
+  assert.equal(fd0.pIsSquare, true);
+  assert.equal(fd0.sIsSquare, true);
+  assert.equal(fd0.qIsSquare, false);
+  assert.ok(fd0.z1UpperBound < fd0.z0);
 });
