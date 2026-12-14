@@ -46,7 +46,10 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever $\\operatorname{ord}_p(a) = 2k$ for a prime $p$, the half-power $a^k$ is locked at $-1 \\pmod{p}$; a move that fails for composite moduli such as $\\operatorname{ord}_{15}(4) = 2$ where $4^1 \\not\\equiv -1 \\pmod{15}$.',
-    refs: ['def-9.1', 'thm-9.2'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.1' },
+      { kind: 'requires', target: '9/thm-9.2' },
+    ],
   },
   {
     id: 'l1.2',
@@ -89,7 +92,10 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Notice why $p > 3$ matters: for $p = 3$, the unique primitive root is $2 \\equiv -1 \\not\\equiv 1 \\pmod{3}$, whereas for every $p > 3$, $\\operatorname{ord}_p(g) = p - 1 \\ge 4$ excludes $g \\equiv g^{-1}$ and pairs all generators into $g \\cdot g^{-1} \\equiv 1$.',
-    refs: ['thm-9.2', 'thm-9.8'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.2' },
+      { kind: 'requires', target: '9/thm-9.8' },
+    ],
   },
   {
     id: 'l1.3',
@@ -136,7 +142,11 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Before flipping $\\left(\\frac{a}{p}\\right)$, reduce $a \\bmod p$ to pull out small factors like $-2$ (turning $71$ into $-2 \\bmod 73$), and solve $ax^2 + bx + c \\equiv 0 \\pmod{p}$ ($p \\nmid 2a$) by scaling by $4a$ to test $\\left(\\frac{b^2 - 4ac}{p}\\right)$.',
-    refs: ['thm-9.12', 'thm-9.14', 'thm-9.15', 'we-9.25'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.12' },
+      { kind: 'requires', target: '9/thm-9.14' },
+      { kind: 'requires', target: '9/thm-9.15' },
+    ],
   },
   {
     id: 'l1.4',
@@ -179,7 +189,11 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When solving $x^2 + y^2 = n$ explicitly, strip every $q^2$ ($q \\equiv 3 \\pmod{4}$) by Theorem 9.16, and reduce $x^2 + y^2 = 2p$ to $a^2 + b^2 = p$ via $(a, b) = (\\frac{y + x}{2}, \\frac{y - x}{2})$!',
-    refs: ['thm-9.16', 'thm-9.18', 'l2.5'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.16' },
+      { kind: 'requires', target: '9/thm-9.18' },
+      { kind: 'motivates', target: '9/l2.5' },
+    ],
   },
   {
     id: 'l1.5',
@@ -232,7 +246,11 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Keep the $p = 7$ table in your head as a miniature laboratory: orders divide $p - 1$, primitive roots sit at $\\gcd(k, p - 1) = 1$, and QRs are simply the even powers of any primitive root.',
-    refs: ['bridge-9.0', 'def-9.1', 'thm-9.2', 'thm-9.8'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.1' },
+      { kind: 'requires', target: '9/thm-9.2' },
+      { kind: 'requires', target: '9/thm-9.8' },
+    ],
   },
 
   // ===================== LEVEL 2: ISI / CMI PYQs (5) =====================
@@ -281,7 +299,9 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In any dynamical system $f^{(n)}(z) = z$ where solutions are partitioned by minimal period $d \\mid n$, first count ALL solutions to $f^{(m)}(z) = z$ ($\\sum_{d \\mid m} N(d)$), then isolate $N(n)$ via Möbius inversion / Inclusion–Exclusion over prime factors of $n$.',
-    refs: ['thm-9.2'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.2' },
+    ],
   },
   {
     id: 'l2.2',
@@ -325,7 +345,11 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Odd quadratics $ax^2 + bx + c$ ($a, b, c$ odd) ALWAYS satisfy $\\Delta = b^2 - 4ac \\equiv 1 - 4 \\equiv 5 \\pmod{8}$, which is never a square modulo $8$; an instant zero-rational-root obstruction!',
-    refs: ['thm-9.14'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.14' },
+      { kind: 'motivates', target: '9/l2.3' },
+      { kind: 'motivates', target: '9/l2.4' },
+    ],
   },
   {
     id: 'l2.3',
@@ -368,7 +392,9 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For base-$10$ square obstructions ending in trailing zeros, compare $v_2(m)$ against $v_5(m)$ instead of manually dividing out $10^{2s}$: any tail parity clash $v_2(r) \\not\\equiv v_5(r) \\pmod{2}$ kills squareness immediately.',
-    refs: ['l2.2'],
+    relations: [
+      { kind: 'motivates', target: '9/l2.4' },
+    ],
   },
   {
     id: 'l2.4',
@@ -413,7 +439,6 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Writing an odd square as $(2k + 1)^2 = 8 \\cdot \\frac{k(k + 1)}{2} + 1$ converts $8n + 1$ being a perfect square into $2n = k(k + 1)$, and consecutive integers $k(k + 1)$ ($k \\ge 1$) are trapped strictly between $k^2$ and $(k + 1)^2$.',
-    refs: ['l2.2', 'l2.3'],
   },
   {
     id: 'l2.5',
@@ -456,7 +481,9 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Before factoring $n$ in $x^2 + y^2 = n$, always check $n \\bmod 4$ first: $n \\equiv 3 \\pmod{4}$ kills integer solutions in one line.',
-    refs: ['thm-9.18', 'l1.4'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.18' },
+    ],
   },
 
   // ===================== LEVEL 3: OLYMPIAD EXTENSIONS (5) =====================
@@ -502,7 +529,9 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The "smallest prime divisor $p \\mid n$" trick makes $\\gcd(n, p - 1) = 1$ automatically, collapsing $\\operatorname{ord}_p(a) \\mid \\gcd(n, p - 1)$ to $1$ (or $\\gcd(2n, p - 1)$ to $2$) in two lines!',
-    refs: ['thm-9.2', 'we-9.22'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.2' },
+    ],
   },
   {
     id: 'l3.2',
@@ -544,7 +573,11 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Notice that $a^{2^k} + 1 = \\Phi_{2^{k+1}}(a)$: evaluating cyclotomic polynomials on $2\\prod p_i$ gives elementary Euclid-style proofs of infinitely many primes $\\equiv 1 \\pmod{2^{k+1}}$ for all $k \\ge 0$.',
-    refs: ['thm-9.2', 'thm-9.4', 'we-9.23', 'we-9.24'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.2' },
+      { kind: 'generalizes', target: '9/we-9.23' },
+      { kind: 'generalizes', target: '9/we-9.24' },
+    ],
   },
   {
     id: 'l3.3',
@@ -588,7 +621,9 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To rule out Mordell equations $y^2 = x^3 + c$, shift both sides to a sum of squares $y^2 + d^2 = x^3 + (c + d^2)$ that factors cleanly modulo $4$, and feed a forced $3 \\pmod{4}$ prime factor into Theorem 9.16.',
-    refs: ['thm-9.16', 'thm-9.18'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.16' },
+    ],
   },
   {
     id: 'l3.4',
@@ -637,7 +672,10 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Legendre-indicator products $\\frac{1}{4}(1 \\pm (\\frac{a}{p}))(1 \\pm (\\frac{a+1}{p}))$ coupled with factoring $a^2$ inside $\\left(\\frac{a(a + 1)}{p}\\right)$ count consecutive QR/QNR patterns exactly!',
-    refs: ['def-9.11', 'thm-9.12', 'we-9.26'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.11' },
+      { kind: 'requires', target: '9/thm-9.12' },
+    ],
   },
   {
     id: 'l3.5',
@@ -680,6 +718,10 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For safe primes $p = 2q + 1$ ($q \\ge 3$ prime), any residue $a \\not\\equiv \\pm 1 \\pmod{p}$ with $\\left(\\frac{a}{p}\\right) = -1$ is instantly forced to have order $2q = \\varphi(p)$!',
-    refs: ['thm-9.2', 'thm-9.12', 'thm-9.14', 'we-9.27'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.12' },
+      { kind: 'requires', target: '9/thm-9.14' },
+      { kind: 'requires', target: '9/thm-9.2' },
+    ],
   },
 ];

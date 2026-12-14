@@ -1,4 +1,5 @@
 import { ALL_PROOF_ITEMS } from './chapterSources';
+import { getContentId } from './contentIdentity';
 
 // Pure grammatical filler omitted to compact atlasSearch payload while keeping all math/exam terms.
 const SEARCH_STOP_WORDS = new Set([
@@ -35,7 +36,7 @@ function compactSearchText(raw: string, metaRaw: string): string {
 
 export const atlasSearch: Record<string, string> = Object.fromEntries(
   ALL_PROOF_ITEMS.map((item) => [
-    `${item.chapter}/${item.id}`,
+    getContentId(item),
     compactSearchText(
       [item.statement, item.keyIdea, item.whyItWorks || '', item.takeaway].join(' '),
       [item.badge, item.title, item.source || ''].join(' ')

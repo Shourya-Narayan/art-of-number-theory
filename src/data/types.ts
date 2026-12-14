@@ -1,8 +1,34 @@
 import type { FormulaChip, StageTag } from '../types/proof';
+import type { ContentId } from './contentIdentity';
 
-export type ItemKind = 'Bridge' | 'Def' | 'Thm' | 'Lem' | 'WE' | 'L1' | 'L2' | 'L3' | 'Ref';
+export const CURRICULUM_SCHEMA_VERSION = 1 as const;
+export type CurriculumSchemaVersion = typeof CURRICULUM_SCHEMA_VERSION;
 
-export type PriorityTag = 'essential' | 'low-prob' | 'both';
+export const ITEM_KINDS = ['Bridge', 'Def', 'Thm', 'Lem', 'WE', 'L1', 'L2', 'L3', 'Ref'] as const;
+export type ItemKind = (typeof ITEM_KINDS)[number];
+
+export const STAGE_TAGS = ['Thm', 'Ex', 'L1', 'L2', 'L3'] as const satisfies readonly StageTag[];
+
+export const PRIORITY_TAGS = ['essential', 'low-prob', 'both'] as const;
+export type PriorityTag = (typeof PRIORITY_TAGS)[number];
+
+export const RELATION_KINDS = [
+  'requires',
+  'appliesTo',
+  'motivates',
+  'generalizes',
+  'alternativeOf',
+  'commonlyConfusedWith',
+] as const;
+export type RelationKind = (typeof RELATION_KINDS)[number];
+
+export const SYMMETRIC_RELATION_KINDS = ['alternativeOf', 'commonlyConfusedWith'] as const;
+export type SymmetricRelationKind = (typeof SYMMETRIC_RELATION_KINDS)[number];
+
+export interface TypedRelation {
+  kind: RelationKind;
+  target: ContentId;
+}
 
 export interface AlgebraicStep {
   /** Plain Unicode label (no `$` delimiters, LaTeX backslashes, or `_subscript` syntax). */
@@ -37,19 +63,39 @@ export interface QuickCheckData {
   explanation: string;
 }
 
-export interface ProofItemData {
+export interface ProofSummaryBase {
   id: string;
   chapter: number;
   badge: string;
   title: string;
   kind: ItemKind;
   stage: StageTag;
-  mode: 'live' | 'algebraic';
-  /** Matches `ProofModule.id` in `src/proofs/chXX.ts` when `mode === 'live'`. */
-  liveModuleId?: string;
   source?: string;
   isPyq?: boolean;
   priority?: PriorityTag;
+  /**
+   * Explicit typed relationships using canonical ContentId targets (`<chapter>/<localId>`).
+   * Only `requires` constrains prerequisite order and must form a chapter-monotonic DAG.
+   */
+  relations?: TypedRelation[];
+}
+
+export interface LiveModeFields {
+  mode: 'live';
+  /** Matches `ProofModule.id` in `src/proofs/chXX.ts` when `mode === 'live'`. */
+  liveModuleId: string;
+}
+
+export interface AlgebraicModeFields {
+  mode: 'algebraic';
+  liveModuleId?: never;
+}
+
+export type LiveProofSummary = ProofSummaryBase & LiveModeFields;
+export type AlgebraicProofSummary = ProofSummaryBase & AlgebraicModeFields;
+export type ProofSummary = LiveProofSummary | AlgebraicProofSummary;
+
+export interface ProofBodyFields {
   page?: number;
   statement: string;
   keyIdea: string;
@@ -61,19 +107,65 @@ export interface ProofItemData {
   altSolutions?: AltSolution[];
   takeaway: string;
   pitfall?: string;
-  /**
-   * Prerequisite IDs (`'thm-1.7'` or `'ch1/thm-1.7'`). Must form a strict
-   * chapter-monotonic DAG (`ref.chapter <= item.chapter`, no forward-chapter refs).
-   */
-  refs?: string[];
   bookFigure?: string;
   statementDiagram?: 'carrom-examples';
 }
 
-export type ProofSummary = Pick<ProofItemData,
-  'id' | 'chapter' | 'badge' | 'title' | 'kind' | 'stage' | 'mode' |
-  'liveModuleId' | 'source' | 'isPyq' | 'priority' | 'refs'
->;
+export type LiveProofItemData = LiveProofSummary & ProofBodyFields;
+export type AlgebraicProofItemData = AlgebraicProofSummary & ProofBodyFields;
+export type ProofItemData = LiveProofItemData | AlgebraicProofItemData;
+
+export interface CurriculumContract {
+  readonly schemaVersion: CurriculumSchemaVersion;
+  readonly items: readonly ProofItemData[];
+}
+
+export interface CurriculumSummaryContract {
+  readonly schemaVersion: CurriculumSchemaVersion;
+  readonly items: readonly ProofSummary[];
+}
+
+export function isLiveProofItem<Item extends ProofSummary>(
+  item: Item
+): item is Extract<Item, LiveModeFields> {
+  return item.mode === 'live';
+}
+
+export function isRelationKind(value: string): value is RelationKind {
+  return (RELATION_KINDS as readonly string[]).includes(value);
+}
+
+export function isSymmetricRelationKind(kind: RelationKind): kind is SymmetricRelationKind {
+  return kind === 'alternativeOf' || kind === 'commonlyConfusedWith';
+}
+
+export function toProofSummary(item: ProofItemData): ProofSummary {
+  const summaryBase: ProofSummaryBase = {
+    chapter: item.chapter,
+    id: item.id,
+    badge: item.badge,
+    title: item.title,
+    kind: item.kind,
+    stage: item.stage,
+  };
+  if (item.source) summaryBase.source = item.source;
+  if (item.isPyq) summaryBase.isPyq = true;
+  if (item.priority !== undefined) summaryBase.priority = item.priority;
+  if (item.relations && item.relations.length > 0) summaryBase.relations = item.relations;
+
+  if (item.mode === 'live') {
+    return {
+      ...summaryBase,
+      mode: 'live',
+      liveModuleId: item.liveModuleId,
+    };
+  }
+
+  return {
+    ...summaryBase,
+    mode: 'algebraic',
+  };
+}
 
 export interface ChapterMeta {
   number: number;

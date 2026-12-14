@@ -6,75 +6,30 @@ import {defineConfig} from 'vite';
 import { atlasEntries } from './src/data/atlasEntries';
 import { atlasSearch } from './src/data/atlasSearch';
 import { pyqMeta } from './src/data/pyqMeta';
+import { createAtlasCompactPlugin } from './scripts/compactCatalogModules';
+import { formatValidationIssues, validateRepoCurriculum } from './scripts/curriculumValidation';
 import {VitePWA} from 'vite-plugin-pwa';
 
-const KINDS = ['Bridge', 'Def', 'Thm', 'Lem', 'WE', 'L1', 'L2', 'L3', 'Ref'] as const;
-const STAGES = ['Thm', 'Ex', 'L1', 'L2', 'L3', 'Ref'] as const;
-const PRIORITIES = ['normal', 'essential', 'low-prob', 'both'] as const;
-
-function buildCompactAtlasModule(): string {
-  const rows = atlasEntries.map((it) => [
-    it.chapter,
-    it.id,
-    it.badge,
-    it.title,
-    KINDS.indexOf(it.kind),
-    STAGES.indexOf(it.stage),
-    it.mode === 'live' ? 1 : 0,
-    it.liveModuleId || '',
-    it.source || '',
-    it.isPyq ? 1 : 0,
-    PRIORITIES.indexOf(it.priority ?? 'normal'),
-    it.refs && it.refs.length > 0 ? it.refs : 0,
-  ]);
-  return [
-    `const K=${JSON.stringify(KINDS)},S=${JSON.stringify(STAGES)},P=${JSON.stringify(PRIORITIES)};`,
-    `const R=${JSON.stringify(rows)};`,
-    `export const atlasEntries=R.map(r=>({`,
-    `  chapter:r[0],id:r[1],badge:r[2],title:r[3],kind:K[r[4]],stage:S[r[5]],`,
-    `  mode:r[6]?'live':'algebraic',`,
-    `  ...(r[7]?{liveModuleId:r[7]}:{}),`,
-    `  ...(r[8]?{source:r[8]}:{}),`,
-    `  ...(r[9]?{isPyq:true}:{}),`,
-    `  priority:P[r[10]],`,
-    `  ...(r[11]?{refs:r[11]}:{}),`,
-    `}));`,
-  ].join('\n');
-}
-
-function buildCompactAtlasSearchModule(): string {
-  const orderedTexts = atlasEntries.map(
-    (it) => atlasSearch[`${it.chapter}/${it.id}`] || ''
-  );
-  return [
-    `import { atlasEntries } from './atlasEntries';`,
-    `const T=${JSON.stringify(orderedTexts)};`,
-    `export const atlasSearch=Object.fromEntries(atlasEntries.map((it,i)=>[it.chapter+'/'+it.id,T[i]]));`,
-  ].join('\n');
-}
-
-function buildCompactPyqMetaModule(): string {
-  const rows = pyqMeta.map((p) =>
-    p.topicTag ? [p.chapter, p.targetId, p.label, p.topicTag] : [p.chapter, p.targetId, p.label]
-  );
-  return `export const pyqMeta=${JSON.stringify(rows)}.map(r=>({chapter:r[0],targetId:r[1],label:r[2],...(r[3]?{topicTag:r[3]}:{})}));`;
-}
-
-export default defineConfig(() => {
+export default defineConfig(({ command }) => {
   const configuredBase = process.env.VITE_BASE_PATH || '/';
   const base = configuredBase.endsWith('/') ? configuredBase : `${configuredBase}/`;
   return {
     base,
     plugins: [
-      {
-        name: 'atlas-search-index',
-        enforce: 'pre',
-        transform(_source, id) {
-          if (id.endsWith('/src/data/atlasEntries.ts')) return buildCompactAtlasModule();
-          if (id.endsWith('/src/data/atlasSearch.ts')) return buildCompactAtlasSearchModule();
-          if (id.endsWith('/src/data/pyqMeta.ts')) return buildCompactPyqMetaModule();
-        },
-      },
+      createAtlasCompactPlugin({
+        entries: atlasEntries,
+        searchByContentId: atlasSearch,
+        pyqRows: pyqMeta,
+        validateOnBuild:
+          command === 'build'
+            ? async () => {
+                const report = await validateRepoCurriculum();
+                if (!report.ok) {
+                  throw new Error(formatValidationIssues(report.issues));
+                }
+              }
+            : undefined,
+      }),
       react(),
       tailwindcss(),
       VitePWA({

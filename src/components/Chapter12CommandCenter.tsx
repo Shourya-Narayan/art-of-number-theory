@@ -1,7 +1,7 @@
 import 'katex/dist/katex.min.css';
 import { Award, BookOpen, Calendar, Compass, Zap } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';
-import { resolveProofItem } from '../data/catalogIndex';
+import { findExactProofItem } from '../data/catalogIndex';
 import type { ProofSummary } from '../data/types';
 import { FormulaSheetTab } from './ch12/FormulaSheetTab';
 import { PyqExplorerTab, type PyqFilterChip } from './ch12/PyqExplorerTab';
@@ -28,7 +28,7 @@ export const Chapter12CommandCenter = memo(function Chapter12CommandCenter({
 
   const jumpTo = useCallback(
     (chapter: number, id: string) => {
-      const target = resolveProofItem(chapter, id);
+      const target = findExactProofItem(chapter, id);
       if (target) onNavigateItem(target);
     },
     [onNavigateItem]

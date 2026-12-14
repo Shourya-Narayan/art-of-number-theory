@@ -48,7 +48,9 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Before analyzing any multi-variable floor inequality, factor out $\\lfloor x \\rfloor$ and $\\lfloor y \\rfloor$ via shift invariance: the problem shrinks immediately to the unit square $[0, 1)^2$.',
-    refs: ['thm-7.2'],
+    relations: [
+      { kind: 'requires', target: '7/thm-7.2' },
+    ],
   },
   {
     id: 'we-7.13',
@@ -98,7 +100,9 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'A truncated sum of consecutive shifts $\\lfloor r + k/n \\rfloor$ takes only two values $\\lfloor r \\rfloor$ and $\\lfloor r \\rfloor + 1$; Euclidean division of the total by the number of terms immediately reveals both $\\lfloor r \\rfloor$ and the exact jump index $k$.',
-    refs: ['thm-7.5'],
+    relations: [
+      { kind: 'requires', target: '7/thm-7.5' },
+    ],
   },
   {
     id: 'we-7.14',
@@ -148,7 +152,9 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you see shifts by $2^k$ inside $\\lfloor (x + 2^k)/2^{k+1} \\rfloor$, isolate $\\frac{1}{2}$ inside the floor and invoke $\\lfloor y + \\frac{1}{2} \\rfloor = \\lfloor 2y \\rfloor - \\lfloor y \\rfloor$ to telescope, and watch the sign of the tail $\\lfloor x / 2^{K+1} \\rfloor$ when $x < 0$!',
-    refs: ['thm-7.5'],
+    relations: [
+      { kind: 'requires', target: '7/thm-7.5' },
+    ],
   },
   {
     id: 'we-7.15',
@@ -223,7 +229,9 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Counting lattice points in $ax + by \\le ab$ is equivalent to summing $\\lfloor ka/b \\rfloor$; Gauss’s Identity (Thm 7.7) evaluates the sum in one algebraic line.',
-    refs: ['thm-7.7'],
+    relations: [
+      { kind: 'requires', target: '7/thm-7.7' },
+    ],
   },
   {
     id: 'we-7.16',
@@ -266,7 +274,11 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When $\\lfloor M/k \\rfloor$ ranges over $k > M/2$, every floor collapses identically to $1$; the exact reason Dirichlet’s Hyperbola Method only needs terms up to $\\lfloor \\sqrt{n} \\rfloor$.',
-    refs: ['thm-7.8', 'thm-7.9', 'l3.5'],
+    relations: [
+      { kind: 'requires', target: '7/thm-7.8' },
+      { kind: 'appliesTo', target: '7/l3.5' },
+      { kind: 'motivates', target: '7/thm-7.9' },
+    ],
   },
   {
     id: 'we-7.17',
@@ -310,7 +322,12 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To locate the $n$-th term of $\\mathbb{Z}_{>0} \\setminus S$, find $m$ such that $\\{1, \\dots, n + m\\}$ contains $m$ elements of $S$ and $n + m \\notin S$; for squares, squaring $m - \\frac{1}{2} < \\sqrt{n} < m + \\frac{1}{2}$ avoids casework completely.',
-    refs: ['def-7.1', 'l1.3', 'l3.1'],
+    relations: [
+      { kind: 'requires', target: '7/def-7.1' },
+      { kind: 'appliesTo', target: '7/l1.3' },
+      { kind: 'appliesTo', target: '7/l2.1' },
+      { kind: 'appliesTo', target: '7/l3.1' },
+    ],
   },
   {
     id: 'we-7.18',
@@ -357,7 +374,9 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When manipulating nested Beatty terms like $a_{a_n + 1}$, replace $a_n$ with $n\\alpha - \\{n\\alpha\\}$ and use $0 < \\{n\\alpha\\} < 1$ to bound the remaining linear term strictly inside $(0, 1)$ or $(1, 2)$.',
-    refs: ['thm-7.10'],
+    relations: [
+      { kind: 'requires', target: '7/thm-7.10' },
+    ],
   },
   {
     id: 'we-7.19',
@@ -404,7 +423,9 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Notice the double use of the conjugate $\\beta = 3 - \\sqrt{5}$: its size $0 < \\beta < 1$ converts $\\lfloor \\alpha^n \\rfloor + 1$ into $S_n$, while its minimal polynomial $t^2 - 6t + 4$ hands you $S_{n+2} = 6S_{n+1} - 4S_n$ with a factor of $4 = 2^2$ boosting powers of $2$!',
-    refs: ['thm-7.11'],
+    relations: [
+      { kind: 'requires', target: '7/thm-7.11' },
+    ],
   },
   {
     id: 'we-7.20',
@@ -454,6 +475,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a symmetric system mixes $x, \\lfloor y \\rfloor, \\{z\\}$ cyclically, sum all equations to find $x + y + z$, then subtract each equation individually to decouple into $\\text{integer} + \\text{fractional} = \\text{constant}$.',
-    refs: ['def-7.1'],
+    relations: [
+      { kind: 'requires', target: '7/def-7.1' },
+    ],
   },
 ];

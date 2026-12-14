@@ -61,7 +61,11 @@ export const CH03_BRIDGES: ProofItemData[] = [
       'Treat every base-$b$ integer as a polynomial $P(b)$: reducing $b$ or $b^m$ to $+1$ or $-1$ modulo $d$ immediately generates every digit-sum and block-alternating divisibility test.',
     pitfall:
       'Reversing the sign alternation when testing mod $11$ or mod $7/13$, always start with $+1$ on the RIGHTMOST (units) digit or rightmost 3-digit block, then alternate $-, +, -, \\dots$ moving left!',
-    refs: ['thm-3.1', 'thm-3.8', 'thm-3.12'],
+    relations: [
+      { kind: 'motivates', target: '3/thm-3.1' },
+      { kind: 'motivates', target: '3/thm-3.12' },
+      { kind: 'motivates', target: '3/thm-3.8' },
+    ],
   },
   {
     id: 'bridge-3.1',
@@ -124,6 +128,10 @@ export const CH03_BRIDGES: ProofItemData[] = [
       'Replace every block of $n$ repeated digits $d$ with $d(10^n - 1)/9$, set $u = 10^n$ to spot algebraic squares or factorizations, and remember $\\gcd(R_m, R_n) = R_{\\gcd(m, n)}$.',
     pitfall:
       'Forgetting to verify that the final fraction (like $\\frac{2\\cdot 10^n + 1}{3}$) is actually an INTEGER! Always check the denominator cancels via digit-sum divisibility.',
-    refs: ['def-3.10', 'lem-3.11', 'thm-3.12'],
+    relations: [
+      { kind: 'motivates', target: '3/def-3.10' },
+      { kind: 'motivates', target: '3/lem-3.11' },
+      { kind: 'motivates', target: '3/thm-3.12' },
+    ],
   },
 ];

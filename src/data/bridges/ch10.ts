@@ -61,7 +61,12 @@ export const CH10_BRIDGES: ProofItemData[] = [
       'Start every $\\mathbb{Z}[X]$ problem by firing $(a - b) \\mid (P(a) - P(b))$, shifting repeated values via $P(X) - c = \\prod(X - a_i)Q(X)$, and remembering that $\\binom{X}{k}$ generates all integer-valued polynomials.',
     pitfall:
       'Assuming “$P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$” implies $P(X) \\in \\mathbb{Z}[X]$; for $d := \\deg P$, it only implies $d!\\, P(X) \\in \\mathbb{Z}[X]$ via Newton’s binomial expansion!',
-    refs: ['def-10.1', 'thm-10.4', 'thm-10.11', 'thm-10.15'],
+    relations: [
+      { kind: 'motivates', target: '10/def-10.1' },
+      { kind: 'motivates', target: '10/thm-10.11' },
+      { kind: 'motivates', target: '10/thm-10.15' },
+      { kind: 'motivates', target: '10/thm-10.4' },
+    ],
   },
   {
     id: 'bridge-10.1',
@@ -123,6 +128,10 @@ export const CH10_BRIDGES: ProofItemData[] = [
       'Read integer polynomials through both coefficients and roots simultaneously: use Vieta for sums/products, plug $X = \\pm 1$ for shifted products, and check parity of $P(0), P(1)$ before hunting for integer roots.',
     pitfall:
       'Forgetting the alternating sign $(-1)^k$ in Vieta’s formulas: the sum of roots is $-a_{n-1}/a_n$ (MINUS!), pair-products are $+a_{n-2}/a_n$, and the full product is $(-1)^n a_0 / a_n$.',
-    refs: ['thm-10.2', 'thm-10.3', 'thm-10.6'],
+    relations: [
+      { kind: 'motivates', target: '10/thm-10.2' },
+      { kind: 'motivates', target: '10/thm-10.3' },
+      { kind: 'motivates', target: '10/thm-10.6' },
+    ],
   },
 ];

@@ -60,7 +60,9 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Every base-$b$ integer is simultaneously a digit string and a polynomial $P(b)$ trapped inside $[b^k, b^{k+1} - 1]$; extracting digits bottom-up via $q_i = q_{i+1} b + a_i$ powers every base-conversion and induction proof.',
-    refs: ['ch1/thm-1.3', 'def-3.2', 'thm-3.3'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.3' },
+    ],
   },
   {
     id: 'def-3.2',
@@ -111,7 +113,9 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       'Always read repeated-division remainders from bottom to top, and never forget the leading-digit restriction $a_k \\neq 0$ in counting problems.',
     pitfall:
       'Forgetting $a_{k-1} \\neq 0$ in a $k$-digit base-$b$ integer causes overcounting unless leading-zero strings are subtracted explicitly.',
-    refs: ['thm-3.1', 'we-3.22'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.1' },
+    ],
   },
   {
     id: 'thm-3.3',
@@ -165,7 +169,9 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       'Always use $D_b(N) = \\lfloor \\log_b N \\rfloor + 1$ for exact digit counts and replace $D_b(a^n)/n$ directly with $\\log_b a$ in asymptotic limits (used directly in ISI UGA 2018 Q18 and ISI UGB 2023 Q1).',
     pitfall:
       'Off-by-One Trap: never write $\\lceil \\log_b N \\rceil$! At exact powers of $b$ such as $N = 100 = 10^2$, $\\lfloor \\log_{10} 100 \\rfloor + 1 = 3$ digits, whereas $\\lceil \\log_{10} 100 \\rceil = 2$ undercounts by $1$.',
-    refs: ['thm-3.1', 'l2.2', 'l2.11'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.1' },
+    ],
   },
   {
     id: 'def-3.4',
@@ -214,7 +220,6 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Every radix tail is a bounded geometric series; its preperiod $t$ and period $L$ depend solely on how the reduced denominator $q$ splits relative to the base $b$.',
-    refs: ['thm-3.5', 'we-3.6', 'l2.9'],
   },
   {
     id: 'thm-3.5',
@@ -289,7 +294,10 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       'Factor any reduced denominator as $q = q_0 q_1$ ($b$-smooth part $q_0$ times $b$-coprime part $q_1$): the expansion terminates iff $q_1 = 1$, has minimal preperiod $t = \\min\\{t : q_0 \\mid b^t\\}$, and has exact period $L = \\operatorname{ord}_{q_1}(b)$.',
     pitfall:
       'Never forget that $b$-adic rationals $m/b^t$ have TWO valid expansions (terminating vs. infinite tail of $(b-1)$\'s), always check both when an exam question asks about digits (as in Problem L2.9).',
-    refs: ['def-3.4', 'we-3.6', 'thm-3.8', 'l2.9'],
+    relations: [
+      { kind: 'requires', target: '3/def-3.4' },
+      { kind: 'motivates', target: '3/thm-3.8' },
+    ],
   },
   {
     id: 'we-3.6',
@@ -347,7 +355,12 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Two rapid algorithms powered by base-$b$ structure: (1) binary exponentiation computes $a^E \\bmod m$ in $O(\\log_2 E)$ squarings (switch to negative residues when $|r| > m/2$); (2) splitting $q = q_0 q_1$ immediately reads off the preperiod ($\\min\\{t : q_0 \\mid b^t\\}$) and period ($\\operatorname{ord}_{q_1}(b)$) of $p/q$ in base $b$.',
-    refs: ['thm-3.5', 'l2.14'],
+    relations: [
+      { kind: 'requires', target: '3/def-3.4' },
+      { kind: 'requires', target: '3/thm-3.5' },
+      { kind: 'appliesTo', target: '3/l2.14' },
+      { kind: 'motivates', target: '4/def-4.4' },
+    ],
   },
   {
     id: 'thm-3.7',
@@ -396,7 +409,9 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'All positional divisibility criteria in ANY base $b$ are instant consequences of $N = P(b)$: divisors of $b - 1$ read $P(1)$, divisors of $b + 1$ read $P(-1)$, and divisors of $b^r$ read the last $r$ digits.',
-    refs: ['ch2/thm-2.15', 'thm-3.8', 'l1.1'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.15' },
+    ],
   },
   {
     id: 'thm-3.8',
@@ -466,7 +481,9 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Lock in $1001 = 7 \\cdot 11 \\cdot 13$ (alternating $3$-digit blocks) and $999 = 27 \\cdot 37$ (plain $3$-digit block sums): they solve multi-prime divisibility tests in seconds.',
-    refs: ['thm-3.5', 'thm-3.7', 'we-3.15', 'l2.7'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.7' },
+    ],
   },
   {
     id: 'thm-3.9',
@@ -529,7 +546,10 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Carry-tracking $S_b(m + n) = S_b(m) + S_b(n) - (b - 1)\\, c_b(m, n)$ controls digit sums under addition, submultiplicativity bounds $S(x)/S(2x) \\le 5$, and $v_p(n!) = (n - S_p(n))/(p - 1)$ unlocks Kummer\'s Theorem in Chapter 8.',
-    refs: ['thm-3.7', 'l3.1', 'l3.3', 'ch8/legendre-kummer'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.7' },
+      { kind: 'motivates', target: '8/thm-8.5' },
+    ],
   },
   {
     id: 'def-3.10',
@@ -577,7 +597,6 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a problem features repunits or repdigits, rewrite $\\overline{dd\\dots d} = d(10^n - 1)/9$ immediately so polynomial factorizations and Lemma 3.11 take over.',
-    refs: ['lem-3.11', 'thm-3.12', 'l1.4'],
   },
   {
     id: 'lem-3.11',
@@ -627,7 +646,10 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Repunits form a strong divisibility sequence: $\\gcd(R_m^{(b)}, R_n^{(b)}) = R_{\\gcd(m, n)}^{(b)}$ and $R_m^{(b)} \\mid R_n^{(b)} \\iff m \\mid n$; instantly yielding pairwise coprime repunits $R_{p_k}$ (Problem L3.2) and $13 \\mid R_6 \\mid R_{48}$ (Problem L2.7).',
-    refs: ['ch1/lem-1.17', 'def-3.10', 'thm-3.12', 'l2.7', 'l3.2'],
+    relations: [
+      { kind: 'requires', target: '1/lem-1.17' },
+      { kind: 'requires', target: '3/def-3.10' },
+    ],
   },
   {
     id: 'thm-3.12',
@@ -691,7 +713,11 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Memorize all three decimal-repunit laws: $\\gcd(R_n, 10) = 1$, $v_3(R_n) = v_3(n)$, and every $k$ with $\\gcd(k, 10) = 1$ divides infinitely many repunits $R_{mL}$ where $L = \\operatorname{ord}_{9k}(10)$.',
-    refs: ['lem-3.11', 'thm-3.5', 'l2.4', 'l2.15'],
+    relations: [
+      { kind: 'requires', target: '3/def-3.10' },
+      { kind: 'requires', target: '3/lem-3.11' },
+      { kind: 'requires', target: '3/thm-3.5' },
+    ],
   },
   {
     id: 'thm-3.13',
@@ -743,7 +769,9 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Memorize $\\sum_{i=1}^t i \\cdot i! = (t + 1)! - 1$: it simultaneously proves uniqueness of factorial base AND telescopes alternating factorial sums like WE 3.18 in one line.',
-    refs: ['thm-3.14', 'we-3.18'],
+    relations: [
+      { kind: 'motivates', target: '3/thm-3.14' },
+    ],
   },
   {
     id: 'thm-3.14',
@@ -805,6 +833,5 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Every positive rational terminates in factorial base with ZERO infinite periodicity, and the telescoping identity $\\frac{k-1}{k!} = \\frac{1}{(k-1)!} - \\frac{1}{k!}$ makes the ISI UGB 2021 Q3 uniqueness proof four lines long.',
-    refs: ['thm-3.13', 'l2.1'],
   },
 ];

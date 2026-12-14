@@ -65,7 +65,10 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an integer polynomial hits the SAME value $k$ times, shift by that value and factor out $k$ distinct linear factors; the minimum product of $k$ distinct nonzero integers creates a forbidden window around the repeated value!',
-    refs: ['thm-10.3', 'thm-10.4'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.3' },
+      { kind: 'requires', target: '10/thm-10.4' },
+    ],
   },
   {
     id: 'we-10.25',
@@ -120,7 +123,10 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever $F(X) = A(X)B(X)$ splits completely in $\\mathbb{F}_p[X]$ (every root accounted for), Lagrange’s upper bounds $\\#\\text{roots}(A) \\le \\deg A$ and $\\#\\text{roots}(B) \\le \\deg B$ MUST both hold with equality!',
-    refs: ['thm-10.7', 'thm-10.8'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.7' },
+      { kind: 'requires', target: '10/thm-10.8' },
+    ],
   },
   {
     id: 'we-10.26',
@@ -174,7 +180,10 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To apply Theorem 10.5 to an arbitrary periodic relation $P^{(k)}(x) = x$, ALWAYS pass to the minimal period $m$ first so pairwise distinctness of vertices is guaranteed!',
-    refs: ['thm-10.5', 'l2.1', 'l3.1'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.5' },
+      { kind: 'appliesTo', target: '10/l2.1' },
+    ],
   },
   {
     id: 'we-10.27',
@@ -222,7 +231,10 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you need to bound the GCD of values of a degree-$d$ polynomial, hit it with $\\Delta^d$: the alternating sum $\\sum (-1)^{d-j}\\binom{d}{j}P(j) = d!\\,a_d$ kills all unknown lower coefficients in one line!',
-    refs: ['def-10.9', 'thm-10.11'],
+    relations: [
+      { kind: 'requires', target: '10/def-10.9' },
+      { kind: 'requires', target: '10/thm-10.11' },
+    ],
   },
   {
     id: 'we-10.28',
@@ -282,7 +294,10 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Irreducibility mod SOME prime $p$ implies irreducibility over $\\mathbb{Q}$, but the converse FAILS dramatically: $X^4 + 1$ (and $X^4 - 10X^2 + 1$) are irreducible over $\\mathbb{Q}$ yet reducible mod EVERY prime $p$!',
-    refs: ['thm-10.15', 'thm-10.16', 'we-10.29'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.15' },
+      { kind: 'motivates', target: '10/we-10.29' },
+    ],
   },
   {
     id: 'we-10.29',
@@ -347,7 +362,12 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For degree-$4$ polynomials with known radical roots, checking the THREE conjugate pairings of $r_1$ is the fastest, cleanest irreducibility proof; far cleaner than equating indeterminate quadratic coefficients!',
-    refs: ['thm-10.6', 'lem-10.14', 'thm-10.18', 'we-10.28'],
+    relations: [
+      { kind: 'requires', target: '10/def-10.17' },
+      { kind: 'requires', target: '10/thm-10.18' },
+      { kind: 'requires', target: '10/thm-10.6' },
+      { kind: 'appliesTo', target: '10/l2.4' },
+    ],
   },
   {
     id: 'we-10.30',
@@ -406,7 +426,10 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In every CRT + Dirichlet construction, ALWAYS pick your auxiliary primes strictly larger than the maximum offset $|j|$ so $\\gcd(a, M) = 1$ holds automatically without casework!',
-    refs: ['ch4/thm-4.7', 'thm-10.22'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '10/thm-10.22' },
+    ],
   },
   {
     id: 'we-10.31',
@@ -459,6 +482,10 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you need $k$ consecutive integers to each carry $m$ distinct prime factors, just budget $km$ distinct primes into $k$ disjoint buckets; pairwise coprimality is automatic!',
-    refs: ['thm-10.22', 'l3.2'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.22' },
+      { kind: 'motivates', target: '10/l3.2' },
+      { kind: 'motivates', target: '10/l3.5' },
+    ],
   },
 ];

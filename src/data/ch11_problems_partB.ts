@@ -56,7 +56,10 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'An integer $n$ is a difference of two integer squares if and only if $n \\not\\equiv 2 \\pmod{4}$.',
-    refs: ['thm-11.1'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.1' },
+      { kind: 'motivates', target: '11/l3.4' },
+    ],
   },
   {
     id: 'l2.16',
@@ -104,7 +107,9 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a product of $3$ factors has an odd sum (such as $a, b, a + b + 1$), it can NEVER be singly even ($\\equiv 2 \\pmod 4$): either $0$ factors are even (product odd) or $2$ factors are even ($4 \\mid$ product).',
-    refs: ['thm-11.1', 'we-11.18'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.1' },
+    ],
   },
   {
     id: 'l2.17',
@@ -153,7 +158,9 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Notice the shortcut: whenever $(x - h)^2 + D = k^2$ has solutions symmetrically paired around $h$ ($h \\pm \\delta$), their sum is automatically $2h$ (here $2 \\cdot 8 = 16$) once both exceed $0$!',
-    refs: ['thm-11.1', 'l1.1'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.1' },
+    ],
   },
   {
     id: 'l2.18',
@@ -206,7 +213,11 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'On strict-inequality Egyptian fraction equations with a tiny perturbation ($+2/(abc)$), bounding $a$ from $a < b < c$ isolates $a = 2$ in one line and leaves a $2$-variable SFFT.',
-    refs: ['lem-11.3', 'thm-11.1'],
+    relations: [
+      { kind: 'requires', target: '11/lem-11.3' },
+      { kind: 'requires', target: '11/thm-11.1' },
+      { kind: 'motivates', target: '11/l2.19' },
+    ],
   },
   {
     id: 'l2.19',
@@ -259,7 +270,9 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Notice how strict inequality $a_1 < a_2 < a_3 < a_4$ tightens Lemma 11.3 even further: compare against $\\frac{1}{k} + \\frac{1}{k+1} + \\cdots$ rather than $\\frac{n-k+1}{k}$ to prune candidates immediately.',
-    refs: ['lem-11.3', 'l2.18'],
+    relations: [
+      { kind: 'requires', target: '11/lem-11.3' },
+    ],
   },
   {
     id: 'l2.20',
@@ -311,7 +324,9 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'When multiplying adjacent binomial coefficients $\\binom{n}{r}\\binom{n+1}{r}$, pull out the squared overlap $R^2$ immediately: the square condition reduces to $(n + 1)(n - r + 1) = k^2$, which is always solved by centering at the midpoint!',
-    refs: ['thm-11.1'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.1' },
+    ],
   },
   {
     id: 'l2.21',
@@ -362,7 +377,6 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'This is Hadamard’s classic divisibility theorem: for $\\pm 1$ orthogonal vectors, $(1 + u_k)(1 + v_k) \\in \\{0, 4\\}$ turns zero inner products directly into $4 \\mid n$.',
-    refs: ['l2.12'],
   },
   {
     id: 'l2.22',
@@ -415,7 +429,9 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Memorize the $3 \\times 3$ magic-square invariant $S = 3e$ (magic sum $=$ three times the center entry), obtained instantly by summing all four lines through the center.',
-    refs: ['l2.28'],
+    relations: [
+      { kind: 'motivates', target: '11/l2.28' },
+    ],
   },
   {
     id: 'l2.23',
@@ -468,7 +484,9 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'When counting geometric points parametrized by $(n, n^k)$, check fixed points $n = 0, 1$ separately: varying $k \\ge 1$ creates only ONE point each at $(0, 0)$ and $(1, 1)$!',
-    refs: ['lem-11.3'],
+    relations: [
+      { kind: 'requires', target: '11/lem-11.3' },
+    ],
   },
   {
     id: 'l2.24',
@@ -519,7 +537,9 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'When checking $a^{M - x^2} \\in \\mathbb{Z}$ for real $x \\in \\mathbb{R}$, every integer $1 \\le m \\le a^M$ produces solutions $x = \\pm\\sqrt{M - \\log_a m}$ (giving $2a^M - 1$ elements in total), NOT just integer exponents $M - x^2 \\in \\mathbb{Z}_{\\ge 0}$.',
-    refs: ['lem-11.3'],
+    relations: [
+      { kind: 'requires', target: '11/lem-11.3' },
+    ],
   },
   {
     id: 'l2.25',
@@ -572,7 +592,9 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Classify forbidden-gcd pair-partition counts by parity first ($E$ vs. $O$): odd-containing pairs are completely unrestricted, collapsing the problem to which even-even pairs survive.',
-    refs: ['ch1/def-1.6'],
+    relations: [
+      { kind: 'requires', target: '1/def-1.6' },
+    ],
   },
   {
     id: 'l2.26',
@@ -619,7 +641,10 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'For $k$-digit permutations of $n$ nonzero digits without repetition, every digit appears $\\frac{P(n, k)}{n}$ times in every column, so the sum equals $\\frac{P(n, k)}{n}\\bigl(\\sum d_i\\bigr) \\cdot \\frac{10^k - 1}{9}$.',
-    refs: ['ch3/def-3.2', 'ch3/def-3.10'],
+    relations: [
+      { kind: 'requires', target: '3/def-3.10' },
+      { kind: 'requires', target: '3/def-3.2' },
+    ],
   },
   {
     id: 'l2.27',
@@ -663,7 +688,9 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'When counting numbers $< 10^k$ with digit sum $S \\le 9$, leading zeros turn the count into unrestricted Stars and Bars $\\binom{S + k - 1}{k - 1}$ with zero inclusion-exclusion needed.',
-    refs: ['ch3/def-3.2'],
+    relations: [
+      { kind: 'requires', target: '3/def-3.2' },
+    ],
   },
   {
     id: 'l2.28',
@@ -712,7 +739,6 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Any $n \\times n$ grid filled sequentially as $a_{ij} = n(i - 1) + j$ splits cleanly into row-part $+$ column-part, making every rook placement sum identically to $\\frac{n(n^2 + 1)}{2}$.',
-    refs: ['l2.22'],
   },
   {
     id: 'l2.29',
@@ -759,7 +785,9 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Triangular-array coordinates reduce immediately to bracketing $T_{r-1} < N \\le T_r$ via $r \\approx \\sqrt{2N}$, with column index equal to $N - T_{r-1}$.',
-    refs: ['ch1/thm-1.2'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.2' },
+    ],
   },
 
   // =========================================================================
@@ -825,7 +853,10 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Checking the sign of the Vieta quadratic $f(t)$ at $t = 0$ and $t = y$ is often cleaner than manipulating $x\' = C(y)/x$: $f(0) > 0 > f(y)$ simultaneously proves $x\' \\in \\mathbb{Z}_{>0}$, $x\' < y < x$, and rules out the diagonal $x = y$!',
-    refs: ['thm-11.11', 'we-11.21', 'ch1/def-1.1'],
+    relations: [
+      { kind: 'requires', target: '1/def-1.1' },
+      { kind: 'requires', target: '11/thm-11.11' },
+    ],
   },
   {
     id: 'l3.2',
@@ -874,7 +905,11 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Consecutive-leg Pythagorean triples $x^2 + (x + 1)^2 = z^2$ sit in exact bijection with the $n \\ge 1$ odd powers $(1 + \\sqrt{2})^{2n+1}$ solving Negative Pell’s equation $u^2 - 2z^2 = -1$.',
-    refs: ['thm-11.14', 'thm-11.15', 'def-11.5'],
+    relations: [
+      { kind: 'requires', target: '11/def-11.5' },
+      { kind: 'requires', target: '11/thm-11.14' },
+      { kind: 'requires', target: '11/thm-11.15' },
+    ],
   },
   {
     id: 'l3.3',
@@ -935,7 +970,11 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Notice the deep duality between Worked Example 11.20 ($x^2 + y^2$ and $x^2 - y^2$ both squares) and this nested Pythagorean system ($x^2 + y^2 = z^2, x^2 + z^2 = w^2$): descending one step on the nested system immediately lands inside $p^2 + q^2 = z_1^2,\\; p^2 - q^2 = w_1^2$!',
-    refs: ['lem-11.6', 'thm-11.7', 'we-11.20'],
+    relations: [
+      { kind: 'requires', target: '11/lem-11.6' },
+      { kind: 'requires', target: '11/thm-11.7' },
+      { kind: 'requires', target: '11/we-11.20' },
+    ],
   },
   {
     id: 'l3.4',
@@ -985,6 +1024,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'When a Diophantine system has three linear-in-$d$ perfect squares $ad - 1 = k^2$, eliminate $d$ or subtract two equations whose coefficient difference is $8$ ($13 - 5 = 8$): dividing by $4$ exposes $v^2 - u^2 = 2d \\equiv 2 \\pmod{4}$!',
-    refs: ['thm-11.1', 'l2.15'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.1' },
+    ],
   },
 ];

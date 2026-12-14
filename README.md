@@ -44,6 +44,7 @@ This project turns the whole 12-chapter arc into a live, tactile whiteboard you 
 - **56 live interactive HTML5 Canvas proofs** rendered with a custom deterministic sketchy geometry engine (`mulberry32` seeded strokes, hachure fills, animated step transitions, draggable handles, and spotlight tags).
 - **531 indexed theorems, lemmas, worked examples, 20 beginner Foundation Bridges, and ISI / CMI / Olympiad problems** across **Chapters 1–12**, each with full KaTeX statements, *Simplicity of Genius* Key Idea + Plain-English intuition strips, progressive algebraic steps, spoiler-free Practice Mode, and exam takeaways.
 - **Visual · Algebraic · Split views**: switch between the live canvas proof, the formal KaTeX derivation, or both side by side without losing your place.
+- **Proof map** shows which results a proof needs, where it is used and which exam questions it leads to. Optional examples, alternative approaches and common mix-ups appear separately. Practice Mode hides the map until you reveal the solution.
 - **Whiteboard ink & navigation**: draw or highlight directly over diagrams and proofs in 4 colors, hold middle-mouse to pan the board, and use `Alt + Scroll` to zoom (click the `%` badge to reset to `100%`).
 - **Movable floating islands & personalizations**: freely repositionable toolbars with edge-snapping vertical rotation, per-island opacity & color tones (via Settings or right-click menu), curated surface themes, accent palettes, drafting grid styles, reading/math scaling, and typography controls.
 - **Notes drawer & local-first cloud sync**: bookmark theorems, track mastery status, and write personal KaTeX study notes with automatic local storage and optional Google Sign-In + Firestore cloud sync (or private Incognito mode).
@@ -97,7 +98,7 @@ This project turns the whole 12-chapter arc into a live, tactile whiteboard you 
 
 ```bash
 # 1. Install dependencies (Node 22+ or Bun 1.4+)
-npm install
+npm ci
 
 # 2. Optional environment configuration
 cp .env.example .env
@@ -106,11 +107,20 @@ cp .env.example .env
 npm run dev
 ```
 
+### Finding and linking proofs
+
+Paste an ID such as `1/thm-1.10` or a saved hash such as `#ch1/euclid-tiling@2?view=split` into Atlas search. Include the chapter to distinguish repeated IDs such as `1/l2.9` and `2/l2.9`. Saved links, notes and ink keep their existing keys.
+
+When editing proof data, use fully qualified `relations` targets. For example, Euclid's proof has `{ kind: 'requires', target: '1/lem-1.9' }`. Only `requires` creates a prerequisite. See [the six relationship types and migration checks](./ARCHITECTURE.md#curriculum-identity-and-relationships).
+
 ### Scripts & verification
 
 ```bash
+npm run ai:inspect -- --audit         # Read-only identity, strict target & relationship audit (supports --json)
 npm run ai:inspect -- --show <query>  # Inspect any item, exact file:start-end lines, renderer & graph links
-npm run test:fast                     # Fast unit tests (<1s; skips 12-ch KaTeX sweep)
+npm run ai:inspect -- --graph 1/thm-1.10  # Inspect Euclid's proof connections
+npm run ai:compare                    # Review relationship changes from the published release
+npm run test:fast                     # Unit tests excluding the full syllabus sweep
 npm run check                         # Strict unused-code tsc + hygiene + ESLint rules + doc checks + full tests
 npm run typecheck                     # Strict TypeScript check (--noUnusedLocals --noUnusedParameters)
 npm run lint:rules                    # ESLint security rules check on firestore.rules

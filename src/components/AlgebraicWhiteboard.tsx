@@ -18,11 +18,13 @@ import {
 } from 'lucide-react';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { ITEMS_BY_CHAPTER } from '../data/catalogIndex';
+import { getContentId } from '../data/contentIdentity';
 import type { AlgebraicStep, ProofItemData, ProofSummary } from '../data/types';
 import { getNextLearningRecommendation } from '../engine/learningPath';
 import { getProofNeighborhood } from '../engine/proofGraph';
 import { MathBlock, MathText } from './MathText';
 import { ProofDependencyGraph } from './ProofDependencyGraph';
+import { formatMapJumpButton, hasProofNeighborhoodContent } from './proofNeighborhoodDisplay';
 import { StatementDiagram } from './StatementDiagram';
 import { StructuredMathText } from './StructuredMathText';
 
@@ -133,7 +135,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   };
 
   const prevStepScrollRef = useRef({
-    itemKey: `${item.chapter}/${item.id}/${altSolIdx}`,
+    itemKey: `${getContentId(item)}/${altSolIdx}`,
     stepIdx: activeStepIdx,
     revealed: solutionRevealed,
   });
@@ -146,7 +148,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
   // Smoothly scroll active step into view ONLY on explicit step navigation or Practice reveal
   useEffect(() => {
-    const itemKey = `${item.chapter}/${item.id}/${altSolIdx}`;
+    const itemKey = `${getContentId(item)}/${altSolIdx}`;
     const prev = prevStepScrollRef.current;
     prevStepScrollRef.current = { itemKey, stepIdx: activeStepIdx, revealed: solutionRevealed };
 
@@ -165,16 +167,16 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   }, [item.chapter, item.id, altSolIdx, activeStepIdx, solutionRevealed, practiceMode]);
 
   const neighborhood = useMemo(() => getProofNeighborhood(item), [item]);
-  const hasDependencies =
-    neighborhood.dependsOn.length > 0 || neighborhood.usedBy.length > 0;
+  const hasNeighborhood = hasProofNeighborhoodContent(neighborhood);
+  const mapJumpButton = useMemo(() => formatMapJumpButton(neighborhood), [neighborhood]);
   const nextRec = useMemo(
     () =>
       getNextLearningRecommendation(
         item,
         ITEMS_BY_CHAPTER[item.chapter] || [],
-        neighborhood.usedBy.map((n) => n.item)
+        neighborhood
       ),
-    [item, neighborhood.usedBy]
+    [item, neighborhood]
   );
 
   const isConceptItem =
@@ -188,7 +190,8 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   const showSteps = !practiceMode || solutionRevealed;
   const maxVisibleStepIdx =
     !practiceMode || revealAllSteps ? steps.length - 1 : activeStepIdx;
-  const showTakeaway = !practiceMode || revealAllSteps || activeStepIdx >= steps.length - 1;
+  const showTakeaway =
+    !practiceMode || revealAllSteps || (solutionRevealed && activeStepIdx >= steps.length - 1);
 
   return (
     <section
@@ -250,21 +253,19 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            {hasDependencies && showTakeaway && (
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+            {hasNeighborhood && showTakeaway && (
               <button
                 type="button"
                 id="jumpToDepsBtn"
                 onClick={() =>
                   depGraphWrapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 }
-                className="tool-btn shrink-0 border border-[var(--island-border)] tabular-nums"
-                title={`Jump to Dependency Map (${neighborhood.dependsOn.length} prerequisites, ${neighborhood.usedBy.length} downstream uses)`}
+                className="tool-btn shrink-0 border border-[var(--island-border)] tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
+                title={mapJumpButton.title}
               >
                 <GitBranch size={13} className="text-[var(--accent)]" />
-                <span>
-                  Map ({neighborhood.dependsOn.length}→{neighborhood.usedBy.length})
-                </span>
+                <span>{mapJumpButton.label}</span>
               </button>
             )}
 
@@ -696,8 +697,8 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           </div>
         )}
 
-        {/* Interactive "Depends On / Used By" Mini-Graph (hidden in Practice Mode until revealed) */}
-        {hasDependencies && showTakeaway && (
+        {/* Interactive Proof Map (hidden in Practice Mode until revealed) */}
+        {hasNeighborhood && showTakeaway && (
           <div ref={depGraphWrapRef} className="pt-1">
             <ProofDependencyGraph
               item={item}

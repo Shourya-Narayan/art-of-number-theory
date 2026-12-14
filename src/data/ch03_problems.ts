@@ -53,7 +53,9 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'One of the cleanest ISI UGB proofs to master verbatim: greedy extraction $a_k = \\lfloor k r_{k-1} \\rfloor$ terminates because $v! \\cdot (u/v) \\in \\mathbb{Z}$ forces $r_v = 0$, and uniqueness falls out in four lines by multiplying the remaining tail by $j!$ and applying $\\sum_{k=j+1}^N \\frac{k-1}{k!} < \\frac{1}{j!}$.',
-    refs: ['thm-3.14'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.14' },
+    ],
   },
   {
     id: 'l2.2',
@@ -108,7 +110,10 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'You don\'t need Kronecker\'s density theorem to hit $(1/2, 1)$ with multiples of an irrational $\\beta$! Whenever $\\delta = \\{\\beta\\} \\in (0, 1/2)$, the explicit integer $k = \\lfloor 1/(2\\delta) \\rfloor + 1$ steps straight into $(\\frac{1}{2}, \\frac{1}{2} + \\delta) \\subset (\\frac{1}{2}, 1)$ in two lines.',
-    refs: ['ch2/thm-2.16', 'thm-3.3'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.16' },
+      { kind: 'requires', target: '3/thm-3.3' },
+    ],
   },
   {
     id: 'l2.3',
@@ -161,7 +166,9 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Remember the universal digit-product bound $g(n) \\le d_k \\cdot 9^k \\le n$ (strict for all $n \\ge 10$): whenever a quadratic or polynomial in $n$ equals $g(n)$ (or $S(n)$), plugging $g(n) \\le n$ collapses the domain to a tiny finite interval instantly.',
-    refs: ['thm-3.1'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.1' },
+    ],
   },
   {
     id: 'l2.4',
@@ -212,7 +219,10 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Notice the decimal shortcut: $a_n$ is literally three copies of $a_{n-1}$ placed side by side, so $a_n / a_{n-1} = 10^{2 \\cdot 3^{n-1}} + 10^{3^{n-1}} + 1$ has digit sum $1 + 1 + 1 = 3$, forcing $3 \\mid (a_n / a_{n-1})$ on sight! (Inducting yields $3^n \\mid R_{3^n}$, matching Theorem 3.12(b).)',
-    refs: ['def-3.10', 'thm-3.12'],
+    relations: [
+      { kind: 'requires', target: '3/def-3.10' },
+      { kind: 'requires', target: '3/thm-3.12' },
+    ],
   },
   {
     id: 'l2.5',
@@ -265,7 +275,10 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       'This problem proves the foundation of "casting out nines" directly from Theorem 1.3 without assuming congruence arithmetic: two integers differ by a multiple of $9$ iff they leave the exact same remainder $f(\\cdot) \\in \\{0, \\dots, 8\\}$.',
     pitfall:
       'When $f(n)$ denotes the remainder upon division by $9$, multiples of $9$ give $f(n) = 0$ (NOT $9$), with $f(0) = 0$.',
-    refs: ['ch1/thm-1.3', 'thm-3.8'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.3' },
+      { kind: 'requires', target: '3/thm-3.8' },
+    ],
   },
   {
     id: 'l2.6',
@@ -319,7 +332,10 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In digit-reversal multiplication problems ($k \\cdot \\overline{abcd} = \\overline{dcba}$), always squeeze the outer digits first (no-carry bound $ka < 10$ + units-digit congruence $kd \\equiv a \\pmod{10}$) before writing the full polynomial equation.',
-    refs: ['def-3.2', 'thm-3.1'],
+    relations: [
+      { kind: 'requires', target: '3/def-3.2' },
+      { kind: 'requires', target: '3/thm-3.1' },
+    ],
   },
   {
     id: 'l2.7',
@@ -401,7 +417,11 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For long all-$1$\'s strings with one altered digit $d$ at position $k$ from the right ($10^{k-1}$), always write $N = R_n + (d - 1) 10^{k-1}$ and reduce $n$ and $k - 1$ modulo the period $\\operatorname{ord}_p(10)$ (which is $6$ for $p \\in \\{7, 13\\}$!).',
-    refs: ['thm-3.5', 'thm-3.8', 'lem-3.11'],
+    relations: [
+      { kind: 'requires', target: '3/lem-3.11' },
+      { kind: 'requires', target: '3/thm-3.5' },
+      { kind: 'requires', target: '3/thm-3.8' },
+    ],
   },
   {
     id: 'l2.8',
@@ -455,7 +475,9 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For permutation counts divisible by $11$, never test cases blindly: write $E + O = \\text{(total digit sum)}$, bound $E - O$, filter by parity ($E - O \\equiv E + O \\pmod 2$), and solve for the exact target sums $E$ and $O$.',
-    refs: ['thm-3.8'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.8' },
+    ],
   },
   {
     id: 'l2.9',
@@ -508,7 +530,10 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       'For the first nonzero base-$2$ bit of $\\{x\\} \\in (0, 1)$, simply locate $k$ such that $2^{-k} \\le \\{x\\} < 2^{-(k-1)}$: here $\\frac{1}{8} < \\frac{3}{16} < \\frac{1}{4}$ pins $k = 3$ immediately without even expanding the whole fraction.',
     pitfall:
       'Because $21.1875$ is a $2$-adic rational, always verify that the dual infinite-tail expansion $(10101.0010\\overline{1})_2$ does not change the answer!',
-    refs: ['thm-3.5'],
+    relations: [
+      { kind: 'requires', target: '3/def-3.4' },
+      { kind: 'requires', target: '3/thm-3.5' },
+    ],
   },
   {
     id: 'l2.10',
@@ -562,7 +587,10 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Factoring $495 = 5 \\cdot 9 \\cdot 11$ turns a scary-looking $6$-digit palindrome count into a $10$-second calculation: $11$ is free for even palindromes, $5$ locks $a = 5$ (no leading zero!), and $9$ leaves just two diagonals $b + c \\in \\{4, 13\\}$.',
-    refs: ['l1.2', 'thm-3.8', 'ch1/thm-1.8'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '3/thm-3.8' },
+    ],
   },
   {
     id: 'l2.11',
@@ -612,7 +640,9 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a limit involves base-$b$ digit counts $D_b(a^n)$ divided by $n$, replace $D_b(a^n)/n$ straight with $\\log_b a$ via Theorem 3.3(b) and telescope products like $(\\log_6 8)(\\log_4 6) = \\log_4 8 = 3/2$.',
-    refs: ['thm-3.3'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.3' },
+    ],
   },
   {
     id: 'l2.12',
@@ -666,7 +696,9 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       'Watch out for the trap of dividing $3^5 = 243$ blindly by $3$: here $k \\in \\{0, 3\\}$ gives $72$, $k \\in \\{1, 4\\}$ gives $90$, and $k \\in \\{2, 5\\}$ happens to give $81$! Because $\\{2, 3, 9\\}$ is NOT uniform modulo $3$, always count explicitly by the multiplicity of the nonzero-residue digit.',
     pitfall:
       'Dividing $3^5 = 243$ by $3$ gives $81$ ONLY by coincidence here, if the question had asked for remainder $1 \\pmod 3$, the answer would be $90$, not $81$!',
-    refs: ['thm-3.8'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.8' },
+    ],
   },
   {
     id: 'l2.13',
@@ -730,7 +762,9 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Memorize the full binary Josephus formula (skip $1$, delete $2$): writing $N = 2^m + \\ell$ with $0 \\le \\ell < 2^m$, the survivor is $J(N) = 2\\ell + 1$ (moving the leading binary $1$-bit of $N$ to the units place!). At any exact power of $2$ ($\\ell = 0$), the survivor is always $1$.',
-    refs: ['def-3.2'],
+    relations: [
+      { kind: 'requires', target: '3/def-3.2' },
+    ],
   },
   {
     id: 'l2.14',
@@ -782,7 +816,10 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In base $2$, a purely periodic fraction with a single $1$-bit per period of length $m$ is $(0.\\overline{0\\dots 01})_2 = \\sum_{j=1}^{\\infty} 2^{-mj} = \\frac{1}{2^m - 1}$, immediately identifying $\\frac{1}{7} = \\frac{1}{2^3 - 1}$ on sight!',
-    refs: ['ch2/thm-2.13', 'we-3.6', 'def-3.10'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+      { kind: 'requires', target: '3/def-3.10' },
+    ],
   },
   {
     id: 'l2.15',
@@ -846,7 +883,11 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a repeating-block integer factors as $N = K \\cdot M$ with $K$ squarefree and $K > M > 0$ (here $10101 = 3 \\cdot 7 \\cdot 13 \\cdot 37 > 99 \\ge \\overline{xy}$), $N$ can NEVER be a perfect $b$-th power ($b \\ge 2$), because every prime divisor of $K$ would be forced into $M$ to raise $v_p(N)$ to at least $2$.',
-    refs: ['ch2/thm-2.13', 'ch2/lem-2.6', 'l1.4', 'thm-3.12'],
+    relations: [
+      { kind: 'requires', target: '2/lem-2.6' },
+      { kind: 'requires', target: '2/thm-2.13' },
+      { kind: 'requires', target: '3/thm-3.12' },
+    ],
   },
   {
     id: 'l2.17',
@@ -910,7 +951,11 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Two-stage modular construction template for decimal-digit existence proofs: (1) satisfy the $2^k$ or $5^k$ tail locally by prefix-induction (Worked Example 3.20); (2) satisfy the coprime part $m$ globally by padding to period length $s$ ($10^s \\equiv 1 \\pmod m$) and repeating the block $m$ times so the sum of $m$ unit residues vanishes modulo $m$.',
-    refs: ['we-3.20', 'thm-3.5', 'ch1/thm-1.8'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '3/thm-3.5' },
+      { kind: 'requires', target: '3/we-3.20' },
+    ],
   },
   {
     id: 'l3.1',
@@ -961,7 +1006,9 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Why is $S(x)/S(kx)$ bounded for $k = 2$ (and $k = 5$) yet unbounded for $k = 3$? Because $2 \\mid 10$ lets you undo $\\times 2$ with $\\times 5$ to hit $10x$ (preserving $S$), whereas $\\gcd(3, 10) = 1$ allows $3 x_m = 10^m + 2$ to collapse arbitrarily many $3$\'s into zeros via carries!',
-    refs: ['thm-3.9'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.9' },
+    ],
   },
   {
     id: 'l3.2',
@@ -1011,7 +1058,10 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a sequence satisfies $\\gcd(a_m, a_n) = a_{\\gcd(m, n)}$ with $a_1 = 1$ (repunits, Mersenne numbers, or Fibonacci numbers), prime indices $p_1 < p_2 < \\dots$ immediately extract an infinite pairwise coprime subsequence.',
-    refs: ['ch2/thm-2.9', 'lem-3.11', 'ch1/l3.2'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.9' },
+      { kind: 'requires', target: '3/lem-3.11' },
+    ],
   },
   {
     id: 'l3.3',
@@ -1076,7 +1126,9 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Adding $1$ to an integer ending in $t$ nines always obeys $S(A + 1) = S(A) - 9t + 1$: because $A + 1$ then ends in $0$, you can get ONE massive digit-sum reset modulo $m$, never two in a row, which caps consecutive non-multiples across full decades cleanly!',
-    refs: ['thm-3.9'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.9' },
+    ],
   },
   {
     id: 'l3.4',
@@ -1137,7 +1189,9 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Balanced ternary $\\{-1, 0, +1\\}$ turns a $3$-state balance scale (Left / Aside / Right) on powers of $3$ into a lossless parallel decoder: $k$ weighings identify up to $3^k$ weights $1, 3, \\dots, 3^{3^k - 1}$ in parallel, and Pigeonhole proves $\\lceil \\log_3 N \\rceil$ is optimal even adaptively.',
-    refs: ['thm-3.1'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.1' },
+    ],
   },
   {
     id: 'l3.5',
@@ -1203,6 +1257,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Greedy sequences avoiding $p$-term arithmetic progressions live naturally in base $p$: isolate the lowest nonzero base-$p$ column of the common difference $d = p^r d\'$ to kill APs inside digit-$(p - 1)$-free integers, and replace all $(p - 1)$-digits simultaneously by $0, 1, \\dots, p - 2$ to prove maximality.',
-    refs: ['we-3.21', 'thm-3.1'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.1' },
+    ],
   },
 ];

@@ -45,7 +45,6 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Writing $\\operatorname{ord}_n(a)$ always requires $\\gcd(a, n) = 1$ first; never confuse $a^{\\varphi(n)} \\equiv 1$ with $\\operatorname{ord}_n(a) = \\varphi(n)$!',
-    refs: ['thm-9.2', 'def-9.6', 'thm-9.9'],
   },
   {
     id: 'thm-9.2',
@@ -95,7 +94,9 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Theorem 9.2 is the engine of the entire chapter: it converts modular exponent equations $a^m \\equiv 1 \\pmod{n}$ into exact divisibility $k \\mid m$ and $k \\mid \\varphi(n)$!',
-    refs: ['def-9.1', 'thm-9.4', 'thm-9.5', 'thm-9.8', 'l1.1'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.1' },
+    ],
   },
   {
     id: 'def-9.3',
@@ -136,7 +137,10 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Every $a^n - 1$ splits over $\\mathbb{Z}$ into $\\prod_{d \\mid n} \\Phi_d(a)$, and $\\Phi_n(0) = \\pm 1$ guarantees that no prime dividing $a$ can ever divide $\\Phi_n(a)$!',
-    refs: ['thm-9.4', 'we-9.24', 'l3.2'],
+    relations: [
+      { kind: 'motivates', target: '9/l3.2' },
+      { kind: 'motivates', target: '9/we-9.24' },
+    ],
   },
   {
     id: 'thm-9.4',
@@ -179,7 +183,12 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Every prime divisor $q$ of $\\Phi_n(a)$ satisfies either $q \\equiv 1 \\pmod{n}$ or $q \\mid n$, giving an elementary Euclid-style engine for infinitely many primes $q \\equiv 1 \\pmod{n}$!',
-    refs: ['def-9.3', 'thm-9.2', 'we-9.24', 'l3.2'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.3' },
+      { kind: 'requires', target: '9/thm-9.2' },
+      { kind: 'appliesTo', target: '9/l3.2' },
+      { kind: 'appliesTo', target: '9/we-9.24' },
+    ],
   },
   {
     id: 'thm-9.5',
@@ -221,7 +230,10 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Never restrict multiplicative orders to prime moduli: taking $M = a^n - 1$ directly proves $n \\mid \\varphi(a^n - 1)$ in three lines without knowing a single prime factor of $a^n - 1$!',
-    refs: ['def-9.1', 'thm-9.2'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.1' },
+      { kind: 'requires', target: '9/thm-9.2' },
+    ],
   },
   {
     id: 'def-9.6',
@@ -263,7 +275,10 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To prove $g$ is a primitive root modulo $n$, Euler\'s Theorem is never enough; you must verify $g^{\\varphi(n)/q} \\not\\equiv 1 \\pmod{n}$ for every prime $q \\mid \\varphi(n)$!',
-    refs: ['def-9.1', 'lem-9.7', 'thm-9.8', 'thm-9.9', 'def-9.10'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.1' },
+      { kind: 'motivates', target: '9/lem-9.7' },
+    ],
   },
   {
     id: 'lem-9.7',
@@ -306,7 +321,6 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Lagrange\'s root bound in $\\mathbb{F}_p[X]$ is the exact algebraic reason $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ is cyclic: $X^d - 1 \\equiv 0 \\pmod{p}$ can never have more than $d$ roots!',
-    refs: ['thm-9.8', 'def-9.6'],
   },
   {
     id: 'thm-9.8',
@@ -360,7 +374,11 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The Lagrange-plus-Gauss squeeze is one of the cleanest non-constructive existence proofs in mathematics: it proves BOTH existence and the exact count $\\varphi(d)$ for every $d \\mid (p - 1)$ at once!',
-    refs: ['lem-9.7', 'thm-9.2', 'thm-9.9', 'l1.2'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.6' },
+      { kind: 'requires', target: '9/lem-9.7' },
+      { kind: 'requires', target: '9/thm-9.2' },
+    ],
   },
   {
     id: 'thm-9.9',
@@ -410,7 +428,11 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Know the exact cyclic list $\\{1, 2, 4, p^k, 2p^k\\}$, the count $\\varphi(\\varphi(n))$, and the one-line lift check $g^{p-1} \\not\\equiv 1 \\pmod{p^2}$ cold!',
-    refs: ['thm-9.8', 'def-9.6', 'we-9.20', 'def-9.10'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.1' },
+      { kind: 'requires', target: '9/def-9.6' },
+      { kind: 'requires', target: '9/thm-9.8' },
+    ],
   },
   {
     id: 'def-9.10',
@@ -452,7 +474,11 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Setting $k = 2$ and $n = p$ (odd prime) in the power-residue criterion $a^{\\varphi(n)/d} \\equiv 1$ recovers Euler\'s Criterion $a^{(p-1)/2} \\equiv 1 \\pmod{p}$ immediately!',
-    refs: ['def-9.6', 'thm-9.9', 'thm-9.12'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.6' },
+      { kind: 'requires', target: '9/thm-9.9' },
+      { kind: 'motivates', target: '9/thm-9.12' },
+    ],
   },
   {
     id: 'def-9.11',
@@ -496,7 +522,6 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       'Never evaluate $\\left(\\frac{a}{n}\\right)$ for a composite $n$ as if it were prime: factor $n$ via CRT first! And memorize the exact root-count indicator $1 + \\left(\\frac{a}{p}\\right)$.',
     pitfall:
       'The Legendre symbol $\\left(\\frac{a}{p}\\right)$ is defined ONLY for odd primes $p$! For composite $n = 15$, $\\left(\\frac{2}{3}\\right)\\left(\\frac{2}{5}\\right) = (-1)(-1) = +1$, yet $x^2 \\equiv 2 \\pmod{15}$ has NO solution because $2$ is a non-residue modulo BOTH $3$ and $5$!',
-    refs: ['thm-9.12', 'thm-9.14', 'thm-9.15', 'we-9.26', 'l3.4'],
   },
   {
     id: 'thm-9.12',
@@ -576,7 +601,11 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       'Euler\'s Criterion bridges powers and quadratic characters: it proves complete multiplicativity in two lines and makes every $\\left(\\frac{-1}{p}\\right)$ mirror symmetry transparent!',
     pitfall:
       'Euler’s Criterion requires $p$ to be an ODD prime: at $p = 2$, $(p-1)/2$ is not even an integer, and for $p \\mid a$ both sides equal $0$ (not $\\pm 1$), always check $p \\nmid a$ before claiming $a^{(p-1)/2} \\equiv \\pm 1 \\pmod{p}$!',
-    refs: ['def-9.11', 'thm-9.8', 'lem-9.13', 'thm-9.14', 'we-9.27'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.11' },
+      { kind: 'requires', target: '9/thm-9.8' },
+      { kind: 'appliesTo', target: '9/we-9.21' },
+    ],
   },
   {
     id: 'lem-9.13',
@@ -621,7 +650,9 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Gauss\'s Lemma transforms the algebraic Legendre symbol into a pure counting parity $(-1)^n$; directly unlocking BOTH the Second Supplement $\\left(\\frac{2}{p}\\right)$ and Eisenstein\'s lattice proof of Quadratic Reciprocity!',
-    refs: ['thm-9.12', 'thm-9.14', 'thm-9.15'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.12' },
+    ],
   },
   {
     id: 'thm-9.14',
@@ -668,7 +699,13 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       'Memorize both supplements cold: $-1$ is a QR iff $p \\equiv 1 \\pmod{4}$, and $2$ is a QR iff $p \\equiv \\pm 1 \\pmod{8}$; they peel off every sign and factor of $2$ before Quadratic Reciprocity flips odd primes!',
     pitfall:
       'Never confuse the mod-$8$ classes of the Second Supplement: $\\left(\\frac{2}{p}\\right) = +1$ holds for $p \\equiv 1, 7 \\pmod{8}$ (i.e. $\\pm 1 \\pmod 8$), NOT $p \\equiv 1, 3 \\pmod{8}$; quick sanity check: $2 \\equiv 3^2 \\pmod{7}$ ($7 \\equiv -1 \\pmod 8$) while squares mod $3$ are only $\\{0, 1\\}$!',
-    refs: ['thm-9.12', 'lem-9.13', 'thm-9.15', 'thm-9.16', 'we-9.21', 'we-9.23'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.11' },
+      { kind: 'requires', target: '9/lem-9.13' },
+      { kind: 'requires', target: '9/thm-9.12' },
+      { kind: 'appliesTo', target: '9/we-9.21' },
+      { kind: 'motivates', target: '9/thm-9.15' },
+    ],
   },
   {
     id: 'thm-9.15',
@@ -769,7 +806,10 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       'Quadratic Reciprocity flips $\\left(\\frac{p}{q}\\right) \\leftrightarrow \\left(\\frac{q}{p}\\right)$ with a minus sign ONLY when BOTH odd primes satisfy $p \\equiv q \\equiv 3 \\pmod{4}$, and holds strictly for distinct odd primes!',
     pitfall:
       'Never flip $\\left(\\frac{a}{p}\\right)$ before peeling out signs ($-1$), powers of $2$, and factoring $a$ into odd primes (unless you consciously use the Jacobi symbol, Thm 9.20)! Flipping a negative or even numerator directly breaks the sign formula.',
-    refs: ['lem-9.13', 'thm-9.14', 'we-9.25', 'we-9.27', 'l1.3'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.11' },
+      { kind: 'requires', target: '9/lem-9.13' },
+    ],
   },
   {
     id: 'thm-9.16',
@@ -814,7 +854,9 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       'Whenever a prime $p \\equiv 3 \\pmod{4}$ divides a sum of two squares $x^2 + y^2$, it MUST divide both $x$ and $y$; instantly killing Mordell equations like $y^2 + 1 = x^3 + 8$ (L3.3) and proving necessity in Fermat\'s Two-Square Theorem!',
     pitfall:
       'The trap fires ONLY for primes $p \\equiv 3 \\pmod{4}$! For $p = 2$ ($2 \\mid 1^2 + 1^2$) or $p \\equiv 1 \\pmod{4}$ ($5 \\mid 1^2 + 2^2$), $p$ divides $x^2 + y^2$ while dividing neither $x$ nor $y$.',
-    refs: ['thm-9.14', 'thm-9.18', 'l1.4', 'l3.3'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.14' },
+    ],
   },
   {
     id: 'lem-9.17',
@@ -866,7 +908,6 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Thue\'s Lemma shrinks ANY modular ratio $a \\bmod p$ into a fraction $y_0/x_0 \\pmod{p}$ with BOTH numerator and denominator strictly under $\\sqrt{p}$, turning $a^2 \\equiv -1 \\pmod{p}$ straight into $x_0^2 + y_0^2 = p$!',
-    refs: ['thm-9.18'],
   },
   {
     id: 'thm-9.18',
@@ -950,7 +991,13 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       'A positive integer $n$ is a sum of two squares iff EVERY prime $q \\equiv 3 \\pmod{4}$ enters $n$ with an EVEN exponent, and primes $p \\equiv 1 \\pmod{4}$ have a UNIQUE representation up to signs and swap!',
     pitfall:
       'Do NOT reject odd powers of $2$ in the general criterion: $2 = 1^2 + 1^2$ is itself a sum of two squares, so $v_2(n)$ can be ANY nonnegative integer (even OR odd), ONLY primes $q \\equiv 3 \\pmod{4}$ must have even exponent!',
-    refs: ['thm-9.14', 'thm-9.16', 'lem-9.17', 'l1.4', 'l2.5'],
+    relations: [
+      { kind: 'requires', target: '9/lem-9.17' },
+      { kind: 'requires', target: '9/thm-9.14' },
+      { kind: 'requires', target: '9/thm-9.16' },
+      { kind: 'motivates', target: '9/l3.3' },
+      { kind: 'motivates', target: '11/thm-11.17' },
+    ],
   },
   {
     id: 'thm-9.20',
@@ -1014,6 +1061,10 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       'To compute a Legendre symbol $\\left(\\frac{a}{p}\\right)$ quickly, treat it as a Jacobi symbol: reduce mod the denominator, pull out powers of $2$, and flip odd numbers immediately without wasting time factoring composite numerators!',
     pitfall:
       'For composite odd $n$, $\\left(\\frac{a}{n}\\right) = -1$ DOES prove $a$ is a quadratic non-residue mod $n$, but $\\left(\\frac{a}{n}\\right) = +1$ does NOT prove $a$ is a quadratic residue (an even number of $-1$ Legendre factors cancel, as in $\\left(\\frac{2}{15}\\right) = (-1)(-1) = +1$)!',
-    refs: ['def-9.11', 'thm-9.14', 'thm-9.15'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.11' },
+      { kind: 'requires', target: '9/thm-9.14' },
+      { kind: 'requires', target: '9/thm-9.15' },
+    ],
   },
 ];

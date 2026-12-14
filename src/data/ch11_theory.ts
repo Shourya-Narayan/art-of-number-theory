@@ -72,7 +72,6 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
       'Read positivity constraints with a magnifying glass: $1 = 1^2 - 0^2$ and $4 = 2^2 - 0^2$ work over $\\mathbb{Z}$ but are FORBIDDEN over $\\mathbb{Z}_{>0}$ (CMI 2018 A5)!',
     pitfall:
       'Forgetting to exclude $n = 1$ and $n = 4$ when a problem specifies POSITIVE integers $a, b \\in \\mathbb{Z}_{>0}$ is one of the most frequent exam traps.',
-    refs: ['we-11.16', 'l1.1', 'l2.1'],
   },
   {
     id: 'def-11.2',
@@ -123,7 +122,6 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Before doing ANY modular arithmetic on a homogeneous (or near-homogeneous) Diophantine equation, immediately divide out $g = \\gcd(x_1, \\dots, x_k)$ to assume $\\gcd = 1$!',
-    refs: ['def-11.5', 'thm-11.10', 'l2.11'],
   },
   {
     id: 'lem-11.3',
@@ -174,7 +172,6 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an equation is symmetric in positive integers $a_1, \\dots, a_n$, ALWAYS impose $a_1 \\le a_2 \\le \\dots \\le a_n$ WLOG; it turns infinite search spaces into 2–3 tiny cases!',
-    refs: ['we-11.17', 'l2.5'],
   },
   {
     id: 'thm-11.4',
@@ -233,7 +230,9 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
       'Never guess $Q(n)$ by trial and error: take the first few terms of the binomial expansion of $\\sqrt{P(n)}$ and split by residue class whenever a fraction like $n/2$ appears!',
     pitfall:
       'Expressions like $n^3 + n/2$ are NOT integers when $n$ is odd; you MUST split into even and odd cases before invoking Theorem 11.4.',
-    refs: ['we-11.17', 'l1.2', 'l2.2'],
+    relations: [
+      { kind: 'appliesTo', target: '11/l1.2' },
+    ],
   },
   {
     id: 'def-11.5',
@@ -282,7 +281,9 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Never assume a Pythagorean triple in an exam problem is primitive unless stated, always write $(x, y, z) = d(2st, s^2 - t^2, s^2 + t^2)$ with scalar factor $d \\ge 1$!',
-    refs: ['def-11.2', 'thm-11.7', 'lem-11.8'],
+    relations: [
+      { kind: 'requires', target: '11/def-11.2' },
+    ],
   },
   {
     id: 'lem-11.6',
@@ -331,7 +332,6 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'This three-line lemma is the engine behind Pythagorean parametrization (Thm 11.7), Fermat’s Last Theorem for $n = 4$ (Thm 11.9), and nearly every Olympiad descent proof!',
-    refs: ['thm-11.7', 'thm-11.9', 'we-11.20'],
   },
   {
     id: 'thm-11.7',
@@ -429,7 +429,11 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
       'The complete list of ALL Pythagorean triples (primitive or not) is $d(2st, s^2 - t^2, s^2 + t^2)$ with $d \\ge 1$, $\\gcd(s, t) = 1$, $s > t \\ge 1$, and $s \\not\\equiv t \\pmod{2}$!',
     pitfall:
       'Never omit the opposite-parity constraint $s \\not\\equiv t \\pmod{2}$! Picking coprime odd parameters $(s, t) = (3, 1)$ gives $(2st, s^2 - t^2, s^2 + t^2) = (6, 8, 10)$, which has $\\gcd = 2$ and is NOT primitive!',
-    refs: ['def-11.5', 'lem-11.6', 'lem-11.8', 'thm-11.9', 'l1.3'],
+    relations: [
+      { kind: 'requires', target: '11/def-11.5' },
+      { kind: 'requires', target: '11/lem-11.6' },
+      { kind: 'appliesTo', target: '11/we-11.19' },
+    ],
   },
   {
     id: 'lem-11.8',
@@ -484,7 +488,10 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Every Pythagorean triple automatically carries $3 \\mid xy$, $4 \\mid xy$, $5 \\mid xyz$, and $60 \\mid xyz$, and if $3 \\mid z$, rescaling $(x/3, y/3, z/3)$ collects an extra $3^3 \\cdot 3 = 3^4$!',
-    refs: ['thm-11.7', 'l2.11'],
+    relations: [
+      { kind: 'requires', target: '11/def-11.5' },
+      { kind: 'requires', target: '11/thm-11.7' },
+    ],
   },
   {
     id: 'thm-11.9',
@@ -596,7 +603,13 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
       'Strengthening $x^4 + y^4 = w^4$ to $x^4 + y^4 = z^2$ is the textbook lesson of Infinite Descent: broaden the target equation so the descended variables satisfy the EXACT same form!',
     pitfall:
       'Never attempt Fermat’s descent directly on $x^4 + y^4 = w^4$: the second Pythagorean step yields $x_1^4 + y_1^4 = z_1^2$ (a SQUARE on the RHS, not a fourth power), so the descent only closes if you strengthen the claim to $x^4 + y^4 = z^2$ first!',
-    refs: ['lem-11.6', 'thm-11.7', 'we-11.20'],
+    relations: [
+      { kind: 'requires', target: '11/lem-11.6' },
+      { kind: 'requires', target: '11/thm-11.7' },
+      { kind: 'motivates', target: '11/thm-11.10' },
+      { kind: 'motivates', target: '11/thm-11.17' },
+      { kind: 'motivates', target: '11/we-11.20' },
+    ],
   },
   {
     id: 'thm-11.10',
@@ -683,7 +696,10 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
       'Whenever $p \\equiv 3 \\pmod{4}$, the $p$-adic valuation of $x^2 + y^2$ is ALWAYS EVEN ($2\\min(v_p(x), v_p(y))$); immediately killing any equation where the RHS has an odd $v_p$!',
     pitfall:
       'The hypothesis $p \\equiv 3 \\pmod{4}$ is non-negotiable: for $p = 2$ ($1^2 + 1^2 = 2 \\cdot 1^2$) and every prime $p \\equiv 1 \\pmod{4}$ (e.g. $1^2 + 2^2 = 5 \\cdot 1^2$), $x^2 + y^2 = pz^2$ has infinitely many primitive nonzero solutions!',
-    refs: ['def-11.2', 'thm-11.9', 'l1.3'],
+    relations: [
+      { kind: 'requires', target: '11/def-11.2' },
+      { kind: 'motivates', target: '11/thm-11.17' },
+    ],
   },
   {
     id: 'thm-11.11',
@@ -762,7 +778,6 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
       'Every complete Vieta Jumping proof checks THREE things for the flipped root $x\'$: (1) integrality via $B(y) - x$, (2) membership in the domain ($x\' \\ge 0$ or $x\' > 0$), and (3) strict descent $x\' < x$!',
     pitfall:
       'Never skip proving $x\' \\ge 0$: if $x\'$ were negative, $(x\', y)$ would leave $\\mathcal{S}_k$ and no contradiction would occur!',
-    refs: ['we-11.21'],
   },
   {
     id: 'def-11.12',
@@ -811,7 +826,6 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Memorize the first five fundamental Pell seeds ($d = 2, 3, 5, 6, 7$) and remember: if you spot a negative Pell solution $(u_1, v_1)$ first, squaring $(u_1 + v_1\\sqrt{d})^2$ hands you $(x_1, y_1)$ instantly!',
-    refs: ['thm-11.14', 'thm-11.15', 'thm-11.16', 'l1.4'],
   },
   {
     id: 'thm-11.14',
@@ -875,7 +889,9 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Once you find $(x_1, y_1)$, the trace recurrence $z_{n+1} = 2x_1 z_n - z_{n-1}$ spins out every solution in seconds, and multiplying any seed of $x^2 - dy^2 = N$ by $(x_1 + y_1\\sqrt{d})^n$ yields infinitely many solutions of norm $N$!',
-    refs: ['def-11.12', 'thm-11.15', 'we-11.22', 'we-11.23', 'l1.4'],
+    relations: [
+      { kind: 'requires', target: '11/def-11.12' },
+    ],
   },
   {
     id: 'thm-11.15',
@@ -941,7 +957,10 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To test whether $x^2 - dy^2 = -1$ is solvable once you know the $+1$ fundamental solution $(x_1, y_1)$, check if $(x_1, y_1)$ factors as $(u_1^2 + dv_1^2,\\; 2u_1 v_1)$, as in $d = 34$!',
-    refs: ['def-11.12', 'thm-11.14'],
+    relations: [
+      { kind: 'requires', target: '11/def-11.12' },
+      { kind: 'requires', target: '11/thm-11.14' },
+    ],
   },
   {
     id: 'thm-11.16',
@@ -1012,7 +1031,11 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
       'Continued fractions convert Pell’s equation from guesswork into a guaranteed integer algorithm: run $(P_k, Q_k, a_k)$ until $a_L = 2a_0$, read the parity of $L$ for $-1$ solvability, and take $(p_{L-1}, q_{L-1})$!',
     pitfall:
       'Do NOT stop at $a_L = 2a_0$ and take $(p_L, q_L)$: the fundamental solution is the convergent ONE STEP BEFORE $2a_0$, namely $(p_{L-1}, q_{L-1})$ (using $a_0, a_1, \\dots, a_{L-1}$)!',
-    refs: ['def-11.12', 'thm-11.14', 'thm-11.15'],
+    relations: [
+      { kind: 'requires', target: '11/def-11.12' },
+      { kind: 'requires', target: '11/thm-11.14' },
+      { kind: 'requires', target: '11/thm-11.15' },
+    ],
   },
   {
     id: 'thm-11.17',
@@ -1069,6 +1092,5 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
       'Every nonnegative integer is a sum of four squares (while numbers of the form $4^a(8b + 7)$ fail for three squares); the proof showcases Pigeonhole + multiplicative norm identity + Infinite Descent working in harmony!',
     pitfall:
       'Forgetting that $0^2$ is allowed! For example $7 = 2^2 + 1^2 + 1^2 + 1^2$ uses four positive squares, whereas $5 = 2^2 + 1^2 + 0^2 + 0^2$ uses two zeros.',
-    refs: ['ch9/thm-9.18', 'thm-11.9', 'thm-11.10'],
   },
 ];

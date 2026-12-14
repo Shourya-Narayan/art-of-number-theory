@@ -1,3 +1,4 @@
+import { getContentId, normalizeLocalId, parseContentId, type ContentId } from '../../data/contentIdentity';
 import type { AtlasFilterTag, LiveViewMode, ProofSummary } from '../../data/types';
 
 // ---------- Deep Link Hash Parsing & Formatting ----------
@@ -74,15 +75,15 @@ function computeItemFilterMask(item: ProofSummary): number {
 }
 
 const META_HAYSTACK_CACHE = new WeakMap<ProofSummary, string>();
-const ITEM_KEY_CACHE = new WeakMap<ProofSummary, string>();
+const ITEM_KEY_CACHE = new WeakMap<ProofSummary, ContentId>();
 
-function getItemKey(item: ProofSummary): string {
-  let k = ITEM_KEY_CACHE.get(item);
-  if (k === undefined) {
-    k = `${item.chapter}/${item.id}`;
-    ITEM_KEY_CACHE.set(item, k);
+function getItemKey(item: ProofSummary): ContentId {
+  let cachedKey = ITEM_KEY_CACHE.get(item);
+  if (cachedKey === undefined) {
+    cachedKey = getContentId(item);
+    ITEM_KEY_CACHE.set(item, cachedKey);
   }
-  return k;
+  return cachedKey;
 }
 
 function getMetaHaystack(item: ProofSummary): string {
@@ -329,6 +330,23 @@ export function filterProofItems<T extends ProofSummary>(
       if ((computeItemFilterMask(items[i]) & reqBit) !== 0) out.push(items[i]);
     }
     return out;
+  }
+
+  if (trimmed.includes('/')) {
+    const address = parseHash(trimmed);
+    const contentId = address ? null : parseContentId(trimmed)?.contentId;
+    if (address || contentId) {
+      const matches = items.filter((item) => address
+        ? item.chapter === address.chapter && (
+          normalizeLocalId(item.id) === address.id ||
+          (item.liveModuleId && normalizeLocalId(item.liveModuleId) === address.id)
+        )
+        : getItemKey(item) === contentId
+      );
+      if (address || matches.length) {
+        return reqBit === 0 ? matches : matches.filter(item => (computeItemFilterMask(item) & reqBit) !== 0);
+      }
+    }
   }
 
   const index = getSearchIndex(items, searchText);

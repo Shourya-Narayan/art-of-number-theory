@@ -80,7 +80,10 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Before grinding through Extended Euclid on a bounded linear Diophantine equation, divide the larger coefficient by the smaller ($199 = 2\\cdot 98 + 3$); quotient isolation often reduces the entire problem to 2 lines!',
-    refs: ['thm-1.12', 'l1.5'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.12' },
+      { kind: 'appliesTo', target: '1/l1.5' },
+    ],
   },
   {
     id: 'we-1.21',
@@ -128,7 +131,11 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For the $\\gcd$ of an infinite family $\\{a_k\\}$, NEVER compute huge numbers: eliminate algebraically between $a_1$ and $a_2$ to get a tiny upper bound $D$, then check $D \\mid a_k$ for all $k$.',
-    refs: ['thm-1.5', 'thm-1.8', 'lem-1.9'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.5' },
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '1/lem-1.9' },
+    ],
   },
   {
     id: 'we-1.22',
@@ -183,7 +190,11 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a homogeneous divisibility $P(a,b) \\mid Q(a,b)$ has $\\deg Q = \\deg P + 1$, factor out $d = \\gcd(a,b)$: coprimality forces $P(u,v) \\mid d$, turning divisibility into a MASSIVE lower bound on $d$!',
-    refs: ['thm-1.5', 'thm-1.8', 'lem-1.16'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.5' },
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '1/lem-1.16' },
+    ],
   },
   {
     id: 'we-1.23',
@@ -248,7 +259,10 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Any equation mixing $\\gcd(m,n)$ and $\\operatorname{lcm}(m,n)$ immediately collapses under $m = du, n = dv$ ($\\gcd(u,v)=1$), turning $\\operatorname{lcm} = duv$ into a polynomial in $(d, u, v)$.',
-    refs: ['thm-1.11', 'l2.11'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.11' },
+      { kind: 'appliesTo', target: '1/l2.11' },
+    ],
   },
   {
     id: 'we-1.24',
@@ -329,7 +343,10 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Multiplying $a^m + b^m$ by $a^m - b^m$ upgrades a PLUS-sign gcd into a MINUS-sign gcd $a^{2m} - b^{2m}$, where Lem 1.17 settles the problem in one step!',
-    refs: ['lem-1.17', 'we-1.25'],
+    relations: [
+      { kind: 'requires', target: '1/lem-1.17' },
+      { kind: 'motivates', target: '1/we-1.25' },
+    ],
   },
   {
     id: 'we-1.25',
@@ -402,7 +419,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Once Step 2 gives $A^2 \\equiv 1 \\pmod{d}$, parity of $m\'$ finishes everything in one line: odd $m\'$ gives $A \\equiv -1 \\pmod{d}$ ($d = a^g + 1$), while even $m\'$ gives $1 \\equiv -1 \\pmod{d}$ ($d \\mid 2$). Mnemonic: both odd $\\iff v_2(m) = v_2(n)$!',
-    refs: ['lem-1.17', 'we-1.24'],
+    relations: [{ kind: 'requires', target: '1/lem-1.17' }],
   },
   {
     id: 'we-1.26',
@@ -472,7 +489,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Pair every interior lattice point $(x, y)$ with $(b - x, a - y)$: off-line points split symmetrically around $ax + by = ab$, while coprime reduction $a = du, b = dv$ pins down exactly $d - 1$ points on the diagonal!',
-    refs: ['thm-1.12', 'thm-1.13'],
+    relations: [{ kind: 'requires', target: '1/thm-1.12' }],
   },
 
   // ---------- 5 LEVEL 1 FOUNDATION DRILLS (L1.1 – L1.5) ----------
@@ -530,7 +547,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
       'Using balanced remainders $|r| \\le |b|/2$ cuts the worst-case steps of the Euclidean Algorithm and speeds up mental modular arithmetic by keeping residues small in magnitude.',
     pitfall:
       'If BOTH endpoints were inclusive ($-|b|/2 \\le r \\le |b|/2$), uniqueness would fail for even $b$: e.g., $5 = 10(0) + 5 = 10(1) - 5$.',
-    refs: ['thm-1.3'],
+    relations: [{ kind: 'requires', target: '1/thm-1.3' }],
   },
   {
     id: 'l1.2',
@@ -573,7 +590,10 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever $|ad - bc| = 1$, the two linear forms $an + b$ and $cn + d$ are AUTOMATICALLY coprime for every integer $n$: write the explicit combination to prove it in one line.',
-    refs: ['thm-1.5', 'lem-1.19', 'l2.13'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.5' },
+      { kind: 'motivates', target: '1/l2.13' },
+    ],
   },
   {
     id: 'l1.3',
@@ -620,7 +640,10 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For ANY $2 \\times 2$ integer transformation $(pa+qb, ra+sb)$ of a coprime pair $(a,b)$, its $\\gcd$ ALWAYS divides $|ps - qr|$.',
-    refs: ['thm-1.11', 'lem-1.16'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.11' },
+      { kind: 'requires', target: '1/lem-1.16' },
+    ],
   },
   {
     id: 'l1.4',
@@ -690,7 +713,11 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Notice the exact duality: every common divisor divides $\\gcd(a,b)$, and $\\operatorname{lcm}(a,b)$ divides every common multiple.',
-    refs: ['thm-1.8', 'thm-1.11', 'thm-1.15'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '1/thm-1.11' },
+      { kind: 'requires', target: '1/thm-1.15' },
+    ],
   },
   {
     id: 'l1.5',
@@ -761,7 +788,10 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For $ax - by = c$ with $a, b > 0$, both $x = x_0 + b\'t$ and $y = y_0 + a\'t$ increase together with $t$, so there are INFINITELY many positive solutions and the smallest occurs at the smallest valid $t$.',
-    refs: ['thm-1.10', 'thm-1.12', 'we-1.20'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.10' },
+      { kind: 'requires', target: '1/thm-1.12' },
+    ],
   },
   {
     id: 'l1.6',
@@ -815,6 +845,10 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Practice these three reflexes until they feel automatic: shrink pairs with Euclid, cancel $n$ by matching leading coefficients, and always check $\\gcd(a, b) \\mid c$ before solving $ax + by = c$.',
-    refs: ['thm-1.10', 'thm-1.12', 'lem-1.9'],
+    relations: [
+      { kind: 'requires', target: '1/lem-1.9' },
+      { kind: 'requires', target: '1/thm-1.10' },
+      { kind: 'requires', target: '1/thm-1.12' },
+    ],
   },
 ];

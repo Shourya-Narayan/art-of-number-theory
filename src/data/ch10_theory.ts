@@ -55,7 +55,6 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       'Always distinguish the coefficient ring: divisibility in $\\mathbb{Q}[X]$ allows scaling by rational constants, whereas $\\mathbb{Z}[X]$ only allows unit scaling by $\\pm 1$ and monic Euclidean division!',
     pitfall:
       'Do NOT confuse the formal polynomial $P(X) \\in \\mathbb{F}_p[X]$ with the function $x \\mapsto P(x)$ on $\\mathbb{F}_p$: $X^p$ and $X$ are distinct polynomials of degrees $p$ and $1$, yet define the exact same function mod $p$!',
-    refs: ['thm-10.2', 'thm-10.3', 'def-10.13'],
   },
   {
     id: 'thm-10.2',
@@ -115,7 +114,9 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Every time you divide $A(X) \\in \\mathbb{Z}[X]$ by a monic polynomial $(X - r)$ or $(X^2 + pX + q)$, the quotient and remainder are GUARANTEED to stay in $\\mathbb{Z}[X]$!',
-    refs: ['def-10.1', 'thm-10.3'],
+    relations: [
+      { kind: 'requires', target: '10/def-10.1' },
+    ],
   },
   {
     id: 'thm-10.3',
@@ -176,7 +177,10 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       'Whenever an integer polynomial $P \\in \\mathbb{Z}[X]$ takes the SAME value $c$ at distinct integers $a_1, \\dots, a_k$, immediately write $P(X) - c = (X - a_1)\\cdots(X - a_k)Q(X)$ with $Q \\in \\mathbb{Z}[X]$!',
     pitfall:
       'Never apply the root-count bound $\\#\\text{roots} \\le \\deg P$ modulo a composite number $m$: $\\mathbb{Z}/m\\mathbb{Z}$ has zero divisors and allows root overflow.',
-    refs: ['thm-10.2', 'thm-10.7', 'we-10.24'],
+    relations: [
+      { kind: 'requires', target: '10/def-10.1' },
+      { kind: 'requires', target: '10/thm-10.2' },
+    ],
   },
   {
     id: 'thm-10.4',
@@ -232,7 +236,9 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The instant you see $P \\in \\mathbb{Z}[X]$ together with integer evaluations $P(a_i) = b_i$, write $(a_i - a_j) \\mid (b_i - b_j)$ for EVERY pair $(i, j)$; it cracks the majority of ISI/CMI polynomial problems!',
-    refs: ['thm-10.3', 'thm-10.5', 'l1.1'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.3' },
+    ],
   },
   {
     id: 'thm-10.5',
@@ -290,7 +296,9 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Any periodic point of an integer polynomial $P \\in \\mathbb{Z}[X]$ is EITHER a fixed point ($P(x) = x$) OR part of a 2-cycle ($P(P(x)) = x$); directly cracking ISI UGB 2019 Q7 and IMO 2006 Q5!',
-    refs: ['thm-10.4', 'we-10.26', 'l2.1', 'l3.1'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.4' },
+    ],
   },
   {
     id: 'thm-10.6',
@@ -353,7 +361,10 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To prove a real number $\\alpha$ is irrational (or to force $\\alpha \\in \\mathbb{Z}$ once you know $\\alpha \\in \\mathbb{Q}$), trap $\\alpha$ as a root of a MONIC polynomial in $\\mathbb{Z}[X]$, as in CMI 2014 B2!',
-    refs: ['thm-10.4', 'thm-10.19', 'l1.3', 'l2.2'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.4' },
+      { kind: 'motivates', target: '10/thm-10.19' },
+    ],
   },
   {
     id: 'thm-10.7',
@@ -414,7 +425,9 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Key contrapositive: if a polynomial $P \\in \\mathbb{Z}[X]$ of degree $\\le d$ has MORE than $d$ incongruent roots modulo a prime $p$, then EVERY coefficient of $P$ MUST be divisible by $p$!',
-    refs: ['thm-10.3', 'thm-10.8', 'we-10.25', 'l1.2'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.3' },
+    ],
   },
   {
     id: 'thm-10.8',
@@ -476,7 +489,9 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Every polynomial function on $\\mathbb{F}_p$ collapses uniquely to a polynomial of degree $\\le p - 1$ simply by replacing $X^p$ with $X$, and comparing coefficients of $X^{p-1} - 1 \\equiv \\prod_{a=1}^{p-1}(X - a)$ yields Wilson’s Theorem plus symmetric power-sum congruences!',
-    refs: ['thm-10.7', 'we-10.25', 'l1.2'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.7' },
+    ],
   },
   {
     id: 'def-10.9',
@@ -528,7 +543,9 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Forward differences turn any degree-$d$ polynomial into a constant in $d$ steps without touching fractions; the exact engine behind Pólya’s theorem and rapid polynomial extrapolation!',
-    refs: ['thm-10.10', 'thm-10.11', 'we-10.27', 'l1.4'],
+    relations: [
+      { kind: 'motivates', target: '10/thm-10.10' },
+    ],
   },
   {
     id: 'thm-10.10',
@@ -594,7 +611,10 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'A degree-$d$ polynomial is COMPLETELY determined by its values at any $d + 1$ points; over $\\mathbb{Q}$ or $\\mathbb{F}_p$, and for consecutive integers $0, 1, \\dots, d$, Newton’s finite-difference form computes the exact same unique polynomial in seconds!',
-    refs: ['thm-10.3', 'def-10.9', 'thm-10.11'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.3' },
+      { kind: 'motivates', target: '10/thm-10.11' },
+    ],
   },
   {
     id: 'thm-10.11',
@@ -693,7 +713,9 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       'Testing $P(n) \\in \\mathbb{Z}$ at just $d + 1$ consecutive integers guarantees $P(n) \\in \\mathbb{Z}$ for EVERY integer $n$, and multiplying by $d!$ lets you deploy the Master Law $(a - b) \\mid d!(P(a) - P(b))$!',
     pitfall:
       'Two classic traps: (1) $P(\\mathbb{Z}) \\subseteq \\mathbb{Z}$ does NOT imply $P \\in \\mathbb{Z}[X]$ ($\\binom{X}{2} = \\frac{1}{2}X^2 - \\frac{1}{2}X$ has fractional coefficients!); (2) the $d + 1$ test points in Pólya’s Criterion MUST be CONSECUTIVE integers, e.g. $P(X) = \\frac{X}{2}$ is integral on $0, 2$ yet fails at $1$!',
-    refs: ['def-10.9', 'thm-10.10', 'we-10.27', 'l1.4'],
+    relations: [
+      { kind: 'requires', target: '10/def-10.9' },
+    ],
   },
   {
     id: 'thm-10.12',
@@ -757,7 +779,10 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       'Schur’s Theorem is BOTH a non-existence theorem (no non-constant $P \\in \\mathbb{Z}[X]$ can produce only primes) AND a prime-harvesting engine for Olympiad CRT constructions like L3.2!',
     pitfall:
       'Always handle $P(0) = 0$ separately before dividing by $c = P(0)$, and never forget to justify $|N_m| > 1$ (since $N_m = \\pm 1$ has NO prime divisors!) using $|P(x)| \\to \\infty$ for non-constant $P$.',
-    refs: ['thm-10.4', 'thm-10.22', 'l3.2'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.4' },
+      { kind: 'motivates', target: '10/thm-10.22' },
+    ],
   },
   {
     id: 'def-10.13',
@@ -805,7 +830,9 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Always pull out the content $c(P)$ first so you work with a primitive polynomial; then irreducibility over $\\mathbb{Q}[X]$ and over $\\mathbb{Z}[X]$ become identical by Gauss’s Lemma!',
-    refs: ['lem-10.14', 'thm-10.15'],
+    relations: [
+      { kind: 'requires', target: '10/def-10.1' },
+    ],
   },
   {
     id: 'lem-10.14',
@@ -898,7 +925,10 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       'To prove a polynomial $P \\in \\mathbb{Z}[X]$ is irreducible over $\\mathbb{Q}$, you ONLY ever need to rule out non-trivial factorizations with INTEGER coefficients, never chase rational denominators!',
     pitfall:
       'Never drop the word **primitive** when equating irreducibility in $\\mathbb{Q}[X]$ and $\\mathbb{Z}[X]$: $2X + 2 = 2(X + 1)$ is irreducible in $\\mathbb{Q}[X]$ (since $2$ is a unit in $\\mathbb{Q}$) yet reducible in $\\mathbb{Z}[X]$!',
-    refs: ['def-10.13', 'thm-10.15', 'thm-10.19', 'we-10.29'],
+    relations: [
+      { kind: 'requires', target: '10/def-10.13' },
+      { kind: 'appliesTo', target: '10/we-10.29' },
+    ],
   },
   {
     id: 'thm-10.15',
@@ -994,7 +1024,11 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       'When Eisenstein does not apply directly, ALWAYS try a linear shift $P(X + c)$ (especially $c = \\pm 1$) or reversal $X^n P(1/X)$: both preserve irreducibility over $\\mathbb{Q}[X]$!',
     pitfall:
       'All THREE conditions are mandatory: $X^2 + 4X + 4 = (X + 2)^2$ fails ONLY $2^2 \\nmid a_0$, while $2X^2 + 4X + 2 = 2(X + 1)^2$ fails ONLY $2 \\nmid a_2$ (and is reducible in both $\\mathbb{Q}[X]$ and $\\mathbb{Z}[X]$), always verify $p \\nmid a_n$, $p \\mid a_{0..n-1}$, AND $p^2 \\nmid a_0$!',
-    refs: ['lem-10.14', 'thm-10.16', 'we-10.28', 'l1.5'],
+    relations: [
+      { kind: 'requires', target: '10/def-10.13' },
+      { kind: 'requires', target: '10/lem-10.14' },
+      { kind: 'appliesTo', target: '10/l1.3' },
+    ],
   },
   {
     id: 'thm-10.16',
@@ -1047,7 +1081,11 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The $X = Y + 1$ Eisenstein shift is the single cleanest irreducibility proof in algebra, and implies that the minimal polynomial of $\\zeta_p = e^{2\\pi i / p}$ has degree $p - 1$!',
-    refs: ['thm-10.15', 'thm-10.18', 'we-10.28'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.15' },
+      { kind: 'motivates', target: '10/thm-10.18' },
+      { kind: 'motivates', target: '10/we-10.28' },
+    ],
   },
   {
     id: 'def-10.17',
@@ -1099,7 +1137,6 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Never judge whether $\\alpha \\in \\overline{\\mathbb{Z}}$ by denominators in its radical expression: check whether its minimal polynomial $m_\\alpha(X)$ has ALL integer coefficients!',
-    refs: ['thm-10.18', 'thm-10.19', 'we-10.29', 'l3.4'],
   },
   {
     id: 'thm-10.18',
@@ -1161,7 +1198,10 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To prove a polynomial $P(X)$ is the minimal polynomial of $\\alpha$, you only need THREE checks: (1) $P$ is monic, (2) $P(\\alpha) = 0$, and (3) $P$ is irreducible over $\\mathbb{Q}$!',
-    refs: ['thm-10.2', 'def-10.17', 'thm-10.19', 'we-10.29'],
+    relations: [
+      { kind: 'requires', target: '10/def-10.17' },
+      { kind: 'requires', target: '10/thm-10.2' },
+    ],
   },
   {
     id: 'thm-10.19',
@@ -1223,7 +1263,11 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Combine (b) and (c) for one-line irrationality proofs like Niven’s Theorem: show $2\\cos(r\\pi) = \\zeta + \\zeta^{-1} \\in \\overline{\\mathbb{Z}}$, so whenever it is rational it MUST be an integer in $\\{-2, -1, 0, 1, 2\\}$!',
-    refs: ['thm-10.6', 'lem-10.14', 'thm-10.18', 'l3.4'],
+    relations: [
+      { kind: 'requires', target: '10/def-10.17' },
+      { kind: 'requires', target: '10/lem-10.14' },
+      { kind: 'requires', target: '10/thm-10.18' },
+    ],
   },
   {
     id: 'lem-10.20',
@@ -1273,7 +1317,9 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a problem gives two sparse polynomial conditions like $X^a \\equiv X^b$ and $X^c \\equiv X^b$, immediately collapse the exponent differences to $\\gcd(a - b, c - b)$!',
-    refs: ['thm-10.2', 'l2.2'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.2' },
+    ],
   },
   {
     id: 'thm-10.22',
@@ -1333,6 +1379,11 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'CRT Block Architecture: whenever an Olympiad problem demands $n$ consecutive integers with $n$ independent divisibility properties, assign disjoint prime pools to each offset $x + i$ and invoke CRT!',
-    refs: ['ch4/thm-4.7', 'we-10.30', 'we-10.31', 'l3.2'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'motivates', target: '10/l3.2' },
+      { kind: 'motivates', target: '10/l3.3' },
+      { kind: 'motivates', target: '10/l3.5' },
+    ],
   },
 ];

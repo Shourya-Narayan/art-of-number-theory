@@ -57,7 +57,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'On $\\operatorname{lcm}$ structural questions, always test splitting $n$ into maximal coprime prime-power components $n = \\prod p_i^{e_i}$: prime powers are the exact "indecomposable" atoms under $\\operatorname{lcm}$.',
-    refs: ['thm-1.11'],
+    relations: [{ kind: 'requires', target: '1/thm-1.11' }],
   },
   {
     id: 'l2.2',
@@ -121,7 +121,10 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       'Never stop at $\\gcd(2n+9, 70) \\le 70$! Always check parity/coprimality of $an + b$ against factors of $a$: here $2n + 9$ is odd, slashing the bound from $70$ to $35$.',
     pitfall:
       'Forgetting to strip the factor $2$ from $70$ gives the wrong answer $70$ because $2n + 9$ can never be even!',
-    refs: ['lem-1.19', 'lem-1.9'],
+    relations: [
+      { kind: 'requires', target: '1/lem-1.9' },
+      { kind: 'requires', target: '1/lem-1.19' },
+    ],
   },
   {
     id: 'l2.3',
@@ -175,7 +178,10 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Always test the trivial ideal $S = \\{0\\}$ against every "must contain a positive element" statement; CMI Part A loves hiding the zero-set trap!',
-    refs: ['thm-1.15', 'thm-1.7'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.7' },
+      { kind: 'requires', target: '1/thm-1.15' },
+    ],
   },
   {
     id: 'l2.4',
@@ -285,7 +291,10 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       'Decoupling $x$- and $y$-coordinates (or unfolding into reflected $\\mathbb{Z}^2$ tiles) turns specular reflections into linear periodic motion: returning to BOTH position and velocity forces even bounce counts in each axis, and $\\gcd(p, q) = 1$ locks the first joint return to $t = 2$ with $2(p + q)$ bounces.',
     pitfall:
       'Do not confuse returning to the same POSITION $(x, y)$ with returning to the same STATE (position AND velocity)! In Example 1 $[(.5,.5); \\overrightarrow{(1,0)}]$, the striker passes through $(.5, .5)$ at $t = 1$ heading LEFT $\\overrightarrow{(-1, 0)}$, only half a cycle.',
-    refs: ['thm-1.7', 'thm-1.8'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.7' },
+      { kind: 'requires', target: '1/thm-1.8' },
+    ],
   },
   {
     id: 'l2.5',
@@ -340,7 +349,10 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       'In MCQ GCD problems over PRIMES, always test $p = 2$ separately from odd primes $p \\ge 3$: parity frequently eliminates $1$ as a trap distractor!',
     pitfall:
       'Picking Option (A) $\\{1, 2, 5, 10\\}$ forgets that $p$ is PRIME (for $n = 4$, $\\gcd(17,10)=1$, but $4$ is composite).',
-    refs: ['lem-1.9', 'lem-1.19'],
+    relations: [
+      { kind: 'requires', target: '1/lem-1.9' },
+      { kind: 'requires', target: '1/lem-1.19' },
+    ],
   },
   {
     id: 'l2.6',
@@ -390,7 +402,10 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Instant 10-second ISI reflex: "$N$ leaves the same remainder on $a, b, c$" $\\iff N \\mid \\gcd(b - a,\\, c - b)$.',
-    refs: ['thm-1.3', 'thm-1.5'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.3' },
+      { kind: 'requires', target: '1/thm-1.5' },
+    ],
   },
   {
     id: 'l2.7',
@@ -440,7 +455,10 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       'Read the target quantity carefully: $12$ is the NUMBER OF GROUPS (trap Option A!), whereas the question asks for the SIZE OF EACH GROUP ($252/12 = 21$, Option D).',
     pitfall:
       'Option (A) $12$ is the classic distractor for students who compute $\\gcd(60, 84, 108) = 12$ and stop one step too early.',
-    refs: ['def-1.6', 'l1.4'],
+    relations: [
+      { kind: 'requires', target: '1/def-1.6' },
+      { kind: 'requires', target: '1/l1.4' },
+    ],
   },
   {
     id: 'l2.8',
@@ -514,7 +532,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you see $f(x+y) = f(x) + f(y) - kf(x)f(y)$, immediately set $g(x) = 1 - kf(x)$ to turn it into Cauchy\'s exponential equation $g(x+y) = g(x)g(y)$!',
-    refs: ['thm-1.15'],
+    relations: [{ kind: 'requires', target: '1/thm-1.15' }],
   },
   {
     id: 'l2.9',
@@ -590,7 +608,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Nonnegative lattice-vector reachability ALWAYS splits into two independent tests: (1) a modular invariant ($\\det \\mid \\cdots$), and (2) geometric cone inequalities ($a, b \\ge 0$).',
-    refs: ['thm-1.12'],
+    relations: [{ kind: 'requires', target: '1/thm-1.12' }],
   },
   {
     id: 'l2.10',
@@ -660,7 +678,10 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Bounded linear combinations of $3$ numbers $\\{u, v, w\\}$ ALWAYS invert from the top endpoint into a 2-coin Frobenius problem with exact gap count $\\frac{(p-1)(q-1)}{2}$! (Note: the ISI UGA 2019 Q23 sum has $20$ numbers, giving $101 - 6 = 95$.)',
-    refs: ['thm-1.13', 'thm-1.12'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.12' },
+      { kind: 'requires', target: '1/thm-1.13' },
+    ],
   },
   {
     id: 'l2.11',
@@ -731,7 +752,10 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever $AB = CD$ with $\\gcd(A, C) = 1$ and $\\gcd(B, D) = 1$ (positive integers), you IMMEDIATELY get exact equality $A = D$ and $B = C$: zero primes needed!',
-    refs: ['thm-1.8', 'lem-1.16'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '1/lem-1.16' },
+    ],
   },
   {
     id: 'l2.13',
@@ -778,7 +802,10 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever two factorial or linear expressions share a common backbone, subtract an explicit multiple to kill the big term and watch the remainder drop to $1$ (or a factor of $n!$).',
-    refs: ['thm-1.8', 'lem-1.9', 'l1.2'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '1/lem-1.9' },
+    ],
   },
 
   // ---------- 5 LEVEL 3 ADVANCED OLYMPIAD PROBLEMS (L3.1 – L3.5) ----------
@@ -830,7 +857,11 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an Olympiad inequality sums $\\operatorname{lcm}$s of shifted pairs, rewrite via $ab / d_i$, prove the $d_i$ are pairwise coprime divisors of the fixed difference $m - n$, and bound $\\prod d_i \\le m - n$ before applying AM–GM!',
-    refs: ['thm-1.5', 'thm-1.8', 'thm-1.11'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.5' },
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '1/thm-1.11' },
+    ],
   },
   {
     id: 'l3.2',
@@ -883,7 +914,12 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       'To build an infinite pairwise coprime sequence from scratch, force every new term to satisfy $a_{k+1} \\equiv 1$ (Sylvester) or $\\equiv 2$ with odd terms (Fermat) modulo all prior terms; then feed those indices into any strong divisibility sequence.',
     pitfall:
       'In Goldbach’s Fermat proof, never stop at $\\gcd(F_n, F_i) = \\gcd(2, F_i)$ without explicitly noting that every $F_i = 2^{2^i} + 1$ is ODD; for an even sequence with $+2$, the GCD would be $2$, not $1$!',
-    refs: ['thm-1.8', 'lem-1.17', 'lem-1.18', 'ch3/l3.2'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '1/lem-1.17' },
+      { kind: 'requires', target: '1/lem-1.18' },
+      { kind: 'motivates', target: '3/l3.2' },
+    ],
   },
   {
     id: 'l3.3',
@@ -939,7 +975,10 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The "Shift by $L$ and Adjoin $0$" trick is a go-to Olympiad move whenever a condition depends on differences $a - b$ and vanishes automatically when one variable is $0$!',
-    refs: ['thm-1.2', 'thm-1.5'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.2' },
+      { kind: 'requires', target: '1/thm-1.5' },
+    ],
   },
   {
     id: 'l3.4',
@@ -1002,7 +1041,11 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To prove a sum of unit fractions is non-integral, isolate the UNIQUE denominator maximizing $v_2(j)$ (or $v_p(j)$); multiplying by $p^{k-1} B$ clears every other fraction while leaving a single irreducible denominator $p$!',
-    refs: ['def-1.1', 'thm-1.5', 'ch2/we-2.23'],
+    relations: [
+      { kind: 'requires', target: '1/def-1.1' },
+      { kind: 'requires', target: '1/thm-1.5' },
+      { kind: 'alternativeOf', target: '2/we-2.23' },
+    ],
   },
   {
     id: 'l3.5',
@@ -1070,6 +1113,9 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Setting $a \\equiv b \\pmod{a-b}$ turns $\\frac{a^n-b^n}{a-b}$ into $nb^{n-1}$ modulo $a-b$; the direct gateway from Chapter 1 Euclid to Chapter 8 LTE!',
-    refs: ['lem-1.16', 'lem-1.9'],
+    relations: [
+      { kind: 'requires', target: '1/lem-1.9' },
+      { kind: 'requires', target: '1/lem-1.16' },
+    ],
   },
 ];

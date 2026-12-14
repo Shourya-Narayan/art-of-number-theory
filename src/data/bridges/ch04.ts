@@ -61,7 +61,13 @@ export const CH04_BRIDGES: ProofItemData[] = [
       'Use negative residues near $m$ for speed, cancel common factors by dividing the modulus by $\\gcd(c, m)$, and never reduce an exponent modulo $m$.',
     pitfall:
       'Canceling a factor $c$ that shares a prime with $m$ without shrinking the modulus (e.g., turning $2x \\equiv 4 \\pmod{6}$ into only $x \\equiv 2 \\pmod{6}$ and missing $x \\equiv 5 \\pmod{6}$).',
-    refs: ['def-4.1', 'thm-4.2', 'thm-4.3', 'thm-4.5'],
+    relations: [
+      { kind: 'appliesTo', target: '4/l1.6' },
+      { kind: 'motivates', target: '4/def-4.1' },
+      { kind: 'motivates', target: '4/thm-4.2' },
+      { kind: 'motivates', target: '4/thm-4.3' },
+      { kind: 'motivates', target: '4/thm-4.5' },
+    ],
   },
   {
     id: 'bridge-4.1',
@@ -124,6 +130,11 @@ export const CH04_BRIDGES: ProofItemData[] = [
       'Check for identical/deficit remainders first; otherwise substitute $x = m_1 t + a_1$ sequentially, and always check $\\gcd(m_i, m_j) \\mid (a_i - a_j)$ when moduli are not coprime.',
     pitfall:
       'Blindly applying the CRT formula to non-coprime moduli (like mod $4$ and mod $6$): either the system has no solution or its true period is $\\operatorname{lcm}(4, 6) = 12$, NOT $24$!',
-    refs: ['thm-4.7', 'thm-4.8', 'lem-4.9'],
+    relations: [
+      { kind: 'appliesTo', target: '4/l1.6' },
+      { kind: 'motivates', target: '4/lem-4.9' },
+      { kind: 'motivates', target: '4/thm-4.7' },
+      { kind: 'motivates', target: '4/thm-4.8' },
+    ],
   },
 ];

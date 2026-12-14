@@ -63,7 +63,10 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a composite divisor splits into $2^k \\cdot 9 \\cdot 11$ (such as $72, 88, 396,$ or $792$), always run the tail test ($2^k$) first to freeze the trailing digits, then pair $x + y \\pmod 9$ with $x - y \\pmod{11}$ using the parity filter $x + y \\equiv x - y \\pmod 2$.',
-    refs: ['ch1/thm-1.8', 'thm-3.8'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '3/thm-3.8' },
+    ],
   },
   {
     id: 'we-3.16',
@@ -117,7 +120,11 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When a number undergoes a cyclic block shift of length $r$, rewrite it as $10^r X + Y$ and $10^r Y + X$: subtracting coefficients immediately brings out $10^r + 1$ (here $1001 = 7 \\cdot 11 \\cdot 13$), letting you strip the GCD in two lines.',
-    refs: ['ch1/lem-1.9', 'ch1/thm-1.8', 'thm-3.8'],
+    relations: [
+      { kind: 'requires', target: '1/lem-1.9' },
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '3/thm-3.8' },
+    ],
   },
   {
     id: 'we-3.17',
@@ -200,7 +207,10 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever testing whether a degree-$4$ polynomial $P(n)$ with odd cubic coefficient is a perfect square, multiply by $4$ first: $4 P(n)$ sits between $(2n^2 + n)^2$ and $(2n^2 + n + 2)^2$, forcing $4 P(n) = (2n^2 + n + 1)^2$ with zero parity casework!',
-    refs: ['def-3.10', 'ch11/thm-11.4'],
+    relations: [
+      { kind: 'requires', target: '3/def-3.10' },
+      { kind: 'motivates', target: '11/thm-11.4' },
+    ],
   },
   {
     id: 'we-3.18',
@@ -251,7 +261,9 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an alternating sum of factorials appears in a factorial-base problem, group consecutive differences $B! - A! = \\sum_{k=A}^{B-1} k \\cdot k!$: every coefficient lands automatically at its maximum legal digit $f_k = k$, and Theorem 3.13 guarantees uniqueness on disjoint blocks.',
-    refs: ['thm-3.13'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.13' },
+    ],
   },
   {
     id: 'we-3.19',
@@ -314,7 +326,10 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For iterated digit-sum problems ($S(S(S(N)))$), two lines finish almost any giant power: (1) use $N < 10^D \\implies S(N) \\le 9D$ repeatedly until the range shrinks below $18$; (2) evaluate $N \\pmod 9$ using $a^3 \\equiv \\pm 1 \\pmod 9$ to isolate the unique integer.',
-    refs: ['thm-3.3', 'thm-3.8'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.3' },
+      { kind: 'requires', target: '3/thm-3.8' },
+    ],
   },
   {
     id: 'we-3.20',
@@ -366,7 +381,11 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Divisibility by $5^n$ (or $2^n$) depends only on the last $n$ digits (Theorem 3.8(f)), so prefix-induction $N_d = d \\cdot 10^n + p^n M = p^n ((10/p)^n d + M)$ works whenever the allowed digit set forms a complete residue system modulo $p$! (Directly powers Problem L2.17.)',
-    refs: ['ch1/lem-1.16', 'ch1/thm-1.8', 'thm-3.8', 'l2.17'],
+    relations: [
+      { kind: 'requires', target: '1/lem-1.16' },
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '3/thm-3.8' },
+    ],
   },
   {
     id: 'we-3.21',
@@ -417,7 +436,10 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a set $S$ restricts base-$b$ digits to a $d$-element subset $D \\subseteq \\{0, \\dots, b - 1\\}$, translating the $k$-th term of $S$ is an instant base-$d$ to base-$b$ digit morphism, because lexicographic order on digits is identical in every base (reused in Problem L3.5!).',
-    refs: ['thm-3.1', 'l3.5'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.1' },
+      { kind: 'motivates', target: '3/l3.5' },
+    ],
   },
   {
     id: 'we-3.22',
@@ -483,7 +505,11 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       'Two classic reflexes combined: (1) any pandigital number (using $0\\text{–}9$ once) is automatically divisible by $9$, turning a repunit divisor $R_5 = 11111$ into $10^5 - 1 = 99999$; (2) distinct digits have column sum $\\le 17 < 19$, forcing zero carries in $X + Y = 99999$ and locking complementary pairs $\\{d, 9 - d\\}$.',
     pitfall:
       'Forgetting to subtract the $384$ strings starting with leading digit $a = 0$ yields $3840$ instead of the true $10$-digit count $3456$.',
-    refs: ['ch1/thm-1.8', 'thm-3.8', 'def-3.2'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '3/def-3.2' },
+      { kind: 'requires', target: '3/thm-3.8' },
+    ],
   },
   {
     id: 'l1.1',
@@ -532,7 +558,9 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In any base $b$, divisors of $b$ inspect only the last digit (just as $2$ and $5$ do in base $10$), while divisors of $b - 1$ inspect the digit sum (just as $3$ and $9$ do in base $10$).',
-    refs: ['thm-3.7'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.7' },
+    ],
   },
   {
     id: 'l1.2',
@@ -584,7 +612,10 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Commit both reflexes to instant recall: (1) permuting the digits of any base-$b$ integer leaves its residue modulo $b - 1$ invariant; (2) every even-length palindrome in base $b$ is divisible by $b + 1$ (used directly in Problem L2.10 to drop the factor $11$ from $495 = 5 \\cdot 9 \\cdot 11$).',
-    refs: ['thm-3.8', 'l2.10'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.8' },
+      { kind: 'motivates', target: '3/l2.10' },
+    ],
   },
   {
     id: 'l1.3',
@@ -635,7 +666,9 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Weighted check sums $\\sum k a_k \\pmod p$ detect every single-digit error and every transposition error precisely because $p$ is prime (here $11$), ensuring nonzero differences in $[1, p - 1]$ never multiply to $0 \\pmod p$.',
-    refs: ['ch2/lem-2.6'],
+    relations: [
+      { kind: 'requires', target: '2/lem-2.6' },
+    ],
   },
   {
     id: 'l1.4',
@@ -685,7 +718,11 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Keep the prime factorization $111111 = 3 \\cdot 7 \\cdot 11 \\cdot 13 \\cdot 37$ memorized (combining $111 = 3 \\cdot 37$ and $1001 = 7 \\cdot 11 \\cdot 13$), and whenever base $b = m^2$ is a perfect square, immediately factor $b^n - 1 = (m^n - 1)(m^n + 1)$.',
-    refs: ['def-3.10', 'thm-3.8', 'l2.15'],
+    relations: [
+      { kind: 'requires', target: '3/def-3.10' },
+      { kind: 'requires', target: '3/thm-3.8' },
+      { kind: 'motivates', target: '3/l2.15' },
+    ],
   },
   {
     id: 'l1.5',
@@ -741,6 +778,9 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Two quick tricks: (1) missing-digit problems with $9$ distinct digits always collapse via $45 - d \\equiv N \\pmod 9$; (2) when comparing the same digit string across two bases ($b_1 < b_2$), isolate the leading term $(b_2^k - c b_1^k) a_k$ and bound the tail by $c(b_1^k - 1)$ to cap $k$ immediately.',
-    refs: ['thm-3.8', 'thm-3.1'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.1' },
+      { kind: 'requires', target: '3/thm-3.8' },
+    ],
   },
 ];

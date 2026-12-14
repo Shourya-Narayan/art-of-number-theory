@@ -46,7 +46,10 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When all denominators are odd ($p = 2$ vanishes everywhere!), move immediately to $p = 3$: because $3^M$ has odd multiples $1 \\cdot 3^M, 5 \\cdot 3^M, \\dots$, any second multiple exceeds $3^{M+1}$, forcing uniqueness of $3^M$!',
-    refs: ['lem-8.4', 'l3.1'],
+    relations: [
+      { kind: 'requires', target: '8/lem-8.4' },
+      { kind: 'motivates', target: '8/l3.1' },
+    ],
   },
   {
     id: 'we-8.14',
@@ -99,7 +102,10 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To invert $v_p(n!) = T$, rewrite Legendre’s digit-sum formula as $n = (p - 1)T + S_p(n)$: evaluate $v_p\\bigl(((p - 1)T)!\\bigr)$ first, then step upward by multiples of $p$ to pick up the missing $S_p$-deficit!',
-    refs: ['thm-8.5', 'l1.1'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.5' },
+      { kind: 'appliesTo', target: '8/l1.1' },
+    ],
   },
   {
     id: 'we-8.15',
@@ -173,7 +179,10 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In binomial divisibility proofs, always check the pure prime-power edge case $n = p^s$ separately: $p^s$ lies outside $\\{1, \\dots, n - 1\\}$, forcing you to drop down to $k = p^{s-1}$ where $v_p\\!\\binom{p^s}{p^{s-1}} = 1 < s$!',
-    refs: ['thm-8.5', 'we-8.16'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.5' },
+      { kind: 'motivates', target: '8/we-8.16' },
+    ],
   },
   {
     id: 'we-8.16',
@@ -219,7 +228,9 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Memorize BOTH identities immediately: $v_p\\!\\binom{p^k}{j} = k - v_p(j)$ (which solves WE 8.15(b) Case 1 in one glance!) and $v_2\\!\\binom{2n}{n} = S_2(n)$ (which drives Catalan parity in L3.2!).',
-    refs: ['thm-8.6', 'we-8.15', 'l3.2'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.6' },
+    ],
   },
   {
     id: 'we-8.17',
@@ -271,7 +282,10 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To solve $p^{f(n)} \\mid x^n \\pm y^n$, check parity first, apply LTE to convert divisibility into $f(n) \\le c + v_p(n)$, and finish by writing $n = p^e m$ to pit exponential growth $p^e$ against linear growth $c + e$!',
-    refs: ['thm-8.9', 'l3.3'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.9' },
+      { kind: 'appliesTo', target: '8/l3.3' },
+    ],
   },
   {
     id: 'we-8.18',
@@ -340,7 +354,10 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'On $3^x - 1 = 2^y$, $4 \\nmid 3 - 1$, so forgetting the $v_2(3 + 1) - 1 = 1$ correction in even-$x$ $p = 2$ LTE would miss the true exponent $2 + v_2(x)$!',
-    refs: ['thm-8.10', 'we-8.19'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.10' },
+      { kind: 'motivates', target: '8/we-8.19' },
+    ],
   },
   {
     id: 'we-8.19',
@@ -411,6 +428,10 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Every equation $a^n - 1 = p_1^{e_1} \\cdots p_r^{e_r}$ yields to a two-step knockout: modular order locks $d \\mid n$ (injecting the small factors of $a^d - 1$), after which Zsigmondy forbids $n > \\max(6, d)$, while double-LTE gives a completely self-contained polynomial-vs.-exponential contradiction!',
-    refs: ['thm-8.9', 'thm-8.10', 'thm-8.11', 'l2.4', 'l3.4'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.11' },
+      { kind: 'appliesTo', target: '8/l2.4' },
+      { kind: 'motivates', target: '8/l3.4' },
+    ],
   },
 ];

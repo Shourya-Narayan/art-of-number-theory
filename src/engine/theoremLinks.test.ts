@@ -24,6 +24,19 @@ test('resolveNumberedReference resolves Theorems, Lemmas, Definitions, Worked Ex
   assert.equal(resolveNumberedReference('Theorem', '99.9'), undefined);
 });
 
+test('numbered links preserve every exact prefix and never guess among shared numbers', () => {
+  for (const item of ALL_PROOF_ITEMS) {
+    const numbered = /^(thm|lem|def|we|bridge)-(\d+\.\d+)$/.exec(item.id);
+    if (!numbered) continue;
+    const target = resolveNumberedReference(numbered[1], numbered[2]);
+    assert.ok(target, item.id);
+    assert.equal(getTheoremItemKey(target), getTheoremItemKey(item));
+  }
+  assert.equal(resolveNumberedReference('Lemma', '1.20'), undefined);
+  assert.equal(resolveNumberedReference('Theorem', '1.1'), undefined);
+  assert.deepEqual(tokenizeTheoremLinks('Lemma 1.20'), [{ type: 'text', text: 'Lemma 1.20' }]);
+});
+
 test('tokenizeTheoremLinks parses single and compound numbered references losslessly', () => {
   const input = 'Combine Theorems 1.7 and 1.8 with Lemma 2.6, Thm. 4.7, and WE 1.26.';
   const segs = tokenizeTheoremLinks(input);

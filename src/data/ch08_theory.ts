@@ -49,7 +49,10 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To prove a rational number $r$ is NOT an integer, you never need its full reduced denominator, just exhibit ONE prime $p$ where $v_p(r) < 0$!',
-    refs: ['ch2/def-2.12', 'ch2/thm-2.13', 'thm-8.2', 'lem-8.4'],
+    relations: [
+      { kind: 'requires', target: '2/def-2.12' },
+      { kind: 'requires', target: '2/thm-2.13' },
+    ],
   },
   {
     id: 'thm-8.2',
@@ -95,7 +98,10 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Any symmetric identity or divisibility involving products, quotients, powers, $\\gcd$, and $\\operatorname{lcm}$ collapses into a linear min/max inequality at a single arbitrary prime $p$ (see L2.6!).',
-    refs: ['def-8.1', 'ch2/thm-2.13', 'l2.6'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+      { kind: 'requires', target: '8/def-8.1' },
+    ],
   },
   {
     id: 'thm-8.3',
@@ -141,7 +147,10 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       'Never claim $v_p(a + b) = \\min(v_p(a), v_p(b))$ when $v_p(a) = v_p(b)$! Equal valuations allow leading $p$-free parts to cancel mod $p$, causing a valuation jump (e.g., $v_2(3 + 5) = 3 > 0$).',
     takeaway:
       'In the $p$-adic world, two numbers of DIFFERENT valuations NEVER cancel; the smaller valuation strictly locks the valuation of their sum or difference.',
-    refs: ['def-8.1', 'thm-8.2', 'lem-8.4'],
+    relations: [
+      { kind: 'requires', target: '8/def-8.1' },
+      { kind: 'requires', target: '8/thm-8.2' },
+    ],
   },
   {
     id: 'lem-8.4',
@@ -186,7 +195,10 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The Unique Minimum Principle is one of the sharpest weapons in all of number theory: isolate a single term with strictly lowest $v_p$, and it locks the valuation of the entire sum in two lines!',
-    refs: ['thm-8.3', 'lem-8.8', 'we-8.13', 'l1.5', 'l2.3', 'l3.1'],
+    relations: [
+      { kind: 'requires', target: '8/def-8.1' },
+      { kind: 'requires', target: '8/thm-8.3' },
+    ],
   },
   {
     id: 'thm-8.5',
@@ -279,7 +291,9 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Keep BOTH forms of Legendre at your fingertips: $\\sum \\lfloor n/p^k \\rfloor$ for quick numerical evaluations and inequalities, and $\\frac{n - S_p(n)}{p - 1}$ for inverse trailing-zero problems, binary bounds ($v_2(n!) = n - S_2(n)$), and Kummer’s Theorem!',
-    refs: ['ch3/thm-3.1', 'ch7/thm-7.4', 'thm-8.6', 'we-8.14', 'l1.1', 'l1.2'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.1' },
+    ],
   },
   {
     id: 'thm-8.6',
@@ -326,7 +340,10 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Kummer’s Theorem lets you read off $v_p\\!\\binom{N}{k}$ visually by adding $k + (N - k)$ in base $p$, and instantaneously explains Lucas’s Theorem ($p \\nmid \\binom{N}{k} \\iff$ zero carries $\\iff k_i \\le N_i$ for all $i$)!',
-    refs: ['ch3/thm-3.9', 'ch5/thm-5.13', 'thm-8.5', 'we-8.16', 'l1.3', 'l3.2'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.9' },
+      { kind: 'requires', target: '8/thm-8.5' },
+    ],
   },
   {
     id: 'lem-8.7',
@@ -369,7 +386,10 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In LTE, the coprime-to-$p$ part of $n$ is completely invisible to $v_p$; it strips away in one step for ALL primes including $p = 2$!',
-    refs: ['thm-8.2', 'lem-8.8', 'thm-8.9', 'thm-8.10'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.2' },
+      { kind: 'motivates', target: '8/lem-8.8' },
+    ],
   },
   {
     id: 'lem-8.8',
@@ -419,7 +439,10 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       'Why does $p = 2$ break this proof at $a = 1$? For $p = 2$, $(y+d)^2 - y^2 = 2yd + d^2$: when $a = v_2(d) = 1$, $v_2(2yd) = 2$ TIES $v_2(d^2) = 2$, letting $v_2(3^2 - 1^2) = 3 \\neq 2$ jump! Once $a \\ge 2$ ($4 \\mid x - y$), $2a \\ge a + 2 > a + 1$ breaks the tie and restores $+1$ lifting!',
     takeaway:
       'Every extra factor of an odd prime $p$ in the exponent lifts $v_p(x^n - y^n)$ by EXACTLY $+1$, and seeing where $p \\ge 3$ enters ($pa \\ge a + 2$) explains why $4 \\mid x - y$ is the exact repair for $p = 2$!',
-    refs: ['lem-8.4', 'lem-8.7', 'thm-8.9', 'thm-8.10'],
+    relations: [
+      { kind: 'requires', target: '8/lem-8.4' },
+      { kind: 'motivates', target: '8/thm-8.10' },
+    ],
   },
   {
     id: 'thm-8.9',
@@ -471,7 +494,11 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       'Two lethal traps: (1) NEVER apply Sum-LTE when $n$ is even ($3^{100} + 2^{100} \\equiv 2 \\cdot 2^{100} \\not\\equiv 0 \\pmod 5$, so $v_5 = 0$!); (2) NEVER apply LTE when $p \\nmid x - y$ (regroup by $d = \\operatorname{ord}_p(xy^{-1})$ first!).',
     takeaway:
       'Always run the 3-point checklist before firing odd-prime LTE: (i) $p \\ge 3$, (ii) $p \\nmid x, y$, (iii) $p \\mid x - y$ (or $p \\mid x + y$ with $n$ **odd**)!',
-    refs: ['lem-8.7', 'lem-8.8', 'thm-8.10', 'we-8.17', 'l1.4', 'l3.3', 'l3.5'],
+    relations: [
+      { kind: 'requires', target: '8/lem-8.7' },
+      { kind: 'requires', target: '8/lem-8.8' },
+      { kind: 'appliesTo', target: '8/we-8.19' },
+    ],
   },
   {
     id: 'thm-8.10',
@@ -522,7 +549,11 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'At $p = 2$, branch on parity of $n$ FIRST: odd $n$ never lifts ($v_2(x \\mp y)$); even-$n$ sums freeze at $v_2 = 1$; even-$n$ differences always obey $v_2(x - y) + v_2(x + y) + v_2(n) - 1$!',
-    refs: ['lem-8.7', 'lem-8.8', 'thm-8.9', 'we-8.18', 'we-8.19', 'l1.4', 'l3.4'],
+    relations: [
+      { kind: 'requires', target: '8/lem-8.7' },
+      { kind: 'appliesTo', target: '8/we-8.19' },
+      { kind: 'commonlyConfusedWith', target: '8/thm-8.9' },
+    ],
   },
   {
     id: 'thm-8.11',
@@ -569,7 +600,9 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       'NEVER forget Zsigmondy’s three exact exceptions: $(2, 1, 6)$ for $a^n - b^n$, $(n = 2, a + b = 2^k)$ for $a^n - b^n$, and $(2, 1, 3)$ for $a^n + b^n$. Olympiad Diophantine solutions hide inside those exact cases!',
     takeaway:
       'Whenever an exponential equation restricts $a^n \\pm b^n$ to a small finite set of primes, Zsigmondy instantly collapses $n$ to the small indices (plus the three exceptions) in two lines (see WE 8.19 & L3.4)!',
-    refs: ['we-8.19', 'l3.4'],
+    relations: [
+      { kind: 'appliesTo', target: '8/l3.4' },
+    ],
   },
   {
     id: 'thm-8.13',
@@ -637,6 +670,10 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       'Bertrand’s Postulate is a crowning application of $p$-adic valuations: whenever a problem needs a prime in a multiplicative window $(n, 2n]$ (e.g., proving $H_n = \\sum_{k=1}^n \\frac{1}{k}$ is never an integer for $n \\ge 2$, or $n!$ is never a $k$-th power!), invoke Theorem 8.13!',
     pitfall:
       'Erdős’s middle-gap vanishing $v_p\\binom{2n}{n} = 0$ holds on $(\\frac{2}{3}n, n]$ only for $n \\ge 3$ (at $n = 2$, $p = 2 \\in (\\frac{4}{3}, 2]$ still has $v_2\\binom{4}{2} = 1$ because $p^2 = 4 \\le 2n$ contributes at $j = 2$!); always isolate the finite base check with Landau’s chain!',
-    refs: ['ch2/l3.4', 'thm-8.5', 'thm-8.6'],
+    relations: [
+      { kind: 'requires', target: '2/l3.4' },
+      { kind: 'requires', target: '8/thm-8.5' },
+      { kind: 'requires', target: '8/thm-8.6' },
+    ],
   },
 ];

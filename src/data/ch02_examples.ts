@@ -45,7 +45,9 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a quartic has the form $A^4 + 4B^4$ (including $n^4 + 4$ or $4^m + m^4$ for odd $m$), deploy Sophie Germain\'s factorization $\\bigl((A-B)^2 + B^2\\bigr)\\bigl((A+B)^2 + B^2\\bigr)$ instantly and test when the smaller factor can hit $1$.',
-    refs: ['thm-2.15'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.15' },
+    ],
   },
   {
     id: 'we-2.18',
@@ -105,7 +107,10 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Two signature polynomial factorizations to recognize on sight: (1) $n^{3a+2} + n^{3b+1} + 1$ is always divisible by $n^2 + n + 1$; (2) whenever $x = 3t^2$, $x^2 - x + 1 = (x+1)^2 - (3t)^2$ splits by difference of squares (the Aurifeuillean factorization of $3^3 t^6 + 1$).',
-    refs: ['thm-2.4', 'thm-2.15'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.15' },
+      { kind: 'requires', target: '2/thm-2.4' },
+    ],
   },
   {
     id: 'we-2.19',
@@ -176,7 +181,11 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Compare with Worked Example 1.23: Chapter 1\'s direct $(m-d)(n-d) = 0$ equivalence and Chapter 2\'s normalized SFFT / $p$-adic bounds both reveal the same invariant; among pairs with fixed product $mn$, $L + g$ strictly exceeds $m + n$ unless $\\{g, L\\} = \\{m, n\\}$.',
-    refs: ['ch1/we-1.23', 'thm-2.13', 'thm-2.15'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+      { kind: 'requires', target: '2/thm-2.15' },
+      { kind: 'alternativeOf', target: '1/we-1.23' },
+    ],
   },
   {
     id: 'we-2.20',
@@ -231,7 +240,11 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a counting problem imposes simultaneous $\\gcd$, $\\operatorname{lcm}$, or product constraints on tuples $(a,b,c)$, decouple per prime $p$: pairwise $\\max = (e,e,e)$ gives $3e+1$ triples, while $(e_1, e_2, e_2)$ ($e_1 < e_2$) locks the third coordinate at $e_2$ and yields $(e_1+1)^2 - e_1^2 = 2e_1 + 1$ choices.',
-    refs: ['thm-2.7', 'thm-2.13'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+      { kind: 'requires', target: '2/thm-2.7' },
+      { kind: 'appliesTo', target: '2/l2.8' },
+    ],
   },
   {
     id: 'we-2.21',
@@ -321,7 +334,9 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a divisor problem compares divisors of $n^2$ against the midpoint $n$, deploy the involution $d \\leftrightarrow n^2/d$ immediately: it splits all $\\tau(n^2) - 1$ non-$n$ divisors symmetrically into $\\frac{1}{2}(\\tau(n^2)-1)$ below and above $n$ (collapsing to $ab$ for $n = p^a q^b$).',
-    refs: ['thm-2.13'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+    ],
   },
   {
     id: 'we-2.22',
@@ -386,7 +401,11 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Two clean reflexes for irrationality: (1) any rational $k$-th root of an integer is itself an integer (equivalently, any rational root of a monic integer polynomial is an integer); (2) to prove $\\log_b a \\notin \\mathbb{Q}$, exponentiate to $b^m = a^n$ and pinpoint a missing prime or non-proportional exponents.',
-    refs: ['lem-2.6', 'thm-2.16', 'l2.2'],
+    relations: [
+      { kind: 'requires', target: '2/lem-2.6' },
+      { kind: 'requires', target: '2/thm-2.16' },
+      { kind: 'appliesTo', target: '2/l2.2' },
+    ],
   },
   {
     id: 'we-2.23',
@@ -435,7 +454,9 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Notice how Theorem 2.13 compresses the Chapter 1 proof of Problem L3.4: multiplying directly by $L = \\operatorname{lcm}(m, \\dots, m+n)$ forces $v_2(L/a) = 0$ (odd) and $v_2(L/k) \\ge 1$ (even) for all $k \\neq a$, yielding a contradiction in three lines.',
-    refs: ['ch1/l3.4', 'thm-2.13'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+    ],
   },
 
   // =========================================================================
@@ -481,7 +502,11 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a prime $p \\ge 5$ appears inside a polynomial like $p^2 + 2$ or $p^2 + 11$, immediately check remainders modulo $3$ ($3 \\mid p^2 - 1$) and modulo $4$ ($8 \\mid p^2 - 1$); every prime $\\ge 5$ satisfies $p = 6k \\pm 1$.',
-    refs: ['thm-1.3', 'l2.16'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.3' },
+      { kind: 'motivates', target: '2/l2.16' },
+      { kind: 'motivates', target: '2/l3.3' },
+    ],
   },
   {
     id: 'l1.2',
@@ -528,7 +553,9 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To prove $n!$ ($n \\ge 2$) is never a perfect square, pick the largest prime $p \\le n$: whenever $n < 2p$, $p$ appears exactly once in $1, \\dots, n$, forcing $v_p(n!) = 1$ (odd); a fact that extends to all $n \\ge 2$ via Bertrand\'s Postulate.',
-    refs: ['thm-2.13'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+    ],
   },
   {
     id: 'l1.3',
@@ -572,7 +599,10 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For $cxy + ax + by = k$ with $c \\neq 1$, always multiply by $c$ first so $(cx+b)(cy+a) = ck + ab$ stays strictly in $\\mathbb{Z}$; then record explicit lower bounds on $cx+b$ and $cy+a$ before discarding negative divisor pairs.',
-    refs: ['thm-2.15', 'l2.5'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.15' },
+      { kind: 'motivates', target: '2/l2.5' },
+    ],
   },
   {
     id: 'l1.4',
@@ -618,7 +648,12 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When $\\gcd(a,b) = g$ and $\\operatorname{lcm}(a,b) = L$ ($g \\mid L$), the number of ordered pairs $(a,b)$ is always $2^{\\omega(L/g)}$; to minimize $a + b = g(x+y)$ with $xy = L/g$, pick the coprime divisor $x \\mid (L/g)$ closest to $\\sqrt{L/g}$.',
-    refs: ['thm-1.8', 'thm-2.13', 'l2.4', 'l2.7'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '2/thm-2.13' },
+      { kind: 'motivates', target: '2/l2.4' },
+      { kind: 'motivates', target: '2/l2.7' },
+    ],
   },
   {
     id: 'l1.5',
@@ -661,6 +696,10 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Squaring $\\sqrt{p} + \\sqrt{q}$ once collapses a two-radical sum into a single radical $\\sqrt{pq}$, which is instantly killed by Theorem 2.16(1) since $v_p(pq) = 1$ is odd.',
-    refs: ['thm-2.7', 'thm-2.16', 'l2.1'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.16' },
+      { kind: 'requires', target: '2/thm-2.7' },
+      { kind: 'motivates', target: '2/l2.1' },
+    ],
   },
 ];

@@ -12,6 +12,7 @@ import { ZoomIsland } from './components/ZoomIsland';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { TheoremLinkProvider } from './context/TheoremLinkContext';
 import { DEFAULT_INITIAL_ITEM, resolveProofItem } from './data/catalogIndex';
+import { getContentId } from './data/contentIdentity';
 import { loadProof, preloadInitialProof } from './data/loadProof';
 import type { LiveViewMode, ProofSummary } from './data/types';
 import { formatHash, parseHash } from './engine/mathUtils';
@@ -383,7 +384,7 @@ function WhiteboardApp({
         <WhiteboardCanvas
           ref={canvasRef}
           proof={nav.liveModule}
-          activeItemId={`${nav.activeItem.chapter}/${nav.activeItem.id}`}
+          activeItemId={getContentId(nav.activeItem)}
           activeItemKey={toSafeItemKey(nav.activeItem.chapter, nav.activeItem.id)}
           persistInk={!incognito}
           visibleGeometry={nav.showGeometryCanvas}

@@ -50,7 +50,10 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a polynomial $n^k - n$ must be divisible by a square-free product $p_1 \\cdots p_r$, verify $(p_i - 1) \\mid (k - 1)$ at each prime $p_i$ (using $n^{p_i} \\equiv n \\pmod{p_i}$) and merge via CRT.',
-    refs: ['thm-4.7', 'thm-5.1'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '5/thm-5.1' },
+    ],
   },
   {
     id: 'we-5.18',
@@ -96,7 +99,10 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'On power-tower problems $a^{b^c} \\bmod n$, always test small divisors $d \\mid \\varphi(n)$ first: finding $7^4 \\equiv 1 \\pmod{100}$ collapses a two-level Euler cascade modulo $40 \\to 16$ into a single one-line check modulo $4$.',
-    refs: ['thm-5.8', 'thm-5.10'],
+    relations: [
+      { kind: 'requires', target: '5/thm-5.10' },
+      { kind: 'requires', target: '5/thm-5.8' },
+    ],
   },
   {
     id: 'we-5.19',
@@ -139,7 +145,9 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a product runs over every second residue in $\\{1, \\dots, p - 1\\}$ (odds or evens), rewrite the complementary half via $x \\equiv -(p - x) \\pmod{p}$ to collapse $(p - 1)!$ into a signed square.',
-    refs: ['thm-5.4', 'thm-5.5'],
+    relations: [
+      { kind: 'requires', target: '5/thm-5.4' },
+    ],
   },
   {
     id: 'we-5.20',
@@ -188,7 +196,10 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'An expression of the form $A + B$ with $m \\mid A$ and $n \\mid B$ ($\\gcd(m, n) = 1$) behaves like an orthogonal CRT projection: modulo $m$ only $B$ survives, and modulo $n$ only $A$ survives.',
-    refs: ['thm-4.7', 'thm-5.10'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '5/thm-5.10' },
+    ],
   },
   {
     id: 'we-5.21',
@@ -254,7 +265,11 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever $\\gcd(a, n) > 1$, split $n$ into coprime prime powers via CRT or shift the reduced exponent by $+\\varphi(n)$ (Lemma 5.15); for last two digits of even powers, $76$ is idempotent (mod $100$) because $4 \\mid 76$ and $76 \\equiv 1 \\pmod{25}$.',
-    refs: ['thm-4.7', 'thm-5.10', 'lem-5.15'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '5/lem-5.15' },
+      { kind: 'requires', target: '5/thm-5.10' },
+    ],
   },
   {
     id: 'we-5.22',
@@ -302,7 +317,12 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In base $p$, a single digit mismatch $m_i > n_i$ immediately kills $\\binom{n}{m} \\bmod p$; for $p = 2$, testing $k = 2^j$ detects every $0$-bit of $n$, proving solid-odd Pascal rows occur exclusively at $n = 2^m - 1$.',
-    refs: ['thm-3.1', 'thm-5.13', 'l1.4', 'l2.10'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.1' },
+      { kind: 'requires', target: '5/thm-5.13' },
+      { kind: 'appliesTo', target: '5/l1.4' },
+      { kind: 'appliesTo', target: '5/l2.10' },
+    ],
   },
   {
     id: 'we-5.23',
@@ -350,7 +370,11 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a problem asserts $n \\mid (a^n - 1)$ or $n \\mid (a^n + 1)$, immediately choose the smallest prime divisor $p \\mid n$: because no prime dividing $n$ can divide $p - 1$, $\\gcd(n, p - 1) = 1$ locks the common exponent down to $1$.',
-    refs: ['thm-1.7', 'thm-5.1', 'l2.9'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.7' },
+      { kind: 'requires', target: '5/thm-5.1' },
+      { kind: 'appliesTo', target: '5/l2.9' },
+    ],
   },
   {
     id: 'l1.1',
@@ -399,7 +423,10 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Before grinding out $3^4 \\bmod 13$, check small factors of $p - 1 = 12$: spotting $3^3 \\equiv 1 \\pmod{13}$ reduces $3^{1000}$ modulo $3$ in one mental step.',
-    refs: ['thm-5.1', 'l2.1'],
+    relations: [
+      { kind: 'requires', target: '5/thm-5.1' },
+      { kind: 'motivates', target: '5/l2.1' },
+    ],
   },
   {
     id: 'l1.2',
@@ -440,7 +467,9 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Always factor $(p - k)!$ out of linear factorial sums near $p$, then compute $(p - k)! \\pmod{p}$ in one step from $(p - 1)! \\equiv -1 \\pmod{p}$ using small negative residues.',
-    refs: ['thm-5.4'],
+    relations: [
+      { kind: 'requires', target: '5/thm-5.4' },
+    ],
   },
   {
     id: 'l1.3',
@@ -490,7 +519,10 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To solve $\\varphi(n) = M$, list all primes $p$ with $(p - 1) \\mid M$, bound exponents $e \\ge 2$ via $p^{e-1} \\mid M$, and branch downward from the largest candidate odd prime (using $\\varphi(m)$ even for $m \\ge 3$ to prune immediately).',
-    refs: ['lem-5.7', 'thm-5.8'],
+    relations: [
+      { kind: 'requires', target: '5/lem-5.7' },
+      { kind: 'requires', target: '5/thm-5.8' },
+    ],
   },
   {
     id: 'l1.4',
@@ -538,7 +570,10 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Because $10 = 2 \\cdot 5$ is square-free, finding the last decimal digit of any binomial coefficient reduces cleanly to two independent base-$p$ Lucas calculations (mod $2$ and mod $5$) merged by CRT.',
-    refs: ['thm-4.7', 'thm-5.13', 'we-5.22'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '5/thm-5.13' },
+    ],
   },
   {
     id: 'l1.5',
@@ -584,6 +619,9 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When testing candidate Carmichael families $kp$, divide $kp - 1$ by $p - 1$ as $k(p - 1) + (k - 1)$: Korselt’s condition $(p - 1) \\mid (kp - 1)$ instantaneously collapses to $(p - 1) \\mid (k - 1)$.',
-    refs: ['def-5.2', 'thm-5.3'],
+    relations: [
+      { kind: 'requires', target: '5/def-5.2' },
+      { kind: 'requires', target: '5/thm-5.3' },
+    ],
   },
 ];

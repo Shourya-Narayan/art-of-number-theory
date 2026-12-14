@@ -67,7 +67,10 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'For $\\frac{1}{x} + \\frac{1}{y} = \\frac{1}{k}$ in $\\mathbb{Z}_{>0}$, clearing denominators yields $(x - k)(y - k) = k^2$; negative factor pairs always violate positivity, so the exact count of ordered positive solutions is $\\tau(k^2)$!',
-    refs: ['thm-11.1', 'we-11.16'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.1' },
+      { kind: 'motivates', target: '11/l2.17' },
+    ],
   },
   {
     id: 'l1.2',
@@ -120,7 +123,11 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Multiplying $n^2 + Bn + C = k^2$ by $4$ ALWAYS converts an odd coefficient $B$ into an integer difference of squares $(2k)^2 - (2n + B)^2 = 4C - B^2$; for sums of two squares shifted by $8z$, check modulo $8$ immediately!',
-    refs: ['thm-11.1', 'thm-11.4', 'l2.12'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.1' },
+      { kind: 'motivates', target: '11/l2.12' },
+      { kind: 'motivates', target: '11/l2.14' },
+    ],
   },
   {
     id: 'l1.3',
@@ -172,7 +179,10 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'The perimeter of any primitive Pythagorean triple factors cleanly as $2s(s + t)$ with $s < s + t < 2s$; meanwhile cyclic powers $(1, 2, 4)$ in $x^3 + 2y^3 + 4z^3 = 0$ trigger a textbook three-step $2$-adic descent!',
-    refs: ['thm-11.7', 'thm-11.10'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.10' },
+      { kind: 'requires', target: '11/thm-11.7' },
+    ],
   },
   {
     id: 'l1.4',
@@ -222,7 +232,10 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Once the minimal seed $(x_1, y_1)$ of $x^2 - dy^2 = 1$ is located, the trace recurrence $z_{n+1} = 2x_1 z_n - z_{n-1}$ computes consecutive solutions far faster than expanding binomial powers!',
-    refs: ['def-11.12', 'thm-11.14'],
+    relations: [
+      { kind: 'requires', target: '11/def-11.12' },
+      { kind: 'requires', target: '11/thm-11.14' },
+    ],
   },
   {
     id: 'l1.5',
@@ -276,7 +289,10 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you see $xy + ax + by = c$, add $ab$ to both sides to get $(x + b)(y + a) = c + ab$; count BOTH positive and negative divisors for $\\mathbb{Z}^2$, then bound $d$ cleanly to filter for positive solutions.',
-    refs: ['bridge-11.0', 'thm-11.1', 'l1.1'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.1' },
+      { kind: 'motivates', target: '11/l1.1' },
+    ],
   },
 
   // =========================================================================
@@ -332,7 +348,9 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Read the positivity constraint carefully on difference-of-squares problems: $a, b \\in \\mathbb{Z}_{>0}$ drops $n = 1$ and $n = 4$ in addition to all $n \\equiv 2 \\pmod{4}$!',
-    refs: ['thm-11.1'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.1' },
+    ],
   },
   {
     id: 'l2.2',
@@ -385,7 +403,9 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Whenever $\\sqrt{P(n)}$ produces a fractional term like $n/2$, split $n$ modulo $2$ so the integer bounding expressions $Q(n)$ and $Q(n) + 1$ remain genuine integers!',
-    refs: ['thm-11.4'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.4' },
+    ],
   },
   {
     id: 'l2.3',
@@ -437,7 +457,9 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'When an arithmetic sum $3(2n + 5) = k^2$ is LINEAR in $n$, no Pell equation is needed: extracting $k = 3m$ and parity $m = 2t + 1$ parametrizes ALL solutions polynomially!',
-    refs: ['l2.10'],
+    relations: [
+      { kind: 'motivates', target: '11/l2.10' },
+    ],
   },
   {
     id: 'l2.4',
@@ -490,7 +512,9 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a prime $p$ multiplies a polynomial $p(p^2 - 1) = \\prod Q_i(n)$, Euclid’s Lemma immediately caps $p \\le \\max Q_i(n)$, turning a two-variable Diophantine equation into a one-variable degree inequality!',
-    refs: ['thm-11.4'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.4' },
+    ],
   },
   {
     id: 'l2.5',
@@ -547,7 +571,10 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'In ANY $\\sum a_i = \\prod a_i$ problem, compress all $1$’s into $n - k = \\prod b_j - \\sum b_j$ ($b_j \\ge 2$) so $n$ disappears and SFFT $(b_1 - 2)(b_2 - 2)$ immediately governs the tightest case $k = 2$!',
-    refs: ['thm-11.1', 'lem-11.3'],
+    relations: [
+      { kind: 'requires', target: '11/lem-11.3' },
+      { kind: 'requires', target: '11/thm-11.1' },
+    ],
   },
   {
     id: 'l2.6',
@@ -611,7 +638,11 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Factoring $a^2 = (c - b)(c + b)$ directly solves $(c - b) \\mid a$ in three lines, and ALWAYS double-check strict ordering $a < b < c$ at the end (dropping $(4, 3, 5)$ in $d = 2$)!',
-    refs: ['def-11.5', 'thm-11.7', 'l2.7'],
+    relations: [
+      { kind: 'requires', target: '11/def-11.5' },
+      { kind: 'requires', target: '11/thm-11.7' },
+      { kind: 'motivates', target: '11/l2.7' },
+    ],
   },
   {
     id: 'l2.7',
@@ -667,7 +698,6 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Any Pythagorean triple with $c - b = 1$ satisfies $a^2 = 2b + 1 = 2c - 1$, locking $4 \\mid b$ and $a^2 \\equiv b \\equiv -1 \\pmod{c}$ simultaneously!',
-    refs: ['l2.6'],
   },
   {
     id: 'l2.8',
@@ -719,7 +749,9 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Even better: the EXACT number of ways to express $n$ as a sum of $\\ge 1$ consecutive positive integers equals the number of ODD divisors of $n$ (each odd $m \\mid n$ pairs uniquely with $2n/m$)!',
-    refs: ['thm-11.1'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.1' },
+    ],
   },
   {
     id: 'l2.9',
@@ -772,7 +804,9 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Whenever primes satisfy $p_1 p_2 = x^2 - 4$, excluding $x - 2 = 1$ locks the two primes $4$ apart; three primes in AP of step $4$ (coprime to $3$) immediately force the smallest prime to equal $3$!',
-    refs: ['thm-11.1'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.1' },
+    ],
   },
   {
     id: 'l2.10',
@@ -822,7 +856,6 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'The sum of $2m$ consecutive integers is $m(2n + 2m - 1)$ with $v_2 = v_2(m)$: whenever $m \\equiv 2 \\pmod{4}$ ($4k$ consecutive integers with $k$ odd, such as $4, 12, 20$), the sum is ALWAYS $\\equiv 2 \\pmod{4}$ and never a square!',
-    refs: ['l2.3'],
   },
   {
     id: 'l2.11',
@@ -874,7 +907,10 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'When a condition like $3 \\mid c$ forces $3 \\mid a, b$ simultaneously in a homogeneous equation, rescale $(a/3, b/3, c/3)$ and re-apply Lemma 11.8 to collect the extra hidden factor of $3$!',
-    refs: ['def-11.2', 'lem-11.8'],
+    relations: [
+      { kind: 'requires', target: '11/def-11.2' },
+      { kind: 'requires', target: '11/lem-11.8' },
+    ],
   },
   {
     id: 'l2.12',
@@ -926,7 +962,10 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'On MSQs for quadratic squares $n^2 + Bn + C = k^2$, factoring $(2k - 2n - B)(2k + 2n + B) = 4C - B^2$ guarantees you catch EVERY valid integer $n$ (and never stop after spotting the first option)!',
-    refs: ['thm-11.1', 'l1.2'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.1' },
+      { kind: 'motivates', target: '11/l2.21' },
+    ],
   },
   {
     id: 'l2.13',
@@ -977,7 +1016,9 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'When a symmetric quadratic $p^2 + q^2 + kpq = m^2$ sits near $(p \\pm q)^2$, absorbing $(p \\pm q)^2$ leaves a tiny product $(k \\mp 2)pq = uv$ whose factor difference $v - u$ is linear in $p, q$, triggering SFFT immediately!',
-    refs: ['thm-11.1'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.1' },
+    ],
   },
   {
     id: 'l2.14',
@@ -1028,6 +1069,5 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'ALWAYS check parity (mod $2$) BEFORE completing the square on $x^2 + y^2 \\pm x \\pm y$: every $n^2 \\pm n = n(n \\pm 1)$ is automatically even!',
-    refs: ['l1.2'],
   },
 ];

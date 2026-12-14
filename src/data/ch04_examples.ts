@@ -59,7 +59,10 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Never run standard CRT blindly on non-coprime moduli: split into prime powers first, check compatibility on shared primes, discard redundant smaller powers ($4$ under $8$), and solve modulo $L = \\operatorname{lcm}(m_1, \\dots, m_r)$.',
-    refs: ['thm-4.7', 'thm-4.8'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '4/thm-4.8' },
+    ],
   },
   {
     id: 'we-4.17',
@@ -108,7 +111,10 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Two-variable linear systems modulo $m$ obey exact Cramer’s rule whenever $\\gcd(\\Delta, m) = 1$ (Lemma 4.6); spot $\\Delta^{-1}$ quickly via small multiples ($13 \\cdot 5 = 65 \\equiv 1 \\pmod{16}$).',
-    refs: ['lem-4.6', 'l2.7'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.6' },
+      { kind: 'appliesTo', target: '4/l2.7' },
+    ],
   },
   {
     id: 'we-4.18',
@@ -156,7 +162,11 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a problem asserts that a termwise sum of two CRSs is another CRS, immediately test the global invariant $\\sum c_i \\equiv \\frac{m(m-1)}{2} \\pmod{m}$; it separates even $m$ ($\\equiv m/2$) from odd $m$ ($\\equiv 0$) in two lines!',
-    refs: ['def-4.4', 'lem-4.9', 'we-4.20'],
+    relations: [
+      { kind: 'requires', target: '4/def-4.4' },
+      { kind: 'requires', target: '4/lem-4.9' },
+      { kind: 'motivates', target: '4/we-4.20' },
+    ],
   },
   {
     id: 'we-4.19',
@@ -211,7 +221,12 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Wolstenholme’s proof shows modular fractions at full strength: (1) pair $k$ with $p - k$ to drop mod $p^2$ to mod $p$; (2) replace $\\sum k^{-2}$ by $\\sum j^2$ via the inverse bijection; (3) note why $p \\ge 5$ is required ($\\gcd(6, p) = 1$, failing at $p = 3$ where $H_2 = 3/2$).',
-    refs: ['lem-4.10', 'lem-4.12', 'thm-4.3'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.10' },
+      { kind: 'requires', target: '4/lem-4.12' },
+      { kind: 'requires', target: '4/thm-4.3' },
+      { kind: 'motivates', target: '5/thm-5.12' },
+    ],
   },
   {
     id: 'we-4.20',
@@ -258,7 +273,9 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Compare WE 4.18 and WE 4.20: for sums of CRSs, test the global sum invariant; for products of permutations mod an odd prime $p$, strip the zero class and test the global product invariant via Wilson’s Theorem ($(-1)^2 \\ne -1 \\pmod{p}$).',
-    refs: ['lem-4.10', 'we-4.18'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.10' },
+    ],
   },
   {
     id: 'we-4.21',
@@ -310,7 +327,12 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a problem asks to construct $k$ consecutive integers each carrying a prescribed arithmetic defect ($p_i^2 \\mid (n+i)$, $p_i^m \\mid (n+i)$, or composite), translate immediately to $n \\equiv -i \\pmod{M_i}$ and invoke CRT (Theorem 4.7).',
-    refs: ['thm-2.9', 'thm-4.7', 'l2.9'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.9' },
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'appliesTo', target: '4/l2.9' },
+      { kind: 'motivates', target: '4/l3.3' },
+    ],
   },
   {
     id: 'we-4.22',
@@ -358,7 +380,12 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Pairing $n + 1$ repunits $R_1, \\dots, R_{n+1}$ modulo $n$ is the fastest prime-free proof that every $n$ has a $0$–$1$ multiple (and every $n$ coprime to $10$ divides some $R_m$ with $m \\le n$, sharper than Euler’s $\\varphi(9n)$ bound!).',
-    refs: ['lem-1.16', 'thm-4.3', 'lem-4.13', 'l2.3'],
+    relations: [
+      { kind: 'requires', target: '1/lem-1.16' },
+      { kind: 'requires', target: '4/lem-4.13' },
+      { kind: 'requires', target: '4/thm-4.3' },
+      { kind: 'appliesTo', target: '4/l2.3' },
+    ],
   },
   {
     id: 'l1.1',
@@ -413,7 +440,11 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Always cancel any factor coprime to $m$ (like $2$ in $34x \\equiv 18 \\pmod{89}$) before launching Extended Euclid, and when $d = \\gcd(a, m) > 1$ divides $b$, remember to list all $d$ lifts $x_0 + k(m/d)$.',
-    refs: ['thm-1.10', 'thm-4.3', 'thm-4.5'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.10' },
+      { kind: 'requires', target: '4/thm-4.3' },
+      { kind: 'requires', target: '4/thm-4.5' },
+    ],
   },
   {
     id: 'l1.2',
@@ -463,7 +494,12 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Before computing CRT idempotents, scan remainders for a uniform affine relation $ax + b \\equiv 0 \\pmod{m_i}$ (here $2x + 1 \\equiv 0$ for all three moduli!): it collapses CRT to one line, and modular fractions avoid giant squares.',
-    refs: ['thm-4.3', 'thm-4.7', 'lem-4.12'],
+    relations: [
+      { kind: 'requires', target: '4/def-4.11' },
+      { kind: 'requires', target: '4/lem-4.12' },
+      { kind: 'requires', target: '4/thm-4.3' },
+      { kind: 'requires', target: '4/thm-4.7' },
+    ],
   },
   {
     id: 'l1.3',
@@ -508,7 +544,11 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Over any CRS modulo $m$: $\\sum r_i \\equiv 0 \\pmod{m}$ whenever $2 \\nmid m$, and $\\sum r_i^2 \\equiv 0 \\pmod{m}$ whenever $\\gcd(6, m) = 1$.',
-    refs: ['thm-1.8', 'thm-4.2', 'lem-4.9'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '4/lem-4.9' },
+      { kind: 'requires', target: '4/thm-4.2' },
+    ],
   },
   {
     id: 'l1.4',
@@ -553,7 +593,10 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Memorize the top small-modulus power tables for instant Diophantine obstructions: $x^2 \\bmod 4 \\in \\{0, 1\\}$, $x^2 \\bmod 8 \\in \\{0, 1, 4\\}$, $x^3 \\bmod 7 \\in \\{0, \\pm 1\\}$, $x^3 \\bmod 9 \\in \\{0, \\pm 1\\}$, and $x^4 \\bmod 16 \\in \\{0, 1\\}$.',
-    refs: ['thm-3.8', 'thm-4.2'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.8' },
+      { kind: 'requires', target: '4/thm-4.2' },
+    ],
   },
   {
     id: 'l1.5',
@@ -601,7 +644,9 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Finding the last two digits ($\\bmod 100$) is almost always faster via CRT on $\\bmod 4$ and $\\bmod 25$, where small sign-flipping powers like $7^2 \\equiv -1$ and $3^{10} \\equiv -1 \\pmod{25}$ collapse giant exponents in seconds.',
-    refs: ['thm-4.7'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+    ],
   },
   {
     id: 'l1.6',
@@ -656,6 +701,9 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Look for tiny powers hitting $\\pm 1$, divide the modulus by $\\gcd(c, m)$ when canceling, and always check whether CRT remainders share a common deficit like $-1$ before computing!',
-    refs: ['bridge-4.0', 'bridge-4.1', 'thm-4.5', 'thm-4.7'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.5' },
+      { kind: 'requires', target: '4/thm-4.7' },
+    ],
   },
 ];

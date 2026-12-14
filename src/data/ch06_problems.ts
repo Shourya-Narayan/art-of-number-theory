@@ -61,7 +61,10 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an ISI/CMI problem asks for $f_a(n) - f_b(n)$ over divisors in residue classes mod $m$, immediately construct a multiplicative Dirichlet character $\\chi$ so $f = \\chi * \\mathbf{1}$ inherits multiplicativity via Thm 6.9.',
-    refs: ['def-6.8', 'thm-6.9'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.8' },
+      { kind: 'requires', target: '6/thm-6.9' },
+    ],
   },
   {
     id: 'l2.2',
@@ -122,7 +125,9 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Memorize year factorizations ($2023 = 7 \\cdot 17^2$, $2024 = 2^3 \\cdot 11 \\cdot 23$, $2025 = 3^4 \\cdot 5^2$, $2026 = 2 \\cdot 1013$): ISI UGB loves combining $\\tau(n) = \\text{year}$ with exact combinatorics on the primes $\\{2,3,5,7,11\\}$ and Pigeonhole!',
-    refs: ['thm-6.2'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.2' },
+    ],
   },
   {
     id: 'l2.3',
@@ -166,7 +171,9 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Never be spooked by a half-integer exponent $n^{27/2}$ in an MCQ: whenever $\\tau(n)$ is odd, $n$ is automatically a perfect square, so $n^{\\tau(n)/2} = (\\sqrt{n})^{\\tau(n)}$ is always an integer!',
-    refs: ['thm-6.3'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.3' },
+    ],
   },
   {
     id: 'l2.4',
@@ -212,7 +219,9 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Thm 6.3(3) ($\\sum_{d\\mid n} 1/d = \\sigma(n)/n$) is a free 15-second point in ISI UGA: recognize the sum of divisor reciprocals on sight!',
-    refs: ['thm-6.3'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.3' },
+    ],
   },
   {
     id: 'l2.5',
@@ -270,7 +279,9 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In iterated $\\tau$-chain problems (a CMI Part A favorite), ALWAYS verify primality of every cofactor up to $\\sqrt{N}$ ($673$ and $101$ here) and count arrows, not nodes, to avoid off-by-one errors.',
-    refs: ['thm-6.2'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.2' },
+    ],
   },
   {
     id: 'l2.6',
@@ -325,7 +336,9 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In template counting ($p^2 q \\le N$), always loop over the prime with the LARGER exponent $p$ first ($p \\le \\sqrt{N/2}$) and exclude $q = p$: that cuts the casework to just 3 lines and prevents duplicate counting.',
-    refs: ['thm-6.2', 'l1.1'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.2' },
+    ],
   },
   {
     id: 'l2.7',
@@ -384,7 +397,10 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Look at the hidden structural identity: $S(p^e) = \\frac{\\sigma(p^{2e})}{p^e}$, so $S(n) = \\frac{\\sigma(n^2)}{n}$ universally; recognizing multiplicativity turns an intimidating two-variable sum into a 3-factor product!',
-    refs: ['def-6.8', 'thm-6.2'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.8' },
+      { kind: 'requires', target: '6/thm-6.2' },
+    ],
   },
   {
     id: 'l2.8',
@@ -430,7 +446,10 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you see $\\sum_{d=1}^n f(d) \\lfloor n/d \\rfloor$, immediately reverse the summation swap into $\\sum_{k=1}^n (f * \\mathbf{1})(k)$: for $f = \\varphi$, $f * \\mathbf{1} = \\operatorname{id}$ turns it into $\\sum_{k=1}^n k = n(n+1)/2$ instantly!',
-    refs: ['thm-6.10', 'we-6.22', 'l3.5'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.10' },
+      { kind: 'motivates', target: '6/l3.5' },
+    ],
   },
   {
     id: 'l2.9',
@@ -485,7 +504,6 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Remember this exact 2-step Olympiad move: any odd prime dividing $a^{2^n} + 1$ has $\\operatorname{ord}_p(a) = 2^{n+1} \\mid (p-1)$, and setting $a = 2\\prod p_i$ proves infinitely many primes $\\equiv 1 \\pmod{2^{n+1}}$ without Dirichlet’s theorem!',
-    refs: ['thm-6.7', 'lem-6.6'],
   },
   {
     id: 'l3.1',
@@ -563,7 +581,9 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an Olympiad equation equates $m$ to a power of $\\tau(m)$, normalize to $\\prod R(p_i, b_i) = 1$, eliminate $p = 2$ by parity, and use the smallest factor $> 1$ ($R(7,1) = 7/5$) to cap how many factors $> 1$ can appear!',
-    refs: ['thm-6.2'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.2' },
+    ],
   },
   {
     id: 'l3.2',
@@ -630,7 +650,9 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you need to manufacture an arbitrary odd integer $k$ as a product of fractions $\\frac{2y-1}{y}$, remember the shift $y - 1 \\mapsto 2(y - 1)$: iterating $y \\mapsto 2y - 1$ $s$ times scales $y_s - 1$ by $2^s$ to absorb $k + 1 = 2^s u$ cleanly!',
-    refs: ['thm-6.2'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.2' },
+    ],
   },
   {
     id: 'l3.3',
@@ -700,7 +722,9 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To prove a cyclotomic cofactor $B\'$ has $\\ge 2$ distinct prime factors (hence $\\tau(B\') \\ge 4$), extract one known divisor $m_p \\mid B\'$, bound ALL $m_p$-prime powers in $B\'$ via LTE ($R \\le m_p P$), and prove $B\' > R$ by exponential growth!',
-    refs: ['thm-6.2'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.2' },
+    ],
   },
   {
     id: 'l3.4',
@@ -763,7 +787,10 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Von Mangoldt’s $\\Lambda * \\mathbf{1} = \\ln$ is the cornerstone of analytic number theory (the logarithmic derivative $-\\zeta\'(s)/\\zeta(s)$), and notice that $\\Lambda$ is NOT multiplicative, yet Möbius inversion still applies because Thm 6.15 does NOT require multiplicativity!',
-    refs: ['lem-6.14', 'thm-6.15', 'thm-6.16'],
+    relations: [
+      { kind: 'requires', target: '6/lem-6.14' },
+      { kind: 'requires', target: '6/thm-6.15' },
+    ],
   },
   {
     id: 'l3.5',
@@ -823,6 +850,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Look how cleanly the fractional-part trick works: $\\sum_{d=1}^n \\mu(d)\\lfloor n/d \\rfloor = 1$ splits into $n\\sum \\mu(d)/d$ minus at most $n - 2$ fractional parts in $[0, 1)$, yielding $|\\sum_{d=1}^n \\mu(d)/d| \\le 1$ in two lines!',
-    refs: ['lem-6.14', 'l2.8'],
+    relations: [
+      { kind: 'requires', target: '6/lem-6.14' },
+    ],
   },
 ];

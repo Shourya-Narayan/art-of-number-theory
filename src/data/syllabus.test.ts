@@ -5,9 +5,12 @@ import { renderKatexHtml, splitMathSegments } from '../components/MathText';
 import {
   CHAPTER_METAS,
   LIVE_PROOF_ITEMS,
+  findExactProofItem,
   findProofItemById,
+  findProofItemByContentId,
   resolveProofItem,
 } from './catalogIndex';
+import { getContentId, parseContentId } from './contentIdentity';
 import { ALL_PROOF_ITEMS } from './chapterSources';
 import { atlasSearch } from './atlasSearch';
 import { LEARNING_AIDS } from './learningAids';
@@ -393,8 +396,19 @@ for (const spec of CHAPTER_SPECS) {
         for (const alt of item.altSolutions || []) {
           assert.ok(alt.title && alt.title.trim().length > 0, `Missing altSolutions title on ch${chapter}/${item.id}`);
         }
-        for (const ref of item.refs || []) {
-          assert.ok(findProofItemById(ref, chapter), `Broken ref "${ref}" on ch${chapter}/${item.id}`);
+        assert.equal(
+          Object.prototype.hasOwnProperty.call(item, 'refs'),
+          false,
+          `Unexpected legacy refs field on ch${chapter}/${item.id}`
+        );
+        for (const rel of item.relations || []) {
+          const parsedTarget = parseContentId(rel.target);
+          assert.ok(
+            parsedTarget &&
+              parsedTarget.contentId === rel.target &&
+              findProofItemByContentId(rel.target),
+            `Broken typed relation "${rel.kind} -> ${rel.target}" on ch${chapter}/${item.id}`
+          );
         }
       }
 
@@ -411,7 +425,7 @@ for (const spec of CHAPTER_SPECS) {
       }
 
       for (const [targetCh, targetId, expectedSource] of spec.sourceChecks || []) {
-        assert.equal(resolveProofItem(targetCh, targetId)?.source, expectedSource);
+        assert.equal(findExactProofItem(targetCh, targetId)?.source, expectedSource);
       }
 
       if (spec.crossChapter) {
@@ -500,17 +514,24 @@ test('Chapter 12 Exam Command Center: 10/10 formula cards, 36/36 signals, 101 IS
   }
 
   for (const card of CH12_FORMULA_CARDS) {
+    const primaryTarget = findExactProofItem(
+      card.primaryTarget.chapter,
+      card.primaryTarget.targetId
+    );
     assert.ok(
-      resolveProofItem(card.primaryTarget.chapter, card.primaryTarget.targetId),
-      `Broken primaryTarget on formula card ${card.num}`
+      primaryTarget &&
+        primaryTarget.chapter === card.primaryTarget.chapter &&
+        primaryTarget.id === card.primaryTarget.targetId,
+      `Broken primaryTarget on formula card ${card.num}: ${card.primaryTarget.chapter}/${card.primaryTarget.targetId}`
     );
     for (const row of card.rows) {
       validateMixedText(`card.${card.num}.${row.concept}.concept`, row.concept);
       validateMixedText(`card.${card.num}.${row.concept}.formula`, row.formula);
       validateMixedText(`card.${card.num}.${row.concept}.traps`, row.traps);
       for (const ref of row.refs) {
+        const refTarget = findExactProofItem(ref.chapter, ref.targetId);
         assert.ok(
-          resolveProofItem(ref.chapter, ref.targetId),
+          refTarget && refTarget.chapter === ref.chapter && refTarget.id === ref.targetId,
           `Broken ref #ch${ref.chapter}/${ref.targetId} on card ${card.num} (${row.concept})`
         );
       }
@@ -520,13 +541,17 @@ test('Chapter 12 Exam Command Center: 10/10 formula cards, 36/36 signals, 101 IS
   const signalIds = new Set<number>();
   for (const tr of CH12_TRIGGER_SIGNALS) {
     signalIds.add(tr.id);
+    const triggerTarget = findExactProofItem(tr.chapter, tr.targetId);
     assert.ok(
-      resolveProofItem(tr.chapter, tr.targetId),
+      triggerTarget && triggerTarget.chapter === tr.chapter && triggerTarget.id === tr.targetId,
       `Broken targetId on signal #${tr.id}: #ch${tr.chapter}/${tr.targetId}`
     );
     for (const ref of tr.refs) {
+      const triggerRefTarget = findExactProofItem(ref.chapter, ref.targetId);
       assert.ok(
-        resolveProofItem(ref.chapter, ref.targetId),
+        triggerRefTarget &&
+          triggerRefTarget.chapter === ref.chapter &&
+          triggerRefTarget.id === ref.targetId,
         `Broken ref on signal #${tr.id}: #ch${ref.chapter}/${ref.targetId}`
       );
     }
@@ -539,8 +564,9 @@ test('Chapter 12 Exam Command Center: 10/10 formula cards, 36/36 signals, 101 IS
   const pyqIds = new Set<string>();
   for (const row of CH12_ALL_PYQ_ROWS) {
     pyqIds.add(row.id);
+    const pyqTarget = findExactProofItem(row.chapter, row.targetId);
     assert.ok(
-      resolveProofItem(row.chapter, row.targetId),
+      pyqTarget && pyqTarget.chapter === row.chapter && pyqTarget.id === row.targetId,
       `Broken PYQ link on ${row.id}: #ch${row.chapter}/${row.targetId}`
     );
     validateMixedText(`pyq.${row.id}.keyIdea`, row.keyIdea);
@@ -550,8 +576,9 @@ test('Chapter 12 Exam Command Center: 10/10 formula cards, 36/36 signals, 101 IS
   for (const wk of CH12_SPRINT_WEEKS) {
     validateMixedText(`sprint.wk${wk.week}.focus`, wk.focus);
     for (const lt of wk.liveTargets) {
+      const liveTarget = findExactProofItem(lt.chapter, lt.targetId);
       assert.ok(
-        resolveProofItem(lt.chapter, lt.targetId),
+        liveTarget && liveTarget.chapter === lt.chapter && liveTarget.id === lt.targetId,
         `Broken sprint live target #ch${lt.chapter}/${lt.targetId}`
       );
     }
@@ -559,8 +586,9 @@ test('Chapter 12 Exam Command Center: 10/10 formula cards, 36/36 signals, 101 IS
   for (const day of CH12_SPRINT_DAYS) {
     validateMixedText(`sprint.${day.days}.coreTheory`, day.coreTheory);
     for (const t of day.targets) {
+      const dayTarget = findExactProofItem(t.chapter, t.targetId);
       assert.ok(
-        resolveProofItem(t.chapter, t.targetId),
+        dayTarget && dayTarget.chapter === t.chapter && dayTarget.id === t.targetId,
         `Broken sprint day target ${t.label} -> #ch${t.chapter}/${t.targetId}`
       );
     }
@@ -628,7 +656,7 @@ test('Upgraded 12-chapter catalogIndex: 56 LIVE proofs, 20 Bridges, 531 items, z
     [11, 'thm-11.15', 'pell-hyperbola'],
   ];
   for (const [ch, itemId, modId] of upgradedTargets) {
-    const it = resolveProofItem(ch, itemId);
+    const it = findExactProofItem(ch, itemId);
     assert.ok(it && it.mode === 'live' && it.liveModuleId === modId, `Upgrade broken on ch${ch}/${itemId}`);
     assert.ok(await loadRenderer(it), `Live module missing for ${modId}`);
     assert.equal(resolveProofItem(ch, modId)?.id, itemId, `Alias #ch${ch}/${modId} mismatch`);
@@ -822,17 +850,25 @@ test('Pedagogical LEARNING_AIDS registry: valid keys, all 20 Bridges covered, st
   // Every Foundation Bridge must have both toyExample and quickCheck
   const allBridges = ALL_PROOF_ITEMS.filter((it) => it.kind === 'Bridge');
   for (const b of allBridges) {
-    const aid = LEARNING_AIDS[`${b.chapter}/${b.id}`];
+    const aid = LEARNING_AIDS[getContentId(b)];
     assert.ok(aid, `Missing LEARNING_AIDS entry for bridge ${b.chapter}/${b.id}`);
     assert.ok(aid.toyExample, `Missing toyExample for bridge ${b.chapter}/${b.id}`);
     assert.ok(aid.quickCheck, `Missing quickCheck for bridge ${b.chapter}/${b.id}`);
   }
 
   for (const [key, aid] of Object.entries(LEARNING_AIDS)) {
-    const [chStr, itemId] = key.split('/');
-    const ch = Number(chStr);
-    const resolved = resolveProofItem(ch, itemId);
-    assert.ok(resolved, `LEARNING_AIDS key "${key}" does not match any catalog item`);
+    const parsedKey = parseContentId(key);
+    assert.ok(
+      parsedKey && parsedKey.contentId === key,
+      `LEARNING_AIDS key "${key}" is not a canonical normalized ContentId`
+    );
+    const resolved = findProofItemByContentId(key);
+    assert.ok(
+      resolved &&
+        resolved.chapter === parsedKey.chapter &&
+        resolved.id === parsedKey.localId,
+      `LEARNING_AIDS key "${key}" does not match an exact catalog item`
+    );
 
     if (aid.whyItWorks) {
       validateMixedText(`${key}.whyItWorks`, aid.whyItWorks);

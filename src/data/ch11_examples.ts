@@ -57,7 +57,10 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
       'When $a > 1$ in $axy + bx + cy = d$, NEVER answer $2\\tau(|ad + bc|)$ blindly! Scaling by $a$ introduces spurious divisors that fail $ax + c = u \\iff u \\equiv c \\pmod{a}$: here only $6$ of the $12$ divisors of $92$ yield integer $(x, y)$!',
     takeaway:
       'For general bilinear equations $axy + bx + cy = d$, multiply by $a$ to get $(ax + c)(ay + b) = ad + bc$, then filter divisors $u \\mid (ad + bc)$ by $u \\equiv c \\pmod{a}$ and $(ad + bc)/u \\equiv b \\pmod{a}$!',
-    refs: ['thm-11.1', 'ch2/l2.5', 'l1.1'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.1' },
+      { kind: 'appliesTo', target: '11/l1.1' },
+    ],
   },
   {
     id: 'we-11.17',
@@ -119,7 +122,10 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When asked for NONNEGATIVE integer solutions to a symmetric square system, ALWAYS check $y = 0$ before assuming $x \\ge y \\ge 1$; then squeeze the larger variable’s expression first to turn a quadratic into a linear equation!',
-    refs: ['lem-11.3', 'thm-11.4'],
+    relations: [
+      { kind: 'requires', target: '11/lem-11.3' },
+      { kind: 'requires', target: '11/thm-11.4' },
+    ],
   },
   {
     id: 'we-11.18',
@@ -183,7 +189,10 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an equation features a high exponent like $z^9$, immediately test the prime $p = 2k + 1$ ($p = 19$ here) where $z^k \\equiv 0, 1, \\text{ or } -1 \\pmod{p}$ locks the remaining square $u^2$ into just three residues!',
-    refs: ['l1.2'],
+    relations: [
+      { kind: 'appliesTo', target: '11/l1.2' },
+      { kind: 'appliesTo', target: '11/l2.16' },
+    ],
   },
   {
     id: 'we-11.19',
@@ -264,7 +273,9 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Before automatically inserting $(2st, s^2 - t^2, s^2 + t^2)$ into a symmetric relation in $(x, y, z)$, check whether eliminating $z$ directly turns $x^2 + y^2 = z^2$ into SFFT, and NEVER assume primitivity unless stated!',
-    refs: ['thm-11.1', 'thm-11.7'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.1' },
+    ],
   },
   {
     id: 'we-11.20',
@@ -327,7 +338,10 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Notice the bonus corollary: there is NO non-constant 3-term arithmetic progression of squares $w^2, x^2, z^2$ whose common difference $y^2$ is ALSO a square (i.e., $1$ is not a congruent number)!',
-    refs: ['lem-11.6', 'thm-11.7', 'thm-11.9'],
+    relations: [
+      { kind: 'requires', target: '11/lem-11.6' },
+      { kind: 'requires', target: '11/thm-11.7' },
+    ],
   },
   {
     id: 'we-11.21',
@@ -379,7 +393,10 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Contrast the two Vieta Jumping landing pads: $ab + 1 \\mid a^2 + b^2$ lands on the AXIS ($y = 0 \\implies k = x^2$), whereas $ab \\mid a^2 + b^2 + 1$ lands on the DIAGONAL ($x = y \\implies k = 3$)!',
-    refs: ['thm-11.11'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.11' },
+      { kind: 'motivates', target: '11/l3.1' },
+    ],
   },
   {
     id: 'we-11.22',
@@ -432,7 +449,10 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a quadratic like $n(n + 1) = 2m^2$ must be solved infinitely often, complete the square in $n$ to expose $X^2 - dY^2 = 1$, and ALWAYS verify the parity/congruence recovery condition on $X$!',
-    refs: ['def-11.12', 'thm-11.14'],
+    relations: [
+      { kind: 'requires', target: '11/def-11.12' },
+      { kind: 'requires', target: '11/thm-11.14' },
+    ],
   },
   {
     id: 'we-11.23',
@@ -485,6 +505,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Center odd-length consecutive sums around the middle term $n$, extract $p \\mid y$ to expose $n^2 - pk^2 = -c$, search candidate residues mod $p$ for the smallest seed, and spin infinitely many solutions by multiplying by $(x_1 + y_1\\sqrt{p})^m$!',
-    refs: ['thm-11.14'],
+    relations: [
+      { kind: 'requires', target: '11/thm-11.14' },
+    ],
   },
 ];

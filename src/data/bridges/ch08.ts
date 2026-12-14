@@ -61,6 +61,12 @@ export const CH08_BRIDGES: ProofItemData[] = [
       'Use $v_p$ to turn divisibility into addition, the Unique Minimum Principle to prove non-integrality or peel smallest powers, and always run the 3-point checklist before firing LTE.',
     pitfall:
       'Applying odd-prime LTE to $v_2(3^2 - 1^2)$ (gives $1 + 1 = 2$, WRONG; the true value is $v_2(8) = 3$!), or applying sum-LTE $v_p(x^n + y^n)$ when $n$ is EVEN!',
-    refs: ['def-8.1', 'lem-8.4', 'thm-8.5', 'thm-8.9', 'thm-8.10'],
+    relations: [
+      { kind: 'motivates', target: '8/def-8.1' },
+      { kind: 'motivates', target: '8/lem-8.4' },
+      { kind: 'motivates', target: '8/thm-8.10' },
+      { kind: 'motivates', target: '8/thm-8.5' },
+      { kind: 'motivates', target: '8/thm-8.9' },
+    ],
   },
 ];

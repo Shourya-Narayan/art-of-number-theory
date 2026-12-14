@@ -61,7 +61,12 @@ export const CH05_BRIDGES: ProofItemData[] = [
       'Check $\\gcd(a, n) = 1$ FIRST! If coprime, reduce exponents modulo $\\varphi(n)$ or $\\lambda(n)$; if NOT coprime, factor $n$ into prime powers via CRT or apply the Euler Lasso.',
     pitfall:
       'Claiming $a^{\\varphi(n)} \\equiv 1 \\pmod{n}$ when $\\gcd(a, n) > 1$ (e.g., $2^{\\varphi(10)} = 2^4 = 16 \\not\\equiv 1 \\pmod{10}$!).',
-    refs: ['thm-5.1', 'thm-5.10', 'lem-5.15', 'thm-5.17'],
+    relations: [
+      { kind: 'motivates', target: '5/lem-5.15' },
+      { kind: 'motivates', target: '5/thm-5.1' },
+      { kind: 'motivates', target: '5/thm-5.10' },
+      { kind: 'motivates', target: '5/thm-5.17' },
+    ],
   },
   {
     id: 'bridge-5.1',
@@ -125,6 +130,9 @@ export const CH05_BRIDGES: ProofItemData[] = [
       'Wilson’s Theorem is inverse pairing leaving $\\pm 1$ unpaired; folding $(p - 1)!$ via $p - k \\equiv -k$ immediately produces the explicit solution $x = ((p - 1)/2)!$ to $x^2 \\equiv -1 \\pmod{p}$ for primes $p \\equiv 1 \\pmod{4}$.',
     pitfall:
       'Forgetting the single composite exception $n = 4$: $(4 - 1)! = 6 \\equiv 2 \\not\\equiv 0 \\pmod{4}$, whereas every composite $n \\ge 6$ satisfies $(n - 1)! \\equiv 0 \\pmod{n}$.',
-    refs: ['thm-5.4', 'thm-5.5'],
+    relations: [
+      { kind: 'motivates', target: '5/thm-5.4' },
+      { kind: 'motivates', target: '5/thm-5.5' },
+    ],
   },
 ];

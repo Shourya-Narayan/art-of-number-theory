@@ -4,6 +4,7 @@
  *
  * Usage:
  *   npm run ai:inspect -- --summary [--json]
+ *   npm run ai:inspect -- --audit [--json]
  *   npm run ai:inspect -- --files [--json]
  *   npm run ai:inspect -- --live [--json]
  *   npm run ai:inspect -- --bridges [--json]
@@ -14,13 +15,22 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { atlasSearch } from '../src/data/atlasSearch.ts';
 import { CHAPTER_METAS, LIVE_PROOF_ITEMS } from '../src/data/catalogIndex.ts';
 import { ALL_PROOF_ITEMS } from '../src/data/chapterSources.ts';
+import { getContentId, parseContentId } from '../src/data/contentIdentity.ts';
 import { LEARNING_AIDS } from '../src/data/learningAids.ts';
 import { loadRenderer } from '../src/data/loadProof.ts';
 import { pyqMeta } from '../src/data/pyqMeta.ts';
-import { buildProofGraph, getProofNeighborhood, getProofNodeKey } from '../src/engine/proofGraph.ts';
+import { parseHash } from '../src/engine/math/routing.ts';
+import {
+  buildProofGraph,
+  getProofNeighborhood,
+  getProofNeighborhoodFromGraph,
+  getProofNodeKey,
+} from '../src/engine/proofGraph.ts';
+import { auditCurriculum, formatAuditReport } from './curriculumAudit.ts';
 
 const ROOT = process.cwd();
 
@@ -249,7 +259,7 @@ function findAidLocation(item) {
   const chTag = `ch${String(item.chapter).padStart(2, '0')}`;
   const aidFile = path.join(ROOT, 'src/data/aids', `${chTag}.ts`);
   if (!fs.existsSync(aidFile)) return null;
-  const key = `${item.chapter}/${item.id}`;
+  const key = getContentId(item);
   return (
     findExactLocation([aidFile], `'${key}'`, { enterChildBrace: true }) ??
     findExactLocation([aidFile], `"${key}"`, { enterChildBrace: true })
@@ -334,7 +344,7 @@ function printFileMap(asJson) {
     [
       'Scripts & Tests',
       [
-        ...listFiles(path.join(ROOT, 'scripts'), ['.mjs']),
+        ...listFiles(path.join(ROOT, 'scripts'), ['.mjs', '.ts']),
         ...testFiles,
       ],
     ],
@@ -432,13 +442,14 @@ function printSummary(asJson) {
   }
   console.log('');
   console.log('Commands:');
+  console.log('  npm run ai:inspect -- --audit             Identity, strict target & relationship audit');
   console.log('  npm run ai:inspect -- --files             Complete module & line-count map');
   console.log('  npm run ai:inspect -- --live              All live modules, sliders & hover flags');
   console.log('  npm run ai:inspect -- --bridges           All 20 Foundation Bridges & learning aids');
   console.log('  npm run ai:inspect -- --chapter <1..12>   Every item in a chapter with line ranges');
   console.log('  npm run ai:inspect -- --show <query>      Full item dump (statement, steps, aids)');
   console.log('  npm run ai:inspect -- --graph <query>     Dependency graph neighborhood & PYQ reach');
-  console.log('  npm run ai:inspect -- <query>             Locate exact data, aid, renderer & refs');
+  console.log('  npm run ai:inspect -- <query>             Locate exact data, aid, renderer & relations');
   console.log('  Add --json to any command for structured machine-readable JSON output.');
 }
 
@@ -497,7 +508,7 @@ function printBridges(asJson) {
   const bridges = ALL_PROOF_ITEMS.filter((it) => it.kind === 'Bridge').map((item) => {
     const data = findDataLocation(item);
     const aid = findAidLocation(item);
-    const aidEntry = LEARNING_AIDS[`${item.chapter}/${item.id}`];
+    const aidEntry = LEARNING_AIDS[getContentId(item)];
     return {
       key: `ch${item.chapter}/${item.id}`,
       badge: item.badge,
@@ -577,24 +588,33 @@ function printChapter(chapterNum, asJson) {
   }
 }
 
-function resolveMatches(rawQuery, { forceText = false } = {}) {
-  const q = rawQuery.toLowerCase();
-  const chSlash = q.match(/^#?ch(\d+)\/(.+)$/);
-  if (chSlash && !forceText) {
-    const chNum = Number(chSlash[1]);
-    const idQ = chSlash[2];
+export function resolveMatches(rawQuery, { forceText = false } = {}) {
+  const q = rawQuery.trim().toLowerCase();
+  if (!forceText && /^\d+\//.test(q)) {
+    const canonical = parseContentId(q);
+    const matches = canonical
+      ? ALL_PROOF_ITEMS.filter(item => getContentId(item) === canonical.contentId)
+      : [];
+    return { matches, matchMode: 'exact' };
+  }
+  if (!forceText && /^#?ch\d+\//.test(q)) {
+    const address = parseHash(q);
+    if (!address) return { matches: [], matchMode: 'exact' };
+    const { chapter: chNum, id: idQ } = address;
     const exact = ALL_PROOF_ITEMS.filter(
       (it) =>
         it.chapter === chNum &&
         (it.id.toLowerCase() === idQ || it.liveModuleId?.toLowerCase() === idQ)
     );
-    if (exact.length > 0) return { matches: exact, matchMode: 'exact' };
+    if (exact.length > 0 || q.startsWith('#') || /[?@]/.test(q)) {
+      return { matches: exact, matchMode: 'exact' };
+    }
     const partial = ALL_PROOF_ITEMS.filter(
       (it) =>
         it.chapter === chNum &&
         (it.id.toLowerCase().includes(idQ) || it.liveModuleId?.toLowerCase().includes(idQ))
     );
-    if (partial.length > 0) return { matches: partial, matchMode: 'chapter-partial' };
+    return { matches: partial, matchMode: 'chapter-partial' };
   }
 
   if (!forceText) {
@@ -621,25 +641,59 @@ function resolveMatches(rawQuery, { forceText = false } = {}) {
 
   const tokens = q.split(/\s+/).filter(Boolean);
   const textMatches = ALL_PROOF_ITEMS.filter((it) => {
-    const key = `${it.chapter}/${it.id}`;
+    const key = getContentId(it);
     const corpus = `${it.title} ${it.statement} ${it.keyIdea} ${it.takeaway} ${atlasSearch[key] ?? ''}`.toLowerCase();
     return tokens.every((tok) => corpus.includes(tok));
   });
   return { matches: textMatches, matchMode: 'full-text' };
 }
 
+function formatDiscoveryLinksPayload(discovery) {
+  const mapLink = (link) => ({
+    kind: link.kind,
+    direction: link.direction,
+    contentId: link.node.key,
+    key: `ch${link.node.item.chapter}/${link.node.item.id}`,
+    publicHash: `#ch${link.node.item.chapter}/${link.node.item.id}`,
+    badge: link.node.item.badge,
+    itemKind: link.node.item.kind,
+    title: link.node.item.title,
+  });
+  return {
+    outgoing: discovery.outgoing.map(mapLink),
+    incoming: discovery.incoming.map(mapLink),
+    symmetric: discovery.symmetric.map(mapLink),
+  };
+}
+
 function buildItemPayload(item, graph, { full = false } = {}) {
   const key = `ch${item.chapter}/${item.id}`;
-  const nodeKey = getProofNodeKey(item);
+  const contentId = getProofNodeKey(item);
   const data = findDataLocation(item);
   const aidLoc = findAidLocation(item);
   const liveLoc = findLiveRendererLocation(item.liveModuleId);
-  const aidEntry = LEARNING_AIDS[`${item.chapter}/${item.id}`];
-  const refs = (graph.dependsOnByKey.get(nodeKey) ?? []).map((n) => `ch${n.item.chapter}/${n.item.id}`);
-  const usedBy = (graph.usedByByKey.get(nodeKey) ?? []).map((n) => `ch${n.item.chapter}/${n.item.id}`);
+  const aidEntry = LEARNING_AIDS[contentId];
+  const hood = getProofNeighborhoodFromGraph(graph, item);
+  const dependsOn = hood.dependsOn.map((n) => ({
+    contentId: n.key,
+    key: `ch${n.item.chapter}/${n.item.id}`,
+    publicHash: `#ch${n.item.chapter}/${n.item.id}`,
+    badge: n.item.badge,
+    title: n.item.title,
+  }));
+  const usedBy = hood.usedBy.map((n) => ({
+    contentId: n.key,
+    key: `ch${n.item.chapter}/${n.item.id}`,
+    publicHash: `#ch${n.item.chapter}/${n.item.id}`,
+    badge: n.item.badge,
+    title: n.item.title,
+  }));
+  const discovery = formatDiscoveryLinksPayload(hood.discovery);
 
   const base = {
+    contentId,
     key,
+    publicHash: `#${key}`,
     chapter: item.chapter,
     id: item.id,
     badge: item.badge,
@@ -657,8 +711,13 @@ function buildItemPayload(item, graph, { full = false } = {}) {
       aid: aidLoc?.range ?? null,
       renderer: liveLoc?.range ?? null,
     },
-    refs,
+    dependsOn,
     usedBy,
+    discovery,
+    authoredRelations: (item.relations ?? []).map((rel) => ({
+      kind: rel.kind,
+      target: rel.target,
+    })),
   };
 
   if (!full) return base;
@@ -696,6 +755,14 @@ function printGraph(rawQuery, asJson) {
     console.error(`No proof item matched "${rawQuery}". Try "npm run ai:inspect -- --summary".`);
     process.exit(1);
   }
+  if (matches.length > 1) {
+    const candidates = matches.map(getContentId);
+    const error = `Multiple items match "${rawQuery}". Use a full ID such as ${candidates[0]}.`;
+    if (asJson) console.log(JSON.stringify({ error, candidates }, null, 2));
+    else console.error(error, candidates.join(', '));
+    process.exitCode = 1;
+    return;
+  }
   const item = matches[0];
   const hood = getProofNeighborhood(item);
   if (!hood) {
@@ -703,21 +770,33 @@ function printGraph(rawQuery, asJson) {
     process.exit(1);
   }
 
+  const discoveryPayload = formatDiscoveryLinksPayload(hood.discovery);
+  const discoveryTotal =
+    discoveryPayload.outgoing.length +
+    discoveryPayload.incoming.length +
+    discoveryPayload.symmetric.length;
+
   const payload = {
     center: {
+      contentId: hood.center.key,
       key: `ch${hood.center.item.chapter}/${hood.center.item.id}`,
+      publicHash: `#ch${hood.center.item.chapter}/${hood.center.item.id}`,
       badge: hood.center.item.badge,
       title: hood.center.item.title,
       pyqLabels: hood.center.pyqLabels,
       pyqTopic: hood.center.pyqTopic ?? null,
     },
     dependsOn: hood.dependsOn.map((n) => ({
+      contentId: n.key,
       key: `ch${n.item.chapter}/${n.item.id}`,
+      publicHash: `#ch${n.item.chapter}/${n.item.id}`,
       badge: n.item.badge,
       title: n.item.title,
     })),
     usedBy: hood.usedBy.map((n) => ({
+      contentId: n.key,
       key: `ch${n.item.chapter}/${n.item.id}`,
+      publicHash: `#ch${n.item.chapter}/${n.item.id}`,
       badge: n.item.badge,
       kind: n.item.kind,
       isPyq: n.isPyq,
@@ -725,15 +804,32 @@ function printGraph(rawQuery, asJson) {
       pyqLabels: n.pyqLabels,
     })),
     indirectPyqs: hood.indirectPyqs.map((link) => ({
+      contentId: link.node.key,
       key: `ch${link.node.item.chapter}/${link.node.item.id}`,
+      publicHash: `#ch${link.node.item.chapter}/${link.node.item.id}`,
+      viaContentId: link.via.key,
       via: `ch${link.via.item.chapter}/${link.via.item.id}`,
+      intermediates: link.intermediates.map((mid) => ({
+        contentId: mid.key,
+        key: `ch${mid.item.chapter}/${mid.item.id}`,
+        publicHash: `#ch${mid.item.chapter}/${mid.item.id}`,
+        badge: mid.item.badge,
+      })),
       title: link.node.item.title,
       pyqLabels: link.node.pyqLabels,
     })),
+    discovery: discoveryPayload,
     counts: {
+      dependsOn: hood.dependsOn.length,
+      usedBy: hood.usedBy.length,
       directPyqs: hood.directPyqCount,
+      indirectPyqs: hood.indirectPyqs.length,
       theoryUsedBy: hood.theoryUsedByCount,
       totalPyqs: hood.totalPyqCount,
+      discoveryOutgoing: discoveryPayload.outgoing.length,
+      discoveryIncoming: discoveryPayload.incoming.length,
+      discoverySymmetric: discoveryPayload.symmetric.length,
+      discoveryTotal,
     },
   };
 
@@ -742,27 +838,67 @@ function printGraph(rawQuery, asJson) {
     return;
   }
 
-  console.log(`=== Dependency Graph for #${payload.center.key} (${payload.center.badge}: ${payload.center.title}) ===`);
+  console.log(
+    `=== Dependency Graph for ${payload.center.publicHash} [${payload.center.contentId}] (${payload.center.badge}: ${payload.center.title}) ===`
+  );
   if (payload.center.pyqLabels.length > 0) {
     console.log(`  PYQ tags: ${payload.center.pyqLabels.join(', ')}`);
   }
   console.log(`\nDepends On (${payload.dependsOn.length}):`);
   for (const d of payload.dependsOn) {
-    console.log(`  <- #${d.key} (${d.badge}): ${d.title}`);
+    console.log(`  <- ${d.publicHash} [${d.contentId}] (${d.badge}): ${d.title}`);
   }
   console.log(`\nUsed By (${payload.usedBy.length}; ${payload.counts.theoryUsedBy} theory/ex, ${payload.counts.directPyqs} direct PYQs):`);
   for (const u of payload.usedBy) {
     const pyq = u.pyqLabels.length > 0 ? ` [${u.pyqLabels.join(', ')}]` : u.isPyq ? ' [PYQ]' : '';
-    console.log(`  -> #${u.key} (${u.badge}, ${u.kind})${pyq}: ${u.title}`);
+    console.log(`  -> ${u.publicHash} [${u.contentId}] (${u.badge}, ${u.kind})${pyq}: ${u.title}`);
   }
   if (payload.indirectPyqs.length > 0) {
     console.log(`\nIndirect 2-Hop PYQs (${payload.indirectPyqs.length}):`);
     for (const ind of payload.indirectPyqs.slice(0, 15)) {
-      console.log(`  ~> #${ind.key} (via #${ind.via}) [${ind.pyqLabels.join(', ')}]: ${ind.title}`);
+      const viaList = ind.intermediates.map((mid) => `${mid.publicHash} [${mid.contentId}]`).join(', ');
+      console.log(`  ~> ${ind.publicHash} [${ind.contentId}] (via ${viaList}) [${ind.pyqLabels.join(', ')}]: ${ind.title}`);
     }
     if (payload.indirectPyqs.length > 15) {
       console.log(`  ... (+${payload.indirectPyqs.length - 15} more)`);
     }
+  }
+  console.log(`\nDiscovery Links (${discoveryTotal}):`);
+  if (discoveryPayload.outgoing.length > 0) {
+    console.log(`  Outgoing (${discoveryPayload.outgoing.length}):`);
+    for (const link of discoveryPayload.outgoing) {
+      console.log(
+        `    -[${link.kind}]-> ${link.publicHash} [${link.contentId}] (${link.badge}, ${link.itemKind}): ${link.title}`
+      );
+    }
+  }
+  if (discoveryPayload.incoming.length > 0) {
+    console.log(`  Incoming (${discoveryPayload.incoming.length}):`);
+    for (const link of discoveryPayload.incoming) {
+      console.log(
+        `    <-[${link.kind}]- ${link.publicHash} [${link.contentId}] (${link.badge}, ${link.itemKind}): ${link.title}`
+      );
+    }
+  }
+  if (discoveryPayload.symmetric.length > 0) {
+    console.log(`  Symmetric (${discoveryPayload.symmetric.length}):`);
+    for (const link of discoveryPayload.symmetric) {
+      console.log(
+        `    <-[${link.kind}]-> ${link.publicHash} [${link.contentId}] (${link.badge}, ${link.itemKind}): ${link.title}`
+      );
+    }
+  }
+}
+
+function printAudit(asJson) {
+  const report = auditCurriculum();
+  if (asJson) {
+    console.log(JSON.stringify(report, null, 2));
+  } else {
+    console.log(formatAuditReport(report));
+  }
+  if (!report.ok) {
+    process.exit(1);
   }
 }
 
@@ -771,6 +907,7 @@ function printHelp() {
 
 Usage:
   npm run ai:inspect -- --summary [--json]       Totals, chapter summary & live proofs
+  npm run ai:inspect -- --audit [--json]         Identity, strict target & relationship audit
   npm run ai:inspect -- --files [--json]         Complete repo module map with line counts
   npm run ai:inspect -- --live [--json]          Live canvas proofs, sliders & hover flags
   npm run ai:inspect -- --bridges [--json]       All 20 Foundation Bridges & learning aids
@@ -798,6 +935,8 @@ async function main() {
       flags.add('text');
     } else if (arg === '--summary' || arg === '-s') {
       flags.add('summary');
+    } else if (arg === '--audit') {
+      flags.add('audit');
     } else if (arg === '--files' || arg === '-f') {
       flags.add('files');
     } else if (arg === '--live') {
@@ -825,6 +964,10 @@ async function main() {
 
   if (flags.has('help')) {
     printHelp();
+    return;
+  }
+  if (flags.has('audit')) {
+    printAudit(asJson);
     return;
   }
   if (flags.has('files')) {
@@ -891,7 +1034,7 @@ async function main() {
   );
 
   for (const p of payloads) {
-    console.log(`[#${p.key}] ${p.badge}: ${p.title}`);
+    console.log(`[${p.publicHash} | ${p.contentId}] ${p.badge}: ${p.title}`);
     console.log(
       `  kind=${p.kind} | mode=${p.mode} | steps=${p.stepsCount}${p.altSolutionsCount ? ` (+${p.altSolutionsCount} alt)` : ''}${p.source ? ` | source=${p.source}` : ''}`
     );
@@ -900,10 +1043,27 @@ async function main() {
     if (p.locations.renderer) {
       console.log(`  renderer: ${p.locations.renderer} (liveModuleId: ${p.liveModuleId})`);
     }
-    if (p.refs.length > 0) console.log(`  refs:     ${p.refs.join(', ')}`);
+    if (p.dependsOn.length > 0) {
+      console.log(
+        `  dependsOn: ${p.dependsOn.map((d) => `${d.publicHash} [${d.contentId}]`).join(', ')}`
+      );
+    }
     if (p.usedBy.length > 0) {
       const extra = p.usedBy.length > 8 ? ` (+${p.usedBy.length - 8} more)` : '';
-      console.log(`  usedBy:   ${p.usedBy.slice(0, 8).join(', ')}${extra}`);
+      console.log(
+        `  usedBy:   ${p.usedBy
+          .slice(0, 8)
+          .map((u) => `${u.publicHash} [${u.contentId}]`)
+          .join(', ')}${extra}`
+      );
+    }
+    const discoveryLines = [
+      ...p.discovery.outgoing.map((d) => `outgoing:${d.kind} -> ${d.publicHash} [${d.contentId}]`),
+      ...p.discovery.incoming.map((d) => `incoming:${d.kind} <- ${d.publicHash} [${d.contentId}]`),
+      ...p.discovery.symmetric.map((d) => `symmetric:${d.kind} <-> ${d.publicHash} [${d.contentId}]`),
+    ];
+    if (discoveryLines.length > 0) {
+      console.log(`  discovery: ${discoveryLines.join(' | ')}`);
     }
 
     if (full) {
@@ -930,7 +1090,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}

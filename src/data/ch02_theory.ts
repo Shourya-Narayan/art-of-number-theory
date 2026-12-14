@@ -49,7 +49,6 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
       'Always verify $p > 1$ when claiming primality; calling $1$ a prime immediately breaks uniqueness in the Fundamental Theorem of Arithmetic.',
     pitfall:
       'Forgetting the condition $p > 1$ (e.g., when factoring $n^4 + 4$ or $a^n - b^n$ and forgetting to check whether the smaller factor equals $1$).',
-    refs: ['thm-2.4', 'lem-2.6', 'thm-2.7'],
   },
   {
     id: 'thm-2.4',
@@ -93,7 +92,11 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Theorem 2.4 caps trial division at $\\lfloor \\sqrt{n} \\rfloor$ and starts each Sieve of Eratosthenes crossing pass at $p^2$ (every smaller multiple $kp$ with $2 \\le k < p$ was already crossed out by a prime $\\le k$).',
-    refs: ['def-1.1', 'we-2.5', 'thm-2.13'],
+    relations: [
+      { kind: 'requires', target: '1/def-1.1' },
+      { kind: 'requires', target: '2/def-2.1' },
+      { kind: 'motivates', target: '2/thm-2.13' },
+    ],
   },
   {
     id: 'we-2.5',
@@ -143,7 +146,9 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Always shrink $\\lfloor \\sqrt{n} \\rfloor$ after peeling off each prime factor: factoring $2093 = 7 \\cdot 299$ drops the prime ceiling from $45$ down to $17$, cutting trial divisions by more than half.',
-    refs: ['thm-2.4'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.4' },
+    ],
   },
   {
     id: 'lem-2.6',
@@ -189,7 +194,11 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Euclid\'s Lemma is the bridge from Bézout\'s identity to unique factorization: it upgrades every irreducible integer $p$ into a genuine prime ($p \\mid ab \\Rightarrow p \\mid a$ or $p \\mid b$).',
-    refs: ['thm-1.7', 'thm-1.8', 'thm-2.7'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.7' },
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '2/def-2.1' },
+    ],
   },
   {
     id: 'thm-2.7',
@@ -243,7 +252,11 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Every positive integer has one unique prime-factor fingerprint, turning multiplicative equations into coordinatewise linear equations on prime exponents.',
-    refs: ['def-1.1', 'lem-2.6', 'def-2.8', 'thm-2.13'],
+    relations: [
+      { kind: 'requires', target: '1/def-1.1' },
+      { kind: 'requires', target: '2/def-2.1' },
+      { kind: 'requires', target: '2/lem-2.6' },
+    ],
   },
   {
     id: 'def-2.8',
@@ -285,7 +298,10 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Canonical form fixes both prime order ($p_1 < \\cdots < p_k$) and multiplicities ($a_i \\ge 1$), setting up the $p$-adic valuation vector $(v_p(n))_{p \\text{ prime}}$.',
-    refs: ['def-2.1', 'thm-2.7', 'def-2.12'],
+    relations: [
+      { kind: 'requires', target: '2/def-2.1' },
+      { kind: 'requires', target: '2/thm-2.7' },
+    ],
   },
   {
     id: 'thm-2.9',
@@ -342,7 +358,13 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
       'Never claim $p_1\\cdots p_r + 1$ is prime itself ($30031 = 59\\cdot 509$); Euclid\'s proof succeeds because EVERY prime divisor of $p_1\\cdots p_r + 1$ is new.',
     pitfall:
       'Assuming $N = p_1\\cdots p_r + 1$ must be prime; at $r = 6$, $2\\cdot 3\\cdot 5\\cdot 7\\cdot 11\\cdot 13 + 1 = 30031 = 59\\cdot 509$ splits.',
-    refs: ['thm-2.4', 'thm-2.7', 'thm-2.10'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.4' },
+      { kind: 'requires', target: '2/thm-2.7' },
+      { kind: 'motivates', target: '2/l3.4' },
+      { kind: 'motivates', target: '2/thm-2.10' },
+      { kind: 'motivates', target: '2/thm-2.11' },
+    ],
   },
   {
     id: 'thm-2.10',
@@ -393,7 +415,10 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
       'Euclid\'s shift $dP - 1$ works directly whenever all non-trivial residue classes EXCEPT the target form a multiplicatively closed subgroup (here $\\{1 \\bmod 4\\}$ and $\\{1 \\bmod 6\\}$).',
     pitfall:
       'Using $4P + 1$ does NOT prove infinitely many $4k + 1$ primes: $4(5) + 1 = 21 = 3\\cdot 7$ factors exclusively into $4k + 3$ primes! Proving infinitely many $4k + 1$ primes needs $(2P)^2 + 1$ and Quadratic Residues (Chapter 9).',
-    refs: ['thm-2.7', 'thm-2.9'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.7' },
+      { kind: 'motivates', target: '5/thm-5.18' },
+    ],
   },
   {
     id: 'thm-2.11',
@@ -440,7 +465,9 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Factorial shifts $(n+1)! + 2, \\dots, (n+1)! + (n+1)$ manufacture $n$ consecutive composites instantly; remember to use $(n+1)!$ (not $n!$) when asked for $n$ consecutive composites.',
-    refs: ['thm-1.5', 'thm-2.9'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.5' },
+    ],
   },
   {
     id: 'def-2.12',
@@ -486,7 +513,10 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Every positive integer is a finite multiset of primes encoded by $(v_p(n))_p$: multiplication is addition, divisibility is $\\le$, $\\gcd$ is intersection ($\\min$), and $\\operatorname{lcm}$ is union ($\\max$).',
-    refs: ['thm-2.7', 'def-2.8', 'thm-2.13'],
+    relations: [
+      { kind: 'requires', target: '2/def-2.8' },
+      { kind: 'requires', target: '2/thm-2.7' },
+    ],
   },
   {
     id: 'thm-2.13',
@@ -555,7 +585,10 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Theorem 2.13 is the master coordinate dictionary of Chapter 2: drop any divisibility, $\\gcd$/$\\operatorname{lcm}$, divisor-count, or $k$-th power statement to a single prime $p$ and solve it in one line.',
-    refs: ['thm-2.7', 'def-2.12', 'thm-2.14'],
+    relations: [
+      { kind: 'requires', target: '2/def-2.12' },
+      { kind: 'requires', target: '2/thm-2.7' },
+    ],
   },
   {
     id: 'thm-2.14',
@@ -610,7 +643,10 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
       'To prove ANY identity involving $\\gcd$, $\\operatorname{lcm}$, products, or divisibility, drop immediately to a single arbitrary prime $p$ via Theorem 2.13 and sort the exponents $\\alpha \\le \\beta \\le \\gamma$: every multiplicative identity collapses to a one-line identity in $\\min$ and $\\max$.',
     pitfall:
       'Never extend $\\gcd(a,b)\\operatorname{lcm}(a,b) = ab$ naïvely to three variables: for $a=b=c=2$, $\\gcd(2,2,2)\\operatorname{lcm}(2,2,2) = 4 \\neq 8 = abc$.',
-    refs: ['thm-2.7', 'thm-2.13'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+      { kind: 'requires', target: '2/thm-2.7' },
+    ],
   },
   {
     id: 'thm-2.15',
@@ -664,7 +700,6 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
       'Before invoking prime divisibility on a Diophantine or primality problem, scan for SFFT (bilinear $cxy + ax + by$), $a^n \\mp b^n$ (composite/odd exponents), or Sophie Germain ($A^4 + 4B^4$).',
     pitfall:
       'Over $\\mathbb{Z}^2$ (not $\\mathbb{Z}_{>0}^2$), SFFT $(x-3)(y-2) = 6$ admits $8$ signed divisor pairs ($\\pm 1\\cdot \\pm 6$, $\\pm 2\\cdot \\pm 3$), not just $4$.',
-    refs: ['we-2.17', 'we-2.18', 'l1.3', 'l2.5', 'l2.11'],
   },
   {
     id: 'thm-2.16',
@@ -717,6 +752,8 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Memorize all three FTA irrationality triggers: (1) $\\sqrt[k]{n} \\in \\mathbb{Q} \\iff k \\mid v_p(n)$ for every $p$; (2) $\\ln a / \\ln b \\in \\mathbb{Q} \\iff a^r = b^s$ (same prime support and proportional exponent vectors); (3) $a+b, ab \\in \\mathbb{Q}$ pins $a = r \\pm \\sqrt{s}$.',
-    refs: ['thm-2.13', 'we-2.22', 'l2.2', 'l2.12'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+    ],
   },
 ];

@@ -49,7 +49,9 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Choosing a modulus $m$ compresses divisibility losslessly onto $m$ residue classes: every multiple of $m$ vanishes while $+$, $-$, and $\\times$ remain exact.',
-    refs: ['thm-1.3', 'thm-4.2', 'def-4.4'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.3' },
+    ],
   },
   {
     id: 'thm-4.2',
@@ -116,7 +118,11 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Polynomial invariance $a \\equiv b \\pmod{m} \\implies P(a) \\equiv P(b) \\pmod{m}$ simultaneously generates every decimal block test and proves Euler’s obstruction against prime-generating polynomials.',
-    refs: ['thm-1.5', 'thm-3.8', 'l2.12'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.5' },
+      { kind: 'requires', target: '4/def-4.1' },
+      { kind: 'generalizes', target: '3/thm-3.8' },
+    ],
   },
   {
     id: 'thm-4.3',
@@ -166,7 +172,10 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       'Canceling $c$ from $ca \\equiv cb \\pmod{m}$ always shrinks the modulus to $m/\\gcd(c, m)$; only factors coprime to $m$ cancel without shrinking the modulus.',
     pitfall:
       'Illegal cancellation: from $2x \\equiv 2y \\pmod{6}$, you may NOT deduce $x \\equiv y \\pmod{6}$, only $x \\equiv y \\pmod{3}$.',
-    refs: ['def-4.1', 'thm-1.8', 'thm-4.5'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '4/def-4.1' },
+    ],
   },
   {
     id: 'def-4.4',
@@ -216,7 +225,9 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Use the least-absolute CRS $\\{0, \\pm 1, \\dots, \\pm \\frac{m-1}{2}\\}$ to minimize arithmetic in polynomial/power checks, and reserve RRS for multiplicative arguments.',
-    refs: ['lem-4.9', 'we-3.6', 'we-4.18'],
+    relations: [
+      { kind: 'requires', target: '4/def-4.1' },
+    ],
   },
   {
     id: 'thm-4.5',
@@ -267,7 +278,11 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       '$ax \\equiv b \\pmod{m}$ has $0$ solutions if $d \\nmid b$, and exactly $d = \\gcd(a, m)$ incongruent solutions $x_0 + k(m/d)$ if $d \\mid b$.',
-    refs: ['thm-1.7', 'thm-1.12', 'thm-4.3', 'l1.1'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.12' },
+      { kind: 'requires', target: '1/thm-1.7' },
+      { kind: 'requires', target: '4/thm-4.3' },
+    ],
   },
   {
     id: 'lem-4.6',
@@ -316,7 +331,9 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Two-variable linear congruence systems obey exact Cramer’s rule modulo $m$ whenever $\\gcd(ad - bc, m) = 1$.',
-    refs: ['thm-4.5', 'we-4.17', 'l2.7'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.5' },
+    ],
   },
   {
     id: 'thm-4.7',
@@ -390,7 +407,10 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'CRT turns any composite modulus $M = \\prod m_i$ (pairwise coprime) into $r$ independent coordinates; orthogonal idempotents $e_i = M_i y_i$ reconstruct $x \\equiv \\sum a_i e_i \\pmod{M}$ in one dot product.',
-    refs: ['lem-1.16', 'thm-4.5', 'thm-4.8', 'l2.2', 'l3.3'],
+    relations: [
+      { kind: 'requires', target: '1/lem-1.16' },
+      { kind: 'requires', target: '4/thm-4.5' },
+    ],
   },
   {
     id: 'thm-4.8',
@@ -448,7 +468,9 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For non-coprime CRT: factor all moduli into prime powers, verify pairwise agreement on shared primes, keep only the highest power $p_k^{e_k}$ of each prime, and solve modulo $L = \\operatorname{lcm}(m_1, \\dots, m_r)$.',
-    refs: ['thm-4.7', 'we-4.16', 'l2.13'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+    ],
   },
   {
     id: 'lem-4.9',
@@ -502,7 +524,11 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever $\\gcd(a, m) = 1$, multiplying an entire CRS or RRS by $a$ leaves its sum and product unchanged modulo $m$; always verify $\\gcd(a, m) = 1$ before claiming $aS$ is a bijection.',
-    refs: ['def-4.4', 'thm-4.3', 'thm-4.5', 'we-4.18', 'l3.2'],
+    relations: [
+      { kind: 'requires', target: '4/def-4.4' },
+      { kind: 'requires', target: '4/thm-4.3' },
+      { kind: 'requires', target: '4/thm-4.5' },
+    ],
   },
   {
     id: 'lem-4.10',
@@ -552,7 +578,10 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Inverse-pairing $a \\leftrightarrow a^{-1}$ modulo prime $p$ leaves only $\\pm 1$ unpaired, giving Wilson’s Theorem $(p - 1)! \\equiv -1 \\pmod{p}$ and powering product invariants like WE 4.20 and L3.4.',
-    refs: ['lem-2.6', 'thm-4.5', 'we-4.20', 'l3.4'],
+    relations: [
+      { kind: 'requires', target: '2/lem-2.6' },
+      { kind: 'requires', target: '4/thm-4.5' },
+    ],
   },
   {
     id: 'def-4.11',
@@ -598,7 +627,9 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       'Modular fractions $r/a \\pmod{m}$ restore division inside $\\mathbb{Z}/m\\mathbb{Z}$ as long as you always verify $\\gcd(a, m) = 1$ first.',
     pitfall:
       'Inverting non-coprime denominators: $1/2$ is undefined modulo $6$ or $10$ because $\\gcd(2, 6) = 2 > 1$.',
-    refs: ['thm-4.5', 'lem-4.12', 'l1.2'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.5' },
+    ],
   },
   {
     id: 'lem-4.12',
@@ -651,7 +682,9 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Any rational expression whose denominators are all coprime to $m$ lives in $\\mathbb{Z}_{(m)}$ and can be simplified freely using ordinary fraction algebra modulo $m$ (powering Wolstenholme’s Theorem WE 4.19 and ISI PYQs L2.10–L2.11).',
-    refs: ['def-4.11', 'we-4.19', 'l2.10', 'l2.11'],
+    relations: [
+      { kind: 'requires', target: '4/def-4.11' },
+    ],
   },
   {
     id: 'lem-4.13',
@@ -717,7 +750,6 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Include $S_0 = 0$ for contiguous multiples, verify $\\gcd(c_0, m) = 1$ for pure periodicity, and memorize the 5-distinct-point shift + 4-opposite-pairs proof for $(\\mathbb{Z}/3\\mathbb{Z})^2$ (ISI UGB 2026 L2.5).',
-    refs: ['l2.3', 'l2.5', 'l3.1'],
   },
   {
     id: 'lem-4.14',
@@ -762,7 +794,9 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Raising a congruence $a \\equiv b \\pmod{m^k}$ to the $m$-th power automatically lifts the modulus one power higher to $m^{k+1}$; the elementary precursor to Lifting The Exponent (Chapter 8).',
-    refs: ['thm-4.2'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.2' },
+    ],
   },
   {
     id: 'lem-4.15',
@@ -820,7 +854,10 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       'Never apply prime root bounds modulo a composite $n$: split $P(x) \\equiv 0 \\pmod{n}$ across prime powers via CRT (Theorem 4.7) and multiply the local root counts.',
     pitfall:
       '$x(x - 1) \\equiv 0 \\pmod{n}$ does NOT force $x \\equiv 0$ or $1 \\pmod{n}$ when $n$ has $\\ge 2$ distinct prime factors.',
-    refs: ['lem-2.6', 'thm-4.7', 'l2.4', 'l2.13', 'l3.4'],
+    relations: [
+      { kind: 'requires', target: '2/lem-2.6' },
+      { kind: 'requires', target: '4/thm-4.7' },
+    ],
   },
   {
     id: 'thm-4.16',
@@ -891,6 +928,10 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       'Combine CRT (Theorem 4.7) with Hensel’s Lemma to solve $P(x) \\equiv 0 \\pmod{n}$ for any composite $n$: solve modulo each prime $p$, lift each root to $p^e$ via Newton’s step, and glue across prime powers!',
     pitfall:
       'For singular roots ($p \\mid P\'(r)$), a naive step $r + t p^k$ can fail even when a lift exists (e.g., $x^2 \\equiv 1 \\pmod{8}$ at $r = 3$ lifts via $3 + 4t \\equiv 7 \\pmod{8}$, giving $7$ and $15 \\bmod 16$, NOT $3 + 8t$, which yields no lift); always check $v_p(P(r)) \\ge 2v_p(P\'(r)) + 1$!',
-    refs: ['thm-4.5', 'thm-4.7', 'lem-4.15'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.15' },
+      { kind: 'requires', target: '4/thm-4.5' },
+      { kind: 'requires', target: '4/thm-4.7' },
+    ],
   },
 ];

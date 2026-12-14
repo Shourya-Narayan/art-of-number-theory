@@ -1,4 +1,6 @@
+import { getContentId } from '../data/contentIdentity';
 import type { ItemKind, ProofSummary } from '../data/types';
+import type { ProofNeighborhood } from './proofGraph';
 
 export type LearningStageId = 'bridges' | 'theory' | 'examples' | 'practice' | 'reference';
 
@@ -88,49 +90,42 @@ export function groupChapterLearningPath(items: ProofSummary[]): LearningStageGr
   return groups;
 }
 
-/**
- * Computes contextual next-step navigation for the current proof item:
- * - nextInChapter: the immediate next item in the same chapter's learning order
- * - recommendedPractice: if viewing a Bridge/Def/Thm/Lem, a matching downstream WE/L1
- * - starterBridge: the chapter's first Foundation Bridge (if not already on it)
- */
+const PRACTICE_ORDER: readonly ItemKind[] = ['WE', 'L1', 'L2'];
+
 export function getNextLearningRecommendation(
   current: ProofSummary,
-  chapterItems: ProofSummary[],
-  downstreamItems: ProofSummary[]
+  chapterItems: readonly ProofSummary[],
+  neighborhood: Pick<ProofNeighborhood, 'usedBy' | 'discovery'>
 ): NextLearningRecommendation {
-  const idx = chapterItems.findIndex(
-    (it) => it.chapter === current.chapter && it.id === current.id
-  );
+  const currentId = getContentId(current);
+  const idx = chapterItems.findIndex(item => getContentId(item) === currentId);
   const nextInChapter =
     idx >= 0 && idx + 1 < chapterItems.length ? chapterItems[idx + 1] : null;
 
-  const isConcept =
-    current.kind === 'Bridge' ||
-    current.kind === 'Def' ||
-    current.kind === 'Lem' ||
-    current.kind === 'Thm';
-
+  const stage = classifyLearningStage(current.kind);
   let recommendedPractice: ProofSummary | null = null;
-  if (isConcept) {
+  if (stage === 'bridges' || stage === 'theory') {
+    const applications = neighborhood.discovery.outgoing
+      .filter(link => link.kind === 'appliesTo')
+      .map(link => link.node);
+    const candidates = [...neighborhood.usedBy, ...applications]
+      .filter(node => PRACTICE_ORDER.includes(node.item.kind))
+      .sort((left, right) =>
+        PRACTICE_ORDER.indexOf(left.item.kind) - PRACTICE_ORDER.indexOf(right.item.kind) ||
+        left.key.localeCompare(right.key, 'en', { numeric: true })
+      );
     recommendedPractice =
-      downstreamItems.find((it) => it.kind === 'WE' || it.kind === 'L1') ??
-      downstreamItems.find((it) => it.kind === 'L2') ??
+      candidates[0]?.item ??
       chapterItems.find((it) => it.kind === 'WE' || it.kind === 'L1') ??
       null;
-    if (
-      recommendedPractice &&
-      nextInChapter &&
-      recommendedPractice.chapter === nextInChapter.chapter &&
-      recommendedPractice.id === nextInChapter.id
-    ) {
+    if (recommendedPractice && nextInChapter && getContentId(recommendedPractice) === getContentId(nextInChapter)) {
       recommendedPractice = null;
     }
   }
 
   const firstBridge = chapterItems.find((it) => it.kind === 'Bridge') ?? null;
   const starterBridge =
-    firstBridge && (firstBridge.id !== current.id || firstBridge.chapter !== current.chapter)
+    firstBridge && getContentId(firstBridge) !== currentId
       ? firstBridge
       : null;
 

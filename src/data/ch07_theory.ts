@@ -47,7 +47,6 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       'Always picture $\\lfloor x \\rfloor$ as stepping leftward to the greatest integer $\\le x$ (staying put if $x \\in \\mathbb{Z}$) and $\\{x\\} \\in [0, 1)$ as the nonnegative rightward distance back to $x$; this prevents every negative-argument sign trap.',
     pitfall:
       'On negative non-integers, $\\lfloor -4.5 \\rfloor = -5$ (NOT $-4$) and $\\{-4.5\\} = 0.5$ (NOT $-0.5$). Dropping negative roots loses points on equations like $|2x - \\lfloor x \\rfloor| = 4$ (L2.4).',
-    refs: ['thm-7.2', 'we-7.20', 'l2.4'],
   },
   {
     id: 'thm-7.2',
@@ -102,7 +101,10 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Memorize reflection ($\\lfloor x \\rfloor + \\lfloor -x \\rfloor = -1$ for $x \\notin \\mathbb{Z}$) and superadditivity ($\\lfloor x+y \\rfloor = \\lfloor x \\rfloor + \\lfloor y \\rfloor + \\lfloor \\{x\\}+\\{y\\} \\rfloor$) cold; they power Gauss’s Identity, Beatty’s Theorem, and USAMO 1981 (L3.3).',
-    refs: ['def-7.1', 'lem-7.6', 'we-7.12', 'l3.3'],
+    relations: [
+      { kind: 'requires', target: '7/def-7.1' },
+      { kind: 'motivates', target: '7/thm-7.12' },
+    ],
   },
   {
     id: 'lem-7.3',
@@ -148,7 +150,6 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Universal Equivalence ($k \\le \\lfloor x \\rfloor \\iff k \\le x$ for $k \\in \\mathbb{Z}$) instantly collapses any nested floor $\\lfloor f(\\lfloor x \\rfloor) \\rfloor = \\lfloor f(x) \\rfloor$ whenever $f$ is continuous, strictly increasing, and satisfies $f^{-1}(\\mathbb{Z}) \\subseteq \\mathbb{Z}$ (like $x/n$ on $\\mathbb{R}$ or $\\sqrt{x}$ on $[0, \\infty)$: by the Intermediate Value Theorem, any integer jump between $f(\\lfloor x \\rfloor)$ and $f(x)$ would force an integer value at a non-integer!).',
-    refs: ['thm-7.4', 'thm-7.8', 'l1.2', 'l2.6'],
   },
   {
     id: 'thm-7.4',
@@ -194,7 +195,10 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Never compute high powers $p^k$ by hand for $v_p(n!)$: use Nesting Collapse $m_k = \\lfloor m_{k-1}/p \\rfloor$ and sum the quotients until hitting $0$ (developed further in Chapter 8 with Legendre’s base-$p$ digit formula and Kummer’s theorem).',
-    refs: ['lem-7.3', 'thm-7.8'],
+    relations: [
+      { kind: 'requires', target: '7/lem-7.3' },
+      { kind: 'motivates', target: '8/thm-8.5' },
+    ],
   },
   {
     id: 'thm-7.5',
@@ -281,7 +285,6 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Hermite’s Identity works in two directions: (1) full blocks compress $\\sum_{k=0}^{n-1} \\lfloor x + k/n \\rfloor = \\lfloor nx \\rfloor$, and (2) truncated slices (WE 7.13) jump from $\\lfloor x \\rfloor$ to $\\lfloor x \\rfloor + 1$ at the single index $k = n - \\lfloor n\\{x\\} \\rfloor$ inside $\\{0, \\dots, n - 1\\}$ whenever $\\{x\\} \\ge 1/n$ (otherwise no jump occurs).',
-    refs: ['we-7.13', 'we-7.14'],
   },
   {
     id: 'lem-7.6',
@@ -324,7 +327,9 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you see a rational floor sum $\\sum_{k=1}^{q-1} \\lfloor kp/q \\rfloor$, reverse the index $k \\mapsto q - k$ and add: Lem 7.6 evaluates every pair to $p$ or $p - 1$ instantly.',
-    refs: ['thm-7.2', 'thm-7.7'],
+    relations: [
+      { kind: 'requires', target: '7/thm-7.2' },
+    ],
   },
   {
     id: 'thm-7.7',
@@ -412,7 +417,9 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Use the LIVE canvas above to explore both the Gauss diagonal lattice triangle and Dirichlet’s hyperbola wings! Always check $d = \\gcd(p, q)$ before applying $\\frac{(p-1)(q-1)}{2}$: each shared factor adds $+\\frac{d-1}{2}$ from diagonal hits.',
-    refs: ['lem-7.6', 'we-7.15', 'l1.4'],
+    relations: [
+      { kind: 'requires', target: '7/lem-7.6' },
+    ],
   },
   {
     id: 'thm-7.8',
@@ -458,7 +465,11 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you face $\\sum_{k=1}^n \\tau(k)$, $\\sum_{k=1}^n \\sigma(k)$, or any $\\sum_{d=1}^n f(d)\\lfloor n/d \\rfloor$, invoke the Floor–Divisor Bridge in either direction to convert between divisor sums and floor counts.',
-    refs: ['lem-7.3', 'thm-7.9', 'we-7.16'],
+    relations: [
+      { kind: 'requires', target: '7/lem-7.3' },
+      { kind: 'motivates', target: '7/l3.5' },
+      { kind: 'generalizes', target: '7/thm-7.4' },
+    ],
   },
   {
     id: 'thm-7.9',
@@ -514,7 +525,9 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Dirichlet’s Hyperbola Method shrinks an $O(n)$ divisor sum to just $\\lfloor \\sqrt{n} \\rfloor$ divisions, and the parity corollary $\\sum_{k=1}^n \\tau(k) \\equiv \\lfloor \\sqrt{n} \\rfloor \\pmod{2}$ gives an instant arithmetic checksum (see L1.5)!',
-    refs: ['thm-7.8', 'we-7.16', 'l1.5'],
+    relations: [
+      { kind: 'requires', target: '7/thm-7.8' },
+    ],
   },
   {
     id: 'thm-7.10',
@@ -617,7 +630,10 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       'Irrationality is ESSENTIAL: for rational $\\alpha = 3/2, \\beta = 3$ ($\\frac{2}{3} + \\frac{1}{3} = 1$), every multiple of $3$ collides in $A \\cap B$ while every integer $\\equiv 2 \\pmod{3}$ is missed completely!',
     pitfall:
       'Never drop irrationality when invoking Beatty’s Theorem: whenever $(N+1)/\\alpha \\in \\mathbb{Z}$, the reflection sum jumps to $N + 1$ instead of $N$, causing simultaneous collisions and gaps.',
-    refs: ['thm-7.2', 'we-7.18'],
+    relations: [
+      { kind: 'requires', target: '7/thm-7.2' },
+      { kind: 'motivates', target: '7/thm-7.12' },
+    ],
   },
   {
     id: 'thm-7.11',
@@ -667,7 +683,9 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       'For $(p + q\\sqrt{d})^n$ like $(3 + 2\\sqrt{2})^n$, absorb $q$ inside the radical as $(3 + \\sqrt{8})^n$, ALWAYS check the sign of $\\beta = a - \\sqrt{b} \\in (-1, 1)$ before taking floors or limits, and use the linear recurrence $S_{n+2} = 2a S_{n+1} - (a^2 - b) S_n$ for divisibility (WE 7.19)!',
     pitfall:
       'Never blindly write $\\lim_{n \\to \\infty} \\{(a + \\sqrt{b})^n\\} = 1$ without checking $0 < a - \\sqrt{b} < 1$: for $\\alpha = 1 + \\sqrt{2}$, $\\beta = 1 - \\sqrt{2} < 0$ so the limit fails to exist!',
-    refs: ['we-7.19', 'l2.2', 'l2.3'],
+    relations: [
+      { kind: 'motivates', target: '7/l3.2' },
+    ],
   },
   {
     id: 'thm-7.12',
@@ -722,6 +740,8 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       'Whenever an Olympiad asks to approximate an irrational $\\alpha$ closely by a fraction $p/q$ (or force $\\{q\\alpha\\}$ tiny), drop $\\{0\\alpha\\}, \\dots, \\{N\\alpha\\}$ into $N$ bins of width $1/N$; two lines of Pigeonhole deliver $|q\\alpha - p| < 1/N$!',
     pitfall:
       'Forgetting to include $0\\alpha$ in the pigeon list: if you only use $1\\alpha, \\dots, N\\alpha$, you only get $N$ pigeons for $N$ bins unless you separately check the first/last bin!',
-    refs: ['def-7.1', 'thm-7.2', 'thm-7.10'],
+    relations: [
+      { kind: 'requires', target: '7/def-7.1' },
+    ],
   },
 ];

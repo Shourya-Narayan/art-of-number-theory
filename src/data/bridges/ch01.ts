@@ -62,7 +62,11 @@ export const CH01_BRIDGES: ProofItemData[] = [
       'Replace every $a \\mid b$ with $b = ak$ ($k \\in \\mathbb{Z}$), kill variables using $d \\mid (ax + by)$, and keep Division Algorithm remainders strictly in $[0, b - 1]$.',
     pitfall:
       'Writing $12 \\mid 3$ when you mean $3 \\mid 12$ (the divisor always goes on the LEFT!), or claiming $-17 \\bmod 5 = -2$ instead of $+3$.',
-    refs: ['def-1.1', 'thm-1.7', 'thm-1.10'],
+    relations: [
+      { kind: 'motivates', target: '1/def-1.1' },
+      { kind: 'motivates', target: '1/thm-1.7' },
+      { kind: 'motivates', target: '1/thm-1.10' },
+    ],
   },
   {
     id: 'bridge-1.1',
@@ -124,6 +128,10 @@ export const CH01_BRIDGES: ProofItemData[] = [
       'Use Strong Induction when splitting $n = ab$, WOP when constructing a smallest positive remainder or ideal generator $d = ax + by$, and Infinite Descent to prove an equation has NO positive solutions.',
     pitfall:
       'Forgetting to check that $x_1$ is still strictly positive (if $x_1 = 0$ is allowed, descent stops cleanly at $0$ instead of contradicting minimality, which is actually how Vieta Jumping SUCCEEDS!).',
-    refs: ['thm-1.7', 'thm-1.12', 'thm-1.15'],
+    relations: [
+      { kind: 'motivates', target: '1/thm-1.7' },
+      { kind: 'motivates', target: '1/thm-1.12' },
+      { kind: 'motivates', target: '1/thm-1.15' },
+    ],
   },
 ];

@@ -115,7 +115,11 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       'Reduce exponents modulo $p - 1$ (NEVER modulo $p$!) whenever prime $p \\nmid a$: e.g. $5^{2026} = (5^{12})^{168} \\cdot 5^{10} \\equiv 5^{10} \\equiv 12 \\pmod{13}$.',
     pitfall:
       'Never reduce exponents modulo $p$ itself: $2^{11} \\equiv 2^{11 \\bmod 10} = 2^1 \\equiv 2 \\pmod{11}$, NOT $2^{11 \\bmod 11} = 1$.',
-    refs: ['lem-2.6', 'thm-4.3', 'lem-4.9', 'thm-5.10'],
+    relations: [
+      { kind: 'requires', target: '2/lem-2.6' },
+      { kind: 'requires', target: '4/lem-4.9' },
+      { kind: 'requires', target: '4/thm-4.3' },
+    ],
   },
   {
     id: 'def-5.2',
@@ -159,7 +163,9 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Passing $2^{n-1} \\equiv 1 \\pmod{n}$ never proves primality ($341$ fails at base $3$), and even passing every coprime base cannot rule out Carmichael numbers ($561, 1105, 1729, 2821$).',
-    refs: ['thm-5.1', 'thm-5.3', 'l1.5'],
+    relations: [
+      { kind: 'requires', target: '5/thm-5.1' },
+    ],
   },
   {
     id: 'thm-5.3',
@@ -216,7 +222,12 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Korselt’s two-stage filter completely characterizes Carmichael numbers: (1) square-free ($p^2 \\nmid n$) and (2) $(p - 1) \\mid (n - 1)$ for every $p \\mid n$; immediately implying every Carmichael number is odd with $\\ge 3$ distinct prime factors.',
-    refs: ['thm-2.13', 'thm-4.7', 'thm-5.1', 'def-5.2', 'l1.5'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '5/def-5.2' },
+      { kind: 'requires', target: '5/thm-5.1' },
+    ],
   },
   {
     id: 'thm-5.4',
@@ -286,7 +297,11 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       'Wilson’s Theorem is an exact primality criterion, handles backward factorial steps $(p - k)! \\pmod{p}$ instantly, and only has one nonzero composite exception: $n = 4$ ($3! \\equiv 2 \\pmod{4}$).',
     pitfall:
       'Do not forget the sole composite exception $n = 4$: $(n - 1)! \\equiv 0 \\pmod{n}$ holds for every composite $n > 4$, NOT $n = 4$.',
-    refs: ['lem-2.6', 'thm-4.5', 'lem-4.10', 'thm-5.5', 'lem-5.16'],
+    relations: [
+      { kind: 'requires', target: '2/lem-2.6' },
+      { kind: 'requires', target: '4/thm-4.5' },
+      { kind: 'generalizes', target: '4/lem-4.10' },
+    ],
   },
   {
     id: 'thm-5.5',
@@ -331,7 +346,11 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'An odd prime $p$ admits a square root of $-1$ iff $p \\equiv 1 \\pmod{4}$, and Wilson’s midpoint fold gives the exact explicit formula $x \\equiv \\pm((p - 1)/2)! \\pmod{p}$!',
-    refs: ['thm-5.1', 'thm-5.4', 'we-5.19'],
+    relations: [
+      { kind: 'requires', target: '5/thm-5.1' },
+      { kind: 'requires', target: '5/thm-5.4' },
+      { kind: 'appliesTo', target: '5/we-5.19' },
+    ],
   },
   {
     id: 'def-5.6',
@@ -373,7 +392,10 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Think of $\\varphi(n)$ simultaneously as a count of coprime integers in $\\{1, \\dots, n\\}$ and as the order of the unit group $(\\mathbb{Z}/n\\mathbb{Z})^\\times$, and remember $\\varphi(n)$ is always even for every $n \\ge 3$.',
-    refs: ['def-4.4', 'thm-4.5', 'lem-5.7', 'thm-5.8', 'thm-5.10'],
+    relations: [
+      { kind: 'requires', target: '4/def-4.4' },
+      { kind: 'requires', target: '4/thm-4.5' },
+    ],
   },
   {
     id: 'lem-5.7',
@@ -415,7 +437,9 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any prime power $p^k$ ($k \\ge 1$), $\\varphi(p^k) = p^{k-1}(p - 1)$: notice that $p \\mid \\varphi(n)$ whenever $p^2 \\mid n$, a crucial pruning weapon for solving $\\varphi(n) = M$.',
-    refs: ['def-5.6', 'thm-5.8', 'l1.3'],
+    relations: [
+      { kind: 'requires', target: '5/def-5.6' },
+    ],
   },
   {
     id: 'thm-5.8',
@@ -464,7 +488,13 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'CRT turns multiplicativity of $\\varphi$ into a one-line unit-group bijection, and gives $\\varphi(n) = \\prod p_i^{e_i - 1}(p_i - 1)$, showing $\\varphi(n)$ is always even for $n \\ge 3$.',
-    refs: ['lem-1.16', 'thm-4.7', 'lem-5.7', 'l1.3', 'l2.2'],
+    relations: [
+      { kind: 'requires', target: '1/lem-1.16' },
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '5/def-5.6' },
+      { kind: 'requires', target: '5/lem-5.7' },
+      { kind: 'motivates', target: '5/thm-5.9' },
+    ],
   },
   {
     id: 'thm-5.9',
@@ -505,7 +535,10 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Grouping $\\{1, \\dots, n\\}$ by $\\gcd(k, n) = d$ is the prototypical divisor-fiber partition in number theory: $|S_d| = \\varphi(n/d)$ immediately yields $\\sum_{d \\mid n} \\varphi(d) = n$ (Dirichlet identity $\\varphi * 1 = \\operatorname{id}$ in Chapter 6).',
-    refs: ['thm-1.11', 'def-5.6', 'thm-5.8'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.11' },
+      { kind: 'requires', target: '5/def-5.6' },
+    ],
   },
   {
     id: 'thm-5.10',
@@ -579,7 +612,14 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       'Always verify $\\gcd(a, n) = 1$ before reducing exponents modulo $\\varphi(n)$, and check small divisors $d \\mid \\varphi(n)$ for a shorter working period (e.g., $3^{20} \\equiv 1 \\pmod{100}$ before $3^{40}$).',
     pitfall:
       'Never apply Euler’s Theorem when $\\gcd(a, n) > 1$: e.g., $\\varphi(10) = 4$, yet $2^4 = 16 \\equiv 6 \\not\\equiv 1 \\pmod{10}$. Use CRT or Lemma 5.15 instead.',
-    refs: ['thm-4.3', 'thm-4.7', 'lem-4.9', 'thm-5.1', 'thm-5.8', 'lem-5.15'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.9' },
+      { kind: 'requires', target: '4/thm-4.3' },
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '5/def-5.6' },
+      { kind: 'requires', target: '5/thm-5.1' },
+      { kind: 'requires', target: '5/thm-5.8' },
+    ],
   },
   {
     id: 'lem-5.11',
@@ -621,7 +661,11 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Working in $\\mathbb{F}_p[X]$ via $(1 + X)^p \\equiv 1 + X^p \\pmod{p}$ converts messy factorial ratios into one-line polynomial coefficient comparisons; the direct springboard to Babbage, Wolstenholme, Lucas, and Ljunggren!',
-    refs: ['lem-2.6', 'thm-4.3', 'thm-5.1', 'thm-5.12', 'thm-5.13', 'l3.4'],
+    relations: [
+      { kind: 'requires', target: '2/lem-2.6' },
+      { kind: 'requires', target: '4/thm-4.3' },
+      { kind: 'requires', target: '5/thm-5.1' },
+    ],
   },
   {
     id: 'thm-5.12',
@@ -672,7 +716,10 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Know Babbage ($\\bmod p^2$ for $p \\ge 3$) and Wolstenholme ($\\bmod p^3$ and $p^2 \\mid \\operatorname{num}(H_{p-1})$ for $p \\ge 5$) cold for lifting problems: notice why $p \\ge 5$ enters via $\\gcd(6, p) = 1$ in $\\sum k^2 = \\frac{(p-1)p(2p-1)}{6}$.',
-    refs: ['lem-4.12', 'we-4.19', 'lem-5.11', 'l3.4'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.12' },
+      { kind: 'requires', target: '5/lem-5.11' },
+    ],
   },
   {
     id: 'thm-5.13',
@@ -743,7 +790,11 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       'Lucas’s Theorem reduces huge binomial coefficients modulo $p$ to tiny base-$p$ digit products; a single digit mismatch $m_i > n_i$ kills $\\binom{n}{m} \\bmod p$ immediately, and for $p = 2$ solid-odd Pascal rows occur exclusively at $n = 2^r - 1$.',
     pitfall:
       'Always pad the shorter base-$p$ expansion with leading zeros up to the highest power of $p$ in $\\max(n, m)$ so no $m_i > n_i = 0$ mismatch is missed.',
-    refs: ['thm-3.1', 'lem-5.11', 'we-5.22', 'l1.4', 'l2.10'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.1' },
+      { kind: 'requires', target: '5/lem-5.11' },
+      { kind: 'motivates', target: '8/thm-8.6' },
+    ],
   },
   {
     id: 'lem-5.14',
@@ -796,7 +847,11 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The power-sum dichotomy $\\sum_{a=1}^{p-1} a^k \\equiv -1$ if $(p - 1) \\mid k$ and $0$ otherwise is an instant Olympiad weapon; proved completely without primitive roots by combining the $\\mathbb{F}_p[X]$ root bound with the scaling bijection $a \\mapsto ca$.',
-    refs: ['lem-4.9', 'thm-5.1', 'thm-5.4'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.9' },
+      { kind: 'requires', target: '5/thm-5.1' },
+      { kind: 'generalizes', target: '5/thm-5.4' },
+    ],
   },
   {
     id: 'lem-5.15',
@@ -852,7 +907,11 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever $\\gcd(a, n) > 1$ and $k \\ge \\varphi(n)$, NEVER drop $k$ to $k \\bmod \\varphi(n)$ (which might fall into the preperiod tail $k < e$!): adding $+\\varphi(n)$ guarantees you land safely inside the periodic lasso.',
-    refs: ['thm-4.7', 'thm-5.8', 'thm-5.10', 'we-5.21', 'l3.1'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '5/thm-5.10' },
+      { kind: 'requires', target: '5/thm-5.8' },
+    ],
   },
   {
     id: 'lem-5.16',
@@ -905,7 +964,12 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Memorize the exact Gauss–Wilson classification: $P_n \\equiv -1 \\pmod{n}$ iff $n \\in \\{2, 4, p^k, 2p^k\\}$ ($p$ odd prime); precisely the exact moduli that admit primitive roots in Chapter 9!',
-    refs: ['thm-4.7', 'thm-5.4', 'ch4/l3.4'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'motivates', target: '5/thm-5.17' },
+      { kind: 'generalizes', target: '4/l3.4' },
+      { kind: 'generalizes', target: '5/thm-5.4' },
+    ],
   },
   {
     id: 'thm-5.17',
@@ -972,7 +1036,11 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       'Whenever you need the sharpest universal period of $a^k \\bmod n$ (for $\\gcd(a, n) = 1$), replace Euler’s $\\varphi(n)$ with Carmichael’s $\\lambda(n) = \\operatorname{lcm}_i \\lambda(p_i^{e_i})$; it is ALWAYS attained by an actual residue modulo $n$!',
     pitfall:
       'Never assume $\\lambda(mn) = \\lambda(m)\\lambda(n)$ for coprime $m, n$: $\\lambda$ is lcm-multiplicative, NOT product-multiplicative (e.g., $\\lambda(3 \\cdot 5) = \\operatorname{lcm}(2, 4) = 4 \\neq 8 = \\lambda(3)\\lambda(5)$), and $\\lambda(2^k) = 2^{k-2}$, NOT $2^{k-1}$, for $k \\ge 3$!',
-    refs: ['thm-4.7', 'thm-5.10', 'lem-5.15', 'lem-5.16'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '5/thm-5.10' },
+      { kind: 'commonlyConfusedWith', target: '5/lem-5.15' },
+    ],
   },
   {
     id: 'thm-5.18',
@@ -1025,6 +1093,9 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       'Whenever you need infinitely many primes in a residue class where products do not obstruct (like $1 \\pmod{4}$ or $1 \\pmod{2^k}$), replace Euclid’s linear $P + 1$ with a polynomial $f(P)$ like $(2P)^2 + 1$ whose prime divisors are locked by quadratic residues or orders!',
     pitfall:
       'Trying to imitate the $4k + 3$ proof using $M = 4p_1 \\cdots p_r + 1$: for example $4(5) + 1 = 21 = 3 \\cdot 7$, whose prime factors are BOTH $3 \\pmod{4}$!',
-    refs: ['ch2/thm-2.10', 'thm-5.1', 'thm-5.5'],
+    relations: [
+      { kind: 'requires', target: '5/thm-5.1' },
+      { kind: 'requires', target: '5/thm-5.5' },
+    ],
   },
 ];

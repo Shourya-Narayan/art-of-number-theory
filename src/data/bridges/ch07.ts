@@ -61,6 +61,11 @@ export const CH07_BRIDGES: ProofItemData[] = [
       'Unwrap floors using $x - 1 < \\lfloor x \\rfloor \\le x$, split equations via $x = n + f$ ($0 \\le f < 1$), and watch for the non-integer reflection identity $\\lfloor x \\rfloor + \\lfloor -x \\rfloor = -1$.',
     pitfall:
       'Truncating negative numbers toward zero (writing $\\lfloor -3.1 \\rfloor = -3$ instead of $-4$) or dropping the strict $<$ sign in $x - 1 < \\lfloor x \\rfloor \\le x$.',
-    refs: ['def-7.1', 'thm-7.2', 'lem-7.3', 'thm-7.7'],
+    relations: [
+      { kind: 'motivates', target: '7/def-7.1' },
+      { kind: 'motivates', target: '7/lem-7.3' },
+      { kind: 'motivates', target: '7/thm-7.2' },
+      { kind: 'motivates', target: '7/thm-7.7' },
+    ],
   },
 ];

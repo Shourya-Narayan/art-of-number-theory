@@ -54,7 +54,10 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Memorize the $p > 3$ prime toolkit: $p \\equiv \\pm 1 \\pmod{6}$, $p^2 \\equiv 1 \\pmod{24}$, and to test mod-$8$ claims on odd primes always probe all four reduced residue classes $p \\equiv 1, 3, 5, 7 \\pmod{8}$ (especially $p = 17 \\equiv 1 \\pmod{8}$).',
-    refs: ['thm-4.7', 'def-4.4'],
+    relations: [
+      { kind: 'requires', target: '4/def-4.4' },
+      { kind: 'requires', target: '4/thm-4.7' },
+    ],
   },
   {
     id: 'l2.2',
@@ -127,7 +130,9 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For two coprime moduli $m_1, m_2$, once you find one CRT idempotent $e_1 \\in [1, m_1 m_2]$, get the second instantaneously from $e_1 + e_2 = m_1 m_2 + 1$, and use negative residues like $400 \\equiv -75 \\pmod{475}$ to keep arithmetic tiny.',
-    refs: ['thm-4.7'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+    ],
   },
   {
     id: 'l2.3',
@@ -171,7 +176,9 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Always include the empty prefix sum $S_0 = 0$ so that $n$ integers produce $n + 1$ prefix sums modulo $n$, guaranteeing a collision $S_q \\equiv S_p \\pmod{n}$ without a separate case for $S_k \\equiv 0 \\pmod{n}$.',
-    refs: ['lem-4.13', 'we-4.22'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.13' },
+    ],
   },
   {
     id: 'l2.4',
@@ -224,7 +231,10 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Never forget the edge case $n = 1$ on CMI Part B (where $2^{\\omega(1)} - 2 = -1$ would fail!). Notice also that $a(a - 1) \\equiv 0 \\pmod{n^2}$ literally counts the nontrivial idempotents of $\\mathbb{Z}/n^2\\mathbb{Z}$, which pair up to $n^2 + 1$.',
-    refs: ['thm-4.7', 'lem-4.15'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.15' },
+      { kind: 'requires', target: '4/thm-4.7' },
+    ],
   },
   {
     id: 'l2.5',
@@ -275,7 +285,11 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The Harborth / Erdős–Ginzburg–Ziv threshold in $(\\mathbb{Z}/3\\mathbb{Z})^2$ is $9$ ($8$ does not suffice: two copies each of $(0,0),(1,0),(0,1),(1,1)$ avoid all 3-term zero sums!). Memorize the 5-distinct-point shift + 4-opposite-pairs proof in Lemma 4.13(3).',
-    refs: ['thm-2.7', 'thm-2.13', 'lem-4.13'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+      { kind: 'requires', target: '2/thm-2.7' },
+      { kind: 'requires', target: '4/lem-4.13' },
+    ],
   },
   {
     id: 'l2.6',
@@ -326,7 +340,10 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Triangular numbers $\\frac{m(m+1)}{2} \\pmod{n}$ hit all $n$ residues if and only if $n$ is a power of $2$! For any odd $n \\ge 3$, the mirror symmetry $m \\leftrightarrow -1 - m$ collapses $m(m + 1)$ onto at most $(n + 1)/2 < n$ residues.',
-    refs: ['thm-4.3', 'lem-4.12'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.12' },
+      { kind: 'requires', target: '4/thm-4.3' },
+    ],
   },
   {
     id: 'l2.7',
@@ -370,7 +387,9 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Modulo a prime $p$, linear elimination works exactly like high-school algebra because every nonzero residue has a unique inverse (Lemma 4.6); always check your $(x, y)$ back in both given congruences.',
-    refs: ['lem-4.6', 'we-4.17'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.6' },
+    ],
   },
   {
     id: 'l2.8',
@@ -419,7 +438,10 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When counting solutions to $p \\mid P(n)$ in $[1, N]$ for small prime $p$, always test the least-absolute CRS $\\{0, \\pm 1, \\dots, \\pm \\frac{p-1}{2}\\}$ and remember the extra $+1$ on classes $\\le N \\bmod p$ (here $22 \\equiv 1 \\pmod{7}$ gives $4$ values for $n \\equiv 1$, not $3$).',
-    refs: ['thm-4.2', 'def-4.4'],
+    relations: [
+      { kind: 'requires', target: '4/def-4.4' },
+      { kind: 'requires', target: '4/thm-4.2' },
+    ],
   },
   {
     id: 'l2.9',
@@ -469,7 +491,9 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For $M = 2 p_1 \\cdots p_r$ with large odd primes ($p_i > 2r$), a block of $2r + 1$ consecutive integers starting even has only $r$ odd slots (covered by CRT), while $2r + 2$ always has $r + 1$ odd slots, forcing $N_{\\min} = 2r + 2$ (here $2(2) + 2 = 6$).',
-    refs: ['thm-4.7', 'we-4.21'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+    ],
   },
   {
     id: 'l2.10',
@@ -539,7 +563,9 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       '“Rational with odd denominator” is literally membership in the localization ring $\\mathbb{Z}_{(2)}$ (Lemma 4.12(3)): checking $q_{n+1} = q_n - 2p_n \\equiv q_n \\equiv 1 \\pmod{2}$ simultaneously guarantees $\\cos((n + 1)\\theta) \\ne 0$ and $a_{n+1} \\in \\mathbb{Z}_{(2)}$ in four lines!',
-    refs: ['lem-4.12', 'l2.11'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.12' },
+    ],
   },
   {
     id: 'l2.11',
@@ -588,7 +614,10 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Any subset of $\\mathbb{Q}$ formed by restricting denominators to a multiplicatively closed set $D \\subseteq \\mathbb{Z} \\setminus \\{0\\}$ (here $D = \\{2^n\\}$ or $D = \\{\\text{odd integers}\\}$) is automatically a subring of $\\mathbb{Q}$ (a localization of $\\mathbb{Z}$).',
-    refs: ['lem-4.12', 'l2.10'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.12' },
+      { kind: 'motivates', target: '4/l2.10' },
+    ],
   },
   {
     id: 'l2.12',
@@ -634,7 +663,10 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The universal integer-polynomial law $(u - v) \\mid (P(u) - P(v))$ kills every odd-length cycle $P(a_1) = a_2, \\dots, P(a_{2k+1}) = a_1$ instantly: equal magnitudes $d > 0$ cannot sum to $0$ over an odd number of signs $\\pm d$!',
-    refs: ['thm-1.5', 'thm-4.2'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.5' },
+      { kind: 'requires', target: '4/thm-4.2' },
+    ],
   },
   {
     id: 'l2.13',
@@ -686,7 +718,11 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Polynomial congruences modulo a composite $M = \\prod p_i^{e_i}$ always split across prime powers via Theorem 4.7, multiplying root counts: $2$ roots mod $3$ and $2$ roots mod $5$ produce $2 \\times 2 = 4$ roots mod $15$.',
-    refs: ['thm-4.7', 'thm-4.8', 'lem-4.15'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.15' },
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '4/thm-4.8' },
+    ],
   },
   {
     id: 'l3.1',
@@ -729,7 +765,10 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Even if $c_{n_0}$ sits inside a preperiod, a general recurrence need not repeat it! What guarantees every early value (such as $c_0 = 0$) repeats infinitely often is $\\gcd(b, k) = 1$, upgrading eventual periodicity to pure periodicity.',
-    refs: ['lem-4.13', 'thm-4.5'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.13' },
+      { kind: 'requires', target: '4/thm-4.5' },
+    ],
   },
   {
     id: 'l3.2',
@@ -782,7 +821,10 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'This five-line Equal Sets proof of Sylvester–Frobenius (Theorem 1.13(b)) is the fastest exam-hall version to reproduce on a subjective paper: pick $y \\in [0, a - 1]$ matching $n \\pmod{a}$, then check $ax = n - by > -a \\implies x \\ge 0$.',
-    refs: ['thm-1.13', 'lem-4.9'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.9' },
+      { kind: 'alternativeOf', target: '1/thm-1.13' },
+    ],
   },
   {
     id: 'l3.3',
@@ -830,7 +872,10 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       '2D CRT grid construction: to force a shared prime $p_{i,j}$ between row coordinate $x_0 + i$ and column coordinate $y_0 + j$ simultaneously, multiply row primes into $A_i$ and column primes into $B_j$; both families stay pairwise coprime!',
-    refs: ['thm-2.9', 'thm-4.7', 'we-4.21'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.9' },
+      { kind: 'requires', target: '4/thm-4.7' },
+    ],
   },
   {
     id: 'l3.4',
@@ -882,7 +927,12 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Pairing $x \\leftrightarrow x^{-1}$ reduces the product of any finite abelian group to its order-$2$ elements! For $(\\mathbb{Z}/n\\mathbb{Z})^\\times$, $\\prod_{x \\in R} x \\equiv -1 \\pmod{n}$ holds for $n \\ge 3$ iff $x^2 \\equiv 1 \\pmod{n}$ has exactly $2$ solutions ($n = 4, p^k, 2p^k$ with $p$ odd prime), plus $n = 2$ where $1 \\equiv -1 \\pmod{2}$ (and $+1$ for all other $n \\ge 3$).',
-    refs: ['thm-4.5', 'thm-4.7', 'lem-4.10', 'lem-4.15'],
+    relations: [
+      { kind: 'requires', target: '4/lem-4.10' },
+      { kind: 'requires', target: '4/lem-4.15' },
+      { kind: 'requires', target: '4/thm-4.5' },
+      { kind: 'requires', target: '4/thm-4.7' },
+    ],
   },
   {
     id: 'l3.5',
@@ -942,6 +992,10 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Schur’s substitution $X = cQt$ (where $c = P(0) \\ne 0$) is a classic Olympiad jewel: factoring out $c$ leaves a non-constant integer polynomial $R(t) \\equiv 1 \\pmod{Q}$ that manufactures brand-new prime divisors outside $Q$, and Theorem 4.7 merges any $k$ witnesses into a single $n$.',
-    refs: ['thm-2.9', 'thm-4.2', 'thm-4.7'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.9' },
+      { kind: 'requires', target: '4/thm-4.2' },
+      { kind: 'requires', target: '4/thm-4.7' },
+    ],
   },
 ];

@@ -61,7 +61,12 @@ export const CH09_BRIDGES: ProofItemData[] = [
       'Translate $a^N \\equiv 1 \\pmod{p}$ into $\\operatorname{ord}_p(a) \\mid \\gcd(N, p - 1)$, use $a^{2^k} \\equiv -1$ to lock exact order $2^{k+1}$, and use primitive roots to linearize power congruences.',
     pitfall:
       'Assuming $a^k \\equiv 1 \\pmod{p}$ means $\\operatorname{ord}_p(a) = k$! It ONLY means $\\operatorname{ord}_p(a) \\mid k$; you must also rule out proper divisors of $k$!',
-    refs: ['def-9.1', 'thm-9.2', 'thm-9.8'],
+    relations: [
+      { kind: 'appliesTo', target: '9/l1.5' },
+      { kind: 'motivates', target: '9/def-9.1' },
+      { kind: 'motivates', target: '9/thm-9.2' },
+      { kind: 'motivates', target: '9/thm-9.8' },
+    ],
   },
   {
     id: 'bridge-9.1',
@@ -123,6 +128,11 @@ export const CH09_BRIDGES: ProofItemData[] = [
       'Run the 4-move loop: Reduce (using negative residues!) $\\to$ Factor & drop squares $\\to$ Evaluate $(-1/p)$ and $(2/p)$ $\\to$ Flip odd primes (negating ONLY when both are $3 \\pmod{4}$).',
     pitfall:
       'Flipping a composite numerator without factoring it first; unless you explicitly switch to the Jacobi symbol (Thm 9.20), where $\\left(\\frac{a}{n}\\right) = +1$ does NOT guarantee $x^2 \\equiv a \\pmod{n}$ is solvable!',
-    refs: ['def-9.11', 'thm-9.14', 'thm-9.15', 'thm-9.20'],
+    relations: [
+      { kind: 'motivates', target: '9/def-9.11' },
+      { kind: 'motivates', target: '9/thm-9.14' },
+      { kind: 'motivates', target: '9/thm-9.15' },
+      { kind: 'motivates', target: '9/thm-9.20' },
+    ],
   },
 ];

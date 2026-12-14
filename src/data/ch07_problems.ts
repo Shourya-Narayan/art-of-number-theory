@@ -51,7 +51,11 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an equation equates a floor $\\lfloor f(x) \\rfloor$ to a linear expression $g(x)$, immediately set $m = g(x) \\in \\mathbb{Z}$, solve for $x$ in terms of $m$, and trap $m$ with $m \\le f(x) < m + 1$.',
-    refs: ['def-7.1', 'thm-7.2'],
+    relations: [
+      { kind: 'requires', target: '7/def-7.1' },
+      { kind: 'requires', target: '7/thm-7.2' },
+      { kind: 'motivates', target: '7/l2.7' },
+    ],
   },
   {
     id: 'l1.2',
@@ -96,7 +100,10 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
       'Never multiply $4 \\times 6 = 24$ or $4 \\times 10 = 40$ when intersecting divisibility conditions, always take $\\operatorname{lcm}(a, b)$!',
     takeaway:
       'Divisibility Inclusion–Exclusion reduces instantaneously to $\\lfloor N/d \\rfloor$ sums once every intersection is replaced by $\\operatorname{lcm}$.',
-    refs: ['lem-7.3', 'l2.6'],
+    relations: [
+      { kind: 'requires', target: '7/lem-7.3' },
+      { kind: 'motivates', target: '7/l2.6' },
+    ],
   },
   {
     id: 'l1.3',
@@ -141,7 +148,9 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To prove $\\lfloor \\sqrt{A} \\rfloor = \\lfloor \\sqrt{B} \\rfloor$ for $A < B$, simply check that no perfect square $m^2$ lies in $(A, B]$; modular obstructions mod $4$ often kill the only integer candidate in one line.',
-    refs: ['def-7.1', 'we-7.17'],
+    relations: [
+      { kind: 'requires', target: '7/def-7.1' },
+    ],
   },
   {
     id: 'l1.4',
@@ -186,7 +195,9 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
       'Forgetting to check $d = \\gcd(p, q) > 1$ drops $(d-1)/2 = 1$ on Part (b) and outputs $50$ instead of $51$. Always compute $\\gcd(p, q)$ first!',
     takeaway:
       'Every rational floor sum $\\sum_{k=1}^{q-1} \\lfloor pk/q \\rfloor$ evaluates in one line to $\\frac{(p-1)(q-1) + (\\gcd(p,q) - 1)}{2}$.',
-    refs: ['thm-7.7'],
+    relations: [
+      { kind: 'requires', target: '7/thm-7.7' },
+    ],
   },
   {
     id: 'l1.5',
@@ -229,7 +240,10 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Dirichlet’s formula $\\sum_{k=1}^n \\tau(k) = 2\\sum_{d=1}^s \\lfloor n/d \\rfloor - s^2$ comes with a built-in parity check: the answer MUST have the same parity as $s = \\lfloor \\sqrt{n} \\rfloor$!',
-    refs: ['thm-7.9', 'ch6/thm-6.3'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.3' },
+      { kind: 'requires', target: '7/thm-7.9' },
+    ],
   },
 
   // =========================================================================
@@ -290,7 +304,9 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To analyze any dynamics involving $\\lfloor \\sqrt{n} \\rfloor$, track the pair $(k, \\text{offset})$ relative to consecutive squares $k^2$ and $(k+1)^2$: when the offset becomes a strictly decreasing positive integer monovariant, finite termination is guaranteed!',
-    refs: ['def-7.1', 'we-7.17'],
+    relations: [
+      { kind: 'requires', target: '7/def-7.1' },
+    ],
   },
   {
     id: 'l2.2',
@@ -334,7 +350,10 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever $a^2 - d = 1$, the conjugate $\\beta = a - \\sqrt{d} = 1/(a + \\sqrt{d})$ automatically sits in $(0, 1)$, so $\\lfloor (a + \\sqrt{d})^n \\rfloor = (a + \\sqrt{d})^n + (a - \\sqrt{d})^n - 1$ for EVERY $n \\ge 1$!',
-    refs: ['thm-7.11', 'l2.3'],
+    relations: [
+      { kind: 'requires', target: '7/thm-7.11' },
+      { kind: 'motivates', target: '7/l2.3' },
+    ],
   },
   {
     id: 'l2.3',
@@ -381,7 +400,9 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
       'If $\\alpha^n$ approaches an integer from BELOW ($N - \\varepsilon$), its fractional part is $1 - \\varepsilon \\to 1$, NOT $0$! Only when $\\beta < 0$ (even $n$ vs. odd $n$) can fractional parts alternate between $1 - |\\beta|^n \\to 1$ and $|\\beta|^n \\to 0$ (in which case the limit does not exist!).',
     takeaway:
       'For any Pisot unit $\\alpha = a + \\sqrt{d}$ with conjugate $\\beta = a - \\sqrt{d} \\in (0, 1)$, $\\{\\alpha^n\\} = 1 - \\beta^n \\to 1$ monotonically as $n \\to \\infty$.',
-    refs: ['thm-7.11', 'l2.2'],
+    relations: [
+      { kind: 'requires', target: '7/thm-7.11' },
+    ],
   },
   {
     id: 'l2.4',
@@ -427,7 +448,9 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
       'For negative $x$, NEVER assume $[-4.5] = -4$; floors ALWAYS round toward $-\\infty$, so $[-4.5] = -5$ and $f = 0.5 \\ge 0$!',
     takeaway:
       'Replacing $x$ with $n + f$ ($n \\in \\mathbb{Z}, f \\in [0, 1)$) automatically respects negative floors without sign errors and turns any linear equation in $x$ and $\\lfloor x \\rfloor$ into a 2-line integer count.',
-    refs: ['def-7.1'],
+    relations: [
+      { kind: 'requires', target: '7/def-7.1' },
+    ],
   },
   {
     id: 'l2.5',
@@ -471,7 +494,10 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever block $k$ has size $k$, the block index of position $n$ is $k = \\left\\lfloor \\sqrt{2n} + \\frac{1}{2} \\right\\rfloor$, verified instantly by checking $T_{k-1} < n \\le T_k$ (reused in L3.1!).',
-    refs: ['def-7.1', 'l3.1'],
+    relations: [
+      { kind: 'requires', target: '7/def-7.1' },
+      { kind: 'motivates', target: '7/l3.1' },
+    ],
   },
   {
     id: 'l2.6',
@@ -516,7 +542,9 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'ISI exam years love difference-of-squares tricks: remember $2024 = 45^2 - 1 = 44 \\cdot 46$ and $2025 = 45^2$, which turn floor divisions by $45$ into instant mental cancellation!',
-    refs: ['lem-7.3', 'l1.2'],
+    relations: [
+      { kind: 'requires', target: '7/lem-7.3' },
+    ],
   },
   {
     id: 'l2.7',
@@ -562,7 +590,10 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For equations mixing $x^2$ and $\\lfloor x \\rfloor$, substitute $n = \\lfloor x \\rfloor$, check the sign of $x$, and for $x \\ge 0$ translate $n \\le x < n + 1$ directly into $n^2 \\le x^2 < (n+1)^2$ (squaring reverses inequalities when $x < 0$); the equivalence guarantees no extraneous roots!',
-    refs: ['def-7.1', 'l1.1'],
+    relations: [
+      { kind: 'requires', target: '7/def-7.1' },
+      { kind: 'motivates', target: '7/l3.4' },
+    ],
   },
   {
     id: 'l2.8',
@@ -610,7 +641,10 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any non-decreasing weighted floor sum $g(x) = \\sum \\lfloor c_i x \\rfloor$, let $L = \\gcd(c_i)$: then $g(x + 1/L) = g(x) + \\sum (c_i/L)$, reducing range-counting to listing jumps on a single interval $[0, 1/L)$!',
-    refs: ['def-7.1', 'thm-7.2'],
+    relations: [
+      { kind: 'requires', target: '7/def-7.1' },
+      { kind: 'requires', target: '7/thm-7.2' },
+    ],
   },
 
   // =========================================================================
@@ -660,7 +694,6 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a sequence jumps by $+2$ internally and $+1$ at block boundaries, write $a_n = 2n - k$ immediately, and remember the universal triangular-index inverse $k = \\lfloor \\sqrt{2n} + \\frac{1}{2} \\rfloor$!',
-    refs: ['we-7.17', 'l2.5'],
   },
   {
     id: 'l3.2',
@@ -707,7 +740,9 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any floor recursion $x_{n+1} = \\lfloor \\lambda x_n \\rfloor$ where $\\lambda$ satisfies $\\lambda = M + \\frac{1}{\\lambda}$, dividing $x_n < \\lambda x_{n-1} < x_n + 1$ by $\\lambda$ ALWAYS turns the nonlinear floor recursion into the exact linear recurrence $x_{n+1} = Mx_n + x_{n-1} - 1$!',
-    refs: ['def-7.1', 'thm-7.11'],
+    relations: [
+      { kind: 'requires', target: '7/def-7.1' },
+    ],
   },
   {
     id: 'l3.3',
@@ -754,7 +789,9 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you need an inequality on weighted sums of a superadditive sequence ($y_i + y_j \\le y_{i+j}$), form partial sums $T_k$, deduce $2T_{k-1} \\le (k-1)y_k$ (making $T_k/[k(k+1)]$ monotone), and finish by Abel summation!',
-    refs: ['thm-7.2'],
+    relations: [
+      { kind: 'requires', target: '7/thm-7.2' },
+    ],
   },
   {
     id: 'l3.4',
@@ -807,7 +844,9 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
       'Do NOT skip the negative half-line $x < 0$! Because an even number of negative factors $x$ produces a POSITIVE product, an Olympiad grader will deduct points unless $x < 0$ is rigorously eliminated.',
     takeaway:
       'In nested floor towers $x\\lfloor x\\lfloor \\cdots \\rfloor \\rfloor = C$, narrow $\\lfloor x \\rfloor$ first (both signs!), then peel off one integer layer at a time from the outside in ($x = C/m$) until only 2–3 integer cases remain.',
-    refs: ['def-7.1', 'l2.7'],
+    relations: [
+      { kind: 'requires', target: '7/def-7.1' },
+    ],
   },
   {
     id: 'l3.5',
@@ -854,6 +893,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The discrete derivative $\\lfloor n/k \\rfloor - \\lfloor (n-1)/k \\rfloor = \\mathbf{1}_{k \\mid n}$ bridges floor sums directly to multiplicative divisor sums ($\\tau$ in WE 7.16, $\\sigma$ here), turning remainder puzzles into $\\sigma(n) = 2n - 1$!',
-    refs: ['thm-7.8', 'we-7.16', 'ch6/def-6.1'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.1' },
+    ],
   },
 ];

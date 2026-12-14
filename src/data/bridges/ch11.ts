@@ -61,7 +61,13 @@ export const CH11_BRIDGES: ProofItemData[] = [
       'Always triage Diophantine equations in order: Mod $4/8/9$ $\\to$ Factor / Complete the Square $\\to$ Bound via $a \\le b \\le c$ $\\to$ Coprime Powers / Pell / Descent.',
     pitfall:
       'Forgetting negative factor pairs when solving $(x + b)(y + a) = K$ over ALL integers $\\mathbb{Z}$ (every positive pair $(u, v)$ has a twin $(-u, -v)$!).',
-    refs: ['thm-11.1', 'lem-11.6', 'thm-11.7', 'thm-11.14'],
+    relations: [
+      { kind: 'appliesTo', target: '11/l1.5' },
+      { kind: 'motivates', target: '11/lem-11.6' },
+      { kind: 'motivates', target: '11/thm-11.1' },
+      { kind: 'motivates', target: '11/thm-11.14' },
+      { kind: 'motivates', target: '11/thm-11.7' },
+    ],
   },
   {
     id: 'bridge-11.1',
@@ -123,6 +129,9 @@ export const CH11_BRIDGES: ProofItemData[] = [
       'The 4-line Vieta Jumping blueprint: (1) Enlarge to $\\mathbb{Z}_{\\ge 0}$ and pick minimal $x + y$ ($x \\ge y$), (2) Vieta sum gives $x\' \\in \\mathbb{Z}$, (3) Equation sign gives $x\' \\ge 0$, (4) Vieta product gives $x\' < x$ until $y = 0$.',
     pitfall:
       'Forgetting to enlarge the solution set from $\\mathbb{Z}_{>0}^2$ to $\\mathbb{Z}_{\\ge 0}^2 \\setminus \\{(0, 0)\\}$! If you forbid $0$, the jump stops at $x\' = 0$ and you have to handle $x\' = 0$ as a separate case; allowing $0$ makes the boundary $y = 0 \\implies k = x^2$ fall out immediately!',
-    refs: ['thm-11.11', 'thm-11.9'],
+    relations: [
+      { kind: 'motivates', target: '11/thm-11.11' },
+      { kind: 'motivates', target: '11/thm-11.9' },
+    ],
   },
 ];

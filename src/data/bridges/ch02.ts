@@ -61,7 +61,11 @@ export const CH02_BRIDGES: ProofItemData[] = [
       'Translate every multiplicative identity into prime-exponent vectors: $\\times$ becomes $+$, $\\mid$ becomes $\\le$, $\\gcd$ becomes $\\min$, $\\operatorname{lcm}$ becomes $\\max$, and $k$-th powers mean every coordinate is divisible by $k$.',
     pitfall:
       'Assuming $\\gcd(a, b, c) \\cdot \\operatorname{lcm}(a, b, c) = abc$ for THREE numbers! Test $a = b = c = 2$: $\\min(1,1,1) + \\max(1,1,1) = 2 \\neq 3$; the middle exponent gets missed!',
-    refs: ['thm-2.7', 'def-2.12', 'thm-2.13'],
+    relations: [
+      { kind: 'motivates', target: '2/def-2.12' },
+      { kind: 'motivates', target: '2/thm-2.13' },
+      { kind: 'motivates', target: '2/thm-2.7' },
+    ],
   },
   {
     id: 'bridge-2.1',
@@ -124,6 +128,10 @@ export const CH02_BRIDGES: ProofItemData[] = [
       'To test primality of $n$, only check primes $p$ with $p^2 \\le n$; in the Sieve of Eratosthenes, begin crossing multiples of $p$ at $p^2$ and stop once $p^2 > N$.',
     pitfall:
       'Assuming every $6k \\pm 1$ number is prime (counterexamples: $25 = 5^2$, $35 = 5 \\cdot 7$, $49 = 7^2$), or stopping trial division before $p^2 > n$ (e.g. missing $169 = 13^2$).',
-    refs: ['thm-2.4', 'we-2.5', 'thm-2.7'],
+    relations: [
+      { kind: 'motivates', target: '2/thm-2.4' },
+      { kind: 'motivates', target: '2/thm-2.7' },
+      { kind: 'motivates', target: '2/we-2.5' },
+    ],
   },
 ];

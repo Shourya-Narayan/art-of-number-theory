@@ -53,7 +53,10 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Trailing zeros of $n!$ in composite base $b = \\prod p_i^{e_i}$ equal $\\min_i \\lfloor v_{p_i}(n!)/e_i \\rfloor$; always check the dominant small-prime power ($2^2$ in base $12$) alongside the largest prime factor ($3$)!',
-    refs: ['thm-8.5', 'l2.1'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.5' },
+      { kind: 'motivates', target: '8/l2.1' },
+    ],
   },
   {
     id: 'l1.2',
@@ -96,7 +99,9 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Remember $v_2(n!) = n - S_2(n)$ by heart: $S_2(n) \\ge 1$ instantly blocks $2^n \\mid n!$, while $S_2(n) = 1$ characterizes powers of $2$!',
-    refs: ['thm-8.5'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.5' },
+    ],
   },
   {
     id: 'l1.3',
@@ -139,7 +144,9 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Counting carries in $k + (N - k) = N$ and evaluating $(S_p(k) + S_p(N - k) - S_p(N))/(p - 1)$ always agree; running both catches arithmetic slips in seconds!',
-    refs: ['thm-8.6'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.6' },
+    ],
   },
   {
     id: 'l1.4',
@@ -185,7 +192,10 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Before computing $v_2(x^n \\pm y^n)$ for even $n$, pause on two automatic reflexes: sums $x^n + y^n$ lock at $v_2 = 1$, while differences $x^n - y^n$ require $v_2(x - y) + v_2(x + y) + v_2(n) - 1$!',
-    refs: ['thm-8.9', 'thm-8.10'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.10' },
+      { kind: 'requires', target: '8/thm-8.9' },
+    ],
   },
   {
     id: 'l1.5',
@@ -231,7 +241,10 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In any ordered sum of prime powers $p^{a_1} \\pm \\dots \\pm p^{a_k} = N$, check equal-exponent collapses first; once the smallest exponent is isolated, the Unique Minimum Principle locks it directly to $v_p(N)$!',
-    refs: ['lem-8.4', 'l2.3'],
+    relations: [
+      { kind: 'requires', target: '8/lem-8.4' },
+      { kind: 'motivates', target: '8/l2.3' },
+    ],
   },
 
   // =========================================================================
@@ -284,7 +297,9 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       'On $m!/b^n \\notin \\mathbb{Z}$, never assume the largest prime factor of $b$ is the bottleneck: here $2^3$ runs out at $15$ long before $3$ runs out at $22$!',
     takeaway:
       'On $m!/b^n \\notin \\mathbb{Z}$, always check two things: (1) $n \\le 0$ gives an integer so $n \\ge 1$, and (2) compute $\\min_{p_i \\mid b} \\lfloor v_{p_i}(m!)/e_i \\rfloor$ across ALL prime factors of $b$!',
-    refs: ['thm-8.5', 'l1.1'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.5' },
+    ],
   },
   {
     id: 'l2.2',
@@ -334,7 +349,9 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       'Two traps: “five distinct integers” forbids picking $64$ five times, AND $v_2$ does not vanish past $64$; $96 = 3 \\cdot 32$ contributes $v_2 = 5$!',
     takeaway:
       'To maximize $v_p$ of a $k$-element subset product in $\\{1, \\dots, N\\}$, list odd/coprime multiples of descending powers $p^M, p^{M-1}, \\dots$ from the top down and sum the top $k$ exponents!',
-    refs: ['thm-8.2'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.2' },
+    ],
   },
   {
     id: 'l2.3',
@@ -378,7 +395,9 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'On $2^a \\pm 2^b \\pm 2^c = N$, check equal-exponent cancellation ($b = c$) first, then peel off the smallest exponent as $v_2(N)$ and repeat!',
-    refs: ['lem-8.4', 'l1.5'],
+    relations: [
+      { kind: 'requires', target: '8/lem-8.4' },
+    ],
   },
   {
     id: 'l2.4',
@@ -423,7 +442,6 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Before touching LTE or Zsigmondy on $a^x - 1 = \\prod p_i^{e_i}$, ALWAYS check $d = \\operatorname{ord}_{p_i}(a) \\mid x$: often the base factor $a^d - 1$ immediately injects an illegal prime!',
-    refs: ['we-8.19'],
   },
   {
     id: 'l2.5',
@@ -469,7 +487,9 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a homogeneous expression in $(a, b)$ equals a prime power $p^k$, normalize by dividing out $p^{\\min(v_p(a), v_p(b))}$ so at least one variable is coprime to $p$, then reduce modulo $p$!',
-    refs: ['thm-8.2'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.2' },
+    ],
   },
   {
     id: 'l2.6',
@@ -514,7 +534,10 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Any symmetric rational identity in $\\gcd$ and $\\operatorname{lcm}$ collapses instantly: pass to $v_p$, sort $x \\le y \\le z$, and observe both sides equal the exact same linear combination of $x, y, z$!',
-    refs: ['ch2/thm-2.14', 'thm-8.2'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.2' },
+      { kind: 'generalizes', target: '2/thm-2.14' },
+    ],
   },
 
   // =========================================================================
@@ -561,7 +584,10 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Between any two odd multiples of $2^k$ sits an even multiple of $2^k$ (a multiple of $2^{k+1}$): therefore the maximum $v_2$ on ANY finite interval of consecutive integers is ALWAYS achieved uniquely!',
-    refs: ['lem-8.4', 'we-8.13', 'ch1/l3.4'],
+    relations: [
+      { kind: 'requires', target: '8/lem-8.4' },
+      { kind: 'alternativeOf', target: '1/l3.4' },
+    ],
   },
   {
     id: 'l3.2',
@@ -609,7 +635,10 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Writing $n + 1 = 2^e(2q + 1)$ splits $n = 2^{e+1}q + (2^e - 1)$ into disjoint binary blocks, giving the exact Catalan valuation $v_2(C_n) = S_2(q)$ in one line!',
-    refs: ['thm-8.6', 'we-8.16'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.6' },
+      { kind: 'requires', target: '8/we-8.16' },
+    ],
   },
   {
     id: 'l3.3',
@@ -661,7 +690,10 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The “smallest-prime-factor order trap” ($\\gcd(n, p - 1) = 1$ forces $\\operatorname{ord}_p(2) \\mid 2$ or $6$) pairs naturally with LTE to cap prime-power exponents like $n^2 \\mid 2^n + 1$!',
-    refs: ['thm-8.9', 'we-8.17', 'l3.5'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.9' },
+      { kind: 'motivates', target: '8/l3.5' },
+    ],
   },
   {
     id: 'l3.4',
@@ -708,7 +740,10 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'On $3^x + 1 = 2^y \\cdot 5^z$, the single congruence $x \\equiv 2 \\pmod{4}$ performs double duty: it locks $v_2 = 1$ via even-$n$ sum LTE and unlocks odd-prime sum LTE on $9^k + 1$!',
-    refs: ['thm-8.9', 'thm-8.10', 'thm-8.11', 'we-8.19'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.10' },
+      { kind: 'requires', target: '8/thm-8.9' },
+    ],
   },
   {
     id: 'l3.5',
@@ -765,6 +800,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When constructing infinitely many prime divisors dividing $2^n + 1$, step by $n \\mapsto 3pn$: LTE guarantees $v_3\\!\\left(\\frac{2^{3n} + 1}{2^n + 1}\\right) = 1$ so the odd cofactor $M/3 > 1$ always supplies a fresh prime $p > 3$ coprime to $2^n + 1$!',
-    refs: ['thm-8.9', 'l3.3'],
+    relations: [
+      { kind: 'requires', target: '8/thm-8.9' },
+    ],
   },
 ];

@@ -70,7 +70,9 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever two evaluations $P(a), P(b)$ are given, intersecting divisor sets kills impossible target values while taking $\\operatorname{lcm}(c - a, c - b)$ pins down $P(c)$ modulo the combined modulus!',
-    refs: ['thm-10.4'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.4' },
+    ],
   },
   {
     id: 'l1.2',
@@ -119,7 +121,10 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Over a composite modulus, split into prime powers via CRT and multiply root counts; over a prime modulus $p$, replace $X^p \\to X$ to obtain the unique canonical polynomial of degree $\\le p - 1$!',
-    refs: ['thm-10.7', 'thm-10.8'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.7' },
+      { kind: 'requires', target: '10/thm-10.8' },
+    ],
   },
   {
     id: 'l1.3',
@@ -173,7 +178,9 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you need irrationality of a nested radical like $\\sqrt[3]{2} + \\sqrt[3]{4}$, find its monic annihilator $M \\in \\mathbb{Z}[X]$ and either bound $\\alpha$ strictly between two consecutive integers or apply Eisenstein!',
-    refs: ['thm-10.6', 'thm-10.15'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.6' },
+    ],
   },
   {
     id: 'l1.4',
@@ -229,7 +236,11 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Never set up a $4 \\times 4$ linear system for consecutive integer inputs; the forward difference triangle produces the exact Newton polynomial and proves integer-valuedness simultaneously!',
-    refs: ['def-10.9', 'thm-10.10', 'thm-10.11'],
+    relations: [
+      { kind: 'requires', target: '10/def-10.9' },
+      { kind: 'requires', target: '10/thm-10.10' },
+      { kind: 'requires', target: '10/thm-10.11' },
+    ],
   },
   {
     id: 'l1.5',
@@ -284,7 +295,10 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For degree $2$ or $3$ polynomials, no rational root already implies irreducibility over $\\mathbb{Q}$; for higher degrees (or quick verification), always test direct Eisenstein and shifts $X \\mapsto Y \\pm 1$!',
-    refs: ['lem-10.14', 'thm-10.15'],
+    relations: [
+      { kind: 'requires', target: '10/lem-10.14' },
+      { kind: 'requires', target: '10/thm-10.15' },
+    ],
   },
 
   // =========================================================================
@@ -338,7 +352,9 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'ISI UGB 2019 Q7 is a direct application of Theorem 10.5; the ONLY subtlety needed for full credit is passing to the minimal return index $m$ to prove the cycle elements are pairwise distinct!',
-    refs: ['thm-10.5', 'we-10.26'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.5' },
+    ],
   },
   {
     id: 'l2.2',
@@ -399,7 +415,10 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The golden two-step CMI blueprint: (1) use algebraic ratios + Bézout on exponents to prove $x \\in \\mathbb{Q}$, then (2) invoke the Monic Rational Root Theorem (Thm 10.6(c)) to promote $x \\in \\mathbb{Q}$ to $x \\in \\mathbb{Z}$!',
-    refs: ['thm-10.6', 'lem-10.20'],
+    relations: [
+      { kind: 'requires', target: '10/lem-10.20' },
+      { kind: 'requires', target: '10/thm-10.6' },
+    ],
   },
   {
     id: 'l2.3',
@@ -459,7 +478,10 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a linear recurrence modulo $k$ has leading/trailing coefficient coprime to $k$, the transition map on state tuples is a BIJECTION; forcing PURE periodicity with no pre-period tail!',
-    refs: ['thm-10.4'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.4' },
+      { kind: 'motivates', target: '10/l2.8' },
+    ],
   },
   {
     id: 'l2.4',
@@ -519,7 +541,10 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To build an integer polynomial for a sum $\\alpha = \\beta + \\gamma$ of two quadratic algebraic numbers, isolate one term, square using its quadratic relation to solve linearly for the other, and substitute into the second quadratic relation!',
-    refs: ['def-10.17', 'thm-10.18', 'we-10.29'],
+    relations: [
+      { kind: 'requires', target: '10/def-10.17' },
+      { kind: 'requires', target: '10/thm-10.18' },
+    ],
   },
   {
     id: 'l2.5',
@@ -570,7 +595,10 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you need to show $P(x) = 0$ has no integer roots, ALWAYS test modulo $2$ first: if $P(0)$ and $P(1)$ are both odd, the problem dies in two lines!',
-    refs: ['thm-10.4', 'thm-10.6'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.4' },
+      { kind: 'requires', target: '10/thm-10.6' },
+    ],
   },
   {
     id: 'l2.6',
@@ -621,7 +649,9 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Never waste time testing all divisors of $10$ with RRT when you can just trap $1 < r < 2$: any root strictly between two consecutive integers of a monic $\\mathbb{Z}[X]$ polynomial is INSTANTLY irrational!',
-    refs: ['thm-10.6'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.6' },
+    ],
   },
   {
     id: 'l2.7',
@@ -675,7 +705,9 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a polynomial has missing/small $X^{n-1}$ and $X^{n-2}$ coefficients and integer roots, IMMEDIATELY compute $\\sum r_i^2 = e_1^2 - 2e_2$; it collapses the root search to a handful of tiny integers!',
-    refs: ['thm-10.3'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.3' },
+    ],
   },
   {
     id: 'l2.8',
@@ -731,7 +763,6 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Always cross-check a recurrence computation on an MCQ with a multiplicative shortcut like $f(7) = f(3)f(4) - f(1)$; it catches any arithmetic slip in two seconds!',
-    refs: ['l2.3'],
   },
 
   // =========================================================================
@@ -800,7 +831,11 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'IMO 2006 Q5’s geometric miracle: every periodic integer point of $P \\in \\mathbb{Z}[X]$ shares the EXACT same reflection midpoint $(t + P(t))/2 = (t_0 + t_1)/2$, collapsing a degree-$n^k$ equation into a single degree-$n$ equation!',
-    refs: ['thm-10.4', 'thm-10.5', 'we-10.26'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.4' },
+      { kind: 'requires', target: '10/thm-10.5' },
+      { kind: 'requires', target: '10/we-10.26' },
+    ],
   },
   {
     id: 'l3.2',
@@ -853,7 +888,10 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Never forget the non-zero guard in polynomial CRT constructions: $0$ is divisible by every prime, so always explicitly lift $n$ past the largest real root of $P$!',
-    refs: ['thm-10.4', 'thm-10.12', 'we-10.31'],
+    relations: [
+      { kind: 'requires', target: '10/thm-10.12' },
+      { kind: 'requires', target: '10/thm-10.4' },
+    ],
   },
   {
     id: 'l3.3',
@@ -906,7 +944,6 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When a construction must beat EVERY integer shift $c \\in \\mathbb{Z}$ simultaneously, grow the factorial window linearly with $k$ (like $(2k+2)! + k + 2$) so every shift $c$ is eventually swallowed whole!',
-    refs: ['thm-10.22'],
   },
   {
     id: 'l3.4',
@@ -962,7 +999,10 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Algebraic integers compress Niven’s entire theorem into THREE lines; the exact same trick works for any linear combination of roots of unity whose magnitude is bounded!',
-    refs: ['def-10.17', 'thm-10.19'],
+    relations: [
+      { kind: 'requires', target: '10/def-10.17' },
+      { kind: 'requires', target: '10/thm-10.19' },
+    ],
   },
   {
     id: 'l3.5',
@@ -1022,6 +1062,5 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Exponent-Level CRT is one of the highest-leverage tricks in Olympiad number theory: instead of solving CRT for $M$ directly, solve CRT for the $p$-adic exponents $e_j = v_{p_j}(M)$ modulo distinct target exponents $q_i$!',
-    refs: ['thm-10.22', 'we-10.31'],
   },
 ];

@@ -55,7 +55,9 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'After reducing exponents modulo $p - 1$, switch immediately to signed least residues ($\\pm 1, \\pm 2, \\pm 4$) by repeated squaring so intermediate products never exceed $p^2/4$.',
-    refs: ['thm-5.1', 'l1.1'],
+    relations: [
+      { kind: 'requires', target: '5/thm-5.1' },
+    ],
   },
   {
     id: 'l2.2',
@@ -105,7 +107,11 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'This is the classic RSA key-recovery identity: knowing both $n = pq$ and $\\varphi(n) = (p - 1)(q - 1)$ immediately hands you $p + q = n - \\varphi(n) + 1$, solving the quadratic $(X - p)(X - q) = X^2 - (p + q)X + n = 0$ (and always rule out $p = q$ first).',
-    refs: ['thm-2.4', 'thm-5.8', 'l3.2'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.4' },
+      { kind: 'requires', target: '5/thm-5.8' },
+      { kind: 'motivates', target: '5/l3.2' },
+    ],
   },
   {
     id: 'l2.3',
@@ -153,7 +159,10 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a base is $1 + c \\cdot 10^m$, expand $(1 + c \\cdot 10^m)^N$ via the binomial theorem: the higher terms pick up extra factors of $10$ from both $10^{mk}$ and any $10 \\mid \\binom{N}{k}$ factors, truncating the tail in two terms.',
-    refs: ['thm-4.2', 'l2.8'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.2' },
+      { kind: 'motivates', target: '5/l2.8' },
+    ],
   },
   {
     id: 'l2.4',
@@ -202,7 +211,10 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Roots of unity $\\zeta_m^N$ operate strictly through $N \\bmod m$: pairing alternating factors of $1 + \\omega + \\omega^2 = 0$ turns $(-2\\omega)(-2\\omega^2)$ into the real scalar $4\\omega^3 = 4$.',
-    refs: ['thm-4.2', 'thm-5.1'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.2' },
+      { kind: 'requires', target: '5/thm-5.1' },
+    ],
   },
   {
     id: 'l2.5',
@@ -246,7 +258,10 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any integer $a$, $a^5 \\equiv a \\pmod{5}$ (FLT) and $a^5 \\equiv a \\pmod{2}$ (parity), so CRT guarantees $a^5 \\equiv a \\pmod{10}$; the $5$-th power always preserves the units digit!',
-    refs: ['thm-4.7', 'thm-5.1'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '5/thm-5.1' },
+    ],
   },
   {
     id: 'l2.6',
@@ -289,7 +304,10 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Any factorial sum $\\sum_{k=1}^{N} k!$ evaluated modulo $m$ collapses immediately to the finite prefix $k < m$ (or even smaller if $m$ is composite, e.g., $k \\le 4$ for $m = 10$).',
-    refs: ['thm-4.2', 'l2.7'],
+    relations: [
+      { kind: 'requires', target: '4/thm-4.2' },
+      { kind: 'motivates', target: '5/l2.7' },
+    ],
   },
   {
     id: 'l2.7',
@@ -336,7 +354,9 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Since $10 \\mid n!$ for $n \\ge 5$, factorials $\\ge 5!$ contribute zero to the units digit, leaving a pure Euler mod-$4$ exponent reduction on $3^{9966}$.',
-    refs: ['thm-5.10', 'l2.6'],
+    relations: [
+      { kind: 'requires', target: '5/thm-5.10' },
+    ],
   },
   {
     id: 'l2.8',
@@ -381,7 +401,10 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Writing $a = b + kp$ and expanding $(b + kp)^p$ upgrades any prime congruence $a \\equiv b \\pmod{p}$ automatically to $a^p \\equiv b^p \\pmod{p^2}$ (a key prototype for Lifting the Exponent in Chapter 8).',
-    refs: ['thm-5.1', 'lem-5.11'],
+    relations: [
+      { kind: 'requires', target: '5/lem-5.11' },
+      { kind: 'requires', target: '5/thm-5.1' },
+    ],
   },
   {
     id: 'l2.9',
@@ -432,7 +455,10 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When $2^K \\equiv -1 \\pmod{p}$ for an odd prime $p$, $d = \\gcd(2K, p - 1)$ cannot divide $K$ (else $2^K \\equiv +1 \\pmod{p}$), forcing the full $2$-power $2^{n+1}$ to divide $p - 1$.',
-    refs: ['thm-1.7', 'thm-5.1', 'we-5.23'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.7' },
+      { kind: 'requires', target: '5/thm-5.1' },
+    ],
   },
   {
     id: 'l2.10',
@@ -473,7 +499,11 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a prime $p$ must fail to divide some $\\binom{n}{k}$ ($1 \\le k \\le n - 1$), test $k = p^r$ where $p^r$ is the largest power of $p$ strictly below $n$: Lucas’s Theorem evaluates $\\binom{n}{p^r} \\equiv n_r \\not\\equiv 0 \\pmod{p}$ immediately.',
-    refs: ['thm-3.1', 'lem-5.11', 'thm-5.13', 'we-5.22'],
+    relations: [
+      { kind: 'requires', target: '3/thm-3.1' },
+      { kind: 'requires', target: '5/lem-5.11' },
+      { kind: 'requires', target: '5/thm-5.13' },
+    ],
   },
   {
     id: 'l3.1',
@@ -515,7 +545,12 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Because $\\varphi(u) < m$ whenever $m = 2^e u > 1$, splitting $m$ into its $2$-part (killed by growth $a_n \\ge e$) and odd part $u$ (reduced mod $\\varphi(u)$) forces every tetration tower $2^{2^{2^{\\dots}}}$ to freeze modulo $m$.',
-    refs: ['thm-1.2', 'thm-4.7', 'thm-5.10', 'lem-5.15'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.2' },
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '5/lem-5.15' },
+      { kind: 'requires', target: '5/thm-5.10' },
+    ],
   },
   {
     id: 'l3.2',
@@ -562,7 +597,13 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'This is the RSA encryption/decryption mechanism: $md \\equiv 1 \\pmod{\\varphi(n)}$ makes $x \\mapsto x^m \\bmod n$ and $y \\mapsto y^d \\bmod n$ mutual inverses on $(\\mathbb{Z}/n\\mathbb{Z})^\\times$, and for square-free $n$ the universal identity $y^{md} \\equiv y \\pmod{n}$ holds on ALL of $\\mathbb{Z}/n\\mathbb{Z}$.',
-    refs: ['thm-1.7', 'thm-4.7', 'thm-5.1', 'thm-5.8', 'thm-5.10', 'l2.2'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.7' },
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '5/thm-5.1' },
+      { kind: 'requires', target: '5/thm-5.10' },
+      { kind: 'requires', target: '5/thm-5.8' },
+    ],
   },
   {
     id: 'l3.3',
@@ -607,7 +648,10 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Notice the hidden unit-fraction identity $\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = 1$: clearing denominators by $6$ turns $a_{p-2}$ into $3 \\cdot 2^{p-1} + 2 \\cdot 3^{p-1} + 6^{p-1} - 6 \\equiv 0 \\pmod{p}$ for every prime $p \\ge 5$!',
-    refs: ['lem-2.6', 'thm-5.1'],
+    relations: [
+      { kind: 'requires', target: '2/lem-2.6' },
+      { kind: 'requires', target: '5/thm-5.1' },
+    ],
   },
   {
     id: 'l3.4',
@@ -664,7 +708,10 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Polynomial lifting $(1 + X)^{ap} = ((1 + X^p) + p\\,f(X))^a \\bmod p^3$ knocks out the linear $pf(X)$ term by degree ($p \\nmid \\deg$) and the quadratic $p^2 f(X)^2$ term via $\\sum_{k=1}^{p-1} k^{-2} \\equiv 0 \\pmod{p}$ ($p \\ge 5$).',
-    refs: ['lem-5.11', 'thm-5.12'],
+    relations: [
+      { kind: 'requires', target: '5/lem-5.11' },
+      { kind: 'generalizes', target: '5/thm-5.12' },
+    ],
   },
   {
     id: 'l3.5',
@@ -719,6 +766,9 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a mod-$p^2$ identity mixes $\\sum_{k=1}^{p-1} k^{p-1}$ with $(p - 1)!$, write $k^{p-1} = 1 + p\\,q_p(k)$ and $(p - 1)! = -1 + p\\,w_p$, then equate two expansions of $((p - 1)!)^{p-1} \\bmod p^2$.',
-    refs: ['thm-5.1', 'thm-5.4'],
+    relations: [
+      { kind: 'requires', target: '5/thm-5.1' },
+      { kind: 'requires', target: '5/thm-5.4' },
+    ],
   },
 ];

@@ -48,7 +48,11 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'A primitive root $r$ modulo $p$ lifts to ALL $p^k$ ($k \\ge 2$) whenever $r^{p-1} \\not\\equiv 1 \\pmod{p^2}$ (otherwise $r + p$ works), and any odd primitive root modulo $p^k$ is automatically a primitive root modulo $2p^k$.',
-    refs: ['thm-9.9', 'thm-9.2', 'def-9.6'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.6' },
+      { kind: 'requires', target: '9/thm-9.2' },
+      { kind: 'requires', target: '9/thm-9.9' },
+    ],
   },
   {
     id: 'we-9.21',
@@ -117,7 +121,10 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For $q \\mid (2^{2^n} + 1)$ ($n \\ge 2$), the order lock $\\operatorname{ord}_q(2) = 2^{n+1}$ gives $8 \\mid (q - 1)$, which triggers $\\left(\\frac{2}{q}\\right) = +1$ (equivalently $y = 2^{3\\cdot 2^{n-2}} - 2^{2^{n-2}}$ squares to $2$) and doubles the modulus to $2^{n+2} \\mid (q - 1)$.',
-    refs: ['thm-9.2', 'thm-9.12', 'thm-9.14', 'we-9.22'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.2' },
+      { kind: 'motivates', target: '9/we-9.22' },
+    ],
   },
   {
     id: 'we-9.22',
@@ -160,7 +167,10 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Writing $n = 2^k m$ turns $2^n + 1$ into $(2^m)^{2^k} + 1$, immediately fixing $\\operatorname{ord}_q(2^m) = 2^{k+1}$; for $n = p$, $\\operatorname{ord}_q(2) \\mid 2p$ and $\\operatorname{ord}_q(2) \\nmid p$ restricts $e$ to $\\{2, 2p\\}$.',
-    refs: ['thm-9.2', 'we-9.21', 'l3.1'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.2' },
+      { kind: 'motivates', target: '9/l3.1' },
+    ],
   },
   {
     id: 'we-9.23',
@@ -201,7 +211,10 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whereas $4P - 1$ suffices to produce primes $\\equiv 3 \\pmod{4}$ (Thm 2.10), primes $\\equiv 1 \\pmod{4}$ require a quadratic obstruction: $(2P)^2 + 1$ forces every odd prime factor to make $-1$ a quadratic residue!',
-    refs: ['thm-9.14', 'we-9.24', 'l3.2'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.14' },
+      { kind: 'motivates', target: '9/we-9.24' },
+    ],
   },
   {
     id: 'we-9.24',
@@ -243,7 +256,9 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Any cyclotomic expression $\\Phi_m(2p_1 \\cdots p_k)$ blocks $2$ and every listed $p_i$ while locking $\\operatorname{ord}_q(2p_1 \\cdots p_k) = m$, yielding an elementary proof of Dirichlet\'s theorem for $p \\equiv 1 \\pmod{m}$.',
-    refs: ['thm-9.2', 'thm-9.4', 'we-9.23', 'l3.2'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.2' },
+    ],
   },
   {
     id: 'we-9.25',
@@ -289,7 +304,12 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Notice the explicit root trick for $p \\equiv 5 \\pmod{8}$: if $a^{(p-1)/4} \\equiv +1$, then $x = a^{(p+3)/8}$ works immediately; if $a^{(p-1)/4} \\equiv -1$, multiply by $2^{(p-1)/2} \\equiv -1$ to get $x = 2^{(p-1)/4} a^{(p+3)/8}$!',
-    refs: ['thm-9.12', 'thm-9.14', 'thm-9.15', 'l1.3'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.12' },
+      { kind: 'requires', target: '9/thm-9.14' },
+      { kind: 'requires', target: '9/thm-9.15' },
+      { kind: 'appliesTo', target: '9/l1.3' },
+    ],
   },
   {
     id: 'we-9.26',
@@ -334,7 +354,11 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Pulling out $a^2$ inside $\\left(\\frac{a(c - a)}{p}\\right) = \\left(\\frac{ca^{-1} - 1}{p}\\right)$ turns quadratic character sums into shifted complete residue sums $\\sum_{u \\neq -1} \\left(\\frac{u}{p}\\right) = -\\left(\\frac{-1}{p}\\right)$; a master weapon for $\\mathbb{F}_p$ curve counts.',
-    refs: ['def-9.11', 'thm-9.12', 'l3.4'],
+    relations: [
+      { kind: 'requires', target: '9/def-9.11' },
+      { kind: 'requires', target: '9/thm-9.12' },
+      { kind: 'appliesTo', target: '9/l3.4' },
+    ],
   },
   {
     id: 'we-9.27',
@@ -377,6 +401,11 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever $\\varphi(p) = 2^m$ is a power of $2$ (a Fermat prime), EVERY quadratic non-residue modulo $p$ is automatically a primitive root modulo $p$, so Quadratic Reciprocity alone proves generator status!',
-    refs: ['thm-9.2', 'thm-9.12', 'thm-9.15', 'l3.5'],
+    relations: [
+      { kind: 'requires', target: '9/thm-9.12' },
+      { kind: 'requires', target: '9/thm-9.15' },
+      { kind: 'requires', target: '9/thm-9.2' },
+      { kind: 'motivates', target: '9/l3.5' },
+    ],
   },
 ];

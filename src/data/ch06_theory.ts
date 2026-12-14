@@ -49,7 +49,6 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       'Always keep the distinction sharp: $\\omega(n)$ counts distinct primes, $\\Omega(n)$ counts with multiplicity, and $s(n) = \\sigma(n) - n$ excludes $n$ itself.',
     pitfall:
       'At $n = 1$, the empty prime factorization gives $\\omega(1) = \\Omega(1) = 0$, while $\\tau(1) = \\sigma(1) = \\sigma_k(1) = 1$ and $s(1) = 0$.',
-    refs: ['thm-6.2', 'def-6.4', 'def-6.8'],
   },
   {
     id: 'thm-6.2',
@@ -101,7 +100,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any problem giving $\\tau(n)$, factor the target $\\tau$-value into factors $\\ge 2$ to recover candidate exponent patterns $(e_1, \\dots, e_r)$; to minimize $n$, assign larger exponents to smaller primes $2, 3, 5, \\dots$.',
-    refs: ['def-6.1', 'thm-6.3', 'l1.1', 'l2.2', 'l2.6'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.1' },
+    ],
   },
   {
     id: 'thm-6.3',
@@ -163,7 +164,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       'Whenever a problem mentions an odd divisor count, a product of all divisors, or a sum of divisor reciprocals, immediately invoke the involution $d \\leftrightarrow n/d$ (used verbatim in ISI UGA 2023 Q15 and ISI 2016 UGA Q72).',
     pitfall:
       'Do not confuse $\\tau(n) < 2\\sqrt{n}$ with $\\tau(n) \\le \\sqrt{n}$: for small $n$ such as $n = 12$, $\\tau(12) = 6 > \\sqrt{12} \\approx 3.46$, whereas $6 < 2\\sqrt{12} \\approx 6.93$ holds for ALL $n \\ge 1$!',
-    refs: ['thm-6.2', 'we-6.19', 'l2.3', 'l2.4'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.2' },
+    ],
   },
   {
     id: 'def-6.4',
@@ -207,7 +210,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Remember both counterexamples: $M_{11} = 23 \\cdot 89$ (prime $p$ does NOT guarantee $M_p$ prime) and $F_5 = 641 \\cdot 6700417$ (Fermat’s conjecture fails at $n = 5$).',
-    refs: ['thm-6.5', 'lem-6.6', 'thm-6.7', 'we-6.23'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.1' },
+    ],
   },
   {
     id: 'thm-6.5',
@@ -262,7 +267,11 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       'Euler’s 4-line trick (proving $\\sigma(m) = m + q$ with $q \\mid m$, $q < m$, then comparing against $1 + q + m$) is a classic proof pattern whenever $\\sigma(m)$ equals a sum of only two divisors.',
     pitfall:
       'Two classic traps: (1) $p$ prime does NOT guarantee $2^p - 1$ is prime ($2^{11} - 1 = 23 \\cdot 89$ gives a non-perfect $2^{10}(2^{11} - 1)$); (2) Euclid–Euler characterizes ONLY even perfect numbers; the existence of odd perfect numbers remains open!',
-    refs: ['def-6.4', 'lem-6.6', 'l1.3'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.4' },
+      { kind: 'motivates', target: '6/lem-6.6' },
+      { kind: 'motivates', target: '6/we-6.23' },
+    ],
   },
   {
     id: 'lem-6.6',
@@ -311,7 +320,11 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To test if $M_p = 2^p - 1$ is composite by hand (like $M_{11} = 2047$), only trial-divide by primes $q \\equiv 1 \\pmod{2p}$ with $q \\equiv \\pm 1 \\pmod{8}$; for $p = 11$, the very first candidate $q = 23$ divides $2047$.',
-    refs: ['thm-6.5', 'thm-6.7', 'l2.9'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.4' },
+      { kind: 'motivates', target: '6/l2.9' },
+      { kind: 'motivates', target: '6/thm-6.7' },
+    ],
   },
   {
     id: 'thm-6.7',
@@ -363,7 +376,10 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Goldbach’s telescoping identity $\\prod_{k=0}^{n-1} F_k = F_n - 2$ is the cleanest one-line proof of pairwise coprimality; for prime divisors of $a^{2^n} + 1$, see L2.9.',
-    refs: ['def-6.4', 'lem-6.6', 'l2.9'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.4' },
+      { kind: 'appliesTo', target: '6/l2.9' },
+    ],
   },
   {
     id: 'def-6.8',
@@ -413,7 +429,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       'Never waste time proving an identity between multiplicative functions on general $n = \\prod p_i^{e_i}$: prove both sides are multiplicative (usually via Thm 6.9) and verify the one-variable identity on $n = p^e$.',
     pitfall:
       'The sum $f + g$ of multiplicative functions is almost never multiplicative, whereas pointwise product $f \\cdot g$, quotient $f/g$ (where nonzero), and Dirichlet convolution $f * g$ preserve multiplicativity.',
-    refs: ['thm-6.9', 'we-6.17', 'we-6.18'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.1' },
+    ],
   },
   {
     id: 'thm-6.9',
@@ -458,7 +476,11 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Theorem 6.9 is the engine behind almost every Chapter 6 worked example: $f$ multiplicative $\\implies F = f * \\mathbf{1}$ multiplicative $\\implies$ evaluate on $p^e$ only! (The converse also holds by Thm 6.15.)',
-    refs: ['def-6.8', 'thm-6.10', 'thm-6.15', 'we-6.17', 'we-6.18'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.8' },
+      { kind: 'motivates', target: '6/thm-6.10' },
+      { kind: 'motivates', target: '6/thm-6.15' },
+    ],
   },
   {
     id: 'thm-6.10',
@@ -533,7 +555,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Gauss’s identity $\\varphi * \\mathbf{1} = \\operatorname{id}$ is the bridge from $\\varphi$ to every divisor-sum identity: via Möbius inversion it immediately recovers $\\varphi(n) = \\sum_{d\\mid n} \\mu(d)\\frac{n}{d}$ and powers floor-sum tricks like L2.8.',
-    refs: ['thm-6.9', 'thm-6.16', 'l2.8'],
+    relations: [
+      { kind: 'motivates', target: '6/thm-6.18' },
+    ],
   },
   {
     id: 'def-6.11',
@@ -578,7 +602,6 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you see a nested sum $\\sum_{d\\mid n} f(d) g(n/d)$, rewrite it as $f * g$ immediately: algebraic cancellation replaces pages of double-sum index juggling.',
-    refs: ['thm-6.12', 'lem-6.14', 'thm-6.16', 'we-6.20'],
   },
   {
     id: 'thm-6.12',
@@ -628,7 +651,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Associativity of $*$ lets you rewrite convolutions cleanly: e.g., $\\sigma * \\mathbf{1} = (\\operatorname{id} * \\mathbf{1}) * \\mathbf{1} = \\operatorname{id} * (\\mathbf{1} * \\mathbf{1}) = \\operatorname{id} * \\tau$ in one line (WE 6.20b).',
-    refs: ['def-6.11', 'lem-6.14', 'thm-6.15', 'we-6.20'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.11' },
+    ],
   },
   {
     id: 'def-6.13',
@@ -671,7 +696,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you see $\\sum_{d\\mid n} \\mu(d) g(d)$ with $g$ multiplicative, immediately collapse it to $\\prod_{p\\mid n}(1 - g(p))$; this one shortcut solves L1.5a, WE 6.20a, and Euler’s $\\varphi$-product in seconds.',
-    refs: ['lem-6.14', 'thm-6.15', 'we-6.20', 'l1.5'],
+    relations: [
+      { kind: 'motivates', target: '6/we-6.18' },
+    ],
   },
   {
     id: 'lem-6.14',
@@ -714,7 +741,11 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Think of $\\sum_{d\\mid \\gcd(a,b)} \\mu(d) = \\varepsilon(\\gcd(a,b))$ ($1$ if coprime, $0$ otherwise) as the universal coprimality sifter: substitute it inside any double sum over coprime pairs and swap the order of summation.',
-    refs: ['def-6.13', 'thm-6.15', 'l3.5'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.11' },
+      { kind: 'requires', target: '6/def-6.13' },
+      { kind: 'requires', target: '6/thm-6.12' },
+    ],
   },
   {
     id: 'thm-6.15',
@@ -809,7 +840,11 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       'Use the interactive Hasse Cube above to watch $\\mu(n/d)$ cancel every node below $n$ on $n = 2 \\cdot 3 \\cdot 5 = 30$; algebraically, $F = f * \\mathbf{1} \\iff f = F * \\mu$ also lets you prove $f$ is multiplicative just by checking its summatory function $F$.',
     pitfall:
       'Möbius Inversion requires $F(d) = \\sum_{c \\mid d} f(c)$ to hold for EVERY divisor $d \\mid n$ (not just at a single $n$), and notice the sign convention: $f(n) = \\sum_{d \\mid n} \\mu(d) F(n/d)$, NEVER substitute $\\mu(d) F(d)$!',
-    refs: ['lem-6.14', 'thm-6.9', 'thm-6.16', 'l3.4'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.13' },
+      { kind: 'requires', target: '6/lem-6.14' },
+      { kind: 'requires', target: '6/thm-6.12' },
+    ],
   },
   {
     id: 'thm-6.16',
@@ -899,7 +934,13 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       'Memorize the 4-atom generating table ($\\tau = \\mathbf{1}^2$, $\\sigma = \\operatorname{id}*\\mathbf{1}$, $\\varphi = \\operatorname{id}*\\mu$, $\\mu = \\mathbf{1}^{-1}$): any convolution among $\\tau, \\sigma, \\varphi, \\mu$ reduces to multiplying powers of $\\mathbf{1}$ and $\\operatorname{id}$.',
     pitfall:
       'Never confuse Dirichlet convolution $(f * g)(n) = \\sum_{d \\mid n} f(d)g(n/d)$ with pointwise multiplication $(f \\cdot g)(n) = f(n)g(n)$: for example, $(\\operatorname{id} * \\operatorname{id})(n) = n\\tau(n)$, NOT $n^2$!',
-    refs: ['thm-6.10', 'thm-6.15', 'we-6.20', 'l3.4'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.11' },
+      { kind: 'requires', target: '6/thm-6.10' },
+      { kind: 'requires', target: '6/thm-6.15' },
+      { kind: 'appliesTo', target: '6/l3.4' },
+      { kind: 'motivates', target: '6/thm-6.17' },
+    ],
   },
   {
     id: 'thm-6.17',
@@ -968,7 +1009,11 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       'Whenever an Olympiad asks for the exact NUMBER of integer lattice points on $x^2 + y^2 = n$ (not just existence), deploy Jacobi’s $r_2(n) = 4(d_1(n) - d_3(n))$; it turns a 2D Diophantine count into a 1-line divisor tally!',
     pitfall:
       '$r_2(n) = 4(d_1(n) - d_3(n))$ counts ORDERED, SIGNED pairs $(x, y) \\in \\mathbb{Z}^2$ (so $(3, 4), (4, 3), (-3, 4), \\dots$ are all distinct); if a problem asks for unordered nonnegative pairs $0 \\le x \\le y$, do NOT blindly divide by $8$ when $n$ is a square or twice a square (axes $(a, 0)$ and diagonals $(a, a)$ only have $4$ symmetries, not $8$)!',
-    refs: ['def-6.11', 'thm-6.12', 'thm-6.16', 'ch9/thm-9.18'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.11' },
+      { kind: 'requires', target: '6/thm-6.12' },
+      { kind: 'generalizes', target: '9/thm-9.18' },
+    ],
   },
   {
     id: 'thm-6.18',
@@ -1021,6 +1066,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       'Whenever an exam asks for the sum of reduced residues below $n$ (or the average of all reduced fractions $k/n$ in $(0, 1)$), mirror-pairing $k \\leftrightarrow n - k$ solves it in two lines: the average is ALWAYS $n/2$ (or $1/2$ for fractions)!',
     pitfall:
       'Forgetting the condition $n > 1$: at $n = 1$, $\\frac{1}{2}(1)\\varphi(1) = \\frac{1}{2}$ fails because $k = 1$ equals $n$ rather than sitting strictly below $n$!',
-    refs: ['ch1/lem-1.9', 'ch5/def-5.6', 'thm-6.10'],
+    relations: [
+      { kind: 'requires', target: '1/lem-1.9' },
+      { kind: 'requires', target: '5/def-5.6' },
+    ],
   },
 ];

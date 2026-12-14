@@ -3,6 +3,7 @@ import type { LiveViewMode, ProofItemData, ProofSummary } from './types';
 import type { LearningAidEntry } from './learningAids';
 import { clamp, parseHash } from '../engine/mathUtils';
 import { DEFAULT_INITIAL_ITEM, resolveProofItem } from './catalogIndex';
+import { getContentId, type ContentId } from './contentIdentity';
 
 export async function loadChapterData(chapter: number): Promise<ProofItemData[]> {
   switch (chapter) {
@@ -51,7 +52,7 @@ const chapterAidLoaders: Record<number, () => Promise<Record<string, LearningAid
 
 const EMPTY_AIDS: Record<string, LearningAidEntry> = {};
 
-const chapterMapCache = new Map<number, Promise<Map<string, ProofItemData>>>();
+const chapterMapCache = new Map<number, Promise<Map<ContentId, ProofItemData>>>();
 const rendererMapCache = new Map<number, Promise<Map<string, ProofModule>>>();
 const chapterAidsCache = new Map<number, Promise<Record<string, LearningAidEntry>>>();
 
@@ -66,13 +67,13 @@ function loadChapterLearningAids(chapter: number): Promise<Record<string, Learni
   return cached;
 }
 
-function loadChapterMap(chapter: number): Promise<Map<string, ProofItemData>> {
+function loadChapterMap(chapter: number): Promise<Map<ContentId, ProofItemData>> {
   let cached = chapterMapCache.get(chapter);
   if (!cached) {
     cached = loadChapterData(chapter).then((items) => {
-      const byId = new Map<string, ProofItemData>();
-      for (const it of items) byId.set(it.id, it);
-      return byId;
+      const byContentId = new Map<ContentId, ProofItemData>();
+      for (const item of items) byContentId.set(getContentId(item), item);
+      return byContentId;
     });
     chapterMapCache.set(chapter, cached);
   }
@@ -125,9 +126,10 @@ export async function loadProof(entry: ProofSummary, position: ProofPosition = {
     loadRenderer(entry),
     loadChapterLearningAids(entry.chapter),
   ]);
-  const rawItem = chapterMap.get(entry.id);
+  const contentId = getContentId(entry);
+  const rawItem = chapterMap.get(contentId);
   if (!rawItem) throw new Error(`Unable to find ${entry.badge}.`);
-  const aid = learningAids[`${rawItem.chapter}/${rawItem.id}`];
+  const aid = learningAids[getContentId(rawItem)];
   const item: ProofItemData = aid
     ? {
         ...rawItem,

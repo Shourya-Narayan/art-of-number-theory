@@ -49,7 +49,9 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For a three-radical sum $\\sqrt{a} + \\sqrt{b} + \\sqrt{ab}$, always move the product radical $\\sqrt{ab}$ to the rational side before squaring: $(\\sqrt{a}+\\sqrt{b})^2$ produces the exact same radical $\\sqrt{ab}$ as $(S - \\sqrt{ab})^2$, allowing a linear solve in one step.',
-    refs: ['thm-2.16', 'l1.5'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.16' },
+    ],
   },
   {
     id: 'l2.2',
@@ -95,7 +97,10 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Even when $a$ and $b$ share the exact same prime divisors (like $12 = 2^2\\cdot 3$ and $18 = 2\\cdot 3^2$), Theorem 2.16(2) shows $\\ln a / \\ln b \\in \\mathbb{Q}$ fails unless their exponent vectors are proportional: here $(2, 1)$ is not a scalar multiple of $(1, 2)$.',
-    refs: ['thm-2.7', 'thm-2.16', 'we-2.22'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.16' },
+      { kind: 'requires', target: '2/thm-2.7' },
+    ],
   },
   {
     id: 'l2.3',
@@ -144,7 +149,9 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Remember the asymmetry of $\\mathbb{Q}$ vs. $\\mathbb{R} \\setminus \\mathbb{Q}$: adding or multiplying two irrationals can cancel into $\\mathbb{Q}$ (test $1/\\sqrt{2}$ and $1 - 1/\\sqrt{2}$), whereas multiplying or dividing an irrational by a NONZERO rational always stays irrational.',
-    refs: ['thm-2.16'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.16' },
+    ],
   },
   {
     id: 'l2.4',
@@ -193,7 +200,10 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any $N = p_1^{e_1} \\cdots p_k^{e_k}$, the probability that two random divisors satisfy $\\gcd(a,b) = 1$ and $\\operatorname{lcm}(a,b) = N$ is simply $\\dfrac{2^k}{\\tau(N)^2}$: each prime power $p_i^{e_i}$ must go wholly to $a$ or wholly to $b$.',
-    refs: ['thm-2.13', 'l1.4', 'l2.7'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+      { kind: 'motivates', target: '2/l2.7' },
+    ],
   },
   {
     id: 'l2.5',
@@ -237,7 +247,11 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Over $\\mathbb{Z}^2$ (not $\\mathbb{Z}_{>0}^2$), every SFFT equation $(x - b)(y - a) = K$ ($K \\neq 0$) has exactly $2\\tau(|K|)$ solutions, never forget the factor of $2$ for negative divisors!',
-    refs: ['thm-2.13', 'thm-2.15', 'l1.3'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+      { kind: 'requires', target: '2/thm-2.15' },
+      { kind: 'motivates', target: '11/we-11.16' },
+    ],
   },
   {
     id: 'l2.6',
@@ -287,7 +301,10 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a binary operation on $\\mathbb{Z}_{>0}$ is defined via $\\gcd$ and $\\operatorname{lcm}$, translate it into $v_p$ coordinates immediately: $\\operatorname{lcm}(a,b)/\\gcd(a,b)$ is simply $|x - y|$ on exponents, instantly explaining $i = 1$ ($x = 0$) and refuting associativity on $(1, 2, 3)$.',
-    refs: ['thm-1.5', 'thm-2.13'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.5' },
+      { kind: 'requires', target: '2/thm-2.13' },
+    ],
   },
   {
     id: 'l2.7',
@@ -331,7 +348,9 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Notice the exponents $(2, 3, 5, 7)$ are pure distractors! For any $N$ with $k$ distinct prime factors, the number of coprime factorizations $N = ab$ with $1 < a < b$ depends ONLY on $k$: it equals $2^{k-1} - 1$.',
-    refs: ['thm-2.13', 'l1.4', 'l2.4'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+    ],
   },
   {
     id: 'l2.8',
@@ -378,7 +397,10 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any $N = \\prod p_i^{e_i}$, the number of ordered $k$-tuples of positive integers with product $N$ is $\\prod_i \\binom{e_i + k - 1}{k - 1}$; one independent stars-and-bars factor per prime.',
-    refs: ['thm-2.7', 'thm-2.13', 'we-2.20'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+      { kind: 'requires', target: '2/thm-2.7' },
+    ],
   },
   {
     id: 'l2.9',
@@ -443,7 +465,10 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To bound the maximum number of primes in any block of $30$ consecutive integers all exceeding $5$, sieve by the primorial $30 = 2\\cdot 3\\cdot 5$: at most $\\varphi(30) = 8$ slots are coprime to $30$ (and always verify attainability at the smallest allowed start $n = 1$!).',
-    refs: ['thm-1.3', 'thm-2.4'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.3' },
+      { kind: 'requires', target: '2/thm-2.4' },
+    ],
   },
   {
     id: 'l2.10',
@@ -487,7 +512,10 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Any product of $k$ consecutive positive integers is divisible by every prime $p \\le k$. Consequently, any composite integer coprime to $(N+k)!/N!$ must be at least $q^2$, where $q$ is the least prime $> k$; giving an instant lower bound without finding the exact value of $n$.',
-    refs: ['thm-2.7', 'thm-2.9'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.7' },
+      { kind: 'requires', target: '2/thm-2.9' },
+    ],
   },
   {
     id: 'l2.11',
@@ -533,7 +561,10 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Memorize the two classical primality filters from Theorem 2.15(2): (1) if $a^n + b^n$ is prime ($a, b > 1$), then $n$ must be a power of $2$ (Fermat-type); (2) if $a^n - 1$ is prime ($a, n \\ge 2$), then $a = 2$ and $n$ must be prime (Mersenne-type).',
-    refs: ['thm-2.4', 'thm-2.15'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.15' },
+      { kind: 'requires', target: '2/thm-2.4' },
+    ],
   },
   {
     id: 'l2.12',
@@ -587,7 +618,9 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'A favorite ISI UGB existence trick: when one obvious witness ($b_1 = -a$ or $b_2 = 1/a$) could fail for special irrationals (e.g. $a = \\sqrt{2}$ has $a^2 \\in \\mathbb{Q}$), shift the rational target by $+1$ ($b_1 = 1 - a$ or $b_2 = 2/a$); the difference between outputs is $a$ or $1/a \\notin \\mathbb{Q}$, so at least one candidate MUST work!',
-    refs: ['thm-2.16'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.16' },
+    ],
   },
   {
     id: 'l2.13',
@@ -631,7 +664,9 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a linear equation $Ax = B$ has rational coefficients $A, B \\in \\mathbb{Q}$ and an irrational $x \\notin \\mathbb{Q}$, equate both sides to $0$ ($A = B = 0$) immediately; in Möbius fractions $\\frac{ax+b}{cx+d}$, rationality at any single irrational $x$ forces $\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc = 0$ (a constant fraction!).',
-    refs: ['thm-2.16'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.16' },
+    ],
   },
   {
     id: 'l2.14',
@@ -675,7 +710,9 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Any geometric-progression right triangle is similar to the unique Kepler triangle $(1, \\sqrt{\\varphi}, \\varphi)$: because both pairwise ratios $\\sqrt{\\varphi}$ and $\\varphi$ are irrational, no two sides can simultaneously be rational; much less integers.',
-    refs: ['thm-2.16'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.16' },
+    ],
   },
   {
     id: 'l2.15',
@@ -747,7 +784,10 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Peeling a $1$-unit outer layer off an $a \\times b \\times c$ cuboid always leaves an $(a-2)\\times(b-2)\\times(c-2)$ core. For fixed product $xyz$, minimizing $(x+2)(y+2)(z+2)$ minimizes $x+y+z$ and $xy+yz+zx$, which happens at the most balanced prime-factor partition.',
-    refs: ['thm-2.4', 'thm-2.7'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.4' },
+      { kind: 'requires', target: '2/thm-2.7' },
+    ],
   },
   {
     id: 'l2.16',
@@ -795,7 +835,10 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Notice how clean divisibility counts become once you compare against a known divisor: since $24 \\mid (p^2 - 1)$ for every prime $p \\ge 5$, $p^2 + 11 = (p^2 - 1) + 12$ is a proper multiple $12k$ ($k \\ge 3$), immediately guaranteeing at least $\\tau(12) + 1 = 7 > 6$ divisors with zero exponent casework!',
-    refs: ['thm-1.8', 'thm-2.13', 'l1.1'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.8' },
+      { kind: 'requires', target: '2/thm-2.13' },
+    ],
   },
   {
     id: 'l2.17',
@@ -846,7 +889,10 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a product of primes equals a constant multiple of their sum: (1) invoke Lemma 2.6 to strip the prime factors of the constant, (2) sort the remaining primes $q_1 \\le \\cdots \\le q_k$, and (3) kill large $k$ instantly by bounding $q_1 \\cdots q_{k-1} \\ge 2^{k-1} \\ge k + 4$ ($k \\ge 4$) against $kq_k$.',
-    refs: ['lem-2.6', 'thm-2.15'],
+    relations: [
+      { kind: 'requires', target: '2/lem-2.6' },
+      { kind: 'requires', target: '2/thm-2.15' },
+    ],
   },
 
   // =========================================================================
@@ -899,7 +945,9 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Even stronger (and frequently tested on ISI/CMI!): this bijection proves that the number of ways to write $n$ as a sum of $\\ge 1$ consecutive positive integers equals the number of ODD divisors of $n$ (so $\\ge 2$ summands corresponds to odd divisors $d \\ge 3$).',
-    refs: ['thm-2.7'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.7' },
+    ],
   },
   {
     id: 'l3.2',
@@ -950,7 +998,9 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To bound the largest pairwise coprime subset of an interval $[L, R]$: (1) assign every composite to a prime $\\le \\lfloor\\sqrt{R}\\rfloor$ via Theorem 2.4 to get upper bound $\\pi(\\sqrt{R}) + (\\text{primes in } [L, R])$; (2) achieve equality by taking prime powers $p^{k_p} \\in [L, R]$ (or $p\\cdot q_p$ with distinct unused primes $q_p < L$).',
-    refs: ['thm-2.4'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.4' },
+    ],
   },
   {
     id: 'l3.3',
@@ -1004,7 +1054,9 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a problem asserts that several linear combinations of primes are all prime, immediately test parity (mod $2$) and mod $3$! Because $3$ is the only prime divisible by $3$, any linear combination forced to be $0 \\pmod{3}$ collapses to the exact constant $3$ and pins the smallest element.',
-    refs: ['thm-1.3', 'l1.1'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.3' },
+    ],
   },
   {
     id: 'l3.4',
@@ -1069,7 +1121,11 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
       'Central binomial coefficients $\\binom{2m+1}{m}$ act as natural sieves: they absorb every prime in $(m + 1, 2m + 1]$ at once while staying bounded by $4^m$; the key engine behind Erdős’s elementary proof of Bertrand’s Postulate!',
     pitfall:
       'Never use $\\binom{2m}{m}$ instead of $\\binom{2m+1}{m}$ for this exact $4^n$ induction: $\\binom{2m}{m} < 4^m$ does not split symmetrically into two equal middle terms without losing the tight factor of $2$, whereas $\\binom{2m+1}{m} = \\binom{2m+1}{m+1}$ cleanly gives $2\\binom{2m+1}{m} < 2^{2m+1}$!',
-    refs: ['lem-2.6', 'thm-2.9', 'thm-2.13', 'ch6/l3.3'],
+    relations: [
+      { kind: 'requires', target: '2/lem-2.6' },
+      { kind: 'requires', target: '2/thm-2.13' },
+      { kind: 'motivates', target: '6/l3.3' },
+    ],
   },
   {
     id: 'l3.5',
@@ -1130,6 +1186,9 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Two IMO-caliber design principles: (1) doubling prime exponents ($a, 2a, 4a, \\dots, 2^{m-1}a$) makes $\\prod \\frac{2e+1}{e+1}$ telescope cleanly to $\\frac{2^m a + 1}{a + 1}$; (2) by Theorem 2.9, you always have an unlimited supply of fresh primes coprime to $n_0$ so multiplicative ratios stack freely.',
-    refs: ['thm-2.9', 'thm-2.13'],
+    relations: [
+      { kind: 'requires', target: '2/thm-2.13' },
+      { kind: 'requires', target: '2/thm-2.9' },
+    ],
   },
 ];

@@ -53,7 +53,6 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       'Well-Ordering is the engine of minimal-counterexample (infinite descent) proofs: to show $P(n)$ holds for all $n$, assume the failure set $S$ is nonempty and contradict the existence of $m = \\min S$.',
     pitfall:
       'Always verify TWO hypotheses before invoking WOP: (1) $S$ is nonempty, and (2) $S$ is bounded below in $\\mathbb{Z}$ (or contained in $\\mathbb{Z}_{\\ge 0}$).',
-    refs: ['thm-1.2', 'thm-1.3', 'thm-1.7'],
   },
   {
     id: 'thm-1.2',
@@ -109,7 +108,10 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Strong induction is your default tool whenever a problem splits $n$ into smaller pieces $a, b < n$ (prime factorization, Euclidean descent, Fibonacci bounds).',
-    refs: ['def-1.1', 'thm-1.3'],
+    relations: [
+      { kind: 'requires', target: '1/def-1.1' },
+      { kind: 'motivates', target: '1/thm-1.3' },
+    ],
   },
   {
     id: 'thm-1.3',
@@ -163,7 +165,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       'The remainder is ALWAYS nonnegative ($0 \\le r < |b|$), even when $a < 0$ or $b < 0$. This canonically partitions $\\mathbb{Z}$ into $|b|$ residue classes.',
     pitfall:
       'Negative dividends trap careless solvers: $-23 = 5(-5) + 2$ (NOT $5(-4) - 3$), and $-23 = (-7)(4) + 5$ since $0 \\le 5 < |-7| = 7$.',
-    refs: ['def-1.1', 'l1.1'],
+    relations: [{ kind: 'requires', target: '1/def-1.1' }],
   },
   {
     id: 'def-1.4',
@@ -208,7 +210,6 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Never write $a / b$ when you mean $a \\mid b$. Translating $a \\mid b$ into $b = ac$ turns divisibility logic into elementary algebra.',
-    refs: ['thm-1.5', 'def-1.6'],
   },
   {
     id: 'thm-1.5',
@@ -257,7 +258,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       'To bound $\\gcd(f(n), g(n))$, use Linearity (g) to eliminate $n$ into a nonzero constant $K$, then apply Size Bound (f) to conclude $d \\mid K$ so $d \\le |K|$.',
     pitfall:
       'In Size Bound (f), you MUST verify $b \\neq 0$! If $b = 0$, then $a \\mid 0$ imposes no upper bound on $|a|$.',
-    refs: ['def-1.4', 'lem-1.19', 'l1.2'],
+    relations: [{ kind: 'requires', target: '1/def-1.4' }],
   },
   {
     id: 'def-1.6',
@@ -307,7 +308,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       'Whenever a theorem says "if $a_1,\\dots,a_k$ each divide $N$, then $a_1\\cdots a_k \\mid N$", check that the $a_i$ are PAIRWISE coprime, not merely mutually coprime.',
     pitfall:
       'For $(6,10,15)$, $30$ is divisible by $6, 10, 15$ even though $6\\cdot 10\\cdot 15 = 900 \\nmid 30$.',
-    refs: ['thm-1.7', 'thm-1.8'],
+    relations: [{ kind: 'requires', target: '1/def-1.4' }],
   },
   {
     id: 'thm-1.7',
@@ -368,7 +369,10 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Bézout turns $\\gcd(a,b)$ from an inequality ("largest") into an algebraic equation $ax + by = d$, immediately unlocking Euclid\'s Lemma and every ideal proof.',
-    refs: ['def-1.1', 'thm-1.8', 'thm-1.15'],
+    relations: [
+      { kind: 'requires', target: '1/def-1.1' },
+      { kind: 'requires', target: '1/def-1.6' },
+    ],
   },
   {
     id: 'thm-1.8',
@@ -426,7 +430,10 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       'Master two instant reflexes: (1) write $a = du, b = dv$ with $\\gcd(u,v)=1$; (2) to prove $\\gcd(A,B)=1$, exhibit $Ax + By = 1$ explicitly.',
     pitfall:
       'Never cancel a factor from $a \\mid bc$ without checking $\\gcd(a,b) = 1$: e.g., $6 \\mid 4\\cdot 3$ gives neither $6 \\mid 4$ nor $6 \\mid 3$.',
-    refs: ['thm-1.7', 'lem-1.16', 'l2.13'],
+    relations: [
+      { kind: 'requires', target: '1/def-1.6' },
+      { kind: 'requires', target: '1/thm-1.7' },
+    ],
   },
   {
     id: 'lem-1.9',
@@ -469,7 +476,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The most-used computational identity in Chapter 1: $\\gcd(a, b) = \\gcd(a - kb, b)$ works for ANY integer $k \\in \\mathbb{Z}$, allowing instant symbolic cancellation of variables.',
-    refs: ['thm-1.5', 'thm-1.10', 'lem-1.19'],
+    relations: [{ kind: 'requires', target: '1/thm-1.5' }],
   },
   {
     id: 'thm-1.10',
@@ -531,7 +538,10 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Every square-carving step $a = qb + r$ preserves the greatest common tile size $\\gcd(a,b)$; tracking the 3-column Extended Euclid table computes $ax + by = d$ cleanly.',
-    refs: ['lem-1.9', 'thm-1.7', 'thm-1.12', 'l1.5'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.7' },
+      { kind: 'requires', target: '1/lem-1.9' },
+    ],
   },
   {
     id: 'thm-1.11',
@@ -581,7 +591,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       'Setting $a = du, b = dv$ with $\\gcd(u,v)=1$ simultaneously turns $\\gcd(a,b)=d$ and $\\operatorname{lcm}(a,b)=duv$ into clean multiplicative variables.',
     pitfall:
       'Do NOT generalize $\\gcd\\cdot\\operatorname{lcm} = abc$ to three integers! For $(2, 2, 2)$, $\\gcd\\cdot\\operatorname{lcm} = 2\\cdot 2 = 4 \\neq 8$.',
-    refs: ['thm-1.8', 'we-1.23', 'l1.4'],
+    relations: [{ kind: 'requires', target: '1/thm-1.8' }],
   },
   {
     id: 'thm-1.12',
@@ -646,7 +656,10 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       'Every linear Diophantine line has step vector $(+b/d, -a/d)$, and the nonnegative solution count is ALWAYS $\\lfloor c\'/(a\'b\') \\rfloor$ or $\\lfloor c\'/(a\'b\') \\rfloor + 1$ when $c \\ge 0$.',
     pitfall:
       'The interval-length count requires $c \\ge 0$: if $c < 0$ with $a, b > 0$, the interval is empty ($N_{\\ge 0} = 0$), whereas $\\lfloor c\'/(a\'b\') \\rfloor < 0$.',
-    refs: ['thm-1.7', 'thm-1.10', 'thm-1.13', 'we-1.20', 'l1.5'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.7' },
+      { kind: 'requires', target: '1/thm-1.10' },
+    ],
   },
   {
     id: 'thm-1.13',
@@ -711,7 +724,10 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The Frobenius Symmetry Law $n \\leftrightarrow (ab-a-b)-n$ is a 3-line proof of BOTH the threshold $ab-a-b$ AND the exact count $\\frac{(a-1)(b-1)}{2}$, and shows up verbatim in ISI/CMI combinatorics & coin problems.',
-    refs: ['thm-1.12', 'we-1.26', 'l2.10'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.12' },
+      { kind: 'appliesTo', target: '1/we-1.26' },
+    ],
   },
   {
     id: 'thm-1.15',
@@ -778,7 +794,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Recognizing that a subset of $\\mathbb{Z}$ is closed under subtraction instantly collapses it to $d\\mathbb{Z}$; a clean shortcut on ISI UGB 2021 Q2 (`L2.8`) and CMI 2016 A7 (`L2.3`).',
-    refs: ['thm-1.7', 'l2.3', 'l2.8'],
+    relations: [{ kind: 'requires', target: '1/thm-1.7' }],
   },
   {
     id: 'lem-1.16',
@@ -836,7 +852,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Coprime-Factor Elimination $\\gcd(xz, y) = \\gcd(z, y)$ when $\\gcd(x,y)=1$ is the secret razor behind exponential, Fibonacci, and polynomial GCD reductions.',
-    refs: ['thm-1.8', 'lem-1.17', 'lem-1.18', 'l1.3'],
+    relations: [{ kind: 'requires', target: '1/thm-1.8' }],
   },
   {
     id: 'lem-1.17',
@@ -889,7 +905,11 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       'Whenever $\\gcd$ wraps a sequence satisfying an addition-like splitting identity, Euclidean descent transfers directly from the VALUES to the INDICES.',
     pitfall:
       'Do NOT confuse $a^m - 1$ with $a^m + 1$! For plus signs, $\\gcd(a^m + 1, a^n + 1)$ depends on the 2-adic parity of $m/g$ and $n/g$ (see `WE 1.25`).',
-    refs: ['lem-1.16', 'lem-1.18', 'we-1.25', 'l3.2'],
+    relations: [
+      { kind: 'requires', target: '1/lem-1.16' },
+      { kind: 'motivates', target: '1/lem-1.18' },
+      { kind: 'commonlyConfusedWith', target: '1/we-1.25' },
+    ],
   },
   {
     id: 'lem-1.18',
@@ -937,7 +957,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Strong divisibility sequences ($a^m - b^m$, $F_m$, Lucas $U_m$) ALL follow the exact same 3-step template: addition splitting $\\to$ drop multiple $\\to$ strip coprime coefficient.',
-    refs: ['lem-1.16', 'lem-1.17'],
+    relations: [{ kind: 'requires', target: '1/lem-1.16' }],
   },
   {
     id: 'lem-1.19',
@@ -992,7 +1012,12 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       'On any ISI/CMI "maximum possible $\\gcd(P(n), an+b)$" problem (`L2.2`, `L2.5`), evaluate $a^m P(-b/a)$, strip factors of $a$, and exhibit ONE $n$ attaining the divisor!',
     pitfall:
       'Finding $d \\mid R$ only gives an UPPER BOUND. Always verify attainability by finding an integer $n$ with BOTH $d \\mid (an + b)$ and $d \\mid P(n)$ (note: $an + b \\equiv 0 \\pmod{R}$ alone guarantees $R \\mid P(n)$ only when $\\gcd(a, b) = 1$ and all prime factors of $a$ are stripped from $R$)!',
-    refs: ['lem-1.9', 'lem-1.16', 'l1.2', 'l2.2', 'l2.5'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.5' },
+      { kind: 'requires', target: '1/lem-1.9' },
+      { kind: 'requires', target: '1/lem-1.16' },
+      { kind: 'generalizes', target: '1/l1.2' },
+    ],
   },
   {
     id: 'thm-1.20',
@@ -1046,6 +1071,9 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       'Consecutive Fibonacci numbers $(F_{n+2}, F_{n+1})$ are the exact worst-case input for Euclid’s algorithm, guaranteeing $O(\\log b)$ runtime ($\\le 5$ steps per decimal digit).',
     pitfall:
       'Assuming the slowest inputs must have huge quotients: huge quotients shrink remainders rapidly, whereas tiny quotients $q_i = 1$ (Fibonacci pairs) drag the algorithm out the longest!',
-    refs: ['thm-1.10', 'lem-1.18'],
+    relations: [
+      { kind: 'requires', target: '1/thm-1.10' },
+      { kind: 'requires', target: '1/lem-1.18' },
+    ],
   },
 ];

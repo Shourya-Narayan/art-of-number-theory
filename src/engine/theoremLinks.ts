@@ -1,4 +1,5 @@
-import { ALL_PROOF_ITEMS } from '../data/catalogIndex';
+import { ALL_PROOF_ITEMS, findExactProofItem } from '../data/catalogIndex';
+import { getContentId, normalizeContentId, type ContentId } from '../data/contentIdentity';
 import type { ProofSummary } from '../data/types';
 
 export type TheoremLinkSegment =
@@ -10,25 +11,20 @@ export interface TheoremLinkOptions {
   currentChapter?: number;
 }
 
-export function getTheoremItemKey(item: Pick<ProofSummary, 'chapter' | 'id'>): string {
-  return `${item.chapter}/${item.id.toLowerCase()}`;
+export function getTheoremItemKey(item: Pick<ProofSummary, 'chapter' | 'id'>): ContentId {
+  return getContentId(item);
 }
 
-// Strict O(1) exact lookup map (never falls back to chapter default)
-const ITEM_BY_KEY = new Map<string, ProofSummary>();
-// Secondary fallback index: "chapter.num" -> theory/WE/Bridge item (e.g. "2.6" -> lem-2.6)
-const ITEM_BY_DOTTED_NUMBER = new Map<string, ProofSummary>();
+const UNIQUE_ITEM_BY_NUMBER = new Map<string, ProofSummary | undefined>();
 for (const item of ALL_PROOF_ITEMS) {
-  const key = getTheoremItemKey(item);
-  if (!ITEM_BY_KEY.has(key)) ITEM_BY_KEY.set(key, item);
-  const m = item.id.match(/^(?:thm|lem|def|we|bridge)-(\d+\.\d+)$/i);
-  if (m && !ITEM_BY_DOTTED_NUMBER.has(m[1])) {
-    ITEM_BY_DOTTED_NUMBER.set(m[1], item);
-  }
+  const dottedMatch = item.id.match(/^(?:thm|lem|def|we|bridge)-(\d+\.\d+)$/i);
+  if (!dottedMatch) continue;
+  const number = dottedMatch[1];
+  UNIQUE_ITEM_BY_NUMBER.set(number, UNIQUE_ITEM_BY_NUMBER.has(number) ? undefined : item);
 }
 
 function getExactItem(chapter: number, id: string): ProofSummary | undefined {
-  return ITEM_BY_KEY.get(`${chapter}/${id.toLowerCase()}`);
+  return findExactProofItem(chapter, id) ?? undefined;
 }
 
 function prefixFromWord(word: string): string {
@@ -58,7 +54,8 @@ export function resolveNumberedReference(
   if (direct) return direct;
 
   // Fallback if prose wrote e.g. "Theorem 2.6" for "lem-2.6"
-  return ITEM_BY_DOTTED_NUMBER.get(numStr);
+  const uniqueItem = UNIQUE_ITEM_BY_NUMBER.get(numStr);
+  return uniqueItem?.chapter === ch ? uniqueItem : undefined;
 }
 
 interface NamedTargetSpec {
@@ -337,7 +334,9 @@ export function tokenizeTheoremLinks(
   options: TheoremLinkOptions = {}
 ): TheoremLinkSegment[] {
   if (!text) return [];
-  const currentKey = options.currentItemKey ? options.currentItemKey.toLowerCase() : null;
+  const currentKey = options.currentItemKey
+    ? normalizeContentId(options.currentItemKey) ?? options.currentItemKey.trim().toLowerCase()
+    : null;
   const currentChapter = options.currentChapter;
   const cacheKey = `${currentKey ?? ''}|${currentChapter ?? ''}|${text}`;
   const cached = LINK_CACHE.get(cacheKey);

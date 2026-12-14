@@ -1,6 +1,7 @@
 import 'katex/dist/katex.min.css';
 import { BookmarkCheck, LogIn, LogOut, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { getContentId } from '../data/contentIdentity';
 import type { ProofItemData, ProofSummary } from '../data/types';
 import type { ProofProgressDoc } from '../lib/studyStore';
 import { ProgressNotesTab } from './ProgressNotesTab';
@@ -140,7 +141,7 @@ export function NotesDrawer({
           )}
           {(!user || progressState === 'ready') && (
             <ProgressNotesTab
-              key={`${activeItem.chapter}/${activeItem.id}`}
+              key={getContentId(activeItem)}
               activeItem={activeItem}
               uid={user?.uid ?? null}
               profileReady={profileReady}

@@ -45,7 +45,10 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'This is the gold-standard template for Chapter 6: whenever a divisor-sum identity involves only multiplicative pieces, never expand on general $n$; prove multiplicativity via Thm 6.9 and evaluate on $p^k$!',
-    refs: ['def-6.8', 'thm-6.9'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.8' },
+      { kind: 'requires', target: '6/thm-6.9' },
+    ],
   },
   {
     id: 'we-6.18',
@@ -92,7 +95,10 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Note the subtle edge value at $i = 0$: $\\omega(1) = 0 \\implies 2^{\\omega(1)} = 1$, while $\\omega(p^i) = 1 \\implies 2^{\\omega(p^i)} = 2$ for all $i \\ge 1$. Also remember $2^{\\omega(d)} = \\sum_{c \\mid d} \\mu(c)^2 = (|\\mu| * \\mathbf{1})(d)$, giving $\\tau(n^2) = (|\\mu| * \\tau)(n)$.',
-    refs: ['def-6.8', 'thm-6.9', 'def-6.13'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.8' },
+      { kind: 'requires', target: '6/thm-6.9' },
+    ],
   },
   {
     id: 'we-6.19',
@@ -138,7 +144,10 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Always check the degenerate base $n = 1$ separately whenever canceling exponents from $n^A = n^B$: $1^A = 1^B$ holds even when $A \\ne B$!',
-    refs: ['thm-6.2', 'thm-6.3'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.2' },
+      { kind: 'requires', target: '6/thm-6.3' },
+    ],
   },
   {
     id: 'we-6.20',
@@ -189,7 +198,13 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Keep both tools side-by-side: use $p^k$-reduction when $\\mu^2$ or $\\varphi$ appears in quotients, and use Dirichlet ring associativity whenever sums over $\\tau, \\sigma, \\varphi, \\mathbf{1}, \\operatorname{id}$ appear.',
-    refs: ['thm-6.9', 'thm-6.12', 'def-6.13', 'thm-6.16'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.11' },
+      { kind: 'requires', target: '6/def-6.13' },
+      { kind: 'requires', target: '6/thm-6.12' },
+      { kind: 'requires', target: '6/thm-6.16' },
+      { kind: 'requires', target: '6/thm-6.9' },
+    ],
   },
   {
     id: 'we-6.21',
@@ -246,7 +261,10 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any two-prime number $n = p^a q^b$, the count of divisors of $n^2$ below $n$ not dividing $n$ collapses algebraically to $ab$; a great sanity check on the exact formula $\\frac{\\tau(n^2)+1}{2} - \\tau(n)$.',
-    refs: ['thm-6.2', 'thm-6.3'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.2' },
+      { kind: 'requires', target: '6/thm-6.3' },
+    ],
   },
   {
     id: 'we-6.22',
@@ -297,7 +315,11 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Double-counting $\\sum_{k=1}^n \\sum_{d\\mid k} f(d) = \\sum_{d=1}^n f(d)\\lfloor n/d \\rfloor$ is the master summation-swap lemma connecting Chapter 6 divisor sums to Chapter 7 floor identities.',
-    refs: ['thm-6.3', 'l2.8', 'l3.5'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.3' },
+      { kind: 'appliesTo', target: '6/l2.8' },
+      { kind: 'appliesTo', target: '6/l3.5' },
+    ],
   },
   {
     id: 'we-6.23',
@@ -354,7 +376,10 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Two killer techniques in one theorem: (1) track exact $2$-adic valuation $v_2(\\sigma(n))$ to force exponents mod $2$ and $4$; (2) upper-bound $\\sigma(n)/n < \\prod_{p\\mid n} \\frac{p}{p-1}$ to rule out small $\\omega(n)$.',
-    refs: ['def-6.4', 'thm-6.5', 'l1.2'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.4' },
+      { kind: 'appliesTo', target: '6/l1.2' },
+    ],
   },
   {
     id: 'l1.1',
@@ -401,7 +426,10 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Because $\\sigma(n) \\ge n + 1$ for every $n > 1$, solving $\\sigma(n) = K$ is ALWAYS a finite search over $n \\le K - 1$ (with $n = K - 1$ working iff $K - 1$ is prime).',
-    refs: ['thm-6.2', 'l2.6'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.2' },
+      { kind: 'motivates', target: '6/l2.6' },
+    ],
   },
   {
     id: 'l1.2',
@@ -449,7 +477,9 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Contrast the two classic parity theorems side-by-side: $\\tau(n)$ is odd $\\iff n = m^2$, whereas $\\sigma(n)$ is odd $\\iff n = m^2$ or $n = 2m^2$ (because $\\sigma(2^a) = 2^{a+1}-1$ is always odd!).',
-    refs: ['thm-6.3', 'we-6.23'],
+    relations: [
+      { kind: 'commonlyConfusedWith', target: '6/thm-6.3' },
+    ],
   },
   {
     id: 'l1.3',
@@ -536,7 +566,9 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Writing $16^k = 1 + 5t$ turns the mod-$100$ check for $p = 4k + 3$ into a one-line polynomial expansion $(4+20t)(7+40t) = 28 + 100(3t+8t^2)$ with zero casework.',
-    refs: ['thm-6.5'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.5' },
+    ],
   },
   {
     id: 'l1.4',
@@ -580,7 +612,9 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever $p$ is prime and you see $p^2 + c$, immediately test $p^2 \\equiv 1 \\pmod{24}$ for $p \\ge 5$: if a fixed number $d \\mid (1 + c)$ already has $\\tau(d) \\ge K$, strict monotonicity $d \\mid N,\\, d < N \\implies \\tau(N) \\ge \\tau(d) + 1$ kills all $p \\ge 5$ in one line!',
-    refs: ['thm-6.2'],
+    relations: [
+      { kind: 'requires', target: '6/thm-6.2' },
+    ],
   },
   {
     id: 'l1.5',
@@ -633,6 +667,10 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Multiplicative inequalities like $\\varphi(n)\\tau(n) \\ge n$ or $\\sigma(n)/n < \\prod p/(p-1)$ should ALWAYS be written as a product over $p^e \\parallel n$ so you only bound a single two-variable expression in $(p, e)$.',
-    refs: ['def-6.13', 'thm-6.2', 'thm-6.9'],
+    relations: [
+      { kind: 'requires', target: '6/def-6.13' },
+      { kind: 'requires', target: '6/thm-6.2' },
+      { kind: 'requires', target: '6/thm-6.9' },
+    ],
   },
 ];

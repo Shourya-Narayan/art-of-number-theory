@@ -61,7 +61,13 @@ export const CH06_BRIDGES: ProofItemData[] = [
       'Whenever both sides of a divisor-sum identity are multiplicative, collapse the entire proof to a single prime power $n = p^k$ where the divisors are just $1, p, \\dots, p^k$.',
     pitfall:
       'Applying $f(mn) = f(m)f(n)$ when $\\gcd(m, n) > 1$ (e.g., claiming $\\varphi(4) = \\varphi(2)\\varphi(2) = 1$ instead of $2$).',
-    refs: ['def-6.1', 'def-6.8', 'thm-6.9', 'thm-6.12', 'thm-6.15'],
+    relations: [
+      { kind: 'motivates', target: '6/def-6.1' },
+      { kind: 'motivates', target: '6/def-6.8' },
+      { kind: 'motivates', target: '6/thm-6.12' },
+      { kind: 'motivates', target: '6/thm-6.15' },
+      { kind: 'motivates', target: '6/thm-6.9' },
+    ],
   },
   {
     id: 'bridge-6.1',
@@ -123,6 +129,10 @@ export const CH06_BRIDGES: ProofItemData[] = [
       'Think of $\\mu(d)$ as the automated Inclusion-Exclusion sign: $\\sum_{d \\mid n} \\mu(d) = \\varepsilon(n)$ ($1$ if $n = 1$, $0$ if $n > 1$) detects coprimality and provides the exact undo button for any divisor sum $F(n) = \\sum_{d \\mid n} f(d)$.',
     pitfall:
       'Forgetting that $\\mu(d) = 0$ on ALL non-squarefree divisors (like $4, 8, 9, 12, 18$); you only ever need to list the $2^{\\omega(n)}$ squarefree divisors of $n$ when computing a Möbius sum!',
-    refs: ['def-6.13', 'lem-6.14', 'thm-6.15'],
+    relations: [
+      { kind: 'motivates', target: '6/def-6.13' },
+      { kind: 'motivates', target: '6/lem-6.14' },
+      { kind: 'motivates', target: '6/thm-6.15' },
+    ],
   },
 ];

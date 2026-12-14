@@ -42,7 +42,7 @@ export const LiveModeToggle = memo(function LiveModeToggle({
       >
         <button
           type="button"
-          className={`tool-btn ${liveViewMode === 'visual' ? 'active' : ''}`}
+          className={`tool-btn focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] ${liveViewMode === 'visual' ? 'active' : ''}`}
           onClick={() => onSelectViewMode('visual')}
           title="Interactive HTML5 Canvas Visual Proof (A)"
         >
@@ -51,7 +51,7 @@ export const LiveModeToggle = memo(function LiveModeToggle({
         </button>
         <button
           type="button"
-          className={`tool-btn ${liveViewMode === 'algebraic' ? 'active' : ''}`}
+          className={`tool-btn focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] ${liveViewMode === 'algebraic' ? 'active' : ''}`}
           onClick={() => onSelectViewMode('algebraic')}
           title="Formal Algebraic Proof Whiteboard (A)"
         >
@@ -60,7 +60,7 @@ export const LiveModeToggle = memo(function LiveModeToggle({
         </button>
         <button
           type="button"
-          className={`tool-btn hide-phone ${liveViewMode === 'split' ? 'active' : ''}`}
+          className={`tool-btn hide-phone focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] ${liveViewMode === 'split' ? 'active' : ''}`}
           onClick={() => onSelectViewMode('split')}
           title="Side-by-Side Canvas + Formal Derivation (A)"
         >
@@ -73,10 +73,11 @@ export const LiveModeToggle = memo(function LiveModeToggle({
             <button
               type="button"
               id="visualDepsToggleBtn"
-              className={`tool-btn ${depsPopoverOpen ? 'active' : ''}`}
+              className={`tool-btn focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] ${depsPopoverOpen ? 'active' : ''}`}
               onClick={onToggleDepsPopover}
               aria-expanded={depsPopoverOpen}
-              title="Show Depends On / Used By mini-graph for this visual proof"
+              aria-controls={depsPopoverOpen ? 'visualDepsPopover' : undefined}
+              title="Show proof map: prerequisites, uses, and optional connections"
             >
               <GitBranch size={13} />
               <span>Map</span>
@@ -86,8 +87,19 @@ export const LiveModeToggle = memo(function LiveModeToggle({
       </div>
 
       {depsPopoverOpen && canShowMap && (
-        <div id="visualDepsPopover" className="visual-deps-popover">
-          <Suspense fallback={<p role="status">Loading…</p>}>
+        <div
+          id="visualDepsPopover"
+          className="visual-deps-popover"
+          role="region"
+          aria-label={`Proof map for ${activeItem.badge}`}
+        >
+          <Suspense
+            fallback={
+              <p role="status" className="px-4 py-3 text-[12px] text-[var(--muted)]">
+                Loading…
+              </p>
+            }
+          >
             <ProofDependencyGraph
               item={activeItem}
               onNavigate={(target) => {
