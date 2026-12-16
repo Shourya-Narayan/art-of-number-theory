@@ -1,4 +1,10 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
+import {
+  computeStageBox,
+  createPlotFrame,
+  drawPillBar,
+  drawPlotGridAndAxes,
+} from '../../engine/canvasUi';
 import { computeDivisorInvolutionGrid } from '../../engine/math/models/ch02';
 import {
   dotPoint,
@@ -97,55 +103,45 @@ export const divisorInvolutionProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Top selector pills for exponent b
-    const pillW = 64;
-    const pillH = 24;
-    const rowW = B_PRESETS.length * pillW + (B_PRESETS.length - 1) * 8 + 70;
-    const pxStart = layout.leftCx - rowW / 2;
-    const presetY = layout.safeTop + 2;
-    handLabel(ctx, `Exp b (3^b):`, pxStart + 32, presetY + pillH / 2, {
-      size: 13,
-      color: pal.muted,
-    });
-    B_PRESETS.forEach((bVal, idx) => {
-      const bx = pxStart + 72 + idx * (pillW + 8);
-      const isCur = b === bVal;
-      roughRoundRect(ctx, bx, presetY, pillW, pillH, 8, {
-        fill: isCur ? pal.blueSoft : pal.cardBg,
-        stroke: isCur ? pal.blue : pal.cardBorder,
-        lw: isCur ? 2 : 1.2,
-        seed: 22010 + idx * 17,
-      });
-      handLabel(ctx, `b = ${bVal}`, bx + pillW / 2, presetY + pillH / 2, {
-        size: 12.5,
-        color: isCur ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const bSup = ['¹', '²', '³', '⁴'];
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      B_PRESETS.map((bVal, idx) => ({
         id: `inv-b-${bVal}`,
-        x: bx,
-        y: presetY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: `b=${bVal} (3${bSup[idx]})`,
+        active: b === bVal,
+        tone: 'blue',
         onClick: () => {
           setExtra?.('b', bVal);
           setExtra?.('selX', -1);
           setExtra?.('selY', -1);
         },
-      });
-    });
+      })),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 82, pillH: 24, gap: 8, fontSize: 12, seedBase: 22010, seedStep: 17 }
+    );
 
-    // Lattice bounding box
+    // Lattice bounding box via StageBox + PlotFrame
     const maxCols = 2 * a;
     const maxRows = 2 * b;
-    const gridW = Math.min(layout.leftW - 96, 440);
-    const gridH = Math.min(layout.safeH - 155, 250);
-    const stepX = gridW / Math.max(2, maxCols);
-    const stepY = gridH / Math.max(2, maxRows);
-    const ox = layout.leftCx - gridW / 2 + 12;
-    const oy = layout.leftCy + gridH / 2 + 6;
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 42,
+      bottomPad: 56,
+      sidePad: 40,
+      maxW: 440,
+      maxH: 250,
+      centerShiftX: 10,
+    });
+    const frame = createPlotFrame(stage, { xMin: 0, xMax: maxCols, yMin: 0, yMax: maxRows });
+    const stepX = stage.w / Math.max(2, maxCols);
+    const stepY = stage.h / Math.max(2, maxRows);
+    const ox = stage.x;
+    const oy = stage.bottom;
 
-    const ptX = (x: number) => ox + x * stepX;
-    const ptY = (y: number) => oy - y * stepY;
+    const ptX = frame.toX;
+    const ptY = frame.toY;
 
     // Shaded proper divisor region [0..a] x [0..b]
     const boxNW = a * stepX + 16;
@@ -189,25 +185,20 @@ export const divisorInvolutionProof: ProofModule = {
       });
     }
 
-    // Subtle grid lines
-    for (let x = 0; x <= maxCols; x++) {
-      roughLine(ctx, ptX(x), oy, ptX(x), ptY(maxRows), {
-        stroke: pal.ghost,
-        lw: 0.9,
-        seed: 22200 + x,
-      });
-      handLabel(ctx, `${x}`, ptX(x), oy + 12, { size: 12, color: pal.muted });
-    }
-    for (let y = 0; y <= maxRows; y++) {
-      roughLine(ctx, ox, ptY(y), ptX(maxCols), ptY(y), {
-        stroke: pal.ghost,
-        lw: 0.9,
-        seed: 22240 + y,
-      });
-      handLabel(ctx, `${y}`, ox - 14, ptY(y), { size: 12, color: pal.muted, align: 'right' });
-    }
-    handLabel(ctx, `x=v₂`, ptX(maxCols) + 22, oy, { size: 12.5, color: pal.muted });
-    handLabel(ctx, `y=v₃`, ox - 14, ptY(maxRows) - 16, { size: 12.5, color: pal.muted });
+    // Grid lines, axes, and ticks via PlotFrame helper
+    drawPlotGridAndAxes(ctx, pal, frame, {
+      xTicks: Array.from({ length: maxCols + 1 }, (_, x) => x),
+      yTicks: Array.from({ length: maxRows }, (_, y) => y + 1),
+      xAxisLabel: 'x=v₂',
+      yAxisLabel: 'y=v₃',
+      axisColor: pal.muted,
+      axisLw: 1.4,
+      headSize: 6,
+      axisOverhang: 6,
+      tickFontSize: 12,
+      axisLabelFontSize: 12.5,
+      seedBase: 22200,
+    });
 
     // Separating line d = n: (x - a) ln 2 + (y - b) ln 3 = 0
     if (stepIdx >= 1) {
@@ -301,6 +292,7 @@ export const divisorInvolutionProof: ProofModule = {
         y: cy - 10,
         w: 20,
         h: 20,
+        hoverTag: `cell-${cell.x}-${cell.y}`,
         cursor: 'pointer',
         onClick: () => {
           setExtra?.('selX', cell.x);
@@ -351,7 +343,7 @@ export const divisorInvolutionProof: ProofModule = {
         ctx,
         `● Green (${grid.targetCount} dots): d < n & d ∤ n   (exact = a·b = ${a}·${b})`,
         layout.leftCx,
-        presetY + pillH + 16,
+        pillBot + 16,
         { size: 13, color: pal.green }
       );
     }

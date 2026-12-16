@@ -1,11 +1,11 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeHenselLiftTree } from '../../engine/math/models/ch04';
+import { computeStageBox, drawPillBar } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   handLabel,
   roughArrow,
   roughCircle,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -83,47 +83,33 @@ export const henselLiftingProof: ProofModule = {
     const tree = computeHenselLiftTree(pr.c, pr.p, pr.maxK);
     const prog = easeOutCubic(t);
 
-    // Preset selector pills
-    const pillW = Math.min(118, Math.floor((layout.leftW - 36) / 4));
-    const pillH = 26;
-    const gap = 8;
-    const totalW = HENSEL_PRESETS.length * pillW + (HENSEL_PRESETS.length - 1) * gap;
-    const pillY = layout.safeTop + 6;
-    const pillStartX = layout.leftCx - totalW / 2;
-
-    HENSEL_PRESETS.forEach((item, idx) => {
-      const bx = pillStartX + idx * (pillW + gap);
-      const active = idx === presetIdx;
-      const isSing = item.p === 2;
-      roughRoundRect(ctx, bx, pillY, pillW, pillH, 8, {
-        fill: active ? (isSing ? pal.goldSoft : pal.blueSoft) : pal.cardBg,
-        stroke: active ? (isSing ? pal.gold : pal.blue) : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 26010 + idx * 19,
-      });
-      handLabel(ctx, item.label, bx + pillW / 2, pillY + pillH / 2, {
-        size: 12,
-        color: active ? (isSing ? pal.gold : pal.blue) : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      HENSEL_PRESETS.map((item, idx) => ({
         id: `hensel-preset-${idx}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: item.label,
+        active: idx === presetIdx,
+        tone: (item.p === 2 ? 'gold' : 'blue') as 'gold' | 'blue',
         onClick: () => {
           setExtra?.('presetIdx', idx);
           setExtra?.('selLevel', 0);
           setExtra?.('selRootIdx', 0);
         },
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 118, pillH: 26, gap: 8, fontSize: 12, seedBase: 26010 }
+    );
 
     const visDepth = stepIdx === 0 ? 1 : Math.min(pr.maxK, maxK);
-    const topY = pillY + pillH + 34;
-    const availH = Math.max(170, layout.safeBot - topY - 40);
-    const rowGap = availH / Math.max(1, pr.maxK - 1);
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 34,
+      bottomPad: 40,
+      sidePad: 12,
+    });
+    const topY = stage.y;
+    const rowGap = stage.h / Math.max(1, pr.maxK - 1);
 
     const selLvl = clamp(Math.round(Number(extra?.selLevel ?? 0)), 0, Math.max(0, visDepth - 1));
     const selIdx = clamp(
@@ -147,8 +133,8 @@ export const henselLiftingProof: ProofModule = {
         alpha: activeLayer ? 1 : 0.35,
       });
 
-      const areaX = layout.leftX + 108;
-      const areaW = Math.max(160, layout.leftW - 116);
+      const areaX = stage.x + Math.min(96, stage.w * 0.3);
+      const areaW = Math.max(96, stage.right - areaX - 4);
       const count = Math.max(1, nodes.length);
       nodes.forEach((nd, ni) => {
         const nx = count === 1 ? areaX + areaW * 0.5 : areaX + ((ni + 0.5) / count) * areaW;

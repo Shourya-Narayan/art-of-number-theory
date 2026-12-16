@@ -1,6 +1,12 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computePolyDivOrbit } from '../../engine/math/models/ch10';
 import {
+  circleOrbitPoint,
+  computeStageBox,
+  drawModularWheel,
+  drawPillBar,
+} from '../../engine/canvasUi';
+import {
   dotPoint,
   drawSummaryCard,
   handLabel,
@@ -81,77 +87,68 @@ export const polyDivOrbitProof: ProofModule = {
     const orb = computePolyDivOrbit(k, d);
     const prog = easeOutCubic(t);
 
-    // Top row clickable cycle length k=2..5 + gap d=1..3 pills
-    const pillY = layout.safeTop + 6;
+    const compactBar = layout.leftW < 470;
     const kPills = [2, 3, 4, 5];
-    const kPillW = 68;
     const dPills = [1, 2, 3];
-    const dPillW = 48;
-    const totalW = kPills.length * (kPillW + 6) + 14 + dPills.length * (dPillW + 6) - 6;
-    const startX = layout.leftCx - totalW / 2;
+    const kCenterOffset = compactBar ? -Math.min(72, layout.leftW * 0.19) : -90;
+    const dCenterOffset = compactBar ? Math.min(118, layout.leftW * 0.27) : 135;
 
-    kPills.forEach((kv, idx) => {
-      const bx = startX + idx * (kPillW + 6);
-      const active = k === kv;
-      const validK = kv <= 2;
-      roughRoundRect(ctx, bx, pillY, kPillW, 24, 8, {
-        fill: active ? (validK ? pal.greenSoft : pal.redSoft) : pal.cardBg,
-        stroke: active ? (validK ? pal.green : pal.red) : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 29010 + idx * 13,
-      });
-      handLabel(ctx, `k=${kv} ${validK ? '✓' : '✗'}`, bx + kPillW / 2, pillY + 12, {
-        size: 12,
-        color: active ? (validK ? pal.green : pal.red) : pal.muted,
-      });
-      registerRegion({
+    const kBar = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      kPills.map((kv) => ({
         id: `poly-k-${kv}`,
-        x: bx,
-        y: pillY,
-        w: kPillW,
-        h: 24,
-        cursor: 'pointer',
+        label: `k=${kv} ${kv <= 2 ? '✓' : '✗'}`,
+        active: k === kv,
+        tone: (kv <= 2 ? 'green' : 'red') as 'green' | 'red',
         onClick: () => setParam?.(kv),
-      });
-    });
+      })),
+      registerRegion,
+      {
+        pillW: compactBar ? 54 : 68,
+        gap: 6,
+        fontSize: compactBar ? 11 : 12,
+        centerX: layout.leftCx + kCenterOffset,
+        seedBase: 29010,
+        seedStep: 13,
+      }
+    );
 
-    const dStartX = startX + kPills.length * (kPillW + 6) + 14;
-    dPills.forEach((dv, idx) => {
-      const bx = dStartX + idx * (dPillW + 6);
-      const active = d === dv;
-      roughRoundRect(ctx, bx, pillY, dPillW, 24, 8, {
-        fill: active ? pal.goldSoft : pal.cardBg,
-        stroke: active ? pal.gold : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 29110 + idx * 17,
-      });
-      handLabel(ctx, `d=${dv}`, bx + dPillW / 2, pillY + 12, {
-        size: 12,
-        color: active ? pal.gold : pal.muted,
-      });
-      registerRegion({
+    const dBar = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      dPills.map((dv) => ({
         id: `poly-d-${dv}`,
-        x: bx,
-        y: pillY,
-        w: dPillW,
-        h: 24,
-        cursor: 'pointer',
+        label: `d=${dv}`,
+        active: d === dv,
+        tone: 'gold' as const,
         onClick: () => setExtra?.('d', dv),
-      });
-    });
+      })),
+      registerRegion,
+      {
+        y: compactBar ? kBar.bottomY + 6 : kBar.y,
+        pillW: 48,
+        gap: 6,
+        fontSize: compactBar ? 11 : 12,
+        centerX: compactBar ? layout.leftCx : layout.leftCx + dCenterOffset,
+        seedBase: 29110,
+      }
+    );
 
-    // Upper region: Cyclic Divisibility Ring
-    const topSpace = pillY + 42;
+    const topSpace = dBar.bottomY + 14;
     const lowerBandH = 112;
-    const ringH = Math.max(150, layout.safeBot - topSpace - lowerBandH - 18);
-    const cx = layout.leftCx;
-    const cy = topSpace + ringH * 0.5;
+    const stage = computeStageBox(layout, {
+      topY: topSpace,
+      bottomPad: lowerBandH + 18,
+    });
+    const cx = stage.cx;
+    const cy = stage.cy;
+    const ringH = stage.h;
     const R = Math.min(layout.leftW * 0.28, ringH * 0.4, 96);
 
-    const nodeXY = (idx: number): [number, number] => {
-      const ang = -Math.PI / 2 + (idx / k) * Math.PI * 2;
-      return [cx + Math.cos(ang) * R, cy + Math.sin(ang) * R];
-    };
+    const nodeXY = (idx: number): [number, number] => circleOrbitPoint(cx, cy, R, idx, k);
 
     roughCircle(ctx, cx, cy, R, {
       stroke: hoverTag === 'chain' ? pal.blue : pal.ghost,
@@ -203,20 +200,33 @@ export const polyDivOrbitProof: ProofModule = {
     }
 
     // Orbit nodes a_1..a_k
-    for (let i = 0; i < k; i++) {
-      const [nx, ny] = nodeXY(i);
-      const collides = stepIdx >= 2 && !orb.realizable && (i === 0 || i === 2);
-      roughCircle(ctx, nx, ny, 19, {
-        fill: collides ? pal.redSoft : i === 0 ? pal.goldSoft : pal.cardBg,
-        stroke: collides ? pal.red : i === 0 ? pal.gold : pal.blue,
-        lw: collides ? 2.6 : 2,
-        seed: 29300 + i * 17,
-      });
-      handLabel(ctx, `a${i + 1}`, nx, ny, {
-        size: 15,
-        color: collides ? pal.red : pal.ink,
-      });
-    }
+    drawModularWheel(
+      ctx,
+      pal,
+      Array.from({ length: k }, (_, i) => {
+        const collides = stepIdx >= 2 && !orb.realizable && (i === 0 || i === 2);
+        return {
+          id: `poly-node-${i}`,
+          slot: i,
+          label: `a${i + 1}`,
+          fill: collides ? pal.redSoft : i === 0 ? pal.goldSoft : pal.cardBg,
+          stroke: collides ? pal.red : i === 0 ? pal.gold : pal.blue,
+          labelColor: collides ? pal.red : pal.ink,
+          lw: collides ? 2.6 : 2,
+        };
+      }),
+      registerRegion,
+      {
+        cx,
+        cy,
+        radius: R,
+        slotCount: k,
+        showRing: false,
+        nodeRadius: 19,
+        fontSize: 15,
+        seedBase: 29200,
+      }
+    );
 
     handLabel(
       ctx,

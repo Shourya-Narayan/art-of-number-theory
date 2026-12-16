@@ -1,3 +1,4 @@
+import { computeGridLayout, drawCellGrid, drawPillBar, type GridCellSpec } from '../../engine/canvasUi';
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeBeattyPartition } from '../../engine/math/models/ch07';
 import {
@@ -83,56 +84,51 @@ export const beattyPartitionProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Strip length presets
-    const pillW = 64;
-    const gapP = 8;
-    const pillY = layout.safeTop + 6;
-    const pStart = layout.leftCx - ((BEATTY_PRESETS.length * (pillW + gapP)) - gapP) / 2;
-    BEATTY_PRESETS.forEach((nVal, idx) => {
-      const bx = pStart + idx * (pillW + gapP);
-      const active = N === nVal;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? pal.greenSoft : pal.cardBg,
-        stroke: active ? pal.green : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 20010 + idx * 17,
-      });
-      handLabel(ctx, `N = ${nVal}`, bx + pillW / 2, pillY + 12, {
-        size: 13,
-        color: active ? pal.green : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      BEATTY_PRESETS.map((nVal) => ({
         id: `beatty-n-${nVal}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
+        label: `N = ${nVal}`,
+        active: N === nVal,
+        tone: 'green',
         onClick: () => setParam?.(nVal),
-      });
+      })),
+      registerRegion,
+      { pillW: 64, gap: 8, fontSize: 13, seedBase: 20010 }
+    );
+
+    const grid = computeGridLayout(layout, 2, N, {
+      topY: pillBot + 36,
+      bottomPad: 24,
+      sidePad: 18,
+      maxCellW: 42,
+      maxCellH: 48,
+      minCellW: 8,
+      minCellH: 32,
+      gapX: N > 12 ? 3 : 5,
+      gapY: layout.safeH < 320 ? 64 : 88,
     });
-
-    const stripW = Math.min(layout.leftW - 36, 560);
-    const gap = 5;
-    const cellW = (stripW - (N - 1) * gap) / N;
-    const cellH = clamp(cellW * 1.18, 36, 48);
-    const x0 = layout.leftCx - stripW / 2;
-
-    const topY = layout.leftCy - 58;
-    const botY = layout.leftCy + 72;
+    const { gx: x0, gy: topY, cellW, cellH, gapX: gap, gapY, totalW: stripW } = grid;
+    const botY = topY + cellH + gapY;
+    const numFontSize = Math.min(N > 14 ? 17 : 20, Math.max(9, cellW * 0.72));
 
     handLabel(
       ctx,
       `Irrational Partition: α = φ, β = φ²  (1/φ + 1/φ² = 1  ⇒  ZERO gaps, ZERO collisions)`,
       layout.leftCx,
-      topY - 38,
+      topY - 36,
       {
-        size: 16,
+        size: layout.leftW < 340 ? 12 : 16,
         color: pal.green,
         halo: pal.halo,
       }
     );
 
     const revealTop = stepIdx === 0 ? prog * N : N;
+    const goldenSpecs: GridCellSpec[] = [];
+    const goldenHachures: Array<{ cx: number; stroke: string; alpha: number; i: number }> = [];
     beatty.goldenCells.forEach((cell, i) => {
       const cx = x0 + i * (cellW + gap);
       const isA = cell.owner === 'A';
@@ -154,43 +150,31 @@ export const beattyPartitionProof: ProofModule = {
           hoverTag === 'coll' ||
           hoverTag === 'gap');
 
-      const fill = !showCell ? pal.cardBg : isA ? pal.blueSoft : pal.goldSoft;
       const stroke = !showCell ? pal.ghost : isA ? pal.blue : pal.gold;
-
-      roughRoundRect(ctx, cx, topY, cellW, cellH, 6, {
-        fill,
-        stroke,
+      goldenSpecs.push({
+        id: `beatty-gold-${cell.k}`,
+        row: 0,
+        col: i,
+        label: `${cell.k}`,
+        tone: showCell ? (isA ? 'blue' : 'gold') : undefined,
+        fill: !showCell ? pal.cardBg : undefined,
+        stroke: !showCell ? pal.ghost : undefined,
+        labelColor: !showCell ? pal.muted : undefined,
         lw: isSpot ? 2.8 : showCell ? 1.9 : 1.1,
         alpha: isDim ? 0.25 : 1,
-        seed: 20100 + i * 23,
       });
 
       if (showCell) {
-        hachureRect(ctx, cx + 2, topY + 2, cellW - 4, cellH - 4, {
-          stroke,
-          gap: 9,
-          alpha: isDim ? 0.08 : 0.22,
-          seed: 20200 + i * 17,
-        });
-      }
-
-      handLabel(ctx, `${cell.k}`, cx + cellW / 2, topY + cellH / 2 + 1, {
-        size: N > 14 ? 17 : 20,
-        color: !showCell ? pal.muted : isA ? pal.blue : pal.gold,
-        halo: pal.halo,
-        alpha: isDim ? 0.3 : 1,
-      });
-
-      if (showCell) {
+        goldenHachures.push({ cx, stroke, alpha: isDim ? 0.08 : 0.2, i });
         if (isA) {
           handLabel(ctx, `a${cell.nIndex}`, cx + cellW / 2, topY - 14, {
-            size: 13,
+            size: layout.leftW < 340 ? 10 : 13,
             color: pal.blue,
             alpha: isDim ? 0.25 : 0.9,
           });
         } else {
-          handLabel(ctx, `b${cell.nIndex}`, cx + cellW / 2, topY + cellH + 15, {
-            size: 13,
+          handLabel(ctx, `b${cell.nIndex}`, cx + cellW / 2, topY + cellH + 14, {
+            size: layout.leftW < 340 ? 10 : 13,
             color: pal.gold,
             alpha: isDim ? 0.25 : 0.9,
           });
@@ -198,7 +182,23 @@ export const beattyPartitionProof: ProofModule = {
       }
     });
 
-    roughLine(ctx, x0, layout.leftCy + 14, x0 + stripW, layout.leftCy + 14, {
+    drawCellGrid(ctx, pal, grid, goldenSpecs, registerRegion, {
+      inset: 0,
+      radius: 6,
+      fontSize: numFontSize,
+      seedBase: 20100,
+    });
+    for (const h of goldenHachures) {
+      hachureRect(ctx, h.cx + 2, topY + 2, Math.max(0, cellW - 4), Math.max(0, cellH - 4), {
+        stroke: h.stroke,
+        gap: 9,
+        alpha: h.alpha,
+        seed: 20200 + h.i * 17,
+      });
+    }
+
+    const dividerY = topY + cellH + gapY * 0.44;
+    roughLine(ctx, x0, dividerY, x0 + stripW, dividerY, {
       stroke: pal.ghost,
       lw: 1.4,
       dash: [6, 5],
@@ -210,35 +210,20 @@ export const beattyPartitionProof: ProofModule = {
       ctx,
       `Rational Trap: α = 3/2, β = 3  (2/3 + 1/3 = 1  ⇒  Collisions 3ℤ & Gaps 2 mod 3!)`,
       layout.leftCx,
-      botY - 28,
+      botY - 22,
       {
-        size: 16,
+        size: layout.leftW < 340 ? 12 : 16,
         color: pal.red,
         halo: pal.halo,
         alpha: ratAlpha,
       }
     );
 
+    const solidRationalSpecs: GridCellSpec[] = [];
     beatty.rationalCells.forEach((cell, i) => {
       const cx = x0 + i * (cellW + gap);
       const isColl = cell.status === 'collision';
       const isGap = cell.status === 'gap';
-
-      let fill = pal.blueSoft;
-      let stroke = pal.blue;
-      let textCol = pal.blue;
-      let dash: number[] | undefined;
-
-      if (isColl) {
-        fill = pal.redSoft;
-        stroke = pal.red;
-        textCol = pal.red;
-      } else if (isGap) {
-        fill = 'transparent';
-        stroke = pal.violet;
-        textCol = pal.muted;
-        dash = [4, 4];
-      }
 
       const spotColl = hoverTag === 'coll' && isColl;
       const spotGap = hoverTag === 'gap' && isGap;
@@ -250,38 +235,53 @@ export const beattyPartitionProof: ProofModule = {
 
       const alpha = ratAlpha * (dimBot ? 0.22 : 1);
 
-      roughRoundRect(ctx, cx, botY, cellW, cellH, 6, {
-        fill,
-        stroke,
-        lw: spotColl || spotGap || isColl ? 2.6 : 1.5,
-        dash,
-        alpha,
-        seed: 20500 + i * 29,
-        doubleStroke: isColl,
-      });
-
-      handLabel(ctx, `${cell.k}`, cx + cellW / 2, botY + cellH / 2 + 1, {
-        size: N > 14 ? 17 : 20,
-        color: textCol,
-        halo: pal.halo,
-        alpha,
-      });
-
-      if (isColl) {
-        handLabel(ctx, `×2!`, cx + cellW / 2, botY + cellH + 15, {
-          size: 13,
-          color: pal.red,
+      if (isGap) {
+        roughRoundRect(ctx, cx, botY, cellW, cellH, 6, {
+          fill: 'transparent',
+          stroke: pal.violet,
+          lw: spotGap ? 2.6 : 1.5,
+          dash: [4, 4],
+          alpha,
+          seed: 20500 + i * 29,
+        });
+        handLabel(ctx, `${cell.k}`, cx + cellW / 2, botY + cellH / 2 + 1, {
+          size: numFontSize,
+          color: pal.muted,
           halo: pal.halo,
           alpha,
         });
-      } else if (isGap) {
-        handLabel(ctx, `∅`, cx + cellW / 2, botY + cellH + 15, {
+        handLabel(ctx, `∅`, cx + cellW / 2, botY + cellH + 14, {
           size: 14,
           color: pal.violet,
           halo: pal.halo,
           alpha,
         });
+      } else {
+        solidRationalSpecs.push({
+          id: `beatty-rat-${cell.k}`,
+          row: 1,
+          col: i,
+          label: `${cell.k}`,
+          tone: isColl ? 'red' : 'blue',
+          lw: spotColl || isColl ? 2.6 : 1.5,
+          alpha,
+        });
+        if (isColl) {
+          handLabel(ctx, `×2!`, cx + cellW / 2, botY + cellH + 14, {
+            size: layout.leftW < 340 ? 10 : 13,
+            color: pal.red,
+            halo: pal.halo,
+            alpha,
+          });
+        }
       }
+    });
+
+    drawCellGrid(ctx, pal, grid, solidRationalSpecs, registerRegion, {
+      inset: 0,
+      radius: 6,
+      fontSize: numFontSize,
+      seedBase: 20500,
     });
 
     const summary: SummaryLine[] = [

@@ -3,11 +3,13 @@ import {
   buildContentIdentityIndex,
   findContentItemByContentId,
   findExactContentItem,
+  getContentId,
   isValidChapterNumber,
   normalizeLocalId,
   resolveLegacyRef,
   resolveLegacyRefIndex,
   toContentId,
+  type ContentId,
   type LegacyRefResolution,
 } from './contentIdentity';
 import type { ChapterMeta, ProofSummary } from './types';
@@ -28,20 +30,31 @@ export const CHAPTER_METAS: ChapterMeta[] = [
 ];
 
 export const ALL_PROOF_ITEMS = atlasEntries;
-export const ITEMS_BY_CHAPTER: Record<number, ProofSummary[]> = Object.fromEntries(
-  CHAPTER_METAS.map((ch) => [ch.number, atlasEntries.filter((item) => item.chapter === ch.number)])
-);
-export const LIVE_PROOF_ITEMS = atlasEntries.filter((item) => item.mode === 'live');
 
-export const CATALOG_IDENTITY_INDEX = buildContentIdentityIndex(atlasEntries);
-
-const FIRST_LIVE_BY_CHAPTER = new Map<number, ProofSummary>();
-
-for (const item of atlasEntries) {
-  if (item.mode === 'live' && !FIRST_LIVE_BY_CHAPTER.has(item.chapter)) {
-    FIRST_LIVE_BY_CHAPTER.set(item.chapter, item);
-  }
+const itemsByChapterInit: Record<number, ProofSummary[]> = {};
+for (const ch of CHAPTER_METAS) {
+  itemsByChapterInit[ch.number] = [];
 }
+const liveProofItemsInit: ProofSummary[] = [];
+const FIRST_LIVE_BY_CHAPTER = new Map<number, ProofSummary>();
+export const CATALOG_INDEX_BY_CONTENT_ID = new Map<ContentId, number>();
+
+for (let i = 0; i < atlasEntries.length; i++) {
+  const item = atlasEntries[i];
+  const bucket = itemsByChapterInit[item.chapter];
+  if (bucket) bucket.push(item);
+  if (item.mode === 'live') {
+    liveProofItemsInit.push(item);
+    if (!FIRST_LIVE_BY_CHAPTER.has(item.chapter)) {
+      FIRST_LIVE_BY_CHAPTER.set(item.chapter, item);
+    }
+  }
+  CATALOG_INDEX_BY_CONTENT_ID.set(getContentId(item), i);
+}
+
+export const ITEMS_BY_CHAPTER: Record<number, ProofSummary[]> = itemsByChapterInit;
+export const LIVE_PROOF_ITEMS: ProofSummary[] = liveProofItemsInit;
+export const CATALOG_IDENTITY_INDEX = buildContentIdentityIndex(atlasEntries);
 
 export function findExactProofItem(chapter: number, id: string): ProofSummary | null {
   return findExactContentItem(CATALOG_IDENTITY_INDEX, chapter, id);

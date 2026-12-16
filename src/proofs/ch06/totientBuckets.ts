@@ -1,5 +1,6 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeTotientBuckets } from '../../engine/math/models/ch06';
+import { computeGridLayout, drawCellGrid, drawPillBar, type GridCellSpec } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   handLabel,
@@ -66,81 +67,85 @@ export const totientBucketsProof: ProofModule = {
     const bk = computeTotientBuckets(n);
     const prog = easeOutCubic(t);
 
-    // Top pills
-    const pillW = 62;
-    const gap = 7;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((BUCKET_NS.length * (pillW + gap)) - gap) / 2;
-    BUCKET_NS.forEach((val, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = idx === pIdx;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? pal.blueSoft : pal.cardBg,
-        stroke: active ? pal.blue : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 32010 + idx * 17,
-      });
-      handLabel(ctx, `n = ${val}`, bx + pillW / 2, pillY + 12, {
-        size: 13,
-        color: active ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      BUCKET_NS.map((val, idx) => ({
         id: `totient-n-${val}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
+        label: `n = ${val}`,
+        active: idx === pIdx,
+        tone: 'blue' as const,
         onClick: () => {
           setParam?.(idx);
           setExtra?.('selBucketIdx', -1);
         },
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 62, gap: 7, fontSize: 13, seedBase: 32010 }
+    );
 
     const bCount = bk.buckets.length;
     const rawSel = Math.round(Number(extra?.selBucketIdx ?? -1));
     const selB = rawSel >= 0 && rawSel < bCount ? rawSel : -1;
 
     // Raw fraction strip at top: 1/n .. n/n colored by reduced denominator bucket
-    const stripY = pillY + 38;
-    const stripW = Math.min(layout.leftW - 24, 520);
-    const cellW = stripW / n;
-    const sx0 = layout.leftCx - stripW / 2;
+    const stripTop = pillBot + 8;
+    const stripGrid = computeGridLayout(layout, 1, n, {
+      topY: stripTop,
+      bottomPad: Math.max(0, layout.safeBot - (stripTop + 34)),
+      sidePad: 12,
+      maxCellW: 520 / n,
+      maxCellH: 34,
+      minCellW: 10,
+    });
     const bucketColors = [pal.blue, pal.gold, pal.green, pal.violet, pal.red, pal.accent];
 
     const denomToBucketIdx = new Map<number, number>();
     bk.buckets.forEach((b, bi) => denomToBucketIdx.set(b.d, bi));
 
+    const stripCells: GridCellSpec[] = [];
     for (let k = 1; k <= n; k++) {
-      const rx = sx0 + (k - 1) * cellW + 1.5;
-      const cw = Math.max(16, cellW - 3);
       const bucketObj = bk.buckets.find((b) => b.fractions.some((f) => f.rawNum === k))!;
       const bi = denomToBucketIdx.get(bucketObj.d) ?? 0;
       const col = stepIdx >= 1 ? bucketColors[bi % bucketColors.length] : pal.blue;
       const isDim = selB >= 0 && bi !== selB;
 
-      roughRoundRect(ctx, rx, stripY, cw, 34, 5, {
+      stripCells.push({
+        id: `totient-raw-${k}`,
+        row: 0,
+        col: k - 1,
+        label: `${k}/${n}`,
         fill: pal.cardBg,
         stroke: col,
+        labelColor: col,
         lw: bi === selB ? 2.5 : 1.4,
         alpha: isDim ? 0.25 : 1,
-        seed: 32200 + k * 13,
-      });
-      handLabel(ctx, `${k}/${n}`, rx + cw / 2, stripY + 17, {
-        size: n > 14 ? 9 : 11,
-        color: col,
-        alpha: isDim ? 0.25 : 1,
+        onClick: () => setExtra?.('selBucketIdx', selB === bi ? -1 : bi),
       });
     }
 
+    drawCellGrid(ctx, pal, stripGrid, stripCells, registerRegion, {
+      inset: 1.5,
+      radius: 5,
+      fontSize: stripGrid.cellW < 20 ? 8 : n > 14 ? 9 : 11,
+      seedBase: 32200,
+    });
+
     // Denominator buckets below
-    const bTop = stripY + 56;
-    const bAvailW = Math.min(layout.leftW - 24, 530);
-    const bGap = 8;
-    const bw = Math.floor((bAvailW - (bCount - 1) * bGap) / bCount);
-    const bxStart = layout.leftCx - (bCount * bw + (bCount - 1) * bGap) / 2;
-    const maxBHeight = Math.max(120, layout.safeBot - bTop - 44);
+    const bucketGrid = computeGridLayout(layout, 1, bCount, {
+      topY: stripGrid.gy + stripGrid.totalH + 20,
+      bottomPad: 44,
+      sidePad: 12,
+      gapX: 8,
+      maxCellW: 530 / bCount,
+      minCellH: 100,
+    });
+    const bTop = bucketGrid.gy;
+    const bw = bucketGrid.cellW;
+    const bGap = bucketGrid.gapX;
+    const bxStart = bucketGrid.gx;
+    const maxBHeight = bucketGrid.cellH;
 
     bk.buckets.forEach((b, bi) => {
       const bx = bxStart + bi * (bw + bGap);

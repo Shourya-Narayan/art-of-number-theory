@@ -1,11 +1,16 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computePellLadder } from '../../engine/math/models/ch11';
-import { drawPillBar } from '../../engine/canvasUi';
+import {
+  computeStageBox,
+  createPlotFrame,
+  drawLegendRow,
+  drawPillBar,
+  drawPlotGridAndAxes,
+} from '../../engine/canvasUi';
 import {
   dotPoint,
   drawSummaryCard,
   handLabel,
-  roughArrow,
   roughCurvedArrow,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
@@ -88,7 +93,7 @@ export const pellHyperbolaProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Clickable power m pills
-    const { y: pillY } = drawPillBar(
+    const { bottomY: pillBot } = drawPillBar(
       ctx,
       pal,
       layout,
@@ -111,21 +116,30 @@ export const pellHyperbolaProof: ProofModule = {
     const mapX = (x: number) => Math.log1p(Math.max(0, x) * kScale) / Math.log1p(maxX * kScale);
     const mapY = (y: number) => Math.log1p(Math.max(0, y) * kScale) / Math.log1p(maxY * kScale);
 
-    const plotW = Math.min(layout.leftW - 94, 460);
-    const plotH = Math.min(layout.safeH - 118, 305);
-    const ox = layout.leftCx - plotW / 2 + 12;
-    const oy = Math.max(pillY + 54 + plotH, layout.leftCy + plotH / 2 + 16);
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 30,
+      bottomPad: 40,
+      sidePad: 46,
+      maxW: 460,
+      maxH: 305,
+      centerShiftX: 10,
+    });
+    const frame = createPlotFrame(stage, { xMin: 0, xMax: 1, yMin: 0, yMax: 1 });
+    const toXY = (x: number, y: number): [number, number] => frame.toXY(mapX(x), mapY(y));
 
-    const toXY = (x: number, y: number): [number, number] => [
-      ox + mapX(x) * plotW,
-      oy - mapY(y) * plotH,
-    ];
-
-    // Axes
-    roughArrow(ctx, ox - 8, oy, ox + plotW + 14, oy, { stroke: pal.ink, lw: 2.1, headSize: 8, seed: 22100 });
-    roughArrow(ctx, ox, oy + 8, ox, oy - plotH - 14, { stroke: pal.ink, lw: 2.1, headSize: 8, seed: 22110 });
-    handLabel(ctx, `x`, ox + plotW + 22, oy, { size: 19, color: pal.ink });
-    handLabel(ctx, `y`, ox, oy - plotH - 22, { size: 19, color: pal.ink });
+    // Grid & axes
+    drawPlotGridAndAxes(ctx, pal, frame, {
+      xTicks: [0.25, 0.5, 0.75, 1],
+      yTicks: [0.25, 0.5, 0.75, 1],
+      showTicks: false,
+      xAxisLabel: 'x',
+      yAxisLabel: 'y',
+      axisColor: pal.ink,
+      axisLw: 2.1,
+      headSize: 8,
+      axisOverhang: 10,
+      seedBase: 22100,
+    });
 
     // Asymptote x = sqrt(2) * y
     ctx.save();
@@ -182,18 +196,31 @@ export const pellHyperbolaProof: ProofModule = {
       }
       ctx.stroke();
       ctx.restore();
-    };
+    }
+
+    drawLegendRow(
+      ctx,
+      pal,
+      [
+        { label: 'x²−2y² = +1', tone: 'blue', swatch: 'line' },
+        { label: 'x²−2y² = −1', tone: 'red', swatch: 'line' },
+        { label: 'αᵐ hop', tone: 'violet', swatch: 'dot' },
+      ],
+      stage.cx,
+      Math.min(layout.safeBot - 12, stage.bottom + 24),
+      { fontSize: 12, maxWidth: layout.leftW - 24, seedBase: 22800 }
+    );;
 
     drawHyperbola(true, pal.blue);
     drawHyperbola(false, pal.red);
 
     // Branch equation labels
-    handLabel(ctx, `x²−2y² = +1`, ox + plotW * 0.78, oy - plotH * 0.24, {
+    handLabel(ctx, `x²−2y² = +1`, frame.toX(0.78), frame.toY(0.24), {
       size: 17,
       color: pal.blue,
       halo: pal.halo,
     });
-    handLabel(ctx, `x²−2y² = −1`, ox + plotW * 0.28, oy - plotH * 0.76, {
+    handLabel(ctx, `x²−2y² = −1`, frame.toX(0.28), frame.toY(0.76), {
       size: 17,
       color: pal.red,
       halo: pal.halo,
@@ -261,6 +288,19 @@ export const pellHyperbolaProof: ProofModule = {
       }
       ctx.restore();
     }
+
+    drawLegendRow(
+      ctx,
+      pal,
+      [
+        { label: 'x²−2y² = +1', tone: 'blue', swatch: 'line' },
+        { label: 'x²−2y² = −1', tone: 'red', swatch: 'line' },
+        { label: 'αᵐ hop', tone: 'violet', swatch: 'dot' },
+      ],
+      stage.cx,
+      Math.min(layout.safeBot - 12, stage.bottom + 24),
+      { fontSize: 12, maxWidth: layout.leftW - 24, seedBase: 22800 }
+    );
 
     const summary: SummaryLine[] = [
       { text: `α = 1 + √2  (N(α) = −1)`, color: pal.red, tag: 'neg' },

@@ -328,6 +328,150 @@
         "moodTag",
         "createdAt"
       ]
+    },
+    "LearningEventRecord": {
+      "title": "Learning Event Record",
+      "description": "Append-only telemetry record for study visits, quick checks, practice attempts, and self-ratings.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "integer",
+          "enum": [1],
+          "minimum": 1,
+          "maximum": 1,
+          "description": "Event payload schema version (1)."
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique learning event identifier matching the document ID."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "contentId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 84,
+          "pattern": "^(?:[1-9]|1[0-2])\\/[a-z0-9.\\-]+$",
+          "description": "Canonical curriculum ContentId (<chapter>/<localId>)."
+        },
+        "itemKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Normalized theorem/problem key from toSafeItemKey."
+        },
+        "chapter": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "description": "Chapter number between 1 and 12."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["study_visit", "quick_check", "practice_attempt", "self_rating", "study_time"],
+          "maxLength": 24,
+          "description": "Learning event category."
+        },
+        "occurredAtMs": {
+          "type": "integer",
+          "minimum": 1700000000000,
+          "maximum": 4102444800000,
+          "description": "Client event timestamp in epoch milliseconds."
+        },
+        "durationSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7200,
+          "description": "Foreground seconds since the preceding event in this proof session. A study_time event must add at least one second and carry no action details."
+        },
+        "viewMode": {
+          "type": "string",
+          "enum": ["visual", "algebraic", "split"],
+          "maxLength": 16,
+          "description": "Optional active workspace view mode."
+        },
+        "altSolIdx": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Optional alternative solution index."
+        },
+        "stepsRevealed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "Optional number of revealed proof steps."
+        },
+        "totalSteps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "description": "Optional total number of steps in the proof."
+        },
+        "hintsUsed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Optional count of hints used."
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["solved_independent", "solved_with_hints", "revealed_solution", "skipped"],
+          "maxLength": 24,
+          "description": "Optional practice attempt outcome."
+        },
+        "correct": {
+          "type": "boolean",
+          "description": "Optional quick-check correctness flag."
+        },
+        "isRetry": {
+          "type": "boolean",
+          "description": "Optional flag marking a retry attempt."
+        },
+        "selectedIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Optional zero-based choice index selected in a quick check."
+        },
+        "confidence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "description": "Optional self-rating confidence level (1 to 3)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of event persistence."
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "eventId",
+        "ownerId",
+        "contentId",
+        "itemKey",
+        "chapter",
+        "kind",
+        "occurredAtMs",
+        "durationSec",
+        "createdAt"
+      ],
+      "if": { "properties": { "kind": { "const": "study_time" } } },
+      "then": {
+        "properties": { "durationSec": { "minimum": 1 } },
+        "maxProperties": 10
+      }
     }
   },
   "firestore": {
@@ -350,6 +494,10 @@
     "/users/{userId}/musicTracks/{trackId}": {
       "schema": { "$ref": "#/entities/MusicTrackRecord" },
       "description": "Saved Lyria focus soundtrack prompt history (metadata only)."
+    },
+    "/users/{userId}/learningEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/LearningEventRecord" },
+      "description": "Append-only learner study visits, quick checks, practice attempts, and self-ratings."
     }
   }
 }

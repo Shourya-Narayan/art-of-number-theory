@@ -1,4 +1,10 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
+import {
+  computeGridLayout,
+  computeStageBox,
+  drawCellGrid,
+  drawPillBar,
+} from '../../engine/canvasUi';
 import { computeEuclidPrimorial } from '../../engine/math/models/ch02';
 import {
   drawSummaryCard,
@@ -102,99 +108,99 @@ export const euclidPrimorialProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Preset pills at top
-    const pillW = 114;
-    const pillH = 24;
-    const rowW = EUCLID_PRESETS.length * pillW + (EUCLID_PRESETS.length - 1) * 7;
-    const pxStart = layout.leftCx - rowW / 2;
-    const presetY = layout.safeTop + 2;
-    EUCLID_PRESETS.forEach((pr, idx) => {
-      const bx = pxStart + idx * (pillW + 7);
-      const isCur = isCustom ? pr.custom === 1 : !isCustom && r === pr.count && pr.custom === 0;
-      roughRoundRect(ctx, bx, presetY, pillW, pillH, 8, {
-        fill: isCur ? pal.blueSoft : pal.cardBg,
-        stroke: isCur ? pal.blue : pal.cardBorder,
-        lw: isCur ? 2 : 1.2,
-        seed: 29010 + idx * 17,
-      });
-      handLabel(ctx, pr.label, bx + pillW / 2, presetY + pillH / 2, {
-        size: 11.5,
-        color: isCur ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      EUCLID_PRESETS.map((pr, idx) => ({
         id: `euc-preset-${idx}`,
-        x: bx,
-        y: presetY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pr.label,
+        active: isCustom ? pr.custom === 1 : !isCustom && r === pr.count && pr.custom === 0,
+        tone: 'blue',
         onClick: () => {
           setExtra?.('custom', pr.custom);
           setParam?.(pr.count);
         },
-      });
-    });
+      })),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 114, pillH: 24, gap: 7, fontSize: 11.5, seedBase: 29010, seedStep: 17 }
+    );
 
     // Row 1: Finite prime list tiles + (+1) brick -> N box
-    const topY = presetY + pillH + 22;
-    const chipW = Math.min(44, (layout.leftW - 140) / activePrimes.length);
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 18,
+      bottomPad: 14,
+      sidePad: 24,
+      maxW: 440,
+    });
+    const topY = stage.y;
     const gap = 8;
-    const listTotalW = activePrimes.length * chipW + (activePrimes.length - 1) * gap;
     const shiftBrickW = 46;
-    const machineW = listTotalW + gap + shiftBrickW;
-    const startX = layout.leftCx - machineW / 2;
+    const boxY = topY + 8;
+    const boxH = 38;
+    const primeGrid = computeGridLayout(layout, 1, activePrimes.length, {
+      topY: boxY,
+      bottomPad: Math.max(0, layout.safeBot - (boxY + boxH)),
+      sidePad: 48,
+      maxCellW: 44,
+      maxCellH: boxH,
+      minCellW: 20,
+      gapX: gap,
+      centerShiftX: -(shiftBrickW + gap) / 2,
+    });
 
     handLabel(ctx, `Assumed Finite Prime List {${activePrimes.join(', ')}}`, layout.leftCx, topY - 8, {
       size: 14,
       color: pal.muted,
     });
 
-    const boxY = topY + 8;
-    const boxH = 38;
-    activePrimes.forEach((pr, idx) => {
-      const x = startX + idx * (chipW + gap);
-      const dim = Boolean(hoverTag && hoverTag !== 'build' && hoverTag !== 'rem' && hoverTag !== 'sub');
-      roughRoundRect(ctx, x, boxY, chipW, boxH, 7, {
-        fill: pal.blueSoft,
-        stroke: pal.blue,
+    const dimPrime = Boolean(hoverTag && hoverTag !== 'build' && hoverTag !== 'rem' && hoverTag !== 'sub');
+    drawCellGrid(
+      ctx,
+      pal,
+      primeGrid,
+      activePrimes.map((pr, idx) => ({
+        id: `euc-prime-${pr}`,
+        row: 0,
+        col: idx,
+        label: `${pr}`,
+        tone: 'blue',
         lw: hoverTag === 'build' ? 2.6 : 1.7,
-        alpha: dim ? 0.35 : 1,
-        seed: 29100 + idx * 19,
+        alpha: dimPrime ? 0.35 : 1,
+      })),
+      registerRegion,
+      { inset: 0, radius: 7, fontSize: 17, seedBase: 29100 }
+    );
+    for (let idx = 0; idx < activePrimes.length - 1; idx++) {
+      const [c1x, c1y] = primeGrid.cellCenter(0, idx);
+      handLabel(ctx, '·', c1x + primeGrid.cellW / 2 + primeGrid.gapX / 2, c1y, {
+        size: 18,
+        color: pal.muted,
       });
-      handLabel(ctx, `${pr}`, x + chipW / 2, boxY + boxH / 2, {
-        size: 17,
-        color: pal.blue,
-        alpha: dim ? 0.4 : 1,
-      });
-      if (idx < activePrimes.length - 1) {
-        handLabel(ctx, '·', x + chipW + gap / 2, boxY + boxH / 2, {
-          size: 18,
-          color: pal.muted,
-        });
-      }
-    });
+    }
 
     // + 1 shift block
-    const plusX = startX + listTotalW + gap;
+    const plusX = primeGrid.gx + primeGrid.totalW + gap;
     const shiftAlpha = stepIdx === 0 ? prog : 1;
-    roughRoundRect(ctx, plusX, boxY, shiftBrickW, boxH, 7, {
+    roughRoundRect(ctx, plusX, primeGrid.gy, shiftBrickW, primeGrid.cellH, 7, {
       fill: pal.goldSoft,
       stroke: pal.gold,
       lw: 2.1,
       alpha: shiftAlpha,
       seed: 29200,
     });
-    handLabel(ctx, '+ 1', plusX + shiftBrickW / 2, boxY + boxH / 2, {
+    handLabel(ctx, '+ 1', plusX + shiftBrickW / 2, primeGrid.gy + primeGrid.cellH / 2, {
       size: 17,
       color: pal.gold,
       alpha: shiftAlpha,
     });
 
     // N output banner
-    const nBoxY = boxY + boxH + 22;
-    const nBoxW = Math.min(layout.leftW - 60, 420);
+    const nBoxY = primeGrid.gy + primeGrid.cellH + 22;
+    const nBoxW = Math.min(stage.w, 420);
     const nBoxX = layout.leftCx - nBoxW / 2;
     const nBoxH = 44;
-    roughArrow(ctx, layout.leftCx, boxY + boxH + 2, layout.leftCx, nBoxY - 2, {
+    roughArrow(ctx, layout.leftCx, primeGrid.gy + primeGrid.cellH + 2, layout.leftCx, nBoxY - 2, {
       stroke: pal.gold,
       lw: 2,
       headSize: 8,
@@ -218,37 +224,42 @@ export const euclidPrimorialProof: ProofModule = {
     if (stepIdx >= 1) {
       const remY = nBoxY + nBoxH + 20;
       const remP = stepIdx === 1 ? prog : 1;
-      const cardW = clamp((nBoxW - (activePrimes.length - 1) * 6) / activePrimes.length, 46, 82);
-      const remRowW = activePrimes.length * cardW + (activePrimes.length - 1) * 6;
-      const rxStart = layout.leftCx - remRowW / 2;
+      const remGrid = computeGridLayout(layout, 1, activePrimes.length, {
+        topY: remY + 8,
+        bottomPad: Math.max(0, layout.safeBot - (remY + 52)),
+        sidePad: 24,
+        maxCellW: 82,
+        maxCellH: 44,
+        minCellW: 28,
+        gapX: 6,
+      });
 
-      handLabel(ctx, `Divide N = ${info.shifted} by each listed prime:`, layout.leftCx, remY - 4, {
+      handLabel(ctx, `Divide N = ${info.shifted} by each listed prime:`, layout.leftCx, remGrid.gy - 12, {
         size: 13.5,
         color: pal.blue,
         alpha: remP,
       });
 
-      info.remainders.forEach((rm, idx) => {
-        const cx = rxStart + idx * (cardW + 6);
-        const cy = remY + 8;
-        roughRoundRect(ctx, cx, cy, cardW, 44, 6, {
+      drawCellGrid(
+        ctx,
+        pal,
+        remGrid,
+        info.remainders.map((rm, idx) => ({
+          id: `euc-rem-${rm.p}`,
+          row: 0,
+          col: idx,
+          label: `mod ${rm.p}`,
+          subLabel: `R = ${rm.rem}`,
           fill: pal.cardBg,
           stroke: hoverTag === 'rem' ? pal.blue : pal.cardBorder,
+          labelColor: pal.muted,
+          subLabelColor: pal.red,
           lw: hoverTag === 'rem' ? 2.4 : 1.4,
           alpha: remP,
-          seed: 29400 + idx * 23,
-        });
-        handLabel(ctx, `mod ${rm.p}`, cx + cardW / 2, cy + 14, {
-          size: 12,
-          color: pal.muted,
-          alpha: remP,
-        });
-        handLabel(ctx, `R = ${rm.rem}`, cx + cardW / 2, cy + 31, {
-          size: 14.5,
-          color: pal.red,
-          alpha: remP,
-        });
-      });
+        })),
+        registerRegion,
+        { inset: 0, radius: 6, fontSize: 12, subFontSize: 14.5, seedBase: 29400 }
+      );
     }
 
     // Step 2+: Factor split revealing brand-new prime factor(s) q | N

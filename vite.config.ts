@@ -7,8 +7,19 @@ import { atlasEntries } from './src/data/atlasEntries';
 import { atlasSearch } from './src/data/atlasSearch';
 import { pyqMeta } from './src/data/pyqMeta';
 import { createAtlasCompactPlugin } from './scripts/compactCatalogModules';
+import { offlinePackBuild } from './scripts/offlinePackBuild';
 import { formatValidationIssues, validateRepoCurriculum } from './scripts/curriculumValidation';
 import {VitePWA} from 'vite-plugin-pwa';
+
+// Workbox serializes this callback into sw.js. Keep it free of module closures.
+const readDownload = {
+  cachedResponseWillBeUsed: async ({ request, cachedResponse }: {
+    request: Request; cachedResponse?: Response;
+  }) => {
+    const worker = self as typeof self & { readOfflinePack?: (request: Request) => Promise<Response | undefined> };
+    return await worker.readOfflinePack?.(request).catch(() => undefined) ?? cachedResponse ?? null;
+  },
+};
 
 export default defineConfig(({ command }) => {
   const configuredBase = process.env.VITE_BASE_PATH || '/';
@@ -32,6 +43,7 @@ export default defineConfig(({ command }) => {
       }),
       react(),
       tailwindcss(),
+      offlinePackBuild(),
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [
@@ -74,6 +86,7 @@ export default defineConfig(({ command }) => {
           ],
         },
         workbox: {
+          importScripts: command === 'build' ? ['offline-pack-worker.js'] : [],
           maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
           cleanupOutdatedCaches: true,
           navigateFallback: null,
@@ -81,20 +94,21 @@ export default defineConfig(({ command }) => {
             'favicon.{ico,svg}',
             'apple-touch-icon.png',
             'pwa-*.png',
-            'assets/vendor-react-*.js',
-            'assets/vendor-icons-*.js',
+            'offline-pack-worker.js',
+            'registerSW.js',
           ],
           runtimeCaching: [
             {
               urlPattern: ({ request }) => request.mode === 'navigate',
               handler: 'NetworkFirst',
               options: {
-                cacheName: 'html-shell',
+                cacheName: 'aont-html-shell:' + base,
                 networkTimeoutSeconds: 3,
                 expiration: {
                   maxEntries: 5,
                   maxAgeSeconds: 60 * 60 * 24 * 7,
                 },
+                plugins: [readDownload],
                 cacheableResponse: {
                   statuses: [0, 200],
                 },
@@ -102,14 +116,16 @@ export default defineConfig(({ command }) => {
             },
             {
               urlPattern: ({ url }) =>
-                url.pathname.includes('/assets/') && /\.(?:js|css|woff2)$/i.test(url.pathname),
+                url.origin === self.location.origin && !url.searchParams.has('aont-verify') &&
+                url.pathname.includes('/assets/') && /\.(?:js|css|woff2?|ttf)$/i.test(url.pathname),
               handler: 'CacheFirst',
               options: {
-                cacheName: 'app-chunks-and-fonts',
+                cacheName: 'aont-assets:' + base,
                 expiration: {
-                  maxEntries: 180,
+                  maxEntries: 320,
                   maxAgeSeconds: 60 * 60 * 24 * 30,
                 },
+                plugins: [readDownload],
                 cacheableResponse: {
                   statuses: [0, 200],
                 },

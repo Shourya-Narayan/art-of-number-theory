@@ -1,3 +1,10 @@
+import {
+  computeGridLayout,
+  drawCellGrid,
+  drawPillBar,
+  type CanvasTone,
+  type GridCellSpec,
+} from '../../engine/canvasUi';
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeLegendreBaseP } from '../../engine/math/models/ch08';
 import {
@@ -82,52 +89,50 @@ export const legendreKummerProof: ProofModule = {
     const leg = computeLegendreBaseP(n, prime);
     const prog = easeOutCubic(t);
 
-    const pillW = 62;
-    const pillH = 24;
-    const pillY = layout.safeTop + 6;
-    const pillStartX = layout.leftCx - ((LEG_PRIMES.length * (pillW + 8)) - 8) / 2;
-    LEG_PRIMES.forEach((pv, idx) => {
-      const bx = pillStartX + idx * (pillW + 8);
-      const active = idx === pIdx;
-      roughRoundRect(ctx, bx, pillY, pillW, pillH, 8, {
-        fill: active ? pal.blueSoft : pal.cardBg,
-        stroke: active ? pal.blue : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 11020 + idx * 17,
-      });
-      handLabel(ctx, `p = ${pv}`, bx + pillW / 2, pillY + pillH / 2, {
-        size: 14,
-        color: active ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      LEG_PRIMES.map((pv, idx) => ({
         id: `leg-prime-${pv}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: `p = ${pv}`,
+        active: idx === pIdx,
+        tone: 'blue',
         onClick: () => setExtra?.('primeIdx', idx),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 62, gap: 8, fontSize: 14, seedBase: 11020 }
+    );
 
     const numLayers = leg.layers.length;
-    const gridW = Math.min(layout.leftW - 92, 540);
-    const colW = gridW / n;
-    const rowH = clamp(Math.min((layout.safeH - 165) / Math.max(3, numLayers), 42), 26, 42);
-    const gx = layout.leftCx - gridW / 2 + 18;
-    const baseY = layout.leftCy + (numLayers * rowH) / 2 + 14;
+    const compact = layout.leftW < 340;
+    const grid = computeGridLayout(layout, numLayers, n, {
+      topY: pillBot + 24,
+      bottomPad: 36,
+      sidePad: compact ? 40 : 66,
+      centerShiftX: 6,
+      maxCellH: 42,
+      minCellH: 22,
+      minCellW: compact ? 4 : 8,
+      gapX: compact && n > 16 ? 0 : 2,
+      gapY: 4,
+    });
 
     const layerColors = [pal.blue, pal.gold, pal.violet, pal.red, pal.green];
-    const layerSofts = [pal.blueSoft, pal.goldSoft, pal.violetSoft, pal.redSoft, pal.greenSoft];
+    const layerTones: CanvasTone[] = ['blue', 'gold', 'violet', 'red', 'green'];
+    const cells: GridCellSpec[] = [];
+    const hachureTargets: Array<{ x: number; y: number; col: string; alpha: number; seed: number }> = [];
 
     leg.layers.forEach((layer, rIdx) => {
-      const ry = baseY - (rIdx + 1) * rowH;
+      const gridRow = numLayers - 1 - rIdx;
+      const ry = grid.gy + gridRow * (grid.cellH + grid.gapY);
+      const rowCy = grid.cellCenter(gridRow, 0)[1];
       const col = layerColors[rIdx % layerColors.length];
-      const soft = layerSofts[rIdx % layerSofts.length];
+      const tone = layerTones[rIdx % layerTones.length];
 
       if (stepIdx >= 1) {
         const rowSpot = hoverTag === 'rows';
-        roughRoundRect(ctx, gx - 4, ry + 2, gridW + 8, rowH - 4, 6, {
+        roughRoundRect(ctx, grid.gx - 4, ry, grid.totalW + 8, grid.cellH, 6, {
           stroke: col,
           lw: rowSpot ? 2.6 : 1.3,
           dash: [5, 5],
@@ -136,15 +141,15 @@ export const legendreKummerProof: ProofModule = {
         });
       }
 
-      handLabel(ctx, `${prime}^${rIdx + 1}|m`, gx - 12, ry + rowH / 2, {
-        size: 16,
+      handLabel(ctx, `${prime}^${rIdx + 1}|m`, grid.gx - 10, rowCy, {
+        size: compact ? 11 : 16,
         color: col,
         align: 'right',
       });
 
       if (stepIdx >= 1) {
-        handLabel(ctx, `= ${layer.count}`, gx + gridW + 14, ry + rowH / 2, {
-          size: 19,
+        handLabel(ctx, `= ${layer.count}`, grid.gx + grid.totalW + 10, rowCy, {
+          size: compact ? 12 : 19,
           color: col,
           align: 'left',
           alpha: stepIdx === 1 ? prog : 1,
@@ -152,35 +157,60 @@ export const legendreKummerProof: ProofModule = {
       }
 
       for (let m = 1; m <= n; m++) {
-        const cx = gx + (m - 1) * colW;
-        const active = m % layer.power === 0;
-        if (!active) continue;
-
+        if (m % layer.power !== 0) continue;
         const reveal = stepIdx === 0 ? clamp(prog * n - (m - 1) * 0.65, 0, 1) : 1;
         if (reveal <= 0.01) continue;
 
         const colSpot = hoverTag === 'cols';
-        roughRoundRect(ctx, cx + 2, ry + 4, colW - 4, rowH - 8, 4, {
-          fill: soft,
-          stroke: col,
+        cells.push({
+          id: `leg-cell-${rIdx}-${m}`,
+          row: gridRow,
+          col: m - 1,
+          label: '',
+          tone,
           lw: colSpot ? 2.6 : 1.7,
           alpha: reveal,
-          seed: 11300 + rIdx * 97 + m * 13,
         });
-        hachureRect(ctx, cx + 3, ry + 5, colW - 6, rowH - 10, {
-          stroke: col,
-          gap: 7,
-          alpha: 0.28 * reveal,
-          seed: 11500 + rIdx * 61 + m * 7,
-        });
+        if (grid.cellW > 6) {
+          hachureTargets.push({
+            x: grid.gx + (m - 1) * (grid.cellW + grid.gapX) + 2,
+            y: ry + 2,
+            col,
+            alpha: 0.28 * reveal,
+            seed: 11500 + rIdx * 61 + m * 7,
+          });
+        }
       }
     });
 
+    const cellInset = compact && n > 16 ? 0.5 : 2;
+    drawCellGrid(ctx, pal, grid, cells, registerRegion, {
+      inset: cellInset,
+      radius: 4,
+      seedBase: 11300,
+    });
+    for (const h of hachureTargets) {
+      hachureRect(
+        ctx,
+        h.x,
+        h.y,
+        Math.max(0, grid.cellW - cellInset * 2),
+        Math.max(0, grid.cellH - cellInset * 2),
+        {
+          stroke: h.col,
+          gap: 7,
+          alpha: h.alpha,
+          seed: h.seed,
+        }
+      );
+    }
+
+    const baseY = grid.gy + grid.totalH;
     for (let m = 1; m <= n; m++) {
-      const cx = gx + (m - 1) * colW + colW / 2;
-      if (n <= 16 || m % prime === 0 || m === 1) {
+      const [cx] = grid.cellCenter(numLayers - 1, m - 1);
+      if ((!compact && n <= 16) || m % prime === 0 || m === 1) {
         handLabel(ctx, `${m}`, cx, baseY + 16, {
-          size: n > 18 ? 13 : 16,
+          size: compact ? 10 : n > 18 ? 13 : 16,
           color: m % prime === 0 ? pal.ink : pal.muted,
         });
       }

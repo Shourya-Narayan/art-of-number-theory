@@ -1,5 +1,13 @@
-import { lazy, Suspense, type RefObject } from 'react';
+import { Suspense, type RefObject } from 'react';
+import type { ContentId } from '../data/contentIdentity';
 import type { AtlasFilterTag, ProofItemData, ProofSummary } from '../data/types';
+import type {
+  ConfidenceLevel,
+  ItemLearningSummary,
+  LearningEvent,
+} from '../engine/learningHistory';
+import type { GuidedSessionPreset } from '../engine/learningSession';
+import type { CreateCustomGuidedSessionParams } from '../engine/sessionLifecycle';
 import type {
   FloatingIslandConfig,
   FloatingIslandId,
@@ -7,22 +15,25 @@ import type {
   SurfaceThemeId,
 } from '../engine/personalization';
 import type { ProofProgressDoc } from '../lib/studyStore';
+import type { UseProofProgressResult } from '../hooks/useProofProgress';
 import type { ThemeMode } from '../types/proof';
+import { ChunkBoundary, ChunkFallbackNotice, createRetryableLazy } from './ChunkBoundary';
 import { IslandStylePopover } from './IslandStylePopover';
 import { OfflineIndicator } from './OfflineIndicator';
 import type { SettingsTabId } from './SettingsModal';
+import type { LearningHistoryStats } from './settings/AccountTab';
 
-const AtlasDrawer = lazy(() =>
+const AtlasDrawer = createRetryableLazy(() =>
   import('./AtlasDrawer').then((m) => ({ default: m.AtlasDrawer }))
 );
-const NotesDrawer = lazy(() =>
+const NotesDrawer = createRetryableLazy(() =>
   import('./NotesDrawer').then((m) => ({ default: m.NotesDrawer }))
 );
-const SettingsModal = lazy(() =>
+const SettingsModal = createRetryableLazy(() =>
   import('./SettingsModal').then((m) => ({ default: m.SettingsModal }))
 );
 
-interface WorkspaceOverlaysProps {
+export interface WorkspaceOverlaysProps {
   activeItem: ProofItemData;
   activeChapterTab: number;
   notesOpen: boolean;
@@ -41,7 +52,7 @@ interface WorkspaceOverlaysProps {
   theme: ThemeMode;
   toastMsg: string | null;
   onRetryProgress: () => void;
-  onProgressUpdated: (doc: ProofProgressDoc) => void;
+  onProgressUpdated: UseProofProgressResult['handleProgressUpdated'];
   onSelectChapterTab: (ch: number) => void;
   onChangeSearch: (q: string) => void;
   onChangeFilter: (tag: AtlasFilterTag) => void;
@@ -61,6 +72,26 @@ interface WorkspaceOverlaysProps {
   onResetSettings: () => void;
   onSelectSurfaceTheme: (id: SurfaceThemeId) => void;
   onOpenAppearanceSettings: () => void;
+  learningSummaries?: Readonly<Record<ContentId, ItemLearningSummary>>;
+  learningEvents?: readonly LearningEvent[];
+  onRecordConfidence?: (confidence: ConfidenceLevel) => void;
+  learningHistoryStats?: LearningHistoryStats;
+  pendingSyncCount?: number;
+  pendingProgressSyncCount?: number;
+  isSyncingCloud?: boolean;
+  syncBlocked?: boolean;
+  progressSyncError?: boolean;
+  progressSyncLoading?: boolean;
+  onSyncNow?: () => void;
+  onExportLearningHistory?: () => void;
+  onClearLearningHistory?: () => void;
+  guidedSessionActive?: boolean;
+  onStartGuidedSession?: (
+    preset: GuidedSessionPreset,
+    options?: { activeChapter?: number; targetItem?: ProofSummary }
+  ) => void;
+  onStartCustomSession?: (params: CreateCustomGuidedSessionParams) => void;
+  onOpenConceptSearch?: (query: string) => void;
 }
 
 /** Lazy-loaded drawers, settings dialog, snap preview, connectivity badge, and transient toast overlays. */
@@ -103,43 +134,125 @@ export function WorkspaceOverlays({
   onResetSettings,
   onSelectSurfaceTheme,
   onOpenAppearanceSettings,
+  learningSummaries,
+  learningEvents,
+  onRecordConfidence,
+  learningHistoryStats,
+  pendingSyncCount = 0,
+  pendingProgressSyncCount = 0,
+  isSyncingCloud = false,
+  syncBlocked = false,
+  progressSyncError,
+  progressSyncLoading,
+  onSyncNow,
+  onExportLearningHistory,
+  onClearLearningHistory,
+  guidedSessionActive,
+  onStartGuidedSession,
+  onStartCustomSession,
+  onOpenConceptSearch,
 }: WorkspaceOverlaysProps) {
+  const effectiveProgressSyncError = progressSyncError ?? progressState === 'error';
+  const effectiveProgressSyncLoading = progressSyncLoading ?? progressState === 'loading';
+  const effectiveSyncBlocked = Boolean(syncBlocked || learningHistoryStats?.cloudEventsBlocked);
+  const effectiveHistorySyncError = Boolean(learningHistoryStats?.syncError);
+  // App only supplies a sync action to signed-in learners. Stale queue or
+  // error props during sign-out must never re-enable the cloud controls.
+  const isGuestSession = !onSyncNow;
+  const indicatorPendingSyncCount = isGuestSession ? 0 : pendingSyncCount;
+  const indicatorPendingProgressCount = isGuestSession ? 0 : pendingProgressSyncCount;
+  const hasInitialHistorySync =
+    !onSyncNow || !learningHistoryStats ? true : learningHistoryStats.lastSyncedAtMs !== null;
   return (
     <>
       {notesOpen && (
-        <Suspense fallback={<p role="status">Loading…</p>}>
-          <NotesDrawer
-            open={notesOpen}
-            activeItem={activeItem}
-            progressMap={progressMap}
-            progressState={progressState}
-            onRetryProgress={onRetryProgress}
-            onClose={onCloseNotes}
-            onProgressUpdated={onProgressUpdated}
-            onSelectProofItem={onSelectNoteItem}
-          />
-        </Suspense>
+        <ChunkBoundary
+          onReset={NotesDrawer.reset}
+          fallback={({ error, isChunkError, isOffline, retry }) => (
+            <aside
+              id="notesDrawer"
+              aria-label="Notes unavailable"
+              className="mobile-bottom-sheet fixed right-[14px] bottom-[14px] w-[min(440px,calc(100vw-24px))] z-[46] rounded-[16px] border border-[var(--island-border)] p-4 flex flex-col justify-center"
+              style={{
+                top: 'var(--toolbar-bottom)',
+                background: 'var(--drawer-bg)',
+                boxShadow: '0 18px 48px rgba(15, 23, 42, 0.22)',
+              }}
+            >
+              <ChunkFallbackNotice
+                feature="Notes"
+                error={error}
+                isChunkError={isChunkError}
+                isOffline={isOffline}
+                onRetry={retry}
+                onClose={onCloseNotes}
+              />
+            </aside>
+          )}
+        >
+          <Suspense fallback={<p role="status">Loading…</p>}>
+            <NotesDrawer
+              open={notesOpen}
+              activeItem={activeItem}
+              progressMap={progressMap}
+              progressState={progressState}
+              onRetryProgress={onRetryProgress}
+              onClose={onCloseNotes}
+              onProgressUpdated={onProgressUpdated}
+              onSelectProofItem={onSelectNoteItem}
+              learningSummaries={learningSummaries}
+              learningEvents={learningEvents}
+              onRecordConfidence={onRecordConfidence}
+              onStartCustomSession={onStartCustomSession}
+              onOpenConceptSearch={onOpenConceptSearch}
+            />
+          </Suspense>
+        </ChunkBoundary>
       )}
 
       {drawerOpen && (
-        <Suspense fallback={<p role="status">Loading…</p>}>
-          <AtlasDrawer
-            open={drawerOpen}
-            activeChapterTab={activeChapterTab}
-            currentChapter={activeItem.chapter}
-            currentItemId={activeItem.id}
-            searchQuery={searchQuery}
-            filterTag={filterTag}
-            focusOnMount={focusSearchOnMount}
-            searchInputRef={searchInputRef}
-            onClose={onCloseDrawer}
-            onSelectChapterTab={onSelectChapterTab}
-            onChangeSearch={onChangeSearch}
-            onChangeFilter={onChangeFilter}
-            onResetFilters={onResetFilters}
-            onSelectItem={onSelectAtlasItem}
-          />
-        </Suspense>
+        <ChunkBoundary
+          onReset={AtlasDrawer.reset}
+          fallback={({ error, isChunkError, isOffline, retry }) => (
+            <aside
+              id="atlasDrawer"
+              aria-label="Atlas unavailable"
+              className="mobile-bottom-sheet p-4 justify-center"
+            >
+              <ChunkFallbackNotice
+                feature="Atlas"
+                error={error}
+                isChunkError={isChunkError}
+                isOffline={isOffline}
+                onRetry={retry}
+                onClose={onCloseDrawer}
+              />
+            </aside>
+          )}
+        >
+          <Suspense fallback={<p role="status">Loading…</p>}>
+            <AtlasDrawer
+              open={drawerOpen}
+              activeChapterTab={activeChapterTab}
+              currentChapter={activeItem.chapter}
+              currentItemId={activeItem.id}
+              searchQuery={searchQuery}
+              filterTag={filterTag}
+              focusOnMount={focusSearchOnMount}
+              searchInputRef={searchInputRef}
+              learningSummaries={learningSummaries}
+              progressMap={progressMap}
+              activeSessionActive={guidedSessionActive}
+              onStartGuidedSession={onStartGuidedSession}
+              onClose={onCloseDrawer}
+              onSelectChapterTab={onSelectChapterTab}
+              onChangeSearch={onChangeSearch}
+              onChangeFilter={onChangeFilter}
+              onResetFilters={onResetFilters}
+              onSelectItem={onSelectAtlasItem}
+            />
+          </Suspense>
+        </ChunkBoundary>
       )}
 
       {islandSnapSide && (
@@ -169,25 +282,76 @@ export function WorkspaceOverlays({
       )}
 
       {settingsOpen && (
-        <Suspense fallback={null}>
-          <SettingsModal
-            open={settingsOpen}
-            initialTab={settingsTab}
-            onClose={onCloseSettings}
-            settings={personalization}
-            onUpdateSettings={onUpdateSettings}
-            onUpdateIsland={onUpdateIsland}
-            onResetIslandStyle={onResetIslandStyle}
-            onResetAllIslandLayouts={onResetAllIslandLayouts}
-            onPreviewIslandChange={onPreviewIslandChange}
-            onResetSettings={onResetSettings}
-            theme={theme}
-            onSelectSurfaceTheme={onSelectSurfaceTheme}
-          />
-        </Suspense>
+        <ChunkBoundary
+          onReset={SettingsModal.reset}
+          fallback={({ error, isChunkError, isOffline, retry }) => (
+            <div
+              id="settingsModal"
+              className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center sm:p-5"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Settings unavailable"
+            >
+              <div
+                className="fixed inset-0 bg-slate-950/45 dark:bg-black/65 backdrop-blur-[3px]"
+                aria-hidden="true"
+                onClick={onCloseSettings}
+              />
+              <div className="relative z-10 w-full sm:w-[min(92vw,440px)] rounded-t-2xl sm:rounded-2xl border border-[var(--island-border)] bg-[var(--drawer-bg)] p-5 shadow-[0_24px_64px_rgba(15,23,42,0.28)]">
+                <ChunkFallbackNotice
+                  feature="Settings"
+                  error={error}
+                  isChunkError={isChunkError}
+                  isOffline={isOffline}
+                  onRetry={retry}
+                  onClose={onCloseSettings}
+                />
+              </div>
+            </div>
+          )}
+        >
+          <Suspense fallback={null}>
+            <SettingsModal
+              open={settingsOpen}
+              initialTab={settingsTab}
+              onClose={onCloseSettings}
+              settings={personalization}
+              onUpdateSettings={onUpdateSettings}
+              onUpdateIsland={onUpdateIsland}
+              onResetIslandStyle={onResetIslandStyle}
+              onResetAllIslandLayouts={onResetAllIslandLayouts}
+              onPreviewIslandChange={onPreviewIslandChange}
+              onResetSettings={onResetSettings}
+              theme={theme}
+              onSelectSurfaceTheme={onSelectSurfaceTheme}
+              learningHistoryStats={learningHistoryStats}
+              pendingProgressSyncCount={pendingProgressSyncCount}
+              isSyncingCloud={isSyncingCloud}
+              syncBlocked={effectiveSyncBlocked}
+              progressSyncError={effectiveProgressSyncError}
+              progressSyncLoading={effectiveProgressSyncLoading}
+              onSyncNow={onSyncNow}
+              onRetryProgress={onRetryProgress}
+              onExportLearningHistory={onExportLearningHistory}
+              onClearLearningHistory={onClearLearningHistory}
+            />
+          </Suspense>
+        </ChunkBoundary>
       )}
 
-      <OfflineIndicator />
+      <OfflineIndicator
+        pendingSyncCount={indicatorPendingSyncCount}
+        pendingProgressSyncCount={indicatorPendingProgressCount}
+        isSyncing={isGuestSession ? false : isSyncingCloud}
+        syncBlocked={isGuestSession ? false : effectiveSyncBlocked}
+        progressSyncLoading={isGuestSession ? false : effectiveProgressSyncLoading}
+        progressSyncError={isGuestSession ? false : effectiveProgressSyncError}
+        historySyncError={isGuestSession ? false : effectiveHistorySyncError}
+        hasInitialSync={isGuestSession ? true : hasInitialHistorySync}
+        isGuest={isGuestSession}
+        onSyncNow={isGuestSession ? undefined : onSyncNow}
+        onRetryProgress={isGuestSession ? undefined : onRetryProgress}
+      />
 
       {toastMsg && (
         <div className="copy-toast" role="status" aria-live="polite">

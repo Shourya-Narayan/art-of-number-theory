@@ -1,5 +1,6 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeKorseltCheck } from '../../engine/math/models/ch05';
+import { computeStageBox, drawPillBar } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   handLabel,
@@ -87,45 +88,33 @@ export const korseltFilterProof: ProofModule = {
     const res = computeKorseltCheck(n);
     const prog = easeOutCubic(t);
 
-    // Preset pills at top
-    const pillW = Math.min(96, Math.floor((layout.leftW - 44) / KORSELT_CANDIDATES.length));
-    const pillH = 24;
-    const gap = 6;
-    const totalW = KORSELT_CANDIDATES.length * pillW + (KORSELT_CANDIDATES.length - 1) * gap;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - totalW / 2;
-
-    KORSELT_CANDIDATES.forEach((item, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = idx === candIdx;
-      const isCarm = idx < 3;
-      roughRoundRect(ctx, bx, pillY, pillW, pillH, 8, {
-        fill: active ? (isCarm ? pal.greenSoft : pal.redSoft) : pal.cardBg,
-        stroke: active ? (isCarm ? pal.green : pal.red) : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 28010 + idx * 17,
-      });
-      handLabel(ctx, `${item.n}`, bx + pillW / 2, pillY + pillH / 2, {
-        size: 13,
-        color: active ? (isCarm ? pal.green : pal.red) : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      KORSELT_CANDIDATES.map((item, idx) => ({
         id: `korselt-cand-${item.n}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: `${item.n}`,
+        active: idx === candIdx,
+        tone: (idx < 3 ? 'green' : 'red') as 'green' | 'red',
         onClick: () => {
           setParam?.(idx);
           setExtra?.('selFactorIdx', 0);
         },
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 96, gap: 6, fontSize: 13, seedBase: 28010 }
+    );
 
-    const boxW = Math.min(layout.leftW - 40, 440);
-    const topY = pillY + pillH + 22;
-    const cx = layout.leftCx;
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 22,
+      bottomPad: 20,
+      sidePad: 20,
+      maxW: 440,
+    });
+    const boxW = stage.w;
+    const topY = stage.y;
+    const cx = stage.cx;
 
     // Top Header Banner: Prime factorization of n
     const facStr = res.primeChecks

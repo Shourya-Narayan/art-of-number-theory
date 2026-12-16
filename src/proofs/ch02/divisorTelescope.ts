@@ -1,4 +1,9 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
+import {
+  computeGridLayout,
+  computeStageBox,
+  drawPillBar,
+} from '../../engine/canvasUi';
 import { computeDivisorTelescope } from '../../engine/math/models/ch02';
 import {
   drawSummaryCard,
@@ -96,39 +101,31 @@ export const divisorTelescopeProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Preset pills at top
-    const pillW = 104;
-    const pillH = 24;
-    const rowW = IMO98_PRESETS.length * pillW + (IMO98_PRESETS.length - 1) * 7;
-    const pxStart = layout.leftCx - rowW / 2;
-    const presetY = layout.safeTop + 2;
-    IMO98_PRESETS.forEach((pr, idx) => {
-      const bx = pxStart + idx * (pillW + 7);
-      const isCur = tel.k === pr.k;
-      roughRoundRect(ctx, bx, presetY, pillW, pillH, 8, {
-        fill: isCur ? pal.blueSoft : pal.cardBg,
-        stroke: isCur ? pal.blue : pal.cardBorder,
-        lw: isCur ? 2 : 1.2,
-        seed: 35010 + idx * 17,
-      });
-      handLabel(ctx, pr.label, bx + pillW / 2, presetY + pillH / 2, {
-        size: 12,
-        color: isCur ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      IMO98_PRESETS.map((pr) => ({
         id: `imo-preset-${pr.k}`,
-        x: bx,
-        y: presetY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pr.label,
+        active: tel.k === pr.k,
+        tone: 'blue',
         onClick: () => setParam?.(pr.k),
-      });
-    });
+      })),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 104, pillH: 24, gap: 7, fontSize: 12, seedBase: 35010, seedStep: 17 }
+    );
 
     // Band 1: 2-adic Reduction Header Box
-    const stripW = Math.min(layout.leftW - 56, 480);
-    const stripX = layout.leftCx - stripW / 2;
-    const hdrY = presetY + pillH + 18;
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 14,
+      bottomPad: 14,
+      sidePad: 24,
+      maxW: 480,
+    });
+    const stripW = stage.w;
+    const stripX = stage.x;
+    const hdrY = stage.y;
     roughRoundRect(ctx, stripX, hdrY, stripW, 44, 8, {
       fill: pal.blueSoft,
       stroke: hoverTag === 'split' ? pal.blue : pal.cardBorder,
@@ -144,25 +141,33 @@ export const divisorTelescopeProof: ProofModule = {
     );
 
     // Band 2: Binary-Exponent Telescoping Domino Cards for lvl0
-    const cardsY = hdrY + 66;
+    const cardsY = hdrY + 62;
     const mCount = lvl0.factors.length;
-    const cardW = clamp((stripW - (mCount - 1) * 14) / Math.max(1, mCount), 84, 150);
-    const cardH = 82;
-    const totalCardsW = mCount * cardW + (mCount - 1) * 14;
-    const cStartX = layout.leftCx - totalCardsW / 2;
+    const dominoGrid = computeGridLayout(layout, 1, mCount, {
+      topY: cardsY + 8,
+      bottomPad: Math.max(0, layout.safeBot - (cardsY + 92)),
+      sidePad: 24,
+      maxCellW: 150,
+      minCellW: 48,
+      maxCellH: 82,
+      gapX: 14,
+    });
+    const cardW = dominoGrid.cellW;
+    const cardH = dominoGrid.cellH;
+    const cStartX = dominoGrid.gx;
 
     handLabel(
       ctx,
       `First Telescope Block (${mCount} fresh prime${mCount === 1 ? '' : 's'} · doubling exponents):`,
       layout.leftCx,
-      cardsY - 8,
+      dominoGrid.gy - 16,
       { size: 13.5, color: pal.ink }
     );
 
     const blockAlpha = stepIdx >= 1 ? (stepIdx === 1 ? prog : 1) : 0.35;
     lvl0.factors.forEach((f, j) => {
-      const cx = cStartX + j * (cardW + 14);
-      const cy = cardsY + 8;
+      const cx = cStartX + j * (cardW + dominoGrid.gapX);
+      const cy = dominoGrid.gy;
       roughRoundRect(ctx, cx, cy, cardW, cardH, 8, {
         fill: pal.cardBg,
         stroke: hoverTag === 'tele' ? pal.gold : pal.cardBorder,
@@ -179,8 +184,9 @@ export const divisorTelescopeProof: ProofModule = {
       });
 
       // Fraction num / den
-      const fracLineY = cy + 50;
-      roughLine(ctx, cx + 18, fracLineY, cx + cardW - 18, fracLineY, {
+      const fracLineY = cy + cardH * 0.6;
+      const fracPad = Math.min(18, cardW * 0.2);
+      roughLine(ctx, cx + fracPad, fracLineY, cx + cardW - fracPad, fracLineY, {
         stroke: pal.ink,
         lw: 1.8,
         alpha: blockAlpha,
@@ -202,7 +208,7 @@ export const divisorTelescopeProof: ProofModule = {
 
       // Step 2+: Diagonal cancellation slash from prev num -> cur den
       if (stepIdx >= 2 && j < mCount - 1) {
-        const nextCx = cStartX + (j + 1) * (cardW + 14);
+        const nextCx = cStartX + (j + 1) * (cardW + dominoGrid.gapX);
         const strikeProg = stepIdx === 2 ? prog : 1;
         const x1 = cx + cardW * 0.62;
         const y1 = fracLineY - 18;
@@ -225,7 +231,7 @@ export const divisorTelescopeProof: ProofModule = {
       }
 
       if (j < mCount - 1) {
-        handLabel(ctx, '·', cx + cardW + 7, cy + cardH / 2 + 4, {
+        handLabel(ctx, '·', cx + cardW + dominoGrid.gapX / 2, cy + cardH / 2 + 4, {
           size: 18,
           color: pal.muted,
           alpha: blockAlpha,
@@ -234,7 +240,7 @@ export const divisorTelescopeProof: ProofModule = {
     });
 
     // Step 2+: Block Collapse Equation
-    const collapseY = cardsY + cardH + 28;
+    const collapseY = dominoGrid.gy + cardH + 20;
     if (stepIdx >= 2) {
       const colP = stepIdx === 2 ? prog : 1;
       const firstDen = lvl0.factors[0].den;

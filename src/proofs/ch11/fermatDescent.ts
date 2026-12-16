@@ -1,6 +1,6 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeFermatDescentStep } from '../../engine/math/models/ch11';
-import { drawPillBar } from '../../engine/canvasUi';
+import { computeStageBox, drawPillBar } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   handLabel,
@@ -82,7 +82,7 @@ export const fermatDescentProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Top seed pills
-    const { y: pillY } = drawPillBar(
+    const { bottomY: pillBot } = drawPillBar(
       ctx,
       pal,
       layout,
@@ -97,11 +97,19 @@ export const fermatDescentProof: ProofModule = {
       { pillW: 78, gap: 8, seedBase: 32010 },
     );
 
-    const cardW = Math.min(layout.leftW - 44, 420);
-    const cardX = layout.leftCx - cardW / 2;
-    const topY = pillY + 42;
-    const stageH = 56;
-    const stageGap = 24;
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 18,
+      bottomPad: 16,
+      sidePad: 22,
+      maxW: 420,
+    });
+    const cardW = stage.w;
+    const cardX = stage.x;
+    const cx = stage.cx;
+    const topY = stage.y;
+    const compact = stage.h < 340;
+    const stageH = compact ? 42 : 56;
+    const stageGap = compact ? 14 : 24;
 
     // Stage 1 card: Outer Triple (Step 0+)
     roughRoundRect(ctx, cardX, topY, cardW, stageH, 10, {
@@ -110,19 +118,19 @@ export const fermatDescentProof: ProofModule = {
       lw: 1.8,
       seed: 32100,
     });
-    handLabel(ctx, `Outer PPT:  (x₀²)² + (y₀²)² = z₀²`, layout.leftCx, topY + 20, {
-      size: 15,
+    handLabel(ctx, `Outer PPT:  (x₀²)² + (y₀²)² = z₀²`, cx, topY + stageH * 0.35, {
+      size: compact ? 13 : 15,
       color: pal.blue,
     });
-    handLabel(ctx, `y₀ = ${m.y0},  x₀² = 2st = ${m.x0SqHypothetical},  z₀ = ${m.z0}`, layout.leftCx, topY + 41, {
-      size: 13,
+    handLabel(ctx, `y₀ = ${m.y0},  x₀² = 2st = ${m.x0SqHypothetical},  z₀ = ${m.z0}`, cx, topY + stageH * 0.73, {
+      size: compact ? 11 : 13,
       color: pal.muted,
     });
 
     // Stage 2 card: First PPT Parametrization (Step 1+)
     const y2 = topY + stageH + stageGap;
     if (stepIdx >= 1) {
-      roughArrow(ctx, layout.leftCx, topY + stageH + 2, layout.leftCx, y2 - 4, {
+      roughArrow(ctx, cx, topY + stageH + 2, cx, y2 - 4, {
         stroke: pal.violet,
         lw: 2,
         headSize: 7,
@@ -134,12 +142,12 @@ export const fermatDescentProof: ProofModule = {
         lw: 1.8,
         seed: 32200,
       });
-      handLabel(ctx, `Param 1:  x₀² = 2st,  y₀² = s²−t²,  z₀ = s²+t²`, layout.leftCx, y2 + 20, {
-        size: 14,
+      handLabel(ctx, `Param 1:  x₀² = 2st,  y₀² = s²−t²,  z₀ = s²+t²`, cx, y2 + stageH * 0.35, {
+        size: compact ? 12 : 14,
         color: pal.violet,
       });
-      handLabel(ctx, `s = ${m.s} (odd),   t = ${m.t} (even),   gcd(s, t) = 1`, layout.leftCx, y2 + 41, {
-        size: 13,
+      handLabel(ctx, `s = ${m.s} (odd),   t = ${m.t} (even),   gcd(s, t) = 1`, cx, y2 + stageH * 0.73, {
+        size: compact ? 11 : 13,
         color: pal.ink,
       });
     }
@@ -147,7 +155,7 @@ export const fermatDescentProof: ProofModule = {
     // Stage 3 card: Second PPT on y₀² + t² = s² (Step 2+)
     const y3 = y2 + stageH + stageGap;
     if (stepIdx >= 2) {
-      roughArrow(ctx, layout.leftCx, y2 + stageH + 2, layout.leftCx, y3 - 4, {
+      roughArrow(ctx, cx, y2 + stageH + 2, cx, y3 - 4, {
         stroke: pal.gold,
         lw: 2,
         headSize: 7,
@@ -159,18 +167,19 @@ export const fermatDescentProof: ProofModule = {
         lw: 1.8,
         seed: 32300,
       });
-      handLabel(ctx, `Inner PPT t² + y₀² = s²:  p=${m.p}, q=${m.q}`, layout.leftCx, y3 + 20, {
-        size: 14,
+      handLabel(ctx, `Inner PPT t² + y₀² = s²:  p=${m.p}, q=${m.q}`, cx, y3 + stageH * 0.35, {
+        size: compact ? 12 : 14,
         color: pal.gold,
       });
-      handLabel(ctx, `x₀² = 4 p q s  (coprime!) ⇒ MUST force p=□, q=□, s=□`, layout.leftCx, y3 + 41, {
-        size: 13,
+      handLabel(ctx, `x₀² = 4 p q s  (coprime!) ⇒ MUST force p=□, q=□, s=□`, cx, y3 + stageH * 0.73, {
+        size: compact ? 11 : 13,
         color: pal.ink,
       });
     }
 
     // Stage 4: Coprime square gate badges & descent collapse bar
-    const y4 = y3 + stageH + 18;
+    const y4 = y3 + stageH + (compact ? 10 : 18);
+    const gateH = compact ? 30 : 40;
     const gateW = (cardW - 16) / 3;
     const gates: Array<{ label: string; ok: boolean; desc: string }> = [
       { label: `p = ${m.p}`, ok: m.pIsSquare, desc: m.pIsSquare ? `= ${Math.round(Math.sqrt(m.p))}² ✓` : `not □ ✗` },
@@ -179,20 +188,20 @@ export const fermatDescentProof: ProofModule = {
     ];
     gates.forEach((g, k) => {
       const gx = cardX + k * (gateW + 8);
-      roughRoundRect(ctx, gx, y4, gateW, 40, 8, {
+      roughRoundRect(ctx, gx, y4, gateW, gateH, 8, {
         fill: g.ok ? pal.greenSoft : pal.redSoft,
         stroke: g.ok ? pal.green : pal.red,
         lw: 1.6,
         seed: 32400 + k * 19,
       });
-      handLabel(ctx, `${g.label}: ${g.desc}`, gx + gateW / 2, y4 + 20, {
-        size: 12,
+      handLabel(ctx, `${g.label}: ${g.desc}`, gx + gateW / 2, y4 + gateH / 2, {
+        size: compact ? 10 : 12,
         color: g.ok ? pal.green : pal.red,
       });
     });
 
     if (stepIdx >= 3) {
-      const barY = y4 + 52;
+      const barY = y4 + gateH + (compact ? 8 : 12);
       const z0W = cardW * 0.92;
       const z1Ratio = Math.max(0.08, Math.log1p(m.z1UpperBound) / Math.log1p(m.z0));
       const z1W = z0W * z1Ratio * prog;

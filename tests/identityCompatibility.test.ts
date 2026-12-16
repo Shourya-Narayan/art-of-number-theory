@@ -127,6 +127,7 @@ test('current identity and typed-relation audit reproduces exact Stage 1E invent
     brokenLearningAids: [],
     brokenCh12Targets: [],
     brokenPyqTargets: [],
+    brokenConceptTargets: [],
     graphCycles: [],
     forwardRequiresViolations: [],
   });

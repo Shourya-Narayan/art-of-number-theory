@@ -340,7 +340,11 @@ export function tokenizeTheoremLinks(
   const currentChapter = options.currentChapter;
   const cacheKey = `${currentKey ?? ''}|${currentChapter ?? ''}|${text}`;
   const cached = LINK_CACHE.get(cacheKey);
-  if (cached) return cached;
+  if (cached) {
+    LINK_CACHE.delete(cacheKey);
+    LINK_CACHE.set(cacheKey, cached);
+    return cached;
+  }
 
   let spans: MatchSpan[] | null = null;
 

@@ -1,4 +1,11 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
+import {
+  computeGridLayout,
+  computeStageBox,
+  drawCellGrid,
+  drawPillBar,
+  type GridCellSpec,
+} from '../../engine/canvasUi';
 import { computeDigitSumCarry } from '../../engine/math/models/ch03';
 import {
   drawSummaryCard,
@@ -102,128 +109,133 @@ export const digitSumCarryProof: ProofModule = {
     const info = computeDigitSumCarry(c.m, c.n, c.base);
     const prog = easeOutCubic(t);
 
-    // Preset pills at top (2 compact rows if needed, 3 per row for crisp fit)
-    const pillW = 114;
-    const pillH = 22;
-    const presetY = layout.safeTop;
-    CARRY_CASES.forEach((pr, i) => {
-      const row = Math.floor(i / 3);
-      const col = i % 3;
-      const bx = layout.leftCx - (3 * pillW + 14) / 2 + col * (pillW + 7);
-      const by = presetY + row * (pillH + 5);
-      const isCur = idx === i;
-      roughRoundRect(ctx, bx, by, pillW, pillH, 7, {
-        fill: isCur ? pal.blueSoft : pal.cardBg,
-        stroke: isCur ? pal.blue : pal.cardBorder,
-        lw: isCur ? 2 : 1.1,
-        seed: 39010 + i * 17,
-      });
-      handLabel(ctx, pr.label, bx + pillW / 2, by + pillH / 2, {
-        size: 11,
-        color: isCur ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    // Preset pills at top (2 compact rows of 3)
+    const row1 = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      CARRY_CASES.slice(0, 3).map((pr, i) => ({
         id: `dscarry-preset-${i}`,
-        x: bx,
-        y: by,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pr.label,
+        active: idx === i,
+        tone: 'blue',
         onClick: () => setParam?.(i),
-      });
-    });
+      })),
+      registerRegion,
+      { y: layout.safeTop, pillW: 114, pillH: 22, gap: 7, radius: 7, fontSize: 11, seedBase: 39010, seedStep: 17 }
+    );
+    const row2 = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      CARRY_CASES.slice(3).map((pr, i) => ({
+        id: `dscarry-preset-${i + 3}`,
+        label: pr.label,
+        active: idx === i + 3,
+        tone: 'blue',
+        onClick: () => setParam?.(i + 3),
+      })),
+      registerRegion,
+      { y: row1.bottomY + 5, pillW: 114, pillH: 22, gap: 7, radius: 7, fontSize: 11, seedBase: 39061, seedStep: 17 }
+    );
 
     // Columnar Addition Tableau (MSB on left, LSB col 0 on right)
     const colsMsb = [...info.columns].reverse();
     const numCols = colsMsb.length;
-    const cellW = clamp((layout.leftW - 110) / Math.max(4, numCols), 38, 66);
-    const cellH = 38;
-    const gap = 8;
-    const gridW = numCols * cellW + (numCols - 1) * gap;
-    const gridX = layout.leftCx - gridW / 2 + 16;
-    const topGridY = presetY + 66;
+    const stage = computeStageBox(layout, {
+      topY: row2.bottomY + 12,
+      bottomPad: 10,
+      sidePad: 20,
+      maxW: 460,
+    });
+    const gridTop = stage.y + 38;
+    const gridHBudget = Math.max(96, Math.min(144, stage.h - 102));
+    const grid = computeGridLayout(layout, 3, numCols, {
+      topY: gridTop,
+      bottomPad: Math.max(0, layout.safeBot - (gridTop + gridHBudget)),
+      sidePad: 42,
+      maxCellW: 66,
+      maxCellH: 38,
+      minCellW: 22,
+      minCellH: 24,
+      gapX: 8,
+      gapY: 12,
+      centerShiftX: 16,
+    });
 
-    handLabel(ctx, `Columnar Addition in Base b = ${info.base}`, layout.leftCx, topGridY - 12, {
+    const rowYCarry = grid.gy - 28;
+    const rowYSum = grid.gy + 2 * (grid.cellH + grid.gapY);
+    const lineY = rowYSum - grid.gapY / 2;
+
+    handLabel(ctx, `Columnar Addition in Base b = ${info.base}`, layout.leftCx, stage.y + 2, {
       size: 14,
       color: pal.ink,
     });
 
-    const rowYCarry = topGridY + 18;
-    const rowYM = rowYCarry + 34;
-    const rowYN = rowYM + cellH + 6;
-    const lineY = rowYN + cellH + 8;
-    const rowYSum = lineY + 10;
+    handLabel(ctx, `ε:`, grid.gx - 18, rowYCarry + 10, { size: 13.5, color: pal.red, align: 'right' });
+    handLabel(ctx, `m:`, grid.gx - 18, grid.cellCenter(0, 0)[1], { size: 15, color: pal.blue, align: 'right' });
+    handLabel(ctx, `+ n:`, grid.gx - 18, grid.cellCenter(1, 0)[1], { size: 15, color: pal.violet, align: 'right' });
+    handLabel(ctx, `sum:`, grid.gx - 18, grid.cellCenter(2, 0)[1], { size: 15, color: pal.green, align: 'right' });
 
-    handLabel(ctx, `ε:`, gridX - 18, rowYCarry + 10, { size: 13.5, color: pal.red, align: 'right' });
-    handLabel(ctx, `m:`, gridX - 18, rowYM + cellH / 2, { size: 15, color: pal.blue, align: 'right' });
-    handLabel(ctx, `+ n:`, gridX - 18, rowYN + cellH / 2, { size: 15, color: pal.violet, align: 'right' });
-    handLabel(ctx, `sum:`, gridX - 18, rowYSum + cellH / 2, { size: 15, color: pal.green, align: 'right' });
-
+    const digitCells: GridCellSpec[] = [];
     colsMsb.forEach((colObj, posIdx) => {
-      const cx = gridX + posIdx * (cellW + gap);
+      const cx = grid.gx + posIdx * (grid.cellW + grid.gapX);
       const colP = stepIdx === 1 ? prog : 1;
 
       // Incoming carry badge above top row (step 1+)
       if (stepIdx >= 1 && colObj.carryIn === 1) {
-        roughRoundRect(ctx, cx + cellW * 0.25, rowYCarry - 2, cellW * 0.5, 22, 6, {
+        roughRoundRect(ctx, cx + grid.cellW * 0.25, rowYCarry - 2, grid.cellW * 0.5, 20, 6, {
           fill: pal.redSoft,
           stroke: pal.red,
           lw: hoverTag === 'ds-carry' ? 2.4 : 1.7,
           alpha: colP,
           seed: 39100 + posIdx * 19,
         });
-        handLabel(ctx, `+1`, cx + cellW / 2, rowYCarry + 9, {
-          size: 13,
+        handLabel(ctx, `+1`, cx + grid.cellW / 2, rowYCarry + 8, {
+          size: 12.5,
           color: pal.red,
           alpha: colP,
         });
       }
 
-      // Digit boxes for m, n, and sum
-      roughRoundRect(ctx, cx, rowYM, cellW, cellH, 6, {
-        fill: pal.blueSoft,
-        stroke: pal.blue,
-        lw: 1.6,
-        seed: 39200 + posIdx * 13,
-      });
-      handLabel(ctx, `${colObj.dx}`, cx + cellW / 2, rowYM + cellH / 2, {
-        size: 18,
-        color: pal.blue,
-      });
-
-      roughRoundRect(ctx, cx, rowYN, cellW, cellH, 6, {
-        fill: pal.violetSoft,
-        stroke: pal.violet,
-        lw: 1.6,
-        seed: 39300 + posIdx * 13,
-      });
-      handLabel(ctx, `${colObj.dy}`, cx + cellW / 2, rowYN + cellH / 2, {
-        size: 18,
-        color: pal.violet,
-      });
-
-      roughRoundRect(ctx, cx, rowYSum, cellW, cellH, 6, {
-        fill: colObj.carryOut ? pal.goldSoft : pal.greenSoft,
-        stroke: colObj.carryOut ? pal.gold : pal.green,
-        lw: colObj.carryOut && stepIdx >= 1 ? 2.4 : 1.7,
-        seed: 39400 + posIdx * 13,
-      });
-      handLabel(ctx, `${colObj.dz}`, cx + cellW / 2, rowYSum + cellH / 2, {
-        size: 18,
-        color: colObj.carryOut && stepIdx >= 1 ? pal.gold : pal.green,
-      });
+      digitCells.push(
+        {
+          id: `ds-m-${posIdx}`,
+          row: 0,
+          col: posIdx,
+          label: `${colObj.dx}`,
+          tone: 'blue',
+          lw: 1.6,
+        },
+        {
+          id: `ds-n-${posIdx}`,
+          row: 1,
+          col: posIdx,
+          label: `${colObj.dy}`,
+          tone: 'violet',
+          lw: 1.6,
+        },
+        {
+          id: `ds-sum-${posIdx}`,
+          row: 2,
+          col: posIdx,
+          label: `${colObj.dz}`,
+          tone: colObj.carryOut ? 'gold' : 'green',
+          lw: colObj.carryOut && stepIdx >= 1 ? 2.4 : 1.7,
+        }
+      );
 
       // Curved carry arrow leaping from overflow column leftwards into next column
       if (stepIdx >= 1 && colObj.carryOut === 1 && posIdx > 0) {
-        const nextCx = gridX + (posIdx - 1) * (cellW + gap);
+        const nextCx = grid.gx + (posIdx - 1) * (grid.cellW + grid.gapX);
         roughCurvedArrow(
           ctx,
-          cx + cellW * 0.45,
-          rowYM - 2,
-          (cx + nextCx + cellW) / 2,
+          cx + grid.cellW * 0.45,
+          grid.gy - 2,
+          (cx + nextCx + grid.cellW) / 2,
           rowYCarry - 18,
-          nextCx + cellW * 0.55,
-          rowYCarry + 20,
+          nextCx + grid.cellW * 0.55,
+          rowYCarry + 18,
           {
             stroke: pal.red,
             lw: 1.9,
@@ -235,21 +247,28 @@ export const digitSumCarryProof: ProofModule = {
         );
       }
 
-      handLabel(ctx, `b^${colObj.col}`, cx + cellW / 2, rowYSum + cellH + 14, {
+      handLabel(ctx, `b^${colObj.col}`, cx + grid.cellW / 2, rowYSum + grid.cellH + 12, {
         size: 11.5,
         color: pal.muted,
       });
     });
 
+    drawCellGrid(ctx, pal, grid, digitCells, registerRegion, {
+      inset: 0,
+      radius: 6,
+      fontSize: 17.5,
+      seedBase: 39200,
+    });
+
     // Horizontal sum bar
-    roughLine(ctx, gridX - 8, lineY, gridX + gridW + 8, lineY, {
+    roughLine(ctx, grid.gx - 8, lineY, grid.gx + grid.totalW + 8, lineY, {
       stroke: pal.ink,
       lw: 2.1,
       seed: 39600,
     });
 
     // Bottom formula strip depending on step
-    const botY = rowYSum + cellH + 40;
+    const botY = rowYSum + grid.cellH + 28;
     const dropVal = (info.base - 1) * info.carryCount;
     const bannerFill =
       stepIdx >= 3 && info.legendreM !== null

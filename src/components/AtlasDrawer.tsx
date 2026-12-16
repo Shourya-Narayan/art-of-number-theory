@@ -1,26 +1,104 @@
-import { Award, FileText, Search, Sparkles, Star, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  Award,
+  CheckCircle2,
+  Download,
+  FileText,
+  Loader2,
+  Search,
+  Sparkles,
+  Star,
+  Tag,
+  X,
+} from 'lucide-react';
 import { memo, useDeferredValue, useEffect, useMemo, useState, type RefObject } from 'react';
+import { useOfflineChapters } from '../hooks/useOfflineChapters';
 import {
   ALL_PROOF_ITEMS,
   CHAPTER_METAS,
+  findExactProofItem,
   ITEMS_BY_CHAPTER,
   LIVE_PROOF_ITEMS,
 } from '../data/catalogIndex';
+import type { PyqMetaEntry } from '../data/pyqMeta';
+import {
+  CONCEPT_TAXONOMY,
+  searchCatalogByConcept,
+  type ConceptSearchHit,
+  type TriggerRefRow,
+} from '../engine/conceptSearch';
+import { getContentId, type ContentId } from '../data/contentIdentity';
 import { prefetchProof } from '../data/loadProof';
 import type { AtlasFilterTag, ProofSummary } from '../data/types';
-import { groupChapterLearningPath } from '../engine/learningPath';
-import { filterProofItems } from '../engine/mathUtils';
+import type { GuidedSessionPreset } from '../engine/learningSession';
+import type { ItemLearningSummary } from '../engine/learningHistory';
+import {
+  groupChapterLearningPath,
+  recommendStudyTargets,
+  type StudyTargetRecommendation,
+} from '../engine/learningPath';
+import {
+  assessPrerequisiteReadiness,
+  buildMasteryIndex,
+  summarizeChapterMastery,
+  type ManualProgressInput,
+} from '../engine/mastery';
+import { getCatalogProofGraph } from '../engine/proofGraph';
+import {
+  getMasteryDisplayMeta,
+  MASTERY_BADGE_TONE_CLASSES,
+  STUDY_RECOMMENDATION_DISPLAY,
+} from './proofNeighborhoodDisplay';
+
+const FOCUS_RING_CLASS =
+  'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]';
 
 const EMPTY_SEARCH_INDEX: Record<string, string> = {};
-let cachedAtlasSearch: Record<string, string> | null = null;
-let atlasSearchPromise: Promise<Record<string, string>> | null = null;
+const QUICK_TECHNIQUE_CHIPS = CONCEPT_TAXONOMY.filter((c) =>
+  [
+    'euclid-bezout',
+    'crt-congruence',
+    'lte-zsigmondy',
+    'quadratic-reciprocity',
+    'vieta-jumping',
+    'descent-pythagorean',
+    'mobius-dirichlet',
+    'floor-hyperbola',
+  ].includes(c.id)
+);
 
-function loadAtlasSearchIndex(): Promise<Record<string, string>> {
-  if (cachedAtlasSearch) return Promise.resolve(cachedAtlasSearch);
+interface AtlasSearchBundle {
+  searchText: Record<string, string>;
+  triggers: TriggerRefRow[];
+  pyqMeta: PyqMetaEntry[];
+}
+
+const EMPTY_SEARCH_BUNDLE: AtlasSearchBundle = {
+  searchText: EMPTY_SEARCH_INDEX,
+  triggers: [],
+  pyqMeta: [],
+};
+
+let cachedAtlasBundle: AtlasSearchBundle | null = null;
+let atlasSearchPromise: Promise<AtlasSearchBundle> | null = null;
+
+function loadAtlasSearchBundle(): Promise<AtlasSearchBundle> {
+  if (cachedAtlasBundle) return Promise.resolve(cachedAtlasBundle);
   if (!atlasSearchPromise) {
-    atlasSearchPromise = import('../data/atlasSearch').then((m) => {
-      cachedAtlasSearch = m.atlasSearch;
-      return m.atlasSearch;
+    atlasSearchPromise = Promise.all([
+      import('../data/atlasSearch'),
+      import('../data/ch12_triggers'),
+      import('../data/pyqMeta'),
+    ]).then(([searchMod, trigMod, pyqMod]) => {
+      cachedAtlasBundle = {
+        searchText: searchMod.atlasSearch,
+        triggers: trigMod.CH12_TRIGGER_SIGNALS,
+        pyqMeta: pyqMod.pyqMeta,
+      };
+      return cachedAtlasBundle;
+    }).catch((error) => {
+      atlasSearchPromise = null;
+      throw error;
     });
   }
   return atlasSearchPromise;
@@ -40,7 +118,7 @@ const FILTER_TAGS: AtlasFilterTag[] = [
   '★',
 ];
 
-interface AtlasDrawerProps {
+export interface AtlasDrawerProps {
   open: boolean;
   activeChapterTab: number;
   currentChapter: number;
@@ -49,6 +127,13 @@ interface AtlasDrawerProps {
   filterTag: AtlasFilterTag;
   focusOnMount: boolean;
   searchInputRef: RefObject<HTMLInputElement | null>;
+  learningSummaries?: Readonly<Record<ContentId, ItemLearningSummary>>;
+  progressMap?: Readonly<Record<string, ManualProgressInput>>;
+  activeSessionActive?: boolean;
+  onStartGuidedSession?: (
+    preset: GuidedSessionPreset,
+    options?: { activeChapter?: number; targetItem?: ProofSummary }
+  ) => void;
   onClose: () => void;
   onSelectChapterTab: (ch: number) => void;
   onChangeSearch: (q: string) => void;
@@ -66,6 +151,10 @@ export const AtlasDrawer = memo(function AtlasDrawer({
   filterTag,
   focusOnMount,
   searchInputRef,
+  learningSummaries,
+  progressMap,
+  activeSessionActive = false,
+  onStartGuidedSession,
   onClose,
   onSelectChapterTab,
   onChangeSearch,
@@ -73,20 +162,29 @@ export const AtlasDrawer = memo(function AtlasDrawer({
   onResetFilters,
   onSelectItem,
 }: AtlasDrawerProps) {
-  const [searchIndex, setSearchIndex] = useState<Record<string, string>>(
-    () => cachedAtlasSearch ?? EMPTY_SEARCH_INDEX
+  const [searchBundle, setSearchBundle] = useState<AtlasSearchBundle>(
+    () => cachedAtlasBundle ?? EMPTY_SEARCH_BUNDLE
   );
+  const [selectedConceptId, setSelectedConceptId] = useState<string | null>(null);
+  const [showConceptsBar, setShowConceptsBar] = useState(false);
+  const offline = useOfflineChapters({ enabled: open });
   const deferredQuery = useDeferredValue(searchQuery);
-  const isGlobalSearch = deferredQuery.trim().length > 0;
+  const isGlobalSearch = deferredQuery.trim().length > 0 || selectedConceptId !== null;
 
   useEffect(() => {
-    if (!open || cachedAtlasSearch) return;
+    if (!open) return;
     let cancelled = false;
-    void loadAtlasSearchIndex().then((idx) => {
-      if (!cancelled) setSearchIndex(idx);
-    });
+    // Titles and exact links work without the optional full-text index.
+    const refresh = () => {
+      void loadAtlasSearchBundle().then((bundle) => {
+        if (!cancelled) setSearchBundle(bundle);
+      }).catch(() => {});
+    };
+    refresh();
+    window.addEventListener('online', refresh);
     return () => {
       cancelled = true;
+      window.removeEventListener('online', refresh);
     };
   }, [open]);
 
@@ -95,13 +193,45 @@ export const AtlasDrawer = memo(function AtlasDrawer({
     [activeChapterTab]
   );
 
-  const filtered = useMemo(() => {
-    if (!open) return [];
+  const searchResult = useMemo(() => {
+    if (!open) {
+      return {
+        hits: [] as ConceptSearchHit<ProofSummary>[],
+        matchedConcepts: [],
+        matchedTriggers: [],
+        usedConceptExpansion: false,
+      };
+    }
     const sourceItems = isGlobalSearch
       ? ALL_PROOF_ITEMS
       : ITEMS_BY_CHAPTER[activeMeta.number] || [];
-    return filterProofItems(sourceItems, deferredQuery, filterTag, searchIndex);
-  }, [open, isGlobalSearch, activeMeta.number, deferredQuery, filterTag, searchIndex]);
+    return searchCatalogByConcept({
+      items: sourceItems,
+      query: deferredQuery,
+      filterTag,
+      searchText: searchBundle.searchText,
+      selectedConceptId,
+      triggerRows: searchBundle.triggers,
+      pyqRows: searchBundle.pyqMeta,
+    });
+  }, [
+    open,
+    isGlobalSearch,
+    activeMeta.number,
+    deferredQuery,
+    filterTag,
+    searchBundle,
+    selectedConceptId,
+  ]);
+
+  const filtered = useMemo(() => searchResult.hits.map((h) => h.item), [searchResult]);
+  const hitReasonsById = useMemo(() => {
+    const map = new Map<ContentId, string[]>();
+    for (const h of searchResult.hits) {
+      if (h.matchReasons.length > 0) map.set(h.contentId, h.matchReasons);
+    }
+    return map;
+  }, [searchResult]);
 
   const showLearningStages = !isGlobalSearch && filterTag === 'All' && activeMeta.number <= 11;
   const learningStages = useMemo(
@@ -109,12 +239,66 @@ export const AtlasDrawer = memo(function AtlasDrawer({
     [showLearningStages, filtered]
   );
 
+  const hasMasteryInputs = Boolean(learningSummaries || progressMap);
+  const masteryById = useMemo(
+    () =>
+      !open || !hasMasteryInputs
+        ? null
+        : buildMasteryIndex(ALL_PROOF_ITEMS, learningSummaries, progressMap),
+    [open, hasMasteryInputs, learningSummaries, progressMap]
+  );
+  const chapterSummaries = useMemo(
+    () => (masteryById ? summarizeChapterMastery(ALL_PROOF_ITEMS, masteryById) : null),
+    [masteryById]
+  );
+  const recommendations: StudyTargetRecommendation[] = useMemo(() => {
+    if (!open || !masteryById) return [];
+    const currentContentId = getContentId({ chapter: currentChapter, id: currentItemId });
+    return recommendStudyTargets(ALL_PROOF_ITEMS, getCatalogProofGraph(), masteryById, {
+      activeChapter: activeMeta.number,
+      currentItemId: currentContentId,
+      limit: 3,
+    });
+  }, [open, masteryById, activeMeta.number, currentChapter, currentItemId]);
+  const activeChapterSummary =
+    !isGlobalSearch && chapterSummaries && activeMeta.number <= 11
+      ? chapterSummaries[activeMeta.number] ?? null
+      : null;
+  const hasReviewOrPracticed = useMemo(() => {
+    if (!masteryById) return false;
+    for (const item of ALL_PROOF_ITEMS) {
+      if (item.chapter === 12 || item.kind === 'Ref') continue;
+      const state = masteryById.get(getContentId(item));
+      if (state && (state.needsReview || state.tier === 'practiced')) {
+        return true;
+      }
+    }
+    return false;
+  }, [masteryById]);
+
   if (!open) return null;
 
   const renderItemButton = (item: ProofSummary) => {
     const isLive = item.mode === 'live';
     const isCurrent = item.chapter === currentChapter && item.id === currentItemId;
     const isEssential = item.priority === 'essential' || item.priority === 'both';
+    const itemContentId = getContentId(item);
+    const masteryState = masteryById?.get(itemContentId);
+    const masteryDisplay =
+      masteryState && (masteryState.tier !== 'unseen' || masteryState.needsReview)
+        ? getMasteryDisplayMeta(masteryState)
+        : null;
+    const prereqReadiness =
+      masteryById &&
+      item.chapter <= 11 &&
+      item.kind !== 'Bridge' &&
+      (!masteryState || (masteryState.tier !== 'mastered' && masteryState.tier !== 'practiced'))
+        ? assessPrerequisiteReadiness(item, getCatalogProofGraph(), masteryById)
+        : null;
+    const showPrereqHint =
+      prereqReadiness !== null &&
+      prereqReadiness.directTotal > 0 &&
+      prereqReadiness.directReadyCount < prereqReadiness.directTotal;
 
     return (
       <button
@@ -123,7 +307,7 @@ export const AtlasDrawer = memo(function AtlasDrawer({
         onClick={() => onSelectItem(item)}
         onMouseEnter={() => prefetchProof(item)}
         onFocus={() => prefetchProof(item)}
-        className={`w-full text-left p-2.5 rounded-xl border transition cursor-pointer flex items-start justify-between gap-2 ${
+        className={`w-full text-left p-2.5 rounded-xl border transition cursor-pointer flex items-start justify-between gap-2 ${FOCUS_RING_CLASS} ${
           isCurrent
             ? 'bg-[var(--accent-soft)] border-[var(--accent)]'
             : 'bg-[var(--chip-bg)] border-[var(--chip-border)] hover:border-[var(--accent)]'
@@ -162,6 +346,31 @@ export const AtlasDrawer = memo(function AtlasDrawer({
                 <Star size={10} fill="currentColor" />
               </span>
             )}
+            {masteryDisplay && masteryState && (
+              <span
+                title={masteryState.reasons[0]}
+                className={`inline-flex items-center px-1.5 py-0.5 rounded border text-[9.5px] leading-none tabular-nums ${MASTERY_BADGE_TONE_CLASSES[masteryDisplay.tone]}`}
+              >
+                {masteryDisplay.label}
+              </span>
+            )}
+            {showPrereqHint && prereqReadiness && (
+              <span
+                title={prereqReadiness.summaryText}
+                className="inline-flex items-center px-1.5 py-0.5 rounded border text-[9.5px] leading-none font-semibold bg-[var(--gold-soft)]/55 text-[var(--gold)] border-[var(--gold)]/35 tabular-nums"
+              >
+                Prereqs {prereqReadiness.directReadyCount}/{prereqReadiness.directTotal}
+              </span>
+            )}
+            {isGlobalSearch &&
+              (hitReasonsById.get(itemContentId) ?? []).slice(0, 1).map((reasonLabel) => (
+                <span
+                  key={reasonLabel}
+                  className="inline-flex items-center px-1.5 py-0.5 rounded border text-[9.5px] leading-none font-semibold bg-[var(--accent-soft)]/70 text-[var(--accent)] border-[var(--accent-border)]"
+                >
+                  {reasonLabel}
+                </span>
+              ))}
           </div>
           <div className="text-[12.5px] font-bold text-[var(--ink)] mt-0.5 truncate">
             {item.title}
@@ -240,12 +449,12 @@ export const AtlasDrawer = memo(function AtlasDrawer({
             type="text"
             value={searchQuery}
             onFocus={() => {
-              if (!cachedAtlasSearch) {
-                void loadAtlasSearchIndex().then((idx) => setSearchIndex(idx));
+              if (!cachedAtlasBundle) {
+                void loadAtlasSearchBundle().then(setSearchBundle).catch(() => {});
               }
             }}
             onChange={(e) => onChangeSearch(e.target.value)}
-            placeholder="Search all 12 chapters (e.g. ISI, Frobenius, Burton, vieta)…"
+            placeholder="Search proofs, concepts, or symbols (e.g. LTE, CRT, Vieta, Bézout, φ)…"
             className="w-full h-8 pl-8 pr-8 rounded-lg text-[12px] bg-[var(--chip-bg)] border border-[var(--chip-border)] text-[var(--ink)] placeholder:text-[var(--muted)] outline-none focus:border-[var(--accent)]"
           />
           {searchQuery && (
@@ -293,6 +502,67 @@ export const AtlasDrawer = memo(function AtlasDrawer({
             {filtered.length} {isGlobalSearch ? 'all Ch.' : `in Ch.${activeMeta.number}`}
           </span>
         </div>
+
+        {/* Technique / Concept Browse Toggle & Quick Chips */}
+        <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
+          <button
+            type="button"
+            id="toggleConceptBrowseBtn"
+            onClick={() => setShowConceptsBar((v) => !v)}
+            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold border transition cursor-pointer ${FOCUS_RING_CLASS} ${
+              showConceptsBar || selectedConceptId !== null
+                ? 'bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)]'
+                : 'bg-[var(--chip-bg)] border-[var(--chip-border)] text-[var(--muted)] hover:text-[var(--ink)]'
+            }`}
+          >
+            <Tag size={10} />
+            <span>
+              {selectedConceptId
+                ? `Technique: ${CONCEPT_TAXONOMY.find((c) => c.id === selectedConceptId)?.shortLabel ?? selectedConceptId}`
+                : 'Concepts & Techniques'}
+            </span>
+          </button>
+          {selectedConceptId && (
+            <button
+              type="button"
+              onClick={() => setSelectedConceptId(null)}
+              className="text-[10px] font-bold text-[var(--accent)] hover:underline cursor-pointer"
+            >
+              Clear technique
+            </button>
+          )}
+        </div>
+
+        {(showConceptsBar || searchResult.matchedConcepts.length > 0) && (
+          <div
+            data-testid="atlas-concept-pills"
+            className="flex items-center gap-1 flex-wrap pt-0.5"
+          >
+            {(searchResult.matchedConcepts.length > 0
+              ? searchResult.matchedConcepts
+              : QUICK_TECHNIQUE_CHIPS
+            ).map((concept) => {
+              const active = selectedConceptId === concept.id;
+              return (
+                <button
+                  key={concept.id}
+                  type="button"
+                  onClick={() =>
+                    setSelectedConceptId((cur) => (cur === concept.id ? null : concept.id))
+                  }
+                  className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold border transition cursor-pointer ${FOCUS_RING_CLASS} ${
+                    active
+                      ? 'bg-[var(--accent)] text-white border-[var(--accent)]'
+                      : 'bg-[var(--bg)] text-[var(--ink)] border-[var(--island-border)] hover:border-[var(--accent)]'
+                  }`}
+                  title={concept.description}
+                >
+                  {concept.shortLabel}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Chapter Tabs Ch.1 - Ch.12 */}
@@ -321,26 +591,313 @@ export const AtlasDrawer = memo(function AtlasDrawer({
             );
           })}
         </div>
-        {!isGlobalSearch && (
-          <div className="mt-2 flex items-center justify-between text-[11.5px]">
-            <span className="font-bold text-[var(--ink)]">
-              Ch. {activeMeta.number} · {activeMeta.title}
-            </span>
-            <span className="text-[10.5px] text-[var(--muted)]">{activeMeta.part}</span>
+        {!isGlobalSearch && (() => {
+          const isActiveChVerified = Boolean(
+            offline.verifiedChapters[activeMeta.number]?.swCacheVerified
+          );
+          const isSavingActiveCh =
+            offline.downloadingChapter === activeMeta.number ||
+            offline.batchProgress?.currentChapter === activeMeta.number;
+          const activeOfflineError =
+            offline.error &&
+            (offline.error.chapter === undefined ||
+              offline.error.chapter === activeMeta.number ||
+              offline.error.failedChapters.includes(activeMeta.number))
+              ? offline.error
+              : null;
+
+          return (
+            <div className="mt-2 space-y-1.5">
+              <div className="flex items-center justify-between gap-2 text-[11.5px]">
+                <span className="font-bold text-[var(--ink)] truncate">
+                  Ch. {activeMeta.number} · {activeMeta.title}
+                </span>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    id="atlasChapterOfflineBtn"
+                    data-testid="atlas-chapter-offline-btn"
+                    aria-busy={offline.isChecking || isSavingActiveCh}
+                    disabled={offline.isChecking || offline.cacheSupported === false ||
+                      offline.downloadingChapter !== null || offline.batchProgress !== null || offline.isClearing}
+                    onClick={() => {
+                      void offline.downloadChapter(activeMeta.number);
+                    }}
+                    className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-bold transition cursor-pointer ${FOCUS_RING_CLASS} ${
+                      isActiveChVerified
+                        ? 'bg-[var(--green-soft)]/50 border-[var(--green)]/40 text-[var(--green)]'
+                        : activeOfflineError
+                          ? 'bg-red-500/10 border-red-500/40 text-red-600 dark:text-red-400'
+                          : 'bg-[var(--chip-bg)] border-[var(--chip-border)] text-[var(--muted)] hover:text-[var(--ink)] hover:border-[var(--accent)]'
+                    }`}
+                    title={
+                      isActiveChVerified
+                        ? `Chapter ${activeMeta.number} verified offline (click to refresh)`
+                        : offline.isChecking
+                          ? `Checking offline cache for Chapter ${activeMeta.number}…`
+                          : `Download Chapter ${activeMeta.number} for offline study`
+                    }
+                  >
+                    {isSavingActiveCh ? (
+                      <Loader2 size={10} className="animate-spin" />
+                    ) : isActiveChVerified ? (
+                      <CheckCircle2 size={10} />
+                    ) : (
+                      <Download size={10} />
+                    )}
+                    <span>
+                      {isSavingActiveCh
+                        ? 'Saving…'
+                        : isActiveChVerified
+                          ? 'Offline ✓'
+                          : 'Save offline'}
+                    </span>
+                  </button>
+                  <span className="text-[10.5px] text-[var(--muted)]">{activeMeta.part}</span>
+                </div>
+              </div>
+              {activeOfflineError && (
+                <div
+                  role="alert"
+                  data-testid="atlas-chapter-offline-error"
+                  className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg border border-red-500/35 bg-red-500/10 text-[10.5px] text-red-600 dark:text-red-400"
+                >
+                  <div className="flex items-start gap-1.5 min-w-0 flex-1">
+                    <AlertTriangle size={12} className="shrink-0 mt-0.5" />
+                    <span className="min-w-0 break-words leading-snug">
+                      {activeOfflineError.message}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    id="retryAtlasOfflineBtn"
+                    disabled={isSavingActiveCh || offline.isChecking}
+                    onClick={() => {
+                      if (
+                        activeOfflineError.kind === 'validation_failed' ||
+                        (activeOfflineError.kind === 'unsupported' &&
+                          activeOfflineError.chapter === undefined &&
+                          activeOfflineError.failedChapters.length === 0)
+                      ) {
+                        void offline.validate({ showChecking: true });
+                      } else {
+                        void offline.downloadChapter(activeMeta.number);
+                      }
+                    }}
+                    className={`shrink-0 px-2 py-0.5 rounded border border-red-500/40 bg-[var(--bg)] font-bold hover:bg-[var(--btn-hover)] cursor-pointer ${FOCUS_RING_CLASS}`}
+                  >
+                    Retry
+                  </button>
+                </div>
+              )}
+            {activeChapterSummary && activeChapterSummary.totalItems > 0 && (
+              <div
+                data-testid="atlas-chapter-mastery"
+                className="space-y-1"
+                title={`Average mastery score: ${activeChapterSummary.averageScore}%`}
+              >
+                <div className="h-1.5 w-full rounded-full overflow-hidden bg-[var(--chip-border)]/45 flex">
+                  {activeChapterSummary.masteredCount > 0 && (
+                    <div
+                      className="h-full bg-[var(--green)]"
+                      style={{
+                        width: `${(activeChapterSummary.masteredCount / activeChapterSummary.totalItems) * 100}%`,
+                      }}
+                    />
+                  )}
+                  {activeChapterSummary.practicedCount > 0 && (
+                    <div
+                      className="h-full bg-[var(--blue)]"
+                      style={{
+                        width: `${(activeChapterSummary.practicedCount / activeChapterSummary.totalItems) * 100}%`,
+                      }}
+                    />
+                  )}
+                  {activeChapterSummary.inProgressCount > 0 && (
+                    <div
+                      className="h-full bg-[var(--gold)]"
+                      style={{
+                        width: `${(activeChapterSummary.inProgressCount / activeChapterSummary.totalItems) * 100}%`,
+                      }}
+                    />
+                  )}
+                </div>
+                <div className="flex items-center justify-between gap-2 text-[10.5px] text-[var(--muted)] tabular-nums">
+                  <span>
+                    {activeChapterSummary.masteredCount}/{activeChapterSummary.totalItems} mastered
+                    {activeChapterSummary.practicedCount > 0
+                      ? ` · ${activeChapterSummary.practicedCount} practiced`
+                      : ''}
+                    {activeChapterSummary.needsReviewCount > 0
+                      ? ` · ${activeChapterSummary.needsReviewCount} review`
+                      : ''}
+                  </span>
+                  <span className="font-bold text-[var(--ink)]">
+                    {activeChapterSummary.averageScore}%
+                  </span>
+                </div>
+              </div>
+            )}
           </div>
-        )}
+          );
+        })()}
       </div>
 
       {/* Syllabus Item List (ZERO dead pills: every item is clickable!) */}
       <div className="drawer-scroll flex-1 p-3 space-y-2">
+        {!isGlobalSearch &&
+          filterTag === 'All' &&
+          hasMasteryInputs &&
+          (recommendations.length > 0 || Boolean(onStartGuidedSession)) && (
+          <div
+            id="atlasRecommendationsStrip"
+            data-testid="atlas-recommendations"
+            className="rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)]/35 p-2.5 space-y-1.5 mb-2"
+          >
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="text-[11px] font-bold uppercase tracking-wide text-[var(--ink)]">
+                  Recommended Next
+                </span>
+                {activeSessionActive && (
+                  <span
+                    data-testid="atlas-session-active-badge"
+                    className="inline-flex items-center px-1.5 py-0.5 rounded border text-[9.5px] leading-none font-bold bg-[var(--green-soft)] text-[var(--green)] border-[var(--green)]/35"
+                  >
+                    Active
+                  </span>
+                )}
+              </div>
+              <span className="text-[10px] text-[var(--muted)]">Mastery &amp; prerequisites</span>
+            </div>
+            {recommendations.length > 0 && (
+              <div className="space-y-1.5">
+                {recommendations.map((rec) => {
+                  const recDisplay = STUDY_RECOMMENDATION_DISPLAY[rec.kind];
+                  return (
+                    <button
+                      key={rec.contentId}
+                      type="button"
+                      onClick={() => onSelectItem(rec.item)}
+                      onMouseEnter={() => prefetchProof(rec.item)}
+                      onFocus={() => prefetchProof(rec.item)}
+                      className={`w-full text-left px-2.5 py-2 rounded-lg border border-[var(--chip-border)] bg-[var(--bg)] hover:border-[var(--accent)] transition cursor-pointer flex flex-col gap-0.5 ${FOCUS_RING_CLASS}`}
+                    >
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span
+                          className={`inline-flex items-center px-1.5 py-0.5 rounded border text-[9.5px] leading-none ${MASTERY_BADGE_TONE_CLASSES[recDisplay.tone]}`}
+                        >
+                          {recDisplay.label}
+                        </span>
+                        <span className="text-[10.5px] font-bold text-[var(--accent)] tabular-nums">
+                          Ch.{rec.item.chapter} · {rec.item.badge}
+                        </span>
+                        <span className="text-[11.5px] font-bold text-[var(--ink)] truncate">
+                          {rec.item.title}
+                        </span>
+                      </div>
+                      <div className="text-[10.5px] text-[var(--muted)] leading-snug break-words">
+                        {rec.reason}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            {onStartGuidedSession && (
+              <div
+                data-testid="atlas-session-launchers"
+                className="pt-1.5 border-t border-[var(--accent-border)]/50 flex items-center flex-wrap gap-1.5"
+              >
+                <span className="text-[10px] font-bold uppercase tracking-wide text-[var(--muted)] mr-0.5">
+                  Guided Sessions
+                </span>
+                <button
+                  type="button"
+                  id="startSmartSessionBtn"
+                  onClick={() =>
+                    onStartGuidedSession('smart_mix', { activeChapter: activeMeta.number })
+                  }
+                  className={`px-2 py-1 rounded-lg border border-[var(--accent-border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[11px] font-bold text-[var(--accent)] transition cursor-pointer ${FOCUS_RING_CLASS}`}
+                >
+                  Smart Session
+                </button>
+                {activeMeta.number <= 11 && (
+                  <button
+                    type="button"
+                    id="startChapterDrillBtn"
+                    onClick={() =>
+                      onStartGuidedSession('chapter_drill', { activeChapter: activeMeta.number })
+                    }
+                    className={`px-2 py-1 rounded-lg border border-[var(--chip-border)] bg-[var(--bg)] hover:border-[var(--accent)] text-[11px] font-semibold text-[var(--ink)] transition cursor-pointer tabular-nums ${FOCUS_RING_CLASS}`}
+                  >
+                    Ch.{activeMeta.number} Drill
+                  </button>
+                )}
+                {hasReviewOrPracticed && (
+                  <button
+                    type="button"
+                    id="startWeakReviewBtn"
+                    onClick={() =>
+                      onStartGuidedSession('weak_review', { activeChapter: activeMeta.number })
+                    }
+                    className={`px-2 py-1 rounded-lg border border-[var(--gold)]/50 bg-[var(--bg)] hover:border-[var(--gold)] text-[11px] font-semibold text-[var(--gold)] transition cursor-pointer ${FOCUS_RING_CLASS}`}
+                  >
+                    Review Queue
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+        {isGlobalSearch &&
+          (searchResult.matchedConcepts.length > 0 || searchResult.matchedTriggers.length > 0) && (
+            <div
+              data-testid="atlas-concept-matches"
+              className="rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)]/30 px-2.5 py-2 space-y-1.5 mb-2 text-[11px]"
+            >
+              {searchResult.matchedConcepts[0] && (
+                <div>
+                  <div className="font-bold text-[var(--ink)]">
+                    {searchResult.matchedConcepts[0].label}
+                  </div>
+                  <div className="text-[10.5px] text-[var(--muted)] leading-snug">
+                    {searchResult.matchedConcepts[0].description}
+                  </div>
+                </div>
+              )}
+              {searchResult.matchedTriggers[0] && (
+                <div className="flex items-center justify-between gap-2 pt-1 border-t border-[var(--accent-border)]/40">
+                  <span className="text-[10.5px] font-semibold text-[var(--ink)] truncate">
+                    Exam Trigger #{searchResult.matchedTriggers[0].id}: Ch.
+                    {searchResult.matchedTriggers[0].chapter} play
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const tr = searchResult.matchedTriggers[0];
+                      const target = findExactProofItem(tr.chapter, tr.targetId);
+                      if (target) onSelectItem(target);
+                    }}
+                    className="shrink-0 text-[10.5px] font-bold text-[var(--accent)] hover:underline cursor-pointer"
+                  >
+                    Open Trigger Proof
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         {filtered.length === 0 ? (
           <div className="py-10 px-4 text-center space-y-2.5">
             <div className="text-[13px] font-bold text-[var(--muted)]">
-              No syllabus matches for &ldquo;{searchQuery || filterTag}&rdquo;
+              No syllabus matches for &ldquo;{searchQuery || selectedConceptId || filterTag}&rdquo;
             </div>
             <button
               type="button"
-              onClick={onResetFilters}
+              onClick={() => {
+                setSelectedConceptId(null);
+                onResetFilters();
+              }}
               className="tool-btn active mx-auto"
             >
               Reset search &amp; filters

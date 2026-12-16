@@ -1,3 +1,9 @@
+import {
+  computeStageBox,
+  createPlotFrame,
+  drawPillBar,
+  drawPlotGridAndAxes,
+} from '../../engine/canvasUi';
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeEisensteinQR } from '../../engine/math/models/ch09';
 import {
@@ -97,52 +103,53 @@ export const eisensteinQrProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Quick pair pills
-    const pillW = 72;
-    const gap = 8;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((QR_PAIRS.length * (pillW + gap)) - gap) / 2;
-    QR_PAIRS.forEach(([pv, qv], idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = idx === pIdx;
-      const flips = pv % 4 === 3 && qv % 4 === 3;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? (flips ? pal.redSoft : pal.greenSoft) : pal.cardBg,
-        stroke: active ? (flips ? pal.red : pal.green) : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 12010 + idx * 17,
-      });
-      handLabel(ctx, `(${pv}, ${qv})`, bx + pillW / 2, pillY + 12, {
-        size: 13,
-        color: active ? (flips ? pal.red : pal.green) : pal.muted,
-      });
-      registerRegion({
-        id: `qr-pair-${idx}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
-        onClick: () => setParam?.(idx),
-      });
-    });
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      QR_PAIRS.map(([pv, qv], idx) => {
+        const flips = pv % 4 === 3 && qv % 4 === 3;
+        return {
+          id: `qr-pair-${idx}`,
+          label: `(${pv}, ${qv})`,
+          active: idx === pIdx,
+          tone: flips ? 'red' : 'green',
+          onClick: () => setParam?.(idx),
+        };
+      }),
+      registerRegion,
+      { pillW: 72, gap: 8, fontSize: 13, seedBase: 12010 }
+    );
 
     const halfP = pVal / 2;
     const halfQ = qVal / 2;
-    const topSpace = pillY + 42;
-    const availW = Math.min(layout.leftW - 104, 420);
-    const availH = Math.min(layout.safeBot - topSpace - 38, 290);
-    const cell = Math.min(availW / halfP, availH / halfQ);
-
+    const compact = layout.leftW < 340;
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 20,
+      bottomPad: 38,
+      sidePad: compact ? 42 : 52,
+      maxW: 420,
+      maxH: 290,
+      centerShiftX: 10,
+    });
+    const cell = Math.min(stage.w / halfP, stage.h / halfQ);
     const rectW = halfP * cell;
     const rectH = halfQ * cell;
-    const ox = layout.leftCx - rectW / 2 + 12;
-    const oy = topSpace + (availH + rectH) / 2 - 4;
-
-    const toXY = (x: number, y: number): [number, number] => [ox + x * cell, oy - y * cell];
+    const frame = createPlotFrame(
+      {
+        x: stage.cx - rectW / 2,
+        y: stage.cy - rectH / 2,
+        w: rectW,
+        h: rectH,
+      },
+      { xMin: 0, xMax: halfP, yMin: 0, yMax: halfQ }
+    );
+    const ox = frame.box.x;
+    const oy = frame.box.y + frame.box.h;
 
     if (stepIdx >= 2) {
-      const belowPts: Array<[number, number]> = [toXY(0, 0), toXY(halfP, 0), toXY(halfP, halfQ)];
-      const abovePts: Array<[number, number]> = [toXY(0, 0), toXY(0, halfQ), toXY(halfP, halfQ)];
+      const belowPts: Array<[number, number]> = [frame.toXY(0, 0), frame.toXY(halfP, 0), frame.toXY(halfP, halfQ)];
+      const abovePts: Array<[number, number]> = [frame.toXY(0, 0), frame.toXY(0, halfQ), frame.toXY(halfP, halfQ)];
       const bSpot = hoverTag === 'below' || hoverTag === 'qr';
       const aSpot = hoverTag === 'above' || hoverTag === 'qr';
 
@@ -177,28 +184,29 @@ export const eisensteinQrProof: ProofModule = {
       seed: 12200,
     });
 
-    for (let x = 1; x <= qr.halfP; x++) {
-      const [gx] = toXY(x, 0);
-      roughLine(ctx, gx, oy, gx, oy - rectH, { stroke: pal.ghost, lw: 1, dash: [3, 4], seed: 12300 + x });
-      handLabel(ctx, `${x}`, gx, oy + 16, { size: 15, color: pal.muted });
-    }
-    for (let y = 1; y <= qr.halfQ; y++) {
-      const [, gy] = toXY(0, y);
-      roughLine(ctx, ox, gy, ox + rectW, gy, { stroke: pal.ghost, lw: 1, dash: [3, 4], seed: 12400 + y });
-      handLabel(ctx, `${y}`, ox - 14, gy, { size: 15, color: pal.muted, align: 'right' });
-    }
+    drawPlotGridAndAxes(ctx, pal, frame, {
+      xTicks: Array.from({ length: qr.halfP }, (_, i) => i + 1),
+      yTicks: Array.from({ length: qr.halfQ }, (_, i) => i + 1),
+      showAxes: false,
+      tickFontSize: rectW < 180 ? 11 : 15,
+      seedBase: 12300,
+    });
 
-    handLabel(ctx, `p/2 = ${pVal}/2`, ox + rectW, oy + 20, { size: 17, color: pal.blue });
-    handLabel(ctx, `q/2 = ${qVal}/2`, ox - 18, oy - rectH, { size: 17, color: pal.violet, align: 'right' });
+    handLabel(ctx, `p/2 = ${pVal}/2`, ox + rectW, oy + 20, { size: rectW < 180 ? 13 : 17, color: pal.blue });
+    handLabel(ctx, `q/2 = ${qVal}/2`, ox - 18, oy - rectH, {
+      size: rectW < 180 ? 13 : 17,
+      color: pal.violet,
+      align: 'right',
+    });
 
     if (stepIdx >= 1) {
-      const [x0, y0] = toXY(0, 0);
+      const [x0, y0] = frame.toXY(0, 0);
       const scaleP = stepIdx === 1 ? prog : 1;
-      const [x1, y1] = toXY(halfP * scaleP, halfQ * scaleP);
+      const [x1, y1] = frame.toXY(halfP * scaleP, halfQ * scaleP);
       roughLine(ctx, x0, y0, x1, y1, { stroke: pal.red, lw: hoverTag === 'diag' ? 3.5 : 2.5, seed: 12500 });
       if (scaleP > 0.65) {
         handLabel(ctx, `y = (${qVal}/${pVal})x`, ox + rectW * 0.56, oy - rectH * 0.52 - 16, {
-          size: 18,
+          size: rectW < 180 ? 14 : 18,
           color: pal.red,
           halo: pal.halo,
         });
@@ -207,25 +215,25 @@ export const eisensteinQrProof: ProofModule = {
 
     for (let x = 1; x <= qr.halfP; x++) {
       for (let y = 1; y <= qr.halfQ; y++) {
-        const [px, py] = toXY(x, y);
+        const [px, py] = frame.toXY(x, y);
         const isBelow = y * pVal < x * qVal;
         const fill = stepIdx >= 2 ? (isBelow ? pal.blue : pal.violet) : pal.ink;
         const dim = (hoverTag === 'below' && !isBelow) || (hoverTag === 'above' && isBelow);
         ctx.save();
         ctx.globalAlpha = dim ? 0.2 : 1;
-        dotPoint(ctx, px, py, 5.4, fill, pal.bg, 1.6);
+        dotPoint(ctx, px, py, rectW < 180 ? 4 : 5.4, fill, pal.bg, 1.6);
         ctx.restore();
       }
     }
 
     if (stepIdx >= 2) {
       handLabel(ctx, `μ(${qVal},${pVal}) = ${qr.muQP}`, ox + rectW * 0.72, oy - rectH * 0.24, {
-        size: 19,
+        size: rectW < 180 ? 14 : 19,
         color: pal.blue,
         halo: pal.halo,
       });
       handLabel(ctx, `μ(${pVal},${qVal}) = ${qr.muPQ}`, ox + rectW * 0.28, oy - rectH * 0.76, {
-        size: 19,
+        size: rectW < 180 ? 14 : 19,
         color: pal.violet,
         halo: pal.halo,
       });

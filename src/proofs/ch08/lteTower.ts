@@ -1,9 +1,17 @@
+import {
+  computeStageBox,
+  createPlotFrame,
+  drawLegendRow,
+  drawPillBar,
+  drawPlotGridAndAxes,
+} from '../../engine/canvasUi';
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { vp } from '../../engine/math/numberTheory';
 import {
   drawSummaryCard,
   hachureRect,
   handLabel,
+  roughLine,
   roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
@@ -96,34 +104,23 @@ export const lteTowerProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Preset pills at top
-    const pillW = Math.min(112, Math.floor((layout.leftW - 36) / LTE_PRESETS.length));
-    const gap = 8;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((LTE_PRESETS.length * (pillW + gap)) - gap) / 2;
-    LTE_PRESETS.forEach((item, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = idx === pIdx;
-      const tieCase = item.p === 2 && vp(item.x - item.y, 2) === 1;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? (tieCase ? pal.redSoft : pal.blueSoft) : pal.cardBg,
-        stroke: active ? (tieCase ? pal.red : pal.blue) : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 27010 + idx * 17,
-      });
-      handLabel(ctx, item.short, bx + pillW / 2, pillY + 12, {
-        size: 12,
-        color: active ? (tieCase ? pal.red : pal.blue) : pal.muted,
-      });
-      registerRegion({
-        id: `lte-preset-${idx}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
-        onClick: () => setParam?.(idx),
-      });
-    });
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      LTE_PRESETS.map((item, idx) => {
+        const tieCase = item.p === 2 && vp(item.x - item.y, 2) === 1;
+        return {
+          id: `lte-preset-${idx}`,
+          label: item.short,
+          active: idx === pIdx,
+          tone: tieCase ? 'red' : 'blue',
+          onClick: () => setParam?.(idx),
+        };
+      }),
+      registerRegion,
+      { pillW: 112, gap: 8, fontSize: 12, seedBase: 27010 }
+    );
 
     const terms: Array<{ k: number; label: string; val: number }> = [];
     for (let k = 1; k <= pr.p; k++) {
@@ -136,78 +133,118 @@ export const lteTowerProof: ProofModule = {
     }
 
     const maxVal = Math.max(5, ...terms.map((tm) => tm.val), actualVal);
-    const topSpace = pillY + 46;
-    const chartW = Math.min(layout.leftW - 92, 430);
-    const chartH = Math.min(layout.safeBot - topSpace - 68, 240);
-    const ox = layout.leftCx - chartW / 2 + 12;
-    const oy = topSpace + chartH + 22;
-    const barSlot = chartW / (terms.length + 1);
+    const compact = layout.leftW < 340;
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 24,
+      bottomPad: 74,
+      sidePad: compact ? 36 : 48,
+      maxW: 430,
+      maxH: 230,
+      centerShiftX: 12,
+    });
+    const frame = createPlotFrame(stage, {
+      xMin: 0,
+      xMax: terms.length + 1,
+      yMin: 0,
+      yMax: maxVal,
+    });
+    const yStep = maxVal > 8 ? 2 : 1;
+    const yTicks: number[] = [];
+    for (let v = yStep; v <= maxVal; v += yStep) yTicks.push(v);
+
+    drawPlotGridAndAxes(ctx, pal, frame, {
+      xTicks: [],
+      yTicks,
+      yAxisLabel: `v_${pr.p}(term)`,
+      tickFontSize: 12,
+      axisLabelFontSize: compact ? 13 : 15,
+      axisOverhang: 6,
+      seedBase: 27100,
+    });
+
+    const oy = frame.toY(0);
+    const barSlot = stage.w / (terms.length + 1);
     const barW = Math.min(68, barSlot * 0.68);
 
-    roughRoundRect(ctx, ox - 8, oy, chartW + 16, 3, 2, { fill: pal.ink, stroke: pal.ink, lw: 1, seed: 27100 });
-    handLabel(ctx, `v_${pr.p}(term)`, ox - 16, oy - chartH - 14, { size: 15, color: pal.muted });
-
-    const minY = oy - ((a + 1) / maxVal) * chartH;
-    roughRoundRect(ctx, ox - 4, minY - 1, chartW + 8, 2, 1, {
-      fill: isTie ? pal.red : pal.gold,
+    const minY = frame.toY(a + 1);
+    roughLine(ctx, stage.x - 4, minY, stage.right + 4, minY, {
       stroke: isTie ? pal.red : pal.gold,
-      lw: 1,
-      alpha: stepIdx >= 1 ? 0.6 : 0.25,
+      lw: 1.6,
+      dash: [5, 4],
+      alpha: stepIdx >= 1 ? 0.72 : 0.3,
       seed: 27150,
     });
-    handLabel(ctx, `a+1 = ${a + 1}`, ox - 14, minY, {
-      size: 14,
+    handLabel(ctx, `a+1 = ${a + 1}`, stage.right - 2, minY - 12, {
+      size: compact ? 11 : 13,
       color: isTie ? pal.red : pal.gold,
       align: 'right',
+      halo: pal.halo,
     });
 
     terms.forEach((tm, idx) => {
-      const bx = ox + idx * barSlot + (barSlot - barW) / 2;
-      const fullH = (tm.val / maxVal) * chartH;
-      const curH = fullH * (stepIdx === 0 ? prog : 1);
+      const bx = stage.x + idx * barSlot + (barSlot - barW) / 2;
+      const targetY = frame.toY(tm.val * (stepIdx === 0 ? prog : 1));
+      const curH = Math.max(0, oy - targetY);
       const isMin = tm.val === a + 1;
       const col = isMin ? (isTie ? pal.red : pal.gold) : pal.violet;
       const soft = isMin ? (isTie ? pal.redSoft : pal.goldSoft) : pal.violetSoft;
-      roughRoundRect(ctx, bx, oy - curH, barW, curH, 6, {
+      roughRoundRect(ctx, bx, targetY, barW, curH, 6, {
         fill: soft,
         stroke: col,
         lw: isMin ? 2.8 : 1.8,
         seed: 27200 + idx * 31,
       });
-      hachureRect(ctx, bx + 2, oy - curH + 2, barW - 4, Math.max(2, curH - 4), {
+      hachureRect(ctx, bx + 2, targetY + 2, barW - 4, Math.max(2, curH - 4), {
         stroke: col,
         gap: 9,
         alpha: 0.24,
         seed: 27250 + idx * 31,
       });
-      handLabel(ctx, `v=${tm.val}`, bx + barW / 2, oy - curH - 14, {
-        size: 16,
+      handLabel(ctx, `v=${tm.val}`, bx + barW / 2, targetY - 14, {
+        size: compact ? 13 : 16,
         color: col,
         halo: pal.halo,
       });
-      handLabel(ctx, `k=${tm.k}`, bx + barW / 2, oy + 16, { size: 15, color: pal.ink });
-      handLabel(ctx, tm.label, bx + barW / 2, oy + 34, { size: 12, color: pal.muted });
+      handLabel(ctx, `k=${tm.k}`, bx + barW / 2, oy + 16, { size: compact ? 12 : 15, color: pal.ink });
+      handLabel(ctx, tm.label, bx + barW / 2, oy + 34, { size: compact ? 10 : 12, color: pal.muted });
     });
 
     if (stepIdx >= 2) {
-      const bx = ox + terms.length * barSlot + (barSlot - barW) / 2;
-      const fullH = (actualVal / maxVal) * chartH * prog;
+      const bx = stage.x + terms.length * barSlot + (barSlot - barW) / 2;
+      const targetY = frame.toY(actualVal * prog);
+      const curH = Math.max(0, oy - targetY);
       const col = isTie ? pal.red : pal.green;
       const soft = isTie ? pal.redSoft : pal.greenSoft;
-      roughRoundRect(ctx, bx, oy - fullH, barW, fullH, 6, {
+      roughRoundRect(ctx, bx, targetY, barW, curH, 6, {
         fill: soft,
         stroke: col,
         lw: 3,
         seed: 27500,
       });
-      handLabel(ctx, `v=${actualVal}`, bx + barW / 2, oy - fullH - 14, {
-        size: 17,
+      handLabel(ctx, `v=${actualVal}`, bx + barW / 2, targetY - 14, {
+        size: compact ? 13 : 17,
         color: col,
         halo: pal.halo,
       });
-      handLabel(ctx, `SUM`, bx + barW / 2, oy + 16, { size: 15, color: col });
-      handLabel(ctx, isTie ? `JUMP!` : `LOCKED`, bx + barW / 2, oy + 34, { size: 12, color: col });
+      handLabel(ctx, `SUM`, bx + barW / 2, oy + 16, { size: compact ? 12 : 15, color: col });
+      handLabel(ctx, isTie ? `JUMP!` : `LOCKED`, bx + barW / 2, oy + 34, {
+        size: compact ? 10 : 12,
+        color: col,
+      });
     }
+
+    drawLegendRow(
+      ctx,
+      pal,
+      [
+        { label: isTie ? 'Tied min' : 'Unique min', tone: isTie ? 'red' : 'gold', swatch: 'box' },
+        { label: 'Higher k', tone: 'violet', swatch: 'box' },
+        { label: isTie ? 'Jump' : 'Locked', tone: isTie ? 'red' : 'green', swatch: 'box' },
+      ],
+      layout.leftCx,
+      layout.safeBot - 15,
+      { fontSize: compact ? 10 : 12, swatchSize: 4, maxWidth: layout.leftW - 24, seedBase: 27800 }
+    );
 
     const summary: SummaryLine[] = [
       { text: `p = ${pr.p},  x = ${pr.x},  y = ${pr.y}`, color: pal.blue, tag: 'base' },

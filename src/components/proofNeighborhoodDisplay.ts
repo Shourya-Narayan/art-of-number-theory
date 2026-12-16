@@ -1,4 +1,10 @@
 import type {
+  ItemMasteryState,
+  MasteryTier,
+  PrerequisiteReadiness,
+} from '../engine/mastery';
+import type { StudyRecommendationKind } from '../engine/learningPath';
+import type {
   DiscoveryRelationKind,
   DiscoveryRelationLink,
   GraphNodeInfo,
@@ -8,10 +14,39 @@ import type {
 } from '../engine/proofGraph';
 
 export type DiscoveryBadgeTone = 'violet' | 'green' | 'gold';
+export type MasteryBadgeTone = 'green' | 'blue' | 'gold' | 'red' | 'muted';
+
+export const MASTERY_BADGE_TONE_CLASSES: Record<MasteryBadgeTone, string> = {
+  green: 'bg-[var(--green-soft)] text-[var(--green)] border-[var(--green)]/35 font-bold',
+  blue: 'bg-[var(--blue)]/12 text-[var(--blue)] border-[var(--blue)]/35 font-bold',
+  gold: 'bg-[var(--gold-soft)] text-[var(--gold)] border-[var(--gold)]/35 font-bold',
+  red: 'bg-[var(--red)]/12 text-[var(--red)] border-[var(--red)]/35 font-bold',
+  muted: 'bg-[var(--chip-bg)] text-[var(--muted)] border-[var(--island-border)] font-medium',
+};
+
+export const STUDY_RECOMMENDATION_DISPLAY: Record<
+  StudyRecommendationKind,
+  { label: string; tone: MasteryBadgeTone }
+> = {
+  repair_prerequisite: { label: 'Fix Prereq', tone: 'gold' },
+  continue_path: { label: 'Ready Next', tone: 'green' },
+  reinforce: { label: 'Reinforce', tone: 'blue' },
+};
 
 export interface DiscoveryRelationDisplay {
   label: string;
   tone: DiscoveryBadgeTone;
+}
+
+export interface MasteryDisplayMeta {
+  label: string;
+  tone: MasteryBadgeTone;
+  shortHint: string;
+}
+
+export interface ReadinessBannerMeta {
+  label: string;
+  tone: MasteryBadgeTone;
 }
 
 const BARE_EXAM_TITLE_RE = /^(ISI|CMI)\b[^:]*$/i;
@@ -145,5 +180,49 @@ export function formatMapJumpButton(neighborhood: ProofNeighborhood): {
   return {
     label: `Map (${discoveryCount} optional)`,
     title: `Jump to Optional Connections (${discoveryCount} optional ${discoveryCount === 1 ? 'connection' : 'connections'})`,
+  };
+}
+
+const MASTERY_TIER_DISPLAY: Record<MasteryTier, MasteryDisplayMeta> = {
+  mastered: { label: 'Mastered', tone: 'green', shortHint: 'Mastered' },
+  practiced: { label: 'Practiced', tone: 'blue', shortHint: 'Solved once cleanly' },
+  in_progress: { label: 'Studying', tone: 'gold', shortHint: 'In progress' },
+  unseen: { label: 'Unseen', tone: 'muted', shortHint: 'Not started' },
+};
+
+const REVIEW_MASTERY_DISPLAY: MasteryDisplayMeta = {
+  label: 'Review',
+  tone: 'gold',
+  shortHint: 'Needs another look',
+};
+
+export function getMasteryDisplayMeta(
+  state: Pick<ItemMasteryState, 'tier' | 'needsReview'>
+): MasteryDisplayMeta {
+  if (state.needsReview) {
+    return REVIEW_MASTERY_DISPLAY;
+  }
+  return MASTERY_TIER_DISPLAY[state.tier];
+}
+
+export function getReadinessDisplayMeta(readiness: PrerequisiteReadiness): ReadinessBannerMeta {
+  if (readiness.status === 'ready') {
+    return {
+      label:
+        readiness.directTotal > 0
+          ? `Prerequisites ready (${readiness.directReadyCount}/${readiness.directTotal})`
+          : 'No prerequisites',
+      tone: 'green',
+    };
+  }
+  if (readiness.status === 'partial') {
+    return {
+      label: `${readiness.directReadyCount}/${readiness.directTotal} prerequisites ready`,
+      tone: 'gold',
+    };
+  }
+  return {
+    label: `${readiness.directReadyCount}/${readiness.directTotal} prerequisites ready`,
+    tone: 'red',
   };
 }

@@ -1,5 +1,5 @@
 import type { Palette, SummaryLine, ThemeMode } from '../types/proof';
-import { clamp, mulberry32 } from './mathUtils';
+import { clamp, mulberry32 } from './math/core';
 
 const DARK_PALETTE: Palette = Object.freeze({
   theme: 'dark',
@@ -439,14 +439,15 @@ export function hachureRect(
   ctx.lineCap = 'round';
 
   const span = w + h;
-  for (let d = -h; d <= span; d += Math.max(4, gap)) {
+  const step = Math.max(4, gap);
+  ctx.beginPath();
+  for (let d = -h; d <= span; d += step) {
     const j1 = (rand() - 0.5) * 2.2;
     const j2 = (rand() - 0.5) * 2.2;
-    ctx.beginPath();
     ctx.moveTo(x + d + j1, y - 2);
     ctx.lineTo(x + d - h + j2, y + h + 2);
-    ctx.stroke();
   }
+  ctx.stroke();
   ctx.restore();
 }
 
@@ -487,14 +488,15 @@ export function hachurePolygon(
   ctx.lineWidth = lw;
   ctx.lineCap = 'round';
 
-  for (let d = -h; d <= w + h; d += Math.max(4, gap)) {
+  const step = Math.max(4, gap);
+  ctx.beginPath();
+  for (let d = -h; d <= w + h; d += step) {
     const j1 = (rand() - 0.5) * 2.2;
     const j2 = (rand() - 0.5) * 2.2;
-    ctx.beginPath();
     ctx.moveTo(minX + d + j1, minY - 2);
     ctx.lineTo(minX + d - h + j2, minY + h + 2);
-    ctx.stroke();
   }
+  ctx.stroke();
   ctx.restore();
 }
 
@@ -600,6 +602,10 @@ let activeCanvasHandFont = '"Caveat", cursive, system-ui, sans-serif';
 export function setCanvasFontStacks(uiStack: string, handStack: string): void {
   activeCanvasUiFont = uiStack;
   activeCanvasHandFont = handStack;
+}
+
+export function getCanvasHandFont(): string {
+  return activeCanvasHandFont;
 }
 
 export function handLabel(

@@ -1,5 +1,5 @@
 import { Check, Sparkles, Type } from 'lucide-react';
-import { useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useState, type CSSProperties } from 'react';
 import {
   FONT_PRESETS,
   MAX_MATH_SCALE,
@@ -11,7 +11,10 @@ import {
   type FontCategory,
   type PersonalizationSettings,
 } from '../../engine/personalization';
-import { MathText } from '../MathText';
+
+const LazyMathText = lazy(() =>
+  import('../LazyMath').then((m) => ({ default: m.LazyMathText }))
+);
 
 const FONT_CATEGORIES: Array<'All' | FontCategory> = [
   'All',
@@ -136,10 +139,19 @@ export function ReadingTab({ settings, onUpdateSettings }: ReadingTabProps) {
             fontSize: `${Math.round(13 * settings.readingScale * 10) / 10}px`,
           }}
         >
-          <MathText
-            disableLinks
-            text="Bézout's Identity: For integers $a, b$ not both zero, there exist $x, y \in \mathbb{Z}$ with $ax + by = \gcd(a,b)$."
-          />
+          <Suspense
+            fallback={
+              <span>
+                Bézout&apos;s Identity: For integers a, b not both zero, there exist integers x, y
+                with ax + by = gcd(a, b).
+              </span>
+            }
+          >
+            <LazyMathText
+              disableLinks
+              text="Bézout's Identity: For integers $a, b$ not both zero, there exist $x, y \in \mathbb{Z}$ with $ax + by = \gcd(a,b)$."
+            />
+          </Suspense>
         </div>
       </div>
 

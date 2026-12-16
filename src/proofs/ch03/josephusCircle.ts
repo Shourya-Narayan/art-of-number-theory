@@ -1,4 +1,13 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
+import {
+  circleOrbitPoint,
+  computeStageBox,
+  drawCellGrid,
+  drawModularWheel,
+  drawPillBar,
+  type GridLayout,
+  type WheelNodeSpec,
+} from '../../engine/canvasUi';
 import { computeJosephusCircle } from '../../engine/math/models/ch03';
 import {
   drawSummaryCard,
@@ -7,7 +16,6 @@ import {
   roughCircle,
   roughCurvedArrow,
   roughLine,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -97,45 +105,36 @@ export const josephusCircleProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Preset pills above circle
-    const pillW = 98;
-    const pillH = 24;
-    const rowW = JOS_PRESETS.length * pillW + (JOS_PRESETS.length - 1) * 7;
-    const pxStart = layout.leftCx - rowW / 2;
-    const presetY = layout.safeTop + 2;
-    JOS_PRESETS.forEach((pr, idx) => {
-      const bx = pxStart + idx * (pillW + 7);
-      const isCur = n === pr.n;
-      roughRoundRect(ctx, bx, presetY, pillW, pillH, 8, {
-        fill: isCur ? pal.blueSoft : pal.cardBg,
-        stroke: isCur ? pal.blue : pal.cardBorder,
-        lw: isCur ? 2 : 1.2,
-        seed: 18010 + idx * 17,
-      });
-      handLabel(ctx, pr.label, bx + pillW / 2, presetY + pillH / 2, {
-        size: 11.5,
-        color: isCur ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      JOS_PRESETS.map((pr) => ({
         id: `jos-preset-${pr.n}`,
-        x: bx,
-        y: presetY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pr.label,
+        active: n === pr.n,
+        tone: 'blue',
         onClick: () => {
           setParam?.(pr.n);
           setExtra?.('focusNode', 0);
         },
-      });
-    });
+      })),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 98, pillH: 24, gap: 7, fontSize: 11.5, seedBase: 18010, seedStep: 17 }
+    );
 
     const hoverK = hoverTag?.startsWith('jnode-') ? Number(hoverTag.slice(6)) : 0;
     const pinnedK = extra?.focusNode ?? 0;
     const activeK = hoverK || (pinnedK <= n ? pinnedK : 0);
 
-    const cx = layout.leftCx;
-    const cy = layout.leftCy - 14;
-    const R = Math.min(layout.leftW * 0.31, layout.safeH * 0.29, 124);
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 16,
+      bottomPad: 74,
+      sidePad: 22,
+    });
+    const cx = stage.cx;
+    const cy = stage.cy;
+    const R = Math.max(42, Math.min(stage.w * 0.34, stage.h * 0.42, 124));
 
     // Base ring
     roughCircle(ctx, cx, cy, R, {
@@ -145,10 +144,7 @@ export const josephusCircleProof: ProofModule = {
       seed: 18100,
     });
 
-    const nodePos = (k: number): [number, number] => {
-      const ang = -Math.PI / 2 + ((k - 1) / n) * Math.PI * 2;
-      return [cx + Math.cos(ang) * R, cy + Math.sin(ang) * R];
-    };
+    const nodePos = (k: number): [number, number] => circleOrbitPoint(cx, cy, R, k - 1, n);
 
     const r1Deleted = new Set(jos.rounds[0]?.deleted || []);
     const laterDeleted = new Set(jos.rounds.slice(1).flatMap((r) => r.deleted));
@@ -187,9 +183,9 @@ export const josephusCircleProof: ProofModule = {
       }
     }
 
-    // Draw nodes 1..n
+    // Draw nodes 1..n via drawModularWheel
+    const wheelNodes: WheelNodeSpec[] = [];
     for (let k = 1; k <= n; k++) {
-      const [px, py] = nodePos(k);
       const isSurv = k === jos.survivor;
       const isR1Del = r1Deleted.has(k);
       const isLaterDel = laterDeleted.has(k);
@@ -212,14 +208,14 @@ export const josephusCircleProof: ProofModule = {
 
       const isFinalWinner = stepIdx >= 2 && isSurv;
       const isAct = activeK === k;
-      const fill = isAct
+      const baseStroke = isAct
         ? pal.gold
         : isFinalWinner
         ? pal.green
         : eliminated
-        ? pal.ghost
+        ? pal.red
         : isR1Del && stepIdx === 0
-        ? pal.redSoft
+        ? pal.red
         : pal.blue;
 
       const nodeR = isFinalWinner || isAct ? 14 : n > 12 ? 10.5 : 12.5;
@@ -227,49 +223,33 @@ export const josephusCircleProof: ProofModule = {
         (hoverTag === 'round1' && !isR1Del) ||
         (hoverTag === 'surv' && !isSurv);
 
-      ctx.save();
-      ctx.globalAlpha = isAct ? 1 : dim ? 0.25 : eliminated ? 0.42 : 1;
-      roughCircle(ctx, px, py, nodeR, {
-        fill: isFinalWinner ? pal.greenSoft : eliminated ? pal.cardBg : pal.blueSoft,
-        stroke: isAct ? pal.gold : isFinalWinner ? pal.green : eliminated ? pal.red : fill,
-        lw: isFinalWinner || isAct ? 3 : 1.9,
-        seed: 18300 + k * 23,
-      });
-      handLabel(ctx, `${k}`, px, py + 1, {
-        size: n > 12 ? 14.5 : 16.5,
-        color: isAct ? pal.gold : isFinalWinner ? pal.green : eliminated ? pal.muted : pal.ink,
-        halo: pal.halo,
-      });
-
-      if (eliminated) {
-        const cr = nodeR * 0.72;
-        roughLine(ctx, px - cr, py - cr, px + cr, py + cr, {
-          stroke: pal.red,
-          lw: 2,
-          alpha: 0.85,
-          seed: 18400 + k * 13,
-          doubleStroke: false,
-        });
-        roughLine(ctx, px + cr, py - cr, px - cr, py + cr, {
-          stroke: pal.red,
-          lw: 2,
-          alpha: 0.85,
-          seed: 18450 + k * 13,
-          doubleStroke: false,
-        });
-      }
-      ctx.restore();
-
-      registerRegion({
+      wheelNodes.push({
         id: `jnode-${k}`,
-        x: px - nodeR - 4,
-        y: py - nodeR - 4,
-        w: (nodeR + 4) * 2,
-        h: (nodeR + 4) * 2,
-        cursor: 'pointer',
+        slot: k - 1,
+        label: `${k}`,
+        fill: isFinalWinner ? pal.greenSoft : eliminated ? pal.cardBg : pal.blueSoft,
+        stroke: baseStroke,
+        labelColor: isAct ? pal.gold : isFinalWinner ? pal.green : eliminated ? pal.muted : pal.ink,
+        radius: nodeR,
+        hitRadius: nodeR + 4,
+        lw: isFinalWinner || isAct ? 3 : 1.9,
+        alpha: isAct ? 1 : dim ? 0.25 : eliminated ? 0.42 : 1,
+        struckOut: eliminated,
+        strikeColor: pal.red,
+        hoverTag: `jnode-${k}`,
         onClick: () => setExtra?.('focusNode', pinnedK === k ? 0 : k),
       });
     }
+
+    drawModularWheel(ctx, pal, wheelNodes, registerRegion, {
+      cx,
+      cy,
+      radius: R,
+      slotCount: n,
+      showRing: false,
+      fontSize: n > 12 ? 14.5 : 16.5,
+      seedBase: 18300,
+    });
 
     // Center badge
     handLabel(ctx, stepIdx >= 2 ? `J(${n}) = ${jos.survivor}` : `n = ${n}`, cx, cy - 8, {
@@ -304,69 +284,92 @@ export const josephusCircleProof: ProofModule = {
     }
 
     // Bottom Binary Left-Rotation panel
-    const binY = Math.min(layout.safeBot - 36, cy + R + 58);
+    const binY = Math.min(layout.safeBot - 30, cy + R + 56);
     const binAlpha = stepIdx < 2 ? 0.3 : stepIdx === 3 ? 1 : 0.82;
     const bitSpot = hoverTag === 'bits';
     const bitsN = jos.binaryN.split('');
     const bitsJ = jos.binaryRotated.padStart(bitsN.length, '0').split('');
-    const boxW = 26;
+    const bitGap = 4;
+    const arrowGap = Math.min(40, Math.max(24, layout.leftW * 0.1));
+    const boxW = Math.min(26, Math.max(14, Math.floor((layout.leftW - arrowGap - 36) / (bitsN.length * 2) - bitGap)));
     const boxH = 28;
-    const bitGap = 5;
     const groupW = bitsN.length * (boxW + bitGap) - bitGap;
-    const arrowGap = 40;
     const leftStartX = cx - groupW - arrowGap / 2;
     const rightStartX = cx + arrowGap / 2;
 
-    ctx.save();
-    ctx.globalAlpha = binAlpha;
+    const makeBitGrid = (gx: number): GridLayout => ({
+      rows: 1,
+      cols: bitsN.length,
+      gx,
+      gy: binY - boxH / 2,
+      cellW: boxW,
+      cellH: boxH,
+      gapX: bitGap,
+      gapY: 0,
+      totalW: groupW,
+      totalH: boxH,
+      cellCenter: (_r, c) => [gx + c * (boxW + bitGap) + boxW / 2, binY],
+    });
+
     handLabel(ctx, `n = (${jos.binaryN})₂`, leftStartX + groupW / 2, binY - 22, {
       size: 15,
       color: pal.blue,
       halo: pal.halo,
+      alpha: binAlpha,
     });
     handLabel(ctx, `J(n) = (${jos.binaryRotated})₂ = ${jos.survivor}`, rightStartX + groupW / 2, binY - 22, {
       size: 15,
       color: pal.green,
       halo: pal.halo,
+      alpha: binAlpha,
     });
 
-    bitsN.forEach((b, i) => {
-      const bx = leftStartX + i * (boxW + bitGap);
-      const isMSB = i === 0;
-      roughRoundRect(ctx, bx, binY - boxH / 2, boxW, boxH, 5, {
-        fill: isMSB ? pal.violetSoft : pal.blueSoft,
-        stroke: isMSB ? pal.violet : pal.blue,
-        lw: bitSpot || isMSB ? 2.4 : 1.5,
-        seed: 18600 + i * 19,
-      });
-      handLabel(ctx, b, bx + boxW / 2, binY + 1, {
-        size: 17,
-        color: isMSB ? pal.violet : pal.ink,
-      });
-    });
+    drawCellGrid(
+      ctx,
+      pal,
+      makeBitGrid(leftStartX),
+      bitsN.map((b, i) => ({
+        id: `jos-bit-n-${i}`,
+        row: 0,
+        col: i,
+        label: b,
+        tone: i === 0 ? 'violet' : 'blue',
+        labelColor: i === 0 ? pal.violet : pal.ink,
+        lw: bitSpot || i === 0 ? 2.4 : 1.5,
+        alpha: binAlpha,
+      })),
+      registerRegion,
+      { inset: 0, radius: 5, fontSize: boxW > 20 ? 17 : 13, seedBase: 18600 }
+    );
 
     roughArrow(ctx, leftStartX + groupW + 6, binY, rightStartX - 6, binY, {
       stroke: pal.violet,
       lw: 2.2,
       headSize: 7,
+      alpha: binAlpha,
       seed: 18650,
     });
 
-    bitsJ.forEach((b, i) => {
-      const bx = rightStartX + i * (boxW + bitGap);
-      const isLSB = i === bitsJ.length - 1;
-      roughRoundRect(ctx, bx, binY - boxH / 2, boxW, boxH, 5, {
-        fill: isLSB ? pal.violetSoft : pal.greenSoft,
-        stroke: isLSB ? pal.violet : pal.green,
-        lw: bitSpot || isLSB ? 2.4 : 1.5,
-        seed: 18700 + i * 19,
-      });
-      handLabel(ctx, b, bx + boxW / 2, binY + 1, {
-        size: 17,
-        color: isLSB ? pal.violet : pal.green,
-      });
-    });
-    ctx.restore();
+    drawCellGrid(
+      ctx,
+      pal,
+      makeBitGrid(rightStartX),
+      bitsJ.map((b, i) => {
+        const isLSB = i === bitsJ.length - 1;
+        return {
+          id: `jos-bit-j-${i}`,
+          row: 0,
+          col: i,
+          label: b,
+          tone: isLSB ? 'violet' : 'green',
+          labelColor: isLSB ? pal.violet : pal.green,
+          lw: bitSpot || isLSB ? 2.4 : 1.5,
+          alpha: binAlpha,
+        };
+      }),
+      registerRegion,
+      { inset: 0, radius: 5, fontSize: boxW > 20 ? 17 : 13, seedBase: 18700 }
+    );
 
     const summary: SummaryLine[] = [
       { text: `n = ${n} = 2^${jos.m} + ${jos.ell}`, color: pal.blue, tag: 'ring' },

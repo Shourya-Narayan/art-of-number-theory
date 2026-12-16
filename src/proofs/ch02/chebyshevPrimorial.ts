@@ -1,4 +1,11 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
+import {
+  computeGridLayout,
+  computeStageBox,
+  drawCellGrid,
+  drawPillBar,
+  type GridCellSpec,
+} from '../../engine/canvasUi';
 import { computeChebyshevStage } from '../../engine/math/models/ch02';
 import {
   drawSummaryCard,
@@ -95,41 +102,43 @@ export const chebyshevPrimorialProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Preset pills at top
-    const pillW = 114;
-    const pillH = 24;
-    const rowW = CHEB_PRESETS.length * pillW + (CHEB_PRESETS.length - 1) * 7;
-    const pxStart = layout.leftCx - rowW / 2;
-    const presetY = layout.safeTop + 2;
-    CHEB_PRESETS.forEach((pr, idx) => {
-      const bx = pxStart + idx * (pillW + 7);
-      const isCur = n === pr.n;
-      roughRoundRect(ctx, bx, presetY, pillW, pillH, 8, {
-        fill: isCur ? pal.blueSoft : pal.cardBg,
-        stroke: isCur ? pal.blue : pal.cardBorder,
-        lw: isCur ? 2 : 1.2,
-        seed: 34010 + idx * 17,
-      });
-      handLabel(ctx, pr.label, bx + pillW / 2, presetY + pillH / 2, {
-        size: 11.5,
-        color: isCur ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      CHEB_PRESETS.map((pr) => ({
         id: `cheb-preset-${pr.n}`,
-        x: bx,
-        y: presetY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pr.label,
+        active: n === pr.n,
+        tone: 'blue',
         onClick: () => setParam?.(pr.n),
-      });
-    });
+      })),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 114, pillH: 24, gap: 7, fontSize: 11.5, seedBase: 34010, seedStep: 17 }
+    );
 
     // Band 1: Integer Strip 1..n showing lower primes (blue) vs mid primes (gold)
-    const stripW = Math.min(layout.leftW - 54, 490);
-    const stripX = layout.leftCx - stripW / 2;
-    const stripY = presetY + pillH + 26;
-    const cellW = stripW / n;
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 22,
+      bottomPad: 42,
+      sidePad: 24,
+      maxW: 490,
+    });
+    const stripW = stage.w;
+    const stripX = stage.x;
+    const stripY = stage.y;
     const cutoff = info.leftCutoff;
+
+    const stripGrid = computeGridLayout(layout, 1, n, {
+      topY: stripY + 4,
+      bottomPad: Math.max(0, layout.safeBot - (stripY + 38)),
+      sidePad: 24,
+      maxCellW: Math.floor(490 / n),
+      maxCellH: 32,
+      minCellW: 10,
+      minCellH: 24,
+      gapX: 4,
+    });
 
     handLabel(
       ctx,
@@ -137,35 +146,37 @@ export const chebyshevPrimorialProof: ProofModule = {
         ? `Integer Strip [1, ${n}] · Split at m+1 = ${cutoff}`
         : `Even n = ${n}: Composite end adds zero new primes`,
       layout.leftCx,
-      stripY - 8,
+      stripGrid.gy - 12,
       { size: 14, color: pal.ink }
     );
 
+    const stripCells: GridCellSpec[] = [];
     for (let k = 1; k <= n; k++) {
-      const x = stripX + (k - 1) * cellW + 2;
-      const w = cellW - 4;
       const isP = info.primesUpToN.includes(k);
       const isMidP = info.midPrimes.includes(k);
       const dim = Boolean(hoverTag === 'trap' && !isMidP);
-      const fill = isMidP ? pal.goldSoft : isP ? pal.blueSoft : pal.cardBg;
-      const stroke = isMidP ? pal.gold : isP ? pal.blue : pal.ghost;
-      roughRoundRect(ctx, x, stripY + 4, w, 32, 5, {
-        fill,
-        stroke,
+      stripCells.push({
+        id: `cheb-k-${k}`,
+        row: 0,
+        col: k - 1,
+        label: `${k}`,
+        fill: isMidP ? pal.goldSoft : isP ? pal.blueSoft : pal.cardBg,
+        stroke: isMidP ? pal.gold : isP ? pal.blue : pal.ghost,
+        labelColor: isMidP ? pal.gold : isP ? pal.blue : pal.muted,
         lw: isMidP ? 2.4 : isP ? 1.8 : 1.1,
         alpha: dim ? 0.25 : 1,
-        seed: 34100 + k * 13,
-      });
-      handLabel(ctx, `${k}`, x + w / 2, stripY + 20, {
-        size: w > 28 ? 14.5 : 12,
-        color: isMidP ? pal.gold : isP ? pal.blue : pal.muted,
-        alpha: dim ? 0.35 : 1,
       });
     }
+    drawCellGrid(ctx, pal, stripGrid, stripCells, registerRegion, {
+      inset: 0,
+      radius: 5,
+      fontSize: stripGrid.cellW > 26 ? 14.5 : 11.5,
+      seedBase: 34100,
+    });
 
     // Split marker at cutoff
-    const cutLineX = stripX + cutoff * cellW;
-    roughLine(ctx, cutLineX, stripY, cutLineX, stripY + 42, {
+    const cutLineX = stripGrid.gx + cutoff * (stripGrid.cellW + stripGrid.gapX) - stripGrid.gapX / 2;
+    roughLine(ctx, cutLineX, stripGrid.gy - 4, cutLineX, stripGrid.gy + stripGrid.cellH + 6, {
       stroke: pal.red,
       lw: 2,
       dash: [4, 3],
@@ -173,7 +184,7 @@ export const chebyshevPrimorialProof: ProofModule = {
     });
 
     // Band 2: Fraction Cancellation (odd) or Even Reduction diagram
-    const midY = stripY + 62;
+    const midY = stripGrid.gy + stripGrid.cellH + 22;
     if (info.isOdd) {
       const boxW = stripW;
       const fracP = stepIdx === 1 ? prog : stepIdx > 1 ? 1 : 0.35;

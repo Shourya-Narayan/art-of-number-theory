@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { getContentId } from '../data/contentIdentity';
 import type { ProofSummary } from '../data/types';
-import { getTheoremItemKey } from '../engine/theoremLinks';
 
 export interface TheoremLinkContextValue {
   currentItemKey: string | null;
@@ -25,7 +25,7 @@ export function TheoremLinkProvider({
   onNavigate,
   children,
 }: TheoremLinkProviderProps) {
-  const currentItemKey = currentItem ? getTheoremItemKey(currentItem) : null;
+  const currentItemKey = currentItem ? getContentId(currentItem) : null;
   const currentChapter = currentItem?.chapter;
 
   const value = useMemo<TheoremLinkContextValue>(

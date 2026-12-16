@@ -1,11 +1,11 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeEqualSetsMap } from '../../engine/math/models/ch04';
+import { computeStageBox, drawPillBar } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   handLabel,
   roughArrow,
   roughCircle,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -72,40 +72,32 @@ export const equalSetsMapProof: ProofModule = {
     const info = computeEqualSetsMap(a, m);
     const prog = easeOutCubic(t);
 
-    const pillW = 72;
-    const pillH = 24;
-    const pillY = layout.safeTop + 6;
-    const pillStartX = layout.leftCx - ((EQ_MODULI.length * (pillW + 8)) - 8) / 2;
-    EQ_MODULI.forEach((modVal, idx) => {
-      const bx = pillStartX + idx * (pillW + 8);
-      const active = idx === modIdx;
-      roughRoundRect(ctx, bx, pillY, pillW, pillH, 8, {
-        fill: active ? pal.blueSoft : pal.cardBg,
-        stroke: active ? pal.blue : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 24010 + idx * 19,
-      });
-      handLabel(ctx, `mod ${modVal}`, bx + pillW / 2, pillY + pillH / 2, {
-        size: 13,
-        color: active ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      EQ_MODULI.map((modVal, idx) => ({
         id: `eq-mod-${modVal}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: `mod ${modVal}`,
+        active: idx === modIdx,
+        tone: 'blue' as const,
         onClick: () => setExtra?.('modIdx', idx),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 72, gap: 8, fontSize: 13, seedBase: 24010 }
+    );
 
-    const colGap = Math.min(layout.leftW * 0.48, 220);
-    const leftColX = layout.leftCx - colGap / 2;
-    const rightColX = layout.leftCx + colGap / 2;
-    const topY = pillY + 46;
-    const availH = Math.max(160, layout.safeBot - topY - 26);
-    const rowStep = availH / Math.max(1, m - 1);
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 22,
+      bottomPad: 26,
+      sidePad: 24,
+      maxW: 220,
+    });
+    const colGap = Math.min(stage.w, layout.leftW * 0.48, 220);
+    const leftColX = stage.cx - colGap / 2;
+    const rightColX = stage.cx + colGap / 2;
+    const topY = stage.y;
+    const rowStep = stage.h / Math.max(1, m - 1);
     const nodeR = m > 9 ? 13 : 16;
 
     handLabel(ctx, `S = ℤ/${m}ℤ`, leftColX, topY - 18, { size: 16, color: pal.blue });

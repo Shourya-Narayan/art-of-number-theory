@@ -77,19 +77,29 @@ export function useFloatingIsland<T extends HTMLElement = HTMLDivElement>(
   // Keep latest controller in ref so active pointer listeners always read fresh values
   const ctrlRef = useRef(controller);
   ctrlRef.current = controller;
-
-  useEffect(() => {
-    const onResize = () => {
-      setViewport({ w: window.innerWidth, h: window.innerHeight });
-    };
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
+  const activeDragCleanupRef = useRef<(() => void) | null>(null);
 
   const hasSavedPosition = typeof cfg?.x === 'number' && typeof cfg?.y === 'number';
   const orientation: IslandOrientation =
     meta.canRotateVertical && cfg?.orientation === 'vertical' ? 'vertical' : 'horizontal';
   const isCustomPositioned = dragPos !== null || hasSavedPosition;
+
+  useEffect(() => {
+    if (!isCustomPositioned) return;
+    const onResize = () => {
+      setViewport({ w: window.innerWidth, h: window.innerHeight });
+    };
+    onResize();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [isCustomPositioned]);
+
+  useEffect(() => {
+    return () => {
+      activeDragCleanupRef.current?.();
+      activeDragCleanupRef.current = null;
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const el = ref.current;
@@ -243,10 +253,17 @@ export function useFloatingIsland<T extends HTMLElement = HTMLDivElement>(
       const handleCancel = (ev: PointerEvent) => {
         if (ev.pointerId !== pointerId) return;
         cleanup();
+        activeDragCleanupRef.current = null;
         if (dragging) {
           setDragPos(null);
           ctrlRef.current.onSnapSideChange(null);
         }
+      };
+
+      activeDragCleanupRef.current?.();
+      activeDragCleanupRef.current = () => {
+        cleanup();
+        ctrlRef.current.onSnapSideChange(null);
       };
 
       window.addEventListener('pointermove', handleMove, { passive: false });

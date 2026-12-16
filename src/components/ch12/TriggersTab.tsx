@@ -1,6 +1,7 @@
 import { AlertTriangle, ExternalLink, Search } from 'lucide-react';
 import { memo, useDeferredValue, useMemo, useState } from 'react';
 import { CH12_TRIGGER_SIGNALS } from '../../data/ch12';
+import { filterTriggersByConcept } from '../../engine/conceptSearch';
 import { MathText } from '../MathText';
 
 interface TriggersTabProps {
@@ -20,20 +21,12 @@ export const TriggersTab = memo(function TriggersTab({ onJumpTo }: TriggersTabPr
   const deferredQuery = useDeferredValue(triggerQuery);
 
   const filteredTriggers = useMemo(() => {
-    const q = deferredQuery.trim().toLowerCase();
-    return CH12_TRIGGER_SIGNALS.filter((tr) => {
-      if (triggerPart !== 'All' && tr.part !== triggerPart) return false;
-      if (!q) return true;
-      return (
-        tr.signal.toLowerCase().includes(q) ||
-        tr.firstStrike.toLowerCase().includes(q) ||
-        tr.secondStrike.toLowerCase().includes(q) ||
-        `#${tr.id}`.includes(q) ||
-        `ch${tr.chapter}`.includes(q) ||
-        `ch.${tr.chapter}`.includes(q) ||
-        tr.refs.some((r) => r.label.toLowerCase().includes(q))
-      );
-    });
+    const byPart =
+      triggerPart === 'All'
+        ? CH12_TRIGGER_SIGNALS
+        : CH12_TRIGGER_SIGNALS.filter((tr) => tr.part === triggerPart);
+    const q = deferredQuery.trim();
+    return q ? filterTriggersByConcept(byPart, q) : byPart;
   }, [triggerPart, deferredQuery]);
 
   return (

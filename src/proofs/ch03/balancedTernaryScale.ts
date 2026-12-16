@@ -1,10 +1,16 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
+import {
+  computeGridLayout,
+  computeStageBox,
+  drawCellGrid,
+  drawNumberLine,
+  drawPillBar,
+} from '../../engine/canvasUi';
 import { computeBalancedTernaryScale } from '../../engine/math/models/ch03';
 import {
   drawSummaryCard,
   handLabel,
   roughArrow,
-  roughLine,
   roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
@@ -98,139 +104,180 @@ export const balancedTernaryScaleProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Preset pills at top
-    const pillW = 108;
-    const pillH = 24;
-    const rowW = SCALE_PRESETS.length * pillW + (SCALE_PRESETS.length - 1) * 6;
-    const pxStart = layout.leftCx - rowW / 2;
-    const presetY = layout.safeTop + 2;
-    SCALE_PRESETS.forEach((pr, i) => {
-      const bx = pxStart + i * (pillW + 6);
-      const isCur = idx === i;
-      roughRoundRect(ctx, bx, presetY, pillW, pillH, 8, {
-        fill: isCur ? pal.blueSoft : pal.cardBg,
-        stroke: isCur ? pal.blue : pal.cardBorder,
-        lw: isCur ? 2 : 1.2,
-        seed: 34010 + i * 17,
-      });
-      handLabel(ctx, pr.label, bx + pillW / 2, presetY + pillH / 2, {
-        size: 11,
-        color: isCur ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      SCALE_PRESETS.map((pr, i) => ({
         id: `bt-preset-${i}`,
-        x: bx,
-        y: presetY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pr.label,
+        active: idx === i,
+        tone: 'blue',
         onClick: () => {
           setParam?.(i);
           pr.trits.forEach((val, j) => setExtra?.(`t${j}`, val));
         },
-      });
+      })),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 108, pillH: 22, gap: 6, fontSize: 11, seedBase: 34010, seedStep: 17 }
+    );
+
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 10,
+      bottomPad: 8,
+      sidePad: 16,
+      maxW: 480,
+      maxH: 330,
     });
 
     // Band 1: Balance Scale Visual (Left Pan (+1), Fulcrum Aside (0), Right Pan (-1))
-    const scaleTopY = presetY + pillH + 18;
-    const panW = 128;
-    const panGap = 18;
-    const totalPanW = 3 * panW + 2 * panGap;
-    const panStartX = layout.leftCx - totalPanW / 2;
-
+    const scaleTopY = stage.y;
     const states = [
-      { eps: 1, title: `LEFT PAN (+1)`, total: `${bt.leftSum}`, col: pal.green, soft: pal.greenSoft },
-      { eps: 0, title: `ASIDE (0)`, total: `0`, col: pal.muted, soft: pal.cardBg },
-      { eps: -1, title: `RIGHT PAN (−1)`, total: `${bt.rightSum}`, col: pal.red, soft: pal.redSoft },
+      { eps: 1, title: `LEFT (+1)`, total: `${bt.leftSum}`, tone: 'green' as const, col: pal.green },
+      { eps: 0, title: `ASIDE (0)`, total: `0`, tone: 'muted' as const, col: pal.muted },
+      { eps: -1, title: `RIGHT (−1)`, total: `${bt.rightSum}`, tone: 'red' as const, col: pal.red },
     ];
 
     handLabel(
       ctx,
-      `Interactive 5-Weight Model (scales identically to 27 weights 1..3²⁶) · Click weights below`,
+      `5-Weight Model (scales to 27 weights 1..3²⁶) · Click weights below`,
       layout.leftCx,
-      scaleTopY,
+      scaleTopY + 4,
       { size: 12, color: pal.muted }
     );
 
-    states.forEach((st, sIdx) => {
-      const px = panStartX + sIdx * (panW + panGap);
-      const py = scaleTopY + 14;
-      roughRoundRect(ctx, px, py, panW, 64, 8, {
-        fill: st.soft,
-        stroke: st.col,
-        lw: 1.8,
-        seed: 34100 + sIdx * 29,
-      });
-      handLabel(ctx, st.title, px + panW / 2, py + 15, { size: 12, color: st.col });
-      const placed = bt.weights
-        .filter((_, wIdx) => bt.signedTrits[wIdx] === st.eps)
-        .join(', ');
-      handLabel(ctx, placed || 'empty', px + panW / 2, py + 36, { size: 13, color: pal.ink });
-      if (st.eps !== 0) {
-        handLabel(ctx, `Sum = ${st.total}`, px + panW / 2, py + 53, { size: 11.5, color: st.col });
-      }
+    const panH = Math.min(56, Math.max(44, stage.h * 0.21));
+    const panGrid = computeGridLayout(layout, 1, 3, {
+      topY: scaleTopY + 14,
+      bottomPad: Math.max(0, layout.safeBot - (scaleTopY + 14 + panH)),
+      sidePad: 16,
+      maxCellW: 140,
+      maxCellH: panH,
+      minCellW: 54,
+      gapX: 10,
     });
 
-    // Band 2: Clickable Weight Decoder Strip (MSB 3^4 .. LSB 1)
-    const stripY = scaleTopY + 96;
-    const tW = 70;
-    const tGap = 10;
-    const stripW = bt.weights.length * tW + (bt.weights.length - 1) * tGap;
-    const tStartX = layout.leftCx - stripW / 2;
+    drawCellGrid(
+      ctx,
+      pal,
+      panGrid,
+      states.map((st, sIdx) => {
+        const placed = bt.weights
+          .filter((_, wIdx) => bt.signedTrits[wIdx] === st.eps)
+          .join(', ');
+        return {
+          id: `bt-pan-${sIdx}`,
+          row: 0,
+          col: sIdx,
+          label: placed || 'empty',
+          subLabel: st.eps === 0 ? st.title : `${st.title} Σ=${st.total}`,
+          tone: st.tone,
+          labelColor: pal.ink,
+          subLabelColor: st.col,
+          lw: 1.8,
+        };
+      }),
+      registerRegion,
+      { inset: 0, radius: 8, fontSize: 12.5, subFontSize: 10.5, seedBase: 34100 }
+    );
 
-    handLabel(ctx, `Scale Reading W = ${bt.leftSum} − ${bt.rightSum} = ${bt.readingW}`, layout.leftCx, stripY, {
-      size: 15,
-      color: pal.blue,
+    // Band 2: Clickable Weight Decoder Strip (MSB 3^4 .. LSB 1)
+    const wtTop = panGrid.gy + panGrid.cellH + 18;
+    const wtH = Math.min(54, Math.max(42, stage.h * 0.2));
+    const wtGrid = computeGridLayout(layout, 1, bt.weights.length, {
+      topY: wtTop,
+      bottomPad: Math.max(0, layout.safeBot - (wtTop + wtH)),
+      sidePad: 16,
+      maxCellW: 72,
+      maxCellH: wtH,
+      minCellW: 28,
+      gapX: 8,
     });
 
     const indicesMsb = [...bt.weights.keys()].reverse();
-    indicesMsb.forEach((wIdx, posIdx) => {
-      const tx = tStartX + posIdx * (tW + tGap);
-      const ty = stripY + 14;
-      const eps = bt.signedTrits[wIdx];
-      const base3D = bt.base3Digits[wIdx];
-      const tileFill = eps > 0 ? pal.greenSoft : eps < 0 ? pal.redSoft : pal.cardBg;
-      const tileStroke = eps > 0 ? pal.green : eps < 0 ? pal.red : pal.cardBorder;
+    drawCellGrid(
+      ctx,
+      pal,
+      wtGrid,
+      indicesMsb.map((wIdx, posIdx) => {
+        const eps = bt.signedTrits[wIdx];
+        const tone = eps > 0 ? 'green' : eps < 0 ? 'red' : 'muted';
+        const tileStroke = eps > 0 ? pal.green : eps < 0 ? pal.red : pal.cardBorder;
+        return {
+          id: `wt-${wIdx}`,
+          row: 0,
+          col: posIdx,
+          label: `${bt.weights[wIdx]}`,
+          subLabel: `ε=${eps > 0 ? '+1' : eps}`,
+          tone,
+          stroke: hoverTag === `wt-${wIdx}` ? pal.gold : tileStroke,
+          labelColor: pal.ink,
+          subLabelColor: eps === 0 ? pal.muted : tileStroke,
+          lw: hoverTag === `wt-${wIdx}` ? 2.6 : 1.7,
+          hoverTag: `wt-${wIdx}`,
+          onClick: () => {
+            const next = eps === -1 ? 0 : eps === 0 ? 1 : -1;
+            setExtra?.(`t${wIdx}`, next);
+          },
+        };
+      }),
+      registerRegion,
+      { inset: 0, radius: 7, fontSize: 14.5, subFontSize: 12, seedBase: 34300 }
+    );
 
-      roughRoundRect(ctx, tx, ty, tW, 68, 7, {
-        fill: tileFill,
-        stroke: hoverTag === `wt-${wIdx}` ? pal.gold : tileStroke,
-        lw: hoverTag === `wt-${wIdx}` ? 2.6 : 1.7,
-        seed: 34300 + posIdx * 19,
-      });
-      handLabel(ctx, `${bt.weights[wIdx]}`, tx + tW / 2, ty + 15, { size: 14.5, color: pal.ink });
-      handLabel(
-        ctx,
-        `ε = ${eps > 0 ? '+1' : eps}`,
-        tx + tW / 2,
-        ty + 34,
-        { size: 13.5, color: tileStroke }
-      );
-      if (stepIdx >= 1) {
-        handLabel(ctx, `d=${base3D}`, tx + tW / 2, ty + 53, {
-          size: 12.5,
+    if (stepIdx >= 1) {
+      indicesMsb.forEach((wIdx, posIdx) => {
+        const [wx] = wtGrid.cellCenter(0, posIdx);
+        handLabel(ctx, `d=${bt.base3Digits[wIdx]}`, wx, wtGrid.gy + wtGrid.cellH + 10, {
+          size: 12,
           color: pal.gold,
           alpha: stepIdx === 1 ? prog : 1,
         });
-      }
-
-      registerRegion({
-        id: `wt-${wIdx}`,
-        x: tx,
-        y: ty,
-        w: tW,
-        h: 68,
-        cursor: 'pointer',
-        onClick: () => {
-          const next = eps === -1 ? 0 : eps === 0 ? 1 : -1;
-          setExtra?.(`t${wIdx}`, next);
-        },
       });
-    });
+    }
 
-    // Band 3: Step-dependent insight (Step 1 decoding, Step 2/3 27-codeword vs Pigeonhole)
-    const botY = stripY + 98;
-    const botW = Math.min(layout.leftW - 44, 460);
-    roughRoundRect(ctx, layout.leftCx - botW / 2, botY, botW, 64, 8, {
+    // Band 3: Number Line showing Reading W in [-121, +121] and shifted base-3 sum
+    const nlY = wtGrid.gy + wtGrid.cellH + (stepIdx >= 1 ? 36 : 24);
+    const nlW = Math.min(stage.w - 32, 420);
+    const nlX = layout.leftCx - nlW / 2;
+    const wSignStr = bt.readingW >= 0 ? `+${bt.readingW}` : `${bt.readingW}`;
+    drawNumberLine(
+      ctx,
+      pal,
+      registerRegion,
+      {
+        x: nlX,
+        y: nlY,
+        w: nlW,
+        min: -bt.offset,
+        max: bt.offset,
+        ticks: [-bt.offset, 0, bt.offset],
+        arrowEnds: true,
+        stroke: pal.muted,
+        lw: 1.6,
+        tickFontSize: 11,
+        labelFontSize: 12.5,
+        seedBase: 34500,
+      },
+      [
+        {
+          id: 'bt-w-mark',
+          value: bt.readingW,
+          label: stepIdx >= 1 ? `W=${wSignStr} → ${bt.shiftedSum}` : `W=${wSignStr}`,
+          tone: bt.readingW > 0 ? 'green' : bt.readingW < 0 ? 'red' : 'blue',
+          style: 'circle',
+          radius: 6,
+          labelPosition: 'above',
+          hoverTag: 'bt-sum',
+        },
+      ]
+    );
+
+    // Band 4: Step-dependent insight (Step 1 decoding, Step 2/3 27-codeword vs Pigeonhole)
+    const botY = nlY + 26;
+    const botH = Math.max(46, Math.min(60, layout.safeBot - botY - 4));
+    const botW = Math.min(stage.w, 460);
+    roughRoundRect(ctx, layout.leftCx - botW / 2, botY, botW, botH, 8, {
       fill: stepIdx >= 2 ? pal.greenSoft : pal.goldSoft,
       stroke: stepIdx >= 2 ? pal.green : pal.gold,
       lw: 1.9,
@@ -243,33 +290,33 @@ export const balancedTernaryScaleProof: ProofModule = {
         ctx,
         `Shift + (3⁵−1)/2:  ${bt.readingW} + ${bt.offset} = ${bt.shiftedSum} = (${b3Msb})₃`,
         layout.leftCx,
-        botY + 21,
-        { size: 14, color: pal.ink }
+        botY + botH * 0.34,
+        { size: 13.5, color: pal.ink }
       );
       handLabel(
         ctx,
         `Subtract 1 per base-3 digit → uniquely decodes every pan placement simultaneously!`,
         layout.leftCx,
-        botY + 44,
-        { size: 12, color: pal.gold }
+        botY + botH * 0.72,
+        { size: 11.5, color: pal.gold }
       );
     } else if (stepIdx === 2) {
       handLabel(
         ctx,
         `3 Weighings assign each of 27 objects a unique address (v₁,v₂,v₃) ∈ {−1, 0, +1}³`,
         layout.leftCx,
-        botY + 21,
-        { size: 13.5, color: pal.green }
+        botY + botH * 0.34,
+        { size: 13, color: pal.green }
       );
       handLabel(
         ctx,
         `Reading (W₁, W₂, W₃) maps every true power 3ⁱ directly back to its object!`,
         layout.leftCx,
-        botY + 44,
-        { size: 12.5, color: pal.ink }
+        botY + botH * 0.72,
+        { size: 12, color: pal.ink }
       );
     } else {
-      roughArrow(ctx, layout.leftCx - 180, botY + 32, layout.leftCx - 166, botY + 32, {
+      roughArrow(ctx, layout.leftCx - botW * 0.4, botY + botH * 0.5, layout.leftCx - botW * 0.36, botY + botH * 0.5, {
         stroke: pal.violet,
         lw: 2,
         headSize: 6,
@@ -277,24 +324,19 @@ export const balancedTernaryScaleProof: ProofModule = {
       });
       handLabel(
         ctx,
-        `Why 2 weighings fail: Round 1 leaves ≥ ⌈27/3⌉ = 9 in one pan; Round 2 leaves ≥ ⌈9/3⌉ = 3 tied!`,
+        `Why 2 weighings fail: Round 1 leaves ≥ ⌈27/3⌉ = 9; Round 2 leaves ≥ ⌈9/3⌉ = 3 tied!`,
         layout.leftCx + 4,
-        botY + 21,
-        { size: 12.5, color: pal.violet }
+        botY + botH * 0.34,
+        { size: 12, color: pal.violet }
       );
       handLabel(
         ctx,
-        `No adaptive split breaks a 9-element tie into singletons in 1 step ⇒ Minimum = 3 weighings ✓`,
+        `No adaptive split breaks a 9-element tie into singletons in 1 step ⇒ Minimum = 3 ✓`,
         layout.leftCx,
-        botY + 44,
-        { size: 12.5, color: pal.green }
+        botY + botH * 0.72,
+        { size: 12, color: pal.green }
       );
     }
-    roughLine(ctx, layout.leftCx - botW / 2 + 12, botY + 64, layout.leftCx + botW / 2 - 12, botY + 64, {
-      stroke: pal.ghost,
-      lw: 0.8,
-      seed: 34850,
-    });
 
     const b3Str = [...bt.base3Digits].reverse().join('');
     const summary: SummaryLine[] = [

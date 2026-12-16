@@ -47,9 +47,9 @@ This project turns the whole 12-chapter arc into a live, tactile whiteboard you 
 - **Proof map** shows which results a proof needs, where it is used and which exam questions it leads to. Optional examples, alternative approaches and common mix-ups appear separately. Practice Mode hides the map until you reveal the solution.
 - **Whiteboard ink & navigation**: draw or highlight directly over diagrams and proofs in 4 colors, hold middle-mouse to pan the board, and use `Alt + Scroll` to zoom (click the `%` badge to reset to `100%`).
 - **Movable floating islands & personalizations**: freely repositionable toolbars with edge-snapping vertical rotation, per-island opacity & color tones (via Settings or right-click menu), curated surface themes, accent palettes, drafting grid styles, reading/math scaling, and typography controls.
-- **Notes drawer & local-first cloud sync**: bookmark theorems, track mastery status, and write personal KaTeX study notes with automatic local storage and optional Google Sign-In + Firestore cloud sync (or private Incognito mode).
-- **Chapter 12 Exam Command Center**: 10 master formula sheets, 36 rapid exam-hall trigger signals, 127 searchable ISI & CMI PYQs, a 4-week sprint planner, and a clickable dependency roadmap.
-- **Deep links & PWA**: shareable URLs (`#ch3/thm-3.8@3?view=algebraic`, `#ch11/vieta-jumping@2`, plus `view=split` and `solution=<n>`) and offline-capable PWA support.
+- **Notes drawer, mastery engine, study insights & local-first cloud sync**: bookmark theorems, track honest mastery tiers (`Unseen`, `Studying`, `Practiced`, `Mastered`, `Review`), inspect your 14-day activity heatmap, 19-technique mastery radar, and auto-curated Mistake Notebook with one-click guided drills and KaTeX-ready Markdown study sheet export, run unified multi-item guided study/practice sessions (`Smart Session`, `Chapter Drill`, `Review Queue`), write personal KaTeX study notes, and sync activity logs locally or via optional Google Sign-In + Firestore with private Incognito mode.
+- **Chapter 12 Exam Command Center & Mock Exam Hall**: 10 master formula sheets, 36 rapid exam-hall trigger signals, 127 searchable ISI & CMI PYQs, an adaptive forgetting-curve & exam-priority revision planner, a spoiler-locked timed ISI/CMI Mock Exam Simulator with honest self-grading and weak-spot repair sessions, a 4-week sprint planner, and a clickable dependency roadmap.
+- **Concept & technique search, deep links & offline PWA**: search by theorem name, mathematical symbol, or Olympiad technique (LTE, CRT, Bézout, Vieta jumping, Quadratic Reciprocity), share deep links (`#ch3/thm-3.8@3?view=algebraic`, `#ch11/vieta-jumping@2`, plus `view=split` and `solution=<n>`), download chapters 1–12 for offline study, and auto-sync queued offline changes on reconnect.
 
 ---
 
@@ -109,9 +109,35 @@ npm run dev
 
 ### Finding and linking proofs
 
-Paste an ID such as `1/thm-1.10` or a saved hash such as `#ch1/euclid-tiling@2?view=split` into Atlas search. Include the chapter to distinguish repeated IDs such as `1/l2.9` and `2/l2.9`. Saved links, notes and ink keep their existing keys.
+Paste an ID such as `1/thm-1.10` or a saved hash such as `#ch1/euclid-tiling@2?view=split` into Atlas search. Include the chapter to distinguish repeated IDs such as `1/l2.9` and `2/l2.9`. Saved links, notes and ink keep their existing proof identifiers.
 
 When editing proof data, use fully qualified `relations` targets. For example, Euclid's proof has `{ kind: 'requires', target: '1/lem-1.9' }`. Only `requires` creates a prerequisite. See [the six relationship types and migration checks](./ARCHITECTURE.md#curriculum-identity-and-relationships).
+
+### Studying on a shared device
+
+Guest work stays in this browser until you sign in. Signing in imports guest notes and learning events into that account. Each signed-in learner has separate notes, progress, ink and history. Signing out hides that account's data and keeps its pending edits for the next sign-in. Whiteboard ink stays on the device. Older drawings with no recorded owner remain in the guest workspace.
+
+Use **Go Incognito** for a temporary session. Its notes, attempts and drawings live in memory. Leaving Incognito discards them. Switching learners also resets the current attempt and guided queue. A cancelled Google sign-in leaves Incognito active.
+
+Browser storage is shared by anyone with access to the same browser profile. For private work on a shared computer, use a separate browser profile or Incognito. Clearing site data removes local drafts and downloads.
+
+### Studying offline
+
+In a production build on HTTPS or localhost, choose **Save offline** in the Atlas or open **Settings > Account** to download multiple chapters. On a first visit, allow the service worker to activate and reload if prompted. A chapter is ready once the app verifies its reader, styles, fonts, diagrams and lesson files. Keep the page open while downloads finish. You can close Settings, stop after a chapter or retry only the chapters that failed.
+
+After an update, download chapters for the new version when you are online. If a browser evicts files, the app rechecks the remaining downloads and can repair missing files. Clearing offline chapters leaves your notes and history alone.
+
+Guests can work locally. Signed-in learners can edit notes while their profile is loading or offline. If the browser cannot restore your sign-in offline, check which account is shown before making edits. Guest work can transfer to the next account that signs in. Reconnect to resume sync or retry from **Settings > Account**. If the browser blocks storage, copy any unsaved note before you leave.
+
+### Study time and first attempts
+
+Study time counts foreground seconds once per proof session, up to two hours. Switching tabs pauses the clock. A visit normally counts after 15 seconds, or sooner if you reach the last step. Returning to the same proof within 30 minutes adds study time without adding another visit.
+
+Quick checks keep the first answer for review and mastery. You can retry a question and see the result in your history. A correct retry leaves the first miss visible until a new first attempt. Previously saved time totals may include overlapping time from older versions.
+
+### Guided sessions & revision blocks
+
+Guided study queues wait for each proof to finish loading before marking the previous item done or stepping forward. If you jump elsewhere mid-session, the dock offers **Resume** so you can return to the queued item without skipping or completing it early. Daily blocks in Chapter 12's adaptive Sprint Planner already budget prerequisite repairs ahead of overdue proofs and launch the exact scheduled sequence, while PYQ drills deduplicate repeated catalog targets before starting. Concept and technique chips in the Atlas are schema-checked against the 531-item catalog so every starter proof resolves cleanly on both desktop and mobile viewports.
 
 ### Scripts & verification
 
@@ -121,6 +147,7 @@ npm run ai:inspect -- --show <query>  # Inspect any item, exact file:start-end l
 npm run ai:inspect -- --graph 1/thm-1.10  # Inspect Euclid's proof connections
 npm run ai:compare                    # Review relationship changes from the published release
 npm run test:fast                     # Unit tests excluding the full syllabus sweep
+npm run test:reliability              # Learner isolation, sync, study-time, guided nav & canvas interaction regressions
 npm run check                         # Strict unused-code tsc + hygiene + ESLint rules + doc checks + full tests
 npm run typecheck                     # Strict TypeScript check (--noUnusedLocals --noUnusedParameters)
 npm run lint:rules                    # ESLint security rules check on firestore.rules
@@ -128,10 +155,10 @@ npm run build                         # Production Vite bundle -> dist/
 NODE_ENV=production npm start         # Serve built dist/ assets + /api/health via server.ts
 npm run lint                          # TypeScript typecheck (tsc --noEmit)
 npm test                              # Unit, server, KaTeX, syllabus & Firestore rule-invariant tests
-npm run test:emulator                 # Firestore progress pagination/concurrency tests (requires Java 21)
+npm run test:emulator                 # Firestore progress & learning-events emulator tests (requires Java 21)
 ```
 
-Verify PWA manifest, icons, and service worker scope for both root (`/`) and GitHub Pages (`/art-of-number-theory/`) deployments:
+Verify the PWA manifest, icons, worker routes and chapter file hashes for both root (`/`) and GitHub Pages (`/art-of-number-theory/`) deployments.
 
 ```bash
 VITE_BASE_PATH=/ npm run build && node scripts/verify-pwa.mjs /
@@ -145,4 +172,4 @@ VITE_BASE_PATH=/art-of-number-theory/ npm run build && node scripts/verify-pwa.m
 - **Proxies**: Set `TRUSTED_PROXY_CIDRS` to your reverse proxy CIDR(s)/IP(s) when deploying behind a load balancer.
 - **Full-stack Node hosting**: Run `npm run build` and start with `NODE_ENV=production npm start`.
 - **Firestore rules**: Deploy `firestore.rules` to your Firebase project whenever updating cloud progress/note schemas.
-- **GitHub Pages**: Pull requests and pushes to `main` run typechecking, unit tests, Firestore emulator tests, and PWA verification for `/` and `/art-of-number-theory/`; pushes to `main` deploy to GitHub Pages via `.github/workflows/deploy.yml`.
+- **GitHub Pages**: Pull requests and pushes to `main` run the full `check` gate (strict unused-code TypeScript, prose hygiene, Firestore rules ESLint, doc checks, and unit/syllabus tests), curriculum audits (`ai:inspect -- --audit` and `ai:compare`), Firestore emulator tests, and PWA verification for `/` and `/art-of-number-theory/`; pushes to `main` deploy to GitHub Pages via `.github/workflows/deploy.yml`.

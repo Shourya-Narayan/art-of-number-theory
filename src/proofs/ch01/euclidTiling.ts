@@ -1,4 +1,5 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeStageBox, drawPillBar } from '../../engine/canvasUi';
 import { extendedGcd } from '../../engine/math/numberTheory';
 import { computeEuclidTiling } from '../../engine/math/models/ch01';
 import {
@@ -108,46 +109,35 @@ export const euclidTilingProof: ProofModule = {
     const { x: bezX, y: bezY } = extendedGcd(a, b);
     const p = easeOutCubic(t);
 
-    const maxW = Math.max(220, layout.leftW - 76);
-    const maxH = Math.max(150, layout.safeH - 134);
-    const scale = Math.min(maxW / 72, maxH / 38);
-    const rectW = a * scale;
-    const rectH = b * scale;
-    const rx = layout.leftCx - rectW / 2;
-    const ry = layout.leftCy - rectH / 2 + 12;
-
     // Clickable textbook presets (Fig 1.1, Lamé Fibonacci worst case, non-coprime d=6)
-    const pillW = 112;
-    const pillH = 24;
-    const presetRowW = EUCLID_PRESETS.length * pillW + (EUCLID_PRESETS.length - 1) * 8;
-    const presetX0 = layout.leftCx - presetRowW / 2;
-    const presetY = layout.safeTop + 2;
-    EUCLID_PRESETS.forEach((pr, idx) => {
-      const px = presetX0 + idx * (pillW + 8);
-      const active = a === pr.a && b === pr.b;
-      roughRoundRect(ctx, px, presetY, pillW, pillH, 8, {
-        fill: active ? pal.blueSoft : pal.cardBg,
-        stroke: active ? pal.blue : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 190 + idx * 19,
-      });
-      handLabel(ctx, pr.label, px + pillW / 2, presetY + pillH / 2, {
-        size: 12.5,
-        color: active ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      EUCLID_PRESETS.map((pr, idx) => ({
         id: `euclid-preset-${idx}`,
-        x: px,
-        y: presetY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pr.label,
+        active: a === pr.a && b === pr.b,
+        tone: 'blue',
         onClick: () => {
           setParam?.(pr.a);
           setExtra?.('b', pr.b);
         },
-      });
+      })),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 112, pillH: 24, gap: 8, fontSize: 12.5, seedBase: 190, seedStep: 19 }
+    );
+
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 24,
+      bottomPad: 34,
+      sidePad: 38,
     });
+    const scale = Math.min(stage.w / 72, stage.h / 38);
+    const rectW = a * scale;
+    const rectH = b * scale;
+    const rx = stage.cx - rectW / 2;
+    const ry = stage.cy - rectH / 2;
 
     // Base outer rectangle
     const rectSpot = hoverTag === 'rect';
@@ -302,8 +292,13 @@ export const euclidTilingProof: ProofModule = {
       y: hy,
       radius: 20,
       onDrag: (nx, ny, lay, setP, setEx) => {
-        const halfDist = Math.abs(nx - lay.leftCx);
-        const halfH = Math.max(4, ny - (lay.leftCy + 12));
+        const dragStage = computeStageBox(lay, {
+          topY: lay.safeTop + 50,
+          bottomPad: 34,
+          sidePad: 38,
+        });
+        const halfDist = Math.abs(nx - dragStage.cx);
+        const halfH = Math.max(4, ny - dragStage.cy);
         const nextA = clamp(Math.round((halfDist * 2) / (scale || 1)), 24, 72);
         const nextB = clamp(Math.round((halfH * 2) / (scale || 1)), 9, 36);
         setP(nextA);

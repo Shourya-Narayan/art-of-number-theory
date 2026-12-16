@@ -23,6 +23,7 @@ interface WhiteboardCanvasProps {
   proof: ProofModule | null;
   activeItemId: string;
   activeItemKey?: string;
+  inkOwnerUid?: string;
   persistInk?: boolean;
   visibleGeometry?: boolean;
   viewportWidthFraction?: number;
@@ -58,6 +59,7 @@ export const WhiteboardCanvas = memo(forwardRef<WhiteboardCanvasHandle, Whiteboa
       proof,
       activeItemId,
       activeItemKey,
+      inkOwnerUid,
       persistInk = true,
       visibleGeometry = true,
       viewportWidthFraction = 1,
@@ -171,8 +173,10 @@ export const WhiteboardCanvas = memo(forwardRef<WhiteboardCanvasHandle, Whiteboa
         transCompRef.current = document.createElement('canvas');
       }
       const out = transOutRef.current;
-      out.width = geom.width;
-      out.height = geom.height;
+      if (out.width !== geom.width || out.height !== geom.height) {
+        out.width = geom.width;
+        out.height = geom.height;
+      }
       const outCtx = out.getContext('2d');
       if (!outCtx) return;
       outCtx.clearRect(0, 0, out.width, out.height);
@@ -207,6 +211,7 @@ export const WhiteboardCanvas = memo(forwardRef<WhiteboardCanvasHandle, Whiteboa
       scribbleCanvasRef,
       activeItemId,
       activeItemKey,
+      inkOwnerUid,
       persistInk,
       visibleGeometry,
       pan,
@@ -246,7 +251,7 @@ export const WhiteboardCanvas = memo(forwardRef<WhiteboardCanvasHandle, Whiteboa
     useEffect(() => {
       cancelTransition();
       markDirtyAndSchedule();
-    }, [theme, penWidthPx, cancelTransition, markDirtyAndSchedule]);
+    }, [theme, cancelTransition, markDirtyAndSchedule]);
 
     // Sync canvas DPR sizing, proportionally rescale strokes, and cancel transition on resize
     const { rescaleStrokesForViewport, redrawScribbles } = ink;
@@ -442,11 +447,18 @@ export const WhiteboardCanvas = memo(forwardRef<WhiteboardCanvasHandle, Whiteboa
       };
     }, [gestures.layoutRef, gestures.handlesRef, gestures.regionsRef, gestures.pointerRef]);
 
+    const activeStepLabel = proof?.steps[stepIdx]?.label ?? '';
+    const canvasAriaLabel = proof
+      ? `Interactive visual proof ${proof.badge}: ${proof.title}, step ${Math.min(stepIdx + 1, Math.max(1, proof.steps.length))} of ${Math.max(1, proof.steps.length)}${activeStepLabel ? `, ${activeStepLabel}` : ''}`
+      : 'Interactive visual proof canvas';
+
     return (
       <>
         <canvas
           id="geometryCanvas"
           ref={geomCanvasRef}
+          role="img"
+          aria-label={canvasAriaLabel}
           style={{
             display: visibleGeometry ? 'block' : 'none',
             cursor: gestures.isMiddlePanning
@@ -469,6 +481,7 @@ export const WhiteboardCanvas = memo(forwardRef<WhiteboardCanvasHandle, Whiteboa
         <canvas
           id="scribbleCanvas"
           ref={scribbleCanvasRef}
+          aria-hidden="true"
           className={!visibleGeometry || viewportWidthFraction < 0.99 ? 'scribble-over-ui' : ''}
           style={{
             pointerEvents: tool === 'drag' ? 'none' : 'auto',

@@ -1,5 +1,6 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { isBinomOdd, popcount } from '../../engine/math/numberTheory';
+import { computeGridLayout, drawCellGrid, drawPillBar, type GridCellSpec } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   handLabel,
@@ -64,49 +65,44 @@ export const lucasSierpinskiProof: ProofModule = {
     const solidRows = new Set([0, 1, 3, 7, 15]);
     const totalRows = 16;
 
-    // Quick row preset pills
-    const pillW = 68;
-    const pillH = 22;
-    const gap = 8;
-    const pillY = layout.safeTop + 4;
-    const startX = layout.leftCx - ((LUCAS_PRESET_ROWS.length * (pillW + gap)) - gap) / 2;
-    LUCAS_PRESET_ROWS.forEach((rVal, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = selN === rVal;
-      roughRoundRect(ctx, bx, pillY, pillW, pillH, 7, {
-        fill: active ? pal.violetSoft : pal.cardBg,
-        stroke: active ? pal.violet : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 8010 + idx * 17,
-      });
-      handLabel(ctx, `row ${rVal}`, bx + pillW / 2, pillY + pillH / 2, {
-        size: 12,
-        color: active ? pal.violet : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      LUCAS_PRESET_ROWS.map((rVal) => ({
         id: `lucas-row-${rVal}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: `row ${rVal}`,
+        active: selN === rVal,
+        tone: 'violet' as const,
         onClick: () => setParam?.(rVal),
-      });
-    });
+      })),
+      registerRegion,
+      { y: layout.safeTop + 4, pillW: 68, pillH: 22, gap: 8, radius: 7, fontSize: 12, seedBase: 8010 }
+    );
 
-    const topY = pillY + pillH + 14;
-    const availH = Math.max(160, layout.safeBot - topY - 12);
-    const cell = Math.min(Math.floor((layout.leftW - 44) / totalRows), Math.floor(availH / totalRows), 26);
-    const cx = layout.leftCx;
+    const grid = computeGridLayout(layout, totalRows, totalRows, {
+      topY: pillBot + 14,
+      bottomPad: 12,
+      sidePad: 22,
+      maxCellW: 26,
+      maxCellH: 26,
+      square: true,
+    });
+    const cell = grid.cellW;
+    const cx = grid.gx + grid.totalW / 2;
+    const topY = grid.gy;
 
     const animRows = stepIdx === 0 ? Math.max(1, Math.ceil(prog * totalRows)) : totalRows;
 
     let hoveredCell: { n: number; k: number; odd: boolean } | null = null;
+    const gridCells: GridCellSpec[] = [];
 
     for (let n = 0; n < animRows; n++) {
+      const colOffset = (totalRows - 1 - n) / 2;
+      const [firstCx, rowCy] = grid.cellCenter(n, colOffset);
+      const rx0 = firstCx - cell / 2;
+      const ry = rowCy - cell / 2;
       const rowW = (n + 1) * cell;
-      const rx0 = cx - rowW / 2;
-      const ry = topY + n * cell;
       const isSelectedRow = n === selN;
       const isSolid = solidRows.has(n);
 
@@ -119,7 +115,7 @@ export const lucasSierpinskiProof: ProofModule = {
         });
       }
 
-      if (n === selN || solidRows.has(n) || n % 4 === 0) {
+      if (n === selN || isSolid || n % 4 === 0) {
         handLabel(ctx, `${n}`, rx0 - 16, ry + cell / 2, {
           size: n === selN ? 17 : 13,
           color: n === selN ? pal.violet : isSolid ? pal.gold : pal.muted,
@@ -129,16 +125,16 @@ export const lucasSierpinskiProof: ProofModule = {
 
       for (let k = 0; k <= n; k++) {
         const odd = isBinomOdd(n, k);
-        const x = rx0 + k * cell;
-        const y = ry;
-        const pad = 1.6;
+        const [cellCx, cellCy] = grid.cellCenter(n, k + colOffset);
+        const x = cellCx - cell / 2;
+        const y = cellCy - cell / 2;
 
         if (pointer && pointer.x >= x && pointer.x <= x + cell && pointer.y >= y && pointer.y <= y + cell) {
           hoveredCell = { n, k, odd };
         }
 
         const isHov = hoveredCell && hoveredCell.n === n && hoveredCell.k === k;
-        const dimForSolid = hoverTag === 'solid' && !solidRows.has(n);
+        const dimForSolid = hoverTag === 'solid' && !isSolid;
         const dimForRow = hoverTag === 'row' && n !== selN;
 
         let fill = odd ? pal.blue : 'transparent';
@@ -158,26 +154,33 @@ export const lucasSierpinskiProof: ProofModule = {
           alpha = 1;
         }
 
-        ctx.save();
-        ctx.globalAlpha = alpha * (odd ? 0.85 : 0.45);
-        ctx.fillStyle = fill;
-        ctx.beginPath();
-        ctx.roundRect(x + pad, y + pad, cell - pad * 2, cell - pad * 2, 3);
-        if (odd || isSelectedRow) ctx.fill();
-        ctx.strokeStyle = stroke;
-        ctx.lineWidth = isHov ? 2.4 : odd ? 1.2 : 0.8;
-        ctx.stroke();
-        ctx.restore();
+        gridCells.push({
+          id: `lucas-cell-${n}-${k}`,
+          row: n,
+          col: k + colOffset,
+          label: '',
+          fill,
+          stroke,
+          lw: isHov ? 2.4 : odd ? 1.2 : 0.8,
+          alpha: alpha * (odd ? 0.85 : 0.45),
+          onClick: () => setParam?.(n),
+        });
       }
     }
 
-    const baseHalf = (totalRows * cell) / 2 + 8;
+    drawCellGrid(ctx, pal, grid, gridCells, registerRegion, {
+      inset: 1.6,
+      radius: 3,
+      seedBase: 8200,
+    });
+
+    const baseHalf = grid.totalW / 2 + 8;
     roughPolygon(
       ctx,
       [
         [cx, topY - 12],
-        [cx - baseHalf, topY + totalRows * cell + 6],
-        [cx + baseHalf, topY + totalRows * cell + 6],
+        [cx - baseHalf, topY + grid.totalH + 6],
+        [cx + baseHalf, topY + grid.totalH + 6],
       ],
       {
         stroke: pal.ghost,

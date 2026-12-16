@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { hitTestRegion } from '../engine/canvasUi';
+import { findHitRegion } from '../engine/canvasUi';
 import { computePanelLayout } from '../engine/math/core';
 import { computePinchZoom, pointerDistance } from '../engine/touchGestures';
 import { clampPanOffset, screenToCanvasPoint } from '../engine/zoomControl';
@@ -156,12 +156,10 @@ export function useCanvasViewportGestures({
     }
 
     // 2. Clickable rect / circle regions
-    for (let i = regionsRef.current.length - 1; i >= 0; i--) {
-      const r = regionsRef.current[i];
-      if (hitTestRegion(r, x, y)) {
-        r.onClick?.();
-        return;
-      }
+    const hit = findHitRegion(regionsRef.current, x, y, { clickableOnly: true });
+    if (hit) {
+      hit.onClick?.();
+      return;
     }
   };
 
@@ -211,11 +209,10 @@ export function useCanvasViewportGestures({
         return;
       }
     }
-    for (const r of regionsRef.current) {
-      if (hitTestRegion(r, x, y)) {
-        setCanvasCursor(r.cursor || 'pointer');
-        return;
-      }
+    const hit = findHitRegion(regionsRef.current, x, y);
+    if (hit) {
+      setCanvasCursor(hit.cursor || 'pointer');
+      return;
     }
     setCanvasCursor('default');
   };

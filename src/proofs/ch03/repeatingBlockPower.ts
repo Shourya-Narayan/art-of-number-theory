@@ -1,5 +1,6 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeRepeatingBlock6 } from '../../engine/math/models/ch03';
+import { drawPillBar } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   handLabel,
@@ -88,36 +89,24 @@ export const repeatingBlockPowerProof: ProofModule = {
     const info = computeRepeatingBlock6(x, y);
     const prog = easeOutCubic(t);
 
-    // Preset pills at top
-    const pillW = 108;
-    const pillH = 24;
-    const rowW = XY_PRESETS.length * pillW + (XY_PRESETS.length - 1) * 7;
-    const pxStart = layout.leftCx - rowW / 2;
-    const presetY = layout.safeTop + 2;
-    XY_PRESETS.forEach((pr, idx) => {
-      const bx = pxStart + idx * (pillW + 7);
-      const val = pr.x * 10 + pr.y;
-      const isCur = xy === val;
-      roughRoundRect(ctx, bx, presetY, pillW, pillH, 8, {
-        fill: isCur ? pal.blueSoft : pal.cardBg,
-        stroke: isCur ? pal.blue : pal.cardBorder,
-        lw: isCur ? 2 : 1.2,
-        seed: 21510 + idx * 17,
-      });
-      handLabel(ctx, pr.label, bx + pillW / 2, presetY + pillH / 2, {
-        size: 11.5,
-        color: isCur ? pal.blue : pal.muted,
-      });
-      registerRegion({
-        id: `rep-preset-${val}`,
-        x: bx,
-        y: presetY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
-        onClick: () => setParam?.(val),
-      });
-    });
+    const { y: presetY, bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      XY_PRESETS.map((pr) => {
+        const val = pr.x * 10 + pr.y;
+        return {
+          id: `rep-preset-${val}`,
+          label: pr.label,
+          active: xy === val,
+          tone: 'blue' as const,
+          onClick: () => setParam?.(val),
+        };
+      }),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 108, pillH: 24, gap: 7, fontSize: 11.5, seedBase: 21510 }
+    );
+    const pillH = pillBot - presetY;
 
     // Band 1: Place-value 3-block visual split xy · [10000 + 100 + 1]
     const boxY = presetY + pillH + 22;

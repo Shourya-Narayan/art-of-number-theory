@@ -20,17 +20,22 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 | **Settings Modal (Appearance / Board / Reading / Account)** | `src/components/SettingsModal.tsx`, `src/components/settings/{AppearanceTab,BoardTab,ReadingTab,AccountTab}.tsx` | `#settingsModal`, surface themes, accents, island tones, grid styles, pen widths, reading/math scales, fonts, auth |
 | **Personalization state, CSS variables & DOM theme sync** | `src/hooks/usePersonalization.ts`, `src/engine/personalization.ts` | `usePersonalization`, `PersonalizationSettings`, `data-theme`, `data-surface`, `data-accent`, `--reading-scale`, `--math-scale` |
 | **Keyboard shortcuts & `Alt + Scroll` zoom** | `src/hooks/useWorkspaceShortcuts.ts` | `useWorkspaceShortcuts` (`Space`, `Left/Right`, `Alt+Left/Right`, `[/]`, `A`, `P`/`H`, `/`, `1/2/3`, `S/+/-`, `G`, `D`, `C`, `R`, `Esc`) |
-| **Interactive HTML5 Canvas (geometry + scribble ink + pan/zoom)** | `src/components/WhiteboardCanvas.tsx`, `src/hooks/useScribbleInk.ts`, `src/hooks/useCanvasViewportGestures.ts`, `src/engine/roughEngine.ts`, `src/engine/canvasUi.ts`, `src/engine/touchGestures.ts` | `#geometryCanvas`, `#scribbleCanvas`, on-demand RAF, declarative `usesPointerHover`, `drawPillBar`, center-aware `hitTestRegion`, `roughEngine` |
+| **Interactive HTML5 Canvas (geometry + scribble ink + pan/zoom)** | `src/components/WhiteboardCanvas.tsx`, `src/hooks/useScribbleInk.ts`, `src/hooks/useCanvasViewportGestures.ts`, `src/engine/roughEngine.ts`, `src/engine/canvasUi.ts`, `src/engine/touchGestures.ts` | `#geometryCanvas`, `#scribbleCanvas`, on-demand RAF, declarative `usesPointerHover`, `drawPillBar`, spacing-clamped `drawModularWheel`/`drawNumberLine`, `findHitRegion`, `roughEngine` |
 | **Formal Algebraic Proof Whiteboard & Practice Mode** | `src/components/AlgebraicWhiteboard.tsx`, `src/components/MathText.tsx`, `src/components/StatementDiagram.tsx` | `AlgebraicWhiteboard`, spoiler-free Practice Mode, Key Idea, worked examples, 10-second checks, cached KaTeX |
 | **Inline theorem auto-linking** | `src/engine/theoremLinks.ts`, `src/context/TheoremLinkContext.tsx` | Single-pass alternation regex `tokenizeTheoremLinks` + O(1) lookup table |
 | **Dependency Map (Depends On / Used By mini-graph)** | `src/components/ProofDependencyGraph.tsx`, `src/components/proofNeighborhoodDisplay.ts`, `src/engine/proofGraph.ts`, `src/data/pyqMeta.ts` | `ProofDependencyGraph`, discovery relation display helpers, dense integer-indexed `buildProofGraph`, cached neighborhoods |
-| **Curriculum validation and release comparison** | `scripts/curriculumValidation.ts`, `scripts/relationMigrationCompare.ts`, `tests/relationMigration.test.ts` | `auditTypedRelationGraph`, `npm run ai:compare`, [identity and authoring rules](#curriculum-identity-and-relationships) |
-| **Workspace overlays, drawers, settings & toast chrome** | `src/components/WorkspaceOverlays.tsx`, `src/hooks/useWorkspaceOverlays.ts` | Lazy `NotesDrawer`, `AtlasDrawer`, `SettingsModal`, `IslandStylePopover`, snap preview & copy toast |
-| **12-Chapter Atlas Drawer & full-text search** | `src/components/AtlasDrawer.tsx`, `src/data/contentIdentity.ts`, `src/data/catalogIndex.ts`, `src/data/atlasEntries.ts`, `src/data/atlasSearch.ts` | `AtlasDrawer`, centralized `ContentId` exact/legacy lookup, drawer-open/focus index prewarm, positional packed `atlasSearch`, cached `filterProofItems`, hover prefetch |
-| **Notes Drawer (Mastery status, Bookmarks, Personal Notes)** | `src/components/NotesDrawer.tsx`, `src/components/ProgressNotesTab.tsx` | `#notesDrawer`, local-first + Firestore synced study notes |
-| **Local-first + Incognito + Firestore progress sync** | `src/hooks/useProofProgress.ts`, `src/lib/localStudyStore.ts`, `src/lib/studyStore.ts`, `src/lib/firestoreProgress.ts` | `useProofProgress`, `computeProgressMergePlan`, paginated transactional Firestore writes |
+| **Unified learning & guided sessions** | `src/engine/learningSession.ts`, `src/engine/sessionLifecycle.ts`, `src/hooks/useGuidedSession.ts`, `src/components/StoryDock.tsx`, `src/components/AlgebraicWhiteboard.tsx`, `src/components/AtlasDrawer.tsx` | Unified Study/Practice phase (`deriveUnifiedSessionView`), navigation-confirmed multi-item queues (`isNavigating`, `needsResume`, `AbortSignal` cancellation), completion summaries |
+| **Curriculum validation and release comparison** | `scripts/curriculumAudit.ts`, `scripts/curriculumValidation.ts`, `scripts/relationMigrationCompare.ts`, `tests/relationMigration.test.ts` | `auditTypedRelationGraph`, `CONCEPT_TAXONOMY` strict target checks, `npm run ai:compare`, [identity and authoring rules](#curriculum-identity-and-relationships) |
+| **Workspace overlays, drawers, settings & toast chrome** | `src/components/WorkspaceOverlays.tsx`, `src/components/ChunkBoundary.tsx`, `src/hooks/useWorkspaceOverlays.ts` | Lazy `NotesDrawer`, `AtlasDrawer`, `SettingsModal`, `IslandStylePopover`, retryable chunk boundaries, snap preview & copy toast |
+| **12-Chapter Atlas Drawer & full-text search** | `src/components/AtlasDrawer.tsx`, `src/data/contentIdentity.ts`, `src/data/catalogIndex.ts`, `src/data/atlasEntries.ts`, `src/data/atlasSearch.ts` | `AtlasDrawer`, chapter mastery meters, prerequisite-aware recommendations, centralized `ContentId` lookup, packed `atlasSearch`, hover prefetch |
+| **Adaptive revision & exam planner** | `src/engine/revisionPlanner.ts`, `src/components/Chapter12CommandCenter.tsx`, `src/components/ch12/{SprintPlannerTab,PyqExplorerTab}.tsx` | Spaced-repetition decay, ISI/CMI exam-yield ranking, prerequisite-first budget blocks (`ScheduledRevisionItem`), deduplicated PYQ drill launcher |
+| **Offline chapter downloads & reliable sync** | `src/lib/{offlineChapters,offlinePack,chunkRecovery,initialProofRecovery}.ts`, `src/hooks/useOfflineChapters.ts`, `src/components/OfflineIndicator.tsx`, `src/components/settings/OfflineChaptersCard.tsx`, `src/components/settings/AccountTab.tsx`, `src/hooks/{useLearningHistory,useProofProgress}.ts` | [Verified downloads and sync](#verified-downloads-and-sync) |
+| **Concept & technique search** | `src/engine/conceptSearch.ts`, `src/components/AtlasDrawer.tsx`, `src/components/ch12/TriggersTab.tsx`, `scripts/curriculumAudit.ts` | Normalized Unicode/LaTeX symbol expansion, validated Olympiad technique taxonomy (`LTE`, `CRT`, `Vieta`), and relevance ranking |
+| **Notes Drawer (Mastery, Bookmarks, Notes, Insights & Mistake Notebook)** | `src/components/NotesDrawer.tsx`, `src/components/ProgressNotesTab.tsx`, `src/components/StudyInsightsTab.tsx`, `src/engine/studyInsights.ts` | `#notesDrawer`, 14-day activity heatmap, auto-curated Mistake Notebook with guided drill launcher, 19-technique readiness radar, KaTeX Markdown study sheet export |
+| **Local-first + Incognito + Firestore progress sync** | `src/hooks/useProofProgress.ts`, `src/lib/localStudyStore.ts`, `src/lib/studyStore.ts`, `src/lib/firestoreProgress.ts` | [Learner isolation](#learner-isolation), pending edits and confirmed Firestore snapshots |
+| **Learning history, mastery & recommendations** | `src/engine/learningHistory.ts`, `src/engine/activeProofSession.ts`, `src/engine/mastery.ts`, `src/engine/learningPath.ts`, `src/lib/localLearningStore.ts`, `src/lib/firestoreLearningHistory.ts`, `src/hooks/useLearningHistory.ts`, `src/hooks/useActiveProofSession.ts` | Per-learner event log and archived summaries, mastery tiers, prerequisite readiness, study targets and lazy Firestore sync |
 | **Google Auth, User Profile & Incognito mode** | `src/context/AuthContext.tsx`, `src/lib/firebaseAuth.ts`, `src/lib/firebase.ts`, `firestore.rules` | `AuthProvider`, `useAuth`, lazy Firestore init, `signInWithGoogle`, `enterIncognito`, `exitIncognito` |
-| **Chapter 12 Exam Command Center** | `src/components/Chapter12CommandCenter.tsx`, `src/components/ch12/{FormulaSheetTab,TriggersTab,PyqExplorerTab,SprintPlannerTab}.tsx`, `src/data/ch12_*.ts` | Formula sheets, trigger signals, 127 ISI/CMI PYQs, 4-week sprint planner |
+| **Chapter 12 Exam Command Center & Mock Exam Hall** | `src/components/Chapter12CommandCenter.tsx`, `src/components/ch12/{FormulaSheetTab,TriggersTab,PyqExplorerTab,SprintPlannerTab,MockExamTab}.tsx`, `src/engine/mockExam.ts`, `src/data/ch12_*.ts` | Formula sheets, trigger signals, 127 ISI/CMI PYQs, adaptive sprint planner, spoiler-locked timed ISI/CMI mock exam simulator with honest self-grading & weak-spot repair |
 | **Math engine, visual models & deep-link routing** | `src/engine/mathUtils.ts`, `src/engine/math/{core,routing,numberTheory,bigMath}.ts`, `src/engine/math/models/ch01.ts`..`ch11.ts` | `parseHash`, `formatHash`, pure NT + BigInt primitives & per-chapter visual proof simulation models |
 | **Live visual proof renderers (56 modules)** | `src/proofs/ch01/`..`ch11/`, `src/proofs/ch12.ts` | Lazy-loaded per chapter via `src/data/loadProof.ts` |
 | **Per-chapter bridges & learning aids** | `src/data/bridges/ch01.ts`..`ch11.ts`, `src/data/aids/ch01.ts`..`ch11.ts` | Per-chapter lazy bundles (eliminates shared 150 KB cross-chapter chunks) |
@@ -64,6 +69,8 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 │   ├── curriculumAudit.ts            # Read-only identity, strict target, relationship & compatibility fixture audit
 │   ├── curriculumValidation.ts       # Build/test schema, discriminated mode, renderer & typed-relation validator
 │   ├── relationMigrationCompare.ts   # Compare dependencies, discovery, exams and practice with the release
+│   ├── offlinePackBuild.ts           # Walks Vite build chunks to generate offline asset & hash catalogs
+│   ├── offlinePackWorker.js          # Service worker handler verifying & serving offline chapter packs
 │   ├── compactCatalogModules.ts      # Vite compact catalog plugin & source parity checker
 │   ├── check-repo.mjs                # Single verification gate (`npm run check`)
 │   └── verify-pwa.mjs                # Verifies manifest, icons & service worker for `/` and `/art-of-number-theory/`
@@ -87,16 +94,21 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 │   │   ├── useFloatingIsland.ts      # Pointer drag, edge-snap rotation, long-press activate, right-click menu
 │   │   ├── usePersonalization.ts     # Personalization state, CSS var syncing, island layout/style actions
 │   │   ├── useProofProgress.ts       # Local-first, Incognito & Firestore progress/note hydration + merge
+│   │   ├── useLearningHistory.ts     # Append-only learning history hydration, Incognito isolation & cloud sync
+│   │   ├── useActiveProofSession.ts  # Visibility-aware dwell timer, bfcache handling, Practice & quick-check capture
+│   │   ├── useGuidedSession.ts       # Confirmed-navigation multi-item guided session runner & queue orchestrator
+│   │   ├── useOfflineChapters.ts     # Verified chapter download state, worker handshake & cross-tab sync
 │   │   ├── useWorkspaceShortcuts.ts  # Global keyboard shortcuts + Alt+Scroll zoom listener
 │   │   ├── useWorkspaceOverlays.ts   # Drawers, modal tabs, search filters, resize collapse & transient toasts
-│   │   ├── useCanvasViewportGestures.ts # Middle-mouse pan, pinch zoom, handle drags & circle/rect region hit-tests
+│   │   ├── useCanvasViewportGestures.ts # Middle-mouse pan, pinch zoom, handle drags & nearest-circle region hit-tests
 │   │   ├── useScribbleInk.ts         # Per-proof pen/highlighter strokes, smoothing, resize rescale & ink persistence
 │   │   └── usePWAInstall.ts          # beforeinstallprompt listener & install trigger
 │   ├── components/
-│   │   ├── ch12/                     # Chapter 12 tabs: FormulaSheetTab, TriggersTab, PyqExplorerTab, SprintPlannerTab
-│   │   ├── settings/                 # SettingsModal tabs: AppearanceTab, BoardTab, ReadingTab, AccountTab
+│   │   ├── ch12/                     # Chapter 12 tabs: FormulaSheetTab, TriggersTab, PyqExplorerTab, SprintPlannerTab, MockExamTab
+│   │   ├── settings/                 # SettingsModal tabs & cards: AppearanceTab, BoardTab, ReadingTab, AccountTab, OfflineChaptersCard
 │   │   ├── toolbar/                  # MobileToolbarSheets extracted from TopToolbar
 │   │   ├── WorkspaceOverlays.tsx     # Lazy drawers/modals shell, IslandStylePopover, snap ghost, OfflineIndicator & toast
+│   │   ├── ChunkBoundary.tsx         # Retryable error boundary isolating lazy accessory chunks & reader panels
 │   │   ├── LiveModeToggle.tsx        # Floating Visual/Algebraic/Split toggle + dependency map popover
 │   │   ├── LazyMath.tsx              # Browser-only lazy KaTeX + CSS wrapper for StoryDock chips
 │   │   ├── MathText.tsx              # Pure cached KaTeX inline/block renderer (Node-test safe)
@@ -108,8 +120,9 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 │   │   ├── WhiteboardCanvas.tsx      # Dual-canvas geometry + scribble engine with on-demand RAF
 │   │   ├── AlgebraicWhiteboard.tsx   # Formal KaTeX proof reader, Practice Mode, alt solutions & proof map
 │   │   ├── AtlasDrawer.tsx           # 12-chapter searchable proof browser with hover prefetch
-│   │   ├── NotesDrawer.tsx           # Right-side drawer hosting ProgressNotesTab
+│   │   ├── NotesDrawer.tsx           # Right-side drawer switching between ProgressNotesTab & StudyInsightsTab
 │   │   ├── ProgressNotesTab.tsx      # Mastery toggles, bookmarks & personal KaTeX note editor
+│   │   ├── StudyInsightsTab.tsx      # 14-day activity heatmap, Mistake Notebook, 19-technique radar & .md study sheet export
 │   │   ├── ProofDependencyGraph.tsx  # Prerequisites, uses, exam routes and optional connections
 │   │   ├── proofNeighborhoodDisplay.ts # Plain-language discovery labels, PYQ display titles & map jump text
 │   │   ├── IslandStylePopover.tsx    # Quick right-click opacity & tone menu for any floating island
@@ -141,35 +154,63 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 │   ├── engine/
 │   │   ├── math/                     # Focused math modules (`core`, `routing`, `numberTheory`, `bigMath`, `models/ch01`..`ch11`)
 │   │   ├── mathUtils.ts              # Backward-compatible barrel re-export for `engine/math/*`
-│   │   ├── canvasUi.ts               # Shared `drawPillBar` UI helper & `hitTestRegion` (rect + circle)
+│   │   ├── canvasUi.ts               # Shared `drawPillBar`, wheel, grid, plot axis, number-line & `hitTestRegion` primitives
 │   │   ├── roughEngine.ts            # Deterministic `mulberry32` zero-allocation hand-drawn canvas primitives
 │   │   ├── theoremLinks.ts           # Single-pass regex tokenizer + O(1) lookup table for theorem references
 │   │   ├── proofGraph.ts             # Explicit proof relationships, cached neighborhoods and exam routes
 │   │   │                             # `buildProofGraph`, `getProofNeighborhood`, `auditTypedRelationGraph`
-│   │   ├── learningPath.ts           # Chapter learning-stage grouper and next-step recommender
+│   │   ├── learningHistory.ts        # Append-only LearningEvent schema, sanitizer, rollup compaction, merge & reducer
+│   │   ├── activeProofSession.ts     # Pure dwell, visibility, hint, quick-check & Practice attempt state machine
+│   │   ├── mastery.ts                # Honest mastery evaluation, prerequisite readiness diagnostics & chapter summaries
+│   │   ├── sessionLifecycle.ts       # Lightweight per-item phase view & guided queue transition primitives
+│   │   ├── learningPath.ts           # Chapter learning-stage grouper, prerequisite-aware next-step & study target recommender
+│   │   ├── learningSession.ts        # Unified study/practice phase model & guided session queue state machine
+│   │   ├── revisionPlanner.ts        # Spaced-repetition decay, ISI/CMI exam-yield prioritizer & adaptive budget blocks
+│   │   ├── conceptSearch.ts          # Concept/technique taxonomy, notation normalization & ranked catalog search
+│   │   ├── mockExam.ts               # Deterministic timed ISI/CMI mock paper generator, self-grading & diagnostic report
+│   │   ├── studyInsights.ts          # 14-day heatmap, streaks, Mistake Notebook, technique radar & Markdown study sheet export
 │   │   ├── personalization.ts        # Personalization schema, defaults, clamping & localStorage persistence
 │   │   ├── navHistory.ts             # Back/Forward/Trail visited-tab stack
 │   │   ├── zoomControl.ts            # Zoom bounds, stepping & persistence
 │   │   └── touchGestures.ts          # Two-finger pinch-zoom gesture tracker
 │   ├── lib/
 │   │   ├── chunkRecovery.ts          # Stale SW/HTML cache recovery & bounded auto-reload for lazy chunk updates
+│   │   ├── initialProofRecovery.ts   # Cold-boot offline initial-proof fallback recovery & target resolution
+│   │   ├── offlineChapters.ts        # Chapter download lifecycle and verified metadata
+│   │   ├── offlinePack.ts            # Versioned cache and SHA-256 asset verification
 │   │   ├── firebaseAuth.ts           # Lightweight Firebase App + Auth initializer (no Firestore in guest bundle)
 │   │   ├── firebase.ts               # Lazy Firestore initializer (loaded only when signed in)
 │   │   ├── localStudyStore.ts        # Local-first progress/notes persistence & local<->cloud merge planner
+│   │   ├── localLearningStore.ts     # Guest and UID history, v1 migration and quota compaction
 │   │   ├── studyStore.ts             # Owner-scoped Firestore progress read/write API
 │   │   ├── firestoreProgress.ts      # Paginated Firestore queries & transactional upserts
+│   │   ├── firestoreLearningHistory.ts # Lazy append-only `/users/{uid}/learningEvents` Firestore sync
 │   │   └── studyValidation.ts        # Safe document keys & input sanitizers
 │   └── types/
 │       └── proof.ts                  # ProofModule, ProofRenderContext, ToolMode, InkColor, ThemeMode
 ├── tests/
+│   ├── helpers/hookHarness.ts        # Node hook test harness mounting real React hooks without a browser
 │   ├── fixtures/phase1-baseline.json # Deterministic release compatibility fixture (kept outside src/ bundle)
 │   ├── fixtures/phase1-practice.json # Frozen release practice suggestions indexed by content ID
 │   ├── fixtures/phase1-relations.ts  # Reviewed replacements, reasons and expected practice changes
 │   ├── identityCompatibility.test.ts # Baseline identity, strict target, storage & negative audit regression tests
-│   ├── curriculumSchema.test.ts      # Schema contract, typed relation, renderer & real Vite packed parity tests
+│   ├── curriculumSchema.test.ts      # Schema contract, typed relation, renderer, concept taxonomy & packed parity tests
 │   ├── relationMigration.test.ts     # Public graph, order independence, exam routes and practice regression tests
-│   ├── proofMap.test.ts              # Discovery-only map, Euclid exam route & Practice Mode spoiler-gate tests
-│   └── firestore-progress.emulator.test.ts
+│   ├── proofMap.test.ts              # Discovery-only map, Euclid exam route, Practice Mode spoiler & guided bar SSR tests
+│   ├── learnerIsolation.test.ts      # Account switching, guest-claim import, queue/session & legacy storage isolation tests
+│   ├── inkIsolation.test.ts          # Per-UID ink scoping, eviction caps & Incognito ink isolation tests
+│   ├── privatePreferences.test.ts    # Incognito theme/zoom/settings isolation & restore tests
+│   ├── authRecovery.test.ts          # Signed-out / offline auth profile recovery & sign-out trail clearing tests
+│   ├── offlinePack.test.ts           # Offline pack SHA-256 verification, eviction & SW worker tests
+│   ├── offlineStatus.test.ts         # Offline indicator & verified download readiness state tests
+│   ├── progressSync.test.ts          # Multi-batch progress upload, retry backoff, server-only read & race tests
+│   ├── historySync.test.ts           # Append-only learning history batch continuation, ACK & offline cache guard tests
+│   ├── readerRecovery.test.ts        # Reader fallback recovery, ChunkBoundary retry & stale SW loop protection tests
+│   ├── studyTime.test.ts             # Foreground dwell delta accounting, bfcache pause & first-try check tests
+│   ├── guidedNavigation.test.ts      # Guided session confirmed-navigation, abort & manual-override Resume tests
+│   ├── canvasInteraction.test.ts     # All-56-proof desktop & mobile hit-region overlap & spoke-click suite
+│   ├── firestore-progress.emulator.test.ts
+│   └── firestore-learning-events.emulator.test.ts
 ├── firestore.rules                   # Owner-isolated Firestore security rules
 └── firestore.rules.test.ts           # Security rule & sanitizer invariant tests
 ```
@@ -185,7 +226,51 @@ This document is the authoritative map of **The Art of Number Theory** so contri
    - `WhiteboardCanvas` renders `#geometryCanvas` (live proof) underneath `#scribbleCanvas` (user ink).
    - Middle-mouse drag pans `#geometryCanvas` in Visual/Split mode, or drag-scrolls `.algebraic-viewport` in Algebraic mode.
    - `Alt + Scroll` adjusts workspace zoom (`--content-zoom` CSS variable); clicking the `%` badge in `ZoomIsland` resets both zoom (`100%`) and pan (`{x: 0, y: 0}`).
-5. **Notes & Persistence**: `useProofProgress` saves immediately to `localStorage` for guests, isolates data strictly in memory during Incognito, and dynamically loads Firestore (`src/lib/firebase.ts`) to merge/sync owner-scoped documents when signed in via Google Auth.
+5. **Notes and history** stay available while a profile loads or the device is offline. The application loads Firestore dynamically for signed-in users.
+
+### Learner isolation
+
+`AuthProvider` supplies a stable `learnerKey` for guest, account and Incognito sessions. The authenticated UID determines local ownership immediately. Profile readiness only controls cloud access. A change of learner resets playback, attempts, practice hints, guided queues and summaries, pending navigation requests, note editors and destructive confirmations. The initial authentication check preserves the step in an incoming deep link.
+
+| Data | Guest storage | Account storage |
+| --- | --- | --- |
+| Progress and notes | `aont:local-progress:v1` | `aont:local-progress:uid:v1:<uid>` |
+| Learning events and summaries | `aont:learning-history:v2:guest` | `aont:learning-history:v2:uid:<uid>` |
+| Whiteboard ink | `aont:proof-ink:v1` | `aont:proof-ink:v1:uid:<uid>` |
+
+The storage modules partition legacy progress by owner and migrate the old `aont:learning-history:v1` envelope. Guest progress and events can transfer to the first account that signs in. Previously owned data stays with its original account. Ink has no cloud copy and legacy drawings have no owner, so they stay in the guest workspace. Each ink store keeps at most 40 proofs. Incognito study data lives in memory only.
+
+The application separates learners at the UI and storage boundaries. Anyone with access to the browser profile can still inspect local storage. Use separate browser profiles when learners need device-level privacy. Run `npm run test:reliability` to exercise owner changes using synthetic data.
+
+### Verified downloads and sync
+
+The production build uses `scripts/offlinePackBuild.ts` to walk the emitted chunk graph. Shared files include the shell, Chapter 1 launch proof, Atlas, reader, styles and fonts. Each chapter adds its actual lessons, renderer, bridges, learning aids and transitive imports. Firebase and the source PDFs stay outside the packs. The generated worker loads `scripts/offlinePackWorker.js` with a catalog of paths and SHA-256 digests. A message to the controlling worker checks the deployment scope and current entry script before download.
+
+`offlinePack.ts` scopes the pack cache to the deployment URL and build version. It checks file digests and browser content types, fetches missing or corrupt files directly and verifies the stored responses. Only a complete, tested chapter publishes the offline launch page. The worker retains one previous verified build for offline launches and exact asset requests from older tabs. The new build checks its own files before reporting readiness. Clearing downloads removes the pack caches for that deployment only.
+
+`useOfflineChapters` starts with no trusted flags. Focus, storage and controller changes trigger new checks. A failed worker handshake hides readiness without erasing the stored chapter list. The PWA verifier runs the emitted worker callbacks, checks every file digest and simulates eviction, activation and interrupted upgrades under both public base paths.
+
+Local edits and confirmed server snapshots stay separate. A cache-only Firestore page or a page containing pending writes cannot replace local data or acknowledge an upload. An owner change invalidates old sync work. Profile retries on reconnect allow the queues to resume even if the device was already offline at startup.
+
+Progress drains in batches of up to 25 edits and learning history in batches of up to 40 events. Reconnect, tab visibility and manual requests share in-flight work for the current learner. The queues acknowledge only the submitted revision or event IDs. Partial failures leave entries pending. A stalled queue backs off for a bounded number of retries. A history permission error stops automatic history uploads until a manual retry and leaves notes available.
+
+The device keeps up to 1,500 detailed learning events. Compaction keeps pending events first and folds older records into per-item summaries. A browser quota error can lower the detail limit. An unsynced event folded into a summary remains part of local totals, but cannot be uploaded individually. Server reads rebuild archived totals while preserving those local summaries.
+
+### Study time and first attempts
+
+`activeProofSession` keeps one visible clock per proof session. Each action subtracts seconds already reported from the rounded clock, capped at 7,200 seconds. Hiding a tab or leaving a proof flushes the rest of an engaged session as a positive `study_time` event. A short passive visit under 15 seconds produces no record. The back-forward cache pauses an attempt until the page returns. A duration record carries no action fields and cannot finish a guided item.
+
+The 30-minute visit limit uses `lastStudyVisitAtMs` from actual visits. Ratings, retries and time records do not move it. Summary reduction and compaction keep the latest first answer and its timestamp separately from raw retries. Older rollups lack an exact visit timestamp and may include cumulative durations or retry results. The reader leaves missing visit timestamps unknown and does not award a correct check when the first-try success count is zero. There is no reliable way to reconstruct past session boundaries from those totals.
+
+Publish the updated Firestore rules before releasing a client that uploads `study_time`. The event extends schema version 1. Older rules reject it and leave the queue pending. Run `npm run test:emulator` against the demo project when changing the event contract.
+
+### Guided sessions, revision blocks, and mobile interactions
+
+`useGuidedSession` serializes queue transitions with an `AbortController` and awaits `useProofNavigation` confirmation before advancing `activeIndex` or marking an item completed or skipped. Manual navigation cancels any pending guided load and switches the dock and reader bar to a `Resume` control (`needsResume`) without recording an outcome on the interrupted item.
+
+`revisionPlanner.ts` pre-expands weak prerequisite repairs ahead of due items inside `buildAdaptiveRevisionPlan` before packing daily budget blocks (`ScheduledRevisionItem`). Launching a daily block or `PyqExplorerTab` drill deduplicates catalog `ContentId`s and starts the exact planned sequence without hidden re-expansion or a hardcoded 4-item cutoff.
+
+On interactive canvases, `drawModularWheel`, `drawNumberLine`, and point-grid renderers clamp hit radii inside adjacent neighbor spacing, while `findHitRegion` resolves topmost non-circle boxes or nearest matching circle centers so narrow mobile viewports (`460x700` and `360x720`) select individual spokes and dots accurately (`tests/canvasInteraction.test.ts`). `scripts/curriculumAudit.ts` and `scripts/curriculumValidation.ts` also validate every `CONCEPT_TAXONOMY` entry in `src/engine/conceptSearch.ts` so every `starterId` resolves to an exact canonical item in its declared chapters.
 
 ### Curriculum identity and relationships
 
@@ -226,7 +311,9 @@ npm run ai:inspect -- --files                              # Complete module & l
 npm run ai:inspect -- --show <query>                       # Full item inspection + exact file:start-end line ranges
 npm run ai:compare                                         # Compare all relationships and recommendations with the release
 npm run test:fast                                          # Unit tests excluding the full syllabus sweep
+npm run test:reliability                                   # Phase 8.5 isolation, sync, study-time, navigation & canvas regressions
 npm run lint:rules                                         # ESLint security rules check on firestore.rules
 npm run check                                              # Strict unused-code tsc + hygiene + ESLint + doc checks + all tests
+npm run test:emulator                                      # Firestore progress & learning-events emulator tests (requires Java 21)
 npm run build                                              # Production Vite + PWA bundle
 ```

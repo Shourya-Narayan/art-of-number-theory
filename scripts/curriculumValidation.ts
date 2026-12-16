@@ -105,6 +105,7 @@ export async function loadRepoValidationInput(): Promise<CurriculumValidationInp
     learningAids: baseAuditInput.learningAids,
     ch12Targets: baseAuditInput.ch12Targets,
     pyqRows: baseAuditInput.pyqRows,
+    conceptTaxonomy: baseAuditInput.conceptTaxonomy,
     renderers,
   };
 }
@@ -211,6 +212,16 @@ function appendAuditIssues(
       message: brokenPyq.reason,
     });
   }
+
+  for (const brokenConcept of auditIssues.brokenConceptTargets) {
+    issues.push({
+      code: 'broken-concept-target',
+      sourceId: `concept:${brokenConcept.conceptId}`,
+      field: brokenConcept.field,
+      target: brokenConcept.target,
+      message: brokenConcept.reason,
+    });
+  }
 }
 
 function compareIssues(
@@ -246,6 +257,7 @@ export function validateCurriculumSchema(
     learningAids: input.learningAids,
     ch12Targets: input.ch12Targets,
     pyqRows: input.pyqRows,
+    conceptTaxonomy: input.conceptTaxonomy,
   });
   appendAuditIssues(audit, issues);
 

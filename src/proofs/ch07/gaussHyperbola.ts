@@ -1,3 +1,9 @@
+import {
+  computeStageBox,
+  createPlotFrame,
+  drawPillBar,
+  drawPlotGridAndAxes,
+} from '../../engine/canvasUi';
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { gcd } from '../../engine/math/numberTheory';
 import { computeGaussLattice } from '../../engine/math/models/ch07';
@@ -91,49 +97,50 @@ export const gaussHyperbolaProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Quick pair switcher pills
-    const pillW = 72;
-    const gap = 8;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((GAUSS_PAIRS.length * (pillW + gap)) - gap) / 2;
-    GAUSS_PAIRS.forEach(([pv, qv], idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = idx === pairIdx;
-      const g = gcd(pv, qv);
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? (g === 1 ? pal.blueSoft : pal.goldSoft) : pal.cardBg,
-        stroke: active ? (g === 1 ? pal.blue : pal.gold) : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 10010 + idx * 17,
-      });
-      handLabel(ctx, `(${pv}, ${qv})`, bx + pillW / 2, pillY + 12, {
-        size: 13,
-        color: active ? (g === 1 ? pal.blue : pal.gold) : pal.muted,
-      });
-      registerRegion({
-        id: `gauss-pair-${idx}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
-        onClick: () => setParam?.(idx),
-      });
-    });
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      GAUSS_PAIRS.map(([pv, qv], idx) => {
+        const g = gcd(pv, qv);
+        return {
+          id: `gauss-pair-${idx}`,
+          label: `(${pv}, ${qv})`,
+          active: idx === pairIdx,
+          tone: g === 1 ? 'blue' : 'gold',
+          onClick: () => setParam?.(idx),
+        };
+      }),
+      registerRegion,
+      { pillW: 72, gap: 8, fontSize: 13, seedBase: 10010 }
+    );
 
-    const topSpace = pillY + 46;
-    const availW = Math.min(layout.leftW - 96, 430);
-    const availH = Math.min(layout.safeBot - topSpace - 38, 290);
-    const cell = Math.min(availW / pVal, availH / qVal);
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 24,
+      bottomPad: 38,
+      sidePad: 48,
+      maxW: 430,
+      maxH: 290,
+      centerShiftX: 8,
+    });
+    const cell = Math.min(stage.w / pVal, stage.h / qVal);
     const rectW = pVal * cell;
     const rectH = qVal * cell;
-    const ox = layout.leftCx - rectW / 2 + 8;
-    const oy = topSpace + (availH - rectH) / 2 + rectH;
-
-    const toXY = (x: number, y: number): [number, number] => [ox + x * cell, oy - y * cell];
+    const frame = createPlotFrame(
+      {
+        x: stage.cx - rectW / 2,
+        y: stage.cy - rectH / 2,
+        w: rectW,
+        h: rectH,
+      },
+      { xMin: 0, xMax: pVal, yMin: 0, yMax: qVal }
+    );
+    const ox = frame.box.x;
+    const oy = frame.box.y + frame.box.h;
 
     if (stepIdx >= 2) {
-      const belowPts: Array<[number, number]> = [toXY(0, 0), toXY(pVal, 0), toXY(pVal, qVal)];
-      const abovePts: Array<[number, number]> = [toXY(0, 0), toXY(0, qVal), toXY(pVal, qVal)];
+      const belowPts: Array<[number, number]> = [frame.toXY(0, 0), frame.toXY(pVal, 0), frame.toXY(pVal, qVal)];
+      const abovePts: Array<[number, number]> = [frame.toXY(0, 0), frame.toXY(0, qVal), frame.toXY(pVal, qVal)];
       const bSpot = hoverTag === 'below';
       const aSpot = hoverTag === 'above';
 
@@ -168,32 +175,23 @@ export const gaussHyperbolaProof: ProofModule = {
       seed: 10200,
     });
 
-    for (let x = 1; x < pVal; x++) {
-      const [gx] = toXY(x, 0);
-      roughLine(ctx, gx, oy, gx, oy - rectH, {
-        stroke: pal.ghost,
-        lw: 1,
-        dash: [3, 4],
-        seed: 10300 + x,
-      });
-      handLabel(ctx, `${x}`, gx, oy + 16, { size: 14, color: pal.muted });
-    }
-    for (let y = 1; y < qVal; y++) {
-      const [, gy] = toXY(0, y);
-      roughLine(ctx, ox, gy, ox + rectW, gy, {
-        stroke: pal.ghost,
-        lw: 1,
-        dash: [3, 4],
-        seed: 10400 + y,
-      });
-      handLabel(ctx, `${y}`, ox - 14, gy, { size: 14, color: pal.muted, align: 'right' });
-    }
-    handLabel(ctx, `p = ${pVal}`, ox + rectW, oy + 18, { size: 18, color: pal.blue });
-    handLabel(ctx, `q = ${qVal}`, ox - 18, oy - rectH, { size: 18, color: pal.violet, align: 'right' });
+    drawPlotGridAndAxes(ctx, pal, frame, {
+      xTicks: Array.from({ length: pVal - 1 }, (_, i) => i + 1),
+      yTicks: Array.from({ length: qVal - 1 }, (_, i) => i + 1),
+      showAxes: false,
+      tickFontSize: rectW < 180 ? 10 : 14,
+      seedBase: 10300,
+    });
+    handLabel(ctx, `p = ${pVal}`, ox + rectW, oy + 20, { size: rectW < 180 ? 14 : 18, color: pal.blue });
+    handLabel(ctx, `q = ${qVal}`, ox - 18, oy - rectH, {
+      size: rectW < 180 ? 14 : 18,
+      color: pal.violet,
+      align: 'right',
+    });
 
     if (stepIdx >= 1) {
-      const [x0, y0] = toXY(0, 0);
-      const [x1, y1] = toXY(pVal * (stepIdx === 1 ? prog : 1), qVal * (stepIdx === 1 ? prog : 1));
+      const [x0, y0] = frame.toXY(0, 0);
+      const [x1, y1] = frame.toXY(pVal * (stepIdx === 1 ? prog : 1), qVal * (stepIdx === 1 ? prog : 1));
       roughLine(ctx, x0, y0, x1, y1, {
         stroke: pal.red,
         lw: hoverTag === 'diag' ? 3.6 : 2.5,
@@ -201,7 +199,7 @@ export const gaussHyperbolaProof: ProofModule = {
       });
       if (prog > 0.6) {
         handLabel(ctx, `y = (${qVal}/${pVal})x`, ox + rectW * 0.56, oy - rectH * 0.54 - 16, {
-          size: 18,
+          size: rectW < 180 ? 14 : 18,
           color: pal.red,
           halo: pal.halo,
         });
@@ -210,7 +208,7 @@ export const gaussHyperbolaProof: ProofModule = {
 
     for (let x = 1; x < pVal; x++) {
       for (let y = 1; y < qVal; y++) {
-        const [px, py] = toXY(x, y);
+        const [px, py] = frame.toXY(x, y);
         const onDiag = y * pVal === x * qVal;
         const isBelow = y * pVal < x * qVal;
         const fill = onDiag

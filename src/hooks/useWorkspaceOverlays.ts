@@ -3,7 +3,7 @@ import type { SettingsTabId } from '../components/SettingsModal';
 import type { AtlasFilterTag } from '../data/types';
 
 /** Owns workspace drawers, settings dialog, search filters, snap indicators, and transient toast state. */
-export function useWorkspaceOverlays() {
+export function useWorkspaceOverlays(learnerKey?: string) {
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
   const [notesOpen, setNotesOpen] = useState<boolean>(false);
   const [depsPopoverOpen, setDepsPopoverOpen] = useState<boolean>(false);
@@ -15,6 +15,16 @@ export function useWorkspaceOverlays() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [filterTag, setFilterTag] = useState<AtlasFilterTag>('All');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [owner, setOwner] = useState(learnerKey);
+  if (learnerKey !== owner) {
+    setOwner(learnerKey);
+    setDrawerOpen(false);
+    setNotesOpen(false);
+    setDepsPopoverOpen(false);
+    setSearchQuery('');
+    setFilterTag('All');
+    setToastMsg(null);
+  }
 
   const focusAtlasSearch = useRef(false);
   const searchInputRef = useRef<HTMLInputElement | null>(null);

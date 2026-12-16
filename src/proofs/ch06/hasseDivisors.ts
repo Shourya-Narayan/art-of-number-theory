@@ -1,12 +1,12 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { eulerPhi, getDivisors, getHasseEdges, mobius } from '../../engine/math/numberTheory';
+import { computeStageBox, drawPillBar } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   handLabel,
   roughCircle,
   roughCurvedArrow,
   roughLine,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -102,38 +102,23 @@ export const hasseDivisorsProof: ProofModule = {
     const edges = getHasseEdges(divs);
     const p = easeOutCubic(t);
 
-    // Quick integer pills
-    const pillW = 66;
-    const pillH = 24;
-    const gap = 8;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((HASSE_VALUES.length * (pillW + gap)) - gap) / 2;
-    HASSE_VALUES.forEach((val, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = idx === pIdx;
-      roughRoundRect(ctx, bx, pillY, pillW, pillH, 8, {
-        fill: active ? pal.blueSoft : pal.cardBg,
-        stroke: active ? pal.blue : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 9010 + idx * 17,
-      });
-      handLabel(ctx, `n = ${val}`, bx + pillW / 2, pillY + pillH / 2, {
-        size: 13,
-        color: active ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      HASSE_VALUES.map((val, idx) => ({
         id: `hasse-n-${val}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: `n = ${val}`,
+        active: idx === pIdx,
+        tone: 'blue' as const,
         onClick: () => {
           setParam?.(idx);
           setExtra?.('focusDiv', 0);
         },
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 66, gap: 8, fontSize: 13, seedBase: 9010 }
+    );
 
     const rawFocus = Math.round(Number(extra?.focusDiv ?? 0));
     const focusDiv = divs.includes(rawFocus) ? rawFocus : 0;
@@ -144,10 +129,16 @@ export const hasseDivisorsProof: ProofModule = {
       levels[primeFactorRank(d)].push(d);
     }
 
-    const topSpace = pillY + pillH + 22;
-    const posetH = Math.min(layout.safeBot - topSpace - 24, 305);
-    const posetW = Math.min(layout.leftW - 92, 420);
-    const botY = topSpace + posetH;
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 22,
+      bottomPad: 24,
+      sidePad: 46,
+      maxW: 420,
+      maxH: 305,
+    });
+    const posetH = stage.h;
+    const posetW = stage.w;
+    const botY = stage.bottom;
     const rankStep = posetH / Math.max(1, maxRank);
 
     const coords = new Map<number, [number, number]>();
@@ -156,7 +147,7 @@ export const hasseDivisorsProof: ProofModule = {
       const count = row.length;
       const span = count > 1 ? Math.min(posetW, (count - 1) * 96) : 0;
       row.forEach((d, i) => {
-        const x = count === 1 ? layout.leftCx : layout.leftCx - span / 2 + (i / (count - 1)) * span;
+        const x = count === 1 ? stage.cx : stage.cx - span / 2 + (i / (count - 1)) * span;
         coords.set(d, [x, y]);
       });
     });
@@ -197,7 +188,7 @@ export const hasseDivisorsProof: ProofModule = {
         const c2 = coords.get(comp);
         if (!c1 || !c2) return;
         const side = idx % 2 === 0 ? -1 : 1;
-        const cpx = layout.leftCx + side * (posetW * 0.56);
+        const cpx = stage.cx + side * (posetW * 0.56);
         const cpy = (c1[1] + c2[1]) / 2;
         roughCurvedArrow(ctx, c1[0], c1[1], cpx, cpy, c2[0], c2[1], {
           stroke: pal.violet,
@@ -264,10 +255,11 @@ export const hasseDivisorsProof: ProofModule = {
 
       registerRegion({
         id: `hasse-node-${d}`,
-        x: pt[0] - nodeR - 2,
-        y: pt[1] - nodeR - 2,
+        x: pt[0],
+        y: pt[1],
         w: (nodeR + 2) * 2,
         h: (nodeR + 2) * 2,
+        shape: 'circle',
         cursor: 'pointer',
         onClick: () => setExtra?.('focusDiv', d === focusDiv ? 0 : d),
       });

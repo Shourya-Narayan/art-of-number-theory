@@ -1,10 +1,15 @@
+import {
+  circleOrbitPoint,
+  computeStageBox,
+  drawModularWheel,
+  drawPillBar,
+  type WheelNodeSpec,
+} from '../../engine/canvasUi';
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computePrimitiveRootCycle } from '../../engine/math/models/ch09';
-import { drawPillBar } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   handLabel,
-  roughCircle,
   roughCurvedArrow,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
@@ -112,7 +117,7 @@ export const primitiveRootCycleProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Quick preset pills
-    const { y: pillY } = drawPillBar(
+    const { bottomY: pillBot } = drawPillBar(
       ctx,
       pal,
       layout,
@@ -131,29 +136,25 @@ export const primitiveRootCycleProof: ProofModule = {
     );
 
     const n = pr.p - 1;
-    const cx = layout.leftCx + 4;
-    const topSpace = pillY + 46;
-    const availH = Math.max(180, layout.safeBot - topSpace - 24);
-    const cy = topSpace + availH / 2 + 6;
-    const R = Math.min(layout.leftW * 0.34, availH * 0.37, 138);
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 24,
+      bottomPad: 24,
+      sidePad: 24,
+      centerShiftX: 4,
+      centerShiftY: 6,
+    });
+    const cx = stage.cx;
+    const cy = stage.cy;
+    const R = Math.min(stage.w * 0.36, stage.h * 0.38, 138);
 
     const orderIndex = new Map<number, number>();
     cyc.powers.forEach((val, idx) => orderIndex.set(val, idx));
 
-    const nodeXY = (residue: number): [number, number] => {
-      const angle = -Math.PI / 2 + ((residue - 1) / n) * Math.PI * 2;
-      return [cx + Math.cos(angle) * R, cy + Math.sin(angle) * R];
-    };
-
-    roughCircle(ctx, cx, cy, R, {
-      stroke: hoverTag === 'units' ? pal.blue : pal.ghost,
-      lw: hoverTag === 'units' ? 2.4 : 1.4,
-      dash: [5, 5],
-      seed: 28100,
-    });
+    const nodeXY = (residue: number): [number, number] =>
+      circleOrbitPoint(cx, cy, R, residue - 1, n);
 
     handLabel(ctx, `(ℤ/${pr.p}ℤ)×  with  g = ${pr.g}   (order d = ${cyc.order})`, cx, cy - R - 34, {
-      size: 18,
+      size: R < 85 ? 14 : 18,
       color: pal.blue,
       halo: pal.halo,
     });
@@ -178,7 +179,7 @@ export const primitiveRootCycleProof: ProofModule = {
       const dx = x2 - x1;
       const dy = y2 - y1;
       const len = Math.hypot(dx, dy) || 1;
-      const pad = 17;
+      const pad = R < 85 ? 13 : 17;
       const sx = x1 + (dx / len) * pad;
       const sy = y1 + (dy / len) * pad;
       const ex = x2 - (dx / len) * pad;
@@ -204,8 +205,8 @@ export const primitiveRootCycleProof: ProofModule = {
       });
     }
 
+    const wheelNodes: WheelNodeSpec[] = [];
     for (let r = 1; r <= n; r++) {
-      const [nx, ny] = nodeXY(r);
       const kIdx = orderIndex.get(r);
       const inOrbit = kIdx !== undefined;
       const revealed = stepIdx === 0 ? true : inOrbit && kIdx <= visibleEdges;
@@ -232,31 +233,34 @@ export const primitiveRootCycleProof: ProofModule = {
 
       const dim = (hoverTag === 'missed' && inOrbit) || (hoverTag === 'orbit' && !inOrbit);
 
-      roughCircle(ctx, nx, ny, 15.5, {
+      wheelNodes.push({
+        id: `prim-node-${r}`,
+        slot: r - 1,
+        label: `${r}`,
+        outerLabel: stepIdx >= 1 && revealed && kIdx !== undefined ? `g^${kIdx}` : undefined,
         fill,
         stroke,
+        labelColor: isUnvisitedHighlight ? pal.red : pal.ink,
+        outerColor: kIdx === 0 ? pal.gold : orbitColor,
         lw: r === 1 || r === pr.g ? 2.6 : 1.7,
         alpha: dim ? 0.24 : 1,
-        seed: 28500 + r * 19,
       });
-
-      handLabel(ctx, `${r}`, nx, ny + 1, {
-        size: 16,
-        color: isUnvisitedHighlight ? pal.red : pal.ink,
-        alpha: dim ? 0.3 : 1,
-      });
-
-      if (stepIdx >= 1 && revealed && kIdx !== undefined) {
-        const angle = -Math.PI / 2 + ((r - 1) / n) * Math.PI * 2;
-        const lx = cx + Math.cos(angle) * (R + 25);
-        const ly = cy + Math.sin(angle) * (R + 25);
-        handLabel(ctx, `g^${kIdx}`, lx, ly, {
-          size: 12,
-          color: kIdx === 0 ? pal.gold : orbitColor,
-          alpha: dim ? 0.25 : 0.9,
-        });
-      }
     }
+
+    drawModularWheel(ctx, pal, wheelNodes, registerRegion, {
+      cx,
+      cy,
+      radius: R,
+      slotCount: n,
+      nodeRadius: R < 85 ? 11.5 : 15.5,
+      fontSize: R < 85 ? 12 : 16,
+      outerFontSize: R < 85 ? 10 : 12,
+      outerOffset: R < 85 ? 18 : 25,
+      ringStroke: hoverTag === 'units' ? pal.blue : pal.ghost,
+      ringLw: hoverTag === 'units' ? 2.4 : 1.4,
+      ringDash: [5, 5],
+      seedBase: 28100,
+    });
 
     if (stepIdx >= 2) {
       handLabel(ctx, cyc.isPrimitiveRoot ? `FULL CYCLE` : `SUBGROUP`, cx, cy - 10, {

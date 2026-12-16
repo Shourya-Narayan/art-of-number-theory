@@ -1,4 +1,4 @@
-import { ExternalLink, Filter, Search } from 'lucide-react';
+import { ArrowUpDown, ExternalLink, Filter, Play, Search } from 'lucide-react';
 import { memo, useDeferredValue, useMemo, useState } from 'react';
 import {
   CH12_ALL_PYQ_ROWS,
@@ -8,6 +8,15 @@ import {
   CMI_2015_B5_VERIFICATION_NOTE,
   type PyqPaperType,
 } from '../../data/ch12';
+import { getContentId } from '../../data/contentIdentity';
+import type {
+  AdaptivePyqTarget,
+  AdaptiveRevisionPlan,
+} from '../../engine/revisionPlanner';
+import type {
+  CreateCustomGuidedSessionParams,
+  CustomGuidedSessionEntry,
+} from '../../engine/sessionLifecycle';
 import { MathText } from '../MathText';
 
 export type PyqFilterChip = 'All' | 'ISI' | 'CMI' | PyqPaperType;
@@ -36,13 +45,30 @@ const PYQ_CHIP_COUNTS: Record<PyqFilterChip, number> = {
   'CMI Part C': CH12_CMI_PYQS.filter((r) => r.paperType === 'CMI Part C').length,
 };
 
+function getPyqStatusBadgeClass(statusLabel: string): string {
+  if (statusLabel === 'Needs Review') {
+    return 'bg-[var(--red-soft)] text-[var(--red)]';
+  }
+  if (statusLabel === 'Solid') {
+    return 'bg-[var(--green-soft)] text-[var(--green)]';
+  }
+  if (statusLabel === 'Due Now') {
+    return 'bg-[var(--gold-soft)] text-[var(--gold)]';
+  }
+  return 'bg-[var(--btn-hover)] text-[var(--muted)]';
+}
+
 interface PyqExplorerTabProps {
   initialPyqFilter?: PyqFilterChip;
+  revisionPlan?: AdaptiveRevisionPlan;
+  onStartCustomSession?: (params: CreateCustomGuidedSessionParams) => void;
   onJumpTo: (chapter: number, id: string) => void;
 }
 
 export const PyqExplorerTab = memo(function PyqExplorerTab({
   initialPyqFilter = 'All',
+  revisionPlan,
+  onStartCustomSession,
   onJumpTo,
 }: PyqExplorerTabProps) {
   const [pyqChip, setPyqChip] = useState<PyqFilterChip>(initialPyqFilter);
@@ -50,11 +76,21 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
   const [pyqChapter, setPyqChapter] = useState<number | 'All'>('All');
   const [pyqQuery, setPyqQuery] = useState('');
   const [hideRepeats, setHideRepeats] = useState(false);
+  const [adaptiveOrder, setAdaptiveOrder] = useState(false);
   const deferredQuery = useDeferredValue(pyqQuery);
+
+  const pyqPriorityById = useMemo(() => {
+    const map = new Map<string, AdaptivePyqTarget>();
+    if (!revisionPlan) return map;
+    for (const p of revisionPlan.pyqPriorities) {
+      map.set(p.pyqKey, p);
+    }
+    return map;
+  }, [revisionPlan]);
 
   const filteredPyqs = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
-    return CH12_ALL_PYQ_ROWS.filter((row) => {
+    const matched = CH12_ALL_PYQ_ROWS.filter((row) => {
       if (hideRepeats && row.isRepeat) return false;
       if (pyqChip === 'ISI' && row.exam !== 'ISI') return false;
       if (pyqChip === 'CMI' && row.exam !== 'CMI') return false;
@@ -79,7 +115,56 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
         row.exam.toLowerCase().includes(q)
       );
     });
-  }, [hideRepeats, pyqChapter, pyqChip, deferredQuery, pyqYear]);
+    if (!adaptiveOrder || pyqPriorityById.size === 0) return matched;
+    return [...matched].sort((a, b) => {
+      const pa = pyqPriorityById.get(a.id)?.priorityScore ?? 0;
+      const pb = pyqPriorityById.get(b.id)?.priorityScore ?? 0;
+      return pb - pa;
+    });
+  }, [
+    adaptiveOrder,
+    hideRepeats,
+    pyqChapter,
+    pyqChip,
+    pyqPriorityById,
+    deferredQuery,
+    pyqYear,
+  ]);
+
+  const handleLaunchFilteredPyqDrill = () => {
+    if (!onStartCustomSession || pyqPriorityById.size === 0) return;
+    const candidates = [...filteredPyqs]
+      .sort((a, b) => {
+        const pa = pyqPriorityById.get(a.id)?.priorityScore ?? 0;
+        const pb = pyqPriorityById.get(b.id)?.priorityScore ?? 0;
+        return pb - pa;
+      })
+      .map((row) => pyqPriorityById.get(row.id))
+      .filter(
+        (entry): entry is AdaptivePyqTarget => Boolean(entry && entry.targetItem)
+      );
+    const seenContentIds = new Set<string>();
+    const entries: CustomGuidedSessionEntry[] = [];
+    for (const entry of candidates) {
+      const contentId = getContentId(entry.targetItem!);
+      if (seenContentIds.has(contentId)) continue;
+      seenContentIds.add(contentId);
+      entries.push({
+        item: entry.targetItem!,
+        roleLabel: entry.statusLabel,
+        reason: `${entry.label} · ${entry.reason}`,
+      });
+    }
+    if (entries.length === 0) return;
+    const launchCount = Math.min(4, entries.length);
+    onStartCustomSession({
+      preset: 'weak_review',
+      title: `PYQ Drill (${pyqChip})`,
+      subtitle: `${launchCount} high-yield exam ${launchCount === 1 ? 'target' : 'targets'}`,
+      entries,
+      maxItems: 4,
+    });
+  };
 
   return (
     <div className="space-y-3">
@@ -161,6 +246,27 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
           <span className="text-[11.5px] font-bold text-[var(--accent)]">
             Showing {filteredPyqs.length} rows
           </span>
+          {revisionPlan && (
+            <button
+              type="button"
+              onClick={() => setAdaptiveOrder((v) => !v)}
+              className={`step-pill ${adaptiveOrder ? 'active' : ''}`}
+            >
+              <ArrowUpDown size={11} />
+              <span>{adaptiveOrder ? 'Sorted: Exam Priority' : 'Sort: Adaptive Priority'}</span>
+            </button>
+          )}
+          {onStartCustomSession && revisionPlan && filteredPyqs.length > 0 && (
+            <button
+              type="button"
+              id="drillPriorityPyqsBtn"
+              onClick={handleLaunchFilteredPyqDrill}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[var(--accent)] text-white cursor-pointer"
+            >
+              <Play size={11} />
+              <span>Drill Top 4 PYQs</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -195,7 +301,9 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--island-border)]/70">
-            {filteredPyqs.map((row) => (
+            {filteredPyqs.map((row) => {
+              const pyqMetaInfo = pyqPriorityById.get(row.id);
+              return (
               <tr
                 key={row.id}
                 onClick={() => onJumpTo(row.chapter, row.targetId)}
@@ -221,6 +329,15 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
                       Repeat
                     </span>
                   )}
+                  {pyqMetaInfo && (
+                    <span
+                      className={`ml-1.5 px-1.5 py-0.5 rounded text-[9.5px] font-bold ${getPyqStatusBadgeClass(
+                        pyqMetaInfo.statusLabel
+                      )}`}
+                    >
+                      {pyqMetaInfo.statusLabel}
+                    </span>
+                  )}
                 </td>
                 <td className="py-2 px-3 font-semibold text-[var(--ink)]">{row.topicTag}</td>
                 <td className="py-2 px-3 whitespace-nowrap">
@@ -240,7 +357,8 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
                   <MathText text={row.keyIdea} />
                 </td>
               </tr>
-            ))}
+            );
+            })}
             {filteredPyqs.length === 0 && (
               <tr>
                 <td colSpan={5} className="py-6 text-center text-[var(--muted)] font-semibold">
@@ -254,7 +372,9 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
 
       {/* Mobile Stacked PYQ Cards */}
       <div className="sm:hidden space-y-2.5" aria-label="PYQ Directory Cards">
-        {filteredPyqs.map((row) => (
+        {filteredPyqs.map((row) => {
+          const pyqMetaInfo = pyqPriorityById.get(row.id);
+          return (
           <button
             key={`m-pyq-${row.id}`}
             type="button"
@@ -280,6 +400,15 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
                     Repeat
                   </span>
                 )}
+                {pyqMetaInfo && (
+                  <span
+                    className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold ${getPyqStatusBadgeClass(
+                      pyqMetaInfo.statusLabel
+                    )}`}
+                  >
+                    {pyqMetaInfo.statusLabel}
+                  </span>
+                )}
               </div>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]">
                 <span>#ch{row.chapter}/{row.targetId}</span>
@@ -291,7 +420,8 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
               <MathText text={row.keyIdea} />
             </div>
           </button>
-        ))}
+          );
+        })}
         {filteredPyqs.length === 0 && (
           <div className="sketch-card py-6 px-4 text-center text-[12.5px] text-[var(--muted)] font-semibold">
             No PYQ entries match the current filter. Clear search or reset filters above.

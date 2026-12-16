@@ -1,7 +1,12 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeAlternatingBlockMod13, computeMod13Cycle } from '../../engine/math/models/ch03';
 import {
-  dotPoint,
+  circleOrbitPoint,
+  computeStageBox,
+  drawModularWheel,
+  drawPillBar,
+} from '../../engine/canvasUi';
+import {
   drawSummaryCard,
   handLabel,
   roughArrow,
@@ -94,42 +99,33 @@ export const mod13CycleProof: ProofModule = {
     const blk = computeAlternatingBlockMod13(N);
     const p = easeOutCubic(t);
 
-    // Preset pills above clock
-    const pillW = 106;
-    const pillH = 24;
-    const rowW = MOD13_PRESETS.length * pillW + (MOD13_PRESETS.length - 1) * 7;
-    const pxStart = layout.leftCx - rowW / 2;
-    const presetY = layout.safeTop + 2;
-    MOD13_PRESETS.forEach((pr, idx) => {
-      const bx = pxStart + idx * (pillW + 7);
-      const isCur = pairIdx === pr.idx;
-      roughRoundRect(ctx, bx, presetY, pillW, pillH, 8, {
-        fill: isCur ? pal.blueSoft : pal.cardBg,
-        stroke: isCur ? pal.blue : pal.cardBorder,
-        lw: isCur ? 2 : 1.2,
-        seed: 5010 + idx * 17,
-      });
-      handLabel(ctx, pr.label, bx + pillW / 2, presetY + pillH / 2, {
-        size: 11.5,
-        color: isCur ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { y: presetY, pillW } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      MOD13_PRESETS.map((pr) => ({
         id: `mod13-preset-${pr.idx}`,
-        x: bx,
-        y: presetY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pr.label,
+        active: pairIdx === pr.idx,
+        tone: 'blue' as const,
         onClick: () => setParam?.(pr.idx),
-      });
-    });
+      })),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 106, pillH: 24, gap: 7, fontSize: 11.5, seedBase: 5010 }
+    );
+    const pillH = pillW > 0 ? 24 : 24;
 
     const hoverRes = hoverTag?.startsWith('res-') ? Number(hoverTag.slice(4)) : -1;
     const pinnedRes = extra?.focusRes ?? -1;
     const activeRes = hoverRes >= 0 ? hoverRes : pinnedRes;
 
-    const cx = layout.leftCx;
-    const cy = layout.leftCy - (stepIdx >= 3 ? 16 : -4);
+    const stage = computeStageBox(layout, {
+      topY: presetY + pillH + 12,
+      bottomPad: 24,
+      centerShiftY: stepIdx >= 3 ? -16 : 4,
+    });
+    const cx = stage.cx;
+    const cy = stage.cy;
     const R = Math.min(layout.leftW * 0.32, layout.safeH * 0.31, 134);
 
     // Outer wheel circle
@@ -140,10 +136,7 @@ export const mod13CycleProof: ProofModule = {
       seed: 5100,
     });
 
-    const pos = (r: number): [number, number] => {
-      const ang = -Math.PI / 2 + (r / 13) * Math.PI * 2;
-      return [cx + Math.cos(ang) * R, cy + Math.sin(ang) * R];
-    };
+    const pos = (r: number): [number, number] => circleOrbitPoint(cx, cy, R, r, 13);
 
     const orbitSet = new Set(cycle.map((c) => c.rem));
 
@@ -213,8 +206,7 @@ export const mod13CycleProof: ProofModule = {
     }
 
     // Draw all 13 residue nodes with click/hover inspection
-    for (let r = 0; r < 13; r++) {
-      const [px, py] = pos(r);
+    const wheelNodes = Array.from({ length: 13 }, (_, r) => {
       const inOrbit = orbitSet.has(r);
       const isOne = r === 1;
       const isNegOne = r === 12;
@@ -228,29 +220,32 @@ export const mod13CycleProof: ProofModule = {
         : inOrbit && stepIdx >= 1
         ? pal.blue
         : pal.ghost;
-      dotPoint(ctx, px, py, isAct ? 8 : inOrbit ? 6.5 : 4.2, fill, pal.bg, isAct ? 2.4 : 1.8);
-
-      const ang = -Math.PI / 2 + (r / 13) * Math.PI * 2;
-      const lx = cx + Math.cos(ang) * (R + 23);
-      const ly = cy + Math.sin(ang) * (R + 23);
       const entry = cycle.find((c) => c.rem === r);
-      const txt = entry && stepIdx >= 1 && r === 12 ? `12 (−1)` : `${r}`;
-      handLabel(ctx, txt, lx, ly, {
-        size: isAct || inOrbit ? 17.5 : 14,
-        color: isAct ? pal.gold : isNegOne && stepIdx >= 2 ? pal.red : inOrbit ? pal.ink : pal.muted,
-        halo: pal.halo,
-      });
-
-      registerRegion({
+      const outerLabel = entry && stepIdx >= 1 && r === 12 ? `12 (−1)` : `${r}`;
+      return {
         id: `res-${r}`,
-        x: px - 14,
-        y: py - 14,
-        w: 28,
-        h: 28,
-        cursor: 'pointer',
+        slot: r,
+        fill,
+        stroke: pal.bg,
+        radius: isAct ? 8 : inOrbit ? 6.5 : 4.2,
+        lw: isAct ? 2.4 : 1.8,
+        hitRadius: 14,
+        outerLabel,
+        outerColor: isAct ? pal.gold : isNegOne && stepIdx >= 2 ? pal.red : inOrbit ? pal.ink : pal.muted,
         onClick: () => setExtra?.('focusRes', pinnedRes === r ? -1 : r),
-      });
-    }
+      };
+    });
+    drawModularWheel(ctx, pal, wheelNodes, registerRegion, {
+      cx,
+      cy,
+      radius: R,
+      slotCount: 13,
+      nodeStyle: 'dot',
+      showRing: false,
+      outerOffset: 23,
+      outerFontSize: activeRes >= 0 || orbitSet.size > 0 ? 15.5 : 14,
+      seedBase: 5600,
+    });
 
     // Active residue readout bar or Step 3 Alternating 3-digit block check across 7, 11, 13
     if (activeRes >= 0) {

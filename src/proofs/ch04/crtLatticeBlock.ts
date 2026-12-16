@@ -1,5 +1,6 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeCrtLatticeBlock } from '../../engine/math/models/ch04';
+import { computeGridLayout, drawCellGrid, drawPillBar, type GridCellSpec } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   hachureRect,
@@ -63,53 +64,41 @@ export const crtLatticeBlockProof: ProofModule = {
     const blk = computeCrtLatticeBlock(n, shuffled);
     const prog = easeOutCubic(t);
 
-    // Preset pills
-    const pillW = 104;
-    const pillH = 24;
-    const gap = 8;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((BLOCK_PRESETS.length * (pillW + gap)) - gap) / 2;
-
-    BLOCK_PRESETS.forEach((pr, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = n === pr.n && shuffled === pr.shuffled;
-      roughRoundRect(ctx, bx, pillY, pillW, pillH, 8, {
-        fill: active ? pal.blueSoft : pal.cardBg,
-        stroke: active ? pal.blue : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 27010 + idx * 19,
-      });
-      handLabel(ctx, pr.label, bx + pillW / 2, pillY + pillH / 2, {
-        size: 13,
-        color: active ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      BLOCK_PRESETS.map((pr, idx) => ({
         id: `crt-blk-preset-${idx}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pr.label,
+        active: n === pr.n && shuffled === pr.shuffled,
+        tone: 'blue' as const,
         onClick: () => {
           setParam?.(pr.n);
           setExtra?.('shuffled', pr.shuffled ? 1 : 0);
           setExtra?.('selRow', 0);
           setExtra?.('selCol', Math.min(1, pr.n - 1));
         },
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 104, gap: 8, fontSize: 13, seedBase: 27010 }
+    );
 
     const selRow = clamp(Math.round(Number(extra?.selRow ?? 0)), 0, n - 1);
     const selCol = clamp(Math.round(Number(extra?.selCol ?? 0)), 0, n - 1);
 
-    const headerW = 94;
+    const headerW = Math.min(94, Math.max(66, layout.leftW * 0.28));
     const headerH = 38;
-    const gridTop = pillY + pillH + 54;
-    const availW = Math.max(170, layout.leftW - headerW - 28);
-    const availH = Math.max(150, layout.safeBot - gridTop - 42);
-    const cellS = Math.min(Math.floor(availW / n), Math.floor(availH / n), n === 2 ? 108 : 78);
-    const gx = layout.leftCx - (n * cellS) / 2 + headerW * 0.35;
-    const gy = gridTop + Math.max(0, (availH - n * cellS) / 2);
+    const grid = computeGridLayout(layout, n, n, {
+      topY: pillBot + 54,
+      bottomPad: 42,
+      sidePad: headerW * 0.55 + 14,
+      maxCellW: n === 2 ? 108 : 78,
+      maxCellH: n === 2 ? 108 : 78,
+      square: true,
+      centerShiftX: headerW * 0.35,
+    });
+    const { gx, gy, cellW: cellS, totalH } = grid;
 
     // Column headers: B_j divides y_0 + j
     for (let j = 0; j < n; j++) {
@@ -154,13 +143,10 @@ export const crtLatticeBlockProof: ProofModule = {
     }
 
     // Matrix cells (i, j)
+    const gridCells: GridCellSpec[] = [];
     for (let i = 0; i < n; i++) {
       for (let j = 0; j < n; j++) {
         const cell = blk.cells[i * n + j];
-        const cx = gx + j * cellS + 4;
-        const cy = gy + i * cellS + 4;
-        const cw = cellS - 8;
-        const ch = cellS - 8;
         const isSel = i === selRow && j === selCol;
         const inCrosshair = i === selRow || j === selCol;
         const reveal = stepIdx === 0 ? prog >= (i * n + j) / (n * n) : true;
@@ -178,55 +164,47 @@ export const crtLatticeBlockProof: ProofModule = {
               ? pal.red
               : pal.blue;
 
-        roughRoundRect(ctx, cx, cy, cw, ch, 8, {
+        const pairLbl =
+          n === 2
+            ? `(${cell.rowValStr}, ${cell.colValStr})`
+            : `(x₀+${i + 1}, y₀+${j + 1})`;
+
+        gridCells.push({
+          id: `crt-blk-cell-${i}-${j}`,
+          row: i,
+          col: j,
+          label: reveal ? `p=${cell.prime}` : '',
+          subLabel: reveal && stepIdx >= 1 ? pairLbl : undefined,
           fill,
           stroke,
+          labelColor: isSel ? pal.green : pal.blue,
+          subLabelColor: pal.ink,
           lw: isSel ? 3 : inCrosshair ? 2 : 1.5,
           alpha: reveal ? (hoverTag === 'intersect' && !isSel ? 0.35 : 1) : 0.25,
-          seed: 27500 + i * 31 + j * 17,
-        });
-
-        if (isSel && stepIdx >= 2) {
-          hachureRect(ctx, cx + 2, cy + 2, cw - 4, ch - 4, {
-            stroke: pal.green,
-            gap: 10,
-            alpha: 0.2,
-            seed: 27650,
-          });
-        }
-
-        if (reveal) {
-          handLabel(ctx, `p=${cell.prime}`, cx + cw / 2, cy + ch * 0.36, {
-            size: n === 2 ? 22 : 17,
-            color: isSel ? pal.green : pal.blue,
-            halo: pal.halo,
-          });
-          if (stepIdx >= 1) {
-            const pairLbl =
-              n === 2
-                ? `(${cell.rowValStr}, ${cell.colValStr})`
-                : `(x₀+${i + 1}, y₀+${j + 1})`;
-            handLabel(ctx, pairLbl, cx + cw / 2, cy + ch * 0.72, {
-              size: n === 2 ? 13 : 11,
-              color: pal.ink,
-              halo: pal.halo,
-            });
-          }
-        }
-
-        registerRegion({
-          id: `crt-blk-cell-${i}-${j}`,
-          x: cx,
-          y: cy,
-          w: cw,
-          h: ch,
-          cursor: 'pointer',
           onClick: () => {
             setExtra?.('selRow', i);
             setExtra?.('selCol', j);
           },
         });
       }
+    }
+
+    drawCellGrid(ctx, pal, grid, gridCells, registerRegion, {
+      inset: 4,
+      radius: 8,
+      fontSize: n === 2 ? (cellS >= 72 ? 22 : 15) : (cellS >= 56 ? 17 : 12),
+      subFontSize: n === 2 ? (cellS >= 72 ? 13 : 10) : (cellS >= 56 ? 11 : 9),
+      seedBase: 27500,
+    });
+
+    if (stepIdx >= 2) {
+      const [scx, scy] = grid.cellCenter(selRow, selCol);
+      hachureRect(ctx, scx - cellS / 2 + 6, scy - cellS / 2 + 6, cellS - 12, cellS - 12, {
+        stroke: pal.green,
+        gap: 10,
+        alpha: 0.2,
+        seed: 27650,
+      });
     }
 
     // Bottom solved anchor banner
@@ -237,7 +215,7 @@ export const crtLatticeBlockProof: ProofModule = {
           ? `Solved CRT anchor: (x₀, y₀) = (${blk.x0.toString()}, ${blk.y0.toString()})`
           : `9 distinct primes → 3×3 CRT solution x₀, y₀ found!`,
         layout.leftCx,
-        Math.min(layout.safeBot - 14, gy + n * cellS + 26),
+        Math.min(layout.safeBot - 14, gy + totalH + 26),
         { size: 15, color: pal.green, halo: pal.halo }
       );
     }

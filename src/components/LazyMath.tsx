@@ -1,8 +1,16 @@
 import 'katex/dist/katex.min.css';
 import { MathBlock, MathText } from './MathText';
 
-export function LazyMathText({ text, className }: { text: string; className?: string }) {
-  return <MathText text={text} className={className} />;
+export function LazyMathText({
+  text,
+  className,
+  disableLinks,
+}: {
+  text: string;
+  className?: string;
+  disableLinks?: boolean;
+}) {
+  return <MathText text={text} className={className} disableLinks={disableLinks} />;
 }
 
 export function LazyMathBlock({

@@ -1,20 +1,36 @@
-import 'katex/dist/katex.min.css';
-import { BookmarkCheck, LogIn, LogOut, X } from 'lucide-react';
+import { BarChart3, BookmarkCheck, LogIn, LogOut, X } from 'lucide-react';
+import { lazy, Suspense, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { getContentId } from '../data/contentIdentity';
+import { getContentId, type ContentId } from '../data/contentIdentity';
 import type { ProofItemData, ProofSummary } from '../data/types';
+import type {
+  ConfidenceLevel,
+  ItemLearningSummary,
+  LearningEvent,
+} from '../engine/learningHistory';
+import type { CreateCustomGuidedSessionParams } from '../engine/sessionLifecycle';
 import type { ProofProgressDoc } from '../lib/studyStore';
+import type { UseProofProgressResult } from '../hooks/useProofProgress';
 import { ProgressNotesTab } from './ProgressNotesTab';
 
-interface NotesDrawerProps {
+const StudyInsightsTab = lazy(() =>
+  import('./StudyInsightsTab').then((m) => ({ default: m.StudyInsightsTab }))
+);
+
+export interface NotesDrawerProps {
   open: boolean;
   activeItem: ProofItemData;
   progressState: 'loading' | 'ready' | 'error';
   onRetryProgress: () => void;
   progressMap: Record<string, ProofProgressDoc>;
   onClose: () => void;
-  onProgressUpdated: (doc: ProofProgressDoc) => void;
+  onProgressUpdated: UseProofProgressResult['handleProgressUpdated'];
   onSelectProofItem: (item: ProofSummary) => void;
+  learningSummaries?: Readonly<Record<ContentId, ItemLearningSummary>>;
+  learningEvents?: readonly LearningEvent[];
+  onRecordConfidence?: (confidence: ConfidenceLevel) => void;
+  onStartCustomSession?: (params: CreateCustomGuidedSessionParams) => void;
+  onOpenConceptSearch?: (query: string) => void;
 }
 
 export function NotesDrawer({
@@ -26,9 +42,16 @@ export function NotesDrawer({
   onClose,
   onProgressUpdated,
   onSelectProofItem,
+  learningSummaries,
+  learningEvents,
+  onRecordConfidence,
+  onStartCustomSession,
+  onOpenConceptSearch,
 }: NotesDrawerProps) {
+  const [drawerTab, setDrawerTab] = useState<'notes' | 'insights'>('notes');
   const {
     user,
+    learnerKey,
     profile,
     profileReady,
     signingIn,
@@ -71,7 +94,7 @@ export function NotesDrawer({
               </h2>
               <p className="text-[11px] text-[var(--muted)] truncate">
                 {user
-                  ? `${profile?.displayName || user.displayName || user.email} · Cloud synced`
+                  ? (profile?.displayName || user.displayName || user.email || 'Signed in')
                   : incognito
                     ? 'Incognito · Not saved'
                     : 'Saved on this device · Sign in to sync'}
@@ -83,7 +106,7 @@ export function NotesDrawer({
             {user ? (
               <button
                 type="button"
-                className="tool-btn h-8 px-2 text-xs"
+                className="tool-btn h-8 px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
                 onClick={() => void signOutUser()}
                 title="Sign out"
                 aria-label="Sign out"
@@ -91,11 +114,11 @@ export function NotesDrawer({
                 <LogOut size={14} />
                 <span className="hidden sm:inline">Sign out</span>
               </button>
-            ) : (
+            ) : incognito ? null : (
               <button
                 type="button"
                 disabled={signingIn}
-                className="tool-btn active h-8 px-2.5 text-xs"
+                className="tool-btn active h-8 px-2.5 text-xs focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
                 onClick={() => void signInWithGoogle()}
                 aria-label="Sign in with Google"
               >
@@ -105,7 +128,7 @@ export function NotesDrawer({
             )}
             <button
               type="button"
-              className="tool-btn icon-only"
+              className="tool-btn icon-only focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
               onClick={onClose}
               aria-label="Close Notes"
               title="Close Notes (Esc)"
@@ -124,33 +147,92 @@ export function NotesDrawer({
           </div>
         )}
 
-        {/* Notes & Progress Body */}
-        <div key={user?.uid ?? null} className="flex-1 min-h-0 px-4 py-3 overflow-hidden">
-          {user && progressState === 'loading' && (
-            <p role="status" className="text-xs text-[var(--muted)]">
-              Loading saved notes…
-            </p>
-          )}
-          {user && progressState === 'error' && (
-            <div role="alert" className="space-y-2 text-xs text-[var(--muted)]">
-              <p>Unable to load saved notes.</p>
-              <button type="button" className="tool-btn" onClick={onRetryProgress}>
-                Retry
-              </button>
-            </div>
-          )}
-          {(!user || progressState === 'ready') && (
-            <ProgressNotesTab
-              key={getContentId(activeItem)}
-              activeItem={activeItem}
-              uid={user?.uid ?? null}
-              profileReady={profileReady}
-              incognito={incognito}
-              progressMap={progressMap}
-              onProgressUpdated={onProgressUpdated}
-              onSelectProofItem={onSelectProofItem}
-              onRequestSignIn={() => void signInWithGoogle()}
-            />
+        {/* Drawer View Switcher: Proof Notes vs Study Insights */}
+        <div
+          className="px-4 py-2 border-b border-[var(--island-border)] flex items-center gap-1.5 shrink-0"
+          role="tablist"
+          aria-label="Notes drawer views"
+        >
+          <button
+            type="button"
+            role="tab"
+            id="notesDrawerProofTabBtn"
+            aria-selected={drawerTab === 'notes'}
+            onClick={() => setDrawerTab('notes')}
+            className={`step-pill flex-1 justify-center ${drawerTab === 'notes' ? 'active' : ''}`}
+          >
+            <BookmarkCheck size={12} />
+            <span>Proof Notes</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="notesDrawerInsightsTabBtn"
+            aria-selected={drawerTab === 'insights'}
+            onClick={() => setDrawerTab('insights')}
+            className={`step-pill flex-1 justify-center ${drawerTab === 'insights' ? 'active' : ''}`}
+          >
+            <BarChart3 size={12} />
+            <span>Insights &amp; Mistakes</span>
+          </button>
+        </div>
+
+        {/* Notes & Insights Body */}
+        <div
+          key={learnerKey}
+          className="flex-1 min-h-0 px-4 py-3 overflow-y-auto"
+        >
+          {drawerTab === 'notes' ? (
+            <>
+              {user && progressState === 'loading' && (
+                <p role="status" className="text-xs text-[var(--muted)]">
+                  Checking for notes from your other devices…
+                </p>
+              )}
+              {user && progressState === 'error' && (
+                <div role="alert" className="space-y-2 text-xs text-[var(--muted)]">
+                  <p>Cloud sync is unavailable. You can still edit notes on this device.</p>
+                  <button
+                    type="button"
+                    className="tool-btn focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
+                    onClick={onRetryProgress}
+                  >
+                    Retry
+                  </button>
+                </div>
+              )}
+              <ProgressNotesTab
+                key={getContentId(activeItem)}
+                activeItem={activeItem}
+                uid={user?.uid ?? null}
+                profileReady={profileReady}
+                incognito={incognito}
+                progressMap={progressMap}
+                onProgressUpdated={onProgressUpdated}
+                onSelectProofItem={onSelectProofItem}
+                onRequestSignIn={() => void signInWithGoogle()}
+                learningSummaries={learningSummaries}
+                learningEvents={learningEvents}
+                onRecordConfidence={onRecordConfidence}
+              />
+            </>
+          ) : (
+            <Suspense
+              fallback={
+                <p role="status" className="text-xs text-[var(--muted)] py-4 text-center">
+                  Loading study insights…
+                </p>
+              }
+            >
+              <StudyInsightsTab
+                learningSummaries={learningSummaries}
+                learningEvents={learningEvents}
+                progressMap={progressMap}
+                onSelectProofItem={onSelectProofItem}
+                onStartCustomSession={onStartCustomSession}
+                onOpenConceptSearch={onOpenConceptSearch}
+              />
+            </Suspense>
           )}
         </div>
       </aside>

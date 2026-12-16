@@ -9,6 +9,7 @@ import express from 'express';
 import {
   createApiApp,
   createCompressedStaticMiddleware,
+  negotiateCompressionEncoding,
   parseTrustedProxyCidrs,
 } from '../server';
 
@@ -42,8 +43,13 @@ test('server exposes /api/health with security headers and returns JSON 404 for 
 
     const missingRes = await fetch(`${base}/api/does-not-exist`);
     assert.equal(missingRes.status, 404);
+    assert.equal(missingRes.headers.get('cache-control'), 'no-store');
     const missingBody = (await missingRes.json()) as { error: string };
     assert.match(missingBody.error, /not found/i);
+
+    const exactApiRes = await fetch(`${base}/api`);
+    assert.equal(exactApiRes.status, 404);
+    assert.equal(exactApiRes.headers.get('cache-control'), 'no-store');
   } finally {
     server.closeAllConnections();
     await new Promise<void>((resolve, reject) => server.close((err) => (err ? reject(err) : resolve())));
@@ -75,7 +81,18 @@ test('createCompressedStaticMiddleware serves cached brotli/gzip assets with imm
     assert.equal(brRes.headers.get('content-encoding'), 'br');
     assert.equal(brRes.headers.get('vary'), 'Accept-Encoding');
     assert.match(brRes.headers.get('cache-control') ?? '', /immutable/);
+    const etag = brRes.headers.get('etag');
+    assert.ok(etag);
     assert.equal(await brRes.text(), payload);
+
+    const notModifiedRes = await fetch(`${base}/assets/app.js`, {
+      headers: { 'Accept-Encoding': 'br, gzip', 'If-None-Match': etag },
+    });
+    assert.equal(notModifiedRes.status, 304);
+
+    assert.equal(negotiateCompressionEncoding('br;q=0, gzip;q=1'), 'gzip');
+    assert.equal(negotiateCompressionEncoding('br;q=0, gzip;q=0'), null);
+    assert.equal(negotiateCompressionEncoding('gzip;q=0.8, br;q=0.9'), 'br');
 
     const gzRes = await fetch(`${base}/assets/app.js`, {
       headers: { 'Accept-Encoding': 'gzip' },

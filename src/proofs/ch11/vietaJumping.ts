@@ -1,6 +1,12 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeVietaChain } from '../../engine/math/models/ch11';
-import { drawPillBar } from '../../engine/canvasUi';
+import {
+  computeStageBox,
+  createPlotFrame,
+  drawLegendRow,
+  drawPillBar,
+  drawPlotGridAndAxes,
+} from '../../engine/canvasUi';
 import {
   dotPoint,
   drawSummaryCard,
@@ -105,7 +111,7 @@ export const vietaJumpingProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Clickable quotient k pills
-    const { y: pillY } = drawPillBar(
+    const { bottomY: pillBot } = drawPillBar(
       ctx,
       pal,
       layout,
@@ -127,29 +133,48 @@ export const vietaJumpingProof: ProofModule = {
     const maxCoord = isSquareK ? Math.max(8, chain[0][0]) : 16;
     const mapCoord = (v: number) => Math.log1p(v * 0.42) / Math.log1p(maxCoord * 0.42);
 
-    const plotSize = Math.min(layout.leftW - 96, layout.safeH - 118, 330);
-    const ox = layout.leftCx - plotSize / 2 + 12;
-    const oy = Math.max(pillY + 54 + plotSize, layout.leftCy + plotSize / 2 + 16);
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 30,
+      bottomPad: 48,
+      sidePad: 48,
+      maxW: 330,
+      maxH: 330,
+      centerShiftX: 12,
+    });
+    const plotSize = Math.min(stage.w, stage.h);
+    const plotBox = {
+      x: stage.cx - plotSize / 2,
+      y: stage.cy - plotSize / 2,
+      w: plotSize,
+      h: plotSize,
+    };
+    const frame = createPlotFrame(plotBox, { xMin: 0, xMax: 1, yMin: 0, yMax: 1 });
+    const toXY = (a: number, b: number): [number, number] => frame.toXY(mapCoord(a), mapCoord(b));
 
-    const toXY = (a: number, b: number): [number, number] => [
-      ox + mapCoord(a) * plotSize,
-      oy - mapCoord(b) * plotSize,
-    ];
-
-    // Axes
-    roughLine(ctx, ox - 8, oy, ox + plotSize + 14, oy, { stroke: pal.ink, lw: 2, seed: 14100 });
-    roughLine(ctx, ox, oy + 8, ox, oy - plotSize - 14, { stroke: pal.ink, lw: 2, seed: 14110 });
-    handLabel(ctx, `a`, ox + plotSize + 20, oy, { size: 20, color: pal.ink });
-    handLabel(ctx, `b`, ox, oy - plotSize - 20, { size: 20, color: pal.ink });
+    // Grid & axes
+    drawPlotGridAndAxes(ctx, pal, frame, {
+      xTicks: [0.25, 0.5, 0.75, 1],
+      yTicks: [0.25, 0.5, 0.75, 1],
+      showTicks: false,
+      xAxisLabel: 'a',
+      yAxisLabel: 'b',
+      axisColor: pal.ink,
+      axisLw: 2,
+      headSize: 7,
+      axisOverhang: 10,
+      seedBase: 14100,
+    });
 
     // Symmetry diagonal a = b
-    roughLine(ctx, ox, oy, ox + plotSize, oy - plotSize, {
+    const [d0x, d0y] = frame.toXY(0, 0);
+    const [d1x, d1y] = frame.toXY(1, 1);
+    roughLine(ctx, d0x, d0y, d1x, d1y, {
       stroke: pal.ghost,
       lw: 1.5,
       dash: [6, 5],
       seed: 14140,
     });
-    handLabel(ctx, `a = b`, ox + plotSize - 24, oy - plotSize + 22, {
+    handLabel(ctx, `a = b`, d1x - 24, d1y + 22, {
       size: 16,
       color: pal.muted,
     });
@@ -274,6 +299,20 @@ export const vietaJumpingProof: ProofModule = {
         halo: pal.halo,
       });
     }
+
+    drawLegendRow(
+      ctx,
+      pal,
+      [
+        { label: 'a ≥ b', tone: 'blue', swatch: 'line' },
+        { label: 'b ≥ a', tone: 'violet', swatch: 'line' },
+        { label: 'Vieta flip', tone: 'red', swatch: 'line' },
+        { label: 'a ↔ b', tone: 'gold', swatch: 'line' },
+      ],
+      stage.cx,
+      Math.min(layout.safeBot - 10, plotBox.y + plotBox.h + 36),
+      { fontSize: 12, maxWidth: layout.leftW - 24, seedBase: 14800 }
+    );
 
     const summary: SummaryLine[] = isSquareK
       ? [

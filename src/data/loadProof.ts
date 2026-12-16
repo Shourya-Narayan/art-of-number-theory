@@ -1,7 +1,8 @@
 import type { ProofModule } from '../types/proof';
 import type { LiveViewMode, ProofItemData, ProofSummary } from './types';
 import type { LearningAidEntry } from './learningAids';
-import { clamp, parseHash } from '../engine/mathUtils';
+import { clamp } from '../engine/math/core';
+import { parseHash } from '../engine/math/routing';
 import { DEFAULT_INITIAL_ITEM, resolveProofItem } from './catalogIndex';
 import { getContentId, type ContentId } from './contentIdentity';
 
@@ -56,28 +57,41 @@ const chapterMapCache = new Map<number, Promise<Map<ContentId, ProofItemData>>>(
 const rendererMapCache = new Map<number, Promise<Map<string, ProofModule>>>();
 const chapterAidsCache = new Map<number, Promise<Record<string, LearningAidEntry>>>();
 
+/**
+ * Caches an in-flight/resolved loader promise by key and evicts it if the promise
+ * rejects so transient offline/network failures can recover cleanly on retry.
+ */
+export function loadWithRejectedEviction<K, V>(
+  cache: Map<K, Promise<V>>,
+  key: K,
+  loader: () => Promise<V>
+): Promise<V> {
+  const existing = cache.get(key);
+  if (existing) return existing;
+  const promise = loader().catch((err) => {
+    if (cache.get(key) === promise) {
+      cache.delete(key);
+    }
+    throw err;
+  });
+  cache.set(key, promise);
+  return promise;
+}
+
 function loadChapterLearningAids(chapter: number): Promise<Record<string, LearningAidEntry>> {
   const loader = chapterAidLoaders[chapter];
   if (!loader) return Promise.resolve(EMPTY_AIDS);
-  let cached = chapterAidsCache.get(chapter);
-  if (!cached) {
-    cached = loader();
-    chapterAidsCache.set(chapter, cached);
-  }
-  return cached;
+  return loadWithRejectedEviction(chapterAidsCache, chapter, loader);
 }
 
 function loadChapterMap(chapter: number): Promise<Map<ContentId, ProofItemData>> {
-  let cached = chapterMapCache.get(chapter);
-  if (!cached) {
-    cached = loadChapterData(chapter).then((items) => {
+  return loadWithRejectedEviction(chapterMapCache, chapter, () =>
+    loadChapterData(chapter).then((items) => {
       const byContentId = new Map<ContentId, ProofItemData>();
       for (const item of items) byContentId.set(getContentId(item), item);
       return byContentId;
-    });
-    chapterMapCache.set(chapter, cached);
-  }
-  return cached;
+    })
+  );
 }
 
 const rendererLoaders: Record<number, () => Promise<Record<string, ProofModule>>> = {
@@ -95,18 +109,31 @@ const rendererLoaders: Record<number, () => Promise<Record<string, ProofModule>>
   12: () => import('../proofs/ch12'),
 };
 
+const bridgeLoaders: Record<number, () => Promise<unknown>> = {
+  1: () => import('./bridges/ch01'),
+  2: () => import('./bridges/ch02'),
+  3: () => import('./bridges/ch03'),
+  4: () => import('./bridges/ch04'),
+  5: () => import('./bridges/ch05'),
+  6: () => import('./bridges/ch06'),
+  7: () => import('./bridges/ch07'),
+  8: () => import('./bridges/ch08'),
+  9: () => import('./bridges/ch09'),
+  10: () => import('./bridges/ch10'),
+  11: () => import('./bridges/ch11'),
+};
+
 export async function loadRenderer(item: ProofSummary): Promise<ProofModule | null> {
   if (item.mode !== 'live' || !item.liveModuleId) return null;
-  let cached = rendererMapCache.get(item.chapter);
-  if (!cached) {
-    cached = rendererLoaders[item.chapter]().then((modules) => {
-      const byId = new Map<string, ProofModule>();
-      for (const mod of Object.values(modules)) byId.set(mod.id, mod);
-      return byId;
-    });
-    rendererMapCache.set(item.chapter, cached);
-  }
-  const byId = await cached;
+  const loader = rendererLoaders[item.chapter];
+  if (!loader) throw new Error(`Missing visual proof for ${item.badge}.`);
+  const byId = await loadWithRejectedEviction(rendererMapCache, item.chapter, () =>
+    loader().then((modules) => {
+      const map = new Map<string, ProofModule>();
+      for (const mod of Object.values(modules)) map.set(mod.id, mod);
+      return map;
+    })
+  );
   const renderer = byId.get(item.liveModuleId);
   if (!renderer) throw new Error(`Missing visual proof for ${item.badge}.`);
   return renderer;
@@ -159,6 +186,38 @@ export function prefetchProof(entry: ProofSummary): void {
   }
 }
 
+/**
+ * Fetches and caches all runtime ES chunks required to browse, view canvases,
+ * and read algebraic derivations/aids/bridges for a single chapter offline.
+ */
+export async function loadChapterBundleModules(
+  chapter: number
+): Promise<{ chapter: number; itemCount: number; liveCount: number }> {
+  const rendererLoader = rendererLoaders[chapter];
+  const bridgeLoader = bridgeLoaders[chapter];
+  const [items, , rendererModules] = await Promise.all([
+    loadChapterData(chapter),
+    loadChapterLearningAids(chapter),
+    rendererLoader ? rendererLoader() : Promise.resolve({} as Record<string, ProofModule>),
+    bridgeLoader ? bridgeLoader() : Promise.resolve(null),
+  ]);
+  if (!chapterMapCache.has(chapter)) {
+    const byContentId = new Map<ContentId, ProofItemData>();
+    for (const item of items) byContentId.set(getContentId(item), item);
+    chapterMapCache.set(chapter, Promise.resolve(byContentId));
+  }
+  if (rendererModules && Object.keys(rendererModules).length > 0 && !rendererMapCache.has(chapter)) {
+    const byId = new Map<string, ProofModule>();
+    for (const mod of Object.values(rendererModules)) byId.set(mod.id, mod);
+    rendererMapCache.set(chapter, Promise.resolve(byId));
+  }
+  return {
+    chapter,
+    itemCount: items.length,
+    liveCount: Object.keys(rendererModules).length,
+  };
+}
+
 let initialPreloadHash: string | null = null;
 let initialPreloadPromise: Promise<LoadedProofResult> | null = null;
 
@@ -175,6 +234,13 @@ export function preloadInitialProof(hash?: string): Promise<LoadedProofResult> {
   initialPreloadHash = resolvedHash;
   const position = parseHash(resolvedHash);
   const entry = position && resolveProofItem(position.chapter, position.id);
-  initialPreloadPromise = loadProof(entry ?? DEFAULT_INITIAL_ITEM, position ?? {});
-  return initialPreloadPromise;
+  const promise = loadProof(entry ?? DEFAULT_INITIAL_ITEM, position ?? {}).catch((err) => {
+    if (initialPreloadPromise === promise) {
+      initialPreloadPromise = null;
+      initialPreloadHash = null;
+    }
+    throw err;
+  });
+  initialPreloadPromise = promise;
+  return promise;
 }

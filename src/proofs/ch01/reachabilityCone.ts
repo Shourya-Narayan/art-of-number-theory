@@ -1,4 +1,10 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
+import {
+  computeStageBox,
+  createPlotFrame,
+  drawPillBar,
+  drawPlotGridAndAxes,
+} from '../../engine/canvasUi';
 import { computeVectorCone } from '../../engine/math/models/ch01';
 import {
   dotPoint,
@@ -7,7 +13,6 @@ import {
   roughArrow,
   roughCircle,
   roughLine,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -121,45 +126,41 @@ export const reachabilityConeProof: ProofModule = {
       { idx: 4, label: 'P=(30,63)' },
       { idx: 5, label: 'Q=(100,100)' },
     ];
-    const pillW = 104;
-    const pillH = 24;
-    const pillStart = layout.leftCx - (quickPills.length * pillW + 16) / 2;
-    const pillY = layout.safeTop + 2;
-    quickPills.forEach((qp, i) => {
-      const bx = pillStart + i * (pillW + 8);
-      const pr = CONE_PRESETS[qp.idx];
-      const active = tgt.x === pr.x && tgt.y === pr.y;
-      roughRoundRect(ctx, bx, pillY, pillW, pillH, 8, {
-        fill: active ? pal.blueSoft : pal.cardBg,
-        stroke: active ? pal.blue : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 19050 + i * 19,
-      });
-      handLabel(ctx, qp.label, bx + pillW / 2, pillY + pillH / 2, {
-        size: 12.5,
-        color: active ? pal.blue : pal.muted,
-      });
-      registerRegion({
-        id: `cone-pill-${qp.idx}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
-        onClick: () => {
-          setExtra?.('customActive', 0);
-          setParam?.(qp.idx);
-        },
-      });
-    });
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      quickPills.map((qp) => {
+        const pr = CONE_PRESETS[qp.idx];
+        return {
+          id: `cone-pill-${qp.idx}`,
+          label: qp.label,
+          active: tgt.x === pr.x && tgt.y === pr.y,
+          tone: 'blue',
+          onClick: () => {
+            setExtra?.('customActive', 0);
+            setParam?.(qp.idx);
+          },
+        };
+      }),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 104, pillH: 24, gap: 8, fontSize: 12.5, seedBase: 19050, seedStep: 19 }
+    );
 
-    const boxSize = Math.min(layout.leftW - 96, layout.safeH - 96, 360);
-    const x0 = layout.leftCx - boxSize / 2 + 12;
-    const y0 = layout.leftCy + boxSize / 2 + 14;
-    const toS = (x: number, y: number): [number, number] => [
-      x0 + (x / axisMax) * boxSize,
-      y0 - (y / axisMax) * boxSize,
-    ];
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 24,
+      bottomPad: 26,
+      sidePad: 36,
+      maxW: 360,
+      maxH: 360,
+      centerShiftX: 10,
+    });
+    const boxSize = Math.max(60, Math.min(stage.w, stage.h));
+    const frame = createPlotFrame(
+      { x: stage.cx - boxSize / 2, y: stage.cy - boxSize / 2, w: boxSize, h: boxSize },
+      { xMin: 0, xMax: axisMax, yMin: 0, yMax: axisMax }
+    );
+    const toS = frame.toXY;
 
     // Shaded nonnegative cone 1/2 X <= Y <= 2X clipped to [0, axisMax]^2
     const [oX, oY] = toS(0, 0);
@@ -179,30 +180,35 @@ export const reachabilityConeProof: ProofModule = {
     ctx.fill();
     ctx.restore();
 
+    // Axes and grid ticks via PlotFrame helper
+    const tickStep = isLargeScale ? (axisMax > 80 ? 25 : 15) : 2;
+    const ticks: number[] = [];
+    for (let g = tickStep; g <= axisMax; g += tickStep) {
+      ticks.push(g);
+    }
+    drawPlotGridAndAxes(ctx, pal, frame, {
+      xTicks: ticks,
+      yTicks: ticks,
+      showGrid: false,
+      xAxisLabel: 'X',
+      yAxisLabel: 'Y',
+      axisLw: 1.9,
+      headSize: 7,
+      axisOverhang: 10,
+      tickFontSize: 12,
+      axisLabelFontSize: 16,
+      seedBase: 19120,
+    });
+
     // Cone boundary rays Y = 2X and Y = X/2
     roughLine(ctx, oX, oY, topRayX, topRayY, { stroke: pal.blue, lw: 2, dash: [6, 4], seed: 19110 });
     roughLine(ctx, oX, oY, botRayX, botRayY, { stroke: pal.blue, lw: 2, dash: [6, 4], seed: 19111 });
     handLabel(ctx, `Y = 2X`, topRayX - 4, topRayY - 14, { size: 13.5, color: pal.blue, halo: pal.halo });
     handLabel(ctx, `Y = ½X`, botRayX + 8, botRayY, { size: 13.5, color: pal.blue, align: 'left', halo: pal.halo });
 
-    // Axes
-    const [axR] = toS(axisMax, 0);
-    const [, axT] = toS(0, axisMax);
-    roughArrow(ctx, oX - 4, oY, axR + 14, oY, { stroke: pal.ink, lw: 1.9, headSize: 7, seed: 19120 });
-    roughArrow(ctx, oX, oY + 4, oX, axT - 14, { stroke: pal.ink, lw: 1.9, headSize: 7, seed: 19121 });
-    handLabel(ctx, `X`, axR + 20, oY, { size: 16, color: pal.ink });
-    handLabel(ctx, `Y`, oX, axT - 22, { size: 16, color: pal.ink });
-
-    // Grid ticks
-    const tickStep = isLargeScale ? (axisMax > 80 ? 25 : 15) : 2;
-    for (let g = tickStep; g <= axisMax; g += tickStep) {
-      const [tx] = toS(g, 0);
-      const [, ty] = toS(0, g);
-      handLabel(ctx, `${g}`, tx, oY + 15, { size: 12, color: pal.muted });
-      handLabel(ctx, `${g}`, oX - 12, ty, { size: 12, color: pal.muted, align: 'right' });
-    }
-
     if (!isLargeScale) {
+      const gridStep = boxSize / Math.max(1, axisMax);
+      const hitDia = Math.min(20, Math.max(4, gridStep * 0.96));
       // Dense lattice points on [0..12]^2 with clickable selector
       for (let gx = 0; gx <= 12; gx++) {
         for (let gy = 0; gy <= 12; gy++) {
@@ -219,8 +225,8 @@ export const reachabilityConeProof: ProofModule = {
               id: `cone-pt-${gx}-${gy}`,
               x: px,
               y: py,
-              w: 20,
-              h: 20,
+              w: hitDia,
+              h: hitDia,
               shape: 'circle',
               cursor: 'pointer',
               onClick: () => {

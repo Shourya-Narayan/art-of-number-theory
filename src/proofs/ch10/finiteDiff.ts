@@ -1,6 +1,6 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeFiniteDiffRows } from '../../engine/math/models/ch10';
-import { drawPillBar } from '../../engine/canvasUi';
+import { computeStageBox, drawPillBar } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   handLabel,
@@ -81,7 +81,7 @@ export const finiteDiffProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Clickable quick parameter pills for a = 1..5
-    const { y: pillY } = drawPillBar(
+    const { bottomY: pillBot } = drawPillBar(
       ctx,
       pal,
       layout,
@@ -101,12 +101,18 @@ export const finiteDiffProof: ProofModule = {
     const rowNames = ['P(n)', 'Δ¹P', 'Δ²P', 'Δ³P'];
 
     const maxCols = rows[0].length;
-    const cellW = clamp((layout.leftW - 110) / maxCols, 50, 74);
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 24,
+      bottomPad: 24,
+      sidePad: 36,
+      centerShiftX: 18,
+    });
+    const cellW = clamp((stage.w - 38) / maxCols, 50, 74);
     const boxW = cellW * 0.72;
     const boxH = 38;
-    const rowGap = clamp((layout.safeH - 104) / 4, 54, 78);
-    const topY = Math.max(pillY + 56, layout.leftCy - (3 * rowGap) / 2 + 10);
-    const cx = layout.leftCx + 18;
+    const rowGap = clamp(stage.h / 4, 54, 78);
+    const topY = Math.max(stage.y + 12, stage.cy - (3 * rowGap) / 2);
+    const cx = stage.cx;
 
     const visibleDepth = stepIdx === 0 ? 1 : stepIdx === 1 ? 2 : 4;
 

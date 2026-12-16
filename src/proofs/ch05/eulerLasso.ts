@@ -2,12 +2,18 @@ import { clamp, easeOutCubic } from '../../engine/math/core';
 import { gcd } from '../../engine/math/numberTheory';
 import { computeEulerLasso } from '../../engine/math/models/ch05';
 import {
+  circleOrbitPoint,
+  computeStageBox,
+  drawModularWheel,
+  drawPillBar,
+  type WheelNodeSpec,
+} from '../../engine/canvasUi';
+import {
   drawSummaryCard,
   handLabel,
   roughArrow,
   roughCircle,
   roughCurvedArrow,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -93,55 +99,40 @@ export const eulerLassoProof: ProofModule = {
     const las = computeEulerLasso(pr.a, pr.n);
     const prog = easeOutCubic(t);
 
-    // Preset pills at top
-    const pillW = Math.min(118, Math.floor((layout.leftW - 36) / LASSO_PRESETS.length));
-    const pillH = 24;
-    const gap = 8;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((LASSO_PRESETS.length * (pillW + gap)) - gap) / 2;
-
-    LASSO_PRESETS.forEach((item, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = idx === pIdx;
-      roughRoundRect(ctx, bx, pillY, pillW, pillH, 8, {
-        fill: active ? pal.goldSoft : pal.cardBg,
-        stroke: active ? pal.gold : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 19010 + idx * 19,
-      });
-      handLabel(ctx, `${item.a}^k mod ${item.n}`, bx + pillW / 2, pillY + pillH / 2, {
-        size: 13,
-        color: active ? pal.gold : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      LASSO_PRESETS.map((item, idx) => ({
         id: `lasso-preset-${idx}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: `${item.a}^k mod ${item.n}`,
+        active: idx === pIdx,
+        tone: 'gold' as const,
         onClick: () => setParam?.(idx),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 118, gap: 8, fontSize: 13, seedBase: 19010 }
+    );
 
     const tailCount = las.tail.length;
-    const topSpace = pillY + pillH + 22;
-    const availH = Math.max(170, layout.safeBot - topSpace - 38);
-    const cy = topSpace + availH * 0.52;
-    const cycleR = Math.min(availH * 0.34, layout.leftW * 0.24, 108);
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 22,
+      bottomPad: 38,
+      sidePad: 12,
+    });
+    const cy = stage.y + stage.h * 0.52;
+    const cycleR = Math.min(stage.h * 0.34, layout.leftW * 0.24, 108);
     const tailStep = Math.min(82, Math.max(58, (layout.leftW * 0.42) / Math.max(1, tailCount)));
     const totalW = tailCount * tailStep + cycleR * 2;
-    const tailX0 = layout.leftCx - totalW * 0.46 + 14;
+    const tailX0 = stage.cx - totalW * 0.46 + 14;
     const cycleCx = tailX0 + tailCount * tailStep + cycleR;
 
-    const cyclePos = (idx: number): [number, number] => {
-      const ang = Math.PI + (idx / las.cycle.length) * Math.PI * 2;
-      return [cycleCx + Math.cos(ang) * cycleR, cy + Math.sin(ang) * cycleR];
-    };
+    const cyclePos = (idx: number): [number, number] =>
+      circleOrbitPoint(cycleCx, cy, cycleR, idx, las.cycle.length, Math.PI);
 
     const tailPos = (idx: number): [number, number] => [tailX0 + idx * tailStep, cy];
 
-    const headerY = Math.max(topSpace + 12, cy - cycleR - 48);
+    const headerY = Math.max(stage.y + 12, cy - cycleR - 48);
     handLabel(ctx, `Transient Tail (k < ${las.preperiod})`, tailX0 + ((tailCount - 1) * tailStep) / 2, headerY, {
       size: 16,
       color: pal.gold,
@@ -246,38 +237,47 @@ export const eulerLassoProof: ProofModule = {
 
     const targetVal = las.evalMod(pr.targetK);
     const reducedK = las.reducedExp(pr.targetK);
-    las.cycle.forEach((node, i) => {
-      const [px, py] = cyclePos(i);
+    const wheelNodes: WheelNodeSpec[] = las.cycle.map((node, i) => {
       const isEntry = i === 0;
       const isTarget = stepIdx >= 3 && node.val === targetVal;
       const fill = isTarget ? pal.greenSoft : isEntry ? pal.violetSoft : pal.blueSoft;
       const stroke = isTarget ? pal.green : isEntry ? pal.violet : pal.blue;
-
-      roughCircle(ctx, px, py, isTarget ? 24 : 21, {
+      return {
+        id: `lasso-cycle-${i}`,
+        slot: i,
+        label: `${node.val}`,
+        outerLabel: isEntry ? undefined : `k=${node.k}`,
         fill,
         stroke,
+        labelColor: isTarget ? pal.green : pal.ink,
+        outerColor: isTarget ? pal.green : pal.muted,
+        radius: isTarget ? 24 : 21,
         lw: isTarget ? 3.2 : 2.1,
         alpha: stepIdx >= 1 ? 1 : 0.35,
-        seed: 19500 + i * 29,
-        doubleStroke: isTarget,
-      });
-      handLabel(ctx, `${node.val}`, px, py + 1, {
-        size: isTarget ? 22 : 20,
-        color: isTarget ? pal.green : pal.ink,
-        halo: pal.halo,
-        alpha: stepIdx >= 1 ? 1 : 0.35,
-      });
-
-      const ang = Math.PI + (i / las.cycle.length) * Math.PI * 2;
-      const lx = isEntry ? px - 6 : px + Math.cos(ang) * 35;
-      const ly = isEntry ? py + 34 : py + Math.sin(ang) * 35;
-      handLabel(ctx, `k=${node.k}`, lx, ly, {
-        size: 14,
-        color: isTarget ? pal.green : isEntry ? pal.violet : pal.muted,
-        halo: pal.halo,
-        alpha: stepIdx >= 1 ? 1 : 0.35,
-      });
+      };
     });
+    const wheelPositions = drawModularWheel(ctx, pal, wheelNodes, registerRegion, {
+      cx: cycleCx,
+      cy,
+      radius: cycleR,
+      slotCount: las.cycle.length,
+      startAngle: Math.PI,
+      nodeStyle: 'circle',
+      fontSize: 20,
+      outerFontSize: 14,
+      outerOffset: 35,
+      showRing: false,
+      seedBase: 19400,
+    });
+    if (wheelPositions.length > 0) {
+      const entryPos = wheelPositions[0];
+      handLabel(ctx, `k=${las.cycle[0].k}`, entryPos.x - 6, entryPos.y + 34, {
+        size: 14,
+        color: stepIdx >= 3 && las.cycle[0].val === targetVal ? pal.green : pal.violet,
+        halo: pal.halo,
+        alpha: stepIdx >= 1 ? 1 : 0.35,
+      });
+    }
 
     if (stepIdx >= 2) {
       handLabel(ctx, `k ≥ ${las.preperiod}`, cycleCx, cy - 10, {

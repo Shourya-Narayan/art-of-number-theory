@@ -5,12 +5,17 @@ import http from 'node:http';
 import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import zlib from 'node:zlib';
 import {
   apiErrorHandler,
+  isApiPath,
   requestTracingMiddleware,
   securityHeadersMiddleware,
 } from './server/middleware.ts';
+
+const brotliCompressAsync = promisify(zlib.brotliCompress);
+const gzipAsync = promisify(zlib.gzip);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -102,19 +107,80 @@ const COMPRESSIBLE_CONTENT_TYPES: Record<string, string> = {
 };
 
 const MIN_COMPRESS_BYTES = 1024;
-const MAX_COMPRESSED_CACHE_ENTRIES = 160;
+const MAX_COMPRESSED_CACHE_ENTRIES = 240;
+const MAX_COMPRESSED_CACHE_BYTES = 32 * 1024 * 1024;
 
 interface CachedAssetEntry {
   mtimeMs: number;
+  etag: string;
   contentType: string;
   body: Buffer;
   encoding: 'br' | 'gzip';
+}
+
+export function negotiateCompressionEncoding(header: string | undefined): 'br' | 'gzip' | null {
+  if (!header) return null;
+  let brQ = -1;
+  let gzipQ = -1;
+  let wildcardQ = -1;
+
+  for (const part of header.split(',')) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    const segments = trimmed.split(';').map((s) => s.trim().toLowerCase());
+    const token = segments[0];
+    let q = 1;
+    for (let i = 1; i < segments.length; i++) {
+      if (segments[i].startsWith('q=')) {
+        const parsed = Number(segments[i].slice(2));
+        q = Number.isFinite(parsed) && parsed >= 0 && parsed <= 1 ? parsed : 0;
+        break;
+      }
+    }
+    if (token === 'br') brQ = q;
+    else if (token === 'gzip') gzipQ = q;
+    else if (token === '*') wildcardQ = q;
+  }
+
+  const effectiveBr = brQ >= 0 ? brQ : wildcardQ > 0 ? wildcardQ : 0;
+  const effectiveGzip = gzipQ >= 0 ? gzipQ : wildcardQ > 0 ? wildcardQ : 0;
+  if (effectiveBr <= 0 && effectiveGzip <= 0) return null;
+  return effectiveBr >= effectiveGzip ? 'br' : 'gzip';
 }
 
 export function createCompressedStaticMiddleware(distDir: string): express.RequestHandler {
   const rootDir = path.resolve(distDir);
   const rootPrefix = rootDir.endsWith(path.sep) ? rootDir : `${rootDir}${path.sep}`;
   const cache = new Map<string, CachedAssetEntry>();
+  const inFlight = new Map<string, Promise<CachedAssetEntry>>();
+  let cachedBytes = 0;
+
+  const setCacheEntry = (key: string, entry: CachedAssetEntry) => {
+    const existing = cache.get(key);
+    if (existing) {
+      cachedBytes -= existing.body.byteLength;
+      cache.delete(key);
+    }
+    cache.set(key, entry);
+    cachedBytes += entry.body.byteLength;
+
+    while (cache.size > MAX_COMPRESSED_CACHE_ENTRIES || cachedBytes > MAX_COMPRESSED_CACHE_BYTES) {
+      const oldestKey = cache.keys().next().value;
+      if (!oldestKey || oldestKey === key) break;
+      const oldest = cache.get(oldestKey);
+      if (oldest) cachedBytes -= oldest.body.byteLength;
+      cache.delete(oldestKey);
+    }
+  };
+
+  const getCacheEntry = (key: string): CachedAssetEntry | undefined => {
+    const existing = cache.get(key);
+    if (!existing) return undefined;
+    // Promote hit to MRU.
+    cache.delete(key);
+    cache.set(key, existing);
+    return existing;
+  };
 
   return (req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -122,12 +188,9 @@ export function createCompressedStaticMiddleware(distDir: string): express.Reque
       return;
     }
 
-    const acceptEncoding = String(req.headers['accept-encoding'] ?? '').toLowerCase();
-    const encoding: 'br' | 'gzip' | null = acceptEncoding.includes('br')
-      ? 'br'
-      : acceptEncoding.includes('gzip')
-        ? 'gzip'
-        : null;
+    const encoding = negotiateCompressionEncoding(
+      typeof req.headers['accept-encoding'] === 'string' ? req.headers['accept-encoding'] : undefined
+    );
     if (!encoding) {
       next();
       return;
@@ -155,62 +218,93 @@ export function createCompressedStaticMiddleware(distDir: string): express.Reque
       return;
     }
 
-    let stat: fs.Stats;
-    try {
-      stat = fs.statSync(fullPath);
-    } catch {
-      next();
-      return;
-    }
-    if (!stat.isFile() || stat.size < MIN_COMPRESS_BYTES) {
-      next();
-      return;
-    }
-
+    const normalizedRel = path.relative(rootDir, fullPath).split(path.sep).join('/');
+    const isImmutableAsset = normalizedRel.startsWith('assets/');
     const cacheKey = `${fullPath}|${encoding}`;
-    let entry = cache.get(cacheKey);
-    if (!entry || entry.mtimeMs !== stat.mtimeMs) {
-      const raw = fs.readFileSync(fullPath);
-      const compressed =
-        encoding === 'br'
-          ? zlib.brotliCompressSync(raw, {
-              params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 },
-            })
-          : zlib.gzipSync(raw, { level: 6 });
 
-      if (cache.size >= MAX_COMPRESSED_CACHE_ENTRIES) {
-        const oldestKey = cache.keys().next().value;
-        if (oldestKey) cache.delete(oldestKey);
+    const respondWithEntry = (entry: CachedAssetEntry) => {
+      if (res.headersSent) return;
+      res.setHeader('Content-Type', entry.contentType);
+      res.setHeader('Content-Encoding', entry.encoding);
+      res.setHeader('Vary', 'Accept-Encoding');
+      res.setHeader('ETag', entry.etag);
+
+      if (isImmutableAsset) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      } else if (
+        normalizedRel === 'index.html' ||
+        normalizedRel === 'sw.js' ||
+        normalizedRel === 'manifest.webmanifest'
+      ) {
+        res.setHeader('Cache-Control', 'no-cache');
       }
-      entry = {
-        mtimeMs: stat.mtimeMs,
-        contentType,
-        body: compressed,
-        encoding,
-      };
-      cache.set(cacheKey, entry);
+
+      const ifNoneMatch = req.headers['if-none-match'];
+      if (typeof ifNoneMatch === 'string' && ifNoneMatch.includes(entry.etag)) {
+        res.status(304).end();
+        return;
+      }
+
+      res.setHeader('Content-Length', String(entry.body.byteLength));
+      if (req.method === 'HEAD') {
+        res.status(200).end();
+      } else {
+        res.status(200).send(entry.body);
+      }
+    };
+
+    const cached = getCacheEntry(cacheKey);
+    if (cached && isImmutableAsset) {
+      respondWithEntry(cached);
+      return;
     }
 
-    res.setHeader('Content-Type', entry.contentType);
-    res.setHeader('Content-Encoding', entry.encoding);
-    res.setHeader('Vary', 'Accept-Encoding');
-    res.setHeader('Content-Length', String(entry.body.byteLength));
+    void (async () => {
+      let stat: fs.Stats;
+      try {
+        stat = await fs.promises.stat(fullPath);
+      } catch {
+        next();
+        return;
+      }
+      if (!stat.isFile() || stat.size < MIN_COMPRESS_BYTES) {
+        next();
+        return;
+      }
 
-    if (relativePath.startsWith('assets/')) {
-      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-    } else if (
-      relativePath === 'index.html' ||
-      relativePath === 'sw.js' ||
-      relativePath === 'manifest.webmanifest'
-    ) {
-      res.setHeader('Cache-Control', 'no-cache');
-    }
+      let entry = getCacheEntry(cacheKey);
+      if (!entry || entry.mtimeMs !== stat.mtimeMs) {
+        let pending = inFlight.get(cacheKey);
+        if (!pending) {
+          pending = (async () => {
+            const raw = await fs.promises.readFile(fullPath);
+            const compressed =
+              encoding === 'br'
+                ? await brotliCompressAsync(raw, {
+                    params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 },
+                  })
+                : await gzipAsync(raw, { level: 6 });
+            const built: CachedAssetEntry = {
+              mtimeMs: stat.mtimeMs,
+              etag: `W/"${stat.size}-${Math.trunc(stat.mtimeMs)}-${encoding}"`,
+              contentType,
+              body: compressed,
+              encoding,
+            };
+            setCacheEntry(cacheKey, built);
+            return built;
+          })().finally(() => {
+            inFlight.delete(cacheKey);
+          });
+          inFlight.set(cacheKey, pending);
+        }
+        entry = await pending;
+      }
 
-    if (req.method === 'HEAD') {
-      res.status(200).end();
-    } else {
-      res.status(200).send(entry.body);
-    }
+      respondWithEntry(entry);
+    })().catch((err) => {
+      next(err);
+    });
   };
 }
 
@@ -254,7 +348,7 @@ async function startServer() {
       })
     );
     app.get('*', (req, res, next) => {
-      if (req.path.startsWith('/api/')) {
+      if (isApiPath(req.path)) {
         next();
         return;
       }
@@ -278,6 +372,7 @@ async function startServer() {
     httpServer.close(() => {
       process.exit(0);
     });
+    httpServer.closeIdleConnections?.();
     setTimeout(() => process.exit(1), 10_000).unref();
   };
 

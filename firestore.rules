@@ -146,6 +146,48 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidLearningEvent(data, userId) {
+      return data.keys().hasAll([
+          'schemaVersion', 'eventId', 'ownerId', 'contentId', 'itemKey',
+          'chapter', 'kind', 'occurredAtMs', 'durationSec', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'schemaVersion', 'eventId', 'ownerId', 'contentId', 'itemKey',
+          'chapter', 'kind', 'occurredAtMs', 'durationSec', 'createdAt',
+          'viewMode', 'altSolIdx', 'stepsRevealed', 'totalSteps', 'hintsUsed',
+          'outcome', 'correct', 'isRetry', 'selectedIndex', 'confidence'
+        ])
+        && data.schemaVersion is int && data.schemaVersion == 1
+        && data.eventId is string && data.eventId.size() >= 8 && data.eventId.size() <= 64
+        && data.eventId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') && data.ownerId == request.auth.uid && data.ownerId == userId
+        && data.contentId is string && data.contentId.size() >= 3 && data.contentId.size() <= 84
+        && data.contentId.matches('^(1[0-2]|[1-9])\\/[a-z0-9.\\-]+$')
+        && data.itemKey is string && data.itemKey.size() >= 1 && data.itemKey.size() <= 100
+        && data.itemKey.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.chapter is int && data.chapter >= 1 && data.chapter <= 12
+        && data.kind is string && data.kind.size() <= 24
+        && data.kind in ['study_visit', 'quick_check', 'practice_attempt', 'self_rating', 'study_time']
+        && data.occurredAtMs is int && data.occurredAtMs >= 1700000000000 && data.occurredAtMs <= 4102444800000
+        && data.durationSec is int && data.durationSec >= 0 && data.durationSec <= 7200
+        && (data.kind != 'study_time' || (data.durationSec > 0 && data.keys().hasOnly([
+          'schemaVersion', 'eventId', 'ownerId', 'contentId', 'itemKey',
+          'chapter', 'kind', 'occurredAtMs', 'durationSec', 'createdAt'
+        ])))
+        && data.createdAt is timestamp
+        && (!('viewMode' in data) || (data.viewMode is string && data.viewMode.size() <= 16 && data.viewMode in ['visual', 'algebraic', 'split']))
+        && (!('altSolIdx' in data) || (data.altSolIdx is int && data.altSolIdx >= 0 && data.altSolIdx <= 10))
+        && (!('stepsRevealed' in data) || (data.stepsRevealed is int && data.stepsRevealed >= 0 && data.stepsRevealed <= 20))
+        && (!('totalSteps' in data) || (data.totalSteps is int && data.totalSteps >= 1 && data.totalSteps <= 20))
+        && (!('hintsUsed' in data) || (data.hintsUsed is int && data.hintsUsed >= 0 && data.hintsUsed <= 10))
+        && (!('outcome' in data) || (data.outcome is string && data.outcome.size() <= 24 && data.outcome in ['solved_independent', 'solved_with_hints', 'revealed_solution', 'skipped']))
+        && (!('correct' in data) || data.correct is bool)
+        && (!('isRetry' in data) || data.isRetry is bool)
+        && (!('selectedIndex' in data) || (data.selectedIndex is int && data.selectedIndex >= 0 && data.selectedIndex <= 10))
+        && (!('confidence' in data) || (data.confidence is int && data.confidence >= 1 && data.confidence <= 3));
+    }
+
     // --- Collection 1: /users/{userId} (PII Isolated, Owner-Only) ---
     match /users/{userId} {
       allow get: if isValidId(userId) && isOwner(userId);
@@ -252,6 +294,25 @@ service cloud.firestore {
         allow update: if false;
         allow delete: if isVerifiedOwner(userId)
           && isValidId(userId) && isValidId(trackId)
+          && existing().ownerId == request.auth.uid
+          && parentUserExists(userId);
+      }
+
+      // --- Collection 6: /users/{userId}/learningEvents/{eventId} ---
+      match /learningEvents/{eventId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(eventId)
+          && existing().ownerId == request.auth.uid;
+        allow list: if isOwner(userId) && isValidId(userId)
+          && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId) && isValidId(eventId)
+          && isValidLearningEvent(incoming(), userId)
+          && incoming().eventId == eventId
+          && incoming().createdAt == request.time
+          && parentUserExists(userId);
+        allow update: if false;
+        allow delete: if isVerifiedOwner(userId)
+          && isValidId(userId) && isValidId(eventId)
           && existing().ownerId == request.auth.uid
           && parentUserExists(userId);
       }

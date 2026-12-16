@@ -26,6 +26,7 @@ import {
   type ProofSummary,
   type RelationKind,
 } from '../src/data/types.ts';
+import { CONCEPT_TAXONOMY, type ConceptDefinition } from '../src/engine/conceptSearch.ts';
 import {
   auditTypedRelationGraph,
   buildProofGraph,
@@ -60,6 +61,7 @@ export interface AuditInput {
   learningAids: Readonly<Record<string, unknown>>;
   ch12Targets: readonly Ch12TargetOccurrence[];
   pyqRows: readonly PyqMetaEntry[];
+  conceptTaxonomy?: readonly ConceptDefinition[];
 }
 
 export type PairAuthoringKind = 'reciprocal' | 'dependency-only' | 'reversed-only';
@@ -107,6 +109,13 @@ export interface BrokenPyqTargetIssue {
   label: string;
   chapter: number;
   targetId: string;
+  reason: string;
+}
+
+export interface BrokenConceptTargetIssue {
+  conceptId: string;
+  field: string;
+  target: string;
   reason: string;
 }
 
@@ -163,6 +172,8 @@ export interface CurriculumAuditCounts {
   ch12TargetOccurrences: number;
   ch12TargetsBySource: Record<Ch12TargetSource, number>;
   pyqRows: number;
+  conceptDefinitions: number;
+  conceptStarterTargets: number;
   typedRelations: number;
   typedRelationsByKind: Record<RelationKind, number>;
   requiresEdges: number;
@@ -189,6 +200,7 @@ export interface CurriculumAuditIssues {
   brokenLearningAids: BrokenAidIssue[];
   brokenCh12Targets: BrokenCh12TargetIssue[];
   brokenPyqTargets: BrokenPyqTargetIssue[];
+  brokenConceptTargets: BrokenConceptTargetIssue[];
   graphCycles: ContentId[][];
   forwardRequiresViolations: string[];
 }
@@ -353,6 +365,7 @@ export function loadRepoAuditInput(): AuditInput {
     learningAids: LEARNING_AIDS,
     ch12Targets: collectRepoCh12Targets(),
     pyqRows: pyqMeta,
+    conceptTaxonomy: CONCEPT_TAXONOMY,
   };
 }
 
@@ -639,6 +652,136 @@ function analyzeCurriculum(input: AuditInput): {
     }
   }
 
+  // Strict concept taxonomy validation (no fallback)
+  const concepts = input.conceptTaxonomy ?? [];
+  const brokenConceptTargets: BrokenConceptTargetIssue[] = [];
+  const seenConceptIds = new Set<string>();
+  let conceptStarterTargets = 0;
+
+  for (let cIdx = 0; cIdx < concepts.length; cIdx++) {
+    const concept = concepts[cIdx];
+    const conceptId =
+      typeof concept.id === 'string' && concept.id.trim().length > 0
+        ? concept.id
+        : `concepts[${cIdx}]`;
+
+    if (
+      !concept.id ||
+      typeof concept.id !== 'string' ||
+      concept.id.trim().length === 0 ||
+      concept.id !== concept.id.trim()
+    ) {
+      brokenConceptTargets.push({
+        conceptId,
+        field: 'id',
+        target: String(concept.id ?? ''),
+        reason: 'Concept definition must have a non-empty trimmed id',
+      });
+    } else if (seenConceptIds.has(concept.id)) {
+      brokenConceptTargets.push({
+        conceptId: concept.id,
+        field: 'id',
+        target: concept.id,
+        reason: `Duplicate concept definition id "${concept.id}"`,
+      });
+    } else {
+      seenConceptIds.add(concept.id);
+    }
+
+    if (!Array.isArray(concept.chapters) || concept.chapters.length === 0) {
+      brokenConceptTargets.push({
+        conceptId,
+        field: 'chapters',
+        target: '',
+        reason: 'Concept definition must declare at least one valid chapter',
+      });
+    } else {
+      for (const ch of concept.chapters) {
+        if (!isValidChapterNumber(ch)) {
+          brokenConceptTargets.push({
+            conceptId,
+            field: 'chapters',
+            target: String(ch),
+            reason: `chapter ${String(ch)} is outside valid range 1..12`,
+          });
+        }
+      }
+    }
+
+    if (!Array.isArray(concept.starterIds) || concept.starterIds.length === 0) {
+      brokenConceptTargets.push({
+        conceptId,
+        field: 'starterIds',
+        target: '',
+        reason: 'Concept definition must declare at least one starterId',
+      });
+      continue;
+    }
+
+    const seenStarters = new Set<string>();
+    for (let sIdx = 0; sIdx < concept.starterIds.length; sIdx++) {
+      const starterId = concept.starterIds[sIdx];
+      conceptStarterTargets += 1;
+      if (typeof starterId !== 'string') {
+        brokenConceptTargets.push({
+          conceptId,
+          field: `starterIds[${sIdx}]`,
+          target: String(starterId),
+          reason: `starterId "${String(starterId)}" must use canonical "<chapter>/<localId>" ContentId format`,
+        });
+        continue;
+      }
+      const parsed = parseContentId(starterId);
+      if (!parsed || parsed.contentId !== starterId) {
+        brokenConceptTargets.push({
+          conceptId,
+          field: `starterIds[${sIdx}]`,
+          target: String(starterId),
+          reason: `starterId "${String(starterId)}" must use canonical "<chapter>/<localId>" ContentId format`,
+        });
+        continue;
+      }
+      if (seenStarters.has(starterId)) {
+        brokenConceptTargets.push({
+          conceptId,
+          field: `starterIds[${sIdx}]`,
+          target: starterId,
+          reason: `Duplicate starterId "${starterId}" on concept "${conceptId}"`,
+        });
+        continue;
+      }
+      seenStarters.add(starterId);
+
+      const err = diagnoseStrictTarget(
+        parsed.chapter,
+        starterId.slice(starterId.indexOf('/') + 1),
+        index
+      );
+      if (err) {
+        brokenConceptTargets.push({
+          conceptId,
+          field: `starterIds[${sIdx}]`,
+          target: starterId,
+          reason: err,
+        });
+      } else if (Array.isArray(concept.chapters) && !concept.chapters.includes(parsed.chapter)) {
+        brokenConceptTargets.push({
+          conceptId,
+          field: `starterIds[${sIdx}]`,
+          target: starterId,
+          reason: `starterId "${starterId}" belongs to chapter ${parsed.chapter}, outside concept chapters [${concept.chapters.join(', ')}]`,
+        });
+      }
+    }
+  }
+  brokenConceptTargets.sort(
+    (a, b) =>
+      compareAscii(a.conceptId, b.conceptId) ||
+      compareAscii(a.field, b.field) ||
+      compareAscii(a.target, b.target) ||
+      compareAscii(a.reason, b.reason)
+  );
+
   // Build explicit typed graph and audit strictly on supplied input
   const graph = buildProofGraph(input.items, input.pyqRows);
   const typedRelationAudit = auditTypedRelationGraph(input.items, graph);
@@ -753,6 +896,7 @@ function analyzeCurriculum(input: AuditInput): {
     brokenLearningAids,
     brokenCh12Targets,
     brokenPyqTargets,
+    brokenConceptTargets,
     graphCycles: typedRelationAudit.cycles,
     forwardRequiresViolations: typedRelationAudit.forwardRequiresViolations,
   };
@@ -766,7 +910,8 @@ function analyzeCurriculum(input: AuditInput): {
     typedRelationAudit.ok &&
     issues.brokenLearningAids.length === 0 &&
     issues.brokenCh12Targets.length === 0 &&
-    issues.brokenPyqTargets.length === 0;
+    issues.brokenPyqTargets.length === 0 &&
+    issues.brokenConceptTargets.length === 0;
 
   const liveItemsCount = input.items.filter((it) => it.mode === 'live').length;
   const requiresEdges = typedRelationsByKind.requires;
@@ -783,6 +928,8 @@ function analyzeCurriculum(input: AuditInput): {
     ch12TargetOccurrences: input.ch12Targets.length,
     ch12TargetsBySource,
     pyqRows: input.pyqRows.length,
+    conceptDefinitions: concepts.length,
+    conceptStarterTargets,
     typedRelations: typedRelationsCount,
     typedRelationsByKind,
     requiresEdges,
@@ -873,6 +1020,9 @@ export function formatAuditReport(report: CurriculumAuditReport): string {
     `  Chapter 12 targets:     ${c.ch12TargetOccurrences} (${c.ch12TargetsBySource['formula-primary']} formula-primary, ${c.ch12TargetsBySource['formula-ref']} formula-ref, ${c.ch12TargetsBySource['trigger-target']} trigger-target, ${c.ch12TargetsBySource['trigger-ref']} trigger-ref, ${c.ch12TargetsBySource.pyq} pyq, ${c.ch12TargetsBySource['sprint-week-live']} sprint-week-live, ${c.ch12TargetsBySource['sprint-day']} sprint-day; ${i.brokenCh12Targets.length} broken)`
   );
   lines.push(`  PYQ metadata rows:      ${c.pyqRows} (${i.brokenPyqTargets.length} broken)`);
+  lines.push(
+    `  Concept taxonomy:       ${c.conceptDefinitions} definitions, ${c.conceptStarterTargets} starter targets (${i.brokenConceptTargets.length} broken)`
+  );
   lines.push('');
 
   lines.push('Typed Knowledge Graph:');
@@ -940,6 +1090,11 @@ export function formatAuditReport(report: CurriculumAuditReport): string {
     }
     for (const err of i.brokenPyqTargets) {
       lines.push(`  [broken-pyq] #${err.index} (${err.label}, ${err.chapter}/${err.targetId}): ${err.reason}`);
+    }
+    for (const err of i.brokenConceptTargets) {
+      lines.push(
+        `  [broken-concept] concept=${err.conceptId} field=${err.field} target=${err.target}: ${err.reason}`
+      );
     }
   }
 

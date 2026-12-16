@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { LiveViewMode } from '../data/types';
 import type { ToolMode } from '../types/proof';
 
@@ -40,43 +40,47 @@ interface UseWorkspaceShortcutsOptions {
 /**
  * Registers global keyboard shortcuts and Alt+Scroll zoom controls for the whiteboard workspace.
  */
-export function useWorkspaceShortcuts({
-  settingsOpen,
-  setSettingsOpen,
-  drawerOpen,
-  setDrawerOpen,
-  notesOpen,
-  setNotesOpen,
-  depsPopoverOpen,
-  setDepsPopoverOpen,
-  isLiveItem,
-  liveViewMode,
-  onUndoScribble,
-  onZoomOut,
-  onZoomIn,
-  onResetZoom,
-  onHistoryBack,
-  onHistoryForward,
-  onFocusAtlasSearch,
-  onCycleLiveViewMode,
-  onTogglePractice,
-  onStepChapter,
-  onPrevProof,
-  onNextProof,
-  onPrevStep,
-  onNextStep,
-  onTogglePlay,
-  onCycleSpeed,
-  onNudgeSpeed,
-  onCopyLink,
-  onSelectTool,
-  onToggleLightDark,
-  onToggleGrid,
-  onReset,
-}: UseWorkspaceShortcutsOptions) {
-  // Global keyboard shortcuts
+export function useWorkspaceShortcuts(options: UseWorkspaceShortcutsOptions) {
+  const latestRef = useRef(options);
+  latestRef.current = options;
+
+  // Global keyboard shortcuts (registered once via latestRef so step playback never churns listeners)
   useEffect(() => {
     const onKeyDown = (ev: KeyboardEvent) => {
+      const {
+        settingsOpen,
+        setSettingsOpen,
+        drawerOpen,
+        setDrawerOpen,
+        notesOpen,
+        setNotesOpen,
+        depsPopoverOpen,
+        setDepsPopoverOpen,
+        isLiveItem,
+        liveViewMode,
+        onUndoScribble,
+        onZoomOut,
+        onZoomIn,
+        onResetZoom,
+        onHistoryBack,
+        onHistoryForward,
+        onFocusAtlasSearch,
+        onCycleLiveViewMode,
+        onTogglePractice,
+        onStepChapter,
+        onPrevProof,
+        onNextProof,
+        onPrevStep,
+        onNextStep,
+        onTogglePlay,
+        onCycleSpeed,
+        onNudgeSpeed,
+        onCopyLink,
+        onSelectTool,
+        onToggleLightDark,
+        onToggleGrid,
+        onReset,
+      } = latestRef.current;
       const target = ev.target as HTMLElement | null;
       const isTextInput =
         target &&
@@ -250,46 +254,14 @@ export function useWorkspaceShortcuts({
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [
-    settingsOpen,
-    setSettingsOpen,
-    drawerOpen,
-    setDrawerOpen,
-    notesOpen,
-    setNotesOpen,
-    depsPopoverOpen,
-    setDepsPopoverOpen,
-    isLiveItem,
-    liveViewMode,
-    onUndoScribble,
-    onZoomOut,
-    onZoomIn,
-    onResetZoom,
-    onHistoryBack,
-    onHistoryForward,
-    onFocusAtlasSearch,
-    onCycleLiveViewMode,
-    onTogglePractice,
-    onStepChapter,
-    onPrevProof,
-    onNextProof,
-    onPrevStep,
-    onNextStep,
-    onTogglePlay,
-    onCycleSpeed,
-    onNudgeSpeed,
-    onCopyLink,
-    onSelectTool,
-    onToggleLightDark,
-    onToggleGrid,
-    onReset,
-  ]);
+  }, []);
 
   // Global Alt + Scroll Up/Down zoom controller
   useEffect(() => {
     let wheelAccum = 0;
     let lastWheelTs = 0;
     const onWheel = (ev: WheelEvent) => {
+      const { settingsOpen, onZoomIn, onZoomOut } = latestRef.current;
       if (!ev.altKey || settingsOpen) return;
       ev.preventDefault();
       const now = performance.now();
@@ -307,5 +279,5 @@ export function useWorkspaceShortcuts({
     };
     window.addEventListener('wheel', onWheel, { passive: false });
     return () => window.removeEventListener('wheel', onWheel);
-  }, [settingsOpen, onZoomIn, onZoomOut]);
+  }, []);
 }

@@ -1,4 +1,5 @@
 import { clamp, easeOutCubic, lerp } from '../../engine/math/core';
+import { computeStageBox, createPlotFrame } from '../../engine/canvasUi';
 import { computeCarromTrajectory } from '../../engine/math/models/ch01';
 import {
   dotPoint,
@@ -140,30 +141,33 @@ export const carromBilliardProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Layout: Folded [0,1]^2 board (left) + Unfolded Z^2 lattice (center) + Summary deck (right)
-    const gap = 30;
-    const availW = layout.leftW - 24;
-    const sqSize = Math.min(availW * 0.34, layout.safeH * 0.48, 192);
-    const sqX = layout.leftX + 16;
-    const sqY = layout.leftCy - sqSize / 2 + 8;
+    const stage = computeStageBox(layout, { topY: layout.safeTop + 18, bottomPad: 28, sidePad: 16 });
+    const gap = Math.min(30, Math.max(14, stage.w * 0.06));
+    const sqSize = Math.max(60, Math.min(stage.w * 0.34, stage.h * 0.54, 192));
+    const sqX = stage.x;
+    const sqY = stage.cy - sqSize / 2 + 4;
 
     const gridCols = Math.max(2, 2 * traj.reducedP + 1);
     const gridRows = Math.max(1, 2 * traj.reducedQ + 1);
-    const gridMaxW = availW - sqSize - gap - 22;
-    const gridMaxH = Math.min(layout.safeH - 104, 316);
-    const cell = Math.min(gridMaxW / gridCols, gridMaxH / gridRows, 74);
+    const gridMaxW = Math.max(60, stage.w - sqSize - gap - 18);
+    const gridMaxH = Math.min(Math.max(60, stage.h - 54), 316);
+    const cell = Math.max(8, Math.min(gridMaxW / gridCols, gridMaxH / gridRows, 74));
     const gridW = gridCols * cell;
     const gridH = gridRows * cell;
     const gx0 = sqX + sqSize + gap + (gridMaxW - gridW) / 2;
-    const gyBottom = layout.leftCy + gridH / 2 + 12;
+    const gyTop = stage.cy - gridH / 2 + 4;
+    const gyBottom = gyTop + gridH;
 
-    const toFolded = (u: number, v: number): [number, number] => [
-      sqX + u * sqSize,
-      sqY + (1 - v) * sqSize,
-    ];
-    const toUnfolded = (X: number, Y: number): [number, number] => [
-      gx0 + X * cell,
-      gyBottom - Y * cell,
-    ];
+    const foldedFrame = createPlotFrame(
+      { x: sqX, y: sqY, w: sqSize, h: sqSize },
+      { xMin: 0, xMax: 1, yMin: 0, yMax: 1 }
+    );
+    const unfoldedFrame = createPlotFrame(
+      { x: gx0, y: gyTop, w: gridW, h: gridH },
+      { xMin: 0, xMax: gridCols, yMin: 0, yMax: gridRows }
+    );
+    const toFolded = foldedFrame.toXY;
+    const toUnfolded = unfoldedFrame.toXY;
 
     // --- LEFT PANEL: Interactive Folded [0,1]^2 Board ---
     handLabel(ctx, `Folded Board [0,1]²`, sqX + sqSize / 2, sqY - 22, {

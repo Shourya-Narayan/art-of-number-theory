@@ -1,9 +1,13 @@
 import { Columns2, FileText, GitBranch, Sparkles } from 'lucide-react';
-import { lazy, memo, Suspense } from 'react';
+import { memo, Suspense } from 'react';
+import { getContentId, type ContentId } from '../data/contentIdentity';
 import type { LiveViewMode, ProofItemData, ProofSummary } from '../data/types';
+import type { ItemLearningSummary } from '../engine/learningHistory';
+import type { ManualProgressInput } from '../engine/mastery';
 import { useFloatingIsland, type FloatingIslandController } from '../hooks/useFloatingIsland';
+import { ChunkBoundary, ChunkFallbackNotice, createRetryableLazy } from './ChunkBoundary';
 
-const ProofDependencyGraph = lazy(() =>
+const ProofDependencyGraph = createRetryableLazy(() =>
   import('./ProofDependencyGraph').then((m) => ({ default: m.ProofDependencyGraph }))
 );
 
@@ -12,6 +16,8 @@ interface LiveModeToggleProps {
   liveViewMode: LiveViewMode;
   depsPopoverOpen: boolean;
   islandController: FloatingIslandController;
+  learningSummaries?: Readonly<Record<ContentId, ItemLearningSummary>>;
+  progressMap?: Readonly<Record<string, ManualProgressInput>>;
   onSelectViewMode: (mode: LiveViewMode) => void;
   onToggleDepsPopover: () => void;
   onCloseDepsPopover: () => void;
@@ -23,6 +29,8 @@ export const LiveModeToggle = memo(function LiveModeToggle({
   liveViewMode,
   depsPopoverOpen,
   islandController,
+  learningSummaries,
+  progressMap,
   onSelectViewMode,
   onToggleDepsPopover,
   onCloseDepsPopover,
@@ -93,22 +101,41 @@ export const LiveModeToggle = memo(function LiveModeToggle({
           role="region"
           aria-label={`Proof map for ${activeItem.badge}`}
         >
-          <Suspense
-            fallback={
-              <p role="status" className="px-4 py-3 text-[12px] text-[var(--muted)]">
-                Loading…
-              </p>
-            }
+          <ChunkBoundary
+            key={getContentId(activeItem)}
+            onReset={ProofDependencyGraph.reset}
+            fallback={({ error, isChunkError, isOffline, retry }) => (
+              <div className="p-4">
+                <ChunkFallbackNotice
+                  feature="Proof map"
+                  error={error}
+                  isChunkError={isChunkError}
+                  isOffline={isOffline}
+                  onRetry={retry}
+                  onClose={onCloseDepsPopover}
+                />
+              </div>
+            )}
           >
-            <ProofDependencyGraph
-              item={activeItem}
-              onNavigate={(target) => {
-                onCloseDepsPopover();
-                onNavigateTarget(target);
-              }}
-              onClose={onCloseDepsPopover}
-            />
-          </Suspense>
+            <Suspense
+              fallback={
+                <p role="status" className="px-4 py-3 text-[12px] text-[var(--muted)]">
+                  Loading…
+                </p>
+              }
+            >
+              <ProofDependencyGraph
+                item={activeItem}
+                learningSummaries={learningSummaries}
+                progressMap={progressMap}
+                onNavigate={(target) => {
+                  onCloseDepsPopover();
+                  onNavigateTarget(target);
+                }}
+                onClose={onCloseDepsPopover}
+              />
+            </Suspense>
+          </ChunkBoundary>
         </div>
       )}
     </>

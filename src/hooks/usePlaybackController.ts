@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { DockStepSummary } from '../components/StoryDock';
 import type { WhiteboardCanvasHandle } from '../components/WhiteboardCanvas';
 import type { LiveViewMode, ProofItemData } from '../data/types';
-import { clamp } from '../engine/mathUtils';
+import { clamp } from '../engine/math/core';
 import type { ProofModule } from '../types/proof';
 import { shouldDefaultPracticeMode, type LoadedProof } from './useProofNavigation';
 
@@ -10,6 +10,7 @@ const SPEED_PRESETS = [0.25, 0.5, 1, 1.5, 2];
 
 interface UsePlaybackControllerOptions {
   initial: LoadedProof;
+  learnerKey?: string;
   activeItem: ProofItemData;
   liveModule: ProofModule | null;
   liveViewMode: LiveViewMode;
@@ -25,6 +26,7 @@ interface UsePlaybackControllerOptions {
 
 export function usePlaybackController({
   initial,
+  learnerKey,
   activeItem,
   liveModule,
   liveViewMode,
@@ -40,6 +42,7 @@ export function usePlaybackController({
   const [stepIdx, setStepIdx] = useState<number>(initial.stepIdx);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [replayNonce, setReplayNonce] = useState<number>(0);
+  const [sessionResetKey, setSessionResetKey] = useState<number>(0);
 
   // Practice Mode state (ON by default for WE/L1/L2/L3, OFF for Def/Thm/Lem/Ref)
   const [practiceMode, setPracticeMode] = useState<boolean>(() =>
@@ -48,6 +51,22 @@ export function usePlaybackController({
   const [keyIdeaVisible, setKeyIdeaVisible] = useState<boolean>(false);
   const [solutionRevealed, setSolutionRevealed] = useState<boolean>(initial.stepIdx > 0);
   const [revealAllSteps, setRevealAllSteps] = useState<boolean>(false);
+  const [previousLearner, setPreviousLearner] = useState(learnerKey);
+
+  // Start a fresh attempt before rendering another learner's board. The initial
+  // Firebase session restore must preserve the step from the incoming deep link.
+  if (learnerKey !== previousLearner) {
+    setPreviousLearner(learnerKey);
+    if (previousLearner !== undefined || learnerKey === 'private') {
+      setStepIdx(0);
+      setIsPlaying(false);
+      setPracticeMode(shouldDefaultPracticeMode(activeItem));
+      setKeyIdeaVisible(false);
+      setSolutionRevealed(false);
+      setRevealAllSteps(false);
+      setSessionResetKey((key) => key + 1);
+    }
+  }
 
   const isLiveItem = liveModule !== null;
 
@@ -128,6 +147,7 @@ export function usePlaybackController({
       setRevealAllSteps(false);
       setIsPlaying(false);
       setPlayProgressDom(0);
+      setSessionResetKey((k) => k + 1);
     },
     [setPlayProgressDom]
   );
@@ -135,7 +155,7 @@ export function usePlaybackController({
   const jumpToStep = useCallback(
     (targetIdx: number) => {
       const clamped = clamp(targetIdx, 0, totalSteps - 1);
-      if (practiceMode && !solutionRevealed) {
+      if (!useCanvasSteps && practiceMode && !solutionRevealed) {
         setSolutionRevealed(true);
       }
       if (clamped === clampedStepIdx) return;
@@ -146,7 +166,15 @@ export function usePlaybackController({
       setStepIdx(clamped);
       setIsPlaying(false);
     },
-    [totalSteps, clampedStepIdx, showGeometryCanvas, practiceMode, solutionRevealed, canvasRef]
+    [
+      useCanvasSteps,
+      totalSteps,
+      clampedStepIdx,
+      showGeometryCanvas,
+      practiceMode,
+      solutionRevealed,
+      canvasRef,
+    ]
   );
 
   const handlePrevStep = useCallback(() => {
@@ -154,16 +182,23 @@ export function usePlaybackController({
   }, [clampedStepIdx, jumpToStep]);
 
   const handleNextStep = useCallback(() => {
-    if (practiceMode && !solutionRevealed) {
+    if (!useCanvasSteps && practiceMode && !solutionRevealed) {
       setSolutionRevealed(true);
       setStepIdx(0);
       return;
     }
     if (clampedStepIdx < totalSteps - 1) jumpToStep(clampedStepIdx + 1);
-  }, [practiceMode, solutionRevealed, clampedStepIdx, totalSteps, jumpToStep]);
+  }, [
+    useCanvasSteps,
+    practiceMode,
+    solutionRevealed,
+    clampedStepIdx,
+    totalSteps,
+    jumpToStep,
+  ]);
 
   const handleTogglePlay = useCallback(() => {
-    if (practiceMode && !solutionRevealed) {
+    if (!useCanvasSteps && practiceMode && !solutionRevealed) {
       setSolutionRevealed(true);
       setStepIdx(0);
       setIsPlaying(true);
@@ -177,15 +212,23 @@ export function usePlaybackController({
       }
       return !prev;
     });
-  }, [practiceMode, solutionRevealed, clampedStepIdx, totalSteps, showGeometryCanvas, canvasRef]);
+  }, [
+    useCanvasSteps,
+    practiceMode,
+    solutionRevealed,
+    clampedStepIdx,
+    totalSteps,
+    showGeometryCanvas,
+    canvasRef,
+  ]);
 
   const handleReplay = useCallback(() => {
     if (showGeometryCanvas) canvasRef.current?.snapshotForTransition(200);
-    setSolutionRevealed(true);
+    if (!useCanvasSteps) setSolutionRevealed(true);
     setStepIdx(0);
     setReplayNonce((n) => n + 1);
     setIsPlaying(true);
-  }, [showGeometryCanvas, canvasRef]);
+  }, [useCanvasSteps, showGeometryCanvas, canvasRef]);
 
   const handleStepAutoAdvance = useCallback(() => {
     setStepIdx((prev) => Math.min(totalSteps - 1, prev + 1));
@@ -249,6 +292,7 @@ export function usePlaybackController({
     isPlaying,
     setIsPlaying,
     replayNonce,
+    sessionResetKey,
     practiceMode,
     keyIdeaVisible,
     setKeyIdeaVisible,

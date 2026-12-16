@@ -1,7 +1,8 @@
 const CHUNK_ERROR_RE =
   /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|ChunkLoadError|Unable to preload CSS/i;
 
-const RELOAD_GUARD_KEY = 'nt_chunk_recover_ts';
+const appBase = import.meta.env?.BASE_URL ?? '/';
+const RELOAD_GUARD_KEY = 'nt_chunk_recover_ts:' + appBase;
 const RELOAD_COOLDOWN_MS = 20_000;
 
 /** Returns true when an error was caused by a stale/missing lazy ES module chunk after deployment. */
@@ -24,7 +25,7 @@ export function canTriggerAutoReload(
   nowMs = Date.now(),
   cooldownMs = RELOAD_COOLDOWN_MS
 ): boolean {
-  if (!storage) return true;
+  if (!storage) return false;
   try {
     const prev = Number(storage.getItem(RELOAD_GUARD_KEY) || '0');
     if (Number.isFinite(prev) && nowMs - prev < cooldownMs) {
@@ -33,49 +34,67 @@ export function canTriggerAutoReload(
     storage.setItem(RELOAD_GUARD_KEY, String(nowMs));
     return true;
   } catch {
-    return true;
+    // A reload cannot be bounded if this browser will not persist the guard.
+    return false;
   }
 }
+
+const SW_UPDATE_TIMEOUT_MS = 3_000;
 
 let recoveryInFlight = false;
 
 /**
- * Clears stale cached HTML/Workbox precaches, updates Service Worker registrations,
- * and reloads once cleanly when an outdated HTML shell tries to load a replaced chunk hash.
+ * Recover an outdated shell without removing other apps' registrations or the
+ * current learner's offline packs. An unavailable chapter offline is expected.
  */
 export async function recoverFromChunkError(force = false): Promise<boolean> {
   if (typeof window === 'undefined') return false;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    if (force) window.location.reload();
+    return force;
+  }
   if (!force && recoveryInFlight) return false;
-  if (!force && !canTriggerAutoReload(window.sessionStorage)) return false;
+  if (!force) {
+    try {
+      if (!canTriggerAutoReload(window.sessionStorage)) return false;
+    } catch {
+      return false;
+    }
+  }
 
   recoveryInFlight = true;
   try {
-    if ('caches' in window) {
-      const keys = await window.caches.keys();
-      await Promise.all(
-        keys
-          .filter((k) => k.includes('html-shell') || k.includes('workbox-precache'))
-          .map((k) => window.caches.delete(k))
-      );
+    const scope = new URL(appBase, window.location.origin);
+    const shellName = 'aont-html-shell:' + appBase;
+    if ('caches' in window && await window.caches.has(shellName)) {
+      const shell = await window.caches.open(shellName);
+      await shell.delete(scope, { ignoreSearch: true });
+      await shell.delete(new URL('index.html', scope), { ignoreSearch: true });
     }
     if ('serviceWorker' in navigator) {
-      const regs = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(
-        regs.map((r) => (force ? r.unregister() : r.update().catch(() => {})))
-      );
+      const registration = await navigator.serviceWorker.getRegistration(scope.href);
+      if (registration?.scope === scope.href) {
+        let timerId: ReturnType<typeof setTimeout> | undefined;
+        try {
+          await Promise.race([
+            registration.update(),
+            new Promise<void>((resolve) => {
+              timerId = setTimeout(resolve, SW_UPDATE_TIMEOUT_MS);
+            }),
+          ]);
+        } finally {
+          if (timerId !== undefined) clearTimeout(timerId);
+        }
+      }
     }
   } catch {
     // Ignore storage/SW permission errors in private browsing
   }
-  window.location.reload();
-  return true;
-}
-
-/** Installs global listeners for Vite preload/module-fetch errors caused by stale cached shells. */
-export function installGlobalChunkRecovery(): void {
-  if (typeof window === 'undefined') return;
-  window.addEventListener('vite:preloadError', (event) => {
-    event.preventDefault();
-    void recoverFromChunkError(false);
-  });
+  try {
+    window.location.reload();
+    return true;
+  } catch {
+    recoveryInFlight = false;
+    return false;
+  }
 }

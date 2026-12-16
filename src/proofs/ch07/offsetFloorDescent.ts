@@ -1,3 +1,4 @@
+import { computeGridLayout, drawPillBar } from '../../engine/canvasUi';
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeOffsetFloorDescent } from '../../engine/math/models/ch07';
 import {
@@ -74,43 +75,36 @@ export const offsetFloorDescentProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Preset pills at top
-    const pillW = 72;
-    const gap = 8;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((DESCENT_STARTS.length * (pillW + gap)) - gap) / 2;
-    DESCENT_STARTS.forEach((sVal, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = idx === pIdx;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? pal.blueSoft : pal.cardBg,
-        stroke: active ? pal.blue : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 34010 + idx * 17,
-      });
-      handLabel(ctx, `n₀ = ${sVal}`, bx + pillW / 2, pillY + 12, {
-        size: 13,
-        color: active ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      DESCENT_STARTS.map((sVal, idx) => ({
         id: `descent-start-${sVal}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
+        label: `n₀ = ${sVal}`,
+        active: idx === pIdx,
+        tone: 'blue',
         onClick: () => setParam?.(idx),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 72, gap: 8, fontSize: 13, seedBase: 34010 }
+    );
 
     // Unique k-blocks spanned by the orbit
     const ks = Array.from(new Set(des.nodes.map((nd) => nd.k)));
-    const topSpace = pillY + 46;
-    const availH = Math.max(160, layout.safeBot - topSpace - 36);
-    const bandW = Math.min(layout.leftW - 56, 480);
-    const halfW = (bandW - 14) / 2;
-    const bandH = Math.min(50, Math.floor((availH - (ks.length - 1) * 16) / ks.length));
-    const bandStep = bandH + 16;
-    const bandX = layout.leftCx - bandW / 2;
+    const grid = computeGridLayout(layout, ks.length, 2, {
+      topY: pillBot + 16,
+      bottomPad: 32,
+      sidePad: 28,
+      maxCellW: 233,
+      maxCellH: 50,
+      minCellH: 30,
+      gapX: 14,
+      gapY: 16,
+    });
+    const { gx: bandX, gy: topSpace, cellW: halfW, cellH: bandH, gapX, gapY } = grid;
+    const bandStep = bandH + gapY;
+    const labelSz = halfW < 120 ? 10 : 12;
 
     ks.forEach((kVal, ki) => {
       const y = topSpace + ki * bandStep;
@@ -126,10 +120,16 @@ export const offsetFloorDescentProof: ProofModule = {
           doubleStroke: stepIdx >= 3,
           seed: 34200 + ki * 19,
         });
-        handLabel(ctx, `Hit Perfect Square ${sq} = ${kVal}² ✓`, bandX + halfW / 2, y + bandH / 2, {
-          size: 15,
-          color: stepIdx >= 3 ? pal.green : pal.muted,
-        });
+        handLabel(
+          ctx,
+          halfW < 120 ? `Hit ${sq} = ${kVal}² ✓` : `Hit Perfect Square ${sq} = ${kVal}² ✓`,
+          bandX + halfW / 2,
+          y + bandH / 2,
+          {
+            size: halfW < 120 ? 12 : 15,
+            color: stepIdx >= 3 ? pal.green : pal.muted,
+          }
+        );
         return;
       }
 
@@ -141,12 +141,12 @@ export const offsetFloorDescentProof: ProofModule = {
         seed: 34300 + ki * 29,
       });
       handLabel(ctx, `Lower k=${kVal}: [${sq + 1}..${sq + kVal}]`, bandX + halfW / 2, y + 14, {
-        size: 12,
+        size: labelSz,
         color: pal.blue,
       });
 
       // Upper half band: k^2 + k + 1 .. (k+1)^2 - 1
-      const ux = bandX + halfW + 14;
+      const ux = bandX + halfW + gapX;
       roughRoundRect(ctx, ux, y, halfW, bandH, 8, {
         fill: pal.goldSoft,
         stroke: hoverTag === 'mono' || hoverTag === 'split' ? pal.gold : pal.ghost,
@@ -154,7 +154,7 @@ export const offsetFloorDescentProof: ProofModule = {
         seed: 34400 + ki * 31,
       });
       handLabel(ctx, `Upper k=${kVal}: [${sq + kVal + 1}..${hi}]`, ux + halfW / 2, y + 14, {
-        size: 12,
+        size: labelSz,
         color: pal.gold,
       });
     });
@@ -171,7 +171,7 @@ export const offsetFloorDescentProof: ProofModule = {
       if (nd.zone === 'lower') {
         return [bandX + halfW * 0.5, y];
       }
-      const ux = bandX + halfW + 14;
+      const ux = bandX + halfW + gapX;
       const frac = clamp(nd.offset / Math.max(1, nd.k), 0.15, 0.85);
       return [ux + halfW * frac, y];
     };

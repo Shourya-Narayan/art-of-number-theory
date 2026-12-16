@@ -17,23 +17,125 @@ import {
   XCircle,
 } from 'lucide-react';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { ITEMS_BY_CHAPTER } from '../data/catalogIndex';
-import { getContentId } from '../data/contentIdentity';
+import { ALL_PROOF_ITEMS, ITEMS_BY_CHAPTER } from '../data/catalogIndex';
+import { getContentId, type ContentId } from '../data/contentIdentity';
 import type { AlgebraicStep, ProofItemData, ProofSummary } from '../data/types';
+import type {
+  ConfidenceRating,
+  PracticeAttemptOutcome,
+} from '../engine/activeProofSession';
+import type {
+  ConfidenceLevel,
+  ItemLearningSummary,
+  PracticeOutcome,
+} from '../engine/learningHistory';
+import type {
+  GuidedSessionItem,
+  GuidedSessionMetrics,
+  GuidedSessionPreset,
+  GuidedSessionState,
+  UnifiedSessionView,
+} from '../engine/learningSession';
 import { getNextLearningRecommendation } from '../engine/learningPath';
-import { getProofNeighborhood } from '../engine/proofGraph';
+import {
+  assessPrerequisiteReadiness,
+  buildMasteryIndex,
+  evaluateItemMastery,
+  type ManualProgressInput,
+} from '../engine/mastery';
+import { getCatalogProofGraph, getProofNeighborhood } from '../engine/proofGraph';
+import { toSafeItemKey } from '../lib/studyValidation';
 import { MathBlock, MathText } from './MathText';
 import { ProofDependencyGraph } from './ProofDependencyGraph';
-import { formatMapJumpButton, hasProofNeighborhoodContent } from './proofNeighborhoodDisplay';
+import {
+  formatMapJumpButton,
+  getMasteryDisplayMeta,
+  getReadinessDisplayMeta,
+  hasProofNeighborhoodContent,
+  MASTERY_BADGE_TONE_CLASSES,
+} from './proofNeighborhoodDisplay';
 import { StatementDiagram } from './StatementDiagram';
 import { StructuredMathText } from './StructuredMathText';
+
+const FOCUS_RING_CLASS =
+  'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]';
 
 const CALLOUT_PARSE_OPTIONS = {
   detectChoices: false,
   allowLooseIntro: false,
 } as const;
 
-interface AlgebraicWhiteboardProps {
+const CONFIDENCE_OPTIONS: ReadonlyArray<{
+  level: ConfidenceLevel;
+  label: string;
+  activeClass: string;
+}> = [
+  {
+    level: 1,
+    label: 'Shaky',
+    activeClass: 'bg-[var(--red)]/12 border-[var(--red)]/60 text-[var(--red)] font-bold',
+  },
+  {
+    level: 2,
+    label: 'Working',
+    activeClass: 'bg-[var(--gold-soft)] border-[var(--gold)]/60 text-[var(--gold)] font-bold',
+  },
+  {
+    level: 3,
+    label: 'Solid',
+    activeClass: 'bg-[var(--green-soft)] border-[var(--green)]/60 text-[var(--green)] font-bold',
+  },
+];
+
+const ATTEMPT_OUTCOME_LABELS: Record<PracticeAttemptOutcome, string> = {
+  solved_independent: 'Solved on your own',
+  solved_with_hints: 'Solved with hints',
+  revealed_solution: 'Needed solution',
+  skipped: 'Skipped',
+};
+
+function getCompletedEntryStatusMeta(entry: GuidedSessionItem): {
+  label: string;
+  pillClass: string;
+} {
+  if (entry.status === 'skipped' || entry.result?.outcome === 'skipped') {
+    return {
+      label: 'Skipped',
+      pillClass: 'bg-[var(--chip-bg)] text-[var(--muted)] border-[var(--chip-border)]',
+    };
+  }
+  const outcome = entry.result?.outcome;
+  if (outcome === 'solved_independent') {
+    return {
+      label: ATTEMPT_OUTCOME_LABELS[outcome],
+      pillClass: 'bg-[var(--green-soft)] text-[var(--green)] border-[var(--green)]/35',
+    };
+  }
+  if (outcome === 'solved_with_hints') {
+    return {
+      label: ATTEMPT_OUTCOME_LABELS[outcome],
+      pillClass: 'bg-[var(--gold-soft)] text-[var(--gold)] border-[var(--gold)]/35',
+    };
+  }
+  if (outcome === 'revealed_solution') {
+    return {
+      label: ATTEMPT_OUTCOME_LABELS[outcome],
+      pillClass: 'bg-[var(--blue)]/12 text-[var(--blue)] border-[var(--blue)]/35',
+    };
+  }
+  if (entry.status === 'completed') {
+    return {
+      label: entry.result?.studied ? 'Studied' : 'Completed',
+      pillClass: 'bg-[var(--green-soft)] text-[var(--green)] border-[var(--green)]/35',
+    };
+  }
+  return {
+    label: 'Pending',
+    pillClass: 'bg-[var(--chip-bg)] text-[var(--muted)] border-[var(--chip-border)]',
+  };
+}
+
+export interface AlgebraicWhiteboardProps {
   item: ProofItemData;
   steps: AlgebraicStep[];
   activeStepIdx: number;
@@ -45,6 +147,11 @@ interface AlgebraicWhiteboardProps {
   hoverTag: string | null;
   splitMode?: boolean;
   hasModeToggle?: boolean;
+  itemLearningSummary?: ItemLearningSummary | null;
+  learningSummaries?: Readonly<Record<ContentId, ItemLearningSummary>>;
+  progressMap?: Readonly<Record<string, ManualProgressInput>>;
+  hasAttemptFinalized?: boolean;
+  loggedAttemptOutcome?: PracticeOutcome | null;
   onSelectStep: (idx: number) => void;
   onSelectAltSol: (idx: number) => void;
   onTogglePracticeMode: () => void;
@@ -52,6 +159,34 @@ interface AlgebraicWhiteboardProps {
   onStartStepping: () => void;
   onRevealAll: () => void;
   onNavigateRef: (refItem: ProofSummary) => void;
+  onRecordQuickCheck?: (selectedIndex: number, correct: boolean) => void;
+  onRecordPracticeAttempt?: (
+    outcome: PracticeAttemptOutcome,
+    confidence?: ConfidenceRating
+  ) => void;
+  onRecordConfidence?: (confidence: ConfidenceRating) => void;
+  onSolvedIndependently?: () => void;
+  sessionView?: UnifiedSessionView | null;
+  guidedSessionBar?: {
+    title: string;
+    preset: GuidedSessionPreset;
+    activeIndex: number;
+    items: readonly GuidedSessionItem[];
+    metrics: GuidedSessionMetrics;
+    needsResume?: boolean;
+    isNavigating?: boolean;
+    onAdvance: () => void;
+    onSkip: () => void;
+    onJumpIndex: (idx: number) => void;
+    onEnd: () => void;
+  } | null;
+  completedSessionSummary?: {
+    state: GuidedSessionState;
+    metrics: GuidedSessionMetrics;
+    onRestart: (preset: GuidedSessionPreset) => void;
+    onDismiss: () => void;
+    onNavigateItem: (item: ProofSummary) => void;
+  } | null;
 }
 
 export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
@@ -66,6 +201,11 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   hoverTag,
   splitMode = false,
   hasModeToggle = false,
+  itemLearningSummary = null,
+  learningSummaries,
+  progressMap,
+  hasAttemptFinalized = false,
+  loggedAttemptOutcome = null,
   onSelectStep,
   onSelectAltSol,
   onTogglePracticeMode,
@@ -73,6 +213,13 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   onStartStepping,
   onRevealAll,
   onNavigateRef,
+  onRecordQuickCheck,
+  onRecordPracticeAttempt,
+  onRecordConfidence,
+  onSolvedIndependently,
+  sessionView = null,
+  guidedSessionBar = null,
+  completedSessionSummary = null,
 }: AlgebraicWhiteboardProps) {
   const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -86,6 +233,9 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   } | null>(null);
   const [isMiddlePanning, setIsMiddlePanning] = useState(false);
   const [selectedCheckOption, setSelectedCheckOption] = useState<number | null>(null);
+  const [loggedOutcome, setLoggedOutcome] = useState<PracticeAttemptOutcome | null>(null);
+  const [sessionConfidence, setSessionConfidence] = useState<ConfidenceLevel | null>(null);
+  const prevPracticeModeRef = useRef(practiceMode);
 
   const handleMiddleMouseDown = (e: React.MouseEvent<HTMLElement>) => {
     if (e.button === 1) {
@@ -140,11 +290,34 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
     revealed: solutionRevealed,
   });
 
-  // Scroll cleanly to top and reset self-check selection on item switch
+  // Scroll cleanly to top on item or alternative solution switch
   useEffect(() => {
     containerRef.current?.scrollTo({ top: 0, behavior: 'auto' });
-    setSelectedCheckOption(null);
   }, [item.chapter, item.id, altSolIdx]);
+
+  // Reset per-item check-in state only when switching proof items, not across alt solutions
+  useEffect(() => {
+    setSelectedCheckOption(null);
+    setLoggedOutcome(null);
+    setSessionConfidence(null);
+  }, [item.chapter, item.id]);
+
+  const contentId = getContentId(item);
+  const effectiveSummary = itemLearningSummary ?? learningSummaries?.[contentId] ?? null;
+
+  // Clear local confidence override when persisted summary updates (e.g. from NotesDrawer)
+  useEffect(() => {
+    setSessionConfidence(null);
+  }, [effectiveSummary?.latestConfidenceAtMs, effectiveSummary?.latestConfidence]);
+
+  // Reset logged attempt flag when re-entering Practice Mode on the same item
+  useEffect(() => {
+    const wasPractice = prevPracticeModeRef.current;
+    prevPracticeModeRef.current = practiceMode;
+    if (!wasPractice && practiceMode) {
+      setLoggedOutcome(null);
+    }
+  }, [practiceMode]);
 
   // Smoothly scroll active step into view ONLY on explicit step navigation or Practice reveal
   useEffect(() => {
@@ -166,6 +339,39 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
     }
   }, [item.chapter, item.id, altSolIdx, activeStepIdx, solutionRevealed, practiceMode]);
 
+  const itemManualProgress = useMemo(
+    () => progressMap?.[toSafeItemKey(item.chapter, item.id)] ?? null,
+    [progressMap, item.chapter, item.id]
+  );
+  const masteryById = useMemo(
+    () =>
+      learningSummaries || progressMap
+        ? buildMasteryIndex(ALL_PROOF_ITEMS, learningSummaries, progressMap)
+        : null,
+    [learningSummaries, progressMap]
+  );
+  const currentMastery = useMemo(() => {
+    if (masteryById) {
+      return (
+        masteryById.get(contentId) ??
+        evaluateItemMastery(item, effectiveSummary, itemManualProgress)
+      );
+    }
+    if (effectiveSummary || itemManualProgress) {
+      return evaluateItemMastery(item, effectiveSummary, itemManualProgress);
+    }
+    return null;
+  }, [masteryById, contentId, item, effectiveSummary, itemManualProgress]);
+  const currentMasteryDisplay = currentMastery ? getMasteryDisplayMeta(currentMastery) : null;
+  const readiness = useMemo(
+    () =>
+      masteryById && item.chapter <= 11
+        ? assessPrerequisiteReadiness(item, getCatalogProofGraph(), masteryById)
+        : null,
+    [masteryById, item]
+  );
+  const readinessDisplay = readiness ? getReadinessDisplayMeta(readiness) : null;
+
   const neighborhood = useMemo(() => getProofNeighborhood(item), [item]);
   const hasNeighborhood = hasProofNeighborhoodContent(neighborhood);
   const mapJumpButton = useMemo(() => formatMapJumpButton(neighborhood), [neighborhood]);
@@ -174,9 +380,16 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
       getNextLearningRecommendation(
         item,
         ITEMS_BY_CHAPTER[item.chapter] || [],
-        neighborhood
+        neighborhood,
+        masteryById
+          ? {
+              masteryById,
+              graph: getCatalogProofGraph(),
+              readiness,
+            }
+          : undefined
       ),
-    [item, neighborhood]
+    [item, neighborhood, masteryById, readiness]
   );
 
   const isConceptItem =
@@ -192,6 +405,33 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
     !practiceMode || revealAllSteps ? steps.length - 1 : activeStepIdx;
   const showTakeaway =
     !practiceMode || revealAllSteps || (solutionRevealed && activeStepIdx >= steps.length - 1);
+  const activeConfidence: ConfidenceLevel | null =
+    sessionConfidence ?? effectiveSummary?.latestConfidence ?? null;
+  const effectiveLoggedOutcome = loggedAttemptOutcome ?? loggedOutcome;
+  const attemptAlreadyLogged = Boolean(
+    hasAttemptFinalized || effectiveLoggedOutcome !== null
+  );
+
+  const handleSolvedIndependent = () => {
+    setLoggedOutcome(keyIdeaVisible ? 'solved_with_hints' : 'solved_independent');
+    if (onSolvedIndependently) {
+      onSolvedIndependently();
+    } else {
+      onRecordPracticeAttempt?.('solved_independent');
+      onRevealAll();
+    }
+  };
+
+  const handleAttemptCheckin = (outcome: PracticeAttemptOutcome) => {
+    if (attemptAlreadyLogged) return;
+    setLoggedOutcome(outcome);
+    onRecordPracticeAttempt?.(outcome, sessionConfidence ?? undefined);
+  };
+
+  const handleConfidenceSelect = (level: ConfidenceLevel) => {
+    setSessionConfidence(level);
+    onRecordConfidence?.(level);
+  };
 
   return (
     <section
@@ -209,6 +449,87 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
       onPointerCancel={handleMiddlePointerUp}
     >
       <div className="space-y-3.5 pb-4">
+        {/* Completed Guided Session Summary Card */}
+        {completedSessionSummary && (
+          <div
+            data-testid="guided-session-summary"
+            className="sketch-card px-4 py-3.5 space-y-3 border-[var(--green)]/40 bg-[var(--green-soft)]/18"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+              <div className="min-w-0 space-y-1">
+                <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--green)]">
+                  <CheckCircle2 size={14} />
+                  <span>Session Complete · {completedSessionSummary.state.title}</span>
+                </div>
+                <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1 text-[12px] text-[var(--muted)] tabular-nums">
+                  <span className="font-semibold text-[var(--ink)]">
+                    {completedSessionSummary.metrics.completedCount}/
+                    {completedSessionSummary.metrics.totalCount} completed
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    {completedSessionSummary.metrics.solvedIndependentCount} solved on your own
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>{completedSessionSummary.metrics.skippedCount} skipped</span>
+                </div>
+              </div>
+              <div className="flex items-center flex-wrap gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  id="restartGuidedSessionBtn"
+                  onClick={() =>
+                    completedSessionSummary.onRestart(completedSessionSummary.state.preset)
+                  }
+                  className={`tool-btn active ${FOCUS_RING_CLASS}`}
+                >
+                  <RotateCcw size={13} />
+                  <span>Run Another Session</span>
+                </button>
+                <button
+                  type="button"
+                  id="dismissSessionSummaryBtn"
+                  onClick={completedSessionSummary.onDismiss}
+                  className={`tool-btn border border-[var(--chip-border)] ${FOCUS_RING_CLASS}`}
+                >
+                  <span>Dismiss</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              {completedSessionSummary.state.items.map((entry, idx) => {
+                const statusMeta = getCompletedEntryStatusMeta(entry);
+                return (
+                  <button
+                    key={entry.contentId}
+                    type="button"
+                    onClick={() => completedSessionSummary.onNavigateItem(entry.item)}
+                    className={`w-full text-left px-3 py-2 rounded-xl border border-[var(--chip-border)] bg-[var(--bg)] hover:border-[var(--accent)] transition cursor-pointer flex items-center justify-between gap-2 flex-wrap ${FOCUS_RING_CLASS}`}
+                  >
+                    <div className="min-w-0 flex-1 flex items-center gap-2 flex-wrap">
+                      <span className="text-[10.5px] font-bold text-[var(--muted)] tabular-nums shrink-0">
+                        {idx + 1}.
+                      </span>
+                      <span className="text-[11px] font-bold text-[var(--accent)] shrink-0">
+                        {entry.item.badge}
+                      </span>
+                      <span className="text-[12px] font-semibold text-[var(--ink)] truncate">
+                        {entry.item.title}
+                      </span>
+                    </div>
+                    <span
+                      className={`shrink-0 inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-semibold leading-none ${statusMeta.pillClass}`}
+                    >
+                      {statusMeta.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {/* Header Strip */}
         <div className="sketch-card px-4 py-3 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
           <div className="min-w-0 flex-1 space-y-1.5">
@@ -237,6 +558,25 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
               {showLowProb && (
                 <span className="text-[11px] font-semibold text-[var(--muted)] px-1">
                   Bonus Deep Proof
+                </span>
+              )}
+              {currentMastery &&
+                currentMasteryDisplay &&
+                (currentMastery.tier !== 'unseen' || currentMastery.needsReview) && (
+                  <span
+                    data-testid="whiteboard-mastery-pill"
+                    title={currentMastery.reasons.join(' · ')}
+                    className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[10.5px] leading-none tabular-nums ${MASTERY_BADGE_TONE_CLASSES[currentMasteryDisplay.tone]}`}
+                  >
+                    {currentMasteryDisplay.label}
+                  </span>
+                )}
+              {sessionView && sessionView.supportsPracticeMode && (
+                <span
+                  data-testid="whiteboard-session-phase"
+                  className="inline-flex items-center px-2 py-0.5 rounded-md border text-[10.5px] font-semibold leading-none tabular-nums bg-[var(--chip-bg)] text-[var(--muted)] border-[var(--chip-border)]"
+                >
+                  {sessionView.phaseStep}/{sessionView.phaseTotal} · {sessionView.phaseLabel}
                 </span>
               )}
             </div>
@@ -274,7 +614,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
               type="button"
               id="practiceToggleBtn"
               onClick={onTogglePracticeMode}
-              className={`tool-btn shrink-0 ${practiceMode ? 'active' : ''}`}
+              className={`tool-btn shrink-0 ${FOCUS_RING_CLASS} ${practiceMode ? 'active' : ''}`}
               title="Toggle Practice Mode: hides solution until revealed (H)"
               aria-pressed={practiceMode}
             >
@@ -284,8 +624,139 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           </div>
         </div>
 
-        {/* Inline Learn-First Prerequisite Strip for Concept Items */}
-        {isConceptItem && neighborhood.dependsOn.length > 0 && (
+        {/* Active Guided Session Runner Bar */}
+        {guidedSessionBar && (() => {
+          const totalCount = guidedSessionBar.metrics.totalCount;
+          const stepNumber =
+            totalCount > 0 ? Math.min(guidedSessionBar.activeIndex + 1, totalCount) : 0;
+          const currentEntry = guidedSessionBar.items[guidedSessionBar.activeIndex] ?? null;
+          const hidePreRevealSpoilers = practiceMode && !solutionRevealed;
+          const showSessionReason = !practiceMode || showTakeaway;
+
+          return (
+            <div
+              data-testid="whiteboard-session-queue"
+              className="sketch-card px-4 py-3 space-y-2.5 border-[var(--accent-border)] bg-[var(--accent-soft)]/25"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="min-w-0 space-y-0.5">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-[11.5px] font-bold uppercase tracking-wide text-[var(--accent)]">
+                      {guidedSessionBar.title}
+                    </span>
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded-md border border-[var(--chip-border)] bg-[var(--bg)] text-[10.5px] font-bold text-[var(--ink)] tabular-nums leading-none">
+                      {stepNumber}/{totalCount}
+                    </span>
+                    {currentEntry && (
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[10px] font-bold text-[var(--accent)] leading-none">
+                        {currentEntry.roleLabel}
+                      </span>
+                    )}
+                  </div>
+                  {currentEntry && showSessionReason && (
+                    <div className="text-[12px] text-[var(--muted)] leading-snug">
+                      {currentEntry.reason}
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex items-center flex-wrap gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    id="wbSessionNextBtn"
+                    disabled={guidedSessionBar.isNavigating}
+                    onClick={guidedSessionBar.onAdvance}
+                    className={`tool-btn active ${FOCUS_RING_CLASS}`}
+                  >
+                    <span>
+                      {guidedSessionBar.isNavigating ? 'Opening…'
+                        : guidedSessionBar.needsResume ? 'Resume Session'
+                        : guidedSessionBar.metrics.remainingCount <= 1
+                        ? 'Finish Session'
+                        : 'Complete & Next'}
+                    </span>
+                    <ArrowRight size={13} />
+                  </button>
+                  <button
+                    type="button"
+                    id="wbSessionSkipBtn"
+                    disabled={guidedSessionBar.isNavigating || guidedSessionBar.needsResume}
+                    onClick={guidedSessionBar.onSkip}
+                    className={`tool-btn border border-[var(--chip-border)] ${FOCUS_RING_CLASS}`}
+                  >
+                    <span>Skip</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="wbSessionEndBtn"
+                    onClick={guidedSessionBar.onEnd}
+                    className={`tool-btn border border-[var(--chip-border)] text-[var(--muted)] hover:text-[var(--ink)] ${FOCUS_RING_CLASS}`}
+                  >
+                    <span>End</span>
+                  </button>
+                </div>
+              </div>
+
+              {guidedSessionBar.items.length > 0 && (
+                <div
+                  className="flex items-center flex-wrap gap-1.5"
+                  role="group"
+                  aria-label="Guided session queue"
+                >
+                  {guidedSessionBar.items.map((entry, idx) => {
+                    const isCurrent = idx === guidedSessionBar.activeIndex;
+                    const isCompleted = entry.status === 'completed';
+                    const isSkipped = entry.status === 'skipped';
+                    const isUpcoming =
+                      idx > guidedSessionBar.activeIndex && entry.status === 'pending';
+                    const hideUpcomingIdentity =
+                      isUpcoming &&
+                      (hidePreRevealSpoilers ||
+                        entry.item.kind === 'L1' ||
+                        entry.item.kind === 'L2' ||
+                        entry.item.kind === 'L3');
+                    const pillLabel = hideUpcomingIdentity
+                      ? `${idx + 1} · ${entry.roleLabel}`
+                      : `${idx + 1}. ${entry.item.badge}`;
+                    const pillTitle = hideUpcomingIdentity
+                      ? `Jump to queue item ${idx + 1} (${entry.roleLabel})`
+                      : `Jump to ${entry.item.badge} (${entry.roleLabel})`;
+
+                    let pillTone =
+                      'bg-[var(--bg)] border-[var(--chip-border)] text-[var(--ink)] hover:border-[var(--accent)]';
+                    if (isCurrent) {
+                      pillTone = 'bg-[var(--accent)] border-[var(--accent)] text-white font-bold';
+                    } else if (isCompleted) {
+                      pillTone =
+                        'bg-[var(--green-soft)] border-[var(--green)]/40 text-[var(--green)] font-semibold';
+                    } else if (isSkipped) {
+                      pillTone =
+                        'bg-[var(--chip-bg)] border-[var(--chip-border)] text-[var(--muted)] opacity-75';
+                    }
+
+                    return (
+                      <button
+                        key={entry.contentId}
+                        type="button"
+                        aria-current={isCurrent ? 'step' : undefined}
+                        disabled={guidedSessionBar.isNavigating}
+                        onClick={() => guidedSessionBar.onJumpIndex(idx)}
+                        title={pillTitle}
+                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] transition cursor-pointer tabular-nums ${FOCUS_RING_CLASS} ${pillTone}`}
+                      >
+                        {isCompleted && !isCurrent && <CheckCircle2 size={11} />}
+                        <span>{pillLabel}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })()}
+
+        {/* Inline Learn-First Prerequisite Strip (hidden during unrevealed Practice Mode) */}
+        {isConceptItem && neighborhood.dependsOn.length > 0 && (!practiceMode || showTakeaway) && (
           <div
             id="learnFirstStrip"
             className="px-1 flex items-center gap-x-2 gap-y-1 flex-wrap text-[12px] text-[var(--muted)]"
@@ -293,36 +764,96 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
             <span className="font-bold uppercase tracking-wide text-[10.5px] text-[var(--muted)]">
               Learn First:
             </span>
-            {neighborhood.dependsOn.slice(0, 4).map((dep, idx) => (
-              <span key={dep.key} className="inline-flex items-center gap-2">
-                {idx > 0 && <span aria-hidden="true">·</span>}
-                <button
-                  type="button"
-                  onClick={() => onNavigateRef(dep.item)}
-                  className="font-semibold text-[var(--ink)] underline decoration-[var(--accent)]/45 underline-offset-2 hover:text-[var(--accent)] transition cursor-pointer text-left"
-                  title={`${dep.item.badge}: ${dep.item.title}`}
-                >
-                  {dep.item.badge} (
-                  {dep.item.title.length > 34
-                    ? `${dep.item.title.slice(0, 32)}…`
-                    : dep.item.title}
-                  )
-                </button>
-              </span>
-            ))}
+            {neighborhood.dependsOn.slice(0, 4).map((dep, idx) => {
+              const depMastery = masteryById?.get(dep.key);
+              const depMeta = depMastery ? getMasteryDisplayMeta(depMastery) : null;
+              return (
+                <span key={dep.key} className="inline-flex items-center gap-1.5">
+                  {idx > 0 && <span aria-hidden="true">·</span>}
+                  <button
+                    type="button"
+                    onClick={() => onNavigateRef(dep.item)}
+                    className={`font-semibold text-[var(--ink)] underline decoration-[var(--accent)]/45 underline-offset-2 hover:text-[var(--accent)] transition cursor-pointer text-left ${FOCUS_RING_CLASS}`}
+                    title={`${dep.item.badge}: ${dep.item.title}`}
+                  >
+                    {dep.item.badge} (
+                    {dep.item.title.length > 34
+                      ? `${dep.item.title.slice(0, 32)}…`
+                      : dep.item.title}
+                    )
+                  </button>
+                  {depMeta && depMastery && (depMastery.tier !== 'unseen' || depMastery.needsReview) && (
+                    <span
+                      className={`inline-flex items-center px-1.5 py-0.5 rounded border text-[9.5px] leading-none ${MASTERY_BADGE_TONE_CLASSES[depMeta.tone]}`}
+                    >
+                      {depMeta.label}
+                    </span>
+                  )}
+                </span>
+              );
+            })}
             {neighborhood.dependsOn.length > 4 && (
               <button
                 type="button"
                 onClick={() =>
                   depGraphWrapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 }
-                className="text-[11.5px] font-semibold text-[var(--accent)] hover:underline cursor-pointer"
+                className={`text-[11.5px] font-semibold text-[var(--accent)] hover:underline cursor-pointer ${FOCUS_RING_CLASS}`}
               >
                 +{neighborhood.dependsOn.length - 4} more
               </button>
             )}
           </div>
         )}
+
+        {/* Prerequisite Readiness Alert (spoiler-safe: hidden before Practice Mode reveal) */}
+        {(!practiceMode || showTakeaway) &&
+          readiness &&
+          readiness.status !== 'ready' &&
+          readiness.weakestFirst.length > 0 && (
+            <div
+              id="prereqAlertBanner"
+              data-testid="prereq-readiness-banner"
+              className="sketch-card px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-[var(--gold)]/45 bg-[var(--gold-soft)]/30"
+            >
+              <div className="min-w-0 space-y-0.5">
+                <div className="flex items-center gap-1.5 flex-wrap text-[11px] font-bold">
+                  {readinessDisplay && (
+                    <span
+                      className={`inline-flex items-center px-1.5 py-0.5 rounded border text-[10px] leading-none tabular-nums ${MASTERY_BADGE_TONE_CLASSES[readinessDisplay.tone]}`}
+                    >
+                      {readinessDisplay.label}
+                    </span>
+                  )}
+                  <span className="text-[var(--ink)]">Review prerequisites first</span>
+                </div>
+                <div className="text-[11.5px] text-[var(--muted)] leading-snug">
+                  Start with Ch.{readiness.weakestFirst[0].item.chapter}{' '}
+                  {readiness.weakestFirst[0].item.badge} (
+                  {readiness.weakestFirst[0].blockingReason.toLowerCase()}).
+                </div>
+              </div>
+              <div className="flex items-center gap-1.5 flex-wrap shrink-0">
+                {readiness.weakestFirst.slice(0, 3).map((diag, idx) => (
+                  <button
+                    key={diag.contentId}
+                    type="button"
+                    onClick={() => onNavigateRef(diag.item)}
+                    title={`${diag.item.badge}: ${diag.item.title} (${diag.blockingReason})`}
+                    className={`tool-btn text-[11px] border ${
+                      idx === 0
+                        ? 'border-[var(--gold)]/60 font-bold text-[var(--ink)]'
+                        : 'border-[var(--chip-border)]'
+                    } ${FOCUS_RING_CLASS}`}
+                  >
+                    <span>
+                      Ch.{diag.item.chapter} · {diag.item.badge}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
         {/* Statement / Problem Box */}
         <div className="sketch-card sketch-statement px-4 py-3.5">
@@ -360,12 +891,22 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
               ) before revealing hints or steps.
             </div>
             <div className="flex items-center gap-2 flex-wrap shrink-0">
+              <button
+                type="button"
+                id="solvedIndependentBtn"
+                onClick={handleSolvedIndependent}
+                className={`tool-btn border border-[var(--green)]/45 text-[var(--green)] bg-[var(--green-soft)] hover:bg-[var(--green)]/20 font-semibold ${FOCUS_RING_CLASS}`}
+                title="Mark solved on your own and reveal the derivation to verify your proof"
+              >
+                <CheckCircle2 size={14} />
+                <span>I solved it</span>
+              </button>
               {!keyIdeaVisible && (
                 <button
                   type="button"
                   id="revealKeyIdeaBtn"
                   onClick={onShowKeyIdea}
-                  className="tool-btn border border-[var(--blue)]/40 text-[var(--blue)] bg-[var(--blue)]/10 hover:bg-[var(--blue)]/15"
+                  className="tool-btn border border-[var(--blue)]/40 text-[var(--blue)] bg-[var(--blue)]/10 hover:bg-[var(--blue)]/15 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
                 >
                   <Lightbulb size={14} />
                   <span>Key Idea</span>
@@ -375,7 +916,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                 type="button"
                 id="stepForwardPracticeBtn"
                 onClick={onStartStepping}
-                className="tool-btn active"
+                className="tool-btn active focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
               >
                 <ArrowRight size={14} />
                 <span>Step 1</span>
@@ -384,7 +925,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                 type="button"
                 id="revealAllBtn"
                 onClick={onRevealAll}
-                className="tool-btn border border-[var(--chip-border)]"
+                className="tool-btn border border-[var(--chip-border)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
               >
                 <Eye size={14} />
                 <span>Reveal All</span>
@@ -448,7 +989,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
               role="tab"
               aria-selected={altSolIdx === 0}
               onClick={() => onSelectAltSol(0)}
-              className={`step-pill ${altSolIdx === 0 ? 'active' : ''}`}
+              className={`step-pill ${FOCUS_RING_CLASS} ${altSolIdx === 0 ? 'active' : ''}`}
             >
               Main Solution ({item.steps.length} steps)
             </button>
@@ -459,7 +1000,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                 role="tab"
                 aria-selected={altSolIdx === i + 1}
                 onClick={() => onSelectAltSol(i + 1)}
-                className={`step-pill ${altSolIdx === i + 1 ? 'active' : ''}`}
+                className={`step-pill ${FOCUS_RING_CLASS} ${altSolIdx === i + 1 ? 'active' : ''}`}
               >
                 <Sparkles size={11} />
                 <span>{alt.title}</span>
@@ -532,11 +1073,11 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
             {/* Progressive step reveal footer when stepping inside Practice Mode */}
             {practiceMode && !revealAllSteps && activeStepIdx < steps.length - 1 && (
-              <div className="flex items-center justify-between gap-2 pt-1">
+              <div className="flex items-center justify-between flex-wrap gap-2 pt-1">
                 <button
                   type="button"
                   onClick={() => onSelectStep(activeStepIdx + 1)}
-                  className="tool-btn active"
+                  className={`tool-btn active ${FOCUS_RING_CLASS}`}
                 >
                   <ArrowRight size={14} />
                   <span>
@@ -546,7 +1087,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                 <button
                   type="button"
                   onClick={onRevealAll}
-                  className="tool-btn border border-[var(--chip-border)]"
+                  className={`tool-btn border border-[var(--chip-border)] ${FOCUS_RING_CLASS}`}
                 >
                   <Eye size={14} />
                   <span>Reveal Remaining Steps</span>
@@ -589,16 +1130,34 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
         {/* Interactive 10-Second Understanding Check */}
         {showTakeaway && item.quickCheck && (
           <div id="quickCheckCard" className="sketch-card px-4 py-3.5 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--accent)]">
-                <HelpCircle size={13} />
-                <span>10-Second Understanding Check</span>
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-2 flex-wrap">
+                <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--accent)]">
+                  <HelpCircle size={13} />
+                  <span>10-Second Understanding Check</span>
+                </div>
+                {itemLearningSummary &&
+                  itemLearningSummary.quickCheckFirstAttempts > 0 &&
+                  selectedCheckOption === null && (
+                    <span
+                      id="quickCheckHistoryChip"
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-semibold border tabular-nums ${
+                        itemLearningSummary.lastQuickCheckCorrect === true
+                          ? 'bg-[var(--green-soft)] text-[var(--green)] border-[var(--green)]/35'
+                          : 'bg-[var(--chip-bg)] text-[var(--muted)] border-[var(--chip-border)]'
+                      }`}
+                    >
+                      {itemLearningSummary.lastQuickCheckCorrect === true
+                        ? 'Correct on first try'
+                        : 'Missed on first try'}
+                    </span>
+                  )}
               </div>
               {selectedCheckOption !== null && (
                 <button
                   type="button"
                   onClick={() => setSelectedCheckOption(null)}
-                  className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
                 >
                   <RotateCcw size={12} />
                   <span>Try again</span>
@@ -637,8 +1196,11 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                     key={optIdx}
                     type="button"
                     aria-pressed={isSelected}
-                    onClick={() => setSelectedCheckOption(optIdx)}
-                    className={`w-full text-left px-3 py-2.5 rounded-xl border transition cursor-pointer flex items-start justify-between gap-3 ${optionClass}`}
+                    onClick={() => {
+                      setSelectedCheckOption(optIdx);
+                      onRecordQuickCheck?.(optIdx, optIdx === item.quickCheck!.answerIndex);
+                    }}
+                    className={`w-full text-left px-3 py-2.5 rounded-xl border transition cursor-pointer flex items-start justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] ${optionClass}`}
                   >
                     <span className="flex items-start gap-2.5 min-w-0">
                       <span className="inline-flex items-center justify-center w-5 h-5 rounded-md text-[11px] font-bold bg-[var(--bg)]/80 border border-[var(--island-border)] shrink-0 mt-0.5">
@@ -697,6 +1259,86 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           </div>
         )}
 
+        {/* Attempt & Confidence Check-in (strictly gated behind showTakeaway) */}
+        {showTakeaway && item.kind !== 'Ref' && (
+          <div
+            id="attemptCheckinStrip"
+            className="sketch-card px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+          >
+            <div className="flex items-center gap-2 flex-wrap">
+              {practiceMode && !attemptAlreadyLogged ? (
+                <>
+                  <span className="text-[11px] font-bold uppercase tracking-wide text-[var(--muted)]">
+                    Attempt:
+                  </span>
+                  <button
+                    type="button"
+                    id="attemptSolvedHintsBtn"
+                    onClick={() => handleAttemptCheckin('solved_with_hints')}
+                    className={`tool-btn border border-[var(--gold)]/45 text-[var(--gold)] bg-[var(--gold-soft)] hover:bg-[var(--gold)]/20 ${FOCUS_RING_CLASS}`}
+                  >
+                    <Lightbulb size={13} />
+                    <span>Solved with hints</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="attemptNeededSolutionBtn"
+                    onClick={() => handleAttemptCheckin('revealed_solution')}
+                    className={`tool-btn border border-[var(--chip-border)] text-[var(--ink)] hover:border-[var(--accent)] ${FOCUS_RING_CLASS}`}
+                  >
+                    <Eye size={13} />
+                    <span>Needed solution</span>
+                  </button>
+                </>
+              ) : effectiveLoggedOutcome ? (
+                <span
+                  id="attemptLoggedChip"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11.5px] font-semibold bg-[var(--green-soft)] text-[var(--green)] border border-[var(--green)]/35 tabular-nums"
+                >
+                  <CheckCircle2 size={13} />
+                  <span>Logged: {ATTEMPT_OUTCOME_LABELS[effectiveLoggedOutcome]}</span>
+                </span>
+              ) : hasAttemptFinalized ? (
+                <span className="text-[11.5px] font-semibold text-[var(--muted)]">
+                  Attempt recorded for this item
+                </span>
+              ) : (
+                <span className="text-[11.5px] font-semibold text-[var(--muted)]">
+                  Self-check: how solid does this proof feel?
+                </span>
+              )}
+            </div>
+
+            <div
+              className="flex items-center gap-1.5 flex-wrap shrink-0"
+              role="group"
+              aria-label="Confidence check-in"
+            >
+              <span className="text-[11px] font-bold uppercase tracking-wide text-[var(--muted)] mr-0.5">
+                Confidence:
+              </span>
+              {CONFIDENCE_OPTIONS.map((opt) => {
+                const isSelected = activeConfidence === opt.level;
+                return (
+                  <button
+                    key={opt.level}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => handleConfidenceSelect(opt.level)}
+                    className={`px-2.5 py-1 rounded-lg border text-[11.5px] transition cursor-pointer tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] ${
+                      isSelected
+                        ? opt.activeClass
+                        : 'bg-[var(--chip-bg)] border-[var(--chip-border)] text-[var(--muted)] hover:text-[var(--ink)] hover:border-[var(--accent)]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {/* Interactive Proof Map (hidden in Practice Mode until revealed) */}
         {hasNeighborhood && showTakeaway && (
           <div ref={depGraphWrapRef} className="pt-1">
@@ -704,31 +1346,48 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
               item={item}
               onNavigate={onNavigateRef}
               compact={splitMode}
+              masteryById={masteryById ?? undefined}
+              readiness={readiness ?? undefined}
             />
           </div>
         )}
 
         {/* Continue Learning Strip */}
-        {showTakeaway && (nextRec.nextInChapter || nextRec.recommendedPractice) && (
-          <div
-            id="continueLearningStrip"
-            className="sketch-card px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
-          >
-            <div className="min-w-0">
-              <div className="text-[11px] font-bold uppercase tracking-wide text-[var(--muted)]">
-                Continue Learning
+        {showTakeaway &&
+          (nextRec.reviewPrerequisite || nextRec.nextInChapter || nextRec.recommendedPractice) && (
+            <div
+              id="continueLearningStrip"
+              className="sketch-card px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+            >
+              <div className="min-w-0">
+                <div className="text-[11px] font-bold uppercase tracking-wide text-[var(--muted)]">
+                  Continue Learning
+                </div>
+                <div className="text-[12.5px] text-[var(--ink)]/90">
+                  {nextRec.reviewPrerequisite
+                    ? `Review Ch.${nextRec.reviewPrerequisite.chapter} ${nextRec.reviewPrerequisite.badge} to strengthen prerequisites, or keep advancing.`
+                    : nextRec.practiceReason ||
+                      `Keep momentum along Chapter ${item.chapter} or test the idea on a problem.`}
+                </div>
               </div>
-              <div className="text-[12.5px] text-[var(--ink)]/90">
-                Keep momentum along Chapter {item.chapter} or test the idea on a problem.
-              </div>
-            </div>
-            <div className="flex items-center gap-2 flex-wrap shrink-0">
-              {nextRec.recommendedPractice && (
+              <div className="flex items-center gap-2 flex-wrap shrink-0">
+                {nextRec.reviewPrerequisite && (
+                  <button
+                    type="button"
+                    id="reviewPrereqBtn"
+                    onClick={() => onNavigateRef(nextRec.reviewPrerequisite!)}
+                    className={`tool-btn border border-[var(--gold)]/55 text-[var(--gold)] font-bold ${FOCUS_RING_CLASS}`}
+                    title={`Review prerequisite: Ch.${nextRec.reviewPrerequisite.chapter} ${nextRec.reviewPrerequisite.badge}: ${nextRec.reviewPrerequisite.title}`}
+                  >
+                    <span>Prereq: {nextRec.reviewPrerequisite.badge}</span>
+                  </button>
+                )}
+                {nextRec.recommendedPractice && (
                 <button
                   type="button"
                   id="tryPracticeBtn"
                   onClick={() => onNavigateRef(nextRec.recommendedPractice!)}
-                  className="tool-btn border border-[var(--chip-border)]"
+                  className={`tool-btn border border-[var(--chip-border)] ${FOCUS_RING_CLASS}`}
                   title={`${nextRec.recommendedPractice.badge}: ${nextRec.recommendedPractice.title}`}
                 >
                   <span>Practice: {nextRec.recommendedPractice.badge}</span>
@@ -739,7 +1398,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                   type="button"
                   id="nextInPathBtn"
                   onClick={() => onNavigateRef(nextRec.nextInChapter!)}
-                  className="tool-btn active max-w-full"
+                  className={`tool-btn active max-w-full ${FOCUS_RING_CLASS}`}
                   title={`${nextRec.nextInChapter.badge}: ${nextRec.nextInChapter.title}`}
                 >
                   <span className="truncate max-w-[240px]">

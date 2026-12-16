@@ -1,13 +1,18 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
+import {
+  circleOrbitPoint,
+  computeStageBox,
+  drawModularWheel,
+  drawPillBar,
+  type WheelNodeSpec,
+} from '../../engine/canvasUi';
 import { primeFactorization } from '../../engine/math/numberTheory';
 import { computeMod30Wheel } from '../../engine/math/models/ch02';
 import {
-  dotPoint,
   drawSummaryCard,
   handLabel,
   roughCircle,
   roughLine,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -94,45 +99,36 @@ export const mod30WheelProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Preset pills above wheel
-    const pillW = 118;
-    const pillH = 24;
-    const rowW = WHEEL_PRESETS.length * pillW + (WHEEL_PRESETS.length - 1) * 8;
-    const pxStart = layout.leftCx - rowW / 2;
-    const presetY = layout.safeTop + 2;
-    WHEEL_PRESETS.forEach((pr, idx) => {
-      const bx = pxStart + idx * (pillW + 8);
-      const active = n === pr.n;
-      roughRoundRect(ctx, bx, presetY, pillW, pillH, 8, {
-        fill: active ? pal.blueSoft : pal.cardBg,
-        stroke: active ? pal.blue : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 17020 + idx * 17,
-      });
-      handLabel(ctx, pr.label, bx + pillW / 2, presetY + pillH / 2, {
-        size: 11.5,
-        color: active ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      WHEEL_PRESETS.map((pr) => ({
         id: `wheel-preset-${pr.n}`,
-        x: bx,
-        y: presetY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pr.label,
+        active: n === pr.n,
+        tone: 'blue',
         onClick: () => {
           setParam?.(pr.n);
           setExtra?.('inspected', pr.n === 15 ? 49 : 0);
         },
-      });
-    });
+      })),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 118, pillH: 24, gap: 8, fontSize: 11.5, seedBase: 17020, seedStep: 17 }
+    );
 
     const hoverVal = hoverTag?.startsWith('slot-') ? Number(hoverTag.slice(5)) : 0;
     const pinnedVal = extra?.inspected ?? 0;
     const inspectedVal = hoverVal || pinnedVal;
 
-    const cx = layout.leftCx;
-    const cy = layout.leftCy + 10;
-    const outerR = Math.min(layout.leftW * 0.34, layout.safeH * 0.37, 154);
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 22,
+      bottomPad: 42,
+      sidePad: 24,
+    });
+    const cx = stage.cx;
+    const cy = stage.cy;
+    const outerR = Math.max(40, Math.min(stage.w * 0.36, stage.h * 0.4, 154));
     const innerR = outerR * 0.32;
 
     // Outer & inner primorial rings
@@ -155,14 +151,9 @@ export const mod30WheelProof: ProofModule = {
     }
 
     // Plot all 30 spokes positioned by residue r = val % 30 around the 30-hour wheel
-    wheel.items.forEach((slot) => {
-      const ang = -Math.PI / 2 + (slot.residue / 30) * Math.PI * 2;
-      const ix = cx + Math.cos(ang) * innerR;
-      const iy = cy + Math.sin(ang) * innerR;
-      const ox = cx + Math.cos(ang) * outerR;
-      const oy = cy + Math.sin(ang) * outerR;
-      const lx = cx + Math.cos(ang) * (outerR + 22);
-      const ly = cy + Math.sin(ang) * (outerR + 22);
+    const wheelNodes: WheelNodeSpec[] = wheel.items.map((slot) => {
+      const [ix, iy] = circleOrbitPoint(cx, cy, innerR, slot.residue, 30);
+      const [ox, oy] = circleOrbitPoint(cx, cy, outerR, slot.residue, 30);
 
       const elim2 = stepIdx >= 1 && slot.status === 'div2';
       const elim3 = stepIdx >= 1 && slot.status === 'div3';
@@ -229,33 +220,32 @@ export const mod30WheelProof: ProofModule = {
         doubleStroke: isInspected || (!isElim && isSurv && stepIdx >= 2),
       });
 
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      dotPoint(
-        ctx,
-        ox,
-        oy,
-        isInspected || (isSurv && stepIdx >= 2) ? 6.5 : 4,
-        nodeCol,
-        pal.bg,
-        isInspected || (isSurv && stepIdx >= 2) ? 2 : 1.1
-      );
-      handLabel(ctx, `${slot.val}`, lx, ly, {
-        size: isInspected || (isSurv && stepIdx >= 2) ? 17 : 12.5,
-        color: nodeCol,
-        halo: pal.halo,
-      });
-      ctx.restore();
-
-      registerRegion({
+      const isProminent = isInspected || (isSurv && stepIdx >= 2);
+      return {
         id: `slot-${slot.val}`,
-        x: (ox + lx) / 2 - 14,
-        y: (oy + ly) / 2 - 14,
-        w: 28,
-        h: 28,
-        cursor: 'pointer',
+        slot: slot.residue,
+        fill: nodeCol,
+        outerLabel: `${slot.val}`,
+        outerColor: nodeCol,
+        radius: isProminent ? 6.5 : 4,
+        hitRadius: Math.min(14, Math.max(2, outerR * Math.sin(Math.PI / 30) * 0.96)),
+        lw: isProminent ? 2 : 1.1,
+        alpha,
+        hoverTag: `slot-${slot.val}`,
         onClick: () => setExtra?.('inspected', pinnedVal === slot.val ? 0 : slot.val),
-      });
+      };
+    });
+
+    drawModularWheel(ctx, pal, wheelNodes, registerRegion, {
+      cx,
+      cy,
+      radius: outerR,
+      slotCount: 30,
+      nodeStyle: 'dot',
+      showRing: false,
+      outerFontSize: stage.w < 260 ? 10 : 12.5,
+      outerOffset: stage.w < 260 ? 15 : 21,
+      seedBase: 17250,
     });
 
     // Center hub readout

@@ -1,6 +1,6 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeSquareSqueezing } from '../../engine/math/models/ch11';
-import { drawPillBar } from '../../engine/canvasUi';
+import { computeGridLayout, computeStageBox, drawPillBar } from '../../engine/canvasUi';
 import {
   dotPoint,
   drawSummaryCard,
@@ -77,7 +77,7 @@ export const squareSqueezingProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Top preset selector pills (uses setExtra)
-    const { y: pillY } = drawPillBar(
+    const { bottomY: pillBot } = drawPillBar(
       ctx,
       pal,
       layout,
@@ -93,13 +93,19 @@ export const squareSqueezingProof: ProofModule = {
     );
 
     // Main interval ruler [Q(n)^2, (Q(n)+1)^2]
-    const topSpace = pillY + 50;
-    const barW = Math.min(layout.leftW - 76, 440);
-    const barX = layout.leftCx - barW / 2;
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 26,
+      bottomPad: 16,
+      sidePad: 32,
+      maxW: 440,
+    });
+    const topSpace = stage.y;
+    const barW = stage.w;
+    const barX = stage.x;
     const barY = topSpace + 52;
     const barH = 44;
 
-    handLabel(ctx, m.label, layout.leftCx, topSpace + 4, {
+    handLabel(ctx, m.label, stage.cx, topSpace + 4, {
       size: 16,
       color: pal.blue,
     });
@@ -107,7 +113,7 @@ export const squareSqueezingProof: ProofModule = {
       handLabel(
         ctx,
         `${m.qExprLabel}  (${m.parity} branch)`,
-        layout.leftCx,
+        stage.cx,
         topSpace + 24,
         { size: 13, color: presetIdx === 1 ? pal.violet : pal.gold },
       );
@@ -157,17 +163,26 @@ export const squareSqueezingProof: ProofModule = {
     });
 
     // Bottom n = 0..5 scan grid (clickable dots!)
-    const rowY = barY + barH + 64;
-    const boxW = Math.min(58, (layout.leftW - 56) / 6);
-    const rowStartX = layout.leftCx - (6 * (boxW + 6) - 6) / 2;
-    handLabel(ctx, `Finite Window Check n = 0..5 (click any n)`, layout.leftCx, rowY - 20, {
+    const winGrid = computeGridLayout(layout, 1, 6, {
+      topY: barY + barH + 54,
+      bottomPad: 16,
+      sidePad: 20,
+      gapX: 6,
+      maxCellW: 58,
+      maxCellH: 56,
+    });
+    const rowY = winGrid.gy;
+    const boxW = winGrid.cellW;
+    const boxH = winGrid.cellH;
+    const rowStartX = winGrid.gx;
+    handLabel(ctx, `Finite Window Check n = 0..5 (click any n)`, stage.cx, rowY - 20, {
       size: 12,
       color: pal.muted,
     });
 
     for (let k = 0; k < 6; k++) {
       const mk = computeSquareSqueezing(presetIdx, k);
-      const bx = rowStartX + k * (boxW + 6);
+      const bx = rowStartX + k * (boxW + winGrid.gapX);
       const isSelected = k === nVal;
       const fill = mk.isExactSquare
         ? pal.greenSoft
@@ -181,19 +196,19 @@ export const squareSqueezingProof: ProofModule = {
           : mk.isStrictlySqueezed
             ? pal.red
             : pal.violet;
-      roughRoundRect(ctx, bx, rowY, boxW, 56, 8, {
+      roughRoundRect(ctx, bx, rowY, boxW, boxH, 8, {
         fill,
         stroke,
         lw: isSelected ? 2.6 : 1.3,
         seed: 31300 + k * 19,
       });
-      handLabel(ctx, `n=${k}`, bx + boxW / 2, rowY + 14, { size: 12, color: pal.ink });
-      handLabel(ctx, `${mk.pVal}`, bx + boxW / 2, rowY + 32, {
-        size: 12,
+      handLabel(ctx, `n=${k}`, bx + boxW / 2, rowY + boxH * 0.24, { size: boxW >= 40 ? 12 : 10, color: pal.ink });
+      handLabel(ctx, `${mk.pVal}`, bx + boxW / 2, rowY + boxH * 0.56, {
+        size: boxW >= 40 ? 12 : 10,
         color: mk.isExactSquare ? pal.green : pal.gold,
       });
-      handLabel(ctx, mk.isExactSquare ? `✓ □` : `trapped`, bx + boxW / 2, rowY + 47, {
-        size: 10,
+      handLabel(ctx, mk.isExactSquare ? `✓ □` : `trapped`, bx + boxW / 2, rowY + boxH * 0.84, {
+        size: boxW >= 40 ? 10 : 8,
         color: mk.isExactSquare ? pal.green : pal.red,
       });
       registerRegion({
@@ -201,7 +216,7 @@ export const squareSqueezingProof: ProofModule = {
         x: bx,
         y: rowY,
         w: boxW,
-        h: 56,
+        h: boxH,
         cursor: 'pointer',
         onClick: () => setParam?.(k),
       });

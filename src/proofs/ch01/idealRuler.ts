@@ -1,12 +1,16 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
+import {
+  computeStageBox,
+  drawNumberLine,
+  drawPillBar,
+  type NumberLineMark,
+} from '../../engine/canvasUi';
 import { computeIdealRuler } from '../../engine/math/models/ch01';
 import {
-  dotPoint,
   drawSummaryCard,
   handLabel,
   roughCurvedArrow,
   roughLine,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -105,52 +109,42 @@ export const idealRulerProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Preset pills at top
-    const pillW = 104;
-    const pillH = 24;
-    const rowW = IDEAL_PRESETS.length * pillW + (IDEAL_PRESETS.length - 1) * 8;
-    const pxStart = layout.leftCx - rowW / 2;
-    const presetY = layout.safeTop + 2;
-    IDEAL_PRESETS.forEach((pr, idx) => {
-      const bx = pxStart + idx * (pillW + 8);
-      const active = a === pr.a && b === pr.b;
-      roughRoundRect(ctx, bx, presetY, pillW, pillH, 8, {
-        fill: active ? pal.blueSoft : pal.cardBg,
-        stroke: active ? pal.blue : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 18050 + idx * 17,
-      });
-      handLabel(ctx, pr.label, bx + pillW / 2, presetY + pillH / 2, {
-        size: 12,
-        color: active ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      IDEAL_PRESETS.map((pr, idx) => ({
         id: `ideal-preset-${idx}`,
-        x: bx,
-        y: presetY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pr.label,
+        active: a === pr.a && b === pr.b,
+        tone: 'blue',
         onClick: () => {
           setParam?.(pr.a);
           setExtra?.('b', pr.b);
         },
-      });
-    });
+      })),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 104, pillH: 24, gap: 8, fontSize: 12, seedBase: 18050, seedStep: 17 }
+    );
 
     // 4 ruler tracks spanning [-limit, limit]
-    const trackX0 = layout.leftX + 82;
-    const trackW = Math.max(200, layout.leftW - 108);
-    const toX = (n: number) => trackX0 + ((n + limit) / (2 * limit)) * trackW;
-
-    const tracksTop = layout.safeTop + 56;
-    const trackGap = clamp((layout.safeH - 120) / 4, 54, 82);
-    const yA = tracksTop;
-    const yB = tracksTop + trackGap;
-    const ySum = tracksTop + trackGap * 2;
-    const yInt = tracksTop + trackGap * 3;
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 24,
+      bottomPad: 28,
+      sidePad: 18,
+    });
+    const labelMargin = Math.min(72, Math.max(54, stage.w * 0.16));
+    const trackX0 = stage.x + labelMargin;
+    const trackW = Math.max(140, stage.w - labelMargin - 8);
+    const trackGap = clamp((stage.h - 24) / 3, 46, 82);
+    const yA = stage.y + 8;
+    const yB = yA + trackGap;
+    const ySum = yA + trackGap * 2;
+    const yInt = yA + trackGap * 3;
+    const toTrackX = (n: number) => trackX0 + ((n + limit) / (2 * limit)) * trackW;
 
     // Subtle vertical zero axis
-    const zeroX = toX(0);
+    const zeroX = toTrackX(0);
     roughLine(ctx, zeroX, yA - 20, zeroX, yInt + 24, {
       stroke: pal.ghost,
       lw: 1.4,
@@ -164,7 +158,6 @@ export const idealRulerProof: ProofModule = {
       label: string,
       marks: number[],
       color: string,
-      soft: string,
       alpha: number,
       tagName: string,
       seedBase: number,
@@ -173,45 +166,48 @@ export const idealRulerProof: ProofModule = {
       const spot = hoverTag === tagName;
       const dim = Boolean(hoverTag && hoverTag !== tagName);
       const effAlpha = alpha * (dim ? 0.25 : 1);
-      ctx.save();
-      ctx.globalAlpha = effAlpha;
-
-      handLabel(ctx, label, trackX0 - 12, y, {
-        size: 16,
-        color: spot ? color : pal.ink,
-        align: 'right',
-        halo: pal.halo,
-      });
-      roughLine(ctx, trackX0, y, trackX0 + trackW, y, {
-        stroke: spot ? color : pal.ghost,
-        lw: spot ? 2.4 : 1.6,
-        seed: seedBase,
-      });
-
       const showLabels = marks.length <= 15;
-      marks.forEach((m, i) => {
-        const mx = toX(m);
-        dotPoint(ctx, mx, y, largeDots || m === 0 ? 5.8 : 4.2, color, pal.bg, 1.5);
-        if (showLabels || m === 0 || m === a || m === b || Math.abs(m) === info.lcmVal || (i % 5 === 0 && marks.length > 15)) {
-          handLabel(ctx, `${m}`, mx, y + 15, {
-            size: m === 0 || Math.abs(m) === info.lcmVal ? 13 : 11.5,
-            color: m === 0 ? pal.ink : color,
-            halo: pal.halo,
-          });
-        } else if (spot) {
-          roughRoundRect(ctx, mx - 5, y - 5, 10, 10, 5, {
-            fill: soft,
-            stroke: color,
-            lw: 1.2,
-            seed: seedBase + i,
-          });
-        }
+      const nlMarks: NumberLineMark[] = marks.map((m, i) => {
+        const showLbl =
+          showLabels ||
+          m === 0 ||
+          m === a ||
+          m === b ||
+          Math.abs(m) === info.lcmVal ||
+          (i % 5 === 0 && marks.length > 15);
+        return {
+          value: m,
+          label: showLbl ? `${m}` : undefined,
+          labelPosition: 'below',
+          color: m === 0 ? pal.ink : color,
+          radius: largeDots || m === 0 ? 5.8 : spot ? 5.2 : 4.2,
+          style: 'dot',
+        };
       });
-      ctx.restore();
+
+      return drawNumberLine(
+        ctx,
+        pal,
+        registerRegion,
+        {
+          x: trackX0,
+          y,
+          w: trackW,
+          min: -limit,
+          max: limit,
+          trackLabel: label,
+          stroke: spot ? color : pal.muted,
+          lw: spot ? 2.4 : 1.6,
+          alpha: effAlpha,
+          labelFontSize: 13,
+          seedBase,
+        },
+        nlMarks
+      );
     };
 
-    drawRulerTrack(yA, `${a}ℤ`, info.marksA, pal.blue, pal.blueSoft, 1, 'idealA', 18200, true);
-    drawRulerTrack(yB, `${b}ℤ`, info.marksB, pal.violet, pal.violetSoft, 1, 'idealB', 18300, true);
+    const { toX } = drawRulerTrack(yA, `${a}ℤ`, info.marksA, pal.blue, 1, 'idealA', 18200, true);
+    drawRulerTrack(yB, `${b}ℤ`, info.marksB, pal.violet, 1, 'idealB', 18300, true);
 
     // Step 1: Subtraction / Bézout gap arrow producing minimal positive d = gcd(a, b)
     if (stepIdx >= 1) {
@@ -231,7 +227,7 @@ export const idealRulerProof: ProofModule = {
       handLabel(
         ctx,
         `min gap d = ${a}(${info.bezoutX}) + ${b}(${info.bezoutY}) = ${info.d}`,
-        layout.leftCx,
+        trackX0 + trackW / 2,
         (yA + yB) / 2,
         { size: 15, color: pal.gold, halo: pal.halo }
       );
@@ -245,7 +241,6 @@ export const idealRulerProof: ProofModule = {
         `${a}ℤ+${b}ℤ`,
         info.marksSum,
         pal.gold,
-        pal.goldSoft,
         stepIdx === 2 ? prog : 1,
         'sum',
         18400,
@@ -260,7 +255,6 @@ export const idealRulerProof: ProofModule = {
         `${a}ℤ∩${b}ℤ`,
         info.marksIntersection,
         pal.green,
-        pal.greenSoft,
         prog,
         'inter',
         18500,

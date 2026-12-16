@@ -1,13 +1,18 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeWilsonPairs } from '../../engine/math/models/ch05';
 import {
-  dotPoint,
+  circleOrbitPoint,
+  computeStageBox,
+  drawModularWheel,
+  drawPillBar,
+  type WheelNodeSpec,
+} from '../../engine/canvasUi';
+import {
   drawSummaryCard,
   handLabel,
   roughCircle,
   roughCurvedArrow,
   roughLine,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -69,42 +74,30 @@ export const wilsonWheelProof: ProofModule = {
     const { pairs } = computeWilsonPairs(prime);
     const prog = easeOutCubic(t);
 
-    // Quick prime pills at top
-    const pillW = 64;
-    const pillH = 24;
-    const gap = 8;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((WILSON_PRIMES.length * (pillW + gap)) - gap) / 2;
-    WILSON_PRIMES.forEach((pVal, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = idx === pIdx;
-      roughRoundRect(ctx, bx, pillY, pillW, pillH, 8, {
-        fill: active ? pal.blueSoft : pal.cardBg,
-        stroke: active ? pal.blue : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 7010 + idx * 17,
-      });
-      handLabel(ctx, `p = ${pVal}`, bx + pillW / 2, pillY + pillH / 2, {
-        size: 13,
-        color: active ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      WILSON_PRIMES.map((pVal, idx) => ({
         id: `wilson-p-${pVal}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: `p = ${pVal}`,
+        active: idx === pIdx,
+        tone: 'blue' as const,
         onClick: () => setParam?.(idx),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 64, gap: 8, fontSize: 13, seedBase: 7010 }
+    );
 
     const n = prime - 1;
-    const cx = layout.leftCx;
-    const topSpace = pillY + pillH + 14;
-    const availH = Math.max(180, layout.safeBot - topSpace - 36);
-    const cy = topSpace + availH / 2;
-    const R = Math.min(layout.leftW * 0.34, availH * 0.42, 168);
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 14,
+      bottomPad: 36,
+      sidePad: 16,
+    });
+    const cx = stage.cx;
+    const cy = stage.cy;
+    const R = Math.min(layout.leftW * 0.34, stage.h * 0.42, 168);
 
     roughCircle(ctx, cx, cy, R, {
       stroke: pal.ghost,
@@ -113,15 +106,13 @@ export const wilsonWheelProof: ProofModule = {
       seed: 7100,
     });
 
-    const pos = (a: number): [number, number] => {
-      let slot = 0;
-      if (a === 1) slot = 0;
-      else if (a === prime - 1) slot = n / 2;
-      else if (a <= n / 2) slot = a - 1;
-      else slot = a;
-      const ang = -Math.PI / 2 + (slot / n) * Math.PI * 2;
-      return [cx + Math.cos(ang) * R, cy + Math.sin(ang) * R];
+    const slotOf = (a: number): number => {
+      if (a === 1) return 0;
+      if (a === prime - 1) return n / 2;
+      if (a <= n / 2) return a - 1;
+      return a;
     };
+    const pos = (a: number): [number, number] => circleOrbitPoint(cx, cy, R, slotOf(a), n);
 
     const chordPalette = [pal.blue, pal.violet, pal.green, pal.gold, pal.accent, pal.blue, pal.violet];
 
@@ -184,8 +175,8 @@ export const wilsonWheelProof: ProofModule = {
       });
     }
 
+    const wheelNodes: WheelNodeSpec[] = [];
     for (let a = 1; a <= n; a++) {
-      const [px, py] = pos(a);
       const isPole = a === 1 || a === prime - 1;
       const fill = isPole
         ? stepIdx >= 1
@@ -194,21 +185,30 @@ export const wilsonWheelProof: ProofModule = {
         : stepIdx >= 2
           ? pal.violet
           : pal.blue;
-
-      dotPoint(ctx, px, py, isPole ? 8 : 6, fill, pal.bg, 2);
-
-      const dx = px - cx;
-      const dy = py - cy;
-      const dLen = Math.hypot(dx, dy) || 1;
-      const lx = px + (dx / dLen) * 24;
-      const ly = py + (dy / dLen) * 24;
-      const lbl = a === prime - 1 ? `${a} (−1)` : a === 1 ? `1 (+1)` : `${a}`;
-      handLabel(ctx, lbl, lx, ly, {
-        size: isPole ? 20 : 18,
-        color: isPole && stepIdx >= 1 ? pal.red : pal.ink,
-        halo: pal.halo,
+      wheelNodes.push({
+        id: `wilson-node-${a}`,
+        slot: slotOf(a),
+        fill,
+        stroke: pal.bg,
+        radius: isPole ? 8 : 6,
+        lw: 2,
+        outerLabel: a === prime - 1 ? `${a} (−1)` : a === 1 ? `1 (+1)` : `${a}`,
+        outerColor: isPole && stepIdx >= 1 ? pal.red : pal.ink,
+        hoverTag: isPole ? 'poles' : 'pairs',
       });
     }
+    drawModularWheel(ctx, pal, wheelNodes, registerRegion, {
+      cx,
+      cy,
+      radius: R,
+      slotCount: n,
+      nodeStyle: 'dot',
+      nodeRadius: 6,
+      outerFontSize: 18,
+      outerOffset: 24,
+      showRing: false,
+      seedBase: 7600,
+    });
 
     if (stepIdx === 3) {
       handLabel(ctx, `(${prime - 1})! ≡ −1 (mod ${prime})`, cx, cy + R + 42, {

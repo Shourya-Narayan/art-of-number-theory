@@ -9,10 +9,12 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { lazy, memo, Suspense, useRef, type CSSProperties, type RefObject } from 'react';
+import type { UnifiedSessionView } from '../engine/learningSession';
 import { rangeFillPercent } from '../engine/personalization';
 import { classifyHorizontalSwipe } from '../engine/touchGestures';
 import { useFloatingIsland, type FloatingIslandController } from '../hooks/useFloatingIsland';
 import type { FormulaChip } from '../types/proof';
+import { ChunkBoundary } from './ChunkBoundary';
 
 const LazyMathText = lazy(() =>
   import('./LazyMath').then((m) => ({ default: m.LazyMathText }))
@@ -29,6 +31,19 @@ export interface DockStepSummary {
   tag?: string;
 }
 
+export interface StoryDockGuidedSession {
+  remainingCount?: number;
+  needsResume?: boolean;
+  isNavigating?: boolean;
+  title: string;
+  activeIndex: number;
+  completedCount: number;
+  totalCount: number;
+  onNext: () => void;
+  onSkip: () => void;
+  onEnd: () => void;
+}
+
 interface StoryDockProps {
   badge: string;
   title: string;
@@ -43,6 +58,8 @@ interface StoryDockProps {
   practiceMode?: boolean;
   solutionRevealed?: boolean;
   revealAllSteps?: boolean;
+  sessionView?: UnifiedSessionView | null;
+  guidedSession?: StoryDockGuidedSession | null;
   islandController: FloatingIslandController;
   onToggleCollapse?: () => void;
   onSelectStep: (idx: number) => void;
@@ -74,6 +91,8 @@ export const StoryDock = memo(function StoryDock({
   practiceMode = false,
   solutionRevealed = true,
   revealAllSteps = true,
+  sessionView = null,
+  guidedSession = null,
   islandController,
   onToggleCollapse,
   onSelectStep,
@@ -86,11 +105,16 @@ export const StoryDock = memo(function StoryDock({
   onHoverTag,
 }: StoryDockProps) {
   const dockIsland = useFloatingIsland<HTMLElement>('dock', islandController);
-  const hideAllPracticeSpoilers = practiceMode && !solutionRevealed;
+  const hideAllPracticeSpoilers = sessionView
+    ? sessionView.hidePracticeSpoilers
+    : practiceMode && !solutionRevealed;
+  const isPracticeScaffold = sessionView
+    ? sessionView.showPracticeBannerInDock
+    : practiceMode;
   const visibleSteps =
     hideAllPracticeSpoilers
       ? []
-      : practiceMode && !revealAllSteps
+      : isPracticeScaffold && !revealAllSteps
         ? steps.slice(0, stepIdx + 1)
         : steps;
   const step = steps[stepIdx] || steps[0];
@@ -144,6 +168,52 @@ export const StoryDock = memo(function StoryDock({
         className={`play-progress ${!isPlaying ? 'idle' : ''}`}
       />
 
+      {!collapsed && guidedSession && (
+        <div
+          data-testid="dock-guided-session-bar"
+          className="flex items-center justify-between gap-2 text-[11px] flex-wrap pb-1.5 border-b border-[var(--island-border)]"
+        >
+          <span
+            className="font-semibold text-[var(--ink)] truncate min-w-0"
+            title={`${guidedSession.title} (${guidedSession.completedCount}/${guidedSession.totalCount} completed)`}
+          >
+            {guidedSession.title} · Item{' '}
+            {Math.min(guidedSession.activeIndex + 1, guidedSession.totalCount)}/
+            {guidedSession.totalCount}
+          </span>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              id="dockSessionNextBtn"
+              disabled={guidedSession.isNavigating}
+              onClick={guidedSession.onNext}
+              className="px-2 py-0.5 rounded-[6px] text-[11px] font-semibold cursor-pointer bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] hover:opacity-90 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
+            >
+              {guidedSession.isNavigating ? 'Opening…' : guidedSession.needsResume ? 'Resume'
+                : (guidedSession.remainingCount ?? guidedSession.totalCount - guidedSession.activeIndex) <= 1
+                  ? 'Finish' : 'Next'}
+            </button>
+            <button
+              type="button"
+              id="dockSessionSkipBtn"
+              disabled={guidedSession.isNavigating || guidedSession.needsResume}
+              onClick={guidedSession.onSkip}
+              className="px-2 py-0.5 rounded-[6px] text-[11px] font-medium cursor-pointer bg-[var(--chip-bg)] text-[var(--ink)] border border-[var(--chip-border)] hover:border-[var(--accent-border)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
+            >
+              Skip
+            </button>
+            <button
+              type="button"
+              id="dockSessionEndBtn"
+              onClick={guidedSession.onEnd}
+              className="px-2 py-0.5 rounded-[6px] text-[11px] font-medium cursor-pointer bg-transparent text-[var(--muted)] border border-[var(--chip-border)] hover:text-[var(--ink)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
+            >
+              End
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Single-row top bar: proof metadata + transport controls */}
       <div className="dock-top-row">
         <div className="proof-meta">
@@ -171,6 +241,14 @@ export const StoryDock = memo(function StoryDock({
                 <span className="hint-pill">
                   <Sparkles size={11} />
                   <span>{hint}</span>
+                </span>
+              )}
+              {sessionView && sessionView.showPracticeBannerInDock && (
+                <span
+                  data-testid="dock-session-phase"
+                  className="hidden sm:inline-flex items-center shrink-0 px-2 py-0.5 rounded-[6px] text-[11px] font-semibold whitespace-nowrap bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]"
+                >
+                  {sessionView.phaseStep}/{sessionView.phaseTotal} · {sessionView.phaseLabel}
                 </span>
               )}
             </>
@@ -310,9 +388,11 @@ export const StoryDock = memo(function StoryDock({
                   onClick={chip.tag ? () => onHoverTag(isSpot ? null : chip.tag!) : undefined}
                 >
                   {hasMath ? (
-                    <Suspense fallback={<span>{chip.text.replace(/\$/g, '')}</span>}>
-                      <LazyMathText text={chip.text} />
-                    </Suspense>
+                    <ChunkBoundary fallback={<span>{chip.text.replace(/\$/g, '')}</span>}>
+                      <Suspense fallback={<span>{chip.text.replace(/\$/g, '')}</span>}>
+                        <LazyMathText text={chip.text} />
+                      </Suspense>
+                    </ChunkBoundary>
                   ) : (
                     chip.text
                   )}
@@ -331,9 +411,11 @@ export const StoryDock = memo(function StoryDock({
                   : undefined
               }
             >
-              <Suspense fallback={<span>{step.fallbackLatex}</span>}>
-                <LazyMathBlock latex={step.fallbackLatex} inline />
-              </Suspense>
+              <ChunkBoundary fallback={<span>{step.fallbackLatex}</span>}>
+                <Suspense fallback={<span>{step.fallbackLatex}</span>}>
+                  <LazyMathBlock latex={step.fallbackLatex} inline />
+                </Suspense>
+              </ChunkBoundary>
             </span>
           ) : null}
         </div>

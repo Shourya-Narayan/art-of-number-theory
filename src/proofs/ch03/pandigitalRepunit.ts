@@ -1,5 +1,6 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computePandigitalBlocks } from '../../engine/math/models/ch03';
+import { drawPillBar } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   handLabel,
@@ -89,38 +90,24 @@ export const pandigitalRepunitProof: ProofModule = {
     const pan = computePandigitalBlocks(cfg.top, flipMask);
     const prog = easeOutCubic(t);
 
-    // Preset pills above
-    const pillW = 114;
-    const pillH = 24;
-    const rowW = PAIR_BASE_CONFIGS.length * pillW + (PAIR_BASE_CONFIGS.length - 1) * 6;
-    const pxStart = layout.leftCx - rowW / 2;
-    const presetY = layout.safeTop + 2;
-    PAIR_BASE_CONFIGS.forEach((pr, idx) => {
-      const bx = pxStart + idx * (pillW + 6);
-      const isCur = cfgIdx === idx;
-      roughRoundRect(ctx, bx, presetY, pillW, pillH, 8, {
-        fill: isCur ? pal.blueSoft : pal.cardBg,
-        stroke: isCur ? pal.blue : pal.cardBorder,
-        lw: isCur ? 2 : 1.2,
-        seed: 32210 + idx * 17,
-      });
-      handLabel(ctx, pr.label, bx + pillW / 2, presetY + pillH / 2, {
-        size: 11,
-        color: isCur ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { y: presetY, bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      PAIR_BASE_CONFIGS.map((pr, idx) => ({
         id: `pan-preset-${idx}`,
-        x: bx,
-        y: presetY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pr.label,
+        active: cfgIdx === idx,
+        tone: 'blue' as const,
         onClick: () => {
           setParam?.(idx);
           setExtra?.('flipMask', 0);
         },
-      });
-    });
+      })),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 114, pillH: 24, gap: 6, fontSize: 11, seedBase: 32210 }
+    );
+    const pillH = pillBot - presetY;
 
     // Band 1: 10-digit N = [X | Y] strip
     const stripW = Math.min(layout.leftW - 44, 460);

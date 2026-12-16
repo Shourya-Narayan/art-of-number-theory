@@ -1,3 +1,9 @@
+import {
+  computeStageBox,
+  createPlotFrame,
+  drawPillBar,
+  drawPlotGridAndAxes,
+} from '../../engine/canvasUi';
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeDirichletHyperbola } from '../../engine/math/models/ch07';
 import {
@@ -80,71 +86,84 @@ export const dirichletHyperbolaProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // N preset pills at top
-    const pillW = 64;
-    const gap = 8;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((HYPERBOLA_PRESETS.length * (pillW + gap)) - gap) / 2;
-    HYPERBOLA_PRESETS.forEach((nVal, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = N === nVal;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? pal.redSoft : pal.cardBg,
-        stroke: active ? pal.red : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 25010 + idx * 17,
-      });
-      handLabel(ctx, `N = ${nVal}`, bx + pillW / 2, pillY + 12, {
-        size: 13,
-        color: active ? pal.red : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      HYPERBOLA_PRESETS.map((nVal) => ({
         id: `hyp-n-${nVal}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
+        label: `N = ${nVal}`,
+        active: N === nVal,
+        tone: 'red',
         onClick: () => setParam?.(nVal),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 64, gap: 8, fontSize: 13, seedBase: 25010 }
+    );
 
     const maxAxis = N + 1;
-    const topSpace = pillY + 42;
-    const availH = Math.max(160, layout.safeBot - topSpace - 24);
-    const size = Math.min(layout.leftW - 96, availH - 22, 325);
-    const stepPx = size / maxAxis;
-    const ox = layout.leftCx - size / 2 + 8;
-    const oy = topSpace + (availH + size) / 2 - 4;
-    const toXY = (d: number, q: number): [number, number] => [ox + d * stepPx, oy - q * stepPx];
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 24,
+      bottomPad: 28,
+      sidePad: 48,
+      maxW: 325,
+      maxH: 325,
+      centerShiftX: 8,
+    });
+    const size = Math.min(stage.w, stage.h);
+    const frame = createPlotFrame(
+      {
+        x: stage.cx - size / 2,
+        y: stage.cy - size / 2,
+        w: size,
+        h: size,
+      },
+      { xMin: 0, xMax: maxAxis, yMin: 0, yMax: maxAxis }
+    );
+    const ox = frame.box.x;
+    const oy = frame.box.y + frame.box.h;
+    const tickStep = N <= 10 ? 2 : 5;
+    const ticks: number[] = [];
+    for (let v = tickStep; v <= N; v += tickStep) ticks.push(v);
 
-    roughLine(ctx, ox, oy, ox + size + 10, oy, { stroke: pal.ink, lw: 2, seed: 25100 });
-    roughLine(ctx, ox, oy, ox, oy - size - 10, { stroke: pal.ink, lw: 2, seed: 25110 });
-    handLabel(ctx, `d`, ox + size + 18, oy, { size: 19, color: pal.ink });
-    handLabel(ctx, `q`, ox, oy - size - 18, { size: 19, color: pal.ink });
+    drawPlotGridAndAxes(ctx, pal, frame, {
+      xTicks: ticks,
+      yTicks: ticks,
+      xAxisLabel: 'd',
+      yAxisLabel: 'q',
+      tickFontSize: size < 180 ? 10 : 12,
+      axisLabelFontSize: size < 180 ? 15 : 18,
+      axisOverhang: 6,
+      seedBase: 25100,
+    });
 
     if (stepIdx >= 1) {
-      const sqW = dir.s * stepPx;
-      roughRoundRect(ctx, ox, oy - sqW, sqW, sqW, 3, {
+      const [sx0, syS] = frame.toXY(0, dir.s);
+      const [sxS, sy0] = frame.toXY(dir.s, 0);
+      const sqW = sxS - sx0;
+      const sqH = sy0 - syS;
+      roughRoundRect(ctx, sx0, syS, sqW, sqH, 3, {
         fill: pal.goldSoft,
         stroke: pal.gold,
         lw: hoverTag === 'overlap' ? 3.2 : 2.3,
         alpha: stepIdx === 1 ? prog : 1,
         seed: 25200,
       });
-      hachureRect(ctx, ox + 2, oy - sqW + 2, sqW - 4, sqW - 4, {
+      hachureRect(ctx, sx0 + 2, syS + 2, sqW - 4, sqH - 4, {
         stroke: pal.gold,
         gap: 8,
         alpha: 0.35 * (stepIdx === 1 ? prog : 1),
         seed: 25210,
       });
-      handLabel(ctx, `s×s = ${dir.overlap}`, ox + sqW * 0.5, oy - sqW - 14, {
-        size: 16,
+      handLabel(ctx, `s×s = ${dir.overlap}`, sx0 + sqW * 0.5, syS - 14, {
+        size: size < 180 ? 13 : 16,
         color: pal.gold,
         halo: pal.halo,
       });
     }
 
-    roughLine(ctx, ox, oy, ox + size * 0.85, oy - size * 0.85, {
+    const [diagX1, diagY1] = frame.toXY(maxAxis * 0.85, maxAxis * 0.85);
+    roughLine(ctx, ox, oy, diagX1, diagY1, {
       stroke: pal.ghost,
       lw: 1.5,
       dash: [5, 5],
@@ -163,7 +182,7 @@ export const dirichletHyperbolaProof: ProofModule = {
       const dVal = 0.96 + (i / samples) * (maxD - 0.96);
       const qValH = N / dVal;
       if (qValH > maxAxis) continue;
-      const [hx, hy] = toXY(dVal, qValH);
+      const [hx, hy] = frame.toXY(dVal, qValH);
       if (!started) {
         ctx.moveTo(hx, hy);
         started = true;
@@ -174,10 +193,10 @@ export const dirichletHyperbolaProof: ProofModule = {
     ctx.stroke();
     ctx.restore();
 
-    const dotR = N > 18 ? 3.3 : 4.5;
+    const dotR = size < 180 ? (N > 16 ? 2.4 : 3.1) : N > 18 ? 3.3 : 4.5;
     for (let d = 1; d <= N; d++) {
       for (let q = 1; q <= Math.floor(N / d); q++) {
-        const [px, py] = toXY(d, q);
+        const [px, py] = frame.toXY(d, q);
         const inOverlap = d <= dir.s && q <= dir.s;
         const inLowerWing = d > dir.s;
         const col = stepIdx === 0 ? pal.blue : inOverlap ? pal.gold : inLowerWing ? pal.blue : pal.violet;
@@ -185,8 +204,9 @@ export const dirichletHyperbolaProof: ProofModule = {
       }
     }
 
-    handLabel(ctx, `d·q = ${N}`, ox + size * 0.64, oy - size * 0.25, {
-      size: 20,
+    const [lblX, lblY] = frame.toXY(maxAxis * 0.64, maxAxis * 0.25);
+    handLabel(ctx, `d·q = ${N}`, lblX, lblY, {
+      size: size < 180 ? 15 : 20,
       color: pal.red,
       halo: pal.halo,
     });

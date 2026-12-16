@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   build:
@@ -31,16 +31,28 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
 
+      - name: Cache Bun packages and Firebase emulators
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.bun/install/cache
+            ~/.cache/firebase/emulators
+          key: ${{ runner.os }}-bun-emulators-${{ hashFiles('package-lock.json', 'package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-emulators-
+
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Typecheck
-        run: bun run lint
+      - name: Run full verification gate (strict TS, hygiene, rules ESLint, docs & tests)
+        run: bun run check
 
-      - name: Run full test suite
-        run: bun run test
+      - name: Audit curriculum identity, taxonomy, and release migration
+        run: |
+          bun run ai:inspect -- --audit
+          bun run ai:compare
 
-      - name: Test progress against Firestore rules
+      - name: Test progress and learning events against Firestore rules
         run: bun run test:emulator
 
       - name: Verify root deployment
@@ -48,18 +60,16 @@ jobs:
           bun run build
           node scripts/verify-pwa.mjs /
 
-      - name: Build production bundle for GitHub Pages
+      - name: Build production bundle for GitHub Pages and strip PDFs
         env:
           VITE_BASE_PATH: /art-of-number-theory/
         run: |
           bun run build
-          node scripts/verify-pwa.mjs /art-of-number-theory/
-
-      - name: Strip uploaded PDFs from public Pages artifact
-        run: |
-          rm -rf dist/assets/aistudio
-          rmdir dist/assets 2>/dev/null || true
+          rm -rf dist/assets/aistudio dist/src/assets/aistudio
+          find dist -type f -iname '*.pdf' -delete
           test ! -d dist/assets/aistudio
+          test -z "$(find dist -type f -iname '*.pdf')"
+          node scripts/verify-pwa.mjs /art-of-number-theory/
           touch dist/.nojekyll
 
       - name: Upload Pages artifact

@@ -1,3 +1,4 @@
+import { computeGridLayout, drawCellGrid, drawPillBar } from '../../engine/canvasUi';
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeQrMirrorSymmetry } from '../../engine/math/models/ch09';
 import {
@@ -5,7 +6,6 @@ import {
   handLabel,
   roughCurvedArrow,
   roughLine,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -74,69 +74,64 @@ export const qrMirrorSymmetryProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Quick prime pills
-    const pillW = 62;
-    const gap = 8;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((MIRROR_PRIMES.length * (pillW + gap)) - gap) / 2;
-    MIRROR_PRIMES.forEach((pv, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = idx === pIdx;
-      const isMod1 = pv % 4 === 1;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? (isMod1 ? pal.greenSoft : pal.redSoft) : pal.cardBg,
-        stroke: active ? (isMod1 ? pal.green : pal.red) : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 37010 + idx * 17,
-      });
-      handLabel(ctx, `p = ${pv}`, bx + pillW / 2, pillY + 12, {
-        size: 13,
-        color: active ? (isMod1 ? pal.green : pal.red) : pal.muted,
-      });
-      registerRegion({
-        id: `qrmir-p-${pv}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
-        onClick: () => {
-          setParam?.(idx);
-          setExtra?.('focusK', 1);
-        },
-      });
-    });
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      MIRROR_PRIMES.map((pv, idx) => {
+        const isMod1 = pv % 4 === 1;
+        return {
+          id: `qrmir-p-${pv}`,
+          label: `p = ${pv}`,
+          active: idx === pIdx,
+          tone: isMod1 ? 'green' : 'red',
+          onClick: () => {
+            setParam?.(idx);
+            setExtra?.('focusK', 1);
+          },
+        };
+      }),
+      registerRegion,
+      { pillW: 62, gap: 8, fontSize: 13, seedBase: 37010 }
+    );
 
     const focusK = clamp(Math.round(Number(extra?.focusK ?? 1)), 1, p - 1);
     const count = p - 1;
-    const stripW = Math.min(layout.leftW - 30, 560);
-    const cellGap = count > 14 ? 2 : 4;
-    const cellW = (stripW - (count - 1) * cellGap) / count;
-    const cellH = 44;
-    const sx0 = layout.leftCx - stripW / 2;
-    const midY = layout.leftCy + 18;
+    const compact = layout.leftW < 340;
+    const grid = computeGridLayout(layout, 1, count, {
+      topY: pillBot + (compact ? 74 : 108),
+      bottomPad: 38,
+      sidePad: 15,
+      maxCellW: 52,
+      maxCellH: 46,
+      minCellW: 8,
+      minCellH: 36,
+      gapX: count > 14 ? 2 : 4,
+      centerShiftY: 18,
+    });
+    const midY = grid.gy;
+    const maxArchH = Math.max(48, Math.min(112, midY - pillBot - 18));
 
     // Vertical mirror axis at p/2
-    roughLine(ctx, layout.leftCx, midY - 124, layout.leftCx, midY + 72, {
+    roughLine(ctx, layout.leftCx, midY - maxArchH - 10, layout.leftCx, midY + grid.cellH + 22, {
       stroke: pal.violet,
       lw: 2,
       dash: [6, 5],
       seed: 37150,
     });
-    handLabel(ctx, `p/2 = ${(p / 2).toFixed(1)}`, layout.leftCx, midY + 86, {
-      size: 14,
+    handLabel(ctx, `p/2 = ${(p / 2).toFixed(1)}`, layout.leftCx, midY + grid.cellH + 34, {
+      size: compact ? 12 : 14,
       color: pal.violet,
       halo: pal.halo,
     });
-
-    const cellX = (k: number) => sx0 + (k - 1) * (cellW + cellGap);
 
     // Draw curved mirror arches pairing k <-> p - k
     if (stepIdx >= 1) {
       for (let k = 1; k <= mir.half; k++) {
         const opp = p - k;
-        const x1 = cellX(k) + cellW / 2;
-        const x2 = cellX(opp) + cellW / 2;
-        const archH = 26 + ((mir.half - k + 1) / mir.half) * 86;
+        const [x1] = grid.cellCenter(0, k - 1);
+        const [x2] = grid.cellCenter(0, opp - 1);
+        const archH = 22 + ((mir.half - k + 1) / mir.half) * (maxArchH - 24);
         const isFocusArch = k === focusK || opp === focusK;
         const col = mir.negOneIsQR ? pal.green : pal.red;
         const alpha = stepIdx === 1 ? prog * 0.45 : isFocusArch ? 1 : 0.42;
@@ -153,38 +148,36 @@ export const qrMirrorSymmetryProof: ProofModule = {
     }
 
     // Draw residue cells 1 .. p-1
-    mir.items.forEach((it, idx) => {
-      const cx = cellX(it.k);
-      const isFoc = it.k === focusK || it.mirror === focusK;
-      const col = it.isQR ? pal.green : pal.blue;
-      const fill = it.isQR ? pal.greenSoft : pal.cardBg;
-
-      roughRoundRect(ctx, cx, midY, cellW, cellH, 6, {
-        fill,
-        stroke: isFoc ? pal.violet : col,
-        lw: isFoc ? 3 : it.isQR ? 2.1 : 1.3,
-        doubleStroke: isFoc,
-        seed: 37400 + idx * 19,
-      });
-      handLabel(ctx, `${it.k}`, cx + cellW / 2, midY + 15, {
-        size: count > 14 ? 12 : 16,
-        color: pal.ink,
-      });
-      handLabel(ctx, it.isQR ? 'QR' : '−', cx + cellW / 2, midY + 33, {
-        size: count > 14 ? 9 : 11,
-        color: it.isQR ? pal.green : pal.muted,
-      });
-
-      registerRegion({
-        id: `qrmir-cell-${it.k}`,
-        x: cx,
-        y: midY,
-        w: cellW,
-        h: cellH,
-        cursor: 'pointer',
-        onClick: () => setExtra?.('focusK', it.k),
-      });
-    });
+    drawCellGrid(
+      ctx,
+      pal,
+      grid,
+      mir.items.map((it) => {
+        const isFoc = it.k === focusK || it.mirror === focusK;
+        return {
+          id: `qrmir-cell-${it.k}`,
+          row: 0,
+          col: it.k - 1,
+          label: `${it.k}`,
+          subLabel: it.isQR ? 'QR' : '−',
+          fill: it.isQR ? pal.greenSoft : pal.cardBg,
+          stroke: isFoc ? pal.violet : it.isQR ? pal.green : pal.blue,
+          labelColor: pal.ink,
+          subLabelColor: it.isQR ? pal.green : pal.muted,
+          active: isFoc,
+          lw: isFoc ? 3 : it.isQR ? 2.1 : 1.3,
+          onClick: () => setExtra?.('focusK', it.k),
+        };
+      }),
+      registerRegion,
+      {
+        inset: grid.cellW < 16 ? 0.5 : 1,
+        radius: 6,
+        fontSize: grid.cellW < 20 ? 10 : count > 14 ? 12 : 16,
+        subFontSize: grid.cellW < 20 ? 8 : count > 14 ? 9 : 11,
+        seedBase: 37400,
+      }
+    );
 
     const fItem = mir.items[focusK - 1];
     const summary: SummaryLine[] = [

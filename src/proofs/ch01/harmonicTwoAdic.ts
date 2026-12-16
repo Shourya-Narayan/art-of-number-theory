@@ -1,4 +1,5 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
+import { computeStageBox, drawPillBar } from '../../engine/canvasUi';
 import { computeHarmonicInterval } from '../../engine/math/models/ch01';
 import {
   dragHandle,
@@ -104,43 +105,36 @@ export const harmonicTwoAdicProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Preset pills at top
-    const pillW = 112;
-    const pillH = 24;
-    const rowW = HARM_PRESETS.length * pillW + (HARM_PRESETS.length - 1) * 8;
-    const pxStart = layout.leftCx - rowW / 2;
-    const presetY = layout.safeTop + 2;
-    HARM_PRESETS.forEach((pr, idx) => {
-      const bx = pxStart + idx * (pillW + 8);
-      const active = m === pr.m && n === pr.n;
-      roughRoundRect(ctx, bx, presetY, pillW, pillH, 8, {
-        fill: active ? pal.blueSoft : pal.cardBg,
-        stroke: active ? pal.blue : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 20050 + idx * 17,
-      });
-      handLabel(ctx, pr.label, bx + pillW / 2, presetY + pillH / 2, {
-        size: 12.5,
-        color: active ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      HARM_PRESETS.map((pr, idx) => ({
         id: `harm-preset-${idx}`,
-        x: bx,
-        y: presetY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pr.label,
+        active: m === pr.m && n === pr.n,
+        tone: 'blue',
         onClick: () => {
           setParam?.(pr.m);
           setExtra?.('n', pr.n);
         },
-      });
-    });
+      })),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 112, pillH: 24, gap: 8, fontSize: 12.5, seedBase: 20050, seedStep: 17 }
+    );
 
     // Bar chart skyline of v_2(j) across [m, m+n]
-    const chartW = Math.min(layout.leftW - 76, 520);
-    const chartH = Math.min(layout.safeH - 150, 240);
-    const chartX = layout.leftCx - chartW / 2;
-    const baseY = layout.leftCy + chartH / 2 + 12;
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 30,
+      bottomPad: 46,
+      sidePad: 30,
+      maxW: 520,
+      maxH: 240,
+    });
+    const chartW = stage.w;
+    const chartH = stage.h;
+    const chartX = stage.x;
+    const baseY = stage.bottom;
     const count = info.terms.length;
     const slotW = chartW / count;
     const barW = clamp(slotW * 0.62, 18, 52);

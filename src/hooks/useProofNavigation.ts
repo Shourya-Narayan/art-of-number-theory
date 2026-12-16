@@ -1,16 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CommandCenterTab } from '../components/Chapter12CommandCenter';
 import type { WhiteboardCanvasHandle } from '../components/WhiteboardCanvas';
 import {
   ALL_PROOF_ITEMS,
+  CATALOG_INDEX_BY_CONTENT_ID,
   CHAPTER_METAS,
   LIVE_PROOF_ITEMS,
   isCommandCenterItem,
   resolveProofItem,
 } from '../data/catalogIndex';
+import { getContentId } from '../data/contentIdentity';
 import { loadProof, prefetchProof, type ProofPosition } from '../data/loadProof';
 import type { LiveViewMode, ProofItemData, ProofSummary } from '../data/types';
-import { parseHash } from '../engine/mathUtils';
+import { parseHash } from '../engine/math/routing';
 import { isChunkLoadError, recoverFromChunkError } from '../lib/chunkRecovery';
 import {
   canGoBackNav,
@@ -44,6 +46,7 @@ export function getCommandCenterInitialTab(item: ProofItemData): CommandCenterTa
 
 interface UseProofNavigationOptions {
   initial: LoadedProof;
+  learnerKey?: string;
   canvasRef: React.RefObject<WhiteboardCanvasHandle | null>;
   currentHashRef: React.RefObject<string>;
   currentStepRef: React.RefObject<number>;
@@ -51,10 +54,13 @@ interface UseProofNavigationOptions {
   onStopPlayback: () => void;
   onCloseDrawer: () => void;
   onProofCommitted: (target: LoadedProof) => void;
+  onManualNavigation?: () => void;
+  loadItem?: typeof loadProof;
 }
 
 export function useProofNavigation({
   initial,
+  learnerKey,
   canvasRef,
   currentHashRef,
   currentStepRef,
@@ -62,6 +68,8 @@ export function useProofNavigation({
   onStopPlayback,
   onCloseDrawer,
   onProofCommitted,
+  onManualNavigation,
+  loadItem = loadProof,
 }: UseProofNavigationOptions) {
   const [loaded, setLoaded] = useState<LoadedProof>(initial);
   const { item: activeItem, renderer: liveModule } = loaded;
@@ -71,6 +79,20 @@ export function useProofNavigation({
 
   const navigationRevision = useRef(0);
   const pendingNavigationRef = useRef(false);
+  const ownerToken = useMemo(() => ({}), [learnerKey]);
+  const ownerRef = useRef(ownerToken);
+  const onManualNavigationRef = useRef(onManualNavigation);
+  onManualNavigationRef.current = onManualNavigation;
+
+  const mounted = useRef(false);
+  useLayoutEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      navigationRevision.current++;
+      pendingNavigationRef.current = false;
+    };
+  }, []);
 
   const [navHistory, setNavHistory] = useState<NavHistoryState>(() =>
     createNavHistory({
@@ -85,6 +107,20 @@ export function useProofNavigation({
   );
   const navHistoryRef = useRef<NavHistoryState>(navHistory);
   navHistoryRef.current = navHistory;
+
+  useLayoutEffect(() => {
+    if (ownerRef.current === ownerToken) return;
+    ownerRef.current = ownerToken;
+    navigationRevision.current++;
+    pendingNavigationRef.current = false;
+    const history = createNavHistory({
+      chapter: activeItem.chapter, id: activeItem.id, badge: activeItem.badge,
+      title: activeItem.title, stepIdx: 0, view: liveViewMode, solution: altSolIdx,
+    });
+    navHistoryRef.current = history;
+    setNavHistory(history);
+    setActiveChapterTab(activeItem.chapter);
+  }, [ownerToken, activeItem, liveViewMode, altSolIdx]);
 
   const isLiveItem = liveModule !== null;
   const isCommandCenter =
@@ -107,9 +143,7 @@ export function useProofNavigation({
 
   // Background idle prefetch of neighboring items so Prev/Next navigation is instant
   useEffect(() => {
-    const idx = ALL_PROOF_ITEMS.findIndex(
-      (p) => p.chapter === activeItem.chapter && p.id === activeItem.id
-    );
+    const idx = CATALOG_INDEX_BY_CONTENT_ID.get(getContentId(activeItem)) ?? -1;
     if (idx < 0) return;
     const nextItem = ALL_PROOF_ITEMS[(idx + 1) % ALL_PROOF_ITEMS.length];
     const prevItem = ALL_PROOF_ITEMS[(idx - 1 + ALL_PROOF_ITEMS.length) % ALL_PROOF_ITEMS.length];
@@ -138,27 +172,42 @@ export function useProofNavigation({
     async (
       entry: ProofSummary,
       nextStep = 0,
-      opts?: ProofPosition & { history?: NavHistoryState }
-    ) => {
+      opts?: ProofPosition & { history?: NavHistoryState; signal?: AbortSignal }
+    ): Promise<boolean> => {
+      const signal = opts?.signal;
+      if (!mounted.current || ownerRef.current !== ownerToken || signal?.aborted) return false;
+      // Manual navigation supersedes even a guided plan still loading its graph.
+      if (!signal) onManualNavigationRef.current?.();
       const revision = ++navigationRevision.current;
       pendingNavigationRef.current = true;
       onStopPlaybackRef.current();
 
+      const cancel = () => {
+        if (revision !== navigationRevision.current) return;
+        navigationRevision.current++;
+        pendingNavigationRef.current = false;
+      };
+      signal?.addEventListener('abort', cancel, { once: true });
       let target: LoadedProof;
       try {
-        target = await loadProof(entry, { ...opts, step: nextStep });
+        target = await loadItem(entry, { ...opts, step: nextStep });
+        if (target.item.chapter !== entry.chapter || target.item.id !== entry.id) {
+          throw new Error('The requested proof did not load');
+        }
       } catch (err) {
-        if (isChunkLoadError(err)) {
+        if (revision === navigationRevision.current && isChunkLoadError(err)) {
           void recoverFromChunkError(false);
         }
         if (revision === navigationRevision.current) {
           pendingNavigationRef.current = false;
-          window.history.replaceState(null, '', currentHashRef.current);
-          showToast(`Unable to load ${entry.badge}. Try again.`);
+          window.history?.replaceState(null, '', currentHashRef.current);
+          if (!signal) showToast(`Unable to load ${entry.badge}. Try again.`);
         }
-        return;
+        return false;
+      } finally {
+        signal?.removeEventListener('abort', cancel);
       }
-      if (revision !== navigationRevision.current) return;
+      if (revision !== navigationRevision.current || signal?.aborted) return false;
       pendingNavigationRef.current = false;
 
       const { item: nextItem, renderer: nextLiveMod, stepIdx: clampedS } = target;
@@ -195,8 +244,9 @@ export function useProofNavigation({
       setAltSolIdx(target.solution);
       setActiveChapterTab(nextItem.chapter);
       onProofCommittedRef.current(target);
+      return true;
     },
-    [canvasRef, currentHashRef, currentStepRef, showToast]
+    [canvasRef, currentHashRef, currentStepRef, showToast, ownerToken, loadItem]
   );
 
   const handleHistoryBack = useCallback(() => {
@@ -244,20 +294,16 @@ export function useProofNavigation({
   }, [switchToItem]);
 
   const handlePrevProof = useCallback(() => {
-    const idx = ALL_PROOF_ITEMS.findIndex(
-      (p) => p.chapter === activeItem.chapter && p.id === activeItem.id
-    );
+    const idx = CATALOG_INDEX_BY_CONTENT_ID.get(getContentId(activeItem)) ?? 0;
     const nextIdx = (idx - 1 + ALL_PROOF_ITEMS.length) % ALL_PROOF_ITEMS.length;
     void switchToItem(ALL_PROOF_ITEMS[nextIdx], 0);
-  }, [activeItem.chapter, activeItem.id, switchToItem]);
+  }, [activeItem, switchToItem]);
 
   const handleNextProof = useCallback(() => {
-    const idx = ALL_PROOF_ITEMS.findIndex(
-      (p) => p.chapter === activeItem.chapter && p.id === activeItem.id
-    );
+    const idx = CATALOG_INDEX_BY_CONTENT_ID.get(getContentId(activeItem)) ?? 0;
     const nextIdx = (idx + 1) % ALL_PROOF_ITEMS.length;
     void switchToItem(ALL_PROOF_ITEMS[nextIdx], 0);
-  }, [activeItem.chapter, activeItem.id, switchToItem]);
+  }, [activeItem, switchToItem]);
 
   const handleStepChapter = useCallback(
     (delta: number) => {

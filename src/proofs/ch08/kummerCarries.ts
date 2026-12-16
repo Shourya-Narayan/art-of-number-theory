@@ -1,3 +1,4 @@
+import { computeGridLayout, drawCellGrid, drawPillBar, type GridCellSpec } from '../../engine/canvasUi';
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeKummerCarries } from '../../engine/math/models/ch08';
 import {
@@ -78,111 +79,132 @@ export const kummerCarriesProof: ProofModule = {
     const kum = computeKummerCarries(100, k, p);
     const prog = easeOutCubic(t);
 
-    const pillW = 62;
-    const pillH = 24;
-    const pillY = layout.safeTop + 6;
-    const pillStartX = layout.leftCx - ((KUMMER_PRIMES.length * (pillW + 8)) - 8) / 2;
-    KUMMER_PRIMES.forEach((pv, idx) => {
-      const bx = pillStartX + idx * (pillW + 8);
-      const active = idx === pIdx;
-      roughRoundRect(ctx, bx, pillY, pillW, pillH, 8, {
-        fill: active ? pal.violetSoft : pal.cardBg,
-        stroke: active ? pal.violet : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 26020 + idx * 17,
-      });
-      handLabel(ctx, `p = ${pv}`, bx + pillW / 2, pillY + pillH / 2, {
-        size: 14,
-        color: active ? pal.violet : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      KUMMER_PRIMES.map((pv, idx) => ({
         id: `kum-prime-${pv}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: `p = ${pv}`,
+        active: idx === pIdx,
+        tone: 'violet',
         onClick: () => setExtra?.('primeIdx', idx),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 62, gap: 8, fontSize: 14, seedBase: 26020 }
+    );
 
     const cols = kum.digitsSum.length;
-    const cellW = clamp(Math.min((layout.leftW - 110) / cols, 56), 34, 56);
-    const totalW = cols * cellW;
-    const startX = layout.leftCx - totalW / 2 + 16;
-    const carryY = layout.leftCy - 72;
-    const row1Y = layout.leftCy - 24;
-    const row2Y = layout.leftCy + 20;
-    const sumY = layout.leftCy + 74;
+    const compact = layout.leftW < 340;
+    const grid = computeGridLayout(layout, 4, cols, {
+      topY: pillBot + 26,
+      bottomPad: 24,
+      sidePad: compact ? 36 : 56,
+      centerShiftX: compact ? 18 : 16,
+      minCellW: compact ? 18 : 32,
+      maxCellW: 52,
+      minCellH: compact ? 26 : 32,
+      maxCellH: 40,
+      gapX: compact ? 4 : 8,
+      gapY: compact ? 10 : 14,
+    });
 
-    handLabel(ctx, `carry`, startX - 18, carryY, { size: 15, color: pal.red, align: 'right' });
-    handLabel(ctx, `${k} =`, startX - 18, row1Y, { size: 17, color: pal.blue, align: 'right' });
-    handLabel(ctx, `+ ${100 - k} =`, startX - 18, row2Y, { size: 17, color: pal.violet, align: 'right' });
-    handLabel(ctx, `100 =`, startX - 18, sumY, { size: 17, color: pal.green, align: 'right' });
+    const carryY = grid.cellCenter(0, 0)[1];
+    const row1Y = grid.cellCenter(1, 0)[1];
+    const row2Y = grid.cellCenter(2, 0)[1];
+    const sumY = grid.cellCenter(3, 0)[1];
+    const rowLblSz = compact ? 12 : 17;
 
-    roughRoundRect(ctx, startX - 6, row2Y + 24, totalW + 12, 3, 2, {
+    handLabel(ctx, `carry`, grid.gx - 12, carryY, { size: compact ? 11 : 15, color: pal.red, align: 'right' });
+    handLabel(ctx, `${k} =`, grid.gx - 12, row1Y, { size: rowLblSz, color: pal.blue, align: 'right' });
+    handLabel(ctx, `+ ${100 - k} =`, grid.gx - 12, row2Y, { size: rowLblSz, color: pal.violet, align: 'right' });
+    handLabel(ctx, `100 =`, grid.gx - 12, sumY, { size: rowLblSz, color: pal.green, align: 'right' });
+
+    const barY = (row2Y + sumY) / 2 - 1.5;
+    roughRoundRect(ctx, grid.gx - 4, barY, grid.totalW + 8, 3, 2, {
       fill: pal.ink,
       stroke: pal.ink,
       lw: 1,
       seed: 26100,
     });
 
+    const cells: GridCellSpec[] = [];
     for (let pos = 0; pos < cols; pos++) {
       const colIdx = cols - 1 - pos;
-      const cx = startX + colIdx * cellW + cellW / 2;
+      const [cx] = grid.cellCenter(0, colIdx);
       const dA = kum.digitsK[pos];
       const dB = kum.digitsRest[pos];
       const dS = kum.digitsSum[pos];
       const carryOut = kum.carries[pos];
       const carryIn = pos > 0 ? kum.carries[pos - 1] : 0;
 
-      handLabel(ctx, `${p}^${pos}`, cx, carryY - 28, { size: 13, color: pal.muted });
+      handLabel(ctx, `${p}^${pos}`, cx, grid.gy - 14, { size: compact ? 10 : 13, color: pal.muted });
 
       if (stepIdx >= 1 && carryIn === 1) {
         const rev = stepIdx === 1 ? clamp(prog * cols - (pos - 1) * 0.7, 0, 1) : 1;
-        roughRoundRect(ctx, cx - 14, carryY - 14, 28, 28, 7, {
-          fill: pal.redSoft,
-          stroke: pal.red,
+        cells.push({
+          id: `kum-carry-${pos}`,
+          row: 0,
+          col: colIdx,
+          label: `+1`,
+          tone: 'red',
           lw: hoverTag === 'carries' ? 3 : 2,
           alpha: rev,
-          seed: 26200 + pos * 19,
         });
-        handLabel(ctx, `+1`, cx, carryY, { size: 15, color: pal.red, alpha: rev });
       }
 
-      roughRoundRect(ctx, cx - 16, row1Y - 16, 32, 32, 6, {
-        fill: pal.blueSoft,
-        stroke: pal.blue,
-        lw: 1.6,
-        seed: 26300 + pos * 11,
-      });
-      handLabel(ctx, `${dA}`, cx, row1Y, { size: 19, color: pal.ink });
+      cells.push(
+        {
+          id: `kum-a-${pos}`,
+          row: 1,
+          col: colIdx,
+          label: `${dA}`,
+          tone: 'blue',
+          labelColor: pal.ink,
+          lw: 1.6,
+        },
+        {
+          id: `kum-b-${pos}`,
+          row: 2,
+          col: colIdx,
+          label: `${dB}`,
+          tone: 'violet',
+          labelColor: pal.ink,
+          lw: 1.6,
+        },
+        {
+          id: `kum-s-${pos}`,
+          row: 3,
+          col: colIdx,
+          label: `${dS}`,
+          tone: carryOut && stepIdx >= 1 ? 'gold' : 'green',
+          labelColor: pal.ink,
+          lw: carryOut && stepIdx >= 1 ? 2.4 : 1.7,
+        }
+      );
+    }
 
-      roughRoundRect(ctx, cx - 16, row2Y - 16, 32, 32, 6, {
-        fill: pal.violetSoft,
-        stroke: pal.violet,
-        lw: 1.6,
-        seed: 26400 + pos * 13,
-      });
-      handLabel(ctx, `${dB}`, cx, row2Y, { size: 19, color: pal.ink });
+    drawCellGrid(ctx, pal, grid, cells, registerRegion, {
+      inset: 2,
+      radius: 6,
+      fontSize: compact ? 14 : 19,
+      seedBase: 26300,
+    });
 
-      roughRoundRect(ctx, cx - 16, sumY - 16, 32, 32, 6, {
-        fill: carryOut && stepIdx >= 1 ? pal.goldSoft : pal.greenSoft,
-        stroke: carryOut && stepIdx >= 1 ? pal.gold : pal.green,
-        lw: carryOut && stepIdx >= 1 ? 2.4 : 1.7,
-        seed: 26500 + pos * 17,
-      });
-      handLabel(ctx, `${dS}`, cx, sumY, { size: 19, color: pal.ink });
-
-      if (stepIdx >= 1 && carryOut === 1 && colIdx > 0) {
-        const nextCx = startX + (colIdx - 1) * cellW + cellW / 2;
-        roughArrow(ctx, cx - 6, row1Y - 18, nextCx + 10, carryY + 12, {
-          stroke: pal.red,
-          lw: 1.8,
-          headSize: 6,
-          alpha: stepIdx === 1 ? prog : 0.9,
-          seed: 26600 + pos * 23,
-        });
+    if (stepIdx >= 1) {
+      for (let pos = 0; pos < cols; pos++) {
+        const colIdx = cols - 1 - pos;
+        if (kum.carries[pos] === 1 && colIdx > 0) {
+          const [cx] = grid.cellCenter(1, colIdx);
+          const [nextCx] = grid.cellCenter(0, colIdx - 1);
+          roughArrow(ctx, cx - 4, row1Y - grid.cellH * 0.45, nextCx + 8, carryY + grid.cellH * 0.35, {
+            stroke: pal.red,
+            lw: 1.8,
+            headSize: 6,
+            alpha: stepIdx === 1 ? prog : 0.9,
+            seed: 26600 + pos * 23,
+          });
+        }
       }
     }
 

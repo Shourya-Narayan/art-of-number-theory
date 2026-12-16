@@ -1,4 +1,10 @@
 import { clamp, easeOutCubic, lerp } from '../../engine/math/core';
+import {
+  computeStageBox,
+  createPlotFrame,
+  drawLegendRow,
+  drawPlotGridAndAxes,
+} from '../../engine/canvasUi';
 import { computeLatticeTriangleCount } from '../../engine/math/models/ch01';
 import {
   dotPoint,
@@ -7,7 +13,6 @@ import {
   hachureRect,
   handLabel,
   highlighterStroke,
-  roughArrow,
   roughCircle,
   roughCurvedArrow,
   roughLine,
@@ -116,21 +121,25 @@ export const latticeTriangleProof: ProofModule = {
     }
 
     // Coordinate grid sizing centered neatly in the left panel
-    const padL = 56;
-    const padR = 42;
-    const padT = 54;
-    const padB = 58;
-    const availW = Math.max(170, layout.leftW - padL - padR);
-    const availH = Math.max(145, layout.safeH - padT - padB);
-    const cell = clamp(Math.min(availW / b, availH / a), 22, 64);
+    const stage = computeStageBox(layout, {
+      topY: layout.safeTop + 44,
+      bottomPad: 52,
+      sidePad: 42,
+      centerShiftX: 6,
+    });
+    const cell = clamp(Math.min(stage.w / b, stage.h / a), 20, 64);
     const boxW = b * cell;
     const boxH = a * cell;
-    const x0 = layout.leftCx - boxW / 2 + 6;
-    const y0 = layout.leftCy + boxH / 2 + 4;
+    const x0 = stage.cx - boxW / 2;
+    const topY = stage.cy - boxH / 2;
+    const frame = createPlotFrame(
+      { x: x0, y: topY, w: boxW, h: boxH },
+      { xMin: 0, xMax: b, yMin: 0, yMax: a }
+    );
 
-    const toS = (gx: number, gy: number): [number, number] => [x0 + gx * cell, y0 - gy * cell];
+    const toS = frame.toXY;
     const [oX, oY] = toS(0, 0);
-    const [topX, topY] = toS(0, a);
+    const [topX] = toS(0, a);
     const [rightX, rightY] = toS(b, 0);
     const [cornerX, cornerY] = toS(b, a);
     const [midX, midY] = toS(b / 2, a / 2);
@@ -172,29 +181,21 @@ export const latticeTriangleProof: ProofModule = {
       ctx.restore();
     }
 
-    // Interior lattice grid lines
-    for (let gx = 1; gx < b; gx++) {
-      const [lx] = toS(gx, 0);
-      roughLine(ctx, lx, topY, lx, oY, {
-        stroke: pal.ghost,
-        lw: 1,
-        dash: [3, 4],
-        rough: 0.4,
-        doubleStroke: false,
-        seed: 17200 + gx * 7,
-      });
-    }
-    for (let gy = 1; gy < a; gy++) {
-      const [, ly] = toS(0, gy);
-      roughLine(ctx, oX, ly, rightX, ly, {
-        stroke: pal.ghost,
-        lw: 1,
-        dash: [3, 4],
-        rough: 0.4,
-        doubleStroke: false,
-        seed: 17300 + gy * 7,
-      });
-    }
+    // Interior lattice grid, coordinate axes, and ticks via PlotFrame helper
+    const xTicks = Array.from({ length: b + 1 }, (_, gx) => gx);
+    const yTicks = Array.from({ length: a }, (_, gy) => gy + 1);
+    drawPlotGridAndAxes(ctx, pal, frame, {
+      xTicks,
+      yTicks,
+      xAxisLabel: 'x',
+      yAxisLabel: 'y',
+      axisLw: 1.8,
+      headSize: 7,
+      axisOverhang: 10,
+      tickFontSize: 13,
+      axisLabelFontSize: 17,
+      seedBase: 17200,
+    });
 
     // Outer rectangle [0, b] x [0, a]
     roughRoundRect(ctx, x0, topY, boxW, boxH, 2, {
@@ -203,39 +204,6 @@ export const latticeTriangleProof: ProofModule = {
       lw: hoverTag === 'rect' ? 2.8 : 2,
       seed: 17400,
     });
-
-    // Coordinate axes arrows extending slightly past box
-    roughArrow(ctx, oX - 6, oY, rightX + 22, oY, {
-      stroke: pal.ink,
-      lw: 1.8,
-      headSize: 7,
-      seed: 17410,
-    });
-    roughArrow(ctx, oX, oY + 6, oX, topY - 22, {
-      stroke: pal.ink,
-      lw: 1.8,
-      headSize: 7,
-      seed: 17411,
-    });
-    handLabel(ctx, 'x', rightX + 26, oY + 1, { size: 17, color: pal.ink, align: 'left' });
-    handLabel(ctx, 'y', oX - 2, topY - 32, { size: 17, color: pal.ink });
-
-    // Axis ticks (0..b and 1..a)
-    for (let gx = 0; gx <= b; gx++) {
-      const [tx] = toS(gx, 0);
-      handLabel(ctx, `${gx}`, tx, oY + 16, {
-        size: gx === b ? 16 : 13,
-        color: gx === b ? pal.blue : pal.muted,
-      });
-    }
-    for (let gy = 1; gy <= a; gy++) {
-      const [, ty] = toS(0, gy);
-      handLabel(ctx, `${gy}`, oX - 14, ty, {
-        size: gy === a ? 16 : 13,
-        color: gy === a ? pal.blue : pal.muted,
-        align: 'right',
-      });
-    }
 
     // Inner open rectangle dashed frame [1, b-1] x [1, a-1] highlighted on Step 1+
     if (stepIdx >= 1 && b >= 2 && a >= 2) {
@@ -407,12 +375,13 @@ export const latticeTriangleProof: ProofModule = {
 
       // Register clickable region on every interior point
       if (setExtra) {
+        const hitDia = Math.min(Math.max(22, cell * 0.65), Math.max(8, cell * 0.96));
         registerRegion({
           id: `lat-${pt.x}-${pt.y}`,
           x: px,
           y: py,
-          w: Math.max(22, cell * 0.65),
-          h: Math.max(22, cell * 0.65),
+          w: hitDia,
+          h: hitDia,
           shape: 'circle',
           cursor: 'pointer',
           onClick: () => {
@@ -550,22 +519,18 @@ export const latticeTriangleProof: ProofModule = {
     }
 
     // Bottom color-coded visual legend directly under x-axis ticks
-    const legY = oY + 38;
-    const legCx = x0 + boxW / 2;
-    const legItems: Array<{ color: string; label: string; offset: number }> = [
-      { color: pal.green, label: `${info.belowCount} below`, offset: -94 },
-      { color: pal.gold, label: `${info.onLineCount} on line`, offset: 0 },
-      { color: pal.red, label: `${info.aboveCount} above`, offset: 96 },
-    ];
-    for (const li of legItems) {
-      dotPoint(ctx, legCx + li.offset - 34, legY, 4.5, li.color, pal.bg, 1.3);
-      handLabel(ctx, li.label, legCx + li.offset - 25, legY, {
-        size: 15,
-        color: pal.muted,
-        halo: pal.halo,
-        align: 'left',
-      });
-    }
+    drawLegendRow(
+      ctx,
+      pal,
+      [
+        { label: `${info.belowCount} below`, tone: 'green' },
+        { label: `${info.onLineCount} on line`, tone: 'gold' },
+        { label: `${info.aboveCount} above`, tone: 'red' },
+      ],
+      x0 + boxW / 2,
+      oY + 38,
+      { fontSize: 15, maxWidth: Math.max(180, layout.leftW - 28), seedBase: 17930 }
+    );
 
     // Interactive corner drag handle at (b, a) to resize BOTH b (x) and a (y) directly!
     dragHandle(ctx, cornerX, cornerY, pal, `(${b}, ${a})`, hoverTag === 'rect');
@@ -576,7 +541,7 @@ export const latticeTriangleProof: ProofModule = {
       radius: 22,
       onDrag: (nx, ny, _lay, setParam, setEx) => {
         const nextB = clamp(Math.round((nx - x0) / cell), 2, 10);
-        const nextA = clamp(Math.round((y0 - ny) / cell), 2, 9);
+        const nextA = clamp(Math.round((oY - ny) / cell), 2, 9);
         setParam(nextB);
         setEx('a', nextA);
       },

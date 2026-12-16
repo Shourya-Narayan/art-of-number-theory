@@ -1,4 +1,11 @@
 import { clamp, easeOutCubic, lerp } from '../../engine/math/core';
+import {
+  computeStageBox,
+  createPlotFrame,
+  drawNumberLine,
+  drawPillBar,
+  drawPlotGridAndAxes,
+} from '../../engine/canvasUi';
 import { gcd } from '../../engine/math/numberTheory';
 import { computeLinearDiophantineLattice } from '../../engine/math/models/ch01';
 import {
@@ -128,46 +135,45 @@ export const linearDiophantineProof: ProofModule = {
     const lat = computeLinearDiophantineLattice(aCoef, bCoef, c);
     const prog = easeOutCubic(t);
 
+    // Clickable equation mode toggle pills: (3,5) vs (6,9) vs (4,7)
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      DIO_MODES.map((m) => ({
+        id: `dio-mode-${m.id}`,
+        label: m.label,
+        active: activeModeId === m.id,
+        tone: 'blue',
+        onClick: () => setExtra?.('eqMode', m.id),
+      })),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 108, pillH: 24, gap: 8, fontSize: 12.5, seedBase: 15080, seedStep: 17 }
+    );
+
     // Fixed coordinate frame x ∈ [-6, 22], y ∈ [-3, 14] so c ∈ [15..58] fits cleanly
     const xMin = -6;
     const xMax = 22;
     const yMin = -3;
     const yMax = 14;
-    const plotW = Math.min(layout.leftW - 76, 510);
-    const plotH = Math.min(layout.safeH - 84, 340);
-    const px0 = layout.leftCx - plotW / 2 + 12;
-    const py0 = layout.leftCy - plotH / 2 + 6;
-
-    const toXY = (x: number, y: number): [number, number] => [
-      px0 + ((x - xMin) / (xMax - xMin)) * plotW,
-      py0 + ((yMax - y) / (yMax - yMin)) * plotH,
-    ];
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 16,
+      bottomPad: 46,
+      sidePad: 30,
+      maxW: 510,
+      maxH: 330,
+      centerShiftX: 10,
+    });
+    const frame = createPlotFrame(stage, { xMin, xMax, yMin, yMax });
+    const toXY = frame.toXY;
+    const px0 = frame.box.x;
+    const py0 = frame.box.y;
+    const plotW = frame.box.w;
+    const plotH = frame.box.h;
 
     const [ox, oy] = toXY(0, 0);
     const [xRight] = toXY(xMax, 0);
     const [, yTop] = toXY(0, yMax);
-
-    // Subtle integer grid
-    for (let gx = -4; gx <= 20; gx += 4) {
-      const [sx] = toXY(gx, 0);
-      roughLine(ctx, sx, py0, sx, py0 + plotH, {
-        stroke: pal.ghost,
-        lw: 0.9,
-        dash: [3, 5],
-        alpha: 0.55,
-        seed: 15000 + gx * 7,
-      });
-    }
-    for (let gy = -2; gy <= 12; gy += 2) {
-      const [, sy] = toXY(0, gy);
-      roughLine(ctx, px0, sy, px0 + plotW, sy, {
-        stroke: pal.ghost,
-        lw: 0.9,
-        dash: [3, 5],
-        alpha: 0.55,
-        seed: 15100 + gy * 7,
-      });
-    }
 
     // Shaded Nonnegative Quadrant (x >= 0, y >= 0)
     if (stepIdx >= 2) {
@@ -198,49 +204,18 @@ export const linearDiophantineProof: ProofModule = {
       });
     }
 
-    // Coordinate Axes
-    roughArrow(ctx, px0 - 6, oy, xRight + 10, oy, { stroke: pal.ink, lw: 2.1, headSize: 8, seed: 15250 });
-    roughArrow(ctx, ox, py0 + plotH + 6, ox, yTop - 10, { stroke: pal.ink, lw: 2.1, headSize: 8, seed: 15260 });
-    handLabel(ctx, `x`, xRight + 18, oy, { size: 19, color: pal.ink });
-    handLabel(ctx, `y`, ox, yTop - 18, { size: 19, color: pal.ink });
-
-    // Axis ticks
-    for (let gx = -4; gx <= 20; gx += 4) {
-      if (gx === 0) continue;
-      const [sx] = toXY(gx, 0);
-      handLabel(ctx, `${gx}`, sx, oy + 16, { size: 14, color: pal.muted, halo: pal.halo });
-    }
-    for (let gy = 2; gy <= 12; gy += 2) {
-      const [, sy] = toXY(0, gy);
-      handLabel(ctx, `${gy}`, ox - 14, sy, { size: 14, color: pal.muted, halo: pal.halo, align: 'right' });
-    }
-
-    // Clickable equation mode toggle pills: (3,5) vs (6,9) vs (4,7)
-    const pillW = 108;
-    const pillH = 24;
-    const pillY = Math.max(layout.safeTop + 2, py0 - 30);
-    DIO_MODES.forEach((m, idx) => {
-      const bx = px0 + idx * (pillW + 8);
-      const active = activeModeId === m.id;
-      roughRoundRect(ctx, bx, pillY, pillW, pillH, 8, {
-        fill: active ? pal.blueSoft : pal.cardBg,
-        stroke: active ? pal.blue : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 15080 + idx * 17,
-      });
-      handLabel(ctx, m.label, bx + pillW / 2, pillY + pillH / 2, {
-        size: 12.5,
-        color: active ? pal.blue : pal.muted,
-      });
-      registerRegion({
-        id: `dio-mode-${m.id}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
-        onClick: () => setExtra?.('eqMode', m.id),
-      });
+    // Grid, coordinate axes, and ticks via PlotFrame helper
+    drawPlotGridAndAxes(ctx, pal, frame, {
+      xTicks: [-4, 0, 4, 8, 12, 16, 20],
+      yTicks: [-2, 0, 2, 4, 6, 8, 10, 12],
+      xAxisLabel: 'x',
+      yAxisLabel: 'y',
+      axisLw: 2.1,
+      headSize: 8,
+      axisOverhang: 10,
+      tickFontSize: 13.5,
+      axisLabelFontSize: 18.5,
+      seedBase: 15000,
     });
 
     // Clip line aCoef*x + bCoef*y = c to viewport
@@ -351,7 +326,7 @@ export const linearDiophantineProof: ProofModule = {
     if (stepIdx >= 2 && lat.solvable) {
       const barY = py0 + plotH + 22;
       const barX0 = px0 + 62;
-      const barW = Math.max(180, plotW - 92);
+      const barW = Math.max(150, plotW - 86);
       const ap = aCoef / lat.d;
       const bp = bCoef / lat.d;
       const tLow = -lat.x0 / bp;
@@ -360,8 +335,6 @@ export const linearDiophantineProof: ProofModule = {
       const tSpanMax = Math.max(2.6, Math.ceil(tHigh + 0.6));
       const toT = (tv: number) => barX0 + ((tv - tSpanMin) / (tSpanMax - tSpanMin)) * barW;
 
-      handLabel(ctx, `t-window:`, px0 + 54, barY, { size: 13.5, color: pal.muted, align: 'right' });
-      roughLine(ctx, barX0, barY, barX0 + barW, barY, { stroke: pal.ghost, lw: 1.8, seed: 15810 });
       const lxA = toT(tLow);
       const lxB = toT(tHigh);
       roughRoundRect(ctx, lxA, barY - 6, Math.max(4, lxB - lxA), 12, 4, {
@@ -370,12 +343,36 @@ export const linearDiophantineProof: ProofModule = {
         lw: hoverTag === 'count' ? 2.6 : 1.7,
         seed: 15820,
       });
-      for (let ti = 0; ti <= Math.ceil(tSpanMax); ti++) {
-        const tx = toT(ti);
+
+      const intMarks = Array.from({ length: Math.ceil(tSpanMax) + 1 }, (_, ti) => {
         const inside = ti >= tLow - 1e-9 && ti <= tHigh + 1e-9;
-        dotPoint(ctx, tx, barY, inside ? 4.8 : 3.2, inside ? pal.green : pal.ghost, pal.bg, 1.3);
-        handLabel(ctx, `${ti}`, tx, barY + 14, { size: 12, color: inside ? pal.green : pal.muted });
-      }
+        return {
+          value: ti,
+          label: `${ti}`,
+          labelPosition: 'below' as const,
+          color: inside ? pal.green : pal.ghost,
+          radius: inside ? 4.8 : 3.2,
+          style: 'dot' as const,
+        };
+      });
+      drawNumberLine(
+        ctx,
+        pal,
+        registerRegion,
+        {
+          x: barX0,
+          y: barY,
+          w: barW,
+          min: tSpanMin,
+          max: tSpanMax,
+          trackLabel: 't-window:',
+          stroke: pal.muted,
+          lw: 1.6,
+          labelFontSize: 13,
+          seedBase: 15810,
+        },
+        intMarks
+      );
     }
 
     // Draggable handle on the x-intercept / mid-segment to slide c directly

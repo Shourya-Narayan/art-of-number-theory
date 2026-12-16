@@ -1,3 +1,4 @@
+import { computeGridLayout, drawCellGrid, drawPillBar, type GridCellSpec } from '../../engine/canvasUi';
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeGaussQrLemma } from '../../engine/math/models/ch09';
 import {
@@ -6,7 +7,6 @@ import {
   roughArrow,
   roughCurvedArrow,
   roughLine,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -75,106 +75,108 @@ export const gaussQrLemmaProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Preset pills
-    const pillW = 76;
-    const gap = 8;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((GAUSS_LEMMA_PRESETS.length * (pillW + gap)) - gap) / 2;
-    GAUSS_LEMMA_PRESETS.forEach((item, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = idx === pIdx;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? pal.violetSoft : pal.cardBg,
-        stroke: active ? pal.violet : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 38010 + idx * 17,
-      });
-      handLabel(ctx, item.label, bx + pillW / 2, pillY + 12, {
-        size: 13,
-        color: active ? pal.violet : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      GAUSS_LEMMA_PRESETS.map((item, idx) => ({
         id: `gausslem-preset-${idx}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
+        label: item.label,
+        active: idx === pIdx,
+        tone: 'violet',
         onClick: () => setParam?.(idx),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 76, gap: 8, fontSize: 13, seedBase: 38010 }
+    );
 
     // Two rows: top = domain {1..m}, bottom = full residue line {1..p-1} split at p/2
-    const stripW = Math.min(layout.leftW - 36, 540);
     const countAll = pr.p - 1;
-    const gapC = 4;
-    const boxW = (stripW - (countAll - 1) * gapC) / countAll;
-    const boxH = 40;
-    const rx0 = layout.leftCx - stripW / 2;
+    const compact = layout.leftW < 340;
+    const grid = computeGridLayout(layout, 2, countAll, {
+      topY: pillBot + 26,
+      bottomPad: compact ? 64 : 84,
+      sidePad: 18,
+      maxCellW: 44,
+      maxCellH: 40,
+      minCellW: 8,
+      minCellH: 28,
+      gapX: countAll > 10 || compact ? 3 : 4,
+      gapY: layout.safeH < 320 ? 58 : 88,
+    });
+    const topRowY = grid.gy;
+    const botRowY = grid.gy + grid.cellH + grid.gapY;
+    const boxH = grid.cellH;
+    const rx0 = grid.gx;
 
-    const topRowY = pillY + 62;
-    const botRowY = layout.leftCy + 56;
-    const boxX = (k: number) => rx0 + (k - 1) * (boxW + gapC);
-
-    handLabel(ctx, `Start {1 .. ${g.m}}`, rx0, topRowY - 18, { size: 14, color: pal.blue, align: 'left' });
-    handLabel(ctx, `Full residues {1 .. ${countAll}} split at p/2 = ${(pr.p / 2).toFixed(1)}`, rx0, botRowY - 18, {
-      size: 14,
+    handLabel(ctx, `Start {1 .. ${g.m}}`, rx0, topRowY - 16, {
+      size: compact ? 11 : 14,
+      color: pal.blue,
+      align: 'left',
+    });
+    handLabel(ctx, `Full residues {1 .. ${countAll}} split at p/2 = ${(pr.p / 2).toFixed(1)}`, rx0, botRowY - 16, {
+      size: compact ? 11 : 14,
       color: pal.muted,
       align: 'left',
     });
 
     // Midpoint divider between m and m + 1
-    const midDividerX = rx0 + g.m * (boxW + gapC) - gapC / 2;
-    roughLine(ctx, midDividerX, botRowY - 26, midDividerX, botRowY + boxH + 62, {
+    const midDividerX = (grid.cellCenter(1, g.m - 1)[0] + grid.cellCenter(1, g.m)[0]) / 2;
+    const maxArchSpace = Math.max(24, layout.safeBot - (botRowY + boxH) - 18);
+    roughLine(ctx, midDividerX, botRowY - 22, midDividerX, botRowY + boxH + Math.min(62, maxArchSpace), {
       stroke: pal.red,
       lw: 2,
       dash: [5, 5],
       seed: 38150,
     });
-    handLabel(ctx, `p/2 mirror`, midDividerX, botRowY + boxH + 74, {
-      size: 13,
+    handLabel(ctx, `p/2 mirror`, midDividerX, botRowY + boxH + Math.min(72, maxArchSpace + 8), {
+      size: compact ? 11 : 13,
       color: pal.red,
       halo: pal.halo,
     });
 
-    // Draw top source boxes j in 1..m (left side aligned cleanly)
+    // Build top source boxes 1..m and bottom residue boxes 1..p-1
+    const cells: GridCellSpec[] = [];
     for (let j = 1; j <= g.m; j++) {
-      const cx = boxX(j);
-      roughRoundRect(ctx, cx, topRowY, boxW, boxH, 6, {
-        fill: pal.blueSoft,
-        stroke: pal.blue,
+      cells.push({
+        id: `gausslem-src-${j}`,
+        row: 0,
+        col: j - 1,
+        label: `${j}`,
+        tone: 'blue',
+        labelColor: pal.ink,
         lw: 1.8,
-        seed: 38200 + j * 13,
       });
-      handLabel(ctx, `${j}`, cx + boxW / 2, topRowY + boxH / 2, { size: 16, color: pal.ink });
     }
 
-    // Draw bottom residue boxes 1..p-1
     const hitResidues = new Set(g.entries.map((e) => e.productModP));
     for (let r = 1; r <= countAll; r++) {
-      const cx = boxX(r);
       const isHit = hitResidues.has(r);
       const isUpper = r > g.m;
-      const col = isHit ? (isUpper ? pal.red : pal.green) : pal.ghost;
-      const fill = isHit ? (isUpper ? pal.redSoft : pal.greenSoft) : pal.cardBg;
-
-      roughRoundRect(ctx, cx, botRowY, boxW, boxH, 6, {
-        fill,
-        stroke: col,
+      cells.push({
+        id: `gausslem-res-${r}`,
+        row: 1,
+        col: r - 1,
+        label: `${r}`,
+        fill: isHit ? (isUpper ? pal.redSoft : pal.greenSoft) : pal.cardBg,
+        stroke: isHit ? (isUpper ? pal.red : pal.green) : pal.ghost,
+        labelColor: isHit ? pal.ink : pal.muted,
         lw: isHit ? 2 : 1.1,
-        alpha: isHit ? 1 : 0.45,
-        seed: 38400 + r * 17,
-      });
-      handLabel(ctx, `${r}`, cx + boxW / 2, botRowY + boxH / 2, {
-        size: countAll > 12 ? 13 : 16,
-        color: isHit ? pal.ink : pal.muted,
         alpha: isHit ? 1 : 0.45,
       });
     }
+
+    drawCellGrid(ctx, pal, grid, cells, registerRegion, {
+      inset: 0,
+      radius: 6,
+      fontSize: countAll > 12 || grid.cellW < 22 ? 12 : 16,
+      seedBase: 38200,
+    });
 
     // Multiplication arrows j -> ja mod p AND folding mirror arcs v_i -> p - v_i
     g.entries.forEach((ent, i) => {
-      const x1 = boxX(ent.j) + boxW / 2;
-      const x2 = boxX(ent.productModP) + boxW / 2;
+      const [x1] = grid.cellCenter(0, ent.j - 1);
+      const [x2] = grid.cellCenter(1, ent.productModP - 1);
       const col = ent.overshoots ? pal.red : pal.green;
       const arrAlpha = stepIdx === 0 ? prog : 0.85;
 
@@ -187,14 +189,14 @@ export const gaussQrLemmaProof: ProofModule = {
       });
 
       if (stepIdx >= 1 && ent.overshoots) {
-        const foldX = boxX(ent.foldedVal) + boxW / 2;
-        const archDepth = 26 + i * 9;
+        const [foldX] = grid.cellCenter(1, ent.foldedVal - 1);
+        const archDepth = Math.min(maxArchSpace, 20 + i * (compact ? 6 : 9));
         roughCurvedArrow(
           ctx,
           x2,
           botRowY + boxH + 4,
           (x2 + foldX) / 2,
-          botRowY + boxH + archDepth + 14,
+          botRowY + boxH + archDepth,
           foldX,
           botRowY + boxH + 4,
           {

@@ -17,14 +17,19 @@ import type {
   SurfaceThemeId,
 } from '../engine/personalization';
 import type { ThemeMode } from '../types/proof';
-import { AccountTab } from './settings/AccountTab';
+import { useOnlineStatus } from './OfflineIndicator';
+import {
+  AccountTab,
+  resolveAccountSyncDisplayState,
+  type LearningHistoryStats,
+} from './settings/AccountTab';
 import { AppearanceTab } from './settings/AppearanceTab';
 import { BoardTab } from './settings/BoardTab';
 import { ReadingTab } from './settings/ReadingTab';
 
 export type SettingsTabId = 'appearance' | 'board' | 'reading' | 'account';
 
-interface SettingsModalProps {
+export interface SettingsModalProps {
   open: boolean;
   initialTab?: SettingsTabId;
   onClose: () => void;
@@ -37,6 +42,16 @@ interface SettingsModalProps {
   onResetSettings: () => void;
   theme: ThemeMode;
   onSelectSurfaceTheme: (next: SurfaceThemeId) => void;
+  learningHistoryStats?: LearningHistoryStats;
+  pendingProgressSyncCount?: number;
+  isSyncingCloud?: boolean;
+  syncBlocked?: boolean;
+  progressSyncError?: boolean;
+  progressSyncLoading?: boolean;
+  onSyncNow?: () => void;
+  onRetryProgress?: () => void;
+  onExportLearningHistory?: () => void;
+  onClearLearningHistory?: () => void;
 }
 
 const TAB_HEADER_META: Record<SettingsTabId, { title: string; subtitle: string }> = {
@@ -82,8 +97,19 @@ export function SettingsModal({
   onResetSettings,
   theme,
   onSelectSurfaceTheme,
+  learningHistoryStats,
+  pendingProgressSyncCount,
+  isSyncingCloud,
+  syncBlocked,
+  progressSyncError,
+  progressSyncLoading,
+  onSyncNow,
+  onRetryProgress,
+  onExportLearningHistory,
+  onClearLearningHistory,
 }: SettingsModalProps) {
-  const { user, profile, incognito } = useAuth();
+  const { user, learnerKey, profile, profileReady, profileError, incognito } = useAuth();
+  const isOnline = useOnlineStatus();
   const [activeTab, setActiveTab] = useState<SettingsTabId>(initialTab);
   const [selectedIsland, setSelectedIsland] = useState<'all' | FloatingIslandId>('all');
 
@@ -117,6 +143,27 @@ export function SettingsModal({
   const displayName =
     profile?.displayName || user?.displayName || user?.email?.split('@')[0] || null;
   const headerMeta = TAB_HEADER_META[activeTab];
+  const isSignedIn = Boolean(user && !incognito);
+  const sidebarSyncDisplay = resolveAccountSyncDisplayState({
+    isSignedIn,
+    incognito,
+    isOnline,
+    profileReady,
+    profileError: Boolean(profileError),
+    isSyncingCloud: Boolean(isSignedIn && isSyncingCloud),
+    progressSyncLoading: Boolean(isSignedIn && progressSyncLoading),
+    progressSyncError: Boolean(isSignedIn && progressSyncError),
+    pendingProgressSyncCount: isSignedIn ? (pendingProgressSyncCount ?? 0) : 0,
+    pendingHistorySyncCount: isSignedIn ? (learningHistoryStats?.pendingSyncCount ?? 0) : 0,
+    lastSyncedAtMs: isSignedIn ? (learningHistoryStats?.lastSyncedAtMs ?? null) : null,
+    hasHistoryStats: Boolean(learningHistoryStats),
+    cloudEventsBlocked: Boolean(
+      isSignedIn && (learningHistoryStats?.cloudEventsBlocked || syncBlocked)
+    ),
+    historySyncError: Boolean(isSignedIn && learningHistoryStats?.syncError),
+    canSyncNow: isSignedIn && Boolean(onSyncNow),
+    canRetryProgress: isSignedIn && Boolean(onRetryProgress),
+  });
 
   return (
     <div
@@ -162,7 +209,7 @@ export function SettingsModal({
                   aria-selected={isSelected}
                   id={`settingsTab-${id}`}
                   onClick={() => setActiveTab(id)}
-                  className={`flex items-center gap-2.5 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border text-left transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`flex items-center gap-2.5 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border text-left transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] ${
                     isSelected
                       ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)] shadow-sm'
                       : 'bg-transparent border-transparent hover:bg-[var(--btn-hover)] text-[var(--ink)]'
@@ -190,7 +237,7 @@ export function SettingsModal({
             aria-selected={activeTab === 'account'}
             id="settingsTabAccount"
             onClick={() => setActiveTab('account')}
-            className={`sm:w-full flex items-center gap-2.5 px-3 py-2 sm:py-2.5 rounded-xl border text-left transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
+            className={`sm:w-full flex items-center gap-2.5 px-3 py-2 sm:py-2.5 rounded-xl border text-left transition-colors cursor-pointer shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] ${
               activeTab === 'account'
                 ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)] shadow-sm'
                 : 'bg-[var(--bg)]/85 border-[var(--island-border)] hover:bg-[var(--btn-hover)] text-[var(--ink)]'
@@ -226,11 +273,7 @@ export function SettingsModal({
                 {incognito ? 'Incognito' : user ? displayName || 'Signed in' : 'Not signed in'}
               </div>
               <div className="hidden sm:block text-[10.5px] text-[var(--muted)] truncate leading-tight mt-0.5">
-                {incognito
-                  ? 'Private session'
-                  : user
-                    ? 'Signed in · Cloud'
-                    : 'Sign in or private'}
+                {sidebarSyncDisplay.sidebarCaption}
               </div>
             </div>
           </button>
@@ -254,7 +297,7 @@ export function SettingsModal({
                   type="button"
                   id="settingsResetBtn"
                   onClick={onResetSettings}
-                  className="tool-btn border border-[var(--island-border)] text-[11.5px]"
+                  className="tool-btn border border-[var(--island-border)] text-[11.5px] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
                   title="Reset all personalizations to defaults"
                 >
                   <RotateCcw size={13} />
@@ -265,7 +308,7 @@ export function SettingsModal({
                 type="button"
                 id="closeSettingsBtn"
                 onClick={onClose}
-                className="tool-btn icon-only border border-[var(--island-border)]"
+                className="tool-btn icon-only border border-[var(--island-border)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
                 aria-label="Close settings"
               >
                 <X size={16} />
@@ -298,7 +341,21 @@ export function SettingsModal({
             {activeTab === 'reading' && (
               <ReadingTab settings={settings} onUpdateSettings={onUpdateSettings} />
             )}
-            {activeTab === 'account' && <AccountTab />}
+            {activeTab === 'account' && (
+              <AccountTab
+                key={learnerKey}
+                learningHistoryStats={learningHistoryStats}
+                pendingProgressSyncCount={pendingProgressSyncCount}
+                isSyncingCloud={isSyncingCloud}
+                syncBlocked={syncBlocked}
+                progressSyncError={progressSyncError}
+                progressSyncLoading={progressSyncLoading}
+                onSyncNow={onSyncNow}
+                onRetryProgress={onRetryProgress}
+                onExportLearningHistory={onExportLearningHistory}
+                onClearLearningHistory={onClearLearningHistory}
+              />
+            )}
           </div>
         </section>
       </div>

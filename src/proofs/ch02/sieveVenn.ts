@@ -1,11 +1,18 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
+import {
+  computeStageBox,
+  createPlotFrame,
+  drawLegendRow,
+  drawPillBar,
+  drawPlotGridAndAxes,
+  type LegendItemSpec,
+} from '../../engine/canvasUi';
 import { gcd, lcm } from '../../engine/math/numberTheory';
 import { computePadicTowers } from '../../engine/math/models/ch02';
 import {
   drawSummaryCard,
   hachureRect,
   handLabel,
-  roughLine,
   roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
@@ -112,73 +119,48 @@ export const sieveVennProof: ProofModule = {
     const activePrime = hoverPrime || pinnedPrime;
 
     // Preset pills at top
-    const pillW = 114;
-    const pillH = 24;
-    const rowW = PADIC_PRESETS.length * pillW + (PADIC_PRESETS.length - 1) * 8;
-    const pxStart = layout.leftCx - rowW / 2;
-    const presetY = layout.safeTop + 2;
-    PADIC_PRESETS.forEach((pr, idx) => {
-      const bx = pxStart + idx * (pillW + 8);
-      const isCur = pairIdx === pr.idx;
-      roughRoundRect(ctx, bx, presetY, pillW, pillH, 8, {
-        fill: isCur ? pal.blueSoft : pal.cardBg,
-        stroke: isCur ? pal.blue : pal.cardBorder,
-        lw: isCur ? 2 : 1.2,
-        seed: 4020 + idx * 19,
-      });
-      handLabel(ctx, pr.label, bx + pillW / 2, presetY + pillH / 2, {
-        size: 12,
-        color: isCur ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      PADIC_PRESETS.map((pr) => ({
         id: `padic-preset-${pr.idx}`,
-        x: bx,
-        y: presetY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pr.label,
+        active: pairIdx === pr.idx,
+        tone: 'blue',
         onClick: () => setParam?.(pr.idx),
-      });
-    });
+      })),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 114, pillH: 24, gap: 8, fontSize: 12, seedBase: 4020, seedStep: 19 }
+    );
 
+    const legY = pillBot + 18;
     const maxExp = Math.max(3, ...towers.map((tw) => Math.max(tw.va, tw.vb)));
-    const chartW = Math.min(layout.leftW - 76, 500);
-    const chartH = Math.min(layout.safeH - 165, 255);
-    const baseX = layout.leftCx - chartW / 2 + 12;
-    const baseY = layout.leftCy + chartH / 2 + 8;
-    const unitH = chartH / (maxExp + 0.5);
-
-    // Axes
-    roughLine(ctx, baseX - 10, baseY, baseX + chartW + 10, baseY, {
-      stroke: pal.ink,
-      lw: 2.2,
-      seed: 4100,
+    const stage = computeStageBox(layout, {
+      topY: legY + 26,
+      bottomPad: 62,
+      sidePad: 34,
+      maxW: 500,
+      maxH: 255,
+      centerShiftX: 12,
     });
-    roughLine(ctx, baseX, baseY + 6, baseX, baseY - chartH - 12, {
-      stroke: pal.ink,
-      lw: 2,
-      seed: 4105,
-    });
+    const frame = createPlotFrame(stage, { xMin: 0, xMax: towers.length, yMin: 0, yMax: maxExp + 0.5 });
+    const chartW = stage.w;
+    const chartH = stage.h;
+    const baseX = stage.x;
+    const baseY = stage.bottom;
+    const unitH = baseY - frame.toY(1);
 
-    // Horizontal exponent grid lines
-    for (let e = 1; e <= maxExp; e++) {
-      const gy = baseY - e * unitH;
-      roughLine(ctx, baseX, gy, baseX + chartW, gy, {
-        stroke: pal.ghost,
-        lw: 1.1,
-        dash: [4, 5],
-        seed: 4120 + e,
-      });
-      handLabel(ctx, `${e}`, baseX - 18, gy, {
-        size: 16,
-        color: pal.muted,
-        align: 'right',
-      });
-    }
-    handLabel(ctx, `v_p`, baseX - 18, baseY - chartH - 12, {
-      size: 17,
-      color: pal.muted,
-      align: 'right',
+    drawPlotGridAndAxes(ctx, pal, frame, {
+      xTicks: [],
+      yTicks: Array.from({ length: maxExp }, (_, i) => i + 1),
+      yAxisLabel: 'v_p',
+      axisLw: 2,
+      headSize: 7,
+      axisOverhang: 8,
+      tickFontSize: 15,
+      axisLabelFontSize: 16.5,
+      seedBase: 4100,
     });
 
     const groupW = chartW / towers.length;
@@ -299,30 +281,29 @@ export const sieveVennProof: ProofModule = {
         y: baseY - chartH - 4,
         w: barW * 2 + 22,
         h: chartH + 46,
+        hoverTag: `prime-${tw.p}`,
         cursor: 'pointer',
         onClick: () => setExtra?.('focusPrime', pinnedPrime === tw.p ? 0 : tw.p),
       });
     });
 
     // Legend row above chart
-    const legY = presetY + pillH + 18;
-    handLabel(ctx, `■ a = ${a}`, baseX + 42, legY, {
-      size: 17,
-      color: pal.blue,
-      align: 'left',
-    });
-    handLabel(ctx, `■ b = ${b}`, baseX + 160, legY, {
-      size: 17,
-      color: pal.violet,
-      align: 'left',
-    });
+    const legendItems: LegendItemSpec[] = [
+      { label: `a = ${a}`, tone: 'blue', swatch: 'box' },
+      { label: `b = ${b}`, tone: 'violet', swatch: 'box' },
+    ];
     if (stepIdx >= 1) {
-      handLabel(ctx, `▨ min = gcd`, baseX + 275, legY, {
-        size: 17,
-        color: pal.green,
-        align: 'left',
-      });
+      legendItems.push({ label: 'min = gcd', tone: 'green', swatch: 'box' });
     }
+    if (stepIdx >= 2) {
+      legendItems.push({ label: 'max = lcm', tone: 'gold', swatch: 'line' });
+    }
+    drawLegendRow(ctx, pal, legendItems, layout.leftCx, legY, {
+      fontSize: 15,
+      swatchSize: 5,
+      maxWidth: Math.max(180, layout.leftW - 28),
+      seedBase: 4820,
+    });
 
     // Active prime focus banner at bottom
     const focusTw = towers.find((tw) => tw.p === activePrime);

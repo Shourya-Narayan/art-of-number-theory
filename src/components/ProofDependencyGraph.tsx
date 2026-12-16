@@ -7,10 +7,21 @@ import {
   GitBranch,
   X,
 } from 'lucide-react';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ALL_PROOF_ITEMS } from '../data/catalogIndex';
+import type { ContentId } from '../data/contentIdentity';
 import type { ProofSummary } from '../data/types';
+import type { ItemLearningSummary } from '../engine/learningHistory';
+import {
+  assessPrerequisiteReadiness,
+  buildMasteryIndex,
+  type ItemMasteryState,
+  type ManualProgressInput,
+  type PrerequisiteReadiness,
+} from '../engine/mastery';
 import {
   filterUsedByNodes,
+  getCatalogProofGraph,
   getProofNeighborhood,
   type DiscoveryRelationLink,
   type GraphNodeInfo,
@@ -21,21 +32,28 @@ import {
   formatIndirectPyqAriaLabel,
   getDiscoveryRelationDisplay,
   getDistinctIntermediates,
+  getMasteryDisplayMeta,
   getNodeDisplayTitle,
   getNodePyqLabel,
   getOrderedDiscoveryLinks,
+  getReadinessDisplayMeta,
   hasDependencyLinks,
   hasProofNeighborhoodContent,
+  MASTERY_BADGE_TONE_CLASSES,
   type DiscoveryBadgeTone,
 } from './proofNeighborhoodDisplay';
 
-interface ProofDependencyGraphProps {
+export interface ProofDependencyGraphProps {
   item: ProofSummary;
   onNavigate: (target: ProofSummary) => void;
   /** Compact stacked layout for narrow split panes */
   compact?: boolean;
   /** Optional close handler when displayed as a floating popover over LIVE canvas */
   onClose?: () => void;
+  masteryById?: ReadonlyMap<ContentId, ItemMasteryState>;
+  readiness?: PrerequisiteReadiness;
+  learningSummaries?: Readonly<Record<ContentId, ItemLearningSummary>>;
+  progressMap?: Readonly<Record<string, ManualProgressInput>>;
 }
 
 interface EdgeGeometry {
@@ -77,13 +95,22 @@ const DISCOVERY_BADGE_TONE_CLASSES: Record<DiscoveryBadgeTone, string> = {
   gold: 'bg-[var(--gold-soft)] text-[var(--gold)] border-[var(--gold)]/35',
 };
 
+const DEFAULT_UNSEEN_DISPLAY_STATE: Pick<ItemMasteryState, 'tier' | 'needsReview'> = {
+  tier: 'unseen',
+  needsReview: false,
+};
+
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
-export function ProofDependencyGraph({
+export const ProofDependencyGraph = memo(function ProofDependencyGraph({
   item,
   onNavigate,
   compact = false,
   onClose,
+  masteryById,
+  readiness: providedReadiness,
+  learningSummaries,
+  progressMap,
 }: ProofDependencyGraphProps) {
   const neighborhood = useMemo(() => getProofNeighborhood(item), [item]);
   const itemKey = neighborhood.center.key;
@@ -146,6 +173,24 @@ export function ProofDependencyGraph({
   );
   const discoveryCount = discoveryLinks.length;
   const hasAnyContent = hasProofNeighborhoodContent(neighborhood);
+
+  const hasMasteryInputs =
+    masteryById !== undefined || learningSummaries !== undefined || progressMap !== undefined;
+
+  const resolvedMasteryById = useMemo<ReadonlyMap<ContentId, ItemMasteryState> | null>(() => {
+    if (!hasAnyContent || !hasMasteryInputs) return null;
+    if (masteryById !== undefined) return masteryById;
+    return buildMasteryIndex(ALL_PROOF_ITEMS, learningSummaries, progressMap);
+  }, [hasAnyContent, hasMasteryInputs, masteryById, learningSummaries, progressMap]);
+
+  const readiness = useMemo(
+    () =>
+      providedReadiness ??
+      (resolvedMasteryById
+        ? assessPrerequisiteReadiness(item, getCatalogProofGraph(), resolvedMasteryById)
+        : null),
+    [providedReadiness, item, resolvedMasteryById]
+  );
 
   const filteredUsedBy = useMemo(
     () => filterUsedByNodes(neighborhood, effectiveUsedByFilter),
@@ -284,25 +329,86 @@ export function ProofDependencyGraph({
 
     computeEdges();
 
+    let rafId: number | null = null;
+    const scheduleComputeEdges = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        computeEdges();
+      });
+    };
+
     const observer =
-      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => computeEdges()) : null;
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(scheduleComputeEdges)
+        : null;
     if (observer && stageRef.current) {
       observer.observe(stageRef.current);
+    } else {
+      window.addEventListener('resize', scheduleComputeEdges);
     }
-    window.addEventListener('resize', computeEdges);
     return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
       observer?.disconnect();
-      window.removeEventListener('resize', computeEdges);
+      if (!observer) {
+        window.removeEventListener('resize', scheduleComputeEdges);
+      }
     };
   }, [compact, hasDeps, visibleDeps, visibleUses]);
 
   if (!hasAnyContent) return null;
+
+  const readinessMeta = readiness ? getReadinessDisplayMeta(readiness) : null;
+  const weakestPrereq =
+    readiness && readiness.status !== 'ready' ? (readiness.weakestFirst[0] ?? null) : null;
+  const weakestNode = weakestPrereq
+    ? getCatalogProofGraph().nodesByKey.get(weakestPrereq.contentId)
+    : undefined;
+  const weakestTitle = weakestNode
+    ? getNodeDisplayTitle(weakestNode)
+    : (weakestPrereq?.item.title ?? '');
+
+  const getNodeMasteryState = (node: GraphNodeInfo) =>
+    resolvedMasteryById
+      ? (resolvedMasteryById.get(node.key) ?? DEFAULT_UNSEEN_DISPLAY_STATE)
+      : null;
+
+  const renderMasteryPill = (
+    nodeState: Pick<ItemMasteryState, 'tier' | 'needsReview'> | null
+  ) => {
+    if (!nodeState) return null;
+    const meta = getMasteryDisplayMeta(nodeState);
+    return (
+      <span
+        title={meta.shortHint}
+        className={`inline-flex items-center px-1.5 py-0.5 rounded-md border text-[10px] leading-none whitespace-nowrap shrink-0 tabular-nums ${MASTERY_BADGE_TONE_CLASSES[meta.tone]}`}
+      >
+        {meta.label}
+      </span>
+    );
+  };
 
   const renderNodeButton = (node: GraphNodeInfo, side: 'left' | 'right') => {
     const isHovered = hoveredKey === node.key;
     const isDimmed = hoveredKey !== null && !isHovered;
     const pyqText = getNodePyqLabel(node);
     const displayTitle = getNodeDisplayTitle(node);
+    const nodeState = getNodeMasteryState(node);
+    const isWeakDirectPrereq =
+      side === 'left' &&
+      nodeState !== null &&
+      (nodeState.tier === 'unseen' || nodeState.tier === 'in_progress' || nodeState.needsReview);
+    const cardSurfaceClass = isHovered
+      ? side === 'left'
+        ? 'bg-[var(--blue)]/10 border-[var(--blue)]/55 shadow-xs'
+        : node.isPyq
+          ? 'bg-[var(--red)]/10 border-[var(--red)]/55 shadow-xs'
+          : 'bg-[var(--accent-soft)] border-[var(--accent-border)] shadow-xs'
+      : isWeakDirectPrereq
+        ? nodeState.needsReview || nodeState.tier === 'in_progress'
+          ? 'bg-[var(--bg)] border-[var(--gold)]/50 hover:border-[var(--accent-border)]'
+          : 'bg-[var(--bg)] border-dashed border-[var(--island-border)] hover:border-[var(--accent-border)]'
+        : 'bg-[var(--bg)] border-[var(--island-border)] hover:border-[var(--accent-border)]';
 
     return (
       <button
@@ -319,18 +425,10 @@ export function ProofDependencyGraph({
         onFocus={() => setHoveredKey(node.key)}
         onBlur={() => setHoveredKey((curr) => (curr === node.key ? null : curr))}
         aria-label={`${side === 'left' ? 'Prerequisite' : 'Used by'} Chapter ${node.item.chapter} ${node.item.badge} ${node.item.title}`}
-        className={`group w-full text-left px-3 py-2 rounded-lg border transition-all duration-150 cursor-pointer flex items-start justify-between gap-2 ${FOCUS_RING_CLASS} ${
-          isHovered
-            ? side === 'left'
-              ? 'bg-[var(--blue)]/10 border-[var(--blue)]/55 shadow-xs'
-              : node.isPyq
-                ? 'bg-[var(--red)]/10 border-[var(--red)]/55 shadow-xs'
-                : 'bg-[var(--accent-soft)] border-[var(--accent-border)] shadow-xs'
-            : 'bg-[var(--bg)] border-[var(--island-border)] hover:border-[var(--accent-border)]'
-        } ${isDimmed ? 'opacity-65' : 'opacity-100'}`}
+        className={`group w-full text-left px-3 py-2 rounded-lg border transition-all duration-150 cursor-pointer flex items-start justify-between gap-2 ${FOCUS_RING_CLASS} ${cardSurfaceClass} ${isDimmed ? 'opacity-65' : 'opacity-100'}`}
       >
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] leading-snug tabular-nums">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] leading-snug tabular-nums">
             <span
               className={`font-bold whitespace-nowrap shrink-0 ${
                 side === 'left'
@@ -350,6 +448,7 @@ export function ProofDependencyGraph({
                 <span className="font-semibold text-[var(--red)] break-words">{pyqText}</span>
               </>
             )}
+            {renderMasteryPill(nodeState)}
           </div>
           <div className="text-[12.5px] font-medium text-[var(--ink)] leading-snug break-words mt-0.5">
             {displayTitle}
@@ -372,6 +471,7 @@ export function ProofDependencyGraph({
     const { node } = link;
     const pyqText = getNodePyqLabel(node);
     const displayTitle = getNodeDisplayTitle(node);
+    const nodeState = getNodeMasteryState(node);
 
     return (
       <button
@@ -399,6 +499,7 @@ export function ProofDependencyGraph({
                 <span className="font-semibold text-[var(--red)] break-words">{pyqText}</span>
               </>
             )}
+            {renderMasteryPill(nodeState)}
           </div>
           <div className="text-[12.5px] font-medium text-[var(--ink)] leading-snug break-words mt-1">
             {displayTitle}
@@ -468,6 +569,15 @@ export function ProofDependencyGraph({
                     {discoveryCount === 1 ? 'connection' : 'connections'}
                   </span>
                 </>
+              )}
+              {readinessMeta && (
+                <span
+                  data-testid="map-readiness-badge"
+                  title={readiness?.summaryText}
+                  className={`inline-flex items-center px-1.5 py-0.5 rounded-md border text-[10.5px] leading-none whitespace-nowrap shrink-0 tabular-nums ${MASTERY_BADGE_TONE_CLASSES[readinessMeta.tone]}`}
+                >
+                  {readinessMeta.label}
+                </span>
               )}
             </div>
           ) : (
@@ -549,6 +659,33 @@ export function ProofDependencyGraph({
           )}
         </div>
       </div>
+
+      {/* Weakest Prerequisite Suggestion Strip */}
+      {weakestPrereq && (
+        <button
+          type="button"
+          data-testid="map-weakest-prereq-btn"
+          onClick={() => onNavigate(weakestPrereq.item)}
+          aria-label={`Start with foundation Chapter ${weakestPrereq.item.chapter} ${weakestPrereq.item.badge} ${weakestTitle}, ${weakestPrereq.blockingReason}`}
+          className={`w-full text-left px-3 py-2 rounded-lg border transition-colors cursor-pointer flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11.5px] ${
+            readiness?.status === 'missing_prereqs'
+              ? 'bg-[var(--red)]/10 border-[var(--red)]/35 hover:border-[var(--red)]/60'
+              : 'bg-[var(--gold-soft)] border-[var(--gold)]/35 hover:border-[var(--gold)]/65'
+          } ${FOCUS_RING_CLASS}`}
+        >
+          <span className="min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 leading-snug">
+            <span className="font-semibold text-[var(--ink)]">Start with foundation:</span>
+            <span className="font-bold text-[var(--accent)] whitespace-nowrap tabular-nums">
+              Ch.{weakestPrereq.item.chapter} · {weakestPrereq.item.badge}
+            </span>
+            <span className="text-[var(--muted)] break-words">{weakestTitle}</span>
+          </span>
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--muted)] shrink-0">
+            <span>{weakestPrereq.blockingReason}</span>
+            <ArrowUpRight size={13} className="shrink-0" />
+          </span>
+        </button>
+      )}
 
       {/* 3-Column Interactive Flow Stage (only shown when prerequisites or downstream uses exist) */}
       {hasDeps && (
@@ -760,7 +897,7 @@ export function ProofDependencyGraph({
                     className={`w-full text-left px-3 pt-2 pb-1.5 rounded-t-lg hover:bg-[var(--red)]/5 transition-colors cursor-pointer flex items-start justify-between gap-2 ${FOCUS_RING_CLASS}`}
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] leading-snug tabular-nums">
+                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] leading-snug tabular-nums">
                         <span className="font-bold text-[var(--red)] break-words">{pyqLabel}</span>
                         {node.pyqLabels[0] && (
                           <>
@@ -772,6 +909,7 @@ export function ProofDependencyGraph({
                             </span>
                           </>
                         )}
+                        {renderMasteryPill(getNodeMasteryState(node))}
                       </div>
                       <div className="text-[12px] font-medium text-[var(--ink)] leading-snug break-words mt-0.5">
                         {displayTitle}
@@ -873,4 +1011,4 @@ export function ProofDependencyGraph({
       )}
     </section>
   );
-}
+});

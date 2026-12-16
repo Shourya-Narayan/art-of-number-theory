@@ -1,6 +1,11 @@
 import crypto from 'node:crypto';
 import type { NextFunction, Request, Response } from 'express';
 
+/** Returns true for exact `/api` as well as `/api/*` paths. */
+export function isApiPath(pathname: string): boolean {
+  return pathname === '/api' || pathname.startsWith('/api/');
+}
+
 /**
  * Sets iframe-safe security headers across all responses.
  * Intentionally omits X-Frame-Options so embedded AI Studio preview iframes keep working.
@@ -28,7 +33,7 @@ export function requestTracingMiddleware(req: Request, res: Response, next: Next
   res.locals.requestId = requestId;
   res.setHeader('X-Request-Id', requestId);
 
-  if (req.path.startsWith('/api/')) {
+  if (isApiPath(req.path)) {
     res.setHeader('Cache-Control', 'no-store');
     res.on('finish', () => {
       const durationMs = Date.now() - startedAt;
@@ -52,7 +57,7 @@ export function apiErrorHandler(
   res: Response,
   next: NextFunction
 ): void {
-  if (!req.path.startsWith('/api/')) {
+  if (!isApiPath(req.path)) {
     next(err);
     return;
   }

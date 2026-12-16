@@ -115,8 +115,10 @@ export function normalizeContentId(raw: string): ContentId | null {
 export function compareContentIds(left: string, right: string): number {
   const leftSlash = left.indexOf('/');
   const rightSlash = right.indexOf('/');
-  const leftChapter = leftSlash >= 0 ? Number(left.slice(0, leftSlash)) : 0;
-  const rightChapter = rightSlash >= 0 ? Number(right.slice(0, rightSlash)) : 0;
+  const leftRawCh = leftSlash > 0 ? Number(left.slice(0, leftSlash)) : Number.NaN;
+  const rightRawCh = rightSlash > 0 ? Number(right.slice(0, rightSlash)) : Number.NaN;
+  const leftChapter = Number.isFinite(leftRawCh) ? leftRawCh : 0;
+  const rightChapter = Number.isFinite(rightRawCh) ? rightRawCh : 0;
   if (leftChapter !== rightChapter) return leftChapter - rightChapter;
   if (left < right) return -1;
   if (left > right) return 1;

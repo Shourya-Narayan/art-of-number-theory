@@ -1,14 +1,19 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
+import {
+  computeGridLayout,
+  computeStageBox,
+  drawCellGrid,
+  drawNumberLine,
+  type GridCellSpec,
+  type NumberLineMark,
+} from '../../engine/canvasUi';
 import { computeFrobenius, findFundamentalFrobeniusRep } from '../../engine/math/models/ch01';
 import {
-  dotPoint,
   drawSummaryCard,
-  hachureRect,
   handLabel,
   roughCircle,
   roughCurvedArrow,
   roughLine,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -100,30 +105,36 @@ export const frobeniusLanesProof: ProofModule = {
 
     // Top section: b residue lanes (table of rows = residue mod b, cols = quotient)
     const maxCols = Math.ceil((frob.g + b + 2) / b);
-    const padX = 24;
-    const gridW = Math.min(layout.leftW - padX * 2, 520);
-    const topGridY = layout.safeTop + 26;
-    const topGridH = Math.min(layout.safeH * 0.54, 244);
-    const gridX = layout.leftCx - gridW / 2 + 12;
-    const rowH = topGridH / b;
-    const colW = gridW / maxCols;
+    const stage = computeStageBox(layout, { topY: layout.safeTop + 26, bottomPad: 14, sidePad: 24 });
+    const topGridH = Math.min(stage.h * 0.64, 244);
+    const gridBottomPad = Math.max(58, layout.safeBot - (stage.y + topGridH));
+    const grid = computeGridLayout(layout, b, maxCols, {
+      topY: stage.y,
+      bottomPad: gridBottomPad,
+      sidePad: 28,
+      maxCellW: Math.floor(520 / Math.max(1, maxCols)),
+      maxCellH: Math.floor(topGridH / b),
+      gapX: 4,
+      gapY: 4,
+      centerShiftX: 12,
+    });
 
-    const lineY = topGridY + topGridH + Math.min(72, (layout.safeBot - (topGridY + topGridH)) * 0.56);
-    const lineW = Math.min(layout.leftW - 56, 540);
+    const lineW = Math.min(stage.w - 8, 540);
     const lineX0 = layout.leftCx - lineW / 2;
+    const lineY = grid.gy + grid.totalH + Math.min(68, Math.max(36, (layout.safeBot - (grid.gy + grid.totalH)) * 0.56));
     const nStep = lineW / Math.max(1, frob.g);
 
     // Detect hovered number from grid cells or mirror line dots
     let hoveredN: number | null = null;
     if (pointer) {
       if (
-        pointer.x >= gridX &&
-        pointer.x <= gridX + gridW &&
-        pointer.y >= topGridY &&
-        pointer.y <= topGridY + topGridH
+        pointer.x >= grid.gx &&
+        pointer.x <= grid.gx + grid.totalW &&
+        pointer.y >= grid.gy &&
+        pointer.y <= grid.gy + grid.totalH
       ) {
-        const col = Math.floor((pointer.x - gridX) / colW);
-        const row = Math.floor((pointer.y - topGridY) / rowH);
+        const col = Math.floor((pointer.x - grid.gx) / (grid.cellW + grid.gapX));
+        const row = Math.floor((pointer.y - grid.gy) / (grid.cellH + grid.gapY));
         const cand = col * b + row;
         if (col >= 0 && col < maxCols && row >= 0 && row < b && cand <= frob.g + b) {
           hoveredN = cand;
@@ -145,16 +156,17 @@ export const frobeniusLanesProof: ProofModule = {
           : null;
     const activePartner = activeN !== null && activeN <= frob.g ? frob.g - activeN : null;
 
-    handLabel(ctx, `Residue Lanes mod ${b}  (step +${b} →)`, gridX + gridW / 2, topGridY - 14, {
+    handLabel(ctx, `Residue Lanes mod ${b}  (step +${b} →)`, grid.gx + grid.totalW / 2, grid.gy - 14, {
       size: 18,
       color: pal.muted,
       font: 'ui',
     });
 
+    const gridCells: GridCellSpec[] = [];
     for (let r = 0; r < b; r++) {
-      const cy = topGridY + r * rowH;
+      const [, laneCy] = grid.cellCenter(r, 0);
       const activeLane = activeN !== null && activeN % b === r;
-      handLabel(ctx, `≡${r}`, gridX - 22, cy + rowH / 2, {
+      handLabel(ctx, `≡${r}`, grid.gx - 20, laneCy, {
         size: 17,
         color: activeLane ? pal.violet : pal.muted,
         align: 'right',
@@ -162,23 +174,10 @@ export const frobeniusLanesProof: ProofModule = {
 
       for (let c = 0; c < maxCols; c++) {
         const val = c * b + r;
-        const cx = gridX + c * colW;
         const rep = frob.isRep(val);
         const isFrob = val === frob.g;
         const isSelCell = activeN === val;
         const isPartnerCell = activePartner === val;
-
-        if (setExtra) {
-          registerRegion({
-            id: `frob-cell-${val}`,
-            x: cx + 2,
-            y: cy + 2,
-            w: Math.max(12, colW - 4),
-            h: Math.max(12, rowH - 4),
-            cursor: 'pointer',
-            onClick: () => setExtra('sel', storedSel === val ? -1 : val),
-          });
-        }
 
         const reveal =
           stepIdx === 0
@@ -226,42 +225,32 @@ export const frobeniusLanesProof: ProofModule = {
               ? 2.5
               : 1.4;
 
-        roughRoundRect(ctx, cx + 2, cy + 2, colW - 4, rowH - 4, 5, {
+        gridCells.push({
+          id: `frob-cell-${val}`,
+          row: r,
+          col: c,
+          label: `${val}`,
           fill,
           stroke: finalStroke,
+          labelColor: textCol,
           lw: finalLw,
           alpha: isDim ? 0.25 : 1,
-          seed: 2100 + r * 31 + c * 17,
-          doubleStroke: isFrob || isSelCell,
-        });
-
-        if (stepIdx >= 1 && rep && reveal > 0.2) {
-          hachureRect(ctx, cx + 4, cy + 4, colW - 8, rowH - 8, {
-            stroke: spotReach ? pal.green : pal.blue,
-            gap: 8,
-            alpha: isDim ? 0.08 : 0.24 * reveal,
-            seed: 2400 + val * 7,
-          });
-        }
-
-        handLabel(ctx, `${val}`, cx + colW / 2, cy + rowH / 2, {
-          size: clamp(Math.min(rowH, colW) * 0.48, 13, 21),
-          color: textCol,
-          halo: pal.halo,
-          alpha: isDim ? 0.3 : 1,
+          onClick: setExtra ? () => setExtra('sel', storedSel === val ? -1 : val) : undefined,
         });
       }
     }
 
-    // Bottom section: Mirror Involution number line [0 .. g]
-    roughLine(ctx, lineX0, lineY, lineX0 + lineW, lineY, {
-      stroke: pal.muted,
-      lw: 1.8,
-      seed: 2900,
+    drawCellGrid(ctx, pal, grid, gridCells, registerRegion, {
+      inset: 0,
+      radius: 5,
+      fontSize: clamp(Math.min(grid.cellH, grid.cellW) * 0.48, 12, 21),
+      seedBase: 2100,
     });
 
+    // Bottom section: Mirror Involution number line [0 .. g]
+    const toLineX = (v: number) => lineX0 + (v / Math.max(1, frob.g)) * lineW;
     if (stepIdx >= 2 || activePartner !== null) {
-      const midX = lineX0 + (frob.g / 2) * nStep;
+      const midX = toLineX(frob.g / 2);
       const mirrorSpot = hoverTag === 'mirror' || activePartner !== null;
       roughLine(ctx, midX, lineY - 46, midX, lineY + 34, {
         stroke: pal.gold,
@@ -284,8 +273,8 @@ export const frobeniusLanesProof: ProofModule = {
       arcValues.forEach((v, idx) => {
         const u = frob.g - v;
         if (v === u) return;
-        const x1 = lineX0 + v * nStep;
-        const x2 = lineX0 + u * nStep;
+        const x1 = toLineX(v);
+        const x2 = toLineX(u);
         const arcH = activePartner !== null ? 36 : 22 + idx * 14;
         roughCurvedArrow(
           ctx,
@@ -308,48 +297,59 @@ export const frobeniusLanesProof: ProofModule = {
       });
     }
 
-    // Plot points 0..g on the mirror line
+    // Plot points 0..g on the mirror line via drawNumberLine
+    const lineMarks: NumberLineMark[] = [];
     for (let n = 0; n <= frob.g; n++) {
-      const px = lineX0 + n * nStep;
       const rep = frob.isRep(n);
       const isG = n === frob.g;
       const isSelDot = activeN === n || activePartner === n;
-      if (isSelDot) {
-        roughCircle(ctx, px, lineY, 10, {
-          fill: activeN === n ? pal.violetSoft : pal.goldSoft,
-          stroke: activeN === n ? pal.violet : pal.gold,
-          lw: 2,
-          seed: 3200 + n,
-        });
-      }
-      dotPoint(
-        ctx,
-        px,
-        lineY,
-        isG || isSelDot ? 6.5 : 4.2,
-        rep ? pal.blue : pal.red,
-        isG || isSelDot ? pal.ink : undefined,
-        1.8
-      );
-      if (setExtra) {
-        registerRegion({
-          id: `frob-dot-${n}`,
-          x: px,
-          y: lineY,
-          w: Math.max(16, nStep * 0.85),
-          h: 28,
-          shape: 'circle',
-          cursor: 'pointer',
-          onClick: () => setExtra('sel', storedSel === n ? -1 : n),
-        });
-      }
-      if (frob.g <= 20 || n === 0 || n === frob.g || n % 4 === 0 || isSelDot) {
-        handLabel(ctx, `${n}`, px, lineY + 17, {
-          size: isG || isSelDot ? 16 : 13,
-          color: isSelDot ? pal.violet : isG ? pal.red : rep ? pal.blue : pal.red,
-          halo: pal.halo,
-        });
-      }
+      const showLbl = frob.g <= 20 || n === 0 || n === frob.g || n % 4 === 0 || isSelDot;
+      lineMarks.push({
+        id: `frob-dot-${n}`,
+        value: n,
+        label: showLbl ? `${n}` : undefined,
+        labelPosition: 'below',
+        color: isSelDot ? pal.violet : isG ? pal.red : rep ? pal.blue : pal.red,
+        radius: isG || isSelDot ? 6.5 : 4.2,
+        hitRadius: Math.max(2, Math.min(14, nStep * 0.46)),
+        style: 'dot',
+        onClick: setExtra ? () => setExtra('sel', storedSel === n ? -1 : n) : undefined,
+      });
+    }
+
+    const { toX: lineToX } = drawNumberLine(
+      ctx,
+      pal,
+      registerRegion,
+      {
+        x: lineX0,
+        y: lineY,
+        w: lineW,
+        min: 0,
+        max: Math.max(1, frob.g),
+        stroke: pal.muted,
+        lw: 1.8,
+        labelFontSize: 13.5,
+        seedBase: 2900,
+      },
+      lineMarks
+    );
+
+    if (activeN !== null && activeN <= frob.g) {
+      roughCircle(ctx, lineToX(activeN), lineY, 10, {
+        fill: 'transparent',
+        stroke: pal.violet,
+        lw: 2.2,
+        seed: 3200 + activeN,
+      });
+    }
+    if (activePartner !== null) {
+      roughCircle(ctx, lineToX(activePartner), lineY, 10, {
+        fill: 'transparent',
+        stroke: pal.gold,
+        lw: 2.2,
+        seed: 3250 + activePartner,
+      });
     }
 
     const inspectN = activeN ?? a;

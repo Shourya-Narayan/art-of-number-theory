@@ -1,5 +1,6 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeEulerPowerTower } from '../../engine/math/models/ch05';
+import { computeStageBox, drawPillBar } from '../../engine/canvasUi';
 import {
   drawSummaryCard,
   handLabel,
@@ -78,45 +79,34 @@ export const eulerPowerTowerProof: ProofModule = {
     const tower = computeEulerPowerTower(pr.bases, pr.modN);
     const prog = easeOutCubic(t);
 
-    // Preset pills at top
-    const pillW = Math.min(130, Math.floor((layout.leftW - 36) / TOWER_PRESETS.length));
-    const pillH = 24;
-    const gap = 8;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((TOWER_PRESETS.length * (pillW + gap)) - gap) / 2;
-
-    TOWER_PRESETS.forEach((item, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = idx === pIdx;
-      roughRoundRect(ctx, bx, pillY, pillW, pillH, 8, {
-        fill: active ? pal.violetSoft : pal.cardBg,
-        stroke: active ? pal.violet : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 29010 + idx * 17,
-      });
-      handLabel(ctx, item.label.replace(' mod ', ' % '), bx + pillW / 2, pillY + pillH / 2, {
-        size: 11,
-        color: active ? pal.violet : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      TOWER_PRESETS.map((item, idx) => ({
         id: `tower-preset-${idx}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: item.label.replace(' mod ', ' % '),
+        active: idx === pIdx,
+        tone: 'violet' as const,
         onClick: () => setParam?.(idx),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 130, gap: 8, fontSize: 11, seedBase: 29010 }
+    );
 
     const tiers = tower.tiers;
     const nTiers = tiers.length;
-    const cx = layout.leftCx;
-    const topY = pillY + pillH + 28;
-    const availH = Math.max(180, layout.safeBot - topY - 46);
-    const boxH = Math.min(54, Math.floor((availH - (nTiers - 1) * 18) / nTiers));
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 28,
+      bottomPad: 46,
+      sidePad: 56,
+      maxW: 330,
+    });
+    const cx = stage.cx;
+    const topY = stage.y;
+    const boxH = Math.max(24, Math.min(54, Math.floor((stage.h - (nTiers - 1) * 18) / nTiers)));
     const rowStep = boxH + 18;
-    const boxW = Math.min(layout.leftW - 112, 330);
+    const boxW = stage.w;
 
     handLabel(ctx, '↓ Modulus Ladder (d | λ | φ)', layout.leftX + 88, topY - 14, {
       size: 13,

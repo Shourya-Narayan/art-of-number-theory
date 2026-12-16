@@ -1,3 +1,4 @@
+import { computeStageBox, drawNumberLine, drawPillBar } from '../../engine/canvasUi';
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeHermiteJumps } from '../../engine/math/models/ch07';
 import {
@@ -86,46 +87,39 @@ export const hermiteJumpsProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Preset pills for {x}
-    const pillW = 86;
-    const gap = 8;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((FRAC_PRESETS.length * (pillW + gap)) - gap) / 2;
     const activePreset = Math.round(Number(extra?.customBin ?? -1)) >= 0
       ? -1
       : clamp(Math.round(Number(extra?.fracIdx ?? 0)), 0, FRAC_PRESETS.length - 1);
 
-    FRAC_PRESETS.forEach((fVal, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = idx === activePreset;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? pal.violetSoft : pal.cardBg,
-        stroke: active ? pal.violet : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 33010 + idx * 17,
-      });
-      handLabel(ctx, `{x} = ${fVal.toFixed(2)}`, bx + pillW / 2, pillY + 12, {
-        size: 13,
-        color: active ? pal.violet : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      FRAC_PRESETS.map((fVal, idx) => ({
         id: `hermite-frac-${idx}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
+        label: `{x} = ${fVal.toFixed(2)}`,
+        active: idx === activePreset,
+        tone: 'violet',
         onClick: () => {
           setExtra?.('fracIdx', idx);
           setExtra?.('customBin', -1);
         },
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 86, gap: 8, fontSize: 13, seedBase: 33010 }
+    );
 
     // Number line from 0 to 2
-    const trackW = Math.min(layout.leftW - 54, 510);
-    const x0 = layout.leftCx - trackW / 2;
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 18,
+      bottomPad: 20,
+      sidePad: 27,
+      maxW: 510,
+    });
+    const x0 = stage.x;
+    const trackW = stage.w;
     const halfW = trackW / 2; // represents unit length 1
-    const lineY = pillY + 86;
+    const lineY = pillBot + 62;
 
     // Shaded [0, 1) bins of width 1/n
     for (let k = 0; k < n; k++) {
@@ -139,7 +133,7 @@ export const hermiteJumpsProof: ProofModule = {
         seed: 33100 + k * 19,
       });
       handLabel(ctx, `[${k},${k + 1})/${n}`, bx + bw / 2, lineY - 32, {
-        size: n > 6 ? 9 : 11,
+        size: n > 6 || trackW < 260 ? 9 : 11,
         color: isCurBin ? pal.violet : pal.muted,
       });
 
@@ -163,29 +157,36 @@ export const hermiteJumpsProof: ProofModule = {
     });
 
     // Axis line 0 .. 1 .. 2
-    roughLine(ctx, x0, lineY, x0 + trackW, lineY, { stroke: pal.ink, lw: 2.1, seed: 33220 });
-    [0, 1, 2].forEach((tick) => {
-      const tx = x0 + tick * halfW;
-      roughLine(ctx, tx, lineY - 26, tx, lineY + 12, {
-        stroke: tick === 1 ? pal.red : pal.ink,
-        lw: tick === 1 ? 2.8 : 2,
-        seed: 33250 + tick,
-      });
-      handLabel(ctx, `${tick}`, tx, lineY + 24, {
-        size: 16,
-        color: tick === 1 ? pal.red : pal.ink,
-      });
+    const { toX } = drawNumberLine(ctx, pal, registerRegion, {
+      x: x0,
+      y: lineY,
+      w: trackW,
+      min: 0,
+      max: 2,
+      ticks: [0, 2],
+      tickHeight: 16,
+      tickFontSize: 16,
+      stroke: pal.ink,
+      lw: 2.1,
+      seedBase: 33220,
     });
-    handLabel(ctx, `Threshold 1`, x0 + halfW, lineY - 52, { size: 13, color: pal.red, halo: pal.halo });
+    const x1 = toX(1);
+    roughLine(ctx, x1, lineY - 26, x1, lineY + 12, {
+      stroke: pal.red,
+      lw: 2.8,
+      seed: 33251,
+    });
+    handLabel(ctx, `1`, x1, lineY + 24, { size: 16, color: pal.red });
+    handLabel(ctx, `Threshold 1`, x1, lineY - 52, { size: 13, color: pal.red, halo: pal.halo });
 
     // Shifted points u + k/n stacked cleanly below number line
     const rowTop = lineY + 52;
-    const rowStep = Math.min(34, (layout.safeBot - rowTop - 36) / n);
+    const rowStep = Math.min(34, (stage.bottom - rowTop - 16) / n);
 
     h.terms.forEach((term, k) => {
       const ry = rowTop + k * rowStep;
-      const sx = x0 + clamp(term.shiftedVal, 0, 2) * halfW;
-      const uX = x0 + u * halfW;
+      const sx = toX(clamp(term.shiftedVal, 0, 2));
+      const uX = toX(u);
       const isJump = term.jumpsOne;
       const col = isJump ? pal.gold : pal.blue;
       const alpha = stepIdx === 0 && k > 0 ? 0.25 : 1;
@@ -202,7 +203,7 @@ export const hermiteJumpsProof: ProofModule = {
       }
       dotPoint(ctx, sx, ry, 5.5, col, pal.bg, 1.8);
       handLabel(ctx, `k=${k}: {x}+${k}/${n} = ${term.shiftedVal.toFixed(2)}`, layout.leftX + 4, ry, {
-        size: n > 6 ? 11 : 13,
+        size: n > 6 || trackW < 260 ? 10 : 13,
         color: pal.ink,
         align: 'left',
         alpha,

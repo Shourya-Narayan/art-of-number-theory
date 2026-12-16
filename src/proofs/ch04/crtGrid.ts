@@ -1,5 +1,6 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeCRT15 } from '../../engine/math/models/ch04';
+import { computeGridLayout, drawCellGrid, drawPillBar, type GridCellSpec } from '../../engine/canvasUi';
 import {
   dotPoint,
   drawSummaryCard,
@@ -7,7 +8,6 @@ import {
   handLabel,
   roughArrow,
   roughLine,
-  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -73,55 +73,39 @@ export const crtGridProof: ProofModule = {
     const crt = computeCRT15(xVal);
     const p = easeOutCubic(t);
 
-    // Preset pills above grid
-    const pillW = 86;
-    const pillH = 24;
-    const gap = 8;
-    const totalW = CRT_PRESETS.length * pillW + (CRT_PRESETS.length - 1) * gap;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - totalW / 2;
-
-    CRT_PRESETS.forEach((pr, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = xVal === pr.val;
-      roughRoundRect(ctx, bx, pillY, pillW, pillH, 8, {
-        fill: active ? pal.greenSoft : pal.cardBg,
-        stroke: active ? pal.green : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 6010 + idx * 17,
-      });
-      handLabel(ctx, pr.tag, bx + pillW / 2, pillY + pillH / 2, {
-        size: 13,
-        color: active ? pal.green : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      CRT_PRESETS.map((pr) => ({
         id: `crt-preset-${pr.val}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pr.tag,
+        active: xVal === pr.val,
+        tone: 'green' as const,
         onClick: () => setParam?.(pr.val),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 86, gap: 8, fontSize: 13, seedBase: 6010 }
+    );
 
     const cols = 5;
     const rows = 3;
-    const topSpace = pillY + pillH + 34;
-    const availH = Math.max(150, layout.safeBot - topSpace - 24);
-    const cellSize = Math.min(
-      Math.floor((layout.leftW - 96) / cols),
-      Math.floor(availH / rows),
-      84
-    );
-    const gx = layout.leftCx - (cols * cellSize) / 2 + 12;
-    const gy = topSpace + Math.max(0, (availH - rows * cellSize) / 2);
+    const grid = computeGridLayout(layout, rows, cols, {
+      topY: pillBot + 34,
+      bottomPad: 24,
+      sidePad: 48,
+      maxCellW: 84,
+      maxCellH: 84,
+      square: true,
+      centerShiftX: 12,
+    });
+    const { gx, gy, cellW: cellSize, totalW, totalH } = grid;
 
-    handLabel(ctx, 'a ≡ x (mod 5)', gx + (cols * cellSize) / 2, gy - 32, {
+    handLabel(ctx, 'a ≡ x (mod 5)', gx + totalW / 2, gy - 32, {
       size: 16,
       color: pal.blue,
     });
-    handLabel(ctx, 'b (mod 3)', gx - 48, gy + (rows * cellSize) / 2, {
+    handLabel(ctx, 'b (mod 3)', gx - 48, gy + totalH / 2, {
       size: 14,
       color: pal.red,
     });
@@ -141,19 +125,14 @@ export const crtGridProof: ProofModule = {
     }
 
     const cellVal = (a: number, b: number) => (6 * a + 10 * b) % 15;
-    const cellCenter = (val: number): [number, number] => {
-      const a = val % 5;
-      const b = val % 3;
-      return [gx + a * cellSize + cellSize / 2, gy + b * cellSize + cellSize / 2];
-    };
+    const cellCenter = (val: number): [number, number] => grid.cellCenter(val % 3, val % 5);
 
     const visibleMax = stepIdx === 0 ? -1 : stepIdx === 1 ? Math.floor(p * 15) : 14;
+    const gridCells: GridCellSpec[] = [];
 
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const val = cellVal(c, r);
-        const cx = gx + c * cellSize;
-        const cy = gy + r * cellSize;
         const isTarget = val === crt.x;
         const isE5 = val === 6;
         const isE3 = val === 10;
@@ -162,19 +141,33 @@ export const crtGridProof: ProofModule = {
         let fill = pal.cardBg;
         let stroke = pal.ghost;
         let lw = 1.6;
+        let labelColor = shown ? pal.ink : pal.muted;
+        let subLabel: string | undefined;
+        let subLabelColor: string | undefined;
 
         if (isTarget && stepIdx >= 1) {
           fill = pal.greenSoft;
           stroke = pal.green;
           lw = 3.2;
+          if (shown) labelColor = pal.green;
         } else if (stepIdx >= 2 && isE5) {
           fill = pal.goldSoft;
           stroke = pal.gold;
           lw = hoverTag === 'idem5' ? 3.4 : 2.6;
+          if (shown) labelColor = pal.gold;
         } else if (stepIdx >= 2 && isE3) {
           fill = pal.redSoft;
           stroke = pal.red;
           lw = hoverTag === 'idem3' ? 3.4 : 2.6;
+          if (shown) labelColor = pal.red;
+        }
+
+        if (stepIdx >= 2 && isE5) {
+          subLabel = 'e₅';
+          subLabelColor = pal.gold;
+        } else if (stepIdx >= 2 && isE3) {
+          subLabel = 'e₃';
+          subLabelColor = pal.red;
         }
 
         const isDim =
@@ -183,60 +176,39 @@ export const crtGridProof: ProofModule = {
             (hoverTag === 'idem3' && !isE3) ||
             (hoverTag === 'target' && !isTarget));
 
-        roughRoundRect(ctx, cx + 3, cy + 3, cellSize - 6, cellSize - 6, 8, {
+        gridCells.push({
+          id: `crt-cell-${val}`,
+          row: r,
+          col: c,
+          label: shown ? `${val}` : `(${c},${r})`,
+          subLabel,
           fill,
           stroke,
+          labelColor,
+          subLabelColor,
           lw,
           alpha: isDim ? 0.3 : 1,
-          seed: 6100 + r * 37 + c * 19,
-        });
-
-        if (isTarget && stepIdx >= 3) {
-          hachureRect(ctx, cx + 5, cy + 5, cellSize - 10, cellSize - 10, {
-            stroke: pal.green,
-            gap: 9,
-            alpha: 0.25,
-            seed: 6250,
-          });
-        }
-
-        if (shown) {
-          handLabel(ctx, `${val}`, cx + cellSize / 2, cy + cellSize / 2 - (isE5 || isE3 ? 6 : 0), {
-            size: isTarget ? 26 : 22,
-            color: isTarget ? pal.green : isE5 && stepIdx >= 2 ? pal.gold : isE3 && stepIdx >= 2 ? pal.red : pal.ink,
-            halo: pal.halo,
-            alpha: isDim ? 0.3 : 1,
-          });
-        } else {
-          handLabel(ctx, `(${c},${r})`, cx + cellSize / 2, cy + cellSize / 2, {
-            size: 16,
-            color: pal.muted,
-          });
-        }
-
-        if (stepIdx >= 2 && isE5) {
-          handLabel(ctx, `e₅`, cx + cellSize / 2, cy + cellSize - 14, {
-            size: 15,
-            color: pal.gold,
-          });
-        }
-        if (stepIdx >= 2 && isE3) {
-          handLabel(ctx, `e₃`, cx + cellSize / 2, cy + cellSize - 14, {
-            size: 15,
-            color: pal.red,
-          });
-        }
-
-        registerRegion({
-          id: `crt-cell-${val}`,
-          x: cx + 3,
-          y: cy + 3,
-          w: cellSize - 6,
-          h: cellSize - 6,
-          cursor: 'pointer',
           onClick: () => setParam?.(val),
         });
       }
+    }
+
+    drawCellGrid(ctx, pal, grid, gridCells, registerRegion, {
+      inset: 3,
+      radius: 8,
+      fontSize: cellSize >= 56 ? 22 : 14,
+      subFontSize: cellSize >= 56 ? 15 : 11,
+      seedBase: 6100,
+    });
+
+    if (stepIdx >= 3) {
+      const [tcx, tcy] = cellCenter(crt.x);
+      hachureRect(ctx, tcx - cellSize / 2 + 5, tcy - cellSize / 2 + 5, cellSize - 10, cellSize - 10, {
+        stroke: pal.green,
+        gap: 9,
+        alpha: 0.25,
+        seed: 6250,
+      });
     }
 
     if (stepIdx >= 1) {
@@ -263,7 +235,7 @@ export const crtGridProof: ProofModule = {
 
     if (stepIdx >= 3) {
       const [ox, oy] = cellCenter(0);
-      const [ax, ay] = [gx + crt.a * cellSize + cellSize / 2, gy + cellSize / 2];
+      const [ax, ay] = grid.cellCenter(0, crt.a);
       const [tx, ty] = cellCenter(crt.x);
       if (crt.a > 0) {
         roughLine(ctx, ox, oy, ox + (ax - ox) * p, oy, {

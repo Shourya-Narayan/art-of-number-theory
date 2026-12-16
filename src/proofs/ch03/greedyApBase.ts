@@ -1,4 +1,9 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
+import {
+  computeGridLayout,
+  computeStageBox,
+  drawPillBar,
+} from '../../engine/canvasUi';
 import { computeGreedyApSequence } from '../../engine/math/models/ch03';
 import {
   drawSummaryCard,
@@ -100,98 +105,83 @@ export const greedyApBaseProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Top row: Prime toggles + Intruder selector pills
-    const pillW = 132;
-    const pillH = 24;
-    const pStart = layout.leftCx - pillW - 6;
-    const presetY = layout.safeTop + 2;
-    PRIME_PRESETS.forEach((pOpt, i) => {
-      const bx = pStart + i * (pillW + 12);
-      const isCur = pIdx === i;
-      roughRoundRect(ctx, bx, presetY, pillW, pillH, 8, {
-        fill: isCur ? pal.blueSoft : pal.cardBg,
-        stroke: isCur ? pal.blue : pal.cardBorder,
-        lw: isCur ? 2 : 1.2,
-        seed: 37010 + i * 17,
-      });
-      handLabel(ctx, pOpt.label, bx + pillW / 2, presetY + pillH / 2, {
-        size: 11.5,
-        color: isCur ? pal.blue : pal.muted,
-      });
-      registerRegion({
+    const row1 = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      PRIME_PRESETS.map((pOpt, i) => ({
         id: `ap-p-${i}`,
-        x: bx,
-        y: presetY,
-        w: pillW,
-        h: pillH,
-        cursor: 'pointer',
+        label: pOpt.label,
+        active: pIdx === i,
+        tone: 'blue',
         onClick: () => setExtra?.('primeIdx', i),
-      });
-    });
+      })),
+      registerRegion,
+      { y: layout.safeTop + 2, pillW: 132, pillH: 24, gap: 12, fontSize: 11.5, seedBase: 37010, seedStep: 17 }
+    );
 
-    // Intruder y pills row
-    const intY = presetY + pillH + 6;
-    const iPillW = 72;
-    const iRowW = pr.intruders.length * iPillW + (pr.intruders.length - 1) * 6;
-    const iStart = layout.leftCx - iRowW / 2 + 26;
-    handLabel(ctx, `Test y∉S:`, iStart - 34, intY + 11, { size: 11.5, color: pal.muted });
-    pr.intruders.forEach((intVal, idx) => {
-      const bx = iStart + idx * (iPillW + 6);
-      const isCur = intIdx === idx;
-      roughRoundRect(ctx, bx, intY, iPillW, 22, 6, {
-        fill: isCur ? pal.violetSoft : pal.cardBg,
-        stroke: isCur ? pal.violet : pal.cardBorder,
-        lw: isCur ? 2 : 1.1,
-        seed: 37060 + idx * 17,
-      });
-      handLabel(ctx, `y = ${intVal}`, bx + iPillW / 2, intY + 11, {
-        size: 11.5,
-        color: isCur ? pal.violet : pal.muted,
-      });
-      registerRegion({
+    const row2 = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      pr.intruders.map((intVal, idx) => ({
         id: `ap-int-${idx}`,
-        x: bx,
-        y: intY,
-        w: iPillW,
-        h: 22,
-        cursor: 'pointer',
+        label: `Test y=${intVal}`,
+        active: intIdx === idx,
+        tone: 'violet',
         onClick: () => setParam?.(idx),
-      });
-    });
+      })),
+      registerRegion,
+      { y: row1.bottomY + 6, pillW: 84, pillH: 22, gap: 6, radius: 6, fontSize: 11, seedBase: 37060, seedStep: 17 }
+    );
 
     // Band 1: Bijection Grid n (base p-1) -> b_n (read in base p) for n = 0..8
-    const stripW = Math.min(layout.leftW - 44, 480);
-    const colW = stripW / ap.terms.length - 5;
-    const rowStartX = layout.leftCx - (ap.terms.length * (colW + 5) - 5) / 2;
-    const rowY = intY + 42;
+    const stage = computeStageBox(layout, {
+      topY: row2.bottomY + 18,
+      bottomPad: 12,
+      sidePad: 20,
+      maxW: 480,
+    });
+    const gridH = Math.min(64, Math.max(48, stage.h * 0.25));
+    const bijGrid = computeGridLayout(layout, 1, ap.terms.length, {
+      topY: stage.y + 8,
+      bottomPad: Math.max(0, layout.safeBot - (stage.y + 8 + gridH)),
+      sidePad: 20,
+      maxCellW: 54,
+      maxCellH: gridH,
+      minCellW: 16,
+      gapX: 5,
+    });
 
     handLabel(
       ctx,
       `Order-Preserving Morphism: Base-(${pr.p - 1}) digits read in Base-${pr.p} (omits digit ${pr.p - 1})`,
       layout.leftCx,
-      rowY - 8,
+      bijGrid.gy - 12,
       { size: 12.5, color: pal.ink }
     );
 
     ap.terms.forEach((tm, idx) => {
-      const cx = rowStartX + idx * (colW + 5);
+      const cx = bijGrid.gx + idx * (bijGrid.cellW + bijGrid.gapX);
+      const cy = bijGrid.gy;
       const inWitness = stepIdx >= 2 && ap.witnessAp.includes(tm.value);
-      roughRoundRect(ctx, cx, rowY + 4, colW, 64, 6, {
+      roughRoundRect(ctx, cx, cy, bijGrid.cellW, bijGrid.cellH, 6, {
         fill: inWitness ? pal.goldSoft : pal.blueSoft,
         stroke: inWitness ? pal.gold : hoverTag === 'ap-bij' ? pal.blue : pal.cardBorder,
         lw: inWitness ? 2.4 : 1.4,
         seed: 37200 + idx * 19,
       });
-      handLabel(ctx, `n=${tm.n}`, cx + colW / 2, rowY + 16, { size: 11, color: pal.muted });
-      handLabel(ctx, `${tm.basePm1Str}`, cx + colW / 2, rowY + 33, { size: 12.5, color: pal.blue });
-      handLabel(ctx, `${tm.value}`, cx + colW / 2, rowY + 53, {
-        size: 15,
+      handLabel(ctx, `n=${tm.n}`, cx + bijGrid.cellW / 2, cy + bijGrid.cellH * 0.2, { size: 10.5, color: pal.muted });
+      handLabel(ctx, `${tm.basePm1Str}`, cx + bijGrid.cellW / 2, cy + bijGrid.cellH * 0.48, { size: 12, color: pal.blue });
+      handLabel(ctx, `${tm.value}`, cx + bijGrid.cellW / 2, cy + bijGrid.cellH * 0.78, {
+        size: 14.5,
         color: inWitness ? pal.gold : pal.green,
       });
     });
 
     // Band 2: Claim 1 vs Claim 2 Visual Proof Panels
-    const midY = rowY + 84;
-    const panelW = Math.min(layout.leftW - 44, 468);
+    const midY = bijGrid.gy + bijGrid.cellH + 14;
+    const panelW = Math.min(stage.w, 468);
     const pxLeft = layout.leftCx - panelW / 2;
 
     // Claim 1 card (Column wrap mod p kills p-term APs inside S)

@@ -1,6 +1,6 @@
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeEisensteinNewtonPolygon } from '../../engine/math/models/ch10';
-import { drawPillBar } from '../../engine/canvasUi';
+import { computeStageBox, drawPillBar } from '../../engine/canvasUi';
 import {
   dotPoint,
   drawSummaryCard,
@@ -92,7 +92,7 @@ export const eisensteinNewtonProof: ProofModule = {
     const n = model.coeffsAsc.length - 1;
 
     // Top clickable preset pills
-    const { y: pillY } = drawPillBar(
+    const { bottomY: pillBot } = drawPillBar(
       ctx,
       pal,
       layout,
@@ -108,12 +108,18 @@ export const eisensteinNewtonProof: ProofModule = {
     );
 
     // Newton Polygon plot area
-    const topSpace = pillY + 46;
     const splitBoxH = 98;
-    const plotW = Math.min(layout.leftW - 96, 440);
-    const plotH = Math.max(140, layout.safeBot - topSpace - splitBoxH - 42);
-    const ox = layout.leftCx - plotW / 2 + 12;
-    const oy = topSpace + plotH;
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 16,
+      bottomPad: splitBoxH + 42,
+      sidePad: 48,
+      maxW: 440,
+      centerShiftX: 12,
+    });
+    const plotW = stage.w;
+    const plotH = Math.max(140, stage.h);
+    const ox = stage.x;
+    const oy = stage.y + plotH;
 
     const maxVp = 3; // y in {0, 1, 2, 3(=inf)}
     const toXY = (deg: number, vpVal: number | null): [number, number] => [

@@ -1,13 +1,55 @@
-import { ExternalLink, Sparkles } from 'lucide-react';
+import { Calendar, Clock, ExternalLink, Play, ShieldAlert, Sparkles } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { CH12_DAILY_DRILL_LOOP, CH12_SPRINT_DAYS, CH12_SPRINT_WEEKS } from '../../data/ch12';
+import {
+  buildRevisionSessionPlanInput,
+  type AdaptiveRevisionItem,
+  type AdaptiveRevisionPlan,
+  type ExamFocusProfile,
+  type RevisionSessionBlock,
+} from '../../engine/revisionPlanner';
+import type { CreateCustomGuidedSessionParams } from '../../engine/sessionLifecycle';
 import { MathText } from '../MathText';
 
 interface SprintPlannerTabProps {
+  revisionPlan?: AdaptiveRevisionPlan;
+  examFocus?: ExamFocusProfile;
+  daysUntilExam?: number;
+  dailyMinutes?: number;
+  onChangeExamFocus?: (focus: ExamFocusProfile) => void;
+  onChangeDaysUntilExam?: (days: number) => void;
+  onChangeDailyMinutes?: (minutes: number) => void;
+  onStartCustomSession?: (params: CreateCustomGuidedSessionParams) => void;
   onJumpTo: (chapter: number, id: string) => void;
 }
 
-export const SprintPlannerTab = memo(function SprintPlannerTab({ onJumpTo }: SprintPlannerTabProps) {
+const FOCUS_OPTIONS: Array<{ id: ExamFocusProfile; label: string }> = [
+  { id: 'balanced', label: 'Balanced ISI + CMI' },
+  { id: 'isi_uga_ugb', label: 'ISI UGA / UGB' },
+  { id: 'cmi_part_a_b', label: 'CMI Part A / B' },
+];
+
+const HORIZON_OPTIONS = [7, 14, 28] as const;
+const MINUTE_OPTIONS = [30, 45, 75] as const;
+
+const BUCKET_CLASS: Record<AdaptiveRevisionItem['bucket'], string> = {
+  repair_prereq: 'bg-[var(--red-soft)] text-[var(--red)]',
+  due_review: 'bg-[var(--gold-soft)] text-[var(--gold)]',
+  exam_pyq: 'bg-[var(--blue-soft)] text-[var(--blue)]',
+  frontier: 'bg-[var(--accent-soft)] text-[var(--accent)]',
+};
+
+export const SprintPlannerTab = memo(function SprintPlannerTab({
+  revisionPlan,
+  examFocus = 'balanced',
+  daysUntilExam = 14,
+  dailyMinutes = 45,
+  onChangeExamFocus,
+  onChangeDaysUntilExam,
+  onChangeDailyMinutes,
+  onStartCustomSession,
+  onJumpTo,
+}: SprintPlannerTabProps) {
   const [sprintWeekFilter, setSprintWeekFilter] = useState<number | 'All'>('All');
 
   const filteredSprintDays = useMemo(() => {
@@ -15,8 +57,228 @@ export const SprintPlannerTab = memo(function SprintPlannerTab({ onJumpTo }: Spr
     return CH12_SPRINT_DAYS.filter((d) => d.week === sprintWeekFilter);
   }, [sprintWeekFilter]);
 
+  const todayBlock = revisionPlan?.dailyPlan[0] ?? null;
+  const startBlock = (block: RevisionSessionBlock) => {
+    onStartCustomSession?.(buildRevisionSessionPlanInput(block.items, {
+      title: `${block.label} Revision (${block.totalMinutes}m)`,
+      subtitle: block.focusSummary,
+    }));
+  };
+
   return (
     <div className="space-y-3.5">
+      {/* Adaptive Exam Revision & Spaced-Repetition Planner */}
+      {revisionPlan && (
+        <div
+          data-testid="adaptive-revision-planner"
+          className="sketch-card px-4 py-3.5 space-y-3 border-[var(--accent-border)]"
+        >
+          <div className="flex items-start justify-between gap-3 flex-wrap">
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="proof-badge">Adaptive Engine</span>
+                <span className="text-[11px] font-bold text-[var(--accent)]">
+                  Exam Readiness {revisionPlan.summaryStats.examReadyPct}%
+                </span>
+                <span className="text-[11px] font-semibold text-[var(--muted)]">
+                  {revisionPlan.summaryStats.dueNowCount} due ·{' '}
+                  {revisionPlan.summaryStats.repairNeededCount} repair ·{' '}
+                  {revisionPlan.summaryStats.masteredCount} mastered
+                </span>
+              </div>
+              <h3 className="text-[15px] font-bold text-[var(--ink)] mt-1 mb-0">
+                Today&apos;s Adaptive Exam Revision Plan
+              </h3>
+            </div>
+
+            {onStartCustomSession && todayBlock && (
+              <button
+                type="button"
+                id="startAdaptiveRevisionBtn"
+                onClick={() => startBlock(todayBlock)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12px] font-bold bg-[var(--accent)] text-white shadow-sm hover:brightness-105 cursor-pointer"
+              >
+                <Play size={12} />
+                <span>Start Today&apos;s Queue ({todayBlock.items.length})</span>
+              </button>
+            )}
+          </div>
+
+          {/* Focus / Horizon / Daily Budget Controls */}
+          <div className="flex items-center gap-3 flex-wrap text-[11px]">
+            <div className="flex items-center gap-1 flex-wrap">
+              <span className="font-bold text-[var(--muted)] mr-1">Target:</span>
+              {FOCUS_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => onChangeExamFocus?.(opt.id)}
+                  className={`step-pill ${examFocus === opt.id ? 'active' : ''}`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-1 flex-wrap">
+              <Calendar size={12} className="text-[var(--muted)]" />
+              {HORIZON_OPTIONS.map((days) => (
+                <button
+                  key={days}
+                  type="button"
+                  onClick={() => onChangeDaysUntilExam?.(days)}
+                  className={`step-pill ${daysUntilExam === days ? 'active' : ''}`}
+                >
+                  {days}d left
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-1 flex-wrap">
+              <Clock size={12} className="text-[var(--muted)]" />
+              {MINUTE_OPTIONS.map((mins) => (
+                <button
+                  key={mins}
+                  type="button"
+                  onClick={() => onChangeDailyMinutes?.(mins)}
+                  className={`step-pill ${dailyMinutes === mins ? 'active' : ''}`}
+                >
+                  {mins}m/day
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Today's Priority Queue Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            {todayBlock?.items.map((entry) => {
+              const recallLabel =
+                entry.retention.dueState === 'unseen'
+                  ? 'Unseen'
+                  : `${Math.round(entry.retention.retention * 100)}% recall`;
+              return (
+                <div
+                  key={entry.contentId}
+                  data-revision-id={entry.contentId}
+                  className="rounded-xl border border-[var(--island-border)] bg-[var(--bg)]/60 px-3 py-2.5 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span
+                        className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${BUCKET_CLASS[entry.bucket]}`}
+                      >
+                        {entry.roleLabel}
+                      </span>
+                      <span className="text-[11px] font-bold text-[var(--accent)]">
+                        Ch.{entry.item.chapter} · {entry.item.badge}
+                      </span>
+                    </div>
+                    <span className="text-[10.5px] font-semibold text-[var(--muted)]">
+                      {recallLabel} · {entry.estimatedMinutes}m
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onJumpTo(entry.item.chapter, entry.item.id)}
+                    className="text-left block w-full text-[12.5px] font-bold text-[var(--ink)] hover:text-[var(--accent)] cursor-pointer"
+                  >
+                    {entry.item.title}
+                  </button>
+
+                  <div className="text-[11px] text-[var(--muted)] leading-snug">
+                    {entry.reason}
+                  </div>
+
+                  <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
+                    {entry.examLabels.slice(0, 2).map((lbl) => (
+                      <span
+                        key={lbl}
+                        className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--btn-hover)] text-[var(--ink)]"
+                      >
+                        {lbl}
+                      </span>
+                    ))}
+                    {entry.weakPrereqItem && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onJumpTo(entry.weakPrereqItem!.chapter, entry.weakPrereqItem!.id)
+                        }
+                        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--red-soft)] text-[var(--red)] cursor-pointer"
+                      >
+                        <ShieldAlert size={10} />
+                        <span>Fix {entry.weakPrereqItem.badge} first</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* 3-Day Schedule Blocks */}
+          {revisionPlan.dailyPlan.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+              {revisionPlan.dailyPlan.map((block) => (
+                <div
+                  key={block.dayIndex}
+                  className="rounded-xl border border-[var(--island-border)] px-3 py-2 flex items-center justify-between gap-2"
+                >
+                  <div className="min-w-0">
+                    <div className="text-[11.5px] font-bold text-[var(--ink)]">
+                      {block.label} · {block.totalMinutes}m ({block.items.length})
+                    </div>
+                    <div className="text-[10.5px] text-[var(--muted)]">
+                      {block.focusSummary}
+                    </div>
+                    <div className="text-[10.5px] text-[var(--ink)] mt-1">
+                      {block.items.map(entry => entry.item.badge).join(' · ')}
+                    </div>
+                  </div>
+                  {onStartCustomSession && (
+                    <button
+                      type="button"
+                      aria-label={`Launch ${block.label} revision, ${block.items.length} items, ${block.totalMinutes} minutes`}
+                      onClick={() => startBlock(block)}
+                      className="shrink-0 px-2 py-1 rounded-lg text-[10.5px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] cursor-pointer"
+                    >
+                      Launch
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Compact Chapter Readiness Heatmap (Ch. 1-11) */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-1.5 pt-1">
+            {revisionPlan.chapterHealth.map((ch) => (
+              <div
+                key={ch.chapter}
+                className="rounded-lg border border-[var(--island-border)] px-2.5 py-1.5 text-[10.5px] space-y-1"
+                title={ch.focusReason}
+              >
+                <div className="flex items-center justify-between font-bold text-[var(--ink)]">
+                  <span>Ch. {ch.chapter}</span>
+                  <span className="text-[var(--accent)]">{ch.readinessPct}%</span>
+                </div>
+                <div className="h-1.5 rounded-full bg-[var(--btn-hover)] overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-[var(--accent)]"
+                    style={{ width: `${Math.max(4, ch.readinessPct)}%` }}
+                  />
+                </div>
+                <div className="flex items-center justify-between text-[9.5px] text-[var(--muted)]">
+                  <span>{ch.weakOrDueCount > 0 ? `${ch.weakOrDueCount} due` : `${ch.pyqCount} PYQs`}</span>
+                  <span className="font-bold uppercase">
+                    {ch.recommendedAction === 'drill_pyqs' ? 'PYQs' : ch.recommendedAction}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Daily Drill Loop Banner */}
       <div className="sketch-card px-4 py-2.5 bg-[var(--accent-soft)]/40 border-[var(--accent-border)] text-[12.5px] font-bold text-[var(--ink)] flex items-center justify-between gap-2 flex-wrap">
         <span>{CH12_DAILY_DRILL_LOOP}</span>

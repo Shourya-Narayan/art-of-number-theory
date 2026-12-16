@@ -18,8 +18,9 @@ import {
 import { packAtlasRow } from '../src/data/atlasCodec.ts';
 import { atlasEntries } from '../src/data/atlasEntries.ts';
 import { atlasSearch } from '../src/data/atlasSearch.ts';
-import { getContentId } from '../src/data/contentIdentity.ts';
+import { getContentId, type ContentId } from '../src/data/contentIdentity.ts';
 import { pyqMeta, type PyqMetaEntry } from '../src/data/pyqMeta.ts';
+import { CONCEPT_TAXONOMY, type ConceptDefinition } from '../src/engine/conceptSearch.ts';
 import {
   CURRICULUM_SCHEMA_VERSION,
   RELATION_KINDS,
@@ -347,6 +348,9 @@ test('full repository curriculum passes Stage 1E schema validation with exact re
     alternativeOf: 4,
     commonlyConfusedWith: 4,
   });
+  assert.equal(report.audit.counts.conceptDefinitions, CONCEPT_TAXONOMY.length);
+  assert.equal(report.audit.counts.conceptStarterTargets >= 40, true);
+  assert.deepEqual(report.audit.issues.brokenConceptTargets, []);
 });
 
 test('positive synthetic fixture with all 6 typed relation kinds and forward non-requires links passes', () => {
@@ -366,6 +370,28 @@ test('positive synthetic fixture with all 6 typed relation kinds and forward non
     alternativeOf: 1,
     commonlyConfusedWith: 1,
   });
+  assert.equal(report.audit.counts.conceptDefinitions, 0);
+  assert.equal(report.audit.counts.conceptStarterTargets, 0);
+
+  const withConcepts = makeSyntheticInput();
+  withConcepts.conceptTaxonomy = [
+    {
+      id: 'demo-concept',
+      label: 'Demo Concept',
+      shortLabel: 'Demo',
+      category: 'technique',
+      chapters: [1, 2],
+      aliases: ['demo'],
+      keywords: ['base'],
+      starterIds: ['1/lem-1.1', '1/thm-1.2', '2/thm-2.1'],
+      description: 'Valid synthetic concept definition.',
+    },
+  ];
+  const withConceptsReport = validateCurriculumSchema(withConcepts);
+  assert.equal(withConceptsReport.ok, true, formatValidationIssues(withConceptsReport.issues));
+  assert.equal(withConceptsReport.audit.counts.conceptDefinitions, 1);
+  assert.equal(withConceptsReport.audit.counts.conceptStarterTargets, 3);
+  assert.deepEqual(withConceptsReport.audit.issues.brokenConceptTargets, []);
 });
 
 test('negative fixtures report sourceId, field, and target for schema version, renderers, aliases, aids, ch12, unexpected refs, and supplied-corpus isolation', () => {
@@ -846,4 +872,69 @@ test('real Vite packed modules round-trip all 6 typed relation kinds, optional p
       } as unknown as ProofSummary),
     /Legacy refs field is not supported on 1\/bridge-1\.0/
   );
+});
+
+test('negative fixtures reject broken, noncanonical, duplicate, out-of-chapter, and empty conceptTaxonomy definitions', () => {
+  const invalidInput = makeSyntheticInput();
+  const conceptBase = {
+    label: 'Broken Concept',
+    shortLabel: 'Broken',
+    category: 'technique' as const,
+    chapters: [1] as const,
+    aliases: ['broken'],
+    keywords: ['broken'],
+    description: 'Synthetic negative concept fixture.',
+  };
+
+  invalidInput.conceptTaxonomy = [
+    {
+      ...conceptBase,
+      id: 'bad-targets',
+      starterIds: [
+        '1/missing-99',
+        '1/demo-live',
+        '2/lem-1.1',
+        'ch1/lem-1.1' as unknown as ContentId,
+        '2/thm-2.1',
+        '1/lem-1.1',
+        '1/lem-1.1',
+      ],
+    },
+    {
+      ...conceptBase,
+      id: 'bad-targets',
+      starterIds: ['1/thm-1.2'],
+    },
+    {
+      ...conceptBase,
+      id: 'empty-starters',
+      starterIds: [],
+    },
+  ] satisfies readonly ConceptDefinition[];
+
+  const report = validateCurriculumSchema(invalidInput);
+  assert.equal(report.ok, false);
+  assert.equal(report.audit.counts.conceptDefinitions, 3);
+  assert.equal(report.audit.counts.conceptStarterTargets, 8);
+
+  const hasIssue = (code: string, sourceId: string, field: string, target: string): boolean =>
+    report.issues.some(
+      (issue) =>
+        issue.code === code &&
+        issue.sourceId === sourceId &&
+        issue.field === field &&
+        issue.target === target
+    );
+
+  assert.equal(hasIssue('broken-concept-target', 'concept:bad-targets', 'starterIds[0]', '1/missing-99'), true);
+  assert.equal(hasIssue('broken-concept-target', 'concept:bad-targets', 'starterIds[1]', '1/demo-live'), true);
+  assert.equal(hasIssue('broken-concept-target', 'concept:bad-targets', 'starterIds[2]', '2/lem-1.1'), true);
+  assert.equal(hasIssue('broken-concept-target', 'concept:bad-targets', 'starterIds[3]', 'ch1/lem-1.1'), true);
+  assert.equal(hasIssue('broken-concept-target', 'concept:bad-targets', 'starterIds[4]', '2/thm-2.1'), true);
+  assert.equal(hasIssue('broken-concept-target', 'concept:bad-targets', 'starterIds[6]', '1/lem-1.1'), true);
+  assert.equal(hasIssue('broken-concept-target', 'concept:bad-targets', 'id', 'bad-targets'), true);
+  assert.equal(hasIssue('broken-concept-target', 'concept:empty-starters', 'starterIds', ''), true);
+
+  const formatted = formatValidationIssues(report.issues);
+  assert.equal(formatted.includes('\u2014'), false);
 });

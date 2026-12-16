@@ -1,9 +1,17 @@
+import {
+  computeStageBox,
+  createPlotFrame,
+  drawLegendRow,
+  drawPillBar,
+  drawPlotGridAndAxes,
+} from '../../engine/canvasUi';
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeUltrametricOddHarmonic } from '../../engine/math/models/ch08';
 import {
   drawSummaryCard,
   hachureRect,
   handLabel,
+  roughLine,
   roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
@@ -76,33 +84,20 @@ export const ultrametricLockProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Preset pills at top
-    const pillW = Math.min(104, Math.floor((layout.leftW - 36) / ULTRA_PRESETS.length));
-    const gap = 6;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((ULTRA_PRESETS.length * (pillW + gap)) - gap) / 2;
-    ULTRA_PRESETS.forEach((item, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = idx === pIdx;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? (item.tie ? pal.redSoft : pal.blueSoft) : pal.cardBg,
-        stroke: active ? (item.tie ? pal.red : pal.blue) : pal.cardBorder,
-        lw: active ? 2 : 1.1,
-        seed: 35010 + idx * 17,
-      });
-      handLabel(ctx, item.label, bx + pillW / 2, pillY + 12, {
-        size: 11,
-        color: active ? (item.tie ? pal.red : pal.blue) : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      ULTRA_PRESETS.map((item, idx) => ({
         id: `ultra-preset-${idx}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
+        label: item.label,
+        active: idx === pIdx,
+        tone: item.tie ? 'red' : 'blue',
         onClick: () => setParam?.(idx),
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 104, gap: 6, fontSize: 11, seedBase: 35010 }
+    );
 
     const data = pr.tie
       ? {
@@ -133,49 +128,70 @@ export const ultrametricLockProof: ProofModule = {
       { label: data.sumLabel, vpVal: data.sumVp, isUniqueMin: false, isTie: pr.tie, isSum: true },
     ];
 
-    const chartW = Math.min(layout.leftW - 60, 490);
-    const ox = layout.leftCx - chartW / 2 + 12;
-    const topSpace = pillY + 46;
-    const availH = Math.max(170, layout.safeBot - topSpace - 38);
-    const zeroY = pr.tie ? topSpace + availH - 22 : topSpace + 70;
-    const unitPx = Math.min(62, Math.floor((availH - 96) / 2.2));
-    const slotW = chartW / allCols.length;
-    const barW = Math.min(60, slotW * 0.68);
-
-    // Zero baseline v_p = 0 (Integers live >= 0!)
-    roughRoundRect(ctx, ox - 8, zeroY - 1, chartW + 16, 2, 1, {
-      fill: pal.ink,
-      stroke: pal.ink,
-      lw: 1.5,
-      seed: 35200,
+    const compact = layout.leftW < 340;
+    const minDomainY = Math.min(0, data.minVp, data.sumVp) - 0.35;
+    const maxDomainY = Math.max(1, ...allCols.map((c) => c.vpVal)) + 0.45;
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 24,
+      bottomPad: 44,
+      sidePad: compact ? 34 : 44,
+      maxW: 490,
+      maxH: 250,
+      centerShiftX: 8,
     });
-    handLabel(ctx, `v_${pr.p} = 0 (ℤ threshold)`, ox - 6, zeroY - 12, {
-      size: 12,
+    const frame = createPlotFrame(stage, {
+      xMin: 0,
+      xMax: allCols.length,
+      yMin: minDomainY,
+      yMax: maxDomainY,
+    });
+    const yTicks: number[] = [];
+    for (let v = Math.ceil(minDomainY); v <= Math.floor(maxDomainY); v++) {
+      yTicks.push(v);
+    }
+
+    drawPlotGridAndAxes(ctx, pal, frame, {
+      xTicks: [],
+      yTicks,
+      yAxisLabel: `v_${pr.p}`,
+      tickFontSize: 12,
+      axisLabelFontSize: 14,
+      axisOverhang: 6,
+      seedBase: 35200,
+    });
+
+    const zeroY = frame.toY(0);
+    const slotW = stage.w / allCols.length;
+    const barW = Math.min(60, slotW * 0.66);
+
+    handLabel(ctx, `v_${pr.p} = 0 (ℤ threshold)`, stage.x + 6, zeroY - 12, {
+      size: compact ? 10 : 12,
       color: pal.muted,
       align: 'left',
+      halo: pal.halo,
     });
 
     // Lock level dashed line at minVp
-    const minY = zeroY - data.minVp * unitPx;
+    const minY = frame.toY(data.minVp);
     if (stepIdx >= 1) {
-      roughRoundRect(ctx, ox - 8, minY - 1, chartW + 16, 2, 1, {
-        fill: pr.tie ? pal.red : pal.gold,
+      roughLine(ctx, stage.x - 4, minY, stage.right + 4, minY, {
         stroke: pr.tie ? pal.red : pal.gold,
-        lw: 1.4,
-        alpha: 0.72,
+        lw: 1.6,
+        dash: [5, 4],
+        alpha: 0.78,
         seed: 35250,
       });
       handLabel(
         ctx,
         pr.tie ? `Tied min = 1` : `Unique min = ${data.minVp}`,
-        ox + chartW,
-        minY + (pr.tie ? -14 : 14),
-        { size: 12, color: pr.tie ? pal.red : pal.gold, align: 'right' }
+        stage.right - 2,
+        minY + (pr.tie ? -12 : 14),
+        { size: compact ? 10 : 12, color: pr.tie ? pal.red : pal.gold, align: 'right', halo: pal.halo }
       );
     }
 
     allCols.forEach((item: { label: string; vpVal: number; isUniqueMin: boolean; isTie: boolean; isSum?: boolean }, i) => {
-      const bx = ox + i * slotW + (slotW - barW) / 2;
+      const bx = stage.x + i * slotW + (slotW - barW) / 2;
       const isSum = Boolean(item.isSum);
       if (isSum && stepIdx === 0) return;
 
@@ -207,10 +223,11 @@ export const ultrametricLockProof: ProofModule = {
           alpha: hoverTag === 'bundle' ? 1 : 0.85,
           seed: 35400 + i * 29,
         });
-        handLabel(ctx, `v=0`, bx + barW / 2, zeroY, { size: 12, color: col });
+        handLabel(ctx, `v=0`, bx + barW / 2, zeroY, { size: compact ? 10 : 12, color: col });
       } else {
-        const yTop = item.vpVal > 0 ? zeroY - item.vpVal * unitPx * scaleP : zeroY;
-        const h = Math.abs(item.vpVal) * unitPx * scaleP;
+        const targetY = frame.toY(item.vpVal * scaleP);
+        const yTop = Math.min(zeroY, targetY);
+        const h = Math.abs(targetY - zeroY);
         roughRoundRect(ctx, bx, yTop, barW, Math.max(4, h), 7, {
           fill: soft,
           stroke: col,
@@ -225,17 +242,36 @@ export const ultrametricLockProof: ProofModule = {
           seed: 35450 + i * 29,
         });
         handLabel(ctx, `v=${item.vpVal}`, bx + barW / 2, item.vpVal > 0 ? yTop - 13 : yTop + h + 13, {
-          size: 13,
+          size: compact ? 11 : 13,
           color: col,
           halo: pal.halo,
         });
       }
 
       handLabel(ctx, item.label, bx + barW / 2, pr.tie ? zeroY + 18 : zeroY - 26, {
-        size: 14,
+        size: compact ? 11 : 14,
         color: isSum ? col : pal.ink,
+        halo: pal.halo,
       });
     });
+
+    drawLegendRow(
+      ctx,
+      pal,
+      pr.tie
+        ? [
+            { label: 'Tied min', tone: 'red', swatch: 'box' },
+            { label: 'Sum jump', tone: 'red', swatch: 'line' },
+          ]
+        : [
+            { label: 'Unique min', tone: 'gold', swatch: 'box' },
+            { label: 'v ≥ 0', tone: 'blue', swatch: 'box' },
+            { label: 'Locked sum', tone: 'green', swatch: 'box' },
+          ],
+      layout.leftCx,
+      layout.safeBot - 15,
+      { fontSize: compact ? 10 : 12, swatchSize: 4, maxWidth: layout.leftW - 24, seedBase: 35800 }
+    );
 
     const summary: SummaryLine[] = pr.tie
       ? [

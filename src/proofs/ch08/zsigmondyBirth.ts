@@ -1,3 +1,4 @@
+import { computeStageBox, drawLegendRow, drawPillBar } from '../../engine/canvasUi';
 import { clamp, easeOutCubic } from '../../engine/math/core';
 import { computeZsigmondyChart } from '../../engine/math/models/ch08';
 import {
@@ -72,44 +73,39 @@ export const zsigmondyBirthProof: ProofModule = {
     const prog = easeOutCubic(t);
 
     // Preset pills at top
-    const pillW = 86;
-    const gap = 8;
-    const pillY = layout.safeTop + 6;
-    const startX = layout.leftCx - ((ZSIG_PRESETS.length * (pillW + gap)) - gap) / 2;
-    ZSIG_PRESETS.forEach((item, idx) => {
-      const bx = startX + idx * (pillW + gap);
-      const active = idx === pIdx;
-      roughRoundRect(ctx, bx, pillY, pillW, 24, 8, {
-        fill: active ? pal.greenSoft : pal.cardBg,
-        stroke: active ? pal.green : pal.cardBorder,
-        lw: active ? 2 : 1.2,
-        seed: 36010 + idx * 17,
-      });
-      handLabel(ctx, item.label, bx + pillW / 2, pillY + 12, {
-        size: 13,
-        color: active ? pal.green : pal.muted,
-      });
-      registerRegion({
+    const { bottomY: pillBot } = drawPillBar(
+      ctx,
+      pal,
+      layout,
+      ZSIG_PRESETS.map((item, idx) => ({
         id: `zsig-fam-${idx}`,
-        x: bx,
-        y: pillY,
-        w: pillW,
-        h: 24,
-        cursor: 'pointer',
+        label: item.label,
+        active: idx === pIdx,
+        tone: 'green',
         onClick: () => {
           setParam?.(idx);
           setExtra?.('selN', item.isSum ? 3 : 6);
         },
-      });
-    });
+      })),
+      registerRegion,
+      { pillW: 86, gap: 8, fontSize: 13, seedBase: 36010 }
+    );
 
     const selN = clamp(Math.round(Number(extra?.selN ?? (pr.isSum ? 3 : 6))), 1, maxN);
-    const topY = pillY + 38;
-    const availH = Math.max(180, layout.safeBot - topY - 22);
-    const rowH = Math.min(44, Math.floor((availH - (maxN - 1) * 8) / maxN));
-    const rowStep = rowH + 8;
-    const rowW = Math.min(layout.leftW - 32, 510);
-    const rx = layout.leftCx - rowW / 2;
+    const stage = computeStageBox(layout, {
+      topY: pillBot + 14,
+      bottomPad: 34,
+      sidePad: 16,
+      maxW: 510,
+    });
+    const rowGap = 7;
+    const rowH = Math.min(44, Math.max(18, Math.floor((stage.h - (maxN - 1) * rowGap) / maxN)));
+    const rowStep = rowH + rowGap;
+    const totalRowsH = maxN * rowH + (maxN - 1) * rowGap;
+    const topY = stage.cy - totalRowsH / 2;
+    const rowW = stage.w;
+    const rx = stage.x;
+    const compact = rowW < 300;
 
     chart.rows.forEach((row, idx) => {
       const ry = topY + idx * rowStep;
@@ -133,32 +129,44 @@ export const zsigmondyBirthProof: ProofModule = {
       });
 
       const expr = `${pr.a}^${row.n}${pr.isSum ? '+' : '−'}${pr.b === 1 ? '1' : `${pr.b}^${row.n}`} = ${row.valStr}`;
-      handLabel(ctx, `n=${row.n}:  ${expr}`, rx + 12, ry + rowH / 2, {
-        size: 13,
+      handLabel(ctx, `n=${row.n}:  ${expr}`, rx + 10, ry + rowH / 2, {
+        size: compact ? 10 : 13,
         color: row.isException ? pal.red : pal.ink,
         align: 'left',
       });
 
       // Prime factor badges aligned from left after expression
-      let badgeX = rx + 216;
+      let badgeX = rx + (compact ? 116 : 216);
       row.primes.forEach((pm, pi) => {
-        const bw = pm.p >= 1000 ? 64 : pm.p >= 100 ? 52 : pm.p >= 10 ? 44 : 36;
+        const bw = compact
+          ? pm.p >= 100
+            ? 38
+            : pm.p >= 10
+              ? 32
+              : 26
+          : pm.p >= 1000
+            ? 64
+            : pm.p >= 100
+              ? 52
+              : pm.p >= 10
+                ? 44
+                : 36;
         if (badgeX + bw > rx + rowW - 8) return;
         const pCol = pm.isPrimitive ? pal.green : pal.muted;
-        roughRoundRect(ctx, badgeX, ry + 6, bw, rowH - 12, 6, {
+        roughRoundRect(ctx, badgeX, ry + 5, bw, Math.max(8, rowH - 10), 6, {
           fill: pm.isPrimitive ? pal.greenSoft : pal.bg,
           stroke: pCol,
           lw: pm.isPrimitive ? 2 : 1.1,
           seed: 36400 + idx * 31 + pi * 11,
         });
         handLabel(ctx, `${pm.p}${pm.isPrimitive ? '★' : ''}`, badgeX + bw / 2, ry + rowH / 2, {
-          size: 12,
+          size: compact ? 9.5 : 12,
           color: pCol,
         });
-        badgeX += bw + 6;
+        badgeX += bw + (compact ? 4 : 6);
       });
 
-      if (row.isException) {
+      if (row.isException && !compact) {
         handLabel(ctx, `EXCEPTION! (0 new)`, rx + rowW - 10, ry + rowH / 2, {
           size: 12,
           color: pal.red,
@@ -176,6 +184,19 @@ export const zsigmondyBirthProof: ProofModule = {
         onClick: () => setExtra?.('selN', row.n),
       });
     });
+
+    drawLegendRow(
+      ctx,
+      pal,
+      [
+        { label: 'New ★', tone: 'green', swatch: 'box' },
+        { label: 'Recycled', tone: 'muted', swatch: 'box' },
+        { label: 'Exception', tone: 'red', swatch: 'box' },
+      ],
+      layout.leftCx,
+      layout.safeBot - 15,
+      { fontSize: compact ? 10 : 12, swatchSize: 4, maxWidth: layout.leftW - 24, seedBase: 36800 }
+    );
 
     const activeRow = chart.rows[selN - 1] ?? chart.rows[0];
     const newPrimes = activeRow.primes.filter((x) => x.isPrimitive).map((x) => x.p);

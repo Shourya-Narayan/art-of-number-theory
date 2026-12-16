@@ -1,7 +1,8 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { AlertTriangle, X } from 'lucide-react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LiveModeToggle } from './components/LiveModeToggle';
 import { SliderIsland } from './components/SliderIsland';
-import { StoryDock } from './components/StoryDock';
+import { StoryDock, type StoryDockGuidedSession } from './components/StoryDock';
 import { TopToolbar } from './components/TopToolbar';
 import {
   WhiteboardCanvas,
@@ -11,11 +12,16 @@ import { WorkspaceOverlays } from './components/WorkspaceOverlays';
 import { ZoomIsland } from './components/ZoomIsland';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { TheoremLinkProvider } from './context/TheoremLinkContext';
-import { DEFAULT_INITIAL_ITEM, resolveProofItem } from './data/catalogIndex';
+import { ALL_PROOF_ITEMS, DEFAULT_INITIAL_ITEM } from './data/catalogIndex';
 import { getContentId } from './data/contentIdentity';
 import { loadProof, preloadInitialProof } from './data/loadProof';
 import type { LiveViewMode, ProofSummary } from './data/types';
-import { formatHash, parseHash } from './engine/mathUtils';
+import type { LearningEvent, LearningEventInput } from './engine/learningHistory';
+import {
+  deriveUnifiedSessionView,
+  type GuidedSessionPreset,
+} from './engine/sessionLifecycle';
+import { formatHash } from './engine/math/routing';
 import {
   getPenWidthPx,
   getSurfaceTheme,
@@ -30,6 +36,9 @@ import {
 } from './engine/zoomControl';
 import { usePersonalization } from './hooks/usePersonalization';
 import { usePlaybackController } from './hooks/usePlaybackController';
+import { useActiveProofSession } from './hooks/useActiveProofSession';
+import { useGuidedSession } from './hooks/useGuidedSession';
+import { useLearningHistory } from './hooks/useLearningHistory';
 import {
   getCommandCenterInitialTab,
   useProofNavigation,
@@ -39,7 +48,10 @@ import { useProofProgress } from './hooks/useProofProgress';
 import { useWorkspaceOverlays } from './hooks/useWorkspaceOverlays';
 import { useWorkspaceShortcuts } from './hooks/useWorkspaceShortcuts';
 import { toSafeItemKey } from './lib/studyValidation';
-import { isChunkLoadError, recoverFromChunkError } from './lib/chunkRecovery';
+import {
+  loadInitialProofWithRecovery,
+  resolveStartupTarget,
+} from './lib/initialProofRecovery';
 import type { ThemeMode, ToolMode } from './types/proof';
 
 const AlgebraicWhiteboard = lazy(() =>
@@ -57,44 +69,61 @@ export default function App() {
   );
   const [initial, setInitial] = useState<LoadedProof | null>(null);
   const [loadError, setLoadError] = useState<Error | null>(null);
+  const [recoveryNotice, setRecoveryNotice] = useState<string | null>(null);
 
   useEffect(() => {
     if (initial) return;
+    let active = true;
     let revision = 0;
 
-    // Consume the preload promise already kicked off in main.tsx before React mounted
-    const initialReq = ++revision;
-    preloadInitialProof().then(
-      (loaded) => {
-        if (initialReq === revision) setInitial(loaded);
-      },
-      (error) => {
-        if (isChunkLoadError(error)) {
-          void recoverFromChunkError(false);
+    const loadForHash = (hash: string, usePreload: boolean) => {
+      const request = ++revision;
+      const isStale = () => !active || request !== revision;
+      const target = resolveStartupTarget(hash);
+
+      void loadInitialProofWithRecovery(hash, {
+        loadPrimary: () =>
+          usePreload
+            ? preloadInitialProof(hash)
+            : loadProof(target.entry, target.position),
+        loadFallback: () => loadProof(DEFAULT_INITIAL_ITEM, {}),
+        isStale,
+      }).then((result) => {
+        if (!active || request !== revision || result.status === 'stale') return;
+        if (result.status === 'error') {
+          setLoadError(result.error);
+          return;
         }
-        if (initialReq === revision) setLoadError(error);
-      }
-    );
+        setLoadError(null);
+        if (result.status === 'recovered') {
+          const fallbackHash = formatHash(
+            result.loaded.item.chapter,
+            result.loaded.item.id,
+            result.loaded.stepIdx,
+            result.loaded.view,
+            result.loaded.solution
+          );
+          if (typeof window !== 'undefined' && window.location.hash !== fallbackHash) {
+            window.history?.replaceState?.(null, '', fallbackHash);
+          }
+          setRecoveryNotice(result.notice);
+        } else {
+          setRecoveryNotice(null);
+        }
+        setInitial(result.loaded);
+      });
+    };
+
+    // Consume the preload promise already kicked off in main.tsx before React mounts
+    loadForHash(window.location.hash, true);
 
     const onHashChange = () => {
-      const request = ++revision;
-      const position = parseHash(window.location.hash);
-      const entry = position && resolveProofItem(position.chapter, position.id);
-      loadProof(entry ?? DEFAULT_INITIAL_ITEM, position ?? {}).then(
-        (loaded) => {
-          if (request === revision) setInitial(loaded);
-        },
-        (error) => {
-          if (isChunkLoadError(error)) {
-            void recoverFromChunkError(false);
-          }
-          if (request === revision) setLoadError(error);
-        }
-      );
+      loadForHash(window.location.hash, false);
     };
 
     window.addEventListener('hashchange', onHashChange);
     return () => {
+      active = false;
       revision++;
       window.removeEventListener('hashchange', onHashChange);
     };
@@ -104,7 +133,29 @@ export default function App() {
   return (
     <AuthProvider currentTheme={theme}>
       {initial ? (
-        <WhiteboardApp initial={initial} theme={theme} setTheme={setTheme} />
+        <>
+          <WhiteboardApp initial={initial} theme={theme} setTheme={setTheme} />
+          {recoveryNotice && (
+            <div
+              id="initialRecoveryNotice"
+              role="status"
+              aria-live="polite"
+              className="island fixed left-1/2 -translate-x-1/2 z-[36] top-[calc(var(--toolbar-bottom)+90px)] md:top-[calc(var(--toolbar-bottom)+50px)] flex items-center gap-2.5 px-3.5 py-2 w-fit max-w-[min(520px,calc(100vw-24px))] text-[12px] text-[var(--ink)]"
+            >
+              <AlertTriangle size={14} className="shrink-0 text-[var(--gold)]" aria-hidden="true" />
+              <span className="leading-snug min-w-0">{recoveryNotice}</span>
+              <button
+                type="button"
+                className="tool-btn icon-only h-6 w-6 shrink-0"
+                onClick={() => setRecoveryNotice(null)}
+                aria-label="Dismiss recovery notice"
+                title="Dismiss"
+              >
+                <X size={13} />
+              </button>
+            </div>
+          )}
+        </>
       ) : (
         <p role="status">Loading proof…</p>
       )}
@@ -114,29 +165,40 @@ export default function App() {
 
 function WhiteboardApp({
   initial,
-  theme,
-  setTheme,
+  theme: normalTheme,
+  setTheme: setNormalTheme,
 }: {
   initial: LoadedProof;
   theme: ThemeMode;
   setTheme: React.Dispatch<React.SetStateAction<ThemeMode>>;
 }) {
-  const { user, profile, profileReady, profileError, retryProfile, incognito, savePreferences } =
+  const { user, learnerKey, profile, authReady, profileReady, profileError, retryProfile, incognito, savePreferences } =
     useAuth();
+
+  // Keep the theme used to bootstrap a cloud profile outside the private session.
+  const [privateTheme, setPrivateTheme] = useState(normalTheme);
+  const theme = incognito ? privateTheme : normalTheme;
+  const setTheme = incognito ? setPrivateTheme : setNormalTheme;
+  useEffect(() => {
+    if (!incognito) setPrivateTheme(normalTheme);
+  }, [normalTheme, incognito]);
 
   // Interactive canvas parameter & board interaction state
   const [param, setParam] = useState<number>(initial.renderer?.slider?.defaultValue ?? 0);
   const [extra, setExtra] = useState<Record<string, number>>(
     initial.renderer?.defaultExtra ?? {}
   );
-  const [zoom, setZoom] = useState<number>(() => loadSavedZoom());
+  const [savedZoom, setSavedZoom] = useState<number>(() => loadSavedZoom());
+  const [privateZoom, setPrivateZoom] = useState(savedZoom);
+  const zoom = incognito ? privateZoom : savedZoom;
+  const setZoom = incognito ? setPrivateZoom : setSavedZoom;
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [tool, setTool] = useState<ToolMode>('drag');
   const [scribbleCount, setScribbleCount] = useState<number>(0);
   const [hoverTag, setHoverTag] = useState<string | null>(null);
 
   // Drawers, modals, search filters & transient toast state
-  const overlays = useWorkspaceOverlays();
+  const overlays = useWorkspaceOverlays(learnerKey);
   const {
     drawerOpen,
     setDrawerOpen,
@@ -207,7 +269,14 @@ function WhiteboardApp({
     showToast,
   });
 
-  const { progressMap, progressState, retryProgress, handleProgressUpdated } = useProofProgress({
+  const {
+    progressMap,
+    progressState,
+    pendingUploadCount,
+    isSyncing: isProgressSyncing,
+    retryProgress,
+    handleProgressUpdated,
+  } = useProofProgress({
     userUid: user?.uid,
     profileReady,
     profileError: Boolean(profileError),
@@ -215,6 +284,18 @@ function WhiteboardApp({
     incognito,
     showToast,
   });
+
+  const learningHistory = useLearningHistory({
+    userUid: user?.uid,
+    profileReady,
+    incognito,
+    showToast,
+  });
+
+  const handleManualSyncNow = useCallback(() => {
+    retryProgress();
+    void learningHistory.syncNow();
+  }, [retryProgress, learningHistory.syncNow]);
 
   const handleStopPlaybackBridge = useCallback(() => stopPlaybackRef.current(), []);
   const handleProofCommitted = useCallback((target: LoadedProof) => {
@@ -226,8 +307,10 @@ function WhiteboardApp({
     setDepsPopoverOpen(false);
   }, [setDepsPopoverOpen]);
 
+  const cancelGuidedMoveRef = useRef<() => void>(() => {});
   const nav = useProofNavigation({
     initial,
+    learnerKey,
     canvasRef,
     currentHashRef,
     currentStepRef,
@@ -235,10 +318,12 @@ function WhiteboardApp({
     onStopPlayback: handleStopPlaybackBridge,
     onCloseDrawer: closeDrawer,
     onProofCommitted: handleProofCommitted,
+    onManualNavigation: () => cancelGuidedMoveRef.current(),
   });
 
   const playback = usePlaybackController({
     initial,
+    learnerKey: authReady || incognito ? learnerKey : undefined,
     activeItem: nav.activeItem,
     liveModule: nav.liveModule,
     liveViewMode: nav.liveViewMode,
@@ -257,6 +342,263 @@ function WhiteboardApp({
     playback.resetForProof(target.item, target.stepIdx);
   };
   currentStepRef.current = playback.clampedStepIdx;
+
+  const guidedRecordOutcomeRef = useRef<(ev: LearningEvent) => void>(() => {});
+  const handleRecordSessionEvent = useCallback(
+    (payload: LearningEventInput) => {
+      const recorded = learningHistory.recordEvent(payload);
+      guidedRecordOutcomeRef.current(recorded);
+    },
+    [learningHistory.recordEvent]
+  );
+
+  const handleRecordExamEvents = useCallback(
+    (events: readonly LearningEventInput[]) => {
+      if (events.length === 0) return;
+      learningHistory.recordEvents(events);
+      showToast(
+        `Saved ${events.length} exam ${events.length === 1 ? 'result' : 'results'} to mastery history`
+      );
+    },
+    [learningHistory.recordEvents, showToast]
+  );
+
+  const handleToggleDepsPopover = useCallback(() => {
+    setDepsPopoverOpen((o) => !o);
+  }, [setDepsPopoverOpen]);
+
+  const handleCloseDepsPopover = useCallback(() => {
+    setDepsPopoverOpen(false);
+  }, [setDepsPopoverOpen]);
+
+  const handleSelectAltSol = useCallback(
+    (idx: number) => {
+      nav.setAltSolIdx(idx);
+      playback.setStepIdx(0);
+      playback.stopPlayback();
+    },
+    [nav.setAltSolIdx, playback.setStepIdx, playback.stopPlayback]
+  );
+
+  const handleShowKeyIdea = useCallback(() => {
+    playback.setKeyIdeaVisible(true);
+  }, [playback.setKeyIdeaVisible]);
+
+  const handleNavigateDirectItem = useCallback(
+    (target: ProofSummary) => {
+      void nav.switchToItem(target, 0);
+    },
+    [nav.switchToItem]
+  );
+
+  const handleToggleDrawer = useCallback(() => {
+    const next = !drawerOpen;
+    setDrawerOpen(next);
+    if (next) {
+      nav.setActiveChapterTab(nav.activeItem.chapter);
+      if (window.innerWidth < 1180) setNotesOpen(false);
+    }
+  }, [drawerOpen, nav.activeItem.chapter, nav.setActiveChapterTab, setDrawerOpen, setNotesOpen]);
+
+  const handleToggleNotes = useCallback(() => {
+    const next = !notesOpen;
+    setNotesOpen(next);
+    if (next && window.innerWidth < 1180) setDrawerOpen(false);
+  }, [notesOpen, setDrawerOpen, setNotesOpen]);
+
+  const handleEraseScribbles = useCallback(() => {
+    canvasRef.current?.clearScribbles();
+  }, []);
+
+  const handleOpenAccountSettings = useCallback(() => {
+    handleOpenSettings('account');
+  }, [handleOpenSettings]);
+
+  const handleOpenAppearanceSettings = useCallback(() => {
+    handleOpenSettings('appearance');
+  }, [handleOpenSettings]);
+
+  const handleToggleDockCollapse = useCallback(() => {
+    setDockCollapsed((c) => !c);
+  }, [setDockCollapsed]);
+
+  const toolbarProof = useMemo(
+    () => ({
+      chapter: nav.activeItem.chapter,
+      badge: nav.activeItem.badge,
+      title: nav.activeItem.title,
+    }),
+    [nav.activeItem.chapter, nav.activeItem.badge, nav.activeItem.title]
+  );
+
+  const handleOpenConceptSearch = useCallback(
+    (query: string) => {
+      setSearchQuery(query);
+      setFilterTag('All');
+      setDrawerOpen(true);
+      if (window.innerWidth < 1180) setNotesOpen(false);
+    },
+    [setDrawerOpen, setFilterTag, setNotesOpen, setSearchQuery]
+  );
+
+  const activeSession = useActiveProofSession({
+    learnerKey,
+    activeItem: nav.activeItem,
+    viewMode: nav.isLiveItem ? nav.liveViewMode : 'algebraic',
+    altSolIdx: nav.altSolIdx,
+    totalSteps: playback.totalSteps,
+    practiceMode: playback.practiceMode && !playback.useCanvasSteps && !nav.isCommandCenter,
+    stepIdx: playback.clampedStepIdx,
+    revealAllSteps: playback.revealAllSteps,
+    keyIdeaVisible: playback.keyIdeaVisible,
+    solutionRevealed: playback.solutionRevealed,
+    incognito,
+    sessionResetKey: playback.sessionResetKey,
+    learningSummaries: learningHistory.summaries,
+    onRecordEvent: handleRecordSessionEvent,
+  });
+
+  const handleNavigateGuidedItem = useCallback(
+    async (target: ProofSummary, signal?: AbortSignal) => {
+      const opened = await nav.switchToItem(target, 0, { signal });
+      if (opened && !signal?.aborted) closeDrawer();
+      return opened;
+    },
+    [closeDrawer, nav.switchToItem]
+  );
+
+  const guidedSession = useGuidedSession({
+    learnerKey,
+    activeContentId: getContentId(nav.activeItem),
+    items: ALL_PROOF_ITEMS,
+    learningSummaries: learningHistory.summaries,
+    progressMap,
+    activeChapter: nav.activeChapterTab,
+    onNavigateItem: handleNavigateGuidedItem,
+    showToast,
+  });
+  guidedRecordOutcomeRef.current = guidedSession.recordOutcomeForEvent;
+  cancelGuidedMoveRef.current = guidedSession.cancelPendingNavigation;
+
+  const sessionView = useMemo(
+    () =>
+      deriveUnifiedSessionView({
+        kind: nav.activeItem.kind,
+        chapter: nav.activeItem.chapter,
+        viewMode: nav.isLiveItem ? nav.liveViewMode : 'algebraic',
+        isLiveItem: nav.isLiveItem,
+        useCanvasSteps: playback.useCanvasSteps,
+        practiceMode: playback.practiceMode && !nav.isCommandCenter,
+        solutionRevealed: playback.solutionRevealed,
+        keyIdeaVisible: playback.keyIdeaVisible,
+        revealAllSteps: playback.revealAllSteps,
+        stepIdx: playback.clampedStepIdx,
+        totalSteps: playback.totalSteps,
+      }),
+    [
+      nav.activeItem.kind,
+      nav.activeItem.chapter,
+      nav.isLiveItem,
+      nav.liveViewMode,
+      nav.isCommandCenter,
+      playback.useCanvasSteps,
+      playback.practiceMode,
+      playback.solutionRevealed,
+      playback.keyIdeaVisible,
+      playback.revealAllSteps,
+      playback.clampedStepIdx,
+      playback.totalSteps,
+    ]
+  );
+
+  const handleAdvanceGuidedSession = useCallback(() => {
+    void guidedSession.advanceCurrentItem({ studied: true });
+  }, [guidedSession.advanceCurrentItem]);
+
+  const handleRestartGuidedSession = useCallback(
+    (preset: GuidedSessionPreset) => {
+      void guidedSession.startSession(preset, { activeChapter: nav.activeChapterTab });
+    },
+    [guidedSession.startSession, nav.activeChapterTab]
+  );
+
+  const handleStartGuidedSession = useCallback(
+    (
+      preset: GuidedSessionPreset,
+      opts?: { activeChapter?: number; targetItem?: ProofSummary }
+    ) => {
+      void guidedSession.startSession(preset, opts);
+    },
+    [guidedSession.startSession]
+  );
+
+  const whiteboardGuidedSessionBar = useMemo(() => {
+    if (!guidedSession.session || !guidedSession.metrics) return null;
+    return {
+      title: guidedSession.session.title,
+      preset: guidedSession.session.preset,
+      activeIndex: guidedSession.session.activeIndex,
+      items: guidedSession.session.items,
+      metrics: guidedSession.metrics,
+      needsResume: guidedSession.needsResume,
+      isNavigating: guidedSession.isNavigating,
+      onAdvance: handleAdvanceGuidedSession,
+      onSkip: guidedSession.skipCurrentItem,
+      onJumpIndex: guidedSession.jumpToIndex,
+      onEnd: guidedSession.endSession,
+    };
+  }, [
+    guidedSession.session,
+    guidedSession.metrics,
+    guidedSession.needsResume,
+    guidedSession.isNavigating,
+    handleAdvanceGuidedSession,
+    guidedSession.skipCurrentItem,
+    guidedSession.jumpToIndex,
+    guidedSession.endSession,
+  ]);
+
+  const whiteboardCompletedSessionSummary = useMemo(() => {
+    if (!guidedSession.completedSummary) return null;
+    return {
+      state: guidedSession.completedSummary.state,
+      metrics: guidedSession.completedSummary.metrics,
+      onRestart: handleRestartGuidedSession,
+      onDismiss: guidedSession.dismissCompletedSummary,
+      onNavigateItem: (target: ProofSummary) => {
+        void nav.switchToItem(target, 0);
+      },
+    };
+  }, [
+    guidedSession.completedSummary,
+    handleRestartGuidedSession,
+    guidedSession.dismissCompletedSummary,
+    nav.switchToItem,
+  ]);
+
+  const dockGuidedSession: StoryDockGuidedSession | null = useMemo(() => {
+    if (!guidedSession.session || !guidedSession.metrics) return null;
+    return {
+      title: guidedSession.session.title,
+      activeIndex: guidedSession.session.activeIndex,
+      completedCount: guidedSession.metrics.completedCount,
+      totalCount: guidedSession.metrics.totalCount,
+      remainingCount: guidedSession.metrics.remainingCount,
+      needsResume: guidedSession.needsResume,
+      isNavigating: guidedSession.isNavigating,
+      onNext: handleAdvanceGuidedSession,
+      onSkip: guidedSession.skipCurrentItem,
+      onEnd: guidedSession.endSession,
+    };
+  }, [
+    guidedSession.session,
+    guidedSession.metrics,
+    guidedSession.needsResume,
+    guidedSession.isNavigating,
+    handleAdvanceGuidedSession,
+    guidedSession.skipCurrentItem,
+    guidedSession.endSession,
+  ]);
 
   // Canonical deep link hash & history step synchronization
   const currentHash = formatHash(
@@ -280,15 +622,18 @@ function WhiteboardApp({
 
   useEffect(() => {
     document.documentElement.style.setProperty('--content-zoom', String(zoom));
-    if (!incognito) saveZoom(zoom);
+    if (!incognito) {
+      saveZoom(zoom);
+      setPrivateZoom(zoom);
+    }
   }, [zoom, incognito]);
 
-  const handleZoomOut = useCallback(() => setZoom((curr) => stepZoomOut(curr)), []);
-  const handleZoomIn = useCallback(() => setZoom((curr) => stepZoomIn(curr)), []);
+  const handleZoomOut = useCallback(() => setZoom((curr) => stepZoomOut(curr)), [setZoom]);
+  const handleZoomIn = useCallback(() => setZoom((curr) => stepZoomIn(curr)), [setZoom]);
   const handleResetZoom = useCallback(() => {
     setZoom(DEFAULT_ZOOM);
     setPan({ x: 0, y: 0 });
-  }, []);
+  }, [setZoom]);
 
   const handleCopyLink = useCallback(async () => {
     const url = new URL(window.location.href);
@@ -300,6 +645,39 @@ function WhiteboardApp({
       showToast('Copy the link from your address bar.');
     }
   }, [currentHash, showToast]);
+
+  const handleSolvedIndependently = useCallback(() => {
+    activeSession.notifyPracticeAttempt('solved_independent');
+    playback.handleRevealAll();
+  }, [activeSession.notifyPracticeAttempt, playback.handleRevealAll]);
+
+  const handleExportLearningHistory = useCallback(() => {
+    if (learningHistory.stats.eventCount === 0 && learningHistory.stats.archivedCount === 0) {
+      showToast('No recorded learning history to export yet');
+      return;
+    }
+    const json = learningHistory.exportHistoryJson();
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `art-of-number-theory-history-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('Exported learning history JSON');
+  }, [
+    learningHistory.stats.eventCount,
+    learningHistory.stats.archivedCount,
+    learningHistory.exportHistoryJson,
+    showToast,
+  ]);
+
+  const handleClearLearningHistory = useCallback(() => {
+    learningHistory.clearHistory();
+    showToast('Cleared on-device learning history');
+  }, [learningHistory.clearHistory, showToast]);
 
   const handleReset = useCallback(() => {
     if (nav.showGeometryCanvas) canvasRef.current?.snapshotForTransition(200);
@@ -386,7 +764,8 @@ function WhiteboardApp({
           proof={nav.liveModule}
           activeItemId={getContentId(nav.activeItem)}
           activeItemKey={toSafeItemKey(nav.activeItem.chapter, nav.activeItem.id)}
-          persistInk={!incognito}
+          inkOwnerUid={user?.uid}
+          persistInk={authReady && !incognito}
           visibleGeometry={nav.showGeometryCanvas}
           viewportWidthFraction={nav.isSplitMode ? 0.52 : 1}
           zoom={zoom}
@@ -403,7 +782,7 @@ function WhiteboardApp({
           param={param}
           extra={extra}
           theme={theme}
-          tool={tool}
+          tool={authReady || incognito ? tool : 'drag'}
           inkColor={inkColor}
           penWidthPx={getPenWidthPx(personalization.penWidth)}
           reducedMotion={personalization.reducedMotion}
@@ -428,9 +807,11 @@ function WhiteboardApp({
             liveViewMode={nav.liveViewMode}
             depsPopoverOpen={depsPopoverOpen}
             islandController={islandController}
+            learningSummaries={learningHistory.summaries}
+            progressMap={progressMap}
             onSelectViewMode={handleSelectViewMode}
-            onToggleDepsPopover={() => setDepsPopoverOpen((o) => !o)}
-            onCloseDepsPopover={() => setDepsPopoverOpen(false)}
+            onToggleDepsPopover={handleToggleDepsPopover}
+            onCloseDepsPopover={handleCloseDepsPopover}
             onNavigateTarget={handleNavigateInlineTheorem}
           />
         )}
@@ -439,6 +820,7 @@ function WhiteboardApp({
         {nav.showAlgebraicPane && (
           <Suspense fallback={<p role="status">Loading…</p>}>
             <AlgebraicWhiteboard
+              key={learnerKey}
               item={nav.activeItem}
               steps={playback.activeAlgebraicSteps}
               activeStepIdx={playback.clampedStepIdx}
@@ -451,16 +833,24 @@ function WhiteboardApp({
               splitMode={nav.isSplitMode}
               hasModeToggle={nav.isLiveItem && !drawerOpen}
               onSelectStep={playback.jumpToStep}
-              onSelectAltSol={(idx) => {
-                nav.setAltSolIdx(idx);
-                playback.setStepIdx(0);
-                playback.stopPlayback();
-              }}
+              onSelectAltSol={handleSelectAltSol}
               onTogglePracticeMode={playback.handleTogglePractice}
-              onShowKeyIdea={() => playback.setKeyIdeaVisible(true)}
+              onShowKeyIdea={handleShowKeyIdea}
               onStartStepping={playback.handleStartStepping}
               onRevealAll={playback.handleRevealAll}
-              onNavigateRef={(refItem) => void nav.switchToItem(refItem, 0)}
+              onNavigateRef={handleNavigateDirectItem}
+              itemLearningSummary={learningHistory.summaries[getContentId(nav.activeItem)] ?? null}
+              learningSummaries={learningHistory.summaries}
+              progressMap={progressMap}
+              hasAttemptFinalized={activeSession.hasAttemptFinalized}
+              loggedAttemptOutcome={activeSession.loggedAttemptOutcome}
+              onRecordQuickCheck={activeSession.notifyQuickCheckAnswer}
+              onRecordPracticeAttempt={activeSession.notifyPracticeAttempt}
+              onRecordConfidence={activeSession.notifyConfidenceRating}
+              onSolvedIndependently={handleSolvedIndependently}
+              sessionView={sessionView}
+              guidedSessionBar={whiteboardGuidedSessionBar}
+              completedSessionSummary={whiteboardCompletedSessionSummary}
             />
           </Suspense>
         )}
@@ -469,7 +859,7 @@ function WhiteboardApp({
         {nav.isCommandCenter && (
           <Suspense fallback={<p role="status">Loading…</p>}>
             <Chapter12CommandCenter
-              key={`${nav.activeItem.chapter}-${nav.activeItem.id}`}
+              key={`${learnerKey}:${nav.activeItem.chapter}-${nav.activeItem.id}`}
               initialTab={getCommandCenterInitialTab(nav.activeItem)}
               initialPyqFilter={
                 nav.activeItem.id === 'cmi-pyq-index'
@@ -479,29 +869,20 @@ function WhiteboardApp({
                     : 'All'
               }
               splitMode={nav.isSplitMode}
-              onNavigateItem={(target) => void nav.switchToItem(target, 0)}
+              learningSummaries={learningHistory.summaries}
+              progressMap={progressMap}
+              onStartCustomSession={guidedSession.startCustomSession}
+              onRecordExamEvents={handleRecordExamEvents}
+              onNavigateItem={handleNavigateDirectItem}
             />
           </Suspense>
         )}
 
         {/* Top Floating Chrome */}
         <TopToolbar
-          proof={{
-            chapter: nav.activeItem.chapter,
-            badge: nav.activeItem.badge,
-            title: nav.activeItem.title,
-          }}
+          proof={toolbarProof}
           drawerOpen={drawerOpen}
-          onToggleDrawer={() => {
-            setDrawerOpen((o) => {
-              const next = !o;
-              if (next) {
-                nav.setActiveChapterTab(nav.activeItem.chapter);
-                if (window.innerWidth < 1180) setNotesOpen(false);
-              }
-              return next;
-            });
-          }}
+          onToggleDrawer={handleToggleDrawer}
           onPrevProof={nav.handlePrevProof}
           onNextProof={nav.handleNextProof}
           historyEntries={nav.navHistory.entries}
@@ -518,7 +899,7 @@ function WhiteboardApp({
           onSelectInk={setInkColor}
           canUndo={scribbleCount > 0}
           onUndo={handleUndoScribble}
-          onErase={() => canvasRef.current?.clearScribbles()}
+          onErase={handleEraseScribbles}
           onReset={handleReset}
           zoom={zoom}
           onZoomOut={handleZoomOut}
@@ -529,20 +910,14 @@ function WhiteboardApp({
           theme={theme}
           onToggleTheme={handleToggleLightDark}
           notesOpen={notesOpen}
-          onToggleNotes={() => {
-            setNotesOpen((o) => {
-              const next = !o;
-              if (next && window.innerWidth < 1180) setDrawerOpen(false);
-              return next;
-            });
-          }}
+          onToggleNotes={handleToggleNotes}
           userDisplayName={
             user ? profile?.displayName || user.displayName || user.email || 'Signed in' : null
           }
           incognito={incognito}
-          onAccountClick={() => handleOpenSettings('account')}
+          onAccountClick={handleOpenAccountSettings}
           settingsOpen={settingsOpen}
-          onOpenSettings={() => handleOpenSettings('appearance')}
+          onOpenSettings={handleOpenAppearanceSettings}
           islandController={islandController}
         />
 
@@ -580,8 +955,10 @@ function WhiteboardApp({
           practiceMode={playback.practiceMode && !playback.useCanvasSteps}
           solutionRevealed={playback.solutionRevealed}
           revealAllSteps={playback.revealAllSteps}
+          sessionView={sessionView}
+          guidedSession={dockGuidedSession}
           islandController={islandController}
-          onToggleCollapse={() => setDockCollapsed((c) => !c)}
+          onToggleCollapse={handleToggleDockCollapse}
           onSelectStep={playback.jumpToStep}
           onPrevStep={playback.handlePrevStep}
           onNextStep={playback.handleNextStep}
@@ -649,6 +1026,26 @@ function WhiteboardApp({
           onResetSettings={handleResetPersonalization}
           onSelectSurfaceTheme={handleSelectSurfaceTheme}
           onOpenAppearanceSettings={() => handleOpenSettings('appearance')}
+          learningSummaries={learningHistory.summaries}
+          learningEvents={learningHistory.events}
+          onRecordConfidence={activeSession.notifyConfidenceRating}
+          learningHistoryStats={learningHistory.stats}
+          pendingSyncCount={user ? learningHistory.stats.pendingSyncCount + pendingUploadCount : 0}
+          pendingProgressSyncCount={user ? pendingUploadCount : 0}
+          progressSyncError={Boolean(user && progressState === 'error')}
+          progressSyncLoading={Boolean(user && progressState === 'loading')}
+          isSyncingCloud={Boolean(user && (learningHistory.isSyncing || isProgressSyncing))}
+          syncBlocked={Boolean(user && learningHistory.cloudEventsBlocked)}
+          onSyncNow={user ? handleManualSyncNow : undefined}
+          onExportLearningHistory={handleExportLearningHistory}
+          onClearLearningHistory={handleClearLearningHistory}
+          guidedSessionActive={Boolean(guidedSession.session)}
+          onStartGuidedSession={handleStartGuidedSession}
+          onStartCustomSession={(params) => {
+            void guidedSession.startCustomSession(params);
+            if (window.innerWidth < 1180) setNotesOpen(false);
+          }}
+          onOpenConceptSearch={handleOpenConceptSearch}
         />
       </main>
     </TheoremLinkProvider>
