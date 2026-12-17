@@ -1,0 +1,8 @@
+{
+  "firestore": [
+    {
+      "database": "ai-studio-theartofnumberth-216674e1-61e5-450d-adab-009a8d12ac6b",
+      "rules": "firestore.rules"
+    }
+  ]
+}
