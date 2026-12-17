@@ -450,7 +450,7 @@ export const ProofDependencyGraph = memo(function ProofDependencyGraph({
             )}
             {renderMasteryPill(nodeState)}
           </div>
-          <div className="text-[12.5px] font-medium text-[var(--ink)] leading-snug break-words mt-0.5">
+          <div className="text-[13.5px] sm:text-[12.5px] font-medium text-[var(--ink)] leading-snug break-words mt-0.5">
             {displayTitle}
           </div>
         </div>

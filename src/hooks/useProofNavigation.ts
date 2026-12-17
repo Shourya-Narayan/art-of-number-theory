@@ -46,6 +46,7 @@ export function getCommandCenterInitialTab(item: ProofItemData): CommandCenterTa
 
 interface UseProofNavigationOptions {
   initial: LoadedProof;
+  orderedItems?: readonly ProofSummary[];
   learnerKey?: string;
   canvasRef: React.RefObject<WhiteboardCanvasHandle | null>;
   currentHashRef: React.RefObject<string>;
@@ -60,6 +61,7 @@ interface UseProofNavigationOptions {
 
 export function useProofNavigation({
   initial,
+  orderedItems = ALL_PROOF_ITEMS,
   learnerKey,
   canvasRef,
   currentHashRef,
@@ -141,12 +143,22 @@ export function useProofNavigation({
   const onProofCommittedRef = useRef(onProofCommitted);
   onProofCommittedRef.current = onProofCommitted;
 
+  const orderedIndexByContentId = useMemo(() => {
+    if (orderedItems === ALL_PROOF_ITEMS) return CATALOG_INDEX_BY_CONTENT_ID;
+    const map = new Map<string, number>();
+    for (let i = 0; i < orderedItems.length; i++) {
+      map.set(getContentId(orderedItems[i]), i);
+    }
+    return map;
+  }, [orderedItems]);
+
   // Background idle prefetch of neighboring items so Prev/Next navigation is instant
   useEffect(() => {
-    const idx = CATALOG_INDEX_BY_CONTENT_ID.get(getContentId(activeItem)) ?? -1;
+    if (orderedItems.length === 0) return;
+    const idx = orderedIndexByContentId.get(getContentId(activeItem)) ?? -1;
     if (idx < 0) return;
-    const nextItem = ALL_PROOF_ITEMS[(idx + 1) % ALL_PROOF_ITEMS.length];
-    const prevItem = ALL_PROOF_ITEMS[(idx - 1 + ALL_PROOF_ITEMS.length) % ALL_PROOF_ITEMS.length];
+    const nextItem = orderedItems[(idx + 1) % orderedItems.length];
+    const prevItem = orderedItems[(idx - 1 + orderedItems.length) % orderedItems.length];
 
     const run = () => {
       if (nextItem) prefetchProof(nextItem);
@@ -159,7 +171,7 @@ export function useProofNavigation({
     }
     const timer = window.setTimeout(run, 350);
     return () => window.clearTimeout(timer);
-  }, [activeItem.chapter, activeItem.id]);
+  }, [activeItem.chapter, activeItem.id, orderedItems, orderedIndexByContentId]);
 
   const syncHistoryStep = useCallback(
     (clampedStepIdx: number, view: LiveViewMode, solution: number) => {
@@ -294,16 +306,18 @@ export function useProofNavigation({
   }, [switchToItem]);
 
   const handlePrevProof = useCallback(() => {
-    const idx = CATALOG_INDEX_BY_CONTENT_ID.get(getContentId(activeItem)) ?? 0;
-    const nextIdx = (idx - 1 + ALL_PROOF_ITEMS.length) % ALL_PROOF_ITEMS.length;
-    void switchToItem(ALL_PROOF_ITEMS[nextIdx], 0);
-  }, [activeItem, switchToItem]);
+    if (orderedItems.length === 0) return;
+    const idx = orderedIndexByContentId.get(getContentId(activeItem)) ?? 0;
+    const nextIdx = (idx - 1 + orderedItems.length) % orderedItems.length;
+    void switchToItem(orderedItems[nextIdx], 0);
+  }, [activeItem, orderedItems, orderedIndexByContentId, switchToItem]);
 
   const handleNextProof = useCallback(() => {
-    const idx = CATALOG_INDEX_BY_CONTENT_ID.get(getContentId(activeItem)) ?? 0;
-    const nextIdx = (idx + 1) % ALL_PROOF_ITEMS.length;
-    void switchToItem(ALL_PROOF_ITEMS[nextIdx], 0);
-  }, [activeItem, switchToItem]);
+    if (orderedItems.length === 0) return;
+    const idx = orderedIndexByContentId.get(getContentId(activeItem)) ?? 0;
+    const nextIdx = (idx + 1) % orderedItems.length;
+    void switchToItem(orderedItems[nextIdx], 0);
+  }, [activeItem, orderedItems, orderedIndexByContentId, switchToItem]);
 
   const handleStepChapter = useCallback(
     (delta: number) => {

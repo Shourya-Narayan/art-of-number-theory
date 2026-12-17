@@ -649,7 +649,7 @@ export function handLabel(
 
 export type { SummaryLine };
 
-/** Shared hand-drawn right-hand symbolic summary card rendered strictly inside panelLayout */
+/** Shared hand-drawn symbolic summary card rendered strictly inside panelLayout */
 export function drawSummaryCard(
   ctx: CanvasRenderingContext2D,
   pal: Palette,
@@ -662,11 +662,16 @@ export function drawSummaryCard(
   hoverTag: string | null,
   seed = 1234
 ): void {
-  const headerH = 38;
+  const isCompact = h < 230;
+  const headerH = isCompact ? 30 : 38;
+  const padY = isCompact ? 10 : 14;
   const nonEmpty = Math.max(1, lines.length);
-  const maxAvailH = Math.max(80, h - headerH - 20);
-  const lineStep = clamp(maxAvailH / nonEmpty, 24, 38);
-  const fittedH = Math.min(h, Math.max(150, headerH + 22 + nonEmpty * lineStep + 10));
+  const maxAvailH = Math.max(70, h - headerH - padY - 8);
+  const lineStep = clamp(maxAvailH / nonEmpty, isCompact ? 19 : 24, 38);
+  const fittedH = Math.min(
+    h,
+    Math.max(isCompact ? 116 : 150, headerH + padY + nonEmpty * lineStep + 10)
+  );
 
   roughRoundRect(ctx, x, y, w, fittedH, 14, {
     fill: pal.cardBg,
@@ -676,9 +681,14 @@ export function drawSummaryCard(
     seed,
   });
 
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x + 4, y + 2, Math.max(1, w - 8), Math.max(1, fittedH - 4));
+  ctx.clip();
+
   // Header strip
-  handLabel(ctx, title, x + 16, y + headerH / 2 + 1, {
-    size: 14,
+  handLabel(ctx, title, x + 14, y + headerH / 2 + 1, {
+    size: isCompact ? 12.5 : 14,
     color: pal.muted,
     align: 'left',
     font: 'ui',
@@ -692,14 +702,15 @@ export function drawSummaryCard(
     doubleStroke: false,
   });
 
-  let cy = y + headerH + 14 + lineStep * 0.35;
+  let cy = y + headerH + padY + lineStep * 0.32;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    if (cy > y + fittedH - 10) break;
+    if (cy > y + fittedH - 8) break;
 
+    const indent = line.indent || 0;
     if (line.divider) {
-      roughLine(ctx, x + 16, cy - lineStep * 0.25, x + w - 16, cy - lineStep * 0.25, {
+      roughLine(ctx, x + 14, cy - lineStep * 0.25, x + w - 14, cy - lineStep * 0.25, {
         stroke: pal.ghost,
         lw: 1.2,
         dash: [4, 4],
@@ -713,9 +724,9 @@ export function drawSummaryCard(
     if (line.highlight || isSpot) {
       highlighterStroke(
         ctx,
-        x + 14 + (line.indent || 0),
+        x + 12 + indent,
         cy,
-        x + w - 16,
+        x + w - 14,
         cy,
         isSpot ? pal.gold : line.highlight || pal.gold,
         lineStep * 0.72,
@@ -724,8 +735,17 @@ export function drawSummaryCard(
       );
     }
 
-    const sz = Math.min(line.size || 21, lineStep * 0.88);
-    handLabel(ctx, line.text, x + 16 + (line.indent || 0), cy, {
+    let sz = Math.min(line.size || 21, lineStep * 0.88);
+    const availW = Math.max(80, w - 28 - indent);
+    if (line.text) {
+      ctx.font = `700 ${sz}px ${activeCanvasHandFont}`;
+      const measured = ctx.measureText(line.text).width;
+      if (measured > availW && measured > 0) {
+        sz = Math.max(12, sz * (availW / measured) * 0.96);
+      }
+    }
+
+    handLabel(ctx, line.text, x + 14 + indent, cy, {
       size: sz,
       color: line.color || pal.ink,
       align: 'left',
@@ -736,4 +756,6 @@ export function drawSummaryCard(
 
     cy += lineStep;
   }
+
+  ctx.restore();
 }

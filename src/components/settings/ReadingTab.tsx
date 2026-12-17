@@ -1,4 +1,4 @@
-import { Check, Sparkles, Type } from 'lucide-react';
+import { Check, Layers, Sparkles, Type } from 'lucide-react';
 import { lazy, Suspense, useState, type CSSProperties } from 'react';
 import {
   FONT_PRESETS,
@@ -155,7 +155,59 @@ export function ReadingTab({ settings, onUpdateSettings }: ReadingTabProps) {
         </div>
       </div>
 
-      {/* 2. Reduced Motion Toggle */}
+      {/* 2. Chapter Study Order */}
+      <div className="p-4 rounded-xl border border-[var(--island-border)] bg-[var(--bg)]/85 space-y-3">
+        <div className="flex items-start gap-2.5 min-w-0">
+          <div className="w-8 h-8 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent)] flex items-center justify-center shrink-0 mt-0.5">
+            <Layers size={15} />
+          </div>
+          <div className="min-w-0">
+            <div className="text-[13.5px] font-bold text-[var(--ink)]">Chapter Study Order</div>
+            <p className="text-[11.5px] text-[var(--muted)] mt-0.5 leading-relaxed">
+              Study Arcs interleaves each theorem with its worked examples and Level-1 drills. Book Order groups by Bridges, Theory, Examples, and Practice.
+            </p>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Chapter study order">
+          {(
+            [
+              {
+                id: 'arcs',
+                label: 'Study Arcs',
+                caption: 'Interleaved theory + practice',
+              },
+              {
+                id: 'book',
+                label: 'Book Order',
+                caption: 'Classic textbook stages',
+              },
+            ] as const
+          ).map((option) => {
+            const active = settings.studyOrderMode === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => onUpdateSettings({ studyOrderMode: option.id })}
+                className={`px-3 py-2 rounded-lg border text-left transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)]'
+                    : 'bg-[var(--chip-bg)] border-[var(--island-border)] text-[var(--ink)] hover:border-[var(--accent-border)]'
+                }`}
+              >
+                <div className="text-[12.5px] font-bold leading-tight">{option.label}</div>
+                <div className="text-[11px] text-[var(--muted)] mt-0.5 leading-snug">
+                  {option.caption}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 3. Reduced Motion Toggle */}
       <div className="p-4 rounded-xl border border-[var(--island-border)] bg-[var(--bg)]/85 flex items-center justify-between gap-4">
         <div className="flex items-start gap-2.5 min-w-0">
           <div className="w-8 h-8 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent)] flex items-center justify-center shrink-0 mt-0.5">

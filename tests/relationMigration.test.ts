@@ -50,7 +50,7 @@ test('every published pair and changed recommendation is accounted for by the fi
 
   assert.equal(Object.keys(publishedPractice).length, 187);
   assert.equal(report.practiceRecommendationDiffs.length, 9);
-  assert.equal(report.addedPracticeRecommendationDiffs.length, 4);
+  assert.equal(report.addedPracticeRecommendationDiffs.length, 2);
   for (const change of report.practiceRecommendationDiffs) {
     assert.equal(change.after, reviewedPractice[change.itemId]);
     assert.ok(change.previousEdge && report.reclassifications[change.previousEdge]);

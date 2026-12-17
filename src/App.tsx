@@ -22,6 +22,7 @@ import {
   type GuidedSessionPreset,
 } from './engine/sessionLifecycle';
 import { formatHash } from './engine/math/routing';
+import { getOrderedCatalogItems } from './engine/studyArcs';
 import {
   getPenWidthPx,
   getSurfaceTheme,
@@ -307,9 +308,15 @@ function WhiteboardApp({
     setDepsPopoverOpen(false);
   }, [setDepsPopoverOpen]);
 
+  const orderedCatalogItems = useMemo(
+    () => getOrderedCatalogItems(ALL_PROOF_ITEMS, personalization.studyOrderMode),
+    [personalization.studyOrderMode]
+  );
+
   const cancelGuidedMoveRef = useRef<() => void>(() => {});
   const nav = useProofNavigation({
     initial,
+    orderedItems: orderedCatalogItems,
     learnerKey,
     canvasRef,
     currentHashRef,
@@ -832,6 +839,7 @@ function WhiteboardApp({
               hoverTag={hoverTag}
               splitMode={nav.isSplitMode}
               hasModeToggle={nav.isLiveItem && !drawerOpen}
+              studyOrderMode={personalization.studyOrderMode}
               onSelectStep={playback.jumpToStep}
               onSelectAltSol={handleSelectAltSol}
               onTogglePracticeMode={playback.handleTogglePractice}

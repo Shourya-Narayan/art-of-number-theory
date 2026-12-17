@@ -501,6 +501,75 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     ],
   },
   {
+    id: 'thm-9.22',
+    chapter: 9,
+    badge: 'Thm 9.22',
+    title: 'Power Residue & k-th Root Criterion via Modular Indices',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    source: 'Burton §8.4 Thm 8.11–8.12 (Index Calculus)',
+    statement:
+      'Let $n \\in \\{2, 4, p^e, 2p^e\\}$ ($p$ odd prime, $e \\ge 1$) be a modulus possessing a primitive root $g$ (Thm 9.9), let $k \\ge 1$, and let $a \\in \\mathbb{Z}$ satisfy $\\gcd(a, n) = 1$. Set $d := \\gcd(k, \\varphi(n))$. Then the $k$-th power congruence $x^k \\equiv a \\pmod{n}$ is solvable if and only if $d \\mid \\operatorname{ind}_g a$, or equivalently $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$. Whenever solvable, $x^k \\equiv a \\pmod{n}$ has exactly $d$ incongruent solutions modulo $n$, and among the $\\varphi(n)$ units modulo $n$ there are precisely $\\frac{\\varphi(n)}{d}$ $k$-th power residues.',
+    keyIdea:
+      'Taking modular indices $\\operatorname{ind}_g$ converts the nonlinear power equation $x^k \\equiv a \\pmod{n}$ into the linear congruence $ky \\equiv b \\pmod{\\varphi(n)}$, which Linear Congruence theory (Thm 4.5) resolves completely via $d = \\gcd(k, \\varphi(n))$, generalizing Euler’s Criterion ($k = 2, n = p$) to arbitrary $k$-th powers.',
+    whyItWorks:
+      'Because a primitive root $g$ identifies the multiplicative group $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ with the additive group $\\mathbb{Z}/\\varphi(n)\\mathbb{Z}$, raising $x = g^y$ to the $k$-th power simply multiplies the exponent $y$ by $k$ modulo $\\varphi(n)$. Testing $k$-th powers therefore reduces immediately to checking divisibility by $d = \\gcd(k, \\varphi(n))$.',
+    steps: [
+      {
+        label: '1. Linearize xᵏ ≡ a (mod n) Into ky ≡ b (mod φ(n)) via a Primitive Root',
+        math: [
+          'x \\equiv g^y,\\; a \\equiv g^b \\pmod{n} \\quad \\bigl(b = \\operatorname{ind}_g a \\in \\{0, \\dots, \\varphi(n) - 1\\}\\bigr)',
+          'x^k \\equiv a \\pmod{n} \\iff g^{ky} \\equiv g^b \\pmod{n} \\iff ky \\equiv b \\pmod{\\varphi(n)}',
+        ],
+        note: 'Since $\\gcd(a, n) = 1$, every solution $x$ also satisfies $\\gcd(x, n) = 1$, so $x \\equiv g^y \\pmod{n}$ is a bijection between units $x \\bmod n$ and exponents $y \\bmod \\varphi(n)$; exact periodicity (Thm 9.2(2)) converts $g^{ky} \\equiv g^b \\pmod{n}$ into $ky \\equiv b \\pmod{\\varphi(n)}$.',
+        tag: 'idx-lin',
+        chips: [{ text: '$x^k \\equiv a \\iff ky \\equiv b \\pmod{\\varphi(n)}$', tone: 'blue', tag: 'idx-lin' }],
+      },
+      {
+        label: '2. Apply Linear Congruence Solvability to Count d = gcd(k, φ(n)) Roots',
+        math: [
+          'd := \\gcd(k, \\varphi(n)):\\quad ky \\equiv b \\pmod{\\varphi(n)} \\text{ solvable} \\iff d \\mid b',
+          '\\text{When } d \\mid b:\\quad y \\equiv y_0 + j\\frac{\\varphi(n)}{d} \\pmod{\\varphi(n)} \\quad (j = 0, 1, \\dots, d - 1)',
+        ],
+        note: 'By Linear Congruence solvability (Thm 4.5), $ky \\equiv b \\pmod{\\varphi(n)}$ has solutions iff $d \\mid b$, in which case there are exactly $d$ incongruent exponents $y \\bmod \\varphi(n)$, yielding $d$ pairwise incongruent roots $x \\equiv g^y \\pmod{n}$.',
+        isKeyManipulation: true,
+        tag: 'idx-lin-sol',
+        chips: [{ text: 'Solvable $\\iff d \\mid \\operatorname{ind}_g a$ ($d$ roots)', tone: 'green', tag: 'idx-lin-sol' }],
+      },
+      {
+        label: '3. Eliminate the Primitive Root to Get a^(φ(n)/d) ≡ 1 (mod n)',
+        math: [
+          'd \\mid b \\iff \\varphi(n) \\mid b\\cdot\\frac{\\varphi(n)}{d} \\iff g^{b\\,\\varphi(n)/d} \\equiv 1 \\pmod{n} \\iff a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}',
+        ],
+        note: 'Multiplying both sides of $d \\mid b$ by $\\varphi(n)/d$ turns index divisibility into $\\varphi(n) \\mid \\operatorname{ind}_g(a^{\\varphi(n)/d})$, which by Thm 9.2(1) holds iff $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$, giving a solvability test that never requires finding $g$.',
+        isKeyManipulation: true,
+        tag: 'idx-free',
+        chips: [{ text: '$x^k \\equiv a \\text{ solvable} \\iff a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$', tone: 'gold', tag: 'idx-free' }],
+      },
+      {
+        label: '4. Count All k-th Power Residues and Recover Euler’s Criterion',
+        math: [
+          '\\#\\{b \\in \\{0, \\dots, \\varphi(n) - 1\\} : d \\mid b\\} = \\frac{\\varphi(n)}{d}; \\qquad n = p \\text{ odd},\\; k = 2 \\implies d = 2,\\; a^{(p-1)/2} \\equiv 1 \\pmod{p}',
+        ],
+        note: 'Exactly $\\varphi(n)/d$ values of $b \\in \\{0, \\dots, \\varphi(n) - 1\\}$ are multiples of $d$, giving $\\varphi(n)/d$ distinct $k$-th power residues modulo $n$. Specializing to $k = 2$ and odd prime $n = p$ recovers Euler’s Criterion (Thm 9.12); for instance, $x^3 \\equiv 5 \\pmod{13}$ has $d = \\gcd(3, 12) = 3$ and $5^4 = 625 \\equiv 1 \\pmod{13}$, yielding $3$ cube roots ($7, 8, 11$).',
+        tag: 'idx-euler',
+        chips: [{ text: '$\\varphi(n)/d$ power residues; $k=2 \\Rightarrow$ Euler', tone: 'violet', tag: 'idx-euler' }],
+      },
+    ],
+    takeaway:
+      'Whenever $n \\in \\{2, 4, p^e, 2p^e\\}$ and $\\gcd(a, n) = 1$, a single modular exponentiation $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$ ($d = \\gcd(k, \\varphi(n))$) settles $x^k \\equiv a \\pmod{n}$, yielding either $0$ or $d$ solutions.',
+    pitfall:
+      'Never apply $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$ when $n$ has no primitive root. For example, at $n = 8$ ($\\varphi(8) = 4$) and $k = 2$ ($d = 2$), $a = 3$ satisfies $3^{4/2} = 9 \\equiv 1 \\pmod{8}$, yet $x^2 \\equiv 3 \\pmod{8}$ has no solution because $(\\mathbb{Z}/8\\mathbb{Z})^\\times$ is not cyclic; decompose via CRT first.',
+    relations: [
+      { kind: 'requires', target: '9/thm-9.9' },
+      { kind: 'requires', target: '9/def-9.10' },
+      { kind: 'requires', target: '4/thm-4.5' },
+      { kind: 'generalizes', target: '9/thm-9.12' },
+    ],
+  },
+  {
     id: 'def-9.11',
     chapter: 9,
     badge: 'Def 9.11',
@@ -883,6 +952,212 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     ],
   },
   {
+    id: 'thm-9.20',
+    chapter: 9,
+    badge: 'Thm 9.20',
+    title: 'The Jacobi Symbol & Extended Quadratic Reciprocity',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    page: 335,
+    source: 'Curriculum Pillar · Factor-Free Reciprocity',
+    statement:
+      'For any integer $a$ and positive odd integer $n = p_1^{e_1} \\cdots p_r^{e_r}$, define the Jacobi symbol $\\left(\\frac{a}{n}\\right) := \\prod_{i=1}^r \\left(\\frac{a}{p_i}\\right)^{e_i}$ (with $\\left(\\frac{a}{1}\\right) = 1$). Then $\\left(\\frac{a}{n}\\right)$ is completely multiplicative in both $a$ and $n$, depends only on $a \\bmod n$, and for all coprime positive odd integers $m, n$ obeys the identical supplements and reciprocity law: $\\left(\\frac{-1}{n}\\right) = (-1)^{(n-1)/2}$, $\\left(\\frac{2}{n}\\right) = (-1)^{(n^2-1)/8}$, and $\\left(\\frac{m}{n}\\right)\\left(\\frac{n}{m}\\right) = (-1)^{\\frac{m-1}{2}\\cdot\\frac{n-1}{2}}$.',
+    keyIdea:
+      'For odd integers $u, v$, the maps $u \\mapsto \\frac{u-1}{2} \\bmod 2$ and $u \\mapsto \\frac{u^2-1}{8} \\bmod 2$ turn multiplication into addition modulo $2$, lifting both supplements and Quadratic Reciprocity verbatim from primes to arbitrary odd composite denominators.',
+    steps: [
+      {
+        label: '1. Multiplicative Definition & Periodicity Modulo n',
+        math: [
+          '\\left(\\frac{a}{n}\\right) = \\prod_{i=1}^r \\left(\\frac{a}{p_i}\\right)^{e_i}, \\qquad \\left(\\frac{ab}{n}\\right) = \\left(\\frac{a}{n}\\right)\\left(\\frac{b}{n}\\right), \\qquad \\left(\\frac{a}{mn}\\right) = \\left(\\frac{a}{m}\\right)\\left(\\frac{a}{n}\\right)',
+          'a \\equiv b \\pmod{n} \\implies \\forall i,\\; a \\equiv b \\pmod{p_i} \\implies \\left(\\frac{a}{n}\\right) = \\left(\\frac{b}{n}\\right)',
+        ],
+        note: 'Complete multiplicativity in both slots follows directly from grouping the prime factorizations of $m, n$ and using the multiplicativity of each Legendre symbol (Def 9.11).',
+        tag: 'jacobi-def',
+        chips: [{ text: 'Bimultiplicative & periodic mod $n$', tone: 'blue', tag: 'jacobi-def' }],
+      },
+      {
+        label: '2. Prove Both Supplements via Odd-Integer Additive Homomorphisms',
+        math: [
+          '\\frac{uv - 1}{2} - \\frac{u - 1}{2} - \\frac{v - 1}{2} = \\frac{(u - 1)(v - 1)}{2} \\equiv 0 \\pmod{2} \\implies \\left(\\frac{-1}{n}\\right) = (-1)^{(n-1)/2}',
+          '\\frac{(uv)^2 - 1}{8} - \\frac{u^2 - 1}{8} - \\frac{v^2 - 1}{8} = \\frac{(u^2 - 1)(v^2 - 1)}{8} \\equiv 0 \\pmod{2} \\implies \\left(\\frac{2}{n}\\right) = (-1)^{(n^2-1)/8}',
+        ],
+        note: 'Because $u, v$ are odd, $2 \\mid (u - 1)$ and $2 \\mid (v - 1)$ make $(u - 1)(v - 1)/2$ even, while $8 \\mid (u^2 - 1)$ and $8 \\mid (v^2 - 1)$ make $(u^2 - 1)(v^2 - 1)/8$ even (in fact divisible by $8$). Induction over $n = \\prod p_i^{e_i}$ then proves both supplements from Theorem 9.14.',
+        isKeyManipulation: true,
+        tag: 'supplements',
+        chips: [{ text: '$\\frac{uv-1}{2} \\equiv \\frac{u-1}{2} + \\frac{v-1}{2} \\pmod{2}$', tone: 'green', tag: 'supplements' }],
+      },
+      {
+        label: '3. Lift Prime Quadratic Reciprocity to Odd Coprime m, n',
+        math: [
+          '\\left(\\frac{m}{n}\\right)\\left(\\frac{n}{m}\\right) = \\prod_{i, j} \\left[\\left(\\frac{p_i}{q_j}\\right)\\left(\\frac{q_j}{p_i}\\right)\\right]^{e_i f_j} = (-1)^{\\sum_{i, j} e_i f_j \\frac{p_i - 1}{2}\\frac{q_j - 1}{2}} = (-1)^{\\frac{m-1}{2}\\cdot\\frac{n-1}{2}}',
+        ],
+        note: 'Applying prime Quadratic Reciprocity (Thm 9.15) to every pair $(p_i, q_j)$ produces the product $\\bigl(\\sum_i e_i \\frac{p_i - 1}{2}\\bigr)\\bigl(\\sum_j f_j \\frac{q_j - 1}{2}\\bigr) \\equiv \\frac{m-1}{2}\\cdot\\frac{n-1}{2} \\pmod{2}$ by Step 2.',
+        isKeyManipulation: true,
+        tag: 'extended-qr',
+        chips: [{ text: 'Flip without factoring', tone: 'gold', tag: 'extended-qr' }],
+      },
+      {
+        label: '4. Fast Factor-Free Computation & Crucial Non-Residue Warning',
+        math: [
+          '\\left(\\frac{219}{383}\\right) = -\\left(\\frac{383}{219}\\right) = -\\left(\\frac{4 \\cdot 41}{219}\\right) = -\\left(\\frac{41}{219}\\right) = -\\left(\\frac{219}{41}\\right) = -\\left(\\frac{14}{41}\\right) = -\\left(\\frac{7}{41}\\right) = -\\left(\\frac{41}{7}\\right) = -\\left(\\frac{-1}{7}\\right) = +1',
+          '\\text{Counterexample: } \\left(\\frac{2}{15}\\right) = \\left(\\frac{2}{3}\\right)\\left(\\frac{2}{5}\\right) = (-1)(-1) = +1, \\quad \\text{yet } x^2 \\equiv 2 \\pmod{15} \\text{ has no solution}',
+        ],
+        note: 'We evaluated $\\left(\\frac{219}{383}\\right) = +1$ (and since $383$ is prime, $219$ is indeed a square modulo $383$) without ever factoring $219 = 3 \\cdot 73$, peeling out only powers of $2$ along the way.',
+        tag: 'fast-eval',
+        chips: [{ text: '$\\left(\\frac{2}{15}\\right) = +1$ yet non-QR', tone: 'red', tag: 'fast-eval' }],
+      },
+    ],
+    takeaway:
+      'To evaluate a Legendre symbol $\\left(\\frac{a}{p}\\right)$ rapidly, treat it as a Jacobi symbol: reduce modulo the denominator, extract powers of $2$, and flip odd integers directly without factoring composite numerators.',
+    pitfall:
+      'For composite odd $n$, $\\left(\\frac{a}{n}\\right) = -1$ does prove that $a$ is a quadratic non-residue modulo $n$, whereas $\\left(\\frac{a}{n}\\right) = +1$ does not imply solvability. The standard counterexample is $\\left(\\frac{2}{15}\\right) = \\left(\\frac{2}{3}\\right)\\left(\\frac{2}{5}\\right) = (-1)(-1) = +1$, yet $x^2 \\equiv 2 \\pmod{15}$ has no solution because $2$ is a non-residue modulo both $3$ and $5$.',
+    relations: [
+      { kind: 'requires', target: '9/def-9.11' },
+      { kind: 'requires', target: '9/thm-9.14' },
+      { kind: 'requires', target: '9/thm-9.15' },
+    ],
+  },
+  {
+    id: 'thm-9.21',
+    chapter: 9,
+    badge: 'Thm 9.21',
+    title: 'Quadratic Congruences Modulo Prime Powers & Composite Moduli',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    source: 'Burton §9.4 Thm 9.11–9.13 (Composite Quadratic Congruences)',
+    statement:
+      'Let $n = 2^e \\prod_{i=1}^r p_i^{k_i}$ (distinct odd primes $p_i$, $k_i \\ge 1$, $e \\ge 0$) and let $a \\in \\mathbb{Z}$ satisfy $\\gcd(a, n) = 1$. Then $x^2 \\equiv a \\pmod{n}$ is solvable if and only if: (1) $\\left(\\frac{a}{p_i}\\right) = +1$ for every odd prime $p_i \\mid n$; and (2) for the $2$-adic factor, either $e \\le 1$ (no condition), $e = 2$ with $a \\equiv 1 \\pmod{4}$, or $e \\ge 3$ with $a \\equiv 1 \\pmod{8}$. When solvable, the exact number of incongruent solutions modulo $n$ is $2^{r + \\delta}$, where $\\delta = 0$ if $e \\le 1$, $\\delta = 1$ if $e = 2$, and $\\delta = 2$ if $e \\ge 3$ (specifically $2$ solutions mod each $p_i^{k_i}$, and $1, 2, 4$ solutions mod $2^e$ for $e = 1, 2, \\ge 3$ respectively).',
+    keyIdea:
+      'Split $x^2 \\equiv a \\pmod{n}$ into independent prime-power congruences via CRT (Thm 4.7): odd prime powers lift uniquely from modulo $p$ via Hensel’s Lemma ($2x \\not\\equiv 0 \\pmod{p}$), while powers of $2$ require $a \\equiv 1 \\pmod{8}$ for $e \\ge 3$ and yield $4$ solutions ($\\pm x, \\pm x + 2^{e-1}$).',
+    whyItWorks:
+      'Because coprime moduli act independently under CRT, solving $x^2 \\equiv a \\pmod{n}$ reduces to prime powers. For odd $p$, the derivative $2x$ is invertible modulo $p$, so each of the $2$ roots modulo $p$ lifts uniquely to $p^k$; for $p = 2$, $2x$ is always even, forcing $a \\equiv 1 \\pmod{8}$ and letting half-shifts $x + 2^{e-1}$ square to the same residue modulo $2^e$, producing $4$ solutions instead of $2$.',
+    steps: [
+      {
+        label: '1. Lift Odd Prime Roots Modulo pᵏ via Hensel’s Lemma (2 Solutions)',
+        math: [
+          'f(X) = X^2 - a, \\qquad f\'(x_1) = 2x_1 \\not\\equiv 0 \\pmod{p} \\; (p \\text{ odd},\\; p \\nmid a)',
+          'x^2 \\equiv a \\pmod{p^k} \\text{ solvable} \\iff \\left(\\frac{a}{p}\\right) = +1 \\quad (\\text{with exactly } 2 \\text{ solutions } \\pm x \\bmod p^k)',
+        ],
+        note: 'Necessity is immediate since $p \\mid p^k$. Conversely, if $\\left(\\frac{a}{p}\\right) = +1$, there are $2$ roots $\\pm x_1 \\pmod{p}$ with $f\'(x_1) = 2x_1 \\not\\equiv 0 \\pmod{p}$, so Hensel’s Lemma (Thm 4.16) lifts each root uniquely to $p^k$ (explicitly $x_{j+1} = x_j + t p^j$ solving $2x_1 t \\equiv -(x_j^2 - a)/p^j \\pmod{p}$).',
+        isKeyManipulation: true,
+        tag: 'odd-pk-lift',
+        chips: [{ text: 'Odd $p^k$: solvable $\\iff (a/p) = 1$ ($2$ roots)', tone: 'blue', tag: 'odd-pk-lift' }],
+      },
+      {
+        label: '2. Classify Powers of 2: Mod 2, Mod 4, and the Mod 8 Condition for 2ᵉ',
+        math: [
+          'e = 1:\\; x \\equiv 1 \\pmod{2}; \\qquad e = 2:\\; a \\equiv 1 \\pmod{4}; \\qquad e \\ge 3:\\; a \\equiv 1 \\pmod{8}',
+          'x_j^2 = a + m 2^j \\; (j \\ge 3) \\implies (x_j + t 2^{j-1})^2 = a + 2^j(m + x_j t) + t^2 2^{2j-2} \\equiv a \\pmod{2^{j+1}} \\; (t \\equiv m \\pmod{2})',
+        ],
+        note: 'For odd $x$, $x^2 \\equiv 1 \\pmod{8}$ makes $a \\equiv 1 \\pmod{4}$ necessary for $e = 2$ and $a \\equiv 1 \\pmod{8}$ necessary for $e \\ge 3$. For $j \\ge 3$, $2j - 2 \\ge j + 1$ and $x_j$ is odd, so choosing $t \\in \\{0, 1\\}$ with $t \\equiv m \\pmod{2}$ lifts any mod-$2^j$ solution to $2^{j+1}$ inductively.',
+        isKeyManipulation: true,
+        tag: 'pow2-lift',
+        chips: [{ text: '$2^e$ ($e \\ge 3$): solvable $\\iff a \\equiv 1 \\pmod{8}$', tone: 'green', tag: 'pow2-lift' }],
+      },
+      {
+        label: '3. Count the Exact 4 Solutions Modulo 2ᵉ (e ≥ 3) via Difference of Squares',
+        math: [
+          'x^2 \\equiv x_0^2 \\pmod{2^e} \\iff 2^e \\mid (x - x_0)(x + x_0), \\qquad \\gcd(x - x_0, x + x_0) = 2',
+          '\\iff 2^{e-1} \\mid (x - x_0) \\;\\lor\\; 2^{e-1} \\mid (x + x_0) \\iff x \\equiv \\pm x_0 \\text{ or } \\pm x_0 + 2^{e-1} \\pmod{2^e}',
+        ],
+        note: 'Because $x$ and $x_0$ are odd, one of $x - x_0$ and $x + x_0$ is $2 \\pmod{4}$ while the other is divisible by $4$, so $2^e$ divides their product iff $2^{e-1}$ divides one factor. Since $e \\ge 3$, the four classes $\\pm x_0$ and $\\pm x_0 + 2^{e-1}$ are pairwise distinct modulo $2^e$.',
+        tag: 'pow2-count',
+        chips: [{ text: '$e \\ge 3$: exactly $4$ roots mod $2^e$', tone: 'violet', tag: 'pow2-count' }],
+      },
+      {
+        label: '4. Assemble General Composite Moduli via CRT to Get 2^(r + δ) Solutions',
+        math: [
+          '\\#\\text{solutions mod } n = (\\#\\text{mod } 2^e)\\prod_{i=1}^r (\\#\\text{mod } p_i^{k_i}) = 2^{\\delta} \\cdot 2^r = 2^{r + \\delta}, \\qquad \\delta = \\begin{cases} 0 & e \\le 1, \\\\ 1 & e = 2, \\\\ 2 & e \\ge 3 \\end{cases}',
+        ],
+        note: 'By the Chinese Remainder Theorem (Thm 4.7), $x^2 \\equiv a \\pmod{n}$ is equivalent to the prime-power system modulo $2^e$ and $p_i^{k_i}$, so solutions exist iff all local conditions hold simultaneously, and the solution counts multiply to $2^{r + \\delta}$ (for instance, $x^2 \\equiv 49 \\pmod{120}$ has $r = 2, e = 3$, giving $2^{2 + 2} = 16$ solutions).',
+        isKeyManipulation: true,
+        tag: 'crt-count',
+        chips: [{ text: 'Total roots $= 2^{r + \\delta}$ via CRT', tone: 'gold', tag: 'crt-count' }],
+      },
+    ],
+    takeaway:
+      'To test solvability and count roots of $x^2 \\equiv a \\pmod{n}$ ($\\gcd(a, n) = 1$), factor $n = 2^e \\prod p_i^{k_i}$, check $\\left(\\frac{a}{p_i}\\right) = +1$ at each odd prime individually (not via the Jacobi product), check $a \\bmod 4$ or $8$ for $2^e$, and multiply the local counts to get $2^{r + \\delta}$.',
+    pitfall:
+      'Three common mistakes: (1) checking only the Jacobi symbol $\\left(\\frac{a}{n}\\right) = +1$ instead of each prime factor individually ($\\left(\\frac{2}{15}\\right) = +1$ yet there are $0$ solutions); (2) forgetting that $x^2 \\equiv a \\pmod{2^e}$ ($e \\ge 3$) requires $a \\equiv 1 \\pmod{8}$ (not modulo $4$) and has $4$ roots (not $2$); (3) applying this count without verifying $\\gcd(a, n) = 1$ first.',
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '4/thm-4.16' },
+      { kind: 'requires', target: '9/def-9.11' },
+      { kind: 'commonlyConfusedWith', target: '9/thm-9.20' },
+    ],
+  },
+  {
+    id: 'thm-9.23',
+    chapter: 9,
+    badge: 'Thm 9.23',
+    title: 'Legendre Character Sums & Counting Circle Points x² + y² ≡ a in 𝔽ₚ',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    source: 'MONT §8.4–8.5 Lem 8.4.1–8.4.3 & Thm 8.5.1',
+    statement:
+      'Let $p$ be an odd prime. (1) Linear Character Sum: For any $a, b \\in \\mathbb{Z}$ with $p \\nmid a$, $\\sum_{x=0}^{p-1} \\left(\\frac{ax + b}{p}\\right) = 0$. (2) Quadratic Character Sum: For any $c \\in \\mathbb{Z}$ with $p \\nmid c$, $\\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1$ (more generally, for $p \\nmid A$, $\\sum_{x=0}^{p-1} \\left(\\frac{Ax^2 + Bx + C}{p}\\right) = -\\left(\\frac{A}{p}\\right)$ when $p \\nmid (B^2 - 4AC)$, and $(p - 1)\\left(\\frac{A}{p}\\right)$ when $p \\mid (B^2 - 4AC)$). (3) Circle Point Count: For any $a \\in \\mathbb{Z}$ with $p \\nmid a$, the exact number of solutions $(x, y) \\in \\mathbb{F}_p^2$ to $x^2 + y^2 \\equiv a \\pmod{p}$ is $N = \\sum_{x=0}^{p-1}\\left(1 + \\left(\\frac{a - x^2}{p}\\right)\\right) = p - (-1)^{(p-1)/2}$ (so $p - 1$ if $p \\equiv 1 \\pmod{4}$, and $p + 1$ if $p \\equiv 3 \\pmod{4}$).',
+    keyIdea:
+      'Count solutions to the hyperbola $y^2 - x^2 \\equiv c \\pmod{p}$ in two ways: summing $1 + \\left(\\frac{x^2 + c}{p}\\right)$ over $x$ versus factoring $(y - x)(y + x) = uv \\equiv c \\pmod{p}$ (which has $p - 1$ solutions). Comparing the two counts fixes $\\sum \\left(\\frac{x^2 + c}{p}\\right) = -1$ without casework and yields the circle count $x^2 + y^2 \\equiv a$ directly.',
+    whyItWorks:
+      'When counting points on $y^2 \\equiv f(x) \\pmod{p}$, each $x$ contributes $1 + \\left(\\frac{f(x)}{p}\\right)$ solutions, turning curve geometry over $\\mathbb{F}_p$ into a Legendre sum. For $y^2 - x^2 \\equiv c$, changing coordinates to $u = y - x$, $v = y + x$ turns the hyperbola into $uv \\equiv c$, which has $p - 1$ points (one $v = cu^{-1}$ for every nonzero $u$), fixing the quadratic character sum at $-1$.',
+    steps: [
+      {
+        label: '1. Linear Legendre Sum Vanishes by Affine Permutation of 𝔽ₚ',
+        math: [
+          'p \\nmid a \\implies \\{ax + b \\bmod p : x \\in \\mathbb{F}_p\\} = \\mathbb{F}_p \\implies \\sum_{x=0}^{p-1} \\left(\\frac{ax + b}{p}\\right) = \\sum_{u=0}^{p-1} \\left(\\frac{u}{p}\\right) = 0 + \\frac{p - 1}{2}(+1) + \\frac{p - 1}{2}(-1) = 0',
+        ],
+        note: 'Because $p \\nmid a$, the affine map $x \\mapsto ax + b \\pmod{p}$ is a bijection on $\\mathbb{F}_p$. By Even Bisection (Thm 9.12(2)), there are equally many quadratic residues ($+1$) and non-residues ($-1$) alongside $\\left(\\frac{0}{p}\\right) = 0$, so the linear sum cancels cleanly to $0$.',
+        tag: 'char-lin',
+        chips: [{ text: '$\\sum_{x=0}^{p-1} (\\frac{ax+b}{p}) = 0$ ($p \\nmid a$)', tone: 'blue', tag: 'char-lin' }],
+      },
+      {
+        label: '2. Quadratic Sum ∑ (x² + c / p) = −1 via Hyperbola Bijection uv ≡ c',
+        math: [
+          'M := \\#\\{(x, y) \\in \\mathbb{F}_p^2 : y^2 - x^2 \\equiv c \\pmod{p}\\} = \\sum_{x=0}^{p-1} \\left(1 + \\left(\\frac{x^2 + c}{p}\\right)\\right) = p + \\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right)',
+          'u := y - x,\\; v := y + x \\; (p \\text{ odd}) \\implies uv \\equiv c \\pmod{p} \\implies M = p - 1 \\implies \\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1',
+        ],
+        note: 'Because $p$ is odd ($2$ is invertible modulo $p$), $(x, y) \\mapsto (y - x, y + x)$ is a bijection on $\\mathbb{F}_p^2$ with inverse $x = (v - u)/2$, $y = (v + u)/2$. Since $p \\nmid c$, every nonzero $u \\in \\mathbb{F}_p^\\times$ determines a unique $v \\equiv c u^{-1} \\pmod{p}$, giving $M = p - 1$ and forcing the sum to equal $-1$ uniformly for all $c \\not\\equiv 0 \\pmod{p}$.',
+        isKeyManipulation: true,
+        tag: 'char-quad',
+        chips: [{ text: '$\\sum_{x=0}^{p-1} (\\frac{x^2 + c}{p}) = -1$ ($p \\nmid c$)', tone: 'green', tag: 'char-quad' }],
+      },
+      {
+        label: '3. Count Circle Points x² + y² ≡ a (mod p): p − (−1)^((p−1)/2)',
+        math: [
+          'N = \\sum_{x=0}^{p-1} \\left(1 + \\left(\\frac{a - x^2}{p}\\right)\\right) = p + \\left(\\frac{-1}{p}\\right)\\sum_{x=0}^{p-1} \\left(\\frac{x^2 - a}{p}\\right) = p - \\left(\\frac{-1}{p}\\right) = p - (-1)^{(p-1)/2}',
+        ],
+        note: 'Factor out $\\left(\\frac{-1}{p}\\right)$ using complete multiplicativity (Thm 9.12(4)) and apply Step 2 with $c = -a$ ($p \\nmid a$). By the First Supplement (Thm 9.14(1)), the circle holds exactly $p - 1$ points when $p \\equiv 1 \\pmod{4}$ and $p + 1$ points when $p \\equiv 3 \\pmod{4}$.',
+        isKeyManipulation: true,
+        tag: 'circle-count',
+        chips: [{ text: '$N = p - (-1)^{(p-1)/2} \\in \\{p - 1, p + 1\\}$', tone: 'gold', tag: 'circle-count' }],
+      },
+      {
+        label: '4. General Quadratic Discriminant Formula & Stereographic Interpretation',
+        math: [
+          '4A(Ax^2 + Bx + C) = (2Ax + B)^2 - \\Delta \\; (\\Delta = B^2 - 4AC) \\implies \\sum_{x=0}^{p-1} \\left(\\frac{Ax^2 + Bx + C}{p}\\right) = \\begin{cases} -\\left(\\frac{A}{p}\\right) & p \\nmid \\Delta, \\\\ (p - 1)\\left(\\frac{A}{p}\\right) & p \\mid \\Delta \\end{cases}',
+        ],
+        note: 'Completing the square reduces any quadratic ($p \\nmid A$) to Step 2 via the bijection $t = 2Ax + B$. Geometrically, stereographic projection from a point on $x^2 + y^2 \\equiv a$ over $\\mathbb{F}_p$ matches all $p + 1$ slopes $t \\in \\mathbb{F}_p \\cup \\{\\infty\\}$ except solutions to $t^2 \\equiv -1 \\pmod{p}$: $2$ missing asymptotes when $p \\equiv 1 \\pmod{4}$ leave $p - 1$ points, while $0$ asymptotes when $p \\equiv 3 \\pmod{4}$ leave all $p + 1$ points.',
+        tag: 'stereo-gen',
+        chips: [{ text: 'Stereographic: $(p + 1) - (1 + (-1/p))$', tone: 'violet', tag: 'stereo-gen' }],
+      },
+    ],
+    takeaway:
+      'Keep $\\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1$ ($p \\nmid c$) and the circle count $p - (-1)^{(p-1)/2}$ at hand: they resolve consecutive-QR counts, quadratic curve counts over $\\mathbb{F}_p$, and V. Lebesgue’s proof of Quadratic Reciprocity (Thm 9.15 Proof 3).',
+    pitfall:
+      'Never apply $\\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1$ when $p \\mid c$ (or when the discriminant $\\Delta = B^2 - 4AC$ vanishes modulo $p$). If $p \\mid c$, then $\\left(\\frac{x^2}{p}\\right) = +1$ for all $p - 1$ nonzero $x$ and $0$ at $x = 0$, so the sum jumps from $-1$ to $p - 1$; likewise, on $x^2 + y^2 \\equiv 0 \\pmod{p}$ the circle degenerates into lines giving $p + (p - 1)(-1)^{(p-1)/2}$ points.',
+    relations: [
+      { kind: 'requires', target: '9/thm-9.12' },
+      { kind: 'requires', target: '9/thm-9.14' },
+      { kind: 'motivates', target: '9/thm-9.18' },
+    ],
+  },
+  {
     id: 'thm-9.16',
     chapter: 9,
     badge: 'Thm 9.16',
@@ -1107,281 +1382,6 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       { kind: 'requires', target: '9/thm-9.16' },
       { kind: 'motivates', target: '9/l3.3' },
       { kind: 'motivates', target: '11/thm-11.17' },
-    ],
-  },
-  {
-    id: 'thm-9.20',
-    chapter: 9,
-    badge: 'Thm 9.20',
-    title: 'The Jacobi Symbol & Extended Quadratic Reciprocity',
-    kind: 'Thm',
-    stage: 'Thm',
-    mode: 'algebraic',
-    priority: 'essential',
-    page: 335,
-    source: 'Curriculum Pillar · Factor-Free Reciprocity',
-    statement:
-      'For any integer $a$ and positive odd integer $n = p_1^{e_1} \\cdots p_r^{e_r}$, define the Jacobi symbol $\\left(\\frac{a}{n}\\right) := \\prod_{i=1}^r \\left(\\frac{a}{p_i}\\right)^{e_i}$ (with $\\left(\\frac{a}{1}\\right) = 1$). Then $\\left(\\frac{a}{n}\\right)$ is completely multiplicative in both $a$ and $n$, depends only on $a \\bmod n$, and for all coprime positive odd integers $m, n$ obeys the identical supplements and reciprocity law: $\\left(\\frac{-1}{n}\\right) = (-1)^{(n-1)/2}$, $\\left(\\frac{2}{n}\\right) = (-1)^{(n^2-1)/8}$, and $\\left(\\frac{m}{n}\\right)\\left(\\frac{n}{m}\\right) = (-1)^{\\frac{m-1}{2}\\cdot\\frac{n-1}{2}}$.',
-    keyIdea:
-      'For odd integers $u, v$, the maps $u \\mapsto \\frac{u-1}{2} \\bmod 2$ and $u \\mapsto \\frac{u^2-1}{8} \\bmod 2$ turn multiplication into addition modulo $2$, lifting both supplements and Quadratic Reciprocity verbatim from primes to arbitrary odd composite denominators.',
-    steps: [
-      {
-        label: '1. Multiplicative Definition & Periodicity Modulo n',
-        math: [
-          '\\left(\\frac{a}{n}\\right) = \\prod_{i=1}^r \\left(\\frac{a}{p_i}\\right)^{e_i}, \\qquad \\left(\\frac{ab}{n}\\right) = \\left(\\frac{a}{n}\\right)\\left(\\frac{b}{n}\\right), \\qquad \\left(\\frac{a}{mn}\\right) = \\left(\\frac{a}{m}\\right)\\left(\\frac{a}{n}\\right)',
-          'a \\equiv b \\pmod{n} \\implies \\forall i,\\; a \\equiv b \\pmod{p_i} \\implies \\left(\\frac{a}{n}\\right) = \\left(\\frac{b}{n}\\right)',
-        ],
-        note: 'Complete multiplicativity in both slots follows directly from grouping the prime factorizations of $m, n$ and using the multiplicativity of each Legendre symbol (Def 9.11).',
-        tag: 'jacobi-def',
-        chips: [{ text: 'Bimultiplicative & periodic mod $n$', tone: 'blue', tag: 'jacobi-def' }],
-      },
-      {
-        label: '2. Prove Both Supplements via Odd-Integer Additive Homomorphisms',
-        math: [
-          '\\frac{uv - 1}{2} - \\frac{u - 1}{2} - \\frac{v - 1}{2} = \\frac{(u - 1)(v - 1)}{2} \\equiv 0 \\pmod{2} \\implies \\left(\\frac{-1}{n}\\right) = (-1)^{(n-1)/2}',
-          '\\frac{(uv)^2 - 1}{8} - \\frac{u^2 - 1}{8} - \\frac{v^2 - 1}{8} = \\frac{(u^2 - 1)(v^2 - 1)}{8} \\equiv 0 \\pmod{2} \\implies \\left(\\frac{2}{n}\\right) = (-1)^{(n^2-1)/8}',
-        ],
-        note: 'Because $u, v$ are odd, $2 \\mid (u - 1)$ and $2 \\mid (v - 1)$ make $(u - 1)(v - 1)/2$ even, while $8 \\mid (u^2 - 1)$ and $8 \\mid (v^2 - 1)$ make $(u^2 - 1)(v^2 - 1)/8$ even (in fact divisible by $8$). Induction over $n = \\prod p_i^{e_i}$ then proves both supplements from Theorem 9.14.',
-        isKeyManipulation: true,
-        tag: 'supplements',
-        chips: [{ text: '$\\frac{uv-1}{2} \\equiv \\frac{u-1}{2} + \\frac{v-1}{2} \\pmod{2}$', tone: 'green', tag: 'supplements' }],
-      },
-      {
-        label: '3. Lift Prime Quadratic Reciprocity to Odd Coprime m, n',
-        math: [
-          '\\left(\\frac{m}{n}\\right)\\left(\\frac{n}{m}\\right) = \\prod_{i, j} \\left[\\left(\\frac{p_i}{q_j}\\right)\\left(\\frac{q_j}{p_i}\\right)\\right]^{e_i f_j} = (-1)^{\\sum_{i, j} e_i f_j \\frac{p_i - 1}{2}\\frac{q_j - 1}{2}} = (-1)^{\\frac{m-1}{2}\\cdot\\frac{n-1}{2}}',
-        ],
-        note: 'Applying prime Quadratic Reciprocity (Thm 9.15) to every pair $(p_i, q_j)$ produces the product $\\bigl(\\sum_i e_i \\frac{p_i - 1}{2}\\bigr)\\bigl(\\sum_j f_j \\frac{q_j - 1}{2}\\bigr) \\equiv \\frac{m-1}{2}\\cdot\\frac{n-1}{2} \\pmod{2}$ by Step 2.',
-        isKeyManipulation: true,
-        tag: 'extended-qr',
-        chips: [{ text: 'Flip without factoring', tone: 'gold', tag: 'extended-qr' }],
-      },
-      {
-        label: '4. Fast Factor-Free Computation & Crucial Non-Residue Warning',
-        math: [
-          '\\left(\\frac{219}{383}\\right) = -\\left(\\frac{383}{219}\\right) = -\\left(\\frac{4 \\cdot 41}{219}\\right) = -\\left(\\frac{41}{219}\\right) = -\\left(\\frac{219}{41}\\right) = -\\left(\\frac{14}{41}\\right) = -\\left(\\frac{7}{41}\\right) = -\\left(\\frac{41}{7}\\right) = -\\left(\\frac{-1}{7}\\right) = +1',
-          '\\text{Counterexample: } \\left(\\frac{2}{15}\\right) = \\left(\\frac{2}{3}\\right)\\left(\\frac{2}{5}\\right) = (-1)(-1) = +1, \\quad \\text{yet } x^2 \\equiv 2 \\pmod{15} \\text{ has no solution}',
-        ],
-        note: 'We evaluated $\\left(\\frac{219}{383}\\right) = +1$ (and since $383$ is prime, $219$ is indeed a square modulo $383$) without ever factoring $219 = 3 \\cdot 73$, peeling out only powers of $2$ along the way.',
-        tag: 'fast-eval',
-        chips: [{ text: '$\\left(\\frac{2}{15}\\right) = +1$ yet non-QR', tone: 'red', tag: 'fast-eval' }],
-      },
-    ],
-    takeaway:
-      'To evaluate a Legendre symbol $\\left(\\frac{a}{p}\\right)$ rapidly, treat it as a Jacobi symbol: reduce modulo the denominator, extract powers of $2$, and flip odd integers directly without factoring composite numerators.',
-    pitfall:
-      'For composite odd $n$, $\\left(\\frac{a}{n}\\right) = -1$ does prove that $a$ is a quadratic non-residue modulo $n$, whereas $\\left(\\frac{a}{n}\\right) = +1$ does not imply solvability. The standard counterexample is $\\left(\\frac{2}{15}\\right) = \\left(\\frac{2}{3}\\right)\\left(\\frac{2}{5}\\right) = (-1)(-1) = +1$, yet $x^2 \\equiv 2 \\pmod{15}$ has no solution because $2$ is a non-residue modulo both $3$ and $5$.',
-    relations: [
-      { kind: 'requires', target: '9/def-9.11' },
-      { kind: 'requires', target: '9/thm-9.14' },
-      { kind: 'requires', target: '9/thm-9.15' },
-    ],
-  },
-  {
-    id: 'thm-9.21',
-    chapter: 9,
-    badge: 'Thm 9.21',
-    title: 'Quadratic Congruences Modulo Prime Powers & Composite Moduli',
-    kind: 'Thm',
-    stage: 'Thm',
-    mode: 'algebraic',
-    priority: 'essential',
-    source: 'Burton §9.4 Thm 9.11–9.13 (Composite Quadratic Congruences)',
-    statement:
-      'Let $n = 2^e \\prod_{i=1}^r p_i^{k_i}$ (distinct odd primes $p_i$, $k_i \\ge 1$, $e \\ge 0$) and let $a \\in \\mathbb{Z}$ satisfy $\\gcd(a, n) = 1$. Then $x^2 \\equiv a \\pmod{n}$ is solvable if and only if: (1) $\\left(\\frac{a}{p_i}\\right) = +1$ for every odd prime $p_i \\mid n$; and (2) for the $2$-adic factor, either $e \\le 1$ (no condition), $e = 2$ with $a \\equiv 1 \\pmod{4}$, or $e \\ge 3$ with $a \\equiv 1 \\pmod{8}$. When solvable, the exact number of incongruent solutions modulo $n$ is $2^{r + \\delta}$, where $\\delta = 0$ if $e \\le 1$, $\\delta = 1$ if $e = 2$, and $\\delta = 2$ if $e \\ge 3$ (specifically $2$ solutions mod each $p_i^{k_i}$, and $1, 2, 4$ solutions mod $2^e$ for $e = 1, 2, \\ge 3$ respectively).',
-    keyIdea:
-      'Split $x^2 \\equiv a \\pmod{n}$ into independent prime-power congruences via CRT (Thm 4.7): odd prime powers lift uniquely from modulo $p$ via Hensel’s Lemma ($2x \\not\\equiv 0 \\pmod{p}$), while powers of $2$ require $a \\equiv 1 \\pmod{8}$ for $e \\ge 3$ and yield $4$ solutions ($\\pm x, \\pm x + 2^{e-1}$).',
-    whyItWorks:
-      'Because coprime moduli act independently under CRT, solving $x^2 \\equiv a \\pmod{n}$ reduces to prime powers. For odd $p$, the derivative $2x$ is invertible modulo $p$, so each of the $2$ roots modulo $p$ lifts uniquely to $p^k$; for $p = 2$, $2x$ is always even, forcing $a \\equiv 1 \\pmod{8}$ and letting half-shifts $x + 2^{e-1}$ square to the same residue modulo $2^e$, producing $4$ solutions instead of $2$.',
-    steps: [
-      {
-        label: '1. Lift Odd Prime Roots Modulo pᵏ via Hensel’s Lemma (2 Solutions)',
-        math: [
-          'f(X) = X^2 - a, \\qquad f\'(x_1) = 2x_1 \\not\\equiv 0 \\pmod{p} \\; (p \\text{ odd},\\; p \\nmid a)',
-          'x^2 \\equiv a \\pmod{p^k} \\text{ solvable} \\iff \\left(\\frac{a}{p}\\right) = +1 \\quad (\\text{with exactly } 2 \\text{ solutions } \\pm x \\bmod p^k)',
-        ],
-        note: 'Necessity is immediate since $p \\mid p^k$. Conversely, if $\\left(\\frac{a}{p}\\right) = +1$, there are $2$ roots $\\pm x_1 \\pmod{p}$ with $f\'(x_1) = 2x_1 \\not\\equiv 0 \\pmod{p}$, so Hensel’s Lemma (Thm 4.16) lifts each root uniquely to $p^k$ (explicitly $x_{j+1} = x_j + t p^j$ solving $2x_1 t \\equiv -(x_j^2 - a)/p^j \\pmod{p}$).',
-        isKeyManipulation: true,
-        tag: 'odd-pk-lift',
-        chips: [{ text: 'Odd $p^k$: solvable $\\iff (a/p) = 1$ ($2$ roots)', tone: 'blue', tag: 'odd-pk-lift' }],
-      },
-      {
-        label: '2. Classify Powers of 2: Mod 2, Mod 4, and the Mod 8 Condition for 2ᵉ',
-        math: [
-          'e = 1:\\; x \\equiv 1 \\pmod{2}; \\qquad e = 2:\\; a \\equiv 1 \\pmod{4}; \\qquad e \\ge 3:\\; a \\equiv 1 \\pmod{8}',
-          'x_j^2 = a + m 2^j \\; (j \\ge 3) \\implies (x_j + t 2^{j-1})^2 = a + 2^j(m + x_j t) + t^2 2^{2j-2} \\equiv a \\pmod{2^{j+1}} \\; (t \\equiv m \\pmod{2})',
-        ],
-        note: 'For odd $x$, $x^2 \\equiv 1 \\pmod{8}$ makes $a \\equiv 1 \\pmod{4}$ necessary for $e = 2$ and $a \\equiv 1 \\pmod{8}$ necessary for $e \\ge 3$. For $j \\ge 3$, $2j - 2 \\ge j + 1$ and $x_j$ is odd, so choosing $t \\in \\{0, 1\\}$ with $t \\equiv m \\pmod{2}$ lifts any mod-$2^j$ solution to $2^{j+1}$ inductively.',
-        isKeyManipulation: true,
-        tag: 'pow2-lift',
-        chips: [{ text: '$2^e$ ($e \\ge 3$): solvable $\\iff a \\equiv 1 \\pmod{8}$', tone: 'green', tag: 'pow2-lift' }],
-      },
-      {
-        label: '3. Count the Exact 4 Solutions Modulo 2ᵉ (e ≥ 3) via Difference of Squares',
-        math: [
-          'x^2 \\equiv x_0^2 \\pmod{2^e} \\iff 2^e \\mid (x - x_0)(x + x_0), \\qquad \\gcd(x - x_0, x + x_0) = 2',
-          '\\iff 2^{e-1} \\mid (x - x_0) \\;\\lor\\; 2^{e-1} \\mid (x + x_0) \\iff x \\equiv \\pm x_0 \\text{ or } \\pm x_0 + 2^{e-1} \\pmod{2^e}',
-        ],
-        note: 'Because $x$ and $x_0$ are odd, one of $x - x_0$ and $x + x_0$ is $2 \\pmod{4}$ while the other is divisible by $4$, so $2^e$ divides their product iff $2^{e-1}$ divides one factor. Since $e \\ge 3$, the four classes $\\pm x_0$ and $\\pm x_0 + 2^{e-1}$ are pairwise distinct modulo $2^e$.',
-        tag: 'pow2-count',
-        chips: [{ text: '$e \\ge 3$: exactly $4$ roots mod $2^e$', tone: 'violet', tag: 'pow2-count' }],
-      },
-      {
-        label: '4. Assemble General Composite Moduli via CRT to Get 2^(r + δ) Solutions',
-        math: [
-          '\\#\\text{solutions mod } n = (\\#\\text{mod } 2^e)\\prod_{i=1}^r (\\#\\text{mod } p_i^{k_i}) = 2^{\\delta} \\cdot 2^r = 2^{r + \\delta}, \\qquad \\delta = \\begin{cases} 0 & e \\le 1, \\\\ 1 & e = 2, \\\\ 2 & e \\ge 3 \\end{cases}',
-        ],
-        note: 'By the Chinese Remainder Theorem (Thm 4.7), $x^2 \\equiv a \\pmod{n}$ is equivalent to the prime-power system modulo $2^e$ and $p_i^{k_i}$, so solutions exist iff all local conditions hold simultaneously, and the solution counts multiply to $2^{r + \\delta}$ (for instance, $x^2 \\equiv 49 \\pmod{120}$ has $r = 2, e = 3$, giving $2^{2 + 2} = 16$ solutions).',
-        isKeyManipulation: true,
-        tag: 'crt-count',
-        chips: [{ text: 'Total roots $= 2^{r + \\delta}$ via CRT', tone: 'gold', tag: 'crt-count' }],
-      },
-    ],
-    takeaway:
-      'To test solvability and count roots of $x^2 \\equiv a \\pmod{n}$ ($\\gcd(a, n) = 1$), factor $n = 2^e \\prod p_i^{k_i}$, check $\\left(\\frac{a}{p_i}\\right) = +1$ at each odd prime individually (not via the Jacobi product), check $a \\bmod 4$ or $8$ for $2^e$, and multiply the local counts to get $2^{r + \\delta}$.',
-    pitfall:
-      'Three common mistakes: (1) checking only the Jacobi symbol $\\left(\\frac{a}{n}\\right) = +1$ instead of each prime factor individually ($\\left(\\frac{2}{15}\\right) = +1$ yet there are $0$ solutions); (2) forgetting that $x^2 \\equiv a \\pmod{2^e}$ ($e \\ge 3$) requires $a \\equiv 1 \\pmod{8}$ (not modulo $4$) and has $4$ roots (not $2$); (3) applying this count without verifying $\\gcd(a, n) = 1$ first.',
-    relations: [
-      { kind: 'requires', target: '4/thm-4.7' },
-      { kind: 'requires', target: '4/thm-4.16' },
-      { kind: 'requires', target: '9/def-9.11' },
-      { kind: 'commonlyConfusedWith', target: '9/thm-9.20' },
-    ],
-  },
-  {
-    id: 'thm-9.22',
-    chapter: 9,
-    badge: 'Thm 9.22',
-    title: 'Power Residue & k-th Root Criterion via Modular Indices',
-    kind: 'Thm',
-    stage: 'Thm',
-    mode: 'algebraic',
-    priority: 'essential',
-    source: 'Burton §8.4 Thm 8.11–8.12 (Index Calculus)',
-    statement:
-      'Let $n \\in \\{2, 4, p^e, 2p^e\\}$ ($p$ odd prime, $e \\ge 1$) be a modulus possessing a primitive root $g$ (Thm 9.9), let $k \\ge 1$, and let $a \\in \\mathbb{Z}$ satisfy $\\gcd(a, n) = 1$. Set $d := \\gcd(k, \\varphi(n))$. Then the $k$-th power congruence $x^k \\equiv a \\pmod{n}$ is solvable if and only if $d \\mid \\operatorname{ind}_g a$, or equivalently $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$. Whenever solvable, $x^k \\equiv a \\pmod{n}$ has exactly $d$ incongruent solutions modulo $n$, and among the $\\varphi(n)$ units modulo $n$ there are precisely $\\frac{\\varphi(n)}{d}$ $k$-th power residues.',
-    keyIdea:
-      'Taking modular indices $\\operatorname{ind}_g$ converts the nonlinear power equation $x^k \\equiv a \\pmod{n}$ into the linear congruence $ky \\equiv b \\pmod{\\varphi(n)}$, which Linear Congruence theory (Thm 4.5) resolves completely via $d = \\gcd(k, \\varphi(n))$, generalizing Euler’s Criterion ($k = 2, n = p$) to arbitrary $k$-th powers.',
-    whyItWorks:
-      'Because a primitive root $g$ identifies the multiplicative group $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ with the additive group $\\mathbb{Z}/\\varphi(n)\\mathbb{Z}$, raising $x = g^y$ to the $k$-th power simply multiplies the exponent $y$ by $k$ modulo $\\varphi(n)$. Testing $k$-th powers therefore reduces immediately to checking divisibility by $d = \\gcd(k, \\varphi(n))$.',
-    steps: [
-      {
-        label: '1. Linearize xᵏ ≡ a (mod n) Into ky ≡ b (mod φ(n)) via a Primitive Root',
-        math: [
-          'x \\equiv g^y,\\; a \\equiv g^b \\pmod{n} \\quad \\bigl(b = \\operatorname{ind}_g a \\in \\{0, \\dots, \\varphi(n) - 1\\}\\bigr)',
-          'x^k \\equiv a \\pmod{n} \\iff g^{ky} \\equiv g^b \\pmod{n} \\iff ky \\equiv b \\pmod{\\varphi(n)}',
-        ],
-        note: 'Since $\\gcd(a, n) = 1$, every solution $x$ also satisfies $\\gcd(x, n) = 1$, so $x \\equiv g^y \\pmod{n}$ is a bijection between units $x \\bmod n$ and exponents $y \\bmod \\varphi(n)$; exact periodicity (Thm 9.2(2)) converts $g^{ky} \\equiv g^b \\pmod{n}$ into $ky \\equiv b \\pmod{\\varphi(n)}$.',
-        tag: 'idx-lin',
-        chips: [{ text: '$x^k \\equiv a \\iff ky \\equiv b \\pmod{\\varphi(n)}$', tone: 'blue', tag: 'idx-lin' }],
-      },
-      {
-        label: '2. Apply Linear Congruence Solvability to Count d = gcd(k, φ(n)) Roots',
-        math: [
-          'd := \\gcd(k, \\varphi(n)):\\quad ky \\equiv b \\pmod{\\varphi(n)} \\text{ solvable} \\iff d \\mid b',
-          '\\text{When } d \\mid b:\\quad y \\equiv y_0 + j\\frac{\\varphi(n)}{d} \\pmod{\\varphi(n)} \\quad (j = 0, 1, \\dots, d - 1)',
-        ],
-        note: 'By Linear Congruence solvability (Thm 4.5), $ky \\equiv b \\pmod{\\varphi(n)}$ has solutions iff $d \\mid b$, in which case there are exactly $d$ incongruent exponents $y \\bmod \\varphi(n)$, yielding $d$ pairwise incongruent roots $x \\equiv g^y \\pmod{n}$.',
-        isKeyManipulation: true,
-        tag: 'idx-lin-sol',
-        chips: [{ text: 'Solvable $\\iff d \\mid \\operatorname{ind}_g a$ ($d$ roots)', tone: 'green', tag: 'idx-lin-sol' }],
-      },
-      {
-        label: '3. Eliminate the Primitive Root to Get a^(φ(n)/d) ≡ 1 (mod n)',
-        math: [
-          'd \\mid b \\iff \\varphi(n) \\mid b\\cdot\\frac{\\varphi(n)}{d} \\iff g^{b\\,\\varphi(n)/d} \\equiv 1 \\pmod{n} \\iff a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}',
-        ],
-        note: 'Multiplying both sides of $d \\mid b$ by $\\varphi(n)/d$ turns index divisibility into $\\varphi(n) \\mid \\operatorname{ind}_g(a^{\\varphi(n)/d})$, which by Thm 9.2(1) holds iff $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$, giving a solvability test that never requires finding $g$.',
-        isKeyManipulation: true,
-        tag: 'idx-free',
-        chips: [{ text: '$x^k \\equiv a \\text{ solvable} \\iff a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$', tone: 'gold', tag: 'idx-free' }],
-      },
-      {
-        label: '4. Count All k-th Power Residues and Recover Euler’s Criterion',
-        math: [
-          '\\#\\{b \\in \\{0, \\dots, \\varphi(n) - 1\\} : d \\mid b\\} = \\frac{\\varphi(n)}{d}; \\qquad n = p \\text{ odd},\\; k = 2 \\implies d = 2,\\; a^{(p-1)/2} \\equiv 1 \\pmod{p}',
-        ],
-        note: 'Exactly $\\varphi(n)/d$ values of $b \\in \\{0, \\dots, \\varphi(n) - 1\\}$ are multiples of $d$, giving $\\varphi(n)/d$ distinct $k$-th power residues modulo $n$. Specializing to $k = 2$ and odd prime $n = p$ recovers Euler’s Criterion (Thm 9.12); for instance, $x^3 \\equiv 5 \\pmod{13}$ has $d = \\gcd(3, 12) = 3$ and $5^4 = 625 \\equiv 1 \\pmod{13}$, yielding $3$ cube roots ($7, 8, 11$).',
-        tag: 'idx-euler',
-        chips: [{ text: '$\\varphi(n)/d$ power residues; $k=2 \\Rightarrow$ Euler', tone: 'violet', tag: 'idx-euler' }],
-      },
-    ],
-    takeaway:
-      'Whenever $n \\in \\{2, 4, p^e, 2p^e\\}$ and $\\gcd(a, n) = 1$, a single modular exponentiation $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$ ($d = \\gcd(k, \\varphi(n))$) settles $x^k \\equiv a \\pmod{n}$, yielding either $0$ or $d$ solutions.',
-    pitfall:
-      'Never apply $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$ when $n$ has no primitive root. For example, at $n = 8$ ($\\varphi(8) = 4$) and $k = 2$ ($d = 2$), $a = 3$ satisfies $3^{4/2} = 9 \\equiv 1 \\pmod{8}$, yet $x^2 \\equiv 3 \\pmod{8}$ has no solution because $(\\mathbb{Z}/8\\mathbb{Z})^\\times$ is not cyclic; decompose via CRT first.',
-    relations: [
-      { kind: 'requires', target: '9/thm-9.9' },
-      { kind: 'requires', target: '9/def-9.10' },
-      { kind: 'requires', target: '4/thm-4.5' },
-      { kind: 'generalizes', target: '9/thm-9.12' },
-    ],
-  },
-  {
-    id: 'thm-9.23',
-    chapter: 9,
-    badge: 'Thm 9.23',
-    title: 'Legendre Character Sums & Counting Circle Points x² + y² ≡ a in 𝔽ₚ',
-    kind: 'Thm',
-    stage: 'Thm',
-    mode: 'algebraic',
-    priority: 'essential',
-    source: 'MONT §8.4–8.5 Lem 8.4.1–8.4.3 & Thm 8.5.1',
-    statement:
-      'Let $p$ be an odd prime. (1) Linear Character Sum: For any $a, b \\in \\mathbb{Z}$ with $p \\nmid a$, $\\sum_{x=0}^{p-1} \\left(\\frac{ax + b}{p}\\right) = 0$. (2) Quadratic Character Sum: For any $c \\in \\mathbb{Z}$ with $p \\nmid c$, $\\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1$ (more generally, for $p \\nmid A$, $\\sum_{x=0}^{p-1} \\left(\\frac{Ax^2 + Bx + C}{p}\\right) = -\\left(\\frac{A}{p}\\right)$ when $p \\nmid (B^2 - 4AC)$, and $(p - 1)\\left(\\frac{A}{p}\\right)$ when $p \\mid (B^2 - 4AC)$). (3) Circle Point Count: For any $a \\in \\mathbb{Z}$ with $p \\nmid a$, the exact number of solutions $(x, y) \\in \\mathbb{F}_p^2$ to $x^2 + y^2 \\equiv a \\pmod{p}$ is $N = \\sum_{x=0}^{p-1}\\left(1 + \\left(\\frac{a - x^2}{p}\\right)\\right) = p - (-1)^{(p-1)/2}$ (so $p - 1$ if $p \\equiv 1 \\pmod{4}$, and $p + 1$ if $p \\equiv 3 \\pmod{4}$).',
-    keyIdea:
-      'Count solutions to the hyperbola $y^2 - x^2 \\equiv c \\pmod{p}$ in two ways: summing $1 + \\left(\\frac{x^2 + c}{p}\\right)$ over $x$ versus factoring $(y - x)(y + x) = uv \\equiv c \\pmod{p}$ (which has $p - 1$ solutions). Comparing the two counts fixes $\\sum \\left(\\frac{x^2 + c}{p}\\right) = -1$ without casework and yields the circle count $x^2 + y^2 \\equiv a$ directly.',
-    whyItWorks:
-      'When counting points on $y^2 \\equiv f(x) \\pmod{p}$, each $x$ contributes $1 + \\left(\\frac{f(x)}{p}\\right)$ solutions, turning curve geometry over $\\mathbb{F}_p$ into a Legendre sum. For $y^2 - x^2 \\equiv c$, changing coordinates to $u = y - x$, $v = y + x$ turns the hyperbola into $uv \\equiv c$, which has $p - 1$ points (one $v = cu^{-1}$ for every nonzero $u$), fixing the quadratic character sum at $-1$.',
-    steps: [
-      {
-        label: '1. Linear Legendre Sum Vanishes by Affine Permutation of 𝔽ₚ',
-        math: [
-          'p \\nmid a \\implies \\{ax + b \\bmod p : x \\in \\mathbb{F}_p\\} = \\mathbb{F}_p \\implies \\sum_{x=0}^{p-1} \\left(\\frac{ax + b}{p}\\right) = \\sum_{u=0}^{p-1} \\left(\\frac{u}{p}\\right) = 0 + \\frac{p - 1}{2}(+1) + \\frac{p - 1}{2}(-1) = 0',
-        ],
-        note: 'Because $p \\nmid a$, the affine map $x \\mapsto ax + b \\pmod{p}$ is a bijection on $\\mathbb{F}_p$. By Even Bisection (Thm 9.12(2)), there are equally many quadratic residues ($+1$) and non-residues ($-1$) alongside $\\left(\\frac{0}{p}\\right) = 0$, so the linear sum cancels cleanly to $0$.',
-        tag: 'char-lin',
-        chips: [{ text: '$\\sum_{x=0}^{p-1} (\\frac{ax+b}{p}) = 0$ ($p \\nmid a$)', tone: 'blue', tag: 'char-lin' }],
-      },
-      {
-        label: '2. Quadratic Sum ∑ (x² + c / p) = −1 via Hyperbola Bijection uv ≡ c',
-        math: [
-          'M := \\#\\{(x, y) \\in \\mathbb{F}_p^2 : y^2 - x^2 \\equiv c \\pmod{p}\\} = \\sum_{x=0}^{p-1} \\left(1 + \\left(\\frac{x^2 + c}{p}\\right)\\right) = p + \\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right)',
-          'u := y - x,\\; v := y + x \\; (p \\text{ odd}) \\implies uv \\equiv c \\pmod{p} \\implies M = p - 1 \\implies \\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1',
-        ],
-        note: 'Because $p$ is odd ($2$ is invertible modulo $p$), $(x, y) \\mapsto (y - x, y + x)$ is a bijection on $\\mathbb{F}_p^2$ with inverse $x = (v - u)/2$, $y = (v + u)/2$. Since $p \\nmid c$, every nonzero $u \\in \\mathbb{F}_p^\\times$ determines a unique $v \\equiv c u^{-1} \\pmod{p}$, giving $M = p - 1$ and forcing the sum to equal $-1$ uniformly for all $c \\not\\equiv 0 \\pmod{p}$.',
-        isKeyManipulation: true,
-        tag: 'char-quad',
-        chips: [{ text: '$\\sum_{x=0}^{p-1} (\\frac{x^2 + c}{p}) = -1$ ($p \\nmid c$)', tone: 'green', tag: 'char-quad' }],
-      },
-      {
-        label: '3. Count Circle Points x² + y² ≡ a (mod p): p − (−1)^((p−1)/2)',
-        math: [
-          'N = \\sum_{x=0}^{p-1} \\left(1 + \\left(\\frac{a - x^2}{p}\\right)\\right) = p + \\left(\\frac{-1}{p}\\right)\\sum_{x=0}^{p-1} \\left(\\frac{x^2 - a}{p}\\right) = p - \\left(\\frac{-1}{p}\\right) = p - (-1)^{(p-1)/2}',
-        ],
-        note: 'Factor out $\\left(\\frac{-1}{p}\\right)$ using complete multiplicativity (Thm 9.12(4)) and apply Step 2 with $c = -a$ ($p \\nmid a$). By the First Supplement (Thm 9.14(1)), the circle holds exactly $p - 1$ points when $p \\equiv 1 \\pmod{4}$ and $p + 1$ points when $p \\equiv 3 \\pmod{4}$.',
-        isKeyManipulation: true,
-        tag: 'circle-count',
-        chips: [{ text: '$N = p - (-1)^{(p-1)/2} \\in \\{p - 1, p + 1\\}$', tone: 'gold', tag: 'circle-count' }],
-      },
-      {
-        label: '4. General Quadratic Discriminant Formula & Stereographic Interpretation',
-        math: [
-          '4A(Ax^2 + Bx + C) = (2Ax + B)^2 - \\Delta \\; (\\Delta = B^2 - 4AC) \\implies \\sum_{x=0}^{p-1} \\left(\\frac{Ax^2 + Bx + C}{p}\\right) = \\begin{cases} -\\left(\\frac{A}{p}\\right) & p \\nmid \\Delta, \\\\ (p - 1)\\left(\\frac{A}{p}\\right) & p \\mid \\Delta \\end{cases}',
-        ],
-        note: 'Completing the square reduces any quadratic ($p \\nmid A$) to Step 2 via the bijection $t = 2Ax + B$. Geometrically, stereographic projection from a point on $x^2 + y^2 \\equiv a$ over $\\mathbb{F}_p$ matches all $p + 1$ slopes $t \\in \\mathbb{F}_p \\cup \\{\\infty\\}$ except solutions to $t^2 \\equiv -1 \\pmod{p}$: $2$ missing asymptotes when $p \\equiv 1 \\pmod{4}$ leave $p - 1$ points, while $0$ asymptotes when $p \\equiv 3 \\pmod{4}$ leave all $p + 1$ points.',
-        tag: 'stereo-gen',
-        chips: [{ text: 'Stereographic: $(p + 1) - (1 + (-1/p))$', tone: 'violet', tag: 'stereo-gen' }],
-      },
-    ],
-    takeaway:
-      'Keep $\\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1$ ($p \\nmid c$) and the circle count $p - (-1)^{(p-1)/2}$ at hand: they resolve consecutive-QR counts, quadratic curve counts over $\\mathbb{F}_p$, and V. Lebesgue’s proof of Quadratic Reciprocity (Thm 9.15 Proof 3).',
-    pitfall:
-      'Never apply $\\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1$ when $p \\mid c$ (or when the discriminant $\\Delta = B^2 - 4AC$ vanishes modulo $p$). If $p \\mid c$, then $\\left(\\frac{x^2}{p}\\right) = +1$ for all $p - 1$ nonzero $x$ and $0$ at $x = 0$, so the sum jumps from $-1$ to $p - 1$; likewise, on $x^2 + y^2 \\equiv 0 \\pmod{p}$ the circle degenerates into lines giving $p + (p - 1)(-1)^{(p-1)/2}$ points.',
-    relations: [
-      { kind: 'requires', target: '9/thm-9.12' },
-      { kind: 'requires', target: '9/thm-9.14' },
-      { kind: 'motivates', target: '9/thm-9.18' },
     ],
   },
   {

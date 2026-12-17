@@ -101,11 +101,19 @@
 @media (max-width: 979px) {
   .mode-toggle-island {
     left: 10px;
+    padding: 4px 10px;
+    max-width: calc(100vw - 20px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mode-toggle-island::-webkit-scrollbar {
+    display: none;
   }
   .visual-deps-popover {
     left: 10px;
+    top: calc(var(--toolbar-bottom) + 52px);
     width: min(780px, calc(100vw - 20px));
-    max-height: calc(100dvh - var(--toolbar-bottom) - 220px);
+    max-height: calc(100dvh - var(--toolbar-bottom) - 180px);
   }
   #atlasDrawer {
     left: 10px;

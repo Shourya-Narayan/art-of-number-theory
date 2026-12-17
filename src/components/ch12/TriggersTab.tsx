@@ -39,7 +39,7 @@ export const TriggersTab = memo(function TriggersTab({ onJumpTo }: TriggersTabPr
     <div className="space-y-3">
       <div className="sketch-card px-3.5 py-2.5 space-y-2">
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="relative flex-1 min-w-[220px] flex items-center">
+          <div className="relative w-full sm:flex-1 sm:min-w-[220px] min-w-0 flex items-center">
             <Search
               size={14}
               className="absolute left-3 text-[var(--muted)] pointer-events-none"
@@ -152,10 +152,10 @@ export const TriggersTab = memo(function TriggersTab({ onJumpTo }: TriggersTabPr
                 ))}
               </div>
             </div>
-            <div className="text-[13px] font-bold text-[var(--ink)] leading-snug">
+            <div className="text-[14px] font-bold text-[var(--ink)] leading-snug">
               <MathText text={tr.signal} />
             </div>
-            <div className="text-[12.5px] text-[var(--ink)] leading-relaxed px-2.5 py-2 rounded-lg bg-[var(--chip-bg)] border border-[var(--chip-border)]">
+            <div className="text-[13.5px] text-[var(--ink)] leading-[1.65] px-2.5 py-2 rounded-lg bg-[var(--chip-bg)] border border-[var(--chip-border)]">
               <span className="text-[10.5px] font-bold uppercase tracking-wide text-[var(--accent)] block mb-0.5">
                 First Move
               </span>

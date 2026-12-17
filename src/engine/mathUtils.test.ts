@@ -98,6 +98,28 @@ test('panelLayout guarantees zero overlap at 1440x900 and 1080x760', () => {
   }
 });
 
+test('panelLayout stacks cleanly inside viewport bounds on narrow mobile screens (< 640px)', () => {
+  for (const [w, h] of [
+    [360, 720],
+    [375, 667],
+    [390, 844],
+    [460, 700],
+  ]) {
+    for (const hasSlider of [true, false]) {
+      const layout = computePanelLayout(w, h, hasSlider);
+      assert.ok(layout.leftX >= 8, `leftX >= 8 at ${w}x${h}`);
+      assert.ok(layout.leftX + layout.leftW <= w - 8, `diagram fits inside width at ${w}x${h}`);
+      assert.ok(layout.cardX >= 8, `cardX >= 8 at ${w}x${h}`);
+      assert.ok(
+        layout.cardX + layout.cardW <= w - 8,
+        `summary card fits inside width at ${w}x${h} (${layout.cardX + layout.cardW} <= ${w - 8})`
+      );
+      assert.ok(layout.cardY >= layout.safeBot, `summary card stacks below diagram at ${w}x${h}`);
+      assert.ok(layout.cardY + layout.cardH <= h - 16, `summary card fits above viewport bottom at ${w}x${h}`);
+    }
+  }
+});
+
 test('Ch.1 Euclid tiling & Frobenius mirror match nt.pdf values', () => {
   const euclid = computeEuclidTiling(56, 21);
   assert.equal(euclid.gcdVal, 7);

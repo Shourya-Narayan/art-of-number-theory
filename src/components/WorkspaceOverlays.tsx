@@ -242,6 +242,8 @@ export function WorkspaceOverlays({
               searchInputRef={searchInputRef}
               learningSummaries={learningSummaries}
               progressMap={progressMap}
+              studyOrderMode={personalization.studyOrderMode}
+              onChangeStudyOrderMode={(studyOrderMode) => onUpdateSettings({ studyOrderMode })}
               activeSessionActive={guidedSessionActive}
               onStartGuidedSession={onStartGuidedSession}
               onClose={onCloseDrawer}

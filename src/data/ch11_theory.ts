@@ -1053,204 +1053,73 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     ],
   },
   {
-    id: 'thm-11.16',
+    id: 'thm-11.20',
     chapter: 11,
-    badge: 'Thm 11.16',
-    title: 'Continued Fractions of √d & Fundamental Pell Solution',
+    badge: 'Thm 11.20',
+    title: 'Farey Sequences, Unimodular Neighbors & Mediant Approximation',
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
-    priority: 'essential',
-    page: 413,
-    source: 'Curriculum Pillar · Algorithmic Pell Solver',
+    source: 'Burton §15.4 Thm 15.10–15.11 (Farey Fractions)',
+    priority: 'low-prob',
     statement:
-      'For any non-square integer $d > 1$, the simple continued fraction of $\\sqrt{d}$ is periodic immediately after $a_0 = \\lfloor \\sqrt{d} \\rfloor$: $\\sqrt{d} = [a_0;\\, \\overline{a_1, a_2, \\dots, a_{L-1}, 2a_0}]$ with palindromic middle $(a_1, \\dots, a_{L-1})$ and minimal period $L \\ge 1$. Let $p_k / q_k$ be its $k$-th convergent ($p_{-1} = 1, q_{-1} = 0;\\; p_0 = a_0, q_0 = 1$). Then: (1) if $L$ is even, $(p_{L-1}, q_{L-1})$ is the fundamental solution of $x^2 - dy^2 = +1$, and $x^2 - dy^2 = -1$ has no integer solution; (2) if $L$ is odd, $(p_{L-1}, q_{L-1})$ is the fundamental solution of $x^2 - dy^2 = -1$, and $(p_{2L-1}, q_{2L-1})$ is the fundamental solution of $x^2 - dy^2 = +1$.',
+      'For each integer $n \\ge 1$, the **Farey sequence** $\\mathcal{F}_n$ is the strictly increasing list of all reduced fractions $a/b \\in [0, 1]$ with $0 \\le a \\le b \\le n$ and $\\gcd(a, b) = 1$ (from $0/1$ to $1/1$). For any two consecutive terms $\\frac{a}{b} < \\frac{c}{d}$ in $\\mathcal{F}_n$:\n(a) **Unimodular Neighbor Law:** $bc - ad = 1$ and $b + d > n$.\n(b) **Mediant Insertion:** The **mediant** $\\frac{a + c}{b + d}$ is automatically reduced, satisfies $\\frac{a}{b} < \\frac{a + c}{b + d} < \\frac{c}{d}$, and is the unique fraction of smallest denominator strictly between $a/b$ and $c/d$ (first entering at level $\\mathcal{F}_{b + d}$).\n(c) **Farey Approximation Bound:** For every real $x \\in [0, 1]$ and $n \\ge 1$, some $a/b \\in \\mathcal{F}_n$ satisfies $\\left|x - \\frac{a}{b}\\right| \\le \\frac{1}{b(n + 1)}$.',
     keyIdea:
-      'Every positive solution of $|x^2 - dy^2| = 1$ approximates $\\sqrt{d}$ within $1/(2y^2)$, so Legendre’s criterion forces $x/y$ to be a convergent $p_k/q_k$ of $\\sqrt{d}$. The exact integer recurrence for $(P_k, Q_k)$ hits $Q_k = 1$ precisely at multiples of the period $L$, giving both the fundamental solution and the exact parity criterion for negative Pell.',
+      'Consecutive Farey fractions correspond to primitive lattice vectors $(b, a)$ and $(d, c)$ in $\\mathbb{Z}^2$ with determinant $bc - ad = 1$. Any fraction $h/k$ between them writes as $(k, h) = v(b, a) + u(d, c)$ with integers $u, v \\ge 1$, forcing $k \\ge b + d$ with unique minimum at the mediant $(u, v) = (1, 1)$.',
     whyItWorks:
-      'Rewriting $x^2 - dy^2 = \\pm 1$ as $|x/y - \\sqrt{d}| = 1/(y(x + y\\sqrt{d})) < 1/(2y^2)$ shows that Pell solutions are unusually tight rational approximations to $\\sqrt{d}$. Continued fractions capture every such approximation, so computing one period of $\\sqrt{d}$ finds $(x_1, y_1)$ without trial and error.',
+      'The determinant identity $bc - ad = 1$ implies that $(b, a)$ and $(d, c)$ form a $\\mathbb{Z}$-basis of $\\mathbb{Z}^2$, leaving no lattice points strictly inside their fundamental triangle. Every fraction between $a/b$ and $c/d$ is therefore a positive integer linear combination of these two vectors, so the smallest denominator that can enter between them is $b + d$, realized uniquely by the mediant $(a + c)/(b + d)$.',
     steps: [
       {
-        label: '1. Exact Integer Recurrence for √d = [a₀; a₁, a₂, …]',
+        label: '1. Inductive Proof of Unimodular Neighbors bc − ad = 1',
         math: [
-          'P_0 = 0,\\; Q_0 = 1,\\; a_0 = \\lfloor \\sqrt{d} \\rfloor; \\qquad P_{k+1} = a_k Q_k - P_k,\\quad Q_{k+1} = \\frac{d - P_{k+1}^2}{Q_k},\\quad a_{k+1} = \\left\\lfloor \\frac{a_0 + P_{k+1}}{Q_{k+1}} \\right\\rfloor',
-          '\\alpha_k = \\frac{\\sqrt{d} + P_k}{Q_k}, \\qquad p_k = a_k p_{k-1} + p_{k-2}, \\qquad q_k = a_k q_{k-1} + q_{k-2}',
+          '\\frac{a}{b} < \\frac{h}{k} < \\frac{c}{d} \\; (bc - ad = 1) \\implies u := bh - ak \\ge 1,\\; v := kc - dh \\ge 1',
+          'h = av + cu, \\qquad k = bv + du \\ge b + d > n',
         ],
-        note: 'By induction, $Q_k \\mid (d - P_k^2)$ at every step with $0 < P_k < \\sqrt{d}$ for $k \\ge 1$ ($P_0 = 0$) and $0 < Q_k < 2\\sqrt{d}$. Because only finitely many integer pairs $(P_k, Q_k)$ exist, the expansion is periodic and uses exact integer arithmetic.',
+        note: 'For $\\mathcal{F}_1 = (0/1, 1/1)$, we have $1 \\cdot 1 - 0 \\cdot 1 = 1$ and $1 + 1 > 1$. Assuming $bc - ad = 1$ and $b + d > n$ in $\\mathcal{F}_n$, any new term $h/k$ at level $k = n + 1$ satisfies $h = av + cu$ and $k = bv + du$ with $u, v \\ge 1$, so $n + 1 = k \\ge b + d \\ge n + 1$ forces $u = v = 1$ and $b + d = n + 1$.',
         isKeyManipulation: true,
-        tag: 'cf-recurrence',
-        chips: [{ text: 'Pure integer recurrence $(P_k, Q_k)$', tone: 'blue', tag: 'cf-recurrence' }],
+        tag: 'thm-11.20-ind',
+        chips: [{ text: 'bc − ad = 1 and b + d > n', tone: 'blue' }],
       },
       {
-        label: '2. Norm Identity pₖ² − d qₖ² = (−1)ᵏ⁺¹ Qₖ₊₁',
+        label: '2. Mediant Insertion, Automatic Reduction & Lattice Area 1/2',
         math: [
-          '\\sqrt{d} = \\frac{\\alpha_{k+1} p_k + p_{k-1}}{\\alpha_{k+1} q_k + q_{k-1}} \\implies p_k^2 - d q_k^2 = (-1)^{k+1} Q_{k+1}',
-          'Q_L = 1 \\iff a_L = 2a_0 \\implies p_{L-1}^2 - d q_{L-1}^2 = (-1)^L',
+          '\\frac{h}{k} = \\frac{a + c}{b + d}: \\qquad b(a + c) - a(b + d) = bc - ad = 1, \\qquad (b + d)c - (a + c)d = 1',
+          '\\operatorname{Area}\\bigl(\\triangle((0,0), (b,a), (d,c))\\bigr) = \\frac{1}{2}|bc - ad| = \\frac{1}{2} \\quad (\\text{zero interior lattice points})',
         ],
-        note: 'Equating rational and $\\sqrt{d}$-parts of $\\sqrt{d}(\\alpha_{k+1} q_k + q_{k-1}) = \\alpha_{k+1} p_k + p_{k-1}$ and using $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$ yields $p_k^2 - d q_k^2 = (-1)^{k+1} Q_{k+1}$, and $Q_{k+1} = 1$ holds precisely when $k + 1$ is a multiple of $L$.',
+        note: 'Setting $u = v = 1$ shows that the mediant $(a + c)/(b + d)$ is the unique fraction inserted between $a/b$ and $c/d$ (entering at level $b + d$) and is reduced because $b(a + c) - a(b + d) = 1$. Both new neighbor pairs retain determinant $1$ and denominator sum $> n + 1$, closing the induction.',
         isKeyManipulation: true,
-        tag: 'cf-norm',
-        chips: [{ text: '$p_k^2 - d q_k^2 = (-1)^{k+1} Q_{k+1}$', tone: 'gold', tag: 'cf-norm' }],
+        tag: 'thm-11.20-med',
+        chips: [{ text: 'Mediant = unique min-denom insert', tone: 'green' }],
       },
       {
-        label: '3. Parity of Period L Governs Negative Pell Solvability',
+        label: '3. Mediant Split Proves the Sharp Farey Approximation Bound',
         math: [
-          'L \\text{ even}: \\; p_{mL-1}^2 - d q_{mL-1}^2 = (-1)^{mL} = +1 \\; (\\forall m \\ge 1) \\implies x^2 - dy^2 = -1 \\text{ unsolvable}',
-          'L \\text{ odd}: \\; p_{L-1}^2 - d q_{L-1}^2 = -1 \\quad (\\text{fundamental } -1), \\qquad p_{2L-1}^2 - d q_{2L-1}^2 = +1 \\quad (\\text{fundamental } +1)',
+          'x \\in \\left[\\frac{a}{b},\\; \\frac{a+c}{b+d}\\right] \\implies 0 \\le x - \\frac{a}{b} \\le \\frac{a+c}{b+d} - \\frac{a}{b} = \\frac{bc - ad}{b(b+d)} = \\frac{1}{b(b+d)} \\le \\frac{1}{b(n+1)}',
+          'x \\in \\left[\\frac{a+c}{b+d},\\; \\frac{c}{d}\\right] \\implies 0 \\le \\frac{c}{d} - x \\le \\frac{c}{d} - \\frac{a+c}{b+d} = \\frac{1}{d(b+d)} \\le \\frac{1}{d(n+1)}',
         ],
-        note: 'Every positive solution $(x, y)$ of $|x^2 - dy^2| = 1$ (with $d \\ge 2$) satisfies $|x/y - \\sqrt{d}| = \\frac{1}{y(x + y\\sqrt{d})} < \\frac{1}{2y^2}$ since $x + y\\sqrt{d} \\ge 1 + \\sqrt{2} > 2$. Legendre’s criterion therefore forces $(x, y) = (p_k, q_k)$ with $Q_{k+1} = 1$, so $k = mL - 1$.',
+        note: 'Place $x \\in [0, 1]$ inside the consecutive interval $[a/b, c/d]$ of $\\mathcal{F}_n$ (where $bc - ad = 1$ and $b + d \\ge n + 1$) and split at $(a + c)/(b + d)$. Whichever subinterval contains $x$, its endpoint $r/s \\in \\{a/b, c/d\\}$ satisfies $|x - r/s| \\le \\frac{1}{s(b + d)} \\le \\frac{1}{s(n + 1)}$.',
         isKeyManipulation: true,
-        tag: 'cf-parity',
-        chips: [
-          { text: '$L$ odd $\\iff$ negative Pell solvable', tone: 'green', tag: 'cf-parity' },
-        ],
+        tag: 'thm-11.20-approx',
+        chips: [{ text: '|x − a/b| ≤ 1 / (b(n + 1))', tone: 'violet' }],
       },
       {
-        label: '4. Algorithmic Examples on d = 7, d = 13, and d = 34',
+        label: '4. Concrete Evolution ℱ₄ → ℱ₅ and Exact Size Formula',
         math: [
-          '\\sqrt{7} = [2;\\, \\overline{1, 1, 1, 4}] \\; (L = 4\\text{ even}) \\implies (p_3, q_3) = (8, 3) \\; (+1), \\; \\text{no } -1',
-          '\\sqrt{13} = [3;\\, \\overline{1, 1, 1, 1, 6}] \\; (L = 5\\text{ odd}) \\implies (p_4, q_4) = (18, 5) \\; (-1), \\; (p_9, q_9) = (649, 180) \\; (+1)',
-          '\\sqrt{34} = [5;\\, \\overline{1, 4, 1, 10}] \\; (L = 4\\text{ even}) \\implies (p_3, q_3) = (35, 6) \\; (+1), \\; \\text{explaining Thm 11.15’s obstruction}',
+          '\\mathcal{F}_4 = \\left(\\frac{0}{1},\\; \\frac{1}{4},\\; \\frac{1}{3},\\; \\frac{1}{2},\\; \\frac{2}{3},\\; \\frac{3}{4},\\; \\frac{1}{1}\\right) \\longrightarrow \\mathcal{F}_5 = \\left(\\frac{0}{1},\\; \\frac{1}{5},\\; \\frac{1}{4},\\; \\frac{1}{3},\\; \\frac{2}{5},\\; \\frac{1}{2},\\; \\frac{3}{5},\\; \\frac{2}{3},\\; \\frac{3}{4},\\; \\frac{4}{5},\\; \\frac{1}{1}\\right)',
+          '|\\mathcal{F}_n| = 1 + \\sum_{k=1}^{n} \\varphi(k) \\implies |\\mathcal{F}_4| = 7,\\quad |\\mathcal{F}_5| = 7 + \\varphi(5) = 11',
         ],
-        note: 'Even large fundamental solutions such as $d = 61$ ($L = 11$, $(u_1, v_1) = (29718, 3805)$ and $(x_1, y_1) = (1766319049, 226153980)$) follow directly from $11$ integer steps of the recurrence.',
-        tag: 'cf-examples',
-        chips: [{ text: '$\\sqrt{34}$ has $L = 4$ (even) $\\implies$ no $-1$', tone: 'violet', tag: 'cf-examples' }],
+        note: 'Each new denominator-$5$ fraction in $\\mathcal{F}_5$ is the mediant of its $\\mathcal{F}_4$ neighbors with $b + d = 5$, such as $2/5 = (1 + 1)/(3 + 2)$ between $1/3$ and $1/2$. Adding $\\varphi(k)$ reduced fractions at each denominator $k$ yields $|\\mathcal{F}_n| = 1 + \\sum_{k=1}^n \\varphi(k)$.',
+        tag: 'thm-11.20-ex',
+        chips: [{ text: '|ℱₙ| = 1 + ∑ φ(k)', tone: 'gold' }],
       },
     ],
     takeaway:
-      'Continued fractions make Pell’s equation algorithmic: iterate $(P_k, Q_k, a_k)$ until $a_L = 2a_0$, read the parity of $L$ for $-1$ solvability, and evaluate $(p_{L-1}, q_{L-1})$.',
+      'Farey sequences organize rational approximation into unimodular intervals ($bc - ad = 1$) refined by mediants $(a + c)/(b + d)$, giving a constructive proof of Dirichlet’s bound $1/(b(n + 1))$ and the Stern–Brocot geometry behind continued fractions (Thm 11.19).',
     pitfall:
-      'Do not take $(p_L, q_L)$ at $a_L = 2a_0$: the fundamental solution is the convergent one index earlier, $(p_{L-1}, q_{L-1})$, built from $a_0, a_1, \\dots, a_{L-1}$.',
+      'The mediant $(a + c)/(b + d)$ is guaranteed to be reduced only when $a/b$ and $c/d$ are unimodular neighbors ($bc - ad = 1$). For non-adjacent reduced fractions such as $1/3$ and $3/5$, the mediant $(1 + 3)/(3 + 5) = 4/8 = 1/2$ is not in lowest terms; also do not confuse the mediant with the arithmetic mean $\\frac{1}{2}(a/b + c/d)$.',
     relations: [
-      { kind: 'requires', target: '11/def-11.12' },
-      { kind: 'requires', target: '11/thm-11.14' },
-      { kind: 'requires', target: '11/thm-11.15' },
-    ],
-  },
-  {
-    id: 'thm-11.17',
-    chapter: 11,
-    badge: 'Thm 11.17',
-    title: 'Lagrange’s Four-Square Theorem (Euler’s Identity & Descent)',
-    kind: 'Thm',
-    stage: 'Thm',
-    mode: 'algebraic',
-    priority: 'essential',
-    source: 'Lagrange (1770) · Burton §12.4',
-    statement:
-      'Every nonnegative integer $n \\ge 0$ can be written as the sum of four integer squares: $n = a^2 + b^2 + c^2 + d^2$ with $a, b, c, d \\in \\mathbb{Z}$.',
-    keyIdea:
-      'The proof combines three steps: Euler’s Four-Square Identity makes four-square sums multiplicative and reduces the theorem to odd primes $p$; Pigeonhole produces $x^2 + y^2 + 1 \\equiv 0 \\pmod{p}$ with $1 \\le m < p$; and infinite descent using quaternion multiplication shrinks $m$ down to $1$.',
-    whyItWorks:
-      'Two squares fail on primes $p \\equiv 3 \\pmod{4}$, and three squares fail on $4^a(8b + 7)$. With four squares, Pigeonhole already gives a small multiple $mp$ of any odd prime $p$ as a sum of four squares, and the multiplicative quaternion norm lets us divide out the multiplier $m$ by reducing coordinates modulo $m$.',
-    steps: [
-      {
-        label: '1. Euler’s Four-Square Identity Reduces to Primes',
-        math: [
-          '(a_1^2 + a_2^2 + a_3^2 + a_4^2)(b_1^2 + b_2^2 + b_3^2 + b_4^2) = c_1^2 + c_2^2 + c_3^2 + c_4^2',
-          '0 = 0^2+0^2+0^2+0^2, \\qquad 1 = 1^2+0^2+0^2+0^2, \\qquad 2 = 1^2+1^2+0^2+0^2',
-        ],
-        note: 'Just as the complex norm preserves sums of two squares, the quaternion norm $N(a_1 + a_2 i + a_3 j + a_4 k)$ preserves sums of four squares. Since $0, 1, 2$ are trivial, it suffices to represent every odd prime $p$.',
-        tag: 'lag-euler',
-        chips: [{ text: 'Quaternion norm reduces $n$ to odd prime $p$', tone: 'blue', tag: 'lag-euler' }],
-      },
-      {
-        label: '2. Pigeonhole Produces a Small Multiple mp = a² + b² + c² + d²',
-        math: [
-          'A = \\{x^2 \\bmod p : 0 \\le x \\le \\tfrac{p-1}{2}\\}, \\quad B = \\{-1 - y^2 \\bmod p : 0 \\le y \\le \\tfrac{p-1}{2}\\}',
-          '|A| + |B| = (p + 1) > p \\implies x^2 + y^2 + 1^2 + 0^2 = mp \\quad \\text{with } 1 \\le m < p',
-        ],
-        note: 'Both $A$ and $B$ have $(p + 1)/2$ distinct residues mod $p$, so $|A| + |B| = p + 1 > p$. By the Pigeonhole Principle they intersect, giving $x^2 + y^2 + 1 = mp$ with $0 < mp \\le 2((p-1)/2)^2 + 1 < p^2$, hence $1 \\le m < p$.',
-        isKeyManipulation: true,
-        tag: 'lag-php',
-        chips: [{ text: '$x^2 + y^2 + 1 = mp$ ($1 \\le m < p$)', tone: 'gold', tag: 'lag-php' }],
-      },
-      {
-        label: '3. Infinite Descent Shrinks the Multiplier m Down to 1',
-        math: [
-          'm \\text{ even}:\\; x_1 \\equiv x_2,\\; x_3 \\equiv x_4 \\pmod{2} \\implies \\left(\\frac{x_1+x_2}{2}\\right)^2 + \\left(\\frac{x_1-x_2}{2}\\right)^2 + \\left(\\frac{x_3+x_4}{2}\\right)^2 + \\left(\\frac{x_3-x_4}{2}\\right)^2 = \\frac{m}{2}p',
-          'm > 1 \\text{ odd}:\\; r_i \\equiv x_i \\pmod{m},\\; |r_i| < \\frac{m}{2} \\implies \\sum_{i=1}^4 r_i^2 = m m\' \\; (0 < m\' < m)',
-          'q_x \\overline{q_r} = c_1 + c_2 i + c_3 j + c_4 k \\implies m \\mid c_i,\\; m\' p = \\sum_{i=1}^4 (c_i/m)^2',
-        ],
-        note: 'Take the least $m \\ge 1$ with $mp = \\sum x_i^2$. If $m$ is even, pairing same-parity coordinates halves $m$. If $m > 1$ is odd, choose residues $|r_i| < m/2$ mod $m$; then $\\sum r_i^2 = m m\' < m^2$ with $m\' > 0$ (since $m \\mid x_i$ for all $i$ would force $m^2 \\mid mp$, contradicting $1 < m < p$). In $q_x \\overline{q_r}$, every coordinate $c_i$ is divisible by $m$, giving $m\' p = \\sum (c_i/m)^2$ with $0 < m\' < m$ and forcing $m = 1$.',
-        isKeyManipulation: true,
-        tag: 'lag-desc',
-        chips: [{ text: 'Descent forces $m = 1 \\implies p = \\sum x_i^2$', tone: 'green', tag: 'lag-desc' }],
-      },
-    ],
-    takeaway:
-      'Every nonnegative integer is a sum of four squares, whereas integers of the form $4^a(8b + 7)$ require all four. The proof is a standard model of combining Pigeonhole, a multiplicative norm identity, and descent.',
-    pitfall:
-      'Remember that $0^2$ is permitted: for example, $7 = 2^2 + 1^2 + 1^2 + 1^2$ uses four positive squares, while $5 = 2^2 + 1^2 + 0^2 + 0^2$ uses two zeros.',
-  },
-  {
-    id: 'thm-11.18',
-    chapter: 11,
-    badge: 'Thm 11.18',
-    title: "Legendre's Three-Square Obstruction 4ᵃ(8b + 7)",
-    kind: 'Thm',
-    stage: 'Thm',
-    mode: 'algebraic',
-    source: 'Burton §13.3 Thm 13.5 (Sums of Three Squares)',
-    priority: 'essential',
-    statement:
-      'No positive integer of the form\n$$n = 4^a(8b + 7) \\qquad (a, b \\in \\mathbb{Z}_{\\ge 0})$$\ncan be written as a sum of three integer squares $x^2 + y^2 + z^2$. Conversely, by **Legendre’s Three-Square Theorem** (1798), every nonnegative integer $n$ not of the form $4^a(8b + 7)$ is a sum of three integer squares, explaining precisely why Lagrange’s Four-Square Theorem (Thm 11.17) requires four squares.',
-    keyIdea:
-      'Modulo $8$, squares lie in $\\{0, 1, 4\\}$, so three squares can never sum to $7 \\pmod{8}$. Whenever $4 \\mid (x^2 + y^2 + z^2)$, reducing modulo $4$ forces $x, y, z$ all even, letting us divide by $4$ repeatedly until $a = 0$ leaves $8b + 7$.',
-    whyItWorks:
-      'Three residues from $\\{0, 1, 4\\}$ modulo $8$ can produce $0, 1, 2, 3, 4, 5, 6$, omitting only $7 \\pmod{8}$. Scaling by $4^a$ cannot evade this obstruction because $x^2 + y^2 + z^2 \\equiv 0 \\pmod{4}$ forces every variable to be even, allowing us to cancel $4$ step by step down to $8b + 7$.',
-    steps: [
-      {
-        label: '1. Base Case a = 0: Three Squares Modulo 8 Never Hit 7',
-        math: [
-          't \\in \\mathbb{Z} \\implies t^2 \\equiv 0, 1, \\text{ or } 4 \\pmod{8}',
-          'x^2 + y^2 + z^2 \\bmod 8 \\in \\{0, 1, 2, 3, 4, 5, 6\\} \\not\\ni 7 \\implies 8b + 7 \\neq x^2 + y^2 + z^2',
-        ],
-        note: 'Even squares satisfy $(2k)^2 \\equiv 0, 4 \\pmod{8}$ and odd squares satisfy $(2k + 1)^2 \\equiv 1 \\pmod{8}$. Testing all sums of three elements from $\\{0, 1, 4\\}$ mod $8$ yields every residue except $7$, establishing the base case $a = 0$.',
-        isKeyManipulation: true,
-        tag: 'thm-11.18-mod8',
-        chips: [{ text: 'Squares mod 8 ∈ {0, 1, 4}', tone: 'blue' }],
-      },
-      {
-        label: '2. Parity Constraint Modulo 4 Forces x, y, z All Even',
-        math: [
-          'a \\ge 1 \\implies x^2 + y^2 + z^2 = 4^a(8b + 7) \\equiv 0 \\pmod{4}',
-          't^2 \\equiv 0 \\text{ or } 1 \\pmod{4} \\implies x^2 + y^2 + z^2 \\equiv (\\#\\text{ odd among } x, y, z) \\pmod{4} \\implies 2 \\mid x,\\; 2 \\mid y,\\; 2 \\mid z',
-        ],
-        note: 'Modulo $4$, each square is $0$ or $1$, so $x^2 + y^2 + z^2 \\pmod{4}$ simply counts the number of odd variables among $x, y, z$. Reaching $0 \\pmod{4}$ is possible only when all three are even, giving $x = 2x_1, y = 2y_1, z = 2z_1$.',
-        isKeyManipulation: true,
-        tag: 'thm-11.18-mod4',
-        chips: [{ text: '4 | (x²+y²+z²) ⇒ x, y, z all even', tone: 'violet' }],
-      },
-      {
-        label: '3. Descent on the Power a Down to the Blocked Case a = 0',
-        math: [
-          '(2x_1)^2 + (2y_1)^2 + (2z_1)^2 = 4^a(8b + 7) \\implies x_1^2 + y_1^2 + z_1^2 = 4^{a-1}(8b + 7)',
-          '\\text{Repeat } a \\text{ times} \\implies x_a^2 + y_a^2 + z_a^2 = 8b + 7 \\quad (\\bot)',
-        ],
-        note: 'Dividing through by $4$ lowers the exponent from $a$ to $a - 1$ while preserving the form $4^{a-1}(8b + 7)$. Repeating $a$ times (or minimizing $a \\ge 0$) produces a three-square representation of $8b + 7$, contradicting Step 1.',
-        isKeyManipulation: true,
-        tag: 'thm-11.18-desc',
-        chips: [{ text: 'Strip 4ᵃ ⇒ 8b + 7 (⊥)', tone: 'red' }],
-      },
-      {
-        label: '4. Legendre Converse and Why Four Squares Suffice Everywhere',
-        math: [
-          'n = x^2 + y^2 + z^2 \\iff n \\neq 4^a(8b + 7) \\quad (\\text{Legendre, 1798})',
-          '4^a(8b + 7) = (2^a)^2(8b + 6) + (2^a)^2 = (2^a u)^2 + (2^a v)^2 + (2^a w)^2 + (2^a)^2',
-        ],
-        note: 'Legendre proved via ternary quadratic forms that $4^a(8b + 7)$ is the only obstruction to three squares. Subtracting $(2^a)^2$ leaves $4^a(8b + 6)$, where $8b + 6 \\equiv 6 \\pmod{8}$ is a sum of three squares, recovering Lagrange’s Four-Square Theorem (Thm 11.17).',
-        tag: 'thm-11.18-leg',
-        chips: [{ text: '4th square clears 4ᵃ(8b + 7)', tone: 'gold' }],
-      },
-    ],
-    takeaway:
-      'When testing whether $n$ can be a sum of three squares, divide out all factors of $4$ first: if the odd or $2 \\pmod{4}$ quotient lands on $7 \\pmod{8}$, no representation exists.',
-    pitfall:
-      'Do not forget the $4^a$ factor: integers such as $28 = 4 \\cdot 7$ and $60 = 4 \\cdot 15$ are not $7 \\pmod{8}$, yet they still cannot be sums of three squares. Conversely, $4 \\mid n$ alone is not an obstruction, since $4 = 2^2 + 0^2 + 0^2$ and $12 = 2^2 + 2^2 + 2^2$.',
-    relations: [
-      { kind: 'requires', target: '4/thm-4.2' },
-      { kind: 'motivates', target: '11/thm-11.17' },
+      { kind: 'requires', target: '1/thm-1.7' },
+      { kind: 'motivates', target: '11/thm-11.19' },
     ],
   },
   {
@@ -1327,73 +1196,204 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     ],
   },
   {
-    id: 'thm-11.20',
+    id: 'thm-11.16',
     chapter: 11,
-    badge: 'Thm 11.20',
-    title: 'Farey Sequences, Unimodular Neighbors & Mediant Approximation',
+    badge: 'Thm 11.16',
+    title: 'Continued Fractions of √d & Fundamental Pell Solution',
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
-    source: 'Burton §15.4 Thm 15.10–15.11 (Farey Fractions)',
-    priority: 'low-prob',
+    priority: 'essential',
+    page: 413,
+    source: 'Curriculum Pillar · Algorithmic Pell Solver',
     statement:
-      'For each integer $n \\ge 1$, the **Farey sequence** $\\mathcal{F}_n$ is the strictly increasing list of all reduced fractions $a/b \\in [0, 1]$ with $0 \\le a \\le b \\le n$ and $\\gcd(a, b) = 1$ (from $0/1$ to $1/1$). For any two consecutive terms $\\frac{a}{b} < \\frac{c}{d}$ in $\\mathcal{F}_n$:\n(a) **Unimodular Neighbor Law:** $bc - ad = 1$ and $b + d > n$.\n(b) **Mediant Insertion:** The **mediant** $\\frac{a + c}{b + d}$ is automatically reduced, satisfies $\\frac{a}{b} < \\frac{a + c}{b + d} < \\frac{c}{d}$, and is the unique fraction of smallest denominator strictly between $a/b$ and $c/d$ (first entering at level $\\mathcal{F}_{b + d}$).\n(c) **Farey Approximation Bound:** For every real $x \\in [0, 1]$ and $n \\ge 1$, some $a/b \\in \\mathcal{F}_n$ satisfies $\\left|x - \\frac{a}{b}\\right| \\le \\frac{1}{b(n + 1)}$.',
+      'For any non-square integer $d > 1$, the simple continued fraction of $\\sqrt{d}$ is periodic immediately after $a_0 = \\lfloor \\sqrt{d} \\rfloor$: $\\sqrt{d} = [a_0;\\, \\overline{a_1, a_2, \\dots, a_{L-1}, 2a_0}]$ with palindromic middle $(a_1, \\dots, a_{L-1})$ and minimal period $L \\ge 1$. Let $p_k / q_k$ be its $k$-th convergent ($p_{-1} = 1, q_{-1} = 0;\\; p_0 = a_0, q_0 = 1$). Then: (1) if $L$ is even, $(p_{L-1}, q_{L-1})$ is the fundamental solution of $x^2 - dy^2 = +1$, and $x^2 - dy^2 = -1$ has no integer solution; (2) if $L$ is odd, $(p_{L-1}, q_{L-1})$ is the fundamental solution of $x^2 - dy^2 = -1$, and $(p_{2L-1}, q_{2L-1})$ is the fundamental solution of $x^2 - dy^2 = +1$.',
     keyIdea:
-      'Consecutive Farey fractions correspond to primitive lattice vectors $(b, a)$ and $(d, c)$ in $\\mathbb{Z}^2$ with determinant $bc - ad = 1$. Any fraction $h/k$ between them writes as $(k, h) = v(b, a) + u(d, c)$ with integers $u, v \\ge 1$, forcing $k \\ge b + d$ with unique minimum at the mediant $(u, v) = (1, 1)$.',
+      'Every positive solution of $|x^2 - dy^2| = 1$ approximates $\\sqrt{d}$ within $1/(2y^2)$, so Legendre’s criterion forces $x/y$ to be a convergent $p_k/q_k$ of $\\sqrt{d}$. The exact integer recurrence for $(P_k, Q_k)$ hits $Q_k = 1$ precisely at multiples of the period $L$, giving both the fundamental solution and the exact parity criterion for negative Pell.',
     whyItWorks:
-      'The determinant identity $bc - ad = 1$ implies that $(b, a)$ and $(d, c)$ form a $\\mathbb{Z}$-basis of $\\mathbb{Z}^2$, leaving no lattice points strictly inside their fundamental triangle. Every fraction between $a/b$ and $c/d$ is therefore a positive integer linear combination of these two vectors, so the smallest denominator that can enter between them is $b + d$, realized uniquely by the mediant $(a + c)/(b + d)$.',
+      'Rewriting $x^2 - dy^2 = \\pm 1$ as $|x/y - \\sqrt{d}| = 1/(y(x + y\\sqrt{d})) < 1/(2y^2)$ shows that Pell solutions are unusually tight rational approximations to $\\sqrt{d}$. Continued fractions capture every such approximation, so computing one period of $\\sqrt{d}$ finds $(x_1, y_1)$ without trial and error.',
     steps: [
       {
-        label: '1. Inductive Proof of Unimodular Neighbors bc − ad = 1',
+        label: '1. Exact Integer Recurrence for √d = [a₀; a₁, a₂, …]',
         math: [
-          '\\frac{a}{b} < \\frac{h}{k} < \\frac{c}{d} \\; (bc - ad = 1) \\implies u := bh - ak \\ge 1,\\; v := kc - dh \\ge 1',
-          'h = av + cu, \\qquad k = bv + du \\ge b + d > n',
+          'P_0 = 0,\\; Q_0 = 1,\\; a_0 = \\lfloor \\sqrt{d} \\rfloor; \\qquad P_{k+1} = a_k Q_k - P_k,\\quad Q_{k+1} = \\frac{d - P_{k+1}^2}{Q_k},\\quad a_{k+1} = \\left\\lfloor \\frac{a_0 + P_{k+1}}{Q_{k+1}} \\right\\rfloor',
+          '\\alpha_k = \\frac{\\sqrt{d} + P_k}{Q_k}, \\qquad p_k = a_k p_{k-1} + p_{k-2}, \\qquad q_k = a_k q_{k-1} + q_{k-2}',
         ],
-        note: 'For $\\mathcal{F}_1 = (0/1, 1/1)$, we have $1 \\cdot 1 - 0 \\cdot 1 = 1$ and $1 + 1 > 1$. Assuming $bc - ad = 1$ and $b + d > n$ in $\\mathcal{F}_n$, any new term $h/k$ at level $k = n + 1$ satisfies $h = av + cu$ and $k = bv + du$ with $u, v \\ge 1$, so $n + 1 = k \\ge b + d \\ge n + 1$ forces $u = v = 1$ and $b + d = n + 1$.',
+        note: 'By induction, $Q_k \\mid (d - P_k^2)$ at every step with $0 < P_k < \\sqrt{d}$ for $k \\ge 1$ ($P_0 = 0$) and $0 < Q_k < 2\\sqrt{d}$. Because only finitely many integer pairs $(P_k, Q_k)$ exist, the expansion is periodic and uses exact integer arithmetic.',
         isKeyManipulation: true,
-        tag: 'thm-11.20-ind',
-        chips: [{ text: 'bc − ad = 1 and b + d > n', tone: 'blue' }],
+        tag: 'cf-recurrence',
+        chips: [{ text: 'Pure integer recurrence $(P_k, Q_k)$', tone: 'blue', tag: 'cf-recurrence' }],
       },
       {
-        label: '2. Mediant Insertion, Automatic Reduction & Lattice Area 1/2',
+        label: '2. Norm Identity pₖ² − d qₖ² = (−1)ᵏ⁺¹ Qₖ₊₁',
         math: [
-          '\\frac{h}{k} = \\frac{a + c}{b + d}: \\qquad b(a + c) - a(b + d) = bc - ad = 1, \\qquad (b + d)c - (a + c)d = 1',
-          '\\operatorname{Area}\\bigl(\\triangle((0,0), (b,a), (d,c))\\bigr) = \\frac{1}{2}|bc - ad| = \\frac{1}{2} \\quad (\\text{zero interior lattice points})',
+          '\\sqrt{d} = \\frac{\\alpha_{k+1} p_k + p_{k-1}}{\\alpha_{k+1} q_k + q_{k-1}} \\implies p_k^2 - d q_k^2 = (-1)^{k+1} Q_{k+1}',
+          'Q_L = 1 \\iff a_L = 2a_0 \\implies p_{L-1}^2 - d q_{L-1}^2 = (-1)^L',
         ],
-        note: 'Setting $u = v = 1$ shows that the mediant $(a + c)/(b + d)$ is the unique fraction inserted between $a/b$ and $c/d$ (entering at level $b + d$) and is reduced because $b(a + c) - a(b + d) = 1$. Both new neighbor pairs retain determinant $1$ and denominator sum $> n + 1$, closing the induction.',
+        note: 'Equating rational and $\\sqrt{d}$-parts of $\\sqrt{d}(\\alpha_{k+1} q_k + q_{k-1}) = \\alpha_{k+1} p_k + p_{k-1}$ and using $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$ yields $p_k^2 - d q_k^2 = (-1)^{k+1} Q_{k+1}$, and $Q_{k+1} = 1$ holds precisely when $k + 1$ is a multiple of $L$.',
         isKeyManipulation: true,
-        tag: 'thm-11.20-med',
-        chips: [{ text: 'Mediant = unique min-denom insert', tone: 'green' }],
+        tag: 'cf-norm',
+        chips: [{ text: '$p_k^2 - d q_k^2 = (-1)^{k+1} Q_{k+1}$', tone: 'gold', tag: 'cf-norm' }],
       },
       {
-        label: '3. Mediant Split Proves the Sharp Farey Approximation Bound',
+        label: '3. Parity of Period L Governs Negative Pell Solvability',
         math: [
-          'x \\in \\left[\\frac{a}{b},\\; \\frac{a+c}{b+d}\\right] \\implies 0 \\le x - \\frac{a}{b} \\le \\frac{a+c}{b+d} - \\frac{a}{b} = \\frac{bc - ad}{b(b+d)} = \\frac{1}{b(b+d)} \\le \\frac{1}{b(n+1)}',
-          'x \\in \\left[\\frac{a+c}{b+d},\\; \\frac{c}{d}\\right] \\implies 0 \\le \\frac{c}{d} - x \\le \\frac{c}{d} - \\frac{a+c}{b+d} = \\frac{1}{d(b+d)} \\le \\frac{1}{d(n+1)}',
+          'L \\text{ even}: \\; p_{mL-1}^2 - d q_{mL-1}^2 = (-1)^{mL} = +1 \\; (\\forall m \\ge 1) \\implies x^2 - dy^2 = -1 \\text{ unsolvable}',
+          'L \\text{ odd}: \\; p_{L-1}^2 - d q_{L-1}^2 = -1 \\quad (\\text{fundamental } -1), \\qquad p_{2L-1}^2 - d q_{2L-1}^2 = +1 \\quad (\\text{fundamental } +1)',
         ],
-        note: 'Place $x \\in [0, 1]$ inside the consecutive interval $[a/b, c/d]$ of $\\mathcal{F}_n$ (where $bc - ad = 1$ and $b + d \\ge n + 1$) and split at $(a + c)/(b + d)$. Whichever subinterval contains $x$, its endpoint $r/s \\in \\{a/b, c/d\\}$ satisfies $|x - r/s| \\le \\frac{1}{s(b + d)} \\le \\frac{1}{s(n + 1)}$.',
+        note: 'Every positive solution $(x, y)$ of $|x^2 - dy^2| = 1$ (with $d \\ge 2$) satisfies $|x/y - \\sqrt{d}| = \\frac{1}{y(x + y\\sqrt{d})} < \\frac{1}{2y^2}$ since $x + y\\sqrt{d} \\ge 1 + \\sqrt{2} > 2$. Legendre’s criterion therefore forces $(x, y) = (p_k, q_k)$ with $Q_{k+1} = 1$, so $k = mL - 1$.',
         isKeyManipulation: true,
-        tag: 'thm-11.20-approx',
-        chips: [{ text: '|x − a/b| ≤ 1 / (b(n + 1))', tone: 'violet' }],
+        tag: 'cf-parity',
+        chips: [
+          { text: '$L$ odd $\\iff$ negative Pell solvable', tone: 'green', tag: 'cf-parity' },
+        ],
       },
       {
-        label: '4. Concrete Evolution ℱ₄ → ℱ₅ and Exact Size Formula',
+        label: '4. Algorithmic Examples on d = 7, d = 13, and d = 34',
         math: [
-          '\\mathcal{F}_4 = \\left(\\frac{0}{1},\\; \\frac{1}{4},\\; \\frac{1}{3},\\; \\frac{1}{2},\\; \\frac{2}{3},\\; \\frac{3}{4},\\; \\frac{1}{1}\\right) \\longrightarrow \\mathcal{F}_5 = \\left(\\frac{0}{1},\\; \\frac{1}{5},\\; \\frac{1}{4},\\; \\frac{1}{3},\\; \\frac{2}{5},\\; \\frac{1}{2},\\; \\frac{3}{5},\\; \\frac{2}{3},\\; \\frac{3}{4},\\; \\frac{4}{5},\\; \\frac{1}{1}\\right)',
-          '|\\mathcal{F}_n| = 1 + \\sum_{k=1}^{n} \\varphi(k) \\implies |\\mathcal{F}_4| = 7,\\quad |\\mathcal{F}_5| = 7 + \\varphi(5) = 11',
+          '\\sqrt{7} = [2;\\, \\overline{1, 1, 1, 4}] \\; (L = 4\\text{ even}) \\implies (p_3, q_3) = (8, 3) \\; (+1), \\; \\text{no } -1',
+          '\\sqrt{13} = [3;\\, \\overline{1, 1, 1, 1, 6}] \\; (L = 5\\text{ odd}) \\implies (p_4, q_4) = (18, 5) \\; (-1), \\; (p_9, q_9) = (649, 180) \\; (+1)',
+          '\\sqrt{34} = [5;\\, \\overline{1, 4, 1, 10}] \\; (L = 4\\text{ even}) \\implies (p_3, q_3) = (35, 6) \\; (+1), \\; \\text{explaining Thm 11.15’s obstruction}',
         ],
-        note: 'Each new denominator-$5$ fraction in $\\mathcal{F}_5$ is the mediant of its $\\mathcal{F}_4$ neighbors with $b + d = 5$, such as $2/5 = (1 + 1)/(3 + 2)$ between $1/3$ and $1/2$. Adding $\\varphi(k)$ reduced fractions at each denominator $k$ yields $|\\mathcal{F}_n| = 1 + \\sum_{k=1}^n \\varphi(k)$.',
-        tag: 'thm-11.20-ex',
-        chips: [{ text: '|ℱₙ| = 1 + ∑ φ(k)', tone: 'gold' }],
+        note: 'Even large fundamental solutions such as $d = 61$ ($L = 11$, $(u_1, v_1) = (29718, 3805)$ and $(x_1, y_1) = (1766319049, 226153980)$) follow directly from $11$ integer steps of the recurrence.',
+        tag: 'cf-examples',
+        chips: [{ text: '$\\sqrt{34}$ has $L = 4$ (even) $\\implies$ no $-1$', tone: 'violet', tag: 'cf-examples' }],
       },
     ],
     takeaway:
-      'Farey sequences organize rational approximation into unimodular intervals ($bc - ad = 1$) refined by mediants $(a + c)/(b + d)$, giving a constructive proof of Dirichlet’s bound $1/(b(n + 1))$ and the Stern–Brocot geometry behind continued fractions (Thm 11.19).',
+      'Continued fractions make Pell’s equation algorithmic: iterate $(P_k, Q_k, a_k)$ until $a_L = 2a_0$, read the parity of $L$ for $-1$ solvability, and evaluate $(p_{L-1}, q_{L-1})$.',
     pitfall:
-      'The mediant $(a + c)/(b + d)$ is guaranteed to be reduced only when $a/b$ and $c/d$ are unimodular neighbors ($bc - ad = 1$). For non-adjacent reduced fractions such as $1/3$ and $3/5$, the mediant $(1 + 3)/(3 + 5) = 4/8 = 1/2$ is not in lowest terms; also do not confuse the mediant with the arithmetic mean $\\frac{1}{2}(a/b + c/d)$.',
+      'Do not take $(p_L, q_L)$ at $a_L = 2a_0$: the fundamental solution is the convergent one index earlier, $(p_{L-1}, q_{L-1})$, built from $a_0, a_1, \\dots, a_{L-1}$.',
     relations: [
-      { kind: 'requires', target: '1/thm-1.7' },
-      { kind: 'motivates', target: '11/thm-11.19' },
+      { kind: 'requires', target: '11/def-11.12' },
+      { kind: 'requires', target: '11/thm-11.14' },
+      { kind: 'requires', target: '11/thm-11.15' },
     ],
+  },
+  {
+    id: 'thm-11.18',
+    chapter: 11,
+    badge: 'Thm 11.18',
+    title: "Legendre's Three-Square Obstruction 4ᵃ(8b + 7)",
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'Burton §13.3 Thm 13.5 (Sums of Three Squares)',
+    priority: 'essential',
+    statement:
+      'No positive integer of the form\n$$n = 4^a(8b + 7) \\qquad (a, b \\in \\mathbb{Z}_{\\ge 0})$$\ncan be written as a sum of three integer squares $x^2 + y^2 + z^2$. Conversely, by **Legendre’s Three-Square Theorem** (1798), every nonnegative integer $n$ not of the form $4^a(8b + 7)$ is a sum of three integer squares, explaining precisely why Lagrange’s Four-Square Theorem (Thm 11.17) requires four squares.',
+    keyIdea:
+      'Modulo $8$, squares lie in $\\{0, 1, 4\\}$, so three squares can never sum to $7 \\pmod{8}$. Whenever $4 \\mid (x^2 + y^2 + z^2)$, reducing modulo $4$ forces $x, y, z$ all even, letting us divide by $4$ repeatedly until $a = 0$ leaves $8b + 7$.',
+    whyItWorks:
+      'Three residues from $\\{0, 1, 4\\}$ modulo $8$ can produce $0, 1, 2, 3, 4, 5, 6$, omitting only $7 \\pmod{8}$. Scaling by $4^a$ cannot evade this obstruction because $x^2 + y^2 + z^2 \\equiv 0 \\pmod{4}$ forces every variable to be even, allowing us to cancel $4$ step by step down to $8b + 7$.',
+    steps: [
+      {
+        label: '1. Base Case a = 0: Three Squares Modulo 8 Never Hit 7',
+        math: [
+          't \\in \\mathbb{Z} \\implies t^2 \\equiv 0, 1, \\text{ or } 4 \\pmod{8}',
+          'x^2 + y^2 + z^2 \\bmod 8 \\in \\{0, 1, 2, 3, 4, 5, 6\\} \\not\\ni 7 \\implies 8b + 7 \\neq x^2 + y^2 + z^2',
+        ],
+        note: 'Even squares satisfy $(2k)^2 \\equiv 0, 4 \\pmod{8}$ and odd squares satisfy $(2k + 1)^2 \\equiv 1 \\pmod{8}$. Testing all sums of three elements from $\\{0, 1, 4\\}$ mod $8$ yields every residue except $7$, establishing the base case $a = 0$.',
+        isKeyManipulation: true,
+        tag: 'thm-11.18-mod8',
+        chips: [{ text: 'Squares mod 8 ∈ {0, 1, 4}', tone: 'blue' }],
+      },
+      {
+        label: '2. Parity Constraint Modulo 4 Forces x, y, z All Even',
+        math: [
+          'a \\ge 1 \\implies x^2 + y^2 + z^2 = 4^a(8b + 7) \\equiv 0 \\pmod{4}',
+          't^2 \\equiv 0 \\text{ or } 1 \\pmod{4} \\implies x^2 + y^2 + z^2 \\equiv (\\#\\text{ odd among } x, y, z) \\pmod{4} \\implies 2 \\mid x,\\; 2 \\mid y,\\; 2 \\mid z',
+        ],
+        note: 'Modulo $4$, each square is $0$ or $1$, so $x^2 + y^2 + z^2 \\pmod{4}$ simply counts the number of odd variables among $x, y, z$. Reaching $0 \\pmod{4}$ is possible only when all three are even, giving $x = 2x_1, y = 2y_1, z = 2z_1$.',
+        isKeyManipulation: true,
+        tag: 'thm-11.18-mod4',
+        chips: [{ text: '4 | (x²+y²+z²) ⇒ x, y, z all even', tone: 'violet' }],
+      },
+      {
+        label: '3. Descent on the Power a Down to the Blocked Case a = 0',
+        math: [
+          '(2x_1)^2 + (2y_1)^2 + (2z_1)^2 = 4^a(8b + 7) \\implies x_1^2 + y_1^2 + z_1^2 = 4^{a-1}(8b + 7)',
+          '\\text{Repeat } a \\text{ times} \\implies x_a^2 + y_a^2 + z_a^2 = 8b + 7 \\quad (\\bot)',
+        ],
+        note: 'Dividing through by $4$ lowers the exponent from $a$ to $a - 1$ while preserving the form $4^{a-1}(8b + 7)$. Repeating $a$ times (or minimizing $a \\ge 0$) produces a three-square representation of $8b + 7$, contradicting Step 1.',
+        isKeyManipulation: true,
+        tag: 'thm-11.18-desc',
+        chips: [{ text: 'Strip 4ᵃ ⇒ 8b + 7 (⊥)', tone: 'red' }],
+      },
+      {
+        label: '4. Legendre Converse and Why Four Squares Suffice Everywhere',
+        math: [
+          'n = x^2 + y^2 + z^2 \\iff n \\neq 4^a(8b + 7) \\quad (\\text{Legendre, 1798})',
+          '4^a(8b + 7) = (2^a)^2(8b + 6) + (2^a)^2 = (2^a u)^2 + (2^a v)^2 + (2^a w)^2 + (2^a)^2',
+        ],
+        note: 'Legendre proved via ternary quadratic forms that $4^a(8b + 7)$ is the only obstruction to three squares. Subtracting $(2^a)^2$ leaves $4^a(8b + 6)$, where $8b + 6 \\equiv 6 \\pmod{8}$ is a sum of three squares, recovering Lagrange’s Four-Square Theorem (Thm 11.17).',
+        tag: 'thm-11.18-leg',
+        chips: [{ text: '4th square clears 4ᵃ(8b + 7)', tone: 'gold' }],
+      },
+    ],
+    takeaway:
+      'When testing whether $n$ can be a sum of three squares, divide out all factors of $4$ first: if the odd or $2 \\pmod{4}$ quotient lands on $7 \\pmod{8}$, no representation exists.',
+    pitfall:
+      'Do not forget the $4^a$ factor: integers such as $28 = 4 \\cdot 7$ and $60 = 4 \\cdot 15$ are not $7 \\pmod{8}$, yet they still cannot be sums of three squares. Conversely, $4 \\mid n$ alone is not an obstruction, since $4 = 2^2 + 0^2 + 0^2$ and $12 = 2^2 + 2^2 + 2^2$.',
+    relations: [
+      { kind: 'requires', target: '4/thm-4.2' },
+      { kind: 'motivates', target: '11/thm-11.17' },
+    ],
+  },
+  {
+    id: 'thm-11.17',
+    chapter: 11,
+    badge: 'Thm 11.17',
+    title: 'Lagrange’s Four-Square Theorem (Euler’s Identity & Descent)',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    source: 'Lagrange (1770) · Burton §12.4',
+    statement:
+      'Every nonnegative integer $n \\ge 0$ can be written as the sum of four integer squares: $n = a^2 + b^2 + c^2 + d^2$ with $a, b, c, d \\in \\mathbb{Z}$.',
+    keyIdea:
+      'The proof combines three steps: Euler’s Four-Square Identity makes four-square sums multiplicative and reduces the theorem to odd primes $p$; Pigeonhole produces $x^2 + y^2 + 1 \\equiv 0 \\pmod{p}$ with $1 \\le m < p$; and infinite descent using quaternion multiplication shrinks $m$ down to $1$.',
+    whyItWorks:
+      'Two squares fail on primes $p \\equiv 3 \\pmod{4}$, and three squares fail on $4^a(8b + 7)$. With four squares, Pigeonhole already gives a small multiple $mp$ of any odd prime $p$ as a sum of four squares, and the multiplicative quaternion norm lets us divide out the multiplier $m$ by reducing coordinates modulo $m$.',
+    steps: [
+      {
+        label: '1. Euler’s Four-Square Identity Reduces to Primes',
+        math: [
+          '(a_1^2 + a_2^2 + a_3^2 + a_4^2)(b_1^2 + b_2^2 + b_3^2 + b_4^2) = c_1^2 + c_2^2 + c_3^2 + c_4^2',
+          '0 = 0^2+0^2+0^2+0^2, \\qquad 1 = 1^2+0^2+0^2+0^2, \\qquad 2 = 1^2+1^2+0^2+0^2',
+        ],
+        note: 'Just as the complex norm preserves sums of two squares, the quaternion norm $N(a_1 + a_2 i + a_3 j + a_4 k)$ preserves sums of four squares. Since $0, 1, 2$ are trivial, it suffices to represent every odd prime $p$.',
+        tag: 'lag-euler',
+        chips: [{ text: 'Quaternion norm reduces $n$ to odd prime $p$', tone: 'blue', tag: 'lag-euler' }],
+      },
+      {
+        label: '2. Pigeonhole Produces a Small Multiple mp = a² + b² + c² + d²',
+        math: [
+          'A = \\{x^2 \\bmod p : 0 \\le x \\le \\tfrac{p-1}{2}\\}, \\quad B = \\{-1 - y^2 \\bmod p : 0 \\le y \\le \\tfrac{p-1}{2}\\}',
+          '|A| + |B| = (p + 1) > p \\implies x^2 + y^2 + 1^2 + 0^2 = mp \\quad \\text{with } 1 \\le m < p',
+        ],
+        note: 'Both $A$ and $B$ have $(p + 1)/2$ distinct residues mod $p$, so $|A| + |B| = p + 1 > p$. By the Pigeonhole Principle they intersect, giving $x^2 + y^2 + 1 = mp$ with $0 < mp \\le 2((p-1)/2)^2 + 1 < p^2$, hence $1 \\le m < p$.',
+        isKeyManipulation: true,
+        tag: 'lag-php',
+        chips: [{ text: '$x^2 + y^2 + 1 = mp$ ($1 \\le m < p$)', tone: 'gold', tag: 'lag-php' }],
+      },
+      {
+        label: '3. Infinite Descent Shrinks the Multiplier m Down to 1',
+        math: [
+          'm \\text{ even}:\\; x_1 \\equiv x_2,\\; x_3 \\equiv x_4 \\pmod{2} \\implies \\left(\\frac{x_1+x_2}{2}\\right)^2 + \\left(\\frac{x_1-x_2}{2}\\right)^2 + \\left(\\frac{x_3+x_4}{2}\\right)^2 + \\left(\\frac{x_3-x_4}{2}\\right)^2 = \\frac{m}{2}p',
+          'm > 1 \\text{ odd}:\\; r_i \\equiv x_i \\pmod{m},\\; |r_i| < \\frac{m}{2} \\implies \\sum_{i=1}^4 r_i^2 = m m\' \\; (0 < m\' < m)',
+          'q_x \\overline{q_r} = c_1 + c_2 i + c_3 j + c_4 k \\implies m \\mid c_i,\\; m\' p = \\sum_{i=1}^4 (c_i/m)^2',
+        ],
+        note: 'Take the least $m \\ge 1$ with $mp = \\sum x_i^2$. If $m$ is even, pairing same-parity coordinates halves $m$. If $m > 1$ is odd, choose residues $|r_i| < m/2$ mod $m$; then $\\sum r_i^2 = m m\' < m^2$ with $m\' > 0$ (since $m \\mid x_i$ for all $i$ would force $m^2 \\mid mp$, contradicting $1 < m < p$). In $q_x \\overline{q_r}$, every coordinate $c_i$ is divisible by $m$, giving $m\' p = \\sum (c_i/m)^2$ with $0 < m\' < m$ and forcing $m = 1$.',
+        isKeyManipulation: true,
+        tag: 'lag-desc',
+        chips: [{ text: 'Descent forces $m = 1 \\implies p = \\sum x_i^2$', tone: 'green', tag: 'lag-desc' }],
+      },
+    ],
+    takeaway:
+      'Every nonnegative integer is a sum of four squares, whereas integers of the form $4^a(8b + 7)$ require all four. The proof is a standard model of combining Pigeonhole, a multiplicative norm identity, and descent.',
+    pitfall:
+      'Remember that $0^2$ is permitted: for example, $7 = 2^2 + 1^2 + 1^2 + 1^2$ uses four positive squares, while $5 = 2^2 + 1^2 + 0^2 + 0^2$ uses two zeros.',
   },
 ];

@@ -31,6 +31,38 @@ export function computePanelLayout(w: number, h: number, hasSlider: boolean): Pa
   const safeW = Math.max(360, Number.isFinite(w) ? w : 1440);
   const safeHRaw = Math.max(480, Number.isFinite(h) ? h : 900);
 
+  // Stacked full-width mobile layout on narrow screens (< 640px) so the diagram sits cleanly
+  // above the summary card with zero horizontal clipping off the right viewport edge.
+  if (safeW < 640) {
+    const padX = 12;
+    const contentW = Math.max(220, safeW - padX * 2);
+    const safeTop = hasSlider ? 162 : 114;
+    const totalBot = Math.min(safeHRaw - 16, Math.max(safeTop + 260, safeHRaw - 86));
+    const totalSpan = Math.max(260, totalBot - safeTop);
+    const gap = 10;
+    const cardH = clamp(Math.round(totalSpan * 0.4), 148, 230);
+    const diagramH = Math.max(160, totalSpan - cardH - gap);
+    const safeBot = safeTop + diagramH;
+    const cardY = safeBot + gap;
+
+    return {
+      w: safeW,
+      h: safeHRaw,
+      safeTop,
+      safeBot,
+      safeH: diagramH,
+      leftX: padX,
+      leftW: contentW,
+      leftCx: padX + contentW / 2,
+      leftCy: safeTop + diagramH / 2,
+      cardX: padX,
+      cardY,
+      cardW: contentW,
+      cardH: Math.max(120, Math.min(cardH, Math.max(120, totalBot - cardY))),
+      minCardY: cardY,
+    };
+  }
+
   const isTwoRowToolbar = safeW < 980;
   const safeTop = isTwoRowToolbar
     ? safeW < 680 && hasSlider

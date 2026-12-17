@@ -1142,3 +1142,69 @@ test('Phase 9 renders Mock Exam Hall lobby cleanly without spoilers and StudyIns
   assert.match(insightsHtml, /Missed 1st-try check/);
   assert.match(insightsHtml, /Revealed solution/);
 });
+
+test('AtlasDrawer renders Study Arcs vs Book Order toggle and Chapter 3 study-track guidance', () => {
+  const ch1ArcsHtml = renderToStaticMarkup(createElement(AtlasDrawer, {
+    open: true,
+    activeChapterTab: 1,
+    currentChapter: 1,
+    currentItemId: 'bridge-1.0',
+    searchQuery: '',
+    filterTag: 'All',
+    focusOnMount: false,
+    searchInputRef: { current: null },
+    studyOrderMode: 'arcs',
+    onClose: noOp,
+    onSelectChapterTab: noOp,
+    onChangeSearch: noOp,
+    onChangeFilter: noOp,
+    onResetFilters: noOp,
+    onSelectItem: noOp,
+  }));
+  assert.match(ch1ArcsHtml, /data-testid="atlas-order-toggle"/);
+  assert.match(ch1ArcsHtml, /Study Arcs/);
+  assert.match(ch1ArcsHtml, /Book Order/);
+  assert.match(ch1ArcsHtml, /Arc 1: Well-Ordering, Division &amp; Divisibility/);
+  assert.match(ch1ArcsHtml, /Exam Practice \(L2 PYQs\)/);
+  assert.doesNotMatch(ch1ArcsHtml, /data-testid="atlas-study-track-tip"/);
+
+  const ch1BookHtml = renderToStaticMarkup(createElement(AtlasDrawer, {
+    open: true,
+    activeChapterTab: 1,
+    currentChapter: 1,
+    currentItemId: 'bridge-1.0',
+    searchQuery: '',
+    filterTag: 'All',
+    focusOnMount: false,
+    searchInputRef: { current: null },
+    studyOrderMode: 'book',
+    onClose: noOp,
+    onSelectChapterTab: noOp,
+    onChangeSearch: noOp,
+    onChangeFilter: noOp,
+    onResetFilters: noOp,
+    onSelectItem: noOp,
+  }));
+  assert.match(ch1BookHtml, /Step 1: Start Here \(Foundation Bridges\)/);
+  assert.match(ch1BookHtml, /Step 2: Core Definitions &amp; Theorems/);
+
+  const ch3Html = renderToStaticMarkup(createElement(AtlasDrawer, {
+    open: true,
+    activeChapterTab: 3,
+    currentChapter: 3,
+    currentItemId: 'bridge-3.0',
+    searchQuery: '',
+    filterTag: 'All',
+    focusOnMount: false,
+    searchInputRef: { current: null },
+    studyOrderMode: 'arcs',
+    onClose: noOp,
+    onSelectChapterTab: noOp,
+    onChangeSearch: noOp,
+    onChangeFilter: noOp,
+    onResetFilters: noOp,
+    onSelectItem: noOp,
+  }));
+  assert.match(ch3Html, /data-testid="atlas-study-track-tip"/);
+  assert.match(ch3Html, /Open Ch\. 4 first/);
+});

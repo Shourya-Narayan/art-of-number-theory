@@ -623,23 +623,15 @@ export const addedItemConnections: readonly ReviewedRelation[] = [
 
 /**
  * Previously terminal theory items whose chapter-next item shifted from the first worked example
- * to newly appended theorems, unmasking the chapter's first worked example as recommendedPractice.
+ * to another theory theorem, unmasking the chapter's first worked example as recommendedPractice.
  */
 export const addedPracticeChanges: Readonly<Record<string, { after: ContentId; reason: string }>> = {
   '5/thm-5.18': {
     after: '5/we-5.17',
-    reason: 'Appending 5/thm-5.19 after 5/thm-5.18 moves nextInChapter off 5/we-5.17, surfacing 5/we-5.17 as recommended practice.',
-  },
-  '6/thm-6.18': {
-    after: '6/we-6.17',
-    reason: 'Appending 6/thm-6.19 after 6/thm-6.18 moves nextInChapter off 6/we-6.17, surfacing 6/we-6.17 as recommended practice.',
+    reason: 'Placing 5/thm-5.18 with the Wilson block before 5/def-5.6 moves nextInChapter off 5/we-5.17, surfacing 5/we-5.17 as recommended practice.',
   },
   '9/thm-9.20': {
     after: '9/we-9.20',
-    reason: 'Appending 9/thm-9.21 after 9/thm-9.20 moves nextInChapter off 9/we-9.20, surfacing 9/we-9.20 as recommended practice.',
-  },
-  '11/thm-11.17': {
-    after: '11/we-11.16',
-    reason: 'Appending 11/thm-11.18 after 11/thm-11.17 moves nextInChapter off 11/we-11.16, surfacing 11/we-11.16 as recommended practice.',
+    reason: 'Placing 9/thm-9.20 in the quadratic-reciprocity block before 9/thm-9.21 moves nextInChapter off 9/we-9.20, surfacing 9/we-9.20 as recommended practice.',
   },
 };

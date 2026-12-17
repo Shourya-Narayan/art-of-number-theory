@@ -10,7 +10,7 @@ export function useWorkspaceOverlays(learnerKey?: string) {
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
   const [settingsTab, setSettingsTab] = useState<SettingsTabId>('appearance');
   const [dockCollapsed, setDockCollapsed] = useState<boolean>(
-    () => typeof window !== 'undefined' && window.innerWidth <= 640
+    () => typeof window !== 'undefined' && window.innerWidth < 768
   );
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [filterTag, setFilterTag] = useState<AtlasFilterTag>('All');

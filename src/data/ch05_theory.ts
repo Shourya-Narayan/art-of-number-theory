@@ -234,6 +234,78 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     ],
   },
   {
+    id: 'thm-5.20',
+    chapter: 5,
+    badge: 'Thm 5.20',
+    title: 'Strong Pseudoprimes & the Miller-Rabin Witness Theorem',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'Burton §16.2 Thm 16.4 (Strong Pseudoprimes)',
+    statement:
+      'Let $n > 1$ be an odd integer and write $n - 1 = 2^h m$ with $h \\ge 1$ and $m$ odd. (1) **Strong Fermat Necessary Condition**: If $n$ is prime and $n \\nmid a$, then either $a^m \\equiv 1 \\pmod{n}$ or $a^{2^j m} \\equiv -1 \\pmod{n}$ for some $0 \\le j \\le h - 1$. (2) **Strong Pseudoprime & Witness**: An odd composite $n$ satisfying this condition for a coprime base $a$ is a **strong pseudoprime to base $a$**; any base $a$ ($\\gcd(a, n) = 1$) failing it is a **Miller-Rabin witness** proving $n$ is composite. (3) **No Strong Carmichael Numbers (Rabin)**: Every odd composite $n$ (including every Carmichael number such as $561 = 3 \\cdot 11 \\cdot 17$) has strong witnesses; in fact at least $\\frac{3}{4}(n - 1)$ bases in $\\{1, \\dots, n - 1\\}$ expose compositeness.',
+    keyIdea:
+      'Instead of jumping straight to $a^{n-1} \\bmod n$, factor out the $2$-part $n - 1 = 2^h m$ and track the repeated-squaring chain $a^m, a^{2m}, \\dots, a^{2^h m} \\pmod{n}$. In the field $\\mathbb{F}_p$, the last residue before $1$ must be $-1$, whereas composite moduli admit nontrivial square roots of $1$ that expose compositeness even for Carmichael numbers.',
+    whyItWorks:
+      'Carmichael numbers such as $561$ pass the ordinary Fermat test because every prime factor reaches $1$ by exponent $n - 1$. Tracking the squaring chain $a^m, a^{2m}, \\dots, a^{n-1}$ detects them because distinct prime factors can reach $1$ at different steps, producing a nontrivial square root $x \\not\\equiv \\pm 1$ with $x^2 \\equiv 1 \\pmod{n}$ that both proves compositeness and yields a nontrivial factor $\\gcd(x - 1, n)$.',
+    steps: [
+      {
+        label: '1. Factor Out the 2-Part of n − 1 and Build the Squaring Chain',
+        math: [
+          'n - 1 = 2^h m \\quad (h \\ge 1,\\; m \\text{ odd}), \\qquad x_j := a^{2^j m} \\bmod n \\quad (0 \\le j \\le h)',
+          'x_0 = a^m, \\qquad x_{j+1} \\equiv x_j^2 \\pmod{n}, \\qquad x_h = a^{n-1}',
+        ],
+        note: 'Write the even number $n - 1$ uniquely as $2^h m$ with $m$ odd. Computing $x_0 = a^m \\bmod n$ and squaring $h$ times reaches $x_h = a^{n-1} \\bmod n$ at the same computational cost as Fermat’s test while inspecting every intermediate square root of $1$ along the way.',
+        tag: 'mr-chain',
+        chips: [{ text: '$n - 1 = 2^h m$, squaring chain $x_j$', tone: 'blue', tag: 'mr-chain' }],
+      },
+      {
+        label: '2. Prime Field Dichotomy: Only ±1 Can Square to 1 mod p',
+        math: [
+          'x_0 \\not\\equiv 1 \\pmod{p},\\; x_h \\equiv 1 \\pmod{p} \\implies \\exists\\, j < h:\\; x_j \\not\\equiv 1 \\text{ and } x_j^2 = x_{j+1} \\equiv 1 \\pmod{p}',
+          'p \\mid (x_j - 1)(x_j + 1),\\; p \\nmid (x_j - 1) \\xrightarrow{\\text{Lem 4.15}} x_j \\equiv -1 \\pmod{p}',
+        ],
+        note: 'If $n = p$ is prime and $p \\nmid a$, Fermat’s Little Theorem (Theorem 5.1) gives $x_h \\equiv 1 \\pmod{p}$. Unless the chain starts at $x_0 \\equiv 1$, let $j$ be the largest index with $x_j \\not\\equiv 1 \\pmod{p}$; then $x_j^2 \\equiv 1 \\pmod{p}$, and since $\\mathbb{F}_p$ has no zero divisors (Lemma 4.15), the only non-$1$ square root of $1$ is $-1$, forcing $x_j \\equiv -1 \\pmod{p}$.',
+        isKeyManipulation: true,
+        tag: 'mr-prime',
+        chips: [{ text: '$x_j^2 \\equiv 1 \\implies x_j \\equiv \\pm 1 \\pmod{p}$', tone: 'gold', tag: 'mr-prime' }],
+      },
+      {
+        label: '3. Detecting Carmichael Number n = 561 with Base a = 2',
+        math: [
+          '561 - 1 = 560 = 2^4 \\cdot 35 \\; (h = 4,\\; m = 35): \\quad 2^{35} \\equiv 263,\\; 2^{70} \\equiv 166,\\; 2^{140} \\equiv 67,\\; 2^{280} \\equiv 1 \\pmod{561}',
+          '67^2 \\equiv 1 \\pmod{561},\\; 67 \\not\\equiv \\pm 1 \\pmod{561} \\implies \\gcd(67 - 1, 561) = \\gcd(66, 561) = 33',
+        ],
+        note: 'Although $561 = 3 \\cdot 11 \\cdot 17$ satisfies $a^{560} \\equiv 1 \\pmod{561}$ for every coprime base, base $a = 2$ reaches $1$ at $2^{280}$ directly from $67 \\not\\equiv -1 \\pmod{561}$. Because $67$ is a nontrivial square root of $1$ modulo $561$ ($67 \\equiv 1 \\pmod{33}$ and $67 \\equiv -1 \\pmod{17}$), taking $\\gcd(67 - 1, 561) = 33$ splits $561$ nontrivially.',
+        isKeyManipulation: true,
+        tag: 'mr-561',
+        chips: [
+          { text: '$2^{140} \\equiv 67 \\not\\equiv -1 \\pmod{561}$', tone: 'red', tag: 'mr-561' },
+          { text: '$\\gcd(66, 561) = 33$', tone: 'green', tag: 'mr-561' },
+        ],
+      },
+      {
+        label: '4. Strong Pseudoprimes Exist, Yet Every Composite Has ≥ 3/4 Witnesses',
+        math: [
+          'n = 2047 = 23 \\cdot 89:\\; 2046 = 2 \\cdot 1023,\\quad 2^{1023} = (2^{11})^{93} \\equiv 1 \\pmod{2047} \\; (\\text{base-2 strong psp})',
+          '\\#\\{\\text{strong liars } a \\in [1, n - 1]\\} \\le \\frac{n - 1}{4} \\implies k \\text{ independent bases: error } \\le 4^{-k}',
+        ],
+        note: 'Single-base strong pseudoprimes do exist (the smallest for base $2$ is $2047 = 23 \\cdot 89$, which fails immediately at base $3$ since $3^{1023} \\equiv 1565 \\not\\equiv \\pm 1 \\pmod{2047}$). Unlike ordinary pseudoprimes, Rabin’s theorem guarantees that no odd composite number fools more than $\\frac{1}{4}$ of bases, eliminating Carmichael-type exceptions.',
+        tag: 'mr-rabin',
+        chips: [{ text: 'Strong liars $\\le (n - 1)/4$', tone: 'violet', tag: 'mr-rabin' }],
+      },
+    ],
+    takeaway:
+      'The Miller-Rabin test strengthens Fermat’s test at no extra cost by checking the squaring chain $a^m, a^{2m}, \\dots, a^{n-1}$: reaching $1$ without passing through $-1$ exhibits a nontrivial square root of $1$, which certifies compositeness and splits Carmichael numbers.',
+    pitfall:
+      'Passing the strong Fermat test for one base does not prove primality ($2047 = 23 \\cdot 89$ is a base-$2$ strong pseudoprime). Also check the index range carefully: the condition $a^{2^j m} \\equiv -1 \\pmod{n}$ must hold for some $0 \\le j \\le h - 1$, since $x_h = a^{n-1} \\equiv -1$ already violates Fermat’s Little Theorem.',
+    relations: [
+      { kind: 'requires', target: '5/thm-5.1' },
+      { kind: 'requires', target: '4/lem-4.15' },
+      { kind: 'motivates', target: '5/thm-5.3' },
+    ],
+  },
+  {
     id: 'thm-5.4',
     chapter: 5,
     badge: 'Thm 5.4',
@@ -428,6 +500,62 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       { kind: 'requires', target: '5/thm-5.1' },
       { kind: 'requires', target: '5/thm-5.4' },
       { kind: 'appliesTo', target: '5/we-5.19' },
+    ],
+  },
+  {
+    id: 'thm-5.18',
+    chapter: 5,
+    badge: 'Thm 5.18',
+    title: 'Infinitely Many Primes of the Form 4k + 1 (via N² + 1)',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    source: 'Classic Euclid-Style Proof · After Thm 5.5',
+    statement:
+      'There are infinitely many prime numbers congruent to $1 \\pmod{4}$ (such as $5, 13, 17, 29, 37, 41, \\dots$).',
+    keyIdea:
+      'Unlike the $4k + 3$ proof using $4P - 1$, a linear expression $4P + 1$ need not have a $4k + 1$ prime divisor because two primes congruent to $3 \\pmod{4}$ multiply to $1 \\pmod{4}$. Forming $M = (2p_1 p_2 \\cdots p_r)^2 + 1$ instead forces every prime divisor $q \\mid M$ to satisfy $x^2 \\equiv -1 \\pmod{q}$, hence $q \\equiv 1 \\pmod{4}$ by Theorem 5.5.',
+    whyItWorks:
+      'Squaring an even multiple of $p_1 \\cdots p_r$ and adding $1$ produces an odd integer $M$ coprime to every $p_i$ such that $-1$ is a quadratic residue modulo every prime factor $q$ of $M$. Since $-1$ is a square modulo an odd prime $q$ only when $q \\equiv 1 \\pmod{4}$, any prime divisor of $M$ is a new prime of the form $4k + 1$.',
+    steps: [
+      {
+        label: '1. Assume Only Finitely Many 4k + 1 Primes Exist',
+        math: [
+          '\\text{Suppose } p_1, p_2, \\dots, p_r \\text{ are all primes } \\equiv 1 \\pmod{4}, \\qquad M := (2 p_1 p_2 \\cdots p_r)^2 + 1',
+        ],
+        note: 'Notice why we put the factor $2$ inside the square: $2 p_1 \\cdots p_r$ is even, so its square is divisible by $4$ and $M \\equiv 1 \\pmod{4}$ is strictly odd and greater than $1$.',
+        tag: 'p41-setup',
+        chips: [{ text: '$M = (2P)^2 + 1$ is odd', tone: 'blue', tag: 'p41-setup' }],
+      },
+      {
+        label: '2. Any Prime Divisor q of M Forces (−1) to Be a Square',
+        math: [
+          'q \\mid M \\implies (2P)^2 \\equiv -1 \\pmod{q} \\quad (q \\text{ odd since } M \\text{ is odd})',
+        ],
+        note: 'Pick any prime factor $q$ of $M > 1$. Because $M$ is odd, $q$ must be an odd prime, and $q \\mid (2P)^2 + 1$ turns straight into the congruence $x^2 \\equiv -1 \\pmod{q}$ with $x = 2P$.',
+        isKeyManipulation: true,
+        tag: 'p41-sq',
+        chips: [{ text: '$(2P)^2 \\equiv -1 \\pmod{q}$', tone: 'gold', tag: 'p41-sq' }],
+      },
+      {
+        label: '3. Apply Theorem 5.5 to Force q ≡ 1 (mod 4) and Finish',
+        math: [
+          'x^2 \\equiv -1 \\pmod{q} \\xrightarrow{\\text{Thm 5.5}} q \\equiv 1 \\pmod{4}, \\qquad \\gcd(M, p_i) = 1 \\implies q \\notin \\{p_1, \\dots, p_r\\}',
+        ],
+        note: 'By Theorem 5.5, any odd prime $q$ solving $x^2 \\equiv -1 \\pmod{q}$ must satisfy $q \\equiv 1 \\pmod{4}$. Because $q$ cannot equal any $p_i$ (otherwise $p_i$ would divide $M - (2P)^2 = 1$), this contradicts the assumption that $p_1, \\dots, p_r$ exhausted all primes congruent to $1 \\pmod{4}$.',
+        isKeyManipulation: true,
+        tag: 'p41-fin',
+        chips: [{ text: 'New prime $q \\equiv 1 \\pmod{4}$', tone: 'green', tag: 'p41-fin' }],
+      },
+    ],
+    takeaway:
+      'To prove there are infinitely many primes in a residue class like $1 \\pmod{4}$ or $1 \\pmod{2^k}$ where linear products fail to obstruct other classes, replace Euclid’s $P + 1$ with a polynomial $f(P)$ such as $(2P)^2 + 1$ whose prime divisors are constrained by quadratic residues or multiplicative orders.',
+    pitfall:
+      'Trying to imitate the $4k + 3$ proof with $M = 4p_1 \\cdots p_r + 1$: for example, $4(5) + 1 = 21 = 3 \\cdot 7$, whose prime factors are both congruent to $3 \\pmod{4}$.',
+    relations: [
+      { kind: 'requires', target: '5/thm-5.1' },
+      { kind: 'requires', target: '5/thm-5.5' },
     ],
   },
   {
@@ -1267,62 +1395,6 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     ],
   },
   {
-    id: 'thm-5.18',
-    chapter: 5,
-    badge: 'Thm 5.18',
-    title: 'Infinitely Many Primes of the Form 4k + 1 (via N² + 1)',
-    kind: 'Thm',
-    stage: 'Thm',
-    mode: 'algebraic',
-    priority: 'essential',
-    source: 'Classic Euclid-Style Proof · After Thm 5.5',
-    statement:
-      'There are infinitely many prime numbers congruent to $1 \\pmod{4}$ (such as $5, 13, 17, 29, 37, 41, \\dots$).',
-    keyIdea:
-      'Unlike the $4k + 3$ proof using $4P - 1$, a linear expression $4P + 1$ need not have a $4k + 1$ prime divisor because two primes congruent to $3 \\pmod{4}$ multiply to $1 \\pmod{4}$. Forming $M = (2p_1 p_2 \\cdots p_r)^2 + 1$ instead forces every prime divisor $q \\mid M$ to satisfy $x^2 \\equiv -1 \\pmod{q}$, hence $q \\equiv 1 \\pmod{4}$ by Theorem 5.5.',
-    whyItWorks:
-      'Squaring an even multiple of $p_1 \\cdots p_r$ and adding $1$ produces an odd integer $M$ coprime to every $p_i$ such that $-1$ is a quadratic residue modulo every prime factor $q$ of $M$. Since $-1$ is a square modulo an odd prime $q$ only when $q \\equiv 1 \\pmod{4}$, any prime divisor of $M$ is a new prime of the form $4k + 1$.',
-    steps: [
-      {
-        label: '1. Assume Only Finitely Many 4k + 1 Primes Exist',
-        math: [
-          '\\text{Suppose } p_1, p_2, \\dots, p_r \\text{ are all primes } \\equiv 1 \\pmod{4}, \\qquad M := (2 p_1 p_2 \\cdots p_r)^2 + 1',
-        ],
-        note: 'Notice why we put the factor $2$ inside the square: $2 p_1 \\cdots p_r$ is even, so its square is divisible by $4$ and $M \\equiv 1 \\pmod{4}$ is strictly odd and greater than $1$.',
-        tag: 'p41-setup',
-        chips: [{ text: '$M = (2P)^2 + 1$ is odd', tone: 'blue', tag: 'p41-setup' }],
-      },
-      {
-        label: '2. Any Prime Divisor q of M Forces (−1) to Be a Square',
-        math: [
-          'q \\mid M \\implies (2P)^2 \\equiv -1 \\pmod{q} \\quad (q \\text{ odd since } M \\text{ is odd})',
-        ],
-        note: 'Pick any prime factor $q$ of $M > 1$. Because $M$ is odd, $q$ must be an odd prime, and $q \\mid (2P)^2 + 1$ turns straight into the congruence $x^2 \\equiv -1 \\pmod{q}$ with $x = 2P$.',
-        isKeyManipulation: true,
-        tag: 'p41-sq',
-        chips: [{ text: '$(2P)^2 \\equiv -1 \\pmod{q}$', tone: 'gold', tag: 'p41-sq' }],
-      },
-      {
-        label: '3. Apply Theorem 5.5 to Force q ≡ 1 (mod 4) and Finish',
-        math: [
-          'x^2 \\equiv -1 \\pmod{q} \\xrightarrow{\\text{Thm 5.5}} q \\equiv 1 \\pmod{4}, \\qquad \\gcd(M, p_i) = 1 \\implies q \\notin \\{p_1, \\dots, p_r\\}',
-        ],
-        note: 'By Theorem 5.5, any odd prime $q$ solving $x^2 \\equiv -1 \\pmod{q}$ must satisfy $q \\equiv 1 \\pmod{4}$. Because $q$ cannot equal any $p_i$ (otherwise $p_i$ would divide $M - (2P)^2 = 1$), this contradicts the assumption that $p_1, \\dots, p_r$ exhausted all primes congruent to $1 \\pmod{4}$.',
-        isKeyManipulation: true,
-        tag: 'p41-fin',
-        chips: [{ text: 'New prime $q \\equiv 1 \\pmod{4}$', tone: 'green', tag: 'p41-fin' }],
-      },
-    ],
-    takeaway:
-      'To prove there are infinitely many primes in a residue class like $1 \\pmod{4}$ or $1 \\pmod{2^k}$ where linear products fail to obstruct other classes, replace Euclid’s $P + 1$ with a polynomial $f(P)$ such as $(2P)^2 + 1$ whose prime divisors are constrained by quadratic residues or multiplicative orders.',
-    pitfall:
-      'Trying to imitate the $4k + 3$ proof with $M = 4p_1 \\cdots p_r + 1$: for example, $4(5) + 1 = 21 = 3 \\cdot 7$, whose prime factors are both congruent to $3 \\pmod{4}$.',
-    relations: [
-      { kind: 'requires', target: '5/thm-5.1' },
-      { kind: 'requires', target: '5/thm-5.5' },
-    ],
-  },
-  {
     id: 'thm-5.19',
     chapter: 5,
     badge: 'Thm 5.19',
@@ -1388,78 +1460,6 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       { kind: 'requires', target: '5/thm-5.1' },
       { kind: 'requires', target: '5/thm-5.10' },
       { kind: 'motivates', target: '9/def-9.1' },
-    ],
-  },
-  {
-    id: 'thm-5.20',
-    chapter: 5,
-    badge: 'Thm 5.20',
-    title: 'Strong Pseudoprimes & the Miller-Rabin Witness Theorem',
-    kind: 'Thm',
-    stage: 'Thm',
-    mode: 'algebraic',
-    source: 'Burton §16.2 Thm 16.4 (Strong Pseudoprimes)',
-    statement:
-      'Let $n > 1$ be an odd integer and write $n - 1 = 2^h m$ with $h \\ge 1$ and $m$ odd. (1) **Strong Fermat Necessary Condition**: If $n$ is prime and $n \\nmid a$, then either $a^m \\equiv 1 \\pmod{n}$ or $a^{2^j m} \\equiv -1 \\pmod{n}$ for some $0 \\le j \\le h - 1$. (2) **Strong Pseudoprime & Witness**: An odd composite $n$ satisfying this condition for a coprime base $a$ is a **strong pseudoprime to base $a$**; any base $a$ ($\\gcd(a, n) = 1$) failing it is a **Miller-Rabin witness** proving $n$ is composite. (3) **No Strong Carmichael Numbers (Rabin)**: Every odd composite $n$ (including every Carmichael number such as $561 = 3 \\cdot 11 \\cdot 17$) has strong witnesses; in fact at least $\\frac{3}{4}(n - 1)$ bases in $\\{1, \\dots, n - 1\\}$ expose compositeness.',
-    keyIdea:
-      'Instead of jumping straight to $a^{n-1} \\bmod n$, factor out the $2$-part $n - 1 = 2^h m$ and track the repeated-squaring chain $a^m, a^{2m}, \\dots, a^{2^h m} \\pmod{n}$. In the field $\\mathbb{F}_p$, the last residue before $1$ must be $-1$, whereas composite moduli admit nontrivial square roots of $1$ that expose compositeness even for Carmichael numbers.',
-    whyItWorks:
-      'Carmichael numbers such as $561$ pass the ordinary Fermat test because every prime factor reaches $1$ by exponent $n - 1$. Tracking the squaring chain $a^m, a^{2m}, \\dots, a^{n-1}$ detects them because distinct prime factors can reach $1$ at different steps, producing a nontrivial square root $x \\not\\equiv \\pm 1$ with $x^2 \\equiv 1 \\pmod{n}$ that both proves compositeness and yields a nontrivial factor $\\gcd(x - 1, n)$.',
-    steps: [
-      {
-        label: '1. Factor Out the 2-Part of n − 1 and Build the Squaring Chain',
-        math: [
-          'n - 1 = 2^h m \\quad (h \\ge 1,\\; m \\text{ odd}), \\qquad x_j := a^{2^j m} \\bmod n \\quad (0 \\le j \\le h)',
-          'x_0 = a^m, \\qquad x_{j+1} \\equiv x_j^2 \\pmod{n}, \\qquad x_h = a^{n-1}',
-        ],
-        note: 'Write the even number $n - 1$ uniquely as $2^h m$ with $m$ odd. Computing $x_0 = a^m \\bmod n$ and squaring $h$ times reaches $x_h = a^{n-1} \\bmod n$ at the same computational cost as Fermat’s test while inspecting every intermediate square root of $1$ along the way.',
-        tag: 'mr-chain',
-        chips: [{ text: '$n - 1 = 2^h m$, squaring chain $x_j$', tone: 'blue', tag: 'mr-chain' }],
-      },
-      {
-        label: '2. Prime Field Dichotomy: Only ±1 Can Square to 1 mod p',
-        math: [
-          'x_0 \\not\\equiv 1 \\pmod{p},\\; x_h \\equiv 1 \\pmod{p} \\implies \\exists\\, j < h:\\; x_j \\not\\equiv 1 \\text{ and } x_j^2 = x_{j+1} \\equiv 1 \\pmod{p}',
-          'p \\mid (x_j - 1)(x_j + 1),\\; p \\nmid (x_j - 1) \\xrightarrow{\\text{Lem 4.15}} x_j \\equiv -1 \\pmod{p}',
-        ],
-        note: 'If $n = p$ is prime and $p \\nmid a$, Fermat’s Little Theorem (Theorem 5.1) gives $x_h \\equiv 1 \\pmod{p}$. Unless the chain starts at $x_0 \\equiv 1$, let $j$ be the largest index with $x_j \\not\\equiv 1 \\pmod{p}$; then $x_j^2 \\equiv 1 \\pmod{p}$, and since $\\mathbb{F}_p$ has no zero divisors (Lemma 4.15), the only non-$1$ square root of $1$ is $-1$, forcing $x_j \\equiv -1 \\pmod{p}$.',
-        isKeyManipulation: true,
-        tag: 'mr-prime',
-        chips: [{ text: '$x_j^2 \\equiv 1 \\implies x_j \\equiv \\pm 1 \\pmod{p}$', tone: 'gold', tag: 'mr-prime' }],
-      },
-      {
-        label: '3. Detecting Carmichael Number n = 561 with Base a = 2',
-        math: [
-          '561 - 1 = 560 = 2^4 \\cdot 35 \\; (h = 4,\\; m = 35): \\quad 2^{35} \\equiv 263,\\; 2^{70} \\equiv 166,\\; 2^{140} \\equiv 67,\\; 2^{280} \\equiv 1 \\pmod{561}',
-          '67^2 \\equiv 1 \\pmod{561},\\; 67 \\not\\equiv \\pm 1 \\pmod{561} \\implies \\gcd(67 - 1, 561) = \\gcd(66, 561) = 33',
-        ],
-        note: 'Although $561 = 3 \\cdot 11 \\cdot 17$ satisfies $a^{560} \\equiv 1 \\pmod{561}$ for every coprime base, base $a = 2$ reaches $1$ at $2^{280}$ directly from $67 \\not\\equiv -1 \\pmod{561}$. Because $67$ is a nontrivial square root of $1$ modulo $561$ ($67 \\equiv 1 \\pmod{33}$ and $67 \\equiv -1 \\pmod{17}$), taking $\\gcd(67 - 1, 561) = 33$ splits $561$ nontrivially.',
-        isKeyManipulation: true,
-        tag: 'mr-561',
-        chips: [
-          { text: '$2^{140} \\equiv 67 \\not\\equiv -1 \\pmod{561}$', tone: 'red', tag: 'mr-561' },
-          { text: '$\\gcd(66, 561) = 33$', tone: 'green', tag: 'mr-561' },
-        ],
-      },
-      {
-        label: '4. Strong Pseudoprimes Exist, Yet Every Composite Has ≥ 3/4 Witnesses',
-        math: [
-          'n = 2047 = 23 \\cdot 89:\\; 2046 = 2 \\cdot 1023,\\quad 2^{1023} = (2^{11})^{93} \\equiv 1 \\pmod{2047} \\; (\\text{base-2 strong psp})',
-          '\\#\\{\\text{strong liars } a \\in [1, n - 1]\\} \\le \\frac{n - 1}{4} \\implies k \\text{ independent bases: error } \\le 4^{-k}',
-        ],
-        note: 'Single-base strong pseudoprimes do exist (the smallest for base $2$ is $2047 = 23 \\cdot 89$, which fails immediately at base $3$ since $3^{1023} \\equiv 1565 \\not\\equiv \\pm 1 \\pmod{2047}$). Unlike ordinary pseudoprimes, Rabin’s theorem guarantees that no odd composite number fools more than $\\frac{1}{4}$ of bases, eliminating Carmichael-type exceptions.',
-        tag: 'mr-rabin',
-        chips: [{ text: 'Strong liars $\\le (n - 1)/4$', tone: 'violet', tag: 'mr-rabin' }],
-      },
-    ],
-    takeaway:
-      'The Miller-Rabin test strengthens Fermat’s test at no extra cost by checking the squaring chain $a^m, a^{2m}, \\dots, a^{n-1}$: reaching $1$ without passing through $-1$ exhibits a nontrivial square root of $1$, which certifies compositeness and splits Carmichael numbers.',
-    pitfall:
-      'Passing the strong Fermat test for one base does not prove primality ($2047 = 23 \\cdot 89$ is a base-$2$ strong pseudoprime). Also check the index range carefully: the condition $a^{2^j m} \\equiv -1 \\pmod{n}$ must hold for some $0 \\le j \\le h - 1$, since $x_h = a^{n-1} \\equiv -1$ already violates Fermat’s Little Theorem.',
-    relations: [
-      { kind: 'requires', target: '5/thm-5.1' },
-      { kind: 'requires', target: '4/lem-4.15' },
-      { kind: 'motivates', target: '5/thm-5.3' },
     ],
   },
 ];

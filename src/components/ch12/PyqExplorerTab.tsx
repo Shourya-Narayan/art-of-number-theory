@@ -171,7 +171,7 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
       {/* Search & Multi-Facet Filter Bar */}
       <div className="sketch-card px-3.5 py-3 space-y-2.5">
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="relative flex-1 min-w-[230px] flex items-center">
+          <div className="relative w-full sm:flex-1 sm:min-w-[230px] min-w-0 flex items-center">
             <Search
               size={14}
               className="absolute left-3 text-[var(--muted)] pointer-events-none"
@@ -415,8 +415,8 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
                 <ExternalLink size={10} />
               </span>
             </div>
-            <div className="text-[12.5px] font-bold text-[var(--ink)]">{row.topicTag}</div>
-            <div className="text-[12px] text-[var(--muted)] leading-relaxed">
+            <div className="text-[13.5px] font-bold text-[var(--ink)] leading-snug">{row.topicTag}</div>
+            <div className="text-[13px] text-[var(--muted)] leading-relaxed">
               <MathText text={row.keyIdea} />
             </div>
           </button>

@@ -185,7 +185,7 @@
   :root,
   [data-theme="light"],
   [data-theme="dark"] {
-    --toolbar-bottom: calc(60px + env(safe-area-inset-top, 0px));
+    --toolbar-bottom: calc(58px + env(safe-area-inset-top, 0px));
   }
 
   .top-toolbar {
@@ -201,7 +201,7 @@
   }
 
   .top-toolbar .island {
-    padding: 4px 7px;
+    padding: 4px 6px;
     gap: 2px;
   }
 
@@ -230,7 +230,7 @@
   .tool-btn {
     height: 34px;
     padding: 0 7px;
-    font-size: 11.5px;
+    font-size: 12px;
   }
 
   .tool-btn.icon-only {
@@ -239,6 +239,51 @@
 
   .zoom-island {
     display: none !important;
+  }
+}
+
+/* Narrow phones (<= 560px): hide duplicate top-bar badge so all 3 islands fit cleanly down to 360px */
+@media (max-width: 560px) {
+  .top-toolbar {
+    left: 6px;
+    right: 6px;
+    gap: 4px;
+  }
+
+  .top-toolbar-slot {
+    gap: 4px;
+  }
+
+  .top-toolbar .island {
+    padding: 3px 5px;
+    gap: 1px;
+  }
+
+  .top-toolbar .nav-proof-title-btn {
+    display: none !important;
+  }
+
+  .top-toolbar .tool-divider {
+    margin: 0 2px;
+  }
+
+  .top-toolbar #atlasToggleBtn {
+    padding: 0 6px;
+    gap: 4px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .top-toolbar .tool-btn {
+    height: 34px;
+    padding: 0 5px;
+  }
+
+  .top-toolbar .tool-btn.icon-only,
+  .top-toolbar .account-btn {
+    width: 34px;
+    padding: 0;
   }
 }
 
@@ -258,7 +303,7 @@
 
 @media (max-width: 680px) {
   #sliderIsland {
-    top: calc(var(--toolbar-bottom) + 46px);
+    top: calc(var(--toolbar-bottom) + 52px);
     left: 10px;
     right: auto;
     gap: 8px;

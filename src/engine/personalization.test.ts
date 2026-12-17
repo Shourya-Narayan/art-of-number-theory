@@ -162,6 +162,7 @@ test('sanitizePersonalization preserves extended appearance, board, and reading 
     readingScale: 1.15,
     mathScale: 1.2,
     reducedMotion: true,
+    studyOrderMode: 'book',
   });
   assert.equal(customized.surfaceTheme, 'slate');
   assert.equal(customized.accentPalette, 'emerald');
@@ -173,4 +174,8 @@ test('sanitizePersonalization preserves extended appearance, board, and reading 
   assert.equal(customized.readingScale, 1.15);
   assert.equal(customized.mathScale, 1.2);
   assert.equal(customized.reducedMotion, true);
+  assert.equal(customized.studyOrderMode, 'book');
+
+  assert.equal(DEFAULT_PERSONALIZATION.studyOrderMode, 'arcs');
+  assert.equal(sanitizePersonalization({ studyOrderMode: 'invalid' }).studyOrderMode, 'arcs');
 });

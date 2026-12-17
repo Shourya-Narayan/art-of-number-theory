@@ -141,20 +141,20 @@ export const Chapter12CommandCenter = memo(function Chapter12CommandCenter({
       aria-label="Chapter 12 Exam Command Center"
     >
       <div className="space-y-3.5 pb-6">
-        {/* Command Center Header & 4-Tab Bar */}
-        <div className="sketch-card px-4 py-3.5 space-y-3">
+        {/* Command Center Header & 5-Tab Bar */}
+        <div className="sketch-card px-3.5 sm:px-4 py-3.5 space-y-3">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="proof-badge">Ch. 12</span>
                 <span className="text-[11px] font-bold text-[var(--gold)] bg-[var(--gold-soft)] px-2 py-0.5 rounded-md">
                   Exam Command Center
                 </span>
-                <span className="text-[11px] font-semibold text-[var(--muted)]">
+                <span className="text-[11.5px] sm:text-[11px] font-semibold text-[var(--muted)]">
                   {CH12_FORMULA_CARDS.length} Cards · {CH12_TRIGGER_SIGNALS.length} Signals · 101 ISI + 26 CMI Rows · 28-Day Sprint
                 </span>
               </div>
-              <h2 className="hand-heading text-[26px] font-bold text-[var(--ink)] leading-tight mt-0.5 m-0">
+              <h2 className="hand-heading text-[22px] sm:text-[26px] font-bold text-[var(--ink)] leading-snug sm:leading-tight mt-0.5 m-0">
                 Master Formula Sheet, Trigger Playbook &amp; PYQ Cross-Index
               </h2>
             </div>
@@ -168,7 +168,10 @@ export const Chapter12CommandCenter = memo(function Chapter12CommandCenter({
             </button>
           </div>
 
-          <div className="flex items-center gap-1.5 flex-wrap" role="tablist">
+          <div
+            className="flex items-center gap-1.5 flex-nowrap overflow-x-auto sm:flex-wrap sm:overflow-visible pb-0.5 -mx-0.5 px-0.5"
+            role="tablist"
+          >
             <button
               type="button"
               role="tab"

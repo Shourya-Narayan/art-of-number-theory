@@ -185,6 +185,134 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
   },
   {
+    id: 'thm-10.23',
+    chapter: 10,
+    badge: 'Thm 10.23',
+    title: "Polynomial GCD & Bézout's Identity in ℚ[X] (Integer Resultant Bound)",
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'MONT §7.1 Lem 7.1.1–7.1.3 (Polynomial Bézout)',
+    priority: 'essential',
+    statement:
+      'Let $F, G \\in \\mathbb{Q}[X]$ be polynomials not both zero.\n(a) **Polynomial GCD & Bézout in $\\mathbb{Q}[X]$:** The Euclidean Algorithm in $\\mathbb{Q}[X]$ produces a unique monic greatest common divisor $D = \\gcd(F, G) \\in \\mathbb{Q}[X]$ together with polynomials $A, B \\in \\mathbb{Q}[X]$ such that\n$$A(X)F(X) + B(X)G(X) = D(X).$$\n(b) **Integer Resultant Bound:** If $F, G \\in \\mathbb{Z}[X]$ share no common complex root (equivalently $D = 1$), clearing denominators yields polynomials $A_0, B_0 \\in \\mathbb{Z}[X]$ and a positive integer constant $C \\in \\mathbb{Z}_{>0}$ such that $A_0(X)F(X) + B_0(X)G(X) = C$. Consequently, $\\gcd(F(n), G(n)) \\mid C$ for all $n \\in \\mathbb{Z}$.',
+    keyIdea:
+      'Because $\\mathbb{Q}[X]$ admits Euclidean division with strictly dropping degrees, Euclid’s Algorithm constructs $AF + BG = D$ just as in $\\mathbb{Z}$; when $F, G \\in \\mathbb{Z}[X]$ share no complex root ($D = 1$), clearing denominators yields $A_0 F + B_0 G = C \\in \\mathbb{Z}_{>0}$, restricting $\\gcd(F(n), G(n))$ to divisors of $C$ for every $n$.',
+    whyItWorks:
+      'In $\\mathbb{Z}$, Euclid’s Algorithm shrinks positive remainders until the last nonzero remainder exposes $\\gcd(a, b)$ as $ax + by$. Over $\\mathbb{Q}[X]$, degree plays the same role as magnitude: repeated division lowers the remainder degree until the monic GCD appears, and clearing rational denominators turns $AF + BG = 1$ into a fixed integer constant $C$ divisible by $\\gcd(F(n), G(n))$ uniformly across all $n \\in \\mathbb{Z}$.',
+    steps: [
+      {
+        label: '1. Euclidean Algorithm in ℚ[X] and Monic Normalization',
+        math: [
+          'R_0 := F,\\; R_1 := G; \\qquad R_{k-1} = Q_k R_k + R_{k+1} \\quad (\\deg R_{k+1} < \\deg R_k)',
+          'R_{m+1} = 0 \\implies D(X) := \\frac{1}{\\operatorname{lc}(R_m)} R_m(X) \\in \\mathbb{Q}[X] \\text{ monic}',
+        ],
+        note: 'Applying Theorem 10.2 repeatedly in the field polynomial ring $\\mathbb{Q}[X]$ produces a strictly decreasing sequence of nonnegative degrees $\\deg R_1 > \\deg R_2 > \\dots \\ge 0$, which must terminate at some $R_{m+1} = 0$. Dividing the last nonzero remainder $R_m$ by its leading coefficient gives a monic polynomial $D \\in \\mathbb{Q}[X]$.',
+        tag: 'thm-10.23-euclid',
+        chips: [{ text: 'Strictly dropping deg terminates', tone: 'blue' }],
+      },
+      {
+        label: '2. Back-Substitution Proves Polynomial Bézout AF + BG = D',
+        math: [
+          'R_{k+1} = R_{k-1} - Q_k R_k \\implies \\exists\\, A, B \\in \\mathbb{Q}[X]:\\; A(X)F(X) + B(X)G(X) = D(X)',
+          'H \\mid F \\text{ and } H \\mid G \\implies H \\mid (AF + BG) = D',
+        ],
+        note: 'By induction on $k$, every remainder $R_k$ is a $\\mathbb{Q}[X]$-linear combination of $F$ and $G$, and walking back up the division chain shows $D \\mid R_k$ for all $k$, so $D \\mid F$ and $D \\mid G$. Any other common divisor $H$ divides $AF + BG = D$, establishing uniqueness of monic $D = \\gcd(F, G)$.',
+        isKeyManipulation: true,
+        tag: 'thm-10.23-bezout',
+        chips: [{ text: 'AF + BG = D in ℚ[X]', tone: 'green' }],
+      },
+      {
+        label: '3. No Common Complex Root Forces D = 1 and Clears Denominators',
+        math: [
+          'F, G \\text{ share no root in } \\mathbb{C} \\iff \\deg D = 0 \\iff D = 1',
+          'C := \\operatorname{lcm}(\\text{denominators of } A, B) \\in \\mathbb{Z}_{>0} \\implies A_0(X)F(X) + B_0(X)G(X) = C \\quad (A_0, B_0 \\in \\mathbb{Z}[X])',
+        ],
+        note: 'If $\\deg D \\ge 1$, the Fundamental Theorem of Algebra supplies a complex root $\\alpha$ of $D$, which is a common root of $F$ and $G$; conversely any common root vanishes at $AF + BG = D$. When $D = 1$, multiplying $AF + BG = 1$ by the positive LCM $C$ of all denominators in $A, B$ gives integer polynomials $A_0 = CA$ and $B_0 = CB$ with $A_0 F + B_0 G = C$.',
+        isKeyManipulation: true,
+        tag: 'thm-10.23-clear',
+        chips: [{ text: 'A₀F + B₀G = C ∈ ℤ>0', tone: 'violet' }],
+      },
+      {
+        label: '4. Uniform Integer GCD Bound and Concrete Verification',
+        math: [
+          'd \\mid F(n) \\text{ and } d \\mid G(n) \\implies d \\mid \\bigl(A_0(n)F(n) + B_0(n)G(n)\\bigr) = C \\implies \\gcd(F(n), G(n)) \\mid C',
+          '(1 - 2X - X^2)(X^2 + 1) + (X + 2)(X^3 + 2) = 5 \\implies \\gcd(n^2 + 1,\\, n^3 + 2) \\mid 5 \\quad (\\forall\\, n \\in \\mathbb{Z})',
+        ],
+        note: 'Evaluating $A_0 F + B_0 G = C$ at any integer $n$ forces $\\gcd(F(n), G(n)) \\mid C$ uniformly. For $F(X) = X^2 + 1$ and $G(X) = X^3 + 2$, Euclidean back-substitution yields $(1 - 2X - X^2)(X^2 + 1) + (X + 2)(X^3 + 2) = 5$, proving $\\gcd(n^2 + 1, n^3 + 2) \\mid 5$ for all $n$ (attained at $n = 2$, where $\\gcd(5, 10) = 5$).',
+        isKeyManipulation: true,
+        tag: 'thm-10.23-bound',
+        chips: [
+          { text: 'gcd(F(n), G(n)) | C ∀n', tone: 'gold' },
+          { text: 'gcd(n²+1, n³+2) | 5', tone: 'blue' },
+        ],
+      },
+    ],
+    takeaway:
+      'When two integer polynomials $F, G \\in \\mathbb{Z}[X]$ share no complex root, polynomial Bézout produces a single constant $C \\in \\mathbb{Z}_{>0}$ with $\\gcd(F(n), G(n)) \\mid C$ for all $n \\in \\mathbb{Z}$, reducing variable GCD questions to a finite divisor check.',
+    pitfall:
+      'Polynomial Bézout $A(X)F(X) + B(X)G(X) = 1$ holds in $\\mathbb{Q}[X]$, not necessarily with $C = 1$ in $\\mathbb{Z}[X]$: for coprime $F(X) = X^2 + 1$ and $G(X) = X^3 + 2$, we only obtain $A_0 F + B_0 G = 5$ in $\\mathbb{Z}[X]$ (indeed $5 \\mid F(2)$ and $5 \\mid G(2)$ rules out $C = 1$). Also note that $A_0 F + B_0 G = C$ implies divisibility $\\gcd(F(n), G(n)) \\mid C$, not equality.',
+    relations: [
+      { kind: 'requires', target: '10/thm-10.2' },
+      { kind: 'generalizes', target: '1/thm-1.7' },
+      { kind: 'generalizes', target: '1/lem-1.9' },
+    ],
+  },
+  {
+    id: 'lem-10.20',
+    chapter: 10,
+    badge: 'Lem 10.20',
+    title: 'The Polynomial Exponent GCD Trick: Xᵃ − 1 and Xᵃ − Xᵇ',
+    kind: 'Lem',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'Chapter 10 · Core Lemma',
+    priority: 'essential',
+    page: 369,
+    statement:
+      '(a) For any integers $a, b \\ge 1$, there exist polynomials $U, V \\in \\mathbb{Z}[X]$ such that\n$$U(X)(X^a - 1) + V(X)(X^b - 1) = X^{\\gcd(a,b)} - 1.$$\nIn particular, $\\gcd_{\\mathbb{Q}[X]}(X^a - 1, X^b - 1) = X^{\\gcd(a,b)} - 1$.\n(b) Consequently, if $\\alpha^a = 1$ and $\\alpha^b = 1$, then $\\alpha^{\\gcd(a,b)} = 1$; and if $P \\in \\mathbb{Q}[X]$ divides both $X^a - X^b$ and $X^c - X^b$ ($a, c > b \\ge 0$), then $P \\mid X^b(X^{\\gcd(a-b, c-b)} - 1)$.',
+    keyIdea:
+      'Dividing $X^a - 1$ by $X^b - 1$ leaves the remainder $X^{a \\bmod b} - 1$ with an integer quotient, mirroring the integer Euclidean Algorithm step by step inside $\\mathbb{Z}[X]$.',
+    steps: [
+      {
+        label: '1. Polynomial Euclidean Step Mirrors Integer Euclid',
+        math: [
+          'a = qb + r \\; (0 \\le r < b) \\implies X^a - 1 = \\Bigl(X^r \\sum_{j=0}^{q-1} X^{jb}\\Bigr)(X^b - 1) + (X^r - 1)',
+        ],
+        note: 'Write $X^a - 1 = X^r(X^{qb} - 1) + (X^r - 1)$ and factor $X^{qb} - 1 = (X^b - 1)(1 + X^b + \\dots + X^{(q-1)b})$ with an integer polynomial quotient.',
+        isKeyManipulation: true,
+        tag: 'lem-10.20-step',
+        chips: [{ text: 'Remainder = Xʳ − 1', tone: 'blue' }],
+      },
+      {
+        label: '2. Back-Substitute to Integer Bézout Identity',
+        math: [
+          'U(X)(X^a - 1) + V(X)(X^b - 1) = X^{\\gcd(a,b)} - 1, \\qquad U, V \\in \\mathbb{Z}[X]',
+        ],
+        note: 'Iterating the division step on the exponent pair $(a, b) \\mapsto (b, r)$ terminates at $(g, 0)$ where $g := \\gcd(a, b)$; unwinding the quotients produces explicit $U, V \\in \\mathbb{Z}[X]$ with $U(X)(X^a - 1) + V(X)(X^b - 1) = X^g - 1$. Since $g \\mid a$ and $g \\mid b$, $X^g - 1$ also divides both $X^a - 1$ and $X^b - 1$ in $\\mathbb{Z}[X]$, proving $\\gcd_{\\mathbb{Q}[X]}(X^a - 1, X^b - 1) = X^g - 1$.',
+        isKeyManipulation: true,
+        tag: 'lem-10.20-bez',
+        chips: [{ text: '$\\gcd(X^a - 1, X^b - 1) = X^{\\gcd(a,b)} - 1$', tone: 'green' }],
+      },
+      {
+        label: '3. Root & Shifted-Power Consequences',
+        math: [
+          'X^a - X^b = X^b(X^{a-b} - 1), \\qquad X^c - X^b = X^b(X^{c-b} - 1)',
+        ],
+        note: 'Evaluating at $\\alpha$ with $\\alpha^a = \\alpha^b = 1$ gives $\\alpha^{\\gcd(a,b)} = 1$. Multiplying the Bézout identity for $(a - b, c - b)$ by $X^b$ yields $P \\mid X^b(X^{\\gcd(a-b,c-b)} - 1)$.',
+        tag: 'lem-10.20-shift',
+        chips: [{ text: 'Factor out Xᵇ first', tone: 'gold' }],
+      },
+    ],
+    takeaway:
+      'Whenever two sparse polynomial conditions link powers $X^a \\equiv X^b$ and $X^c \\equiv X^b$, factor out $X^b$ and collapse the exponent differences to $\\gcd(a - b, c - b)$.',
+    pitfall:
+      'Do not apply $\\gcd(X^a - 1, X^b - 1) = X^{\\gcd(a,b)} - 1$ directly to $X^a + 1$ and $X^b + 1$. With plus signs, $\\gcd(X^a + 1, X^b + 1)$ equals $X^{\\gcd(a,b)} + 1$ only when $v_2(a) = v_2(b)$; whenever $v_2(a) \\neq v_2(b)$ (such as $X^2 + 1$ and $X^4 + 1$), the polynomial GCD is $1$.',
+    relations: [
+      { kind: 'requires', target: '10/thm-10.2' },
+    ],
+  },
+  {
     id: 'thm-10.4',
     chapter: 10,
     badge: 'Thm 10.4',
@@ -843,6 +971,73 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
   },
   {
+    id: 'thm-10.22',
+    chapter: 10,
+    badge: 'Thm 10.22',
+    title: 'Constructing n Consecutive k-th-Power-Divisible Integers',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'Chapter 10 · Core Theorem',
+    priority: 'essential',
+    page: 370,
+    bookFigure: 'Fig 10.5 · Wishful Thinking Architecture: CRT Block + Dirichlet Prime Anchor',
+    statement:
+      'For any integers $n \\ge 1$ and $k \\ge 2$, there exist infinitely many positive integers $x$ such that every one of the $n$ consecutive integers $x + 1, x + 2, \\dots, x + n$ is divisible by the $k$-th power of a prime (in particular, all $n$ consecutive integers are composite and non-$k$-th-power-free).',
+    keyIdea:
+      'Assign $n$ distinct primes $p_1, \\dots, p_n$ to the $n$ offsets $1, \\dots, n$, solve the pairwise-coprime CRT system $x \\equiv -i \\pmod{p_i^k}$, and lift $x > M$ so every $x + i$ strictly exceeds $p_i^k$.',
+    steps: [
+      {
+        label: '1. Allocate Distinct Prime Powers',
+        math: [
+          'p_1 < p_2 < \\dots < p_n \\text{ distinct primes} \\implies \\gcd(p_i^k, p_j^k) = 1 \\; (i \\neq j)',
+        ],
+        note: 'Choose any $n$ distinct primes (for instance the first $n$ primes $2, 3, 5, \\dots, p_n$); their $k$-th powers share no prime factors and are pairwise coprime.',
+        tag: 'thm-10.22-primes',
+        chips: [{ text: 'n distinct primes pᵢ', tone: 'blue' }],
+      },
+      {
+        label: '2. Solve Simultaneous CRT Congruences',
+        math: [
+          'x \\equiv -i \\pmod{p_i^k} \\quad (1 \\le i \\le n) \\implies x \\equiv x_0 \\pmod{M}, \\quad M := \\prod_{i=1}^n p_i^k',
+        ],
+        note: 'By the Chinese Remainder Theorem, there is a unique residue $x_0 \\bmod M$ satisfying all $n$ congruences simultaneously, giving infinitely many solutions $x = x_0 + tM$ ($t \\ge 1$).',
+        isKeyManipulation: true,
+        tag: 'thm-10.22-crt',
+        chips: [{ text: 'pᵢᵏ | (x + i) for all i', tone: 'green' }],
+      },
+      {
+        label: '3. Lift Above M to Guarantee Strict Compositeness',
+        math: [
+          'x = x_0 + tM > M \\implies x + i > p_i^k \\ge 4 \\implies x + i \\text{ composite and } p_i^k \\mid (x + i)',
+        ],
+        note: 'Choosing $t \\ge 1$ ensures $x + i$ is positive and strictly larger than $p_i^k$ (and since $k \\ge 2$, every positive multiple of $p_i^k$ is already composite).',
+        tag: 'thm-10.22-lift',
+        chips: [{ text: 'Infinitely many x = x₀ + tM', tone: 'violet' }],
+      },
+      {
+        label: '4. Concrete Numerical Check (n = 3, k = 2)',
+        math: [
+          'x \\equiv -1 \\pmod{4}, \\; -2 \\pmod{9}, \\; -3 \\pmod{25} \\implies x \\equiv 547 \\pmod{900}',
+          '548 = 2^2 \\cdot 137, \\qquad 549 = 3^2 \\cdot 61, \\qquad 550 = 5^2 \\cdot 22',
+        ],
+        note: 'Using $p_1 = 2, p_2 = 3, p_3 = 5$ produces the consecutive triple $(548, 549, 550)$, visibly divisible by $2^2$, $3^2$, and $5^2$ respectively.',
+        tag: 'thm-10.22-ex',
+        chips: [{ text: '548, 549, 550 verified', tone: 'gold' }],
+      },
+    ],
+    takeaway:
+      'Whenever a construction asks for $n$ consecutive integers to satisfy $n$ independent divisibility conditions, assign disjoint prime pools to the offsets $x + 1, \\dots, x + n$ and solve the resulting CRT system.',
+    pitfall:
+      'Never reuse a prime $p$ across two offsets $x + i$ and $x + j$ in the CRT system, and do not assume $n! + 2, \\dots, n! + n$ gives prime $k$-th power divisibility: reusing $p$ breaks pairwise coprimality of the moduli, while $n! + j$ only ensures a factor $j$ rather than $p_j^k$.',
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'motivates', target: '10/l3.2' },
+      { kind: 'motivates', target: '10/l3.3' },
+      { kind: 'motivates', target: '10/l3.5' },
+    ],
+  },
+  {
     id: 'def-10.13',
     chapter: 10,
     badge: 'Def 10.13',
@@ -1150,6 +1345,78 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     ],
   },
   {
+    id: 'thm-10.24',
+    chapter: 10,
+    badge: 'Thm 10.24',
+    title: 'Exact Splitting, Indicator Polynomials in 𝔽ₚ[X] & Residue-Exponent Divisibility',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'MONT §5.9 Thm 5.9.5, §9.4 Ex 9.4.11 & Lem 1.12.1',
+    priority: 'essential',
+    statement:
+      'Let $p$ be a prime.\n(a) **Exact Splitting Criterion:** A nonzero polynomial $f \\in \\mathbb{F}_p[X]$ has $\\deg f$ pairwise distinct roots in $\\mathbb{F}_p$ if and only if $f(X) \\mid (X^p - X)$ in $\\mathbb{F}_p[X]$.\n(b) **Indicator Basis in $\\mathbb{F}_p[X]$:** For each $a \\in \\mathbb{F}_p$, $\\varepsilon_a(X) := 1 - (X - a)^{p-1}$ equals $1$ at $X = a$ and $0$ on $\\mathbb{F}_p \\setminus \\{a\\}$. Hence every function $h : \\mathbb{F}_p \\to \\mathbb{F}_p$ is represented uniquely by a polynomial of degree $\\le p - 1$:\n$$H(X) = \\sum_{a \\in \\mathbb{F}_p} h(a)\\,\\varepsilon_a(X).$$\n(c) **Residue-Exponent Divisibility:** For nonnegative integers $a_0, \\dots, a_{p-1}$, $\\Phi_p(X) \\mid \\sum_{i=0}^{p-1} X^{a_i}$ in $\\mathbb{Z}[X]$ if and only if $\\{a_0, \\dots, a_{p-1}\\}$ is a complete residue system modulo $p$.',
+    keyIdea:
+      'Three consequences of $X^p - X = \\prod_{a \\in \\mathbb{F}_p}(X - a)$ and $\\Phi_p(X) \\mid (X^p - 1)$: exact splitting is divisibility into the squarefree product $X^p - X$; Fermat’s Little Theorem turns $1 - (X - a)^{p-1}$ into a Kronecker delta basis; and reducing exponents mod $p$ compresses $\\sum X^{a_i} \\bmod \\Phi_p(X)$ to a degree-$\\le p - 1$ multiple of $\\Phi_p$.',
+    whyItWorks:
+      'Over $\\mathbb{F}_p$, the single polynomial $X^p - X$ holds every element of the field as a simple root, turning root-splitting over $\\mathbb{F}_p$ into the algebraic divisibility condition $f \\mid (X^p - X)$ without computing any roots. Similarly, because $\\Phi_p(X) = 1 + X + \\dots + X^{p-1}$ is monic of degree $p - 1$, a sum of $p$ monomials $X^{a_i}$ can be a multiple of $\\Phi_p$ only if every residue $0, 1, \\dots, p - 1$ occurs with multiplicity $1$.',
+    steps: [
+      {
+        label: '1. Exact Splitting Criterion via Root Counting on Xᵖ − X',
+        math: [
+          'X^p - X = \\prod_{a \\in \\mathbb{F}_p}(X - a) \\text{ in } \\mathbb{F}_p[X]',
+          'f \\mid (X^p - X) \\implies X^p - X = fg \\implies p = \\#\\text{roots}(fg) \\le \\#\\text{roots}(f) + \\#\\text{roots}(g) \\le \\deg f + \\deg g = p',
+        ],
+        note: 'If $f$ has $\\deg f$ distinct roots $r_1, \\dots, r_d \\in \\mathbb{F}_p$, then $f = c\\prod(X - r_i)$ divides $\\prod_{a \\in \\mathbb{F}_p}(X - a) = X^p - X$. Conversely, if $X^p - X = fg$, Theorem 10.7 bounds the roots of $f$ and $g$ by $\\deg f$ and $\\deg g$, yet their sum must cover all $p$ elements of $\\mathbb{F}_p$, forcing $\\#\\text{roots}(f) = \\deg f$.',
+        isKeyManipulation: true,
+        tag: 'thm-10.24-split',
+        chips: [{ text: 'deg f distinct roots ⇔ f | (Xᵖ − X)', tone: 'blue' }],
+      },
+      {
+        label: '2. Indicator Basis εₐ(X) = 1 − (X − a)ᵖ⁻¹ and Unique Interpolation',
+        math: [
+          '\\varepsilon_a(a) = 1 - 0^{p-1} = 1, \\qquad x \\neq a \\implies (x - a)^{p-1} = 1 \\implies \\varepsilon_a(x) = 0',
+          'H(X) := \\sum_{a \\in \\mathbb{F}_p} h(a)\\,\\varepsilon_a(X) \\implies \\deg H \\le p - 1 \\text{ and } H(x) = h(x) \\; (\\forall\\, x \\in \\mathbb{F}_p)',
+        ],
+        note: 'By Fermat’s Little Theorem, $(x - a)^{p-1} = 1$ for every $x \\neq a$ in $\\mathbb{F}_p$, making $\\varepsilon_a$ an exact point indicator of degree $p - 1$ (agreeing with the Lagrange basis polynomial of Theorem 10.10, since $\\prod_{b \\neq a}(a - b) = (p-1)! \\equiv -1 \\pmod{p}$). Uniqueness of $H$ with $\\deg H \\le p - 1$ follows directly from Theorem 10.8(c).',
+        isKeyManipulation: true,
+        tag: 'thm-10.24-ind',
+        chips: [{ text: 'εₐ(X) = 1 − (X − a)ᵖ⁻¹', tone: 'green' }],
+      },
+      {
+        label: '3. Reduce Exponents Modulo p Against Xᵖ − 1 and Φₚ(X)',
+        math: [
+          'a_i = p q_i + r_i \\; (0 \\le r_i < p) \\implies X^{a_i} - X^{r_i} = X^{r_i}(X^{p q_i} - 1) \\equiv 0 \\pmod{\\Phi_p(X)}',
+          '\\sum_{i=0}^{p-1} X^{a_i} \\equiv R(X) := \\sum_{r=0}^{p-1} c_r X^r \\pmod{\\Phi_p(X)}, \\qquad c_r \\ge 0,\\; \\sum_{r=0}^{p-1} c_r = p',
+        ],
+        note: 'Because $\\Phi_p(X) \\mid (X^p - 1)$ and $(X^p - 1) \\mid (X^{pq_i} - 1)$ in $\\mathbb{Z}[X]$, reducing every exponent $a_i$ to its remainder $r_i \\in \\{0, \\dots, p - 1\\}$ leaves the residue class modulo $\\Phi_p(X)$ unchanged, producing a polynomial $R(X)$ of degree $\\le p - 1$ whose coefficients $c_r$ count each residue mod $p$.',
+        tag: 'thm-10.24-red',
+        chips: [{ text: 'Reduce exponents aᵢ mod p', tone: 'violet' }],
+      },
+      {
+        label: '4. Constant-Multiple Lock Forces a Complete Residue System',
+        math: [
+          '\\Phi_p(X) \\mid R(X) \\text{ and } \\deg R \\le p - 1 = \\deg \\Phi_p \\iff R(X) = k\\,\\Phi_p(X) = \\sum_{r=0}^{p-1} k X^r \\; (k \\in \\mathbb{Z})',
+          'p = \\sum_{r=0}^{p-1} c_r = pk \\implies k = 1 \\iff c_0 = c_1 = \\dots = c_{p-1} = 1',
+        ],
+        note: 'Since $\\Phi_p$ is monic of degree $p - 1$, $\\Phi_p \\mid R$ holds iff $R = k\\,\\Phi_p$ for an integer $k$, forcing all multiplicities $c_r = k$. Summing gives $pk = p$, so $k = 1$ iff $\\{a_0, \\dots, a_{p-1}\\}$ covers every residue mod $p$ once. By irreducibility of $\\Phi_p$ (Thm 10.16), this is also equivalent to $\\sum_{i=0}^{p-1} \\zeta_p^{a_i} = 0$.',
+        isKeyManipulation: true,
+        tag: 'thm-10.24-crs',
+        chips: [{ text: 'Φₚ | ∑Xᵃⁱ ⇔ {aᵢ} is CRS mod p', tone: 'gold' }],
+      },
+    ],
+    takeaway:
+      'Use $f \\mid (X^p - X)$ to test exact splitting in $\\mathbb{F}_p[X]$ algebraically (such as $X^d - 1 \\mid X^p - X$ when $d \\mid (p - 1)$), deploy $1 - (X - a)^{p-1}$ to build finite-field indicators (used in Chevalley–Warning), and apply $\\Phi_p(X) \\mid \\sum_{i=0}^{p-1} X^{a_i}$ to convert vanishing prime root-of-unity sums into complete residue systems.',
+    pitfall:
+      'Two subtle traps: (1) $f(X) \\mid (X^p - X)$ requires distinct roots in $\\mathbb{F}_p$, so a polynomial with repeated roots such as $(X - 1)^2$ splits over $\\mathbb{F}_p$ yet does not divide $X^p - X$; (2) for composite $n$, $\\Phi_n(X) \\mid \\sum_{i=0}^{n-1} X^{a_i}$ does not force $\\{a_i\\}$ to be a complete residue system mod $n$ (for $n = 6$, $\\Phi_6(X) = X^2 - X + 1$ divides $2 + 2X^2 + 2X^4$ even though $\\{0, 2, 4, 0, 2, 4\\}$ misses every odd residue).',
+    relations: [
+      { kind: 'requires', target: '10/thm-10.7' },
+      { kind: 'requires', target: '10/thm-10.8' },
+      { kind: 'requires', target: '5/lem-5.14' },
+      { kind: 'requires', target: '10/thm-10.16' },
+    ],
+  },
+  {
     id: 'def-10.17',
     chapter: 10,
     badge: 'Def 10.17',
@@ -1335,273 +1602,6 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       { kind: 'requires', target: '10/def-10.17' },
       { kind: 'requires', target: '10/lem-10.14' },
       { kind: 'requires', target: '10/thm-10.18' },
-    ],
-  },
-  {
-    id: 'lem-10.20',
-    chapter: 10,
-    badge: 'Lem 10.20',
-    title: 'The Polynomial Exponent GCD Trick: Xᵃ − 1 and Xᵃ − Xᵇ',
-    kind: 'Lem',
-    stage: 'Thm',
-    mode: 'algebraic',
-    source: 'Chapter 10 · Core Lemma',
-    priority: 'essential',
-    page: 369,
-    statement:
-      '(a) For any integers $a, b \\ge 1$, there exist polynomials $U, V \\in \\mathbb{Z}[X]$ such that\n$$U(X)(X^a - 1) + V(X)(X^b - 1) = X^{\\gcd(a,b)} - 1.$$\nIn particular, $\\gcd_{\\mathbb{Q}[X]}(X^a - 1, X^b - 1) = X^{\\gcd(a,b)} - 1$.\n(b) Consequently, if $\\alpha^a = 1$ and $\\alpha^b = 1$, then $\\alpha^{\\gcd(a,b)} = 1$; and if $P \\in \\mathbb{Q}[X]$ divides both $X^a - X^b$ and $X^c - X^b$ ($a, c > b \\ge 0$), then $P \\mid X^b(X^{\\gcd(a-b, c-b)} - 1)$.',
-    keyIdea:
-      'Dividing $X^a - 1$ by $X^b - 1$ leaves the remainder $X^{a \\bmod b} - 1$ with an integer quotient, mirroring the integer Euclidean Algorithm step by step inside $\\mathbb{Z}[X]$.',
-    steps: [
-      {
-        label: '1. Polynomial Euclidean Step Mirrors Integer Euclid',
-        math: [
-          'a = qb + r \\; (0 \\le r < b) \\implies X^a - 1 = \\Bigl(X^r \\sum_{j=0}^{q-1} X^{jb}\\Bigr)(X^b - 1) + (X^r - 1)',
-        ],
-        note: 'Write $X^a - 1 = X^r(X^{qb} - 1) + (X^r - 1)$ and factor $X^{qb} - 1 = (X^b - 1)(1 + X^b + \\dots + X^{(q-1)b})$ with an integer polynomial quotient.',
-        isKeyManipulation: true,
-        tag: 'lem-10.20-step',
-        chips: [{ text: 'Remainder = Xʳ − 1', tone: 'blue' }],
-      },
-      {
-        label: '2. Back-Substitute to Integer Bézout Identity',
-        math: [
-          'U(X)(X^a - 1) + V(X)(X^b - 1) = X^{\\gcd(a,b)} - 1, \\qquad U, V \\in \\mathbb{Z}[X]',
-        ],
-        note: 'Iterating the division step on the exponent pair $(a, b) \\mapsto (b, r)$ terminates at $(g, 0)$ where $g := \\gcd(a, b)$; unwinding the quotients produces explicit $U, V \\in \\mathbb{Z}[X]$ with $U(X)(X^a - 1) + V(X)(X^b - 1) = X^g - 1$. Since $g \\mid a$ and $g \\mid b$, $X^g - 1$ also divides both $X^a - 1$ and $X^b - 1$ in $\\mathbb{Z}[X]$, proving $\\gcd_{\\mathbb{Q}[X]}(X^a - 1, X^b - 1) = X^g - 1$.',
-        isKeyManipulation: true,
-        tag: 'lem-10.20-bez',
-        chips: [{ text: '$\\gcd(X^a - 1, X^b - 1) = X^{\\gcd(a,b)} - 1$', tone: 'green' }],
-      },
-      {
-        label: '3. Root & Shifted-Power Consequences',
-        math: [
-          'X^a - X^b = X^b(X^{a-b} - 1), \\qquad X^c - X^b = X^b(X^{c-b} - 1)',
-        ],
-        note: 'Evaluating at $\\alpha$ with $\\alpha^a = \\alpha^b = 1$ gives $\\alpha^{\\gcd(a,b)} = 1$. Multiplying the Bézout identity for $(a - b, c - b)$ by $X^b$ yields $P \\mid X^b(X^{\\gcd(a-b,c-b)} - 1)$.',
-        tag: 'lem-10.20-shift',
-        chips: [{ text: 'Factor out Xᵇ first', tone: 'gold' }],
-      },
-    ],
-    takeaway:
-      'Whenever two sparse polynomial conditions link powers $X^a \\equiv X^b$ and $X^c \\equiv X^b$, factor out $X^b$ and collapse the exponent differences to $\\gcd(a - b, c - b)$.',
-    pitfall:
-      'Do not apply $\\gcd(X^a - 1, X^b - 1) = X^{\\gcd(a,b)} - 1$ directly to $X^a + 1$ and $X^b + 1$. With plus signs, $\\gcd(X^a + 1, X^b + 1)$ equals $X^{\\gcd(a,b)} + 1$ only when $v_2(a) = v_2(b)$; whenever $v_2(a) \\neq v_2(b)$ (such as $X^2 + 1$ and $X^4 + 1$), the polynomial GCD is $1$.',
-    relations: [
-      { kind: 'requires', target: '10/thm-10.2' },
-    ],
-  },
-  {
-    id: 'thm-10.22',
-    chapter: 10,
-    badge: 'Thm 10.22',
-    title: 'Constructing n Consecutive k-th-Power-Divisible Integers',
-    kind: 'Thm',
-    stage: 'Thm',
-    mode: 'algebraic',
-    source: 'Chapter 10 · Core Theorem',
-    priority: 'essential',
-    page: 370,
-    bookFigure: 'Fig 10.5 · Wishful Thinking Architecture: CRT Block + Dirichlet Prime Anchor',
-    statement:
-      'For any integers $n \\ge 1$ and $k \\ge 2$, there exist infinitely many positive integers $x$ such that every one of the $n$ consecutive integers $x + 1, x + 2, \\dots, x + n$ is divisible by the $k$-th power of a prime (in particular, all $n$ consecutive integers are composite and non-$k$-th-power-free).',
-    keyIdea:
-      'Assign $n$ distinct primes $p_1, \\dots, p_n$ to the $n$ offsets $1, \\dots, n$, solve the pairwise-coprime CRT system $x \\equiv -i \\pmod{p_i^k}$, and lift $x > M$ so every $x + i$ strictly exceeds $p_i^k$.',
-    steps: [
-      {
-        label: '1. Allocate Distinct Prime Powers',
-        math: [
-          'p_1 < p_2 < \\dots < p_n \\text{ distinct primes} \\implies \\gcd(p_i^k, p_j^k) = 1 \\; (i \\neq j)',
-        ],
-        note: 'Choose any $n$ distinct primes (for instance the first $n$ primes $2, 3, 5, \\dots, p_n$); their $k$-th powers share no prime factors and are pairwise coprime.',
-        tag: 'thm-10.22-primes',
-        chips: [{ text: 'n distinct primes pᵢ', tone: 'blue' }],
-      },
-      {
-        label: '2. Solve Simultaneous CRT Congruences',
-        math: [
-          'x \\equiv -i \\pmod{p_i^k} \\quad (1 \\le i \\le n) \\implies x \\equiv x_0 \\pmod{M}, \\quad M := \\prod_{i=1}^n p_i^k',
-        ],
-        note: 'By the Chinese Remainder Theorem, there is a unique residue $x_0 \\bmod M$ satisfying all $n$ congruences simultaneously, giving infinitely many solutions $x = x_0 + tM$ ($t \\ge 1$).',
-        isKeyManipulation: true,
-        tag: 'thm-10.22-crt',
-        chips: [{ text: 'pᵢᵏ | (x + i) for all i', tone: 'green' }],
-      },
-      {
-        label: '3. Lift Above M to Guarantee Strict Compositeness',
-        math: [
-          'x = x_0 + tM > M \\implies x + i > p_i^k \\ge 4 \\implies x + i \\text{ composite and } p_i^k \\mid (x + i)',
-        ],
-        note: 'Choosing $t \\ge 1$ ensures $x + i$ is positive and strictly larger than $p_i^k$ (and since $k \\ge 2$, every positive multiple of $p_i^k$ is already composite).',
-        tag: 'thm-10.22-lift',
-        chips: [{ text: 'Infinitely many x = x₀ + tM', tone: 'violet' }],
-      },
-      {
-        label: '4. Concrete Numerical Check (n = 3, k = 2)',
-        math: [
-          'x \\equiv -1 \\pmod{4}, \\; -2 \\pmod{9}, \\; -3 \\pmod{25} \\implies x \\equiv 547 \\pmod{900}',
-          '548 = 2^2 \\cdot 137, \\qquad 549 = 3^2 \\cdot 61, \\qquad 550 = 5^2 \\cdot 22',
-        ],
-        note: 'Using $p_1 = 2, p_2 = 3, p_3 = 5$ produces the consecutive triple $(548, 549, 550)$, visibly divisible by $2^2$, $3^2$, and $5^2$ respectively.',
-        tag: 'thm-10.22-ex',
-        chips: [{ text: '548, 549, 550 verified', tone: 'gold' }],
-      },
-    ],
-    takeaway:
-      'Whenever a construction asks for $n$ consecutive integers to satisfy $n$ independent divisibility conditions, assign disjoint prime pools to the offsets $x + 1, \\dots, x + n$ and solve the resulting CRT system.',
-    pitfall:
-      'Never reuse a prime $p$ across two offsets $x + i$ and $x + j$ in the CRT system, and do not assume $n! + 2, \\dots, n! + n$ gives prime $k$-th power divisibility: reusing $p$ breaks pairwise coprimality of the moduli, while $n! + j$ only ensures a factor $j$ rather than $p_j^k$.',
-    relations: [
-      { kind: 'requires', target: '4/thm-4.7' },
-      { kind: 'motivates', target: '10/l3.2' },
-      { kind: 'motivates', target: '10/l3.3' },
-      { kind: 'motivates', target: '10/l3.5' },
-    ],
-  },
-  {
-    id: 'thm-10.23',
-    chapter: 10,
-    badge: 'Thm 10.23',
-    title: "Polynomial GCD & Bézout's Identity in ℚ[X] (Integer Resultant Bound)",
-    kind: 'Thm',
-    stage: 'Thm',
-    mode: 'algebraic',
-    source: 'MONT §7.1 Lem 7.1.1–7.1.3 (Polynomial Bézout)',
-    priority: 'essential',
-    statement:
-      'Let $F, G \\in \\mathbb{Q}[X]$ be polynomials not both zero.\n(a) **Polynomial GCD & Bézout in $\\mathbb{Q}[X]$:** The Euclidean Algorithm in $\\mathbb{Q}[X]$ produces a unique monic greatest common divisor $D = \\gcd(F, G) \\in \\mathbb{Q}[X]$ together with polynomials $A, B \\in \\mathbb{Q}[X]$ such that\n$$A(X)F(X) + B(X)G(X) = D(X).$$\n(b) **Integer Resultant Bound:** If $F, G \\in \\mathbb{Z}[X]$ share no common complex root (equivalently $D = 1$), clearing denominators yields polynomials $A_0, B_0 \\in \\mathbb{Z}[X]$ and a positive integer constant $C \\in \\mathbb{Z}_{>0}$ such that $A_0(X)F(X) + B_0(X)G(X) = C$. Consequently, $\\gcd(F(n), G(n)) \\mid C$ for all $n \\in \\mathbb{Z}$.',
-    keyIdea:
-      'Because $\\mathbb{Q}[X]$ admits Euclidean division with strictly dropping degrees, Euclid’s Algorithm constructs $AF + BG = D$ just as in $\\mathbb{Z}$; when $F, G \\in \\mathbb{Z}[X]$ share no complex root ($D = 1$), clearing denominators yields $A_0 F + B_0 G = C \\in \\mathbb{Z}_{>0}$, restricting $\\gcd(F(n), G(n))$ to divisors of $C$ for every $n$.',
-    whyItWorks:
-      'In $\\mathbb{Z}$, Euclid’s Algorithm shrinks positive remainders until the last nonzero remainder exposes $\\gcd(a, b)$ as $ax + by$. Over $\\mathbb{Q}[X]$, degree plays the same role as magnitude: repeated division lowers the remainder degree until the monic GCD appears, and clearing rational denominators turns $AF + BG = 1$ into a fixed integer constant $C$ divisible by $\\gcd(F(n), G(n))$ uniformly across all $n \\in \\mathbb{Z}$.',
-    steps: [
-      {
-        label: '1. Euclidean Algorithm in ℚ[X] and Monic Normalization',
-        math: [
-          'R_0 := F,\\; R_1 := G; \\qquad R_{k-1} = Q_k R_k + R_{k+1} \\quad (\\deg R_{k+1} < \\deg R_k)',
-          'R_{m+1} = 0 \\implies D(X) := \\frac{1}{\\operatorname{lc}(R_m)} R_m(X) \\in \\mathbb{Q}[X] \\text{ monic}',
-        ],
-        note: 'Applying Theorem 10.2 repeatedly in the field polynomial ring $\\mathbb{Q}[X]$ produces a strictly decreasing sequence of nonnegative degrees $\\deg R_1 > \\deg R_2 > \\dots \\ge 0$, which must terminate at some $R_{m+1} = 0$. Dividing the last nonzero remainder $R_m$ by its leading coefficient gives a monic polynomial $D \\in \\mathbb{Q}[X]$.',
-        tag: 'thm-10.23-euclid',
-        chips: [{ text: 'Strictly dropping deg terminates', tone: 'blue' }],
-      },
-      {
-        label: '2. Back-Substitution Proves Polynomial Bézout AF + BG = D',
-        math: [
-          'R_{k+1} = R_{k-1} - Q_k R_k \\implies \\exists\\, A, B \\in \\mathbb{Q}[X]:\\; A(X)F(X) + B(X)G(X) = D(X)',
-          'H \\mid F \\text{ and } H \\mid G \\implies H \\mid (AF + BG) = D',
-        ],
-        note: 'By induction on $k$, every remainder $R_k$ is a $\\mathbb{Q}[X]$-linear combination of $F$ and $G$, and walking back up the division chain shows $D \\mid R_k$ for all $k$, so $D \\mid F$ and $D \\mid G$. Any other common divisor $H$ divides $AF + BG = D$, establishing uniqueness of monic $D = \\gcd(F, G)$.',
-        isKeyManipulation: true,
-        tag: 'thm-10.23-bezout',
-        chips: [{ text: 'AF + BG = D in ℚ[X]', tone: 'green' }],
-      },
-      {
-        label: '3. No Common Complex Root Forces D = 1 and Clears Denominators',
-        math: [
-          'F, G \\text{ share no root in } \\mathbb{C} \\iff \\deg D = 0 \\iff D = 1',
-          'C := \\operatorname{lcm}(\\text{denominators of } A, B) \\in \\mathbb{Z}_{>0} \\implies A_0(X)F(X) + B_0(X)G(X) = C \\quad (A_0, B_0 \\in \\mathbb{Z}[X])',
-        ],
-        note: 'If $\\deg D \\ge 1$, the Fundamental Theorem of Algebra supplies a complex root $\\alpha$ of $D$, which is a common root of $F$ and $G$; conversely any common root vanishes at $AF + BG = D$. When $D = 1$, multiplying $AF + BG = 1$ by the positive LCM $C$ of all denominators in $A, B$ gives integer polynomials $A_0 = CA$ and $B_0 = CB$ with $A_0 F + B_0 G = C$.',
-        isKeyManipulation: true,
-        tag: 'thm-10.23-clear',
-        chips: [{ text: 'A₀F + B₀G = C ∈ ℤ>0', tone: 'violet' }],
-      },
-      {
-        label: '4. Uniform Integer GCD Bound and Concrete Verification',
-        math: [
-          'd \\mid F(n) \\text{ and } d \\mid G(n) \\implies d \\mid \\bigl(A_0(n)F(n) + B_0(n)G(n)\\bigr) = C \\implies \\gcd(F(n), G(n)) \\mid C',
-          '(1 - 2X - X^2)(X^2 + 1) + (X + 2)(X^3 + 2) = 5 \\implies \\gcd(n^2 + 1,\\, n^3 + 2) \\mid 5 \\quad (\\forall\\, n \\in \\mathbb{Z})',
-        ],
-        note: 'Evaluating $A_0 F + B_0 G = C$ at any integer $n$ forces $\\gcd(F(n), G(n)) \\mid C$ uniformly. For $F(X) = X^2 + 1$ and $G(X) = X^3 + 2$, Euclidean back-substitution yields $(1 - 2X - X^2)(X^2 + 1) + (X + 2)(X^3 + 2) = 5$, proving $\\gcd(n^2 + 1, n^3 + 2) \\mid 5$ for all $n$ (attained at $n = 2$, where $\\gcd(5, 10) = 5$).',
-        isKeyManipulation: true,
-        tag: 'thm-10.23-bound',
-        chips: [
-          { text: 'gcd(F(n), G(n)) | C ∀n', tone: 'gold' },
-          { text: 'gcd(n²+1, n³+2) | 5', tone: 'blue' },
-        ],
-      },
-    ],
-    takeaway:
-      'When two integer polynomials $F, G \\in \\mathbb{Z}[X]$ share no complex root, polynomial Bézout produces a single constant $C \\in \\mathbb{Z}_{>0}$ with $\\gcd(F(n), G(n)) \\mid C$ for all $n \\in \\mathbb{Z}$, reducing variable GCD questions to a finite divisor check.',
-    pitfall:
-      'Polynomial Bézout $A(X)F(X) + B(X)G(X) = 1$ holds in $\\mathbb{Q}[X]$, not necessarily with $C = 1$ in $\\mathbb{Z}[X]$: for coprime $F(X) = X^2 + 1$ and $G(X) = X^3 + 2$, we only obtain $A_0 F + B_0 G = 5$ in $\\mathbb{Z}[X]$ (indeed $5 \\mid F(2)$ and $5 \\mid G(2)$ rules out $C = 1$). Also note that $A_0 F + B_0 G = C$ implies divisibility $\\gcd(F(n), G(n)) \\mid C$, not equality.',
-    relations: [
-      { kind: 'requires', target: '10/thm-10.2' },
-      { kind: 'generalizes', target: '1/thm-1.7' },
-      { kind: 'generalizes', target: '1/lem-1.9' },
-    ],
-  },
-  {
-    id: 'thm-10.24',
-    chapter: 10,
-    badge: 'Thm 10.24',
-    title: 'Exact Splitting, Indicator Polynomials in 𝔽ₚ[X] & Residue-Exponent Divisibility',
-    kind: 'Thm',
-    stage: 'Thm',
-    mode: 'algebraic',
-    source: 'MONT §5.9 Thm 5.9.5, §9.4 Ex 9.4.11 & Lem 1.12.1',
-    priority: 'essential',
-    statement:
-      'Let $p$ be a prime.\n(a) **Exact Splitting Criterion:** A nonzero polynomial $f \\in \\mathbb{F}_p[X]$ has $\\deg f$ pairwise distinct roots in $\\mathbb{F}_p$ if and only if $f(X) \\mid (X^p - X)$ in $\\mathbb{F}_p[X]$.\n(b) **Indicator Basis in $\\mathbb{F}_p[X]$:** For each $a \\in \\mathbb{F}_p$, $\\varepsilon_a(X) := 1 - (X - a)^{p-1}$ equals $1$ at $X = a$ and $0$ on $\\mathbb{F}_p \\setminus \\{a\\}$. Hence every function $h : \\mathbb{F}_p \\to \\mathbb{F}_p$ is represented uniquely by a polynomial of degree $\\le p - 1$:\n$$H(X) = \\sum_{a \\in \\mathbb{F}_p} h(a)\\,\\varepsilon_a(X).$$\n(c) **Residue-Exponent Divisibility:** For nonnegative integers $a_0, \\dots, a_{p-1}$, $\\Phi_p(X) \\mid \\sum_{i=0}^{p-1} X^{a_i}$ in $\\mathbb{Z}[X]$ if and only if $\\{a_0, \\dots, a_{p-1}\\}$ is a complete residue system modulo $p$.',
-    keyIdea:
-      'Three consequences of $X^p - X = \\prod_{a \\in \\mathbb{F}_p}(X - a)$ and $\\Phi_p(X) \\mid (X^p - 1)$: exact splitting is divisibility into the squarefree product $X^p - X$; Fermat’s Little Theorem turns $1 - (X - a)^{p-1}$ into a Kronecker delta basis; and reducing exponents mod $p$ compresses $\\sum X^{a_i} \\bmod \\Phi_p(X)$ to a degree-$\\le p - 1$ multiple of $\\Phi_p$.',
-    whyItWorks:
-      'Over $\\mathbb{F}_p$, the single polynomial $X^p - X$ holds every element of the field as a simple root, turning root-splitting over $\\mathbb{F}_p$ into the algebraic divisibility condition $f \\mid (X^p - X)$ without computing any roots. Similarly, because $\\Phi_p(X) = 1 + X + \\dots + X^{p-1}$ is monic of degree $p - 1$, a sum of $p$ monomials $X^{a_i}$ can be a multiple of $\\Phi_p$ only if every residue $0, 1, \\dots, p - 1$ occurs with multiplicity $1$.',
-    steps: [
-      {
-        label: '1. Exact Splitting Criterion via Root Counting on Xᵖ − X',
-        math: [
-          'X^p - X = \\prod_{a \\in \\mathbb{F}_p}(X - a) \\text{ in } \\mathbb{F}_p[X]',
-          'f \\mid (X^p - X) \\implies X^p - X = fg \\implies p = \\#\\text{roots}(fg) \\le \\#\\text{roots}(f) + \\#\\text{roots}(g) \\le \\deg f + \\deg g = p',
-        ],
-        note: 'If $f$ has $\\deg f$ distinct roots $r_1, \\dots, r_d \\in \\mathbb{F}_p$, then $f = c\\prod(X - r_i)$ divides $\\prod_{a \\in \\mathbb{F}_p}(X - a) = X^p - X$. Conversely, if $X^p - X = fg$, Theorem 10.7 bounds the roots of $f$ and $g$ by $\\deg f$ and $\\deg g$, yet their sum must cover all $p$ elements of $\\mathbb{F}_p$, forcing $\\#\\text{roots}(f) = \\deg f$.',
-        isKeyManipulation: true,
-        tag: 'thm-10.24-split',
-        chips: [{ text: 'deg f distinct roots ⇔ f | (Xᵖ − X)', tone: 'blue' }],
-      },
-      {
-        label: '2. Indicator Basis εₐ(X) = 1 − (X − a)ᵖ⁻¹ and Unique Interpolation',
-        math: [
-          '\\varepsilon_a(a) = 1 - 0^{p-1} = 1, \\qquad x \\neq a \\implies (x - a)^{p-1} = 1 \\implies \\varepsilon_a(x) = 0',
-          'H(X) := \\sum_{a \\in \\mathbb{F}_p} h(a)\\,\\varepsilon_a(X) \\implies \\deg H \\le p - 1 \\text{ and } H(x) = h(x) \\; (\\forall\\, x \\in \\mathbb{F}_p)',
-        ],
-        note: 'By Fermat’s Little Theorem, $(x - a)^{p-1} = 1$ for every $x \\neq a$ in $\\mathbb{F}_p$, making $\\varepsilon_a$ an exact point indicator of degree $p - 1$ (agreeing with the Lagrange basis polynomial of Theorem 10.10, since $\\prod_{b \\neq a}(a - b) = (p-1)! \\equiv -1 \\pmod{p}$). Uniqueness of $H$ with $\\deg H \\le p - 1$ follows directly from Theorem 10.8(c).',
-        isKeyManipulation: true,
-        tag: 'thm-10.24-ind',
-        chips: [{ text: 'εₐ(X) = 1 − (X − a)ᵖ⁻¹', tone: 'green' }],
-      },
-      {
-        label: '3. Reduce Exponents Modulo p Against Xᵖ − 1 and Φₚ(X)',
-        math: [
-          'a_i = p q_i + r_i \\; (0 \\le r_i < p) \\implies X^{a_i} - X^{r_i} = X^{r_i}(X^{p q_i} - 1) \\equiv 0 \\pmod{\\Phi_p(X)}',
-          '\\sum_{i=0}^{p-1} X^{a_i} \\equiv R(X) := \\sum_{r=0}^{p-1} c_r X^r \\pmod{\\Phi_p(X)}, \\qquad c_r \\ge 0,\\; \\sum_{r=0}^{p-1} c_r = p',
-        ],
-        note: 'Because $\\Phi_p(X) \\mid (X^p - 1)$ and $(X^p - 1) \\mid (X^{pq_i} - 1)$ in $\\mathbb{Z}[X]$, reducing every exponent $a_i$ to its remainder $r_i \\in \\{0, \\dots, p - 1\\}$ leaves the residue class modulo $\\Phi_p(X)$ unchanged, producing a polynomial $R(X)$ of degree $\\le p - 1$ whose coefficients $c_r$ count each residue mod $p$.',
-        tag: 'thm-10.24-red',
-        chips: [{ text: 'Reduce exponents aᵢ mod p', tone: 'violet' }],
-      },
-      {
-        label: '4. Constant-Multiple Lock Forces a Complete Residue System',
-        math: [
-          '\\Phi_p(X) \\mid R(X) \\text{ and } \\deg R \\le p - 1 = \\deg \\Phi_p \\iff R(X) = k\\,\\Phi_p(X) = \\sum_{r=0}^{p-1} k X^r \\; (k \\in \\mathbb{Z})',
-          'p = \\sum_{r=0}^{p-1} c_r = pk \\implies k = 1 \\iff c_0 = c_1 = \\dots = c_{p-1} = 1',
-        ],
-        note: 'Since $\\Phi_p$ is monic of degree $p - 1$, $\\Phi_p \\mid R$ holds iff $R = k\\,\\Phi_p$ for an integer $k$, forcing all multiplicities $c_r = k$. Summing gives $pk = p$, so $k = 1$ iff $\\{a_0, \\dots, a_{p-1}\\}$ covers every residue mod $p$ once. By irreducibility of $\\Phi_p$ (Thm 10.16), this is also equivalent to $\\sum_{i=0}^{p-1} \\zeta_p^{a_i} = 0$.',
-        isKeyManipulation: true,
-        tag: 'thm-10.24-crs',
-        chips: [{ text: 'Φₚ | ∑Xᵃⁱ ⇔ {aᵢ} is CRS mod p', tone: 'gold' }],
-      },
-    ],
-    takeaway:
-      'Use $f \\mid (X^p - X)$ to test exact splitting in $\\mathbb{F}_p[X]$ algebraically (such as $X^d - 1 \\mid X^p - X$ when $d \\mid (p - 1)$), deploy $1 - (X - a)^{p-1}$ to build finite-field indicators (used in Chevalley–Warning), and apply $\\Phi_p(X) \\mid \\sum_{i=0}^{p-1} X^{a_i}$ to convert vanishing prime root-of-unity sums into complete residue systems.',
-    pitfall:
-      'Two subtle traps: (1) $f(X) \\mid (X^p - X)$ requires distinct roots in $\\mathbb{F}_p$, so a polynomial with repeated roots such as $(X - 1)^2$ splits over $\\mathbb{F}_p$ yet does not divide $X^p - X$; (2) for composite $n$, $\\Phi_n(X) \\mid \\sum_{i=0}^{n-1} X^{a_i}$ does not force $\\{a_i\\}$ to be a complete residue system mod $n$ (for $n = 6$, $\\Phi_6(X) = X^2 - X + 1$ divides $2 + 2X^2 + 2X^4$ even though $\\{0, 2, 4, 0, 2, 4\\}$ misses every odd residue).',
-    relations: [
-      { kind: 'requires', target: '10/thm-10.7' },
-      { kind: 'requires', target: '10/thm-10.8' },
-      { kind: 'requires', target: '5/lem-5.14' },
-      { kind: 'requires', target: '10/thm-10.16' },
     ],
   },
   {

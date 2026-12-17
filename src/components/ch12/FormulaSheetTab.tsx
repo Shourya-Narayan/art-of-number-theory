@@ -154,7 +154,7 @@ export const FormulaSheetTab = memo(function FormulaSheetTab({ onJumpTo }: Formu
                 className="rounded-xl border border-[var(--island-border)] bg-[var(--bg)]/80 p-3 space-y-2"
               >
                 <div className="flex items-start justify-between gap-2 flex-wrap">
-                  <div className="text-[13px] font-bold text-[var(--ink)] leading-snug">
+                  <div className="text-[14px] font-bold text-[var(--ink)] leading-snug">
                     <MathText text={row.concept} />
                   </div>
                   <div className="flex items-center gap-1 flex-wrap">
@@ -163,7 +163,7 @@ export const FormulaSheetTab = memo(function FormulaSheetTab({ onJumpTo }: Formu
                         key={`m-${ref.chapter}-${ref.targetId}`}
                         type="button"
                         onClick={() => onJumpTo(ref.chapter, ref.targetId)}
-                        className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-[10.5px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] cursor-pointer"
+                        className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-[11px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] cursor-pointer"
                       >
                         <span>{ref.label}</span>
                         <ExternalLink size={9} />
@@ -171,10 +171,10 @@ export const FormulaSheetTab = memo(function FormulaSheetTab({ onJumpTo }: Formu
                     ))}
                   </div>
                 </div>
-                <div className="text-[12.5px] text-[var(--ink)] leading-relaxed px-2.5 py-2 rounded-lg bg-[var(--chip-bg)] border border-[var(--chip-border)] overflow-x-auto">
+                <div className="text-[14px] text-[var(--ink)] leading-[1.65] px-2.5 py-2 rounded-lg bg-[var(--chip-bg)] border border-[var(--chip-border)] overflow-x-auto">
                   <MathText text={row.formula} />
                 </div>
-                <div className="text-[12px] text-[var(--muted)] leading-relaxed">
+                <div className="text-[13px] text-[var(--muted)] leading-relaxed">
                   <span className="font-bold text-[var(--gold)] mr-1">Note:</span>
                   <MathText text={row.traps} />
                 </div>

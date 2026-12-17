@@ -38,6 +38,12 @@ import {
   type StudyTargetRecommendation,
 } from '../engine/learningPath';
 import {
+  getChapterStudyGuidance,
+  getOrderedChapterItems,
+  groupChapterStudyArcs,
+  type StudyOrderMode,
+} from '../engine/studyArcs';
+import {
   assessPrerequisiteReadiness,
   buildMasteryIndex,
   summarizeChapterMastery,
@@ -129,6 +135,8 @@ export interface AtlasDrawerProps {
   searchInputRef: RefObject<HTMLInputElement | null>;
   learningSummaries?: Readonly<Record<ContentId, ItemLearningSummary>>;
   progressMap?: Readonly<Record<string, ManualProgressInput>>;
+  studyOrderMode?: StudyOrderMode;
+  onChangeStudyOrderMode?: (mode: StudyOrderMode) => void;
   activeSessionActive?: boolean;
   onStartGuidedSession?: (
     preset: GuidedSessionPreset,
@@ -153,6 +161,8 @@ export const AtlasDrawer = memo(function AtlasDrawer({
   searchInputRef,
   learningSummaries,
   progressMap,
+  studyOrderMode = 'arcs',
+  onChangeStudyOrderMode,
   activeSessionActive = false,
   onStartGuidedSession,
   onClose,
@@ -204,7 +214,11 @@ export const AtlasDrawer = memo(function AtlasDrawer({
     }
     const sourceItems = isGlobalSearch
       ? ALL_PROOF_ITEMS
-      : ITEMS_BY_CHAPTER[activeMeta.number] || [];
+      : getOrderedChapterItems(
+          activeMeta.number,
+          ITEMS_BY_CHAPTER[activeMeta.number] || [],
+          studyOrderMode
+        );
     return searchCatalogByConcept({
       items: sourceItems,
       query: deferredQuery,
@@ -218,6 +232,7 @@ export const AtlasDrawer = memo(function AtlasDrawer({
     open,
     isGlobalSearch,
     activeMeta.number,
+    studyOrderMode,
     deferredQuery,
     filterTag,
     searchBundle,
@@ -234,10 +249,14 @@ export const AtlasDrawer = memo(function AtlasDrawer({
   }, [searchResult]);
 
   const showLearningStages = !isGlobalSearch && filterTag === 'All' && activeMeta.number <= 11;
-  const learningStages = useMemo(
-    () => (showLearningStages ? groupChapterLearningPath(filtered) : []),
-    [showLearningStages, filtered]
-  );
+  const chapterGuidance = !isGlobalSearch ? getChapterStudyGuidance(activeMeta.number) : null;
+  const groupedSections = useMemo(() => {
+    if (!showLearningStages) return [];
+    if (studyOrderMode === 'arcs') {
+      return groupChapterStudyArcs(activeMeta.number, filtered);
+    }
+    return groupChapterLearningPath(filtered);
+  }, [showLearningStages, studyOrderMode, activeMeta.number, filtered]);
 
   const hasMasteryInputs = Boolean(learningSummaries || progressMap);
   const masteryById = useMemo(
@@ -372,11 +391,11 @@ export const AtlasDrawer = memo(function AtlasDrawer({
                 </span>
               ))}
           </div>
-          <div className="text-[12.5px] font-bold text-[var(--ink)] mt-0.5 truncate">
+          <div className="text-[13.5px] sm:text-[12.5px] font-bold text-[var(--ink)] mt-0.5 leading-snug line-clamp-2 sm:truncate">
             {item.title}
           </div>
           {item.source && (
-            <div className="text-[10.5px] text-[var(--muted)] mt-0.5 truncate">
+            <div className="text-[11.5px] sm:text-[10.5px] text-[var(--muted)] mt-0.5 truncate">
               {item.source}
             </div>
           )}
@@ -745,6 +764,70 @@ export const AtlasDrawer = memo(function AtlasDrawer({
 
       {/* Syllabus Item List (ZERO dead pills: every item is clickable!) */}
       <div className="drawer-scroll flex-1 p-3 space-y-2">
+        {chapterGuidance && (
+          <div
+            data-testid="atlas-study-track-tip"
+            className="rounded-xl border border-[var(--blue)]/30 bg-[var(--blue)]/8 px-2.5 py-2 mb-2 flex items-start justify-between gap-2 text-[11px]"
+          >
+            <div className="min-w-0">
+              <div className="font-bold text-[var(--ink)]">Suggested Study Order</div>
+              <p className="text-[10.5px] text-[var(--muted)] leading-snug mt-0.5">
+                {chapterGuidance.recommendedOrderNote}
+              </p>
+            </div>
+            {chapterGuidance.suggestedPrerequisiteChapter !== undefined && (
+              <button
+                type="button"
+                onClick={() => onSelectChapterTab(chapterGuidance.suggestedPrerequisiteChapter!)}
+                className={`shrink-0 px-2 py-1 rounded-lg border border-[var(--blue)]/35 bg-[var(--bg)] hover:border-[var(--accent)] text-[10.5px] font-bold text-[var(--blue)] transition cursor-pointer ${FOCUS_RING_CLASS}`}
+              >
+                {chapterGuidance.suggestedPrerequisiteLabel ??
+                  `Open Ch. ${chapterGuidance.suggestedPrerequisiteChapter}`}
+              </button>
+            )}
+          </div>
+        )}
+        {showLearningStages && (
+          <div
+            data-testid="atlas-order-toggle"
+            className="flex items-center justify-between gap-2 pb-1"
+          >
+            <span className="text-[10.5px] font-semibold text-[var(--muted)]">
+              {studyOrderMode === 'arcs'
+                ? 'Interleaved theory + practice'
+                : 'Classic textbook stages'}
+            </span>
+            <div
+              role="group"
+              aria-label="Chapter study order"
+              className="inline-flex items-center rounded-lg border border-[var(--chip-border)] bg-[var(--chip-bg)] p-0.5 text-[10.5px] font-bold"
+            >
+              {(
+                [
+                  { id: 'arcs', label: 'Study Arcs' },
+                  { id: 'book', label: 'Book Order' },
+                ] as const
+              ).map((opt) => {
+                const active = studyOrderMode === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onChangeStudyOrderMode?.(opt.id)}
+                    className={`px-2 py-0.5 rounded-md transition cursor-pointer ${FOCUS_RING_CLASS} ${
+                      active
+                        ? 'bg-[var(--accent)] text-white shadow-xs'
+                        : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
         {!isGlobalSearch &&
           filterTag === 'All' &&
           hasMasteryInputs &&
@@ -792,11 +875,11 @@ export const AtlasDrawer = memo(function AtlasDrawer({
                         <span className="text-[10.5px] font-bold text-[var(--accent)] tabular-nums">
                           Ch.{rec.item.chapter} · {rec.item.badge}
                         </span>
-                        <span className="text-[11.5px] font-bold text-[var(--ink)] truncate">
+                        <span className="text-[12.5px] sm:text-[11.5px] font-bold text-[var(--ink)] line-clamp-2 sm:truncate">
                           {rec.item.title}
                         </span>
                       </div>
-                      <div className="text-[10.5px] text-[var(--muted)] leading-snug break-words">
+                      <div className="text-[11.5px] sm:text-[10.5px] text-[var(--muted)] leading-snug break-words">
                         {rec.reason}
                       </div>
                     </button>
@@ -905,26 +988,37 @@ export const AtlasDrawer = memo(function AtlasDrawer({
           </div>
         ) : showLearningStages ? (
           <div className="space-y-4">
-            {learningStages.map((stage) => (
-              <div key={stage.id} className="space-y-2">
-                <div className="pb-1 border-b border-[var(--island-border)] flex items-baseline justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="text-[11px] font-bold uppercase tracking-wide text-[var(--ink)]">
-                      {stage.title}
+            {groupedSections.map((section) => {
+              const sectionMastered = masteryById
+                ? section.items.reduce(
+                    (acc, it) =>
+                      acc + (masteryById.get(getContentId(it))?.tier === 'mastered' ? 1 : 0),
+                    0
+                  )
+                : null;
+              return (
+                <div key={section.id} className="space-y-2">
+                  <div className="pb-1 border-b border-[var(--island-border)] flex items-baseline justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="text-[11.5px] sm:text-[11px] font-bold uppercase tracking-wide text-[var(--ink)]">
+                        {section.title}
+                      </div>
+                      <div className="text-[11.5px] sm:text-[10.5px] text-[var(--muted)] leading-snug">
+                        {section.subtitle}
+                      </div>
                     </div>
-                    <div className="text-[10.5px] text-[var(--muted)]">
-                      {stage.subtitle}
-                    </div>
+                    <span className="text-[10.5px] font-bold text-[var(--muted)] tabular-nums shrink-0">
+                      {sectionMastered !== null && sectionMastered > 0
+                        ? `${sectionMastered}/${section.items.length}`
+                        : section.items.length}
+                    </span>
                   </div>
-                  <span className="text-[10.5px] font-bold text-[var(--muted)] tabular-nums shrink-0">
-                    {stage.items.length}
-                  </span>
+                  <div className="space-y-2">
+                    {section.items.map(renderItemButton)}
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  {stage.items.map(renderItemButton)}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         ) : (
           filtered.map(renderItemButton)

@@ -1,4 +1,5 @@
 import type { InkColor, ThemeMode } from '../types/proof';
+import type { StudyOrderMode } from './studyArcs';
 
 export type FloatingIslandId =
   | 'nav'
@@ -330,6 +331,7 @@ export interface PersonalizationSettings {
   readingScale: number; // 0.85 .. 1.25
   mathScale: number; // 0.90 .. 1.35
   reducedMotion: boolean;
+  studyOrderMode: StudyOrderMode;
 }
 
 export const MIN_TOOLBAR_OPACITY = 0.25;
@@ -357,6 +359,7 @@ export const DEFAULT_PERSONALIZATION: PersonalizationSettings = {
   readingScale: 1.0,
   mathScale: 1.0,
   reducedMotion: false,
+  studyOrderMode: 'arcs',
 };
 
 function clampStep(value: number, min: number, max: number, fallback: number): number {
@@ -600,6 +603,10 @@ export function isValidInkColor(val: unknown): val is InkColor {
   return val === 'gold' || val === 'blue' || val === 'red' || val === 'green';
 }
 
+export function isValidStudyOrderMode(val: unknown): val is StudyOrderMode {
+  return val === 'arcs' || val === 'book';
+}
+
 export function getFontPreset(id: unknown): FontPreset {
   if (typeof id === 'string') {
     const found = FONT_PRESETS.find((f) => f.id === id);
@@ -681,6 +688,9 @@ export function sanitizePersonalization(raw: unknown): PersonalizationSettings {
       ? clampMathScale(obj.mathScale)
       : DEFAULT_PERSONALIZATION.mathScale;
   const reducedMotion = Boolean(obj.reducedMotion);
+  const studyOrderMode: StudyOrderMode = isValidStudyOrderMode(obj.studyOrderMode)
+    ? obj.studyOrderMode
+    : DEFAULT_PERSONALIZATION.studyOrderMode;
   // Note: islands are intentionally preserved even when movableToolbar is false
   // so disabling Movable Toolbars locks floating islands in place until Reset Layout is pressed.
   const islands = sanitizeIslands(obj.islands);
@@ -699,6 +709,7 @@ export function sanitizePersonalization(raw: unknown): PersonalizationSettings {
     readingScale,
     mathScale,
     reducedMotion,
+    studyOrderMode,
   };
 }
 

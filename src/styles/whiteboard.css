@@ -5,26 +5,45 @@
 }
 
 .katex-display {
-  margin: 0.35em 0 !important;
+  margin: 0.4em 0 !important;
+  max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  padding-bottom: 2px;
+  padding-bottom: 3px;
+  -webkit-overflow-scrolling: touch;
 }
 
 .math-display-block {
   display: block;
+  max-width: 100%;
   margin: 6px 0;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .math-display-line {
   display: block;
+  max-width: 100%;
   overflow-x: auto;
   padding: 2px 0;
+  -webkit-overflow-scrolling: touch;
 }
 
 .math-inline {
   display: inline;
+  overflow-wrap: break-word;
+}
+
+/* Allow long inline formulas to wrap cleanly between terms on narrow viewports
+   instead of clipping horizontally, while keeping fractions and roots intact. */
+.math-inline .katex {
+  white-space: normal;
+  word-break: normal;
+}
+
+.math-inline .katex .base {
+  display: inline-block;
+  max-width: 100%;
 }
 
 /* Clickable inline theorem / lemma / definition references inside MathText prose */
@@ -120,25 +139,25 @@
 
 @media (max-width: 979px) {
   .algebraic-viewport {
-    padding: calc(var(--toolbar-bottom) + 10px) 12px calc(174px + env(safe-area-inset-bottom, 0px));
+    padding: calc(var(--toolbar-bottom) + 10px) 12px calc(196px + env(safe-area-inset-bottom, 0px));
     scroll-padding-top: calc(var(--toolbar-bottom) + 14px);
-    scroll-padding-bottom: calc(174px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(196px + env(safe-area-inset-bottom, 0px));
   }
 
   .whiteboard-stage.dock-collapsed .algebraic-viewport {
-    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
-    scroll-padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
   }
 
   .algebraic-viewport.has-mode-toggle {
-    padding-top: calc(var(--toolbar-bottom) + 50px);
-    scroll-padding-top: calc(var(--toolbar-bottom) + 54px);
+    padding-top: calc(var(--toolbar-bottom) + 56px);
+    scroll-padding-top: calc(var(--toolbar-bottom) + 60px);
   }
 
   .algebraic-viewport.split-pane {
     width: calc(100vw - 20px);
     right: 10px;
-    top: calc(var(--toolbar-bottom) + 48px);
+    top: calc(var(--toolbar-bottom) + 54px);
     bottom: 172px;
     background: var(--drawer-bg);
     border-radius: 16px;
@@ -148,8 +167,32 @@
   }
 }
 
-/* Native Android Bottom Sheets for Drawers & Popovers on Phones */
+/* Native Android Bottom Sheets & Small-Screen Reading Comfort (<= 640px) */
 @media (max-width: 640px) {
+  .algebraic-viewport {
+    padding: calc(var(--toolbar-bottom) + 8px) 10px calc(210px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-top: calc(var(--toolbar-bottom) + 12px);
+    scroll-padding-bottom: calc(210px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .algebraic-viewport.has-mode-toggle {
+    padding-top: calc(var(--toolbar-bottom) + 60px);
+    scroll-padding-top: calc(var(--toolbar-bottom) + 64px);
+  }
+
+  .whiteboard-stage.dock-collapsed .algebraic-viewport {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .katex {
+    font-size: calc(1.01em * var(--math-scale, 1));
+  }
+
+  .katex-display > .katex {
+    white-space: nowrap;
+  }
+
   .mobile-bottom-sheet {
     top: auto !important;
     left: 0 !important;
@@ -157,7 +200,7 @@
     bottom: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
-    max-height: 82dvh !important;
+    max-height: 84dvh !important;
     border-radius: 20px 20px 0 0 !important;
     border-bottom: none !important;
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -190,5 +233,26 @@
   input[type="range"].sketch-range::-moz-range-thumb {
     width: 22px;
     height: 22px;
+  }
+}
+
+/* Keep fixed top-toolbar buttons compact on narrow phones so all controls fit cleanly on 1 row */
+@media (pointer: coarse) and (max-width: 719px) {
+  .top-toolbar .tool-btn {
+    min-height: 36px;
+    height: 36px;
+  }
+  .top-toolbar .tool-btn.icon-only {
+    width: 36px;
+  }
+}
+
+@media (pointer: coarse) and (max-width: 420px) {
+  .top-toolbar .tool-btn {
+    min-height: 34px;
+    height: 34px;
+  }
+  .top-toolbar .tool-btn.icon-only {
+    width: 34px;
   }
 }

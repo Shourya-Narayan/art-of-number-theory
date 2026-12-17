@@ -316,6 +316,74 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
   },
   {
+    id: 'thm-6.19',
+    chapter: 6,
+    badge: 'Thm 6.19',
+    title: "Euler's Odd Perfect Number Structure Theorem",
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'Burton Thm 11.7 · 104 NT Thm 1.52',
+    statement:
+      'If $n$ is an odd perfect number (that is, $n$ is odd and $\\sigma(n) = 2n$), then $n$ must have the canonical form $n = p^\\alpha m^2$, where $p$ is a prime not dividing $m$ (called Euler’s special prime) and both $p \\equiv 1 \\pmod{4}$ and $\\alpha \\equiv 1 \\pmod{4}$.',
+    keyIdea:
+      'Compute the exact $2$-adic valuation $v_2(\\sigma(n)) = v_2(2n) = 1$: since $\\sigma(q^e)$ is odd iff $e$ is even, exactly one prime-power factor $p^\\alpha \\parallel n$ has an odd exponent (with $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$), and reducing $\\sigma(p^\\alpha)$ modulo $4$ rules out both $p \\equiv 3 \\pmod{4}$ and $\\alpha \\equiv 3 \\pmod{4}$.',
+    whyItWorks:
+      'For an odd perfect number, $\\sigma(n) = 2n$ is divisible by $2$ but not by $4$. That single factor of $2$ must come from exactly one prime-power factor $\\sigma(p^\\alpha)$, forcing every other prime exponent to be even ($m^2$) and pinning both $p$ and $\\alpha$ to $1 \\pmod{4}$ so that $4$ does not divide $\\sigma(p^\\alpha)$.',
+    steps: [
+      {
+        label: '1. Pin the 2-Adic Valuation v₂(σ(n)) = 1',
+        math: [
+          'n = \\prod_{i=1}^r q_i^{e_i} \\text{ odd}, \\quad \\sigma(n) = 2n \\implies v_2(\\sigma(n)) = v_2(2n) = 1',
+          '\\sum_{i=1}^r v_2\\bigl(\\sigma(q_i^{e_i})\\bigr) = 1 \\implies \\exists!\\, p^\\alpha \\parallel n:\\; v_2(\\sigma(p^\\alpha)) = 1,\\; \\forall q_j \\ne p:\\; v_2(\\sigma(q_j^{e_j})) = 0',
+        ],
+        note: 'Because $n$ is odd, $2n$ has exact $2$-adic valuation $1$. By multiplicativity of $\\sigma$ (Thm 6.2), $v_2(\\sigma(n))$ sums $v_2(\\sigma(q_i^{e_i}))$ across all prime powers $q_i^{e_i} \\parallel n$, so exactly one factor $p^\\alpha$ satisfies $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$ while every other factor has $\\sigma(q_j^{e_j})$ odd.',
+        isKeyManipulation: true,
+        tag: 'v2-lock',
+        chips: [{ text: '$v_2(\\sigma(n)) = 1$', tone: 'blue', tag: 'v2-lock' }],
+      },
+      {
+        label: '2. Parity of σ(q^e) Forces n = p^α m²',
+        math: [
+          'q \\text{ odd} \\implies \\sigma(q^e) = 1 + q + q^2 + \\cdots + q^e \\equiv e + 1 \\pmod{2}',
+          '\\sigma(q_j^{e_j}) \\text{ odd} \\iff 2 \\mid e_j, \\qquad \\sigma(p^\\alpha) \\text{ even} \\iff 2 \\nmid \\alpha \\implies n = p^\\alpha m^2 \\; (p \\nmid m)',
+        ],
+        note: 'Every term $q^t$ of $\\sigma(q^e)$ is odd when $q$ is odd, so $\\sigma(q^e)$ has the parity of its term count $e + 1$. Hence every prime $q_j \\ne p$ appears to an even exponent $e_j$, forming a square $m^2$ coprime to $p$, while the lone special prime $p$ carries an odd exponent $\\alpha$.',
+        isKeyManipulation: true,
+        tag: 'odd-exp',
+        chips: [{ text: '$n = p^\\alpha m^2$ ($\\alpha$ odd)', tone: 'green', tag: 'odd-exp' }],
+      },
+      {
+        label: '3. Rule Out p ≡ 3 (mod 4) via (1 + p) Factorization',
+        math: [
+          '\\alpha = 2t + 1 \\implies \\sigma(p^\\alpha) = (1 + p)\\bigl(1 + p^2 + p^4 + \\cdots + p^{2t}\\bigr)',
+          'p \\equiv 3 \\pmod{4} \\implies 4 \\mid (1 + p) \\mid \\sigma(p^\\alpha) \\implies v_2(\\sigma(p^\\alpha)) \\ge 2 \\; (\\text{contradiction}) \\implies p \\equiv 1 \\pmod{4}',
+        ],
+        note: 'Because $\\alpha = 2t + 1$ is odd, grouping consecutive pairs of terms factors $(1 + p)$ out of $\\sigma(p^\\alpha)$. If $p \\equiv 3 \\pmod{4}$, then $4 \\mid (1 + p)$ implies $4 \\mid \\sigma(p^\\alpha)$, contradicting $v_2(\\sigma(p^\\alpha)) = 1$ from Step 1. Since $p$ is odd, $p \\equiv 1 \\pmod{4}$.',
+        tag: 'p-mod4',
+        chips: [{ text: '$p \\equiv 1 \\pmod{4}$', tone: 'gold', tag: 'p-mod4' }],
+      },
+      {
+        label: '4. Rule Out α ≡ 3 (mod 4) Modulo 4',
+        math: [
+          'p \\equiv 1 \\pmod{4} \\implies \\sigma(p^\\alpha) = \\sum_{j=0}^\\alpha p^j \\equiv \\sum_{j=0}^\\alpha 1 = \\alpha + 1 \\pmod{4}',
+          '\\sigma(p^\\alpha) \\equiv 2 \\pmod{4} \\implies \\alpha + 1 \\equiv 2 \\pmod{4} \\implies \\alpha \\equiv 1 \\pmod{4}',
+        ],
+        note: 'With $p \\equiv 1 \\pmod{4}$ established, every power $p^j$ is $1 \\pmod{4}$, so $\\sigma(p^\\alpha) \\equiv \\alpha + 1 \\pmod{4}$. Since Step 1 pinned $v_2(\\sigma(p^\\alpha)) = 1$ (equivalently $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$), we obtain $\\alpha + 1 \\equiv 2 \\pmod{4}$, forcing $\\alpha \\equiv 1 \\pmod{4}$ (and hence $n = p^\\alpha m^2 \\equiv 1 \\pmod{4}$).',
+        tag: 'alpha-mod4',
+        chips: [{ text: '$p \\equiv \\alpha \\equiv 1 \\pmod{4}$', tone: 'violet', tag: 'alpha-mod4' }],
+      },
+    ],
+    takeaway:
+      'Tracking $v_2(\\sigma(n)) = 1$ shows in four steps that any odd perfect number has the form $n = p^\\alpha m^2$ with $p \\equiv \\alpha \\equiv 1 \\pmod{4}$ (so $n \\equiv 1 \\pmod{4}$). The same $2$-adic valuation count on $\\sigma(q^e)$ applies to many equations of the form $\\sigma(n) = 2k$.',
+    pitfall:
+      'Euler’s theorem gives a necessary condition for odd perfect numbers, not a proof that any exist (the existence of odd perfect numbers remains open, and any example must exceed $10^{1500}$). Also note that $p \\equiv \\alpha \\equiv 1 \\pmod{4}$ applies only to the special prime $p$, not to primes dividing $m$.',
+    relations: [
+      { kind: 'requires', target: '6/thm-6.2' },
+      { kind: 'requires', target: '6/def-6.4' },
+    ],
+  },
+  {
     id: 'lem-6.6',
     chapter: 6,
     badge: 'Lem 6.6',
@@ -425,6 +493,78 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     relations: [
       { kind: 'requires', target: '6/def-6.4' },
       { kind: 'appliesTo', target: '6/l2.9' },
+    ],
+  },
+  {
+    id: 'thm-6.20',
+    chapter: 6,
+    badge: 'Thm 6.20',
+    title: "Mersenne & Fermat Prime Divisor Restrictions and Pepin's Test",
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'Burton Thm 11.5–11.6, 11.8, 11.10–11.11 · 104 NT Thm 1.50',
+    statement:
+      '(1) **Mersenne Divisor Restrictions**: If $p$ is an odd prime, every prime divisor $q \\mid M_p = 2^p - 1$ satisfies $q \\equiv 1 \\pmod{2p}$ and $q \\equiv \\pm 1 \\pmod{8}$. (2) **Fermat Divisor Restriction (Euler–Lucas)**: For every integer $n \\ge 2$, every prime divisor $p \\mid F_n = 2^{2^n} + 1$ satisfies $p \\equiv 1 \\pmod{2^{n+2}}$. (3) **Pepin’s Primality Test (1877)**: For every integer $n \\ge 1$, the Fermat number $F_n = 2^{2^n} + 1$ is prime if and only if $3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$.',
+    keyIdea:
+      'Pinning the exact multiplicative order of $2$ modulo any prime divisor gives $2p \\mid (q - 1)$ for $M_p$ and $2^{n+1} \\mid (p - 1)$ for $F_n$, while making $2$ a square modulo the divisor sharpens both by an extra factor of $2$; Pepin’s test then combines Proth-style order forcing ($\\Leftarrow$) with Quadratic Reciprocity for $3$ modulo $F_n \\equiv 5 \\pmod{12}$ ($\\Rightarrow$).',
+    whyItWorks:
+      'Powers of $2$ have tightly constrained multiplicative orders modulo prime factors of $2^p - 1$ or $2^{2^n} + 1$, severely limiting trial-division candidates (which makes finding $641 \\mid F_5$ straightforward). For Fermat numbers $F_n$ ($n \\ge 1$), $F_n - 1 = 2^{2^n}$ is a pure power of $2$ and $3$ is always a quadratic nonresidue when $F_n$ is prime, turning Euler’s Criterion into an exact primality test.',
+    steps: [
+      {
+        label: '1. Mersenne Divisor Constraints: q ≡ 1 (mod 2p) and q ≡ ±1 (mod 8)',
+        math: [
+          'q \\mid (2^p - 1) \\implies \\operatorname{ord}_q(2) = p \\mid (q - 1) \\text{ and } 2 \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2p}',
+          '\\bigl(2^{(p+1)/2}\\bigr)^2 = 2 \\cdot 2^p \\equiv 2 \\pmod{q} \\implies \\left(\\frac{2}{q}\\right) = 1 \\implies q \\equiv \\pm 1 \\pmod{8}',
+        ],
+        note: 'Because $p$ is an odd prime and $2 \\not\\equiv 1 \\pmod{q}$, $2^p \\equiv 1 \\pmod{q}$ fixes $\\operatorname{ord}_q(2) = p$, forcing $2p \\mid (q - 1)$ via FLT (Thm 5.1) and oddness of $q$. Moreover $(p + 1)/2 \\in \\mathbb{Z}$ exhibits $2$ as a square modulo $q$, forcing $q \\equiv \\pm 1 \\pmod{8}$ (see Lem 6.6).',
+        tag: 'mers-lock',
+        chips: [{ text: '$q \\equiv 1 \\pmod{2p},\\; \\pm 1 \\pmod{8}$', tone: 'blue', tag: 'mers-lock' }],
+      },
+      {
+        label: '2. Fermat Divisor Constraint: p ≡ 1 (mod 2^(n+2)) and Euler’s 641 | F₅',
+        math: [
+          'p \\mid F_n \\implies 2^{2^n} \\equiv -1 \\pmod{p} \\implies \\operatorname{ord}_p(2) = 2^{n+1} \\mid (p - 1) \\xrightarrow{n \\ge 2} 8 \\mid (p - 1) \\implies 2^{(p-1)/2} \\equiv 1 \\pmod{p} \\implies 2^{n+2} \\mid (p - 1)',
+          'n = 5:\\; 641 = 5 \\cdot 2^7 + 1 = 5^4 + 2^4 \\implies 5^4 \\cdot 2^{28} \\equiv (-1)^4 = 1 \\implies -2^{32} \\equiv 1 \\pmod{641} \\implies 641 \\mid F_5',
+        ],
+        note: 'For $n \\ge 2$, $\\operatorname{ord}_p(2) = 2^{n+1} \\ge 8$ gives $p \\equiv 1 \\pmod{8}$, so $2$ is a quadratic residue mod $p$ and Euler’s Criterion forces $2^{n+1} \\mid (p - 1)/2$, hence $p \\equiv 1 \\pmod{2^{n+2}}$ (Thm 6.7). For $F_5$ ($2^7 = 128$), candidates $k \\cdot 128 + 1$ skip composites $k = 1, 3, 4$ and $257 = F_3$ (coprime to $F_5$), reaching $k = 5 \\implies 641$, which divides $F_5$.',
+        isKeyManipulation: true,
+        tag: 'fermat-641',
+        chips: [
+          { text: '$p \\equiv 1 \\pmod{2^{n+2}}$ ($n \\ge 2$)', tone: 'gold', tag: 'fermat-641' },
+          { text: '$641 = 5 \\cdot 2^7 + 1 \\mid F_5$', tone: 'green', tag: 'fermat-641' },
+        ],
+      },
+      {
+        label: '3. Pepin’s Test Sufficiency (⇐): Order 2^(2^n) Forces Fₙ Prime',
+        math: [
+          '3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n},\\; p \\mid F_n \\implies 3^{2^{2^n - 1}} \\equiv -1 \\not\\equiv 1 \\pmod{p} \\text{ and } 3^{2^{2^n}} \\equiv 1 \\pmod{p}',
+          '\\implies \\operatorname{ord}_p(3) = 2^{2^n} = F_n - 1 \\mid (p - 1) \\implies p \\ge F_n \\implies F_n = p \\text{ is prime}',
+        ],
+        note: 'Suppose $3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$ and let $p$ be any prime divisor of $F_n$. Because $F_n - 1 = 2^{2^n}$ is a pure power of $2$, $3^{(F_n - 1)/2} \\equiv -1 \\not\\equiv 1 \\pmod{p}$ and $3^{F_n - 1} \\equiv 1 \\pmod{p}$ fix $\\operatorname{ord}_p(3) = 2^{2^n} = F_n - 1$. By Fermat’s Little Theorem, $(F_n - 1) \\mid (p - 1)$, forcing $p \\ge F_n$ and hence $F_n$ prime.',
+        isKeyManipulation: true,
+        tag: 'pepin-suff',
+        chips: [{ text: '$\\operatorname{ord}_p(3) = F_n - 1 \\implies F_n$ prime', tone: 'violet', tag: 'pepin-suff' }],
+      },
+      {
+        label: '4. Pepin’s Test Necessity (⇒): Quadratic Reciprocity Gives (3 / Fₙ) = −1',
+        math: [
+          'n \\ge 1 \\implies F_n = 2^{2^n} + 1 \\equiv 1 \\pmod{4}, \\qquad 2^{2^n} = 4^{2^{n-1}} \\equiv 1 \\pmod{3} \\implies F_n \\equiv 2 \\pmod{3}',
+          'F_n \\text{ prime} \\implies 3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) = \\left(\\frac{F_n}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1 \\pmod{F_n}',
+        ],
+        note: 'Conversely, when $F_n$ ($n \\ge 1$) is prime, $4 \\mid 2^{2^n}$ gives $F_n \\equiv 1 \\pmod{4}$ and $2^{2^n} = (2^2)^{2^{n-1}} \\equiv 1 \\pmod{3}$ gives $F_n \\equiv 2 \\pmod{3}$. By Quadratic Reciprocity (Thm 9.14) and Euler’s Criterion (Thm 9.12), $3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) = \\left(\\frac{F_n}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1 \\pmod{F_n}$.',
+        tag: 'pepin-nec',
+        chips: [{ text: '$F_n$ prime $\\iff 3^{(F_n-1)/2} \\equiv -1 \\pmod{F_n}$', tone: 'green', tag: 'pepin-nec' }],
+      },
+    ],
+    takeaway:
+      'Use $q \\equiv 1 \\pmod{2p}$ with $q \\equiv \\pm 1 \\pmod{8}$ to test factors of Mersenne numbers, $p \\equiv 1 \\pmod{2^{n+2}}$ to search for Fermat factors (such as $641 = 5 \\cdot 2^7 + 1$), and Pepin’s congruence $3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$ to test Fermat primality via $2^n - 1$ squarings.',
+    pitfall:
+      'Do not apply Pepin’s test at $n = 0$ ($F_0 = 3$ is prime yet $3^{(3 - 1)/2} = 3 \\equiv 0 \\not\\equiv -1 \\pmod{3}$ because $3 \\mid F_0$). Also check the index bounds: $p \\equiv 1 \\pmod{2^{n+2}}$ requires $n \\ge 2$, and $q \\equiv \\pm 1 \\pmod{8}$ for $M_p$ requires $p$ odd.',
+    relations: [
+      { kind: 'requires', target: '6/lem-6.6' },
+      { kind: 'requires', target: '6/thm-6.7' },
+      { kind: 'requires', target: '5/thm-5.1' },
     ],
   },
   {
@@ -1127,146 +1267,6 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     relations: [
       { kind: 'requires', target: '1/lem-1.9' },
       { kind: 'requires', target: '5/def-5.6' },
-    ],
-  },
-  {
-    id: 'thm-6.19',
-    chapter: 6,
-    badge: 'Thm 6.19',
-    title: "Euler's Odd Perfect Number Structure Theorem",
-    kind: 'Thm',
-    stage: 'Thm',
-    mode: 'algebraic',
-    source: 'Burton Thm 11.7 · 104 NT Thm 1.52',
-    statement:
-      'If $n$ is an odd perfect number (that is, $n$ is odd and $\\sigma(n) = 2n$), then $n$ must have the canonical form $n = p^\\alpha m^2$, where $p$ is a prime not dividing $m$ (called Euler’s special prime) and both $p \\equiv 1 \\pmod{4}$ and $\\alpha \\equiv 1 \\pmod{4}$.',
-    keyIdea:
-      'Compute the exact $2$-adic valuation $v_2(\\sigma(n)) = v_2(2n) = 1$: since $\\sigma(q^e)$ is odd iff $e$ is even, exactly one prime-power factor $p^\\alpha \\parallel n$ has an odd exponent (with $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$), and reducing $\\sigma(p^\\alpha)$ modulo $4$ rules out both $p \\equiv 3 \\pmod{4}$ and $\\alpha \\equiv 3 \\pmod{4}$.',
-    whyItWorks:
-      'For an odd perfect number, $\\sigma(n) = 2n$ is divisible by $2$ but not by $4$. That single factor of $2$ must come from exactly one prime-power factor $\\sigma(p^\\alpha)$, forcing every other prime exponent to be even ($m^2$) and pinning both $p$ and $\\alpha$ to $1 \\pmod{4}$ so that $4$ does not divide $\\sigma(p^\\alpha)$.',
-    steps: [
-      {
-        label: '1. Pin the 2-Adic Valuation v₂(σ(n)) = 1',
-        math: [
-          'n = \\prod_{i=1}^r q_i^{e_i} \\text{ odd}, \\quad \\sigma(n) = 2n \\implies v_2(\\sigma(n)) = v_2(2n) = 1',
-          '\\sum_{i=1}^r v_2\\bigl(\\sigma(q_i^{e_i})\\bigr) = 1 \\implies \\exists!\\, p^\\alpha \\parallel n:\\; v_2(\\sigma(p^\\alpha)) = 1,\\; \\forall q_j \\ne p:\\; v_2(\\sigma(q_j^{e_j})) = 0',
-        ],
-        note: 'Because $n$ is odd, $2n$ has exact $2$-adic valuation $1$. By multiplicativity of $\\sigma$ (Thm 6.2), $v_2(\\sigma(n))$ sums $v_2(\\sigma(q_i^{e_i}))$ across all prime powers $q_i^{e_i} \\parallel n$, so exactly one factor $p^\\alpha$ satisfies $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$ while every other factor has $\\sigma(q_j^{e_j})$ odd.',
-        isKeyManipulation: true,
-        tag: 'v2-lock',
-        chips: [{ text: '$v_2(\\sigma(n)) = 1$', tone: 'blue', tag: 'v2-lock' }],
-      },
-      {
-        label: '2. Parity of σ(q^e) Forces n = p^α m²',
-        math: [
-          'q \\text{ odd} \\implies \\sigma(q^e) = 1 + q + q^2 + \\cdots + q^e \\equiv e + 1 \\pmod{2}',
-          '\\sigma(q_j^{e_j}) \\text{ odd} \\iff 2 \\mid e_j, \\qquad \\sigma(p^\\alpha) \\text{ even} \\iff 2 \\nmid \\alpha \\implies n = p^\\alpha m^2 \\; (p \\nmid m)',
-        ],
-        note: 'Every term $q^t$ of $\\sigma(q^e)$ is odd when $q$ is odd, so $\\sigma(q^e)$ has the parity of its term count $e + 1$. Hence every prime $q_j \\ne p$ appears to an even exponent $e_j$, forming a square $m^2$ coprime to $p$, while the lone special prime $p$ carries an odd exponent $\\alpha$.',
-        isKeyManipulation: true,
-        tag: 'odd-exp',
-        chips: [{ text: '$n = p^\\alpha m^2$ ($\\alpha$ odd)', tone: 'green', tag: 'odd-exp' }],
-      },
-      {
-        label: '3. Rule Out p ≡ 3 (mod 4) via (1 + p) Factorization',
-        math: [
-          '\\alpha = 2t + 1 \\implies \\sigma(p^\\alpha) = (1 + p)\\bigl(1 + p^2 + p^4 + \\cdots + p^{2t}\\bigr)',
-          'p \\equiv 3 \\pmod{4} \\implies 4 \\mid (1 + p) \\mid \\sigma(p^\\alpha) \\implies v_2(\\sigma(p^\\alpha)) \\ge 2 \\; (\\text{contradiction}) \\implies p \\equiv 1 \\pmod{4}',
-        ],
-        note: 'Because $\\alpha = 2t + 1$ is odd, grouping consecutive pairs of terms factors $(1 + p)$ out of $\\sigma(p^\\alpha)$. If $p \\equiv 3 \\pmod{4}$, then $4 \\mid (1 + p)$ implies $4 \\mid \\sigma(p^\\alpha)$, contradicting $v_2(\\sigma(p^\\alpha)) = 1$ from Step 1. Since $p$ is odd, $p \\equiv 1 \\pmod{4}$.',
-        tag: 'p-mod4',
-        chips: [{ text: '$p \\equiv 1 \\pmod{4}$', tone: 'gold', tag: 'p-mod4' }],
-      },
-      {
-        label: '4. Rule Out α ≡ 3 (mod 4) Modulo 4',
-        math: [
-          'p \\equiv 1 \\pmod{4} \\implies \\sigma(p^\\alpha) = \\sum_{j=0}^\\alpha p^j \\equiv \\sum_{j=0}^\\alpha 1 = \\alpha + 1 \\pmod{4}',
-          '\\sigma(p^\\alpha) \\equiv 2 \\pmod{4} \\implies \\alpha + 1 \\equiv 2 \\pmod{4} \\implies \\alpha \\equiv 1 \\pmod{4}',
-        ],
-        note: 'With $p \\equiv 1 \\pmod{4}$ established, every power $p^j$ is $1 \\pmod{4}$, so $\\sigma(p^\\alpha) \\equiv \\alpha + 1 \\pmod{4}$. Since Step 1 pinned $v_2(\\sigma(p^\\alpha)) = 1$ (equivalently $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$), we obtain $\\alpha + 1 \\equiv 2 \\pmod{4}$, forcing $\\alpha \\equiv 1 \\pmod{4}$ (and hence $n = p^\\alpha m^2 \\equiv 1 \\pmod{4}$).',
-        tag: 'alpha-mod4',
-        chips: [{ text: '$p \\equiv \\alpha \\equiv 1 \\pmod{4}$', tone: 'violet', tag: 'alpha-mod4' }],
-      },
-    ],
-    takeaway:
-      'Tracking $v_2(\\sigma(n)) = 1$ shows in four steps that any odd perfect number has the form $n = p^\\alpha m^2$ with $p \\equiv \\alpha \\equiv 1 \\pmod{4}$ (so $n \\equiv 1 \\pmod{4}$). The same $2$-adic valuation count on $\\sigma(q^e)$ applies to many equations of the form $\\sigma(n) = 2k$.',
-    pitfall:
-      'Euler’s theorem gives a necessary condition for odd perfect numbers, not a proof that any exist (the existence of odd perfect numbers remains open, and any example must exceed $10^{1500}$). Also note that $p \\equiv \\alpha \\equiv 1 \\pmod{4}$ applies only to the special prime $p$, not to primes dividing $m$.',
-    relations: [
-      { kind: 'requires', target: '6/thm-6.2' },
-      { kind: 'requires', target: '6/def-6.4' },
-    ],
-  },
-  {
-    id: 'thm-6.20',
-    chapter: 6,
-    badge: 'Thm 6.20',
-    title: "Mersenne & Fermat Prime Divisor Restrictions and Pepin's Test",
-    kind: 'Thm',
-    stage: 'Thm',
-    mode: 'algebraic',
-    source: 'Burton Thm 11.5–11.6, 11.8, 11.10–11.11 · 104 NT Thm 1.50',
-    statement:
-      '(1) **Mersenne Divisor Restrictions**: If $p$ is an odd prime, every prime divisor $q \\mid M_p = 2^p - 1$ satisfies $q \\equiv 1 \\pmod{2p}$ and $q \\equiv \\pm 1 \\pmod{8}$. (2) **Fermat Divisor Restriction (Euler–Lucas)**: For every integer $n \\ge 2$, every prime divisor $p \\mid F_n = 2^{2^n} + 1$ satisfies $p \\equiv 1 \\pmod{2^{n+2}}$. (3) **Pepin’s Primality Test (1877)**: For every integer $n \\ge 1$, the Fermat number $F_n = 2^{2^n} + 1$ is prime if and only if $3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$.',
-    keyIdea:
-      'Pinning the exact multiplicative order of $2$ modulo any prime divisor gives $2p \\mid (q - 1)$ for $M_p$ and $2^{n+1} \\mid (p - 1)$ for $F_n$, while making $2$ a square modulo the divisor sharpens both by an extra factor of $2$; Pepin’s test then combines Proth-style order forcing ($\\Leftarrow$) with Quadratic Reciprocity for $3$ modulo $F_n \\equiv 5 \\pmod{12}$ ($\\Rightarrow$).',
-    whyItWorks:
-      'Powers of $2$ have tightly constrained multiplicative orders modulo prime factors of $2^p - 1$ or $2^{2^n} + 1$, severely limiting trial-division candidates (which makes finding $641 \\mid F_5$ straightforward). For Fermat numbers $F_n$ ($n \\ge 1$), $F_n - 1 = 2^{2^n}$ is a pure power of $2$ and $3$ is always a quadratic nonresidue when $F_n$ is prime, turning Euler’s Criterion into an exact primality test.',
-    steps: [
-      {
-        label: '1. Mersenne Divisor Constraints: q ≡ 1 (mod 2p) and q ≡ ±1 (mod 8)',
-        math: [
-          'q \\mid (2^p - 1) \\implies \\operatorname{ord}_q(2) = p \\mid (q - 1) \\text{ and } 2 \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2p}',
-          '\\bigl(2^{(p+1)/2}\\bigr)^2 = 2 \\cdot 2^p \\equiv 2 \\pmod{q} \\implies \\left(\\frac{2}{q}\\right) = 1 \\implies q \\equiv \\pm 1 \\pmod{8}',
-        ],
-        note: 'Because $p$ is an odd prime and $2 \\not\\equiv 1 \\pmod{q}$, $2^p \\equiv 1 \\pmod{q}$ fixes $\\operatorname{ord}_q(2) = p$, forcing $2p \\mid (q - 1)$ via FLT (Thm 5.1) and oddness of $q$. Moreover $(p + 1)/2 \\in \\mathbb{Z}$ exhibits $2$ as a square modulo $q$, forcing $q \\equiv \\pm 1 \\pmod{8}$ (see Lem 6.6).',
-        tag: 'mers-lock',
-        chips: [{ text: '$q \\equiv 1 \\pmod{2p},\\; \\pm 1 \\pmod{8}$', tone: 'blue', tag: 'mers-lock' }],
-      },
-      {
-        label: '2. Fermat Divisor Constraint: p ≡ 1 (mod 2^(n+2)) and Euler’s 641 | F₅',
-        math: [
-          'p \\mid F_n \\implies 2^{2^n} \\equiv -1 \\pmod{p} \\implies \\operatorname{ord}_p(2) = 2^{n+1} \\mid (p - 1) \\xrightarrow{n \\ge 2} 8 \\mid (p - 1) \\implies 2^{(p-1)/2} \\equiv 1 \\pmod{p} \\implies 2^{n+2} \\mid (p - 1)',
-          'n = 5:\\; 641 = 5 \\cdot 2^7 + 1 = 5^4 + 2^4 \\implies 5^4 \\cdot 2^{28} \\equiv (-1)^4 = 1 \\implies -2^{32} \\equiv 1 \\pmod{641} \\implies 641 \\mid F_5',
-        ],
-        note: 'For $n \\ge 2$, $\\operatorname{ord}_p(2) = 2^{n+1} \\ge 8$ gives $p \\equiv 1 \\pmod{8}$, so $2$ is a quadratic residue mod $p$ and Euler’s Criterion forces $2^{n+1} \\mid (p - 1)/2$, hence $p \\equiv 1 \\pmod{2^{n+2}}$ (Thm 6.7). For $F_5$ ($2^7 = 128$), candidates $k \\cdot 128 + 1$ skip composites $k = 1, 3, 4$ and $257 = F_3$ (coprime to $F_5$), reaching $k = 5 \\implies 641$, which divides $F_5$.',
-        isKeyManipulation: true,
-        tag: 'fermat-641',
-        chips: [
-          { text: '$p \\equiv 1 \\pmod{2^{n+2}}$ ($n \\ge 2$)', tone: 'gold', tag: 'fermat-641' },
-          { text: '$641 = 5 \\cdot 2^7 + 1 \\mid F_5$', tone: 'green', tag: 'fermat-641' },
-        ],
-      },
-      {
-        label: '3. Pepin’s Test Sufficiency (⇐): Order 2^(2^n) Forces Fₙ Prime',
-        math: [
-          '3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n},\\; p \\mid F_n \\implies 3^{2^{2^n - 1}} \\equiv -1 \\not\\equiv 1 \\pmod{p} \\text{ and } 3^{2^{2^n}} \\equiv 1 \\pmod{p}',
-          '\\implies \\operatorname{ord}_p(3) = 2^{2^n} = F_n - 1 \\mid (p - 1) \\implies p \\ge F_n \\implies F_n = p \\text{ is prime}',
-        ],
-        note: 'Suppose $3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$ and let $p$ be any prime divisor of $F_n$. Because $F_n - 1 = 2^{2^n}$ is a pure power of $2$, $3^{(F_n - 1)/2} \\equiv -1 \\not\\equiv 1 \\pmod{p}$ and $3^{F_n - 1} \\equiv 1 \\pmod{p}$ fix $\\operatorname{ord}_p(3) = 2^{2^n} = F_n - 1$. By Fermat’s Little Theorem, $(F_n - 1) \\mid (p - 1)$, forcing $p \\ge F_n$ and hence $F_n$ prime.',
-        isKeyManipulation: true,
-        tag: 'pepin-suff',
-        chips: [{ text: '$\\operatorname{ord}_p(3) = F_n - 1 \\implies F_n$ prime', tone: 'violet', tag: 'pepin-suff' }],
-      },
-      {
-        label: '4. Pepin’s Test Necessity (⇒): Quadratic Reciprocity Gives (3 / Fₙ) = −1',
-        math: [
-          'n \\ge 1 \\implies F_n = 2^{2^n} + 1 \\equiv 1 \\pmod{4}, \\qquad 2^{2^n} = 4^{2^{n-1}} \\equiv 1 \\pmod{3} \\implies F_n \\equiv 2 \\pmod{3}',
-          'F_n \\text{ prime} \\implies 3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) = \\left(\\frac{F_n}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1 \\pmod{F_n}',
-        ],
-        note: 'Conversely, when $F_n$ ($n \\ge 1$) is prime, $4 \\mid 2^{2^n}$ gives $F_n \\equiv 1 \\pmod{4}$ and $2^{2^n} = (2^2)^{2^{n-1}} \\equiv 1 \\pmod{3}$ gives $F_n \\equiv 2 \\pmod{3}$. By Quadratic Reciprocity (Thm 9.14) and Euler’s Criterion (Thm 9.12), $3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) = \\left(\\frac{F_n}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1 \\pmod{F_n}$.',
-        tag: 'pepin-nec',
-        chips: [{ text: '$F_n$ prime $\\iff 3^{(F_n-1)/2} \\equiv -1 \\pmod{F_n}$', tone: 'green', tag: 'pepin-nec' }],
-      },
-    ],
-    takeaway:
-      'Use $q \\equiv 1 \\pmod{2p}$ with $q \\equiv \\pm 1 \\pmod{8}$ to test factors of Mersenne numbers, $p \\equiv 1 \\pmod{2^{n+2}}$ to search for Fermat factors (such as $641 = 5 \\cdot 2^7 + 1$), and Pepin’s congruence $3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$ to test Fermat primality via $2^n - 1$ squarings.',
-    pitfall:
-      'Do not apply Pepin’s test at $n = 0$ ($F_0 = 3$ is prime yet $3^{(3 - 1)/2} = 3 \\equiv 0 \\not\\equiv -1 \\pmod{3}$ because $3 \\mid F_0$). Also check the index bounds: $p \\equiv 1 \\pmod{2^{n+2}}$ requires $n \\ge 2$, and $q \\equiv \\pm 1 \\pmod{8}$ for $M_p$ requires $p$ odd.',
-    relations: [
-      { kind: 'requires', target: '6/lem-6.6' },
-      { kind: 'requires', target: '6/thm-6.7' },
-      { kind: 'requires', target: '5/thm-5.1' },
     ],
   },
 ];
