@@ -75,7 +75,7 @@ export const repeatingBlockPowerProof: ProofModule = {
       chips: (v) => {
         const xy = clamp(Math.round(v), 10, 99);
         return [
-          { text: `10101 | ${xy} ≤ 99 (Impossible!)`, tag: 'cmi13-con', tone: 'green' },
+          { text: `10101 | ${xy} ≤ 99 (impossible)`, tag: 'cmi13-con', tone: 'green' },
           { text: `${xy}${xy}${xy} ≠ a^b`, tag: 'cmi13-con', tone: 'green' },
           { text: `□`, tone: 'green' },
         ];
@@ -248,7 +248,7 @@ export const repeatingBlockPowerProof: ProofModule = {
         tag: 'cmi13-con',
       },
       {
-        text: `10 ≤ ${xy} ≤ 99 < 10101 ⇒ Impossible!`,
+        text: `10 ≤ ${xy} ≤ 99 < 10101 ⇒ impossible`,
         color: pal.green,
         size: 16.5,
         tag: 'cmi13-con',

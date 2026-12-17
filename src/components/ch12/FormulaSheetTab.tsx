@@ -49,7 +49,7 @@ export const FormulaSheetTab = memo(function FormulaSheetTab({ onJumpTo }: Formu
             type="text"
             value={formulaQuery}
             onChange={(e) => setFormulaQuery(e.target.value)}
-            placeholder="Search all 10 formula cards (e.g. Bézout, Frobenius, Wolstenholme, LTE, Eisenstein, Pell)…"
+            placeholder={`Search all ${CH12_FORMULA_CARDS.length} formula cards (e.g. Bézout, Frobenius, Wolstenholme, LTE, Kronecker, Pell)…`}
             className="w-full h-9 pl-9 pr-3 rounded-xl text-[12.5px] bg-[var(--bg)] border border-[var(--island-border)] text-[var(--ink)] placeholder:text-[var(--muted)] outline-none focus:border-[var(--accent)]"
           />
         </div>
@@ -59,7 +59,7 @@ export const FormulaSheetTab = memo(function FormulaSheetTab({ onJumpTo }: Formu
             onClick={() => setFormulaCardFilter('All')}
             className={`step-pill ${formulaCardFilter === 'All' ? 'active' : ''}`}
           >
-            All 10 Cards
+            All {CH12_FORMULA_CARDS.length} Cards
           </button>
           {CH12_FORMULA_CARDS.map((c) => (
             <button
@@ -82,7 +82,7 @@ export const FormulaSheetTab = memo(function FormulaSheetTab({ onJumpTo }: Formu
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="proof-badge">{card.tableLabel}</span>
                 <span className="text-[11px] font-bold text-[var(--muted)]">
-                  Sec. {card.section} · Card #{card.num}/10
+                  Sec. {card.section} · Card #{card.num}/{CH12_FORMULA_CARDS.length}
                 </span>
               </div>
               <h3 className="text-[15.5px] font-bold text-[var(--ink)] mt-1 mb-0">
@@ -106,7 +106,7 @@ export const FormulaSheetTab = memo(function FormulaSheetTab({ onJumpTo }: Formu
                 <tr className="bg-[var(--btn-hover)]/70 border-b border-[var(--island-border)] text-[11px] uppercase tracking-wide text-[var(--muted)]">
                   <th className="py-2 px-3 w-[23%] font-bold">Concept / Result</th>
                   <th className="py-2 px-3 w-[42%] font-bold">Exact Formula / Statement</th>
-                  <th className="py-2 px-3 w-[35%] font-bold">Conditions &amp; Classic Traps</th>
+                  <th className="py-2 px-3 w-[35%] font-bold">Conditions &amp; Edge Cases</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--island-border)]/70">
@@ -189,7 +189,7 @@ export const FormulaSheetTab = memo(function FormulaSheetTab({ onJumpTo }: Formu
         <div className="flex items-center gap-2">
           <ShieldCheck size={16} className="text-[var(--gold)]" />
           <h3 className="text-[14.5px] font-bold text-[var(--ink)] m-0">
-            Tactical Problem-Solving Toolkit: The 90-Second Exam-Hall Triage Protocol
+            Problem-Solving Checklist (First 90 Seconds)
           </h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">

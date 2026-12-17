@@ -70,7 +70,7 @@ export const vietaJumpingProof: ProofModule = {
         const k = VIETA_KS[clamp(Math.round(idx), 0, VIETA_KS.length - 1)];
         const chain = computeVietaChain(k, 3);
         if (chain.length === 0) {
-          return [{ text: `No lattice base (√${k} ∉ ℤ) ⇒ 0 positive solutions!`, tag: 'stair', tone: 'red' }];
+          return [{ text: `No lattice base (√${k} ∉ ℤ) ⇒ 0 positive solutions`, tag: 'stair', tone: 'red' }];
         }
         return [
           {
@@ -90,13 +90,13 @@ export const vietaJumpingProof: ProofModule = {
         const c = Math.round(Math.sqrt(k));
         if (c * c !== k) {
           return [
-            { text: `b = 0 ⇒ a² = ${k} impossible in ℤ!`, tag: 'base', tone: 'red' },
-            { text: `Non-square k = ${k} has NO integer solutions`, tag: 'base', tone: 'red' },
+            { text: `b = 0 ⇒ a² = ${k} impossible in ℤ`, tag: 'base', tone: 'red' },
+            { text: `Non-square k = ${k} has no integer solutions`, tag: 'base', tone: 'red' },
           ];
         }
         return [
           { text: `b = 0 ⇒ a² = ${k}`, tag: 'base', tone: 'green' },
-          { text: `k = ${c}² (perfect square!)`, tag: 'base', tone: 'green' },
+          { text: `k = ${c}² (perfect square)`, tag: 'base', tone: 'green' },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -339,7 +339,7 @@ export const vietaJumpingProof: ProofModule = {
           { text: `a² + b² = ${k}(ab + 1)`, color: pal.blue, tag: 'curve' },
           { text: `Vieta descent forces b = 0`, color: pal.ink, size: 18, tag: 'flip' },
           { text: `At b = 0: a² = ${k} (√${k} ∉ ℤ)`, color: pal.red, size: 18, divider: true, tag: 'base', highlight: pal.red },
-          { text: `No lattice base exists!`, color: pal.red, size: 18, tag: 'base' },
+          { text: `No lattice base exists`, color: pal.red, size: 18, tag: 'base' },
           { text: `∴ Zero positive integer pairs`, color: pal.gold, divider: true, tag: 'stair' },
         ];
 

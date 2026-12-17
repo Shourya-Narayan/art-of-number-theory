@@ -81,7 +81,7 @@ export const balancedTernaryScaleProof: ProofModule = {
       duration: 2600,
       chips: () => [
         { text: `Addresses vⱼ ∈ {−1, 0, +1}³`, tag: 'bt-up', tone: 'green' },
-        { text: `27 distinct codewords!`, tag: 'bt-up', tone: 'green' },
+        { text: `27 distinct codewords`, tag: 'bt-up', tone: 'green' },
       ],
     },
     {
@@ -344,7 +344,7 @@ export const balancedTernaryScaleProof: ProofModule = {
       { text: `Shift + ${bt.offset} = ${bt.shiftedSum} = (${b3Str})₃`, color: pal.gold, size: 16, tag: 'bt-dec', highlight: stepIdx === 1 ? pal.gold : undefined },
       { text: `dᵢ − 1 recovers ε ∈ {−1, 0, +1}^k`, color: pal.ink, size: 15.5, divider: true, tag: 'bt-dec' },
       { text: `27 weights: 3 weighings → 3³ codes`, color: pal.green, size: 16.5, tag: 'bt-up', highlight: stepIdx === 2 ? pal.green : undefined },
-      { text: `2 weighings ⇒ ≥ ⌈27/9⌉ = 3 tied!`, color: pal.violet, size: 16, tag: 'bt-low' },
+      { text: `2 weighings ⇒ ≥ ⌈27/9⌉ = 3 tied`, color: pal.violet, size: 16, tag: 'bt-low' },
       { text: `Minimum weighings = 3  ✓`, color: pal.green, size: 18, divider: true, tag: 'bt-low', highlight: stepIdx === 3 ? pal.green : undefined },
     ];
 

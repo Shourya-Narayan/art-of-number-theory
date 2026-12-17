@@ -193,7 +193,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.13',
     locationLabel: 'Ch.11 L2.13',
     keyIdea:
-      '$k^2 - (p + q)^2 = 5pq$; parity kills $p = 2$, $(p - 2)(q - 2) = 9 \\implies (3, 11)$.',
+      '$k^2 - (p + q)^2 = 5pq$; parity rules out $p = 2$, leaving $(p - 2)(q - 2) = 9 \\implies (3, 11)$.',
   },
   {
     id: 'isi-2024-uga-q25',
@@ -1063,7 +1063,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.5',
     locationLabel: 'Ch.10 L2.5',
     keyIdea:
-      '$P(2k) \\equiv P(0)$ and $P(2k + 1) \\equiv P(1) \\pmod{2}$; both odd kills integer roots.',
+      '$P(2k) \\equiv P(0)$ and $P(2k + 1) \\equiv P(1) \\pmod{2}$; both odd rules out integer roots.',
   },
   {
     id: 'isi-2016s-ugb-q33',

@@ -59,7 +59,7 @@ export const henselLiftingProof: ProofModule = {
       chips: () => [{ text: `p ∤ P'(r) ⇒ unique lift t mod p`, tag: 'simple', tone: 'green' }],
     },
     {
-      label: '3 · Singular Branch or Kill',
+      label: '3 · Singular Branch or Stop',
       duration: 2500,
       chips: () => [{ text: `p | P'(r) ⇒ p lifts or 0 lifts`, tag: 'singular', tone: 'gold' }],
     },

@@ -57,7 +57,7 @@ test('compact and full maps show every discovery-only proof without invented pre
       for (const link of connections) assert.ok(html.includes(link.node.item.badge), id);
     }
   }
-  assert.equal(optionalOnly, 38);
+  assert.equal(optionalOnly, 40);
 });
 
 test('the Euclidean Algorithm map distinguishes its warm-up from its two prerequisites and two exams', () => {

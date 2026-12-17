@@ -6,8 +6,8 @@ import type { ProofItemData } from './types';
 
 /**
  * Chapter 7: Floor & Ceiling Functions, Fractional Parts, Beatty & Conjugates
- * Complete verified syllabus (40 items: 1 Bridge + 39 core items):
- * - 1 Foundation Bridge (bridge-7.0)
+ * Complete verified syllabus (41 items: 2 Bridges + 39 core items):
+ * - 2 Foundation Bridges (bridge-7.0, bridge-7.1)
  * - 12 Def / Thm / Lem (Thm 7.5 -> `hermite-jumps`, Thm 7.7 -> `gauss-hyperbola`, Thm 7.9 -> `dirichlet-hyperbola`, Thm 7.10 -> `beatty-partition`)
  * - 9 Worked Examples (we-7.13..we-7.21)
  * - 5 Level 1 Problems (l1.1..l1.5)

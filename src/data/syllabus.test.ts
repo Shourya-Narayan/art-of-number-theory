@@ -3,6 +3,11 @@ import test from 'node:test';
 import katex from 'katex';
 import { renderKatexHtml, splitMathSegments } from '../components/MathText';
 import {
+  auditChapterVoice,
+  checkProseVoiceText,
+  findProseExclamations,
+} from '../../scripts/proseVoiceCheck';
+import {
   CHAPTER_METAS,
   LIVE_PROOF_ITEMS,
   findExactProofItem,
@@ -81,13 +86,14 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
       ['l2.9', 'reachability-cone'],
       ['l3.4', 'harmonic-2adic'],
     ],
+    altIds: ['thm-1.7', 'thm-1.11'],
   },
   {
     chapter: 2,
     items: CH02_ITEMS,
-    total: 50,
+    total: 52,
     bridges: 2,
-    theory: 13,
+    theory: 15,
     we: 8,
     l1: 5,
     l2: 17,
@@ -101,7 +107,7 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
       ['l3.4', 'chebyshev-primorial'],
       ['l3.5', 'divisor-telescope'],
     ],
-    altIds: ['we-2.19', 'we-2.21', 'we-2.22', 'l2.15'],
+    altIds: ['thm-2.7', 'thm-2.9', 'we-2.19', 'we-2.21', 'we-2.22', 'l2.15'],
     sourceChecks: [
       [1, 'l2.1', 'CMI 2015 Part A Q3'],
       [2, 'l2.1', 'CMI 2010 Part A Q11'],
@@ -111,9 +117,9 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
   {
     chapter: 3,
     items: CH03_ITEMS,
-    total: 50,
+    total: 51,
     bridges: 2,
-    theory: 13,
+    theory: 14,
     we: 9,
     l1: 5,
     l2: 16,
@@ -150,16 +156,16 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
       ['thm-4.16', 'hensel-lifting'],
       ['l3.3', 'crt-lattice-block'],
     ],
-    altIds: ['l2.2', 'l2.10'],
+    altIds: ['thm-4.7', 'l2.2', 'l2.10'],
     sourceChecks: [[4, 'l2.1', 'CMI 2021, Problem A2']],
     crossChapter: { query: 'ch4/l2.2', fallbackCh: 1, expectedCh: 4 },
   },
   {
     chapter: 5,
     items: CH05_ITEMS,
-    total: 47,
+    total: 49,
     bridges: 2,
-    theory: 18,
+    theory: 20,
     we: 7,
     l1: 5,
     l2: 10,
@@ -173,16 +179,16 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
       ['lem-5.15', 'euler-lasso'],
       ['we-5.18', 'euler-power-tower'],
     ],
-    altIds: ['thm-5.1', 'thm-5.10', 'we-5.21'],
+    altIds: ['thm-5.1', 'thm-5.4', 'thm-5.5', 'thm-5.8', 'thm-5.9', 'thm-5.10', 'thm-5.13', 'we-5.21'],
     sourceChecks: [[5, 'l2.1', 'CMI 2010, A5']],
     crossChapter: { query: 'ch5/l2.2', fallbackCh: 1, expectedCh: 5 },
   },
   {
     chapter: 6,
     items: CH06_ITEMS,
-    total: 46,
+    total: 48,
     bridges: 2,
-    theory: 18,
+    theory: 20,
     we: 7,
     l1: 5,
     l2: 9,
@@ -193,7 +199,7 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
       ['thm-6.10', 'totient-buckets'],
       ['thm-6.15', 'hasse-divisors'],
     ],
-    altIds: ['thm-6.10', 'l1.3'],
+    altIds: ['thm-6.3', 'thm-6.10', 'l1.3'],
     sourceChecks: [
       [6, 'l2.1', 'ISI UGB 2022, Q5'],
       [6, 'l2.6', 'CMI 2020, A8'],
@@ -203,8 +209,8 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
   {
     chapter: 7,
     items: CH07_ITEMS,
-    total: 40,
-    bridges: 1,
+    total: 41,
+    bridges: 2,
     theory: 12,
     we: 9,
     l1: 5,
@@ -219,7 +225,7 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
       ['thm-7.10', 'beatty-partition'],
       ['l2.1', 'offset-floor-descent'],
     ],
-    altIds: ['thm-7.5', 'thm-7.7', 'thm-7.10', 'we-7.15'],
+    altIds: ['thm-7.5', 'thm-7.7', 'thm-7.8', 'thm-7.10', 'we-7.15'],
     sourceChecks: [
       [7, 'l2.1', 'CMI 2017 B4'],
       [7, 'l2.6', 'ISI UGA 2024 Q2'],
@@ -229,8 +235,8 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
   {
     chapter: 8,
     items: CH08_ITEMS,
-    total: 36,
-    bridges: 1,
+    total: 37,
+    bridges: 2,
     theory: 12,
     we: 7,
     l1: 5,
@@ -244,7 +250,7 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
       ['thm-8.9', 'lte-tower'],
       ['thm-8.11', 'zsigmondy-birth'],
     ],
-    altIds: ['thm-8.5', 'we-8.15', 'we-8.18', 'we-8.19'],
+    altIds: ['thm-8.5', 'thm-8.9', 'we-8.15', 'we-8.18', 'we-8.19'],
     sourceChecks: [
       [8, 'l2.1', 'CMI 2014, A6'],
       [8, 'l2.4', 'ISI 2016 Sample UGA, Q85'],
@@ -254,9 +260,9 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
   {
     chapter: 9,
     items: CH09_ITEMS,
-    total: 44,
+    total: 48,
     bridges: 2,
-    theory: 19,
+    theory: 23,
     we: 8,
     l1: 5,
     l2: 5,
@@ -269,7 +275,7 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
       ['thm-9.15', 'eisenstein-qr'],
       ['lem-9.17', 'thue-pigeonhole'],
     ],
-    altIds: ['we-9.21'],
+    altIds: ['thm-9.15', 'thm-9.18', 'we-9.21'],
     sourceChecks: [
       [9, 'l2.1', 'ISI UGB 2026, Q4'],
       [9, 'l2.5', 'ISI 2016 Sample UGA, Q75'],
@@ -279,9 +285,9 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
   {
     chapter: 10,
     items: CH10_ITEMS,
-    total: 49,
+    total: 52,
     bridges: 2,
-    theory: 21,
+    theory: 24,
     we: 8,
     l1: 5,
     l2: 8,
@@ -292,6 +298,7 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
       ['thm-10.11', 'finite-diff'],
       ['thm-10.15', 'eisenstein-newton'],
     ],
+    altIds: ['thm-10.12'],
     sourceChecks: [
       [10, 'l2.1', 'ISI UGB 2019, Q7'],
       [10, 'l2.2', 'CMI 2014, B2'],
@@ -302,9 +309,9 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
   {
     chapter: 11,
     items: CH11_ITEMS,
-    total: 64,
+    total: 67,
     bridges: 2,
-    theory: 16,
+    theory: 19,
     we: 8,
     l1: 5,
     l2: 29,
@@ -316,7 +323,7 @@ const CHAPTER_SPECS: ChapterInventorySpec[] = [
       ['thm-11.11', 'vieta-jumping'],
       ['thm-11.15', 'pell-hyperbola'],
     ],
-    altIds: ['we-11.19'],
+    altIds: ['thm-11.7', 'thm-11.9', 'we-11.19'],
     sourceChecks: [
       [11, 'l2.1', 'CMI 2018, A5'],
       [11, 'l2.5', 'ISI UGB 2026, Q8'],
@@ -439,11 +446,11 @@ for (const spec of CHAPTER_SPECS) {
   );
 }
 
-test('Chapter 12 Exam Command Center: 10/10 formula cards, 36/36 signals, 101 ISI + 26 CMI PYQs, 4-week/28-day sprint, zero broken links & strict KaTeX', () => {
+test('Chapter 12 Exam Command Center: 11/11 formula cards, 42/42 signals, 101 ISI + 26 CMI PYQs, 4-week/28-day sprint, zero broken links & strict KaTeX', () => {
   assert.equal(CH12_ITEMS.length, 5);
-  assert.equal(CH12_FORMULA_CARDS.length, 10);
+  assert.equal(CH12_FORMULA_CARDS.length, 11);
   assert.equal(CH12_TRIAGE_PROTOCOL.length, 4);
-  assert.equal(CH12_TRIGGER_SIGNALS.length, 36);
+  assert.equal(CH12_TRIGGER_SIGNALS.length, 42);
   assert.equal(CH12_ISI_PYQS.length, 101);
   assert.equal(CH12_CMI_PYQS.length, 26);
   assert.equal(CH12_ALL_PYQ_ROWS.length, 127);
@@ -559,7 +566,7 @@ test('Chapter 12 Exam Command Center: 10/10 formula cards, 36/36 signals, 101 IS
     validateMixedText(`signal.${tr.id}.firstStrike`, tr.firstStrike);
     validateMixedText(`signal.${tr.id}.secondStrike`, tr.secondStrike);
   }
-  assert.equal(signalIds.size, 36);
+  assert.equal(signalIds.size, 42);
 
   const pyqIds = new Set<string>();
   for (const row of CH12_ALL_PYQ_ROWS) {
@@ -595,11 +602,11 @@ test('Chapter 12 Exam Command Center: 10/10 formula cards, 36/36 signals, 101 IS
   }
 });
 
-test('Upgraded 12-chapter catalogIndex: 56 LIVE proofs, 20 Bridges, 531 items, zero stubs, dotted + legacy deep-link resolution', async () => {
+test('Upgraded 12-chapter catalogIndex: 56 LIVE proofs, 22 Bridges, 550 items, zero stubs, dotted + legacy deep-link resolution', async () => {
   assert.equal(CHAPTER_METAS.length, 12);
-  assert.equal(ALL_PROOF_ITEMS.length, 531);
+  assert.equal(ALL_PROOF_ITEMS.length, 550);
   const allBridges = ALL_PROOF_ITEMS.filter((it) => it.kind === 'Bridge');
-  assert.equal(allBridges.length, 20);
+  assert.equal(allBridges.length, 22);
   for (const b of allBridges) {
     assert.ok(b.whyItWorks && b.whyItWorks.trim().length > 40, `Expected whyItWorks on ${b.id}`);
   }
@@ -675,7 +682,7 @@ test('Upgraded 12-chapter catalogIndex: 56 LIVE proofs, 20 Bridges, 531 items, z
 test('Upgraded 11-filter Atlas search indexes badge, title, source, statement, keyIdea, whyItWorks, and takeaway', () => {
   assert.equal(filterProofItems(ALL_PROOF_ITEMS, '', 'LIVE', atlasSearch).length, 56);
   const bridgeFiltered = filterProofItems(ALL_PROOF_ITEMS, '', 'Bridge', atlasSearch);
-  assert.equal(bridgeFiltered.length, 20);
+  assert.equal(bridgeFiltered.length, 22);
   assert.ok(bridgeFiltered.every((it) => it.kind === 'Bridge'));
   assert.equal(
     filterProofItems(ALL_PROOF_ITEMS, '', 'Thm', atlasSearch).some((it) => it.kind === 'Bridge'),
@@ -823,7 +830,7 @@ test('Prose hygiene & performance regression: zero em-dashes, zero AI-slop buzzw
   assert.ok(inline1.includes('katex'));
 });
 
-test('Pedagogical LEARNING_AIDS registry: valid keys, all 20 Bridges covered, strict KaTeX, valid quiz answers, and clean prose', async () => {
+test('Pedagogical LEARNING_AIDS registry: valid keys, all 22 Bridges covered, strict KaTeX, valid quiz answers, and clean prose', async () => {
   const EM_DASH = '\u2014';
   const buzzRe = /\b(effortlessly|effortless|superpower|superpowers|crush|crushes|crushed|devastating|seamless|seamlessly)\b/i;
 
@@ -1005,6 +1012,27 @@ test('Mathematical notation rigor: zero ill-defined symbols, composite valuation
   }
 
   assert.deepEqual(failures, []);
+});
+
+test('Automated non-AI prose-voice linter: unit edge cases and zero violations across Ch.1-12', async () => {
+  // Factorials and mathematical terms are allowed
+  assert.deepEqual(findProseExclamations('Trailing Zeros of 100! via Legendre'), []);
+  assert.deepEqual(findProseExclamations('Prove (mn)! / [m! (n!)^m] is an integer.'), []);
+  assert.deepEqual(findProseExclamations('Check $18! \\equiv -1 \\pmod{19}$ and $\\exists! x$.'), []);
+  assert.deepEqual(checkProseVoiceText('magic-square', 'Every 3x3 magic square has magic sum 3e.'), []);
+
+  // Prose exclamations, shouting caps, hype metaphors, AI templates, and mid-sentence bold are caught
+  assert.ok(findProseExclamations('Reduce mod 7!').length > 0);
+  assert.ok(findProseExclamations('Therefore $x = 0$!').length > 0);
+  assert.ok(checkProseVoiceText('caps', 'This ALWAYS fails.').some((v) => v.rule.startsWith('shouting-caps')));
+  assert.ok(checkProseVoiceText('hype', 'This silver bullet unlocks the problem.').some((v) => v.rule.startsWith('hype-word')));
+  assert.ok(checkProseVoiceText('tmpl', 'Think of the modulus as a clock.').some((v) => v.rule.startsWith('ai-template')));
+  assert.ok(checkProseVoiceText('bold', 'Notice **every** step works.').some((v) => v.rule === 'mid-sentence-bold'));
+  assert.deepEqual(checkProseVoiceText('stmt', 'Let $n$ be **positive**.', { allowBold: true }), []);
+
+  // Entire 12-chapter curriculum, bridges, learning aids, and Ch.12 tables must pass cleanly
+  const violations = await auditChapterVoice();
+  assert.deepEqual(violations, []);
 });
 
 

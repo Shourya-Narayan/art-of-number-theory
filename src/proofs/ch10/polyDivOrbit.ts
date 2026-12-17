@@ -60,7 +60,7 @@ export const polyDivOrbitProof: ProofModule = {
         const d = clamp(Math.round(extra?.d ?? 2), 1, 3);
         return [
           { text: `∑ᵢ₌₁^${k} (aᵢ₊₁ − aᵢ) = 0`, tag: 'flip', tone: 'violet' },
-          { text: `No flip gives ${k}·${d} = ${k * d} ≠ 0 ⇒ signs MUST flip!`, tag: 'flip', tone: 'gold' },
+          { text: `No flip gives ${k}·${d} = ${k * d} ≠ 0 ⇒ signs must flip`, tag: 'flip', tone: 'gold' },
         ];
       },
     },

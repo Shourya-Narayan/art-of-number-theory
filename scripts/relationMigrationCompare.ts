@@ -13,6 +13,10 @@ import {
 import baseline from '../tests/fixtures/phase1-baseline.json' with { type: 'json' };
 import publishedPractice from '../tests/fixtures/phase1-practice.json' with { type: 'json' };
 import {
+  addedCurriculumItems,
+  addedItemConnections,
+  addedItemPrerequisites,
+  addedPracticeChanges,
   additionalConnections,
   reclassifiedPairs,
   reviewedPractice,
@@ -93,24 +97,34 @@ export function compareMigrationAgainstBaseline(
   const issues = audit.issues.map(issue => issue.message);
   const { pairs, changes } = indexReviews(issues);
   const expected = new Set([...pairs.keys()].filter(key => !changes.has(key)));
-  const discovery = new Set([...reclassifiedPairs, ...additionalConnections].map(
+  const addedPrereqs = new Set(addedItemPrerequisites.map(
+    ([dependent, prerequisite]) => dependencyKey(dependent, prerequisite),
+  ));
+  const discovery = new Set([...reclassifiedPairs, ...additionalConnections, ...addedItemConnections].map(
     ([source, kind, target]) => discoveryKey(source, kind, target),
   ));
   const originalIds = new Set(baseline.items.map(item => item.contentId));
+  const reviewedAddedIds = new Set<string>(addedCurriculumItems);
+  const remainingAddedIds = new Set<string>(addedCurriculumItems);
   const practice = new Map<string, string>(Object.entries(publishedPractice));
   const expectedPractice = new Map<string, string>(Object.entries(reviewedPractice));
+  const expectedAddedPractice = new Map(Object.entries(addedPracticeChanges));
   const practiceRecommendationDiffs = [];
+  const addedPracticeRecommendationDiffs = [];
   const direct: ExamLink[] = [];
   const indirect: ExamLink[] = [];
   const chapters = new Map<number, ProofSummary[]>();
   let totalCandidatePairCount = 0;
   let preservedOwnedPairCount = 0;
+  let addedPrerequisiteCount = 0;
   let discoveryCount = 0;
   let multipleRoutes = 0;
 
   for (const item of items) {
     const id = getContentId(item);
-    if (!originalIds.delete(id)) issues.push(`Unexpected or repeated item ${id}`);
+    if (!originalIds.delete(id) && !remainingAddedIds.delete(id)) {
+      issues.push(`Unexpected or repeated item ${id}`);
+    }
     const chapter = chapters.get(item.chapter) ?? [];
     chapter.push(item);
     chapters.set(item.chapter, chapter);
@@ -122,6 +136,7 @@ export function compareMigrationAgainstBaseline(
     }
   }
   for (const id of originalIds) issues.push(`Missing published item ${id}`);
+  for (const id of remainingAddedIds) issues.push(`Missing reviewed added item ${id}`);
   for (const key of discovery) issues.push(`Missing reviewed discovery link ${key}`);
 
   for (const item of items) {
@@ -131,6 +146,7 @@ export function compareMigrationAgainstBaseline(
       totalCandidatePairCount++;
       const key = dependencyKey(id, prerequisite.key);
       if (expected.delete(key)) preservedOwnedPairCount++;
+      else if (addedPrereqs.delete(key)) addedPrerequisiteCount++;
       else issues.push(`Unreviewed prerequisite ${key}`);
     }
     for (const node of neighborhood.usedBy) {
@@ -140,10 +156,17 @@ export function compareMigrationAgainstBaseline(
       if (intermediates.length > 1) multipleRoutes++;
       indirect.push({ from: id, examItem: node.key, via: via.key, labels: node.pyqLabels });
     }
+    if (reviewedAddedIds.has(id)) continue;
     const { recommendedPractice } = getNextLearningRecommendation(item, chapters.get(item.chapter)!, neighborhood);
     const before = practice.get(id) ?? null;
     const after = recommendedPractice ? getContentId(recommendedPractice) : null;
     if (before === after) continue;
+    const addedPracticeReview = before === null ? expectedAddedPractice.get(id) : undefined;
+    if (addedPracticeReview && addedPracticeReview.after === after) {
+      expectedAddedPractice.delete(id);
+      addedPracticeRecommendationDiffs.push({ itemId: id, before, after, reason: addedPracticeReview.reason });
+      continue;
+    }
     const previousEdge = before && dependencyKey(before, id);
     if (!previousEdge || !changes.has(previousEdge) || expectedPractice.get(id) !== after) {
       issues.push(`Unreviewed practice change on ${id} from ${before} to ${after}`);
@@ -153,7 +176,9 @@ export function compareMigrationAgainstBaseline(
   }
 
   for (const edge of expected) issues.push(`Missing prerequisite ${edge}`);
+  for (const edge of addedPrereqs) issues.push(`Missing reviewed added prerequisite ${edge}`);
   for (const id of expectedPractice.keys()) issues.push(`Missing reviewed practice change on ${id}`);
+  for (const id of expectedAddedPractice.keys()) issues.push(`Missing reviewed added practice change on ${id}`);
   const directExamComparison = compareExamLinks(baseline.directExamLinks, direct, changes, issues);
   const twoHopExamComparison = compareExamLinks(baseline.twoHopExamLinks, indirect, changes, issues);
   const theory = new Set<string>(items.filter(item => isTheoryKind(item.kind)).map(getContentId));
@@ -166,16 +191,20 @@ export function compareMigrationAgainstBaseline(
     issues,
     baselineCommit: baseline.baselineCommit,
     migratedItemCount: items.length,
+    addedItemCount: addedCurriculumItems.length - remainingAddedIds.size,
     totalBaselinePairCount: pairs.size,
     totalCandidatePairCount,
     preservedOwnedPairCount,
+    addedPrerequisiteCount,
     discoveryCount,
     reclassifications: Object.fromEntries(changes),
     additionalConnections,
+    addedItemConnections,
     directExamComparison,
     twoHopExamComparison,
     multipleRoutes,
     practiceRecommendationDiffs,
+    addedPracticeRecommendationDiffs,
   };
 }
 

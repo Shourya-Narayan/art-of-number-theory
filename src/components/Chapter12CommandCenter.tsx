@@ -2,7 +2,7 @@ import 'katex/dist/katex.min.css';
 import { Award, BookOpen, Calendar, Clock, Compass, Zap } from 'lucide-react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { ALL_PROOF_ITEMS, findExactProofItem } from '../data/catalogIndex';
-import { CH12_ALL_PYQ_ROWS } from '../data/ch12';
+import { CH12_ALL_PYQ_ROWS, CH12_FORMULA_CARDS, CH12_TRIGGER_SIGNALS } from '../data/ch12';
 import type { ContentId } from '../data/contentIdentity';
 import type { ProofSummary } from '../data/types';
 import type {
@@ -151,7 +151,7 @@ export const Chapter12CommandCenter = memo(function Chapter12CommandCenter({
                   Exam Command Center
                 </span>
                 <span className="text-[11px] font-semibold text-[var(--muted)]">
-                  10 Cards · 36 Signals · 101 ISI + 26 CMI Rows · 28-Day Sprint
+                  {CH12_FORMULA_CARDS.length} Cards · {CH12_TRIGGER_SIGNALS.length} Signals · 101 ISI + 26 CMI Rows · 28-Day Sprint
                 </span>
               </div>
               <h2 className="hand-heading text-[26px] font-bold text-[var(--ink)] leading-tight mt-0.5 m-0">
@@ -177,7 +177,7 @@ export const Chapter12CommandCenter = memo(function Chapter12CommandCenter({
               className={`step-pill ${tab === 'formulas' ? 'active' : ''}`}
             >
               <BookOpen size={12} />
-              <span>10 Formula Cards</span>
+              <span>{CH12_FORMULA_CARDS.length} Formula Cards</span>
             </button>
             <button
               type="button"
@@ -187,7 +187,7 @@ export const Chapter12CommandCenter = memo(function Chapter12CommandCenter({
               className={`step-pill ${tab === 'triggers' ? 'active' : ''}`}
             >
               <Zap size={12} />
-              <span>36 Trigger Signals</span>
+              <span>{CH12_TRIGGER_SIGNALS.length} Trigger Signals</span>
             </button>
             <button
               type="button"

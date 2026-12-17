@@ -5,7 +5,8 @@
  *   2. Repo-wide prose & source hygiene check (zero em-dashes, zero banned buzzwords)
  *   3. Security rules lint (`eslint .` covering `firestore.rules`)
  *   4. Documentation, `.env.example`, and `usesPointerHover` declaration check
- *   5. Full unit & syllabus test suite (`npm test`)
+ *   5. Non-AI mathematical prose-voice linter (`scripts/proseVoiceCheck.ts`)
+ *   6. Full unit & syllabus test suite (`npm test`)
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -244,6 +245,10 @@ runStep('Security Rules ESLint', process.execPath, [
   '.',
 ]);
 runDocAndConfigCheck();
+runStep('Prose Voice & Non-AI Linter', process.execPath, [
+  path.join(ROOT, 'node_modules', 'tsx', 'dist', 'cli.mjs'),
+  path.join(ROOT, 'scripts', 'proseVoiceCheck.ts'),
+]);
 const [testRunner, ...testArgs] = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')
 ).scripts.test.split(/\s+/);

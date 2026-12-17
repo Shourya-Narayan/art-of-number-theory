@@ -30,10 +30,10 @@ interface LtePreset {
 }
 
 const LTE_PRESETS: LtePreset[] = [
-  { short: '7³−1 (p=3)', label: 'p=3: 7³−1³ (odd p, a=1)', p: 3, x: 7, y: 1, n: 3, note: 'Unique min at k=1 ⇒ +1 lift!' },
-  { short: '11⁵−1 (p=5)', label: 'p=5: 11⁵−1⁵ (odd p, a=1)', p: 5, x: 11, y: 1, n: 5, note: 'Unique min at k=1 ⇒ +1 lift!' },
-  { short: '3²−1 (TIE!)', label: 'p=2: 3²−1² (TIE at a=1!)', p: 2, x: 3, y: 1, n: 2, note: 'k=1 & k=2 TIE at v₂=2 ⇒ jump to 3!' },
-  { short: '5²−1 (4|x−y)', label: 'p=2: 5²−1² (4|x−y, a=2)', p: 2, x: 5, y: 1, n: 2, note: '4 | x−y breaks tie ⇒ +1 lift!' },
+  { short: '7³−1 (p=3)', label: 'p=3: 7³−1³ (odd p, a=1)', p: 3, x: 7, y: 1, n: 3, note: 'Unique min at k=1 ⇒ +1 lift' },
+  { short: '11⁵−1 (p=5)', label: 'p=5: 11⁵−1⁵ (odd p, a=1)', p: 5, x: 11, y: 1, n: 5, note: 'Unique min at k=1 ⇒ +1 lift' },
+  { short: '3²−1 (tie)', label: 'p=2: 3²−1² (tie at a=1)', p: 2, x: 3, y: 1, n: 2, note: 'k=1 & k=2 tie at v₂=2 ⇒ jump to 3' },
+  { short: '5²−1 (4|x−y)', label: 'p=2: 5²−1² (4|x−y, a=2)', p: 2, x: 5, y: 1, n: 2, note: '4 | x−y breaks tie ⇒ +1 lift' },
 ];
 
 export const lteTowerProof: ProofModule = {

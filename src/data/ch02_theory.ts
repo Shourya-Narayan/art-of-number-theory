@@ -14,41 +14,41 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'An integer $p > 1$ is called **prime** if its only positive divisors are $1$ and $p$. An integer $n > 1$ that is not prime is called **composite**; equivalently, $n$ is composite if and only if $n = ab$ for some integers $a, b$ satisfying $1 < a \\le b < n$. The integer $1$ is a **unit** (multiplicatively invertible in $\\mathbb{Z}$) and is neither prime nor composite.',
     keyIdea:
-      'Partition $\\mathbb{Z}_{>0}$ into three disjoint classes: the unit $\\{1\\}$, the primes, and the composites; separating irreducibility ($p = ab \\implies a = 1$ or $b = 1$) from primality ($p \\mid ab \\implies p \\mid a$ or $p \\mid b$).',
+      'Positive integers split into three disjoint sets: the unit $\\{1\\}$, the primes, and the composites. In $\\mathbb{Z}$, the definition describes irreducibility ($p = ab \\implies a = 1$ or $b = 1$), which Lemma 2.6 later shows is equivalent to primality ($p \\mid ab \\implies p \\mid a$ or $p \\mid b$).',
     steps: [
       {
-        label: '1. Three-Way Partition of Positive Integers',
+        label: '1. Three-way partition of positive integers',
         math: [
           '\\mathbb{Z}_{>0} = \\{1\\} \\;\\sqcup\\; \\{\\text{primes}\\} \\;\\sqcup\\; \\{\\text{composites}\\}',
           'n > 1 \\text{ composite} \\iff \\exists\\, a, b \\in \\mathbb{Z}:\\; n = ab,\\; 1 < a \\le b < n',
         ],
-        note: 'Excluding $1$ from the primes is essential: if $1$ were prime, $6 = 2\\cdot 3 = 1\\cdot 2\\cdot 3 = 1^2\\cdot 2\\cdot 3$ would destroy unique factorization.',
+        note: 'Excluding $1$ from the primes is not a whim: if $1$ were prime, identities such as $6 = 2\\cdot 3 = 1\\cdot 2\\cdot 3 = 1^2\\cdot 2\\cdot 3$ would violate uniqueness of prime factorization.',
         isKeyManipulation: true,
         tag: 'prime-part',
         chips: [{ text: '$1 < a \\le b < n$', tone: 'gold', tag: 'prime-part' }],
       },
       {
-        label: '2. Irreducibility vs. Primality Over Z',
+        label: '2. Irreducibility versus primality in Z',
         math: [
           '\\text{Irreducibility: } p = ab \\; (a,b \\in \\mathbb{Z}_{>0}) \\implies a = 1 \\text{ or } b = 1',
           '\\text{Primality: } p \\mid ab \\implies p \\mid a \\text{ or } p \\mid b',
         ],
-        note: 'Definition 2.1 actually defines irreducibility; over $\\mathbb{Z}$, Euclid\'s Lemma (Lem 2.6) upgrades every irreducible integer to a prime.',
+        note: 'Definition 2.1 characterizes irreducibility (having no nontrivial factorization). In $\\mathbb{Z}$, Euclid\'s Lemma (Lem 2.6) proves that every irreducible integer also satisfies the prime divisibility property.',
         tag: 'irred-vs-prime',
         chips: [{ text: '$p \\mid ab \\Rightarrow p \\mid a \\text{ or } p \\mid b$', tone: 'blue', tag: 'irred-vs-prime' }],
       },
       {
-        label: '3. Unit Role & Canonical Consequence',
+        label: '3. Role of the unit 1',
         math: ['360 = 2^3 \\cdot 3^2 \\cdot 5^1 \\quad (1 \\text{ excluded so exponents are unique})'],
-        note: 'Because $1$ is invertible ($1 \\cdot 1 = 1$), treating it as a unit keeps canonical factorizations unique.',
+        note: 'Because $1$ is a multiplicative unit ($1 \\cdot 1 = 1$), separating it from the primes ensures that the exponents in a canonical factorization like $360 = 2^3 \\cdot 3^2 \\cdot 5^1$ are uniquely determined.',
         tag: 'unit-role',
         chips: [{ text: '$1 \\text{ is not prime}$', tone: 'green', tag: 'unit-role' }],
       },
     ],
     takeaway:
-      'Always verify $p > 1$ when claiming primality; calling $1$ a prime immediately breaks uniqueness in the Fundamental Theorem of Arithmetic.',
+      'Whenever an expression factors as $AB$ and is assumed prime, verify that one factor equals $1$ and the other is strictly greater than $1$.',
     pitfall:
-      'Forgetting the condition $p > 1$ (e.g., when factoring $n^4 + 4$ or $a^n - b^n$ and forgetting to check whether the smaller factor equals $1$).',
+      'When proving $n^4 + 4$ or $a^n - b^n$ is composite by factoring it as $AB$, failing to check $A > 1$ and $B > 1$ misses valid prime values such as $1^4 + 4 = 5$ where the smaller factor equals $1$.',
   },
   {
     id: 'thm-2.4',
@@ -65,33 +65,35 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'If $n > 1$ is composite, then $n$ has a prime divisor $p$ satisfying $p \\le \\sqrt{n}$. Contrapositively, if $n > 1$ has no prime divisor $p \\le \\sqrt{n}$, then $n$ is prime.',
     keyIdea:
-      'By Well-Ordering (Def 1.1), take the least divisor $p > 1$ of $n$: minimality simultaneously forces $p$ to be prime and forces $p \\le n/p$, giving $p^2 \\le n$.',
+      'Apply the Well-Ordering Principle (Def 1.1) to the set of divisors of $n$ greater than $1$. Choosing the least such divisor $p$ forces $p$ to be prime and gives $p \\le n/p$, hence $p^2 \\le n$.',
     steps: [
       {
-        label: '1. Select Least Divisor p > 1 via Well-Ordering',
+        label: '1. Choose the least divisor p > 1',
         math: ['S = \\{d \\in \\mathbb{Z}_{>0} : d > 1 \\text{ and } d \\mid n\\} \\neq \\varnothing, \\qquad p := \\min S'],
-        note: 'Since $n$ is composite, it has a proper divisor $a$ with $1 < a < n$, so $S$ is nonempty and $p \\le a < n$.',
+        note: 'Because $n$ is composite, it admits a divisor $a$ with $1 < a < n$. Thus the set $S$ of divisors of $n$ greater than $1$ is nonempty, and by Well-Ordering it has a least element $p \\le a < n$.',
         tag: 'sqrt-min',
         chips: [{ text: '$p = \\min\\{d > 1 : d \\mid n\\}$', tone: 'blue', tag: 'sqrt-min' }],
       },
       {
-        label: '2. Prove p Is Prime',
+        label: '2. Verify that p is prime',
         math: ['p = uv \\; (1 < u < p) \\implies u \\mid p \\mid n \\implies u \\in S,\\; u < p \\quad (\\text{contradiction})'],
-        note: 'If the smallest divisor $p > 1$ of $n$ were composite ($p = uv$ with $1 < u < p$), then $u$ would also divide $n$ and belong to $S$, beating the supposed minimum $p$; forcing $p$ to be prime!',
+        note: 'Suppose for contradiction that $p = uv$ with $1 < u < p$. By transitivity of divisibility, $u \\mid p$ and $p \\mid n$ imply $u \\mid n$, so $u \\in S$ with $u < p$, contradicting the minimality of $p$.',
         tag: 'sqrt-prime',
         chips: [{ text: '$p \\text{ is prime}$', tone: 'blue', tag: 'sqrt-prime' }],
       },
       {
-        label: '3. Bound p ≤ √n and Power the Sieve of Eratosthenes',
+        label: '3. Bound p ≤ √n and deduce the sieve cutoff',
         math: ['n = pq \\; (p < n \\implies q > 1 \\implies q \\in S) \\implies p \\le q \\implies p^2 \\le pq = n \\implies p \\le \\sqrt{n}'],
-        note: 'In the Sieve of Eratosthenes up to $N$, crossing out multiples of each prime $p \\le \\sqrt{N}$ starting at $p^2$ eliminates every composite in $[2, N]$.',
+        note: 'Writing $n = pq$, we have $p < n$, so $q > 1$ and $q \\in S$. Minimality of $p$ forces $p \\le q$, giving $p^2 \\le pq = n$ and hence $p \\le \\sqrt{n}$; in the Sieve of Eratosthenes up to $N$, crossing multiples of primes $p \\le \\sqrt{N}$ starting at $p^2$ removes every composite.',
         isKeyManipulation: true,
         tag: 'sqrt-bound',
         chips: [{ text: '$p^2 \\le pq = n \\implies p \\le \\sqrt{n}$', tone: 'green', tag: 'sqrt-bound' }],
       },
     ],
     takeaway:
-      'Theorem 2.4 caps trial division at $\\lfloor \\sqrt{n} \\rfloor$ and starts each Sieve of Eratosthenes crossing pass at $p^2$ (every smaller multiple $kp$ with $2 \\le k < p$ was already crossed out by a prime $\\le k$).',
+      'This bound caps trial division at $\\lfloor \\sqrt{n} \\rfloor$ and explains why each pass of the Sieve of Eratosthenes starts at $p^2$: any smaller multiple $kp$ with $2 \\le k < p$ already has a prime factor smaller than $p$.',
+    pitfall:
+      'Stopping trial division strictly below $\\sqrt{n}$ misses prime squares such as $289 = 17^2$ if one stops at $13$. Also note that the theorem only guarantees a smallest prime factor at most $\\sqrt{n}$; a composite number can still have a prime factor larger than $\\sqrt{n}$, as in $221 = 13 \\cdot 17$.',
     relations: [
       { kind: 'requires', target: '1/def-1.1' },
       { kind: 'requires', target: '2/def-2.1' },
@@ -112,40 +114,42 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     statement:
       '(a) Find the complete prime factorization of $2093$. (b) Prove that $509$ is prime.',
     keyIdea:
-      'Test primes only up to $\\lfloor \\sqrt{n} \\rfloor$ via Theorem 2.4 ($\\lfloor \\sqrt{2093} \\rfloor = 45$ and $\\lfloor \\sqrt{509} \\rfloor = 22$), and shrink the upper bound immediately after extracting each factor.',
+      'When asked to factor or certify primality of a concrete three- or four-digit integer, start by computing $\\lfloor\\sqrt{n}\\rfloor$ to bound the candidate primes ($45$ for $2093$, $22$ for $509$), and recompute the square-root bound each time a factor is pulled out.',
     steps: [
       {
-        label: '1. Part (a): Peel Off First Prime Factor 7',
+        label: '1. Part (a): extract the smallest prime factor 7',
         math: ['2 \\nmid 2093,\\; 3 \\nmid 2093\\;(2093 = 3\\cdot 697 + 2),\\; 5 \\nmid 2093', '2093 = 7 \\cdot 299'],
-        note: 'Testing primes in ascending order up to $\\sqrt{2093} \\approx 45.7$ eliminates $2, 3, 5$ right away; $7$ is the very first hit, splitting $2093 = 7 \\cdot 299$ and slashing the search ceiling to $\\sqrt{299} \\approx 17.3$.',
+        note: 'Testing primes in ascending order up to $\\lfloor\\sqrt{2093}\\rfloor = 45$ rules out $2, 3,$ and $5$ by inspection. Dividing by $7$ gives $2093 = 7 \\cdot 299$, lowering the remaining search ceiling to $\\lfloor\\sqrt{299}\\rfloor = 17$.',
         tag: 'we25-peel',
         chips: [{ text: '$2093 = 7 \\cdot 299$', tone: 'blue', tag: 'we25-peel' }],
       },
       {
-        label: '2. Shrink Ceiling Immediately to √299',
+        label: '2. Reduce the ceiling to √299 and finish factoring',
         math: [
           '17^2 = 289 < 299 < 324 = 18^2 \\implies \\lfloor \\sqrt{299} \\rfloor = 17',
           '299 = 7\\cdot 42 + 5 = 11\\cdot 27 + 2 = 13\\cdot 23 \\implies 2093 = 7\\cdot 13\\cdot 23',
         ],
-        note: 'Because no prime $< 7$ divides $2093$, only $p \\in \\{7, 11, 13, 17\\}$ need checking! Once $2093 = 7 \\cdot 13 \\cdot 23$ appears, $23$ is prime ($\\lfloor \\sqrt{23} \\rfloor = 4$ and neither $2$ nor $3$ divides $23$), completing the prime factorization.',
+        note: 'Since no prime below $7$ divides $2093$, the remaining factor $299$ only needs checking against $p \\in \\{7, 11, 13, 17\\}$. Finding $299 = 13 \\cdot 23$ leaves $23$, which is prime since $\\lfloor\\sqrt{23}\\rfloor = 4$ and $2, 3 \\nmid 23$.',
         isKeyManipulation: true,
         tag: 'we25-shrink',
         chips: [{ text: '$\\lfloor\\sqrt{299}\\rfloor = 17$', tone: 'gold', tag: 'we25-shrink' }],
       },
       {
-        label: '3. Part (b): Certify 509 Is Prime Using 8 Primes',
+        label: '3. Part (b): verify 509 is prime via primes ≤ 22',
         math: [
           '22^2 = 484 < 509 < 529 = 23^2 \\implies p \\in \\{2, 3, 5, 7, 11, 13, 17, 19\\}',
           '509 = 2\\cdot 254 + 1 = 3\\cdot 169 + 2 = 5\\cdot 101 + 4 = 7\\cdot 72 + 5',
           '= 11\\cdot 46 + 3 = 13\\cdot 39 + 2 = 17\\cdot 29 + 16 = 19\\cdot 26 + 15',
         ],
-        note: 'Every remainder is nonzero, so $509$ has no prime divisor $\\le \\sqrt{509}$ and is prime by Theorem 2.4.',
+        note: 'Because $22^2 = 484 < 509 < 529 = 23^2$, Theorem 2.4 requires checking only the eight primes up to $19$. Every division leaves a nonzero remainder, so $509$ has no prime divisor at most $\\sqrt{509}$ and is prime.',
         tag: 'we25-509',
         chips: [{ text: '$509 \\text{ is prime}$', tone: 'green', tag: 'we25-509' }],
       },
     ],
     takeaway:
-      'Always shrink $\\lfloor \\sqrt{n} \\rfloor$ after peeling off each prime factor: factoring $2093 = 7 \\cdot 299$ drops the prime ceiling from $45$ down to $17$, cutting trial divisions by more than half.',
+      'Recomputing $\\lfloor\\sqrt{n}\\rfloor$ after peeling off each prime factor cuts the remaining search sharply: extracting $7$ from $2093$ drops the upper bound from $45$ to $17$ and skips all primes below $7$.',
+    pitfall:
+      'Keeping the original bound $\\sqrt{2093} \\approx 45$ or re-testing $2, 3, 5$ on the quotient $299$ wastes work; once $p$ is the least prime factor of $n$, every prime factor of $n/p$ lies at least at $p$ and at most at $\\sqrt{n/p}$ unless $n/p$ is already prime.',
     relations: [
       { kind: 'requires', target: '2/thm-2.4' },
     ],
@@ -164,36 +168,38 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be a prime and $a, b \\in \\mathbb{Z}$. If $p \\mid ab$, then $p \\mid a$ or $p \\mid b$. More generally, if $p \\mid a_1 a_2 \\cdots a_k$ ($k \\ge 1$), then $p \\mid a_i$ for some $1 \\le i \\le k$; if in addition each $a_i$ is prime, then $p = a_i$ for some $i$.',
     keyIdea:
-      'If $p \\nmid a$, then $\\gcd(p, a) = 1$, so Bézout\'s identity $px + ay = 1$ multiplied by $b$ yields $pbx + (ab)y = b$, forcing $p \\mid b$; extend to $k$ factors by induction.',
+      'Because $p$ has no positive divisors other than $1$ and $p$, assuming $p \\nmid a$ forces $\\gcd(p, a) = 1$. Multiplying Bézout\'s relation $px + ay = 1$ by $b$ writes $b = p(bx) + (ab)y$, making $p \\mid b$ immediate.',
     steps: [
       {
-        label: '1. Two-Factor Proof via Bézout',
+        label: '1. Two-factor case via Bézout\'s identity',
         math: [
           'p \\nmid a \\implies \\gcd(p, a) = 1 \\implies \\exists\\, x, y \\in \\mathbb{Z}:\\; px + ay = 1',
           'p(bx) + (ab)y = b \\implies p \\mid b',
         ],
-        note: 'Since the only positive divisors of $p$ are $1$ and $p$, $p \\nmid a$ immediately gives $\\gcd(p, a) = 1$, and Theorem 1.8(d) / Theorem 1.7 forces $p \\mid b$.',
+        note: 'If $p \\mid a$, we are done. Otherwise the only common positive divisor of $p$ and $a$ is $1$, so $\\gcd(p, a) = 1$; by Theorem 1.7 there exist integers $x, y$ with $px + ay = 1$, and multiplying by $b$ yields $p \\mid b$ because $p$ divides both $p(bx)$ and $(ab)y$.',
         isKeyManipulation: true,
         tag: 'euclid-bezout',
         chips: [{ text: '$pbx + (ab)y = b$', tone: 'gold', tag: 'euclid-bezout' }],
       },
       {
-        label: '2. Induction to k Factors',
+        label: '2. Induction to k factors',
         math: ['p \\mid a_1(a_2 \\cdots a_{k+1}) \\implies p \\mid a_1 \\text{ or } p \\mid a_2 \\cdots a_{k+1}'],
-        note: 'Base case $k = 1$ is immediate; the inductive step splits off $a_1$ via the two-factor case and applies the inductive hypothesis to $a_2 \\cdots a_{k+1}$.',
+        note: 'The base case $k = 1$ is tautological. For the inductive step, view $a_1 a_2 \\cdots a_{k+1}$ as $a_1(a_2 \\cdots a_{k+1})$, apply the two-factor case to get $p \\mid a_1$ or $p \\mid a_2 \\cdots a_{k+1}$, and apply the inductive hypothesis in the second branch.',
         tag: 'euclid-ind',
         chips: [{ text: '$p \\mid a_1\\cdots a_k \\Rightarrow \\exists i,\\; p \\mid a_i$', tone: 'blue', tag: 'euclid-ind' }],
       },
       {
-        label: '3. Prime-Factor Corollary',
+        label: '3. Equality when the factors are prime',
         math: ['a_i \\text{ prime and } p \\mid a_i \\implies p \\in \\{1, a_i\\} \\implies p = a_i'],
-        note: 'Because $p > 1$, dividing another prime forces strict equality $p = a_i$; the exact engine of FTA uniqueness.',
+        note: 'If each $a_i$ is prime, then $p \\mid a_i$ forces $p \\in \\{1, a_i\\}$. Because $p > 1$, we must have $p = a_i$, which is the exact cancellation step needed to prove uniqueness in Theorem 2.7.',
         tag: 'euclid-eq',
         chips: [{ text: '$p = a_i$', tone: 'green', tag: 'euclid-eq' }],
       },
     ],
     takeaway:
-      'Euclid\'s Lemma is the bridge from Bézout\'s identity to unique factorization: it upgrades every irreducible integer $p$ into a genuine prime ($p \\mid ab \\Rightarrow p \\mid a$ or $p \\mid b$).',
+      'Euclid\'s Lemma is where Bézout\'s identity enters multiplicative number theory: it is the exact step that upgrades an irreducible integer into a prime and makes unique factorization hold in $\\mathbb{Z}$.',
+    pitfall:
+      'The implication $n \\mid ab \\implies n \\mid a$ or $n \\mid b$ fails for composite $n$: for instance, $6 \\mid 4 \\cdot 9$ while $6 \\nmid 4$ and $6 \\nmid 9$. Even for a prime square, $p^2 \\mid ab$ only implies $v_p(a) + v_p(b) \\ge 2$, not $p^2 \\mid a$ or $p^2 \\mid b$ (test $4 \\mid 2 \\cdot 6$).',
     relations: [
       { kind: 'requires', target: '1/thm-1.7' },
       { kind: 'requires', target: '1/thm-1.8' },
@@ -214,44 +220,86 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Every integer $n > 1$ can be expressed as a product of prime numbers (a single prime being a product of one factor), and this factorization is unique up to the ordering of the prime factors.',
     keyIdea:
-      'Apply Well-Ordering (Def 1.1) twice: first to the least unfactorable $m > 1$ (splitting $m = ab$ breaks minimality), then to the least $m > 1$ with two distinct factorizations (canceling $p_1 = q_j$ via Lem 2.6 breaks minimality).',
+      'Apply the Well-Ordering Principle (Def 1.1) twice: first to the least integer $m > 1$ without a prime factorization (splitting $m = ab$ contradicts minimality), and then to the least $m > 1$ with two distinct factorizations (canceling $p_1 = q_j$ via Lemma 2.6 contradicts minimality).',
     whyItWorks:
-      'Every integer $> 1$ has a unique "prime DNA": splitting composites always terminates in primes, and Euclid\'s Lemma guarantees a prime dividing a product must match one of its factors; so two factorizations of the same number cancel prime-by-prime until nothing differs.',
+      'Existence holds because repeatedly splitting composite numbers strictly decreases the factors and must terminate at primes. Uniqueness is subtler and relies on Euclid\'s Lemma: a prime dividing a product must match one of the factors on the other side, allowing the two factorizations to cancel prime by prime.',
     steps: [
       {
-        label: '1. Existence via Minimal Counterexample',
+        label: '1. Existence via minimal counterexample',
         math: [
           'C = \\{n > 1 : n \\text{ has no prime factorization}\\}, \\qquad m = \\min C',
           'm \\text{ is composite} \\implies m = ab \\; (1 < a, b < m) \\implies a, b \\notin C',
         ],
-        note: 'Since $m \\in C$ satisfies $m > 1$ and cannot be prime (a prime is already a one-factor prime product), $m$ is composite: $m = ab$ with $1 < a, b < m$. By minimality of $m$, both $a, b \\notin C$, so multiplying their prime factorizations $a = p_1\\cdots p_r$ and $b = q_1\\cdots q_s$ gives $m = p_1\\cdots p_r q_1\\cdots q_s$, contradicting $m \\in C$. Hence $C = \\varnothing$.',
+        note: 'Assume $C$ is nonempty and let $m = \\min C$. Then $m$ cannot be prime (a prime is a one-factor product of primes), so $m = ab$ with $1 < a, b < m$. By minimality of $m$, both $a$ and $b$ lie outside $C$, so multiplying their prime factorizations factors $m$ into primes, contradicting $m \\in C$.',
         tag: 'fta-exist',
         chips: [{ text: '$m = ab \\implies C = \\varnothing$', tone: 'blue', tag: 'fta-exist' }],
       },
       {
-        label: '2. Uniqueness Setup: Least Ambiguous m',
+        label: '2. Uniqueness setup: minimal ambiguous integer m',
         math: [
           'U = \\{n > 1 : n \\text{ has two distinct prime factorizations}\\}, \\qquad m = \\min U',
           'm = p_1 p_2 \\cdots p_r = q_1 q_2 \\cdots q_s \\qquad (r, s \\ge 2)',
         ],
-        note: 'Assume $U \\neq \\varnothing$ and let $m = \\min U$. If $r = 1$, then $p_1 = q_1\\cdots q_s$ forces $s = 1$ and $p_1 = q_1$, contradicting distinctness; symmetrically $s \\ge 2$.',
+        note: 'Assume $U$ is nonempty and let $m = \\min U$ have two distinct prime factorizations $p_1 \\cdots p_r = q_1 \\cdots q_s$. If $r = 1$, then $p_1 = q_1 \\cdots q_s$ forces $s = 1$ and $p_1 = q_1$ by definition of a prime, contradicting distinctness; hence $r, s \\ge 2$.',
         tag: 'fta-minu',
         chips: [{ text: '$p_1\\cdots p_r = q_1\\cdots q_s$', tone: 'blue', tag: 'fta-minu' }],
       },
       {
-        label: '3. Cancel p₁ = qⱼ via Euclid\'s Lemma & Descend',
+        label: '3. Cancel p₁ = qⱼ via Euclid\'s Lemma',
         math: [
           'p_1 \\mid q_1 q_2 \\cdots q_s \\xrightarrow{\\text{Lem 2.6}} p_1 = q_j \\text{ for some } 1 \\le j \\le s',
           "m' := \\frac{m}{p_1} = p_2 \\cdots p_r = q_1 \\cdots \\widehat{q_j} \\cdots q_s \\quad (1 < m' < m)",
         ],
-        note: 'By minimality of $m$, $m\' \\notin U$, so the two factorizations of $m\'$ agree up to permutation; reinserting $p_1 = q_j$ forces the factorizations of $m$ to coincide, contradiction! Thus $U = \\varnothing$.',
+        note: 'Since $p_1 \\mid q_1 \\cdots q_s$ and every $q_j$ is prime, Lemma 2.6 gives $p_1 = q_j$ for some $j$. Dividing by $p_1$ yields $1 < m\' = m/p_1 < m$, so by minimality of $m$ the two factorizations of $m\'$ agree up to order; restoring $p_1 = q_j$ shows the factorizations of $m$ agreed as well, a contradiction.',
         isKeyManipulation: true,
         tag: 'fta-cancel',
         chips: [{ text: '$p_1 = q_j \\implies m/p_1 < m$', tone: 'gold', tag: 'fta-cancel' }],
       },
     ],
+    altSolutions: [
+      {
+        title: 'Alt: Lindemann–Zermelo minimal-counterexample descent (without Bézout)',
+        summary:
+          'Proves uniqueness directly from Well-Ordering without Bézout\'s identity or Euclid\'s Lemma by forming $m - p_1 q_2 \\cdots q_s$ on the least counterexample $m$.',
+        steps: [
+          {
+            label: '1. Choose the least counterexample m with disjoint prime factors',
+            math: [
+              'm = p_1 p_2 \\cdots p_r = q_1 q_2 \\cdots q_s \\qquad (p_1 \\le \\dots \\le p_r,\\; q_1 \\le \\dots \\le q_s,\\; r, s \\ge 2)',
+              '\\{p_1, \\dots, p_r\\} \\cap \\{q_1, \\dots, q_s\\} = \\varnothing, \\qquad \\text{by symmetry, } p_1 < q_1',
+            ],
+            note: 'Having established existence by strong induction, suppose $U = \\{n > 1 : n \\text{ has two distinct prime factorizations}\\}$ is nonempty and take $m = \\min U$. No prime can appear on both sides (dividing by it would produce a smaller element of $U$), and $r, s \\ge 2$ since a prime cannot equal a product of two or more primes.',
+            tag: 'zerm-min',
+            chips: [{ text: '$p_1 < q_1$, disjoint primes', tone: 'blue', tag: 'zerm-min' }],
+          },
+          {
+            label: '2. Form the smaller witness m′ = m - p₁q₂⋯qₛ',
+            math: [
+              "m' := m - p_1 q_2 \\cdots q_s = p_1(p_2 \\cdots p_r - q_2 \\cdots q_s) = (q_1 - p_1) q_2 \\cdots q_s",
+              "q_1 - p_1 \\ge 1 \\;\\text{ and }\\; q_2 \\cdots q_s \\ge 2 \\implies 1 < m' < m",
+            ],
+            note: 'Since $p_1 < q_1$ and $s \\ge 2$, the integer $m\' = (q_1 - p_1) q_2 \\cdots q_s$ satisfies $1 < m\' < m$, so by minimality of $m$ it has a unique prime factorization. On the other hand, $m\' = p_1(p_2 \\cdots p_r - q_2 \\cdots q_s)$ shows $p_1 \\mid m\'$, so factoring $m\'/p_1$ shows that $p_1$ must occur in the unique factorization of $m\'$.',
+            isKeyManipulation: true,
+            tag: 'zerm-diff',
+            chips: [{ text: "$1 < m' < m,\\; p_1 \\mid m'$", tone: 'gold', tag: 'zerm-diff' }],
+          },
+          {
+            label: '3. Force p₁ | (q₁ - p₁) to reach a contradiction',
+            math: [
+              "m' = (q_1 - p_1) q_2 \\cdots q_s \\;\\land\\; p_1 \\notin \\{q_2, \\dots, q_s\\} \\implies p_1 \\mid (q_1 - p_1)",
+              'p_1 \\mid (q_1 - p_1) \\implies p_1 \\mid q_1 \\implies p_1 = q_1 \\quad (\\text{contradiction})',
+            ],
+            note: 'Combining a prime factorization of $q_1 - p_1$ (empty if $q_1 - p_1 = 1$) with $q_2 \\cdots q_s$ yields the unique prime factorization of $m\'$. Because $p_1$ must appear in this factorization while $p_1 \\notin \\{q_2, \\dots, q_s\\}$, we obtain $q_1 - p_1 > 1$ and $p_1 \\mid (q_1 - p_1)$, which gives $p_1 \\mid q_1$ and contradicts $p_1 < q_1$.',
+            tag: 'zerm-done',
+            chips: [{ text: '$p_1 \\mid (q_1 - p_1) \\Rightarrow p_1 = q_1$', tone: 'green', tag: 'zerm-done' }],
+          },
+        ],
+      },
+    ],
     takeaway:
-      'Every positive integer has one unique prime-factor fingerprint, turning multiplicative equations into coordinatewise linear equations on prime exponents.',
+      'Unique prime factorization lets us replace multiplicative equations in $\\mathbb{Z}_{>0}$ with independent linear equations on prime exponents.',
+    pitfall:
+      'Calling $1$ prime breaks uniqueness via $6 = 2\\cdot 3 = 1\\cdot 2\\cdot 3$. Also keep in mind that unique factorization is a property of $\\mathbb{Z}$, not every number ring: in $\\mathbb{Z}[\\sqrt{-5}]$, the integer $6 = 2\\cdot 3 = (1 + \\sqrt{-5})(1 - \\sqrt{-5})$ admits two genuinely distinct irreducible factorizations.',
     relations: [
       { kind: 'requires', target: '1/def-1.1' },
       { kind: 'requires', target: '2/def-2.1' },
@@ -271,33 +319,35 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Grouping identical primes in strictly ascending order yields the unique **canonical form** of any integer $n > 1$: $n = p_1^{a_1} p_2^{a_2} \\cdots p_k^{a_k}$, where $p_1 < p_2 < \\cdots < p_k$ are primes and $a_1, \\dots, a_k \\in \\mathbb{Z}_{>0}$. For $n = 1$, this is the empty product ($k = 0$).',
     keyIdea:
-      'Collect repeated primes from Theorem 2.7 into positive exponents and sort $p_1 < p_2 < \\cdots < p_k$ so every positive integer corresponds to a unique canonical expression.',
+      'Group repeated primes from Theorem 2.7 into prime powers with positive exponents and order the bases strictly ($p_1 < p_2 < \\cdots < p_k$) so that each positive integer has a single canonical representation.',
     steps: [
       {
-        label: '1. Ascending Prime Powers',
+        label: '1. Ascending prime powers',
         math: ['n = p_1^{a_1} p_2^{a_2} \\cdots p_k^{a_k} \\qquad (p_1 < p_2 < \\cdots < p_k,\\; a_i \\in \\mathbb{Z}_{>0})'],
-        note: 'Sorting the prime bases removes ordering ambiguity, giving a single canonical representation for every $n > 1$.',
+        note: 'Collecting repeated occurrences of each prime into a positive exponent $a_i$ and insisting on $p_1 < p_2 < \\cdots < p_k$ removes all permutation ambiguity from Theorem 2.7.',
         isKeyManipulation: true,
         tag: 'canon-form',
         chips: [{ text: '$n = \\prod_{i=1}^k p_i^{a_i}$', tone: 'gold', tag: 'canon-form' }],
       },
       {
-        label: '2. Empty Product Convention for n = 1',
+        label: '2. Empty product convention for n = 1',
         math: ['1 = \\prod_{i \\in \\varnothing} p_i^{a_i} \\qquad (k = 0)'],
-        note: 'Treating $n = 1$ as the empty product keeps $\\tau(1) = 1$, $v_p(1) = 0$, and multiplicative formulas uniform with zero special cases.',
+        note: 'Interpreting $n = 1$ as the empty product ($k = 0$) makes multiplicative formulas such as $\\tau(n) = \\prod (a_i + 1)$ and $v_p(1) = 0$ work uniformly at $n = 1$ without separate cases.',
         tag: 'canon-one',
         chips: [{ text: '$k = 0 \\iff n = 1$', tone: 'blue', tag: 'canon-one' }],
       },
       {
-        label: '3. Numerical Check & Why 1 Is Excluded',
+        label: '3. Example and why 1 is excluded',
         math: ['360 = 2^3 \\cdot 3^2 \\cdot 5^1 \\quad (\\text{unique because } 1 \\text{ is not prime})'],
-        note: 'Why is $1$ excluded from the primes? Because multiplying by $1$ changes nothing, so $6 = 2\\cdot 3 = 1\\cdot 2\\cdot 3 = 1^5\\cdot 2\\cdot 3$ would shatter the unique prime DNA of every integer!',
+        note: 'Excluding $1$ from the primes is what fixes the representation $360 = 2^3 \\cdot 3^2 \\cdot 5^1$: if $1$ were permitted as a prime base, inserting arbitrary powers $1^m$ would produce infinitely many factorizations.',
         tag: 'canon-ex',
         chips: [{ text: '$360 = 2^3\\cdot 3^2\\cdot 5^1$', tone: 'green', tag: 'canon-ex' }],
       },
     ],
     takeaway:
-      'Canonical form fixes both prime order ($p_1 < \\cdots < p_k$) and multiplicities ($a_i \\ge 1$), setting up the $p$-adic valuation vector $(v_p(n))_{p \\text{ prime}}$.',
+      'Canonical form standardizes both the ordering of primes and their multiplicities, providing the coordinate system for the $p$-adic valuation $v_p(n)$.',
+    pitfall:
+      'Allowing zero exponents $a_i = 0$ or dropping strict ordering $p_1 < \\cdots < p_k$ destroys uniqueness of the written factor list; similarly, $n = 1$ is the empty product ($k = 0$), not a prime power.',
     relations: [
       { kind: 'requires', target: '2/def-2.1' },
       { kind: 'requires', target: '2/thm-2.7' },
@@ -317,47 +367,88 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     page: 62,
     statement: 'There are infinitely many prime numbers.',
     keyIdea:
-      'Assume finitely many primes $p_1, \\dots, p_r$, form $N = p_1 p_2 \\cdots p_r + 1 > 1$, and pick ANY prime divisor $q \\mid N$: since $q \\mid N$ while every $p_i \\mid (N - 1)$, setting $q = p_i$ would force $q \\mid 1$, so $q$ must be a brand-new prime.',
+      'Assume for contradiction that $p_1, \\dots, p_r$ is the complete list of primes, form $N = p_1 p_2 \\cdots p_r + 1 > 1$, and take any prime divisor $q$ of $N$. Since every $p_i$ divides $N - 1$, having $q = p_i$ would force $q \\mid 1$, so $q$ cannot lie on the list.',
     whyItWorks:
-      'Take any finite list of primes, multiply them all together, and add $1$. The resulting number leaves remainder $1$ when divided by EVERY prime on your list, so whatever prime divides it MUST be missing from your list!',
+      'Adding $1$ to the product of any finite set of primes produces an integer $N > 1$ that leaves remainder $1$ upon division by each listed prime. Therefore no prime on the list can divide $N$, yet $N$ must have at least one prime divisor.',
     steps: [
       {
-        label: '1. Assume Finite Prime List & Build N = P + 1',
+        label: '1. Assume a finite list of primes and form N = P + 1',
         math: ['P := p_1 p_2 \\cdots p_r, \\qquad N := P + 1 \\ge 2 + 1 = 3 > 1'],
-        note: 'Assume for contradiction that $p_1, \\dots, p_r$ ($r \\ge 1$, since $2$ is prime) are ALL the primes, and multiply them to build the shifted primorial $N = P + 1$.',
+        note: 'Suppose for contradiction that $p_1, \\dots, p_r$ ($r \\ge 1$, since $2$ is prime) are all the primes. Multiply them to form $P = p_1 \\cdots p_r$ and set $N = P + 1 \\ge 3$.',
         isKeyManipulation: true,
         tag: 'euc-build',
         chips: [{ text: '$N = p_1\\cdots p_r + 1$', tone: 'gold', tag: 'euc-build' }],
       },
       {
-        label: '2. Observe Remainder 1 Modulo Every Listed Prime',
+        label: '2. Check remainders modulo each listed prime',
         math: [
           'N = p_1 p_2 \\cdots p_r + 1 \\implies N \\equiv 1 \\pmod{p_i} \\quad (\\forall\\, 1 \\le i \\le r)',
           '\\text{Numerical caution: } 2\\cdot 3\\cdot 5\\cdot 7\\cdot 11\\cdot 13 + 1 = 30031 = 59 \\cdot 509',
         ],
-        note: 'Adding $1$ shifts every $p_i$-multiple out of phase: dividing $N$ by any $p_i$ in your list leaves remainder $1$. Beware that $N$ itself need NOT be prime ($30031 = 59 \\cdot 509$ is composite!).',
+        note: 'Because $p_i \\mid P$ for every $1 \\le i \\le r$, dividing $N = P + 1$ by any $p_i$ leaves remainder $1$. Note that $N$ itself need not be prime; for instance, $2\\cdot 3\\cdot 5\\cdot 7\\cdot 11\\cdot 13 + 1 = 30031 = 59 \\cdot 509$ is composite.',
         tag: 'euc-rem',
         chips: [{ text: '$N \\equiv 1 \\pmod{p_i}$', tone: 'blue', tag: 'euc-rem' }],
       },
       {
-        label: '3. Extract Any Prime Factor q | N',
+        label: '3. Take a prime divisor q of N',
         math: ['N > 1 \\implies \\exists \\text{ prime } q :\\; q \\mid N'],
-        note: 'By Theorem 2.7 (or Well-Ordering as in Thm 2.4), every integer $N > 1$ has at least one prime divisor $q$; if $p_1, \\dots, p_r$ are all primes, then $q = p_i$ for some $i$.',
+        note: 'Because $N > 1$, Theorem 2.4 (or Theorem 2.7) guarantees at least one prime divisor $q \\mid N$. Under our assumption that $p_1, \\dots, p_r$ exhaust the primes, we must have $q = p_i$ for some $i$.',
         tag: 'euc-factor',
         chips: [{ text: '$\\exists \\text{ prime } q : q \\mid N$', tone: 'violet', tag: 'euc-factor' }],
       },
       {
-        label: '4. Subtract to Force q | 1 Contradiction',
+        label: '4. Deduce q | 1 for a contradiction',
         math: ['q = p_i \\implies q \\mid N \\;\\text{ and }\\; q \\mid P \\implies q \\mid (N - P) = 1'],
-        note: 'A prime $q > 1$ dividing $1$ is impossible, proving $q \\notin \\{p_1, \\dots, p_r\\}$. Even when $N = 30031$ splits into $59 \\cdot 509$, every prime divisor is strictly new!',
+        note: 'Since $q = p_i$ divides both $N$ and $P$, it must divide their difference $N - P = 1$, which is impossible for a prime $q > 1$. Hence every prime divisor of $N$ lies outside $\\{p_1, \\dots, p_r\\}$, even when $N = 30031 = 59 \\cdot 509$ is composite.',
         tag: 'euc-done',
         chips: [{ text: '$q \\mid 1$ (contradiction)', tone: 'green', tag: 'euc-done' }],
       },
     ],
+    altSolutions: [
+      {
+        title: 'Alt: Goldbach\'s proof via pairwise coprime Fermat numbers',
+        summary:
+          'Builds an infinite sequence $F_n = 2^{2^n} + 1$ whose terms are pairwise coprime via $F_n - 2 = \\prod_{k=0}^{n-1} F_k$, so selecting one prime divisor from each term yields infinitely many distinct primes.',
+        steps: [
+          {
+            label: '1. Define Fₙ and prove the product recurrence',
+            math: [
+              'F_n := 2^{2^n} + 1 \\quad (n \\ge 0): \\quad F_0 = 3,\\; F_1 = 5,\\; F_2 = 17,\\; F_3 = 257,\\; \\dots',
+              'F_n - 2 = \\prod_{k=0}^{n-1} F_k \\qquad (\\forall\\, n \\ge 1)',
+            ],
+            note: 'We prove $F_n - 2 = \\prod_{k=0}^{n-1} F_k$ by induction on $n \\ge 1$. For $n = 1$, $F_1 - 2 = 3 = F_0$. Assuming the identity for $n$, we compute $\\prod_{k=0}^n F_k = (F_n - 2)F_n = (2^{2^n} - 1)(2^{2^n} + 1) = 2^{2^{n+1}} - 1 = F_{n+1} - 2$.',
+            isKeyManipulation: true,
+            tag: 'gold-prod',
+            chips: [{ text: '$F_n - 2 = \\prod_{k=0}^{n-1} F_k$', tone: 'gold', tag: 'gold-prod' }],
+          },
+          {
+            label: '2. Deduce pairwise coprimality of Fₘ and Fₙ',
+            math: [
+              '0 \\le m < n,\\; d = \\gcd(F_m, F_n) \\implies d \\mid F_m \\mid (F_n - 2) \\;\\land\\; d \\mid F_n \\implies d \\mid 2',
+              'F_n = 2^{2^n} + 1 \\text{ is odd} \\implies 2 \\nmid d \\implies \\gcd(F_m, F_n) = 1',
+            ],
+            note: 'For any $0 \\le m < n$, $F_m$ appears in the product $\\prod_{k=0}^{n-1} F_k = F_n - 2$, so any common divisor $d$ of $F_m$ and $F_n$ divides $F_n - (F_n - 2) = 2$. Because every $F_k$ is odd, $d$ must be odd as well, forcing $\\gcd(F_m, F_n) = 1$.',
+            isKeyManipulation: true,
+            tag: 'gold-cop',
+            chips: [{ text: '$\\gcd(F_m, F_n) = 1 \\; (m \\neq n)$', tone: 'blue', tag: 'gold-cop' }],
+          },
+          {
+            label: '3. Select one prime factor from each Fₙ',
+            math: [
+              'F_n \\ge 3 > 1 \\implies \\exists\\text{ prime } q_n \\mid F_n \\qquad (n = 0, 1, 2, \\dots)',
+              'm \\neq n \\implies \\gcd(F_m, F_n) = 1 \\implies q_m \\neq q_n',
+            ],
+            note: 'Since $F_n \\ge 3$, Theorem 2.4 supplies a prime divisor $q_n \\mid F_n$ for every $n \\ge 0$. Pairwise coprimality ensures that $q_m \\neq q_n$ whenever $m \\neq n$, producing infinitely many distinct primes even though $F_5 = 641 \\cdot 6700417$ is composite.',
+            tag: 'gold-inf',
+            chips: [{ text: '$q_0, q_1, q_2, \\dots$ all distinct primes', tone: 'green', tag: 'gold-inf' }],
+          },
+        ],
+      },
+    ],
     takeaway:
-      'Never claim $p_1\\cdots p_r + 1$ is prime itself ($30031 = 59\\cdot 509$); Euclid\'s proof succeeds because EVERY prime divisor of $p_1\\cdots p_r + 1$ is new.',
+      'Euclid\'s argument never claims that $p_1 \\cdots p_r + 1$ is prime ($30031 = 59 \\cdot 509$); it works because every prime divisor of $p_1 \\cdots p_r + 1$ is absent from the starting set.',
     pitfall:
-      'Assuming $N = p_1\\cdots p_r + 1$ must be prime; at $r = 6$, $2\\cdot 3\\cdot 5\\cdot 7\\cdot 11\\cdot 13 + 1 = 30031 = 59\\cdot 509$ splits.',
+      'Writing "therefore $N = p_1 \\cdots p_r + 1$ is a new prime" is a common slip in proofs; at $r = 6$, $2\\cdot 3\\cdot 5\\cdot 7\\cdot 11\\cdot 13 + 1 = 30031 = 59 \\cdot 509$ is composite.',
     relations: [
       { kind: 'requires', target: '2/thm-2.4' },
       { kind: 'requires', target: '2/thm-2.7' },
@@ -380,41 +471,41 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     statement:
       '(a) There are infinitely many primes of the form $4k + 3$ ($k \\in \\mathbb{Z}_{\\ge 0}$). (b) There are infinitely many primes of the form $6k + 5$ ($k \\in \\mathbb{Z}_{\\ge 0}$).',
     keyIdea:
-      'Exploit multiplicative closure of the complementary class $da + 1$: setting $N = 4(q_1\\cdots q_r) - 1$ or $M = 6(q_1\\cdots q_r) - 1$ cannot factor solely into $4a+1$ (or $6a+1$) primes, so it must carry a brand-new $4k+3$ (or $6k+5$) prime factor.',
+      'Numbers congruent to $1 \\pmod{d}$ are closed under multiplication. Forming $N = 4(q_1 \\cdots q_r) - 1$ or $M = 6(q_1 \\cdots q_r) - 1$ yields a number congruent to $-1$ modulo $4$ or $6$, which therefore cannot factor solely into $1 \\pmod{4}$ or $1 \\pmod{6}$ primes.',
     steps: [
       {
-        label: '1. Unified Closure Rule for da + 1',
+        label: '1. Multiplicative closure of the class 1 (mod d)',
         math: ['(da + 1)(db + 1) = d(dab + a + b) + 1'],
-        note: 'For any $d \\in \\mathbb{Z}_{>0}$, any finite product of integers leaving remainder $1$ upon division by $d$ again leaves remainder $1$.',
+        note: 'For any modulus $d \\in \\mathbb{Z}_{>0}$, expanding $(da + 1)(db + 1) = d(dab + a + b) + 1$ shows by induction that any finite product of integers congruent to $1 \\pmod{d}$ remains congruent to $1 \\pmod{d}$.',
         isKeyManipulation: true,
         tag: 'ap-closure',
         chips: [{ text: '$(da+1)(db+1) = dm+1$', tone: 'gold', tag: 'ap-closure' }],
       },
       {
-        label: '2. Part (a): Infinitely Many 4k + 3 Primes',
+        label: '2. Part (a): infinitely many primes of the form 4k + 3',
         math: [
           'N = 4(q_1 q_2 \\cdots q_r) - 1 = 4(q_1 q_2 \\cdots q_r - 1) + 3 \\ge 11 > 1',
           'q \\mid N,\\; q = 4k+3 \\implies q \\notin \\{q_1, \\dots, q_r\\} \\;(\\text{as } \\gcd(q_i, N) = 1)',
         ],
-        note: '$N$ is odd, so every prime divisor has form $4a+1$ or $4a+3$. By the $d=4$ closure rule, not all prime factors of $N$ can be $4a+1$; hence some prime $q = 4k+3$ divides $N$, contradicting $q_i \\mid (N+1)$.',
+        note: 'Suppose $q_1, \\dots, q_r$ are all primes of the form $4k + 3$ and set $N = 4q_1 \\cdots q_r - 1 \\ge 11$. Since $N$ is odd, each prime factor is $1$ or $3 \\pmod{4}$; by Step 1 not all can be $1 \\pmod{4}$, so some prime $q \\equiv 3 \\pmod{4}$ divides $N$, contradicting $q_i \\mid (N + 1)$.',
         tag: 'ap-4k3',
         chips: [{ text: '$N = 4Q - 1$', tone: 'blue', tag: 'ap-4k3' }],
       },
       {
-        label: '3. Part (b): Infinitely Many 6k + 5 Primes',
+        label: '3. Part (b): infinitely many primes of the form 6k + 5',
         math: [
           'M = 6(q_1 q_2 \\cdots q_r) - 1 = 6(q_1 q_2 \\cdots q_r - 1) + 5 \\ge 29 > 1',
           '2, 3 \\nmid M \\implies \\text{every } q \\mid M \\text{ is } 6a+1 \\text{ or } 6a+5',
         ],
-        note: 'By the $d = 6$ closure rule, $M$ cannot factor solely into $6a+1$ primes, supplying a prime $q = 6k+5 \\mid M$ outside $\\{q_1, \\dots, q_r\\}$.',
+        note: 'Similarly, if $q_1, \\dots, q_r$ are all primes of the form $6k + 5$, set $M = 6q_1 \\cdots q_r - 1 \\ge 29$. Neither $2$ nor $3$ divides $M$, so its prime factors are $1$ or $5 \\pmod{6}$; by Step 1 some prime $q \\equiv 5 \\pmod{6}$ divides $M$, and $q \\notin \\{q_1, \\dots, q_r\\}$ since $\\gcd(q_i, M) = 1$.',
         tag: 'ap-6k5',
         chips: [{ text: '$M = 6Q - 1$', tone: 'green', tag: 'ap-6k5' }],
       },
     ],
     takeaway:
-      'Euclid\'s shift $dP - 1$ works directly whenever all non-trivial residue classes EXCEPT the target form a multiplicatively closed subgroup (here $\\{1 \\bmod 4\\}$ and $\\{1 \\bmod 6\\}$).',
+      'A linear Euclid construction $dP - 1$ succeeds whenever the remaining coprime residue classes modulo $d$ form a multiplicatively closed set (here just $\\{1 \\bmod 4\\}$ and $\\{1 \\bmod 6\\}$).',
     pitfall:
-      'Using $4P + 1$ does NOT prove infinitely many $4k + 1$ primes: $4(5) + 1 = 21 = 3\\cdot 7$ factors exclusively into $4k + 3$ primes! Proving infinitely many $4k + 1$ primes needs $(2P)^2 + 1$ and Quadratic Residues (Chapter 9).',
+      'Trying $N = 4P + 1$ does not prove infinitely many primes of the form $4k + 1$: for example, $4(5) + 1 = 21 = 3 \\cdot 7$ factors entirely into $4k + 3$ primes, because $3 \\cdot 3 \\equiv 1 \\pmod{4}$. The $4k + 1$ case uses $(2P)^2 + 1$ and quadratic residues (Chapters 5 and 9).',
     relations: [
       { kind: 'requires', target: '2/thm-2.7' },
       { kind: 'motivates', target: '5/thm-5.18' },
@@ -435,36 +526,38 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For every integer $n \\ge 2$, the $n - 1$ consecutive integers $n! + 2,\\; n! + 3,\\; \\dots,\\; n! + n$ are all composite. Equivalently, replacing $n$ by $n + 1$ yields $n$ consecutive composite integers $(n+1)! + 2, \\dots, (n+1)! + (n+1)$.',
     keyIdea:
-      'For each $k \\in \\{2, \\dots, n\\}$, $k$ already appears inside $n!$, so $k$ divides both $n!$ and $n! + k$ as a strict proper divisor ($1 < k < n! + k$).',
+      'Each offset $k \\in \\{2, \\dots, n\\}$ already occurs as a factor of $n!$, so $k$ divides both $n!$ and $n! + k$. Since $1 < k < n! + k$, every term in the block is composite.',
     steps: [
       {
-        label: '1. Exhibit Proper Divisor k for Each Term',
+        label: '1. Exhibit the divisor k of n! + k',
         math: ['\\forall\\, k \\in \\{2, 3, \\dots, n\\}:\\quad k \\mid n! \\;\\text{ and }\\; k \\mid k \\implies k \\mid (n! + k)'],
-        note: 'Every $k \\in \\{2, \\dots, n\\}$ appears in the factorial product $n! = 1\\cdot 2\\cdots k \\cdots n$, so $k \\mid (n! + k)$ by Theorem 1.5(g).',
+        note: 'For each $k \\in \\{2, 3, \\dots, n\\}$, the integer $k$ appears in the product $n! = 1 \\cdot 2 \\cdots n$, so $k \\mid n!$. Since $k \\mid k$ as well, Theorem 1.5(g) gives $k \\mid (n! + k)$.',
         isKeyManipulation: true,
         tag: 'gap-div',
         chips: [{ text: '$k \\mid (n! + k)$', tone: 'gold', tag: 'gap-div' }],
       },
       {
-        label: '2. Confirm k Is a Proper Divisor',
+        label: '2. Verify that k is a proper divisor',
         math: ['n \\ge 2 \\implies 1 < k < n! + k \\implies n! + k \\text{ is composite}'],
-        note: 'Because $n! \\ge 2 > 0$, $k$ is strictly greater than $1$ and strictly less than $n! + k$, certifying compositeness for all $n - 1$ consecutive terms.',
+        note: 'Since $n \\ge 2$, we have $n! \\ge 2 > 0$ and $k \\ge 2$, which implies $1 < k < n! + k$. Thus $k$ is a nontrivial divisor of $n! + k$, confirming that all $n - 1$ consecutive integers are composite.',
         tag: 'gap-prop',
         chips: [{ text: '$1 < k < n! + k$', tone: 'blue', tag: 'gap-prop' }],
       },
       {
-        label: '3. Shift Index for Exact Length n (and Check n = 5)',
+        label: '3. Shift to (n + 1)! for length n',
         math: [
           '(n+1)! + 2,\\; (n+1)! + 3,\\; \\dots,\\; (n+1)! + (n+1) \\quad (n \\text{ consecutive composites})',
           'n = 5:\\quad [5!+2,\\, 5!+5] = [122, 125] \\subset (113, 127)',
         ],
-        note: 'Replacing $n$ by $n+1$ manufactures $n$ consecutive composites on demand, showing prime gaps grow arbitrarily large despite infinitude of primes.',
+        note: 'Replacing $n$ with $n + 1$ yields $(n+1)! + 2, \\dots, (n+1)! + (n+1)$, a run of $n$ consecutive composites. Even at $n = 4$, the block $[5! + 2, 5! + 5] = [122, 125]$ sits inside the wider prime gap $(113, 127)$.',
         tag: 'gap-shift',
         chips: [{ text: '$(n+1)! + k \\; (2 \\le k \\le n+1)$', tone: 'green', tag: 'gap-shift' }],
       },
     ],
     takeaway:
-      'Factorial shifts $(n+1)! + 2, \\dots, (n+1)! + (n+1)$ manufacture $n$ consecutive composites instantly; remember to use $(n+1)!$ (not $n!$) when asked for $n$ consecutive composites.',
+      'Shifting $(n + 1)!$ by $2, 3, \\dots, n + 1$ gives an explicit prime-free interval of length $n$, showing that gaps between consecutive primes are unbounded.',
+    pitfall:
+      'Watch the off-by-one count: $n! + 2, \\dots, n! + n$ has only $n - 1$ terms, so constructing $n$ consecutive composites requires $(n + 1)! + 2, \\dots, (n + 1)! + (n + 1)$. Also note that $n! + 1$ need not be prime (for example, $4! + 1 = 25 = 5^2$).',
     relations: [
       { kind: 'requires', target: '1/thm-1.5' },
     ],
@@ -483,36 +576,38 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For any prime $p$ and any positive integer $n \\in \\mathbb{Z}_{>0}$, the **$p$-adic valuation** (or $p$-exponent) $v_p(n)$ is the unique integer $e \\ge 0$ such that $p^e \\parallel n$ (meaning $p^e \\mid n$ and $p^{e+1} \\nmid n$). By convention, $v_p(1) = 0$ for every prime $p$.',
     keyIdea:
-      'By FTA (Thm 2.7), every positive integer $n$ is uniquely its prime-exponent vector $(v_p(n))_{p \\text{ prime}}$ (a finite multiset of primes), turning multiplication into vector addition and divisibility into coordinatewise $\\le$.',
+      'By Theorem 2.7, each positive integer $n$ is determined by the exponents $v_p(n)$ with which primes $p$ divide $n$. Recording $n$ as the vector $(v_p(n))_p$ turns multiplicative relations into coordinatewise operations on $\\mathbb{Z}_{\\ge 0}$.',
     steps: [
       {
-        label: '1. Exact Divisibility Notation p^e || n',
+        label: '1. Exact divisibility p^e || n',
         math: ['v_p(n) = e \\iff p^e \\parallel n \\iff \\bigl(p^e \\mid n \\;\\text{ and }\\; p^{e+1} \\nmid n\\bigr)'],
-        note: 'Think of $v_p(n)$ as the exact number of times you can divide $n$ by $p$ cleanly: if $p \\nmid n$ (including $n = 1$), you get $0$ divisions, so $v_p(n) = 0$.',
+        note: 'The notation $p^e \\parallel n$ means $p^e \\mid n$ and $p^{e+1} \\nmid n$, so $v_p(n)$ counts the exact number of times $p$ divides $n$. Whenever $p \\nmid n$ (including $n = 1$), no factor of $p$ is present and $v_p(n) = 0$.',
         isKeyManipulation: true,
         tag: 'vp-exact',
         chips: [{ text: '$p^{v_p(n)} \\parallel n$', tone: 'gold', tag: 'vp-exact' }],
       },
       {
-        label: '2. Infinite Exponent-Vector / Multiset Encoding',
+        label: '2. Prime-exponent vector representation',
         math: ['n = \\prod_{p \\text{ prime}} p^{v_p(n)} \\quad \\longleftrightarrow \\quad (v_p(n))_{p \\text{ prime}} \\quad (v_p(n) \\in \\mathbb{Z}_{\\ge 0},\\text{ finitely many nonzero})'],
-        note: 'Only finitely many entries of $(v_p(n))$ are nonzero; equivalently, $n$ is a finite multiset where prime $p$ appears with multiplicity $v_p(n)$ (and $1 \\leftrightarrow \\varnothing$).',
+        note: 'Writing $n = \\prod_p p^{v_p(n)}$ identifies $n$ with a sequence $(v_p(n))_p$ of nonnegative integers that is zero for all but finitely many primes, with $n = 1$ corresponding to the zero sequence.',
         tag: 'vp-vec',
         chips: [{ text: '$n = \\prod_p p^{v_p(n)}$', tone: 'blue', tag: 'vp-vec' }],
       },
       {
-        label: '3. Dictionary Preview: Arithmetic → Coordinates',
+        label: '3. Arithmetic operations in valuation coordinates',
         math: [
           'ab \\leftrightarrow v_p(a) + v_p(b), \\qquad a \\mid b \\leftrightarrow v_p(a) \\le v_p(b)',
           '\\gcd \\leftrightarrow \\min, \\qquad \\operatorname{lcm} \\leftrightarrow \\max',
         ],
-        note: 'Viewing integers as exponent vectors reduces multiplicative theorems to coordinatewise inequalities on $\\mathbb{Z}_{\\ge 0}$.',
+        note: 'Under this encoding, multiplication adds coordinates, divisibility becomes coordinatewise $\\le$, $\\gcd$ becomes $\\min$, and $\\operatorname{lcm}$ becomes $\\max$, reducing multiplicative proofs to comparisons on $\\mathbb{Z}_{\\ge 0}$.',
         tag: 'vp-dict',
         chips: [{ text: '$\\gcd = \\min,\\; \\operatorname{lcm} = \\max$', tone: 'green', tag: 'vp-dict' }],
       },
     ],
     takeaway:
-      'Every positive integer is a finite multiset of primes encoded by $(v_p(n))_p$: multiplication is addition, divisibility is $\\le$, $\\gcd$ is intersection ($\\min$), and $\\operatorname{lcm}$ is union ($\\max$).',
+      'Working with $(v_p(n))_p$ turns multiplicative structure on $\\mathbb{Z}_{>0}$ into coordinatewise integer arithmetic; Chapter 8 (Def 8.1) extends $v_p$ to $\\mathbb{Q}$ by allowing negative valuations and introduces the local ring $\\mathbb{Z}_{(p)}$.',
+    pitfall:
+      'The valuation $v_p(n)$ is defined only for prime bases $p$. Attempting to count powers of a composite base such as $4$ or $6$ breaks additivity on products: $6$ divides neither $2$ nor $3$ yet divides $2 \\cdot 3$, and $4$ divides neither $2$ nor $2$ yet divides $2 \\cdot 2$.',
     relations: [
       { kind: 'requires', target: '2/def-2.8' },
       { kind: 'requires', target: '2/thm-2.7' },
@@ -534,47 +629,47 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $a, b, n \\in \\mathbb{Z}_{>0}$ and $k \\in \\mathbb{Z}_{>0}$. Then for every prime $p$: (1) **Product Rule**: $v_p(ab) = v_p(a) + v_p(b)$, and in particular $v_p(a^k) = k\\,v_p(a)$. (2) **Divisibility Criterion**: $a \\mid b \\iff v_p(a) \\le v_p(b)$ for every prime $p$. (3) **GCD and LCM Laws**: $v_p(\\gcd(a,b)) = \\min(v_p(a), v_p(b))$ and $v_p(\\operatorname{lcm}(a,b)) = \\max(v_p(a), v_p(b))$. (4) **Product Identity**: $\\gcd(a,b)\\operatorname{lcm}(a,b) = ab$. (5) **Divisor Count and $k$-th Powers**: $\\tau(n) = \\prod_p (v_p(n) + 1)$ (with $\\tau(1) = 1$), and $n = m^k$ for some $m \\in \\mathbb{Z}_{>0}$ iff $k \\mid v_p(n)$ for every prime $p$.',
     keyIdea:
-      'Expand $a = \\prod_p p^{v_p(a)}$ and $b = \\prod_p p^{v_p(b)}$ via FTA (Thm 2.7): every multiplicative property decouples independently across primes $p$, turning $\\gcd\\cdot\\operatorname{lcm} = ab$ into $\\min(x,y) + \\max(x,y) = x + y$.',
+      'Write $a = \\prod_p p^{v_p(a)}$ and $b = \\prod_p p^{v_p(b)}$ using Theorem 2.7. Uniqueness lets us check every multiplicative claim one prime $p$ at a time, turning $\\gcd(a,b)\\operatorname{lcm}(a,b) = ab$ into $\\min(x, y) + \\max(x, y) = x + y$.',
     steps: [
       {
-        label: '1. Prime Towers, Product Rule & Divisibility',
+        label: '1. Product rule and divisibility criterion',
         math: [
           'ab = \\prod_p p^{v_p(a) + v_p(b)} \\implies v_p(ab) = v_p(a) + v_p(b), \\quad v_p(a^k) = k\\,v_p(a)',
           'a \\mid b \\iff \\exists\\, c \\in \\mathbb{Z}_{>0}:\\; b = ac \\iff v_p(a) \\le v_p(b) \\; (\\forall p)',
         ],
-        note: 'Uniqueness in Theorem 2.7 turns each integer into a column of prime-exponent towers $(v_p(n))_p$, reading $v_p(ab)$ directly; for sufficiency of (2), set $c = \\prod_p p^{v_p(b) - v_p(a)} \\in \\mathbb{Z}_{>0}$.',
+        note: 'Multiplying canonical factorizations adds exponents prime by prime, so uniqueness in Theorem 2.7 gives $v_p(ab) = v_p(a) + v_p(b)$ and $v_p(a^k) = k v_p(a)$. For (2), $b = ac$ holds for some $c \\in \\mathbb{Z}_{>0}$ iff $v_p(a) \\le v_p(b)$ for all $p$, with $c = \\prod_p p^{v_p(b) - v_p(a)}$.',
         tag: 'barA',
         chips: [{ text: '$v_p(ab) = v_p(a) + v_p(b)$', tone: 'blue', tag: 'barA' }],
       },
       {
-        label: '2. GCD Intersection: Coordinatewise Minimum',
+        label: '2. Coordinatewise minimum for gcd',
         math: [
           'd \\mid a, b \\iff \\forall p,\\; v_p(d) \\le \\min\\bigl(v_p(a), v_p(b)\\bigr)',
           'v_p(\\gcd(a,b)) = \\min\\bigl(v_p(a), v_p(b)\\bigr) \\qquad (\\text{Fig 2.2: } \\gcd(600, 90) = 2^1\\cdot 3^1\\cdot 5^1 = 30)',
         ],
-        note: 'To divide BOTH $a$ and $b$, the prime tower height $v_p(d)$ cannot exceed either $v_p(a)$ or $v_p(b)$; taking the shared intersection $\\min(v_p(a), v_p(b))$ at every prime $p$ builds the greatest common divisor.',
+        note: 'By (2), a positive integer $d$ divides both $a$ and $b$ iff $v_p(d) \\le v_p(a)$ and $v_p(d) \\le v_p(b)$ for every prime $p$, i.e., $v_p(d) \\le \\min(v_p(a), v_p(b))$. Maximizing each exponent independently yields $\\gcd(a, b) = \\prod_p p^{\\min(v_p(a), v_p(b))}$.',
         isKeyManipulation: true,
         tag: 'gcd',
         chips: [{ text: '$v_p(\\gcd) = \\min(v_p(a), v_p(b))$', tone: 'green', tag: 'gcd' }],
       },
       {
-        label: '3. LCM Union: Coordinatewise Maximum',
+        label: '3. Coordinatewise maximum for lcm',
         math: [
           'a, b \\mid m \\iff \\forall p,\\; v_p(m) \\ge \\max\\bigl(v_p(a), v_p(b)\\bigr)',
           'v_p(\\operatorname{lcm}(a,b)) = \\max\\bigl(v_p(a), v_p(b)\\bigr) \\qquad (\\text{Fig 2.2: } \\operatorname{lcm}(600, 90) = 2^3\\cdot 3^2\\cdot 5^2 = 1800)',
         ],
-        note: 'To be divisible by BOTH $a$ and $b$, the tower height $v_p(m)$ must cover both $v_p(a)$ and $v_p(b)$; taking the union ceiling $\\max(v_p(a), v_p(b))$ at every prime $p$ yields the least common multiple.',
+        note: 'Similarly, $m$ is a common multiple of $a$ and $b$ iff $v_p(m) \\ge \\max(v_p(a), v_p(b))$ for every prime $p$. Minimizing each exponent independently gives $\\operatorname{lcm}(a, b) = \\prod_p p^{\\max(v_p(a), v_p(b))}$.',
         isKeyManipulation: true,
         tag: 'lcm',
         chips: [{ text: '$v_p(\\operatorname{lcm}) = \\max(v_p(a), v_p(b))$', tone: 'gold', tag: 'lcm' }],
       },
       {
-        label: '4. min + max = sum, Divisor Count τ(n) & Powers',
+        label: '4. Product identity, divisor count, and k-th powers',
         math: [
           '\\min\\bigl(v_p(a),v_p(b)\\bigr) + \\max\\bigl(v_p(a),v_p(b)\\bigr) = v_p(a) + v_p(b) \\implies \\gcd(a,b)\\operatorname{lcm}(a,b) = ab',
           '\\tau(n) = \\prod_p \\bigl(v_p(n) + 1\\bigr), \\qquad n = m^k \\iff \\forall p,\\; k \\mid v_p(n)',
         ],
-        note: 'At every prime $p$, the smaller and larger tower heights sum to $v_p(a)+v_p(b)$, proving $\\gcd\\cdot\\operatorname{lcm} = ab$ ($30\\cdot 1800 = 54000 = 600\\cdot 90$). Meanwhile each $v_p(d) \\in \\{0, \\dots, v_p(n)\\}$ gives $v_p(n)+1$ divisor choices, and $n = m^k$ iff $k \\mid v_p(n)$ for all $p$.',
+        note: 'Since $\\min(x, y) + \\max(x, y) = x + y$ at each prime $p$, comparing valuations proves $\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$. A divisor $d \\mid n$ chooses $v_p(d) \\in \\{0, \\dots, v_p(n)\\}$ independently per prime, giving $\\tau(n) = \\prod_p (v_p(n) + 1)$, while $n = m^k$ iff $k \\mid v_p(n)$ for all $p$.',
         isKeyManipulation: true,
         tag: 'sum',
         chips: [
@@ -584,7 +679,9 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Theorem 2.13 is the master coordinate dictionary of Chapter 2: drop any divisibility, $\\gcd$/$\\operatorname{lcm}$, divisor-count, or $k$-th power statement to a single prime $p$ and solve it in one line.',
+      'Theorem 2.13 is the core bridge from FTA to problem solving: it converts divisibility, $\\gcd$/$\\operatorname{lcm}$, divisor counts, and $k$-th powers into coordinatewise statements on $v_p(n)$, setting up Chapter 8 (Def 8.1–Thm 8.3) where $v_p$ extends to $\\mathbb{Q}$ and satisfies the ultrametric inequality.',
+    pitfall:
+      'Do not confuse products with sums: $v_p(ab) = v_p(a) + v_p(b)$, whereas for sums one only has $v_p(a + b) \\ge \\min(v_p(a), v_p(b))$ (with equality when $v_p(a) \\neq v_p(b)$). Also note that here $v_p$ is defined on $\\mathbb{Z}_{>0}$ before Chapter 8 extends it to $\\mathbb{Q}$.',
     relations: [
       { kind: 'requires', target: '2/def-2.12' },
       { kind: 'requires', target: '2/thm-2.7' },
@@ -604,45 +701,45 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For all $a, b, c \\in \\mathbb{Z}_{>0}$: (1) $\\gcd(a,b,c)\\operatorname{lcm}(ab,bc,ca) = abc$; (2) $\\operatorname{lcm}(a,b,c)\\gcd(ab,bc,ca) = abc$; (3) $\\dfrac{\\operatorname{lcm}(a,b,c)^2}{\\operatorname{lcm}(a,b)\\operatorname{lcm}(b,c)\\operatorname{lcm}(c,a)} = \\dfrac{\\gcd(a,b,c)^2}{\\gcd(a,b)\\gcd(b,c)\\gcd(c,a)}$; (4) **Distributive Lattice Laws**: $\\gcd(a, \\operatorname{lcm}(b,c)) = \\operatorname{lcm}(\\gcd(a,b), \\gcd(a,c))$ and $\\operatorname{lcm}(a, \\gcd(b,c)) = \\gcd(\\operatorname{lcm}(a,b), \\operatorname{lcm}(a,c))$.',
     keyIdea:
-      'Drop to an arbitrary prime $p$, set $\\alpha = v_p(a),\\; \\beta = v_p(b),\\; \\gamma = v_p(c)$, and sort $\\alpha \\le \\beta \\le \\gamma$ by symmetry: every 3-variable identity collapses to a one-line verification in $\\min$ and $\\max$.',
+      'Fix an arbitrary prime $p$, set $\\alpha = v_p(a)$, $\\beta = v_p(b)$, $\\gamma = v_p(c)$, and order $\\alpha \\le \\beta \\le \\gamma$ by symmetry. Each three-variable identity then reduces to a direct equality of linear expressions in $\\alpha, \\beta, \\gamma$.',
     steps: [
       {
-        label: '1. Sort Prime Exponents α ≤ β ≤ γ for (1) & (2)',
+        label: '1. Sort exponents α ≤ β ≤ γ for parts (1) and (2)',
         math: [
           '\\min(\\alpha,\\beta,\\gamma) = \\alpha, \\qquad \\max(\\alpha+\\beta,\\beta+\\gamma,\\gamma+\\alpha) = \\beta + \\gamma',
           '\\max(\\alpha,\\beta,\\gamma) = \\gamma, \\qquad \\min(\\alpha+\\beta,\\beta+\\gamma,\\gamma+\\alpha) = \\alpha + \\beta',
           '\\alpha + (\\beta + \\gamma) = \\gamma + (\\alpha + \\beta) = \\alpha + \\beta + \\gamma = v_p(abc)',
         ],
-        note: 'By unique factorization (Theorem 2.7), two positive integers are equal iff they carry the exact same exponent on EVERY prime $p$, and sorting $\\alpha \\le \\beta \\le \\gamma$ reduces both (1) and (2) to $\\alpha + (\\beta + \\gamma) = \\gamma + (\\alpha + \\beta) = \\alpha + \\beta + \\gamma$ one prime at a time!',
+        note: 'By Theorem 2.7, two positive integers are equal iff they have the same $p$-adic valuation for every prime $p$. Assuming $\\alpha \\le \\beta \\le \\gamma$ by symmetry, we have $\\min(\\alpha, \\beta, \\gamma) = \\alpha$ and $\\max(\\alpha+\\beta, \\beta+\\gamma, \\gamma+\\alpha) = \\beta + \\gamma$, whose sum is $\\alpha + \\beta + \\gamma = v_p(abc)$, and likewise for (2).',
         isKeyManipulation: true,
         tag: 'lat-12',
         chips: [{ text: '$\\alpha + (\\beta+\\gamma) = \\alpha+\\beta+\\gamma$', tone: 'gold', tag: 'lat-12' }],
       },
       {
-        label: '2. Cross-Multiply & Match Exponents for (3)',
+        label: '2. Cross-multiply and compare valuations for part (3)',
         math: [
           '\\operatorname{lcm}(a,b,c)^2 \\gcd(a,b)\\gcd(b,c)\\gcd(c,a) = \\gcd(a,b,c)^2 \\operatorname{lcm}(a,b)\\operatorname{lcm}(b,c)\\operatorname{lcm}(c,a)',
           '2\\gamma + (\\alpha + \\beta + \\alpha) = 2\\alpha + \\beta + 2\\gamma = 2\\alpha + (\\beta + \\gamma + \\gamma)',
         ],
-        note: 'With $\\alpha \\le \\beta \\le \\gamma$, the pairwise minima are $\\alpha, \\beta, \\alpha$ and pairwise maxima are $\\beta, \\gamma, \\gamma$, matching identically.',
+        note: 'Clearing denominators turns (3) into an equality of products of positive integers. With $\\alpha \\le \\beta \\le \\gamma$, the pairwise minima are $\\alpha, \\beta, \\alpha$ and the pairwise maxima are $\\beta, \\gamma, \\gamma$, so both sides have $p$-adic valuation $2\\alpha + \\beta + 2\\gamma$.',
         tag: 'lat-3',
         chips: [{ text: '$2\\alpha + \\beta + 2\\gamma$', tone: 'blue', tag: 'lat-3' }],
       },
       {
-        label: '3. Distributive Lattice Laws (4) via y ≤ z',
+        label: '3. Distributive lattice laws in part (4)',
         math: [
           '\\min\\bigl(x, \\max(y,z)\\bigr) = \\min(x, z) = \\max\\bigl(\\min(x,y),\\, \\min(x,z)\\bigr)',
           '\\max\\bigl(x, \\min(y,z)\\bigr) = \\max(x, y) = \\min\\bigl(\\max(x,y),\\, \\max(x,z)\\bigr)',
         ],
-        note: 'Assuming $y = v_p(b) \\le z = v_p(c)$ by symmetry makes $\\min(x,y) \\le \\min(x,z)$ and $\\max(x,y) \\le \\max(x,z)$, proving both laws instantly (test on $(4,6,15)$: $\\gcd(4,30) = 2 = \\operatorname{lcm}(2,1)$).',
+        note: 'Fix a prime $p$ and write $x = v_p(a)$, $y = v_p(b)$, $z = v_p(c)$, assuming $y \\le z$ by symmetry. Then $\\min(x, y) \\le \\min(x, z)$ and $\\max(x, y) \\le \\max(x, z)$, so both distributive identities hold at every prime (for example on $(4, 6, 15)$, $\\gcd(4, 30) = 2 = \\operatorname{lcm}(2, 1)$).',
         tag: 'lat-4',
         chips: [{ text: '$\\min(x,\\max(y,z)) = \\max(\\min(x,y),\\min(x,z))$', tone: 'green', tag: 'lat-4' }],
       },
     ],
     takeaway:
-      'To prove ANY identity involving $\\gcd$, $\\operatorname{lcm}$, products, or divisibility, drop immediately to a single arbitrary prime $p$ via Theorem 2.13 and sort the exponents $\\alpha \\le \\beta \\le \\gamma$: every multiplicative identity collapses to a one-line identity in $\\min$ and $\\max$.',
+      'To verify any identity built from $\\gcd$, $\\operatorname{lcm}$, and multiplication, localize at an arbitrary prime $p$ via Theorem 2.13 and sort the valuations $\\alpha \\le \\beta \\le \\gamma$ to eliminate all $\\min$ and $\\max$ operators.',
     pitfall:
-      'Never extend $\\gcd(a,b)\\operatorname{lcm}(a,b) = ab$ naïvely to three variables: for $a=b=c=2$, $\\gcd(2,2,2)\\operatorname{lcm}(2,2,2) = 4 \\neq 8 = abc$.',
+      'The two-variable identity $\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$ does not extend to three variables as $\\gcd(a, b, c)\\operatorname{lcm}(a, b, c) = abc$: for $a = b = c = 2$, $\\gcd(2, 2, 2)\\operatorname{lcm}(2, 2, 2) = 4 \\neq 8 = abc$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
       { kind: 'requires', target: '2/thm-2.7' },
@@ -661,45 +758,45 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For all integers (more generally, in any integral domain): (1) **Simon\'s Favorite Factoring Trick (SFFT)**: $xy + ax + by = k \\iff (x+b)(y+a) = k + ab$, and for any $c \\in \\mathbb{Z}\\setminus\\{0\\}$, $cxy + ax + by = k \\iff (cx+b)(cy+a) = ck + ab$. (2) **Difference and Odd Sum of $n$-th Powers**: for every $n \\in \\mathbb{Z}_{>0}$, $a^n - b^n = (a-b)\\sum_{j=0}^{n-1} a^{n-1-j} b^j$, and whenever $n \\in \\mathbb{Z}_{>0}$ is odd, $a^n + b^n = (a+b)\\sum_{j=0}^{n-1} (-1)^j a^{n-1-j} b^j$. (3) **Sophie Germain\'s Identity**: $a^4 + 4b^4 = (a^2 + 2b^2)^2 - (2ab)^2 = (a^2 - 2ab + 2b^2)(a^2 + 2ab + 2b^2)$.',
     keyIdea:
-      'Each identity converts an additive expression into a forced integer product before invoking FTA: multiply SFFT by $c$ and add $ab$, telescope $a^n \\mp b^n$, and complete the square with $\\pm 4a^2 b^2$ for Sophie Germain.',
+      'Each identity turns a sum into a product so prime divisibility or finite divisor enumeration can apply: multiply by $c$ and add $ab$ for SFFT, telescope $a^n \\mp b^n$, and add and subtract $4a^2 b^2$ for Sophie Germain.',
     steps: [
       {
-        label: '1. Proof of Non-Monic SFFT',
+        label: '1. Proof of non-monic SFFT',
         math: [
           '(cx + b)(cy + a) = c^2 xy + cax + cby + ab = c(cxy + ax + by) + ab',
           'cxy + ax + by = k \\iff (cx + b)(cy + a) = ck + ab \\quad (c \\neq 0)',
         ],
-        note: 'Example: $3xy + 2x - 5y = 7 \\xrightarrow{\\times 3} 9xy + 6x - 15y = 21 \\implies (3x - 5)(3y + 2) = 11$. Setting $c = 1$ gives the monic form.',
+        note: 'Expanding $(cx + b)(cy + a) = c(cxy + ax + by) + ab$ shows that multiplying $cxy + ax + by = k$ by $c \\neq 0$ and adding $ab$ is an equivalence in $\\mathbb{Z}$. For instance, $3xy + 2x - 5y = 7$ becomes $(3x - 5)(3y + 2) = 11$, and $c = 1$ recovers the monic form.',
         isKeyManipulation: true,
         tag: 'fact-sfft',
         chips: [{ text: '$(cx+b)(cy+a) = ck+ab$', tone: 'gold', tag: 'fact-sfft' }],
       },
       {
-        label: '2. Telescoping Difference & Odd Sum of Powers',
+        label: '2. Telescoping difference and odd sum of powers',
         math: [
           '(a - b)\\sum_{j=0}^{n-1} a^{n-1-j} b^j = \\sum_{j=0}^{n-1} a^{n-j} b^j - \\sum_{j=0}^{n-1} a^{n-1-j} b^{j+1} = a^n - b^n',
           'n \\text{ odd, } b \\mapsto -b:\\quad a^n + b^n = (a + b)\\sum_{j=0}^{n-1} (-1)^j a^{n-1-j} b^j',
         ],
-        note: 'Reindexing $j\' = j + 1$ in the second sum cancels every interior term; substituting $b \\mapsto -b$ when $n$ is odd satisfies $(-b)^n = -b^n$.',
+        note: 'Distributing $a - b$ across $\\sum_{j=0}^{n-1} a^{n-1-j} b^j$ and shifting the index $j\' = j + 1$ in the second sum cancels every intermediate term, leaving $a^n - b^n$. When $n$ is odd, substituting $-b$ for $b$ uses $(-b)^n = -b^n$ to factor $a^n + b^n$.',
         tag: 'fact-pow',
         chips: [{ text: '$(a \\mp b)\\sum (\\pm 1)^j a^{n-1-j} b^j$', tone: 'blue', tag: 'fact-pow' }],
       },
       {
-        label: '3. Sophie Germain Completing the Square',
+        label: '3. Sophie Germain\'s identity by completing the square',
         math: [
           'a^4 + 4b^4 = (a^4 + 4a^2 b^2 + 4b^4) - 4a^2 b^2 = (a^2 + 2b^2)^2 - (2ab)^2',
           '= (a^2 - 2ab + 2b^2)(a^2 + 2ab + 2b^2) = \\bigl((a-b)^2 + b^2\\bigr)\\bigl((a+b)^2 + b^2\\bigr)',
         ],
-        note: 'The magic is adding and subtracting $4a^2 b^2$ to complete a square minus a square: e.g. $3^4 + 4\\cdot 2^4 = 145 = (9 - 12 + 8)(9 + 12 + 8) = 5 \\cdot 29$, splitting an innocent-looking sum of fourth powers immediately.',
+        note: 'Adding and subtracting $4a^2 b^2$ rewrites $a^4 + 4b^4$ as $(a^2 + 2b^2)^2 - (2ab)^2$, which splits as a difference of squares. For example, $3^4 + 4 \\cdot 2^4 = 145 = (9 - 12 + 8)(9 + 12 + 8) = 5 \\cdot 29$.',
         isKeyManipulation: true,
         tag: 'fact-sg',
         chips: [{ text: '$a^4 + 4b^4 = (a^2+2b^2)^2 - (2ab)^2$', tone: 'green', tag: 'fact-sg' }],
       },
     ],
     takeaway:
-      'Before invoking prime divisibility on a Diophantine or primality problem, scan for SFFT (bilinear $cxy + ax + by$), $a^n \\mp b^n$ (composite/odd exponents), or Sophie Germain ($A^4 + 4B^4$).',
+      'In Diophantine and primality problems, look for algebraic factorizations before resorting to casework: bilinear terms point to SFFT, high powers to $a^n \\mp b^n$, and quartics of the form $A^4 + 4B^4$ to Sophie Germain.',
     pitfall:
-      'Over $\\mathbb{Z}^2$ (not $\\mathbb{Z}_{>0}^2$), SFFT $(x-3)(y-2) = 6$ admits $8$ signed divisor pairs ($\\pm 1\\cdot \\pm 6$, $\\pm 2\\cdot \\pm 3$), not just $4$.',
+      'When solving an SFFT equation over $\\mathbb{Z}^2$ rather than $\\mathbb{Z}_{>0}^2$, include negative divisor pairs: $(x - 3)(y - 2) = 6$ has eight integer solutions from $\\pm 1 \\cdot \\pm 6$ and $\\pm 2 \\cdot \\pm 3$, not just four.',
   },
   {
     id: 'thm-2.16',
@@ -715,45 +812,185 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     statement:
       '(1) **$k$-th Root Irrationality**: For integers $n \\ge 1$ and $k \\ge 2$, $\\sqrt[k]{n} \\in \\mathbb{Q}$ iff $n = m^k$ for some $m \\in \\mathbb{Z}_{>0}$ (equivalently, $k \\mid v_p(n)$ for every prime $p$). (2) **Logarithmic Ratio Irrationality**: For integers $a, b \\ge 2$, $\\dfrac{\\ln a}{\\ln b} \\in \\mathbb{Q}$ iff $a^r = b^s$ for some $r, s \\in \\mathbb{Z}_{>0}$ (equivalently, $a$ and $b$ are positive integer powers of a common integer $c \\ge 2$). (3) **Quadratic Surds**: If $a \\in \\mathbb{R} \\setminus \\mathbb{Q}$ and there exists $b \\in \\mathbb{R}$ with $a + b \\in \\mathbb{Q}$ and $ab \\in \\mathbb{Q}$, then $a = r \\pm \\sqrt{s}$ for some $r, s \\in \\mathbb{Q}$ with $s > 0$ and $\\sqrt{s} \\notin \\mathbb{Q}$.',
     keyIdea:
-      'Clear roots or logs into integer power identities ($nv^k = u^k$ or $a^r = b^s$), compare $p$-adic valuations via Theorem 2.13(1), and for (3) pin $a$ as a root of $x^2 - (a+b)x + ab = 0$.',
+      'Clear roots or logarithms into integer power equations ($nv^k = u^k$ or $a^r = b^s$) and compare $p$-adic valuations via Theorem 2.13(1); for part (3), realize $a$ as a root of the rational quadratic $x^2 - (a + b)x + ab = 0$.',
     steps: [
       {
-        label: '1. Part (1): k-th Root Valuation Parity',
+        label: '1. Part (1): k-th roots via p-adic valuations',
         math: [
           '\\sqrt[k]{n} = \\frac{u}{v} \\; (u, v \\in \\mathbb{Z}_{>0}) \\implies n v^k = u^k',
           'v_p(n) + k\\,v_p(v) = k\\,v_p(u) \\implies v_p(n) = k\\bigl(v_p(u) - v_p(v)\\bigr)',
         ],
-        note: 'Thus $k \\mid v_p(n)$ for every prime $p$, so Theorem 2.13(5) gives $n = m^k$ with $m = \\prod_p p^{v_p(n)/k} \\in \\mathbb{Z}_{>0}$. Example: $v_3(24) = 1 \\implies \\sqrt[3]{24} \\notin \\mathbb{Q}$.',
+        note: 'Writing $\\sqrt[k]{n} = u/v$ gives $nv^k = u^k$, so $v_p(n) + k v_p(v) = k v_p(u)$ and hence $k \\mid v_p(n)$ for every prime $p$. By Theorem 2.13(5), $n = m^k$ where $m = \\prod_p p^{v_p(n)/k}$; conversely, $v_3(24) = 1$ proves $\\sqrt[3]{24} \\notin \\mathbb{Q}$.',
         isKeyManipulation: true,
         tag: 'irr-root',
         chips: [{ text: '$k \\mid v_p(n) \\;(\\forall p)$', tone: 'gold', tag: 'irr-root' }],
       },
       {
-        label: '2. Part (2): Logarithmic Ratio & Common Base',
+        label: '2. Part (2): logarithmic ratios and common bases',
         math: [
           '\\frac{\\ln a}{\\ln b} = \\frac{s}{r} \\iff r\\ln a = s\\ln b \\iff a^r = b^s',
           "r' v_p(a) = s' v_p(b) \\;(\\gcd(r',s')=1) \\implies c := \\prod_p p^{v_p(a)/s'},\\; a = c^{s'},\\; b = c^{r'}",
         ],
-        note: 'Dividing by $d = \\gcd(r,s)$ gives coprime $r\', s\'$; Euclid\'s Lemma forces $s\' \\mid v_p(a)$ and $v_p(a)/s\' = v_p(b)/r\'$ for all $p$, constructing the common base $c \\ge 2$.',
+        note: 'Clearing $\\ln a / \\ln b = s/r$ gives $a^r = b^s$. Dividing $r, s$ by $d = \\gcd(r, s)$ yields coprime $r\', s\'$ with $r\' v_p(a) = s\' v_p(b)$, so Euclid\'s Lemma forces $s\' \\mid v_p(a)$ and $v_p(a)/s\' = v_p(b)/r\'$ for every prime $p$, defining the common base $c = \\prod_p p^{v_p(a)/s\'}$.',
         isKeyManipulation: true,
         tag: 'irr-log',
         chips: [{ text: '$a^r = b^s \\iff a=c^{s\'}, b=c^{r\'}$', tone: 'blue', tag: 'irr-log' }],
       },
       {
-        label: '3. Part (3): Quadratic Surd Characterization',
+        label: '3. Part (3): quadratic surds',
         math: [
           'u = a + b \\in \\mathbb{Q},\\; v = ab \\in \\mathbb{Q} \\implies a^2 - ua + v = 0',
           'a = r \\pm \\sqrt{s}, \\qquad r := \\frac{u}{2} \\in \\mathbb{Q}, \\qquad s := \\frac{u^2 - 4v}{4} \\in \\mathbb{Q}',
         ],
-        note: 'Since $a \\in \\mathbb{R} \\setminus \\mathbb{Q}$ while $r \\in \\mathbb{Q}$, $\\pm \\sqrt{s} = a - r$ is a nonzero irrational real number, forcing $s > 0$ and $\\sqrt{s} \\notin \\mathbb{Q}$.',
+        note: 'Because $u = a + b$ and $v = ab$ are rational, $a$ satisfies $a^2 - ua + v = 0$, giving $a = r \\pm \\sqrt{s}$ with $r = u/2 \\in \\mathbb{Q}$ and $s = (u^2 - 4v)/4 \\in \\mathbb{Q}$. Since $a \\in \\mathbb{R} \\setminus \\mathbb{Q}$ and $r \\in \\mathbb{Q}$, $\\pm \\sqrt{s} = a - r$ is real and irrational, so $s > 0$ and $\\sqrt{s} \\notin \\mathbb{Q}$.',
         tag: 'irr-quad',
         chips: [{ text: '$a = r \\pm \\sqrt{s}$', tone: 'green', tag: 'irr-quad' }],
       },
     ],
     takeaway:
-      'Memorize all three FTA irrationality triggers: (1) $\\sqrt[k]{n} \\in \\mathbb{Q} \\iff k \\mid v_p(n)$ for every $p$; (2) $\\ln a / \\ln b \\in \\mathbb{Q} \\iff a^r = b^s$ (same prime support and proportional exponent vectors); (3) $a+b, ab \\in \\mathbb{Q}$ pins $a = r \\pm \\sqrt{s}$.',
+      'These three criteria cover most Olympiad irrationality arguments: $\\sqrt[k]{n} \\in \\mathbb{Q}$ iff every $v_p(n)$ is divisible by $k$, $\\ln a / \\ln b \\in \\mathbb{Q}$ iff $a$ and $b$ have proportional exponent vectors, and $a + b, ab \\in \\mathbb{Q}$ characterizes quadratic surds.',
+    pitfall:
+      'In part (2), sharing a common factor is not enough for $\\ln a / \\ln b$ to be rational: $\\gcd(6, 12) = 6 > 1$, yet $6^r = 12^s$ gives $v_2: r = 2s$ and $v_3: r = s$, which has no positive integer solution. In part (3), $a + b, ab \\in \\mathbb{Q}$ does not force $a, b \\in \\mathbb{Q}$ individually.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
+    ],
+  },
+  {
+    id: 'thm-2.17',
+    chapter: 2,
+    badge: 'Thm 2.17',
+    title: "Dirichlet's Theorem on Primes in Arithmetic Progressions & Olympiad Constructions",
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'Burton Thm 3.7 · MONT §9.1–9.4 (Constructions Toolkit)',
+    priority: 'essential',
+    statement:
+      'Let $a, d \\in \\mathbb{Z}_{>0}$ satisfy $\\gcd(a, d) = 1$. Then the arithmetic progression $\\{a + kd : k \\in \\mathbb{Z}_{\\ge 0}\\}$ contains infinitely many prime numbers (Dirichlet, 1837). Conversely, if $g = \\gcd(a, d) > 1$, then every term $a + kd$ is divisible by $g$, so the progression contains at most one prime (namely $a$ itself, if $a = g$ is prime). Elementary Euclid-style cases include $4k + 3$, $6k + 5$, $4k + 1$ (via $4P^2 + 1$), and $8k - 1$ (via $2P^2 - 1$ with even $P$), while the full theorem paired with CRT powers constructive Olympiad existence proofs.',
+    keyIdea:
+      'Coprimality $\\gcd(a, d) = 1$ removes the shared-divisor obstruction; quadratic Euclid constructions ($4P^2 + 1$ and $2(2Q)^2 - 1$) handle $4k + 1$ and $8k - 1$ by elementary means, while full Dirichlet combined with CRT supplies arbitrarily large primes in any prescribed coprime residue class.',
+    whyItWorks:
+      'Every prime not dividing $d$ falls into one of the $\\varphi(d)$ residue classes coprime to $d$. Dirichlet\'s analytic proof (via $L$-functions) shows that none of these coprime residue classes is finite, and in fact primes distribute evenly among them in the limit.',
+    steps: [
+      {
+        label: '1. Necessity of gcd(a, d) = 1',
+        math: [
+          'g = \\gcd(a, d) > 1 \\implies g \\mid (a + kd) \\quad (\\forall\\, k \\ge 0)',
+          'a + kd \\text{ prime} \\implies a + kd = g \\implies k = 0,\\; a = g \\text{ prime (at most one prime)}',
+        ],
+        note: 'If $g = \\gcd(a, d) > 1$, then $g$ divides every term $a + kd$ for $k \\ge 0$. Any term with $k \\ge 1$ satisfies $a + kd > g > 1$ and is therefore composite, so at most the single term $k = 0$ (when $a = g$ is prime) can be prime.',
+        tag: 'dir-nec',
+        chips: [{ text: '$\\gcd(a, d) = 1$ necessary', tone: 'blue', tag: 'dir-nec' }],
+      },
+      {
+        label: '2. Elementary cases 4k + 3, 6k + 5, and 4k + 1',
+        math: [
+          '4k + 3,\\; 6k + 5:\\quad N = 4P - 1,\\; 6P - 1 \\quad (\\text{Thm 2.10})',
+          '4k + 1:\\quad N = 4(p_1 \\cdots p_r)^2 + 1 \\implies (2P)^2 \\equiv -1 \\pmod{q} \\implies q \\equiv 1 \\pmod{4}',
+        ],
+        note: 'Beyond the linear shifts of Theorem 2.10, assume finitely many $4k + 1$ primes $p_1, \\dots, p_r$, set $P = p_1 \\cdots p_r$, and form $N = (2P)^2 + 1$. Any prime $q \\mid N$ is odd and satisfies $(2P)^2 \\equiv -1 \\pmod{q}$, which holds iff $q \\equiv 1 \\pmod{4}$ (Chapters 5 and 9); since $\\gcd(q, P) = 1$, $q$ is a new $4k + 1$ prime.',
+        isKeyManipulation: true,
+        tag: 'dir-4k1',
+        chips: [{ text: '$N = 4P^2 + 1 \\Rightarrow q \\equiv 1 \\pmod{4}$', tone: 'gold', tag: 'dir-4k1' }],
+      },
+      {
+        label: '3. Elementary quadratic case 8k - 1 via 2P² - 1',
+        math: [
+          'Q = p_1 \\cdots p_r,\\; P = 2Q \\implies N = 2P^2 - 1 = 8Q^2 - 1 \\equiv 7 \\equiv -1 \\pmod{8}',
+          'q \\mid N \\implies 2P^2 \\equiv 1 \\pmod{q} \\implies 2 \\equiv (P^{-1})^2 \\pmod{q} \\implies q \\equiv \\pm 1 \\pmod{8}',
+        ],
+        note: 'Given a finite set $p_1, \\dots, p_r$ of $8k - 1$ primes, let $Q = p_1 \\cdots p_r$, $P = 2Q$, and $N = 2P^2 - 1 = 8Q^2 - 1 \\equiv -1 \\pmod{8}$. Every prime $q \\mid N$ has $2 \\equiv (P^{-1})^2 \\pmod{q}$, forcing $q \\equiv \\pm 1 \\pmod{8}$ (Chapter 9); since products of $1 \\pmod{8}$ primes remain $1 \\pmod{8}$, some $q \\mid N$ satisfies $q \\equiv -1 \\pmod{8}$ and avoids all $p_i$.',
+        tag: 'dir-8k7',
+        chips: [{ text: '$N = 2(2Q)^2 - 1 \\Rightarrow q \\equiv -1 \\pmod{8}$', tone: 'violet', tag: 'dir-8k7' }],
+      },
+      {
+        label: '4. Combining CRT with Dirichlet in constructions',
+        math: [
+          '\\text{CRT targets: } x \\equiv r_i \\pmod{m_i} \\implies x \\equiv a \\pmod{M} \\quad (\\gcd(a, M) = 1)',
+          '\\text{Dirichlet} \\implies \\exists\\, \\text{infinitely many primes } p = a + kM \\text{ satisfying all congruences}',
+        ],
+        note: 'In constructive Olympiad problems (MONT §9.1–9.4), collect the congruences you want a prime $p$ to satisfy modulo pairwise coprime moduli $m_i$, combine them via CRT (Thm 4.7) into a single class $x \\equiv a \\pmod{M}$ with $\\gcd(a, M) = 1$, and invoke Dirichlet to obtain arbitrarily large primes $p \\equiv a \\pmod{M}$.',
+        isKeyManipulation: true,
+        tag: 'dir-crt',
+        chips: [{ text: 'CRT + Dirichlet yields primes mod $M$', tone: 'green', tag: 'dir-crt' }],
+      },
+    ],
+    takeaway:
+      'Dirichlet\'s Theorem pairs naturally with CRT whenever a construction calls for a prime satisfying simultaneous modular conditions, while $4P^2 + 1$ and $2(2Q)^2 - 1$ are standard elementary templates.',
+    pitfall:
+      'Always check $\\gcd(a, d) = 1$ before citing Dirichlet ($6k + 4$ has no primes, and $6k + 3$ has only $3$). In the $8k - 1$ construction, choosing $P$ odd makes $2P^2 - 1 \\equiv 1 \\pmod{8}$ rather than $-1 \\pmod{8}$, so it no longer forces an $8k - 1$ prime factor.',
+    relations: [
+      { kind: 'requires', target: '2/thm-2.9' },
+      { kind: 'requires', target: '1/thm-1.7' },
+      { kind: 'motivates', target: '4/thm-4.7' },
+    ],
+  },
+  {
+    id: 'thm-2.18',
+    chapter: 2,
+    badge: 'Thm 2.18',
+    title: 'No Prime-Generating Integer Polynomial',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: '104 NT Thm 1.3b · Bridge to Schur (Thm 10.12)',
+    statement:
+      'There is no non-constant polynomial $P(X) \\in \\mathbb{Z}[X]$ such that $|P(n)|$ is prime for all integers $n \\ge m$ (for any starting threshold $m \\in \\mathbb{Z}$). In fact, every non-constant integer polynomial attains composite values infinitely often on $\\mathbb{Z}_{\\ge m}$.',
+    keyIdea:
+      'Choose $n_0 \\ge m$ with $p = |P(n_0)| > 1$, use $(a - b) \\mid (P(a) - P(b))$ to force $p \\mid P(n_0 + kp)$ for every integer $k$, and use the growth $|P(n_0 + kp)| \\to \\infty$ of a non-constant polynomial to make $|P(n_0 + kp)| > p$, hence composite.',
+    whyItWorks:
+      'Polynomial values over $\\mathbb{Z}$ respect congruences: once $p \\mid P(n_0)$, shifting the input by any multiple of $p$ preserves divisibility by $p$. Because a non-constant polynomial cannot stay bounded by $p$, its shifted outputs must eventually be proper multiples of $p$.',
+    steps: [
+      {
+        label: '1. Pick n₀ with prime value p = |P(n₀)|',
+        math: [
+          'P(X) = c_d X^d + \\dots + c_1 X + c_0 \\in \\mathbb{Z}[X] \\quad (d \\ge 1,\\; c_d \\neq 0)',
+          '\\text{Assume } |P(n)| \\text{ is prime for all } n \\ge m \\implies \\text{pick } n_0 \\ge m,\\; p := |P(n_0)| \\ge 2',
+        ],
+        note: 'Assume for contradiction that $|P(n)|$ is prime for all $n \\ge m$. Pick any $n_0 \\ge m$ and let $p = |P(n_0)|$, so $p \\ge 2$ is prime and $p \\mid P(n_0)$.',
+        tag: 'np-pick',
+        chips: [{ text: '$p = |P(n_0)| > 1$', tone: 'blue', tag: 'np-pick' }],
+      },
+      {
+        label: '2. Preserve divisibility under shifts by kp',
+        math: [
+          '(a - b) \\mid \\bigl(P(a) - P(b)\\bigr) \\implies kp \\mid \\bigl(P(n_0 + kp) - P(n_0)\\bigr) \\quad (\\forall\\, k \\in \\mathbb{Z})',
+          'p \\mid P(n_0) \\implies p \\mid P(n_0 + kp) \\qquad (\\forall\\, k \\in \\mathbb{Z})',
+        ],
+        note: 'Expanding $(n_0 + kp)^j - n_0^j$ by Theorem 2.15(2) (or the Binomial Theorem) shows $kp \\mid (P(n_0 + kp) - P(n_0))$ for every integer $k$. Since $p \\mid P(n_0)$, it follows that $p \\mid P(n_0 + kp)$ for all $k \\in \\mathbb{Z}$.',
+        isKeyManipulation: true,
+        tag: 'np-shift',
+        chips: [{ text: '$p \\mid P(n_0 + kp)$ for all $k \\in \\mathbb{Z}$', tone: 'gold', tag: 'np-shift' }],
+      },
+      {
+        label: '3. Growth of non-constant P forces composite values',
+        math: [
+          'd \\ge 1 \\implies \\lim_{k \\to \\infty} |P(n_0 + kp)| = \\infty \\implies \\exists\\, K:\\; |P(n_0 + kp)| > p \\quad (\\forall\\, k \\ge K)',
+          'p \\mid |P(n_0 + kp)| \\;\\text{ and }\\; 1 < p < |P(n_0 + kp)| \\implies |P(n_0 + kp)| \\text{ is composite}',
+        ],
+        note: 'Because $\\deg P = d \\ge 1$, the leading term dominates as $k \\to \\infty$, so $|P(n_0 + kp)| > p$ for all sufficiently large $k$ (indeed $P(X) = \\pm p$ has at most $2d$ roots). Thus $|P(n_0 + kp)|$ has $p$ as a proper divisor and is composite for all $k \\ge K$, contradicting our assumption.',
+        isKeyManipulation: true,
+        tag: 'np-grow',
+        chips: [{ text: '$1 < p < |P(n_0 + kp)| \\Rightarrow$ composite', tone: 'red', tag: 'np-grow' }],
+      },
+      {
+        label: '4. Euler\'s benchmark polynomial n² + n + 41',
+        math: [
+          'E(n) = n^2 + n + 41: \\quad E(0) = 41,\\; E(1) = 43,\\; \\dots,\\; E(39) = 1601 \\text{ (all prime)}',
+          'E(40) = 40^2 + 40 + 41 = 41^2, \\qquad E(41) = 41^2 + 41 + 41 = 41 \\cdot 43',
+        ],
+        note: 'Euler\'s quadratic $E(n) = n^2 + n + 41$ produces $40$ consecutive primes for $0 \\le n \\le 39$, then fails at $n = 40$ ($E(40) = 41^2$) and $n = 41$ ($E(41) = 41 \\cdot 43$), matching the periodic shift $0 + 1 \\cdot 41$. Chapter 10 (Schur\'s Theorem, Thm 10.12) strengthens this to prove that $P(n)$ has infinitely many distinct prime divisors.',
+        tag: 'np-euler',
+        chips: [{ text: '$E(40) = 41^2,\\; E(41) = 41\\cdot 43$', tone: 'green', tag: 'np-euler' }],
+      },
+    ],
+    takeaway:
+      'A non-constant integer polynomial repeats any divisor $p \\mid P(n_0)$ along the progression $n_0 + kp$ while growing unboundedly, ruling out prime-generating polynomials and leading directly to Schur\'s Theorem (Thm 10.12) in Chapter 10.',
+    pitfall:
+      'You must rule out $|P(n_0 + kp)| = p$: a constant polynomial such as $P(X) = 7$ takes prime values everywhere, and a non-constant polynomial can hit $\\pm p$ up to $2\\deg P$ times before $|P(n_0 + kp)| > p$ forces compositeness. Also note that $n^2 + n + 41$ first fails at $n = 40$ ($41^2$), not $n = 41$.',
+    relations: [
+      { kind: 'requires', target: '2/def-2.1' },
+      { kind: 'motivates', target: '10/thm-10.12' },
     ],
   },
 ];

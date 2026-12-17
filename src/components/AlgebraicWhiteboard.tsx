@@ -934,12 +934,12 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           </div>
         )}
 
-        {/* Key Idea · Simplicity of Genius Callout */}
+        {/* Core Idea Callout */}
         {(!practiceMode || keyIdeaVisible || solutionRevealed) && (
           <div className="marker-wash-blue px-4 py-3 space-y-2">
             <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--blue)]">
               <Lightbulb size={13} />
-              <span>Key Idea · Simplicity of Genius</span>
+              <span>Core Idea</span>
             </div>
             <StructuredMathText
               text={item.keyIdea}
@@ -950,19 +950,19 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
             />
             {item.whyItWorks && (
               <div className="pt-2 border-t border-[var(--blue)]/20 text-[13px] leading-relaxed text-[var(--ink)]/90">
-                <span className="font-bold text-[var(--blue)]">Plain-English Picture: </span>
+                <span className="font-bold text-[var(--blue)]">Why this works: </span>
                 <MathText text={item.whyItWorks} />
               </div>
             )}
           </div>
         )}
 
-        {/* See It With Small Numbers (Concrete Toy Example) */}
+        {/* Small Concrete Example */}
         {(!practiceMode || solutionRevealed) && item.toyExample && (
           <div id="toyExampleCard" className="sketch-card px-4 py-3.5 space-y-2.5">
             <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--green)]">
               <Compass size={13} />
-              <span>See It With Small Numbers · {item.toyExample.title}</span>
+              <span>Small Example · {item.toyExample.title}</span>
             </div>
             <div className="text-[13px] leading-relaxed text-[var(--ink)]">
               <MathText text={item.toyExample.setup} />
@@ -1051,7 +1051,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                     {step.isKeyManipulation && (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold)]/40">
                         <Star size={10} fill="currentColor" />
-                        Key Manipulation
+                        Key Step
                       </span>
                     )}
                   </div>
@@ -1097,12 +1097,12 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           </div>
         )}
 
-        {/* ★ Key Takeaway & Manipulation Band */}
+        {/* Key Takeaway Band */}
         {showTakeaway && (
           <div className="marker-wash-gold px-4 py-3.5 space-y-1">
             <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--gold)]">
               <Star size={13} fill="currentColor" />
-              <span>Key Takeaway &amp; Manipulation</span>
+              <span>Key Takeaway</span>
             </div>
             <StructuredMathText
               text={item.takeaway}
@@ -1114,12 +1114,12 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           </div>
         )}
 
-        {/* Optional Pitfall Callout */}
+        {/* Optional Watch Out Callout */}
         {showTakeaway && item.pitfall && (
           <div className="marker-wash-red px-4 py-3 space-y-1">
             <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--red)]">
               <AlertTriangle size={13} />
-              <span>Exam Pitfall</span>
+              <span>Watch Out</span>
             </div>
             <div className="text-[13px] leading-relaxed text-[var(--ink)]">
               <MathText text={item.pitfall} />
@@ -1127,14 +1127,14 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           </div>
         )}
 
-        {/* Interactive 10-Second Understanding Check */}
+        {/* Quick Check */}
         {showTakeaway && item.quickCheck && (
           <div id="quickCheckCard" className="sketch-card px-4 py-3.5 space-y-3">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2 flex-wrap">
                 <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--accent)]">
                   <HelpCircle size={13} />
-                  <span>10-Second Understanding Check</span>
+                  <span>Quick Check</span>
                 </div>
                 {itemLearningSummary &&
                   itemLearningSummary.quickCheckFirstAttempts > 0 &&

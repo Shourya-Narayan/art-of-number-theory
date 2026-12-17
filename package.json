@@ -14,6 +14,7 @@
     "ai:compare": "tsx scripts/relationMigrationCompare.ts",
     "ai:inspect": "tsx scripts/ai-inspect.mjs",
     "check": "node scripts/check-repo.mjs",
+    "check:voice": "tsx scripts/proseVoiceCheck.ts",
     "clean": "node -e \"const fs = require('node:fs'); for (const p of ['dist', 'dev-dist', 'server.js']) fs.rmSync(p, { recursive: true, force: true });\"",
     "lint": "tsc --noEmit",
     "lint:rules": "eslint .",

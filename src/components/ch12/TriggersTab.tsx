@@ -8,11 +8,17 @@ interface TriggersTabProps {
   onJumpTo: (chapter: number, id: string) => void;
 }
 
+const TRIGGER_PART_COUNTS = {
+  I: CH12_TRIGGER_SIGNALS.filter((tr) => tr.part === 'I').length,
+  II: CH12_TRIGGER_SIGNALS.filter((tr) => tr.part === 'II').length,
+  III: CH12_TRIGGER_SIGNALS.filter((tr) => tr.part === 'III').length,
+};
+
 const TRIGGER_PARTS = [
-  { key: 'All', label: 'All Signals (36)' },
-  { key: 'I', label: 'Part I · Ch.1–4 (1–14)' },
-  { key: 'II', label: 'Part II · Ch.5–8 (15–28)' },
-  { key: 'III', label: 'Part III · Ch.9–11 (29–36)' },
+  { key: 'All', label: `All Signals (${CH12_TRIGGER_SIGNALS.length})` },
+  { key: 'I', label: `Part I · Ch.1–4 (${TRIGGER_PART_COUNTS.I})` },
+  { key: 'II', label: `Part II · Ch.5–8 (${TRIGGER_PART_COUNTS.II})` },
+  { key: 'III', label: `Part III · Ch.9–11 (${TRIGGER_PART_COUNTS.III})` },
 ] as const;
 
 export const TriggersTab = memo(function TriggersTab({ onJumpTo }: TriggersTabProps) {
@@ -43,12 +49,12 @@ export const TriggersTab = memo(function TriggersTab({ onJumpTo }: TriggersTabPr
               type="text"
               value={triggerQuery}
               onChange={(e) => setTriggerQuery(e.target.value)}
-              placeholder="Filter all 36 signals (e.g. Frobenius, repunit, Lucas, LTE, Beatty, Vieta, Eisenstein)…"
+              placeholder={`Filter all ${CH12_TRIGGER_SIGNALS.length} signals (e.g. Dirichlet, Frobenius, Miller-Rabin, LTE, Kronecker, Farey)…`}
               className="w-full h-9 pl-9 pr-3 rounded-xl text-[12.5px] bg-[var(--bg)] border border-[var(--island-border)] text-[var(--ink)] placeholder:text-[var(--muted)] outline-none focus:border-[var(--accent)]"
             />
           </div>
           <span className="text-[11.5px] font-bold text-[var(--muted)]">
-            Showing {filteredTriggers.length} / 36 signals
+            Showing {filteredTriggers.length} / {CH12_TRIGGER_SIGNALS.length} signals
           </span>
         </div>
 
@@ -72,9 +78,9 @@ export const TriggersTab = memo(function TriggersTab({ onJumpTo }: TriggersTabPr
           <thead>
             <tr className="bg-[var(--btn-hover)]/70 border-b border-[var(--island-border)] text-[11px] uppercase tracking-wide text-[var(--muted)]">
               <th className="py-2.5 px-3 w-[5%] font-bold">#</th>
-              <th className="py-2.5 px-3 w-[27%] font-bold">When You See X (Signal)</th>
-              <th className="py-2.5 px-3 w-[36%] font-bold">1st-Strike Move</th>
-              <th className="py-2.5 px-3 w-[32%] font-bold">2nd-Strike / Classic Trap</th>
+              <th className="py-2.5 px-3 w-[27%] font-bold">Pattern</th>
+              <th className="py-2.5 px-3 w-[36%] font-bold">First Move</th>
+              <th className="py-2.5 px-3 w-[32%] font-bold">Follow-Up &amp; Watch Out</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--island-border)]/70">
@@ -111,7 +117,7 @@ export const TriggersTab = memo(function TriggersTab({ onJumpTo }: TriggersTabPr
                 <td className="py-2.5 px-3 text-[var(--muted)] leading-relaxed">
                   <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[var(--red)] mr-1">
                     <AlertTriangle size={11} />
-                    Trap:
+                    Watch out:
                   </span>
                   <MathText text={tr.secondStrike} />
                 </td>
@@ -151,14 +157,14 @@ export const TriggersTab = memo(function TriggersTab({ onJumpTo }: TriggersTabPr
             </div>
             <div className="text-[12.5px] text-[var(--ink)] leading-relaxed px-2.5 py-2 rounded-lg bg-[var(--chip-bg)] border border-[var(--chip-border)]">
               <span className="text-[10.5px] font-bold uppercase tracking-wide text-[var(--accent)] block mb-0.5">
-                1st-Strike Move
+                First Move
               </span>
               <MathText text={tr.firstStrike} />
             </div>
             <div className="text-[12px] text-[var(--muted)] leading-relaxed">
               <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[var(--red)] mr-1">
                 <AlertTriangle size={11} />
-                Trap:
+                Watch out:
               </span>
               <MathText text={tr.secondStrike} />
             </div>

@@ -19,36 +19,36 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Using the fact that $\\sqrt{n}$ is an irrational number whenever $n$ is not a perfect square, show that $S = \\sqrt{3} + \\sqrt{7} + \\sqrt{21}$ is irrational.',
     keyIdea:
-      'Shift $\\sqrt{21}$ to the rational side and square once to make $\\sqrt{21}$ the ONLY surviving radical, then divide by $2(S + 1) > 0$.',
+      'Notice the multiplicative relation $3 \\cdot 7 = 21$ among the three radicals. If we isolate $\\sqrt{21}$ with the rational $S$ before squaring, the cross-term on the left ($2\\sqrt{3}\\sqrt{7} = 2\\sqrt{21}$) matches the cross-term on the right ($-2S\\sqrt{21}$), leaving $\\sqrt{21}$ as the only radical.',
     steps: [
       {
-        label: '1. Shift √21 to the Rational Side & Square',
+        label: '1. Move √21 to the side of S and square',
         math: [
           '\\sqrt{3} + \\sqrt{7} = S - \\sqrt{21}',
           '(\\sqrt{3} + \\sqrt{7})^2 = (S - \\sqrt{21})^2 \\implies 10 + 2\\sqrt{21} = S^2 + 21 - 2S\\sqrt{21}',
         ],
-        note: 'Because $\\sqrt{3}\\cdot\\sqrt{7} = \\sqrt{21}$, squaring both sides produces the EXACT same radical $\\sqrt{21}$ on left and right!',
+        note: 'Assuming $S \\in \\mathbb{Q}$, rewrite the equation as $\\sqrt{3} + \\sqrt{7} = S - \\sqrt{21}$ and square both sides. Because $\\sqrt{3} \\cdot \\sqrt{7} = \\sqrt{21}$, the same radical $\\sqrt{21}$ appears on both sides: $10 + 2\\sqrt{21} = S^2 + 21 - 2S\\sqrt{21}$.',
         isKeyManipulation: true,
         tag: 'c10-sq',
         chips: [{ text: '$10 + 2\\sqrt{21} = S^2 + 21 - 2S\\sqrt{21}$', tone: 'gold', tag: 'c10-sq' }],
       },
       {
-        label: '2. Collect √21 and Verify Nonzero Denominator',
+        label: '2. Collect √21 and check that 2(S + 1) ≠ 0',
         math: ['2(S + 1)\\sqrt{21} = S^2 + 11, \\qquad S = \\sqrt{3} + \\sqrt{7} + \\sqrt{21} > 0 \\implies 2(S + 1) > 2 \\neq 0'],
-        note: 'Before dividing both sides by $2(S + 1)$, check that it cannot be zero: since $S \\ge 0$ is a sum of positive quantities, $2(S + 1) \\ge 2 > 0$, making the division 100% legal.',
+        note: 'Grouping the $\\sqrt{21}$ terms yields $2(S + 1)\\sqrt{21} = S^2 + 11$. Before dividing by $2(S + 1)$, observe that $S = \\sqrt{3} + \\sqrt{7} + \\sqrt{21} > 0$, so $2(S + 1) > 2$ and the division is valid.',
         tag: 'c10-den',
         chips: [{ text: '$2(S + 1) > 2 \\neq 0$', tone: 'blue', tag: 'c10-den' }],
       },
       {
-        label: '3. Isolate √21 ∈ Q and Contradict Non-Squareness',
+        label: '3. Isolate √21 ∈ Q for a contradiction',
         math: ['\\sqrt{21} = \\frac{S^2 + 11}{2(S + 1)} \\in \\mathbb{Q}, \\qquad 4^2 = 16 < 21 < 25 = 5^2 \\implies \\sqrt{21} \\notin \\mathbb{Q}'],
-        note: 'Since $21$ is not a perfect square, $\\sqrt{21}$ is irrational, contradiction. Therefore $S \\notin \\mathbb{Q}$.',
+        note: 'Dividing gives $\\sqrt{21} = (S^2 + 11)/(2(S + 1)) \\in \\mathbb{Q}$. Since $4^2 = 16 < 21 < 25 = 5^2$, the integer $21$ is not a perfect square, so $\\sqrt{21}$ is irrational, contradicting our assumption $S \\in \\mathbb{Q}$.',
         tag: 'c10-done',
         chips: [{ text: '$S \\notin \\mathbb{Q}$', tone: 'green', tag: 'c10-done' }],
       },
     ],
     takeaway:
-      'For a three-radical sum $\\sqrt{a} + \\sqrt{b} + \\sqrt{ab}$, always move the product radical $\\sqrt{ab}$ to the rational side before squaring: $(\\sqrt{a}+\\sqrt{b})^2$ produces the exact same radical $\\sqrt{ab}$ as $(S - \\sqrt{ab})^2$, allowing a linear solve in one step.',
+      'For a three-radical sum $\\sqrt{a} + \\sqrt{b} + \\sqrt{ab}$, move $\\sqrt{ab}$ to the rational side before squaring so both cross-terms produce the same radical $\\sqrt{ab}$ and let you solve for it linearly.',
     relations: [
       { kind: 'requires', target: '2/thm-2.16' },
     ],
@@ -67,36 +67,36 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 81,
     statement: 'Prove that $\\dfrac{\\ln(12)}{\\ln(18)}$ is irrational.',
     keyIdea:
-      'Set $\\dfrac{\\ln(12)}{\\ln(18)} = \\dfrac{p}{q}$ with $p, q \\in \\mathbb{Z}_{>0}$, exponentiate to $12^q = 18^p$, and compare exponents of $2$ and $3$ via Theorem 2.7.',
+      'A ratio of logarithms $\\ln(12)/\\ln(18)$ turns into a pure integer power equation $12^q = 18^p$ once you assume it equals $p/q$ and exponentiate. Even though $12$ and $18$ share the same primes $2$ and $3$, comparing their exponent vectors via FTA settles rationality immediately.',
     steps: [
       {
-        label: '1. Exponentiate the Assumed Rational Ratio',
+        label: '1. Assume rationality and exponentiate',
         math: [
           '\\frac{\\ln(12)}{\\ln(18)} = \\frac{p}{q} \\quad (p, q \\in \\mathbb{Z}_{>0})',
           'q\\ln(12) = p\\ln(18) \\implies \\ln(12^q) = \\ln(18^p) \\implies 12^q = 18^p',
         ],
-        note: 'Because $12 > 1$ and $18 > 1$, both logarithms are positive, so any rational ratio uses $p, q \\in \\mathbb{Z}_{>0}$.',
+        note: 'Since $12 > 1$ and $18 > 1$, both logarithms are positive, so any rational value takes the form $\\ln(12)/\\ln(18) = p/q$ with $p, q \\in \\mathbb{Z}_{>0}$. Clearing denominators gives $\\ln(12^q) = \\ln(18^p)$, hence $12^q = 18^p$.',
         tag: 'c12-exp',
         chips: [{ text: '$12^q = 18^p$', tone: 'blue', tag: 'c12-exp' }],
       },
       {
-        label: '2. Expand Canonical Prime Factorizations',
+        label: '2. Expand prime factorizations on both sides',
         math: ['(2^2 \\cdot 3)^q = (2 \\cdot 3^2)^p \\implies 2^{2q} \\cdot 3^q = 2^p \\cdot 3^{2p}'],
-        note: 'Both sides share the exact same prime support $\\{2, 3\\}$, so FTA uniqueness matches exponents of $2$ and $3$ separately.',
+        note: 'Substituting $12 = 2^2 \\cdot 3$ and $18 = 2 \\cdot 3^2$ gives $2^{2q} \\cdot 3^q = 2^p \\cdot 3^{2p}$. By uniqueness in Theorem 2.7, the exponents of $2$ and $3$ must match separately.',
         isKeyManipulation: true,
         tag: 'c12-fta',
         chips: [{ text: '$2^{2q} 3^q = 2^p 3^{2p}$', tone: 'gold', tag: 'c12-fta' }],
       },
       {
-        label: '3. Solve Exponent System to Contradict q > 0',
+        label: '3. Solve the exponent system for a contradiction',
         math: ['2q = p \\;\\text{ and }\\; q = 2p \\implies q = 4q \\implies 3q = 0 \\implies q = 0 \\notin \\mathbb{Z}_{>0}'],
-        note: 'Matching the prime $2$ gives $2q = p$ while matching the prime $3$ gives $q = 2p$; substituting yields $q = 4q \\implies q = 0$, contradicting $q > 0$ and proving $\\ln(12)/\\ln(18)$ is irrational!',
+        note: 'Equating exponents at $p = 2$ and $p = 3$ gives $2q = p$ and $q = 2p$. Substituting the first into the second yields $q = 4q$, so $q = 0$, contradicting $q \\in \\mathbb{Z}_{>0}$ and proving $\\ln(12)/\\ln(18) \\notin \\mathbb{Q}$.',
         tag: 'c12-done',
         chips: [{ text: '$q = 4q \\implies \\ln 12 / \\ln 18 \\notin \\mathbb{Q}$', tone: 'green', tag: 'c12-done' }],
       },
     ],
     takeaway:
-      'Even when $a$ and $b$ share the exact same prime divisors (like $12 = 2^2\\cdot 3$ and $18 = 2\\cdot 3^2$), Theorem 2.16(2) shows $\\ln a / \\ln b \\in \\mathbb{Q}$ fails unless their exponent vectors are proportional: here $(2, 1)$ is not a scalar multiple of $(1, 2)$.',
+      'Sharing the same prime factors is not enough for $\\ln a / \\ln b$ to be rational (Thm 2.16(2)): the exponent vectors themselves must be proportional, whereas $(2, 1)$ and $(1, 2)$ are not scalar multiples of one another.',
     relations: [
       { kind: 'requires', target: '2/thm-2.16' },
       { kind: 'requires', target: '2/thm-2.7' },
@@ -116,39 +116,39 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $\\alpha, \\beta$ and $c$ be positive numbers less than $1$, with $c$ rational and $\\alpha, \\beta$ irrational. Determine which of the following must be true: (a) The number $\\alpha + \\beta$ must be irrational. (b) The infinite sum $\\sum_{i=0}^{\\infty} \\alpha c^i = \\alpha + \\alpha c + \\alpha c^2 + \\cdots$ must be irrational. (c) The value of the integral $\\int_0^\\pi (\\beta \\cos x + c)\\,dx$ must be irrational.',
     keyIdea:
-      'Disprove (a) using complementary irrationals on $(0, 1)$, evaluate the geometric series to $\\alpha/(1-c)$ in (b), and compute the definite integral directly to $c\\pi$ in (c).',
+      'Test each statement by checking whether the irrational parts can cancel out. In (a), two irrationals in $(0, 1)$ can be chosen to sum to $1$; in (b) and (c), compute the closed form first ($\\alpha/(1 - c)$ and $c\\pi$), which reduces each claim to closure of $\\mathbb{Q}$ under nonzero multiplication.',
     steps: [
       {
-        label: '1. Part (a): FALSE via Complementary Counterexample',
+        label: '1. Part (a) is false via complementary irrationals',
         math: ['\\alpha = \\frac{1}{\\sqrt{2}} \\in (0, 1) \\setminus \\mathbb{Q}, \\qquad \\beta = 1 - \\frac{1}{\\sqrt{2}} \\in (0, 1) \\setminus \\mathbb{Q} \\implies \\alpha + \\beta = 1 \\in \\mathbb{Q}'],
-        note: 'Both $\\alpha$ and $\\beta$ lie in $(0, 1)$ and are irrational (since $\\sqrt{2} \\notin \\mathbb{Q}$ by Thm 2.16(1)), yet their sum is rational.',
+        note: 'Set $\\alpha = 1/\\sqrt{2}$ and $\\beta = 1 - 1/\\sqrt{2}$. Both lie in $(0, 1)$ and are irrational because $\\sqrt{2} \\notin \\mathbb{Q}$ (Thm 2.16(1)), yet their sum $\\alpha + \\beta = 1$ is rational, disproving (a).',
         tag: 'c14-a',
-        chips: [{ text: '(a) FALSE: $\\alpha + \\beta = 1$', tone: 'red', tag: 'c14-a' }],
+        chips: [{ text: '(a) False: $\\alpha + \\beta = 1$', tone: 'red', tag: 'c14-a' }],
       },
       {
-        label: '2. Part (b): TRUE via Geometric Series Closure',
+        label: '2. Part (b) is true via the geometric series sum',
         math: [
           '0 < c < 1 \\implies \\sum_{i=0}^{\\infty} \\alpha c^i = \\frac{\\alpha}{1 - c}',
           'r := \\frac{\\alpha}{1 - c} \\in \\mathbb{Q} \\implies \\alpha = r(1 - c) \\in \\mathbb{Q} \\quad (\\text{contradiction})',
         ],
-        note: 'Since $c \\in \\mathbb{Q}$ implies $1 - c \\in \\mathbb{Q} \\setminus \\{0\\}$, dividing an irrational $\\alpha$ by a nonzero rational stays irrational.',
+        note: 'Because $0 < c < 1$, the geometric series converges to $\\alpha/(1 - c)$. If this sum were a rational number $r$, then $\\alpha = r(1 - c)$ would be a product of two rationals and hence rational, contradicting $\\alpha \\notin \\mathbb{Q}$.',
         isKeyManipulation: true,
         tag: 'c14-b',
-        chips: [{ text: '(b) TRUE: $\\alpha/(1-c) \\notin \\mathbb{Q}$', tone: 'gold', tag: 'c14-b' }],
+        chips: [{ text: '(b) True: $\\alpha/(1-c) \\notin \\mathbb{Q}$', tone: 'gold', tag: 'c14-b' }],
       },
       {
-        label: '3. Part (c): TRUE via Definite Integral Evaluation',
+        label: '3. Part (c) is true by evaluating the integral',
         math: [
           '\\int_0^{\\pi} (\\beta \\cos x + c)\\,dx = \\bigl[\\beta \\sin x + cx\\bigr]_0^{\\pi} = \\beta(\\sin \\pi - \\sin 0) + c\\pi = c\\pi',
           'q := c\\pi \\in \\mathbb{Q} \\; (c \\in (0,1) \\cap \\mathbb{Q}) \\implies \\pi = \\frac{q}{c} \\in \\mathbb{Q} \\quad (\\text{contradiction})',
         ],
-        note: 'Because $c \\neq 0$ is rational and $\\pi$ is irrational, $c\\pi$ must be irrational. Hence ONLY (b) and (c) must be true.',
+        note: 'Evaluating $\\int_0^\\pi (\\beta \\cos x + c)\\,dx = [\\beta \\sin x + cx]_0^\\pi = c\\pi$ eliminates $\\beta$ completely. Since $c \\in (0, 1) \\cap \\mathbb{Q}$ is nonzero and $\\pi$ is irrational, $c\\pi$ must be irrational, so only (b) and (c) must hold.',
         tag: 'c14-c',
-        chips: [{ text: 'Only (b) and (c) TRUE', tone: 'green', tag: 'c14-c' }],
+        chips: [{ text: 'Only (b) and (c) hold', tone: 'green', tag: 'c14-c' }],
       },
     ],
     takeaway:
-      'Remember the asymmetry of $\\mathbb{Q}$ vs. $\\mathbb{R} \\setminus \\mathbb{Q}$: adding or multiplying two irrationals can cancel into $\\mathbb{Q}$ (test $1/\\sqrt{2}$ and $1 - 1/\\sqrt{2}$), whereas multiplying or dividing an irrational by a NONZERO rational always stays irrational.',
+      'Sums and products of two irrationals can land back in $\\mathbb{Q}$ through cancellation, whereas multiplying or dividing an irrational by a nonzero rational preserves irrationality.',
     relations: [
       { kind: 'requires', target: '2/thm-2.16' },
     ],
@@ -168,38 +168,38 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Positive integers $a$ and $b$, possibly equal, are chosen randomly from among the divisors of $400$. The numbers $a, b$ are chosen independently, each divisor being equally likely to be chosen. Find the probability that $\\gcd(a, b) = 1$ and $\\operatorname{lcm}(a, b) = 400$.',
     keyIdea:
-      'Factor $400 = 2^4\\cdot 5^2$, count all $\\tau(400)^2 = 225$ ordered divisor pairs, and use Theorem 2.13(3) to force $\\{v_p(a), v_p(b)\\} = \\{0, v_p(400)\\}$ at $p \\in \\{2, 5\\}$.',
+      'Whenever both $\\gcd(a, b)$ and $\\operatorname{lcm}(a, b)$ are fixed, factor the modulus $400 = 2^4 \\cdot 5^2$ and translate the conditions into $p$-adic valuations. Requiring $\\gcd = 1$ and $\\operatorname{lcm} = 400$ forces each prime power to sit completely inside $a$ or completely inside $b$.',
     steps: [
       {
-        label: '1. Count Total Ordered Divisor Pairs (Sample Space)',
+        label: '1. Count the sample space of ordered divisor pairs',
         math: ['400 = 2^4 \\cdot 5^2 \\implies \\tau(400) = (4 + 1)(2 + 1) = 15 \\implies 15 \\times 15 = 225 \\text{ pairs}'],
-        note: 'Choosing $a$ and $b$ independently and uniformly among the $15$ divisors gives $225$ equally likely ordered pairs $(a, b)$.',
+        note: 'Factoring $400 = 2^4 \\cdot 5^2$ gives $\\tau(400) = (4 + 1)(2 + 1) = 15$ positive divisors. Choosing $a$ and $b$ independently and uniformly produces $15 \\times 15 = 225$ equally likely ordered pairs $(a, b)$.',
         tag: 'c17-space',
         chips: [{ text: '$\\tau(400)^2 = 225$', tone: 'blue', tag: 'c17-space' }],
       },
       {
-        label: '2. Enforce gcd = 1 and lcm = 400 per Prime',
+        label: '2. Apply gcd = 1 and lcm = 400 at each prime',
         math: [
           'a = 2^{x_1} 5^{y_1},\\; b = 2^{x_2} 5^{y_2} \\implies \\begin{cases} \\min(x_1, x_2) = 0,\\; \\max(x_1, x_2) = 4, \\\\ \\min(y_1, y_2) = 0,\\; \\max(y_1, y_2) = 2. \\end{cases}',
         ],
-        note: 'By Theorem 2.13(3), $(x_1, x_2) \\in \\{(0,4), (4,0)\\}$ ($2$ choices) and $(y_1, y_2) \\in \\{(0,2), (2,0)\\}$ ($2$ choices).',
+        note: 'Write $a = 2^{x_1} 5^{y_1}$ and $b = 2^{x_2} 5^{y_2}$. By Theorem 2.13(3), $\\min(x_1, x_2) = 0$ and $\\max(x_1, x_2) = 4$ gives $2$ choices $(0, 4), (4, 0)$, and similarly $(y_1, y_2) \\in \\{(0, 2), (2, 0)\\}$ gives $2$ choices, for $2 \\times 2 = 4$ favorable pairs.',
         isKeyManipulation: true,
         tag: 'c17-fav',
         chips: [{ text: '$2 \\times 2 = 4$ favorable pairs', tone: 'gold', tag: 'c17-fav' }],
       },
       {
-        label: '3. List Favorable Pairs & Compute Probability',
+        label: '3. List the favorable pairs and compute the probability',
         math: [
           '\\text{Favorable } (a, b) \\in \\{(1, 400),\\, (16, 25),\\, (25, 16),\\, (400, 1)\\}',
           'P = \\frac{4}{225}',
         ],
-        note: 'Since $400 = 2^4 \\cdot 5^2$ has $\\tau(400) = 5 \\cdot 3 = 15$ divisors, there are $15 \\times 15 = 225$ equally likely ordered pairs $(a, b)$; only the $4$ coprime pairs listed above have $\\operatorname{lcm} = 400$, giving probability $4/225$.',
+        note: 'The four favorable ordered pairs are $(1, 400), (16, 25), (25, 16),$ and $(400, 1)$. Dividing by the $225$ equally likely ordered divisor pairs gives probability $4/225$.',
         tag: 'c17-ans',
         chips: [{ text: '$P = 4/225$', tone: 'green', tag: 'c17-ans' }],
       },
     ],
     takeaway:
-      'For any $N = p_1^{e_1} \\cdots p_k^{e_k}$, the probability that two random divisors satisfy $\\gcd(a,b) = 1$ and $\\operatorname{lcm}(a,b) = N$ is simply $\\dfrac{2^k}{\\tau(N)^2}$: each prime power $p_i^{e_i}$ must go wholly to $a$ or wholly to $b$.',
+      'For any $N = p_1^{e_1} \\cdots p_k^{e_k}$, the probability that two independent random divisors satisfy $\\gcd(a, b) = 1$ and $\\operatorname{lcm}(a, b) = N$ is $2^k / \\tau(N)^2$, since each prime-power block $p_i^{e_i}$ must go wholly to $a$ or wholly to $b$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
       { kind: 'motivates', target: '2/l2.7' },
@@ -220,33 +220,33 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Show that there are exactly $16$ pairs of integers $(x, y)$ such that $11x + 8y + 17 = xy$.',
     keyIdea:
-      'Rearrange and factor by SFFT (Theorem 2.15(1)) into $(x - 8)(y - 11) = 105$, then count BOTH positive and negative integer divisors of $105 = 3\\cdot 5\\cdot 7$.',
+      'The presence of the product $xy$ alongside linear terms $11x$ and $8y$ immediately points to SFFT (Thm 2.15(1)). Also pay close attention to the domain: the problem asks for integers $(x, y) \\in \\mathbb{Z}^2$, not positive integers, so negative divisors of the right-hand side count too.',
     steps: [
       {
-        label: '1. Rearrange & Factor via SFFT',
+        label: '1. Rearrange and factor via SFFT',
         math: ['xy - 11x - 8y = 17 \\xrightarrow{+88} (x - 8)(y - 11) = 17 + 88 = 105'],
-        note: 'Notice the cross-terms $xy - 11x - 8y$: adding $8 \\cdot 11 = 88$ to both sides completes the rectangle $(x - 8)(y - 11) = 105$ (Simon\'s trick), turning a messy equation into a finite divisor-pair lookup!',
+        note: 'Rewriting the equation as $xy - 11x - 8y = 17$ and adding $8 \\cdot 11 = 88$ to both sides factors the left-hand side into $(x - 8)(y - 11) = 105$, turning the equation into a divisor count for $105$.',
         isKeyManipulation: true,
         tag: 'c11-sfft',
         chips: [{ text: '$(x - 8)(y - 11) = 105$', tone: 'gold', tag: 'c11-sfft' }],
       },
       {
-        label: '2. Biject Solutions with All Nonzero Integer Divisors of 105',
+        label: '2. Biject solutions with nonzero integer divisors of 105',
         math: ['(x, y) = \\left(8 + d,\\; 11 + \\frac{105}{d}\\right) \\qquad (d \\in \\mathbb{Z} \\setminus \\{0\\},\\; d \\mid 105)'],
-        note: 'Because $x, y$ range over ALL of $\\mathbb{Z}$ (not just $\\mathbb{Z}_{>0}$), EVERY positive and negative divisor $d \\mid 105$ yields a unique integer pair $(x, y)$.',
+        note: 'For each nonzero divisor $d \\mid 105$, setting $x - 8 = d$ and $y - 11 = 105/d$ determines a unique integer pair $(x, y) = (8 + d, 11 + 105/d)$. Because $x$ and $y$ range over all of $\\mathbb{Z}$, both positive and negative divisors of $105$ are valid.',
         tag: 'c11-bij',
         chips: [{ text: '$d \\in \\mathbb{Z},\\; d \\mid 105$', tone: 'blue', tag: 'c11-bij' }],
       },
       {
-        label: '3. Count Signed Divisors of 105 = 3 · 5 · 7',
+        label: '3. Count all signed divisors of 105',
         math: ['105 = 3^1 \\cdot 5^1 \\cdot 7^1 \\implies \\tau(105) = 2\\cdot 2\\cdot 2 = 8 \\implies 2\\tau(105) = 16 \\text{ pairs}'],
-        note: 'The $16$ divisors $\\{\\pm 1, \\pm 3, \\pm 5, \\pm 7, \\pm 15, \\pm 21, \\pm 35, \\pm 105\\}$ produce exactly $16$ integer pairs $(x, y)$.',
+        note: 'Factoring $105 = 3^1 \\cdot 5^1 \\cdot 7^1$ gives $\\tau(105) = 2 \\cdot 2 \\cdot 2 = 8$ positive divisors. Including their negatives yields $2\\tau(105) = 16$ integer pairs $(x, y)$.',
         tag: 'c11-ans',
         chips: [{ text: '$2\\tau(105) = 16$ pairs', tone: 'green', tag: 'c11-ans' }],
       },
     ],
     takeaway:
-      'Over $\\mathbb{Z}^2$ (not $\\mathbb{Z}_{>0}^2$), every SFFT equation $(x - b)(y - a) = K$ ($K \\neq 0$) has exactly $2\\tau(|K|)$ solutions, never forget the factor of $2$ for negative divisors!',
+      'Over $\\mathbb{Z}^2$, any monic SFFT equation $(x - b)(y - a) = K$ ($K \\neq 0$) has exactly $2\\tau(|K|)$ solutions once both positive and negative divisors of $K$ are counted.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
       { kind: 'requires', target: '2/thm-2.15' },
@@ -268,39 +268,39 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Suppose $S$ is the set of all positive integers. For $a, b \\in S$, define $a * b = \\dfrac{\\operatorname{lcm}(a, b)}{\\gcd(a, b)}$. For example, $8 * 12 = 6$. Show that exactly two of the following three properties are satisfied: (a) If $a, b \\in S$ then $a * b \\in S$. (b) $(a * b) * c = a * (b * c)$ for all $a, b, c \\in S$. (c) There exists an element $i \\in S$ such that $a * i = a$ for all $a \\in S$.',
     keyIdea:
-      'Translate $a * b$ via Theorem 2.13(3) into the coordinatewise valuation formula $v_p(a * b) = |v_p(a) - v_p(b)|$, verify closure and identity $i = 1$, and refute associativity on $(2, 4, 8)$.',
+      'When a binary operation on $\\mathbb{Z}_{>0}$ is defined purely in terms of $\\gcd$ and $\\operatorname{lcm}$, translate it into $p$-adic valuations first. Once you see that $v_p(a * b) = |v_p(a) - v_p(b)|$, closure and the identity $i = 1$ are transparent, and you know immediately to test associativity on powers of $2$.',
     steps: [
       {
-        label: '1. Translate a * b to p-adic Valuation Coordinates',
+        label: '1. Express a * b in p-adic valuations',
         math: ['v_p(a * b) = v_p(\\operatorname{lcm}(a, b)) - v_p(\\gcd(a, b)) = \\max(v_p(a), v_p(b)) - \\min(v_p(a), v_p(b)) = |v_p(a) - v_p(b)|'],
-        note: 'For every prime $p$, the operation $*$ is simply absolute difference $|x - y|$ on prime exponents!',
+        note: 'By Theorem 2.13(3), for every prime $p$ we have $v_p(a * b) = \\max(v_p(a), v_p(b)) - \\min(v_p(a), v_p(b)) = |v_p(a) - v_p(b)|$. Thus the operation $*$ acts independently at each prime as the absolute difference of exponents.',
         isKeyManipulation: true,
         tag: 'i16u48-vp',
         chips: [{ text: '$v_p(a * b) = |v_p(a) - v_p(b)|$', tone: 'gold', tag: 'i16u48-vp' }],
       },
       {
-        label: '2. Property (a) Closure & Property (c) Identity HOLD',
+        label: '2. Verify properties (a) closure and (c) identity',
         math: [
           '\\gcd(a,b) \\mid a \\mid \\operatorname{lcm}(a,b) \\implies \\gcd(a,b) \\mid \\operatorname{lcm}(a,b) \\implies a * b \\in \\mathbb{Z}_{>0} = S',
           'i = 1 \\in S:\\quad a * 1 = \\frac{\\operatorname{lcm}(a, 1)}{\\gcd(a, 1)} = \\frac{a}{1} = a \\quad (\\forall a \\in S)',
         ],
-        note: 'Equivalently, $|v_p(a) - v_p(b)| \\ge 0$ guarantees closure, and $v_p(1) = 0$ gives $|v_p(a) - 0| = v_p(a)$ for identity.',
+        note: 'Since $\\gcd(a, b) \\mid a \\mid \\operatorname{lcm}(a, b)$, the ratio $a * b$ is always a positive integer, so (a) holds (equivalently $|v_p(a) - v_p(b)| \\ge 0$). Setting $i = 1$ gives $a * 1 = \\operatorname{lcm}(a, 1)/\\gcd(a, 1) = a$ for all $a \\in S$, so (c) holds.',
         tag: 'i16u48-ac',
-        chips: [{ text: '(a) & (c) HOLD ($i = 1$)', tone: 'blue', tag: 'i16u48-ac' }],
+        chips: [{ text: '(a) & (c) hold ($i = 1$)', tone: 'blue', tag: 'i16u48-ac' }],
       },
       {
-        label: '3. Property (b) Associativity FAILS on (2, 4, 8)',
+        label: '3. Disprove property (b) associativity on (2, 4, 8)',
         math: [
           '(2 * 4) * 8 = \\frac{4}{2} * 8 = 2 * 8 = \\frac{8}{2} = 4',
           '2 * (4 * 8) = 2 * \\frac{8}{4} = 2 * 2 = \\frac{2}{2} = 1 \\neq 4',
         ],
-        note: 'At $p = 2$, this reflects $||1 - 2| - 3| = 2 \\neq 0 = |1 - |2 - 3||$. Hence exactly two properties, (a) and (c), hold.',
+        note: 'Testing $(2, 4, 8)$ gives $(2 * 4) * 8 = 2 * 8 = 4$, whereas $2 * (4 * 8) = 2 * 2 = 1 \\neq 4$. In $2$-adic exponents this reflects $||1 - 2| - 3| = 2 \\neq 0 = |1 - |2 - 3||$, so (b) fails and exactly two of the three properties hold.',
         tag: 'i16u48-b',
-        chips: [{ text: '(b) FAILS: $4 \\neq 1$', tone: 'green', tag: 'i16u48-b' }],
+        chips: [{ text: '(b) fails: $4 \\neq 1$', tone: 'green', tag: 'i16u48-b' }],
       },
     ],
     takeaway:
-      'Whenever a binary operation on $\\mathbb{Z}_{>0}$ is defined via $\\gcd$ and $\\operatorname{lcm}$, translate it into $v_p$ coordinates immediately: $\\operatorname{lcm}(a,b)/\\gcd(a,b)$ is simply $|x - y|$ on exponents, instantly explaining $i = 1$ ($x = 0$) and refuting associativity on $(1, 2, 3)$.',
+      'Rewriting $\\gcd$–$\\operatorname{lcm}$ operations in valuation coordinates reveals their algebraic structure immediately: $\\operatorname{lcm}(a, b)/\\gcd(a, b)$ corresponds to $|x - y|$ on exponents, which has identity $0$ ($i = 1$) but is not associative.',
     relations: [
       { kind: 'requires', target: '1/thm-1.5' },
       { kind: 'requires', target: '2/thm-2.13' },
@@ -321,33 +321,33 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'The number of ways one can express $2^2 3^3 5^5 7^7$ as a product of two numbers $a$ and $b$, where $\\gcd(a, b) = 1$, and $1 < a < b$, is: (A) $5$  (B) $6$  (C) $7$  (D) $8$.',
     keyIdea:
-      'Coprimality forces each of the $4$ prime-power blocks $\\{2^2, 3^3, 5^5, 7^7\\}$ to go entirely to $a$ or entirely to $b$ ($2^4 = 16$ ordered pairs); discard $(1, N)$ and $(N, 1)$, then halve for $a < b$.',
+      'The condition $\\gcd(a, b) = 1$ means no prime can be split between $a$ and $b$. Consequently, each prime-power factor $2^2, 3^3, 5^5, 7^7$ moves as an indivisible unit into either $a$ or $b$, so the specific exponents play no role in the count.',
     steps: [
       {
-        label: '1. Count Coprime Ordered Factorizations ab = N',
+        label: '1. Count ordered coprime factorizations ab = N',
         math: ['N = 2^2 \\cdot 3^3 \\cdot 5^5 \\cdot 7^7', '\\gcd(a, b) = 1 \\implies \\forall p \\in \\{2,3,5,7\\},\\; p^{v_p(N)} \\mid a \\text{ or } p^{v_p(N)} \\mid b \\implies 2^4 = 16'],
-        note: 'By Theorem 2.13(1),(3), $\\min(v_p(a), v_p(b)) = 0$ and $v_p(a) + v_p(b) = v_p(N)$, so each prime-power block stays intact.',
+        note: 'Since $ab = 2^2 \\cdot 3^3 \\cdot 5^5 \\cdot 7^7$ and $\\gcd(a, b) = 1$, Theorem 2.13(1),(3) forces $\\min(v_p(a), v_p(b)) = 0$ and $v_p(a) + v_p(b) = v_p(N)$ at each prime $p \\in \\{2, 3, 5, 7\\}$. Each of the four prime powers goes wholly to $a$ or wholly to $b$, yielding $2^4 = 16$ ordered pairs.',
         isKeyManipulation: true,
         tag: 'i21-blocks',
         chips: [{ text: '$2^4 = 16$ ordered pairs', tone: 'gold', tag: 'i21-blocks' }],
       },
       {
-        label: '2. Discard Trivial Pairs & Enforce 1 < a < b',
+        label: '2. Remove trivial pairs and account for 1 < a < b',
         math: ['16 - 2 = 14 \\text{ ordered pairs with } a > 1,\\; b > 1', 'a \\neq b \\;(\\text{else } a = \\gcd(a,a) = 1) \\implies \\frac{14}{2} = 7 \\text{ ways}'],
-        note: 'Removing $(1, N)$ and $(N, 1)$ leaves $14$ ordered pairs with $a \\neq b$; pairing $(a,b)$ with $(b,a)$ puts exactly $7$ in $1 < a < b$.',
+        note: 'Excluding $(1, N)$ and $(N, 1)$ leaves $16 - 2 = 14$ ordered pairs with $a > 1$ and $b > 1$. Because $\\gcd(a, b) = 1$ prevents $a = b$ for $a > 1$, pairing $(a, b)$ with $(b, a)$ leaves $14/2 = 7$ pairs satisfying $1 < a < b$.',
         tag: 'i21-half',
         chips: [{ text: '$(2^4 - 2)/2 = 7$', tone: 'blue', tag: 'i21-half' }],
       },
       {
-        label: '3. Confirm Option (C) & General Formula',
+        label: '3. Confirm option (C) and the general formula',
         math: ['\\text{General } k \\text{ distinct primes}:\\quad \\frac{2^k - 2}{2} = 2^{k-1} - 1 = 2^3 - 1 = 7 \\quad \\text{Option (C)}'],
-        note: 'The exponents $2, 3, 5, 7$ do not affect the count at all, only the number of distinct prime factors $k = 4$ matters.',
+        note: 'More generally, for any integer with $k$ distinct prime factors, the count of coprime factorizations $ab = N$ with $1 < a < b$ is $(2^k - 2)/2 = 2^{k-1} - 1$. Here $k = 4$ gives $2^3 - 1 = 7$, which is option (C).',
         tag: 'i21-ans',
         chips: [{ text: 'Option (C) · $7$', tone: 'green', tag: 'i21-ans' }],
       },
     ],
     takeaway:
-      'Notice the exponents $(2, 3, 5, 7)$ are pure distractors! For any $N$ with $k$ distinct prime factors, the number of coprime factorizations $N = ab$ with $1 < a < b$ depends ONLY on $k$: it equals $2^{k-1} - 1$.',
+      'The exponents $2, 3, 5, 7$ do not affect the answer: for any positive integer $N$ with $k$ distinct prime factors, the number of coprime splits $N = ab$ with $1 < a < b$ depends only on $k$ and equals $2^{k-1} - 1$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
     ],
@@ -367,36 +367,36 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'What is the number of ordered triplets $(a, b, c)$, where $a, b, c$ are positive integers (not necessarily distinct), such that $abc = 1000$? (A) $64$  (B) $100$  (C) $200$  (D) $560$.',
     keyIdea:
-      'Factor $1000 = 2^3 \\cdot 5^3$ and distribute the exponents of $2$ and $5$ independently among $(a, b, c)$ using stars-and-bars.',
+      'Factoring $1000 = 2^3 \\cdot 5^3$ shows that $abc = 1000$ imposes two completely independent sum constraints on the exponents of $2$ and $5$ across $a, b, c$. That turns the multiplicative count into two identical stars-and-bars problems.',
     steps: [
       {
-        label: '1. Decouple abc = 1000 by Prime Exponents',
+        label: '1. Decouple abc = 1000 into exponent sums',
         math: [
           '1000 = 2^3 \\cdot 5^3 \\implies a = 2^{x_1} 5^{y_1},\\; b = 2^{x_2} 5^{y_2},\\; c = 2^{x_3} 5^{y_3}',
           'x_1 + x_2 + x_3 = 3 \\quad \\text{and} \\quad y_1 + y_2 + y_3 = 3 \\qquad (x_i, y_i \\in \\mathbb{Z}_{\\ge 0})',
         ],
-        note: 'By Theorem 2.7, every positive integer triple $(a, b, c)$ with $abc = 1000$ corresponds bijectively to two independent nonnegative integer sum solutions.',
+        note: 'Writing $a = 2^{x_1} 5^{y_1}$, $b = 2^{x_2} 5^{y_2}$, and $c = 2^{x_3} 5^{y_3}$, unique prime factorization (Thm 2.7) identifies positive integer triples satisfying $abc = 2^3 \\cdot 5^3$ with nonnegative integer solutions to $x_1 + x_2 + x_3 = 3$ and $y_1 + y_2 + y_3 = 3$.',
         isKeyManipulation: true,
         tag: 'i16m24-dec',
         chips: [{ text: '$\\sum x_i = 3,\\; \\sum y_i = 3$', tone: 'gold', tag: 'i16m24-dec' }],
       },
       {
-        label: '2. Apply Stars-and-Bars to Each Prime',
+        label: '2. Count each prime via stars-and-bars',
         math: ['\\#\\{(x_1, x_2, x_3)\\} = \\binom{3 + 3 - 1}{3 - 1} = \\binom{5}{2} = 10, \\qquad \\#\\{(y_1, y_2, y_3)\\} = \\binom{5}{2} = 10'],
-        note: 'For $p = 2$, distributing $3$ identical powers among $3$ slots $(x_1, x_2, x_3)$ via Stars-and-Bars gives $\\binom{3 + 3 - 1}{3 - 1} = \\binom{5}{2} = 10$ choices; $p = 5$ has the exact same exponent $3$, giving $10$ choices too.',
+        note: 'For $p = 2$, distributing $3$ identical units among $3$ nonnegative variables $(x_1, x_2, x_3)$ yields $\\binom{3 + 3 - 1}{3 - 1} = \\binom{5}{2} = 10$ triples. The equation for $p = 5$ has the same sum $3$, giving $10$ choices as well.',
         tag: 'i16m24-sb',
         chips: [{ text: '$\\binom{5}{2} = 10$ per prime', tone: 'blue', tag: 'i16m24-sb' }],
       },
       {
-        label: '3. Multiply Independent Counts for Option (B)',
+        label: '3. Multiply independent counts for option (B)',
         math: ['10 \\times 10 = 100 \\text{ ordered triplets} \\quad \\Longrightarrow \\quad \\text{Option (B)}'],
-        note: 'Because choosing the exponents of $2$ and the exponents of $5$ are completely independent, multiplying $10 \\times 10$ gives $100$ ordered triplets. Option **(B)**.',
+        note: 'Because the choices of exponents for $2$ and for $5$ are independent, multiplying $10 \\times 10$ gives $100$ ordered triplets $(a, b, c)$, confirming option (B).',
         tag: 'i16m24-ans',
         chips: [{ text: 'Option (B) · $100$', tone: 'green', tag: 'i16m24-ans' }],
       },
     ],
     takeaway:
-      'For any $N = \\prod p_i^{e_i}$, the number of ordered $k$-tuples of positive integers with product $N$ is $\\prod_i \\binom{e_i + k - 1}{k - 1}$; one independent stars-and-bars factor per prime.',
+      'For any $N = \\prod p_i^{e_i}$, the number of ordered $k$-tuples of positive integers with product $N$ is $\\prod_i \\binom{e_i + k - 1}{k - 1}$, obtained by applying stars-and-bars independently at each prime.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
       { kind: 'requires', target: '2/thm-2.7' },
@@ -419,24 +419,24 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $n \\ge 1$. The maximum possible number of primes in the set $\\{n+6, n+7, \\dots, n+34, n+35\\}$ is: (A) $7$  (B) $8$  (C) $12$  (D) $13$.',
     keyIdea:
-      'Every element of $S_n = \\{n+6, \\dots, n+35\\}$ exceeds $5$, so every prime in $S_n$ must be coprime to $2\\cdot 3\\cdot 5 = 30$; count the exact $8$ survivors per $30$ consecutive integers and verify attainability at $n = 1$.',
+      'Two details jump out immediately: the block has length $30 = 2 \\cdot 3 \\cdot 5$, and its smallest possible entry is $n + 6 \\ge 7 > 5$. Since no prime in the block can be divisible by $2, 3,$ or $5$, sieving out multiples of $2, 3,$ and $5$ caps the count at $\\varphi(30) = 8$, after which we test $n = 1$ to see if $8$ is achieved.',
     steps: [
       {
-        label: '1. Force Coprimality to 30 = 2 · 3 · 5',
+        label: '1. Force coprimality to 30 = 2 · 3 · 5',
         math: [
           'S_n := \\{n + 6, n + 7, \\dots, n + 35\\}, \\qquad |S_n| = 30',
           'n \\ge 1 \\implies \\forall x \\in S_n,\\; x \\ge 7 > 5 \\implies \\bigl(x \\text{ prime} \\implies \\gcd(x, 30) = 1\\bigr)',
         ],
-        note: 'Because every integer $x \\in S_n$ satisfies $x \\ge 7 > 5$, dividing by $2$, $3$, or $5$ immediately furnishes a proper divisor and proves $x$ composite; hence every prime in $S_n$ is coprime to $30$.',
+        note: 'Every element $x \\in S_n = \\{n + 6, \\dots, n + 35\\}$ satisfies $x \\ge 7 > 5$. Therefore any $x \\in S_n$ divisible by $2, 3,$ or $5$ has a proper divisor and is composite, so every prime in $S_n$ satisfies $\\gcd(x, 30) = 1$.',
         tag: 'wheel',
         chips: [{ text: '$\\gcd(x, 30) = 1$', tone: 'blue', tag: 'wheel' }],
       },
       {
-        label: '2. Sieve Out Multiples of 2 and 3',
+        label: '2. Sieve out multiples of 2 and 3',
         math: [
           '30 \\xrightarrow{\\text{remove } 2 \\mid x} 15 \\text{ odd integers} \\xrightarrow{\\text{remove } 3 \\mid x} 15 - 5 = 10 \\text{ integers } (6k \\pm 1)',
         ],
-        note: 'In any $30$ consecutive integers there are $15$ even numbers ($2 \\mid x$) and $10$ multiples of $3$ (half odd, half even), so removing both leaves $30 - 15 - 5 = 10$ numbers of the form $6k \\pm 1$.',
+        note: 'Any block of $30$ consecutive integers contains $15$ even numbers and $10$ multiples of $3$ (five even and five odd). Removing multiples of $2$ and $3$ leaves $30 - 15 - 5 = 10$ integers, all of the form $6k \\pm 1$.',
         isKeyManipulation: true,
         tag: 'div3',
         chips: [
@@ -445,26 +445,26 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '3. Sieve Multiples of 5 to Leave φ(30) = 8 Spokes',
+        label: '3. Sieve multiples of 5 to leave φ(30) = 8 candidates',
         math: [
           '5 \\text{ pairs } (6k \\pm 1) \\equiv \\text{all } 5 \\text{ residues} \\pmod{5} \\implies 2 \\text{ divisible by } 5',
           '\\#\\{x \\in S_n : \\gcd(x, 30) = 1\\} = 10 - 2 = \\varphi(30) = 8',
         ],
-        note: 'As $k$ runs over $5$ consecutive integers, both $6k - 1$ and $6k + 1$ hit each remainder mod $5$ once (since $\\gcd(6,5)=1$), removing $2$ multiples of $5$ and capping primes in $S_n$ at $8$.',
+        note: 'The $10$ remaining numbers form five pairs $6k - 1$ and $6k + 1$ over five consecutive values of $k$. Since $\\gcd(6, 5) = 1$, each linear expression hits $0 \\pmod{5}$ once, removing $2$ multiples of $5$ and leaving at most $\\varphi(30) = 8$ primes.',
         isKeyManipulation: true,
         tag: 'surv',
-        chips: [{ text: '$\\le \\varphi(30) = 8$ spokes', tone: 'violet', tag: 'div5' }],
+        chips: [{ text: '$\\le \\varphi(30) = 8$ candidates', tone: 'violet', tag: 'div5' }],
       },
       {
-        label: '4. Verify Attainability at n = 1',
-        math: ['S_1 = \\{7, 8, \\dots, 36\\}:\\quad 7, 11, 13, 17, 19, 23, 29, 31 \\quad (\\text{all } 8 \\text{ are prime!})'],
-        note: 'Inspecting $n = 1$ shows every single one of the $8$ coprime-to-$30$ survivors in $S_1$ is prime, proving $8$ is actually attained (unlike $n = 20$ where $49 = 7^2$ fails!). Option (B).',
+        label: '4. Verify attainability at n = 1',
+        math: ['S_1 = \\{7, 8, \\dots, 36\\}:\\quad 7, 11, 13, 17, 19, 23, 29, 31 \\quad (\\text{all } 8 \\text{ are prime})'],
+        note: 'At $n = 1$, the eight integers in $S_1 = \\{7, \\dots, 36\\}$ coprime to $30$ are $7, 11, 13, 17, 19, 23, 29,$ and $31$, all of which are prime. Thus the upper bound $8$ is achieved, giving option (B).',
         tag: 'prime',
         chips: [{ text: 'Option (B) · $8$', tone: 'green', tag: 'prime' }],
       },
     ],
     takeaway:
-      'To bound the maximum number of primes in any block of $30$ consecutive integers all exceeding $5$, sieve by the primorial $30 = 2\\cdot 3\\cdot 5$: at most $\\varphi(30) = 8$ slots are coprime to $30$ (and always verify attainability at the smallest allowed start $n = 1$!).',
+      'In any interval of $30$ consecutive integers all greater than $5$, at most $\\varphi(30) = 8$ entries are coprime to $30$; whenever maximizing primes in a sliding window, combine a small-primorial sieve upper bound with a concrete check at the smallest allowed start.',
     relations: [
       { kind: 'requires', target: '1/thm-1.3' },
       { kind: 'requires', target: '2/thm-2.4' },
@@ -485,33 +485,33 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $n > 1$ be the smallest composite integer that is coprime to $\\dfrac{10000!}{9900!}$. Then: (A) $n \\le 100$  (B) $100 < n \\le 9900$  (C) $9900 < n \\le 10000$  (D) $n > 10000$.',
     keyIdea:
-      'Write $M = 9901 \\cdot 9902 \\cdots 10000$: a block of $100$ consecutive integers absorbs every prime $p \\le 100$, so every prime factor of $n$ is $\\ge 101$, forcing any composite $n$ coprime to $M$ to satisfy $n \\ge 101^2 = 10201 > 10000$.',
+      'Rewrite the factorial ratio as the product of $100$ consecutive integers $M = 9901 \\cdot 9902 \\cdots 10000$. Because any $100$ consecutive integers contain a multiple of every prime $p \\le 100$, no prime up to $100$ can divide $n$, so a composite $n$ coprime to $M$ must be at least $101^2 = 10201$.',
     steps: [
       {
-        label: '1. Eliminate All Prime Divisors p ≤ 100',
+        label: '1. Eliminate all prime divisors p ≤ 100',
         math: ['M := \\frac{10000!}{9900!} = 9901 \\cdot 9902 \\cdots 10000', '\\forall p \\le 100:\\; [9901, 10000] \\text{ contains a multiple of } p \\implies p \\mid M'],
-        note: 'Any block of $100$ consecutive integers hits every remainder modulo $p \\le 100$, so every prime $p \\le 100$ divides $M$.',
+        note: 'Writing $M = 10000!/9900! = 9901 \\cdot 9902 \\cdots 10000$ displays $M$ as a product of $100$ consecutive integers. Any block of $100$ consecutive integers hits every residue modulo $p$ for each prime $p \\le 100$, so every prime $p \\le 100$ divides $M$.',
         isKeyManipulation: true,
         tag: 'i24q16-block',
         chips: [{ text: '$\\forall p \\le 100,\\; p \\mid M$', tone: 'gold', tag: 'i24q16-block' }],
       },
       {
-        label: '2. Lower Bound Every Composite n Coprime to M',
+        label: '2. Lower-bound any composite n coprime to M',
         math: ['\\gcd(n, M) = 1 \\implies \\forall p \\mid n,\\; p \\ge 101', 'n \\text{ composite} \\implies n \\ge 101^2 = 10201 > 10000'],
-        note: 'By FTA (Thm 2.7), a composite $n$ is a product of at least two (not necessarily distinct) primes, each $\\ge 101$. Existence is guaranteed by Theorem 2.9 (any prime $q > 10000$ gives $\\gcd(q^2, M) = 1$).',
+        note: 'Since $\\gcd(n, M) = 1$, every prime factor of $n$ must be at least $101$. By Theorem 2.7, a composite integer $n$ is a product of at least two (not necessarily distinct) primes, giving $n \\ge 101^2 = 10201 > 10000$; such $n$ exists by Theorem 2.9 using $q^2$ for any prime $q > 10000$.',
         tag: 'i24q16-bd',
         chips: [{ text: '$n \\ge 101^2 = 10201 > 10000$', tone: 'blue', tag: 'i24q16-bd' }],
       },
       {
-        label: '3. Confirm Option (D) & Exact Value Remark',
+        label: '3. Confirm option (D) and note the exact value',
         math: ['\\text{Option (D): } n > 10000 \\qquad (\\text{exact smallest } n = 137^2 = 18769)'],
-        note: 'In fact $101, 103, 107, 109, 113, 127, 131$ all divide $M$ ($101 \\mid 9999$, etc.), so the exact smallest prime coprime to $M$ is $137$ ($137\\cdot 72 = 9864 < 9901$ and $137\\cdot 73 = 10001$), giving $n = 137^2 = 18769$.',
+        note: 'Thus $n > 10000$, which is option (D). As a check, the primes $101, 103, 107, 109, 113, 127,$ and $131$ all divide $M$ (for instance, $101 \\mid 9999$), whereas $137 \\cdot 72 = 9864 < 9901$ and $137 \\cdot 73 = 10001$, making the exact smallest value $n = 137^2 = 18769$.',
         tag: 'i24q16-ans',
         chips: [{ text: 'Option (D) · $n > 10000$', tone: 'green', tag: 'i24q16-ans' }],
       },
     ],
     takeaway:
-      'Any product of $k$ consecutive positive integers is divisible by every prime $p \\le k$. Consequently, any composite integer coprime to $(N+k)!/N!$ must be at least $q^2$, where $q$ is the least prime $> k$; giving an instant lower bound without finding the exact value of $n$.',
+      'Any product of $k$ consecutive positive integers is divisible by every prime $p \\le k$. Consequently, a composite integer coprime to $(N+k)!/N!$ is at least $q^2$, where $q$ is the least prime greater than $k$, giving a sharp lower bound without computing $n$ explicitly.',
     relations: [
       { kind: 'requires', target: '2/thm-2.7' },
       { kind: 'requires', target: '2/thm-2.9' },
@@ -531,36 +531,36 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Suppose $a, b$ and $n$ are positive integers, all greater than one. If $a^n + b^n$ is prime, what can you say about $n$? (A) The integer $n$ must be $2$  (B) The integer $n$ need not be $2$, but must be a power of $2$  (C) The integer $n$ need not be a power of $2$, but must be even  (D) None of the above is necessarily true.',
     keyIdea:
-      'Factor out the odd part of $n = 2^r k$: if $k \\ge 3$, Theorem 2.15(2) splits $a^n + b^n = (a^{2^r})^k + (b^{2^r})^k$ nontrivially; then exhibit $n = 4$ giving the prime $2^4 + 3^4 = 97$.',
+      'Sums of like powers $X^k + Y^k$ factor algebraically whenever the exponent $k$ is odd (Thm 2.15(2)). Writing $n = 2^r k$ with $k$ odd lets us regroup $a^n + b^n = (a^{2^r})^k + (b^{2^r})^k$, so any odd divisor $k \\ge 3$ forces $a^n + b^n$ to be composite; we then test $n = 4$ to check whether $n = 2$ is forced.',
     steps: [
       {
-        label: '1. Split Off Odd Part n = 2^r k and Factor',
+        label: '1. Split off the odd part of n = 2^r k',
         math: [
           'n = 2^r k \\; (r = v_2(n) \\ge 0,\\; k \\ge 1 \\text{ odd}), \\qquad X := a^{2^r} \\ge 2,\\; Y := b^{2^r} \\ge 2',
           'k \\ge 3 \\implies a^n + b^n = X^k + Y^k = (X + Y)\\bigl(X^{k-1} - X^{k-2}Y + \\cdots + Y^{k-1}\\bigr)',
         ],
-        note: 'Why pull out an odd factor $k \\ge 3$? Because $X^k + Y^k$ ALWAYS factors as $(X + Y)(X^{k-1} - X^{k-2}Y + \\dots + Y^{k-1})$ for odd $k$, splitting $a^n + b^n$ into two factors both strictly greater than $1$!',
+        note: 'Write $n = 2^r k$ with $r = v_2(n) \\ge 0$ and $k \\ge 1$ odd, and set $X = a^{2^r} \\ge 2$ and $Y = b^{2^r} \\ge 2$. Whenever $k \\ge 3$ is odd, Theorem 2.15(2) gives the algebraic factorization $a^n + b^n = X^k + Y^k = (X + Y)(X^{k-1} - X^{k-2}Y + \\cdots + Y^{k-1})$.',
         isKeyManipulation: true,
         tag: 'i16u30-odd',
         chips: [{ text: '$X^k + Y^k = (X+Y)(\\cdots)$', tone: 'gold', tag: 'i16u30-odd' }],
       },
       {
-        label: '2. Verify Both Factors > 1 to Force k = 1',
+        label: '2. Verify both factors exceed 1 to force k = 1',
         math: ['X + Y \\ge 4 > 1, \\qquad X^k > X \\text{ and } Y^k > Y \\implies \\frac{X^k + Y^k}{X + Y} > 1'],
-        note: 'Thus $a^n + b^n$ is composite whenever $k \\ge 3$. Primality forces $k = 1$, and $n > 1$ forces $r \\ge 1$, so $n = 2^r$ must be a power of $2$.',
+        note: 'Because $X, Y \\ge 2$ and $k \\ge 3$, we have $X + Y \\ge 4 > 1$ and $X^k + Y^k > X + Y$, so the second factor $(X^k + Y^k)/(X + Y)$ is also strictly greater than $1$. Thus $a^n + b^n$ is composite for $k \\ge 3$; primality forces $k = 1$, and $n > 1$ forces $r \\ge 1$, so $n = 2^r$.',
         tag: 'i16u30-pow2',
         chips: [{ text: '$k = 1 \\implies n = 2^r$', tone: 'blue', tag: 'i16u30-pow2' }],
       },
       {
-        label: '3. Show n = 2 Is Not Forced (Option B)',
+        label: '3. Show that n = 2 is not forced for option (B)',
         math: ['n = 4,\\; (a, b) = (2, 3):\\quad 2^4 + 3^4 = 16 + 81 = 97 \\text{ (prime, since } \\lfloor\\sqrt{97}\\rfloor = 9 \\text{ and } 2,3,5,7 \\nmid 97\\text{)}'],
-        note: 'Since $n = 4$ yields the prime $97$, $n$ need not be $2$ but must be a power of $2$. Option (B).',
+        note: 'Taking $n = 4$ and $(a, b) = (2, 3)$ yields $2^4 + 3^4 = 16 + 81 = 97$, which is prime since $\\lfloor\\sqrt{97}\\rfloor = 9$ and none of $2, 3, 5, 7$ divides $97$ (Thm 2.4). Hence $n$ need not equal $2$, but must be a power of $2$, confirming option (B).',
         tag: 'i16u30-ans',
         chips: [{ text: 'Option (B) · $2^4 + 3^4 = 97$', tone: 'green', tag: 'i16u30-ans' }],
       },
     ],
     takeaway:
-      'Memorize the two classical primality filters from Theorem 2.15(2): (1) if $a^n + b^n$ is prime ($a, b > 1$), then $n$ must be a power of $2$ (Fermat-type); (2) if $a^n - 1$ is prime ($a, n \\ge 2$), then $a = 2$ and $n$ must be prime (Mersenne-type).',
+      'Two standard primality filters from Theorem 2.15(2): if $a^n + b^n$ is prime ($a, b > 1$), then $n$ must be a power of $2$; if $a^n - 1$ is prime ($a, n \\ge 2$), then $a = 2$ and $n$ must be prime.',
     relations: [
       { kind: 'requires', target: '2/thm-2.15' },
       { kind: 'requires', target: '2/thm-2.4' },
@@ -581,43 +581,43 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Suppose that $a$ is an irrational number. (a) If there is a real number $b$ such that both $(a + b)$ and $ab$ are rational numbers, show that $a$ is a quadratic surd ($r \\pm \\sqrt{s}$ with $r, s \\in \\mathbb{Q}$ and $\\sqrt{s} \\notin \\mathbb{Q}$). (b) Show that there are two real numbers $b_1$ and $b_2$ such that (i) $a + b_1 \\in \\mathbb{Q}$ but $ab_1 \\notin \\mathbb{Q}$, and (ii) $a + b_2 \\notin \\mathbb{Q}$ but $ab_2 \\in \\mathbb{Q}$.',
     keyIdea:
-      'In (a), form the quadratic $(x - a)(x - b) = 0$ (Theorem 2.16(3)); in (b), pair two backup candidates ($\\{-a, 1 - a\\}$ and $\\{1/a, 2/a\\}$) so neither $a^2 \\in \\mathbb{Q}$ nor $a + 1/a \\in \\mathbb{Q}$ can obstruct the construction.',
+      'In (a), knowing both $a + b$ and $ab$ are rational makes $a$ a root of the rational quadratic $(x - a)(x - b) = 0$ (Thm 2.16(3)). In (b), the first candidates to try are $b_1 = -a$ and $b_2 = 1/a$, which can fail only in the special cases $a^2 \\in \\mathbb{Q}$ or $a + 1/a \\in \\mathbb{Q}$; shifting the rational target by $1$ gives backup choices $1 - a$ and $2/a$ whose outputs differ from the originals by $a$ or $1/a \\notin \\mathbb{Q}$.',
     steps: [
       {
-        label: '1. Part (a): Quadratic Equation & Completing the Square',
+        label: '1. Part (a): form the quadratic and complete the square',
         math: [
           'u = a + b \\in \\mathbb{Q},\\; v = ab \\in \\mathbb{Q} \\implies a^2 - ua + v = 0',
           'a = r \\pm \\sqrt{s}, \\qquad r := \\frac{u}{2} \\in \\mathbb{Q}, \\qquad s := \\frac{u^2 - 4v}{4} \\in \\mathbb{Q}',
         ],
-        note: 'Because $a \\in \\mathbb{R} \\setminus \\mathbb{Q}$ and $r \\in \\mathbb{Q}$, $\\pm \\sqrt{s} = a - r$ is nonzero and irrational, forcing $s > 0$ and $\\sqrt{s} \\notin \\mathbb{Q}$.',
+        note: 'Put $u = a + b \\in \\mathbb{Q}$ and $v = ab \\in \\mathbb{Q}$, so $a$ satisfies $a^2 - ua + v = 0$. Completing the square yields $a = r \\pm \\sqrt{s}$ with $r = u/2 \\in \\mathbb{Q}$ and $s = (u^2 - 4v)/4 \\in \\mathbb{Q}$; since $a \\in \\mathbb{R} \\setminus \\mathbb{Q}$ and $r \\in \\mathbb{Q}$, the term $\\pm\\sqrt{s} = a - r$ is real and irrational, forcing $s > 0$ and $\\sqrt{s} \\notin \\mathbb{Q}$.',
         tag: 'i16u33-a',
         chips: [{ text: '$a = r \\pm \\sqrt{s}$', tone: 'blue', tag: 'i16u33-a' }],
       },
       {
-        label: '2. Part (b)(i): Backup Pair {-a, 1 - a}',
+        label: '2. Part (b)(i): choose b₁ from {-a, 1 - a}',
         math: [
           '\\text{If } -a^2 \\notin \\mathbb{Q}:\\; b_1 = -a \\implies a + b_1 = 0 \\in \\mathbb{Q},\\; ab_1 = -a^2 \\notin \\mathbb{Q}',
           '\\text{If } a^2 \\in \\mathbb{Q}:\\; b_1 = 1 - a \\implies a + b_1 = 1 \\in \\mathbb{Q},\\; ab_1 = a - a^2 \\notin \\mathbb{Q}',
         ],
-        note: 'If $a^2 \\in \\mathbb{Q}$ and $a - a^2 \\in \\mathbb{Q}$, adding $a^2$ would force $a \\in \\mathbb{Q}$, contradiction! So at least one of $-a$ or $1 - a$ must work.',
+        note: 'If $-a^2 \\notin \\mathbb{Q}$, take $b_1 = -a$, giving $a + b_1 = 0 \\in \\mathbb{Q}$ and $ab_1 = -a^2 \\notin \\mathbb{Q}$. Otherwise $a^2 \\in \\mathbb{Q}$, and we take $b_1 = 1 - a$: then $a + b_1 = 1 \\in \\mathbb{Q}$, while $ab_1 = a - a^2$ cannot be rational, or adding $a^2 \\in \\mathbb{Q}$ would force $a \\in \\mathbb{Q}$.',
         isKeyManipulation: true,
         tag: 'i16u33-bi',
         chips: [{ text: '$b_1 \\in \\{-a,\\, 1-a\\}$', tone: 'gold', tag: 'i16u33-bi' }],
       },
       {
-        label: '3. Part (b)(ii): Backup Pair {1/a, 2/a}',
+        label: '3. Part (b)(ii): choose b₂ from {1/a, 2/a}',
         math: [
           'a \\notin \\mathbb{Q} \\implies a \\neq 0,\\; 1/a \\notin \\mathbb{Q}',
           '\\text{If } a + \\tfrac{1}{a} \\notin \\mathbb{Q}:\\; b_2 = \\frac{1}{a}; \\qquad \\text{if } a + \\tfrac{1}{a} \\in \\mathbb{Q}:\\; b_2 = \\frac{2}{a} \\implies a + b_2 = \\bigl(a + \\tfrac{1}{a}\\bigr) + \\tfrac{1}{a} \\notin \\mathbb{Q}',
         ],
-        note: 'In both cases $ab_2 \\in \\{1, 2\\} \\subset \\mathbb{Q}$ while $a + b_2 \\notin \\mathbb{Q}$. Hence both $b_1$ and $b_2$ always exist.',
+        note: 'Since $a \\notin \\mathbb{Q}$, we have $a \\neq 0$ and $1/a \\notin \\mathbb{Q}$. If $a + 1/a \\notin \\mathbb{Q}$, set $b_2 = 1/a$ (so $ab_2 = 1 \\in \\mathbb{Q}$); if instead $a + 1/a \\in \\mathbb{Q}$, set $b_2 = 2/a$, giving $ab_2 = 2 \\in \\mathbb{Q}$ and $a + b_2 = (a + 1/a) + 1/a \\notin \\mathbb{Q}$.',
         isKeyManipulation: true,
         tag: 'i16u33-bii',
         chips: [{ text: '$b_2 \\in \\{1/a,\\, 2/a\\}$', tone: 'green', tag: 'i16u33-bii' }],
       },
     ],
     takeaway:
-      'A favorite ISI UGB existence trick: when one obvious witness ($b_1 = -a$ or $b_2 = 1/a$) could fail for special irrationals (e.g. $a = \\sqrt{2}$ has $a^2 \\in \\mathbb{Q}$), shift the rational target by $+1$ ($b_1 = 1 - a$ or $b_2 = 2/a$); the difference between outputs is $a$ or $1/a \\notin \\mathbb{Q}$, so at least one candidate MUST work!',
+      'When an obvious existence witness ($b_1 = -a$ or $b_2 = 1/a$) can fail for special irrationals such as $\\sqrt{2}$, shift the rational target by $1$ ($b_1 = 1 - a$ or $b_2 = 2/a$): because the two resulting values differ by $a$ or $1/a \\notin \\mathbb{Q}$, they cannot both be rational.',
     relations: [
       { kind: 'requires', target: '2/thm-2.16' },
     ],
@@ -637,33 +637,33 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $x$ be an irrational number. If $a, b, c$ and $d$ are rational numbers such that $\\dfrac{ax + b}{cx + d}$ is a rational number, which of the following must be true? (A) $ad = bc$  (B) $ac = bd$  (C) $ab = cd$  (D) $a = d = 0$.',
     keyIdea:
-      'Set $\\dfrac{ax+b}{cx+d} = q \\in \\mathbb{Q}$, clear the denominator to write $(a - qc)x = qd - b$, and use irrationality of $x$ to force $a = qc$ and $b = qd$.',
+      'Whenever a rational expression in a single irrational $x$ is given to be rational, name its value $q \\in \\mathbb{Q}$ and isolate $x$ linearly. Clearing the denominator gives $(a - qc)x = qd - b$ with rational coefficients, which forces both sides to vanish so that $x$ cannot be expressed as a quotient of rationals.',
     steps: [
       {
-        label: '1. Clear Denominator & Isolate Irrational x',
+        label: '1. Clear the denominator and collect the x-terms',
         math: ['q := \\frac{ax + b}{cx + d} \\in \\mathbb{Q} \\; (cx + d \\neq 0) \\implies (a - qc)x = qd - b'],
-        note: 'Because $a, b, c, d, q$ are all rational numbers, both $a - qc$ and $qd - b$ are rational too; if $a - qc$ were nonzero, dividing would make $x = (qd - b)/(a - qc)$ rational, contradicting irrationality of $x$!',
+        note: 'Set $q = (ax + b)/(cx + d) \\in \\mathbb{Q}$ (with $cx + d \\neq 0$) and multiply through to get $(a - qc)x = qd - b$. Because $a, b, c, d,$ and $q$ are all rational, both the coefficient $a - qc$ and the right-hand side $qd - b$ are rational.',
         isKeyManipulation: true,
         tag: 'i26q1-iso',
         chips: [{ text: '$(a - qc)x = qd - b$', tone: 'gold', tag: 'i26q1-iso' }],
       },
       {
-        label: '2. Force Both Rational Coefficients to Zero',
+        label: '2. Force both rational coefficients to zero',
         math: ['a - qc \\neq 0 \\implies x = \\frac{qd - b}{a - qc} \\in \\mathbb{Q} \\;(\\text{impossible})', 'a = qc,\\; b = qd \\implies ad = (qc)d = c(qd) = bc'],
-        note: 'Irrationality of $x$ forces $a - qc = 0$ and therefore $qd - b = 0$, proving $ad = bc$. Option (A).',
+        note: 'If $a - qc \\neq 0$, dividing yields $x = (qd - b)/(a - qc) \\in \\mathbb{Q}$, contradicting $x \\notin \\mathbb{Q}$. Therefore $a - qc = 0$ and consequently $qd - b = 0$, which gives $a = qc$, $b = qd$, and hence $ad = (qc)d = c(qd) = bc$.',
         tag: 'i26q1-det',
         chips: [{ text: '$ad - bc = 0$', tone: 'blue', tag: 'i26q1-det' }],
       },
       {
-        label: '3. Rule Out (B)–(D) via Concrete Witness',
+        label: '3. Rule out (B)–(D) with a concrete example',
         math: ['(a, b, c, d) = (2, 4, 1, 2) \\implies \\frac{2x + 4}{x + 2} = 2 \\in \\mathbb{Q}, \\quad ac = 2 \\neq 8 = bd,\\; ab = 8 \\neq 2 = cd,\\; a = 2 \\neq 0'],
-        note: 'This concrete witness satisfies the hypothesis while violating (B), (C), and (D), confirming Option (A) uniquely.',
+        note: 'Taking $(a, b, c, d) = (2, 4, 1, 2)$ makes $(2x + 4)/(x + 2) = 2 \\in \\mathbb{Q}$ for every irrational $x$, while $ac = 2 \\neq 8 = bd$, $ab = 8 \\neq 2 = cd$, and $a = 2 \\neq 0$. This rules out (B), (C), and (D) and confirms option (A).',
         tag: 'i26q1-ans',
         chips: [{ text: 'Option (A) · $ad = bc$', tone: 'green', tag: 'i26q1-ans' }],
       },
     ],
     takeaway:
-      'Whenever a linear equation $Ax = B$ has rational coefficients $A, B \\in \\mathbb{Q}$ and an irrational $x \\notin \\mathbb{Q}$, equate both sides to $0$ ($A = B = 0$) immediately; in Möbius fractions $\\frac{ax+b}{cx+d}$, rationality at any single irrational $x$ forces $\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc = 0$ (a constant fraction!).',
+      'If $Ax = B$ with $A, B \\in \\mathbb{Q}$ and $x \\notin \\mathbb{Q}$, then $A = B = 0$. For a Möbius fraction $(ax + b)/(cx + d)$ with rational coefficients, taking a rational value at even one irrational $x$ forces $ad - bc = 0$, meaning the fraction is constant.',
     relations: [
       { kind: 'requires', target: '2/thm-2.16' },
     ],
@@ -683,33 +683,33 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $T$ be a right-angled triangle whose side lengths are in GP, and $n(T)$ the number of integer-length sides of $T$. Maximum value of $n(T)$: (A) $0$  (B) $1$  (C) $2$  (D) $3$.',
     keyIdea:
-      'Write the sides as $a, ar, ar^2$ ($r > 1$), apply Pythagoras to get $r^4 - r^2 - 1 = 0$, deduce both $r^2 = \\frac{1+\\sqrt{5}}{2}$ and $r$ are irrational via Theorem 2.16(1), and rule out two integer sides.',
+      'Scaling a triangle preserves right angles and geometric progressions, so writing the sides as $a, ar, ar^2$ ($r > 1$) lets $a$ cancel out of Pythagoras and fixes the ratio $r$ uniquely. Once $r^2 = (1 + \\sqrt{5})/2$ and $r$ are shown irrational, no two sides can have a rational ratio, capping $n(T)$ at $1$.',
     steps: [
       {
-        label: '1. Apply Pythagoras to GP Sides (a, ar, ar²)',
+        label: '1. Apply Pythagoras to the GP sides a, ar, ar²',
         math: ['a^2 + (ar)^2 = (ar^2)^2 \\implies r^4 - r^2 - 1 = 0', 'r^2 = \\frac{1 + \\sqrt{5}}{2} =: \\varphi \\quad (r > 1)'],
-        note: 'Reversing the GP if $0 < r < 1$ lets us assume $r \\ge 1$; $r = 1$ gives an equilateral triangle (not right-angled), so $r > 1$ and $ar^2$ is the hypotenuse.',
+        note: 'Reversing the progression if $0 < r < 1$ lets us take $r \\ge 1$; since $r = 1$ gives an equilateral triangle rather than a right triangle, we must have $r > 1$ with hypotenuse $ar^2$. Canceling $a^2$ from $a^2 + (ar)^2 = (ar^2)^2$ gives $r^4 - r^2 - 1 = 0$, hence $r^2 = (1 + \\sqrt{5})/2 = \\varphi$.',
         tag: 'i24q5-pyth',
         chips: [{ text: '$r^2 = \\varphi = (1+\\sqrt{5})/2$', tone: 'blue', tag: 'i24q5-pyth' }],
       },
       {
-        label: '2. Prove Both r² and r Are Irrational',
+        label: '2. Prove that both r² and r are irrational',
         math: ['\\sqrt{5} \\notin \\mathbb{Q} \\xrightarrow{\\text{Thm 2.16(1)}} r^2 = \\frac{1 + \\sqrt{5}}{2} \\notin \\mathbb{Q} \\implies r \\notin \\mathbb{Q}'],
-        note: 'If $r \\in \\mathbb{Q}$ then $r^2 \\in \\mathbb{Q}$, contradiction. Since every ratio of two distinct sides of $T$ is $r$ or $r^2$ (or their reciprocals), no two sides can both be integers! Hence $n(T) \\le 1$.',
+        note: 'Since $5$ is not a perfect square, Theorem 2.16(1) gives $\\sqrt{5} \\notin \\mathbb{Q}$, so $r^2 = (1 + \\sqrt{5})/2$ is irrational and hence $r$ is also irrational (else $r^2$ would be rational). Because the ratio of any two distinct sides is $r$, $r^2$, or a reciprocal, no two sides can both be integers, giving $n(T) \\le 1$.',
         isKeyManipulation: true,
         tag: 'i24q5-irr',
         chips: [{ text: '$r, r^2 \\notin \\mathbb{Q} \\implies n(T) \\le 1$', tone: 'gold', tag: 'i24q5-irr' }],
       },
       {
-        label: '3. Exhibit Kepler Triangle Attainment n(T) = 1',
+        label: '3. Exhibit attainment with the Kepler triangle',
         math: ['a = 1 \\implies T = (1, \\sqrt{\\varphi}, \\varphi):\\quad 1^2 + (\\sqrt{\\varphi})^2 = 1 + \\varphi = \\varphi^2 \\implies \\max n(T) = 1'],
-        note: 'The Kepler triangle $(1, \\sqrt{\\varphi}, \\varphi)$ has exactly $1$ integer side, confirming Option (B).',
+        note: 'Setting $a = 1$ produces the right triangle with side lengths $(1, \\sqrt{\\varphi}, \\varphi)$, which satisfies $1^2 + (\\sqrt{\\varphi})^2 = 1 + \\varphi = \\varphi^2$ and has exactly $1$ integer side. Thus $\\max n(T) = 1$, giving option (B).',
         tag: 'i24q5-ans',
         chips: [{ text: 'Option (B) · $1$', tone: 'green', tag: 'i24q5-ans' }],
       },
     ],
     takeaway:
-      'Any geometric-progression right triangle is similar to the unique Kepler triangle $(1, \\sqrt{\\varphi}, \\varphi)$: because both pairwise ratios $\\sqrt{\\varphi}$ and $\\varphi$ are irrational, no two sides can simultaneously be rational; much less integers.',
+      'Every right triangle with sides in geometric progression is similar to the Kepler triangle $(1, \\sqrt{\\varphi}, \\varphi)$. Because both ratios $\\sqrt{\\varphi}$ and $\\varphi$ are irrational, at most one side of such a triangle can be rational, and in particular at most one can be an integer.',
     relations: [
       { kind: 'requires', target: '2/thm-2.16' },
     ],
@@ -729,61 +729,61 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       '$n$ unit cubes are glued together into a rectangular solid block. If $30$ unit cubes are completely invisible, what is the minimum possible value of $n$? (A) $204$  (B) $180$  (C) $140$  (D) $84$.',
     keyIdea:
-      'Invisible unit cubes form the interior $(a-2)\\times(b-2)\\times(c-2)$ sub-block, so $(a-2)(b-2)(c-2) = 30$; enumerate all unordered factorizations $xyz = 30 = 2\\cdot 3\\cdot 5$ to minimize $(x+2)(y+2)(z+2)$.',
+      'Removing the $1$-cube-thick outer shell from an $a \\times b \\times c$ block leaves an interior $(a - 2) \\times (b - 2) \\times (c - 2)$ box of invisible cubes. That translates the problem directly into minimizing $(x + 2)(y + 2)(z + 2)$ over positive integer factorizations $xyz = 30$, of which there are only five unordered triples to compare.',
     steps: [
       {
-        label: '1. Model the Interior Invisible Core',
+        label: '1. Model the interior invisible core',
         math: ['n = abc \\; (3 \\le a \\le b \\le c), \\qquad (a - 2)(b - 2)(c - 2) = 30'],
-        note: 'A unit cube is completely invisible iff none of its $6$ faces lies on the outer boundary of the $a \\times b \\times c$ block, leaving an $(a-2) \\times (b-2) \\times (c-2)$ core.',
+        note: 'Let the rectangular block have integer dimensions $a \\le b \\le c$. A unit cube is completely invisible if and only if none of its six faces lies on the boundary of the block, which forces $a, b, c \\ge 3$ and leaves an $(a - 2) \\times (b - 2) \\times (c - 2)$ interior core of volume $30$.',
         tag: 'i18q30-core',
         chips: [{ text: '$(a-2)(b-2)(c-2) = 30$', tone: 'blue', tag: 'i18q30-core' }],
       },
       {
-        label: '2. Exhaust All 5 Unordered Factorizations of 30 = 2 · 3 · 5',
+        label: '2. List all five unordered factorizations of 30',
         math: [
           '(x,y,z) = (1,1,30) \\mapsto 3\\cdot 3\\cdot 32 = 288; \\quad (1,2,15) \\mapsto 3\\cdot 4\\cdot 17 = 204',
           '(1,3,10) \\mapsto 3\\cdot 5\\cdot 12 = 180; \\quad (1,5,6) \\mapsto 3\\cdot 7\\cdot 8 = 168',
           '(2,3,5) \\mapsto 4\\cdot 5\\cdot 7 = 140',
         ],
-        note: 'Putting $x = a-2 \\le y = b-2 \\le z = c-2$: if $x \\ge 2$ then $(x,y,z) = (2,3,5)$; if $x = 1$ then $y \\le \\lfloor\\sqrt{30}\\rfloor = 5$ gives $y \\in \\{1,2,3,5\\}$.',
+        note: 'Set $x = a - 2 \\le y = b - 2 \\le z = c - 2$ so that $xyz = 30 = 2 \\cdot 3 \\cdot 5$. If $x \\ge 2$, the only triple is $(2, 3, 5)$; if $x = 1$, then $y \\le \\lfloor\\sqrt{30}\\rfloor = 5$ gives $y \\in \\{1, 2, 3, 5\\}$, producing the five factorizations $(1, 1, 30)$, $(1, 2, 15)$, $(1, 3, 10)$, $(1, 5, 6)$, and $(2, 3, 5)$.',
         isKeyManipulation: true,
         tag: 'i18q30-enum',
         chips: [{ text: '$(2,3,5) \\mapsto 4\\cdot 5\\cdot 7 = 140$', tone: 'gold', tag: 'i18q30-enum' }],
       },
       {
-        label: '3. Select Minimum Total Volume (Option C)',
+        label: '3. Choose the minimum total volume for option (C)',
         math: ['\\min n = (2 + 2)(3 + 2)(5 + 2) = 4 \\cdot 5 \\cdot 7 = 140 \\quad \\Longrightarrow \\quad \\text{Option (C)}'],
-        note: 'The interior box has dimensions $(a-2)(b-2)(c-2) = 30$; to minimize the outer volume $abc$, keep the three factors of $30$ as balanced as possible ($2 \\times 3 \\times 5$), giving $4 \\times 5 \\times 7 = 140$. Option **(C)**.',
+        note: 'Evaluating $n = (x + 2)(y + 2)(z + 2)$ on the five triples yields $288, 204, 180, 168,$ and $140$. The minimum occurs at the most balanced factorization $(2, 3, 5)$, where $n = 4 \\cdot 5 \\cdot 7 = 140$, giving option (C).',
         tag: 'i18q30-ans',
         chips: [{ text: 'Option (C) · $140$', tone: 'green', tag: 'i18q30-ans' }],
       },
     ],
     altSolutions: [
       {
-        title: 'Alt: AM–GM Expansion Shortcut',
-        summary: 'Expands (x+2)(y+2)(z+2) to see immediately why balanced factors (2, 3, 5) minimize volume',
+        title: 'Alt: AM–GM expansion view',
+        summary: 'Expands (x + 2)(y + 2)(z + 2) to explain why balanced factors (2, 3, 5) minimize total volume.',
         steps: [
           {
-            label: '1. Expand Total Volume in Symmetric Sums',
+            label: '1. Expand total volume in symmetric sums',
             math: [
               '(x + 2)(y + 2)(z + 2) = xyz + 2(xy + yz + zx) + 4(x + y + z) + 8 = 38 + 2(xy + yz + zx) + 4(x + y + z)',
               '\\text{Continuous AM–GM lower bound: } n \\ge 38 + 6 \\cdot 30^{2/3} + 12 \\cdot 30^{1/3} \\approx 133.2',
             ],
-            note: 'For fixed $xyz = 30$, AM–GM gives the continuous lower bound $\\approx 133.2$ at $x = y = z = 30^{1/3}$, motivating the most balanced integer triple $(2, 3, 5)$, while comparing all $5$ discrete factorizations (Main Step 2) proves $(2, 3, 5)$ is optimal.',
+            note: 'Expanding $(x + 2)(y + 2)(z + 2)$ with $xyz = 30$ gives $38 + 2(xy + yz + zx) + 4(x + y + z)$. Over positive reals, AM–GM bounds this below by about $133.2$ with equality at $x = y = z = 30^{1/3}$, pointing directly toward the most balanced integer triple $(2, 3, 5)$.',
             isKeyManipulation: true,
             tag: 'i18q30-alt1',
           },
           {
-            label: '2. Pick Most Balanced Triple (2, 3, 5)',
+            label: '2. Verify optimality of the balanced triple (2, 3, 5)',
             math: ['(x, y, z) = (2, 3, 5) \\implies n = 4 \\cdot 5 \\cdot 7 = 140'],
-            note: 'Comparing the $5$ discrete factorizations of $30 = 2 \\cdot 3 \\cdot 5$ shows $(2, 3, 5)$ minimizes both $x + y + z = 10$ and $xy + yz + zx = 31$, proving $n = 4 \\cdot 5 \\cdot 7 = 140$ beats every other triple.',
+            note: 'Comparing the five discrete factorizations of $30 = 2 \\cdot 3 \\cdot 5$ shows that $(2, 3, 5)$ simultaneously minimizes $x + y + z = 10$ and $xy + yz + zx = 31$, proving that $n = 4 \\cdot 5 \\cdot 7 = 140$ is strictly smaller than every other candidate.',
             tag: 'i18q30-alt2',
           },
         ],
       },
     ],
     takeaway:
-      'Peeling a $1$-unit outer layer off an $a \\times b \\times c$ cuboid always leaves an $(a-2)\\times(b-2)\\times(c-2)$ core. For fixed product $xyz$, minimizing $(x+2)(y+2)(z+2)$ minimizes $x+y+z$ and $xy+yz+zx$, which happens at the most balanced prime-factor partition.',
+      'Peeling a $1$-unit outer layer off an $a \\times b \\times c$ cuboid leaves an $(a - 2) \\times (b - 2) \\times (c - 2)$ core. For a fixed product $xyz$, minimizing $(x + 2)(y + 2)(z + 2)$ means minimizing $x + y + z$ and $xy + yz + zx$, which favors the most balanced factorization.',
     relations: [
       { kind: 'requires', target: '2/thm-2.4' },
       { kind: 'requires', target: '2/thm-2.7' },
@@ -802,39 +802,39 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Find all prime numbers $p$ such that $p^2 + 11$ has exactly $6$ positive divisors (including $1$ and $p^2 + 11$).',
     keyIdea:
-      'Test $p = 2, 3$ directly; for every prime $p \\ge 5$, show $12 \\mid (p^2 - 1)$ gives $12 \\mid (p^2 + 11)$ with $p^2 + 11 \\ge 36 > 12$, supplying all $6$ divisors of $12$ PLUS $p^2 + 11$ itself.',
+      'Whenever a problem places a small cap on $\\tau(p^2 + c)$ for a prime $p$, check the behavior of $p^2$ modulo small numbers first. For every prime $p \\ge 5$, we have $12 \\mid (p^2 - 1)$ and therefore $12 \\mid (p^2 + 11)$; since $12$ already contributes $6$ divisors, any larger multiple $p^2 + 11 > 12$ automatically has at least $7$ divisors.',
     steps: [
       {
-        label: '1. Test Small Primes p = 2, 3',
+        label: '1. Test the small primes p = 2 and p = 3',
         math: [
           'p = 2:\\; p^2 + 11 = 15 = 3 \\cdot 5 \\implies \\tau(15) = 2 \\cdot 2 = 4 \\neq 6',
           'p = 3:\\; p^2 + 11 = 20 = 2^2 \\cdot 5 \\implies \\tau(20) = 3 \\cdot 2 = 6 \\;\\checkmark',
         ],
-        note: 'Testing the two special small primes first catches the boundary right away: $p = 2$ gives $15$ ($4$ divisors, too few), while $p = 3$ gives $20 = 2^2 \\cdot 5$ ($6$ divisors, exact match!), before we check $p \\ge 5$ mod $6$.',
+        note: 'Check the two primes excluded from the mod-$6$ congruence first: $p = 2$ gives $p^2 + 11 = 15 = 3 \\cdot 5$ with $\\tau(15) = 4 \\neq 6$, whereas $p = 3$ gives $p^2 + 11 = 20 = 2^2 \\cdot 5$ with $\\tau(20) = 3 \\cdot 2 = 6$, so $p = 3$ is a solution.',
         tag: 't19-small',
         chips: [{ text: '$p = 3:\\; \\tau(20) = 6$', tone: 'blue', tag: 't19-small' }],
       },
       {
-        label: '2. Show 12 | (p² + 11) for Every Prime p ≥ 5',
+        label: '2. Show 12 | (p² + 11) for every prime p ≥ 5',
         math: [
           'p \\ge 5 \\implies 4 \\mid (p-1)(p+1) \\;\\text{ and }\\; 3 \\mid (p^2 - 1) \\xrightarrow{\\gcd(4,3)=1} 12 \\mid (p^2 - 1)',
           '12 \\mid \\bigl((p^2 - 1) + 12\\bigr) = p^2 + 11',
         ],
-        note: 'Both $p-1$ and $p+1$ are even, and $3 \\nmid p$ forces $3 \\mid (p^2 - 1)$ just as in Problem L1.1; by Theorem 1.8(c), $12 \\mid (p^2 - 1)$ and hence $12 \\mid (p^2 + 11)$.',
+        note: 'For any prime $p \\ge 5$, $p$ is odd so both $p - 1$ and $p + 1$ are even, giving $4 \\mid (p^2 - 1)$; also $3 \\nmid p$ implies $3 \\mid (p - 1)(p + 1) = p^2 - 1$. Since $\\gcd(4, 3) = 1$, Theorem 1.8(c) yields $12 \\mid (p^2 - 1)$ and hence $12 \\mid ((p^2 - 1) + 12) = p^2 + 11$.',
         isKeyManipulation: true,
         tag: 't19-12',
         chips: [{ text: '$12 \\mid (p^2 + 11)$', tone: 'gold', tag: 't19-12' }],
       },
       {
-        label: '3. Count At Least 7 Distinct Divisors Without Casework',
+        label: '3. Count at least seven divisors without casework',
         math: ['\\tau(12) = 6 \\text{ divisors } \\le 12, \\qquad p^2 + 11 \\ge 36 > 12 \\implies \\tau(p^2 + 11) \\ge 6 + 1 = 7 > 6'],
-        note: 'All $6$ divisors of $12$ ($1,2,3,4,6,12$) divide $p^2 + 11$ by transitivity, and $p^2 + 11 \\ge 36$ is a seventh distinct divisor! Thus $p = 3$ is unique.',
+        note: 'By transitivity of divisibility, all $\\tau(12) = 6$ positive divisors of $12$ ($1, 2, 3, 4, 6, 12$) divide $p^2 + 11$. Because $p \\ge 5$ gives $p^2 + 11 \\ge 36 > 12$, the number $p^2 + 11$ itself provides a seventh distinct divisor, so $\\tau(p^2 + 11) \\ge 7 > 6$ and $p = 3$ is the unique solution.',
         tag: 't19-ans',
         chips: [{ text: 'Unique $p = 3$', tone: 'green', tag: 't19-ans' }],
       },
     ],
     takeaway:
-      'Notice how clean divisibility counts become once you compare against a known divisor: since $24 \\mid (p^2 - 1)$ for every prime $p \\ge 5$, $p^2 + 11 = (p^2 - 1) + 12$ is a proper multiple $12k$ ($k \\ge 3$), immediately guaranteeing at least $\\tau(12) + 1 = 7 > 6$ divisors with zero exponent casework!',
+      'To show $\\tau(N) > 6$, you do not need to factor $N$ completely: exhibiting a proper divisor $d < N$ with $\\tau(d) \\ge 6$ (here $d = 12$) already supplies at least $\\tau(d) + 1 = 7$ distinct divisors.',
     relations: [
       { kind: 'requires', target: '1/thm-1.8' },
       { kind: 'requires', target: '2/thm-2.13' },
@@ -853,42 +853,42 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Find all finite collections of prime numbers (not necessarily distinct) whose product is $10$ times their sum.',
     keyIdea:
-      'Use Lemma 2.6 to force both $2$ and $5$ into the collection, cancel $10$ to get $q_1 \\cdots q_k = 7 + q_1 + \\cdots + q_k$, solve $k \\le 3$ cleanly, and kill $k \\ge 4$ directly via $q_1 \\cdots q_{k-1} \\ge 2^{k-1} \\ge k + 4$.',
+      'Since $10$ divides the product of primes $p_1 \\cdots p_n$, Euclid’s Lemma (Lem 2.6) forces both $2$ and $5$ to appear in the collection. Canceling $10$ leaves a smaller product-equals-sum equation $q_1 \\cdots q_k = 7 + q_1 + \\cdots + q_k$, where products grow exponentially faster than sums once $k \\ge 4$.',
     steps: [
       {
-        label: '1. Force 2 and 5 into the Collection & Cancel 10',
+        label: '1. Force 2 and 5 into the collection and cancel 10',
         math: [
           'p_1 p_2 \\cdots p_n = 10(p_1 + p_2 + \\cdots + p_n) \\xrightarrow{\\text{Lem 2.6}} 2, 5 \\in \\{p_1, \\dots, p_n\\}',
           'q_1 q_2 \\cdots q_k = 7 + q_1 + q_2 + \\cdots + q_k \\qquad (k = n - 2 \\ge 1,\\; q_1 \\le \\cdots \\le q_k)',
         ],
-        note: 'Clearly $n \\ge 3$ (if $n = 2$, $2\\cdot 5 = 10 \\neq 70$). Removing one $2$ and one $5$ and canceling $10$ leaves $k = n - 2$ sorted primes.',
+        note: 'Since $2$ and $5$ divide $10(p_1 + \\cdots + p_n) = p_1 \\cdots p_n$, Lemma 2.6 forces at least one $2$ and one $5$ into the collection. Clearly $n \\ge 3$ (for $n = 2$, $2 \\cdot 5 = 10 \\neq 70$), so canceling $10$ leaves $k = n - 2 \\ge 1$ sorted primes $q_1 \\le \\cdots \\le q_k$ satisfying $q_1 \\cdots q_k = 7 + q_1 + \\cdots + q_k$.',
         tag: 't31-strip',
         chips: [{ text: '$q_1\\cdots q_k = 7 + \\sum q_i$', tone: 'blue', tag: 't31-strip' }],
       },
       {
-        label: '2. Resolve k = 1, 2, 3 via SFFT and Small Bounds',
+        label: '2. Solve k = 1, 2, 3 via SFFT and small bounds',
         math: [
           'k = 1:\\; q_1 = 7 + q_1 \\;(\\text{none}); \\qquad k = 2:\\; (q_1 - 1)(q_2 - 1) = 8 \\implies (q_1, q_2) = (3, 5)',
           'k = 3:\\; q_3(q_1 q_2 - 3) \\le 7 \\implies (q_1, q_2) \\in \\{(2,2), (2,3)\\} \\implies 3q_3 = 11,\\; 5q_3 = 12 \\;(\\text{none})',
         ],
-        note: 'For $k = 2$, $(q_1 - 1, q_2 - 1) \\in \\{(1,8), (2,4)\\}$ gives $(2,9)$ (composite) and $(3,5)$, yielding $\\{2, 3, 5, 5\\}$ ($150 = 10\\cdot 15$). For $k = 3$, $q_1 q_2 \\ge 9$ gives $q_3(q_1 q_2 - 3) \\ge 18 > 7$.',
+        note: 'For $k = 1$, $q_1 = 7 + q_1$ has no solution. For $k = 2$, SFFT gives $(q_1 - 1)(q_2 - 1) = 8$, whose factor pairs $(1, 8)$ and $(2, 4)$ yield $(2, 9)$ (composite) and $(3, 5)$, giving $\\{2, 3, 5, 5\\}$ ($150 = 10 \\cdot 15$). For $k = 3$, $q_3(q_1 q_2 - 3) \\le 7$ restricts $(q_1, q_2)$ to $(2, 2)$ or $(2, 3)$, giving $3q_3 = 11$ or $5q_3 = 12$, neither an integer.',
         tag: 't31-k123',
         chips: [{ text: '$k=2 \\implies \\{2,3,5,5\\}$', tone: 'blue', tag: 't31-k123' }],
       },
       {
-        label: '3. Eliminate k ≥ 4 Directly via Binomial Bound',
+        label: '3. Rule out k ≥ 4 via a binomial lower bound',
         math: [
           'q_1 \\cdots q_{k-1} \\ge 2^{k-1} = (1+1)^{k-1} \\ge \\binom{k-1}{0} + \\binom{k-1}{1} + \\binom{k-1}{2} + \\binom{k-1}{k-1} = k + 1 + \\frac{(k-1)(k-2)}{2} \\ge k + 4',
           'q_1 \\cdots q_k \\ge (k + 4)q_k = kq_k + 4q_k \\ge (q_1 + \\cdots + q_k) + 8 > 7 + q_1 + \\cdots + q_k',
         ],
-        note: 'For $k \\ge 4$, the four distinct binomial indices $0 < 1 < 2 < k-1$ immediately yield $q_1\\cdots q_k > 7 + \\sum q_i$, proving $\\{2, 3, 5, 5\\}$ is unique.',
+        note: 'For $k \\ge 4$, each $q_i \\ge 2$ gives $q_1 \\cdots q_{k-1} \\ge 2^{k-1}$. Keeping the four distinct binomial terms $\\binom{k-1}{0}, \\binom{k-1}{1}, \\binom{k-1}{2},$ and $\\binom{k-1}{k-1}$ gives $2^{k-1} \\ge k + 4$, hence $q_1 \\cdots q_k \\ge (k + 4)q_k \\ge (q_1 + \\cdots + q_k) + 8 > 7 + \\sum q_i$, proving $\\{2, 3, 5, 5\\}$ is unique.',
         isKeyManipulation: true,
         tag: 't31-k4',
         chips: [{ text: '$2^{k-1} \\ge k + 4 \\; (k \\ge 4)$', tone: 'gold', tag: 't31-k4' }],
       },
     ],
     takeaway:
-      'Whenever a product of primes equals a constant multiple of their sum: (1) invoke Lemma 2.6 to strip the prime factors of the constant, (2) sort the remaining primes $q_1 \\le \\cdots \\le q_k$, and (3) kill large $k$ instantly by bounding $q_1 \\cdots q_{k-1} \\ge 2^{k-1} \\ge k + 4$ ($k \\ge 4$) against $kq_k$.',
+      'When a product of primes equals a constant multiple of their sum, strip the constant’s prime factors with Lemma 2.6, sort the remaining primes $q_1 \\le \\cdots \\le q_k$, and bound large $k$ using $q_1 \\cdots q_{k-1} \\ge 2^{k-1}$ against $kq_k$.',
     relations: [
       { kind: 'requires', target: '2/lem-2.6' },
       { kind: 'requires', target: '2/thm-2.15' },
@@ -912,39 +912,39 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Prove that a positive integer $n$ cannot be written as a sum of two or more consecutive positive integers if and only if $n$ is a power of $2$ (i.e., $n = 2^k$ for some $k \\ge 0$).',
     keyIdea:
-      'Rewrite $a + (a+1) + \\cdots + (a+k-1) = n$ as $2n = k(2a + k - 1)$: the two factors exceed $1$ and have opposite parity, which exists if and only if $n$ possesses an odd divisor $d \\ge 3$.',
+      'Whenever a problem asks about sums of consecutive integers, write out the arithmetic series formula $n = k(2a + k - 1)/2$ and clear the denominator to get $2n = k(2a + k - 1)$. Looking at the parity of the two factors shows that $k$ and $2a + k - 1$ always have opposite parity, which immediately explains why powers of $2$ behave differently from integers with an odd divisor $d \\ge 3$.',
     steps: [
       {
-        label: '1. Factor the Consecutive-Sum Condition into 2n',
+        label: '1. Rewrite the consecutive-sum condition as a factorization of 2n',
         math: [
           'n = a + (a+1) + \\cdots + (a+k-1) = \\frac{k(2a + k - 1)}{2} \\iff 2n = k(2a + k - 1)',
           'k \\ge 2, \\quad 2a + k - 1 \\ge k + 1 > k, \\quad k + (2a + k - 1) = 2(a + k) - 1 \\;(\\text{odd})',
         ],
-        note: 'A valid representation ($k \\ge 2, a \\ge 1$) produces two factors of $2n$ strictly greater than $1$ with OPPOSITE parity.',
+        note: 'A representation $n = a + (a + 1) + \\cdots + (a + k - 1)$ with $a \\ge 1$ and $k \\ge 2$ is equivalent to $2n = k(2a + k - 1)$. Here both factors exceed $1$ (with $2a + k - 1 > k \\ge 2$), and their sum $2(a + k) - 1$ is odd, so the two factors have opposite parity.',
         isKeyManipulation: true,
         tag: 'l31-fact',
         chips: [{ text: '$2n = k(2a + k - 1)$ (opposite parity)', tone: 'gold', tag: 'l31-fact' }],
       },
       {
-        label: '2. (⇐) Powers of 2 Have No Opposite-Parity Split',
+        label: '2. Show powers of 2 admit no opposite-parity split',
         math: ['n = 2^r \\implies 2n = 2^{r+1} \\implies \\text{every divisor } > 1 \\text{ is even}'],
-        note: 'By Theorem 2.7, $2^{r+1}$ cannot factor into two integers $> 1$ of opposite parity, so no representation exists.',
+        note: 'If $n = 2^r$ ($r \\ge 0$), then $2n = 2^{r+1}$. By unique prime factorization (Thm 2.7), every divisor of $2^{r+1}$ greater than $1$ is even, so $2n$ cannot be factored into two integers greater than $1$ of opposite parity, and no such representation exists.',
         tag: 'l31-pow2',
         chips: [{ text: '$2^{r+1}$: all divisors $> 1$ even', tone: 'blue', tag: 'l31-pow2' }],
       },
       {
-        label: '3. (⇒) Any Odd Divisor d ≥ 3 Constructs an Explicit Sum',
+        label: '3. Construct an explicit sum from any odd divisor d ≥ 3',
         math: [
           'n = dm \\; (d \\ge 3 \\text{ odd}) \\implies 2n = d \\cdot (2m), \\quad k := \\min(d, 2m) \\ge 2,\\; M := \\max(d, 2m) \\ge k + 1',
           'a := \\frac{M - k + 1}{2} \\in \\mathbb{Z}_{>0} \\implies 2a + k - 1 = M \\implies \\sum_{j=0}^{k-1}(a + j) = \\frac{kM}{2} = n',
         ],
-        note: 'Because $M$ and $k$ have opposite parity, $M - k + 1$ is even and $\\ge 2$. Check $n = 12 = 3\\cdot 4$: $2n = 3\\cdot 8 \\implies k = 3, a = 3 \\implies 3 + 4 + 5 = 12$.',
+        note: 'Conversely, if $n = dm$ with $d \\ge 3$ odd, write $2n = d \\cdot (2m)$ and set $k = \\min(d, 2m) \\ge 2$ and $M = \\max(d, 2m) \\ge k + 1$. Since $M$ and $k$ have opposite parity, $M - k + 1$ is even and at least $2$, so $a = (M - k + 1)/2 \\in \\mathbb{Z}_{>0}$ gives $k$ consecutive integers summing to $kM/2 = n$ (for instance, $n = 12 = 3 \\cdot 4$ yields $3 + 4 + 5$).',
         tag: 'l31-const',
         chips: [{ text: '$a = (M - k + 1)/2$', tone: 'green', tag: 'l31-const' }],
       },
     ],
     takeaway:
-      'Even stronger (and frequently tested on ISI/CMI!): this bijection proves that the number of ways to write $n$ as a sum of $\\ge 1$ consecutive positive integers equals the number of ODD divisors of $n$ (so $\\ge 2$ summands corresponds to odd divisors $d \\ge 3$).',
+      'The same correspondence shows more generally that the number of ways to write $n$ as a sum of one or more consecutive positive integers equals the number of odd divisors of $n$, with representations of length at least $2$ matching odd divisors $d \\ge 3$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.7' },
     ],
@@ -963,41 +963,41 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $S = \\{105, 106, \\dots, 210\\}$. Find the smallest positive integer $m$ such that every $m$-element subset of $S$ contains at least two integers that are not relatively prime.',
     keyIdea:
-      'By Theorem 2.4, every composite in $S$ has a prime divisor in $P_{\\le 14} = \\{2, 3, 5, 7, 11, 13\\}$ ($6$ primes), capping any pairwise coprime subset at $6 + (\\text{primes in } S) = 6 + 19 = 25$; then construct an explicit $25$-element pairwise coprime subset.',
+      'Asking for the smallest $m$ that forces a shared prime factor is equivalent to asking for $1$ plus the maximum size of a pairwise coprime subset of $S$. Primes in $S$ are automatically coprime to everything else in $S$, while by Theorem 2.4 every composite in $S$ must use at least one prime $p \\le \\lfloor\\sqrt{210}\\rfloor = 14$, capping the number of composites in any pairwise coprime subset at $6$.',
     steps: [
       {
-        label: '1. Sieve [105, 210] by Primes ≤ 14 (19 Primes)',
+        label: '1. Classify elements of [105, 210] by primes ≤ 14',
         math: [
           '\\lfloor\\sqrt{210}\\rfloor = 14 \\implies P_{\\le 14} = \\{2, 3, 5, 7, 11, 13\\} \\quad (|P_{\\le 14}| = 6)',
           '\\text{19 primes in } S:\\; 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199',
         ],
-        note: 'By Theorem 2.4, every composite integer in $S = \\{105, \\dots, 210\\}$ is divisible by at least one prime in $P_{\\le 14}$.',
+        note: 'Since $\\lfloor\\sqrt{210}\\rfloor = 14$, Theorem 2.4 implies that every composite integer in $S = \\{105, \\dots, 210\\}$ is divisible by at least one of the $6$ primes in $P_{\\le 14} = \\{2, 3, 5, 7, 11, 13\\}$. Sieving $S$ by these $6$ primes leaves exactly $19$ primes in $S$.',
         isKeyManipulation: true,
         tag: 'l32-sieve',
         chips: [{ text: '$6$ small primes + $19$ primes in $S$', tone: 'gold', tag: 'l32-sieve' }],
       },
       {
-        label: '2. Pigeonhole Upper Bound m ≤ 26',
+        label: '2. Prove the pigeonhole upper bound m ≤ 26',
         math: [
           'C := \\{x \\in S : x \\text{ is composite}\\}, \\qquad A \\subseteq S \\text{ pairwise coprime} \\implies |A \\cap C| \\le |P_{\\le 14}| = 6 \\implies |A| \\le 6 + 19 = 25',
         ],
-        note: 'Mapping each composite element of $A$ to a prime divisor in $P_{\\le 14}$ is injective, so any $26$-element subset shares a prime factor: $m \\le 26$.',
+        note: 'Let $A \\subseteq S$ be pairwise coprime and let $C$ be the set of composites in $S$. Assigning each element of $A \\cap C$ to one of its prime divisors in $P_{\\le 14}$ is injective because elements of $A$ share no prime factor, so $|A \\cap C| \\le 6$ and $|A| \\le 6 + 19 = 25$; hence $m \\le 26$.',
         tag: 'l32-ub',
         chips: [{ text: '$|A| \\le 25 \\implies m \\le 26$', tone: 'blue', tag: 'l32-ub' }],
       },
       {
-        label: '3. Explicit 25-Element Pairwise Coprime Construction',
+        label: '3. Build an explicit 25-element pairwise coprime set',
         math: [
           '6 \\text{ composites in } [105, 210]:\\quad 2^7 = 128,\\; 3\\cdot 37 = 111,\\; 5^3 = 125,\\; 7\\cdot 17 = 119,\\; 11^2 = 121,\\; 13^2 = 169',
           '\\text{Disjoint supports } \\{2\\},\\{3,37\\},\\{5\\},\\{7,17\\},\\{11\\},\\{13\\} \\text{ + 19 primes} \\implies m = 26',
         ],
-        note: 'All prime factors of these $6$ composites are $< 105$ and pairwise disjoint, so adding all $19$ primes in $S$ builds a $25$-element pairwise coprime set, proving $m = 26$.',
+        note: 'Choose six composites in $S$ with pairwise disjoint prime supports all below $105$: $2^7 = 128$, $3 \\cdot 37 = 111$, $5^3 = 125$, $7 \\cdot 17 = 119$, $11^2 = 121$, and $13^2 = 169$. Combining them with all $19$ primes in $S$ gives a $25$-element pairwise coprime subset, proving $m = 26$.',
         tag: 'l32-const',
         chips: [{ text: 'Exact $m = 26$', tone: 'green', tag: 'l32-const' }],
       },
     ],
     takeaway:
-      'To bound the largest pairwise coprime subset of an interval $[L, R]$: (1) assign every composite to a prime $\\le \\lfloor\\sqrt{R}\\rfloor$ via Theorem 2.4 to get upper bound $\\pi(\\sqrt{R}) + (\\text{primes in } [L, R])$; (2) achieve equality by taking prime powers $p^{k_p} \\in [L, R]$ (or $p\\cdot q_p$ with distinct unused primes $q_p < L$).',
+      'To bound the largest pairwise coprime subset of an interval $[L, R]$, map each composite to a prime divisor $p \\le \\lfloor\\sqrt{R}\\rfloor$ (Thm 2.4) for the upper bound $\\pi(\\sqrt{R}) + (\\text{primes in } [L, R])$, then test whether one composite in $[L, R]$ can be built for each such $p$ with disjoint prime supports below $L$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.4' },
     ],
@@ -1016,44 +1016,44 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $a < b < c$ be prime numbers such that $a, b, c, a+b-c, a+c-b, b+c-a,$ and $a+b+c$ are seven distinct prime numbers. Prove that $a + b + c \\ge 29$, and find the minimum possible difference between the largest and smallest of these seven primes.',
     keyIdea:
-      'Rule out $a = 2$ by parity and $a = 3$ by size, then analyze $a, b, c$ modulo $3$ to force the smallest of the seven primes to be $a + b - c = 3$, yielding $c \\ge 13$ and the unique minimum triple $(5, 11, 13)$.',
+      'Whenever several linear combinations of primes must all be prime, check small moduli $2$ and $3$ right away. Parity rules out $a = 2$ and size rules out $a = 3$, leaving $a, b, c \\equiv \\pm 1 \\pmod{3}$; by pigeonhole, one of the combinations $a + b + c$ or $x + y - z$ must be divisible by $3$, which forces the smallest prime $a + b - c$ to equal $3$.',
     steps: [
       {
-        label: '1. Eliminate a = 2 (Parity) and a = 3 (Size)',
+        label: '1. Rule out a = 2 by parity and a = 3 by size',
         math: [
           'a = 2 \\implies a + b + c = 2 + \\text{odd} + \\text{odd} > 2 \\;(\\text{even composite})',
           'a = 3 \\implies c - b \\ge 2 \\implies a + b - c = 3 - (c - b) \\le 1 \\;(\\text{not prime}) \\implies 5 \\le a < b < c',
         ],
-        note: 'If $a = 2$, then $b$ and $c$ are odd primes, so $a + b + c$ is even and $> 2$ (composite); if $a = 3$, then $b < c$ are odd primes so $c - b \\ge 2$ and $a + b - c \\le 1$ (not prime). Thus $a \\ge 5$ and none of $a, b, c$ is divisible by $3$.',
+        note: 'If $a = 2$, then $b$ and $c$ are odd primes, so $a + b + c$ is even and greater than $2$, hence composite. If $a = 3$, then $b < c$ are odd primes with $c - b \\ge 2$, making $a + b - c = 3 - (c - b) \\le 1$, which is not prime. Thus $5 \\le a < b < c$ and none of $a, b, c$ is divisible by $3$.',
         tag: 'l33-elim',
         chips: [{ text: '$5 \\le a < b < c$', tone: 'blue', tag: 'l33-elim' }],
       },
       {
-        label: '2. Mod-3 Pigeonhole Forces Smallest Prime a + b - c = 3',
+        label: '2. Use residues mod 3 to force a + b - c = 3',
         math: [
           '\\text{Same rem mod } 3 \\implies 3 \\mid (a+b+c) \\ge 23 \\;(\\text{composite})',
           'x, y \\equiv r,\\; z \\equiv -r \\pmod{3} \\implies 3 \\mid (x + y - z) \\implies x + y - z = 3',
           'a + b - c < \\min(a, a+c-b, b+c-a, a+b+c) \\implies a + b - c = 3',
         ],
-        note: 'Exactly two of $a, b, c$ share a remainder mod $3$ and the third has the opposite remainder, making one of $a+b-c, a+c-b, b+c-a$ divisible by $3$ and hence equal to $3$. Because $5 \\le a < b < c$ are all odd primes, $a + b - c$ is odd and therefore cannot equal $2$, so all $7$ primes are $\\ge 3$; since $a + b - c$ is the unique smallest, $a + b - c = 3$!',
+        note: 'If $a, b, c$ shared the same residue mod $3$, then $3 \\mid (a + b + c) \\ge 23$ would be composite. Thus two of $a, b, c$ lie in one nonzero class mod $3$ and the third in the other, making one of $a+b-c, a+c-b, b+c-a$ divisible by $3$ and hence equal to $3$. Because $a, b, c$ are odd, $a + b - c$ is odd (so not $2$) and strictly smaller than the other six primes, forcing $a + b - c = 3$.',
         isKeyManipulation: true,
         tag: 'l33-mod3',
         chips: [{ text: '$a + b - c = 3$', tone: 'gold', tag: 'l33-mod3' }],
       },
       {
-        label: '3. Minimize c ≥ 13, Sum ≥ 29, and Difference = 26',
+        label: '3. Minimize c ≥ 13, the sum, and the range',
         math: [
           'c = a + b - 3 \\ge 5 + 7 - 3 = 9 \\implies c \\ge 11; \\quad c = 11 \\implies a + b = 14 \\;(\\text{no distinct } a<b<11)',
           'c = 13 \\implies (a, b, c) = (5, 11, 13) \\implies 3, 5, 7, 11, 13, 19, 29 \\text{ are all prime}',
           'a + b + c = 2c + 3 \\ge 29, \\qquad (a + b + c) - (a + b - c) = 2c \\ge 26',
         ],
-        note: 'All $7$ values $\\{3, 5, 7, 11, 13, 19, 29\\}$ are distinct primes, proving $a + b + c \\ge 29$ and minimum range $26$ uniquely at $(5, 11, 13)$.',
+        note: 'From $c = a + b - 3 \\ge 5 + 7 - 3 = 9$, the prime $c$ is at least $11$. If $c = 11$, then $a + b = 14$ has no solution in distinct primes $5 \\le a < b < 11$, so $c \\ge 13$, giving $a + b + c = 2c + 3 \\ge 29$ and range $(a + b + c) - (a + b - c) = 2c \\ge 26$. The triple $(5, 11, 13)$ produces the seven distinct primes $\\{3, 5, 7, 11, 13, 19, 29\\}$, achieving both bounds.',
         tag: 'l33-ans',
         chips: [{ text: '$a+b+c \\ge 29,\\; \\Delta_{\\min} = 26$', tone: 'green', tag: 'l33-ans' }],
       },
     ],
     takeaway:
-      'Whenever a problem asserts that several linear combinations of primes are all prime, immediately test parity (mod $2$) and mod $3$! Because $3$ is the only prime divisible by $3$, any linear combination forced to be $0 \\pmod{3}$ collapses to the exact constant $3$ and pins the smallest element.',
+      'When multiple linear combinations of primes are all prime, inspect residues modulo $2$ and $3$ first: because $3$ is the only prime divisible by $3$, any combination forced to be $0 \\pmod{3}$ collapses to the exact value $3$ and pins down the smallest prime.',
     relations: [
       { kind: 'requires', target: '1/thm-1.3' },
     ],
@@ -1073,54 +1073,54 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'For every integer $n \\ge 1$, let $P(n) := \\prod_{p \\le n} p$ denote the primorial product of all primes not exceeding $n$ (with empty product $P(1) = 1$). Prove by elementary means that $P(n) < 4^n$ for every positive integer $n$.',
     keyIdea:
-      'Bound the odd step $n = 2m + 1$ using the central binomial coefficient $\\binom{2m+1}{m}$: EVERY prime $p \\in (m + 1, 2m + 1]$ divides the numerator $(2m+1)!$ and neither denominator factor $m!$ or $(m+1)!$, while $2\\binom{2m+1}{m} < (1 + 1)^{2m+1} = 2 \\cdot 4^m$!',
+      'To prove $P(n) < 4^n$ by strong induction, the even case $n = 2m$ is free because $2m$ is composite for $m \\ge 2$, while the odd case $n = 2m + 1$ needs a clean way to bound $\\prod_{m+1 < p \\le 2m+1} p$ by $4^m$. The binomial coefficient $\\binom{2m+1}{m}$ supplies both ingredients at once: every prime in $(m + 1, 2m + 1]$ divides its numerator $(2m + 1)!$ without dividing $m!(m + 1)!$, and it appears twice in $(1 + 1)^{2m+1} = 2 \\cdot 4^m$.',
     steps: [
       {
-        label: '1. Base Cases n = 1, 2 and Even-Step Reduction',
+        label: '1. Check base cases and reduce even n = 2m',
         math: [
           'P(1) = 1 < 4^1, \\qquad P(2) = 2 < 4^2 = 16',
           'n = 2m \\ge 4 \\text{ even} \\implies 2m \\text{ is composite} \\implies P(2m) = P(2m - 1) < 4^{2m-1} < 4^{2m}',
         ],
-        note: 'Because no even integer $\\ge 4$ is prime, the even case $n = 2m$ inherits the bound from $n = 2m - 1$ with a factor of $4$ to spare!',
+        note: 'For the base cases, $P(1) = 1 < 4$ and $P(2) = 2 < 16$. For any even integer $n = 2m \\ge 4$, the number $2m$ is composite, so no new prime enters at $2m$; the induction hypothesis gives $P(2m) = P(2m - 1) < 4^{2m-1} < 4^{2m}$.',
         tag: 'cheb-base',
         chips: [{ text: 'Even $n \\ge 4$: $P(2m) = P(2m-1)$', tone: 'blue', tag: 'cheb-base' }],
       },
       {
-        label: '2. Trap All Primes in (m + 1, 2m + 1] Inside C(2m + 1, m)',
+        label: '2. Show every prime in (m + 1, 2m + 1] divides C(2m + 1, m)',
         math: [
           '\\binom{2m + 1}{m} = \\frac{(2m + 1)!}{m!\\,(m + 1)!} \\in \\mathbb{Z}_{>0}',
           'p \\text{ prime},\\; m + 1 < p \\le 2m + 1 \\implies p \\mid (2m + 1)!,\\; p \\nmid m!\\,(m + 1)! \\implies p \\mid \\binom{2m + 1}{m}',
         ],
-        note: 'By Euclid’s Lemma (Lem 2.6) and FTA, distinct primes in $(m + 1, 2m + 1]$ divide $\\binom{2m+1}{m}$ independently, so their entire product $\\prod_{m+1 < p \\le 2m+1} p$ divides $\\binom{2m+1}{m}$!',
+        note: 'Every prime $p$ with $m + 1 < p \\le 2m + 1$ divides $(2m + 1)!$ but divides neither $m!$ nor $(m + 1)!$, since all factors in those denominators are strictly smaller than $p$. By Lemma 2.6, $p$ divides the integer $\\binom{2m+1}{m}$, and by Theorem 2.7 the entire product $\\prod_{m+1 < p \\le 2m+1} p$ divides $\\binom{2m+1}{m}$.',
         isKeyManipulation: true,
         tag: 'cheb-mid',
         chips: [{ text: '$\\prod_{m+1 < p \\le 2m+1} p \\mid \\binom{2m+1}{m}$', tone: 'gold', tag: 'cheb-mid' }],
       },
       {
-        label: '3. Bound C(2m + 1, m) < 4^m via Binomial Symmetry',
+        label: '3. Bound C(2m + 1, m) < 4^m by binomial symmetry',
         math: [
           '\\binom{2m + 1}{m} = \\binom{2m + 1}{m + 1} \\implies 2\\binom{2m + 1}{m} < \\sum_{k=0}^{2m+1} \\binom{2m + 1}{k} = 2^{2m+1} = 2 \\cdot 4^m',
           '\\implies \\prod_{m + 1 < p \\le 2m + 1} p \\le \\binom{2m + 1}{m} < 4^m',
         ],
-        note: 'For $m \\ge 1$, the binomial sum has at least two extra positive terms $\\binom{2m+1}{0} = \\binom{2m+1}{2m+1} = 1$, making the inequality strictly $< 4^m$.',
+        note: 'Because $\\binom{2m+1}{m} = \\binom{2m+1}{m+1}$ are two distinct middle terms in the expansion of $(1 + 1)^{2m+1}$, and for $m \\ge 1$ the sum includes the extra positive terms $\\binom{2m+1}{0} = \\binom{2m+1}{2m+1} = 1$, we obtain $2\\binom{2m+1}{m} < 2^{2m+1} = 2 \\cdot 4^m$, so $\\prod_{m+1 < p \\le 2m+1} p \\le \\binom{2m+1}{m} < 4^m$.',
         isKeyManipulation: true,
         tag: 'cheb-binom',
         chips: [{ text: '$\\binom{2m+1}{m} < 4^m$', tone: 'violet', tag: 'cheb-binom' }],
       },
       {
-        label: '4. Close Strong Induction on Odd n = 2m + 1',
+        label: '4. Complete strong induction on odd n = 2m + 1',
         math: [
           'P(2m + 1) = P(m + 1) \\cdot \\prod_{m + 1 < p \\le 2m + 1} p < 4^{m + 1} \\cdot 4^m = 4^{2m + 1}',
         ],
-        note: 'Splitting the primorial at $m + 1$ combines the induction hypothesis $P(m + 1) < 4^{m+1}$ with the binomial bound $< 4^m$, completing the proof for ALL $n \\ge 1$!',
+        note: 'Splitting the primorial at $m + 1$ writes $P(2m + 1) = P(m + 1) \\cdot \\prod_{m+1 < p \\le 2m+1} p$. Combining the strong induction hypothesis $P(m + 1) < 4^{m+1}$ (since $m + 1 < 2m + 1$) with the bound $< 4^m$ gives $P(2m + 1) < 4^{m+1} \\cdot 4^m = 4^{2m+1}$, closing the induction for all $n \\ge 1$.',
         tag: 'cheb-ind',
         chips: [{ text: '$P(2m+1) < 4^{m+1} \\cdot 4^m = 4^{2m+1}$', tone: 'green', tag: 'cheb-ind' }],
       },
     ],
     takeaway:
-      'Central binomial coefficients $\\binom{2m+1}{m}$ act as natural sieves: they absorb every prime in $(m + 1, 2m + 1]$ at once while staying bounded by $4^m$; the key engine behind Erdős’s elementary proof of Bertrand’s Postulate!',
+      'Central binomial coefficients $\\binom{2m+1}{m}$ capture the product of all primes in $(m + 1, 2m + 1]$ while staying bounded by $4^m$, a mechanism that also underlies Erdős’s elementary proof of Bertrand’s Postulate.',
     pitfall:
-      'Never use $\\binom{2m}{m}$ instead of $\\binom{2m+1}{m}$ for this exact $4^n$ induction: $\\binom{2m}{m} < 4^m$ does not split symmetrically into two equal middle terms without losing the tight factor of $2$, whereas $\\binom{2m+1}{m} = \\binom{2m+1}{m+1}$ cleanly gives $2\\binom{2m+1}{m} < 2^{2m+1}$!',
+      'Using $\\binom{2m}{m}$ in place of $\\binom{2m+1}{m}$ breaks the clean factor of $2$: $\\binom{2m}{m}$ is a single central term bounded by $4^m$ rather than half of $2^{2m+1}$, whereas the equal pair $\\binom{2m+1}{m} = \\binom{2m+1}{m+1}$ directly yields $2\\binom{2m+1}{m} < 2^{2m+1}$.',
     relations: [
       { kind: 'requires', target: '2/lem-2.6' },
       { kind: 'requires', target: '2/thm-2.13' },
@@ -1142,50 +1142,50 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Determine all positive integers $k$ for which there exists a positive integer $n$ such that $\\dfrac{\\tau(n^2)}{\\tau(n)} = k$, where $\\tau(m)$ denotes the number of positive divisors of $m$.',
     keyIdea:
-      'Necessity is immediate because $\\tau(n^2) = \\prod (2a_i + 1)$ is odd; for sufficiency, use strong induction on odd $k$ by writing $k + 1 = 2^m u$ and multiplying by a fresh telescoping prime block $N = q_0^a q_1^{2a} \\cdots q_{m-1}^{2^{m-1}a}$.',
+      'Expanding $\\tau(n^2)/\\tau(n) = \\prod (2a_i + 1)/(a_i + 1)$ shows immediately that $\\tau(n^2)$ is odd, so $k$ must be odd. To build any odd $k$ by strong induction, notice that if we choose exponents that double at each step ($a, 2a, 4a, \\dots$), the fractions $(2a+1)/(a+1) \\cdot (4a+1)/(2a+1) \\cdots$ telescope to $(2^m a + 1)/(a + 1)$, which lets us reduce $k$ to the smaller odd part $u$ of $k + 1 = 2^m u$.',
     steps: [
       {
-        label: '1. Necessity: k Must Be Odd',
+        label: '1. Necessity: show k must be odd',
         math: ['n = \\prod_{i=1}^r p_i^{a_i} \\implies \\tau(n^2) = \\prod_{i=1}^r (2a_i + 1) \\;(\\text{odd})', '\\tau(n^2) = k\\,\\tau(n) \\implies k \\mid \\tau(n^2) \\implies k \\text{ is odd}'],
-        note: 'Every factor $2a_i + 1$ in $\\tau(n^2) = \\prod(2a_i + 1)$ is odd, so $\\tau(n^2)$ itself is always odd; therefore any integer ratio $k = \\tau(n^2)/\\tau(n)$ dividing an odd number must also be odd.',
+        note: 'For $n = \\prod_{i=1}^r p_i^{a_i}$, we have $\\tau(n^2) = \\prod_{i=1}^r (2a_i + 1)$, which is a product of odd integers and therefore odd. Since $\\tau(n^2) = k\\,\\tau(n)$, the integer $k$ divides an odd number and must be odd.',
         tag: 'imo98-nec',
         chips: [{ text: '$k \\mid \\tau(n^2) \\implies k$ odd', tone: 'blue', tag: 'imo98-nec' }],
       },
       {
-        label: '2. Binary-Exponent Telescoping Prime Block N',
+        label: '2. Build a telescoping block of fresh primes',
         math: [
           'N := q_0^a q_1^{2a} \\cdots q_{m-1}^{2^{m-1}a} \\quad (q_0, \\dots, q_{m-1} \\text{ distinct fresh primes})',
           '\\frac{\\tau(N^2)}{\\tau(N)} = \\prod_{j=0}^{m-1} \\frac{2(2^j a) + 1}{2^j a + 1} = \\frac{2a+1}{a+1} \\cdot \\frac{4a+1}{2a+1} \\cdots \\frac{2^m a + 1}{2^{m-1}a + 1} = \\frac{2^m a + 1}{a + 1}',
         ],
-        note: 'Doubling exponents $a, 2a, 4a, \\dots, 2^{m-1}a$ cancels EVERY intermediate numerator against the next denominator!',
+        note: 'For integers $a, m \\ge 1$ and $m$ distinct primes $q_0, \\dots, q_{m-1}$, set $N = q_0^a q_1^{2a} \\cdots q_{m-1}^{2^{m-1}a}$. Because each exponent doubles the previous one, every numerator $2(2^j a) + 1$ cancels the next denominator $2^{j+1} a + 1$, telescoping $\\tau(N^2)/\\tau(N)$ to $(2^m a + 1)/(a + 1)$.',
         isKeyManipulation: true,
         tag: 'imo98-tele',
         chips: [{ text: '$\\frac{\\tau(N^2)}{\\tau(N)} = \\frac{2^m a + 1}{a + 1}$', tone: 'gold', tag: 'imo98-tele' }],
       },
       {
-        label: '3. Choose a = (2^m - 1)u - 1 to Hit Ratio k / u',
+        label: '3. Choose a = (2^m - 1)u - 1 to achieve ratio k / u',
         math: [
           'k + 1 = 2^m u \\; (m = v_2(k+1) \\ge 1,\\; 1 \\le u < k \\text{ odd}), \\qquad a := (2^m - 1)u - 1 \\ge 2',
           '\\frac{2^m a + 1}{a + 1} = \\frac{2^m((2^m - 1)u - 1) + 1}{(2^m - 1)u} = \\frac{(2^m - 1)(2^m u - 1)}{(2^m - 1)u} = \\frac{k}{u}',
         ],
-        note: 'Base case $k = 1$ uses $n = 1$; for odd $k \\ge 3$, strong induction gives $n_0$ with $\\tau(n_0^2)/\\tau(n_0) = u$.',
+        note: 'The base case $k = 1$ holds with $n = 1$. For any odd $k \\ge 3$, write $k + 1 = 2^m u$ with $m \\ge 1$ and $u$ odd, so $1 \\le u < k$ and strong induction supplies $n_0$ with $\\tau(n_0^2)/\\tau(n_0) = u$. Setting $a = (2^m - 1)u - 1 \\ge 2$ gives $(2^m a + 1)/(a + 1) = (2^m - 1)(2^m u - 1)/((2^m - 1)u) = k/u$.',
         isKeyManipulation: true,
         tag: 'imo98-hit',
         chips: [{ text: '$a = (2^m - 1)u - 1 \\implies k/u$', tone: 'gold', tag: 'imo98-hit' }],
       },
       {
-        label: '4. Stack Fresh Primes via Euclid (Thm 2.9) & Verify k = 5',
+        label: '4. Multiply by fresh primes via Euclid and check k = 5',
         math: [
           '\\gcd(n_0, N) = 1 \\implies \\frac{\\tau((n_0 N)^2)}{\\tau(n_0 N)} = \\frac{\\tau(n_0^2)}{\\tau(n_0)} \\cdot \\frac{\\tau(N^2)}{\\tau(N)} = u \\cdot \\frac{k}{u} = k',
           '\\text{Check } k = 5:\\; n = 2^2 \\cdot 3^4 \\cdot 5^2 \\implies \\frac{\\tau(n^2)}{\\tau(n)} = \\frac{5\\cdot 9\\cdot 5}{3\\cdot 5\\cdot 3} = 5',
         ],
-        note: 'By Theorem 2.9, infinitely many primes exist coprime to $n_0$, so all odd positive integers $k$ are achievable.',
+        note: 'Because there are infinitely many primes (Thm 2.9), we may pick $q_0, \\dots, q_{m-1}$ coprime to $n_0$ so $\\gcd(n_0, N) = 1$. Multiplicativity of $\\tau$ then yields $\\tau((n_0 N)^2)/\\tau(n_0 N) = u \\cdot (k/u) = k$, showing every odd positive integer $k$ is attainable (for example, $k = 5$ uses $n = 2^2 \\cdot 3^4 \\cdot 5^2$).',
         tag: 'imo98-done',
         chips: [{ text: 'All odd $k \\in \\mathbb{Z}_{>0}$', tone: 'green', tag: 'imo98-done' }],
       },
     ],
     takeaway:
-      'Two IMO-caliber design principles: (1) doubling prime exponents ($a, 2a, 4a, \\dots, 2^{m-1}a$) makes $\\prod \\frac{2e+1}{e+1}$ telescope cleanly to $\\frac{2^m a + 1}{a + 1}$; (2) by Theorem 2.9, you always have an unlimited supply of fresh primes coprime to $n_0$ so multiplicative ratios stack freely.',
+      'Two structural ideas drive this construction: doubling exponents ($a, 2a, \\dots, 2^{m-1}a$) makes the product of fractions $(2e + 1)/(e + 1)$ telescope to $(2^m a + 1)/(a + 1)$, and Theorem 2.9 guarantees enough fresh coprime primes to multiply ratios independently.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
       { kind: 'requires', target: '2/thm-2.9' },

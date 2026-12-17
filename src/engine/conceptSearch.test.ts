@@ -179,6 +179,26 @@ test('repaired concept searches and chip selections surface every repaired start
       query: 'quadratic reciprocity',
       expectedStarterIds: ['9/lem-9.13', '9/lem-9.17'],
     },
+    {
+      conceptId: 'olympiad-constructions',
+      query: 'dirichlet',
+      expectedStarterIds: ['2/thm-2.17', '9/thm-9.24'],
+    },
+    {
+      conceptId: 'continued-fractions-farey',
+      query: 'farey',
+      expectedStarterIds: ['11/thm-11.19', '11/thm-11.20'],
+    },
+    {
+      conceptId: 'algebraic-integers-kronecker',
+      query: 'kronecker',
+      expectedStarterIds: ['10/thm-10.19', '10/thm-10.23', '10/thm-10.24', '10/thm-10.25'],
+    },
+    {
+      conceptId: 'primality-special-numbers',
+      query: 'miller rabin',
+      expectedStarterIds: ['5/thm-5.19', '5/thm-5.20', '6/thm-6.19', '6/thm-6.20'],
+    },
   ];
 
   for (const testCase of cases) {

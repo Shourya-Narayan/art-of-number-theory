@@ -266,7 +266,7 @@ export const StudyInsightsTab = memo(function StudyInsightsTab({
         )}
       </div>
 
-      {/* 19-Technique Mastery Radar */}
+      {/* Technique Mastery Radar */}
       <div
         className="rounded-xl p-3 bg-[var(--bg)] border border-[var(--island-border)] space-y-2"
         data-testid="technique-mastery-radar"

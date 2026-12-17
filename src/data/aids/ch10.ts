@@ -6,103 +6,103 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   // =========================================================================
   '10/bridge-10.0': {
     whyItWorks:
-      'Every integer polynomial $P(X) \\in \\mathbb{Z}[X]$ shares the rigid algebraic structure $X^k - Y^k = (X - Y)(X^{k-1} + \\dots + Y^{k-1})$ across every term. Summing over all monomials forces $(a - b)$ to divide $P(a) - P(b)$ simultaneously for every pair of integers $a \\neq b$.',
+      'Every monomial difference $a^k - b^k$ factors as $(a - b)(a^{k-1} + \\dots + b^{k-1})$ with an integer cofactor. Summing with integer coefficients preserves this factor, so $(a - b) \\mid (P(a) - P(b))$ holds simultaneously for every pair of integers $a \\neq b$.',
     toyExample: {
-      title: 'Killing a Fake Integer Polynomial in Two Seconds',
-      setup: 'Can ANY polynomial $P \\in \\mathbb{Z}[X]$ satisfy $P(2) = 5$ and $P(7) = 12$?',
-      math: ['(7 - 2) = 5 \\mid (P(7) - P(2)) = 12 - 5 = 7 \\quad (5 \\nmid 7 \\implies \\text{IMPOSSIBLE!})'],
-      result: 'No matter how high the degree, the Master Law rules out EVERY polynomial $P \\in \\mathbb{Z}[X]$ immediately!',
+      title: 'Ruling Out an Integer Polynomial in One Step',
+      setup: 'Can any polynomial $P \\in \\mathbb{Z}[X]$ satisfy $P(2) = 5$ and $P(7) = 12$?',
+      math: ['(7 - 2) = 5 \\mid (P(7) - P(2)) = 12 - 5 = 7 \\quad (5 \\nmid 7 \\implies \\text{impossible})'],
+      result: 'Regardless of the degree of $P$, the divisibility law rules out every polynomial $P \\in \\mathbb{Z}[X]$ at once.',
     },
     quickCheck: {
-      question: 'If $P \\in \\mathbb{Z}[X]$ satisfies $P(1) = 3$, which value is IMPOSSIBLE for $P(5)$?',
+      question: 'If $P \\in \\mathbb{Z}[X]$ satisfies $P(1) = 3$, which value is impossible for $P(5)$?',
       options: ['$7$', '$11$', '$10$'],
       answerIndex: 2,
-      explanation: 'By the Master Law, $(5 - 1) = 4$ must divide $P(5) - 3$. Since $10 - 3 = 7$ is not divisible by $4$, $P(5) = 10$ is impossible!',
+      explanation: 'By Theorem 10.4, $5 - 1 = 4$ must divide $P(5) - 3$. Since $10 - 3 = 7$ is not divisible by $4$, $P(5) = 10$ cannot occur.',
     },
   },
   '10/bridge-10.1': {
     whyItWorks:
-      'Expanding $c(X - r_1)\\cdots(X - r_n)$ expresses every coefficient directly as a sign-alternating symmetric polynomial in the roots. Over $\\mathbb{Z}$, each root also pulls out a literal linear factor $(X - r_i)$ without leaving any fractional remainder.',
+      'Expanding $a_n(X - r_1)\\cdots(X - r_n)$ expresses every coefficient directly as a sign-alternating symmetric polynomial in the roots. Over $\\mathbb{Z}$, each integer root also pulls out a monic linear factor $(X - r_i)$ with integer quotient.',
     toyExample: {
       title: 'Computing (1 + r₁)(1 + r₂)(1 + r₃) Without Finding Roots',
       setup: 'Let $r_1, r_2, r_3$ be the roots of $P(X) = X^3 - 2X^2 + 5X - 1 = (X - r_1)(X - r_2)(X - r_3)$:',
       math: ['P(-1) = (-1 - r_1)(-1 - r_2)(-1 - r_3) = -(1 + r_1)(1 + r_2)(1 + r_3) = -1 - 2 - 5 - 1 = -9'],
-      result: 'Negating gives $(1 + r_1)(1 + r_2)(1 + r_3) = 9$ in two seconds, with zero cubic formula!',
+      result: 'Negating gives $(1 + r_1)(1 + r_2)(1 + r_3) = 9$ directly, without solving the cubic.',
     },
     quickCheck: {
       question: 'Suppose $P \\in \\mathbb{Z}[X]$ has $P(0) = 7$ and $P(1) = 13$. How many integer roots can $P$ have?',
       options: ['Zero', 'At most $1$', 'Depends on $\\deg P$'],
       answerIndex: 0,
-      explanation: 'Both $P(0)$ and $P(1)$ are ODD, so for every integer $n$, $P(n) \\equiv P(n \\bmod 2) \\equiv 1 \\not\\equiv 0 \\pmod{2}$. Zero integer roots!',
+      explanation: 'Both $P(0)$ and $P(1)$ are odd, so for every integer $n$, $P(n) \\equiv P(n \\bmod 2) \\equiv 1 \\not\\equiv 0 \\pmod{2}$. Hence $P$ has no integer roots.',
     },
   },
   '10/thm-10.4': {
     whyItWorks:
-      'Because $a - b$ divides $a^k - b^k$ for every nonnegative exponent $k$, linearity passes that divisibility through $P(a) - P(b) = \\sum c_k (a^k - b^k)$ with an integer quotient. In modular arithmetic, evaluating $P(X)$ commutes completely with reduction modulo $m$.',
+      'Because $a - b$ divides $a^k - b^k$ for every nonnegative exponent $k$, linearity passes that divisibility through $P(a) - P(b) = \\sum c_k (a^k - b^k)$ with an integer quotient. In modular arithmetic, evaluating $P(X)$ therefore commutes with reduction modulo $m$.',
     toyExample: {
-      title: 'Pinning P(10) from Two Values',
+      title: 'Pinning Down P(10) from Two Values',
       setup: 'Suppose $P \\in \\mathbb{Z}[X]$ has $P(1) = 4$ and $P(4) = 13$:',
       math: ['9 \\mid (P(10) - 4) \\;\\land\\; 6 \\mid (P(10) - 13) \\implies P(10) \\equiv 13 \\pmod{\\operatorname{lcm}(9, 6) = 18}'],
-      result: 'Two evaluations lock $P(10)$ modulo $18$ without knowing a single coefficient of $P$!',
+      result: 'Two evaluations determine $P(10)$ modulo $18$ without knowing any coefficients of $P$.',
     },
     quickCheck: {
-      question: 'For $P \\in \\mathbb{Z}[X]$, if $P(a) = b$ and $P(b) = c$ with $a, b, c$ distinct integers, which divisibility MUST hold?',
+      question: 'For $P \\in \\mathbb{Z}[X]$, if $P(a) = b$ and $P(b) = c$ with $a, b, c$ distinct integers, which divisibility must hold?',
       options: [
         '$(a - b) \\mid (b - c)$',
         '$(a - c) \\mid (b - c)$',
         '$a \\mid c$',
       ],
       answerIndex: 0,
-      explanation: 'Plug $(a, b)$ straight into $(a - b) \\mid (P(a) - P(b)) = b - c$!',
+      explanation: 'Apply $(a - b) \\mid (P(a) - P(b))$ directly to the pair $(a, b)$ to obtain $(a - b) \\mid (b - c)$.',
     },
   },
   '10/thm-10.11': {
     whyItWorks:
-      'The product of $k$ consecutive integers is ALWAYS divisible by $k!$, so $\\binom{X}{k}$ takes integer values at every integer while having denominator $k!$, forming the exact $\\mathbb{Z}$-basis of all integer-valued polynomials!',
+      'The product of $k$ consecutive integers is divisible by $k!$, so $\\binom{X}{k}$ takes integer values at every integer despite having denominator $k!$. Because $\\Delta \\binom{X}{k} = \\binom{X}{k-1}$, these polynomials form the exact $\\mathbb{Z}$-basis of all integer-valued polynomials.',
     toyExample: {
       title: 'Expanding X(X + 1)/2 in the Binomial Basis',
-      setup: 'Notice $P(X) = \\frac{1}{2}X^2 + \\frac{1}{2}X \\notin \\mathbb{Z}[X]$ yet $P(n) \\in \\mathbb{Z}$ for all $n$:',
-      math: ['\\frac{X(X + 1)}{2} = \\binom{X}{2} + \\binom{X}{1} \\quad (\\text{pure integer combination of } \\binom{X}{k}!)'],
-      result: 'Every integer-valued polynomial is just an integer linear combination of $\\binom{X}{0}, \\binom{X}{1}, \\dots, \\binom{X}{d}$!',
+      setup: 'Notice that $P(X) = \\frac{1}{2}X^2 + \\frac{1}{2}X \\notin \\mathbb{Z}[X]$, yet $P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$:',
+      math: ['\\frac{X(X + 1)}{2} = \\binom{X}{2} + \\binom{X}{1} \\quad \\left(\\text{integer linear combination of } \\binom{X}{k}\\right)'],
+      result: 'Every integer-valued polynomial of degree $d$ is a unique $\\mathbb{Z}$-linear combination of $\\binom{X}{0}, \\binom{X}{1}, \\dots, \\binom{X}{d}$.',
     },
     quickCheck: {
-      question: 'If a degree-$3$ polynomial $P \\in \\mathbb{Q}[X]$ satisfies $P(n) \\in \\mathbb{Z}$ for all integers $n$, which multiple MUST lie in $\\mathbb{Z}[X]$?',
+      question: 'If a degree-$3$ polynomial $P \\in \\mathbb{Q}[X]$ satisfies $P(n) \\in \\mathbb{Z}$ for all integers $n$, which multiple must lie in $\\mathbb{Z}[X]$?',
       options: ['$P(X)$ itself', '$3 P(X)$', '$3!\\, P(X) = 6 P(X)$'],
       answerIndex: 2,
-      explanation: 'By Pólya’s Theorem, $P(X) = \\sum_{k=0}^3 c_k \\binom{X}{k}$ with $c_k \\in \\mathbb{Z}$. Multiplying by $3! = 6$ clears every binomial denominator!',
+      explanation: 'By Pólya’s Theorem, $P(X) = \\sum_{k=0}^3 c_k \\binom{X}{k}$ with $c_k \\in \\mathbb{Z}$. Multiplying by $3! = 6$ clears every binomial denominator.',
     },
   },
   '10/thm-10.15': {
     whyItWorks:
-      'Reducing a hypothetical nontrivial factorization $P = AB$ modulo $p$ turns $P(X) \\equiv a_n X^n \\pmod{p}$, forcing BOTH $A$ and $B$ to have constant terms divisible by $p$, which makes $p^2 \\mid a_0$; contradicting $p^2 \\nmid a_0$!',
+      'Reducing a hypothetical nontrivial factorization $P = AB$ modulo $p$ turns $P(X) \\equiv a_n X^n \\pmod{p}$, forcing both $A$ and $B$ to have constant terms divisible by $p$. That implies $p^2 \\mid a_0$, contradicting $p^2 \\nmid a_0$.',
     toyExample: {
-      title: 'Instant Irreducibility of X⁴ + 6X² + 15X + 3',
-      setup: 'Test Eisenstein at prime $p = 3$:',
+      title: 'Irreducibility of X⁴ + 6X² + 15X + 3 via Eisenstein',
+      setup: 'Test Eisenstein’s Criterion at the prime $p = 3$:',
       math: ['3 \\nmid 1 \\;(\\text{leading}), \\qquad 3 \\mid 0, 6, 15, 3 \\;(\\text{all lower}), \\qquad 3^2 = 9 \\nmid 3 \\;(\\text{constant})'],
-      result: 'All three Eisenstein checks pass for $p = 3$, proving irreducibility over $\\mathbb{Q}$ in three seconds!',
+      result: 'All three Eisenstein conditions hold at $p = 3$, establishing irreducibility over $\\mathbb{Q}$.',
     },
     quickCheck: {
-      question: 'Why does Eisenstein at $p = 2$ FAIL on $X^3 + 2X + 4$?',
+      question: 'Why does Eisenstein’s Criterion at $p = 2$ fail on $X^3 + 2X + 4$?',
       options: [
         'Because $2$ divides the leading coefficient',
         'Because $2^2 = 4$ divides the constant term $4$',
         'Because the $X^2$ coefficient is $0$',
       ],
       answerIndex: 1,
-      explanation: 'Eisenstein strictly requires $p^2 \\nmid a_0$. (And $0$ IS divisible by $p$, so missing terms never hurt Eisenstein!)',
+      explanation: 'Eisenstein’s third condition requires $p^2 \\nmid a_0$, which fails since $4 \\mid 4$. A missing $X^2$ term has coefficient $0$, which is divisible by $2$ and causes no issue.',
     },
   },
   '10/def-10.1': {
     whyItWorks:
-      'Specifying the coefficient ring $R$ determines which operations are legal without leaving the ring. Making a polynomial monic gives leading coefficient $1$, so you can always match and cancel the highest power of a dividend using elements already inside $R$.',
+      'Specifying the coefficient ring $R$ determines which divisions stay inside $R[X]$. A monic polynomial has leading coefficient $1$, so cancelling the top term of a dividend never requires inverting a non-unit in $R$.',
     toyExample: {
-      title: 'Monic vs. non-monic in Z[X]',
+      title: 'Monic vs. Non-Monic Polynomials in ℤ[X]',
       setup: 'Compare $P(X) = X^3 - 5X + 2$ against $Q(X) = 2X^3 + X - 1$ over $\\mathbb{Z}[X]$:',
       math: [
         'P(X) = 1 \\cdot X^3 - 5X + 2 \\quad (\\deg P = 3,\\; a_3 = 1 \\implies \\text{monic})',
         'Q(X) = 2 \\cdot X^3 + X - 1 \\quad (a_3 = 2 \\neq 1 \\implies \\text{not monic})',
       ],
-      result: 'A monic divisor lets you clear leading terms over $\\mathbb{Z}[X]$ without introducing fractions!',
+      result: 'A monic divisor lets us eliminate leading terms inside $\\mathbb{Z}[X]$ without introducing rational denominators.',
     },
     quickCheck: {
       question: 'What is the degree and leading coefficient of $P(X) = 7 + 4X - X^5 \\in \\mathbb{Z}[X]$?',
@@ -113,20 +113,20 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Degree $5$, monic because $|-1| = 1$',
       ],
       answerIndex: 1,
-      explanation: 'Always sort by highest power of $X$: the $X^5$ term has coefficient $-1$, which is not $+1$, so $P$ is not monic.',
+      explanation: 'Always read the leading coefficient from the highest power of $X$: the $X^5$ term has coefficient $-1 \\neq 1$, so $P$ has degree $5$ and is not monic.',
     },
   },
   '10/thm-10.2': {
     whyItWorks:
-      'Long division strips the highest-degree discrepancy $a_n B(X) X^{n-m}$ one step at a time using either field inverses in $F$ or the trivial unit inverse $1^{-1} = 1$ when $B$ is monic in $\\mathbb{Z}[X]$. Each step strictly drops the remainder degree until $\\deg R < \\deg B$, forcing uniqueness.',
+      'Polynomial long division subtracts $(a_n / b_m) X^{n-m} B(X)$ at each step, using either field inverses in $F$ or the unit condition $b_m = \\pm 1$ in $\\mathbb{Z}[X]$. Each step strictly lowers the degree until $\\deg R < \\deg B$, and comparing degrees proves uniqueness.',
     toyExample: {
-      title: 'Monic integer polynomial division',
+      title: 'Monic Integer Polynomial Division',
       setup: 'Divide $A(X) = X^3 + 2X + 5$ by the monic divisor $B(X) = X^2 - 1$ inside $\\mathbb{Z}[X]$:',
       math: [
         '(X^3 + 2X + 5) - X(X^2 - 1) = 3X + 5',
         'A(X) = X(X^2 - 1) + (3X + 5), \\qquad \\deg(3X + 5) = 1 < 2',
       ],
-      result: 'Both quotient $X$ and remainder $3X + 5$ stay cleanly in $\\mathbb{Z}[X]$ because $b_2 = 1$!',
+      result: 'Both the quotient $X$ and the remainder $3X + 5$ remain in $\\mathbb{Z}[X]$ because $b_2 = 1$.',
     },
     quickCheck: {
       question: 'Why does Euclidean polynomial division always work in $\\mathbb{Z}[X]$ when the divisor $B(X)$ is monic?',
@@ -137,20 +137,20 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Because the remainder is always $0$',
       ],
       answerIndex: 1,
-      explanation: 'Over $\\mathbb{Z}$, dividing by the leading coefficient $b_m$ stays in $\\mathbb{Z}$ without restrictions precisely when $b_m = \\pm 1$.',
+      explanation: 'Over $\\mathbb{Z}$, dividing an arbitrary integer coefficient $a_n$ by $b_m$ stays in $\\mathbb{Z}$ without restriction precisely when $b_m = \\pm 1$.',
     },
   },
   '10/thm-10.3': {
     whyItWorks:
-      'Since $X - r$ is monic of degree $1$, dividing $P(X)$ by $X - r$ leaves a constant remainder $R$, and substituting $X = r$ kills $Q(r)(r - r)$ to expose $R = P(r)$. Over an integral domain, distinct roots peel off independent linear factors without lowering the multiplicity of remaining roots.',
+      'Since $X - r$ is monic of degree $1$, dividing $P(X)$ by $X - r$ leaves a constant remainder $c$, and evaluating at $X = r$ cancels $(r - r)Q(r)$ to give $c = P(r)$. Over an integral domain, distinct roots pull out independent linear factors because nonzero factors cannot multiply to zero.',
     toyExample: {
-      title: 'Remainder at X = 2',
-      setup: 'Evaluate the remainder of $P(X) = X^4 - 3X^2 + 5X - 1$ modulo $X - 2$ without long division:',
+      title: 'Remainder Modulo X − 2',
+      setup: 'Find the remainder of $P(X) = X^4 - 3X^2 + 5X - 1$ modulo $X - 2$ without long division:',
       math: [
         'R = P(2) = 16 - 12 + 10 - 1 = 13',
         '(n - 2) \\mid (P(n) - 13) \\quad \\text{for every integer } n \\neq 2',
       ],
-      result: 'The Remainder Theorem links $(X - r)$ division directly to evaluation at $X = r$!',
+      result: 'The Remainder Theorem links division by $(X - r)$ directly to evaluation at $X = r$.',
     },
     quickCheck: {
       question: 'A nonzero polynomial $P(X) \\in \\mathbb{Q}[X]$ of degree $4$ vanishes at $0, 1, 2, 3, 4$. What must $P(X)$ be?',
@@ -161,20 +161,20 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Only possible if $P$ has non-integer coefficients',
       ],
       answerIndex: 1,
-      explanation: 'Over an integral domain such as $\\mathbb{Q}$ or $\\mathbb{Z}$, a nonzero polynomial of degree $d$ has at most $d$ roots.',
+      explanation: 'Over an integral domain such as $\\mathbb{Q}$ or $\\mathbb{Z}$, a nonzero polynomial of degree $d$ has at most $d$ roots, so five distinct roots force $P \\equiv 0$.',
     },
   },
   '10/thm-10.5': {
     whyItWorks:
-      'Writing $a_{i+1} - a_i = P(a_i) - P(a_{i-1})$ locks consecutive step gaps into a cyclic divisibility chain, forcing all step sizes $|a_{i+1} - a_i|$ to be equal! Since nonzero equal-magnitude steps that close up back to $a_1$ must alternate signs $+d, -d, \\dots$, any cycle of length $\\ge 3$ repeats a value immediately.',
+      'Writing $a_{i+1} - a_i = P(a_i) - P(a_{i-1})$ places consecutive step differences into a cyclic divisibility chain, forcing all step sizes $|a_{i+1} - a_i|$ to equal a single positive integer $d$. Since nonzero steps of equal magnitude summing to $0$ must contain an adjacent pair $+d, -d$, any cycle of length at least $3$ repeats a vertex.',
     toyExample: {
-      title: 'Length-2 vs. impossible length-3 cycle',
+      title: 'Length-2 Cycle vs. Impossible Length-3 Cycle',
       setup: 'Compare $P(X) = 3 - X$ on $(1, 2)$ against a hypothetical $3$-cycle of distinct integers:',
       math: [
         'P(1) = 2,\\; P(2) = 1 \\implies \\Delta_1 = +1,\\; \\Delta_2 = -1 \\implies |\\Delta_1| = |\\Delta_2| = 1',
         'k = 3:\\; \\varepsilon_1 d + \\varepsilon_2 d + \\varepsilon_3 d = 0 \\; (\\varepsilon_i \\in \\{\\pm 1\\}) \\implies \\text{sign flip } (+d, -d) \\implies a_3 = a_1',
       ],
-      result: 'Every cycle of distinct integers in $\\mathbb{Z}[X]$ has length at most $2$!',
+      result: 'Every cycle of distinct integers under a polynomial in $\\mathbb{Z}[X]$ has length at most $2$.',
     },
     quickCheck: {
       question: 'In a cycle $P(a_i) = a_{i+1}$ of distinct integers for $P \\in \\mathbb{Z}[X]$, what must be true of the differences $a_{i+1} - a_i$?',
@@ -185,20 +185,20 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Each difference is double the previous one',
       ],
       answerIndex: 1,
-      explanation: 'Circular divisibility $|a_2-a_1| \\mid |a_3-a_2| \\mid \\dots \\mid |a_1-a_k| \\mid |a_2-a_1|$ squeezes all nonzero step magnitudes to equality.',
+      explanation: 'Circular divisibility $|a_2-a_1| \\mid |a_3-a_2| \\mid \\dots \\mid |a_1-a_k| \\mid |a_2-a_1|$ forces all nonzero step magnitudes to be equal.',
     },
   },
   '10/thm-10.6': {
     whyItWorks:
-      'Multiplying $P(u/v) = 0$ by $v^n$ clears denominators into $a_n u^n + v(\\text{integer}) = 0$, isolating $v \\mid a_n u^n$ and $u \\mid a_0 v^n$. Since $\\gcd(u, v) = 1$, Euclid forces $u \\mid a_0$ and $v \\mid a_n$, plus shifted divisibility $(u - kv) \\mid P(k)$ at every integer $k$.',
+      'Multiplying $P(u/v) = 0$ by $v^n$ clears denominators to give $a_n u^n + v(\\text{integer}) = 0$, isolating $v \\mid a_n u^n$ and $u \\mid a_0 v^n$. Because $\\gcd(u, v) = 1$, Euclid’s Lemma yields $u \\mid a_0$ and $v \\mid a_n$, while factoring $v^n(P(m) - P(u/v))$ produces $(vm - u) \\mid P(m)$ for every integer $m$.',
     toyExample: {
-      title: 'Prune candidates using P(1) and P(-1)',
-      setup: 'Screen candidates for $P(X) = 2X^3 - X^2 + 3X + 6$ using Integer-Step Divisibility:',
+      title: 'Pruning Candidates Using P(1) and P(−1)',
+      setup: 'Screen rational root candidates for $P(X) = 2X^3 - X^2 + 3X + 6$:',
       math: [
         'u \\mid 6,\\; v \\mid 2,\\; \\gcd(u, v) = 1 \\implies r \\in \\{\\pm 1, \\pm 2, \\pm 3, \\pm 6, \\pm \\tfrac{1}{2}, \\pm \\tfrac{3}{2}\\}',
-        'P(-1) = -2 - 1 - 3 + 6 = 0 \\implies r = -1 \\text{ works immediately!}',
+        'P(-1) = -2 - 1 - 3 + 6 = 0 \\implies r = -1 \\text{ is a root}',
       ],
-      result: 'Combined with $(u - kv) \\mid P(k)$ at $k = \\pm 1$, invalid rational root candidates vanish rapidly!',
+      result: 'Combining $u \\mid a_0, v \\mid a_n$ with $(vm - u) \\mid P(m)$ at $m = \\pm 1$ eliminates invalid candidates quickly.',
     },
     quickCheck: {
       question: 'If a monic polynomial $P(X) \\in \\mathbb{Z}[X]$ has a rational root $r \\in \\mathbb{Q}$, what must $r$ be?',
@@ -209,20 +209,20 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'An irrational algebraic integer',
       ],
       answerIndex: 1,
-      explanation: 'For a monic polynomial, $a_n = 1$, so $v \\mid 1$ forces the reduced denominator $v = 1$, making $r = u$ an integer.',
+      explanation: 'For a monic polynomial, $a_n = 1$, so $v \\mid 1$ forces the reduced denominator $v = 1$, making $r = u$ an integer dividing $a_0$.',
     },
   },
   '10/thm-10.7': {
     whyItWorks:
-      'Because $\\mathbb{F}_p$ is a field ($p$ prime), zero divisors do not exist, so polynomial division by $(X - r)$ lowers the degree by $1$ per distinct root without altering the leading term. Over a composite modulus like $\\mathbb{Z}/8\\mathbb{Z}$, $X^2 - 1$ has $4$ roots ($1, 3, 5, 7$) because zero divisors break domain uniqueness.',
+      'Because $\\mathbb{F}_p$ is a field ($p$ prime), there are no zero divisors, so dividing by $(X - r)$ reduces the degree by $1$ for each distinct root without altering the leading coefficient. Modulo a composite number such as $8$, zero divisors allow $X^2 - 1$ to have $4$ roots ($1, 3, 5, 7$).',
     toyExample: {
-      title: 'Prime vs. composite root count',
-      setup: 'Compare the solutions of $X^2 - 1 \\equiv 0$ modulo $7$ vs. modulo $8$:',
+      title: 'Prime vs. Composite Root Count',
+      setup: 'Compare the solutions of $X^2 - 1 \\equiv 0$ modulo $7$ against modulo $8$:',
       math: [
         '\\bmod 7:\\; (X - 1)(X + 1) \\equiv 0 \\implies X \\equiv 1, 6 \\pmod{7} \\quad (2 \\text{ roots} \\le \\deg 2)',
-        '\\bmod 8:\\; X^2 \\equiv 1 \\implies X \\equiv 1, 3, 5, 7 \\pmod{8} \\quad (4 \\text{ roots}!)',
+        '\\bmod 8:\\; X^2 \\equiv 1 \\implies X \\equiv 1, 3, 5, 7 \\pmod{8} \\quad (4 \\text{ roots})',
       ],
-      result: 'Primality of $p$ makes $\\mathbb{F}_p[X]$ an integral domain, capping roots by the degree!',
+      result: 'Primality of $p$ makes $\\mathbb{F}_p[X]$ an integral domain, capping the root count by the degree.',
     },
     quickCheck: {
       question: 'Why does the condition $p \\nmid a_d$ matter in Lagrange’s Theorem modulo $p$?',
@@ -233,44 +233,46 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'It only matters when $p = 2$',
       ],
       answerIndex: 0,
-      explanation: 'For example, $pX + 1 \\equiv 1 \\pmod p$ has degree $0$, while $pX \\equiv 0 \\pmod p$ has all $p$ elements as roots because the degree-$1$ coefficient vanished.',
+      explanation: 'For example, $pX + 1 \\equiv 1 \\pmod{p}$ drops to degree $0$, while $pX \\equiv 0 \\pmod{p}$ has all $p$ residues as roots because its degree-$1$ coefficient vanishes mod $p$.',
     },
   },
   '10/thm-10.8': {
     whyItWorks:
-      'By Fermat’s Little Theorem, every element of $\\mathbb{F}_p$ satisfies $X^p - X \\equiv 0$, so $X^p - X$ shares all $p$ roots with $\\prod_{a=0}^{p-1}(X - a)$ and has the same degree and leading coefficient $1$. Over a finite field, two polynomials that agree as functions only differ by a multiple of $X^p - X$, forcing exact coefficient equality whenever degrees are $< p$.',
+      'By Fermat’s Little Theorem, every element of $\\mathbb{F}_p$ is a root of $X^p - X$, so $X^p - X$ and $\\prod_{a=0}^{p-1}(X - a)$ are monic degree-$p$ polynomials whose difference has degree at most $p - 1$ with $p$ roots, hence $0$. Two polynomials agreeing as functions on $\\mathbb{F}_p$ therefore differ by a multiple of $X^p - X$.',
     toyExample: {
-      title: 'Compare coefficients in X^3 - X mod 3',
+      title: 'Comparing Coefficients of X³ − X mod 3',
       setup: 'Expand $\\prod_{a=0}^{2}(X - a)$ modulo $3$ to recover Wilson’s Theorem:',
       math: [
         'X(X - 1)(X - 2) = X^3 - 3X^2 + 2X \\equiv X^3 - X \\pmod{3}',
         '\\text{Constant term of } (X - 1)(X - 2):\\; (-1)(-2) = 2! \\equiv -1 \\pmod{3}',
       ],
-      result: 'Coefficient matching inside $X^{p-1} - 1$ modulo $p$ yields Wilson’s Theorem and symmetric prime sums!',
+      result: 'Matching coefficients of $X^{p-1} - 1 \\equiv \\prod_{a=1}^{p-1}(X - a) \\pmod{p}$ recovers Wilson’s Theorem and symmetric sums mod $p$.',
     },
     quickCheck: {
-      question: 'Suppose $A(X), B(X) \\in \\mathbb{F}_7[X]$ have $\\deg A, \\deg B \\le 5$ and $A(x) \\equiv B(x) \\pmod{7}$ for all $x \\in \\mathbb{F}_7$. What follows?',
+      question:
+        'In $\\mathbb{F}_5[X]$, the polynomial $P(X) = X^5 - X$ satisfies $P(a) \\equiv 0 \\pmod{5}$ for every $a \\in \\mathbb{F}_5$. What does this imply about $P(X)$ as a polynomial in $\\mathbb{F}_5[X]$?',
       options: [
-        'Only $A(0) \\equiv B(0) \\pmod 7$',
-        '$A(X)$ and $B(X)$ have identical coefficients modulo $7$',
-        '$A(X) - B(X) = X^7 - X$',
-        'Their degrees must differ by $1$',
+        '$P(X)$ must be the zero polynomial in $\\mathbb{F}_5[X]$',
+        '$P(X)$ is still a nonzero degree-$5$ polynomial in $\\mathbb{F}_5[X]$; coefficient vanishing requires $\\deg P \\le 4$',
+        '$P(X)$ has no roots in $\\mathbb{F}_5$',
+        'All coefficients of $P(X)$ are divisible by $5$',
       ],
       answerIndex: 1,
-      explanation: 'Since $\\deg(A - B) \\le 5 < 7$ and $A - B$ has $7$ roots in the field $\\mathbb{F}_7$, Lagrange forces $A - B \\equiv 0$ coefficient by coefficient.',
+      explanation:
+        'Pointwise vanishing on $\\mathbb{F}_p$ only forces $(X^p - X) \\mid P(X)$, not $P \\equiv 0$ in $\\mathbb{F}_p[X]$. Here $X^5 - X$ has nonzero leading coefficient $1$ and degree $5$; pointwise equality implies coefficient equality only when $\\deg P, \\deg Q \\le p - 1 = 4$.',
     },
   },
   '10/def-10.9': {
     whyItWorks:
-      'Binomial polynomials $\\binom{X}{k} = \\frac{X(X-1)\\cdots(X-k+1)}{k!}$ always output integers on $\\mathbb{Z}$ despite having rational denominators, because any product of $k$ consecutive integers is divisible by $k!$. Moreover, $\\Delta \\binom{X}{k} = \\binom{X}{k-1}$ mirrors integration on the discrete lattice.',
+      'Binomial polynomials $\\binom{X}{k} = \\frac{X(X-1)\\cdots(X-k+1)}{k!}$ always output integers on $\\mathbb{Z}$ despite having denominator $k!$, because every product of $k$ consecutive integers is divisible by $k!$. Moreover, $\\Delta \\binom{X}{k} = \\binom{X}{k-1}$ gives $\\Delta$ a clean action on this basis.',
     toyExample: {
-      title: 'An integer-valued non-integer polynomial',
+      title: 'An Integer-Valued Polynomial Outside ℤ[X]',
       setup: 'Evaluate $P(X) = \\frac{X^2 + X}{2} = \\binom{X+1}{2}$ at integers and take $\\Delta P(X)$:',
       math: [
         'P(1) = 1,\\; P(2) = 3,\\; P(3) = 6,\\; P(4) = 10 \\in \\mathbb{Z} \\quad (\\text{even though } \\tfrac{1}{2} \\notin \\mathbb{Z})',
         '\\Delta P(X) = P(X + 1) - P(X) = X + 1',
       ],
-      result: 'Every forward difference $\\Delta$ lowers degree by $1$ while preserving integrality on $\\mathbb{Z}$!',
+      result: 'Each application of $\\Delta$ lowers the degree by $1$ while preserving integer-valuedness on $\\mathbb{Z}$.',
     },
     quickCheck: {
       question: 'Which statement about an integer-valued polynomial $P \\in \\mathbb{Q}[X]$ of degree $d$ is guaranteed true?',
@@ -281,20 +283,20 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '$P$ cannot take prime values',
       ],
       answerIndex: 1,
-      explanation: 'Expanding $P(X) = \\sum_{k=0}^d c_k \\binom{X}{k}$ gives integers $c_k = \\Delta^k P(0)$, and clearing denominators by $d!$ puts the whole sum into $\\mathbb{Z}[X]$.',
+      explanation: 'Expanding $P(X) = \\sum_{k=0}^d c_k \\binom{X}{k}$ gives integers $c_k = \\Delta^k P(0)$, and multiplying by $d!$ clears every denominator $k!$ into $\\mathbb{Z}[X]$.',
     },
   },
   '10/thm-10.10': {
     whyItWorks:
-      'Each Lagrange basis polynomial $L_i(X) = \\prod_{j \\neq i} \\frac{X - x_j}{x_i - x_j}$ acts like an indicator Kronecker delta on the nodes: $L_i(x_i) = 1$ and $L_i(x_j) = 0$ for $j \\neq i$. Forming the weighted sum $\\sum y_i L_i(X)$ hits every target value without affecting any other node, and degree $< d + 1$ locks uniqueness.',
+      'Each Lagrange basis polynomial $L_i(X) = \\prod_{j \\neq i} \\frac{X - x_j}{x_i - x_j}$ acts as a Kronecker delta on the nodes: $L_i(x_i) = 1$ and $L_i(x_j) = 0$ for $j \\neq i$. Taking the weighted sum $\\sum y_i L_i(X)$ matches every target value simultaneously, while the root-count bound $\\#\\text{roots} \\le d$ ensures uniqueness.',
     toyExample: {
-      title: 'Interpolate a quadratic in two lines',
-      setup: 'Reconstruct the unique degree-$\\le 2$ polynomial with $P(0)=1,\\; P(1)=3,\\; P(2)=9$:',
+      title: 'Interpolating a Quadratic from Three Points',
+      setup: 'Reconstruct the unique degree-$\\le 2$ polynomial with $P(0)=1$, $P(1)=3$, and $P(2)=9$:',
       math: [
         'P(X) = 1 \\cdot \\frac{(X-1)(X-2)}{2} + 3 \\cdot \\frac{X(X-2)}{-1} + 9 \\cdot \\frac{X(X-1)}{2}',
         'P(X) = 2X^2 + 1 \\qquad (P(0)=1,\\; P(1)=3,\\; P(2)=9)',
       ],
-      result: 'At most one polynomial of degree $\\le d$ passes through any $d + 1$ given points!',
+      result: 'At most one polynomial of degree $\\le d$ passes through any $d + 1$ given points over a field.',
     },
     quickCheck: {
       question: 'Why does knowing $d + 1$ distinct evaluations uniquely determine a polynomial of degree at most $d$ over a field $F$?',
@@ -305,20 +307,20 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Because $d!$ divides every value',
       ],
       answerIndex: 0,
-      explanation: 'Any difference $P - Q$ of degree $\\le d$ vanishing at $d + 1$ points in $F$ must be the zero polynomial.',
+      explanation: 'Any difference $P - Q$ of degree $\\le d$ vanishing at $d + 1$ points in $F$ has more roots than its degree and must therefore be the zero polynomial.',
     },
   },
   '10/thm-10.12': {
     whyItWorks:
-      'By substituting $X = a_0 k t$ where $a_0 = P(0) \\neq 0$, dividing out $a_0$ leaves $Q(t) = 1 + t \\cdot (\\text{integer divisible by } k)$. Choosing $t$ large forces $|Q(t)| > 1$, so $Q(t)$ must have a prime factor $p$, yet $Q(t) \\equiv 1 \\pmod{k}$ guarantees $p \\nmid k$, creating brand-new primes outside any finite set $S$ (setting $k = \\prod_{q \\in S} q$).',
+      'Substituting $X = a_0 k t$ when $a_0 = P(0) \\neq 0$ and dividing out $a_0$ produces $Q(t) = 1 + kt \\cdot (\\text{integer})$. Choosing $t$ large forces $|Q(t)| > 1$, so $Q(t)$ has a prime divisor $p$, while $Q(t) \\equiv 1 \\pmod{k}$ guarantees $p \\nmid k$, producing a prime outside any finite set $S$ (taking $k = \\prod_{q \\in S} q$).',
     toyExample: {
-      title: 'Force a prime outside S = {2, 3, 5}',
-      setup: 'Apply Schur’s trick to $P(X) = X^2 + 6$ with $k = 2 \\cdot 3 \\cdot 5 = 30$:',
+      title: 'Forcing a Prime Outside S = {2, 3, 5}',
+      setup: 'Apply Schur’s construction to $P(X) = X^2 + 6$ with $k = 2 \\cdot 3 \\cdot 5 = 30$:',
       math: [
         'P(6 \\cdot 30 \\cdot t) = P(180t) = 6(5400t^2 + 1)',
         't = 1:\\; 5401 \\equiv 1 \\pmod{30},\\qquad 5401 = 11 \\cdot 491',
       ],
-      result: 'Both $11$ and $491$ divide values of $P$ while avoiding every prime in $\\{2, 3, 5\\}$!',
+      result: 'Both $11$ and $491$ divide values of $P$ while avoiding every prime in $\\{2, 3, 5\\}$.',
     },
     quickCheck: {
       question: 'Why does Schur’s Theorem exclude constant polynomials $P(X) = c$?',
@@ -329,20 +331,20 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Constant polynomials violate Gauss’s Lemma',
       ],
       answerIndex: 1,
-      explanation: 'If $P(X) = 6$, its values only have prime divisors $\\{2, 3\\}$. Non-constancy is needed so $|Q(t)| \\to \\infty$ with $t$.',
+      explanation: 'If $P(X) = 6$, its values only have prime divisors $\\{2, 3\\}$. Non-constancy is required so that $|Q(t)| \\to \\infty$ as $t \\to \\infty$.',
     },
   },
   '10/def-10.13': {
     whyItWorks:
-      'Pulling out the content $c(P) = \\gcd(|a_0|, \\dots, |a_n|)$ factors out the global integer scaling factor and leaves a primitive polynomial whose coefficients are globally coprime. Tracking content separates arithmetic divisibility (numbers) cleanly from algebraic reducibility (degrees $\\ge 1$).',
+      'Factoring out the content $c(P) = \\gcd(|a_0|, \\dots, |a_n|)$ separates the scalar integer factor from a primitive polynomial whose coefficients share no common prime divisor. This cleanly distinguishes numerical divisibility from positive-degree polynomial factorization.',
     toyExample: {
-      title: 'Extract content from 6X^2 - 12X + 18',
+      title: 'Extracting Content from 6X² − 12X + 18',
       setup: 'Factor out the content of $P(X) = 6X^2 - 12X + 18$:',
       math: [
         'c(P) = \\gcd(6, 12, 18) = 6 \\implies P(X) = 6(X^2 - 2X + 3)',
         '\\gcd(1, 2, 3) = 1 \\implies P^*(X) = X^2 - 2X + 3 \\text{ is primitive}',
       ],
-      result: '$P$ is irreducible in $\\mathbb{Q}[X]$ (unit $6$), yet reducible in $\\mathbb{Z}[X]$ because $6 \\neq \\pm 1$!',
+      result: '$P$ is irreducible in $\\mathbb{Q}[X]$ (since $6$ is a unit in $\\mathbb{Q}$), yet reducible in $\\mathbb{Z}[X]$ because $6 \\neq \\pm 1$.',
     },
     quickCheck: {
       question: 'When is a constant polynomial factor $6$ considered a valid non-unit factorization in $\\mathbb{Z}[X]$ vs. $\\mathbb{Q}[X]$?',
@@ -353,20 +355,20 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Irreducible in $\\mathbb{Q}[X]$',
       ],
       answerIndex: 1,
-      explanation: 'The only units in $\\mathbb{Z}$ are $\\pm 1$, whereas every nonzero rational number $6$ has inverse $1/6$ in $\\mathbb{Q}$.',
+      explanation: 'The only units in $\\mathbb{Z}$ are $\\pm 1$, whereas every nonzero rational number such as $6$ has an inverse $1/6$ in $\\mathbb{Q}$.',
     },
   },
   '10/lem-10.14': {
     whyItWorks:
-      'If two primitive polynomials $A, B \\in \\mathbb{Z}[X]$ had a prime $p$ dividing every coefficient of $AB$, reducing modulo $p$ would give $\\overline{A} \\cdot \\overline{B} = 0$ in the integral domain $\\mathbb{F}_p[X]$ while both $\\overline{A}$ and $\\overline{B}$ are nonzero: an instant contradiction! Canceling common denominators then converts any $\\mathbb{Q}[X]$ factorization cleanly into $\\mathbb{Z}[X]$.',
+      'If a prime $p$ divided every coefficient of $AB$ for two primitive polynomials $A, B \\in \\mathbb{Z}[X]$, reducing modulo $p$ would give $\\overline{A}\\,\\overline{B} = 0$ in the integral domain $\\mathbb{F}_p[X]$ with $\\overline{A} \\neq 0$ and $\\overline{B} \\neq 0$, a contradiction. Clearing denominators then transfers any $\\mathbb{Q}[X]$ factorization into $\\mathbb{Z}[X]$.',
     toyExample: {
-      title: 'Why mod p kills reducible products of primitives',
-      setup: 'Multiply primitive factors $A(X) = 2X + 1$ and $B(X) = X + 2$ and test mod $2$:',
+      title: 'Why Reduction Mod p Preserves Primitivity',
+      setup: 'Multiply primitive polynomials $A(X) = 2X + 1$ and $B(X) = X + 2$, then reduce modulo $2$:',
       math: [
         '(2X + 1)(X + 2) = 2X^2 + 5X + 2',
         '(2X + 1) \\equiv 1,\\; (X + 2) \\equiv X \\pmod{2} \\implies A \\cdot B \\equiv X \\not\\equiv 0 \\pmod{2}',
       ],
-      result: 'No prime can divide every coefficient of a product of two primitive polynomials!',
+      result: 'No prime can divide every coefficient of a product of two primitive polynomials.',
     },
     quickCheck: {
       question: 'According to Gauss’s Lemma, if $P \\in \\mathbb{Z}[X]$ factors as $P = F G$ in $\\mathbb{Q}[X]$ with $\\deg F, \\deg G \\ge 1$, what can you conclude?',
@@ -377,20 +379,20 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'The content of $P$ must be $1$',
       ],
       answerIndex: 1,
-      explanation: 'Because $c(A^* B^*) = 1$, rational scaling denominators cancel cleanly against $c(P) \\in \\mathbb{Z}$, keeping all coefficients integers.',
+      explanation: 'Because $c(A^* B^*) = 1$, rational scaling denominators cancel cleanly against $c(P) \\in \\mathbb{Z}$, leaving integer polynomials of the same degrees.',
     },
   },
   '10/thm-10.16': {
     whyItWorks:
-      'Substituting $X = T + 1$ shifts the troublesome constant term $1$ into $(T+1)^p - 1 = T^p + \\binom{p}{1}T^{p-1} + \\dots + pT$. Dividing by $(X - 1) = T$ exposes a monic polynomial $T^{p-1} + p(\\dots) + p$ whose coefficients are ALL divisible by $p$ except leading $1$, and whose constant term $\\binom{p}{1} = p$ is NOT divisible by $p^2$: textbook Eisenstein!',
+      'Substituting $X = T + 1$ transforms $(X^p - 1)/(X - 1)$ into $((T + 1)^p - 1)/T = T^{p-1} + \\binom{p}{p-1}T^{p-2} + \\dots + p$. Every non-leading coefficient is a binomial coefficient $\\binom{p}{k}$ divisible by $p$, while the constant term is $p$, which is not divisible by $p^2$, satisfying Eisenstein’s Criterion.',
     toyExample: {
-      title: 'Test the shift X = T + 1 for p = 5',
+      title: 'Applying the Shift X = T + 1 for p = 5',
       setup: 'Shift $\\Phi_5(X) = X^4 + X^3 + X^2 + X + 1$ by setting $X = T + 1$:',
       math: [
         '(T + 1)^5 - 1 = T^5 + 5T^4 + 10T^3 + 10T^2 + 5T',
         '\\Phi_5(T + 1) = \\frac{(T + 1)^5 - 1}{T} = T^4 + 5T^3 + 10T^2 + 10T + 5',
       ],
-      result: 'Now $5$ divides $5, 10, 10, 5$ while $5 \\nmid 1$ and $5^2 \\nmid 5$, proving $\\Phi_5$ irreducible by Eisenstein!',
+      result: 'Now $5$ divides $5, 10, 10, 5$ while $5 \\nmid 1$ and $5^2 \\nmid 5$, so Eisenstein proves $\\Phi_5$ irreducible.',
     },
     quickCheck: {
       question: 'Why do we substitute $X = T + 1$ before applying Eisenstein to $\\Phi_p(X) = X^{p-1} + \\dots + X + 1$?',
@@ -401,23 +403,23 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Only to make the polynomial even',
       ],
       answerIndex: 1,
-      explanation: 'Evaluating $\\Phi_p$ directly shows coefficients all equal to $1$, which no prime divides; shifting by $1$ creates prime divisibility $p \\mid \\binom{p}{k}$ everywhere below $T^{p-1}$.',
+      explanation: 'All coefficients of $\\Phi_p(X)$ equal $1$, so no prime divides them; shifting by $1$ introduces $p \\mid \\binom{p}{k}$ for every term below $T^{p-1}$ and leaves constant term $p$.',
     },
   },
   '10/def-10.17': {
     whyItWorks:
-      'Every algebraic number lies in a finite-degree extension $\\mathbb{Q}[\\alpha]$, so collecting monic polynomials vanishing at $\\alpha$ lets us pick the unique generator of smallest degree. Insisting on monic $\\mathbb{Z}[X]$ for algebraic integers mirrors ordinary integers inside rationals.',
+      'Every algebraic number vanishes at some nonzero polynomial in $\\mathbb{Q}[X]$, so choosing the monic one of smallest degree gives a canonical polynomial $m_\\alpha(X)$. Restricting to monic polynomials in $\\mathbb{Z}[X]$ defines algebraic integers, generalizing ordinary integers inside $\\mathbb{Q}$.',
     toyExample: {
-      title: 'Find the minimal polynomial of sqrt(2) + 1',
+      title: 'Finding the Minimal Polynomial of √2 + 1',
       setup: 'Let $\\alpha = \\sqrt{2} + 1$ and eliminate the square root:',
       math: [
         '\\alpha - 1 = \\sqrt{2} \\implies (\\alpha - 1)^2 = 2 \\implies \\alpha^2 - 2\\alpha - 1 = 0',
-        'm_\\alpha(X) = X^2 - 2X - 1 \\in \\mathbb{Z}[X] \\text{ (monic and irreducible!)}',
+        'm_\\alpha(X) = X^2 - 2X - 1 \\in \\mathbb{Z}[X] \\quad (\\text{monic and irreducible})',
       ],
-      result: 'Because $m_\\alpha$ is monic with integer coefficients, $\\sqrt{2} + 1$ is an algebraic integer!',
+      result: 'Because $m_\\alpha$ is monic with integer coefficients, $\\sqrt{2} + 1$ is an algebraic integer.',
     },
     quickCheck: {
-      question: 'Which number is algebraic over $\\mathbb{Q}$ ($\\in \\overline{\\mathbb{Q}}$) but NOT an algebraic integer ($\\notin \\overline{\\mathbb{Z}}$)?',
+      question: 'Which number is algebraic over $\\mathbb{Q}$ ($\\in \\overline{\\mathbb{Q}}$) but not an algebraic integer ($\\notin \\overline{\\mathbb{Z}}$)?',
       options: [
         '$\\sqrt{5}$',
         '$\\frac{1 + \\sqrt{5}}{2}$ (root of $X^2 - X - 1$)',
@@ -425,20 +427,20 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '$i$ (root of $X^2 + 1$)',
       ],
       answerIndex: 2,
-      explanation: 'Any rational $r \\in \\overline{\\mathbb{Z}} \\cap \\mathbb{Q}$ must be an ordinary integer, so $1/2$ is algebraic ($2X - 1 = 0$) yet fails the monic $\\mathbb{Z}[X]$ test.',
+      explanation: 'Any rational algebraic integer must be an ordinary integer ($\\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z}$), so $1/2$ is algebraic ($2X - 1 = 0$) yet fails the monic $\\mathbb{Z}[X]$ test.',
     },
   },
   '10/thm-10.18': {
     whyItWorks:
-      'Division with remainder $P(X) = Q(X)m_\\alpha(X) + R(X)$ evaluated at $\\alpha$ forces $R(\\alpha) = 0$; by minimality of $\\deg m_\\alpha$, the remainder $R$ must vanish identically! Irreducibility follows identically because if $m_\\alpha = AB$ dropped degree, $\\alpha$ would root either $A$ or $B$, contradicting minimality.',
+      'Dividing $P(X)$ by $m_\\alpha(X)$ gives $P = Q m_\\alpha + R$ with $\\deg R < \\deg m_\\alpha$, and evaluating at $\\alpha$ yields $R(\\alpha) = 0$; minimality of $\\deg m_\\alpha$ forces $R \\equiv 0$. Irreducibility follows for the same reason: a proper factorization $m_\\alpha = AB$ would force $A(\\alpha) = 0$ or $B(\\alpha) = 0$ at smaller degree.',
     toyExample: {
-      title: 'Kill high powers with the minimal polynomial',
+      title: 'Reducing High Powers with the Minimal Polynomial',
       setup: 'Use $m_\\phi(X) = X^2 - X - 1$ for $\\phi = \\frac{1 + \\sqrt{5}}{2}$ to factor $P(X) = X^4 - 3X^2 + 1$:',
       math: [
         'P(\\phi) = (\\phi^2)^2 - 3\\phi^2 + 1 = (\\phi + 1)^2 - 3(\\phi + 1) + 1 = 0',
         'X^4 - 3X^2 + 1 = (X^2 + X - 1)(X^2 - X - 1)',
       ],
-      result: 'Any polynomial in $\\mathbb{Q}[X]$ vanishing at $\\alpha$ is automatically a multiple of $m_\\alpha(X)$!',
+      result: 'Every polynomial in $\\mathbb{Q}[X]$ vanishing at $\\alpha$ is divisible by $m_\\alpha(X)$.',
     },
     quickCheck: {
       question: 'Suppose $m_\\alpha(X) \\in \\mathbb{Q}[X]$ is the minimal polynomial of $\\alpha$, and $P \\in \\mathbb{Q}[X]$ satisfies $P(\\alpha) = 0$. What must happen?',
@@ -449,20 +451,20 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '$P$ has no other roots',
       ],
       answerIndex: 1,
-      explanation: 'Because $m_\\alpha$ has minimal positive degree among all polynomials vanishing at $\\alpha$, dividing $P$ by $m_\\alpha$ forces remainder $R = 0$.',
+      explanation: 'Because $m_\\alpha$ has minimal positive degree among all polynomials in $\\mathbb{Q}[X]$ vanishing at $\\alpha$, Euclidean division of $P$ by $m_\\alpha$ leaves remainder $R \\equiv 0$.',
     },
   },
   '10/thm-10.19': {
     whyItWorks:
-      'Gauss’s Lemma pulls any integer monic polynomial vanishing at $\\alpha$ back so that the minimal polynomial $m_\\alpha(X)$ itself has integer coefficients. Matrix multiplication on finitely generated $\\mathbb{Z}$-modules generated by monomials turns any sum or product of algebraic integers into an eigenvalue of a companion integer matrix, hence a root of a monic $\\mathbb{Z}[X]$ polynomial.',
+      'Gauss’s Lemma forces any monic factor of a monic integer polynomial to stay in $\\mathbb{Z}[X]$, proving $m_\\alpha \\in \\mathbb{Z}[X]$ for $\\alpha \\in \\overline{\\mathbb{Z}}$. For ring closure, multiplication by $\\alpha \\pm \\beta$ or $\\alpha\\beta$ on the finite spanning set $\\{\\alpha^i \\beta^j\\}$ defines an integer matrix whose characteristic polynomial is monic in $\\mathbb{Z}[X]$.',
     toyExample: {
-      title: 'Why golden ratio sums stay algebraic integers',
+      title: 'Ring Closure for Algebraic Integers',
       setup: 'Test $\\alpha = \\frac{1+\\sqrt{5}}{2}$ and $\\beta = \\sqrt{2}$ inside $\\overline{\\mathbb{Z}}$:',
       math: [
         'm_\\alpha(X) = X^2 - X - 1 \\in \\mathbb{Z}[X], \\qquad m_\\beta(X) = X^2 - 2 \\in \\mathbb{Z}[X]',
-        '\\alpha + \\beta \\in \\overline{\\mathbb{Z}} \\quad (\\text{ring closure!}) \\qquad \\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z}',
+        '\\alpha + \\beta \\in \\overline{\\mathbb{Z}} \\quad (\\text{ring closure}), \\qquad \\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z}',
       ],
-      result: 'Algebraic integers form a subring of $\\mathbb{C}$ whose only rational members are ordinary integers $\\mathbb{Z}$!',
+      result: 'Algebraic integers form a subring of $\\mathbb{C}$ whose rational elements are precisely the ordinary integers $\\mathbb{Z}$.',
     },
     quickCheck: {
       question: 'If a rational number $r \\in \\mathbb{Q}$ satisfies a monic polynomial equation $r^n + c_{n-1}r^{n-1} + \\dots + c_0 = 0$ with $c_i \\in \\mathbb{Z}$, what must $r$ be?',
@@ -473,20 +475,20 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Even',
       ],
       answerIndex: 1,
-      explanation: 'By the Rational Root Theorem with leading coefficient $1$, any rational root has reduced denominator dividing $1$, so $r \\in \\mathbb{Z}$.',
+      explanation: 'By the Rational Root Theorem with leading coefficient $1$, any rational root has reduced denominator dividing $1$, forcing $r \\in \\mathbb{Z}$.',
     },
   },
   '10/lem-10.20': {
     whyItWorks:
-      'Running the Euclidean algorithm directly on the exponents mimics $X^a - 1 = (X^b - 1)(\\dots) + X^{a-qb}(X^{r} - 1) + (X^r - 1)$, mirroring $a = qb + r$ step for step! Every Euclidean remainder drop in the integer exponents induces an exact polynomial remainder step with coefficients solely $\\pm 1$ in $\\mathbb{Z}[X]$.',
+      'Writing $a = qb + r$ gives $X^a - 1 = X^r(X^{qb} - 1) + (X^r - 1)$, where $X^b - 1$ divides $X^{qb} - 1$ inside $\\mathbb{Z}[X]$. Every step of the integer Euclidean algorithm on the exponents $(a, b)$ therefore induces an exact polynomial division step with integer quotient.',
     toyExample: {
-      title: 'Verify Bezout for X^6 - 1 and X^4 - 1',
+      title: 'Verifying Bézout for X⁶ − 1 and X⁴ − 1',
       setup: 'Compute $\\gcd(X^6 - 1, X^4 - 1)$ directly by exponent reduction:',
       math: [
         '\\gcd(6, 4) = 2 \\implies (1)(X^6 - 1) + (-X^2)(X^4 - 1) = X^2 - 1',
         '\\gcd_{\\mathbb{Q}[X]}(X^6 - 1, X^4 - 1) = X^{\\gcd(6, 4)} - 1',
       ],
-      result: 'The polynomial GCD of $X^a - 1$ and $X^b - 1$ simply takes $\\gcd(a, b)$ in the exponent!',
+      result: 'The polynomial GCD of $X^a - 1$ and $X^b - 1$ is simply $X^{\\gcd(a, b)} - 1$.',
     },
     quickCheck: {
       question: 'Suppose a root $\\zeta$ satisfies $\\zeta^{15} = 1$ and $\\zeta^{21} = 1$. Which smaller power of $\\zeta$ is automatically $1$?',
@@ -502,15 +504,15 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.22': {
     whyItWorks:
-      'Unlike simple $n! + 2, \\dots, n! + n$ blocks which only force compositeness, picking $n$ distinct primes $p_1, \\dots, p_n$ lets CRT glue a single modulus block $x \\equiv -j \\pmod{p_j^k}$ simultaneously for every $j = 1, \\dots, n$. Because the moduli $p_1^k, \\dots, p_n^k$ are pairwise coprime, Chinese Remainder guarantees infinitely many positive solutions $x$.',
+      'Whereas the factorial block $n! + 2, \\dots, n! + n$ only ensures compositeness, choosing $n$ distinct primes $p_1, \\dots, p_n$ lets CRT impose $x \\equiv -j \\pmod{p_j^k}$ simultaneously for $j = 1, \\dots, n$. Pairwise coprimality of $p_1^k, \\dots, p_n^k$ guarantees infinitely many positive solutions $x$.',
     toyExample: {
-      title: 'Build 3 consecutive integers divisible by prime squares',
-      setup: 'Solve the CRT block for $(n, k) = (3, 2)$ using primes $2, 3, 5$:',
+      title: 'Building 3 Consecutive Integers Divisible by Prime Squares',
+      setup: 'Solve the CRT system for $(n, k) = (3, 2)$ using primes $2, 3, 5$:',
       math: [
         'x \\equiv -1 \\pmod{4}, \\qquad x \\equiv -2 \\pmod{9}, \\qquad x \\equiv -3 \\pmod{25}',
         'x \\equiv 547 \\pmod{900} \\implies 548 = 4\\cdot 137,\\; 549 = 9\\cdot 61,\\; 550 = 25\\cdot 22',
       ],
-      result: 'CRT produces infinitely many runs of $n$ consecutive integers each divisible by a prime $k$-th power!',
+      result: 'CRT produces infinitely many runs of $n$ consecutive integers each divisible by a prime $k$-th power.',
     },
     quickCheck: {
       question: 'Why does Theorem 10.22 choose $n$ distinct primes $p_1, \\dots, p_n$ and impose $x \\equiv -j \\pmod{p_j^k}$?',
@@ -521,7 +523,85 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Because powers of a single prime work simultaneously for $x+1$ and $x+2$',
       ],
       answerIndex: 0,
-      explanation: 'Chinese Remainder Theorem requires pairwise coprime moduli; $p_1^k, \\dots, p_n^k$ have no common prime factors.',
+      explanation: 'The Chinese Remainder Theorem requires pairwise coprime moduli; choosing distinct primes ensures $p_1^k, \\dots, p_n^k$ share no common prime factor.',
+    },
+  },
+  '10/thm-10.23': {
+    whyItWorks:
+      'Running Euclid’s Algorithm in $\\mathbb{Q}[X]$ lowers the degree strictly at each step until the monic GCD $D = AF + BG$ emerges. When $F, G \\in \\mathbb{Z}[X]$ have no common complex root ($D = 1$), clearing rational denominators by $C \\in \\mathbb{Z}_{>0}$ turns $A_0 F + B_0 G = C$ into a fixed integer multiple of every $\\gcd(F(n), G(n))$.',
+    toyExample: {
+      title: 'Uniform Integer GCD Bound for n² + 1 and n³ + 2',
+      setup: 'Eliminate $X$ from $F(X) = X^2 + 1$ and $G(X) = X^3 + 2$ using Euclidean division in $\\mathbb{Z}[X]$:',
+      math: [
+        'X^3 + 2 = X(X^2 + 1) + (-X + 2), \\qquad X^2 + 1 = (-X - 2)(-X + 2) + 5',
+        '(1 - 2X - X^2)(X^2 + 1) + (X + 2)(X^3 + 2) = 5 \\implies \\gcd(n^2 + 1,\\, n^3 + 2) \\mid 5',
+      ],
+      result: 'For every integer $n$, $\\gcd(n^2 + 1, n^3 + 2)$ can only be $1$ or $5$ (attaining $5$ at $n = 2$).',
+    },
+    quickCheck: {
+      question:
+        'If $F, G \\in \\mathbb{Z}[X]$ share no common complex root, what is the strongest universal guarantee from Polynomial Bézout over $\\mathbb{Z}[X]$?',
+      options: [
+        'There always exist $A_0, B_0 \\in \\mathbb{Z}[X]$ with $A_0 F + B_0 G = 1$',
+        'There exist $A_0, B_0 \\in \\mathbb{Z}[X]$ and a fixed $C \\in \\mathbb{Z}_{>0}$ with $A_0 F + B_0 G = C$, so $\\gcd(F(n), G(n)) \\mid C$ for all $n \\in \\mathbb{Z}$',
+        '$\\gcd(F(n), G(n)) = 1$ for every $n \\in \\mathbb{Z}$',
+        '$F(n) - G(n)$ must be constant',
+      ],
+      answerIndex: 1,
+      explanation:
+        'Bézout yields $AF + BG = 1$ in $\\mathbb{Q}[X]$; clearing denominators gives $A_0 F + B_0 G = C \\in \\mathbb{Z}_{>0}$, not necessarily $C = 1$ (for instance, $F(X) = X^2 + 1$ and $G(X) = X^3 + 2$ satisfy $\\gcd(F(2), G(2)) = 5$).',
+    },
+  },
+  '10/thm-10.24': {
+    whyItWorks:
+      'In $\\mathbb{F}_p[X]$, $X^p - X$ is the squarefree product of all $p$ linear factors $(X - a)$, so a polynomial has $\\deg f$ distinct roots in $\\mathbb{F}_p$ precisely when $f \\mid (X^p - X)$. Meanwhile, Fermat’s Little Theorem turns $1 - (X - a)^{p-1}$ into exact point indicators, and reducing exponents mod $p$ compresses $\\sum X^{a_i}$ modulo $\\Phi_p(X)$ to degree $\\le p - 1$.',
+    toyExample: {
+      title: 'Indicator Basis & Residue-Exponent Check for p = 3',
+      setup: 'Build the indicator at $a = 1$ in $\\mathbb{F}_3[X]$ and test $\\Phi_3(X) = X^2 + X + 1$ on $X^7 + X^5 + X^3$:',
+      math: [
+        '\\varepsilon_1(X) = 1 - (X - 1)^2 \\equiv 2X^2 + 2X \\pmod{3} \\implies \\varepsilon_1(0) = 0,\\; \\varepsilon_1(1) = 1,\\; \\varepsilon_1(2) = 0',
+        '7 \\equiv 1,\\; 5 \\equiv 2,\\; 3 \\equiv 0 \\pmod{3} \\implies X^7 + X^5 + X^3 \\equiv X + X^2 + 1 = \\Phi_3(X) \\equiv 0 \\pmod{\\Phi_3(X)}',
+      ],
+      result: 'Both finite-field indicator interpolation and prime cyclotomic divisibility reduce directly to residues modulo $p$.',
+    },
+    quickCheck: {
+      question:
+        'Why does $f(X) = (X - 2)^2 \\in \\mathbb{F}_5[X]$ fail the divisibility condition $f(X) \\mid (X^5 - X)$ even though all its roots lie in $\\mathbb{F}_5$?',
+      options: [
+        'Because $2$ is not a root of $X^5 - X$',
+        'Because $X^5 - X = \\prod_{a=0}^4 (X - a)$ has only simple roots in $\\mathbb{F}_5$, so no squared factor $(X - 2)^2$ can divide it',
+        'Because $\\deg f < 5$',
+        'Because $5$ is an odd prime',
+      ],
+      answerIndex: 1,
+      explanation:
+        'The divisibility $f \\mid (X^p - X)$ characterizes polynomials with $\\deg f$ distinct roots in $\\mathbb{F}_p$; repeated roots fail because $X^p - X$ is squarefree.',
+    },
+  },
+  '10/thm-10.25': {
+    whyItWorks:
+      'Every elementary symmetric polynomial in the $k$-th powers $\\alpha_1^k, \\dots, \\alpha_d^k$ of an algebraic integer’s conjugates stays in $\\mathbb{Z}$, while $|\\alpha_i| \\le 1$ confines all coefficients of $P_k(X) = \\prod(X - \\alpha_i^k)$ to $[-\\binom{d}{j}, \\binom{d}{j}]$. Only finitely many polynomials can arise, forcing $\\alpha^m = \\alpha^n$ and hence $\\alpha^{m-n} = 1$.',
+    toyExample: {
+      title: 'Root of Unity vs. Unit-Disk Non-Example',
+      setup: 'Contrast $\\alpha = \\frac{1 + i\\sqrt{3}}{2}$ (root of $X^2 - X + 1$) against $\\beta = \\sqrt{2} - 1$ (root of $X^2 + 2X - 1$):',
+      math: [
+        '|\\alpha| = |\\overline{\\alpha}| = 1 \\text{ and } \\alpha \\in \\overline{\\mathbb{Z}} \\implies \\alpha^6 = 1 \\quad (\\text{root of unity})',
+        '|\\beta| = \\sqrt{2} - 1 < 1, \\quad \\text{yet } |\\beta_2| = |-\\sqrt{2} - 1| = \\sqrt{2} + 1 > 1 \\implies \\beta^r \\neq 1 \\; (\\forall\\, r \\ge 1)',
+      ],
+      result: 'Kronecker’s Theorem requires all Galois conjugates to lie inside the closed unit disk, not merely $\\alpha$ itself.',
+    },
+    quickCheck: {
+      question:
+        'Why does $\\alpha = \\frac{3 + 4i}{5}$ satisfy $|\\alpha| = |\\overline{\\alpha}| = 1$ yet fail to be a root of unity under Kronecker’s Theorem?',
+      options: [
+        'Because its complex conjugate has modulus $> 1$',
+        'Because $\\alpha$ is not an algebraic integer: its minimal polynomial $X^2 - \\frac{6}{5}X + 1$ does not lie in $\\mathbb{Z}[X]$',
+        'Because $\\alpha$ is transcendental over $\\mathbb{Q}$',
+        'Because Kronecker’s Theorem only applies to real numbers',
+      ],
+      answerIndex: 1,
+      explanation:
+        'Kronecker’s proof relies on $P_k(X) \\in \\mathbb{Z}[X]$ so that bounded coefficients leave only finitely many polynomials. For $\\frac{3+4i}{5}$, the denominator $5$ violates $\\alpha \\in \\overline{\\mathbb{Z}}$, and its powers never repeat on the unit circle.',
     },
   },
 };

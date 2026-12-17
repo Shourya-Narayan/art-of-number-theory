@@ -54,8 +54,8 @@ export const eisensteinNewtonProof: ProofModule = {
               { text: `Say p | b₀ and p ∤ c₀`, tag: 'split', tone: 'gold' },
             ]
           : [
-              { text: `v_${m.p}(a₀) = 2 ≥ 2: p | b₀ AND p | c₀ allowed!`, tag: 'split', tone: 'red' },
-              { text: `X⁴ + 4 splits cleanly over ℤ[X]!`, tag: 'verdict', tone: 'red' },
+              { text: `v_${m.p}(a₀) = 2 ≥ 2: p | b₀ and p | c₀ allowed`, tag: 'split', tone: 'red' },
+              { text: `X⁴ + 4 splits over ℤ[X]`, tag: 'verdict', tone: 'red' },
             ];
       },
     },

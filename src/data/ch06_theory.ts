@@ -100,6 +100,8 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any problem giving $\\tau(n)$, factor the target $\\tau$-value into factors $\\ge 2$ to recover candidate exponent patterns $(e_1, \\dots, e_r)$; to minimize $n$, assign larger exponents to smaller primes $2, 3, 5, \\dots$.',
+    pitfall:
+      'Do not forget the $+1$ in $\\tau(n) = \\prod(e_i + 1)$ or drop exponent $e_i = 1$ on bare prime factors, and never plug $k = 0$ into the geometric quotient $\\frac{p^{k(e+1)} - 1}{p^k - 1}$ (which divides by $p^0 - 1 = 0$ instead of giving $e + 1$).',
     relations: [
       { kind: 'requires', target: '6/def-6.1' },
     ],
@@ -160,10 +162,48 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\tau(n) < 2\\sqrt{n}$', tone: 'red', tag: 'two-sqrt' }],
       },
     ],
+    altSolutions: [
+      {
+        title: 'Proof 2 · Direct Square-Root Pairing Across d < √n (104 NT Cor 1.15–1.16 / MONT Lem 3.1.2)',
+        summary: 'Partition divisors directly into below, equal to, and above √n to derive both ∏ (d | n) d = n^(τ(n)/2) and τ(n) ≤ 2√n without squaring the full product.',
+        steps: [
+          {
+            label: '1. Partition Divisors Around the Threshold √n',
+            math: [
+              'D_{<} := \\{d \\mid n : 1 \\le d < \\sqrt{n}\\}, \\qquad D_{>} := \\{d \\mid n : d > \\sqrt{n}\\}, \\qquad D_{=} := \\{d \\mid n : d = \\sqrt{n}\\}',
+              'd \\mapsto \\frac{n}{d} \\text{ bijects } D_{<} \\xrightarrow{\\sim} D_{>} \\implies |D_{<}| = |D_{>}| =: k, \\qquad \\tau(n) = 2k + |D_{=}|',
+            ],
+            note: 'Every divisor $d < \\sqrt{n}$ satisfies $n/d > \\sqrt{n}$, so $d \\mapsto n/d$ sets up an exact bijection between $D_{<}$ and $D_{>}$. Meanwhile $|D_{=}| = 1$ if $n$ is a perfect square and $|D_{=}| = 0$ otherwise, giving $\\tau(n) = 2k + |D_{=}|$.',
+            tag: 'sqrt-part',
+            chips: [{ text: '$\\tau(n) = 2k + |D_{=}|$', tone: 'blue', tag: 'sqrt-part' }],
+          },
+          {
+            label: '2. Pair Each d ∈ D< With n/d ∈ D> to Evaluate ∏ d',
+            math: [
+              '\\prod_{d \\mid n} d = \\left(\\prod_{d \\in D_{<}} d \\cdot \\frac{n}{d}\\right) \\cdot \\prod_{d \\in D_{=}} d = n^k \\cdot (n^{1/2})^{|D_{=}|} = n^{(2k + |D_{=}|)/2} = n^{\\tau(n)/2}',
+            ],
+            note: 'Grouping each small divisor $d \\in D_{<}$ directly with its unique partner $n/d \\in D_{>}$ produces $k$ factors equal to $n$. Multiplying by the lone fixed point $\\sqrt{n} = n^{1/2}$ when $n$ is a square (or $1$ when non-square) yields $n^{\\tau(n)/2}$ directly without taking a square root of $P^2$.',
+            isKeyManipulation: true,
+            tag: 'sqrt-prod',
+            chips: [{ text: '$\\prod_{d \\mid n} d = n^{\\tau(n)/2}$', tone: 'green', tag: 'sqrt-prod' }],
+          },
+          {
+            label: '3. Bound Integer Divisors in [1, √n] to Obtain τ(n) ≤ 2√n',
+            math: [
+              'D_{<} \\cup D_{=} \\subseteq \\{1, 2, \\dots, \\lfloor\\sqrt{n}\\rfloor\\} \\implies k + |D_{=}| \\le \\lfloor\\sqrt{n}\\rfloor \\le \\sqrt{n}',
+              '\\tau(n) = 2k + |D_{=}| = 2(k + |D_{=}|) - |D_{=}| \\le 2\\sqrt{n} - |D_{=}| < 2\\sqrt{n}',
+            ],
+            note: 'Every divisor in $D_{<} \\cup D_{=}$ is a distinct positive integer at most $\\sqrt{n}$, capping $k + |D_{=}|$ at $\\lfloor\\sqrt{n}\\rfloor$. Doubling gives $\\tau(n) \\le 2\\sqrt{n}$, and the strict bound $\\tau(n) < 2\\sqrt{n}$ holds for every $n \\ge 1$ because $|D_{=}| = 0$ implies $\\lfloor\\sqrt{n}\\rfloor < \\sqrt{n}$.',
+            tag: 'sqrt-bound',
+            chips: [{ text: '$\\tau(n) \\le 2\\sqrt{n} - |D_{=}| < 2\\sqrt{n}$', tone: 'gold', tag: 'sqrt-bound' }],
+          },
+        ],
+      },
+    ],
     takeaway:
       'Whenever a problem mentions an odd divisor count, a product of all divisors, or a sum of divisor reciprocals, immediately invoke the involution $d \\leftrightarrow n/d$ (used verbatim in ISI UGA 2023 Q15 and ISI 2016 UGA Q72).',
     pitfall:
-      'Do not confuse $\\tau(n) < 2\\sqrt{n}$ with $\\tau(n) \\le \\sqrt{n}$: for small $n$ such as $n = 12$, $\\tau(12) = 6 > \\sqrt{12} \\approx 3.46$, whereas $6 < 2\\sqrt{12} \\approx 6.93$ holds for ALL $n \\ge 1$!',
+      'Do not confuse $\\tau(n) < 2\\sqrt{n}$ with $\\tau(n) \\le \\sqrt{n}$: for $n = 12$, $\\tau(12) = 6 > \\sqrt{12} \\approx 3.46$, whereas $6 < 2\\sqrt{12} \\approx 6.93$ holds for all $n \\ge 1$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -180,7 +220,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'A positive integer $n$ is called: (1) **perfect** if $\\sigma(n) = 2n$ (equivalently $s(n) = n$); (2) **deficient** if $\\sigma(n) < 2n$ (e.g., all primes and prime powers); (3) **abundant** if $\\sigma(n) > 2n$ (smallest: $12$, smallest odd: $945$). For integers $n \\ge 1$, the $n$-th **Mersenne number** is $M_n = 2^n - 1$ (a **Mersenne prime** when $M_n$ is prime). For integers $n \\ge 0$, the $n$-th **Fermat number** is $F_n = 2^{2^n} + 1$ (a **Fermat prime** when $F_n$ is prime; the known Fermat primes are $F_0=3, F_1=5, F_2=17, F_3=257, F_4=65537$, while $F_5 = 641 \\cdot 6700417$).',
     keyIdea:
-      'Perfect numbers sit on the razor edge $\\sigma(n)/n = 2$ between deficient and abundant numbers; Mersenne primes build all even perfect numbers, while Fermat primes govern $2^{2^n} + 1$ factorizations.',
+      'Perfect numbers sit at the exact boundary $\\sigma(n)/n = 2$ between deficient and abundant numbers; Mersenne primes generate all even perfect numbers, while Fermat numbers govern factorizations of $2^{2^n} + 1$.',
     steps: [
       {
         label: '1. Classification by abundancy index σ(n)/n',
@@ -209,7 +249,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Remember both counterexamples: $M_{11} = 23 \\cdot 89$ (prime $p$ does NOT guarantee $M_p$ prime) and $F_5 = 641 \\cdot 6700417$ (Fermat’s conjecture fails at $n = 5$).',
+      'Keep both standard counterexamples in mind: $M_{11} = 23 \\cdot 89$ shows that $p$ prime does not imply $M_p$ prime, and $F_5 = 641 \\cdot 6700417$ shows that Fermat’s primality conjecture fails at $n = 5$.',
+    pitfall:
+      'Do not confuse $\\sigma(n) = 2n$ (perfect) with the aliquot sum $s(n) = \\sigma(n) - n = n$, and never assume prime $p$ forces $M_p = 2^p - 1$ prime ($M_{11} = 23 \\cdot 89$) or assume all Fermat numbers $F_n$ are prime ($641 \\mid F_5$).',
     relations: [
       { kind: 'requires', target: '6/def-6.1' },
     ],
@@ -266,7 +308,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Euler’s 4-line trick (proving $\\sigma(m) = m + q$ with $q \\mid m$, $q < m$, then comparing against $1 + q + m$) is a classic proof pattern whenever $\\sigma(m)$ equals a sum of only two divisors.',
     pitfall:
-      'Two classic traps: (1) $p$ prime does NOT guarantee $2^p - 1$ is prime ($2^{11} - 1 = 23 \\cdot 89$ gives a non-perfect $2^{10}(2^{11} - 1)$); (2) Euclid–Euler characterizes ONLY even perfect numbers; the existence of odd perfect numbers remains open!',
+      'Two frequent errors: $p$ being prime does not guarantee that $2^p - 1$ is prime ($2^{11} - 1 = 23 \\cdot 89$, so $2^{10}(2^{11} - 1)$ is not perfect), and Euclid–Euler characterizes only even perfect numbers; the existence of odd perfect numbers remains open.',
     relations: [
       { kind: 'requires', target: '6/def-6.4' },
       { kind: 'motivates', target: '6/lem-6.6' },
@@ -320,6 +362,8 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To test if $M_p = 2^p - 1$ is composite by hand (like $M_{11} = 2047$), only trial-divide by primes $q \\equiv 1 \\pmod{2p}$ with $q \\equiv \\pm 1 \\pmod{8}$; for $p = 11$, the very first candidate $q = 23$ divides $2047$.',
+    pitfall:
+      'Primality of $p$ is necessary, not sufficient, for $M_p$ to be prime ($M_{11} = 2047 = 23 \\cdot 89$), and the residue constraints $q \\equiv 1 \\pmod{2p}$ and $q \\equiv \\pm 1 \\pmod{8}$ require $p$ to be an odd prime (for $p = 2$, $M_2 = 3 \\not\\equiv \\pm 1 \\pmod{8}$).',
     relations: [
       { kind: 'requires', target: '6/def-6.4' },
       { kind: 'motivates', target: '6/l2.9' },
@@ -376,6 +420,8 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Goldbach’s telescoping identity $\\prod_{k=0}^{n-1} F_k = F_n - 2$ is the cleanest one-line proof of pairwise coprimality; for prime divisors of $a^{2^n} + 1$, see L2.9.',
+    pitfall:
+      'Do not apply the Euler–Lucas bound $p \\equiv 1 \\pmod{2^{n+2}}$ to $n = 0$ or $n = 1$: $F_0 = 3 \\not\\equiv 1 \\pmod{4}$ and $F_1 = 5 \\not\\equiv 1 \\pmod{8}$ because the quadratic-residue step $\\left(\\frac{2}{p}\\right) = 1$ requires $8 \\mid (p - 1)$, i.e., $n \\ge 2$. Also, pairwise coprimality of $F_n$ does not imply that every $F_n$ is prime.',
     relations: [
       { kind: 'requires', target: '6/def-6.4' },
       { kind: 'appliesTo', target: '6/l2.9' },
@@ -392,9 +438,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     priority: 'essential',
     page: 214,
     statement:
-      'An arithmetic function $f : \\mathbb{N} \\to \\mathbb{C}$ (not identically zero) is: (1) **multiplicative** if $f(mn) = f(m)f(n)$ whenever $\\gcd(m, n) = 1$; (2) **completely multiplicative** if $f(mn) = f(m)f(n)$ for ALL $m, n \\in \\mathbb{N}$ (no coprimality condition). Every non-zero multiplicative function satisfies $f(1) = 1$ and is uniquely determined by its values on prime powers: $f(p_1^{e_1} \\cdots p_r^{e_r}) = \\prod_{i=1}^r f(p_i^{e_i})$. A completely multiplicative function satisfies $f(p^e) = f(p)^e$ and is determined solely by its values on primes.',
+      'An arithmetic function $f : \\mathbb{N} \\to \\mathbb{C}$ (not identically zero) is: (1) **multiplicative** if $f(mn) = f(m)f(n)$ whenever $\\gcd(m, n) = 1$; (2) **completely multiplicative** if $f(mn) = f(m)f(n)$ for all $m, n \\in \\mathbb{N}$ (no coprimality condition). Every non-zero multiplicative function satisfies $f(1) = 1$ and is uniquely determined by its values on prime powers: $f(p_1^{e_1} \\cdots p_r^{e_r}) = \\prod_{i=1}^r f(p_i^{e_i})$. A completely multiplicative function satisfies $f(p^e) = f(p)^e$ and is determined solely by its values on primes.',
     keyIdea:
-      'Multiplicativity is the prime-power reduction engine of Chapter 6: to prove $F(n) = G(n)$ for all $n$ when both sides are multiplicative, it suffices to verify $F(p^e) = G(p^e)$ on a single prime power.',
+      'Multiplicativity is the main prime-power reduction tool of Chapter 6: to prove $F(n) = G(n)$ for all $n$ when both sides are multiplicative, it suffices to check $F(p^e) = G(p^e)$ on a single prime power.',
     steps: [
       {
         label: '1. Forced normalization f(1) = 1',
@@ -475,7 +521,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Theorem 6.9 is the engine behind almost every Chapter 6 worked example: $f$ multiplicative $\\implies F = f * \\mathbf{1}$ multiplicative $\\implies$ evaluate on $p^e$ only! (The converse also holds by Thm 6.15.)',
+      'Theorem 6.9 drives most divisor-sum arguments in Chapter 6: once $f$ is multiplicative, $F = f * \\mathbf{1}$ is also multiplicative, so it suffices to evaluate $F(p^e)$ on prime powers. The converse holds as well by Thm 6.15.',
+    pitfall:
+      'Do not confuse multiplicative with completely multiplicative: $\\varphi, \\tau, \\sigma, \\mu$ are multiplicative, not completely multiplicative. Even when $f$ is completely multiplicative (such as $\\mathbf{1}$ or $\\operatorname{id}$), its divisor sum $F(n) = \\sum_{d \\mid n} f(d)$ factors only on coprime pairs $\\gcd(m, n) = 1$ (for instance, $\\tau(2 \\cdot 2) = 3 \\neq 4 = \\tau(2)\\tau(2)$).',
     relations: [
       { kind: 'requires', target: '6/def-6.8' },
       { kind: 'motivates', target: '6/thm-6.10' },
@@ -497,7 +545,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For every positive integer $n \\in \\mathbb{N}$, $\\sum_{d \\mid n} \\varphi(d) = n$.',
     keyIdea:
-      'Reduce the $n$ fractions $\\frac{1}{n}, \\frac{2}{n}, \\dots, \\frac{n}{n}$ to lowest terms: every denominator $d$ divides $n$, and each bucket with denominator $d$ contains exactly $\\varphi(d)$ reduced fractions.',
+      'Recasts Chapter 5’s concrete fraction-bucket derivation (Thm 5.9) in Chapter 6’s Dirichlet convolution language as $\\varphi * \\mathbf{1} = \\operatorname{id}$, immediately preparing Möbius inversion $\\varphi = \\mu * \\operatorname{id}$ (Thm 6.15–6.16).',
     steps: [
       {
         label: '1. Partition {1, 2, …, n} by gcd(k, n)',
@@ -554,7 +602,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Gauss’s identity $\\varphi * \\mathbf{1} = \\operatorname{id}$ is the bridge from $\\varphi$ to every divisor-sum identity: via Möbius inversion it immediately recovers $\\varphi(n) = \\sum_{d\\mid n} \\mu(d)\\frac{n}{d}$ and powers floor-sum tricks like L2.8.',
+      'Whereas Ch. 5 (Thm 5.9) derives $\\sum_{d\\mid n} \\varphi(d) = n$ directly from gcd-fibers, here it acts as the convolution identity $\\varphi * \\mathbf{1} = \\operatorname{id}$, leading directly to Möbius inversion $\\varphi = \\mu * \\operatorname{id}$ and floor-sum identities such as L2.8.',
+    pitfall:
+      'Never drop the endpoint divisors $d = 1$ or $d = n$ when deploying $\\sum_{d \\mid n} \\varphi(d) = n$, and do not misread $\\varphi * \\mathbf{1} = \\operatorname{id}$ as $\\varphi(n) = n$ (the sum over all divisors equals $n$, whereas $\\varphi(n)$ itself is just the $d = n$ term).',
     relations: [
       { kind: 'motivates', target: '6/thm-6.18' },
     ],
@@ -602,6 +652,8 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you see a nested sum $\\sum_{d\\mid n} f(d) g(n/d)$, rewrite it as $f * g$ immediately: algebraic cancellation replaces pages of double-sum index juggling.',
+    pitfall:
+      'Never mistake the constant function $\\mathbf{1}(n) = 1$ for the Dirichlet identity $\\varepsilon$ (convolving with $\\mathbf{1}$ takes the divisor sum $\\sum_{d \\mid n} f(d)$, whereas $f * \\varepsilon = f$), and never confuse convolution $(f * g)(n)$ with pointwise product $f(n)g(n)$.',
   },
   {
     id: 'thm-6.12',
@@ -651,6 +703,8 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Associativity of $*$ lets you rewrite convolutions cleanly: e.g., $\\sigma * \\mathbf{1} = (\\operatorname{id} * \\mathbf{1}) * \\mathbf{1} = \\operatorname{id} * (\\mathbf{1} * \\mathbf{1}) = \\operatorname{id} * \\tau$ in one line (WE 6.20b).',
+    pitfall:
+      'Do not assume every nonzero arithmetic function has a Dirichlet inverse (for instance, $f(n) = n - 1$ has $f(1) = 0$ and is not invertible in $(\\mathcal{A}, +, *)$), and do not confuse the Dirichlet inverse $f^{-1}$ with the pointwise reciprocal $1/f$ (for example, $\\mathbf{1}^{-1} = \\mu$, not $\\mathbf{1}$).',
     relations: [
       { kind: 'requires', target: '6/def-6.11' },
     ],
@@ -695,7 +749,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Whenever you see $\\sum_{d\\mid n} \\mu(d) g(d)$ with $g$ multiplicative, immediately collapse it to $\\prod_{p\\mid n}(1 - g(p))$; this one shortcut solves L1.5a, WE 6.20a, and Euler’s $\\varphi$-product in seconds.',
+      'Whenever you see $\\sum_{d\\mid n} \\mu(d) g(d)$ with $g$ multiplicative, collapse it immediately to $\\prod_{p\\mid n}(1 - g(p))$; this single identity handles L1.5a, WE 6.20a, and Euler’s $\\varphi$-product directly.',
+    pitfall:
+      'Do not write $\\mu(n) = (-1)^{\\omega(n)}$ for non-square-free $n$ (for example, $\\mu(12) = 0$, not $(-1)^2 = +1$, because $2^2 \\mid 12$), and keep in mind that $\\mu(1) = +1$ (the empty product of zero primes gives $(-1)^0 = 1$).',
     relations: [
       { kind: 'motivates', target: '6/we-6.18' },
     ],
@@ -733,14 +789,16 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Coprimality detector ε(gcd(a, b))',
         math: ['\\mu * \\mathbf{1} = \\varepsilon \\implies \\varepsilon\\bigl(\\gcd(a, b)\\bigr) = \\sum_{d \\mid \\gcd(a, b)} \\mu(d) = \\sum_{\\substack{d \\mid a \\\\ d \\mid b}} \\mu(d)'],
-        note: 'Applying the lemma to $n = \\gcd(a, b)$ replaces the coprimality indicator $\\varepsilon(\\gcd(a, b))$ (which equals $1$ if $\\gcd(a, b) = 1$ and $0$ otherwise) with a linear sum over common divisors $d$, unlocking lattice-counting problems like L3.5.',
+        note: 'Applying the lemma to $n = \\gcd(a, b)$ replaces the coprimality indicator $\\varepsilon(\\gcd(a, b))$ (which equals $1$ if $\\gcd(a, b) = 1$ and $0$ otherwise) with a linear sum over common divisors $d$, which is the main tool for lattice-counting sums such as L3.5.',
         isKeyManipulation: true,
         tag: 'gcd-detect',
         chips: [{ text: '$\\varepsilon(\\gcd(a,b)) = \\sum_{d\\mid a,\\, d\\mid b}\\mu(d)$', tone: 'gold', tag: 'gcd-detect' }],
       },
     ],
     takeaway:
-      'Think of $\\sum_{d\\mid \\gcd(a,b)} \\mu(d) = \\varepsilon(\\gcd(a,b))$ ($1$ if coprime, $0$ otherwise) as the universal coprimality sifter: substitute it inside any double sum over coprime pairs and swap the order of summation.',
+      'Substituting $\\varepsilon(\\gcd(a,b)) = \\sum_{d\\mid \\gcd(a,b)} \\mu(d)$ inside a double sum over coprime pairs lets you swap the order of summation and convert a coprimality condition into plain divisibility.',
+    pitfall:
+      'Never replace $\\sum_{d \\mid n} \\mu(d)$ blindly with $0$ inside a sum without checking the $n = 1$ term: $\\sum_{d \\mid 1} \\mu(d) = 1$ is the single non-zero term that makes Möbius inversion and coprimality sifting work.',
     relations: [
       { kind: 'requires', target: '6/def-6.11' },
       { kind: 'requires', target: '6/def-6.13' },
@@ -763,7 +821,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     keyIdea:
       'In the Dirichlet ring, $F = f * \\mathbf{1}$ is inverted in a single multiplication by $\\mu = \\mathbf{1}^{-1}$: $F * \\mu = (f * \\mathbf{1}) * \\mu = f * \\varepsilon = f$. On the divisor Hasse hypercube of $n$, $\\mu(n/d)$ weights each face with inclusion–exclusion signs that cancel every inner node except the apex $f(n)$.',
     whyItWorks:
-      'Think of $F(n) = \\sum_{d \\mid n} f(d)$ as a cumulative total that lumps together $f(n)$ with all its smaller divisor pieces. Möbius inversion is the exact discrete “derivative” that peels off the smaller pieces using alternating $+1/-1$ inclusion–exclusion signs so every unwanted $f(k)$ ($k < n$) cancels to zero and only $f(n)$ remains.',
+      'Because $F(n) = \\sum_{d \\mid n} f(d)$ aggregates $f(n)$ together with all smaller divisor values $f(d)$, recovering $f(n)$ requires subtracting the proper-divisor contributions with inclusion–exclusion signs $\\mu(n/d)$. Every term $f(c)$ with $c < n$ picks up total weight $\\sum_{k \\mid (n/c)} \\mu(k) = 0$, leaving only $f(n)$.',
     steps: [
       {
         label: '1. Forward direction: convolve F = f ∗ 1 with μ',
@@ -814,7 +872,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '1. Index proper divisors by missing prime factors',
             math: ['n = p_1^{e_1} \\cdots p_r^{e_r}, \\qquad A_i := \\{c \\mid n : c \\mid (n / p_i)\\} \\quad (1 \\le i \\le r)'],
-            note: 'Every proper divisor $c < n$ divides $n/p_i$ for at least one prime $p_i \\mid n$, whereas $c = n$ belongs to NONE of the sets $A_i$.',
+            note: 'Every proper divisor $c < n$ divides $n/p_i$ for at least one prime $p_i \\mid n$, whereas $c = n$ belongs to none of the sets $A_i$.',
             tag: 'ie-sets',
             chips: [{ text: '$c < n \\iff c \\in \\bigcup A_i$', tone: 'blue', tag: 'ie-sets' }],
           },
@@ -829,7 +887,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '3. Apply Inclusion–Exclusion to isolate f(n)',
             math: ['f(n) = F(n) - \\sum_{i} F(n/p_i) + \\sum_{i < j} F(n/(p_i p_j)) - \\cdots = \\sum_{k \\mid n} \\mu(k)\\, F\\!\\left(\\frac{n}{k}\\right)'],
-            note: 'Non-square-free divisors carry $\\mu(k) = 0$ and drop out automatically, proving Möbius Inversion is literally Inclusion–Exclusion on the divisor lattice!',
+            note: 'Non-square-free divisors carry $\\mu(k) = 0$ and drop out automatically, showing that Möbius inversion is inclusion–exclusion on the divisor lattice.',
             tag: 'ie-done',
             chips: [{ text: '$f(n) = \\sum_{k \\mid n} \\mu(k) F(n/k)$', tone: 'gold', tag: 'ie-done' }],
           },
@@ -837,9 +895,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Use the interactive Hasse Cube above to watch $\\mu(n/d)$ cancel every node below $n$ on $n = 2 \\cdot 3 \\cdot 5 = 30$; algebraically, $F = f * \\mathbf{1} \\iff f = F * \\mu$ also lets you prove $f$ is multiplicative just by checking its summatory function $F$.',
+      'In the Hasse cube above, $\\mu(n/d)$ cancels every node below $n$ on $n = 2 \\cdot 3 \\cdot 5 = 30$. Algebraically, $F = f * \\mathbf{1} \\iff f = F * \\mu$ also lets you prove that $f$ is multiplicative by verifying multiplicativity of its divisor sum $F$.',
     pitfall:
-      'Möbius Inversion requires $F(d) = \\sum_{c \\mid d} f(c)$ to hold for EVERY divisor $d \\mid n$ (not just at a single $n$), and notice the sign convention: $f(n) = \\sum_{d \\mid n} \\mu(d) F(n/d)$, NEVER substitute $\\mu(d) F(d)$!',
+      'Möbius inversion requires $F(d) = \\sum_{c \\mid d} f(c)$ to hold for every divisor $d \\mid n$ (not just at a single value of $n$), and keep the argument order straight: $f(n) = \\sum_{d \\mid n} \\mu(d) F(n/d)$, not $\\sum_{d \\mid n} \\mu(d) F(d)$.',
     relations: [
       { kind: 'requires', target: '6/def-6.13' },
       { kind: 'requires', target: '6/lem-6.14' },
@@ -875,7 +933,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '\\varphi = \\operatorname{id} * \\mu \\implies \\varphi(n) = \\sum_{d \\mid n} \\mu(d)\\,\\frac{n}{d} = n \\sum_{d \\mid n} \\frac{\\mu(d)}{d} = n \\prod_{p \\mid n} \\left(1 - \\frac{1}{p}\\right)',
         ],
-        note: 'Gauss’s identity $\\varphi * \\mathbf{1} = \\operatorname{id}$ inverts to $\\varphi = \\operatorname{id} * \\mu$; pulling $n$ outside and applying Def 6.13’s square-free truncation yields Euler’s product formula in one breath.',
+        note: 'Gauss’s identity $\\varphi * \\mathbf{1} = \\operatorname{id}$ inverts to $\\varphi = \\operatorname{id} * \\mu$; factoring out $n$ and applying Def 6.13’s square-free product gives Euler’s product formula directly.',
         isKeyManipulation: true,
         tag: 'euler-from-mu',
         chips: [{ text: '$\\varphi = \\operatorname{id} * \\mu$', tone: 'green', tag: 'euler-from-mu' }],
@@ -886,7 +944,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           '\\varphi * \\tau = (\\varphi * \\mathbf{1}) * \\mathbf{1} = \\operatorname{id} * \\mathbf{1} = \\sigma',
           '\\varphi * \\sigma = (\\varphi * \\mathbf{1}) * \\operatorname{id} = \\operatorname{id} * \\operatorname{id} = \\operatorname{id} \\cdot \\tau \\iff (\\varphi * \\sigma)(n) = n\\,\\tau(n)',
         ],
-        note: 'Because $\\operatorname{id}(d)\\,\\operatorname{id}(n/d) = d \\cdot (n/d) = n$ is constant over every divisor $d \\mid n$, $(\\operatorname{id} * \\operatorname{id})(n) = \\sum_{d \\mid n} n = n\\,\\tau(n) = (\\operatorname{id} \\cdot \\tau)(n)$; distinguish the Dirichlet convolution $*$ from the pointwise product $\\cdot$!',
+        note: 'Because $\\operatorname{id}(d)\\,\\operatorname{id}(n/d) = d \\cdot (n/d) = n$ is constant over every divisor $d \\mid n$, $(\\operatorname{id} * \\operatorname{id})(n) = \\sum_{d \\mid n} n = n\\,\\tau(n) = (\\operatorname{id} \\cdot \\tau)(n)$; keep Dirichlet convolution $*$ distinct from the pointwise product $\\cdot$.',
         isKeyManipulation: true,
         tag: 'cross-conv',
         chips: [
@@ -903,7 +961,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '1. Reduce to prime powers p^k by multiplicativity',
             math: ['\\varphi,\\; \\sigma \\text{ multiplicative} \\implies \\varphi * \\sigma \\text{ and } \\operatorname{id} \\cdot \\tau \\text{ are both multiplicative}'],
-            note: 'Because both sides are multiplicative (Thm 6.12(6)), agreement on every prime power $n = p^k$ forces equality for ALL $n \\ge 1$.',
+            note: 'Because both sides are multiplicative (Thm 6.12(6)), agreement on every prime power $n = p^k$ forces equality for all $n \\ge 1$.',
             tag: 'pp-mult',
             chips: [{ text: 'Check $n = p^k$ only', tone: 'blue', tag: 'pp-mult' }],
           },
@@ -913,7 +971,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
               '(\\varphi * \\sigma)(p^k) = \\varphi(1)\\sigma(p^k) + \\sum_{j=1}^k \\varphi(p^j)\\sigma(p^{k-j})',
               '= \\frac{p^{k+1} - 1}{p - 1} + \\sum_{j=1}^k p^{j-1}(p - 1) \\cdot \\frac{p^{k - j + 1} - 1}{p - 1}',
             ],
-            note: 'Watch the algebraic magic: the $(p - 1)$ numerator from $\\varphi(p^j) = p^{j-1}(p - 1)$ cancels the $(p - 1)$ denominator of $\\sigma(p^{k-j})$ in every single term $1 \\le j \\le k$!',
+            note: 'The factor $(p - 1)$ from $\\varphi(p^j) = p^{j-1}(p - 1)$ cancels the $(p - 1)$ denominator of $\\sigma(p^{k-j})$ in every term $1 \\le j \\le k$, turning the sum into $p^k - p^{j-1}$.',
             isKeyManipulation: true,
             tag: 'pp-expand',
             chips: [{ text: '$(p - 1)$ cancels in every term', tone: 'green', tag: 'pp-expand' }],
@@ -923,7 +981,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
             math: [
               '(\\varphi * \\sigma)(p^k) = \\frac{p^{k+1} - 1}{p - 1} + \\sum_{j=1}^k \\bigl(p^k - p^{j-1}\\bigr) = \\frac{p^{k+1} - 1}{p - 1} + k p^k - \\frac{p^k - 1}{p - 1} = (k + 1)p^k = p^k \\tau(p^k)',
             ],
-            note: 'The two fractional tails subtract to $\\frac{p^{k+1} - p^k}{p - 1} = p^k$, adding to $k p^k$ to yield $(k + 1)p^k = p^k \\tau(p^k)$!',
+            note: 'The two geometric fractions subtract to $\\frac{p^{k+1} - p^k}{p - 1} = p^k$, which combines with $k p^k$ to give $(k + 1)p^k = p^k \\tau(p^k)$.',
             tag: 'pp-done',
             chips: [{ text: '$(k + 1)p^k = p^k\\tau(p^k)$', tone: 'gold', tag: 'pp-done' }],
           },
@@ -931,9 +989,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Memorize the 4-atom generating table ($\\tau = \\mathbf{1}^2$, $\\sigma = \\operatorname{id}*\\mathbf{1}$, $\\varphi = \\operatorname{id}*\\mu$, $\\mu = \\mathbf{1}^{-1}$): any convolution among $\\tau, \\sigma, \\varphi, \\mu$ reduces to multiplying powers of $\\mathbf{1}$ and $\\operatorname{id}$.',
+      'Memorize the four generator identities ($\\tau = \\mathbf{1} * \\mathbf{1}$, $\\sigma = \\operatorname{id}*\\mathbf{1}$, $\\varphi = \\operatorname{id}*\\mu$, $\\mu = \\mathbf{1}^{-1}$): any convolution among $\\tau, \\sigma, \\varphi, \\mu$ reduces to rearranging factors of $\\mathbf{1}$ and $\\operatorname{id}$.',
     pitfall:
-      'Never confuse Dirichlet convolution $(f * g)(n) = \\sum_{d \\mid n} f(d)g(n/d)$ with pointwise multiplication $(f \\cdot g)(n) = f(n)g(n)$: for example, $(\\operatorname{id} * \\operatorname{id})(n) = n\\tau(n)$, NOT $n^2$!',
+      'Do not confuse Dirichlet convolution $(f * g)(n) = \\sum_{d \\mid n} f(d)g(n/d)$ with pointwise multiplication $(f \\cdot g)(n) = f(n)g(n)$: for example, $(\\operatorname{id} * \\operatorname{id})(n) = n\\tau(n)$, not $n^2$.',
     relations: [
       { kind: 'requires', target: '6/def-6.11' },
       { kind: 'requires', target: '6/thm-6.10' },
@@ -956,16 +1014,16 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $r_2(n) = \\#\\{(x, y) \\in \\mathbb{Z}^2 : x^2 + y^2 = n\\}$ count all ordered integer representations (including signs and swaps), and define the mod-$4$ character $\\chi_4(m) = +1$ if $m \\equiv 1 \\pmod{4}$, $-1$ if $m \\equiv 3 \\pmod{4}$, and $0$ if $2 \\mid m$. Then for every $n \\ge 1$, $r_2(n) = 4(\\chi_4 * \\mathbf{1})(n) = 4\\bigl(d_1(n) - d_3(n)\\bigr)$, where $d_1(n)$ and $d_3(n)$ count the positive divisors of $n$ congruent to $1$ and $3 \\pmod{4}$, respectively.',
     keyIdea:
-      'Both $r_2(n)/4$ (counting Gaussian integers $x + iy$ of norm $n$ up to the $4$ units $\\{\\pm 1, \\pm i\\}$) and $(\\chi_4 * \\mathbf{1})(n)$ are multiplicative arithmetic functions that take identical values on every prime power $2^e$, $p^e$ ($p \\equiv 1$), and $q^e$ ($q \\equiv 3 \\pmod{4}$)!',
+      'Both $r_2(n)/4$ (which counts Gaussian integers $x + iy$ of norm $n$ up to the four units $\\{\\pm 1, \\pm i\\}$) and $(\\chi_4 * \\mathbf{1})(n)$ are multiplicative arithmetic functions that agree on every prime power $2^e$, $p^e$ ($p \\equiv 1 \\pmod{4}$), and $q^e$ ($q \\equiv 3 \\pmod{4}$).',
     whyItWorks:
-      'Asking how many lattice points $(x, y)$ lie on the circle $x^2 + y^2 = n$ sounds purely geometric, yet factoring $n$ into Gaussian integers turns it into a prime-by-prime counting game: $1 \\pmod{4}$ primes split and build new circle points, $3 \\pmod{4}$ primes stay inert and alternate $+1, 0, +1$, and $4(d_1(n) - d_3(n))$ tracks that exact balance.',
+      'Counting integer points $(x, y)$ on the circle $x^2 + y^2 = n$ becomes multiplicative once we factor $n$ in $\\mathbb{Z}[i]$: primes $p \\equiv 1 \\pmod{4}$ split and give $e + 1$ norm-$p^e$ choices, primes $q \\equiv 3 \\pmod{4}$ remain inert and allow representations only for even $e$, and $d_1(n) - d_3(n)$ matches those exact prime-power counts.',
     steps: [
       {
         label: '1. Verify Multiplicativity of f(n) = (χ₄ ∗ 1)(n) via Theorem 6.12',
         math: [
           '\\chi_4(ab) = \\chi_4(a)\\chi_4(b) \\; (\\text{completely multiplicative}) \\implies f(n) := (\\chi_4 * \\mathbf{1})(n) = \\sum_{d \\mid n} \\chi_4(d) = d_1(n) - d_3(n)',
         ],
-        note: 'Because $\\chi_4$ and $\\mathbf{1}$ are both multiplicative, their Dirichlet convolution $f = \\chi_4 * \\mathbf{1}$ is multiplicative by Theorem 6.12, so $f$ is completely determined by its values on prime powers!',
+        note: 'Because $\\chi_4$ and $\\mathbf{1}$ are both multiplicative, their Dirichlet convolution $f = \\chi_4 * \\mathbf{1}$ is multiplicative by Theorem 6.12, so $f$ is completely determined by its values on prime powers.',
         tag: 'mult',
         chips: [{ text: '$\\chi_4 * \\mathbf{1}$ is multiplicative', tone: 'blue', tag: 'mult' }],
       },
@@ -975,7 +1033,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           'f(2^e) = \\chi_4(1) + 0 = 1, \\qquad f(p^e) = \\sum_{j=0}^e (+1) = e + 1 \\; (p \\equiv 1 \\pmod{4})',
           'f(q^e) = \\sum_{j=0}^e (-1)^j = \\begin{cases} 1 & \\text{if } 2 \\mid e, \\\\ 0 & \\text{if } 2 \\nmid e \\end{cases} \\qquad (q \\equiv 3 \\pmod{4})',
         ],
-        note: 'Already this predicts $r_2(n) > 0$ iff every prime $q \\equiv 3 \\pmod{4}$ appears to an even exponent in $n$; Fermat’s Two-Square characterization drops out immediately!',
+        note: 'This already implies $f(n) > 0$ if and only if every prime $q \\equiv 3 \\pmod{4}$ appears with an even exponent in $n$, matching Fermat’s two-square criterion.',
         isKeyManipulation: true,
         tag: 'prime-powers',
         chips: [
@@ -989,26 +1047,26 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           'N(x + iy) = x^2 + y^2 = n, \\qquad \\mathbb{Z}[i]^{\\times} = \\{\\pm 1, \\pm i\\} \\; (|\\mathbb{Z}[i]^{\\times}| = 4)',
           '2 = -i(1 + i)^2 \\; (1\\text{ choice}), \\quad p = \\pi\\bar{\\pi} \\; (\\pi^j\\bar{\\pi}^{e-j}:\\; e+1\\text{ choices}), \\quad q \\text{ inert} \\; (q^{e/2}:\\; [2 \\mid e]\\text{ choices})',
         ],
-        note: 'Because $\\mathbb{Z}[i]$ is a Euclidean domain (hence a UFD), prime-power ideals of norm $n$ factor uniquely across distinct rational primes: $r_2(n)/4$ equals the number of non-associate Gaussian integers of norm $n$, which is multiplicative and matches $f(p^e)$ identically on every prime power!',
+        note: 'Because $\\mathbb{Z}[i]$ is a Euclidean domain (hence a UFD), prime-power ideals of norm $n$ factor uniquely across distinct rational primes. Thus $r_2(n)/4$, the number of non-associate Gaussian integers of norm $n$, is multiplicative and agrees with $f(p^e)$ on every prime power.',
         isKeyManipulation: true,
         tag: 'gaussian-ufd',
         chips: [{ text: '$r_2(n)/4 = f(n)$ on all $p^e$', tone: 'violet', tag: 'gaussian-ufd' }],
       },
       {
-        label: '4. Instant Sanity Checks & Circle Lattice Corollary',
+        label: '4. Concrete Values & Circle Lattice Corollary',
         math: [
           'r_2(25) = 4(d_1(25) - d_3(25)) = 4(3 - 0) = 12, \\qquad r_2(65) = 4(4 - 0) = 16 \\; (65 = 8^2 + 1^2 = 7^2 + 4^2)',
           'r_2(9) = 4(2 - 1) = 4 \\; (\\{(\\pm 3, 0), (0, \\pm 3)\\}), \\qquad r_2(15) = 4(2 - 2) = 0',
         ],
-        note: 'Summing $r_2(n)$ over $1 \\le n \\le R^2$ via Dirichlet’s hyperbola trick (Chapter 7) even yields Leibniz’s formula $\\frac{\\pi}{4} = 1 - \\frac{1}{3} + \\frac{1}{5} - \\frac{1}{7} + \\cdots$!',
+        note: 'Summing $r_2(n)$ over $1 \\le n \\le R^2$ via Dirichlet’s hyperbola method (Chapter 7) and comparing with the area $\\pi R^2$ of the disk also yields Leibniz’s series $\\frac{\\pi}{4} = 1 - \\frac{1}{3} + \\frac{1}{5} - \\frac{1}{7} + \\cdots$.',
         tag: 'checks',
         chips: [{ text: '$r_2(65) = 16$', tone: 'gold', tag: 'checks' }],
       },
     ],
     takeaway:
-      'Whenever an Olympiad asks for the exact NUMBER of integer lattice points on $x^2 + y^2 = n$ (not just existence), deploy Jacobi’s $r_2(n) = 4(d_1(n) - d_3(n))$; it turns a 2D Diophantine count into a 1-line divisor tally!',
+      'When a problem asks for the exact number of integer solutions to $x^2 + y^2 = n$ rather than mere existence, Jacobi’s formula $r_2(n) = 4(d_1(n) - d_3(n))$ reduces the count to classifying odd divisors of $n$ modulo $4$.',
     pitfall:
-      '$r_2(n) = 4(d_1(n) - d_3(n))$ counts ORDERED, SIGNED pairs $(x, y) \\in \\mathbb{Z}^2$ (so $(3, 4), (4, 3), (-3, 4), \\dots$ are all distinct); if a problem asks for unordered nonnegative pairs $0 \\le x \\le y$, do NOT blindly divide by $8$ when $n$ is a square or twice a square (axes $(a, 0)$ and diagonals $(a, a)$ only have $4$ symmetries, not $8$)!',
+      '$r_2(n) = 4(d_1(n) - d_3(n))$ counts ordered, signed pairs $(x, y) \\in \\mathbb{Z}^2$ (so $(3, 4), (4, 3), (-3, 4), \\dots$ are distinct). If a problem asks for unordered nonnegative pairs $0 \\le x \\le y$, do not divide by $8$ without checking whether $n$ is a square or twice a square, since axis points $(a, 0)$ and diagonal points $(a, a)$ contribute $4$ symmetries rather than $8$.',
     relations: [
       { kind: 'requires', target: '6/def-6.11' },
       { kind: 'requires', target: '6/thm-6.12' },
@@ -1028,16 +1086,16 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For every integer $n > 1$, the sum of all positive integers less than $n$ and coprime to $n$ is exactly $\\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} k = \\frac{1}{2}\\, n\\, \\varphi(n)$.',
     keyIdea:
-      'Just like Gauss’s childhood trick for $1 + 2 + \\dots + n$, pair every coprime integer $k$ with its mirror image $n - k$: because $\\gcd(k, n) = \\gcd(n - k, n)$, the coprime numbers are perfectly symmetric around $n/2$!',
+      'Pair each coprime integer $k$ with $n - k$: because $\\gcd(k, n) = \\gcd(n - k, n)$, the reduced residues below $n$ are symmetric about $n/2$.',
     whyItWorks:
-      'Write all $\\varphi(n)$ coprime numbers in increasing order, then write the exact same list backward underneath: every vertical column $(k, n - k)$ sums to $n$, so twice the sum is $n \\cdot \\varphi(n)$!',
+      'Listing all $\\varphi(n)$ coprime residues in increasing order and adding the reversed list pairs $k$ with $n - k$ in every column, so $2S = n\\,\\varphi(n)$.',
     steps: [
       {
         label: '1. Verify Mirror Symmetry k ↔ n − k',
         math: [
           '\\gcd(k, n) = \\gcd(n - k, n) \\implies \\bigl(\\gcd(k, n) = 1 \\iff \\gcd(n - k, n) = 1\\bigr)',
         ],
-        note: 'By Euclidean Reduction Invariance (Lem 1.9), subtracting $k$ from $n$ never changes the $\\gcd$ with $n$. Therefore $k$ belongs to the coprime list in $\\{1, \\dots, n - 1\\}$ if and only if $n - k$ also belongs!',
+        note: 'By Euclidean Reduction Invariance (Lem 1.9), subtracting $k$ from $n$ leaves the $\\gcd$ with $n$ unchanged. Therefore $k \\in \\{1, \\dots, n - 1\\}$ is coprime to $n$ if and only if $n - k$ is also coprime to $n$.',
         isKeyManipulation: true,
         tag: 'sym-gcd',
         chips: [{ text: '$\\gcd(k, n) = \\gcd(n - k, n)$', tone: 'blue', tag: 'sym-gcd' }],
@@ -1047,28 +1105,168 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'S = \\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} k = \\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} (n - k) \\implies 2S = \\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} n = n\\,\\varphi(n)',
         ],
-        note: 'Adding the original sum $S$ to its mirror copy cancels $k$ and $-k$ in every single term, leaving $\\varphi(n)$ identical copies of $n$. Dividing by $2$ immediately gives $S = \\frac{1}{2} n \\varphi(n)$!',
+        note: 'Adding the sum $S$ to its reversed copy cancels $k$ and $-k$ term by term, leaving $\\varphi(n)$ copies of $n$. Dividing by $2$ yields $S = \\frac{1}{2} n \\varphi(n)$.',
         isKeyManipulation: true,
         tag: 'sym-sum',
         chips: [{ text: '$2S = n\\,\\varphi(n) \\implies S = \\frac{1}{2}n\\varphi(n)$', tone: 'gold', tag: 'sym-sum' }],
       },
       {
-        label: '3. Bonus Corollary: φ(n) Is Always Even for n ≥ 3',
+        label: '3. Corollary: φ(n) Is Always Even for n ≥ 3',
         math: [
-          'k = n - k \\iff n = 2k \\implies \\gcd(k, 2k) = k > 1 \\; (n \\ge 3) \\implies \\text{no fixed points!} \\implies 2 \\mid \\varphi(n)',
+          'k = n - k \\iff n = 2k \\implies \\gcd(k, 2k) = k > 1 \\; (n \\ge 3) \\implies \\text{no fixed points} \\implies 2 \\mid \\varphi(n)',
         ],
-        note: 'Because $k$ can never equal $n - k$ when $n \\ge 3$ (the midpoint $n/2$ shares factor $n/2 > 1$ with $n$), the coprime set splits into disjoint two-element pairs $\\{k, n - k\\}$, proving $\\varphi(n)$ is ALWAYS even for $n \\ge 3$!',
+        note: 'Because $k = n - k$ would force $n = 2k$ and $\\gcd(k, 2k) = k > 1$ for $n \\ge 3$, the involution $k \\mapsto n - k$ has no fixed points, partitioning the coprime residues into disjoint pairs and proving that $\\varphi(n)$ is even for all $n \\ge 3$.',
         tag: 'sym-even',
         chips: [{ text: 'No fixed points $\\implies 2 \\mid \\varphi(n)$ ($n \\ge 3$)', tone: 'green', tag: 'sym-even' }],
       },
     ],
     takeaway:
-      'Whenever an exam asks for the sum of reduced residues below $n$ (or the average of all reduced fractions $k/n$ in $(0, 1)$), mirror-pairing $k \\leftrightarrow n - k$ solves it in two lines: the average is ALWAYS $n/2$ (or $1/2$ for fractions)!',
+      'When a problem asks for the sum of reduced residues below $n$ (or the average of all reduced fractions $k/n$ in $(0, 1)$), pairing $k \\leftrightarrow n - k$ gives the answer immediately: the average is $n/2$ (or $1/2$ for fractions).',
     pitfall:
-      'Forgetting the condition $n > 1$: at $n = 1$, $\\frac{1}{2}(1)\\varphi(1) = \\frac{1}{2}$ fails because $k = 1$ equals $n$ rather than sitting strictly below $n$!',
+      'Check the hypothesis $n > 1$: at $n = 1$, $\\frac{1}{2}(1)\\varphi(1) = \\frac{1}{2}$ fails because the sole coprime residue $k = 1$ equals $n$ rather than lying strictly below $n$.',
     relations: [
       { kind: 'requires', target: '1/lem-1.9' },
       { kind: 'requires', target: '5/def-5.6' },
+    ],
+  },
+  {
+    id: 'thm-6.19',
+    chapter: 6,
+    badge: 'Thm 6.19',
+    title: "Euler's Odd Perfect Number Structure Theorem",
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'Burton Thm 11.7 · 104 NT Thm 1.52',
+    statement:
+      'If $n$ is an odd perfect number (that is, $n$ is odd and $\\sigma(n) = 2n$), then $n$ must have the canonical form $n = p^\\alpha m^2$, where $p$ is a prime not dividing $m$ (called Euler’s special prime) and both $p \\equiv 1 \\pmod{4}$ and $\\alpha \\equiv 1 \\pmod{4}$.',
+    keyIdea:
+      'Compute the exact $2$-adic valuation $v_2(\\sigma(n)) = v_2(2n) = 1$: since $\\sigma(q^e)$ is odd iff $e$ is even, exactly one prime-power factor $p^\\alpha \\parallel n$ has an odd exponent (with $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$), and reducing $\\sigma(p^\\alpha)$ modulo $4$ rules out both $p \\equiv 3 \\pmod{4}$ and $\\alpha \\equiv 3 \\pmod{4}$.',
+    whyItWorks:
+      'For an odd perfect number, $\\sigma(n) = 2n$ is divisible by $2$ but not by $4$. That single factor of $2$ must come from exactly one prime-power factor $\\sigma(p^\\alpha)$, forcing every other prime exponent to be even ($m^2$) and pinning both $p$ and $\\alpha$ to $1 \\pmod{4}$ so that $4$ does not divide $\\sigma(p^\\alpha)$.',
+    steps: [
+      {
+        label: '1. Pin the 2-Adic Valuation v₂(σ(n)) = 1',
+        math: [
+          'n = \\prod_{i=1}^r q_i^{e_i} \\text{ odd}, \\quad \\sigma(n) = 2n \\implies v_2(\\sigma(n)) = v_2(2n) = 1',
+          '\\sum_{i=1}^r v_2\\bigl(\\sigma(q_i^{e_i})\\bigr) = 1 \\implies \\exists!\\, p^\\alpha \\parallel n:\\; v_2(\\sigma(p^\\alpha)) = 1,\\; \\forall q_j \\ne p:\\; v_2(\\sigma(q_j^{e_j})) = 0',
+        ],
+        note: 'Because $n$ is odd, $2n$ has exact $2$-adic valuation $1$. By multiplicativity of $\\sigma$ (Thm 6.2), $v_2(\\sigma(n))$ sums $v_2(\\sigma(q_i^{e_i}))$ across all prime powers $q_i^{e_i} \\parallel n$, so exactly one factor $p^\\alpha$ satisfies $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$ while every other factor has $\\sigma(q_j^{e_j})$ odd.',
+        isKeyManipulation: true,
+        tag: 'v2-lock',
+        chips: [{ text: '$v_2(\\sigma(n)) = 1$', tone: 'blue', tag: 'v2-lock' }],
+      },
+      {
+        label: '2. Parity of σ(q^e) Forces n = p^α m²',
+        math: [
+          'q \\text{ odd} \\implies \\sigma(q^e) = 1 + q + q^2 + \\cdots + q^e \\equiv e + 1 \\pmod{2}',
+          '\\sigma(q_j^{e_j}) \\text{ odd} \\iff 2 \\mid e_j, \\qquad \\sigma(p^\\alpha) \\text{ even} \\iff 2 \\nmid \\alpha \\implies n = p^\\alpha m^2 \\; (p \\nmid m)',
+        ],
+        note: 'Every term $q^t$ of $\\sigma(q^e)$ is odd when $q$ is odd, so $\\sigma(q^e)$ has the parity of its term count $e + 1$. Hence every prime $q_j \\ne p$ appears to an even exponent $e_j$, forming a square $m^2$ coprime to $p$, while the lone special prime $p$ carries an odd exponent $\\alpha$.',
+        isKeyManipulation: true,
+        tag: 'odd-exp',
+        chips: [{ text: '$n = p^\\alpha m^2$ ($\\alpha$ odd)', tone: 'green', tag: 'odd-exp' }],
+      },
+      {
+        label: '3. Rule Out p ≡ 3 (mod 4) via (1 + p) Factorization',
+        math: [
+          '\\alpha = 2t + 1 \\implies \\sigma(p^\\alpha) = (1 + p)\\bigl(1 + p^2 + p^4 + \\cdots + p^{2t}\\bigr)',
+          'p \\equiv 3 \\pmod{4} \\implies 4 \\mid (1 + p) \\mid \\sigma(p^\\alpha) \\implies v_2(\\sigma(p^\\alpha)) \\ge 2 \\; (\\text{contradiction}) \\implies p \\equiv 1 \\pmod{4}',
+        ],
+        note: 'Because $\\alpha = 2t + 1$ is odd, grouping consecutive pairs of terms factors $(1 + p)$ out of $\\sigma(p^\\alpha)$. If $p \\equiv 3 \\pmod{4}$, then $4 \\mid (1 + p)$ implies $4 \\mid \\sigma(p^\\alpha)$, contradicting $v_2(\\sigma(p^\\alpha)) = 1$ from Step 1. Since $p$ is odd, $p \\equiv 1 \\pmod{4}$.',
+        tag: 'p-mod4',
+        chips: [{ text: '$p \\equiv 1 \\pmod{4}$', tone: 'gold', tag: 'p-mod4' }],
+      },
+      {
+        label: '4. Rule Out α ≡ 3 (mod 4) Modulo 4',
+        math: [
+          'p \\equiv 1 \\pmod{4} \\implies \\sigma(p^\\alpha) = \\sum_{j=0}^\\alpha p^j \\equiv \\sum_{j=0}^\\alpha 1 = \\alpha + 1 \\pmod{4}',
+          '\\sigma(p^\\alpha) \\equiv 2 \\pmod{4} \\implies \\alpha + 1 \\equiv 2 \\pmod{4} \\implies \\alpha \\equiv 1 \\pmod{4}',
+        ],
+        note: 'With $p \\equiv 1 \\pmod{4}$ established, every power $p^j$ is $1 \\pmod{4}$, so $\\sigma(p^\\alpha) \\equiv \\alpha + 1 \\pmod{4}$. Since Step 1 pinned $v_2(\\sigma(p^\\alpha)) = 1$ (equivalently $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$), we obtain $\\alpha + 1 \\equiv 2 \\pmod{4}$, forcing $\\alpha \\equiv 1 \\pmod{4}$ (and hence $n = p^\\alpha m^2 \\equiv 1 \\pmod{4}$).',
+        tag: 'alpha-mod4',
+        chips: [{ text: '$p \\equiv \\alpha \\equiv 1 \\pmod{4}$', tone: 'violet', tag: 'alpha-mod4' }],
+      },
+    ],
+    takeaway:
+      'Tracking $v_2(\\sigma(n)) = 1$ shows in four steps that any odd perfect number has the form $n = p^\\alpha m^2$ with $p \\equiv \\alpha \\equiv 1 \\pmod{4}$ (so $n \\equiv 1 \\pmod{4}$). The same $2$-adic valuation count on $\\sigma(q^e)$ applies to many equations of the form $\\sigma(n) = 2k$.',
+    pitfall:
+      'Euler’s theorem gives a necessary condition for odd perfect numbers, not a proof that any exist (the existence of odd perfect numbers remains open, and any example must exceed $10^{1500}$). Also note that $p \\equiv \\alpha \\equiv 1 \\pmod{4}$ applies only to the special prime $p$, not to primes dividing $m$.',
+    relations: [
+      { kind: 'requires', target: '6/thm-6.2' },
+      { kind: 'requires', target: '6/def-6.4' },
+    ],
+  },
+  {
+    id: 'thm-6.20',
+    chapter: 6,
+    badge: 'Thm 6.20',
+    title: "Mersenne & Fermat Prime Divisor Restrictions and Pepin's Test",
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'Burton Thm 11.5–11.6, 11.8, 11.10–11.11 · 104 NT Thm 1.50',
+    statement:
+      '(1) **Mersenne Divisor Restrictions**: If $p$ is an odd prime, every prime divisor $q \\mid M_p = 2^p - 1$ satisfies $q \\equiv 1 \\pmod{2p}$ and $q \\equiv \\pm 1 \\pmod{8}$. (2) **Fermat Divisor Restriction (Euler–Lucas)**: For every integer $n \\ge 2$, every prime divisor $p \\mid F_n = 2^{2^n} + 1$ satisfies $p \\equiv 1 \\pmod{2^{n+2}}$. (3) **Pepin’s Primality Test (1877)**: For every integer $n \\ge 1$, the Fermat number $F_n = 2^{2^n} + 1$ is prime if and only if $3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$.',
+    keyIdea:
+      'Pinning the exact multiplicative order of $2$ modulo any prime divisor gives $2p \\mid (q - 1)$ for $M_p$ and $2^{n+1} \\mid (p - 1)$ for $F_n$, while making $2$ a square modulo the divisor sharpens both by an extra factor of $2$; Pepin’s test then combines Proth-style order forcing ($\\Leftarrow$) with Quadratic Reciprocity for $3$ modulo $F_n \\equiv 5 \\pmod{12}$ ($\\Rightarrow$).',
+    whyItWorks:
+      'Powers of $2$ have tightly constrained multiplicative orders modulo prime factors of $2^p - 1$ or $2^{2^n} + 1$, severely limiting trial-division candidates (which makes finding $641 \\mid F_5$ straightforward). For Fermat numbers $F_n$ ($n \\ge 1$), $F_n - 1 = 2^{2^n}$ is a pure power of $2$ and $3$ is always a quadratic nonresidue when $F_n$ is prime, turning Euler’s Criterion into an exact primality test.',
+    steps: [
+      {
+        label: '1. Mersenne Divisor Constraints: q ≡ 1 (mod 2p) and q ≡ ±1 (mod 8)',
+        math: [
+          'q \\mid (2^p - 1) \\implies \\operatorname{ord}_q(2) = p \\mid (q - 1) \\text{ and } 2 \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2p}',
+          '\\bigl(2^{(p+1)/2}\\bigr)^2 = 2 \\cdot 2^p \\equiv 2 \\pmod{q} \\implies \\left(\\frac{2}{q}\\right) = 1 \\implies q \\equiv \\pm 1 \\pmod{8}',
+        ],
+        note: 'Because $p$ is an odd prime and $2 \\not\\equiv 1 \\pmod{q}$, $2^p \\equiv 1 \\pmod{q}$ fixes $\\operatorname{ord}_q(2) = p$, forcing $2p \\mid (q - 1)$ via FLT (Thm 5.1) and oddness of $q$. Moreover $(p + 1)/2 \\in \\mathbb{Z}$ exhibits $2$ as a square modulo $q$, forcing $q \\equiv \\pm 1 \\pmod{8}$ (see Lem 6.6).',
+        tag: 'mers-lock',
+        chips: [{ text: '$q \\equiv 1 \\pmod{2p},\\; \\pm 1 \\pmod{8}$', tone: 'blue', tag: 'mers-lock' }],
+      },
+      {
+        label: '2. Fermat Divisor Constraint: p ≡ 1 (mod 2^(n+2)) and Euler’s 641 | F₅',
+        math: [
+          'p \\mid F_n \\implies 2^{2^n} \\equiv -1 \\pmod{p} \\implies \\operatorname{ord}_p(2) = 2^{n+1} \\mid (p - 1) \\xrightarrow{n \\ge 2} 8 \\mid (p - 1) \\implies 2^{(p-1)/2} \\equiv 1 \\pmod{p} \\implies 2^{n+2} \\mid (p - 1)',
+          'n = 5:\\; 641 = 5 \\cdot 2^7 + 1 = 5^4 + 2^4 \\implies 5^4 \\cdot 2^{28} \\equiv (-1)^4 = 1 \\implies -2^{32} \\equiv 1 \\pmod{641} \\implies 641 \\mid F_5',
+        ],
+        note: 'For $n \\ge 2$, $\\operatorname{ord}_p(2) = 2^{n+1} \\ge 8$ gives $p \\equiv 1 \\pmod{8}$, so $2$ is a quadratic residue mod $p$ and Euler’s Criterion forces $2^{n+1} \\mid (p - 1)/2$, hence $p \\equiv 1 \\pmod{2^{n+2}}$ (Thm 6.7). For $F_5$ ($2^7 = 128$), candidates $k \\cdot 128 + 1$ skip composites $k = 1, 3, 4$ and $257 = F_3$ (coprime to $F_5$), reaching $k = 5 \\implies 641$, which divides $F_5$.',
+        isKeyManipulation: true,
+        tag: 'fermat-641',
+        chips: [
+          { text: '$p \\equiv 1 \\pmod{2^{n+2}}$ ($n \\ge 2$)', tone: 'gold', tag: 'fermat-641' },
+          { text: '$641 = 5 \\cdot 2^7 + 1 \\mid F_5$', tone: 'green', tag: 'fermat-641' },
+        ],
+      },
+      {
+        label: '3. Pepin’s Test Sufficiency (⇐): Order 2^(2^n) Forces Fₙ Prime',
+        math: [
+          '3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n},\\; p \\mid F_n \\implies 3^{2^{2^n - 1}} \\equiv -1 \\not\\equiv 1 \\pmod{p} \\text{ and } 3^{2^{2^n}} \\equiv 1 \\pmod{p}',
+          '\\implies \\operatorname{ord}_p(3) = 2^{2^n} = F_n - 1 \\mid (p - 1) \\implies p \\ge F_n \\implies F_n = p \\text{ is prime}',
+        ],
+        note: 'Suppose $3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$ and let $p$ be any prime divisor of $F_n$. Because $F_n - 1 = 2^{2^n}$ is a pure power of $2$, $3^{(F_n - 1)/2} \\equiv -1 \\not\\equiv 1 \\pmod{p}$ and $3^{F_n - 1} \\equiv 1 \\pmod{p}$ fix $\\operatorname{ord}_p(3) = 2^{2^n} = F_n - 1$. By Fermat’s Little Theorem, $(F_n - 1) \\mid (p - 1)$, forcing $p \\ge F_n$ and hence $F_n$ prime.',
+        isKeyManipulation: true,
+        tag: 'pepin-suff',
+        chips: [{ text: '$\\operatorname{ord}_p(3) = F_n - 1 \\implies F_n$ prime', tone: 'violet', tag: 'pepin-suff' }],
+      },
+      {
+        label: '4. Pepin’s Test Necessity (⇒): Quadratic Reciprocity Gives (3 / Fₙ) = −1',
+        math: [
+          'n \\ge 1 \\implies F_n = 2^{2^n} + 1 \\equiv 1 \\pmod{4}, \\qquad 2^{2^n} = 4^{2^{n-1}} \\equiv 1 \\pmod{3} \\implies F_n \\equiv 2 \\pmod{3}',
+          'F_n \\text{ prime} \\implies 3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) = \\left(\\frac{F_n}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1 \\pmod{F_n}',
+        ],
+        note: 'Conversely, when $F_n$ ($n \\ge 1$) is prime, $4 \\mid 2^{2^n}$ gives $F_n \\equiv 1 \\pmod{4}$ and $2^{2^n} = (2^2)^{2^{n-1}} \\equiv 1 \\pmod{3}$ gives $F_n \\equiv 2 \\pmod{3}$. By Quadratic Reciprocity (Thm 9.14) and Euler’s Criterion (Thm 9.12), $3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) = \\left(\\frac{F_n}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1 \\pmod{F_n}$.',
+        tag: 'pepin-nec',
+        chips: [{ text: '$F_n$ prime $\\iff 3^{(F_n-1)/2} \\equiv -1 \\pmod{F_n}$', tone: 'green', tag: 'pepin-nec' }],
+      },
+    ],
+    takeaway:
+      'Use $q \\equiv 1 \\pmod{2p}$ with $q \\equiv \\pm 1 \\pmod{8}$ to test factors of Mersenne numbers, $p \\equiv 1 \\pmod{2^{n+2}}$ to search for Fermat factors (such as $641 = 5 \\cdot 2^7 + 1$), and Pepin’s congruence $3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$ to test Fermat primality via $2^n - 1$ squarings.',
+    pitfall:
+      'Do not apply Pepin’s test at $n = 0$ ($F_0 = 3$ is prime yet $3^{(3 - 1)/2} = 3 \\equiv 0 \\not\\equiv -1 \\pmod{3}$ because $3 \\mid F_0$). Also check the index bounds: $p \\equiv 1 \\pmod{2^{n+2}}$ requires $n \\ge 2$, and $q \\equiv \\pm 1 \\pmod{8}$ for $M_p$ requires $p$ odd.',
+    relations: [
+      { kind: 'requires', target: '6/lem-6.6' },
+      { kind: 'requires', target: '6/thm-6.7' },
+      { kind: 'requires', target: '5/thm-5.1' },
     ],
   },
 ];

@@ -335,18 +335,18 @@ test('full repository curriculum passes Stage 1E schema validation with exact re
   assert.equal(report.schemaVersion, CURRICULUM_SCHEMA_VERSION);
   assert.deepEqual(report.issues, []);
   assert.equal(report.audit.ok, true);
-  assert.equal(report.counts.items, 531);
+  assert.equal(report.counts.items, 550);
   assert.equal(report.counts.liveItems, 56);
-  assert.equal(report.counts.algebraicItems, 475);
+  assert.equal(report.counts.algebraicItems, 494);
   assert.equal(report.counts.renderers, 56);
-  assert.equal(report.counts.typedRelations, 996);
+  assert.equal(report.counts.typedRelations, 1049);
   assert.deepEqual(report.counts.typedRelationsByKind, {
-    requires: 749,
+    requires: 783,
     appliesTo: 47,
-    motivates: 180,
-    generalizes: 12,
-    alternativeOf: 4,
-    commonlyConfusedWith: 4,
+    motivates: 194,
+    generalizes: 15,
+    alternativeOf: 5,
+    commonlyConfusedWith: 5,
   });
   assert.equal(report.audit.counts.conceptDefinitions, CONCEPT_TAXONOMY.length);
   assert.equal(report.audit.counts.conceptStarterTargets >= 40, true);

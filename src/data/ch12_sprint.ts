@@ -86,7 +86,7 @@ export const CH12_SPRINT_WEEKS: SprintWeekPlan[] = [
     title: 'ℤ[X], Diophantine 6-Play & Timed Mocks',
     pyqQuota: '37 PYQs + Mocks',
     focus:
-      'Synthesize $(a - b) \\mid (P(a) - P(b))$, Rational Root, Eisenstein, algebraic integers, Pythagorean triples, descent, Vieta jumping, Pell, blind 36-trigger drills, and full 2-hour mocks.',
+      'Synthesize $(a - b) \\mid (P(a) - P(b))$, Rational Root, Eisenstein, algebraic integers, Pythagorean triples, descent, Vieta jumping, Pell, blind 42-trigger drills, and full 2-hour mocks.',
     liveTargets: [
       { label: 'Ch.10 Finite Diff', chapter: 10, targetId: 'thm-10.11' },
       { label: 'Ch.11 Vieta Jumping', chapter: 11, targetId: 'thm-11.11' },

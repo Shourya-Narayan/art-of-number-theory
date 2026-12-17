@@ -28,11 +28,13 @@ test('every published pair and changed recommendation is accounted for by the fi
   const report = compareMigrationAgainstBaseline();
   assert.ok(report.ok, formatMigrationComparisonReport(report));
   assert.equal(report.baselineCommit, 'a93b6fe');
-  assert.equal(report.migratedItemCount, 531);
+  assert.equal(report.migratedItemCount, 550);
+  assert.equal(report.addedItemCount, 19);
   assert.equal(report.totalBaselinePairCount, 995);
-  assert.equal(report.totalCandidatePairCount, 749);
+  assert.equal(report.totalCandidatePairCount, 783);
   assert.equal(report.preservedOwnedPairCount, 749);
-  assert.equal(report.discoveryCount, 247);
+  assert.equal(report.addedPrerequisiteCount, 34);
+  assert.equal(report.discoveryCount, 266);
   const changes = Object.values(report.reclassifications);
   assert.equal(changes.length, 246);
   const owners = Array<number>(12).fill(0);
@@ -48,6 +50,7 @@ test('every published pair and changed recommendation is accounted for by the fi
 
   assert.equal(Object.keys(publishedPractice).length, 187);
   assert.equal(report.practiceRecommendationDiffs.length, 9);
+  assert.equal(report.addedPracticeRecommendationDiffs.length, 4);
   for (const change of report.practiceRecommendationDiffs) {
     assert.equal(change.after, reviewedPractice[change.itemId]);
     assert.ok(change.previousEdge && report.reclassifications[change.previousEdge]);
@@ -140,7 +143,7 @@ test('every public neighborhood matches the authored directions and both input o
     }
     assert.equal(routes.size, 0, id);
   }
-  assert.equal(optionalOnly, 38);
+  assert.equal(optionalOnly, 40);
   assert.equal(isolated.length, 5);
   assert.ok(isolated.every(id => id.startsWith('12/')));
 });

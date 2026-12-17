@@ -5,68 +5,136 @@ export const CH08_BRIDGES: ProofItemData[] = [
     id: 'bridge-8.0',
     chapter: 8,
     badge: 'Bridge 8.0',
-    title: 'Intuition for p-adic Valuations vₚ(n) & When LTE Fires',
+    title: 'Intuition for p-adic Valuations vₚ(n) and LTE Conditions',
     kind: 'Bridge',
     stage: 'Thm',
     mode: 'algebraic',
     priority: 'essential',
     source: 'Foundation Bridge · Before Def 8.1 & Thm 8.9',
     statement:
-      'The **$p$-adic valuation** $v_p(n)$ simply asks: “How many times can I divide $n$ cleanly by prime $p$ before $p$ stops dividing it?” Treating $v_p$ as a prime-counting microscope turns divisibility problems into elementary addition, and **Lifting the Exponent (LTE)** tells you the exact height of $v_p(x^n \\mp y^n)$ in one line, provided you verify its 3 entry conditions!',
+      'For a prime $p$, the **$p$-adic valuation** $v_p(n)$ is the exponent of $p$ in the prime factorization of $n$, i.e., the number of times $p$ divides $n$. Treating $v_p$ as an additive exponent turns divisibility into inequalities, and **Lifting the Exponent (LTE)** computes $v_p(x^n \\mp y^n)$ directly once its three hypotheses are checked.',
     keyIdea:
-      '$v_p$ converts multiplication into addition ($v_p(ab) = v_p(a) + v_p(b)$) and obeys the **Unique Minimum Rule**: when adding two numbers with DIFFERENT $v_p$ heights, the SMALLER height ALWAYS wins ($v_p(a + b) = \\min(v_p(a), v_p(b))$)!',
+      'The valuation $v_p$ turns multiplication into addition ($v_p(ab) = v_p(a) + v_p(b)$) and obeys the Unique Minimum Principle: when two summands have unequal $p$-adic valuations, the smaller valuation determines the valuation of the sum, $v_p(a + b) = \\min(v_p(a), v_p(b))$.',
     whyItWorks:
-      'Think of $v_p(n)$ as the number of trailing zeros of $n$ written in base $p$. If you add a number ending in $2$ zeros ($\\dots 500$) and a number ending in $5$ zeros ($\\dots 700000$), their sum MUST end in exactly $2$ zeros: no carrying can ever create a third zero unless BOTH numbers tied at $2$ zeros!',
+      'In base $p$, $v_p(n)$ is the number of trailing zeros of $n$. Adding a number with $2$ trailing zeros to one with $5$ trailing zeros yields a sum with $2$ trailing zeros; extra trailing zeros can arise only when two terms tie at the minimum valuation.',
     steps: [
       {
-        label: '1. Trailing Zeros in Base p',
+        label: '1. Trailing zeros in base p and extension to Q',
         math: [
           'v_2(72) = v_2(2^3 \\cdot 9) = 3, \\qquad v_3(72) = 2, \\qquad v_5(72) = 0, \\qquad v_p\\!\\left(\\frac{a}{b}\\right) = v_p(a) - v_p(b)',
         ],
-        note: 'Extending $v_p$ to rational fractions by subtraction ($v_p(a/b) = v_p(a) - v_p(b)$) gives a sharp integrality test: a fraction $q$ is an integer if and only if $v_p(q) \\ge 0$ for EVERY prime $p$!',
+        note: 'Extending $v_p$ to rational numbers by $v_p(a/b) = v_p(a) - v_p(b)$ gives a prime-by-prime integrality criterion: a rational number $q$ is an integer if and only if $v_p(q) \\ge 0$ for every prime $p$.',
         tag: 'b80-rat',
         chips: [{ text: '$q \\in \\mathbb{Z} \\iff \\forall p,\\; v_p(q) \\ge 0$', tone: 'blue', tag: 'b80-rat' }],
       },
       {
-        label: '2. Unique Minimum Principle: Why One Small Term Controls a Sum',
+        label: '2. Unique Minimum Principle: why a single lowest valuation dominates',
         math: [
-          'v_p(a) < v_p(b) \\implies v_p(a + b) = v_p(a) \\qquad (\\text{pull out } p^{v_p(a)} \\text{ to see } u + p^{\\ge 1}w \\not\\equiv 0 \\pmod{p})',
+          'v_p(a) < v_p(b) \\implies v_p(a + b) = v_p(a) \\qquad (\\text{factor out } p^{v_p(a)} \\text{ to get } u + p^{\\ge 1}w \\not\\equiv 0 \\pmod{p})',
         ],
-        note: 'Factor out the smaller power $p^k$: the first term leaves a unit $u$ ($p \\nmid u$), while every higher term still carries at least one factor of $p$, so their sum is $u \\not\\equiv 0 \\pmod{p}$! That is why $1 + 1/2 + \\dots + 1/n$ is NEVER an integer for $n \\ge 2$!',
+        note: 'Factoring out $p^k$ where $k = v_p(a) < v_p(b)$ leaves a unit $u$ ($p \\nmid u$) plus a multiple of $p$, so the quotient is not divisible by $p$. For instance, among $\\{1, 2, \\dots, n\\}$ ($n \\ge 2$) the largest power of $2$ appears once, so $1 + 1/2 + \\dots + 1/n$ has negative $2$-adic valuation and cannot be an integer.',
         isKeyManipulation: true,
         tag: 'b80-min',
-        chips: [{ text: 'Unique minimum beats all higher terms!', tone: 'gold', tag: 'b80-min' }],
+        chips: [{ text: 'Unique minimum determines $v_p$ of the sum', tone: 'gold', tag: 'b80-min' }],
       },
       {
-        label: '3. The 3-Point Pre-Flight Checklist Before Firing LTE',
+        label: '3. Three hypotheses to verify before applying LTE',
         math: [
-          '\\text{(1) } p \\mid (x - y), \\qquad \\text{(2) } p \\nmid x \\text{ and } p \\nmid y, \\qquad \\text{(3) Check } p \\text{ odd vs. } p = 2',
+          '\\text{(1) } p \\mid (x - y), \\qquad \\text{(2) } p \\nmid x \\text{ and } p \\nmid y, \\qquad \\text{(3) } p \\text{ odd vs. } p = 2',
         ],
-        note: 'Every LTE disaster comes from skipping one of these three checks! For odd $p$: $v_p(x^n - y^n) = v_p(x - y) + v_p(n)$, and for sums $x^n + y^n$ you ALSO need $n$ ODD and $p \\mid (x + y)$.',
+        note: 'Check all three hypotheses before citing LTE. For an odd prime $p$, $v_p(x^n - y^n) = v_p(x - y) + v_p(n)$ whenever $p \\mid (x - y)$ and $p \\nmid x, y$; for sums $x^n + y^n$, you also need $n$ odd and $p \\mid (x + y)$.',
         isKeyManipulation: true,
         tag: 'b80-lte',
-        chips: [{ text: 'Check $p \\mid (x - y)$, $p \\nmid x, y$, $p$ odd?', tone: 'violet', tag: 'b80-lte' }],
+        chips: [{ text: 'Check $p \\mid (x - y)$, $p \\nmid x, y$, and $p$ odd', tone: 'violet', tag: 'b80-lte' }],
       },
       {
-        label: '4. The Famous p = 2 Exception (Never Forget −1!)',
+        label: '4. The p = 2 case and the −1 adjustment',
         math: [
           'x, y \\text{ odd, } n \\text{ even} \\implies v_2(x^n - y^n) = v_2(x - y) + v_2(x + y) + v_2(n) - 1',
         ],
-        note: 'Why is $p = 2$ special? Because $x^2 - y^2 = (x - y)(x + y)$ brings BOTH $(x - y)$ and $(x + y)$ into the ring at once! Only when $4 \\mid (x - y)$ does the simpler formula $v_2(x - y) + v_2(n)$ work verbatim for even $n$.',
+        note: 'For $p = 2$ and even $n$, factoring $x^2 - y^2 = (x - y)(x + y)$ brings $x + y$ into play at the first doubling step. The simpler formula $v_2(x - y) + v_2(n)$ holds for even $n$ only under the stronger condition $4 \\mid (x - y)$, where $v_2(x + y) = 1$.',
         tag: 'b80-p2',
-        chips: [{ text: '$p = 2$ even $n$: add $v_2(x+y) - 1$', tone: 'green', tag: 'b80-p2' }],
+        chips: [{ text: '$p = 2$, even $n$: include $v_2(x+y) - 1$', tone: 'green', tag: 'b80-p2' }],
       },
     ],
     takeaway:
-      'Use $v_p$ to turn divisibility into addition, the Unique Minimum Principle to prove non-integrality or peel smallest powers, and always run the 3-point checklist before firing LTE.',
+      'Use $v_p$ to convert divisibility into addition, the Unique Minimum Principle to isolate a dominant prime power in a sum, and the three LTE checks before lifting exponents.',
     pitfall:
-      'Applying odd-prime LTE to $v_2(3^2 - 1^2)$ (gives $1 + 1 = 2$, WRONG; the true value is $v_2(8) = 3$!), or applying sum-LTE $v_p(x^n + y^n)$ when $n$ is EVEN!',
+      'Applying odd-prime LTE to $v_2(3^2 - 1^2)$ (giving $1 + 1 = 2$ instead of the true value $v_2(8) = 3$), or applying sum-LTE to $v_p(x^n + y^n)$ when $n$ is even.',
     relations: [
       { kind: 'motivates', target: '8/def-8.1' },
       { kind: 'motivates', target: '8/lem-8.4' },
       { kind: 'motivates', target: '8/thm-8.10' },
       { kind: 'motivates', target: '8/thm-8.5' },
       { kind: 'motivates', target: '8/thm-8.9' },
+    ],
+  },
+  {
+    id: 'bridge-8.1',
+    chapter: 8,
+    badge: 'Bridge 8.1',
+    title: 'Base-p Carries, Digit Sums, and Why p = 2 Differs in LTE',
+    kind: 'Bridge',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    source: 'Foundation Bridge · Before Thm 8.5, Thm 8.6 & Thm 8.10',
+    statement:
+      'Two observations tie Chapter 8 together: (1) each carry when adding $a + b$ in base $p$ decreases the digit sum by $p - 1$, connecting Legendre’s formula $v_p(n!) = \\frac{n - S_p(n)}{p - 1}$ directly to Kummer’s carry count $v_p\\!\\binom{a + b}{a} = \\frac{S_p(a) + S_p(b) - S_p(a + b)}{p - 1}$; and (2) $p = 2$ needs separate care in LTE because $(x^2 - y^2)/(x - y) = x + y$ can be divisible by $4$ when $x \\equiv -y \\pmod{4}$.',
+    keyIdea:
+      'Every base-$p$ carry replaces $p$ units in digit $i$ by $1$ unit in digit $i + 1$ (a net drop of $p - 1$ in $S_p$), while in LTE odd primes satisfy $(x^p - y^p)/(x - y) \\equiv p x^{p-1} \\pmod{p^2}$ because $p - 1 \\ge 2$, whereas at $p = 2$ we have $p - 1 = 1$.',
+    whyItWorks:
+      'In base $p$, carrying $1$ from column $i$ to column $i + 1$ subtracts $p$ from column $i$ and adds $1$ to column $i + 1$, lowering the sum of digits by $p - 1$. In $(y + d)^p - y^p = p y^{p-1} d + \\dots + d^p$ with $p \\mid d$, odd $p$ forces $v_p(d^p) \\ge p \\cdot v_p(d) > v_p(d) + 1$, whereas for $p = 2$ and $v_2(d) = 1$, the two terms $2yd$ and $d^2$ tie at $2$-adic valuation $2$.',
+    steps: [
+      {
+        label: '1. Why each base-p carry reduces the digit sum by p − 1',
+        math: [
+          'a_i + b_i + c_{i-1} = s_i + p\\,c_i \\quad (c_i \\in \\{0, 1\\}) \\implies S_p(a) + S_p(b) - S_p(a + b) = (p - 1)\\sum_{i \\ge 0} c_i',
+        ],
+        note: 'When column $i$ overflows ($c_i = 1$), we subtract $p$ from column $i$ and add $1$ to column $i + 1$, decreasing the sum of digits by $p - 1$. Summing the column equations over all $i \\ge 0$ shows the number of carries equals $\\frac{S_p(a) + S_p(b) - S_p(a + b)}{p - 1}$.',
+        isKeyManipulation: true,
+        tag: 'b81-carry',
+        chips: [{ text: '1 base-$p$ carry $\\iff$ digit sum drops by $p - 1$', tone: 'blue', tag: 'b81-carry' }],
+      },
+      {
+        label: '2. Deriving Kummer’s theorem from Legendre’s digit formula',
+        math: [
+          'v_p(n!) = \\frac{n - S_p(n)}{p - 1} \\implies v_p\\!\\binom{a + b}{a} = v_p((a + b)!) - v_p(a!) - v_p(b!) = \\frac{S_p(a) + S_p(b) - S_p(a + b)}{p - 1}',
+        ],
+        note: 'Substituting Legendre’s base-$p$ formula (Thm 8.5) into $\\binom{a + b}{a} = \\frac{(a + b)!}{a!\\,b!}$ cancels $(a + b) - a - b = 0$. The surviving expression is $\\frac{S_p(a) + S_p(b) - S_p(a + b)}{p - 1}$, which Step 1 identified as the carry count in $a + b$ in base $p$ (Thm 8.6).',
+        isKeyManipulation: true,
+        tag: 'b81-kummer',
+        chips: [{ text: '$v_p\\binom{a+b}{a} = \\#$ base-$p$ carries in $a + b$', tone: 'green', tag: 'b81-kummer' }],
+      },
+      {
+        label: '3. Why odd primes give exact valuation 1 for (xᵖ − yᵖ)/(x − y)',
+        math: [
+          'p \\ge 3,\\; x = y + d \\; (p \\mid d): \\qquad \\frac{x^p - y^p}{x - y} = p y^{p-1} + \\sum_{j=2}^{p-1} \\binom{p}{j} y^{p-j} d^{j-1} + d^{p-1} \\equiv p x^{p-1} \\pmod{p^2}',
+        ],
+        note: 'For an odd prime $p \\ge 3$, every middle term $2 \\le j \\le p - 1$ is divisible by $p \\cdot p = p^2$ (from $\\binom{p}{j}$ and $d^{j-1}$), and the last term $d^{p-1}$ is divisible by $p^2$ because $p - 1 \\ge 2$. Thus $\\frac{x^p - y^p}{x - y} \\equiv p x^{p-1} \\pmod{p^2}$, giving $v_p = 1$.',
+        tag: 'b81-odd',
+        chips: [{ text: 'Odd $p$: $v_p((x^p - y^p)/(x - y)) = 1$', tone: 'violet', tag: 'b81-odd' }],
+      },
+      {
+        label: '4. Why p = 2 behaves differently and how 4 | (x − y) restores the lift',
+        math: [
+          'p = 2:\\; \\frac{x^2 - y^2}{x - y} = x + y \\;\\; \\bigl(x \\equiv -y \\pmod{4} \\implies v_2(x + y) \\ge 2\\bigr)',
+          '4 \\mid (x - y) \\implies v_2(x + y) = 1; \\qquad \\text{even } n:\\; v_2(x^n - y^n) = v_2(x - y) + v_2(x + y) + v_2(n) - 1',
+        ],
+        note: 'At $p = 2$, $p - 1 = 1$, so $d^{p-1} = d$ need not be divisible by $4$: when $x \\equiv -y \\pmod{4}$ (such as $x = 3, y = 1$), $v_2(x + y) \\ge 2$, raising $v_2(3^2 - 1^2)$ to $3$ rather than $2$. Assuming $4 \\mid (x - y)$ forces $v_2(x + y) = 1$, while for general even $n$ the term $v_2(x + y) - 1$ accounts for the extra factor.',
+        isKeyManipulation: true,
+        tag: 'b81-sad2',
+        chips: [{ text: '$p = 2$: check $4 \\mid (x - y)$ or add $v_2(x + y) - 1$', tone: 'gold', tag: 'b81-sad2' }],
+      },
+    ],
+    takeaway:
+      'Base-$p$ carries link Legendre’s formula directly to Kummer’s theorem via the $(p - 1)$ digit-sum drop, and $p = 2$ requires separate handling in LTE solely because $p - 1 = 1$ does not force $p^2 \\mid d^{p-1}$.',
+    pitfall:
+      'Counting carries in $N + k$ instead of $k + (N - k)$ for $v_p\\!\\binom{N}{k}$, or assuming $v_2((x^2 - y^2)/(x - y)) = 1$ for odd $x, y$ without checking $4 \\mid (x - y)$ (at $x = 3, y = 1$, $(3^2 - 1^2)/(3 - 1) = 4$ has $v_2 = 2$).',
+    relations: [
+      { kind: 'motivates', target: '8/thm-8.5' },
+      { kind: 'motivates', target: '8/thm-8.6' },
+      { kind: 'motivates', target: '8/thm-8.10' },
     ],
   },
 ];

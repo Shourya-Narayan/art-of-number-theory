@@ -529,3 +529,117 @@ export const reviewedPractice: Readonly<Record<ContentId, ContentId>> = {
   '10/thm-10.16': '10/we-10.24',
   '11/thm-11.9': '11/we-11.16',
 };
+
+export type ReviewedPrerequisite = readonly [
+  dependent: ContentId,
+  prerequisite: ContentId,
+  reason: string,
+];
+
+/**
+ * Post-Stage-1A additive curriculum items (2 missing Bridges + 17 classical/Olympiad theorems).
+ * Every published Stage 1A item, alias, storage key, exam link, and practice suggestion stays intact.
+ */
+export const addedCurriculumItems: readonly ContentId[] = [
+  '2/thm-2.17',
+  '2/thm-2.18',
+  '3/thm-3.15',
+  '5/thm-5.19',
+  '5/thm-5.20',
+  '6/thm-6.19',
+  '6/thm-6.20',
+  '7/bridge-7.1',
+  '8/bridge-8.1',
+  '9/thm-9.21',
+  '9/thm-9.22',
+  '9/thm-9.23',
+  '9/thm-9.24',
+  '10/thm-10.23',
+  '10/thm-10.24',
+  '10/thm-10.25',
+  '11/thm-11.18',
+  '11/thm-11.19',
+  '11/thm-11.20',
+];
+
+export const addedItemPrerequisites: readonly ReviewedPrerequisite[] = [
+  ['2/thm-2.17', '2/thm-2.9', 'Dirichlet elementary special cases build on Euclid-style infinitude of primes (2/thm-2.9).'],
+  ['2/thm-2.17', '1/thm-1.7', 'Coprimality condition gcd(a, d) = 1 relies on Bezout/GCD fundamentals (1/thm-1.7).'],
+  ['2/thm-2.18', '2/def-2.1', 'No prime-generating integer polynomial proves composite values directly from prime/composite definition (2/def-2.1).'],
+  ['3/thm-3.15', '1/def-1.1', 'Zeckendorf greedy existence and uniqueness rely on Well-Ordering / strong induction (1/def-1.1).'],
+  ['5/thm-5.19', '5/thm-5.1', 'Lucas and Pocklington primality certificates invert Fermat Little Theorem (5/thm-5.1).'],
+  ['5/thm-5.19', '5/thm-5.10', 'Order-based certification uses Euler totient and multiplicative order divisibility (5/thm-5.10).'],
+  ['5/thm-5.20', '5/thm-5.1', 'Strong pseudoprime chains split Fermat exponent n - 1 = 2^h m from FLT (5/thm-5.1).'],
+  ['5/thm-5.20', '4/lem-4.15', 'Miller-Rabin detects composite moduli via nontrivial square roots of 1 failing the prime domain law (4/lem-4.15).'],
+  ['6/thm-6.19', '6/thm-6.2', 'Euler odd perfect structure analyzes 2-adic parity of multiplicative prime-power sigma formulas (6/thm-6.2).'],
+  ['6/thm-6.19', '6/def-6.4', 'Euler odd perfect theorem builds directly on the definition sigma(n) = 2n (6/def-6.4).'],
+  ['6/thm-6.20', '6/lem-6.6', 'Mersenne prime divisor bounds extend arithmetic constraints on M_p = 2^p - 1 (6/lem-6.6).'],
+  ['6/thm-6.20', '6/thm-6.7', 'Fermat divisor bounds and Pepin test build on Fermat number structure (6/thm-6.7).'],
+  ['6/thm-6.20', '5/thm-5.1', 'Order bounds mod q for Mersenne and Fermat prime divisors require FLT (5/thm-5.1).'],
+  ['9/thm-9.21', '4/thm-4.7', 'Composite quadratic congruences split across prime powers via CRT (4/thm-4.7).'],
+  ['9/thm-9.21', '4/thm-4.16', 'Prime-power lifting of quadratic roots uses Hensel lifting (4/thm-4.16).'],
+  ['9/thm-9.21', '9/def-9.11', 'Odd prime-power solvability reduces to the Legendre symbol condition (9/def-9.11).'],
+  ['9/thm-9.22', '9/thm-9.9', 'Index-based power residue criterion requires moduli possessing a primitive root (9/thm-9.9).'],
+  ['9/thm-9.22', '9/def-9.10', 'Power residue criterion directly converts x^k = a mod n into modular index arithmetic (9/def-9.10).'],
+  ['9/thm-9.22', '4/thm-4.5', 'Solvability and exact root count d = gcd(k, phi(n)) come from linear congruences (4/thm-4.5).'],
+  ['9/thm-9.23', '9/thm-9.12', 'Legendre character sums evaluate quadratic residues via Euler Criterion (9/thm-9.12).'],
+  ['9/thm-9.23', '9/thm-9.14', 'Circle point count N(x^2 + y^2 = a mod p) uses the first supplement (-1/p) (9/thm-9.14).'],
+  ['9/thm-9.24', '9/thm-9.15', 'Prescribing Legendre signs relies on Quadratic Reciprocity (9/thm-9.15).'],
+  ['9/thm-9.24', '4/thm-4.7', 'Simultaneous local congruence conditions combine via CRT (4/thm-4.7).'],
+  ['9/thm-9.24', '2/thm-2.17', 'Realizing the CRT progression with infinitely many primes requires Dirichlet Theorem (2/thm-2.17).'],
+  ['10/thm-10.23', '10/thm-10.2', 'Polynomial GCD and Bezout identity in Q[X] run Euclidean division for polynomials (10/thm-10.2).'],
+  ['10/thm-10.24', '10/thm-10.7', 'Exact splitting in F_p[X] uses Lagrange polynomial root bound and Factor Theorem (10/thm-10.7).'],
+  ['10/thm-10.24', '10/thm-10.8', 'Unique degree <= p - 1 indicator interpolation relies on polynomial function collapse in F_p[X] (10/thm-10.8).'],
+  ['10/thm-10.24', '5/lem-5.14', 'Indicator basis and splitting criterion divide X^p - X = prod(X - a) (5/lem-5.14).'],
+  ['10/thm-10.24', '10/thm-10.16', 'Residue-exponent divisibility uses irreducibility of Phi_p(X) (10/thm-10.16).'],
+  ['10/thm-10.25', '10/thm-10.18', 'Galois conjugate vanishing uses divisibility and uniqueness of minimal polynomials (10/thm-10.18).'],
+  ['10/thm-10.25', '10/thm-10.19', 'Kronecker unit-circle proof relies on algebraic integer closure and integral symmetric polynomials (10/thm-10.19).'],
+  ['11/thm-11.18', '4/thm-4.2', 'Legendre three-square obstruction uses modular arithmetic mod 4 and mod 8 (4/thm-4.2).'],
+  ['11/thm-11.19', '1/thm-1.10', 'Continued fraction expansions and convergent recurrences generalize the Euclidean Algorithm (1/thm-1.10).'],
+  ['11/thm-11.20', '1/thm-1.7', 'Farey unimodular neighbors bc - ad = 1 rely on Bezout coprimality (1/thm-1.7).'],
+];
+
+export const addedItemConnections: readonly ReviewedRelation[] = [
+  ['2/thm-2.17', 'motivates', '4/thm-4.7', 'Dirichlet primes in arithmetic progressions motivate combining local congruence constraints with CRT (4/thm-4.7).'],
+  ['2/thm-2.18', 'motivates', '10/thm-10.12', 'No prime-generating integer polynomial previews Schur Theorem on infinitely many prime divisors of P(n) (10/thm-10.12).'],
+  ['3/thm-3.15', 'alternativeOf', '3/thm-3.13', 'Zeckendorf Fibonacci representation pairs with Cantor factorial base (3/thm-3.13) as a greedy non-standard radix system.'],
+  ['5/thm-5.19', 'motivates', '9/def-9.1', 'Lucas-Pocklington order checks directly motivate formal multiplicative order theory (9/def-9.1).'],
+  ['5/thm-5.20', 'motivates', '5/thm-5.3', 'Miller-Rabin strong pseudoprime witnesses directly expose Carmichael numbers characterized by Korselt (5/thm-5.3).'],
+  ['7/bridge-7.1', 'motivates', '7/thm-7.7', 'Bridge 7.1 introduces lattice-point counting under curves motivating Gauss lattice identity (7/thm-7.7).'],
+  ['7/bridge-7.1', 'motivates', '7/thm-7.8', 'Bridge 7.1 motivates the floor-divisor summation bridge via first-quadrant lattice counting (7/thm-7.8).'],
+  ['7/bridge-7.1', 'motivates', '7/thm-7.9', 'Bridge 7.1 illustrates diagonal reflection motivating Dirichlet hyperbola splitting (7/thm-7.9).'],
+  ['8/bridge-8.1', 'motivates', '8/thm-8.5', 'Bridge 8.1 connects base-p digit sums to Legendre valuation formula (8/thm-8.5).'],
+  ['8/bridge-8.1', 'motivates', '8/thm-8.6', 'Bridge 8.1 connects base-p addition carries to Kummer theorem (8/thm-8.6).'],
+  ['8/bridge-8.1', 'motivates', '8/thm-8.10', 'Bridge 8.1 explains why p = 2 breaks naive odd-prime LTE, motivating Thm 8.10.'],
+  ['9/thm-9.21', 'commonlyConfusedWith', '9/thm-9.20', 'Composite quadratic solvability (9/thm-9.21) contrasts directly with the composite Jacobi symbol (9/thm-9.20), where (2/15) = 1 yet 2 is not a square mod 15.'],
+  ['9/thm-9.22', 'generalizes', '9/thm-9.12', 'The k-th power residue criterion via indices generalizes Euler quadratic residue criterion (9/thm-9.12).'],
+  ['9/thm-9.23', 'motivates', '9/thm-9.18', 'Counting points on x^2 + y^2 = a in F_p motivates Fermat Two-Square Theorem (9/thm-9.18).'],
+  ['10/thm-10.23', 'generalizes', '1/thm-1.7', 'Polynomial Bezout in Q[X] lifts integer Bezout (1/thm-1.7) to polynomial rings.'],
+  ['10/thm-10.23', 'generalizes', '1/lem-1.9', 'Integer resultant bound gcd(F(n), G(n)) | C generalizes Euclidean polynomial reduction (1/lem-1.9).'],
+  ['11/thm-11.18', 'motivates', '11/thm-11.17', 'Legendre three-square 4^a(8b + 7) obstruction motivates why Lagrange Four-Square Theorem (11/thm-11.17) requires four squares.'],
+  ['11/thm-11.19', 'motivates', '11/thm-11.16', 'Continued-fraction convergents and Legendre approximation directly motivate Pell solutions from sqrt(d) (11/thm-11.16).'],
+  ['11/thm-11.20', 'motivates', '11/thm-11.19', 'Farey unimodular neighbors and mediants geometrically motivate continued-fraction convergents (11/thm-11.19).'],
+];
+
+/**
+ * Previously terminal theory items whose chapter-next item shifted from the first worked example
+ * to newly appended theorems, unmasking the chapter's first worked example as recommendedPractice.
+ */
+export const addedPracticeChanges: Readonly<Record<string, { after: ContentId; reason: string }>> = {
+  '5/thm-5.18': {
+    after: '5/we-5.17',
+    reason: 'Appending 5/thm-5.19 after 5/thm-5.18 moves nextInChapter off 5/we-5.17, surfacing 5/we-5.17 as recommended practice.',
+  },
+  '6/thm-6.18': {
+    after: '6/we-6.17',
+    reason: 'Appending 6/thm-6.19 after 6/thm-6.18 moves nextInChapter off 6/we-6.17, surfacing 6/we-6.17 as recommended practice.',
+  },
+  '9/thm-9.20': {
+    after: '9/we-9.20',
+    reason: 'Appending 9/thm-9.21 after 9/thm-9.20 moves nextInChapter off 9/we-9.20, surfacing 9/we-9.20 as recommended practice.',
+  },
+  '11/thm-11.17': {
+    after: '11/we-11.16',
+    reason: 'Appending 11/thm-11.18 after 11/thm-11.17 moves nextInChapter off 11/we-11.16, surfacing 11/we-11.16 as recommended practice.',
+  },
+};

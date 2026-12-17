@@ -48,7 +48,7 @@ export const ultrametricLockProof: ProofModule = {
       duration: 2100,
       chips: (v) => {
         const pr = ULTRA_PRESETS[clamp(Math.round(v), 0, ULTRA_PRESETS.length - 1)];
-        if (pr.tie) return [{ text: `v₃(3) = 1, v₃(15) = 1 (TIED minimum!)`, tag: 'bundle', tone: 'red' }];
+        if (pr.tie) return [{ text: `v₃(3) = 1, v₃(15) = 1 (tied minimum)`, tag: 'bundle', tone: 'red' }];
         const u = computeUltrametricOddHarmonic(pr.m, pr.p);
         return [{ text: `v_${pr.p}(B) ≥ 0 > min = ${u.minVp}`, tag: 'bundle', tone: 'blue' }];
       },
@@ -58,9 +58,9 @@ export const ultrametricLockProof: ProofModule = {
       duration: 2400,
       chips: (v) => {
         const pr = ULTRA_PRESETS[clamp(Math.round(v), 0, ULTRA_PRESETS.length - 1)];
-        if (pr.tie) return [{ text: `3 + 15 = 18 ⇒ v₃ jumps from 1 to 2!`, tag: 'lock', tone: 'red' }];
+        if (pr.tie) return [{ text: `3 + 15 = 18 ⇒ v₃ jumps from 1 to 2`, tag: 'lock', tone: 'red' }];
         const u = computeUltrametricOddHarmonic(pr.m, pr.p);
-        return [{ text: `v_${pr.p}(${u.sumNumStr}/${u.sumDenStr}) = ${u.sumVp} (LOCKED)`, tag: 'lock', tone: 'green' }];
+        return [{ text: `v_${pr.p}(${u.sumNumStr}/${u.sumDenStr}) = ${u.sumVp} (fixed)`, tag: 'lock', tone: 'green' }];
       },
     },
     {
@@ -69,7 +69,7 @@ export const ultrametricLockProof: ProofModule = {
       isResult: true,
       chips: (v) => {
         const pr = ULTRA_PRESETS[clamp(Math.round(v), 0, ULTRA_PRESETS.length - 1)];
-        if (pr.tie) return [{ text: `Tie escapes unique min lock!`, tag: 'nonint', tone: 'red' }];
+        if (pr.tie) return [{ text: `Tie breaks unique minimum`, tag: 'nonint', tone: 'red' }];
         const u = computeUltrametricOddHarmonic(pr.m, pr.p);
         return [
           { text: `v_${pr.p} = ${u.sumVp} < 0 ⇒ O_${pr.m} ∉ ℤ`, tag: 'nonint', tone: 'gold' },
@@ -276,14 +276,14 @@ export const ultrametricLockProof: ProofModule = {
     const summary: SummaryLine[] = pr.tie
       ? [
           { text: `Tie Example at p = 3: 3 + 15 = 18`, color: pal.red, tag: 'bundle' },
-          { text: `v₃(3) = 1  AND  v₃(15) = 1 (TIED!)`, color: pal.red, divider: true, tag: 'bundle' },
+          { text: `v₃(3) = 1 and v₃(15) = 1 (tied)`, color: pal.red, divider: true, tag: 'bundle' },
           { text: `Mod 3 cancellation allows extra factor 3:`, color: pal.ink, size: 16, tag: 'lock' },
           { text: `v₃(18) = 2 > min(1, 1) = 1`, color: pal.red, size: 18, divider: true, tag: 'lock', highlight: stepIdx >= 1 ? pal.red : undefined },
         ]
       : [
           { text: `O_${pr.m} = 1 + 1/3 + … + 1/${2 * pr.m - 1} at p = ${pr.p}`, color: pal.blue, size: 17, tag: 'bundle' },
           { text: `Non-minimal B has v_${pr.p}(B) ≥ 0`, color: pal.blue, divider: true, tag: 'bundle' },
-          { text: `Unique minimum v_${pr.p} = ${data.minVp} (NO tie!)`, color: pal.gold, size: 18, tag: 'lock' },
+          { text: `Unique minimum v_${pr.p} = ${data.minVp} (no tie)`, color: pal.gold, size: 18, tag: 'lock' },
           { text: `Exact sum = ${data.exactStr} ⇒ v_${pr.p} = ${data.sumVp}`, color: pal.green, size: 17, divider: true, tag: 'lock', highlight: stepIdx >= 1 ? pal.green : undefined },
           { text: `v_${pr.p} < 0 ⇒ O_${pr.m} ∉ ℤ ✓`, color: pal.gold, size: 18, tag: 'nonint', highlight: stepIdx === 2 ? pal.gold : undefined },
         ];

@@ -1,8 +1,8 @@
 import type { ProofItemData } from './types';
 
 /**
- * Chapter 11 (Part A): Definitions, Theorems & Lemmas (16 items: thm-11.1 through thm-11.17)
- * Original PDF pages 396–413.
+ * Chapter 11 (Part A): Definitions, Theorems & Lemmas (19 items: thm-11.1 through thm-11.20)
+ * Original PDF pages 396-413.
  */
 export const CH11_THEORY_ITEMS: ProofItemData[] = [
   {
@@ -20,14 +20,14 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $n \\in \\mathbb{Z}$.\n(a) The equation $x^2 - y^2 = n$ has a solution $(x, y) \\in \\mathbb{Z}^2$ if and only if $n \\not\\equiv 2 \\pmod{4}$.\n(b) More strictly, for $n \\in \\mathbb{Z}_{>0}$, the equation $a^2 - b^2 = n$ has a solution in **positive** integers $(a, b) \\in (\\mathbb{Z}_{>0})^2$ if and only if $n \\not\\equiv 2 \\pmod{4}$ and $n \\notin \\{1, 4\\}$.',
     keyIdea:
-      'Factor $x^2 - y^2 = (x - y)(x + y) = uv$: because $u + v = 2x$ and $v - u = 2y$, the two factors $u, v$ MUST share the same parity; so $uv$ is either odd or divisible by $4$, never $2 \\pmod{4}$! Over $\\mathbb{Z}_{>0}$, $b \\ge 1$ additionally blocks $n = 1$ ($1^2 - 0^2$) and $n = 4$ ($2^2 - 0^2$)!',
+      'Factoring $x^2 - y^2 = (x - y)(x + y) = uv$ links the two factors by $u + v = 2x$ and $v - u = 2y$, so $u$ and $v$ must share the same parity. Their product is therefore either odd or a multiple of $4$, never $2 \\pmod{4}$, and requiring $b \\ge 1$ additionally excludes $n = 1$ and $n = 4$.',
     steps: [
       {
-        label: '1. Factor with Same-Parity Lock (Necessity mod 4)',
+        label: '1. Factor with Same-Parity Condition (Necessity mod 4)',
         math: [
           'x^2 - y^2 = (x - y)(x + y) = uv, \\qquad u + v = 2x,\\; v - u = 2y \\implies u \\equiv v \\pmod{2}',
         ],
-        note: 'If both $u, v$ are odd then $n = uv$ is odd ($n \\equiv 1, 3 \\pmod{4}$); if both are even then $4 \\mid uv$ ($n \\equiv 0 \\pmod{4}$). Hence $n \\equiv 2 \\pmod{4}$ is impossible!',
+        note: 'If $u$ and $v$ are both odd, then $n = uv$ is odd ($1$ or $3 \\pmod{4}$); if both are even, then $4 \\mid uv$. Thus $n \\equiv 2 \\pmod{4}$ cannot occur.',
         isKeyManipulation: true,
         tag: 'thm-11.1-par',
         chips: [{ text: 'u ≡ v (mod 2) ⇒ n ≢ 2 (mod 4)', tone: 'blue' }],
@@ -38,7 +38,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'n = 2k + 1 \\implies (k + 1)^2 - k^2 = 2k + 1',
           'n = 4m \\implies (m + 1)^2 - (m - 1)^2 = 4m',
         ],
-        note: 'Take $(u, v) = (1, 2k+1)$ for odd $n$ and $(u, v) = (2, 2m)$ for multiples of $4$, recovering $x = \\frac{u+v}{2},\\; y = \\frac{v-u}{2} \\in \\mathbb{Z}$.',
+        note: 'Choosing $(u, v) = (1, 2k + 1)$ for odd $n$ and $(u, v) = (2, 2m)$ for multiples of $4$ guarantees $x = (u + v)/2$ and $y = (v - u)/2$ are integers.',
         isKeyManipulation: true,
         tag: 'thm-11.1-const',
         chips: [
@@ -52,7 +52,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'a > b \\ge 1 \\implies u = a - b \\ge 1,\\; v = a + b \\ge u + 2 > u,\\; u \\equiv v \\pmod{2}',
           'n = 1 \\implies u = v = 1 \\; (\\bot); \\qquad n = 4 \\implies u, v \\text{ even } \\implies uv \\ge 2 \\cdot 4 = 8 > 4 \\; (\\bot)',
         ],
-        note: 'Conversely, every odd $n = 2k + 1 \\ge 3$ gives $a = k + 1 \\ge 2, b = k \\ge 1$, and every $n = 4m \\ge 8$ gives $a = m + 1 \\ge 3, b = m - 1 \\ge 1$.',
+        note: 'Conversely, every odd $n = 2k + 1 \\ge 3$ gives positive $(k + 1, k)$, and every $n = 4m \\ge 8$ gives positive $(m + 1, m - 1)$ with $m - 1 \\ge 1$.',
         isKeyManipulation: true,
         tag: 'thm-11.1-pos',
         chips: [{ text: 'ℤ>0 drops {1, 4}', tone: 'red' }],
@@ -63,15 +63,15 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'Axy + Bx + Cy = D \\iff (Ax + C)(Ay + B) = AD + BC \\qquad (A \\neq 0)',
           'x^2 + Bx + C = y^2 \\iff (2x + B - 2y)(2x + B + 2y) = B^2 - 4C',
         ],
-        note: 'Bilinear equations collapse into products via SFFT, and quadratic squares collapse into difference-of-squares after multiplying by $4$ (e.g. $xy + 2x + 3y = 14 \\iff (x+3)(y+2) = 20$).',
+        note: 'Bilinear equations reduce to products via SFFT, and quadratic square equations reduce to differences of squares after scaling by $4$, as in $xy + 2x + 3y = 14 \\iff (x + 3)(y + 2) = 20$.',
         tag: 'thm-11.1-sfft',
         chips: [{ text: 'SFFT & ×4 Square', tone: 'gold' }],
       },
     ],
     takeaway:
-      'Read positivity constraints with a magnifying glass: $1 = 1^2 - 0^2$ and $4 = 2^2 - 0^2$ work over $\\mathbb{Z}$ but are FORBIDDEN over $\\mathbb{Z}_{>0}$ (CMI 2018 A5)!',
+      'Check the domain carefully in difference-of-squares questions: $1 = 1^2 - 0^2$ and $4 = 2^2 - 0^2$ exist over $\\mathbb{Z}$ but are excluded over $\\mathbb{Z}_{>0}$ (CMI 2018 A5).',
     pitfall:
-      'Forgetting to exclude $n = 1$ and $n = 4$ when a problem specifies POSITIVE integers $a, b \\in \\mathbb{Z}_{>0}$ is one of the most frequent exam traps.',
+      'Forgetting to exclude $n = 1$ and $n = 4$ when a problem asks for positive integers $a, b \\in \\mathbb{Z}_{>0}$ is a frequent source of lost points.',
   },
   {
     id: 'def-11.2',
@@ -87,24 +87,24 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'A polynomial equation $P(x_1, \\dots, x_k) = 0$ is **homogeneous of degree $d$** if $P(tx_1, \\dots, tx_k) = t^d P(x_1, \\dots, x_k)$ for all $t$. Whenever $P(x_1, \\dots, x_k) = 0$ is homogeneous in $(x_1, \\dots, x_k) \\in \\mathbb{Z}^k \\setminus \\{\\mathbf{0}\\}$, writing $g = \\gcd(x_1, \\dots, x_k)$ and setting $x_i = g u_i$ strips out $g^d$ and leaves the **primitive equation** $P(u_1, \\dots, u_k) = 0$ with $\\gcd(u_1, \\dots, u_k) = 1$.',
     keyIdea:
-      'Dividing out $g = \\gcd(x_1, \\dots, x_k)$ reduces any nonzero solution of a homogeneous equation to a PRIMITIVE solution where no prime divides all variables, turning a single modular divisibility lock into an instant contradiction!',
+      'Dividing a nonzero solution of a homogeneous equation by $g = \\gcd(x_1, \\dots, x_k)$ yields a primitive solution where no prime divides every variable. If modular arithmetic then forces some prime $p$ to divide all variables, a contradiction follows without writing a full descent.',
     steps: [
       {
         label: '1. Factor Out gᵈ from Homogeneous Equations',
         math: [
           'x_i = g u_i, \\quad g = \\gcd(x_1, \\dots, x_k) \\ge 1 \\implies g^d P(u_1, \\dots, u_k) = 0 \\implies P(u_1, \\dots, u_k) = 0',
         ],
-        note: 'Because $g \\ge 1$ is nonzero, dividing out $g^d$ produces a primitive solution with $\\gcd(u_1, \\dots, u_k) = 1$.',
+        note: 'Because $g \\ge 1$ is nonzero, dividing both sides by $g^d$ preserves the equation while reducing the tuple to a primitive solution with $\\gcd(u_1, \\dots, u_k) = 1$.',
         isKeyManipulation: true,
         tag: 'def-11.2-strip',
         chips: [{ text: 'Reduce to gcd(u₁,…,uₖ) = 1', tone: 'blue' }],
       },
       {
-        label: '2. Prototype Killer Example: x² + y² = 3z²',
+        label: '2. Prototype Example: x² + y² = 3z²',
         math: [
           'u^2 + v^2 = 3w^2, \\quad \\gcd(u, v, w) = 1 \\implies u^2 + v^2 \\equiv 0 \\pmod{3} \\implies 3 \\mid u,\\; 3 \\mid v',
         ],
-        note: 'Modulo $3$, squares belong to $\\{0, 1\\}$, so $u^2 + v^2 \\equiv 0 \\pmod{3}$ forces BOTH $3 \\mid u$ and $3 \\mid v$.',
+        note: 'Since squares modulo $3$ lie in $\\{0, 1\\}$, the congruence $u^2 + v^2 \\equiv 0 \\pmod{3}$ leaves only $u^2 \\equiv v^2 \\equiv 0 \\pmod{3}$, forcing both $3 \\mid u$ and $3 \\mid v$.',
         isKeyManipulation: true,
         tag: 'def-11.2-ex1',
         chips: [{ text: 'Squares mod 3 ∈ {0, 1}', tone: 'violet' }],
@@ -114,14 +114,16 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '9 \\mid (u^2 + v^2) = 3w^2 \\implies 3 \\mid w^2 \\implies 3 \\mid w \\implies 3 \\mid \\gcd(u, v, w) = 1 \\; (\\bot)',
         ],
-        note: 'Thus $(0, 0, 0)$ is the SOLE integer solution; coprime reduction achieves in three lines the same power as infinite descent!',
+        note: 'Since $3$ must also divide $w$, we contradict $\\gcd(u, v, w) = 1$. Thus $(0, 0, 0)$ is the sole integer solution, achieving the effect of infinite descent in three lines.',
         isKeyManipulation: true,
         tag: 'def-11.2-ex2',
         chips: [{ text: 'Unique solution (0, 0, 0)', tone: 'green' }],
       },
     ],
     takeaway:
-      'Before doing ANY modular arithmetic on a homogeneous (or near-homogeneous) Diophantine equation, immediately divide out $g = \\gcd(x_1, \\dots, x_k)$ to assume $\\gcd = 1$!',
+      'On any homogeneous Diophantine equation, handle $(0, \\dots, 0)$ first and immediately divide out $g = \\gcd(x_1, \\dots, x_k)$ before reducing modulo a prime.',
+    pitfall:
+      'Do not divide out $g = \\gcd(x_1, \\dots, x_k)$ in a non-homogeneous equation such as $x^2 + y^2 = z^2 + 1$ or $x^2 - 5y^2 = 7$: scaling by $g$ multiplies quadratic terms by $g^2$ while leaving constants unchanged. Also check the zero tuple separately before dividing by $g > 0$.',
   },
   {
     id: 'lem-11.3',
@@ -137,14 +139,14 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Suppose $a_1, a_2, \\dots, a_n \\in \\mathbb{Z}_{>0}$ satisfy a symmetric equation of the form\n$$\\frac{1}{a_1} + \\frac{1}{a_2} + \\dots + \\frac{1}{a_n} = r \\qquad (r \\in \\mathbb{Q}_{>0}).$$\nAssume without loss of generality that $1 \\le a_1 \\le a_2 \\le \\dots \\le a_n$. Then:\n(a) $a_1 \\le \\left\\lfloor \\frac{n}{r} \\right\\rfloor$.\n(b) More generally, once $a_1, \\dots, a_{k-1}$ are chosen with remainder $r_k = r - \\sum_{i=1}^{k-1} \\frac{1}{a_i} > 0$, the next denominator is bounded both below and above by\n$$\\max\\!\\left(a_{k-1},\\; \\left\\lfloor \\frac{1}{r_k} \\right\\rfloor + 1\\right) \\le a_k \\le \\left\\lfloor \\frac{n - k + 1}{r_k} \\right\\rfloor$$\n(for $2 \\le k < n$, or $1 \\le k < n$ with $a_0 := 1$, while for $k = n$, $a_n = 1/r_n$ is uniquely forced).',
     keyIdea:
-      'Ordering $a_1 \\le a_2 \\le \\dots \\le a_n$ makes $\\frac{1}{a_1}$ the LARGEST reciprocal, so it must carry at least the average share $\\frac{r}{n}$, immediately capping $a_1 \\le \\lfloor n / r \\rfloor$ into a tiny finite search!',
+      'Ordering $a_1 \\le a_2 \\le \\dots \\le a_n$ makes $1/a_1$ the largest reciprocal in the sum, so it must contribute at least the average $r/n$. That bounds $a_1 \\le \\lfloor n/r \\rfloor$, and repeating the same average-share estimate on the remaining $n - k + 1$ terms traps each $a_k$ in a finite interval.',
     steps: [
       {
         label: '1. Average-Share Upper Bound on a₁',
         math: [
           'a_1 \\le a_2 \\le \\dots \\le a_n \\implies \\frac{1}{a_i} \\le \\frac{1}{a_1} \\implies r = \\sum_{i=1}^n \\frac{1}{a_i} \\le \\frac{n}{a_1} \\implies a_1 \\le \\left\\lfloor \\frac{n}{r} \\right\\rfloor',
         ],
-        note: 'Because $a_1$ is an integer, $a_1 \\le n / r$ sharpens automatically to $a_1 \\le \\lfloor n / r \\rfloor$.',
+        note: 'Replacing each reciprocal by the largest one $1/a_1$ yields $r \\le n/a_1$, and since $a_1$ is an integer, this tightens directly to $a_1 \\le \\lfloor n/r \\rfloor$.',
         isKeyManipulation: true,
         tag: 'lem-11.3-a1',
         chips: [{ text: 'a₁ ≤ ⌊n / r⌋', tone: 'blue' }],
@@ -155,7 +157,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'r_k = \\sum_{i=k}^{n} \\frac{1}{a_i} \\le \\frac{n - k + 1}{a_k} \\implies a_k \\le \\left\\lfloor \\frac{n - k + 1}{r_k} \\right\\rfloor',
           'k < n \\implies \\frac{1}{a_k} < r_k \\implies a_k > \\frac{1}{r_k} \\implies a_k \\ge \\left\\lfloor \\frac{1}{r_k} \\right\\rfloor + 1',
         ],
-        note: 'Since at least $\\frac{1}{a_n} > 0$ remains when $k < n$, the strict inequality $\\frac{1}{a_k} < r_k$ pins down the lower bound, leaving only finitely many integers at every single step!',
+        note: 'For $k < n$, the trailing terms contribute strictly more than $0$, so $1/a_k < r_k$ gives the lower bound while the average of the remaining $n - k + 1$ terms gives the upper bound.',
         isKeyManipulation: true,
         tag: 'lem-11.3-ak',
         chips: [{ text: 'Finite window at every step k', tone: 'green' }],
@@ -165,13 +167,15 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'a_1 \\in \\{2, 3\\}: \\quad a_1 = 2 \\implies 3 \\le a_2 \\le 4 \\implies (2, 3, 6),\\; (2, 4, 4); \\quad a_1 = 3 \\implies (3, 3, 3)',
         ],
-        note: 'Every ordered triple drops out cleanly in two lines: $(2, 3, 6)$, $(2, 4, 4)$, and $(3, 3, 3)$ (and the same ordering idea powers $\\sum a_i = \\prod a_i$ in ISI UGB 2026 Q8)!',
+        note: 'The inequalities leave only $(2, 3, 6)$, $(2, 4, 4)$, and $(3, 3, 3)$. The same monotonic-ordering idea also handles $\\sum a_i = \\prod a_i$ in ISI UGB 2026 Q8.',
         tag: 'lem-11.3-ex',
         chips: [{ text: '(2,3,6), (2,4,4), (3,3,3)', tone: 'gold' }],
       },
     ],
     takeaway:
-      'Whenever an equation is symmetric in positive integers $a_1, \\dots, a_n$, ALWAYS impose $a_1 \\le a_2 \\le \\dots \\le a_n$ WLOG; it turns infinite search spaces into 2–3 tiny cases!',
+      'For any symmetric equation in positive integers $a_1, \\dots, a_n$, ordering $a_1 \\le a_2 \\le \\dots \\le a_n$ WLOG turns unbounded search spaces into a short finite tree of cases.',
+    pitfall:
+      'Only assume $a_1 \\le a_2 \\le \\dots \\le a_n$ WLOG when the equation is genuinely symmetric in the variables. On an asymmetric equation such as $\\frac{1}{a} + \\frac{2}{b} + \\frac{3}{c} = 1$, ordering discards valid solutions; and on symmetric problems asking for ordered tuples, remember to restore all distinct permutations at the end.',
   },
   {
     id: 'thm-11.4',
@@ -189,14 +193,14 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $P(n) \\in \\mathbb{Z}[n]$ be a polynomial of even degree $2d$ with positive leading coefficient. Suppose on an integer residue class $n \\equiv r \\pmod{m}$ there exists an integer-valued expression $Q(n)$ (meaning $Q(n) \\in \\mathbb{Z}$ for all $n \\equiv r \\pmod{m}$) and a threshold $N_0 \\in \\mathbb{Z}_{>0}$ such that\n$$Q(n)^2 < P(n) < \\bigl(Q(n) + 1\\bigr)^2 \\qquad \\text{for all } n \\ge N_0 \\text{ with } n \\equiv r \\pmod{m}.$$\nThen $P(n)$ cannot be a perfect square for any $n \\ge N_0$ in that residue class, reducing all solutions in that class to the finite search $n < N_0$.',
     keyIdea:
-      'Expand $\\sqrt{P(n)}$ formally around $n = \\infty$ via the binomial series to find the exact bracketing polynomial $Q(n)$, and if a fractional term like $n/2$ appears, split $n$ modulo $2$ so $Q(n)$ stays an honest integer!',
+      'Rather than guessing the bracketing polynomial $Q(n)$, expand $\\sqrt{P(n)}$ formally around $n = \\infty$ via the binomial series to read off the leading terms of $\\sqrt{P(n)}$. If a fractional term such as $n/2$ appears, split $n$ by its residue modulo the denominator so $Q(n)$ remains an integer.',
     steps: [
       {
         label: '1. No Integer Square Fits Between Consecutive Squares',
         math: [
           'Q(n) \\in \\mathbb{Z}, \\quad Q(n)^2 < k^2 < (Q(n) + 1)^2 \\implies Q(n) \\ge 0 \\implies Q(n) < |k| < Q(n) + 1 \\; (\\bot)',
         ],
-        note: 'Since $Q(n) \\in \\mathbb{Z}$ and $Q(n)^2 < (Q(n) + 1)^2 \\iff 2Q(n) + 1 > 0$, we automatically have $Q(n) \\ge 0$. Because $t \\mapsto t^2$ is strictly increasing on $[0, \\infty)$ and there is no integer strictly between $Q(n)$ and $Q(n) + 1$, $P(n)$ can NEVER be a square for $n \\ge N_0$ in that class.',
+        note: 'Since $Q(n)^2 < (Q(n) + 1)^2$ implies $2Q(n) + 1 > 0$ and hence $Q(n) \\ge 0$, monotonicity of $t \\mapsto t^2$ on $[0, \\infty)$ places $|k|$ strictly between $Q(n)$ and $Q(n) + 1$, which is impossible for an integer $k$.',
         tag: 'thm-11.4-gap',
         chips: [{ text: 'Zero squares in (Q², (Q+1)²)', tone: 'blue' }],
       },
@@ -206,7 +210,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           '\\sqrt{n^6 + n^4 + 1} = n^3\\sqrt{1 + \\frac{1}{n^2} + \\frac{1}{n^6}} = n^3 + \\frac{n}{2} - \\frac{1}{8n} + \\dots',
           '\\left(n^3 + \\frac{n}{2}\\right)^2 = n^6 + n^4 + \\frac{n^2}{4} > n^6 + n^4 + 1 \\quad (\\forall\\, n > 2)',
         ],
-        note: 'The formal expansion immediately exposes $n^3 + n/2$ sitting just above $\\sqrt{P(n)}$ as soon as $n^2/4 > 1$, i.e., $n > 2$!',
+        note: 'The asymptotic expansion identifies $n^3 + n/2$ directly, and squaring confirms it lies strictly above $n^6 + n^4 + 1$ as soon as $n^2/4 > 1$, namely for every $n > 2$.',
         isKeyManipulation: true,
         tag: 'thm-11.4-binom',
         chips: [{ text: 'Expand √P(n) around n = ∞', tone: 'violet' }],
@@ -217,19 +221,19 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'n \\ge 4 \\text{ even}: \\quad \\left(n^3 + \\frac{n}{2} - 1\\right)^2 < n^6 + n^4 + 1 < \\left(n^3 + \\frac{n}{2}\\right)^2',
           'n \\ge 3 \\text{ odd}: \\quad \\left(n^3 + \\frac{n-1}{2}\\right)^2 < n^6 + n^4 + 1 < \\left(n^3 + \\frac{n+1}{2}\\right)^2',
         ],
-        note: 'Splitting even vs. odd $n$ guarantees EVERY bounding polynomial is an honest integer; immediately cracking CMI 2019 A6 (L2.2)!',
+        note: 'Splitting into even and odd $n$ turns $n^3 + n/2$ into genuine integer expressions on each residue class, ruling out all $n \\ge 3$ and resolving CMI 2019 A6 (L2.2).',
         isKeyManipulation: true,
         tag: 'thm-11.4-par',
         chips: [
-          { text: 'Split mod 2 for n/2 terms!', tone: 'green' },
-          { text: 'Kills all n ≥ 3', tone: 'gold' },
+          { text: 'Split mod 2 for n/2 terms', tone: 'green' },
+          { text: 'Rules out all n ≥ 3', tone: 'gold' },
         ],
       },
     ],
     takeaway:
-      'Never guess $Q(n)$ by trial and error: take the first few terms of the binomial expansion of $\\sqrt{P(n)}$ and split by residue class whenever a fraction like $n/2$ appears!',
+      'Compute $Q(n)$ systematically from the leading terms of the binomial expansion of $\\sqrt{P(n)}$ at infinity, and split into residue classes whenever fractional coefficients appear.',
     pitfall:
-      'Expressions like $n^3 + n/2$ are NOT integers when $n$ is odd; you MUST split into even and odd cases before invoking Theorem 11.4.',
+      'An expression like $n^3 + n/2$ is not an integer when $n$ is odd; you must split into even and odd residue classes so both bounds are integer squares before applying Theorem 11.4.',
     relations: [
       { kind: 'appliesTo', target: '11/l1.2' },
     ],
@@ -247,14 +251,14 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'A triple $(x, y, z) \\in (\\mathbb{Z}_{>0})^3$ is a **Pythagorean triple** if $x^2 + y^2 = z^2$. It is called **primitive** if $\\gcd(x, y, z) = 1$.',
     keyIdea:
-      'Every Pythagorean triple scales uniquely from a primitive triple $d(x_0, y_0, z_0)$; in every primitive triple the entries are PAIRWISE coprime, with one even leg, one odd leg, and an odd hypotenuse!',
+      'Every Pythagorean triple scales uniquely from a primitive triple $d(x_0, y_0, z_0)$. Inside a primitive triple, the entries are pairwise coprime, and a mod-$4$ check forces one even leg, one odd leg, and an odd hypotenuse.',
     steps: [
       {
         label: '1. Reduction to Primitive Triples',
         math: [
           '(x, y, z) = d(x_0, y_0, z_0), \\qquad d = \\gcd(x, y, z), \\qquad \\gcd(x_0, y_0, z_0) = 1',
         ],
-        note: 'By Homogeneity (Def 11.2), factoring out $d = \\gcd(x, y, z)$ reduces all Pythagorean triples to primitive ones.',
+        note: 'Because $x^2 + y^2 = z^2$ is homogeneous of degree $2$ (Def 11.2), factoring out $d = \\gcd(x, y, z)$ reduces every solution to a primitive triple scaled by $d$.',
         tag: 'def-11.5-red',
         chips: [{ text: '(x,y,z) = d(x₀,y₀,z₀)', tone: 'blue' }],
       },
@@ -263,24 +267,26 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'p \\mid x \\text{ and } p \\mid y \\implies p \\mid (x^2 + y^2) = z^2 \\implies p \\mid z \\implies p \\mid \\gcd(x, y, z) = 1 \\; (\\bot)',
         ],
-        note: 'If any prime divided TWO entries of $(x, y, z)$, $x^2 + y^2 = z^2$ forces it to divide the third; so $\\gcd(x, y) = \\gcd(y, z) = \\gcd(z, x) = 1$!',
+        note: 'Any prime dividing two entries of $(x, y, z)$ must divide the third via $x^2 + y^2 = z^2$. Hence primitivity $\\gcd(x, y, z) = 1$ implies $\\gcd(x, y) = \\gcd(y, z) = \\gcd(z, x) = 1$.',
         isKeyManipulation: true,
         tag: 'def-11.5-pair',
         chips: [{ text: 'Primitive ⇒ pairwise coprime', tone: 'green' }],
       },
       {
-        label: '3. Parity Lock Modulo 4 (One Even Leg, Odd Hypotenuse)',
+        label: '3. Parity Constraint Modulo 4 (One Even Leg, Odd Hypotenuse)',
         math: [
           'x, y \\text{ both odd} \\implies z^2 = x^2 + y^2 \\equiv 1 + 1 = 2 \\pmod{4} \\; (\\bot)',
         ],
-        note: 'Both legs cannot be even (violates primitivity) and cannot both be odd (squares mod $4$ lie in $\\{0, 1\\}$). Hence exactly ONE leg is even, one leg is odd, and the hypotenuse $z$ is odd!',
+        note: 'Both legs cannot be even (violating $\\gcd(x, y) = 1$) and cannot both be odd (since squares mod $4$ lie in $\\{0, 1\\}$). Therefore one leg is even, the other is odd, and $z$ is odd.',
         isKeyManipulation: true,
         tag: 'def-11.5-par',
         chips: [{ text: 'One leg even, one odd, z odd', tone: 'gold' }],
       },
     ],
     takeaway:
-      'Never assume a Pythagorean triple in an exam problem is primitive unless stated, always write $(x, y, z) = d(2st, s^2 - t^2, s^2 + t^2)$ with scalar factor $d \\ge 1$!',
+      'Unless a problem explicitly states that $(x, y, z)$ is primitive, write the general triple as $d(2st, s^2 - t^2, s^2 + t^2)$ with scaling factor $d \\ge 1$.',
+    pitfall:
+      'Assuming a Pythagorean triple $(x, y, z)$ is primitive without justification misses scaled triples such as $(6, 8, 10)$ and $(9, 12, 15)$, which are the only solutions whenever $2 \\mid z$ or $3 \\mid z$.',
     relations: [
       { kind: 'requires', target: '11/def-11.2' },
     ],
@@ -299,14 +305,14 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $a, b, c \\in \\mathbb{Z}_{>0}$ and $k \\in \\mathbb{Z}_{>0}$ satisfy $ab = c^k$ and $\\gcd(a, b) = 1$. Then there exist coprime positive integers $u, v \\in \\mathbb{Z}_{>0}$ such that $a = u^k$ and $b = v^k$.',
     keyIdea:
-      'Because $\\gcd(a, b) = 1$, no prime $p_i$ can split its exponent $k e_i$ across both $a$ and $b$: every prime power $p_i^{k e_i}$ lands ENTIRELY in $a$ or ENTIRELY in $b$, forcing every prime exponent in both $a$ and $b$ to be a multiple of $k$!',
+      'Because $\\gcd(a, b) = 1$, no prime $p$ can divide both $a$ and $b$. Hence the entire prime power $p^{k e_i}$ dividing $c^k$ must reside inside either $a$ or $b$, making every prime exponent in both $a$ and $b$ divisible by $k$.',
     steps: [
       {
         label: '1. Prime-Factorize cᵏ via FTA',
         math: [
           'c = p_1^{e_1} \\cdots p_r^{e_r} \\implies ab = c^k = p_1^{k e_1} \\cdots p_r^{k e_r}',
         ],
-        note: 'When $a = 1$ or $b = 1$, the factorizations $1 = 1^k, b = c^k$ (or vice versa) hold immediately; otherwise, expand $c^k$ into prime powers so we can watch where each prime goes.',
+        note: 'When $a = 1$ or $b = 1$, the conclusion $1 = 1^k$ and $b = c^k$ (or vice versa) holds immediately; otherwise write the unique prime factorization of $c^k$ to track each prime.',
         tag: 'lem-11.6-fta',
         chips: [{ text: 'vₚ(ab) = k·vₚ(c)', tone: 'blue' }],
       },
@@ -315,7 +321,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '\\gcd(a, b) = 1 \\implies \\min\\bigl(v_{p_i}(a),\\, v_{p_i}(b)\\bigr) = 0 \\implies p_i^{k e_i} \\parallel a \\text{ or } p_i^{k e_i} \\parallel b',
         ],
-        note: 'Since $p_i$ cannot divide both $a$ and $b$, the entire power $p_i^{k e_i}$ belongs to one factor alone. Thus $k \\mid v_p(a)$ and $k \\mid v_p(b)$ for every prime $p$, giving $a = u^k, b = v^k$ with $\\gcd(u, v) = 1$!',
+        note: 'Since $p_i$ divides at most one of $a$ and $b$, we have $v_{p_i}(a) \\in \\{0, k e_i\\}$ and $v_{p_i}(b) \\in \\{0, k e_i\\}$. Every prime exponent in $a$ and $b$ is a multiple of $k$, yielding $a = u^k, b = v^k$ with $\\gcd(u, v) = 1$.',
         isKeyManipulation: true,
         tag: 'lem-11.6-split',
         chips: [{ text: 'a = uᵏ, b = vᵏ, gcd(u,v) = 1', tone: 'green' }],
@@ -323,15 +329,17 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Counterexample When gcd(a, b) > 1',
         math: [
-          '2 \\cdot 8 = 4^2 \\; (\\gcd(2, 8) = 2 > 1 \\text{ fails!}), \\qquad 9 \\cdot 16 = 12^2 \\; (\\gcd(9, 16) = 1 \\implies 3^2, 4^2)',
+          '2 \\cdot 8 = 4^2 \\; (\\gcd(2, 8) = 2 > 1 \\text{ fails}), \\qquad 9 \\cdot 16 = 12^2 \\; (\\gcd(9, 16) = 1 \\implies 3^2, 4^2)',
         ],
-        note: 'ALWAYS prove $\\gcd(a, b) = 1$ explicitly before claiming $a = u^k$ and $b = v^k$; omitting the coprimality check loses major credit in proofs!',
+        note: 'Always establish $\\gcd(a, b) = 1$ explicitly before splitting $ab = c^k$ into $k$-th powers; skipping the coprimality verification leaves a genuine logical gap.',
         tag: 'lem-11.6-warn',
-        chips: [{ text: 'MUST prove gcd(a, b) = 1!', tone: 'red' }],
+        chips: [{ text: 'Verify gcd(a, b) = 1 first', tone: 'red' }],
       },
     ],
     takeaway:
-      'This three-line lemma is the engine behind Pythagorean parametrization (Thm 11.7), Fermat’s Last Theorem for $n = 4$ (Thm 11.9), and nearly every Olympiad descent proof!',
+      'This short corollary of unique factorization drives the Pythagorean parametrization (Thm 11.7), Fermat’s Last Theorem for $n = 4$ (Thm 11.9), and most Olympiad descent arguments.',
+    pitfall:
+      'Never apply Lemma 11.6 without proving $\\gcd(a, b) = 1$ first, and watch signs over $\\mathbb{Z}$. For instance, $2 \\cdot 8 = 4^2$ fails because $\\gcd(2, 8) = 2 > 1$, and over $\\mathbb{Z}$ with even $k$, $(-4)(-9) = 6^2$ has $\\gcd(-4, -9) = 1$ yet $a = -u^2$ and $b = -v^2$ carry minus signs.',
   },
   {
     id: 'thm-11.7',
@@ -347,9 +355,9 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'All primitive Pythagorean triples $(x, y, z)$ with $x$ even (and $y, z$ odd) are given **bijectively** by\n$$x = 2st, \\qquad y = s^2 - t^2, \\qquad z = s^2 + t^2,$$\nwhere $s > t \\ge 1$ are integers such that $\\gcd(s, t) = 1$ and $s \\not\\equiv t \\pmod{2}$ (opposite parity).',
     keyIdea:
-      'Rewrite the even leg $x = 2w$ as $w^2 = \\frac{z+y}{2}\\cdot\\frac{z-y}{2} = uv$: since $u + v = z$ and $u - v = y$ are coprime, $\\gcd(u, v) = 1$, so Lemma 11.6 forces $u = s^2$ and $v = t^2$ immediately!',
+      'Moving $y^2$ to the right side of $(2w)^2 + y^2 = z^2$ factors $w^2 = \\frac{z + y}{2} \\cdot \\frac{z - y}{2} = uv$. Because $u + v = z$ and $u - v = y$ are coprime, $\\gcd(u, v) = 1$, so Lemma 11.6 immediately forces $u = s^2$ and $v = t^2$.',
     whyItWorks:
-      'Think of $(x/2)^2 = \\frac{z+y}{2}\\cdot\\frac{z-y}{2}$ as splitting a perfect square into two pieces that share ZERO prime factors. Just like sharing sealed boxes of paired socks, if two coprime boxes multiply to a square, EACH box must individually be a perfect square; giving $u = s^2$ and $v = t^2$ right away!',
+      'In a primitive triple with $x = 2w$, the sum and difference $(z \\pm y)/2$ are positive integers whose product is the square $w^2$ and whose sum and difference recover the coprime pair $(z, y)$. By unique factorization, two coprime integers whose product is a square must each be squares individually, giving $u = s^2$ and $v = t^2$.',
     steps: [
       {
         label: '1. Sufficiency & Primitivity Verification',
@@ -366,7 +374,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'x = 2w, \\quad z + y = 2u, \\quad z - y = 2v \\implies 4w^2 = (2u)(2v) \\implies w^2 = uv',
         ],
-        note: 'Since $y, z$ are odd with $z > y > 0$, both $z + y$ and $z - y$ are even, giving positive integers $u > v \\ge 1$ with $u + v = z$ and $u - v = y$.',
+        note: 'Since $y$ and $z$ are odd with $z > y > 0$, both $z + y$ and $z - y$ are even, yielding positive integers $u > v \\ge 1$ with $u + v = z$ and $u - v = y$.',
         isKeyManipulation: true,
         tag: 'thm-11.7-fac',
         chips: [{ text: 'w² = uv', tone: 'blue' }],
@@ -377,7 +385,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'd \\mid u,\\; d \\mid v \\implies d \\mid (u + v) = z,\\; d \\mid (u - v) = y \\implies d \\mid \\gcd(y, z) = 1',
           '\\text{Lem 11.6} \\implies u = s^2,\\; v = t^2 \\quad (s > t \\ge 1,\\; \\gcd(s, t) = 1)',
         ],
-        note: 'If $s, t$ had the same parity, $y = s^2 - t^2$ and $z = s^2 + t^2$ would both be even, contradicting $y, z$ odd. Hence $s \\not\\equiv t \\pmod{2}$.',
+        note: 'If $s$ and $t$ had the same parity, $y = s^2 - t^2$ and $z = s^2 + t^2$ would both be even, contradicting that $y$ and $z$ are odd. Hence $s \\not\\equiv t \\pmod{2}$.',
         isKeyManipulation: true,
         tag: 'thm-11.7-sq',
         chips: [
@@ -390,7 +398,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'x = 2st, \\quad y = s^2 - t^2, \\quad z = s^2 + t^2; \\qquad s = \\sqrt{\\frac{z + y}{2}}, \\quad t = \\sqrt{\\frac{z - y}{2}}',
         ],
-        note: 'Examples: $(2,1)\\mapsto(4,3,5)$, $(3,2)\\mapsto(12,5,13)$, $(4,1)\\mapsto(8,15,17)$, $(4,3)\\mapsto(24,7,25)$, $(5,2)\\mapsto(20,21,29)$.',
+        note: 'The formulas for $s$ and $t$ establish a bijection with primitive triples having even $x$. Small pairs: $(2,1)\\mapsto(4,3,5)$, $(3,2)\\mapsto(12,5,13)$, $(4,1)\\mapsto(8,15,17)$, $(4,3)\\mapsto(24,7,25)$, $(5,2)\\mapsto(20,21,29)$.',
         tag: 'thm-11.7-bij',
         chips: [{ text: 'Perimeter = 2s(s + t)', tone: 'gold' }],
       },
@@ -398,7 +406,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: 'Proof 2 · Rational Unit Circle via Stereographic Slope t/s',
-        summary: 'Intersect the unit circle u² + v² = 1 with lines of rational slope m = t/s through (−1, 0) to parametrize all rational points!',
+        summary: 'Intersect the unit circle u² + v² = 1 with lines of rational slope m = t/s through (−1, 0) to parametrize all rational points.',
         steps: [
           {
             label: '1. Divide by z² to land on the unit circle u² + v² = 1',
@@ -418,17 +426,54 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '3. Clear denominators with gcd(s, t) = 1 and opposite parity',
             math: ['(u, v) = \\left(\\frac{s^2 - t^2}{s^2 + t^2},\\; \\frac{2st}{s^2 + t^2}\\right) \\implies (x, y, z) = (2st,\\; s^2 - t^2,\\; s^2 + t^2)'],
-            note: 'Since $\\gcd(s, t) = 1$, any common prime of $s^2 - t^2$ and $s^2 + t^2$ must equal $2$. If $s, t$ were both odd, dividing out $\\gcd = 2$ would make $x = st$ odd and $y = (s^2 - t^2)/2$ even, violating $x$ even / $y$ odd; hence $s \\not\\equiv t \\pmod{2}$, locking $\\gcd(s^2 - t^2, s^2 + t^2) = 1$!',
+            note: 'Since $\\gcd(s, t) = 1$, any common prime of $s^2 - t^2$ and $s^2 + t^2$ must equal $2$. If $s$ and $t$ were both odd, dividing out $2$ would make $x = st$ odd and $y = (s^2 - t^2)/2$ even, violating $x$ even and $y$ odd; hence $s \\not\\equiv t \\pmod{2}$ and the fraction is already reduced.',
             tag: 'stereo-done',
             chips: [{ text: 'Lowest terms ⇔ s ≢ t (mod 2)', tone: 'gold', tag: 'stereo-done' }],
           },
         ],
       },
+      {
+        title: 'Proof 3 · Gaussian Integer Unique Factorization in ℤ[i]',
+        summary: 'Factor x² + y² = (y + ix)(y − ix) = z² in the UFD ℤ[i], prove the conjugate factors are coprime, and read off y + ix = ±(s + it)².',
+        steps: [
+          {
+            label: '1. Factor x² + y² = (y + ix)(y − ix) = z² in ℤ[i]',
+            math: [
+              '(y + ix)(y - ix) = y^2 + x^2 = z^2 \\quad \\text{in } \\mathbb{Z}[i] \\qquad (x \\text{ even},\\; y, z \\text{ odd},\\; \\gcd(x, y) = 1)',
+            ],
+            note: 'View the primitive Pythagorean equation inside the Gaussian integers $\\mathbb{Z}[i]$, which is a Euclidean domain and hence a unique factorization domain (UFD) with unit group $\\{\\pm 1, \\pm i\\}$.',
+            tag: 'gauss-fac',
+            chips: [{ text: '(y + ix)(y − ix) = z² in ℤ[i]', tone: 'blue', tag: 'gauss-fac' }],
+          },
+          {
+            label: '2. Prove Coprimality of y + ix and y − ix in ℤ[i]',
+            math: [
+              '\\pi \\mid (y + ix) \\text{ and } \\pi \\mid (y - ix) \\implies \\pi \\mid 2y,\\; \\pi \\mid 2ix \\xrightarrow{\\gcd(x, y) = 1} \\pi \\mid 2',
+              'N(\\pi) \\mid N(2) = 4 \\implies 2 \\mid N(\\pi) \\mid N(y + ix) = z^2 \\; (\\bot \\text{ since } z \\text{ is odd})',
+            ],
+            note: 'Any common Gaussian prime $\\pi$ of $y + ix$ and $y - ix$ divides $2y$ and $(-i)(2ix) = 2x$. Since $ax + by = 1$ for integers $a, b$, this gives $\\pi \\mid 2$, so $2 \\mid N(\\pi) \\mid z^2$, contradicting that $z$ is odd. Thus $y + ix$ and $y - ix$ are coprime in $\\mathbb{Z}[i]$.',
+            isKeyManipulation: true,
+            tag: 'gauss-coprime',
+            chips: [{ text: 'gcd(y + ix, y − ix) = 1 in ℤ[i]', tone: 'green', tag: 'gauss-coprime' }],
+          },
+          {
+            label: '3. Extract a Gaussian Square and Read Off (2st, s² − t², s² + t²)',
+            math: [
+              'y + ix = u(a + ib)^2 = u\\bigl((a^2 - b^2) + i(2ab)\\bigr) \\qquad (u \\in \\{\\pm 1, \\pm i\\},\\; \\gcd(a, b) = 1)',
+              'y \\text{ odd},\\; x \\text{ even} \\implies u = \\pm 1 \\implies x = 2st,\\; y = s^2 - t^2,\\; z = s^2 + t^2 \\; (s > t \\ge 1,\\; s \\not\\equiv t \\pmod{2})',
+            ],
+            note: 'Because $\\mathbb{Z}[i]$ is a UFD and $(y + ix)(y - ix) = z^2$ with coprime factors, $y + ix = u(a + ib)^2$ for some unit $u \\in \\{\\pm 1, \\pm i\\}$. Since $z = a^2 + b^2$ is odd, $a \\not\\equiv b \\pmod{2}$, making $a^2 - b^2$ odd and $2ab$ even; thus $u = \\pm 1$ (since $\\pm i$ swaps parities), and setting $(s, t) = (|a|, |b|)$ or $(|b|, |a|)$ recovers $(2st, s^2 - t^2, s^2 + t^2)$.',
+            isKeyManipulation: true,
+            tag: 'gauss-sq',
+            chips: [{ text: 'y + ix = ±(a + ib)²', tone: 'gold', tag: 'gauss-sq' }],
+          },
+        ],
+      },
     ],
     takeaway:
-      'The complete list of ALL Pythagorean triples (primitive or not) is $d(2st, s^2 - t^2, s^2 + t^2)$ with $d \\ge 1$, $\\gcd(s, t) = 1$, $s > t \\ge 1$, and $s \\not\\equiv t \\pmod{2}$!',
+      'All Pythagorean triples (primitive or scaled) are given by $d(2st, s^2 - t^2, s^2 + t^2)$ with $d \\ge 1$, $s > t \\ge 1$, $\\gcd(s, t) = 1$, and $s \\not\\equiv t \\pmod{2}$.',
     pitfall:
-      'Never omit the opposite-parity constraint $s \\not\\equiv t \\pmod{2}$! Picking coprime odd parameters $(s, t) = (3, 1)$ gives $(2st, s^2 - t^2, s^2 + t^2) = (6, 8, 10)$, which has $\\gcd = 2$ and is NOT primitive!',
+      'Do not omit the opposite-parity constraint $s \\not\\equiv t \\pmod{2}$: coprime odd parameters such as $(s, t) = (3, 1)$ produce $(6, 8, 10)$, which has $\\gcd = 2$ and is not primitive.',
     relations: [
       { kind: 'requires', target: '11/def-11.5' },
       { kind: 'requires', target: '11/lem-11.6' },
@@ -449,15 +494,15 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'In **every** Pythagorean triple $(x, y, z)$ (primitive or not):\n(a) $3 \\mid xy$ (and if $3 \\mid z$, then in fact $3 \\mid x$ and $3 \\mid y$).\n(b) $4 \\mid xy$.\n(c) $5 \\mid xyz$.\nConsequently, $60 \\mid xyz$ for every Pythagorean triple $(x, y, z)$.',
     keyIdea:
-      'Check small quadratic residue sets mod $3$ ($\\{0, 1\\}$), mod $4$ (from $2 \\mid st$ so $4 \\mid 2st$), and mod $5$ ($\\{0, 1, 4\\}$): since $\\gcd(3, 4, 5) = 1$, multiplying the three divisibilities locks $60 \\mid xyz$!',
+      'Check small quadratic residue sets modulo $3$ ($\\{0, 1\\}$) and modulo $5$ ($\\{0, 1, 4\\}$), and use opposite parity of $(s, t)$ to get $4 \\mid 2st$. Since $3, 4, 5$ are pairwise coprime, multiplying the three divisibilities forces $60 \\mid xyz$.',
     steps: [
       {
-        label: '1. Divisibility by 3 (and Rescaling Lock When 3 | z)',
+        label: '1. Divisibility by 3 (and Rescaling When 3 | z)',
         math: [
           '(x, y, z) = d(x_0, y_0, z_0) \\; ((x_0, y_0, z_0) \\text{ primitive}); \\qquad x^2, y^2, x_0^2, y_0^2 \\equiv 0 \\text{ or } 1 \\pmod{3}',
           '3 \\nmid x_0, y_0 \\implies z_0^2 \\equiv 1 + 1 = 2 \\pmod{3} \\; (\\bot); \\qquad 3 \\mid z \\implies x^2 + y^2 \\equiv 0 \\pmod{3} \\implies 3 \\mid x,\\; 3 \\mid y',
         ],
-        note: 'Write $(x, y, z) = d(x_0, y_0, z_0)$ where $(x_0, y_0, z_0)$ is primitive (Theorem 11.7). Thus $3 \\mid x_0 y_0$ always (so $3 \\mid xy$), and if $3 \\mid z$ then $x^2 + y^2 \\equiv 0 \\pmod{3}$ forces $3 \\mid x$ and $3 \\mid y$ (in particular $3 \\nmid z_0$, so $3 \\mid d$, which powers ISI 2016 Model UGA Q15, L2.11)!',
+        note: 'Write $(x, y, z) = d(x_0, y_0, z_0)$ with $(x_0, y_0, z_0)$ primitive. Since $2$ is not a square mod $3$, we get $3 \\mid x_0 y_0$ (so $3 \\mid xy$), and if $3 \\mid z$ then $3 \\mid x$ and $3 \\mid y$ (hence $3 \\mid d$, used in ISI 2016 Model UGA Q15, L2.11).',
         isKeyManipulation: true,
         tag: 'lem-11.8-mod3',
         chips: [{ text: '3 | xy; 3 | z ⇒ 3 | x, y', tone: 'blue' }],
@@ -467,7 +512,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'x_0 = 2st,\\; y_0 = s^2 - t^2,\\; z_0 = s^2 + t^2 \\; (s \\not\\equiv t \\pmod{2}) \\implies 2 \\mid st \\implies 4 \\mid 2st = x_0 \\implies 4 \\mid x_0 y_0',
         ],
-        note: 'By Theorem 11.7, one of the coprime parameters $s, t$ is automatically even, making the even leg $x_0 = 2st$ divisible by $4$; so $4 \\mid xy$ for every triple!',
+        note: 'By Theorem 11.7, one of $s, t$ is even, so the even primitive leg $x_0 = 2st$ is divisible by $4$, which yields $4 \\mid xy$ for every triple.',
         tag: 'lem-11.8-mod4',
         chips: [{ text: '4 | 2st ⇒ 4 | xy', tone: 'violet' }],
       },
@@ -477,7 +522,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           '5 \\nmid x_0, y_0 \\implies x_0^2, y_0^2 \\equiv 1 \\text{ or } 4 \\pmod{5} \\implies x_0^2 + y_0^2 \\equiv 0, 2, \\text{ or } 3 \\pmod{5} \\implies z_0^2 \\equiv 0 \\pmod{5} \\implies 5 \\mid z_0',
           '\\gcd(3, 4, 5) = 1 \\implies 3 \\cdot 4 \\cdot 5 = 60 \\mid x_0 y_0 z_0 \\mid d^3 x_0 y_0 z_0 = xyz',
         ],
-        note: 'Since neither $2$ nor $3$ is a square mod $5$, assuming $5 \\nmid x_0 y_0$ forces $x_0^2 + y_0^2 \\equiv 1 + 4 \\equiv 0 \\pmod{5}$, i.e., $5 \\mid z_0$. Combining $3, 4, 5$ gives $60 \\mid xyz$ (sharp at $(3, 4, 5)$)!',
+        note: 'Because $2$ and $3$ are non-squares modulo $5$, assuming $5 \\nmid x_0 y_0$ forces $x_0^2 + y_0^2 \\equiv 1 + 4 \\equiv 0 \\pmod{5}$, hence $5 \\mid z_0$. Combining $3, 4, 5$ yields $60 \\mid xyz$, sharp at $(3, 4, 5)$.',
         isKeyManipulation: true,
         tag: 'lem-11.8-60',
         chips: [
@@ -487,7 +532,9 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Every Pythagorean triple automatically carries $3 \\mid xy$, $4 \\mid xy$, $5 \\mid xyz$, and $60 \\mid xyz$, and if $3 \\mid z$, rescaling $(x/3, y/3, z/3)$ collects an extra $3^3 \\cdot 3 = 3^4$!',
+      'Every Pythagorean triple satisfies $3 \\mid xy$, $4 \\mid xy$, $5 \\mid xyz$, and $60 \\mid xyz$; moreover, $3 \\mid z$ implies $3$ divides all three entries, so $3^4 \\mid xyz$.',
+    pitfall:
+      'Do not claim that $5$ must divide a leg: in $(3, 4, 5)$, $5$ divides only the hypotenuse $z$, whereas $3$ and $4$ always divide $xy$. Also note that in a primitive triple, $3 \\mid z$ is impossible because it forces $3 \\mid x$ and $3 \\mid y$.',
     relations: [
       { kind: 'requires', target: '11/def-11.5' },
       { kind: 'requires', target: '11/thm-11.7' },
@@ -509,16 +556,16 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'The Diophantine equation $x^4 + y^4 = z^2$ has **no** solutions in positive integers $x, y, z$. Consequently, $x^4 + y^4 = w^4$ also has no solutions in positive integers.',
     keyIdea:
-      'Strengthen $w^4$ to $z^2$ so the induction closes! Choose a positive solution $(x_0, y_0, z_0)$ minimizing $z_0$ (forcing primitivity), apply Theorem 11.7 TWICE (first to $((x_0)^2, (y_0)^2, z_0)$, then to $(t, y_0, s)$) to extract a strictly smaller solution $x_1^4 + y_1^4 = z_1^2$ with $1 \\le z_1 < z_0$!',
+      'Strengthening the target from $w^4$ to $z^2$ lets the descent close onto itself. Pick a positive solution $(x_0, y_0, z_0)$ minimizing $z_0$ (forcing primitivity), apply Theorem 11.7 twice (first to $(x_0^2, y_0^2, z_0)$ and then to $(t, y_0, s)$), and extract a smaller solution $x_1^4 + y_1^4 = z_1^2$ with $1 \\le z_1 < z_0$.',
     whyItWorks:
-      'Why prove the STRONGER equation $x^4 + y^4 = z^2$ instead of $x^4 + y^4 = w^4$? Because applying Euclid’s Pythagorean parameterization twice turns one solution $(x_0, y_0, z_0)$ into a strictly smaller solution $(x_1, y_1, z_1)$ of the EXACT same shape, creating an impossible infinite descending staircase of positive integers!',
+      'Proving the stronger claim $x^4 + y^4 = z^2$ works because two applications of Euclid’s Pythagorean parametrization map any solution $(x_0, y_0, z_0)$ to a strictly smaller positive solution $(x_1, y_1, z_1)$ of the same equation, contradicting Well-Ordering on $z_0$.',
     steps: [
       {
         label: '1. Minimal Solution Forces Primitivity',
         math: [
           'd = \\gcd(x_0, y_0) > 1 \\implies d^4 \\mid z_0^2 \\implies d^2 \\mid z_0 \\implies (x_0/d, y_0/d, z_0/d^2) \\text{ smaller } (\\bot)',
         ],
-        note: 'By Well-Ordering, pick $(x_0, y_0, z_0) \\in (\\mathbb{Z}_{>0})^3$ minimizing $z_0$. Then $\\gcd(x_0, y_0) = 1$, so $(x_0^2, y_0^2, z_0)$ is a primitive Pythagorean triple; WLOG $x_0$ is even.',
+        note: 'By Well-Ordering, choose $(x_0, y_0, z_0) \\in (\\mathbb{Z}_{>0})^3$ minimizing $z_0$. Minimality forces $\\gcd(x_0, y_0) = 1$, so $(x_0^2, y_0^2, z_0)$ is a primitive Pythagorean triple; WLOG take $x_0$ even.',
         tag: 'thm-11.9-min',
         chips: [{ text: 'Minimize z₀ ⇒ primitive', tone: 'blue' }],
       },
@@ -527,7 +574,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'x_0^2 = 2st, \\qquad y_0^2 = s^2 - t^2, \\qquad z_0 = s^2 + t^2 \\qquad (s > t \\ge 1,\\; \\gcd(s, t) = 1)',
         ],
-        note: 'If $s$ were even and $t$ odd, $y_0^2 = s^2 - t^2 \\equiv 3 \\pmod{4}$ (impossible). Thus $s$ is odd and $t = 2r$ is even! Writing $(x_0/2)^2 = sr$ with $\\gcd(s, r) = 1$ gives $s = z_1^2$ and $r = w^2$ (so $t = 2w^2$) by Lemma 11.6.',
+        note: 'If $s$ were even and $t$ odd, then $y_0^2 = s^2 - t^2 \\equiv 3 \\pmod{4}$, which is impossible. Thus $s$ is odd and $t = 2r$ is even, so $(x_0/2)^2 = sr$ with $\\gcd(s, r) = 1$ gives $s = z_1^2$ and $t = 2w^2$ by Lemma 11.6.',
         isKeyManipulation: true,
         tag: 'thm-11.9-p1',
         chips: [
@@ -540,7 +587,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           't^2 + y_0^2 = s^2 \\implies t = 2uv, \\qquad y_0 = u^2 - v^2, \\qquad s = u^2 + v^2 \\qquad (\\gcd(u, v) = 1)',
         ],
-        note: 'Since $\\gcd(t, s) = 1$ and $t$ is even, $(t, y_0, s)$ is ANOTHER primitive Pythagorean triple! Comparing $2uv = t = 2w^2$ gives $uv = w^2$, so Lemma 11.6 forces $u = x_1^2$ and $v = y_1^2$.',
+        note: 'Since $\\gcd(t, s) = 1$ and $t$ is even, $(t, y_0, s)$ is again a primitive Pythagorean triple. Equating $2uv = t = 2w^2$ gives $uv = w^2$ with $\\gcd(u, v) = 1$, so Lemma 11.6 forces $u = x_1^2$ and $v = y_1^2$.',
         isKeyManipulation: true,
         tag: 'thm-11.9-p2',
         chips: [{ text: 'uv = w² ⇒ u = x₁², v = y₁²', tone: 'blue' }],
@@ -550,12 +597,12 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'x_1^4 + y_1^4 = u^2 + v^2 = s = z_1^2, \\qquad z_0 = s^2 + t^2 = z_1^4 + t^2 > z_1^4 \\ge z_1 \\ge 1 \\; (\\bot)',
         ],
-        note: 'This produces a brand-new positive solution $(x_1, y_1, z_1)$ with $0 < z_1 < z_0$, contradicting minimality! Finally, $x^4 + y^4 = w^4$ implies $x^4 + y^4 = (w^2)^2$, so FLT for $n = 4$ holds immediately.',
+        note: 'This constructs a positive solution $(x_1, y_1, z_1)$ with $1 \\le z_1 < z_0$, contradicting minimality of $z_0$. Setting $z = w^2$ then rules out $x^4 + y^4 = w^4$ immediately.',
         isKeyManipulation: true,
         tag: 'thm-11.9-desc',
         chips: [
           { text: '1 ≤ z₁ < z₀ (⊥)', tone: 'red' },
-          { text: 'Proves FLT n = 4!', tone: 'gold' },
+          { text: 'Proves FLT n = 4', tone: 'gold' },
         ],
       },
     ],
@@ -570,7 +617,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
               '\\text{Primitive } (2st, s^2 - t^2, s^2 + t^2):\\; \\text{Area} = st(s^2 - t^2) = w^2 \\; (\\gcd(s,t)=1,\\; s \\not\\equiv t \\pmod{2})',
               '\\implies s = a^2,\\; t = b^2,\\; s^2 - t^2 = c^2 \\implies a^4 - b^4 = c^2 \\quad (\\gcd(a,b)=1,\\; a \\not\\equiv b \\pmod{2})',
             ],
-            note: 'Pick an integer right triangle with square area minimizing hypotenuse $z$: dividing out $d = \\gcd(X, Y, Z)$ divides the area by $d^2$, reducing to a primitive triple. Since $s, t, s^2 - t^2$ are pairwise coprime, Lemma 11.6 forces each factor to be a square, giving $a^4 - b^4 = c^2$!',
+            note: 'Choose an integer right triangle of square area minimizing hypotenuse $z$: dividing out $d = \\gcd(X, Y, Z)$ divides the area by $d^2$, so the minimal triangle is primitive. Since $s, t, s^2 - t^2$ are pairwise coprime, Lemma 11.6 makes each a square, yielding $a^4 - b^4 = c^2$.',
             isKeyManipulation: true,
             tag: 'area-link',
             chips: [{ text: 'Area = w² ⇒ a⁴ − b⁴ = c²', tone: 'blue', tag: 'area-link' }],
@@ -581,7 +628,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
               '\\gcd(a^2 - b^2, a^2 + b^2) = 1 \\implies a^2 - b^2 = u^2,\\; a^2 + b^2 = v^2 \\quad (u, v \\text{ odd},\\; v > u \\ge 1)',
               '2a^2 = v^2 + u^2, \\qquad 2b^2 = v^2 - u^2 \\;\\text{ (with } a \\text{ odd, } b \\text{ even since } a^2 - b^2 = u^2 \\equiv 1 \\pmod{4}\\text{)}',
             ],
-            note: 'Adding and subtracting gives $2a^2 = v^2 + u^2$ and $2b^2 = v^2 - u^2$, so $\\frac{b^2}{2} = \\frac{v-u}{2} \\cdot \\frac{v+u}{2}$. Since $a \\not\\equiv b \\pmod{2}$ and $a^2 - b^2 = u^2 \\equiv 1 \\pmod{4}$, $a$ is odd and $b$ is even!',
+            note: 'Adding and subtracting yields $2a^2 = v^2 + u^2$ and $2b^2 = v^2 - u^2$. Since $a \\not\\equiv b \\pmod{2}$ and $a^2 - b^2 = u^2 \\equiv 1 \\pmod{4}$, we must have $a$ odd and $b$ even.',
             isKeyManipulation: true,
             tag: 'area-fac',
             chips: [{ text: '2a² = v² + u², b²/2 = ef', tone: 'green', tag: 'area-fac' }],
@@ -592,17 +639,54 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
               'e := \\frac{v + u}{2},\\; f := \\frac{v - u}{2} \\in \\mathbb{Z}_{>0} \\implies e^2 + f^2 = \\frac{v^2 + u^2}{2} = a^2,\\; \\frac{1}{2}ef = \\frac{v^2 - u^2}{8} = \\left(\\frac{b}{2}\\right)^2',
               '1 \\le a < a^4 + b^4 = s^2 + t^2 \\le z \\; (\\bot); \\qquad w^4 + y^4 = x^4 \\implies \\triangle(x^4 - y^4,\\; 2x^2 y^2,\\; x^4 + y^4) \\text{ has area } (xyw^2)^2',
             ],
-            note: 'Thus $(e, f, a)$ is a strictly smaller integer right triangle with square area $(b/2)^2$ and hypotenuse $a < s^2 + t^2 \\le z$, contradicting minimality! Hence no integer right triangle has square area (equivalently $x^4 - y^4 = z^2$ has no positive solution), and any $w^4 + y^4 = x^4$ would yield the square-area triangle $(x^4 - y^4, 2x^2y^2, x^4 + y^4)$ of area $(xyw^2)^2$, proving FLT $n = 4$!',
+            note: 'Then $(e, f, a)$ is a smaller integer right triangle with square area $(b/2)^2$ and hypotenuse $a < s^2 + t^2 \\le z$, contradicting minimality. Hence no integer right triangle has square area, and any solution to $w^4 + y^4 = x^4$ would produce the square-area triangle $(x^4 - y^4, 2x^2 y^2, x^4 + y^4)$, proving FLT for $n = 4$.',
             tag: 'area-desc',
-            chips: [{ text: 'No integer right △ has square area!', tone: 'gold', tag: 'area-desc' }],
+            chips: [{ text: 'No integer right △ has square area', tone: 'gold', tag: 'area-desc' }],
+          },
+        ],
+      },
+      {
+        title: 'Proof 3 · Direct Difference-of-Squares Descent (No Pythagorean Theorem)',
+        summary: 'Bypass Theorem 11.7 by factoring x⁴ = (z + y²)(z − y²) and 4b⁴ = (a² + y)(a² − y) twice with Lemma 11.6 alone.',
+        steps: [
+          {
+            label: '1. Factor x⁴ = (z + y²)(z − y²) and Eliminate One Case mod 4',
+            math: [
+              'x = 2k \\implies \\left(\\frac{z + y^2}{2}\\right)\\left(\\frac{z - y^2}{2}\\right) = 4k^4, \\qquad \\gcd\\!\\left(\\frac{z + y^2}{2},\\; \\frac{z - y^2}{2}\\right) = 1',
+              '\\frac{z + y^2}{2} = a^4,\\; \\frac{z - y^2}{2} = 4b^4 \\implies z = a^4 + 4b^4,\\; y^2 = a^4 - 4b^4 \\quad (a \\text{ odd},\\; \\gcd(a, b) = 1)',
+            ],
+            note: 'Minimize $z$ in $x^4 + y^4 = z^2$ (forcing $\\gcd(x, y) = 1$, $z$ odd, WLOG $x = 2k$ even, $y$ odd). The coprime factors sum to odd $z$, so one is $a^4$ and the other is $4b^4$ by Lemma 11.6; the opposite assignment gives $y^2 + a^4 = 4b^4 \\equiv 0 \\pmod{4}$, impossible for odd $y, a$.',
+            isKeyManipulation: true,
+            tag: 'dos-step1',
+            chips: [{ text: 'z = a⁴ + 4b⁴, y² = a⁴ − 4b⁴', tone: 'blue', tag: 'dos-step1' }],
+          },
+          {
+            label: '2. Factor 4b⁴ = (a² + y)(a² − y) Using Lemma 11.6 Again',
+            math: [
+              '4b^4 = a^4 - y^2 = (a^2 + y)(a^2 - y) \\implies \\left(\\frac{a^2 + y}{2}\\right)\\left(\\frac{a^2 - y}{2}\\right) = b^4',
+              '\\gcd(a, y) = 1 \\implies \\gcd\\!\\left(\\frac{a^2 + y}{2},\\; \\frac{a^2 - y}{2}\\right) = 1 \\implies \\frac{a^2 + y}{2} = u^4,\\; \\frac{a^2 - y}{2} = v^4',
+            ],
+            note: 'Since $a^4 = y^2 + 4b^4 > y^2$, both $(a^2 \\pm y)/2$ are positive integers summing to $a^2$ with difference $y$. Any common prime $p$ of $a^2$ and $y$ is odd and divides $a^4 - y^2 = 4b^4$, contradicting $\\gcd(a, b) = 1$; thus Lemma 11.6 splits them into fourth powers $u^4$ and $v^4$.',
+            isKeyManipulation: true,
+            tag: 'dos-step2',
+            chips: [{ text: '(a² ± y)/2 = u⁴, v⁴', tone: 'green', tag: 'dos-step2' }],
+          },
+          {
+            label: '3. Add the Fourth Powers to Descend Directly to u⁴ + v⁴ = a²',
+            math: [
+              'u^4 + v^4 = \\frac{a^2 + y}{2} + \\frac{a^2 - y}{2} = a^2, \\qquad 1 \\le a \\le a^4 < a^4 + 4b^4 = z \\quad (\\bot)',
+            ],
+            note: 'Adding the two expressions eliminates $y$ and yields a positive solution $(u, v, a)$ to $u^4 + v^4 = a^2$ with $1 \\le a < z$, contradicting minimality of $z$ without invoking Theorem 11.7.',
+            tag: 'dos-step3',
+            chips: [{ text: 'u⁴ + v⁴ = a² with a < z (⊥)', tone: 'gold', tag: 'dos-step3' }],
           },
         ],
       },
     ],
     takeaway:
-      'Strengthening $x^4 + y^4 = w^4$ to $x^4 + y^4 = z^2$ is the textbook lesson of Infinite Descent: broaden the target equation so the descended variables satisfy the EXACT same form!',
+      'Strengthening $x^4 + y^4 = w^4$ to $x^4 + y^4 = z^2$ illustrates a key principle of infinite descent: broaden the claim when needed so the descended variables satisfy the same equation.',
     pitfall:
-      'Never attempt Fermat’s descent directly on $x^4 + y^4 = w^4$: the second Pythagorean step yields $x_1^4 + y_1^4 = z_1^2$ (a SQUARE on the RHS, not a fourth power), so the descent only closes if you strengthen the claim to $x^4 + y^4 = z^2$ first!',
+      'Trying to descend directly on $x^4 + y^4 = w^4$ stalls because the second parametrization produces $x_1^4 + y_1^4 = z_1^2$ with a square on the right-hand side rather than a fourth power.',
     relations: [
       { kind: 'requires', target: '11/lem-11.6' },
       { kind: 'requires', target: '11/thm-11.7' },
@@ -624,16 +708,16 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     page: 406,
     bookFigure: 'Fig 11.3 · Fermat Two-Stage Descent vs. p-adic Descent',
     statement:
-      'Let $p \\equiv 3 \\pmod{4}$ be a prime. Then the equation\n$$x^2 + y^2 = pz^2$$\nhas **NO** nonzero integer solutions (its unique integer solution is $(x, y, z) = (0, 0, 0)$).',
+      'Let $p \\equiv 3 \\pmod{4}$ be a prime. Then the equation\n$$x^2 + y^2 = pz^2$$\nhas **no** nonzero integer solutions (its unique integer solution is $(x, y, z) = (0, 0, 0)$).',
     keyIdea:
-      'For $p \\equiv 3 \\pmod{4}$, $-1$ is a quadratic non-residue mod $p$, so $p \\mid (x^2 + y^2)$ forces $p \\mid x$ AND $p \\mid y$, shrinking $S = x^2 + y^2 + z^2$ to $S/p^2$ (equivalently, clashing even $v_p(x^2 + y^2) = 2\\min(v_p(x), v_p(y))$ against odd $v_p(pz^2) = 1 + 2v_p(z)$)!',
+      'Because $-1$ is a quadratic non-residue modulo $p \\equiv 3 \\pmod{4}$, the divisibility $p \\mid (x^2 + y^2)$ forces $p \\mid x$ and $p \\mid y$. That shrinks $S = x^2 + y^2 + z^2$ to $S/p^2$, or in one line contrasts even $v_p(x^2 + y^2) = 2\\min(v_p(x), v_p(y))$ against odd $v_p(pz^2) = 1 + 2v_p(z)$.',
     steps: [
       {
-        label: '1. Modular Split Lock for p ≡ 3 (mod 4)',
+        label: '1. Modular Split Condition for p ≡ 3 (mod 4)',
         math: [
           'p \\nmid y \\implies (xy^{-1})^2 \\equiv -1 \\pmod{p} \\implies 1 \\equiv (xy^{-1})^{p-1} \\equiv (-1)^{(p-1)/2} = -1 \\pmod{p} \\; (\\bot)',
         ],
-        note: 'Because $p = 4k + 3$, $\\frac{p - 1}{2} = 2k + 1$ is odd, so Fermat’s Little Theorem forbids $-1$ from being a square mod $p$. Thus $p \\mid (x^2 + y^2) \\implies p \\mid x$ and $p \\mid y$!',
+        note: 'For $p = 4k + 3$, the exponent $(p - 1)/2 = 2k + 1$ is odd, so Fermat’s Little Theorem rules out $-1$ as a square modulo $p$. Hence $p \\mid (x^2 + y^2)$ forces both $p \\mid x$ and $p \\mid y$.',
         isKeyManipulation: true,
         tag: 'thm-11.10-lock',
         chips: [{ text: 'p | (x²+y²) ⇒ p | x and p | y', tone: 'blue' }],
@@ -643,17 +727,17 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'x = px_1,\\; y = py_1 \\implies p^2(x_1^2 + y_1^2) = pz^2 \\implies p \\mid z \\implies z = pz_1 \\implies x_1^2 + y_1^2 = pz_1^2',
         ],
-        note: 'Choosing a nonzero solution minimizing $S = x^2 + y^2 + z^2 > 0$ yields a new nonzero solution $(x_1, y_1, z_1)$ with norm $S / p^2 < S$, contradiction!',
+        note: 'Taking a nonzero solution minimizing $S = x^2 + y^2 + z^2 > 0$ produces another nonzero solution $(x_1, y_1, z_1)$ with strictly smaller norm $S/p^2 < S$, a contradiction.',
         isKeyManipulation: true,
         tag: 'thm-11.10-desc',
         chips: [{ text: 'Norm shrinks: S → S/p² (⊥)', tone: 'red' }],
       },
       {
-        label: '3. Instant p-adic Valuation Parity Clash (One-Line Version)',
+        label: '3. Direct p-adic Valuation Parity Clash (One-Line Version)',
         math: [
           'z \\neq 0 \\implies v_p(pz^2) = 1 + 2v_p(z) \\text{ (odd)}, \\qquad v_p(x^2 + y^2) = 2\\min\\bigl(v_p(x), v_p(y)\\bigr) \\text{ (even)} \\; (\\bot)',
         ],
-        note: 'Writing $x = p^m a, y = p^m b$ with $m = \\min(v_p(x), v_p(y))$ and $p \\nmid \\gcd(a, b)$ gives $p \\nmid (a^2 + b^2)$, locking $v_p(x^2 + y^2) = 2m$ even against $1 + 2v_p(z)$ odd! Contrast $p = 5 \\equiv 1 \\pmod{4}$: $1^2 + 2^2 = 5 \\cdot 1^2$ works!',
+        note: 'Factoring out $p^m$ where $m = \\min(v_p(x), v_p(y))$ leaves $p \\nmid (a^2 + b^2)$, so $v_p(x^2 + y^2) = 2m$ is even while $v_p(pz^2) = 1 + 2v_p(z)$ is odd. Contrast $p = 5 \\equiv 1 \\pmod{4}$, where $1^2 + 2^2 = 5 \\cdot 1^2$ holds.',
         isKeyManipulation: true,
         tag: 'thm-11.10-vp',
         chips: [
@@ -665,19 +749,19 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: 'Proof 2 · Gaussian Integer Norm Valuation in ℤ[i]',
-        summary: 'Factor x² + y² = N(x + iy) in the UFD ℤ[i], where every prime p ≡ 3 (mod 4) stays inert and forces even vₚ!',
+        summary: 'Factor x² + y² = N(x + iy) in the UFD ℤ[i], where every prime p ≡ 3 (mod 4) stays inert and forces even vₚ.',
         steps: [
           {
             label: '1. Factor x² + y² as a Gaussian norm N(α)',
             math: ['\\alpha := x + iy \\in \\mathbb{Z}[i], \\qquad N(\\alpha) = \\alpha\\overline{\\alpha} = x^2 + y^2 = pz^2'],
-            note: 'Because $N : \\mathbb{Z}[i] \\to \\mathbb{Z}_{\\ge 0}$ is multiplicative, the equation becomes $N(x + iy) = p z^2$.',
+            note: 'Since the norm $N : \\mathbb{Z}[i] \\to \\mathbb{Z}_{\\ge 0}$ is multiplicative, the Diophantine equation reads $N(x + iy) = p z^2$ in $\\mathbb{Z}[i]$.',
             tag: 'zi-norm',
             chips: [{ text: 'N(x + iy) = pz²', tone: 'blue', tag: 'zi-norm' }],
           },
           {
             label: '2. Inertness of p ≡ 3 (mod 4) in ℤ[i]',
             math: ['p \\equiv 3 \\pmod{4} \\implies p \\text{ is prime in } \\mathbb{Z}[i] \\text{ with } N(p) = p^2'],
-            note: 'If $p = \\pi \\overline{\\pi}$ split in $\\mathbb{Z}[i]$, then $p = a^2 + b^2$, impossible mod $4$. Thus $p$ remains irreducible (prime) in the UFD $\\mathbb{Z}[i]$.',
+            note: 'If $p = \\pi \\overline{\\pi}$ factored non-trivially in $\\mathbb{Z}[i]$, then $p = a^2 + b^2$, which is impossible mod $4$. Thus $p$ remains prime in the UFD $\\mathbb{Z}[i]$.',
             isKeyManipulation: true,
             tag: 'zi-inert',
             chips: [{ text: 'p inert in ℤ[i], N(p) = p²', tone: 'green', tag: 'zi-inert' }],
@@ -685,7 +769,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '3. Compare exact powers of p in N(α) vs. pz²',
             math: ['\\alpha = p^k \\beta \\; (p \\nmid \\beta) \\implies v_p(N(\\alpha)) = 2k \\; (\\text{even}) \\neq 1 + 2v_p(z) \\; (\\text{odd}) \\; (\\bot)'],
-            note: 'Since $p \\equiv 3 \\pmod{4}$ is prime in $\\mathbb{Z}[i]$ and real ($\\overline{p} = p$), $p \\nmid \\beta$ implies $p \\nmid \\overline{\\beta}$ and hence $p \\nmid \\beta\\overline{\\beta} = N(\\beta)$. Thus every factor of $p$ in $\\alpha$ contributes $N(p) = p^2$ to $N(\\alpha)$, forcing $v_p(x^2 + y^2) = 2k$ (even) against $v_p(pz^2)$ (odd), impossible unless $z = 0$!',
+            note: 'Since $p \\equiv 3 \\pmod{4}$ is prime in $\\mathbb{Z}[i]$ and real ($\\overline{p} = p$), $p \\nmid \\beta$ implies $p \\nmid \\overline{\\beta}$ and hence $p \\nmid \\beta\\overline{\\beta} = N(\\beta)$. Thus every factor of $p$ in $\\alpha$ contributes $N(p) = p^2$ to $N(\\alpha)$, forcing $v_p(x^2 + y^2) = 2k$ (even) against $v_p(pz^2)$ (odd), impossible unless $z = 0$.',
             tag: 'zi-done',
             chips: [{ text: '2k ≠ 1 + 2vₚ(z) (⊥)', tone: 'gold', tag: 'zi-done' }],
           },
@@ -693,9 +777,9 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Whenever $p \\equiv 3 \\pmod{4}$, the $p$-adic valuation of $x^2 + y^2$ is ALWAYS EVEN ($2\\min(v_p(x), v_p(y))$); immediately killing any equation where the RHS has an odd $v_p$!',
+      'For any prime $p \\equiv 3 \\pmod{4}$, the valuation $v_p(x^2 + y^2) = 2\\min(v_p(x), v_p(y))$ is always even, which rules out any equation whose opposite side carries an odd $p$-adic valuation.',
     pitfall:
-      'The hypothesis $p \\equiv 3 \\pmod{4}$ is non-negotiable: for $p = 2$ ($1^2 + 1^2 = 2 \\cdot 1^2$) and every prime $p \\equiv 1 \\pmod{4}$ (e.g. $1^2 + 2^2 = 5 \\cdot 1^2$), $x^2 + y^2 = pz^2$ has infinitely many primitive nonzero solutions!',
+      'The congruence $p \\equiv 3 \\pmod{4}$ is essential: for $p = 2$ ($1^2 + 1^2 = 2 \\cdot 1^2$) and every prime $p \\equiv 1 \\pmod{4}$ (such as $1^2 + 2^2 = 5 \\cdot 1^2$), the equation $x^2 + y^2 = pz^2$ has infinitely many primitive nonzero solutions.',
     relations: [
       { kind: 'requires', target: '11/def-11.2' },
       { kind: 'motivates', target: '11/thm-11.17' },
@@ -717,9 +801,9 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $a$ and $b$ be positive integers such that $ab + 1$ divides $a^2 + b^2$. Show that\n$$k = \\frac{a^2 + b^2}{ab + 1}$$\nis the square of an integer.',
     keyIdea:
-      'Enlarge the search domain to $\\mathcal{S}_k = \\{(x, y) \\in \\mathbb{Z}_{\\ge 0}^2 \\setminus \\{(0,0)\\} : x^2 + y^2 = k(xy + 1)\\}$, minimize $x + y$ with $x \\ge y \\ge 0$, and flip $x$ to the second Vieta root $x\' = ky - x = \\frac{y^2 - k}{x}$: sum gives integrality, equation sign gives $x\' \\ge 0$, and product gives $x\' < x$ until $y = 0 \\implies k = x^2$!',
+      'Rewrite the condition as $x^2 - kxy + y^2 = k$ and enlarge the domain to $\\mathcal{S}_k = \\{(x, y) \\in \\mathbb{Z}_{\\ge 0}^2 \\setminus \\{(0,0)\\} : x^2 + y^2 = k(xy + 1)\\}$ so the boundary $y = 0$ (where $k = x^2$) is included. Minimizing $x + y$ with $x \\ge y \\ge 0$ and replacing $x$ by the companion root $x\' = ky - x = (y^2 - k)/x$ forces $y = 0$.',
     whyItWorks:
-      'Picture the hyperbola $x^2 - kxy + y^2 = k$: fixing the smaller coordinate $y$ slices the curve horizontally at TWO points $x$ and $x\'$. Vieta’s sum $x + x\' = ky$ guarantees $x\'$ is an integer, while the product $xx\' = y^2 - k$ forces $x\'$ to jump strictly closer to the axes; sliding you downhill until one coordinate hits $0$ and reveals $k = x^2$!',
+      'Fixing $y$ in $x^2 - kxy + y^2 = k$ gives a monic quadratic in $x$. Vieta’s sum $x + x\' = ky$ guarantees that the second root $x\'$ is an integer, the equation itself forbids $x\' \\le -1$, and the product $xx\' = y^2 - k$ ensures $x\' < x$ whenever $y \\ge 1$, so the minimal solution must sit on the axis $y = 0$ where $k = x^2$.',
     steps: [
       {
         label: '1. Enlarge Domain & Choose Minimal Pair (x, y)',
@@ -727,11 +811,11 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           '\\mathcal{S}_k := \\{(x, y) \\in \\mathbb{Z}_{\\ge 0}^2 \\setminus \\{(0,0)\\} : x^2 + y^2 = k(xy + 1)\\}',
           '(x, y) \\in \\mathcal{S}_k \\text{ minimizes } x + y \\; (x \\ge y \\ge 0)',
         ],
-        note: 'Allowing $0$ (not both zero) gives a clean landing pad! If $y = 0$, then $x^2 = k(0 + 1) = k$, so $k = x^2$ is already a perfect square.',
+        note: 'Admitting $0$ (while excluding $(0, 0)$) creates a clean base case: if $y = 0$, the equation reduces directly to $x^2 = k$, so $k$ is a perfect square.',
         tag: 'thm-11.11-min',
         chips: [
           { text: 'Allow y = 0 boundary', tone: 'blue' },
-          { text: 'y = 0 ⇒ k = x²!', tone: 'green' },
+          { text: 'y = 0 ⇒ k = x²', tone: 'green' },
         ],
       },
       {
@@ -740,7 +824,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'f(t) = t^2 - (ky)t + (y^2 - k) = 0',
           'x\' = ky - x \\in \\mathbb{Z}, \\qquad x\' = \\frac{y^2 - k}{x}',
         ],
-        note: 'Suppose for contradiction that $x \\ge y \\ge 1$. Treating $x$ as one root of $f(t) = 0$, the sum formula proves $x\' \\in \\mathbb{Z}$, while the product formula controls its size!',
+        note: 'Assume for contradiction that $x \\ge y \\ge 1$. Treating $x$ as one root of $f(t) = 0$, Vieta’s sum shows $x\' = ky - x \\in \\mathbb{Z}$, while Vieta’s product $x\' = (y^2 - k)/x$ controls its magnitude.',
         isKeyManipulation: true,
         tag: 'thm-11.11-vieta',
         chips: [
@@ -754,7 +838,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'x\' \\le -1 \\implies k(x\'y + 1) \\le k(-y + 1) \\le 0',
           'x\'^2 + y^2 \\ge 1 + 1 = 2 > 0 \\quad (\\bot)',
         ],
-        note: 'Equivalently, since the known root satisfies $x \\ge 1 > -1$, having $x\' \\le -1$ would force $f(-1) = (-1 - x)(-1 - x\') \\le 0$, contradicting $f(-1) = k(y - 1) + y^2 + 1 > 0$. Hence $x\' \\ge 0$ and $(x\', y) \\neq (0, 0)$ (as $y \\ge 1$), placing $(x\', y) \\in \\mathcal{S}_k$!',
+        note: 'Equivalently, since $x \\ge 1 > -1$, having $x\' \\le -1$ would force $f(-1) = (-1 - x)(-1 - x\') \\le 0$, contradicting $f(-1) = k(y - 1) + y^2 + 1 > 0$. Thus $x\' \\ge 0$ and $(x\', y) \\in \\mathcal{S}_k$.',
         isKeyManipulation: true,
         tag: 'thm-11.11-nonneg',
         chips: [{ text: 'f(−1) > 0 ⇒ x′ ≥ 0', tone: 'green' }],
@@ -765,7 +849,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'x\' = \\frac{y^2 - k}{x} < \\frac{y^2}{x} \\le \\frac{x^2}{x} = x',
           'x\' + y < x + y \\; (\\bot) \\implies y = 0 \\implies k = x^2',
         ],
-        note: 'For example at $k = 4$: $(112, 30) \\to (30, 8) \\to (8, 2) \\to (2, 0) \\implies k = 2^2 = 4$. Thus $y \\ge 1$ is impossible, forcing $k = x^2$!',
+        note: 'For instance at $k = 4$, the descent traces $(112, 30) \\to (30, 8) \\to (8, 2) \\to (2, 0)$, confirming $k = 2^2 = 4$. Since $y \\ge 1$ contradicts minimality of $x + y$, we must have $y = 0$ and $k = x^2$.',
         isKeyManipulation: true,
         tag: 'thm-11.11-desc',
         chips: [
@@ -775,9 +859,9 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Every complete Vieta Jumping proof checks THREE things for the flipped root $x\'$: (1) integrality via $B(y) - x$, (2) membership in the domain ($x\' \\ge 0$ or $x\' > 0$), and (3) strict descent $x\' < x$!',
+      'A complete Vieta jumping proof verifies three properties for the flipped root $x\'$: integrality from the sum of roots, domain membership ($x\' \\ge 0$ or $x\' > 0$), and strict descent $x\' < x$.',
     pitfall:
-      'Never skip proving $x\' \\ge 0$: if $x\'$ were negative, $(x\', y)$ would leave $\\mathcal{S}_k$ and no contradiction would occur!',
+      'Do not skip proving $x\' \\ge 0$: if $x\'$ were negative, $(x\', y)$ would fall outside $\\mathcal{S}_k$ and would not contradict minimality.',
   },
   {
     id: 'def-11.12',
@@ -793,14 +877,14 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $d \\in \\mathbb{Z}_{>0}$ be a positive integer that is **not** a perfect square. The Diophantine equation\n$$x^2 - dy^2 = 1$$\nis called **Pell’s equation**, while $x^2 - dy^2 = -1$ is the **negative Pell equation**. Every Pell equation has the trivial integer solutions $(\\pm 1, 0)$. If $(x, y) \\in (\\mathbb{Z}_{>0})^2$ satisfies $x^2 - dy^2 = 1$, we call it a **positive solution**; the positive solution $(x_1, y_1)$ with $x_1$ minimal (equivalently $y_1$ minimal, or $x_1 + y_1\\sqrt{d} > 1$ minimal) is called the **fundamental solution**.',
     keyIdea:
-      'Because $x = \\sqrt{1 + dy^2}$ increases strictly with $y \\ge 1$, minimizing $x_1$, minimizing $y_1$, and minimizing $x_1 + y_1\\sqrt{d}$ ALL pick the exact same fundamental seed $(x_1, y_1)$; found rapidly by testing $y = 1, 2, 3, \\dots$ in $dy^2 + 1 = x^2$!',
+      'Because $x = \\sqrt{1 + dy^2}$ is strictly increasing for $y \\ge 1$, minimizing $x_1$, minimizing $y_1$, and minimizing $x_1 + y_1\\sqrt{d}$ all determine the same fundamental solution $(x_1, y_1)$, which for small $d$ is found by testing $dy^2 + 1 = x^2$ for $y = 1, 2, 3, \\dots$.',
     steps: [
       {
         label: '1. Why d Must Be Nonsquare',
         math: [
-          'd = m^2 \\implies x^2 - m^2 y^2 = (x - my)(x + my) = 1 \\implies x = \\pm 1,\\; y = 0 \\text{ ONLY}',
+          'd = m^2 \\implies x^2 - m^2 y^2 = (x - my)(x + my) = 1 \\implies x = \\pm 1,\\; y = 0 \\text{ only}',
         ],
-        note: 'When $d$ is a square, the LHS factors over $\\mathbb{Z}$, leaving only the two trivial solutions $(\\pm 1, 0)$.',
+        note: 'When $d = m^2$ is a square, the left-hand side factors into $(x - my)(x + my) = 1$ over $\\mathbb{Z}$, allowing only the trivial solutions $(\\pm 1, 0)$.',
         tag: 'def-11.12-sq',
         chips: [{ text: 'd = m² ⇒ trivial only', tone: 'red' }],
       },
@@ -809,7 +893,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'x = \\sqrt{1 + dy^2} \\text{ strictly increasing in } y \\ge 1 \\implies \\min x_1 \\iff \\min y_1 \\iff \\min(x_1 + y_1\\sqrt{d})',
         ],
-        note: 'Because $x = \\sqrt{1 + dy^2}$ increases strictly with $y \\ge 1$, minimizing $x_1$, minimizing $y_1$, and minimizing $x_1 + y_1\\sqrt{d}$ all pick out the exact same fundamental solution!',
+        note: 'Since $x = \\sqrt{1 + dy^2}$ grows strictly with $y \\ge 1$, the quantities $x$, $y$, and $x + y\\sqrt{d}$ are strictly increasing functions of one another and select the same minimal pair.',
         tag: 'def-11.12-min',
         chips: [{ text: 'Unique fundamental seed (x₁, y₁)', tone: 'blue' }],
       },
@@ -818,14 +902,16 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'd = 2:\\;(3, 2), \\quad d = 3:\\;(2, 1), \\quad d = 5:\\;(9, 4), \\quad d = 6:\\;(5, 2), \\quad d = 7:\\;(8, 3)',
         ],
-        note: 'Note for $d = 5$: $(2, 1)$ solves the NEGATIVE Pell $2^2 - 5(1)^2 = -1$, and squaring $(2 + \\sqrt{5})^2 = 9 + 4\\sqrt{5}$ produces $(9, 4)$!',
+        note: 'Notice that for $d = 5$, $(2, 1)$ solves the negative Pell equation $2^2 - 5(1)^2 = -1$, and squaring $(2 + \\sqrt{5})^2 = 9 + 4\\sqrt{5}$ produces $(x_1, y_1) = (9, 4)$.',
         isKeyManipulation: true,
         tag: 'def-11.12-tab',
         chips: [{ text: 'Test dy² + 1 = x² for y = 1, 2, …', tone: 'green' }],
       },
     ],
     takeaway:
-      'Memorize the first five fundamental Pell seeds ($d = 2, 3, 5, 6, 7$) and remember: if you spot a negative Pell solution $(u_1, v_1)$ first, squaring $(u_1 + v_1\\sqrt{d})^2$ hands you $(x_1, y_1)$ instantly!',
+      'Keep the small fundamental Pell solutions ($d = 2, 3, 5, 6, 7$) at hand, and note that squaring a minimal negative-Pell unit $(u_1 + v_1\\sqrt{d})^2$ produces $(x_1, y_1)$ directly.',
+    pitfall:
+      'Watch two common errors: forgetting to verify that $d$ is nonsquare (for $d = m^2$, only $(\\pm 1, 0)$ exist), and mistaking an arbitrary positive solution for the fundamental one (for $d = 2$, $(17, 12)$ solves $x^2 - 2y^2 = 1$, yet $(3, 2)$ is strictly smaller).',
   },
   {
     id: 'thm-11.14',
@@ -842,16 +928,16 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $d \\in \\mathbb{Z}_{>0}$ be nonsquare, and let $(x_1, y_1)$ be the fundamental solution to $x^2 - dy^2 = 1$. Define $(x_n, y_n)$ for $n \\ge 0$ by\n$$x_n + y_n\\sqrt{d} = (x_1 + y_1\\sqrt{d})^n.$$\nThen:\n(a) Every positive integer solution to $x^2 - dy^2 = 1$ is uniquely of the form $(x_n, y_n)$ for some $n \\ge 1$ (with all integer solutions given by $(\\pm x_n, \\pm y_n)$ for $n \\ge 0$).\n(b) The sequences $(x_n)$ and $(y_n)$ satisfy the matrix and second-order linear recurrences\n$$\\begin{pmatrix} x_{n+1} \\\\ y_{n+1} \\end{pmatrix} = \\begin{pmatrix} x_1 & dy_1 \\\\ y_1 & x_1 \\end{pmatrix} \\begin{pmatrix} x_n \\\\ y_n \\end{pmatrix}, \\qquad x_{n+1} = 2x_1 x_n - x_{n-1}, \\qquad y_{n+1} = 2x_1 y_n - y_{n-1},$$\nfor all $n \\ge 1$, with $x_0 = 1, y_0 = 0$.',
     keyIdea:
-      'Sandwich any positive solution $x + y\\sqrt{d}$ between consecutive powers $(x_1 + y_1\\sqrt{d})^n$ and $(x_1 + y_1\\sqrt{d})^{n+1}$: dividing by $(x_1 + y_1\\sqrt{d})^n$ traps a norm-$1$ element in $[1, x_1 + y_1\\sqrt{d})$, which MUST equal $1$ by minimality of $(x_1, y_1)$!',
+      'Bracket any positive solution $x + y\\sqrt{d}$ between consecutive powers $(x_1 + y_1\\sqrt{d})^n$ and $(x_1 + y_1\\sqrt{d})^{n+1}$. Multiplying by $(x_1 - y_1\\sqrt{d})^n$ lands a norm-$1$ element inside $[1, x_1 + y_1\\sqrt{d})$, which must equal $1$ by minimality of $(x_1, y_1)$.',
     whyItWorks:
-      'Think of multiplying by $\\varepsilon = x_1 + y_1\\sqrt{d}$ as taking one unit step up a logarithmic ruler. Because $\\varepsilon$ is the SMALLEST step strictly larger than $1$, any other positive solution must land on an exact tick mark $\\varepsilon^n$; otherwise dividing back by $\\varepsilon^n$ would squeeze a forbidden solution strictly between $1$ and $\\varepsilon$!',
+      'In the ring $\\mathbb{Z}[\\sqrt{d}]$, positive norm-$1$ units form a discrete multiplicative subgroup of $(1, \\infty)$. Because $\\varepsilon = x_1 + y_1\\sqrt{d}$ is its smallest element greater than $1$, every other element lies in some interval $[\\varepsilon^n, \\varepsilon^{n+1})$ and dividing by $\\varepsilon^n$ cannot produce a unit strictly between $1$ and $\\varepsilon$.',
     steps: [
       {
         label: '1. Multiplicativity of Norm Produces Infinitely Many Solutions',
         math: [
           'x_n^2 - d y_n^2 = (x_1 + y_1\\sqrt{d})^n(x_1 - y_1\\sqrt{d})^n = (x_1^2 - d y_1^2)^n = 1^n = 1',
         ],
-        note: 'Conjugation $a + b\\sqrt{d} \\mapsto a - b\\sqrt{d}$ is multiplicative on $\\mathbb{Z}[\\sqrt{d}]$, so every power $(x_1 + y_1\\sqrt{d})^n$ gives a valid positive solution $(x_n, y_n)$.',
+        note: 'Conjugation $a + b\\sqrt{d} \\mapsto a - b\\sqrt{d}$ is multiplicative on $\\mathbb{Z}[\\sqrt{d}]$, so every power $(x_1 + y_1\\sqrt{d})^n$ yields a valid positive integer solution $(x_n, y_n)$.',
         tag: 'thm-11.14-norm',
         chips: [{ text: 'N(αⁿ) = N(α)ⁿ = 1', tone: 'blue' }],
       },
@@ -861,7 +947,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           '(x_1 + y_1\\sqrt{d})^n \\le x + y\\sqrt{d} < (x_1 + y_1\\sqrt{d})^{n+1}',
           'u + v\\sqrt{d} := (x + y\\sqrt{d})(x_1 - y_1\\sqrt{d})^n \\implies 1 \\le u + v\\sqrt{d} < x_1 + y_1\\sqrt{d}',
         ],
-        note: 'Since $(x_1 + y_1\\sqrt{d})^{-1} = x_1 - y_1\\sqrt{d} \\in \\mathbb{Z}[\\sqrt{d}]$, the quotient $u + v\\sqrt{d}$ stays inside $\\mathbb{Z}[\\sqrt{d}]$ with $u^2 - dv^2 = 1$.',
+        note: 'Because $(x_1 + y_1\\sqrt{d})^{-1} = x_1 - y_1\\sqrt{d}$ lies in $\\mathbb{Z}[\\sqrt{d}]$, the quotient $u + v\\sqrt{d}$ also lies in $\\mathbb{Z}[\\sqrt{d}]$ with $u^2 - dv^2 = 1$.',
         isKeyManipulation: true,
         tag: 'thm-11.14-trap',
         chips: [{ text: '1 ≤ u + v√d < x₁ + y₁√d', tone: 'violet' }],
@@ -871,24 +957,26 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'u + v\\sqrt{d} > 1 \\implies 0 < u - v\\sqrt{d} = (u + v\\sqrt{d})^{-1} < 1 \\implies u > \\frac{1+0}{2} > 0,\\; v\\sqrt{d} > \\frac{1-1}{2} = 0',
         ],
-        note: 'If $u + v\\sqrt{d} > 1$, then $(u, v) \\in (\\mathbb{Z}_{>0})^2$ would be a positive solution strictly smaller than $(x_1, y_1)$, contradicting minimality! Hence $u + v\\sqrt{d} = 1$, i.e. $x + y\\sqrt{d} = (x_1 + y_1\\sqrt{d})^n$.',
+        note: 'If $u + v\\sqrt{d} > 1$, then $u > 0$ and $v > 0$, making $(u, v)$ a positive solution strictly smaller than $(x_1, y_1)$, contradicting minimality. Hence $u + v\\sqrt{d} = 1$ and $x + y\\sqrt{d} = (x_1 + y_1\\sqrt{d})^n$.',
         isKeyManipulation: true,
         tag: 'thm-11.14-uniq',
-        chips: [{ text: 'Exhausts ALL positive solutions!', tone: 'green' }],
+        chips: [{ text: 'Exhausts all positive solutions', tone: 'green' }],
       },
       {
         label: '4. Derive the Trace Recurrence via Characteristic Quadratic',
         math: [
           '\\alpha + \\bar{\\alpha} = 2x_1, \\; \\alpha\\bar{\\alpha} = 1 \\implies t^2 - 2x_1 t + 1 = 0 \\implies z_{n+1} = 2x_1 z_n - z_{n-1}',
         ],
-        note: 'Because $x_n = \\frac{\\alpha^n + \\bar{\\alpha}^n}{2}$ and $y_n = \\frac{\\alpha^n - \\bar{\\alpha}^n}{2\\sqrt{d}}$, BOTH sequences obey the exact same recurrence $z_{n+1} = 2x_1 z_n - z_{n-1}$!',
+        note: 'Since $x_n = (\\alpha^n + \\bar{\\alpha}^n)/2$ and $y_n = (\\alpha^n - \\bar{\\alpha}^n)/(2\\sqrt{d})$ are linear combinations of $\\alpha^n$ and $\\bar{\\alpha}^n$, both sequences satisfy $z_{n+1} = 2x_1 z_n - z_{n-1}$.',
         isKeyManipulation: true,
         tag: 'thm-11.14-rec',
         chips: [{ text: 'zₙ₊₁ = 2x₁ zₙ − zₙ₋₁', tone: 'gold' }],
       },
     ],
     takeaway:
-      'Once you find $(x_1, y_1)$, the trace recurrence $z_{n+1} = 2x_1 z_n - z_{n-1}$ spins out every solution in seconds, and multiplying any seed of $x^2 - dy^2 = N$ by $(x_1 + y_1\\sqrt{d})^n$ yields infinitely many solutions of norm $N$!',
+      'Once $(x_1, y_1)$ is known, the trace recurrence $z_{n+1} = 2x_1 z_n - z_{n-1}$ generates solutions rapidly, and multiplying any seed of $x^2 - dy^2 = N$ by $(x_1 + y_1\\sqrt{d})^n$ yields infinitely many solutions of norm $N$.',
+    pitfall:
+      'Powers of $(x_1 + y_1\\sqrt{d})$ exhaust all positive solutions of $x^2 - dy^2 = 1$, not of generalized Pell equations $x^2 - dy^2 = N$ with $|N| > 1$. A generalized Pell equation can have several inequivalent orbits, as in $x^2 - 2y^2 = 7$, whose seeds $(3, 1)$ and $(5, 3)$ generate disjoint families.',
     relations: [
       { kind: 'requires', target: '11/def-11.12' },
     ],
@@ -907,16 +995,16 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     page: 411,
     bookFigure: 'Fig 11.5 · Pell Hyperbolas x² − 2y² = ±1 & Unified Power Ladder',
     statement:
-      'Let $d \\in \\mathbb{Z}_{>0}$ be nonsquare.\n(a) **Local Obstructions:** If $x^2 - dy^2 = -1$ has an integer solution, then $4 \\nmid d$ and no prime $p \\equiv 3 \\pmod{4}$ divides $d$.\n(b) **Complete Solution Structure:** Whenever $x^2 - dy^2 = -1$ admits at least one positive integer solution, let $(u_1, v_1)$ be its minimal positive solution. Then ALL positive integer solutions to $x^2 - dy^2 = -1$ are given uniquely by the **odd** powers\n$$u_k + v_k\\sqrt{d} = (u_1 + v_1\\sqrt{d})^{2k+1} \\qquad (k = 0, 1, 2, \\dots),$$\nwhile the fundamental solution $(x_1, y_1)$ to $x^2 - dy^2 = +1$ satisfies $x_1 + y_1\\sqrt{d} = (u_1 + v_1\\sqrt{d})^2$ (so all positive $+1$ solutions are the **even** powers $(u_1 + v_1\\sqrt{d})^{2k}$ for $k \\ge 1$, while $k = 0$ gives $(1, 0)$).',
+      'Let $d \\in \\mathbb{Z}_{>0}$ be nonsquare.\n(a) **Local Obstructions:** If $x^2 - dy^2 = -1$ has an integer solution, then $4 \\nmid d$ and no prime $p \\equiv 3 \\pmod{4}$ divides $d$.\n(b) **Complete Solution Structure:** Whenever $x^2 - dy^2 = -1$ admits at least one positive integer solution, let $(u_1, v_1)$ be its minimal positive solution. Then all positive integer solutions to $x^2 - dy^2 = -1$ are given uniquely by the **odd** powers\n$$u_k + v_k\\sqrt{d} = (u_1 + v_1\\sqrt{d})^{2k+1} \\qquad (k = 0, 1, 2, \\dots),$$\nwhile the fundamental solution $(x_1, y_1)$ to $x^2 - dy^2 = +1$ satisfies $x_1 + y_1\\sqrt{d} = (u_1 + v_1\\sqrt{d})^2$ (so all positive $+1$ solutions are the **even** powers $(u_1 + v_1\\sqrt{d})^{2k}$ for $k \\ge 1$, while $k = 0$ gives $(1, 0)$).',
     keyIdea:
-      'The minimal negative-Pell unit $\\alpha = u_1 + v_1\\sqrt{d}$ sits STRICTLY below every $+1$ solution too (else $\\alpha(x - y\\sqrt{d})$ would produce an even smaller $-1$ solution!), so powers $\\alpha^m$ interlock the $-1$ (odd $m$) and $+1$ (even $m$) branches into one unified ladder!',
+      'When $x^2 - dy^2 = -1$ is solvable, its minimal unit $\\alpha = u_1 + v_1\\sqrt{d}$ is smaller than every $+1$ solution as well (otherwise $\\alpha(x - y\\sqrt{d})$ would yield a smaller $-1$ solution). Powers $\\alpha^m$ therefore alternate between the $-1$ branch (odd $m$) and the $+1$ branch (even $m$).',
     steps: [
       {
         label: '1. Local Obstructions Modulo 4 and Primes p ≡ 3 (mod 4)',
         math: [
           '4 \\mid d \\implies x^2 \\equiv -1 \\equiv 3 \\pmod{4} \\; (\\bot); \\qquad p \\equiv 3 \\pmod{4},\\; p \\mid d \\implies x^2 \\equiv -1 \\pmod{p} \\; (\\bot)',
         ],
-        note: 'Since $-1$ is never a square modulo $4$ or modulo any prime $p \\equiv 3 \\pmod{4}$, the negative Pell equation $x^2 - dy^2 = -1$ immediately forbids $4 \\mid d$ and every prime $p \\equiv 3 \\pmod{4}$ dividing $d$.',
+        note: 'Because $-1$ is neither a square modulo $4$ nor a square modulo any prime $p \\equiv 3 \\pmod{4}$, solvability of $x^2 - dy^2 = -1$ requires $4 \\nmid d$ and no prime $p \\equiv 3 \\pmod{4}$ dividing $d$.',
         tag: 'thm-11.15-obs',
         chips: [{ text: '4 ∤ d and no p ≡ 3 (mod 4) | d', tone: 'red' }],
       },
@@ -925,10 +1013,10 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '1 < x + y\\sqrt{d} < \\alpha \\; (x^2 - dy^2 = +1) \\implies r + s\\sqrt{d} := \\alpha(x - y\\sqrt{d}) \\text{ has } 1 < r + s\\sqrt{d} < \\alpha,\\; r^2 - ds^2 = -1 \\; (\\bot)',
         ],
-        note: 'Since $r + s\\sqrt{d} > 1$ forces $-1 < r - s\\sqrt{d} < 0$, averaging yields $r > 0$ and $s > 0$, contradicting minimality of $\\alpha$ among $-1$ solutions!',
+        note: 'Since $r + s\\sqrt{d} > 1$ and $N(r + s\\sqrt{d}) = -1$ force $-1 < r - s\\sqrt{d} < 0$, adding and subtracting yields $r > 0$ and $s > 0$, contradicting minimality of $\\alpha$ among $-1$ solutions.',
         isKeyManipulation: true,
         tag: 'thm-11.15-min',
-        chips: [{ text: 'α = u₁ + v₁√d minimizes ALL ±1', tone: 'blue' }],
+        chips: [{ text: 'α = u₁ + v₁√d minimizes all ±1', tone: 'blue' }],
       },
       {
         label: '3. Sandwich Between Powers αᵐ and Match Parity of Norm (−1)ᵐ',
@@ -936,7 +1024,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           '\\alpha^m \\le x + y\\sqrt{d} < \\alpha^{m+1} \\implies (x + y\\sqrt{d})\\alpha^{-m} = 1 \\implies x + y\\sqrt{d} = \\alpha^m',
           'N(\\alpha^m) = (-1)^m \\implies m = 2k + 1 \\text{ gives } -1, \\qquad m = 2k \\text{ gives } +1',
         ],
-        note: 'Thus odd powers exhaust $x^2 - dy^2 = -1$ while even powers exhaust $x^2 - dy^2 = +1$ with fundamental solution $\\alpha^2$!',
+        note: 'By the same interval-trapping argument as Theorem 11.14, every positive $\\pm 1$ solution is a power $\\alpha^m$: odd $m$ gives $x^2 - dy^2 = -1$, and even $m$ gives $x^2 - dy^2 = +1$ with fundamental solution $\\alpha^2$.',
         isKeyManipulation: true,
         tag: 'thm-11.15-lad',
         chips: [
@@ -945,18 +1033,20 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '4. Classic Counterexample: Obstructions Are NOT Sufficient (d = 34)',
+        label: '4. Classic Counterexample: Obstructions Are Not Sufficient (d = 34)',
         math: [
           'd = 34 = 2 \\cdot 17 \\text{ passes mod } 4 \\text{ and } p \\equiv 3, \\quad (x_1, y_1) = (35, 6)',
-          '2u_1 v_1 = 6 \\implies u_1^2 + 34v_1^2 = 35 \\text{ fails!}',
+          '2u_1 v_1 = 6 \\implies u_1^2 + 34v_1^2 = 35 \\text{ fails}',
         ],
-        note: 'Here $34 v_1^2 \\le 35$ forces $v_1 = 1, u_1 = 3$, yet $3^2 - 34(1)^2 = -25 \\neq -1$! So $x^2 - 34y^2 = -1$ has NO solution despite passing every local congruence check!',
+        note: 'Here $34 v_1^2 \\le 35$ forces $v_1 = 1$ and $u_1 = 3$, yet $3^2 - 34(1)^2 = -25 \\neq -1$. Hence $x^2 - 34y^2 = -1$ has no integer solution even though every local congruence condition holds.',
         tag: 'thm-11.15-d34',
-        chips: [{ text: 'd = 34: passes local, STILL fails!', tone: 'gold' }],
+        chips: [{ text: 'd = 34: passes local, still fails', tone: 'gold' }],
       },
     ],
     takeaway:
-      'To test whether $x^2 - dy^2 = -1$ is solvable once you know the $+1$ fundamental solution $(x_1, y_1)$, check if $(x_1, y_1)$ factors as $(u_1^2 + dv_1^2,\\; 2u_1 v_1)$, as in $d = 34$!',
+      'Once you know the $+1$ fundamental solution $(x_1, y_1)$, you can decide solvability of $x^2 - dy^2 = -1$ directly by testing whether $(x_1, y_1)$ has the form $(u_1^2 + dv_1^2,\\; 2u_1 v_1)$, as in $d = 34$.',
+    pitfall:
+      'Having $4 \\nmid d$ and no prime factor $q \\equiv 3 \\pmod{4}$ is necessary but not sufficient for $x^2 - dy^2 = -1$ to be solvable. The smallest counterexample is $d = 34 = 2 \\cdot 17$, whose continued fraction $\\sqrt{34} = [5; \\overline{1, 4, 1, 10}]$ has even period $L = 4$.',
     relations: [
       { kind: 'requires', target: '11/def-11.12' },
       { kind: 'requires', target: '11/thm-11.14' },
@@ -974,11 +1064,11 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     page: 413,
     source: 'Curriculum Pillar · Algorithmic Pell Solver',
     statement:
-      'For any non-square integer $d > 1$, the simple continued fraction of $\\sqrt{d}$ is periodic immediately after $a_0 = \\lfloor \\sqrt{d} \\rfloor$: $\\sqrt{d} = [a_0;\\, \\overline{a_1, a_2, \\dots, a_{L-1}, 2a_0}]$ with palindromic middle $(a_1, \\dots, a_{L-1})$ and minimal period $L \\ge 1$. Let $p_k / q_k$ be its $k$-th convergent ($p_{-1} = 1, q_{-1} = 0;\\; p_0 = a_0, q_0 = 1$). Then: (1) if $L$ is even, $(p_{L-1}, q_{L-1})$ is the fundamental solution of $x^2 - dy^2 = +1$, and $x^2 - dy^2 = -1$ has NO integer solution; (2) if $L$ is odd, $(p_{L-1}, q_{L-1})$ is the fundamental solution of $x^2 - dy^2 = -1$, and $(p_{2L-1}, q_{2L-1})$ is the fundamental solution of $x^2 - dy^2 = +1$.',
+      'For any non-square integer $d > 1$, the simple continued fraction of $\\sqrt{d}$ is periodic immediately after $a_0 = \\lfloor \\sqrt{d} \\rfloor$: $\\sqrt{d} = [a_0;\\, \\overline{a_1, a_2, \\dots, a_{L-1}, 2a_0}]$ with palindromic middle $(a_1, \\dots, a_{L-1})$ and minimal period $L \\ge 1$. Let $p_k / q_k$ be its $k$-th convergent ($p_{-1} = 1, q_{-1} = 0;\\; p_0 = a_0, q_0 = 1$). Then: (1) if $L$ is even, $(p_{L-1}, q_{L-1})$ is the fundamental solution of $x^2 - dy^2 = +1$, and $x^2 - dy^2 = -1$ has no integer solution; (2) if $L$ is odd, $(p_{L-1}, q_{L-1})$ is the fundamental solution of $x^2 - dy^2 = -1$, and $(p_{2L-1}, q_{2L-1})$ is the fundamental solution of $x^2 - dy^2 = +1$.',
     keyIdea:
-      'Every positive solution of $x^2 - dy^2 = \\pm 1$ approximates $\\sqrt{d}$ so tightly ($|x/y - \\sqrt{d}| < 1/(2y^2)$) that Legendre’s criterion forces $x/y$ to be a convergent $p_k/q_k$, and the integer recurrence $P_k, Q_k$ hits $Q_k = 1$ precisely at multiples of the period $L$!',
+      'Every positive solution of $|x^2 - dy^2| = 1$ approximates $\\sqrt{d}$ within $1/(2y^2)$, so Legendre’s criterion forces $x/y$ to be a convergent $p_k/q_k$ of $\\sqrt{d}$. The exact integer recurrence for $(P_k, Q_k)$ hits $Q_k = 1$ precisely at multiples of the period $L$, giving both the fundamental solution and the exact parity criterion for negative Pell.',
     whyItWorks:
-      'Solving $x^2 - dy^2 = 1$ means making $x/y$ insanely close to $\\sqrt{d}$; within $1/(2y^2)$! Continued fractions produce the world’s best rational approximations to $\\sqrt{d}$, so you never have to guess $(x_1, y_1)$: just unroll the periodic continued fraction of $\\sqrt{d}$ and pluck the exact convergent at the end of its first period!',
+      'Rewriting $x^2 - dy^2 = \\pm 1$ as $|x/y - \\sqrt{d}| = 1/(y(x + y\\sqrt{d})) < 1/(2y^2)$ shows that Pell solutions are unusually tight rational approximations to $\\sqrt{d}$. Continued fractions capture every such approximation, so computing one period of $\\sqrt{d}$ finds $(x_1, y_1)$ without trial and error.',
     steps: [
       {
         label: '1. Exact Integer Recurrence for √d = [a₀; a₁, a₂, …]',
@@ -986,7 +1076,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'P_0 = 0,\\; Q_0 = 1,\\; a_0 = \\lfloor \\sqrt{d} \\rfloor; \\qquad P_{k+1} = a_k Q_k - P_k,\\quad Q_{k+1} = \\frac{d - P_{k+1}^2}{Q_k},\\quad a_{k+1} = \\left\\lfloor \\frac{a_0 + P_{k+1}}{Q_{k+1}} \\right\\rfloor',
           '\\alpha_k = \\frac{\\sqrt{d} + P_k}{Q_k}, \\qquad p_k = a_k p_{k-1} + p_{k-2}, \\qquad q_k = a_k q_{k-1} + q_{k-2}',
         ],
-        note: 'By induction, $Q_k \\mid (d - P_k^2)$ at every step with $0 < P_k < \\sqrt{d}$ for $k \\ge 1$ ($P_0 = 0$) and $0 < Q_k < 2\\sqrt{d}$, so only finitely many integer pairs $(P_k, Q_k)$ exist; forcing periodicity (Lagrange’s theorem) with exact integer arithmetic and zero rounding error!',
+        note: 'By induction, $Q_k \\mid (d - P_k^2)$ at every step with $0 < P_k < \\sqrt{d}$ for $k \\ge 1$ ($P_0 = 0$) and $0 < Q_k < 2\\sqrt{d}$. Because only finitely many integer pairs $(P_k, Q_k)$ exist, the expansion is periodic and uses exact integer arithmetic.',
         isKeyManipulation: true,
         tag: 'cf-recurrence',
         chips: [{ text: 'Pure integer recurrence $(P_k, Q_k)$', tone: 'blue', tag: 'cf-recurrence' }],
@@ -997,7 +1087,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           '\\sqrt{d} = \\frac{\\alpha_{k+1} p_k + p_{k-1}}{\\alpha_{k+1} q_k + q_{k-1}} \\implies p_k^2 - d q_k^2 = (-1)^{k+1} Q_{k+1}',
           'Q_L = 1 \\iff a_L = 2a_0 \\implies p_{L-1}^2 - d q_{L-1}^2 = (-1)^L',
         ],
-        note: 'Equating rational and $\\sqrt{d}$-parts of $\\sqrt{d}(\\alpha_{k+1} q_k + q_{k-1}) = \\alpha_{k+1} p_k + p_{k-1}$ and using $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$ yields the exact norm formula $p_k^2 - d q_k^2 = (-1)^{k+1} Q_{k+1}$, and $Q_{k+1} = 1$ occurs iff $k + 1$ is a multiple of $L$!',
+        note: 'Equating rational and $\\sqrt{d}$-parts of $\\sqrt{d}(\\alpha_{k+1} q_k + q_{k-1}) = \\alpha_{k+1} p_k + p_{k-1}$ and using $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$ yields $p_k^2 - d q_k^2 = (-1)^{k+1} Q_{k+1}$, and $Q_{k+1} = 1$ holds precisely when $k + 1$ is a multiple of $L$.',
         isKeyManipulation: true,
         tag: 'cf-norm',
         chips: [{ text: '$p_k^2 - d q_k^2 = (-1)^{k+1} Q_{k+1}$', tone: 'gold', tag: 'cf-norm' }],
@@ -1005,32 +1095,32 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Parity of Period L Governs Negative Pell Solvability',
         math: [
-          'L \\text{ even}: \\; p_{mL-1}^2 - d q_{mL-1}^2 = (-1)^{mL} = +1 \\; (\\forall m \\ge 1) \\implies x^2 - dy^2 = -1 \\text{ unsolvable!}',
+          'L \\text{ even}: \\; p_{mL-1}^2 - d q_{mL-1}^2 = (-1)^{mL} = +1 \\; (\\forall m \\ge 1) \\implies x^2 - dy^2 = -1 \\text{ unsolvable}',
           'L \\text{ odd}: \\; p_{L-1}^2 - d q_{L-1}^2 = -1 \\quad (\\text{fundamental } -1), \\qquad p_{2L-1}^2 - d q_{2L-1}^2 = +1 \\quad (\\text{fundamental } +1)',
         ],
-        note: 'Because every positive solution $(x, y)$ of $|x^2 - dy^2| = 1$ (with $d \\ge 2$) satisfies $|x/y - \\sqrt{d}| = \\frac{1}{y(x + y\\sqrt{d})} < \\frac{1}{2y^2}$ (since $x + y\\sqrt{d} \\ge 1 + \\sqrt{2} > 2$), Legendre’s convergent theorem forces $(x, y) = (p_k, q_k)$ with $Q_{k+1} = 1$, hence $k = mL - 1$!',
+        note: 'Every positive solution $(x, y)$ of $|x^2 - dy^2| = 1$ (with $d \\ge 2$) satisfies $|x/y - \\sqrt{d}| = \\frac{1}{y(x + y\\sqrt{d})} < \\frac{1}{2y^2}$ since $x + y\\sqrt{d} \\ge 1 + \\sqrt{2} > 2$. Legendre’s criterion therefore forces $(x, y) = (p_k, q_k)$ with $Q_{k+1} = 1$, so $k = mL - 1$.',
         isKeyManipulation: true,
         tag: 'cf-parity',
         chips: [
-          { text: '$L$ odd $\\iff$ negative Pell solvable!', tone: 'green', tag: 'cf-parity' },
+          { text: '$L$ odd $\\iff$ negative Pell solvable', tone: 'green', tag: 'cf-parity' },
         ],
       },
       {
-        label: '4. Instant Algorithmic Payoff on d = 7, d = 13, and d = 34',
+        label: '4. Algorithmic Examples on d = 7, d = 13, and d = 34',
         math: [
           '\\sqrt{7} = [2;\\, \\overline{1, 1, 1, 4}] \\; (L = 4\\text{ even}) \\implies (p_3, q_3) = (8, 3) \\; (+1), \\; \\text{no } -1',
           '\\sqrt{13} = [3;\\, \\overline{1, 1, 1, 1, 6}] \\; (L = 5\\text{ odd}) \\implies (p_4, q_4) = (18, 5) \\; (-1), \\; (p_9, q_9) = (649, 180) \\; (+1)',
-          '\\sqrt{34} = [5;\\, \\overline{1, 4, 1, 10}] \\; (L = 4\\text{ even}) \\implies (p_3, q_3) = (35, 6) \\; (+1), \\; \\text{explaining Thm 11.15’s obstruction!}',
+          '\\sqrt{34} = [5;\\, \\overline{1, 4, 1, 10}] \\; (L = 4\\text{ even}) \\implies (p_3, q_3) = (35, 6) \\; (+1), \\; \\text{explaining Thm 11.15’s obstruction}',
         ],
-        note: 'Even monstrous fundamental solutions like $d = 61$ ($L = 11$, $(u_1, v_1) = (29718, 3805)$ and $(x_1, y_1) = (1766319049, 226153980)$) drop out mechanically in 11 integer additions!',
+        note: 'Even large fundamental solutions such as $d = 61$ ($L = 11$, $(u_1, v_1) = (29718, 3805)$ and $(x_1, y_1) = (1766319049, 226153980)$) follow directly from $11$ integer steps of the recurrence.',
         tag: 'cf-examples',
         chips: [{ text: '$\\sqrt{34}$ has $L = 4$ (even) $\\implies$ no $-1$', tone: 'violet', tag: 'cf-examples' }],
       },
     ],
     takeaway:
-      'Continued fractions convert Pell’s equation from guesswork into a guaranteed integer algorithm: run $(P_k, Q_k, a_k)$ until $a_L = 2a_0$, read the parity of $L$ for $-1$ solvability, and take $(p_{L-1}, q_{L-1})$!',
+      'Continued fractions make Pell’s equation algorithmic: iterate $(P_k, Q_k, a_k)$ until $a_L = 2a_0$, read the parity of $L$ for $-1$ solvability, and evaluate $(p_{L-1}, q_{L-1})$.',
     pitfall:
-      'Do NOT stop at $a_L = 2a_0$ and take $(p_L, q_L)$: the fundamental solution is the convergent ONE STEP BEFORE $2a_0$, namely $(p_{L-1}, q_{L-1})$ (using $a_0, a_1, \\dots, a_{L-1}$)!',
+      'Do not take $(p_L, q_L)$ at $a_L = 2a_0$: the fundamental solution is the convergent one index earlier, $(p_{L-1}, q_{L-1})$, built from $a_0, a_1, \\dots, a_{L-1}$.',
     relations: [
       { kind: 'requires', target: '11/def-11.12' },
       { kind: 'requires', target: '11/thm-11.14' },
@@ -1050,9 +1140,9 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Every nonnegative integer $n \\ge 0$ can be written as the sum of four integer squares: $n = a^2 + b^2 + c^2 + d^2$ with $a, b, c, d \\in \\mathbb{Z}$.',
     keyIdea:
-      'Three modular moves: (1) Euler’s Four-Square Identity shows products of 4-square sums stay 4-square sums, reducing the problem to odd primes $p$; (2) Pigeonhole finds $x^2 + y^2 + 1 \\equiv 0 \\pmod{p}$, giving $mp = a^2 + b^2 + c^2 + d^2$ with $1 \\le m < p$; (3) Infinite Descent shrinks $m$ strictly until $m = 1$!',
+      'The proof combines three steps: Euler’s Four-Square Identity makes four-square sums multiplicative and reduces the theorem to odd primes $p$; Pigeonhole produces $x^2 + y^2 + 1 \\equiv 0 \\pmod{p}$ with $1 \\le m < p$; and infinite descent using quaternion multiplication shrinks $m$ down to $1$.',
     whyItWorks:
-      'Two squares fail on numbers like $3$ and $7$, and three squares still fail on $7, 15, 23$ (anything $7 \\pmod 8$). Four squares have JUST enough room so that Pigeonhole guarantees a small multiple $mp$ is a sum of four squares, and quaternion multiplication lets you divide out the leftover factor $m$ cleanly!',
+      'Two squares fail on primes $p \\equiv 3 \\pmod{4}$, and three squares fail on $4^a(8b + 7)$. With four squares, Pigeonhole already gives a small multiple $mp$ of any odd prime $p$ as a sum of four squares, and the multiplicative quaternion norm lets us divide out the multiplier $m$ by reducing coordinates modulo $m$.',
     steps: [
       {
         label: '1. Euler’s Four-Square Identity Reduces to Primes',
@@ -1060,7 +1150,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           '(a_1^2 + a_2^2 + a_3^2 + a_4^2)(b_1^2 + b_2^2 + b_3^2 + b_4^2) = c_1^2 + c_2^2 + c_3^2 + c_4^2',
           '0 = 0^2+0^2+0^2+0^2, \\qquad 1 = 1^2+0^2+0^2+0^2, \\qquad 2 = 1^2+1^2+0^2+0^2',
         ],
-        note: 'Just like norms of complex numbers preserve sums of two squares, norms of quaternions $q = a_1 + a_2 i + a_3 j + a_4 k$ preserve sums of four squares! Because $0, 1, 2$ work trivially, it suffices to represent every odd prime $p$.',
+        note: 'Just as the complex norm preserves sums of two squares, the quaternion norm $N(a_1 + a_2 i + a_3 j + a_4 k)$ preserves sums of four squares. Since $0, 1, 2$ are trivial, it suffices to represent every odd prime $p$.',
         tag: 'lag-euler',
         chips: [{ text: 'Quaternion norm reduces $n$ to odd prime $p$', tone: 'blue', tag: 'lag-euler' }],
       },
@@ -1070,7 +1160,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'A = \\{x^2 \\bmod p : 0 \\le x \\le \\tfrac{p-1}{2}\\}, \\quad B = \\{-1 - y^2 \\bmod p : 0 \\le y \\le \\tfrac{p-1}{2}\\}',
           '|A| + |B| = (p + 1) > p \\implies x^2 + y^2 + 1^2 + 0^2 = mp \\quad \\text{with } 1 \\le m < p',
         ],
-        note: 'Both $A$ and $B$ contain $\\frac{p+1}{2}$ distinct residues modulo $p$, so their sizes sum to $p + 1 > p$. By Pigeonhole they MUST overlap, giving $x^2 + y^2 + 1 = mp$ with $0 < x^2 + y^2 + 1 \\le 2(\\frac{p-1}{2})^2 + 1 < p^2$, hence $1 \\le m < p$!',
+        note: 'Both $A$ and $B$ have $(p + 1)/2$ distinct residues mod $p$, so $|A| + |B| = p + 1 > p$. By the Pigeonhole Principle they intersect, giving $x^2 + y^2 + 1 = mp$ with $0 < mp \\le 2((p-1)/2)^2 + 1 < p^2$, hence $1 \\le m < p$.',
         isKeyManipulation: true,
         tag: 'lag-php',
         chips: [{ text: '$x^2 + y^2 + 1 = mp$ ($1 \\le m < p$)', tone: 'gold', tag: 'lag-php' }],
@@ -1082,15 +1172,228 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'm > 1 \\text{ odd}:\\; r_i \\equiv x_i \\pmod{m},\\; |r_i| < \\frac{m}{2} \\implies \\sum_{i=1}^4 r_i^2 = m m\' \\; (0 < m\' < m)',
           'q_x \\overline{q_r} = c_1 + c_2 i + c_3 j + c_4 k \\implies m \\mid c_i,\\; m\' p = \\sum_{i=1}^4 (c_i/m)^2',
         ],
-        note: 'Take the minimal multiplier $m \\ge 1$ with $mp = \\sum x_i^2$. If $m$ is even, pairing same-parity coordinates halves $m$ directly. If $m > 1$ is odd, take least-absolute residues $|r_i| < m/2$ (so $\\sum r_i^2 < m^2 \\implies m\' < m$; if $m\' = 0$, then $m \\mid x_i \\implies m^2 \\mid mp \\implies m \\mid p$, impossible since $1 < m < p$). Multiplying $q_x \\overline{q_r}$ (conjugate $\\overline{q_r} = r_1 - r_2 i - r_3 j - r_4 k$) makes $c_1 = \\sum x_i r_i \\equiv \\sum x_i^2 \\equiv 0 \\pmod{m}$ and each $c_j$ a sum of differences $x_a r_b - x_b r_a \\equiv 0 \\pmod{m}$, giving $m\' p = \\sum (c_i/m)^2$ with $0 < m\' < m$ and forcing $m = 1$!',
+        note: 'Take the least $m \\ge 1$ with $mp = \\sum x_i^2$. If $m$ is even, pairing same-parity coordinates halves $m$. If $m > 1$ is odd, choose residues $|r_i| < m/2$ mod $m$; then $\\sum r_i^2 = m m\' < m^2$ with $m\' > 0$ (since $m \\mid x_i$ for all $i$ would force $m^2 \\mid mp$, contradicting $1 < m < p$). In $q_x \\overline{q_r}$, every coordinate $c_i$ is divisible by $m$, giving $m\' p = \\sum (c_i/m)^2$ with $0 < m\' < m$ and forcing $m = 1$.',
         isKeyManipulation: true,
         tag: 'lag-desc',
-        chips: [{ text: 'Descent forces $m = 1 \\implies p = \\sum x_i^2$!', tone: 'green', tag: 'lag-desc' }],
+        chips: [{ text: 'Descent forces $m = 1 \\implies p = \\sum x_i^2$', tone: 'green', tag: 'lag-desc' }],
       },
     ],
     takeaway:
-      'Every nonnegative integer is a sum of four squares (while numbers of the form $4^a(8b + 7)$ fail for three squares); the proof showcases Pigeonhole + multiplicative norm identity + Infinite Descent working in harmony!',
+      'Every nonnegative integer is a sum of four squares, whereas integers of the form $4^a(8b + 7)$ require all four. The proof is a standard model of combining Pigeonhole, a multiplicative norm identity, and descent.',
     pitfall:
-      'Forgetting that $0^2$ is allowed! For example $7 = 2^2 + 1^2 + 1^2 + 1^2$ uses four positive squares, whereas $5 = 2^2 + 1^2 + 0^2 + 0^2$ uses two zeros.',
+      'Remember that $0^2$ is permitted: for example, $7 = 2^2 + 1^2 + 1^2 + 1^2$ uses four positive squares, while $5 = 2^2 + 1^2 + 0^2 + 0^2$ uses two zeros.',
+  },
+  {
+    id: 'thm-11.18',
+    chapter: 11,
+    badge: 'Thm 11.18',
+    title: "Legendre's Three-Square Obstruction 4ᵃ(8b + 7)",
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'Burton §13.3 Thm 13.5 (Sums of Three Squares)',
+    priority: 'essential',
+    statement:
+      'No positive integer of the form\n$$n = 4^a(8b + 7) \\qquad (a, b \\in \\mathbb{Z}_{\\ge 0})$$\ncan be written as a sum of three integer squares $x^2 + y^2 + z^2$. Conversely, by **Legendre’s Three-Square Theorem** (1798), every nonnegative integer $n$ not of the form $4^a(8b + 7)$ is a sum of three integer squares, explaining precisely why Lagrange’s Four-Square Theorem (Thm 11.17) requires four squares.',
+    keyIdea:
+      'Modulo $8$, squares lie in $\\{0, 1, 4\\}$, so three squares can never sum to $7 \\pmod{8}$. Whenever $4 \\mid (x^2 + y^2 + z^2)$, reducing modulo $4$ forces $x, y, z$ all even, letting us divide by $4$ repeatedly until $a = 0$ leaves $8b + 7$.',
+    whyItWorks:
+      'Three residues from $\\{0, 1, 4\\}$ modulo $8$ can produce $0, 1, 2, 3, 4, 5, 6$, omitting only $7 \\pmod{8}$. Scaling by $4^a$ cannot evade this obstruction because $x^2 + y^2 + z^2 \\equiv 0 \\pmod{4}$ forces every variable to be even, allowing us to cancel $4$ step by step down to $8b + 7$.',
+    steps: [
+      {
+        label: '1. Base Case a = 0: Three Squares Modulo 8 Never Hit 7',
+        math: [
+          't \\in \\mathbb{Z} \\implies t^2 \\equiv 0, 1, \\text{ or } 4 \\pmod{8}',
+          'x^2 + y^2 + z^2 \\bmod 8 \\in \\{0, 1, 2, 3, 4, 5, 6\\} \\not\\ni 7 \\implies 8b + 7 \\neq x^2 + y^2 + z^2',
+        ],
+        note: 'Even squares satisfy $(2k)^2 \\equiv 0, 4 \\pmod{8}$ and odd squares satisfy $(2k + 1)^2 \\equiv 1 \\pmod{8}$. Testing all sums of three elements from $\\{0, 1, 4\\}$ mod $8$ yields every residue except $7$, establishing the base case $a = 0$.',
+        isKeyManipulation: true,
+        tag: 'thm-11.18-mod8',
+        chips: [{ text: 'Squares mod 8 ∈ {0, 1, 4}', tone: 'blue' }],
+      },
+      {
+        label: '2. Parity Constraint Modulo 4 Forces x, y, z All Even',
+        math: [
+          'a \\ge 1 \\implies x^2 + y^2 + z^2 = 4^a(8b + 7) \\equiv 0 \\pmod{4}',
+          't^2 \\equiv 0 \\text{ or } 1 \\pmod{4} \\implies x^2 + y^2 + z^2 \\equiv (\\#\\text{ odd among } x, y, z) \\pmod{4} \\implies 2 \\mid x,\\; 2 \\mid y,\\; 2 \\mid z',
+        ],
+        note: 'Modulo $4$, each square is $0$ or $1$, so $x^2 + y^2 + z^2 \\pmod{4}$ simply counts the number of odd variables among $x, y, z$. Reaching $0 \\pmod{4}$ is possible only when all three are even, giving $x = 2x_1, y = 2y_1, z = 2z_1$.',
+        isKeyManipulation: true,
+        tag: 'thm-11.18-mod4',
+        chips: [{ text: '4 | (x²+y²+z²) ⇒ x, y, z all even', tone: 'violet' }],
+      },
+      {
+        label: '3. Descent on the Power a Down to the Blocked Case a = 0',
+        math: [
+          '(2x_1)^2 + (2y_1)^2 + (2z_1)^2 = 4^a(8b + 7) \\implies x_1^2 + y_1^2 + z_1^2 = 4^{a-1}(8b + 7)',
+          '\\text{Repeat } a \\text{ times} \\implies x_a^2 + y_a^2 + z_a^2 = 8b + 7 \\quad (\\bot)',
+        ],
+        note: 'Dividing through by $4$ lowers the exponent from $a$ to $a - 1$ while preserving the form $4^{a-1}(8b + 7)$. Repeating $a$ times (or minimizing $a \\ge 0$) produces a three-square representation of $8b + 7$, contradicting Step 1.',
+        isKeyManipulation: true,
+        tag: 'thm-11.18-desc',
+        chips: [{ text: 'Strip 4ᵃ ⇒ 8b + 7 (⊥)', tone: 'red' }],
+      },
+      {
+        label: '4. Legendre Converse and Why Four Squares Suffice Everywhere',
+        math: [
+          'n = x^2 + y^2 + z^2 \\iff n \\neq 4^a(8b + 7) \\quad (\\text{Legendre, 1798})',
+          '4^a(8b + 7) = (2^a)^2(8b + 6) + (2^a)^2 = (2^a u)^2 + (2^a v)^2 + (2^a w)^2 + (2^a)^2',
+        ],
+        note: 'Legendre proved via ternary quadratic forms that $4^a(8b + 7)$ is the only obstruction to three squares. Subtracting $(2^a)^2$ leaves $4^a(8b + 6)$, where $8b + 6 \\equiv 6 \\pmod{8}$ is a sum of three squares, recovering Lagrange’s Four-Square Theorem (Thm 11.17).',
+        tag: 'thm-11.18-leg',
+        chips: [{ text: '4th square clears 4ᵃ(8b + 7)', tone: 'gold' }],
+      },
+    ],
+    takeaway:
+      'When testing whether $n$ can be a sum of three squares, divide out all factors of $4$ first: if the odd or $2 \\pmod{4}$ quotient lands on $7 \\pmod{8}$, no representation exists.',
+    pitfall:
+      'Do not forget the $4^a$ factor: integers such as $28 = 4 \\cdot 7$ and $60 = 4 \\cdot 15$ are not $7 \\pmod{8}$, yet they still cannot be sums of three squares. Conversely, $4 \\mid n$ alone is not an obstruction, since $4 = 2^2 + 0^2 + 0^2$ and $12 = 2^2 + 2^2 + 2^2$.',
+    relations: [
+      { kind: 'requires', target: '4/thm-4.2' },
+      { kind: 'motivates', target: '11/thm-11.17' },
+    ],
+  },
+  {
+    id: 'thm-11.19',
+    chapter: 11,
+    badge: 'Thm 11.19',
+    title: "Finite & Infinite Continued Fractions, Convergents & Legendre's Criterion",
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'Burton §15.2–15.3 Thm 15.1–15.9 (Continued Fractions)',
+    priority: 'essential',
+    statement:
+      'Every real number $x \\in \\mathbb{R}$ admits a simple continued fraction $x = [a_0; a_1, a_2, \\dots]$ (finite iff $x \\in \\mathbb{Q}$, generated by Euclid’s Algorithm; infinite and unique iff $x \\notin \\mathbb{Q}$, with $a_0 = \\lfloor x \\rfloor \\in \\mathbb{Z}$ and $a_k \\in \\mathbb{Z}_{>0}$ for $k \\ge 1$). Defining convergents $C_k = p_k / q_k = [a_0; a_1, \\dots, a_k]$ by $p_{-2}=0, p_{-1}=1, q_{-2}=1, q_{-1}=0$ and\n$$p_k = a_k p_{k-1} + p_{k-2}, \\qquad q_k = a_k q_{k-1} + q_{k-2} \\qquad (k \\ge 0):$$\n(a) **Unimodular Determinant:** $p_k q_{k-1} - q_k p_{k-1} = (-1)^{k-1}$, forcing $\\gcd(p_k, q_k) = 1$.\n(b) **Alternating Bracketing & Error:** For irrational $x$, $C_0 < C_2 < \\dots < x < \\dots < C_3 < C_1$ and $\\left|x - \\frac{p_k}{q_k}\\right| < \\frac{1}{q_k q_{k+1}}$.\n(c) **Legendre’s Criterion:** If $\\gcd(a, b) = 1$, $b > 0$, and $\\left|x - \\frac{a}{b}\\right| < \\frac{1}{2b^2}$, then $\\frac{a}{b}$ must be a convergent $p_k / q_k$ of $x$.',
+    keyIdea:
+      'Each partial quotient $a_k$ multiplies by the $2 \\times 2$ matrix $\\begin{pmatrix} a_k & 1 \\\\ 1 & 0 \\end{pmatrix}$ of determinant $-1$, giving $p_k q_{k-1} - q_k p_{k-1} = (-1)^{k-1}$, alternating convergence around $x$, and a tail $\\omega > 1$ whenever $|x - a/b| < 1/(2b^2)$ so that $a/b$ is literally a convergent of $x$.',
+    whyItWorks:
+      'Iteratively taking integer parts and inverting fractional remainders expresses $x$ through a product of determinant-$(-1)$ matrices. Taking determinants guarantees reduced convergents that alternate above and below $x$ with error below $1/(q_k q_{k+1})$, and Legendre’s criterion shows that any approximation tighter than $1/(2b^2)$ must occur among these convergents, explaining why every Pell solution of $\\sqrt{d}$ is a convergent.',
+    steps: [
+      {
+        label: '1. Floor Iteration, Euclidean Quotients & Matrix Recurrence',
+        math: [
+          'x_0 := x,\\; a_k := \\lfloor x_k \\rfloor,\\; x_{k+1} := \\frac{1}{x_k - a_k} > 1 \\quad (x_k \\notin \\mathbb{Z})',
+          '\\begin{pmatrix} p_k & p_{k-1} \\\\ q_k & q_{k-1} \\end{pmatrix} = \\begin{pmatrix} a_0 & 1 \\\\ 1 & 0 \\end{pmatrix}\\begin{pmatrix} a_1 & 1 \\\\ 1 & 0 \\end{pmatrix}\\cdots\\begin{pmatrix} a_k & 1 \\\\ 1 & 0 \\end{pmatrix}, \\qquad x = \\frac{x_{k+1} p_k + p_{k-1}}{x_{k+1} q_k + q_{k-1}}',
+        ],
+        note: 'For rational $x = r_0/r_1$, the $a_k$ are the Euclidean quotients of Theorem 1.10 so the process terminates; for irrational $x$, every $x_k \\notin \\mathbb{Z}$ so it continues forever. Induction by right-multiplying by $\\begin{pmatrix} a_k & 1 \\\\ 1 & 0 \\end{pmatrix}$ proves both recurrences and the tail identity for $x$.',
+        tag: 'thm-11.19-mat',
+        chips: [{ text: 'Matrix product det = (−1)ᵏ⁺¹', tone: 'blue' }],
+      },
+      {
+        label: '2. Unimodular Determinant, Coprimality & Alternating Bracketing',
+        math: [
+          'p_k q_{k-1} - q_k p_{k-1} = (-1)^{k+1} = (-1)^{k-1} \\implies \\gcd(p_k, q_k) = 1',
+          'C_k - C_{k-1} = \\frac{(-1)^{k-1}}{q_k q_{k-1}}, \\qquad C_k - C_{k-2} = \\frac{(-1)^k a_k}{q_k q_{k-2}} \\implies C_0 < C_2 < \\dots < C_3 < C_1',
+        ],
+        note: 'Taking determinants yields $p_k q_{k-1} - q_k p_{k-1} = (-1)^{k-1}$, immediately forcing $\\gcd(p_k, q_k) = 1$. Dividing by $q_k q_{k-1}$ shows consecutive convergents alternate with shrinking gaps, while $p_k q_{k-2} - q_k p_{k-2} = (-1)^k a_k$ makes even convergents increase and odd convergents decrease.',
+        isKeyManipulation: true,
+        tag: 'thm-11.19-det',
+        chips: [
+          { text: 'pₖqₖ₋₁ − qₖpₖ₋₁ = (−1)ᵏ⁻¹', tone: 'green' },
+          { text: 'C₀ < C₂ < ⋯ < C₃ < C₁', tone: 'violet' },
+        ],
+      },
+      {
+        label: '3. Exact Tail Remainder and Tight Error Bound',
+        math: [
+          'x - \\frac{p_k}{q_k} = \\frac{x_{k+1} p_k + p_{k-1}}{x_{k+1} q_k + q_{k-1}} - \\frac{p_k}{q_k} = \\frac{(-1)^k}{q_k(x_{k+1} q_k + q_{k-1})}',
+          'x_{k+1} > a_{k+1} \\implies x_{k+1} q_k + q_{k-1} > a_{k+1} q_k + q_{k-1} = q_{k+1} \\implies \\left|x - \\frac{p_k}{q_k}\\right| < \\frac{1}{q_k q_{k+1}}',
+        ],
+        note: 'The sign $(-1)^k$ places $x$ strictly above every even convergent $C_{2m}$ and strictly below every odd convergent $C_{2m+1}$. Since $x_{k+1} > \\lfloor x_{k+1} \\rfloor = a_{k+1}$, the denominator exceeds $q_k q_{k+1}$, yielding $|x - p_k/q_k| < 1/(q_k q_{k+1}) < 1/q_k^2$.',
+        isKeyManipulation: true,
+        tag: 'thm-11.19-err',
+        chips: [{ text: '|x − pₖ/qₖ| < 1 / (qₖ qₖ₊₁)', tone: 'blue' }],
+      },
+      {
+        label: '4. Proof of Legendre’s Criterion (Foundation for Pell in Thm 11.16)',
+        math: [
+          '\\frac{a}{b} = [c_0; c_1, \\dots, c_m] \\;\\text{ with }\\; x - \\frac{a}{b} = \\frac{(-1)^m \\theta}{b^2} \\quad \\left(0 < \\theta < \\frac{1}{2}\\right)',
+          'x = \\frac{\\omega r_m + r_{m-1}}{\\omega s_m + s_{m-1}} \\implies \\omega = \\frac{1}{\\theta} - \\frac{s_{m-1}}{b} > 2 - 1 = 1 \\implies x = [c_0; \\dots, c_m, \\omega]',
+        ],
+        note: 'Expand $a/b = [c_0; c_1, \\dots, c_m]$, adjusting the parity of $m$ via $[\\dots, c_r] = [\\dots, c_r - 1, 1]$ so $(-1)^m$ matches the sign of $x - a/b$. Solving $x = (\\omega r_m + r_{m-1})/(\\omega s_m + s_{m-1})$ with $r_m/s_m = a/b$ gives $\\omega = 1/\\theta - s_{m-1}/b > 2 - 1 = 1$, so expanding $\\omega > 1$ exhibits $a/b$ as a convergent of $x$.',
+        isKeyManipulation: true,
+        tag: 'thm-11.19-leg',
+        chips: [{ text: '|x − a/b| < 1/(2b²) ⇒ convergent', tone: 'gold' }],
+      },
+    ],
+    takeaway:
+      'Continued fractions extend Euclid’s Algorithm to all real numbers, and Legendre’s criterion ($|x - a/b| < \\frac{1}{2b^2} \\implies a/b$ is a convergent) is the bridge showing that every solution to $x^2 - dy^2 = \\pm 1$ appears among the convergents of $\\sqrt{d}$ in Theorem 11.16.',
+    pitfall:
+      'Note two subtleties: the constant $1/(2b^2)$ in Legendre’s criterion cannot be relaxed to $1/b^2$ (for $\\sqrt{2} = [1; \\overline{2}]$, $4/3$ satisfies $|\\sqrt{2} - 4/3| \\approx 0.0809 < 1/9$, yet $4/3$ is not a convergent of $\\sqrt{2}$); and finite rational continued fractions have two forms $[a_0; \\dots, a_m] = [a_0; \\dots, a_m - 1, 1]$ ($a_m \\ge 2$), whereas infinite irrational expansions are unique.',
+    relations: [
+      { kind: 'requires', target: '1/thm-1.10' },
+      { kind: 'motivates', target: '11/thm-11.16' },
+    ],
+  },
+  {
+    id: 'thm-11.20',
+    chapter: 11,
+    badge: 'Thm 11.20',
+    title: 'Farey Sequences, Unimodular Neighbors & Mediant Approximation',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'Burton §15.4 Thm 15.10–15.11 (Farey Fractions)',
+    priority: 'low-prob',
+    statement:
+      'For each integer $n \\ge 1$, the **Farey sequence** $\\mathcal{F}_n$ is the strictly increasing list of all reduced fractions $a/b \\in [0, 1]$ with $0 \\le a \\le b \\le n$ and $\\gcd(a, b) = 1$ (from $0/1$ to $1/1$). For any two consecutive terms $\\frac{a}{b} < \\frac{c}{d}$ in $\\mathcal{F}_n$:\n(a) **Unimodular Neighbor Law:** $bc - ad = 1$ and $b + d > n$.\n(b) **Mediant Insertion:** The **mediant** $\\frac{a + c}{b + d}$ is automatically reduced, satisfies $\\frac{a}{b} < \\frac{a + c}{b + d} < \\frac{c}{d}$, and is the unique fraction of smallest denominator strictly between $a/b$ and $c/d$ (first entering at level $\\mathcal{F}_{b + d}$).\n(c) **Farey Approximation Bound:** For every real $x \\in [0, 1]$ and $n \\ge 1$, some $a/b \\in \\mathcal{F}_n$ satisfies $\\left|x - \\frac{a}{b}\\right| \\le \\frac{1}{b(n + 1)}$.',
+    keyIdea:
+      'Consecutive Farey fractions correspond to primitive lattice vectors $(b, a)$ and $(d, c)$ in $\\mathbb{Z}^2$ with determinant $bc - ad = 1$. Any fraction $h/k$ between them writes as $(k, h) = v(b, a) + u(d, c)$ with integers $u, v \\ge 1$, forcing $k \\ge b + d$ with unique minimum at the mediant $(u, v) = (1, 1)$.',
+    whyItWorks:
+      'The determinant identity $bc - ad = 1$ implies that $(b, a)$ and $(d, c)$ form a $\\mathbb{Z}$-basis of $\\mathbb{Z}^2$, leaving no lattice points strictly inside their fundamental triangle. Every fraction between $a/b$ and $c/d$ is therefore a positive integer linear combination of these two vectors, so the smallest denominator that can enter between them is $b + d$, realized uniquely by the mediant $(a + c)/(b + d)$.',
+    steps: [
+      {
+        label: '1. Inductive Proof of Unimodular Neighbors bc − ad = 1',
+        math: [
+          '\\frac{a}{b} < \\frac{h}{k} < \\frac{c}{d} \\; (bc - ad = 1) \\implies u := bh - ak \\ge 1,\\; v := kc - dh \\ge 1',
+          'h = av + cu, \\qquad k = bv + du \\ge b + d > n',
+        ],
+        note: 'For $\\mathcal{F}_1 = (0/1, 1/1)$, we have $1 \\cdot 1 - 0 \\cdot 1 = 1$ and $1 + 1 > 1$. Assuming $bc - ad = 1$ and $b + d > n$ in $\\mathcal{F}_n$, any new term $h/k$ at level $k = n + 1$ satisfies $h = av + cu$ and $k = bv + du$ with $u, v \\ge 1$, so $n + 1 = k \\ge b + d \\ge n + 1$ forces $u = v = 1$ and $b + d = n + 1$.',
+        isKeyManipulation: true,
+        tag: 'thm-11.20-ind',
+        chips: [{ text: 'bc − ad = 1 and b + d > n', tone: 'blue' }],
+      },
+      {
+        label: '2. Mediant Insertion, Automatic Reduction & Lattice Area 1/2',
+        math: [
+          '\\frac{h}{k} = \\frac{a + c}{b + d}: \\qquad b(a + c) - a(b + d) = bc - ad = 1, \\qquad (b + d)c - (a + c)d = 1',
+          '\\operatorname{Area}\\bigl(\\triangle((0,0), (b,a), (d,c))\\bigr) = \\frac{1}{2}|bc - ad| = \\frac{1}{2} \\quad (\\text{zero interior lattice points})',
+        ],
+        note: 'Setting $u = v = 1$ shows that the mediant $(a + c)/(b + d)$ is the unique fraction inserted between $a/b$ and $c/d$ (entering at level $b + d$) and is reduced because $b(a + c) - a(b + d) = 1$. Both new neighbor pairs retain determinant $1$ and denominator sum $> n + 1$, closing the induction.',
+        isKeyManipulation: true,
+        tag: 'thm-11.20-med',
+        chips: [{ text: 'Mediant = unique min-denom insert', tone: 'green' }],
+      },
+      {
+        label: '3. Mediant Split Proves the Sharp Farey Approximation Bound',
+        math: [
+          'x \\in \\left[\\frac{a}{b},\\; \\frac{a+c}{b+d}\\right] \\implies 0 \\le x - \\frac{a}{b} \\le \\frac{a+c}{b+d} - \\frac{a}{b} = \\frac{bc - ad}{b(b+d)} = \\frac{1}{b(b+d)} \\le \\frac{1}{b(n+1)}',
+          'x \\in \\left[\\frac{a+c}{b+d},\\; \\frac{c}{d}\\right] \\implies 0 \\le \\frac{c}{d} - x \\le \\frac{c}{d} - \\frac{a+c}{b+d} = \\frac{1}{d(b+d)} \\le \\frac{1}{d(n+1)}',
+        ],
+        note: 'Place $x \\in [0, 1]$ inside the consecutive interval $[a/b, c/d]$ of $\\mathcal{F}_n$ (where $bc - ad = 1$ and $b + d \\ge n + 1$) and split at $(a + c)/(b + d)$. Whichever subinterval contains $x$, its endpoint $r/s \\in \\{a/b, c/d\\}$ satisfies $|x - r/s| \\le \\frac{1}{s(b + d)} \\le \\frac{1}{s(n + 1)}$.',
+        isKeyManipulation: true,
+        tag: 'thm-11.20-approx',
+        chips: [{ text: '|x − a/b| ≤ 1 / (b(n + 1))', tone: 'violet' }],
+      },
+      {
+        label: '4. Concrete Evolution ℱ₄ → ℱ₅ and Exact Size Formula',
+        math: [
+          '\\mathcal{F}_4 = \\left(\\frac{0}{1},\\; \\frac{1}{4},\\; \\frac{1}{3},\\; \\frac{1}{2},\\; \\frac{2}{3},\\; \\frac{3}{4},\\; \\frac{1}{1}\\right) \\longrightarrow \\mathcal{F}_5 = \\left(\\frac{0}{1},\\; \\frac{1}{5},\\; \\frac{1}{4},\\; \\frac{1}{3},\\; \\frac{2}{5},\\; \\frac{1}{2},\\; \\frac{3}{5},\\; \\frac{2}{3},\\; \\frac{3}{4},\\; \\frac{4}{5},\\; \\frac{1}{1}\\right)',
+          '|\\mathcal{F}_n| = 1 + \\sum_{k=1}^{n} \\varphi(k) \\implies |\\mathcal{F}_4| = 7,\\quad |\\mathcal{F}_5| = 7 + \\varphi(5) = 11',
+        ],
+        note: 'Each new denominator-$5$ fraction in $\\mathcal{F}_5$ is the mediant of its $\\mathcal{F}_4$ neighbors with $b + d = 5$, such as $2/5 = (1 + 1)/(3 + 2)$ between $1/3$ and $1/2$. Adding $\\varphi(k)$ reduced fractions at each denominator $k$ yields $|\\mathcal{F}_n| = 1 + \\sum_{k=1}^n \\varphi(k)$.',
+        tag: 'thm-11.20-ex',
+        chips: [{ text: '|ℱₙ| = 1 + ∑ φ(k)', tone: 'gold' }],
+      },
+    ],
+    takeaway:
+      'Farey sequences organize rational approximation into unimodular intervals ($bc - ad = 1$) refined by mediants $(a + c)/(b + d)$, giving a constructive proof of Dirichlet’s bound $1/(b(n + 1))$ and the Stern–Brocot geometry behind continued fractions (Thm 11.19).',
+    pitfall:
+      'The mediant $(a + c)/(b + d)$ is guaranteed to be reduced only when $a/b$ and $c/d$ are unimodular neighbors ($bc - ad = 1$). For non-adjacent reduced fractions such as $1/3$ and $3/5$, the mediant $(1 + 3)/(3 + 5) = 4/8 = 1/2$ is not in lowest terms; also do not confuse the mediant with the arithmetic mean $\\frac{1}{2}(a/b + c/d)$.',
+    relations: [
+      { kind: 'requires', target: '1/thm-1.7' },
+      { kind: 'motivates', target: '11/thm-11.19' },
+    ],
   },
 ];

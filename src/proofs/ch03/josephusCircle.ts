@@ -373,9 +373,9 @@ export const josephusCircleProof: ProofModule = {
 
     const summary: SummaryLine[] = [
       { text: `n = ${n} = 2^${jos.m} + ${jos.ell}`, color: pal.blue, tag: 'ring' },
-      { text: `Round 1 kills ${jos.rounds[0]?.deleted.length || 0} evens`, color: pal.red, size: 18.5, tag: 'round1' },
+      { text: `Round 1 removes ${jos.rounds[0]?.deleted.length || 0} evens`, color: pal.red, size: 18.5, tag: 'round1' },
       {
-        text: jos.ell === 0 ? `Pointer resets to 1 every lap!` : `After ${jos.ell} kills → 2^${jos.m} left`,
+        text: jos.ell === 0 ? `Pointer resets to 1 every lap` : `After ${jos.ell} drops → 2^${jos.m} left`,
         color: pal.gold,
         size: 17.5,
         tag: 'surv',

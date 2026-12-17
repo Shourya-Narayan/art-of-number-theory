@@ -1,8 +1,8 @@
 import type { ProofItemData } from './types';
 
 /**
- * Chapter 9 Theory Items (19 items):
- * def-9.1 through thm-9.20 (skipping 9.19), including LIVE thm-9.8 (primitive-root-cycle), thm-9.15 (eisenstein-qr), and lem-9.17 (thue-pigeonhole).
+ * Chapter 9 Theory Items (23 items):
+ * def-9.1 through thm-9.24 (skipping 9.19), including LIVE thm-9.8 (primitive-root-cycle), thm-9.15 (eisenstein-qr), and lem-9.17 (thue-pigeonhole).
  */
 export const CH09_THEORY_ITEMS: ProofItemData[] = [
   {
@@ -18,7 +18,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $n \\ge 1$ be an integer and let $a \\in \\mathbb{Z}$ satisfy $\\gcd(a, n) = 1$. The multiplicative order of $a$ modulo $n$, denoted $\\operatorname{ord}_n(a)$, is the least positive integer $k \\ge 1$ such that $a^k \\equiv 1 \\pmod{n}$. Because $a^{\\varphi(n)} \\equiv 1 \\pmod{n}$ by Euler\'s Theorem (Chapter 5), the set $S := \\{m \\in \\mathbb{Z}_{>0} : a^m \\equiv 1 \\pmod{n}\\}$ is nonempty, so the Well-Ordering Principle (Def 1.1) guarantees that $\\operatorname{ord}_n(a)$ exists and satisfies $1 \\le \\operatorname{ord}_n(a) \\le \\varphi(n)$. (For $n = 1$, every integer satisfies $a^1 \\equiv 1 \\pmod{1}$, so $\\operatorname{ord}_1(a) = 1$.)',
     keyIdea:
-      'Replace Euler\'s coarse universal period $\\varphi(n)$ with the exact minimal period $k = \\operatorname{ord}_n(a)$ guaranteed by Well-Ordering!',
+      'Replace Euler’s universal exponent $\\varphi(n)$ with the exact minimal period $k = \\operatorname{ord}_n(a)$, whose existence is guaranteed by the Well-Ordering Principle.',
     steps: [
       {
         label: '1. Well-definedness via Euler’s Theorem and Well-Ordering',
@@ -43,8 +43,10 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\max \\operatorname{ord}_{15}(x) = 4 < 8$', tone: 'gold', tag: 'mod15-ex' }],
       },
     ],
+    pitfall:
+      'Two common errors: (1) $\\operatorname{ord}_n(a)$ is defined only when $\\gcd(a, n) = 1$, because if $\\gcd(a, n) > 1$ no positive power $a^k$ can ever be congruent to $1 \\pmod{n}$; (2) checking $a^m \\equiv 1 \\pmod{n}$ proves only $\\operatorname{ord}_n(a) \\mid m$, never $\\operatorname{ord}_n(a) = m$ until every proper divisor of $m$ is ruled out.',
     takeaway:
-      'Writing $\\operatorname{ord}_n(a)$ always requires $\\gcd(a, n) = 1$ first; never confuse $a^{\\varphi(n)} \\equiv 1$ with $\\operatorname{ord}_n(a) = \\varphi(n)$!',
+      'Verify $\\gcd(a, n) = 1$ before writing $\\operatorname{ord}_n(a)$, and distinguish between Euler’s upper bound $a^{\\varphi(n)} \\equiv 1 \\pmod{n}$ and the exact order $\\operatorname{ord}_n(a)$, which can be strictly smaller for composite moduli.',
   },
   {
     id: 'thm-9.2',
@@ -59,12 +61,12 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $n \\ge 1$ and $a \\in \\mathbb{Z}$ with $\\gcd(a, n) = 1$, and set $k = \\operatorname{ord}_n(a)$. Then: (1) Divisibility Criterion: For any integer $m \\ge 0$, $a^m \\equiv 1 \\pmod{n}$ if and only if $k \\mid m$; in particular $\\operatorname{ord}_n(a) \\mid \\varphi(n)$ (and viewing $a^{-1}$ as the inverse of $a$ modulo $n$, $a^m \\equiv 1 \\pmod{n} \\iff k \\mid m$ holds for all $m \\in \\mathbb{Z}$ with $\\operatorname{ord}_n(a^{-1}) = \\operatorname{ord}_n(a)$). (2) Exact Periodicity: For $i, j \\ge 0$, $a^i \\equiv a^j \\pmod{n} \\iff i \\equiv j \\pmod{k}$, so $1, a, a^2, \\dots, a^{k-1}$ are pairwise incongruent modulo $n$. (3) Order of a Power: For every integer $m \\ge 1$, $\\operatorname{ord}_n(a^m) = \\frac{k}{\\gcd(m, k)}$. (4) Coprime-Order Multiplication: If $\\gcd(b, n) = 1$ with $r = \\operatorname{ord}_n(a)$ and $s = \\operatorname{ord}_n(b)$ satisfying $\\gcd(r, s) = 1$, then $\\operatorname{ord}_n(ab) = rs$.',
     keyIdea:
-      'Division Algorithm $m = qk + r$ turns $a^m \\equiv 1 \\pmod{n}$ into $k \\mid m$, from which periodicity, power-scaling $\\frac{k}{\\gcd(m,k)}$, and coprime-order multiplication all follow by Euclid\'s Lemma!',
+      'Writing $m = qk + r$ via the Division Algorithm converts $a^m \\equiv 1 \\pmod{n}$ into $k \\mid m$, from which periodicity, the power-order formula $\\frac{k}{\\gcd(m, k)}$, and coprime-order multiplication all follow by Euclid’s Lemma.',
     steps: [
       {
         label: '1. Divisibility Criterion via Division Algorithm m = qk + r',
         math: ['m = qk + r \\; (0 \\le r < k) \\implies 1 \\equiv a^m = (a^k)^q a^r \\equiv a^r \\pmod{n} \\implies r = 0 \\implies k \\mid m'],
-        note: 'Conversely $k \\mid m \\implies a^m = (a^k)^q \\equiv 1 \\pmod{n}$. Applying this to $m = \\varphi(n)$ yields $k \\mid \\varphi(n)$; negatives and $a^{-1}$ obey $(a^{-1})^m \\equiv 1 \\iff a^m \\equiv 1$.',
+        note: 'Conversely, $k \\mid m$ gives $a^m = (a^k)^q \\equiv 1 \\pmod{n}$. Applying this to $m = \\varphi(n)$ yields $k \\mid \\varphi(n)$; negatives and $a^{-1}$ obey $(a^{-1})^m \\equiv 1 \\iff a^m \\equiv 1$.',
         isKeyManipulation: true,
         tag: 'div-crit',
         chips: [{ text: '$a^m \\equiv 1 \\iff k \\mid m$', tone: 'blue', tag: 'div-crit' }],
@@ -79,7 +81,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Order of a Power: ordₙ(aᵐ) = k / gcd(m, k)',
         math: ['d := \\gcd(m, k),\\; h := \\operatorname{ord}_n(a^m):\\quad (a^m)^{k/d} = (a^k)^{m/d} \\equiv 1 \\pmod{n} \\implies h \\mid \\frac{k}{d}', 'a^{mh} = (a^m)^h \\equiv 1 \\pmod{n} \\implies k \\mid mh \\implies \\frac{k}{d} \\mid \\frac{m}{d}h \\implies \\frac{k}{d} \\mid h'],
-        note: 'Since $\\gcd(k/d, m/d) = 1$, Euclid\'s Lemma (Thm 1.8) forces $(k/d) \\mid h$, so $h = k/d = k/\\gcd(m, k)$.',
+        note: 'Since $\\gcd(k/d, m/d) = 1$, Euclid’s Lemma (Thm 1.8) forces $(k/d) \\mid h$, so $h = k/d = k/\\gcd(m, k)$.',
         isKeyManipulation: true,
         tag: 'pow-ord',
         chips: [{ text: '$\\operatorname{ord}_n(a^m) = \\frac{k}{\\gcd(m,k)}$', tone: 'gold', tag: 'pow-ord' }],
@@ -87,13 +89,15 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '4. Coprime-Order Multiplication: gcd(r, s) = 1 ⇒ ordₙ(ab) = rs',
         math: ['t := \\operatorname{ord}_n(ab):\\quad (ab)^{rs} = (a^r)^s (b^s)^r \\equiv 1 \\pmod{n} \\implies t \\mid rs', '(ab)^{ts} \\equiv a^{ts} \\equiv 1 \\pmod{n} \\implies r \\mid ts \\implies r \\mid t,\\; \\text{symmetrically } s \\mid t \\implies rs \\mid t'],
-        note: 'Let $t := \\operatorname{ord}_n(ab)$. With $\\gcd(r, s) = 1$, Euclid\'s Lemma gives $r \\mid t$ and $s \\mid t$, forcing $t = rs$. (Coprimality is vital: $\\operatorname{ord}_{15}(4) = \\operatorname{ord}_{15}(11) = 2$, yet $\\operatorname{ord}_{15}(44) = 2 \\neq 4$.)',
+        note: 'Let $t := \\operatorname{ord}_n(ab)$. With $\\gcd(r, s) = 1$, Euclid’s Lemma gives $r \\mid t$ and $s \\mid t$, forcing $t = rs$. Coprimality is vital: $\\operatorname{ord}_{15}(4) = \\operatorname{ord}_{15}(11) = 2$, yet $\\operatorname{ord}_{15}(44) = 2 \\neq 4$.',
         tag: 'coprime-prod',
         chips: [{ text: '$\\gcd(r, s) = 1 \\implies \\operatorname{ord}_n(ab) = rs$', tone: 'violet', tag: 'coprime-prod' }],
       },
     ],
+    pitfall:
+      'Never assume $\\operatorname{ord}_n(ab) = \\operatorname{ord}_n(a)\\operatorname{ord}_n(b)$ without first verifying $\\gcd(\\operatorname{ord}_n(a), \\operatorname{ord}_n(b)) = 1$. When orders share a common factor, cancellation can shrink the product’s order: for example, $\\operatorname{ord}_7(2) = 3$ and $\\operatorname{ord}_7(4) = 3$, yet $\\operatorname{ord}_7(2 \\cdot 4) = \\operatorname{ord}_7(1) = 1 \\neq 9$.',
     takeaway:
-      'Theorem 9.2 is the engine of the entire chapter: it converts modular exponent equations $a^m \\equiv 1 \\pmod{n}$ into exact divisibility $k \\mid m$ and $k \\mid \\varphi(n)$!',
+      'Theorem 9.2 is the workhorse of multiplicative number theory: it converts every exponent congruence $a^m \\equiv 1 \\pmod{n}$ into exact divisibility $\\operatorname{ord}_n(a) \\mid \\gcd(m, \\varphi(n))$, linking exponents directly to prime divisors.',
     relations: [
       { kind: 'requires', target: '9/def-9.1' },
     ],
@@ -110,7 +114,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For each integer $n \\ge 1$, the $n$-th cyclotomic polynomial is the monic polynomial whose roots are the $\\varphi(n)$ primitive $n$-th roots of unity in $\\mathbb{C}$: $\\Phi_n(X) := \\prod_{\\substack{1 \\le k \\le n \\\\ \\gcd(k, n) = 1}} (X - e^{2\\pi i k/n})$. Grouping all $n$-th roots of unity $e^{2\\pi i j/n}$ by their exact order $d = n/\\gcd(j, n) \\mid n$ yields $X^n - 1 = \\prod_{d \\mid n} \\Phi_d(X)$. By induction on $n$ via monic polynomial division, each $\\Phi_n(X) \\in \\mathbb{Z}[X]$ is monic of degree $\\varphi(n)$, with explicit Möbius formula $\\Phi_n(X) = \\prod_{d \\mid n} (X^d - 1)^{\\mu(n/d)}$, and $\\Phi_1(0) = -1$ while $\\Phi_n(0) = +1$ for all $n \\ge 2$.',
     keyIdea:
-      'Partition all $n$-th roots of unity by their exact multiplicative order $d \\mid n$ so $X^n - 1 = \\prod_{d \\mid n} \\Phi_d(X)$ forces every $\\Phi_n(X)$ to be monic in $\\mathbb{Z}[X]$!',
+      'Partition all $n$-th roots of unity by their exact multiplicative order $d \\mid n$ so that $X^n - 1 = \\prod_{d \\mid n} \\Phi_d(X)$ forces every $\\Phi_n(X)$ to be monic with integer coefficients.',
     steps: [
       {
         label: '1. Root-of-unity definition and partition of Xⁿ − 1',
@@ -130,13 +134,15 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Key small cases and constant term Φₙ(0) = ±1',
         math: ['\\Phi_1 = X - 1,\\; \\Phi_2 = X + 1,\\; \\Phi_4 = X^2 + 1,\\; \\Phi_6 = X^2 - X + 1; \\qquad \\Phi_n(0) = \\begin{cases} -1 & n = 1, \\\\ +1 & n \\ge 2 \\end{cases}'],
-        note: 'Inducting on $-1 = \\prod_{d \\mid n} \\Phi_d(0)$ locks $\\Phi_n(0) = +1$ for all $n \\ge 2$, which instantly guarantees $\\gcd(a, \\Phi_n(a)) = 1$!',
+        note: 'Evaluating $X^n - 1 = \\prod_{d \\mid n} \\Phi_d(X)$ at $X = 0$ and inducting on $n$ fixes $\\Phi_n(0) = +1$ for all $n \\ge 2$, which implies $\\gcd(a, \\Phi_n(a)) = 1$ for every integer $a$.',
         tag: 'cyclo-vals',
         chips: [{ text: '$\\Phi_n(0) = +1\\; (n \\ge 2)$', tone: 'gold', tag: 'cyclo-vals' }],
       },
     ],
+    pitfall:
+      'Do not assume every coefficient of $\\Phi_n(X)$ always lies in $\\{-1, 0, 1\\}$: while true for all $n < 105$, $\\Phi_{105}(X)$ (the first index divisible by three distinct odd primes $3 \\cdot 5 \\cdot 7$) has coefficient $-2$ on $X^7$ and $X^{41}$. Also remember $\\Phi_1(0) = -1$, whereas $\\Phi_n(0) = +1$ for all $n \\ge 2$.',
     takeaway:
-      'Every $a^n - 1$ splits over $\\mathbb{Z}$ into $\\prod_{d \\mid n} \\Phi_d(a)$, and $\\Phi_n(0) = \\pm 1$ guarantees that no prime dividing $a$ can ever divide $\\Phi_n(a)$!',
+      'Every $a^n - 1$ factors over $\\mathbb{Z}$ as $\\prod_{d \\mid n} \\Phi_d(a)$, and $\\Phi_n(0) = \\pm 1$ guarantees that $\\Phi_n(a)$ is always coprime to $a$.',
     relations: [
       { kind: 'motivates', target: '9/l3.2' },
       { kind: 'motivates', target: '9/we-9.24' },
@@ -155,7 +161,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       '(1) Let $p$ be a prime and let $a \\in \\mathbb{Z} \\setminus \\{1\\}$. If $q$ is any prime dividing $\\frac{a^p - 1}{a - 1} = a^{p-1} + a^{p-2} + \\dots + a + 1$, then either $q \\equiv 1 \\pmod{p}$ or $q = p$. (2) More generally, let $n \\ge 1$ and $a \\in \\mathbb{Z}$. If $q$ is any prime dividing $\\Phi_n(a)$, write $n = q^r m$ where $r = v_q(n) \\ge 0$ (Def 2.12) and $q \\nmid m$. Then $\\operatorname{ord}_q(a) = m$ and $q \\equiv 1 \\pmod{m}$. In particular, if $q \\nmid n$, then $\\operatorname{ord}_q(a) = n$ and $q \\equiv 1 \\pmod{n}$; consequently every prime divisor $q$ of $\\Phi_n(a)$ satisfies either $q \\equiv 1 \\pmod{n}$ or $q \\mid n$.',
     keyIdea:
-      'When $q \\nmid n$, dividing $\\frac{X^n - 1}{X^d - 1}$ at $X = a$ forces $q \\mid (n/d) \\mid n$ if $d < n$, locking $\\operatorname{ord}_q(a) = n$; when $n = q^r m$, Frobenius modulo $q$ collapses $\\Phi_n(X) \\equiv \\Phi_m(X)^{\\varphi(q^r)} \\pmod{q}$!',
+      'When $q \\nmid n$, evaluating $\\frac{X^n - 1}{X^d - 1}$ at $X = a$ forces $q \\mid (n/d) \\mid n$ if $d < n$, which fixes $\\operatorname{ord}_q(a) = n$; when $n = q^r m$ with $r \\ge 1$, Frobenius modulo $q$ reduces $\\Phi_n(X) \\equiv \\Phi_m(X)^{\\varphi(q^r)} \\pmod{q}$ back to the $r = 0$ case.',
     steps: [
       {
         label: '1. Prime case Φₚ(a) = (aᵖ − 1)/(a − 1): d ∈ {1, p}',
@@ -165,7 +171,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$q \\equiv 1 \\pmod{p}$ or $q = p$', tone: 'blue', tag: 'prime-cyclo' }],
       },
       {
-        label: '2. General case r = 0 (q ∤ n): quotient polynomial locks order of a mod q to n',
+        label: '2. General case r = 0 (q ∤ n): quotient polynomial fixes order of a mod q to n',
         math: ['d < n,\\; n = kd \\implies \\Phi_n(X) \\mid \\frac{X^n - 1}{X^d - 1} = \\sum_{j=0}^{k-1} X^{jd} \\implies 0 \\equiv \\sum_{j=0}^{k-1} a^{jd} \\equiv k = \\frac{n}{d} \\pmod{q} \\; (\\bot)'],
         note: 'Since $\\Phi_n(0) = \\pm 1$, $q \\mid \\Phi_n(a)$ forces $\\gcd(a, q) = 1$. Any $d < n$ gives $q \\mid k \\mid n$, contradicting $q \\nmid n$; thus $\\operatorname{ord}_q(a) = n \\mid (q - 1)$, so $q \\equiv 1 \\pmod{n}$.',
         isKeyManipulation: true,
@@ -175,14 +181,16 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. General case n = qʳm (r ≥ 1): Frobenius mod q reduces to Φₘ(a)',
         math: ['\\Phi_m(X^{q^r}) = \\Phi_{q^r m}(X)\\,\\Phi_m(X^{q^{r-1}}) \\implies \\Phi_n(X) \\equiv \\frac{\\Phi_m(X)^{q^r}}{\\Phi_m(X)^{q^{r-1}}} = \\Phi_m(X)^{q^{r-1}(q-1)} \\pmod{q}'],
-        note: 'Since $q \\nmid m$, the roots of $\\Phi_m(X^{q^s})$ are precisely the roots of unity of exact order $q^t m$ ($0 \\le t \\le s$), so $\\Phi_m(X^{q^s}) = \\prod_{t=0}^s \\Phi_{q^t m}(X)$ and hence $\\Phi_m(X^{q^r}) = \\Phi_{q^r m}(X)\\,\\Phi_m(X^{q^{r-1}})$. Because $f(X^{q^s}) \\equiv f(X)^{q^s} \\pmod{q}$ in $\\mathbb{Z}[X]$ and $\\Phi_m(X^{q^{r-1}})$ is monic, $q \\mid \\Phi_n(a)$ forces $q \\mid \\Phi_m(a)$, reducing immediately to the $r = 0$ case: $\\operatorname{ord}_q(a) = m$ and $q \\equiv 1 \\pmod{m}$!',
+        note: 'Since $q \\nmid m$, the roots of $\\Phi_m(X^{q^s})$ are precisely the roots of unity of exact order $q^t m$ ($0 \\le t \\le s$), so $\\Phi_m(X^{q^s}) = \\prod_{t=0}^s \\Phi_{q^t m}(X)$ and hence $\\Phi_m(X^{q^r}) = \\Phi_{q^r m}(X)\\,\\Phi_m(X^{q^{r-1}})$. Because $f(X^{q^s}) \\equiv f(X)^{q^s} \\pmod{q}$ in $\\mathbb{Z}[X]$ and $\\Phi_m(X^{q^{r-1}})$ is monic, $q \\mid \\Phi_n(a)$ forces $q \\mid \\Phi_m(a)$, reducing immediately to the $r = 0$ case: $\\operatorname{ord}_q(a) = m$ and $q \\equiv 1 \\pmod{m}$.',
         isKeyManipulation: true,
         tag: 'frob-drop',
         chips: [{ text: '$\\Phi_n(X) \\equiv \\Phi_m(X)^{\\varphi(q^r)} \\pmod{q}$', tone: 'gold', tag: 'frob-drop' }],
       },
     ],
+    pitfall:
+      'Never drop the "$q \\mid n$" branch in Theorem 9.4: a prime divisor $q$ of $\\Phi_n(a)$ is forced to obey $q \\equiv 1 \\pmod{n}$ only when $q \\nmid n$. Primes dividing $n$ itself can divide $\\Phi_n(a)$ without being congruent to $1 \\pmod{n}$ (for instance, $\\Phi_3(4) = 4^2 + 4 + 1 = 21 = 3 \\cdot 7$ is divisible by $q = 3$).',
     takeaway:
-      'Every prime divisor $q$ of $\\Phi_n(a)$ satisfies either $q \\equiv 1 \\pmod{n}$ or $q \\mid n$, giving an elementary Euclid-style engine for infinitely many primes $q \\equiv 1 \\pmod{n}$!',
+      'Every prime divisor $q$ of $\\Phi_n(a)$ satisfies either $q \\equiv 1 \\pmod{n}$ or $q \\mid n$, providing an elementary Euclid-style method to produce infinitely many primes $q \\equiv 1 \\pmod{n}$.',
     relations: [
       { kind: 'requires', target: '9/def-9.3' },
       { kind: 'requires', target: '9/thm-9.2' },
@@ -203,7 +211,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For all integers $a > 1$ and $n \\ge 1$, $n \\mid \\varphi(a^n - 1)$.',
     keyIdea:
-      'Take the composite modulus $M = a^n - 1$ directly: $a^k - 1 < M$ for all $1 \\le k < n$ forces $\\operatorname{ord}_M(a) = n$ in three lines, so $n \\mid \\varphi(M)$ by Theorem 9.2(1)!',
+      'Work modulo the composite integer $M = a^n - 1$ directly: the size inequality $0 < a^k - 1 < M$ for $1 \\le k < n$ forces $\\operatorname{ord}_M(a) = n$, after which Theorem 9.2(1) yields $n \\mid \\varphi(M)$.',
     steps: [
       {
         label: '1. Set M = aⁿ − 1 and verify gcd(a, M) = 1',
@@ -213,7 +221,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\gcd(a, a^n - 1) = 1$', tone: 'blue', tag: 'set-m' }],
       },
       {
-        label: '2. Size inequality locks exact order ordₘ(a) = n',
+        label: '2. Size inequality forces exact order ordₘ(a) = n',
         math: ['a \\ge 2,\\; 1 \\le k < n \\implies 0 < a^k - 1 < a^n - 1 = M \\implies M \\nmid (a^k - 1) \\implies \\operatorname{ord}_M(a) = n'],
         note: 'No smaller positive exponent $k < n$ can make $a^k - 1$ a multiple of $M$, so the minimal period is strictly $n$.',
         isKeyManipulation: true,
@@ -223,13 +231,15 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Apply Theorem 9.2(1) to conclude n | φ(aⁿ − 1)',
         math: ['n = \\operatorname{ord}_M(a) \\mid \\varphi(M) = \\varphi(a^n - 1)'],
-        note: 'For example, $M = 3^4 - 1 = 80$ has $\\varphi(80) = 32$, and indeed $4 \\mid 32$, without ever factoring $a^n - 1$!',
+        note: 'For example, $M = 3^4 - 1 = 80$ has $\\varphi(80) = 32$, and indeed $4 \\mid 32$; the proof holds uniformly without factoring $a^n - 1$.',
         tag: 'div-phi',
         chips: [{ text: '$n \\mid \\varphi(a^n - 1)$', tone: 'gold', tag: 'div-phi' }],
       },
     ],
+    pitfall:
+      'Theorem 9.5 requires $a > 1$ (at $a = 1$, $a^n - 1 = 0$) and proves $n \\mid \\varphi(a^n - 1)$ for the composite modulus $a^n - 1$, not that $a^n - 1$ must have a prime factor $p \\equiv 1 \\pmod{n}$ (recall Zsigmondy’s exception $2^6 - 1 = 63 = 3^2 \\cdot 7$, where $6 \\mid \\varphi(63) = 36$ holds even though neither $3$ nor $7$ is congruent to $1 \\pmod{6}$).',
     takeaway:
-      'Never restrict multiplicative orders to prime moduli: taking $M = a^n - 1$ directly proves $n \\mid \\varphi(a^n - 1)$ in three lines without knowing a single prime factor of $a^n - 1$!',
+      'Do not restrict multiplicative orders to prime moduli: choosing a composite modulus tailored to the expression (here $M = a^n - 1$) yields $n \\mid \\varphi(a^n - 1)$ directly without knowing any prime factors of $M$.',
     relations: [
       { kind: 'requires', target: '9/def-9.1' },
       { kind: 'requires', target: '9/thm-9.2' },
@@ -248,7 +258,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $n \\ge 1$. An integer $g$ with $\\gcd(g, n) = 1$ is called a primitive root modulo $n$ if $\\operatorname{ord}_n(g) = \\varphi(n)$. Equivalently, by Theorem 9.2(2), the powers $g, g^2, \\dots, g^{\\varphi(n)}$ run through a complete reduced residue system modulo $n$ (Def 4.4), so $(\\mathbb{Z}/n\\mathbb{Z})^\\times = \\langle g \\bmod n \\rangle$ is cyclic.',
     keyIdea:
-      'A primitive root $g$ generates EVERY coprime residue modulo $n$ as a power $g^k$, making $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ cyclic and turning multiplication into exponent addition mod $\\varphi(n)$!',
+      'A primitive root $g$ generates every coprime residue modulo $n$ as a power $g^k$, showing that $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ is cyclic and turning modular multiplication into exponent addition modulo $\\varphi(n)$.',
     steps: [
       {
         label: '1. Maximal-order characterization ordₙ(g) = φ(n)',
@@ -260,21 +270,23 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Why composite moduli can fail: modulo 8 has 4 square roots of 1',
         math: ['(\\mathbb{Z}/8\\mathbb{Z})^\\times = \\{1, 3, 5, 7\\}, \\qquad 1^2 \\equiv 3^2 \\equiv 5^2 \\equiv 7^2 \\equiv 1 \\pmod{8}'],
-        note: 'Every unit modulo $8$ has order dividing $2 < \\varphi(8) = 4$, because $X^2 - 1 \\equiv 0 \\pmod{8}$ has FOUR roots instead of at most two!',
+        note: 'Every unit modulo $8$ has order dividing $2 < \\varphi(8) = 4$, because $X^2 - 1 \\equiv 0 \\pmod{8}$ has four solutions instead of at most two.',
         isKeyManipulation: true,
         tag: 'mod8-fail',
-        chips: [{ text: '$x^2 \\equiv 1 \\pmod{8}$ has 4 roots!', tone: 'gold', tag: 'mod8-fail' }],
+        chips: [{ text: '$x^2 \\equiv 1 \\pmod{8}$ has 4 roots', tone: 'gold', tag: 'mod8-fail' }],
       },
       {
         label: '3. Practical verification test for primitive root status',
         math: ['\\operatorname{ord}_n(g) = \\varphi(n) \\iff g^{\\varphi(n)/q} \\not\\equiv 1 \\pmod{n} \\quad \\text{for every prime } q \\mid \\varphi(n)'],
-        note: 'Since $\\operatorname{ord}_n(g) \\mid \\varphi(n)$, any proper divisor of $\\varphi(n)$ divides $\\varphi(n)/q$ for some prime $q \\mid \\varphi(n)$.',
+        note: 'Since $\\operatorname{ord}_n(g) \\mid \\varphi(n)$, any proper divisor of $\\varphi(n)$ divides $\\varphi(n)/q$ for some prime $q \\mid \\varphi(n)$, so checking those prime quotients suffices.',
         tag: 'prim-test',
         chips: [{ text: 'Check $g^{\\varphi(n)/q} \\not\\equiv 1 \\pmod{n}$', tone: 'green', tag: 'prim-test' }],
       },
     ],
+    pitfall:
+      'Checking $g^{\\varphi(n)} \\equiv 1 \\pmod{n}$ proves nothing (every unit satisfies Euler’s Theorem), and checking only $g^{\\varphi(n)/2} \\not\\equiv 1 \\pmod{n}$ misses odd prime divisors of $\\varphi(n)$. You must verify $g^{\\varphi(n)/q} \\not\\equiv 1 \\pmod{n}$ for every prime $q \\mid \\varphi(n)$ (for example, modulo $7$, $6^3 \\equiv -1 \\not\\equiv 1$, yet $6^2 \\equiv 1$ rules out $6$ at $q = 3$).',
     takeaway:
-      'To prove $g$ is a primitive root modulo $n$, Euler\'s Theorem is never enough; you must verify $g^{\\varphi(n)/q} \\not\\equiv 1 \\pmod{n}$ for every prime $q \\mid \\varphi(n)$!',
+      'To certify that $g$ is a primitive root modulo $n$, verify $\\gcd(g, n) = 1$ and check $g^{\\varphi(n)/q} \\not\\equiv 1 \\pmod{n}$ for every prime divisor $q$ of $\\varphi(n)$.',
     relations: [
       { kind: 'requires', target: '9/def-9.1' },
       { kind: 'motivates', target: '9/lem-9.7' },
@@ -293,12 +305,12 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be a prime and let $f(X) = c_d X^d + c_{d-1} X^{d-1} + \\dots + c_1 X + c_0 \\in \\mathbb{Z}[X]$ be a polynomial of degree $d \\ge 0$ with $p \\nmid c_d$. Then the congruence $f(x) \\equiv 0 \\pmod{p}$ has at most $d$ mutually incongruent solutions modulo $p$.',
     keyIdea:
-      'Induct on degree $d$: factor out $(X - r)$ via monic polynomial division $f(X) = (X - r)q(X) + f(r)$ and invoke Euclid\'s Lemma because $p$ is prime!',
+      'Induct on the degree $d$ by dividing out a monic linear factor $(X - r)$ in $\\mathbb{Z}[X]$ and using Euclid’s Lemma for prime $p$. This lean root bound over $\\mathbb{F}_p$ is the exact ingredient needed to prove primitive roots exist modulo $p$ (Thm 9.8); Chapter 10 develops the full polynomial-ring theory (Thm 10.7 and Thm 10.24).',
     steps: [
       {
         label: '1. Base case d = 0 and trivial zero-root case',
         math: ['d = 0:\\quad f(X) = c_0 \\text{ with } p \\nmid c_0 \\implies f(x) \\equiv 0 \\pmod{p} \\text{ has } 0 \\le 0 \\text{ solutions}'],
-        note: 'For $d \\ge 1$, if $f(x) \\equiv 0 \\pmod{p}$ has no solutions then $0 \\le d$ holds immediately.',
+        note: 'When $d = 0$, $p \\nmid c_0$ gives $0$ roots. For $d \\ge 1$, if $f(x) \\equiv 0 \\pmod{p}$ has no solutions, then $0 \\le d$ holds immediately.',
         tag: 'base-d0',
         chips: [{ text: '$d = 0 \\implies 0$ roots', tone: 'blue', tag: 'base-d0' }],
       },
@@ -313,14 +325,16 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Euclid’s Lemma splits roots and closes the induction',
         math: ['(x - r)q(x) \\equiv 0 \\pmod{p} \\implies x \\equiv r \\pmod{p} \\;\\lor\\; q(x) \\equiv 0 \\pmod{p} \\implies \\#\\text{roots} \\le 1 + (d - 1) = d'],
-        note: 'Primality of $p$ (Lem 2.6) is essential here; over composite moduli like $8$, zero divisors allow $X^2 - 1 \\equiv 0 \\pmod{8}$ to have $4 > 2$ roots!',
+        note: 'Primality of $p$ (Lem 2.6) is essential here: over composite moduli such as $8$, zero divisors allow $X^2 - 1 \\equiv 0 \\pmod{8}$ to have $4 > 2$ roots.',
         isKeyManipulation: true,
         tag: 'euclid-split',
         chips: [{ text: '$\\#\\text{roots mod } p \\le \\deg f$', tone: 'gold', tag: 'euclid-split' }],
       },
     ],
+    pitfall:
+      'Two critical hypotheses: (1) $p$ must be prime, because over composite $8$ the quadratic $X^2 - 1 \\equiv 0 \\pmod{8}$ has four solutions $\\{1, 3, 5, 7\\}$; (2) you must verify $p \\nmid c_d$, since if $p$ divides every coefficient of $f$, then $f(x) \\equiv 0 \\pmod{p}$ is satisfied by all $p$ residues in $\\mathbb{F}_p$, exceeding $\\deg f$.',
     takeaway:
-      'Lagrange\'s root bound in $\\mathbb{F}_p[X]$ is the exact algebraic reason $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ is cyclic: $X^d - 1 \\equiv 0 \\pmod{p}$ can never have more than $d$ roots!',
+      'Lemma 9.7 provides the root bound ($X^d - 1 \\equiv 0 \\pmod{p}$ has at most $d$ roots) needed to prove $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ is cyclic; see Chapter 10 (Thm 10.7, Thm 10.24) for the full polynomial-ring machinery over $\\mathbb{F}_p$.',
   },
   {
     id: 'thm-9.8',
@@ -337,14 +351,14 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be a prime. For every positive divisor $d \\mid (p - 1)$, there are exactly $\\varphi(d)$ incongruent integers modulo $p$ of multiplicative order $d$ modulo $p$. In particular, setting $d = p - 1$, there are exactly $\\varphi(p - 1) \\ge 1$ primitive roots modulo $p$, so $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ is always cyclic.',
     keyIdea:
-      'Let $\\psi(d)$ count units of exact order $d$: Lagrange\'s Theorem forces $\\psi(d) \\le \\varphi(d)$ for every $d \\mid (p - 1)$, and subtracting from Gauss\'s identity $\\sum_{d \\mid (p-1)} \\varphi(d) = p - 1$ forces $\\psi(d) = \\varphi(d)$ everywhere!',
+      'Let $\\psi(d)$ count units of exact order $d$: Lagrange’s root bound forces $\\psi(d) \\le \\varphi(d)$ for every $d \\mid (p - 1)$, and subtracting from Gauss’s identity $\\sum_{d \\mid (p-1)} \\varphi(d) = p - 1$ forces $\\psi(d) = \\varphi(d)$ for every divisor $d$.',
     whyItWorks:
-      'Imagine $p - 1$ people sorted into buckets by their exact multiplicative order $d \\mid (p - 1)$. Lagrange’s polynomial bound caps each bucket at $\\varphi(d)$ people, yet the sum of all bucket caps equals $p - 1$; the exact headcount! So EVERY bucket must be 100% full, including the top bucket of primitive roots of order $p - 1$!',
+      'Partitioning the $p - 1$ nonzero residues modulo $p$ by their exact order $d \\mid (p - 1)$ yields counts $\\psi(d)$ summing to $p - 1$. Because $X^d - 1 \\equiv 0 \\pmod{p}$ has at most $d$ roots, each count satisfies $\\psi(d) \\le \\varphi(d)$; since $\\sum_{d \\mid (p - 1)} \\varphi(d) = p - 1$ matches the exact total, no order can fall short of $\\varphi(d)$, forcing $\\psi(p - 1) = \\varphi(p - 1) \\ge 1$.',
     steps: [
       {
         label: '1. Partition {1, …, p − 1} by exact order d | (p − 1)',
         math: ['\\psi(d) := \\#\\{a \\in \\{1, \\dots, p - 1\\} : \\operatorname{ord}_p(a) = d\\} \\implies \\sum_{d \\mid (p - 1)} \\psi(d) = p - 1'],
-        note: 'By Theorem 9.2(1), every nonzero residue modulo $p$ has some order dividing $\\varphi(p) = p - 1$.',
+        note: 'By Theorem 9.2(1), every nonzero residue modulo $p$ has a unique order dividing $\\varphi(p) = p - 1$, so the counts $\\psi(d)$ sum to $p - 1$.',
         tag: 'order-part',
         chips: [{ text: '$\\sum_{d \\mid p-1} \\psi(d) = p - 1$', tone: 'blue', tag: 'order-part' }],
       },
@@ -359,7 +373,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Squeeze with Gauss’s divisor-sum identity ∑ φ(d) = p − 1',
         math: ['\\sum_{d \\mid (p - 1)} \\big(\\varphi(d) - \\psi(d)\\big) = (p - 1) - (p - 1) = 0 \\implies \\psi(d) = \\varphi(d) \\quad (\\forall\\, d \\mid (p - 1))'],
-        note: 'Each summand $\\varphi(d) - \\psi(d) \\ge 0$ must vanish individually (Thm 6.10). Every divisor $d \\mid (p - 1)$ achieves exact count $\\psi(d) = \\varphi(d)$.',
+        note: 'Each summand $\\varphi(d) - \\psi(d) \\ge 0$ must vanish individually (Thm 6.10). Every divisor $d \\mid (p - 1)$ therefore achieves exact count $\\psi(d) = \\varphi(d)$.',
         isKeyManipulation: true,
         tag: 'gauss-squeeze',
         chips: [{ text: '$\\psi(d) = \\varphi(d)$ for all $d \\mid p - 1$', tone: 'gold', tag: 'gauss-squeeze' }],
@@ -372,8 +386,10 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\varphi(p - 1) \\ge 1$ primitive roots', tone: 'green', tag: 'cyclic-gen' }],
       },
     ],
+    pitfall:
+      'Do not confuse the number of primitive roots modulo $p$ with $\\varphi(p) = p - 1$: there are $\\varphi(p - 1) = \\varphi(\\varphi(p))$ primitive roots, not $p - 1$. Also remember that Theorem 9.8 is non-constructive; finding a concrete generator $g$ still requires verifying $g^{(p-1)/q} \\not\\equiv 1 \\pmod{p}$ for every prime $q \\mid (p - 1)$.',
     takeaway:
-      'The Lagrange-plus-Gauss squeeze is one of the cleanest non-constructive existence proofs in mathematics: it proves BOTH existence and the exact count $\\varphi(d)$ for every $d \\mid (p - 1)$ at once!',
+      'Pairing an upper bound ($\\psi(d) \\le \\varphi(d)$) with an exact sum identity ($\\sum \\psi(d) = \\sum \\varphi(d)$) proves existence and exact counts simultaneously, a template that recurs across finite-field algebra.',
     relations: [
       { kind: 'requires', target: '9/def-9.6' },
       { kind: 'requires', target: '9/lem-9.7' },
@@ -393,7 +409,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'An integer $n \\ge 1$ possesses a primitive root if and only if $n \\in \\{1, 2, 4, p^k, 2p^k\\}$, where $p$ is an odd prime and $k \\ge 1$. Moreover, whenever a primitive root exists modulo $n$, there are exactly $\\varphi(\\varphi(n))$ primitive roots modulo $n$.',
     keyIdea:
-      'Kill $2^k$ ($k \\ge 3$) via $a^{2^{k-2}} \\equiv 1 \\pmod{2^k}$ and coprime $uv$ ($u, v \\ge 3$) via CRT $\\operatorname{lcm}(\\varphi(u), \\varphi(v)) \\le \\varphi(n)/2$; then lift a primitive root $g$ mod $p$ with $g^{p-1} \\not\\equiv 1 \\pmod{p^2}$ to all $p^k$ and choose an odd representative for $2p^k$!',
+      'Rule out $2^k$ ($k \\ge 3$) via $a^{2^{k-2}} \\equiv 1 \\pmod{2^k}$ and coprime products $uv$ ($u, v \\ge 3$) via the CRT exponent cap $\\operatorname{lcm}(\\varphi(u), \\varphi(v)) \\le \\varphi(n)/2$; then lift a primitive root $g$ modulo $p$ satisfying $g^{p-1} \\not\\equiv 1 \\pmod{p^2}$ to all $p^k$, and adjust parity for $2p^k$.',
     steps: [
       {
         label: '1. Base cases n = 1, 2, 4 and failure for n = 2ᵏ (k ≥ 3)',
@@ -426,8 +442,10 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$n \\in \\{1, 2, 4, p^k, 2p^k\\},\\; \\varphi(\\varphi(n))$', tone: 'gold', tag: 'count-2pk' }],
       },
     ],
+    pitfall:
+      'Two common mistakes: (1) omitting $n = 4$ or $n = 2p^k$ from the cyclic list $\\{1, 2, 4, p^k, 2p^k\\}$, or falsely including $n = 8$ or $4p$; (2) assuming every primitive root $g$ modulo $p$ lifts automatically to $p^2$. You must check $g^{p-1} \\not\\equiv 1 \\pmod{p^2}$ (for example, $g = 7$ is a primitive root modulo $5$, yet $7^4 = 2401 \\equiv 1 \\pmod{25}$, so $7$ fails modulo $25$ while $7 + 5 = 12$ lifts to every $5^k$).',
     takeaway:
-      'Know the exact cyclic list $\\{1, 2, 4, p^k, 2p^k\\}$, the count $\\varphi(\\varphi(n))$, and the one-line lift check $g^{p-1} \\not\\equiv 1 \\pmod{p^2}$ cold!',
+      'Keep the cyclic classification $\\{1, 2, 4, p^k, 2p^k\\}$, the exact count $\\varphi(\\varphi(n))$, and the lifting criterion $g^{p-1} \\not\\equiv 1 \\pmod{p^2}$ ready whenever an argument invokes a primitive root modulo a non-prime $n$.',
     relations: [
       { kind: 'requires', target: '9/def-9.1' },
       { kind: 'requires', target: '9/def-9.6' },
@@ -447,7 +465,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Suppose $n \\ge 2$ possesses a primitive root $g$. For every integer $a$ with $\\gcd(a, n) = 1$, there exists a unique integer $t \\in \\{0, 1, \\dots, \\varphi(n) - 1\\}$ such that $g^t \\equiv a \\pmod{n}$, called the index of $a$ to the base $g$ modulo $n$ and written $\\operatorname{ind}_g a$. Indices obey $\\operatorname{ind}_g(ab) \\equiv \\operatorname{ind}_g a + \\operatorname{ind}_g b \\pmod{\\varphi(n)}$ and $\\operatorname{ind}_g(a^k) \\equiv k\\operatorname{ind}_g a \\pmod{\\varphi(n)}$. Consequently, for $k \\ge 1$ and $\\gcd(a, n) = 1$, $x^k \\equiv a \\pmod{n}$ is solvable if and only if $d := \\gcd(k, \\varphi(n))$ divides $\\operatorname{ind}_g a$ (equivalently $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$), and when solvable it has exactly $d$ incongruent solutions modulo $n$.',
     keyIdea:
-      'Taking discrete logarithms $\\operatorname{ind}_g$ converts the nonlinear power congruence $x^k \\equiv a \\pmod{n}$ into the linear congruence $k\\operatorname{ind}_g x \\equiv \\operatorname{ind}_g a \\pmod{\\varphi(n)}$!',
+      'Taking discrete logarithms $\\operatorname{ind}_g$ converts the nonlinear power congruence $x^k \\equiv a \\pmod{n}$ into the linear congruence $k\\operatorname{ind}_g x \\equiv \\operatorname{ind}_g a \\pmod{\\varphi(n)}$.',
     steps: [
       {
         label: '1. Discrete logarithm isomorphism mod φ(n)',
@@ -467,13 +485,15 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Concrete check mod 13 (g = 2, φ(13) = 12): x⁴ ≡ 3 and x³ ≡ 5',
         math: ['x^4 \\equiv 3 \\pmod{13}:\\; 4\\operatorname{ind}_2 x \\equiv 4 \\pmod{12} \\implies x \\equiv 2, 3, 11, 10; \\qquad x^3 \\equiv 5:\\; 3\\operatorname{ind}_2 x \\equiv 9 \\implies x \\equiv 8, 11, 7'],
-        note: 'Since $\\operatorname{ind}_2 3 = 4$ ($4 \\mid 4$) and $\\operatorname{ind}_2 5 = 9$ ($3 \\mid 9$), we get $4$ fourth-root solutions and $3$ cube-root solutions instantly.',
+        note: 'Since $\\operatorname{ind}_2 3 = 4$ ($4 \\mid 4$) and $\\operatorname{ind}_2 5 = 9$ ($3 \\mid 9$), solving the linear congruences modulo $12$ gives $4$ fourth-root solutions and $3$ cube-root solutions.',
         tag: 'mod13-ex',
         chips: [{ text: '$d$ solutions when $d \\mid \\operatorname{ind}_g a$', tone: 'gold', tag: 'mod13-ex' }],
       },
     ],
+    pitfall:
+      'Modular indices $\\operatorname{ind}_g a$ obey arithmetic modulo $\\varphi(n)$ (never modulo $n$), and they are defined only when $n \\in \\{2, 4, p^k, 2p^k\\}$ has a primitive root $g$ and $\\gcd(a, n) = 1$. Also never write $\\operatorname{ind}_g(a + b) \\equiv \\operatorname{ind}_g a + \\operatorname{ind}_g b$: indices linearize multiplication, not addition.',
     takeaway:
-      'Setting $k = 2$ and $n = p$ (odd prime) in the power-residue criterion $a^{\\varphi(n)/d} \\equiv 1$ recovers Euler\'s Criterion $a^{(p-1)/2} \\equiv 1 \\pmod{p}$ immediately!',
+      'Setting $k = 2$ and $n = p$ (an odd prime) in the power-residue test $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$ recovers Euler’s Criterion $a^{(p-1)/2} \\equiv 1 \\pmod{p}$ directly.',
     relations: [
       { kind: 'requires', target: '9/def-9.6' },
       { kind: 'requires', target: '9/thm-9.9' },
@@ -493,12 +513,12 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be an odd prime and let $a \\in \\mathbb{Z}$ with $p \\nmid a$. We say that $a$ is a quadratic residue modulo $p$ (QR) if the congruence $x^2 \\equiv a \\pmod{p}$ has a solution $x \\in \\mathbb{Z}$, and a quadratic non-residue modulo $p$ (QNR) otherwise. The Legendre symbol $\\left(\\frac{a}{p}\\right)$ is defined for every $a \\in \\mathbb{Z}$ and odd prime $p$ by $\\left(\\frac{a}{p}\\right) := +1$ if $p \\nmid a$ and $a$ is a QR mod $p$, $-1$ if $p \\nmid a$ and $a$ is a QNR mod $p$, and $0$ if $p \\mid a$. Observe that for every $a \\in \\mathbb{Z}$, the number of solutions to $x^2 \\equiv a \\pmod{p}$ in $\\mathbb{F}_p$ is precisely $1 + \\left(\\frac{a}{p}\\right)$.',
     keyIdea:
-      'Encode whether $x^2 \\equiv a \\pmod{p}$ is solvable as a $\\{-1, 0, +1\\}$ sign so the exact number of square roots of $a$ in $\\mathbb{F}_p$ is always $1 + \\left(\\frac{a}{p}\\right)$!',
+      'Encode whether $x^2 \\equiv a \\pmod{p}$ is solvable as a value in $\\{-1, 0, +1\\}$ so that the exact number of square roots of $a$ in $\\mathbb{F}_p$ is always $1 + \\left(\\frac{a}{p}\\right)$.',
     steps: [
       {
         label: '1. Three-valued definition of the Legendre symbol (a/p)',
         math: ['\\left(\\frac{a}{p}\\right) := \\begin{cases} +1 & \\text{if } p \\nmid a \\text{ and } a \\text{ is a QR mod } p, \\\\ -1 & \\text{if } p \\nmid a \\text{ and } a \\text{ is a QNR mod } p, \\\\ 0 & \\text{if } p \\mid a \\end{cases}'],
-        note: 'Crucial pitfall guard: the Legendre symbol is ONLY defined when the denominator $p$ is an ODD prime!',
+        note: 'The Legendre symbol $\\left(\\frac{a}{p}\\right)$ is defined only when the denominator $p$ is an odd prime; it takes value $0$ when $p \\mid a$ and $\\pm 1$ otherwise.',
         tag: 'leg-def',
         chips: [{ text: '$\\left(\\frac{a}{p}\\right) \\in \\{-1, 0, +1\\}$', tone: 'blue', tag: 'leg-def' }],
       },
@@ -513,15 +533,15 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Immediate counting application to curves over 𝔽ₚ',
         math: ['\\sum_{a \\in \\mathbb{F}_p} \\left(1 + \\left(\\frac{a}{p}\\right)\\right) = p \\implies \\sum_{a \\in \\mathbb{F}_p} \\left(\\frac{a}{p}\\right) = 0'],
-        note: 'Replacing root counts by $1 + \\left(\\frac{b}{p}\\right)$ turns curve point-counting problems (WE 9.26, L3.4) directly into character sums!',
+        note: 'Replacing root counts by $1 + \\left(\\frac{b}{p}\\right)$ converts finite-field curve point-counting problems (WE 9.26, L3.4) directly into algebraic character sums.',
         tag: 'char-bridge',
         chips: [{ text: '$\\sum_{a \\in \\mathbb{F}_p} \\left(\\frac{a}{p}\\right) = 0$', tone: 'gold', tag: 'char-bridge' }],
       },
     ],
     takeaway:
-      'Never evaluate $\\left(\\frac{a}{n}\\right)$ for a composite $n$ as if it were prime: factor $n$ via CRT first! And memorize the exact root-count indicator $1 + \\left(\\frac{a}{p}\\right)$.',
+      'Keep the root-count indicator $1 + \\left(\\frac{a}{p}\\right)$ ready for counting points over $\\mathbb{F}_p$, and always factor composite moduli via CRT before testing quadratic solvability.',
     pitfall:
-      'The Legendre symbol $\\left(\\frac{a}{p}\\right)$ is defined ONLY for odd primes $p$! For composite $n = 15$, $\\left(\\frac{2}{3}\\right)\\left(\\frac{2}{5}\\right) = (-1)(-1) = +1$, yet $x^2 \\equiv 2 \\pmod{15}$ has NO solution because $2$ is a non-residue modulo BOTH $3$ and $5$!',
+      'The Legendre symbol $\\left(\\frac{a}{p}\\right)$ is defined only for odd primes $p$. For composite $n = 15$, the product $\\left(\\frac{2}{3}\\right)\\left(\\frac{2}{5}\\right) = (-1)(-1) = +1$, yet $x^2 \\equiv 2 \\pmod{15}$ has no solution because $2$ is a non-residue modulo both $3$ and $5$.',
   },
   {
     id: 'thm-9.12',
@@ -538,7 +558,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be an odd prime and let $a, b \\in \\mathbb{Z}$. Then: (1) Euler\'s Criterion: $\\left(\\frac{a}{p}\\right) \\equiv a^{(p-1)/2} \\pmod{p}$. (2) Even Bisection: Among $\\{1, 2, \\dots, p - 1\\}$, there are exactly $\\frac{p - 1}{2}$ quadratic residues and $\\frac{p - 1}{2}$ quadratic non-residues modulo $p$. (3) Congruence Invariance and Squares: If $a \\equiv b \\pmod{p}$, then $\\left(\\frac{a}{p}\\right) = \\left(\\frac{b}{p}\\right)$; for $p \\nmid a$, $\\left(\\frac{a^2}{p}\\right) = 1$. (4) Complete Multiplicativity: $\\left(\\frac{ab}{p}\\right) = \\left(\\frac{a}{p}\\right)\\left(\\frac{b}{p}\\right)$.',
     keyIdea:
-      'Write $a \\equiv g^k \\pmod{p}$ via a primitive root $g$ (Thm 9.8): $a$ is a square iff $k$ is even, iff $a^{(p-1)/2} \\equiv 1 \\pmod{p}$, which instantly proves both even bisection and complete multiplicativity!',
+      'Write $a \\equiv g^k \\pmod{p}$ via a primitive root $g$ (Thm 9.8): $a$ is a square if and only if $k$ is even, which is equivalent to $a^{(p-1)/2} \\equiv 1 \\pmod{p}$, establishing even bisection and complete multiplicativity together.',
     steps: [
       {
         label: '1. Express a ≡ gᵏ (mod p): QR ⇔ k is even ⇔ a^((p−1)/2) ≡ 1',
@@ -549,9 +569,9 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$a$ is QR $\\iff 2 \\mid \\operatorname{ind}_g a$', tone: 'blue', tag: 'euler-qr' }],
       },
       {
-        label: '2. Fermat factorization seals the QNR case a^((p−1)/2) ≡ −1',
+        label: '2. Fermat factorization settles the QNR case a^((p−1)/2) ≡ −1',
         math: ['\\big(a^{(p-1)/2} - 1\\big)\\big(a^{(p-1)/2} + 1\\big) = a^{p-1} - 1 \\equiv 0 \\pmod{p} \\implies \\left(\\frac{a}{p}\\right) \\equiv a^{(p-1)/2} \\pmod{p}'],
-        note: 'Because $p$ is odd ($1 \\not\\equiv -1 \\pmod{p}$), non-residues must hit the opposite root $a^{(p-1)/2} \\equiv -1 \\pmod{p}$.',
+        note: 'Because $p$ is odd ($1 \\not\\equiv -1 \\pmod{p}$), non-residues cannot satisfy $a^{(p-1)/2} \\equiv 1 \\pmod{p}$ and must therefore satisfy $a^{(p-1)/2} \\equiv -1 \\pmod{p}$.',
         tag: 'euler-qnr',
         chips: [{ text: '$\\left(\\frac{a}{p}\\right) \\equiv a^{(p-1)/2} \\pmod{p}$', tone: 'green', tag: 'euler-qnr' }],
       },
@@ -567,7 +587,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: 'Proof 2 · Pairing Elements with a/x (Primitive-Root-Free)',
-        summary: 'Pair every unit x in (ℤ/pℤ)× with a x⁻¹ mod p and apply Wilson’s Theorem: zero primitive roots needed!',
+        summary: 'Pair every unit x in (ℤ/pℤ)× with a x⁻¹ mod p and apply Wilson’s Theorem without using primitive roots.',
         steps: [
           {
             label: '1. Pair each x with its partner y ≡ a x⁻¹ (mod p)',
@@ -582,7 +602,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
               '\\text{QNR (0 fixed pts): } (p - 1)! \\equiv a^{(p-1)/2} \\pmod{p}',
               '\\text{QR (2 fixed pts } \\pm r\\text{): } (p - 1)! \\equiv r(-r) \\cdot a^{(p-3)/2} = -a^{(p-1)/2} \\pmod{p}',
             ],
-            note: 'Every non-fixed pair $\\{x, y\\}$ multiplies to $a$; in the QR case, the two fixed points $r$ and $-r$ multiply to $-r^2 \\equiv -a$, flipping the sign!',
+            note: 'Every non-fixed pair $\\{x, y\\}$ multiplies to $a$; in the QR case, the two fixed points $r$ and $-r$ multiply to $-r^2 \\equiv -a$, flipping the sign of the product.',
             isKeyManipulation: true,
             tag: 'pair-prod',
             chips: [{ text: 'QNR: $+a^{(p-1)/2}$, QR: $-a^{(p-1)/2}$', tone: 'green', tag: 'pair-prod' }],
@@ -590,7 +610,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '3. Compare with Wilson’s Theorem (p − 1)! ≡ −1 (mod p)',
             math: ['\\text{QNR} \\implies a^{(p-1)/2} \\equiv -1; \\qquad \\text{QR} \\implies -a^{(p-1)/2} \\equiv -1 \\implies a^{(p-1)/2} \\equiv +1 \\pmod{p}'],
-            note: 'Wilson’s Theorem (Thm 5.4) seals Euler’s Criterion in three lines without invoking primitive roots!',
+            note: 'Comparing both products with Wilson’s Theorem $(p - 1)! \\equiv -1 \\pmod{p}$ (Thm 5.4) establishes Euler’s Criterion without invoking primitive roots.',
             tag: 'pair-wilson',
             chips: [{ text: 'Wilson closes Euler’s Criterion', tone: 'gold', tag: 'pair-wilson' }],
           },
@@ -598,9 +618,9 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Euler\'s Criterion bridges powers and quadratic characters: it proves complete multiplicativity in two lines and makes every $\\left(\\frac{-1}{p}\\right)$ mirror symmetry transparent!',
+      'Euler’s Criterion links quadratic characters directly to exponentiation, proving complete multiplicativity in two lines and explaining why the product of two non-residues is always a residue.',
     pitfall:
-      'Euler’s Criterion requires $p$ to be an ODD prime: at $p = 2$, $(p-1)/2$ is not even an integer, and for $p \\mid a$ both sides equal $0$ (not $\\pm 1$), always check $p \\nmid a$ before claiming $a^{(p-1)/2} \\equiv \\pm 1 \\pmod{p}$!',
+      'Euler’s Criterion requires $p$ to be an odd prime: at $p = 2$, $(p - 1)/2$ is not an integer, and when $p \\mid a$ both sides equal $0$ rather than $\\pm 1$. Always verify $p \\nmid a$ before writing $a^{(p-1)/2} \\equiv \\pm 1 \\pmod{p}$.',
     relations: [
       { kind: 'requires', target: '9/def-9.11' },
       { kind: 'requires', target: '9/thm-9.8' },
@@ -622,7 +642,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be an odd prime and let $a \\in \\mathbb{Z}$ with $p \\nmid a$. Consider the $\\frac{p - 1}{2}$ least positive residues $r_1, r_2, \\dots, r_{(p-1)/2}$ of the multiples $1 \\cdot a, 2 \\cdot a, \\dots, \\frac{p - 1}{2} \\cdot a \\pmod{p}$, and let $n$ denote the number of indices $j$ for which $r_j > \\frac{p}{2}$. Then $\\left(\\frac{a}{p}\\right) = (-1)^n$.',
     keyIdea:
-      'Reflect every overshooting residue $v_i > p/2$ via $p - v_i \\equiv -v_i \\pmod{p}$ into $\\{1, \\dots, \\frac{p-1}{2}\\}$: the $m = \\frac{p-1}{2}$ folded numbers permute $\\{1, \\dots, m\\}$ at a sign cost of $(-1)^n$!',
+      'Reflect every overshooting residue $v_i > p/2$ via $p - v_i \\equiv -v_i \\pmod{p}$ back into $\\{1, \\dots, \\frac{p-1}{2}\\}$: the $m = \\frac{p-1}{2}$ folded numbers permute $\\{1, \\dots, m\\}$ at a sign cost of $(-1)^n$.',
     steps: [
       {
         label: '1. Split multiples ja mod p across p/2 and fold upper half back',
@@ -634,7 +654,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Prove all m folded residues are pairwise distinct (a permutation)',
         math: ['u_i = p - v_{i\'} \\implies (j + j\')a \\equiv 0 \\pmod{p} \\; (\\bot \\text{ since } 2 \\le j + j\' \\le p - 1)'],
-        note: 'Similarly $u_i = u_{i\'}$ or $p - v_i = p - v_{i\'}$ contradicts $0 < |j - j\'| < p$ and $p \\nmid a$. Thus the $m$ folded numbers form an exact permutation of $\\{1, 2, \\dots, m\\}$ (Fig 9.3)!',
+        note: 'Similarly, $u_i = u_{i\'}$ or $p - v_i = p - v_{i\'}$ contradicts $0 < |j - j\'| < p$ and $p \\nmid a$. Thus the $m$ folded numbers form an exact permutation of $\\{1, 2, \\dots, m\\}$ (Fig 9.3).',
         isKeyManipulation: true,
         tag: 'perm-proof',
         chips: [{ text: '$\\{u_i, p - v_i\\} = \\{1, \\dots, m\\}$', tone: 'green', tag: 'perm-proof' }],
@@ -648,8 +668,10 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\left(\\frac{a}{p}\\right) = (-1)^n$', tone: 'gold', tag: 'cancel-mfact' }],
       },
     ],
+    pitfall:
+      'In Gauss’s Lemma, every multiple $ja$ ($1 \\le j \\le \\frac{p - 1}{2}$) must be reduced to its least positive residue in $\\{1, 2, \\dots, p - 1\\}$ before counting how many exceed $p/2$, and $p$ must be an odd prime with $p \\nmid a$. Do not count raw unreduced multiples $ja > p/2$ or extend $j$ past $(p - 1)/2$.',
     takeaway:
-      'Gauss\'s Lemma transforms the algebraic Legendre symbol into a pure counting parity $(-1)^n$; directly unlocking BOTH the Second Supplement $\\left(\\frac{2}{p}\\right)$ and Eisenstein\'s lattice proof of Quadratic Reciprocity!',
+      'Gauss’s Lemma turns the algebraic Legendre symbol into a parity count $(-1)^n$, forming the direct bridge to both the Second Supplement $\\left(\\frac{2}{p}\\right)$ and Eisenstein’s lattice proof of Quadratic Reciprocity.',
     relations: [
       { kind: 'requires', target: '9/thm-9.12' },
     ],
@@ -667,19 +689,19 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For every odd prime $p$: (1) First Supplement: $\\left(\\frac{-1}{p}\\right) = (-1)^{(p-1)/2} = +1$ if $p \\equiv 1 \\pmod{4}$ and $-1$ if $p \\equiv 3 \\pmod{4}$. (2) Second Supplement: $\\left(\\frac{2}{p}\\right) = (-1)^{(p^2 - 1)/8} = +1$ if $p \\equiv \\pm 1 \\pmod{8}$ and $-1$ if $p \\equiv \\pm 3 \\pmod{8}$.',
     keyIdea:
-      'Plug $a = -1$ into Euler\'s Criterion for the First Supplement, and count how many doubles $2j$ ($1 \\le j \\le \\frac{p-1}{2}$) exceed $p/2$ in Gauss\'s Lemma for the Second Supplement!',
+      'Substitute $a = -1$ into Euler’s Criterion for the First Supplement, and count how many doubles $2j$ ($1 \\le j \\le \\frac{p - 1}{2}$) exceed $p/2$ in Gauss’s Lemma for the Second Supplement.',
     steps: [
       {
         label: '1. First Supplement (−1/p) directly from Euler’s Criterion',
         math: ['\\left(\\frac{-1}{p}\\right) \\equiv (-1)^{(p-1)/2} \\pmod{p} \\implies \\left(\\frac{-1}{p}\\right) = \\begin{cases} +1 & p \\equiv 1 \\pmod{4}, \\\\ -1 & p \\equiv 3 \\pmod{4} \\end{cases}'],
-        note: 'Because $p \\ge 3$, the residues $+1$ and $-1$ are distinct modulo $p$ ($p \\nmid 2$), so the congruence $(-1)^{(p-1)/2} \\equiv \\left(\\frac{-1}{p}\\right) \\pmod{p}$ immediately locks into exact equality!',
+        note: 'Because $p \\ge 3$, the residues $+1$ and $-1$ are distinct modulo $p$ ($p \\nmid 2$), so the congruence $(-1)^{(p-1)/2} \\equiv \\left(\\frac{-1}{p}\\right) \\pmod{p}$ forces exact equality.',
         tag: 'first-supp',
         chips: [{ text: '$\\left(\\frac{-1}{p}\\right) = (-1)^{(p-1)/2}$', tone: 'blue', tag: 'first-supp' }],
       },
       {
         label: '2. Second Supplement (2/p) via Gauss’s Lemma on 2j ∈ (p/2, p)',
         math: ['1 \\le j \\le \\frac{p - 1}{2}:\\quad 2j > \\frac{p}{2} \\iff j \\ge \\left\\lfloor \\frac{p}{4} \\right\\rfloor + 1 \\implies n = \\frac{p - 1}{2} - \\left\\lfloor \\frac{p}{4} \\right\\rfloor'],
-        note: 'Every multiple $2j$ already lies in $[2, p - 1]$, so it is its own least positive residue modulo $p$: zero modular reduction needed!',
+        note: 'Every multiple $2j$ already lies in $[2, p - 1]$, so it is its own least positive residue modulo $p$ with no modular reduction needed.',
         isKeyManipulation: true,
         tag: 'gauss-2',
         chips: [{ text: '$n = \\frac{p - 1}{2} - \\lfloor p/4 \\rfloor$', tone: 'green', tag: 'gauss-2' }],
@@ -696,9 +718,9 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Memorize both supplements cold: $-1$ is a QR iff $p \\equiv 1 \\pmod{4}$, and $2$ is a QR iff $p \\equiv \\pm 1 \\pmod{8}$; they peel off every sign and factor of $2$ before Quadratic Reciprocity flips odd primes!',
+      'Keep both supplements immediately accessible: $-1$ is a quadratic residue iff $p \\equiv 1 \\pmod{4}$, and $2$ is a quadratic residue iff $p \\equiv \\pm 1 \\pmod{8}$; they strip out every sign and power of $2$ before applying Quadratic Reciprocity to odd primes.',
     pitfall:
-      'Never confuse the mod-$8$ classes of the Second Supplement: $\\left(\\frac{2}{p}\\right) = +1$ holds for $p \\equiv 1, 7 \\pmod{8}$ (i.e. $\\pm 1 \\pmod 8$), NOT $p \\equiv 1, 3 \\pmod{8}$; quick sanity check: $2 \\equiv 3^2 \\pmod{7}$ ($7 \\equiv -1 \\pmod 8$) while squares mod $3$ are only $\\{0, 1\\}$!',
+      'Do not confuse the mod-$8$ classes of the Second Supplement: $\\left(\\frac{2}{p}\\right) = +1$ holds for $p \\equiv 1, 7 \\pmod{8}$ (i.e., $\\pm 1 \\pmod{8}$), not $p \\equiv 1, 3 \\pmod{8}$. As a quick check, $2 \\equiv 3^2 \\pmod{7}$ ($7 \\equiv -1 \\pmod{8}$), while squares modulo $3$ are only $\\{0, 1\\}$.',
     relations: [
       { kind: 'requires', target: '9/def-9.11' },
       { kind: 'requires', target: '9/lem-9.13' },
@@ -722,9 +744,9 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'If $p$ and $q$ are distinct odd primes, then $\\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right) = (-1)^{\\frac{p - 1}{2} \\cdot \\frac{q - 1}{2}}$. Equivalently, $\\left(\\frac{p}{q}\\right) = \\left(\\frac{q}{p}\\right)$ unless both $p \\equiv 3 \\pmod{4}$ and $q \\equiv 3 \\pmod{4}$, in which case $\\left(\\frac{p}{q}\\right) = -\\left(\\frac{q}{p}\\right)$.',
     keyIdea:
-      'Prove Eisenstein\'s Parity Lemma $n \\equiv \\sum_{j=1}^{(p-1)/2} \\lfloor ja/p \\rfloor \\pmod{2}$ for odd $a$, then partition the $\\frac{p-1}{2} \\times \\frac{q-1}{2}$ integer rectangle along the diagonal $qx = py$ (no lattice point on the diagonal since $\\gcd(p, q) = 1$)!',
+      'Prove Eisenstein’s Parity Lemma $n \\equiv \\sum_{j=1}^{(p-1)/2} \\lfloor ja/p \\rfloor \\pmod{2}$ for odd $a$, then partition the $\\frac{p-1}{2} \\times \\frac{q-1}{2}$ lattice rectangle along the diagonal $qx = py$, which contains no interior lattice points because $\\gcd(p, q) = 1$.',
     whyItWorks:
-      'Whether $p$ is a square mod $q$ and whether $q$ is a square mod $p$ look completely unrelated; until Eisenstein translates each Legendre symbol into the parity of lattice points in one half of a $\\frac{p-1}{2} \\times \\frac{q-1}{2}$ rectangle. Together both halves tile the whole rectangle, whose area $\\frac{p-1}{2}\\cdot\\frac{q-1}{2}$ instantly dictates whether the two symbols agree or flip!',
+      'Whether $p$ is a square modulo $q$ and whether $q$ is a square modulo $p$ appear unrelated until Eisenstein expresses each Legendre symbol as the parity of lattice points in one triangular half of a $\\frac{p-1}{2} \\times \\frac{q-1}{2}$ rectangle. Together the two halves partition the entire rectangle, so the parity of its point count $\\frac{p-1}{2}\\cdot\\frac{q-1}{2}$ determines whether the two symbols agree or have opposite sign.',
     steps: [
       {
         label: '1. Eisenstein’s Parity Lemma: link Gauss’s n to floor sum mod 2',
@@ -734,7 +756,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
           '(a - 1)\\sum_{j=1}^m j = p\\sum_{j=1}^m q_j - np + 2\\sum_{i=1}^n v_i',
           '\\implies n \\equiv \\sum_{j=1}^{(p-1)/2} \\left\\lfloor \\frac{ja}{p} \\right\\rfloor \\pmod{2}',
         ],
-        note: 'Write $m = (p-1)/2$ and $ja = pq_j + r_j$ with $q_j = \\lfloor ja/p \\rfloor$. Subtracting the two sums cancels $\\sum u_i$; because $a$ and $p$ are odd, $a - 1 \\equiv 0$ and $p \\equiv 1 \\pmod{2}$, yielding $n \\equiv \\sum q_j \\pmod{2}$!',
+        note: 'Write $m = (p - 1)/2$ and $ja = pq_j + r_j$ with $q_j = \\lfloor ja/p \\rfloor$. Subtracting the two identities cancels $\\sum u_i$; because $a$ and $p$ are odd, $a - 1 \\equiv 0$ and $p \\equiv 1 \\pmod{2}$, yielding $n \\equiv \\sum q_j \\pmod{2}$.',
         isKeyManipulation: true,
         tag: 'eisenstein-parity',
         chips: [{ text: '$n \\equiv \\sum \\lfloor ja/p \\rfloor \\pmod{2}$', tone: 'blue', tag: 'eisenstein-parity' }],
@@ -763,7 +785,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '4. Conclude Quadratic Reciprocity from lattice area parity',
         math: ['S(q, p) + S(p, q) = \\frac{p - 1}{2} \\cdot \\frac{q - 1}{2} \\implies \\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right) = (-1)^{\\frac{p-1}{2}\\cdot\\frac{q-1}{2}}'],
-        note: 'Substituting $S(q, p) + S(p, q) = \\frac{p-1}{2}\\cdot\\frac{q-1}{2}$ into $(-1)^{S(q,p) + S(p,q)}$ seals Gauss’s Golden Theorem in one parity equation!',
+        note: 'Substituting $S(q, p) + S(p, q) = \\frac{p - 1}{2} \\cdot \\frac{q - 1}{2}$ into $(-1)^{S(q, p) + S(p, q)}$ completes the proof of Gauss’s Law of Quadratic Reciprocity.',
         isKeyManipulation: true,
         tag: 'qr-conclude',
         chips: [{ text: '$\\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right) = (-1)^{\\frac{p-1}{2}\\frac{q-1}{2}}$', tone: 'green', tag: 'qr-conclude' }],
@@ -777,7 +799,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '1. Flip (71/101) with zero sign change since 101 ≡ 1 (mod 4)',
             math: ['101 \\equiv 1 \\pmod{4} \\implies \\left(\\frac{71}{101}\\right) = +\\left(\\frac{101}{71}\\right) = \\left(\\frac{30}{71}\\right)'],
-            note: 'Because $101 \\equiv 1 \\pmod{4}$, flipping $71$ and $101$ introduces NO minus sign; reducing $101 \\bmod 71$ drops the numerator to $30$.',
+            note: 'Because $101 \\equiv 1 \\pmod{4}$, flipping $71$ and $101$ introduces no minus sign; reducing $101 \\bmod 71$ lowers the numerator to $30$.',
             tag: 'qr-step1',
             chips: [{ text: '$101 \\equiv 1 \\pmod 4 \\implies$ no flip sign', tone: 'blue', tag: 'qr-step1' }],
           },
@@ -787,7 +809,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
               '\\left(\\frac{30}{71}\\right) = \\left(\\frac{2}{71}\\right)\\left(\\frac{3}{71}\\right)\\left(\\frac{5}{71}\\right)',
               '71 \\equiv 7 \\pmod{8} \\implies \\left(\\frac{2}{71}\\right) = +1; \\quad 71 \\equiv 3 \\pmod{4} \\implies \\left(\\frac{3}{71}\\right) = -\\left(\\frac{71}{3}\\right) = -\\left(\\frac{2}{3}\\right) = +1',
             ],
-            note: 'Both $3$ and $71$ are $\\equiv 3 \\pmod{4}$, so flipping $(3/71)$ picks up a minus sign that cancels $\\left(\\frac{2}{3}\\right) = -1$!',
+            note: 'Both $3$ and $71$ are congruent to $3 \\pmod{4}$, so flipping $(3/71)$ introduces a minus sign that cancels $\\left(\\frac{2}{3}\\right) = -1$ to yield $+1$.',
             isKeyManipulation: true,
             tag: 'qr-step2',
             chips: [{ text: '$(2/71) = +1$, $(3/71) = +1$', tone: 'green', tag: 'qr-step2' }],
@@ -795,17 +817,66 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '3. Finish (5/71) via 5 ≡ 1 (mod 4)',
             math: ['\\left(\\frac{5}{71}\\right) = \\left(\\frac{71}{5}\\right) = \\left(\\frac{1}{5}\\right) = +1 \\implies \\left(\\frac{71}{101}\\right) = (+1)(+1)(+1) = +1'],
-            note: 'Three lines of mental arithmetic verify $71$ is a quadratic residue modulo $101$: zero trial squaring needed!',
+            note: 'Because $5 \\equiv 1 \\pmod{4}$, the final flip keeps the plus sign, confirming in three steps that $71$ is a quadratic residue modulo $101$.',
             tag: 'qr-step3',
             chips: [{ text: '$(71/101) = +1$', tone: 'gold', tag: 'qr-step3' }],
           },
         ],
       },
+      {
+        title: 'Proof 3 · V. Lebesgue’s Sphere-Counting Proof Over 𝔽ₚ (MONT §8.7)',
+        summary: 'Count solutions N to the q-variable unit sphere x₁² + ⋯ + xq² ≡ 1 (mod p) two ways: modulo q via cyclic shifts, and explicitly via Legendre character sums.',
+        steps: [
+          {
+            label: '1. Count Solutions of x₁² + ⋯ + xq² ≡ 1 (mod p) Modulo q via Cyclic Shifts',
+            math: [
+              'S := \\bigl\\{(x_1, \\dots, x_q) \\in \\mathbb{F}_p^q : x_1^2 + \\dots + x_q^2 \\equiv 1 \\pmod{p}\\bigr\\}, \\qquad N := |S|',
+              '(x_1, x_2, \\dots, x_q) \\mapsto (x_2, \\dots, x_q, x_1) \\implies N \\equiv \\#\\{x \\in \\mathbb{F}_p : q x^2 \\equiv 1 \\pmod{p}\\} = 1 + \\left(\\frac{q}{p}\\right) \\pmod{q}',
+            ],
+            note: 'Cyclic shifts partition $S$ into orbits whose sizes divide the prime $q$: every non-constant tuple has orbit size $q$ (vanishing mod $q$), leaving only constant tuples $(x, \\dots, x)$ solving $q x^2 \\equiv 1 \\pmod{p}$, i.e., $(qx)^2 \\equiv q \\pmod{p}$, whose count is exactly $1 + \\left(\\frac{q}{p}\\right)$.',
+            isKeyManipulation: true,
+            tag: 'leb-shift',
+            chips: [{ text: '$N \\equiv 1 + (q/p) \\pmod{q}$', tone: 'blue', tag: 'leb-shift' }],
+          },
+          {
+            label: '2. Express N₂(c) on the Circle x² + y² ≡ c (mod p) via Character Sums',
+            math: [
+              'N_n(a) := \\#\\{(x_1, \\dots, x_n) \\in \\mathbb{F}_p^n : x_1^2 + \\dots + x_n^2 \\equiv a \\pmod{p}\\}, \\qquad \\varepsilon := \\left(\\frac{-1}{p}\\right) = (-1)^{(p-1)/2}',
+              'N_2(c) = p - \\varepsilon \\; (p \\nmid c), \\qquad N_2(0) = p^2 - (p - 1)(p - \\varepsilon) = p + (p - 1)\\varepsilon',
+            ],
+            note: 'From Legendre character sums (Thm 9.23), every nonzero radius $c \\in \\mathbb{F}_p^\\times$ gives $N_2(c) = p - \\varepsilon$ circle points, and subtracting $(p - 1)(p - \\varepsilon)$ from all $p^2$ pairs yields $N_2(0) = p + (p - 1)\\varepsilon = (p - \\varepsilon) + p\\varepsilon$.',
+            tag: 'leb-circle',
+            chips: [{ text: '$N_2(c) = p - \\varepsilon$ ($c \\neq 0$)', tone: 'green', tag: 'leb-circle' }],
+          },
+          {
+            label: '3. Induct the Two-Variable Recurrence to Obtain Exact Sphere Count Nq(1)',
+            math: [
+              'N_{n+2}(a) = \\sum_{b \\in \\mathbb{F}_p} N_n(b)\\,N_2(a - b) = (p - \\varepsilon)\\sum_{b \\in \\mathbb{F}_p} N_n(b) + p\\varepsilon\\,N_n(a) = (p - \\varepsilon)p^n + p^* N_n(a)',
+              'N_{n+2}(a) - p^{n+1} = p^*\\bigl(N_n(a) - p^{n-1}\\bigr) \\;\\; (p^* := \\varepsilon p) \\implies N_q(1) = p^{q-1} + (p^*)^{(q-1)/2}',
+            ],
+            note: 'Splitting the convolution into $b \\neq a$ and $b = a$ gives $N_{n+2}(a) - p^{n+1} = p^*(N_n(a) - p^{n-1})$ with $p^* := (-1)^{(p-1)/2} p$. Since $N_1(1) - p^0 = (1 + (1/p)) - 1 = 1$, inducting $(q - 1)/2$ steps yields the exact closed count $N = N_q(1) = p^{q-1} + (p^*)^{(q-1)/2}$.',
+            isKeyManipulation: true,
+            tag: 'leb-exact',
+            chips: [{ text: '$N_q(1) = p^{q-1} + (p^*)^{(q-1)/2}$', tone: 'violet', tag: 'leb-exact' }],
+          },
+          {
+            label: '4. Compare Both Counts Modulo q to Deduce Quadratic Reciprocity',
+            math: [
+              '1 + \\left(\\frac{q}{p}\\right) \\equiv N_q(1) = p^{q-1} + (-1)^{\\frac{p-1}{2}\\cdot\\frac{q-1}{2}} p^{(q-1)/2} \\equiv 1 + (-1)^{\\frac{p-1}{2}\\cdot\\frac{q-1}{2}}\\left(\\frac{p}{q}\\right) \\pmod{q}',
+              '\\implies \\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right) = (-1)^{\\frac{p-1}{2}\\cdot\\frac{q-1}{2}}',
+            ],
+            note: 'By Fermat’s Little Theorem $p^{q-1} \\equiv 1 \\pmod{q}$ and Euler’s Criterion $p^{(q-1)/2} \\equiv \\left(\\frac{p}{q}\\right) \\pmod{q}$. Subtracting $1$ leaves two $\\{\\pm 1\\}$ values congruent modulo odd prime $q \\ge 3$, forcing exact equality (MONT §8.7 Thm 8.7.1).',
+            isKeyManipulation: true,
+            tag: 'leb-qr',
+            chips: [{ text: 'Mod $q$ comparison proves QR', tone: 'gold', tag: 'leb-qr' }],
+          },
+        ],
+      },
     ],
     takeaway:
-      'Quadratic Reciprocity flips $\\left(\\frac{p}{q}\\right) \\leftrightarrow \\left(\\frac{q}{p}\\right)$ with a minus sign ONLY when BOTH odd primes satisfy $p \\equiv q \\equiv 3 \\pmod{4}$, and holds strictly for distinct odd primes!',
+      'For distinct odd primes $p$ and $q$, Quadratic Reciprocity flips $\\left(\\frac{p}{q}\\right) \\leftrightarrow \\left(\\frac{q}{p}\\right)$ with a minus sign only when both $p$ and $q$ are congruent to $3 \\pmod{4}$.',
     pitfall:
-      'Never flip $\\left(\\frac{a}{p}\\right)$ before peeling out signs ($-1$), powers of $2$, and factoring $a$ into odd primes (unless you consciously use the Jacobi symbol, Thm 9.20)! Flipping a negative or even numerator directly breaks the sign formula.',
+      'Never flip $\\left(\\frac{a}{p}\\right)$ before peeling out signs ($-1$), powers of $2$, and factoring $a$ into odd primes (unless you consciously use the Jacobi symbol, Thm 9.20). Flipping a negative or even numerator directly breaks the sign formula.',
     relations: [
       { kind: 'requires', target: '9/def-9.11' },
       { kind: 'requires', target: '9/lem-9.13' },
@@ -815,7 +886,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     id: 'thm-9.16',
     chapter: 9,
     badge: 'Thm 9.16',
-    title: 'The x² + y² Prime Divisor Trap',
+    title: 'Prime Divisors of x² + y² Congruent to 3 (mod 4)',
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
@@ -824,7 +895,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p \\equiv 3 \\pmod{4}$ be a prime. If $x, y \\in \\mathbb{Z}$ satisfy $p \\mid (x^2 + y^2)$, then $p \\mid x$ and $p \\mid y$ (and hence $p^2 \\mid (x^2 + y^2)$).',
     keyIdea:
-      'If $p \\nmid y$, invert $y$ modulo $p$ to create $(xy^{-1})^2 \\equiv -1 \\pmod{p}$, immediately contradicting $\\left(\\frac{-1}{p}\\right) = -1$ for $p \\equiv 3 \\pmod{4}$!',
+      'If $p \\nmid y$, invert $y$ modulo $p$ to obtain $(xy^{-1})^2 \\equiv -1 \\pmod{p}$, contradicting the First Supplement $\\left(\\frac{-1}{p}\\right) = -1$ for $p \\equiv 3 \\pmod{4}$.',
     steps: [
       {
         label: '1. Assume p ∤ y and invert y modulo p',
@@ -851,9 +922,9 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Whenever a prime $p \\equiv 3 \\pmod{4}$ divides a sum of two squares $x^2 + y^2$, it MUST divide both $x$ and $y$; instantly killing Mordell equations like $y^2 + 1 = x^3 + 8$ (L3.3) and proving necessity in Fermat\'s Two-Square Theorem!',
+      'Whenever a prime $p \\equiv 3 \\pmod{4}$ divides $x^2 + y^2$, it must divide both $x$ and $y$, which immediately resolves Mordell equations such as $y^2 + 1 = x^3 + 8$ (L3.3) and proves necessity in Fermat’s Two-Square Theorem.',
     pitfall:
-      'The trap fires ONLY for primes $p \\equiv 3 \\pmod{4}$! For $p = 2$ ($2 \\mid 1^2 + 1^2$) or $p \\equiv 1 \\pmod{4}$ ($5 \\mid 1^2 + 2^2$), $p$ divides $x^2 + y^2$ while dividing neither $x$ nor $y$.',
+      'This divisibility property holds only for primes $p \\equiv 3 \\pmod{4}$. For $p = 2$ ($2 \\mid 1^2 + 1^2$) or $p \\equiv 1 \\pmod{4}$ ($5 \\mid 1^2 + 2^2$), $p$ can divide $x^2 + y^2$ while dividing neither $x$ nor $y$.',
     relations: [
       { kind: 'requires', target: '9/thm-9.14' },
     ],
@@ -873,7 +944,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be a prime and let $a \\in \\mathbb{Z}$ with $p \\nmid a$. Then there exist integers $x_0, y_0$ satisfying $1 \\le x_0 < \\sqrt{p}$, $1 \\le |y_0| < \\sqrt{p}$, and $ax_0 \\equiv y_0 \\pmod{p}$. Equivalently, $ax \\equiv \\pm y \\pmod{p}$ has a solution in positive integers $1 \\le x, y < \\sqrt{p}$.',
     keyIdea:
-      'Map the $(\\lfloor\\sqrt{p}\\rfloor + 1)^2 > p$ pairs in $\\{0, 1, \\dots, \\lfloor\\sqrt{p}\\rfloor\\}^2$ to $(ax - y) \\bmod p$: Pigeonhole forces a collision whose difference $(x_0, y_0)$ obeys $1 \\le x_0, |y_0| < \\sqrt{p}$!',
+      'Map the $(\\lfloor\\sqrt{p}\\rfloor + 1)^2 > p$ pairs in $\\{0, 1, \\dots, \\lfloor\\sqrt{p}\\rfloor\\}^2$ to $(ax - y) \\bmod p$: the Pigeonhole Principle forces a collision whose difference $(x_0, y_0)$ obeys $1 \\le x_0, |y_0| < \\sqrt{p}$.',
     steps: [
       {
         label: '1. Build the (k + 1) × (k + 1) grid with k = ⌊√p⌋ so |S| > p',
@@ -900,14 +971,16 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '4. Square to extract x₀² + y₀² = p when a² ≡ −1',
         math: ['a^2 \\equiv -1 \\pmod{p},\\; a x_0 \\equiv y_0 \\implies p \\mid (x_0^2 + y_0^2),\\quad 0 < x_0^2 + y_0^2 < 2p \\implies x_0^2 + y_0^2 = p'],
-        note: 'Because both $x_0$ and $|y_0|$ lie strictly below $\\sqrt{p}$, $0 < x_0^2 + y_0^2 < p + p = 2p$. The ONLY positive multiple of $p$ in $(0, 2p)$ is $p$ itself, proving Fermat’s Two-Square Theorem directly!',
+        note: 'Because both $x_0$ and $|y_0|$ lie strictly below $\\sqrt{p}$, we have $0 < x_0^2 + y_0^2 < p + p = 2p$. The only positive multiple of $p$ in $(0, 2p)$ is $p$ itself, proving Fermat’s Two-Square Theorem directly.',
         isKeyManipulation: true,
         tag: 'extract-sumsq',
         chips: [{ text: '$x_0^2 + y_0^2 = p$', tone: 'green', tag: 'extract-sumsq' }],
       },
     ],
+    pitfall:
+      'Do not set the grid bound to $k = \\lfloor \\sqrt{p} \\rfloor - 1$ instead of $k = \\lfloor \\sqrt{p} \\rfloor$: you need $(k + 1)^2 > p$ grid pairs to guarantee a Pigeonhole collision over $p$ residues. Also note that $y_0 = y_1 - y_2$ can be negative ($1 \\le |y_0| < \\sqrt{p}$), so keep the $\\pm$ sign when writing $ax \\equiv \\pm y \\pmod{p}$ in positive integers.',
     takeaway:
-      'Thue\'s Lemma shrinks ANY modular ratio $a \\bmod p$ into a fraction $y_0/x_0 \\pmod{p}$ with BOTH numerator and denominator strictly under $\\sqrt{p}$, turning $a^2 \\equiv -1 \\pmod{p}$ straight into $x_0^2 + y_0^2 = p$!',
+      'Thue’s Lemma represents any nonzero residue $a \\bmod p$ as a small modular fraction $y_0 / x_0 \\pmod{p}$ with both $|x_0|$ and $|y_0|$ strictly below $\\sqrt{p}$, converting $a^2 \\equiv -1 \\pmod{p}$ directly into $x_0^2 + y_0^2 = p$.',
   },
   {
     id: 'thm-9.18',
@@ -922,14 +995,14 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       '(1) Primes: A prime $p$ can be written as $p = x^2 + y^2$ ($x, y \\in \\mathbb{Z}$) if and only if $p = 2$ or $p \\equiv 1 \\pmod{4}$. Moreover, for $p \\equiv 1 \\pmod{4}$, this representation is unique up to signs and interchanging $x$ and $y$. (2) General Integers: A positive integer $n = 2^e \\prod_i p_i^{a_i} \\prod_j q_j^{b_j}$ (with distinct primes $p_i \\equiv 1 \\pmod{4}$ and $q_j \\equiv 3 \\pmod{4}$) is a sum of two integer squares $n = x^2 + y^2$ if and only if every exponent $b_j = v_{q_j}(n)$ (Def 2.12) of a prime $q_j \\equiv 3 \\pmod{4}$ is even.',
     keyIdea:
-      'For $p \\equiv 1 \\pmod{4}$, feed $a^2 \\equiv -1 \\pmod{p}$ into Thue\'s Lemma to squeeze $0 < x_0^2 + y_0^2 < 2p$ with $p \\mid (x_0^2 + y_0^2)$; use Brahmagupta–Fibonacci for both uniqueness and general products, and Theorem 9.16 for evenness of $v_q(n)$!',
+      'For $p \\equiv 1 \\pmod{4}$, apply Thue’s Lemma to a root of $a^2 \\equiv -1 \\pmod{p}$ to bound $0 < x_0^2 + y_0^2 < 2p$ with $p \\mid (x_0^2 + y_0^2)$; use Brahmagupta–Fibonacci for uniqueness and products, and Theorem 9.16 for evenness of $v_q(n)$.',
     whyItWorks:
-      'Every $1 \\pmod{4}$ prime has a modular square root of $-1$ ($a^2 + 1 \\equiv 0 \\pmod{p}$), which means $p$ divides a sum of two squares. Thue’s pigeonhole lemma shrinks $(a, 1)$ down to a tiny pair $(x_0, y_0)$ with $0 < x_0^2 + y_0^2 < 2p$, and the ONLY multiple of $p$ strictly between $0$ and $2p$ is $p$ itself!',
+      'Every prime $p \\equiv 1 \\pmod{4}$ admits a modular square root of $-1$ ($a^2 + 1 \\equiv 0 \\pmod{p}$), meaning $p$ divides a sum of two squares. Thue’s Pigeonhole Lemma replaces $(a, 1)$ by a small pair $(x_0, y_0)$ with $0 < x_0^2 + y_0^2 < 2p$, and the only multiple of $p$ strictly between $0$ and $2p$ is $p$ itself.',
     steps: [
       {
         label: '1. Prime existence: mod 4 obstruction + Thue squeeze for p ≡ 1 (mod 4)',
         math: ['a^2 \\equiv -1 \\pmod{p},\\; ax_0 \\equiv y_0 \\pmod{p} \\implies p \\mid (x_0^2 + y_0^2) \\;\\land\\; 0 < x_0^2 + y_0^2 < 2p \\implies x_0^2 + y_0^2 = p'],
-        note: 'For $p = 2$, $2 = 1^2 + 1^2$; primes $p \\equiv 3 \\pmod{4}$ fail mod $4$. For $p \\equiv 1 \\pmod{4}$, First Supplement (Thm 9.14(1)) gives $a^2 \\equiv -1 \\pmod{p}$ and Thue (Lem 9.17) traps $x_0^2 + y_0^2$ strictly between $0$ and $2p$.',
+        note: 'For $p = 2$, $2 = 1^2 + 1^2$; primes $p \\equiv 3 \\pmod{4}$ fail modulo $4$. For $p \\equiv 1 \\pmod{4}$, the First Supplement (Thm 9.14(1)) supplies $a^2 \\equiv -1 \\pmod{p}$ and Thue’s Lemma (Lem 9.17) confines $x_0^2 + y_0^2$ strictly between $0$ and $2p$.',
         isKeyManipulation: true,
         tag: 'thue-squeeze',
         chips: [{ text: '$0 < x_0^2 + y_0^2 < 2p \\implies = p$', tone: 'blue', tag: 'thue-squeeze' }],
@@ -960,7 +1033,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: 'Proof 2 · Zagier’s Involution on x² + 4yz = p (One-Sentence Proof)',
-        summary: 'Use two involutions on the finite set S = {(x,y,z) ∈ ℤ>0³ : x² + 4yz = p} to force a fixed point with y = z!',
+        summary: 'Use two involutions on the finite set S = {(x,y,z) ∈ ℤ>0³ : x² + 4yz = p} to force a fixed point with y = z.',
         steps: [
           {
             label: '1. Define the finite windmill set S for p = 4k + 1',
@@ -970,27 +1043,64 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
             chips: [{ text: '$|S| < \\infty$, $(1, 1, k) \\in S$', tone: 'blue', tag: 'zag-set' }],
           },
           {
-            label: '2. Zagier’s piecewise involution has UNIQUE fixed point (1, 1, k)',
+            label: '2. Zagier’s piecewise involution has unique fixed point (1, 1, k)',
             math: ['f(x, y, z) := \\begin{cases} (x + 2z,\\; z,\\; y - x - z) & x < y - z, \\\\ (2y - x,\\; y,\\; x - y + z) & y - z < x < 2y, \\\\ (x - 2y,\\; x - y + z,\\; y) & x > 2y \\end{cases}'],
-            note: 'Boundary equalities $x = y - z$ (giving $p = (y + z)^2$) and $x = 2y$ (giving $p = 4y(y + z)$) cannot occur when $p$ is prime, so the three strict branches partition $S$. Direct algebra shows $f(f(x, y, z)) = (x, y, z)$ preserving $x^2 + 4yz = p$, and the middle branch fixes $(x, y, z)$ iff $x = y$, forcing $x(x + 4z) = p \\implies x = y = 1, z = k$! Hence $|S|$ is ODD!',
+            note: 'Boundary equalities $x = y - z$ (giving $p = (y + z)^2$) and $x = 2y$ (giving $p = 4y(y + z)$) cannot occur when $p$ is prime, so the three strict branches partition $S$. Direct algebra shows $f(f(x, y, z)) = (x, y, z)$ preserving $x^2 + 4yz = p$, and the middle branch fixes $(x, y, z)$ iff $x = y$, forcing $x(x + 4z) = p \\implies x = y = 1, z = k$. Hence $|S|$ is odd.',
             isKeyManipulation: true,
             tag: 'zag-inv',
-            chips: [{ text: '1 fixed pt $\\implies |S|$ is odd!', tone: 'green', tag: 'zag-inv' }],
+            chips: [{ text: '1 fixed pt $\\implies |S|$ is odd', tone: 'green', tag: 'zag-inv' }],
           },
           {
             label: '3. Simple swap (x, y, z) ↦ (x, z, y) must also have a fixed point',
             math: ['g(x, y, z) := (x, z, y) \\text{ is an involution on odd } |S| \\implies \\exists\\, (x, y, y) \\in S \\implies p = x^2 + (2y)^2'],
-            note: 'Any involution on a set of odd cardinality MUST have at least one fixed point $(x, y, y)$, instantly producing $p = x^2 + (2y)^2$!',
+            note: 'Any involution on a finite set of odd cardinality must have at least one fixed point $(x, y, y)$, which yields $p = x^2 + (2y)^2$.',
             tag: 'zag-done',
             chips: [{ text: '$p = x^2 + (2y)^2$', tone: 'gold', tag: 'zag-done' }],
           },
         ],
       },
+      {
+        title: 'Proof 3 · Euler’s Infinite Descent on mp = x² + y² (Burton Thm 13.2)',
+        summary: 'Seed x₀² + 1² = m₀p with 0 < m₀ < p from (−1/p) = 1, then reduce coordinates mod m into (−m/2, m/2] and divide Brahmagupta–Fibonacci by m² to descend to m = 1.',
+        steps: [
+          {
+            label: '1. Seed a Minimal Multiple mp = x² + y² with 0 < m < p',
+            math: [
+              'p \\equiv 1 \\pmod{4} \\implies \\exists\\, x_0 \\in \\left\\{1, \\dots, \\frac{p - 1}{2}\\right\\} : x_0^2 + 1^2 = m_0 p \\quad \\bigl(0 < m_0 p < \\frac{p^2}{4} + 1 < p^2 \\implies 1 \\le m_0 < p\\bigr)',
+            ],
+            note: 'Since $\\left(\\frac{-1}{p}\\right) = +1$ (Thm 9.14(1)), pick the smaller root $1 \\le x_0 \\le (p - 1)/2$ of $x^2 \\equiv -1 \\pmod{p}$, guaranteeing $0 < m_0 < p$. By Well-Ordering, let $m \\ge 1$ be the least positive integer with $mp = x^2 + y^2$ ($x, y \\in \\mathbb{Z}$).',
+            tag: 'euler-seed',
+            chips: [{ text: 'Minimal $m \\in [1, p - 1]$ with $mp = x^2 + y^2$', tone: 'blue', tag: 'euler-seed' }],
+          },
+          {
+            label: '2. Reduce (x, y) Modulo m into (−m/2, m/2] to Build 0 < m′ < m',
+            math: [
+              'm > 1:\\quad u \\equiv x,\\; v \\equiv y \\pmod{m},\\; |u|, |v| \\le \\frac{m}{2} \\implies u^2 + v^2 \\equiv x^2 + y^2 \\equiv 0 \\pmod{m} \\implies u^2 + v^2 = m m\'',
+              '0 < m m\' = u^2 + v^2 \\le \\frac{m^2}{4} + \\frac{m^2}{4} = \\frac{m^2}{2} \\implies 1 \\le m\' \\le \\frac{m}{2} < m',
+            ],
+            note: 'If $m\' = 0$, then $u = v = 0$, so $m \\mid x$ and $m \\mid y$, forcing $m^2 \\mid (x^2 + y^2) = mp$ and hence $m \\mid p$, contradicting $1 < m < p$ for prime $p$. Thus $m\'$ is a strictly positive integer obeying $1 \\le m\' \\le m/2 < m$.',
+            isKeyManipulation: true,
+            tag: 'euler-red',
+            chips: [{ text: '$u^2 + v^2 = mm\'$ with $0 < m\' < m$', tone: 'green', tag: 'euler-red' }],
+          },
+          {
+            label: '3. Apply Brahmagupta–Fibonacci and Divide by m² to Force m = 1',
+            math: [
+              'm^2 m\' p = (x^2 + y^2)(u^2 + v^2) = (xu + yv)^2 + (xv - yu)^2',
+              'xu + yv \\equiv x^2 + y^2 \\equiv 0,\\; xv - yu \\equiv xy - yx = 0 \\pmod{m} \\implies \\left(\\frac{xu + yv}{m}\\right)^2 + \\left(\\frac{xv - yu}{m}\\right)^2 = m\' p \\; (\\bot)',
+            ],
+            note: 'Because both $xu + yv$ and $xv - yu$ are divisible by $m$, dividing by $m^2$ exhibits integers $X, Y$ with $X^2 + Y^2 = m\' p$ and $0 < m\' < m$, contradicting the minimality of $m$. Therefore $m = 1$, proving $p = x^2 + y^2$ (Burton Thm 13.2).',
+            isKeyManipulation: true,
+            tag: 'euler-desc',
+            chips: [{ text: '$X^2 + Y^2 = m\'p$ ($m\' < m$) $\\implies m = 1$', tone: 'gold', tag: 'euler-desc' }],
+          },
+        ],
+      },
     ],
     takeaway:
-      'A positive integer $n$ is a sum of two squares iff EVERY prime $q \\equiv 3 \\pmod{4}$ enters $n$ with an EVEN exponent, and primes $p \\equiv 1 \\pmod{4}$ have a UNIQUE representation up to signs and swap!',
+      'A positive integer $n$ is a sum of two squares if and only if every prime $q \\equiv 3 \\pmod{4}$ enters $n$ with an even exponent, and every prime $p \\equiv 1 \\pmod{4}$ has a unique representation up to signs and order.',
     pitfall:
-      'Do NOT reject odd powers of $2$ in the general criterion: $2 = 1^2 + 1^2$ is itself a sum of two squares, so $v_2(n)$ can be ANY nonnegative integer (even OR odd), ONLY primes $q \\equiv 3 \\pmod{4}$ must have even exponent!',
+      'Do not reject odd powers of $2$ in the general criterion: $2 = 1^2 + 1^2$ is itself a sum of two squares, so $v_2(n)$ may be any nonnegative integer (even or odd). Only primes $q \\equiv 3 \\pmod{4}$ are required to have even exponents.',
     relations: [
       { kind: 'requires', target: '9/lem-9.17' },
       { kind: 'requires', target: '9/thm-9.14' },
@@ -1013,7 +1123,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For any integer $a$ and positive odd integer $n = p_1^{e_1} \\cdots p_r^{e_r}$, define the Jacobi symbol $\\left(\\frac{a}{n}\\right) := \\prod_{i=1}^r \\left(\\frac{a}{p_i}\\right)^{e_i}$ (with $\\left(\\frac{a}{1}\\right) = 1$). Then $\\left(\\frac{a}{n}\\right)$ is completely multiplicative in both $a$ and $n$, depends only on $a \\bmod n$, and for all coprime positive odd integers $m, n$ obeys the identical supplements and reciprocity law: $\\left(\\frac{-1}{n}\\right) = (-1)^{(n-1)/2}$, $\\left(\\frac{2}{n}\\right) = (-1)^{(n^2-1)/8}$, and $\\left(\\frac{m}{n}\\right)\\left(\\frac{n}{m}\\right) = (-1)^{\\frac{m-1}{2}\\cdot\\frac{n-1}{2}}$.',
     keyIdea:
-      'For odd integers $u, v$, the maps $u \\mapsto \\frac{u-1}{2} \\bmod 2$ and $u \\mapsto \\frac{u^2-1}{8} \\bmod 2$ turn multiplication into addition mod $2$; lifting every prime reciprocity sign verbatim to arbitrary odd composite denominators without ever factoring!',
+      'For odd integers $u, v$, the maps $u \\mapsto \\frac{u-1}{2} \\bmod 2$ and $u \\mapsto \\frac{u^2-1}{8} \\bmod 2$ turn multiplication into addition modulo $2$, lifting both supplements and Quadratic Reciprocity verbatim from primes to arbitrary odd composite denominators.',
     steps: [
       {
         label: '1. Multiplicative Definition & Periodicity Modulo n',
@@ -1031,7 +1141,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
           '\\frac{uv - 1}{2} - \\frac{u - 1}{2} - \\frac{v - 1}{2} = \\frac{(u - 1)(v - 1)}{2} \\equiv 0 \\pmod{2} \\implies \\left(\\frac{-1}{n}\\right) = (-1)^{(n-1)/2}',
           '\\frac{(uv)^2 - 1}{8} - \\frac{u^2 - 1}{8} - \\frac{v^2 - 1}{8} = \\frac{(u^2 - 1)(v^2 - 1)}{8} \\equiv 0 \\pmod{2} \\implies \\left(\\frac{2}{n}\\right) = (-1)^{(n^2-1)/8}',
         ],
-        note: 'Because $u, v$ are odd, $2 \\mid (u - 1)$ and $2 \\mid (v - 1)$ make $(u-1)(v-1)/2$ even, while $8 \\mid (u^2 - 1)$ and $8 \\mid (v^2 - 1)$ make $(u^2-1)(v^2-1)/8$ even (in fact divisible by $8$)! Induction over $n = \\prod p_i^{e_i}$ proves both supplements from Theorem 9.14.',
+        note: 'Because $u, v$ are odd, $2 \\mid (u - 1)$ and $2 \\mid (v - 1)$ make $(u - 1)(v - 1)/2$ even, while $8 \\mid (u^2 - 1)$ and $8 \\mid (v^2 - 1)$ make $(u^2 - 1)(v^2 - 1)/8$ even (in fact divisible by $8$). Induction over $n = \\prod p_i^{e_i}$ then proves both supplements from Theorem 9.14.',
         isKeyManipulation: true,
         tag: 'supplements',
         chips: [{ text: '$\\frac{uv-1}{2} \\equiv \\frac{u-1}{2} + \\frac{v-1}{2} \\pmod{2}$', tone: 'green', tag: 'supplements' }],
@@ -1041,30 +1151,307 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '\\left(\\frac{m}{n}\\right)\\left(\\frac{n}{m}\\right) = \\prod_{i, j} \\left[\\left(\\frac{p_i}{q_j}\\right)\\left(\\frac{q_j}{p_i}\\right)\\right]^{e_i f_j} = (-1)^{\\sum_{i, j} e_i f_j \\frac{p_i - 1}{2}\\frac{q_j - 1}{2}} = (-1)^{\\frac{m-1}{2}\\cdot\\frac{n-1}{2}}',
         ],
-        note: 'Applying prime Quadratic Reciprocity (Thm 9.15) to every pair $(p_i, q_j)$ produces the product $\\bigl(\\sum_i e_i \\frac{p_i - 1}{2}\\bigr)\\bigl(\\sum_j f_j \\frac{q_j - 1}{2}\\bigr) \\equiv \\frac{m-1}{2}\\cdot\\frac{n-1}{2} \\pmod{2}$ by Step 2!',
+        note: 'Applying prime Quadratic Reciprocity (Thm 9.15) to every pair $(p_i, q_j)$ produces the product $\\bigl(\\sum_i e_i \\frac{p_i - 1}{2}\\bigr)\\bigl(\\sum_j f_j \\frac{q_j - 1}{2}\\bigr) \\equiv \\frac{m-1}{2}\\cdot\\frac{n-1}{2} \\pmod{2}$ by Step 2.',
         isKeyManipulation: true,
         tag: 'extended-qr',
-        chips: [{ text: 'Flip without factoring!', tone: 'gold', tag: 'extended-qr' }],
+        chips: [{ text: 'Flip without factoring', tone: 'gold', tag: 'extended-qr' }],
       },
       {
         label: '4. Fast Factor-Free Computation & Crucial Non-Residue Warning',
         math: [
           '\\left(\\frac{219}{383}\\right) = -\\left(\\frac{383}{219}\\right) = -\\left(\\frac{4 \\cdot 41}{219}\\right) = -\\left(\\frac{41}{219}\\right) = -\\left(\\frac{219}{41}\\right) = -\\left(\\frac{14}{41}\\right) = -\\left(\\frac{7}{41}\\right) = -\\left(\\frac{41}{7}\\right) = -\\left(\\frac{-1}{7}\\right) = +1',
-          '\\text{WARNING: } \\left(\\frac{2}{15}\\right) = \\left(\\frac{2}{3}\\right)\\left(\\frac{2}{5}\\right) = (-1)(-1) = +1, \\quad \\text{yet } x^2 \\equiv 2 \\pmod{15} \\text{ has NO solution!}',
+          '\\text{Counterexample: } \\left(\\frac{2}{15}\\right) = \\left(\\frac{2}{3}\\right)\\left(\\frac{2}{5}\\right) = (-1)(-1) = +1, \\quad \\text{yet } x^2 \\equiv 2 \\pmod{15} \\text{ has no solution}',
         ],
-        note: 'We evaluated $\\left(\\frac{219}{383}\\right) = +1$ (since $383$ is prime, $219$ IS a square mod $383$!) without ever factoring $219 = 3 \\cdot 73$, only pulling out powers of $2$!',
+        note: 'We evaluated $\\left(\\frac{219}{383}\\right) = +1$ (and since $383$ is prime, $219$ is indeed a square modulo $383$) without ever factoring $219 = 3 \\cdot 73$, peeling out only powers of $2$ along the way.',
         tag: 'fast-eval',
-        chips: [{ text: '$\\left(\\frac{2}{15}\\right) = +1$ yet non-QR!', tone: 'red', tag: 'fast-eval' }],
+        chips: [{ text: '$\\left(\\frac{2}{15}\\right) = +1$ yet non-QR', tone: 'red', tag: 'fast-eval' }],
       },
     ],
     takeaway:
-      'To compute a Legendre symbol $\\left(\\frac{a}{p}\\right)$ quickly, treat it as a Jacobi symbol: reduce mod the denominator, pull out powers of $2$, and flip odd numbers immediately without wasting time factoring composite numerators!',
+      'To evaluate a Legendre symbol $\\left(\\frac{a}{p}\\right)$ rapidly, treat it as a Jacobi symbol: reduce modulo the denominator, extract powers of $2$, and flip odd integers directly without factoring composite numerators.',
     pitfall:
-      'For composite odd $n$, $\\left(\\frac{a}{n}\\right) = -1$ DOES prove $a$ is a quadratic non-residue mod $n$, but $\\left(\\frac{a}{n}\\right) = +1$ does NOT prove $a$ is a quadratic residue (an even number of $-1$ Legendre factors cancel, as in $\\left(\\frac{2}{15}\\right) = (-1)(-1) = +1$)!',
+      'For composite odd $n$, $\\left(\\frac{a}{n}\\right) = -1$ does prove that $a$ is a quadratic non-residue modulo $n$, whereas $\\left(\\frac{a}{n}\\right) = +1$ does not imply solvability. The standard counterexample is $\\left(\\frac{2}{15}\\right) = \\left(\\frac{2}{3}\\right)\\left(\\frac{2}{5}\\right) = (-1)(-1) = +1$, yet $x^2 \\equiv 2 \\pmod{15}$ has no solution because $2$ is a non-residue modulo both $3$ and $5$.',
     relations: [
       { kind: 'requires', target: '9/def-9.11' },
       { kind: 'requires', target: '9/thm-9.14' },
       { kind: 'requires', target: '9/thm-9.15' },
+    ],
+  },
+  {
+    id: 'thm-9.21',
+    chapter: 9,
+    badge: 'Thm 9.21',
+    title: 'Quadratic Congruences Modulo Prime Powers & Composite Moduli',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    source: 'Burton §9.4 Thm 9.11–9.13 (Composite Quadratic Congruences)',
+    statement:
+      'Let $n = 2^e \\prod_{i=1}^r p_i^{k_i}$ (distinct odd primes $p_i$, $k_i \\ge 1$, $e \\ge 0$) and let $a \\in \\mathbb{Z}$ satisfy $\\gcd(a, n) = 1$. Then $x^2 \\equiv a \\pmod{n}$ is solvable if and only if: (1) $\\left(\\frac{a}{p_i}\\right) = +1$ for every odd prime $p_i \\mid n$; and (2) for the $2$-adic factor, either $e \\le 1$ (no condition), $e = 2$ with $a \\equiv 1 \\pmod{4}$, or $e \\ge 3$ with $a \\equiv 1 \\pmod{8}$. When solvable, the exact number of incongruent solutions modulo $n$ is $2^{r + \\delta}$, where $\\delta = 0$ if $e \\le 1$, $\\delta = 1$ if $e = 2$, and $\\delta = 2$ if $e \\ge 3$ (specifically $2$ solutions mod each $p_i^{k_i}$, and $1, 2, 4$ solutions mod $2^e$ for $e = 1, 2, \\ge 3$ respectively).',
+    keyIdea:
+      'Split $x^2 \\equiv a \\pmod{n}$ into independent prime-power congruences via CRT (Thm 4.7): odd prime powers lift uniquely from modulo $p$ via Hensel’s Lemma ($2x \\not\\equiv 0 \\pmod{p}$), while powers of $2$ require $a \\equiv 1 \\pmod{8}$ for $e \\ge 3$ and yield $4$ solutions ($\\pm x, \\pm x + 2^{e-1}$).',
+    whyItWorks:
+      'Because coprime moduli act independently under CRT, solving $x^2 \\equiv a \\pmod{n}$ reduces to prime powers. For odd $p$, the derivative $2x$ is invertible modulo $p$, so each of the $2$ roots modulo $p$ lifts uniquely to $p^k$; for $p = 2$, $2x$ is always even, forcing $a \\equiv 1 \\pmod{8}$ and letting half-shifts $x + 2^{e-1}$ square to the same residue modulo $2^e$, producing $4$ solutions instead of $2$.',
+    steps: [
+      {
+        label: '1. Lift Odd Prime Roots Modulo pᵏ via Hensel’s Lemma (2 Solutions)',
+        math: [
+          'f(X) = X^2 - a, \\qquad f\'(x_1) = 2x_1 \\not\\equiv 0 \\pmod{p} \\; (p \\text{ odd},\\; p \\nmid a)',
+          'x^2 \\equiv a \\pmod{p^k} \\text{ solvable} \\iff \\left(\\frac{a}{p}\\right) = +1 \\quad (\\text{with exactly } 2 \\text{ solutions } \\pm x \\bmod p^k)',
+        ],
+        note: 'Necessity is immediate since $p \\mid p^k$. Conversely, if $\\left(\\frac{a}{p}\\right) = +1$, there are $2$ roots $\\pm x_1 \\pmod{p}$ with $f\'(x_1) = 2x_1 \\not\\equiv 0 \\pmod{p}$, so Hensel’s Lemma (Thm 4.16) lifts each root uniquely to $p^k$ (explicitly $x_{j+1} = x_j + t p^j$ solving $2x_1 t \\equiv -(x_j^2 - a)/p^j \\pmod{p}$).',
+        isKeyManipulation: true,
+        tag: 'odd-pk-lift',
+        chips: [{ text: 'Odd $p^k$: solvable $\\iff (a/p) = 1$ ($2$ roots)', tone: 'blue', tag: 'odd-pk-lift' }],
+      },
+      {
+        label: '2. Classify Powers of 2: Mod 2, Mod 4, and the Mod 8 Condition for 2ᵉ',
+        math: [
+          'e = 1:\\; x \\equiv 1 \\pmod{2}; \\qquad e = 2:\\; a \\equiv 1 \\pmod{4}; \\qquad e \\ge 3:\\; a \\equiv 1 \\pmod{8}',
+          'x_j^2 = a + m 2^j \\; (j \\ge 3) \\implies (x_j + t 2^{j-1})^2 = a + 2^j(m + x_j t) + t^2 2^{2j-2} \\equiv a \\pmod{2^{j+1}} \\; (t \\equiv m \\pmod{2})',
+        ],
+        note: 'For odd $x$, $x^2 \\equiv 1 \\pmod{8}$ makes $a \\equiv 1 \\pmod{4}$ necessary for $e = 2$ and $a \\equiv 1 \\pmod{8}$ necessary for $e \\ge 3$. For $j \\ge 3$, $2j - 2 \\ge j + 1$ and $x_j$ is odd, so choosing $t \\in \\{0, 1\\}$ with $t \\equiv m \\pmod{2}$ lifts any mod-$2^j$ solution to $2^{j+1}$ inductively.',
+        isKeyManipulation: true,
+        tag: 'pow2-lift',
+        chips: [{ text: '$2^e$ ($e \\ge 3$): solvable $\\iff a \\equiv 1 \\pmod{8}$', tone: 'green', tag: 'pow2-lift' }],
+      },
+      {
+        label: '3. Count the Exact 4 Solutions Modulo 2ᵉ (e ≥ 3) via Difference of Squares',
+        math: [
+          'x^2 \\equiv x_0^2 \\pmod{2^e} \\iff 2^e \\mid (x - x_0)(x + x_0), \\qquad \\gcd(x - x_0, x + x_0) = 2',
+          '\\iff 2^{e-1} \\mid (x - x_0) \\;\\lor\\; 2^{e-1} \\mid (x + x_0) \\iff x \\equiv \\pm x_0 \\text{ or } \\pm x_0 + 2^{e-1} \\pmod{2^e}',
+        ],
+        note: 'Because $x$ and $x_0$ are odd, one of $x - x_0$ and $x + x_0$ is $2 \\pmod{4}$ while the other is divisible by $4$, so $2^e$ divides their product iff $2^{e-1}$ divides one factor. Since $e \\ge 3$, the four classes $\\pm x_0$ and $\\pm x_0 + 2^{e-1}$ are pairwise distinct modulo $2^e$.',
+        tag: 'pow2-count',
+        chips: [{ text: '$e \\ge 3$: exactly $4$ roots mod $2^e$', tone: 'violet', tag: 'pow2-count' }],
+      },
+      {
+        label: '4. Assemble General Composite Moduli via CRT to Get 2^(r + δ) Solutions',
+        math: [
+          '\\#\\text{solutions mod } n = (\\#\\text{mod } 2^e)\\prod_{i=1}^r (\\#\\text{mod } p_i^{k_i}) = 2^{\\delta} \\cdot 2^r = 2^{r + \\delta}, \\qquad \\delta = \\begin{cases} 0 & e \\le 1, \\\\ 1 & e = 2, \\\\ 2 & e \\ge 3 \\end{cases}',
+        ],
+        note: 'By the Chinese Remainder Theorem (Thm 4.7), $x^2 \\equiv a \\pmod{n}$ is equivalent to the prime-power system modulo $2^e$ and $p_i^{k_i}$, so solutions exist iff all local conditions hold simultaneously, and the solution counts multiply to $2^{r + \\delta}$ (for instance, $x^2 \\equiv 49 \\pmod{120}$ has $r = 2, e = 3$, giving $2^{2 + 2} = 16$ solutions).',
+        isKeyManipulation: true,
+        tag: 'crt-count',
+        chips: [{ text: 'Total roots $= 2^{r + \\delta}$ via CRT', tone: 'gold', tag: 'crt-count' }],
+      },
+    ],
+    takeaway:
+      'To test solvability and count roots of $x^2 \\equiv a \\pmod{n}$ ($\\gcd(a, n) = 1$), factor $n = 2^e \\prod p_i^{k_i}$, check $\\left(\\frac{a}{p_i}\\right) = +1$ at each odd prime individually (not via the Jacobi product), check $a \\bmod 4$ or $8$ for $2^e$, and multiply the local counts to get $2^{r + \\delta}$.',
+    pitfall:
+      'Three common mistakes: (1) checking only the Jacobi symbol $\\left(\\frac{a}{n}\\right) = +1$ instead of each prime factor individually ($\\left(\\frac{2}{15}\\right) = +1$ yet there are $0$ solutions); (2) forgetting that $x^2 \\equiv a \\pmod{2^e}$ ($e \\ge 3$) requires $a \\equiv 1 \\pmod{8}$ (not modulo $4$) and has $4$ roots (not $2$); (3) applying this count without verifying $\\gcd(a, n) = 1$ first.',
+    relations: [
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '4/thm-4.16' },
+      { kind: 'requires', target: '9/def-9.11' },
+      { kind: 'commonlyConfusedWith', target: '9/thm-9.20' },
+    ],
+  },
+  {
+    id: 'thm-9.22',
+    chapter: 9,
+    badge: 'Thm 9.22',
+    title: 'Power Residue & k-th Root Criterion via Modular Indices',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    source: 'Burton §8.4 Thm 8.11–8.12 (Index Calculus)',
+    statement:
+      'Let $n \\in \\{2, 4, p^e, 2p^e\\}$ ($p$ odd prime, $e \\ge 1$) be a modulus possessing a primitive root $g$ (Thm 9.9), let $k \\ge 1$, and let $a \\in \\mathbb{Z}$ satisfy $\\gcd(a, n) = 1$. Set $d := \\gcd(k, \\varphi(n))$. Then the $k$-th power congruence $x^k \\equiv a \\pmod{n}$ is solvable if and only if $d \\mid \\operatorname{ind}_g a$, or equivalently $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$. Whenever solvable, $x^k \\equiv a \\pmod{n}$ has exactly $d$ incongruent solutions modulo $n$, and among the $\\varphi(n)$ units modulo $n$ there are precisely $\\frac{\\varphi(n)}{d}$ $k$-th power residues.',
+    keyIdea:
+      'Taking modular indices $\\operatorname{ind}_g$ converts the nonlinear power equation $x^k \\equiv a \\pmod{n}$ into the linear congruence $ky \\equiv b \\pmod{\\varphi(n)}$, which Linear Congruence theory (Thm 4.5) resolves completely via $d = \\gcd(k, \\varphi(n))$, generalizing Euler’s Criterion ($k = 2, n = p$) to arbitrary $k$-th powers.',
+    whyItWorks:
+      'Because a primitive root $g$ identifies the multiplicative group $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ with the additive group $\\mathbb{Z}/\\varphi(n)\\mathbb{Z}$, raising $x = g^y$ to the $k$-th power simply multiplies the exponent $y$ by $k$ modulo $\\varphi(n)$. Testing $k$-th powers therefore reduces immediately to checking divisibility by $d = \\gcd(k, \\varphi(n))$.',
+    steps: [
+      {
+        label: '1. Linearize xᵏ ≡ a (mod n) Into ky ≡ b (mod φ(n)) via a Primitive Root',
+        math: [
+          'x \\equiv g^y,\\; a \\equiv g^b \\pmod{n} \\quad \\bigl(b = \\operatorname{ind}_g a \\in \\{0, \\dots, \\varphi(n) - 1\\}\\bigr)',
+          'x^k \\equiv a \\pmod{n} \\iff g^{ky} \\equiv g^b \\pmod{n} \\iff ky \\equiv b \\pmod{\\varphi(n)}',
+        ],
+        note: 'Since $\\gcd(a, n) = 1$, every solution $x$ also satisfies $\\gcd(x, n) = 1$, so $x \\equiv g^y \\pmod{n}$ is a bijection between units $x \\bmod n$ and exponents $y \\bmod \\varphi(n)$; exact periodicity (Thm 9.2(2)) converts $g^{ky} \\equiv g^b \\pmod{n}$ into $ky \\equiv b \\pmod{\\varphi(n)}$.',
+        tag: 'idx-lin',
+        chips: [{ text: '$x^k \\equiv a \\iff ky \\equiv b \\pmod{\\varphi(n)}$', tone: 'blue', tag: 'idx-lin' }],
+      },
+      {
+        label: '2. Apply Linear Congruence Solvability to Count d = gcd(k, φ(n)) Roots',
+        math: [
+          'd := \\gcd(k, \\varphi(n)):\\quad ky \\equiv b \\pmod{\\varphi(n)} \\text{ solvable} \\iff d \\mid b',
+          '\\text{When } d \\mid b:\\quad y \\equiv y_0 + j\\frac{\\varphi(n)}{d} \\pmod{\\varphi(n)} \\quad (j = 0, 1, \\dots, d - 1)',
+        ],
+        note: 'By Linear Congruence solvability (Thm 4.5), $ky \\equiv b \\pmod{\\varphi(n)}$ has solutions iff $d \\mid b$, in which case there are exactly $d$ incongruent exponents $y \\bmod \\varphi(n)$, yielding $d$ pairwise incongruent roots $x \\equiv g^y \\pmod{n}$.',
+        isKeyManipulation: true,
+        tag: 'idx-lin-sol',
+        chips: [{ text: 'Solvable $\\iff d \\mid \\operatorname{ind}_g a$ ($d$ roots)', tone: 'green', tag: 'idx-lin-sol' }],
+      },
+      {
+        label: '3. Eliminate the Primitive Root to Get a^(φ(n)/d) ≡ 1 (mod n)',
+        math: [
+          'd \\mid b \\iff \\varphi(n) \\mid b\\cdot\\frac{\\varphi(n)}{d} \\iff g^{b\\,\\varphi(n)/d} \\equiv 1 \\pmod{n} \\iff a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}',
+        ],
+        note: 'Multiplying both sides of $d \\mid b$ by $\\varphi(n)/d$ turns index divisibility into $\\varphi(n) \\mid \\operatorname{ind}_g(a^{\\varphi(n)/d})$, which by Thm 9.2(1) holds iff $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$, giving a solvability test that never requires finding $g$.',
+        isKeyManipulation: true,
+        tag: 'idx-free',
+        chips: [{ text: '$x^k \\equiv a \\text{ solvable} \\iff a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$', tone: 'gold', tag: 'idx-free' }],
+      },
+      {
+        label: '4. Count All k-th Power Residues and Recover Euler’s Criterion',
+        math: [
+          '\\#\\{b \\in \\{0, \\dots, \\varphi(n) - 1\\} : d \\mid b\\} = \\frac{\\varphi(n)}{d}; \\qquad n = p \\text{ odd},\\; k = 2 \\implies d = 2,\\; a^{(p-1)/2} \\equiv 1 \\pmod{p}',
+        ],
+        note: 'Exactly $\\varphi(n)/d$ values of $b \\in \\{0, \\dots, \\varphi(n) - 1\\}$ are multiples of $d$, giving $\\varphi(n)/d$ distinct $k$-th power residues modulo $n$. Specializing to $k = 2$ and odd prime $n = p$ recovers Euler’s Criterion (Thm 9.12); for instance, $x^3 \\equiv 5 \\pmod{13}$ has $d = \\gcd(3, 12) = 3$ and $5^4 = 625 \\equiv 1 \\pmod{13}$, yielding $3$ cube roots ($7, 8, 11$).',
+        tag: 'idx-euler',
+        chips: [{ text: '$\\varphi(n)/d$ power residues; $k=2 \\Rightarrow$ Euler', tone: 'violet', tag: 'idx-euler' }],
+      },
+    ],
+    takeaway:
+      'Whenever $n \\in \\{2, 4, p^e, 2p^e\\}$ and $\\gcd(a, n) = 1$, a single modular exponentiation $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$ ($d = \\gcd(k, \\varphi(n))$) settles $x^k \\equiv a \\pmod{n}$, yielding either $0$ or $d$ solutions.',
+    pitfall:
+      'Never apply $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$ when $n$ has no primitive root. For example, at $n = 8$ ($\\varphi(8) = 4$) and $k = 2$ ($d = 2$), $a = 3$ satisfies $3^{4/2} = 9 \\equiv 1 \\pmod{8}$, yet $x^2 \\equiv 3 \\pmod{8}$ has no solution because $(\\mathbb{Z}/8\\mathbb{Z})^\\times$ is not cyclic; decompose via CRT first.',
+    relations: [
+      { kind: 'requires', target: '9/thm-9.9' },
+      { kind: 'requires', target: '9/def-9.10' },
+      { kind: 'requires', target: '4/thm-4.5' },
+      { kind: 'generalizes', target: '9/thm-9.12' },
+    ],
+  },
+  {
+    id: 'thm-9.23',
+    chapter: 9,
+    badge: 'Thm 9.23',
+    title: 'Legendre Character Sums & Counting Circle Points x² + y² ≡ a in 𝔽ₚ',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    priority: 'essential',
+    source: 'MONT §8.4–8.5 Lem 8.4.1–8.4.3 & Thm 8.5.1',
+    statement:
+      'Let $p$ be an odd prime. (1) Linear Character Sum: For any $a, b \\in \\mathbb{Z}$ with $p \\nmid a$, $\\sum_{x=0}^{p-1} \\left(\\frac{ax + b}{p}\\right) = 0$. (2) Quadratic Character Sum: For any $c \\in \\mathbb{Z}$ with $p \\nmid c$, $\\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1$ (more generally, for $p \\nmid A$, $\\sum_{x=0}^{p-1} \\left(\\frac{Ax^2 + Bx + C}{p}\\right) = -\\left(\\frac{A}{p}\\right)$ when $p \\nmid (B^2 - 4AC)$, and $(p - 1)\\left(\\frac{A}{p}\\right)$ when $p \\mid (B^2 - 4AC)$). (3) Circle Point Count: For any $a \\in \\mathbb{Z}$ with $p \\nmid a$, the exact number of solutions $(x, y) \\in \\mathbb{F}_p^2$ to $x^2 + y^2 \\equiv a \\pmod{p}$ is $N = \\sum_{x=0}^{p-1}\\left(1 + \\left(\\frac{a - x^2}{p}\\right)\\right) = p - (-1)^{(p-1)/2}$ (so $p - 1$ if $p \\equiv 1 \\pmod{4}$, and $p + 1$ if $p \\equiv 3 \\pmod{4}$).',
+    keyIdea:
+      'Count solutions to the hyperbola $y^2 - x^2 \\equiv c \\pmod{p}$ in two ways: summing $1 + \\left(\\frac{x^2 + c}{p}\\right)$ over $x$ versus factoring $(y - x)(y + x) = uv \\equiv c \\pmod{p}$ (which has $p - 1$ solutions). Comparing the two counts fixes $\\sum \\left(\\frac{x^2 + c}{p}\\right) = -1$ without casework and yields the circle count $x^2 + y^2 \\equiv a$ directly.',
+    whyItWorks:
+      'When counting points on $y^2 \\equiv f(x) \\pmod{p}$, each $x$ contributes $1 + \\left(\\frac{f(x)}{p}\\right)$ solutions, turning curve geometry over $\\mathbb{F}_p$ into a Legendre sum. For $y^2 - x^2 \\equiv c$, changing coordinates to $u = y - x$, $v = y + x$ turns the hyperbola into $uv \\equiv c$, which has $p - 1$ points (one $v = cu^{-1}$ for every nonzero $u$), fixing the quadratic character sum at $-1$.',
+    steps: [
+      {
+        label: '1. Linear Legendre Sum Vanishes by Affine Permutation of 𝔽ₚ',
+        math: [
+          'p \\nmid a \\implies \\{ax + b \\bmod p : x \\in \\mathbb{F}_p\\} = \\mathbb{F}_p \\implies \\sum_{x=0}^{p-1} \\left(\\frac{ax + b}{p}\\right) = \\sum_{u=0}^{p-1} \\left(\\frac{u}{p}\\right) = 0 + \\frac{p - 1}{2}(+1) + \\frac{p - 1}{2}(-1) = 0',
+        ],
+        note: 'Because $p \\nmid a$, the affine map $x \\mapsto ax + b \\pmod{p}$ is a bijection on $\\mathbb{F}_p$. By Even Bisection (Thm 9.12(2)), there are equally many quadratic residues ($+1$) and non-residues ($-1$) alongside $\\left(\\frac{0}{p}\\right) = 0$, so the linear sum cancels cleanly to $0$.',
+        tag: 'char-lin',
+        chips: [{ text: '$\\sum_{x=0}^{p-1} (\\frac{ax+b}{p}) = 0$ ($p \\nmid a$)', tone: 'blue', tag: 'char-lin' }],
+      },
+      {
+        label: '2. Quadratic Sum ∑ (x² + c / p) = −1 via Hyperbola Bijection uv ≡ c',
+        math: [
+          'M := \\#\\{(x, y) \\in \\mathbb{F}_p^2 : y^2 - x^2 \\equiv c \\pmod{p}\\} = \\sum_{x=0}^{p-1} \\left(1 + \\left(\\frac{x^2 + c}{p}\\right)\\right) = p + \\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right)',
+          'u := y - x,\\; v := y + x \\; (p \\text{ odd}) \\implies uv \\equiv c \\pmod{p} \\implies M = p - 1 \\implies \\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1',
+        ],
+        note: 'Because $p$ is odd ($2$ is invertible modulo $p$), $(x, y) \\mapsto (y - x, y + x)$ is a bijection on $\\mathbb{F}_p^2$ with inverse $x = (v - u)/2$, $y = (v + u)/2$. Since $p \\nmid c$, every nonzero $u \\in \\mathbb{F}_p^\\times$ determines a unique $v \\equiv c u^{-1} \\pmod{p}$, giving $M = p - 1$ and forcing the sum to equal $-1$ uniformly for all $c \\not\\equiv 0 \\pmod{p}$.',
+        isKeyManipulation: true,
+        tag: 'char-quad',
+        chips: [{ text: '$\\sum_{x=0}^{p-1} (\\frac{x^2 + c}{p}) = -1$ ($p \\nmid c$)', tone: 'green', tag: 'char-quad' }],
+      },
+      {
+        label: '3. Count Circle Points x² + y² ≡ a (mod p): p − (−1)^((p−1)/2)',
+        math: [
+          'N = \\sum_{x=0}^{p-1} \\left(1 + \\left(\\frac{a - x^2}{p}\\right)\\right) = p + \\left(\\frac{-1}{p}\\right)\\sum_{x=0}^{p-1} \\left(\\frac{x^2 - a}{p}\\right) = p - \\left(\\frac{-1}{p}\\right) = p - (-1)^{(p-1)/2}',
+        ],
+        note: 'Factor out $\\left(\\frac{-1}{p}\\right)$ using complete multiplicativity (Thm 9.12(4)) and apply Step 2 with $c = -a$ ($p \\nmid a$). By the First Supplement (Thm 9.14(1)), the circle holds exactly $p - 1$ points when $p \\equiv 1 \\pmod{4}$ and $p + 1$ points when $p \\equiv 3 \\pmod{4}$.',
+        isKeyManipulation: true,
+        tag: 'circle-count',
+        chips: [{ text: '$N = p - (-1)^{(p-1)/2} \\in \\{p - 1, p + 1\\}$', tone: 'gold', tag: 'circle-count' }],
+      },
+      {
+        label: '4. General Quadratic Discriminant Formula & Stereographic Interpretation',
+        math: [
+          '4A(Ax^2 + Bx + C) = (2Ax + B)^2 - \\Delta \\; (\\Delta = B^2 - 4AC) \\implies \\sum_{x=0}^{p-1} \\left(\\frac{Ax^2 + Bx + C}{p}\\right) = \\begin{cases} -\\left(\\frac{A}{p}\\right) & p \\nmid \\Delta, \\\\ (p - 1)\\left(\\frac{A}{p}\\right) & p \\mid \\Delta \\end{cases}',
+        ],
+        note: 'Completing the square reduces any quadratic ($p \\nmid A$) to Step 2 via the bijection $t = 2Ax + B$. Geometrically, stereographic projection from a point on $x^2 + y^2 \\equiv a$ over $\\mathbb{F}_p$ matches all $p + 1$ slopes $t \\in \\mathbb{F}_p \\cup \\{\\infty\\}$ except solutions to $t^2 \\equiv -1 \\pmod{p}$: $2$ missing asymptotes when $p \\equiv 1 \\pmod{4}$ leave $p - 1$ points, while $0$ asymptotes when $p \\equiv 3 \\pmod{4}$ leave all $p + 1$ points.',
+        tag: 'stereo-gen',
+        chips: [{ text: 'Stereographic: $(p + 1) - (1 + (-1/p))$', tone: 'violet', tag: 'stereo-gen' }],
+      },
+    ],
+    takeaway:
+      'Keep $\\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1$ ($p \\nmid c$) and the circle count $p - (-1)^{(p-1)/2}$ at hand: they resolve consecutive-QR counts, quadratic curve counts over $\\mathbb{F}_p$, and V. Lebesgue’s proof of Quadratic Reciprocity (Thm 9.15 Proof 3).',
+    pitfall:
+      'Never apply $\\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1$ when $p \\mid c$ (or when the discriminant $\\Delta = B^2 - 4AC$ vanishes modulo $p$). If $p \\mid c$, then $\\left(\\frac{x^2}{p}\\right) = +1$ for all $p - 1$ nonzero $x$ and $0$ at $x = 0$, so the sum jumps from $-1$ to $p - 1$; likewise, on $x^2 + y^2 \\equiv 0 \\pmod{p}$ the circle degenerates into lines giving $p + (p - 1)(-1)^{(p-1)/2}$ points.',
+    relations: [
+      { kind: 'requires', target: '9/thm-9.12' },
+      { kind: 'requires', target: '9/thm-9.14' },
+      { kind: 'motivates', target: '9/thm-9.18' },
+    ],
+  },
+  {
+    id: 'thm-9.24',
+    chapter: 9,
+    badge: 'Thm 9.24',
+    title: 'Prescribed Quadratic Character Primes, Linear Independence of √nᵢ & Fibonacci Entry mod p',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'MONT §9.6 Lem 9.6.1 & Thm 9.6.1 · Burton Thm 14.5',
+    statement:
+      '(1) Prescribed Quadratic Characters: Given any distinct primes $q_1, \\dots, q_k$ and arbitrary signs $\\varepsilon_1, \\dots, \\varepsilon_k \\in \\{+1, -1\\}$, there exist infinitely many odd primes $p$ satisfying $\\left(\\frac{q_i}{p}\\right) = \\varepsilon_i$ for every $1 \\le i \\le k$. (2) Linear Independence of Square Roots: For any distinct squarefree positive integers $n_1, \\dots, n_\\ell$, the real numbers $\\sqrt{n_1}, \\dots, \\sqrt{n_\\ell}$ are linearly independent over $\\mathbb{Q}$. (3) Fibonacci Entry Point (Burton Thm 14.5): For every odd prime $p \\neq 5$, $p \\mid F_{p - (5/p)}$ (so $p \\mid F_{p-1}$ if $p \\equiv \\pm 1 \\pmod{5}$ and $p \\mid F_{p+1}$ if $p \\equiv \\pm 2 \\pmod{5}$, where $(5/p) = \\left(\\frac{5}{p}\\right)$).',
+    keyIdea:
+      'Fix $p \\equiv 1$ or $5 \\pmod{8}$ (ensuring $p \\equiv 1 \\pmod{4}$ so Quadratic Reciprocity flips with no sign change while setting $\\left(\\frac{2}{p}\\right) = \\pm 1$), merge the mod-$q_i$ congruences via CRT, and apply Dirichlet’s Theorem (Thm 2.17). Splitting every prime except $q_1$ modulo $p$ then rules out any nontrivial rational relation among $\\sqrt{n_j}$, while expanding Binet’s formula $2^{n-1} F_n$ modulo $p$ proves $p \\mid F_{p - (5/p)}$.',
+    whyItWorks:
+      'Quadratic Reciprocity turns a quadratic-character condition on $q_i$ modulo an unknown prime $p$ into a linear congruence on $p$ modulo $q_i$. Once CRT bundles those congruences into a single arithmetic progression, Dirichlet’s Theorem provides infinitely many primes $p$ modulo which $q_1$ remains a non-square while every other $\\sqrt{q_i}$ reduces cleanly into $\\mathbb{F}_p$.',
+    steps: [
+      {
+        label: '1. Realize Any Prescribed Signs (qᵢ/p) = εᵢ via QR, CRT & Dirichlet',
+        math: [
+          'p \\equiv c \\pmod{8} \\; \\bigl(c = 1 \\text{ if } \\varepsilon_2 = +1 \\text{ or } 2 \\text{ absent; } c = 5 \\text{ if } \\varepsilon_2 = -1\\bigr), \\qquad p \\equiv r_i \\pmod{q_i} \\; \\left(\\left(\\frac{r_i}{q_i}\\right) = \\varepsilon_i\\right)',
+          'p \\equiv 1 \\pmod{4} \\xRightarrow{\\text{QR}} \\left(\\frac{q_i}{p}\\right) = \\left(\\frac{p}{q_i}\\right) = \\left(\\frac{r_i}{q_i}\\right) = \\varepsilon_i \\quad (q_i \\text{ odd}); \\qquad \\left(\\frac{2}{p}\\right) = \\begin{cases} +1 & c = 1, \\\\ -1 & c = 5 \\end{cases}',
+        ],
+        note: 'Both $c = 1$ and $c = 5$ obey $c \\equiv 1 \\pmod{4}$, guaranteeing zero QR flip sign for every odd $q_i$, while $1 \\pmod{8}$ gives $(2/p) = +1$ and $5 \\pmod{8}$ gives $(2/p) = -1$ (Thm 9.14(2)). For each odd $q_i$, pick $r_i \\in \\mathbb{F}_{q_i}^\\times$ with $(r_i/q_i) = \\varepsilon_i$ (Thm 9.12(2)). CRT (Thm 4.7) merges these into $p \\equiv A \\pmod{M}$ ($\\gcd(A, M) = 1$), and Dirichlet’s Theorem (Thm 2.17) produces infinitely many such primes $p$.',
+        isKeyManipulation: true,
+        tag: 'prescribe-qr',
+        chips: [{ text: 'QR + CRT + Dirichlet $\\implies \\infty$ primes $p$', tone: 'blue', tag: 'prescribe-qr' }],
+      },
+      {
+        label: '2. Induct on Prime Count k to Map ℤ[√q₂, …, √qₖ] Into 𝔽ₚ',
+        math: [
+          'A + B\\sqrt{q_1} = 0 \\implies A^2 = q_1 B^2 \\qquad \\Bigl(A = \\sum_{d \\mid Q} a_d \\sqrt{d},\\; B = \\sum_{d \\mid Q} b_d \\sqrt{d},\\; Q = q_2 \\cdots q_k\\Bigr)',
+          '\\left(\\frac{q_1}{p}\\right) = -1,\\; \\left(\\frac{q_i}{p}\\right) = +1 \\; (i \\ge 2),\\; s_i^2 \\equiv q_i \\pmod{p} \\implies \\psi_\\sigma(A)^2 \\equiv q_1 \\psi_\\sigma(B)^2 \\pmod{p}',
+        ],
+        note: 'Induct on the number $k$ of distinct primes $\\{q_1, \\dots, q_k\\}$ dividing $\\prod n_j$ (base $k = 0$ is trivial). By the induction hypothesis, $\\{\\sqrt{d} : d \\mid Q\\}$ is $\\mathbb{Q}$-linearly independent, so $A^2 = q_1 B^2$ holds coefficient-by-coefficient in that basis. Picking $p > \\max(2, q_i, |b_d|)$ from Step 1, substituting $\\sqrt{q_i} \\mapsto \\sigma_i s_i \\in \\mathbb{F}_p^\\times$ defines a ring homomorphism $\\psi_\\sigma : \\mathbb{Z}[\\sqrt{q_2}, \\dots, \\sqrt{q_k}] \\to \\mathbb{F}_p$ for every sign vector $\\sigma \\in \\{\\pm 1\\}^{k-1}$.',
+        isKeyManipulation: true,
+        tag: 'hom-fp',
+        chips: [{ text: '$\\psi_\\sigma(A)^2 \\equiv q_1 \\psi_\\sigma(B)^2 \\pmod{p}$', tone: 'green', tag: 'hom-fp' }],
+      },
+      {
+        label: '3. Average Over All ± Sign Homomorphisms to Prove Linear Independence',
+        math: [
+          '\\left(\\frac{q_1}{p}\\right) = -1 \\implies \\psi_\\sigma(B) \\equiv 0 \\pmod{p} \\;\\; (\\forall\\, \\sigma \\in \\{\\pm 1\\}^{k-1})',
+          '\\sum_{\\sigma \\in \\{\\pm 1\\}^{k-1}} \\Bigl(\\prod_{q_i \\mid d_0} \\sigma_i\\Bigr) \\psi_\\sigma(B) = 2^{k-1} b_{d_0} \\prod_{q_i \\mid d_0} s_i \\equiv 0 \\pmod{p} \\implies p \\mid b_{d_0} \\implies b_{d_0} = 0',
+        ],
+        note: 'Because $q_1$ is a quadratic non-residue modulo $p$, $\\psi_\\sigma(A)^2 \\equiv q_1 \\psi_\\sigma(B)^2 \\pmod{p}$ forces $\\psi_\\sigma(B) \\equiv 0 \\pmod{p}$ for all $2^{k-1}$ choices of $\\sigma$. Weighting by $\\prod_{q_i \\mid d_0} \\sigma_i$ and summing cancels every $d \\neq d_0$ identically; since $p \\nmid 2 s_i$ and $p > |b_{d_0}|$, every $b_{d_0} = 0$, forcing $B = 0$ and $A = 0$ (MONT Thm 9.6.1).',
+        isKeyManipulation: true,
+        tag: 'walsh-kill',
+        chips: [{ text: 'Sign average forces $b_d = 0$ $\\forall d$', tone: 'violet', tag: 'walsh-kill' }],
+      },
+      {
+        label: '4. Bonus QR Application: Fibonacci Entry Divisibility p | F(p − (5/p))',
+        math: [
+          '2^{n-1} F_n = \\sum_{\\substack{1 \\le k \\le n \\\\ k \\text{ odd}}} \\binom{n}{k} 5^{(k-1)/2} \\implies F_p \\equiv 5^{(p-1)/2} \\equiv \\left(\\frac{5}{p}\\right) \\pmod{p}',
+          '2 F_{p+1} \\equiv 2^p F_{p+1} \\equiv \\binom{p+1}{1} + \\binom{p+1}{p} 5^{(p-1)/2} \\equiv 1 + \\left(\\frac{5}{p}\\right) \\pmod{p} \\implies p \\mid F_{p - \\left(\\frac{5}{p}\\right)}',
+        ],
+        note: 'Expand Binet’s formula $F_n = (\\alpha^n - \\beta^n)/\\sqrt{5}$ binomially using purely integer arithmetic. For odd prime $p \\neq 5$, $p \\mid \\binom{p}{k}$ ($1 \\le k < p$) leaves $F_p \\equiv \\left(\\frac{5}{p}\\right) \\pmod{p}$, and $p \\mid \\binom{p+1}{k}$ ($2 \\le k \\le p - 1$) leaves $2 F_{p+1} \\equiv 1 + \\left(\\frac{5}{p}\\right) \\pmod{p}$. Thus $(5/p) = -1$ gives $p \\mid F_{p+1}$, while $(5/p) = +1$ gives $F_{p+1} \\equiv F_p \\equiv 1$ and hence $F_{p-1} = F_{p+1} - F_p \\equiv 0 \\pmod{p}$ (Burton Thm 14.5).',
+        tag: 'fib-qr',
+        chips: [{ text: '$p \\mid F_{p - (5/p)}$ ($p \\equiv \\pm 1$ vs. $\\pm 2 \\pmod{5}$)', tone: 'gold', tag: 'fib-qr' }],
+      },
+    ],
+    takeaway:
+      'Combining Quadratic Reciprocity, CRT, and Dirichlet’s Theorem constructs primes with arbitrary prescribed quadratic characters for finite-field irrationality proofs, while Binet’s binomial expansion links Fibonacci divisibility directly to $\\left(\\frac{5}{p}\\right) = \\left(\\frac{p}{5}\\right)$.',
+    pitfall:
+      'Two subtle points: (1) if $q_i = 2$ has prescribed sign $\\varepsilon_i = -1$, do not fix $p \\equiv 1 \\pmod{8}$ (which forces $\\left(\\frac{2}{p}\\right) = +1$); use $p \\equiv 5 \\pmod{8}$ so that $p \\equiv 1 \\pmod{4}$ still holds while $\\left(\\frac{2}{p}\\right) = -1$; (2) in Burton Thm 14.5, $p \\mid F_{p - (5/p)}$ requires an odd prime $p \\neq 5$ (for $p = 5$, $5 \\mid F_5 = 5$, and for $p = 2$, $2 \\mid F_3 = 2$).',
+    relations: [
+      { kind: 'requires', target: '9/thm-9.15' },
+      { kind: 'requires', target: '4/thm-4.7' },
+      { kind: 'requires', target: '2/thm-2.17' },
     ],
   },
 ];

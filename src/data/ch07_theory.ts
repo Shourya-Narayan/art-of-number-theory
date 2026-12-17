@@ -44,9 +44,9 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Always picture $\\lfloor x \\rfloor$ as stepping leftward to the greatest integer $\\le x$ (staying put if $x \\in \\mathbb{Z}$) and $\\{x\\} \\in [0, 1)$ as the nonnegative rightward distance back to $x$; this prevents every negative-argument sign trap.',
+      'Treat $\\lfloor x \\rfloor$ as rounding leftward to the greatest integer $\\le x$ (leaving integers fixed) and $\\{x\\} \\in [0, 1)$ as the nonnegative rightward offset back to $x$; this avoids sign errors on negative arguments.',
     pitfall:
-      'On negative non-integers, $\\lfloor -4.5 \\rfloor = -5$ (NOT $-4$) and $\\{-4.5\\} = 0.5$ (NOT $-0.5$). Dropping negative roots loses points on equations like $|2x - \\lfloor x \\rfloor| = 4$ (L2.4).',
+      'On negative non-integers, $\\lfloor -4.5 \\rfloor = -5$ (not $-4$) and $\\{-4.5\\} = 0.5$ (not $-0.5$). Dropping negative roots loses solutions on equations such as $|2x - \\lfloor x \\rfloor| = 4$ (L2.4).',
   },
   {
     id: 'thm-7.2',
@@ -94,13 +94,15 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           'x, y \\ge 0 \\implies xy = \\lfloor x \\rfloor \\lfloor y \\rfloor + \\lfloor x \\rfloor \\{y\\} + \\lfloor y \\rfloor \\{x\\} + \\{x\\}\\{y\\} \\ge \\lfloor x \\rfloor \\lfloor y \\rfloor \\implies \\lfloor xy \\rfloor \\ge \\lfloor x \\rfloor \\lfloor y \\rfloor',
           '\\left\\lfloor x + \\frac{1}{2} \\right\\rfloor = \\begin{cases} \\lfloor x \\rfloor & \\text{if } \\{x\\} < \\tfrac{1}{2}, \\\\ \\lfloor x \\rfloor + 1 & \\text{if } \\{x\\} \\ge \\tfrac{1}{2} \\end{cases}',
         ],
-        note: 'For nearest-integer rounding, write $x = \\lfloor x \\rfloor + \\{x\\}$: when $\\{x\\} < \\tfrac{1}{2}$, $x + \\tfrac{1}{2} < \\lfloor x \\rfloor + 1$ keeps $\\lfloor x \\rfloor$ (the closer integer), whereas when $\\{x\\} \\ge \\tfrac{1}{2}$, $x + \\tfrac{1}{2} \\ge \\lfloor x \\rfloor + 1$ bumps to $\\lfloor x \\rfloor + 1$ (rounding half-integers upward). Note also the positivity requirement on products: for $x = y = -0.5$, $\\lfloor -0.5 \\rfloor \\lfloor -0.5 \\rfloor = (-1)(-1) = 1 > 0 = \\lfloor 0.25 \\rfloor$!',
+        note: 'For nearest-integer rounding, write $x = \\lfloor x \\rfloor + \\{x\\}$: when $\\{x\\} < \\tfrac{1}{2}$, $x + \\tfrac{1}{2} < \\lfloor x \\rfloor + 1$ keeps $\\lfloor x \\rfloor$ (the closer integer), whereas when $\\{x\\} \\ge \\tfrac{1}{2}$, $x + \\tfrac{1}{2} \\ge \\lfloor x \\rfloor + 1$ rounds up to $\\lfloor x \\rfloor + 1$. Note also the nonnegativity hypothesis on products: for $x = y = -0.5$, $\\lfloor -0.5 \\rfloor \\lfloor -0.5 \\rfloor = (-1)(-1) = 1 > 0 = \\lfloor 0.25 \\rfloor$.',
         tag: 'prod-round',
         chips: [{ text: '$x,y \\ge 0 \\implies \\lfloor x \\rfloor \\lfloor y \\rfloor \\le \\lfloor xy \\rfloor$', tone: 'violet', tag: 'prod-round' }],
       },
     ],
     takeaway:
-      'Memorize reflection ($\\lfloor x \\rfloor + \\lfloor -x \\rfloor = -1$ for $x \\notin \\mathbb{Z}$) and superadditivity ($\\lfloor x+y \\rfloor = \\lfloor x \\rfloor + \\lfloor y \\rfloor + \\lfloor \\{x\\}+\\{y\\} \\rfloor$) cold; they power Gauss’s Identity, Beatty’s Theorem, and USAMO 1981 (L3.3).',
+      'Keep reflection ($\\lfloor x \\rfloor + \\lfloor -x \\rfloor = -1$ for $x \\notin \\mathbb{Z}$) and superadditivity ($\\lfloor x+y \\rfloor = \\lfloor x \\rfloor + \\lfloor y \\rfloor + \\lfloor \\{x\\}+\\{y\\} \\rfloor$) at hand; they underlie Gauss’s Identity, Beatty’s Theorem, and USAMO 1981 (L3.3).',
+    pitfall:
+      'Never apply the product inequality $\\lfloor x \\rfloor \\lfloor y \\rfloor \\le \\lfloor xy \\rfloor$ to negative numbers ($x = y = -0.5$ gives $(-1)(-1) = 1 > 0 = \\lfloor 0.25 \\rfloor$), and do not write $\\lfloor x \\rfloor + \\lfloor -x \\rfloor = -1$ when $x \\in \\mathbb{Z}$ (integers yield $0$, not $-1$).',
     relations: [
       { kind: 'requires', target: '7/def-7.1' },
       { kind: 'motivates', target: '7/thm-7.12' },
@@ -132,7 +134,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Dual ceiling collapse via reflection',
         math: ['\\left\\lceil \\frac{\\lceil x \\rceil}{n} \\right\\rceil = -\\left\\lfloor \\frac{-\\lceil x \\rceil}{n} \\right\\rfloor = -\\left\\lfloor \\frac{\\lfloor -x \\rfloor}{n} \\right\\rfloor = -\\left\\lfloor \\frac{-x}{n} \\right\\rfloor = \\left\\lceil \\frac{x}{n} \\right\\rceil'],
-        note: 'Applying $\\lceil y \\rceil = -\\lfloor -y \\rfloor$ (Thm 7.2(2)) converts ceiling nesting directly into floor nesting. The same Universal Equivalence also proves $\\lfloor \\sqrt{\\lfloor x \\rfloor} \\rfloor = \\lfloor \\sqrt{x} \\rfloor$ for all $x \\ge 0$!',
+        note: 'Applying $\\lceil y \\rceil = -\\lfloor -y \\rfloor$ (Thm 7.2(2)) converts ceiling nesting directly into floor nesting. The same universal equivalence also proves $\\lfloor \\sqrt{\\lfloor x \\rfloor} \\rfloor = \\lfloor \\sqrt{x} \\rfloor$ for all $x \\ge 0$.',
         tag: 'nest-ceil',
         chips: [{ text: '$\\lceil \\lceil x \\rceil / n \\rceil = \\lceil x / n \\rceil$', tone: 'green', tag: 'nest-ceil' }],
       },
@@ -149,7 +151,9 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Universal Equivalence ($k \\le \\lfloor x \\rfloor \\iff k \\le x$ for $k \\in \\mathbb{Z}$) instantly collapses any nested floor $\\lfloor f(\\lfloor x \\rfloor) \\rfloor = \\lfloor f(x) \\rfloor$ whenever $f$ is continuous, strictly increasing, and satisfies $f^{-1}(\\mathbb{Z}) \\subseteq \\mathbb{Z}$ (like $x/n$ on $\\mathbb{R}$ or $\\sqrt{x}$ on $[0, \\infty)$: by the Intermediate Value Theorem, any integer jump between $f(\\lfloor x \\rfloor)$ and $f(x)$ would force an integer value at a non-integer!).',
+      'The equivalence $k \\le \\lfloor x \\rfloor \\iff k \\le x$ ($k \\in \\mathbb{Z}$) collapses any nested floor $\\lfloor f(\\lfloor x \\rfloor) \\rfloor = \\lfloor f(x) \\rfloor$ whenever $f$ is continuous, strictly increasing, and satisfies $f^{-1}(\\mathbb{Z}) \\subseteq \\mathbb{Z}$ (such as $x/n$ on $\\mathbb{R}$ or $\\sqrt{x}$ on $[0, \\infty)$: by the Intermediate Value Theorem, any integer between $f(\\lfloor x \\rfloor)$ and $f(x)$ would force $f$ to take an integer value at a non-integer).',
+    pitfall:
+      'Do not count multiples of $n$ in the closed range $\\{a, \\dots, b\\}$ as $\\lfloor b/n \\rfloor - \\lfloor a/n \\rfloor$: that drops $a$ whenever $n \\mid a$ (always use $\\lfloor b/n \\rfloor - \\lfloor (a - 1)/n \\rfloor$). Also remember nesting collapse $\\lfloor \\lfloor x \\rfloor / r \\rfloor = \\lfloor x / r \\rfloor$ requires $r \\in \\mathbb{Z}_{>0}$ (for $x = 3.6, r = 1.8$, $\\lfloor 3/1.8 \\rfloor = 1 \\neq 2 = \\lfloor 3.6/1.8 \\rfloor$).',
   },
   {
     id: 'thm-7.4',
@@ -164,7 +168,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be a prime and let $n \\in \\mathbb{Z}_{>0}$ be a positive integer. Then the $p$-adic valuation $v_p(n!)$ is given by the finite floor sum $v_p(n!) = \\sum_{k=1}^{\\infty} \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor$, where the terms vanish once $p^k > n$ and satisfy the iterative nesting collapse $m_0 = n$, $m_k = \\left\\lfloor \\frac{m_{k-1}}{p} \\right\\rfloor = \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor$ ($k \\ge 1$).',
     keyIdea:
-      'Write each $v_p(j)$ as a sum of indicators $\\sum_{k \\ge 1 : p^k \\mid j} 1$, swap the summation order to count multiples of $p^k$ in $\\{1, \\dots, n\\}$ via Lem 7.3(2), and compute each successive term by dividing the previous floor by $p$ via Lem 7.3(1).',
+      'Pure floor-nesting derivation of Legendre’s formula: write each $v_p(j)$ as a sum of indicators $\\sum_{k \\ge 1 : p^k \\mid j} 1$, swap summation order via Lem 7.3(2), and collapse successive quotients via Lem 7.3(1), setting up Chapter 8’s $p$-adic valuation theory and base-$p$ digit-sum formula $(n - S_p(n))/(p - 1)$ (Thm 8.5).',
     steps: [
       {
         label: '1. Expand vₚ(n!) as a double sum of prime-power divisibility indicators',
@@ -187,14 +191,16 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           'm_k := \\left\\lfloor \\frac{m_{k-1}}{p} \\right\\rfloor = \\left\\lfloor \\frac{\\lfloor n / p^{k-1} \\rfloor}{p} \\right\\rfloor = \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor',
           'v_5(100!) = \\lfloor 100/5 \\rfloor + \\lfloor 20/5 \\rfloor + \\lfloor 4/5 \\rfloor = 20 + 4 + 0 = 24',
         ],
-        note: 'Instead of computing huge powers $p^k$, simply divide repeatedly by $p$ and discard remainders! Thus $100!$ ends in exactly $24$ trailing zeros.',
+        note: 'Instead of computing large powers $p^k$, divide repeatedly by $p$ and discard remainders. This shows immediately that $100!$ ends in $24$ trailing zeros.',
         isKeyManipulation: true,
         tag: 'nest-iter',
         chips: [{ text: '$m_k = \\lfloor m_{k-1}/p \\rfloor$', tone: 'gold', tag: 'nest-iter' }],
       },
     ],
     takeaway:
-      'Never compute high powers $p^k$ by hand for $v_p(n!)$: use Nesting Collapse $m_k = \\lfloor m_{k-1}/p \\rfloor$ and sum the quotients until hitting $0$ (developed further in Chapter 8 with Legendre’s base-$p$ digit formula and Kummer’s theorem).',
+      'Use the iterative quotient rule $m_k = \\lfloor m_{k-1}/p \\rfloor$ whenever computing $v_p(n!)$ by hand without expanding powers $p^k$; Chapter 8 (Thm 8.5) connects the same sum to the base-$p$ digit-sum identity $v_p(n!) = (n - S_p(n))/(p - 1)$ and Kummer’s carry theorem.',
+    pitfall:
+      'Never apply Legendre’s floor sum $\\sum_{k \\ge 1} \\lfloor n/p^k \\rfloor$ directly to a composite base such as $10$ or $6$: the formula requires $p$ to be prime. For trailing zeros of $n!$, factor $10 = 2 \\cdot 5$ and take $\\min(v_2(n!), v_5(n!)) = v_5(n!)$ (for example, $10!$ has $v_5(10!) = 2$ trailing zeros, not $\\lfloor 10/10 \\rfloor = 1$).',
     relations: [
       { kind: 'requires', target: '7/lem-7.3' },
       { kind: 'motivates', target: '8/thm-8.5' },
@@ -259,7 +265,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '1. Define the discrepancy function g(x)',
             math: ['g(x) := \\sum_{k=0}^{n-1} \\left\\lfloor x + \\frac{k}{n} \\right\\rfloor - \\lfloor nx \\rfloor'],
-            note: 'Instead of battling floors directly, define the error $g(x)$ between LHS and RHS: if we prove $g(x)$ is periodic with period $1/n$ and vanishes on $[0, 1/n)$, then $g(x) = 0$ everywhere!',
+            note: 'Rather than expanding the floors term by term, define the difference $g(x)$ between LHS and RHS: once we show $g(x)$ has period $1/n$ and vanishes on $[0, 1/n)$, it vanishes identically on $\\mathbb{R}$.',
             tag: 'alt-def',
             chips: [{ text: '$g(x) = \\sum \\lfloor x + k/n \\rfloor - \\lfloor nx \\rfloor$', tone: 'blue', tag: 'alt-def' }],
           },
@@ -276,7 +282,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '3. Vanish identically on [0, 1/n)',
             math: ['0 \\le x < \\frac{1}{n} \\implies 0 \\le x + \\frac{k}{n} < 1 \\; (0 \\le k \\le n-1) \\text{ and } 0 \\le nx < 1 \\implies g(x) = 0'],
-            note: 'Since every floor vanishes on $[0, 1/n)$, $1/n$-periodicity forces $g(x) = 0$ for ALL $x \\in \\mathbb{R}$.',
+            note: 'Since every floor vanishes on $[0, 1/n)$, $1/n$-periodicity forces $g(x) = 0$ for all $x \\in \\mathbb{R}$.',
             tag: 'alt-zero',
             chips: [{ text: '$g(x) \\equiv 0$ on $\\mathbb{R}$', tone: 'gold', tag: 'alt-zero' }],
           },
@@ -284,7 +290,9 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Hermite’s Identity works in two directions: (1) full blocks compress $\\sum_{k=0}^{n-1} \\lfloor x + k/n \\rfloor = \\lfloor nx \\rfloor$, and (2) truncated slices (WE 7.13) jump from $\\lfloor x \\rfloor$ to $\\lfloor x \\rfloor + 1$ at the single index $k = n - \\lfloor n\\{x\\} \\rfloor$ inside $\\{0, \\dots, n - 1\\}$ whenever $\\{x\\} \\ge 1/n$ (otherwise no jump occurs).',
+      'Hermite’s Identity works in two ways: full blocks compress $\\sum_{k=0}^{n-1} \\lfloor x + k/n \\rfloor = \\lfloor nx \\rfloor$, and truncated slices (WE 7.13) jump from $\\lfloor x \\rfloor$ to $\\lfloor x \\rfloor + 1$ at the single index $k = n - \\lfloor n\\{x\\} \\rfloor$ in $\\{0, \\dots, n - 1\\}$ whenever $\\{x\\} \\ge 1/n$ (otherwise no jump occurs).',
+    pitfall:
+      'Check the index range $k = 0, 1, \\dots, n - 1$: shifting to $k = 1, \\dots, n$ replaces $\\lfloor x \\rfloor$ with $\\lfloor x + 1 \\rfloor = \\lfloor x \\rfloor + 1$, raising the sum to $\\lfloor nx \\rfloor + 1$. Likewise, do not apply $\\lfloor nx \\rfloor$ to an incomplete block.',
   },
   {
     id: 'lem-7.6',
@@ -311,7 +319,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Pull out p from (q − k)p / q',
         math: ['\\left\\lfloor \\frac{kp}{q} \\right\\rfloor + \\left\\lfloor \\frac{(q - k)p}{q} \\right\\rfloor = p + \\left\\lfloor \\frac{kp}{q} \\right\\rfloor + \\left\\lfloor -\\frac{kp}{q} \\right\\rfloor'],
-        note: 'Rewriting $\\frac{(q - k)p}{q} = p - \\frac{kp}{q}$ lets us yank the integer $p$ right outside the floor, leaving a pure reflection pair $\\lfloor u \\rfloor + \\lfloor -u \\rfloor$.',
+        note: 'Rewriting $\\frac{(q - k)p}{q} = p - \\frac{kp}{q}$ pulls the integer $p$ outside the floor, leaving a pure reflection pair $\\lfloor u \\rfloor + \\lfloor -u \\rfloor$.',
         isKeyManipulation: true,
         tag: 'pull-p',
         chips: [{ text: '$\\frac{(q-k)p}{q} = p - \\frac{kp}{q}$', tone: 'green', tag: 'pull-p' }],
@@ -319,7 +327,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Distinguish integrality (q | kp) vs. non-integrality (q ∤ kp)',
         math: ['\\left\\lfloor \\frac{kp}{q} \\right\\rfloor + \\left\\lfloor \\frac{(q - k)p}{q} \\right\\rfloor = \\begin{cases} p & \\text{if } q \\mid kp, \\\\ p - 1 & \\text{if } q \\nmid kp \\end{cases}'],
-        note: 'When $\\gcd(p, q) = 1$, $q \\nmid kp$ for every $1 \\le k \\le q - 1$, so EVERY pair sums to $p - 1$ identically; when $d = \\gcd(p, q) > 1$, exactly $d - 1$ indices hit $p$ instead of $p - 1$.',
+        note: 'When $\\gcd(p, q) = 1$, $q \\nmid kp$ for every $1 \\le k \\le q - 1$, so every pair sums to $p - 1$; when $d = \\gcd(p, q) > 1$, exactly $d - 1$ indices equal $p$ instead of $p - 1$.',
         isKeyManipulation: true,
         tag: 'pair-eval',
         chips: [{ text: '$p$ if $q \\mid kp$, else $p - 1$', tone: 'gold', tag: 'pair-eval' }],
@@ -327,6 +335,8 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you see a rational floor sum $\\sum_{k=1}^{q-1} \\lfloor kp/q \\rfloor$, reverse the index $k \\mapsto q - k$ and add: Lem 7.6 evaluates every pair to $p$ or $p - 1$ instantly.',
+    pitfall:
+      'Do not blindly set $\\lfloor kp/q \\rfloor + \\lfloor (q - k)p/q \\rfloor = p - 1$ without checking $\\gcd(p, q)$: whenever $d = \\gcd(p, q) > 1$, the $d - 1$ multiples $k$ of $q/d$ satisfy $q \\mid kp$ and jump up to $p$ instead of $p - 1$.',
     relations: [
       { kind: 'requires', target: '7/thm-7.2' },
     ],
@@ -346,9 +356,9 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p, q \\in \\mathbb{Z}_{>0}$ be positive integers, and set $d = \\gcd(p, q)$. Then $\\sum_{k=1}^{q-1} \\left\\lfloor \\frac{kp}{q} \\right\\rfloor = \\frac{(p - 1)(q - 1) + d - 1}{2}$. In particular, whenever $\\gcd(p, q) = 1$, we obtain **Gauss’s Identity**: $\\sum_{k=1}^{q-1} \\left\\lfloor \\frac{kp}{q} \\right\\rfloor = \\frac{(p - 1)(q - 1)}{2}$.',
     keyIdea:
-      'Reverse the sum $k \\mapsto q - k$ and add using Lem 7.6: among $1 \\le k \\le q - 1$, exactly $d - 1$ multiples of $q/d$ yield $p$ (corresponding to interior lattice points ON the diagonal $y = \\frac{p}{q}x$), while the remaining $q - d$ indices yield $p - 1$.',
+      'Reverse the sum $k \\mapsto q - k$ and add using Lem 7.6: among $1 \\le k \\le q - 1$, exactly $d - 1$ multiples of $q/d$ yield $p$ (corresponding to interior lattice points on the diagonal $y = \\frac{p}{q}x$), while the remaining $q - d$ indices yield $p - 1$.',
     whyItWorks:
-      'Draw the $(q - 1) \\times (p - 1)$ grid of lattice points and slice it diagonally from $(0, 0)$ to $(q, p)$. The sum $\\sum \\lfloor kp/q \\rfloor$ counts lattice points on or below the diagonal, and by $180^\\circ$ rotational symmetry, pairing the lower triangle with the upper triangle fills the whole rectangle plus the $d - 1$ points sitting right on the crease!',
+      'Draw the $(q - 1) \\times (p - 1)$ grid of interior lattice points and slice it diagonally from $(0, 0)$ to $(q, p)$. The sum $\\sum \\lfloor kp/q \\rfloor$ counts lattice points on or below the diagonal, and by $180^\\circ$ rotational symmetry, adding the lower and upper triangles covers the full rectangle while counting the $d - 1$ diagonal points twice.',
     steps: [
       {
         label: '1. Reverse index k ↦ q − k and double the sum',
@@ -416,7 +426,9 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Use the LIVE canvas above to explore both the Gauss diagonal lattice triangle and Dirichlet’s hyperbola wings! Always check $d = \\gcd(p, q)$ before applying $\\frac{(p-1)(q-1)}{2}$: each shared factor adds $+\\frac{d-1}{2}$ from diagonal hits.',
+      'Check $d = \\gcd(p, q)$ before applying $\\frac{(p-1)(q-1)}{2}$: each shared divisor beyond $1$ adds $+\\frac{d-1}{2}$ from interior diagonal lattice points.',
+    pitfall:
+      'Using the coprime formula $\\frac{(p - 1)(q - 1)}{2}$ when $d = \\gcd(p, q) > 1$ undercounts by $\\frac{d - 1}{2}$ (for example, $p = 6, q = 9$ has $d = 3$ and sum $21$, not $20$), and extending the sum to $k = q$ adds an extra term $\\lfloor qp/q \\rfloor = p$.',
     relations: [
       { kind: 'requires', target: '7/lem-7.6' },
     ],
@@ -447,7 +459,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Evaluate inner count via Lem 7.3(2)',
         math: ['\\sum_{\\substack{1 \\le k \\le n \\\\ d \\mid k}} 1 = \\left\\lfloor \\frac{n}{d} \\right\\rfloor \\implies \\sum_{k=1}^n F(k) = \\sum_{d=1}^n f(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor'],
-        note: 'Swap the order of summation from “sum over numbers $k$, then their divisors $d$” to “sum over divisors $d$, then count how many $k \\le n$ are multiples of $d$”, which is simply $\\lfloor n/d \\rfloor$!',
+        note: 'Exchanging the order of summation switches from summing over $k \\le n$ and its divisors $d \\mid k$ to summing over $d \\le n$ and counting its multiples $k \\le n$, of which there are $\\lfloor n/d \\rfloor$.',
         isKeyManipulation: true,
         tag: 'bridge-result',
         chips: [{ text: '$\\sum_{k=1}^n F(k) = \\sum_{d=1}^n f(d)\\lfloor n/d \\rfloor$', tone: 'green', tag: 'bridge-result' }],
@@ -463,8 +475,46 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Unifies $\\tau, \\sigma, \\varphi, \\mu$ floor sums', tone: 'gold', tag: 'bridge-apps' }],
       },
     ],
+    altSolutions: [
+      {
+        title: 'Proof 2 · First-Quadrant Hyperbola Lattice-Point Counting (MONT Lem 3.5.4–3.5.5)',
+        summary: 'Weight every lattice point (d, m) under the hyperbola dm ≤ n by f(d) and count the same weighted region by hyperbola slices dm = k versus vertical columns d = 1, …, n.',
+        steps: [
+          {
+            label: '1. Weight First-Quadrant Lattice Points Under the Hyperbola dm ≤ n',
+            math: [
+              'H_n := \\bigl\\{(d, m) \\in \\mathbb{Z}_{>0}^2 : dm \\le n\\bigr\\}, \\qquad W(H_n) := \\sum_{(d, m) \\in H_n} f(d)',
+            ],
+            note: 'Plot all positive integer lattice points $(d, m)$ lying on or beneath the hyperbola $xy = n$ in the first quadrant, and assign each point $(d, m)$ the column weight $f(d)$ (when $f = \\mathbf{1}$, every lattice point simply carries weight $1$, so $W(H_n) = |H_n|$).',
+            tag: 'lat-setup',
+            chips: [{ text: '$H_n = \\{(d, m) : dm \\le n\\}$', tone: 'blue', tag: 'lat-setup' }],
+          },
+          {
+            label: '2. Group Hₙ Along Hyperbola Level Curves dm = k',
+            math: [
+              'H_n = \\bigsqcup_{k=1}^{n} L_k, \\qquad L_k := \\{(d, m) \\in \\mathbb{Z}_{>0}^2 : dm = k\\} \\implies W(H_n) = \\sum_{k=1}^{n} \\sum_{d \\mid k} f(d) = \\sum_{k=1}^{n} F(k)',
+            ],
+            note: 'Slice $H_n$ into disjoint hyperbolic level curves $dm = k$ for $k = 1, 2, \\dots, n$. Along curve $L_k$, $d$ ranges over all positive divisors of $k$ with $m = k/d$ uniquely determined, so the weight of slice $L_k$ equals $\\sum_{d \\mid k} f(d) = F(k)$, giving total weight $\\sum_{k=1}^n F(k)$.',
+            isKeyManipulation: true,
+            tag: 'lat-hyp',
+            chips: [{ text: 'Hyperbola slices give $\\sum_{k=1}^n F(k)$', tone: 'gold', tag: 'lat-hyp' }],
+          },
+          {
+            label: '3. Regroup Hₙ by Vertical Columns d = 1, …, n',
+            math: [
+              'C_d := \\{(d, m) : 1 \\le m \\le n/d\\}, \\qquad |C_d| = \\left\\lfloor \\frac{n}{d} \\right\\rfloor \\implies W(H_n) = \\sum_{d=1}^{n} f(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor',
+            ],
+            note: 'Now slice the same lattice region $H_n$ into vertical columns at each $x = d \\in \\{1, \\dots, n\\}$. Column $C_d$ contains $\\lfloor n/d \\rfloor$ lattice points (heights $m = 1, \\dots, \\lfloor n/d \\rfloor$), each weighted by $f(d)$; equating the column sum to Step 2 yields $\\sum_{k=1}^n F(k) = \\sum_{d=1}^n f(d)\\lfloor n/d \\rfloor$ (and for $f = \\mathbf{1}$, $\\sum_{k=1}^n \\tau(k) = \\sum_{d=1}^n \\lfloor n/d \\rfloor$).',
+            tag: 'lat-col',
+            chips: [{ text: 'Columns give $\\sum_{d=1}^n f(d)\\lfloor n/d \\rfloor$', tone: 'green', tag: 'lat-col' }],
+          },
+        ],
+      },
+    ],
     takeaway:
       'Whenever you face $\\sum_{k=1}^n \\tau(k)$, $\\sum_{k=1}^n \\sigma(k)$, or any $\\sum_{d=1}^n f(d)\\lfloor n/d \\rfloor$, invoke the Floor–Divisor Bridge in either direction to convert between divisor sums and floor counts.',
+    pitfall:
+      'Do not put the outer summatory function $F(d)$ on the right-hand side instead of the inner function $f(d)$: for example, $\\sum_{k=1}^n \\sigma(k) = \\sum_{d=1}^n d\\lfloor n/d \\rfloor$, not $\\sum_{d=1}^n \\sigma(d)\\lfloor n/d \\rfloor$. Always verify $F = f * \\mathbf{1}$ before swapping.',
     relations: [
       { kind: 'requires', target: '7/lem-7.3' },
       { kind: 'motivates', target: '7/l3.5' },
@@ -486,9 +536,9 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For every positive integer $n \\in \\mathbb{Z}_{>0}$, let $s = \\lfloor \\sqrt{n} \\rfloor$. Then $\\sum_{k=1}^n \\tau(k) = 2\\sum_{d=1}^{\\lfloor \\sqrt{n} \\rfloor} \\left\\lfloor \\frac{n}{d} \\right\\rfloor - \\lfloor \\sqrt{n} \\rfloor^2$. As an immediate parity corollary, $\\sum_{k=1}^n \\tau(k) \\equiv \\lfloor \\sqrt{n} \\rfloor \\pmod{2}$.',
     keyIdea:
-      'Interpret $\\sum_{k=1}^n \\tau(k)$ as the number of lattice points $(d, q) \\in \\mathbb{Z}_{>0}^2$ under the hyperbola $dq \\le n$. Split into two symmetric strips $d \\le s$ and $q \\le s$ (where $s = \\lfloor \\sqrt{n} \\rfloor$) and subtract the double-counted $s \\times s$ square!',
+      'Interpret $\\sum_{k=1}^n \\tau(k)$ as the number of lattice points $(d, q) \\in \\mathbb{Z}_{>0}^2$ under the hyperbola $dq \\le n$. Split into two symmetric strips $d \\le s$ and $q \\le s$ (where $s = \\lfloor \\sqrt{n} \\rfloor$) and subtract the double-counted $s \\times s$ square.',
     whyItWorks:
-      'Every divisor pair $(d, q)$ with $dq \\le n$ must have at least one coordinate $\\le \\sqrt{n}$. Counting all points with $d \\le \\sqrt{n}$ and doubling it covers both symmetric wings of the hyperbola, and subtracting the $s \\times s$ overlap square cuts an $O(n)$ sum down to just $O(\\sqrt{n})$ terms!',
+      'Every divisor pair $(d, q)$ with $dq \\le n$ must have at least one coordinate $\\le \\sqrt{n}$. Doubling the count of points with $d \\le \\sqrt{n}$ covers both symmetric wings of the hyperbola, and subtracting the $s \\times s$ overlap square reduces an $O(n)$ sum to $O(\\sqrt{n})$ terms.',
     steps: [
       {
         label: '1. Rewrite ∑ τ(k) as lattice points under the hyperbola dq ≤ n',
@@ -503,7 +553,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           'A := \\{(d, q) \\in H_n : d \\le s\\}, \\qquad B := \\{(d, q) \\in H_n : q \\le s\\}',
           '|A| = |B| = \\sum_{d=1}^s \\left\\lfloor \\frac{n}{d} \\right\\rfloor, \\qquad A \\cup B = H_n, \\qquad A \\cap B = \\{1, \\dots, s\\}^2',
         ],
-        note: 'Since $(s+1)^2 > n$, NO pair $(d, q) \\in H_n$ can have both $d \\ge s+1$ and $q \\ge s+1$, so $H_n = A \\cup B$. Meanwhile $d, q \\le s \\implies dq \\le s^2 \\le n$, so $A \\cap B$ is the full $s \\times s$ square of size $s^2$.',
+        note: 'Since $(s+1)^2 > n$, no pair $(d, q) \\in H_n$ can have both $d \\ge s+1$ and $q \\ge s+1$, so $H_n = A \\cup B$. Meanwhile $d, q \\le s \\implies dq \\le s^2 \\le n$, so $A \\cap B$ is the full $s \\times s$ square of size $s^2$.',
         isKeyManipulation: true,
         tag: 'hyp-cover',
         chips: [
@@ -517,14 +567,16 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           '\\sum_{k=1}^n \\tau(k) = |A| + |B| - |A \\cap B| = 2\\sum_{d=1}^s \\left\\lfloor \\frac{n}{d} \\right\\rfloor - s^2',
           '\\sum_{k=1}^n \\tau(k) \\equiv -s^2 \\equiv s = \\lfloor \\sqrt{n} \\rfloor \\pmod{2}',
         ],
-        note: 'For $n = 20$ ($s = 4$): $\\sum_{d=1}^4 \\lfloor 20/d \\rfloor = 20+10+6+5 = 41$, giving $2(41) - 16 = 66$ (even, matching $s = 4$). The parity law independently confirms Thm 6.3(2): there are $\\lfloor \\sqrt{n} \\rfloor$ squares in $\\{1, \\dots, n\\}$!',
+        note: 'For $n = 20$ ($s = 4$): $\\sum_{d=1}^4 \\lfloor 20/d \\rfloor = 20+10+6+5 = 41$, giving $2(41) - 16 = 66$ (even, matching $s = 4$). The parity law independently matches Thm 6.3(2), since there are $\\lfloor \\sqrt{n} \\rfloor$ squares in $\\{1, \\dots, n\\}$.',
         isKeyManipulation: true,
         tag: 'hyp-final',
         chips: [{ text: '$2\\sum_{d=1}^s \\lfloor n/d \\rfloor - s^2$', tone: 'violet', tag: 'hyp-final' }],
       },
     ],
     takeaway:
-      'Dirichlet’s Hyperbola Method shrinks an $O(n)$ divisor sum to just $\\lfloor \\sqrt{n} \\rfloor$ divisions, and the parity corollary $\\sum_{k=1}^n \\tau(k) \\equiv \\lfloor \\sqrt{n} \\rfloor \\pmod{2}$ gives an instant arithmetic checksum (see L1.5)!',
+      'Dirichlet’s Hyperbola Method shrinks an $O(n)$ divisor sum to $\\lfloor \\sqrt{n} \\rfloor$ divisions, and the parity corollary $\\sum_{k=1}^n \\tau(k) \\equiv \\lfloor \\sqrt{n} \\rfloor \\pmod{2}$ gives a quick parity check (see L1.5).',
+    pitfall:
+      'Forgetting to subtract the double-counted $s^2 = \\lfloor \\sqrt{n} \\rfloor^2$ overlap square (which makes the answer always even and too large by $s^2$), or choosing upper summation limit $\\lceil \\sqrt{n} \\rceil$ instead of $\\lfloor \\sqrt{n} \\rfloor$ (which adds nonexistent pairs past the hyperbola corner).',
     relations: [
       { kind: 'requires', target: '7/thm-7.8' },
     ],
@@ -544,9 +596,9 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $\\alpha, \\beta > 0$ be positive **irrational** real numbers such that $\\frac{1}{\\alpha} + \\frac{1}{\\beta} = 1$. Then the two sets (called **complementary Beatty sequences**) $A = \\{\\lfloor n\\alpha \\rfloor : n \\in \\mathbb{Z}_{>0}\\}$ and $B = \\{\\lfloor n\\beta \\rfloor : n \\in \\mathbb{Z}_{>0}\\}$ form a partition of the positive integers $\\mathbb{Z}_{>0}$; that is, $A \\cap B = \\emptyset$ and $A \\cup B = \\mathbb{Z}_{>0}$.',
     keyIdea:
-      'Count how many terms across $A$ and $B$ fall in $\\{1, \\dots, N\\}$: $C(N) = \\left\\lfloor \\frac{N+1}{\\alpha} \\right\\rfloor + \\left\\lfloor \\frac{N+1}{\\beta} \\right\\rfloor$. Because the two arguments are irrational and sum to the integer $N + 1$, reflection symmetry forces $C(N) = (N + 1) - 1 = N$ for every $N \\ge 0$!',
+      'Count how many terms across $A$ and $B$ fall in $\\{1, \\dots, N\\}$: $C(N) = \\left\\lfloor \\frac{N+1}{\\alpha} \\right\\rfloor + \\left\\lfloor \\frac{N+1}{\\beta} \\right\\rfloor$. Because the two arguments are irrational and sum to the integer $N + 1$, reflection symmetry forces $C(N) = (N + 1) - 1 = N$ for every $N \\ge 0$.',
     whyItWorks:
-      'Think of two people walking along the number line taking irrational strides $\\alpha$ and $\\beta$ whose frequencies $1/\\alpha + 1/\\beta = 1$ add up to $1$ step per unit interval. Because neither can ever land on an integer boundary, the total number of footprints dropped inside $[1, N]$ is ALWAYS exactly $N$, which forces every single positive integer to be stepped on once and only once!',
+      'The sequences $\\lfloor n\\alpha \\rfloor$ and $\\lfloor n\\beta \\rfloor$ have asymptotic densities $1/\\alpha$ and $1/\\beta$ summing to $1$. Because irrationality prevents $(N + 1)/\\alpha$ and $(N + 1)/\\beta$ from ever hitting integers, the combined count up to $N$ is identically $N$, forcing $C(N) - C(N - 1) = 1$ at every step.',
     steps: [
       {
         label: '1. Strict monotonicity ensures distinct terms within A and B',
@@ -562,7 +614,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           '\\lfloor n\\alpha \\rfloor \\le N \\iff n\\alpha < N + 1 \\iff n < \\frac{N + 1}{\\alpha}',
           '\\frac{N+1}{\\alpha} \\notin \\mathbb{Z} \\implies C(N) = \\left\\lfloor \\frac{N + 1}{\\alpha} \\right\\rfloor + \\left\\lfloor \\frac{N + 1}{\\beta} \\right\\rfloor',
         ],
-        note: 'Let $C(N)$ count the combined number of terms from $A$ and $B$ in $\\{1, \\dots, N\\}$. Irrationality of $\\alpha, \\beta$ guarantees that $(N+1)/\\alpha$ and $(N+1)/\\beta$ are NEVER integers, so the count of positive integers strictly below $(N+1)/\\alpha$ is $\\lfloor (N+1)/\\alpha \\rfloor$.',
+        note: 'Let $C(N)$ count the combined number of terms from $A$ and $B$ in $\\{1, \\dots, N\\}$. Irrationality of $\\alpha, \\beta$ guarantees that $(N+1)/\\alpha$ and $(N+1)/\\beta$ are never integers, so the count of positive integers strictly below $(N+1)/\\alpha$ is $\\lfloor (N+1)/\\alpha \\rfloor$.',
         isKeyManipulation: true,
         tag: 'beatty-count',
         chips: [{ text: '$C(N) = \\lfloor \\frac{N+1}{\\alpha} \\rfloor + \\lfloor \\frac{N+1}{\\beta} \\rfloor$', tone: 'green', tag: 'beatty-count' }],
@@ -573,7 +625,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           '\\frac{N+1}{\\alpha} + \\frac{N+1}{\\beta} = (N+1)\\left(\\frac{1}{\\alpha} + \\frac{1}{\\beta}\\right) = N + 1 \\in \\mathbb{Z}',
           'C(N) = (N + 1) - 1 = N \\implies C(N) - C(N - 1) = 1 \\quad (\\forall N \\ge 1)',
         ],
-        note: 'Since $\\lfloor u \\rfloor + \\lfloor M - u \\rfloor = M - 1$ for $M \\in \\mathbb{Z}$ and $u \\notin \\mathbb{Z}$ (Thm 7.2(1)–(2)), $C(N) = N$ for all $N \\ge 0$. Thus every positive integer $N$ occurs $C(N) - C(N-1) = 1$ time across $A$ and $B$: $A \\cap B = \\emptyset$ and $A \\cup B = \\mathbb{Z}_{>0}$!',
+        note: 'Since $\\lfloor u \\rfloor + \\lfloor M - u \\rfloor = M - 1$ for $M \\in \\mathbb{Z}$ and $u \\notin \\mathbb{Z}$ (Thm 7.2(1)–(2)), $C(N) = N$ for all $N \\ge 0$. Thus every positive integer $N$ occurs $C(N) - C(N-1) = 1$ time across $A$ and $B$, proving $A \\cap B = \\emptyset$ and $A \\cup B = \\mathbb{Z}_{>0}$.',
         isKeyManipulation: true,
         tag: 'beatty-finish',
         chips: [{ text: '$C(N) - C(N-1) = 1 \\implies A \\sqcup B = \\mathbb{Z}_{>0}$', tone: 'gold', tag: 'beatty-finish' }],
@@ -584,7 +636,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           '\\alpha = \\frac{3}{2},\\; \\beta = 3 \\implies \\frac{1}{\\alpha} + \\frac{1}{\\beta} = 1, \\quad \\text{yet } A = \\{1, 3, 4, 6, 7, 9, \\dots\\},\\; B = \\{3, 6, 9, \\dots\\}',
           'A \\cap B = 3\\mathbb{Z}_{>0} \\ne \\emptyset, \\qquad (A \\cup B)^c = \\{2, 5, 8, 11, \\dots\\} \\ne \\emptyset',
         ],
-        note: 'Whenever $\\alpha, \\beta$ are rational satisfying $1/\\alpha + 1/\\beta = 1$, integers exist where both $N/\\alpha$ and $N/\\beta$ land on integers simultaneously, causing $C(N) - C(N-1)$ to jump by $2$ (a collision in $A \\cap B$) followed by $0$ (a missing gap)!',
+        note: 'Whenever $\\alpha, \\beta$ are rational satisfying $1/\\alpha + 1/\\beta = 1$, integers exist where both $N/\\alpha$ and $N/\\beta$ are integers simultaneously, causing $C(N) - C(N-1)$ to jump by $2$ (a collision in $A \\cap B$) followed by $0$ (a missing gap).',
         tag: 'rational-trap',
         chips: [{ text: 'Rational $\\implies$ collisions $3k$ & gaps $3k+2$', tone: 'red', tag: 'rational-trap' }],
       },
@@ -600,7 +652,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
               'k = \\lfloor i\\alpha \\rfloor = \\lfloor j\\beta \\rfloor \\implies k < i\\alpha < k+1 \\text{ and } k < j\\beta < k+1',
               '\\implies \\frac{i}{k+1} < \\frac{1}{\\alpha} < \\frac{i}{k},\\quad \\frac{j}{k+1} < \\frac{1}{\\beta} < \\frac{j}{k} \\implies \\frac{i+j}{k+1} < 1 < \\frac{i+j}{k} \\implies k < i + j < k + 1',
             ],
-            note: 'Impossible because $i + j \\in \\mathbb{Z}$ cannot lie strictly between $k$ and $k + 1$! Hence $A \\cap B = \\emptyset$.',
+            note: 'This is impossible because the integer $i + j$ cannot lie strictly between $k$ and $k + 1$, proving $A \\cap B = \\emptyset$.',
             isKeyManipulation: true,
             tag: 'alt-disj',
             chips: [{ text: '$k < i+j < k+1$ (contradiction)', tone: 'red', tag: 'alt-disj' }],
@@ -618,7 +670,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '3. Add bounds to trap k between consecutive integers',
             math: ['\\frac{i+j}{k} < \\frac{1}{\\alpha} + \\frac{1}{\\beta} = 1 < \\frac{i+j+2}{k+1} \\implies i + j < k < i + j + 1'],
-            note: 'No integer $k$ can sit strictly between consecutive integers $i + j$ and $i + j + 1$! That single contradiction proves no integer is skipped, so $A \\cup B = \\mathbb{Z}_{>0}$.',
+            note: 'No integer $k$ can lie strictly between consecutive integers $i + j$ and $i + j + 1$. That contradiction shows no integer is skipped, so $A \\cup B = \\mathbb{Z}_{>0}$.',
             isKeyManipulation: true,
             tag: 'alt-cov2',
             chips: [{ text: '$i+j < k < i+j+1$ (contradiction)', tone: 'green', tag: 'alt-cov2' }],
@@ -627,7 +679,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Irrationality is ESSENTIAL: for rational $\\alpha = 3/2, \\beta = 3$ ($\\frac{2}{3} + \\frac{1}{3} = 1$), every multiple of $3$ collides in $A \\cap B$ while every integer $\\equiv 2 \\pmod{3}$ is missed completely!',
+      'Irrationality is essential: for rational $\\alpha = 3/2, \\beta = 3$ ($\\frac{2}{3} + \\frac{1}{3} = 1$), every multiple of $3$ appears in both $A$ and $B$, while every integer $\\equiv 2 \\pmod{3}$ is omitted.',
     pitfall:
       'Never drop irrationality when invoking Beatty’s Theorem: whenever $(N+1)/\\alpha \\in \\mathbb{Z}$, the reflection sum jumps to $N + 1$ instead of $N$, causing simultaneous collisions and gaps.',
     relations: [
@@ -649,12 +701,12 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $a, b \\in \\mathbb{Z}_{>0}$ with $b$ not a perfect square, and set $\\alpha = a + \\sqrt{b}$ and $\\beta = a - \\sqrt{b}$. Then for every integer $n \\ge 0$, the symmetric power sum $S_n := \\alpha^n + \\beta^n = (a + \\sqrt{b})^n + (a - \\sqrt{b})^n$ is an **even integer**. Consequently: (1) **Positive Tiny Conjugate** ($0 < \\beta < 1$, i.e., $(a-1)^2 < b < a^2$ with $a \\ge 2$): for every $n \\ge 1$, $0 < \\beta^n < 1$, so $\\lfloor \\alpha^n \\rfloor = S_n - 1$, $\\{\\alpha^n\\} = 1 - \\beta^n$, and $\\lim_{n \\to \\infty} \\{\\alpha^n\\} = 1$; (2) **Negative Tiny Conjugate** ($-1 < \\beta < 0$, i.e., $a^2 < b < (a+1)^2$): for $n \\ge 1$, $\\lfloor \\alpha^n \\rfloor = S_n - 1$ (even $n$) or $S_n$ (odd $n$), while $\\{\\alpha^n\\} = 1 - \\beta^n \\to 1$ along even $n$ and $-\\beta^n \\to 0$ along odd $n$.',
     keyIdea:
-      'Pair $\\alpha^n$ with its Galois conjugate $\\beta^n$: binomial expansion cancels all odd powers of $\\sqrt{b}$ so $S_n = \\alpha^n + \\beta^n \\in 2\\mathbb{Z}$ is an exact integer, and $|\\beta| < 1$ traps $\\alpha^n = S_n - \\beta^n$ inside a single unit interval next to $S_n$!',
+      'Pair $\\alpha^n$ with its Galois conjugate $\\beta^n$: binomial expansion cancels all odd powers of $\\sqrt{b}$ so $S_n = \\alpha^n + \\beta^n \\in 2\\mathbb{Z}$ is an integer, and $|\\beta| < 1$ traps $\\alpha^n = S_n - \\beta^n$ inside a single unit interval adjacent to $S_n$.',
     steps: [
       {
         label: '1. Binomial radical cancellation proves Sₙ ∈ 2ℤ',
         math: ['S_n = (a + \\sqrt{b})^n + (a - \\sqrt{b})^n = \\sum_{k=0}^n \\binom{n}{k} a^{n-k} (\\sqrt{b})^k \\bigl(1 + (-1)^k\\bigr) = 2\\sum_{j=0}^{\\lfloor n/2 \\rfloor} \\binom{n}{2j} a^{n-2j} b^j \\in 2\\mathbb{Z}'],
-        note: 'Equivalently, $\\alpha, \\beta$ are roots of $t^2 - 2at + (a^2 - b) = 0$, so $S_0 = 2$, $S_1 = 2a$, and $S_{n+2} = 2a S_{n+1} - (a^2 - b) S_n \\in 2\\mathbb{Z}$ by induction (the recurrence gives $S_n \\in \\mathbb{Z}$ for ANY $t^2 - At + B = 0$ with $A, B \\in \\mathbb{Z}$, and $S_n \\in 2\\mathbb{Z}$ whenever $A$ is even!).',
+        note: 'Equivalently, $\\alpha, \\beta$ are roots of $t^2 - 2at + (a^2 - b) = 0$, so $S_0 = 2$, $S_1 = 2a$, and $S_{n+2} = 2a S_{n+1} - (a^2 - b) S_n \\in 2\\mathbb{Z}$ by induction (more generally, $S_n \\in \\mathbb{Z}$ for any $t^2 - At + B = 0$ with $A, B \\in \\mathbb{Z}$, and $S_n \\in 2\\mathbb{Z}$ whenever $A$ is even).',
         isKeyManipulation: true,
         tag: 'binom-cancel',
         chips: [{ text: '$S_n = \\alpha^n + \\beta^n \\in 2\\mathbb{Z}$', tone: 'blue', tag: 'binom-cancel' }],
@@ -662,7 +714,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Case 1: Positive tiny conjugate (0 < β < 1)',
         math: ['0 < \\beta < 1 \\implies 0 < \\beta^n < 1 \\implies S_n - 1 < \\alpha^n = S_n - \\beta^n < S_n \\implies \\lfloor \\alpha^n \\rfloor = S_n - 1,\\; \\{\\alpha^n\\} = 1 - \\beta^n \\to 1'],
-        note: 'Because $\\alpha^n$ sits strictly less than $1$ unit to the left of the even integer $S_n$, its floor is ALWAYS the odd integer $S_n - 1$ and its fractional part $1 - \\beta^n$ converges to $1$.',
+        note: 'Because $\\alpha^n$ lies strictly less than $1$ unit below the even integer $S_n$, its floor is always the odd integer $S_n - 1$ and its fractional part $1 - \\beta^n$ converges to $1$.',
         isKeyManipulation: true,
         tag: 'pos-tiny',
         chips: [{ text: '$0 < \\beta < 1 \\implies \\lfloor \\alpha^n \\rfloor = S_n - 1$', tone: 'green', tag: 'pos-tiny' }],
@@ -673,16 +725,16 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           'n \\text{ even}:\\; 0 < \\beta^n < 1 \\implies \\lfloor \\alpha^n \\rfloor = S_n - 1,\\; \\{\\alpha^n\\} = 1 - \\beta^n \\to 1',
           'n \\text{ odd}:\\; -1 < \\beta^n < 0 \\implies S_n < S_n - \\beta^n < S_n + 1 \\implies \\lfloor \\alpha^n \\rfloor = S_n,\\; \\{\\alpha^n\\} = -\\beta^n \\to 0',
         ],
-        note: 'When $-1 < \\beta < 0$ (such as $\\alpha = 1 + \\sqrt{2}$, $\\beta = 1 - \\sqrt{2}$), $\\alpha^n$ hops back and forth across $S_n$ with the parity of $n$, so $\\lim_{n\\to\\infty} \\{\\alpha^n\\}$ does NOT exist!',
+        note: 'When $-1 < \\beta < 0$ (such as $\\alpha = 1 + \\sqrt{2}$, $\\beta = 1 - \\sqrt{2}$), $\\alpha^n$ alternates above and below $S_n$ with the parity of $n$, so $\\lim_{n\\to\\infty} \\{\\alpha^n\\}$ does not exist.',
         isKeyManipulation: true,
         tag: 'neg-tiny',
         chips: [{ text: '$-1 < \\beta < 0 \\implies \\{\\alpha^n\\}$ oscillates $0 \\leftrightarrow 1$', tone: 'red', tag: 'neg-tiny' }],
       },
     ],
     takeaway:
-      'For $(p + q\\sqrt{d})^n$ like $(3 + 2\\sqrt{2})^n$, absorb $q$ inside the radical as $(3 + \\sqrt{8})^n$, ALWAYS check the sign of $\\beta = a - \\sqrt{b} \\in (-1, 1)$ before taking floors or limits, and use the linear recurrence $S_{n+2} = 2a S_{n+1} - (a^2 - b) S_n$ for divisibility (WE 7.19)!',
+      'For $(p + q\\sqrt{d})^n$ such as $(3 + 2\\sqrt{2})^n$, fold $q$ under the radical as $(3 + \\sqrt{8})^n$, check the sign of $\\beta = a - \\sqrt{b} \\in (-1, 1)$ before taking floors or limits, and use the linear recurrence $S_{n+2} = 2a S_{n+1} - (a^2 - b) S_n$ for divisibility (WE 7.19).',
     pitfall:
-      'Never blindly write $\\lim_{n \\to \\infty} \\{(a + \\sqrt{b})^n\\} = 1$ without checking $0 < a - \\sqrt{b} < 1$: for $\\alpha = 1 + \\sqrt{2}$, $\\beta = 1 - \\sqrt{2} < 0$ so the limit fails to exist!',
+      'Never write $\\lim_{n \\to \\infty} \\{(a + \\sqrt{b})^n\\} = 1$ without checking $0 < a - \\sqrt{b} < 1$: for $\\alpha = 1 + \\sqrt{2}$, $\\beta = 1 - \\sqrt{2} < 0$, so the limit does not exist.',
     relations: [
       { kind: 'motivates', target: '7/l3.2' },
     ],
@@ -700,29 +752,29 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For every real number $\\alpha \\in \\mathbb{R}$ and every positive integer $N \\ge 1$, there exist integers $p, q$ with $1 \\le q \\le N$ such that $|q\\alpha - p| < \\frac{1}{N}$ (equivalently, $\\bigl|\\alpha - \\frac{p}{q}\\bigr| < \\frac{1}{qN}$, which implies $\\bigl|\\alpha - \\frac{p}{q}\\bigr| < \\frac{1}{q^2}$).',
     keyIdea:
-      'Slice the unit interval $[0, 1)$ into $N$ equal bins of width $1/N$ and drop the $N + 1$ fractional parts $\\{0\\alpha\\}, \\{1\\alpha\\}, \\dots, \\{N\\alpha\\}$ into them: by Pigeonhole, two multiples land in the SAME bin, so their difference $q\\alpha = (b - a)\\alpha$ sits within $1/N$ of an integer!',
+      'Partition $[0, 1)$ into $N$ equal subintervals of width $1/N$ and place the $N + 1$ fractional parts $\\{0\\alpha\\}, \\{1\\alpha\\}, \\dots, \\{N\\alpha\\}$ into them: by Pigeonhole, two multiples fall in the same subinterval, so their difference $q\\alpha = (k - j)\\alpha$ lies within $1/N$ of an integer.',
     whyItWorks:
-      'Rounding $\\alpha$ with denominator $q$ normally only guarantees accuracy $1/(2q)$. By letting $q$ vary up to $N$ and colliding two fractional parts inside one of $N$ tiny bins, you get an entire extra factor of $1/q$, jumping from accuracy $1/q$ all the way to $1/q^2$!',
+      'Rounding $\\alpha$ with a fixed denominator $q$ only guarantees error at most $1/(2q)$. Allowing $q$ to range up to $N$ and colliding two fractional parts inside one of $N$ subintervals gains an extra factor of $1/q$, tightening the error bound to $1/(qN) \\le 1/q^2$.',
     steps: [
       {
-        label: '1. Partition [0, 1) Into N Bins of Width 1/N',
+        label: '1. Partition [0, 1) Into N Subintervals of Width 1/N',
         math: [
           '[0, 1) = \\left[0, \\frac{1}{N}\\right) \\sqcup \\left[\\frac{1}{N}, \\frac{2}{N}\\right) \\sqcup \\dots \\sqcup \\left[\\frac{N - 1}{N}, 1\\right)',
         ],
-        note: 'There are $N$ disjoint half-open bins covering $[0, 1)$, and ANY two real numbers inside the same bin differ by STRICTLY less than $1/N$ because the right endpoint of each bin is excluded!',
+        note: 'These $N$ disjoint half-open subintervals cover $[0, 1)$, and any two real numbers in the same subinterval differ by strictly less than $1/N$ because each right endpoint is excluded.',
         tag: 'dir-bins',
-        chips: [{ text: '$N$ bins of width $1/N$', tone: 'blue', tag: 'dir-bins' }],
+        chips: [{ text: '$N$ subintervals of width $1/N$', tone: 'blue', tag: 'dir-bins' }],
       },
       {
-        label: '2. Drop N + 1 Fractional Parts and Apply Pigeonhole',
+        label: '2. Place N + 1 Fractional Parts and Apply Pigeonhole',
         math: [
-          '\\{0\\alpha\\},\\; \\{1\\alpha\\},\\; \\{2\\alpha\\},\\; \\dots,\\; \\{N\\alpha\\} \\in [0, 1) \\quad (N + 1 \\text{ pigeons, } N \\text{ bins})',
+          '\\{0\\alpha\\},\\; \\{1\\alpha\\},\\; \\{2\\alpha\\},\\; \\dots,\\; \\{N\\alpha\\} \\in [0, 1) \\quad (N + 1 \\text{ points, } N \\text{ subintervals})',
           '\\implies \\exists\\, 0 \\le j < k \\le N \\text{ with } \\bigl|\\{k\\alpha\\} - \\{j\\alpha\\}\\bigr| < \\frac{1}{N}',
         ],
-        note: 'Because we included $0\\alpha$ alongside $1\\alpha, \\dots, N\\alpha$, we have $N + 1$ fractional parts squeezing into $N$ bins. By the Pigeonhole Principle, two distinct indices $0 \\le j < k \\le N$ land in the same bin!',
+        note: 'Including $0\\alpha$ alongside $1\\alpha, \\dots, N\\alpha$ gives $N + 1$ fractional parts distributed across $N$ subintervals. By the Pigeonhole Principle, two distinct indices $0 \\le j < k \\le N$ land in the same subinterval.',
         isKeyManipulation: true,
         tag: 'dir-php',
-        chips: [{ text: '$N + 1$ pigeons in $N$ bins!', tone: 'gold', tag: 'dir-php' }],
+        chips: [{ text: '$N + 1$ points in $N$ subintervals', tone: 'gold', tag: 'dir-php' }],
       },
       {
         label: '3. Subtract to Build (p, q) with 1 ≤ q ≤ N',
@@ -730,16 +782,16 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           'q := k - j \\in \\{1, \\dots, N\\}, \\qquad p := \\lfloor k\\alpha \\rfloor - \\lfloor j\\alpha \\rfloor \\in \\mathbb{Z}',
           '|q\\alpha - p| = \\bigl|(k\\alpha - \\lfloor k\\alpha \\rfloor) - (j\\alpha - \\lfloor j\\alpha \\rfloor)\\bigr| = \\bigl|\\{k\\alpha\\} - \\{j\\alpha\\}\\bigr| < \\frac{1}{N}',
         ],
-        note: 'Rewriting $\\{k\\alpha\\} = k\\alpha - \\lfloor k\\alpha \\rfloor$ turns the bin closeness immediately into $|q\\alpha - p| < 1/N$. Dividing both sides by $q \\le N$ yields the celebrated quadratic bound $|\\alpha - p/q| < 1/(qN) \\le 1/q^2$!',
+        note: 'Rewriting $\\{k\\alpha\\} = k\\alpha - \\lfloor k\\alpha \\rfloor$ converts the subinterval bound directly into $|q\\alpha - p| < 1/N$. Dividing both sides by $q \\le N$ yields the quadratic bound $|\\alpha - p/q| < 1/(qN) \\le 1/q^2$.',
         isKeyManipulation: true,
         tag: 'dir-fin',
         chips: [{ text: '$|\\alpha - p/q| < 1/q^2$', tone: 'green', tag: 'dir-fin' }],
       },
     ],
     takeaway:
-      'Whenever an Olympiad asks to approximate an irrational $\\alpha$ closely by a fraction $p/q$ (or force $\\{q\\alpha\\}$ tiny), drop $\\{0\\alpha\\}, \\dots, \\{N\\alpha\\}$ into $N$ bins of width $1/N$; two lines of Pigeonhole deliver $|q\\alpha - p| < 1/N$!',
+      'Whenever a problem asks to approximate an irrational $\\alpha$ closely by $p/q$ (or force $\\{q\\alpha\\}$ small), place $\\{0\\alpha\\}, \\dots, \\{N\\alpha\\}$ into $N$ subintervals of width $1/N$; Pigeonhole immediately yields $|q\\alpha - p| < 1/N$.',
     pitfall:
-      'Forgetting to include $0\\alpha$ in the pigeon list: if you only use $1\\alpha, \\dots, N\\alpha$, you only get $N$ pigeons for $N$ bins unless you separately check the first/last bin!',
+      'Do not omit $0\\alpha$ from the list: using only $1\\alpha, \\dots, N\\alpha$ gives $N$ points for $N$ subintervals unless you handle the endpoint subintervals separately.',
     relations: [
       { kind: 'requires', target: '7/def-7.1' },
     ],

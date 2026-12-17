@@ -18,33 +18,33 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       '(a) Find all positive integers $n$ such that $n^4 + 4$ is prime. (b) Prove that there do not exist primes $p$ and $q$ satisfying $p - 4 = q^4$.',
     keyIdea:
-      'Recognize $n^4 + 4 = n^4 + 4\\cdot 1^4$ as Sophie Germain\'s identity (Theorem 2.15(3)) and force the smaller quadratic factor $(n-1)^2 + 1$ to equal $1$.',
+      'A quartic of the form $n^4 + 4$ has the exact shape $a^4 + 4b^4$ (with $a = n, b = 1$), which points straight to Sophie Germain\'s identity (Thm 2.15(3)). Once factored into two positive integers, primality forces the smaller factor to equal $1$.',
     steps: [
       {
-        label: '1. Apply Sophie Germain to n⁴ + 4',
+        label: '1. Factor n⁴ + 4 via Sophie Germain',
         math: ['n^4 + 4 = (n^2 - 2n + 2)(n^2 + 2n + 2) = \\bigl((n - 1)^2 + 1\\bigr)\\bigl((n + 1)^2 + 1\\bigr)'],
-        note: 'Apply Theorem 2.15(3) with $a = n$ and $b = 1$: both factors are positive integers for all $n \\in \\mathbb{Z}_{>0}$, and $(n+1)^2 + 1 \\ge 5 > 1$.',
+        note: 'Applying Theorem 2.15(3) with $a = n$ and $b = 1$ writes $n^4 + 4$ as $((n - 1)^2 + 1)((n + 1)^2 + 1)$. Both factors are positive integers for all $n \\in \\mathbb{Z}_{>0}$, and $(n + 1)^2 + 1 \\ge 5 > 1$.',
         isKeyManipulation: true,
         tag: 'sg217-fact',
         chips: [{ text: '$((n-1)^2+1)((n+1)^2+1)$', tone: 'gold', tag: 'sg217-fact' }],
       },
       {
-        label: '2. Force Smaller Factor to Equal 1',
+        label: '2. Force the smaller factor to equal 1',
         math: ['(n - 1)^2 + 1 = 1 \\iff (n - 1)^2 = 0 \\iff n = 1 \\quad (1^4 + 4 = 5 \\text{ is prime})'],
-        note: 'For every $n \\ge 2$, $(n-1)^2 + 1 \\ge 2$, making $n^4 + 4$ a product of two integers $> 1$ and hence composite. Thus $n = 1$ is unique.',
+        note: 'If $n \\ge 2$, then $(n - 1)^2 + 1 \\ge 2$ as well, so $n^4 + 4$ is a product of two integers strictly greater than $1$ and is composite. Thus primality requires $(n - 1)^2 + 1 = 1$, which gives $n = 1$ (and $1^4 + 4 = 5$ is prime).',
         tag: 'sg217-n1',
         chips: [{ text: '$n = 1 \\implies p = 5$', tone: 'blue', tag: 'sg217-n1' }],
       },
       {
-        label: '3. Part (b): Rule Out p - 4 = q⁴ for Primes',
+        label: '3. Part (b): rule out p - 4 = q⁴ for primes',
         math: ['p - 4 = q^4 \\implies p = q^4 + 4 \\quad (q \\text{ prime} \\implies q \\ge 2 \\implies p \\text{ composite})'],
-        note: 'Since every prime $q$ satisfies $q \\ge 2$, part (a) forces $q^4 + 4$ to be composite, contradicting primality of $p$.',
+        note: 'Rewriting the equation as $p = q^4 + 4$, note that any prime $q$ satisfies $q \\ge 2$. By part (a), $q^4 + 4$ is composite for every $q \\ge 2$, contradicting the assumption that $p$ is prime.',
         tag: 'sg217-b',
         chips: [{ text: '$q \\ge 2 \\implies q^4 + 4 \\text{ composite}$', tone: 'green', tag: 'sg217-b' }],
       },
     ],
     takeaway:
-      'Whenever a quartic has the form $A^4 + 4B^4$ (including $n^4 + 4$ or $4^m + m^4$ for odd $m$), deploy Sophie Germain\'s factorization $\\bigl((A-B)^2 + B^2\\bigr)\\bigl((A+B)^2 + B^2\\bigr)$ instantly and test when the smaller factor can hit $1$.',
+      'Whenever an expression has the shape $A^4 + 4B^4$ (such as $n^4 + 4$ or $4^m + m^4$ for odd $m$), Sophie Germain\'s factorization reduces primality to checking when the smaller factor can equal $1$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.15' },
     ],
@@ -63,50 +63,50 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       '(a) Prove that $n^5 + n^4 + 1$ is composite for every integer $n > 1$. (b) Factor $27{,}000{,}001$ completely into primes.',
     keyIdea:
-      'In (a), insert and subtract $n^3$ to pull out $n^2 + n + 1$; in (b), factor $300^3 + 1$ and exploit $300 = 3\\cdot 10^2$ to rewrite $x^2 - x + 1$ as a difference of squares.',
+      'In (a), testing small values ($n = 2 \\mapsto 49 = 7 \\cdot 7$, $n = 3 \\mapsto 325 = 13 \\cdot 25$) suggests $n^2 + n + 1$ as a polynomial factor; equivalently, checking a cube root of unity $\\omega$ gives $\\omega^5 + \\omega^4 + 1 = \\omega^2 + \\omega + 1 = 0$. In (b), noticing $27{,}000{,}001 = 300^3 + 1$ starts with sum of cubes, and $300 = 3 \\cdot 10^2$ puts $x^2 - x + 1$ into difference-of-squares form.',
     steps: [
       {
-        label: '1. Part (a): Insert ±n³ to Pull Out n² + n + 1',
+        label: '1. Part (a): factor out n² + n + 1',
         math: [
           'n^5 + n^4 + 1 = (n^5 + n^4 + n^3) - (n^3 - 1) = n^3(n^2 + n + 1) - (n - 1)(n^2 + n + 1)',
           '= (n^2 + n + 1)(n^3 - n + 1)',
         ],
-        note: 'For every $n \\ge 2$, $n^2 + n + 1 \\ge 7 > 1$ and $n^3 - n + 1 = n(n^2 - 1) + 1 \\ge 7 > 1$, so $n^5 + n^4 + 1$ is composite.',
+        note: 'Adding and subtracting $n^3$ pairs $n^5 + n^4 + n^3 = n^3(n^2 + n + 1)$ with $-(n^3 - 1) = -(n - 1)(n^2 + n + 1)$, yielding $(n^2 + n + 1)(n^3 - n + 1)$. For $n \\ge 2$, both factors are at least $7$, so $n^5 + n^4 + 1$ is composite.',
         isKeyManipulation: true,
         tag: 'cyc-a',
         chips: [{ text: '$(n^2+n+1)(n^3-n+1)$', tone: 'gold', tag: 'cyc-a' }],
       },
       {
-        label: '2. Part (b): Sum of Cubes on 300³ + 1',
+        label: '2. Part (b): apply sum of cubes to 300³ + 1',
         math: ['27{,}000{,}001 = 300^3 + 1 = (300 + 1)(300^2 - 300 + 1) = 301 \\cdot 89{,}701', '301 = 7 \\cdot 43'],
-        note: 'Apply Theorem 2.15(2) with $n = 3$; both $7$ and $43$ are prime ($\\lfloor \\sqrt{43} \\rfloor = 6$ and $2, 3, 5 \\nmid 43$).',
+        note: 'Recognizing $27{,}000{,}001 = 300^3 + 1$ and applying Theorem 2.15(2) gives $301 \\cdot 89{,}701$. Factoring $301 = 7 \\cdot 43$ leaves two primes, since $\\lfloor\\sqrt{43}\\rfloor = 6$ and $2, 3, 5 \\nmid 43$.',
         tag: 'cyc-cube',
         chips: [{ text: '$300^3 + 1 = 301 \\cdot 89701$', tone: 'blue', tag: 'cyc-cube' }],
       },
       {
-        label: '3. Aurifeuillean Difference of Squares on x = 3t²',
+        label: '3. Aurifeuillean difference of squares on x = 3t²',
         math: [
           'x = 3t^2 \\implies x^2 - x + 1 = (x + 1)^2 - 3x = (3t^2 + 1)^2 - (3t)^2',
           't = 10:\\quad 89{,}701 = 301^2 - 30^2 = (301 - 30)(301 + 30) = 271 \\cdot 331',
         ],
-        note: 'Completing the square with $+3x - 3x$ exposes $(3t)^2$ whenever $x = 3t^2$, splitting $89{,}701$ instantly into $271 \\cdot 331$.',
+        note: 'Because $x = 300 = 3 \\cdot 10^2$ has the form $3t^2$, completing the square gives $x^2 - x + 1 = (x + 1)^2 - 3x = (3t^2 + 1)^2 - (3t)^2$. Setting $t = 10$ splits $89{,}701 = 301^2 - 30^2 = 271 \\cdot 331$.',
         isKeyManipulation: true,
         tag: 'cyc-auri',
         chips: [{ text: '$89701 = 301^2 - 30^2 = 271\\cdot 331$', tone: 'gold', tag: 'cyc-auri' }],
       },
       {
-        label: '4. Certify Primality of 271 and 331 via √n Bound',
+        label: '4. Certify primality of 271 and 331',
         math: [
           '\\lfloor\\sqrt{271}\\rfloor = 16,\\; \\lfloor\\sqrt{331}\\rfloor = 18 \\implies \\text{check } p \\in \\{2,3,5,7,11,13,17\\}',
           '27{,}000{,}001 = 7 \\cdot 43 \\cdot 271 \\cdot 331',
         ],
-        note: 'Explicit divisions ($271 = 7\\cdot 38+5 = 11\\cdot 24+7 = 13\\cdot 20+11 = 17\\cdot 15+16$ and $331 = 7\\cdot 47+2 = 11\\cdot 30+1 = 13\\cdot 25+6 = 17\\cdot 19+8$) certify both are prime.',
+        note: 'Since $\\lfloor\\sqrt{271}\\rfloor = 16$ and $\\lfloor\\sqrt{331}\\rfloor = 18$, Theorem 2.4 requires checking primes up to $17$. Direct division ($271 = 7\\cdot 38+5 = 11\\cdot 24+7 = 13\\cdot 20+11 = 17\\cdot 15+16$ and $331 = 7\\cdot 47+2 = 11\\cdot 30+1 = 13\\cdot 25+6 = 17\\cdot 19+8$) confirms both are prime.',
         tag: 'cyc-done',
         chips: [{ text: '$7 \\cdot 43 \\cdot 271 \\cdot 331$', tone: 'green', tag: 'cyc-done' }],
       },
     ],
     takeaway:
-      'Two signature polynomial factorizations to recognize on sight: (1) $n^{3a+2} + n^{3b+1} + 1$ is always divisible by $n^2 + n + 1$; (2) whenever $x = 3t^2$, $x^2 - x + 1 = (x+1)^2 - (3t)^2$ splits by difference of squares (the Aurifeuillean factorization of $3^3 t^6 + 1$).',
+      'Two algebraic patterns worth keeping in mind: $n^{3a+2} + n^{3b+1} + 1$ is always divisible by $n^2 + n + 1$, and whenever $x = 3t^2$, the quadratic $x^2 - x + 1 = (x + 1)^2 - (3t)^2$ factors as a difference of squares.',
     relations: [
       { kind: 'requires', target: '2/thm-2.15' },
       { kind: 'requires', target: '2/thm-2.4' },
@@ -126,61 +126,61 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       'Prove that if $m, n \\in \\mathbb{Z}_{>0}$ satisfy $\\operatorname{lcm}(m, n) + \\gcd(m, n) = m + n$, then one of $m, n$ divides the other (and conversely, every such pair satisfies the equation).',
     keyIdea:
-      'Normalize $m = dx,\\; n = dy$ with $d = \\gcd(m,n)$ and $\\gcd(x,y) = 1$, then invoke SFFT (Thm 2.15(1)) to collapse $dxy + d = dx + dy$ into $(x-1)(y-1) = 0$.',
+      'Whenever an equation mixes $\\gcd(m, n)$, $\\operatorname{lcm}(m, n)$, and linear terms $m + n$, the standard opening move is to write $m = dx$ and $n = dy$ with $d = \\gcd(m, n)$ and $\\gcd(x, y) = 1$, which removes both $\\gcd$ and $\\operatorname{lcm}$ and leaves a bilinear equation in $x, y$.',
     steps: [
       {
         label: '1. Normalize by d = gcd(m, n)',
         math: ['d = \\gcd(m, n), \\quad m = dx,\\; n = dy \\;(\\gcd(x, y) = 1), \\quad \\operatorname{lcm}(m, n) = dxy'],
-        note: 'Factoring out $d = \\gcd(m, n)$ leaves coprime pieces $x = m/d$ and $y = n/d$, so $\\operatorname{lcm}(m, n) = mn/d = dxy$, turning the mix of $\\gcd$ and $\\operatorname{lcm}$ into clean polynomial variables.',
+        note: 'Factoring out $d = \\gcd(m, n)$ yields $m = dx$ and $n = dy$ with $\\gcd(x, y) = 1$, so $\\operatorname{lcm}(m, n) = mn/d = dxy$. Substituting these into the equation converts it into a polynomial relation in $d, x, y$.',
         tag: 'r95-norm',
         chips: [{ text: '$\\operatorname{lcm} = dxy$', tone: 'blue', tag: 'r95-norm' }],
       },
       {
-        label: '2. Cancel d > 0 and Factor by SFFT',
+        label: '2. Cancel d > 0 and factor by SFFT',
         math: ['dxy + d = dx + dy \\iff xy - x - y = -1 \\iff (x - 1)(y - 1) = 0'],
-        note: 'Because $d > 0$, dividing both sides by $d$ is completely reversible; adding $1$ to both sides (Simon\'s trick) turns $xy - x - y = -1$ into the exact product $(x - 1)(y - 1) = 0$!',
+        note: 'Because $d > 0$, dividing both sides of $dxy + d = dx + dy$ by $d$ is reversible. Rearranging to $xy - x - y + 1 = 0$ factors by Theorem 2.15(1) as $(x - 1)(y - 1) = 0$.',
         isKeyManipulation: true,
         tag: 'r95-sfft',
         chips: [{ text: '$(x - 1)(y - 1) = 0$', tone: 'gold', tag: 'r95-sfft' }],
       },
       {
-        label: '3. Conclude Bidirectional Divisibility',
+        label: '3. Conclude divisibility in both directions',
         math: ['x = 1 \\iff m = d \\mid n, \\qquad y = 1 \\iff n = d \\mid m'],
-        note: 'Because every implication is an equivalence, sufficiency holds simultaneously: whenever $m \\mid n$ or $n \\mid m$, $\\{\\gcd, \\operatorname{lcm}\\} = \\{m, n\\}$ and the sum equals $m + n$.',
+        note: 'Thus $x = 1$ (so $m = d \\mid n$) or $y = 1$ (so $n = d \\mid m$). Because every step is an equivalence, the converse also holds: if one of $m, n$ divides the other, then $\\{\\gcd, \\operatorname{lcm}\\} = \\{m, n\\}$ and the sum equals $m + n$.',
         tag: 'r95-done',
         chips: [{ text: '$m \\mid n \\text{ or } n \\mid m$', tone: 'green', tag: 'r95-done' }],
       },
     ],
     altSolutions: [
       {
-        title: 'Alt: Product-Fixed Identity via p-adic Bounds',
-        summary: 'Compares {g, L} and {m, n} directly using g ≤ min(m, n) and gL = mn',
+        title: 'Alt: Product-fixed inequality via gcd and lcm bounds',
+        summary: 'Compares {g, L} and {m, n} directly using g ≤ min(m, n) and gL = mn.',
         steps: [
           {
-            label: '1. Compare Exponents via Theorem 2.13(3)',
+            label: '1. Compare exponents via Theorem 2.13(3)',
             math: ['\\{v_p(g), v_p(L)\\} = \\{v_p(m), v_p(n)\\} \\implies g \\le \\min(m, n),\\; L \\ge \\max(m, n)'],
-            note: 'Write $g = \\gcd(m,n)$ and $L = \\operatorname{lcm}(m,n)$; Theorem 2.13(4) gives $gL = mn$.',
+            note: 'Write $g = \\gcd(m, n)$ and $L = \\operatorname{lcm}(m, n)$. At every prime $p$, $\\{v_p(g), v_p(L)\\} = \\{v_p(m), v_p(n)\\}$, so $g \\le \\min(m, n)$, $L \\ge \\max(m, n)$, and $gL = mn$ by Theorem 2.13(4).',
             tag: 'r95-alt1',
           },
           {
-            label: '2. Nonnegative Difference Identity',
+            label: '2. Factor the nonnegative difference (L + g) - (m + n)',
             math: ['(L + g) - (m + n) = \\frac{mn}{g} + g - m - n = \\frac{(m - g)(n - g)}{g} \\ge 0'],
-            note: 'Since $m \\ge g$ and $n \\ge g$, equality holds iff $g = m$ (so $v_p(m) \\le v_p(n)$ for all $p$, i.e., $m \\mid n$) or $g = n$ (i.e., $n \\mid m$).',
+            note: 'Substituting $L = mn/g$ gives $(L + g) - (m + n) = (m - g)(n - g)/g \\ge 0$. Since $m \\ge g$ and $n \\ge g$, equality holds iff $g = m$ (meaning $m \\mid n$) or $g = n$ (meaning $n \\mid m$).',
             isKeyManipulation: true,
             tag: 'r95-alt2',
             chips: [{ text: '$\\frac{(m-g)(n-g)}{g} \\ge 0$', tone: 'gold', tag: 'r95-alt2' }],
           },
           {
-            label: '3. Interpret the Invariant',
+            label: '3. Interpret the equality condition',
             math: ['L + g = m + n \\iff \\{g, L\\} = \\{m, n\\} \\iff m \\mid n \\text{ or } n \\mid m'],
-            note: 'Among all positive pairs with fixed product $mn$, the wider pair $\\{g, L\\}$ strictly exceeds $m + n$ unless one divides the other.',
+            note: 'Among positive pairs with fixed product $mn$, the pair $\\{g, L\\}$ lies weakly outside $\\{m, n\\}$ and therefore has strictly larger sum unless $\\{g, L\\} = \\{m, n\\}$, i.e., one divides the other.',
             tag: 'r95-alt3',
           },
         ],
       },
     ],
     takeaway:
-      'Compare with Worked Example 1.23: Chapter 1\'s direct $(m-d)(n-d) = 0$ equivalence and Chapter 2\'s normalized SFFT / $p$-adic bounds both reveal the same invariant; among pairs with fixed product $mn$, $L + g$ strictly exceeds $m + n$ unless $\\{g, L\\} = \\{m, n\\}$.',
+      'Factoring out $d = \\gcd(m, n)$ reduces mixed $\\gcd$–$\\operatorname{lcm}$ equations to coprime variables; as in Worked Example 1.23, the underlying reason here is that $L + g \\ge m + n$ with equality iff one divides the other.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
       { kind: 'requires', target: '2/thm-2.15' },
@@ -200,46 +200,46 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       'Find the number of ordered triples $(a, b, c)$ of positive integers such that $\\operatorname{lcm}(a, b) = 1000$, $\\operatorname{lcm}(b, c) = 2000$, and $\\operatorname{lcm}(c, a) = 2000$.',
     keyIdea:
-      'Factor $1000 = 2^3 5^3$ and $2000 = 2^4 5^3$: by Theorem 2.13(3), the pairwise $\\max$ constraints decouple completely into independent exponent-counting problems at $p = 2$ and $p = 5$.',
+      'Because the constraints are purely about $\\operatorname{lcm}$ and $1000 = 2^3 5^3$, $2000 = 2^4 5^3$ only involve the primes $2$ and $5$, Theorem 2.13 lets us separate the count completely into an exponent problem at $p = 2$ and an independent exponent problem at $p = 5$.',
     steps: [
       {
-        label: '1. Restrict Prime Support to {2, 5}',
+        label: '1. Restrict prime support to {2, 5}',
         math: ['1000 = 2^3 \\cdot 5^3,\\quad 2000 = 2^4 \\cdot 5^3 \\implies a = 2^{x_1} 5^{y_1},\\; b = 2^{x_2} 5^{y_2},\\; c = 2^{x_3} 5^{y_3}'],
-        note: 'For any prime $p \\notin \\{2, 5\\}$, $v_p(\\operatorname{lcm}(a,b)) = v_p(\\operatorname{lcm}(b,c)) = 0$ forces $v_p(a) = v_p(b) = v_p(c) = 0$.',
+        note: 'For any prime $p \\notin \\{2, 5\\}$, we have $v_p(\\operatorname{lcm}(a, b)) = v_p(\\operatorname{lcm}(b, c)) = 0$, which forces $v_p(a) = v_p(b) = v_p(c) = 0$. Hence $a, b, c$ can only have prime factors $2$ and $5$.',
         tag: 'a87-supp',
         chips: [{ text: '$p \\in \\{2, 5\\}$ only', tone: 'blue', tag: 'a87-supp' }],
       },
       {
-        label: '2. Count Valid 2-adic Exponent Triples (x₁, x₂, x₃)',
+        label: '2. Count valid 2-adic exponent triples (x₁, x₂, x₃)',
         math: [
           '\\max(x_1, x_2) = 3, \\qquad \\max(x_2, x_3) = 4, \\qquad \\max(x_3, x_1) = 4',
           'x_1, x_2 \\le 3 \\implies x_3 = 4 \\implies \\#\\{(x_1,x_2) : \\max(x_1,x_2)=3\\} = 4^2 - 3^2 = 7',
         ],
-        note: 'Pinning $x_3 = 4$ satisfies the last two equations automatically; choosing $(x_1, x_2) \\in \\{0,1,2,3\\}^2$ with $\\max = 3$ gives $4 + 3 = 7$ triples.',
+        note: 'From $\\max(x_1, x_2) = 3$, both $x_1, x_2 \\le 3$, so $\\max(x_2, x_3) = 4$ forces $x_3 = 4$ (which also satisfies $\\max(x_3, x_1) = 4$). The pair $(x_1, x_2) \\in \\{0, 1, 2, 3\\}^2$ with $\\max(x_1, x_2) = 3$ has $4^2 - 3^2 = 7$ valid choices.',
         isKeyManipulation: true,
         tag: 'a87-p2',
         chips: [{ text: '$p=2:\\; 4^2 - 3^2 = 7$', tone: 'gold', tag: 'a87-p2' }],
       },
       {
-        label: '3. Count Valid 5-adic Exponent Triples (y₁, y₂, y₃)',
+        label: '3. Count valid 5-adic exponent triples (y₁, y₂, y₃)',
         math: [
           '\\max(y_1, y_2) = \\max(y_2, y_3) = \\max(y_3, y_1) = 3',
           '\\text{All three } 3:\\; 1 \\text{ triple}; \\quad \\text{exactly two } 3:\\; \\binom{3}{2}\\cdot 3 = 9 \\implies 1 + 9 = 10',
         ],
-        note: 'At least two of $y_1, y_2, y_3 \\in \\{0,1,2,3\\}$ must equal $3$ (if two were $\\le 2$, their pairwise max would be $\\le 2$).',
+        note: 'For $\\max(y_1, y_2) = \\max(y_2, y_3) = \\max(y_3, y_1) = 3$, each $y_i$ lies in $\\{0, 1, 2, 3\\}$ and at least two of them must equal $3$ (if two were at most $2$, their maximum could not reach $3$). This gives $1$ triple with three $3$s and $\\binom{3}{2} \\cdot 3 = 9$ with two $3$s, for $10$ choices.',
         tag: 'a87-p5',
         chips: [{ text: '$p=5:\\; 1 + 3\\cdot 3 = 10$', tone: 'blue', tag: 'a87-p5' }],
       },
       {
-        label: '4. Multiply Across Independent Primes',
+        label: '4. Multiply across independent primes',
         math: ['\\text{Total ordered triples } (a, b, c) = 7 \\times 10 = 70'],
-        note: 'By Theorem 2.7, choices at $p = 2$ and $p = 5$ combine independently to yield $70$ ordered triples.',
+        note: 'By unique prime factorization (Thm 2.7), the exponent triples at $p = 2$ and $p = 5$ combine independently, giving $7 \\times 10 = 70$ ordered triples $(a, b, c)$.',
         tag: 'a87-ans',
         chips: [{ text: '$7 \\times 10 = 70$', tone: 'green', tag: 'a87-ans' }],
       },
     ],
     takeaway:
-      'Whenever a counting problem imposes simultaneous $\\gcd$, $\\operatorname{lcm}$, or product constraints on tuples $(a,b,c)$, decouple per prime $p$: pairwise $\\max = (e,e,e)$ gives $3e+1$ triples, while $(e_1, e_2, e_2)$ ($e_1 < e_2$) locks the third coordinate at $e_2$ and yields $(e_1+1)^2 - e_1^2 = 2e_1 + 1$ choices.',
+      'In counting problems with simultaneous $\\gcd$ or $\\operatorname{lcm}$ conditions, count the valid exponent tuples one prime at a time and multiply: pairwise maxima $(e, e, e)$ give $3e + 1$ triples, while $(e_1, e_2, e_2)$ with $e_1 < e_2$ fixes the third coordinate at $e_2$ and gives $2e_1 + 1$ choices.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
       { kind: 'requires', target: '2/thm-2.7' },
@@ -261,79 +261,79 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       'How many positive integer divisors of $n^2$ are strictly less than $n$ yet do not divide $n$, when $n = 2^{31} \\cdot 3^{19}$?',
     keyIdea:
-      'Pair every non-$n$ divisor $d$ of $n^2$ with $n^2/d$ to count all $\\dfrac{\\tau(n^2) - 1}{2}$ divisors of $n^2$ strictly below $n$, then subtract the $\\tau(n) - 1$ proper divisors of $n$.',
+      'Asking for divisors of $n^2$ that are less than $n$ is a classic clue to pair each divisor $d$ of $n^2$ with its complement $n^2/d$. Because $n$ is the exact geometric midpoint of every pair, half of the non-$n$ divisors of $n^2$ lie below $n$, and we can simply subtract the proper divisors of $n$.',
     steps: [
       {
-        label: '1. Map Divisors of n² onto the Exponent Grid',
+        label: '1. Count all divisors of n² on the exponent grid',
         math: [
           'n^2 = 2^{62} \\cdot 3^{38} \\implies \\tau(n^2) = (62 + 1)(38 + 1) = 63 \\cdot 39 = 2457',
           'd \\mid n^2 \\iff d = p^x q^y \\;\\text{ with }\\; 0 \\le x \\le 2a,\\; 0 \\le y \\le 2b',
         ],
-        note: 'Squaring $n = 2^{31}\\cdot 3^{19}$ doubles both prime exponents to $62$ and $38$, giving a $(2a+1)\\times(2b+1)$ lattice of $\\tau(n^2) = 2457$ divisors around the center point $d = n$.',
+        note: 'Squaring $n = 2^{31} \\cdot 3^{19}$ doubles both exponents to $n^2 = 2^{62} \\cdot 3^{38}$. By Theorem 2.13(5), the divisors of $n^2$ correspond to the $(2a + 1) \\times (2b + 1)$ grid with $a = 31, b = 19$, giving $\\tau(n^2) = 63 \\cdot 39 = 2457$ divisors.',
         tag: 'a95-tau',
         chips: [{ text: '$\\tau(n^2) = 2457$', tone: 'blue', tag: 'a95-tau' }],
       },
       {
-        label: '2. Involution d ↔ n²/d Counts Divisors < n',
+        label: '2. Pair d with n²/d to count divisors below n',
         math: ['d = \\frac{n^2}{d} \\iff d = n \\implies \\#\\{d \\mid n^2 : d < n\\} = \\frac{\\tau(n^2) - 1}{2} = \\frac{2457 - 1}{2} = 1228'],
-        note: 'The central reflection $(x, y) \\leftrightarrow (2a - x, 2b - y)$ corresponds to $d \\leftrightarrow n^2/d$ with unique fixed center $d = n$, splitting the remaining $\\tau(n^2)-1$ points equally across the diagonal line $d = n$.',
+        note: 'The pairing $d \\leftrightarrow n^2/d$ (or $(x, y) \\leftrightarrow (2a - x, 2b - y)$ on exponents) fixes only $d = n$. Every other pair has one element strictly less than $n$ and one strictly greater, so exactly $(\\tau(n^2) - 1)/2 = 1228$ divisors of $n^2$ are less than $n$.',
         isKeyManipulation: true,
         tag: 'a95-inv',
         chips: [{ text: '$(\\tau(n^2)-1)/2 = 1228$', tone: 'gold', tag: 'a95-inv' }],
       },
       {
-        label: '3. Subtract All Proper Divisors of n',
+        label: '3. Subtract the proper divisors of n',
         math: [
           '\\tau(n) = (31 + 1)(19 + 1) = 640 \\implies \\tau(n) - 1 = 639 \\text{ proper divisors of } n',
           '\\#\\{d \\mid n^2 : d < n,\\; d \\nmid n\\} = 1228 - 639 = 589',
         ],
-        note: 'Every proper divisor of $n$ fills the inner $[0, a]\\times[0, b]$ rectangle (minus $(a, b)$ itself), divides $n^2$, and satisfies $d < n$; removing those $639$ points leaves $589$ survivors.',
+        note: 'Every proper divisor of $n$ divides $n^2$ and is strictly less than $n$, corresponding to the subgrid $[0, a] \\times [0, b]$ minus $(a, b)$. There are $\\tau(n) - 1 = 32 \\cdot 20 - 1 = 639$ such divisors, leaving $1228 - 639 = 589$.',
         tag: 'a95-sub',
         chips: [{ text: '$1228 - 639 = 589$', tone: 'violet', tag: 'a95-sub' }],
       },
       {
-        label: '4. Reveal the Disjoint a × b Rectangle Product ab',
+        label: '4. Observe the general count ab',
         math: [
           '\\frac{(2a+1)(2b+1)-1}{2} - \\bigl((a+1)(b+1)-1\\bigr) = ab = 31 \\cdot 19 = 589',
         ],
-        note: 'Removing the $d \\mid n$ box leaves two reflected $a\\times b$ wing rectangles $\\mathcal{A}$ and $\\mathcal{B}$ swapped bijectively by $d \\leftrightarrow n^2/d$, so exact half below the line $d = n$ is ALWAYS $ab = 31 \\cdot 19 = 589$.',
+        note: 'Expanding the difference algebraically simplifies to $((2a+1)(2b+1) - 1)/2 - ((a+1)(b+1) - 1) = ab = 31 \\cdot 19 = 589$. Geometrically, removing the divisors of $n$ leaves two $a \\times b$ rectangles swapped by $d \\leftrightarrow n^2/d$, so half of their $2ab$ points lie below $n$.',
         tag: 'a95-done',
         chips: [{ text: 'Exact count $= ab = 589$', tone: 'green', tag: 'a95-done' }],
       },
     ],
     altSolutions: [
       {
-        title: 'Alt: Direct Product Formula via Exponent Rectangles',
-        summary: 'Partitions non-divisors of n into two disjoint a × b exponent rectangles mapped by involution',
+        title: 'Alt: Direct count via reflected exponent rectangles',
+        summary: 'Partitions the candidate divisors into two disjoint a × b exponent rectangles paired bijectively by d ↔ n²/d.',
         steps: [
           {
-            label: '1. Exponent Grid for d | n² with d ∤ n',
+            label: '1. Locate non-divisors of n in the exponent grid',
             math: ['n = p^a q^b,\\; d = p^x q^y \\; (0 \\le x \\le 2a,\\; 0 \\le y \\le 2b),\\quad d \\nmid n \\iff x > a \\text{ or } y > b'],
-            note: 'Whenever $(x > a \\text{ and } y \\ge b)$ or $(x \\ge a \\text{ and } y > b)$, we automatically have $d > p^a q^b = n$, contributing $0$ solutions below $n$.',
+            note: 'Write $n = p^a q^b$ and $d = p^x q^y$ with $0 \\le x \\le 2a$ and $0 \\le y \\le 2b$. A divisor fails to divide $n$ iff $x > a$ or $y > b$, and whenever $x \\ge a$ and $y \\ge b$ (not both equal), we automatically have $d > n$, giving no solutions below $n$.',
             tag: 'a95-alt1',
           },
           {
-            label: '2. Two Disjoint a × b Rectangles',
+            label: '2. Identify the two disjoint a × b rectangles',
             math: [
               '\\mathcal{A} = \\{(x,y) : a+1 \\le x \\le 2a,\\; 0 \\le y \\le b-1\\}',
               '\\mathcal{B} = \\{(x,y) : 0 \\le x \\le a-1,\\; b+1 \\le y \\le 2b\\}',
             ],
-            note: 'Together $\\mathcal{A}$ and $\\mathcal{B}$ comprise $ab + ab = 2ab$ divisors.',
+            note: 'The only remaining non-divisors of $n$ that can lie below $n$ sit in the two disjoint rectangles $\\mathcal{A} = [a+1, 2a] \\times [0, b-1]$ and $\\mathcal{B} = [0, a-1] \\times [b+1, 2b]$, which together contain $ab + ab = 2ab$ divisors.',
             isKeyManipulation: true,
             tag: 'a95-alt2',
             chips: [{ text: '$|\\mathcal{A}| = |\\mathcal{B}| = ab$', tone: 'gold', tag: 'a95-alt2' }],
           },
           {
-            label: '3. Involution Pairs A Bijectively onto B',
+            label: '3. Pair A and B by the involution d ↔ n²/d',
             math: ['(x, y) \\mapsto (2a - x,\\, 2b - y) \\text{ pairs } \\mathcal{A} \\leftrightarrow \\mathcal{B} \\implies ab = 31 \\cdot 19 = 589'],
-            note: 'Each pair $\\{d, n^2/d\\}$ places exactly one element strictly below $n$ and one strictly above $n$, giving $ab = 589$ directly.',
+            note: 'The map $(x, y) \\mapsto (2a - x, 2b - y)$ sends $\\mathcal{A}$ bijectively onto $\\mathcal{B}$ and corresponds to $d \\mapsto n^2/d$. Each pair $\\{d, n^2/d\\}$ contributes one element strictly below $n$ and one strictly above $n$, yielding $ab = 31 \\cdot 19 = 589$.',
             tag: 'a95-alt3',
           },
         ],
       },
     ],
     takeaway:
-      'Whenever a divisor problem compares divisors of $n^2$ against the midpoint $n$, deploy the involution $d \\leftrightarrow n^2/d$ immediately: it splits all $\\tau(n^2) - 1$ non-$n$ divisors symmetrically into $\\frac{1}{2}(\\tau(n^2)-1)$ below and above $n$ (collapsing to $ab$ for $n = p^a q^b$).',
+      'For any question comparing divisors of $n^2$ to the threshold $n$, pairing $d$ with $n^2/d$ splits all non-$n$ divisors symmetrically into $(\\tau(n^2) - 1)/2$ below $n$ and above $n$, collapsing to $ab$ when $n = p^a q^b$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
     ],
@@ -352,26 +352,26 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       '(a) Show that if $k, a \\in \\mathbb{Z}_{>0}$ satisfy $\\sqrt[k]{a} \\in \\mathbb{Q}$, then $\\sqrt[k]{a} \\in \\mathbb{Z}$. (b) Prove that $\\log_6 15$ is irrational.',
     keyIdea:
-      'Clear denominators or logarithms to reach an integer power identity ($r^k = a s^k$ or $6^m = 15^n$), then invoke Theorem 2.16 or compare $p$-adic valuations directly.',
+      'Both parts ask for irrationality of a root or a logarithm. The natural first step is to assume the quantity is rational and eliminate the radical or logarithm to reach a pure integer power equation ($r^k = a s^k$ or $6^m = 15^n$), where unique prime factorization applies.',
     steps: [
       {
-        label: '1. Part (a): Rational k-th Root Must Be an Integer',
+        label: '1. Part (a): rational k-th root must be an integer',
         math: ['k = 1:\\; \\sqrt[1]{a} = a \\in \\mathbb{Z}; \\qquad k \\ge 2:\\; \\sqrt[k]{a} \\in \\mathbb{Q} \\xrightarrow{\\text{Thm 2.16(1)}} \\forall p,\\; k \\mid v_p(a)'],
-        note: 'Setting $m = \\prod_p p^{v_p(a)/k} \\in \\mathbb{Z}_{>0}$ yields $\\sqrt[k]{a} = m \\in \\mathbb{Z}$.',
+        note: 'For $k = 1$, $\\sqrt[1]{a} = a \\in \\mathbb{Z}$ directly. For $k \\ge 2$, Theorem 2.16(1) shows that $\\sqrt[k]{a} \\in \\mathbb{Q}$ implies $k \\mid v_p(a)$ for every prime $p$, so $m = \\prod_p p^{v_p(a)/k}$ is a positive integer with $\\sqrt[k]{a} = m$.',
         tag: 'we222-a',
         chips: [{ text: '$\\sqrt[k]{a} \\in \\mathbb{Q} \\implies \\sqrt[k]{a} \\in \\mathbb{Z}$', tone: 'blue', tag: 'we222-a' }],
       },
       {
-        label: '2. Part (b): Exponentiate log₆ 15 = m/n',
+        label: '2. Part (b): exponentiate log₆ 15 = m/n',
         math: ['\\log_6 15 = \\frac{m}{n} \\; (m, n \\in \\mathbb{Z}_{>0}) \\implies 6^{m/n} = 15 \\implies 6^m = 15^n'],
-        note: 'Because $15 > 1$ and $6 > 1$, $\\log_6 15 > 0$, so any rational representation uses positive integers $m, n$.',
+        note: 'Because $15 > 1$ and $6 > 1$, we have $\\log_6 15 > 0$, so assuming $\\log_6 15 \\in \\mathbb{Q}$ lets us write $\\log_6 15 = m/n$ with $m, n \\in \\mathbb{Z}_{>0}$. Exponentiating gives $6^{m/n} = 15$, and raising to the $n$-th power yields $6^m = 15^n$.',
         tag: 'we222-exp',
         chips: [{ text: '$6^m = 15^n$', tone: 'blue', tag: 'we222-exp' }],
       },
       {
-        label: '3. Pinpoint Missing Prime via v₂ (or v₅)',
+        label: '3. Compare 2-adic (or 5-adic) valuations',
         math: ['2^m \\cdot 3^m = 3^n \\cdot 5^n \\implies v_2(\\text{LHS}) = m \\ge 1 \\neq 0 = v_2(\\text{RHS})'],
-        note: 'Comparing $2$-adic valuations via Theorem 2.13(1) contradicts FTA (Theorem 2.7); similarly $v_5$ gives $0 = n \\ge 1$. Hence $\\log_6 15 \\notin \\mathbb{Q}$.',
+        note: 'Factoring $6^m = 15^n$ as $2^m \\cdot 3^m = 3^n \\cdot 5^n$ and taking $v_2$ on both sides via Theorem 2.13(1) gives $m = 0$, contradicting $m \\ge 1$ (similarly $v_5$ gives $0 = n \\ge 1$). Hence $\\log_6 15$ is irrational.',
         isKeyManipulation: true,
         tag: 'we222-vp',
         chips: [{ text: '$v_2:\\; m \\ge 1 \\neq 0$', tone: 'gold', tag: 'we222-vp' }],
@@ -379,19 +379,19 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     altSolutions: [
       {
-        title: 'Alt (Part a): Self-Contained Lowest-Terms Proof',
-        summary: 'Uses Euclid\'s Lemma directly on r^k = a s^k with gcd(r, s) = 1',
+        title: 'Alt (Part a): Lowest-terms proof via Euclid\'s Lemma',
+        summary: 'Applies Euclid\'s Lemma directly to r^k = a s^k with gcd(r, s) = 1 without invoking valuations.',
         steps: [
           {
-            label: '1. Write in Lowest Terms',
+            label: '1. Write the fraction in lowest terms',
             math: ['\\sqrt[k]{a} = \\frac{r}{s} \\; (r, s \\in \\mathbb{Z}_{>0},\\; \\gcd(r, s) = 1) \\implies r^k = a s^k'],
-            note: 'Assume for contradiction that the reduced denominator satisfies $s > 1$; by Fundamental Existence (Theorem 2.4), $s$ must have at least one prime divisor $p$.',
+            note: 'Write $\\sqrt[k]{a} = r/s$ with $r, s \\in \\mathbb{Z}_{>0}$ and $\\gcd(r, s) = 1$, so $r^k = a s^k$. Suppose for contradiction that $s > 1$; by Theorem 2.4, $s$ has at least one prime divisor $p$.',
             tag: 'we222-alt1',
           },
           {
-            label: '2. Euclid\'s Lemma Contradicts Coprimality',
+            label: '2. Contradict coprimality via Euclid\'s Lemma',
             math: ['p \\mid s \\implies p \\mid a s^k = r^k \\xrightarrow{\\text{Lem 2.6}} p \\mid r \\implies p \\mid \\gcd(r, s) = 1'],
-            note: 'Since $p$ divides both $r$ and $s$, it divides $\\gcd(r, s) = 1$, which is impossible; therefore $s = 1$, forcing $\\sqrt[k]{a} = r$ to be an integer.',
+            note: 'Since $p \\mid s$, we get $p \\mid a s^k = r^k$, and repeated application of Lemma 2.6 forces $p \\mid r$. Thus $p$ divides $\\gcd(r, s) = 1$, a contradiction; hence $s = 1$ and $\\sqrt[k]{a} = r \\in \\mathbb{Z}$.',
             isKeyManipulation: true,
             tag: 'we222-alt2',
             chips: [{ text: '$s = 1 \\implies \\sqrt[k]{a} = r \\in \\mathbb{Z}$', tone: 'green', tag: 'we222-alt2' }],
@@ -400,7 +400,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Two clean reflexes for irrationality: (1) any rational $k$-th root of an integer is itself an integer (equivalently, any rational root of a monic integer polynomial is an integer); (2) to prove $\\log_b a \\notin \\mathbb{Q}$, exponentiate to $b^m = a^n$ and pinpoint a missing prime or non-proportional exponents.',
+      'Two standard moves for irrationality: any rational $k$-th root of an integer is already an integer, and clearing $\\log_b a = m/n$ to $b^m = a^n$ lets FTA rule out rationality whenever prime supports differ or exponent vectors are not proportional.',
     relations: [
       { kind: 'requires', target: '2/lem-2.6' },
       { kind: 'requires', target: '2/thm-2.16' },
@@ -421,39 +421,39 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       'Prove that for any positive integers $m$ and $n$, the sum $S = \\dfrac{1}{m} + \\dfrac{1}{m+1} + \\cdots + \\dfrac{1}{m+n}$ is not an integer.',
     keyIdea:
-      'With Theorem 2.13 in hand, let $L = \\operatorname{lcm}(m, \\dots, m+n)$: $v_2(L) = r = \\max_{m \\le k \\le m+n} v_2(k) \\ge 1$ is attained at a UNIQUE $a \\in [m, m+n]$, making $LS$ an odd integer while $2 \\mid L$.',
+      'When proving a sum of reciprocals is not an integer, clearing denominators by $L = \\operatorname{lcm}(m, \\dots, m + n)$ turns the claim into a divisibility question about a single prime. The prime $2$ is the natural choice because in any interval of at least two consecutive integers, the highest power of $2$ dividing a term occurs uniquely.',
     steps: [
       {
-        label: '1. Uniqueness of Maximal 2-adic Valuation in [m, m+n]',
+        label: '1. Uniqueness of maximal 2-adic valuation in [m, m + n]',
         math: [
           'r := \\max\\{v_2(k) : m \\le k \\le m + n\\} \\ge 1',
           'a = 2^r u < b = 2^r v \\; (u, v \\text{ odd}) \\implies c := 2^r(u + 1) \\in (a, b),\\; v_2(c) \\ge r + 1',
         ],
-        note: 'Since $n \\ge 1$, $[m, m+n]$ contains an even number, so $r \\ge 1$. If two elements $a < b$ achieved $v_2 = r$, then $u + 1$ is even and $c = 2^r(u+1) \\in [m, m+n]$ contradicts maximality of $r$.',
+        note: 'Since $n \\ge 1$, the interval $[m, m + n]$ contains at least one even integer, so $r = \\max_{m \\le k \\le m+n} v_2(k) \\ge 1$. If two terms $a = 2^r u < b = 2^r v$ (with $u, v$ odd) both attained $v_2 = r$, then $u + 1$ is even and $c = 2^r(u + 1) \\in (a, b) \\subset [m, m + n]$ would satisfy $v_2(c) \\ge r + 1$, contradicting the maximality of $r$.',
         isKeyManipulation: true,
         tag: 'harm2-uniq',
         chips: [{ text: 'Unique $a$ with $v_2(a) = r$', tone: 'gold', tag: 'harm2-uniq' }],
       },
       {
-        label: '2. Multiply S by L = lcm(m, …, m+n)',
+        label: '2. Clear denominators with L = lcm(m, …, m + n)',
         math: ['L = \\operatorname{lcm}(m, m+1, \\dots, m+n) \\implies v_2(L) = r \\ge 1', 'LS = \\frac{L}{a} + \\sum_{\\substack{k=m \\\\ k \\neq a}}^{m+n} \\frac{L}{k}'],
-        note: 'Extending Theorem 2.13(3) inductively gives $v_2(L) = \\max v_2(k) = r \\ge 1$, and every term $L/k$ is an integer.',
+        note: 'Let $L = \\operatorname{lcm}(m, m + 1, \\dots, m + n)$. Applying Theorem 2.13(3) inductively gives $v_2(L) = \\max_{m \\le k \\le m+n} v_2(k) = r \\ge 1$, and multiplying $S$ by $L$ writes $LS$ as a sum of integers $L/k$.',
         tag: 'harm2-lcm',
         chips: [{ text: '$v_2(L) = r \\ge 1$', tone: 'blue', tag: 'harm2-lcm' }],
       },
       {
-        label: '3. Parity Clash Kills S ∈ Z',
+        label: '3. Parity contradiction',
         math: [
           'v_2(L/a) = r - r = 0 \\;(\\text{odd}), \\qquad \\forall k \\neq a:\\; v_2(L/k) = r - v_2(k) \\ge 1 \\;(\\text{even})',
           'LS \\text{ is odd}, \\quad \\text{yet } S \\in \\mathbb{Z} \\text{ and } 2 \\mid 2^r \\mid L \\implies LS \\text{ even } (\\text{contradiction})',
         ],
-        note: 'Adding one odd integer to a sum of even integers gives an odd integer $LS$, contradicting $2 \\mid L \\mid LS$ if $S \\in \\mathbb{Z}$.',
+        note: 'For the unique index $a$ with $v_2(a) = r$, we have $v_2(L/a) = r - r = 0$, so $L/a$ is odd. For every $k \\neq a$, $v_2(k) \\le r - 1$ implies $v_2(L/k) \\ge 1$, so $L/k$ is even; thus $LS$ is odd, contradicting $2 \\mid 2^r \\mid L \\mid LS$ if $S \\in \\mathbb{Z}$.',
         tag: 'harm2-odd',
         chips: [{ text: '$LS = \\text{odd} + \\text{even} \\implies S \\notin \\mathbb{Z}$', tone: 'green', tag: 'harm2-odd' }],
       },
     ],
     takeaway:
-      'Notice how Theorem 2.13 compresses the Chapter 1 proof of Problem L3.4: multiplying directly by $L = \\operatorname{lcm}(m, \\dots, m+n)$ forces $v_2(L/a) = 0$ (odd) and $v_2(L/k) \\ge 1$ (even) for all $k \\neq a$, yielding a contradiction in three lines.',
+      'Compare with Problem L3.4 in Chapter 1: using Theorem 2.13 to track $v_2(L)$ directly turns the harmonic-slice argument into a short check that one summand $L/a$ is odd while all others are even.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
     ],
@@ -475,33 +475,33 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 77,
     statement: 'Prove that for every prime $p \\ge 5$, the integer $p^2 + 2$ is composite.',
     keyIdea:
-      'Because $3 \\nmid p$ for every prime $p \\ge 5$, one of the neighboring integers $p - 1$ or $p + 1$ must be divisible by $3$, forcing $3 \\mid (p^2 - 1)$ and hence $3 \\mid (p^2 + 2)$.',
+      'The condition $p \\ge 5$ explicitly excludes the two primes $2$ and $3$. That is a strong hint to reduce $p$ modulo $3$: since $3 \\nmid p$, we get $p \\equiv \\pm 1 \\pmod{3}$, which forces $p^2 + 2$ to be a multiple of $3$.',
     steps: [
       {
-        label: '1. Locate a Multiple of 3 Adjacent to p',
+        label: '1. Locate a multiple of 3 adjacent to p',
         math: ['p \\ge 5 \\text{ prime} \\implies 3 \\nmid p \\implies 3 \\mid (p - 1) \\text{ or } 3 \\mid (p + 1)'],
-        note: 'Among the three consecutive integers $p - 1, p, p + 1$, Theorem 1.3 guarantees one is divisible by $3$, and it cannot be $p$.',
+        note: 'Among the three consecutive integers $p - 1, p, p + 1$, Theorem 1.3 guarantees that exactly one is divisible by $3$. Because $p \\ge 5$ is prime, $3 \\nmid p$, so $3 \\mid (p - 1)$ or $3 \\mid (p + 1)$.',
         tag: 'l11-mod3',
         chips: [{ text: '$3 \\mid (p-1)$ or $3 \\mid (p+1)$', tone: 'blue', tag: 'l11-mod3' }],
       },
       {
-        label: '2. Exhibit the Proper Divisor 3',
+        label: '2. Deduce 3 | (p² + 2)',
         math: ['3 \\mid (p - 1)(p + 1) = p^2 - 1 \\implies 3 \\mid \\bigl((p^2 - 1) + 3\\bigr) = p^2 + 2'],
-        note: 'Because $3$ divides $p^2 - 1 = (p - 1)(p + 1)$, simply adding $3$ lands on $(p^2 - 1) + 3 = p^2 + 2$ while keeping divisibility by $3$ intact; giving us a guaranteed factor of $3$ for free!',
+        note: 'Since $3$ divides $p - 1$ or $p + 1$, it divides their product $(p - 1)(p + 1) = p^2 - 1$. Adding $3$ preserves divisibility by $3$, giving $3 \\mid ((p^2 - 1) + 3) = p^2 + 2$.',
         isKeyManipulation: true,
         tag: 'l11-div',
         chips: [{ text: '$3 \\mid (p^2 + 2)$', tone: 'gold', tag: 'l11-div' }],
       },
       {
-        label: '3. Verify Proper Divisor & Edge Check p = 3',
+        label: '3. Verify that 3 is a proper divisor',
         math: ['p \\ge 5 \\implies p^2 + 2 \\ge 27 > 3 \\implies p^2 + 2 \\text{ is composite}'],
-        note: 'Checks: $p = 5 \\mapsto 27 = 3\\cdot 9$, $p = 7 \\mapsto 51 = 3\\cdot 17$; note $p = 3$ gives $11$, which is prime.',
+        note: 'For every prime $p \\ge 5$, we have $p^2 + 2 \\ge 27 > 3$, so $3$ is a nontrivial divisor and $p^2 + 2$ is composite (e.g., $p = 5 \\mapsto 27$, $p = 7 \\mapsto 51$; at the excluded boundary $p = 3$, $3^2 + 2 = 11$ is prime).',
         tag: 'l11-done',
         chips: [{ text: '$p^2 + 2 \\ge 27 > 3$', tone: 'green', tag: 'l11-done' }],
       },
     ],
     takeaway:
-      'Whenever a prime $p \\ge 5$ appears inside a polynomial like $p^2 + 2$ or $p^2 + 11$, immediately check remainders modulo $3$ ($3 \\mid p^2 - 1$) and modulo $4$ ($8 \\mid p^2 - 1$); every prime $\\ge 5$ satisfies $p = 6k \\pm 1$.',
+      'Whenever a problem restricts to primes $p \\ge 5$, test the expression modulo $3$ (and modulo $4$ or $6$): every prime $p \\ge 5$ satisfies $p \\equiv \\pm 1 \\pmod{6}$, so $24 \\mid (p^2 - 1)$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.3' },
       { kind: 'motivates', target: '2/l2.16' },
@@ -522,37 +522,37 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       'Show that for every integer $n \\ge 1$, $n! + (n+1)! + (n+2)! = n!(n+2)^2$, and determine all integers $n$ with $1 \\le n \\le 10$ for which $n! + (n+1)! + (n+2)!$ is a perfect square.',
     keyIdea:
-      'Factor out $n!$ to expose $(n+2)^2$, reducing the square test to $n!$ being a square, then exhibit a prime with odd valuation $v_p(n!) = 1$ for every $2 \\le n \\le 10$.',
+      'Because the three terms $n!$, $(n + 1)!$, and $(n + 2)!$ all share the common factor $n!$, factoring out $n!$ is the immediate move. Once the cofactor simplifies to $(n + 2)^2$, the entire square test reduces to checking whether $n!$ itself is a square.',
     steps: [
       {
-        label: '1. Factor Out n! to Expose (n + 2)²',
+        label: '1. Factor out n! to expose (n + 2)²',
         math: ['n! + (n+1)! + (n+2)! = n!\\bigl(1 + (n+1) + (n+1)(n+2)\\bigr) = n!(n^2 + 4n + 4) = n!(n+2)^2'],
-        note: 'Pulling out the common $n!$ factor turns the sum into $n!\\cdot[1 + (n+1) + (n+2)(n+1)] = n!\\cdot(n+2)^2$, exposing a ready-made perfect square $(n + 2)^2$ so only $n!$ remains to test!',
+        note: 'Factoring $n!$ from each term gives $n!(1 + (n + 1) + (n + 1)(n + 2)) = n!(n^2 + 4n + 4) = n!(n + 2)^2$. Pulling out the square factor $(n + 2)^2$ isolates $n!$ as the only remaining piece.',
         isKeyManipulation: true,
         tag: 'l12-fact',
         chips: [{ text: '$n!(n+2)^2$', tone: 'gold', tag: 'l12-fact' }],
       },
       {
-        label: '2. Reduce to Parity of Prime Valuations of n!',
+        label: '2. Reduce to parity of prime valuations of n!',
         math: ['n!(n+2)^2 = m^2 \\iff n! \\text{ is a square} \\iff \\forall p,\\; 2 \\mid v_p(n!)'],
-        note: 'By Theorem 2.13(5), since $(n+2)^2$ already has even valuation at every prime, squareness depends solely on $n!$.',
+        note: 'By Theorem 2.13(5), $n!(n + 2)^2$ is a perfect square iff $v_p(n!(n + 2)^2) = v_p(n!) + 2v_p(n + 2)$ is even for every prime $p$. Since $2v_p(n + 2)$ is already even, this holds iff $v_p(n!)$ is even for every prime $p$.',
         tag: 'l12-vp',
         chips: [{ text: '$2 \\mid v_p(n!)$', tone: 'blue', tag: 'l12-vp' }],
       },
       {
-        label: '3. Test 1 ≤ n ≤ 10 via Largest Prime ≤ n',
+        label: '3. Rule out 2 ≤ n ≤ 10 via the largest prime ≤ n',
         math: [
           'n = 1:\\; 1! = 1^2 \\;\\checkmark \\;(1!+2!+3! = 9 = 3^2)',
           'n \\in \\{2,3\\}:\\; v_2(n!)=1; \\quad n = 4:\\; v_3(4!)=1',
           'n \\in \\{5,6,7,8,9\\}:\\; v_5(n!)=1; \\quad n = 10:\\; v_7(10!)=1',
         ],
-        note: 'Every $2 \\le n \\le 10$ has an odd prime valuation $v_p(n!) = 1$, leaving $n = 1$ as the unique solution.',
+        note: 'At $n = 1$, $1! = 1^2$ gives $1! + 2! + 3! = 9 = 3^2$. For every $2 \\le n \\le 10$, the largest prime $p \\le n$ appears only once among $1, \\dots, n$, forcing $v_p(n!) = 1$ (odd) and leaving $n = 1$ as the unique solution.',
         tag: 'l12-test',
         chips: [{ text: 'Unique $n = 1$', tone: 'green', tag: 'l12-test' }],
       },
     ],
     takeaway:
-      'To prove $n!$ ($n \\ge 2$) is never a perfect square, pick the largest prime $p \\le n$: whenever $n < 2p$, $p$ appears exactly once in $1, \\dots, n$, forcing $v_p(n!) = 1$ (odd); a fact that extends to all $n \\ge 2$ via Bertrand\'s Postulate.',
+      'To show $n!$ ($n \\ge 2$) is not a square, take the largest prime $p \\le n$: whenever $n < 2p$, $p$ divides only one factor in $n!$ and yields $v_p(n!) = 1$ (which holds for all $n \\ge 2$ by Bertrand\'s Postulate).',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
     ],
@@ -569,36 +569,36 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 78,
     statement: 'Find all pairs of positive integers $(x, y)$ satisfying $2xy - 3x - 5y = 1$.',
     keyIdea:
-      'Multiply by the leading coefficient $c = 2$ and add $(-3)(-5) = 15$ to complete the SFFT product $(2x - 5)(2y - 3) = 17$ (Theorem 2.15(1)).',
+      'The equation has a single bilinear term $2xy$ plus linear terms in $x$ and $y$, which is the signature of SFFT (Thm 2.15(1)). Because the coefficient of $xy$ is $2 \\neq 1$, multiply through by $2$ first so the factored form stays inside $\\mathbb{Z}$.',
     steps: [
       {
-        label: '1. Factor via Non-Monic SFFT',
+        label: '1. Multiply by 2 and factor via SFFT',
         math: ['2xy - 3x - 5y = 1 \\xrightarrow{\\times 2} 4xy - 6x - 10y = 2 \\xrightarrow{+15} (2x - 5)(2y - 3) = 17'],
-        note: 'Why multiply by $2$ before completing the bilinear product? Because clearing the fractional coefficient keeps every single factor inside $\\mathbb{Z}$, letting us list integer divisor pairs cleanly.',
+        note: 'Multiplying $2xy - 3x - 5y = 1$ by $2$ gives $4xy - 6x - 10y = 2$, and adding $(-3)(-5) = 15$ to both sides completes the product $(2x - 5)(2y - 3) = 17$ with integer factors.',
         isKeyManipulation: true,
         tag: 'l13-sfft',
         chips: [{ text: '$(2x - 5)(2y - 3) = 17$', tone: 'gold', tag: 'l13-sfft' }],
       },
       {
-        label: '2. Apply Domain Lower Bounds on x, y ≥ 1',
+        label: '2. Restrict divisor pairs using x, y ≥ 1',
         math: ['x, y \\in \\mathbb{Z}_{>0} \\implies 2x - 5 \\ge -3 \\;\\text{ and }\\; 2y - 3 \\ge -1'],
-        note: 'Because $17$ is prime, the four integer factor pairs are $(1,17), (17,1), (-1,-17), (-17,-1)$; both negative pairs fail the lower bounds.',
+        note: 'Since $x, y \\in \\mathbb{Z}_{>0}$, we must have $2x - 5 \\ge -3$ and $2y - 3 \\ge -1$. The prime $17$ has four signed divisor pairs $(1, 17), (17, 1), (-1, -17), (-17, -1)$, and both negative pairs violate these lower bounds.',
         tag: 'l13-bds',
         chips: [{ text: '$2x-5 \\ge -3,\\; 2y-3 \\ge -1$', tone: 'blue', tag: 'l13-bds' }],
       },
       {
-        label: '3. Solve Surviving Positive Pairs & Verify',
+        label: '3. Solve the surviving positive pairs and verify',
         math: [
           '(2x - 5, 2y - 3) = (1, 17) \\implies (x, y) = (3, 10)',
           '(2x - 5, 2y - 3) = (17, 1) \\implies (x, y) = (11, 2)',
         ],
-        note: 'Checks: $2(3)(10) - 3(3) - 5(10) = 60 - 9 - 50 = 1$ and $2(11)(2) - 3(11) - 5(2) = 44 - 33 - 10 = 1$.',
+        note: 'Solving $(2x - 5, 2y - 3) = (1, 17)$ and $(17, 1)$ gives $(x, y) = (3, 10)$ and $(11, 2)$. Checking both in $2xy - 3x - 5y$: $60 - 9 - 50 = 1$ and $44 - 33 - 10 = 1$.',
         tag: 'l13-ans',
         chips: [{ text: '$(3, 10)$ and $(11, 2)$', tone: 'green', tag: 'l13-ans' }],
       },
     ],
     takeaway:
-      'For $cxy + ax + by = k$ with $c \\neq 1$, always multiply by $c$ first so $(cx+b)(cy+a) = ck + ab$ stays strictly in $\\mathbb{Z}$; then record explicit lower bounds on $cx+b$ and $cy+a$ before discarding negative divisor pairs.',
+      'For $cxy + ax + by = k$ with $c \\neq 1$, multiplying by $c$ first yields $(cx + b)(cy + a) = ck + ab$ in $\\mathbb{Z}$; always check domain lower bounds explicitly before discarding negative factor pairs.',
     relations: [
       { kind: 'requires', target: '2/thm-2.15' },
       { kind: 'motivates', target: '2/l2.5' },
@@ -618,36 +618,36 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       'Let $a, b \\in \\mathbb{Z}_{>0}$ satisfy $\\gcd(a, b) = 12$ and $\\operatorname{lcm}(a, b) = 2520$. Determine the number of ordered pairs $(a, b)$, and find the minimum possible value of $a + b$.',
     keyIdea:
-      'Factor $12 = 2^2\\cdot 3$ and $2520 = 2^3\\cdot 3^2\\cdot 5\\cdot 7$: each prime where $v_p(12) < v_p(2520)$ independently offers $2$ assignments, and $a + b = 12(x+y)$ is minimized when coprime factors $xy = 210$ are as close as possible.',
+      'Fixing both $\\gcd(a, b) = 12$ and $\\operatorname{lcm}(a, b) = 2520$ tells us the minimum and maximum exponent at every prime $p$ via Theorem 2.13(3). Factoring $12$ and $2520$ counts the pairs right away, and normalizing $a = 12x, b = 12y$ turns minimizing $a + b$ into balancing two coprime factors of $2520/12 = 210$.',
     steps: [
       {
-        label: '1. Count Ordered Pairs via Theorem 2.13(3)',
+        label: '1. Count ordered pairs via Theorem 2.13(3)',
         math: [
           '12 = 2^2 \\cdot 3^1 \\cdot 5^0 \\cdot 7^0, \\qquad 2520 = 2^3 \\cdot 3^2 \\cdot 5^1 \\cdot 7^1',
           '\\{v_p(a), v_p(b)\\} = \\{v_p(12), v_p(2520)\\} \\;(\\forall p) \\implies 2^4 = 16 \\text{ ordered pairs}',
         ],
-        note: 'At each of the $4$ primes $p \\in \\{2,3,5,7\\}$, $v_p(12) < v_p(2520)$ gives $2$ independent ordered choices for $(v_p(a), v_p(b))$.',
+        note: 'Factoring $12 = 2^2 \\cdot 3^1$ and $2520 = 2^3 \\cdot 3^2 \\cdot 5^1 \\cdot 7^1$, we need $\\{v_p(a), v_p(b)\\} = \\{v_p(12), v_p(2520)\\}$ for every prime $p$. At each of the four primes $2, 3, 5, 7$, the two exponents differ, giving $2^4 = 16$ ordered pairs.',
         tag: 'l14-cnt',
         chips: [{ text: '$2^4 = 16$ pairs', tone: 'blue', tag: 'l14-cnt' }],
       },
       {
-        label: '2. Normalize a = 12x, b = 12y to Minimize a + b',
+        label: '2. Normalize a = 12x, b = 12y to minimize a + b',
         math: ['a = 12x,\\; b = 12y \\;(\\gcd(x,y) = 1), \\qquad xy = \\frac{2520}{12} = 210 = 2\\cdot 3\\cdot 5\\cdot 7'],
-        note: 'With $x \\le y$, $a + b = 12(x + 210/x)$ decreases strictly as $x$ increases toward $\\sqrt{210} \\approx 14.49$.',
+        note: 'Writing $a = 12x$ and $b = 12y$ with $\\gcd(x, y) = 1$ gives $xy = 2520/12 = 210$. Assuming $x \\le y$, the sum $a + b = 12(x + 210/x)$ decreases strictly as $x$ approaches $\\sqrt{210} \\approx 14.49$.',
         isKeyManipulation: true,
         tag: 'l14-min',
         chips: [{ text: '$xy = 210,\\; x \\to \\sqrt{210}$', tone: 'gold', tag: 'l14-min' }],
       },
       {
-        label: '3. Select Balanced Coprime Split (14, 15)',
+        label: '3. Choose the most balanced coprime split (14, 15)',
         math: ['x = 14,\\; y = 15 \\;(\\gcd(14,15) = 1) \\implies \\{a, b\\} = \\{168, 180\\} \\implies a + b = 348'],
-        note: 'Testing divisors of $210$ downward from $14$ immediately hits $x = 14, y = 15$, yielding minimum sum $168 + 180 = 348$.',
+        note: 'Testing divisors of $210 = 2 \\cdot 3 \\cdot 5 \\cdot 7$ downward from $14$ immediately hits $x = 14, y = 15$, which satisfy $\\gcd(14, 15) = 1$. This yields $\\{a, b\\} = \\{168, 180\\}$ and minimum sum $a + b = 348$.',
         tag: 'l14-ans',
         chips: [{ text: '$\\min(a+b) = 348$', tone: 'green', tag: 'l14-ans' }],
       },
     ],
     takeaway:
-      'When $\\gcd(a,b) = g$ and $\\operatorname{lcm}(a,b) = L$ ($g \\mid L$), the number of ordered pairs $(a,b)$ is always $2^{\\omega(L/g)}$; to minimize $a + b = g(x+y)$ with $xy = L/g$, pick the coprime divisor $x \\mid (L/g)$ closest to $\\sqrt{L/g}$.',
+      'Given $\\gcd(a, b) = g$ and $\\operatorname{lcm}(a, b) = L$ with $g \\mid L$, there are $2^{\\omega(L/g)}$ ordered pairs $(a, b)$, and $a + b = g(x + y)$ is minimized by the coprime factorization $xy = L/g$ closest to $\\sqrt{L/g}$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.8' },
       { kind: 'requires', target: '2/thm-2.13' },
@@ -669,33 +669,33 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       'Using the Fundamental Theorem of Arithmetic, prove that if $p$ and $q$ are distinct primes, then $\\sqrt{p} + \\sqrt{q}$ is irrational.',
     keyIdea:
-      'Square $r = \\sqrt{p} + \\sqrt{q} \\in \\mathbb{Q}$ once to isolate $\\sqrt{pq} \\in \\mathbb{Q}$, then contradict Theorem 2.7 via the parity of $v_p(pqv^2) = v_p(u^2)$.',
+      'A sum of two square roots $\\sqrt{p} + \\sqrt{q}$ becomes much simpler after squaring once: the two individual radicals disappear into $p + q$, leaving a single radical $\\sqrt{pq}$ that can be isolated and tested by $p$-adic parity.',
     steps: [
       {
-        label: '1. Square Once to Isolate √(pq)',
+        label: '1. Square once to isolate √(pq)',
         math: ['r = \\sqrt{p} + \\sqrt{q} \\in \\mathbb{Q} \\implies r^2 = p + q + 2\\sqrt{pq} \\implies \\sqrt{pq} = \\frac{r^2 - p - q}{2} \\in \\mathbb{Q}'],
-        note: 'Squaring $r = \\sqrt{p} + \\sqrt{q}$ eliminates both separate square roots at once and leaves only ONE radical $\\sqrt{pq} = (r^2 - p - q)/2$, which must be rational if $r$ is rational.',
+        note: 'Assume $r = \\sqrt{p} + \\sqrt{q} \\in \\mathbb{Q}$. Squaring gives $r^2 = p + q + 2\\sqrt{pq}$, which rearranges to $\\sqrt{pq} = (r^2 - p - q)/2 \\in \\mathbb{Q}$ since $\\mathbb{Q}$ is closed under arithmetic.',
         tag: 'l15-sq',
         chips: [{ text: '$\\sqrt{pq} = \\frac{r^2-p-q}{2} \\in \\mathbb{Q}$', tone: 'blue', tag: 'l15-sq' }],
       },
       {
-        label: '2. Clear Denominators & Apply p-adic Parity',
+        label: '2. Clear denominators and compare p-adic valuations',
         math: ['\\sqrt{pq} = \\frac{u}{v} \\; (u, v \\in \\mathbb{Z}_{>0}) \\implies pqv^2 = u^2', '1 + 2v_p(v) = v_p(pqv^2) = v_p(u^2) = 2v_p(u)'],
-        note: 'Because $p$ and $q$ are distinct primes, $v_p(pq) = 1$, forcing an odd integer $1 + 2v_p(v)$ to equal an even integer $2v_p(u)$.',
+        note: 'Write $\\sqrt{pq} = u/v$ with $u, v \\in \\mathbb{Z}_{>0}$, so $pqv^2 = u^2$. Since $p$ and $q$ are distinct primes, $v_p(pq) = 1$, so applying $v_p$ to both sides gives $1 + 2v_p(v) = 2v_p(u)$.',
         isKeyManipulation: true,
         tag: 'l15-vp',
         chips: [{ text: '$1 + 2v_p(v) = 2v_p(u)$', tone: 'gold', tag: 'l15-vp' }],
       },
       {
-        label: '3. Conclude Irrationality',
+        label: '3. Reach a parity contradiction',
         math: ['\\text{Odd} = \\text{Even} \\;(\\text{contradiction}) \\implies \\sqrt{p} + \\sqrt{q} \\notin \\mathbb{Q}'],
-        note: 'An odd number can never equal an even number, so our assumption $r \\in \\mathbb{Q}$ collapses; proving $\\sqrt{p} + \\sqrt{q}$ is irrational for every pair of distinct primes!',
+        note: 'The left-hand side $1 + 2v_p(v)$ is odd while the right-hand side $2v_p(u)$ is even, a contradiction. Therefore $\\sqrt{p} + \\sqrt{q}$ is irrational for all distinct primes $p$ and $q$.',
         tag: 'l15-done',
         chips: [{ text: '$\\sqrt{p} + \\sqrt{q} \\notin \\mathbb{Q}$', tone: 'green', tag: 'l15-done' }],
       },
     ],
     takeaway:
-      'Squaring $\\sqrt{p} + \\sqrt{q}$ once collapses a two-radical sum into a single radical $\\sqrt{pq}$, which is instantly killed by Theorem 2.16(1) since $v_p(pq) = 1$ is odd.',
+      'Squaring $\\sqrt{p} + \\sqrt{q}$ reduces a two-radical sum to a single radical $\\sqrt{pq}$, which Theorem 2.16(1) rules out because $v_p(pq) = 1$ is odd.',
     relations: [
       { kind: 'requires', target: '2/thm-2.16' },
       { kind: 'requires', target: '2/thm-2.7' },

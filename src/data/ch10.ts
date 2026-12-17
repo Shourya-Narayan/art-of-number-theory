@@ -5,9 +5,9 @@ import { CH10_EXAMPLE_ITEMS } from './ch10_examples';
 import { CH10_PROBLEM_ITEMS } from './ch10_problems';
 
 /**
- * Chapter 10: Integer Polynomials, Algebraic Numbers & Arithmetic Constructions (Complete 49-item Catalog):
+ * Chapter 10: Integer Polynomials, Algebraic Numbers & Arithmetic Constructions (Complete 52-item Catalog):
  * - 2 Foundation Bridges (bridge-10.0, bridge-10.1)
- * - 21 Def / Thm / Lem (Thm 10.5 -> `poly-div-orbit`, Thm 10.11 -> `finite-diff`, Thm 10.15 -> `eisenstein-newton`)
+ * - 24 Def / Thm / Lem (Thm 10.5 -> `poly-div-orbit`, Thm 10.11 -> `finite-diff`, Thm 10.15 -> `eisenstein-newton`)
  * - 8 Worked Examples (we-10.24 through we-10.31)
  * - 5 Level 1 Problems (l1.1–l1.5)
  * - 8 Level 2 Problems (Official ISI/CMI PYQs: l2.1–l2.8)

@@ -27,6 +27,7 @@ import {
   type StorageLike,
 } from '../src/lib/localStudyStore.ts';
 import { BLUEPRINT_LIMITS, toSafeItemKey } from '../src/lib/studyValidation.ts';
+import { addedCurriculumItems } from './fixtures/phase1-relations.ts';
 
 const FIXTURE_PATH = path.resolve(process.cwd(), 'tests', 'fixtures', 'phase1-baseline.json');
 
@@ -77,40 +78,40 @@ function cloneAuditInput(base: AuditInput): {
   };
 }
 
-test('current identity and typed-relation audit reproduces exact Stage 1E inventory with zero hard failures', () => {
+test('current identity and typed-relation audit reproduces exact curriculum inventory with zero hard failures', () => {
   const report = auditCurriculum(loadRepoAuditInput());
 
   assert.equal(report.ok, true, `Expected clean curriculum audit:\n${formatAuditReport(report)}`);
-  assert.equal(report.counts.items, 531);
+  assert.equal(report.counts.items, 550);
   assert.equal(report.counts.liveItems, 56);
   assert.equal(report.counts.distinctAliases, 55);
   assert.equal(report.counts.repeatedLocalIdCount, 28);
   assert.equal(report.counts.repeatedLocalIdItemCount, 232);
-  assert.equal(report.counts.storageKeys, 531);
-  assert.equal(report.counts.learningAids, 210);
-  assert.equal(report.counts.ch12TargetOccurrences, 423);
+  assert.equal(report.counts.storageKeys, 550);
+  assert.equal(report.counts.learningAids, 229);
+  assert.equal(report.counts.ch12TargetOccurrences, 461);
   assert.deepEqual(report.counts.ch12TargetsBySource, {
-    'formula-primary': 10,
-    'formula-ref': 99,
-    'trigger-target': 36,
-    'trigger-ref': 57,
+    'formula-primary': 11,
+    'formula-ref': 118,
+    'trigger-target': 42,
+    'trigger-ref': 69,
     pyq: 127,
     'sprint-week-live': 19,
     'sprint-day': 75,
   });
   assert.equal(report.counts.pyqRows, 127);
-  assert.equal(report.counts.typedRelations, 996);
+  assert.equal(report.counts.typedRelations, 1049);
   assert.deepEqual(report.counts.typedRelationsByKind, {
-    requires: 749,
+    requires: 783,
     appliesTo: 47,
-    motivates: 180,
-    generalizes: 12,
-    alternativeOf: 4,
-    commonlyConfusedWith: 4,
+    motivates: 194,
+    generalizes: 15,
+    alternativeOf: 5,
+    commonlyConfusedWith: 5,
   });
-  assert.equal(report.counts.requiresEdges, 749);
-  assert.equal(report.counts.discoveryRelations, 247);
-  assert.equal(report.counts.discoveryOnlyItems, 38);
+  assert.equal(report.counts.requiresEdges, 783);
+  assert.equal(report.counts.discoveryRelations, 266);
+  assert.equal(report.counts.discoveryOnlyItems, 40);
   assert.equal(report.counts.isolatedItems, 5);
   assert.equal(report.counts.directExamLinkCount, 149);
   assert.equal(report.counts.twoHopExamLinkCount, 168);
@@ -137,14 +138,14 @@ test('current identity and typed-relation audit reproduces exact Stage 1E invent
   // Human-readable output includes PASS, actual typed-graph counts, and zero em-dashes
   const formatted = formatAuditReport(report);
   assert.ok(formatted.includes('Status: PASS'));
-  assert.ok(formatted.includes('531'));
-  assert.ok(formatted.includes('996 (749 requires, 247 discovery)'));
+  assert.ok(formatted.includes('550'));
+  assert.ok(formatted.includes('1049 (783 requires, 266 discovery)'));
   assert.ok(formatted.includes('149 direct PYQ links | 168 two-hop PYQ links (7 with multiple intermediates)'));
-  assert.ok(formatted.includes('38 discovery-only | 5 isolated'));
+  assert.ok(formatted.includes('40 discovery-only | 5 isolated'));
   assert.equal(formatted.includes('\u2014'), false);
 });
 
-test('immutable Stage 1A baseline fixture stays intact outside src/ and matches live identity, hashes, aliases, and storage keys', () => {
+test('immutable Stage 1A baseline fixture stays intact outside src/ and every published item, alias, and storage key is preserved', () => {
   assert.equal(fs.existsSync(FIXTURE_PATH), true, `Missing baseline fixture at ${FIXTURE_PATH}`);
   assert.equal(
     path.relative(process.cwd(), FIXTURE_PATH).split(path.sep)[0],
@@ -156,8 +157,19 @@ test('immutable Stage 1A baseline fixture stays intact outside src/ and matches 
   const baseline = JSON.parse(rawText) as CompatibilityFixture;
   const currentIdentity = buildIdentityCompatibilitySnapshot(loadRepoAuditInput());
 
-  // Identity, public/legacy hashes, aliases, storage keys, and repeated local IDs match baseline exactly
-  assert.deepEqual(currentIdentity.items, baseline.items);
+  // Every Stage 1A baseline item keeps its exact identity, hash, storage key, and liveModuleId,
+  // while post-Stage-1A additions are accounted for strictly by addedCurriculumItems.
+  const currentById = new Map(currentIdentity.items.map((item) => [item.contentId, item]));
+  const baselineIds = new Set(baseline.items.map((item) => item.contentId));
+  for (const baseItem of baseline.items) {
+    assert.deepEqual(currentById.get(baseItem.contentId), baseItem, `Stage 1A drift on ${baseItem.contentId}`);
+  }
+  const extraIds = currentIdentity.items
+    .map((item) => item.contentId)
+    .filter((id) => !baselineIds.has(id))
+    .sort();
+  assert.deepEqual(extraIds, [...addedCurriculumItems].sort());
+  assert.equal(currentIdentity.items.length, baseline.items.length + addedCurriculumItems.length);
   assert.deepEqual(currentIdentity.aliases, baseline.aliases);
   assert.deepEqual(currentIdentity.repeatedLocalIds, baseline.repeatedLocalIds);
 

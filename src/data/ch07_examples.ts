@@ -38,10 +38,10 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '3. Classify exact equality on the four half-unit quadrants',
         math: [
-          'u, v < \\tfrac{1}{2}:\\; 0 + 0 = 0 \\;(\\text{eq.}); \\qquad u, v \\ge \\tfrac{1}{2}:\\; 1 + 1 = 2 > 1 \\;(\\text{strict!})',
+          'u, v < \\tfrac{1}{2}:\\; 0 + 0 = 0 \\;(\\text{eq.}); \\qquad u, v \\ge \\tfrac{1}{2}:\\; 1 + 1 = 2 > 1 \\;(\\text{strict})',
           '\\min(u, v) < \\tfrac{1}{2} \\le \\max(u, v):\\; 1 = \\lfloor u + v \\rfloor \\iff u + v \\ge 1',
         ],
-        note: 'Setting $u = \\{x\\}, v = \\{y\\}$, equality holds if and only if either $\\max(\\{x\\}, \\{y\\}) < \\tfrac{1}{2}$, OR $\\min(\\{x\\}, \\{y\\}) < \\tfrac{1}{2} \\le \\max(\\{x\\}, \\{y\\})$ with $\\{x\\} + \\{y\\} \\ge 1$.',
+        note: 'Setting $u = \\{x\\}, v = \\{y\\}$, equality holds if and only if either $\\max(\\{x\\}, \\{y\\}) < \\tfrac{1}{2}$, or $\\min(\\{x\\}, \\{y\\}) < \\tfrac{1}{2} \\le \\max(\\{x\\}, \\{y\\})$ with $\\{x\\} + \\{y\\} \\ge 1$.',
         tag: 'eq-quad',
         chips: [{ text: 'Strict iff $u,v \\ge \\tfrac{1}{2}$ or mixed with $u+v<1$', tone: 'gold', tag: 'eq-quad' }],
       },
@@ -142,7 +142,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
           'x \\ge 0,\\; 2^{K+1} > x \\implies 0 \\le \\frac{x}{2^{K+1}} < 1 \\implies \\left\\lfloor \\frac{x}{2^{K+1}} \\right\\rfloor = 0 \\implies \\text{sum} = \\lfloor x \\rfloor',
           'x < 0,\\; 2^K > |x| \\implies -1 < \\frac{x}{2^{K+1}} < 0 \\implies \\left\\lfloor \\frac{x}{2^{K+1}} \\right\\rfloor = -1 \\implies \\text{sum} = \\lfloor x \\rfloor + 1',
         ],
-        note: 'In BOTH cases, for all $k > K$, $0 < \\frac{x + 2^k}{2^{k+1}} < 1$ so all later terms vanish identically; for $x < 0$, the negative tail floor $-1$ shifts the total to $\\lfloor x \\rfloor - (-1) = \\lfloor x \\rfloor + 1$!',
+        note: 'In both cases, for all $k > K$, $0 < \\frac{x + 2^k}{2^{k+1}} < 1$ so all later terms vanish; for $x < 0$, the negative tail floor $-1$ shifts the total to $\\lfloor x \\rfloor - (-1) = \\lfloor x \\rfloor + 1$.',
         tag: 'tail-sign',
         chips: [
           { text: '$x \\ge 0 \\implies \\lfloor x \\rfloor$', tone: 'gold', tag: 'tail-sign' },
@@ -151,7 +151,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Whenever you see shifts by $2^k$ inside $\\lfloor (x + 2^k)/2^{k+1} \\rfloor$, isolate $\\frac{1}{2}$ inside the floor and invoke $\\lfloor y + \\frac{1}{2} \\rfloor = \\lfloor 2y \\rfloor - \\lfloor y \\rfloor$ to telescope, and watch the sign of the tail $\\lfloor x / 2^{K+1} \\rfloor$ when $x < 0$!',
+      'Whenever shifts by $2^k$ appear inside $\\lfloor (x + 2^k)/2^{k+1} \\rfloor$, split off $\\frac{1}{2}$ inside the floor and apply $\\lfloor y + \\frac{1}{2} \\rfloor = \\lfloor 2y \\rfloor - \\lfloor y \\rfloor$ to telescope, checking the sign of the tail $\\lfloor x / 2^{K+1} \\rfloor$ when $x < 0$.',
     relations: [
       { kind: 'requires', target: '7/thm-7.5' },
     ],
@@ -189,7 +189,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '3. Apply Thm 7.7 with d = gcd(a, b) and simplify',
         math: ['N = a + b + 1 + \\frac{(a - 1)(b - 1) + d - 1}{2} = \\frac{2a + 2b + 2 + ab - a - b + d}{2} = \\frac{(a + 1)(b + 1) + \\gcd(a, b) + 1}{2}'],
-        note: 'Combining the axis counts $(a + b + 1)$ with Gauss’s interior formula yields a completely symmetric closed form in $a$ and $b$, reflecting the $x \\leftrightarrow y$ symmetry of the triangle!',
+        note: 'Combining the axis counts $(a + b + 1)$ with Gauss’s interior formula yields a symmetric closed form in $a$ and $b$, reflecting the $x \\leftrightarrow y$ symmetry of the triangle.',
         isKeyManipulation: true,
         tag: 'simplex-ans',
         chips: [{ text: '$N = \\frac{(a+1)(b+1) + \\gcd(a,b) + 1}{2}$', tone: 'gold', tag: 'simplex-ans' }],
@@ -220,7 +220,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
           {
             label: '3. Sum interior and boundary counts',
             math: ['N = \\frac{(a - 1)(b - 1) - d + 1}{2} + (d - 1) + (a + 1) + (b + 1) - 1 = \\frac{(a + 1)(b + 1) + d + 1}{2}'],
-            note: 'Adding the interior points, diagonal points, and both axis legs (minus the double-counted origin) reproduces Gauss’s algebraic formula identically!',
+            note: 'Adding the interior points, diagonal points, and both axis legs (minus the double-counted origin) reproduces Gauss’s algebraic formula directly.',
             tag: 'alt-total',
             chips: [{ text: '$N = \\frac{(a+1)(b+1)+d+1}{2}$', tone: 'gold', tag: 'alt-total' }],
           },
@@ -251,7 +251,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '1. Part (1): Difference Thm 7.8 at N and N − 1',
         math: ['\\tau(N) = \\sum_{n=1}^N \\tau(n) - \\sum_{n=1}^{N-1} \\tau(n) = \\sum_{k=1}^N \\left\\lfloor \\frac{N}{k} \\right\\rfloor - \\sum_{k=1}^{N-1} \\left\\lfloor \\frac{N - 1}{k} \\right\\rfloor = \\sum_{k=1}^N \\left(\\left\\lfloor \\frac{N}{k} \\right\\rfloor - \\left\\lfloor \\frac{N - 1}{k} \\right\\rfloor\\right)'],
-        note: 'The extra term at $k = N$ vanishes because $\\lfloor (N-1)/N \\rfloor = 0$. Equivalently, $\\lfloor N/k \\rfloor - \\lfloor (N-1)/k \\rfloor$ equals $1$ when $k \\mid N$ and $0$ otherwise (the divisor indicator $\\mathbf{1}_{k \\mid N}$, used again in L3.5!).',
+        note: 'The extra term at $k = N$ vanishes because $\\lfloor (N-1)/N \\rfloor = 0$. Equivalently, $\\lfloor N/k \\rfloor - \\lfloor (N-1)/k \\rfloor$ equals $1$ when $k \\mid N$ and $0$ otherwise (the divisor indicator $\\mathbf{1}_{k \\mid N}$, used again in L3.5).',
         isKeyManipulation: true,
         tag: 'tau-diff',
         chips: [{ text: '$\\lfloor N/k \\rfloor - \\lfloor (N-1)/k \\rfloor = \\mathbf{1}_{k \\mid N}$', tone: 'blue', tag: 'tau-diff' }],
@@ -259,7 +259,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '2. Part (2): Apply Thm 7.8 at 2N and split at m = N',
         math: ['\\sum_{n=1}^{2N} \\tau(n) - \\sum_{m=1}^N \\left\\lfloor \\frac{2N}{m} \\right\\rfloor = \\sum_{m=1}^{2N} \\left\\lfloor \\frac{2N}{m} \\right\\rfloor - \\sum_{m=1}^N \\left\\lfloor \\frac{2N}{m} \\right\\rfloor = \\sum_{m=N+1}^{2N} \\left\\lfloor \\frac{2N}{m} \\right\\rfloor'],
-        note: 'Rewriting $\\sum_{n=1}^{2N} \\tau(n)$ via Theorem 7.8 turns it into $\\sum_{m=1}^{2N} \\lfloor 2N/m \\rfloor$, so subtracting the first $N$ terms cancels the entire messy lower half in one stroke!',
+        note: 'Rewriting $\\sum_{n=1}^{2N} \\tau(n)$ via Theorem 7.8 turns it into $\\sum_{m=1}^{2N} \\lfloor 2N/m \\rfloor$, so subtracting the first $N$ terms cancels the entire lower half immediately.',
         tag: 'split-2n',
         chips: [{ text: 'Tail range $N+1 \\le m \\le 2N$', tone: 'green', tag: 'split-2n' }],
       },
@@ -294,12 +294,12 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       'Let $\\{a_n\\}_{n=1}^\\infty = \\{2, 3, 5, 6, 7, 8, 10, \\dots\\}$ be the increasing sequence of all positive integers that are not perfect squares. Prove that for every positive integer $n \\in \\mathbb{Z}_{>0}$, $a_n = n + \\left\\lfloor \\sqrt{n} + \\frac{1}{2} \\right\\rfloor$.',
     keyIdea:
-      'Set $m = \\left\\lfloor \\sqrt{n} + \\frac{1}{2} \\right\\rfloor$. Squaring the strict floor sandwich $m - \\frac{1}{2} < \\sqrt{n} < m + \\frac{1}{2}$ traps $n + m$ strictly between $m^2$ and $(m+1)^2$ in three lines, so $\\{1, \\dots, n + m\\}$ contains exactly $m$ squares and $n$ non-squares!',
+      'Set $m = \\left\\lfloor \\sqrt{n} + \\frac{1}{2} \\right\\rfloor$. Squaring the strict sandwich $m - \\frac{1}{2} < \\sqrt{n} < m + \\frac{1}{2}$ places $n + m$ strictly between $m^2$ and $(m+1)^2$, showing that $\\{1, \\dots, n + m\\}$ contains exactly $m$ squares and therefore $n$ non-squares.',
     steps: [
       {
         label: '1. Reduce to proving m² < n + m < (m + 1)²',
         math: ['m := \\left\\lfloor \\sqrt{n} + \\frac{1}{2} \\right\\rfloor \\ge 1, \\qquad m^2 < n + m < (m + 1)^2 \\implies a_n = n + m'],
-        note: 'If $m^2 < n + m < (m+1)^2$, then $n + m$ is NOT a square, and the squares in $\\{1, \\dots, n + m\\}$ are precisely $1^2, 2^2, \\dots, m^2$, leaving $(n+m) - m = n$ non-squares up to $n + m$, forcing $a_n = n + m$.',
+        note: 'If $m^2 < n + m < (m+1)^2$, then $n + m$ is not a square, and the squares in $\\{1, \\dots, n + m\\}$ are precisely $1^2, 2^2, \\dots, m^2$, leaving $(n+m) - m = n$ non-squares up to $n + m$, forcing $a_n = n + m$.',
         tag: 'reduce-sq',
         chips: [{ text: '$m^2 < n+m < (m+1)^2 \\implies a_n = n+m$', tone: 'blue', tag: 'reduce-sq' }],
       },
@@ -422,7 +422,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Notice the double use of the conjugate $\\beta = 3 - \\sqrt{5}$: its size $0 < \\beta < 1$ converts $\\lfloor \\alpha^n \\rfloor + 1$ into $S_n$, while its minimal polynomial $t^2 - 6t + 4$ hands you $S_{n+2} = 6S_{n+1} - 4S_n$ with a factor of $4 = 2^2$ boosting powers of $2$!',
+      'The conjugate $\\beta = 3 - \\sqrt{5}$ does two jobs at once: $0 < \\beta < 1$ converts $\\lfloor \\alpha^n \\rfloor + 1$ into $S_n$, while the minimal polynomial $t^2 - 6t + 4$ gives $S_{n+2} = 6S_{n+1} - 4S_n$, whose factor $4 = 2^2$ preserves $2^n \\mid S_n$ across the induction.',
     relations: [
       { kind: 'requires', target: '7/thm-7.11' },
     ],
@@ -441,12 +441,12 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       'Solve the following system of equations over $\\mathbb{R}$: $x + \\lfloor y \\rfloor + \\{z\\} = 200.0$, $\\{x\\} + y + \\lfloor z \\rfloor = 190.1$, $\\lfloor x \\rfloor + \\{y\\} + z = 178.8$.',
     keyIdea:
-      'Sum all three equations using $t + \\lfloor t \\rfloor + \\{t\\} = 2t$ to recover $x + y + z = 284.45$, then subtract each equation individually from $x + y + z$ to isolate one integer floor plus one fractional part!',
+      'Since each variable appears once as $t$, once as $\\lfloor t \\rfloor$, and once as $\\{t\\}$, summing all three equations uses $t + \\lfloor t \\rfloor + \\{t\\} = 2t$ to yield $x + y + z = 284.45$. Subtracting each equation from $x + y + z$ then isolates one integer floor plus one fractional part.',
     steps: [
       {
         label: '1. Sum all three equations using t + ⌊t⌋ + {t} = 2t',
         math: ['(x + \\lfloor x \\rfloor + \\{x\\}) + (y + \\lfloor y \\rfloor + \\{y\\}) + (z + \\lfloor z \\rfloor + \\{z\\}) = 2(x + y + z) = 200.0 + 190.1 + 178.8 = 568.9'],
-        note: 'Because $t + \\lfloor t \\rfloor + \\{t\\} = t + t = 2t$ for EVERY real number, adding all three equations wipes out every floor and fractional part at once and gives $x + y + z = 568.9 / 2 = 284.45$!',
+        note: 'Because $t + \\lfloor t \\rfloor + \\{t\\} = 2t$ for every real number $t$, adding all three equations eliminates all floors and fractional parts at once, giving $x + y + z = 568.9 / 2 = 284.45$.',
         isKeyManipulation: true,
         tag: 'sum-sys',
         chips: [{ text: '$x + y + z = 284.45$', tone: 'blue', tag: 'sum-sys' }],

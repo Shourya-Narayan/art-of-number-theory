@@ -6,8 +6,8 @@ import type { ProofItemData } from './types';
 
 /**
  * Chapter 8: p-adic Valuations, Legendre's Formula & Lifting the Exponent (LTE)
- * Complete verified syllabus (36 items: 1 Bridge + 35 core items):
- * - 1 Foundation Bridge (bridge-8.0)
+ * Complete verified syllabus (37 items: 2 Bridges + 35 core items):
+ * - 2 Foundation Bridges (bridge-8.0, bridge-8.1)
  * - 12 Def / Thm / Lem (Lem 8.4 -> `ultrametric-lock`, Thm 8.5 -> `legendre-kummer`, Thm 8.6 -> `kummer-carries`, Thm 8.9 -> `lte-tower`, Thm 8.11 -> `zsigmondy-birth`)
  * - 7 Worked Examples (we-8.14..we-8.20)
  * - 5 Level 1 Problems (l1.1..l1.5)

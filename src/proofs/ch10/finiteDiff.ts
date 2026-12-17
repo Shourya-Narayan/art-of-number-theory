@@ -56,7 +56,7 @@ export const finiteDiffProof: ProofModule = {
       chips: (aVal) => {
         const a = clamp(Math.round(aVal), 1, 5);
         return [
-          { text: `Δ²P(n) = ${a} (constant!)`, tag: 'row2', tone: 'gold' },
+          { text: `Δ²P(n) = ${a} (constant)`, tag: 'row2', tone: 'gold' },
           { text: `Δ³P(n) = 0`, tag: 'row3', tone: 'green' },
         ];
       },

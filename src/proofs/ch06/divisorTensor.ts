@@ -229,7 +229,7 @@ export const divisorTensorProof: ProofModule = {
 
     const summary: SummaryLine[] = [
       {
-        text: `Pair (${pr.m}, ${pr.n}): gcd = ${ten.coprime ? '1 (coprime)' : '2 (fail!)'}`,
+        text: `Pair (${pr.m}, ${pr.n}): gcd = ${ten.coprime ? '1 (coprime)' : '2 (not coprime)'}`,
         color: ten.coprime ? pal.green : pal.red,
         tag: 'bij',
       },
@@ -253,7 +253,7 @@ export const divisorTensorProof: ProofModule = {
         tag: 'sum',
       },
       {
-        text: `Actual F(${ten.mn}) = ${ten.sumMN} ${sumMatch ? '✓' : '≠ grid sum!'}`,
+        text: `Actual F(${ten.mn}) = ${ten.sumMN} ${sumMatch ? '✓' : '≠ grid sum'}`,
         color: sumMatch ? pal.green : pal.red,
         size: 18,
         tag: 'sum',

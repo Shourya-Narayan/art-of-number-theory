@@ -44,7 +44,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'This is the gold-standard template for Chapter 6: whenever a divisor-sum identity involves only multiplicative pieces, never expand on general $n$; prove multiplicativity via Thm 6.9 and evaluate on $p^k$!',
+      'Whenever a divisor-sum identity is built from multiplicative functions, prove both sides are multiplicative via Thm 6.9 and verify the identity on a single prime power $p^k$ rather than expanding on general $n$.',
     relations: [
       { kind: 'requires', target: '6/def-6.8' },
       { kind: 'requires', target: '6/thm-6.9' },
@@ -79,7 +79,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '2. Part (a): Evaluate L(p^k) to detect squares',
         math: ['L(p^k) = \\sum_{i=0}^k (-1)^i = \\begin{cases} 1 & \\text{if } k \\text{ is even,} \\\\ 0 & \\text{if } k \\text{ is odd} \\end{cases}'],
-        note: 'Multiplying over $n = \\prod p_i^{e_i}$, the product $\\prod L(p_i^{e_i})$ equals $1$ if and only if EVERY exponent $e_i$ is even (i.e., $n$ is a perfect square), and $0$ otherwise.',
+        note: 'Multiplying over $n = \\prod p_i^{e_i}$, the product $\\prod L(p_i^{e_i})$ equals $1$ if and only if every exponent $e_i$ is even (that is, $n$ is a perfect square), and $0$ otherwise.',
         isKeyManipulation: true,
         tag: 'liouville-sq',
         chips: [{ text: '$\\sum_{d \\mid n} \\lambda(d) = 1$ iff $n$ is a square', tone: 'green', tag: 'liouville-sq' }],
@@ -143,7 +143,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Always check the degenerate base $n = 1$ separately whenever canceling exponents from $n^A = n^B$: $1^A = 1^B$ holds even when $A \\ne B$!',
+      'Always check the degenerate base $n = 1$ separately whenever equating exponents in $n^A = n^B$, since $1^A = 1^B$ holds even when $A \\ne B$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
       { kind: 'requires', target: '6/thm-6.3' },
@@ -218,7 +218,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     source: 'Titu 104 Intro #10',
     page: 225,
     statement:
-      'Let $n = 2^{31} \\cdot 3^{19}$. How many positive integer divisors of $n^2$ are strictly smaller than $n$ but do NOT divide $n$?',
+      'Let $n = 2^{31} \\cdot 3^{19}$. How many positive integer divisors of $n^2$ are strictly smaller than $n$ but do not divide $n$?',
     keyIdea:
       'Pair every divisor $d$ of $n^2$ with $n^2/d$: exactly $\\frac{\\tau(n^2) - 1}{2}$ divisors of $n^2$ are strictly less than $n$. Every proper divisor of $n$ is among them, so simply subtract $\\tau(n) - 1$.',
     steps: [
@@ -254,7 +254,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '4. Final subtraction',
         math: ['N = \\frac{2457 - 1}{2} - (640 - 1) = 1228 - 639 = 589'],
-        note: 'General formula for $n = p^a q^b$: $N = \\frac{(2a+1)(2b+1)-1}{2} - ((a+1)(b+1)-1) = ab$. Check: $31 \\cdot 19 = 589$!',
+        note: 'More generally, for $n = p^a q^b$ the expression simplifies to $N = \\frac{(2a+1)(2b+1)-1}{2} - ((a+1)(b+1)-1) = ab$, which matches $31 \\cdot 19 = 589$.',
         tag: 'ans-589',
         chips: [{ text: '$N = 589 = 31 \\cdot 19$', tone: 'red', tag: 'ans-589' }],
       },
@@ -335,12 +335,12 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       'Suppose $n > 1$ is an **odd perfect number** ($\\sigma(n) = 2n$ with $n$ odd). Prove that: (a) **Euler’s form**: $n = p^a m^2$, where $p$ is a prime not dividing $m$, and $p \\equiv a \\equiv 1 \\pmod{4}$; (b) **At least three distinct prime factors**: $\\omega(n) \\ge 3$.',
     keyIdea:
-      'Count factors of $2$ in $\\sigma(n) = 2n$: since $v_2(2n) = 1$, EXACTLY ONE prime-power factor $\\sigma(p^a)$ can be even (and it must satisfy $\\sigma(p^a) \\equiv 2 \\pmod{4}$), forcing all other exponents even and pinning $p \\equiv a \\equiv 1 \\pmod{4}$. Then bound $\\sigma(n)/n < \\prod \\frac{p_i}{p_i - 1}$.',
+      'Start by checking the $2$-adic valuation of $\\sigma(n) = 2n$: since $v_2(2n) = 1$, exactly one prime-power factor $\\sigma(p^a)$ can be even (and must satisfy $\\sigma(p^a) \\equiv 2 \\pmod{4}$), forcing all other exponents to be even and pinning $p \\equiv a \\equiv 1 \\pmod{4}$. For part (b), compare $\\sigma(n)/n = 2$ with the upper bound $\\prod \\frac{p_i}{p_i - 1}$.',
     steps: [
       {
         label: '1. Exact 2-adic valuation v₂(σ(n)) = 1',
         math: ['n = \\prod_{i=1}^r p_i^{e_i} \\text{ odd}, \\quad \\sigma(n) = 2n \\implies v_2\\!\\left(\\prod_{i=1}^r \\sigma(p_i^{e_i})\\right) = v_2(2n) = 1'],
-        note: 'Since $n$ is odd, $2n \\equiv 2 \\pmod{4}$, so $\\prod_{i=1}^r \\sigma(p_i^{e_i})$ is divisible by $2$ but NOT by $4$. Therefore, EXACTLY ONE factor $\\sigma(p^a)$ is even (with $\\sigma(p^a) \\equiv 2 \\pmod{4}$), and all other factors $\\sigma(q^{e})$ are odd.',
+        note: 'Since $n$ is odd, $2n \\equiv 2 \\pmod{4}$, so $\\prod_{i=1}^r \\sigma(p_i^{e_i})$ is divisible by $2$ but not by $4$. Therefore exactly one factor $\\sigma(p^a)$ is even (with $\\sigma(p^a) \\equiv 2 \\pmod{4}$), and all other factors $\\sigma(q^{e})$ are odd.',
         isKeyManipulation: true,
         tag: 'v2-one',
         chips: [{ text: '$v_2(\\sigma(n)) = 1$', tone: 'blue', tag: 'v2-one' }],
@@ -375,7 +375,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Two killer techniques in one theorem: (1) track exact $2$-adic valuation $v_2(\\sigma(n))$ to force exponents mod $2$ and $4$; (2) upper-bound $\\sigma(n)/n < \\prod_{p\\mid n} \\frac{p}{p-1}$ to rule out small $\\omega(n)$.',
+      'Two reusable ideas appear together here: tracking $v_2(\\sigma(n))$ restricts prime exponents modulo $2$ and $4$, and bounding $\\sigma(n)/n < \\prod_{p\\mid n} \\frac{p}{p-1}$ rules out small values of $\\omega(n)$.',
     relations: [
       { kind: 'requires', target: '6/def-6.4' },
       { kind: 'appliesTo', target: '6/l1.2' },
@@ -393,7 +393,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     source: 'Burton 6.1',
     page: 228,
     statement:
-      '(a) Find the smallest positive integer $n$ with $\\tau(n) = 12$. (b) Prove that there is NO positive integer $n$ with $\\sigma(n) = 10$.',
+      '(a) Find the smallest positive integer $n$ with $\\tau(n) = 12$. (b) Prove that there is no positive integer $n$ with $\\sigma(n) = 10$.',
     keyIdea:
       'For (a), list all factorizations of $12$ into integers $\\ge 2$ and assign the largest exponents to the smallest primes $2, 3, 5$; for (b), observe $\\sigma(n) \\ge n + 1$ for $n > 1$, so any solution must satisfy $n \\le 9$, which we check exhaustively.',
     steps: [
@@ -425,7 +425,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Because $\\sigma(n) \\ge n + 1$ for every $n > 1$, solving $\\sigma(n) = K$ is ALWAYS a finite search over $n \\le K - 1$ (with $n = K - 1$ working iff $K - 1$ is prime).',
+      'Because $\\sigma(n) \\ge n + 1$ for every $n > 1$, solving $\\sigma(n) = K$ reduces to a finite search over $n \\le K - 1$ (with $n = K - 1$ working if and only if $K - 1$ is prime).',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
       { kind: 'motivates', target: '6/l2.6' },
@@ -444,12 +444,12 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       'Prove that $\\sigma(n)$ is odd if and only if $n = m^2$ or $n = 2m^2$ for some positive integer $m$.',
     keyIdea:
-      'Factor $\\sigma(n) = \\sigma(2^a) \\prod_{p_i \\text{ odd}} \\sigma(p_i^{e_i})$. The $2$-factor $\\sigma(2^a) = 2^{a+1} - 1$ is ALWAYS odd, while each odd-prime factor $\\sigma(p_i^{e_i}) \\equiv e_i + 1 \\pmod{2}$ is odd iff $e_i$ is even.',
+      'Factor $\\sigma(n) = \\sigma(2^a) \\prod_{p_i \\text{ odd}} \\sigma(p_i^{e_i})$. The power-of-$2$ factor $\\sigma(2^a) = 2^{a+1} - 1$ is always odd, while each odd-prime factor $\\sigma(p_i^{e_i}) \\equiv e_i + 1 \\pmod{2}$ is odd if and only if $e_i$ is even.',
     steps: [
       {
         label: '1. Split σ(n) into its 2-part and odd-prime part',
         math: ['n = 2^a \\prod_{i=1}^r p_i^{e_i} \\; (p_i \\text{ odd}) \\implies \\sigma(n) = \\sigma(2^a) \\prod_{i=1}^r \\sigma(p_i^{e_i})'],
-        note: 'Because $\\sigma$ is multiplicative, it splits into one factor per prime power, and a product of integers is odd if and only if every single factor is odd, so we can test each prime power separately!',
+        note: 'Because $\\sigma$ is multiplicative, it factors across prime powers, and a product of integers is odd if and only if every factor is odd. This lets us test parity one prime power at a time.',
         tag: 'split-2',
         chips: [{ text: '$\\sigma(n) \\text{ odd} \\iff \\text{all factors odd}$', tone: 'blue', tag: 'split-2' }],
       },
@@ -459,7 +459,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           '\\sigma(2^a) = 2^{a+1} - 1 \\equiv 1 \\pmod{2} \\quad (\\text{always odd for every } a \\ge 0)',
           '\\sigma(p^e) = 1 + p + p^2 + \\cdots + p^e \\equiv e + 1 \\pmod{2} \\quad (p \\text{ odd})',
         ],
-        note: 'Thus $a = v_2(n)$ is completely unrestricted, whereas every odd prime $p_i \\mid n$ MUST have an even exponent $e_i = 2b_i$.',
+        note: 'Thus $a = v_2(n)$ is completely unrestricted, whereas every odd prime $p_i \\mid n$ must have an even exponent $e_i = 2b_i$.',
         isKeyManipulation: true,
         tag: 'parity-crit',
         chips: [{ text: '$a \\text{ free},\\; e_i \\text{ even}$', tone: 'green', tag: 'parity-crit' }],
@@ -476,7 +476,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Contrast the two classic parity theorems side-by-side: $\\tau(n)$ is odd $\\iff n = m^2$, whereas $\\sigma(n)$ is odd $\\iff n = m^2$ or $n = 2m^2$ (because $\\sigma(2^a) = 2^{a+1}-1$ is always odd!).',
+      'Compare the two parity characterizations: $\\tau(n)$ is odd $\\iff n = m^2$, whereas $\\sigma(n)$ is odd $\\iff n = m^2$ or $n = 2m^2$, because $\\sigma(2^a) = 2^{a+1} - 1$ is always odd.',
     relations: [
       { kind: 'commonlyConfusedWith', target: '6/thm-6.3' },
     ],
@@ -549,7 +549,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           {
             label: '2. Mod-25 congruence via 16ᵏ = (1 + 15)ᵏ ≡ 1 + 15k (mod 25)',
             math: ['16^k = (1 + 15)^k \\equiv 1 + 15k \\pmod{25} \\implies n \\equiv 4(1+15k)(7 + 120k) \\equiv 28 + 900k \\equiv 3 \\pmod{25}'],
-            note: 'By binomial expansion $(1+15)^k \\equiv 1 + 15k \\pmod{25}$ because $25 \\mid 15^2$. Expanding modulo $25$ kills both the $k$-term ($4(120 + 105)k = 900k \\equiv 0 \\pmod{25}$) and the $k^2$-term ($4(15k)(120k) = 7200k^2 \\equiv 0 \\pmod{25}$)!',
+            note: 'By binomial expansion $(1+15)^k \\equiv 1 + 15k \\pmod{25}$ because $25 \\mid 15^2$. Expanding modulo $25$ eliminates both the $k$-term ($4(120 + 105)k = 900k \\equiv 0 \\pmod{25}$) and the $k^2$-term ($4(15k)(120k) = 7200k^2 \\equiv 0 \\pmod{25}$).',
             isKeyManipulation: true,
             tag: 'crt-25',
             chips: [{ text: '$n \\equiv 3 \\pmod{25}$', tone: 'green', tag: 'crt-25' }],
@@ -584,7 +584,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       'Find all prime numbers $p$ such that $p^2 + 11$ has exactly $6$ positive divisors (i.e., $\\tau(p^2 + 11) = 6$).',
     keyIdea:
-      'For every prime $p \\ge 5$, $p$ is coprime to $6$, so $p^2 \\equiv 1 \\pmod{12}$ and therefore $12 \\mid (p^2 + 11)$; since $\\tau(12) = 6$ already, any proper multiple of $12$ has strictly more than $6$ divisors!',
+      'Test $p = 2, 3$ first; for every prime $p \\ge 5$, $\\gcd(p, 6) = 1$ forces $p^2 \\equiv 1 \\pmod{12}$ and hence $12 \\mid (p^2 + 11)$. Because $\\tau(12) = 6$ already, any strictly larger multiple of $12$ has at least $7$ divisors.',
     steps: [
       {
         label: '1. Test small primes p = 2 and p = 3',
@@ -604,14 +604,14 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '3. Strict monotonicity of τ under divisibility eliminates p ≥ 5',
         math: ['p \\ge 5 \\implies p^2 + 11 \\ge 36 > 12,\\quad 12 \\mid (p^2 + 11) \\implies \\tau(p^2 + 11) \\ge \\tau(12) + 1 = 7 > 6'],
-        note: 'Every divisor of $12$ (all $6$ of them: $1, 2, 3, 4, 6, 12$) divides $p^2 + 11$, AND $p^2 + 11 > 12$ itself is a 7th distinct divisor! Thus $\\tau(p^2 + 11) \\ge 7$, contradiction. Hence $p = 3$ is the unique prime.',
+        note: 'All six divisors of $12$ ($1, 2, 3, 4, 6, 12$) divide $p^2 + 11$, and $p^2 + 11 > 12$ itself provides a seventh distinct divisor. Thus $\\tau(p^2 + 11) \\ge 7$, contradiction. Hence $p = 3$ is the unique prime.',
         isKeyManipulation: true,
         tag: 'mono-tau',
         chips: [{ text: '$a \\mid b,\\; a < b \\implies \\tau(b) > \\tau(a)$', tone: 'gold', tag: 'mono-tau' }],
       },
     ],
     takeaway:
-      'Whenever $p$ is prime and you see $p^2 + c$, immediately test $p^2 \\equiv 1 \\pmod{24}$ for $p \\ge 5$: if a fixed number $d \\mid (1 + c)$ already has $\\tau(d) \\ge K$, strict monotonicity $d \\mid N,\\, d < N \\implies \\tau(N) \\ge \\tau(d) + 1$ kills all $p \\ge 5$ in one line!',
+      'When $p$ is prime and $p^2 + c$ appears, check $p^2 \\equiv 1 \\pmod{24}$ for $p \\ge 5$: if some fixed divisor $d \\mid (1 + c)$ already has $\\tau(d) \\ge K$, monotonicity ($d \\mid N$ and $d < N \\implies \\tau(N) \\ge \\tau(d) + 1$) immediately rules out all $p \\ge 5$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -642,10 +642,10 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '2. Verify Part (a) directly at n = 12',
         math: [
-          '\\text{Product: } (2 - 2)(2 - 3) = 0 \\qquad (\\text{indeed } F(n) = 0 \\text{ for all even } n!)',
+          '\\text{Product: } (2 - 2)(2 - 3) = 0 \\qquad (\\text{indeed } F(n) = 0 \\text{ for all even } n)',
           '\\text{Direct sum: } \\mu(1)\\varphi(1)+\\mu(2)\\varphi(2)+\\mu(3)\\varphi(3)+\\mu(6)\\varphi(6) = 1(1)-1(1)-1(2)+1(2) = 0',
         ],
-        note: 'Look at how the prime-power product explains the cancellation instantly: whenever $n$ is even, the $p = 2$ factor equals $(2 - 2) = 0$, annihilating the entire divisor sum in one stroke!',
+        note: 'The prime-power product makes the cancellation transparent: whenever $n$ is even, the $p = 2$ factor equals $2 - 2 = 0$, forcing the entire divisor sum to vanish.',
         tag: 'verify-12',
         chips: [{ text: '$2 \\mid n \\implies F(n) = 0$', tone: 'green', tag: 'verify-12' }],
       },
@@ -666,7 +666,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Multiplicative inequalities like $\\varphi(n)\\tau(n) \\ge n$ or $\\sigma(n)/n < \\prod p/(p-1)$ should ALWAYS be written as a product over $p^e \\parallel n$ so you only bound a single two-variable expression in $(p, e)$.',
+      'Write multiplicative inequalities such as $\\varphi(n)\\tau(n) \\ge n$ or $\\sigma(n)/n < \\prod p/(p-1)$ as a product over $p^e \\parallel n$, reducing the inequality to bounding a single two-variable factor in $(p, e)$.',
     relations: [
       { kind: 'requires', target: '6/def-6.13' },
       { kind: 'requires', target: '6/thm-6.2' },

@@ -424,7 +424,7 @@ export const linearDiophantineProof: ProofModule = {
           { text: `d = gcd(${aCoef}, ${bCoef}) = ${lat.d}`, color: pal.gold, tag: 'line' },
           { text: `${lat.d} ∤ ${c} (${c} ≡ ${c % lat.d} mod ${lat.d})`, color: pal.red, size: 18, divider: true, tag: 'line' },
           { text: `LHS always divisible by ${lat.d}`, color: pal.muted, size: 17, tag: 'line' },
-          { text: `Zero integer solutions!`, color: pal.red, divider: true, tag: 'count', highlight: pal.red },
+          { text: `Zero integer solutions`, color: pal.red, divider: true, tag: 'count', highlight: pal.red },
         ];
 
     drawSummaryCard(

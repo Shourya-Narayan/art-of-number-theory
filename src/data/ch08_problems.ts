@@ -22,7 +22,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Compute $v_2(100!)$, $v_3(100!)$, and $v_5(100!)$. Hence determine the exact number of trailing zeros of $100!$ in base $10$ and in base $12$.',
     keyIdea:
-      'Apply Legendre’s floor formula (Thm 8.5) at $p = 2, 3, 5$ (cross-checking with base-$p$ digits!), then take $\\min_{p \\mid b} \\lfloor v_p(100!) / v_p(b) \\rfloor$ for bases $b = 10$ and $b = 12$!',
+      'Apply Legendre’s floor formula (Thm 8.5) at $p = 2, 3, 5$ (cross-checking with base-$p$ digits), then take $\\min_{p \\mid b} \\lfloor v_p(100!) / v_p(b) \\rfloor$ for bases $b = 10$ and $b = 12$.',
     steps: [
       {
         label: '1. Evaluate v₂(100!), v₃(100!), and v₅(100!) via Legendre',
@@ -43,16 +43,16 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Base 10: $24$ trailing zeros', tone: 'green', tag: 'base-10' }],
       },
       {
-        label: '3. Compute trailing zeros in base 12 = 2² · 3¹ (check BOTH primes!)',
+        label: '3. Compute trailing zeros in base 12 = 2² · 3¹ (check both primes)',
         math: ['12^k \\mid 100! \\iff 2k \\le 97 \\text{ and } k \\le 48 \\implies \\max k = \\min\\!\\left(\\left\\lfloor \\frac{97}{2} \\right\\rfloor,\\; 48\\right) = \\min(48, 48) = 48'],
-        note: 'In base $12$, BOTH $2^2$ ($\\lfloor 97/2 \\rfloor = 48$) and $3$ ($48$) tie at $48$ trailing zeros!',
+        note: 'In base $12$, both $2^2$ ($\\lfloor 97/2 \\rfloor = 48$) and $3$ ($48$) give the exact same cap of $48$ trailing zeros.',
         isKeyManipulation: true,
         tag: 'base-12',
         chips: [{ text: 'Base 12: $\\min(48, 48) = 48$ zeros', tone: 'gold', tag: 'base-12' }],
       },
     ],
     takeaway:
-      'Trailing zeros of $n!$ in composite base $b = \\prod p_i^{e_i}$ equal $\\min_i \\lfloor v_{p_i}(n!)/e_i \\rfloor$; always check the dominant small-prime power ($2^2$ in base $12$) alongside the largest prime factor ($3$)!',
+      'Trailing zeros of $n!$ in composite base $b = \\prod p_i^{e_i}$ equal $\\min_i \\lfloor v_{p_i}(n!)/e_i \\rfloor$; check the small prime power ($2^2$ in base $12$) alongside the largest prime factor ($3$).',
     relations: [
       { kind: 'requires', target: '8/thm-8.5' },
       { kind: 'motivates', target: '8/l2.1' },
@@ -71,12 +71,12 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Prove that $2^n \\nmid n!$ for every positive integer $n$. Moreover, determine all positive integers $n$ for which $2^{n-1} \\mid n!$.',
     keyIdea:
-      'Legendre’s digit-sum formula (Thm 8.5) at $p = 2$ simplifies to $v_2(n!) = n - S_2(n)$, converting factorial $2$-adic divisibility directly into binary digit counts!',
+      'Legendre’s digit-sum formula (Thm 8.5) at $p = 2$ simplifies to $v_2(n!) = n - S_2(n)$, turning factorial $2$-adic divisibility directly into binary digit counts.',
     steps: [
       {
         label: '1. Apply Legendre’s digit-sum formula at p = 2',
         math: ['v_2(n!) = \\frac{n - S_2(n)}{2 - 1} = n - S_2(n)'],
-        note: 'At $p = 2$, the denominator $p - 1 = 1$ vanishes and $S_2(n)$ simply counts the $1$-bits in binary; so $v_2(n!)$ is literally $n$ minus its binary popcount!',
+        note: 'At $p = 2$, the denominator $p - 1$ equals $1$ and $S_2(n)$ counts the $1$-bits in the binary expansion of $n$, giving $v_2(n!) = n - S_2(n)$.',
         isKeyManipulation: true,
         tag: 'v2-s2',
         chips: [{ text: '$v_2(n!) = n - S_2(n)$', tone: 'blue', tag: 'v2-s2' }],
@@ -98,7 +98,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Remember $v_2(n!) = n - S_2(n)$ by heart: $S_2(n) \\ge 1$ instantly blocks $2^n \\mid n!$, while $S_2(n) = 1$ characterizes powers of $2$!',
+      'Keep $v_2(n!) = n - S_2(n)$ at hand: $S_2(n) \\ge 1$ rules out $2^n \\mid n!$, and $S_2(n) = 1$ characterizes powers of $2$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.5' },
     ],
@@ -116,12 +116,12 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Using Kummer’s Theorem, compute $v_2\\!\\binom{100}{37}$, $v_3\\!\\binom{100}{37}$, and $v_5\\!\\binom{100}{37}$ both via base-$p$ carries and via digit sums.',
     keyIdea:
-      'Write $\\binom{100}{37} = \\binom{37 + 63}{37}$ and apply Kummer’s Theorem (Thm 8.6) by expanding $37$, $63$, and $100$ in bases $2$, $3$, and $5$; counting carries and verifying against $(S_p(37) + S_p(63) - S_p(100))/(p - 1)$!',
+      'Write $\\binom{100}{37} = \\binom{37 + 63}{37}$ and apply Kummer’s Theorem (Thm 8.6) by expanding $37$, $63$, and $100$ in bases $2$, $3$, and $5$, counting carries and checking against $(S_p(37) + S_p(63) - S_p(100))/(p - 1)$.',
     steps: [
       {
         label: '1. Prime p = 2: 6 cascading binary carries in 37 + 63 = 100',
         math: ['37 = (100101)_2 \\;(S_2=3),\\quad 63 = (111111)_2 \\;(S_2=6),\\quad 100 = (1100100)_2 \\;(S_2=3) \\implies v_2\\!\\binom{100}{37} = \\frac{3 + 6 - 3}{2 - 1} = 6'],
-        note: 'Adding $37 + 63$ bit by bit sparks a carry at position $0$ ($1 + 1 = 2$) that cascades through positions $1, 2, 3, 4, 5$ before stopping at position $6$; exactly $6$ carries!',
+        note: 'Adding $37 + 63$ bit by bit starts a carry at position $0$ ($1 + 1 = 2$) that propagates through positions $1, 2, 3, 4, 5$ before stopping at position $6$, giving $6$ carries.',
         isKeyManipulation: true,
         tag: 'kum-p2',
         chips: [{ text: '$v_2\\binom{100}{37} = 6$', tone: 'blue', tag: 'kum-p2' }],
@@ -136,14 +136,14 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Prime p = 5: 2 carries in positions 0 and 1 in base 5',
         math: ['37 = (122)_5 \\;(S_5=5),\\quad 63 = (223)_5 \\;(S_5=7),\\quad 100 = (400)_5 \\;(S_5=4) \\implies v_5\\!\\binom{100}{37} = \\frac{5 + 7 - 4}{5 - 1} = 2'],
-        note: 'Adding $(122)_5 + (223)_5$: pos $0$ gives $2+3=5$ (carry $1$), pos $1$ gives $2+2+1=5$ (carry $1$), pos $2$ gives $1+2+1=4$ (carry $0$). Totals: $v_2 = 6,\\; v_3 = 1,\\; v_5 = 2$!',
+        note: 'Adding $(122)_5 + (223)_5$: position $0$ gives $2+3=5$ (carry $1$), position $1$ gives $2+2+1=5$ (carry $1$), position $2$ gives $1+2+1=4$ (carry $0$). Totals: $v_2 = 6,\\; v_3 = 1,\\; v_5 = 2$.',
         isKeyManipulation: true,
         tag: 'kum-p5',
         chips: [{ text: '$v_5\\binom{100}{37} = 2$', tone: 'gold', tag: 'kum-p5' }],
       },
     ],
     takeaway:
-      'Counting carries in $k + (N - k) = N$ and evaluating $(S_p(k) + S_p(N - k) - S_p(N))/(p - 1)$ always agree; running both catches arithmetic slips in seconds!',
+      'Counting carries in $k + (N - k) = N$ and evaluating $(S_p(k) + S_p(N - k) - S_p(N))/(p - 1)$ always agree; checking both catches arithmetic errors quickly.',
     relations: [
       { kind: 'requires', target: '8/thm-8.6' },
     ],
@@ -161,7 +161,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Evaluate each of the following valuations: (a) $v_3(7^{81} - 4^{81})$, (b) $v_5(11^{75} + 14^{75})$, (c) $v_2(5^{24} - 3^{24})$, (d) $v_2(5^{24} + 3^{24})$.',
     keyIdea:
-      'Walk cleanly down the LTE decision flowchart (Fig 8.5), checking $p \\nmid x, y$, $p \\mid x \\mp y$, exponent parity, and $4 \\mid x - y$ vs. $4 \\nmid x - y$ for $p = 2$!',
+      'Work through the LTE decision chart (Fig 8.5), checking $p \\nmid x, y$, $p \\mid x \\mp y$, exponent parity, and whether $4 \\mid (x - y)$ for $p = 2$.',
     steps: [
       {
         label: '1. Parts (a) and (b): Odd-prime difference & sum LTE (Thm 8.9)',
@@ -169,14 +169,14 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           '\\text{(a) } 3 \\mid 7 - 4,\\; 3 \\nmid 7, 4 \\implies v_3(7^{81} - 4^{81}) = v_3(3) + v_3(81) = 1 + 4 = 5',
           '\\text{(b) } 5 \\mid 11 + 14,\\; 5 \\nmid 11, 14,\\; 75 = 3 \\cdot 5^2 \\text{ odd} \\implies v_5(11^{75} + 14^{75}) = v_5(25) + v_5(75) = 2 + 2 = 4',
         ],
-        note: 'Before firing odd-prime sum LTE in part (b), always check the exponent parity: because $75$ is ODD, $v_5(11^{75} + 14^{75})$ splits cleanly into $v_5(11 + 14) + v_5(75) = 2 + 2 = 4$!',
+        note: 'Before applying odd-prime sum LTE in part (b), verify the exponent parity: because $75$ is odd, $v_5(11^{75} + 14^{75})$ equals $v_5(11 + 14) + v_5(75) = 2 + 2 = 4$.',
         tag: 'odd-ab',
         chips: [{ text: '(a) $= 5$, (b) $= 4$', tone: 'blue', tag: 'odd-ab' }],
       },
       {
-        label: '2. Part (c): General even-n p = 2 LTE (4 ∤ 5 − 3!)',
+        label: '2. Part (c): General even-n p = 2 LTE (4 ∤ 5 − 3)',
         math: ['v_2(5^{24} - 3^{24}) = v_2(5 - 3) + v_2(5 + 3) + v_2(24) - 1 = 1 + 3 + 3 - 1 = 6'],
-        note: 'Because $4 \\nmid 5 - 3 = 2$ and $n = 24$ is even, Thm 8.10(2) adds $v_2(5 + 3) - 1 = 2$ extra factors of $2$ beyond naive $1 + 3 = 4$!',
+        note: 'Because $4 \\nmid (5 - 3) = 2$ and $n = 24$ is even, Thm 8.10(2) adds $v_2(5 + 3) - 1 = 2$ beyond the naive value $1 + 3 = 4$.',
         isKeyManipulation: true,
         tag: 'even-c',
         chips: [{ text: '(c) $= 1 + 3 + 3 - 1 = 6$', tone: 'green', tag: 'even-c' }],
@@ -184,14 +184,14 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Part (d): Even-n sum trap locks v₂(5²⁴ + 3²⁴) = 1',
         math: ['5^{24} + 3^{24} \\equiv 1 + 1 = 2 \\pmod{4} \\implies v_2(5^{24} + 3^{24}) = 1'],
-        note: 'By Thm 8.10(4), sums of even powers of odd integers NEVER lift above $v_2 = 1$. Final answers: $5, 4, 6, 1$.',
+        note: 'By Thm 8.10(4), sums of even powers of odd integers never have $v_2 > 1$. Final answers: $5, 4, 6, 1$.',
         isKeyManipulation: true,
         tag: 'trap-d',
-        chips: [{ text: '(d) $= 1$ (even-$n$ sum trap)', tone: 'gold', tag: 'trap-d' }],
+        chips: [{ text: '(d) $= 1$ (even-$n$ sum case)', tone: 'gold', tag: 'trap-d' }],
       },
     ],
     takeaway:
-      'Before computing $v_2(x^n \\pm y^n)$ for even $n$, pause on two automatic reflexes: sums $x^n + y^n$ lock at $v_2 = 1$, while differences $x^n - y^n$ require $v_2(x - y) + v_2(x + y) + v_2(n) - 1$!',
+      'Before computing $v_2(x^n \\pm y^n)$ for even $n$, remember both rules: sums $x^n + y^n$ stay at $v_2 = 1$, while differences $x^n - y^n$ equal $v_2(x - y) + v_2(x + y) + v_2(n) - 1$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.10' },
       { kind: 'requires', target: '8/thm-8.9' },
@@ -210,7 +210,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Find all triples $(a, b, c)$ of non-negative integers with $a \\ge b \\ge c \\ge 0$ satisfying $3^a + 3^b + 3^c = 2457$.',
     keyIdea:
-      'Factor $2457 = 27 \\cdot 91$ and peel off $c$, then $b$, then $a$ using the Unique Minimum Principle (Lem 8.4) at $p = 3$, explicitly checking equal-exponent collapses $b = c$ and $a = b$!',
+      'Factor $2457 = 27 \\cdot 91$ and peel off $c$, then $b$, then $a$ using the Unique Minimum Principle (Lem 8.4) at $p = 3$, checking equal-exponent cases $b = c$ and $a = b$ first.',
     steps: [
       {
         label: '1. Factor 2457 = 3³ · 91 and eliminate b = c collapses',
@@ -218,14 +218,14 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           '2457 = 27 \\cdot 91 = 3^3 \\cdot 7 \\cdot 13 \\implies v_3(2457) = 3',
           'a = b = c \\implies 3^{c+1} = 2457 \\; (\\times); \\qquad a > b = c \\implies 3^a + 2 \\cdot 3^c = 2457 \\implies c = 3,\\; 3^{a-3} = 89 \\; (\\times)',
         ],
-        note: 'When $a > b = c$, $v_3(2 \\cdot 3^c) = c < a = v_3(3^a)$, so Lem 8.4 still forces $c = 3$, leaving $3^{a-3} = 91 - 2 = 89$, impossible!',
+        note: 'When $a > b = c$, $v_3(2 \\cdot 3^c) = c < a = v_3(3^a)$, so Lem 8.4 still forces $c = 3$, leaving $3^{a-3} = 91 - 2 = 89$, which is impossible.',
         tag: 'elim-eq',
         chips: [{ text: '$b = c$ impossible $\\implies a \\ge b > c$', tone: 'blue', tag: 'elim-eq' }],
       },
       {
         label: '2. Peel c = 3 via Lem 8.4 and divide by 27',
         math: ['a \\ge b > c \\xrightarrow{\\text{Lem 8.4}} c = v_3(2457) = 3 \\implies 3^{a-3} + 3^{b-3} = 91 - 1 = 90 = 3^2 \\cdot 10'],
-        note: 'With $c$ strictly smallest, $v_3(3^c) = c$ is the unique minimum, pinning $c = 3$ and reducing the equation to $3^{a-3} + 3^{b-3} = 90$!',
+        note: 'With $c$ strictly smallest, $v_3(3^c) = c$ is the unique minimum, pinning $c = 3$ and reducing the equation to $3^{a-3} + 3^{b-3} = 90$.',
         isKeyManipulation: true,
         tag: 'peel-c',
         chips: [{ text: '$c = 3 \\implies 3^{a-3} + 3^{b-3} = 90$', tone: 'green', tag: 'peel-c' }],
@@ -233,14 +233,14 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Peel b = 5 and solve a = 7',
         math: ['a = b \\implies 2 \\cdot 3^{b-3} = 90 \\implies 3^{b-3} = 45 \\; (\\times); \\qquad a > b \\implies b - 3 = v_3(90) = 2 \\implies b = 5,\\; 3^{a-5} = 9 \\implies a = 7'],
-        note: 'Ruling out $a = b$ (since $45$ is not a power of $3$) forces $a > b$, so the Unique Minimum Principle locks $b - 3 = v_3(90) = 2$ ($b = 5$) and $3^{a-5} = 9$ ($a = 7$); check $2187 + 243 + 27 = 2457$!',
+        note: 'Ruling out $a = b$ (since $45$ is not a power of $3$) forces $a > b$, so the Unique Minimum Principle locks $b - 3 = v_3(90) = 2$ ($b = 5$) and $3^{a-5} = 9$ ($a = 7$); checking gives $2187 + 243 + 27 = 2457$.',
         isKeyManipulation: true,
         tag: 'sol-753',
         chips: [{ text: 'Unique triple $(7, 5, 3)$', tone: 'gold', tag: 'sol-753' }],
       },
     ],
     takeaway:
-      'In any ordered sum of prime powers $p^{a_1} \\pm \\dots \\pm p^{a_k} = N$, check equal-exponent collapses first; once the smallest exponent is isolated, the Unique Minimum Principle locks it directly to $v_p(N)$!',
+      'In an ordered sum of prime powers $p^{a_1} \\pm \\dots \\pm p^{a_k} = N$, check equal-exponent cases first; once the smallest exponent is strictly unique, Lemma 8.4 sets it equal to $v_p(N)$.',
     relations: [
       { kind: 'requires', target: '8/lem-8.4' },
       { kind: 'motivates', target: '8/l2.3' },
@@ -264,12 +264,12 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Find the smallest integer $n$ for which $\\dfrac{50!}{24^n}$ is not an integer.',
     keyIdea:
-      'First verify all $n \\le 0$ give integers ($50! \\cdot 24^{|n|} \\in \\mathbb{Z}$), so $n \\ge 1$; then factor $24 = 2^3 \\cdot 3$ and compare $3n \\le v_2(50!)$ against $n \\le v_3(50!)$ via Legendre’s formula (Thm 8.5)!',
+      'First verify that every $n \\le 0$ gives an integer ($50! \\cdot 24^{|n|} \\in \\mathbb{Z}$), so $n \\ge 1$. Then factor $24 = 2^3 \\cdot 3$ and compare $3n \\le v_2(50!)$ against $n \\le v_3(50!)$ via Legendre’s formula (Thm 8.5).',
     steps: [
       {
         label: '1. Eliminate n ≤ 0 and translate 24ⁿ | 50! to p-adic bounds',
         math: ['n \\le 0 \\implies \\frac{50!}{24^n} = 50! \\cdot 24^{|n|} \\in \\mathbb{Z}; \\qquad 24 = 2^3 \\cdot 3 \\implies \\bigl(24^n \\mid 50! \\iff 3n \\le v_2(50!) \\text{ and } n \\le v_3(50!)\\bigr)'],
-        note: 'Checking $n \\le 0$ first is essential on CMI Part A, where negative integers are allowed unless excluded!',
+        note: 'Checking $n \\le 0$ first is necessary whenever the problem asks for the smallest integer $n$ rather than positive integer.',
         tag: 'cmi-neg',
         chips: [{ text: '$24 = 2^3 \\cdot 3 \\implies 3n \\le v_2,\\; n \\le v_3$', tone: 'blue', tag: 'cmi-neg' }],
       },
@@ -287,16 +287,16 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Identify the 2³ bottleneck at n ≤ 15 to conclude n = 16',
         math: ['24^n \\mid 50! \\iff n \\le \\min\\!\\left(\\left\\lfloor \\frac{47}{3} \\right\\rfloor,\\; 22\\right) = \\min(15, 22) = 15 \\implies \\text{smallest non-integral } n = 16'],
-        note: 'The bottleneck is $2^3$ ($15$), NOT the larger prime $3$ ($22$)! Hence $n = 16$ is the smallest integer making $50!/24^n \\notin \\mathbb{Z}$.',
+        note: 'The bottleneck is $2^3$ ($15$), not the larger prime $3$ ($22$). Hence $n = 16$ is the smallest integer making $50!/24^n \\notin \\mathbb{Z}$.',
         isKeyManipulation: true,
         tag: 'ans-16',
         chips: [{ text: 'Answer: $n = 16$', tone: 'gold', tag: 'ans-16' }],
       },
     ],
     pitfall:
-      'On $m!/b^n \\notin \\mathbb{Z}$, never assume the largest prime factor of $b$ is the bottleneck: here $2^3$ runs out at $15$ long before $3$ runs out at $22$!',
+      'On $m!/b^n \\notin \\mathbb{Z}$, do not assume the largest prime factor of $b$ is the bottleneck: here $2^3$ runs out at $15$ well before $3$ runs out at $22$.',
     takeaway:
-      'On $m!/b^n \\notin \\mathbb{Z}$, always check two things: (1) $n \\le 0$ gives an integer so $n \\ge 1$, and (2) compute $\\min_{p_i \\mid b} \\lfloor v_{p_i}(m!)/e_i \\rfloor$ across ALL prime factors of $b$!',
+      'On $m!/b^n \\notin \\mathbb{Z}$, check two things: $n \\le 0$ always gives an integer so $n \\ge 1$, and the maximal exponent is $\\min_{p_i \\mid b} \\lfloor v_{p_i}(m!)/e_i \\rfloor$ across all prime factors of $b$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.5' },
     ],
@@ -316,7 +316,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $P$ be the set of all numbers obtained by multiplying five distinct integers between $1$ and $100$. What is the largest integer $n$ such that $2^n$ divides at least one element of $P$?\n(A) $8$  (B) $20$  (C) $24$  (D) $25$.',
     keyIdea:
-      'By Thm 8.2(1), $v_2(x_1 x_2 x_3 x_4 x_5) = \\sum_{i=1}^5 v_2(x_i)$; stratify $\\{1, \\dots, 100\\}$ from the top down by $v_2(x)$ (listing odd multiples of $64, 32, 16$) and greedily pick the five highest valuations!',
+      'By Thm 8.2(1), $v_2(x_1 x_2 x_3 x_4 x_5) = \\sum_{i=1}^5 v_2(x_i)$. Group $\\{1, \\dots, 100\\}$ from the top down by $v_2(x)$ (listing odd multiples of $64, 32, 16$) and choose the five largest valuations.',
     steps: [
       {
         label: '1. Convert the product valuation into an additive sum',
@@ -331,7 +331,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           'v_2(x) = 6: \\; \\{64\\} \\; (1\\text{ number}); \\qquad v_2(x) = 5: \\; \\{32, 96\\} \\; (2\\text{ numbers})',
           'v_2(x) = 4: \\; \\{16, 48, 80\\} \\; (3\\text{ numbers})',
         ],
-        note: 'Do NOT miss $96 = 3 \\cdot 32$ in the $v_2 = 5$ tier; odd multiples of $32$ continue past $64$!',
+        note: 'Do not overlook $96 = 3 \\cdot 32$ in the $v_2 = 5$ tier: odd multiples of $32$ continue past $64$.',
         isKeyManipulation: true,
         tag: 'stratify',
         chips: [{ text: 'Top tiers: $64$ ($6$), $32, 96$ ($5$), $16, 48, 80$ ($4$)', tone: 'green', tag: 'stratify' }],
@@ -339,16 +339,16 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Sum the five largest valuations to obtain 24: Option (C)',
         math: ['\\max v_2 = 6 + 5 + 5 + 4 + 4 = 24 \\qquad (\\text{attained by } 64 \\cdot 32 \\cdot 96 \\cdot 16 \\cdot 48 \\in P)'],
-        note: 'No five distinct elements can exceed $6 + 5 + 5 + 4 + 4 = 24$, and the explicit product attains $24$, matching Option **(C)**!',
+        note: 'No five distinct elements can exceed $6 + 5 + 5 + 4 + 4 = 24$, and the explicit product attains $24$, matching Option (C).',
         isKeyManipulation: true,
         tag: 'ans-24',
         chips: [{ text: 'Answer: (C) $24$', tone: 'gold', tag: 'ans-24' }],
       },
     ],
     pitfall:
-      'Two traps: “five distinct integers” forbids picking $64$ five times, AND $v_2$ does not vanish past $64$; $96 = 3 \\cdot 32$ contributes $v_2 = 5$!',
+      'Two common oversights: “five distinct integers” forbids repeating $64$, and multiples of $32$ continue past $64$ ($96 = 3 \\cdot 32$ still has $v_2 = 5$).',
     takeaway:
-      'To maximize $v_p$ of a $k$-element subset product in $\\{1, \\dots, N\\}$, list odd/coprime multiples of descending powers $p^M, p^{M-1}, \\dots$ from the top down and sum the top $k$ exponents!',
+      'To maximize $v_p$ of a $k$-element subset product in $\\{1, \\dots, N\\}$, list multiples of descending powers $p^M, p^{M-1}, \\dots$ coprime to $p$ and sum the top $k$ exponents.',
     relations: [
       { kind: 'requires', target: '8/thm-8.2' },
     ],
@@ -367,12 +367,12 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $a \\ge b \\ge c \\ge 0$ be integers such that $2^a + 2^b - 2^c = 144$. Then $a + b - c$ equals:\n(A) $7$  (B) $8$  (C) $9$  (D) $10$.',
     keyIdea:
-      'Factor $144 = 2^4 \\cdot 9$ and apply the Unique Minimum Principle (Lem 8.4) at $p = 2$ twice (after ruling out $b = c$ and $a = b$) to peel off $c = 4$, then $b = 5$, then $a = 7$!',
+      'Factor $144 = 2^4 \\cdot 9$ and apply the Unique Minimum Principle (Lem 8.4) at $p = 2$ twice (after ruling out $b = c$ and $a = b$) to determine $c = 4$, then $b = 5$, then $a = 7$.',
     steps: [
       {
         label: '1. Rule out b = c and peel c = v₂(144) = 4 via Lem 8.4',
         math: ['144 = 2^4 \\cdot 9; \\qquad b = c \\implies 2^a = 144 \\; (\\times) \\implies a \\ge b > c \\xrightarrow{\\text{Lem 8.4}} c = v_2(144) = 4'],
-        note: 'If $b = c$, then $2^b - 2^c$ cancels to leave $2^a = 144$ (impossible); therefore $b > c$, making $-2^c$ the unique smallest $2$-adic term and locking $c = v_2(144) = 4$ immediately!',
+        note: 'If $b = c$, then $2^b - 2^c$ cancels to leave $2^a = 144$, which is impossible; therefore $b > c$, making $-2^c$ the unique smallest $2$-adic term and forcing $c = v_2(144) = 4$.',
         isKeyManipulation: true,
         tag: 'peel-c4',
         chips: [{ text: '$c = v_2(144) = 4$', tone: 'blue', tag: 'peel-c4' }],
@@ -380,7 +380,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Divide by 16 and peel b − 4 = v₂(10) = 1',
         math: ['2^{a-4} + 2^{b-4} - 1 = 9 \\iff 2^{a-4} + 2^{b-4} = 10 = 2^1 \\cdot 5; \\qquad a = b \\implies 2^{a-3} = 10 \\; (\\times) \\implies b - 4 = v_2(10) = 1 \\implies b = 5'],
-        note: 'Dividing through by $16$ shrinks the equation to $2^{a-4} + 2^{b-4} = 10$; since $a = b$ cannot produce $10$, firing Lemma 8.4 a second time locks $b - 4 = v_2(10) = 1$, giving $b = 5$.',
+        note: 'Dividing through by $16$ reduces the equation to $2^{a-4} + 2^{b-4} = 10$; since $a = b$ cannot produce $10$, applying Lemma 8.4 a second time fixes $b - 4 = v_2(10) = 1$, giving $b = 5$.',
         isKeyManipulation: true,
         tag: 'peel-b5',
         chips: [{ text: '$b = 5$', tone: 'green', tag: 'peel-b5' }],
@@ -394,7 +394,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'On $2^a \\pm 2^b \\pm 2^c = N$, check equal-exponent cancellation ($b = c$) first, then peel off the smallest exponent as $v_2(N)$ and repeat!',
+      'On $2^a \\pm 2^b \\pm 2^c = N$, check equal-exponent cancellation ($b = c$) first, then peel off the smallest exponent as $v_2(N)$ and repeat.',
     relations: [
       { kind: 'requires', target: '8/lem-8.4' },
     ],
@@ -414,7 +414,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'The number of triples $(a, b, c)$ of positive integers satisfying $2^a - 5^b 7^c = 1$ is:\n(A) infinite  (B) $2$  (C) $1$  (D) $0$.',
     keyIdea:
-      'Reduce $2^a - 1 = 5^b 7^c$ modulo $5$ to force $4 \\mid a$ via $\\operatorname{ord}_5(2) = 4$, and watch $2^4 - 1 = 15$ immediately inject the forbidden prime factor $3$!',
+      'Before reaching for LTE or Zsigmondy, reduce $2^a - 1 = 5^b 7^c$ modulo $5$: $\\operatorname{ord}_5(2) = 4$ forces $4 \\mid a$, so $2^4 - 1 = 15$ divides $2^a - 1$, introducing the forbidden prime factor $3$.',
     steps: [
       {
         label: '1. Reduce 2ᵃ − 1 = 5ᵇ7ᶜ modulo 5 to force 4 | a',
@@ -427,10 +427,10 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Factor out 2⁴ − 1 = 15 to inject the forbidden prime 3',
         math: ['a = 4k \\implies 15 = 2^4 - 1 \\mid (2^4)^k - 1 = 2^a - 1 = 5^b 7^c \\implies 3 \\mid 5^b 7^c \\; (\\bot)'],
-        note: 'Once $4 \\mid a$, algebraic factoring pulls out $2^4 - 1 = 15$ as a divisor of $2^a - 1 = 5^b 7^c$, injecting the forbidden prime $3$, which Euclid’s Lemma completely forbids from dividing $5^b 7^c$!',
+        note: 'Once $4 \\mid a$, algebraic factoring pulls out $2^4 - 1 = 15$ as a divisor of $2^a - 1 = 5^b 7^c$, forcing $3 \\mid 5^b 7^c$, which contradicts Euclid’s Lemma.',
         isKeyManipulation: true,
         tag: 'inject-3',
-        chips: [{ text: '$3 \\mid 15 \\mid 5^b 7^c$ (contradiction!)', tone: 'red', tag: 'inject-3' }],
+        chips: [{ text: '$3 \\mid 15 \\mid 5^b 7^c$ (contradiction)', tone: 'red', tag: 'inject-3' }],
       },
       {
         label: '3. Conclude 0 solutions exist: Option (D)',
@@ -441,7 +441,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Before touching LTE or Zsigmondy on $a^x - 1 = \\prod p_i^{e_i}$, ALWAYS check $d = \\operatorname{ord}_{p_i}(a) \\mid x$: often the base factor $a^d - 1$ immediately injects an illegal prime!',
+      'Before applying LTE or Zsigmondy to $a^x - 1 = \\prod p_i^{e_i}$, check $d = \\operatorname{ord}_{p_i}(a) \\mid x$: often the factor $a^d - 1$ immediately introduces a prime not in the allowed set.',
   },
   {
     id: 'l2.5',
@@ -456,12 +456,12 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Show that for any positive integers $a$ and $b$, the product $(36a + b)(a + 36b)$ cannot be a power of $2$.',
     keyIdea:
-      'Normalize by dividing out the common $2$-adic power $2^r$ where $r = \\min(v_2(a), v_2(b))$ so at least one coordinate becomes odd, then reduce modulo $2$ to produce an odd factor $\\ge 37 > 1$!',
+      'Because $(36a + b)(a + 36b)$ is homogeneous of degree $2$ in $(a, b)$, divide out the common $2$-adic power $2^r$ where $r = \\min(v_2(a), v_2(b))$ so at least one coordinate is odd, then reduce modulo $2$ to produce an odd factor $\\ge 37 > 1$.',
     steps: [
       {
         label: '1. Factor out 2²ʳ using r = min(v₂(a), v₂(b))',
         math: ['(36a + b)(a + 36b) = 2^k, \\quad r := \\min\\bigl(v_2(a), v_2(b)\\bigr), \\quad a = 2^r a_0,\\; b = 2^r b_0 \\implies (36a_0 + b_0)(a_0 + 36b_0) = 2^{k - 2r}'],
-        note: 'Pulling out the highest common power $2^r$ from both $a$ and $b$ strips away all shared factors of $2$, guaranteeing that at least one of $a_0, b_0$ is odd, which will trigger a parity clash!',
+        note: 'Dividing both $a$ and $b$ by their highest shared power $2^r$ removes all common factors of $2$, ensuring that at least one of $a_0, b_0$ is odd.',
         isKeyManipulation: true,
         tag: 'norm-2r',
         chips: [{ text: 'At least one of $a_0, b_0$ is odd', tone: 'blue', tag: 'norm-2r' }],
@@ -472,21 +472,21 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           'a_0 \\text{ odd} \\implies a_0 + 36b_0 \\equiv 1 + 0 = 1 \\pmod{2}, \\quad a_0 + 36b_0 \\ge 1 + 36 = 37 > 1',
           'b_0 \\text{ odd} \\implies 36a_0 + b_0 \\equiv 0 + 1 = 1 \\pmod{2}, \\quad 36a_0 + b_0 \\ge 36 + 1 = 37 > 1',
         ],
-        note: 'Since both factors must be powers of $2$, the only odd power of $2$ is $1$, yet our odd factor is at least $37$!',
+        note: 'Since both factors must be powers of $2$, the only odd power of $2$ is $1$, contradicting that our odd factor is at least $37$.',
         isKeyManipulation: true,
         tag: 'odd-ge-37',
-        chips: [{ text: 'Odd factor $\\ge 37 > 1$ (contradiction!)', tone: 'red', tag: 'odd-ge-37' }],
+        chips: [{ text: 'Odd factor $\\ge 37 > 1$ (contradiction)', tone: 'red', tag: 'odd-ge-37' }],
       },
       {
         label: '3. Conclude (36a + b)(a + 36b) is never a power of 2',
         math: ['(36a + b)(a + 36b) \\neq 2^k \\qquad (\\forall a, b \\in \\mathbb{Z}_{>0},\\; k \\ge 0)'],
-        note: 'Normalizing by $2^{\\min(v_2(a), v_2(b))}$ turns a tricky-looking APMO problem into a 3-line parity knockout!',
+        note: 'Dividing out $2^{\\min(v_2(a), v_2(b))}$ reduces the problem immediately to an impossible parity condition on positive integers.',
         tag: 'apmo-done',
         chips: [{ text: 'Never a power of $2$ ✓', tone: 'gold', tag: 'apmo-done' }],
       },
     ],
     takeaway:
-      'Whenever a homogeneous expression in $(a, b)$ equals a prime power $p^k$, normalize by dividing out $p^{\\min(v_p(a), v_p(b))}$ so at least one variable is coprime to $p$, then reduce modulo $p$!',
+      'Whenever a homogeneous expression in $(a, b)$ equals a prime power $p^k$, divide out $p^{\\min(v_p(a), v_p(b))}$ so at least one variable is coprime to $p$, then reduce modulo $p$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.2' },
     ],
@@ -504,7 +504,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $a, b, c$ be nonzero integers. Prove that $\\dfrac{\\operatorname{lcm}(a, b, c)^2}{\\operatorname{lcm}(a, b)\\,\\operatorname{lcm}(b, c)\\,\\operatorname{lcm}(c, a)} = \\dfrac{\\gcd(a, b, c)^2}{\\gcd(a, b)\\,\\gcd(b, c)\\,\\gcd(c, a)}$.',
     keyIdea:
-      'Fix an arbitrary prime $p$, sort $x = v_p(a) \\le y = v_p(b) \\le z = v_p(c)$ by symmetry, and watch both $v_p(\\text{LHS})$ and $v_p(\\text{RHS})$ collapse identically to the middle exponent $-y$ via Thm 8.2(3)!',
+      'Fix an arbitrary prime $p$ and order $x = v_p(a) \\le y = v_p(b) \\le z = v_p(c)$ by symmetry. Applying Thm 8.2(3) reduces both $v_p(\\text{LHS})$ and $v_p(\\text{RHS})$ to the middle exponent $-y$.',
     steps: [
       {
         label: '1. Fix prime p and sort x = vₚ(a) ≤ y = vₚ(b) ≤ z = vₚ(c)',
@@ -519,7 +519,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           'v_p(\\text{LHS}) = 2\\max(x, y, z) - \\max(x, y) - \\max(y, z) - \\max(z, x) = 2z - (y + z + z) = -y',
           'v_p(\\text{RHS}) = 2\\min(x, y, z) - \\min(x, y) - \\min(y, z) - \\min(z, x) = 2x - (x + y + x) = -y',
         ],
-        note: 'Remarkably, BOTH the maximum-based expression and the minimum-based expression cancel $x$ and $z$ identically, leaving the exact middle exponent $-y$!',
+        note: 'Both the maximum-based expression and the minimum-based expression cancel $x$ and $z$, leaving the middle exponent $-y$.',
         isKeyManipulation: true,
         tag: 'both-minus-y',
         chips: [{ text: '$v_p(\\text{LHS}) = -y = v_p(\\text{RHS})$', tone: 'green', tag: 'both-minus-y' }],
@@ -527,13 +527,13 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Invoke global uniqueness on positive rationals (Thm 8.2(2))',
         math: ['v_p(\\text{LHS}) = v_p(\\text{RHS}) \\; (\\forall p) \\implies \\text{LHS} = \\text{RHS} \\quad (\\forall a, b, c \\in \\mathbb{Z} \\setminus \\{0\\})'],
-        note: 'Extends Thm 2.14(3) from Chapter 2 directly to all nonzero integers (positive or negative!).',
+        note: 'This extends Thm 2.14(3) from Chapter 2 directly to all nonzero integers, positive or negative.',
         tag: 'global-eq',
         chips: [{ text: 'Equal at every $p \\implies$ equal in $\\mathbb{Q}_{>0}$', tone: 'gold', tag: 'global-eq' }],
       },
     ],
     takeaway:
-      'Any symmetric rational identity in $\\gcd$ and $\\operatorname{lcm}$ collapses instantly: pass to $v_p$, sort $x \\le y \\le z$, and observe both sides equal the exact same linear combination of $x, y, z$!',
+      'Any symmetric rational identity in $\\gcd$ and $\\operatorname{lcm}$ reduces to linear arithmetic at a fixed prime $p$: order $x \\le y \\le z$ and compare the resulting combinations of $x, y, z$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.2' },
       { kind: 'generalizes', target: '2/thm-2.14' },
@@ -556,7 +556,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Prove that for any positive integers $m$ and $n$, the rational sum $S(m, n) = \\dfrac{1}{m} + \\dfrac{1}{m + 1} + \\dots + \\dfrac{1}{m + n}$ is never an integer.',
     keyIdea:
-      'Focus on $p = 2$: among $n + 1 \\ge 2$ consecutive positive integers $I = \\{m, m + 1, \\dots, m + n\\}$, between any two odd multiples of $2^k$ sits an even multiple of $2^k$ (a multiple of $2^{k+1}$!), forcing a UNIQUE integer $j^* \\in I$ to attain $k = \\max v_2(j) \\ge 1$!',
+      'Inspect $p = 2$ on the contiguous block $I = \\{m, m + 1, \\dots, m + n\\}$ ($n \\ge 1$). Between any two odd multiples of $2^k$ lies an even multiple of $2^k$ (hence a multiple of $2^{k+1}$), so the maximum $k = \\max_{j \\in I} v_2(j) \\ge 1$ is attained by a unique $j^* \\in I$.',
     steps: [
       {
         label: '1. Maximize v₂(j) across the interval I = {m, m + 1, …, m + n}',
@@ -566,24 +566,24 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$k = \\max_{j \\in I} v_2(j) \\ge 1$', tone: 'blue', tag: 'max-k' }],
       },
       {
-        label: '2. Prove the maximum k is attained by a UNIQUE integer j* ∈ I',
+        label: '2. Prove the maximum k is attained by a unique integer j* ∈ I',
         math: ['j_1 = 2^k q_1 < 2^k q_2 = j_2 \\; (q_1, q_2 \\text{ odd}) \\implies q_2 \\ge q_1 + 2 \\implies j_{\\text{mid}} := 2^k(q_1 + 1) \\in I,\\; v_2(j_{\\text{mid}}) \\ge k + 1 \\; (\\bot)'],
-        note: 'Because $q_1 + 1$ is even and sits strictly between $q_1$ and $q_2$, the midpoint $j_{\\text{mid}}$ lies inside the contiguous interval $I$ with strictly higher $2$-adic valuation, contradicting maximality of $k$!',
+        note: 'Because $q_1 + 1$ is even and sits strictly between $q_1$ and $q_2$, the midpoint $j_{\\text{mid}}$ lies inside the contiguous interval $I$ with strictly higher $2$-adic valuation, contradicting the maximality of $k$.',
         isKeyManipulation: true,
         tag: 'unique-jstar',
         chips: [{ text: 'Midpoint $2^k(q_1+1) \\in I$ has $v_2 \\ge k+1$', tone: 'red', tag: 'unique-jstar' }],
       },
       {
-        label: '3. Fire the Unique Minimum Principle (Lem 8.4) at p = 2',
+        label: '3. Apply the Unique Minimum Principle (Lem 8.4) at p = 2',
         math: ['v_2\\!\\left(\\frac{1}{j^*}\\right) = -k < v_2\\!\\left(\\frac{1}{j}\\right) \\; (\\forall j \\in I \\setminus \\{j^*\\}) \\implies v_2\\bigl(S(m, n)\\bigr) = -k < 0 \\implies S(m, n) \\notin \\mathbb{Z}'],
-        note: 'Because the unique denominator $j^*$ with maximal $v_2(j^*) = k$ beats every other term, Lemma 8.4 forces $v_2(S(m, n)) = -k < 0$, and no integer can ever have a negative $2$-adic valuation!',
+        note: 'Because the unique denominator $j^*$ with maximal $v_2(j^*) = k$ has strictly smallest $v_2(1/j) = -k$, Lemma 8.4 forces $v_2(S(m, n)) = -k < 0$, ruling out $S(m, n) \\in \\mathbb{Z}$.',
         isKeyManipulation: true,
         tag: 'v2-neg-k',
         chips: [{ text: '$v_2(S(m, n)) = -k < 0 \\implies \\notin \\mathbb{Z}$', tone: 'gold', tag: 'v2-neg-k' }],
       },
     ],
     takeaway:
-      'Between any two odd multiples of $2^k$ sits an even multiple of $2^k$ (a multiple of $2^{k+1}$): therefore the maximum $v_2$ on ANY finite interval of consecutive integers is ALWAYS achieved uniquely!',
+      'Between any two odd multiples of $2^k$ lies an even multiple of $2^k$ (a multiple of $2^{k+1}$), so the maximum $v_2$ on any finite interval of consecutive integers is always achieved uniquely.',
     relations: [
       { kind: 'requires', target: '8/lem-8.4' },
       { kind: 'alternativeOf', target: '1/l3.4' },
@@ -601,12 +601,12 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Define the $n$-th Catalan number $C_n = \\dfrac{1}{n + 1}\\binom{2n}{n}$ for integers $n \\ge 0$. (a) Using Kummer’s Theorem directly (without binomial subtraction identities), prove that $C_n \\in \\mathbb{Z}$ for every $n \\ge 0$. (b) Determine all integers $n \\ge 0$ for which $C_n$ is odd.',
     keyIdea:
-      'In (a), write $e = v_p(n + 1)$: $n \\equiv -1 \\pmod{p^e}$ forces the $e$ rightmost base-$p$ digits of $n$ to equal $p - 1$, triggering at least $e$ carries in $n + n$! In (b), write $n + 1 = 2^e(2q + 1)$ to collapse $v_2(C_n) = S_2(q)$ in one line!',
+      'In (a), set $e = v_p(n + 1)$: the congruence $n \\equiv -1 \\pmod{p^e}$ forces the $e$ lowest base-$p$ digits of $n$ to equal $p - 1$, producing at least $e$ carries in $n + n$. In (b), write $n + 1 = 2^e(2q + 1)$ to simplify $v_2(C_n)$ directly to $S_2(q)$.',
     steps: [
       {
         label: '1. Part (a): e = vₚ(n + 1) forces e rightmost base-p digits of n to be p − 1',
         math: ['e := v_p(n + 1) \\ge 1 \\implies p^e \\mid n + 1 \\iff n \\equiv -1 \\pmod{p^e} \\implies d_0 = d_1 = \\dots = d_{e-1} = p - 1 \\text{ in base } p'],
-        note: 'When $e = 0$, the inequality $v_p\\!\\binom{2n}{n} \\ge 0$ holds automatically; when $e \\ge 1$, $p^e \\mid (n + 1)$ forces the lowest $e$ base-$p$ digits of $n$ to be maximal ($p - 1$), priming a chain of carries!',
+        note: 'When $e = 0$, the inequality $v_p\\!\\binom{2n}{n} \\ge 0$ holds automatically; when $e \\ge 1$, $p^e \\mid (n + 1)$ forces the lowest $e$ base-$p$ digits of $n$ to equal $p - 1$, ensuring a carry in each of those positions.',
         tag: 'max-digits',
         chips: [{ text: 'Low $e$ digits of $n$ equal $p - 1$', tone: 'blue', tag: 'max-digits' }],
       },
@@ -616,7 +616,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           '\\text{Pos } 0: \\; (p-1)+(p-1) = 2p - 2 \\ge p \\implies c_0 = 1; \\qquad \\text{Pos } 1 \\le i \\le e - 1: \\; 2(p-1) + 1 = 2p - 1 \\ge p \\implies c_i = 1',
           '\\xrightarrow{\\text{Thm 8.6}} v_p\\!\\binom{2n}{n} \\ge e = v_p(n + 1) \\; (\\forall p) \\implies C_n \\in \\mathbb{Z}',
         ],
-        note: 'Every prime $p$ satisfies $v_p(C_n) \\ge 0$, proving $C_n \\in \\mathbb{Z}$ purely from Kummer’s carry engine!',
+        note: 'Every prime $p$ satisfies $v_p(C_n) \\ge 0$, proving $C_n \\in \\mathbb{Z}$ directly from Kummer’s carry characterization.',
         isKeyManipulation: true,
         tag: 'kum-cat-int',
         chips: [{ text: '$v_p\\binom{2n}{n} \\ge v_p(n+1) \\implies C_n \\in \\mathbb{Z}$', tone: 'green', tag: 'kum-cat-int' }],
@@ -627,14 +627,14 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           'n + 1 = 2^e(2q + 1) \\implies n = 2^{e+1}q + (2^e - 1) \\implies S_2(n) = S_2(q) + e',
           'v_2(C_n) = v_2\\!\\binom{2n}{n} - v_2(n + 1) = S_2(n) - e = S_2(q) = 0 \\iff q = 0 \\iff n = 2^e - 1 \\; (e \\ge 0)',
         ],
-        note: 'Because $2^{e+1}q$ uses bits $\\ge e + 1$ and $2^e - 1$ uses bits $0, \\dots, e - 1$, $S_2(n) = S_2(q) + e$ cancels $e$ identically! Thus $C_n$ is odd iff $n \\in \\{0, 1, 3, 7, 15, \\dots\\}$.',
+        note: 'Because $2^{e+1}q$ uses bits $\\ge e + 1$ and $2^e - 1$ uses bits $0, \\dots, e - 1$, $S_2(n) = S_2(q) + e$ cancels $e$ completely. Thus $C_n$ is odd iff $n \\in \\{0, 1, 3, 7, 15, \\dots\\}$.',
         isKeyManipulation: true,
         tag: 'cat-odd',
         chips: [{ text: '$v_2(C_n) = S_2(q) \\implies C_n$ odd $\\iff n = 2^e - 1$', tone: 'gold', tag: 'cat-odd' }],
       },
     ],
     takeaway:
-      'Writing $n + 1 = 2^e(2q + 1)$ splits $n = 2^{e+1}q + (2^e - 1)$ into disjoint binary blocks, giving the exact Catalan valuation $v_2(C_n) = S_2(q)$ in one line!',
+      'Writing $n + 1 = 2^e(2q + 1)$ decomposes $n = 2^{e+1}q + (2^e - 1)$ into non-overlapping binary blocks, giving the exact Catalan valuation $v_2(C_n) = S_2(q)$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.6' },
       { kind: 'requires', target: '8/we-8.16' },
@@ -653,12 +653,12 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Find all positive integers $n \\ge 1$ such that $n^2 \\mid 2^n + 1$.',
     keyIdea:
-      'Pick the smallest prime factor $p \\mid n$ and use $\\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1)$ to force $p = 3$; cap $v_3(n) = 1$ via odd-prime sum LTE, then kill the remaining cofactor $b = n/3$ via its smallest prime factor $q$!',
+      'Take the smallest prime factor $p \\mid n$: because $\\gcd(n, p - 1) = 1$, $\\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2$ forces $p = 3$. Then odd-prime sum LTE caps $v_3(n) = 1$, and repeating the smallest-prime argument on $b = n/3$ eliminates $b > 1$.',
     steps: [
       {
-        label: '1. Pin down the smallest prime factor p = 3 via the order trap',
+        label: '1. Pin down the smallest prime factor p = 3 via the order argument',
         math: ['n \\ge 2 \\text{ odd},\\; p = P^-(n) \\implies d := \\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2,\\; d \\nmid n \\implies d = 2 \\implies p \\mid 2^2 - 1 = 3 \\implies p = 3'],
-        note: 'For $n = 1$, $1^2 \\mid 3$ works. For $n \\ge 2$, let $p = P^-(n)$ denote the smallest prime divisor of $n$: minimality of $p$ gives $\\gcd(n, p - 1) = 1$, forcing $d = 2$ and $p = 3$!',
+        note: 'For $n = 1$, $1^2 \\mid 3$ works. For $n \\ge 2$, let $p = P^-(n)$ denote the smallest prime divisor of $n$: minimality of $p$ gives $\\gcd(n, p - 1) = 1$, forcing $d = 2$ and $p = 3$.',
         isKeyManipulation: true,
         tag: 'min-p3',
         chips: [{ text: '$\\gcd(n, p-1) = 1 \\implies p = 3$', tone: 'blue', tag: 'min-p3' }],
@@ -666,7 +666,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Cap v₃(n) = 1 via odd-prime sum LTE (Thm 8.9(2))',
         math: ['n = 3^a b \\; (a \\ge 1,\\; \\gcd(6, b) = 1) \\implies 2a \\le v_3(2^n + 1) = v_3(2 + 1) + v_3(n) = 1 + a \\implies a \\le 1 \\implies a = 1,\\; n = 3b'],
-        note: 'Since $n$ is odd and $3 \\mid 2 + 1$, LTE turns $3^{2a} \\mid 2^n + 1$ into $2a \\le 1 + a$, immediately locking $a = 1$!',
+        note: 'Since $n$ is odd and $3 \\mid (2 + 1)$, LTE turns $3^{2a} \\mid (2^n + 1)$ into $2a \\le 1 + a$, forcing $a = 1$.',
         isKeyManipulation: true,
         tag: 'cap-a1',
         chips: [{ text: '$2a \\le 1 + a \\implies v_3(n) = 1$', tone: 'green', tag: 'cap-a1' }],
@@ -674,22 +674,22 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Eliminate b > 1 via its smallest prime factor q ≥ 5',
         math: ['b > 1,\\; q = P^-(b) \\ge 5 \\implies \\operatorname{ord}_q(2) \\mid \\gcd(6b, q - 1) \\mid 6 \\implies q \\mid 2^6 - 1 = 63 = 3^2 \\cdot 7 \\implies q = 7'],
-        note: 'For $b = 1$, $n = 3$ satisfies $3^2 = 9 \\mid 2^3 + 1 = 9$ ✓. For $b > 1$, let $q = P^-(b)$ denote the smallest prime divisor of $b$: minimality of $q$ forces $\\gcd(b, q - 1) = 1$, leaving $q = 7$ as the sole candidate!',
+        note: 'For $b = 1$, $n = 3$ satisfies $3^2 = 9 \\mid 2^3 + 1 = 9$. For $b > 1$, let $q = P^-(b)$ denote the smallest prime divisor of $b$: minimality of $q$ forces $\\gcd(b, q - 1) = 1$, leaving $q = 7$ as the sole candidate.',
         isKeyManipulation: true,
         tag: 'force-q7',
         chips: [{ text: '$q \\mid 2^6 - 1 = 63 \\implies q = 7$', tone: 'violet', tag: 'force-q7' }],
       },
       {
-        label: '4. Kill q = 7 modulo 7 since 2³ ≡ 1 (mod 7) and 3 | n',
+        label: '4. Rule out q = 7 modulo 7 since 2³ ≡ 1 (mod 7) and 3 | n',
         math: ['3 \\mid n,\\; 2^3 \\equiv 1 \\pmod{7} \\implies 2^n + 1 \\equiv 1 + 1 = 2 \\not\\equiv 0 \\pmod{7} \\; (\\bot) \\implies n \\in \\{1, 3\\}'],
-        note: 'Contradiction with $7 \\mid 2^n + 1$! Hence $b = 1$, and the ONLY solutions are $n = 1$ and $n = 3$.',
+        note: 'This contradicts $7 \\mid (2^n + 1)$, so $b = 1$ and the only solutions are $n = 1$ and $n = 3$.',
         isKeyManipulation: true,
         tag: 'kill-7',
         chips: [{ text: 'Only solutions: $n \\in \\{1, 3\\}$', tone: 'gold', tag: 'kill-7' }],
       },
     ],
     takeaway:
-      'The “smallest-prime-factor order trap” ($\\gcd(n, p - 1) = 1$ forces $\\operatorname{ord}_p(2) \\mid 2$ or $6$) pairs naturally with LTE to cap prime-power exponents like $n^2 \\mid 2^n + 1$!',
+      'Taking the smallest prime factor $p \\mid n$ gives $\\gcd(n, p - 1) = 1$, restricting $\\operatorname{ord}_p(2)$ to divisors of $2$ (or $6$ on the cofactor), and LTE then bounds the prime-power exponent in $n^2 \\mid (2^n + 1)$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.9' },
       { kind: 'motivates', target: '8/l3.5' },
@@ -708,7 +708,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Find all triples $(x, y, z)$ of positive integers satisfying $3^x + 1 = 2^y \\cdot 5^z$.',
     keyIdea:
-      'Inspect $3^x + 1 \\equiv 0 \\pmod{5}$ to force $x \\equiv 2 \\pmod{4}$: that single congruence simultaneously locks $v_2(3^x + 1) = 1$ (even-$n$ sum trap!) AND rewrites $3^x + 1 = 9^k + 1$ ($k$ odd) for odd-prime sum LTE at $p = 5$!',
+      'Inspect $3^x + 1 \\equiv 0 \\pmod{5}$ first to force $x \\equiv 2 \\pmod{4}$. That congruence both pins $v_2(3^x + 1) = 1$ (since $x$ is even) and rewrites $3^x + 1 = 9^k + 1$ with $k$ odd, setting up odd-prime sum LTE at $p = 5$.',
     steps: [
       {
         label: '1. Mod 5 forces x ≡ 2 (mod 4), locking x = 2k (k odd) and y = 1',
@@ -716,7 +716,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           '5 \\mid 3^x + 1 \\iff 3^x \\equiv 4 \\pmod{5} \\iff x \\equiv 2 \\pmod{4} \\implies x = 2k \\; (k \\text{ odd})',
           'x \\text{ even} \\xrightarrow{\\text{Thm 8.10(4)}} y = v_2(3^x + 1) = 1 \\qquad (3^x + 1 \\equiv 1 + 1 = 2 \\pmod{4})',
         ],
-        note: 'One congruence modulo $5$ performs double duty: it locks $y = 1$ immediately AND hands us an ODD exponent $k$ for $9^k + 1$!',
+        note: 'This single congruence modulo $5$ yields two consequences at once: it forces $y = 1$ and provides an odd exponent $k$ for $9^k + 1$.',
         isKeyManipulation: true,
         tag: 'mod5-y1',
         chips: [{ text: '$x = 2k$ ($k$ odd) $\\implies y = 1$', tone: 'blue', tag: 'mod5-y1' }],
@@ -724,7 +724,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Apply odd-prime sum LTE at p = 5 to 9ᵏ + 1ᵏ',
         math: ['5 \\mid 9 + 1 = 10,\\; 5 \\nmid 9, 1,\\; k \\text{ odd} \\xrightarrow{\\text{Thm 8.9(2)}} z = v_5(9^k + 1) = v_5(10) + v_5(k) = 1 + v_5(k)'],
-        note: 'Since $5^{v_5(k)} \\le k$, this bounds $9^k + 1$ linearly in $k$: $9^k + 1 = 2^1 \\cdot 5^{1 + v_5(k)} \\le 10k$!',
+        note: 'Since $5^{v_5(k)} \\le k$, this bounds $9^k + 1$ linearly in $k$: $9^k + 1 = 2^1 \\cdot 5^{1 + v_5(k)} \\le 10k$.',
         isKeyManipulation: true,
         tag: 'lte-p5',
         chips: [{ text: '$z = 1 + v_5(k) \\implies 9^k + 1 \\le 10k$', tone: 'green', tag: 'lte-p5' }],
@@ -732,14 +732,14 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Rule out odd k ≥ 3 by growth (or Zsigmondy) to lock (2, 1, 1)',
         math: ['k = 1: \\; 9^1 + 1 = 10 = 10(1) \\implies (x, y, z) = (2, 1, 1); \\qquad k \\ge 3 \\text{ odd} \\implies 9^k + 1 > 10k \\; (\\bot)'],
-        note: 'At $k = 3$, $730 > 30$, and $9^{k+2} + 1 = 81(9^k + 1) - 80 > 810k - 80 > 10(k + 2)$ (or by Zsigmondy Thm 8.11(2), $9^k + 1$ has a primitive prime $p \\nmid 10$). Unique solution: $(2, 1, 1)$!',
+        note: 'At $k = 3$, $730 > 30$, and $9^{k+2} + 1 = 81(9^k + 1) - 80 > 810k - 80 > 10(k + 2)$ (or by Zsigmondy Thm 8.11(2), $9^k + 1$ has a primitive prime $p \\nmid 10$), leaving $(2, 1, 1)$ unique.',
         isKeyManipulation: true,
         tag: 'uniq-211',
         chips: [{ text: 'Unique solution $(2, 1, 1)$', tone: 'gold', tag: 'uniq-211' }],
       },
     ],
     takeaway:
-      'On $3^x + 1 = 2^y \\cdot 5^z$, the single congruence $x \\equiv 2 \\pmod{4}$ performs double duty: it locks $v_2 = 1$ via even-$n$ sum LTE and unlocks odd-prime sum LTE on $9^k + 1$!',
+      'On $3^x + 1 = 2^y \\cdot 5^z$, reducing modulo $5$ yields $x \\equiv 2 \\pmod{4}$, which fixes $v_2 = 1$ via Thm 8.10(4) and sets up odd-prime sum LTE on $9^k + 1$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.10' },
       { kind: 'requires', target: '8/thm-8.9' },
@@ -758,7 +758,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Determine whether there exists a positive integer $n$ divisible by exactly $2000$ distinct prime numbers such that $n \\mid 2^n + 1$.',
     keyIdea:
-      'YES! Build $n_k$ inductively from $n_1 = 3$ via $n_{k+1} = 3p\\,n_k$, where $p > 3$ is a brand-new prime dividing the cofactor $M = \\frac{2^{3n_k} + 1}{2^{n_k} + 1}$ whose $3$-adic valuation is pinned to $v_3(M) = 1$ by LTE!',
+      'The answer is yes: construct $n_k$ inductively from $n_1 = 3$ via $n_{k+1} = 3p\\,n_k$, where $p > 3$ is a new prime dividing the cofactor $M = \\frac{2^{3n_k} + 1}{2^{n_k} + 1}$. Odd-prime LTE at $p = 3$ pins $v_3(M) = 1$, forcing $M/3 > 1$ to contribute such a prime $p$.',
     steps: [
       {
         label: '1. Formulate inductive invariant & verify base case n₁ = 3',
@@ -773,7 +773,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           'u := 2^{n_k}, \\qquad M := \\frac{2^{3n_k} + 1}{2^{n_k} + 1} = u^2 - u + 1 = (u + 1)^2 - 3(u + 1) + 3 \\ge 57 > 3',
           '9 \\mid u + 1,\\; v_3(2^{3n_k} + 1) = v_3(2^{n_k} + 1) + 1 \\implies v_3(M) = 1 \\implies M/3 > 1 \\text{ odd, } 3 \\nmid M/3',
         ],
-        note: 'Since $3 \\mid n_k$ and $n_k$ is odd, $9 = 2^3 + 1 \\mid u + 1$, and odd-prime sum LTE (Thm 8.9(2)) pins $3 \\parallel M$! Thus $M/3 > 1$ has at least one prime divisor $p > 3$.',
+        note: 'Since $3 \\mid n_k$ and $n_k$ is odd, $9 = 2^3 + 1 \\mid (u + 1)$, and odd-prime sum LTE (Thm 8.9(2)) pins $3 \\parallel M$. Thus $M/3 > 1$ has at least one prime divisor $p > 3$.',
         isKeyManipulation: true,
         tag: 'cofactor-m',
         chips: [{ text: '$v_3(M) = 1 \\implies \\exists\\text{ prime } p > 3 \\mid M$', tone: 'green', tag: 'cofactor-m' }],
@@ -781,7 +781,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Verify p is brand-new: gcd(M, 2^(nₖ) + 1) = 3 forces p ∤ nₖ',
         math: ['\\gcd(M, u + 1) = \\gcd\\bigl((u+1)^2 - 3(u+1) + 3,\\; u + 1\\bigr) = \\gcd(3, u + 1) = 3 \\implies p \\nmid 2^{n_k} + 1 \\implies p \\nmid n_k'],
-        note: 'Because $p > 3$ divides $M$, $p$ cannot divide $u + 1 = 2^{n_k} + 1$, and since $n_k \\mid 2^{n_k} + 1$, $p$ cannot divide $n_k$ either!',
+        note: 'Because $p > 3$ divides $M$, $p$ cannot divide $u + 1 = 2^{n_k} + 1$, and since $n_k \\mid (2^{n_k} + 1)$, $p$ cannot divide $n_k$ either.',
         isKeyManipulation: true,
         tag: 'fresh-p',
         chips: [{ text: '$\\gcd(M, 2^{n_k}+1) = 3 \\implies p \\nmid n_k$', tone: 'violet', tag: 'fresh-p' }],
@@ -790,16 +790,16 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
         label: '4. Step nₖ₊₁ = 3pnₖ to lift divisibility and set k = 2000',
         math: [
           'n_{k+1} := 3p\\,n_k: \\quad 3n_k \\mid (2^{n_k} + 1)M = 2^{3n_k} + 1,\\; p \\mid M \\mid 2^{3n_k} + 1,\\; \\gcd(3n_k, p) = 1',
-          '\\implies n_{k+1} = 3p\\,n_k \\mid 2^{3n_k} + 1 \\mid (2^{3n_k})^p + 1 = 2^{n_{k+1}} + 1 \\quad (p \\text{ odd!})',
+          '\\implies n_{k+1} = 3p\\,n_k \\mid 2^{3n_k} + 1 \\mid (2^{3n_k})^p + 1 = 2^{n_{k+1}} + 1 \\quad (p \\text{ odd})',
         ],
-        note: 'Since $3 \\mid n_k$ and $p \\nmid n_k$, multiplying by $3p$ adds EXACTLY ONE new prime ($p$) while keeping $n_{k+1}$ odd and divisible by $3$! Setting $k = 2000$ produces $n_{2000}$!',
+        note: 'Since $3 \\mid n_k$ and $p \\nmid n_k$, multiplying by $3p$ adds exactly one new prime ($p$) while keeping $n_{k+1}$ odd and divisible by $3$. Taking $k = 2000$ yields the desired $n_{2000}$.',
         isKeyManipulation: true,
         tag: 'step-3pn',
         chips: [{ text: '$n_{k+1} = 3p n_k \\implies \\omega = k+1$ ✓', tone: 'gold', tag: 'step-3pn' }],
       },
     ],
     takeaway:
-      'When constructing infinitely many prime divisors dividing $2^n + 1$, step by $n \\mapsto 3pn$: LTE guarantees $v_3\\!\\left(\\frac{2^{3n} + 1}{2^n + 1}\\right) = 1$ so the odd cofactor $M/3 > 1$ always supplies a fresh prime $p > 3$ coprime to $2^n + 1$!',
+      'When constructing solutions to $n \\mid (2^n + 1)$ with arbitrarily many prime factors, step by $n \\mapsto 3pn$: LTE guarantees $v_3\\!\\left(\\frac{2^{3n} + 1}{2^n + 1}\\right) = 1$, so the odd cofactor $M/3 > 1$ always provides a fresh prime $p > 3$ coprime to $2^n + 1$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.9' },
     ],

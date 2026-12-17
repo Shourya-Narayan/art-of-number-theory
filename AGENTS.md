@@ -14,7 +14,7 @@ npm run ai:inspect -- --summary             # Totals, chapters & 56 live proofs
 npm run ai:inspect -- --audit               # Read-only identity, strict target & relationship audit
 npm run ai:inspect -- --files               # Full module map with line counts
 npm run ai:inspect -- --live                # Live proof modules, sliders & hover flags
-npm run ai:inspect -- --bridges             # All 20 Foundation Bridges & learning aids
+npm run ai:inspect -- --bridges             # All 22 Foundation Bridges & learning aids
 npm run ai:inspect -- --chapter 11          # Every item in a chapter with line ranges
 npm run ai:inspect -- --show carrom         # Full item dump without opening 1,000-line TS files
 npm run ai:inspect -- --graph 1/thm-1.10   # Prerequisites, uses, exam routes and optional links
@@ -25,8 +25,9 @@ npm run ai:compare                          # Explain changes since a93b6fe
 npm run test:fast
 npm run test:reliability                   # Focused integration and reliability tests
 
-# 3. Full verification gate (strict unused-code tsc + prose hygiene + ESLint rules + doc checks + all tests)
+# 3. Full verification gate (strict unused-code tsc + prose hygiene + voice linter + ESLint rules + doc checks + all tests)
 npm run check
+npm run check:voice                         # Audit Ch.1-12 prose voice, aids & notation (add -- --chapter N)
 
 # 4. Individual checks & builds
 npm run typecheck                           # tsc --noEmit --noUnusedLocals --noUnusedParameters
@@ -41,7 +42,7 @@ Prefer `npm run ai:inspect` with `--show` or `--chapter` over opening multi-thou
 
 ## 2. Hard Invariants (Never Break These)
 
-1. **Zero em-dashes and clean math prose**: Never write the Unicode em-dash character (`\u2014`) or banned promotional buzzwords (`effortless`, `effortlessly`, `superpower`, `crush`, `devastating`, `seamless`, `seamlessly`) in `src/`, `server/`, `scripts/`, `index.html`, `README.md`, `ARCHITECTURE.md`, `AGENTS.md`, `CLAUDE.md`, or `.github/` templates. Use commas, colons, parentheses, or short sentences instead.
+1. **Zero em-dashes and clean math prose**: Never write the Unicode em-dash character (`\u2014`) or banned promotional buzzwords (`effortless`, `effortlessly`, `superpower`, `crush`, `devastating`, `seamless`, `seamlessly`) in `src/`, `server/`, `scripts/`, `index.html`, `README.md`, `ARCHITECTURE.md`, `AGENTS.md`, `CLAUDE.md`, or `.github/` templates. Use commas, colons, parentheses, or short sentences instead. Keep all curriculum prose, learning aids, and Chapter 12 tables in calm textbook voice with zero prose exclamation marks (outside factorials), shouting uppercase emphasis, hype metaphors, AI-tutor templates, or mid-sentence `**bold**` outside statements (enforced by `scripts/proseVoiceCheck.ts` and `npm run check:voice`).
 2. **Strict KaTeX & step depth**: Every `ProofItemData` field (`statement`, `keyIdea`, `whyItWorks`, `takeaway`, `pitfall`, `steps[].note`, `steps[].math[]`) must parse cleanly with `katex.renderToString(..., { throwOnError: true })` and contain zero stray unescaped `$`. Chapters 2 to 11 require 3 to 6 steps per item; Chapters 1 to 11 require `step.note.trim().length >= 75` explaining *why* the move works. Step `label` strings must be plain Unicode text (no `$`, `\`, `_{`, or `_letter/digit`).
 3. **Mathematical notation rigor** (`src/data/syllabus.test.ts`): In curriculum data, aids, and Ch. 12 tables, never write `\mathbb{P}`, composite-base valuations (`v_4(...)`, `v_6(...)`, `v_{10}(...)`, etc.), `\square` or `□` shorthand, `\}` before `\pmod`, `\pmod{...} =`, multi-modulus `\pmod{a, b}`, bare Iverson brackets `[n=1]`, or bare `gcd(` (always use `\gcd(`).
 4. **Proof relationships, Bridge aids, and Concept taxonomy**. Use canonical `relations` targets. Only `requires` creates prerequisites. It must be acyclic and point to the same or an earlier chapter. Every `Bridge` needs `toyExample` and `quickCheck` in `src/data/aids/chXX.ts`. Every `CONCEPT_TAXONOMY` entry in `src/engine/conceptSearch.ts` must keep unique IDs, valid chapter numbers, and canonical `ContentId` `starterIds` belonging to its declared chapters (`scripts/curriculumAudit.ts`, `scripts/curriculumValidation.ts`).
@@ -86,7 +87,7 @@ Prefer `npm run ai:inspect` with `--show` or `--chapter` over opening multi-thou
 - `src/engine/revisionPlanner.ts`: Spaced-repetition retention decay, adaptive ISI/CMI exam-yield prioritizer, and prerequisite-first daily budget blocks (`ScheduledRevisionItem`) aligned 1-for-1 with launched sessions.
 - `src/engine/conceptSearch.ts`: Normalized concept, notation symbol, and Olympiad/exam technique search across the catalog and Chapter 12 triggers, with validated canonical `starterIds` (`src/engine/conceptSearch.test.ts`).
 - `src/engine/mockExam.ts`: Deterministic timed ISI/CMI mock paper builder, spoiler-locked session state machine, honest self-grading scorecards, and weak-spot repair session generator (`src/engine/mockExam.test.ts`).
-- `src/engine/studyInsights.ts`: Pure study analytics, 14-day local activity heatmap, 19-technique mastery radar, auto-curated Mistake Notebook, and KaTeX-ready Markdown study-sheet exporter (`src/engine/studyInsights.test.ts`).
+- `src/engine/studyInsights.ts`: Pure study analytics, 14-day local activity heatmap, 23-technique mastery radar, auto-curated Mistake Notebook, and KaTeX-ready Markdown study-sheet exporter (`src/engine/studyInsights.test.ts`).
 
 ### Persistent History & Firestore Sync (`src/lib/`)
 

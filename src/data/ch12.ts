@@ -44,9 +44,9 @@ export const CH12_ITEMS: ProofItemData[] = [
     page: 446,
     bookFigure: 'Fig 12.1 · Dependency Architecture Across Chapters 1–11',
     statement:
-      'Interactive syllabus dependency map connecting foundational Euclidean, prime, and positional tools (Chapters 1–3) through the modular and $p$-adic engines (Chapters 4–8) to multiplicative orders, integer polynomials, and nonlinear Diophantine equations (Chapters 9–11). Switch to Algebraic or Split mode for all $10$ Master Formula Reference Cards (Tables 12.1–12.10).',
+      'Interactive syllabus dependency map connecting foundational Euclidean, prime, and positional tools (Chapters 1–3) through modular and $p$-adic methods (Chapters 4–8) to multiplicative orders, integer polynomials, and nonlinear Diophantine equations (Chapters 9–11). Switch to Algebraic or Split mode for all $11$ Master Formula Reference Cards (Tables 12.1–12.11).',
     keyIdea:
-      'Mastery in number theory is compressing the structural architecture onto ten clean reference sheets so that every problem signature triggers the right weapon in seconds.',
+      'Organizing the syllabus onto eleven concise reference sheets makes it easier to match a problem statement to the right theorem quickly.',
     steps: [
       {
         label: '1. Part I: Foundations (Ch. 1–3)',
@@ -55,7 +55,7 @@ export const CH12_ITEMS: ProofItemData[] = [
         tag: 'dag-p1',
       },
       {
-        label: '2. Part II: Modular Engine (Ch. 4–6)',
+        label: '2. Part II: Modular Arithmetic (Ch. 4–6)',
         math: ['\\text{CRT \\& Equal Sets} \\to \\text{FLT/Euler/Wilson/Lucas} \\to \\text{Dirichlet \\& Möbius}'],
         note: 'Congruence rings, orthogonal idempotents, non-coprime Euler shift, divisor functions, and Möbius inversion (Tables 12.4–12.6).',
         tag: 'dag-p2',
@@ -69,7 +69,7 @@ export const CH12_ITEMS: ProofItemData[] = [
       {
         label: '4. Part IV: Synthesis & Exam Playbook (Ch. 10–12)',
         math: ['\\mathbb{Z}[X]\\text{ \\& Eisenstein} + \\text{6-Play Diophantines} \\to \\text{116 Official PYQs}'],
-        note: 'Master Law $(a - b) \\mid (P(a) - P(b))$, algebraic integers, Pythagorean descent, Vieta jumping, and Pell (Table 12.10) backed by the full Chapter 12 Command Center.',
+        note: 'Master Law $(a - b) \\mid (P(a) - P(b))$, algebraic integers, Kronecker, Pythagorean descent, Vieta jumping, Pell, and continued fractions (Tables 12.10–12.11) backed by the full Chapter 12 Command Center.',
         isKeyManipulation: true,
         tag: 'dag-p4',
       },
@@ -81,28 +81,28 @@ export const CH12_ITEMS: ProofItemData[] = [
     id: 'exam-playbook',
     chapter: 12,
     badge: 'Playbook',
-    title: '10 Master Formula Cards & 36 Exam Trigger Signals',
+    title: '11 Master Formula Cards & 42 Exam Trigger Signals',
     kind: 'Ref',
     stage: 'Ex',
     mode: 'algebraic',
-    source: 'Chapter 12 · Sec. 12.1–12.2 (Tables 12.1–12.13)',
+    source: 'Chapter 12 · Sec. 12.1–12.2 (Tables 12.1–12.14)',
     priority: 'essential',
     page: 447,
     statement:
-      'Complete Chapter 12 rapid-reference command center: all $10$ Master Formula Reference Cards (Tables 12.1–12.10) and all $36$ Rapid Exam-Hall Trigger Signals (Tables 12.11–12.13) mapping “When You See $X$” to its 1st-Strike Move, 2nd-Strike Classic Trap, and direct theorem links.',
+      'Complete Chapter 12 reference guide: all $11$ Master Formula Reference Cards (Tables 12.1–12.11) and all $42$ Pattern Signals mapping each problem cue to its first move, edge cases, and direct theorem links.',
     keyIdea:
-      'In timed ISI (UGA $2$-hour MCQ/MSQ, UGB $2$-hour proof) and CMI examinations, identifying the algebraic signature within the first $60$–$90$ seconds separates routine solves from stalled attempts.',
+      'In timed ISI (UGA $2$-hour MCQ/MSQ, UGB $2$-hour proof) and CMI examinations, recognizing the algebraic structure within the first minute separates clean solutions from stalled attempts.',
     steps: [
       {
-        label: '1. Execute the 90-Second Exam-Hall Triage Protocol',
-        math: ['\\text{Classify Universe} \\to \\text{Fire 1st-Strike (12.2)} \\to \\text{Audit Hypotheses} \\to \\text{Sanity-Check Exit}'],
-        note: 'Browse all $10$ Formula Reference Cards and search all $36$ Trigger Signals in the interactive Command Center.',
+        label: '1. Follow the 90-Second Problem Checklist',
+        math: ['\\text{Classify Domain} \\to \\text{Test Small Cases (12.2)} \\to \\text{Verify Hypotheses} \\to \\text{Check Boundary Cases}'],
+        note: 'Browse all $11$ Formula Reference Cards and search all $42$ Pattern Signals in the interactive Command Center.',
         isKeyManipulation: true,
         tag: 'cmd-play',
       },
     ],
     takeaway:
-      'Drill all $36$ Trigger Signals blind until every signature triggers both its 1st-strike weapon and its 2nd-strike edge-case trap automatically.',
+      'Review all $42$ Pattern Signals until each structural cue immediately reminds you of both the standard first move and the hypotheses that can fail.',
   },
   {
     id: 'isi-pyq-index',
@@ -182,6 +182,6 @@ export const CH12_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Reserve Days 26–28 for blind flashcards across all $36$ triggers, four timed $2$-hour mock papers, and blank-paper re-solves of every missed PYQ.',
+      'Reserve Days 26–28 for blind flashcards across all $42$ triggers, four timed $2$-hour mock papers, and blank-paper re-solves of every missed PYQ.',
   },
 ];

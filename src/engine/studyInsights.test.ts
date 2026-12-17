@@ -57,7 +57,7 @@ test('studyInsights stays pure (zero React, DOM, or Firebase imports) and obeys 
   assert.equal(source.includes('\u2014'), false);
 });
 
-test('buildStudyInsights computes streaks, 14-day heatmap, 19-technique readiness, and mistake notebook', () => {
+test('buildStudyInsights computes streaks, 14-day heatmap, 23-technique readiness, and mistake notebook', () => {
   const nowMs = new Date(2026, 4, 15, 14, 0, 0).getTime();
   const summaries: Record<ContentId, ItemLearningSummary> = {
     '1/thm-1.10': makeSummary('1/thm-1.10', {
@@ -167,7 +167,7 @@ test('buildStudyInsights computes streaks, 14-day heatmap, 19-technique readines
     nowMs,
   });
 
-  assert.equal(insights.totalStudyItems, 526);
+  assert.equal(insights.totalStudyItems, 545);
   assert.equal(insights.totalStudySec, 900);
   assert.equal(insights.independentSolves, 2);
   assert.equal(insights.quickCheckFirstAttempts, 2);

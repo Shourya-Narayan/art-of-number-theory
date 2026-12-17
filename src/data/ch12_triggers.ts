@@ -10,7 +10,7 @@ export interface TriggerSignalRow {
 }
 
 /**
- * Section 12.2: All 36 Rapid Exam-Hall Trigger Signals (Tables 12.11–12.13, verbatim from ch12.pdf pp. 8–10)
+ * Section 12.2: All 42 Rapid Exam-Hall Trigger Signals (36 core Ch.12 signals + 6 Olympiad & classical extensions)
  */
 export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
   // =========================================================================
@@ -97,7 +97,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Isolate one radical and square (or write $a^r = b^s$ and compare prime factors via FTA, Theorem 2.16).',
     secondStrike:
-      'Watch for square roots whose products collapse to rationals; square strategically.',
+      'Watch for square roots whose products simplify to rationals; square strategically.',
     refs: [{ label: 'Thm 2.16', chapter: 2, targetId: 'thm-2.16' }],
   },
   {
@@ -230,7 +230,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Factor $m$, compute $\\varphi(m)$, check $\\gcd(a, m) = 1$, and cascade Euler’s Theorem (Theorem 5.10) upward.',
     secondStrike:
-      'Never reduce exponents $\\bmod m$! If $\\gcd(a, m) > 1$, use CRT or $\\varphi(m) + (k \\bmod \\varphi(m))$ (Lemma 5.15).',
+      'Do not reduce exponents $\\bmod m$. If $\\gcd(a, m) > 1$, use CRT or $\\varphi(m) + (k \\bmod \\varphi(m))$ (Lemma 5.15).',
     refs: [
       { label: 'Thm 5.10', chapter: 5, targetId: 'thm-5.10' },
       { label: 'Lem 5.15', chapter: 5, targetId: 'lem-5.15' },
@@ -257,7 +257,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Convert $N, K$ to base $p$ and apply Lucas’s Theorem $\\prod \\binom{N_i}{K_i} \\pmod{p}$ (Theorem 5.13).',
     secondStrike:
-      'Any digit $K_i > N_i$ kills the binomial coeff. $\\bmod p$; row $n$ has $2^{S_2(n)}$ odds.',
+      'Any base-$p$ digit $K_i > N_i$ makes the binomial coefficient vanish $\\bmod p$; row $n$ has $2^{S_2(n)}$ odd entries.',
     refs: [{ label: 'Thm 5.13', chapter: 5, targetId: 'thm-5.13' }],
   },
   {
@@ -281,7 +281,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Express difference as $\\sum_{d \\mid n} \\chi(d)$ using a completely multiplicative character $\\chi$.',
     secondStrike:
-      'Evaluate $\\sum_{d \\mid p^k} \\chi(d)$ locally at each prime power $p^k$!',
+      'Evaluate $\\sum_{d \\mid p^k} \\chi(d)$ locally at each prime power $p^k$.',
     refs: [{ label: 'Ch.6 L2.1', chapter: 6, targetId: 'l2.1' }],
   },
   {
@@ -318,7 +318,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     targetId: 'thm-7.5',
     signal: 'Sum $\\sum_{k=0}^{n-1} \\lfloor x + k/n \\rfloor$ or $\\sum_{k=1}^{q-1} \\lfloor kp/q \\rfloor$',
     firstStrike:
-      'Fire Hermite’s Identity ($= \\lfloor nx \\rfloor$, Theorem 7.5) or Gauss’s Lattice Sum (Theorem 7.7).',
+      'Apply Hermite’s Identity ($= \\lfloor nx \\rfloor$, Theorem 7.5) or Gauss’s Lattice Sum (Theorem 7.7).',
     secondStrike:
       'Check summation bounds carefully ($0$ to $n - 1$ vs. truncated slice; $d = \\gcd(p, q)$).',
     refs: [
@@ -335,7 +335,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Split $x = n + f$ ($n \\in \\mathbb{Z}, 0 \\le f < 1$) or locate square intervals $k^2 \\le n < (k + 1)^2$.',
     secondStrike:
-      'Never square or invert inequalities with floors without checking signs!',
+      'Do not square or invert inequalities with floors without checking signs.',
     refs: [
       { label: 'Ch.7 L2.1', chapter: 7, targetId: 'l2.1' },
       { label: 'Ch.7 L2.4', chapter: 7, targetId: 'l2.4' },
@@ -350,7 +350,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Pair with algebraic conjugate: $S_n = (a + \\sqrt{b})^n + (a - \\sqrt{b})^n \\in 2\\mathbb{Z}$ (Theorem 7.11).',
     secondStrike:
-      'Check sign of $\\beta = a - \\sqrt{b} \\in (-1, 1)$: if $\\beta < 0$, parity of $n$ flips $\\lfloor \\alpha^n \\rfloor$!',
+      'Check the sign of $\\beta = a - \\sqrt{b} \\in (-1, 1)$: if $\\beta < 0$, the parity of $n$ shifts $\\lfloor \\alpha^n \\rfloor$ by $1$.',
     refs: [{ label: 'Thm 7.11', chapter: 7, targetId: 'thm-7.11' }],
   },
   {
@@ -362,7 +362,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Apply Beatty’s Theorem (Theorem 7.10): check $\\alpha, \\beta > 0$ irrational and $1/\\alpha + 1/\\beta = 1$.',
     secondStrike:
-      'If $\\alpha, \\beta \\in \\mathbb{Q}$, Beatty fails at common multiples!',
+      'If $\\alpha, \\beta \\in \\mathbb{Q}$, Beatty’s partition fails at common multiples.',
     refs: [{ label: 'Thm 7.10', chapter: 7, targetId: 'thm-7.10' }],
   },
   {
@@ -401,7 +401,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Apply LTE (Theorems 8.9 and 8.10) after factoring out $\\gcd(x, y)$, or Zsigmondy (Theorem 8.11) to cap $n \\le 6$.',
     secondStrike:
-      'Beware $n$ even sum traps ($v_p = 0$ for odd $p \\mid x + y$; $v_2 = 1$ for $p = 2$) and $4 \\nmid x - y$!',
+      'Watch for even-$n$ sums ($v_p = 0$ for odd $p \\mid x + y$; $v_2 = 1$ for $p = 2$) and the condition $4 \\mid (x - y)$ when $p = 2$.',
     refs: [
       { label: 'Thm 8.9', chapter: 8, targetId: 'thm-8.9' },
       { label: 'Thm 8.10', chapter: 8, targetId: 'thm-8.10' },
@@ -421,7 +421,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Use multiplicative order $\\operatorname{ord}_p(a) \\mid n$ and $p \\equiv 1 \\pmod{\\operatorname{ord}_p(a)}$ (Theorem 9.2); Möbius for exact period.',
     secondStrike:
-      'Distinguish “period divides $n$” from “exact period equals $n$”!',
+      'Distinguish “period divides $n$” from “exact period equals $n$”.',
     refs: [
       { label: 'Thm 9.2', chapter: 9, targetId: 'thm-9.2' },
       { label: 'Ch.9 L2.1', chapter: 9, targetId: 'l2.1' },
@@ -436,7 +436,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Since $\\left(\\frac{-1}{p}\\right) = -1$, force $p \\mid x$ and $p \\mid y$ (Theorem 9.16); check $v_q(N)$ even for all $q \\equiv 3 \\pmod{4}$.',
     secondStrike:
-      'Mod $4$ alone kills $N \\equiv 3 \\pmod{4}$; prime factors $\\equiv 3 \\pmod{4}$ must appear to even powers.',
+      'Reducing modulo $4$ already rules out $N \\equiv 3 \\pmod{4}$; prime factors $\\equiv 3 \\pmod{4}$ must appear to even powers.',
     refs: [
       { label: 'Thm 9.16', chapter: 9, targetId: 'thm-9.16' },
       { label: 'Thm 9.18', chapter: 9, targetId: 'thm-9.18' },
@@ -451,7 +451,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Complete the square $(2ax + b)^2 \\equiv b^2 - 4ac \\pmod{p}$ and evaluate $\\left(\\frac{\\Delta}{p}\\right)$ via QR (Theorem 9.15).',
     secondStrike:
-      'Separate $p = 2$ and $p \\mid a$ before multiplying by $4a$!',
+      'Separate $p = 2$ and $p \\mid a$ before multiplying by $4a$.',
     refs: [{ label: 'Thm 9.15', chapter: 9, targetId: 'thm-9.15' }],
   },
   {
@@ -475,7 +475,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Build monic $P(x) = 0$ in $\\mathbb{Z}[X]$ (Theorem 10.6 $\\implies x \\in \\mathbb{Z}$); shift $P(X + a)$ for Eisenstein (Theorem 10.15).',
     secondStrike:
-      'Verify $P$ is monic before claiming rational roots are integers!',
+      'Verify $P$ is monic before concluding rational roots are integers.',
     refs: [
       { label: 'Thm 10.6', chapter: 10, targetId: 'thm-10.6' },
       { label: 'Thm 10.15', chapter: 10, targetId: 'thm-10.15' },
@@ -502,7 +502,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Sandwich $P(n)$ between consecutive squares $Q(n)^2 < P(n) < (Q(n) + 1)^2$ (Theorem 11.4).',
     secondStrike:
-      'Carefully test all small $n$ below the threshold where the inequality holds!',
+      'Test all small $n$ below the threshold where the bounding inequality starts holding.',
     refs: [{ label: 'Thm 11.4', chapter: 11, targetId: 'thm-11.4' }],
   },
   {
@@ -514,7 +514,97 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Assume minimal $a + b$ with $a \\ge b$; use Vieta root $a\' = mb - a = (b^2 + k)/a$ (Theorem 11.11) to descend.',
     secondStrike:
-      'Rule out $a\' < 0$ (domain membership), and handle boundary $a\' = 0$ ($b^2 + k = 0$ or $b^2 = q$) and diagonal $a = b$ separately before claiming $a\' < a$!',
+      'Rule out $a\' < 0$ (domain membership), and check the boundary $a\' = 0$ ($b^2 + k = 0$ or $b^2 = q$) and diagonal $a = b$ before claiming $a\' < a$.',
     refs: [{ label: 'Thm 11.11', chapter: 11, targetId: 'thm-11.11' }],
+  },
+  {
+    id: 37,
+    part: 'I',
+    chapter: 2,
+    targetId: 'thm-2.17',
+    signal: 'Constructive existence: "prove infinitely many $n$ such that..." or prescribed primes mod $d$',
+    firstStrike:
+      'Assign disjoint prime-power divisibility via CRT (Theorem 4.7), invoke Dirichlet’s Theorem (Theorem 2.17) on $\\gcd(a, d) = 1$, or force algebraic structure via Pell / wishful thinking.',
+    secondStrike:
+      'Verify $\\gcd(a, d) = 1$ before applying Dirichlet and ensure all chosen CRT moduli are pairwise coprime so no local constraints collide.',
+    refs: [
+      { label: 'Thm 2.17', chapter: 2, targetId: 'thm-2.17' },
+      { label: 'Thm 4.7', chapter: 4, targetId: 'thm-4.7' },
+    ],
+  },
+  {
+    id: 38,
+    part: 'III',
+    chapter: 9,
+    targetId: 'thm-9.21',
+    signal: 'Quadratic congruence $x^2 \\equiv a \\pmod{n}$ with composite $n$ or prime power $2^k, p^k$',
+    firstStrike:
+      'Split $n$ into prime powers by CRT: require $\\left(\\frac{a}{p}\\right) = 1$ for odd $p^k$ and $a \\equiv 1 \\pmod{8}$ for $2^k$ ($k \\ge 3$, Theorem 9.21).',
+    secondStrike:
+      'Do not conclude solvability from a composite Jacobi symbol $\\left(\\frac{a}{n}\\right) = 1$ alone: $\\left(\\frac{2}{15}\\right) = 1$ even though $x^2 \\equiv 2 \\pmod{15}$ has no solution.',
+    refs: [
+      { label: 'Thm 9.21', chapter: 9, targetId: 'thm-9.21' },
+      { label: 'Thm 9.20', chapter: 9, targetId: 'thm-9.20' },
+    ],
+  },
+  {
+    id: 39,
+    part: 'III',
+    chapter: 10,
+    targetId: 'thm-10.24',
+    signal: 'Polynomial root multiplicity or arbitrary function $h: \\mathbb{F}_p \\to \\mathbb{F}_p$ in $\\mathbb{F}_p[X]$',
+    firstStrike:
+      'Check exact splitting $f(X) \\mid (X^p - X)$ or interpolate directly via indicator polynomials $\\varepsilon_a(X) = 1 - (X - a)^{p-1}$ of degree $\\le p - 1$ (Theorem 10.24).',
+    secondStrike:
+      'Do not confuse pointwise agreement $f(a) \\equiv g(a) \\pmod{p}$ with coefficient equality: $X^p - X$ vanishes everywhere on $\\mathbb{F}_p$ yet is nonzero in $\\mathbb{F}_p[X]$.',
+    refs: [
+      { label: 'Thm 10.24', chapter: 10, targetId: 'thm-10.24' },
+      { label: 'Thm 10.8', chapter: 10, targetId: 'thm-10.8' },
+    ],
+  },
+  {
+    id: 40,
+    part: 'III',
+    chapter: 10,
+    targetId: 'thm-10.25',
+    signal: 'Sum of roots of unity, cyclotomic trig value, or bounded algebraic integer $|\\alpha_i| \\le 1$',
+    firstStrike:
+      'Form the monic minimal polynomial in $\\mathbb{Z}[X]$, track every Galois conjugate, and apply Kronecker’s Unit-Circle Theorem (Theorem 10.25) to force roots of unity.',
+    secondStrike:
+      'Checking $|\\alpha| \\le 1$ on $\\alpha$ alone is not enough: every Galois conjugate $\\alpha_i$ must satisfy $|\\alpha_i| \\le 1$.',
+    refs: [
+      { label: 'Thm 10.25', chapter: 10, targetId: 'thm-10.25' },
+      { label: 'Thm 10.19', chapter: 10, targetId: 'thm-10.19' },
+    ],
+  },
+  {
+    id: 41,
+    part: 'III',
+    chapter: 11,
+    targetId: 'thm-11.18',
+    signal: 'Sum of three squares $x^2 + y^2 + z^2 = n$ or $4^a(8b + 7)$ obstruction',
+    firstStrike:
+      'Reduce modulo $8$ (squares lie in $\\{0, 1, 4\\}$, blocking $8b + 7$) and descend by parity modulo $4$ whenever $4 \\mid n$ (Theorem 11.18).',
+    secondStrike:
+      'Three squares fail on $4^a(8b + 7)$, whereas four squares represent every non-negative integer (Theorem 11.17); keep the $3$-square and $4$-square criteria separate.',
+    refs: [
+      { label: 'Thm 11.18', chapter: 11, targetId: 'thm-11.18' },
+      { label: 'Thm 11.17', chapter: 11, targetId: 'thm-11.17' },
+    ],
+  },
+  {
+    id: 42,
+    part: 'III',
+    chapter: 11,
+    targetId: 'thm-11.19',
+    signal: 'Tight rational approximation $|x - a/b| < \\frac{1}{2b^2}$, Farey neighbors, or mediants',
+    firstStrike:
+      'Invoke Legendre’s continued-fraction criterion ($a/b$ must be a convergent $p_k/q_k$, Theorem 11.19) or the Farey unimodular determinant $bc - ad = 1$ (Theorem 11.20).',
+    secondStrike:
+      'Verify $\\gcd(a, b) = 1$ and the strict constant $\\frac{1}{2b^2}$ before claiming $a/b$ is a convergent (the bound $\\frac{1}{b^2}$ alone is too weak).',
+    refs: [
+      { label: 'Thm 11.19', chapter: 11, targetId: 'thm-11.19' },
+      { label: 'Thm 11.20', chapter: 11, targetId: 'thm-11.20' },
+    ],
   },
 ];

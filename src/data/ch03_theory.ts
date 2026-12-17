@@ -15,51 +15,53 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $b > 1$ be an integer. For every positive integer $N$, there exist a unique integer $k \\ge 0$ and unique integers $a_0, a_1, \\dots, a_k$ such that $N = a_k b^k + a_{k-1} b^{k-1} + \\dots + a_1 b + a_0$, where $0 \\le a_i \\le b - 1$ for all $0 \\le i \\le k$, and $a_k \\neq 0$.',
     keyIdea:
-      'Existence comes from repeated Euclidean division by $b$ ($q_i = q_{i+1} b + a_i$) and telescoping; uniqueness traps $b^k \\le N < b^{k+1}$ to force $h = k$, then cancels lower matched digits so $b \\mid (a_r - c_r)$ with $|a_r - c_r| < b$.',
+      'Existence follows from repeated Euclidean division by $b$ ($q_i = q_{i+1} b + a_i$) and telescoping; uniqueness bounds $b^k \\le N < b^{k+1}$ to force equal lengths, then cancels the lowest matching digits so $b \\mid (a_r - c_r)$ with $|a_r - c_r| < b$.',
     steps: [
       {
-        label: '1. Existence via Repeated Euclidean Division',
+        label: '1. Existence via repeated Euclidean division',
         math: [
           'q_0 = N, \\qquad q_i = q_{i+1} b + a_i \\quad (0 \\le a_i < b,\\; i = 0, \\dots, k-1)',
           'q_{i+1} = \\lfloor q_i / b \\rfloor \\le q_i / 2 < q_i \\implies q_0 > q_1 > \\dots > q_k \\in \\{1, \\dots, b-1\\}',
         ],
-        note: 'Because $b \\ge 2$, the positive quotients strictly decrease in $\\mathbb{Z}_{\\ge 0}$ and must reach a last positive quotient $q_k \\in \\{1, \\dots, b - 1\\}$ (stopping immediately at $k = 0$ if $N < b$).',
+        note: 'Since $b \\ge 2$, the positive quotients $q_i$ decrease strictly in $\\mathbb{Z}_{\\ge 0}$ (Theorem 1.3), so the sequence must terminate at a last positive quotient $q_k \\in \\{1, \\dots, b - 1\\}$ (with $k = 0$ if $N < b$).',
         tag: 'base-exist',
         chips: [{ text: '$q_{i+1} = \\lfloor q_i / b \\rfloor < q_i$', tone: 'blue', tag: 'base-exist' }],
       },
       {
-        label: '2. Telescoping Reconstruction of N',
+        label: '2. Telescoping reconstruction of N',
         math: [
           '\\sum_{i=0}^{k} a_i b^i = \\sum_{i=0}^{k-1} (q_i - q_{i+1} b) b^i + q_k b^k = q_0 + \\sum_{i=1}^{k} q_i b^i - \\sum_{i=0}^{k-1} q_{i+1} b^{i+1} = q_0 = N',
         ],
-        note: 'Setting $a_k = q_k \\neq 0$ telescopes every intermediate quotient $q_1, \\dots, q_k$ to zero, recovering $N$ exactly.',
+        note: 'Substituting $a_i = q_i - q_{i+1} b$ for $0 \\le i < k$ and setting $a_k = q_k \\neq 0$ makes all intermediate terms $q_1 b, \\dots, q_k b^k$ cancel in pairs, recovering $q_0 = N$.',
         tag: 'base-tele',
         chips: [{ text: '$\\sum a_i b^i = q_0 = N$', tone: 'green', tag: 'base-tele' }],
       },
       {
-        label: '3. Uniqueness of Length via Geometric Series Bound',
+        label: '3. Uniqueness of length via the geometric series bound',
         math: [
           'b^k \\le a_k b^k \\le N \\le (b - 1)\\sum_{i=0}^{k} b^i = b^{k+1} - 1 < b^{k+1}',
         ],
-        note: 'If $N = \\sum_{i=0}^k a_i b^i = \\sum_{j=0}^h c_j b^j$ with $a_k, c_h \\neq 0$, then $b^h \\le N < b^{h+1}$ as well. If $h > k$, then $h \\ge k + 1$ forces $N \\ge b^h \\ge b^{k+1} > N$, contradiction; symmetrically $k > h$ fails, so $h = k$.',
+        note: 'If $N = \\sum_{i=0}^k a_i b^i = \\sum_{j=0}^h c_j b^j$ with $a_k, c_h \\neq 0$, then $b^h \\le N < b^{h+1}$ as well. If $h > k$, then $h \\ge k + 1$ forces $N \\ge b^h \\ge b^{k+1} > N$, a contradiction; symmetrically $k > h$ is impossible, so $h = k$.',
         isKeyManipulation: true,
         tag: 'base-len',
         chips: [{ text: '$b^k \\le N < b^{k+1}$', tone: 'gold', tag: 'base-len' }],
       },
       {
-        label: '4. Uniqueness of Digits via First Differing Position',
+        label: '4. Uniqueness of digits at the lowest differing position',
         math: [
           'a_r - c_r = b \\sum_{i=r+1}^{k} (c_i - a_i) b^{i - r - 1} \\implies b \\mid (a_r - c_r)',
           '0 \\le a_r, c_r \\le b - 1 \\implies |a_r - c_r| \\le b - 1 < b \\implies a_r = c_r',
         ],
-        note: 'Let $r$ be the smallest index with $a_r \\neq c_r$. Canceling matched terms $i < r$ and dividing by $b^r$ forces $b \\mid (a_r - c_r)$, contradicting $0 < |a_r - c_r| < b$. Thus $a_i = c_i$ for all $0 \\le i \\le k$.',
+        note: 'Suppose two expansions differ and let $r$ be the smallest index with $a_r \\neq c_r$. Canceling the matched terms $i < r$ and dividing by $b^r$ yields $b \\mid (a_r - c_r)$, contradicting $0 < |a_r - c_r| < b$; hence $a_i = c_i$ for all $0 \\le i \\le k$.',
         isKeyManipulation: true,
         tag: 'base-uniq',
         chips: [{ text: '$b \\mid (a_r - c_r),\\; |a_r - c_r| < b$', tone: 'violet', tag: 'base-uniq' }],
       },
     ],
     takeaway:
-      'Every base-$b$ integer is simultaneously a digit string and a polynomial $P(b)$ trapped inside $[b^k, b^{k+1} - 1]$; extracting digits bottom-up via $q_i = q_{i+1} b + a_i$ powers every base-conversion and induction proof.',
+      'Base-$b$ representation places every positive integer in a unique interval $[b^k, b^{k+1} - 1]$ and lets us move freely between digit-by-digit arguments and polynomial arithmetic in $b$.',
+    pitfall:
+      'Reading the repeated-division remainders top-to-bottom instead of bottom-to-top reverses the digits, and relaxing $0 \\le a_i \\le b - 1$ breaks uniqueness (for example, $1 \\cdot 10 + 2 = 0 \\cdot 10 + 12$).',
     relations: [
       { kind: 'requires', target: '1/thm-1.3' },
     ],
@@ -77,42 +79,42 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Under Theorem 3.1, we abbreviate $N = \\sum_{i=0}^k a_i b^i$ in base-$b$ place-value notation as $N = (a_k a_{k-1} \\dots a_1 a_0)_b$, omitting the subscript $b$ in decimal ($b = 10$, often writing $\\overline{a_k \\dots a_0}$ when variables represent digits). Setting $b = 2$ gives **binary** (unique sum of distinct powers of $2$), $b = 3$ gives **ternary**, and for $b > 10$ letters ($A = 10, B = 11, \\dots$) denote digits $\\ge 10$. By convention, $0 = (0)_b$.',
     keyIdea:
-      'Convert any integer $N$ into base $b$ by dividing repeatedly by $b$ and reading the remainders from bottom (most significant digit) to top (units digit).',
+      'Place-value strings record the unique coefficients from Theorem 3.1 from most significant digit to units digit; to compute them, divide repeatedly by $b$ and read the remainders bottom-to-top.',
     steps: [
       {
-        label: '1. Place-Value Shorthand & Leading-Digit Rule',
+        label: '1. Place-value notation and the leading-digit convention',
         math: [
           'N = (a_k a_{k-1} \\dots a_1 a_0)_b = \\sum_{i=0}^{k} a_i b^i \\quad (1 \\le a_k \\le b - 1,\\; 0 \\le a_i \\le b - 1)',
         ],
-        note: 'For decimal variable digits we place an overbar $\\overline{a_k \\dots a_0}$ so juxtaposition is never confused with multiplication; $0 = (0)_b$ by convention.',
+        note: 'When decimal digits are given as variables, we write an overbar $\\overline{a_k \\dots a_0}$ to distinguish place-value concatenation from multiplication; by convention, $0 = (0)_b$.',
         tag: 'pv-def',
         chips: [{ text: '$a_k \\neq 0$', tone: 'blue', tag: 'pv-def' }],
       },
       {
-        label: '2. Numerical Example: Converting 2026 to Base 7',
+        label: '2. Converting 2026 to base 7',
         math: [
           '2026 = 7 \\cdot 289 + 3, \\qquad 289 = 7 \\cdot 41 + 2',
           '41 = 7 \\cdot 5 + 6, \\qquad 5 = 7 \\cdot 0 + 5',
         ],
-        note: 'Repeatedly applying Theorem 1.3 with $b = 7$ peels off the base-$7$ digits from right ($a_0 = 3$) to left ($a_3 = 5$).',
+        note: 'Applying Theorem 1.3 repeatedly with divisor $b = 7$ extracts the base-$7$ digits from right ($a_0 = 3$) to left ($a_3 = 5$), giving $2026 = (5623)_7$.',
         isKeyManipulation: true,
         tag: 'pv-2026',
         chips: [{ text: '$2026 = (5623)_7$', tone: 'gold', tag: 'pv-2026' }],
       },
       {
-        label: '3. Polynomial Check & Standard Bases',
+        label: '3. Polynomial check and standard bases',
         math: [
           '5 \\cdot 343 + 6 \\cdot 49 + 2 \\cdot 7 + 3 = 1715 + 294 + 14 + 3 = 2026',
         ],
-        note: 'Binary ($b = 2$) decomposes every positive integer uniquely as a sum of distinct powers of $2$; hexadecimal ($b = 16$) uses digits $0\\text{–}9$ and $A\\text{–}F$.',
+        note: 'Evaluating the base-$7$ polynomial confirms $2026$. In binary ($b = 2$), every positive integer is a unique sum of distinct powers of $2$; hexadecimal ($b = 16$) uses digits $0\\text{–}9$ and $A\\text{–}F$.',
         tag: 'pv-check',
         chips: [{ text: '$b = 2 \\Rightarrow \\text{distinct } 2^i$', tone: 'green', tag: 'pv-check' }],
       },
     ],
     takeaway:
-      'Always read repeated-division remainders from bottom to top, and never forget the leading-digit restriction $a_k \\neq 0$ in counting problems.',
+      'When counting $k$-digit numbers in base $b$, keep track of the leading-digit restriction $1 \\le a_{k-1} \\le b - 1$, which leaves $b - 1$ choices for the leftmost slot rather than $b$.',
     pitfall:
-      'Forgetting $a_{k-1} \\neq 0$ in a $k$-digit base-$b$ integer causes overcounting unless leading-zero strings are subtracted explicitly.',
+      'Dropping $a_{k-1} \\neq 0$ overcounts $k$-digit integers by including strings with a leading zero (such as counting $0123$ as a $4$-digit decimal number).',
     relations: [
       { kind: 'requires', target: '3/thm-3.1' },
     ],
@@ -131,44 +133,44 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For any integer base $b > 1$ and any positive integer $N$, let $D_b(N)$ denote the number of digits in the base-$b$ expansion of $N$. Then: (a) $D_b(N) = \\lfloor \\log_b N \\rfloor + 1$; (b) for any fixed integer $a \\ge 2$, $\\lim_{n \\to \\infty} \\frac{D_b(a^n)}{n} = \\log_b a$.',
     keyIdea:
-      'Taking $\\log_b$ of the exact bracket $b^k \\le N < b^{k+1}$ gives $k = \\lfloor \\log_b N \\rfloor$, and sandwiching $\\lfloor n \\log_b a \\rfloor + 1$ between $n \\log_b a$ and $n \\log_b a + 1$ invokes the Squeeze Theorem.',
+      'Applying $\\log_b$ to the bracket $b^k \\le N < b^{k+1}$ from Theorem 3.1 identifies $k = \\lfloor \\log_b N \\rfloor$; for part (b), sandwiching $\\lfloor n \\log_b a \\rfloor + 1$ between $n \\log_b a$ and $n \\log_b a + 1$ yields the limit by the Squeeze Theorem.',
     steps: [
       {
-        label: '1. Exact Logarithm Bracket for k + 1 Digits',
+        label: '1. Translating the power-of-b bracket via logarithms',
         math: [
           'D_b(N) = k + 1 \\iff b^k \\le N < b^{k+1} \\iff k \\le \\log_b N < k + 1',
           'k = \\lfloor \\log_b N \\rfloor \\implies D_b(N) = \\lfloor \\log_b N \\rfloor + 1',
         ],
-        note: 'Because $x \\mapsto \\log_b x$ is strictly increasing for $b > 1$, the exact power-of-$b$ bracket translates directly into the floor function.',
+        note: 'Since $x \\mapsto \\log_b x$ is strictly increasing for $b > 1$, the exact bracket $b^k \\le N < b^{k+1}$ is equivalent to $k \\le \\log_b N < k + 1$, which is the defining property of $k = \\lfloor \\log_b N \\rfloor$.',
         isKeyManipulation: true,
         tag: 'dc-floor',
         chips: [{ text: '$D_b(N) = \\lfloor \\log_b N \\rfloor + 1$', tone: 'gold', tag: 'dc-floor' }],
       },
       {
-        label: '2. Sandwich Inequality for Digit Count of a^n',
+        label: '2. Bounding the digit count of aⁿ within width 1',
         math: [
           'D_b(a^n) = \\lfloor n \\log_b a \\rfloor + 1',
           'x - 1 < \\lfloor x \\rfloor \\le x \\implies n \\log_b a < D_b(a^n) \\le n \\log_b a + 1',
         ],
-        note: 'Applying the universal floor inequality $x - 1 < \\lfloor x \\rfloor \\le x$ to $x = n \\log_b a$ traps $D_b(a^n)$ inside an interval of width $1$.',
+        note: 'Applying the standard floor bounds $x - 1 < \\lfloor x \\rfloor \\le x$ to $x = n \\log_b a$ confines $D_b(a^n) = \\lfloor n \\log_b a \\rfloor + 1$ to the unit-length interval $(n \\log_b a,\\, n \\log_b a + 1]$.',
         tag: 'dc-sand',
         chips: [{ text: '$n\\log_b a < D_b(a^n) \\le n\\log_b a + 1$', tone: 'blue', tag: 'dc-sand' }],
       },
       {
-        label: '3. Divide by n and Apply the Squeeze Theorem',
+        label: '3. Dividing by n and applying the Squeeze Theorem',
         math: [
           '\\log_b a < \\frac{D_b(a^n)}{n} \\le \\log_b a + \\frac{1}{n} \\implies \\lim_{n \\to \\infty} \\frac{D_b(a^n)}{n} = \\log_b a',
         ],
-        note: 'As $n \\to \\infty$, the error term $1/n \\to 0$, locking the asymptotic digit-growth rate to $\\log_b a$.',
+        note: 'Dividing the sandwich inequality by $n > 0$ sends the error term $1/n$ to $0$ as $n \\to \\infty$, so the Squeeze Theorem gives $\\lim_{n \\to \\infty} D_b(a^n)/n = \\log_b a$.',
         isKeyManipulation: true,
         tag: 'dc-lim',
         chips: [{ text: '$D_b(a^n)/n \\to \\log_b a$', tone: 'green', tag: 'dc-lim' }],
       },
     ],
     takeaway:
-      'Always use $D_b(N) = \\lfloor \\log_b N \\rfloor + 1$ for exact digit counts and replace $D_b(a^n)/n$ directly with $\\log_b a$ in asymptotic limits (used directly in ISI UGA 2018 Q18 and ISI UGB 2023 Q1).',
+      'In asymptotic limits, $D_b(a^n)/n$ can be replaced directly by $\\log_b a$ (as in ISI UGA 2018 Q18), while exact parity conditions on $D_b(a^n)$ reduce to statements about $\\lfloor n \\log_b a \\rfloor$ (as in ISI UGB 2023 Q1).',
     pitfall:
-      'Off-by-One Trap: never write $\\lceil \\log_b N \\rceil$! At exact powers of $b$ such as $N = 100 = 10^2$, $\\lfloor \\log_{10} 100 \\rfloor + 1 = 3$ digits, whereas $\\lceil \\log_{10} 100 \\rceil = 2$ undercounts by $1$.',
+      'Do not confuse $\\lfloor \\log_b N \\rfloor + 1$ with $\\lceil \\log_b N \\rceil$. They disagree at exact powers of $b$: for $N = 100 = 10^2$, $\\lfloor \\log_{10} 100 \\rfloor + 1 = 3$ digits, whereas $\\lceil \\log_{10} 100 \\rceil = 2$ undercounts by $1$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.1' },
     ],
@@ -186,40 +188,42 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $b > 1$ be an integer and $x > 0$ be a real number. A **base-$b$ radix expansion** of $x$ is a series $x = \\sum_{i=-\\infty}^{k} a_i b^i = (a_k a_{k-1} \\dots a_0 . a_{-1} a_{-2} a_{-3} \\dots)_b$, where $\\sum_{i=0}^k a_i b^i$ is a base-$b$ integer and $a_{-j} \\in \\{0, 1, \\dots, b - 1\\}$ ($j \\ge 1$). The expansion is **terminating** if $a_{-j} = 0$ for all sufficiently large $j$, and **eventually periodic** (with preperiod $t \\ge 0$ and period $L \\ge 1$) if $a_{-(j+L)} = a_{-j}$ for all $j > t$.',
     keyIdea:
-      'Extending positional notation to negative powers $b^{-j}$ encodes every positive real number as an integer part plus a fractional series in $[0, 1]$, cleanly separating terminating, purely periodic, and mixed periodic expansions.',
+      'Allowing negative powers $b^{-j}$ writes any positive real number as an integer part plus a convergent fractional series in $[0, 1]$, classifying tails by whether they end in zeros or repeat after a finite preperiod.',
     steps: [
       {
-        label: '1. Integer Part + Negative-Power Fractional Series',
+        label: '1. Integer part and fractional tail series',
         math: [
           'x = \\underbrace{\\sum_{i=0}^{k} a_i b^i}_{\\text{integer part}} + \\underbrace{\\sum_{j=1}^{\\infty} a_{-j} b^{-j}}_{\\text{fractional tail } \\in [0, 1]}',
         ],
-        note: 'Because $0 \\le a_{-j} \\le b - 1$, the geometric series comparison $\\sum_{j=1}^{\\infty} (b-1) b^{-j} = 1$ guarantees absolute convergence for every digit sequence.',
+        note: 'Since $0 \\le a_{-j} \\le b - 1$ for every $j \\ge 1$, comparison with the geometric series $\\sum_{j=1}^{\\infty} (b - 1) b^{-j} = 1$ guarantees that the fractional tail converges absolutely to a value in $[0, 1]$.',
         tag: 'rad-ser',
         chips: [{ text: '$\\sum_{j=1}^{\\infty} (b-1)b^{-j} = 1$', tone: 'blue', tag: 'rad-ser' }],
       },
       {
-        label: '2. Terminating vs. Eventually Periodic Tails',
+        label: '2. Terminating and eventually periodic tails',
         math: [
           '\\text{Terminating: } \\exists\\, N,\\; a_{-j} = 0 \\; (\\forall j > N)',
           '\\text{Eventually periodic: } \\exists\\, t \\ge 0,\\; L \\ge 1,\\; a_{-(j+L)} = a_{-j} \\; (\\forall j > t)',
         ],
-        note: 'Every terminating expansion is already eventually periodic with period $L = 1$ (since it repeats the digit $0$ forever after its last nonzero digit), while $t = 0$ marks a purely periodic expansion with no leading tail.',
+        note: 'Every terminating expansion is already eventually periodic with period $L = 1$ (repeating the digit $0$), whereas $t = 0$ corresponds to a purely periodic expansion with no leading non-repeating block.',
         isKeyManipulation: true,
         tag: 'rad-per',
         chips: [{ text: 'preperiod $t$, period $L$', tone: 'gold', tag: 'rad-per' }],
       },
       {
-        label: '3. Overbar Notation for Repeating Blocks',
+        label: '3. Overbar notation for repeating blocks',
         math: [
           '\\frac{7}{60} = 0.11\\overline{6} \\quad (t = 2,\\; L = 1), \\qquad \\frac{1}{7} = (0.\\overline{001})_2 \\quad (t = 0,\\; L = 3)',
         ],
-        note: 'The overbar marks the minimal repeating block of length $L$ starting immediately after the $t$ preperiod digits.',
+        note: 'The overbar marks the shortest repeating block of length $L$, starting right after the $t$ preperiod digits; in base $2$, $1/7 = (0.\\overline{001})_2$ is purely periodic with $t = 0$ and $L = 3$.',
         tag: 'rad-bar',
         chips: [{ text: '$1/7 = (0.\\overline{001})_2$', tone: 'green', tag: 'rad-bar' }],
       },
     ],
     takeaway:
-      'Every radix tail is a bounded geometric series; its preperiod $t$ and period $L$ depend solely on how the reduced denominator $q$ splits relative to the base $b$.',
+      'Whether a rational expansion terminates or repeats is a joint property of the reduced denominator $q$ and the base $b$, governed by Theorem 3.5.',
+    pitfall:
+      'Termination depends on the base $b$, not on $p/q$ alone: $1/3$ repeats as $0.\\overline{3}$ in base $10$, yet terminates as $(0.1)_3$ in base $3$ and $(0.2)_6$ in base $6$. Also keep the preperiod length $t$ distinct from the period length $L$.',
   },
   {
     id: 'thm-3.5',
@@ -235,65 +239,65 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $b > 1$ be an integer and $x > 0$ be a real number. (a) **Existence**: Every $x > 0$ possesses a base-$b$ radix expansion with integer part $\\lfloor x \\rfloor$ and fractional digits generated from $r_0 = \\{x\\}$ by $a_{-j} = \\lfloor b r_{j-1} \\rfloor$, $r_j = \\{b r_{j-1}\\} = b r_{j-1} - a_{-j} \\in [0, 1)$ ($j = 1, 2, \\dots$). (b) **Uniqueness vs. $b$-adic Ambiguity**: The expansion of $x$ is unique unless $x = m / b^t$ for some $t \\in \\mathbb{Z}_{\\ge 0}$ and $m \\in \\mathbb{Z}_{>0}$, in which case $x$ has exactly two expansions: terminating at a last nonzero digit $a_s > 0$ followed by $0, 0, \\dots$, and non-terminating replacing $a_s$ by $a_s - 1$ followed by an infinite tail of $(b - 1)$\'s. (c) **Rationality and Exact Period Lengths**: $x > 0$ has an eventually periodic base-$b$ expansion iff $x \\in \\mathbb{Q}$. If $\\{x\\} = 0$ ($x \\in \\mathbb{Z}_{>0}$), the fractional part terminates immediately with $q = 1$; otherwise write $\\{x\\} = p/q$ in lowest terms ($\\gcd(p, q) = 1$, $0 < p < q$) and factor $q = q_0 q_1$ where every prime divisor of $q_0$ divides $b$ and $\\gcd(q_1, b) = 1$: the expansion terminates iff $q_1 = 1$; if $q_1 > 1$, the minimal preperiod is the least $t \\ge 0$ with $q_0 \\mid b^t$, and the minimal period length is $L = \\operatorname{ord}_{q_1}(b)$, the least positive integer $L$ such that $q_1 \\mid (b^L - 1)$.',
     keyIdea:
-      'Greedy multiplication $r_j = \\{b r_{j-1}\\}$ never produces an all-$(b-1)$ tail; uniqueness fails solely when equality saturates $\\sum (b-1)b^{-j} = 1$; and for $p/q$, the remainders $r_j = (b^j p \\bmod q)/q$ repeat with exact preperiod $\\min\\{t : q_0 \\mid b^t\\}$ and exact period $\\operatorname{ord}_{q_1}(b)$.',
+      'Greedy extraction $r_j = \\{b r_{j-1}\\}$ avoids an infinite tail of $(b - 1)$s; non-uniqueness occurs only when the tail inequality $\\sum (b - 1)b^{-j} \\le 1$ is tight at every term; and for $p/q$, the remainders $b^j p \\bmod q$ determine the exact preperiod $t$ and period $\\operatorname{ord}_{q_1}(b)$.',
     whyItWorks:
-      'Long division of $p/q$ in base $b$ can produce at most $q$ possible remainders, so by Pigeonhole a remainder MUST repeat, locking the digits into a loop forever (just like $1/7 = 0.\\overline{142857}$).',
+      'Base-$b$ long division of $p/q$ tracks only the remainders $r_j = p_j/q$ with $0 \\le p_j < q$. Because there are at most $q$ possible remainders, Pigeonhole forces a repeat; prime factors of $q$ shared with $b$ disappear in $t$ steps, after which the coprime part $q_1$ cycles with period $\\operatorname{ord}_{q_1}(b)$.',
     steps: [
       {
-        label: '1. Greedy Extraction & Convergence to {x}',
+        label: '1. Greedy digit extraction and convergence',
         math: [
           'r_0 = \\frac{a_{-1} + r_1}{b} = \\frac{a_{-1}}{b} + \\frac{a_{-2}}{b^2} + \\dots + \\frac{a_{-j}}{b^j} + \\frac{r_j}{b^j}',
           '0 \\le r_0 - \\sum_{i=1}^{j} a_{-i} b^{-i} = r_j b^{-j} < b^{-j} \\to 0 \\quad (j \\to \\infty)',
         ],
-        note: 'Because $0 \\le r_{j-1} < 1$, we get $a_{-j} \\in \\{0, \\dots, b - 1\\}$. Moreover, this greedy algorithm never produces an infinite tail of $(b-1)$\'s, since that would force $r_t = \\sum_{j=1}^{\\infty} (b-1)b^{-j} = 1$, contradicting $r_t < 1$.',
+        note: 'Because $0 \\le r_{j-1} < 1$, each extracted digit satisfies $0 \\le a_{-j} \\le b - 1$. The greedy algorithm can never produce an infinite tail of $(b - 1)$s, since that would force $r_t = \\sum_{j=1}^{\\infty} (b - 1)b^{-j} = 1$, contradicting $r_t < 1$.',
         tag: 'rad-exist',
         chips: [{ text: '$r_j b^{-j} < b^{-j} \\to 0$', tone: 'blue', tag: 'rad-exist' }],
       },
       {
-        label: '2. Saturation of Tail Bound Forces b-adic Dual Expansions',
+        label: '2. Tail saturation forces dual b-adic expansions',
         math: [
           '1 \\le a_s - c_s = \\sum_{j=1}^{\\infty} (c_{s-j} - a_{s-j}) b^{-j} \\le \\sum_{j=1}^{\\infty} (b - 1) b^{-j} = 1',
         ],
-        note: 'Pad the shorter integer part with leading zeros and pick the largest differing index $s$ (assuming $a_s > c_s$): equality must hold at EVERY term, giving $a_s - c_s = 1$, $c_{s-j} = b - 1$, and $a_{s-j} = 0$ for all $j \\ge 1$, making $x = m / b^{\\max(0, -s)}$ a positive $b$-adic rational.',
+        note: 'Padding the shorter integer part with leading zeros and letting $s$ be the largest differing index with $a_s > c_s$, equality must hold in every term of the bound. Hence $a_s - c_s = 1$, $c_{s-j} = b - 1$, and $a_{s-j} = 0$ for all $j \\ge 1$, so $x = m / b^{\\max(0, -s)}$ is a positive $b$-adic rational.',
         isKeyManipulation: true,
         tag: 'rad-dual',
         chips: [{ text: '$a_s - c_s = 1$, tail of $(b-1)$\'s', tone: 'gold', tag: 'rad-dual' }],
       },
       {
-        label: '3. Periodicity Implies Rationality via Geometric Tail',
+        label: '3. Eventual periodicity implies rationality',
         math: [
           '\\{x\\} = \\frac{A}{b^t} + \\frac{B}{b^t (b^L - 1)} \\in \\mathbb{Q}, \\qquad A = \\sum_{j=1}^{t} a_{-j} b^{t-j}, \\quad B = \\sum_{j=1}^{L} a_{-(t+j)} b^{L-j}',
         ],
-        note: 'Any eventually periodic expansion sums to a ratio of integers, so $x = \\lfloor x \\rfloor + \\{x\\} \\in \\mathbb{Q}$.',
+        note: 'Summing the repeating tail as a geometric series writes $\\{x\\}$ explicitly as a quotient of integers, so $x = \\lfloor x \\rfloor + \\{x\\}$ is rational.',
         tag: 'rad-geom',
         chips: [{ text: '$\\{x\\} = \\frac{A}{b^t} + \\frac{B}{b^t(b^L - 1)}$', tone: 'green', tag: 'rad-geom' }],
       },
       {
-        label: '4. Split q = q₀q₁ & Pigeonhole Order Mod q₁',
+        label: '4. Splitting q = q₀q₁ and multiplicative order modulo q₁',
         math: [
           'q = q_0 q_1 \\quad (p \\mid q_0 \\Rightarrow p \\mid b,\\; \\gcd(q_1, b) = 1), \\qquad r_j = \\frac{p_j}{q},\\; p_j \\equiv b^j p \\pmod{q}',
           'q_1 \\mid (b^v - b^u) = b^u(b^{v-u} - 1) \\implies q_1 \\mid (b^{v-u} - 1) \\implies L = \\operatorname{ord}_{q_1}(b) \\text{ exists}',
         ],
-        note: 'If $q_1 = 1$, then $q = q_0 \\mid b^t$ for $t = \\max_{u \\text{ prime},\\; u \\mid q_0} \\lceil v_u(q_0)/v_u(b) \\rceil$ ($0$ if $q_0 = 1$) gives $r_t = 0$ (terminating). If $q_1 > 1$, Pigeonhole on $1, b, \\dots, b^{q_1}$ modulo $q_1$ plus Euclid\'s Lemma guarantees a least positive $L = \\operatorname{ord}_{q_1}(b)$.',
+        note: 'If $q_1 = 1$, then $q = q_0 \\mid b^t$ for $t = \\max_{u \\text{ prime},\\; u \\mid q_0} \\lceil v_u(q_0)/v_u(b) \\rceil$ (or $0$ if $q_0 = 1$), giving $r_t = 0$. If $q_1 > 1$, Pigeonhole on $1, b, \\dots, b^{q_1}$ modulo $q_1$ and Euclid\'s Lemma yield a least positive integer $L = \\operatorname{ord}_{q_1}(b)$ with $q_1 \\mid (b^L - 1)$.',
         isKeyManipulation: true,
         tag: 'rad-ord',
         chips: [{ text: '$L = \\operatorname{ord}_{q_1}(b)$', tone: 'violet', tag: 'rad-ord' }],
       },
       {
-        label: '5. Exact Minimal Preperiod t and Minimal Period L',
+        label: '5. Proving minimality of the preperiod t and period L',
         math: [
           'a_{-(j+L\')} = a_{-j} \\;(\\forall j > t\') \\iff r_{j+L\'} = \\sum_{i=1}^\\infty a_{-(j+L\'+i)} b^{-i} = r_j \\;(\\forall j \\ge t\')',
           'r_{j+L\'} = r_j \\iff q_0 q_1 \\mid b^j (b^{L\'} - 1) p \\iff q_1 \\mid (b^{L\'} - 1) \\quad (j \\ge t)',
         ],
-        note: 'Forward: $r_{j+L\'} = r_j$ forces $a_{-(j+1)} = \\lfloor b r_j \\rfloor$ to repeat. Conversely, if $a_{-(j+L\')} = a_{-j}$ for all $j > t\'$, then the tail series $r_j = \\sum_{i=1}^\\infty a_{-(j+i)} b^{-i}$ are term-for-term identical at $j$ and $j + L\'$, forcing $r_{j+L\'} = r_j$ for all $j \\ge t\'$. For $j \\ge t$, $q_0 \\mid b^j$ and $\\gcd(p, q) = \\gcd(b^j, q_1) = 1$ give minimal period $L = \\operatorname{ord}_{q_1}(b)$; at $j = t - 1$ ($t \\ge 1$), $q_0 \\mid b^{t-1+L}$ while $q_0 \\nmid b^{t-1}$ forces $r_{t-1} \\neq r_{t-1+L}$, locking $t$ minimal.',
+        note: 'Equality $r_{j+L\'} = r_j$ forces $a_{-(j+1)} = \\lfloor b r_j \\rfloor$ to repeat; conversely, if $a_{-(j+L\')} = a_{-j}$ for all $j > t\'$, then the tail series $r_j = \\sum_{i=1}^\\infty a_{-(j+i)} b^{-i}$ agree at $j$ and $j + L\'$, forcing $r_{j+L\'} = r_j$ for all $j \\ge t\'$. For $j \\ge t$, $q_0 \\mid b^j$ and $\\gcd(p, q) = \\gcd(b^j, q_1) = 1$ give minimal period $L = \\operatorname{ord}_{q_1}(b)$; if $t \\ge 1$, then $q_0 \\mid b^{t-1+L}$ while $q_0 \\nmid b^{t-1}$, so $r_{t-1} \\neq r_{t-1+L}$ and $t$ is minimal.',
         tag: 'rad-min',
         chips: [{ text: '$q_0 \\mid b^t,\\; q_1 \\mid (b^L - 1)$', tone: 'gold', tag: 'rad-min' }],
       },
     ],
     takeaway:
-      'Factor any reduced denominator as $q = q_0 q_1$ ($b$-smooth part $q_0$ times $b$-coprime part $q_1$): the expansion terminates iff $q_1 = 1$, has minimal preperiod $t = \\min\\{t : q_0 \\mid b^t\\}$, and has exact period $L = \\operatorname{ord}_{q_1}(b)$.',
+      'Factoring a reduced denominator into its $b$-smooth part $q_0$ and $b$-coprime part $q_1$ gives the full digit structure: termination iff $q_1 = 1$, preperiod $t = \\min\\{t : q_0 \\mid b^t\\}$, and period $L = \\operatorname{ord}_{q_1}(b)$.',
     pitfall:
-      'Never forget that $b$-adic rationals $m/b^t$ have TWO valid expansions (terminating vs. infinite tail of $(b-1)$\'s), always check both when an exam question asks about digits (as in Problem L2.9).',
+      'A $b$-adic rational $m/b^t$ admits two valid expansions: one terminating and one ending in repeated $(b - 1)$s (for instance, $0.5 = 0.4\\overline{9}$). In problems about specific digits (such as Problem L2.9), check whether the dual expansion affects the answer.',
     relations: [
       { kind: 'requires', target: '3/def-3.4' },
       { kind: 'motivates', target: '3/thm-3.8' },
@@ -313,38 +317,38 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       '(a) Compute the remainder of $5^{110}$ upon division by $131$ using binary exponentiation. (b) Find the minimal preperiod and period length of $\\frac{7}{60}$ in base $10$ and of $\\frac{1}{7}$ in base $2$.',
     keyIdea:
-      'In (a), expand the exponent $110$ in base $2$ and compute only successive squares modulo $131$ using balanced negative residues; in (b), split each reduced denominator $q = q_0 q_1$ into its $b$-smooth part $q_0$ and $b$-coprime part $q_1$ via Theorem 3.5(c).',
+      'In (a), computing $5^{110}$ by $109$ multiplications is unnecessary: expanding the exponent $110$ in binary builds $5^{110}$ from six squarings modulo $131$, with negative residues keeping the arithmetic small. In (b), Theorem 3.5(c) reduces both period questions to factoring each reduced denominator as $q = q_0 q_1$.',
     steps: [
       {
-        label: '1. Binary Expansion of Exponent 110 & Successive Squares mod 131',
+        label: '1. Binary expansion of 110 and repeated squaring mod 131',
         math: [
           '110 = 64 + 32 + 8 + 4 + 2 = (1101110)_2',
           '5^2 \\equiv 25, \\quad 5^4 \\equiv 625 \\equiv 101 \\equiv -30, \\quad 5^8 \\equiv (-30)^2 = 900 \\equiv 114 \\equiv -17 \\pmod{131}',
           '5^{16} \\equiv (-17)^2 = 289 \\equiv 27, \\quad 5^{32} \\equiv 27^2 = 729 \\equiv 74, \\quad 5^{64} \\equiv 74^2 = 5476 \\equiv 105 \\pmod{131}',
         ],
-        note: 'Switching to negative residues ($-30$ instead of $101$, $-17$ instead of $114$) keeps intermediate squares tiny and error-free.',
+        note: 'Replacing residues larger than $131/2$ by negative equivalents ($101 \\equiv -30$ and $114 \\equiv -17$) keeps the intermediate squares small and easy to verify by hand.',
         isKeyManipulation: true,
         tag: 'binexp-sq',
         chips: [{ text: '$110 = (1101110)_2$', tone: 'gold', tag: 'binexp-sq' }],
       },
       {
-        label: '2. Multiply the 1-Bit Powers Pairwise Modulo 131',
+        label: '2. Combining the powers for the 1-bits of 110',
         math: [
           '5^{110} = 5^{64} \\cdot 5^{32} \\cdot 5^8 \\cdot 5^4 \\cdot 5^2 \\equiv 105 \\cdot 74 \\cdot 114 \\cdot 101 \\cdot 25 \\pmod{131}',
           '105 \\cdot 74 = 7770 \\equiv 41, \\quad 41 \\cdot 114 = 4674 \\equiv 89 \\equiv -42 \\pmod{131}',
           '(-42)(-30) = 1260 \\equiv 81, \\quad 81 \\cdot 25 = 2025 \\equiv 60 \\pmod{131}',
         ],
-        note: 'Hence $5^{110}$ leaves remainder $60$ upon division by $131$, achieved in just $6$ squarings and $4$ multiplications.',
+        note: 'Multiplying the powers corresponding to the $1$-bits of $110 = 64 + 32 + 8 + 4 + 2$ pairwise modulo $131$ gives $5^{110} \\equiv 60 \\pmod{131}$ in $6$ squarings and $4$ multiplications.',
         tag: 'binexp-mul',
         chips: [{ text: '$5^{110} \\equiv 60 \\pmod{131}$', tone: 'green', tag: 'binexp-mul' }],
       },
       {
-        label: '3. Period Analysis for 7/60 in Base 10 and 1/7 in Base 2',
+        label: '3. Preperiod and period of 7/60 in base 10 and 1/7 in base 2',
         math: [
           '\\frac{7}{60} \\text{ (base 10): } 60 = (2^2 \\cdot 5) \\cdot 3 \\implies q_0 = 20,\\; q_1 = 3 \\implies t = 2,\\; L = \\operatorname{ord}_3(10) = 1',
           '\\frac{1}{7} \\text{ (base 2): } q_0 = 1,\\; q_1 = 7 \\implies t = 0,\\; 2^1=2,\\; 2^2=4,\\; 2^3 \\equiv 1 \\pmod 7 \\implies L = \\operatorname{ord}_7(2) = 3',
         ],
-        note: 'Indeed $20 \\nmid 10$ while $20 \\mid 100$ gives $t = 2$ and $7/60 = 0.11\\overline{6}$; in base $2$, $t = 0$ and $L = 3$ matches $1/7 = (0.\\overline{001})_2$.',
+        note: 'Both fractions are already in lowest terms. For $7/60$, $20 \\nmid 10$ while $20 \\mid 100$ gives $t = 2$, and $10 \\equiv 1 \\pmod 3$ gives $L = 1$ (matching $0.11\\overline{6}$). For $1/7$ in base $2$, $q_0 = 1$ gives $t = 0$ and $\\operatorname{ord}_7(2) = 3$ matches $(0.\\overline{001})_2$.',
         isKeyManipulation: true,
         tag: 'binexp-per',
         chips: [
@@ -354,7 +358,9 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Two rapid algorithms powered by base-$b$ structure: (1) binary exponentiation computes $a^E \\bmod m$ in $O(\\log_2 E)$ squarings (switch to negative residues when $|r| > m/2$); (2) splitting $q = q_0 q_1$ immediately reads off the preperiod ($\\min\\{t : q_0 \\mid b^t\\}$) and period ($\\operatorname{ord}_{q_1}(b)$) of $p/q$ in base $b$.',
+      'Repeated squaring computes $a^E \\bmod m$ in $O(\\log_2 E)$ modular multiplications, and splitting $q = q_0 q_1$ determines radix period lengths without running long division.',
+    pitfall:
+      'Reduce $p/q$ to lowest terms before factoring $q = q_0 q_1$: using unreduced $3/60$ with $q_1 = 3$ falsely predicts a repeating expansion with $L = 1$, whereas $3/60 = 1/20$ terminates with $q_1 = 1$.',
     relations: [
       { kind: 'requires', target: '3/def-3.4' },
       { kind: 'requires', target: '3/thm-3.5' },
@@ -375,40 +381,42 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $P(x) = \\sum_{i=0}^k a_i x^i \\in \\mathbb{Z}[x]$ and let $N = (a_k a_{k-1} \\dots a_0)_b$ be the base-$b$ expansion of a positive integer $N$. For any modulus $m \\ge 1$: (a) **Polynomial Reduction Law**: If $m \\mid (u - v)$ (i.e., $u \\equiv v \\pmod{m}$), then $m \\mid (P(u) - P(v))$. (b) **Divisors of $b - 1$**: If $d \\mid (b - 1)$, then $N \\equiv \\sum_{i=0}^k a_i \\pmod{d}$. (c) **Divisors of $b + 1$**: If $d \\mid (b + 1)$, then $N \\equiv \\sum_{i=0}^k (-1)^i a_i \\pmod{d}$. (d) **Divisors of $b^r$**: If $d \\mid b^r$ for some $r \\ge 1$, then $N \\equiv \\sum_{i=0}^{\\min(k, r-1)} a_i b^i \\pmod{d}$; that is, $d \\mid N$ iff $d$ divides the integer formed by the last $r$ base-$b$ digits of $N$.',
     keyIdea:
-      'Viewing $N = P(b)$ as an integer polynomial evaluated at $x = b$ yields every divisibility test in one line via $(u - v) \\mid (P(u) - P(v))$ at $v = 1$, $v = -1$, or $b^r \\equiv 0$.',
+      'Writing $N = P(b)$ for an integer polynomial $P$ reduces every positional divisibility criterion to the factor identity $(u - v) \\mid (P(u) - P(v))$ applied at $v = 1$, $v = -1$, or $b^r \\equiv 0$.',
     steps: [
       {
-        label: '1. Polynomial Reduction Law via (u - v) | (u^i - v^i)',
+        label: '1. Polynomial congruence from u ≡ v (mod m)',
         math: [
           '(u - v) \\mid (u^i - v^i) \\quad (\\forall i \\ge 0) \\implies m \\mid \\sum_{i=0}^{k} a_i (u^i - v^i) = P(u) - P(v)',
         ],
-        note: 'Since $m \\mid (u - v)$ divides every difference $u^i - v^i$ (Theorem 2.15(2)), linearity (Theorem 1.5(g)) gives $m \\mid (P(u) - P(v))$.',
+        note: 'By Theorem 2.15(2), $u - v$ divides $u^i - v^i$ for every integer $i \\ge 0$; since $m \\mid (u - v)$, taking the integer linear combination with coefficients $a_i$ (Theorem 1.5(g)) gives $m \\mid (P(u) - P(v))$.',
         isKeyManipulation: true,
         tag: 'poly-law',
         chips: [{ text: '$m \\mid (u - v) \\Rightarrow m \\mid (P(u) - P(v))$', tone: 'gold', tag: 'poly-law' }],
       },
       {
-        label: '2. Divisors of b - 1 and b + 1 (Set v = 1 and v = -1)',
+        label: '2. Evaluating at v = 1 and v = −1',
         math: [
           'd \\mid (b - 1) \\implies N = P(b) \\equiv P(1) = \\sum_{i=0}^{k} a_i \\pmod{d}',
           'd \\mid (b + 1) \\implies N = P(b) \\equiv P(-1) = \\sum_{i=0}^{k} (-1)^i a_i \\pmod{d}',
         ],
-        note: 'Evaluating $P(x)$ at $v = 1$ gives the digit sum; evaluating at $v = -1$ gives the alternating digit sum.',
+        note: 'When $d \\mid (b - 1)$, setting $u = b$ and $v = 1$ gives $N \\equiv P(1) = \\sum a_i \\pmod d$; when $d \\mid (b + 1)$, setting $v = -1$ gives the alternating sum $P(-1) = \\sum (-1)^i a_i \\pmod d$.',
         tag: 'poly-pm1',
         chips: [{ text: '$P(b) \\equiv P(\\pm 1) \\pmod{b \\mp 1}$', tone: 'blue', tag: 'poly-pm1' }],
       },
       {
-        label: '3. Tail Truncation for Divisors of b^r',
+        label: '3. Truncating higher powers for divisors of bʳ',
         math: [
           'i \\ge r \\implies d \\mid b^r \\mid a_i b^i \\implies N \\equiv \\sum_{i=0}^{\\min(k, r-1)} a_i b^i \\pmod{d}',
         ],
-        note: 'Every term with $i \\ge r$ vanishes modulo $d$, leaving only the integer formed by the last $r$ base-$b$ digits.',
+        note: 'If $d \\mid b^r$, then $d$ divides $a_i b^i$ for every $i \\ge r$, so those terms vanish modulo $d$ and leave only the integer formed by the last $r$ base-$b$ digits.',
         tag: 'poly-tail',
         chips: [{ text: '$d \\mid b^r \\Rightarrow \\text{last } r \\text{ digits}$', tone: 'green', tag: 'poly-tail' }],
       },
     ],
     takeaway:
-      'All positional divisibility criteria in ANY base $b$ are instant consequences of $N = P(b)$: divisors of $b - 1$ read $P(1)$, divisors of $b + 1$ read $P(-1)$, and divisors of $b^r$ read the last $r$ digits.',
+      'This single polynomial lemma covers every base-$b$ divisibility test: divisors of $b - 1$ sum digits, divisors of $b + 1$ alternate digits, and divisors of $b^r$ inspect the trailing $r$ digits.',
+    pitfall:
+      'The plain digit-sum rule applies to divisors of $b - 1$, not $b$: in base $8$, summing digits tests $7$, not $8$. For $b + 1$, the units digit $a_0$ carries $+1$, so starting with $-a_0$ negates the remainder.',
     relations: [
       { kind: 'requires', target: '2/thm-2.15' },
     ],
@@ -429,27 +437,27 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $N = \\overline{a_h a_{h-1} \\dots a_0}$ be a positive decimal integer, with digit sum $S(N) = \\sum_{i=0}^h a_i$ and alternating digit sum $S_{\\text{alt}}(N) = \\sum_{i=0}^h (-1)^i a_i$. Let $B_0 = \\overline{a_2 a_1 a_0}, B_1 = \\overline{a_5 a_4 a_3}, \\dots$ be its $3$-digit blocks from right to left (padding leading zeros on the leftmost block), and let $C_0 = \\overline{a_1 a_0}, C_1 = \\overline{a_3 a_2}, \\dots$ be its $2$-digit blocks from right to left. Then: (a) $N \\equiv S(N) \\pmod 9$ and $N \\equiv S(N) \\pmod 3$; (b) $N \\equiv S_{\\text{alt}}(N) \\pmod{11}$; (c) **Rule of $1001 = 7 \\cdot 11 \\cdot 13$**: $N \\equiv B_0 - B_1 + B_2 - B_3 + \\dots \\pmod{1001}$; (d) **Rule of $999 = 27 \\cdot 37$**: $N \\equiv B_0 + B_1 + B_2 + \\dots \\pmod{999}$; (e) **Rules of $101$ and $99$**: $N \\equiv C_0 - C_1 + C_2 - \\dots \\pmod{101}$ and $N \\equiv C_0 + C_1 + C_2 + \\dots \\pmod{99}$; (f) **Powers of $2$ and $5$**: For $m \\in \\{2^k, 5^k\\}$, $m \\mid N$ iff $m$ divides the integer formed by the last $k$ digits of $N$.',
     keyIdea:
-      'Grouping decimal digits into $r$-digit blocks simply switches from base $10$ to base $10^r$, applying Theorem 3.7 to $1001 = 7 \\cdot 11 \\cdot 13$, $999 = 27 \\cdot 37$, $101$, and $99$ simultaneously.',
+      'Grouping decimal digits into blocks of length $r$ switches from base $10$ to base $10^r$, so Theorem 3.7 applied at $b = 10, 100,$ and $1000$ yields the rules for $9, 11, 99, 101, 999 = 27 \\cdot 37,$ and $1001 = 7 \\cdot 11 \\cdot 13$.',
     whyItWorks:
-      'Every divisibility rule is just replacing $10$ by its tiny remainder: $10 \\equiv 1 \\pmod 9$ sums digits, $10 \\equiv -1 \\pmod{11}$ alternates signs, and $1000 \\equiv -1 \\pmod{1001}$ alternates 3-digit blocks for $7, 11,$ and $13$ all at once!',
+      'Every decimal divisibility test evaluates a polynomial in $10$ (or $10^2$, $10^3$) modulo a divisor where the base reduces to $0$, $1$, or $-1$. In particular, $10^3 = 1000 \\equiv -1 \\pmod{1001}$ yields the alternating $3$-digit block rule for $7, 11,$ and $13$ simultaneously.',
     steps: [
       {
-        label: '1. Base-10 Rules: Mod 9, Mod 3, Mod 11 & Powers of 2, 5',
+        label: '1. Base-10 criteria for 9, 3, 11, and powers of 2 and 5',
         math: [
           'N \\equiv S(N) \\pmod{9} \\text{ and } \\pmod{3}, \\qquad N \\equiv S_{\\text{alt}}(N) \\pmod{11}',
           '2^k \\mid 10^k,\\; 5^k \\mid 10^k \\implies m \\mid N \\iff m \\mid \\overline{a_{k-1}\\dots a_0} \\quad (m \\in \\{2^k, 5^k\\})',
         ],
-        note: 'Plugging $b = 10$ into the polynomial view explains all classic rules at once: $10^i \\equiv 1^i = 1 \\pmod 9$ sums the digits, $10^i \\equiv (-1)^i \\pmod{11}$ alternates signs, and $10^k$ kills everything past the last $k$ digits for $2^k$ and $5^k$.',
+        note: 'Applying Theorem 3.7 with $b = 10$ gives $10^i \\equiv 1 \\pmod 9$ (and $\\pmod 3$) for the digit sum, $10^i \\equiv (-1)^i \\pmod{11}$ for the alternating sum, and $2^k, 5^k \\mid 10^k$ for the last-$k$-digits test.',
         tag: 'dec-b10',
         chips: [{ text: '$10 \\equiv 1 \\pmod 9,\\; 10 \\equiv -1 \\pmod{11}$', tone: 'blue', tag: 'dec-b10' }],
       },
       {
-        label: '2. Base-1000 Rules: 1001 = 7·11·13 and 999 = 27·37',
+        label: '2. Base-1000 criteria via 1001 = 7·11·13 and 999 = 27·37',
         math: [
           'N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001 = 7 \\cdot 11 \\cdot 13}',
           'N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 + B_1 + B_2 + \\dots \\pmod{999 = 27 \\cdot 37}',
         ],
-        note: 'Switching to base $b = 1000$ turns $b + 1 = 1001 = 7 \\cdot 11 \\cdot 13$ into the alternating $3$-digit block rule and $b - 1 = 999 = 27 \\cdot 37$ into the plain $3$-digit block sum rule.',
+        note: 'Grouping digits into $3$-digit blocks writes $N$ in base $b = 1000$. Theorem 3.7(c) at $b + 1 = 1001 = 7 \\cdot 11 \\cdot 13$ gives the alternating block sum, while Theorem 3.7(b) at $b - 1 = 999 = 27 \\cdot 37$ gives the plain block sum.',
         isKeyManipulation: true,
         tag: 'dec-1001',
         chips: [
@@ -458,29 +466,31 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '3. Base-100 Rules: 101 and 99',
+        label: '3. Base-100 criteria for 101 and 99',
         math: [
           'N = \\sum_{j \\ge 0} C_j (100)^j \\equiv C_0 - C_1 + C_2 - \\dots \\pmod{101}',
           'N = \\sum_{j \\ge 0} C_j (100)^j \\equiv C_0 + C_1 + C_2 + \\dots \\pmod{99}',
         ],
-        note: 'Switching to base $b = 100$ with $100 + 1 = 101$ and $100 - 1 = 99$ yields both $2$-digit block rules instantly.',
+        note: 'Grouping digits into $2$-digit blocks writes $N$ in base $b = 100$, where $b + 1 = 101$ gives the alternating $2$-digit block sum and $b - 1 = 99$ gives the plain $2$-digit block sum.',
         tag: 'dec-100',
         chips: [{ text: '$100 \\equiv -1 \\pmod{101}$', tone: 'blue', tag: 'dec-100' }],
       },
       {
-        label: '4. Speed Test on N = 123,456,789 Modulo 7, 13, 37',
+        label: '4. Worked check on N = 123,456,789 modulo 7, 13, and 37',
         math: [
           'B_0 = 789,\\; B_1 = 456,\\; B_2 = 123 \\implies N \\equiv 789 - 456 + 123 = 456 \\pmod{1001}',
           '456 = 7 \\cdot 65 + 1 = 13 \\cdot 35 + 1 \\implies N \\equiv 1 \\pmod{7} \\text{ and } N \\equiv 1 \\pmod{13}',
           'N \\equiv 789 + 456 + 123 = 1368 = 37 \\cdot 36 + 36 \\equiv -1 \\pmod{37}',
         ],
-        note: 'Three seconds of mental arithmetic reveals $N \\equiv 1 \\pmod{7}$, $N \\equiv 1 \\pmod{13}$, and $37 \\nmid N$ (while $37 \\mid (N + 1)$).',
+        note: 'The alternating $3$-digit block sum is $789 - 456 + 123 = 456$, leaving remainder $1$ modulo both $7$ and $13$. The plain block sum $789 + 456 + 123 = 1368 \\equiv -1 \\pmod{37}$ shows $37 \\nmid N$ and $37 \\mid (N + 1)$.',
         tag: 'dec-ex',
         chips: [{ text: '$B_0 - B_1 + B_2 = 456$', tone: 'green', tag: 'dec-ex' }],
       },
     ],
     takeaway:
-      'Lock in $1001 = 7 \\cdot 11 \\cdot 13$ (alternating $3$-digit blocks) and $999 = 27 \\cdot 37$ (plain $3$-digit block sums): they solve multi-prime divisibility tests in seconds.',
+      'Keep $1001 = 7 \\cdot 11 \\cdot 13$ and $999 = 27 \\cdot 37$ close at hand: converting to $3$-digit blocks reduces large decimal numbers modulo all five primes in one line.',
+    pitfall:
+      'In the $11$ and $1001$ rules, the rightmost digit or block $B_0$ must carry $+1$; flipping the signs negates the remainder. Also match the tail length to the exponent: $4 \\mid 16$ does not imply $8 \\mid 116$, since $8 = 2^3$ depends on the last three digits.',
     relations: [
       { kind: 'requires', target: '3/thm-3.7' },
     ],
@@ -500,52 +510,54 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $b > 1$ be an integer, and for $n \\in \\mathbb{Z}_{\\ge 0}$ let $S_b(n)$ denote the sum of its base-$b$ digits. Then for all $m, n \\in \\mathbb{Z}_{\\ge 0}$: (a) $n \\equiv S_b(n) \\pmod{b - 1}$; (b) **Carry Formula and Subadditivity**: $S_b(m + n) = S_b(m) + S_b(n) - (b - 1)\\, c_b(m, n)$, where $c_b(m, n) \\ge 0$ is the total number of carries performed in adding $m$ and $n$ in base $b$ (in particular, $S_b(m + n) \\le S_b(m) + S_b(n)$, with equality iff $m + n$ produces no carries in base $b$); (c) **Submultiplicativity**: $S_b(mn) \\le \\min(m S_b(n),\\, n S_b(m))$ and $S_b(mn) \\le S_b(m) S_b(n)$; (d) **Prime-Base Valuation Link**: If $b = p$ is prime, then $v_p(n!) = \\frac{n - S_p(n)}{p - 1}$.',
     keyIdea:
-      'Every base-$b$ carry converts $b$ units in column $i$ into $1$ unit in column $i + 1$, dropping the digit sum by exactly $b - 1$; summing column equations gives (b), iterating gives (c), and exchanging sums in Legendre\'s formula gives (d).',
+      'In base-$b$ addition, each carry replaces $b$ units in column $i$ with $1$ unit in column $i + 1$, lowering the digit sum by $b - 1$. Summing the column equations proves (b), iterating gives (c), and exchanging sums in Legendre\'s formula proves (d).',
     steps: [
       {
-        label: '1. Columnwise Addition & Carry Conservation',
+        label: '1. Columnwise addition and carry conservation',
         math: [
           'x_i + y_i + \\varepsilon_{i-1} = z_i + b \\varepsilon_i \\quad (\\varepsilon_{-1} = \\varepsilon_{k+1} = 0,\\; \\varepsilon_i \\in \\{0, 1\\})',
           'S_b(m) + S_b(n) + \\sum_{i=0}^{k} \\varepsilon_i = S_b(m + n) + b \\sum_{i=0}^{k} \\varepsilon_i',
         ],
-        note: 'In every column $0 \\le i \\le k + 1$, $x_i + y_i + \\varepsilon_{i-1} < 2b$, so the carry $\\varepsilon_i \\in \\{0, 1\\}$. Summing over $i$ and setting $c_b(m, n) := \\sum_{i=0}^k \\varepsilon_i$ proves $S_b(m + n) = S_b(m) + S_b(n) - (b - 1)\\, c_b(m, n)$.',
+        note: 'In each column $0 \\le i \\le k + 1$, the sum $x_i + y_i + \\varepsilon_{i-1}$ is at most $2(b - 1) + 1 < 2b$, so the outgoing carry satisfies $\\varepsilon_i \\in \\{0, 1\\}$. Summing over $i$ and setting $c_b(m, n) = \\sum_{i=0}^k \\varepsilon_i$ gives $S_b(m + n) = S_b(m) + S_b(n) - (b - 1)\\, c_b(m, n)$.',
         isKeyManipulation: true,
         tag: 'ds-carry',
         chips: [{ text: '$S_b(m+n) = S_b(m)+S_b(n)-(b-1)c_b(m,n)$', tone: 'gold', tag: 'ds-carry' }],
       },
       {
-        label: '2. Subadditivity & Zero-Carry Equality Condition',
+        label: '2. Subadditivity and the zero-carry equality condition',
         math: [
           'c_b(m, n) \\ge 0 \\implies S_b(m + n) \\le S_b(m) + S_b(n), \\qquad \\text{equality} \\iff \\forall i,\\; \\varepsilon_i = 0',
         ],
-        note: 'Every carry replaces $b$ units in one column with $1$ unit in the next, dropping the digit sum by an exact multiple of $b - 1$, which simultaneously explains $S_b(m + n) \\le S_b(m) + S_b(n)$ and $n \\equiv S_b(n) \\pmod{b - 1}$!',
+        note: 'Since $c_b(m, n) \\ge 0$ and $b - 1 > 0$, we obtain $S_b(m + n) \\le S_b(m) + S_b(n)$, with equality iff every carry $\\varepsilon_i$ is zero. Reducing modulo $b - 1$ also recovers $S_b(m + n) \\equiv S_b(m) + S_b(n) \\pmod{b - 1}$.',
         tag: 'ds-subadd',
         chips: [{ text: '$S_b(m+n) \\le S_b(m) + S_b(n)$', tone: 'blue', tag: 'ds-subadd' }],
       },
       {
-        label: '3. Submultiplicativity Bounds via Repeated Addition',
+        label: '3. Submultiplicativity bounds via repeated addition',
         math: [
           'S_b(mn) = S_b(\\underbrace{n + \\dots + n}_{m}) \\le m S_b(n), \\qquad S_b(mn) \\le n S_b(m)',
           'S_b(mn) = S_b\\!\\left(\\sum_{i=0}^{h} m y_i b^i\\right) \\le \\sum_{i=0}^{h} S_b(m y_i) \\le \\sum_{i=0}^{h} y_i S_b(m) = S_b(m) S_b(n)',
         ],
-        note: 'Appending base-$b$ zeros leaves the digit sum unchanged ($S_b(m y_i b^i) = S_b(m y_i)$), so subadditivity directly gives $S_b(mn) \\le S_b(m) S_b(n)$.',
+        note: 'Writing $mn$ as $m$ copies of $n$ gives $S_b(mn) \\le m S_b(n)$, and symmetrically $S_b(mn) \\le n S_b(m)$. Expanding $n = \\sum y_i b^i$ and using $S_b(m y_i b^i) = S_b(m y_i)$ with subadditivity then yields $S_b(mn) \\le S_b(m) S_b(n)$.',
         tag: 'ds-submul',
         chips: [{ text: '$S_b(mn) \\le S_b(m) S_b(n)$', tone: 'green', tag: 'ds-submul' }],
       },
       {
-        label: '4. Legendre Prime-Base Valuation Formula',
+        label: '4. Legendre prime-base valuation identity',
         math: [
           'v_p(n!) = \\sum_{r=1}^{k} \\left\\lfloor \\frac{n}{p^r} \\right\\rfloor = \\sum_{r=1}^{k} \\sum_{i=r}^{k} a_i p^{i-r} = \\sum_{i=1}^{k} a_i \\sum_{r=1}^{i} p^{i-r}',
           'v_p(n!) = \\sum_{i=0}^{k} a_i \\frac{p^i - 1}{p - 1} = \\frac{n - S_p(n)}{p - 1}',
         ],
-        note: 'Here $v_p(n!) = \\sum_{r \\ge 1} \\lfloor n/p^r \\rfloor$ (Legendre\'s formula, proved in Ch. 8) counts multiples of $p^r$ in $\\{1, \\dots, n\\}$; dividing $n = \\sum_{i=0}^k a_i p^i$ by $p^r$ drops the fractional tail $< 1$. Exchanging the order of summation evaluates $\\sum_{r=1}^i p^{i-r} = (p^i - 1)/(p - 1)$ cleanly.',
+        note: 'By Legendre\'s formula (proved in Chapter 8), $v_p(n!) = \\sum_{r \\ge 1} \\lfloor n/p^r \\rfloor$. Writing $n = \\sum_{i=0}^k a_i p^i$, dividing by $p^r$ drops the lower terms $\\sum_{i < r} a_i p^{i-r} < 1$, and exchanging the sums evaluates $\\sum_{r=1}^i p^{i-r} = (p^i - 1)/(p - 1)$.',
         isKeyManipulation: true,
         tag: 'ds-leg',
         chips: [{ text: '$v_p(n!) = \\frac{n - S_p(n)}{p - 1}$', tone: 'violet', tag: 'ds-leg' }],
       },
     ],
     takeaway:
-      'Carry-tracking $S_b(m + n) = S_b(m) + S_b(n) - (b - 1)\\, c_b(m, n)$ controls digit sums under addition, submultiplicativity bounds $S(x)/S(2x) \\le 5$, and $v_p(n!) = (n - S_p(n))/(p - 1)$ unlocks Kummer\'s Theorem in Chapter 8.',
+      'The carry identity connects elementary digit-sum inequalities (such as $S(x)/S(2x) \\le 5$ in Problem L3.1) directly to $p$-adic valuations and Kummer\'s Theorem in Chapter 8.',
+    pitfall:
+      'Digit sums are subadditive, not additive: $S_{10}(5 + 5) = 1 < 10 = S_{10}(5) + S_{10}(5)$. Also, part (d) requires a prime base $p$; for trailing zeros of $n!$ in decimal, use $v_5(n!) = (n - S_5(n))/4$ rather than substituting $b = 10$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.7' },
       { kind: 'motivates', target: '8/thm-8.5' },
@@ -564,39 +576,41 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For $n \\in \\mathbb{Z}_{>0}$ and an integer base $b \\ge 2$, the $n$-th **base-$b$ repunit** is $R_n^{(b)} = (\\underbrace{11 \\dots 1}_{n \\text{ digits}})_b = \\sum_{j=0}^{n-1} b^j = \\frac{b^n - 1}{b - 1}$. In base $10$, we write simply $R_n = R_n^{(10)} = (10^n - 1)/9$ ($R_1 = 1, R_2 = 11, R_3 = 111, \\dots$). In base $2$, $R_n^{(2)} = 2^n - 1 = M_n$ is the $n$-th Mersenne number.',
     keyIdea:
-      'Converting a string of $n$ ones into the closed geometric ratio $(b^n - 1)/(b - 1)$ immediately unlocks polynomial factorizations, GCD descent, and multiplicative order.',
+      'Writing a block of $n$ ones as the closed geometric sum $(b^n - 1)/(b - 1)$ converts digit-string divisibility into exponential identities and algebraic factorizations.',
     steps: [
       {
-        label: '1. Closed Geometric Ratio Formula',
+        label: '1. Closed geometric formula for base-b repunits',
         math: [
           'R_n^{(b)} = \\sum_{j=0}^{n-1} b^j = \\frac{b^n - 1}{b - 1} \\qquad (b \\ge 2,\\; n \\ge 1)',
         ],
-        note: 'Replacing the digit string with $(b^n - 1)/(b - 1)$ turns digit puzzles into exponential algebra.',
+        note: 'Summing the finite geometric progression $1 + b + \\dots + b^{n-1}$ replaces an $n$-digit string of ones with the single ratio $(b^n - 1)/(b - 1)$.',
         isKeyManipulation: true,
         tag: 'rep-def',
         chips: [{ text: '$R_n^{(b)} = \\frac{b^n - 1}{b - 1}$', tone: 'gold', tag: 'rep-def' }],
       },
       {
-        label: '2. Base-10 Repunits & Base-2 Mersenne Numbers',
+        label: '2. Decimal repunits and binary Mersenne numbers',
         math: [
           'R_n = \\frac{10^n - 1}{9} \\; (1, 11, 111, 1111, \\dots), \\qquad R_n^{(2)} = 2^n - 1 = M_n',
         ],
-        note: 'Every repdigit $\\overline{dd\\dots d}$ ($n$ digits) is simply $d \\cdot R_n$, and Mersenne numbers are literally base-$2$ repunits!',
+        note: 'In base $10$, any $n$-digit repdigit $\\overline{dd\\dots d}$ equals $d \\cdot R_n$. In base $2$, the denominator $b - 1$ equals $1$, so base-$2$ repunits are precisely the Mersenne numbers $M_n = 2^n - 1$.',
         tag: 'rep-spec',
         chips: [{ text: '$\\overline{dd\\dots d} = d \\cdot R_n$', tone: 'blue', tag: 'rep-spec' }],
       },
       {
-        label: '3. Base-b Block Factorization Identity',
+        label: '3. Block factorization for composite indices',
         math: [
           'R_{km}^{(b)} = \\frac{b^{km} - 1}{b - 1} = \\frac{b^m - 1}{b - 1} \\sum_{j=0}^{k-1} b^{jm} = R_m^{(b)} \\cdot R_k^{(b^m)}',
         ],
-        note: 'Concatenating $k$ blocks of $m$ ones factors cleanly as $R_m^{(b)}$ times a sparse power-of-$b^m$ sum (for example, $R_6 = 111 \\cdot 1001$).',
+        note: 'Grouping $km$ ones into $k$ blocks of length $m$ factors $R_{km}^{(b)}$ as $R_m^{(b)}$ times a sparse sum of powers of $b^m$; in decimal, for example, $R_6 = 111 \\cdot 1001$.',
         tag: 'rep-blk',
         chips: [{ text: '$R_{km}^{(b)} = R_m^{(b)} \\sum_{j=0}^{k-1} b^{jm}$', tone: 'green', tag: 'rep-blk' }],
       },
     ],
     takeaway:
-      'Whenever a problem features repunits or repdigits, rewrite $\\overline{dd\\dots d} = d(10^n - 1)/9$ immediately so polynomial factorizations and Lemma 3.11 take over.',
+      'In any problem involving repeated digits, rewriting $\\overline{dd\\dots d}$ as $d(10^n - 1)/9$ at the outset brings Lemma 3.11 and Theorem 3.12 into play.',
+    pitfall:
+      'Do not omit the factor $b - 1$ in the denominator ($R_n = (10^n - 1)/9$, not $10^n - 1$). Also note that $n$ being prime does not make $R_n$ prime: $R_3 = 111 = 3 \\cdot 37$ and $R_5 = 11111 = 41 \\cdot 271$ are both composite.',
   },
   {
     id: 'lem-3.11',
@@ -612,40 +626,42 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $b \\ge 2$ be an integer and let $m, n \\in \\mathbb{Z}_{>0}$. Then: (a) $R_m^{(b)} \\mid R_n^{(b)}$ if and only if $m \\mid n$; (b) $\\gcd\\!\\left(R_m^{(b)}, R_n^{(b)}\\right) = R_{\\gcd(m, n)}^{(b)}$. In particular, for decimal repunits, $\\gcd(R_m, R_n) = R_{\\gcd(m, n)}$.',
     keyIdea:
-      'Scale $\\gcd(R_m^{(b)}, R_n^{(b)})$ by $b - 1$ to invoke Lemma 1.17 ($\\gcd(b^m - 1, b^n - 1) = b^{\\gcd(m,n)} - 1$), then derive the divisibility equivalence (a) from strict monotonicity of $t \\mapsto R_t^{(b)}$.',
+      'Multiply by $b - 1$ to reduce $\\gcd(R_m^{(b)}, R_n^{(b)})$ to $\\gcd(b^m - 1, b^n - 1) = b^{\\gcd(m, n)} - 1$ (Lemma 1.17), then deduce $R_m^{(b)} \\mid R_n^{(b)} \\iff m \\mid n$ from strict monotonicity of $t \\mapsto R_t^{(b)}$.',
     steps: [
       {
-        label: '1. Scale by (b - 1) and Apply Lemma 1.17',
+        label: '1. Scaling by b − 1 and applying Lemma 1.17',
         math: [
           '(b - 1)\\gcd\\!\\left(R_m^{(b)}, R_n^{(b)}\\right) = \\gcd(b^m - 1,\\; b^n - 1) = b^{\\gcd(m, n)} - 1 = (b - 1) R_{\\gcd(m, n)}^{(b)}',
         ],
-        note: 'Using the scaling law (Theorem 1.11) with $k = b - 1 > 0$ and Euclidean exponent descent (Lemma 1.17) reduces the GCD directly to $b^{\\gcd(m,n)} - 1$.',
+        note: 'By the GCD scaling property (Theorem 1.11) with $k = b - 1 \\ge 1$, clearing the denominator reduces the problem to $\\gcd(b^m - 1, b^n - 1) = b^{\\gcd(m, n)} - 1$ from Lemma 1.17.',
         isKeyManipulation: true,
         tag: 'rgcd-scale',
         chips: [{ text: '$\\gcd(b^m - 1, b^n - 1) = b^{\\gcd(m,n)} - 1$', tone: 'gold', tag: 'rgcd-scale' }],
       },
       {
-        label: '2. Divide by (b - 1) to Prove Part (b)',
+        label: '2. Dividing back by b − 1 to establish part (b)',
         math: [
           '\\gcd\\!\\left(R_m^{(b)},\\; R_n^{(b)}\\right) = R_{\\gcd(m, n)}^{(b)}, \\qquad \\gcd(R_m, R_n) = R_{\\gcd(m, n)}',
         ],
-        note: 'Because every repunit is just $R_k = (b^k - 1)/(b - 1)$, factoring out the common denominator $b - 1 \\ge 1$ from $\\gcd(b^m - 1, b^n - 1) = b^{\\gcd(m,n)} - 1$ turns the exponential $\\gcd$ law directly into $\\gcd(R_m, R_n) = R_{\\gcd(m,n)}$!',
+        note: 'Since $b - 1 \\ge 1$ is positive, canceling $b - 1$ from both sides yields $\\gcd(R_m^{(b)}, R_n^{(b)}) = R_{\\gcd(m, n)}^{(b)}$, and in particular $\\gcd(R_m, R_n) = R_{\\gcd(m, n)}$ in base $10$.',
         tag: 'rgcd-b',
         chips: [{ text: '$\\gcd(R_m, R_n) = R_{\\gcd(m,n)}$', tone: 'green', tag: 'rgcd-b' }],
       },
       {
-        label: '3. Derive Divisibility Equivalence (a) via Monotonicity',
+        label: '3. Deducing the divisibility equivalence (a)',
         math: [
           'n = km \\implies R_n^{(b)} = R_m^{(b)} \\sum_{j=0}^{k-1} b^{jm} \\implies R_m^{(b)} \\mid R_n^{(b)}',
           'R_m^{(b)} \\mid R_n^{(b)} \\implies R_{\\gcd(m, n)}^{(b)} = \\gcd\\!\\left(R_m^{(b)}, R_n^{(b)}\\right) = R_m^{(b)} \\implies \\gcd(m, n) = m \\iff m \\mid n',
         ],
-        note: 'Because $t \\mapsto R_t^{(b)}$ is strictly increasing on $\\mathbb{Z}_{>0}$, matching repunit values forces matching indices: $\\gcd(m, n) = m$.',
+        note: 'If $m \\mid n$, the block factorization from Definition 3.10 gives $R_m^{(b)} \\mid R_n^{(b)}$. Conversely, $R_m^{(b)} \\mid R_n^{(b)}$ implies $R_{\\gcd(m, n)}^{(b)} = R_m^{(b)}$; since $t \\mapsto R_t^{(b)}$ is strictly increasing on $\\mathbb{Z}_{>0}$, this forces $\\gcd(m, n) = m$, so $m \\mid n$.',
         tag: 'rgcd-a',
         chips: [{ text: '$R_m^{(b)} \\mid R_n^{(b)} \\iff m \\mid n$', tone: 'blue', tag: 'rgcd-a' }],
       },
     ],
     takeaway:
-      'Repunits form a strong divisibility sequence: $\\gcd(R_m^{(b)}, R_n^{(b)}) = R_{\\gcd(m, n)}^{(b)}$ and $R_m^{(b)} \\mid R_n^{(b)} \\iff m \\mid n$; instantly yielding pairwise coprime repunits $R_{p_k}$ (Problem L3.2) and $13 \\mid R_6 \\mid R_{48}$ (Problem L2.7).',
+      'Repunits form a strong divisibility sequence: indexing them by distinct primes gives pairwise coprime terms (Problem L3.2), and divisibility such as $13 \\mid R_6$ propagates to $13 \\mid R_{6k}$ (Problem L2.7).',
+    pitfall:
+      'Part (a) shows only that $R_n$ being prime requires $n$ to be prime (for $n \\ge 2$), not the converse: $R_3 = 3 \\cdot 37$ and $R_5 = 41 \\cdot 271$ are composite even though $3$ and $5$ are prime.',
     relations: [
       { kind: 'requires', target: '1/lem-1.17' },
       { kind: 'requires', target: '3/def-3.10' },
@@ -666,53 +682,55 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be a prime and $n \\in \\mathbb{Z}_{>0}$. (a) Neither $2$ nor $5$ divides any $R_n$. (b) For $p = 3$ and any $a \\ge 1$, $3^a \\mid R_n$ if and only if $3^a \\mid n$ (in fact $v_3(R_n) = v_3(n)$). (c) For any prime $p \\notin \\{2, 3, 5\\}$, $p \\mid R_n$ if and only if $\\operatorname{ord}_p(10) \\mid n$. More generally, every integer $k \\in \\mathbb{Z}_{>0}$ with $\\gcd(k, 10) = 1$ divides infinitely many decimal repunits (for instance, $k \\mid R_{mL}$ for every $m \\ge 1$, where $L = \\operatorname{ord}_{9k}(10)$, and in particular $k \\mid R_{\\varphi(9k)}$ via Euler\'s Theorem in Chapter 5).',
     keyIdea:
-      'For $p = 3$, induct on $R_{3^{a+1}}/R_{3^a} = x^2 + x + 1 = 3(1 + 9t + 27t^2)$ (exact $v_3 = 1$ gain at each step); for $p \\notin \\{2, 3, 5\\}$, $p \\mid R_n \\iff p \\mid (10^n - 1) \\iff \\operatorname{ord}_p(10) \\mid n$.',
+      'Because $R_n = (10^n - 1)/9$, primes $p \\notin \\{2, 3, 5\\}$ divide $R_n$ iff $\\operatorname{ord}_p(10) \\mid n$; the exceptional prime $p = 3$ interacts with the denominator $9$, where induction on $R_{3^{a+1}}/R_{3^a} = x^2 + x + 1$ proves $v_3(R_n) = v_3(n)$.',
     steps: [
       {
-        label: '1. Exclusion of 2 and 5',
+        label: '1. Excluding the prime factors 2 and 5',
         math: [
           'R_n = 10 R_{n-1} + 1 \\equiv 1 \\pmod{10} \\implies \\gcd(R_n, 10) = 1',
         ],
-        note: 'Because $R_n = 11\\dots 1$ always ends in the units digit $1$, it is never even and never ends in $0$ or $5$; immediately ruling out $2$ and $5$ before we apply Euler/Fermat to every other prime $p$.',
+        note: 'Every decimal repunit satisfies $R_n = 10 R_{n-1} + 1 \\equiv 1 \\pmod{10}$, so it is divisible by neither $2$ nor $5$, giving $\\gcd(R_n, 10) = 1$ for all $n \\ge 1$.',
         tag: 'rpr-25',
         chips: [{ text: '$\\gcd(R_n, 10) = 1$', tone: 'blue', tag: 'rpr-25' }],
       },
       {
-        label: '2. Exact 3-adic Lifting by Induction',
+        label: '2. Computing the 3-adic valuation on 3-power indices',
         math: [
           'R_1 = 1 \\implies v_3(R_{3^0}) = 0; \\qquad R_3 = 111 = 3 \\cdot 37 \\implies v_3(R_3) = 1',
           'x = 10^{3^a} = 1 + 9t \\implies \\frac{R_{3^{a+1}}}{R_{3^a}} = x^2 + x + 1 = 3(1 + 9t + 27t^2) \\implies v_3(x^2 + x + 1) = 1',
         ],
-        note: 'Base cases $a = 0$ ($R_1 = 1$) and $a = 1$ ($R_3 = 111$) hold directly. For $a \\ge 1$, $9 \\mid (10^{3^a} - 1)$ writes $x = 1 + 9t$, giving $3 \\nmid (1 + 9t + 27t^2)$, so each tripling of the index adds EXACTLY $1$ to $v_3$, proving $v_3(R_{3^a}) = a$ for all $a \\ge 0$.',
+        note: 'Base cases $a = 0$ ($R_1 = 1$) and $a = 1$ ($R_3 = 111 = 3 \\cdot 37$) hold directly. For $a \\ge 1$, writing $x = 10^{3^a} = 1 + 9t$ gives $x^2 + x + 1 = 3(1 + 9t + 27t^2)$, whose second factor is not divisible by $3$; thus tripling the index raises $v_3$ by exactly $1$, proving $v_3(R_{3^a}) = a$.',
         isKeyManipulation: true,
         tag: 'rpr-v3ind',
         chips: [{ text: '$x^2 + x + 1 = 3(1 + 9t + 27t^2)$', tone: 'gold', tag: 'rpr-v3ind' }],
       },
       {
-        label: '3. General 3-adic Valuation Identity',
+        label: '3. Extending to general indices n = 3ᶜu',
         math: [
           'n = 3^c u \\; (3 \\nmid u), \\quad y = 10^{3^c} \\equiv 1 \\pmod 3 \\implies R_n = R_{3^c} \\sum_{j=0}^{u-1} y^j',
           '\\sum_{j=0}^{u-1} y^j \\equiv u \\not\\equiv 0 \\pmod 3 \\implies v_3(R_n) = v_3(R_{3^c}) = c = v_3(n)',
         ],
-        note: 'Hence $3^a \\mid R_n \\iff a \\le c \\iff 3^a \\mid n$ (a concrete preview of Lifting the Exponent in Chapter 8).',
+        note: 'Writing $n = 3^c u$ with $3 \\nmid u$, the quotient $R_n / R_{3^c} = \\sum_{j=0}^{u-1} (10^{3^c})^j$ is congruent to $u \\not\\equiv 0 \\pmod 3$, so it contributes no factors of $3$. Hence $v_3(R_n) = c = v_3(n)$, previewing Lifting the Exponent in Chapter 8.',
         tag: 'rpr-v3all',
         chips: [{ text: '$v_3(R_n) = v_3(n)$', tone: 'green', tag: 'rpr-v3all' }],
       },
       {
-        label: '4. Order Criterion for p not in {2, 3, 5} & General Coprime k',
+        label: '4. Order criterion for primes p ∉ {2, 3, 5} and coprime k',
         math: [
           '\\gcd(p, 9) = 1 \\implies p \\mid R_n \\iff p \\mid (10^n - 1), \\qquad n = qL + r \\; (0 \\le r < L = \\operatorname{ord}_p(10))',
           '10^n - 1 = 10^r(10^{qL} - 1) + (10^r - 1) \\implies p \\mid (10^r - 1) \\iff r = 0 \\iff L \\mid n',
           '\\gcd(k, 10) = 1 \\implies \\gcd(9k, 10) = 1 \\implies L = \\operatorname{ord}_{9k}(10) \\text{ satisfies } k \\mid R_{mL} \\; (\\forall m \\ge 1)',
         ],
-        note: 'Minimality of $L = \\operatorname{ord}_p(10) > 0$ forces $r = 0$. For any $k$ coprime to $10$, $9k$ is also coprime to $10$, so $9k \\mid (10^{mL} - 1)$ gives $k \\mid R_{mL}$ for every $m \\ge 1$.',
+        note: 'For $p \\notin \\{2, 3, 5\\}$, $\\gcd(p, 9) = 1$, so $p \\mid R_n \\iff p \\mid (10^n - 1)$; dividing $n = qL + r$ by $L = \\operatorname{ord}_p(10)$ forces $r = 0$ by minimality of $L$. Likewise, for any $k$ with $\\gcd(k, 10) = 1$, we have $\\gcd(9k, 10) = 1$, so $L = \\operatorname{ord}_{9k}(10)$ satisfies $k \\mid R_{mL}$ for all $m \\ge 1$.',
         isKeyManipulation: true,
         tag: 'rpr-ord',
         chips: [{ text: '$p \\mid R_n \\iff \\operatorname{ord}_p(10) \\mid n$', tone: 'violet', tag: 'rpr-ord' }],
       },
     ],
     takeaway:
-      'Memorize all three decimal-repunit laws: $\\gcd(R_n, 10) = 1$, $v_3(R_n) = v_3(n)$, and every $k$ with $\\gcd(k, 10) = 1$ divides infinitely many repunits $R_{mL}$ where $L = \\operatorname{ord}_{9k}(10)$.',
+      'Every integer coprime to $10$ divides infinitely many decimal repunits, while powers of $3$ obey $v_3(R_n) = v_3(n)$. Together these two facts settle most repunit divisibility problems.',
+    pitfall:
+      'Do not apply part (c) to $p = 3$: because $R_n = (10^n - 1)/9$ divides out $9 = 3^2$, we have $\\operatorname{ord}_3(10) = 1 \\mid 1$ yet $3 \\nmid R_1 = 1$. Powers of $3$ must be handled by $v_3(R_n) = v_3(n)$ instead.',
     relations: [
       { kind: 'requires', target: '3/def-3.10' },
       { kind: 'requires', target: '3/lem-3.11' },
@@ -734,41 +752,43 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Every positive integer $N$ has a unique **factorial base expansion** $N = \\sum_{i=1}^{m} f_i \\cdot i! = f_1 \\cdot 1! + f_2 \\cdot 2! + \\dots + f_m \\cdot m!$, where each $f_i \\in \\mathbb{Z}$ satisfies $0 \\le f_i \\le i$ for $1 \\le i \\le m$, and $f_m > 0$.',
     keyIdea:
-      'Pick the largest $m! \\le N$ and divide greedily (or divide successively by $2, 3, 4, \\dots$) for existence; uniqueness follows instantaneously from the telescoping maximum-tail identity $\\sum_{i=1}^{t} i \\cdot i! = (t + 1)! - 1 < (t + 1)!$.',
+      'Greedy division by the largest $m! \\le N$ (or successive division by $2, 3, 4, \\dots$) proves existence; uniqueness comes from the telescoping upper bound $\\sum_{i=1}^t i \\cdot i! = (t + 1)! - 1 < (t + 1)!$, which prevents lower digits from matching a higher factorial.',
     steps: [
       {
-        label: '1. Greedy Existence via Strong Induction',
+        label: '1. Existence by greedy strong induction',
         math: [
           'm! \\le N < (m + 1)!, \\qquad N = f_m \\cdot m! + r_m \\quad (0 \\le r_m < m!,\\; 1 \\le f_m \\le m)',
         ],
-        note: 'Repeating on $r_m < m!$ down to $1!$ (or equivalently dividing $N$ successively by $2, 3, 4, \\dots$ to read remainders $f_1, f_2, f_3, \\dots$ from right to left) yields a valid expansion.',
+        note: 'Choose $m$ with $m! \\le N < (m + 1)!$ and divide $N$ by $m!$ to obtain $1 \\le f_m \\le m$ and $0 \\le r_m < m!$. Applying the induction hypothesis to $r_m$ (or dividing $N$ successively by $2, 3, 4, \\dots$ and recording remainders) yields a valid factorial-base expansion.',
         tag: 'fact-exist',
         chips: [{ text: '$m! \\le N < (m+1)!$', tone: 'blue', tag: 'fact-exist' }],
       },
       {
-        label: '2. Telescoping Maximum-Tail Identity',
+        label: '2. Telescoping bound on lower factorial digits',
         math: [
           '\\sum_{i=1}^{t} i \\cdot i! = \\sum_{i=1}^{t} \\bigl((i + 1)! - i!\\bigr) = (t + 1)! - 1 < (t + 1)!',
         ],
-        note: 'The maximum possible sum of all lower factorial digits $i \\le t$ is strictly $1$ less than the next basis weight $(t + 1)!$.',
+        note: 'Writing $i \\cdot i! = (i + 1)! - i!$ telescopes $\\sum_{i=1}^t i \\cdot i!$ to $(t + 1)! - 1$. Thus the largest sum achievable using only indices $1, \\dots, t$ stays strictly below $(t + 1)!$.',
         isKeyManipulation: true,
         tag: 'fact-tele',
         chips: [{ text: '$\\sum_{i=1}^t i \\cdot i! = (t+1)! - 1$', tone: 'gold', tag: 'fact-tele' }],
       },
       {
-        label: '3. Uniqueness of Length m and Factorial Digits',
+        label: '3. Uniqueness of length and coefficients',
         math: [
           'm! \\le N < (m + 1)! \\; \\text{and} \\; h! \\le N < (h + 1)! \\implies m = h',
           'r! \\le (f_r - g_r) r! = \\sum_{i=1}^{r-1} (g_i - f_i) i! \\le \\sum_{i=1}^{r-1} i \\cdot i! = r! - 1 < r!',
         ],
-        note: 'If two representations differ, let $r$ be the LARGEST index with $f_r > g_r$. Canceling $i > r$ produces the impossible inequality $r! \\le r! - 1$, forcing $f_i = g_i$ for all $i$. (Check: $15 = 2\\cdot 3! + 1\\cdot 2! + 1\\cdot 1!$.)',
+        note: 'The bound $m! \\le N < (m + 1)!$ fixes the top index $m$. If two expansions differed, canceling terms above their largest differing index $r$ (with $f_r > g_r$) would give $r! \\le (f_r - g_r) r! \\le r! - 1$, a contradiction (check: $15 = 2 \\cdot 3! + 1 \\cdot 2! + 1 \\cdot 1!$).',
         isKeyManipulation: true,
         tag: 'fact-uniq',
         chips: [{ text: '$r! \\le r! - 1$ (Contradiction)', tone: 'violet', tag: 'fact-uniq' }],
       },
     ],
     takeaway:
-      'Memorize $\\sum_{i=1}^t i \\cdot i! = (t + 1)! - 1$: it simultaneously proves uniqueness of factorial base AND telescopes alternating factorial sums like WE 3.18 in one line.',
+      'The identity $\\sum_{i=1}^t i \\cdot i! = (t + 1)! - 1$ is both the uniqueness proof for factorial base and the telescoping tool behind factorial-sum problems such as Worked Example 3.18.',
+    pitfall:
+      'Two conventions are required for uniqueness: each coefficient must satisfy $f_i \\le i$ (since $(i + 1) \\cdot i! = (i + 1)!$ spills into the next slot), and the sum starts at $1!$ rather than $0!$ (because $0! = 1! = 1$ would create two slots of weight $1$).',
     relations: [
       { kind: 'motivates', target: '3/thm-3.14' },
     ],
@@ -788,50 +808,120 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Every positive rational number $q \\in \\mathbb{Q}_{>0}$ can be expressed uniquely as a finite sum $q = a_1 + \\frac{a_2}{2!} + \\frac{a_3}{3!} + \\dots + \\frac{a_n}{n!}$, where $a_1 \\in \\mathbb{Z}_{\\ge 0}$, $a_k \\in \\mathbb{Z}$ satisfies $0 \\le a_k \\le k - 1$ for every $2 \\le k \\le n$, and either $n = 1$ (if $q \\in \\mathbb{Z}_{>0}$) or $a_n \\neq 0$ (if $q \\notin \\mathbb{Z}_{>0}$).',
     keyIdea:
-      'Greedy extraction $a_k = \\lfloor k r_{k-1} \\rfloor$ terminates by step $v$ (for $q = u/v$) because multiplying by $v!$ forces $r_v \\in \\mathbb{Z} \\cap [0, 1) = \\{0\\}$; uniqueness follows from the telescoping tail bound $\\sum_{k=j}^N \\frac{k-1}{k!} = \\frac{1}{(j-1)!} - \\frac{1}{N!} < \\frac{1}{(j-1)!}$.',
+      'Greedy extraction $a_k = \\lfloor k r_{k-1} \\rfloor$ terminates by step $v$ (for $q = u/v$) because clearing denominators with $v!$ forces $r_v \\in \\mathbb{Z} \\cap [0, 1) = \\{0\\}$. Uniqueness follows from the telescoping tail bound $\\sum_{k=j}^N \\frac{k-1}{k!} = \\frac{1}{(j-1)!} - \\frac{1}{N!} < \\frac{1}{(j-1)!}$.',
     steps: [
       {
-        label: '1. Greedy Recursion for q = u/v (v >= 2)',
+        label: '1. Greedy recursion for q = u/v',
         math: [
           'a_1 = \\lfloor q \\rfloor \\in \\mathbb{Z}_{\\ge 0}, \\qquad r_1 = q - a_1 \\in (0, 1)',
           'a_k = \\lfloor k r_{k-1} \\rfloor \\in \\{0, 1, \\dots, k - 1\\}, \\qquad r_k = k r_{k-1} - a_k \\in [0, 1) \\quad (k = 2, \\dots, v)',
         ],
-        note: 'If $q \\in \\mathbb{Z}_{>0}$, take $n = 1, a_1 = q$. Otherwise, substituting $r_{k-1} = (a_k + r_k)/k$ telescopes to $q = a_1 + \\frac{a_2}{2!} + \\dots + \\frac{a_v}{v!} + \\frac{r_v}{v!}$.',
+        note: 'If $q \\in \\mathbb{Z}_{>0}$, take $n = 1$ and $a_1 = q$. Otherwise $r_1 = q - \\lfloor q \\rfloor \\in (0, 1)$, and iterating $r_{k-1} = (a_k + r_k)/k$ for $k = 2, \\dots, v$ telescopes to $q = a_1 + \\sum_{k=2}^v \\frac{a_k}{k!} + \\frac{r_v}{v!}$.',
         tag: 'qfact-rec',
         chips: [{ text: '$a_k = \\lfloor k r_{k-1} \\rfloor$', tone: 'blue', tag: 'qfact-rec' }],
       },
       {
-        label: '2. Guaranteed Finite Termination via v! Multiplication',
+        label: '2. Clearing denominators to force rᵥ = 0',
         math: [
           'v! q = (v - 1)! u \\in \\mathbb{Z}, \\qquad v!\\left(a_1 + \\sum_{k=2}^{v} \\frac{a_k}{k!}\\right) \\in \\mathbb{Z} \\implies r_v \\in \\mathbb{Z} \\cap [0, 1) \\implies r_v = 0',
         ],
-        note: 'Because $v$ divides $v!$, multiplying the telescoped equation by $v!$ forces $r_v$ to be an integer in $[0, 1)$, hence $r_v = 0$! Truncating at the last nonzero $a_n$ yields the finite expansion (e.g., $\\frac{17}{24} = 0 + \\frac{1}{2!} + \\frac{1}{3!} + \\frac{1}{4!}$).',
+        note: 'Since $v \\mid v!$, both $v! q = (v - 1)! u$ and $v!\\bigl(a_1 + \\sum_{k=2}^v a_k/k!\\bigr)$ are integers, forcing $r_v \\in \\mathbb{Z} \\cap [0, 1)$ and hence $r_v = 0$. Trimming trailing zeros gives the finite expansion (e.g., $\\frac{17}{24} = 0 + \\frac{1}{2!} + \\frac{1}{3!} + \\frac{1}{4!}$).',
         isKeyManipulation: true,
         tag: 'qfact-term',
         chips: [{ text: '$r_v \\in \\mathbb{Z} \\cap [0, 1) \\Rightarrow r_v = 0$', tone: 'gold', tag: 'qfact-term' }],
       },
       {
-        label: '3. Telescoping Rational Tail Bound',
+        label: '3. Telescoping upper bound on fractional tails',
         math: [
           '0 \\le \\sum_{k=j}^{N} \\frac{a_k}{k!} \\le \\sum_{k=j}^{N} \\frac{k - 1}{k!} = \\sum_{k=j}^{N} \\left(\\frac{1}{(k - 1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(j - 1)!} - \\frac{1}{N!} < \\frac{1}{(j - 1)!}',
         ],
-        note: 'Pad two supposed expansions with trailing zeros to a common length $N \\ge 1$. For every $j \\ge 2$, both tails sit strictly below $1/(j - 1)!$.',
+        note: 'Pad two putative expansions with trailing zeros to a common length $N \\ge 1$. Using $\\frac{k - 1}{k!} = \\frac{1}{(k - 1)!} - \\frac{1}{k!}$, every tail starting at index $j \\ge 2$ is bounded strictly below $1/(j - 1)!$.',
         isKeyManipulation: true,
         tag: 'qfact-tail',
         chips: [{ text: '$\\sum_{k=j}^N \\frac{k-1}{k!} < \\frac{1}{(j-1)!}$', tone: 'violet', tag: 'qfact-tail' }],
       },
       {
-        label: '4. Floor Extraction Proves Term-by-Term Uniqueness',
+        label: '4. Term-by-term uniqueness by floor extraction',
         math: [
           'a_j + j! \\sum_{k=j+1}^{N} \\frac{a_k}{k!} = b_j + j! \\sum_{k=j+1}^{N} \\frac{b_k}{k!}',
           '0 \\le j! \\sum_{k=j+1}^{N} \\frac{a_k}{k!} < 1 \\implies a_j = b_j \\quad (\\forall j \\ge 1)',
         ],
-        note: 'Applying Step 3 to the tail starting at $k = 2$ (i.e., $j = 1$ above) traps both tails in $[0, 1)$, forcing $a_1 = \\lfloor q \\rfloor = b_1$. Inductively canceling matched terms and multiplying by $j!$ traps both remaining sums strictly inside $[0, 1)$, so taking floors forces $a_j = b_j$, and banning trailing zeros makes $n$ unique.',
+        note: 'Setting $j = 2$ in Step 3 puts both fractional tails in $[0, 1)$, forcing $a_1 = \\lfloor q \\rfloor = b_1$. Inductively canceling matched prefixes and multiplying by $j!$ traps both remaining sums in $[0, 1)$, so taking floors forces $a_j = b_j$ for all $j$, and banning trailing zeros fixes $n$.',
         tag: 'qfact-uniq',
         chips: [{ text: '$\\text{Multiply by } j! \\text{ and take floors}$', tone: 'green', tag: 'qfact-uniq' }],
       },
     ],
     takeaway:
-      'Every positive rational terminates in factorial base with ZERO infinite periodicity, and the telescoping identity $\\frac{k-1}{k!} = \\frac{1}{(k-1)!} - \\frac{1}{k!}$ makes the ISI UGB 2021 Q3 uniqueness proof four lines long.',
+      'Unlike fixed-base radix expansions, every positive rational terminates in factorial base; this exact argument is the full proof of ISI UGB 2021 Q3 (Problem L2.1).',
+    pitfall:
+      'Keep $a_1 = \\lfloor q \\rfloor$ unconstrained above (the bound $0 \\le a_k \\le k - 1$ applies only for $k \\ge 2$), and disallow trailing zeros ($a_n = 0$ for $n > 1$) so the length $n$ is unique. Irrationals such as $e = \\sum_{k=0}^\\infty 1/k!$ require infinite factorial series.',
+  },
+  {
+    id: 'thm-3.15',
+    chapter: 3,
+    badge: 'Thm 3.15',
+    title: "Zeckendorf's Theorem (Unique Non-Consecutive Fibonacci Representation)",
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    source: 'Burton §14.3 Thm 14.4 · 104 NT Prop 1.43',
+    statement:
+      'Let $F_1 = 1, F_2 = 1, F_3 = 2, F_4 = 3, F_5 = 5, \\dots$ be the Fibonacci sequence ($F_{n+2} = F_{n+1} + F_n$). Every positive integer $N$ can be written uniquely as a sum of distinct non-consecutive Fibonacci numbers with indices $\\ge 2$: $N = \\sum_{j=1}^{r} F_{k_j}$, where $r \\ge 1$, $k_1 \\ge 2$, and $k_{j+1} \\ge k_j + 2$ for every $1 \\le j < r$.',
+    keyIdea:
+      'Greedy induction subtracts the largest $F_k \\le N$, leaving $N - F_k < F_{k+1} - F_k = F_{k-1}$ so $F_{k-1}$ cannot be used next. Uniqueness follows from the telescoping bound $\\sum_{j=0}^m F_{k - 2j} \\le F_{k+1} - 1 < F_{k+1}$.',
+    whyItWorks:
+      'The Fibonacci recurrence $F_{k-1} + F_k = F_{k+1}$ acts like a carry rule: any pair of adjacent Fibonacci terms merges upward into the next term. Forbidding consecutive indices removes every such ambiguity, leaving one canonical sum per positive integer.',
+    steps: [
+      {
+        label: '1. Greedy extraction and the index-gap guarantee',
+        math: [
+          'F_k \\le N < F_{k+1} \\quad (k \\ge 2), \\qquad N\' := N - F_k',
+          '0 \\le N\' < F_{k+1} - F_k = F_{k-1} \\implies \\text{next chosen Fibonacci term} \\le F_{k-2}',
+        ],
+        note: 'Induct strongly on $N$ (base $N = 1 = F_2$). Picking the largest $F_k \\le N$ with $k \\ge 2$ gives $N\' = N - F_k < F_{k+1} - F_k = F_{k-1}$; if $N\' > 0$, the inductive expansion of $N\'$ uses only terms at most $F_{k-2}$, preserving a gap of at least $2$ below $k$.',
+        isKeyManipulation: true,
+        tag: 'zeck-greedy',
+        chips: [{ text: '$N - F_k < F_{k-1}$', tone: 'gold', tag: 'zeck-greedy' }],
+      },
+      {
+        label: '2. Telescoping upper bound on non-consecutive sums',
+        math: [
+          '\\text{Even top } k = 2m:\\quad F_2 + F_4 + \\dots + F_{2m} = \\sum_{j=1}^{m} (F_{2j+1} - F_{2j-1}) = F_{2m+1} - 1 < F_{2m+1}',
+          '\\text{Odd top } k = 2m+1:\\quad F_3 + F_5 + \\dots + F_{2m+1} = \\sum_{j=1}^{m} (F_{2j+2} - F_{2j}) = F_{2m+2} - 1 < F_{2m+2}',
+        ],
+        note: 'Rewriting $F_n = F_{n+1} - F_{n-1}$ telescopes both $F_2 + F_4 + \\dots + F_{2m}$ and $F_3 + F_5 + \\dots + F_{2m+1}$ to $F_{k+1} - 1$ (using $F_1 = F_2 = 1$). Therefore any sum of distinct non-consecutive Fibonacci numbers with top index at most $k$ is strictly less than $F_{k+1}$.',
+        isKeyManipulation: true,
+        tag: 'zeck-bound',
+        chips: [{ text: '$\\sum F_{k-2j} \\le F_{k+1} - 1 < F_{k+1}$', tone: 'blue', tag: 'zeck-bound' }],
+      },
+      {
+        label: '3. Uniqueness by canceling common terms',
+        math: [
+          'N = F_{a_1} + \\dots + F_{a_r} = F_{b_1} + \\dots + F_{b_s} \\quad (a_1 < \\dots < a_r,\\; b_1 < \\dots < b_s)',
+          'a_r > b_s \\implies N \\ge F_{a_r} \\ge F_{b_s + 1} > \\sum_{j=1}^{s} F_{b_j} = N \\quad (\\text{contradiction})',
+        ],
+        note: 'Suppose $N$ has two distinct Zeckendorf expansions and cancel all common terms. Let $F_u$ and $F_v$ be the largest remaining terms on each side, with $u > v$ by symmetry; then one side is at least $F_u \\ge F_{v+1}$, whereas Step 2 bounds the other strictly below $F_{v+1}$, a contradiction.',
+        tag: 'zeck-uniq',
+        chips: [{ text: '$F_u \\ge F_{v+1} > \\text{other sum}$', tone: 'violet', tag: 'zeck-uniq' }],
+      },
+      {
+        label: '4. Example: Zeckendorf expansion of 100',
+        math: [
+          '100 = 89 + 11 = 89 + 8 + 3 = F_{11} + F_6 + F_4',
+          '100 = (1000010100)_F \\quad (\\text{binary string over } F_{11},\\dots,F_2 \\text{ with no } 11)',
+        ],
+        note: 'Peeling off the largest Fibonacci number at each step gives $100 - 89 = 11$ and $11 - 8 = 3$, so $100 = F_{11} + F_6 + F_4$. As bit-strings over $(F_k, \\dots, F_2)$, Zeckendorf representations biject $\\mathbb{Z}_{>0}$ with finite binary strings starting with $1$ and containing no adjacent $11$.',
+        tag: 'zeck-ex',
+        chips: [{ text: '$100 = F_{11} + F_6 + F_4$', tone: 'green', tag: 'zeck-ex' }],
+      },
+    ],
+    takeaway:
+      'Together with base $b$ (Theorem 3.1) and factorial base (Theorem 3.13), Zeckendorf\'s Theorem illustrates the same uniqueness principle: a representation is unique whenever the maximal tail of lower basis elements stays strictly below the next basis weight.',
+    pitfall:
+      'Allowing both $F_1 = 1$ and $F_2 = 1$ breaks uniqueness ($1 = F_1 = F_2$), which is why indices start at $k_1 \\ge 2$. Permitting consecutive indices likewise breaks uniqueness, as in $8 = F_6 = F_5 + F_4$.',
+    relations: [
+      { kind: 'requires', target: '1/def-1.1' },
+      { kind: 'alternativeOf', target: '3/thm-3.13' },
+    ],
   },
 ];

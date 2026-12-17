@@ -322,7 +322,7 @@ export const eulerLassoProof: ProofModule = {
         tag: 'cycle',
       },
       {
-        text: `φ(${pr.n}) = ${las.phiN} ≥ ${las.preperiod} (safe!)`,
+        text: `φ(${pr.n}) = ${las.phiN} ≥ ${las.preperiod} (in cycle)`,
         color: pal.violet,
         size: 19,
         divider: true,

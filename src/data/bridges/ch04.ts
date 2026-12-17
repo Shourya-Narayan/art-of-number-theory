@@ -12,55 +12,55 @@ export const CH04_BRIDGES: ProofItemData[] = [
     priority: 'essential',
     source: 'Foundation Bridge · Before Def 4.1 & Thm 4.5',
     statement:
-      'Congruence $a \\equiv b \\pmod{m}$ simply means $m \\mid (a - b)$; equivalently, $a$ and $b$ land at the exact same hour on an $m$-hour clock. Addition, subtraction, and multiplication work freely on the clock, while **division** (canceling $c$ from $ca \\equiv cb \\pmod{m}$) is ONLY safe when you shrink the clock by $\\gcd(c, m)$!',
+      'Congruence $a \\equiv b \\pmod{m}$ means $m \\mid (a - b)$, so $a$ and $b$ leave the same remainder upon division by $m$. Addition, subtraction, and multiplication pass directly to congruences, whereas canceling a common factor $c$ from $ca \\equiv cb \\pmod{m}$ requires dividing the modulus by $\\gcd(c, m)$.',
     keyIdea:
-      'You can ALWAYS add, subtract, and multiply congruences freely, and you can even swap big numbers for small **negative** residues like $-1$ or $-2$. The ONE trap is division: dividing by $c$ requires multiplying by $c^{-1} \\pmod{m}$, which exists if and only if $\\gcd(c, m) = 1$!',
+      'Congruence arithmetic matches ordinary integer arithmetic for $+$, $-$, and $\\times$, and choosing balanced residues in $(-m/2, m/2]$ keeps powers small. Division is the one operation that changes: dividing by $c$ modulo $m$ requires an inverse $c^{-1} \\pmod{m}$, which exists precisely when $\\gcd(c, m) = 1$.',
     whyItWorks:
-      'On a 12-hour clock, $2 \\cdot 1 \\equiv 2 \\cdot 7 \\pmod{12}$ ($2 \\equiv 14$), yet $1 \\not\\equiv 7 \\pmod{12}$! Why? Because $12 \\mid 2(7 - 1)$ lets the factor $2$ absorb part of the modulus $12$, leaving only $6 \\mid (7 - 1)$. Remembering the exact rule $ca \\equiv cb \\pmod{m} \\iff a \\equiv b \\pmod{m / \\gcd(c, m)}$ makes cancellation errors impossible!',
+      'For example, $2 \\cdot 1 \\equiv 2 \\cdot 7 \\pmod{12}$, yet $1 \\not\\equiv 7 \\pmod{12}$. Unpacking the divisibility explains why: $12 \\mid 2(7 - 1)$ lets the factor $2$ supply part of the modulus $12$, leaving only $6 \\mid (7 - 1)$. In general, $ca \\equiv cb \\pmod{m}$ is equivalent to $a \\equiv b \\pmod{m / \\gcd(c, m)}$, because dividing out $d = \\gcd(c, m)$ leaves $c/d$ coprime to $m/d$.',
     steps: [
       {
-        label: '1. Balanced Negative Residues Shrink Big Arithmetic',
+        label: '1. Balanced Negative Residues Simplify Powers',
         math: [
           '19 \\equiv -1 \\pmod{20} \\implies 19^{99} \\equiv (-1)^{99} = -1 \\equiv 19 \\pmod{20}',
         ],
-        note: 'Never fight large positive residues like $19$ or $98$ when $-1$ or $-2$ sits right next door! Choosing residues in $(-m/2, m/2]$ keeps powers tiny and cuts arithmetic mistakes by 90%.',
+        note: 'Replacing large residues such as $19$ by $-1$ modulo $20$ is valid because $19 - (-1) = 20$. Working with representatives in $(-m/2, m/2]$ keeps intermediate products and powers small without altering any congruence class.',
         isKeyManipulation: true,
         tag: 'b40-neg',
-        chips: [{ text: 'Use $\\{-1, -2\\}$ near $m$', tone: 'blue', tag: 'b40-neg' }],
+        chips: [{ text: 'Balanced residues near $0$', tone: 'blue', tag: 'b40-neg' }],
       },
       {
-        label: '2. What a Modular Inverse Actually Is',
+        label: '2. Characterization of Modular Inverses',
         math: [
           '\\bigl(\\exists\\, x \\in \\mathbb{Z}:\\; a \\cdot x \\equiv 1 \\pmod{m}\\bigr) \\iff \\bigl(\\exists\\, x, y \\in \\mathbb{Z}:\\; ax + my = 1\\bigr) \\iff \\gcd(a, m) = 1',
         ],
-        note: 'Dividing by $a$ modulo $m$ really means multiplying by an integer $x$ whose product with $a$ wraps around to $1 \\pmod{m}$. By Bézout’s Identity, such an inverse exists if and only if $\\gcd(a, m) = 1$!',
+        note: 'Division by $a$ modulo $m$ means multiplication by an integer $x$ satisfying $ax \\equiv 1 \\pmod{m}$. Rewriting this as the linear Diophantine equation $ax + my = 1$ shows via Bézout’s Identity that an inverse exists if and only if $\\gcd(a, m) = 1$.',
         tag: 'b40-inv',
         chips: [{ text: '$a^{-1} \\bmod m \\iff \\gcd(a, m) = 1$', tone: 'gold', tag: 'b40-inv' }],
       },
       {
-        label: '3. The Exact Cancellation Law (Never Lose Solutions!)',
+        label: '3. Exact Cancellation Law',
         math: [
           'ca \\equiv cb \\pmod{m} \\iff a \\equiv b \\pmod{\\frac{m}{\\gcd(c, m)}}',
         ],
-        note: 'Test it on $6x \\equiv 12 \\pmod{18}$: dividing by $6$ shrinks the modulus from $18$ to $18/\\gcd(6, 18) = 3$, giving $x \\equiv 2 \\pmod{3}$, which captures ALL SIX solutions $x \\equiv 2, 5, 8, 11, 14, 17 \\pmod{18}$!',
+        note: 'Consider $6x \\equiv 12 \\pmod{18}$. Dividing by $6$ reduces the modulus to $18 / \\gcd(6, 18) = 3$, yielding $x \\equiv 2 \\pmod{3}$, which accounts for all six residue classes $x \\equiv 2, 5, 8, 11, 14, 17 \\pmod{18}$.',
         isKeyManipulation: true,
         tag: 'b40-canc',
         chips: [{ text: 'Modulus shrinks by $\\gcd(c, m)$', tone: 'violet', tag: 'b40-canc' }],
       },
       {
-        label: '4. Never Reduce Exponents Modulo m!',
+        label: '4. Exponents Do Not Reduce Modulo m',
         math: [
-          '2^{10} = 1024 \\equiv 4 \\pmod{10}, \\qquad 2^{10 \\bmod 10} = 2^0 = 1 \\not\\equiv 4 \\pmod{10} \\; (\\times!)',
+          '2^{10} = 1024 \\equiv 4 \\pmod{10}, \\qquad 2^{10 \\bmod 10} = 2^0 = 1 \\not\\equiv 4 \\pmod{10}',
         ],
-        note: 'Congruence preserves bases ($a \\equiv b \\implies a^k \\equiv b^k \\pmod{m}$), NOT exponents! When $\\gcd(a, m) = 1$, exponents repeat with period dividing $\\varphi(m)$ (Euler\'s Theorem, Chapter 5); when $\\gcd(a, m) > 1$ (like $2$ mod $10$), powers only enter a periodic loop after a preperiod tail (Lemma 5.15), never modulo $m$.',
+        note: 'Congruences preserve bases ($a \\equiv b \\implies a^k \\equiv b^k \\pmod{m}$), not exponents. When $\\gcd(a, m) = 1$, exponents reduce modulo $\\varphi(m)$ (Chapter 5); when $\\gcd(a, m) > 1$, powers become periodic only after an initial tail (Lemma 5.15).',
         tag: 'b40-exp',
-        chips: [{ text: 'Reduce bases mod $m$, NEVER exponents!', tone: 'green', tag: 'b40-exp' }],
+        chips: [{ text: 'Reduce bases mod $m$, not exponents', tone: 'green', tag: 'b40-exp' }],
       },
     ],
     takeaway:
-      'Use negative residues near $m$ for speed, cancel common factors by dividing the modulus by $\\gcd(c, m)$, and never reduce an exponent modulo $m$.',
+      'Use small signed residues to simplify powers, divide the modulus by $\\gcd(c, m)$ whenever canceling $c$, and keep bases and exponents under separate rules.',
     pitfall:
-      'Canceling a factor $c$ that shares a prime with $m$ without shrinking the modulus (e.g., turning $2x \\equiv 4 \\pmod{6}$ into only $x \\equiv 2 \\pmod{6}$ and missing $x \\equiv 5 \\pmod{6}$).',
+      'Canceling a factor $c$ that shares a divisor with $m$ without reducing the modulus: turning $2x \\equiv 4 \\pmod{6}$ into $x \\equiv 2 \\pmod{6}$ drops the second solution $x \\equiv 5 \\pmod{6}$.',
     relations: [
       { kind: 'appliesTo', target: '4/l1.6' },
       { kind: 'motivates', target: '4/def-4.1' },
@@ -80,56 +80,56 @@ export const CH04_BRIDGES: ProofItemData[] = [
     priority: 'essential',
     source: 'Foundation Bridge · Before Thm 4.7 & Thm 4.8',
     statement:
-      'The Chinese Remainder Theorem (Thm 4.7) guarantees a unique solution modulo $m_1 m_2 \\cdots m_k$ when the moduli are pairwise coprime, AND you do NOT need to memorize a giant summation formula to solve one by hand! Two intuitive methods (**Sequential Substitution** and **Switch Anchors**) solve every exam CRT system in under 30 seconds.',
+      'The Chinese Remainder Theorem (Theorem 4.7) guarantees a unique solution modulo $m_1 m_2 \\cdots m_k$ whenever the moduli are pairwise coprime. In practice, most systems are solved faster by sequential substitution or by constructing coordinate idempotents than by memorizing a general summation formula.',
     keyIdea:
-      'Turn $x \\equiv a_1 \\pmod{m_1}$ into $x = m_1 t + a_1$ and plug straight into the next congruence! That converts a scary multi-clock puzzle into a single tiny linear congruence for $t$.',
+      'Rewrite the first congruence $x \\equiv a_1 \\pmod{m_1}$ as $x = m_1 t + a_1$ and substitute into the next congruence. Each step reduces two simultaneous congruences to a single linear congruence in $t$.',
     whyItWorks:
-      'Think of CRT as setting two spinning dials simultaneously: the first dial ($\\bmod m_1$) locks your position to the arithmetic progression $a_1, a_1 + m_1, a_1 + 2m_1, \\dots$. Because $\\gcd(m_1, m_2) = 1$, jumping by $m_1$ hits EVERY residue on the second dial ($\\bmod m_2$) exactly once; so one unique jump $t$ aligns both dials!',
+      'The congruence $x \\equiv a_1 \\pmod{m_1}$ restricts $x$ to the arithmetic progression $a_1 + m_1 t$. Because $\\gcd(m_1, m_2) = 1$, multiplying by $m_1$ permutes the residue classes modulo $m_2$, so as $t$ runs through $\\{0, 1, \\dots, m_2 - 1\\}$, the progression hits each residue modulo $m_2$ once and therefore meets $a_2 \\pmod{m_2}$ at a unique class modulo $m_1 m_2$.',
     steps: [
       {
-        label: '1. Method 1: Sequential Substitution (Fastest by Hand)',
+        label: '1. Sequential Substitution',
         math: [
           'x \\equiv 2 \\pmod{5},\\; x \\equiv 3 \\pmod{7} \\implies x = 5t + 2 \\equiv 3 \\pmod{7} \\implies 5t \\equiv 1 \\equiv 15 \\implies t \\equiv 3 \\pmod{7}',
         ],
-        note: 'Substitute $t = 7k + 3$ right back into $x = 5t + 2 = 5(7k + 3) + 2 = 35k + 17$, giving $x \\equiv 17 \\pmod{35}$! Check: $17 = 3 \\cdot 5 + 2$ and $17 = 2 \\cdot 7 + 3$; verified in 10 seconds!',
+        note: 'Writing $t = 7k + 3$ and substituting back into $x = 5t + 2$ yields $x = 5(7k + 3) + 2 = 35k + 17$, so $x \\equiv 17 \\pmod{35}$. Direct substitution checks both congruences: $17 = 3 \\cdot 5 + 2$ and $17 = 2 \\cdot 7 + 3$.',
         isKeyManipulation: true,
         tag: 'b41-sub',
         chips: [{ text: '$x = 5t + 2 \\implies x \\equiv 17 \\pmod{35}$', tone: 'blue', tag: 'b41-sub' }],
       },
       {
-        label: '2. Method 2: Switch Anchors (Best When Changing Right-Hand Sides)',
+        label: '2. Coordinate Idempotents for Fixed Moduli',
         math: [
           'e_1 = 21 \\;\\bigl(e_1 \\equiv 1 \\pmod{5},\\; e_1 \\equiv 0 \\pmod{7}\\bigr), \\qquad e_2 = 15 \\;\\bigl(e_2 \\equiv 0 \\pmod{5},\\; e_2 \\equiv 1 \\pmod{7}\\bigr)',
           'x \\equiv a_1 e_1 + a_2 e_2 = 21 a_1 + 15 a_2 \\pmod{35}',
         ],
-        note: 'Think of $e_1 = 21$ and $e_2 = 15$ as light switches: $21$ is $1 \\pmod{5}$ and $0 \\pmod{7}$, while $15$ is $0 \\pmod{5}$ and $1 \\pmod{7}$. Plugging $a_1 = 2, a_2 = 3$ gives $2(21) + 3(15) = 87 \\equiv 17 \\pmod{35}$!',
+        note: 'When the moduli stay fixed and only the remainders change, finding $e_1 \\equiv (1, 0)$ and $e_2 \\equiv (0, 1)$ once lets us assemble any target $(a_1, a_2)$ linearly. For $(a_1, a_2) = (2, 3)$, we get $2(21) + 3(15) = 87 \\equiv 17 \\pmod{35}$.',
         tag: 'b41-sw',
         chips: [{ text: '$e_1 = 21,\\; e_2 = 15$', tone: 'gold', tag: 'b41-sw' }],
       },
       {
-        label: '3. Shortcut: Same Remainder or Same Deficit Collapses Instantly',
+        label: '3. Common Remainder or Common Deficit Shortcut',
         math: [
           'x \\equiv -1 \\pmod{5},\\; x \\equiv -1 \\pmod{7},\\; x \\equiv -1 \\pmod{9} \\implies x \\equiv -1 \\pmod{\\operatorname{lcm}(5, 7, 9) = 315}',
         ],
-        note: 'Before doing ANY calculation, check if all remainders match ($r_i = c$) OR if every remainder sits the same distance below its modulus ($a_i = m_i - c \\equiv -c$)! If so, $x \\equiv \\pm c \\pmod{\\operatorname{lcm}}$ in one line!',
+        note: 'Before running substitutions, check whether all remainders equal a common constant $c$ or share a common deficit $m_i - c \\equiv -c \\pmod{m_i}$. Whenever $m_i \\mid (x - c)$ holds for every $i$, the system collapses to $x \\equiv c \\pmod{\\operatorname{lcm}(m_1, \\dots, m_k)}$.',
         isKeyManipulation: true,
         tag: 'b41-same',
         chips: [{ text: 'Constant residue $\\implies \\bmod \\operatorname{lcm}$', tone: 'violet', tag: 'b41-same' }],
       },
       {
-        label: '4. Non-Coprime Moduli: Always Check Compatibility First!',
+        label: '4. Compatibility Check for Non-Coprime Moduli',
         math: [
           'x \\equiv a \\pmod{m},\\; x \\equiv b \\pmod{n} \\text{ solvable} \\iff \\gcd(m, n) \\mid (a - b)',
         ],
-        note: 'If $m = 6$ and $n = 9$ share $\\gcd = 3$, check $a \\equiv b \\pmod{3}$ first! If they disagree mod $3$, there are ZERO solutions; if they agree, split into coprime prime powers ($\\bmod 2$ and $\\bmod 9$) and solve modulo $\\operatorname{lcm}(6, 9) = 18$.',
+        note: 'When $m$ and $n$ share a factor $g = \\gcd(m, n)$ (such as $m = 6, n = 9$ with $g = 3$), both congruences must agree modulo $g$. If $a \\not\\equiv b \\pmod{g}$, no solution exists; if they agree, splitting into coprime prime powers ($\\bmod 2$ and $\\bmod 9$) gives a unique solution modulo $\\operatorname{lcm}(m, n)$.',
         tag: 'b41-noncop',
-        chips: [{ text: 'Check $\\gcd(m, n) \\mid (a - b)$ first!', tone: 'green', tag: 'b41-noncop' }],
+        chips: [{ text: 'Check $\\gcd(m, n) \\mid (a - b)$', tone: 'green', tag: 'b41-noncop' }],
       },
     ],
     takeaway:
-      'Check for identical/deficit remainders first; otherwise substitute $x = m_1 t + a_1$ sequentially, and always check $\\gcd(m_i, m_j) \\mid (a_i - a_j)$ when moduli are not coprime.',
+      'Scan for a shared remainder or deficit first; otherwise substitute $x = m_1 t + a_1$ one congruence at a time, and check $\\gcd(m_i, m_j) \\mid (a_i - a_j)$ whenever moduli share factors.',
     pitfall:
-      'Blindly applying the CRT formula to non-coprime moduli (like mod $4$ and mod $6$): either the system has no solution or its true period is $\\operatorname{lcm}(4, 6) = 12$, NOT $24$!',
+      'Applying coprime CRT to non-coprime moduli such as $4$ and $6$: either the congruences conflict modulo $2$ and have no solution, or they agree and repeat modulo $\\operatorname{lcm}(4, 6) = 12$ rather than $24$.',
     relations: [
       { kind: 'appliesTo', target: '4/l1.6' },
       { kind: 'motivates', target: '4/lem-4.9' },

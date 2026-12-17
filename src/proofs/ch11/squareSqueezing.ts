@@ -40,7 +40,7 @@ export const squareSqueezingProof: ProofModule = {
         const m = computeSquareSqueezing(extra?.preset ?? 0, Math.round(param));
         return [
           { text: `Q(${m.n}) = ${m.qVal}`, tag: 'qval', tone: 'blue' },
-          { text: `Gap (${m.qSq}, ${m.qNextSq}) holds ZERO squares!`, tag: 'window', tone: 'red' },
+          { text: `Gap (${m.qSq}, ${m.qNextSq}) holds zero squares`, tag: 'window', tone: 'red' },
         ];
       },
     },

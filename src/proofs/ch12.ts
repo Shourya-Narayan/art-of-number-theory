@@ -104,7 +104,7 @@ export const ntRoadmapDagProof: ProofModule = {
       ],
     },
     {
-      label: '2 · Modular Engine (Ch 4–6)',
+      label: '2 · Modular Arithmetic (Ch 4–6)',
       duration: 2400,
       chips: () => [
         { text: `Ch.4 CRT → Ch.5 Wilson & Ch.6 Möbius`, tag: 'part2', tone: 'violet' },
@@ -324,7 +324,7 @@ export const ntRoadmapDagProof: ProofModule = {
             divider: true,
           },
           {
-            text: `Unlocks: ${descendants.size ? [...descendants].sort((a, b) => a - b).map((c) => `Ch.${c}`).join(', ') : 'Capstone'}`,
+            text: `Leads to: ${descendants.size ? [...descendants].sort((a, b) => a - b).map((c) => `Ch.${c}`).join(', ') : 'Capstone'}`,
             color: pal.green,
             size: 19,
           },

@@ -16,7 +16,7 @@ import {
 
 test('proofGraph is antisymmetric, loop-free, matches exact corpus counts, and covers all Ch.1-11 items', () => {
   const graph = getCatalogProofGraph();
-  assert.equal(graph.nodesByKey.size, 531);
+  assert.equal(graph.nodesByKey.size, 550);
   assert.equal(graph.nodesByKey.size, ALL_PROOF_ITEMS.length);
 
   let totalRequiresDeps = 0;
@@ -130,23 +130,23 @@ test('proofGraph is antisymmetric, loop-free, matches exact corpus counts, and c
   }
 
   assert.deepEqual(authoredByKind, {
-    requires: 749,
+    requires: 783,
     appliesTo: 47,
-    motivates: 180,
-    generalizes: 12,
-    alternativeOf: 4,
-    commonlyConfusedWith: 4,
+    motivates: 194,
+    generalizes: 15,
+    alternativeOf: 5,
+    commonlyConfusedWith: 5,
   });
   const totalAuthored = Object.values(authoredByKind).reduce((acc, n) => acc + n, 0);
   const discoveryAuthored = totalAuthored - authoredByKind.requires;
-  assert.equal(totalAuthored, 996);
-  assert.equal(discoveryAuthored, 247);
-  assert.equal(totalRequiresDeps, 749);
-  assert.equal(totalRequiresUses, 749);
+  assert.equal(totalAuthored, 1049);
+  assert.equal(discoveryAuthored, 266);
+  assert.equal(totalRequiresDeps, 783);
+  assert.equal(totalRequiresUses, 783);
   assert.equal(totalDirectPyqs, 149);
   assert.equal(totalIndirectPyqs, 168);
   assert.equal(multiIntermediateIndirectPairs, 7);
-  assert.equal(discoveryOnlyCount, 38);
+  assert.equal(discoveryOnlyCount, 40);
   assert.equal(isolatedKeys.length, 5);
   assert.equal(
     isolatedKeys.every((k) => k.startsWith('12/')),
@@ -193,9 +193,9 @@ test('live catalog passes auditTypedRelationGraph and keeps forward discovery ou
     );
   }
 
-  // All 20 Foundation Bridges motivate chapter items via discovery without becoming mandatory prerequisites
+  // All 22 Foundation Bridges motivate chapter items via discovery without becoming mandatory prerequisites
   const bridges = ALL_PROOF_ITEMS.filter((it) => it.kind === 'Bridge');
-  assert.equal(bridges.length, 20);
+  assert.equal(bridges.length, 22);
   for (const b of bridges) {
     const hood = getProofNeighborhood(b);
     assert.equal(hood.dependsOn.length, 0);
