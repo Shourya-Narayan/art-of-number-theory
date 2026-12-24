@@ -30,7 +30,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           'v_2(100!) = 50 + 25 + 12 + 6 + 3 + 1 = 97',
           'v_3(100!) = 33 + 11 + 3 + 1 = 48, \\qquad v_5(100!) = 20 + 4 = 24',
         ],
-        note: 'Digit-sum cross-checks: $100 = (1100100)_2 \\Rightarrow 100 - 3 = 97$; $100 = (10201)_3 \\Rightarrow (100 - 4)/2 = 48$; $100 = (400)_5 \\Rightarrow (100 - 4)/4 = 24$ ✓.',
+        note: 'Cross-checking with Legendre’s base-$p$ digit-sum formula confirms all three values: $100 = (1100100)_2$ gives $100 - 3 = 97$, $100 = (10201)_3$ gives $(100 - 4)/2 = 48$, and $100 = (400)_5$ gives $(100 - 4)/4 = 24$.',
         isKeyManipulation: true,
         tag: 'leg-100',
         chips: [{ text: '$v_2=97,\\; v_3=48,\\; v_5=24$', tone: 'blue', tag: 'leg-100' }],
@@ -279,7 +279,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           'v_2(50!) = 25 + 12 + 6 + 3 + 1 = 47',
           'v_3(50!) = 16 + 5 + 1 = 22',
         ],
-        note: 'Digit-sum checks: $50 = (110010)_2 \\Rightarrow 50 - 3 = 47$; $50 = (1212)_3 \\Rightarrow (50 - 6)/2 = 22$ ✓.',
+        note: 'Cross-checking with the base-$p$ digit-sum formula confirms both valuations: $50 = (110010)_2$ gives $50 - 3 = 47$, and $50 = (1212)_3$ gives $(50 - 6)/2 = 22$.',
         isKeyManipulation: true,
         tag: 'leg-50',
         chips: [{ text: '$v_2(50!) = 47,\\; v_3(50!) = 22$', tone: 'green', tag: 'leg-50' }],
@@ -657,8 +657,11 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Pin down the smallest prime factor p = 3 via the order argument',
-        math: ['n \\ge 2 \\text{ odd},\\; p = P^-(n) \\implies d := \\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2,\\; d \\nmid n \\implies d = 2 \\implies p \\mid 2^2 - 1 = 3 \\implies p = 3'],
-        note: 'For $n = 1$, $1^2 \\mid 3$ works. For $n \\ge 2$, let $p = P^-(n)$ denote the smallest prime divisor of $n$: minimality of $p$ gives $\\gcd(n, p - 1) = 1$, forcing $d = 2$ and $p = 3$.',
+        math: [
+          'n \\ge 2 \\text{ odd},\\; p = P^-(n) \\implies 2^n \\equiv -1 \\pmod{p},\\; 2^{2n} \\equiv 1 \\pmod{p},\\; \\gcd(n, p - 1) = 1 \\implies \\gcd(2n, p - 1) = 2',
+          'd := \\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2,\\; d \\nmid n \\implies d = 2 \\implies p \\mid (2^2 - 1) = 3 \\implies p = 3',
+        ],
+        note: 'For $n = 1$, $1^2 \\mid 3$ works. For $n \\ge 2$, $2^n + 1$ is odd so $n$ is odd; let $p = P^-(n)$ be the smallest prime divisor of $n$. Since $p \\mid (2^n + 1)$ is odd, $2^n \\equiv -1 \\not\\equiv 1 \\pmod{p}$ and $2^{2n} \\equiv 1 \\pmod{p}$. Minimality of $p$ gives $\\gcd(n, p - 1) = 1$, and because $p - 1$ is even, $\\gcd(2n, p - 1) = 2$; hence $d := \\operatorname{ord}_p(2) \\mid 2$ with $d \\nmid n$, forcing $d = 2$ and $p = 3$.',
         isKeyManipulation: true,
         tag: 'min-p3',
         chips: [{ text: '$\\gcd(n, p-1) = 1 \\implies p = 3$', tone: 'blue', tag: 'min-p3' }],
@@ -673,8 +676,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Eliminate b > 1 via its smallest prime factor q ≥ 5',
-        math: ['b > 1,\\; q = P^-(b) \\ge 5 \\implies \\operatorname{ord}_q(2) \\mid \\gcd(6b, q - 1) \\mid 6 \\implies q \\mid 2^6 - 1 = 63 = 3^2 \\cdot 7 \\implies q = 7'],
-        note: 'For $b = 1$, $n = 3$ satisfies $3^2 = 9 \\mid 2^3 + 1 = 9$. For $b > 1$, let $q = P^-(b)$ denote the smallest prime divisor of $b$: minimality of $q$ forces $\\gcd(b, q - 1) = 1$, leaving $q = 7$ as the sole candidate.',
+        math: ['b > 1,\\; q = P^-(b) \\ge 5 \\implies 2^{6b} = 2^{2n} \\equiv 1 \\pmod{q},\\; \\gcd(b, q - 1) = 1 \\implies \\operatorname{ord}_q(2) \\mid \\gcd(6b, q - 1) \\mid 6 \\implies q \\mid (2^6 - 1) = 63 \\implies q = 7'],
+        note: 'For $b = 1$, $n = 3$ satisfies $3^2 = 9 \\mid 2^3 + 1 = 9$. For $b > 1$, let $q = P^-(b) \\ge 5$ be the smallest prime divisor of $b$. Because $q \\mid (2^n + 1)$ gives $2^{2n} = 2^{6b} \\equiv 1 \\pmod{q}$ and minimality of $q$ gives $\\gcd(b, q - 1) = 1$, we get $\\operatorname{ord}_q(2) \\mid \\gcd(6b, q - 1) \\mid 6$, so $q \\mid (2^6 - 1) = 3^2 \\cdot 7$; since $q \\ge 5$, this forces $q = 7$.',
         isKeyManipulation: true,
         tag: 'force-q7',
         chips: [{ text: '$q \\mid 2^6 - 1 = 63 \\implies q = 7$', tone: 'violet', tag: 'force-q7' }],

@@ -488,8 +488,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b): Euclid-style construction for infinitude',
-        math: ['\\text{Assume finitely many } p_1, \\dots, p_k \\equiv 1 \\pmod{2^{n+1}}. \\quad \\text{Set } N = \\bigl(2\\, p_1 p_2 \\cdots p_k\\bigr)^{2^n} + 1'],
-        note: 'Following Euclid’s argument, setting $N = (2p_1\\cdots p_k)^{2^n} + 1$ guarantees that $N$ is odd and coprime to every listed prime $p_i$, so any prime divisor $q \\mid N$ is outside the list.',
+        math: ['\\text{Assume finitely many } p_1, \\dots, p_k \\equiv 1 \\pmod{2^{n+1}} \\; (k \\ge 0). \\quad \\text{Set } N = \\bigl(2\\, p_1 p_2 \\cdots p_k\\bigr)^{2^n} + 1'],
+        note: 'Following Euclid’s argument (taking the empty product as $1$ if $k = 0$, so $N = 2^{2^n} + 1 \\ge 5 > 1$), setting $N = (2p_1\\cdots p_k)^{2^n} + 1$ guarantees that $N > 1$ is odd and coprime to every listed prime $p_i$, so any prime divisor $q \\mid N$ lies outside the list.',
         isKeyManipulation: true,
         tag: 'euclid-N',
         chips: [{ text: '$N = (2p_1\\cdots p_k)^{2^n} + 1$', tone: 'gold', tag: 'euclid-N' }],
@@ -766,7 +766,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           '\\varphi * \\tau = \\varphi * (\\mathbf{1} * \\mathbf{1}) = (\\varphi * \\mathbf{1}) * \\mathbf{1} = \\operatorname{id} * \\mathbf{1} = \\sigma',
           '\\varphi * \\sigma = \\varphi * (\\mathbf{1} * \\operatorname{id}) = (\\varphi * \\mathbf{1}) * \\operatorname{id} = \\operatorname{id} * \\operatorname{id}',
         ],
-        note: 'Using Gauss’s identity $\\varphi * \\mathbf{1} = \\operatorname{id}$ and associativity/commutativity of $*$ (Thm 6.12), both identities collapse in two symbols.',
+        note: 'Using Gauss’s identity $\\varphi * \\mathbf{1} = \\operatorname{id}$ (Thm 6.10) and associativity/commutativity of $*$ (Thm 6.12; cf. Thm 6.16(5)), both convolutions collapse directly into $\\sigma$ and $\\operatorname{id} * \\operatorname{id}$ without prime-power casework.',
         isKeyManipulation: true,
         tag: 'conv-triple',
         chips: [
@@ -778,9 +778,9 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         label: '4. Evaluate (id ∗ id)(n) = n τ(n) and verify at n = 6',
         math: [
           '(\\operatorname{id} * \\operatorname{id})(n) = \\sum_{d \\mid n} d \\cdot \\frac{n}{d} = \\sum_{d \\mid n} n = n\\,\\tau(n)',
-          'n = 6:\\; \\sum_{d \\mid 6} \\varphi(d)\\sigma(6/d) = 1(12) + 1(4) + 2(3) + 2(1) = 24 = 6 \\cdot 4 = 6\\,\\tau(6) \\;\\checkmark',
+          'n = 6:\\; \\sum_{d \\mid 6} \\varphi(d)\\sigma(6/d) = 1(12) + 1(4) + 2(3) + 2(1) = 24 = 6 \\cdot 4 = 6\\,\\tau(6)',
         ],
-        note: 'Explicitly: $\\sum_{d\\mid n} \\varphi(d)\\tau(n/d) = \\sigma(n)$ and $\\sum_{d\\mid n} \\varphi(d)\\sigma(n/d) = n\\,\\tau(n)$.',
+        note: 'Explicitly, $\\sum_{d \\mid n} \\varphi(d)\\tau(n/d) = \\sigma(n)$ and $\\sum_{d \\mid n} \\varphi(d)\\sigma(n/d) = n\\,\\tau(n)$; notice that $\\operatorname{id} * \\operatorname{id}$ equals the pointwise product $\\operatorname{id} \\cdot \\tau$, not $\\operatorname{id}^2$.',
         tag: 'verify-n6',
         chips: [{ text: '$(\\operatorname{id} * \\operatorname{id})(n) = n\\,\\tau(n)$', tone: 'red', tag: 'verify-n6' }],
       },

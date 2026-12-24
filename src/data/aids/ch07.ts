@@ -123,20 +123,20 @@ export const CH07_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '7/thm-7.7': {
     toyExample: {
-      title: 'Gauss Lattice Sum for Coprime (p, q) = (3, 5)',
-      setup: 'Count lattice points below the diagonal $y = \\frac{5}{3}x$ for $x = 1, 2$:',
-      math: ['\\left\\lfloor \\frac{5}{3} \\right\\rfloor + \\left\\lfloor \\frac{10}{3} \\right\\rfloor = 1 + 3 = 4 = \\frac{(3 - 1)(5 - 1)}{2}'],
-      result: 'No interior lattice points lie on the diagonal because $\\gcd(3, 5) = 1$, so the $(3 - 1)(5 - 1) = 8$ points split evenly into $4$ below and $4$ above.',
+      title: 'Gauss Lattice Sum for Coprime (p, q) = (5, 3)',
+      setup: 'Count lattice points below the diagonal $y = \\frac{5}{3}x$ for $k = 1, 2$ ($p = 5, q = 3$):',
+      math: ['\\left\\lfloor \\frac{5}{3} \\right\\rfloor + \\left\\lfloor \\frac{10}{3} \\right\\rfloor = 1 + 3 = 4 = \\frac{(5 - 1)(3 - 1)}{2}'],
+      result: 'No interior lattice points lie on the diagonal because $\\gcd(5, 3) = 1$, so the $(5 - 1)(3 - 1) = 8$ points in $(0, 3) \\times (0, 5)$ split evenly into $4$ below and $4$ above.',
     },
     quickCheck: {
-      question: 'For coprime positive integers $p$ and $q$, what is $\\sum_{k=1}^{p-1} \\lfloor kq/p \\rfloor$?',
+      question: 'For coprime positive integers $p$ and $q$, what is $\\sum_{k=1}^{q-1} \\lfloor kp/q \\rfloor$?',
       options: [
         '$(p - 1)(q - 1)$',
         '$\\frac{(p - 1)(q - 1)}{2}$',
         '$\\frac{(p - 1)(q - 1)}{4}$',
       ],
       answerIndex: 1,
-      explanation: 'The open rectangle $(0, p) \\times (0, q)$ contains $(p - 1)(q - 1)$ interior lattice points, split evenly across the diagonal.',
+      explanation: 'The open rectangle $(0, q) \\times (0, p)$ contains $(p - 1)(q - 1)$ interior lattice points, split evenly across the diagonal $y = (p/q)x$.',
     },
   },
   '7/thm-7.10': {

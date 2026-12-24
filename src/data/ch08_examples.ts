@@ -46,6 +46,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When all denominators are odd ($v_2 = 0$ on every term), switch to $p = 3$: because odd multiples of $3^M$ coprime to $3$ jump directly from $1 \\cdot 3^M$ to $5 \\cdot 3^M > 3^{M+1}$, the maximal power $3^M$ is automatically unique.',
+    pitfall:
+      'Do not try $p = 2$ (all odd denominators have $v_2 = 0$) or an arbitrary larger prime like $p = 5$: among the odd integers up to $15$, both $5$ and $15 = 3 \\cdot 5$ achieve the maximal $v_5 = 1$, breaking uniqueness. The prime $p = 3$ works precisely because the next odd multiple coprime to $3$ is $5 \\cdot 3^M > 3^{M+1}$.',
     relations: [
       { kind: 'requires', target: '8/lem-8.4' },
       { kind: 'motivates', target: '8/l3.1' },
@@ -102,6 +104,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To invert $v_p(n!) = T$, rewrite Legendre’s digit-sum formula as $n = (p - 1)T + S_p(n)$, evaluate $v_p\\bigl(((p - 1)T)!\\bigr)$ as a starting estimate, and step upward by multiples of $p$ to cover the remaining deficit.',
+    pitfall:
+      'Do not apply Legendre’s formula directly with composite base $10$: $v_p$ is defined only for primes $p$, so base-$10$ trailing zeros equal $\\min(v_2(n!), v_5(n!)) = v_5(n!)$. Also verify the final step carefully because $v_5(n!)$ jumps by $v_5(n) \\ge 2$ at multiples of $25$ (for example, $v_5(24!) = 4$ jumps directly to $v_5(25!) = 6$, skipping $5$).',
     relations: [
       { kind: 'requires', target: '8/thm-8.5' },
       { kind: 'appliesTo', target: '8/l1.1' },
@@ -135,8 +139,11 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (b) Case 1 (n = pˢ, s ≥ 2): Drop to k = pˢ⁻¹',
-        math: ['v_p\\!\\binom{p^s}{p^{s-1}} = \\sum_{i=1}^s \\left(\\left\\lfloor \\frac{p^s}{p^i} \\right\\rfloor - \\left\\lfloor \\frac{p^{s-1}}{p^i} \\right\\rfloor - \\left\\lfloor \\frac{p^s - p^{s-1}}{p^i} \\right\\rfloor\\right) = 0 + \\dots + 0 + (1 - 0 - 0) = 1 < s = v_p(n)'],
-        note: 'For $1 \\le i \\le s - 1$, $p^i$ divides both $p^s$ and $p^{s-1}$ so each bracket vanishes; at $i = s$, the bracket equals $1 < s$, proving $n \\nmid \\binom{n}{p^{s-1}}$.',
+        math: [
+          '\\text{Pick any prime } p \\mid n \\text{ and define } s \\ge 1 \\text{ by } p^s \\le n < p^{s+1}. \\quad \\text{If } n = p^s \\; (\\text{composite} \\implies s \\ge 2):',
+          'v_p\\!\\binom{p^s}{p^{s-1}} = \\sum_{i=1}^s \\left(\\left\\lfloor \\frac{p^s}{p^i} \\right\\rfloor - \\left\\lfloor \\frac{p^{s-1}}{p^i} \\right\\rfloor - \\left\\lfloor \\frac{p^s - p^{s-1}}{p^i} \\right\\rfloor\\right) = 0 + \\dots + 0 + (1 - 0 - 0) = 1 < s = v_p(n)',
+        ],
+        note: 'Fix any prime divisor $p \\mid n$ and choose $s \\ge 1$ with $p^s \\le n < p^{s+1}$. If $n = p^s$, compositeness of $n$ forces $s \\ge 2$; for $1 \\le i \\le s - 1$, $p^i$ divides both $p^s$ and $p^{s-1}$ so each bracket vanishes, and at $i = s$ the bracket equals $1 < s$, proving $n \\nmid \\binom{n}{p^{s-1}}$.',
         isKeyManipulation: true,
         tag: 'case-ppow',
         chips: [{ text: '$v_p\\binom{p^s}{p^{s-1}} = 1 < s$', tone: 'green', tag: 'case-ppow' }],
@@ -179,6 +186,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In binomial divisibility proofs, handle the pure prime-power case $n = p^s$ separately: $p^s$ lies outside $\\{1, \\dots, n - 1\\}$, so we drop down to $k = p^{s-1}$ where $v_p\\!\\binom{p^s}{p^{s-1}} = 1 < s$.',
+    pitfall:
+      'In part (b), do not set $k = p^s$ without separating the prime-power case $n = p^s$, where $p^s$ falls outside $\\{1, \\dots, n - 1\\}$. Equally, taking $k = p$ instead of $k = p^s$ fails to guarantee $p \\nmid \\binom{n}{k}$: for $n = 12$, $2 \\mid \\binom{12}{2} = 66$, whereas $k = 2^3 = 8$ gives $\\binom{12}{8} = 495$ with $2 \\nmid 495$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.5' },
       { kind: 'motivates', target: '8/we-8.16' },
@@ -228,6 +237,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Keep both identities ready: $v_p\\!\\binom{p^k}{j} = k - v_p(j)$ (which handles WE 8.15(b) Case 1 directly) and $v_2\\!\\binom{2n}{n} = S_2(n)$ (which determines Catalan parity in L3.2).',
+    pitfall:
+      'Both formulas have sharp boundaries: $v_p\\!\\binom{p^k}{j} = k - v_p(j)$ requires $1 \\le j \\le p^k - 1$ (it fails at $j = 0$ and $j = p^k$), and $v_2\\!\\binom{2n}{n} = S_2(n)$ is specific to $p = 2$ (for $p = 3$ and $n = 2$, $v_3\\!\\binom{4}{2} = 1$ whereas $S_3(2) = 2$).',
     relations: [
       { kind: 'requires', target: '8/thm-8.6' },
     ],
@@ -264,7 +275,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
           'e = 0: \\; n \\le 2 \\; (n \\text{ odd}) \\implies n = 1; \\qquad e = 1: \\; 3m \\le 3 \\implies m = 1,\\; n = 3',
           'e \\ge 2: \\; n \\ge 3^e > 2 + e \\; (\\text{since } 3^2 = 9 > 4 \\text{ and } 3^{e+1} - 3^e = 2 \\cdot 3^e > 1) \\implies \\text{no solutions}',
         ],
-        note: 'Checking both survivors: $3^0 \\mid 3$ and $3^2 = 9 \\mid 2^3 + 1 = 9$ ✓. Thus $n \\in \\{1, 3\\}$.',
+        note: 'Writing $n = 3^e m$ with $3 \\nmid m$ turns $n \\le 2 + v_3(n)$ into $3^e m \\le 2 + e$. For $e \\ge 2$, induction gives $3^e > 2 + e$, leaving no solutions; the remaining cases $e = 0$ ($n = 1$) and $e = 1$ ($n = 3$) both verify directly ($3^0 \\mid 3$ and $3^2 = 9 \\mid 2^3 + 1 = 9$), so $n \\in \\{1, 3\\}$.',
         isKeyManipulation: true,
         tag: 'exp-vs-lin',
         chips: [{ text: 'Part (a): $n \\in \\{1, 3\\}$', tone: 'green', tag: 'exp-vs-lin' }],
@@ -282,6 +293,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To solve $p^{f(n)} \\mid x^n \\pm y^n$, check parity first, use LTE to translate divisibility into $f(n) \\le c + v_p(n)$, and write $n = p^e m$ to compare exponential growth $p^e$ against linear growth $c + e$.',
+    pitfall:
+      'Sum LTE ($v_p(x^n + y^n) = v_p(x + y) + v_p(n)$) strictly requires $n$ to be odd: at $n = 2$, $v_3(2^2 + 1) = v_3(5) = 0$, whereas applying the formula blindly would claim $v_3(3) + v_3(2) = 1$. Always rule out even exponents first.',
     relations: [
       { kind: 'requires', target: '8/thm-8.9' },
       { kind: 'appliesTo', target: '8/l3.3' },
@@ -354,6 +367,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'On $3^x - 1 = 2^y$, $4 \\nmid (3 - 1)$, so even-$x$ $p = 2$ LTE requires the $v_2(3 + 1) - 1 = 1$ term to obtain the exact exponent $2 + v_2(x)$.',
+    pitfall:
+      'Do not apply the odd-prime LTE formula $v_2(3^x - 1) = v_2(2) + v_2(x)$ when $x$ is even: because $4 \\nmid (3 - 1)$, that omits $v_2(3 + 1) - 1 = 1$ and falsely predicts $v_2(3^2 - 1) = 2$ instead of $v_2(8) = 3$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.10' },
       { kind: 'motivates', target: '8/we-8.19' },
@@ -428,6 +443,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For equations of the form $a^n - 1 = p_1^{e_1} \\cdots p_r^{e_r}$, modular order forces $d \\mid n$ (supplying the small factors from $a^d - 1$), after which Zsigmondy rules out $n > \\max(6, d)$, while applying LTE at each prime $p_i$ yields a self-contained polynomial-versus-exponential bound.',
+    pitfall:
+      'In the double-LTE proof, do not apply $p = 5$ LTE directly to $3^x - 1$: since $5 \\nmid (3 - 1)$, you must first force $x = 4m$ via $\\operatorname{ord}_5(3) = 4$ and regroup as $81^m - 1$. In the Zsigmondy proof, always verify explicitly that $(3, 1, x)$ avoids both exceptions $x = 2$ and $(2, 1, 6)$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.11' },
       { kind: 'appliesTo', target: '8/l2.4' },

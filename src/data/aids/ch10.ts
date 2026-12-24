@@ -168,13 +168,13 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     whyItWorks:
       'Writing $a_{i+1} - a_i = P(a_i) - P(a_{i-1})$ places consecutive step differences into a cyclic divisibility chain, forcing all step sizes $|a_{i+1} - a_i|$ to equal a single positive integer $d$. Since nonzero steps of equal magnitude summing to $0$ must contain an adjacent pair $+d, -d$, any cycle of length at least $3$ repeats a vertex.',
     toyExample: {
-      title: 'Length-2 Cycle vs. Impossible Length-3 Cycle',
-      setup: 'Compare $P(X) = 3 - X$ on $(1, 2)$ against a hypothetical $3$-cycle of distinct integers:',
+      title: 'Length-2 Cycle vs. Impossible Length-4 Cycle',
+      setup: 'Compare $P(X) = 3 - X$ on $(1, 2)$ against a hypothetical $4$-cycle of distinct integers (odd $k$ such as $k = 3$ already fail by parity since $\\sum_{i=1}^3 \\varepsilon_i \\neq 0$):',
       math: [
         'P(1) = 2,\\; P(2) = 1 \\implies \\Delta_1 = +1,\\; \\Delta_2 = -1 \\implies |\\Delta_1| = |\\Delta_2| = 1',
-        'k = 3:\\; \\varepsilon_1 d + \\varepsilon_2 d + \\varepsilon_3 d = 0 \\; (\\varepsilon_i \\in \\{\\pm 1\\}) \\implies \\text{sign flip } (+d, -d) \\implies a_3 = a_1',
+        'k = 4:\\; \\varepsilon_1 d + \\varepsilon_2 d + \\varepsilon_3 d + \\varepsilon_4 d = 0 \\; (\\varepsilon_i \\in \\{\\pm 1\\}) \\implies \\text{adjacent } (+d, -d) \\implies a_{i+2} = a_i',
       ],
-      result: 'Every cycle of distinct integers under a polynomial in $\\mathbb{Z}[X]$ has length at most $2$.',
+      result: 'Odd cycles fail parity immediately, while even cycles of length $k \\ge 4$ contain an adjacent $(+d, -d)$ backtrack that repeats a vertex, capping every cycle length at $2$.',
     },
     quickCheck: {
       question: 'In a cycle $P(a_i) = a_{i+1}$ of distinct integers for $P \\in \\mathbb{Z}[X]$, what must be true of the differences $a_{i+1} - a_i$?',

@@ -913,7 +913,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
         math: [
           'a_k := (2k + 2)! + k + 2 \\qquad (k = 1, 2, 3, \\dots)',
         ],
-        note: 'Clearly $a_1 < a_2 < \\dots$ is strictly increasing. Placing $k + 2$ at the center of the interval $[2, 2k + 2]$ leaves room of radius $k$ on both sides, so any shift $c$ is eventually absorbed once $k \\ge |c|$.',
+        note: 'Because both $(2k + 2)!$ and $k + 2$ grow strictly with $k$, the sequence satisfies $a_1 < a_2 < \\dots$. Placing $k + 2$ at the center of the interval $[2, 2k + 2]$ leaves room of radius $k$ on both sides, so any shift $c$ is eventually absorbed once $k \\ge |c|$.',
         isKeyManipulation: true,
         tag: 'l3.3-def',
         chips: [{ text: 'aₖ = (2k + 2)! + k + 2', tone: 'blue' }],
@@ -988,7 +988,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           '\\sin(r\\pi) = \\cos\\bigl((\\tfrac{1}{2} - r)\\pi\\bigr) \\in \\{0, \\pm\\tfrac{1}{2}, \\pm 1\\}',
           't := \\tan(r\\pi) \\in \\mathbb{Q} \\implies \\cos(2r\\pi) = \\frac{1 - t^2}{1 + t^2} \\in \\{0, \\pm\\tfrac{1}{2}, \\pm 1\\} \\implies t \\in \\{0, \\pm 1\\}',
         ],
-        note: 'Testing each value of $\\frac{1 - t^2}{1 + t^2}$: $1$ gives $t = 0$; $0$ gives $t = \\pm 1$; $-1$ has no real solution; and $\\pm \\frac{1}{2}$ give $t^2 = \\frac{1}{3}$ or $3$ (irrational). Hence $\\tan(r\\pi) \\in \\{0, \\pm 1\\}$.',
+        note: 'Testing each value of $\\frac{1 - t^2}{1 + t^2}$: $1$ gives $t = 0$; $0$ gives $t = \\pm 1$; $-1$ has no real solution; and $\\pm \\frac{1}{2}$ give $t^2 = \\frac{1}{3}$ or $3$ (irrational). All listed values are attained: $\\sin(r\\pi)$ hits $0, \\pm\\frac{1}{2}, \\pm 1$ at $r = 0, \\pm\\frac{1}{6}, \\pm\\frac{1}{2}$, and $\\tan(r\\pi)$ hits $0, \\pm 1$ at $r = 0, \\pm\\frac{1}{4}$.',
         isKeyManipulation: true,
         tag: 'l3.4-tan',
         chips: [

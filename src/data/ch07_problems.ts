@@ -43,7 +43,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Solve the floor sandwich m ≤ (3m − 3)/2 < m + 1',
         math: ['m \\le \\frac{3m - 3}{2} < m + 1 \\iff 2m \\le 3m - 3 < 2m + 2 \\iff 3 \\le m < 5 \\implies m \\in \\{3, 4\\} \\implies x \\in \\left\\{1,\\; \\frac{3}{2}\\right\\}'],
-        note: 'Quick check: $x = 1 \\implies \\lfloor 3 \\rfloor = 3 = 2(1)+1$ ✓; $x = 3/2 \\implies \\lfloor 4.5 \\rfloor = 4 = 2(3/2)+1$ ✓.',
+        note: 'Solving $m \\le (3m - 3)/2 < m + 1$ gives $3 \\le m < 5$, so $m \\in \\{3, 4\\}$ and $x \\in \\{1, 3/2\\}$. Substituting back confirms both solutions: $x = 1$ gives $\\lfloor 3 \\rfloor = 3 = 2(1) + 1$, and $x = 3/2$ gives $\\lfloor 4.5 \\rfloor = 4 = 2(3/2) + 1$.',
         isKeyManipulation: true,
         tag: 'solve-m34',
         chips: [{ text: '$x \\in \\{1,\\; 3/2\\}$', tone: 'gold', tag: 'solve-m34' }],
@@ -247,7 +247,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
   },
 
   // =========================================================================
-  // LEVEL 2: ISI / CMI ENTRANCE PYQs & CONTESTS (9: 6 Official PYQs + 3 Contests)
+  // LEVEL 2: ISI / CMI ENTRANCE PYQs & CONTESTS (8: 6 Official PYQs + 2 Contests)
   // =========================================================================
   {
     id: 'l2.1',
@@ -675,7 +675,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Count boundary drops to prove aₙ = 2n − k',
         math: ['a_1 = 1, \\quad a_{j+1} - a_j = \\begin{cases} 1 & \\text{if } j = T_m \\; (\\text{block boundary}) \\\\ 2 & \\text{otherwise} \\end{cases} \\implies a_n = 1 + 2(n - 1) - (k - 1) = 2n - k'],
-        note: 'Out of the $n - 1$ steps from $a_1$ to $a_n$, precisely $k - 1$ cross a block boundary (each contributing $+1$ instead of $+2$), giving $a_n = 1 + 2(n - 1) - (k - 1) = 2n - k$.',
+        note: 'Within each block, consecutive integers share the same parity and step by $+2$; across a block boundary $j = T_m$, parity switches from odd to even or even to odd, so the very next integer of the opposite parity is simply $a_{T_m} + 1$. Out of the $n - 1$ steps from $a_1$ to $a_n$, precisely $k - 1$ cross a block boundary, giving $a_n = 1 + 2(n - 1) - (k - 1) = 2n - k$.',
         isKeyManipulation: true,
         tag: 'an-2nk',
         chips: [{ text: '$a_n = 2n - k$', tone: 'green', tag: 'an-2nk' }],
@@ -859,7 +859,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     source: 'Titu Adv 43',
     page: 280,
     statement:
-      'For each positive integer $n$, let $r(n) = \\sum_{k=1}^n (n \\bmod k)$ be the sum of the remainders when $n$ is divided by $1, 2, \\dots, n$. Prove that there exist infinitely many positive integers $n$ such that $r(n) = r(n - 1)$.',
+      'For each positive integer $n$, let $r(n) = \\sum_{k=1}^n (n \\bmod k)$ be the sum of the remainders when $n$ is divided by $1, 2, \\dots, n$. Prove that there exist infinitely many integers $n \\ge 2$ such that $r(n) = r(n - 1)$.',
     keyIdea:
       'Write $n \\bmod k = n - k\\lfloor n/k \\rfloor$ and take the first difference $r(n) - r(n - 1)$. Since $\\lfloor n/k \\rfloor - \\lfloor (n-1)/k \\rfloor$ equals $1$ when $k \\mid n$ and $0$ otherwise, the difference simplifies to $2n - 1 - \\sigma(n)$, which vanishes for every power of two $n = 2^m$.',
     steps: [

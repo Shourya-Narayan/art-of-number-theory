@@ -80,6 +80,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'On a bounded linear Diophantine equation, divide the larger coefficient by the smaller ($199 = 2\\cdot 98 + 3$) before running Extended Euclid; substituting the quotient often reduces the search to a few values.',
+    pitfall:
+      'Do not forget the check-range bounds $0 \\le c, d \\le 99$: the unbounded equation $98c - 199d = 68$ has infinitely many positive integer solutions (the next is $k = 4$, giving $d = 108, c = 220$), and only $k = 1$ stays below $100$ cents.',
     relations: [
       { kind: 'requires', target: '1/thm-1.12' },
       { kind: 'appliesTo', target: '1/l1.5' },
@@ -131,6 +133,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To find the $\\gcd$ of an infinite sequence $\\{a_k\\}$, eliminate the base between $a_1$ and $a_2$ to obtain a small constant divisor $D$, then check whether $D$ divides every term.',
+    pitfall:
+      'Showing $d \\mid 6$ from the first two terms gives only an upper bound, not the exact $\\gcd$: for $\\{3^k + 2\\}$, the same identity $x^2 + 2 = (x - 2)(x + 2) + 6$ gives $d \\mid 6$, yet $3^1 + 2 = 5$ is coprime to $6$ so the true $\\gcd$ is $1$. You must verify that $6$ divides every term.',
     relations: [
       { kind: 'requires', target: '1/thm-1.5' },
       { kind: 'requires', target: '1/thm-1.8' },
@@ -190,6 +194,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a homogeneous divisibility $P(a, b) \\mid Q(a, b)$ satisfies $\\deg Q = \\deg P + 1$, setting $a = du, b = dv$ with $\\gcd(u, v) = 1$ isolates one copy of $d$; if $P(u, v)$ is coprime to $Q(u, v)$, then $P(u, v) \\mid d$ gives a strong lower bound on $d$.',
+    pitfall:
+      'Do not overlook the distinctness hypothesis $a \\neq b$: when $a = b = 3$, the divisibility $27 \\mid 54$ holds, yet $|a - b| = 0 < \\sqrt[3]{9}$ because $|u - v| = 0$ breaks the final estimate $|a - b|^3 = d^3|u - v|^3 \\ge d^3$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.5' },
       { kind: 'requires', target: '1/thm-1.8' },
@@ -259,6 +265,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Equations combining $\\gcd(m, n)$ and $\\operatorname{lcm}(m, n)$ almost always simplify under $m = du, n = dv$ ($\\gcd(u, v) = 1$), since both $\\gcd = d$ and $\\operatorname{lcm} = duv$ become monomials.',
+    pitfall:
+      'Do not replace $\\operatorname{lcm}(m, n)$ by $mn$ without dividing by $d = \\gcd(m, n)$: the factor $d$ is essential because every pair with $m \\mid n$ or $n \\mid m$ (such as $(4, 12)$, where $d = 4 > 1$) solves the equation, and in a "find all" question you must verify the converse as well.',
     relations: [
       { kind: 'requires', target: '1/thm-1.11' },
       { kind: 'appliesTo', target: '1/l2.11' },
@@ -343,6 +351,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Multiplying $a^m + b^m$ by $a^m - b^m$ passes to $a^{2m} - b^{2m}$, where Lemma 1.17 immediately gives a constant bound on the $\\gcd$.',
+    pitfall:
+      'Two checks are mandatory here: justify $\\gcd(d, 5) = 1$ before canceling $5^{ny}$ modulo $d$, and do not stop at $d \\mid 12$ without classifying parity, since $(m, n) = (1, 2)$ gives $\\gcd(12, 74) = 2$ rather than $12$.',
     relations: [
       { kind: 'requires', target: '1/lem-1.17' },
       { kind: 'motivates', target: '1/we-1.25' },
@@ -360,40 +370,40 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     priority: 'essential',
     page: 33,
     statement:
-      'Let $a, m, n$ be positive integers, $g = \\gcd(m, n)$, $m\' = m/g$, and $n\' = n/g$. Prove that $\\gcd(a^m + 1,\\; a^n + 1) = a^g + 1$ if $m\'$ and $n\'$ are both odd; otherwise (when one of $m\', n\'$ is even) it equals $1$ if $a$ is even and $2$ if $a$ is odd.',
+      'Let $a, m, n$ be positive integers, $g = \\gcd(m, n)$, $u = m/g$, and $v = n/g$. Prove that $\\gcd(a^m + 1,\\; a^n + 1) = a^g + 1$ if $u$ and $v$ are both odd; otherwise (when one of $u, v$ is even) it equals $1$ if $a$ is even and $2$ if $a$ is odd.',
     keyIdea:
-      'After factoring $g = \\gcd(m, n)$ into $A = a^g$, the exponents $m\', n\'$ are coprime. As in WE 1.24, multiplying by $A^{m\'} - 1$ lets Lemma 1.17 force $A^2 \\equiv 1 \\pmod{d}$, after which $A^{m\'} \\equiv -1 \\pmod{d}$ reduces immediately according to the parity of $m\'$.',
+      'After absorbing $g = \\gcd(m, n)$ into $A = a^g$, the reduced exponents $u = m/g$ and $v = n/g$ are coprime. As in WE 1.24, passing to $A^{2u} - 1$ and $A^{2v} - 1$ lets Lemma 1.17 force $A^2 \\equiv 1 \\pmod{d}$, after which $A^u \\equiv -1 \\pmod{d}$ splits cleanly according to the parity of $u$.',
     steps: [
       {
         label: '1. Handling a = 1 and setting A = a^g',
         math: [
           'a = 1 \\implies d = \\gcd(1^m + 1,\\; 1^n + 1) = \\gcd(2, 2) = 2 \\; (\\text{matches both } 1^g + 1 \\text{ and } 2)',
-          'a \\ge 2:\\; A = a^g \\ge 2, \\quad m\' = \\frac{m}{g},\\; n\' = \\frac{n}{g} \\quad (\\gcd(m\', n\') = 1), \\quad d = \\gcd(A^{m\'} + 1,\\; A^{n\'} + 1)',
+          'a \\ge 2:\\; A = a^g \\ge 2, \\quad u = \\frac{m}{g},\\; v = \\frac{n}{g} \\quad (\\gcd(u, v) = 1), \\quad d = \\gcd(A^u + 1,\\; A^v + 1)',
         ],
-        note: 'If $a = 1$, then $d = \\gcd(2, 2) = 2$, which agrees with both $1^g + 1$ and the odd-$a$ branch. For $a \\ge 2$, set $A = a^g \\ge 2$, $m\' = m/g$, and $n\' = n/g$; then $\\gcd(m\', n\') = 1$, so $m\'$ and $n\'$ cannot both be even.',
+        note: 'If $a = 1$, then $d = \\gcd(2, 2) = 2$, which agrees with both $1^g + 1$ and the odd-$a$ branch. For $a \\ge 2$, set $A = a^g \\ge 2$, $u = m/g$, and $v = n/g$; then $\\gcd(u, v) = 1$, so $u$ and $v$ cannot both be even.',
         tag: 'plus-norm',
-        chips: [{ text: '$A = a^g \\ge 2,\\; \\gcd(m\',n\') = 1$', tone: 'blue', tag: 'plus-norm' }],
+        chips: [{ text: '$A = a^g \\ge 2,\\; \\gcd(u,v) = 1$', tone: 'blue', tag: 'plus-norm' }],
       },
       {
         label: '2. Lifting to A² ≡ 1 (mod d)',
         math: [
-          'd \\mid (A^{2m\'} - 1) \\;\\land\\; d \\mid (A^{2n\'} - 1) \\implies d \\mid \\gcd(A^{2m\'} - 1,\\; A^{2n\'} - 1) = A^2 - 1',
+          'd \\mid (A^{2u} - 1) \\;\\land\\; d \\mid (A^{2v} - 1) \\implies d \\mid \\gcd(A^{2u} - 1,\\; A^{2v} - 1) = A^2 - 1',
           'A^2 \\equiv 1 \\pmod{d}',
         ],
-        note: 'Since $d$ divides $A^{m\'} + 1$ and $A^{n\'} + 1$, it divides $A^{2m\'} - 1$ and $A^{2n\'} - 1$. Because $A \\ge 2$ and $\\gcd(2m\', 2n\') = 2$, Lemma 1.17 yields $d \\mid (A^2 - 1)$, i.e., $A^2 \\equiv 1 \\pmod{d}$.',
+        note: 'Since $d$ divides $A^u + 1$ and $A^v + 1$, it divides $(A^u + 1)(A^u - 1) = A^{2u} - 1$ and similarly $A^{2v} - 1$. Because $A \\ge 2$ and $\\gcd(2u, 2v) = 2$, Lemma 1.17 yields $d \\mid (A^2 - 1)$, so $A^2 \\equiv 1 \\pmod{d}$.',
         isKeyManipulation: true,
         tag: 'plus-lift',
         chips: [{ text: '$A^2 \\equiv 1 \\pmod{d}$', tone: 'gold', tag: 'plus-lift' }],
       },
       {
-        label: '3. Case 1: m\' and n\' both odd',
+        label: '3. Case 1: u and v both odd',
         math: [
-          'm\' = 2r + 1 \\implies A^{m\'} = (A^2)^r A \\equiv 1^r A = A \\pmod{d}',
-          'd \\mid (A^{m\'} + 1) \\implies A^{m\'} \\equiv -1 \\pmod{d} \\implies A \\equiv -1 \\pmod{d} \\implies d \\mid (A + 1)',
-          '\\text{Conversely, } A \\equiv -1 \\pmod{A+1} \\implies A^{m\'} + 1 \\equiv (-1)^{m\'} + 1 = 0 \\pmod{A+1} \\implies (A + 1) \\mid d',
+          'u = 2r + 1 \\implies A^u = (A^2)^r A \\equiv 1^r A = A \\pmod{d}',
+          'd \\mid (A^u + 1) \\implies A^u \\equiv -1 \\pmod{d} \\implies A \\equiv -1 \\pmod{d} \\implies d \\mid (A + 1)',
+          '\\text{Conversely, } A \\equiv -1 \\pmod{A+1} \\implies A^u + 1 \\equiv (-1)^u + 1 = 0 \\pmod{A+1} \\implies (A + 1) \\mid d',
           '\\therefore\\; d \\mid (A + 1) \\;\\land\\; (A + 1) \\mid d \\implies d = A + 1 = a^g + 1',
         ],
-        note: 'Write $m\' = 2r + 1$. From $A^2 \\equiv 1 \\pmod{d}$ we get $A^{m\'} = (A^2)^r A \\equiv A \\pmod{d}$, and combining with $A^{m\'} \\equiv -1 \\pmod{d}$ gives $d \\mid (A + 1)$. Conversely, since both $m\'$ and $n\'$ are odd, $A + 1$ divides both $A^{m\'} + 1$ and $A^{n\'} + 1$, so $d = A + 1 = a^g + 1$.',
+        note: 'Write $u = 2r + 1$. From $A^2 \\equiv 1 \\pmod{d}$ we get $A^u = (A^2)^r A \\equiv A \\pmod{d}$, and combining with $A^u \\equiv -1 \\pmod{d}$ gives $d \\mid (A + 1)$. Conversely, since both $u$ and $v$ are odd, $A + 1$ divides both $A^u + 1$ and $A^v + 1$, so $d = A + 1 = a^g + 1$.',
         isKeyManipulation: true,
         tag: 'plus-case1',
         chips: [
@@ -402,13 +412,13 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '4. Case 2: one of m\', n\' even',
+        label: '4. Case 2: one of u, v even',
         math: [
-          '\\text{WLOG } m\' \\text{ even, } n\' \\text{ odd: } \\; A^{m\'} = (A^2)^{m\'/2} \\equiv 1 \\pmod{d}',
-          '0 \\equiv A^{m\'} + 1 \\equiv 1 + 1 = 2 \\pmod{d} \\implies d \\mid 2',
+          '\\text{WLOG } u \\text{ even, } v \\text{ odd: } \\; A^u = (A^2)^{u/2} \\equiv 1 \\pmod{d}',
+          '0 \\equiv A^u + 1 \\equiv 1 + 1 = 2 \\pmod{d} \\implies d \\mid 2',
           '\\therefore\\; d = \\begin{cases} a^g + 1 & (v_2(m) = v_2(n)) \\\\ 1 & (v_2(m) \\neq v_2(n),\\; a \\text{ even}) \\\\ 2 & (v_2(m) \\neq v_2(n),\\; a \\text{ odd}) \\end{cases}',
         ],
-        note: 'Without loss of generality let $m\'$ be even. Then $A^2 \\equiv 1 \\pmod{d}$ gives $A^{m\'} = (A^2)^{m\'/2} \\equiv 1 \\pmod{d}$, so $0 \\equiv A^{m\'} + 1 \\equiv 2 \\pmod{d}$ and hence $d \\mid 2$. Checking parity of $a$ gives $d = 1$ if $a$ is even and $d = 2$ if $a$ is odd.',
+        note: 'Without loss of generality let $u$ be even. Then $A^2 \\equiv 1 \\pmod{d}$ gives $A^u = (A^2)^{u/2} \\equiv 1 \\pmod{d}$, so $0 \\equiv A^u + 1 \\equiv 2 \\pmod{d}$ and hence $d \\mid 2$. Checking parity of $a$ gives $d = 1$ if $a$ is even and $d = 2$ if $a$ is odd.',
         isKeyManipulation: true,
         tag: 'plus-cases',
         chips: [
@@ -418,7 +428,9 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Once $A^2 \\equiv 1 \\pmod{d}$ is obtained via Lemma 1.17, parity decides everything: $v_2(m) = v_2(n)$ (both $m\', n\'$ odd) yields $d = a^g + 1$, whereas $v_2(m) \\neq v_2(n)$ yields $d = \\gcd(2, a + 1)$.',
+      'Once $A^2 \\equiv 1 \\pmod{d}$ is obtained via Lemma 1.17, parity decides everything: $v_2(m) = v_2(n)$ (both $u, v$ odd) yields $d = a^g + 1$, whereas $v_2(m) \\neq v_2(n)$ yields $d = \\gcd(2, a + 1)$.',
+    pitfall:
+      'Do not assume $\\gcd(a^m + 1, a^n + 1) = a^{\\gcd(m, n)} + 1$ by analogy with $a^m - 1$: that formula holds only when $m/g$ and $n/g$ are both odd (i.e., $v_2(m) = v_2(n)$); for $a = 2, m = 2, n = 1$, $\\gcd(5, 3) = 1 \\neq 2^1 + 1$.',
     relations: [{ kind: 'requires', target: '1/lem-1.17' }],
   },
   {
@@ -489,6 +501,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Counting lattice points below $ax + by = ab$ reduces via the involution $(x, y) \\leftrightarrow (b - x, a - y)$ to subtracting the $\\gcd(a, b) - 1$ interior diagonal points from $(a - 1)(b - 1)$ and halving.',
+    pitfall:
+      'Do not assume the open diagonal $ax + by = ab$ misses all lattice points: that holds only when $\\gcd(a, b) = 1$. For $(a, b) = (4, 6)$, the point $(3, 2)$ sits on the diagonal, and omitting the $-(\\gcd(a, b) - 1)$ correction yields the non-integer $15/2$ instead of $7$.',
     relations: [{ kind: 'requires', target: '1/thm-1.12' }],
   },
 
@@ -787,7 +801,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'For $ax - by = c$ with $a, b > 0$, both $x = x_0 + b\'t$ and $y = y_0 + a\'t$ increase together with $t$, so there are infinitely many positive solutions and the smallest occurs at the least valid $t$.',
+      'For $ax - by = c$ with $a, b > 0$ and $d = \\gcd(a, b)$, both $x = x_0 + (b/d)t$ and $y = y_0 + (a/d)t$ increase together with $t$, so there are infinitely many positive solutions and the smallest occurs at the least valid $t$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.10' },
       { kind: 'requires', target: '1/thm-1.12' },

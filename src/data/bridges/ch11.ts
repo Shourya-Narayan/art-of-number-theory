@@ -80,55 +80,55 @@ export const CH11_BRIDGES: ProofItemData[] = [
     priority: 'essential',
     source: 'Foundation Bridge · Before Thm 11.11 (IMO 1988 P6)',
     statement:
-      '**Vieta Jumping** (root flipping) applies whenever a symmetric Diophantine equation is quadratic in $x$ for a fixed value of $y$. Viewing $x$ as one root of a monic quadratic produces a second integer root $x\'$, letting you descend from a minimal solution $(x, y)$ to a boundary case.',
+      '**Vieta Jumping** (root flipping) applies whenever a symmetric Diophantine equation is quadratic in $x$ for a fixed value of $y$. Viewing $x$ as one root of a monic quadratic produces a second integer root $z$, letting you descend from a minimal solution $(x, y)$ to a boundary case.',
     keyIdea:
-      'Fix the smaller coordinate $y$ and rewrite the equation as a monic quadratic $t^2 - Bt + C = 0$ with root $x$. Vieta’s sum $x + x\' = B$ ensures $x\' \\in \\mathbb{Z}$, while Vieta’s product $xx\' = C$ controls the sign of $x\'$ and forces $x\' < x$.',
+      'Fix the smaller coordinate $y$ and rewrite the equation as a monic quadratic $t^2 - Bt + C = 0$ with root $x$. Vieta’s sum $x + z = B$ ensures the second root $z$ is an integer, while Vieta’s product $xz = C$ controls the sign of $z$ and forces $z < x$.',
     whyItWorks:
-      'You never need the quadratic formula or radicals: because $x$ is already an integer, $x\' = B - x$ is also an integer, and $x\' = C / x$ lets you compare $x\'$ against $x$ using simple inequalities.',
+      'You never need the quadratic formula or radicals: because $x$ is already an integer, $z = B - x$ is also an integer, and $z = C / x$ lets you compare $z$ against $x$ using simple inequalities.',
     steps: [
       {
         label: '1. Rewrite as a monic quadratic in the larger variable',
         math: [
-          'a^2 + b^2 = k(ab + 1) \\quad\\xrightarrow{\\text{fix } y = b}\\quad t^2 - (ky)\\, t + (y^2 - k) = 0 \\quad (\\text{root } t_1 = x)',
+          'a^2 + b^2 = k(ab + 1) \\quad\\xrightarrow{\\text{fix } y = b}\\quad t^2 - (ky)\\, t + (y^2 - k) = 0 \\quad (\\text{roots } x,\\; z)',
         ],
-        note: 'Choose a solution $(x, y) \\in \\mathbb{Z}_{\\ge 0}^2 \\setminus \\{(0, 0)\\}$ minimizing $x + y$ with $x \\ge y$, and hold $y$ fixed. The equation becomes a monic quadratic in $t$ with one known integer root $t_1 = x$.',
+        note: 'Choose a solution $(x, y) \\in \\mathbb{Z}_{\\ge 0}^2 \\setminus \\{(0, 0)\\}$ minimizing $x + y$ with $x \\ge y$, and hold $y$ fixed. The equation becomes a monic quadratic in $t$ with one known integer root $x$ and a second root $z$.',
         isKeyManipulation: true,
         tag: 'b111-quad',
         chips: [{ text: '$t^2 - (ky)t + (y^2 - k) = 0$', tone: 'blue', tag: 'b111-quad' }],
       },
       {
-        label: '2. Vieta’s sum gives integrality: x′ ∈ ℤ',
+        label: '2. Vieta’s sum gives integrality: z ∈ ℤ',
         math: [
-          'x + x\' = ky \\implies x\' = ky - x \\in \\mathbb{Z}',
+          'x + z = ky \\implies z = ky - x \\in \\mathbb{Z}',
         ],
-        note: 'Because $k, y,$ and $x$ are integers, the sum of roots gives $x\' = ky - x \\in \\mathbb{Z}$ directly, with no discriminant or radical calculations required.',
+        note: 'Because $k, y,$ and $x$ are integers, the sum of roots gives $z = ky - x \\in \\mathbb{Z}$ directly, with no discriminant or radical calculations required.',
         tag: 'b111-sum',
-        chips: [{ text: '$x\' = ky - x \\implies x\' \\in \\mathbb{Z}$', tone: 'gold', tag: 'b111-sum' }],
+        chips: [{ text: '$z = ky - x \\implies z \\in \\mathbb{Z}$', tone: 'gold', tag: 'b111-sum' }],
       },
       {
-        label: '3. Ruling out x′ < 0 by substituting back into the equation',
+        label: '3. Ruling out z < 0 by substituting back into the equation',
         math: [
-          'x\' < 0 \\implies (x\')^2 + y^2 = k(x\'y + 1) \\le 0 \\text{ when } y \\ge 1 \\quad (\\text{contradiction, since LHS } > 0)',
+          'z < 0 \\implies z^2 + y^2 = k(zy + 1) \\le 0 \\text{ when } y \\ge 1 \\quad (\\text{contradiction, since LHS } > 0)',
         ],
-        note: 'To show $x\' \\ge 0$, substitute $x\' \\le -1$ back into $(x\')^2 + y^2 = k(x\'y + 1)$. For $y \\ge 1$ we have $x\'y + 1 \\le -y + 1 \\le 0$, so the right-hand side is non-positive while $(x\')^2 + y^2 > 0$. This contradiction forces $x\' \\ge 0$.',
+        note: 'To show $z \\ge 0$, assume $z \\le -1$ and substitute into $z^2 + y^2 = k(zy + 1)$. Whenever $y \\ge 1$, we have $zy + 1 \\le -y + 1 \\le 0$, so the right-hand side is non-positive while $z^2 + y^2 > 0$. This contradiction forces $z \\ge 0$.',
         isKeyManipulation: true,
         tag: 'b111-pos',
-        chips: [{ text: 'Sign contradiction forces $x\' \\ge 0$', tone: 'violet', tag: 'b111-pos' }],
+        chips: [{ text: 'Sign contradiction forces $z \\ge 0$', tone: 'violet', tag: 'b111-pos' }],
       },
       {
         label: '4. Vieta’s product forces descent until y = 0',
         math: [
-          'x\' = \\frac{y^2 - k}{x} < \\frac{y^2}{x} \\le \\frac{x^2}{x} = x \\implies x\' + y < x + y \\; (\\text{contradicts minimality unless } y = 0)',
+          'y \\ge 1:\\; z = \\frac{y^2 - k}{x} < \\frac{y^2}{x} \\le \\frac{x^2}{x} = x \\implies z + y < x + y \\; (\\text{contradicts minimality}) \\implies y = 0 \\implies x^2 = k',
         ],
-        note: 'Because $x \\ge y$ and $k \\ge 1$, Vieta’s product gives $x\' < x$, so $(x\', y)$ has strictly smaller sum $x\' + y < x + y$. Minimality of $(x, y)$ therefore fails unless $y = 0$, in which case the equation reduces directly to $x^2 = k$.',
+        note: 'Whenever $y \\ge 1$, Step 3 keeps $(z, y) \\in \\mathbb{Z}_{\\ge 0}^2 \\setminus \\{(0, 0)\\}$ while Vieta’s product forces $z < x$, giving a strictly smaller sum $z + y < x + y$ and contradicting minimality of $(x, y)$. Hence $y = 0$ (where $z = -x < 0$ leaves the domain), reducing the equation directly to $x^2 = k$.',
         tag: 'b111-desc',
         chips: [{ text: 'Descent terminates at $y = 0 \\implies k = x^2$', tone: 'green', tag: 'b111-desc' }],
       },
     ],
     takeaway:
-      'Standard Vieta jumping workflow: allow zeros in the solution set and take minimal $x + y$ ($x \\ge y$), use Vieta’s sum for $x\' \\in \\mathbb{Z}$, rule out $x\' < 0$ via the original equation, and use Vieta’s product to force $x\' < x$ until $y = 0$.',
+      'Standard Vieta jumping workflow: allow zeros in the solution set and take minimal $x + y$ ($x \\ge y$), use Vieta’s sum for $z \\in \\mathbb{Z}$, rule out $z < 0$ via the original equation, and use Vieta’s product to force $z < x$ until $y = 0$.',
     pitfall:
-      'Forgetting to enlarge the domain from $\\mathbb{Z}_{>0}^2$ to $\\mathbb{Z}_{\\ge 0}^2 \\setminus \\{(0, 0)\\}$ (or forgetting to handle $x\' = 0$ separately when staying in $\\mathbb{Z}_{>0}^2$); allowing $0$ turns the stopping condition directly into $y = 0 \\implies k = x^2$.',
+      'Forgetting to enlarge the domain from $\\mathbb{Z}_{>0}^2$ to $\\mathbb{Z}_{\\ge 0}^2 \\setminus \\{(0, 0)\\}$ (or forgetting to handle $z = 0$ separately when staying in $\\mathbb{Z}_{>0}^2$); allowing $0$ turns the stopping condition directly into $y = 0 \\implies k = x^2$.',
     relations: [
       { kind: 'motivates', target: '11/thm-11.11' },
       { kind: 'motivates', target: '11/thm-11.9' },

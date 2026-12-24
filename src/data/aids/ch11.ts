@@ -46,28 +46,28 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/thm-11.1': {
     whyItWorks:
-      'Multiplying by $a$ and adding $bc$ turns a two-variable equation $axy + bx + cy = d$ into the factored product $(ax + c)(ay + b) = ad + bc$, where only finitely many divisor pairs can equal the constant on the right.',
+      'Factoring $x^2 - y^2 = (x - y)(x + y) = uv$ forces $u$ and $v$ to share the same parity (since $u + v = 2x$). Their product is therefore either odd or a multiple of $4$, never $2 \\pmod{4}$, and requiring positive integers $a > b \\ge 1$ further excludes $1$ and $4$ because $v \\ge u + 2$ forces $uv \\ge 3$ (odd) or $uv \\ge 8$ (even).',
     toyExample: {
-      title: 'Simon’s Trick on 1/x + 1/y = 1/4',
-      setup: 'Clear denominators to $xy - 4x - 4y = 0$, then add $(-4)(-4) = 16$:',
-      math: ['(x - 4)(y - 4) = 16 \\implies (x - 4, y - 4) \\in \\{(1, 16), (2, 8), (4, 4), (8, 2), (16, 1)\\}'],
-      result: 'This produces all $\\tau(16) = 5$ positive ordered pairs $(5, 20), (6, 12), (8, 8), (12, 6), (20, 5)$.',
+      title: 'Testing n = 4, 6, 7, 8 Over ℤ vs. Positive Integers ℤ>0',
+      setup: 'Check which integers can be written as $x^2 - y^2$ over $\\mathbb{Z}$ versus $a^2 - b^2$ with $a, b \\in \\mathbb{Z}_{>0}$:',
+      math: ['7 = 4^2 - 3^2,\\; 8 = 3^2 - 1^2 \\; (\\text{both in } \\mathbb{Z}_{>0}); \\qquad 4 = 2^2 - 0^2 \\; (\\mathbb{Z} \\text{ only}); \\qquad 6 \\equiv 2 \\pmod{4} \\; (\\text{impossible})'],
+      result: 'Over $\\mathbb{Z}$, only $n \\equiv 2 \\pmod{4}$ fails; over $\\mathbb{Z}_{>0}$, both $1$ and $4$ also drop out because their only representations use $0^2$.',
     },
     quickCheck: {
-      question: 'What constant must you add to both sides of $xy + 5x - 3y = 10$ to factor the left-hand side?',
-      options: ['$15$', '$-15$', '$8$'],
+      question: 'Which positive integer cannot be written as $a^2 - b^2$ with positive integers $a, b \\in \\mathbb{Z}_{>0}$?',
+      options: ['$9$', '$4$', '$12$'],
       answerIndex: 1,
-      explanation: '$(x - 3)(y + 5) = xy + 5x - 3y - 15$, so adding $-15$ yields $(x - 3)(y + 5) = -5$.',
+      explanation: '$9 = 5^2 - 4^2$ and $12 = 4^2 - 2^2$ work with positive integers, whereas $4 = 2^2 - 0^2$ has no representation with $a > b \\ge 1$ because any two distinct even factors satisfy $uv \\ge 2 \\cdot 4 = 8$.',
     },
   },
   '11/thm-11.7': {
     whyItWorks:
       'Rewriting $x^2 = (z - y)(z + y)$ makes $(z - y)/2$ and $(z + y)/2$ coprime positive integers whose product is the square $(x/2)^2$. Lemma 11.6 then forces them to be squares $t^2$ and $s^2$, recovering every primitive triple.',
     toyExample: {
-      title: 'Generating Primitive Pythagorean Triples from (m, n)',
-      setup: 'Substitute coprime opposite-parity pairs $(m, n)$ into $(m^2 - n^2,\\; 2mn,\\; m^2 + n^2)$:',
-      math: ['(m, n) = (2, 1) \\to (3, 4, 5), \\qquad (3, 2) \\to (5, 12, 13), \\qquad (4, 1) \\to (15, 8, 17)'],
-      result: 'If $m, n$ are both odd (such as $(3, 1) \\to (8, 6, 10)$), all three entries share the factor $2$ and the triple is not primitive.',
+      title: 'Generating Primitive Pythagorean Triples from (s, t)',
+      setup: 'Substitute coprime opposite-parity pairs $s > t \\ge 1$ into $(2st,\\; s^2 - t^2,\\; s^2 + t^2)$:',
+      math: ['(s, t) = (2, 1) \\to (4, 3, 5), \\qquad (3, 2) \\to (12, 5, 13), \\qquad (4, 1) \\to (8, 15, 17)'],
+      result: 'If $s, t$ are both odd (such as $(3, 1) \\to (6, 8, 10)$), all three entries share the factor $2$ and the triple is not primitive.',
     },
     quickCheck: {
       question: 'In a primitive Pythagorean triple $x^2 + y^2 = z^2$, what is the parity of the legs $x$ and $y$?',
@@ -82,11 +82,11 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/thm-11.9': {
     whyItWorks:
-      'Parametrizing the outer Pythagorean equation $(x^2)^2 + (y^2)^2 = z^2$ turns the legs into $x^2 = s^2 - t^2$ and $y^2 = 2st$, producing a nested Pythagorean triple whose legs give a strictly smaller solution $(x_1, y_1, z_1)$ with $z_1 < z$, contradicting well-ordering of positive integers.',
+      'Parametrizing the outer Pythagorean equation $(x_0^2)^2 + (y_0^2)^2 = z_0^2$ (with $x_0$ even) turns the legs into $x_0^2 = 2st$ and $y_0^2 = s^2 - t^2$, producing a nested primitive triple $(t, y_0, s)$ whose parametrization yields a strictly smaller positive solution $(x_1, y_1, z_1)$ with $1 \\le z_1 < z_0$, contradicting well-ordering of positive integers.',
     toyExample: {
       title: 'Why Fermat Proved x⁴ + y⁴ = z² Instead of x⁴ + y⁴ = z⁴',
       setup: 'Strengthening the right-hand side from $z^4$ to $z^2$ lets the descent close cleanly:',
-      math: ['x^4 + y^4 = z^2 \\implies x^2 = u^2 - v^2,\\; y^2 = 2uv,\\; z = u^2 + v^2 \\implies \\text{new smaller } (x_1, y_1, z_1) \\text{ with } z_1 < z'],
+      math: ['x_0^4 + y_0^4 = z_0^2 \\implies x_0^2 = 2st,\\; y_0^2 = s^2 - t^2,\\; z_0 = s^2 + t^2 \\implies \\text{new smaller } (x_1, y_1, z_1) \\text{ with } z_1 < z_0'],
       result: 'Proving the stronger statement $x^4 + y^4 = z^2$ lets the same equation reappear at the bottom of the descent.',
     },
     quickCheck: {

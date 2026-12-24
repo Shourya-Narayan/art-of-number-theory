@@ -12,7 +12,7 @@ export const CH10_BRIDGES: ProofItemData[] = [
     priority: 'essential',
     source: 'Foundation Bridge · Before Def 10.1 & Thm 10.4',
     statement:
-      'Over $\\mathbb{R}$, a polynomial can interpolate any finite set of points $(a_i, y_i)$. Over $\\mathbb{Z}[X]$, integer values are tightly constrained by **$(a - b) \\mid (P(a) - P(b))$** for all integers $a, b$, which is the starting point for most Olympiad polynomial problems.',
+      'Over $\\mathbb{R}$, a polynomial can interpolate any finite set of points $(a_i, y_i)$ with distinct $a_i$. Over $\\mathbb{Z}[X]$, integer values are tightly constrained by **$(a - b) \\mid (P(a) - P(b))$** for all integers $a, b$, which is the starting point for most Olympiad polynomial problems.',
     keyIdea:
       'When a problem gives values of $P \\in \\mathbb{Z}[X]$ at specific integers (such as $P(1) = 5$ and $P(4) = 9$), test $(a - b) \\mid (P(a) - P(b))$ right away; pairwise differences often rule out existence or restrict $P(x)$ to a small finite set.',
     whyItWorks:
@@ -29,9 +29,9 @@ export const CH10_BRIDGES: ProofItemData[] = [
         chips: [{ text: '$3 \\nmid 4$ rules out every degree', tone: 'blue', tag: 'b100-imp' }],
       },
       {
-        label: '2. Factoring off repeated values: P(X) = (X − r₁)⋯(X − rₖ)Q(X) + c',
+        label: '2. Factoring off repeated values: P(X) = (X − a₁)⋯(X − aₖ)Q(X) + c',
         math: [
-          'P(a_1) = P(a_2) = \\dots = P(a_k) = c \\implies P(X) - c = (X - a_1)(X - a_2)\\cdots(X - a_k)Q(X)',
+          'P(a_1) = P(a_2) = \\dots = P(a_k) = c \\implies P(X) - c = (X - a_1)(X - a_2)\\cdots(X - a_k)Q(X) \\quad \\bigl(Q \\in \\mathbb{Z}[X]\\bigr)',
         ],
         note: 'When $P$ takes the same value $c$ at $k$ distinct integers $a_1, \\dots, a_k$, subtracting $c$ makes each $a_i$ a root of $P(X) - c$ in $\\mathbb{Z}[X]$. Evaluating at another integer $n$ then expresses $P(n) - c$ as a multiple of $k$ distinct nonzero integers $(n - a_i)$.',
         isKeyManipulation: true,
@@ -83,7 +83,7 @@ export const CH10_BRIDGES: ProofItemData[] = [
     keyIdea:
       'Switch freely between the expanded form $a_n X^n + \\dots + a_0$ and the factored form $a_n(X - r_1)\\cdots(X - r_n)$; evaluating both at $X = 0, 1, -1$ turns symmetric root expressions into divisibility constraints.',
     whyItWorks:
-      'Comparing coefficients of $a_n(X - r_1)\\cdots(X - r_n)$ expresses elementary symmetric sums of the roots in terms of $a_k/a_n$, while substituting $X = \\pm 1$ directly produces $\\prod(1 \\mp r_i) = \\pm P(\\pm 1)/a_n$ without computing individual roots.',
+      'Comparing coefficients of $a_n(X - r_1)\\cdots(X - r_n)$ expresses elementary symmetric sums of the roots in terms of $a_k/a_n$, while substituting $X = 1$ and $X = -1$ directly produces $\\prod(1 - r_i) = P(1)/a_n$ and $\\prod(1 + r_i) = (-1)^n P(-1)/a_n$ without computing individual roots.',
     steps: [
       {
         label: '1. Vieta’s formulas for sum and product of roots',

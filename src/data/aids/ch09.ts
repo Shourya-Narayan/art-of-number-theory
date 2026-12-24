@@ -207,7 +207,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       result: 'Every prime dividing $\\Phi_n(a)$ either divides $n$ or satisfies $q \\equiv 1 \\pmod{n}$, giving a direct route to primes in the progression $1 \\pmod{n}$.',
     },
     quickCheck: {
-      question: 'Every prime divisor $q$ of $a^p - 1$ ($p$ prime, $p \\nmid a - 1$, $q \\nmid a - 1$) satisfies:',
+      question: 'Every prime divisor $q$ of $\\Phi_p(a) = \\frac{a^p - 1}{a - 1}$ ($p$ prime, $a \\in \\mathbb{Z} \\setminus \\{1\\}$) satisfies:',
       options: [
         '$q \\equiv 1 \\pmod{p}$',
         '$q = p$',
@@ -287,7 +287,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/def-9.10': {
     whyItWorks:
-      'Choosing a primitive root $g$ turns $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ into addition modulo $p - 1$, converting the power congruence $x^k \\equiv a \\pmod{p}$ into the linear congruence $k \\operatorname{ind}_g(x) \\equiv \\operatorname{ind}_g(a) \\pmod{p - 1}$.',
+      'Choosing a primitive root $g$ modulo $n \\in \\{2, 4, p^k, 2p^k\\}$ turns $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ into addition modulo $\\varphi(n)$, converting multiplication into index addition and power congruences $x^k \\equiv a \\pmod{n}$ into linear congruences $k\\operatorname{ind}_g(x) \\equiv \\operatorname{ind}_g(a) \\pmod{\\varphi(n)}$.',
     toyExample: {
       title: 'Count Solutions of x⁴ ≡ 3 (mod 13) Using Index Table',
       setup: 'Since $\\varphi(13) = 12$ and $g = 2$ gives $2^4 \\equiv 3 \\pmod{13}$, we have $\\operatorname{ind}_2(3) = 4$:',

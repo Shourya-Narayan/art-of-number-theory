@@ -23,7 +23,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     targetId: 'thm-1.13',
     signal: '$ax + by = c$, two-coin weights, or lattice reachability',
     firstStrike:
-      'Divide by $d = \\gcd(a, b)$; check $d \\mid c$ and apply Two-Coin Frobenius $a\'b\' - a\' - b\'$ to the reduced coprime pair $(a\', b\') = (a/d, b/d)$ (Theorem 1.13).',
+      'Divide by $d = \\gcd(a, b)$; check $d \\mid c$ and apply Two-Coin Frobenius $AB - A - B$ to the reduced coprime pair $(A, B) = (a/d, b/d)$ (Theorem 1.13).',
     secondStrike:
       'Check $x, y \\ge 0$ vs. $x, y \\ge 1$; verify boundary $t$-values directly.',
     refs: [

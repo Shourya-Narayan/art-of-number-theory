@@ -116,7 +116,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         formula:
           '$ax + by = c$ solvable over $\\mathbb{Z}^2 \\iff d = \\gcd(a, b) \\mid c$; $x = x_0 + \\frac{b}{d}t$, $y = y_0 - \\frac{a}{d}t$ ($t \\in \\mathbb{Z}$).',
         traps:
-          'Divide by $d$ first to get $(a\', b\', c\') = (a/d, b/d, c/d)$. The lattice step is $(b\', -a\')$. For $a,b>0, c\\ge 0$, the count in $\\mathbb{Z}_{\\ge 0}^2$ is $\\lfloor c\'/(a\'b\') \\rfloor + 0$ or $1$ ($= \\lfloor dc/(ab) \\rfloor + 0$ or $1$); check the endpoints directly.',
+          'Divide by $d$ first to get $(A, B, C) = (a/d, b/d, c/d)$. The lattice step is $(B, -A)$. For $a,b>0, c\\ge 0$, the count in $\\mathbb{Z}_{\\ge 0}^2$ is $\\lfloor C/(AB) \\rfloor + 0$ or $1$ ($= \\lfloor dc/(ab) \\rfloor + 0$ or $1$); check the endpoints directly.',
       },
       {
         concept: 'Two-Coin Frobenius',
@@ -179,7 +179,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         formula:
           '$\\sqrt[k]{n} \\in \\mathbb{Q} \\iff n = m^k$ ($n \\in \\mathbb{Z}_{\\ge 0}, k \\ge 2$); $\\log_a b \\in \\mathbb{Q} \\iff a^r = b^s$ ($a, b \\in \\mathbb{Z}_{\\ge 2};\\; r, s \\in \\mathbb{Z}_{>0}$).',
         traps:
-          'If $a, b$ carry distinct prime factors (e.g. $12, 18$), $\\ln 12 / \\ln 18 \\notin \\mathbb{Q}$ directly by FTA.',
+          'Irrational whenever prime supports differ (e.g. $6, 15$) or exponent vectors are non-proportional (e.g. $12 = 2^2\\cdot 3$ and $18 = 2\\cdot 3^2$, so $\\ln 12 / \\ln 18 \\notin \\mathbb{Q}$).',
       },
       {
         concept: 'SFFT',
@@ -206,7 +206,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         formula:
           'For $\\gcd(a, d) = 1$, $a + kd$ hits infinitely many primes; no non-constant $P \\in \\mathbb{Z}[X]$ produces only primes for all $n \\ge m$.',
         traps:
-          'Always verify $\\gcd(a, d) = 1$ before quoting Dirichlet; for non-primality, $p = |P(n_0)|$ divides $P(n_0 + kp)$ for all $k$.',
+          'Always verify $\\gcd(a, d) = 1$ before quoting Dirichlet; for non-primality, pick $n_0 \\ge m$ with $|P(n_0)| \\ge 2$ and any prime $p \\mid P(n_0)$, which divides $P(n_0 + kp)$ for all $k$.',
       },
     ],
   },

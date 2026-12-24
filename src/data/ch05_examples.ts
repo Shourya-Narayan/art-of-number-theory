@@ -50,6 +50,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a polynomial $n^k - n$ must be divisible by a square-free product $p_1 \\cdots p_r$, verify $(p_i - 1) \\mid (k - 1)$ at each prime $p_i$ (using $n^{p_i} \\equiv n \\pmod{p_i}$) and merge via CRT.',
+    pitfall:
+      'Use the unrestricted form $n^p \\equiv n \\pmod{p}$ rather than $n^{p-1} \\equiv 1 \\pmod{p}$, which fails when $p \\mid n$. Also note that the divisibility test $(p - 1) \\mid (k - 1)$ applies only to square-free moduli: $4 \\nmid (2^7 - 2) = 126$ even though $2 \\mid (n^7 - n)$.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
       { kind: 'requires', target: '5/thm-5.1' },
@@ -99,6 +101,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'On power-tower congruences $a^{b^c} \\bmod n$, test small divisors of $\\varphi(n)$ before running a full Euler cascade: finding $7^4 \\equiv 1 \\pmod{100}$ shortens the reduction to a single step modulo $4$.',
+    pitfall:
+      'Two standard errors derail power-tower problems: exponents reduce modulo $\\varphi(n)$ (or the multiplicative order $\\operatorname{ord}_n(a)$), not modulo $n$, and exponentiation associates from the top down, so $7^{7^7}$ means $7^{(7^7)}$, not $(7^7)^7 = 7^{49}$.',
     relations: [
       { kind: 'requires', target: '5/thm-5.10' },
       { kind: 'requires', target: '5/thm-5.8' },
@@ -145,6 +149,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When a product runs over every second residue in $\\{1, \\dots, p - 1\\}$ (odds or evens), rewriting the complementary half via $x \\equiv -(p - x) \\pmod{p}$ turns $(p - 1)!$ into a signed square.',
+    pitfall:
+      'Do not drop the extra factor of $-1$ coming from Wilson’s Theorem $(p - 1)! \\equiv -1 \\pmod{p}$: combining it with $(-1)^{(p-1)/2}$ shifts the exponent to $(p + 1)/2$. A quick check at $p = 5$ catches sign errors immediately ($1^2 \\cdot 3^2 = 9 \\equiv -1 = (-1)^3 \\pmod{5}$).',
     relations: [
       { kind: 'requires', target: '5/thm-5.4' },
     ],
@@ -196,6 +202,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'An expression of the form $A + B$ with $m \\mid A$ and $n \\mid B$ ($\\gcd(m, n) = 1$) behaves like an orthogonal CRT projection: modulo $m$ only $B$ survives, and modulo $n$ only $A$ survives.',
+    pitfall:
+      'The coprimality condition $\\gcd(m, n) = 1$ is used twice: once for Euler’s Theorem modulo $m$ and $n$, and once to merge the two congruences modulo $mn$. For $(m, n) = (2, 4)$, $2^{\\varphi(4)} + 4^{\\varphi(2)} = 4 + 4 = 8 \\equiv 0 \\not\\equiv 1 \\pmod{8}$.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
       { kind: 'requires', target: '5/thm-5.10' },
@@ -265,6 +273,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever $\\gcd(a, n) > 1$, split $n$ into coprime prime powers via CRT or shift the reduced exponent by $+\\varphi(n)$ (Lemma 5.15); for last two digits of even powers, $76$ is idempotent (mod $100$) because $4 \\mid 76$ and $76 \\equiv 1 \\pmod{25}$.',
+    pitfall:
+      'Do not apply Euler’s Theorem directly to $6^k \\bmod 100$: since $\\gcd(6, 100) = 2 > 1$, $6^{40} \\equiv 76 \\not\\equiv 1 \\pmod{100}$. Reducing $6^{2000}$ blindly to $6^{2000 \\bmod 40} = 6^0 = 1$ predicts $01$ instead of the true last two digits $76$.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
       { kind: 'requires', target: '5/lem-5.15' },
@@ -317,6 +327,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In base $p$, a single digit inequality $m_i > n_i$ makes $\\binom{n}{m} \\equiv 0 \\pmod{p}$; for $p = 2$, testing $k = 2^j$ detects any $0$-bit of $n$, showing all-odd Pascal rows occur precisely at $n = 2^m - 1$.',
+    pitfall:
+      'Lucas’s Theorem requires a prime modulus $p$: it fails modulo prime powers such as $4$ (for example, $\\binom{4}{2} = 6 \\equiv 2 \\pmod{4}$, whereas base-$4$ digits $(10)_4, (02)_4$ would give $\\binom{1}{0}\\binom{0}{2} = 0$). In part (c), also remember the boundary case $n = 0 = 2^0 - 1$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.1' },
       { kind: 'requires', target: '5/thm-5.13' },
@@ -370,6 +382,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an integer $n$ divides $a^n - 1$, passing to the smallest prime divisor $p \\mid n$ guarantees $\\gcd(n, p - 1) = 1$, which combines with Fermat’s Little Theorem to force $a \\equiv 1 \\pmod{p}$.',
+    pitfall:
+      'Choosing the smallest prime factor $p$ of $n$ is essential: an arbitrary or largest prime factor can share factors with $p - 1$. For instance, with $n = 21 = 3 \\cdot 7$, choosing $p = 7$ gives $\\gcd(21, 6) = 3 > 1$, and indeed $7$ does divide $2^{21} - 1$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.7' },
       { kind: 'requires', target: '5/thm-5.1' },

@@ -142,24 +142,24 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         label: '2. Bounding the minimal remainder',
         math: [
           'r = \\min S = a - bq \\ge 0',
-          '\\text{If } r \\ge |b|,\\text{ then } r\' = r - |b| = a - b(q \\pm 1) \\in S \\text{ with } 0 \\le r\' < r',
+          '\\text{If } r \\ge |b|,\\text{ then } s = r - |b| = a - b(q \\pm 1) \\in S \\text{ with } 0 \\le s < r',
         ],
-        note: 'Let $r = \\min S = a - bq \\ge 0$. If $r \\ge |b|$, then subtracting $|b|$ (by shifting $q$ by $\\pm 1$) produces $r\' = r - |b| \\in S$ with $0 \\le r\' < r$, contradicting the minimality of $r$. Hence $0 \\le r < |b|$.',
+        note: 'Let $r = \\min S = a - bq \\ge 0$. If $r \\ge |b|$, then subtracting $|b|$ (by shifting $q$ by $\\operatorname{sgn}(b) = \\pm 1$) produces $s = r - |b| \\in S$ with $0 \\le s < r$, contradicting the minimality of $r$. Hence $0 \\le r < |b|$.',
         isKeyManipulation: true,
         tag: 'min-rem',
         chips: [{ text: '$0 \\le r < |b|$', tone: 'gold', tag: 'min-rem' }],
       },
       {
-        label: '3. Uniqueness and residue classes',
+        label: '3. Uniqueness and the floor formula for b > 0',
         math: [
           'bq_1 + r_1 = bq_2 + r_2 \\implies |b|\\cdot|q_1 - q_2| = |r_2 - r_1| < |b| \\implies q_1 = q_2,\\; r_1 = r_2',
-          '(2k+1)^2 = 4k(k+1) + 1 = 8m + 1',
+          'b > 0:\\quad 0 \\le a - bq < b \\iff q \\le \\frac{a}{b} < q + 1 \\iff q = \\left\\lfloor \\frac{a}{b} \\right\\rfloor,\\; r = a - b\\left\\lfloor \\frac{a}{b} \\right\\rfloor',
         ],
-        note: 'If $bq_1 + r_1 = bq_2 + r_2$ with $0 \\le r_1, r_2 < |b|$, then $|b|\\cdot|q_1 - q_2| = |r_2 - r_1| < |b|$, which forces $q_1 = q_2$ and $r_1 = r_2$. As a quick consequence, writing any odd integer as $2k + 1$ shows its square is $8m + 1$.',
+        note: 'If $bq_1 + r_1 = bq_2 + r_2$ with $0 \\le r_1, r_2 < |b|$, then $|b|\\cdot|q_1 - q_2| = |r_2 - r_1| < |b|$, forcing $|q_1 - q_2| = 0$, so $q_1 = q_2$ and $r_1 = r_2$. When $b > 0$, dividing $0 \\le a - bq < b$ by $b$ yields $q \\le a/b < q + 1$, which uniquely characterizes $q = \\lfloor a/b \\rfloor$ and $r = a - b\\lfloor a/b \\rfloor$.',
         tag: 'unique',
         chips: [
           { text: '$|b||q_1-q_2| < |b|$', tone: 'green', tag: 'unique' },
-          { text: '$(2k+1)^2 = 8m+1$', tone: 'violet', tag: 'unique' },
+          { text: '$q = \\lfloor a/b \\rfloor$', tone: 'violet', tag: 'unique' },
         ],
       },
     ],
@@ -612,9 +612,9 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Scaling law via Bézout minima',
         math: [
-          '\\gcd(ka, kb) = \\min\\{(ka)x + (kb)y > 0\\} = |k|\\cdot\\min\\{ax\' + by\' > 0\\} = |k|\\gcd(a,b)',
+          '\\gcd(ka, kb) = \\min\\{(ka)x + (kb)y > 0\\} = |k|\\cdot\\min\\{au + bv > 0\\} = |k|\\gcd(a,b)',
         ],
-        note: 'Setting $(x\', y\') = (\\operatorname{sgn}(k)x, \\operatorname{sgn}(k)y)$ accounts for negative $k$ and bijects $\\mathbb{Z}^2$. Factoring $|k|$ out of every positive combination $(ka)x + (kb)y$ scales the minimum by $|k|$, yielding $\\gcd(ka, kb) = |k|\\gcd(a, b)$.',
+        note: 'Setting $(u, v) = (\\operatorname{sgn}(k)x, \\operatorname{sgn}(k)y)$ accounts for negative $k$ and bijects $\\mathbb{Z}^2$. Factoring $|k|$ out of every positive combination $(ka)x + (kb)y$ scales the minimum by $|k|$, yielding $\\gcd(ka, kb) = |k|\\gcd(a, b)$.',
         tag: 'scale-law',
         chips: [{ text: '$\\gcd(ka,kb) = |k|\\gcd(a,b)$', tone: 'blue', tag: 'scale-law' }],
       },
@@ -696,9 +696,9 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     page: 17,
     bookFigure: 'Fig 1.2 · Lattice Line 3x + 5y = 43',
     statement:
-      'Let $a, b, c \\in \\mathbb{Z}$ with $a, b$ not both zero and $d = \\gcd(a, b)$. (a) $ax + by = c$ has integer solutions iff $d \\mid c$. (b) Given one particular solution $(x_0, y_0)$, all integer solutions are $(x, y) = (x_0 + \\frac{b}{d}t,\\, y_0 - \\frac{a}{d}t)$ for $t \\in \\mathbb{Z}$. (c) If $a, b > 0$, $d \\mid c$, and $c \\ge 0$ with $a\'=a/d, b\'=b/d, c\'=c/d$, the number of nonnegative integer solutions satisfies $N_{\\ge 0}(a,b;c) \\in \\{\\lfloor c\'/(a\'b\') \\rfloor,\\; \\lfloor c\'/(a\'b\') \\rfloor + 1\\}$.',
+      'Let $a, b, c \\in \\mathbb{Z}$ with $a, b$ not both zero and $d = \\gcd(a, b)$. (a) $ax + by = c$ has integer solutions iff $d \\mid c$. (b) Given one particular solution $(x_0, y_0)$, all integer solutions are $(x, y) = (x_0 + \\frac{b}{d}t,\\, y_0 - \\frac{a}{d}t)$ for $t \\in \\mathbb{Z}$. (c) If $a, b > 0$, $d \\mid c$, and $c \\ge 0$ with reduced coefficients $A = a/d,\\; B = b/d,\\; C = c/d$, the number of nonnegative integer solutions satisfies $N_{\\ge 0}(a,b;c) \\in \\{\\lfloor C/(AB) \\rfloor,\\; \\lfloor C/(AB) \\rfloor + 1\\}$.',
     keyIdea:
-      'Subtract a particular solution $ax_0 + by_0 = c$ from $ax + by = c$, divide through by $d = \\gcd(a, b)$ so that $(a\', b\')$ are coprime, and apply Euclid’s Lemma to parametrize all integer solutions.',
+      'Subtract a particular solution $ax_0 + by_0 = c$ from $ax + by = c$, divide through by $d = \\gcd(a, b)$ so the reduced coefficients $(A, B)$ are coprime, and apply Euclid’s Lemma to parametrize all integer solutions.',
     steps: [
       {
         label: '1. Solvability criterion',
@@ -710,11 +710,11 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Parametrizing all integer solutions',
         math: [
-          'a(x - x_0) = -b(y - y_0) \\xrightarrow{\\div d} a\'(x - x_0) = -b\'(y - y_0),\\quad \\gcd(a\', b\') = 1',
-          'x = x_0 + b\'t, \\qquad y = y_0 - a\'t \\qquad (t \\in \\mathbb{Z})',
-          'a(x_0 + b\'t) + b(y_0 - a\'t) = (ax_0 + by_0) + (ab\' - ba\')t = c',
+          'a(x - x_0) = -b(y - y_0) \\xrightarrow{\\div d} A(x - x_0) = -B(y - y_0),\\quad \\gcd(A, B) = 1',
+          'x = x_0 + Bt, \\qquad y = y_0 - At \\qquad (t \\in \\mathbb{Z})',
+          'a(x_0 + Bt) + b(y_0 - At) = (ax_0 + by_0) + (aB - bA)t = c',
         ],
-        note: 'If $b = 0$ (so $a\' = \\pm 1, b\' = 0$), then $x = x_0$ and $y = y_0 - a\'t$ ranges over $\\mathbb{Z}$ (symmetrically for $a = 0$). When $a, b \\neq 0$, Euclid’s Lemma yields $b\' \\mid (x - x_0)$, giving $x = x_0 + b\'t$ and $y = y_0 - a\'t$, and direct substitution confirms $ax + by = c$.',
+        note: 'Set $A = a/d$ and $B = b/d$, so $\\gcd(A, B) = 1$. If $b = 0$ (so $A = \\pm 1, B = 0$), then $x = x_0$ and $y = y_0 - At$ ranges over $\\mathbb{Z}$ (symmetrically for $a = 0$). When $a, b \\neq 0$, Euclid’s Lemma yields $B \\mid (x - x_0)$, giving $x = x_0 + Bt$ and $y = y_0 - At$, and direct substitution confirms $ax + by = c$.',
         isKeyManipulation: true,
         tag: 'dio-param',
         chips: [{ text: '$x = x_0 + \\frac{b}{d}t,\\; y = y_0 - \\frac{a}{d}t$', tone: 'gold', tag: 'dio-param' }],
@@ -722,29 +722,29 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Restricting to the nonnegative quadrant',
         math: [
-          'x \\ge 0 \\;\\land\\; y \\ge 0 \\iff -\\frac{x_0}{b\'} \\le t \\le \\frac{y_0}{a\'}',
+          'x \\ge 0 \\;\\land\\; y \\ge 0 \\iff -\\frac{x_0}{B} \\le t \\le \\frac{y_0}{A}',
           '3x + 5y = 43:\\quad (x_0, y_0) = (1, 8) \\implies -\\frac{1}{5} \\le t \\le \\frac{8}{3} \\implies t \\in \\{0, 1, 2\\}',
         ],
-        note: 'Requiring $x = x_0 + b\'t \\ge 0$ and $y = y_0 - a\'t \\ge 0$ restricts $t$ to the closed interval $[-x_0/b\', y_0/a\']$. For $3x + 5y = 43$ with $(x_0, y_0) = (1, 8)$, this gives $t \\in \\{0, 1, 2\\}$, yielding $(1, 8), (6, 5), (11, 2)$.',
+        note: 'Requiring $x = x_0 + Bt \\ge 0$ and $y = y_0 - At \\ge 0$ restricts $t$ to the closed interval $[-x_0/B, y_0/A]$. For $3x + 5y = 43$ with $(x_0, y_0) = (1, 8)$, this gives $t \\in \\{0, 1, 2\\}$, yielding $(1, 8), (6, 5), (11, 2)$.',
         tag: 'dio-quad',
         chips: [{ text: '$3x+5y=43 \\to t \\in \\{0,1,2\\}$', tone: 'green', tag: 'dio-quad' }],
       },
       {
         label: '4. Interval length and solution count',
         math: [
-          'L = \\frac{y_0}{a\'} + \\frac{x_0}{b\'} = \\frac{a\'x_0 + b\'y_0}{a\'b\'} = \\frac{c\'}{a\'b\'}',
+          'L = \\frac{y_0}{A} + \\frac{x_0}{B} = \\frac{Ax_0 + By_0}{AB} = \\frac{C}{AB}',
           'N_{\\ge 0}(a, b; c) \\in \\{\\lfloor L \\rfloor,\\; \\lfloor L \\rfloor + 1\\} \\quad (L = 43/15 \\approx 2.87 \\Rightarrow 3\\text{ solns})',
         ],
-        note: 'Since $a\'x_0 + b\'y_0 = c\'$, the interval width simplifies to $L = c\'/(a\'b\')$, independent of the choice of $(x_0, y_0)$. Any closed interval of length $L$ contains either $\\lfloor L \\rfloor$ or $\\lfloor L \\rfloor + 1$ integers.',
+        note: 'Since $Ax_0 + By_0 = C$, the interval width simplifies to $L = C/(AB)$, independent of the choice of $(x_0, y_0)$. Any closed interval of length $L$ contains either $\\lfloor L \\rfloor$ or $\\lfloor L \\rfloor + 1$ integers.',
         isKeyManipulation: true,
         tag: 'dio-count',
-        chips: [{ text: 'Length $= c\'/(a\'b\')$', tone: 'violet', tag: 'dio-count' }],
+        chips: [{ text: 'Length $= C/(AB)$', tone: 'violet', tag: 'dio-count' }],
       },
     ],
     takeaway:
-      'Integer solutions to $ax + by = c$ move along the line by the primitive step vector $(b/d, -a/d)$, and when $a, b > 0$ and $c \\ge 0$, the nonnegative solution count is always $\\lfloor c\'/(a\'b\') \\rfloor$ or $\\lfloor c\'/(a\'b\') \\rfloor + 1$.',
+      'Integer solutions to $ax + by = c$ move along the line by the primitive step vector $(b/d, -a/d)$, and when $a, b > 0$ and $c \\ge 0$, the nonnegative solution count is always $\\lfloor C/(AB) \\rfloor$ or $\\lfloor C/(AB) \\rfloor + 1$.',
     pitfall:
-      'The interval-length count requires $c \\ge 0$: when $a, b > 0$ and $c < 0$, there are $0$ nonnegative solutions even though $\\lfloor c\'/(a\'b\') \\rfloor < 0$.',
+      'The interval-length count requires $c \\ge 0$: when $a, b > 0$ and $c < 0$, there are $0$ nonnegative solutions even though $\\lfloor C/(AB) \\rfloor < 0$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.7' },
       { kind: 'requires', target: '1/thm-1.10' },
@@ -772,8 +772,11 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Choosing a canonical representative',
-        math: ['n = ax + by \\quad \\text{with unique } x \\in \\{0, 1, \\dots, b - 1\\},\\; y \\in \\mathbb{Z}'],
-        note: 'By Thm 1.12, shifting $(x, y) \\mapsto (x + bt, y - at)$ selects a unique integer solution with $0 \\le x \\le b - 1$, which maximizes $y$ among all solutions with $x \\ge 0$. Hence $n$ is representable if and only if this canonical $y$ is nonnegative.',
+        math: [
+          'x_0 = bq + r \\;\\;(0 \\le r \\le b - 1) \\implies n = a(bq + r) + by_0 = ar + b(y_0 + aq)',
+          '(x, y) := (r,\\; y_0 + aq) \\implies \\text{all solutions are } (x + bt,\\; y - at),\\; t \\in \\mathbb{Z}',
+        ],
+        note: 'Since $\\gcd(a, b) = 1$, Thm 1.12 gives an integer solution $(x_0, y_0)$ to $ax + by = n$. Dividing $x_0$ by $b$ via the Division Algorithm (Thm 1.3) gives $x_0 = bq + r$ with $0 \\le r \\le b - 1$, so $(x, y) = (r, y_0 + aq)$ is a solution in the strip $0 \\le x \\le b - 1$. By Thm 1.12, every integer solution has the form $(x + bt, y - at)$ for $t \\in \\mathbb{Z}$. Taking $t \\le -1$ forces $x + bt \\le -1 < 0$, while taking $t \\ge 1$ gives $x + bt \\ge b$ and lowers the second coordinate to $y - at < y$. Thus $(x, y)$ is the unique solution with $0 \\le x \\le b - 1$ and maximizes the second coordinate among all solutions with nonnegative first coordinate, so $n$ is representable if and only if $y \\ge 0$.',
         isKeyManipulation: true,
         tag: 'frob-strip',
         chips: [{ text: '$0 \\le x \\le b-1 \\Rightarrow y \\ge 0$', tone: 'blue', tag: 'frob-strip' }],
@@ -792,10 +795,10 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Pairing n with g - n',
         math: [
-          'g - n = (ab - a - b) - (ax + by) = a\\underbrace{(b - 1 - x)}_{\\in [0, b-1]} + b\\underbrace{(-1 - y)}_{y\'}',
-          'y \\ge 0 \\iff y\' = -1 - y \\le -1 < 0',
+          'g - n = (ab - a - b) - (ax + by) = a\\underbrace{(b - 1 - x)}_{\\in [0, b-1]} + b(-1 - y)',
+          'y \\ge 0 \\iff -1 - y \\le -1 < 0',
         ],
-        note: 'Since $0 \\le x \\le b - 1$ implies $0 \\le b - 1 - x \\le b - 1$, the canonical representative of $g - n$ has $y$-coordinate $y\' = -1 - y$. Because $y \\ge 0$ iff $y\' \\le -1$, exactly one of $n$ and $g - n$ is representable.',
+        note: 'Since $0 \\le x \\le b - 1$ implies $0 \\le b - 1 - x \\le b - 1$, the canonical representative of $g - n$ is $(b - 1 - x,\\; -1 - y)$. Because $y \\ge 0$ holds if and only if $-1 - y \\le -1 < 0$, exactly one of $n$ and $g - n$ is representable.',
         isKeyManipulation: true,
         tag: 'frob-sym',
         chips: [{ text: '$n \\leftrightarrow g - n$', tone: 'violet', tag: 'frob-sym' }],
@@ -809,6 +812,47 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         note: 'The involution $n \\leftrightarrow g - n$ pairs the $g + 1 = (a - 1)(b - 1)$ integers in $[0, g]$ so that each pair contains one representable and one non-representable integer. Thus exactly $\\frac{1}{2}(a - 1)(b - 1)$ values fail; for $(4, 7)$, $g = 17$ with $9$ gaps.',
         tag: 'frob-count',
         chips: [{ text: '$\\#\\text{gaps} = \\frac{(a-1)(b-1)}{2}$', tone: 'green', tag: 'frob-count' }],
+      },
+    ],
+    altSolutions: [
+      {
+        title: 'Proof 2 · Residue-Lane Counting Modulo b (Fig 1.3 View)',
+        summary:
+          'Partition $\\mathbb{Z}_{\\ge 0}$ into the $b$ residue lanes modulo $b$, locate the smallest representable entry $ra$ in each lane, and count the gaps below it directly.',
+        steps: [
+          {
+            label: '1. Find the least representable entry in each residue class mod b',
+            math: [
+              '\\{0,\\; a,\\; 2a,\\; \\dots,\\; (b - 1)a\\} \\text{ hits every residue class mod } b \\text{ once } (\\gcd(a, b) = 1)',
+              '\\min\\{\\text{representable } n \\equiv ra \\pmod{b}\\} = ra \\qquad (0 \\le r \\le b - 1)',
+            ],
+            note: 'Every representable integer $ax + by$ lies in the same residue class modulo $b$ as $ax$, and adding $b$ corresponds to increasing $y$ by $1$. Because $\\gcd(a, b) = 1$, the multiples $0, a, 2a, \\dots, (b - 1)a$ cover all $b$ residue classes modulo $b$, and each $ra$ is the smallest representable integer in its lane (any $x \\ge b$ gives $ax > ra$).',
+            isKeyManipulation: true,
+            tag: 'frob-alt-lane',
+            chips: [{ text: 'Lane minimum $= ra$', tone: 'blue', tag: 'frob-alt-lane' }],
+          },
+          {
+            label: '2. Read off the largest non-representable integer',
+            math: [
+              '\\max\\{\\text{non-representable in lane } r\\} = ra - b \\qquad (1 \\le r \\le b - 1)',
+              'g(a, b) = \\max_{1 \\le r \\le b - 1} (ra - b) = (b - 1)a - b = ab - a - b',
+            ],
+            note: 'In lane $ra \\bmod b$, every entry $ra + kb$ ($k \\ge 0$) is representable and every nonnegative entry strictly below $ra$ is not. The largest missing entry in lane $r \\ge 1$ is therefore $ra - b$, which achieves its global maximum at $r = b - 1$, yielding $g = ab - a - b$.',
+            isKeyManipulation: true,
+            tag: 'frob-alt-max',
+            chips: [{ text: '$\\max(ra - b) = ab - a - b$', tone: 'gold', tag: 'frob-alt-max' }],
+          },
+          {
+            label: '3. Sum the gaps across all lanes by pairing r with b − r',
+            math: [
+              '\\#\\{\\text{gaps in lane } r\\} = \\left\\lfloor \\frac{ra}{b} \\right\\rfloor, \\qquad \\left\\lfloor \\frac{ra}{b} \\right\\rfloor + \\left\\lfloor \\frac{(b - r)a}{b} \\right\\rfloor = a - 1 \\quad (1 \\le r \\le b - 1)',
+              '\\#\\{\\text{all gaps}\\} = \\sum_{r=1}^{b-1} \\left\\lfloor \\frac{ra}{b} \\right\\rfloor = \\frac{(a - 1)(b - 1)}{2}',
+            ],
+            note: 'The nonnegative integers strictly below $ra$ in lane $r$ are $ra - b, ra - 2b, \\dots$, giving $\\lfloor ra / b \\rfloor$ gaps in lane $r$. Because $\\gcd(a, b) = 1$, $ra/b$ is never an integer for $1 \\le r \\le b - 1$, so pairing term $r$ with $b - r$ sums to $a - 1$ (connecting directly to Chapter 7, Lem 7.6) and yields $\\frac{1}{2}(a - 1)(b - 1)$ total gaps.',
+            tag: 'frob-alt-sum',
+            chips: [{ text: '$\\sum_{r=1}^{b-1} \\lfloor ra/b \\rfloor = \\frac{(a-1)(b-1)}{2}$', tone: 'green', tag: 'frob-alt-sum' }],
+          },
+        ],
       },
     ],
     takeaway:
@@ -920,9 +964,9 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         label: '2. Eliminating coprime factors and multiplicativity (d, b)',
         math: [
           '\\gcd(x, y) = 1 \\implies \\gcd(xz, y) = \\gcd(z, y) \\quad (y, z \\text{ not both } 0)',
-          'd_1 = \\gcd(a, b),\\; a = d_1 a\',\\; b = d_1 b\' \\implies \\gcd(a, bc) = d_1\\gcd(a\', b\'c) = d_1\\gcd(a\', c) = \\gcd(a, b)\\gcd(a, c)',
+          'd_1 = \\gcd(a, b),\\; a = d_1 u,\\; b = d_1 v \\implies \\gcd(a, bc) = d_1\\gcd(u, vc) = d_1\\gcd(u, c) = \\gcd(a, b)\\gcd(a, c)',
         ],
-        note: 'For (d), if $c \\mid xz$ and $c \\mid y$ with $\\gcd(x, y) = 1$, then $\\gcd(c, x) = 1$, so Euclid’s Lemma gives $c \\mid z$, matching the common divisors of $(z, y)$. For (b), set $d_1 = \\gcd(a, b)$; since $\\gcd(b, c) = 1$ implies $\\gcd(d_1, c) = 1$, two uses of (d) give $\\gcd(a, bc) = d_1\\gcd(a\', c) = \\gcd(a, b)\\gcd(a, c)$.',
+        note: 'For (d), if $c \\mid xz$ and $c \\mid y$ with $\\gcd(x, y) = 1$, then $\\gcd(c, x) = 1$, so Euclid’s Lemma gives $c \\mid z$, matching the common divisors of $(z, y)$. For (b), write $a = d_1 u$ and $b = d_1 v$ where $d_1 = \\gcd(a, b)$ and $\\gcd(u, v) = 1$; since $\\gcd(b, c) = 1$ implies $\\gcd(d_1, c) = 1$, two uses of (d) give $\\gcd(a, bc) = d_1\\gcd(u, c) = \\gcd(a, b)\\gcd(a, c)$.',
         isKeyManipulation: true,
         tag: 'cop-elim',
         chips: [{ text: '$\\gcd(xz, y) = \\gcd(z, y)$', tone: 'gold', tag: 'cop-elim' }],
@@ -983,7 +1027,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           '\\gcd(a, b) = 1 \\implies \\gcd(b, a^n - b^n) = \\gcd(b, a^n) = 1 \\xrightarrow{\\text{Lem 1.16(a)}} \\gcd(b^{qn}, a^n - b^n) = 1',
           '\\xrightarrow{\\text{Lem 1.16(d)}} \\gcd(a^m - b^m, a^n - b^n) = \\gcd(a^r - b^r, a^n - b^n)',
         ],
-        note: 'Since $a^n - b^n$ divides $a^{qn} - b^{qn}$, Lemma 1.9 reduces the $\\gcd$ to $\\gcd(b^{qn}(a^r - b^r), a^n - b^n)$. From $\\gcd(a, b) = 1$, we have $\\gcd(b, a^n - b^n) = \\gcd(b, a^n) = 1$, so Lem 1.16(a, d) strips $b^{qn}$ (trivially for $q = 0$) and leaves $\\gcd(a^r - b^r, a^n - b^n)$.',
+        note: 'Since $a^n - b^n$ divides $a^{qn} - b^{qn}$, Lemma 1.9 reduces the $\\gcd$ to $\\gcd(b^{qn}(a^r - b^r), a^n - b^n)$. From $\\gcd(a, b) = 1$, we have $\\gcd(b, a^n - b^n) = \\gcd(b, a^n) = 1$, so Lem 1.16(a, d) strips the coprime factor $b^{qn}$ (when $q = 0$, $b^0 = 1$ drops out immediately) and leaves $\\gcd(a^r - b^r, a^n - b^n)$.',
         isKeyManipulation: true,
         tag: 'exp-strip',
         chips: [{ text: '$(m, n) \\to (n, r)$', tone: 'blue', tag: 'exp-strip' }],
@@ -1068,39 +1112,39 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     priority: 'both',
     page: 25,
     statement:
-      '(a) Linear Determinant Bound: For integers $a, b, c, d$ and any $n \\in \\mathbb{Z}$ with $an+b, cn+d$ not both zero, $\\gcd(an+b,\\, cn+d) \\mid |ad - bc|$. (b) Higher-Degree Elimination: (i) If $P(x) \\in \\mathbb{Z}[x]$ is nonzero of degree $m \\ge 0$ and $a \\neq 0$, then for any $n \\in \\mathbb{Z}$ with $P(n), an+b$ not both zero, $\\gcd(P(n),\\, an+b) \\mid a^m P(-b/a)$; moreover if $\\gcd(a, b) = 1$, strip all prime factors dividing $a$ from the bound. (ii) Degenerate case $R = a^m P(-b/a) = 0$ (with $an + b \\neq 0$): writing $g = \\gcd(a, b)$ and $a\' = a/g, b\' = b/g$, Gauss\'s Lemma gives $(a\'x + b\') \\mid P(x)$ in $\\mathbb{Z}[x]$, so $|a\'n + b\'| \\mid \\gcd(P(n), an + b)$ is unbounded as $|n| \\to \\infty$ (equaling $|an+b|$ when $g = 1$). (iii) General $P, Q \\in \\mathbb{Z}[x]$ coprime in $\\mathbb{Q}[x]$: $\\exists\\, R \\in \\mathbb{Z}_{>0}$ with $\\gcd(P(n), Q(n)) \\mid R$ for all $n \\in \\mathbb{Z}$.',
+      '(a) **Linear Determinant Bound**: For integers $a, b, c, d$ and any $n \\in \\mathbb{Z}$ with $an + b$ and $cn + d$ not both zero, $\\gcd(an + b,\\, cn + d) \\mid |ad - bc|$. (b) **Higher-Degree Elimination**: (i) If $P(x) \\in \\mathbb{Z}[x]$ is nonzero of degree $m \\ge 0$ and $a, b \\in \\mathbb{Z}$ with $a \\neq 0$, then for every $n \\in \\mathbb{Z}$ with $P(n)$ and $an + b$ not both zero, $\\gcd(P(n),\\, an + b) \\mid a^m P(-b/a)$; (ii) when $\\gcd(a, b) = 1$, every prime factor dividing $a$ strips out of this bound, and in the root case $P(-b/a) = 0$ (with $an + b \\neq 0$) we have $(an + b) \\mid P(n)$, so $\\gcd(P(n), an + b) = |an + b|$ is unbounded; (iii) more generally, if $P, Q \\in \\mathbb{Z}[x]$ are coprime in $\\mathbb{Q}[x]$, there exists $R \\in \\mathbb{Z}_{>0}$ such that $\\gcd(P(n), Q(n)) \\mid R$ for all $n \\in \\mathbb{Z}$.',
     keyIdea:
-      'Multiply $P(n)$ by $a^m$ to clear denominators and substitute $an \\equiv -b \\pmod{an + b}$ to eliminate $n$; when $\\gcd(a, b) = 1$, factors of $a$ cannot divide $an + b$ and drop out of the bound.',
+      'Multiply $P(n)$ by $a^m$ to clear denominators and substitute $an = (an + b) - b$ to eliminate $n$; when $\\gcd(a, b) = 1$, factors of $a$ are coprime to $an + b$ and drop out of the bound.',
     steps: [
       {
         label: '1. Linear 2×2 determinant bound (a)',
         math: [
-          'd \\mid (an+b) \\;\\land\\; d \\mid (cn+d_0) \\implies d \\mid \\big(c(an+b) - a(cn+d_0)\\big) = bc - ad_0',
-          '\\therefore\\; \\gcd(an+b,\\; cn+d_0) \\mid |ad_0 - bc|',
+          'g \\mid (an + b) \\;\\land\\; g \\mid (cn + d) \\implies g \\mid \\bigl(c(an + b) - a(cn + d)\\bigr) = bc - ad',
+          '\\therefore\\; \\gcd(an + b,\\; cn + d) \\mid |ad - bc|',
         ],
-        note: 'Cross-multiplying by the leading coefficients $c$ and $a$ cancels the $n$-term in $c(an + b) - a(cn + d_0) = bc - ad_0$, so every common divisor $d$ divides $|ad_0 - bc|$.',
+        note: 'Let $g = \\gcd(an + b, cn + d)$. Cross-multiplying by the leading coefficients $c$ and $a$ cancels the $n$-term in $c(an + b) - a(cn + d) = bc - ad$, so by Theorem 1.5(g) we obtain $g \\mid |ad - bc|$.',
         isKeyManipulation: true,
         tag: 'poly-det',
         chips: [{ text: '$\\gcd(an+b, cn+d) \\mid |ad-bc|$', tone: 'blue', tag: 'poly-det' }],
       },
       {
-        label: '2. Scaling and substitution for polynomials (b)(i)',
+        label: '2. Scaling and eliminating n for polynomials (b)(i)–(ii)',
         math: [
-          'an \\equiv -b \\pmod{an+b} \\implies a^m P(n) = \\sum_{k=0}^m c_k a^{m-k}(an)^k \\equiv \\sum_{k=0}^m c_k a^{m-k}(-b)^k = a^m P\\!\\left(-\\frac{b}{a}\\right)',
-          '\\gcd(a, b) = 1 \\implies \\gcd(a, an+b) = 1 \\implies \\gcd(P(n), an+b) = \\gcd\\!\\left(a^m P(-b/a),\\; an+b\\right)',
+          'a^m P(n) - a^m P\\!\\left(-\\frac{b}{a}\\right) = \\sum_{k=1}^m c_k a^{m-k}\\bigl((an)^k - (-b)^k\\bigr) \\quad \\text{is divisible by } an + b',
+          '\\gcd(a, b) = 1 \\implies \\gcd(a, an + b) = 1 \\implies \\gcd(P(n), an + b) = \\gcd\\!\\left(a^m P(-b/a),\\; an + b\\right)',
         ],
-        note: 'Since $an \\equiv -b \\pmod{an + b}$, multiplying $P(n)$ by $a^m$ yields $a^m P(n) \\equiv a^m P(-b/a) \\pmod{an + b}$. When $\\gcd(a, b) = 1$, we have $\\gcd(a, an + b) = 1$, so Lem 1.16(d) removes all prime factors of $a$ from $R = a^m P(-b/a)$.',
+        note: 'Since $an - (-b) = an + b$ divides $(an)^k - (-b)^k$ for every $k \\ge 1$, the integer $R = a^m P(-b/a)$ satisfies $(an + b) \\mid (a^m P(n) - R)$, so $\\gcd(P(n), an + b) \\mid R$. When $\\gcd(a, b) = 1$, we have $\\gcd(a, an + b) = 1$, so Lemma 1.16(d) strips every prime factor of $a$ from $R$; in the root case $R = 0$, $(an + b) \\mid a^m P(n)$ implies $(an + b) \\mid P(n)$ by Euclid’s Lemma, making the $\\gcd$ equal $|an + b|$.',
         isKeyManipulation: true,
         tag: 'poly-sub',
         chips: [
-          { text: '$an \\equiv -b$', tone: 'gold', tag: 'poly-sub' },
-          { text: 'Strip $a$-factors from $a^m P(-b/a)$', tone: 'green', tag: 'poly-sub' },
+          { text: '$(an + b) \\mid (a^m P(n) - R)$', tone: 'gold', tag: 'poly-sub' },
+          { text: 'Strip $a$-factors from $R$', tone: 'green', tag: 'poly-sub' },
         ],
       },
       {
         label: '3. General polynomial resultant via Q[x] (b)(iii)',
         math: ['A(x)P(x) + B(x)Q(x) = 1 \\text{ in } \\mathbb{Q}[x] \\xrightarrow{\\times R} \\tilde{A}(x)P(x) + \\tilde{B}(x)Q(x) = R \\in \\mathbb{Z}_{>0}'],
-        note: 'Because $P$ and $Q$ are coprime in $\\mathbb{Q}[x]$, polynomial Bézout gives $A(x)P(x) + B(x)Q(x) = 1$ over $\\mathbb{Q}[x]$. Clearing denominators by a positive integer $R$ yields $\\tilde{A}(x)P(x) + \\tilde{B}(x)Q(x) = R$ in $\\mathbb{Z}[x]$, forcing $\\gcd(P(n), Q(n)) \\mid R$ for all $n \\in \\mathbb{Z}$.',
+        note: 'Because $P$ and $Q$ are coprime in $\\mathbb{Q}[x]$, polynomial Bézout (proved in Chapter 10) gives $A(x)P(x) + B(x)Q(x) = 1$ over $\\mathbb{Q}[x]$. Clearing denominators by a positive integer $R$ yields $\\tilde{A}(x)P(x) + \\tilde{B}(x)Q(x) = R$ in $\\mathbb{Z}[x]$, forcing $\\gcd(P(n), Q(n)) \\mid R$ for all $n \\in \\mathbb{Z}$.',
         tag: 'poly-res',
         chips: [{ text: '$\\gcd(P(n), Q(n)) \\mid R$', tone: 'violet', tag: 'poly-res' }],
       },

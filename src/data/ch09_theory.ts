@@ -59,14 +59,14 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     priority: 'essential',
     page: 319,
     statement:
-      'Let $n \\ge 1$ and $a \\in \\mathbb{Z}$ with $\\gcd(a, n) = 1$, and set $k = \\operatorname{ord}_n(a)$. Then: (1) Divisibility Criterion: For any integer $m \\ge 0$, $a^m \\equiv 1 \\pmod{n}$ if and only if $k \\mid m$; in particular $\\operatorname{ord}_n(a) \\mid \\varphi(n)$ (and viewing $a^{-1}$ as the inverse of $a$ modulo $n$, $a^m \\equiv 1 \\pmod{n} \\iff k \\mid m$ holds for all $m \\in \\mathbb{Z}$ with $\\operatorname{ord}_n(a^{-1}) = \\operatorname{ord}_n(a)$). (2) Exact Periodicity: For $i, j \\ge 0$, $a^i \\equiv a^j \\pmod{n} \\iff i \\equiv j \\pmod{k}$, so $1, a, a^2, \\dots, a^{k-1}$ are pairwise incongruent modulo $n$. (3) Order of a Power: For every integer $m \\ge 1$, $\\operatorname{ord}_n(a^m) = \\frac{k}{\\gcd(m, k)}$. (4) Coprime-Order Multiplication: If $\\gcd(b, n) = 1$ with $r = \\operatorname{ord}_n(a)$ and $s = \\operatorname{ord}_n(b)$ satisfying $\\gcd(r, s) = 1$, then $\\operatorname{ord}_n(ab) = rs$.',
+      'Let $n \\ge 1$ and $a \\in \\mathbb{Z}$ with $\\gcd(a, n) = 1$, and set $k = \\operatorname{ord}_n(a)$. Then: (1) Divisibility Criterion: For any integer $m \\ge 0$, $a^m \\equiv 1 \\pmod{n}$ if and only if $k \\mid m$; in particular $\\operatorname{ord}_n(a) \\mid \\varphi(n)$ (and viewing $a^{-1}$ as the inverse of $a$ modulo $n$, $a^m \\equiv 1 \\pmod{n} \\iff k \\mid m$ holds for all $m \\in \\mathbb{Z}$ with $\\operatorname{ord}_n(a^{-1}) = \\operatorname{ord}_n(a)$). (2) Exact Periodicity: For $i, j \\ge 0$, $a^i \\equiv a^j \\pmod{n} \\iff i \\equiv j \\pmod{k}$, so $1, a, a^2, \\dots, a^{k-1}$ are pairwise incongruent modulo $n$. (3) Order of a Power: For every integer $m \\ge 1$, $\\operatorname{ord}_n(a^m) = \\frac{k}{\\gcd(m, k)}$. (4) Coprime-Order Multiplication: If $\\gcd(b, n) = 1$ and $\\ell = \\operatorname{ord}_n(b)$ satisfies $\\gcd(k, \\ell) = 1$, then $\\operatorname{ord}_n(ab) = k\\ell$.',
     keyIdea:
       'Writing $m = qk + r$ via the Division Algorithm converts $a^m \\equiv 1 \\pmod{n}$ into $k \\mid m$, from which periodicity, the power-order formula $\\frac{k}{\\gcd(m, k)}$, and coprime-order multiplication all follow by Euclid’s Lemma.',
     steps: [
       {
         label: '1. Divisibility Criterion via Division Algorithm m = qk + r',
         math: ['m = qk + r \\; (0 \\le r < k) \\implies 1 \\equiv a^m = (a^k)^q a^r \\equiv a^r \\pmod{n} \\implies r = 0 \\implies k \\mid m'],
-        note: 'Conversely, $k \\mid m$ gives $a^m = (a^k)^q \\equiv 1 \\pmod{n}$. Applying this to $m = \\varphi(n)$ yields $k \\mid \\varphi(n)$; negatives and $a^{-1}$ obey $(a^{-1})^m \\equiv 1 \\iff a^m \\equiv 1$.',
+        note: 'Conversely, $k \\mid m$ gives $a^m = (a^k)^q \\equiv 1 \\pmod{n}$. Applying this to $m = \\varphi(n)$ yields $k \\mid \\varphi(n)$; for negative exponents $m < 0$ (defined via $a^{-|m|} := (a^{-1})^{|m|}$), multiplying by $a^{|m|}$ gives $(a^{-1})^{|m|} \\equiv 1 \\iff a^{|m|} \\equiv 1 \\pmod{n}$, proving $\\operatorname{ord}_n(a^{-1}) = \\operatorname{ord}_n(a)$ and extending $a^m \\equiv 1 \\iff k \\mid m$ to all $m \\in \\mathbb{Z}$.',
         isKeyManipulation: true,
         tag: 'div-crit',
         chips: [{ text: '$a^m \\equiv 1 \\iff k \\mid m$', tone: 'blue', tag: 'div-crit' }],
@@ -87,11 +87,11 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\operatorname{ord}_n(a^m) = \\frac{k}{\\gcd(m,k)}$', tone: 'gold', tag: 'pow-ord' }],
       },
       {
-        label: '4. Coprime-Order Multiplication: gcd(r, s) = 1 ⇒ ordₙ(ab) = rs',
-        math: ['t := \\operatorname{ord}_n(ab):\\quad (ab)^{rs} = (a^r)^s (b^s)^r \\equiv 1 \\pmod{n} \\implies t \\mid rs', '(ab)^{ts} \\equiv a^{ts} \\equiv 1 \\pmod{n} \\implies r \\mid ts \\implies r \\mid t,\\; \\text{symmetrically } s \\mid t \\implies rs \\mid t'],
-        note: 'Let $t := \\operatorname{ord}_n(ab)$. With $\\gcd(r, s) = 1$, Euclid’s Lemma gives $r \\mid t$ and $s \\mid t$, forcing $t = rs$. Coprimality is vital: $\\operatorname{ord}_{15}(4) = \\operatorname{ord}_{15}(11) = 2$, yet $\\operatorname{ord}_{15}(44) = 2 \\neq 4$.',
+        label: '4. Coprime-Order Multiplication: gcd(k, ℓ) = 1 ⇒ ordₙ(ab) = kℓ',
+        math: ['t := \\operatorname{ord}_n(ab):\\quad (ab)^{k\\ell} = (a^k)^\\ell (b^\\ell)^k \\equiv 1 \\pmod{n} \\implies t \\mid k\\ell', '(ab)^{t\\ell} \\equiv a^{t\\ell} \\equiv 1 \\pmod{n} \\implies k \\mid t\\ell \\implies k \\mid t,\\; \\text{symmetrically } \\ell \\mid t \\implies k\\ell \\mid t'],
+        note: 'Let $t := \\operatorname{ord}_n(ab)$. With $\\gcd(k, \\ell) = 1$, Euclid’s Lemma gives $k \\mid t$ and $\\ell \\mid t$, forcing $t = k\\ell$. Coprimality is vital: $\\operatorname{ord}_{15}(4) = \\operatorname{ord}_{15}(11) = 2$, yet $\\operatorname{ord}_{15}(44) = 2 \\neq 4$.',
         tag: 'coprime-prod',
-        chips: [{ text: '$\\gcd(r, s) = 1 \\implies \\operatorname{ord}_n(ab) = rs$', tone: 'violet', tag: 'coprime-prod' }],
+        chips: [{ text: '$\\gcd(k, \\ell) = 1 \\implies \\operatorname{ord}_n(ab) = k\\ell$', tone: 'violet', tag: 'coprime-prod' }],
       },
     ],
     pitfall:
@@ -172,16 +172,22 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. General case r = 0 (q ∤ n): quotient polynomial fixes order of a mod q to n',
-        math: ['d < n,\\; n = kd \\implies \\Phi_n(X) \\mid \\frac{X^n - 1}{X^d - 1} = \\sum_{j=0}^{k-1} X^{jd} \\implies 0 \\equiv \\sum_{j=0}^{k-1} a^{jd} \\equiv k = \\frac{n}{d} \\pmod{q} \\; (\\bot)'],
-        note: 'Since $\\Phi_n(0) = \\pm 1$, $q \\mid \\Phi_n(a)$ forces $\\gcd(a, q) = 1$. Any $d < n$ gives $q \\mid k \\mid n$, contradicting $q \\nmid n$; thus $\\operatorname{ord}_q(a) = n \\mid (q - 1)$, so $q \\equiv 1 \\pmod{n}$.',
+        math: [
+          'q \\mid \\Phi_n(a) \\mid (a^n - 1) \\implies \\gcd(a, q) = 1,\\; d := \\operatorname{ord}_q(a) \\mid n',
+          'd < n,\\; n = kd \\implies \\Phi_n(X) \\mid \\frac{X^n - 1}{X^d - 1} = \\sum_{j=0}^{k-1} X^{jd} \\implies 0 \\equiv \\sum_{j=0}^{k-1} a^{jd} \\equiv k = \\frac{n}{d} \\pmod{q} \\; (\\bot)',
+        ],
+        note: 'Since $\\Phi_n(0) = \\pm 1$, $q \\mid \\Phi_n(a)$ forces $\\gcd(a, q) = 1$, and $\\Phi_n(a) \\mid (a^n - 1)$ gives $d := \\operatorname{ord}_q(a) \\mid n$. Assuming $d < n$ and writing $n = kd$ makes $\\Phi_n(X)$ divide $\\frac{X^n - 1}{X^d - 1}$ in $\\mathbb{Z}[X]$ (every primitive $n$-th root of unity is a root of $X^n - 1$ but not of $X^d - 1$), forcing $q \\mid k \\mid n$, contradicting $q \\nmid n$; thus $\\operatorname{ord}_q(a) = n \\mid (q - 1)$, so $q \\equiv 1 \\pmod{n}$.',
         isKeyManipulation: true,
         tag: 'coprime-n',
         chips: [{ text: '$q \\nmid n \\implies \\operatorname{ord}_q(a) = n$', tone: 'green', tag: 'coprime-n' }],
       },
       {
         label: '3. General case n = qʳm (r ≥ 1): Frobenius mod q reduces to Φₘ(a)',
-        math: ['\\Phi_m(X^{q^r}) = \\Phi_{q^r m}(X)\\,\\Phi_m(X^{q^{r-1}}) \\implies \\Phi_n(X) \\equiv \\frac{\\Phi_m(X)^{q^r}}{\\Phi_m(X)^{q^{r-1}}} = \\Phi_m(X)^{q^{r-1}(q-1)} \\pmod{q}'],
-        note: 'Since $q \\nmid m$, the roots of $\\Phi_m(X^{q^s})$ are precisely the roots of unity of exact order $q^t m$ ($0 \\le t \\le s$), so $\\Phi_m(X^{q^s}) = \\prod_{t=0}^s \\Phi_{q^t m}(X)$ and hence $\\Phi_m(X^{q^r}) = \\Phi_{q^r m}(X)\\,\\Phi_m(X^{q^{r-1}})$. Because $f(X^{q^s}) \\equiv f(X)^{q^s} \\pmod{q}$ in $\\mathbb{Z}[X]$ and $\\Phi_m(X^{q^{r-1}})$ is monic, $q \\mid \\Phi_n(a)$ forces $q \\mid \\Phi_m(a)$, reducing immediately to the $r = 0$ case: $\\operatorname{ord}_q(a) = m$ and $q \\equiv 1 \\pmod{m}$.',
+        math: [
+          '\\Phi_m(X)^{q^r} \\equiv \\Phi_m(X^{q^r}) = \\Phi_n(X)\\,\\Phi_m(X^{q^{r-1}}) \\equiv \\Phi_n(X)\\,\\Phi_m(X)^{q^{r-1}} \\pmod{q}',
+          '\\implies \\Phi_n(X) \\equiv \\Phi_m(X)^{q^{r-1}(q - 1)} = \\Phi_m(X)^{\\varphi(q^r)} \\pmod{q}',
+        ],
+        note: 'Since $q \\nmid m$, the roots of $\\Phi_m(X^{q^s})$ are precisely the roots of unity of exact order $q^t m$ ($0 \\le t \\le s$), so $\\Phi_m(X^{q^s}) = \\prod_{t=0}^s \\Phi_{q^t m}(X)$ and hence $\\Phi_m(X^{q^r}) = \\Phi_n(X)\\,\\Phi_m(X^{q^{r-1}})$. Applying Frobenius $f(X^{q^s}) \\equiv f(X)^{q^s} \\pmod{q}$ in $\\mathbb{F}_q[X]$ and canceling the nonzero monic polynomial $\\Phi_m(X)^{q^{r-1}}$ in the integral domain $\\mathbb{F}_q[X]$ yields $\\Phi_n(X) \\equiv \\Phi_m(X)^{\\varphi(q^r)} \\pmod{q}$ (equivalently, at $X = a$, $q \\mid \\Phi_n(a)$ directly implies $q \\mid \\Phi_m(a)^{q^r}$ and thus $q \\mid \\Phi_m(a)$ without division). The $r = 0$ case then gives $\\operatorname{ord}_q(a) = m$ and $q \\equiv 1 \\pmod{m}$.',
         isKeyManipulation: true,
         tag: 'frob-drop',
         chips: [{ text: '$\\Phi_n(X) \\equiv \\Phi_m(X)^{\\varphi(q^r)} \\pmod{q}$', tone: 'gold', tag: 'frob-drop' }],
@@ -456,44 +462,50 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     id: 'def-9.10',
     chapter: 9,
     badge: 'Def 9.10',
-    title: 'Modular Indices (Discrete Logarithms) and Power Residues',
+    title: 'Modular Indices (Discrete Logarithms)',
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
     priority: 'essential',
     page: 326,
     statement:
-      'Suppose $n \\ge 2$ possesses a primitive root $g$. For every integer $a$ with $\\gcd(a, n) = 1$, there exists a unique integer $t \\in \\{0, 1, \\dots, \\varphi(n) - 1\\}$ such that $g^t \\equiv a \\pmod{n}$, called the index of $a$ to the base $g$ modulo $n$ and written $\\operatorname{ind}_g a$. Indices obey $\\operatorname{ind}_g(ab) \\equiv \\operatorname{ind}_g a + \\operatorname{ind}_g b \\pmod{\\varphi(n)}$ and $\\operatorname{ind}_g(a^k) \\equiv k\\operatorname{ind}_g a \\pmod{\\varphi(n)}$. Consequently, for $k \\ge 1$ and $\\gcd(a, n) = 1$, $x^k \\equiv a \\pmod{n}$ is solvable if and only if $d := \\gcd(k, \\varphi(n))$ divides $\\operatorname{ind}_g a$ (equivalently $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$), and when solvable it has exactly $d$ incongruent solutions modulo $n$.',
+      'Suppose $n \\ge 2$ possesses a primitive root $g$ (i.e., $n \\in \\{2, 4, p^k, 2p^k\\}$ by Thm 9.9). For every integer $a$ with $\\gcd(a, n) = 1$, there exists a unique integer $t \\in \\{0, 1, \\dots, \\varphi(n) - 1\\}$ such that $g^t \\equiv a \\pmod{n}$, called the **index** (or discrete logarithm) of $a$ to the base $g$ modulo $n$ and written $\\operatorname{ind}_g a$. Indices satisfy the logarithm laws $\\operatorname{ind}_g 1 = 0$, $\\operatorname{ind}_g g = 1$, $\\operatorname{ind}_g(ab) \\equiv \\operatorname{ind}_g a + \\operatorname{ind}_g b \\pmod{\\varphi(n)}$, and $\\operatorname{ind}_g(a^k) \\equiv k\\operatorname{ind}_g a \\pmod{\\varphi(n)}$ for all $k \\ge 1$ (and for $n \\ge 3$, $\\operatorname{ind}_g(-1) = \\frac{\\varphi(n)}{2}$).',
     keyIdea:
-      'Taking discrete logarithms $\\operatorname{ind}_g$ converts the nonlinear power congruence $x^k \\equiv a \\pmod{n}$ into the linear congruence $k\\operatorname{ind}_g x \\equiv \\operatorname{ind}_g a \\pmod{\\varphi(n)}$.',
+      'A primitive root $g$ sets up a group isomorphism $\\operatorname{ind}_g : (\\mathbb{Z}/n\\mathbb{Z})^\\times \\xrightarrow{\\sim} \\mathbb{Z}/\\varphi(n)\\mathbb{Z}$ that converts modular multiplication into addition and modular powers into scalar multiples modulo $\\varphi(n)$, powering the $k$-th power residue theorem (Thm 9.22).',
     steps: [
       {
-        label: '1. Discrete logarithm isomorphism mod φ(n)',
-        math: ['g^t \\equiv a \\pmod{n} \\iff t = \\operatorname{ind}_g a; \\qquad \\operatorname{ind}_g(ab) \\equiv \\operatorname{ind}_g a + \\operatorname{ind}_g b \\pmod{\\varphi(n)}'],
-        note: 'Uniqueness of $t \\in \\{0, \\dots, \\varphi(n) - 1\\}$ follows directly from Theorem 9.2(2) because $\\operatorname{ord}_n(g) = \\varphi(n)$.',
+        label: '1. Well-defined bijection onto {0, 1, …, φ(n) − 1}',
+        math: ['g^t \\equiv a \\pmod{n} \\quad (0 \\le t \\le \\varphi(n) - 1) \\iff t = \\operatorname{ind}_g a, \\qquad \\operatorname{ind}_g 1 = 0,\\; \\operatorname{ind}_g g = 1'],
+        note: 'Because $\\operatorname{ord}_n(g) = \\varphi(n)$, the powers $g^0, g^1, \\dots, g^{\\varphi(n)-1}$ run through a reduced residue system modulo $n$ without repeats (Thm 9.2(2)), so every unit $a$ modulo $n$ has a unique index $\\operatorname{ind}_g a \\in \\{0, \\dots, \\varphi(n) - 1\\}$.',
         tag: 'ind-iso',
-        chips: [{ text: '$\\operatorname{ind}_g(a^k) \\equiv k\\operatorname{ind}_g a \\pmod{\\varphi(n)}$', tone: 'blue', tag: 'ind-iso' }],
+        chips: [{ text: '$\\operatorname{ind}_g : (\\mathbb{Z}/n\\mathbb{Z})^\\times \\xrightarrow{\\sim} \\mathbb{Z}/\\varphi(n)\\mathbb{Z}$', tone: 'blue', tag: 'ind-iso' }],
       },
       {
-        label: '2. Power-residue solvability criterion via d = gcd(k, φ(n))',
-        math: ['x^k \\equiv a \\pmod{n} \\iff k\\operatorname{ind}_g x \\equiv \\operatorname{ind}_g a \\pmod{\\varphi(n)} \\iff d \\mid \\operatorname{ind}_g a \\iff a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}'],
-        note: 'By Linear Congruence solvability (Thm 4.5), there are either $0$ solutions or exactly $d = \\gcd(k, \\varphi(n))$ incongruent solutions modulo $n$.',
+        label: '2. Discrete logarithm laws modulo φ(n)',
+        math: [
+          'g^{\\operatorname{ind}_g(ab)} \\equiv ab \\equiv g^{\\operatorname{ind}_g a + \\operatorname{ind}_g b} \\pmod{n} \\iff \\operatorname{ind}_g(ab) \\equiv \\operatorname{ind}_g a + \\operatorname{ind}_g b \\pmod{\\varphi(n)}',
+          '\\operatorname{ind}_g(a^k) \\equiv k\\operatorname{ind}_g a \\pmod{\\varphi(n)}, \\qquad \\operatorname{ind}_g(-1) = \\frac{\\varphi(n)}{2} \\; (n \\ge 3)',
+        ],
+        note: 'Exact periodicity (Thm 9.2(2)) converts congruence of powers of $g$ modulo $n$ into congruence of exponents modulo $\\varphi(n)$. Induction gives the power law, and for $n \\ge 3$, $-1$ has exact order $2$, forcing $2\\operatorname{ind}_g(-1) \\equiv 0 \\pmod{\\varphi(n)}$ with $\\operatorname{ind}_g(-1) \\neq 0$, hence $\\operatorname{ind}_g(-1) = \\varphi(n)/2$.',
         isKeyManipulation: true,
         tag: 'kth-power',
-        chips: [{ text: 'Solvable $\\iff a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$', tone: 'green', tag: 'kth-power' }],
+        chips: [{ text: '$\\operatorname{ind}_g(a^k) \\equiv k\\operatorname{ind}_g a \\pmod{\\varphi(n)}$', tone: 'green', tag: 'kth-power' }],
       },
       {
-        label: '3. Concrete check mod 13 (g = 2, φ(13) = 12): x⁴ ≡ 3 and x³ ≡ 5',
-        math: ['x^4 \\equiv 3 \\pmod{13}:\\; 4\\operatorname{ind}_2 x \\equiv 4 \\pmod{12} \\implies x \\equiv 2, 3, 11, 10; \\qquad x^3 \\equiv 5:\\; 3\\operatorname{ind}_2 x \\equiv 9 \\implies x \\equiv 8, 11, 7'],
-        note: 'Since $\\operatorname{ind}_2 3 = 4$ ($4 \\mid 4$) and $\\operatorname{ind}_2 5 = 9$ ($3 \\mid 9$), solving the linear congruences modulo $12$ gives $4$ fourth-root solutions and $3$ cube-root solutions.',
+        label: '3. Concrete index table mod 13 (g = 2, φ(13) = 12) and linearization',
+        math: [
+          '2^0\\!=\\!1,\\; 2^1\\!=\\!2,\\; 2^2\\!=\\!4,\\; 2^3\\!=\\!8,\\; 2^4\\!\\equiv\\!3,\\; 2^5\\!\\equiv\\!6,\\; 2^6\\!\\equiv\\!12,\\; 2^7\\!\\equiv\\!11,\\; 2^8\\!\\equiv\\!9,\\; 2^9\\!\\equiv\\!5,\\; 2^{10}\\!\\equiv\\!10,\\; 2^{11}\\!\\equiv\\!7',
+          'x^4 \\equiv 3 \\pmod{13} \\iff 4\\operatorname{ind}_2 x \\equiv 4 \\pmod{12} \\iff \\operatorname{ind}_2 x \\in \\{1, 4, 7, 10\\} \\iff x \\equiv 2, 3, 11, 10 \\pmod{13}',
+        ],
+        note: 'From the base-$2$ table modulo $13$, $\\operatorname{ind}_2 3 = 4$ and $\\operatorname{ind}_2 5 = 9$ check multiplication directly ($4 + 9 = 13 \\equiv 1 = \\operatorname{ind}_2 2 \\pmod{12}$, matching $3 \\cdot 5 = 15 \\equiv 2$), and $x^4 \\equiv 3 \\pmod{13}$ linearizes to $4\\operatorname{ind}_2 x \\equiv 4 \\pmod{12}$; Theorem 9.22 proves the general $k$-th power residue criterion.',
         tag: 'mod13-ex',
-        chips: [{ text: '$d$ solutions when $d \\mid \\operatorname{ind}_g a$', tone: 'gold', tag: 'mod13-ex' }],
+        chips: [{ text: 'Index table linearizes $x^k \\equiv a \\pmod{n}$', tone: 'gold', tag: 'mod13-ex' }],
       },
     ],
     pitfall:
       'Modular indices $\\operatorname{ind}_g a$ obey arithmetic modulo $\\varphi(n)$ (never modulo $n$), and they are defined only when $n \\in \\{2, 4, p^k, 2p^k\\}$ has a primitive root $g$ and $\\gcd(a, n) = 1$. Also never write $\\operatorname{ind}_g(a + b) \\equiv \\operatorname{ind}_g a + \\operatorname{ind}_g b$: indices linearize multiplication, not addition.',
     takeaway:
-      'Setting $k = 2$ and $n = p$ (an odd prime) in the power-residue test $a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}$ recovers Euler’s Criterion $a^{(p-1)/2} \\equiv 1 \\pmod{p}$ directly.',
+      'Think of $\\operatorname{ind}_g$ as a modular logarithm base $g$ whose values live modulo $\\varphi(n)$; Theorem 9.22 uses it to turn any $k$-th power congruence $x^k \\equiv a \\pmod{n}$ into a linear congruence modulo $\\varphi(n)$.',
     relations: [
       { kind: 'requires', target: '9/def-9.6' },
       { kind: 'requires', target: '9/thm-9.9' },
@@ -647,7 +659,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Even bisection and complete multiplicativity',
         math: ['\\left(\\frac{ab}{p}\\right) \\equiv (ab)^{(p-1)/2} = a^{(p-1)/2} b^{(p-1)/2} \\equiv \\left(\\frac{a}{p}\\right)\\left(\\frac{b}{p}\\right) \\pmod{p} \\implies \\left(\\frac{ab}{p}\\right) = \\left(\\frac{a}{p}\\right)\\left(\\frac{b}{p}\\right)'],
-        note: 'Among $k \\in \\{0, \\dots, p-2\\}$, exactly $\\frac{p-1}{2}$ are even (QRs) and $\\frac{p-1}{2}$ are odd (QNRs). Since both sides lie in $\\{-1, 0, 1\\}$ and $p \\ge 3 \\nmid 2$, congruence mod $p$ forces exact equality (and explains Fig 9.2 mirror symmetry via $\\left(\\frac{-a}{p}\\right) = \\left(\\frac{-1}{p}\\right)\\left(\\frac{a}{p}\\right)$).',
+        note: 'Among $k \\in \\{0, \\dots, p-2\\}$, exactly $\\frac{p-1}{2}$ are even (QRs) and $\\frac{p-1}{2}$ are odd (QNRs). Congruence invariance (Part 3) is immediate from Def 9.11 since $a \\equiv b \\pmod{p}$ preserves both $p \\mid a$ and solvability of $x^2 \\equiv a \\pmod{p}$, and for $p \\nmid a$, $x = a$ gives $\\left(\\frac{a^2}{p}\\right) = 1$. Since both sides of the multiplicativity congruence lie in $\\{-1, 0, 1\\}$ and $p \\ge 3 \\nmid 2$, congruence mod $p$ forces exact equality (explaining Fig 9.2 mirror symmetry via $\\left(\\frac{-a}{p}\\right) = \\left(\\frac{-1}{p}\\right)\\left(\\frac{a}{p}\\right)$).',
         isKeyManipulation: true,
         tag: 'mult-law',
         chips: [{ text: '$\\left(\\frac{ab}{p}\\right) = \\left(\\frac{a}{p}\\right)\\left(\\frac{b}{p}\\right)$', tone: 'gold', tag: 'mult-law' }],
@@ -820,12 +832,11 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Eisenstein’s Parity Lemma: link Gauss’s n to floor sum mod 2',
         math: [
-          'a\\sum_{j=1}^m j = p\\sum_{j=1}^m q_j + \\sum_{i=1}^k u_i + \\sum_{i=1}^n v_i',
-          '\\sum_{j=1}^m j = np + \\sum_{i=1}^k u_i - \\sum_{i=1}^n v_i',
-          '(a - 1)\\sum_{j=1}^m j = p\\sum_{j=1}^m q_j - np + 2\\sum_{i=1}^n v_i',
-          '\\implies n \\equiv \\sum_{j=1}^{(p-1)/2} \\left\\lfloor \\frac{ja}{p} \\right\\rfloor \\pmod{2}',
+          'ja = p q_j + r_j \\; \\bigl(1 \\le j \\le m := \\tfrac{p-1}{2}\\bigr), \\qquad \\{r_1, \\dots, r_m\\} = \\{u_1, \\dots, u_k\\} \\sqcup \\{v_1, \\dots, v_n\\} \\; (u_i < \\tfrac{p}{2} < v_i)',
+          'a\\sum_{j=1}^m j = p\\sum_{j=1}^m q_j + \\sum_{i=1}^k u_i + \\sum_{i=1}^n v_i, \\qquad \\sum_{j=1}^m j = np + \\sum_{i=1}^k u_i - \\sum_{i=1}^n v_i',
+          '(a - 1)\\sum_{j=1}^m j = p\\sum_{j=1}^m q_j - np + 2\\sum_{i=1}^n v_i \\implies n \\equiv \\sum_{j=1}^{(p-1)/2} \\left\\lfloor \\frac{ja}{p} \\right\\rfloor \\pmod{2}',
         ],
-        note: 'Write $m = (p - 1)/2$ and $ja = pq_j + r_j$ with $q_j = \\lfloor ja/p \\rfloor$. Subtracting the two identities cancels $\\sum u_i$; because $a$ and $p$ are odd, $a - 1 \\equiv 0$ and $p \\equiv 1 \\pmod{2}$, yielding $n \\equiv \\sum q_j \\pmod{2}$.',
+        note: 'With $m = (p - 1)/2$ and $ja = pq_j + r_j$ ($q_j = \\lfloor ja/p \\rfloor$), split the least positive remainders $r_j$ into $k$ lower-half values $u_i < p/2$ and $n$ upper-half values $v_i > p/2$ as in Lemma 9.13, where $\\{u_i\\} \\sqcup \\{p - v_i\\} = \\{1, \\dots, m\\}$ gives the second sum identity. Subtracting cancels $\\sum u_i$; because $a$ and $p$ are odd, $a - 1 \\equiv 0$ and $p \\equiv 1 \\pmod{2}$, yielding $n \\equiv \\sum q_j \\pmod{2}$.',
         isKeyManipulation: true,
         tag: 'eisenstein-parity',
         chips: [{ text: '$n \\equiv \\sum \\lfloor ja/p \\rfloor \\pmod{2}$', tone: 'blue', tag: 'eisenstein-parity' }],
@@ -844,17 +855,20 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         label: '3. Partition the Eisenstein lattice rectangle R along diagonal qx = py',
         math: [
           'R = \\left\\{1, \\dots, \\frac{p-1}{2}\\right\\} \\times \\left\\{1, \\dots, \\frac{q-1}{2}\\right\\}, \\qquad |R| = \\frac{p-1}{2} \\cdot \\frac{q-1}{2}',
-          'S(q, p) + S(p, q) = |R| \\implies \\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right) = (-1)^{\\frac{p-1}{2}\\cdot\\frac{q-1}{2}}',
+          '1 \\le x \\le \\frac{p-1}{2} \\implies \\frac{qx}{p} < \\frac{q}{2} \\implies \\left\\lfloor \\frac{qx}{p} \\right\\rfloor \\le \\frac{q - 1}{2}; \\qquad S(q, p) + S(p, q) = |R|',
         ],
-        note: 'No $(x, y) \\in R$ lies on $qx = py$ (since $\\gcd(p, q) = 1$ would force $p \\mid x \\le \\frac{p-1}{2}$). Points strictly below $qx = py$ count $S(q, p)$ and points strictly above count $S(p, q)$, partitioning $R$ cleanly.',
+        note: 'No $(x, y) \\in R$ lies on the diagonal $qx = py$ (since $\\gcd(p, q) = 1$ would force $p \\mid x \\le \\frac{p-1}{2}$). For each $x \\le \\frac{p-1}{2}$, $\\frac{qx}{p} < \\frac{q}{2}$ guarantees $\\lfloor \\frac{qx}{p} \\rfloor \\le \\frac{q-1}{2}$, so $S(q, p)$ counts all points of $R$ strictly below $qx = py$; symmetrically $S(p, q)$ counts all points of $R$ strictly above it, proving $S(q, p) + S(p, q) = |R|$.',
         isKeyManipulation: true,
         tag: 'rect-partition',
         chips: [{ text: '$S(q,p) + S(p,q) = |R|$', tone: 'gold', tag: 'rect-partition' }],
       },
       {
         label: '4. Conclude Quadratic Reciprocity from lattice area parity',
-        math: ['S(q, p) + S(p, q) = \\frac{p - 1}{2} \\cdot \\frac{q - 1}{2} \\implies \\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right) = (-1)^{\\frac{p-1}{2}\\cdot\\frac{q-1}{2}}'],
-        note: 'Substituting $S(q, p) + S(p, q) = \\frac{p - 1}{2} \\cdot \\frac{q - 1}{2}$ into $(-1)^{S(q, p) + S(p, q)}$ completes the proof of Gauss’s Law of Quadratic Reciprocity.',
+        math: [
+          '\\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right) = (-1)^{S(q, p) + S(p, q)} = (-1)^{\\frac{p-1}{2}\\cdot\\frac{q-1}{2}}',
+          '\\left(\\frac{p}{q}\\right) = \\begin{cases} -\\left(\\frac{q}{p}\\right) & \\text{if } p \\equiv q \\equiv 3 \\pmod{4}, \\\\ +\\left(\\frac{q}{p}\\right) & \\text{otherwise} \\end{cases}',
+        ],
+        note: 'Substituting $S(q, p) + S(p, q) = \\frac{p - 1}{2} \\cdot \\frac{q - 1}{2}$ from Step 3 into Step 2 proves Gauss’s Law of Quadratic Reciprocity; the exponent $\\frac{p-1}{2}\\cdot\\frac{q-1}{2}$ is odd if and only if both $\\frac{p-1}{2}$ and $\\frac{q-1}{2}$ are odd, i.e., $p \\equiv q \\equiv 3 \\pmod{4}$.',
         isKeyManipulation: true,
         tag: 'qr-conclude',
         chips: [{ text: '$\\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right) = (-1)^{\\frac{p-1}{2}\\frac{q-1}{2}}$', tone: 'green', tag: 'qr-conclude' }],
@@ -862,38 +876,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     ],
     altSolutions: [
       {
-        title: 'Proof 2 · Rapid QR Evaluation Playbook on (71/101)',
-        summary: 'Practice the 3-step loop (reduce mod p, peel −1 and 2, flip odd primes) on a concrete competition symbol.',
-        steps: [
-          {
-            label: '1. Flip (71/101) with zero sign change since 101 ≡ 1 (mod 4)',
-            math: ['101 \\equiv 1 \\pmod{4} \\implies \\left(\\frac{71}{101}\\right) = +\\left(\\frac{101}{71}\\right) = \\left(\\frac{30}{71}\\right)'],
-            note: 'Because $101 \\equiv 1 \\pmod{4}$, flipping $71$ and $101$ introduces no minus sign; reducing $101 \\bmod 71$ lowers the numerator to $30$.',
-            tag: 'qr-step1',
-            chips: [{ text: '$101 \\equiv 1 \\pmod 4 \\implies$ no flip sign', tone: 'blue', tag: 'qr-step1' }],
-          },
-          {
-            label: '2. Factor 30 = 2 · 3 · 5 and apply Second Supplement + QR',
-            math: [
-              '\\left(\\frac{30}{71}\\right) = \\left(\\frac{2}{71}\\right)\\left(\\frac{3}{71}\\right)\\left(\\frac{5}{71}\\right)',
-              '71 \\equiv 7 \\pmod{8} \\implies \\left(\\frac{2}{71}\\right) = +1; \\quad 71 \\equiv 3 \\pmod{4} \\implies \\left(\\frac{3}{71}\\right) = -\\left(\\frac{71}{3}\\right) = -\\left(\\frac{2}{3}\\right) = +1',
-            ],
-            note: 'Both $3$ and $71$ are congruent to $3 \\pmod{4}$, so flipping $(3/71)$ introduces a minus sign that cancels $\\left(\\frac{2}{3}\\right) = -1$ to yield $+1$.',
-            isKeyManipulation: true,
-            tag: 'qr-step2',
-            chips: [{ text: '$(2/71) = +1$, $(3/71) = +1$', tone: 'green', tag: 'qr-step2' }],
-          },
-          {
-            label: '3. Finish (5/71) via 5 ≡ 1 (mod 4)',
-            math: ['\\left(\\frac{5}{71}\\right) = \\left(\\frac{71}{5}\\right) = \\left(\\frac{1}{5}\\right) = +1 \\implies \\left(\\frac{71}{101}\\right) = (+1)(+1)(+1) = +1'],
-            note: 'Because $5 \\equiv 1 \\pmod{4}$, the final flip keeps the plus sign, confirming in three steps that $71$ is a quadratic residue modulo $101$.',
-            tag: 'qr-step3',
-            chips: [{ text: '$(71/101) = +1$', tone: 'gold', tag: 'qr-step3' }],
-          },
-        ],
-      },
-      {
-        title: 'Proof 3 · V. Lebesgue’s Sphere-Counting Proof Over 𝔽ₚ (MONT §8.7)',
+        title: 'Proof 2 · V. Lebesgue’s Sphere-Counting Proof Over 𝔽ₚ (MONT §8.7)',
         summary: 'Count solutions N to the q-variable unit sphere x₁² + ⋯ + xq² ≡ 1 (mod p) two ways: modulo q via cyclic shifts, and explicitly via Legendre character sums.',
         steps: [
           {
@@ -941,6 +924,37 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
           },
         ],
       },
+      {
+        title: 'Worked Application · Rapid QR Evaluation on (71/101)',
+        summary: 'Apply the 3-step loop (reduce mod p, peel −1 and 2, flip odd primes) using Quadratic Reciprocity on a concrete competition symbol.',
+        steps: [
+          {
+            label: '1. Flip (71/101) with zero sign change since 101 ≡ 1 (mod 4)',
+            math: ['101 \\equiv 1 \\pmod{4} \\implies \\left(\\frac{71}{101}\\right) = +\\left(\\frac{101}{71}\\right) = \\left(\\frac{30}{71}\\right)'],
+            note: 'Because $101 \\equiv 1 \\pmod{4}$, flipping $71$ and $101$ introduces no minus sign; reducing $101 \\bmod 71$ lowers the numerator to $30$.',
+            tag: 'qr-step1',
+            chips: [{ text: '$101 \\equiv 1 \\pmod 4 \\implies$ no flip sign', tone: 'blue', tag: 'qr-step1' }],
+          },
+          {
+            label: '2. Factor 30 = 2 · 3 · 5 and apply Second Supplement + QR',
+            math: [
+              '\\left(\\frac{30}{71}\\right) = \\left(\\frac{2}{71}\\right)\\left(\\frac{3}{71}\\right)\\left(\\frac{5}{71}\\right)',
+              '71 \\equiv 7 \\pmod{8} \\implies \\left(\\frac{2}{71}\\right) = +1; \\quad 71 \\equiv 3 \\pmod{4} \\implies \\left(\\frac{3}{71}\\right) = -\\left(\\frac{71}{3}\\right) = -\\left(\\frac{2}{3}\\right) = +1',
+            ],
+            note: 'Both $3$ and $71$ are congruent to $3 \\pmod{4}$, so flipping $(3/71)$ introduces a minus sign that cancels $\\left(\\frac{2}{3}\\right) = -1$ to yield $+1$.',
+            isKeyManipulation: true,
+            tag: 'qr-step2',
+            chips: [{ text: '$(2/71) = +1$, $(3/71) = +1$', tone: 'green', tag: 'qr-step2' }],
+          },
+          {
+            label: '3. Finish (5/71) via 5 ≡ 1 (mod 4)',
+            math: ['\\left(\\frac{5}{71}\\right) = \\left(\\frac{71}{5}\\right) = \\left(\\frac{1}{5}\\right) = +1 \\implies \\left(\\frac{71}{101}\\right) = (+1)(+1)(+1) = +1'],
+            note: 'Because $5 \\equiv 1 \\pmod{4}$, the final flip keeps the plus sign, confirming in three steps that $71$ is a quadratic residue modulo $101$.',
+            tag: 'qr-step3',
+            chips: [{ text: '$(71/101) = +1$', tone: 'gold', tag: 'qr-step3' }],
+          },
+        ],
+      },
     ],
     takeaway:
       'For distinct odd primes $p$ and $q$, Quadratic Reciprocity flips $\\left(\\frac{p}{q}\\right) \\leftrightarrow \\left(\\frac{q}{p}\\right)$ with a minus sign only when both $p$ and $q$ are congruent to $3 \\pmod{4}$.',
@@ -973,7 +987,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
           '\\left(\\frac{a}{n}\\right) = \\prod_{i=1}^r \\left(\\frac{a}{p_i}\\right)^{e_i}, \\qquad \\left(\\frac{ab}{n}\\right) = \\left(\\frac{a}{n}\\right)\\left(\\frac{b}{n}\\right), \\qquad \\left(\\frac{a}{mn}\\right) = \\left(\\frac{a}{m}\\right)\\left(\\frac{a}{n}\\right)',
           'a \\equiv b \\pmod{n} \\implies \\forall i,\\; a \\equiv b \\pmod{p_i} \\implies \\left(\\frac{a}{n}\\right) = \\left(\\frac{b}{n}\\right)',
         ],
-        note: 'Complete multiplicativity in both slots follows directly from grouping the prime factorizations of $m, n$ and using the multiplicativity of each Legendre symbol (Def 9.11).',
+        note: 'Complete multiplicativity in both slots follows directly from grouping the prime factorizations of $m, n$ and using the multiplicativity of each Legendre symbol (Thm 9.12(4)).',
         tag: 'jacobi-def',
         chips: [{ text: 'Bimultiplicative & periodic mod $n$', tone: 'blue', tag: 'jacobi-def' }],
       },
@@ -991,9 +1005,9 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Lift Prime Quadratic Reciprocity to Odd Coprime m, n',
         math: [
-          '\\left(\\frac{m}{n}\\right)\\left(\\frac{n}{m}\\right) = \\prod_{i, j} \\left[\\left(\\frac{p_i}{q_j}\\right)\\left(\\frac{q_j}{p_i}\\right)\\right]^{e_i f_j} = (-1)^{\\sum_{i, j} e_i f_j \\frac{p_i - 1}{2}\\frac{q_j - 1}{2}} = (-1)^{\\frac{m-1}{2}\\cdot\\frac{n-1}{2}}',
+          'm = \\prod_i p_i^{e_i},\\; n = \\prod_j q_j^{f_j} \\implies \\left(\\frac{m}{n}\\right)\\left(\\frac{n}{m}\\right) = \\prod_{i, j} \\left[\\left(\\frac{p_i}{q_j}\\right)\\left(\\frac{q_j}{p_i}\\right)\\right]^{e_i f_j} = (-1)^{\\sum_{i, j} e_i f_j \\frac{p_i - 1}{2}\\frac{q_j - 1}{2}} = (-1)^{\\frac{m-1}{2}\\cdot\\frac{n-1}{2}}',
         ],
-        note: 'Applying prime Quadratic Reciprocity (Thm 9.15) to every pair $(p_i, q_j)$ produces the product $\\bigl(\\sum_i e_i \\frac{p_i - 1}{2}\\bigr)\\bigl(\\sum_j f_j \\frac{q_j - 1}{2}\\bigr) \\equiv \\frac{m-1}{2}\\cdot\\frac{n-1}{2} \\pmod{2}$ by Step 2.',
+        note: 'Factor $m = \\prod_i p_i^{e_i}$ and $n = \\prod_j q_j^{f_j}$ into distinct odd primes (disjoint since $\\gcd(m, n) = 1$). Applying prime Quadratic Reciprocity (Thm 9.15) to every pair $(p_i, q_j)$ produces the product $\\bigl(\\sum_i e_i \\frac{p_i - 1}{2}\\bigr)\\bigl(\\sum_j f_j \\frac{q_j - 1}{2}\\bigr) \\equiv \\frac{m-1}{2}\\cdot\\frac{n-1}{2} \\pmod{2}$ by Step 2.',
         isKeyManipulation: true,
         tag: 'extended-qr',
         chips: [{ text: 'Flip without factoring', tone: 'gold', tag: 'extended-qr' }],
@@ -1061,10 +1075,10 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Count the Exact 4 Solutions Modulo 2ᵉ (e ≥ 3) via Difference of Squares',
         math: [
-          'x^2 \\equiv x_0^2 \\pmod{2^e} \\iff 2^e \\mid (x - x_0)(x + x_0), \\qquad \\gcd(x - x_0, x + x_0) = 2',
+          'x^2 \\equiv x_0^2 \\pmod{2^e} \\iff 2^e \\mid (x - x_0)(x + x_0), \\qquad v_2\\!\\bigl(\\gcd(x - x_0, x + x_0)\\bigr) = 1',
           '\\iff 2^{e-1} \\mid (x - x_0) \\;\\lor\\; 2^{e-1} \\mid (x + x_0) \\iff x \\equiv \\pm x_0 \\text{ or } \\pm x_0 + 2^{e-1} \\pmod{2^e}',
         ],
-        note: 'Because $x$ and $x_0$ are odd, one of $x - x_0$ and $x + x_0$ is $2 \\pmod{4}$ while the other is divisible by $4$, so $2^e$ divides their product iff $2^{e-1}$ divides one factor. Since $e \\ge 3$, the four classes $\\pm x_0$ and $\\pm x_0 + 2^{e-1}$ are pairwise distinct modulo $2^e$.',
+        note: 'Because $x$ and $x_0$ are odd, $(x + x_0) - (x - x_0) = 2x_0 \\equiv 2 \\pmod{4}$, forcing exactly one of the two even factors $x - x_0$ and $x + x_0$ to be $2 \\pmod{4}$ and the other divisible by $4$ (so $v_2(\\gcd(x - x_0, x + x_0)) = 1$). Thus $2^e$ divides their product iff $2^{e-1}$ divides one factor, and since $e \\ge 3$, the four classes $\\pm x_0$ and $\\pm x_0 + 2^{e-1}$ are pairwise distinct modulo $2^e$.',
         tag: 'pow2-count',
         chips: [{ text: '$e \\ge 3$: exactly $4$ roots mod $2^e$', tone: 'violet', tag: 'pow2-count' }],
       },
@@ -1148,7 +1162,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Keep $\\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1$ ($p \\nmid c$) and the circle count $p - (-1)^{(p-1)/2}$ at hand: they resolve consecutive-QR counts, quadratic curve counts over $\\mathbb{F}_p$, and V. Lebesgue’s proof of Quadratic Reciprocity (Thm 9.15 Proof 3).',
+      'Keep $\\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1$ ($p \\nmid c$) and the circle count $p - (-1)^{(p-1)/2}$ at hand: they resolve consecutive-QR counts, quadratic curve counts over $\\mathbb{F}_p$, and V. Lebesgue’s proof of Quadratic Reciprocity (Thm 9.15 Proof 2).',
     pitfall:
       'Never apply $\\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1$ when $p \\mid c$ (or when the discriminant $\\Delta = B^2 - 4AC$ vanishes modulo $p$). If $p \\mid c$, then $\\left(\\frac{x^2}{p}\\right) = +1$ for all $p - 1$ nonzero $x$ and $0$ at $x = 0$, so the sum jumps from $-1$ to $p - 1$; likewise, on $x^2 + y^2 \\equiv 0 \\pmod{p}$ the circle degenerates into lines giving $p + (p - 1)(-1)^{(p-1)/2}$ points.',
     relations: [
@@ -1394,7 +1408,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     mode: 'algebraic',
     source: 'MONT §9.6 Lem 9.6.1 & Thm 9.6.1 · Burton Thm 14.5',
     statement:
-      '(1) Prescribed Quadratic Characters: Given any distinct primes $q_1, \\dots, q_k$ and arbitrary signs $\\varepsilon_1, \\dots, \\varepsilon_k \\in \\{+1, -1\\}$, there exist infinitely many odd primes $p$ satisfying $\\left(\\frac{q_i}{p}\\right) = \\varepsilon_i$ for every $1 \\le i \\le k$. (2) Linear Independence of Square Roots: For any distinct squarefree positive integers $n_1, \\dots, n_\\ell$, the real numbers $\\sqrt{n_1}, \\dots, \\sqrt{n_\\ell}$ are linearly independent over $\\mathbb{Q}$. (3) Fibonacci Entry Point (Burton Thm 14.5): For every odd prime $p \\neq 5$, $p \\mid F_{p - (5/p)}$ (so $p \\mid F_{p-1}$ if $p \\equiv \\pm 1 \\pmod{5}$ and $p \\mid F_{p+1}$ if $p \\equiv \\pm 2 \\pmod{5}$, where $(5/p) = \\left(\\frac{5}{p}\\right)$).',
+      '(1) Prescribed Quadratic Characters: Given any distinct primes $q_1, \\dots, q_k$ and arbitrary signs $\\varepsilon_1, \\dots, \\varepsilon_k \\in \\{+1, -1\\}$, there exist infinitely many odd primes $p$ satisfying $\\left(\\frac{q_i}{p}\\right) = \\varepsilon_i$ for every $1 \\le i \\le k$. (2) Linear Independence of Square Roots: For any distinct squarefree positive integers $n_1, \\dots, n_\\ell$, the real numbers $\\sqrt{n_1}, \\dots, \\sqrt{n_\\ell}$ are linearly independent over $\\mathbb{Q}$. (3) Companion QR Application (Fibonacci Entry Point, Burton Thm 14.5): Independently of (1)–(2), for every odd prime $p \\neq 5$, $p \\mid F_{p - (5/p)}$ (so $p \\mid F_{p-1}$ if $p \\equiv \\pm 1 \\pmod{5}$ and $p \\mid F_{p+1}$ if $p \\equiv \\pm 2 \\pmod{5}$, where $(5/p) = \\left(\\frac{5}{p}\\right)$).',
     keyIdea:
       'Fix $p \\equiv 1$ or $5 \\pmod{8}$ (ensuring $p \\equiv 1 \\pmod{4}$ so Quadratic Reciprocity flips with no sign change while setting $\\left(\\frac{2}{p}\\right) = \\pm 1$), merge the mod-$q_i$ congruences via CRT, and apply Dirichlet’s Theorem (Thm 2.17). Splitting every prime except $q_1$ modulo $p$ then rules out any nontrivial rational relation among $\\sqrt{n_j}$, while expanding Binet’s formula $2^{n-1} F_n$ modulo $p$ proves $p \\mid F_{p - (5/p)}$.',
     whyItWorks:
@@ -1417,7 +1431,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
           'A + B\\sqrt{q_1} = 0 \\implies A^2 = q_1 B^2 \\qquad \\Bigl(A = \\sum_{d \\mid Q} a_d \\sqrt{d},\\; B = \\sum_{d \\mid Q} b_d \\sqrt{d},\\; Q = q_2 \\cdots q_k\\Bigr)',
           '\\left(\\frac{q_1}{p}\\right) = -1,\\; \\left(\\frac{q_i}{p}\\right) = +1 \\; (i \\ge 2),\\; s_i^2 \\equiv q_i \\pmod{p} \\implies \\psi_\\sigma(A)^2 \\equiv q_1 \\psi_\\sigma(B)^2 \\pmod{p}',
         ],
-        note: 'Induct on the number $k$ of distinct primes $\\{q_1, \\dots, q_k\\}$ dividing $\\prod n_j$ (base $k = 0$ is trivial). By the induction hypothesis, $\\{\\sqrt{d} : d \\mid Q\\}$ is $\\mathbb{Q}$-linearly independent, so $A^2 = q_1 B^2$ holds coefficient-by-coefficient in that basis. Picking $p > \\max(2, q_i, |b_d|)$ from Step 1, substituting $\\sqrt{q_i} \\mapsto \\sigma_i s_i \\in \\mathbb{F}_p^\\times$ defines a ring homomorphism $\\psi_\\sigma : \\mathbb{Z}[\\sqrt{q_2}, \\dots, \\sqrt{q_k}] \\to \\mathbb{F}_p$ for every sign vector $\\sigma \\in \\{\\pm 1\\}^{k-1}$.',
+        note: 'Induct on the number $k$ of distinct primes $\\{q_1, \\dots, q_k\\}$ dividing $\\prod n_j$ (base $k = 0$: $\\{1\\}$ is $\\mathbb{Q}$-linearly independent). Given any $\\mathbb{Q}$-linear relation among $\\sqrt{n_j}$, clear denominators and pad any unused divisors of $q_1 Q$ with $0$ to obtain integer coefficients $a_d, b_d \\in \\mathbb{Z}$ with $A + B\\sqrt{q_1} = 0$. Since Step 1 supplies infinitely many primes $p$, choose $p > \\max(2, q_1, \\dots, q_k, \\max_d |b_d|)$; then substituting $\\sqrt{q_i} \\mapsto \\sigma_i s_i \\in \\mathbb{F}_p^\\times$ defines a ring homomorphism $\\psi_\\sigma : \\mathbb{Z}[\\sqrt{q_2}, \\dots, \\sqrt{q_k}] \\to \\mathbb{F}_p$ for every sign vector $\\sigma \\in \\{\\pm 1\\}^{k-1}$ (well-defined because $\\{\\sqrt{d} : d \\mid Q\\}$ is $\\mathbb{Q}$-linearly independent by the induction hypothesis).',
         isKeyManipulation: true,
         tag: 'hom-fp',
         chips: [{ text: '$\\psi_\\sigma(A)^2 \\equiv q_1 \\psi_\\sigma(B)^2 \\pmod{p}$', tone: 'green', tag: 'hom-fp' }],
@@ -1428,13 +1442,13 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
           '\\left(\\frac{q_1}{p}\\right) = -1 \\implies \\psi_\\sigma(B) \\equiv 0 \\pmod{p} \\;\\; (\\forall\\, \\sigma \\in \\{\\pm 1\\}^{k-1})',
           '\\sum_{\\sigma \\in \\{\\pm 1\\}^{k-1}} \\Bigl(\\prod_{q_i \\mid d_0} \\sigma_i\\Bigr) \\psi_\\sigma(B) = 2^{k-1} b_{d_0} \\prod_{q_i \\mid d_0} s_i \\equiv 0 \\pmod{p} \\implies p \\mid b_{d_0} \\implies b_{d_0} = 0',
         ],
-        note: 'Because $q_1$ is a quadratic non-residue modulo $p$, $\\psi_\\sigma(A)^2 \\equiv q_1 \\psi_\\sigma(B)^2 \\pmod{p}$ forces $\\psi_\\sigma(B) \\equiv 0 \\pmod{p}$ for all $2^{k-1}$ choices of $\\sigma$. Weighting by $\\prod_{q_i \\mid d_0} \\sigma_i$ and summing cancels every $d \\neq d_0$ identically; since $p \\nmid 2 s_i$ and $p > |b_{d_0}|$, every $b_{d_0} = 0$, forcing $B = 0$ and $A = 0$ (MONT Thm 9.6.1).',
+        note: 'Because $q_1$ is a quadratic non-residue modulo $p$, $\\psi_\\sigma(A)^2 \\equiv q_1 \\psi_\\sigma(B)^2 \\pmod{p}$ forces $\\psi_\\sigma(B) \\equiv 0 \\pmod{p}$ for all $2^{k-1}$ choices of $\\sigma$. Weighting by $\\prod_{q_i \\mid d_0} \\sigma_i$ and summing cancels every $d \\neq d_0$ identically; since $p \\nmid 2 s_i$ and $p > |b_{d_0}|$, every $b_{d_0} = 0$, forcing $B = 0$, hence $A = 0$, and therefore every $a_d = 0$ by the induction hypothesis on $\\{\\sqrt{d} : d \\mid Q\\}$ (MONT Thm 9.6.1).',
         isKeyManipulation: true,
         tag: 'walsh-kill',
         chips: [{ text: 'Sign average forces $b_d = 0$ $\\forall d$', tone: 'violet', tag: 'walsh-kill' }],
       },
       {
-        label: '4. Bonus QR Application: Fibonacci Entry Divisibility p | F(p − (5/p))',
+        label: '4. Companion QR Application: Fibonacci Entry Divisibility p | F(p − (5/p))',
         math: [
           '2^{n-1} F_n = \\sum_{\\substack{1 \\le k \\le n \\\\ k \\text{ odd}}} \\binom{n}{k} 5^{(k-1)/2} \\implies F_p \\equiv 5^{(p-1)/2} \\equiv \\left(\\frac{5}{p}\\right) \\pmod{p}',
           '2 F_{p+1} \\equiv 2^p F_{p+1} \\equiv \\binom{p+1}{1} + \\binom{p+1}{p} 5^{(p-1)/2} \\equiv 1 + \\left(\\frac{5}{p}\\right) \\pmod{p} \\implies p \\mid F_{p - \\left(\\frac{5}{p}\\right)}',

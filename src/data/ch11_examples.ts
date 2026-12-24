@@ -317,10 +317,10 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '3. Parametrize (e, o, x) and Extract p⁴ − q⁴ = u²',
         math: [
-          'e = 2st = 2v^2, \\quad o = s^2 - t^2 = u^2, \\quad x = s^2 + t^2 \\quad (\\gcd(s, t) = 1)',
+          'e := 2v^2 \\; (\\text{even leg}),\\; o := u^2 \\; (\\text{odd leg}): \\qquad e = 2st = 2v^2, \\quad o = s^2 - t^2 = u^2, \\quad x = s^2 + t^2 \\quad (\\gcd(s, t) = 1)',
           'st = v^2 \\implies s = p^2,\\; t = q^2 \\implies u^2 = p^4 - q^4 = (p^2 + q^2)(p^2 - q^2)',
         ],
-        note: 'Parametrizing the primitive triple $(e, o, x)$ forces $st = v^2$ with $\\gcd(s, t) = 1$, so $s = p^2$ and $t = q^2$. Since $p, q$ are coprime of opposite parity, $p^2 + q^2$ and $p^2 - q^2$ are both odd and coprime.',
+        note: 'Labeling the even leg $e := 2v^2$ and odd leg $o := u^2$ from $\\{a, b\\} = \\{2v^2, u^2\\}$, parametrizing the primitive triple $(e, o, x)$ forces $st = v^2$ with $\\gcd(s, t) = 1$, so $s = p^2$ and $t = q^2$. Since $p, q$ are coprime of opposite parity, $p^2 + q^2$ and $p^2 - q^2$ are both odd and coprime.',
         isKeyManipulation: true,
         tag: 'we-11.20-p4',
         chips: [{ text: '(p² + q²)(p² − q²) = u²', tone: 'blue' }],

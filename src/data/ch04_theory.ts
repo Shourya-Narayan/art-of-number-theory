@@ -37,13 +37,16 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '3. Two Recurring Structures in Chapter 4',
-        math: ['R \\mapsto R + c,\\; aR \\;(\\text{for } R = \\mathbb{Z}/m\\mathbb{Z},\\; \\gcd(a, m) = 1), \\qquad \\mathbb{Z}/M\\mathbb{Z} \\cong \\prod_{i=1}^k \\mathbb{Z}/m_i\\mathbb{Z} \\;\\bigl(M = \\prod_{i=1}^k m_i\\text{ pairwise coprime}\\bigr)'],
-        note: 'Most arguments in this chapter rely on one of two structural facts: translations and coprime scalings permute $\\mathbb{Z}/m\\mathbb{Z}$, and CRT splits a composite modulus across pairwise coprime factors.',
+        label: '3. Concrete Residue Classes, Negative Inputs, and Incongruence',
+        math: [
+          '-3 = (-1)\\cdot 7 + 4 \\implies -3 \\equiv 4 \\pmod{7}, \\qquad 10 - 4 = 6 \\; (5 \\nmid 6) \\implies 10 \\not\\equiv 4 \\pmod{5}',
+          '\\mathbb{Z} = [0]_m \\sqcup [1]_m \\sqcup \\dots \\sqcup [m - 1]_m',
+        ],
+        note: 'To find the least nonnegative residue of a negative integer such as $-3 \\pmod{7}$, add multiples of $7$ until landing in $\\{0, \\dots, 6\\}$, giving $-3 \\equiv 4 \\pmod{7}$. Conversely, $10 \\not\\equiv 4 \\pmod{5}$ because $5 \\nmid (10 - 4)$; overall, the $m$ residue classes $[0]_m, \\dots, [m - 1]_m$ partition $\\mathbb{Z}$ disjointly.',
         tag: 'engines',
         chips: [
-          { text: '$\\mathbb{Z}/m\\mathbb{Z}$', tone: 'blue', tag: 'engines' },
-          { text: '$a \\not\\equiv b \\pmod{m}$', tone: 'red', tag: 'engines' },
+          { text: '$-3 \\equiv 4 \\pmod{7}$', tone: 'blue', tag: 'engines' },
+          { text: '$10 \\not\\equiv 4 \\pmod{5}$', tone: 'red', tag: 'engines' },
         ],
       },
     ],
@@ -102,19 +105,6 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         chips: [
           { text: '$P(a) \\equiv P(b) \\pmod{m}$', tone: 'violet', tag: 'poly' },
           { text: '$(a - b) \\mid (P(a) - P(b))$', tone: 'blue', tag: 'poly' },
-        ],
-      },
-      {
-        label: '4. Corollaries: Divisibility Tests and Non-Prime Values of Polynomials',
-        math: [
-          '10 \\equiv 1 \\pmod{9},\\; 10 \\equiv -1 \\pmod{11},\\; 10^3 \\equiv -1 \\pmod{1001}',
-          '|P(n_0)| = p \\implies P(n_0 + kp) \\equiv P(n_0) \\equiv 0 \\pmod{p}',
-        ],
-        note: 'Evaluating $N = \\sum d_j 10^j$ recovers Theorem 3.8 cleanly; for non-constant $P \\in \\mathbb{Z}[X]$, $|P(n_0 + kp)| \\to \\infty$ produces composite multiples of $p$ (e.g., $P(n) = n^2 + n + 41$ gives $P(41) = 41 \\cdot 43$ and $P(40) = 41^2$).',
-        tag: 'cor',
-        chips: [
-          { text: '$P(n_0 + kp) \\equiv 0 \\pmod{p}$', tone: 'red', tag: 'cor' },
-          { text: '$P(41) = 41 \\cdot 43$', tone: 'gold', tag: 'cor' },
         ],
       },
     ],
@@ -219,10 +209,10 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Least-Absolute Residues and Repeated Squaring',
         math: [
-          '100 = 64 + 32 + 4: \\quad 3^2 \\equiv 9,\\; 3^4 \\equiv 13,\\; 3^8 \\equiv -1,\\; 3^{16} \\equiv 1 \\pmod{17}',
-          '3^{100} = 3^{64} \\cdot 3^{32} \\cdot 3^4 \\equiv 1 \\cdot 1 \\cdot 13 \\equiv 13 \\pmod{17}',
+          '100 = 64 + 32 + 4: \\quad 3^2 = 9 \\equiv -8,\\; 3^4 \\equiv 64 \\equiv -4,\\; 3^8 \\equiv (-4)^2 = 16 \\equiv -1,\\; 3^{16} \\equiv 1 \\pmod{17}',
+          '3^{100} = 3^{64} \\cdot 3^{32} \\cdot 3^4 \\equiv 1 \\cdot 1 \\cdot (-4) \\equiv 13 \\pmod{17}',
         ],
-        note: 'Replacing $16$ by $-1 \\pmod{17}$ and expanding the exponent in base $2$ evaluates $3^{100} \\pmod{17}$ in $\\mathcal{O}(\\log e)$ multiplications without ever handling large numbers.',
+        note: 'Using the least-absolute CRS $\\{0, \\pm 1, \\dots, \\pm 8\\}$ modulo $17$ keeps every squaring tiny ($3^4 \\equiv -4$, $3^8 \\equiv 16 \\equiv -1$), evaluating $3^{100} \\equiv 13 \\pmod{17}$ in four squarings without handling large numbers.',
         tag: 'binexp',
         chips: [{ text: '$3^{100} \\equiv 13 \\pmod{17}$', tone: 'blue', tag: 'binexp' }],
       },
@@ -518,6 +508,46 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         ],
       },
     ],
+    altSolutions: [
+      {
+        title: 'Proof 2 · Factor-Free Inductive Merge via Bézout & Distributivity',
+        summary: 'Merge congruences two at a time using Linear Congruences (Thm 4.5) and gcd-lcm distributivity (Thm 2.14), without ever factoring any modulus.',
+        steps: [
+          {
+            label: '1. Base case r = 2 via Linear Congruence (Thm 4.5)',
+            math: [
+              'x = a_1 + m_1 t \\equiv a_2 \\pmod{m_2} \\iff m_1 t \\equiv a_2 - a_1 \\pmod{m_2}',
+              'd = \\gcd(m_1, m_2) \\mid (a_2 - a_1) \\implies \\exists!\\, t \\pmod{\\frac{m_2}{d}} \\implies \\exists!\\, x \\pmod{\\operatorname{lcm}(m_1, m_2)}',
+            ],
+            note: 'Parametrizing the first congruence as $x = a_1 + m_1 t$ converts the second into $m_1 t \\equiv a_2 - a_1 \\pmod{m_2}$. By Theorem 4.5, this is solvable iff $d = \\gcd(m_1, m_2)$ divides $a_2 - a_1$, pinning down $t$ uniquely modulo $m_2/d$ and hence $x$ uniquely modulo $m_1 m_2 / d = \\operatorname{lcm}(m_1, m_2)$.',
+            isKeyManipulation: true,
+            tag: 'gcrt-alt-r2',
+            chips: [{ text: '$m_1 t \\equiv a_2 - a_1 \\pmod{m_2}$', tone: 'blue', tag: 'gcrt-alt-r2' }],
+          },
+          {
+            label: '2. Inductive merge of x ≡ A (mod Lᵣ) with x ≡ aᵣ₊₁ (mod mᵣ₊₁)',
+            math: [
+              'L_r = \\operatorname{lcm}(m_1, \\dots, m_r), \\qquad g := \\gcd(L_r,\\; m_{r+1})',
+              '\\text{Solvable} \\iff g \\mid (A - a_{r+1})',
+            ],
+            note: 'By the induction hypothesis, the first $r$ congruences collapse to a single congruence $x \\equiv A \\pmod{L_r}$. Applying Step 1 to this congruence together with $x \\equiv a_{r+1} \\pmod{m_{r+1}}$ yields a unique solution modulo $\\operatorname{lcm}(L_r, m_{r+1}) = L_{r+1}$ precisely when $g = \\gcd(L_r, m_{r+1})$ divides $A - a_{r+1}$.',
+            tag: 'gcrt-alt-step',
+            chips: [{ text: 'Need $\\gcd(L_r, m_{r+1}) \\mid (A - a_{r+1})$', tone: 'gold', tag: 'gcrt-alt-step' }],
+          },
+          {
+            label: '3. Verify g | (A − aᵣ₊₁) by gcd-lcm distributivity',
+            math: [
+              'g = \\gcd\\bigl(\\operatorname{lcm}(m_1, \\dots, m_r),\\; m_{r+1}\\bigr) = \\operatorname{lcm}\\bigl(\\gcd(m_1, m_{r+1}),\\; \\dots,\\; \\gcd(m_r, m_{r+1})\\bigr)',
+              '\\forall i \\le r:\\; \\gcd(m_i, m_{r+1}) \\mid (A - a_i) + (a_i - a_{r+1}) = A - a_{r+1} \\implies g \\mid (A - a_{r+1})',
+            ],
+            note: 'For each $1 \\le i \\le r$, $\\gcd(m_i, m_{r+1})$ divides both $A - a_i$ (since $A \\equiv a_i \\pmod{m_i}$) and $a_i - a_{r+1}$ (by pairwise compatibility), hence divides $A - a_{r+1}$. By the distributive lattice law (Thm 2.14), $g$ equals the least common multiple of these $\\gcd(m_i, m_{r+1})$, so $g \\mid (A - a_{r+1})$ and the induction closes without factoring.',
+            isKeyManipulation: true,
+            tag: 'gcrt-alt-dist',
+            chips: [{ text: 'Distributive law closes induction', tone: 'green', tag: 'gcrt-alt-dist' }],
+          },
+        ],
+      },
+    ],
     takeaway:
       'In practice, prime-power splitting both checks compatibility and solves the system: keep only the highest power $p_k^{e_k}$ of each prime and apply standard CRT modulo $L = \\operatorname{lcm}(m_1, \\dots, m_r)$.',
     pitfall:
@@ -698,14 +728,14 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     mode: 'algebraic',
     page: 146,
     statement:
-      'Let $m \\ge 1$ and suppose $a, b, k \\in \\mathbb{Z}$ are all coprime to $m$. Then: (1) Scaling and Compatibility: $\\frac{kr}{ka} \\equiv \\frac{r}{a} \\pmod{m}$; moreover, if $r \\equiv r\' \\pmod{m}$ and $a \\equiv a\' \\pmod{m}$, then $\\frac{r}{a} \\equiv \\frac{r\'}{a\'} \\pmod{m}$. (2) Fraction Arithmetic: $\\frac{r}{a} + \\frac{s}{b} \\equiv \\frac{rb + sa}{ab} \\pmod{m}$ and $\\frac{r}{a} \\cdot \\frac{s}{b} \\equiv \\frac{rs}{ab} \\pmod{m}$. (3) Rational Localization Ring $\\mathbb{Z}_{(m)}$: Let $\\mathbb{Z}_{(m)}$ be the set of rational numbers expressible as $p/q \\in \\mathbb{Q}$ with $p, q \\in \\mathbb{Z}$ and $\\gcd(q, m) = 1$. Then $\\mathbb{Z}_{(m)}$ is a subring of $\\mathbb{Q}$, and the reduction map $\\pi_m : \\mathbb{Z}_{(m)} \\to \\mathbb{Z}/m\\mathbb{Z}$ defined by $\\pi_m(p/q) = p q^{-1} \\bmod m$ is a well-defined ring homomorphism.',
+      'Let $m \\ge 1$ and suppose $a, b, k \\in \\mathbb{Z} \\setminus \\{0\\}$ are all coprime to $m$. Then: (1) Scaling and Compatibility: $\\frac{kr}{ka} \\equiv \\frac{r}{a} \\pmod{m}$; moreover, if $r_1 \\equiv r_2 \\pmod{m}$ and $a_1 \\equiv a_2 \\pmod{m}$ with $a_1, a_2 \\neq 0$ and $\\gcd(a_1, m) = 1$, then $\\frac{r_1}{a_1} \\equiv \\frac{r_2}{a_2} \\pmod{m}$. (2) Fraction Arithmetic: $\\frac{r}{a} + \\frac{s}{b} \\equiv \\frac{rb + sa}{ab} \\pmod{m}$ and $\\frac{r}{a} \\cdot \\frac{s}{b} \\equiv \\frac{rs}{ab} \\pmod{m}$. (3) Rational Localization Ring $\\mathbb{Z}_{(m)}$: Let $\\mathbb{Z}_{(m)}$ be the set of rational numbers expressible as $p/q \\in \\mathbb{Q}$ with $p, q \\in \\mathbb{Z}$, $q \\neq 0$, and $\\gcd(q, m) = 1$. Then $\\mathbb{Z}_{(m)}$ is a subring of $\\mathbb{Q}$, and the reduction map $\\pi_m : \\mathbb{Z}_{(m)} \\to \\mathbb{Z}/m\\mathbb{Z}$ defined by $\\pi_m(p/q) = p q^{-1} \\bmod m$ is a well-defined ring homomorphism.',
     keyIdea:
       'Multiply through by the coprime common denominator $ab$ to verify that ordinary rational addition, multiplication, and scaling commute with reduction modulo $m$, producing a ring homomorphism $\\pi_m : \\mathbb{Z}_{(m)} \\to \\mathbb{Z}/m\\mathbb{Z}$.',
     steps: [
       {
         label: '1. Scaling and Representative Independence',
-        math: ['ax \\equiv r \\pmod{m} \\implies (ka)x \\equiv kr \\pmod{m}, \\qquad a\'x \\equiv ax \\equiv r \\equiv r\' \\pmod{m}'],
-        note: 'Because $\\gcd(ka, m) = 1$ and $\\gcd(a\', m) = 1$, both scaled and shifted congruences have a unique solution modulo $m$, which must coincide with $x$.',
+        math: ['ax \\equiv r \\pmod{m} \\implies (ka)x \\equiv kr \\pmod{m}, \\qquad a_2 x \\equiv a_1 x \\equiv r_1 \\equiv r_2 \\pmod{m}'],
+        note: 'Because $\\gcd(ka, m) = 1$ and $\\gcd(a_2, m) = \\gcd(a_1, m) = 1$, both the scaled congruence and the shifted congruence have a unique solution modulo $m$, which must coincide with $x$.',
         tag: 'scale',
         chips: [{ text: '$\\frac{kr}{ka} \\equiv \\frac{r}{a} \\pmod{m}$', tone: 'blue', tag: 'scale' }],
       },
@@ -728,7 +758,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '\\mathbb{Z}_{(m)} = \\left\\{\\frac{p}{q} \\in \\mathbb{Q} : \\gcd(q, m) = 1\\right\\}, \\qquad \\pi_m\\!\\left(\\frac{p}{q}\\right) = pq^{-1} \\bmod m',
         ],
-        note: '$1 = 1/1 \\in \\mathbb{Z}_{(m)}$ and $\\gcd(q_1 q_2, m) = 1$ close $\\mathbb{Z}_{(m)}$ under subtraction and multiplication. If $p/q = p\'/q\'$ with $\\gcd(q, m) = \\gcd(q\', m) = 1$, then $pq\' = p\'q$ forces $pq^{-1} \\equiv p\'(q\')^{-1} \\pmod{m}$, so $\\pi_m$ is well-defined; Step 2 shows $\\pi_m$ preserves $+$, $\\times$, and $1$. Thus $H_4 = \\frac{25}{12} \\in \\mathbb{Z}_{(5)}$ satisfies $\\pi_5(H_4) \\equiv (1 - 1) + (3 + 2) \\equiv 0 \\pmod{5}$ without evaluating $25$.',
+        note: '$1 = 1/1 \\in \\mathbb{Z}_{(m)}$ and $\\gcd(q_1 q_2, m) = 1$ close $\\mathbb{Z}_{(m)}$ under subtraction and multiplication. If $p_1/q_1 = p_2/q_2$ with $\\gcd(q_1, m) = \\gcd(q_2, m) = 1$, then $p_1 q_2 = p_2 q_1$ forces $p_1 q_1^{-1} \\equiv p_2 q_2^{-1} \\pmod{m}$, so $\\pi_m$ is well-defined; Step 2 shows $\\pi_m$ preserves $+$, $\\times$, and $1$. Thus $H_4 = \\frac{25}{12} \\in \\mathbb{Z}_{(5)}$ satisfies $\\pi_5(H_4) \\equiv (1 - 1) + (3 + 2) \\equiv 0 \\pmod{5}$ without evaluating $25$.',
         tag: 'loc',
         chips: [
           { text: '$\\pi_m : \\mathbb{Z}_{(m)} \\to \\mathbb{Z}/m\\mathbb{Z}$', tone: 'violet', tag: 'loc' },
@@ -934,7 +964,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     page: 147,
     source: 'Curriculum Pillar · p-adic Lifting Bridge',
     statement:
-      'Let $P(x) \\in \\mathbb{Z}[x]$, $p$ be a prime, and $r_k \\in \\mathbb{Z}$ satisfy $P(r_k) \\equiv 0 \\pmod{p^k}$ ($k \\ge 1$). (1) If $p \\nmid P\'(r_k)$ (simple root), there is a unique lift $r_{k+1} \\equiv r_k \\pmod{p^k}$ modulo $p^{k+1}$ with $P(r_{k+1}) \\equiv 0 \\pmod{p^{k+1}}$, given by Newton’s step $r_{k+1} \\equiv r_k - P(r_k)(P\'(r_k))^{-1} \\pmod{p^{k+1}}$. (2) If $p \\mid P\'(r_k)$ (singular root), then $r_k$ lifts to all $p$ values $r_k + t p^k$ when $p^{k+1} \\mid P(r_k)$, and to $0$ values when $p^{k+1} \\nmid P(r_k)$. (3) More generally, if $P(r) \\equiv 0 \\pmod{p^k}$ and $v_p(P\'(r)) = j$ with $k \\ge 2j + 1$, then there is a lift $r\' \\equiv r \\pmod{p^{k-j}}$ satisfying $P(r\') \\equiv 0 \\pmod{p^{k+1}}$ and $v_p(P\'(r\')) = j$, unique modulo $p^{k+1-j}$ (yielding $p^j$ solutions modulo $p^{k+1}$ congruent to $r \\pmod{p^{k-j}}$, and inductively a unique residue modulo $p^{m-j}$ for every $m \\ge k$).',
+      'Let $P(x) \\in \\mathbb{Z}[x]$, $p$ be a prime, and $r_k \\in \\mathbb{Z}$ satisfy $P(r_k) \\equiv 0 \\pmod{p^k}$ ($k \\ge 1$). (1) If $p \\nmid P\'(r_k)$ (simple root), there is a unique lift $r_{k+1} \\equiv r_k \\pmod{p^k}$ modulo $p^{k+1}$ with $P(r_{k+1}) \\equiv 0 \\pmod{p^{k+1}}$, given by Newton’s step $r_{k+1} \\equiv r_k - P(r_k)(P\'(r_k))^{-1} \\pmod{p^{k+1}}$. (2) If $p \\mid P\'(r_k)$ (singular root), then $r_k$ lifts to all $p$ values $r_k + t p^k$ when $p^{k+1} \\mid P(r_k)$, and to $0$ values when $p^{k+1} \\nmid P(r_k)$. (3) More generally, if $P(r) \\equiv 0 \\pmod{p^k}$ and $v_p(P\'(r)) = j$ with $k \\ge 2j + 1$, then there is a lift $s \\equiv r \\pmod{p^{k-j}}$ satisfying $P(s) \\equiv 0 \\pmod{p^{k+1}}$ and $v_p(P\'(s)) = j$, unique modulo $p^{k+1-j}$ (yielding $p^j$ solutions modulo $p^{k+1}$ congruent to $r \\pmod{p^{k-j}}$, and inductively a unique residue modulo $p^{m-j}$ for every $m \\ge k$).',
     keyIdea:
       'Expand $P(r_k + t p^k)$ by Taylor’s formula: every term of order $m \\ge 2$ carries $p^{mk} \\equiv 0 \\pmod{p^{k+1}}$, leaving a linear congruence $t P\'(r_k) \\equiv -P(r_k)/p^k \\pmod{p}$ for the next base-$p$ digit $t$.',
     whyItWorks:
@@ -969,9 +999,9 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         label: '3. Singular Case (p | P\'(rₖ)) and Generalized 2j + 1 Threshold',
         math: [
           'p \\mid P\'(r_k): \\quad 0 \\cdot t \\equiv -\\frac{P(r_k)}{p^k} \\pmod{p} \\implies \\begin{cases} p \\text{ lifts} & \\text{if } p^{k+1} \\mid P(r_k), \\\\ 0 \\text{ lifts} & \\text{if } p^{k+1} \\nmid P(r_k) \\end{cases}',
-          'v_p(P\'(r)) = j,\\; k \\ge 2j + 1: \\quad P(r + t p^{k-j}) \\equiv P(r) + t p^{k-j} P\'(r) \\pmod{p^{k+1}}',
+          'P\'(r) = p^j u \\; (p \\nmid u),\\; k \\ge 2j + 1: \\quad P(r + t p^{k-j}) \\equiv P(r) + t p^k u \\equiv 0 \\pmod{p^{k+1}} \\iff t u \\equiv -\\frac{P(r)}{p^k} \\pmod{p}',
         ],
-        note: 'When $v_p(P\'(r)) = j \\ge 1$, stepping by $p^{k-j}$ keeps all higher terms divisible by $p^{2(k-j)}$, which vanishes modulo $p^{k+1}$ precisely when $2(k - j) \\ge k + 1$, i.e., $k \\ge 2j + 1$. Since $k - j \\ge j + 1 > j$, $P\'(r\') \\equiv P\'(r) \\pmod{p^{k-j}}$ preserves $v_p(P\'(r\')) = j$.',
+        note: 'When $v_p(P\'(r)) = j \\ge 1$, write $P\'(r) = p^j u$ ($p \\nmid u$) and step by $s = r + t p^{k-j}$. Every higher Taylor term carries $p^{2(k-j)}$, which vanishes modulo $p^{k+1}$ precisely when $2(k - j) \\ge k + 1$, i.e., $k \\ge 2j + 1$. Dividing $P(r) + t p^k u \\equiv 0 \\pmod{p^{k+1}}$ by $p^k$ yields $t u \\equiv -P(r)/p^k \\pmod{p}$, uniquely fixing $t \\pmod{p}$ and hence $s \\pmod{p^{k+1-j}}$ (giving $p^{k+1}/p^{k+1-j} = p^j$ solutions modulo $p^{k+1}$), while $k - j \\ge j + 1 > j$ preserves $v_p(P\'(s)) = j$.',
         tag: 'singular',
         chips: [{ text: '$2(k - j) \\ge k + 1 \\iff k \\ge 2j + 1$', tone: 'violet', tag: 'singular' }],
       },
@@ -979,7 +1009,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         label: '4. Worked Lifts: √2 mod 7³ and Singular √1 mod 2⁴',
         math: [
           'P(x) = x^2 - 2,\\; p = 7: \\quad r_1 = 3 \\xrightarrow{t=1} r_2 = 10 \\xrightarrow{t=2} r_3 = 108 \\quad (108^2 - 2 = 34 \\cdot 7^3)',
-          'P(x) = x^2 - 1,\\; p = 2,\\; j = 1: \\quad r \\equiv 3 \\pmod{8},\\; P(3 + 4t) \\equiv 8(1 + t) \\pmod{16} \\implies t \\equiv 1 \\pmod{2} \\implies r\' \\equiv 7 \\pmod{8} \\; (7, 15 \\bmod 16)',
+          'P(x) = x^2 - 1,\\; p = 2,\\; j = 1: \\quad r \\equiv 3 \\pmod{8},\\; P(3 + 4t) \\equiv 8(1 + t) \\pmod{16} \\implies t \\equiv 1 \\pmod{2} \\implies s \\equiv 7 \\pmod{8} \\; (7, 15 \\bmod 16)',
         ],
         note: 'For $x^2 - 2$ modulo $7$, $P\'(3) = 6 \\equiv -1 \\pmod{7}$ is invertible, so $3 \\to 10 \\to 108$ lifts uniquely; for $x^2 - 1$ modulo $2^k$, $j = v_2(2x) = 1$ requires $k \\ge 3$ and steps of $2^{k-1}$ rather than $2^k$.',
         tag: 'worked',

@@ -160,7 +160,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/thm-5.18': {
     whyItWorks:
-      'Any prime divisor $q$ of $(2P)^2 + 1$ is odd and satisfies $(2P)^2 \\equiv -1 \\pmod{q}$. Raising both sides to $(q - 1)/2$ and applying Fermat’s Little Theorem gives $(-1)^{(q-1)/2} \\equiv 1 \\pmod{q}$, so $q \\equiv 1 \\pmod{4}$. Because every prime in $S$ divides $2P$, $q$ cannot lie in $S$.',
+      'Given any finite set $S$ of primes congruent to $1 \\pmod{4}$ with product $P$, any prime divisor $q$ of $(2P)^2 + 1$ is odd and satisfies $(2P)^2 \\equiv -1 \\pmod{q}$. Raising both sides to $(q - 1)/2$ and applying Fermat’s Little Theorem gives $(-1)^{(q-1)/2} \\equiv 1 \\pmod{q}$, so $q \\equiv 1 \\pmod{4}$. Because every prime in $S$ divides $2P$, $q$ cannot lie in $S$.',
     toyExample: {
       title: 'Constructing a New 4k + 1 Prime from {5}',
       setup: 'Take $S = \\{5\\}$ and form $N = (2 \\cdot 5)^2 + 1$:',
@@ -203,7 +203,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/thm-5.3': {
     whyItWorks:
-      'By CRT, $a^{n-1} \\equiv 1 \\pmod{n}$ for all units $a$ means $n - 1$ must be a multiple of the exponent of $(\\mathbb{Z}/p^e\\mathbb{Z})^\\times$ for each $p^e \\parallel n$. A square factor $p^2 \\mid n$ fails at $a = 1 + p$ (which has order $p$ modulo $p^2$, while $p \\nmid n - 1$), leaving precisely square-free $n$ with $(p - 1) \\mid (n - 1)$ for all $p \\mid n$.',
+      'By CRT, $a^{n-1} \\equiv 1 \\pmod{n}$ for all units $a$ requires $n - 1$ to be a multiple of the exponent of $(\\mathbb{Z}/p^k\\mathbb{Z})^\\times$ for each $p^k \\parallel n$. If $p^2 \\mid n$, then $a = 1 + n/p$ is coprime to $n$ (every prime factor of $n$ divides $n/p$), yet $n \\mid (n/p)^2$ forces $(1 + n/p)^{n-1} \\equiv 1 + (n - 1)(n/p) \\equiv 1 - n/p \\not\\equiv 1 \\pmod{n}$, ruling out square factors and leaving precisely square-free $n$ with $(p - 1) \\mid (n - 1)$ for all $p \\mid n$.',
     toyExample: {
       title: 'Checking Korselt’s Criterion on 561 = 3 · 11 · 17',
       setup: 'Check the two Korselt conditions on $n = 561$ ($n - 1 = 560$):',
@@ -314,7 +314,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/lem-5.14': {
     whyItWorks:
-      'Because $\\mathbb{F}_p$ is a field, every nonzero element $1, \\dots, p - 1$ is a root of $X^{p-1} - 1$, forcing it to split completely into linear factors. For power sums $S_k$, scaling by a primitive root $g$ permutes the summands and gives $g^k S_k \\equiv S_k \\pmod{p}$, forcing $S_k \\equiv 0$ whenever $g^k \\not\\equiv 1 \\pmod{p}$.',
+      'Because $\\mathbb{F}_p$ is a field, every nonzero element $1, \\dots, p - 1$ is a root of $X^{p-1} - 1$, forcing it to split completely into linear factors. For power sums $S_k$ when $(p - 1) \\nmid k$, writing $k = q(p - 1) + r$ ($1 \\le r \\le p - 2$) shows $X^r - 1$ has at most $r < p - 1$ roots in $\\mathbb{F}_p^\\times$, so some unit $c$ satisfies $c^k \\equiv c^r \\not\\equiv 1 \\pmod{p}$; scaling by $c$ permutes $\\mathbb{F}_p^\\times$ and gives $c^k S_k \\equiv S_k \\pmod{p}$, forcing $S_k \\equiv 0 \\pmod{p}$.',
     toyExample: {
       title: 'Power Sums Modulo 5',
       setup: 'Sum $1^k + 2^k + 3^k + 4^k$ modulo $p = 5$ for $k = 2$ ($4 \\nmid 2$) and $k = 4$ ($4 \\mid 4$):',
@@ -333,7 +333,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/lem-5.15': {
     whyItWorks:
-      'Split $n$ into prime powers $p^e \\parallel n$. Where $p \\mid a$, $a^k \\equiv 0 \\pmod{p^e}$ once $k \\ge e$, and $e \\le \\varphi(p^e) \\le \\varphi(n)$ (with $e = 1$ at $p = 2, e = 1$). Where $p \\nmid a$, $a^k$ cycles with period dividing $\\varphi(n)$. Thus for all $k \\ge \\varphi(n)$, the powers $a^k \\pmod{n}$ are periodic of period $\\varphi(n)$.',
+      'Split $n$ into prime powers $p^e \\parallel n$. Where $p \\mid a$, $a^k \\equiv 0 \\pmod{p^e}$ once $k \\ge e$, and $e \\le \\varphi(p^e) \\le \\varphi(n)$ (with equality $e = \\varphi(p^e)$ only at $p^e = 2$ and $p^e = 4$). Where $p \\nmid a$, $a^k$ cycles with period dividing $\\varphi(n)$. Thus for all $k \\ge \\varphi(n)$, the powers $a^k \\pmod{n}$ are periodic of period $\\varphi(n)$.',
     toyExample: {
       title: 'Reducing 6^k Modulo 20 Without Coprimality',
       setup: 'Here $n = 20 = 4 \\cdot 5$, $\\varphi(20) = 8$, and $\\gcd(6, 20) = 2 > 1$. Track $6^k \\bmod 20$:',
@@ -377,8 +377,8 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     whyItWorks:
       'Because $\\gcd(7, 100) = 1$, Euler’s Theorem gives $7^{40} \\equiv 1 \\pmod{100}$ and Carmichael’s function sharpens this to $7^{20} \\equiv 1 \\pmod{100}$ (in fact $7^4 = 2401 \\equiv 1 \\pmod{100}$). Thus the base congruence depends only on the upper exponent modulo $20$ (or $4$), which we evaluate recursively.',
     toyExample: {
-      title: 'Last Two Digits of 7^(7^7) mod 100',
-      setup: 'For the shorter $3$-tier tower, use $\\lambda(100) = 20$ (and $7^4 \\equiv 1 \\pmod{20}$):',
+      title: 'Alternative Check of 7^(7^7) mod 100 via λ(100) = 20',
+      setup: 'Instead of Euler’s $\\varphi(100) = 40$, Carmichael’s $\\lambda(100) = 20$ (with $7^4 \\equiv 1 \\pmod{20}$) cuts the exponent modulus in half:',
       math: [
         '7^7 \\bmod 20:\\; 7^4 \\equiv 1 \\pmod{20} \\implies 7^7 \\equiv 7^3 = 343 \\equiv 3 \\pmod{20}',
         '7^{7^7} \\equiv 7^3 = 343 \\equiv 43 \\pmod{100}',

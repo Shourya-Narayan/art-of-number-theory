@@ -43,7 +43,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           'a \\cdot (2a) \\cdots ((p - 1)a) \\equiv 1 \\cdot 2 \\cdots (p - 1) \\pmod{p}',
           '(p - 1)!\\,a^{p-1} \\equiv (p - 1)! \\pmod{p} \\implies a^{p-1} \\equiv 1 \\pmod{p}',
         ],
-        note: 'Because $\\gcd((p - 1)!, p) = 1$, Modular Cancellation (Theorem 4.3) cancels $(p - 1)!$, proving (a).',
+        note: 'Multiplying the $p - 1$ elements of $S$ yields $(p - 1)!\\,a^{p-1} \\equiv (p - 1)! \\pmod{p}$. Since $p$ is prime and every factor in $(p - 1)!$ is strictly smaller than $p$, Lemma 1.16(a) gives $\\gcd((p - 1)!, p) = 1$, so Modular Cancellation (Theorem 4.3) cancels $(p - 1)!$ and proves (a).',
         tag: 'cancel',
         chips: [
           { text: '$a^{p-1} \\equiv 1 \\pmod{p}$', tone: 'green', tag: 'cancel' },
@@ -243,7 +243,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     mode: 'algebraic',
     source: 'Burton §16.2 Thm 16.4 (Strong Pseudoprimes)',
     statement:
-      'Let $n > 1$ be an odd integer and write $n - 1 = 2^h m$ with $h \\ge 1$ and $m$ odd. (1) **Strong Fermat Necessary Condition**: If $n$ is prime and $n \\nmid a$, then either $a^m \\equiv 1 \\pmod{n}$ or $a^{2^j m} \\equiv -1 \\pmod{n}$ for some $0 \\le j \\le h - 1$. (2) **Strong Pseudoprime & Witness**: An odd composite $n$ satisfying this condition for a coprime base $a$ is a **strong pseudoprime to base $a$**; any base $a$ ($\\gcd(a, n) = 1$) failing it is a **Miller-Rabin witness** proving $n$ is composite. (3) **No Strong Carmichael Numbers (Rabin)**: Every odd composite $n$ (including every Carmichael number such as $561 = 3 \\cdot 11 \\cdot 17$) has strong witnesses; in fact at least $\\frac{3}{4}(n - 1)$ bases in $\\{1, \\dots, n - 1\\}$ expose compositeness.',
+      'Let $n > 1$ be an odd integer and write $n - 1 = 2^h m$ with $h \\ge 1$ and $m$ odd. (1) **Strong Fermat Necessary Condition**: If $n$ is prime and $n \\nmid a$, then either $a^m \\equiv 1 \\pmod{n}$ or $a^{2^j m} \\equiv -1 \\pmod{n}$ for some $0 \\le j \\le h - 1$. (2) **Strong Pseudoprime & Witness**: An odd composite $n$ satisfying this condition for a coprime base $a$ is a **strong pseudoprime to base $a$**; any base $a \\in \\{1, \\dots, n - 1\\}$ failing it (including any non-coprime base, which automatically fails $a^{n-1} \\equiv 1 \\pmod{n}$) is a **Miller-Rabin witness** proving $n$ is composite. (3) **No Strong Carmichael Numbers (Rabin)**: Every odd composite $n$ (including every Carmichael number such as $561 = 3 \\cdot 11 \\cdot 17$) has strong witnesses; by Rabin’s theorem (stated here without proof), at least $\\frac{3}{4}(n - 1)$ bases in $\\{1, \\dots, n - 1\\}$ expose compositeness.',
     keyIdea:
       'Instead of jumping straight to $a^{n-1} \\bmod n$, factor out the $2$-part $n - 1 = 2^h m$ and track the repeated-squaring chain $a^m, a^{2m}, \\dots, a^{2^h m} \\pmod{n}$. In the field $\\mathbb{F}_p$, the last residue before $1$ must be $-1$, whereas composite moduli admit nontrivial square roots of $1$ that expose compositeness even for Carmichael numbers.',
     whyItWorks:
@@ -290,7 +290,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           'n = 2047 = 23 \\cdot 89:\\; 2046 = 2 \\cdot 1023,\\quad 2^{1023} = (2^{11})^{93} \\equiv 1 \\pmod{2047} \\; (\\text{base-2 strong psp})',
           '\\#\\{\\text{strong liars } a \\in [1, n - 1]\\} \\le \\frac{n - 1}{4} \\implies k \\text{ independent bases: error } \\le 4^{-k}',
         ],
-        note: 'Single-base strong pseudoprimes do exist (the smallest for base $2$ is $2047 = 23 \\cdot 89$, which fails immediately at base $3$ since $3^{1023} \\equiv 1565 \\not\\equiv \\pm 1 \\pmod{2047}$). Unlike ordinary pseudoprimes, Rabin’s theorem guarantees that no odd composite number fools more than $\\frac{1}{4}$ of bases, eliminating Carmichael-type exceptions.',
+        note: 'Single-base strong pseudoprimes do exist (the smallest for base $2$ is $2047 = 23 \\cdot 89$, which fails immediately at base $3$ since $3^{1023} \\equiv 1565 \\not\\equiv \\pm 1 \\pmod{2047}$). By Rabin’s theorem (cited here without proof; its counting argument uses the group structure of $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ from Chapter 9), at most $\\frac{1}{4}(n - 1)$ bases in $\\{1, \\dots, n - 1\\}$ can be strong liars, eliminating Carmichael-type exceptions.',
         tag: 'mr-rabin',
         chips: [{ text: 'Strong liars $\\le (n - 1)/4$', tone: 'violet', tag: 'mr-rabin' }],
       },
@@ -433,7 +433,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Necessity (⇒): Apply FLT to x₀² ≡ −1 (mod p)',
         math: ['1 \\equiv x_0^{p-1} = (x_0^2)^{(p-1)/2} \\equiv (-1)^{(p-1)/2} \\pmod{p}'],
-        note: 'Clearly $p \\nmid x_0$. Because $p \\ge 3$, $1 \\not\\equiv -1 \\pmod{p}$, forcing $(p - 1)/2$ to be even, i.e., $p \\equiv 1 \\pmod{4}$.',
+        note: 'Since $x_0^2 \\equiv -1 \\not\\equiv 0 \\pmod{p}$, we have $p \\nmid x_0$, so Fermat’s Little Theorem (Thm 5.1(a)) gives $1 \\equiv x_0^{p-1} \\equiv (-1)^{(p-1)/2} \\pmod{p}$. Because $p \\ge 3$, $1 \\not\\equiv -1 \\pmod{p}$, forcing $(p - 1)/2$ to be even and hence $p \\equiv 1 \\pmod{4}$.',
         tag: 'nec',
         chips: [{ text: '$1 \\equiv (-1)^{(p-1)/2} \\pmod{p}$', tone: 'blue', tag: 'nec' }],
       },
@@ -522,9 +522,9 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Assume Only Finitely Many 4k + 1 Primes Exist',
         math: [
-          '\\text{Suppose } p_1, p_2, \\dots, p_r \\text{ are all primes } \\equiv 1 \\pmod{4}, \\qquad M := (2 p_1 p_2 \\cdots p_r)^2 + 1',
+          '\\text{Suppose } p_1, p_2, \\dots, p_r \\; (r \\ge 1) \\text{ are all primes } \\equiv 1 \\pmod{4}, \\qquad P := p_1 p_2 \\cdots p_r, \\qquad M := (2P)^2 + 1',
         ],
-        note: 'Notice why we put the factor $2$ inside the square: $2 p_1 \\cdots p_r$ is even, so its square is divisible by $4$ and $M \\equiv 1 \\pmod{4}$ is strictly odd and greater than $1$.',
+        note: 'The list is nonempty since $5 \\equiv 1 \\pmod{4}$ is prime. Putting the factor $2$ inside $M = (2P)^2 + 1$ ensures $2P$ is even, so $(2P)^2$ is divisible by $4$ and $M \\equiv 1 \\pmod{4}$ is odd and strictly greater than $1$.',
         tag: 'p41-setup',
         chips: [{ text: '$M = (2P)^2 + 1$ is odd', tone: 'blue', tag: 'p41-setup' }],
       },
@@ -662,7 +662,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     priority: 'essential',
     page: 178,
     statement:
-      'Euler’s totient function $\\varphi$ is multiplicative: if $\\gcd(m, n) = 1$, then $\\varphi(mn) = \\varphi(m)\\varphi(n)$. Consequently, if $n = p_1^{e_1} p_2^{e_2} \\cdots p_r^{e_r}$ is the canonical prime factorization of $n > 1$, then $\\varphi(n) = \\prod_{i=1}^{r}(p_i^{e_i} - p_i^{e_i - 1}) = n\\prod_{p \\mid n}\\left(1 - \\frac{1}{p}\\right)$.',
+      'Euler’s totient function $\\varphi$ is multiplicative: if $\\gcd(m, n) = 1$, then $\\varphi(mn) = \\varphi(m)\\varphi(n)$. Consequently, if $n = p_1^{e_1} p_2^{e_2} \\cdots p_r^{e_r}$ is the canonical prime factorization of $n > 1$, then $\\varphi(n) = \\prod_{i=1}^{r}(p_i^{e_i} - p_i^{e_i - 1}) = n\\prod_{p \\mid n}\\left(1 - \\frac{1}{p}\\right)$. In particular, $\\varphi(n)$ is even for every $n \\ge 3$.',
     keyIdea:
       'Restrict the CRT ring bijection $\\Psi: \\mathbb{Z}/mn\\mathbb{Z} \\xrightarrow{\\sim} \\mathbb{Z}/m\\mathbb{Z} \\times \\mathbb{Z}/n\\mathbb{Z}$ to units: $\\gcd(x, mn) = 1 \\iff \\gcd(x, m) = \\gcd(x, n) = 1$, so $(\\mathbb{Z}/mn\\mathbb{Z})^\\times \\cong (\\mathbb{Z}/m\\mathbb{Z})^\\times \\times (\\mathbb{Z}/n\\mathbb{Z})^\\times$.',
     steps: [
@@ -756,10 +756,10 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     page: 179,
     statement: 'For every positive integer $n$, $\\sum_{d \\mid n} \\varphi(d) = n$.',
     keyIdea:
-      'Concrete fraction-bucket / divisor-fiber derivation of $\\sum_{d \\mid n} \\varphi(d) = n$: partition $\\{1, 2, \\dots, n\\}$ (equivalently the fractions $1/n, \\dots, n/n$) into disjoint fibers $S_d = \\{1 \\le k \\le n : \\gcd(k, n) = d\\}$ of size $\\varphi(n/d)$, laying the concrete foundation for Chapter 6’s Dirichlet convolution form $\\varphi * \\mathbf{1} = \\operatorname{id}$ (Thm 6.10).',
+      'Partition $\\{1, 2, \\dots, n\\}$ (equivalently the fractions $1/n, \\dots, n/n$) into disjoint fibers $S_d = \\{1 \\le k \\le n : \\gcd(k, n) = d\\}$ of size $\\varphi(n/d)$, summing their cardinalities to $n$ and laying the groundwork for Chapter 6’s convolution identity $\\varphi * \\mathbf{1} = \\operatorname{id}$ (Thm 6.10).',
     steps: [
       {
-        label: '1. Partition {1, 2, …, n} by g = gcd(k, n)',
+        label: '1. Partition {1, 2, …, n} by d = gcd(k, n)',
         math: ['S_d := \\{k \\in \\mathbb{Z} : 1 \\le k \\le n \\text{ and } \\gcd(k, n) = d\\}, \\qquad \\{1, \\dots, n\\} = \\bigsqcup_{d \\mid n} S_d'],
         note: 'Every $k \\in \\{1, \\dots, n\\}$ has a unique greatest common divisor $d = \\gcd(k, n)$ dividing $n$, so the sets $S_d$ are pairwise disjoint and cover $\\{1, \\dots, n\\}$.',
         tag: 'part',
@@ -846,7 +846,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Form the Scaled Reduced Residue System aR',
         math: ['R = \\{r_1, r_2, \\dots, r_{\\varphi(n)}\\}, \\qquad aR = \\{ar_1, ar_2, \\dots, ar_{\\varphi(n)}\\}'],
-        note: 'Because $\\gcd(a, n) = 1$ and $\\gcd(r_i, n) = 1$, every element $ar_i$ satisfies $\\gcd(ar_i, n) = 1$.',
+        note: 'Let $R = \\{r_1, \\dots, r_{\\varphi(n)}\\}$ be a reduced residue system modulo $n$. Since $\\gcd(a, n) = 1$ and $\\gcd(r_i, n) = 1$, Lemma 1.16(a) gives $\\gcd(ar_i, n) = 1$ for every $i$, so every element of $aR$ remains in the unit classes modulo $n$.',
         tag: 'scale',
         chips: [{ text: '$\\gcd(ar_i, n) = 1$', tone: 'blue', tag: 'scale' }],
       },
@@ -1085,15 +1085,15 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '4. Modulo 2 Sierpiński Parity & Row Count 2^(s₂(n))',
+        label: '4. Modulo 2 Sierpiński Parity & Row Count 2^(S₂(n))',
         math: [
           '\\binom{n}{k} \\text{ odd} \\iff \\forall\\, i,\\; k_i \\le n_i \\quad (\\text{bit mask } k \\subseteq n)',
-          '\\#\\{0 \\le k \\le n : \\binom{n}{k} \\text{ odd}\\} = 2^{s_2(n)} \\qquad (\\text{all odd iff } n = 2^r - 1)',
+          'S_2(n) := \\sum_{i=0}^{r} n_i \\implies \\#\\{0 \\le k \\le n : \\binom{n}{k} \\text{ odd}\\} = 2^{S_2(n)} \\qquad (\\text{all odd iff } n = 2^r - 1)',
         ],
-        note: 'At $p = 2$, $\\binom{n_i}{k_i} \\bmod 2$ is nonzero if and only if $k_i \\le n_i$ at every binary digit. Each $1$-bit of $n$ allows two choices for $k_i \\in \\{0, 1\\}$ while each $0$-bit forces $k_i = 0$, giving $2^{s_2(n)}$ odd entries in row $n$ and the fractal Sierpiński pattern.',
+        note: 'At $p = 2$, $\\binom{n_i}{k_i} \\bmod 2$ is nonzero if and only if $k_i \\le n_i$ at every binary digit. Letting $S_2(n) = \\sum n_i$ denote the binary digit sum (number of $1$-bits of $n$, matching Theorem 3.9), each $1$-bit allows two choices $k_i \\in \\{0, 1\\}$ while each $0$-bit forces $k_i = 0$, giving $2^{S_2(n)}$ odd entries in row $n$ and the fractal Sierpiński pattern.',
         isKeyManipulation: true,
         tag: 'solid',
-        chips: [{ text: '$2^{s_2(n)}$ odd entries in row $n$', tone: 'violet', tag: 'row' }],
+        chips: [{ text: '$2^{S_2(n)}$ odd entries in row $n$', tone: 'violet', tag: 'row' }],
       },
     ],
     altSolutions: [
@@ -1160,7 +1160,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Root Bound in Fp[X] (Lagrange’s Polynomial Principle)',
         math: ['p \\nmid \\operatorname{lc}(f),\\; f(r) \\equiv 0 \\pmod{p} \\implies f(X) \\equiv (X - r)q(X) \\pmod{p}, \\qquad \\deg(f \\bmod p) = d \\implies \\#\\text{roots} \\le d'],
-        note: 'By induction on the number of roots $m$, polynomial division by $X - r$ drops the degree by $1$ while each other root $r\' \\not\\equiv r \\pmod{p}$ must be a root of $q(X)$ since $\\mathbb{F}_p$ is a field.',
+        note: 'By induction on $d = \\deg(f \\bmod p)$ (base case $d = 0$: a nonzero constant modulo $p$ has $0$ roots), polynomial division by $X - r$ drops the degree by $1$ while each other root $s \\not\\equiv r \\pmod{p}$ must be a root of $q(X)$ since $\\mathbb{F}_p$ is a field.',
         tag: 'roots',
         chips: [{ text: 'Degree $d \\implies \\le d$ roots', tone: 'blue', tag: 'roots' }],
       },
@@ -1248,7 +1248,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '4. Combine by CRT into the Universal Formula',
         math: ['a^k \\equiv a^{\\varphi(n) + (k \\bmod \\varphi(n))} \\pmod{n} \\qquad (\\forall\\, k \\ge \\varphi(n))'],
-        note: 'Theorem 4.7 combines all prime-power congruences modulo $n$, so adding $+\\varphi(n)$ clears the preperiod tail completely (for example, $6^{2025} \\equiv 6^{40 + 25} = 6^{65} \\equiv 76 \\pmod{100}$).',
+        note: 'Write $k = q\\varphi(n) + r$ with $r = k \\bmod \\varphi(n)$ and $q \\ge 1$ (since $k \\ge \\varphi(n)$). For each $p^e \\parallel n$: if $p \\nmid a$, Euler’s Theorem gives $a^k = (a^{\\varphi(n)})^{q-1} a^{\\varphi(n) + r} \\equiv a^{\\varphi(n) + r} \\pmod{p^e}$; if $p \\mid a$, Step 3 gives $k \\ge \\varphi(n) + r \\ge \\varphi(n) \\ge e$, so both sides vanish modulo $p^e$. Theorem 4.7 combines these modulo $n$ (for example, $6^{2025} \\equiv 6^{40 + 25} = 6^{65} \\equiv 76 \\pmod{100}$).',
         tag: 'eval',
         chips: [{ text: '$a^k \\equiv a^{\\varphi(n) + (k \\bmod \\varphi(n))}$', tone: 'green', tag: 'eval' }],
       },
@@ -1289,9 +1289,9 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         label: '2. Classify Prime Powers: Odd p^k vs. Powers of 2',
         math: [
           'p \\text{ odd}: \\quad S_{p^k} = \\{1, -1\\} \\implies P_{p^k} \\equiv -1 \\pmod{p^k}',
-          '2^k \\; (k \\ge 3): \\quad S_{2^k} = \\{\\pm 1,\\; 2^{k-1} \\pm 1\\} \\implies P_{2^k} = -(2^{2k-2} - 1) \\equiv +1 \\pmod{2^k}',
+          '2^k \\; (k \\ge 3): \\quad S_{2^k} = \\{\\pm 1,\\; 2^{k-1} \\pm 1\\} \\implies P_{2^k} \\equiv -(2^{2k-2} - 1) \\equiv +1 \\pmod{2^k}',
         ],
-        note: 'For odd $p$, $\\gcd(x - 1, x + 1) \\mid 2$ forces $p^k \\mid (x - 1)$ or $p^k \\mid (x + 1)$. For $q = 2$: $P_2 = 1 \\equiv -1 \\pmod{2}$ and $P_4 = 3 \\equiv -1 \\pmod{4}$; for $k \\ge 3$, $x$ odd gives $\\gcd(x - 1, x + 1) = 2$, forcing $2^{k-1} \\mid (x \\pm 1)$ and yielding the $4$ distinct roots $\\{\\pm 1, 2^{k-1} \\pm 1\\}$ whose product is $-(2^{2k-2} - 1) \\equiv +1 \\pmod{2^k}$ since $2k - 2 \\ge k$.',
+        note: 'For odd $p$, $\\gcd(x - 1, x + 1) \\mid 2$ forces $p^k \\mid (x - 1)$ or $p^k \\mid (x + 1)$. For $q = 2$: $P_2 = 1 \\equiv -1 \\pmod{2}$ and $P_4 = 3 \\equiv -1 \\pmod{4}$; for $k \\ge 3$, $x$ odd gives $\\gcd(x - 1, x + 1) = 2$, forcing $2^{k-1} \\mid (x \\pm 1)$ and yielding the $4$ distinct roots $\\{\\pm 1, 2^{k-1} \\pm 1\\}$ whose product is congruent to $-(2^{2k-2} - 1) \\equiv +1 \\pmod{2^k}$ since $2k - 2 \\ge k$.',
         isKeyManipulation: true,
         tag: 'ppow',
         chips: [
@@ -1305,7 +1305,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           'n = 2p^k: \\quad S_{2p^k} \\cong S_2 \\times S_{p^k} = \\{\\pm 1\\} \\implies P_{2p^k} \\equiv -1 \\pmod{2p^k}',
           '\\text{otherwise}: \\quad P_n \\equiv \\left(P_{q_i^{e_i}}\\right)^{|S_{n/q_i^{e_i}}|} \\equiv (\\pm 1)^{\\text{even}} = +1 \\pmod{q_i^{e_i}}',
         ],
-        note: 'Whenever $n \\notin \\{2, 4, p^k, 2p^k\\}$, either $n = 2^k$ ($k \\ge 3$) or $n$ has at least two prime-power factors $q_i^{e_i} \\ge 3$, so every complementary 2-torsion group $S_{n/q_i^{e_i}}$ has even cardinality (a power of $2$, at least $2$), forcing $P_n \\equiv +1 \\pmod{q_i^{e_i}}$ for every $i$ and hence modulo $n$ by Theorem 4.7.',
+        note: 'By CRT (Theorem 4.7), $S_n \\cong S_{q_i^{e_i}} \\times S_{n/q_i^{e_i}}$, so as $x$ ranges over $S_n$, each residue in $S_{q_i^{e_i}}$ appears $|S_{n/q_i^{e_i}}|$ times modulo $q_i^{e_i}$, giving $P_n \\equiv (P_{q_i^{e_i}})^{|S_{n/q_i^{e_i}}|} \\pmod{q_i^{e_i}}$. Whenever $n \\notin \\{2, 4, p^k, 2p^k\\}$, either $n = 2^k$ ($k \\ge 3$) or $n$ has at least two prime-power factors $q_i^{e_i} \\ge 3$, so every complementary $2$-torsion group $S_{n/q_i^{e_i}}$ has even order (a power of $2$, at least $2$), forcing $P_n \\equiv +1 \\pmod{q_i^{e_i}}$ for every $i$ and hence modulo $n$.',
         tag: 'crt',
         chips: [
           { text: '$n \\in \\{2, 4, p^k, 2p^k\\} \\iff -1$', tone: 'green', tag: 'crt' },
@@ -1345,7 +1345,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           'a \\text{ odd}: \\quad a^2 \\equiv 1 \\pmod{8} \\xrightarrow{\\text{ind.}} a^{2^{k-2}} \\equiv 1 \\pmod{2^k} \\; (k \\ge 3), \\quad 5^{2^{k-3}} \\equiv 1 + 2^{k-1} \\not\\equiv 1 \\pmod{2^k}',
           'p \\text{ odd}: \\quad (\\mathbb{Z}/p^k\\mathbb{Z})^{\\times} \\text{ has an element of order } \\varphi(p^k) \\implies \\lambda(p^k) = p^{k-1}(p - 1)',
         ],
-        note: 'Squaring $a^{2^{k-2}} = 1 + 2^k t$ yields $a^{2^{k-1}} = 1 + 2^{k+1}t + 2^{2k}t^2 \\equiv 1 \\pmod{2^{k+1}}$, while $5 = 1 + 4$ maintains $v_2(5^{2^j} - 1) = j + 2$, so $5$ attains exact order $2^{k-2}$ modulo $2^k$.',
+        note: 'Squaring $a^{2^{k-2}} = 1 + 2^k t$ yields $a^{2^{k-1}} = 1 + 2^{k+1}t + 2^{2k}t^2 \\equiv 1 \\pmod{2^{k+1}}$, while $5 = 1 + 4$ maintains $v_2(5^{2^j} - 1) = j + 2$, so $5$ attains exact order $2^{k-2}$ modulo $2^k$. For an odd prime power $p^k$, Theorem 9.9 (primitive roots modulo $p^k$, proved in Chapter 9) supplies a generator of order $\\varphi(p^k)$, giving $\\lambda(p^k) = \\varphi(p^k)$.',
         isKeyManipulation: true,
         tag: 'ppow-exp',
         chips: [
@@ -1374,12 +1374,12 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\lambda(1000) = 100 \\ll 400 = \\varphi(1000)$', tone: 'violet', tag: 'examples' }],
       },
       {
-        label: '4. Equality Criterion & Carmichael Numbers (Korselt)',
+        label: '4. Divisibility λ(n) | φ(n), Equality Criterion & Carmichael Numbers',
         math: [
-          '\\lambda(n) = \\varphi(n) \\iff n \\in \\{1, 2, 4, p^k, 2p^k\\} \\quad (\\text{since } 2 \\mid \\lambda(p_i^{e_i}) \\text{ for all } p_i^{e_i} \\ge 3)',
-          'n = 561 = 3 \\cdot 11 \\cdot 17: \\quad \\lambda(561) = \\operatorname{lcm}(2, 10, 16) = 80 \\mid 560 = n - 1 \\implies a^{560} \\equiv 1 \\pmod{561}',
+          '\\forall\\, i:\\; \\lambda(p_i^{e_i}) \\mid \\varphi(p_i^{e_i}) \\mid \\varphi(n) \\implies \\lambda(n) = \\operatorname{lcm}_i \\lambda(p_i^{e_i}) \\mid \\varphi(n)',
+          '\\lambda(n) = \\varphi(n) \\iff n \\in \\{1, 2, 4, p^k, 2p^k\\}; \\qquad \\lambda(561) = \\operatorname{lcm}(2, 10, 16) = 80 \\mid 560',
         ],
-        note: 'A composite integer $n$ is a Carmichael number (satisfying $a^{n-1} \\equiv 1 \\pmod{n}$ for every $a$ with $\\gcd(a, n) = 1$) if and only if $\\lambda(n) \\mid (n - 1)$, which by Korselt’s criterion holds if and only if $n$ is square-free and $(p - 1) \\mid (n - 1)$ for every prime $p \\mid n$.',
+        note: 'Because each $\\lambda(p_i^{e_i})$ divides $\\varphi(p_i^{e_i})$ and hence $\\varphi(n)$, their least common multiple satisfies $\\lambda(n) \\mid \\varphi(n)$. Equality $\\lambda(n) = \\varphi(n)$ fails in two ways: when $8 \\mid n$ (since $\\lambda(2^k) = 2^{k-2} < 2^{k-1} = \\varphi(2^k)$), or when $n$ has at least two prime-power factors $p_i^{e_i} \\ge 3$ (since $2$ divides every such $\\lambda(p_i^{e_i})$, making their $\\operatorname{lcm}$ strictly smaller than their product). A composite $n$ is a Carmichael number iff $\\lambda(n) \\mid (n - 1)$, as in $n = 561$.',
         tag: 'carmichael',
         chips: [{ text: '$561$: $\\lambda(561) = 80 \\mid 560$', tone: 'gold', tag: 'carmichael' }],
       },

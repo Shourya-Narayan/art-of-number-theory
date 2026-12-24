@@ -55,10 +55,10 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       result: 'Because $v_3(40/12) = -1 < 0$, the fraction $40/12 = 10/3$ is not an integer.',
     },
     quickCheck: {
-      question: 'If $v_5(a) = 2$ and $v_5(b) = 4$, what is $v_5(a + b)$?',
-      options: ['$2$', '$4$', '$6$'],
-      answerIndex: 0,
-      explanation: 'Since $v_5(a) \\neq v_5(b)$, the ultrametric equality case gives $v_5(a + b) = \\min(2, 4) = 2$.',
+      question: 'Which rational number belongs to the local ring $\\mathbb{Z}_{(3)} = \\{r \\in \\mathbb{Q} : v_3(r) \\ge 0\\}$?',
+      options: ['$\\frac{5}{6}$', '$\\frac{15}{14}$', '$\\frac{7}{9}$'],
+      answerIndex: 1,
+      explanation: 'We have $v_3(15/14) = 1 - 0 = 1 \\ge 0$ (no factor of $3$ in the reduced denominator), whereas $v_3(5/6) = -1 < 0$ and $v_3(7/9) = -2 < 0$.',
     },
   },
   '8/thm-8.3': {
@@ -177,7 +177,7 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '8/thm-8.11': {
     whyItWorks:
-      'Although $a^n - b^n$ inherits prime factors from $a^d - b^d$ for proper divisors $d \\mid n$, the cyclotomic cofactor $\\Phi_n(a, b)$ grows fast enough that outside a few small exceptions (such as $2^6 - 1$) it cannot be built solely from old primes.',
+      'Although $a^n - b^n$ inherits prime factors from $a^d - b^d$ for proper divisors $d \\mid n$, Zsigmondy’s theorem (stated here without proof) guarantees that outside the listed exceptions the cyclotomic cofactor $\\Phi_n(a, b)$ supplies a new prime $p$ with $\\operatorname{ord}_p(ab^{-1}) = n$.',
     toyExample: {
       title: 'The Zsigmondy Exception 2⁶ − 1',
       setup: 'Factor $2^n - 1$ for $n = 1, 2, 3, 4, 5, 6$:',

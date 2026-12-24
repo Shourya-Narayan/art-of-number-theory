@@ -30,7 +30,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Extend conventions to 0 and characterize the local ring ℤ₍ₚ₎',
-        math: ['v_p(0) := +\\infty, \\qquad \\mathbb{Z}_{(p)} = \\{r \\in \\mathbb{Q} : v_p(r) \\ge 0\\} = \\left\\{\\frac{a}{b} : a \\in \\mathbb{Z},\\; p \\nmid b\\right\\}'],
+        math: ['v_p(0) := +\\infty, \\qquad \\mathbb{Z}_{(p)} = \\{r \\in \\mathbb{Q} : v_p(r) \\ge 0\\} = \\left\\{\\frac{a}{b} : a \\in \\mathbb{Z},\\; b \\in \\mathbb{Z}_{>0},\\; p \\nmid b\\right\\}'],
         note: 'With $k < +\\infty$, $k + (+\\infty) = +\\infty$, and $\\min(k, +\\infty) = k$, every valuation law extends cleanly to $0$.',
         tag: 'local-ring',
         chips: [{ text: '$r \\in \\mathbb{Z}_{(p)} \\iff p \\nmid \\text{reduced denom}$', tone: 'green', tag: 'local-ring' }],
@@ -126,7 +126,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Factor out the smaller prime power pᵅ on nonzero integers',
         math: ['x = p^\\alpha u, \\quad y = p^\\beta v \\quad (\\alpha \\le \\beta,\\; p \\nmid u, v) \\implies x + y = p^\\alpha\\bigl(u + p^{\\beta - \\alpha} v\\bigr)'],
-        note: 'If $a = 0$ or $b = 0$, both claims hold trivially via $v_p(0) = +\\infty$. For nonzero integers $x, y$, since $\\beta - \\alpha \\ge 0$, the parenthesized factor $u + p^{\\beta - \\alpha} v$ is an integer, immediately giving $p^\\alpha \\mid x + y$, i.e., $v_p(x + y) \\ge \\alpha = \\min(\\alpha, \\beta)$.',
+        note: 'If $a = 0$, both claims follow directly from the convention $v_p(0) = +\\infty$, since $\\min(+\\infty, v_p(b)) = v_p(b) = v_p(0 + b)$ (and symmetrically for $b = 0$). For nonzero integers $x, y$, since $\\beta - \\alpha \\ge 0$, the parenthesized factor $u + p^{\\beta - \\alpha} v$ is an integer, giving $p^\\alpha \\mid (x + y)$ and thus $v_p(x + y) \\ge \\alpha = \\min(\\alpha, \\beta)$.',
         isKeyManipulation: true,
         tag: 'factor-pa',
         chips: [{ text: '$x + y = p^\\alpha(u + p^{\\beta - \\alpha} v)$', tone: 'blue', tag: 'factor-pa' }],
@@ -346,6 +346,46 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$v_p\\binom{m+n}{m} = \\#$ base-$p$ carries', tone: 'gold', tag: 'carry-eq' }],
       },
     ],
+    altSolutions: [
+      {
+        title: 'Proof 2 · Term-by-Term Floor Carry Proof (Direct from Legendre)',
+        summary:
+          'Show that each individual Legendre floor difference $\\lfloor (m+n)/p^k \\rfloor - \\lfloor m/p^k \\rfloor - \\lfloor n/p^k \\rfloor$ equals $1$ if and only if adding $m$ and $n$ in base $p$ produces a carry out of column $k - 1$.',
+        steps: [
+          {
+            label: '1. Expand vₚ(C(m + n, m)) as a sum of Legendre floor differences',
+            math: [
+              'v_p\\!\\binom{m + n}{m} = \\sum_{k=1}^{\\infty} \\left(\\left\\lfloor \\frac{m + n}{p^k} \\right\\rfloor - \\left\\lfloor \\frac{m}{p^k} \\right\\rfloor - \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor\\right)',
+            ],
+            note: 'Applying Legendre’s floor formula (Thm 8.5) to $(m + n)!$, $m!$, and $n!$ writes $v_p\\!\\binom{m+n}{m}$ as a finite sum of terms $t_k := \\lfloor (m + n)/p^k \\rfloor - \\lfloor m/p^k \\rfloor - \\lfloor n/p^k \\rfloor$, each lying in $\\{0, 1\\}$ by Theorem 7.2.',
+            tag: 'kum-alt-sum',
+            chips: [{ text: '$t_k \\in \\{0, 1\\}$ at every level $k$', tone: 'blue', tag: 'kum-alt-sum' }],
+          },
+          {
+            label: '2. Divide m and n by p^k to isolate the remainder sum',
+            math: [
+              'm = q_1 p^k + r_1,\\quad n = q_2 p^k + r_2 \\quad (0 \\le r_1, r_2 < p^k)',
+              't_k = \\left\\lfloor \\frac{r_1 + r_2}{p^k} \\right\\rfloor = \\begin{cases} 1 & \\text{if } r_1 + r_2 \\ge p^k, \\\\ 0 & \\text{if } r_1 + r_2 < p^k \\end{cases}',
+            ],
+            note: 'By the Division Algorithm (Thm 1.3), pulling out the integer quotients $q_1$ and $q_2$ cancels them identically, reducing $t_k$ to $\\lfloor (r_1 + r_2)/p^k \\rfloor$. Since $0 \\le r_1 + r_2 < 2p^k$, this equals $1$ precisely when $r_1 + r_2 \\ge p^k$.',
+            isKeyManipulation: true,
+            tag: 'kum-alt-rem',
+            chips: [{ text: '$t_k = 1 \\iff r_1 + r_2 \\ge p^k$', tone: 'gold', tag: 'kum-alt-rem' }],
+          },
+          {
+            label: '3. Identify r₁ + r₂ ≥ p^k with a carry into column k',
+            math: [
+              'r_1 = \\sum_{i=0}^{k-1} a_i p^i, \\quad r_2 = \\sum_{i=0}^{k-1} b_i p^i \\implies \\bigl(r_1 + r_2 \\ge p^k \\iff c_{k-1} = 1\\bigr)',
+              'v_p\\!\\binom{m + n}{m} = \\sum_{k=1}^{\\infty} t_k = \\sum_{k=1}^{\\infty} c_{k-1} = \\#\\{\\text{base-}p\\text{ carries in } m + n\\}',
+            ],
+            note: 'Because $r_1$ and $r_2$ are the exact integers formed by the lowest $k$ base-$p$ digits (columns $0$ through $k - 1$) of $m$ and $n$, their sum overflows $p^k$ if and only if base-$p$ addition produces a carry $c_{k-1} = 1$ out of column $k - 1$ into column $k$. Summing $t_k = c_{k-1}$ over $k \\ge 1$ counts every carry once.',
+            isKeyManipulation: true,
+            tag: 'kum-alt-carry',
+            chips: [{ text: 'Level $k$ term $=$ carry $c_{k-1}$', tone: 'green', tag: 'kum-alt-carry' }],
+          },
+        ],
+      },
+    ],
     pitfall:
       'Keep the arguments straight in Kummer’s Theorem: $v_p\\!\\binom{N}{k}$ counts the base-$p$ carries when adding $k$ and $N - k$ (not $N$ and $k$), or equivalently the borrows when subtracting $N - k$ in base $p$.',
     takeaway:
@@ -496,7 +536,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
           'n \\text{ odd},\\; p \\mid x + y \\implies v_p(x^n + y^n) = v_p\\bigl(x^n - (-y)^n\\bigr) = v_p(x + y) + v_p(n)',
           '\\text{Fallback when } p \\nmid x - y: \\; d = \\operatorname{ord}_p(xy^{-1}); \\; d \\nmid n \\Rightarrow v_p = 0, \\text{ else lift } (x^d)^{n/d} - (y^d)^{n/d}',
         ],
-        note: 'Checks: $v_3(10^{27} - 1) = 2 + 3 = 5$; $v_5(3^{100} + 2^{100}) = 0$ (even $n$); $v_5(3^{12} - 1) = v_5(81^3 - 1) = v_5(80) + v_5(3) = 1$.',
+        note: 'When $p \\nmid (x - y)$, let $y^{-1}$ be the modular inverse of $y \\pmod{p}$ (Thm 4.5) and $d = \\operatorname{ord}_p(xy^{-1})$ (Ch. 9 Def 9.1): if $d \\nmid n$ then $p \\nmid (x^n - y^n)$, while if $d \\mid n$ then $p \\mid (x^d - y^d)$ restores LTE. Checks: $v_3(10^{27} - 1) = 2 + 3 = 5$; $v_5(3^{100} + 2^{100}) = 0$ (even $n$); $v_5(3^{12} - 1) = v_5(81^3 - 1) = v_5(80) + v_5(3) = 1$.',
         isKeyManipulation: true,
         tag: 'sum-fallback',
         chips: [{ text: 'Sum LTE requires odd $n$', tone: 'gold', tag: 'sum-fallback' }],
@@ -513,7 +553,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
               'n = p^e r \\; (e = v_p(n),\\; p \\nmid r), \\qquad x = y + k p^m \\quad \\bigl(m = v_p(x - y) \\ge 1,\\; p \\nmid k\\bigr)',
               '\\frac{x^r - y^r}{x - y} = \\sum_{j=0}^{r-1} x^{r-1-j} y^j \\equiv r y^{r-1} \\not\\equiv 0 \\pmod{p} \\implies v_p(x^n - y^n) = v_p(x^{p^e} - y^{p^e})',
             ],
-            note: 'Because $x \\equiv y \\pmod{p}$ and $p \\nmid r y$, the geometric cofactor of $(x^{p^e})^r - (y^{p^e})^r$ is coprime to $p$, stripping the $p$-free factor $r$ immediately so only pure prime-power exponents $p^e$ remain.',
+            note: 'If $x = y$, both sides equal $+\\infty$; otherwise write $x = y + k p^m$ with $m = v_p(x - y) \\ge 1$ and $p \\nmid k$. Because $x \\equiv y \\pmod{p}$ and $p \\nmid r y$, the geometric cofactor of $(x^{p^e})^r - (y^{p^e})^r$ is coprime to $p$, stripping the $p$-free factor $r$ immediately so only pure prime-power exponents $p^e$ remain.',
             tag: 'hensel-strip',
             chips: [{ text: 'Write $x = y + k p^m$, $p \\nmid k$', tone: 'blue', tag: 'hensel-strip' }],
           },
@@ -624,7 +664,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $a > b \\ge 1$ be coprime integers ($\\gcd(a, b) = 1$) and let $n \\ge 2$. A prime $p$ is a primitive prime divisor of $a^n - b^n$ (resp. $a^n + b^n$) if $p \\mid a^n - b^n$ (resp. $p \\mid a^n + b^n$) and $p \\nmid a^k - b^k$ (resp. $p \\nmid a^k + b^k$) for every $1 \\le k < n$. (1) Difference Form ($a^n - b^n$): Exists except in precisely two cases: $(a, b, n) = (2, 1, 6)$, or $n = 2$ with $a + b = 2^k$ ($k \\ge 2$). (2) Sum Form ($a^n + b^n$): Exists except in the single case $(a, b, n) = (2, 1, 3)$. (3) Order & Congruence Bonus: Every primitive prime divisor $p$ of $a^n - b^n$ satisfies $p \\nmid b$, $\\operatorname{ord}_p(ab^{-1}) = n$, and $p \\equiv 1 \\pmod{n}$; every primitive prime divisor $p$ of $a^n + b^n$ is odd, satisfies $\\operatorname{ord}_p(ab^{-1}) = 2n$, and $p \\equiv 1 \\pmod{2n}$.',
     keyIdea:
-      'Multiplicative order fixes $\\operatorname{ord}_p(ab^{-1}) = n$ (or $2n$ for sums), forcing $p \\equiv 1 \\pmod{n}$ (or $\\pmod{2n}$); primitive primes of $a^n + b^n$ coincide with primitive primes of $a^{2n} - b^{2n}$, arising inside the cyclotomic polynomial factors $\\Phi_n(a, b)$ (see Ch. 9 Thm 9.4).',
+      'Zsigmondy’s existence theorem for $a^n - b^n$ (Part 1, 1892) is assumed without proof here (its full proof analyzes prime divisors of homogenized cyclotomic polynomials $\\Phi_n(a, b)$; see Ch. 9 Thm 9.4 for the cyclotomic prime arithmetic). Below we prove the order and congruence bounds (Part 3) and reduce the Sum Form (Part 2) directly to Part 1 via $a^{2n} - b^{2n}$.',
     steps: [
       {
         label: '1. Prove order & congruence bonus p ≡ 1 (mod n) for differences',
@@ -636,15 +676,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Prove p is odd and p ≡ 1 (mod 2n) for sums aⁿ + bⁿ (n ≥ 2)',
-        math: ['(ab^{-1})^n \\equiv -1 \\pmod{p} \\implies d = \\operatorname{ord}_p(ab^{-1}) \\mid 2n,\\; d \\nmid n \\implies d = 2k,\\; (ab^{-1})^k \\equiv -1 \\implies k = n \\implies p \\equiv 1 \\pmod{2n}'],
-        note: 'Notice $p = 2$ cannot be primitive for $a^n + b^n$ ($n \\ge 2$) because $2 \\mid a^n + b^n$ forces $a, b$ odd and hence $2 \\mid a + b$ at $k = 1$.',
+        math: [
+          'p \\mid (a^n + b^n) \\text{ primitive } (n \\ge 2) \\implies p \\text{ odd},\\; (ab^{-1})^n \\equiv -1 \\pmod{p},\\; (ab^{-1})^{2n} \\equiv 1 \\pmod{p}',
+          'd := \\operatorname{ord}_p(ab^{-1}) \\mid 2n,\\; d \\nmid n \\implies v_2(d) = v_2(2n) \\ge 1 \\implies d = 2k,\\; (ab^{-1})^k \\equiv -1 \\implies k = n \\implies p \\equiv 1 \\pmod{2n}',
+        ],
+        note: 'First, $p = 2$ cannot be primitive for $n \\ge 2$, because $2 \\mid (a^n + b^n)$ with $\\gcd(a, b) = 1$ forces $a, b$ odd and hence $2 \\mid (a + b)$ at $k = 1$. Since $p$ is odd, $-1 \\not\\equiv 1 \\pmod{p}$, so $d := \\operatorname{ord}_p(ab^{-1})$ divides $2n$ without dividing $n$, forcing $v_2(d) = v_2(2n) \\ge 1$; writing $d = 2k$ ($k \\mid n$) gives $((ab^{-1})^k)^2 \\equiv 1$ with $(ab^{-1})^k \\not\\equiv 1$, hence $(ab^{-1})^k \\equiv -1 \\pmod{p}$ and $p \\mid (a^k + b^k)$. Primitivity forces $k = n$, so $d = 2n \\mid (p - 1)$.',
         tag: 'ord-sum',
         chips: [{ text: 'Sum primitive: $p \\equiv 1 \\pmod{2n}$', tone: 'green', tag: 'ord-sum' }],
       },
       {
         label: '3. Reduce Sum Form (2) directly to Difference Form (1) via a²ⁿ − b²ⁿ',
         math: ['p \\text{ primitive for } a^n + b^n \\iff p \\text{ primitive for } a^{2n} - b^{2n} \\implies \\text{sole sum exception } (a, b, 2n) = (2, 1, 6) \\iff (a, b, n) = (2, 1, 3)'],
-        note: 'Because $2n \\ge 4$, the $n = 2$ difference exception never occurs for sums (and directly at $n = 2$: if $a, b$ have opposite parity then $a^2 + b^2 \\ge 5$ is odd, while if both are odd then $a^2 + b^2 \\equiv 2 \\pmod{4}$ with $a^2 + b^2 \\ge 3^2 + 1^2 = 10$, so in both cases an odd prime divides $a^2 + b^2$ and cannot divide $a + b$ since $\\gcd(a^2+b^2, a+b) \\mid 2b^2$).',
+        note: 'Assuming Part (1), because $2n \\ge 4$, the $n = 2$ difference exception never occurs for sums. Directly at $n = 2$: if $a, b$ have opposite parity then $a^2 + b^2 \\ge 5$ is odd, while if both are odd then $a^2 + b^2 \\equiv 2 \\pmod{4}$ with $a^2 + b^2 \\ge 10$, so in both cases an odd prime $p$ divides $a^2 + b^2$; since $a^2 + b^2 = (a + b)(a - b) + 2b^2$ and $\\gcd(a + b, b) = \\gcd(a, b) = 1$, we have $\\gcd(a^2 + b^2, a + b) = \\gcd(2b^2, a + b) \\mid 2$, so $p \\nmid (a + b)$.',
         isKeyManipulation: true,
         tag: 'sum-to-diff',
         chips: [{ text: 'Exceptions: $(2,1,6)$, $(n=2, a+b=2^k)$, sum $(2,1,3)$', tone: 'gold', tag: 'sum-to-diff' }],
@@ -702,10 +745,10 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Contradict No Prime in (n, 2n] for n ≥ 468 via Chebyshev',
         math: [
-          '\\frac{4^n}{2n} \\le \\binom{2n}{n} = \\prod_{p \\le \\sqrt{2n}} p^{v_p} \\cdot \\prod_{\\sqrt{2n} < p \\le \\frac{2}{3}n} p^{v_p} < (2n)^{\\sqrt{2n}} \\cdot \\prod_{p \\le \\frac{2}{3}n} p < (2n)^{\\sqrt{2n}} \\cdot 4^{2n/3}',
-          '4^{n/3} < (2n)^{\\sqrt{2n} + 1} \\iff \\frac{2}{3}n < (\\sqrt{2n} + 1)\\log_2(2n) \\quad (\\text{false for all } n \\ge 468)',
+          '\\frac{4^n}{2n} \\le \\binom{2n}{n} = \\prod_{p \\le \\sqrt{2n}} p^{v_p} \\cdot \\prod_{\\sqrt{2n} < p \\le \\frac{2}{3}n} p^{v_p} < (2n)^{\\pi(\\sqrt{2n})} \\cdot \\prod_{p \\le \\lfloor 2n/3 \\rfloor} p < (2n)^{\\sqrt{2n}} \\cdot 4^{2n/3}',
+          '4^{n/3} < (2n)^{\\sqrt{2n} + 1} \\iff g(u) := \\frac{u^2}{3} - 2(u + 1)\\log_2 u < 0 \\quad (u = \\sqrt{2n},\\text{ impossible for } n \\ge 468)',
         ],
-        note: 'The Chebyshev primorial bound $\\prod_{p \\le m} p < 4^m$ (Ch. 2 L3.4) caps the first-power primes at $4^{2n/3}$, leaving $4^{n/3}$ strictly above $(2n)^{\\sqrt{2n}+1}$: at $n = 468$, $\\frac{2}{3}(468) = 312 > 311.85 \\approx (\\sqrt{936} + 1)\\log_2(936)$, and the gap widens strictly for all larger $n$.',
+        note: 'Because $1$ is not prime, $\\pi(\\sqrt{2n}) < \\sqrt{2n}$, and Chebyshev’s bound (Ch. 2 L3.4) gives $\\prod_{p \\le \\lfloor 2n/3 \\rfloor} p < 4^{\\lfloor 2n/3 \\rfloor} \\le 4^{2n/3}$. Setting $u = \\sqrt{2n}$, the resulting inequality is $g(u) < 0$; since $g\'\'(u) = \\frac{2}{3} - \\frac{2(u - 1)}{u^2 \\ln 2} > 0$ for $u \\ge 5$ and $g\'(30) > 7 > 0$, $g$ is strictly increasing on $[30, \\infty)$, and at $n = 468$ ($u = \\sqrt{936} \\approx 30.59$) we already have $g(u) \\approx 312 - 311.84 > 0$, giving a contradiction for every $n \\ge 468$.',
         isKeyManipulation: true,
         tag: 'asymptotic',
         chips: [{ text: '$4^{n/3} > (2n)^{\\sqrt{2n}+1}$ for $n \\ge 468$', tone: 'violet', tag: 'asymptotic' }],

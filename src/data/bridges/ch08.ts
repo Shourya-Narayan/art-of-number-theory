@@ -89,7 +89,7 @@ export const CH08_BRIDGES: ProofItemData[] = [
       {
         label: '1. Why each base-p carry reduces the digit sum by p − 1',
         math: [
-          'a_i + b_i + c_{i-1} = s_i + p\\,c_i \\quad (c_i \\in \\{0, 1\\}) \\implies S_p(a) + S_p(b) - S_p(a + b) = (p - 1)\\sum_{i \\ge 0} c_i',
+          'a_i + b_i + c_{i-1} = s_i + p\\,c_i \\quad (c_{-1} = 0,\\; c_i \\in \\{0, 1\\}) \\implies S_p(a) + S_p(b) - S_p(a + b) = (p - 1)\\sum_{i \\ge 0} c_i',
         ],
         note: 'When column $i$ overflows ($c_i = 1$), we subtract $p$ from column $i$ and add $1$ to column $i + 1$, decreasing the sum of digits by $p - 1$. Summing the column equations over all $i \\ge 0$ shows the number of carries equals $\\frac{S_p(a) + S_p(b) - S_p(a + b)}{p - 1}$.',
         isKeyManipulation: true,
@@ -109,16 +109,16 @@ export const CH08_BRIDGES: ProofItemData[] = [
       {
         label: '3. Why odd primes give exact valuation 1 for (xᵖ − yᵖ)/(x − y)',
         math: [
-          'p \\ge 3,\\; x = y + d \\; (p \\mid d): \\qquad \\frac{x^p - y^p}{x - y} = p y^{p-1} + \\sum_{j=2}^{p-1} \\binom{p}{j} y^{p-j} d^{j-1} + d^{p-1} \\equiv p x^{p-1} \\pmod{p^2}',
+          'p \\ge 3,\\; x = y + d \\; (p \\mid d,\\; p \\nmid x, y,\\; x \\neq y): \\quad \\frac{x^p - y^p}{x - y} = p y^{p-1} + \\sum_{j=2}^{p-1} \\binom{p}{j} y^{p-j} d^{j-1} + d^{p-1} \\equiv p y^{p-1} \\pmod{p^2}',
         ],
-        note: 'For an odd prime $p \\ge 3$, every middle term $2 \\le j \\le p - 1$ is divisible by $p \\cdot p = p^2$ (from $\\binom{p}{j}$ and $d^{j-1}$), and the last term $d^{p-1}$ is divisible by $p^2$ because $p - 1 \\ge 2$. Thus $\\frac{x^p - y^p}{x - y} \\equiv p x^{p-1} \\pmod{p^2}$, giving $v_p = 1$.',
+        note: 'For an odd prime $p \\ge 3$ with $p \\nmid x, y$ and $x \\neq y$, every middle term $2 \\le j \\le p - 1$ is divisible by $p \\cdot p = p^2$ (from $\\binom{p}{j}$ and $d^{j-1}$), and the last term $d^{p-1}$ is divisible by $p^2$ because $p - 1 \\ge 2$. Since $p \\nmid y$, we have $\\frac{x^p - y^p}{x - y} \\equiv p y^{p-1} \\not\\equiv 0 \\pmod{p^2}$, giving $v_p = 1$.',
         tag: 'b81-odd',
         chips: [{ text: 'Odd $p$: $v_p((x^p - y^p)/(x - y)) = 1$', tone: 'violet', tag: 'b81-odd' }],
       },
       {
         label: '4. Why p = 2 behaves differently and how 4 | (x − y) restores the lift',
         math: [
-          'p = 2:\\; \\frac{x^2 - y^2}{x - y} = x + y \\;\\; \\bigl(x \\equiv -y \\pmod{4} \\implies v_2(x + y) \\ge 2\\bigr)',
+          'p = 2,\\; x, y \\text{ odd } (x \\neq y):\\; \\frac{x^2 - y^2}{x - y} = x + y \\;\\; \\bigl(x \\equiv -y \\pmod{4} \\implies v_2(x + y) \\ge 2\\bigr)',
           '4 \\mid (x - y) \\implies v_2(x + y) = 1; \\qquad \\text{even } n:\\; v_2(x^n - y^n) = v_2(x - y) + v_2(x + y) + v_2(n) - 1',
         ],
         note: 'At $p = 2$, $p - 1 = 1$, so $d^{p-1} = d$ need not be divisible by $4$: when $x \\equiv -y \\pmod{4}$ (such as $x = 3, y = 1$), $v_2(x + y) \\ge 2$, raising $v_2(3^2 - 1^2)$ to $3$ rather than $2$. Assuming $4 \\mid (x - y)$ forces $v_2(x + y) = 1$, while for general even $n$ the term $v_2(x + y) - 1$ accounts for the extra factor.',

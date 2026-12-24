@@ -158,7 +158,7 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '3/we-3.6': {
     whyItWorks:
-      'Instead of multiplying by $2$ one step at a time, repeated squaring doubles the exponent at each step ($1 \\to 2 \\to 4 \\to 8 \\dots$), so modular exponentiation reaches $2^{110}$ in only six squarings.',
+      'Instead of multiplying by $5$ one step at a time, repeated squaring doubles the exponent at each step ($1 \\to 2 \\to 4 \\to 8 \\dots$), so modular exponentiation reaches $5^{110}$ in only six squarings.',
     toyExample: {
       title: 'Computing 3¹¹ mod 10 by Repeated Squaring',
       setup: 'Write $11 = 8 + 2 + 1 = (1011)_2$ and square modulo $10$:',

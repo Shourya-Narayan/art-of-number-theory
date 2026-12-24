@@ -1027,37 +1027,37 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       'Whenever a problem asks for pairwise coprime terms in a sequence with a known GCD formula, check how the GCD depends on the indices. Here Lemma 3.11(b) gives $\\gcd(R_m, R_n) = R_{\\gcd(m, n)}$ with $R_1 = 1$, so choosing pairwise coprime indices, most directly the primes $p_1 < p_2 < \\dots$ from Theorem 2.9, resolves the problem immediately.',
     steps: [
       {
-        label: '1. Select the prime-indexed repunit subsequence',
+        label: '1. Recall the repunit GCD identity from Lemma 3.11',
+        math: [
+          '\\gcd(R_m, R_n) = R_{\\gcd(m, n)} \\quad (\\forall\\, m, n \\in \\mathbb{Z}_{>0}), \\qquad R_1 = 1',
+        ],
+        note: 'By Lemma 3.11(b), the greatest common divisor of two decimal repunits is determined directly by their indices: $\\gcd(R_m, R_n) = R_{\\gcd(m, n)}$. In particular, two repunits $R_m$ and $R_n$ are relatively prime whenever $\\gcd(m, n) = 1$, since $R_1 = 1$.',
+        tag: 'pc-law',
+        chips: [{ text: '$\\gcd(R_m, R_n) = R_{\\gcd(m, n)}$', tone: 'blue', tag: 'pc-law' }],
+      },
+      {
+        label: '2. Select the infinite prime-indexed subsequence',
         math: [
           'p_1 < p_2 < p_3 < \\dots \\text{ (all primes, infinite by Theorem 2.9)}',
           '(R_{p_k})_{k \\ge 1} = (R_2, R_3, R_5, R_7, \\dots) = (11, 111, 11111, 1111111, \\dots)',
         ],
-        note: 'By Euclid\'s Theorem (Theorem 2.9), there are infinitely many primes $p_1 < p_2 < \\dots$. Because $n \\mapsto R_n$ is strictly increasing, $(R_{p_k})_{k \\ge 1}$ is an infinite subsequence of the repunits.',
+        note: 'By Euclid\'s Theorem (Theorem 2.9), there are infinitely many primes $p_1 < p_2 < \\dots$. Because $n \\mapsto R_n = (10^n - 1)/9$ is strictly increasing on $\\mathbb{Z}_{>0}$, the terms $(R_{p_k})_{k \\ge 1}$ form an infinite subsequence of distinct repunits.',
         tag: 'pc-sub',
-        chips: [{ text: 'Subsequence $(R_{p_k})_{k \\ge 1}$', tone: 'blue', tag: 'pc-sub' }],
+        chips: [{ text: 'Subsequence $(R_{p_k})_{k \\ge 1}$', tone: 'gold', tag: 'pc-sub' }],
       },
       {
-        label: '2. Apply the repunit GCD law to distinct prime indices',
+        label: '3. Verify pairwise coprimality for every pair i < j',
         math: [
           'i < j \\implies \\gcd(p_i, p_j) = 1 \\implies \\gcd(R_{p_i}, R_{p_j}) = R_{\\gcd(p_i, p_j)} = R_1 = 1',
         ],
-        note: 'For any $i < j$, distinct primes satisfy $\\gcd(p_i, p_j) = 1$. By Lemma 3.11(b), $\\gcd(R_{p_i}, R_{p_j}) = R_{\\gcd(p_i, p_j)} = R_1 = 1$, so all terms of $(R_{p_k})_{k \\ge 1}$ are pairwise coprime.',
+        note: 'For any $i < j$, distinct primes satisfy $\\gcd(p_i, p_j) = 1$. Substituting into Step 1 yields $\\gcd(R_{p_i}, R_{p_j}) = R_1 = 1$, proving that all terms of $(R_{p_k})_{k \\ge 1}$ are pairwise relatively prime.',
         isKeyManipulation: true,
         tag: 'pc-gcd',
-        chips: [{ text: '$\\gcd(R_{p_i}, R_{p_j}) = R_1 = 1$', tone: 'gold', tag: 'pc-gcd' }],
-      },
-      {
-        label: '3. Structural comparison with strong divisibility sequences',
-        math: [
-          '\\gcd(a_m, a_n) = a_{\\gcd(m, n)},\\; a_1 = 1 \\implies \\gcd(a_{p_i}, a_{p_j}) = 1',
-        ],
-        note: 'Compare with the prime-free Sylvester recurrence in Chapter 1 L3.2: once infinitely many primes are known, any strong divisibility sequence with $a_1 = 1$ (repunits, Mersenne numbers, or Fibonacci numbers) yields an infinite pairwise coprime subsequence along prime indices.',
-        tag: 'pc-sds',
-        chips: [{ text: 'Works for any strong divisibility sequence', tone: 'green', tag: 'pc-sds' }],
+        chips: [{ text: '$\\gcd(R_{p_i}, R_{p_j}) = R_1 = 1$', tone: 'green', tag: 'pc-gcd' }],
       },
     ],
     takeaway:
-      'Whenever a sequence obeys $\\gcd(a_m, a_n) = a_{\\gcd(m, n)}$ with $a_1 = 1$, indexing by primes $p_1 < p_2 < \\dots$ produces an infinite pairwise coprime subsequence.',
+      'Whenever a sequence obeys $\\gcd(a_m, a_n) = a_{\\gcd(m, n)}$ with $a_1 = 1$ (repunits, Mersenne numbers, or Fibonacci numbers), indexing by primes $p_1 < p_2 < \\dots$ produces an infinite pairwise coprime subsequence (compare with the prime-free Sylvester recurrence in Chapter 1 L3.2).',
     relations: [
       { kind: 'requires', target: '2/thm-2.9' },
       { kind: 'requires', target: '3/lem-3.11' },

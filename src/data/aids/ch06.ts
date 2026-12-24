@@ -43,20 +43,23 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     whyItWorks:
       'A divisor of $n = \\prod p_i^{e_i}$ is uniquely determined by choosing an exponent in $\\{0, 1, \\dots, e_i\\}$ for each prime $p_i$. Counting those independent choices yields $\\prod(e_i + 1)$, and expanding $\\prod (1 + p_i + \\dots + p_i^{e_i})$ produces each divisor of $n$ once.',
     toyExample: {
-      title: 'Why Perfect Squares Have an Odd Number of Divisors',
-      setup: 'Compare $\\tau(36)$ ($36 = 2^2 \\cdot 3^2$) with $\\tau(24)$ ($24 = 2^3 \\cdot 3^1$):',
-      math: ['\\tau(36) = (2 + 1)(2 + 1) = 9 \\;(\\text{odd}), \\qquad \\tau(24) = (3 + 1)(1 + 1) = 8 \\;(\\text{even})'],
-      result: 'The product $\\prod(e_i + 1)$ is odd if and only if every exponent $e_i$ is even, which holds precisely when $n$ is a perfect square.',
+      title: 'Computing τ(72) and σ(72) From Prime Powers',
+      setup: 'Factor $72 = 2^3 \\cdot 3^2$ and apply the prime-power product formulas directly:',
+      math: [
+        '\\tau(72) = (3 + 1)(2 + 1) = 12',
+        '\\sigma(72) = \\frac{2^4 - 1}{2 - 1} \\cdot \\frac{3^3 - 1}{3 - 1} = 15 \\cdot 13 = 195',
+      ],
+      result: 'Multiplying the prime-power factors avoids listing all $12$ divisors of $72$ by hand.',
     },
     quickCheck: {
-      question: 'Which positive integers $n$ have an odd number of positive divisors $\\tau(n)$?',
+      question: 'Using Theorem 6.2 on $20 = 2^2 \\cdot 5^1$, what is $\\sigma(20)$?',
       options: [
-        'All prime numbers',
-        'All odd integers',
-        'All perfect squares',
+        '$35$',
+        '$42$',
+        '$45$',
       ],
-      answerIndex: 2,
-      explanation: 'Divisors pair up as $(d, n/d)$ except when $d = n/d \\iff n = d^2$. Equivalently, $\\prod (e_i + 1)$ is odd if and only if every $e_i$ is even.',
+      answerIndex: 1,
+      explanation: '$\\sigma(20) = \\sigma(2^2)\\sigma(5^1) = (1 + 2 + 4)(1 + 5) = 7 \\cdot 6 = 42$ (matching $1 + 2 + 4 + 5 + 10 + 20 = 42$).',
     },
   },
   '6/thm-6.3': {
@@ -401,7 +404,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       setup: 'For $F_2 = 2^4 + 1 = 17$, compute $3^{(17 - 1)/2} = 3^8 \\bmod 17$ by three squarings:',
       math: [
         '3^1 = 3 \\xrightarrow{\\text{sq}} 3^2 = 9 \\xrightarrow{\\text{sq}} 3^4 = 81 \\equiv -4 \\xrightarrow{\\text{sq}} 3^8 \\equiv 16 \\equiv -1 \\pmod{17} \\implies F_2 \\text{ is prime}',
-        'F_5:\\; 641 = 5 \\cdot 2^7 + 1 = 5^4 + 2^4 \\implies 5^4 \\cdot 2^{28} \\equiv (-1)^4 = 1 \\implies 2^{32} \\equiv -1 \\pmod{641}',
+        'F_5:\\; 641 = 5 \\cdot 2^7 + 1 \\implies 5 \\cdot 2^7 \\equiv -1 \\implies 5^4 \\cdot 2^{28} \\equiv 1; \\quad 641 = 5^4 + 2^4 \\implies 5^4 \\equiv -2^4 \\implies -2^{32} \\equiv 1 \\pmod{641}',
       ],
       result: 'Three squarings certify $F_2 = 17$ prime by Pepin’s test, while rewriting $641 = 5 \\cdot 2^7 + 1 = 5^4 + 2^4$ verifies $641 \\mid F_5$ directly.',
     },

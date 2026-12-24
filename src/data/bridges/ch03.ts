@@ -100,7 +100,7 @@ export const CH03_BRIDGES: ProofItemData[] = [
           'N = \\underbrace{44\\dots 4}_{n}\\underbrace{88\\dots 8}_{n-1}9 = 4\\cdot \\frac{10^n - 1}{9}\\cdot 10^n + 8\\cdot \\frac{10^n - 1}{9} + 1',
           '= \\frac{4\\cdot 10^{2n} + 4\\cdot 10^n + 1}{9} = \\left(\\frac{2\\cdot 10^n + 1}{3}\\right)^2 = (\\underbrace{66\\dots 6}_{n-1}7)^2',
         ],
-        note: 'Setting $u = 10^n$ simplifies the $2n$-digit number to $\\frac{4u^2 + 4u + 1}{9} = \\left(\\frac{2u + 1}{3}\\right)^2$. Since $2 \\cdot 10^n + 1$ has digit sum $3$, it is divisible by $3$, proving $49 = 7^2$, $4489 = 67^2$, $444889 = 667^2$, and the general case for all $n \\ge 1$.',
+        note: 'Writing $\\underbrace{88\\dots 8}_{n-1}9 = \\underbrace{88\\dots 8}_{n} + 1$ and setting $u = 10^n$ simplifies the $2n$-digit number to $\\frac{4u^2 + 4u + 1}{9} = \\left(\\frac{2u + 1}{3}\\right)^2$. Since $2 \\cdot 10^n + 1$ has digit sum $3$, it is divisible by $3$, proving $49 = 7^2$, $4489 = 67^2$, $444889 = 667^2$, and the general case for all $n \\ge 1$.',
         isKeyManipulation: true,
         tag: 'b31-sq',
         chips: [{ text: '$44\\dots 488\\dots 89 = (66\\dots 67)^2$', tone: 'gold', tag: 'b31-sq' }],
@@ -119,7 +119,7 @@ export const CH03_BRIDGES: ProofItemData[] = [
         math: [
           '\\gcd(R_m, R_n) = R_{\\gcd(m, n)} \\qquad (\\text{e.g., } \\gcd(R_6, R_9) = R_3 = 111)',
         ],
-        note: 'For $m > n$, the identity $R_m - 10^{m-n} R_n = R_{m-n}$ together with $\\gcd(10^{m-n}, R_n) = 1$ mirrors one step of the Euclidean algorithm on the indices $m$ and $n$. Iterating until the indices match yields $\\gcd(R_m, R_n) = R_{\\gcd(m, n)}$.',
+        note: 'For $m > n$, the identity $R_m - 10^{m-n} R_n = R_{m-n}$ yields $\\gcd(R_m, R_n) = \\gcd(R_{m-n}, R_n)$ directly by the Euclidean reduction step (Lem 1.9), mirroring one step of the Euclidean algorithm on the indices $m$ and $n$. Iterating until the indices match yields $\\gcd(R_m, R_n) = R_{\\gcd(m, n)}$.',
         tag: 'b31-gcd',
         chips: [{ text: '$\\gcd(R_m, R_n) = R_{\\gcd(m, n)}$', tone: 'green', tag: 'b31-gcd' }],
       },

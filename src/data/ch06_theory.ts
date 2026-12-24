@@ -296,12 +296,50 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '4. Divisor-sum squeeze forces q = 1 and m = 2^k − 1 prime',
         math: ['q < m \\text{ and } q \\mid m \\implies \\sigma(m) \\ge m + q + 1 \\text{ if } q > 1 \\;(\\text{contradiction}) \\implies q = 1'],
-        note: 'Since $2^k - 1 \\ge 3$, $q$ is a proper divisor of $m$. If $q > 1$, then $1, q, m$ are three distinct divisors of $m$, forcing $\\sigma(m) \\ge m + q + 1 > m + q$. Hence $q = 1$, $m = 2^k - 1$, and $\\sigma(m) = m + 1$, so $m$ is prime (which by Lem 6.6 forces $k = p$ prime).',
+        note: 'Since $2^k - 1 \\ge 3$, $q$ is a proper divisor of $m$. If $q > 1$, then $1, q, m$ are three distinct divisors of $m$, forcing $\\sigma(m) \\ge m + q + 1 > m + q$. Hence $q = 1$, $m = 2^k - 1$, and $\\sigma(m) = m + 1$, so $m$ is prime; if $k = ab$ ($a, b > 1$) were composite, $2^a - 1$ would properly divide $2^k - 1$ (Lem 6.6), forcing $k = p$ prime.',
         isKeyManipulation: true,
         tag: 'q-equals-1',
         chips: [
           { text: '$q = 1$', tone: 'red', tag: 'q-equals-1' },
           { text: '$m = 2^p - 1 \\text{ prime}$', tone: 'violet', tag: 'q-equals-1' },
+        ],
+      },
+    ],
+    altSolutions: [
+      {
+        title: 'Proof 2 (Necessity) · Reciprocal-Divisor Abundancy Squeeze on σ(m)/m',
+        summary:
+          'Rewrite $\\sigma(m)/m = \\sum_{d \\mid m} 1/d = 1 + 1/(2^k - 1)$ so the divisor $2^k - 1$ immediately exhausts the entire reciprocal sum.',
+        steps: [
+          {
+            label: '1. Express the abundancy ratio σ(m)/m for n = 2^(k−1)m',
+            math: [
+              '2 = \\frac{\\sigma(n)}{n} = \\frac{\\sigma(2^{k-1})}{2^{k-1}} \\cdot \\frac{\\sigma(m)}{m} = \\frac{2^k - 1}{2^{k-1}} \\cdot \\frac{\\sigma(m)}{m} \\implies \\frac{\\sigma(m)}{m} = \\frac{2^k}{2^k - 1} = 1 + \\frac{1}{2^k - 1}',
+            ],
+            note: 'Writing $n = 2^{k-1} m$ with $m$ odd and $k \\ge 2$, multiplicativity of $\\sigma(n)/n$ splits the condition $\\sigma(n)/n = 2$ into $\\sigma(m)/m = 2^k / (2^k - 1) = 1 + 1/(2^k - 1)$.',
+            tag: 'perf-alt-ratio',
+            chips: [{ text: '$\\frac{\\sigma(m)}{m} = 1 + \\frac{1}{2^k - 1}$', tone: 'blue', tag: 'perf-alt-ratio' }],
+          },
+          {
+            label: '2. Confirm 2^k − 1 is a divisor of m',
+            math: [
+              '(2^k - 1)\\,\\sigma(m) = 2^k m, \\quad \\gcd(2^k - 1,\\; 2^k) = 1 \\implies (2^k - 1) \\mid m',
+            ],
+            note: 'Clearing denominators gives $(2^k - 1)\\sigma(m) = 2^k m$. Because $2^k - 1$ is odd and coprime to $2^k$, Euclid’s Lemma guarantees that $2^k - 1$ divides $m$ (with $2^k - 1 \\ge 3 > 1$).',
+            tag: 'perf-alt-div',
+            chips: [{ text: '$(2^k - 1) \\mid m$', tone: 'gold', tag: 'perf-alt-div' }],
+          },
+          {
+            label: '3. Exhaust the reciprocal divisor sum to force m = 2^k − 1 prime',
+            math: [
+              '\\sum_{d \\mid m} \\frac{1}{d} = \\frac{1}{m}\\sum_{d \\mid m} \\frac{m}{d} = \\frac{\\sigma(m)}{m} = 1 + \\frac{1}{2^k - 1}',
+              '\\{1,\\; 2^k - 1\\} \\subseteq \\{d : d \\mid m\\} \\implies \\{d : d \\mid m\\} = \\{1,\\; 2^k - 1\\} \\implies m = 2^k - 1 \\text{ is prime}',
+            ],
+            note: 'Pairing each divisor $d$ with $m/d$ identifies $\\sigma(m)/m = \\sum_{d \\mid m} 1/d$. Since $1$ and $2^k - 1$ already divide $m$ and their reciprocals sum to the entire value $1 + 1/(2^k - 1)$, no third positive divisor of $m$ can exist. Therefore $m$ has exactly two positive divisors, so $m = 2^k - 1$ is prime, which forces $k = p$ to be prime (since $k = ab$ with $a, b > 1$ would yield the proper factor $2^a - 1 \\mid 2^k - 1$ by Lem 6.6).',
+            isKeyManipulation: true,
+            tag: 'perf-alt-sum',
+            chips: [{ text: '$\\sum_{d\\mid m} 1/d = 1 + \\frac{1}{2^k-1}$', tone: 'green', tag: 'perf-alt-sum' }],
+          },
         ],
       },
     ],
@@ -337,7 +375,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           'n = \\prod_{i=1}^r q_i^{e_i} \\text{ odd}, \\quad \\sigma(n) = 2n \\implies v_2(\\sigma(n)) = v_2(2n) = 1',
           '\\sum_{i=1}^r v_2\\bigl(\\sigma(q_i^{e_i})\\bigr) = 1 \\implies \\exists!\\, p^\\alpha \\parallel n:\\; v_2(\\sigma(p^\\alpha)) = 1,\\; \\forall q_j \\ne p:\\; v_2(\\sigma(q_j^{e_j})) = 0',
         ],
-        note: 'Because $n$ is odd, $2n$ has exact $2$-adic valuation $1$. By multiplicativity of $\\sigma$ (Thm 6.2), $v_2(\\sigma(n))$ sums $v_2(\\sigma(q_i^{e_i}))$ across all prime powers $q_i^{e_i} \\parallel n$, so exactly one factor $p^\\alpha$ satisfies $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$ while every other factor has $\\sigma(q_j^{e_j})$ odd.',
+        note: 'Because $n$ is odd and $\\sigma(1) = 1 \\neq 2$, we have $n > 1$ (so $r \\ge 1$) and $2n$ has exact $2$-adic valuation $1$. By multiplicativity of $\\sigma$ (Thm 6.2), $v_2(\\sigma(n))$ sums $v_2(\\sigma(q_i^{e_i}))$ across all prime powers $q_i^{e_i} \\parallel n$, so exactly one factor $p^\\alpha$ satisfies $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$ while every other factor has $\\sigma(q_j^{e_j})$ odd.',
         isKeyManipulation: true,
         tag: 'v2-lock',
         chips: [{ text: '$v_2(\\sigma(n)) = 1$', tone: 'blue', tag: 'v2-lock' }],
@@ -413,9 +451,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\gcd(M_a, M_b) = M_{\\gcd(a,b)}$', tone: 'green', tag: 'mersenne-gcd' }],
       },
       {
-        label: '3. Order pins q ≡ 1 (mod 2p)',
-        math: ['2^p \\equiv 1 \\pmod{q},\\; 2 \\not\\equiv 1 \\pmod{q} \\implies \\operatorname{ord}_q(2) = p \\implies p \\mid (q - 1)'],
-        note: 'Since $q \\mid (2^p - 1)$ is odd, $q - 1$ is even and divisible by the odd prime $p$, so $2p \\mid (q - 1)$, i.e., $q \\equiv 1 \\pmod{2p}$.',
+        label: '3. FLT and Bézout pin q ≡ 1 (mod 2p)',
+        math: ['2^p \\equiv 1 \\pmod{q},\\; 2^{q-1} \\equiv 1 \\pmod{q} \\implies 2^{\\gcd(p,\\, q-1)} \\equiv 1 \\pmod{q},\\; 2 \\not\\equiv 1 \\pmod{q} \\implies p \\mid (q - 1)'],
+        note: 'Since $q \\mid (2^p - 1)$ is an odd prime, Fermat’s Little Theorem (Thm 5.1) gives $2^{q-1} \\equiv 1 \\pmod{q}$. Writing $d = \\gcd(p, q - 1) = px + (q - 1)y$ (Thm 1.12) gives $2^d \\equiv 1 \\pmod{q}$ (equivalently $\\operatorname{ord}_q(2) = p$ divides $q - 1$, Thm 9.2); since $2 \\not\\equiv 1 \\pmod{q}$ and $p$ is prime, $d = p$, so $p \\mid (q - 1)$. Because $q - 1$ is also even and $p$ is odd, $2p \\mid (q - 1)$.',
         isKeyManipulation: true,
         tag: 'q-mod-2p',
         chips: [{ text: '$q \\equiv 1 \\pmod{2p}$', tone: 'gold', tag: 'q-mod-2p' }],
@@ -423,7 +461,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '4. Quadratic residue 2 mod q gives q ≡ ±1 (mod 8)',
         math: ['\\bigl(2^{(p+1)/2}\\bigr)^2 = 2^{p+1} = 2 \\cdot 2^p \\equiv 2 \\pmod{q} \\implies \\left(\\frac{2}{q}\\right) = 1 \\implies q \\equiv \\pm 1 \\pmod{8}'],
-        note: 'Because $p$ is odd, $(p+1)/2$ is an integer, exhibiting an explicit square root of $2 \\pmod{q}$. By the second supplement to Quadratic Reciprocity, $q \\equiv 1$ or $7 \\pmod{8}$.',
+        note: 'Because $p$ is odd, $(p+1)/2$ is an integer, exhibiting an explicit square root of $2 \\pmod{q}$. By the Second Supplement to Quadratic Reciprocity (Thm 9.14, proved in Chapter 9), $2$ is a quadratic residue modulo an odd prime $q$ iff $q \\equiv 1$ or $7 \\pmod{8}$.',
         tag: 'q-mod-8',
         chips: [{ text: '$q \\equiv \\pm 1 \\pmod{8}$', tone: 'violet', tag: 'q-mod-8' }],
       },
@@ -449,7 +487,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     priority: 'essential',
     page: 213,
     statement:
-      'Let $F_n = 2^{2^n} + 1$ ($n \\ge 0$). Then: (1) **Goldbach’s product identity**: for every $n \\ge 1$, $\\prod_{k=0}^{n-1} F_k = F_n - 2$; (2) **Pairwise coprimality**: $\\gcd(F_m, F_n) = 1$ for all $0 \\le m < n$ (giving Pólya’s proof that there are infinitely many primes); (3) **Euler–Lucas divisor form**: for $n \\ge 2$, every prime divisor $p$ of $F_n$ satisfies $p \\equiv 1 \\pmod{2^{n+2}}$.',
+      'Let $F_n = 2^{2^n} + 1$ ($n \\ge 0$). Then: (1) **Goldbach’s product identity**: for every $n \\ge 1$, $\\prod_{k=0}^{n-1} F_k = F_n - 2$; (2) **Pairwise coprimality**: $\\gcd(F_m, F_n) = 1$ for all $0 \\le m < n$; (3) **Euler–Lucas divisor form**: for $n \\ge 2$, every prime divisor $p$ of $F_n$ satisfies $p \\equiv 1 \\pmod{2^{n+2}}$.',
     keyIdea:
       'Multiplying by $F_0 - 2 = 1 = 2 - 1$ telescopes $(x-1)(x+1) = x^2 - 1$ all the way up to $F_n - 2$; any common divisor of $F_m$ and $F_n$ must therefore divide $2$, forcing it to be $1$ since every $F_k$ is odd.',
     steps: [
@@ -473,23 +511,26 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Order of 2 mod p gives 2^(n+1) | (p − 1)',
-        math: ['p \\mid F_n \\implies 2^{2^n} \\equiv -1 \\pmod{p} \\implies 2^{2^{n+1}} \\equiv 1 \\pmod{p} \\implies \\operatorname{ord}_p(2) = 2^{n+1}'],
-        note: 'Any divisor of $2^{n+1}$ smaller than $2^{n+1}$ divides $2^n$, which gives $2^{2^n} \\equiv -1 \\not\\equiv 1 \\pmod{p}$. Thus $\\operatorname{ord}_p(2) = 2^{n+1}$ divides $p - 1$.',
+        math: ['p \\mid F_n \\implies 2^{2^n} \\equiv -1 \\pmod{p} \\implies 2^{2^{n+1}} \\equiv 1 \\pmod{p} \\implies \\operatorname{ord}_p(2) = 2^{n+1} \\mid (p - 1)'],
+        note: 'Because $p \\mid (2^{2^n} + 1)$ is odd, $2^{2^n} \\equiv -1 \\not\\equiv 1 \\pmod{p}$ and squaring gives $2^{2^{n+1}} \\equiv 1 \\pmod{p}$. Writing $d = \\gcd(2^{n+1}, p - 1)$, Fermat’s Little Theorem (Thm 5.1) and Bézout give $2^d \\equiv 1 \\pmod{p}$; every proper divisor of $2^{n+1}$ divides $2^n$ (which gives $-1$), forcing $d = 2^{n+1} = \\operatorname{ord}_p(2) \\mid (p - 1)$.',
         tag: 'ord-fermat',
         chips: [{ text: '$\\operatorname{ord}_p(2) = 2^{n+1}$', tone: 'gold', tag: 'ord-fermat' }],
       },
       {
-        label: '4. Upgrade to p ≡ 1 (mod 2^(n+2)) for n ≥ 2',
-        math: ['n \\ge 2 \\implies 8 \\mid (p - 1) \\implies \\left(\\frac{2}{p}\\right) = 1 \\implies 2^{(p-1)/2} \\equiv 1 \\pmod{p} \\implies 2^{n+1} \\mid \\frac{p-1}{2}'],
-        note: 'Since $n \\ge 2$, $2^{n+1} \\ge 8$ divides $p - 1$, so $p \\equiv 1 \\pmod{8}$ and $2$ is a quadratic residue mod $p$. Euler’s criterion then forces $\\operatorname{ord}_p(2) = 2^{n+1} \\mid (p-1)/2$, hence $2^{n+2} \\mid (p-1)$ (e.g., $641 = 5 \\cdot 2^7 + 1$ for $F_5$).',
+        label: '4. Elementary Square Root of 2 Upgrades to p ≡ 1 (mod 2^(n+2)) for n ≥ 2',
+        math: [
+          'n \\ge 2:\\; a := 2^{2^{n-2}},\\; u := a(a^2 - 1) \\implies u^2 = a^2(a^4 - 2a^2 + 1) \\equiv a^2(-1 - 2a^2 + 1) = -2a^4 \\equiv 2 \\pmod{p}',
+          '2^{(p-1)/2} \\equiv (u^2)^{(p-1)/2} = u^{p-1} \\equiv 1 \\pmod{p} \\implies 2^{n+1} \\mid \\frac{p - 1}{2} \\implies 2^{n+2} \\mid (p - 1)',
+        ],
+        note: 'For $n \\ge 2$, $2^{n-2} \\ge 1$ is an integer, so $a = 2^{2^{n-2}}$ satisfies $a^4 = 2^{2^n} \\equiv -1 \\pmod{p}$ and $u = a(a^2 - 1)$ satisfies $u^2 \\equiv 2 \\pmod{p}$ (so $p \\nmid u$). Fermat’s Little Theorem (Thm 5.1) immediately gives $2^{(p-1)/2} \\equiv u^{p-1} \\equiv 1 \\pmod{p}$ without invoking Quadratic Reciprocity, forcing $\\operatorname{ord}_p(2) = 2^{n+1} \\mid (p - 1)/2$ and hence $p \\equiv 1 \\pmod{2^{n+2}}$ (e.g., $641 = 5 \\cdot 2^7 + 1$ for $F_5$).',
         tag: 'lucas-upgrade',
         chips: [{ text: '$p \\equiv 1 \\pmod{2^{n+2}}$', tone: 'violet', tag: 'lucas-upgrade' }],
       },
     ],
     takeaway:
-      'Goldbach’s telescoping identity $\\prod_{k=0}^{n-1} F_k = F_n - 2$ is the cleanest one-line proof of pairwise coprimality; for prime divisors of $a^{2^n} + 1$, see L2.9.',
+      'Goldbach’s telescoping identity $\\prod_{k=0}^{n-1} F_k = F_n - 2$ proves pairwise coprimality (giving Pólya’s proof that there are infinitely many primes), and for $n \\ge 2$ the explicit square root $u = a(a^2 - 1)$ of $2$ modulo $p$ upgrades $2^{n+1} \\mid (p - 1)$ to $2^{n+2} \\mid (p - 1)$ using only Fermat’s Little Theorem.',
     pitfall:
-      'Do not apply the Euler–Lucas bound $p \\equiv 1 \\pmod{2^{n+2}}$ to $n = 0$ or $n = 1$: $F_0 = 3 \\not\\equiv 1 \\pmod{4}$ and $F_1 = 5 \\not\\equiv 1 \\pmod{8}$ because the quadratic-residue step $\\left(\\frac{2}{p}\\right) = 1$ requires $8 \\mid (p - 1)$, i.e., $n \\ge 2$. Also, pairwise coprimality of $F_n$ does not imply that every $F_n$ is prime.',
+      'Do not apply the Euler–Lucas bound $p \\equiv 1 \\pmod{2^{n+2}}$ to $n = 0$ or $n = 1$: $F_0 = 3 \\not\\equiv 1 \\pmod{4}$ and $F_1 = 5 \\not\\equiv 1 \\pmod{8}$ because forming $a = 2^{2^{n-2}}$ requires $n \\ge 2$. Also, pairwise coprimality of $F_n$ does not imply that every $F_n$ is prime.',
     relations: [
       { kind: 'requires', target: '6/def-6.4' },
       { kind: 'appliesTo', target: '6/l2.9' },
@@ -512,36 +553,36 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       'Powers of $2$ have tightly constrained multiplicative orders modulo prime factors of $2^p - 1$ or $2^{2^n} + 1$, severely limiting trial-division candidates (which makes finding $641 \\mid F_5$ straightforward). For Fermat numbers $F_n$ ($n \\ge 1$), $F_n - 1 = 2^{2^n}$ is a pure power of $2$ and $3$ is always a quadratic nonresidue when $F_n$ is prime, turning Euler’s Criterion into an exact primality test.',
     steps: [
       {
-        label: '1. Mersenne Divisor Constraints: q ≡ 1 (mod 2p) and q ≡ ±1 (mod 8)',
+        label: '1. Divisor Filters for Mersenne & Fermat Numbers (Lem 6.6 & Thm 6.7)',
         math: [
-          'q \\mid (2^p - 1) \\implies \\operatorname{ord}_q(2) = p \\mid (q - 1) \\text{ and } 2 \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2p}',
-          '\\bigl(2^{(p+1)/2}\\bigr)^2 = 2 \\cdot 2^p \\equiv 2 \\pmod{q} \\implies \\left(\\frac{2}{q}\\right) = 1 \\implies q \\equiv \\pm 1 \\pmod{8}',
+          'q \\mid M_p \\; (p \\text{ odd prime}) \\xrightarrow{\\text{Lem 6.6(3)}} q \\equiv 1 \\pmod{2p} \\text{ and } q \\equiv \\pm 1 \\pmod{8} \\quad (\\text{e.g. } M_{11} = 23 \\cdot 89)',
+          'p \\mid F_n \\; (n \\ge 2) \\xrightarrow{\\text{Thm 6.7(3)}} p \\equiv 1 \\pmod{2^{n+2}} \\quad (\\text{for } F_5:\\; p = 128k + 1)',
         ],
-        note: 'Because $p$ is an odd prime and $2 \\not\\equiv 1 \\pmod{q}$, $2^p \\equiv 1 \\pmod{q}$ fixes $\\operatorname{ord}_q(2) = p$, forcing $2p \\mid (q - 1)$ via FLT (Thm 5.1) and oddness of $q$. Moreover $(p + 1)/2 \\in \\mathbb{Z}$ exhibits $2$ as a square modulo $q$, forcing $q \\equiv \\pm 1 \\pmod{8}$ (see Lem 6.6).',
+        note: 'Parts (1) and (2) were proved in Lemma 6.6(3) and Theorem 6.7(3) by fixing $\\operatorname{ord}_q(2) = p$ or $\\operatorname{ord}_p(2) = 2^{n+1}$ and exhibiting $2$ as a square modulo the prime divisor. Together they prune trial division sharply: for $M_{11} = 2047$, the very first candidate $q = 23 \\equiv 1 \\pmod{22}$ with $23 \\equiv -1 \\pmod{8}$ divides $M_{11}$.',
         tag: 'mers-lock',
-        chips: [{ text: '$q \\equiv 1 \\pmod{2p},\\; \\pm 1 \\pmod{8}$', tone: 'blue', tag: 'mers-lock' }],
+        chips: [{ text: '$q \\equiv 1 \\pmod{2p},\\; p \\equiv 1 \\pmod{2^{n+2}}$', tone: 'blue', tag: 'mers-lock' }],
       },
       {
-        label: '2. Fermat Divisor Constraint: p ≡ 1 (mod 2^(n+2)) and Euler’s 641 | F₅',
+        label: '2. Euler’s Factorization 641 | F₅ via Two Decompositions of 641',
         math: [
-          'p \\mid F_n \\implies 2^{2^n} \\equiv -1 \\pmod{p} \\implies \\operatorname{ord}_p(2) = 2^{n+1} \\mid (p - 1) \\xrightarrow{n \\ge 2} 8 \\mid (p - 1) \\implies 2^{(p-1)/2} \\equiv 1 \\pmod{p} \\implies 2^{n+2} \\mid (p - 1)',
-          'n = 5:\\; 641 = 5 \\cdot 2^7 + 1 = 5^4 + 2^4 \\implies 5^4 \\cdot 2^{28} \\equiv (-1)^4 = 1 \\implies -2^{32} \\equiv 1 \\pmod{641} \\implies 641 \\mid F_5',
+          '641 = 5 \\cdot 2^7 + 1 \\implies 5 \\cdot 2^7 \\equiv -1 \\pmod{641} \\implies 5^4 \\cdot 2^{28} \\equiv (-1)^4 = 1 \\pmod{641}',
+          '641 = 5^4 + 2^4 \\implies 5^4 \\equiv -2^4 \\pmod{641} \\implies (-2^4) \\cdot 2^{28} = -2^{32} \\equiv 1 \\pmod{641} \\implies 641 \\mid F_5',
         ],
-        note: 'For $n \\ge 2$, $\\operatorname{ord}_p(2) = 2^{n+1} \\ge 8$ gives $p \\equiv 1 \\pmod{8}$, so $2$ is a quadratic residue mod $p$ and Euler’s Criterion forces $2^{n+1} \\mid (p - 1)/2$, hence $p \\equiv 1 \\pmod{2^{n+2}}$ (Thm 6.7). For $F_5$ ($2^7 = 128$), candidates $k \\cdot 128 + 1$ skip composites $k = 1, 3, 4$ and $257 = F_3$ (coprime to $F_5$), reaching $k = 5 \\implies 641$, which divides $F_5$.',
+        note: 'Applying $p = 128k + 1$ to $F_5 = 2^{32} + 1$ skips composite values $k = 1, 3, 4$ and $257 = F_3$ (coprime to $F_5$ by Thm 6.7(2)), reaching $k = 5 \\implies 641$. Raising $5 \\cdot 2^7 \\equiv -1$ to the fourth power and substituting $5^4 \\equiv -2^4 \\pmod{641}$ yields $2^{32} \\equiv -1 \\pmod{641}$, certifying $641 \\mid F_5$ without long division.',
         isKeyManipulation: true,
         tag: 'fermat-641',
         chips: [
-          { text: '$p \\equiv 1 \\pmod{2^{n+2}}$ ($n \\ge 2$)', tone: 'gold', tag: 'fermat-641' },
-          { text: '$641 = 5 \\cdot 2^7 + 1 \\mid F_5$', tone: 'green', tag: 'fermat-641' },
+          { text: '$5 \\cdot 2^7 \\equiv -1,\\; 5^4 \\equiv -2^4 \\pmod{641}$', tone: 'gold', tag: 'fermat-641' },
+          { text: '$641 \\mid F_5$', tone: 'green', tag: 'fermat-641' },
         ],
       },
       {
         label: '3. Pepin’s Test Sufficiency (⇐): Order 2^(2^n) Forces Fₙ Prime',
         math: [
-          '3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n},\\; p \\mid F_n \\implies 3^{2^{2^n - 1}} \\equiv -1 \\not\\equiv 1 \\pmod{p} \\text{ and } 3^{2^{2^n}} \\equiv 1 \\pmod{p}',
+          '3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n},\\; p \\mid F_n \\implies p \\text{ odd},\\; p \\nmid 3,\\; 3^{2^{2^n - 1}} \\equiv -1 \\not\\equiv 1 \\pmod{p},\\; 3^{2^{2^n}} \\equiv 1 \\pmod{p}',
           '\\implies \\operatorname{ord}_p(3) = 2^{2^n} = F_n - 1 \\mid (p - 1) \\implies p \\ge F_n \\implies F_n = p \\text{ is prime}',
         ],
-        note: 'Suppose $3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$ and let $p$ be any prime divisor of $F_n$. Because $F_n - 1 = 2^{2^n}$ is a pure power of $2$, $3^{(F_n - 1)/2} \\equiv -1 \\not\\equiv 1 \\pmod{p}$ and $3^{F_n - 1} \\equiv 1 \\pmod{p}$ fix $\\operatorname{ord}_p(3) = 2^{2^n} = F_n - 1$. By Fermat’s Little Theorem, $(F_n - 1) \\mid (p - 1)$, forcing $p \\ge F_n$ and hence $F_n$ prime.',
+        note: 'Suppose $3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$ and let $p$ be any prime divisor of $F_n$. Because $F_n$ is odd, $p$ is odd (so $-1 \\not\\equiv 1 \\pmod{p}$), and $3^{(F_n - 1)/2} \\equiv -1 \\not\\equiv 0 \\pmod{p}$ gives $p \\nmid 3$. Squaring yields $3^{2^{2^n}} \\equiv 1 \\pmod{p}$, and every proper divisor of $2^{2^n}$ divides $2^{2^n - 1} = (F_n - 1)/2$, fixing $\\operatorname{ord}_p(3) = 2^{2^n} = F_n - 1$. By Fermat’s Little Theorem (Thm 5.1), $(F_n - 1) \\mid (p - 1)$, forcing $p \\ge F_n$ and hence $F_n = p$ is prime.',
         isKeyManipulation: true,
         tag: 'pepin-suff',
         chips: [{ text: '$\\operatorname{ord}_p(3) = F_n - 1 \\implies F_n$ prime', tone: 'violet', tag: 'pepin-suff' }],
@@ -552,7 +593,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           'n \\ge 1 \\implies F_n = 2^{2^n} + 1 \\equiv 1 \\pmod{4}, \\qquad 2^{2^n} = 4^{2^{n-1}} \\equiv 1 \\pmod{3} \\implies F_n \\equiv 2 \\pmod{3}',
           'F_n \\text{ prime} \\implies 3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) = \\left(\\frac{F_n}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1 \\pmod{F_n}',
         ],
-        note: 'Conversely, when $F_n$ ($n \\ge 1$) is prime, $4 \\mid 2^{2^n}$ gives $F_n \\equiv 1 \\pmod{4}$ and $2^{2^n} = (2^2)^{2^{n-1}} \\equiv 1 \\pmod{3}$ gives $F_n \\equiv 2 \\pmod{3}$. By Quadratic Reciprocity (Thm 9.14) and Euler’s Criterion (Thm 9.12), $3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) = \\left(\\frac{F_n}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1 \\pmod{F_n}$.',
+        note: 'Conversely, when $F_n$ ($n \\ge 1$) is prime, $4 \\mid 2^{2^n}$ gives $F_n \\equiv 1 \\pmod{4}$ and $2^{2^n} = 4^{2^{n-1}} \\equiv 1 \\pmod{3}$ gives $F_n \\equiv 2 \\pmod{3}$ (so $F_n \\neq 3$). By Euler’s Criterion (Thm 9.12) and Quadratic Reciprocity (Thm 9.15, proved in Chapter 9), $3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) = \\left(\\frac{F_n}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1 \\pmod{F_n}$.',
         tag: 'pepin-nec',
         chips: [{ text: '$F_n$ prime $\\iff 3^{(F_n-1)/2} \\equiv -1 \\pmod{F_n}$', tone: 'green', tag: 'pepin-nec' }],
       },
@@ -647,7 +688,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Factor the sum F(mn) = F(m)F(n)',
         math: ['F(mn) = \\sum_{d \\mid mn} f(d) = \\sum_{d_1 \\mid m} \\sum_{d_2 \\mid n} f(d_1 d_2) = \\sum_{d_1 \\mid m} \\sum_{d_2 \\mid n} f(d_1) f(d_2) = F(m) F(n)'],
-        note: 'Multiplicativity of $f$ splits $f(d_1 d_2) = f(d_1)f(d_2)$ because $\\gcd(d_1, d_2) = 1$; then the independent double sum factors cleanly into $F(m)F(n)$.',
+        note: 'First note $F(1) = f(1) = 1 \\neq 0$, so $F$ is not identically zero. Multiplicativity of $f$ splits $f(d_1 d_2) = f(d_1)f(d_2)$ because $\\gcd(d_1, d_2) = 1$; then the independent double sum factors cleanly into $F(m)F(n)$.',
         isKeyManipulation: true,
         tag: 'sum-factor',
         chips: [{ text: '$F(mn) = F(m)F(n)$', tone: 'green', tag: 'sum-factor' }],
@@ -685,7 +726,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For every positive integer $n \\in \\mathbb{N}$, $\\sum_{d \\mid n} \\varphi(d) = n$.',
     keyIdea:
-      'Recasts Chapter 5’s concrete fraction-bucket derivation (Thm 5.9) in Chapter 6’s Dirichlet convolution language as $\\varphi * \\mathbf{1} = \\operatorname{id}$, immediately preparing Möbius inversion $\\varphi = \\mu * \\operatorname{id}$ (Thm 6.15–6.16).',
+      'Reduce the $n$ fractions $1/n, 2/n, \\dots, n/n$ to lowest terms and group them by reduced denominator $d \\mid n$: each bucket contains $\\varphi(d)$ fractions, so their sizes sum to $n$. In Chapter 6 this identity will also appear in convolution form after Def 6.11.',
     steps: [
       {
         label: '1. Partition {1, 2, …, n} by gcd(k, n)',
@@ -811,9 +852,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       'Triple convolution sums over ordered factorizations $abc = n$; solving $(f * g)(n) = \\varepsilon(n)$ inductively determines $g(n)$ uniquely whenever $f(1) \\ne 0$, and coprime factorizations split $(f * g)(mn)$ cleanly.',
     steps: [
       {
-        label: '1. Commutativity, associativity, and identity ε',
+        label: '1. Commutativity, associativity, distributivity, and identity ε',
         math: ['(f * g)(n) = \\sum_{ab = n} f(a)g(b) = (g * f)(n), \\qquad ((f * g) * h)(n) = \\sum_{abc = n} f(a)g(b)h(c)'],
-        note: 'Swapping $a \\leftrightarrow b$ proves commutativity; grouping $abc = n$ as $(ab)c$ or $a(bc)$ proves associativity. Since $\\varepsilon(b) = 0$ except at $b = 1$, $(f * \\varepsilon)(n) = f(n)\\varepsilon(1) = f(n)$.',
+        note: 'Swapping $a \\leftrightarrow b$ proves commutativity, grouping $abc = n$ as $(ab)c$ or $a(bc)$ proves associativity, and linearity of finite sums over $ab = n$ gives distributivity $f * (g + h) = f * g + f * h$. Since $\\varepsilon(b) = 0$ except at $b = 1$, $(f * \\varepsilon)(n) = f(n)\\varepsilon(1) = f(n)$.',
         tag: 'ring-laws',
         chips: [{ text: '$\\sum_{abc=n} f(a)g(b)h(c)$', tone: 'blue', tag: 'ring-laws' }],
       },
@@ -828,7 +869,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Closure of multiplicative functions under *',
         math: ['\\gcd(m, n) = 1 \\implies (f * g)(mn) = \\sum_{\\substack{a_1 b_1 = m \\\\ a_2 b_2 = n}} f(a_1)f(a_2)g(b_1)g(b_2) = (f*g)(m)(f*g)(n)'],
-        note: 'Every factorization $ab = mn$ with $\\gcd(m, n) = 1$ splits uniquely as $a = a_1 a_2$, $b = b_1 b_2$ with $a_1 b_1 = m$, $a_2 b_2 = n$, and $\\gcd(a_1, a_2) = \\gcd(b_1, b_2) = 1$.',
+        note: 'First, $(f * g)(1) = f(1)g(1) = 1 \\neq 0$, so $f * g$ is not identically zero. Every factorization $ab = mn$ with $\\gcd(m, n) = 1$ splits uniquely as $a = a_1 a_2$, $b = b_1 b_2$ with $a_1 b_1 = m$, $a_2 b_2 = n$, and $\\gcd(a_1, a_2) = \\gcd(b_1, b_2) = 1$, factoring $(f * g)(mn) = (f * g)(m)(f * g)(n)$.',
         isKeyManipulation: true,
         tag: 'mult-closure',
         chips: [{ text: '$f,g \\text{ mult.} \\implies f*g \\text{ mult.}$', tone: 'gold', tag: 'mult-closure' }],
@@ -836,7 +877,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '4. Inverse of a multiplicative function is multiplicative',
         math: ['h(p^e) := g(p^e) \\text{ mult.} \\implies (f * h)(p^e) = (f * g)(p^e) = \\varepsilon(p^e) \\implies f * h = \\varepsilon \\implies g = h'],
-        note: 'Define a multiplicative function $h$ matching $g = f^{-1}$ on prime powers $p^e$. Then $f * h$ is multiplicative and agrees with $\\varepsilon$ on every $p^e$, so $f * h = \\varepsilon$; by uniqueness of inverses, $f^{-1} = h$ is multiplicative.',
+        note: 'Since $f(1) = 1$, its inverse $g = f^{-1}$ has $g(1) = 1$, so defining a multiplicative function $h$ by $h(p^e) := g(p^e)$ is well-defined. Every divisor of $p^e$ is a prime power $p^j$ ($0 \\le j \\le e$), where $h(p^j) = g(p^j)$, so $(f * h)(p^e) = (f * g)(p^e) = \\varepsilon(p^e)$. Because both $f * h$ and $\\varepsilon$ are multiplicative, $f * h = \\varepsilon$; by uniqueness of inverses, $f^{-1} = h$ is multiplicative.',
         tag: 'inv-mult',
         chips: [{ text: '$f \\text{ mult.} \\implies f^{-1} \\text{ mult.}$', tone: 'violet', tag: 'inv-mult' }],
       },
@@ -881,8 +922,8 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Square-free truncation of divisor sums',
-        math: ['\\sum_{d \\mid n} \\mu(d)\\, g(d) = \\sum_{d \\mid \\operatorname{rad}(n)} \\mu(d)\\, g(d) = \\prod_{p \\mid n} \\bigl(1 - g(p)\\bigr) \\quad (g \\text{ mult.})'],
-        note: 'Whenever $\\mu(d)$ multiplies a multiplicative function $g(d)$ inside a divisor sum, all non-square-free divisors drop out and every prime contributes simply $(1 - g(p))$.',
+        math: ['\\operatorname{rad}(n) := \\prod_{p \\mid n} p, \\qquad \\sum_{d \\mid n} \\mu(d)\\, g(d) = \\sum_{d \\mid \\operatorname{rad}(n)} \\mu(d)\\, g(d) = \\prod_{p \\mid n} \\bigl(1 - g(p)\\bigr) \\quad (g \\text{ mult.})'],
+        note: 'Since $\\mu$ and $g$ are multiplicative, their pointwise product $\\mu \\cdot g$ is multiplicative and vanishes on $p^a$ ($a \\ge 2$). Applying Theorem 6.9 gives $\\sum_{d \\mid n} \\mu(d)g(d) = \\prod_{p^e \\parallel n}(1 + \\mu(p)g(p) + 0) = \\prod_{p \\mid n}(1 - g(p))$, leaving only divisors of the radical $\\operatorname{rad}(n) = \\prod_{p \\mid n} p$.',
         isKeyManipulation: true,
         tag: 'mu-trunc',
         chips: [{ text: '$\\sum \\mu(d)g(d) = \\prod_{p\\mid n}(1 - g(p))$', tone: 'gold', tag: 'mu-trunc' }],
@@ -980,7 +1021,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           '\\sum_{d \\mid n} \\mu\\!\\left(\\frac{n}{d}\\right) F(d) = \\sum_{d \\mid n} \\mu\\!\\left(\\frac{n}{d}\\right) \\sum_{c \\mid d} f(c)',
           '= \\sum_{c \\mid n} f(c) \\sum_{k \\mid (n/c)} \\mu(k) = \\sum_{c \\mid n} f(c)\\,\\varepsilon\\!\\left(\\frac{n}{c}\\right) = f(n)',
         ],
-        note: 'Set $d = c \\cdot (n/(ck))$ with $k = n/d \\mid (n/c)$. Every term $c < n$ vanishes by $\\sum_{k \\mid (n/c)} \\mu(k) = 0$, leaving only $c = n$ with coefficient $\\mu(1) = 1$.',
+        note: 'Set $k = n/d$, so pairs $(c, d)$ with $c \\mid d \\mid n$ correspond bijectively to pairs $(c, k)$ with $c \\mid n$ and $k \\mid (n/c)$ (via $d = n/k$). Every term $c < n$ vanishes by $\\sum_{k \\mid (n/c)} \\mu(k) = 0$ (Lem 6.14), leaving only $c = n$ with coefficient $\\mu(1) = 1$.',
         tag: 'inv-explicit',
         chips: [{ text: '$\\sum_{k \\mid (n/c)} \\mu(k) = [c=n]$', tone: 'green', tag: 'inv-explicit' }],
       },
@@ -1012,7 +1053,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '1. Index proper divisors by missing prime factors',
             math: ['n = p_1^{e_1} \\cdots p_r^{e_r}, \\qquad A_i := \\{c \\mid n : c \\mid (n / p_i)\\} \\quad (1 \\le i \\le r)'],
-            note: 'Every proper divisor $c < n$ divides $n/p_i$ for at least one prime $p_i \\mid n$, whereas $c = n$ belongs to none of the sets $A_i$.',
+            note: 'When $n = 1$, $r = 0$ and the formula reduces directly to $f(1) = F(1)$. For $n > 1$, every proper divisor $c < n$ divides $n/p_i$ for at least one prime $p_i \\mid n$, whereas $c = n$ belongs to none of the sets $A_i$.',
             tag: 'ie-sets',
             chips: [{ text: '$c < n \\iff c \\in \\bigcup A_i$', tone: 'blue', tag: 'ie-sets' }],
           },
@@ -1182,25 +1223,25 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '3. Count Norm-n Factorizations in the UFD ℤ[i] Modulo 4 Units',
+        label: '3. Count Norm-n Gaussian Integers Modulo 4 Units',
         math: [
           'N(x + iy) = x^2 + y^2 = n, \\qquad \\mathbb{Z}[i]^{\\times} = \\{\\pm 1, \\pm i\\} \\; (|\\mathbb{Z}[i]^{\\times}| = 4)',
           '2 = -i(1 + i)^2 \\; (1\\text{ choice}), \\quad p = \\pi\\bar{\\pi} \\; (\\pi^j\\bar{\\pi}^{e-j}:\\; e+1\\text{ choices}), \\quad q \\text{ inert} \\; (q^{e/2}:\\; [2 \\mid e]\\text{ choices})',
         ],
-        note: 'Because $\\mathbb{Z}[i]$ is a Euclidean domain (hence a UFD), prime-power ideals of norm $n$ factor uniquely across distinct rational primes. Thus $r_2(n)/4$, the number of non-associate Gaussian integers of norm $n$, is multiplicative and agrees with $f(p^e)$ on every prime power.',
+        note: 'Assuming unique factorization in $\\mathbb{Z}[i]$ and prime splitting (cf. Chapter 9, Thm 9.18), count non-associate Gaussian integers (classes modulo $\\{\\pm 1, \\pm i\\}$) of norm $n$: each odd prime $p \\equiv 1 \\pmod{4}$ splits as $p = \\pi\\bar{\\pi}$ with $\\pi, \\bar{\\pi}$ non-associate (if $\\bar{\\pi} = u\\pi$ for $\\pi = a + bi$ and $u \\in \\{\\pm 1, \\pm i\\}$, then $a = 0$, $b = 0$, or $a = \\pm b$, forcing $p = a^2 + b^2$ to be a square or even), giving $e + 1$ choices $\\pi^j\\bar{\\pi}^{e-j}$; each $q \\equiv 3 \\pmod{4}$ stays inert (no $a^2 + b^2 = q$ since squares are $0, 1 \\pmod{4}$), giving $1$ choice if $2 \\mid e$ and $0$ otherwise; and $2 = -i(1+i)^2$ gives $1$ choice. By UFD splitting across coprime prime powers, $r_2(n)/4$ is multiplicative and equals $f(p^e)$ on every prime power.',
         isKeyManipulation: true,
         tag: 'gaussian-ufd',
         chips: [{ text: '$r_2(n)/4 = f(n)$ on all $p^e$', tone: 'violet', tag: 'gaussian-ufd' }],
       },
       {
-        label: '4. Concrete Values & Circle Lattice Corollary',
+        label: '4. Conclude r₂(n) = 4(d₁(n) − d₃(n)) and Verify Concrete Values',
         math: [
-          'r_2(25) = 4(d_1(25) - d_3(25)) = 4(3 - 0) = 12, \\qquad r_2(65) = 4(4 - 0) = 16 \\; (65 = 8^2 + 1^2 = 7^2 + 4^2)',
-          'r_2(9) = 4(2 - 1) = 4 \\; (\\{(\\pm 3, 0), (0, \\pm 3)\\}), \\qquad r_2(15) = 4(2 - 2) = 0',
+          'r_2(n)/4 = f(n) = d_1(n) - d_3(n) \\implies r_2(n) = 4\\bigl(d_1(n) - d_3(n)\\bigr)',
+          'r_2(25) = 4(3 - 0) = 12, \\quad r_2(65) = 4(4 - 0) = 16 \\; (65 = 8^2+1^2 = 7^2+4^2), \\quad r_2(9) = 4, \\quad r_2(15) = 0',
         ],
-        note: 'Summing $r_2(n)$ over $1 \\le n \\le R^2$ via Dirichlet’s hyperbola method (Chapter 7) and comparing with the area $\\pi R^2$ of the disk also yields Leibniz’s series $\\frac{\\pi}{4} = 1 - \\frac{1}{3} + \\frac{1}{5} - \\frac{1}{7} + \\cdots$.',
+        note: 'Because both $r_2(n)/4$ and $f(n) = d_1(n) - d_3(n)$ are multiplicative and agree on all prime powers $2^e$, $p^e$, and $q^e$, they agree for every $n \\ge 1$, giving $r_2(n) = 4(d_1(n) - d_3(n))$. For example, $65 = 5 \\cdot 13$ has four divisors $1, 5, 13, 65 \\equiv 1 \\pmod{4}$, matching the $16$ signed ordered pairs from $(\\pm 8, \\pm 1)$ and $(\\pm 7, \\pm 4)$ and their swaps.',
         tag: 'checks',
-        chips: [{ text: '$r_2(65) = 16$', tone: 'gold', tag: 'checks' }],
+        chips: [{ text: '$r_2(n) = 4(d_1(n) - d_3(n))$', tone: 'gold', tag: 'checks' }],
       },
     ],
     takeaway:

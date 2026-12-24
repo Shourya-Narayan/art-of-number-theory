@@ -45,6 +45,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an expression has the shape $A^4 + 4B^4$ (such as $n^4 + 4$ or $4^m + m^4$ for odd $m$), Sophie Germain\'s factorization reduces primality to checking when the smaller factor can equal $1$.',
+    pitfall:
+      'A polynomial factorization $P(n) = A(n)B(n)$ does not automatically prove $P(n)$ is composite for every $n$: you must check whether either factor can equal $\\pm 1$. Here $(n - 1)^2 + 1 = 1$ at $n = 1$ produces the prime $1^4 + 4 = 5$, which is why part (b) relies on $q \\ge 2$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.15' },
     ],
@@ -107,6 +109,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Two algebraic patterns worth keeping in mind: $n^{3a+2} + n^{3b+1} + 1$ is always divisible by $n^2 + n + 1$, and whenever $x = 3t^2$, the quadratic $x^2 - x + 1 = (x + 1)^2 - (3t)^2$ factors as a difference of squares.',
+    pitfall:
+      'In complete factorization problems, do not stop at $301 \\cdot 89{,}701$ just because small primes miss $89{,}701$: whenever $x^2 - x + 1$ has $x = 3t^2$, it splits further as $(3t^2 + 1)^2 - (3t)^2$, and you still must certify that the final factors ($271$ and $331$) are prime up to their square roots.',
     relations: [
       { kind: 'requires', target: '2/thm-2.15' },
       { kind: 'requires', target: '2/thm-2.4' },
@@ -181,6 +185,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Factoring out $d = \\gcd(m, n)$ reduces mixed $\\gcd$–$\\operatorname{lcm}$ equations to coprime variables; as in Worked Example 1.23, the underlying reason here is that $L + g \\ge m + n$ with equality iff one divides the other.',
+    pitfall:
+      'Remember that $(x - 1)(y - 1) = 0$ solves for the reduced quotients $x = m/d$ and $y = n/d$, not for $m$ and $n$ themselves: $x = 1$ means $m = d = \\gcd(m, n)$ (so $m \\mid n$), not $m = 1$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
       { kind: 'requires', target: '2/thm-2.15' },
@@ -240,6 +246,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In counting problems with simultaneous $\\gcd$ or $\\operatorname{lcm}$ conditions, count the valid exponent tuples one prime at a time and multiply: pairwise maxima $(e, e, e)$ give $3e + 1$ triples, while $(e_1, e_2, e_2)$ with $e_1 < e_2$ fixes the third coordinate at $e_2$ and gives $2e_1 + 1$ choices.',
+    pitfall:
+      'Watch for double-counting $(3, 3, 3)$ at $p = 5$: choosing which two coordinates equal $3$ and letting the third vary over $\\{0, 1, 2, 3\\}$ gives $3 \\cdot 4 = 12$ naive counts that include $(3, 3, 3)$ three times, whereas the true count is $1 + \\binom{3}{2}\\cdot 3 = 10$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
       { kind: 'requires', target: '2/thm-2.7' },
@@ -334,6 +342,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any question comparing divisors of $n^2$ to the threshold $n$, pairing $d$ with $n^2/d$ splits all non-$n$ divisors symmetrically into $(\\tau(n^2) - 1)/2$ below $n$ and above $n$, collapsing to $ab$ when $n = p^a q^b$.',
+    pitfall:
+      'Do not subtract $d = n$ twice: excluding $d = n$ from the involution leaves $(\\tau(n^2) - 1)/2$ divisors strictly below $n$, so you must subtract only the $\\tau(n) - 1$ proper divisors of $n$, not all $\\tau(n)$ divisors.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
     ],
@@ -401,6 +411,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Two standard moves for irrationality: any rational $k$-th root of an integer is already an integer, and clearing $\\log_b a = m/n$ to $b^m = a^n$ lets FTA rule out rationality whenever prime supports differ or exponent vectors are not proportional.',
+    pitfall:
+      'Do not assume $\\log_b a$ is irrational whenever $a$ is not an integer power of $b$: for example, $\\log_4 8 = 3/2$ is rational because $4^3 = 8^2$. Irrationality follows from $b^m = a^n$ only when some prime exponent ratio $v_p(a)/v_p(b)$ disagrees across primes (here $v_2(15) = 0$ while $v_2(6) = 1$).',
     relations: [
       { kind: 'requires', target: '2/lem-2.6' },
       { kind: 'requires', target: '2/thm-2.16' },
@@ -454,6 +466,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Compare with Problem L3.4 in Chapter 1: using Theorem 2.13 to track $v_2(L)$ directly turns the harmonic-slice argument into a short check that one summand $L/a$ is odd while all others are even.',
+    pitfall:
+      'Do not claim the unique term with maximal $v_2$ is a pure power of $2$: on a general slice $[m, m + n]$ such as $[5, 7]$, the unique maximum $v_2(6) = 1$ occurs at $6 = 2 \\cdot 3$. The proof needs only the uniqueness of $a = 2^r u$ (with $u$ odd), not $u = 1$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
     ],

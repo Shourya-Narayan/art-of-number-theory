@@ -66,15 +66,16 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Integer-shift invariance and reflection identities',
         math: [
-          '\\lfloor x \\rfloor + n \\le x + n < (\\lfloor x \\rfloor + n) + 1 \\implies \\lfloor x + n \\rfloor = \\lfloor x \\rfloor + n',
-          'x \\notin \\mathbb{Z}:\\; -x = (-\\lfloor x \\rfloor - 1) + (1 - \\{x\\}) \\implies \\lfloor -x \\rfloor = -\\lfloor x \\rfloor - 1,\\; \\lceil x \\rceil = -\\lfloor -x \\rfloor',
+          '\\lfloor x \\rfloor + n \\le x + n < \\lfloor x \\rfloor + n + 1 \\implies \\lfloor x + n \\rfloor = \\lfloor x \\rfloor + n, \\qquad \\{x + n\\} = \\{x\\}',
+          '\\lceil x \\rceil - 1 < x \\le \\lceil x \\rceil \\iff -\\lceil x \\rceil \\le -x < -\\lceil x \\rceil + 1 \\iff \\lceil x \\rceil = -\\lfloor -x \\rfloor',
+          'x \\notin \\mathbb{Z}:\\; -x = (-\\lfloor x \\rfloor - 1) + (1 - \\{x\\}) \\implies \\lfloor x \\rfloor + \\lfloor -x \\rfloor = -1,\\; \\{x\\} + \\{-x\\} = 1',
         ],
-        note: 'When $x \\in \\mathbb{Z}$, $\\lfloor x \\rfloor + \\lfloor -x \\rfloor = 0$; when $x \\notin \\mathbb{Z}$, $1 - \\{x\\} \\in (0, 1)$ serves as $\\{-x\\}$, giving $\\lfloor x \\rfloor + \\lfloor -x \\rfloor = -1$ and $\\{x\\} + \\{-x\\} = 1$.',
+        note: 'Negating the defining inequality of $\\lceil x \\rceil$ proves $\\lceil x \\rceil = -\\lfloor -x \\rfloor$ for every $x \\in \\mathbb{R}$, immediately yielding $\\lceil x + n \\rceil = -\\lfloor -x - n \\rfloor = \\lceil x \\rceil + n$, while $\\{x + n\\} = (x + n) - (\\lfloor x \\rfloor + n) = \\{x\\}$. For reflection, $x \\in \\mathbb{Z}$ gives $\\lfloor x \\rfloor + \\lfloor -x \\rfloor = 0$ and $\\{x\\} + \\{-x\\} = 0$, whereas $x \\notin \\mathbb{Z}$ leaves $1 - \\{x\\} \\in (0, 1)$, so $\\lfloor -x \\rfloor = -\\lfloor x \\rfloor - 1$ and $\\{-x\\} = 1 - \\{x\\}$.',
         isKeyManipulation: true,
         tag: 'shift-reflect',
         chips: [
           { text: '$\\lfloor x + n \\rfloor = \\lfloor x \\rfloor + n$', tone: 'blue', tag: 'shift-reflect' },
-          { text: '$\\lfloor x \\rfloor + \\lfloor -x \\rfloor = -1$ ($x \\notin \\mathbb{Z}$)', tone: 'gold', tag: 'shift-reflect' },
+          { text: '$\\lceil x \\rceil = -\\lfloor -x \\rfloor$', tone: 'gold', tag: 'shift-reflect' },
         ],
       },
       {
@@ -126,7 +127,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Universal Equivalence strips the inner floor',
         math: ['k = \\left\\lfloor \\frac{x}{n} \\right\\rfloor \\iff kn \\le x < (k+1)n \\iff kn \\le \\lfloor x \\rfloor < (k+1)n \\iff \\left\\lfloor \\frac{\\lfloor x \\rfloor}{n} \\right\\rfloor = k'],
-        note: 'Because $kn \\in \\mathbb{Z}$, $kn \\le x \\iff kn \\le \\lfloor x \\rfloor$, while $\\lfloor x \\rfloor \\le x < (k+1)n$. Dividing by $n > 0$ pins $\\lfloor \\lfloor x \\rfloor / n \\rfloor = \\lfloor x/n \\rfloor$.',
+        note: 'Because both $kn$ and $(k + 1)n$ are integers, $kn \\le x \\iff kn \\le \\lfloor x \\rfloor$ and $x < (k + 1)n \\iff \\lfloor x \\rfloor < (k + 1)n$ (since an integer strictly below $(k + 1)n$ is at most $(k + 1)n - 1$, forcing $x < \\lfloor x \\rfloor + 1 \\le (k + 1)n$). Dividing by $n > 0$ pins $\\lfloor \\lfloor x \\rfloor / n \\rfloor = \\lfloor x/n \\rfloor$.',
         isKeyManipulation: true,
         tag: 'nest-floor',
         chips: [{ text: '$\\lfloor \\lfloor x \\rfloor / n \\rfloor = \\lfloor x / n \\rfloor$', tone: 'blue', tag: 'nest-floor' }],
@@ -242,9 +243,9 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         label: '3. Count exactly which shifts cross the jump threshold 1',
         math: [
           '0 \\le k \\le n - 1 - j \\implies 0 \\le u + \\frac{k}{n} < \\frac{j + k + 1}{n} \\le 1 \\implies \\left\\lfloor u + \\frac{k}{n} \\right\\rfloor = 0',
-          'n - j \\le k \\le n - 1 \\implies 1 \\le \\frac{j+k}{n} \\le u + \\frac{k}{n} < 2 \\implies \\left\\lfloor u + \\frac{k}{n} \\right\\rfloor = 1',
+          'n - j \\le k \\le n - 1 \\implies 1 \\le \\frac{j + k}{n} \\le u + \\frac{k}{n} < \\frac{j + n}{n} = 1 + \\frac{j}{n} < 2 \\implies \\left\\lfloor u + \\frac{k}{n} \\right\\rfloor = 1',
         ],
-        note: 'There are exactly $(n - 1) - (n - j) + 1 = j$ indices $k$ in the second range, so the left-hand side sums to $0 \\cdot (n - j) + 1 \\cdot j = j = \\lfloor nu \\rfloor$.',
+        note: 'When $j = 0$, every $k \\in \\{0, \\dots, n - 1\\}$ falls in the first range (so the second range is empty and the sum is $0 = j$). For $1 \\le j \\le n - 1$, $u + k/n < (j + 1 + n - 1)/n = 1 + j/n < 2$ keeps all $j$ terms of the second range inside $[1, 2)$, so the left-hand side sums to $0 \\cdot (n - j) + 1 \\cdot j = j = \\lfloor nu \\rfloor$.',
         isKeyManipulation: true,
         tag: 'threshold-jump',
         chips: [{ text: '$j$ terms jump to $1$', tone: 'gold', tag: 'threshold-jump' }],
@@ -603,18 +604,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Strict monotonicity ensures distinct terms within A and B',
         math: ['\\frac{1}{\\alpha} + \\frac{1}{\\beta} = 1,\\; \\alpha, \\beta > 0 \\implies \\alpha > 1,\\; \\beta > 1 \\implies \\lfloor (n+1)\\alpha \\rfloor \\ge \\lfloor n\\alpha \\rfloor + 1'],
-        note: 'Because $\\alpha > 1$ and $\\beta > 1$, consecutive multiples differ by more than $1$, so all terms within $A$ are strictly increasing (no repeats) and likewise within $B$.',
+        note: 'Because $\\alpha > 1$ and $\\beta > 1$, every term satisfies $\\lfloor n\\alpha \\rfloor \\ge 1$ and $\\lfloor n\\beta \\rfloor \\ge 1$ (so $A, B \\subseteq \\mathbb{Z}_{>0}$), and consecutive multiples differ by more than $1$, making all terms within $A$ strictly increasing (no repeats) and likewise within $B$.',
         tag: 'beatty-mono',
         chips: [{ text: '$\\alpha, \\beta > 1 \\implies$ strictly increasing', tone: 'blue', tag: 'beatty-mono' }],
       },
       {
         label: '2. Count combined terms C(N) in {1, …, N} via Universal Equivalence',
         math: [
-          'C(N) := \\bigl|A \\cap \\{1, \\dots, N\\}\\bigr| + \\bigl|B \\cap \\{1, \\dots, N\\}\\bigr|',
+          'C(N) := \\bigl|A \\cap \\{1, \\dots, N\\}\\bigr| + \\bigl|B \\cap \\{1, \\dots, N\\}\\bigr| \\qquad (C(0) = 0)',
           '\\lfloor n\\alpha \\rfloor \\le N \\iff n\\alpha < N + 1 \\iff n < \\frac{N + 1}{\\alpha}',
           '\\frac{N+1}{\\alpha} \\notin \\mathbb{Z} \\implies C(N) = \\left\\lfloor \\frac{N + 1}{\\alpha} \\right\\rfloor + \\left\\lfloor \\frac{N + 1}{\\beta} \\right\\rfloor',
         ],
-        note: 'Let $C(N)$ count the combined number of terms from $A$ and $B$ in $\\{1, \\dots, N\\}$. Irrationality of $\\alpha, \\beta$ guarantees that $(N+1)/\\alpha$ and $(N+1)/\\beta$ are never integers, so the count of positive integers strictly below $(N+1)/\\alpha$ is $\\lfloor (N+1)/\\alpha \\rfloor$.',
+        note: 'Let $C(N)$ count the combined number of terms from $A$ and $B$ in $\\{1, \\dots, N\\}$ (with $C(0) = 0$, matching $\\lfloor 1/\\alpha \\rfloor + \\lfloor 1/\\beta \\rfloor = 0$ since $\\alpha, \\beta > 1$). Irrationality of $\\alpha, \\beta$ guarantees that $(N+1)/\\alpha$ and $(N+1)/\\beta$ are never integers, so the count of positive integers strictly below $(N+1)/\\alpha$ is $\\lfloor (N+1)/\\alpha \\rfloor$.',
         isKeyManipulation: true,
         tag: 'beatty-count',
         chips: [{ text: '$C(N) = \\lfloor \\frac{N+1}{\\alpha} \\rfloor + \\lfloor \\frac{N+1}{\\beta} \\rfloor$', tone: 'green', tag: 'beatty-count' }],
@@ -652,7 +653,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
               'k = \\lfloor i\\alpha \\rfloor = \\lfloor j\\beta \\rfloor \\implies k < i\\alpha < k+1 \\text{ and } k < j\\beta < k+1',
               '\\implies \\frac{i}{k+1} < \\frac{1}{\\alpha} < \\frac{i}{k},\\quad \\frac{j}{k+1} < \\frac{1}{\\beta} < \\frac{j}{k} \\implies \\frac{i+j}{k+1} < 1 < \\frac{i+j}{k} \\implies k < i + j < k + 1',
             ],
-            note: 'This is impossible because the integer $i + j$ cannot lie strictly between $k$ and $k + 1$, proving $A \\cap B = \\emptyset$.',
+            note: 'Because $\\alpha, \\beta > 1$, any $k \\in A \\cap B$ satisfies $k \\ge 1$, so dividing by $k$ and $k + 1$ preserves the strict inequalities. The integer $i + j$ cannot lie strictly between $k$ and $k + 1$, proving $A \\cap B = \\emptyset$.',
             isKeyManipulation: true,
             tag: 'alt-disj',
             chips: [{ text: '$k < i+j < k+1$ (contradiction)', tone: 'red', tag: 'alt-disj' }],

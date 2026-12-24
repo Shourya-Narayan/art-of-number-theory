@@ -286,24 +286,24 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       question: 'For which integer pairs $(a, b)$ with $a, b \\ge 2$ is $\\ln a / \\ln b$ rational?',
       options: [
         'Whenever $a$ and $b$ have the same parity',
-        'If and only if $a$ and $b$ are integer powers of a common integer $c \\ge 2$ ($a = c^{s\'}, b = c^{r\'}$)',
+        'If and only if $a$ and $b$ are integer powers of a common integer $c \\ge 2$ ($a = c^v, b = c^u$)',
         'Whenever $\\gcd(a, b) > 1$',
       ],
       answerIndex: 1,
-      explanation: 'We have $\\ln a / \\ln b = s/r \\iff a^r = b^s$, which by unique prime factorization holds if and only if $v_p(a)/s\' = v_p(b)/r\'$ for every prime $p$ (with $s/r = s\'/r\'$ reduced), meaning $a = c^{s\'}$ and $b = c^{r\'}$ for a common integer $c \\ge 2$.',
+      explanation: 'We have $\\ln a / \\ln b = s/r \\iff a^r = b^s$, which by unique prime factorization holds if and only if $v_p(a)/v = v_p(b)/u$ for every prime $p$ (where $v/u = s/r$ is in lowest terms), meaning $a = c^v$ and $b = c^u$ for a common integer $c \\ge 2$.',
     },
   },
   '2/thm-2.17': {
     whyItWorks:
       'Modulo $d$, every prime $p \\nmid d$ falls into one of the $\\varphi(d)$ residue classes coprime to $d$. Dirichlet’s Theorem guarantees that every such coprime class contains infinitely many primes, so any consistent system of CRT conditions with $\\gcd(a, d) = 1$ is satisfied by infinitely many primes.',
     toyExample: {
-      title: 'Quadratic Euclid constructions 4P² + 1 and 2(2Q)² - 1',
-      setup: 'Evaluate $4P^2 + 1$ at $P = 17$ and $2P^2 - 1$ at $P = 2Q = 14$ ($Q = 7$):',
+      title: 'Quadratic Euclid constructions (2P)² + 1 and 8P² − 1',
+      setup: 'Evaluate $(2P)^2 + 1$ at $P = 17$ and $8P^2 - 1$ at $P = 7$:',
       math: [
-        '4(17)^2 + 1 = 1157 = 13 \\cdot 89 \\quad (13, 89 \\equiv 1 \\pmod{4})',
-        '2(2 \\cdot 7)^2 - 1 = 391 = 17 \\cdot 23 \\quad (17 \\equiv 1 \\pmod{8},\\; 23 \\equiv -1 \\pmod{8})',
+        '(2 \\cdot 17)^2 + 1 = 1157 = 13 \\cdot 89 \\quad (13, 89 \\equiv 1 \\pmod{4})',
+        '8(7)^2 - 1 = 391 = 17 \\cdot 23 \\quad (17 \\equiv 1 \\pmod{8},\\; 23 \\equiv -1 \\pmod{8})',
       ],
-      result: 'Even when composite, every prime factor of $4P^2 + 1$ is $1 \\pmod{4}$, and $2(2Q)^2 - 1 \\equiv -1 \\pmod{8}$ must have a prime factor congruent to $-1 \\pmod{8}$ (here $23$).',
+      result: 'Even when composite, every prime factor of $(2P)^2 + 1$ is $1 \\pmod{4}$, and $8P^2 - 1 \\equiv -1 \\pmod{8}$ must have a prime factor congruent to $-1 \\pmod{8}$ (here $23$).',
     },
     quickCheck: {
       question: 'Which arithmetic progression ($k \\ge 0$) is guaranteed by Dirichlet’s Theorem to contain infinitely many primes?',
