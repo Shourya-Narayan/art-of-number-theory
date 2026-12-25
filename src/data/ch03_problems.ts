@@ -16,7 +16,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Prove that every positive rational number can be expressed uniquely as a finite sum of the form $a_1 + \\frac{a_2}{2!} + \\frac{a_3}{3!} + \\dots + \\frac{a_n}{n!}$, where $a_n$ are integers such that $0 \\le a_n \\le n - 1$ for all $n > 1$.',
     keyIdea:
-      'Just as base-$b$ digits of a fraction are extracted by repeatedly multiplying the remainder by $b$ and taking the floor, here the place values are $1/k!$, so multiplying by $k$ at stage $k$ gives $a_k = \\lfloor k r_{k-1} \\rfloor$, and for $q = u/v$ the factor $v!$ clears the denominator by step $v$. For uniqueness (Theorem 3.14), the telescoping identity $\\frac{k - 1}{k!} = \\frac{1}{(k - 1)!} - \\frac{1}{k!}$ bounds every tail strictly below $1/(j - 1)!$.',
+      'Just as base-$b$ digits come from repeatedly multiplying remainders by $b$ and taking the floor, here the weights are $1/k!$. Multiplying by $k$ at stage $k$ gives $a_k = \\lfloor k r_{k-1} \\rfloor$, and for $q = u/v$ the factor $v!$ clears the denominator by step $v$.\n\nFor uniqueness (Theorem 3.14), the telescoping identity $\\frac{k - 1}{k!} = \\frac{1}{(k - 1)!} - \\frac{1}{k!}$ bounds every tail strictly below $1/(j - 1)!$.',
     steps: [
       {
         label: '1. Canonical form convention and bounded fractional tail',
@@ -74,7 +74,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Determine all integers $n > 1$ such that every power of $n$ has an odd number of digits.',
     keyIdea:
-      'Testing small bases suggests that powers of $100$ work while bases like $2$ or $3$ quickly hit an even digit count. Translating the digit count via Theorem 3.3(a) turns the condition into $\\lfloor k \\log_{10} n \\rfloor$ being even for all $k \\ge 1$, splitting cleanly between powers of $10$ and non-powers of $10$ where $\\beta = \\frac{1}{2} \\log_{10} n$ is irrational.',
+      'Testing small bases suggests that powers of $100$ work while bases like $2$ or $3$ quickly hit an even digit count.\n\nTranslating the digit count via Theorem 3.3(a) requires $\\lfloor k \\log_{10} n \\rfloor$ to be even for all $k \\ge 1$. This splits cleanly between powers of $10$ and non-powers of $10$, where $\\beta = \\frac{1}{2} \\log_{10} n$ is irrational.',
     steps: [
       {
         label: '1. Translate odd digit count into parity of the floor',
@@ -134,7 +134,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $g : \\mathbb{N} \\to \\mathbb{N}$ with $g(n)$ being the product of the digits of $n$. (a) Prove that $g(n) \\le n$ for all $n \\in \\mathbb{N}$. (b) Find all $n \\in \\mathbb{N}$, for which $n^2 - 12n + 36 = g(n)$.',
     keyIdea:
-      'Part (a) compares a product of digits against a base-$10$ expansion, so replacing every non-leading digit by $9 < 10$ bounds $g(n) \\le d_k \\cdot 9^k \\le d_k \\cdot 10^k \\le n$. In part (b), recognizing $n^2 - 12n + 36 = (n - 6)^2$ lets part (a) act as an upper bound $(n - 6)^2 \\le n$, restricting $n$ to the single-digit interval $[4, 9]$ where $g(n) = n$.',
+      'Part (a) compares a product of digits against a base-$10$ expansion, so replacing every non-leading digit by $9 < 10$ bounds $g(n) \\le d_k \\cdot 9^k \\le d_k \\cdot 10^k \\le n$.\n\nIn part (b), rewriting $n^2 - 12n + 36 = (n - 6)^2$ pairs with that upper bound to give $(n - 6)^2 \\le n$, restricting $n$ to the single-digit interval $[4, 9]$ where $g(n) = n$.',
     steps: [
       {
         label: '1. Part (a): digit-product bound g(n) ≤ n',
@@ -142,7 +142,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           'n = \\overline{d_k d_{k-1} \\dots d_0} \\quad (d_k \\ge 1,\\; 0 \\le d_i \\le 9)',
           'g(n) = d_k \\prod_{i=0}^{k-1} d_i \\le d_k \\cdot 9^k \\le d_k \\cdot 10^k \\le \\sum_{i=0}^{k} d_i 10^i = n',
         ],
-        note: 'If $0 \\in \\mathbb{N}$, then $g(0) = 0 \\le 0$ as well. Equality holds iff $k = 0$ ($1 \\le n \\le 9$), and the strict inequality $g(n) < n$ holds for every $n \\ge 10$ (as well as whenever any digit is $0$).',
+        note: 'If $0 \\in \\mathbb{N}$, then $g(0) = 0 \\le 0$ as well. Equality holds if and only if $k = 0$, meaning $1 \\le n \\le 9$, while the strict inequality $g(n) < n$ holds for every $n \\ge 10$ and whenever any digit is $0$.',
         tag: 'ugb17-a',
         chips: [{ text: '$g(n) \\le d_k \\cdot 9^k \\le n$', tone: 'blue', tag: 'ugb17-a' }],
       },
@@ -280,7 +280,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Both parts establish casting out nines directly from Theorem 1.3: two integers differ by a multiple of $9$ iff they leave the same remainder in $\\{0, \\dots, 8\\}$.',
+      'Both parts establish casting out nines directly from Theorem 1.3: two integers differ by a multiple of $9$ if and only if they leave the same remainder in $\\{0, \\dots, 8\\}$.',
     pitfall:
       'Because $f(n)$ is the remainder upon division by $9$, multiples of $9$ satisfy $f(n) = 0$ (not $9$), with $f(0) = 0$.',
     relations: [
@@ -428,7 +428,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'For an all-$1$s integer with one altered digit $d$ at position $k$ from the right ($10^{k-1}$), writing $N = R_n + (d - 1) 10^{k-1}$ and reducing $n$ and $k - 1$ modulo $\\operatorname{ord}_p(10)$ (which equals $6$ for $p \\in \\{7, 13\\}$) avoids block-indexing errors.',
     pitfall:
-      'Watch the $1$-based index trap: the $26$th digit from the right has place value $10^{25}$ (not $10^{26}$ and not $10^{24}$). Misindexing to $10^{24}$ (the $26$th digit from the left) gives $d = 3$ (Option B), while misindexing to $10^{26}$ gives $d = 7$ (Option C).',
+      'Watch the $1$-based index trap: the $26$th digit from the right has place value $10^{25}$, rather than $10^{26}$ or $10^{24}$.\n\nMisindexing to $10^{24}$, which is the $26$th digit from the left, leads to $d = 3$ in Option B, while misindexing to $10^{26}$ leads to $d = 7$ in Option C.',
     relations: [
       { kind: 'requires', target: '3/lem-3.11' },
       { kind: 'requires', target: '3/thm-3.5' },
@@ -801,7 +801,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Which of the following is the sum of an infinite geometric sequence whose terms come from $\\left\\{1, \\frac{1}{2}, \\frac{1}{4}, \\dots, \\frac{1}{2^n}, \\dots\\right\\}$? (A) $\\frac{1}{5}$ (B) $\\frac{1}{7}$ (C) $\\frac{1}{9}$ (D) $\\frac{1}{11}$.',
     keyIdea:
-      'Since every term of the geometric sequence belongs to $\\{2^{-n} : n \\ge 0\\}$, both the first term $a = 2^{-k}$ and the ratio $r = 2^{-m}$ ($m \\ge 1$) are negative powers of $2$. Writing the sum as $2^{m-k}/(2^m - 1)$ and comparing $2$-adic valuations against $1/q$ (for odd $q$) characterizes the achievable odd denominators as $q = 2^m - 1$.',
+      'Since every term of the geometric sequence belongs to $\\{2^{-n} : n \\ge 0\\}$, both the first term $a = 2^{-k}$ and the ratio $r = 2^{-m}$ with $m \\ge 1$ are powers of $2^{-1}$.\n\nWriting the sum as $2^{m-k}/(2^m - 1)$ and comparing $2$-adic valuations against $1/q$ for odd $q$ shows that the achievable odd denominators are precisely $q = 2^m - 1$.',
     steps: [
       {
         label: '1. Parameterize first term a = 2⁻ᵏ and ratio r = 2⁻ᵐ',
@@ -860,7 +860,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'A positive integer $N$ has its first, third and fifth digits equal and its second, fourth and sixth digits equal. In other words, when written in the usual decimal system it has the form $\\overline{xyxyxy}$, where $x$ and $y$ are the digits. Show that $N$ cannot be a perfect power, i.e., $N$ cannot equal $a^b$, where $a$ and $b$ are positive integers with $b > 1$.',
     keyIdea:
-      'Whenever an integer is formed by repeating a digit block, factor out the block first: $\\overline{xyxyxy} = \\overline{xy} \\cdot 10101$ (Figure 3.2). Factoring $10101 = 3 \\cdot 7 \\cdot 13 \\cdot 37$ reveals that it is squarefree, so for $N = a^b$ ($b \\ge 2$) every prime divisor of $10101$ must also divide $\\overline{xy}$, forcing $10101 \\mid \\overline{xy}$ despite $\\overline{xy} \\le 99$.',
+      'Whenever an integer is formed by repeating a digit block, factor out the block first: $\\overline{xyxyxy} = \\overline{xy} \\cdot 10101$ (Figure 3.2).\n\nSince $10101 = 3 \\cdot 7 \\cdot 13 \\cdot 37$ is square-free, writing $N = a^b$ with $b \\ge 2$ forces every prime divisor of $10101$ to divide $\\overline{xy}$ as well, giving $10101 \\mid \\overline{xy}$ despite $\\overline{xy} \\le 99$.',
     steps: [
       {
         label: '1. Factor three repeated blocks via base-100 place value',
@@ -927,7 +927,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Determine all positive integers $n$ such that $n$ has a positive multiple whose decimal digits are all nonzero.',
     keyIdea:
-      'Clearly $10 \\nmid n$ is necessary because every multiple of $10$ ends in $0$. To prove sufficiency, decouple $n$ into coprime parts $n = p^k m$ with $p \\in \\{2, 5\\}$ and $\\gcd(m, 10) = 1$: handle $p^k$ locally on the last $k$ digits by prefix induction (Worked Example 3.20), then pad on the left to a multiple of $\\operatorname{ord}_m(10)$ and concatenate $m$ copies to make the sum divisible by $m$.',
+      'Clearly $10 \\nmid n$ is necessary because every multiple of $10$ ends in $0$. For sufficiency, split $n$ into coprime parts $n = p^k m$ with $p \\in \\{2, 5\\}$ and $\\gcd(m, 10) = 1$.\n\nHandle $p^k$ locally on the last $k$ digits by prefix induction (Worked Example 3.20), then pad on the left to a multiple of $\\operatorname{ord}_m(10)$ and concatenate $m$ copies so the result is divisible by $m$.',
     steps: [
       {
         label: '1. Necessity and coprime splitting n = pᵏ m',
@@ -997,7 +997,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $S(x)$ denote the sum of the decimal digits of a positive integer $x$. (a) Prove that $\\frac{S(x)}{S(2x)} \\le 5$ for all $x \\in \\mathbb{Z}_{>0}$. Can this bound be improved? (b) Prove that $\\frac{S(x)}{S(3x)}$ is unbounded above.',
     keyIdea:
-      'Ask what distinguishes multiplying by $2$ from multiplying by $3$ in base $10$. Because $2 \\mid 10$, we can pass from $2x$ back to $x$ via $10x = 5 \\cdot (2x)$ without altering the digit sum, so subadditivity gives $S(x) = S(5 \\cdot 2x) \\le 5 S(2x)$. By contrast, $\\gcd(3, 10) = 1$ allows a long carry chain in $3x_m = 10^m + 2$ to collapse $S(x_m) = 3m + 1$ down to $3$.',
+      'Ask what distinguishes multiplying by $2$ from multiplying by $3$ in base $10$. Because $2 \\mid 10$, we can pass from $2x$ back to $x$ via $10x = 5 \\cdot (2x)$ without altering the digit sum, so subadditivity gives $S(x) = S(5 \\cdot 2x) \\le 5 S(2x)$.\n\nBy contrast, $\\gcd(3, 10) = 1$ allows a long carry chain in $3x_m = 10^m + 2$ to collapse $S(x_m) = 3m + 1$ down to $3$.',
     steps: [
       {
         label: '1. Part (a): relate S(x) to S(2x) via S(x) = S(10x)',
@@ -1052,7 +1052,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Prove that the repunit sequence $1, 11, 111, \\dots$ contains an infinite subsequence of pairwise relatively prime numbers.',
     keyIdea:
-      'Whenever a problem asks for pairwise coprime terms in a sequence with a known GCD formula, check how the GCD depends on the indices. Here Lemma 3.11(b) gives $\\gcd(R_m, R_n) = R_{\\gcd(m, n)}$ with $R_1 = 1$, so choosing pairwise coprime indices, most directly the primes $p_1 < p_2 < \\dots$ from Theorem 2.9, resolves the problem immediately.',
+      'Whenever a problem asks for pairwise coprime terms in a sequence with a known GCD formula, check how the GCD depends on the indices.\n\nHere Lemma 3.11(b) gives $\\gcd(R_m, R_n) = R_{\\gcd(m, n)}$ with $R_1 = 1$. Choosing pairwise coprime indices, most directly the primes $p_1 < p_2 < \\dots$ from Theorem 2.9, resolves the problem at once.',
     steps: [
       {
         label: '1. Recall the repunit GCD identity from Lemma 3.11',
@@ -1108,7 +1108,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       '(a) Prove that among any $39$ consecutive positive integers, at least one has decimal digit sum divisible by $11$. (b) Find the smallest block of $38$ consecutive positive integers none of which has digit sum divisible by $11$.',
     keyIdea:
-      'Inside any full decade $D_A = [10A, 10A + 9]$, the digit sums are $10$ consecutive integers $S(A), \\dots, S(A) + 9$, so $D_A$ avoids multiples of $11$ iff $S(A) \\equiv 1 \\pmod{11}$. Any $39$ consecutive integers contain three consecutive full decades $D_A, D_{A+1}, D_{A+2}$, and forcing $S(A + 1) \\equiv S(A) \\pmod{11}$ via the carry formula $S(A + 1) = S(A) - 9t + 1$ requires $A$ to end in $t \\ge 5$ nines, which makes $A + 1$ end in $0$ and breaks $S(A + 2) \\equiv 1 \\pmod{11}$.',
+      'Inside any full decade $D_A = [10A, 10A + 9]$, the digit sums are $10$ consecutive integers $S(A), \\dots, S(A) + 9$, so $D_A$ avoids multiples of $11$ if and only if $S(A) \\equiv 1 \\pmod{11}$.\n\nAny $39$ consecutive integers contain three consecutive decades $D_A, D_{A+1}, D_{A+2}$. Via $S(A + 1) = S(A) - 9t + 1$, forcing $S(A + 1) \\equiv S(A) \\pmod{11}$ requires $A$ to end in $t \\ge 5$ nines, so $A + 1$ ends in $0$ and breaks $S(A + 2) \\equiv 1 \\pmod{11}$.',
     steps: [
       {
         label: '1. Full-decade criterion and three decades in any 39-block',
@@ -1117,7 +1117,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           'D_A \\text{ avoids } 11 \\mid S(n) \\iff S(A) \\equiv 1 \\pmod{11}',
           'I = [x, x + 38] \\implies \\exists\\, 10A \\in [x, x + 9] \\implies 10A + 29 \\le x + 38 \\implies D_A, D_{A+1}, D_{A+2} \\subset I',
         ],
-        note: 'Ten consecutive integers omit a multiple of $11$ iff they start at $1 \\pmod{11}$, so $D_A$ is free of multiples of $11$ iff $S(A) \\equiv 1 \\pmod{11}$. Since $I = [x, x + 38]$ contains $D_A, D_{A+1}, D_{A+2}$, avoiding $11 \\mid S(n)$ forces $S(A) \\equiv S(A + 1) \\equiv S(A + 2) \\equiv 1 \\pmod{11}$.',
+        note: 'Ten consecutive integers omit a multiple of $11$ if and only if they start at $1 \\pmod{11}$, so $D_A$ avoids $11 \\mid S(n)$ if and only if $S(A) \\equiv 1 \\pmod{11}$.\n\nSince $I = [x, x + 38]$ contains $D_A, D_{A+1}, D_{A+2}$, avoiding multiples of $11$ forces $S(A) \\equiv S(A + 1) \\equiv S(A + 2) \\equiv 1 \\pmod{11}$.',
         isKeyManipulation: true,
         tag: 'c39-dec',
         chips: [{ text: '$D_A \\text{ safe} \\iff S(A) \\equiv 1 \\pmod{11}$', tone: 'gold', tag: 'c39-dec' }],
@@ -1177,14 +1177,14 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Find the smallest number of weighings on a balance scale needed to identify the individual weights of $27$ objects known to weigh $1, 3, 3^2, \\dots, 3^{26}$ in some order, where each weighing reports the exact signed difference (weight in left pan minus weight in right pan).',
     keyIdea:
-      'Because the weights are $1, 3, \\dots, 3^{26}$ and each object can be placed in the left pan ($+1$), aside ($0$), or in the right pan ($-1$), a scale reading is a balanced ternary sum $W = \\sum_{i=0}^{26} \\varepsilon_i 3^i$. Uniqueness of base-$3$ representation means a single reading recovers the pan placement of every weight $3^i$ at once, reducing the problem to assigning the $27 = 3^3$ objects distinct length-$3$ ternary codewords.',
+      'Because the weights are $1, 3, \\dots, 3^{26}$ and each object goes in the left pan with coefficient $+1$, aside with $0$, or in the right pan with $-1$, every scale reading is a balanced ternary sum $W = \\sum_{i=0}^{26} \\varepsilon_i 3^i$.\n\nUniqueness of base-$3$ representation means a single reading recovers the pan placement of every weight $3^i$ at once, reducing the problem to giving the $27 = 3^3$ objects distinct length-$3$ ternary codewords.',
     steps: [
       {
         label: '1. Encode the pan difference as a balanced ternary sum',
         math: [
           'W = \\sum_{i=0}^{26} \\varepsilon_i 3^i \\quad (\\varepsilon_i \\in \\{-1, 0, +1\\})',
         ],
-        note: 'Each weighing partitions the $27$ objects into Left ($+1$), Aside ($0$), and Right ($-1$). The signed scale reading $W$ weights each unknown position $3^i$ by its pan indicator $\\varepsilon_i \\in \\{-1, 0, +1\\}$.',
+        note: 'Each weighing splits the $27$ objects into three groups: Left for $+1$, Aside for $0$, and Right for $-1$. The signed scale reading $W$ weights each unknown position $3^i$ by its pan indicator $\\varepsilon_i \\in \\{-1, 0, +1\\}$.',
         tag: 'bt-sum',
         chips: [{ text: '$W = \\sum \\varepsilon_i 3^i$', tone: 'blue', tag: 'bt-sum' }],
       },
@@ -1243,7 +1243,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be an odd prime. Define $(a_n)_{n \\ge 0}$ by $a_0 = 0, a_1 = 1, \\dots, a_{p-2} = p - 2$, and for $n \\ge p - 1$, let $a_n$ be the least positive integer greater than $a_{n-1}$ that does not form a non-constant $p$-term arithmetic progression with any $p - 1$ preceding terms. Prove that for all $n \\ge 0$, $a_n$ is obtained by writing $n$ in base $p - 1$ and reading the resulting digit string in base $p$.',
     keyIdea:
-      'Reading base-$(p - 1)$ strings in base $p$ produces precisely the set $S$ of nonnegative integers whose base-$p$ expansion omits digit $p - 1$ (as in Worked Example 3.21). To show the greedy sequence coincides with $S$, it suffices to verify two complementary claims for strong induction: $S$ contains no non-constant $p$-term AP, and every $y \\notin S$ completes a $p$-term AP with $p - 1$ smaller elements of $S$.',
+      'Reading base-$(p - 1)$ strings in base $p$ produces precisely the set $S$ of nonnegative integers whose base-$p$ expansion omits digit $p - 1$, just as in Worked Example 3.21.\n\nTo show the greedy sequence coincides with $S$ by strong induction, verify two complementary claims: $S$ contains no non-constant $p$-term AP, and every $y \\notin S$ completes a $p$-term AP with $p - 1$ smaller elements of $S$.',
     steps: [
       {
         label: '1. Identify S via the base-(p − 1) to base-p bijection',
@@ -1284,13 +1284,13 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           '\\{a_0, \\dots, a_{n-1}\\} = S \\cap [0, b_{n-1}], \\qquad y \\in (b_{n-1}, b_n) \\implies y \\notin S \\; (\\text{forbidden by Claim 2})',
           'b_n \\in S \\text{ avoids } p\\text{-term APs by Claim 1} \\implies a_n = b_n',
         ],
-        note: 'Assuming $a_k = b_k$ for all $k < n$, every integer $y \\in (b_{n-1}, b_n)$ lies outside $S$, so Claim 2 supplies $x_0 < \\dots < x_{p-2} < y$ in $S$; since $x_j < y < b_n$ and $x_j \\in S$, all $x_j$ lie in $S \\cap [0, b_{n-1}] = \\{a_0, \\dots, a_{n-1}\\}$, blocking $y$. Meanwhile $b_n \\in S$ is admissible by Claim 1, giving $a_n = b_n$ for all $n \\ge 0$.',
+        note: 'Assuming $a_k = b_k$ for all $k < n$, every integer $y \\in (b_{n-1}, b_n)$ lies outside $S$, so Claim 2 supplies $x_0 < \\dots < x_{p-2} < y$ in $S$.\n\nSince each $x_j < y < b_n$ belongs to $S$, all $x_j$ lie in $S \\cap [0, b_{n-1}] = \\{a_0, \\dots, a_{n-1}\\}$, blocking $y$. Meanwhile $b_n \\in S$ is admissible by Claim 1, giving $a_n = b_n$ for all $n \\ge 0$.',
         tag: 'ap-ind',
         chips: [{ text: '$a_n = b_n$ for all $n \\ge 0$', tone: 'green', tag: 'ap-ind' }],
       },
     ],
     takeaway:
-      'Greedy sequences avoiding $p$-term arithmetic progressions live naturally in base $p$: isolate the lowest nonzero base-$p$ column of $d = p^r d\'$ to rule out APs inside digit-$(p - 1)$-free integers, and replace all $(p - 1)$-digits simultaneously by $0, 1, \\dots, p - 2$ to prove every omitted integer is blocked.',
+      'Greedy sequences avoiding $p$-term arithmetic progressions live naturally in base $p$.\n\nIsolate the lowest nonzero base-$p$ column of $d = p^r d\'$ to rule out APs inside digit-$(p - 1)$-free integers, and replace all $(p - 1)$-digits simultaneously by $0, 1, \\dots, p - 2$ to prove every omitted integer is blocked.',
     pitfall:
       'Primality of $p$ is essential in Claim 1: for composite $m = 4$, the base-$4$ numbers $0, 2, 4 = (10)_4, 6 = (12)_4$ all omit digit $3$, yet $(0, 2, 4, 6)$ forms a $4$-term arithmetic progression because $d = 2$ shares a factor with $4$ and never cycles column $0$ through all $4$ residues.',
     relations: [

@@ -47,7 +47,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '4. Evaluate Statement (d): Counterexample p = 17 ≡ 1 (mod 8)',
         math: ['p = 17 > 3 \\implies (p + 1, p + 3, p + 5) = (18, 20, 22) \\equiv (2, 4, 6) \\pmod{8} \\implies \\text{(d) is false}'],
-        note: 'When $p \\equiv 1 \\pmod{8}$ (for instance $p = 17$), the three consecutive even numbers $p + 1, p + 3, p + 5$ are congruent to $2, 4, 6 \\pmod{8}$, so none is divisible by $8$. Thus (d) is false, and only (b) and (c) hold.',
+        note: 'When $p \\equiv 1 \\pmod{8}$, as at $p = 17$, the three consecutive even numbers $p + 1, p + 3, p + 5$ are congruent to $2, 4, 6 \\pmod{8}$, so none is divisible by $8$. Hence the fourth claim is false, leaving only (b) and (c).',
         tag: 'partd',
         chips: [{ text: 'Only (b) and (c) are true', tone: 'blue', tag: 'partd' }],
       },
@@ -55,7 +55,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'For primes $p > 3$, remember $p \\equiv \\pm 1 \\pmod{6}$ and $p^2 \\equiv 1 \\pmod{24}$; to test modulo-$8$ claims on odd primes, check all four odd classes $1, 3, 5, 7 \\pmod{8}$ (e.g., $p = 17 \\equiv 1 \\pmod{8}$).',
     pitfall:
-      'Forgetting to test $p = 2$ on statement (a) (or checking only $p = 3$, where $3^2 - 3 = 6$ happens to be divisible by $3$), and testing only $p = 5, 7, 11, 13$ on statement (d): those four primes fall in $3, 5, 7 \\pmod{8}$, so the first counterexample does not appear until $p = 17 \\equiv 1 \\pmod{8}$.',
+      'On statement (a), do not forget to test $p = 2$; checking only $p = 3$ misleads because $3^2 - 3 = 6$ happens to be divisible by $3$.\n\nOn statement (d), testing only $p = 5, 7, 11, 13$ misses the counterexample because all four fall in $3, 5, 7 \\pmod{8}$, whereas $p = 17 \\equiv 1 \\pmod{8}$ fails.',
     relations: [
       { kind: 'requires', target: '4/def-4.4' },
       { kind: 'requires', target: '4/thm-4.7' },
@@ -294,7 +294,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'The Harborth / Erdős–Ginzburg–Ziv threshold for zero-sum triples in $(\\mathbb{Z}/3\\mathbb{Z})^2$ is sharp at $9$ ($8$ fails via two copies each of $(0,0), (1,0), (0,1), (1,1)$), and translating to $(0, 0)$ with four opposite pairs is the cleanest proof.',
     pitfall:
-      'Applying the $1$-dimensional threshold $5$ (which works in $\\mathbb{Z}/3\\mathbb{Z}$) separately to $a_i \\bmod 3$ and $b_i \\bmod 3$: triples summing to $0 \\pmod{3}$ in the first coordinate need not match those in the second, and in $(\\mathbb{Z}/3\\mathbb{Z})^2$ eight points still fail (take two copies each of $(0, 0), (1, 0), (0, 1), (1, 1)$).',
+      'Do not apply the $1$-dimensional threshold $5$ from $\\mathbb{Z}/3\\mathbb{Z}$ separately to $a_i \\bmod 3$ and $b_i \\bmod 3$. Triples summing to $0 \\pmod{3}$ in the first coordinate need not match those in the second.\n\nIn $(\\mathbb{Z}/3\\mathbb{Z})^2$, eight points still fail: take two copies each of $(0, 0), (1, 0), (0, 1),$ and $(1, 1)$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
       { kind: 'requires', target: '2/thm-2.7' },
@@ -332,7 +332,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
           'm = k + 1, \\quad f(m) = m(m + 1), \\quad m\' = n - 1 - m \\equiv -1 - m \\pmod{n}',
           'f(m\') = m\'(m\' + 1) \\equiv (-1 - m)(-m) = m(m + 1) = f(m) \\pmod{n}',
         ],
-        note: 'When $n \\ge 3$ is odd, $\\gcd(2, n) = 1$, so $x \\mapsto 2(x + 1)$ is a bijection on $\\mathbb{Z}/n\\mathbb{Z}$ (Lemma 4.9(1)–(2) and Lemma 4.12). Thus $x_k$ hits all $n$ leaves if and only if $f(m) = m(m + 1)$ hits all $n$ residues modulo $n$, yet $f(n - 1 - m) \\equiv f(m) \\pmod{n}$ pairs inputs symmetrically.',
+        note: 'When $n \\ge 3$ is odd, $\\gcd(2, n) = 1$, so $x \\mapsto 2(x + 1)$ is a bijection on $\\mathbb{Z}/n\\mathbb{Z}$ by Lemma 4.9(1)–(2) and Lemma 4.12.\n\nThus $x_k$ visits all $n$ leaves if and only if $f(m) = m(m + 1)$ hits all $n$ residues modulo $n$, yet $f(n - 1 - m) \\equiv f(m) \\pmod{n}$ pairs inputs symmetrically.',
         isKeyManipulation: true,
         tag: 'mirror',
         chips: [
@@ -508,7 +508,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'For $M = 2 p_1 \\cdots p_r$ with primes $p_i > 2r$, a run of $2r + 1$ consecutive integers starting even has $r$ odd slots (coverable by CRT), whereas $2r + 2$ always has $r + 1$ odd slots, giving $N_{\\min} = 2r + 2$.',
     pitfall:
-      'Guessing $N = 4$ (assuming $3$ prime factors can block at most $3$ consecutive integers) or $N = 5$ (starting the blocked run on an odd integer instead of an even one, which blocks only $4$ terms): starting on an even integer lets $2$ cover three of the five slots, and CRT is needed to verify that a $5$-term blocked run such as $\\{252, 253, 254, 255, 256\\}$ exists.',
+      'Avoid guessing $N = 4$ by assuming $3$ prime factors block at most $3$ integers, or guessing $N = 5$ by starting the blocked run on an odd integer, which blocks only $4$ terms.\n\nStarting on an even integer lets $2$ cover three of the five slots, and CRT is needed to verify that a $5$-term blocked run such as $\\{252, 253, 254, 255, 256\\}$ exists.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
     ],
@@ -580,7 +580,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Being rational with an odd denominator is membership in $\\mathbb{Z}_{(2)}$ (Lemma 4.12(3)); checking parity of the denominator simultaneously proves well-definedness ($q_{n+1} \\ne 0$) and preserves $\\mathbb{Z}_{(2)}$.',
+      'Being rational with an odd denominator is precisely membership in $\\mathbb{Z}_{(2)}$ by Lemma 4.12(3). Checking denominator parity proves well-definedness $q_{n+1} \\ne 0$ and preserves $\\mathbb{Z}_{(2)}$ in one step.',
     pitfall:
       'Applying $\\tan((n + 1)\\theta) = \\frac{\\tan(n\\theta) + 2}{1 - 2\\tan(n\\theta)}$ without first proving that the denominator $1 - 2\\tan(n\\theta)$ is nonzero (equivalently, $\\cos((n + 1)\\theta) \\neq 0$): showing $q_n - 2p_n \\equiv 1 \\pmod{2}$ rules out $q_n - 2p_n = 0$ and preserves the odd denominator together.',
     relations: [
@@ -627,7 +627,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Select the Correct Option',
         math: ['S \\text{ and } T \\text{ are both subrings of } \\mathbb{Q} \\implies \\text{Option (D)}'],
-        note: 'Both $S = \\mathbb{Z}[1/2]$ (denominators powers of $2$) and $T = \\mathbb{Z}_{(2)}$ (odd denominators) contain $1$ and are closed under subtraction and multiplication, so both are rings, Option (D).',
+        note: 'Both $S = \\mathbb{Z}[1/2]$, with power-of-$2$ denominators, and $T = \\mathbb{Z}_{(2)}$, with odd denominators, contain $1$ and are closed under subtraction and multiplication. Hence both are rings, Option (D).',
         tag: 'ans',
         chips: [{ text: 'Option (D): both $S$ and $T$', tone: 'green', tag: 'ans' }],
       },
@@ -655,7 +655,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       '(a) Prove that there does not exist a polynomial $P(X) \\in \\mathbb{Z}[X]$ such that $P(7) = 5$ and $P(15) = 9$. (b) Suppose $P(X) \\in \\mathbb{Z}[X]$ satisfies $P(a) = b$, $P(b) = c$, and $P(c) = a$ for integers $a, b, c$. Prove that $a = b = c$.',
     keyIdea:
-      'Whenever an unknown integer polynomial $P \\in \\mathbb{Z}[X]$ is constrained only by values at a few integers, the fundamental tool is $(u - v) \\mid (P(u) - P(v))$ (Theorem 4.2(3)); in (b), applying it cyclically around $(a, b, c)$ chains three divisibilities into equal absolute differences.',
+      'Whenever an unknown integer polynomial $P \\in \\mathbb{Z}[X]$ is constrained only by values at a few integers, Theorem 4.2(3) supplies $(u - v) \\mid (P(u) - P(v))$.\n\nIn part (b), applying this cyclically around $(a, b, c)$ chains three divisibilities into equal absolute differences.',
     steps: [
       {
         label: '1. Part (a): Apply (u - v) | (P(u) - P(v))',
@@ -743,7 +743,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Polynomial congruences modulo a composite $M = \\prod p_i^{e_i}$ split across prime powers via Theorem 4.7, multiplying root counts across primes, while non-coprime linear systems require checking compatibility modulo $\\gcd(m_i, m_j)$ first.',
     pitfall:
-      'Stopping at the two obvious roots $x \\equiv -1 \\equiv 14$ and $x \\equiv -2 \\equiv 13 \\pmod{15}$ in part (a): because $15 = 3 \\cdot 5$ is composite, the two cross-solutions $x \\equiv 4$ (where $5 \\mid (x + 1)$ and $3 \\mid (x + 2)$) and $x \\equiv 8$ (where $3 \\mid (x + 1)$ and $5 \\mid (x + 2)$) are missed unless you split via CRT. In part (b), the adjusted solution repeats modulo $\\operatorname{lcm}(14, 21) = 42$, not $14 \\cdot 21 = 294$.',
+      'In part (a), do not stop at the two obvious roots $x \\equiv -1 \\equiv 14$ and $x \\equiv -2 \\equiv 13 \\pmod{15}$. Because $15 = 3 \\cdot 5$ is composite, CRT is needed to find the cross-solutions.\n\nThose are $x \\equiv 4$, where $5 \\mid (x + 1)$ and $3 \\mid (x + 2)$, and $x \\equiv 8$, where $3 \\mid (x + 1)$ and $5 \\mid (x + 2)$.\n\nIn part (b), the adjusted solution repeats modulo $\\operatorname{lcm}(14, 21) = 42$, not $14 \\cdot 21 = 294$.',
     relations: [
       { kind: 'requires', target: '4/lem-4.15' },
       { kind: 'requires', target: '4/thm-4.7' },
@@ -764,7 +764,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $a, b, c_0, c_1 \\in \\mathbb{Z}$ and define $\\{c_n\\}_{n \\ge 0}$ recursively by $c_{n+2} = a c_{n+1} + b c_n$ for all $n \\ge 0$. Let $k \\ge 1$ satisfy $\\gcd(k, b) = 1$. Show that if $k$ divides at least one term $c_{n_0}$ of the sequence, then $k$ divides $c_n$ for infinitely many $n \\ge 0$.',
     keyIdea:
-      'A single multiple $c_{n_0} \\equiv 0 \\pmod{k}$ might sit inside a preperiod unless the recurrence runs backward uniquely modulo $k$; the hypothesis $\\gcd(k, b) = 1$ is the exact condition making the state transition on $(\\mathbb{Z}/k\\mathbb{Z})^2$ invertible, which upgrades eventual periodicity to pure periodicity (Lemma 4.13(2)).',
+      'A single multiple $c_{n_0} \\equiv 0 \\pmod{k}$ might sit inside a preperiod unless the recurrence runs backward uniquely modulo $k$.\n\nThe hypothesis $\\gcd(k, b) = 1$ makes the state transition on $(\\mathbb{Z}/k\\mathbb{Z})^2$ invertible, upgrading eventual periodicity to pure periodicity by Lemma 4.13(2).',
     steps: [
       {
         label: '1. Collide State Pairs in (ℤ/kℤ)²',
@@ -792,7 +792,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Without $\\gcd(b, k) = 1$, an early value $c_{n_0} \\equiv 0 \\pmod{k}$ can lie inside a preperiod and never recur; invertibility of the trailing coefficient $b$ modulo $k$ is what guarantees pure periodicity.',
     pitfall:
-      'Stopping at eventual periodicity ($\\sigma_{n + T} = \\sigma_n$ for $n \\ge s$) without inverting $\\tau$ to reach $n = 0$: if $n_0 < s$ sits inside the preperiod, eventual periodicity alone never guarantees $c_{n_0}$ recurs. Indeed, without $\\gcd(b, k) = 1$, the recurrence $c_{n+2} = c_{n+1} + 2c_n$ with $c_0 = 0, c_1 = 1$ reduces modulo $2$ to $(0, 1, 1, 1, \\dots)$, where $2$ divides only $c_0$.',
+      'Do not stop at eventual periodicity $\\sigma_{n + T} = \\sigma_n$ for $n \\ge s$ without inverting $\\tau$ to reach $n = 0$. If $n_0 < s$ sits inside the preperiod, eventual periodicity alone cannot ensure $c_{n_0}$ recurs.\n\nWithout $\\gcd(b, k) = 1$, the recurrence $c_{n+2} = c_{n+1} + 2c_n$ with $c_0 = 0, c_1 = 1$ reduces modulo $2$ to $(0, 1, 1, 1, \\dots)$, where $2$ divides only $c_0$.',
     relations: [
       { kind: 'requires', target: '4/lem-4.13' },
       { kind: 'requires', target: '4/thm-4.5' },
@@ -850,7 +850,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Compared with the involution argument in Theorem 1.13, this Equal Sets proof of Sylvester–Frobenius is remarkably short to write under exam time: fix $y \\in [0, a - 1]$ via $by \\equiv n \\pmod{a}$, then check $ax = n - by > -a$.',
     pitfall:
-      'Omitting $\\gcd(a, b) = 1$ (without coprimality, $\\{0, b, \\dots, (a - 1)b\\}$ collapses modulo $a$ and no integer outside $\\gcd(a, b)\\mathbb{Z}$ is representable), or stopping at $ax = n - by \\ge -(a - 1)$ without using integrality of $x$ to upgrade $x > -1$ to $x \\ge 0$. Also note that requiring strictly positive $x, y \\ge 1$ raises the largest unreachable integer by $a + b$ to $ab$.',
+      'Do not omit $\\gcd(a, b) = 1$: without coprimality, $\\{0, b, \\dots, (a - 1)b\\}$ collapses modulo $a$ and no integer outside $\\gcd(a, b)\\mathbb{Z}$ is representable.\n\nAlso avoid stopping at $ax = n - by \\ge -(a - 1)$ without using integrality of $x$ to upgrade $x > -1$ to $x \\ge 0$. Note that requiring $x, y \\ge 1$ raises the largest unreachable integer by $a + b$ to $ab$.',
     relations: [
       { kind: 'requires', target: '4/lem-4.9' },
       { kind: 'alternativeOf', target: '1/thm-1.13' },
@@ -903,7 +903,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'This two-dimensional CRT construction extends 1D consecutive-composite runs (WE 4.21) to grids: distinct primes per cell keep row products and column products independently pairwise coprime.',
     pitfall:
-      'Reusing a prime $p$ in two different cells of the $n \\times n$ grid (for instance, assigning only $n$ primes along diagonals): repeating a prime in two different rows destroys pairwise coprimality of $A_1, \\dots, A_n$ and can make $x_0 \\equiv -i \\pmod{A_i}$ inconsistent modulo $p$. Also remember to choose positive representatives $x_0, y_0 \\ge 1$ from the CRT residue classes.',
+      'Do not reuse a prime $p$ in two cells of the $n \\times n$ grid, such as assigning only $n$ primes along diagonals. Repeating a prime across two rows breaks pairwise coprimality of $A_1, \\dots, A_n$ and can make $x_0 \\equiv -i \\pmod{A_i}$ inconsistent modulo $p$.\n\nAlso remember to choose positive representatives $x_0, y_0 \\ge 1$ from the CRT residue classes.',
     relations: [
       { kind: 'requires', target: '2/thm-2.9' },
       { kind: 'requires', target: '4/thm-4.7' },
@@ -960,7 +960,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Inverse pairing reduces the product of any finite abelian group to the product of its elements of order $2$; in $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ for $n \\ge 3$, that product is $-1$ precisely when $x^2 \\equiv 1 \\pmod{n}$ has two roots ($n = 4, p^k, 2p^k$ with $p$ odd), and $+1$ otherwise.',
     pitfall:
-      'Assuming the odd prime-power argument carries over unchanged to powers of $2$: for $p = 2$, $\\gcd(x - 1, x + 1) = 2$ shares the prime $2$ with $2^k$, so for $k \\ge 3$ the congruence $x^2 \\equiv 1 \\pmod{2^k}$ has four roots $\\pm 1, 2^{k-1} \\pm 1$ rather than two, flipping the product to $+1 \\pmod{2^k}$ (e.g., $1 \\cdot 3 \\cdot 5 \\cdot 7 = 105 \\equiv +1 \\pmod{8}$).',
+      'Do not assume the odd prime-power argument carries over unchanged to powers of $2$. At $p = 2$, $\\gcd(x - 1, x + 1) = 2$ shares the prime $2$ with $2^k$.\n\nFor $k \\ge 3$, $x^2 \\equiv 1 \\pmod{2^k}$ therefore has four roots $\\pm 1, 2^{k-1} \\pm 1$ instead of two, flipping the product to $+1 \\pmod{2^k}$, as in $1 \\cdot 3 \\cdot 5 \\cdot 7 = 105 \\equiv +1 \\pmod{8}$.',
     relations: [
       { kind: 'requires', target: '4/lem-4.10' },
       { kind: 'requires', target: '4/lem-4.15' },
@@ -983,12 +983,12 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $P(X) \\in \\mathbb{Z}[X]$ be a non-constant polynomial with integer coefficients. Prove that for every positive integer $k \\ge 1$, there exists an integer $n$ such that $P(n)$ has at least $k$ distinct prime divisors.',
     keyIdea:
-      'Once we know $k$ distinct primes $q_1, \\dots, q_k$ that each divide some value $P(n_i)$, CRT merges $n \\equiv n_i \\pmod{q_i}$ into a single $n$ with $q_1 \\cdots q_k \\mid P(n)$. The real bottleneck is producing infinitely many such primes when $c = P(0) \\ne 0$; substituting $X = cQt$ lets us factor out $c$ and leave $1 + Qt\\,T(t) \\equiv 1 \\pmod{Q}$, forcing a new prime outside $Q$.',
+      'Once we know $k$ distinct primes $q_1, \\dots, q_k$ that each divide some value $P(n_i)$, CRT merges $n \\equiv n_i \\pmod{q_i}$ into a single $n$ with $q_1 \\cdots q_k \\mid P(n)$.\n\nThe real bottleneck is producing infinitely many such primes when $c = P(0) \\ne 0$. Substituting $X = cQt$ factors out $c$ and leaves $1 + Qt\\,T(t) \\equiv 1 \\pmod{Q}$, forcing a new prime outside $Q$.',
     steps: [
       {
         label: '1. Case 1 (c = P(0) = 0): Direct Construction',
         math: ['P(X) = X S(X), \\qquad n = t q_1 q_2 \\cdots q_k \\implies q_1 \\cdots q_k \\mid n \\mid P(n)'],
-        note: 'Write $P(X) = a_d X^d + \\dots + a_1 X + c$ ($d \\ge 1, a_d \\ne 0$). If $c = 0$, pick any $k$ distinct primes $q_1, \\dots, q_k$ (Theorem 2.9) and choose $t > 0$ large enough that $P(n) \\ne 0$ (as $P$ has at most $d$ roots); then $q_1 \\cdots q_k \\mid n \\mid P(n)$.',
+        note: 'Write $P(X) = a_d X^d + \\dots + a_1 X + c$ with $d \\ge 1$ and $a_d \\ne 0$. If $c = 0$, pick any $k$ distinct primes $q_1, \\dots, q_k$ by Theorem 2.9.\n\nSince $P$ has at most $d$ roots, we can choose $t > 0$ large enough that $P(n) \\ne 0$, giving $q_1 \\cdots q_k \\mid n \\mid P(n)$.',
         tag: 'c0',
         chips: [{ text: '$c = 0 \\implies n = t q_1 \\cdots q_k$', tone: 'blue', tag: 'c0' }],
       },
@@ -998,7 +998,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
           'Q = p_1 \\cdots p_s, \\qquad P(cQt) = \\sum_{j=1}^{d} a_j (cQt)^j + c = c\\bigl(1 + Qt\\,T(t)\\bigr) = c\\,R(t)',
           'R(t) \\equiv 1 \\pmod{Q} \\implies \\gcd(R(t), Q) = 1',
         ],
-        note: 'Suppose for contradiction only finitely many primes $p_1, \\dots, p_s$ divide nonzero values of $P$ (taking $Q = 1$ if $s = 0$, though $|P(m)| \\to \\infty$ already gives $|P(m)| > 1$ and $s \\ge 1$). Here $T(t) = \\sum_{j=1}^d a_j c^{j-1} Q^{j-1} t^{j-1} \\in \\mathbb{Z}[t]$, so $R(t) = 1 + Qt\\,T(t)$ is non-constant with leading term $a_d c^{d-1} Q^d t^d$.',
+        note: 'Suppose for contradiction that only finitely many primes $p_1, \\dots, p_s$ divide nonzero values of $P$. Because $|P(m)| \\to \\infty$, some $|P(m)| > 1$ gives $s \\ge 1$, though $Q = 1$ would also work if $s = 0$.\n\nHere $T(t) = \\sum_{j=1}^d a_j c^{j-1} Q^{j-1} t^{j-1} \\in \\mathbb{Z}[t]$, so $R(t) = 1 + Qt\\,T(t)$ is non-constant with leading term $a_d c^{d-1} Q^d t^d$.',
         isKeyManipulation: true,
         tag: 'schur',
         chips: [
@@ -1027,7 +1027,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever you need new prime divisors of a non-constant $P \\in \\mathbb{Z}[X]$ with $c = P(0) \\ne 0$, evaluate at $X = cQt$ so $c$ factors out and leaves $R(t) \\equiv 1 \\pmod{Q}$, then combine local witnesses via CRT.',
     pitfall:
-      'Substituting $X = Qt$ instead of $X = cQt$ when $c = P(0) \\neq 0$: evaluating at $Qt$ leaves $P(Qt) \\equiv c \\pmod{Q}$, whose prime factors can still all lie among the primes dividing $c$ inside $Q$ rather than forcing $\\gcd(R(t), Q) = 1$. Also remember to take $t$ large enough in Step 4 so that $P(n) \\neq 0$ avoids the finitely many roots of $P$.',
+      'Do not substitute $X = Qt$ instead of $X = cQt$ when $c = P(0) \\neq 0$. Evaluating at $Qt$ leaves $P(Qt) \\equiv c \\pmod{Q}$, whose prime factors could all lie among the primes dividing $c$ inside $Q$ rather than forcing $\\gcd(R(t), Q) = 1$.\n\nAlso remember to take $t$ large enough in Step 4 so that $P(n) \\neq 0$ avoids the finitely many roots of $P$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.9' },
       { kind: 'requires', target: '4/thm-4.2' },

@@ -26,7 +26,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/bridge-11.1': {
     whyItWorks:
-      'Viewing $a^2 - k b a + (b^2 - k) = 0$ as a monic quadratic in $a$ exposes a second root $a\' = k b - a = (b^2 - k)/a$. Because replacing the larger coordinate by $a\'$ strictly lowers the sum whenever $a \\ge b \\ge 1$ and keeps $a\' \\ge 0$ (ruling out $a\' \\le -1$ via the original equation), a minimal solution in $\\mathbb{Z}_{\\ge 0}^2 \\setminus \\{(0, 0)\\}$ must hit the axis $b = 0$ where $a^2 = k$.',
+      'Viewing $a^2 - k b a + (b^2 - k) = 0$ as a monic quadratic in $a$ exposes a second integer root $a\' = k b - a = (b^2 - k)/a$.\n\nWhenever $a \\ge b \\ge 1$, the original equation rules out $a\' \\le -1$ while Vieta’s product forces $a\' < a$. Thus the minimal solution in $\\mathbb{Z}_{\\ge 0}^2 \\setminus \\{(0, 0)\\}$ cannot stay off the axes and must land on $b = 0$, where $a^2 = k$.',
     toyExample: {
       title: 'One Vieta Jump on a² + b² = 4(ab + 1)',
       setup: 'Start from $(a, b) = (8, 2)$ (check: $64 + 4 = 68 = 4(16 + 1)$). Fix $b = 2$ and replace $a$:',
@@ -46,7 +46,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/thm-11.1': {
     whyItWorks:
-      'Factoring $x^2 - y^2 = (x - y)(x + y) = uv$ forces $u$ and $v$ to share the same parity (since $u + v = 2x$). Their product is therefore either odd or a multiple of $4$, never $2 \\pmod{4}$, and requiring positive integers $a > b \\ge 1$ further excludes $1$ and $4$ because $v \\ge u + 2$ forces $uv \\ge 3$ (odd) or $uv \\ge 8$ (even).',
+      'Factoring $x^2 - y^2 = (x - y)(x + y) = uv$ gives $u + v = 2x$, forcing $u$ and $v$ to share the same parity. Their product is therefore either odd or divisible by $4$, never $2 \\pmod{4}$.\n\nRequiring positive integers $a > b \\ge 1$ imposes $v \\ge u + 2$, which forces $uv \\ge 3$ for odd factors and $uv \\ge 8$ for even factors, additionally excluding $1$ and $4$.',
     toyExample: {
       title: 'Testing n = 4, 6, 7, 8 Over ℤ vs. Positive Integers ℤ>0',
       setup: 'Check which integers can be written as $x^2 - y^2$ over $\\mathbb{Z}$ versus $a^2 - b^2$ with $a, b \\in \\mathbb{Z}_{>0}$:',
@@ -82,7 +82,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/thm-11.9': {
     whyItWorks:
-      'Parametrizing the outer Pythagorean equation $(x_0^2)^2 + (y_0^2)^2 = z_0^2$ (with $x_0$ even) turns the legs into $x_0^2 = 2st$ and $y_0^2 = s^2 - t^2$, producing a nested primitive triple $(t, y_0, s)$ whose parametrization yields a strictly smaller positive solution $(x_1, y_1, z_1)$ with $1 \\le z_1 < z_0$, contradicting well-ordering of positive integers.',
+      'Parametrizing the outer Pythagorean equation $(x_0^2)^2 + (y_0^2)^2 = z_0^2$ with $x_0$ even gives $x_0^2 = 2st$ and $y_0^2 = s^2 - t^2$, exposing a nested primitive triple $(t, y_0, s)$.\n\nParametrizing that inner triple and applying Lemma 11.6 produces a strictly smaller positive solution $(x_1, y_1, z_1)$ with $1 \\le z_1 < z_0$, contradicting Well-Ordering.',
     toyExample: {
       title: 'Why Fermat Proved x⁴ + y⁴ = z² Instead of x⁴ + y⁴ = z⁴',
       setup: 'Strengthening the right-hand side from $z^4$ to $z^2$ lets the descent close cleanly:',
@@ -102,7 +102,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/thm-11.11': {
     whyItWorks:
-      'Minimizing $a + b$ among counterexamples $(a, b)$ for a fixed non-square $k$ constrains the second root $a\' = kb - a = (b^2 - k)/a$: if $a\' = 0$, then $k = b^2$ is already a square; if $a\' < 0$, then $k(a\'b + 1) = (a\')^2 + b^2 > 0$ forces $a\'b + 1 > 0$, impossible since $b \\ge 1$ makes $a\'b + 1 \\le 0$; and $0 < a\' < a$ contradicts minimality of $a + b$.',
+      'Minimizing $a + b$ among positive counterexamples for a fixed nonsquare $k$ tightly constrains the flipped root $a\' = kb - a = (b^2 - k)/a$. Having $a\' = 0$ is impossible since it would make $k = b^2$ a square.\n\nHaving $a\' < 0$ is impossible because $k(a\'b + 1) = (a\')^2 + b^2 > 0$ clashes with $a\'b + 1 \\le 0$ for $b \\ge 1$. That leaves $0 < a\' < a$, contradicting minimality of $a + b$.',
     toyExample: {
       title: 'Tracing the IMO 1988 P6 Ladder for k = 9',
       setup: 'For $k = 3^2 = 9$, starting from $(0, 3)$ and stepping upward with $a_{n+1} = 9 a_n - a_{n-1}$:',
@@ -183,7 +183,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/thm-11.17': {
     whyItWorks:
-      'Euler’s four-square norm identity makes sums of four squares closed under multiplication, reducing the theorem to odd primes $p$. For each odd prime $p$, Pigeonhole produces $x^2 + y^2 + 1^2 + 0^2 = mp$ with $1 \\le m < p$, and descent (halving when $m$ is even, or reducing coordinates modulo $m$ into $(-m/2, m/2)$ when $m > 1$ is odd) shrinks $m$ down to $1$.',
+      'Euler’s four-square norm identity makes sums of four squares closed under multiplication, reducing the theorem to odd primes $p$. For any odd prime $p$, Pigeonhole yields $x^2 + y^2 + 1^2 + 0^2 = mp$ with $1 \\le m < p$.\n\nDescent then shrinks $m$ down to $1$, halving $m$ when it is even and reducing coordinates modulo $m$ into $(-m/2, m/2)$ whenever $m > 1$ is odd.',
     toyExample: {
       title: 'Multiplying Two 4-Square Sums via Euler’s Identity',
       setup: 'Write $3 = 1^2 + 1^2 + 1^2 + 0^2$ and $5 = 2^2 + 1^2 + 0^2 + 0^2$:',
@@ -227,7 +227,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/lem-11.3': {
     whyItWorks:
-      'Ordering $a_1 \\le a_2 \\le \\dots \\le a_n$ forces $1/a_1 \\ge 1/a_2 \\ge \\dots \\ge 1/a_n$, so their sum $r$ cannot exceed $n / a_1$, confining the smallest denominator to $1 \\le a_1 \\le \\lfloor n/r \\rfloor$. Subtracting $1/a_1$ leaves a positive remainder $r_2 = r - 1/a_1$ and repeats the same bound on the remaining $n - 1$ variables.',
+      'Ordering $a_1 \\le a_2 \\le \\dots \\le a_n$ forces $1/a_1 \\ge 1/a_2 \\ge \\dots \\ge 1/a_n$, so their sum $r$ is at most $n/a_1$. That confines the smallest denominator to $1 \\le a_1 \\le \\lfloor n/r \\rfloor$.\n\nSubtracting $1/a_1$ leaves a positive remainder $r_2 = r - 1/a_1$, allowing the exact same average-share bound to pin down each remaining variable in turn.',
     toyExample: {
       title: 'Bounding a₁ in 1/a₁ + 1/a₂ + 1/a₃ = 1',
       setup: 'Order $1 \\le a_1 \\le a_2 \\le a_3$ in $\\frac{1}{a_1} + \\frac{1}{a_2} + \\frac{1}{a_3} = 1$:',
@@ -323,7 +323,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/lem-11.8': {
     whyItWorks:
-      'Reducing $x^2 + y^2 = z^2$ modulo small primes forces divisibility: mod $3$, squares are $0, 1$ (so two nonzeros sum to $2 \\not\\equiv z^2$); mod $5$, squares are $0, \\pm 1$ (forcing a multiple of $5$ unless $1 - 1 \\equiv 0$, i.e., $5 \\mid z$); and in $x = 2st$ with $s, t$ of opposite parity, one of $s, t$ is even so $4 \\mid x$.',
+      'Small moduli force divisibility on $x^2 + y^2 = z^2$: modulo $3$, squares are $0$ or $1$, so two nonzeros would sum to $2 \\not\\equiv z^2$, giving $3 \\mid xy$. Modulo $5$, squares are $0$ or $\\pm 1$, forcing $5 \\mid xyz$.\n\nMeanwhile, in the primitive parametrization $x_0 = 2st$ with $s$ and $t$ of opposite parity, one of $s, t$ is even, ensuring $4 \\mid xy$ and hence $60 \\mid xyz$.',
     toyExample: {
       title: 'Checking 60 | xyz on (3, 4, 5) and (8, 15, 17)',
       setup: 'Verify $3 \\mid xy$, $4 \\mid xy$, and $5 \\mid xyz$ on the smallest primitive triples:',
@@ -371,7 +371,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/def-11.12': {
     whyItWorks:
-      'Pell’s equation $x^2 - dy^2 = 1$ describes elements of norm $+1$ in $\\mathbb{Z}[\\sqrt{d}]$. Because $(x + y\\sqrt{d})(x - y\\sqrt{d}) = 1$, positive solutions satisfy $x + y\\sqrt{d} > 1$ with conjugate $0 < x - y\\sqrt{d} < 1$, and $x = \\sqrt{1 + dy^2}$ increases strictly with $y \\ge 1$, so minimizing $x$, $y$, or $x + y\\sqrt{d}$ uniquely selects the same fundamental solution $(x_1, y_1)$ whose powers generate all positive solutions.',
+      'Pell’s equation $x^2 - dy^2 = 1$ describes norm-$1$ elements in $\\mathbb{Z}[\\sqrt{d}]$. Because $(x + y\\sqrt{d})(x - y\\sqrt{d}) = 1$, every positive solution satisfies $x + y\\sqrt{d} > 1$ with conjugate $0 < x - y\\sqrt{d} < 1$.\n\nSince $x = \\sqrt{1 + dy^2}$ increases strictly with $y \\ge 1$, minimizing $x$, $y$, or $x + y\\sqrt{d}$ picks the same fundamental solution $(x_1, y_1)$, whose powers generate all positive solutions.',
     toyExample: {
       title: 'Fundamental Solution for d = 2 vs. d = 3',
       setup: 'Compare $d = 2$ (negative Pell solvable) with $d = 3$ ($x^2 - 3y^2 = -1$ impossible mod $3$):',
@@ -421,7 +421,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/thm-11.19': {
     whyItWorks:
-      'Repeatedly taking floors and reciprocals builds a product of determinant-$(-1)$ matrices $\\begin{pmatrix} a_k & 1 \\\\ 1 & 0 \\end{pmatrix}$ whose convergents $p_k/q_k$ bracket $x$ alternately from below and above with error $< 1/(q_k q_{k+1})$. Any fraction beating $\\frac{1}{2b^2}$ forces a tail $\\omega > 1$, making it an exact convergent of $x$.',
+      'Repeatedly taking floors and reciprocals builds a product of determinant-$(-1)$ matrices $\\begin{pmatrix} a_k & 1 \\\\ 1 & 0 \\end{pmatrix}$, whose convergents $p_k/q_k$ bracket $x$ alternately from below and above with error under $1/(q_k q_{k+1})$.\n\nConversely, any reduced fraction $a/b$ within $\\frac{1}{2b^2}$ of $x$ forces a continued-fraction tail $\\omega > 1$, proving $a/b$ must be a convergent of $x$.',
     toyExample: {
       title: 'Convergents of √2 = [1; 2, 2, 2, …] & Unimodular Determinant',
       setup: 'Compute the first four convergents using $p_k = a_k p_{k-1} + p_{k-2}$ and $q_k = a_k q_{k-1} + q_{k-2}$:',

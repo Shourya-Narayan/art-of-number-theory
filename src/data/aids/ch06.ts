@@ -80,7 +80,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '6/thm-6.5': {
     whyItWorks:
-      'For $n = 2^{p-1}(2^p - 1)$ with $2^p - 1$ prime, the two factors are coprime, so $\\sigma(n) = \\sigma(2^{p-1})\\sigma(2^p - 1) = (2^p - 1) \\cdot 2^p = 2n$. Conversely, writing any even perfect number as $2^{k-1}m$ with $m$ odd forces $2^k - 1$ to divide $m$, and the quotient must equal $1$ because otherwise $\\sigma(m)$ exceeds $m + m/(2^k - 1)$.',
+      'For $n = 2^{p-1}(2^p - 1)$ with $2^p - 1$ prime, the two factors are coprime, so $\\sigma(n) = \\sigma(2^{p-1})\\sigma(2^p - 1) = (2^p - 1) \\cdot 2^p = 2n$.\n\nConversely, writing any even perfect number as $2^{k-1}m$ with $m$ odd forces $2^k - 1$ to divide $m$. The quotient $m/(2^k - 1)$ must equal $1$, because otherwise $1$, $m/(2^k - 1)$, and $m$ are distinct divisors making $\\sigma(m)$ too large.',
     toyExample: {
       title: 'First Three Even Perfect Numbers',
       setup: 'Substitute the Mersenne primes $M_2 = 3, M_3 = 7, M_5 = 31$ into $2^{p-1}(2^p - 1)$:',
@@ -356,7 +356,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '6/thm-6.16': {
     whyItWorks:
-      'Expressing standard functions in the Dirichlet ring ($\\tau = \\mathbf{1} * \\mathbf{1}$, $\\sigma_k = \\operatorname{id}_k * \\mathbf{1}$, $\\varphi * \\mathbf{1} = \\operatorname{id}$) lets us invert divisor sums by convolving with $\\mu = \\mathbf{1}^{-1}$ and combine identities directly, such as $\\varphi * \\tau = (\\operatorname{id} * \\mu) * (\\mathbf{1} * \\mathbf{1}) = \\operatorname{id} * \\mathbf{1} = \\sigma$.',
+      'Expressing standard functions in the Dirichlet ring gives $\\tau = \\mathbf{1} * \\mathbf{1}$, $\\sigma_k = \\operatorname{id}_k * \\mathbf{1}$, and $\\varphi * \\mathbf{1} = \\operatorname{id}$.\n\nBecause $\\mu = \\mathbf{1}^{-1}$, convolving with $\\mu$ inverts divisor sums and combines identities directly, as in $\\varphi * \\tau = (\\operatorname{id} * \\mu) * (\\mathbf{1} * \\mathbf{1}) = \\operatorname{id} * \\mathbf{1} = \\sigma$.',
     toyExample: {
       title: 'Checking (φ * τ)(6) = σ(6) and φ(10) = ∑ μ(d)(10/d)',
       setup: 'Verify both ring identities directly on small integers:',
@@ -375,7 +375,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '6/thm-6.19': {
     whyItWorks:
-      'For an odd perfect number $n$, we have $v_2(\\sigma(n)) = v_2(2n) = 1$, so exactly one prime-power factor $\\sigma(p^\\alpha)$ is even, and it must satisfy $2 \\parallel \\sigma(p^\\alpha)$. All other prime exponents are therefore even (giving $m^2$), while $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$ forces $p \\equiv \\alpha \\equiv 1 \\pmod{4}$.',
+      'For an odd perfect number $n$, we have $v_2(\\sigma(n)) = v_2(2n) = 1$. Exactly one prime-power factor $\\sigma(p^\\alpha)$ is even, and it must satisfy $2 \\parallel \\sigma(p^\\alpha)$.\n\nEvery other prime power has odd divisor sum and hence an even exponent, forming $m^2$, while $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$ forces $p \\equiv \\alpha \\equiv 1 \\pmod{4}$.',
     toyExample: {
       title: 'Why n = 3³ · 5² and n = 5³ · 3² Cannot Be Odd Perfect',
       setup: 'Check $v_2(\\sigma(p^\\alpha))$ modulo $4$ on candidate odd prime powers:',
@@ -398,7 +398,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '6/thm-6.20': {
     whyItWorks:
-      'Order bounds on $2$ force every prime divisor of $M_p$ to satisfy $q \\equiv 1 \\pmod{2p}$ and every prime divisor of $F_n$ ($n \\ge 2$) to satisfy $q \\equiv 1 \\pmod{2^{n+2}}$. Moreover, $F_n \\equiv 5 \\pmod{12}$ ensures $\\left(\\frac{3}{F_n}\\right) = -1$ whenever $F_n$ is prime ($n \\ge 1$), turning Euler’s Criterion into Pepin’s necessary and sufficient primality test.',
+      'Order bounds on $2$ force every prime divisor of $M_p$ to satisfy $q \\equiv 1 \\pmod{2p}$ and every prime divisor of $F_n$ for $n \\ge 2$ to satisfy $q \\equiv 1 \\pmod{2^{n+2}}$.\n\nMoreover, for $n \\ge 1$, the congruence $F_n \\equiv 5 \\pmod{12}$ forces $\\left(\\frac{3}{F_n}\\right) = -1$ whenever $F_n$ is prime, turning Euler’s Criterion into Pepin’s exact primality test.',
     toyExample: {
       title: 'Running Pepin’s Test on F₂ = 17 and Euler’s 641 | F₅ Check',
       setup: 'For $F_2 = 2^4 + 1 = 17$, compute $3^{(17 - 1)/2} = 3^8 \\bmod 17$ by three squarings:',

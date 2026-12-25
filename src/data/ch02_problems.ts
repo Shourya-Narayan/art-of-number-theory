@@ -149,12 +149,12 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $\\alpha, \\beta$ and $c$ be positive numbers less than $1$, with $c$ rational and $\\alpha, \\beta$ irrational. Determine which of the following must be true: (a) The number $\\alpha + \\beta$ must be irrational. (b) The infinite sum $\\sum_{i=0}^{\\infty} \\alpha c^i = \\alpha + \\alpha c + \\alpha c^2 + \\cdots$ must be irrational. (c) The value of the integral $\\int_0^\\pi (\\beta \\cos x + c)\\,dx$ must be irrational.',
     keyIdea:
-      'Test each statement by checking whether the irrational parts can cancel out. In (a), two irrationals in $(0, 1)$ can be chosen to sum to $1$; in (b) and (c), compute the closed form first ($\\alpha/(1 - c)$ and $c\\pi$), which reduces each claim to closure of $\\mathbb{Q}$ under nonzero multiplication.',
+      'Test each statement by checking whether the irrational parts can cancel out. In the first claim, two irrationals in $(0, 1)$ can still sum to $1$.\n\nIn the remaining two claims, compute the closed forms $\\alpha/(1 - c)$ and $c\\pi$ first, reducing each to closure of $\\mathbb{Q}$ under nonzero multiplication.',
     steps: [
       {
         label: '1. Part (a) is false via complementary irrationals',
         math: ['\\alpha = \\frac{1}{\\sqrt{2}} \\in (0, 1) \\setminus \\mathbb{Q}, \\qquad \\beta = 1 - \\frac{1}{\\sqrt{2}} \\in (0, 1) \\setminus \\mathbb{Q} \\implies \\alpha + \\beta = 1 \\in \\mathbb{Q}'],
-        note: 'Set $\\alpha = 1/\\sqrt{2}$ and $\\beta = 1 - 1/\\sqrt{2}$. Both lie in $(0, 1)$ and are irrational because $\\sqrt{2} \\notin \\mathbb{Q}$ (Thm 2.16(1)), yet their sum $\\alpha + \\beta = 1$ is rational, disproving (a).',
+        note: 'Set $\\alpha = 1/\\sqrt{2}$ and $\\beta = 1 - 1/\\sqrt{2}$. Both lie in $(0, 1)$ and are irrational because $\\sqrt{2} \\notin \\mathbb{Q}$ by Thm 2.16(1), yet their sum $\\alpha + \\beta = 1$ is rational, disproving part (a).',
         tag: 'c14-a',
         chips: [{ text: '(a) False: $\\alpha + \\beta = 1$', tone: 'red', tag: 'c14-a' }],
       },
@@ -323,7 +323,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           '\\gcd(a,b) \\mid a \\mid \\operatorname{lcm}(a,b) \\implies \\gcd(a,b) \\mid \\operatorname{lcm}(a,b) \\implies a * b \\in \\mathbb{Z}_{>0} = S',
           'i = 1 \\in S:\\quad a * 1 = \\frac{\\operatorname{lcm}(a, 1)}{\\gcd(a, 1)} = \\frac{a}{1} = a \\quad (\\forall a \\in S)',
         ],
-        note: 'Since $\\gcd(a, b) \\mid a \\mid \\operatorname{lcm}(a, b)$, the ratio $a * b$ is always a positive integer, so (a) holds (equivalently $|v_p(a) - v_p(b)| \\ge 0$). Setting $i = 1$ gives $a * 1 = \\operatorname{lcm}(a, 1)/\\gcd(a, 1) = a$ for all $a \\in S$, so (c) holds.',
+        note: 'Since $\\gcd(a, b) \\mid a \\mid \\operatorname{lcm}(a, b)$, the ratio $a * b$ is always a positive integer, equivalently $|v_p(a) - v_p(b)| \\ge 0$, so property (a) holds.\n\nSetting $i = 1$ gives $a * 1 = \\operatorname{lcm}(a, 1)/\\gcd(a, 1) = a$ for all $a \\in S$, confirming property (c).',
         tag: 'i16u48-ac',
         chips: [{ text: '(a) & (c) hold ($i = 1$)', tone: 'blue', tag: 'i16u48-ac' }],
       },
@@ -464,7 +464,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $n \\ge 1$. The maximum possible number of primes in the set $\\{n+6, n+7, \\dots, n+34, n+35\\}$ is: (A) $7$  (B) $8$  (C) $12$  (D) $13$.',
     keyIdea:
-      'Two details jump out immediately: the block has length $30 = 2 \\cdot 3 \\cdot 5$, and its smallest possible entry is $n + 6 \\ge 7 > 5$. Since no prime in the block can be divisible by $2, 3,$ or $5$, sieving out multiples of $2, 3,$ and $5$ caps the count at $\\varphi(30) = 8$, after which we test $n = 1$ to see if $8$ is achieved.',
+      'Two details stand out right away: the block has length $30 = 2 \\cdot 3 \\cdot 5$, and its smallest possible entry is $n + 6 \\ge 7 > 5$.\n\nNo prime in the block can be divisible by $2, 3,$ or $5$, so sieving out their multiples caps the count at $\\varphi(30) = 8$, after which we test $n = 1$ to see if $8$ is achieved.',
     steps: [
       {
         label: '1. Force coprimality to 30 = 2 · 3 · 5',
@@ -495,7 +495,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           '\\text{Five terms } 6k + 1 \\;\\text{ and five terms } 6k - 1 \\text{ (each over } 5 \\text{ consecutive } k\\text{)} \\implies 2 \\text{ divisible by } 5',
           '\\#\\{x \\in S_n : \\gcd(x, 30) = 1\\} = 10 - 2 = \\varphi(30) = 8 \\quad (\\text{residues } \\{1, 7, 11, 13, 17, 19, 23, 29\\} \\bmod 30)',
         ],
-        note: 'The $10$ survivors consist of five integers of the form $6k + 1$ over five consecutive integers $k$ and five of the form $6k - 1$ over five consecutive integers $k$ (the two index ranges can differ by $1$, as in $S_6 = \\{12, \\dots, 41\\}$). Because $\\gcd(6, 5) = 1$, each $5$-term arithmetic progression hits every residue modulo $5$ once, removing $2$ multiples of $5$ and leaving exactly $\\varphi(30) = 8$ integers coprime to $30$.',
+        note: 'The $10$ survivors split into five integers of the form $6k + 1$ and five of the form $6k - 1$, each over five consecutive integers $k$ (the two index ranges can differ by $1$, as in $S_6 = \\{12, \\dots, 41\\}$).\n\nBecause $\\gcd(6, 5) = 1$, each $5$-term arithmetic progression hits every residue modulo $5$ once. Removing those $2$ multiples of $5$ leaves exactly $\\varphi(30) = 8$ integers coprime to $30$.',
         isKeyManipulation: true,
         tag: 'surv',
         chips: [
@@ -612,7 +612,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Two standard primality filters from Theorem 2.15(2): if $a^n + b^n$ is prime ($a, b > 1$), then $n$ must be a power of $2$; if $a^n - 1$ is prime ($a, n \\ge 2$), then $a = 2$ and $n$ must be prime.',
+      'Two standard primality filters follow from Theorem 2.15(2). If $a^n + b^n$ is prime with $a, b > 1$, then $n$ must be a power of $2$. If $a^n - 1$ is prime with $a, n \\ge 2$, then $a = 2$ and $n$ must be prime.',
     pitfall:
       'Ruling out odd $n$ alone tempts option (C), but any even exponent with an odd divisor $k \\ge 3$ (such as $n = 6$) still factors via $a^6 + b^6 = (a^2)^3 + (b^2)^3 = (a^2 + b^2)(a^4 - a^2 b^2 + b^4)$.',
     relations: [
@@ -635,7 +635,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Suppose that $a$ is an irrational number. (a) If there is a real number $b$ such that both $(a + b)$ and $ab$ are rational numbers, show that $a$ is a quadratic surd ($r \\pm \\sqrt{s}$ with $r, s \\in \\mathbb{Q}$ and $\\sqrt{s} \\notin \\mathbb{Q}$). (b) Show that there are two real numbers $b_1$ and $b_2$ such that (i) $a + b_1 \\in \\mathbb{Q}$ but $ab_1 \\notin \\mathbb{Q}$, and (ii) $a + b_2 \\notin \\mathbb{Q}$ but $ab_2 \\in \\mathbb{Q}$.',
     keyIdea:
-      'In (a), knowing both $a + b$ and $ab$ are rational makes $a$ a root of the rational quadratic $(x - a)(x - b) = 0$ (Thm 2.16(3)). In (b), the first candidates to try are $b_1 = -a$ and $b_2 = 1/a$, which can fail only in the special cases $a^2 \\in \\mathbb{Q}$ or $a + 1/a \\in \\mathbb{Q}$; shifting the rational target by $1$ gives backup choices $1 - a$ and $2/a$ whose outputs differ from the originals by $a$ or $1/a \\notin \\mathbb{Q}$.',
+      'For the first part, knowing $a + b$ and $ab$ are rational makes $a$ a root of the rational quadratic $(x - a)(x - b) = 0$, matching Thm 2.16(3).\n\nFor the second part, try $b_1 = -a$ and $b_2 = 1/a$, which fail only if $a^2 \\in \\mathbb{Q}$ or $a + 1/a \\in \\mathbb{Q}$. Shifting the target by $1$ gives backups $1 - a$ and $2/a$, whose outputs differ by $a$ or $1/a \\notin \\mathbb{Q}$.',
     steps: [
       {
         label: '1. Part (a): form the quadratic and complete the square',
@@ -643,7 +643,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           'u = a + b \\in \\mathbb{Q},\\; v = ab \\in \\mathbb{Q} \\implies a^2 - ua + v = 0',
           'a = r \\pm \\sqrt{s}, \\qquad r := \\frac{u}{2} \\in \\mathbb{Q}, \\qquad s := \\frac{u^2 - 4v}{4} \\in \\mathbb{Q}',
         ],
-        note: 'Put $u = a + b \\in \\mathbb{Q}$ and $v = ab \\in \\mathbb{Q}$, so $a$ satisfies $a^2 - ua + v = 0$. Completing the square yields $a = r \\pm \\sqrt{s}$ with $r = u/2 \\in \\mathbb{Q}$ and $s = (u^2 - 4v)/4 \\in \\mathbb{Q}$; since $a \\in \\mathbb{R} \\setminus \\mathbb{Q}$ and $r \\in \\mathbb{Q}$, the term $\\pm\\sqrt{s} = a - r$ is real and irrational, forcing $s > 0$ and $\\sqrt{s} \\notin \\mathbb{Q}$.',
+        note: 'Put $u = a + b \\in \\mathbb{Q}$ and $v = ab \\in \\mathbb{Q}$, so $a$ satisfies $a^2 - ua + v = 0$. Completing the square yields $a = r \\pm \\sqrt{s}$ with $r = u/2 \\in \\mathbb{Q}$ and $s = (u^2 - 4v)/4 \\in \\mathbb{Q}$.\n\nBecause $a \\in \\mathbb{R} \\setminus \\mathbb{Q}$ and $r \\in \\mathbb{Q}$, the term $\\pm\\sqrt{s} = a - r$ is real and irrational, forcing $s > 0$ and $\\sqrt{s} \\notin \\mathbb{Q}$.',
         tag: 'i16u33-a',
         chips: [{ text: '$a = r \\pm \\sqrt{s}$', tone: 'blue', tag: 'i16u33-a' }],
       },
@@ -713,7 +713,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Rule out (B)–(D) with a concrete example',
         math: ['(a, b, c, d) = (2, 4, 1, 2) \\implies \\frac{2x + 4}{x + 2} = 2 \\in \\mathbb{Q}, \\quad ac = 2 \\neq 8 = bd,\\; ab = 8 \\neq 2 = cd,\\; a = 2 \\neq 0'],
-        note: 'Taking $(a, b, c, d) = (2, 4, 1, 2)$ makes $(2x + 4)/(x + 2) = 2 \\in \\mathbb{Q}$ for every irrational $x$, while $ac = 2 \\neq 8 = bd$, $ab = 8 \\neq 2 = cd$, and $a = 2 \\neq 0$. This rules out (B), (C), and (D) and confirms option (A).',
+        note: 'Taking $(a, b, c, d) = (2, 4, 1, 2)$ makes $(2x + 4)/(x + 2) = 2 \\in \\mathbb{Q}$ for every irrational $x$, while $ac = 2 \\neq 8 = bd$, $ab = 8 \\neq 2 = cd$, and $a = 2 \\neq 0$. This rules out the other three choices and confirms option (A).',
         tag: 'i26q1-ans',
         chips: [{ text: 'Option (A) · $ad = bc$', tone: 'green', tag: 'i26q1-ans' }],
       },
@@ -746,7 +746,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Apply Pythagoras to the GP sides a, ar, ar²',
         math: ['a^2 + (ar)^2 = (ar^2)^2 \\implies r^4 - r^2 - 1 = 0', 'r^2 = \\frac{1 + \\sqrt{5}}{2} =: \\varphi \\quad (r > 1)'],
-        note: 'Reversing the progression if $0 < r < 1$ lets us take $r \\ge 1$; since $r = 1$ gives an equilateral triangle rather than a right triangle, we must have $r > 1$ with hypotenuse $ar^2$. Canceling $a^2$ from $a^2 + (ar)^2 = (ar^2)^2$ gives $r^4 - r^2 - 1 = 0$, and since $r^2 > 1 > 0$, we reject $(1 - \\sqrt{5})/2 < 0$ and obtain $r^2 = (1 + \\sqrt{5})/2 = \\varphi$.',
+        note: 'Reversing the progression if $0 < r < 1$ lets us assume $r \\ge 1$. Since $r = 1$ gives an equilateral triangle rather than a right triangle, we have $r > 1$ with hypotenuse $ar^2$.\n\nCanceling $a^2$ from $a^2 + (ar)^2 = (ar^2)^2$ gives $r^4 - r^2 - 1 = 0$. Since $r^2 > 1 > 0$, we reject $(1 - \\sqrt{5})/2 < 0$ and obtain $r^2 = (1 + \\sqrt{5})/2 = \\varphi$.',
         tag: 'i24q5-pyth',
         chips: [{ text: '$r^2 = \\varphi = (1+\\sqrt{5})/2$', tone: 'blue', tag: 'i24q5-pyth' }],
       },
@@ -789,7 +789,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       '$n$ unit cubes are glued together into a rectangular solid block. If $30$ unit cubes are completely invisible, what is the minimum possible value of $n$? (A) $204$  (B) $180$  (C) $140$  (D) $84$.',
     keyIdea:
-      'Removing the $1$-cube-thick outer shell from an $a \\times b \\times c$ block leaves an interior $(a - 2) \\times (b - 2) \\times (c - 2)$ box of invisible cubes. That translates the problem directly into minimizing $(x + 2)(y + 2)(z + 2)$ over positive integer factorizations $xyz = 30$, of which there are only five unordered triples to compare.',
+      'Removing the $1$-cube-thick outer shell from an $a \\times b \\times c$ block leaves an interior $(a - 2) \\times (b - 2) \\times (c - 2)$ box of invisible cubes.\n\nThat reduces the problem to minimizing $(x + 2)(y + 2)(z + 2)$ over positive integer factorizations $xyz = 30$, leaving only five unordered triples to compare.',
     steps: [
       {
         label: '1. Model the interior invisible core',
@@ -864,7 +864,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Find all prime numbers $p$ such that $p^2 + 11$ has exactly $6$ positive divisors (including $1$ and $p^2 + 11$).',
     keyIdea:
-      'Whenever a problem places a small cap on $\\tau(p^2 + c)$ for a prime $p$, check the behavior of $p^2$ modulo small numbers first. For every prime $p \\ge 5$, we have $12 \\mid (p^2 - 1)$ and therefore $12 \\mid (p^2 + 11)$; since $12$ already contributes $6$ divisors, any larger multiple $p^2 + 11 > 12$ automatically has at least $7$ divisors.',
+      'Whenever a problem places a small cap on $\\tau(p^2 + c)$ for a prime $p$, check how $p^2$ behaves modulo small numbers first.\n\nFor every prime $p \\ge 5$, we have $12 \\mid (p^2 - 1)$ and hence $12 \\mid (p^2 + 11)$. Because $12$ already supplies $6$ divisors, any larger multiple $p^2 + 11 > 12$ has at least $7$ divisors.',
     steps: [
       {
         label: '1. Test the small primes p = 2 and p = 3',
@@ -925,7 +925,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           'p_1 p_2 \\cdots p_n = 10(p_1 + p_2 + \\cdots + p_n) \\xrightarrow{\\text{Lem 2.6}} 2, 5 \\in \\{p_1, \\dots, p_n\\}',
           'q_1 q_2 \\cdots q_k = 7 + q_1 + q_2 + \\cdots + q_k \\qquad (k = n - 2 \\ge 1,\\; q_1 \\le \\cdots \\le q_k)',
         ],
-        note: 'Since $2$ and $5$ divide $10(p_1 + \\cdots + p_n) = p_1 \\cdots p_n$, Lemma 2.6 forces at least one $2$ and one $5$ into the collection. Because $n = 2$ gives $2 \\cdot 5 = 10 \\neq 10(2 + 5) = 70$, we must have $n \\ge 3$; canceling $10$ leaves $k = n - 2 \\ge 1$ sorted primes $q_1 \\le \\cdots \\le q_k$ satisfying $q_1 \\cdots q_k = 7 + q_1 + \\cdots + q_k$.',
+        note: 'Since $2$ and $5$ divide $10(p_1 + \\cdots + p_n) = p_1 \\cdots p_n$, Lemma 2.6 forces at least one $2$ and one $5$ into the collection.\n\nBecause $n = 2$ gives $2 \\cdot 5 = 10 \\neq 10(2 + 5) = 70$, we must have $n \\ge 3$. Canceling $10$ leaves $k = n - 2 \\ge 1$ sorted primes $q_1 \\le \\cdots \\le q_k$ satisfying $q_1 \\cdots q_k = 7 + q_1 + \\cdots + q_k$.',
         tag: 't31-strip',
         chips: [{ text: '$q_1\\cdots q_k = 7 + \\sum q_i$', tone: 'blue', tag: 't31-strip' }],
       },
@@ -935,7 +935,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           'k = 1:\\; q_1 = 7 + q_1 \\;(\\text{none}); \\qquad k = 2:\\; (q_1 - 1)(q_2 - 1) = 8 \\implies (q_1, q_2) = (3, 5)',
           'k = 3:\\; q_3(q_1 q_2 - 3) \\le 7 \\xrightarrow{q_3 \\ge q_2 \\ge 2} q_1 q_2 \\le 6 \\implies (q_1, q_2) \\in \\{(2,2), (2,3)\\} \\implies 3q_3 = 11,\\; 5q_3 = 12 \\;(\\text{none})',
         ],
-        note: 'For $k = 1$, $q_1 = 7 + q_1$ has no solution. For $k = 2$, SFFT gives $(q_1 - 1)(q_2 - 1) = 8$, whose factor pairs $(1, 8)$ and $(2, 4)$ yield $(2, 9)$ (composite) and $(3, 5)$, giving $\\{2, 3, 5, 5\\}$ ($150 = 10 \\cdot 15$). For $k = 3$, $q_1 + q_2 + q_3 \\le 3q_3$ yields $q_3(q_1 q_2 - 3) \\le 7$; since $q_3 \\ge q_2 \\ge 2$, we get $2(q_1 q_2 - 3) \\le 7$, hence $q_1 q_2 \\le 6$, leaving only $(2, 2)$ and $(2, 3)$, which give $3q_3 = 11$ and $5q_3 = 12$ (neither integral).',
+        note: 'For $k = 1$, $q_1 = 7 + q_1$ has no solution. For $k = 2$, SFFT gives $(q_1 - 1)(q_2 - 1) = 8$, whose factor pairs $(1, 8)$ and $(2, 4)$ yield composite $(2, 9)$ and prime $(3, 5)$, giving $\\{2, 3, 5, 5\\}$ where $150 = 10 \\cdot 15$.\n\nFor $k = 3$, $q_1 + q_2 + q_3 \\le 3q_3$ forces $q_3(q_1 q_2 - 3) \\le 7$. Since $q_3 \\ge q_2 \\ge 2$, we get $2(q_1 q_2 - 3) \\le 7$ and $q_1 q_2 \\le 6$, leaving $(2, 2)$ and $(2, 3)$. Those give $3q_3 = 11$ and $5q_3 = 12$, neither integral.',
         tag: 't31-k123',
         chips: [{ text: '$k=2 \\implies \\{2,3,5,5\\}$', tone: 'blue', tag: 't31-k123' }],
       },
@@ -978,7 +978,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Prove that a positive integer $n$ cannot be written as a sum of two or more consecutive positive integers if and only if $n$ is a power of $2$ (i.e., $n = 2^k$ for some $k \\ge 0$).',
     keyIdea:
-      'Whenever a problem asks about sums of consecutive integers, write out the arithmetic series formula $n = k(2a + k - 1)/2$ and clear the denominator to get $2n = k(2a + k - 1)$. Looking at the parity of the two factors shows that $k$ and $2a + k - 1$ always have opposite parity, which immediately explains why powers of $2$ behave differently from integers with an odd divisor $d \\ge 3$.',
+      'Whenever a problem asks about sums of consecutive integers, write out the arithmetic series $n = k(2a + k - 1)/2$ and clear the denominator to get $2n = k(2a + k - 1)$.\n\nChecking parity shows that $k$ and $2a + k - 1$ always have opposite parity. That immediately separates powers of $2$ from integers admitting an odd divisor $d \\ge 3$.',
     steps: [
       {
         label: '1. Rewrite the consecutive-sum condition as a factorization of 2n',
@@ -1004,7 +1004,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           'n = dm \\; (d \\ge 3 \\text{ odd}) \\implies 2n = d \\cdot (2m), \\quad k := \\min(d, 2m) \\ge 2,\\; M := \\max(d, 2m) \\ge k + 1',
           'a := \\frac{M - k + 1}{2} \\in \\mathbb{Z}_{>0} \\implies 2a + k - 1 = M \\implies \\sum_{j=0}^{k-1}(a + j) = \\frac{kM}{2} = n',
         ],
-        note: 'Conversely, if $n = dm$ with $d \\ge 3$ odd, write $2n = d \\cdot (2m)$ and set $k = \\min(d, 2m) \\ge 2$ and $M = \\max(d, 2m)$. Because $d$ is odd and $2m$ is even, we have $d \\neq 2m$ and hence $M \\ge k + 1$. Since $M$ and $k$ have opposite parity, $M - k + 1$ is even and at least $2$, so $a = (M - k + 1)/2 \\in \\mathbb{Z}_{>0}$ gives $k$ consecutive positive integers summing to $kM/2 = n$ (for instance, $n = 12 = 3 \\cdot 4$ yields $3 + 4 + 5$).',
+        note: 'Conversely, if $n = dm$ with $d \\ge 3$ odd, write $2n = d \\cdot (2m)$ and set $k = \\min(d, 2m) \\ge 2$ and $M = \\max(d, 2m)$. Because $d$ is odd and $2m$ is even, $d \\neq 2m$ and hence $M \\ge k + 1$.\n\nSince $M$ and $k$ have opposite parity, $M - k + 1$ is even and at least $2$. Taking $a = (M - k + 1)/2 \\in \\mathbb{Z}_{>0}$ yields $k$ consecutive positive integers summing to $kM/2 = n$, as in $12 = 3 \\cdot 4 \\mapsto 3 + 4 + 5$.',
         tag: 'l31-const',
         chips: [{ text: '$a = (M - k + 1)/2$', tone: 'green', tag: 'l31-const' }],
       },
@@ -1031,7 +1031,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $S = \\{105, 106, \\dots, 210\\}$. Find the smallest positive integer $m$ such that every $m$-element subset of $S$ contains at least two integers that are not relatively prime.',
     keyIdea:
-      'Asking for the smallest $m$ that forces a shared prime factor is equivalent to asking for $1$ plus the maximum size of a pairwise coprime subset of $S$. Primes in $S$ are automatically coprime to everything else in $S$, while by Theorem 2.4 every composite in $S$ must use at least one prime $p \\le \\lfloor\\sqrt{210}\\rfloor = 14$, capping the number of composites in any pairwise coprime subset at $6$.',
+      'Asking for the smallest $m$ that forces a shared prime factor is equivalent to finding $1$ plus the maximum size of a pairwise coprime subset of $S$.\n\nPrimes in $S$ are coprime to every other element of $S$, while by Theorem 2.4 every composite in $S$ uses a prime $p \\le \\lfloor\\sqrt{210}\\rfloor = 14$. That caps the composites in any pairwise coprime subset at $6$.',
     steps: [
       {
         label: '1. Classify elements of [105, 210] by primes ≤ 14',
@@ -1059,13 +1059,13 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           '6 \\text{ composites in } [105, 210]:\\quad 2^7 = 128,\\; 3\\cdot 37 = 111,\\; 5^3 = 125,\\; 7\\cdot 17 = 119,\\; 11^2 = 121,\\; 13^2 = 169',
           '\\text{Disjoint supports } \\{2\\},\\{3,37\\},\\{5\\},\\{7,17\\},\\{11\\},\\{13\\} \\text{ + 19 primes} \\implies m = 26',
         ],
-        note: 'Choose six composites in $S$ with pairwise disjoint prime supports all below $105$: $2^7 = 128$, $3 \\cdot 37 = 111$, $5^3 = 125$, $7 \\cdot 17 = 119$, $11^2 = 121$, and $13^2 = 169$. Every prime $p \\in S$ satisfies $2p \\ge 214 > 210$ and thus divides no other element of $S$, so combining these six composites with all $19$ primes in $S$ gives a $25$-element pairwise coprime subset, proving $m = 26$.',
+        note: 'Choose six composites in $S$ with pairwise disjoint prime supports all below $105$: $2^7 = 128$, $3 \\cdot 37 = 111$, $5^3 = 125$, $7 \\cdot 17 = 119$, $11^2 = 121$, and $13^2 = 169$.\n\nEvery prime $p \\in S$ satisfies $2p \\ge 214 > 210$ and divides no other element of $S$. Combining these six composites with all $19$ primes in $S$ gives a $25$-element pairwise coprime subset, proving $m = 26$.',
         tag: 'l32-const',
         chips: [{ text: 'Exact $m = 26$', tone: 'green', tag: 'l32-const' }],
       },
     ],
     takeaway:
-      'To bound the largest pairwise coprime subset of an interval $[L, R]$, map each composite to a prime divisor $p \\le \\lfloor\\sqrt{R}\\rfloor$ (Thm 2.4) for the upper bound $\\pi(\\sqrt{R}) + (\\text{primes in } [L, R])$, then test whether one composite in $[L, R]$ can be built for each such $p$ with disjoint prime supports below $L$.',
+      'To bound the largest pairwise coprime subset of $[L, R]$, map each composite to a prime divisor $p \\le \\lfloor\\sqrt{R}\\rfloor$ (Thm 2.4), giving the upper bound $\\pi(\\sqrt{R}) + (\\text{primes in } [L, R])$.\n\nThen check whether one composite in $[L, R]$ can be built for each such $p$ with disjoint prime supports below $L$.',
     pitfall:
       'Building six arbitrary multiples of $2, 3, 5, 7, 11, 13$ in $[105, 210]$ can accidentally share a larger prime factor (for instance, $3 \\cdot 37 = 111$ and $5 \\cdot 37 = 185$ share $37$); verify that all six prime supports are pairwise disjoint and lie below $105$.',
     relations: [
@@ -1086,7 +1086,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $a < b < c$ be prime numbers such that $a, b, c, a+b-c, a+c-b, b+c-a,$ and $a+b+c$ are seven distinct prime numbers. Prove that $a + b + c \\ge 29$, and find the minimum possible difference between the largest and smallest of these seven primes.',
     keyIdea:
-      'Whenever several linear combinations of primes must all be prime, check small moduli $2$ and $3$ right away. Parity rules out $a = 2$ and size rules out $a = 3$, leaving $a, b, c \\equiv \\pm 1 \\pmod{3}$; by pigeonhole, one of the combinations $a + b + c$ or $x + y - z$ must be divisible by $3$, which forces the smallest prime $a + b - c$ to equal $3$.',
+      'Whenever several linear combinations of primes must all be prime, check small moduli $2$ and $3$ right away. Parity rules out $a = 2$ and size rules out $a = 3$, leaving $a, b, c \\equiv \\pm 1 \\pmod{3}$.\n\nBy pigeonhole, either $a + b + c$ or one of the signed combinations $x + y - z$ is divisible by $3$, forcing the smallest prime $a + b - c$ to equal $3$.',
     steps: [
       {
         label: '1. Rule out a = 2 by parity and a = 3 by size',
@@ -1105,7 +1105,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           'x, y \\equiv r,\\; z \\equiv -r \\pmod{3} \\implies 3 \\mid (x + y - z) \\implies x + y - z = 3',
           'a + b - c < a < b < c \\;\\text{ and }\\; a + b - c < a < a + c - b < b + c - a < a + b + c \\implies a + b - c = 3',
         ],
-        note: 'If $a, b, c$ shared the same residue mod $3$, then $3 \\mid (a + b + c) \\ge 23$ would be composite. Thus two of $a, b, c$ lie in one nonzero class mod $3$ and the third in the other, making one of $a+b-c, a+c-b, b+c-a$ divisible by $3$ and hence equal to $3$. Because $a, b, c$ are odd, all seven primes are odd (so none equals $2$), and $a + b - c$ is strictly smaller than the other six, forcing $a + b - c = 3$.',
+        note: 'If $a, b, c$ shared the same residue mod $3$, then $3 \\mid (a + b + c) \\ge 23$ would be composite. Hence two of $a, b, c$ lie in one nonzero class mod $3$ and the third in the other, forcing one of $a+b-c, a+c-b, b+c-a$ to be divisible by $3$ and thus equal to $3$.\n\nBecause $a, b, c$ are odd, all seven primes are odd, so none equals $2$. Since $a + b - c$ is strictly smaller than the other six, we get $a + b - c = 3$.',
         isKeyManipulation: true,
         tag: 'l33-mod3',
         chips: [{ text: '$a + b - c = 3$', tone: 'gold', tag: 'l33-mod3' }],
@@ -1117,7 +1117,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           'c = 13 \\implies (a, b, c) = (5, 11, 13) \\implies 3, 5, 7, 11, 13, 19, 29 \\text{ are all prime}',
           'a + b + c = 2c + 3 \\ge 29, \\qquad (a + b + c) - (a + b - c) = 2c \\ge 26',
         ],
-        note: 'From $c = a + b - 3 \\ge 5 + 7 - 3 = 9$, the prime $c$ is at least $11$. If $c = 11$, then $a + b = 14$ has no solution in distinct primes $5 \\le a < b < 11$, so $c \\ge 13$, giving $a + b + c = 2c + 3 \\ge 29$ and range $(a + b + c) - (a + b - c) = 2c \\ge 26$. The triple $(5, 11, 13)$ produces the seven distinct primes $\\{3, 5, 7, 11, 13, 19, 29\\}$, achieving both bounds.',
+        note: 'From $c = a + b - 3 \\ge 5 + 7 - 3 = 9$, the prime $c$ is at least $11$. Since $c = 11$ requires $a + b = 14$ with no distinct primes $5 \\le a < b < 11$, we must have $c \\ge 13$.\n\nThis gives $a + b + c = 2c + 3 \\ge 29$ and range $(a + b + c) - (a + b - c) = 2c \\ge 26$. The triple $(5, 11, 13)$ yields the seven distinct primes $\\{3, 5, 7, 11, 13, 19, 29\\}$, attaining both bounds.',
         tag: 'l33-ans',
         chips: [{ text: '$a+b+c \\ge 29,\\; \\Delta_{\\min} = 26$', tone: 'green', tag: 'l33-ans' }],
       },
@@ -1145,7 +1145,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'For every integer $n \\ge 1$, let $P(n) := \\prod_{p \\le n} p$ denote the primorial product of all primes not exceeding $n$ (with empty product $P(1) = 1$). Prove by elementary means that $P(n) < 4^n$ for every positive integer $n$.',
     keyIdea:
-      'To prove $P(n) < 4^n$ by strong induction, the even case $n = 2m$ is free because $2m$ is composite for $m \\ge 2$, while the odd case $n = 2m + 1$ needs a clean way to bound $\\prod_{m+1 < p \\le 2m+1} p$ by $4^m$. The binomial coefficient $\\binom{2m+1}{m}$ supplies both ingredients at once: every prime in $(m + 1, 2m + 1]$ divides its numerator $(2m + 1)!$ without dividing $m!(m + 1)!$, and it appears twice in $(1 + 1)^{2m+1} = 2 \\cdot 4^m$.',
+      'To prove $P(n) < 4^n$ by strong induction, the even case $n = 2m$ is free because $2m$ is composite for $m \\ge 2$. The odd case $n = 2m + 1$ needs a clean bound $\\prod_{m+1 < p \\le 2m+1} p < 4^m$.\n\nThe binomial coefficient $\\binom{2m+1}{m}$ supplies both halves at once: every prime in $(m + 1, 2m + 1]$ divides its numerator $(2m + 1)!$ without dividing $m!(m + 1)!$, and it appears twice in $(1 + 1)^{2m+1} = 2 \\cdot 4^m$.',
     steps: [
       {
         label: '1. Check base cases and reduce even n = 2m',
@@ -1163,7 +1163,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           '\\binom{2m + 1}{m} = \\frac{(2m + 1)!}{m!\\,(m + 1)!} \\in \\mathbb{Z}_{>0}',
           'p \\text{ prime},\\; m + 1 < p \\le 2m + 1 \\implies p \\mid (2m + 1)!,\\; p \\nmid m!\\,(m + 1)! \\implies p \\mid \\binom{2m + 1}{m}',
         ],
-        note: 'Every prime $p$ with $m + 1 < p \\le 2m + 1$ divides $(2m + 1)!$ but divides neither $m!$ nor $(m + 1)!$, since all factors in those denominators are strictly smaller than $p$. By Lemma 2.6, $p$ divides the integer $\\binom{2m+1}{m}$, and because distinct primes are pairwise coprime (Thm 2.7), the entire product $\\prod_{m+1 < p \\le 2m+1} p$ divides $\\binom{2m+1}{m}$.',
+        note: 'Every prime $p$ with $m + 1 < p \\le 2m + 1$ divides $(2m + 1)!$ but divides neither $m!$ nor $(m + 1)!$, since all factors in those denominators are strictly smaller than $p$.\n\nBy Lemma 2.6, $p$ divides the integer $\\binom{2m+1}{m}$. Because distinct primes are pairwise coprime (Thm 2.7), their full product $\\prod_{m+1 < p \\le 2m+1} p$ divides $\\binom{2m+1}{m}$.',
         isKeyManipulation: true,
         tag: 'trap',
         chips: [{ text: '$\\prod_{m+1 < p \\le 2m+1} p \\mid \\binom{2m+1}{m}$', tone: 'gold', tag: 'trap' }],
@@ -1214,7 +1214,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Determine all positive integers $k$ for which there exists a positive integer $n$ such that $\\dfrac{\\tau(n^2)}{\\tau(n)} = k$, where $\\tau(m)$ denotes the number of positive divisors of $m$.',
     keyIdea:
-      'Expanding $\\tau(n^2)/\\tau(n) = \\prod (2a_i + 1)/(a_i + 1)$ shows immediately that $\\tau(n^2)$ is odd, so $k$ must be odd. To build any odd $k$ by strong induction, notice that if we choose exponents that double at each step ($a, 2a, 4a, \\dots$), the fractions $(2a+1)/(a+1) \\cdot (4a+1)/(2a+1) \\cdots$ telescope to $(2^m a + 1)/(a + 1)$, which lets us reduce $k$ to the smaller odd part $u$ of $k + 1 = 2^m u$.',
+      'Expanding $\\tau(n^2)/\\tau(n) = \\prod (2a_i + 1)/(a_i + 1)$ shows right away that $\\tau(n^2)$ is odd, forcing $k$ to be odd.\n\nTo build any odd $k$ by strong induction, choose doubling exponents $a, 2a, 4a, \\dots$ so the fractions $(2a+1)/(a+1) \\cdot (4a+1)/(2a+1) \\cdots$ telescope to $(2^m a + 1)/(a + 1)$. This reduces $k$ to the smaller odd part $u$ of $k + 1 = 2^m u$.',
     steps: [
       {
         label: '1. Necessity (k odd) and binary split of k + 1',
@@ -1222,7 +1222,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           'n = \\prod_{i=1}^r p_i^{a_i} \\implies \\tau(n^2) = \\prod_{i=1}^r (2a_i + 1) \\;(\\text{odd}) \\implies k \\mid \\tau(n^2) \\implies k \\text{ is odd}',
           'k = 1:\\; n = 1; \\qquad k \\ge 3 \\text{ odd} \\implies k + 1 = 2^m u \\quad (m = v_2(k + 1) \\ge 1,\\; 1 \\le u < k \\text{ odd})',
         ],
-        note: 'For $n = \\prod_{i=1}^r p_i^{a_i}$, Theorem 2.13(5) gives $\\tau(n^2) = \\prod_{i=1}^r (2a_i + 1)$, which is odd; since $\\tau(n^2) = k\\,\\tau(n)$, the divisor $k$ must be odd. For sufficiency by strong induction on odd $k$, the base case $k = 1$ holds at $n = 1$; for odd $k \\ge 3$, factoring out all powers of $2$ from even $k + 1$ writes $k + 1 = 2^m u$ with $m \\ge 1$ and odd $u = (k + 1)/2^m < k$.',
+        note: 'For $n = \\prod_{i=1}^r p_i^{a_i}$, Theorem 2.13(5) gives $\\tau(n^2) = \\prod_{i=1}^r (2a_i + 1)$, which is odd. Since $\\tau(n^2) = k\\,\\tau(n)$, the divisor $k$ must also be odd.\n\nWe prove sufficiency by strong induction on odd $k$, with base case $k = 1$ at $n = 1$. For odd $k \\ge 3$, pulling all factors of $2$ from the even integer $k + 1$ writes $k + 1 = 2^m u$ with $m \\ge 1$ and odd $u = (k + 1)/2^m < k$.',
         tag: 'split',
         chips: [
           { text: '$k \\mid \\tau(n^2) \\implies k$ odd', tone: 'blue', tag: 'split' },
@@ -1235,7 +1235,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           'a := (2^m - 1)u - 1 \\ge 2 \\qquad (m = 1 \\Rightarrow u \\ge 3;\\; m \\ge 2 \\Rightarrow 2^m - 1 \\ge 3)',
           'N := q_0^a q_1^{2a} \\cdots q_{m-1}^{2^{m-1}a} \\qquad (q_0, \\dots, q_{m-1} \\text{ distinct primes})',
         ],
-        note: 'Set $a = (2^m - 1)u - 1$. Since $k \\ge 3$ implies $2^m u = k + 1 \\ge 4$, if $m = 1$ then odd $u = (k + 1)/2 \\ge 2$ forces $u \\ge 3$, while if $m \\ge 2$ then $2^m - 1 \\ge 3$ and $u \\ge 1$; in both cases $a \\ge 2$. Pick $m$ distinct primes $q_0, \\dots, q_{m-1}$ and form the doubling-exponent block $N = q_0^a q_1^{2a} \\cdots q_{m-1}^{2^{m-1}a}$.',
+        note: 'Set $a = (2^m - 1)u - 1$. Because $k \\ge 3$ gives $2^m u = k + 1 \\ge 4$, we have $u \\ge 3$ when $m = 1$ (since $u$ is odd) and $2^m - 1 \\ge 3$ when $m \\ge 2$, so $a \\ge 2$ in every case.\n\nNow pick $m$ distinct primes $q_0, \\dots, q_{m-1}$ and form the doubling-exponent block $N = q_0^a q_1^{2a} \\cdots q_{m-1}^{2^{m-1}a}$.',
         isKeyManipulation: true,
         tag: 'tele',
         chips: [{ text: '$a = (2^m - 1)u - 1 \\ge 2$', tone: 'gold', tag: 'tele' }],
@@ -1257,7 +1257,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           '\\gcd(n_0, N) = 1 \\implies \\frac{\\tau((n_0 N)^2)}{\\tau(n_0 N)} = \\frac{\\tau(n_0^2)}{\\tau(n_0)} \\cdot \\frac{\\tau(N^2)}{\\tau(N)} = u \\cdot \\frac{k}{u} = k',
           '\\text{Check } k = 5:\\; n = 2^2 \\cdot 3^4 \\cdot 5^2 \\implies \\frac{\\tau(n^2)}{\\tau(n)} = \\frac{5\\cdot 9\\cdot 5}{3\\cdot 5\\cdot 3} = 5',
         ],
-        note: 'Since $1 \\le u < k$ is odd, strong induction supplies $n_0$ with $\\tau(n_0^2)/\\tau(n_0) = u$. Because there are infinitely many primes (Thm 2.9), we choose $q_0, \\dots, q_{m-1}$ not dividing $n_0$ so $\\gcd(n_0, N) = 1$; multiplicativity of $\\tau$ then gives $\\tau((n_0 N)^2)/\\tau(n_0 N) = u \\cdot (k/u) = k$, showing every odd positive integer $k$ is attainable (for $k = 5$, $n = 2^2 \\cdot 3^4 \\cdot 5^2$).',
+        note: 'Since $1 \\le u < k$ is odd, strong induction supplies $n_0$ with $\\tau(n_0^2)/\\tau(n_0) = u$. Because there are infinitely many primes (Thm 2.9), we can pick $q_0, \\dots, q_{m-1}$ not dividing $n_0$, ensuring $\\gcd(n_0, N) = 1$.\n\nMultiplicativity of $\\tau$ then yields $\\tau((n_0 N)^2)/\\tau(n_0 N) = u \\cdot (k/u) = k$, proving every odd positive integer $k$ is attainable, as in $k = 5$ via $n = 2^2 \\cdot 3^4 \\cdot 5^2$.',
         tag: 'done',
         chips: [{ text: 'All odd $k \\in \\mathbb{Z}_{>0}$', tone: 'green', tag: 'done' }],
       },

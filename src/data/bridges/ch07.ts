@@ -83,7 +83,7 @@ export const CH07_BRIDGES: ProofItemData[] = [
     keyIdea:
       'Interpret the floor sum as lattice points in the first quadrant: vertical columns give $\\sum_{k=1}^N \\lfloor N/k \\rfloor$, level curves $xy = n$ give $\\sum_{n=1}^N \\tau(n)$, and reflecting across $y = x$ at $s = \\lfloor\\sqrt{N}\\rfloor$ covers the region with two congruent strips overlapping on the $s \\times s$ square.',
     whyItWorks:
-      'A pair $(x, y) \\in \\mathbb{Z}_{>0}^2$ with $xy \\le N$ cannot have both $x > \\sqrt{N}$ and $y > \\sqrt{N}$. Hence the two strips $x \\le \\lfloor\\sqrt{N}\\rfloor$ and $y \\le \\lfloor\\sqrt{N}\\rfloor$ cover every point under the hyperbola, have equal cardinality by symmetry $(x, y) \\leftrightarrow (y, x)$, and intersect in the square $\\{1, \\dots, \\lfloor\\sqrt{N}\\rfloor\\}^2$.',
+      'A pair $(x, y) \\in \\mathbb{Z}_{>0}^2$ with $xy \\le N$ cannot satisfy both $x > \\sqrt{N}$ and $y > \\sqrt{N}$. Therefore the two strips $x \\le \\lfloor\\sqrt{N}\\rfloor$ and $y \\le \\lfloor\\sqrt{N}\\rfloor$ cover every lattice point under the hyperbola.\n\nBy reflection symmetry $(x, y) \\leftrightarrow (y, x)$, both strips have the same size, and their overlap is the square $\\{1, \\dots, \\lfloor\\sqrt{N}\\rfloor\\}^2$.',
     steps: [
       {
         label: '1. Interpret each floor term as a vertical column',
@@ -123,7 +123,7 @@ export const CH07_BRIDGES: ProofItemData[] = [
         math: [
           '\\sum_{n=1}^{N} \\tau(n) = |W_x| + |W_y| - |W_x \\cap W_y| = 2\\sum_{k=1}^{\\lfloor\\sqrt{N}\\rfloor} \\left\\lfloor \\frac{N}{k} \\right\\rfloor - \\lfloor \\sqrt{N} \\rfloor^2',
         ],
-        note: 'Subtracting the double-counted $s \\times s$ square reduces $N$ terms to $\\lfloor\\sqrt{N}\\rfloor$ terms (for $N = 10000$, $100$ terms instead of $10000$). The same geometric double-counting underlies Gauss’s triangle sum (Thm 7.7), the Floor–Divisor Bridge (Thm 7.8), and Dirichlet’s Hyperbola Method (Thm 7.9).',
+        note: 'Subtracting the double-counted $s \\times s$ square compresses $N$ terms down to $\\lfloor\\sqrt{N}\\rfloor$ terms; for $N = 10000$, that means $100$ terms instead of $10000$.\n\nThe same geometric double-counting underlies Gauss’s triangle sum in Thm 7.7, the Floor–Divisor Bridge in Thm 7.8, and Dirichlet’s Hyperbola Method in Thm 7.9.',
         tag: 'b71-sqrt',
         chips: [{ text: '$O(N) \\longrightarrow O(\\sqrt{N})$', tone: 'green', tag: 'b71-sqrt' }],
       },
@@ -131,7 +131,7 @@ export const CH07_BRIDGES: ProofItemData[] = [
     takeaway:
       'Viewing floor sums such as $\\sum \\lfloor N/k \\rfloor$ or $\\sum \\lfloor kp/q \\rfloor$ as lattice points under a curve makes double-counting by columns, level sets, and reflection symmetries straightforward.',
     pitfall:
-      'Forgetting to subtract the double-counted $\\lfloor\\sqrt{N}\\rfloor^2$ square when reflecting across $y = x$, or taking $s = \\lceil\\sqrt{N}\\rceil$ instead of $\\lfloor\\sqrt{N}\\rfloor$ (for non-square $N$, the $s \\times s$ square contains points with $xy > N$ outside $H_N$, so subtracting $s^2$ over-subtracts and undercounts $|H_N|$).',
+      'Do not forget to subtract the double-counted $\\lfloor\\sqrt{N}\\rfloor^2$ square when reflecting across $y = x$.\n\nLikewise, do not take $s = \\lceil\\sqrt{N}\\rceil$ instead of $\\lfloor\\sqrt{N}\\rfloor$: for non-square $N$, the $s \\times s$ square contains points with $xy > N$ outside $H_N$, so subtracting $s^2$ over-subtracts and undercounts $|H_N|$.',
     relations: [
       { kind: 'motivates', target: '7/thm-7.7' },
       { kind: 'motivates', target: '7/thm-7.8' },

@@ -16,7 +16,7 @@ export const CH11_BRIDGES: ProofItemData[] = [
     keyIdea:
       'Check small moduli ($2, 3, 4, 8, 9$) first to see if solutions are blocked; next try factoring or completing the square, then bounding via symmetry ordering, and only then move to coprime power splitting, Pell equations, or descent.',
     whyItWorks:
-      'Small-modulus checks take a few seconds and immediately rule out many impossible equations; factoring $(ax + b)(cy + d) = K$ reduces an infinite search to the finite divisor list of $K$; and ordering symmetric variables ($a \\le b \\le c$) bounds the smallest variable.',
+      'Small-modulus checks take a few seconds and rule out many impossible equations right away. Factoring $(ax + b)(cy + d) = K$ reduces an infinite search to the finite divisor list of $K$, and ordering symmetric variables $a \\le b \\le c$ bounds the smallest unknown.',
     steps: [
       {
         label: '1. Modular obstructions (check mod 4, 8, and 9 first)',
@@ -33,7 +33,7 @@ export const CH11_BRIDGES: ProofItemData[] = [
         math: [
           'xy + ax + by = c \\iff (x + b)(y + a) = c + ab; \\qquad x^2 + px + q = y^2 \\iff (2x + p)^2 - 4y^2 = p^2 - 4q',
         ],
-        note: 'Adding $ab$ to both sides turns $xy + ax + by = c$ into $(x + b)(y + a) = c + ab$ (for non-monic $Axy + Bx + Cy = D$, first multiply by $A$ to get $(Ax + C)(Ay + B) = AD + BC$ and filter divisors mod $A$). For quadratics $x^2 + px + q = y^2$, multiplying by $4$ and completing the square yields a difference of squares $(2x + p - 2y)(2x + p + 2y) = p^2 - 4q$.',
+        note: 'Adding $ab$ to both sides turns $xy + ax + by = c$ into $(x + b)(y + a) = c + ab$. When the leading coefficient $A$ is not $1$ in $Axy + Bx + Cy = D$, first multiply through by $A$ to obtain $(Ax + C)(Ay + B) = AD + BC$, then keep only the divisors congruent to $C \\pmod{A}$.\n\nFor quadratics of the form $x^2 + px + q = y^2$, multiplying by $4$ avoids fractions when completing the square. This produces the difference of squares $(2x + p - 2y)(2x + p + 2y) = p^2 - 4q$, reducing the problem to a finite divisor check.',
         isKeyManipulation: true,
         tag: 'b110-sfft',
         chips: [{ text: 'Complete the square to get $(U-V)(U+V) = K$', tone: 'gold', tag: 'b110-sfft' }],

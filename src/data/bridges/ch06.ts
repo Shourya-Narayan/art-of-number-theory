@@ -52,7 +52,7 @@ export const CH06_BRIDGES: ProofItemData[] = [
         math: [
           '\\text{Step A: Confirm both LHS and RHS are multiplicative} \\quad\\longrightarrow\\quad \\text{Step B: Check } \\text{LHS}(p^k) = \\text{RHS}(p^k)',
         ],
-        note: 'This method proves Gauss’s identity $\\sum_{d \\mid n} \\varphi(d) = n$, Liouville’s cube identity, and Jacobi’s normalized two-square count $r_2(n)/4 = d_1(n) - d_3(n)$ (note that $r_2(n)/4$ is multiplicative, whereas $r_2(n)$ itself has $r_2(1) = 4 \\neq 1$) by checking $p^k$ for all primes $p$ and $k \\ge 1$ (both sides equal $1$ at $n = 1$).',
+        note: 'This two-step template proves Gauss’s identity $\\sum_{d \\mid n} \\varphi(d) = n$, Liouville’s cube identity, and Jacobi’s normalized two-square count $r_2(n)/4 = d_1(n) - d_3(n)$ by checking $p^k$ for every prime $p$ and $k \\ge 1$.\n\nNotice the normalization: both sides equal $1$ at $n = 1$, which is why $r_2(n)/4$ is multiplicative whereas $r_2(n)$ itself has $r_2(1) = 4 \\neq 1$.',
         tag: 'b60-rec',
         chips: [{ text: 'Check multiplicative, then test $p^k$', tone: 'green', tag: 'b60-rec' }],
       },
@@ -120,7 +120,7 @@ export const CH06_BRIDGES: ProofItemData[] = [
         math: [
           'F(n) = \\sum_{d \\mid n} f(d) \\quad (\\forall n) \\iff f(n) = \\sum_{d \\mid n} \\mu(d)\\, F\\!\\left(\\frac{n}{d}\\right) \\quad (\\forall n)',
         ],
-        note: 'In convolution notation, $F = f * \\mathbf{1}$ means summing $f$ over all divisors, and convolving with $\\mu$ inverts this operation since $F * \\mu = f * (\\mathbf{1} * \\mu) = f * \\varepsilon = f$. Whenever $F(n)$ is easy to count (such as the $2^n$ binary strings of length $n$, i.e., periodic sequences of period dividing $n$), Möbius inversion recovers the primitive count $f(n)$ of minimal period $n$.',
+        note: 'In convolution notation, $F = f * \\mathbf{1}$ sums $f$ over all divisors, and convolving with $\\mu$ inverts this step because $F * \\mu = f * (\\mathbf{1} * \\mu) = f * \\varepsilon = f$.\n\nWhenever $F(n)$ is easy to count, such as the $2^n$ binary strings of length $n$ whose period divides $n$, Möbius inversion recovers the primitive count $f(n)$ of minimal period $n$.',
         tag: 'b61-inv',
         chips: [{ text: '$F = f * \\mathbf{1} \\iff f = F * \\mu$', tone: 'green', tag: 'b61-inv' }],
       },

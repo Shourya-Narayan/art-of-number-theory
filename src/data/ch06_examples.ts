@@ -46,7 +46,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever a divisor-sum identity is built from multiplicative functions, prove both sides are multiplicative via Thm 6.9 and verify the identity on a single prime power $p^k$ rather than expanding on general $n$.',
     pitfall:
-      'Do not write $\\tau(p^k)^3 = (k + 1)^3$ and drop the divisor sum, or assume that $\\sum_{d \\mid n} f(d)^3 = \\bigl(\\sum_{d \\mid n} f(d)\\bigr)^2$ holds for general multiplicative functions $f$: it relies specifically on $\\tau(p^i) = i + 1$ running through consecutive integers $1, 2, \\dots, k + 1$ (replacing $\\tau$ by $\\sigma$ fails already at $n = 2$, where $1^3 + 3^3 = 28 \\neq 16 = (1 + 3)^2$).',
+      'Do not write $\\tau(p^k)^3 = (k + 1)^3$ and drop the divisor sum, and do not assume that $\\sum_{d \\mid n} f(d)^3 = \\bigl(\\sum_{d \\mid n} f(d)\\bigr)^2$ holds for an arbitrary multiplicative function $f$.\n\nThe identity relies specifically on $\\tau(p^i) = i + 1$ running through $1, 2, \\dots, k + 1$. Replacing $\\tau$ by $\\sigma$ fails already at $n = 2$, since $1^3 + 3^3 = 28 \\neq 16 = (1 + 3)^2$.',
     relations: [
       { kind: 'requires', target: '6/def-6.8' },
       { kind: 'requires', target: '6/thm-6.9' },
@@ -98,7 +98,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Note the subtle edge value at $i = 0$: $\\omega(1) = 0 \\implies 2^{\\omega(1)} = 1$, while $\\omega(p^i) = 1 \\implies 2^{\\omega(p^i)} = 2$ for all $i \\ge 1$. Also remember $2^{\\omega(d)} = \\sum_{c \\mid d} \\mu(c)^2 = (|\\mu| * \\mathbf{1})(d)$, giving $\\tau(n^2) = (|\\mu| * \\tau)(n)$.',
     pitfall:
-      'Two frequent prime-power errors: treating $2^{\\omega(p^i)}$ as $2^i$ (forgetting that $\\omega(p^i) = 1$ counts distinct primes, not multiplicity, unlike $\\Omega(p^i) = i$) and setting $2^{\\omega(1)} = 2$ instead of $2^0 = 1$ at $i = 0$. Also keep Liouville’s $\\lambda(n) = (-1)^{\\Omega(n)}$ distinct from $\\mu(n)$: $\\lambda(4) = +1$ whereas $\\mu(4) = 0$.',
+      'Watch out for two prime-power slips: treating $2^{\\omega(p^i)}$ as $2^i$, when $\\omega(p^i) = 1$ counts distinct primes rather than multiplicity like $\\Omega(p^i) = i$, and setting $2^{\\omega(1)} = 2$ instead of $2^0 = 1$ at $i = 0$.\n\nAlso keep Liouville’s $\\lambda(n) = (-1)^{\\Omega(n)}$ separate from $\\mu(n)$: $\\lambda(4) = +1$, whereas $\\mu(4) = 0$.',
     relations: [
       { kind: 'requires', target: '6/def-6.8' },
       { kind: 'requires', target: '6/thm-6.9' },
@@ -205,7 +205,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Keep both tools side-by-side: use $p^k$-reduction when $\\mu^2$ or $\\varphi$ appears in quotients, and use Dirichlet ring associativity whenever sums over $\\tau, \\sigma, \\varphi, \\mathbf{1}, \\operatorname{id}$ appear.',
     pitfall:
-      'In part (a), do not replace $\\mu(d)^2$ with $\\mu(d)$: squaring makes every square-free divisor contribute $+1$ (even when $\\mu(d) = -1$), giving $1 + \\frac{1}{p - 1} = \\frac{p}{p - 1}$ instead of $1 - \\frac{1}{p - 1}$. In part (b), keep $(\\sigma * \\mathbf{1})(n) = (\\operatorname{id} * \\tau)(n)$ distinct from the pointwise product $n\\,\\tau(n)$: at $n = 6$, $(\\sigma * \\mathbf{1})(6) = 20$ whereas $6\\,\\tau(6) = 24$.',
+      'In part (a), do not replace $\\mu(d)^2$ with $\\mu(d)$: squaring makes every square-free divisor contribute $+1$ even when $\\mu(d) = -1$, giving $1 + \\frac{1}{p - 1} = \\frac{p}{p - 1}$ instead of $1 - \\frac{1}{p - 1}$.\n\nIn part (b), keep the convolution $(\\sigma * \\mathbf{1})(n) = (\\operatorname{id} * \\tau)(n)$ distinct from the pointwise product $n\\,\\tau(n)$: at $n = 6$, $(\\sigma * \\mathbf{1})(6) = 20$ whereas $6\\,\\tau(6) = 24$.',
     relations: [
       { kind: 'requires', target: '6/def-6.11' },
       { kind: 'requires', target: '6/def-6.13' },
@@ -270,7 +270,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'For any two-prime number $n = p^a q^b$, the count of divisors of $n^2$ below $n$ not dividing $n$ collapses algebraically to $ab$; a great sanity check on the exact formula $\\frac{\\tau(n^2)+1}{2} - \\tau(n)$.',
     pitfall:
-      'Subtracting $\\tau(n)$ instead of $\\tau(n) - 1$ creates an off-by-one error because $d = n$ was already excluded when counting divisors of $n^2$ strictly smaller than $n$. Also note that the shortcut $N = ab$ holds only for two-prime numbers $n = p^a q^b$; for three or more primes, use the general formula $\\frac{\\tau(n^2) + 1}{2} - \\tau(n)$.',
+      'Subtracting $\\tau(n)$ instead of $\\tau(n) - 1$ causes an off-by-one error because $d = n$ was already excluded when counting divisors of $n^2$ strictly smaller than $n$.\n\nAlso note that the shortcut $N = ab$ applies only to two-prime numbers $n = p^a q^b$. For three or more primes, use the general formula $\\frac{\\tau(n^2) + 1}{2} - \\tau(n)$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
       { kind: 'requires', target: '6/thm-6.3' },
@@ -302,7 +302,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '2. Part (a): Drop the floor to get n²',
         math: ['\\sum_{d=1}^n d \\left\\lfloor \\frac{n}{d} \\right\\rfloor \\le \\sum_{d=1}^n d \\cdot \\frac{n}{d} = \\sum_{d=1}^n n = n^2'],
-        note: 'Using the trivial bound $\\lfloor x \\rfloor \\le x$, every summand cancels $d$ cleanly to $n$, summing to $n^2$ (equality holds iff $n \\in \\{1, 2\\}$; asymptotically $\\sim \\frac{\\pi^2}{12}n^2 \\approx 0.822n^2$).',
+        note: 'Using the trivial bound $\\lfloor x \\rfloor \\le x$, every summand cancels $d$ cleanly to $n$, summing to $n^2$. Equality holds if and only if $n \\in \\{1, 2\\}$, and asymptotically the sum behaves like $\\frac{\\pi^2}{12}n^2 \\approx 0.822n^2$.',
         isKeyManipulation: true,
         tag: 'bound-n2',
         chips: [{ text: '$\\sum_{k=1}^n \\sigma(k) \\le n^2$', tone: 'green', tag: 'bound-n2' }],
@@ -347,7 +347,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       'Suppose $n > 1$ is an **odd perfect number** ($\\sigma(n) = 2n$ with $n$ odd). Prove that: (a) **Euler’s form**: $n = p^a m^2$, where $p$ is a prime not dividing $m$, and $p \\equiv a \\equiv 1 \\pmod{4}$; (b) **At least three distinct prime factors**: $\\omega(n) \\ge 3$.',
     keyIdea:
-      'Start by checking the $2$-adic valuation of $\\sigma(n) = 2n$: since $v_2(2n) = 1$, exactly one prime-power factor $\\sigma(p^a)$ can be even (and must satisfy $\\sigma(p^a) \\equiv 2 \\pmod{4}$), forcing all other exponents to be even and pinning $p \\equiv a \\equiv 1 \\pmod{4}$. For part (b), compare $\\sigma(n)/n = 2$ with the upper bound $\\prod \\frac{p_i}{p_i - 1}$.',
+      'Start with the $2$-adic valuation of $\\sigma(n) = 2n$: since $v_2(2n) = 1$, exactly one prime-power factor $\\sigma(p^a)$ can be even, and it must satisfy $\\sigma(p^a) \\equiv 2 \\pmod{4}$. This forces all other exponents to be even and pins $p \\equiv a \\equiv 1 \\pmod{4}$.\n\nFor part (b), compare $\\sigma(n)/n = 2$ against the strict upper bound $\\prod \\frac{p_i}{p_i - 1}$.',
     steps: [
       {
         label: '1. Part (a): Apply Euler’s Odd Perfect Structure (Thm 6.19)',
@@ -396,7 +396,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Two reusable ideas appear together here: tracking $v_2(\\sigma(n))$ restricts prime exponents modulo $2$ and $4$, and bounding $\\sigma(n)/n < \\prod_{p\\mid n} \\frac{p}{p-1}$ rules out small values of $\\omega(n)$.',
     pitfall:
-      'Do not drop the strict inequality in $\\frac{\\sigma(q^e)}{q^e} = \\frac{q - q^{-e}}{q - 1} < \\frac{q}{q - 1}$, and note that this abundancy bound alone does not rule out $\\omega(n) = 3$: $\\frac{3}{2} \\cdot \\frac{5}{4} \\cdot \\frac{7}{6} = \\frac{35}{16} > 2$ (which is why odd abundant numbers such as $945 = 3^3 \\cdot 5 \\cdot 7$ exist with three prime factors).',
+      'Keep the strict inequality in $\\frac{\\sigma(q^e)}{q^e} = \\frac{q - q^{-e}}{q - 1} < \\frac{q}{q - 1}$.\n\nAlso note that this abundancy bound alone cannot rule out $\\omega(n) = 3$: we have $\\frac{3}{2} \\cdot \\frac{5}{4} \\cdot \\frac{7}{6} = \\frac{35}{16} > 2$, which is why odd abundant numbers like $945 = 3^3 \\cdot 5 \\cdot 7$ already exist with three prime factors.',
     relations: [
       { kind: 'requires', target: '6/def-6.4' },
       { kind: 'appliesTo', target: '6/l1.2' },
@@ -501,7 +501,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Compare the two parity characterizations: $\\tau(n)$ is odd $\\iff n = m^2$, whereas $\\sigma(n)$ is odd $\\iff n = m^2$ or $n = 2m^2$, because $\\sigma(2^a) = 2^{a+1} - 1$ is always odd.',
     pitfall:
-      'Do not conflate the parity criterion for $\\sigma(n)$ with that for $\\tau(n)$: $\\tau(n)$ is odd iff $n = m^2$, whereas $\\sigma(n)$ is odd iff $n = m^2$ or $n = 2m^2$, because $\\sigma(2^a) = 2^{a+1} - 1$ is odd for every $a \\ge 0$ (regardless of whether $a$ is even or odd).',
+      'Do not conflate the parity criterion for $\\sigma(n)$ with that for $\\tau(n)$: $\\tau(n)$ is odd if and only if $n = m^2$, whereas $\\sigma(n)$ is odd if and only if $n = m^2$ or $n = 2m^2$.\n\nThe extra $2m^2$ family enters because $\\sigma(2^a) = 2^{a+1} - 1$ is odd for every $a \\ge 0$, whether $a$ is even or odd.',
     relations: [
       { kind: 'commonlyConfusedWith', target: '6/thm-6.3' },
     ],
@@ -553,7 +553,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'p > 2 \\text{ prime} \\implies p = 3 \\text{ or } p = 6q \\pm 1, \\qquad 2^{6q} = 64^q \\equiv 1 \\pmod{9}',
           'p = 6q+1: n \\equiv 1(2-1) = 1 \\pmod{9}; \\qquad p = 6q-1: n \\equiv 7(5-1) = 28 \\equiv 1 \\pmod{9}',
         ],
-        note: 'For $p = 3$, $n = 28 \\equiv 1 \\pmod{9}$; for $p = 6q+1$, $2^{p-1} = 2^{6q} \\equiv 1 \\pmod{9}$; for $p = 6q-1$, $2^{p-1} = 2^{6q-2} \\equiv 2^4 = 16 \\equiv 7 \\pmod{9}$ and $2^p - 1 \\equiv 14 - 1 \\equiv 4 \\pmod{9}$, giving $7 \\cdot 4 = 28 \\equiv 1 \\pmod{9}$. Thus every even perfect number $n > 6$ has digital root $1$.',
+        note: 'For $p = 3$, we have $n = 28 \\equiv 1 \\pmod{9}$. For $p = 6q + 1$, $2^{p-1} = 2^{6q} \\equiv 1 \\pmod{9}$ and $2^p - 1 \\equiv 1 \\pmod{9}$, so $n \\equiv 1 \\pmod{9}$.\n\nFor $p = 6q - 1$, $2^{p-1} = 2^{6q-2} \\equiv 2^4 = 16 \\equiv 7 \\pmod{9}$ and $2^p - 1 \\equiv 14 - 1 \\equiv 4 \\pmod{9}$, giving $n \\equiv 7 \\cdot 4 = 28 \\equiv 1 \\pmod{9}$. Thus every even perfect number $n > 6$ has digital root $1$.',
         isKeyManipulation: true,
         tag: 'mod-9',
         chips: [{ text: '$n > 6 \\implies n \\equiv 1 \\pmod{9}$', tone: 'violet', tag: 'mod-9' }],
@@ -592,7 +592,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Writing $16^k = 1 + 5t$ turns the mod-$100$ check for $p = 4k + 3$ into a one-line polynomial expansion $(4+20t)(7+40t) = 28 + 100(3t+8t^2)$ with zero casework.',
     pitfall:
-      'Watch the two boundary details: $n = 6$ ($p = 2$) ends in $6$ but fails part (b) because $6 \\equiv 6 \\not\\equiv 1 \\pmod{9}$, and when $p = 4k + 1$ ($p = 5, 13, 17, \\dots$), the tens digit is not fixed (for instance, $496$ ends in $96$ while $33550336$ ends in $36$); only $p = 4k + 3$ locks the last two digits to $28$.',
+      'Watch two boundary details. First, $n = 6$ (from $p = 2$) ends in $6$ yet fails part (b) because $6 \\equiv 6 \\not\\equiv 1 \\pmod{9}$.\n\nSecond, when $p = 4k + 1$, such as $p = 5, 13, 17$, the tens digit is not fixed: $496$ ends in $96$ while $33550336$ ends in $36$. Only $p = 4k + 3$ fixes the last two digits at $28$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.5' },
     ],
@@ -640,7 +640,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'When $p$ is prime and $p^2 + c$ appears, check $p^2 \\equiv 1 \\pmod{24}$ for $p \\ge 5$: if some fixed divisor $d \\mid (1 + c)$ already has $\\tau(d) \\ge K$, monotonicity ($d \\mid N$ and $d < N \\implies \\tau(N) \\ge \\tau(d) + 1$) immediately rules out all $p \\ge 5$.',
     pitfall:
-      'Do not jump straight to $p \\equiv \\pm 1 \\pmod{6}$ without testing the exceptional primes $p = 2$ and $p = 3$ first: $p = 3$ is the unique solution precisely because it escapes $p^2 \\equiv 1 \\pmod{12}$. Also verify $p^2 + 11 > 12$ before invoking strict divisibility monotonicity ($d \\mid N$ and $d < N \\implies \\tau(N) > \\tau(d)$).',
+      'Do not jump straight to $p \\equiv \\pm 1 \\pmod{6}$ without testing the exceptional primes $p = 2$ and $p = 3$ first. In fact, $p = 3$ is the unique solution precisely because it escapes $p^2 \\equiv 1 \\pmod{12}$.\n\nAlso verify $p^2 + 11 > 12$ before invoking strict divisibility monotonicity: $d \\mid N$ and $d < N$ imply $\\tau(N) > \\tau(d)$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -689,7 +689,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '4. Bound each prime-power factor ≥ 1',
         math: ['p \\ge 2,\\; e \\ge 1 \\implies \\left(1 - \\frac{1}{p}\\right)(e + 1) \\ge \\left(1 - \\frac{1}{2}\\right)(1 + 1) = \\frac{1}{2} \\cdot 2 = 1'],
-        note: 'Every prime-power factor is at least $1$, so their product is at least $1$, proving $\\varphi(n)\\tau(n) \\ge n$ for all $n \\in \\mathbb{N}$ (equality holds iff $n = 1$ or $n = 2$).',
+        note: 'Every prime-power factor is at least $1$, so their product is at least $1$, proving $\\varphi(n)\\tau(n) \\ge n$ for all $n \\in \\mathbb{N}$. Equality holds if and only if $n = 1$ or $n = 2$.',
         tag: 'ineq-done',
         chips: [{ text: '$\\varphi(n)\\tau(n) \\ge n$', tone: 'violet', tag: 'ineq-done' }],
       },
@@ -697,7 +697,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Write multiplicative inequalities such as $\\varphi(n)\\tau(n) \\ge n$ or $\\sigma(n)/n < \\prod p/(p-1)$ as a product over $p^e \\parallel n$, reducing the inequality to bounding a single two-variable factor in $(p, e)$.',
     pitfall:
-      'In part (a), do not replace $\\varphi(p) = p - 1$ with $p$: $1 - \\varphi(p) = 1 - (p - 1) = 2 - p$ (not $1 - p$), which is why $F(n) = 0$ for every even $n$ and why $F(n)$ is negative whenever $n$ has an odd number of distinct odd prime factors (such as $F(3) = -1$). In part (b), verify $n = 1$ directly since its prime-power product is empty.',
+      'In part (a), do not replace $\\varphi(p) = p - 1$ with $p$. Since $1 - \\varphi(p) = 1 - (p - 1) = 2 - p$ rather than $1 - p$, we get $F(n) = 0$ for every even $n$, and $F(n)$ is negative whenever $n$ has an odd number of distinct odd prime factors, such as $F(3) = -1$.\n\nIn part (b), check $n = 1$ directly because its prime-power product is empty.',
     relations: [
       { kind: 'requires', target: '6/def-6.13' },
       { kind: 'requires', target: '6/thm-6.2' },

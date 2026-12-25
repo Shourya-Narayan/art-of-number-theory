@@ -271,7 +271,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/thm-9.9': {
     whyItWorks:
-      'By CRT, a modulus $n = uv$ with coprime $u, v \\ge 3$ has even totients $\\varphi(u), \\varphi(v)$, so $\\operatorname{lcm}(\\varphi(u), \\varphi(v)) \\le \\varphi(n)/2 < \\varphi(n)$ caps every unit’s order below $\\varphi(n)$. For $2^k$ ($k \\ge 3$), every odd unit already satisfies $a^{2^{k-2}} \\equiv 1 \\pmod{2^k}$, leaving only $\\{1, 2, 4, p^k, 2p^k\\}$.',
+      'By CRT, a modulus $n = uv$ with coprime $u, v \\ge 3$ has even totients $\\varphi(u)$ and $\\varphi(v)$. Thus $\\operatorname{lcm}(\\varphi(u), \\varphi(v)) \\le \\varphi(n)/2 < \\varphi(n)$, capping every unit’s order below $\\varphi(n)$.\n\nFor $2^k$ with $k \\ge 3$, every odd unit already satisfies $a^{2^{k-2}} \\equiv 1 \\pmod{2^k}$, leaving only $\\{1, 2, 4, p^k, 2p^k\\}$ as cyclic moduli.',
     toyExample: {
       title: 'Testing Primitive Root Existence Across 8, 9, 10, 12, 14, 15',
       setup: 'Check each modulus against Gauss’s classification $\\{1, 2, 4, p^k, 2p^k\\}$:',
@@ -287,7 +287,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/def-9.10': {
     whyItWorks:
-      'Choosing a primitive root $g$ modulo $n \\in \\{2, 4, p^k, 2p^k\\}$ turns $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ into addition modulo $\\varphi(n)$, converting multiplication into index addition and power congruences $x^k \\equiv a \\pmod{n}$ into linear congruences $k\\operatorname{ind}_g(x) \\equiv \\operatorname{ind}_g(a) \\pmod{\\varphi(n)}$.',
+      'Choosing a primitive root $g$ modulo $n \\in \\{2, 4, p^k, 2p^k\\}$ turns the multiplicative group $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ into addition modulo $\\varphi(n)$.\n\nMultiplication becomes index addition, and power congruences $x^k \\equiv a \\pmod{n}$ become linear congruences $k\\operatorname{ind}_g(x) \\equiv \\operatorname{ind}_g(a) \\pmod{\\varphi(n)}$.',
     toyExample: {
       title: 'Count Solutions of x⁴ ≡ 3 (mod 13) Using Index Table',
       setup: 'Since $\\varphi(13) = 12$ and $g = 2$ gives $2^4 \\equiv 3 \\pmod{13}$, we have $\\operatorname{ind}_2(3) = 4$:',
@@ -382,7 +382,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/thm-9.21': {
     whyItWorks:
-      'CRT splits $x^2 \\equiv a \\pmod{n}$ across prime powers: for every odd prime power $p^k$, the derivative $2x \\not\\equiv 0 \\pmod{p}$ is invertible so each of the $2$ mod-$p$ roots lifts uniquely by Hensel’s Lemma, whereas $2^e$ ($e \\ge 3$) requires $a \\equiv 1 \\pmod{8}$ and allows half-period shifts $\\pm x + 2^{e-1}$ that double the root count to $4$.',
+      'CRT splits $x^2 \\equiv a \\pmod{n}$ across prime powers. For every odd prime power $p^k$, the derivative $2x \\not\\equiv 0 \\pmod{p}$ is invertible, so each of the $2$ mod-$p$ roots lifts uniquely by Hensel’s Lemma.\n\nBy contrast, $2^e$ with $e \\ge 3$ requires $a \\equiv 1 \\pmod{8}$ and allows half-period shifts $\\pm x + 2^{e-1}$, doubling the number of solutions modulo $2^e$ to $4$.',
     toyExample: {
       title: 'Count All Solutions of x² ≡ 1 (mod 120) via Prime-Power Decomposition',
       setup: 'Factor $120 = 2^3 \\cdot 3 \\cdot 5$ ($e = 3 \\implies \\delta = 2$, $r = 2$) and test $a = 1$ locally:',
@@ -420,7 +420,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/thm-9.23': {
     whyItWorks:
-      'Every quadratic curve $y^2 \\equiv f(x) \\pmod{p}$ contributes $1 + \\left(\\frac{f(x)}{p}\\right)$ points for each $x \\in \\mathbb{F}_p$. Rewriting $y^2 - x^2 \\equiv c$ as $uv \\equiv c$ counts $p - 1$ points directly, fixing $\\sum \\left(\\frac{x^2 + c}{p}\\right) = -1$ and giving $p - (-1)^{(p-1)/2}$ points on the circle $x^2 + y^2 \\equiv a$.',
+      'Every quadratic curve $y^2 \\equiv f(x) \\pmod{p}$ contributes $1 + \\left(\\frac{f(x)}{p}\\right)$ points for each $x \\in \\mathbb{F}_p$.\n\nRewriting $y^2 - x^2 \\equiv c$ as $uv \\equiv c$ counts $p - 1$ points directly, fixing $\\sum \\left(\\frac{x^2 + c}{p}\\right) = -1$ and yielding $p - (-1)^{(p-1)/2}$ points on the circle $x^2 + y^2 \\equiv a$.',
     toyExample: {
       title: 'Count All Points on x² + y² ≡ 1 Over 𝔽₅ vs. 𝔽₇',
       setup: 'Apply $N = p - (-1)^{(p-1)/2}$ to $p = 5 \\equiv 1 \\pmod{4}$ and $p = 7 \\equiv 3 \\pmod{4}$:',
@@ -439,7 +439,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/thm-9.24': {
     whyItWorks:
-      'Quadratic Reciprocity translates prescribed symbols $\\left(\\frac{q_i}{p}\\right) = \\varepsilon_i$ into congruences on $p$ modulo $8$ and each odd $q_i$. CRT merges them into one coprime arithmetic progression, and Dirichlet’s Theorem supplies infinitely many primes $p$ isolating any single $\\sqrt{q_1}$ as a non-square in $\\mathbb{F}_p$.',
+      'Quadratic Reciprocity translates prescribed Legendre symbols $\\left(\\frac{q_i}{p}\\right) = \\varepsilon_i$ into congruences on $p$ modulo $8$ and each odd prime $q_i$.\n\nCRT merges these congruences into a single coprime arithmetic progression, and Dirichlet’s Theorem supplies infinitely many primes $p$ isolating any chosen $\\sqrt{q_1}$ as a non-square in $\\mathbb{F}_p$.',
     toyExample: {
       title: 'Verify Both Prescribed-QR Primes and Fibonacci Entry mod 11 & 13',
       setup: 'Check $\\left(\\frac{2}{p}\\right) = -1, \\left(\\frac{3}{p}\\right) = +1$ (via $p \\equiv 5 \\pmod{8}, p \\equiv 1 \\pmod{3} \\implies p \\equiv 13 \\pmod{24}$) and $p \\mid F_{p - (5/p)}$:',

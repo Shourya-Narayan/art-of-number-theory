@@ -24,7 +24,7 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '8/bridge-8.1': {
     whyItWorks:
-      'Each base-$p$ carry trades $p$ units in column $i$ for $1$ unit in column $i + 1$, lowering the digit sum by $p - 1$ per carry (linking Legendre’s formula directly to Kummer’s theorem). At $p = 2$, the exponent $p - 1 = 1$ no longer forces $p^2 \\mid d^{p-1}$ in the quotient $(x^p - y^p)/(x - y)$ (equivalently, $v_2(d^2) = 2$ ties $v_2(2yd) = 2$ when $v_2(d) = 1$), so $x + y$ contributes extra factors of $2$ whenever $x \\equiv -y \\pmod{4}$.',
+      'Each base-$p$ carry trades $p$ units in column $i$ for $1$ unit in column $i + 1$, lowering the digit sum by $p - 1$ per carry and linking Legendre’s formula directly to Kummer’s theorem.\n\nAt $p = 2$, the exponent $p - 1 = 1$ no longer forces $p^2 \\mid d^{p-1}$ in $(x^p - y^p)/(x - y)$: when $v_2(d) = 1$, $v_2(d^2) = 2$ ties $v_2(2yd) = 2$, so $x + y$ adds extra factors of $2$ whenever $x \\equiv -y \\pmod{4}$.',
     toyExample: {
       title: 'Two Side-by-Side Checks: Base-3 Carries in C(11, 5) & the p = 2 LTE Jump',
       setup: 'Add $5 = (12)_3$ and $6 = (20)_3$ in base $3$, and compare $v_2(3^2 - 1^2)$ with odd-prime LTE:',

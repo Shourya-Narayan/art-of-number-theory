@@ -166,7 +166,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.5': {
     whyItWorks:
-      'Writing $a_{i+1} - a_i = P(a_i) - P(a_{i-1})$ places consecutive step differences into a cyclic divisibility chain, forcing all step sizes $|a_{i+1} - a_i|$ to equal a single positive integer $d$. Since nonzero steps of equal magnitude summing to $0$ must contain an adjacent pair $+d, -d$, any cycle of length at least $3$ repeats a vertex.',
+      'Writing $a_{i+1} - a_i = P(a_i) - P(a_{i-1})$ places consecutive differences into a cyclic divisibility chain, forcing all step sizes $|a_{i+1} - a_i|$ to equal a single positive integer $d$.\n\nBecause nonzero steps of equal size summing to $0$ must include an adjacent pair $+d$ and $-d$, any cycle of length at least $3$ backtracks and repeats a vertex.',
     toyExample: {
       title: 'Length-2 Cycle vs. Impossible Length-4 Cycle',
       setup: 'Compare $P(X) = 3 - X$ on $(1, 2)$ against a hypothetical $4$-cycle of distinct integers (odd $k$ such as $k = 3$ already fail by parity since $\\sum_{i=1}^3 \\varepsilon_i \\neq 0$):',
@@ -238,7 +238,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.8': {
     whyItWorks:
-      'By Fermat’s Little Theorem, every element of $\\mathbb{F}_p$ is a root of $X^p - X$, so $X^p - X$ and $\\prod_{a=0}^{p-1}(X - a)$ are monic degree-$p$ polynomials whose difference has degree at most $p - 1$ with $p$ roots, hence $0$. Two polynomials agreeing as functions on $\\mathbb{F}_p$ therefore differ by a multiple of $X^p - X$.',
+      'By Fermat’s Little Theorem, every element of $\\mathbb{F}_p$ is a root of $X^p - X$. Both $X^p - X$ and $\\prod_{a=0}^{p-1}(X - a)$ are monic of degree $p$, so their difference has degree at most $p - 1$ yet $p$ roots, forcing it to vanish.\n\nConsequently, any two polynomials that agree pointwise on $\\mathbb{F}_p$ differ by a multiple of $X^p - X$.',
     toyExample: {
       title: 'Comparing Coefficients of X³ − X mod 3',
       setup: 'Expand $\\prod_{a=0}^{2}(X - a)$ modulo $3$ to recover Wilson’s Theorem:',
@@ -288,7 +288,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.10': {
     whyItWorks:
-      'Each Lagrange basis polynomial $L_i(X) = \\prod_{j \\neq i} \\frac{X - x_j}{x_i - x_j}$ acts as a Kronecker delta on the nodes: $L_i(x_i) = 1$ and $L_i(x_j) = 0$ for $j \\neq i$. Taking the weighted sum $\\sum y_i L_i(X)$ matches every target value simultaneously, while the root-count bound $\\#\\text{roots} \\le d$ ensures uniqueness.',
+      'Each Lagrange basis polynomial $L_i(X) = \\prod_{j \\neq i} \\frac{X - x_j}{x_i - x_j}$ behaves like a Kronecker delta on the nodes, taking value $1$ at $x_i$ and $0$ at every $x_j$ with $j \\neq i$.\n\nThe weighted sum $\\sum y_i L_i(X)$ therefore hits every target value at once, and the degree bound on roots ensures that no second polynomial of degree at most $d$ can agree on all $d + 1$ points.',
     toyExample: {
       title: 'Interpolating a Quadratic from Three Points',
       setup: 'Reconstruct the unique degree-$\\le 2$ polynomial with $P(0)=1$, $P(1)=3$, and $P(2)=9$:',
@@ -312,7 +312,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.12': {
     whyItWorks:
-      'Substituting $X = a_0 k t$ when $a_0 = P(0) \\neq 0$ and dividing out $a_0$ produces $Q(t) = 1 + kt \\cdot (\\text{integer})$. Choosing $t$ large forces $|Q(t)| > 1$, so $Q(t)$ has a prime divisor $p$, while $Q(t) \\equiv 1 \\pmod{k}$ guarantees $p \\nmid k$, producing a prime outside any finite set $S$ (taking $k = \\prod_{q \\in S} q$).',
+      'When $a_0 = P(0) \\neq 0$, substituting $X = a_0 k t$ and dividing out $a_0$ yields $Q(t) = 1 + kt \\cdot (\\text{integer})$.\n\nTaking $k = \\prod_{q \\in S} q$ for any finite set of primes $S$ and choosing $t$ large gives $|Q(t)| > 1$ with $Q(t) \\equiv 1 \\pmod{k}$, so every prime divisor of $Q(t)$ lies outside $S$.',
     toyExample: {
       title: 'Forcing a Prime Outside S = {2, 3, 5}',
       setup: 'Apply Schur’s construction to $P(X) = X^2 + 6$ with $k = 2 \\cdot 3 \\cdot 5 = 30$:',
@@ -360,7 +360,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/lem-10.14': {
     whyItWorks:
-      'If a prime $p$ divided every coefficient of $AB$ for two primitive polynomials $A, B \\in \\mathbb{Z}[X]$, reducing modulo $p$ would give $\\overline{A}\\,\\overline{B} = 0$ in the integral domain $\\mathbb{F}_p[X]$ with $\\overline{A} \\neq 0$ and $\\overline{B} \\neq 0$, a contradiction. Clearing denominators then transfers any $\\mathbb{Q}[X]$ factorization into $\\mathbb{Z}[X]$.',
+      'If a prime $p$ divided every coefficient of $AB$ for primitive $A, B \\in \\mathbb{Z}[X]$, reducing modulo $p$ would give $\\overline{A}\\,\\overline{B} = 0$ in the integral domain $\\mathbb{F}_p[X]$ with $\\overline{A}, \\overline{B} \\neq 0$, a contradiction.\n\nThus products of primitive polynomials stay primitive, and clearing denominators transfers any nontrivial factorization in $\\mathbb{Q}[X]$ directly into $\\mathbb{Z}[X]$.',
     toyExample: {
       title: 'Why Reduction Mod p Preserves Primitivity',
       setup: 'Multiply primitive polynomials $A(X) = 2X + 1$ and $B(X) = X + 2$, then reduce modulo $2$:',
@@ -432,7 +432,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.18': {
     whyItWorks:
-      'Dividing $P(X)$ by $m_\\alpha(X)$ gives $P = Q m_\\alpha + R$ with $\\deg R < \\deg m_\\alpha$, and evaluating at $\\alpha$ yields $R(\\alpha) = 0$; minimality of $\\deg m_\\alpha$ forces $R \\equiv 0$. Irreducibility follows for the same reason: a proper factorization $m_\\alpha = AB$ would force $A(\\alpha) = 0$ or $B(\\alpha) = 0$ at smaller degree.',
+      'Dividing $P(X)$ by $m_\\alpha(X)$ gives $P = Q m_\\alpha + R$ with $\\deg R < \\deg m_\\alpha$. Evaluating at $\\alpha$ yields $R(\\alpha) = 0$, so minimality of $\\deg m_\\alpha$ forces $R \\equiv 0$.\n\nIrreducibility follows for the same reason: any proper factorization $m_\\alpha = AB$ would make $A(\\alpha) = 0$ or $B(\\alpha) = 0$ at a strictly smaller degree.',
     toyExample: {
       title: 'Reducing High Powers with the Minimal Polynomial',
       setup: 'Use $m_\\phi(X) = X^2 - X - 1$ for $\\phi = \\frac{1 + \\sqrt{5}}{2}$ to factor $P(X) = X^4 - 3X^2 + 1$:',
@@ -456,7 +456,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.19': {
     whyItWorks:
-      'Gauss’s Lemma forces any monic factor of a monic integer polynomial to stay in $\\mathbb{Z}[X]$, proving $m_\\alpha \\in \\mathbb{Z}[X]$ for $\\alpha \\in \\overline{\\mathbb{Z}}$. For ring closure, multiplication by $\\alpha \\pm \\beta$ or $\\alpha\\beta$ on the finite spanning set $\\{\\alpha^i \\beta^j\\}$ defines an integer matrix whose characteristic polynomial is monic in $\\mathbb{Z}[X]$.',
+      'Gauss’s Lemma forces any monic factor of a monic integer polynomial to stay in $\\mathbb{Z}[X]$, which proves $m_\\alpha \\in \\mathbb{Z}[X]$ for every algebraic integer $\\alpha \\in \\overline{\\mathbb{Z}}$.\n\nFor ring closure, multiplication by $\\alpha \\pm \\beta$ or $\\alpha\\beta$ on the finite spanning set $\\{\\alpha^i \\beta^j\\}$ defines an integer matrix whose characteristic polynomial is monic in $\\mathbb{Z}[X]$.',
     toyExample: {
       title: 'Ring Closure for Algebraic Integers',
       setup: 'Test $\\alpha = \\frac{1+\\sqrt{5}}{2}$ and $\\beta = \\sqrt{2}$ inside $\\overline{\\mathbb{Z}}$:',
@@ -528,7 +528,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.23': {
     whyItWorks:
-      'Running Euclid’s Algorithm in $\\mathbb{Q}[X]$ lowers the degree strictly at each step until the monic GCD $D = AF + BG$ emerges. When $F, G \\in \\mathbb{Z}[X]$ have no common complex root ($D = 1$), clearing rational denominators by $C \\in \\mathbb{Z}_{>0}$ turns $A_0 F + B_0 G = C$ into a fixed integer multiple of every $\\gcd(F(n), G(n))$.',
+      'Running Euclid’s Algorithm in $\\mathbb{Q}[X]$ lowers the degree strictly at each step until the monic polynomial GCD $D = AF + BG$ emerges.\n\nWhen $F, G \\in \\mathbb{Z}[X]$ share no complex root, we get $D = 1$. Clearing rational denominators by a positive integer $C$ gives $A_0 F + B_0 G = C$, forcing $\\gcd(F(n), G(n)) \\mid C$ for all $n \\in \\mathbb{Z}$.',
     toyExample: {
       title: 'Uniform Integer GCD Bound for n² + 1 and n³ + 2',
       setup: 'Eliminate $X$ from $F(X) = X^2 + 1$ and $G(X) = X^3 + 2$ using Euclidean division in $\\mathbb{Z}[X]$:',
@@ -554,7 +554,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.24': {
     whyItWorks:
-      'In $\\mathbb{F}_p[X]$, $X^p - X$ is the squarefree product of all $p$ linear factors $(X - a)$, so a polynomial has $\\deg f$ distinct roots in $\\mathbb{F}_p$ precisely when $f \\mid (X^p - X)$. Meanwhile, Fermat’s Little Theorem turns $1 - (X - a)^{p-1}$ into exact point indicators, and reducing exponents mod $p$ compresses $\\sum X^{a_i}$ modulo $\\Phi_p(X)$ to degree $\\le p - 1$.',
+      'In $\\mathbb{F}_p[X]$, $X^p - X$ is the square-free product of all $p$ linear factors $(X - a)$, so a polynomial $f$ has $\\deg f$ distinct roots in $\\mathbb{F}_p$ precisely when $f \\mid (X^p - X)$.\n\nMeanwhile, Fermat’s Little Theorem turns $1 - (X - a)^{p-1}$ into point indicators on $\\mathbb{F}_p$, and reducing exponents modulo $p$ compresses $\\sum X^{a_i}$ modulo $\\Phi_p(X)$ to degree at most $p - 1$.',
     toyExample: {
       title: 'Indicator Basis & Residue-Exponent Check for p = 3',
       setup: 'Build the indicator at $a = 1$ in $\\mathbb{F}_3[X]$ and test $\\Phi_3(X) = X^2 + X + 1$ on $X^7 + X^5 + X^3$:',
@@ -580,7 +580,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.25': {
     whyItWorks:
-      'Every elementary symmetric polynomial in the $k$-th powers $\\alpha_1^k, \\dots, \\alpha_d^k$ of an algebraic integer’s conjugates stays in $\\mathbb{Z}$, while $|\\alpha_i| \\le 1$ confines all coefficients of $P_k(X) = \\prod(X - \\alpha_i^k)$ to $[-\\binom{d}{j}, \\binom{d}{j}]$. Only finitely many polynomials can arise, forcing $\\alpha^m = \\alpha^n$ and hence $\\alpha^{m-n} = 1$.',
+      'Every elementary symmetric polynomial in $\\alpha_1^k, \\dots, \\alpha_d^k$ stays in $\\mathbb{Z}$, while $|\\alpha_i| \\le 1$ confines the coefficients of $P_k(X) = \\prod(X - \\alpha_i^k)$ to $[-\\binom{d}{j}, \\binom{d}{j}]$.\n\nBecause only finitely many integer polynomials can occur across all $k \\ge 1$, two powers must collide with $\\alpha^m = \\alpha^n$ ($m > n$), forcing $\\alpha^{m-n} = 1$.',
     toyExample: {
       title: 'Root of Unity vs. Unit-Disk Non-Example',
       setup: 'Contrast $\\alpha = \\frac{1 + i\\sqrt{3}}{2}$ (root of $X^2 - X + 1$) against $\\beta = \\sqrt{2} - 1$ (root of $X^2 + 2X - 1$):',

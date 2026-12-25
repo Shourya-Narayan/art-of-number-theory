@@ -90,7 +90,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'T = \\mathbb{Z}_{\\ge n_0} \\setminus S \\neq \\varnothing \\implies T - n_0 \\subseteq \\mathbb{Z}_{\\ge 0} \\implies m = \\min T > n_0',
           '\\{n_0, \\dots, m-1\\} \\subseteq S \\implies m = (m-1)+1 \\in S\\;\\text{ (contradiction)}',
         ],
-        note: 'Shifting the failure set $T = \\mathbb{Z}_{\\ge n_0} \\setminus S$ by $-n_0$ places it in $\\mathbb{Z}_{\\ge 0}$, so Def 1.1 yields $m = \\min T$. Since $n_0 \\in S$, we have $m > n_0$; by minimality of $m$, every $k \\in \\{n_0, \\dots, m - 1\\}$ lies outside $T$ and hence in $S$ (in particular $m - 1 \\in S$), so either induction hypothesis forces $m \\in S$, a contradiction.',
+        note: 'Shifting the failure set $T = \\mathbb{Z}_{\\ge n_0} \\setminus S$ by $-n_0$ places it in $\\mathbb{Z}_{\\ge 0}$, so Def 1.1 guarantees a least element $m = \\min T$. Since $n_0 \\in S$, we must have $m > n_0$.\n\nBy minimality of $m$, every integer $k \\in \\{n_0, \\dots, m - 1\\}$ lies outside $T$ and hence belongs to $S$, including $m - 1$. Either induction hypothesis then forces $m \\in S$, contradicting $m \\in T$.',
         isKeyManipulation: true,
         tag: 'min-crim',
         chips: [{ text: '$m = \\min(\\mathbb{Z}_{\\ge n_0}\\setminus S)$', tone: 'gold', tag: 'min-crim' }],
@@ -101,7 +101,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           '\\text{WOP} \\implies \\text{First Induction} \\implies \\text{Strong Induction} \\implies \\text{WOP}',
           'U \\subseteq \\mathbb{Z}_{\\ge 0} \\text{ has no } \\min \\implies 0 \\notin U \\;\\text{ and }\\; (\\{0,\\dots,k\\}\\cap U = \\varnothing \\Rightarrow k+1 \\notin U) \\implies U = \\varnothing',
         ],
-        note: 'First induction implies strong induction by applying it to $A = \\{k \\ge n_0 : \\{n_0, \\dots, k\\} \\subseteq S\\}$. Conversely, if $U \\subseteq \\mathbb{Z}_{\\ge 0}$ has no least element, then $0 \\notin U$ (otherwise $0 = \\min U$), and whenever $\\{0, \\dots, k\\} \\cap U = \\varnothing$ we must have $k + 1 \\notin U$ (otherwise $k + 1 = \\min U$); strong induction on $\\mathbb{Z}_{\\ge 0} \\setminus U$ therefore gives $U = \\varnothing$.',
+        note: 'First induction implies strong induction when applied to the strengthened set $A = \\{k \\ge n_0 : \\{n_0, \\dots, k\\} \\subseteq S\\}$. Conversely, suppose $U \\subseteq \\mathbb{Z}_{\\ge 0}$ has no least element. Then $0 \\notin U$, because $0$ would otherwise be $\\min U$.\n\nLikewise, whenever $\\{0, \\dots, k\\} \\cap U = \\varnothing$, we must have $k + 1 \\notin U$ or else $k + 1 = \\min U$. Strong induction on $\\mathbb{Z}_{\\ge 0} \\setminus U$ therefore shows every $n \\ge 0$ lies outside $U$, forcing $U = \\varnothing$.',
         tag: 'equiv',
         chips: [{ text: 'WOP ⇔ Induction', tone: 'green', tag: 'equiv' }],
       },
@@ -155,7 +155,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'bq_1 + r_1 = bq_2 + r_2 \\implies |b|\\cdot|q_1 - q_2| = |r_2 - r_1| < |b| \\implies q_1 = q_2,\\; r_1 = r_2',
           'b > 0:\\quad 0 \\le a - bq < b \\iff q \\le \\frac{a}{b} < q + 1 \\iff q = \\left\\lfloor \\frac{a}{b} \\right\\rfloor,\\; r = a - b\\left\\lfloor \\frac{a}{b} \\right\\rfloor',
         ],
-        note: 'If $bq_1 + r_1 = bq_2 + r_2$ with $0 \\le r_1, r_2 < |b|$, then $|r_2 - r_1| < |b|$ gives $|b|\\cdot|q_1 - q_2| = |r_2 - r_1| < |b|$, so $|q_1 - q_2| < 1$; since $q_1 - q_2 \\in \\mathbb{Z}$, we get $q_1 = q_2$ and $r_1 = r_2$. When $b > 0$, dividing $0 \\le a - bq < b$ by $b$ yields $q \\le a/b < q + 1$, uniquely characterizing $q = \\lfloor a/b \\rfloor$ and $r = a - b\\lfloor a/b \\rfloor$.',
+        note: 'If $bq_1 + r_1 = bq_2 + r_2$ with $0 \\le r_1, r_2 < |b|$, then $|b|\\cdot|q_1 - q_2| = |r_2 - r_1| < |b|$, forcing $|q_1 - q_2| < 1$. Because $q_1 - q_2$ is an integer, we obtain $q_1 = q_2$ and hence $r_1 = r_2$.\n\nWhen $b > 0$, dividing $0 \\le a - bq < b$ by $b$ yields $q \\le a/b < q + 1$. This uniquely characterizes $q = \\lfloor a/b \\rfloor$ and $r = a - b\\lfloor a/b \\rfloor$.',
         tag: 'unique',
         chips: [
           { text: '$|b||q_1-q_2| < |b|$', tone: 'green', tag: 'unique' },
@@ -166,7 +166,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Because the remainder is always constrained to $0 \\le r < |b|$ even when $a < 0$ or $b < 0$, the Division Algorithm partitions $\\mathbb{Z}$ canonically into $|b|$ residue classes.',
     pitfall:
-      'Be careful with negative dividends and negative divisors: $-23 = 5(-5) + 2$ rather than $5(-4) - 3$, and $-23 = (-7)(4) + 5$ since the remainder must lie in $[0, |-7| - 1] = [0, 6]$. Note also that $q = \\lfloor a/b \\rfloor$ holds only for $b > 0$: for $(-23, -7)$, $\\lfloor (-23)/(-7) \\rfloor = 3$, whereas the true quotient is $q = 4 = \\lceil a/b \\rceil$.',
+      'Be careful with negative dividends and negative divisors: $-23 = 5(-5) + 2$ rather than $5(-4) - 3$, and $-23 = (-7)(4) + 5$ because the remainder must lie in $[0, |-7| - 1] = [0, 6]$.\n\nNote also that $q = \\lfloor a/b \\rfloor$ holds only when $b > 0$. For $(-23, -7)$, we get $\\lfloor (-23)/(-7) \\rfloor = 3$, whereas the true quotient is $q = 4 = \\lceil a/b \\rceil$.',
     relations: [{ kind: 'requires', target: '1/def-1.1' }],
   },
   {
@@ -237,7 +237,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'b = ar,\\; a = bs \\implies a = ars \\implies rs = 1 \\implies r,s \\in \\{\\pm 1\\} \\implies a = \\pm b',
           'b = ar,\\; c = bs \\implies c = a(rs) \\implies a \\mid c',
         ],
-        note: 'Writing $a = a \\cdot 1$ gives (a); $ac = 1$ in $\\mathbb{Z}$ forces $a = c = \\pm 1$ for (b); $b = ar$ and $d = cs$ give $bd = (ac)(rs)$ for (c); and $b = ar, c = bs$ yield $c = a(rs)$ for (d). For (e), $b = ar$ and $a = bs$ give $a(1 - rs) = 0$; since $a \\neq 0$, we get $rs = 1$, hence $r, s \\in \\{\\pm 1\\}$ and $a = \\pm b$ (while $a = \\pm b$ clearly divides both ways).',
+        note: 'Writing $a = a \\cdot 1$ gives reflexivity, while $ac = 1$ in $\\mathbb{Z}$ forces $a = c = \\pm 1$ for the unit law. For products and transitivity, $b = ar$ and $d = cs$ yield $bd = (ac)(rs)$, and $b = ar, c = bs$ give $c = a(rs)$.\n\nFor mutual divisibility in part (e), $b = ar$ and $a = bs$ combine into $a(1 - rs) = 0$. Since $a \\neq 0$, we obtain $rs = 1$, so $r, s \\in \\{\\pm 1\\}$ and $a = \\pm b$. Conversely, $a = \\pm b$ divides in both directions.',
         tag: 'div-laws',
         chips: [{ text: '$a\\mid b,\\, b\\mid a \\iff a = \\pm b$', tone: 'blue', tag: 'div-laws' }],
       },
@@ -363,7 +363,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'c \\mid a,\\; c \\mid b \\implies c \\mid (ax + by) = d \\implies c \\le d',
           'd \\mid a, b \\implies d \\mid (au + bv); \\qquad kd = a(kx) + b(ky) \\implies \\{au + bv : u,v \\in \\mathbb{Z}\\} = d\\mathbb{Z}',
         ],
-        note: 'If $c \\mid a$ and $c \\mid b$, then linearity (Thm 1.5g) gives $c \\mid (ax + by) = d$, so $c \\le |c| \\le d$ by Thm 1.5(f) (since $d > 0$) and therefore $d = \\gcd(a, b)$, proving both (a) and (b). Moreover, $d \\mid a, b$ implies every $au + bv$ lies in $d\\mathbb{Z}$, while $kd = a(kx) + b(ky)$ realizes every multiple of $d$, proving (c).',
+        note: 'If $c \\mid a$ and $c \\mid b$, then linearity from Thm 1.5g gives $c \\mid (ax + by) = d$. Since $d > 0$, the size bound in Thm 1.5f yields $c \\le |c| \\le d$, so $d = \\gcd(a, b)$. This proves the first two claims.\n\nMoreover, because $d$ divides both $a$ and $b$, every integer combination $au + bv$ lies in $d\\mathbb{Z}$. Conversely, $kd = a(kx) + b(ky)$ realizes every multiple of $d$, proving part (c).',
         tag: 'bez-ideal',
         chips: [
           { text: '$c \\mid a,b \\Rightarrow c \\mid d$', tone: 'violet', tag: 'bez-ideal' },
@@ -442,7 +442,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'ax + by = 1 \\implies \\forall c\\mid a,b:\\; c \\mid 1 \\implies \\gcd(a,b) = 1',
           'ax + by = d \\implies \\left(\\frac{a}{d}\\right)x + \\left(\\frac{b}{d}\\right)y = 1 \\implies \\gcd\\!\\left(\\frac{a}{d}, \\frac{b}{d}\\right) = 1',
         ],
-        note: 'For (a), $\\gcd(a, b) = 1$ yields $ax + by = 1$ by Thm 1.7(a); conversely, if $ax + by = 1$, then any common divisor $c$ divides $1$, giving $c \\le |c| \\le 1$ and $\\gcd(a, b) = 1$. For (b), dividing $ax + by = d$ by $d$ yields $(a/d)x + (b/d)y = 1$, justifying the standard coprime substitution $a = du, b = dv$ with $\\gcd(u, v) = 1$.',
+        note: 'For part (a), $\\gcd(a, b) = 1$ yields $ax + by = 1$ by Thm 1.7a. Conversely, if $ax + by = 1$, then any common divisor $c$ of $a$ and $b$ must divide $1$, forcing $c \\le |c| \\le 1$ and $\\gcd(a, b) = 1$.\n\nFor part (b), dividing $ax + by = d$ by $d$ produces $(a/d)x + (b/d)y = 1$. This justifies the standard coprime substitution $a = du, b = dv$ with $\\gcd(u, v) = 1$.',
         isKeyManipulation: true,
         tag: 'norm-coprime',
         chips: [{ text: '$a=du,\\, b=dv,\\, \\gcd(u,v)=1$', tone: 'blue', tag: 'norm-coprime' }],
@@ -467,7 +467,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'c = ar,\\; b \\mid ar,\\; \\gcd(a,b)=1 \\xrightarrow{\\text{Euclid}} b \\mid r \\implies r = bs \\implies c = abs',
           'c \\mid a,\\; c \\mid b \\implies c \\mid (ax + by) = d; \\qquad \\text{converse: } d > 0,\\; c \\mid d \\implies c \\le |c| \\le d',
         ],
-        note: 'For (c), write $c = ar$; then $b \\mid ar$ with $\\gcd(a, b) = 1$ implies $b \\mid r$ by Euclid’s Lemma (d), so $ab \\mid c$. For (e), if $d = \\gcd(a, b)$, then $d = ax + by$ by Thm 1.7(a) forces $c \\mid d$ for every common divisor $c$; conversely, if $d > 0$ satisfies $d \\mid a, b$ and $c \\mid d$ for all common divisors $c$, then Thm 1.5(f) gives $c \\le |c| \\le d$, so $d = \\gcd(a, b)$.',
+        note: 'For part (c), write $c = ar$. Then $b \\mid ar$ with $\\gcd(a, b) = 1$ implies $b \\mid r$ by Euclid’s Lemma, giving $ab \\mid c$.\n\nFor part (e), if $d = \\gcd(a, b)$, then writing $d = ax + by$ via Thm 1.7a forces $c \\mid d$ for every common divisor $c$. Conversely, if $d > 0$ satisfies $d \\mid a, b$ and $c \\mid d$ for every common divisor $c$, then Thm 1.5f gives $c \\le |c| \\le d$, so $d = \\gcd(a, b)$.',
         tag: 'prod-div',
         chips: [{ text: '$a\\mid c, b\\mid c, \\gcd=1 \\Rightarrow ab\\mid c$', tone: 'violet', tag: 'prod-div' }],
       },
@@ -514,7 +514,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Equal sets imply equal maxima',
         math: ['\\operatorname{CD}(a,b) = \\operatorname{CD}(b,r) \\implies \\gcd(a, b) = \\gcd(b, r)'],
-        note: 'Notice $b = r = 0$ would force $a = qb + r = 0$, so $b$ and $r$ are not both zero and $\\gcd(b, r)$ is well-defined. Since $(a, b)$ and $(b, r)$ share the exact same common divisors, their greatest elements coincide. Because $k$ in $a - kb$ may be any integer (not merely the Division Algorithm quotient), we may subtract any multiple of one argument from the other.',
+        note: 'Notice that $b = r = 0$ would force $a = qb + r = 0$, so $b$ and $r$ are not both zero and $\\gcd(b, r)$ is well-defined. Because $(a, b)$ and $(b, r)$ share the exact same common divisors, their greatest elements coincide.\n\nNotice also that $k$ in $a - kb$ may be any integer, not merely the Division Algorithm quotient. That lets us subtract any multiple of one argument from the other.',
         isKeyManipulation: true,
         tag: 'gcd-inv',
         chips: [{ text: '$\\gcd(a,b) = \\gcd(a - kb, b)$', tone: 'green', tag: 'gcd-inv' }],
@@ -658,7 +658,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
               'v_p(\\gcd(a, b)) = \\min(\\alpha_p, \\beta_p), \\qquad v_p(\\operatorname{lcm}(a, b)) = \\max(\\alpha_p, \\beta_p)',
               '\\min(\\kappa_p + \\alpha_p,\\; \\kappa_p + \\beta_p) = \\kappa_p + \\min(\\alpha_p, \\beta_p) \\implies \\gcd(ka, kb) = |k|\\gcd(a, b)',
             ],
-            note: 'A prime power $p^e$ divides both $a$ and $b$ iff $e \\le \\min(\\alpha_p, \\beta_p)$ and is a common multiple iff $e \\ge \\max(\\alpha_p, \\beta_p)$. Adding $\\kappa_p$ to both exponents shifts their minimum by $\\kappa_p$, proving the scaling law at every prime.',
+            note: 'A prime power $p^e$ divides both $a$ and $b$ if and only if $e \\le \\min(\\alpha_p, \\beta_p)$, and it is a common multiple if and only if $e \\ge \\max(\\alpha_p, \\beta_p)$. Adding $\\kappa_p$ to both exponents shifts their minimum by $\\kappa_p$, proving the scaling law at every prime.',
             isKeyManipulation: true,
             tag: 'lcm-alt-coord',
             chips: [{ text: '$\\gcd = \\min,\\; \\operatorname{lcm} = \\max$', tone: 'gold', tag: 'lcm-alt-coord' }],
@@ -714,7 +714,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'x = x_0 + Bt, \\qquad y = y_0 - At \\qquad (t \\in \\mathbb{Z})',
           'a(x_0 + Bt) + b(y_0 - At) = (ax_0 + by_0) + (aB - bA)t = c',
         ],
-        note: 'Set $A = a/d$ and $B = b/d$, so $\\gcd(A, B) = 1$ by Thm 1.8(b). If $b = 0$ (so $A = \\pm 1, B = 0$), then $x = x_0$ and $y = y_0 - At$ ranges over $\\mathbb{Z}$ (symmetrically for $a = 0$). When $a, b \\neq 0$, Euclid’s Lemma (Thm 1.8d) yields $B \\mid (x - x_0)$, giving $x = x_0 + Bt$ and $y = y_0 - At$, and direct substitution confirms $ax + by = c$.',
+        note: 'Set $A = a/d$ and $B = b/d$, so $\\gcd(A, B) = 1$ by Thm 1.8b. If $b = 0$, then $A = \\pm 1$ and $B = 0$, so $x = x_0$ while $y = y_0 - At$ ranges over all of $\\mathbb{Z}$, and the case $a = 0$ is symmetric.\n\nWhen $a, b \\neq 0$, Euclid’s Lemma (Thm 1.8d) forces $B \\mid (x - x_0)$. Writing $x = x_0 + Bt$ gives $y = y_0 - At$, and direct substitution confirms $ax + by = c$.',
         isKeyManipulation: true,
         tag: 'step',
         chips: [
@@ -741,7 +741,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'L = \\frac{y_0}{A} + \\frac{x_0}{B} = \\frac{Ax_0 + By_0}{AB} = \\frac{C}{AB}',
           'N_{\\ge 0}(a, b; c) \\in \\{\\lfloor L \\rfloor,\\; \\lfloor L \\rfloor + 1\\} \\quad (L = 43/15 \\approx 2.87 \\Rightarrow 3\\text{ solns})',
         ],
-        note: 'Since $Ax_0 + By_0 = C$, the interval width simplifies to $L = C/(AB)$, independent of the choice of $(x_0, y_0)$. For any closed interval $[\\alpha, \\beta]$ of length $L = \\beta - \\alpha \\ge 0$, writing $\\alpha = n + \\theta$ ($\\theta \\in [0, 1)$) shows the integer count $\\lfloor \\beta \\rfloor - \\lceil \\alpha \\rceil + 1$ always equals $\\lfloor L \\rfloor$ or $\\lfloor L \\rfloor + 1$.',
+        note: 'Since $Ax_0 + By_0 = C$, the interval width simplifies to $L = C/(AB)$, completely independent of the base solution $(x_0, y_0)$.\n\nFor any closed interval $[\\alpha, \\beta]$ of length $L = \\beta - \\alpha \\ge 0$, writing $\\alpha = n + \\theta$ with $\\theta \\in [0, 1)$ shows that the integer count $\\lfloor \\beta \\rfloor - \\lceil \\alpha \\rceil + 1$ is either $\\lfloor L \\rfloor$ or $\\lfloor L \\rfloor + 1$.',
         isKeyManipulation: true,
         tag: 'count',
         chips: [{ text: 'Length $= C/(AB)$', tone: 'violet', tag: 'count' }],
@@ -750,7 +750,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Integer solutions to $ax + by = c$ move along the line by the primitive step vector $(b/d, -a/d)$, and when $a, b > 0$ and $c \\ge 0$, the nonnegative solution count is always $\\lfloor C/(AB) \\rfloor$ or $\\lfloor C/(AB) \\rfloor + 1$.',
     pitfall:
-      'The interval-length count requires $c \\ge 0$ (when $a, b > 0$ and $c < 0$, there are $0$ nonnegative solutions even though $\\lfloor C/(AB) \\rfloor < 0$). Also never omit dividing the step vector by $d = \\gcd(a, b)$: on $6x + 9y = 15$ starting from $(1, 1)$, stepping by $(9, -6)$ instead of $(3, -2)$ misses valid solutions such as $(4, -1)$.',
+      'The interval-length count requires $c \\ge 0$. When $a, b > 0$ and $c < 0$, there are $0$ nonnegative solutions even though $\\lfloor C/(AB) \\rfloor < 0$.\n\nAlso remember to divide the step vector by $d = \\gcd(a, b)$: on $6x + 9y = 15$ starting from $(1, 1)$, stepping by $(9, -6)$ instead of $(3, -2)$ misses valid solutions such as $(4, -1)$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.7' },
       { kind: 'requires', target: '1/thm-1.10' },
@@ -774,7 +774,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     keyIdea:
       'Translate any integer solution of $ax + by = n$ into the unique solution with $0 \\le x \\le b - 1$; representability reduces to the sign of $y$, and $n \\mapsto g - n$ negates that sign inside the same strip.',
     whyItWorks:
-      'Every integer $n$ has a unique smallest nonnegative $x \\in [0, b - 1]$ satisfying $ax \\equiv n \\pmod{b}$, which maximizes the leftover $y = (n - ax)/b$. Thus $n$ is representable iff $y \\ge 0$, and reflecting $n$ to $g - n$ maps $x$ to $b - 1 - x$ while sending $y$ to $-1 - y$.',
+      'Every integer $n$ has a unique smallest nonnegative $x \\in [0, b - 1]$ satisfying $ax \\equiv n \\pmod{b}$, which maximizes the leftover $y = (n - ax)/b$. Thus $n$ is representable if and only if $y \\ge 0$, and reflecting $n$ to $g - n$ maps $x$ to $b - 1 - x$ while sending $y$ to $-1 - y$.',
     steps: [
       {
         label: '1. Choosing a canonical representative',
@@ -782,7 +782,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'x_0 = bq + r \\;\\;(0 \\le r \\le b - 1) \\implies n = a(bq + r) + by_0 = ar + b(y_0 + aq)',
           '(x, y) := (r,\\; y_0 + aq) \\implies \\text{all solutions are } (x + bt,\\; y - at),\\; t \\in \\mathbb{Z}',
         ],
-        note: 'Since $\\gcd(a, b) = 1$, Thm 1.12 gives an integer solution $(x_0, y_0)$ to $ax + by = n$. Dividing $x_0$ by $b$ via the Division Algorithm (Thm 1.3) gives $x_0 = bq + r$ with $0 \\le r \\le b - 1$, so $(x, y) = (r, y_0 + aq)$ is a solution in the strip $0 \\le x \\le b - 1$. By Thm 1.12, every integer solution has the form $(x + bt, y - at)$ for $t \\in \\mathbb{Z}$. Taking $t \\le -1$ forces $x + bt \\le -1 < 0$, while taking $t \\ge 1$ gives $x + bt \\ge b$ and lowers the second coordinate to $y - at < y$. Thus $(x, y)$ is the unique solution with $0 \\le x \\le b - 1$ and maximizes the second coordinate among all solutions with nonnegative first coordinate, so $n$ is representable if and only if $y \\ge 0$.',
+        note: 'Since $\\gcd(a, b) = 1$, Thm 1.12 gives an integer solution $(x_0, y_0)$ to $ax + by = n$. Dividing $x_0$ by $b$ via the Division Algorithm (Thm 1.3) gives $x_0 = bq + r$ with $0 \\le r \\le b - 1$, so $(x, y) = (r, y_0 + aq)$ is a solution in the strip $0 \\le x \\le b - 1$.\n\nBy Thm 1.12, every integer solution has the form $(x + bt, y - at)$ for $t \\in \\mathbb{Z}$. Taking $t \\le -1$ forces $x + bt \\le -1 < 0$, while taking $t \\ge 1$ gives $x + bt \\ge b$ and lowers the second coordinate to $y - at < y$.\n\nThus $(x, y)$ is the unique solution with $0 \\le x \\le b - 1$ and maximizes the second coordinate among all solutions with nonnegative first coordinate, so $n$ is representable if and only if $y \\ge 0$.',
         isKeyManipulation: true,
         tag: 'lanes',
         chips: [{ text: '$0 \\le x \\le b-1 \\Rightarrow y \\ge 0$', tone: 'blue', tag: 'lanes' }],
@@ -832,7 +832,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
               '\\{0,\\; a,\\; 2a,\\; \\dots,\\; (b - 1)a\\} \\text{ hits every residue class mod } b \\text{ once } (\\gcd(a, b) = 1)',
               '\\min\\{\\text{representable } n \\equiv ra \\pmod{b}\\} = ra \\qquad (0 \\le r \\le b - 1)',
             ],
-            note: 'Every representable integer $ax + by$ lies in the same residue class modulo $b$ as $ax$, and adding $b$ corresponds to increasing $y$ by $1$. Because $\\gcd(a, b) = 1$, the multiples $0, a, 2a, \\dots, (b - 1)a$ cover all $b$ residue classes modulo $b$, and each $ra$ is the smallest representable integer in its lane (any $x \\ge b$ gives $ax > ra$).',
+            note: 'Every representable integer $ax + by$ lies in the same residue class modulo $b$ as $ax$, and adding $b$ corresponds to increasing $y$ by $1$.\n\nBecause $\\gcd(a, b) = 1$, the multiples $0, a, 2a, \\dots, (b - 1)a$ cover all $b$ residue classes modulo $b$. Each $ra$ is the smallest representable integer in its lane, since any $x \\ge b$ gives $ax > ra$.',
             isKeyManipulation: true,
             tag: 'lanes',
             chips: [{ text: 'Lane minimum $= ra$', tone: 'blue', tag: 'lanes' }],
@@ -854,7 +854,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
               '\\#\\{\\text{gaps in lane } r\\} = \\left\\lfloor \\frac{ra}{b} \\right\\rfloor, \\qquad \\left\\lfloor \\frac{ra}{b} \\right\\rfloor + \\left\\lfloor \\frac{(b - r)a}{b} \\right\\rfloor = a - 1 \\quad (1 \\le r \\le b - 1)',
               '\\#\\{\\text{all gaps}\\} = \\sum_{r=1}^{b-1} \\left\\lfloor \\frac{ra}{b} \\right\\rfloor = \\frac{(a - 1)(b - 1)}{2}',
             ],
-            note: 'The nonnegative integers strictly below $ra$ in lane $r$ are $ra - b, ra - 2b, \\dots$, giving $\\lfloor ra / b \\rfloor$ gaps in lane $r$. Because $\\gcd(a, b) = 1$, $ra/b$ is never an integer for $1 \\le r \\le b - 1$, so pairing term $r$ with $b - r$ sums to $a - 1$ (connecting directly to Chapter 7, Lem 7.6) and yields $\\frac{1}{2}(a - 1)(b - 1)$ total gaps.',
+            note: 'The nonnegative integers strictly below $ra$ in lane $r$ are $ra - b, ra - 2b, \\dots$, giving $\\lfloor ra / b \\rfloor$ gaps in lane $r$.\n\nBecause $\\gcd(a, b) = 1$, $ra/b$ is never an integer for $1 \\le r \\le b - 1$. Pairing term $r$ with $b - r$ sums to $a - 1$ (connecting to Chapter 7, Lem 7.6) and yields $\\frac{1}{2}(a - 1)(b - 1)$ total gaps.',
             tag: 'mirror',
             chips: [{ text: '$\\sum_{r=1}^{b-1} \\lfloor ra/b \\rfloor = \\frac{(a-1)(b-1)}{2}$', tone: 'green', tag: 'mirror' }],
           },
@@ -909,7 +909,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'I = \\{0\\} \\implies I = 0\\mathbb{Z}; \\qquad I \\neq \\{0\\} \\implies I \\cap \\mathbb{Z}_{>0} \\neq \\varnothing \\implies d = \\min(I \\cap \\mathbb{Z}_{>0})',
           'x \\in I \\implies x = qd + r,\\; 0 \\le r < d \\implies r = x - qd \\in I \\implies r = 0 \\implies I = d\\mathbb{Z}',
         ],
-        note: 'If $I = \\{0\\}$, then $I = 0\\mathbb{Z}$. Otherwise any nonzero $x \\in I$ puts $|x| \\in I \\cap \\mathbb{Z}_{>0}$, so Def 1.1 yields $d = \\min(I \\cap \\mathbb{Z}_{>0})$. Dividing any $x \\in I$ by $d$ gives $r = x - qd \\in I$ with $0 \\le r < d$, forcing $r = 0$ and $I = d\\mathbb{Z}$; uniqueness of $d \\ge 0$ follows because $d$ is the least positive element (or $0$ if $I = \\{0\\}$).',
+        note: 'If $I = \\{0\\}$, then $I = 0\\mathbb{Z}$. Otherwise any nonzero $x \\in I$ places $|x| \\in I \\cap \\mathbb{Z}_{>0}$, so Def 1.1 supplies a least positive element $d = \\min(I \\cap \\mathbb{Z}_{>0})$.\n\nDividing any $x \\in I$ by $d$ gives $r = x - qd \\in I$ with $0 \\le r < d$, forcing $r = 0$ and hence $I = d\\mathbb{Z}$. Uniqueness of $d \\ge 0$ follows because $d$ is the least positive element of $I$, or $0$ when $I = \\{0\\}$.',
         isKeyManipulation: true,
         tag: 'gen',
         chips: [{ text: '$I = d\\mathbb{Z}$', tone: 'gold', tag: 'gen' }],
@@ -956,7 +956,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Assume the arguments of every $\\gcd$ below are not both zero. (a) Products & Powers: If $\\gcd(a, c) = \\gcd(b, c) = 1$, then $\\gcd(ab, c) = 1$; if $\\gcd(a, b) = 1$, then $\\gcd(a^m, b^n) = 1$ for all $m, n \\ge 1$. (b) Multiplicativity in One Argument: If $\\gcd(b, c) = 1$, then $\\gcd(a, bc) = \\gcd(a, b)\\cdot\\gcd(a, c)$. (c) Classical Coprime Forms (for $\\gcd(a,b)=1$): $\\gcd(a+b, ab) = 1$, $\\gcd(a+b, a-b) \\in \\{1, 2\\}$, $\\gcd(a+b, a^2-ab+b^2) \\in \\{1, 3\\}$. (d) Coprime-Factor Elimination: If $\\gcd(x, y) = 1$, then $\\gcd(xz, y) = \\gcd(z, y)$.',
     keyIdea:
-      'Multiply unit Bézout identities for (a), use Euclid’s Lemma on common divisors for (b) and (d), and rewrite $a^2 - ab + b^2 = (a + b)^2 - 3ab$ for (c).',
+      'Multiply unit Bézout identities to handle products and powers, apply Euclid’s Lemma on common divisors for elimination and multiplicativity, and rewrite $a^2 - ab + b^2 = (a + b)^2 - 3ab$ for the quadratic form.',
     steps: [
       {
         label: '1. Products and powers of coprime integers (a)',
@@ -975,7 +975,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           '\\gcd(x, y) = 1 \\implies \\gcd(xz, y) = \\gcd(z, y) \\quad (y, z \\text{ not both } 0)',
           'd_1 = \\gcd(a, b),\\; a = d_1 u,\\; b = d_1 v \\implies \\gcd(a, bc) = d_1\\gcd(u, vc) = d_1\\gcd(u, c) = \\gcd(a, b)\\gcd(a, c)',
         ],
-        note: 'For (d), if $c \\mid xz$ and $c \\mid y$ with $\\gcd(x, y) = 1$, then any common divisor of $c$ and $x$ divides $\\gcd(x, y) = 1$, so $\\gcd(c, x) = 1$ and Euclid’s Lemma (Thm 1.8d) gives $c \\mid z$, matching the common divisors of $(z, y)$. For (b), write $a = d_1 u$ and $b = d_1 v$ where $d_1 = \\gcd(a, b)$ and $\\gcd(u, v) = 1$; Thm 1.11(a) gives $\\gcd(a, bc) = d_1 \\gcd(u, vc)$, part (d) strips $v$ to give $d_1 \\gcd(u, c)$, and since $d_1 \\mid b$ implies $\\gcd(d_1, c) = 1$, part (d) restores $d_1$ to yield $d_1 \\gcd(d_1 u, c) = \\gcd(a, b)\\gcd(a, c)$.',
+        note: 'For part (d), suppose $c \\mid xz$ and $c \\mid y$ with $\\gcd(x, y) = 1$. Any common divisor of $c$ and $x$ divides $\\gcd(x, y) = 1$, so $\\gcd(c, x) = 1$. Euclid’s Lemma from Thm 1.8d then gives $c \\mid z$, matching the common divisors of $(z, y)$.\n\nFor part (b), write $a = d_1 u$ and $b = d_1 v$ with $d_1 = \\gcd(a, b)$ and $\\gcd(u, v) = 1$. Scaling by Thm 1.11a gives $\\gcd(a, bc) = d_1 \\gcd(u, vc)$, and coprime elimination strips $v$ to leave $d_1 \\gcd(u, c)$.\n\nFinally, since $d_1 \\mid b$ and $\\gcd(b, c) = 1$, we have $\\gcd(d_1, c) = 1$. Restoring $d_1$ inside gives $d_1 \\gcd(d_1 u, c) = \\gcd(a, b)\\gcd(a, c)$.',
         isKeyManipulation: true,
         tag: 'cop-elim',
         chips: [{ text: '$\\gcd(xz, y) = \\gcd(z, y)$', tone: 'gold', tag: 'cop-elim' }],
@@ -1097,7 +1097,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           '\\gcd(F_{u-1}, F_u) = 1 \\xrightarrow{\\text{Lem 1.16(d)}} \\gcd(F_{u+v}, F_u) = \\gcd(F_v, F_u)',
           '\\text{Iterate } m = qn + r \\implies \\gcd(F_m, F_n) = \\gcd(F_{\\gcd(m,n)}, F_0) = F_{\\gcd(m,n)}',
         ],
-        note: 'Modulo $F_u$, the term $F_u F_{v+1}$ vanishes, leaving $\\gcd(F_{u+v}, F_u) = \\gcd(F_{u-1}F_v, F_u)$. Since $\\gcd(F_{u-1}, F_u) = 1$, Lem 1.16(d) drops $F_{u-1}$ to give $\\gcd(F_v, F_u)$; iterating Euclid’s divisions on $(m, n)$ reaches $\\gcd(F_{\\gcd(m, n)}, F_0) = F_{\\gcd(m, n)}$. Since $F_k$ is strictly increasing for $k \\ge 2$ with $F_2 = 1 < F_3 = 2$, for $m \\ge 3$ we conclude $F_m \\mid F_n \\iff F_{\\gcd(m, n)} = F_m \\iff \\gcd(m, n) = m \\iff m \\mid n$.',
+        note: 'Modulo $F_u$, the term $F_u F_{v+1}$ vanishes, leaving $\\gcd(F_{u+v}, F_u) = \\gcd(F_{u-1}F_v, F_u)$. Since $\\gcd(F_{u-1}, F_u) = 1$, Lem 1.16d drops $F_{u-1}$ to give $\\gcd(F_v, F_u)$. Iterating Euclid’s divisions on $(m, n)$ then reaches $\\gcd(F_{\\gcd(m, n)}, F_0) = F_{\\gcd(m, n)}$.\n\nBecause $F_k$ increases strictly for $k \\ge 2$ with $F_2 = 1 < F_3 = 2$, for every $m \\ge 3$ we obtain $F_m \\mid F_n \\iff F_{\\gcd(m, n)} = F_m \\iff \\gcd(m, n) = m \\iff m \\mid n$.',
         isKeyManipulation: true,
         tag: 'fib-desc',
         chips: [{ text: '$\\gcd(F_m, F_n) = F_{\\gcd(m,n)}$', tone: 'green', tag: 'fib-desc' }],
@@ -1142,7 +1142,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'a^m P(n) - a^m P\\!\\left(-\\frac{b}{a}\\right) = \\sum_{k=1}^m c_k a^{m-k}\\bigl((an)^k - (-b)^k\\bigr) \\quad \\text{is divisible by } an + b',
           '\\gcd(a, b) = 1 \\implies \\gcd(a, an + b) = 1 \\implies \\gcd(P(n), an + b) = \\gcd\\!\\left(a^m P(-b/a),\\; an + b\\right)',
         ],
-        note: 'Since $an - (-b) = an + b$ divides $(an)^k - (-b)^k$ for every $k \\ge 1$, the integer $R = a^m P(-b/a)$ satisfies $(an + b) \\mid (a^m P(n) - R)$, so $\\gcd(P(n), an + b) \\mid R$. When $\\gcd(a, b) = 1$, we have $\\gcd(a, an + b) = 1$, so Lemma 1.16(d) strips every prime factor of $a$ from $R$; in the root case $R = 0$, $(an + b) \\mid a^m P(n)$ implies $(an + b) \\mid P(n)$ by Euclid’s Lemma (Thm 1.8d), making the $\\gcd$ equal $|an + b|$.',
+        note: 'Since $an - (-b) = an + b$ divides $(an)^k - (-b)^k$ for every $k \\ge 1$, the integer $R = a^m P(-b/a)$ satisfies $(an + b) \\mid (a^m P(n) - R)$, which forces $\\gcd(P(n), an + b) \\mid R$.\n\nWhen $\\gcd(a, b) = 1$, we have $\\gcd(a, an + b) = 1$, so Lemma 1.16d strips every prime factor of $a$ from $R$. In the root case $R = 0$, $(an + b) \\mid a^m P(n)$ implies $(an + b) \\mid P(n)$ by Euclid’s Lemma (Thm 1.8d), making the $\\gcd$ equal $|an + b|$.',
         isKeyManipulation: true,
         tag: 'poly-sub',
         chips: [

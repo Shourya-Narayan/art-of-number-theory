@@ -352,7 +352,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     keyIdea:
       'Construct elements $e_i = M_i y_i$ whose coordinate tuples in $\\prod \\mathbb{Z}/m_j\\mathbb{Z}$ are the standard basis vectors $(0, \\dots, 1, \\dots, 0)$, then take the linear combination $\\sum a_i e_i$.',
     whyItWorks:
-      'Because $m_i$ is coprime to $M_i = M/m_i$, we can scale $M_i$ to hit $1 \\pmod{m_i}$ while staying divisible by every other modulus $m_j$. The resulting elements $e_i$ act as independent coordinate basis vectors in $\\prod \\mathbb{Z}/m_j\\mathbb{Z}$, allowing any tuple of remainders $(a_1, \\dots, a_r)$ to be assembled without interference.',
+      'Because $m_i$ is coprime to $M_i = M/m_i$, we can scale $M_i$ to hit $1 \\pmod{m_i}$ while staying divisible by every other modulus $m_j$.\n\nThe resulting elements $e_i$ act as independent coordinate basis vectors in $\\prod \\mathbb{Z}/m_j\\mathbb{Z}$, allowing any tuple of remainders $(a_1, \\dots, a_r)$ to be assembled without interference.',
     steps: [
       {
         label: '1. Reduction Map Φ onto the Product Grid',
@@ -386,7 +386,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           'M_i = \\frac{M}{m_i}, \\quad \\gcd(m_i, M_i) = 1 \\implies \\exists\\, y_i:\\; M_i y_i \\equiv 1 \\pmod{m_i}, \\qquad e_i := M_i y_i',
           'e_i \\equiv \\begin{cases} 1 \\pmod{m_i}, \\\\ 0 \\pmod{m_j} & (j \\ne i), \\end{cases} \\qquad e_i^2 \\equiv e_i,\\; e_i e_j \\equiv 0 \\pmod{M} \\; (i \\ne j)',
         ],
-        note: 'Pairwise coprimality and Lemma 1.16(a) give $\\gcd(m_i, M_i) = 1$, so Theorem 4.5 supplies $y_i$ with $e_i = M_i y_i \\equiv 1 \\pmod{m_i}$, while $m_j \\mid M_i$ forces $e_i \\equiv 0 \\pmod{m_j}$ ($j \\neq i$). For $(m_1, m_2) = (5, 3)$, this yields $e_5 = 6 \\leftrightarrow (1, 0)$ and $e_3 = 10 \\leftrightarrow (0, 1)$, with $6 + 10 = 16 \\equiv 1 \\pmod{15}$.',
+        note: 'Pairwise coprimality and Lemma 1.16(a) give $\\gcd(m_i, M_i) = 1$, so Theorem 4.5 supplies $y_i$ with $e_i = M_i y_i \\equiv 1 \\pmod{m_i}$, while $m_j \\mid M_i$ forces $e_i \\equiv 0 \\pmod{m_j}$ for all $j \\neq i$.\n\nFor $(m_1, m_2) = (5, 3)$, this yields $e_5 = 6 \\leftrightarrow (1, 0)$ and $e_3 = 10 \\leftrightarrow (0, 1)$, with $6 + 10 = 16 \\equiv 1 \\pmod{15}$.',
         isKeyManipulation: true,
         tag: 'idem5',
         chips: [
@@ -523,7 +523,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
               'x = a_1 + m_1 t \\equiv a_2 \\pmod{m_2} \\iff m_1 t \\equiv a_2 - a_1 \\pmod{m_2}',
               'd = \\gcd(m_1, m_2) \\mid (a_2 - a_1) \\implies \\exists!\\, t \\pmod{\\frac{m_2}{d}} \\implies \\exists!\\, x \\pmod{\\operatorname{lcm}(m_1, m_2)}',
             ],
-            note: 'Parametrizing the first congruence as $x = a_1 + m_1 t$ converts the second into $m_1 t \\equiv a_2 - a_1 \\pmod{m_2}$. By Theorem 4.5, this is solvable iff $d = \\gcd(m_1, m_2)$ divides $a_2 - a_1$, pinning down $t$ uniquely modulo $m_2/d$ and hence $x$ uniquely modulo $m_1 m_2 / d = \\operatorname{lcm}(m_1, m_2)$.',
+            note: 'Parametrizing the first congruence as $x = a_1 + m_1 t$ converts the second into $m_1 t \\equiv a_2 - a_1 \\pmod{m_2}$.\n\nBy Theorem 4.5, this is solvable if and only if $d = \\gcd(m_1, m_2)$ divides $a_2 - a_1$. When it does, $t$ is unique modulo $m_2/d$, so $x$ is unique modulo $m_1 m_2 / d = \\operatorname{lcm}(m_1, m_2)$.',
             isKeyManipulation: true,
             tag: 'gcrt-alt-r2',
             chips: [{ text: '$m_1 t \\equiv a_2 - a_1 \\pmod{m_2}$', tone: 'blue', tag: 'gcrt-alt-r2' }],
@@ -544,7 +544,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
               'g = \\gcd\\bigl(\\operatorname{lcm}(m_1, \\dots, m_r),\\; m_{r+1}\\bigr) = \\operatorname{lcm}\\bigl(\\gcd(m_1, m_{r+1}),\\; \\dots,\\; \\gcd(m_r, m_{r+1})\\bigr)',
               '\\forall i \\le r:\\; \\gcd(m_i, m_{r+1}) \\mid (A - a_i) + (a_i - a_{r+1}) = A - a_{r+1} \\implies g \\mid (A - a_{r+1})',
             ],
-            note: 'For each $1 \\le i \\le r$, $\\gcd(m_i, m_{r+1})$ divides both $A - a_i$ (since $A \\equiv a_i \\pmod{m_i}$) and $a_i - a_{r+1}$ (by pairwise compatibility), hence divides $A - a_{r+1}$. By the distributive lattice law (Theorem 2.14(4), applied inductively), $g$ equals the least common multiple of these $\\gcd(m_i, m_{r+1})$, so $g \\mid (A - a_{r+1})$ and the induction closes without factoring.',
+            note: 'For each $1 \\le i \\le r$, $\\gcd(m_i, m_{r+1})$ divides $A - a_i$ because $A \\equiv a_i \\pmod{m_i}$, and it divides $a_i - a_{r+1}$ by pairwise compatibility. Hence it divides their sum $A - a_{r+1}$.\n\nApplying the distributive lattice law of Theorem 2.14(4) inductively shows that $g$ is the least common multiple of these $\\gcd(m_i, m_{r+1})$. Thus $g \\mid (A - a_{r+1})$, closing the induction without factoring.',
             isKeyManipulation: true,
             tag: 'gcrt-alt-dist',
             chips: [{ text: 'Distributive law closes induction', tone: 'green', tag: 'gcrt-alt-dist' }],
@@ -577,7 +577,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     keyIdea:
       'By Theorem 4.3, $ar_i \\equiv ar_j \\pmod{m}$ reduces to $r_i \\equiv r_j \\pmod{m/d}$ where $d = \\gcd(a, m)$, which is a bijection on residue classes if and only if $d = 1$ and a $d$-to-$1$ map onto $d\\mathbb{Z}/m\\mathbb{Z}$ otherwise.',
     whyItWorks:
-      'On a finite set, injectivity and bijectivity are equivalent. When $\\gcd(a, m) = 1$, modular cancellation prevents collisions under $x \\mapsto ax \\bmod m$, so multiplying an entire residue system by $a$ merely permutes its classes; when $d = \\gcd(a, m) > 1$, the map forgets $x \\bmod d$ and collapses $d$ classes onto each multiple of $d$.',
+      'On a finite set, injectivity and bijectivity are equivalent. When $\\gcd(a, m) = 1$, modular cancellation prevents collisions under $x \\mapsto ax \\bmod m$, so multiplying an entire residue system by $a$ merely permutes its classes.\n\nWhen $d = \\gcd(a, m) > 1$, the map forgets $x \\bmod d$ and collapses $d$ classes onto each multiple of $d$.',
     steps: [
       {
         label: '1. Translation Bijection S ↦ S + c',
@@ -762,7 +762,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '\\mathbb{Z}_{(m)} = \\left\\{\\frac{p}{q} \\in \\mathbb{Q} : \\gcd(q, m) = 1\\right\\}, \\qquad \\pi_m\\!\\left(\\frac{p}{q}\\right) = pq^{-1} \\bmod m',
         ],
-        note: '$1 = 1/1 \\in \\mathbb{Z}_{(m)}$ and $\\gcd(q_1 q_2, m) = 1$ close $\\mathbb{Z}_{(m)}$ under subtraction and multiplication. If $p_1/q_1 = p_2/q_2$ with $\\gcd(q_1, m) = \\gcd(q_2, m) = 1$, then $p_1 q_2 = p_2 q_1$ forces $p_1 q_1^{-1} \\equiv p_2 q_2^{-1} \\pmod{m}$, so $\\pi_m$ is well-defined; Step 2 shows $\\pi_m$ preserves $+$, $\\times$, and $1$. Thus $H_4 = \\frac{25}{12} \\in \\mathbb{Z}_{(5)}$ satisfies $\\pi_5(H_4) \\equiv (1 - 1) + (3 + 2) \\equiv 0 \\pmod{5}$ without evaluating $25$.',
+        note: 'Since $1 = 1/1$ and $\\gcd(q_1 q_2, m) = 1$, $\\mathbb{Z}_{(m)}$ is closed under subtraction and multiplication. When $p_1/q_1 = p_2/q_2$ with both denominators coprime to $m$, $p_1 q_2 = p_2 q_1$ forces $p_1 q_1^{-1} \\equiv p_2 q_2^{-1} \\pmod{m}$, so $\\pi_m$ is well-defined.\n\nStep 2 shows $\\pi_m$ preserves $+$, $\\times$, and $1$. Thus $H_4 = \\frac{25}{12} \\in \\mathbb{Z}_{(5)}$ gives $\\pi_5(H_4) \\equiv (1 - 1) + (3 + 2) \\equiv 0 \\pmod{5}$ without computing $25$.',
         tag: 'loc',
         chips: [
           { text: '$\\pi_m : \\mathbb{Z}_{(m)} \\to \\mathbb{Z}/m\\mathbb{Z}$', tone: 'violet', tag: 'loc' },
@@ -811,7 +811,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           '\\sigma_n = (x_n, \\dots, x_{n+k-1}) \\in (\\mathbb{Z}/m\\mathbb{Z})^k \\implies \\sigma_s = \\sigma_{s+T} \\; (1 \\le T \\le m^k)',
           '\\gcd(c_0, m) = 1 \\implies x_n \\equiv c_0^{-1}\\bigl(x_{n+k} - c_{k-1} x_{n+k-1} - \\dots - c_1 x_{n+1}\\bigr) \\pmod{m}',
         ],
-        note: 'Among the first $m^k + 1$ state tuples, two coincide as $\\sigma_s = \\sigma_{s+T}$, and determinism propagates $\\sigma_{n+T} = \\sigma_n$ for $n \\ge s$. When the transition $\\tau$ is injective on the finite set $(\\mathbb{Z}/m\\mathbb{Z})^k$, it is bijective, so applying $\\tau^{-1}$ $s$ times pulls $\\sigma_s = \\sigma_{s+T}$ back to $\\sigma_0 = \\sigma_T$.',
+        note: 'Among the first $m^k + 1$ state tuples, two must coincide as $\\sigma_s = \\sigma_{s+T}$, and determinism propagates $\\sigma_{n+T} = \\sigma_n$ for all $n \\ge s$.\n\nWhen the transition $\\tau$ is injective on the finite set $(\\mathbb{Z}/m\\mathbb{Z})^k$, it is bijective. Applying $\\tau^{-1}$ exactly $s$ times pulls $\\sigma_s = \\sigma_{s+T}$ back to $\\sigma_0 = \\sigma_T$.',
         isKeyManipulation: true,
         tag: 'period',
         chips: [
@@ -832,7 +832,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           'L_1 = \\{\\pm(1, 0)\\},\\; L_2 = \\{\\pm(0, 1)\\},\\; L_3 = \\{\\pm(1, 1)\\},\\; L_4 = \\{\\pm(1, -1)\\}',
           '\\mathbf{u}_1 = (\\varepsilon_1, 0),\\; \\mathbf{u}_2 = (0, \\varepsilon_2),\\; \\mathbf{u}_3 = (\\varepsilon_3, \\varepsilon_3),\\; \\mathbf{u}_4 = (\\varepsilon_4, -\\varepsilon_4)',
         ],
-        note: 'If any pair $L_t$ contains two elements of $S$ (automatic when $|S| > 5$ by Pigeonhole), we obtain $\\mathbf{w}, -\\mathbf{w} \\in S$ and $(0,0) + \\mathbf{w} + (-\\mathbf{w}) \\equiv (0,0)$. Otherwise $|S| = 5$ with one vector $\\mathbf{u}_t \\in L_t$ from each pair. If $\\varepsilon_4 = \\varepsilon_3$: when $\\varepsilon_1 = \\varepsilon_3$, $\\mathbf{u}_1 + \\mathbf{u}_3 + \\mathbf{u}_4 \\equiv (3\\varepsilon_3, 0) \\equiv (0,0)$; when $\\varepsilon_1 = -\\varepsilon_3$, $\\mathbf{u}_3$ and $\\mathbf{u}_4$ share first coordinate $-\\varepsilon_1$ and have opposite second coordinates $\\pm\\varepsilon_3$, so one of them cancels $\\varepsilon_2$ and makes $\\mathbf{u}_1 + \\mathbf{u}_2 + \\mathbf{u}_3$ or $\\mathbf{u}_1 + \\mathbf{u}_2 + \\mathbf{u}_4$ vanish. The case $\\varepsilon_4 = -\\varepsilon_3$ follows by swapping the two coordinates.',
+        note: 'If any pair $L_t$ contains two vectors of $S$, which Pigeonhole forces whenever $|S| > 5$, we get $\\mathbf{w}, -\\mathbf{w} \\in S$ and $(0,0) + \\mathbf{w} + (-\\mathbf{w}) \\equiv (0,0)$. Otherwise $|S| = 5$, with one vector $\\mathbf{u}_t \\in L_t$ from each pair.\n\nSuppose first that $\\varepsilon_4 = \\varepsilon_3$. When $\\varepsilon_1 = \\varepsilon_3$, we immediately obtain $\\mathbf{u}_1 + \\mathbf{u}_3 + \\mathbf{u}_4 \\equiv (3\\varepsilon_3, 0) \\equiv (0,0)$.\n\nWhen $\\varepsilon_1 = -\\varepsilon_3$, $\\mathbf{u}_3$ and $\\mathbf{u}_4$ have first coordinate $-\\varepsilon_1$ and opposite second entries $\\pm\\varepsilon_3$. One cancels $\\varepsilon_2$, giving $\\mathbf{u}_1 + \\mathbf{u}_2 + \\mathbf{u}_j \\equiv (0,0)$ for $j \\in \\{3, 4\\}$.\n\nThe remaining case $\\varepsilon_4 = -\\varepsilon_3$ follows by swapping the two coordinates.',
         tag: 'pairs4',
         chips: [
           { text: '$L_1, L_2, L_3, L_4$', tone: 'gold', tag: 'pairs4' },
@@ -925,7 +925,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           'x^2 \\equiv c \\pmod{p}: \\quad \\text{if } \\exists\\, x_0,\\; (x - x_0)(x + x_0) \\equiv 0 \\pmod{p} \\implies x \\equiv \\pm x_0 \\pmod{p}; \\text{ else } 0 \\le 2 \\text{ roots}',
           'P(r) \\equiv 0 \\pmod{p} \\implies P(X) - P(r) = (X - r)Q(X),\\; \\operatorname{lc}(Q) = \\operatorname{lc}(P),\\; \\deg(Q \\bmod p) = d - 1',
         ],
-        note: 'For $d = 0$, a constant $c$ with $p \\nmid c$ has $0$ roots. For $d \\ge 1$, if $P$ has no roots modulo $p$ the bound $0 \\le d$ is immediate; otherwise pick a root $r$ and expand $X^j - r^j = (X - r)\\sum_{i=0}^{j-1} X^{j-1-i} r^i$ termwise to write $P(X) - P(r) = (X - r)Q(X)$ in $\\mathbb{Z}[X]$ with $\\operatorname{lc}(Q) = \\operatorname{lc}(P)$. Because $\\mathbb{Z}/p\\mathbb{Z}$ has no zero divisors, every root $s \\not\\equiv r \\pmod{p}$ satisfies $Q(s) \\equiv 0 \\pmod{p}$, capping total roots at $1 + (d - 1) = d$ by induction.',
+        note: 'For $d = 0$, a constant $c$ with $p \\nmid c$ has $0$ roots. For $d \\ge 1$, if $P$ has no roots modulo $p$, then the bound $0 \\le d$ holds at once.\n\nOtherwise pick a root $r$ and expand $X^j - r^j = (X - r)\\sum_{i=0}^{j-1} X^{j-1-i} r^i$ termwise to write $P(X) - P(r) = (X - r)Q(X)$ in $\\mathbb{Z}[X]$ with $\\operatorname{lc}(Q) = \\operatorname{lc}(P)$.\n\nBecause $\\mathbb{Z}/p\\mathbb{Z}$ has no zero divisors, every root $s \\not\\equiv r \\pmod{p}$ satisfies $Q(s) \\equiv 0 \\pmod{p}$. Induction then caps the total roots at $1 + (d - 1) = d$.',
         isKeyManipulation: true,
         tag: 'lagrange',
         chips: [
@@ -980,7 +980,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           'P(r_k + t p^k) = P(r_k) + t p^k P\'(r_k) + \\sum_{m=2}^{\\deg P} \\frac{P^{(m)}(r_k)}{m!}\\, t^m p^{mk}',
           'k \\ge 1,\\; m \\ge 2 \\implies mk \\ge k + 1 \\implies P(r_k + t p^k) \\equiv P(r_k) + t p^k P\'(r_k) \\pmod{p^{k+1}}',
         ],
-        note: 'Expanding each monomial $c_d(r_k + h)^d = \\sum_{m=0}^d c_d \\binom{d}{m} r_k^{d-m} h^m$ by the Binomial Theorem shows that every Taylor coefficient $P^{(m)}(r_k)/m! = \\sum_{d=m}^{\\deg P} c_d \\binom{d}{m} r_k^{d-m}$ is an integer (in particular, $P\'(r_k)$ and $P\'\'(r_k)/2$ lie in $\\mathbb{Z}$, with no denominator $m!$ ever dividing $p$). Hence every $m \\ge 2$ term carries $p^{mk}$ with $mk \\ge k + 1$ and vanishes modulo $p^{k+1}$.',
+        note: 'Expanding each monomial $c_d(r_k + h)^d = \\sum_{m=0}^d c_d \\binom{d}{m} r_k^{d-m} h^m$ by the Binomial Theorem shows that every Taylor coefficient $P^{(m)}(r_k)/m! = \\sum_{d=m}^{\\deg P} c_d \\binom{d}{m} r_k^{d-m}$ is an integer.\n\nIn particular, $P\'(r_k)$ and $P\'\'(r_k)/2$ lie in $\\mathbb{Z}$ with no denominator $m!$ ever dividing $p$. Every term with $m \\ge 2$ therefore carries $p^{mk}$ with $mk \\ge k + 1$ and vanishes modulo $p^{k+1}$.',
         isKeyManipulation: true,
         tag: 'taylor',
         chips: [
@@ -994,7 +994,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           'P(r_k) + t p^k P\'(r_k) \\equiv 0 \\pmod{p^{k+1}} \\iff t\\, P\'(r_k) \\equiv -\\frac{P(r_k)}{p^k} \\pmod{p}',
           'p \\nmid P\'(r_k) \\implies t \\equiv -\\frac{P(r_k)}{p^k}\\,(P\'(r_k))^{-1} \\pmod{p} \\quad (\\text{unique lift})',
         ],
-        note: 'By Theorem 4.5, when $p \\nmid P\'(r_k)$ this linear congruence determines $t \\pmod{p}$ uniquely, giving a unique lift $r_{k+1} = r_k + t p^k \\pmod{p^{k+1}}$ (and because $p^k \\mid P(r_k)$, inverting $P\'(r_k)$ modulo $p$ already fixes Newton’s step $r_k - P(r_k)(P\'(r_k))^{-1} \\pmod{p^{k+1}}$). Since $r_{k+1} \\equiv r_k \\pmod{p}$, $p \\nmid P\'(r_{k+1})$ persists and induction continues to every $p^m$.',
+        note: 'By Theorem 4.5, when $p \\nmid P\'(r_k)$ this linear congruence fixes $t \\pmod{p}$ uniquely, yielding a unique lift $r_{k+1} = r_k + t p^k \\pmod{p^{k+1}}$. Because $p^k \\mid P(r_k)$, inverting $P\'(r_k)$ modulo $p$ fixes Newton’s step $r_k - P(r_k)(P\'(r_k))^{-1} \\pmod{p^{k+1}}$.\n\nSince $r_{k+1} \\equiv r_k \\pmod{p}$, the condition $p \\nmid P\'(r_{k+1})$ persists, so induction continues to every prime power $p^m$.',
         isKeyManipulation: true,
         tag: 'simple',
         chips: [{ text: 'Unique Newton lift mod $p^{k+1}$', tone: 'green', tag: 'simple' }],
@@ -1005,7 +1005,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           'p \\mid P\'(r_k): \\quad 0 \\cdot t \\equiv -\\frac{P(r_k)}{p^k} \\pmod{p} \\implies \\begin{cases} p \\text{ lifts} & \\text{if } p^{k+1} \\mid P(r_k), \\\\ 0 \\text{ lifts} & \\text{if } p^{k+1} \\nmid P(r_k) \\end{cases}',
           'P\'(r) = p^j u \\; (p \\nmid u),\\; k \\ge 2j + 1: \\quad P(r + t p^{k-j}) \\equiv P(r) + t p^k u \\equiv 0 \\pmod{p^{k+1}} \\iff t u \\equiv -\\frac{P(r)}{p^k} \\pmod{p}',
         ],
-        note: 'When $v_p(P\'(r)) = j \\ge 1$, write $P\'(r) = p^j u$ ($p \\nmid u$) and step by $s = r + t p^{k-j}$. Every higher Taylor term carries $p^{2(k-j)}$, which vanishes modulo $p^{k+1}$ precisely when $2(k - j) \\ge k + 1$, i.e., $k \\ge 2j + 1$. Dividing $P(r) + t p^k u \\equiv 0 \\pmod{p^{k+1}}$ by $p^k$ yields $t u \\equiv -P(r)/p^k \\pmod{p}$, uniquely fixing $t \\pmod{p}$ and hence $s \\pmod{p^{k+1-j}}$ (giving $p^{k+1}/p^{k+1-j} = p^j$ solutions modulo $p^{k+1}$), while $k - j \\ge j + 1 > j$ preserves $v_p(P\'(s)) = j$.',
+        note: 'When $v_p(P\'(r)) = j \\ge 1$, write $P\'(r) = p^j u$ with $p \\nmid u$ and step by $s = r + t p^{k-j}$. Every higher Taylor term carries $p^{2(k-j)}$, which vanishes modulo $p^{k+1}$ precisely when $2(k - j) \\ge k + 1$, meaning $k \\ge 2j + 1$.\n\nDividing $P(r) + t p^k u \\equiv 0 \\pmod{p^{k+1}}$ by $p^k$ gives $t u \\equiv -P(r)/p^k \\pmod{p}$. This fixes $t \\pmod{p}$ and $s \\pmod{p^{k+1-j}}$, yielding $p^j$ lifts modulo $p^{k+1}$, while $k - j \\ge j + 1 > j$ preserves $v_p(P\'(s)) = j$.',
         tag: 'singular',
         chips: [{ text: '$2(k - j) \\ge k + 1 \\iff k \\ge 2j + 1$', tone: 'violet', tag: 'singular' }],
       },

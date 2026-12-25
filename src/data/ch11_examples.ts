@@ -296,7 +296,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       'Prove that the system of simultaneous equations\n$$x^2 + y^2 = z^2 \\qquad \\text{and} \\qquad x^2 - y^2 = w^2$$\nadmits **no** solution in positive integers $x, y, z, w$.',
     keyIdea:
-      'Adding and subtracting $z^2 = x^2 + y^2$ and $w^2 = x^2 - y^2$ produces $\\bigl(\\frac{z+w}{2}\\bigr)^2 + \\bigl(\\frac{z-w}{2}\\bigr)^2 = x^2$ alongside a product condition $\\frac{z+w}{2}\\cdot\\frac{z-w}{2} = 2(y/2)^2$. Choosing a positive solution with minimal $x$ lets us parametrize this derived triple and descend to a smaller solution with hypotenuse $p < x$.',
+      'Adding and subtracting $z^2 = x^2 + y^2$ and $w^2 = x^2 - y^2$ produces the new Pythagorean equation $\\bigl(\\frac{z+w}{2}\\bigr)^2 + \\bigl(\\frac{z-w}{2}\\bigr)^2 = x^2$ together with $\\frac{z+w}{2}\\cdot\\frac{z-w}{2} = 2(y/2)^2$.\n\nChoosing a positive solution with minimal $x$ lets us parametrize this derived primitive triple and descend to a strictly smaller positive solution with $p < x$.',
     steps: [
       {
         label: '1. Minimize x > 0 to Lock Coprimality & Parities',
@@ -365,7 +365,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       'Let $a, b \\in \\mathbb{Z}_{>0}$ be positive integers such that $ab$ divides $a^2 + b^2 + 1$. Prove that\n$$\\frac{a^2 + b^2 + 1}{ab} = 3.$$',
     keyIdea:
-      'Rewriting the divisibility as $a^2 - (kb)a + (b^2 + 1) = 0$ exposes a symmetric quadratic in $a$ and $b$. Minimizing $x + y$ among positive solutions and replacing the larger coordinate by the second root $x\' = (y^2 + 1)/x$ keeps $x\'$ strictly positive, so the descent cannot hit an axis and must terminate on the diagonal $x = y$.',
+      'Rewriting the divisibility as $a^2 - (kb)a + (b^2 + 1) = 0$ exposes a symmetric quadratic in $a$ and $b$. Pick a positive solution $(x, y)$ with $x \\ge y$ minimizing $x + y$.\n\nReplacing $x$ by the second root $x\' = (y^2 + 1)/x$ keeps $x\'$ strictly positive, so the descent can never reach an axis and must terminate on the diagonal $x = y$.',
     steps: [
       {
         label: '1. Minimize x + y in (ℤ>0)² and Check Diagonal x = y',
@@ -481,7 +481,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       'Find the smallest example of $11$ consecutive positive integers the sum of whose squares is a perfect square, and prove that infinitely many such $11$-tuples exist.',
     keyIdea:
-      'Centering an odd number of consecutive terms at their midpoint $n$ cancels all odd cross-terms and exposes a common factor of $11$, leaving $n^2 - 11k^2 = -10$. Once a single minimal center $n \\ge 6$ is found by testing residues mod $11$, multiplying by powers of the fundamental unit $10 + 3\\sqrt{11}$ produces infinitely many solutions.',
+      'Centering an odd number of consecutive terms at their midpoint $n$ cancels all odd cross-terms and pulls out a factor of $11$, reducing the condition to $n^2 - 11k^2 = -10$.\n\nTesting residues modulo $11$ locates the minimal center $n \\ge 6$, and multiplying by powers of the fundamental unit $10 + 3\\sqrt{11}$ then generates infinitely many valid $11$-tuples.',
     steps: [
       {
         label: '1. Center Around n to Expose n² − 11k² = −10',
@@ -500,7 +500,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
           'n^2 \\equiv -10 \\equiv 1 \\pmod{11} \\implies n \\equiv \\pm 1 \\pmod{11} \\implies n \\in \\{10, 12, 21, 23, \\dots\\}',
           'n = 23:\\; 23^2 + 10 = 539 = 11 \\cdot 49 = 11 \\cdot 7^2 \\implies 18^2 + 19^2 + \\dots + 28^2 = 77^2 = 5929',
         ],
-        note: 'Checking candidates $n \\equiv \\pm 1 \\pmod{11}$ in increasing order rules out $n = 10$ ($11 \\cdot 10$), $n = 12$ ($11 \\cdot 14$), and $n = 21$ ($11 \\cdot 41$). The first hit is $n = 23$ with $k = 7$.',
+        note: 'Testing candidates $n \\equiv \\pm 1 \\pmod{11}$ with $n \\ge 6$ gives $n^2 + 10 = 11 \\cdot 10$ at $n = 10$, $11 \\cdot 14$ at $n = 12$, and $11 \\cdot 41$ at $n = 21$, none of which makes $k^2$ a square. The first hit is $n = 23$, giving $k = 7$.',
         isKeyManipulation: true,
         tag: 'we-11.23-min',
         chips: [{ text: 'Smallest: 18² + ⋯ + 28² = 77²', tone: 'green' }],
@@ -520,7 +520,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'For an odd-length sum of consecutive squares, center at the middle term $n$ to isolate $n^2 - pk^2 = -c$; then filter $n$ by its congruence mod $p$ to find a base seed and multiply by $(x_1 + y_1\\sqrt{p})^m$ for infinitely many solutions.',
     pitfall:
-      'Accepting $n = 1$ (since $1^2 - 11 \\cdot 1^2 = -10$) breaks the problem because the $11$ consecutive integers centered at $n = 1$ are $-4, -3, \\dots, 6$, which are not all positive; enforcing $n - 5 \\ge 1$ ($n \\ge 6$) is essential, and note that $(23 + 7\\sqrt{11})(10 + 3\\sqrt{11})^m$ proves infinitude without claiming every solution of $n^2 - 11k^2 = -10$ lies in that single orbit.',
+      'Do not accept $n = 1$ even though $1^2 - 11 \\cdot 1^2 = -10$: the $11$ integers centered at $n = 1$ run from $-4$ to $6$ and are not all positive. Enforcing $n - 5 \\ge 1$, so $n \\ge 6$, is essential.\n\nAlso note that the sequence $(23 + 7\\sqrt{11})(10 + 3\\sqrt{11})^m$ suffices to prove infinitude, without claiming that every solution of $n^2 - 11k^2 = -10$ belongs to that single orbit.',
     relations: [
       { kind: 'requires', target: '11/thm-11.14' },
     ],

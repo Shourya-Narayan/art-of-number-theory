@@ -16,7 +16,7 @@ export const CH02_BRIDGES: ProofItemData[] = [
     keyIdea:
       'Write each positive integer $n$ by its sequence of prime exponents $(v_p(n))_p$. Under this correspondence, multiplication becomes addition, divisibility becomes $\\le$, $\\gcd$ becomes $\\min$, and $\\operatorname{lcm}$ becomes $\\max$, all computed independently at each prime $p$.',
     whyItWorks:
-      'By unique prime factorization (Thm 2.7), primes do not interact under multiplication, so a multiplicative claim holds for $a$ and $b$ if and only if the corresponding integer relation holds at every single prime $p$. Identities like $\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$ then reduce to elementary facts about nonnegative integers, here $\\min(u, v) + \\max(u, v) = u + v$.',
+      'By unique prime factorization (Thm 2.7), distinct primes never interact under multiplication. A multiplicative claim therefore holds for $a$ and $b$ if and only if the corresponding integer relation holds at every prime $p$.\n\nIdentities like $\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$ then reduce to elementary facts about nonnegative integers, here $\\min(u, v) + \\max(u, v) = u + v$.',
     steps: [
       {
         label: '1. Represent positive integers as exponent vectors',
@@ -109,7 +109,7 @@ export const CH02_BRIDGES: ProofItemData[] = [
         math: [
           '\\text{Cross multiples of } p \\text{ starting at } p^2,\\; p^2 + p,\\; p^2 + 2p, \\dots \\quad (\\text{every } kp < p^2 \\text{ has a prime factor } < p)',
         ],
-        note: 'When sieving up to $N = 100$, crossing out multiples of $2, 3, 5,$ and $7$ removes every composite, because any composite $m \\le 100$ has a prime divisor $p \\le \\sqrt{100} = 10$, hence $p \\in \\{2, 3, 5, 7\\}$. For a fixed prime $p$, any smaller multiple $kp$ with $2 \\le k < p$ already shares a prime factor strictly below $p$ and was crossed out earlier.',
+        note: 'When sieving up to $N = 100$, crossing out multiples of $2, 3, 5,$ and $7$ removes every composite. Any composite $m \\le 100$ has a prime divisor $p \\le \\sqrt{100} = 10$, forcing $p \\in \\{2, 3, 5, 7\\}$.\n\nFor a fixed prime $p$, any smaller multiple $kp$ with $2 \\le k < p$ already has a prime factor below $p$, so it was crossed out in an earlier pass.',
         isKeyManipulation: true,
         tag: 'b21-sieve',
         chips: [{ text: 'Sieve up to $100$ needs only $2, 3, 5, 7$', tone: 'violet', tag: 'b21-sieve' }],
@@ -120,7 +120,7 @@ export const CH02_BRIDGES: ProofItemData[] = [
           'p = 6k + r \\; (r \\in \\{0, 1, 2, 3, 4, 5\\}), \\quad 2 \\nmid p \\implies r \\notin \\{0, 2, 4\\}, \\quad 3 \\nmid p \\implies r \\notin \\{0, 3\\}',
           '\\therefore\\; r \\in \\{1, 5\\} \\implies p = 6k + 1 \\text{ or } 6k + 5 = 6(k+1) - 1 \\quad (p \\equiv \\pm 1 \\pmod{6})',
         ],
-        note: 'By the Division Algorithm (Thm 1.3), write any prime $p > 3$ as $p = 6k + r$ with $0 \\le r \\le 5$. Since $p > 3$ is prime, $2 \\nmid p$ rules out $r \\in \\{0, 2, 4\\}$ and $3 \\nmid p$ rules out $r \\in \\{0, 3\\}$, leaving $r \\in \\{1, 5\\}$ (i.e., $6k \\pm 1$). This condition is necessary for every prime $p > 3$, though not sufficient, as composites like $25 = 6(4) + 1$ also satisfy it.',
+        note: 'By the Division Algorithm (Thm 1.3), write any prime $p > 3$ as $p = 6k + r$ with $0 \\le r \\le 5$. Since $p > 3$ is prime, $2 \\nmid p$ rules out $r \\in \\{0, 2, 4\\}$ and $3 \\nmid p$ rules out $r \\in \\{0, 3\\}$, leaving $r \\in \\{1, 5\\}$, or $6k \\pm 1$.\n\nThis condition is necessary for every prime $p > 3$, though not sufficient, since composites such as $25 = 6(4) + 1$ also satisfy it.',
         tag: 'b21-6k',
         chips: [{ text: 'Every prime $> 3$ is $6k \\pm 1$', tone: 'green', tag: 'b21-6k' }],
       },

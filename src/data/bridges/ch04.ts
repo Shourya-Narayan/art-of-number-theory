@@ -16,7 +16,7 @@ export const CH04_BRIDGES: ProofItemData[] = [
     keyIdea:
       'Congruence arithmetic matches ordinary integer arithmetic for $+$, $-$, and $\\times$, and choosing balanced residues in $(-m/2, m/2]$ keeps powers small. Division is the one operation that changes: dividing by $c$ modulo $m$ requires an inverse $c^{-1} \\pmod{m}$, which exists precisely when $\\gcd(c, m) = 1$.',
     whyItWorks:
-      'For example, $2 \\cdot 1 \\equiv 2 \\cdot 7 \\pmod{12}$, yet $1 \\not\\equiv 7 \\pmod{12}$. Unpacking the divisibility explains why: $12 \\mid 2(7 - 1)$ lets the factor $2$ supply part of the modulus $12$, leaving only $6 \\mid (7 - 1)$. In general, $ca \\equiv cb \\pmod{m}$ is equivalent to $a \\equiv b \\pmod{m / \\gcd(c, m)}$, because dividing out $d = \\gcd(c, m)$ leaves $c/d$ coprime to $m/d$.',
+      'For example, $2 \\cdot 1 \\equiv 2 \\cdot 7 \\pmod{12}$, yet $1 \\not\\equiv 7 \\pmod{12}$. Unpacking the divisibility explains why: $12 \\mid 2(7 - 1)$ lets the factor $2$ supply part of the modulus $12$, leaving only $6 \\mid (7 - 1)$.\n\nIn general, $ca \\equiv cb \\pmod{m}$ is equivalent to $a \\equiv b \\pmod{m / \\gcd(c, m)}$, because dividing out $d = \\gcd(c, m)$ leaves $c/d$ coprime to $m/d$.',
     steps: [
       {
         label: '1. Balanced Negative Residues Simplify Powers',
@@ -52,7 +52,7 @@ export const CH04_BRIDGES: ProofItemData[] = [
         math: [
           '2^{10} = 1024 \\equiv 4 \\pmod{10}, \\qquad 2^{10 \\bmod 10} = 2^0 = 1 \\not\\equiv 4 \\pmod{10}',
         ],
-        note: 'Congruences preserve bases ($a \\equiv b \\pmod{m} \\implies a^k \\equiv b^k \\pmod{m}$ for every integer $k \\ge 0$), not exponents. When $\\gcd(a, m) = 1$, exponents reduce modulo $\\varphi(m)$ (Chapter 5); when $\\gcd(a, m) > 1$, powers become periodic only after an initial tail (Lemma 5.15).',
+        note: 'Congruences preserve bases rather than exponents: $a \\equiv b \\pmod{m}$ implies $a^k \\equiv b^k \\pmod{m}$ for every integer $k \\ge 0$.\n\nWhen $\\gcd(a, m) = 1$, exponents reduce modulo $\\varphi(m)$ (Chapter 5). When $\\gcd(a, m) > 1$, powers become periodic only after an initial tail (Lemma 5.15).',
         tag: 'b40-exp',
         chips: [{ text: 'Reduce bases mod $m$, not exponents', tone: 'green', tag: 'b40-exp' }],
       },
@@ -84,7 +84,7 @@ export const CH04_BRIDGES: ProofItemData[] = [
     keyIdea:
       'Rewrite the first congruence $x \\equiv a_1 \\pmod{m_1}$ as $x = m_1 t + a_1$ and substitute into the next congruence. Each step reduces two simultaneous congruences to a single linear congruence in $t$.',
     whyItWorks:
-      'The congruence $x \\equiv a_1 \\pmod{m_1}$ restricts $x$ to the arithmetic progression $a_1 + m_1 t$. Because $\\gcd(m_1, m_2) = 1$, multiplying by $m_1$ permutes the residue classes modulo $m_2$, so as $t$ runs through $\\{0, 1, \\dots, m_2 - 1\\}$, the progression hits each residue modulo $m_2$ once and therefore meets $a_2 \\pmod{m_2}$ at a unique class modulo $m_1 m_2$.',
+      'The congruence $x \\equiv a_1 \\pmod{m_1}$ restricts $x$ to the arithmetic progression $a_1 + m_1 t$. Because $\\gcd(m_1, m_2) = 1$, multiplying by $m_1$ permutes the residue classes modulo $m_2$.\n\nThus as $t$ runs through $\\{0, 1, \\dots, m_2 - 1\\}$, the progression hits each residue modulo $m_2$ once and meets $a_2 \\pmod{m_2}$ at a unique class modulo $m_1 m_2$.',
     steps: [
       {
         label: '1. Sequential Substitution',
@@ -121,7 +121,7 @@ export const CH04_BRIDGES: ProofItemData[] = [
         math: [
           'x \\equiv a \\pmod{m},\\; x \\equiv b \\pmod{n} \\text{ solvable} \\iff \\gcd(m, n) \\mid (a - b)',
         ],
-        note: 'When $m$ and $n$ share a factor $g = \\gcd(m, n)$ (such as $m = 6, n = 9$ with $g = 3$), both congruences must agree modulo $g$. If $a \\not\\equiv b \\pmod{g}$, no solution exists; if they agree (and for three or more moduli, every pair agrees), splitting into coprime prime powers ($\\bmod 2$ and $\\bmod 9$) gives a unique solution modulo $\\operatorname{lcm}(m, n)$.',
+        note: 'When $m$ and $n$ share a factor $g = \\gcd(m, n)$, such as $m = 6$ and $n = 9$ with $g = 3$, both congruences must agree modulo $g$. If $a \\not\\equiv b \\pmod{g}$, no solution exists.\n\nWhen every pair of congruences agrees modulo their pairwise GCD, splitting into coprime prime powers, such as modulo $2$ and modulo $9$, gives a unique solution modulo $\\operatorname{lcm}(m, n)$.',
         tag: 'b41-noncop',
         chips: [{ text: 'Check $\\gcd(m, n) \\mid (a - b)$', tone: 'green', tag: 'b41-noncop' }],
       },

@@ -16,7 +16,7 @@ export const CH03_BRIDGES: ProofItemData[] = [
     keyIdea:
       'Every standard divisibility rule in base $b$ comes from reducing $b$ modulo a divisor $m$: since $b \\equiv 1 \\pmod{b - 1}$, we have $P(b) \\equiv P(1) = \\sum d_i \\pmod{b - 1}$, and since $b \\equiv -1 \\pmod{b + 1}$, we have $P(b) \\equiv P(-1) = \\sum (-1)^i d_i \\pmod{b + 1}$.',
     whyItWorks:
-      'Divisibility rules for $3, 9, 11, 7,$ and $13$ are often taught as unrelated procedures, yet all of them are instances of $P(u) \\equiv P(v) \\pmod m$ whenever $u \\equiv v \\pmod m$. Replacing $10$ by $1$ modulo $9$, by $-1$ modulo $11$, or replacing $1000 = 10^3$ by $-1$ modulo $1001 = 7 \\cdot 11 \\cdot 13$ reduces every place value at once.',
+      'Divisibility rules for $3, 9, 11, 7,$ and $13$ are often taught as unrelated procedures, yet all of them come from the single rule $P(u) \\equiv P(v) \\pmod m$ whenever $u \\equiv v \\pmod m$.\n\nReplacing $10$ by $1$ modulo $9$, by $-1$ modulo $11$, or replacing $1000 = 10^3$ by $-1$ modulo $1001 = 7 \\cdot 11 \\cdot 13$ reduces every place value at once.',
     steps: [
       {
         label: '1. Place value as polynomial evaluation',
@@ -101,7 +101,7 @@ export const CH03_BRIDGES: ProofItemData[] = [
           'N = \\underbrace{44\\dots 4}_{n}\\underbrace{88\\dots 8}_{n-1}9 = 4\\cdot \\frac{10^n - 1}{9}\\cdot 10^n + 8\\cdot \\frac{10^n - 1}{9} + 1',
           '= \\frac{4\\cdot 10^{2n} + 4\\cdot 10^n + 1}{9} = \\left(\\frac{2\\cdot 10^n + 1}{3}\\right)^2 = (\\underbrace{66\\dots 6}_{n-1}7)^2',
         ],
-        note: 'Writing $\\underbrace{88\\dots 8}_{n-1}9 = \\underbrace{88\\dots 8}_{n} + 1$ and setting $u = 10^n$ simplifies the $2n$-digit number to $\\frac{4u^2 + 4u + 1}{9} = \\left(\\frac{2u + 1}{3}\\right)^2$. Since $2 \\cdot 10^n + 1$ has digit sum $3$, it is divisible by $3$, proving $49 = 7^2$, $4489 = 67^2$, $444889 = 667^2$, and the general case for all $n \\ge 1$.',
+        note: 'Writing $\\underbrace{88\\dots 8}_{n-1}9 = \\underbrace{88\\dots 8}_{n} + 1$ and setting $u = 10^n$ simplifies the $2n$-digit number to $\\frac{4u^2 + 4u + 1}{9} = \\left(\\frac{2u + 1}{3}\\right)^2$.\n\nSince $2 \\cdot 10^n + 1$ has digit sum $3$, it is divisible by $3$. Thus the base is an integer, proving $49 = 7^2$, $4489 = 67^2$, $444889 = 667^2$, and the general case for all $n \\ge 1$.',
         isKeyManipulation: true,
         tag: 'b31-sq',
         chips: [{ text: '$44\\dots 488\\dots 89 = (66\\dots 67)^2$', tone: 'gold', tag: 'b31-sq' }],

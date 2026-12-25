@@ -128,7 +128,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/thm-5.13': {
     whyItWorks:
-      'In $\\mathbb{F}_p[X]$, Freshman’s Dream $(1 + X)^p = 1 + X^p$ iterates to $(1 + X)^{p^i} = 1 + X^{p^i}$. Expanding $(1 + X)^n = \\prod_i (1 + X^{p^i})^{n_i}$ using the base-$p$ digits of $n$ and comparing the coefficient of $X^m$ (using uniqueness of base-$p$ representation) multiplies the digit binomials $\\binom{n_i}{m_i}$.',
+      'In $\\mathbb{F}_p[X]$, Freshman’s Dream $(1 + X)^p = 1 + X^p$ iterates cleanly to $(1 + X)^{p^i} = 1 + X^{p^i}$. Writing $n$ in base $p$ therefore factors $(1 + X)^n = \\prod_i (1 + X^{p^i})^{n_i}$.\n\nBecause the base-$p$ representation of $m$ is unique, there is only one way to form $X^m$ across the factors, so its coefficient is simply the product of the digit binomials $\\binom{n_i}{m_i}$.',
     toyExample: {
       title: 'Computing C(43, 17) mod 5 via Base-5 Digits',
       setup: 'Write $43 = (133)_5$ and $17 = (032)_5$ in base $5$ (padding $17$ with a leading $0$), then multiply digitwise:',
@@ -160,7 +160,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/thm-5.18': {
     whyItWorks:
-      'Given any finite set $S$ of primes congruent to $1 \\pmod{4}$ with product $P$, any prime divisor $q$ of $(2P)^2 + 1$ is odd and satisfies $(2P)^2 \\equiv -1 \\pmod{q}$. Raising both sides to $(q - 1)/2$ and applying Fermat’s Little Theorem gives $(-1)^{(q-1)/2} \\equiv 1 \\pmod{q}$, so $q \\equiv 1 \\pmod{4}$. Because every prime in $S$ divides $2P$, $q$ cannot lie in $S$.',
+      'Given any finite set $S$ of primes congruent to $1 \\pmod{4}$ with product $P$, let $q$ be a prime divisor of $(2P)^2 + 1$. Then $q$ is odd and satisfies $(2P)^2 \\equiv -1 \\pmod{q}$.\n\nRaising both sides to $(q - 1)/2$ and applying Fermat’s Little Theorem gives $(-1)^{(q-1)/2} \\equiv 1 \\pmod{q}$, forcing $q \\equiv 1 \\pmod{4}$. Since every prime in $S$ divides $2P$, $q$ cannot lie in $S$.',
     toyExample: {
       title: 'Constructing a New 4k + 1 Prime from {5}',
       setup: 'Take $S = \\{5\\}$ and form $N = (2 \\cdot 5)^2 + 1$:',
@@ -203,7 +203,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/thm-5.3': {
     whyItWorks:
-      'By CRT, $a^{n-1} \\equiv 1 \\pmod{n}$ for all units $a$ requires $n - 1$ to be a multiple of the exponent of $(\\mathbb{Z}/p^k\\mathbb{Z})^\\times$ for each $p^k \\parallel n$. If $p^2 \\mid n$, then $a = 1 + n/p$ is coprime to $n$ (every prime factor of $n$ divides $n/p$), yet $n \\mid (n/p)^2$ forces $(1 + n/p)^{n-1} \\equiv 1 + (n - 1)(n/p) \\equiv 1 - n/p \\not\\equiv 1 \\pmod{n}$, ruling out square factors and leaving precisely square-free $n$ with $(p - 1) \\mid (n - 1)$ for all $p \\mid n$.',
+      'By CRT, $a^{n-1} \\equiv 1 \\pmod{n}$ holds for all units $a$ if and only if $n - 1$ is divisible by the group exponent of $(\\mathbb{Z}/p^k\\mathbb{Z})^\\times$ for every prime power $p^k \\parallel n$.\n\nIf $p^2 \\mid n$, then $a = 1 + n/p$ is coprime to $n$ since every prime factor of $n$ divides $n/p$. Yet $n \\mid (n/p)^2$ forces $(1 + n/p)^{n-1} \\equiv 1 - n/p \\not\\equiv 1 \\pmod{n}$, leaving precisely square-free $n$ with $(p - 1) \\mid (n - 1)$ for every $p \\mid n$.',
     toyExample: {
       title: 'Checking Korselt’s Criterion on 561 = 3 · 11 · 17',
       setup: 'Check the two Korselt conditions on $n = 561$ ($n - 1 = 560$):',
@@ -222,7 +222,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/thm-5.5': {
     whyItWorks:
-      'Over $\\mathbb{F}_p$ (for odd prime $p$), $-1$ is a square iff $(-1)^{(p-1)/2} \\equiv 1 \\pmod{p}$, which holds iff $p \\equiv 1 \\pmod{4}$. Pairing $k$ with $p - k \\equiv -k$ turns Wilson’s $(p - 1)! \\equiv -1$ into $(-1)^{(p-1)/2}\\bigl(((p - 1)/2)!\\bigr)^2 \\equiv -1$, giving an explicit solution when $p \\equiv 1 \\pmod{4}$.',
+      'For an odd prime $p$, $-1$ is a square in $\\mathbb{F}_p$ if and only if $(-1)^{(p-1)/2} \\equiv 1 \\pmod{p}$, which holds if and only if $p \\equiv 1 \\pmod{4}$.\n\nPairing $k$ with $p - k \\equiv -k$ rewrites Wilson’s congruence $(p - 1)! \\equiv -1$ as $(-1)^{(p-1)/2}\\bigl(((p - 1)/2)!\\bigr)^2 \\equiv -1 \\pmod{p}$, giving an explicit root whenever $p \\equiv 1 \\pmod{4}$.',
     toyExample: {
       title: 'Constructing a Square Root of −1 Modulo 13',
       setup: 'Since $13 \\equiv 1 \\pmod{4}$, compute $\\left(\\frac{13 - 1}{2}\\right)! = 6!$ modulo $13$:',
@@ -260,7 +260,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/lem-5.7': {
     whyItWorks:
-      'Because $p$ is the sole prime divisor of $p^e$, an integer $1 \\le k \\le p^e$ fails $\\gcd(k, p^e) = 1$ iff $p \\mid k$. There are $p^{e-1}$ multiples of $p$ up to $p^e$, leaving $p^e - p^{e-1}$ units.',
+      'Because $p$ is the sole prime divisor of $p^e$, an integer $1 \\le k \\le p^e$ fails $\\gcd(k, p^e) = 1$ if and only if $p \\mid k$. Exactly $p^{e-1}$ multiples of $p$ lie up to $p^e$, leaving $p^e - p^{e-1}$ units.',
     toyExample: {
       title: 'Counting Units in {1, …, 27}',
       setup: 'For $p^e = 3^3 = 27$, subtract the $3^2 = 9$ multiples of $3$:',
@@ -276,7 +276,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/lem-5.11': {
     whyItWorks:
-      'In $\\binom{p}{k} = \\frac{p!}{k!(p-k)!}$, the prime $p$ divides the numerator once and divides neither denominator factorial for $1 \\le k \\le p - 1$, giving $p \\mid \\binom{p}{k}$ and $\\frac{1}{p}\\binom{p}{k} = \\frac{1}{k}\\binom{p-1}{k-1} \\equiv \\frac{(-1)^{k-1}}{k} \\pmod{p}$. Comparing coefficients in $(1 + X)^p \\equiv 1 + X^p \\pmod{p}$ gives $\\binom{ap}{bp} \\equiv \\binom{a}{b}$ and $\\binom{k}{p} \\equiv \\lfloor k/p \\rfloor \\pmod{p}$.',
+      'In $\\binom{p}{k} = \\frac{p!}{k!(p-k)!}$ for $1 \\le k \\le p - 1$, the prime $p$ divides the numerator once and neither denominator factorial. Thus $p \\mid \\binom{p}{k}$ and $\\frac{1}{p}\\binom{p}{k} = \\frac{1}{k}\\binom{p-1}{k-1} \\equiv \\frac{(-1)^{k-1}}{k} \\pmod{p}$.\n\nExpanding $(1 + X)^p \\equiv 1 + X^p \\pmod{p}$ and comparing coefficients then yields both $\\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p}$ and $\\binom{k}{p} \\equiv \\lfloor k/p \\rfloor \\pmod{p}$.',
     toyExample: {
       title: 'Three Binomial Congruences Modulo p = 7',
       setup: 'Check the three basic congruences at $p = 7$:',
@@ -314,7 +314,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/lem-5.14': {
     whyItWorks:
-      'Because $\\mathbb{F}_p$ is a field, every nonzero element $1, \\dots, p - 1$ is a root of $X^{p-1} - 1$, forcing it to split completely into linear factors. For power sums $S_k$ when $(p - 1) \\nmid k$, writing $k = q(p - 1) + r$ ($1 \\le r \\le p - 2$) shows $X^r - 1$ has at most $r < p - 1$ roots in $\\mathbb{F}_p^\\times$, so some unit $c$ satisfies $c^k \\equiv c^r \\not\\equiv 1 \\pmod{p}$; scaling by $c$ permutes $\\mathbb{F}_p^\\times$ and gives $c^k S_k \\equiv S_k \\pmod{p}$, forcing $S_k \\equiv 0 \\pmod{p}$.',
+      'Because $\\mathbb{F}_p$ is a field, every nonzero element $1, \\dots, p - 1$ is a root of $X^{p-1} - 1$, so it splits completely into linear factors. When $(p - 1) \\nmid k$, write $k = q(p - 1) + r$ with $1 \\le r \\le p - 2$.\n\nSince $X^r - 1$ has at most $r < p - 1$ roots in $\\mathbb{F}_p^\\times$, some unit $c$ satisfies $c^k \\equiv c^r \\not\\equiv 1 \\pmod{p}$. Multiplying by $c$ permutes $\\mathbb{F}_p^\\times$ and gives $c^k S_k \\equiv S_k \\pmod{p}$, forcing $S_k \\equiv 0 \\pmod{p}$.',
     toyExample: {
       title: 'Power Sums Modulo 5',
       setup: 'Sum $1^k + 2^k + 3^k + 4^k$ modulo $p = 5$ for $k = 2$ ($4 \\nmid 2$) and $k = 4$ ($4 \\mid 4$):',
@@ -333,7 +333,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/lem-5.15': {
     whyItWorks:
-      'Split $n$ into prime powers $p^e \\parallel n$. Where $p \\mid a$, $a^k \\equiv 0 \\pmod{p^e}$ once $k \\ge e$, and $e \\le \\varphi(p^e) \\le \\varphi(n)$ (with equality $e = \\varphi(p^e)$ only at $p^e = 2$ and $p^e = 4$). Where $p \\nmid a$, $a^k$ cycles with period dividing $\\varphi(n)$. Thus for all $k \\ge \\varphi(n)$, the powers $a^k \\pmod{n}$ are periodic of period $\\varphi(n)$.',
+      'Split $n$ into prime powers $p^e \\parallel n$. Whenever $p \\mid a$, we have $a^k \\equiv 0 \\pmod{p^e}$ once $k \\ge e$, and $e \\le \\varphi(p^e) \\le \\varphi(n)$ holds for every prime power, with $e = \\varphi(p^e)$ only at $2$ and $4$.\n\nWhenever $p \\nmid a$, Euler’s Theorem makes $a^k \\pmod{p^e}$ cycle with period dividing $\\varphi(n)$. Combining both cases via CRT, $a^k \\pmod{n}$ is periodic with period $\\varphi(n)$ for all $k \\ge \\varphi(n)$.',
     toyExample: {
       title: 'Reducing 6^k Modulo 20 Without Coprimality',
       setup: 'Here $n = 20 = 4 \\cdot 5$, $\\varphi(20) = 8$, and $\\gcd(6, 20) = 2 > 1$. Track $6^k \\bmod 20$:',
@@ -356,7 +356,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/lem-5.16': {
     whyItWorks:
-      'Pairing each unit $a$ with $a^{-1}$ cancels every element of order $> 2$ from $P_n$, leaving the product of the $2$-torsion subgroup $S_n = \\{x : x^2 \\equiv 1 \\pmod{n}\\}$. For $n \\ge 3$, $|S_n| = 2^t$ partitions into $2^{t-1}$ disjoint pairs $\\{x, -x\\}$, each multiplying to $-1$; thus $P_n \\equiv (-1)^{2^{t-1}}$ is $-1$ when $t = 1$ ($n \\in \\{4, p^k, 2p^k\\}$, plus $n = 2$) and $+1$ when $t \\ge 2$ ($|S_n| \\ge 4$).',
+      'Pairing each unit $a$ with its inverse $a^{-1}$ cancels every element of order $> 2$ from $P_n$, leaving only the product of the $2$-torsion subgroup $S_n = \\{x : x^2 \\equiv 1 \\pmod{n}\\}$.\n\nFor $n \\ge 3$, the $2^t$ elements of $S_n$ form $2^{t-1}$ pairs $\\{x, -x\\}$, each multiplying to $-1$. Hence $P_n \\equiv (-1)^{2^{t-1}}$ is $-1$ when $t = 1$ (meaning $n \\in \\{4, p^k, 2p^k\\}$, plus $n = 2$) and $+1$ whenever $t \\ge 2$.',
     toyExample: {
       title: 'Product of Units Mod 10 vs. Mod 8',
       setup: 'Multiply all units modulo $10 = 2 \\cdot 5$ (cyclic) and modulo $8$ (non-cyclic):',
@@ -394,7 +394,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/thm-5.19': {
     whyItWorks:
-      'Every integer $n > 1$ has at most $n - 1$ units modulo $n$, with $\\varphi(n) = n - 1$ iff $n$ is prime. Exhibiting a base $a$ of order $n - 1$ (Lucas) or of order divisible by a known factor $F > \\sqrt{n}$ modulo every prime $p \\mid n$ (Pocklington) forces every prime factor of $n$ to exceed $\\sqrt{n}$, so $n$ must be prime.',
+      'Every integer $n > 1$ has at most $n - 1$ units modulo $n$, reaching $\\varphi(n) = n - 1$ if and only if $n$ is prime.\n\nExhibiting a base $a$ of order $n - 1$ in Lucas’s test, or of order divisible by a known factor $F > \\sqrt{n}$ modulo every prime $p \\mid n$ in Pocklington’s test, forces every prime factor of $n$ to exceed $\\sqrt{n}$, proving $n$ is prime.',
     toyExample: {
       title: 'Certifying n = 97 Is Prime via Proth’s Test',
       setup: 'Write $97 = 3 \\cdot 2^5 + 1$ ($k = 3 < 2^5 = 32$, so $F = 32 > \\sqrt{97}$) and compute $5^{48} \\bmod 97$ by repeated squaring:',

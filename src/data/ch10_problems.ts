@@ -25,7 +25,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $P \\in \\mathbb{Z}[X]$ satisfy $P(2) = 5$ and $P(5) = 23$.\n(a) Prove that there is no integer $n$ such that $P(n) = 12$.\n(b) Determine all possible remainders of $P(11)$ upon division by $18$, and exhibit a polynomial realizing every possible remainder.',
     keyIdea:
-      'Given two evaluations $P(2) = 5$ and $P(5) = 23$ of an integer polynomial, the natural first move is to apply $(a - b) \\mid (P(a) - P(b))$ to both anchor points: for (a) intersecting the divisor lists of $7$ and $11$ rules out $P(n) = 12$, and for (b) combining congruences modulo $9$ and $6$ pins down $P(11)$ modulo $\\operatorname{lcm}(9, 6) = 18$.',
+      'Given two evaluations $P(2) = 5$ and $P(5) = 23$ of an integer polynomial, start by applying $(a - b) \\mid (P(a) - P(b))$ to both anchor points.\n\nIn part (a), intersecting the divisor lists of $7$ and $11$ rules out $P(n) = 12$. In part (b), combining congruences modulo $9$ and $6$ pins down $P(11)$ modulo $\\operatorname{lcm}(9, 6) = 18$.',
     steps: [
       {
         label: '1. Apply Master Law to P(n) = 12',
@@ -71,7 +71,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'With two known integer evaluations $P(a)$ and $P(b)$, intersecting divisor lists eliminates unreachable values, while taking $\\operatorname{lcm}(c - a, c - b)$ restricts $P(c)$ modulo the combined modulus.',
     pitfall:
-      'Two frequent slips: (1) listing only positive divisors of $7$ and $-11$ in part (a), which misses valid negative candidates for $n - 2$ and $n - 5$; and (2) stopping after $P(11) \\equiv 5 \\pmod{18}$ in part (b) without exhibiting a witness polynomial such as $6X - 7$ to confirm the remainder is actually realized.',
+      'First, do not list only positive divisors of $7$ and $-11$ in part (a), or you will miss valid negative candidates for $n - 2$ and $n - 5$.\n\nSecond, do not stop after proving $P(11) \\equiv 5 \\pmod{18}$ in part (b): exhibit a concrete witness polynomial such as $6X - 7$ to confirm the remainder is actually realized.',
     relations: [
       { kind: 'requires', target: '10/thm-10.4' },
     ],
@@ -124,7 +124,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Over a composite modulus, split into prime powers via CRT and multiply root counts; over a prime modulus $p$, reduce modulo $X^p - X$ (replacing $X^p$ by $X$) to obtain the unique representative of degree at most $p - 1$.',
     pitfall:
-      'Do not misapply Lagrange’s Theorem to composite moduli (which would wrongly cap $x^2 \\equiv 1 \\pmod{24}$ at $2$ roots instead of $8$), and in part (b) do not treat $X^5 - 2X^2 + 3$ and $3X^2 + X + 3$ as identical formal polynomials in $\\mathbb{F}_5[X]$: they agree as functions on $\\mathbb{F}_5$ and modulo $X^5 - X$, not in degree.',
+      'Do not misapply Lagrange’s Theorem to composite moduli, which would wrongly cap $x^2 \\equiv 1 \\pmod{24}$ at $2$ roots instead of $8$.\n\nIn part (b), do not treat $X^5 - 2X^2 + 3$ and $3X^2 + X + 3$ as identical formal polynomials in $\\mathbb{F}_5[X]$: they agree as functions on $\\mathbb{F}_5$ and modulo $X^5 - X$, not in degree.',
     relations: [
       { kind: 'requires', target: '10/thm-10.7' },
       { kind: 'requires', target: '10/thm-10.8' },
@@ -171,7 +171,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
         math: [
           '1 < 2 < (\\tfrac{4}{3})^3,\\; 1 < 4 < (\\tfrac{5}{3})^3 \\implies 1 < \\sqrt[3]{2} < \\tfrac{4}{3},\\; 1 < \\sqrt[3]{4} < \\tfrac{5}{3} \\implies 2 < \\alpha < 3',
         ],
-        note: 'By the Monic Rational Root Theorem (Thm 10.6(c)), any rational root of $M(X) = X^3 - 6X - 6$ must be an integer. Since $1 < \\sqrt[3]{2} < 4/3$ and $1 < \\sqrt[3]{4} < 5/3$, we have $2 < \\alpha < 3$, so $\\alpha \\notin \\mathbb{Z}$ and hence $\\alpha \\notin \\mathbb{Q}$. (Alternatively, $M(X)$ is irreducible over $\\mathbb{Q}$ by Eisenstein at $p = 2$ or $p = 3$.)',
+        note: 'By the Monic Rational Root Theorem in Theorem 10.6(c), any rational root of $M(X) = X^3 - 6X - 6$ must be an integer. Since $1 < \\sqrt[3]{2} < 4/3$ and $1 < \\sqrt[3]{4} < 5/3$, we obtain $2 < \\alpha < 3$, so $\\alpha \\notin \\mathbb{Z}$ and hence $\\alpha \\notin \\mathbb{Q}$.\n\nAlternatively, $M(X)$ is irreducible over $\\mathbb{Q}$ by Eisenstein’s Criterion at $p = 2$ or $p = 3$.',
         isKeyManipulation: true,
         tag: 'l1.3-irrat',
         chips: [
@@ -183,7 +183,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'To prove a nested radical such as $\\sqrt[3]{2} + \\sqrt[3]{4}$ is irrational, construct a monic polynomial $M \\in \\mathbb{Z}[X]$ vanishing at $\\alpha$, then either trap $\\alpha$ strictly between two consecutive integers or apply Eisenstein’s Criterion.',
     pitfall:
-      'In part (a), ignoring the leading coefficient $6$ in the Rational Root Theorem misses the fractional roots $\\frac{1}{2}$ and $-\\frac{2}{3}$. In part (b), bracketing $2 < \\alpha < 3$ rules out rational roots only because $M(X) = X^3 - 6X - 6$ is monic in $\\mathbb{Z}[X]$; for a non-monic polynomial, a root in $(2, 3)$ can still be a rational fraction.',
+      'In part (a), ignoring the leading coefficient $6$ in the Rational Root Theorem misses the fractional roots $\\frac{1}{2}$ and $-\\frac{2}{3}$.\n\nIn part (b), trapping $2 < \\alpha < 3$ rules out rational roots only because $M(X) = X^3 - 6X - 6$ is monic in $\\mathbb{Z}[X]$; for a non-monic polynomial, a root in $(2, 3)$ can still be a rational fraction.',
     relations: [
       { kind: 'requires', target: '10/thm-10.6' },
     ],
@@ -243,7 +243,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'For evaluations at consecutive integers $0, 1, \\dots, d$, prefer the forward-difference triangle over a linear system: it yields the unique interpolant, verifies integer-valuedness via Pólya’s criterion, and makes evaluation at large integers fraction-free.',
     pitfall:
-      'Do not doubt that $P(X) = \\frac{2}{3}X^3 + \\frac{7}{3}X + 1$ is integer-valued merely because it has fractional coefficients: integer-valuedness depends on the Newton binomial coefficients $\\Delta^k P(0)$ lying in $\\mathbb{Z}$, not the monomial coefficients. Also remember to justify uniqueness via Theorem 10.10 ($\\deg P \\le 3$ at $4$ distinct nodes).',
+      'Do not doubt that $P(X) = \\frac{2}{3}X^3 + \\frac{7}{3}X + 1$ is integer-valued just because it has fractional coefficients. Integer-valuedness depends on the Newton coefficients $\\Delta^k P(0)$ lying in $\\mathbb{Z}$, not the monomial coefficients.\n\nAlso remember to justify uniqueness via Theorem 10.10, since $\\deg P \\le 3$ is pinned down by four distinct nodes.',
     relations: [
       { kind: 'requires', target: '10/def-10.9' },
       { kind: 'requires', target: '10/thm-10.10' },
@@ -304,7 +304,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'For degree $2$ or $3$ polynomials, ruling out rational roots already proves irreducibility over $\\mathbb{Q}$; for higher degrees (or cleaner proofs), check direct Eisenstein and shifts $X \\mapsto Y \\pm 1$.',
     pitfall:
-      'Three traps to avoid: (1) thinking a missing $X^4$ term blocks Eisenstein (its coefficient is $0$, which is divisible by every prime $p$); (2) forgetting to check both $p \\nmid a_n$ and $p^2 \\nmid a_0$; and (3) forgetting to note that $X = Y + 1$ is invertible over $\\mathbb{Q}$ and therefore preserves irreducibility.',
+      'First, a missing $X^4$ term never blocks Eisenstein, because its coefficient is $0$, which every prime $p$ divides. Second, always verify both $p \\nmid a_n$ and $p^2 \\nmid a_0$.\n\nThird, explicitly note that the shift $X = Y + 1$ is invertible over $\\mathbb{Q}$ and therefore preserves irreducibility.',
     relations: [
       { kind: 'requires', target: '10/lem-10.14' },
       { kind: 'requires', target: '10/thm-10.15' },
@@ -383,7 +383,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $x$ be a real number such that both $x^{2014} - x^{2004}$ and $x^{2009} - x^{2004}$ are integers. Prove that $x$ must be an integer.',
     keyIdea:
-      'Factoring out the shared power $x^{2004}$ exposes $x^{2004}(x^{10} - 1)$ and $x^{2004}(x^5 - 1)$, whose ratio simplifies cleanly to $x^5 + 1 \\in \\mathbb{Q}$; from $x^5 \\in \\mathbb{Q}$ and $x^{2004} \\in \\mathbb{Q}$, the relation $5 \\cdot 401 - 2004 = 1$ yields $x \\in \\mathbb{Q}$, and the Monic Rational Root Theorem upgrades rationality to integrality.',
+      'Factoring out the shared power $x^{2004}$ exposes $x^{2004}(x^{10} - 1)$ and $x^{2004}(x^5 - 1)$, whose ratio simplifies cleanly to $x^5 + 1 \\in \\mathbb{Q}$.\n\nFrom $x^5 \\in \\mathbb{Q}$ and $x^{2004} \\in \\mathbb{Q}$, the relation $5 \\cdot 401 - 2004 = 1$ yields $x \\in \\mathbb{Q}$, and the Monic Rational Root Theorem upgrades rationality to integrality.',
     steps: [
       {
         label: '1. Name the Integers and Handle Edge Case n = 0',
@@ -428,7 +428,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'A reliable two-step strategy for proving $x \\in \\mathbb{Z}$ from polynomial power relations: first establish $x \\in \\mathbb{Q}$ using algebraic ratios and Bézout on exponents, then promote $x \\in \\mathbb{Q}$ to $x \\in \\mathbb{Z}$ via the Monic Rational Root Theorem (Thm 10.6(c)).',
     pitfall:
-      'Dividing $m = x^{2014} - x^{2004}$ by $n = x^{2009} - x^{2004}$ without isolating $n = 0$ risks division by zero, and the hypothesis $x \\in \\mathbb{R}$ is genuinely needed in that branch (over $\\mathbb{C}$, $x = e^{2\\pi i/5}$ makes both differences equal to $0 \\in \\mathbb{Z}$ yet $x \\notin \\mathbb{Z}$). Stopping at $x \\in \\mathbb{Q}$ without invoking the Monic Rational Root Theorem also leaves the proof incomplete.',
+      'Dividing $m = x^{2014} - x^{2004}$ by $n = x^{2009} - x^{2004}$ without isolating $n = 0$ risks division by zero. The hypothesis $x \\in \\mathbb{R}$ is genuinely needed there: over $\\mathbb{C}$, $x = e^{2\\pi i/5}$ makes both differences $0 \\in \\mathbb{Z}$ yet $x \\notin \\mathbb{Z}$.\n\nAlso avoid stopping at $x \\in \\mathbb{Q}$: invoking the Monic Rational Root Theorem is essential to conclude $x \\in \\mathbb{Z}$.',
     relations: [
       { kind: 'requires', target: '10/lem-10.20' },
       { kind: 'requires', target: '10/thm-10.6' },
@@ -493,7 +493,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever a linear recurrence modulo $k$ has its trailing coefficient coprime to $k$, the state-transition map on residue tuples is bijective, forcing pure periodicity from index $0$ with no pre-period.',
     pitfall:
-      'Pigeonhole alone only establishes eventual periodicity ($u_{i+d} = u_i$ for some $i \\ge 0$), which does not prove that $c_0 = 0$ ever repeats unless you rewind to index $0$ via $\\gcd(k, b) = 1$. When $\\gcd(k, b) > 1$, the claim fails: for $c_{n+2} = c_{n+1} + 2c_n$ with $c_0 = 0, c_1 = 1$, every $c_n$ ($n \\ge 1$) is odd, so $2 \\nmid c_n$ for all $n \\ge 1$.',
+      'Pigeonhole alone gives only eventual periodicity, $u_{i+d} = u_i$ for some $i \\ge 0$, which never guarantees that $c_0 = 0$ repeats until you rewind to index $0$ using $\\gcd(k, b) = 1$.\n\nWhen $\\gcd(k, b) > 1$, the statement actually fails: for $c_{n+2} = c_{n+1} + 2c_n$ with $c_0 = 0, c_1 = 1$, every $c_n$ with $n \\ge 1$ is odd, so $2 \\nmid c_n$ for all $n \\ge 1$.',
     relations: [
       { kind: 'requires', target: '10/thm-10.4' },
       { kind: 'motivates', target: '10/l2.8' },
@@ -550,7 +550,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
         math: [
           'f(x) = x^4 + (2x^3 + x^2) + (4x^2 + 4x + 1) = x^4 + 2x^3 + 5x^2 + 4x + 1',
         ],
-        note: 'Direct evaluation confirms $f(i + \\omega) = 0$. Moreover, Step 2 gives $\\omega = \\alpha^2/(2\\alpha + 1) \\in \\mathbb{Q}(\\alpha)$ so $i \\in \\mathbb{Q}(\\alpha)$ as well, showing $[\\mathbb{Q}(\\alpha) : \\mathbb{Q}] = [\\mathbb{Q}(i, \\sqrt{3}) : \\mathbb{Q}] = 4$ (as $\\sqrt{3} \\notin \\mathbb{Q}(i)$), so $f$ is in fact the minimal polynomial of $i + \\omega$.',
+        note: 'Direct evaluation confirms $f(i + \\omega) = 0$. Moreover, Step 2 gives $\\omega = \\alpha^2/(2\\alpha + 1) \\in \\mathbb{Q}(\\alpha)$, so $i \\in \\mathbb{Q}(\\alpha)$ as well.\n\nBecause $\\sqrt{3} \\notin \\mathbb{Q}(i)$, we have $[\\mathbb{Q}(\\alpha) : \\mathbb{Q}] = [\\mathbb{Q}(i, \\sqrt{3}) : \\mathbb{Q}] = 4$, proving that $f$ is in fact the minimal polynomial of $i + \\omega$.',
         tag: 'l2.4-exp',
         chips: [{ text: 'x⁴ + 2x³ + 5x² + 4x + 1', tone: 'gold', tag: 'l2.4-exp' }],
       },
@@ -558,7 +558,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'To construct an integer polynomial vanishing at a sum $\\alpha = \\beta + \\gamma$ of two quadratic algebraic numbers, isolate one summand, apply its quadratic relation, solve linearly for the other summand, and substitute into the second quadratic relation.',
     pitfall:
-      'Squaring $\\alpha = i + \\omega$ directly without isolating $i$ mixes $i$, $\\omega$, and $i\\omega$ across multiple steps and invites sign slips. Also check $2\\alpha + 1 \\neq 0$ before writing $\\omega = \\alpha^2 / (2\\alpha + 1)$ (or bypass division altogether by multiplying $\\omega^2 + \\omega + 1 = 0$ by $(2\\alpha + 1)^2$ as in Step 3).',
+      'Squaring $\\alpha = i + \\omega$ directly without isolating $i$ mixes $i$, $\\omega$, and $i\\omega$ across multiple steps and invites sign slips.\n\nAlso verify $2\\alpha + 1 \\neq 0$ before writing $\\omega = \\alpha^2 / (2\\alpha + 1)$, or bypass division altogether by multiplying $\\omega^2 + \\omega + 1 = 0$ by $(2\\alpha + 1)^2$ as in Step 3.',
     relations: [
       { kind: 'requires', target: '10/def-10.17' },
       { kind: 'requires', target: '10/thm-10.18' },
@@ -614,7 +614,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Before testing specific factors or bounding roots of $P \\in \\mathbb{Z}[X]$, check $P(0)$ and $P(1)$ modulo $2$: if both are odd, $P$ has no integer roots, and if $P$ is monic, no rational roots either.',
     pitfall:
-      'Two common overclaims: (1) concluding that $P$ is irreducible over $\\mathbb{Q}$ from $P(0)$ and $P(1)$ being odd (for degree $\\ge 4$, $(X^2 + X + 1)^2$ is monic with $P(0) = 1$ and $P(1) = 9$ both odd yet reducible in $\\mathbb{Z}[X]$); and (2) forgetting that monicity is required to rule out fractional rational roots ($2X - 1$ has $P(0) = -1$ and $P(1) = 1$ both odd yet vanishes at $X = \\frac{1}{2}$).',
+      'First, having $P(0)$ and $P(1)$ both odd does not imply $P$ is irreducible over $\\mathbb{Q}$. For degree $\\ge 4$, $(X^2 + X + 1)^2$ is monic with $P(0) = 1$ and $P(1) = 9$ both odd yet reducible in $\\mathbb{Z}[X]$.\n\nSecond, remember that monicity is needed to exclude fractional rational roots: $2X - 1$ has $P(0) = -1$ and $P(1) = 1$ both odd yet vanishes at $X = \\frac{1}{2}$.',
     relations: [
       { kind: 'requires', target: '10/thm-10.4' },
       { kind: 'requires', target: '10/thm-10.6' },
@@ -670,7 +670,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Instead of testing every divisor of the constant term, bracket a real root of a monic $\\mathbb{Z}[X]$ polynomial between two consecutive integers: lying strictly inside $(k, k + 1)$ rules out integrality and hence rationality at once.',
     pitfall:
-      'Checking only $g(1) < 0 < g(2)$ proves existence of a root in $(1, 2)$, not uniqueness: without showing $g\'(x) = 5x^4 + 1 > 0$ on $\\mathbb{R}$, a separate real root outside $(1, 2)$ would not be excluded. Also remember that $r \\in (1, 2) \\implies r \\notin \\mathbb{Q}$ relies strictly on $X^5 + X - 10$ being monic in $\\mathbb{Z}[X]$.',
+      'Checking only $g(1) < 0 < g(2)$ proves existence of a root in $(1, 2)$, not uniqueness. Without showing $g\'(x) = 5x^4 + 1 > 0$ on $\\mathbb{R}$, another real root outside $(1, 2)$ is not ruled out.\n\nAlso remember that $r \\in (1, 2) \\implies r \\notin \\mathbb{Q}$ relies strictly on $X^5 + X - 10$ being monic in $\\mathbb{Z}[X]$.',
     relations: [
       { kind: 'requires', target: '10/thm-10.6' },
     ],
@@ -788,7 +788,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'For multiplicative-additive recurrences on MCQ papers, cross-check the final term with a doubling or splitting identity such as $f(7) = f(3)f(4) - f(1)$ to verify every arithmetic step.',
     pitfall:
-      'Two traps on this recurrence: (1) setting $x = y = 0$ gives $f(0)^2 = 2f(0)$, which admits the extraneous branch $f(0) = 0$ (ruled out only by plugging $x = 1, y = 0$ with $f(1) = 3 \\neq 0$); and (2) flipping the sign to $+f(n - 1)$ instead of $-f(n - 1)$, or stopping at $f(5) = 123$ or $f(6) = 322$ (both planted as MCQ distractors).',
+      'First, setting $x = y = 0$ gives $f(0)^2 = 2f(0)$, which admits the extraneous branch $f(0) = 0$. You rule it out only by substituting $x = 1, y = 0$ and using $f(1) = 3 \\neq 0$.\n\nSecond, watch for sign slips that turn $-f(n - 1)$ into $+f(n - 1)$, and do not stop early at $f(5) = 123$ or $f(6) = 322$, both planted as MCQ distractors.',
   },
 
   // =========================================================================
@@ -808,7 +808,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $P(X) \\in \\mathbb{Z}[X]$ be a polynomial of degree $n > 1$, and let $k \\ge 1$ be a positive integer. Define $Q(X) := P(P(\\cdots P(X)\\cdots))$ ($k$ times). Prove that there are at most $n$ integers $t$ such that $Q(t) = t$.',
     keyIdea:
-      'An arbitrary iterate $P^{(k)}(t) = t$ has degree $n^k$, so the first move is to invoke Theorem 10.5 to collapse every integer solution to $P(P(t)) = t$; if a genuine $2$-cycle $\\{t_0, t_1\\}$ exists, cross-divisibility against $t_0$ and $t_1$ forces every periodic point $t$ to share the midpoint $P(t) + t = t_0 + t_1$, reducing the count to a degree-$n$ equation.',
+      'An arbitrary iterate $P^{(k)}(t) = t$ has degree $n^k$, so the first move is to invoke Theorem 10.5 to collapse every integer solution to $P(P(t)) = t$.\n\nIf a genuine $2$-cycle $\\{t_0, t_1\\}$ exists, cross-divisibility against $t_0$ and $t_1$ forces every periodic point $t$ to share the midpoint $P(t) + t = t_0 + t_1$, reducing the count to a degree-$n$ equation.',
     steps: [
       {
         label: '1. Collapse Every Solution to P(P(t)) = t via Thm 10.5',
@@ -846,7 +846,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           't - t_0 = u - t_1 \\;\\text{and}\\; t - t_1 = u - t_0 \\implies t_1 - t_0 = t_0 - t_1 \\implies t_0 = t_1 \\; (\\bot)',
           '\\text{Therefore } t - t_0 = -(u - t_1) \\implies P(t) + t = t_0 + t_1 \\quad (\\forall t \\in S)',
         ],
-        note: 'Inspect the sign choices: if both are $+$, subtracting gives $t_1 - t_0 = t_0 - t_1$, contradicting $t_0 \\neq t_1$; if $t - t_0 = u - t_1$ and $t - t_1 = -(u - t_0)$, adding gives $t = t_0$ (which already satisfies $u + t = t_1 + t_0$); if $t - t_0 = -(u - t_1)$, then $u + t = t_0 + t_1$ directly. Since $\\deg P = n > 1$, every $t \\in S$ is a root of the nonzero degree-$n$ polynomial $P(X) + X - (t_0 + t_1)$, giving $|S| \\le n$.',
+        note: 'Check the sign combinations in turn. If both signs are $+$, subtracting gives $t_1 - t_0 = t_0 - t_1$, contradicting $t_0 \\neq t_1$. If $t - t_0 = u - t_1$ and $t - t_1 = -(u - t_0)$, adding gives $t = t_0$, which already satisfies $u + t = t_1 + t_0$.\n\nFinally, if $t - t_0 = -(u - t_1)$, then $u + t = t_0 + t_1$ directly. Since $\\deg P = n > 1$, every $t \\in S$ is a root of the nonzero degree-$n$ polynomial $P(X) + X - (t_0 + t_1)$, proving $|S| \\le n$.',
         isKeyManipulation: true,
         tag: 'l3.1-mirror',
         chips: [
@@ -858,7 +858,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'In IMO 2006 Q5, mutual divisibility against a single $2$-cycle forces all periodic integer points of $P \\in \\mathbb{Z}[X]$ to share the same midpoint $(t + P(t))/2 = (t_0 + t_1)/2$, reducing a degree-$n^k$ root count to a single degree-$n$ polynomial.',
     pitfall:
-      'Two subtle traps: (1) forgetting where $\\deg P = n > 1$ enters the proof (for $n = 1$, $P(X) = X$ makes $P(X) - X \\equiv 0$ and $P(X) = c - X$ makes $P(X) + X - c \\equiv 0$, admitting infinitely many periodic integers); and (2) missing the mixed-sign branch $t - t_0 = u - t_1$ with $t - t_1 = -(u - t_0)$, which gives $t = t_0$ (already satisfying $P(t) + t = t_0 + t_1$) rather than a contradiction.',
+      'First, never forget where $\\deg P = n > 1$ enters the proof. At $n = 1$, $P(X) = X$ makes $P(X) - X \\equiv 0$ and $P(X) = c - X$ makes $P(X) + X - c \\equiv 0$, admitting infinitely many periodic integers.\n\nSecond, do not overlook the mixed-sign branch $t - t_0 = u - t_1$ with $t - t_1 = -(u - t_0)$: it forces $t = t_0$, which already satisfies $P(t) + t = t_0 + t_1$, rather than a contradiction.',
     relations: [
       { kind: 'requires', target: '10/thm-10.4' },
       { kind: 'requires', target: '10/thm-10.5' },
@@ -878,7 +878,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $P(X) \\in \\mathbb{Z}[X]$ be any non-constant polynomial, and let $k, m \\ge 1$ be positive integers. Prove that there exist infinitely many positive integers $n$ such that each of the $k$ consecutive polynomial values $P(n + 1), P(n + 2), \\dots, P(n + k)$ is nonzero and has at least $m$ distinct prime divisors.',
     keyIdea:
-      'Wanting $k$ consecutive polynomial values $P(n + i)$ to each have at least $m$ distinct prime factors echoes the CRT pool construction of WE 10.31, except now the primes must actually divide values of $P$; Schur’s Theorem (Thm 10.12) supplies $km$ distinct primes $p_{i,j}$ with roots $P(r_{i,j}) \\equiv 0 \\pmod{p_{i,j}}$ that CRT aligns via $n \\equiv r_{i,j} - i \\pmod{p_{i,j}}$.',
+      'Wanting $k$ consecutive polynomial values $P(n + i)$ to each carry at least $m$ distinct prime factors echoes the CRT pool construction of WE 10.31, except the primes must actually divide values of $P$.\n\nSchur’s Theorem (Thm 10.12) supplies $km$ distinct primes $p_{i,j}$ with roots $P(r_{i,j}) \\equiv 0 \\pmod{p_{i,j}}$, and CRT aligns them via $n \\equiv r_{i,j} - i \\pmod{p_{i,j}}$.',
     steps: [
       {
         label: '1. Harvest km Distinct Prime Divisors via Schur’s Theorem',
@@ -917,7 +917,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'In polynomial CRT constructions, always include the non-zero safeguard explicitly: $0$ is divisible by every prime, so lift $n$ past the largest real root of $P$ before counting prime divisors.',
     pitfall:
-      'Two gaps commonly lose marks here: (1) forgetting to lift $n$ past the largest real root of $P$ so that $P(n + i) \\neq 0$ (as $0$ is divisible by every prime and fails the nonzero requirement); and (2) reusing any Schur prime across two indices $(i, j)$, which breaks pairwise coprimality of the CRT moduli.',
+      'First, remember to lift $n$ past the largest real root of $P$ so that $P(n + i) \\neq 0$: zero is divisible by every prime and violates the nonzero requirement.\n\nSecond, never reuse any Schur prime across two indices $(i, j)$, or you break pairwise coprimality of the CRT moduli.',
     relations: [
       { kind: 'requires', target: '10/thm-10.12' },
       { kind: 'requires', target: '10/thm-10.4' },
@@ -990,7 +990,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $r \\in \\mathbb{Q}$ be a rational number.\n(a) Prove that $2\\cos(r\\pi)$ is an algebraic integer ($2\\cos(r\\pi) \\in \\overline{\\mathbb{Z}}$).\n(b) Deduce **Niven’s Theorem**: if $\\cos(r\\pi) \\in \\mathbb{Q}$, then $\\cos(r\\pi) \\in \\{0, \\pm\\tfrac{1}{2}, \\pm 1\\}$.\n(c) Deduce the complete rational values of $\\sin(r\\pi)$ and $\\tan(r\\pi)$ for $r \\in \\mathbb{Q}$.',
     keyIdea:
-      'Relating $\\cos(r\\pi)$ to roots of unity via $2\\cos(r\\pi) = \\zeta + \\zeta^{-1}$ moves the problem into the ring of algebraic integers $\\overline{\\mathbb{Z}}$: since $\\zeta$ and $\\zeta^{-1}$ satisfy $X^{2b} - 1 = 0$, ring closure gives $2\\cos(r\\pi) \\in \\overline{\\mathbb{Z}}$, so rationality forces $2\\cos(r\\pi) \\in \\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z} \\cap [-2, 2]$.',
+      'Relating $\\cos(r\\pi)$ to roots of unity via $2\\cos(r\\pi) = \\zeta + \\zeta^{-1}$ moves the problem into the ring of algebraic integers $\\overline{\\mathbb{Z}}$.\n\nBecause $\\zeta$ and $\\zeta^{-1}$ satisfy $X^{2b} - 1 = 0$, ring closure puts $2\\cos(r\\pi)$ in $\\overline{\\mathbb{Z}}$, so rationality forces $2\\cos(r\\pi) \\in \\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z} \\cap [-2, 2]$.',
     steps: [
       {
         label: '1. Express 2 cos(rπ) Using a Root of Unity ζ',
@@ -1020,7 +1020,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           '\\sin(r\\pi) = \\cos\\bigl((\\tfrac{1}{2} - r)\\pi\\bigr) \\in \\{0, \\pm\\tfrac{1}{2}, \\pm 1\\}',
           't := \\tan(r\\pi) \\in \\mathbb{Q} \\implies \\cos(2r\\pi) = \\frac{1 - t^2}{1 + t^2} \\in \\{0, \\pm\\tfrac{1}{2}, \\pm 1\\} \\implies t \\in \\{0, \\pm 1\\}',
         ],
-        note: 'Testing each value of $\\frac{1 - t^2}{1 + t^2}$: $1$ gives $t = 0$; $0$ gives $t = \\pm 1$; $-1$ has no real solution; and $\\pm \\frac{1}{2}$ give $t^2 = \\frac{1}{3}$ or $3$ (irrational). All listed values are attained: $\\sin(r\\pi)$ hits $0, \\pm\\frac{1}{2}, \\pm 1$ at $r = 0, \\pm\\frac{1}{6}, \\pm\\frac{1}{2}$, and $\\tan(r\\pi)$ hits $0, \\pm 1$ at $r = 0, \\pm\\frac{1}{4}$.',
+        note: 'Test each candidate value of $\\frac{1 - t^2}{1 + t^2}$ in turn. Taking $1$ gives $t = 0$, taking $0$ gives $t = \\pm 1$, taking $-1$ has no real solution, and taking $\\pm \\frac{1}{2}$ gives $t^2 = \\frac{1}{3}$ or $3$, both irrational.\n\nEvery remaining value is attained: $\\sin(r\\pi)$ hits $0, \\pm\\frac{1}{2}, \\pm 1$ at $r = 0, \\pm\\frac{1}{6}, \\pm\\frac{1}{2}$, and $\\tan(r\\pi)$ hits $0, \\pm 1$ at $r = 0, \\pm\\frac{1}{4}$.',
         isKeyManipulation: true,
         tag: 'l3.4-tan',
         chips: [
@@ -1032,7 +1032,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Algebraic integers turn Niven’s Theorem into a three-line argument, and the same method classifies rational values of any bounded integer linear combination of roots of unity.',
     pitfall:
-      'Trying to prove $\\cos(r\\pi) \\in \\overline{\\mathbb{Z}}$ directly fails because $\\cos(\\pi/3) = \\frac{1}{2} \\notin \\overline{\\mathbb{Z}}$; doubling to $2\\cos(r\\pi) = \\zeta + \\zeta^{-1}$ is essential so the sum lies in $\\overline{\\mathbb{Z}}$. In part (c), also remember that $\\tan(r\\pi)$ is undefined for $r \\in \\mathbb{Z} + \\frac{1}{2}$ and rule out $\\frac{1 - t^2}{1 + t^2} = \\pm\\frac{1}{2}$ explicitly via irrationality of $\\sqrt{3}$.',
+      'Trying to prove $\\cos(r\\pi) \\in \\overline{\\mathbb{Z}}$ directly fails because $\\cos(\\pi/3) = \\frac{1}{2} \\notin \\overline{\\mathbb{Z}}$. Doubling to $2\\cos(r\\pi) = \\zeta + \\zeta^{-1}$ is essential to land inside $\\overline{\\mathbb{Z}}$.\n\nIn part (c), also note that $\\tan(r\\pi)$ is undefined when $r \\in \\mathbb{Z} + \\frac{1}{2}$, and explicitly rule out $\\frac{1 - t^2}{1 + t^2} = \\pm\\frac{1}{2}$ using the irrationality of $\\sqrt{3}$.',
     relations: [
       { kind: 'requires', target: '10/def-10.17' },
       { kind: 'requires', target: '10/thm-10.19' },
@@ -1052,7 +1052,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Prove that for every positive integer $n \\ge 1$, there exists a strictly increasing $n$-term arithmetic progression $M, 2M, 3M, \\dots, nM$ consisting entirely of **proper perfect powers** (integers of the form $m^k$ with integers $m \\ge 2$ and $k \\ge 2$).',
     keyIdea:
-      'Making $M, 2M, \\dots, nM$ simultaneous perfect powers is obstructed if we assign primes directly to each term, because the multipliers $1, 2, \\dots, n$ share small prime factors; instead, restrict $M$ to primes $p_j \\le n$ and apply exponent-level CRT to $e_j = v_{p_j}(M)$ modulo $n$ distinct prime target exponents $q_1, \\dots, q_n$.',
+      'Assigning primes directly to $M, 2M, \\dots, nM$ fails because the multipliers $1, 2, \\dots, n$ share small prime factors.\n\nInstead, build $M$ purely from primes $p_j \\le n$ and apply exponent-level CRT to $e_j = v_{p_j}(M)$ modulo $n$ distinct prime target exponents $q_1, \\dots, q_n$.',
     steps: [
       {
         label: '1. Parametrize M Over the Primes ≤ n',
@@ -1097,6 +1097,6 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'When a construction requires several related multiples $iM$ to be perfect powers simultaneously, move CRT up into the $p$-adic exponents $e_j = v_{p_j}(M)$ modulo distinct prime target exponents $q_i$.',
     pitfall:
-      'Three easy traps: (1) trying to assign primes directly to $iM$ via ordinary CRT fails because $1, 2, \\dots, n$ share small prime factors; (2) permitting $e_j = 0$ in the CRT lift can yield $M = 1$, violating the proper perfect-power condition $m \\ge 2$ (and $n = 1$ needs an explicit witness like $M = 4$ because no prime is $\\le 1$); and (3) forgetting that the target exponents $q_1, \\dots, q_n$ must be pairwise coprime for CRT to apply.',
+      'First, assigning primes directly to $iM$ via ordinary CRT fails because $1, 2, \\dots, n$ share small prime factors. Second, allowing $e_j = 0$ can yield $M = 1$, violating $m \\ge 2$. Give an explicit witness like $M = 4$ for $n = 1$, since no prime is $\\le 1$.\n\nThird, remember that the target exponents $q_1, \\dots, q_n$ must be pairwise coprime for CRT to apply.',
   },
 ];

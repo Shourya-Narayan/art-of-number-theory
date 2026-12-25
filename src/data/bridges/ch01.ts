@@ -83,7 +83,7 @@ export const CH01_BRIDGES: ProofItemData[] = [
     keyIdea:
       'No strictly decreasing sequence of nonnegative integers can continue indefinitely. Consequently, if every positive counterexample produces a strictly smaller positive counterexample, the set of counterexamples must be empty.',
     whyItWorks:
-      'Ordinary induction steps from $n - 1$ to $n$, whereas Strong Induction assumes all cases $1, \\dots, n - 1$, which is needed whenever factoring $n = ab$ produces smaller divisors $a, b < n$. Well-Ordering packages the same logic by contradiction: if any case fails, a minimal failing case exists and cannot be reduced to a smaller one.',
+      'Ordinary induction steps from $n - 1$ to $n$, whereas Strong Induction assumes all earlier cases $1, \\dots, n - 1$. That broader assumption is essential whenever factoring $n = ab$ splits $n$ into smaller divisors $a, b < n$.\n\nWell-Ordering packages the exact same logic by contradiction: if any case fails, a smallest failing case exists and cannot be reduced to a smaller one.',
     steps: [
       {
         label: '1. Choosing a minimal counterexample',

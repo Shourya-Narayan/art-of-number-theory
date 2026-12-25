@@ -60,7 +60,7 @@ export const CH09_BRIDGES: ProofItemData[] = [
     takeaway:
       'Translate $a^N \\equiv 1 \\pmod{p}$ into $\\operatorname{ord}_p(a) \\mid \\gcd(N, p - 1)$, use $a^{2^k} \\equiv -1$ to pin down exact order $2^{k+1}$, and use primitive roots to convert power congruences into linear congruences modulo $p - 1$.',
     pitfall:
-      'Concluding $\\operatorname{ord}_p(a) = k$ from $a^k \\equiv 1 \\pmod{p}$ alone, or assuming every modulus $m$ has a primitive root. The congruence $a^k \\equiv 1 \\pmod{p}$ gives only $\\operatorname{ord}_p(a) \\mid k$ until proper divisors of $k$ are ruled out, and for composite $m \\notin \\{1, 2, 4, p^k, 2p^k\\}$ no unit ever reaches order $\\varphi(m)$ (Thm 9.9).',
+      'Do not conclude $\\operatorname{ord}_p(a) = k$ from $a^k \\equiv 1 \\pmod{p}$ alone. That congruence proves only $\\operatorname{ord}_p(a) \\mid k$ until every proper divisor of $k$ is ruled out.\n\nLikewise, do not assume every modulus $m$ admits a primitive root. Whenever $m \\notin \\{1, 2, 4, p^k, 2p^k\\}$, Theorem 9.9 shows that no unit modulo $m$ ever reaches order $\\varphi(m)$.',
     relations: [
       { kind: 'appliesTo', target: '9/l1.5' },
       { kind: 'motivates', target: '9/def-9.1' },

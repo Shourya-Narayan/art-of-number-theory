@@ -15,7 +15,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'For any positive integer $n$, let $f_1(n)$ denote the number of positive divisors of $n$ congruent to $1 \\pmod{3}$, and let $f_2(n)$ denote the number of positive divisors of $n$ congruent to $2 \\pmod{3}$. Define $f(n) = f_1(n) - f_2(n)$. (a) Prove that $f$ is multiplicative, i.e., $f(mn) = f(m)f(n)$ whenever $\\gcd(m, n) = 1$. (b) Compute $f(5^{2022})$ and $f(21^{2022})$.',
     keyIdea:
-      'To prove $f$ is multiplicative without casework on divisors of $mn$, encode the signs with the completely multiplicative mod-$3$ character $\\chi(d) \\in \\{1, -1, 0\\}$ for $d \\equiv 1, 2, 0 \\pmod{3}$. Then $f(n) = \\sum_{d \\mid n} \\chi(d)$ is multiplicative by Thm 6.9, and evaluating $f(p^k)$ across the three prime classes mod $3$ resolves part (b) directly.',
+      'To prove $f$ is multiplicative without casework on divisors of $mn$, encode the signs with the completely multiplicative mod-$3$ character $\\chi(d) \\in \\{1, -1, 0\\}$ for $d \\equiv 1, 2, 0 \\pmod{3}$.\n\nThen $f(n) = \\sum_{d \\mid n} \\chi(d)$ is multiplicative by Thm 6.9, and evaluating $f(p^k)$ across the three prime classes modulo $3$ resolves part (b) directly.',
     steps: [
       {
         label: '1. Express f(n) as a divisor sum of a mod-3 character χ',
@@ -101,7 +101,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           '\\text{Cubes (all } 3 \\mid e_i\\text{): } \\{2022\\} \\; (3 \\mid 2022), \\quad \\{6, 288\\} \\; (3 \\mid 6, 288)',
           '\\text{Non-cubes: } \\{16, 118\\} \\; (3 \\nmid 16), \\quad \\{6, 16, 16\\} \\; (3 \\nmid 16)',
         ],
-        note: 'An integer $n = \\prod p_i^{e_i}$ is a perfect cube iff every exponent $e_i$ is divisible by $3$. Notice $2022 = 3 \\cdot 674$, $6 = 3 \\cdot 2$, and $288 = 3 \\cdot 96$ are all multiples of $3$, whereas $16 \\equiv 1 \\pmod{3}$ and $118 \\equiv 1 \\pmod{3}$ are not.',
+        note: 'An integer $n = \\prod p_i^{e_i}$ is a perfect cube if and only if every exponent $e_i$ is divisible by $3$. Notice that $2022 = 3 \\cdot 674$, $6 = 3 \\cdot 2$, and $288 = 3 \\cdot 96$ are all multiples of $3$, whereas $16 \\equiv 1 \\pmod{3}$ and $118 \\equiv 1 \\pmod{3}$ are not.',
         isKeyManipulation: true,
         tag: 'cube-split',
         chips: [{ text: 'Non-cubes: $\\{16,118\\}$ and $\\{6,16,16\\}$', tone: 'green', tag: 'cube-split' }],
@@ -128,7 +128,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Keep recent year factorizations ready ($2023 = 7 \\cdot 17^2$, $2024 = 2^3 \\cdot 11 \\cdot 23$, $2025 = 3^4 \\cdot 5^2$, $2026 = 2 \\cdot 1013$): problems fixing $\\tau(n)$ and a finite prime set often yield an exact count of non-powers that triggers Pigeonhole.',
     pitfall:
-      'Two counting errors break the pigeonhole bound $50 < 51$: overcounting the symmetric template $p^6 q^{16} r^{16}$ as $5 \\cdot 4 \\cdot 3 = 60$ instead of dividing by $2!$ for the equal exponents $16, 16$ (giving $5 \\cdot \\binom{4}{2} = 30$), or omitting the two-factor splitting $2023 = 17 \\cdot 119$ corresponding to $\\{16, 118\\}$.',
+      'Two counting slips break the pigeonhole bound $50 < 51$. First, do not overcount the symmetric template $p^6 q^{16} r^{16}$ as $5 \\cdot 4 \\cdot 3 = 60$; dividing by $2!$ for the equal exponents $16, 16$ gives $5 \\cdot \\binom{4}{2} = 30$.\n\nSecond, do not miss the two-factor splitting $2023 = 17 \\cdot 119$, which yields the exponent multiset $\\{16, 118\\}$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -168,7 +168,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Select the exact MCQ option',
         math: ['\\text{Correct option: (C) } n^{27/2}'],
-        note: 'Beware the distractors (A) $n^{13}$ (forgetting the central divisor $\\sqrt{n}$) and (D) $n^{14}$ (over-counting $\\sqrt{n}$ as a full factor of $n$).',
+        note: 'Beware the distractors: option (A), $n^{13}$, drops the unpaired central divisor $\\sqrt{n}$, while option (D), $n^{14}$, overcounts $\\sqrt{n}$ as a full factor of $n$.',
         tag: 'opt-c',
         chips: [{ text: 'Answer: (C) $n^{27/2}$', tone: 'gold', tag: 'opt-c' }],
       },
@@ -226,7 +226,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Recognizing $\\sum_{d\\mid n} 1/d = \\sigma(n)/n$ (Thm 6.3(3)) immediately resolves reciprocal-divisor sums without needing the prime factorization of $n$.',
     pitfall:
-      'Do not pick option (D) ("cannot be uniquely determined") just because several integers satisfy $\\sigma(n) = 72$ ($n = 30, 46, 51, 55, 71$): option (C) is explicitly written in terms of $n$ as $72/n$, which holds universally for every such $n$. Also avoid inverting the sum naively to $1/72$.',
+      'Do not pick option (D), "cannot be uniquely determined", just because several integers such as $n = 30, 46, 51, 55, 71$ satisfy $\\sigma(n) = 72$.\n\nOption (C) is written explicitly in terms of $n$ as $72/n$, which holds for every such $n$. Also avoid inverting the sum naively to $1/72$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.3' },
     ],
@@ -521,7 +521,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Keep this two-step pattern ready: any odd prime dividing $a^{2^n} + 1$ satisfies $\\operatorname{ord}_p(a) = 2^{n+1} \\mid (p - 1)$, and choosing $a = 2\\prod p_i$ yields infinitely many primes $\\equiv 1 \\pmod{2^{n+1}}$ by elementary order arithmetic.',
     pitfall:
-      'Part (a) requires $p$ to be an odd prime: for odd $a$, $p = 2$ divides $a^{2^n} + 1$ even though $2 \\not\\equiv 1 \\pmod{2^{n+1}}$. That is why part (b) puts the factor $2$ inside $a = 2 p_1 \\cdots p_k$: making $a$ even forces $N = a^{2^n} + 1$ to be odd, so every prime divisor $q \\mid N$ is odd and satisfies part (a).',
+      'Part (a) requires $p$ to be an odd prime: for odd $a$, the prime $p = 2$ divides $a^{2^n} + 1$ even though $2 \\not\\equiv 1 \\pmod{2^{n+1}}$.\n\nThat is why part (b) includes the factor $2$ in $a = 2 p_1 \\cdots p_k$. Making $a$ even ensures $N = a^{2^n} + 1$ is odd, so every prime divisor $q \\mid N$ is odd and meets the hypothesis above.',
   },
   {
     id: 'l3.1',
@@ -581,7 +581,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           'R(3, 1) = \\frac{3}{5} \\implies \\prod_{\\substack{p_i \\ge 5 \\\\ R(p_i, b_i) > 1}} R(p_i, b_i) = \\frac{5}{3}',
           '\\min_{\\substack{p \\ge 5 \\\\ R > 1}} R(p, b) = R(7, 1) = \\frac{7}{5}, \\qquad \\left(\\frac{7}{5}\\right)^2 = \\frac{49}{25} > \\frac{5}{3} \\implies \\text{at most } 1 \\text{ factor } > 1',
         ],
-        note: 'Because $p = 3$ is already used by $(3, 1)$, every other active prime satisfies $p \\ge 5$, so the smallest possible factor $> 1$ is $R(7, 1) = 7/5$. Since $(7/5)^2 = 49/25 = 1.96 > 5/3 \\approx 1.67$, at most one prime $p \\ge 5$ can have $R(p, b) > 1$, forcing $R(p, b) = 5/3$: $3 p^b = 5(4b + 1) \\implies 5 \\mid p \\implies p = 5 \\implies 3 \\cdot 5^{b-1} = 4b + 1$, which has no solution for $b \\ge 2$ ($15 > 9$, and LHS multiplies by $5$ per step while RHS adds $4$).',
+        note: 'Because $p = 3$ is already used by $(3, 1)$, every other active prime satisfies $p \\ge 5$, making $R(7, 1) = 7/5$ the smallest possible factor exceeding $1$. Since $(7/5)^2 = 49/25 > 5/3$, at most one prime $p \\ge 5$ can have $R(p, b) > 1$, forcing $R(p, b) = 5/3$.\n\nClearing denominators gives $3 p^b = 5(4b + 1)$, forcing $p = 5$ and $3 \\cdot 5^{b-1} = 4b + 1$. This fails for all $b \\ge 2$: at $b = 2$ we already get $15 > 9$, and each step in $b$ multiplies the left-hand side by $5$ while adding $4$ to the right-hand side.',
         isKeyManipulation: true,
         tag: 'case-lt1',
         chips: [{ text: '$R(p,b) = 5/3$ has no solution', tone: 'violet', tag: 'case-lt1' }],
@@ -618,7 +618,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'For any positive integer $n$, let $\\tau(n)$ denote the number of positive divisors of $n$. Determine all positive integers $k$ such that $\\frac{\\tau(n^2)}{\\tau(n)} = k$ for some positive integer $n$.',
     keyIdea:
-      'Since $\\tau(n^2) = \\prod (2e_i + 1)$ is odd, $k$ must be odd. To build every odd $k$ by strong induction, write $k + 1 = 2^s u$ ($u$ odd) and look for a telescoping product of fractions $\\frac{2y - 1}{y}$ equating to $k/u$: setting $y_s = (2^s - 1)u$ and iterating $y_{j-1} = 2y_j - 1$ makes $\\prod_{j=1}^s \\frac{2y_j - 1}{y_j} = \\frac{y_0}{y_s} = \\frac{k}{u}$.',
+      'Since $\\tau(n^2) = \\prod (2e_i + 1)$ is odd, $k$ must be odd. To construct every odd $k$ by strong induction, write $k + 1 = 2^s u$ with $u$ odd and build a telescoping product of ratios $\\frac{2y - 1}{y}$ equal to $k/u$.\n\nSetting $y_s = (2^s - 1)u$ and iterating $y_{j-1} = 2y_j - 1$ makes $\\prod_{j=1}^s \\frac{2y_j - 1}{y_j} = \\frac{y_0}{y_s} = \\frac{k}{u}$.',
     steps: [
       {
         label: '1. Necessity: k must be an odd positive integer',
@@ -671,7 +671,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'To build an arbitrary odd integer $k$ as a product of fractions $\\frac{2y-1}{y}$, shift to $y - 1 \\mapsto 2(y - 1)$: iterating $y \\mapsto 2y - 1$ $s$ times scales $y_s - 1$ by $2^s$ to absorb the $2$-part of $k + 1 = 2^s u$.',
     pitfall:
-      'Two technical points in the induction cannot be skipped: you must choose the fresh primes $p_1, \\dots, p_s$ coprime to the inductive integer $m$ so that $\\tau(n^2)/\\tau(n)$ multiplies cleanly as $u \\cdot (k/u)$ (reusing a prime already dividing $m$ alters its exponent instead of multiplying fractions), and you must confirm $y_j \\ge 2$ so every exponent $e_j = y_j - 1$ is positive.',
+      'Two technical checks in the induction cannot be skipped. First, choose the fresh primes $p_1, \\dots, p_s$ coprime to $m$ so $\\tau(n^2)/\\tau(n)$ multiplies as $u \\cdot (k/u)$; reusing a prime dividing $m$ alters its exponent instead of multiplying ratios.\n\nSecond, verify $y_j \\ge 2$ so that every new prime exponent $e_j = y_j - 1$ is positive.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -718,7 +718,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           'm_p := \\frac{2^p + 1}{3} \\ge 11, \\quad \\gcd(A + 1, 2^p + 1) = 2^{\\gcd(P, p)} + 1 = 3 \\implies \\gcd(A + 1, m_p) = 1 \\implies m_p \\mid B\'',
           'q \\mid m_p \\implies v_q(B\') = v_q(2^{Pp}+1) = v_q(2^p+1) + v_q(P) = v_q(m_p) + v_q(P) \\implies R := \\prod_{q \\mid m_p} q^{v_q(B\')} \\le m_p P',
         ],
-        note: 'Since $p > 3$ is odd, $v_3(2^p + 1) = v_3(3) + v_3(p) = 1$ gives $3 \\nmid m_p$, so $\\gcd(A + 1, 2^p + 1) = 3$ forces $\\gcd(A + 1, m_p) = 1$; also $p \\nmid m_p$ because $2^p + 1 \\equiv 3 \\not\\equiv 0 \\pmod{p}$, confirming $m_p \\mid B\'$. The product $R$ absorbs every prime power in $B\'$ coming from primes that divide $m_p$, and LTE bounds $R \\le m_p P < 2^p \\cdot 2^P = 2^{P+p}$.',
+        note: 'Since $p > 3$ is odd, $v_3(2^p + 1) = v_3(3) + v_3(p) = 1$ gives $3 \\nmid m_p$, so $\\gcd(A + 1, 2^p + 1) = 3$ forces $\\gcd(A + 1, m_p) = 1$. Also $p \\nmid m_p$ because $2^p + 1 \\equiv 3 \\not\\equiv 0 \\pmod{p}$, confirming $m_p \\mid B\'$.\n\nThe product $R$ collects every prime power in $B\'$ whose prime divides $m_p$, and LTE bounds $R \\le m_p P < 2^p \\cdot 2^P = 2^{P+p}$.',
         isKeyManipulation: true,
         tag: 'cap-R',
         chips: [{ text: '$R \\le m_p P < 2^{P+p}$', tone: 'gold', tag: 'cap-R' }],
@@ -745,7 +745,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'To prove a cyclotomic cofactor $B\'$ has at least two distinct prime factors (giving $\\tau(B\') \\ge 4$), extract one known divisor $m_p \\mid B\'$, bound all $m_p$-prime powers in $B\'$ via LTE ($R \\le m_p P$), and compare $B\'$ against $R$ by size.',
     pitfall:
-      'Do not assume $B = (2^{Pp} + 1)/(2^P + 1)$ is automatically coprime to $2^P + 1$: when $p \\mid (2^P + 1)$ (for example, $p = 11$ divides $2^5 + 1 = 33$), $p$ divides both $2^P + 1$ and $B$, so you must strip $d = \\gcd(2^P + 1, B) \\in \\{1, p\\}$ via LTE before applying multiplicativity of $\\tau$. Also note why $p_i > 3$ is required: $2^3 + 1 = 9$ has only $\\tau(9) = 3 < 4^1$ divisors.',
+      'Do not assume $B = (2^{Pp} + 1)/(2^P + 1)$ is coprime to $2^P + 1$. Whenever $p \\mid (2^P + 1)$, such as $p = 11$ dividing $2^5 + 1 = 33$, $p$ divides both factors, so you must strip $d = \\gcd(2^P + 1, B) \\in \\{1, p\\}$ via LTE before using multiplicativity of $\\tau$.\n\nAlso note why $p_i > 3$ is needed: $2^3 + 1 = 9$ has only $\\tau(9) = 3 < 4^1$ divisors.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -790,7 +790,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           '\\varphi * \\tau = \\varphi * (\\mathbf{1} * \\mathbf{1}) = (\\varphi * \\mathbf{1}) * \\mathbf{1} = \\operatorname{id} * \\mathbf{1} = \\sigma',
           '\\varphi * \\sigma = \\varphi * (\\mathbf{1} * \\operatorname{id}) = (\\varphi * \\mathbf{1}) * \\operatorname{id} = \\operatorname{id} * \\operatorname{id}',
         ],
-        note: 'Using Gauss’s identity $\\varphi * \\mathbf{1} = \\operatorname{id}$ (Thm 6.10) and associativity/commutativity of $*$ (Thm 6.12; cf. Thm 6.16(5)), both convolutions collapse directly into $\\sigma$ and $\\operatorname{id} * \\operatorname{id}$ without prime-power casework.',
+        note: 'By Gauss’s identity $\\varphi * \\mathbf{1} = \\operatorname{id}$ (Thm 6.10) and associativity and commutativity of $*$ from Thm 6.12 (see Thm 6.16), both convolutions simplify directly to $\\sigma$ and $\\operatorname{id} * \\operatorname{id}$ without prime-power casework.',
         isKeyManipulation: true,
         tag: 'conv-triple',
         chips: [
@@ -812,7 +812,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Von Mangoldt’s identity $\\Lambda * \\mathbf{1} = \\ln$ is central to analytic number theory (matching $-\\zeta\'(s)/\\zeta(s)$). Notice that $\\Lambda$ is not multiplicative, yet Möbius inversion still applies because Thm 6.15 does not require multiplicativity.',
     pitfall:
-      'Do not hesitate to apply Möbius inversion to $\\Lambda * \\mathbf{1} = \\ln$ just because neither $\\Lambda$ nor $\\ln$ is multiplicative: Theorem 6.15 holds for all arithmetic functions (even when $f(1) = 0$, as here with $\\Lambda(1) = \\ln 1 = 0$). Also watch the minus sign in $\\Lambda(n) = -\\sum_{d \\mid n} \\mu(d)\\ln d$, which comes from $\\ln(n/d) = \\ln n - \\ln d$.',
+      'Do not hesitate to apply Möbius inversion to $\\Lambda * \\mathbf{1} = \\ln$ just because neither $\\Lambda$ nor $\\ln$ is multiplicative. Theorem 6.15 holds for all arithmetic functions, even when $f(1) = 0$ as with $\\Lambda(1) = \\ln 1 = 0$.\n\nAlso watch the minus sign in $\\Lambda(n) = -\\sum_{d \\mid n} \\mu(d)\\ln d$, which arises from expanding $\\ln(n/d) = \\ln n - \\ln d$.',
     relations: [
       { kind: 'requires', target: '6/lem-6.14' },
       { kind: 'requires', target: '6/thm-6.15' },
@@ -832,7 +832,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $n \\in \\mathbb{N}$ and let $C(n) = \\bigl|\\{(a, b) \\in \\{1, \\dots, n\\}^2 : \\gcd(a, b) = 1\\}\\bigr|$ be the number of visible (coprime) lattice points in the $n \\times n$ grid. Prove: (a) $\\sum_{d=1}^n \\mu(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor^2 = C(n) = 2\\sum_{k=1}^n \\varphi(k) - 1$; (b) $\\sum_{d=1}^n \\mu(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor = 1$, and deduce the universal Mertens-type bound $\\left|\\sum_{d=1}^n \\frac{\\mu(d)}{d}\\right| \\le 1$ for every $n \\in \\mathbb{N}$.',
     keyIdea:
-      'For (a), count $C(n)$ in two ways: first insert the coprimality indicator $\\varepsilon(\\gcd(a,b)) = \\sum_{d\\mid a,\\, d\\mid b} \\mu(d)$ and swap sums to obtain $\\sum \\mu(d)\\lfloor n/d \\rfloor^2$; second split the $n \\times n$ grid along the diagonal $a = b$ into $2\\sum \\varphi(k) - 1$. For (b), swap $\\sum_{k=1}^n \\varepsilon(k) = 1$, then write $\\lfloor n/d \\rfloor = n/d - \\{n/d\\}$.',
+      'For part (a), count $C(n)$ twice: inserting $\\varepsilon(\\gcd(a,b)) = \\sum_{d\\mid a,\\, d\\mid b} \\mu(d)$ and swapping sums gives $\\sum \\mu(d)\\lfloor n/d \\rfloor^2$, while splitting the $n \\times n$ grid along $a = b$ gives $2\\sum \\varphi(k) - 1$.\n\nFor part (b), swap the sum $\\sum_{k=1}^n \\varepsilon(k) = 1$ and then rewrite $\\lfloor n/d \\rfloor = n/d - \\{n/d\\}$.',
     steps: [
       {
         label: '1. Part (a), Count 1: Möbius sifter on the n × n grid',
@@ -868,7 +868,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           '1 = \\sum_{d=1}^n \\mu(d)\\left(\\frac{n}{d} - \\left\\{\\frac{n}{d}\\right\\}\\right) \\implies n \\sum_{d=1}^n \\frac{\\mu(d)}{d} = 1 + \\sum_{d=1}^n \\mu(d)\\left\\{\\frac{n}{d}\\right\\}',
           'd = 1 \\text{ and } d = n \\text{ have } \\left\\{\\frac{n}{d}\\right\\} = 0 \\implies \\left|n \\sum_{d=1}^n \\frac{\\mu(d)}{d}\\right| \\le 1 + \\sum_{d=2}^{n-1} 1 \\cdot 1 = n - 1 < n \\; (n \\ge 2)',
         ],
-        note: 'For $n = 1$, $|\\mu(1)/1| = 1 \\le 1$. For every $n \\ge 2$, both endpoints $d = 1$ ($\\{n/1\\} = 0$) and $d = n$ ($\\{n/n\\} = 0$) vanish, leaving at most $n - 2$ fractional parts strictly below $1$. Thus $\\left|n\\sum_{d=1}^n \\frac{\\mu(d)}{d}\\right| \\le 1 + (n - 2) = n - 1 < n$, and dividing by $n$ gives $\\left|\\sum_{d=1}^n \\frac{\\mu(d)}{d}\\right| \\le 1$ (strictly $< 1$ for $n \\ge 2$).',
+        note: 'For $n = 1$, we have $|\\mu(1)/1| = 1 \\le 1$. For every $n \\ge 2$, both endpoints $d = 1$ and $d = n$ satisfy $\\{n/1\\} = \\{n/n\\} = 0$, leaving at most $n - 2$ fractional parts strictly below $1$.\n\nThus $\\left|n\\sum_{d=1}^n \\frac{\\mu(d)}{d}\\right| \\le 1 + (n - 2) = n - 1 < n$. Dividing by $n$ gives $\\left|\\sum_{d=1}^n \\frac{\\mu(d)}{d}\\right| \\le 1$, with strict inequality for all $n \\ge 2$.',
         isKeyManipulation: true,
         tag: 'mertens-bound',
         chips: [{ text: '$\\left|\\sum_{d=1}^n \\frac{\\mu(d)}{d}\\right| \\le 1$', tone: 'red', tag: 'mertens-bound' }],
@@ -877,7 +877,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Splitting $\\lfloor n/d \\rfloor = n/d - \\{n/d\\}$ inside $\\sum_{d=1}^n \\mu(d)\\lfloor n/d \\rfloor = 1$ separates $n\\sum \\mu(d)/d$ from at most $n - 2$ fractional parts in $[0, 1)$, proving $|\\sum_{d=1}^n \\mu(d)/d| \\le 1$ directly.',
     pitfall:
-      'In part (a), do not forget the diagonal point $(1, 1)$ when splitting the $n \\times n$ grid into $a < b$ and $a > b$: writing $2\\sum_{k=1}^n \\varphi(k)$ double-counts $(1, 1)$ because $\\varphi(1) = 1$, so you must subtract $1$. In part (b), handle $n = 1$ separately and use both endpoints $d = 1$ and $d = n$ having $\\{n/d\\} = 0$; dropping only $d = 1$ gives the weaker bound $1 + (n - 1) = n$ rather than $n - 1 < n$.',
+      'In part (a), do not overlook the diagonal point $(1, 1)$ when splitting the $n \\times n$ grid into $a < b$ and $a > b$. Writing $2\\sum_{k=1}^n \\varphi(k)$ double-counts $(1, 1)$ because $\\varphi(1) = 1$, so you must subtract $1$.\n\nIn part (b), treat $n = 1$ separately and use the fact that both endpoints $d = 1$ and $d = n$ satisfy $\\{n/d\\} = 0$. Dropping only $d = 1$ yields the weaker bound $1 + (n - 1) = n$ instead of $n - 1 < n$.',
     relations: [
       { kind: 'requires', target: '6/lem-6.14' },
     ],

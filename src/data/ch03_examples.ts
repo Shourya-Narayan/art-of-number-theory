@@ -23,7 +23,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'N := \\overline{13xy45z}, \\qquad 792 = 8 \\cdot 9 \\cdot 11 \\quad (\\text{pairwise coprime}) \\implies 8 \\mid N,\\; 9 \\mid N,\\; 11 \\mid N',
           '8 \\mid \\overline{45z} = 448 + (2 + z) \\implies 8 \\mid (2 + z), \\quad 2 \\le 2 + z \\le 11 \\implies z = 6',
         ],
-        note: 'Since $8, 9,$ and $11$ are pairwise coprime, Theorem 1.8(c) splits $792 \\mid N$ into three independent tests. By Theorem 3.8(f), $8 \\mid N$ iff $8 \\mid \\overline{45z} = 448 + 2 + z$, which leaves $z = 6$ as the only digit solution.',
+        note: 'Since $8, 9,$ and $11$ are pairwise coprime, Theorem 1.8(c) splits $792 \\mid N$ into three independent tests. By Theorem 3.8(f), $8 \\mid N$ holds if and only if $8 \\mid \\overline{45z} = 448 + 2 + z$, leaving $z = 6$ as the only digit solution.',
         tag: 'm792-8',
         chips: [{ text: '$z = 6$', tone: 'blue', tag: 'm792-8' }],
       },
@@ -152,7 +152,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'M(n) := n^4 + n^3 + n^2 + n + 1 = y^2 \\iff 4 M(n) = (2y)^2',
           '4 M(n) = 4n^4 + 4n^3 + 4n^2 + 4n + 4',
         ],
-        note: 'Because $M(n)$ is a square iff $4M(n) = (2y)^2$ is a square, multiplying through by $4$ clears the fraction that would arise from halving the odd $n^3$ coefficient and avoids splitting into even and odd $n$.',
+        note: 'Because $M(n)$ is a square if and only if $4M(n) = (2y)^2$ is a square, multiplying through by $4$ clears the fraction that would arise from halving the odd $n^3$ coefficient and avoids splitting into even and odd $n$.',
         isKeyManipulation: true,
         tag: 'r5-scale4',
         chips: [{ text: '$4 M(n) = 4n^4 + 4n^3 + 4n^2 + 4n + 4$', tone: 'gold', tag: 'r5-scale4' }],
@@ -249,7 +249,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         math: [
           'N = 16! + \\sum_{m=1}^{62} \\bigl((32m + 16)! - (32m)!\\bigr) = 1 \\cdot 16! + \\sum_{m=1}^{62} \\sum_{k=32m}^{32m+15} k \\cdot k!',
         ],
-        note: 'Since $1984 = 32 \\cdot 62$ and $2000 = 32 \\cdot 62 + 16$, the $63$ index sets $\\{16\\}$ and $[32m, 32m + 15]$ ($1 \\le m \\le 62$) are pairwise disjoint, with top index $j = 1999$. By uniqueness of factorial base (Theorem 3.13), these coefficients are the exact digits $f_1, \\dots, f_{1999}$: $f_{16} = 1$, $f_k = k$ on each $[32m, 32m + 15]$, and $0$ elsewhere.',
+        note: 'Since $1984 = 32 \\cdot 62$ and $2000 = 32 \\cdot 62 + 16$, the $63$ index sets $\\{16\\}$ and $[32m, 32m + 15]$ for $1 \\le m \\le 62$ are pairwise disjoint, with top index $j = 1999$.\n\nBy uniqueness of factorial base (Theorem 3.13), these coefficients are the exact digits $f_1, \\dots, f_{1999}$: $f_{16} = 1$, $f_k = k$ on each $[32m, 32m + 15]$, and $0$ elsewhere.',
         tag: 'afb-blocks',
         chips: [{ text: '$62$ blocks $[32m, 32m+15]$ + $\\{16\\}$', tone: 'blue', tag: 'afb-blocks' }],
       },
@@ -545,7 +545,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         math: [
           'N = \\sum_{i=0}^{k} a_i 9^i = (a_k \\dots a_1 a_0)_9, \\qquad 3 \\mid 9^1 \\implies N \\equiv a_0 \\pmod{3}',
         ],
-        note: 'Since $3 \\mid 9^1$, every term $a_i 9^i$ with $i \\ge 1$ is divisible by $3$ (Theorem 3.7(d)). Therefore $N \\equiv a_0 \\pmod 3$, so $3 \\mid N$ iff $3$ divides the units digit $a_0$.',
+        note: 'Since $3 \\mid 9^1$, every term $a_i 9^i$ with $i \\ge 1$ is divisible by $3$ by Theorem 3.7(d). Therefore $N \\equiv a_0 \\pmod 3$, so $3 \\mid N$ holds if and only if $3$ divides the units digit $a_0$.',
         tag: 'b9-3',
         chips: [{ text: '$3 \\mid N \\iff 3 \\mid a_0$', tone: 'blue', tag: 'b9-3' }],
       },
@@ -554,7 +554,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         math: [
           '8 \\mid (9 - 1) \\implies N \\equiv \\sum_{i=0}^{k} a_i = S_9(N) \\pmod{8}',
         ],
-        note: 'Since $9 \\equiv 1 \\pmod 8$, every power satisfies $9^i \\equiv 1 \\pmod 8$ (Theorem 3.7(b)). Summing across all digits gives $N \\equiv \\sum_{i=0}^k a_i = S_9(N) \\pmod 8$, so $8 \\mid N$ iff $8 \\mid S_9(N)$.',
+        note: 'Since $9 \\equiv 1 \\pmod 8$, every power satisfies $9^i \\equiv 1 \\pmod 8$ by Theorem 3.7(b). Summing across all digits gives $N \\equiv \\sum_{i=0}^k a_i = S_9(N) \\pmod 8$, so $8 \\mid N$ holds if and only if $8 \\mid S_9(N)$.',
         isKeyManipulation: true,
         tag: 'b9-8',
         chips: [{ text: '$8 \\mid N \\iff 8 \\mid S_9(N)$', tone: 'gold', tag: 'b9-8' }],
@@ -565,7 +565,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'a_0 = 6 \\; (3 \\mid 6) \\implies 3 \\mid N',
           'S_9(N) = 4 + 4 + 7 + 8 + 3 + 6 = 32 = 8 \\cdot 4 \\implies 8 \\mid N',
         ],
-        note: 'For $N = (447836)_9$, the units digit is $a_0 = 6$ (divisible by $3$) and the digit sum is $4 + 4 + 7 + 8 + 3 + 6 = 32 = 8 \\cdot 4$ (divisible by $8$). Thus both $3$ and $8$ divide $N$ (and hence $24 \\mid N$).',
+        note: 'For $N = (447836)_9$, the units digit is $a_0 = 6$, which is divisible by $3$, and the digit sum is $4 + 4 + 7 + 8 + 3 + 6 = 32 = 8 \\cdot 4$, which is divisible by $8$. Thus both $3$ and $8$ divide $N$, so $24 \\mid N$ as well.',
         tag: 'b9-test',
         chips: [{ text: '$3 \\mid N$ and $8 \\mid N$', tone: 'green', tag: 'b9-test' }],
       },
@@ -793,7 +793,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'a = 6 \\implies 4b + c = 12 \\; (0 \\le b, c \\le 6) \\implies (b, c) \\in \\{(3, 0), (2, 4)\\}',
           '(630)_7 = 6 \\cdot 49 + 3 \\cdot 7 = 315, \\qquad 630 = 2 \\cdot 315',
         ],
-        note: 'Every $1$- or $2$-digit base-$7$ number is less than $49$, and any $3$-digit base-$7$ number with $a \\le 5$ is strictly less than $(600)_7 = 294$. For $k = 2$, $100a + 10b + c = 2(49a + 7b + c)$ simplifies to $2a = 4b + c$; setting the maximal leading digit $a = 6$ gives $(b, c) \\in \\{(3, 0), (2, 4)\\}$, and $(630)_7 = 315$ beats $(624)_7 = 312$.',
+        note: 'Every $1$- or $2$-digit base-$7$ number is less than $49$, and any $3$-digit base-$7$ number with $a \\le 5$ is strictly less than $(600)_7 = 294$.\n\nFor $k = 2$, the equation $100a + 10b + c = 2(49a + 7b + c)$ simplifies to $2a = 4b + c$. Setting the maximal leading digit $a = 6$ gives $(b, c) \\in \\{(3, 0), (2, 4)\\}$, and $(630)_7 = 315$ beats $(624)_7 = 312$.',
         tag: 'd710-max',
         chips: [{ text: 'Max $7\\text{–}10$ double $= 315$', tone: 'green', tag: 'd710-max' }],
       },
@@ -801,7 +801,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'When the same digit string is evaluated in two bases $b_1 < b_2$, isolating the leading term $(b_2^k - c b_1^k)a_k$ against the maximal tail $c(b_1^k - 1)$ bounds the number of digits $k$ before any casework.',
     pitfall:
-      'In part (a), $d \\equiv 4 \\pmod 9$ pins down $d = 4$ uniquely only because $4 \\not\\equiv 0 \\pmod 9$ (had the remainder been $0 \\pmod 9$, both $d = 0$ and $d = 9$ would remain possible). In part (b), remember that base-$7$ digits satisfy $0 \\le b, c \\le 6$, ruling out $(b, c) = (1, 8)$ in $4b + c = 12$.',
+      'In part (a), $d \\equiv 4 \\pmod 9$ pins down $d = 4$ uniquely only because $4 \\not\\equiv 0 \\pmod 9$. Had the remainder been $0 \\pmod 9$, both $d = 0$ and $d = 9$ would remain possible.\n\nIn part (b), remember that base-$7$ digits satisfy $0 \\le b, c \\le 6$, which rules out $(b, c) = (1, 8)$ in $4b + c = 12$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.1' },
       { kind: 'requires', target: '3/thm-3.8' },

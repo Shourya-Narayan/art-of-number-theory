@@ -54,7 +54,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         math: [
           'P(n) \\neq 5 \\implies |d_1 d_2 d_3 d_4| \\ge |(-2)(-1)(1)(2)| = 4, \\quad |Q(n)| \\ge 1 \\implies |P(n) - 5| \\ge 4',
         ],
-        note: 'Whenever $P(n) \\neq 5$, we have $n \\notin \\{a, b, c, d\\}$ (so $d_1, d_2, d_3, d_4$ are four distinct nonzero integers) and $Q(n) \\neq 0$ (so $|Q(n)| \\ge 1$). Any four distinct nonzero integers have product magnitude at least $1 \\cdot 1 \\cdot 2 \\cdot 2 = 4$, giving $|P(n) - 5| = |d_1 d_2 d_3 d_4|\\,|Q(n)| \\ge 4$ and ruling out $P(n) \\in \\{2, 3, 4, 6, 7, 8\\}$. Both $P(n) = 9$ (with $Q(n) = 1$) and $P(n) = 1$ (with $Q(n) = -1$, e.g. $5 - (X^2 - 1)(X^2 - 4)$ at $n = 0$) are achievable; $P(n) = 1$ is excluded only if $P$ is further assumed monic of degree $4$.',
+        note: 'Whenever $P(n) \\neq 5$, we have $n \\notin \\{a, b, c, d\\}$, so $d_1, d_2, d_3, d_4$ are four distinct nonzero integers, and $Q(n) \\neq 0$, giving $|Q(n)| \\ge 1$.\n\nAny four distinct nonzero integers have product magnitude at least $1 \\cdot 1 \\cdot 2 \\cdot 2 = 4$, so $|P(n) - 5| = |d_1 d_2 d_3 d_4|\\,|Q(n)| \\ge 4$, ruling out $P(n) \\in \\{2, 3, 4, 6, 7, 8\\}$.\n\nBoth $P(n) = 9$ (with $Q(n) = 1$) and $P(n) = 1$ (with $Q(n) = -1$, such as $5 - (X^2 - 1)(X^2 - 4)$ at $n = 0$) are achievable. The value $1$ is excluded only if $P$ is further assumed monic of degree $4$.',
         isKeyManipulation: true,
         tag: 'we-10.24-band',
         chips: [
@@ -66,7 +66,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'When an integer polynomial takes the same value $c$ at $k$ distinct integers, factoring $P(X) - c = \\prod(X - a_i)Q(X)$ forces every other output $P(n) \\neq c$ to differ from $c$ by at least the minimum product of $k$ distinct nonzero integers.',
     pitfall:
-      'Two common errors on this pattern: (1) forgetting that $P \\in \\mathbb{Z}[X]$ is required so that $Q(X)$ stays in $\\mathbb{Z}[X]$ (for the integer-valued polynomial $P(X) = 5 + 3\\binom{X}{4} \\notin \\mathbb{Z}[X]$, $P(0) = P(1) = P(2) = P(3) = 5$ yet $P(4) = 8$); and (2) assuming $P(n) = 1$ is also forbidden when $Q(n)$ can be negative (for instance, $P(X) = 5 - (X^2 - 1)(X^2 - 4)$ attains $P(0) = 1$).',
+      'First, remember that $P \\in \\mathbb{Z}[X]$ is essential so $Q(X)$ stays in $\\mathbb{Z}[X]$. For the integer-valued polynomial $P(X) = 5 + 3\\binom{X}{4} \\notin \\mathbb{Z}[X]$, we have $P(0) = P(1) = P(2) = P(3) = 5$ yet $P(4) = 8$.\n\nSecond, do not assume $P(n) = 1$ is also forbidden when $Q(n)$ can be negative: $P(X) = 5 - (X^2 - 1)(X^2 - 4)$ achieves $P(0) = 1$.',
     relations: [
       { kind: 'requires', target: '10/thm-10.3' },
       { kind: 'requires', target: '10/thm-10.4' },
@@ -86,7 +86,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be a prime and $d \\ge 1$ be any positive integer. Prove that the congruence $x^d \\equiv 1 \\pmod{p}$ has **exactly** $g = \\gcd(d, p - 1)$ incongruent solutions modulo $p$.',
     keyIdea:
-      'An exact root count modulo a prime $p$ invites a two-sided squeeze via Lagrange’s Theorem (Thm 10.7): first use Bézout’s identity with Fermat’s Little Theorem to reduce $x^d \\equiv 1$ to $x^g \\equiv 1$ where $g = \\gcd(d, p - 1)$, then factor $X^{p-1} - 1 = (X^g - 1)H(X)$ in $\\mathbb{F}_p[X]$ so both factors must attain their degree upper bounds.',
+      'An exact root count modulo a prime $p$ invites a two-sided squeeze via Lagrange’s Theorem (Thm 10.7).\n\nFirst combine Bézout’s identity with Fermat’s Little Theorem to reduce $x^d \\equiv 1$ to $x^g \\equiv 1$ where $g = \\gcd(d, p - 1)$. Then factor $X^{p-1} - 1 = (X^g - 1)H(X)$ in $\\mathbb{F}_p[X]$ so both factors must attain their degree upper bounds.',
     steps: [
       {
         label: '1. Reduce Exponent d to g = gcd(d, p − 1) via Bézout',
@@ -94,7 +94,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           'x^d \\equiv 1 \\pmod{p} \\; (d \\ge 1) \\implies p \\nmid x \\implies x \\in \\mathbb{F}_p^\\times,\\; x^{p-1} \\equiv 1 \\pmod{p}',
           'g = ud + v(p - 1) \\; (u, v \\in \\mathbb{Z}) \\implies x^g \\equiv (x^d)^u (x^{p-1})^v \\equiv 1^u \\cdot 1^v = 1 \\pmod{p}',
         ],
-        note: 'First, $x^d \\equiv 1 \\pmod{p}$ ($d \\ge 1$) forces $p \\nmid x$, so $x \\in \\mathbb{F}_p^\\times$ is invertible (making negative exponents in $u, v$ well-defined) and $x^{p-1} \\equiv 1 \\pmod{p}$ by FLT. Conversely, since $g \\mid d$, $x^g \\equiv 1 \\implies x^d = (x^g)^{d/g} \\equiv 1 \\pmod{p}$, so $x^d \\equiv 1$ and $x^g \\equiv 1$ have the same solution set in $\\mathbb{F}_p^\\times$.',
+        note: 'First, $x^d \\equiv 1 \\pmod{p}$ with $d \\ge 1$ forces $p \\nmid x$, so $x \\in \\mathbb{F}_p^\\times$ is invertible, making negative exponents in $u, v$ well-defined, and Fermat’s Little Theorem gives $x^{p-1} \\equiv 1 \\pmod{p}$.\n\nConversely, since $g \\mid d$, $x^g \\equiv 1$ implies $x^d = (x^g)^{d/g} \\equiv 1 \\pmod{p}$. Thus $x^d \\equiv 1$ and $x^g \\equiv 1$ share the exact same solution set in $\\mathbb{F}_p^\\times$.',
         isKeyManipulation: true,
         tag: 'we-10.25-bez',
         chips: [{ text: 'xᵈ ≡ 1 ⇔ xᵍ ≡ 1 (mod p)', tone: 'blue', tag: 'we-10.25-bez' }],
@@ -126,7 +126,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever a polynomial $F(X) = A(X)B(X)$ has $\\deg F$ distinct roots in $\\mathbb{F}_p$, Lagrange’s upper bounds $\\#\\text{roots}(A) \\le \\deg A$ and $\\#\\text{roots}(B) \\le \\deg B$ must both hold with equality.',
     pitfall:
-      'Three pitfalls to avoid: (1) writing $(x^d)^u (x^{p-1})^v \\equiv 1$ without first noting $p \\nmid x$ so $x^{-1} \\bmod p$ exists when $u$ or $v$ is negative; (2) applying $\\gcd(d, p - 1)$ to a composite modulus $m$ (modulo $8$, $x^2 \\equiv 1$ has $4$ roots rather than $\\gcd(2, \\varphi(8)) = 2$); and (3) thinking Lagrange’s Theorem alone proves equality, when it only gives the upper bound $\\le g$ until paired with $X^{p-1} - 1 = (X^g - 1)H(X)$.',
+      'First, never write $(x^d)^u (x^{p-1})^v \\equiv 1$ before noting $p \\nmid x$, which guarantees $x^{-1} \\bmod p$ exists if $u$ or $v$ is negative. Second, avoid applying $\\gcd(d, p - 1)$ to a composite modulus: modulo $8$, $x^2 \\equiv 1$ has $4$ roots, not $\\gcd(2, \\varphi(8)) = 2$.\n\nThird, Lagrange’s Theorem alone gives only the upper bound $\\le g$. Equality follows only after pairing it with the factorization $X^{p-1} - 1 = (X^g - 1)H(X)$.',
     relations: [
       { kind: 'requires', target: '10/thm-10.7' },
       { kind: 'requires', target: '10/thm-10.8' },
@@ -185,7 +185,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'Before invoking Theorem 10.5 on a periodic condition $P^{(k)}(x) = x$, pass to the minimal period $m$: this simultaneously proves vertex distinctness and supplies the divisibility $m \\mid k$.',
     pitfall:
-      'Do not apply Theorem 10.5 directly to $x, P(x), \\dots, P^{(k-1)}(x)$ without first passing to the minimal return time $m$: the list may repeat elements before step $k$ (violating distinctness), and only $m \\mid k$ separates odd $k$ (forcing $m = 1$) from even $k$ (where $m = 2$ occurs, as in $P(X) = 1 - X$ with $P^{(4)}(0) = 0$ yet $P(0) = 1 \\neq 0$).',
+      'Do not apply Theorem 10.5 directly to $x, P(x), \\dots, P^{(k-1)}(x)$ before passing to the minimal return time $m$. That raw list can repeat elements before step $k$, violating distinctness.\n\nPassing to $m$ also supplies $m \\mid k$, which separates odd $k$ (forcing $m = 1$) from even $k$, where $m = 2$ does occur, as in $P(X) = 1 - X$ with $P^{(4)}(0) = 0$ yet $P(0) = 1 \\neq 0$.',
     relations: [
       { kind: 'requires', target: '10/thm-10.5' },
       { kind: 'appliesTo', target: '10/l2.1' },
@@ -204,7 +204,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       'Let $P(X) \\in \\mathbb{Q}[X]$ be a **monic** polynomial of degree $d \\ge 1$ such that $P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$. Prove that\n$$g := \\gcd\\{P(n) : n \\in \\mathbb{Z}\\} \\mid d!,$$\nand show that the bound $g = d!$ is sharp.',
     keyIdea:
-      'To bound a common divisor of $P(n)$ without knowing the lower coefficients of a monic degree-$d$ polynomial, look for an integer combination of evaluations that isolates the leading coefficient: the $d$-th forward difference $\\Delta^d P(0)$ equals $d!$ on one hand and an integer combination of $P(0), P(1), \\dots, P(d)$ on the other.',
+      'To bound a common divisor of $P(n)$ without knowing the lower coefficients of a monic degree-$d$ polynomial, isolate its leading coefficient using an integer combination of evaluations.\n\nThe $d$-th forward difference $\\Delta^d P(0)$ equals $d!$ on one side and an integer combination of $P(0), P(1), \\dots, P(d)$ on the other.',
     steps: [
       {
         label: '1. Evaluate ΔᵈP(0) Directly from Leading Term',
@@ -238,7 +238,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'To bound the GCD of all integer values of a degree-$d$ polynomial, apply $\\Delta^d$: the identity $\\sum_{j=0}^d (-1)^{d-j}\\binom{d}{j} P(j) = d!\\,a_d$ eliminates every lower coefficient in a single step.',
     pitfall:
-      'Dropping the monic hypothesis breaks the bound $g \\mid d!$: for a general degree-$d$ integer-valued polynomial $P(X) = a_d X^d + \\dots$, Pólya’s Theorem guarantees $d!\\, a_d \\in \\mathbb{Z}$, so the sharp divisibility bound becomes $g \\mid (d!\\, a_d)$ rather than $g \\mid d!$ (for instance, $P(X) = 10X$ has $d = 1$ yet $g = 10 \\nmid 1!$).',
+      'Dropping the monic hypothesis breaks the bound $g \\mid d!$. For a general degree-$d$ integer-valued polynomial $P(X) = a_d X^d + \\dots$, Pólya’s Theorem gives $d!\\, a_d \\in \\mathbb{Z}$.\n\nThe sharp divisibility bound is therefore $g \\mid (d!\\, a_d)$ rather than $g \\mid d!$, as illustrated by $P(X) = 10X$ where $d = 1$ yet $g = 10 \\nmid 1!$.',
     relations: [
       { kind: 'requires', target: '10/def-10.9' },
       { kind: 'requires', target: '10/thm-10.11' },
@@ -258,7 +258,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       'Consider $P(X) = X^4 + 1 \\in \\mathbb{Z}[X]$.\n(a) Prove that $P(X)$ is **irreducible in $\\mathbb{Q}[X]$**.\n(b) Prove that for **every** prime $p$, $P(X)$ is **reducible in $\\mathbb{F}_p[X]$** (showing that the mod-$p$ irreducibility test is sufficient, not necessary).',
     keyIdea:
-      'The constant term $1$ prevents direct Eisenstein on $X^4 + 1$, so testing the shift $X = Y + 1$ exposes Eisenstein at $p = 2$ for irreducibility over $\\mathbb{Q}$; locally modulo an odd prime $p$, rewriting $X^4 + 1$ as three differences of squares reveals that at least one of $-1, 2, -2$ is a quadratic residue by multiplicativity of the Legendre symbol.',
+      'The constant term $1$ blocks direct Eisenstein on $X^4 + 1$, so testing the shift $X = Y + 1$ reveals Eisenstein at $p = 2$ and proves irreducibility over $\\mathbb{Q}$.\n\nLocally modulo an odd prime $p$, rewriting $X^4 + 1$ as three differences of squares shows that at least one of $-1, 2, -2$ is a quadratic residue by multiplicativity of the Legendre symbol.',
     steps: [
       {
         label: '1. Global Irreducibility via Shifted Eisenstein (p = 2)',
@@ -303,7 +303,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'Irreducibility modulo some prime $p$ (with $p \\nmid \\operatorname{lc}(P)$) implies irreducibility over $\\mathbb{Q}$, but the converse fails: both $X^4 + 1$ and $X^4 - 10X^2 + 1$ are irreducible in $\\mathbb{Q}[X]$ yet factor modulo every prime $p$.',
     pitfall:
-      'Concluding that $P \\in \\mathbb{Z}[X]$ is reducible over $\\mathbb{Q}$ because it factors modulo every prime $p$ (or modulo several small primes) is invalid: the mod-$p$ irreducibility test is one-way only. Also note that showing $X^4 + 1$ has no rational roots does not prove irreducibility over $\\mathbb{Q}$, since degree-$4$ polynomials can split into two quadratics.',
+      'Never conclude that $P \\in \\mathbb{Z}[X]$ is reducible over $\\mathbb{Q}$ merely because it factors modulo every prime $p$ or several small primes: the mod-$p$ irreducibility test works in one direction only.\n\nLikewise, ruling out rational roots of $X^4 + 1$ does not prove irreducibility over $\\mathbb{Q}$, because a degree-$4$ polynomial can still split into two quadratics.',
     relations: [
       { kind: 'requires', target: '10/thm-10.15' },
       { kind: 'motivates', target: '10/we-10.29' },
@@ -324,7 +324,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       'Find the minimal polynomial $m_\\alpha(X) \\in \\mathbb{Q}[X]$ of $\\alpha = \\sqrt{2} + \\sqrt{3}$ and prove rigorously that it is irreducible over $\\mathbb{Q}$. (Bonus: verify that $m_\\alpha(X)$ is also reducible modulo every prime $p$.)',
     keyIdea:
-      'Squaring $\\alpha = \\sqrt{2} + \\sqrt{3}$ twice eliminates the radicals to produce the monic quartic $P(X) = X^4 - 10X^2 + 1$; rather than equating unknown quadratic coefficients, listing the four roots $\\pm\\sqrt{2} \\pm \\sqrt{3}$ lets us rule out linear factors by RRT and quadratic factors by checking the three pairings of $\\sqrt{2} + \\sqrt{3}$ with its conjugates.',
+      'Squaring $\\alpha = \\sqrt{2} + \\sqrt{3}$ twice eliminates the radicals and produces the monic quartic $P(X) = X^4 - 10X^2 + 1$.\n\nRather than equating indeterminate quadratic coefficients, list all four roots $\\pm\\sqrt{2} \\pm \\sqrt{3}$. The Rational Root Theorem rules out linear factors, and checking the three pairings of $\\sqrt{2} + \\sqrt{3}$ with its conjugates rules out quadratic factors.',
     steps: [
       {
         label: '1. Construct a Monic Polynomial by Double Squaring',
@@ -365,7 +365,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         math: [
           'X^4 - 10X^2 + 1 = (X^2 - 1)^2 - 8X^2 = (X^2 + 1)^2 - 12X^2 = (X^2 - 5)^2 - 24',
         ],
-        note: 'Modulo $2$ we have $(X+1)^4$; modulo $3$, $(X^2+1)^2$; and modulo every prime $p \\ge 5$, at least one of $2, 3, 6$ is a quadratic residue mod $p$ (making one of $8 = 4\\cdot 2$, $12 = 4\\cdot 3$, $24 = 4\\cdot 6$ a square mod $p$), so $P$ factors modulo every prime $p$.',
+        note: 'Modulo $2$ we have $(X+1)^4$, and modulo $3$ we have $(X^2+1)^2$. For every prime $p \\ge 5$, at least one of $2, 3, 6$ is a quadratic residue modulo $p$, making one of $8 = 4\\cdot 2$, $12 = 4\\cdot 3$, or $24 = 4\\cdot 6$ a square modulo $p$, so $P$ factors modulo every prime $p$.',
         tag: 'we-10.29-local',
         chips: [{ text: 'One of 2, 3, 6 is always QR', tone: 'violet', tag: 'we-10.29-local' }],
       },
@@ -373,7 +373,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'For a degree-$4$ polynomial whose complex roots are known explicitly, checking the three conjugate pairings of one root is cleaner and less error-prone than expanding indeterminate quadratic factors.',
     pitfall:
-      'Finding a monic integer polynomial $P(X) = X^4 - 10X^2 + 1$ with $P(\\sqrt{2} + \\sqrt{3}) = 0$ and showing $P(\\pm 1) \\neq 0$ does not yet certify $m_\\alpha = P$: for degree $4$, you must also rule out a product of two irreducible quadratics in $\\mathbb{Q}[X]$ (as $X^4 + 4$ shows, having no rational roots is insufficient for degree $\\ge 4$).',
+      'Finding a monic integer polynomial $P(X) = X^4 - 10X^2 + 1$ with $P(\\sqrt{2} + \\sqrt{3}) = 0$ and checking $P(\\pm 1) \\neq 0$ does not yet certify $m_\\alpha = P$.\n\nAt degree $4$, you must also rule out a product of two irreducible quadratics in $\\mathbb{Q}[X]$. As $X^4 + 4$ shows, having no rational roots is not enough once $\\deg P \\ge 4$.',
     relations: [
       { kind: 'requires', target: '10/def-10.17' },
       { kind: 'requires', target: '10/thm-10.18' },
@@ -439,7 +439,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'In a CRT + Dirichlet construction, pick the auxiliary primes strictly larger than the maximum offset $|j|$: this guarantees $\\gcd(a, M) = 1$ with no extra casework.',
     pitfall:
-      'Omitting the guard $q_j > k$ can break Dirichlet’s coprimality hypothesis $\\gcd(a, M) = 1$: if any prime satisfies $q_j \\mid j$ (such as $q_2 = 2$ at offset $j = 2$), then $a \\equiv -2 \\equiv 0 \\pmod{2}$ forces $2 \\mid \\gcd(a, M)$, so $a + tM$ contains no primes above $2$. Also remember to require $p > M$ so that every $p - j$ stays positive.',
+      'Omitting the guard $q_j > k$ can break Dirichlet’s coprimality hypothesis $\\gcd(a, M) = 1$. If some prime divides its own offset, such as $q_2 = 2$ at $j = 2$, then $a \\equiv -2 \\equiv 0 \\pmod{2}$ forces $2 \\mid \\gcd(a, M)$, leaving no primes above $2$ in $a + tM$.\n\nAlso remember to pick $p > M$ so that every flanking neighbor $p - j$ stays positive.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
       { kind: 'requires', target: '10/thm-10.22' },

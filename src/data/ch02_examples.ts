@@ -18,7 +18,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       '(a) Find all positive integers $n$ such that $n^4 + 4$ is prime. (b) Prove that there do not exist primes $p$ and $q$ satisfying $p - 4 = q^4$.',
     keyIdea:
-      'A quartic of the form $n^4 + 4$ has the exact shape $a^4 + 4b^4$ (with $a = n, b = 1$), which points straight to Sophie Germain\'s identity (Thm 2.15(3)). Once factored into two positive integers, primality forces the smaller factor to equal $1$.',
+      'A quartic of the form $n^4 + 4$ has the exact shape $a^4 + 4b^4$ with $a = n$ and $b = 1$, pointing straight to Sophie Germain\'s identity in Thm 2.15(3). Once factored into two positive integers, primality forces the smaller factor to equal $1$.',
     steps: [
       {
         label: '1. Factor n⁴ + 4 via Sophie Germain',
@@ -65,7 +65,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       '(a) Prove that $n^5 + n^4 + 1$ is composite for every integer $n > 1$. (b) Factor $27{,}000{,}001$ completely into primes.',
     keyIdea:
-      'In (a), testing small values ($n = 2 \\mapsto 49 = 7 \\cdot 7$, $n = 3 \\mapsto 325 = 13 \\cdot 25$) suggests $n^2 + n + 1$ as a polynomial factor; equivalently, checking a cube root of unity $\\omega$ gives $\\omega^5 + \\omega^4 + 1 = \\omega^2 + \\omega + 1 = 0$. In (b), noticing $27{,}000{,}001 = 300^3 + 1$ starts with sum of cubes, and $300 = 3 \\cdot 10^2$ puts $x^2 - x + 1$ into difference-of-squares form.',
+      'In part (a), testing small values like $n = 2 \\mapsto 49 = 7 \\cdot 7$ and $n = 3 \\mapsto 325 = 13 \\cdot 25$ hints at $n^2 + n + 1$ as a factor. Equivalently, a cube root of unity $\\omega$ satisfies $\\omega^5 + \\omega^4 + 1 = \\omega^2 + \\omega + 1 = 0$.\n\nIn part (b), writing $27{,}000{,}001 = 300^3 + 1$ starts with a sum of cubes, and $300 = 3 \\cdot 10^2$ puts $x^2 - x + 1$ into difference-of-squares form.',
     steps: [
       {
         label: '1. Part (a): factor out n² + n + 1',
@@ -102,7 +102,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           '\\lfloor\\sqrt{271}\\rfloor = 16 \\; (p \\le 13), \\qquad \\lfloor\\sqrt{331}\\rfloor = 18 \\; (p \\le 17)',
           '27{,}000{,}001 = 7 \\cdot 43 \\cdot 271 \\cdot 331',
         ],
-        note: 'Both $271$ and $331$ end in $1$ and have digit sums $10$ and $7$, ruling out $2, 3,$ and $5$. By Theorem 2.4, $271$ requires testing only $p \\in \\{7, 11, 13\\}$ ($271 = 7\\cdot 38+5 = 11\\cdot 24+7 = 13\\cdot 20+11$) and $331$ requires $p \\in \\{7, 11, 13, 17\\}$ ($331 = 7\\cdot 47+2 = 11\\cdot 30+1 = 13\\cdot 25+6 = 17\\cdot 19+8$), confirming that both are prime.',
+        note: 'Both $271$ and $331$ end in $1$ and have digit sums $10$ and $7$, ruling out $2, 3,$ and $5$. By Theorem 2.4, $271$ needs checking only at $p \\in \\{7, 11, 13\\}$, where $271 = 7\\cdot 38 + 5 = 11\\cdot 24 + 7 = 13\\cdot 20 + 11$.\n\nSimilarly, $331$ needs only $p \\in \\{7, 11, 13, 17\\}$, giving $331 = 7\\cdot 47 + 2 = 11\\cdot 30 + 1 = 13\\cdot 25 + 6 = 17\\cdot 19 + 8$. Both factors are therefore prime.',
         tag: 'cyc-done',
         chips: [{ text: '$7 \\cdot 43 \\cdot 271 \\cdot 331$', tone: 'green', tag: 'cyc-done' }],
       },
@@ -169,7 +169,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           {
             label: '2. Factor the nonnegative difference (L + g) - (m + n)',
             math: ['(L + g) - (m + n) = \\frac{mn}{g} + g - m - n = \\frac{(m - g)(n - g)}{g} \\ge 0'],
-            note: 'Substituting $L = mn/g$ gives $(L + g) - (m + n) = (m - g)(n - g)/g \\ge 0$. Since $m \\ge g$ and $n \\ge g$, equality holds iff $g = m$ (meaning $m \\mid n$) or $g = n$ (meaning $n \\mid m$).',
+            note: 'Substituting $L = mn/g$ gives $(L + g) - (m + n) = (m - g)(n - g)/g \\ge 0$. Since $m \\ge g$ and $n \\ge g$, equality holds if and only if $g = m$ (so $m \\mid n$) or $g = n$ (so $n \\mid m$).',
             isKeyManipulation: true,
             tag: 'r95-alt2',
             chips: [{ text: '$\\frac{(m-g)(n-g)}{g} \\ge 0$', tone: 'gold', tag: 'r95-alt2' }],
@@ -184,7 +184,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Factoring out $d = \\gcd(m, n)$ reduces mixed $\\gcd$–$\\operatorname{lcm}$ equations to coprime variables; as in Worked Example 1.23, the underlying reason here is that $L + g \\ge m + n$ with equality iff one divides the other.',
+      'Factoring out $d = \\gcd(m, n)$ reduces mixed $\\gcd$–$\\operatorname{lcm}$ equations to coprime variables. As in Worked Example 1.23, the underlying reason here is that $L + g \\ge m + n$, with equality if and only if one divides the other.',
     pitfall:
       'Remember that $(x - 1)(y - 1) = 0$ solves for the reduced quotients $x = m/d$ and $y = n/d$, not for $m$ and $n$ themselves: $x = 1$ means $m = d = \\gcd(m, n)$ (so $m \\mid n$), not $m = 1$.',
     relations: [
@@ -320,7 +320,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           {
             label: '1. Locate non-divisors of n in the exponent grid',
             math: ['n = p^a q^b,\\; d = p^x q^y \\; (0 \\le x \\le 2a,\\; 0 \\le y \\le 2b),\\quad d \\nmid n \\iff x > a \\text{ or } y > b'],
-            note: 'Write $n = p^a q^b$ and $d = p^x q^y$ with $0 \\le x \\le 2a$ and $0 \\le y \\le 2b$. A divisor fails to divide $n$ iff $x > a$ or $y > b$, and whenever $x \\ge a$ and $y \\ge b$ (not both equal), we automatically have $d > n$, giving no solutions below $n$.',
+            note: 'Write $n = p^a q^b$ and $d = p^x q^y$ with $0 \\le x \\le 2a$ and $0 \\le y \\le 2b$. A divisor fails to divide $n$ if and only if $x > a$ or $y > b$. Whenever $x \\ge a$ and $y \\ge b$ (not both equal), we automatically have $d > n$, giving no solutions below $n$.',
             tag: 'a95-alt1',
           },
           {
@@ -436,7 +436,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       'Prove that for any positive integers $m$ and $n$, the sum $S = \\dfrac{1}{m} + \\dfrac{1}{m+1} + \\cdots + \\dfrac{1}{m+n}$ is not an integer.',
     keyIdea:
-      'When proving a sum of reciprocals is not an integer, clearing denominators by $L = \\operatorname{lcm}(m, \\dots, m + n)$ turns the claim into a divisibility question about a single prime. The prime $2$ is the natural choice because in any interval of at least two consecutive integers, the highest power of $2$ dividing a term occurs uniquely.',
+      'When proving a sum of reciprocals is not an integer, clearing denominators by $L = \\operatorname{lcm}(m, \\dots, m + n)$ turns the claim into a divisibility question about a single prime.\n\nThe prime $2$ is the natural choice: in any block of at least two consecutive integers, the highest power of $2$ dividing a term occurs uniquely.',
     steps: [
       {
         label: '1. Uniqueness of maximal 2-adic valuation in [m, m + n]',
@@ -444,7 +444,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'r := \\max\\{v_2(k) : m \\le k \\le m + n\\} \\ge 1',
           'a = 2^r u < b = 2^r v \\; (u, v \\text{ odd}) \\implies c := 2^r(u + 1) \\in (a, b),\\; v_2(c) \\ge r + 1',
         ],
-        note: 'Since $n \\ge 1$, the interval $[m, m + n]$ contains at least one even integer, so $r = \\max_{m \\le k \\le m+n} v_2(k) \\ge 1$. If two terms $a = 2^r u < b = 2^r v$ (with $u, v$ odd) both attained $v_2 = r$, then $u < v$ being odd forces $u + 2 \\le v$, so $u < u + 1 < v$ and $c = 2^r(u + 1)$ lies strictly inside $(a, b) \\subset [m, m + n]$ with $u + 1$ even and $v_2(c) \\ge r + 1$, contradicting the maximality of $r$.',
+        note: 'Since $n \\ge 1$, the interval $[m, m + n]$ contains at least one even integer, so $r = \\max_{m \\le k \\le m+n} v_2(k) \\ge 1$.\n\nSuppose two terms $a = 2^r u < b = 2^r v$ with odd $u, v$ both attain $v_2 = r$. Then $u + 2 \\le v$, so $c = 2^r(u + 1)$ sits strictly inside $(a, b) \\subset [m, m + n]$ with $u + 1$ even and $v_2(c) \\ge r + 1$, contradicting the maximality of $r$.',
         isKeyManipulation: true,
         tag: 'harm2-uniq',
         chips: [{ text: 'Unique $a$ with $v_2(a) = r$', tone: 'gold', tag: 'harm2-uniq' }],
@@ -554,7 +554,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '2. Reduce to parity of prime valuations of n!',
         math: ['n!(n+2)^2 = m^2 \\iff n! \\text{ is a square} \\iff \\forall p,\\; 2 \\mid v_p(n!)'],
-        note: 'By Theorem 2.13(5), $n!(n + 2)^2$ is a perfect square iff $v_p(n!(n + 2)^2) = v_p(n!) + 2v_p(n + 2)$ is even for every prime $p$. Since $2v_p(n + 2)$ is already even, this holds iff $v_p(n!)$ is even for every prime $p$.',
+        note: 'By Theorem 2.13(5), $n!(n + 2)^2$ is a perfect square if and only if $v_p(n!(n + 2)^2) = v_p(n!) + 2v_p(n + 2)$ is even for every prime $p$. Since $2v_p(n + 2)$ is already even, this holds if and only if $v_p(n!)$ is even for every prime $p$.',
         tag: 'l12-vp',
         chips: [{ text: '$2 \\mid v_p(n!)$', tone: 'blue', tag: 'l12-vp' }],
       },
@@ -675,7 +675,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Given $\\gcd(a, b) = g$ and $\\operatorname{lcm}(a, b) = L$ with $g \\mid L$, there are $2^k$ ordered pairs $(a, b)$ (where $k = \\omega(L/g)$ is the number of distinct primes dividing $L/g$), and $a + b = g(x + y)$ is minimized by the coprime factorization $xy = L/g$ closest to $\\sqrt{L/g}$.',
     pitfall:
-      'Distinguish ordered pairs ($2^4 = 16$) from unordered pairs ($8$), and remember that when $L/g$ is not squarefree, you must discard non-coprime splits $xy = L/g$ (such as $6 \\cdot 6 = 36$) before minimizing $x + y$.',
+      'Distinguish ordered pairs, giving $2^4 = 16$, from unordered pairs, giving $8$. Also remember that when $L/g$ is not square-free, you must discard non-coprime splits $xy = L/g$ (such as $6 \\cdot 6 = 36$) before minimizing $x + y$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.8' },
       { kind: 'requires', target: '2/thm-2.13' },

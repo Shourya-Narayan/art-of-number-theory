@@ -52,7 +52,7 @@ export const CH10_BRIDGES: ProofItemData[] = [
         math: [
           'P(X) \\text{ irreducible over } \\mathbb{Q} \\iff P(X + c) \\text{ irreducible over } \\mathbb{Q} \\quad (\\forall c \\in \\mathbb{Z})',
         ],
-        note: 'When Eisenstein’s Criterion (Thm 10.15) does not apply directly to $P(X)$ (as with $X^4 + X^3 + X^2 + X + 1$), substitute $X = Y + c$ (often $c = \\pm 1$). Translation preserves irreducibility over $\\mathbb{Q}$ and often exposes a prime dividing every non-leading coefficient.',
+        note: 'When Eisenstein’s Criterion (Thm 10.15) does not apply directly to $P(X)$, as with $X^4 + X^3 + X^2 + X + 1$, try substituting $X = Y + c$, most often $c = \\pm 1$.\n\nTranslation preserves irreducibility over $\\mathbb{Q}$ and often brings out a prime dividing every non-leading coefficient.',
         tag: 'b100-eis',
         chips: [{ text: 'Test $P(X \\pm 1)$ for shifted Eisenstein', tone: 'green', tag: 'b100-eis' }],
       },
@@ -60,7 +60,7 @@ export const CH10_BRIDGES: ProofItemData[] = [
     takeaway:
       'Start integer-polynomial problems with $(a - b) \\mid (P(a) - P(b))$, subtract repeated values $P(X) - c = \\prod(X - a_i)Q(X)$, and remember that $\\binom{X}{k}$ spans all integer-valued polynomials.',
     pitfall:
-      'Assuming that $P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$ implies $P(X) \\in \\mathbb{Z}[X]$ (or that $(a - b) \\mid (P(a) - P(b))$ still holds): for $P(X) = \\binom{X}{2}$, $P(2) - P(0) = 1$ is not divisible by $2$; for $d = \\deg P$, integer-valuedness only guarantees $d!\\, P(X) \\in \\mathbb{Z}[X]$ via the Newton binomial expansion.',
+      'Do not assume that $P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$ forces $P(X) \\in \\mathbb{Z}[X]$ or preserves $(a - b) \\mid (P(a) - P(b))$. For $P(X) = \\binom{X}{2}$, the difference $P(2) - P(0) = 1$ is not divisible by $2$.\n\nFor a polynomial of degree $d$, being integer-valued guarantees only $d!\\, P(X) \\in \\mathbb{Z}[X]$ via the Newton binomial expansion.',
     relations: [
       { kind: 'motivates', target: '10/def-10.1' },
       { kind: 'motivates', target: '10/thm-10.11' },

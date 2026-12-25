@@ -239,7 +239,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $b > 1$ be an integer and $x > 0$ be a real number. (a) **Existence**: Every $x > 0$ possesses a base-$b$ radix expansion with integer part $\\lfloor x \\rfloor$ and fractional digits generated from $r_0 = \\{x\\}$ by $a_{-j} = \\lfloor b r_{j-1} \\rfloor$, $r_j = \\{b r_{j-1}\\} = b r_{j-1} - a_{-j} \\in [0, 1)$ ($j = 1, 2, \\dots$). (b) **Uniqueness vs. $b$-adic Ambiguity**: The expansion of $x$ is unique unless $x = m / b^t$ for some $t \\in \\mathbb{Z}_{\\ge 0}$ and $m \\in \\mathbb{Z}_{>0}$, in which case $x$ has exactly two expansions: terminating at a last nonzero digit $a_s > 0$ followed by $0, 0, \\dots$, and non-terminating replacing $a_s$ by $a_s - 1$ followed by an infinite tail of $(b - 1)$\'s. (c) **Rationality and Exact Period Lengths**: $x > 0$ has an eventually periodic base-$b$ expansion iff $x \\in \\mathbb{Q}$. If $\\{x\\} = 0$ ($x \\in \\mathbb{Z}_{>0}$), the fractional part terminates immediately with $q = 1$; otherwise write $\\{x\\} = p/q$ in lowest terms ($\\gcd(p, q) = 1$, $0 < p < q$) and factor $q = q_0 q_1$ where every prime divisor of $q_0$ divides $b$ and $\\gcd(q_1, b) = 1$: the greedy expansion from (a) terminates iff $q_1 = 1$; if $q_1 > 1$, the minimal preperiod is the least $t \\ge 0$ with $q_0 \\mid b^t$, and the minimal period length is $L = \\operatorname{ord}_{q_1}(b)$, the least positive integer $L$ such that $q_1 \\mid (b^L - 1)$.',
     keyIdea:
-      'Greedy extraction $r_j = \\{b r_{j-1}\\}$ avoids an infinite tail of $(b - 1)$s; non-uniqueness occurs only when the tail inequality $\\sum (b - 1)b^{-j} \\le 1$ is tight at every term; and for $p/q$, the remainders $b^j p \\bmod q$ determine the exact preperiod $t$ and period $\\operatorname{ord}_{q_1}(b)$.',
+      'Greedy extraction $r_j = \\{b r_{j-1}\\}$ avoids an infinite tail of $(b - 1)$s, and non-uniqueness arises only when the tail bound $\\sum (b - 1)b^{-j} \\le 1$ is tight at every term.\n\nFor a rational $p/q$, tracking the remainders $b^j p \\bmod q$ determines the exact preperiod $t$ and period $\\operatorname{ord}_{q_1}(b)$.',
     whyItWorks:
       'Base-$b$ long division of $p/q$ tracks only the remainders $r_j = p_j/q$ with $0 \\le p_j < q$. Because there are at most $q$ possible remainders, Pigeonhole forces a repeat; prime factors of $q$ shared with $b$ disappear in $t$ steps, after which the coprime part $q_1$ cycles with period $\\operatorname{ord}_{q_1}(b)$.',
     steps: [
@@ -258,7 +258,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '1 \\le a_s - c_s = \\sum_{j=1}^{\\infty} (c_{s-j} - a_{s-j}) b^{-j} \\le \\sum_{j=1}^{\\infty} (b - 1) b^{-j} = 1',
         ],
-        note: 'Padding the shorter integer part with leading zeros and letting $s$ be the largest differing index with $a_s > c_s$, equality must hold in every term of the bound. Hence $a_s - c_s = 1$, $c_{s-j} = b - 1$, and $a_{s-j} = 0$ for all $j \\ge 1$, so $x = m / b^{\\max(0, -s)}$ is a positive $b$-adic rational; this forces at most one terminating and one $(b - 1)$-tail expansion, and conversely every $m/b^t$ admits both via $\\sum_{j=1}^\\infty (b - 1)b^{-j} = 1$.',
+        note: 'Pad the shorter integer part with leading zeros and let $s$ be the largest differing index, with $a_s > c_s$. Because equality must hold at every term of the bound, we get $a_s - c_s = 1$, $c_{s-j} = b - 1$, and $a_{s-j} = 0$ for all $j \\ge 1$.\n\nThus $x = m / b^{\\max(0, -s)}$ is a positive $b$-adic rational, allowing at most one terminating expansion and one $(b - 1)$-tail expansion. Conversely, every $m/b^t$ admits both expansions via $\\sum_{j=1}^\\infty (b - 1)b^{-j} = 1$.',
         isKeyManipulation: true,
         tag: 'rad-dual',
         chips: [{ text: '$a_s - c_s = 1$, tail of $(b-1)$\'s', tone: 'gold', tag: 'rad-dual' }],
@@ -278,7 +278,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           'q = q_0 q_1 \\quad (u \\text{ prime},\\; u \\mid q_0 \\Rightarrow u \\mid b,\\; \\gcd(q_1, b) = 1), \\qquad p_j := q r_j \\in \\{0, \\dots, q - 1\\},\\; p_j \\equiv b^j p \\pmod{q}',
           'q_1 \\mid (b^v - b^u) = b^u(b^{v-u} - 1) \\xrightarrow{\\text{Thm 1.8(d)}} q_1 \\mid (b^{v-u} - 1) \\implies L = \\operatorname{ord}_{q_1}(b) \\text{ exists}',
         ],
-        note: 'Inductively, $p_j = q r_j$ is the unique remainder of $b^j p$ modulo $q$. If $q_1 = 1$, then $q = q_0 \\mid b^t$ for $t = \\max_{u \\text{ prime},\\; u \\mid q_0} \\lceil v_u(q_0)/v_u(b) \\rceil$ (or $0$ if $q_0 = 1$), giving $r_t = 0$. If $q_1 > 1$, Pigeonhole on $1, b, \\dots, b^{q_1}$ modulo $q_1$ gives $0 \\le u < v \\le q_1$ with $q_1 \\mid b^u(b^{v-u} - 1)$; since $\\gcd(q_1, b^u) = 1$, Theorem 1.8(d) yields $q_1 \\mid (b^{v-u} - 1)$ and a least positive integer $L = \\operatorname{ord}_{q_1}(b)$.',
+        note: 'Inductively, $p_j = q r_j$ is the unique remainder of $b^j p$ modulo $q$. When $q_1 = 1$, we have $q = q_0 \\mid b^t$ for $t = \\max_{u \\text{ prime},\\; u \\mid q_0} \\lceil v_u(q_0)/v_u(b) \\rceil$ (or $t = 0$ if $q_0 = 1$), giving $r_t = 0$.\n\nWhen $q_1 > 1$, Pigeonhole on $1, b, \\dots, b^{q_1}$ modulo $q_1$ gives $0 \\le u < v \\le q_1$ with $q_1 \\mid b^u(b^{v-u} - 1)$. Since $\\gcd(q_1, b^u) = 1$, Theorem 1.8(d) gives $q_1 \\mid (b^{v-u} - 1)$, so a least positive $L = \\operatorname{ord}_{q_1}(b)$ exists.',
         isKeyManipulation: true,
         tag: 'rad-ord',
         chips: [{ text: '$L = \\operatorname{ord}_{q_1}(b)$', tone: 'violet', tag: 'rad-ord' }],
@@ -289,13 +289,13 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           'a_{-(j+L_0)} = a_{-j} \\;(\\forall j > t_0) \\iff r_{j+L_0} = \\sum_{i=1}^\\infty a_{-(j+L_0+i)} b^{-i} = r_j \\;(\\forall j \\ge t_0)',
           'r_{j+L_0} = r_j \\iff q_0 q_1 \\mid b^j (b^{L_0} - 1) p \\iff \\bigl(q_0 \\mid b^j \\;\\text{ and }\\; q_1 \\mid (b^{L_0} - 1)\\bigr) \\iff \\bigl(j \\ge t \\;\\text{ and }\\; L \\mid L_0\\bigr)',
         ],
-        note: 'Equality $r_{j+L_0} = r_j$ forces $a_{-(j+1)} = \\lfloor b r_j \\rfloor$ to repeat, and conversely periodic digits force equal tail series $r_{j+L_0} = r_j$ for all $j \\ge t_0$. Now $r_{j+L_0} = r_j \\iff q_0 q_1 \\mid b^j(b^{L_0} - 1)p$. Since $\\gcd(p, q_0 q_1) = 1$, $\\gcd(q_0, q_1) = 1$, $\\gcd(q_0, b^{L_0} - 1) = 1$ (every prime dividing $q_0$ divides $b$, hence not $b^{L_0} - 1$), and $\\gcd(q_1, b^j) = 1$, Theorem 1.8(c)–(d) decouples this cleanly into $q_0 \\mid b^j$ ($j \\ge t$) and $q_1 \\mid (b^{L_0} - 1)$ ($L \\mid L_0$), proving simultaneously that $t$ and $L$ are minimal.',
+        note: 'Equality $r_{j+L_0} = r_j$ forces the digits $a_{-(j+1)} = \\lfloor b r_j \\rfloor$ to repeat, and conversely periodic digits force equal tails $r_{j+L_0} = r_j$ for all $j \\ge t_0$. This remainder match is equivalent to $q_0 q_1 \\mid b^j(b^{L_0} - 1)p$.\n\nEvery prime dividing $q_0$ divides $b$ and therefore cannot divide $b^{L_0} - 1$, so $\\gcd(q_0, b^{L_0} - 1) = 1$, alongside $\\gcd(p, q_0 q_1) = \\gcd(q_0, q_1) = \\gcd(q_1, b^j) = 1$.\n\nBy Theorem 1.8(c)–(d), the divisibility splits cleanly into $q_0 \\mid b^j$, which means $j \\ge t$, and $q_1 \\mid (b^{L_0} - 1)$, which means $L \\mid L_0$. This proves simultaneously that $t$ and $L$ are minimal.',
         tag: 'rad-min',
         chips: [{ text: '$q_0 \\mid b^t,\\; q_1 \\mid (b^L - 1)$', tone: 'gold', tag: 'rad-min' }],
       },
     ],
     takeaway:
-      'Factoring a reduced denominator into its $b$-smooth part $q_0$ and $b$-coprime part $q_1$ gives the full digit structure: termination iff $q_1 = 1$, preperiod $t = \\min\\{t : q_0 \\mid b^t\\}$, and period $L = \\operatorname{ord}_{q_1}(b)$.',
+      'Factoring a reduced denominator into its $b$-smooth part $q_0$ and $b$-coprime part $q_1$ determines the entire digit structure: termination occurs if and only if $q_1 = 1$, with preperiod $t = \\min\\{t : q_0 \\mid b^t\\}$ and period $L = \\operatorname{ord}_{q_1}(b)$.',
     pitfall:
       'A $b$-adic rational $m/b^t$ admits two valid expansions: one terminating and one ending in repeated $(b - 1)$s (for instance, $0.5 = 0.4\\overline{9}$). In problems about specific digits (such as Problem L2.9), check whether the dual expansion affects the answer.',
     relations: [
@@ -317,7 +317,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       '(a) Compute the remainder of $5^{110}$ upon division by $131$ using binary exponentiation. (b) Find the minimal preperiod and period length of $\\frac{7}{60}$ in base $10$ and of $\\frac{1}{7}$ in base $2$.',
     keyIdea:
-      'In (a), computing $5^{110}$ by $109$ multiplications is unnecessary: expanding the exponent $110$ in binary builds $5^{110}$ from six squarings modulo $131$, with negative residues keeping the arithmetic small. In (b), Theorem 3.5(c) reduces both period questions to factoring each reduced denominator as $q = q_0 q_1$.',
+      'For the first part, computing $5^{110}$ by $109$ multiplications is unnecessary: expanding $110$ in binary builds $5^{110}$ from six squarings modulo $131$, while negative residues keep the arithmetic small.\n\nFor the second part, Theorem 3.5(c) reduces both period questions to factoring each reduced denominator as $q = q_0 q_1$.',
     steps: [
       {
         label: '1. Binary expansion of 110 and repeated squaring mod 131',
@@ -388,7 +388,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '(u - v) \\mid (u^i - v^i) \\quad (\\forall i \\ge 0) \\implies m \\mid \\sum_{i=0}^{k} c_i (u^i - v^i) = P(u) - P(v)',
         ],
-        note: 'By Theorem 2.15(2), $u - v$ divides $u^i - v^i$ for every integer $i \\ge 0$; since $m \\mid (u - v)$, taking the integer linear combination with coefficients $c_i \\in \\mathbb{Z}$ (Theorem 1.5(g)) gives $m \\mid (P(u) - P(v))$.',
+        note: 'By Theorem 2.15(2), $u - v$ divides $u^i - v^i$ for every integer $i \\ge 0$. Since $m \\mid (u - v)$, applying Theorem 1.5(g) to the integer linear combination with coefficients $c_i \\in \\mathbb{Z}$ gives $m \\mid (P(u) - P(v))$.',
         isKeyManipulation: true,
         tag: 'poly-law',
         chips: [{ text: '$m \\mid (u - v) \\Rightarrow m \\mid (P(u) - P(v))$', tone: 'gold', tag: 'poly-law' }],
@@ -460,7 +460,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           'N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001 = 7 \\cdot 11 \\cdot 13}',
           'N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 + B_1 + B_2 + \\dots \\pmod{999 = 27 \\cdot 37}',
         ],
-        note: 'Grouping digits into $3$-digit blocks writes $N$ in base $b = 1000$. Theorem 3.7(c) at $b + 1 = 1001 = 7 \\cdot 11 \\cdot 13$ gives the alternating block sum ($10^3 \\equiv -1$ sits at the antipode on the $13$-clock), while Theorem 3.7(b) at $b - 1 = 999 = 27 \\cdot 37$ gives the plain block sum.',
+        note: 'Grouping digits into $3$-digit blocks writes $N$ in base $b = 1000$. Theorem 3.7(c) at $b + 1 = 1001 = 7 \\cdot 11 \\cdot 13$ gives the alternating block sum, matching the antipode $10^3 \\equiv -1$ on the $13$-clock.\n\nMeanwhile, Theorem 3.7(b) at $b - 1 = 999 = 27 \\cdot 37$ yields the plain block sum.',
         isKeyManipulation: true,
         tag: 'anti',
         chips: [
@@ -513,7 +513,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $b > 1$ be an integer, and for $n \\in \\mathbb{Z}_{\\ge 0}$ let $S_b(n)$ denote the sum of its base-$b$ digits. Then for all $m, n \\in \\mathbb{Z}_{\\ge 0}$: (a) $n \\equiv S_b(n) \\pmod{b - 1}$; (b) **Carry Formula and Subadditivity**: $S_b(m + n) = S_b(m) + S_b(n) - (b - 1)\\, c_b(m, n)$, where $c_b(m, n) \\ge 0$ is the total number of carries performed in adding $m$ and $n$ in base $b$ (in particular, $S_b(m + n) \\le S_b(m) + S_b(n)$, with equality iff $m + n$ produces no carries in base $b$); (c) **Submultiplicativity**: $S_b(mn) \\le \\min(m S_b(n),\\, n S_b(m))$ and $S_b(mn) \\le S_b(m) S_b(n)$; (d) **Prime-Base Valuation Link**: If $b = p$ is prime, then $v_p(n!) = \\frac{n - S_p(n)}{p - 1}$.',
     keyIdea:
-      'In base-$b$ addition, each carry replaces $b$ units in column $i$ with $1$ unit in column $i + 1$, lowering the digit sum by $b - 1$. Summing the column equations proves (b), iterating gives (c), and exchanging sums in Legendre\'s formula proves (d).',
+      'In base-$b$ addition, each carry replaces $b$ units in column $i$ with $1$ unit in column $i + 1$, lowering the digit sum by $b - 1$.\n\nSumming the column equations proves the carry identity, iterating it yields submultiplicativity, and swapping sums in Legendre\'s formula gives the prime-base valuation law.',
     steps: [
       {
         label: '1. Columnwise addition and carry conservation',
@@ -521,7 +521,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           'm = \\sum_{i=0}^{k} x_i b^i,\\; n = \\sum_{i=0}^{k} y_i b^i,\\; m + n = \\sum_{i=0}^{k+1} z_i b^i \\quad (x_{k+1} = y_{k+1} = 0)',
           'x_i + y_i + \\varepsilon_{i-1} = z_i + b \\varepsilon_i \\; (\\varepsilon_{-1} = \\varepsilon_{k+1} = 0) \\implies S_b(m + n) = S_b(m) + S_b(n) - (b - 1)\\sum_{i=0}^{k} \\varepsilon_i',
         ],
-        note: 'Zero-pad $m = \\sum_{i=0}^k x_i b^i$ and $n = \\sum_{i=0}^k y_i b^i$ with $x_{k+1} = y_{k+1} = 0$, and write $m + n = \\sum_{i=0}^{k+1} z_i b^i$ (with $z_{k+1} = \\varepsilon_k, \\varepsilon_{k+1} = 0$). In each column, $x_i + y_i + \\varepsilon_{i-1} \\le 2(b - 1) + 1 < 2b$, so $\\varepsilon_i \\in \\{0, 1\\}$; summing over $0 \\le i \\le k + 1$ with $c_b(m, n) = \\sum_{i=0}^k \\varepsilon_i$ proves (b).',
+        note: 'Zero-pad $m = \\sum_{i=0}^k x_i b^i$ and $n = \\sum_{i=0}^k y_i b^i$ with $x_{k+1} = y_{k+1} = 0$, and write $m + n = \\sum_{i=0}^{k+1} z_i b^i$, where $z_{k+1} = \\varepsilon_k$ and $\\varepsilon_{k+1} = 0$.\n\nIn each column, $x_i + y_i + \\varepsilon_{i-1} \\le 2(b - 1) + 1 < 2b$, so every carry satisfies $\\varepsilon_i \\in \\{0, 1\\}$. Summing over $0 \\le i \\le k + 1$ with $c_b(m, n) = \\sum_{i=0}^k \\varepsilon_i$ proves part (b).',
         isKeyManipulation: true,
         tag: 'ds-carry',
         chips: [{ text: '$S_b(m+n) = S_b(m)+S_b(n)-(b-1)c_b(m,n)$', tone: 'gold', tag: 'ds-carry' }],
@@ -531,7 +531,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'n \\equiv S_b(n) \\pmod{b - 1}, \\qquad c_b(m, n) \\ge 0 \\implies S_b(m + n) \\le S_b(m) + S_b(n) \\;(\\text{eq.} \\iff \\forall i,\\; \\varepsilon_i = 0)',
         ],
-        note: 'Part (a) holds directly from Theorem 3.7(b) with $d = b - 1$ (and $0 \\equiv S_b(0) = 0$). Since $c_b(m, n) \\ge 0$ and $b - 1 > 0$, Step 1 gives $S_b(m + n) \\le S_b(m) + S_b(n)$, with equality iff every carry $\\varepsilon_i$ is zero.',
+        note: 'Part (a) follows directly from Theorem 3.7(b) with $d = b - 1$, and $0 \\equiv S_b(0) = 0$ covers $n = 0$. Since $c_b(m, n) \\ge 0$ and $b - 1 > 0$, Step 1 gives $S_b(m + n) \\le S_b(m) + S_b(n)$, with equality if and only if every carry $\\varepsilon_i$ is zero.',
         tag: 'ds-subadd',
         chips: [{ text: '$S_b(m+n) \\le S_b(m) + S_b(n)$', tone: 'blue', tag: 'ds-subadd' }],
       },
@@ -551,7 +551,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           'v_p(n!) = \\sum_{r=1}^{k} \\left\\lfloor \\frac{n}{p^r} \\right\\rfloor = \\sum_{r=1}^{k} \\sum_{i=r}^{k} a_i p^{i-r} = \\sum_{i=1}^{k} a_i \\sum_{r=1}^{i} p^{i-r}',
           'v_p(n!) = \\sum_{i=0}^{k} a_i \\frac{p^i - 1}{p - 1} = \\frac{n - S_p(n)}{p - 1}',
         ],
-        note: 'For $n = 0$, both sides equal $0$ ($0! = 1$). For $n \\ge 1$, each integer $j \\le n$ contributes $1$ to $\\lfloor n/p^r \\rfloor$ for every $1 \\le r \\le v_p(j)$, giving Legendre\'s formula $v_p(n!) = \\sum_{r \\ge 1} \\lfloor n/p^r \\rfloor$ (proved formally in Thm 8.5). Writing $n = \\sum_{i=0}^k a_i p^i$, the lower tail satisfies $\\sum_{i=0}^{r-1} a_i p^{i-r} \\le \\sum_{i=0}^{r-1}(p-1)p^{i-r} = 1 - p^{-r} < 1$, so taking the floor drops it cleanly, and swapping sums evaluates $\\sum_{r=1}^i p^{i-r} = (p^i - 1)/(p - 1)$.',
+        note: 'For $n = 0$, both sides equal $0$ since $0! = 1$. For $n \\ge 1$, each integer $j \\le n$ contributes $1$ to $\\lfloor n/p^r \\rfloor$ for every $1 \\le r \\le v_p(j)$, yielding Legendre\'s formula $v_p(n!) = \\sum_{r \\ge 1} \\lfloor n/p^r \\rfloor$ (proved formally in Thm 8.5).\n\nWriting $n = \\sum_{i=0}^k a_i p^i$, the lower tail satisfies $\\sum_{i=0}^{r-1} a_i p^{i-r} \\le \\sum_{i=0}^{r-1}(p-1)p^{i-r} = 1 - p^{-r} < 1$. Taking the floor drops this tail, and swapping sums evaluates $\\sum_{r=1}^i p^{i-r} = (p^i - 1)/(p - 1)$.',
         isKeyManipulation: true,
         tag: 'ds-leg',
         chips: [{ text: '$v_p(n!) = \\frac{n - S_p(n)}{p - 1}$', tone: 'violet', tag: 'ds-leg' }],
@@ -723,7 +723,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be a prime and $n \\in \\mathbb{Z}_{>0}$. (a) Neither $2$ nor $5$ divides any $R_n$. (b) For $p = 3$ and any $a \\ge 1$, $3^a \\mid R_n$ if and only if $3^a \\mid n$ (in fact $v_3(R_n) = v_3(n)$). (c) For any prime $p \\notin \\{2, 3, 5\\}$, $p \\mid R_n$ if and only if $\\operatorname{ord}_p(10) \\mid n$. More generally, every integer $k \\in \\mathbb{Z}_{>0}$ with $\\gcd(k, 10) = 1$ divides infinitely many decimal repunits, namely $k \\mid R_{mL}$ for every $m \\ge 1$ where $L = \\operatorname{ord}_{9k}(10)$.',
     keyIdea:
-      'Because $R_n = (10^n - 1)/9$, primes $p \\notin \\{2, 3, 5\\}$ divide $R_n$ iff $\\operatorname{ord}_p(10) \\mid n$; the exceptional prime $p = 3$ interacts with the denominator $9$, where induction on $R_{3^{a+1}}/R_{3^a} = x^2 + x + 1$ proves $v_3(R_n) = v_3(n)$.',
+      'Because $R_n = (10^n - 1)/9$, primes $p \\notin \\{2, 3, 5\\}$ divide $R_n$ if and only if $\\operatorname{ord}_p(10) \\mid n$. The exceptional prime $p = 3$ interacts with the denominator $9$, where induction on $R_{3^{a+1}}/R_{3^a} = x^2 + x + 1$ proves $v_3(R_n) = v_3(n)$.',
     steps: [
       {
         label: '1. Excluding the prime factors 2 and 5',
@@ -740,7 +740,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           'R_1 = 1 \\implies v_3(R_{3^0}) = 0; \\qquad R_3 = 111 = 3 \\cdot 37 \\implies v_3(R_3) = 1',
           'x = 10^{3^a} = 1 + 9t \\implies \\frac{R_{3^{a+1}}}{R_{3^a}} = x^2 + x + 1 = 3(1 + 9t + 27t^2) \\implies v_3(x^2 + x + 1) = 1',
         ],
-        note: 'The base case $a = 0$ ($R_1 = 1$) gives $v_3(R_1) = 0$. For every $a \\ge 0$, since $10 \\equiv 1 \\pmod 9$, we can write $x = 10^{3^a} = 1 + 9t$ ($t \\in \\mathbb{Z}_{>0}$), yielding $R_{3^{a+1}}/R_{3^a} = x^2 + x + 1 = 3(1 + 9t + 27t^2)$ whose second factor is congruent to $1 \\pmod 3$; thus tripling the index raises $v_3$ by exactly $1$, proving $v_3(R_{3^a}) = a$ by induction.',
+        note: 'The base case $a = 0$ has $R_1 = 1$, giving $v_3(R_1) = 0$. For every $a \\ge 0$, since $10 \\equiv 1 \\pmod 9$, we may write $x = 10^{3^a} = 1 + 9t$ for some positive integer $t$.\n\nThen $R_{3^{a+1}}/R_{3^a} = x^2 + x + 1 = 3(1 + 9t + 27t^2)$, whose second factor is congruent to $1 \\pmod 3$. Tripling the index therefore raises $v_3$ by exactly $1$, proving $v_3(R_{3^a}) = a$ by induction.',
         isKeyManipulation: true,
         tag: 'rpr-v3ind',
         chips: [{ text: '$x^2 + x + 1 = 3(1 + 9t + 27t^2)$', tone: 'gold', tag: 'rpr-v3ind' }],
@@ -762,7 +762,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           '10^n - 1 = 10^r(10^{qL} - 1) + (10^r - 1) \\implies p \\mid (10^r - 1) \\iff r = 0 \\iff L \\mid n',
           '\\gcd(9k, 10) = 1 \\xrightarrow{\\text{Thm 3.5}} L = \\operatorname{ord}_{9k}(10) \\implies 9k \\mid (10^L - 1) \\mid (10^{mL} - 1) \\implies k \\mid R_{mL}',
         ],
-        note: 'For $p \\notin \\{2, 3, 5\\}$, $\\gcd(p, 9) = 1$, so $p \\mid R_n \\iff p \\mid (10^n - 1)$; dividing $n = qL + r$ by $L = \\operatorname{ord}_p(10)$ forces $r = 0$ by minimality of $L$. For any $k$ with $\\gcd(k, 10) = 1$, we have $\\gcd(9k, 10) = 1$, so Theorem 3.5 guarantees $L = \\operatorname{ord}_{9k}(10)$ exists; then $9k \\mid (10^L - 1) \\mid (10^{mL} - 1)$, and dividing by $9$ yields $k \\mid R_{mL}$ for every $m \\ge 1$.',
+        note: 'For $p \\notin \\{2, 3, 5\\}$, we have $\\gcd(p, 9) = 1$, so $p \\mid R_n$ is equivalent to $p \\mid (10^n - 1)$. Dividing $n = qL + r$ by $L = \\operatorname{ord}_p(10)$ forces $r = 0$ by minimality of $L$.\n\nFor any $k$ with $\\gcd(k, 10) = 1$, we also have $\\gcd(9k, 10) = 1$, so Theorem 3.5 ensures $L = \\operatorname{ord}_{9k}(10)$ exists. Thus $9k \\mid (10^L - 1) \\mid (10^{mL} - 1)$, and dividing by $9$ gives $k \\mid R_{mL}$ for every $m \\ge 1$.',
         isKeyManipulation: true,
         tag: 'rpr-ord',
         chips: [{ text: '$p \\mid R_n \\iff \\operatorname{ord}_p(10) \\mid n$', tone: 'violet', tag: 'rpr-ord' }],
@@ -820,7 +820,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           'm! \\le N < (m + 1)! \\; \\text{and} \\; h! \\le N < (h + 1)! \\implies m = h',
           'r! \\le (f_r - g_r) r! = \\sum_{i=1}^{r-1} (g_i - f_i) i! \\le \\sum_{i=1}^{r-1} i \\cdot i! = r! - 1 < r!',
         ],
-        note: 'The bound $m! \\le N < (m + 1)!$ fixes the top index $m$. If two expansions differed, canceling terms above their largest differing index $r$ (with $f_r > g_r$) would give $r! \\le (f_r - g_r) r! \\le r! - 1$ (with an empty sum $0$ on the right if $r = 1$), a contradiction (check: $15 = 2 \\cdot 3! + 1 \\cdot 2! + 1 \\cdot 1!$).',
+        note: 'The bound $m! \\le N < (m + 1)!$ fixes the top index $m$. Suppose two expansions differed, and cancel all terms above their largest differing index $r$, where $f_r > g_r$ by symmetry.\n\nThis gives $r! \\le (f_r - g_r) r! \\le r! - 1$, where the right-hand sum is empty and equals $0$ when $r = 1$, a contradiction. For example, $15 = 2 \\cdot 3! + 1 \\cdot 2! + 1 \\cdot 1!$.',
         isKeyManipulation: true,
         tag: 'fact-uniq',
         chips: [{ text: '$r! \\le r! - 1$ (Contradiction)', tone: 'violet', tag: 'fact-uniq' }],
@@ -941,7 +941,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           '\\text{Cancel common terms} \\implies M = F_{a_1} + \\dots + F_{a_p} = F_{b_1} + \\dots + F_{b_q} > 0 \\quad (u := a_p > b_q =: v)',
           'M \\ge F_u \\ge F_{v + 1} > \\sum_{j=1}^{q} F_{b_j} = M \\quad (\\text{contradiction})',
         ],
-        note: 'Suppose $N$ has two distinct Zeckendorf expansions and cancel all Fibonacci terms common to both sides. Because every $F_k \\ge 1$, neither reduced sum can be empty, so both equal a positive integer $M$ with disjoint index sets. Letting $F_u$ and $F_v$ be their largest remaining terms with $u > v$ by symmetry gives $M \\ge F_u \\ge F_{v+1}$, whereas Step 2 bounds the other sum strictly below $F_{v+1}$, a contradiction.',
+        note: 'Suppose $N$ has two distinct Zeckendorf expansions and cancel all Fibonacci terms common to both sides. Because every $F_k \\ge 1$, neither reduced sum can be empty, so both equal a positive integer $M$ with disjoint index sets.\n\nLet $F_u$ and $F_v$ be their largest remaining terms, with $u > v$ by symmetry. Then $M \\ge F_u \\ge F_{v+1}$, whereas Step 2 bounds the other sum strictly below $F_{v+1}$, giving a contradiction.',
         tag: 'zeck-uniq',
         chips: [{ text: '$F_u \\ge F_{v+1} > \\text{other sum}$', tone: 'violet', tag: 'zeck-uniq' }],
       },

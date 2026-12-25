@@ -143,7 +143,7 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '2/thm-2.13': {
     whyItWorks:
-      'By unique prime factorization (Thm 2.7), primes never interfere under multiplication, so every multiplicative property holds for integers if and only if the matching exponent rule holds at each prime $p$: products add exponents, divisibility compares them by $\\le$, $\\gcd$ and $\\operatorname{lcm}$ take $\\min$ and $\\max$, divisors choose each coordinate independently in $[0, v_p(n)]$, and $k$-th powers scale every exponent by $k$.',
+      'By unique prime factorization (Thm 2.7), distinct primes never interfere under multiplication. Every multiplicative relation among integers therefore holds if and only if the matching exponent rule holds at each prime $p$.\n\nProducts add exponents, divisibility checks coordinatewise $\\le$, $\\gcd$ and $\\operatorname{lcm}$ take $\\min$ and $\\max$, divisors pick each coordinate independently in $[0, v_p(n)]$, and $k$-th powers scale every exponent by $k$.',
     toyExample: {
       title: 'Smallest multiplier turning 72 into a perfect cube',
       setup: 'Factor $72 = 2^3 \\cdot 3^2$ and check each prime exponent modulo $3$:',
@@ -239,7 +239,7 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '2/thm-2.14': {
     whyItWorks:
-      'By unique factorization, a multiplicative identity in $(a, b, c)$ holds if and only if it holds on $p$-adic valuations for every prime $p$. Fixing $p$ and sorting the three exponents $\\alpha \\le \\beta \\le \\gamma$ turns $\\gcd$ and $\\operatorname{lcm}$ into $\\min$ and $\\max$, reducing the identity to a single line of arithmetic.',
+      'By unique factorization, a multiplicative identity in $(a, b, c)$ holds if and only if it holds on $p$-adic valuations for every prime $p$.\n\nFixing $p$ and sorting the three exponents $\\alpha \\le \\beta \\le \\gamma$ turns $\\gcd$ and $\\operatorname{lcm}$ into $\\min$ and $\\max$, reducing the identity to one line of arithmetic.',
     toyExample: {
       title: 'Checking Theorem 2.14(1) on (4, 6, 15)',
       setup: 'Let $a = 4 = 2^2$, $b = 6 = 2\\cdot 3$, and $c = 15 = 3\\cdot 5$:',
@@ -337,7 +337,7 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '2/we-2.21': {
     whyItWorks:
-      'In the $(2a + 1) \\times (2b + 1)$ exponent grid for divisors $d \\mid n^2$, pairing $d$ with $n^2/d$ reflects each point $(x, y)$ across the center $(a, b)$ corresponding to $n$. Exactly half of the points other than $(a, b)$ satisfy $d < n$; subtracting the proper divisors of $n$ in $[0, a] \\times [0, b]$ leaves two symmetric $a \\times b$ rectangles split evenly by $d < n$ and $d > n$.',
+      'In the $(2a + 1) \\times (2b + 1)$ exponent grid for divisors $d \\mid n^2$, pairing $d$ with $n^2/d$ reflects each point $(x, y)$ across the center $(a, b)$ representing $n$. Exactly half of the non-center points satisfy $d < n$.\n\nRemoving the proper divisors of $n$ in $[0, a] \\times [0, b]$ leaves two symmetric $a \\times b$ rectangles, split evenly between $d < n$ and $d > n$.',
     toyExample: {
       title: 'Small case n = 2² · 3¹ = 12 (a = 2, b = 1)',
       setup: 'For $n = 12$, $n^2 = 144$ has $\\tau(144) = 5 \\cdot 3 = 15$ divisors; count $d \\mid 144$ with $d < 12$ and $d \\nmid 12$:',
@@ -389,7 +389,7 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '2/l3.5': {
     whyItWorks:
-      'Writing $\\tau(n^2)/\\tau(n) = \\prod (2e_i + 1)/(e_i + 1)$ shows that every factor in the numerator is odd, so any integer value $k$ must be odd. For sufficiency, doubling exponents $a, 2a, 4a, \\dots$ makes consecutive numerators and denominators cancel in a telescoping product equal to $(2^m a + 1)/(a + 1)$, which can be tuned to equal $k/u$.',
+      'Writing $\\tau(n^2)/\\tau(n) = \\prod (2e_i + 1)/(e_i + 1)$ shows that every factor in the numerator is odd, so any integer ratio $k$ must be odd.\n\nFor sufficiency, doubling exponents $a, 2a, 4a, \\dots$ cancels consecutive numerators and denominators into a telescoping product $(2^m a + 1)/(a + 1)$, which can be tuned to equal $k/u$.',
     toyExample: {
       title: 'Constructing witnesses for k = 3 and k = 5',
       setup: 'For $k = 3$, $3 + 1 = 2^2 \\cdot 1$ ($m = 2, u = 1 \\implies a = 2$), giving $q_0^2 q_1^4 = 2^2 \\cdot 3^4$; for $k = 5$, $5 + 1 = 2^1 \\cdot 3$ ($m = 1, u = 3 \\implies a = 2$), multiplying by a fresh $5^2$:',

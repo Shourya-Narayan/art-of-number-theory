@@ -78,7 +78,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '4/thm-4.5': {
     whyItWorks:
-      'Rewriting $ax \\equiv b \\pmod{m}$ as the linear Diophantine equation $ax - my = b$ brings in Theorem 1.12 directly: integer solutions exist iff $d = \\gcd(a, m) \\mid b$, and dividing by $d$ determines $x$ uniquely modulo $m/d$, which corresponds to $d$ classes modulo $m$.',
+      'Rewriting $ax \\equiv b \\pmod{m}$ as the linear Diophantine equation $ax - my = b$ brings in Theorem 1.12 directly. Integer solutions exist if and only if $d = \\gcd(a, m)$ divides $b$, and dividing by $d$ fixes $x$ uniquely modulo $m/d$, yielding $d$ classes modulo $m$.',
     toyExample: {
       title: 'Solution Count of 6x ≡ 9 (mod 15)',
       setup: 'Compute $d = \\gcd(6, 15) = 3$. Since $3 \\mid 9$, divide the entire congruence by $3$:',
@@ -128,7 +128,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '4/lem-4.9': {
     whyItWorks:
-      'Because $\\mathbb{Z}/m\\mathbb{Z}$ is finite, the map $x \\mapsto ax \\bmod m$ is a bijection precisely when it is injective. By Theorem 4.3, injectivity holds iff $\\gcd(a, m) = 1$; otherwise $d = \\gcd(a, m) > 1$ groups residue classes in sets of $d$ onto the multiples of $d$.',
+      'Because $\\mathbb{Z}/m\\mathbb{Z}$ is finite, $x \\mapsto ax \\bmod m$ is a bijection precisely when it is injective. By Theorem 4.3, this holds if and only if $\\gcd(a, m) = 1$. Otherwise $d = \\gcd(a, m) > 1$ maps residue classes $d$-to-$1$ onto the multiples of $d$.',
     toyExample: {
       title: 'Permuting Mod 5 by Multiplying by 3',
       setup: 'Multiply $\\{0, 1, 2, 3, 4\\}$ by $a = 3$ (coprime to $5$):',
@@ -328,7 +328,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '4/l3.3': {
     whyItWorks:
-      'Every grid cell $(x_0 + i, y_0 + j)$ needs a common prime divisor $p_{i,j}$. Assigning $n^2$ distinct primes to the $n^2$ cells makes the row products $A_i = \\prod_j p_{i,j}$ pairwise coprime and the column products $B_j = \\prod_i p_{i,j}$ pairwise coprime, so CRT solves for $x_0$ and $y_0$ independently while ensuring $p_{i,j} \\mid \\gcd(x_0 + i, y_0 + j)$.',
+      'Every grid cell $(x_0 + i, y_0 + j)$ needs a common prime divisor $p_{i,j}$. Assigning $n^2$ distinct primes to the $n^2$ cells makes both the row products $A_i = \\prod_j p_{i,j}$ and the column products $B_j = \\prod_i p_{i,j}$ pairwise coprime.\n\nCRT then solves for $x_0$ and $y_0$ independently via $x_0 \\equiv -i \\pmod{A_i}$ and $y_0 \\equiv -j \\pmod{B_j}$, ensuring $p_{i,j} \\mid \\gcd(x_0 + i, y_0 + j)$ at every cell.',
     toyExample: {
       title: 'Constructing a 2 × 2 Invisible Block Using {2, 3, 5, 7}',
       setup: 'Place $p = \\begin{pmatrix} 2 & 3 \\\\ 5 & 7 \\end{pmatrix}$ so row products are $A_1 = 6, A_2 = 35$ and column products are $B_1 = 10, B_2 = 21$:',

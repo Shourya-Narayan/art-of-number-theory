@@ -306,7 +306,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
           '\\binom{n}{10}\\binom{n+1}{10} = \\frac{n(n-1)\\cdots(n-9)}{10!} \\cdot \\frac{(n+1)n\\cdots(n-8)}{10!} = R^2 \\cdot (n + 1)(n - 9)',
           'R = \\frac{n(n-1)\\cdots(n-8)}{10!} \\in \\mathbb{Q}_{>0}',
         ],
-        note: 'Since $N = \\binom{n}{10}\\binom{n+1}{10}$ is a positive integer, $N$ is a square iff $\\sqrt{(n + 1)(n - 9)} = \\sqrt{N}/R$ is rational, which for integers means $(n + 1)(n - 9) = k^2$ with $k \\in \\mathbb{Z}_{\\ge 0}$.',
+        note: 'Since $N = \\binom{n}{10}\\binom{n+1}{10}$ is a positive integer, $N$ is a square if and only if $\\sqrt{(n + 1)(n - 9)} = \\sqrt{N}/R$ is rational. For an integer, that holds precisely when $(n + 1)(n - 9) = k^2$ for some $k \\in \\mathbb{Z}_{\\ge 0}$.',
         isKeyManipulation: true,
         tag: 'l2.20-overlap',
         chips: [{ text: 'Pull out R² first', tone: 'blue', tag: 'l2.20-overlap' }],
@@ -335,7 +335,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     takeaway:
       'Whenever adjacent binomial coefficients $\\binom{n}{r}\\binom{n+1}{r}$ must form a square, factor out the common block $R^2$ to reduce immediately to $(n + 1)(n - r + 1) = k^2$.',
     pitfall:
-      'Forgetting the domain constraint $n \\ge 10$ counts the degenerate factorization $(5, 5) \\mapsto n = 9$ (where $(n + 1)(n - 9) = 0^2$ and $\\binom{9}{10} = 0$), giving Option (C) $2$ instead of the true answer Option (B) $1$.',
+      'Forgetting the domain constraint $n \\ge 10$ counts the degenerate factorization $(5, 5) \\mapsto n = 9$, where $(n + 1)(n - 9) = 0^2$ and $\\binom{9}{10} = 0$. That slip leads to Option (C) $2$ instead of the true answer Option (B) $1$.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
     ],
@@ -548,7 +548,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
         math: [
           '\\left|\\{x \\in \\mathbb{R} : 3^{21 - x^2} \\in \\mathbb{Z}\\}\\right| = 1 + 2(3^{21} - 1) = 2 \\cdot 3^{21} - 1 = 20{,}920{,}706{,}405',
         ],
-        note: 'Under the verbatim wording ($x \\in \\mathbb{R}$ and $3^{21 - x^2} \\in \\mathbb{Z}$), the exact cardinality is $2 \\cdot 3^{21} - 1$, which is finite and far larger than $24$, so none of (A)-(D) matches verbatim (a typo such as $2^{1 - x^2} \\in \\mathbb{Z}$ would have $3$ solutions $\\{-1, 0, 1\\}$).',
+        note: 'Under the verbatim wording with $x \\in \\mathbb{R}$ and $3^{21 - x^2} \\in \\mathbb{Z}$, the exact cardinality is $2 \\cdot 3^{21} - 1$, which is finite and far larger than $24$.\n\nHence none of options (A)-(D) matches verbatim. By contrast, a misprinted expression such as $2^{1 - x^2} \\in \\mathbb{Z}$ would give the $3$ solutions $\\{-1, 0, 1\\}$.',
         tag: 'l2.24-remark',
         chips: [{ text: 'Exact count = 2·3²¹ − 1 (finite)', tone: 'gold', tag: 'l2.24-remark' }],
       },
@@ -788,7 +788,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       {
         label: '1. Express Row Membership via Consecutive Triangular Numbers',
         math: ['T_r = \\frac{r(r + 1)}{2}, \\qquad T_{r-1} < 20096 \\le T_r'],
-        note: 'Because row $k$ contains $k$ integers, the first $r$ rows together contain $1 + 2 + \\dots + r = T_r$ numbers, so $N = 20096$ lies in row $r$ iff $T_{r-1} < N \\le T_r$.',
+        note: 'Because row $k$ contains $k$ integers, the first $r$ rows together contain $1 + 2 + \\dots + r = T_r$ numbers, so $N = 20096$ lies in row $r$ if and only if $T_{r-1} < N \\le T_r$.',
         tag: 'l2.29-tri',
         chips: [{ text: 'Row r ends at Tᵣ = r(r+1)/2', tone: 'blue', tag: 'l2.29-tri' }],
       },
@@ -836,7 +836,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     statement:
       'Let $a$ and $b$ be positive integers with $ab > 1$ such that $ab - 1$ divides $a^2 + b^2$. Prove that\n$$\\frac{a^2 + b^2}{ab - 1} = 5.$$',
     keyIdea:
-      'Rewriting $a^2 + b^2 = k(ab - 1)$ as $x^2 - kyx + (y^2 + k) = 0$ invites Vieta jumping, with the twist that $ab > 1$ forbids $(1, 1)$ and keeps $x\' > 0$. Checking small $k$ rules out $k = 1, 2$, and then evaluating the quadratic $f(t)$ at $t = 0$ and $t = y$ shows that any minimal solution with $y \\ge 2$ descends to $1 \\le x\' < y$, forcing $y = 1$.',
+      'Rewriting $a^2 + b^2 = k(ab - 1)$ as $x^2 - kyx + (y^2 + k) = 0$ invites Vieta jumping, with the twist that $ab > 1$ excludes $(1, 1)$ and forces $x\' > 0$.\n\nRuling out $k = 1, 2$ first lets us evaluate $f(t)$ at $t = 0$ and $t = y$: any minimal solution with $y \\ge 2$ descends to $1 \\le x\' < y$, forcing $y = 1$.',
     steps: [
       {
         label: '1. Rule Out k = 1, 2 and Pick Minimal-(x + y) Pair',
@@ -884,7 +884,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     takeaway:
       'Evaluating the Vieta quadratic $f(t)$ at $t = 0$ and $t = y$ is often cleaner than bounding $x\' = C(y)/x$ directly: $f(0) > 0 > f(y)$ simultaneously proves $x\' \\in \\mathbb{Z}_{>0}$, $x\' < y < x$, and rules out $x = y$.',
     pitfall:
-      'Two traps break standard Vieta proofs here: first, you cannot enlarge the domain to $y = 0$ because $ab - 1 = -1$ flips the sign of $k$ (producing $k = -(a^2 + 0)$), so the descent must stop at $y = 1$ instead of $y = 0$; second, you must verify $x\' y > 1$ (since $(1, 1)$ is forbidden by $ab > 1$, which holds when $y \\ge 2$ and $x\' \\ge 1$) and rule out $k = 1, 2$ first so $f(y) \\le 3 - y^2 < 0$.',
+      'First, you cannot enlarge the domain to $y = 0$ here because $ab - 1 = -1$ flips the sign of $k$ to $-a^2$. As a result, the Vieta descent must stop at $y = 1$ rather than $y = 0$.\n\nSecond, rule out $k = 1, 2$ before evaluating $f(y) \\le 3 - y^2 < 0$, and explicitly check $x\'y > 1$ at the descended pair so the forbidden point $(1, 1)$ is never admitted.',
     relations: [
       { kind: 'requires', target: '1/def-1.1' },
       { kind: 'requires', target: '11/thm-11.11' },
@@ -938,7 +938,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     takeaway:
       'Consecutive-leg Pythagorean triples $x^2 + (x + 1)^2 = z^2$ correspond bijectively to the odd powers $(1 + \\sqrt{2})^{2n+1}$ ($n \\ge 1$) solving the negative Pell equation $u^2 - 2z^2 = -1$.',
     pitfall:
-      'Watch three details: $(u_0, z_0) = (1, 1)$ solves $u^2 - 2z^2 = -1$ yet produces the degenerate triple $(0, 1, 1)$ with $x = 0$, so positive triples start at $n = 1$ ($(7, 5) \\mapsto (3, 4, 5)$); multiplying by $1 + \\sqrt{2}$ instead of $(1 + \\sqrt{2})^2 = 3 + 2\\sqrt{2}$ lands on the $+1$ branch ($u^2 - 2z^2 = +1$) and fails; and you must note $u_n$ is always odd so $x_n = (u_n - 1)/2$ is an integer.',
+      'Watch the starting index: $(u_0, z_0) = (1, 1)$ solves $u^2 - 2z^2 = -1$ yet yields the degenerate triple $(0, 1, 1)$ with $x = 0$, so positive triples begin at $n = 1$, where $(7, 5)$ gives $(3, 4, 5)$.\n\nIn the recurrence, multiply by $(1 + \\sqrt{2})^2 = 3 + 2\\sqrt{2}$ rather than $1 + \\sqrt{2}$, which would jump onto the $+1$ branch $u^2 - 2z^2 = +1$. Finally, note that $u_n^2 = 2z_n^2 - 1$ makes $u_n$ odd, ensuring $x_n = (u_n - 1)/2$ is an integer.',
     relations: [
       { kind: 'requires', target: '11/def-11.5' },
       { kind: 'requires', target: '11/thm-11.14' },
@@ -958,7 +958,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     statement:
       'Prove that there exists no Pythagorean triangle whose hypotenuse and one leg form the legs of another Pythagorean triangle; equivalently, show that the simultaneous system\n$$x^2 + y^2 = z^2 \\qquad \\text{and} \\qquad x^2 + z^2 = w^2$$\nhas no solutions in positive integers $x, y, z, w$.',
     keyIdea:
-      'Rewriting the two equations as $w^2 + y^2 = 2z^2$ and $w^2 - y^2 = 2x^2$ mirrors Worked Example 11.20: once we divide out $\\gcd(x, y)$ so $x = 2m$ is even and $y, z, w$ are odd, setting $a = (w + y)/2$ and $b = (w - y)/2$ produces a primitive triple $(a, b, z)$ with $ab = 2m^2$ that reduces straight to $p^2 \\pm q^2$ both being squares.',
+      'Rewriting the system as $w^2 + y^2 = 2z^2$ and $w^2 - y^2 = 2x^2$ mirrors Worked Example 11.20. Dividing out $\\gcd(x, y)$ forces $x = 2m$ to be even while $y, z,$ and $w$ are odd.\n\nSetting $a = (w + y)/2$ and $b = (w - y)/2$ then builds a primitive triple $(a, b, z)$ with $ab = 2m^2$, which reduces straight to $p^2 + q^2$ and $p^2 - q^2$ both being squares.',
     steps: [
       {
         label: '1. Strip gcd(x, y) and Lock Parity: x = 2m Even, y, z, w Odd',
@@ -1026,7 +1026,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     statement:
       'Let $d$ be any positive integer not equal to $2$, $5$, or $13$. Show that one can find distinct $a, b$ in the set $\\{2, 5, 13, d\\}$ such that $ab - 1$ is not a perfect square.',
     keyIdea:
-      'Assuming all three products with $d$ give squares yields $2d - 1 = x^2$, $5d - 1 = y^2$, and $13d - 1 = z^2$. Notice that the coefficients $5$ and $13$ differ by $8$: once $2d - 1 = x^2$ forces $d$ to be odd, $y$ and $z$ are even, and subtracting $(13d - 1) - (5d - 1) = 8d$ divides by $4$ to expose the impossible difference of squares $v^2 - u^2 = 2d \\equiv 2 \\pmod{4}$.',
+      'Assuming all three products with $d$ are squares gives $2d - 1 = x^2$, $5d - 1 = y^2$, and $13d - 1 = z^2$. The first equation modulo $4$ forces $d$ to be odd, which makes both $y$ and $z$ even.\n\nBecause the coefficients $13$ and $5$ differ by $8$, subtracting $(13d - 1) - (5d - 1) = 8d$ and dividing by $4$ exposes the impossible difference of squares $v^2 - u^2 = 2d \\equiv 2 \\pmod{4}$.',
     steps: [
       {
         label: '1. Assume All Three Pairs with d Produce Perfect Squares',

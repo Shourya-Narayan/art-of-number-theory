@@ -46,7 +46,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Treat $\\lfloor x \\rfloor$ as rounding leftward to the greatest integer $\\le x$ (leaving integers fixed) and $\\{x\\} \\in [0, 1)$ as the nonnegative rightward offset back to $x$; this avoids sign errors on negative arguments.',
     pitfall:
-      'On negative non-integers, floor rounds leftward while ceiling rounds rightward: $\\lfloor -4.5 \\rfloor = -5$ (not $-4$), $\\lceil -4.5 \\rceil = -4$ (not $-5$), and $\\{-4.5\\} = 0.5$ (not $-0.5$). Dropping negative roots loses solutions on equations such as $|2x - \\lfloor x \\rfloor| = 4$ (L2.4).',
+      'On negative non-integers, floor rounds leftward while ceiling rounds rightward: $\\lfloor -4.5 \\rfloor = -5$ rather than $-4$, $\\lceil -4.5 \\rceil = -4$ rather than $-5$, and $\\{-4.5\\} = 0.5$ rather than $-0.5$.\n\nOverlooking negative roots loses valid solutions on equations such as $|2x - \\lfloor x \\rfloor| = 4$ (L2.4).',
   },
   {
     id: 'thm-7.2',
@@ -70,7 +70,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           '\\lceil x \\rceil - 1 < x \\le \\lceil x \\rceil \\iff -\\lceil x \\rceil \\le -x < -\\lceil x \\rceil + 1 \\iff \\lceil x \\rceil = -\\lfloor -x \\rfloor',
           'x \\notin \\mathbb{Z}:\\; -x = (-\\lfloor x \\rfloor - 1) + (1 - \\{x\\}) \\implies \\lfloor x \\rfloor + \\lfloor -x \\rfloor = -1,\\; \\{x\\} + \\{-x\\} = 1',
         ],
-        note: 'Negating the defining inequality of $\\lceil x \\rceil$ proves $\\lceil x \\rceil = -\\lfloor -x \\rfloor$ for every $x \\in \\mathbb{R}$, immediately yielding $\\lceil x + n \\rceil = -\\lfloor -x - n \\rfloor = \\lceil x \\rceil + n$, while $\\{x + n\\} = (x + n) - (\\lfloor x \\rfloor + n) = \\{x\\}$. For reflection, $x \\in \\mathbb{Z}$ gives $\\lfloor x \\rfloor + \\lfloor -x \\rfloor = 0$ and $\\{x\\} + \\{-x\\} = 0$, whereas $x \\notin \\mathbb{Z}$ leaves $1 - \\{x\\} \\in (0, 1)$, so $\\lfloor -x \\rfloor = -\\lfloor x \\rfloor - 1$ and $\\{-x\\} = 1 - \\{x\\}$.',
+        note: 'Negating the defining inequality of $\\lceil x \\rceil$ proves $\\lceil x \\rceil = -\\lfloor -x \\rfloor$ on $\\mathbb{R}$. That yields $\\lceil x + n \\rceil = -\\lfloor -x - n \\rfloor = \\lceil x \\rceil + n$, while $\\{x + n\\} = (x + n) - (\\lfloor x \\rfloor + n) = \\{x\\}$.\n\nFor reflection, $x \\in \\mathbb{Z}$ gives $\\lfloor x \\rfloor + \\lfloor -x \\rfloor = 0$ and $\\{x\\} + \\{-x\\} = 0$. When $x \\notin \\mathbb{Z}$, we have $1 - \\{x\\} \\in (0, 1)$, so $\\lfloor -x \\rfloor = -\\lfloor x \\rfloor - 1$ and $\\{-x\\} = 1 - \\{x\\}$.',
         isKeyManipulation: true,
         tag: 'shift-reflect',
         chips: [
@@ -84,7 +84,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           'x \\le y \\implies \\lfloor x \\rfloor \\le x \\le y \\implies \\lfloor x \\rfloor \\le \\lfloor y \\rfloor',
           '\\lfloor x + y \\rfloor = \\lfloor x \\rfloor + \\lfloor y \\rfloor + \\lfloor \\{x\\} + \\{y\\} \\rfloor, \\qquad \\lfloor \\{x\\} + \\{y\\} \\rfloor \\in \\{0, 1\\}',
         ],
-        note: 'For monotonicity, $\\lfloor x \\rfloor$ is an integer satisfying $\\lfloor x \\rfloor \\le x \\le y$, so by definition of the greatest integer $\\le y$ we have $\\lfloor x \\rfloor \\le \\lfloor y \\rfloor$ (and reflection gives ceiling monotonicity). For superadditivity, since $0 \\le \\{x\\} + \\{y\\} < 2$, the jump term $\\lfloor \\{x\\} + \\{y\\} \\rfloor$ is $0$ (if $\\{x\\}+\\{y\\} < 1$) or $1$ (if $\\{x\\}+\\{y\\} \\ge 1$). Applying this to $-x, -y$ via $\\lceil z \\rceil = -\\lfloor -z \\rfloor$ yields ceiling subadditivity.',
+        note: 'For monotonicity, $\\lfloor x \\rfloor$ is an integer with $\\lfloor x \\rfloor \\le x \\le y$, so $\\lfloor x \\rfloor \\le \\lfloor y \\rfloor$ by definition of the greatest integer at most $y$; reflection then gives ceiling monotonicity.\n\nFor superadditivity, $0 \\le \\{x\\} + \\{y\\} < 2$ restricts the jump term $\\lfloor \\{x\\} + \\{y\\} \\rfloor$ to $0$ when $\\{x\\} + \\{y\\} < 1$ and $1$ when $\\{x\\} + \\{y\\} \\ge 1$. Applying this to $-x, -y$ via $\\lceil z \\rceil = -\\lfloor -z \\rfloor$ yields ceiling subadditivity.',
         isKeyManipulation: true,
         tag: 'superadd',
         chips: [{ text: '$\\lfloor x \\rfloor + \\lfloor y \\rfloor \\le \\lfloor x+y \\rfloor \\le \\lfloor x \\rfloor + \\lfloor y \\rfloor + 1$', tone: 'green', tag: 'superadd' }],
@@ -95,13 +95,13 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           'x, y \\ge 0 \\implies xy = \\lfloor x \\rfloor \\lfloor y \\rfloor + \\lfloor x \\rfloor \\{y\\} + \\lfloor y \\rfloor \\{x\\} + \\{x\\}\\{y\\} \\ge \\lfloor x \\rfloor \\lfloor y \\rfloor \\implies \\lfloor xy \\rfloor \\ge \\lfloor x \\rfloor \\lfloor y \\rfloor',
           '\\left\\lfloor x + \\frac{1}{2} \\right\\rfloor = \\begin{cases} \\lfloor x \\rfloor & \\text{if } \\{x\\} < \\tfrac{1}{2}, \\\\ \\lfloor x \\rfloor + 1 & \\text{if } \\{x\\} \\ge \\tfrac{1}{2} \\end{cases}',
         ],
-        note: 'For nearest-integer rounding, write $x = \\lfloor x \\rfloor + \\{x\\}$: when $\\{x\\} < \\tfrac{1}{2}$, $x + \\tfrac{1}{2} < \\lfloor x \\rfloor + 1$ keeps $\\lfloor x \\rfloor$ (the closer integer), whereas when $\\{x\\} \\ge \\tfrac{1}{2}$, $x + \\tfrac{1}{2} \\ge \\lfloor x \\rfloor + 1$ rounds up to $\\lfloor x \\rfloor + 1$. Note also the nonnegativity hypothesis on products: for $x = y = -0.5$, $\\lfloor -0.5 \\rfloor \\lfloor -0.5 \\rfloor = (-1)(-1) = 1 > 0 = \\lfloor 0.25 \\rfloor$.',
+        note: 'For nearest-integer rounding, split $x = \\lfloor x \\rfloor + \\{x\\}$. If $\\{x\\} < \\tfrac{1}{2}$, then $x + \\tfrac{1}{2} < \\lfloor x \\rfloor + 1$ keeps $\\lfloor x \\rfloor$; if $\\{x\\} \\ge \\tfrac{1}{2}$, it rounds up to $\\lfloor x \\rfloor + 1$.\n\nKeep the nonnegativity condition in mind for products: at $x = y = -0.5$, we get $\\lfloor -0.5 \\rfloor \\lfloor -0.5 \\rfloor = (-1)(-1) = 1 > 0 = \\lfloor 0.25 \\rfloor$.',
         tag: 'prod-round',
         chips: [{ text: '$x,y \\ge 0 \\implies \\lfloor x \\rfloor \\lfloor y \\rfloor \\le \\lfloor xy \\rfloor$', tone: 'violet', tag: 'prod-round' }],
       },
     ],
     takeaway:
-      'Keep reflection ($\\lfloor x \\rfloor + \\lfloor -x \\rfloor = -1$ for $x \\notin \\mathbb{Z}$) and superadditivity ($\\lfloor x+y \\rfloor = \\lfloor x \\rfloor + \\lfloor y \\rfloor + \\lfloor \\{x\\}+\\{y\\} \\rfloor$) at hand; they underlie Gauss’s Identity, Beatty’s Theorem, and USAMO 1981 (L3.3).',
+      'Keep two identities close at hand: reflection, $\\lfloor x \\rfloor + \\lfloor -x \\rfloor = -1$ for $x \\notin \\mathbb{Z}$, and superadditivity, $\\lfloor x + y \\rfloor = \\lfloor x \\rfloor + \\lfloor y \\rfloor + \\lfloor \\{x\\} + \\{y\\} \\rfloor$.\n\nTogether they drive Gauss’s Identity, Beatty’s Theorem, and USAMO 1981 (L3.3).',
     pitfall:
       'Never apply the product inequality $\\lfloor x \\rfloor \\lfloor y \\rfloor \\le \\lfloor xy \\rfloor$ to negative numbers ($x = y = -0.5$ gives $(-1)(-1) = 1 > 0 = \\lfloor 0.25 \\rfloor$), and do not write $\\lfloor x \\rfloor + \\lfloor -x \\rfloor = -1$ when $x \\in \\mathbb{Z}$ (integers yield $0$, not $-1$).',
     relations: [
@@ -127,7 +127,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Universal Equivalence strips the inner floor',
         math: ['k = \\left\\lfloor \\frac{x}{n} \\right\\rfloor \\iff kn \\le x < (k+1)n \\iff kn \\le \\lfloor x \\rfloor < (k+1)n \\iff \\left\\lfloor \\frac{\\lfloor x \\rfloor}{n} \\right\\rfloor = k'],
-        note: 'Because both $kn$ and $(k + 1)n$ are integers, $kn \\le x \\iff kn \\le \\lfloor x \\rfloor$ and $x < (k + 1)n \\iff \\lfloor x \\rfloor < (k + 1)n$ (since an integer strictly below $(k + 1)n$ is at most $(k + 1)n - 1$, forcing $x < \\lfloor x \\rfloor + 1 \\le (k + 1)n$). Dividing by $n > 0$ pins $\\lfloor \\lfloor x \\rfloor / n \\rfloor = \\lfloor x/n \\rfloor$.',
+        note: 'Because $kn$ and $(k + 1)n$ are both integers, we have $kn \\le x \\iff kn \\le \\lfloor x \\rfloor$ and $x < (k + 1)n \\iff \\lfloor x \\rfloor < (k + 1)n$.\n\nIndeed, an integer strictly below $(k + 1)n$ is at most $(k + 1)n - 1$, so $x < \\lfloor x \\rfloor + 1 \\le (k + 1)n$. Dividing by $n > 0$ then fixes $\\lfloor \\lfloor x \\rfloor / n \\rfloor = \\lfloor x/n \\rfloor$.',
         isKeyManipulation: true,
         tag: 'nest-floor',
         chips: [{ text: '$\\lfloor \\lfloor x \\rfloor / n \\rfloor = \\lfloor x / n \\rfloor$', tone: 'blue', tag: 'nest-floor' }],
@@ -152,9 +152,9 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'The equivalence $k \\le \\lfloor x \\rfloor \\iff k \\le x$ ($k \\in \\mathbb{Z}$) collapses any nested floor $\\lfloor f(\\lfloor x \\rfloor) \\rfloor = \\lfloor f(x) \\rfloor$ whenever $f$ is continuous, strictly increasing, and satisfies $f^{-1}(\\mathbb{Z}) \\subseteq \\mathbb{Z}$ (such as $x/n$ on $\\mathbb{R}$ or $\\sqrt{x}$ on $[0, \\infty)$: by the Intermediate Value Theorem, any integer between $f(\\lfloor x \\rfloor)$ and $f(x)$ would force $f$ to take an integer value at a non-integer).',
+      'The equivalence $k \\le \\lfloor x \\rfloor \\iff k \\le x$ for $k \\in \\mathbb{Z}$ collapses $\\lfloor f(\\lfloor x \\rfloor) \\rfloor = \\lfloor f(x) \\rfloor$ whenever $f$ is continuous, strictly increasing, and satisfies $f^{-1}(\\mathbb{Z}) \\subseteq \\mathbb{Z}$.\n\nThis applies to $x/n$ on $\\mathbb{R}$ and $\\sqrt{x}$ on $[0, \\infty)$: by the Intermediate Value Theorem, any integer strictly between $f(\\lfloor x \\rfloor)$ and $f(x)$ would force $f$ to hit an integer at a non-integer.',
     pitfall:
-      'Do not count multiples of $n$ in the closed range $\\{a, \\dots, b\\}$ as $\\lfloor b/n \\rfloor - \\lfloor a/n \\rfloor$: that drops $a$ whenever $n \\mid a$ (always use $\\lfloor b/n \\rfloor - \\lfloor (a - 1)/n \\rfloor$). Also remember nesting collapse $\\lfloor \\lfloor x \\rfloor / r \\rfloor = \\lfloor x / r \\rfloor$ requires $r \\in \\mathbb{Z}_{>0}$ (for $x = 3.6, r = 1.8$, $\\lfloor 3/1.8 \\rfloor = 1 \\neq 2 = \\lfloor 3.6/1.8 \\rfloor$).',
+      'Do not count multiples of $n$ in the closed range $\\{a, \\dots, b\\}$ as $\\lfloor b/n \\rfloor - \\lfloor a/n \\rfloor$: that misses $a$ whenever $n \\mid a$. Use $\\lfloor b/n \\rfloor - \\lfloor (a - 1)/n \\rfloor$ instead.\n\nAlso remember that nesting collapse $\\lfloor \\lfloor x \\rfloor / r \\rfloor = \\lfloor x / r \\rfloor$ requires $r \\in \\mathbb{Z}_{>0}$: for $x = 3.6$ and $r = 1.8$, $\\lfloor 3/1.8 \\rfloor = 1 \\neq 2 = \\lfloor 3.6/1.8 \\rfloor$.',
   },
   {
     id: 'thm-7.4',
@@ -169,7 +169,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be a prime and let $n \\in \\mathbb{Z}_{>0}$ be a positive integer. Then the $p$-adic valuation $v_p(n!)$ is given by the finite floor sum $v_p(n!) = \\sum_{k=1}^{\\infty} \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor$, where the terms vanish once $p^k > n$ and satisfy the iterative nesting collapse $m_0 = n$, $m_k = \\left\\lfloor \\frac{m_{k-1}}{p} \\right\\rfloor = \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor$ ($k \\ge 1$).',
     keyIdea:
-      'Pure floor-nesting derivation of Legendre’s formula: write each $v_p(j)$ as a sum of indicators $\\sum_{k \\ge 1 : p^k \\mid j} 1$, swap summation order via Lem 7.3(2), and collapse successive quotients via Lem 7.3(1), setting up Chapter 8’s $p$-adic valuation theory and base-$p$ digit-sum formula $(n - S_p(n))/(p - 1)$ (Thm 8.5).',
+      'This is a pure floor-nesting derivation of Legendre’s formula: write each $v_p(j)$ as the indicator sum $\\sum_{k \\ge 1 : p^k \\mid j} 1$, swap the order of summation by Lem 7.3, and collapse successive quotients.\n\nThis prepares Chapter 8’s $p$-adic valuation theory and its base-$p$ digit-sum formula $(n - S_p(n))/(p - 1)$ (Thm 8.5).',
     steps: [
       {
         label: '1. Expand vₚ(n!) as a double sum of prime-power divisibility indicators',
@@ -201,7 +201,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Use the iterative quotient rule $m_k = \\lfloor m_{k-1}/p \\rfloor$ whenever computing $v_p(n!)$ by hand without expanding powers $p^k$; Chapter 8 (Thm 8.5) connects the same sum to the base-$p$ digit-sum identity $v_p(n!) = (n - S_p(n))/(p - 1)$ and Kummer’s carry theorem.',
     pitfall:
-      'Never apply Legendre’s floor sum $\\sum_{k \\ge 1} \\lfloor n/p^k \\rfloor$ directly to a composite base such as $10$ or $6$: the formula requires $p$ to be prime. For trailing zeros of $n!$, factor $10 = 2 \\cdot 5$ and take $\\min(v_2(n!), v_5(n!)) = v_5(n!)$ (for example, $10!$ has $v_5(10!) = 2$ trailing zeros, not $\\lfloor 10/10 \\rfloor = 1$).',
+      'Never apply Legendre’s floor sum $\\sum_{k \\ge 1} \\lfloor n/p^k \\rfloor$ directly to a composite base such as $10$ or $6$: the formula requires $p$ to be prime.\n\nFor trailing zeros of $n!$, factor $10 = 2 \\cdot 5$ and compute $\\min(v_2(n!), v_5(n!)) = v_5(n!)$. For instance, $10!$ ends in $v_5(10!) = 2$ zeros, not $\\lfloor 10/10 \\rfloor = 1$.',
     relations: [
       { kind: 'requires', target: '7/lem-7.3' },
       { kind: 'motivates', target: '8/thm-8.5' },
@@ -269,7 +269,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '1. Define the discrepancy function g(x)',
             math: ['g(x) := \\sum_{k=0}^{n-1} \\left\\lfloor x + \\frac{k}{n} \\right\\rfloor - \\lfloor nx \\rfloor'],
-            note: 'Rather than expanding the floors term by term, define the difference $g(x)$ between LHS and RHS: once we show $g(x)$ has period $1/n$ and vanishes on $[0, 1/n)$, it vanishes identically on $\\mathbb{R}$.',
+            note: 'Rather than expanding the floors term by term, define $g(x)$ as the left-hand side minus the right-hand side. Once we show $g(x)$ has period $1/n$ and vanishes on $[0, 1/n)$, it vanishes identically on $\\mathbb{R}$.',
             tag: 'alt-def',
             chips: [{ text: '$g(x) = \\sum \\lfloor x + k/n \\rfloor - \\lfloor nx \\rfloor$', tone: 'blue', tag: 'alt-def' }],
           },
@@ -294,7 +294,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Hermite’s Identity works in two ways: full blocks compress $\\sum_{k=0}^{n-1} \\lfloor x + k/n \\rfloor = \\lfloor nx \\rfloor$, and truncated slices (WE 7.13) jump from $\\lfloor x \\rfloor$ to $\\lfloor x \\rfloor + 1$ at the single index $k = n - \\lfloor n\\{x\\} \\rfloor$ in $\\{0, \\dots, n - 1\\}$ whenever $\\{x\\} \\ge 1/n$ (otherwise no jump occurs).',
+      'Hermite’s Identity serves two roles. Full blocks compress directly via $\\sum_{k=0}^{n-1} \\lfloor x + k/n \\rfloor = \\lfloor nx \\rfloor$.\n\nTruncated slices (WE 7.13) step from $\\lfloor x \\rfloor$ to $\\lfloor x \\rfloor + 1$ at the unique index $k = n - \\lfloor n\\{x\\} \\rfloor$ in $\\{0, \\dots, n - 1\\}$ whenever $\\{x\\} \\ge 1/n$; otherwise no jump occurs.',
     pitfall:
       'Check the index range $k = 0, 1, \\dots, n - 1$: shifting to $k = 1, \\dots, n$ replaces $\\lfloor x \\rfloor$ with $\\lfloor x + 1 \\rfloor = \\lfloor x \\rfloor + 1$, raising the sum to $\\lfloor nx \\rfloor + 1$. Likewise, do not apply $\\lfloor nx \\rfloor$ to an incomplete block.',
   },
@@ -362,7 +362,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     keyIdea:
       'Reverse the sum $k \\mapsto q - k$ and add using Lem 7.6: among $1 \\le k \\le q - 1$, exactly $d - 1$ multiples of $q/d$ yield $p$ (corresponding to interior lattice points on the diagonal $y = \\frac{p}{q}x$), while the remaining $q - d$ indices yield $p - 1$.',
     whyItWorks:
-      'Draw the $(q - 1) \\times (p - 1)$ grid of interior lattice points and slice it diagonally from $(0, 0)$ to $(q, p)$. The sum $\\sum \\lfloor kp/q \\rfloor$ counts lattice points on or below the diagonal, and by $180^\\circ$ rotational symmetry, adding the lower and upper triangles covers the full rectangle while counting the $d - 1$ diagonal points twice.',
+      'Draw the $(q - 1) \\times (p - 1)$ grid of interior lattice points and slice it along the diagonal from $(0, 0)$ to $(q, p)$.\n\nThe sum $\\sum \\lfloor kp/q \\rfloor$ counts lattice points on or below that diagonal. By $180^\\circ$ rotational symmetry, adding the lower and upper triangles covers the full rectangle while counting the $d - 1$ diagonal points twice.',
     steps: [
       {
         label: '1. Reverse index k ↦ q − k and double the sum',
@@ -408,7 +408,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '1. Count interior lattice points in (0, q) × (0, p)',
             math: ['R = (0, q) \\times (0, p) \\implies |R \\cap \\mathbb{Z}^2| = (p - 1)(q - 1)'],
-            note: 'Assume $p, q \\ge 2$ (if $p = 1$ or $q = 1$, both sides equal $0$). An interior lattice point $(k, y)$ lies on the diagonal $y = \\frac{p}{q}x$ iff $q \\mid kp$, giving exactly $d - 1$ diagonal points.',
+            note: 'Assume $p, q \\ge 2$, since if $p = 1$ or $q = 1$ both sides equal $0$. An interior lattice point $(k, y)$ lies on the diagonal $y = \\frac{p}{q}x$ if and only if $q \\mid kp$, giving exactly $d - 1$ diagonal points.',
             tag: 'box',
             chips: [{ text: '$(p-1)(q-1)$ interior points', tone: 'blue', tag: 'box' }],
           },
@@ -438,7 +438,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Check $d = \\gcd(p, q)$ before applying $\\frac{(p-1)(q-1)}{2}$: each shared divisor beyond $1$ adds $+\\frac{d-1}{2}$ from interior diagonal lattice points.',
     pitfall:
-      'Using the coprime formula $\\frac{(p - 1)(q - 1)}{2}$ when $d = \\gcd(p, q) > 1$ overlooks the $d - 1$ interior lattice points on the diagonal $y = \\frac{p}{q}x$ and undercounts by $\\frac{d - 1}{2}$ (for example, $p = 6, q = 9$ has $d = 3$ and sum $21$, not $20$), while extending the sum to $k = q$ adds an extra term $\\lfloor qp/q \\rfloor = p$.',
+      'Using the coprime formula $\\frac{(p - 1)(q - 1)}{2}$ when $d = \\gcd(p, q) > 1$ overlooks the $d - 1$ interior lattice points on the diagonal $y = \\frac{p}{q}x$ and undercounts by $\\frac{d - 1}{2}$. For example, $p = 6, q = 9$ has $d = 3$ and sum $21$, not $20$.\n\nAlso watch the upper index: extending the sum to $k = q$ adds an extra term $\\lfloor qp/q \\rfloor = p$.',
     relations: [
       { kind: 'requires', target: '7/lem-7.6' },
     ],
@@ -514,7 +514,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
             math: [
               'C_d := \\{(d, m) : 1 \\le m \\le n/d\\}, \\qquad |C_d| = \\left\\lfloor \\frac{n}{d} \\right\\rfloor \\implies W(H_n) = \\sum_{d=1}^{n} f(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor',
             ],
-            note: 'Now slice the same lattice region $H_n$ into vertical columns at each $x = d \\in \\{1, \\dots, n\\}$. Column $C_d$ contains $\\lfloor n/d \\rfloor$ lattice points (heights $m = 1, \\dots, \\lfloor n/d \\rfloor$), each weighted by $f(d)$; equating the column sum to Step 2 yields $\\sum_{k=1}^n F(k) = \\sum_{d=1}^n f(d)\\lfloor n/d \\rfloor$ (and for $f = \\mathbf{1}$, $\\sum_{k=1}^n \\tau(k) = \\sum_{d=1}^n \\lfloor n/d \\rfloor$).',
+            note: 'Now slice the same lattice region $H_n$ into vertical columns at each $x = d \\in \\{1, \\dots, n\\}$. Column $C_d$ contains $\\lfloor n/d \\rfloor$ lattice points at heights $m = 1, \\dots, \\lfloor n/d \\rfloor$, each weighted by $f(d)$.\n\nEquating this column sum to Step 2 gives $\\sum_{k=1}^n F(k) = \\sum_{d=1}^n f(d)\\lfloor n/d \\rfloor$, which specializes at $f = \\mathbf{1}$ to $\\sum_{k=1}^n \\tau(k) = \\sum_{d=1}^n \\lfloor n/d \\rfloor$.',
             tag: 'lat-col',
             chips: [{ text: 'Columns give $\\sum_{d=1}^n f(d)\\lfloor n/d \\rfloor$', tone: 'green', tag: 'lat-col' }],
           },
@@ -577,7 +577,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           '\\sum_{k=1}^n \\tau(k) = |A| + |B| - |A \\cap B| = 2\\sum_{d=1}^s \\left\\lfloor \\frac{n}{d} \\right\\rfloor - s^2',
           '\\sum_{k=1}^n \\tau(k) \\equiv -s^2 \\equiv s = \\lfloor \\sqrt{n} \\rfloor \\pmod{2}',
         ],
-        note: 'For $n = 20$ ($s = 4$): $\\sum_{d=1}^4 \\lfloor 20/d \\rfloor = 20+10+6+5 = 41$, giving $2(41) - 16 = 66$ (even, matching $s = 4$). The parity law independently matches Thm 6.3(2), since there are $\\lfloor \\sqrt{n} \\rfloor$ squares in $\\{1, \\dots, n\\}$.',
+        note: 'For $n = 20$ with $s = 4$, we get $\\sum_{d=1}^4 \\lfloor 20/d \\rfloor = 20 + 10 + 6 + 5 = 41$ and $2(41) - 16 = 66$, which is even and matches $s = 4$. This parity law also agrees with Thm 6.3, since there are $\\lfloor \\sqrt{n} \\rfloor$ squares in $\\{1, \\dots, n\\}$.',
         isKeyManipulation: true,
         tag: 'overlap',
         chips: [
@@ -589,7 +589,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Dirichlet’s Hyperbola Method shrinks an $O(n)$ divisor sum to $\\lfloor \\sqrt{n} \\rfloor$ divisions, and the parity corollary $\\sum_{k=1}^n \\tau(k) \\equiv \\lfloor \\sqrt{n} \\rfloor \\pmod{2}$ gives a quick parity check (see L1.5).',
     pitfall:
-      'Forgetting to subtract the double-counted $s^2 = \\lfloor \\sqrt{n} \\rfloor^2$ overlap square (which makes the result even and too large by $s^2$), or choosing $s = \\lceil \\sqrt{n} \\rceil$ instead of $\\lfloor \\sqrt{n} \\rfloor$: for any non-square $n$, $\\{1, \\dots, s\\}^2$ contains pairs with $dq > n$ outside $H_n$, so subtracting $s^2$ over-subtracts and undercounts (at $n = 10$, $s = 4$ gives $2(10 + 5 + 3 + 2) - 16 = 24$ instead of $27$).',
+      'Do not forget to subtract the double-counted $s^2 = \\lfloor \\sqrt{n} \\rfloor^2$ overlap square, which leaves the sum even and too large by $s^2$.\n\nAlso avoid taking $s = \\lceil \\sqrt{n} \\rceil$: for non-square $n$, $\\{1, \\dots, s\\}^2$ includes pairs with $dq > n$ outside $H_n$, so subtracting $s^2$ undercounts. At $n = 10$, $s = 4$ gives $2(10 + 5 + 3 + 2) - 16 = 24$ instead of $27$.',
     relations: [
       { kind: 'requires', target: '7/thm-7.8' },
     ],
@@ -630,7 +630,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           '\\lfloor n\\alpha \\rfloor \\le N \\iff n\\alpha < N + 1 \\iff n < \\frac{N + 1}{\\alpha}',
           '\\frac{N+1}{\\alpha} \\notin \\mathbb{Z} \\implies C(N) = \\left\\lfloor \\frac{N + 1}{\\alpha} \\right\\rfloor + \\left\\lfloor \\frac{N + 1}{\\beta} \\right\\rfloor',
         ],
-        note: 'Let $C(N)$ count the combined number of terms from $A$ and $B$ in $\\{1, \\dots, N\\}$ (with $C(0) = 0$, matching $\\lfloor 1/\\alpha \\rfloor + \\lfloor 1/\\beta \\rfloor = 0$ since $\\alpha, \\beta > 1$). Irrationality of $\\alpha, \\beta$ guarantees that $(N+1)/\\alpha$ and $(N+1)/\\beta$ are never integers, so the count of positive integers strictly below $(N+1)/\\alpha$ is $\\lfloor (N+1)/\\alpha \\rfloor$.',
+        note: 'Let $C(N)$ count the combined number of terms from $A$ and $B$ in $\\{1, \\dots, N\\}$, with $C(0) = 0 = \\lfloor 1/\\alpha \\rfloor + \\lfloor 1/\\beta \\rfloor$ since $\\alpha, \\beta > 1$.\n\nIrrationality of $\\alpha$ and $\\beta$ ensures that $(N + 1)/\\alpha$ and $(N + 1)/\\beta$ are never integers, so the number of positive integers strictly below $(N + 1)/\\alpha$ is exactly $\\lfloor (N + 1)/\\alpha \\rfloor$.',
         isKeyManipulation: true,
         tag: 'seqB',
         chips: [
@@ -644,7 +644,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           '\\frac{N+1}{\\alpha} + \\frac{N+1}{\\beta} = (N+1)\\left(\\frac{1}{\\alpha} + \\frac{1}{\\beta}\\right) = N + 1 \\in \\mathbb{Z}',
           'C(N) = (N + 1) - 1 = N \\implies C(N) - C(N - 1) = 1 \\quad (\\forall N \\ge 1)',
         ],
-        note: 'Since $\\lfloor u \\rfloor + \\lfloor M - u \\rfloor = M - 1$ for $M \\in \\mathbb{Z}$ and $u \\notin \\mathbb{Z}$ (Thm 7.2(1)–(2)), $C(N) = N$ for all $N \\ge 0$. Thus $\\mathbf{1}_{N \\in A} + \\mathbf{1}_{N \\in B} = C(N) - C(N - 1) = 1$ for every $N \\ge 1$, proving $A \\cap B = \\emptyset$ and $A \\cup B = \\mathbb{Z}_{>0}$.',
+        note: 'By Thm 7.2, we have $\\lfloor u \\rfloor + \\lfloor M - u \\rfloor = M - 1$ whenever $M \\in \\mathbb{Z}$ and $u \\notin \\mathbb{Z}$, forcing $C(N) = N$ for all $N \\ge 0$.\n\nThus $\\mathbf{1}_{N \\in A} + \\mathbf{1}_{N \\in B} = C(N) - C(N - 1) = 1$ for every $N \\ge 1$, proving $A \\cap B = \\emptyset$ and $A \\cup B = \\mathbb{Z}_{>0}$.',
         isKeyManipulation: true,
         tag: 'exact',
         chips: [{ text: '$C(N) - C(N-1) = 1 \\implies A \\sqcup B = \\mathbb{Z}_{>0}$', tone: 'green', tag: 'exact' }],
@@ -655,7 +655,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           '\\alpha = \\frac{3}{2},\\; \\beta = 3 \\implies \\frac{1}{\\alpha} + \\frac{1}{\\beta} = 1, \\quad \\text{yet } A = \\{1, 3, 4, 6, 7, 9, \\dots\\},\\; B = \\{3, 6, 9, \\dots\\}',
           'A \\cap B = 3\\mathbb{Z}_{>0} \\ne \\emptyset, \\qquad (A \\cup B)^c = \\{2, 5, 8, 11, \\dots\\} \\ne \\emptyset',
         ],
-        note: 'Whenever $\\alpha, \\beta$ are rational satisfying $1/\\alpha + 1/\\beta = 1$, positive integers $M$ exist where both $M/\\alpha$ and $M/\\beta$ are integers simultaneously: then the strict bound $n < M/\\alpha$ leaves a missing gap at $M - 1$ ($C(M - 1) - C(M - 2) = 0$), followed immediately by a collision at $M \\in A \\cap B$ ($C(M) - C(M - 1) = 2$).',
+        note: 'Whenever $\\alpha, \\beta$ are rational with $1/\\alpha + 1/\\beta = 1$, there exist positive integers $M$ for which $M/\\alpha$ and $M/\\beta$ are both integers simultaneously.\n\nAt every such $M$, the strict bound $n < M/\\alpha$ leaves a gap at $M - 1$, where $C(M - 1) - C(M - 2) = 0$, followed at once by a collision $M \\in A \\cap B$, where $C(M) - C(M - 1) = 2$.',
         tag: 'coll',
         chips: [
           { text: 'Collisions $A \\cap B = 3\\mathbb{Z}_{>0}$', tone: 'red', tag: 'coll' },
@@ -703,7 +703,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Irrationality is essential: for rational $\\alpha = 3/2, \\beta = 3$ ($\\frac{2}{3} + \\frac{1}{3} = 1$), every multiple of $3$ appears in both $A$ and $B$, while every integer $\\equiv 2 \\pmod{3}$ is omitted.',
     pitfall:
-      'Never drop irrationality when invoking Beatty’s Theorem: when $\\alpha, \\beta \\in \\mathbb{Q}$ and $(N + 1)/\\alpha, (N + 1)/\\beta \\in \\mathbb{Z}$, the strict bound $n < (N + 1)/\\alpha$ counts $(N + 1)/\\alpha - 1$ terms rather than $\\lfloor (N + 1)/\\alpha \\rfloor$, dropping $C(N)$ to $N - 1$ (a gap at $N$) while putting $N + 1$ in $A \\cap B$ (a collision raising $C(N + 1) - C(N)$ to $2$).',
+      'Never drop irrationality when applying Beatty’s Theorem. When $\\alpha, \\beta \\in \\mathbb{Q}$ and both $(N + 1)/\\alpha$ and $(N + 1)/\\beta$ are integers, the strict bound $n < (N + 1)/\\alpha$ counts $(N + 1)/\\alpha - 1$ terms instead of $\\lfloor (N + 1)/\\alpha \\rfloor$.\n\nThat drops $C(N)$ to $N - 1$, creating a gap at $N$, and then places $N + 1$ in $A \\cap B$, a collision that raises $C(N + 1) - C(N)$ to $2$.',
     relations: [
       { kind: 'requires', target: '7/thm-7.2' },
       { kind: 'motivates', target: '7/thm-7.12' },
@@ -756,7 +756,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'For $(p + q\\sqrt{d})^n$ such as $(3 + 2\\sqrt{2})^n$, fold $q$ under the radical as $(3 + \\sqrt{8})^n$, check the sign of $\\beta = a - \\sqrt{b} \\in (-1, 1)$ before taking floors or limits, and use the linear recurrence $S_{n+2} = 2a S_{n+1} - (a^2 - b) S_n$ for divisibility (WE 7.19).',
     pitfall:
-      'Never write $\\lim_{n \\to \\infty} \\{(a + \\sqrt{b})^n\\} = 1$ without checking $0 < a - \\sqrt{b} < 1$: if $-1 < \\beta < 0$ (such as $1 - \\sqrt{2}$), the fractional part oscillates between $0$ and $1$, and if $|\\beta| > 1$ (such as $4 - \\sqrt{5}$), $\\beta^n$ leaves $(-1, 1)$ so $\\lfloor \\alpha^n \\rfloor$ is no longer pinned to $S_n - 1$.',
+      'Never write $\\lim_{n \\to \\infty} \\{(a + \\sqrt{b})^n\\} = 1$ without verifying $0 < a - \\sqrt{b} < 1$. If $-1 < \\beta < 0$, as with $1 - \\sqrt{2}$, the fractional part alternates between $0$ and $1$.\n\nLikewise, if $|\\beta| > 1$, as with $4 - \\sqrt{5}$, then $\\beta^n$ leaves $(-1, 1)$ and $\\lfloor \\alpha^n \\rfloor$ is no longer pinned to $S_n - 1$.',
     relations: [
       { kind: 'motivates', target: '7/l3.2' },
     ],

@@ -174,7 +174,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           'u^2 + uv + v^2 = (u+v)^2 - uv \\implies \\gcd(u^2+uv+v^2,\\; u+v) = \\gcd(uv, u+v) = 1',
           '\\therefore\\; \\gcd\\big(u^2+uv+v^2,\\; uv(u+v)\\big) = 1',
         ],
-        note: 'Modulo $u$, $u^2 + uv + v^2 \\equiv v^2$, which is coprime to $u$; symmetrically it is coprime to $v$. Writing $u^2 + uv + v^2 = (u + v)^2 - uv$ also shows coprimality with $u + v$ by Lem 1.16(c). Combining via Lem 1.16(a) and applying Euclid’s Lemma (Thm 1.8d) yields $(u^2 + uv + v^2) \\mid d$.',
+        note: 'Modulo $u$, we have $u^2 + uv + v^2 \\equiv v^2$, which is coprime to $u$, and symmetrically it is coprime to $v$. Writing $u^2 + uv + v^2 = (u + v)^2 - uv$ also shows coprimality with $u + v$ by Lem 1.16c.\n\nCombining these three relations via Lem 1.16a and applying Euclid’s Lemma (Thm 1.8d) yields $(u^2 + uv + v^2) \\mid d$.',
         isKeyManipulation: true,
         tag: 'rus-cop',
         chips: [{ text: '$(u^2+uv+v^2) \\mid d$', tone: 'gold', tag: 'rus-cop' }],
@@ -239,7 +239,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
       {
         label: '3. Reading off all solutions',
         math: ['m = d \\;\\lor\\; n = d \\iff m \\mid n \\;\\lor\\; n \\mid m'],
-        note: 'Since $d = \\gcd(m, n)$, we have $m = d$ iff $m \\mid n$, and $n = d$ iff $n \\mid m$. Conversely, if $m \\mid n$, then $\\operatorname{lcm}(m, n) = n$ and $\\gcd(m, n) = m$, which satisfies $n + m = m + n$.',
+        note: 'Since $d = \\gcd(m, n)$, we have $m = d$ if and only if $m \\mid n$, and $n = d$ if and only if $n \\mid m$. Conversely, if $m \\mid n$, then $\\operatorname{lcm}(m, n) = n$ and $\\gcd(m, n) = m$, which satisfies $n + m = m + n$.',
         tag: 'rus95-ans',
         chips: [{ text: '$m \\mid n$ or $n \\mid m$', tone: 'green', tag: 'rus95-ans' }],
       },
@@ -307,7 +307,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           '\\gcd(d, 5) = 1 \\implies d \\mid (5 - (-1)^{x-y} 7) \\in \\{-2, 12\\}',
           '\\text{Thus } d \\mid 2 \\text{ (if } x \\equiv y \\pmod{2}\\text{) or } d \\mid 12 \\text{ (if } x \\not\\equiv y \\pmod{2}\\text{); in all cases } d \\mid 12',
         ],
-        note: 'Comparing $5^{mx} = 5\\cdot 5^{ny}$ with $(-1)^x 7^{mx} = (-1)^x 7\\cdot 7^{ny} \\equiv (-1)^{x-y} 7\\cdot 5^{ny} \\pmod{d}$ and canceling $5^{ny}$ (valid by Lem 1.16(a) and Thm 1.8(d) since $\\gcd(d, 5) = 1$) gives $d \\mid (5 - (-1)^{x-y} 7) \\in \\{-2, 12\\}$. In either case $d \\mid 12$.',
+        note: 'Comparing $5^{mx} = 5\\cdot 5^{ny}$ with $(-1)^x 7^{mx} = (-1)^x 7\\cdot 7^{ny} \\equiv (-1)^{x-y} 7\\cdot 5^{ny} \\pmod{d}$ gives $5\\cdot 5^{ny} \\equiv (-1)^{x-y} 7\\cdot 5^{ny} \\pmod{d}$.\n\nBecause $\\gcd(d, 5) = 1$, Lem 1.16a and Thm 1.8d allow us to cancel $5^{ny}$, leaving $d \\mid (5 - (-1)^{x-y} 7) \\in \\{-2, 12\\}$. In either case, $d \\mid 12$.',
         isKeyManipulation: true,
         tag: 'pow57-div',
         chips: [{ text: '$d \\mid 12$ or $d \\mid 2$', tone: 'gold', tag: 'pow57-div' }],
@@ -319,7 +319,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           '5^k + 7^k \\equiv (-1)^k + 1^k = \\begin{cases} 0 & (k\\text{ odd}) \\\\ 2 & (k\\text{ even}) \\end{cases} \\pmod{3}',
           '\\therefore\\; d = \\begin{cases} 12 & \\text{if } m, n \\text{ are both odd} \\\\ 2 & \\text{if one of } m, n \\text{ is even} \\end{cases}',
         ],
-        note: 'Since $\\gcd(m, n) = 1$, $m$ and $n$ cannot both be even, and $5^k + 7^k$ is always even so $2 \\mid d$. Modulo $4$ and $3$, both $4$ and $3$ divide $5^k + 7^k$ iff $k$ is odd. Thus when $m, n$ are both odd, Thm 1.8(c) gives $12 \\mid d$ and $d = 12$; when one is even, $4 \\nmid d$ and $3 \\nmid d$ with $2 \\mid d \\mid 12$ forces $d = 2$.',
+        note: 'Since $\\gcd(m, n) = 1$, $m$ and $n$ cannot both be even, and $5^k + 7^k$ is always even so $2 \\mid d$. Checking modulo $4$ and modulo $3$ shows that both $4$ and $3$ divide $5^k + 7^k$ if and only if $k$ is odd.\n\nWhen $m$ and $n$ are both odd, Thm 1.8c gives $12 \\mid d$ and hence $d = 12$. When one of them is even, neither $4$ nor $3$ divides $d$, so $2 \\mid d \\mid 12$ forces $d = 2$.',
         tag: 'pow57-ans',
         chips: [{ text: '$d = 12$ (both odd), $d = 2$ (one even)', tone: 'green', tag: 'pow57-ans' }],
       },
@@ -466,7 +466,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           'ax + by < ab \\; (x, y \\ge 1) \\implies ax < ab - b < ab \\implies x \\le b - 1 \\quad (\\text{similarly } y \\le a - 1)',
           'R := \\{(x, y) \\in \\mathbb{Z}^2 : 1 \\le x \\le b - 1,\\; 1 \\le y \\le a - 1\\}, \\qquad |R| = (a - 1)(b - 1)',
         ],
-        note: 'Since $y \\ge 1$, the inequality $ax + by < ab$ implies $ax < ab - b < ab$, so $x \\le b - 1$, and symmetrically $y \\le a - 1$. All candidate pairs therefore lie in the $(b - 1) \\times (a - 1)$ lattice rectangle $R$ (which is empty when $a = 1$ or $b = 1$, giving $0$ triples), and we want those strictly below the diagonal from $(0, a)$ to $(b, 0)$.',
+        note: 'Since $y \\ge 1$, the inequality $ax + by < ab$ implies $ax < ab - b < ab$, forcing $x \\le b - 1$, and symmetrically $y \\le a - 1$.\n\nAll candidate pairs therefore lie in the $(b - 1) \\times (a - 1)$ lattice rectangle $R$, which is empty when $a = 1$ or $b = 1$ and gives $0$ triples. We need the points strictly below the diagonal from $(0, a)$ to $(b, 0)$.',
         tag: 'rect',
         chips: [{ text: '$|R| = (a-1)(b-1)$', tone: 'blue', tag: 'rect' }],
       },
@@ -490,7 +490,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           'x = kv,\\; y = (d - k)u \\;\;(1 \\le k \\le d - 1) \\implies d - 1 \\text{ points on line}',
           '\\text{Answer} = \\frac{(a - 1)(b - 1) - (\\gcd(a, b) - 1)}{2}',
         ],
-        note: 'Writing $d = \\gcd(a, b)$, $a = du$, $b = dv$ with $\\gcd(u, v) = 1$, the diagonal equation $ax + by = ab$ becomes $ux = v(a - y)$, forcing $v \\mid x$ by Thm 1.8(d). As $1 \\le x \\le b - 1 = dv - 1$, the solutions are $x = kv, y = (d - k)u$ for $1 \\le k \\le d - 1$, giving $d - 1$ diagonal points and $\\frac{1}{2}((a - 1)(b - 1) - (d - 1))$ triples (which also equals $0$ when $a = 1$ or $b = 1$). For $a = 4, b = 6$, this gives $(15 - 1)/2 = 7$.',
+        note: 'Write $d = \\gcd(a, b)$ with $a = du$, $b = dv$, and $\\gcd(u, v) = 1$. The diagonal equation $ax + by = ab$ becomes $ux = v(a - y)$, forcing $v \\mid x$ by Thm 1.8d. Since $1 \\le x \\le dv - 1$, the $d - 1$ diagonal points are $(kv, (d - k)u)$ for $1 \\le k \\le d - 1$.\n\nHalving the remaining off-diagonal points gives $\\frac{1}{2}((a - 1)(b - 1) - (d - 1))$ triples, which also vanishes when $a = 1$ or $b = 1$. For $a = 4, b = 6$, this yields $(15 - 1)/2 = 7$.',
         isKeyManipulation: true,
         tag: 'ans',
         chips: [
@@ -605,7 +605,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever $|ad - bc| = 1$, the linear forms $an + b$ and $cn + d$ are coprime for every integer $n$; writing the explicit linear combination proves this in one step.',
     pitfall:
-      'Eliminating $n$ via $d \\mid |ad - bc|$ proves $\\gcd(an + b, cn + d) = 1$ only when $|ad - bc| = 1$. If $|ad - bc| > 1$, the $\\gcd$ is merely a divisor of $|ad - bc|$ and need not attain it: for instance, $2(2n + 3) - (4n + 2) = 4$ gives $\\gcd(2n + 3, 4n + 2) \\mid 4$, yet $2n + 3$ is odd so the $\\gcd$ is still $1$ for every integer $n$.',
+      'Eliminating $n$ via $d \\mid |ad - bc|$ proves $\\gcd(an + b, cn + d) = 1$ only when $|ad - bc| = 1$. When $|ad - bc| > 1$, the $\\gcd$ merely divides $|ad - bc|$ and need not attain it.\n\nFor instance, $2(2n + 3) - (4n + 2) = 4$ gives $\\gcd(2n + 3, 4n + 2) \\mid 4$, yet $2n + 3$ is always odd so the $\\gcd$ equals $1$ for every integer $n$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.5' },
       { kind: 'motivates', target: '1/l2.13' },
@@ -657,7 +657,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     takeaway:
       'For any integer linear transformation $(pa + qb, ra + sb)$ of a coprime pair $(a, b)$, the greatest common divisor always divides the determinant $|ps - qr|$.',
     pitfall:
-      'All three bounds depend critically on $\\gcd(a, b) = 1$: if $\\gcd(a, b) = g > 1$, then $g$ scales every homogeneous combination (for example, $(a, b) = (5, 10)$ gives $\\gcd(15, -5) = 5 \\notin \\{1, 2\\}$). Also note that even with $\\gcd(a, b) = 1$, both values occur depending on residues: for $(1, 2)$, $\\gcd(a + b, a^2 - ab + b^2) = \\gcd(3, 3) = 3$, whereas for $(1, 1)$ it equals $1$.',
+      'All three bounds depend critically on $\\gcd(a, b) = 1$. If $\\gcd(a, b) = g > 1$, then $g$ scales every homogeneous combination: for example, $(a, b) = (5, 10)$ gives $\\gcd(15, -5) = 5 \\notin \\{1, 2\\}$.\n\nEven when $\\gcd(a, b) = 1$, both listed values occur depending on residues. For $(1, 2)$ we get $\\gcd(a + b, a^2 - ab + b^2) = \\gcd(3, 3) = 3$, whereas for $(1, 1)$ it equals $1$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.11' },
       { kind: 'requires', target: '1/lem-1.16' },
@@ -732,7 +732,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     takeaway:
       'Every common divisor of $a$ and $b$ divides $\\gcd(a, b)$, and $\\operatorname{lcm}(a, b)$ divides every common multiple of $a$ and $b$.',
     pitfall:
-      'In part (b), watch the zero edge case: if $a = b = 0$ and $c \\neq 0$, then $\\gcd(a, b, c) = |c|$ is well-defined, yet $\\gcd(\\gcd(0, 0), c)$ breaks under Definition 1.6 unless one places a nonzero argument in the inner pair (or uses the ideal convention $\\gcd(0, 0) = 0$). In part (a), remember that $\\operatorname{lcm}(a, b) \\mid M$ holds for $M = 0$ and negative common multiples as well, not only positive $M$.',
+      'In part (b), watch the zero edge case. If $a = b = 0$ and $c \\neq 0$, then $\\gcd(a, b, c) = |c|$ is well-defined, yet $\\gcd(\\gcd(0, 0), c)$ breaks under Definition 1.6 unless a nonzero argument sits inside the inner pair or we adopt the ideal convention $\\gcd(0, 0) = 0$.\n\nIn part (a), remember that $\\operatorname{lcm}(a, b) \\mid M$ holds for $M = 0$ and negative common multiples as well, not just positive $M$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.8' },
       { kind: 'requires', target: '1/thm-1.11' },
@@ -809,7 +809,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     takeaway:
       'For $ax - by = c$ with $a, b > 0$ and $d = \\gcd(a, b)$, both $x = x_0 + (b/d)t$ and $y = y_0 + (a/d)t$ increase together with $t$, so there are infinitely many positive solutions and the smallest occurs at the least valid $t$.',
     pitfall:
-      'Watch the sign in the parametric shift when the equation has a minus sign: for $158x - 57y = 7$ (so $a = 158$ and $b = -57$), both coordinates must shift in the same direction, $(17 + 57t, 47 + 158t)$, so that $158(57t) - 57(158t) = 0$. Using opposite signs $(17 + 57t, 47 - 158t)$ alters the left-hand side by $18012t$ and fails immediately.',
+      'Watch the sign in the parametric shift when the equation has a minus sign. For $158x - 57y = 7$, where $a = 158$ and $b = -57$, both coordinates must shift in the same direction as $(17 + 57t, 47 + 158t)$ so that $158(57t) - 57(158t) = 0$.\n\nUsing opposite signs $(17 + 57t, 47 - 158t)$ shifts the left-hand side by $18012t$ and fails immediately.',
     relations: [
       { kind: 'requires', target: '1/thm-1.10' },
       { kind: 'requires', target: '1/thm-1.12' },
@@ -829,7 +829,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     statement:
       'Warm up your Euclidean reflexes on three quick checks: (a) Compute $\\gcd(119, 51)$ and write it as $119x + 51y$; (b) Find all possible values of $\\gcd(n + 5,\\; 2n + 17)$ as $n$ runs over $\\mathbb{Z}$; (c) Decide whether $15x + 21y = 100$ has any integer solutions.',
     keyIdea:
-      'Each part exercises one standard Chapter 1 move: two Euclidean divisions for (a), matching leading coefficients to eliminate $n$ in (b), and checking whether $\\gcd(15, 21)$ divides $100$ before attempting to solve (c).',
+      'Each part exercises one standard Chapter 1 move: two Euclidean divisions for the first, matching leading coefficients to eliminate $n$ in the second, and checking whether $\\gcd(15, 21)$ divides $100$ before attempting to solve the third.',
     whyItWorks:
       'These three habits cover the opening step of most elementary divisibility problems: Euclidean division reduces numbers without factoring, linear combinations eliminate a variable $n$, and checking $\\gcd(a, b) \\mid c$ decides solvability of $ax + by = c$ right away.',
     steps: [

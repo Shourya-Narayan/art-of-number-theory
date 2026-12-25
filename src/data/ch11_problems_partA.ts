@@ -68,7 +68,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     takeaway:
       'For $\\frac{1}{x} + \\frac{1}{y} = \\frac{1}{k}$ in positive integers, SFFT yields $(x - k)(y - k) = k^2$; since negative factor pairs are bounded by $(k - 1)^2 < k^2$, the exact count of ordered positive solutions is $\\tau(k^2)$.',
     pitfall:
-      'Do not mix up the domains of parts (a) and (b): part (a) is over $\\mathbb{Z}^2$, so omitting negative factorizations $(-1, -25), (-25, -1), (-5, -5)$ drops half of the $6$ solutions; part (b) is over $\\mathbb{Z}_{>0}^2$, where negative factor pairs of $36$ violate $x, y \\ge 1$, and unordered vs. ordered counting differs because $(12, 12)$ is counted once while the other $8$ pairs reverse.',
+      'Keep the two domains separate. In part (a), variables range over all of $\\mathbb{Z}^2$, so omitting the negative factorizations $(-1, -25), (-25, -1),$ and $(-5, -5)$ drops half of the $6$ solutions.\n\nIn part (b), positivity $x, y \\ge 1$ excludes negative divisor pairs of $36$. Also check ordered versus unordered counting: $(12, 12)$ is symmetric and counts once, whereas the other $8$ ordered pairs reverse.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
       { kind: 'motivates', target: '11/l2.17' },
@@ -126,7 +126,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     takeaway:
       'Scaling $n^2 + Bn + C = k^2$ by $4$ turns any odd $B$ into an integer difference of squares $(2k)^2 - (2n + B)^2 = 4C - B^2$; for sums of squares shifted by $8z$, check modulo $8$ first.',
     pitfall:
-      'In part (a), forgetting that $n$ ranges over all of $\\mathbb{Z}$ (not only $n > 0$) drops the three negative solutions $n = -1, -4, -9$ obtained from swapping $u > v$; in part (b), checking only modulo $4$ fails to find an obstruction because $x^2 + y^2 \\equiv 2 \\equiv 6 \\pmod{4}$ is solvable with two odd squares, so modulo $8$ is needed.',
+      'In part (a), remember that $n$ ranges over all of $\\mathbb{Z}$, not just positive integers. Ignoring $u > v$ drops the three negative solutions $n = -1, -4,$ and $-9$.\n\nIn part (b), reducing only modulo $4$ misses the obstruction because $x^2 + y^2 \\equiv 2 \\equiv 6 \\pmod{4}$ can be solved by two odd squares. Moving to modulo $8$ closes that gap.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
       { kind: 'motivates', target: '11/l2.12' },
@@ -184,7 +184,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     takeaway:
       'A primitive Pythagorean perimeter always factors as $2s(s + t)$ with $s < s + t < 2s$, while homogeneous equations with geometric-progression coefficients $(1, p, p^2)$ descend cyclically modulo $p$.',
     pitfall:
-      'In part (a), failing to check both $\\gcd(s, t) = 1$ and $s \\not\\equiv t \\pmod{2}$ (and the strict inequality $s < s + t < 2s$) can admit invalid or non-primitive pairs; in part (b), using $x + y + z$ instead of $|x| + |y| + |z|$ fails as a descent invariant because $x, y, z$ can be negative in $x^3 + 2y^3 + 4z^3 = 0$.',
+      'In part (a), always check $\\gcd(s, t) = 1$, opposite parity $s \\not\\equiv t \\pmod{2}$, and $s < s + t < 2s$ so invalid or non-primitive pairs are excluded.\n\nIn part (b), using $x + y + z$ instead of $|x| + |y| + |z|$ fails as a descent invariant because $x, y,$ and $z$ can be negative in $x^3 + 2y^3 + 4z^3 = 0$.',
     relations: [
       { kind: 'requires', target: '11/thm-11.10' },
       { kind: 'requires', target: '11/thm-11.7' },
@@ -549,7 +549,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     statement:
       'Let $n \\ge 2$ and let $a_1 \\le a_2 \\le \\dots \\le a_n$ be positive integers such that $\\sum_{i=1}^n a_i = \\prod_{i=1}^n a_i$. Prove that $\\sum_{i=1}^n a_i \\le 2n$ and determine when equality holds.',
     keyIdea:
-      'In a sum-equals-product equation, all entries equal to $1$ add to the sum without changing the product, so separating the $k$ entries $b_j \\ge 2$ lets us eliminate $n$ via $n - k = \\prod b_j - \\sum b_j$. Substituting into $2n - S$ produces $\\prod b_j - 2\\sum b_j + 2k$, which factors via SFFT at $k = 2$ and stays strictly positive for $k \\ge 3$.',
+      'In a sum-equals-product equation, entries equal to $1$ increase the sum without changing the product. Separating out the $k$ entries $b_j \\ge 2$ lets us eliminate $n$ through $n - k = \\prod b_j - \\sum b_j$.\n\nSubstituting this into $2n - S$ yields $\\prod b_j - 2\\sum b_j + 2k$, which factors cleanly via SFFT when $k = 2$ and remains strictly positive for every $k \\ge 3$.',
     steps: [
       {
         label: '1. Compress All 1’s and Eliminate n from 2n − S',
@@ -659,7 +659,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     takeaway:
       'Factoring $a^2 = (c - b)(c + b)$ handles conditions involving $c - b$ directly, and checking strict side ordering $a < b < c$ at the end catches reversed triples such as $(4, 3, 5)$.',
     pitfall:
-      'In the $d = 2$ family $(4m, 4m^2 - 1, 4m^2 + 1)$, forgetting to enforce the problem’s strict ordering $a < b < c$ accidentally includes $m = 1$, which produces $(4, 3, 5)$ with $a > b$ (and duplicates the $3$-$4$-$5$ triangle already counted as $(3, 4, 5)$ under $d = 1$); also check $4 \\nmid d$ separately from odd primes dividing $d$.',
+      'In the $d = 2$ family $(4m, 4m^2 - 1, 4m^2 + 1)$, enforce the strict ordering $a < b < c$. Letting $m = 1$ slip through produces $(4, 3, 5)$ with $a > b$, duplicating the $3$-$4$-$5$ triangle already counted under $d = 1$.\n\nWhen proving $d \\le 2$, remember to rule out $4 \\mid d$ separately from odd prime divisors of $d$, since a factor of $2$ cancels in $2b = d(k^2 - 1)$.',
     relations: [
       { kind: 'requires', target: '11/def-11.5' },
       { kind: 'requires', target: '11/thm-11.7' },
@@ -737,7 +737,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     statement:
       'Prove that the positive integers $n$ that **cannot** be written as a sum of $r$ consecutive positive integers, with $r > 1$, are precisely those of the form $n = 2^l$ for some $l \\ge 0$.',
     keyIdea:
-      'Writing $(a + 1) + \\dots + (a + r) = n$ via the arithmetic-series formula turns the problem into the factorization $2n = r(2a + r + 1)$. Because the two factors $r$ and $2a + r + 1$ differ by the odd integer $2a + 1$, representations with $r \\ge 2$ correspond exactly to opposite-parity factorizations of $2n$ with both factors at least $2$.',
+      'Writing $(a + 1) + \\dots + (a + r) = n$ with the arithmetic-series formula converts the problem into the factorization $2n = r(2a + r + 1)$.\n\nSince $r$ and $2a + r + 1$ differ by the odd integer $2a + 1$, valid sums with $r \\ge 2$ correspond bijectively to opposite-parity factorizations of $2n$ whose factors are both at least $2$.',
     steps: [
       {
         label: '1. Convert Sum to Opposite-Parity Factorization 2n = uv',

@@ -208,7 +208,7 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Whenever $9 \\mid (m + n)$',
       ],
       answerIndex: 0,
-      explanation: 'From $S_{10}(m + n) = S_{10}(m) + S_{10}(n) - 9\\,c_{10}(m, n)$, equality holds iff the carry count $c_{10}(m, n)$ is zero.',
+      explanation: 'From $S_{10}(m + n) = S_{10}(m) + S_{10}(n) - 9\\,c_{10}(m, n)$, equality holds if and only if the carry count $c_{10}(m, n)$ is zero.',
     },
   },
   '3/def-3.10': {
@@ -229,12 +229,12 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '3/thm-3.12': {
     whyItWorks:
-      'Since $R_n = (10^n - 1)/9$, a prime $p \\notin \\{2, 3, 5\\}$ divides $R_n$ iff $10^n \\equiv 1 \\pmod p$ (that is, $\\operatorname{ord}_p(10) \\mid n$), while for $p = 3$ the denominator $9$ cancels part of $v_3(10^n - 1)$ and leaves $v_3(R_n) = v_3(n)$.',
+      'Since $R_n = (10^n - 1)/9$, a prime $p \\notin \\{2, 3, 5\\}$ divides $R_n$ if and only if $10^n \\equiv 1 \\pmod p$, meaning $\\operatorname{ord}_p(10) \\mid n$. For $p = 3$, the denominator $9$ cancels two factors of $3$ from $v_3(10^n - 1)$ and leaves $v_3(R_n) = v_3(n)$.',
     toyExample: {
       title: 'Testing Powers of 3 and 7 Against Rₙ',
       setup: 'Evaluate $v_3(R_{18})$ (with $18 = 3^2 \\cdot 2$) and compute $\\operatorname{ord}_7(10)$:',
       math: ['v_3(R_{18}) = v_3(18) = 2 \\;(9 \\mid R_{18},\\; 27 \\nmid R_{18}), \\qquad \\operatorname{ord}_7(10) = 6 \\implies 7 \\mid R_n \\iff 6 \\mid n'],
-      result: 'Powers of $3$ track $v_3(n)$, while primes $p \\ge 7$ divide $R_n$ iff $\\operatorname{ord}_p(10) \\mid n$.',
+      result: 'Powers of $3$ track $v_3(n)$, while primes $p \\ge 7$ divide $R_n$ if and only if $\\operatorname{ord}_p(10) \\mid n$.',
     },
     quickCheck: {
       question: 'For which indices $n \\ge 1$ does $37$ divide the decimal repunit $R_n$?',
@@ -337,7 +337,7 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '3/l2.15': {
     whyItWorks:
-      'Factoring $\\overline{xyxyxy} = \\overline{xy} \\cdot 10101$ exposes the squarefree product $10101 = 3 \\cdot 7 \\cdot 13 \\cdot 37$. For the product to be a $b$-th power ($b \\ge 2$), each prime dividing $10101$ with exponent $1$ must also divide $\\overline{xy}$, forcing $10101 \\mid \\overline{xy}$ despite $\\overline{xy} \\le 99$.',
+      'Factoring $\\overline{xyxyxy} = \\overline{xy} \\cdot 10101$ exposes the square-free product $10101 = 3 \\cdot 7 \\cdot 13 \\cdot 37$.\n\nFor the whole number to be a $b$-th power with $b \\ge 2$, each prime dividing $10101$ to the first power must also divide $\\overline{xy}$. That forces $10101 \\mid \\overline{xy}$, contradicting $\\overline{xy} \\le 99$.',
     toyExample: {
       title: 'Checking Prime Exponents of N = 424242',
       setup: 'Factor $N = 424242 = 42 \\cdot 10101$ into primes:',
@@ -357,7 +357,7 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '3/l3.4': {
     whyItWorks:
-      'With weights $1, 3, \\dots, 3^{26}$, a balance-scale reading $W = \\sum_{i=0}^{26} \\varepsilon_i 3^i$ has coefficients $\\varepsilon_i \\in \\{-1, 0, +1\\}$ recording each weight\'s pan. Because balanced ternary expansions are unique, one weighing determines all $27$ pan placements at once, so $3$ weighings assign the $27 = 3^3$ objects distinct ternary addresses.',
+      'With weights $1, 3, \\dots, 3^{26}$, a balance-scale reading $W = \\sum_{i=0}^{26} \\varepsilon_i 3^i$ has coefficients $\\varepsilon_i \\in \\{-1, 0, +1\\}$ recording each weight’s pan.\n\nBecause balanced ternary expansions are unique, a single weighing reveals all $27$ pan placements at once, letting $3$ weighings give the $27 = 3^3$ objects distinct ternary addresses.',
     toyExample: {
       title: 'Decoding a 3-Weight Trial {1, 3, 9} from W = −5',
       setup: 'Suppose Left $-$ Right reads $W = -5$. Shift by $(3^3 - 1)/2 = 13$ to obtain standard base-$3$ digits:',
@@ -373,7 +373,7 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '3/l3.5': {
     whyItWorks:
-      'In base $p$, avoiding $p$-term arithmetic progressions becomes a digit condition. For any nonzero step $d = p^r d\'$ ($p \\nmid d\'$), stepping $p$ times cycles the $p^r$-column through all $p$ residues modulo $p$, so digit $p - 1$ must appear; conversely, any number containing digit $p - 1$ completes a $p$-term AP with smaller digit-$(p - 1)$-free numbers, proving that omitting digit $p - 1$ gives the greedy sequence.',
+      'In base $p$, avoiding $p$-term arithmetic progressions becomes a digit condition. For any nonzero step $d = p^r d\'$ with $p \\nmid d\'$, stepping $p$ times cycles the $p^r$-column through all $p$ residues modulo $p$, so digit $p - 1$ must appear.\n\nConversely, any integer containing digit $p - 1$ completes a $p$-term arithmetic progression with smaller integers that omit digit $p - 1$, proving that omitting digit $p - 1$ generates the greedy sequence.',
     toyExample: {
       title: 'First 9 Terms of the p = 3 Sequence',
       setup: 'Write $n = 0, 1, \\dots, 8$ in base $p - 1 = 2$ and reinterpret the digits in base $p = 3$:',

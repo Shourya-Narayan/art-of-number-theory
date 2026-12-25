@@ -58,7 +58,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'For structural questions about $\\operatorname{lcm}$, decompose $n$ into maximal coprime prime-power factors $n = \\prod p_i^{e_i}$; prime powers are the only integers that cannot be written as the $\\operatorname{lcm}$ of two strictly smaller divisors.',
     pitfall:
-      'Do not mistake "magic number" for "prime number" and exclude prime powers like $128 = 2^7$: every divisor of $2^7$ is a power of $2$, so any two proper divisors have $\\operatorname{lcm}$ at most $2^6 = 64 < 128$. Conversely, check $127$ directly (no prime $\\le \\sqrt{127} < 12$ divides $127$, so it is prime) and note $121 \\cdot 13 = 11^2 \\cdot 13$ splits into coprime factors $121$ and $13$.',
+      'Do not mistake "magic number" for "prime number" and exclude prime powers like $128 = 2^7$. Every divisor of $2^7$ is a power of $2$, so any two proper divisors have $\\operatorname{lcm}$ at most $2^6 = 64 < 128$.\n\nConversely, check $127$ directly: no prime up to $\\sqrt{127} < 12$ divides it, so $127$ is prime, whereas $121 \\cdot 13 = 11^2 \\cdot 13$ splits into coprime factors $121$ and $13$.',
     relations: [{ kind: 'requires', target: '1/thm-1.11' }],
   },
   {
@@ -151,7 +151,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           'I = S \\cup (-S) \\text{ is closed under subtraction } \\implies I = d\\mathbb{Z} \\quad (\\text{Thm 1.15})',
           '1 \\notin S \\implies d = 0 \\;\\text{ or }\\; d \\ge 2 \\implies S = \\{0\\} \\;\\text{ or }\\; S = d\\mathbb{Z}_{\\ge 0}\\; (d \\ge 2)',
         ],
-        note: 'Checking all four sign combinations shows $I = S \\cup (-S)$ is nonempty ($0 \\in S$) and closed under subtraction: same-sign pairs give $\\pm|x - y| \\in I$ by (3), while opposite-sign pairs give $\\pm(a + b) \\in I$ by (2). By Theorem 1.15, $I = d\\mathbb{Z}$ for some $d \\ge 0$; since $S \\subseteq \\mathbb{Z}_{\\ge 0}$, we have $S = I \\cap \\mathbb{Z}_{\\ge 0} = d\\mathbb{Z}_{\\ge 0}$, and $1 \\notin S$ excludes $d = 1$, leaving $S = \\{0\\}$ or $S = d\\mathbb{Z}_{\\ge 0}$ with $d \\ge 2$.',
+        note: 'Because $0 \\in S$, the mirrored set $I = S \\cup (-S)$ is nonempty. Checking all four sign combinations shows $I$ is closed under subtraction: same-sign pairs give $\\pm|x - y| \\in I$ by axiom (3), and opposite-sign pairs give $\\pm(a + b) \\in I$ by axiom (2).\n\nBy Theorem 1.15, $I = d\\mathbb{Z}$ for some $d \\ge 0$. Since $S \\subseteq \\mathbb{Z}_{\\ge 0}$, we get $S = I \\cap \\mathbb{Z}_{\\ge 0} = d\\mathbb{Z}_{\\ge 0}$, and $1 \\notin S$ rules out $d = 1$, leaving $S = \\{0\\}$ or $S = d\\mathbb{Z}_{\\ge 0}$ with $d \\ge 2$.',
         isKeyManipulation: true,
         tag: 'cmi16-ideal',
         chips: [{ text: '$S = \\{0\\}$ or $d\\mathbb{Z}_{\\ge 0}\\,(d\\ge 2)$', tone: 'gold', tag: 'cmi16-ideal' }],
@@ -162,7 +162,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           '\\text{(i) } d = 0 \\Rightarrow S = \\{0\\};\\quad d \\ge 2 \\Rightarrow S = d\\mathbb{Z}_{\\ge 0} \\text{ is infinite } \\implies \\text{true}',
           '\\text{(ii) } a, b \\in S \\;(\\text{not both } 0) \\implies d \\mid \\gcd(a, b) \\implies \\gcd(a, b) \\in d\\mathbb{Z}_{\\ge 0} = S \\implies \\text{true}',
         ],
-        note: 'Both (i) and (ii) follow directly from the classification $S = d\\mathbb{Z}_{\\ge 0}$. One can also prove (ii) without Theorem 1.15: running Euclid’s subtraction steps on $a, b \\in S$ stays inside $S$ by axiom (3) and terminates at $\\gcd(a, b) \\in S$.',
+        note: 'Both claims (i) and (ii) follow directly from $S = d\\mathbb{Z}_{\\ge 0}$. You can also prove the second claim without Theorem 1.15: Euclid’s subtraction steps on $a, b \\in S$ stay inside $S$ by the subtraction axiom and terminate at $\\gcd(a, b) \\in S$.',
         tag: 'cmi16-t',
         chips: [{ text: '(i) true, (ii) true', tone: 'green', tag: 'cmi16-t' }],
       },
@@ -173,7 +173,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           '\\text{(iv) If } 2k-1, 2k+1 \\in S \\implies \\gcd(2k-1, 2k+1) = 1 \\in S \\;(\\text{contradiction})',
           '\\text{Hence } S \\text{ cannot contain consecutive odd integers } \\implies \\text{(iv) true.}',
         ],
-        note: 'The trivial set $S = \\{0\\}$ satisfies all three axioms yet contains no positive integers at all, so (iii) is false. For (iv), any two consecutive odd integers are coprime, so containing both would force $1 = \\gcd(2k - 1, 2k + 1) \\in S$ by part (ii), contradicting $1 \\notin S$; hence (iv) is true.',
+        note: 'The trivial set $S = \\{0\\}$ satisfies all three axioms yet contains no positive integers at all, so claim (iii) is false.\n\nFor claim (iv), any two consecutive odd integers are coprime. Containing both would force $1 = \\gcd(2k - 1, 2k + 1) \\in S$ by the previous step, contradicting $1 \\notin S$, so the claim is true.',
         tag: 'cmi16-f',
         chips: [{ text: 'Check the $S = \\{0\\}$ edge case', tone: 'red', tag: 'cmi16-f' }],
       },
@@ -181,7 +181,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever an axiom system admits the trivial subgroup $S = \\{0\\}$, test that edge case against every claim asserting the existence of a positive element.',
     pitfall:
-      'Forgetting the trivial set $S = \\{0\\}$ leads straight into marking (iii) true: for every nontrivial ideal $S = d\\mathbb{Z}_{\\ge 0}$ ($d \\ge 2$), the multiple $2d$ is a positive even integer in $S$, so $S = \\{0\\}$ is the unique counterexample to (iii). Also verify that $I \\cap \\mathbb{Z}_{\\ge 0} = S$ (which holds because $S \\subseteq \\mathbb{Z}_{\\ge 0}$, so $(-S) \\cap \\mathbb{Z}_{\\ge 0} = \\{0\\} \\subseteq S$).',
+      'Forgetting the trivial set $S = \\{0\\}$ leads straight into marking claim (iii) true. For every nontrivial ideal $S = d\\mathbb{Z}_{\\ge 0}$ with $d \\ge 2$, the multiple $2d$ is a positive even integer in $S$, so $S = \\{0\\}$ is the unique counterexample.\n\nAlso verify that $I \\cap \\mathbb{Z}_{\\ge 0} = S$. This holds because $S \\subseteq \\mathbb{Z}_{\\ge 0}$, which ensures $(-S) \\cap \\mathbb{Z}_{\\ge 0} = \\{0\\} \\subseteq S$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.7' },
       { kind: 'requires', target: '1/thm-1.15' },
@@ -205,7 +205,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     statement:
       'Treat the unit square in the plane as a carrom board. Assume the striker is just a point, moving with no friction (so it goes forever), and that when it hits an edge, the angle of reflection is equal to the angle of incidence, as in real life. If the striker ever hits a corner it falls into the pocket and disappears. The trajectory of the striker is completely determined by its starting point $(x, y)$ and its initial velocity $\\overrightarrow{(p, q)}$.\n\nIf the striker eventually returns to its initial state (i.e. initial position and initial velocity), we define its bounce number to be the number of edges it hits before returning to its initial state for the first time. For example, the trajectory with initial state $[(.5, .5);\\; \\overrightarrow{(1, 0)}]$ has bounce number $2$ and it returns to its initial state for the first time in $2$ time units. And the trajectory with initial state $[(.25, .75);\\; \\overrightarrow{(1, 1)}]$ has bounce number $4$.\n\n(a) Suppose the striker has initial state $[(.5, .5);\\; \\overrightarrow{(p, q)}]$. If $p > q \\ge 0$ then what is its velocity after it hits an edge for the first time? What if $q > p \\ge 0$? [2 marks]\n(b) Draw a trajectory with bounce number $5$ or justify why it is impossible. [3 marks]\n(c) Consider the trajectory with initial state $[(x, y);\\; \\overrightarrow{(p, 0)}]$ where $p$ is a positive integer. In how much time will the striker first return to its initial state? [2 marks]\n(d) What is the bounce number for the initial state $[(x, y);\\; \\overrightarrow{(p, q)}]$ where $p, q$ are relatively prime positive integers, assuming the striker never hits a corner? [8 marks]',
     keyIdea:
-      'At each wall bounce, only one velocity component flips sign while the other is untouched. That means the $x$- and $y$-coordinates evolve as independent one-dimensional oscillations (equivalently, unfolding the square across its walls turns the trajectory into a straight ray on $\\mathbb{Z}^2$), so returning to the initial state is a synchronization problem between two periods.',
+      'At each wall bounce, only one velocity component flips sign while the other stays untouched. That means the $x$- and $y$-coordinates evolve as independent one-dimensional oscillations.\n\nEquivalently, unfolding the square across its walls straightens the trajectory into a ray on $\\mathbb{Z}^2$, turning return to the initial state into a synchronization problem between two periods.',
     steps: [
       {
         label: 'Part (a) [2 marks]: First reflection from (0.5, 0.5)',
@@ -214,7 +214,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           'p > q \\ge 0 \\implies t_{\\text{vert}} < t_{\\text{horiz}} \\implies \\text{hits } x = 1 \\text{ first} \\implies \\overrightarrow{(-p, q)}',
           'q > p \\ge 0 \\implies t_{\\text{horiz}} < t_{\\text{vert}} \\implies \\text{hits } y = 1 \\text{ first} \\implies \\overrightarrow{(p, -q)}',
         ],
-        note: 'Starting from $(0.5, 0.5)$ with $p, q \\ge 0$, the striker moves right and up toward the walls $x = 1$ and $y = 1$. Comparing the arrival times $1/(2p)$ and $1/(2q)$ tells us which wall is struck first: a vertical wall reverses only the $x$-velocity, and a horizontal wall reverses only the $y$-velocity. (If $q = 0$, it never meets $y = 1$ and hits $x = 1$; if $p = 0$, it hits $y = 1$.)',
+        note: 'Starting from $(0.5, 0.5)$ with $p, q \\ge 0$, the striker moves right and up toward the walls $x = 1$ and $y = 1$. Comparing the arrival times $1/(2p)$ and $1/(2q)$ reveals which wall is struck first.\n\nA vertical wall reverses only the $x$-velocity, and a horizontal wall reverses only the $y$-velocity. In the boundary cases, $q = 0$ hits $x = 1$ directly and $p = 0$ hits $y = 1$.',
         isKeyManipulation: true,
         tag: 'first',
         chips: [
@@ -229,7 +229,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           'v_x^{\\text{final}} = (-1)^V v_x = v_x \\;\\text{ and }\\; v_y^{\\text{final}} = (-1)^H v_y = v_y',
           '\\implies V = 2a \\text{ and } H = 2b \\text{ are both even} \\implies B = V + H = 2(a + b) \\neq 5',
         ],
-        note: 'To restore the initial velocity $\\overrightarrow{(p, q)}$, each nonzero component must change sign an even number of times (and if a component is $0$, the striker never meets the perpendicular walls, giving $0$ bounces in that direction, which is also even). Hence the total bounce count $V + H$ is always even, so bounce number $5$ cannot occur.',
+        note: 'To restore the initial velocity $\\overrightarrow{(p, q)}$, each nonzero velocity component must reverse sign an even number of times.\n\nIf a component is $0$, the striker never meets the perpendicular walls, giving $0$ bounces in that direction, which is also even. Thus the total bounce count $V + H$ is always even, ruling out bounce number $5$.',
         isKeyManipulation: true,
         tag: 'parity',
         chips: [{ text: '$V + H = 2a + 2b$ (always even)', tone: 'violet', tag: 'parity' }],
@@ -254,7 +254,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           '\\frac{2k}{p} = \\frac{2m}{q} \\iff kq = mp \\;\\xrightarrow{\\;\\gcd(p,q)=1\\;}\\; k_{\\min} = p,\\; m_{\\min} = q,\\; t_{\\min} = 2',
           '\\text{Bounce number} = 2k_{\\min} + 2m_{\\min} = 2p + 2q = 2(p + q)',
         ],
-        note: 'Because vertical bounces preserve $(y, v_y)$ and horizontal bounces preserve $(x, v_x)$, the two coordinates act as independent one-dimensional motions from Part (c). Simultaneous return requires $2k/p = 2m/q$, or $kq = mp$. Since $\\gcd(p, q) = 1$, Euclid’s Lemma (Thm 1.8d) gives $p \\mid k$ and $q \\mid m$, so the first joint return occurs at $k = p$, $m = q$ (time $t = 2$). Avoiding corners means vertical and horizontal hits never coincide, giving $2p + 2q = 2(p + q)$ bounces.',
+        note: 'Because vertical bounces preserve $(y, v_y)$ and horizontal bounces preserve $(x, v_x)$, the two coordinates act as independent one-dimensional motions from Part (c). Simultaneous return requires $2k/p = 2m/q$, or equivalently $kq = mp$.\n\nSince $\\gcd(p, q) = 1$, Euclid’s Lemma (Thm 1.8d) gives $p \\mid k$ and $q \\mid m$, so the first joint return occurs at $k = p$ and $m = q$ at time $t = 2$. Avoiding corners ensures vertical and horizontal hits never coincide, giving $2p + 2q = 2(p + q)$ bounces.',
         isKeyManipulation: true,
         tag: 'total',
         chips: [
@@ -292,7 +292,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Decoupling the $x$- and $y$-coordinates (or unfolding the board into reflected $\\mathbb{Z}^2$ tiles) turns specular reflections into linear periodic motion: restoring both position and velocity requires an even number of bounces along each axis, and $\\gcd(p, q) = 1$ sets the first joint return at $t = 2$ with $2(p + q)$ bounces.',
+      'Decoupling the $x$- and $y$-coordinates, or unfolding the board into reflected $\\mathbb{Z}^2$ tiles, turns wall reflections into linear periodic motion.\n\nRestoring both position and velocity requires an even number of bounces along each axis, and $\\gcd(p, q) = 1$ sets the first joint return at $t = 2$ with $2(p + q)$ bounces.',
     pitfall:
       'Returning to the initial position $(x, y)$ is not the same as returning to the initial state (both position and velocity). In the example $[(.5,.5); \\overrightarrow{(1,0)}]$, the striker passes through $(.5, .5)$ at $t = 1$ heading left with velocity $\\overrightarrow{(-1, 0)}$, which is only half a cycle.',
     relations: [
@@ -481,7 +481,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     statement:
       'Let $f: \\mathbb{Z} \\to \\mathbb{Z}$ satisfy $f(x + y) = f(x) + f(y) - 2f(x)f(y)$ for all $x, y \\in \\mathbb{Z}$. (a) Show that $f(0) = 0$ and the image of $f$ is contained in $\\{0, 1\\}$. (b) Characterize all such functions $f$ using ideals of $\\mathbb{Z}$.',
     keyIdea:
-      'The bilinear term $-2f(x)f(y)$ in $f(x + y) = f(x) + f(y) - 2f(x)f(y)$ hints at factoring $(1 - 2f(x))(1 - 2f(y))$: multiplying by $-2$ and adding $1$ converts the equation into the multiplicative identity $g(x + y) = g(x)g(y)$ for $g(x) = 1 - 2f(x)$. Alternatively, the zero-set $K = f^{-1}(0)$ is directly closed under subtraction, so Theorem 1.15 describes it as $d\\mathbb{Z}$.',
+      'The bilinear term $-2f(x)f(y)$ in $f(x + y) = f(x) + f(y) - 2f(x)f(y)$ hints at factoring $(1 - 2f(x))(1 - 2f(y))$. Multiplying by $-2$ and adding $1$ turns the equation into $g(x + y) = g(x)g(y)$ for $g(x) = 1 - 2f(x)$.\n\nAlternatively, the zero-set $K = f^{-1}(0)$ is directly closed under subtraction, so Theorem 1.15 describes it as $d\\mathbb{Z}$.',
     steps: [
       {
         label: '1. Linearizing via g(x) = 1 - 2f(x)',
@@ -501,7 +501,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           'g(1)g(-1) = g(0) = 1 \\text{ in } \\mathbb{Z} \\implies g(1) = g(-1) = c \\in \\{\\pm 1\\}',
           'g(x) = g(1)^x = c^x \\in \\{\\pm 1\\} \\quad (\\forall x \\in \\mathbb{Z}) \\implies f(x) = \\frac{1 - c^x}{2} \\in \\{0, 1\\}',
         ],
-        note: 'Because $f(0) \\in \\mathbb{Z}$, $g(0) = 1 - 2f(0)$ is odd, ruling out $g(0) = 0$ ($f \\equiv 1/2$) and forcing $g(0) = 1$, so $f(0) = 0$. Since $g(\\mathbb{Z}) \\subseteq \\mathbb{Z}$, $g(1)g(-1) = 1$ forces $c := g(1) = g(-1) \\in \\{\\pm 1\\}$; inducting on $|x|$ (using $c^{-1} = c$) yields $g(x) = c^x \\in \\{\\pm 1\\}$ and $f(\\mathbb{Z}) \\subseteq \\{0, 1\\}$.',
+        note: 'Because $f(0) \\in \\mathbb{Z}$, the value $g(0) = 1 - 2f(0)$ is odd. This rules out $g(0) = 0$ (which would give $f \\equiv 1/2$) and forces $g(0) = 1$, so $f(0) = 0$.\n\nSince $g$ takes integer values, $g(1)g(-1) = 1$ forces $c := g(1) = g(-1) \\in \\{\\pm 1\\}$. Inducting on $|x|$ using $c^{-1} = c$ then yields $g(x) = c^x \\in \\{\\pm 1\\}$ and $f(\\mathbb{Z}) \\subseteq \\{0, 1\\}$.',
         isKeyManipulation: true,
         tag: 'ugb21-int',
         chips: [{ text: '$g(1)g(-1) = 1 \\Rightarrow c \\in \\{\\pm 1\\}$', tone: 'blue', tag: 'ugb21-int' }],
@@ -530,7 +530,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
               'y = -x:\\; 0 = f(0) = f(x) + f(-x) - 2f(x)f(-x) \\iff (2f(x) - 1)(2f(-x) - 1) = 1 \\implies f(x) \\in \\{0, 1\\}',
               'y = x:\\; f(2x) = 2f(x)(1 - f(x)) = 0 \\implies 2x \\in K \\;(\\forall x \\in \\mathbb{Z}) \\implies d \\mid 2 \\implies K = \\mathbb{Z} \\text{ or } 2\\mathbb{Z}',
             ],
-            note: 'When $f(x) = f(y) = 0$, substituting $(x - y, y)$ gives $0 = f(x) = f(x - y)$, so $K = f^{-1}(0)$ is closed under subtraction and equals $d\\mathbb{Z}$ by Theorem 1.15. Setting $y = -x$ forces $(2f(x) - 1)(2f(-x) - 1) = 1$ in $\\mathbb{Z}$, so $f(x) \\in \\{0, 1\\}$; then $y = x$ yields $f(2x) = 0$, forcing $d \\in \\{1, 2\\}$ and recovering both solutions.',
+            note: 'When $f(x) = f(y) = 0$, substituting $(x - y, y)$ gives $0 = f(x) = f(x - y)$. Hence $K = f^{-1}(0)$ is closed under subtraction and equals $d\\mathbb{Z}$ by Theorem 1.15.\n\nSetting $y = -x$ forces $(2f(x) - 1)(2f(-x) - 1) = 1$ in $\\mathbb{Z}$, so $f(x) \\in \\{0, 1\\}$. Then $y = x$ yields $f(2x) = 0$, forcing $d \\in \\{1, 2\\}$ and recovering both solutions.',
             isKeyManipulation: true,
           },
         ],
@@ -539,7 +539,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'For a functional equation of the form $f(x + y) = f(x) + f(y) - kf(x)f(y)$, substituting $g(x) = 1 - kf(x)$ converts it into Cauchy’s exponential equation $g(x + y) = g(x)g(y)$.',
     pitfall:
-      'Use the integer codomain $f: \\mathbb{Z} \\to \\mathbb{Z}$ carefully at two places: $g(0) = g(0)^2$ also allows $g \\equiv 0$ (which gives the non-integer $f \\equiv 1/2$), and over $\\mathbb{Q}$ the identity $g(1)g(-1) = 1$ allows any nonzero $c \\in \\mathbb{Q}$ (giving $f(x) = (1 - c^x)/2$), whereas integrality restricts $c$ to $\\{\\pm 1\\}$. Always substitute both candidate functions back into the equation to confirm sufficiency.',
+      'Use the integer codomain $f: \\mathbb{Z} \\to \\mathbb{Z}$ carefully in two places. First, $g(0) = g(0)^2$ also admits $g \\equiv 0$, which corresponds to the non-integer function $f \\equiv 1/2$.\n\nSecond, over $\\mathbb{Q}$ the identity $g(1)g(-1) = 1$ permits any nonzero rational $c$, whereas integrality restricts $c$ to $\\{\\pm 1\\}$. Always substitute both candidate functions back into the equation to confirm sufficiency.',
     relations: [{ kind: 'requires', target: '1/thm-1.15' }],
   },
   {
@@ -617,7 +617,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'Nonnegative lattice reachability with two independent step vectors splits into two separate conditions: a modular divisibility condition from the determinant and cone inequalities expressing $a, b \\ge 0$.',
     pitfall:
-      'Checking only the modular invariant $3 \\mid (X + Y)$ falsely accepts $P = (30, 63)$ (where $a = 32, b = -1$ is an integer pair outside the cone), whereas checking only the slope bounds $\\frac{1}{2} X \\le Y \\le 2X$ falsely accepts $Q = (100, 100)$ (where $a = b = 100/3 \\notin \\mathbb{Z}$). Both integrality and nonnegativity ($a, b \\in \\mathbb{Z}_{\\ge 0}$) must hold together.',
+      'Checking only the modular invariant $3 \\mid (X + Y)$ falsely accepts $P = (30, 63)$, where $a = 32, b = -1$ is an integer pair outside the cone.\n\nConversely, checking only the slope bounds $\\frac{1}{2} X \\le Y \\le 2X$ falsely accepts $Q = (100, 100)$, where $a = b = 100/3 \\notin \\mathbb{Z}$. Both integrality and nonnegativity ($a, b \\in \\mathbb{Z}_{\\ge 0}$) must hold together.',
     relations: [{ kind: 'requires', target: '1/thm-1.12' }],
   },
   {
@@ -656,7 +656,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           'g(4, 5) = 4\\cdot 5 - 4 - 5 = 11, \\qquad \\#\\text{gaps} = \\frac{(4-1)(5-1)}{2} = 6',
           '\\text{Missing } u = 100 - T: \\quad \\{1, 2, 3, 6, 7, 11\\}',
         ],
-        note: 'Writing $u = 100 - T = 5a + 4b$ reduces missing sums to Frobenius gaps of $(4, 5)$, provided the budget constraint $a + b \\le 20$ never blocks a representable $u \\le 100$. Choosing the representation with minimal $b \\in \\{0, 1, 2, 3, 4\\}$ makes $u + b = 5(a + b)$ a multiple of $5$ at most $104$, hence at most $100$, so $a + b \\le 20$ holds automatically. Thus all other values in $[0, 100]$ are attained.',
+        note: 'Writing $u = 100 - T = 5a + 4b$ reduces missing sums to Frobenius gaps of $(4, 5)$, provided the budget constraint $a + b \\le 20$ never blocks a representable $u \\le 100$.\n\nChoosing the representation with minimal $b \\in \\{0, 1, 2, 3, 4\\}$ makes $u + b = 5(a + b)$ a multiple of $5$ at most $104$, hence at most $100$. Thus $a + b \\le 20$ holds automatically, and all other values in $[0, 100]$ are attained.',
         isKeyManipulation: true,
         tag: 'isi19-frob',
         chips: [{ text: 'Gaps of $4b+5a$: $\\{1,2,3,6,7,11\\}$', tone: 'gold', tag: 'isi19-frob' }],
@@ -689,7 +689,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'Fixed-count sums from a three-element set $\\{u, v, w\\}$ reduce to a two-coin Frobenius problem by measuring downward from the maximum sum (or upward from the minimum), provided the sample count is large enough that the budget bound does not interfere with minimal representations.',
     pitfall:
-      'Watch two common traps: first, counting the closed interval $[0, 100]$ (or $[-20, 80]$) as $100$ integers instead of $101$ gives $94$ instead of $95$; second, subtracting the full Frobenius gap count $\\frac{(a-1)(b-1)}{2}$ requires both that $g(a, b)$ lies inside the span (failing for $2$ choices from $\\{-1, 0, 4\\}$, where $g(4, 5) = 11 > 10$) and that the budget $a + b \\le N$ never blocks a representable deficit (which fails for $3$ choices from $\\{-2, 0, 3\\}$, where deficit $12 = 4 \\cdot 3$ needs $a + b = 4 > 3$).',
+      'Watch two common traps. First, counting the closed interval $[0, 100]$ or $[-20, 80]$ as $100$ integers instead of $101$ yields $94$ instead of $95$.\n\nSecond, subtracting the full Frobenius gap count $\\frac{(a-1)(b-1)}{2}$ requires $g(a, b)$ to lie inside the span, which fails for $2$ choices from $\\{-1, 0, 4\\}$ since $g(4, 5) = 11 > 10$.\n\nIt also requires the budget $a + b \\le N$ never to block a representable deficit. That fails for $3$ choices from $\\{-2, 0, 3\\}$, where deficit $12 = 4 \\cdot 3$ needs $a + b = 4 > 3$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.12' },
       { kind: 'requires', target: '1/thm-1.13' },
@@ -708,7 +708,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     statement:
       'Let $x, y, z$ be positive integers such that $\\frac{1}{x} - \\frac{1}{y} = \\frac{1}{z}$, and let $h = \\gcd(x, y, z)$. Prove that $hxyz$ and $h(y - x)$ are both perfect squares.',
     keyIdea:
-      'Because the equation $\\frac{1}{x} - \\frac{1}{y} = \\frac{1}{z}$ is homogeneous, dividing out $h = \\gcd(x, y, z)$ reduces the problem to showing that $Y - X$ and $XYZ$ are squares when $\\gcd(X, Y, Z) = 1$. Factoring out $d = \\gcd(X, Y)$ then produces a product equation between coprime pairs, where Euclid’s Lemma forces exact equality.',
+      'Because $\\frac{1}{x} - \\frac{1}{y} = \\frac{1}{z}$ is homogeneous, dividing out $h = \\gcd(x, y, z)$ reduces the problem to showing that $Y - X$ and $XYZ$ are squares when $\\gcd(X, Y, Z) = 1$.\n\nFactoring out $d = \\gcd(X, Y)$ then yields a product equation between coprime pairs, where Euclid’s Lemma forces exact equality.',
     steps: [
       {
         label: '1. Normalizing by h = gcd(x, y, z)',
@@ -756,7 +756,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
               '\\text{Divide by } h^2: \\quad (Y - X)(Z - X) = X^2, \\qquad g = \\gcd(Y - X,\\; Z - X) \\implies g^2 \\mid X^2 \\implies g \\mid X, Y, Z \\implies g = 1',
               '\\implies Y - X = d^2,\\; Z - X = e^2,\\; X = de \\implies h(y - x) = (hd)^2,\\; hxyz = \\big(h^2 de(d+e)\\big)^2',
             ],
-            note: 'Note $Y > X$ and $Z > X$ since $1/x = 1/y + 1/z > 1/y, 1/z$. Let $g = \\gcd(Y - X, Z - X)$. Then $g^2 \\mid (Y - X)(Z - X) = X^2$ implies $g \\mid X$, hence $g \\mid Y$ and $g \\mid Z$, forcing $g \\mid \\gcd(X, Y, Z) = 1$. Since $Y - X$ and $Z - X$ are coprime positive integers whose product is $X^2$, both are perfect squares, giving $h(y - x) = (hd)^2$ and $hxyz = (h^2 de(d + e))^2$.',
+            note: 'Since $1/x = 1/y + 1/z$ exceeds both $1/y$ and $1/z$, we have $Y > X$ and $Z > X$. Let $g = \\gcd(Y - X, Z - X)$. Then $g^2 \\mid (Y - X)(Z - X) = X^2$ implies $g \\mid X$, hence $g \\mid Y$ and $g \\mid Z$, forcing $g \\mid \\gcd(X, Y, Z) = 1$.\n\nBecause $Y - X$ and $Z - X$ are coprime positive integers whose product is $X^2$, both are perfect squares, giving $h(y - x) = (hd)^2$ and $hxyz = (h^2 de(d + e))^2$.',
             isKeyManipulation: true,
           },
         ],
@@ -765,7 +765,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'When positive integers satisfy $AB = CD$ with $\\gcd(A, C) = 1$ and $\\gcd(B, D) = 1$, Euclid’s Lemma forces $A = D$ and $B = C$ directly, without passing to prime factorizations.',
     pitfall:
-      'Dividing out $h = \\gcd(x, y, z)$ makes $(X, Y, Z)$ mutually coprime, not pairwise coprime: on the smallest nontrivial solution $(x, y, z) = (6, 10, 15)$ (where $\\frac{1}{6} - \\frac{1}{10} = \\frac{1}{15}$ and $h = 1$), we still have $\\gcd(X, Y) = 2$, $\\gcd(Y, Z) = 5$, and $\\gcd(X, Z) = 3$. Assuming $\\gcd(X, Y) = 1$ immediately fails; you must factor out $d = \\gcd(X, Y)$ separately.',
+      'Dividing out $h = \\gcd(x, y, z)$ makes $(X, Y, Z)$ mutually coprime, not pairwise coprime. Even on $(6, 10, 15)$, where $\\frac{1}{6} - \\frac{1}{10} = \\frac{1}{15}$ and $h = 1$, we still have $\\gcd(X, Y) = 2$, $\\gcd(Y, Z) = 5$, and $\\gcd(X, Z) = 3$.\n\nAssuming $\\gcd(X, Y) = 1$ fails right away, so you must factor out $d = \\gcd(X, Y)$ separately.',
     relations: [
       { kind: 'requires', target: '1/thm-1.8' },
       { kind: 'requires', target: '1/lem-1.16' },
@@ -817,7 +817,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'When two expressions share a common dominant term, subtract an explicit multiple to eliminate it; the surviving remainder often reduces to $1$ or a divisor of a simpler term.',
     pitfall:
-      'In part (a), subtracting $n! + 1$ directly from $(n + 1)! + 1$ leaves $n \\cdot n!$ without canceling the factorial, whereas scaling $n! + 1$ by $n + 1$ eliminates $(n + 1)!$ in one step and leaves $-n$. In part (b), verify that the denominator $30n + 2$ never vanishes for $n \\in \\mathbb{Z}$ (since $30 \\nmid 2$).',
+      'In part (a), subtracting $n! + 1$ directly from $(n + 1)! + 1$ leaves $n \\cdot n!$ without canceling the factorial. Scaling $n! + 1$ by $n + 1$ removes $(n + 1)!$ in one step and leaves $-n$.\n\nIn part (b), also verify that the denominator $30n + 2$ never vanishes for $n \\in \\mathbb{Z}$, since $30 \\nmid 2$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.8' },
       { kind: 'requires', target: '1/lem-1.9' },
@@ -855,7 +855,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       {
         label: '2. Product divisibility gives d₁ d₂ ≤ m - n',
         math: ['d_1 \\mid (m - n),\\; d_2 \\mid (m - n),\\; \\gcd(d_1, d_2) = 1 \\xrightarrow{\\text{Thm 1.8c}} d_1 d_2 \\mid (m - n) \\implies d_1 d_2 \\le m - n'],
-        note: 'Because $d_1$ and $d_2$ are coprime divisors of the positive integer $m - n$, Theorem 1.8(c) implies $d_1 d_2 \\mid (m - n)$. By the divisibility size bound (Theorem 1.5(f)), it follows that $d_1 d_2 \\le m - n$.',
+        note: 'Because $d_1$ and $d_2$ are coprime divisors of the positive integer $m - n$, Theorem 1.8c implies $d_1 d_2 \\mid (m - n)$. The divisibility size bound in Theorem 1.5f then yields $d_1 d_2 \\le m - n$.',
         isKeyManipulation: true,
         tag: 'stp-prod',
         chips: [{ text: '$d_1 d_2 \\le m - n$', tone: 'gold', tag: 'stp-prod' }],
@@ -874,7 +874,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'In inequalities involving sums of $\\operatorname{lcm}$s of shifted pairs, rewrite each term as $ab/d_i$, verify that the $d_i$ are pairwise coprime divisors of $m - n$, and use $\\prod d_i \\le m - n$ together with AM–GM.',
     pitfall:
-      'Two hypotheses are essential before writing $d_1 d_2 \\le m - n$: first, $d_1 \\mid (m - n)$ and $d_2 \\mid (m - n)$ alone do not imply $d_1 d_2 \\mid (m - n)$ without proving $\\gcd(d_1, d_2) = 1$ (using $\\gcd(m, m + 1) = 1$); second, the size bound $d_1 d_2 \\le m - n$ requires $m - n > 0$ from $m > n$. Note also that dropping $(m + 1)(n + 1)$ to $mn$ is what makes the final inequality strict ($>$ rather than $\\ge$).',
+      'Two hypotheses are essential before writing $d_1 d_2 \\le m - n$. First, $d_1 \\mid (m - n)$ and $d_2 \\mid (m - n)$ alone do not give $d_1 d_2 \\mid (m - n)$ until you prove $\\gcd(d_1, d_2) = 1$ from $\\gcd(m, m + 1) = 1$.\n\nSecond, the size bound $d_1 d_2 \\le m - n$ needs $m - n > 0$ from $m > n$. Notice also that lowering $(m + 1)(n + 1)$ to $mn$ is what makes the final inequality strict ($>$ rather than $\\ge$).',
     relations: [
       { kind: 'requires', target: '1/thm-1.5' },
       { kind: 'requires', target: '1/thm-1.8' },
@@ -954,7 +954,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     statement:
       'Prove that for every integer $n \\ge 2$, there exists a set $S$ of $n$ positive integers such that $(a - b)^2 \\mid ab$ for all distinct $a, b \\in S$.',
     keyIdea:
-      'Adding a constant $L$ to every element of a set preserves all pairwise differences $x_i - x_j$, and choosing $L$ divisible by every $(x_i - x_j)^2$ also preserves the divisibility $(x_i - x_j)^2 \\mid x_i x_j$. That leaves room to insert $0$ at the bottom, because $(x - 0)^2 \\mid x \\cdot 0$ holds for every integer $x$, growing the set by one element at each inductive step.',
+      'Adding a constant $L$ to every element preserves all pairwise differences $x_i - x_j$, and choosing $L$ divisible by every $(x_i - x_j)^2$ also preserves the divisibility $(x_i - x_j)^2 \\mid x_i x_j$.\n\nThat shift leaves room to insert $0$ at the bottom, because $(x - 0)^2 \\mid x \\cdot 0$ holds for every integer $x$, growing the set by one element at each inductive step.',
     steps: [
       {
         label: '1. Strengthening the induction to include 0',
@@ -994,7 +994,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'Shifting a set by a large common multiple $L$ and adjoining $0$ is a standard inductive construction whenever the required condition depends on pairwise differences $a - b$ and holds automatically when one variable is $0$.',
     pitfall:
-      'Do not stop the induction at $T_n$ before removing $0$: discarding $0$ leaves $n - 1$ elements, so you must construct $T_{n+1}$ first. Also note why shifting by $L > 0$ (rather than scaling by $c$) is needed: scaling keeps $0$ fixed at $0$ and cannot create a free slot to adjoin a new element, whereas shifting moves every $x_i \\ge 0$ to $x_i + L > 0$ (strictly positive since distinct elements give $L > 0$).',
+      'Do not stop the induction at $T_n$ before removing $0$: discarding $0$ leaves only $n - 1$ elements, so you must construct $T_{n+1}$ first.\n\nNote also why shifting by $L > 0$ works where scaling by $c$ fails. Scaling keeps $0$ pinned at $0$ and opens no new slot, whereas shifting moves every $x_i \\ge 0$ to $x_i + L > 0$, strictly positive because distinct elements ensure $L > 0$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.2' },
       { kind: 'requires', target: '1/thm-1.5' },
@@ -1016,7 +1016,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     statement:
       'Prove that for any positive integers $m, n$, the partial harmonic sum $H = \\frac{1}{m} + \\frac{1}{m+1} + \\dots + \\frac{1}{m+n}$ is never an integer.',
     keyIdea:
-      'When adding fractions $1/j$ over consecutive integers, test a small interval like $1/3 + 1/4 + 1/5$: the unique denominator $4$ carries the highest power of $2$, so clearing all smaller powers of $2$ and all odd factors leaves a single half-integer term. The real question is whether the maximal power of $2$ in $[m, m + n]$ is always attained uniquely.',
+      'When adding fractions $1/j$ over consecutive integers, test a small interval like $1/3 + 1/4 + 1/5$. The unique denominator $4$ carries the highest power of $2$, so clearing all smaller powers of $2$ and all odd factors leaves a single half-integer term.\n\nThe core question is whether the maximal power of $2$ in $[m, m + n]$ is always attained uniquely.',
     steps: [
       {
         label: '1. Inspecting powers of 2 in [m, m+n]',
@@ -1062,7 +1062,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'To show that a sum of unit fractions is not an integer, check whether a unique denominator maximizes $v_2(j)$ (or $v_p(j)$ for some prime $p$); multiplying by $p^{k-1}B$ clears every other term while leaving a single non-integer fraction.',
     pitfall:
-      'Do not replace $p = 2$ by an odd prime like $p = 3$: between two multiples $3^k a$ and $3^k b$ with $3 \\nmid a, b$, the next multiple $3^k(a + 1)$ need not be divisible by $3^{k+1}$ (for example, in $[3, 6]$, both $3$ and $6$ attain the maximum valuation $v_3 = 1$, so the $3$-adic peak is not unique). Also check $n \\ge 1$: for $n = 0$ and $m = 1$, the single term $1/1 = 1$ is an integer.',
+      'Do not replace $p = 2$ by an odd prime like $p = 3$. Between two multiples $3^k a$ and $3^k b$ with $3 \\nmid a, b$, the next multiple $3^k(a + 1)$ need not be divisible by $3^{k+1}$: in $[3, 6]$, both $3$ and $6$ share the maximum valuation $v_3 = 1$.\n\nAlso check $n \\ge 1$: when $n = 0$ and $m = 1$, the single term $1/1 = 1$ is an integer.',
     relations: [
       { kind: 'requires', target: '1/def-1.1' },
       { kind: 'requires', target: '1/thm-1.5' },
@@ -1110,7 +1110,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           'n \\ge 2: \\; \\gcd(a, b) = 1 \\implies \\gcd(a - b,\\; b) = 1 \\implies \\gcd(a - b,\\; b^{n-1}) = 1',
           '\\gcd(Q,\\; a - b) = \\gcd(n b^{n-1},\\; a - b) \\stackrel{\\text{Lem 1.16(d)}}{=} \\gcd(n,\\; a - b)',
         ],
-        note: 'For $n = 1$, $Q = 1$ gives $\\gcd(1, a - b) = 1 = \\gcd(n, a - b)$ directly (avoiding $0^0$ when $b = 0$). For $n \\ge 2$, $\\gcd(a - b, b) = 1$ implies $\\gcd(a - b, b^{n-1}) = 1$, so Lemma 1.16(d) strips $b^{n-1}$ and yields $\\gcd(n, a - b)$. This elementary identity is the algebraic core behind Lifting The Exponent (LTE) in Chapter 8.',
+        note: 'For $n = 1$, $Q = 1$ gives $\\gcd(1, a - b) = 1 = \\gcd(n, a - b)$ directly, avoiding $0^0$ when $b = 0$.\n\nFor $n \\ge 2$, $\\gcd(a - b, b) = 1$ implies $\\gcd(a - b, b^{n-1}) = 1$, so Lemma 1.16d strips $b^{n-1}$ and leaves $\\gcd(n, a - b)$. This elementary identity is the algebraic core behind Lifting The Exponent (LTE) in Chapter 8.',
         isKeyManipulation: true,
         tag: 'cyc-ans',
         chips: [{ text: '$\\gcd\\!\\left(\\frac{a^n-b^n}{a-b},\\, a-b\\right) = \\gcd(n, a-b)$', tone: 'green', tag: 'cyc-ans' }],
@@ -1136,7 +1136,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'Reducing $\\frac{a^n - b^n}{a - b}$ modulo $a - b$ replaces every term by $b^{n-1}$ and yields $nb^{n-1}$; this elementary identity is the Chapter 1 precursor to Lifting The Exponent in Chapter 8.',
     pitfall:
-      'The coprimality hypothesis $\\gcd(a - b, b) = 1$ (equivalently $\\gcd(a, b) = 1$) cannot be dropped: for $a = 4, b = 2, n = 3$, we have $\\frac{4^3 - 2^3}{4 - 2} = 28$ and $\\gcd(28, 2) = 2 \\neq \\gcd(3, 2) = 1$. Also do not confuse this $\\gcd$ identity with the exact $p$-adic valuation of $\\frac{a^n - b^n}{a - b}$: for $a = 3, b = 1, n = 2$, $\\gcd(4, 2) = 2 = \\gcd(2, 2)$, even though $v_2(4) = 2 > v_2(2) = 1$.',
+      'The coprimality hypothesis $\\gcd(a - b, b) = 1$, equivalently $\\gcd(a, b) = 1$, cannot be dropped. For $a = 4, b = 2, n = 3$, we get $\\frac{4^3 - 2^3}{4 - 2} = 28$ and $\\gcd(28, 2) = 2 \\neq \\gcd(3, 2) = 1$.\n\nAlso do not confuse this $\\gcd$ identity with the exact $p$-adic valuation of $\\frac{a^n - b^n}{a - b}$: for $a = 3, b = 1, n = 2$, $\\gcd(4, 2) = 2 = \\gcd(2, 2)$ even though $v_2(4) = 2 > v_2(2) = 1$.',
     relations: [
       { kind: 'requires', target: '1/lem-1.9' },
       { kind: 'requires', target: '1/lem-1.16' },

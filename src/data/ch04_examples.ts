@@ -60,7 +60,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'For any non-coprime system, decompose into prime powers, verify agreement on shared primes, keep only the maximal power of each prime, and work modulo $L = \\operatorname{lcm}(m_1, \\dots, m_r)$.',
     pitfall:
-      'Applying coprime CRT directly to $12, 20, 24$ (or stating uniqueness modulo the product $12 \\cdot 20 \\cdot 24 = 5760$ instead of $L = \\operatorname{lcm}(12, 20, 24) = 120$), or skipping pairwise compatibility checks: changing $x \\equiv 13 \\pmod{20}$ to $x \\equiv 15 \\pmod{20}$ clashes modulo $\\gcd(12, 20) = 4$ ($5 \\equiv 1 \\not\\equiv 3 \\equiv 15 \\pmod{4}$) and leaves no solution.',
+      'Applying coprime CRT directly to $12, 20, 24$, or stating uniqueness modulo the product $12 \\cdot 20 \\cdot 24 = 5760$ instead of $L = \\operatorname{lcm}(12, 20, 24) = 120$, is a classic slip.\n\nSkipping pairwise compatibility checks is equally risky: changing $x \\equiv 13 \\pmod{20}$ to $x \\equiv 15 \\pmod{20}$ clashes modulo $\\gcd(12, 20) = 4$, since $5 \\equiv 1 \\not\\equiv 3 \\equiv 15 \\pmod{4}$, leaving no solution.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
       { kind: 'requires', target: '4/thm-4.8' },
@@ -167,7 +167,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'For any problem asserting that a termwise sum of complete residue systems forms another CRS, check the sum invariant $\\sum c_i \\equiv \\frac{m(m - 1)}{2} \\pmod{m}$, which is $0$ for odd $m$ and $m/2$ for even $m$.',
     pitfall:
-      'Assuming $\\sum_{r=0}^{m-1} r \\equiv 0 \\pmod{m}$ for every modulus $m$: when $m$ is even, $\\frac{m(m - 1)}{2} \\equiv \\frac{m}{2} \\not\\equiv 0 \\pmod{m}$ (for $m = 4$, $0 + 1 + 2 + 3 = 6 \\equiv 2 \\pmod{4}$), which is the exact obstruction ruling out even $m$. Also remember to exhibit an explicit construction for odd $m$ rather than stopping after necessity.',
+      'Do not assume $\\sum_{r=0}^{m-1} r \\equiv 0 \\pmod{m}$ for every modulus $m$. When $m$ is even, $\\frac{m(m - 1)}{2} \\equiv \\frac{m}{2} \\not\\equiv 0 \\pmod{m}$, as in $0 + 1 + 2 + 3 = 6 \\equiv 2 \\pmod{4}$, which is the exact obstruction ruling out even $m$.\n\nAlso remember to exhibit an explicit construction for odd $m$ rather than stopping after necessity.',
     relations: [
       { kind: 'requires', target: '4/def-4.4' },
       { kind: 'requires', target: '4/lem-4.9' },
@@ -193,7 +193,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '1. Pair Symmetric Terms to Factor Out p',
         math: ['H_{p-1} = \\sum_{k=1}^{(p-1)/2} \\left(\\frac{1}{k} + \\frac{1}{p - k}\\right) = p \\sum_{k=1}^{(p-1)/2} \\frac{1}{k(p - k)}'],
-        note: 'Every denominator $k \\in \\{1, \\dots, p - 1\\}$ is coprime to $p$, so $H_{p-1} = pA$ with $A \\in \\mathbb{Z}_{(p)} = \\mathbb{Z}_{(p^2)}$ reduces mod $p^2$ via Lemma 4.12(3). Letting $a \\in \\mathbb{Z}$ represent $A \\pmod{p^2}$, Theorem 4.3 gives $pa \\equiv 0 \\pmod{p^2} \\iff a \\equiv 0 \\pmod{p}$, reducing our goal to $A \\equiv 0 \\pmod{p}$ in $\\mathbb{Z}_{(p)}$.',
+        note: 'Every denominator $k \\in \\{1, \\dots, p - 1\\}$ is coprime to $p$, so $H_{p-1} = pA$ with $A \\in \\mathbb{Z}_{(p)} = \\mathbb{Z}_{(p^2)}$ reduces modulo $p^2$ via Lemma 4.12(3).\n\nLetting $a \\in \\mathbb{Z}$ represent $A \\pmod{p^2}$, Theorem 4.3 gives $pa \\equiv 0 \\pmod{p^2} \\iff a \\equiv 0 \\pmod{p}$, reducing our goal to $A \\equiv 0 \\pmod{p}$ in $\\mathbb{Z}_{(p)}$.',
         tag: 'pair',
         chips: [
           { text: '$\\frac{1}{k} + \\frac{1}{p-k} = \\frac{p}{k(p-k)}$', tone: 'blue', tag: 'pair' },
@@ -228,7 +228,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Pairing $k$ with $p - k$ drops a mod-$p^2$ harmonic congruence to mod $p$, and $k \\mapsto k^{-1}$ turns reciprocal power sums into polynomial power sums; note why $p \\ge 5$ enters via $\\gcd(6, p) = 1$ (at $p = 3$, $H_2 = 3/2$).',
     pitfall:
-      'Overlooking where $p \\ge 5$ is used: at $p = 3$, $\\gcd(6, 3) = 3 \\neq 1$, so $6$ does not divide $(p - 1)(2p - 1) = 10$ and $H_2 = 1 + \\frac{1}{2} = \\frac{3}{2}$ has numerator divisible only by $3$, not $3^2$. Likewise, reducing $\\frac{1}{k} + \\frac{1}{p - k}$ modulo $p$ before factoring out $p$ discards the mod-$p^2$ information.',
+      'Do not overlook where $p \\ge 5$ enters: at $p = 3$, $\\gcd(6, 3) = 3 \\neq 1$, so $6$ does not divide $(p - 1)(2p - 1) = 10$ and $H_2 = 1 + \\frac{1}{2} = \\frac{3}{2}$ has numerator divisible only by $3$, not $3^2$.\n\nLikewise, reducing $\\frac{1}{k} + \\frac{1}{p - k}$ modulo $p$ before factoring out $p$ discards the mod-$p^2$ information.',
     relations: [
       { kind: 'requires', target: '4/lem-4.10' },
       { kind: 'requires', target: '4/lem-4.12' },
@@ -282,7 +282,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Pair WE 4.18 and WE 4.20: sums of CRSs are obstructed by the global sum invariant, while termwise products of permutations modulo an odd prime are obstructed by stripping the $0$ class and applying Wilson’s product invariant.',
     pitfall:
-      'Multiplying all $p$ terms $a_i b_i$ together without deleting the unique index $i_0$ where $a_{i_0} = b_{i_0} = p$: keeping that factor turns both sides into $0 \\equiv 0 \\pmod{p}$ and loses the contradiction. Also note why $p$ must be odd: for $p = 2$, taking $(a_1, a_2) = (b_1, b_2) = (1, 2)$ gives $(1, 4) \\equiv (1, 0) \\pmod{2}$, which is a valid CRS.',
+      'Do not multiply all $p$ terms $a_i b_i$ together before removing the unique index $i_0$ where $a_{i_0} = b_{i_0} = p$. Keeping that factor turns both sides into $0 \\equiv 0 \\pmod{p}$ and loses the contradiction.\n\nNote also why $p$ must be odd: for $p = 2$, taking $(a_1, a_2) = (b_1, b_2) = (1, 2)$ gives $(1, 4) \\equiv (1, 0) \\pmod{2}$, which is a valid CRS.',
     relations: [
       { kind: 'requires', target: '4/lem-4.10' },
     ],
@@ -338,7 +338,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Constructing $k$ consecutive integers with prescribed local properties ($p_i^2 \\mid (n + i)$, $p_i^m \\mid (n + i)$, or composite) reduces to solving $n \\equiv -i \\pmod{M_i}$ with pairwise coprime moduli via Theorem 4.7.',
     pitfall:
-      'Writing $n \\equiv +i \\pmod{p_i^2}$ instead of $n \\equiv -i \\pmod{p_i^2}$ flips the sign and forces $p_i^2 \\mid (n - i)$ rather than $p_i^2 \\mid (n + i)$ (here producing $n = 353$ instead of $n = 547$). Also verify that $n = 547$ is already the least positive residue modulo $4 \\cdot 9 \\cdot 25 = 900$ before reporting the triple $(548, 549, 550)$.',
+      'Writing $n \\equiv +i \\pmod{p_i^2}$ instead of $n \\equiv -i \\pmod{p_i^2}$ flips the sign and forces $p_i^2 \\mid (n - i)$ rather than $p_i^2 \\mid (n + i)$, which here produces $n = 353$ instead of $n = 547$.\n\nAlso verify that $n = 547$ is already the least positive residue modulo $4 \\cdot 9 \\cdot 25 = 900$ before reporting the triple $(548, 549, 550)$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.9' },
       { kind: 'requires', target: '4/thm-4.7' },
@@ -414,7 +414,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       '(a) Find all incongruent solutions modulo $28$ to $12x \\equiv 20 \\pmod{28}$. (b) Find the least positive integer $x$ satisfying $34x \\equiv 18 \\pmod{89}$.',
     keyIdea:
-      'Start every linear congruence by checking $d = \\gcd(a, m)$ and any common factor shared by $a$ and $b$: in (a), $d = 4$ divides $20$ and yields four lifts from mod $7$; in (b), canceling $2$ (coprime to $89$) shrinks the numbers before running Extended Euclid.',
+      'Start every linear congruence by checking $d = \\gcd(a, m)$ and any factor shared by $a$ and $b$. In part (a), $d = 4$ divides $20$ and yields four lifts from mod $7$. In part (b), canceling $2$, which is coprime to $89$, shrinks the numbers before running Extended Euclid.',
     steps: [
       {
         label: '1. Part (a): Reduce Modulo 28/4 = 7',
@@ -455,7 +455,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Cancel any factor coprime to $m$ before inverting by Extended Euclid, and whenever $d = \\gcd(a, m) > 1$ divides $b$, record all $d$ lifts $x_0 + k(m/d) \\pmod{m}$.',
     pitfall:
-      'Stopping at $x \\equiv 4 \\pmod{7}$ in part (a) instead of listing all four lifts $x \\equiv 4, 11, 18, 25 \\pmod{28}$, or mistakenly halving the modulus $89$ when canceling $2$ from $34x \\equiv 18 \\pmod{89}$ in part (b) (the modulus divides by $\\gcd(c, m)$, and here $\\gcd(2, 89) = 1$).',
+      'In part (a), do not stop at $x \\equiv 4 \\pmod{7}$ without listing all four lifts $x \\equiv 4, 11, 18, 25 \\pmod{28}$.\n\nIn part (b), do not halve the modulus $89$ when canceling $2$ from $34x \\equiv 18 \\pmod{89}$: the modulus divides by $\\gcd(c, m)$, and here $\\gcd(2, 89) = 1$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.10' },
       { kind: 'requires', target: '4/thm-4.3' },
@@ -686,7 +686,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       'Work through three core modular calculations: (a) Find the remainder when $2^{100}$ is divided by $7$; (b) Solve $4x \\equiv 6 \\pmod{14}$ completely; (c) Find the smallest positive integer $x$ leaving remainder $2$ mod $3$ and remainder $4$ mod $5$.',
     keyIdea:
-      'Each part drills a routine entry move: look for a small power hitting $\\pm 1$ to reduce exponents in (a), divide the modulus by $\\gcd(c, m)$ when canceling in (b), and either substitute $x = 5t + 4$ or notice the shared deficit $-1$ in (c).',
+      'Each part drills a routine entry move: look for a small power hitting $\\pm 1$ to reduce the exponent in the first part, divide the modulus by $\\gcd(c, m)$ when canceling in the second, and either substitute $x = 5t + 4$ or spot the shared deficit $-1$ in the third.',
     whyItWorks:
       'Most slips in modular arithmetic come from expanding powers instead of reducing modulo a small period, or from canceling a common factor without dividing the modulus. Practicing all three habits on small moduli keeps longer Olympiad calculations reliable.',
     steps: [
@@ -726,7 +726,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Small powers congruent to $\\pm 1$, safe modulus division by $\\gcd(c, m)$, and checking for a shared deficit before CRT are the three quickest checks in routine modular computations.',
     pitfall:
-      'Three routine slips to guard against: reducing the exponent $100$ modulo $7$ instead of modulo the period $3$ in (a) ($2^{100 \\bmod 7} = 2^2 = 4 \\neq 2$), dropping the second solution $x \\equiv 12 \\pmod{14}$ after reducing to mod $7$ in (b), and reporting $-1$ instead of the smallest positive residue $14 \\pmod{15}$ in (c).',
+      'Watch out for three routine slips. First, do not reduce the exponent $100$ modulo $7$ instead of modulo the period $3$, which wrongly gives $2^{100 \\bmod 7} = 2^2 = 4 \\neq 2$.\n\nSecond, do not drop the lift $x \\equiv 12 \\pmod{14}$ after reducing to modulo $7$. Third, report the smallest positive residue $14 \\pmod{15}$ rather than $-1$.',
     relations: [
       { kind: 'requires', target: '4/thm-4.5' },
       { kind: 'requires', target: '4/thm-4.7' },
