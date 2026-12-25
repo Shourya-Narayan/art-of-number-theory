@@ -70,7 +70,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Check the domain carefully in difference-of-squares questions: $1 = 1^2 - 0^2$ and $4 = 2^2 - 0^2$ exist over $\\mathbb{Z}$ but are excluded over $\\mathbb{Z}_{>0}$ (CMI 2018 A5); for bilinear equations $Axy + Bx + Cy = D$, use Simon’s Favorite Factoring Trick (Bridge 11.0, WE 11.16).',
     pitfall:
-      'Forgetting to exclude $n = 1$ and $n = 4$ when a problem asks for positive integers $a, b \\in \\mathbb{Z}_{>0}$ is a frequent source of lost points.',
+      'Forgetting to exclude $n = 1$ and $n = 4$ when a problem asks for positive integers $a, b \\in \\mathbb{Z}_{>0}$ (since $1 = 1^2 - 0^2$ and $4 = 2^2 - 0^2$ use $b = 0$), or forgetting negative same-parity factor pairs $(-u, -v)$ when counting all solutions over $\\mathbb{Z}^2$.',
   },
   {
     id: 'def-11.2',
@@ -200,8 +200,11 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'Q(n) \\in \\mathbb{Z}, \\quad Q(n)^2 < k^2 < (Q(n) + 1)^2 \\implies Q(n) \\ge 0 \\implies Q(n) < |k| < Q(n) + 1 \\; (\\bot)',
         ],
         note: 'Since $Q(n)^2 < (Q(n) + 1)^2$ implies $2Q(n) + 1 > 0$ and hence $Q(n) \\ge 0$, monotonicity of $t \\mapsto t^2$ on $[0, \\infty)$ places $|k|$ strictly between $Q(n)$ and $Q(n) + 1$, which is impossible for an integer $k$.',
-        tag: 'thm-11.4-gap',
-        chips: [{ text: 'Zero squares in (Q², (Q+1)²)', tone: 'blue' }],
+        tag: 'window',
+        chips: [
+          { text: 'Consecutive squares $Q(n)^2, (Q(n)+1)^2$', tone: 'blue', tag: 'qval' },
+          { text: 'Zero squares in $(Q^2, (Q+1)^2)$', tone: 'red', tag: 'window' },
+        ],
       },
       {
         label: '2. How to Find Q(n) Without Guessing: Binomial Expansion',
@@ -211,8 +214,11 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'The asymptotic expansion identifies $n^3 + n/2$ directly, and squaring confirms it lies strictly above $n^6 + n^4 + 1$ as soon as $n^2/4 > 1$, namely for every $n > 2$.',
         isKeyManipulation: true,
-        tag: 'thm-11.4-binom',
-        chips: [{ text: 'Expand √P(n) around n = ∞', tone: 'violet' }],
+        tag: 'squeeze',
+        chips: [
+          { text: 'Expand $\\sqrt{P(n)}$ around $n = \\infty$', tone: 'gold', tag: 'qval' },
+          { text: 'Check both gap signs $\\Delta_- > 0,\\; \\Delta_+ > 0$', tone: 'violet', tag: 'squeeze' },
+        ],
       },
       {
         label: '3. Split Parity Whenever Half-Integers Appear',
@@ -220,19 +226,19 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'n \\ge 4 \\text{ even}: \\quad \\left(n^3 + \\frac{n}{2} - 1\\right)^2 < n^6 + n^4 + 1 < \\left(n^3 + \\frac{n}{2}\\right)^2',
           'n \\ge 3 \\text{ odd}: \\quad \\left(n^3 + \\frac{n-1}{2}\\right)^2 < n^6 + n^4 + 1 < \\left(n^3 + \\frac{n+1}{2}\\right)^2',
         ],
-        note: 'Splitting into even and odd $n$ turns $n^3 + n/2$ into genuine integer expressions on each residue class, ruling out all $n \\ge 3$ and resolving CMI 2019 A6 (L2.2).',
+        note: 'Splitting into even and odd $n$ turns $n^3 + n/2$ into genuine integer expressions on each residue class, ruling out all $n \\ge 3$ and reducing the search to the finite window $0 \\le n \\le 2$ (resolving CMI 2019 A6, L2.2).',
         isKeyManipulation: true,
-        tag: 'thm-11.4-par',
+        tag: 'verdict',
         chips: [
-          { text: 'Split mod 2 for n/2 terms', tone: 'green' },
-          { text: 'Rules out all n ≥ 3', tone: 'gold' },
+          { text: 'Split mod $2$ for $n/2$ terms', tone: 'green', tag: 'squeeze' },
+          { text: 'Rules out all $n \\ge 3$; check $0 \\le n \\le 2$', tone: 'gold', tag: 'verdict' },
         ],
       },
     ],
     takeaway:
       'Compute $Q(n)$ systematically from the leading terms of the binomial expansion of $\\sqrt{P(n)}$ at infinity, and split into residue classes whenever fractional coefficients appear.',
     pitfall:
-      'An expression like $n^3 + n/2$ is not an integer when $n$ is odd; you must split into even and odd residue classes so both bounds are integer squares before applying Theorem 11.4.',
+      'Two traps recur with Theorem 11.4: first, an expression like $n^3 + n/2$ is not an integer for odd $n$, so you must split residue classes before squeezing; second, never drop the finite small-$n$ window below the threshold $N_0$ (or negative $n$ when the domain is $\\mathbb{Z}$), since exact squares such as $n = 0$ and $n = 2$ live outside the squeezed region.',
     relations: [
       { kind: 'appliesTo', target: '11/l1.2' },
     ],
@@ -472,7 +478,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'All Pythagorean triples (primitive or scaled) are given by $d(2st, s^2 - t^2, s^2 + t^2)$ with $d \\ge 1$, $s > t \\ge 1$, $\\gcd(s, t) = 1$, and $s \\not\\equiv t \\pmod{2}$.',
     pitfall:
-      'Do not omit the opposite-parity constraint $s \\not\\equiv t \\pmod{2}$: coprime odd parameters such as $(s, t) = (3, 1)$ produce $(6, 8, 10)$, which has $\\gcd = 2$ and is not primitive.',
+      'Do not omit the opposite-parity constraint $s \\not\\equiv t \\pmod{2}$: coprime odd parameters such as $(s, t) = (3, 1)$ produce $(6, 8, 10)$, which has $\\gcd = 2$ and is not primitive. Equally, do not forget the scaling factor $d \\ge 1$ when a problem asks for all Pythagorean triples rather than only primitive ones.',
     relations: [
       { kind: 'requires', target: '11/def-11.5' },
       { kind: 'requires', target: '11/lem-11.6' },
@@ -565,20 +571,20 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'd = \\gcd(x_0, y_0) > 1 \\implies d^4 \\mid z_0^2 \\implies d^2 \\mid z_0 \\implies (x_0/d, y_0/d, z_0/d^2) \\text{ smaller } (\\bot)',
         ],
         note: 'By Well-Ordering, choose $(x_0, y_0, z_0) \\in (\\mathbb{Z}_{>0})^3$ minimizing $z_0$. Minimality forces $\\gcd(x_0, y_0) = 1$, so $(x_0^2, y_0^2, z_0)$ is a primitive Pythagorean triple; WLOG take $x_0$ even.',
-        tag: 'thm-11.9-min',
-        chips: [{ text: 'Minimize z₀ ⇒ primitive', tone: 'blue' }],
+        tag: 'outer',
+        chips: [{ text: 'Minimize $z_0 \\Rightarrow$ primitive outer triple', tone: 'blue', tag: 'outer' }],
       },
       {
         label: '2. First Pythagorean Parametrization & Parity of s, t',
         math: [
           'x_0^2 = 2st, \\qquad y_0^2 = s^2 - t^2, \\qquad z_0 = s^2 + t^2 \\qquad (s > t \\ge 1,\\; \\gcd(s, t) = 1)',
         ],
-        note: 'If $s$ were even and $t$ odd, then $y_0^2 = s^2 - t^2 \\equiv 3 \\pmod{4}$, which is impossible. Thus $s$ is odd and $t = 2r$ is even, so $(x_0/2)^2 = sr$ with $\\gcd(s, r) = 1$ gives $s = z_1^2$ and $t = 2w^2$ by Lemma 11.6.',
+        note: 'If $s$ were even and $t$ odd, then $y_0^2 = s^2 - t^2 \\equiv 3 \\pmod{4}$, which is impossible. Thus $s$ is odd and $t = 2r$ is even, so $(x_0/2)^2 = sr$ with $\\gcd(s, r) = 1$ gives $s = z_1^2$ and $t = 2w^2$ (with $z_1, w \\in \\mathbb{Z}_{>0}$) by Lemma 11.6.',
         isKeyManipulation: true,
-        tag: 'thm-11.9-p1',
+        tag: 'ppt1',
         chips: [
-          { text: 's odd, t = 2r even', tone: 'violet' },
-          { text: 's = z₁², t = 2w²', tone: 'green' },
+          { text: '$s$ odd, $t = 2r$ even', tone: 'violet', tag: 'ppt1' },
+          { text: '$s = z_1^2,\\; t = 2w^2$', tone: 'green', tag: 'gates' },
         ],
       },
       {
@@ -586,22 +592,25 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           't^2 + y_0^2 = s^2 \\implies t = 2uv, \\qquad y_0 = u^2 - v^2, \\qquad s = u^2 + v^2 \\qquad (\\gcd(u, v) = 1)',
         ],
-        note: 'Since $\\gcd(t, s) = 1$ and $t$ is even, $(t, y_0, s)$ is again a primitive Pythagorean triple. Equating $2uv = t = 2w^2$ gives $uv = w^2$ with $\\gcd(u, v) = 1$, so Lemma 11.6 forces $u = x_1^2$ and $v = y_1^2$.',
+        note: 'Since $\\gcd(t, s) = 1$ and $t$ is even, $(t, y_0, s)$ is again a primitive Pythagorean triple with $u > v \\ge 1$. Equating $2uv = t = 2w^2$ gives $uv = w^2$ with $\\gcd(u, v) = 1$, so Lemma 11.6 forces $u = x_1^2$ and $v = y_1^2$ with $x_1, y_1 \\in \\mathbb{Z}_{>0}$.',
         isKeyManipulation: true,
-        tag: 'thm-11.9-p2',
-        chips: [{ text: 'uv = w² ⇒ u = x₁², v = y₁²', tone: 'blue' }],
+        tag: 'ppt2',
+        chips: [
+          { text: 'Inner PPT: $t^2 + y_0^2 = s^2$', tone: 'blue', tag: 'ppt2' },
+          { text: '$uv = w^2 \\Rightarrow u = x_1^2,\\; v = y_1^2$', tone: 'gold', tag: 'gates' },
+        ],
       },
       {
         label: '4. Strict Descent Contradiction z₁ < z₀',
         math: [
           'x_1^4 + y_1^4 = u^2 + v^2 = s = z_1^2, \\qquad z_0 = s^2 + t^2 = z_1^4 + t^2 > z_1^4 \\ge z_1 \\ge 1 \\; (\\bot)',
         ],
-        note: 'This constructs a positive solution $(x_1, y_1, z_1)$ with $1 \\le z_1 < z_0$, contradicting minimality of $z_0$. Setting $z = w^2$ then rules out $x^4 + y^4 = w^4$ immediately.',
+        note: 'Since $x_1, y_1, z_1 \\ge 1$ and $t \\ge 1$, this constructs a strictly positive solution $(x_1, y_1, z_1)$ with $1 \\le z_1 < z_0$, contradicting minimality of $z_0$. Setting $z = w^2$ then rules out $x^4 + y^4 = w^4$ directly.',
         isKeyManipulation: true,
-        tag: 'thm-11.9-desc',
+        tag: 'descent',
         chips: [
-          { text: '1 ≤ z₁ < z₀ (⊥)', tone: 'red' },
-          { text: 'Proves FLT n = 4', tone: 'gold' },
+          { text: '$1 \\le z_1 < z_0$ ($\\bot$)', tone: 'red', tag: 'descent' },
+          { text: 'Proves FLT $n = 4$', tone: 'gold', tag: 'descent' },
         ],
       },
     ],
@@ -685,7 +694,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Strengthening $x^4 + y^4 = w^4$ to $x^4 + y^4 = z^2$ illustrates a key principle of infinite descent: broaden the claim when needed so the descended variables satisfy the same equation.',
     pitfall:
-      'Trying to descend directly on $x^4 + y^4 = w^4$ stalls because the second parametrization produces $x_1^4 + y_1^4 = z_1^2$ with a square on the right-hand side rather than a fourth power.',
+      'Two gaps commonly break Fermat descent on $x^4 + y^4 = w^4$: trying to descend directly on $w^4$ stalls because the second parametrization yields $x_1^4 + y_1^4 = z_1^2$ (a square, not a fourth power), and omitting the positivity check $z_1 \\ge 1$ alongside $z_1 < z_0$ leaves open the degenerate trivial solution $(0, y_1, z_1)$.',
     relations: [
       { kind: 'requires', target: '11/lem-11.6' },
       { kind: 'requires', target: '11/thm-11.7' },
@@ -811,10 +820,10 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           '(x, y) \\in \\mathcal{S}_k \\text{ minimizes } x + y \\; (x \\ge y \\ge 0)',
         ],
         note: 'Admitting $0$ (while excluding $(0, 0)$) creates a clean base case: if $y = 0$, the equation reduces directly to $x^2 = k$, so $k$ is a perfect square.',
-        tag: 'thm-11.11-min',
+        tag: 'curve',
         chips: [
-          { text: 'Allow y = 0 boundary', tone: 'blue' },
-          { text: 'y = 0 ⇒ k = x²', tone: 'green' },
+          { text: 'Allow $y = 0$ boundary on $x^2 + y^2 = k(xy + 1)$', tone: 'blue', tag: 'curve' },
+          { text: '$y = 0 \\Rightarrow k = x^2$', tone: 'green', tag: 'base' },
         ],
       },
       {
@@ -825,10 +834,10 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Assume for contradiction that $x \\ge y \\ge 1$. Treating $x$ as one root of $f(t) = 0$, Vieta’s sum shows $z = ky - x \\in \\mathbb{Z}$, while Vieta’s product $z = (y^2 - k)/x$ controls its magnitude.',
         isKeyManipulation: true,
-        tag: 'thm-11.11-vieta',
+        tag: 'flip',
         chips: [
-          { text: 'z = ky − x ∈ ℤ', tone: 'violet' },
-          { text: 'z = (y² − k)/x', tone: 'blue' },
+          { text: '$z = ky - x \\in \\mathbb{Z}$', tone: 'violet', tag: 'flip' },
+          { text: '$z = (y^2 - k)/x$', tone: 'red', tag: 'flip' },
         ],
       },
       {
@@ -837,10 +846,10 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'z \\le -1 \\implies k(zy + 1) \\le k(-y + 1) \\le 0',
           'z^2 + y^2 \\ge 1 + 1 = 2 > 0 \\quad (\\bot)',
         ],
-        note: 'Equivalently, since $x \\ge 1 > -1$, having $z \\le -1$ would force $f(-1) = (-1 - x)(-1 - z) \\le 0$, contradicting $f(-1) = k(y - 1) + y^2 + 1 > 0$. Thus $z \\ge 0$ and $(z, y) \\in \\mathcal{S}_k$.',
+        note: 'Equivalently, since $x \\ge 1 > -1$, having $z \\le -1$ would force $f(-1) = (-1 - x)(-1 - z) \\le 0$, contradicting $f(-1) = k(y - 1) + y^2 + 1 > 0$. Thus $z \\ge 0$, and because $y \\ge 1$, $(z, y) \\neq (0, 0)$ stays inside $\\mathcal{S}_k$.',
         isKeyManipulation: true,
-        tag: 'thm-11.11-nonneg',
-        chips: [{ text: 'f(−1) > 0 ⇒ z ≥ 0', tone: 'green' }],
+        tag: 'stair',
+        chips: [{ text: '$f(-1) > 0 \\Rightarrow z \\ge 0,\\; (z, y) \\in \\mathcal{S}_k$', tone: 'gold', tag: 'stair' }],
       },
       {
         label: '4. Strict Descent z < x Contradicts Minimality',
@@ -848,12 +857,12 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'z = \\frac{y^2 - k}{x} < \\frac{y^2}{x} \\le \\frac{x^2}{x} = x',
           'z + y < x + y \\; (\\bot) \\implies y = 0 \\implies k = x^2',
         ],
-        note: 'For instance at $k = 4$, the descent traces $(112, 30) \\to (30, 8) \\to (8, 2) \\to (2, 0)$, confirming $k = 2^2 = 4$. Since $y \\ge 1$ contradicts minimality of $x + y$, we must have $y = 0$ and $k = x^2$.',
+        note: 'For instance at $k = 4$, the descent traces $(112, 30) \\to (30, 8) \\to (8, 2) \\to (2, 0)$, confirming $k = 2^2 = 4$. Since $y \\ge 1$ yields a strictly smaller pair $(z, y) \\in \\mathcal{S}_k$ (whether $z = 0$ or $0 < z < x$), minimality of $x + y$ forces $y = 0$ and $k = x^2$.',
         isKeyManipulation: true,
-        tag: 'thm-11.11-desc',
+        tag: 'base',
         chips: [
-          { text: 'z + y < x + y (⊥)', tone: 'red' },
-          { text: 'k = x² (Q.E.D.)', tone: 'gold' },
+          { text: '$z + y < x + y$ ($\\bot$)', tone: 'gold', tag: 'stair' },
+          { text: 'Base hit $y = 0 \\Rightarrow k = x^2$', tone: 'green', tag: 'base' },
         ],
       },
     ],
@@ -896,7 +905,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'A complete Vieta jumping proof verifies three properties for the flipped root $z$: integrality from the sum of roots, domain membership ($z \\ge 0$ or $z > 0$), and strict descent $z < x$.',
     pitfall:
-      'Do not skip proving $z \\ge 0$: if $z$ were negative, $(z, y)$ would fall outside $\\mathcal{S}_k$ and would not contradict minimality.',
+      'Do not skip proving $z \\ge 0$ or leave the $z = 0$ boundary unaddressed: if $z < 0$, then $(z, y)$ exits $\\mathcal{S}_k$ and gives no contradiction, while if you stay in $\\mathbb{Z}_{>0}^2$ (Proof 2), $z = 0$ does not contradict positive minimality and must be explicitly handled as the case $k = y^2$.',
   },
   {
     id: 'def-11.12',
@@ -946,7 +955,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Keep the small fundamental Pell solutions ($d = 2, 3, 5, 6, 7$) at hand, and note that squaring a minimal negative-Pell unit $(u_1 + v_1\\sqrt{d})^2$ produces $(x_1, y_1)$ directly.',
     pitfall:
-      'Watch two common errors: forgetting to verify that $d$ is nonsquare (for $d = m^2$, only $(\\pm 1, 0)$ exist), and mistaking an arbitrary positive solution for the fundamental one (for $d = 2$, $(17, 12)$ solves $x^2 - 2y^2 = 1$, yet $(3, 2)$ is strictly smaller).',
+      'Watch three common slips: forgetting to verify that $d$ is nonsquare (for $d = m^2$, $(x - my)(x + my) = 1$ leaves only $(\\pm 1, 0)$), overlooking the trivial seed $(\\pm 1, 0)$ when writing all integer solutions or initializing $(x_0, y_0) = (1, 0)$ in the recurrence, and mistaking a larger solution like $(17, 12)$ for the fundamental solution $(3, 2)$ of $x^2 - 2y^2 = 1$.',
   },
   {
     id: 'thm-11.14',
@@ -1040,19 +1049,25 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '4 \\mid d \\implies x^2 \\equiv -1 \\equiv 3 \\pmod{4} \\; (\\bot); \\qquad p \\equiv 3 \\pmod{4},\\; p \\mid d \\implies x^2 \\equiv -1 \\pmod{p} \\; (\\bot)',
         ],
-        note: 'Because $-1$ is neither a square modulo $4$ nor a square modulo any prime $p \\equiv 3 \\pmod{4}$, solvability of $x^2 - dy^2 = -1$ requires $4 \\nmid d$ and no prime $p \\equiv 3 \\pmod{4}$ dividing $d$.',
-        tag: 'thm-11.15-obs',
-        chips: [{ text: '4 ∤ d and no p ≡ 3 (mod 4) | d', tone: 'red' }],
+        note: 'Because $-1$ is neither a square modulo $4$ nor a square modulo any prime $p \\equiv 3 \\pmod{4}$, solvability of $x^2 - dy^2 = -1$ requires $4 \\nmid d$ and no prime $p \\equiv 3 \\pmod{4}$ dividing $d$; geometrically, the $+1$ and $-1$ hyperbolas share the asymptote $x = \\sqrt{d}\\,y$.',
+        tag: 'neg',
+        chips: [
+          { text: '$4 \\nmid d$ and no $p \\equiv 3 \\pmod{4} \\mid d$', tone: 'red', tag: 'neg' },
+          { text: 'Shared asymptote $x = \\sqrt{d}\\,y$', tone: 'ink', tag: 'asym' },
+        ],
       },
       {
         label: '2. Prove α = u₁ + v₁√d Is Smaller Than Every ±1 Solution',
         math: [
           '1 < x + y\\sqrt{d} < \\alpha \\; (x^2 - dy^2 = +1) \\implies r + s\\sqrt{d} := \\alpha(x - y\\sqrt{d}) \\text{ has } 1 < r + s\\sqrt{d} < \\alpha,\\; r^2 - ds^2 = -1 \\; (\\bot)',
         ],
-        note: 'Since $r + s\\sqrt{d} > 1$ and $N(r + s\\sqrt{d}) = -1$ force $-1 < r - s\\sqrt{d} < 0$, adding and subtracting yields $r > 0$ and $s > 0$, contradicting minimality of $\\alpha$ among $-1$ solutions.',
+        note: 'Since $r + s\\sqrt{d} > 1$ and $N(r + s\\sqrt{d}) = -1$ force $-1 < r - s\\sqrt{d} < 0$, adding and subtracting yields $r > 0$ and $s > 0$, contradicting minimality of $\\alpha$ among $-1$ solutions; thus $\\alpha$ precedes every $+1$ solution as well.',
         isKeyManipulation: true,
-        tag: 'thm-11.15-min',
-        chips: [{ text: 'α = u₁ + v₁√d minimizes all ±1', tone: 'blue' }],
+        tag: 'pos',
+        chips: [
+          { text: '$\\alpha = u_1 + v_1\\sqrt{d}$ minimizes all $\\pm 1$', tone: 'red', tag: 'neg' },
+          { text: '$\\alpha^2 = x_1 + y_1\\sqrt{d}$ starts $+1$ branch', tone: 'blue', tag: 'pos' },
+        ],
       },
       {
         label: '3. Sandwich Between Powers αᵐ and Match Parity of Norm (−1)ᵐ',
@@ -1060,12 +1075,12 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           '\\alpha^m \\le x + y\\sqrt{d} < \\alpha^{m+1} \\implies (x + y\\sqrt{d})\\alpha^{-m} = 1 \\implies x + y\\sqrt{d} = \\alpha^m',
           'N(\\alpha^m) = (-1)^m \\implies m = 2k - 1 \\; (k \\ge 1) \\text{ gives } -1, \\qquad m = 2k \\; (k \\ge 1) \\text{ gives } +1',
         ],
-        note: 'By the same interval-trapping argument as Theorem 11.14, every positive $\\pm 1$ solution is a power $\\alpha^m$: odd $m$ gives $x^2 - dy^2 = -1$, and even $m$ gives $x^2 - dy^2 = +1$ with fundamental solution $\\alpha^2$.',
+        note: 'Because $\\alpha^{-1} = -u_1 + v_1\\sqrt{d} \\in \\mathbb{Z}[\\sqrt{d}]$, multiplying by $\\alpha^{-m}$ keeps $(x + y\\sqrt{d})\\alpha^{-m}$ integral with norm $\\pm 1$ in $[1, \\alpha)$, forcing it to equal $1$. Hence powers $\\alpha^m$ hop alternately between $-1$ (odd $m$) and $+1$ (even $m$).',
         isKeyManipulation: true,
-        tag: 'thm-11.15-lad',
+        tag: 'ladder',
         chips: [
-          { text: 'Odd powers ⇒ −1 branch', tone: 'violet' },
-          { text: 'Even powers ⇒ +1 branch', tone: 'green' },
+          { text: 'Power ladder $\\alpha^m$ hops $\\pm 1$', tone: 'violet', tag: 'ladder' },
+          { text: 'Odd $m \\Rightarrow -1$, even $m \\Rightarrow +1$', tone: 'green', tag: 'parity' },
         ],
       },
       {
@@ -1074,9 +1089,12 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'd = 34 = 2 \\cdot 17 \\text{ passes mod } 4 \\text{ and } p \\equiv 3, \\quad (x_1, y_1) = (35, 6)',
           '2u_1 v_1 = 6 \\implies u_1^2 + 34v_1^2 = 35 \\text{ fails}',
         ],
-        note: 'Here $34 v_1^2 \\le 35$ forces $v_1 = 1$ and $u_1 = 3$, yet $3^2 - 34(1)^2 = -25 \\neq -1$. Hence $x^2 - 34y^2 = -1$ has no integer solution even though every local congruence condition holds.',
-        tag: 'thm-11.15-d34',
-        chips: [{ text: 'd = 34: passes local, still fails', tone: 'gold' }],
+        note: 'If $x^2 - 34y^2 = -1$ had a minimal positive solution $(u_1, v_1)$, Step 3 would force $(35, 6) = (u_1^2 + 34v_1^2, 2u_1 v_1)$, so $34 v_1^2 \\le 35$ gives $v_1 = 1$ and $u_1 = 3$, yet $3^2 - 34(1)^2 = -25 \\neq -1$. Hence $x^2 - 34y^2 = -1$ has no integer solution even though every local congruence condition holds.',
+        tag: 'parity',
+        chips: [
+          { text: '$d = 34$: passes local tests, still fails', tone: 'gold', tag: 'parity' },
+          { text: 'Needs $N(\\alpha^m) = (-1)^m$ check', tone: 'blue', tag: 'pos' },
+        ],
       },
     ],
     takeaway:
@@ -1431,6 +1449,6 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Every nonnegative integer is a sum of four squares, whereas integers of the form $4^a(8b + 7)$ require all four. The proof is a standard model of combining Pigeonhole, a multiplicative norm identity, and descent.',
     pitfall:
-      'Remember that $0^2$ is permitted: for example, $7 = 2^2 + 1^2 + 1^2 + 1^2$ uses four positive squares, while $5 = 2^2 + 1^2 + 0^2 + 0^2$ uses two zeros.',
+      'Remember that $0^2$ is permitted in Lagrange’s Four-Square Theorem: $7 = 2^2 + 1^2 + 1^2 + 1^2$ uses four positive squares, while $5 = 2^2 + 1^2 + 0^2 + 0^2$ uses two zeros (in fact $1, 2, 3, 5, 6, 8, 9, 11, 14, 17, 24, 29, 32, 41$ cannot be written as four strictly positive squares). Also do not skip the even-$m$ halving branch in the descent, since choosing $|r_i| < m/2$ strictly requires $m$ odd.',
   },
 ];

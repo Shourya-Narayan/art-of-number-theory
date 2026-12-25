@@ -33,7 +33,7 @@ export const CH11_BRIDGES: ProofItemData[] = [
         math: [
           'xy + ax + by = c \\iff (x + b)(y + a) = c + ab; \\qquad x^2 + px + q = y^2 \\iff (2x + p)^2 - 4y^2 = p^2 - 4q',
         ],
-        note: 'Adding $ab$ to both sides turns $xy + ax + by = c$ into a product equal to a constant. For quadratics $x^2 + px + q = y^2$, multiplying by $4$ and completing the square yields a difference of squares $(2x + p - 2y)(2x + p + 2y) = p^2 - 4q$.',
+        note: 'Adding $ab$ to both sides turns $xy + ax + by = c$ into $(x + b)(y + a) = c + ab$ (for non-monic $Axy + Bx + Cy = D$, first multiply by $A$ to get $(Ax + C)(Ay + B) = AD + BC$ and filter divisors mod $A$). For quadratics $x^2 + px + q = y^2$, multiplying by $4$ and completing the square yields a difference of squares $(2x + p - 2y)(2x + p + 2y) = p^2 - 4q$.',
         isKeyManipulation: true,
         tag: 'b110-sfft',
         chips: [{ text: 'Complete the square to get $(U-V)(U+V) = K$', tone: 'gold', tag: 'b110-sfft' }],
@@ -60,7 +60,7 @@ export const CH11_BRIDGES: ProofItemData[] = [
     takeaway:
       'Test Diophantine tools in order: small moduli ($4, 8, 9$), factoring or completing the square, bounding via $a \\le b \\le c$, and then coprime power splitting, Pell equations, or descent.',
     pitfall:
-      'Forgetting negative divisor pairs when solving $(x + b)(y + a) = K$ over $\\mathbb{Z}$; every positive divisor pair $(u, v)$ also has the sign-flipped pair $(-u, -v)$.',
+      'Forgetting negative divisor pairs when solving $(x + b)(y + a) = K$ over $\\mathbb{Z}$ (every positive divisor pair $(u, v)$ also has the sign-flipped pair $(-u, -v)$), or omitting the residue filter $u \\equiv C \\pmod{A}$ after multiplying a non-monic equation $Axy + Bx + Cy = D$ by $A$.',
     relations: [
       { kind: 'appliesTo', target: '11/l1.5' },
       { kind: 'motivates', target: '11/lem-11.6' },

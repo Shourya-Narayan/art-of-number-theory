@@ -56,6 +56,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Over $\\mathbb{Z}$, $x^2 - y^2 = n$ is solvable if and only if $n \\not\\equiv 2 \\pmod{4}$ (note that $n = 1$ and $n = 4$ are allowed here because $y = 0$ is permitted).',
+    pitfall:
+      'Confusing this $\\mathbb{Z}$-domain problem with CMI 2018 A5 (L2.1, over $\\mathbb{Z}_{>0}$) leads people to wrongly reject $n = 1$ and $n = 4$; here $y = 0$ is allowed, so $1^2 = 1 + 0^2$ and $2^2 = 4 + 0^2$ are valid and Option (D) holds cleanly.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
       { kind: 'motivates', target: '11/l3.4' },
@@ -107,6 +109,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Whenever three integer factors have an odd sum (such as $x, y, x + y + 1$), their product is either odd or a multiple of $4$, and can never equal $2 \\pmod{4}$.',
+    pitfall:
+      'Checking only modulo $2$ catches nothing because both $xy(x + y + 1)$ and $5^{2018} + 1$ can be even; you must check modulo $4$, where $x, y, x + y + 1$ having an odd sum prevents a single factor of $2$, while $5^{2018} + 1 \\equiv 2 \\pmod{4}$ has $v_2 = 1$.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
     ],
@@ -158,6 +162,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'When $(x - h)^2 + D = k^2$ has all its solutions symmetric around $h$ ($h \\pm \\delta > 0$), each pair sums to $2h$ (here $2 \\cdot 8 = 16$).',
+    pitfall:
+      'Assuming $k - (a - 8) \\le k + (a - 8)$ (which secretly forces $a \\ge 8$) misses the second positive solution $a = 7$ coming from $(k - (a - 8), k + (a - 8)) = (3, 1)$, and forgets to verify that every integer solution found is indeed a natural number $a > 0$.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
     ],
@@ -213,6 +219,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'In a perturbed Egyptian-fraction equation with $a < b < c$, bound $a$ first using the strict tail $\\frac{1}{a} + \\frac{1}{a+1} + \\frac{1}{a+2}$ to reduce to a two-variable SFFT.',
+    pitfall:
+      'Jumping straight to $(b - 2)(c - 2) = 2$ without ruling out $a = 1$ leaves the argument incomplete (at $a = 1$ the perturbation $2/(abc)$ still cancels $1$ on both sides, requiring $b + c = 2$ to reject it); also remember $a < b < c$ forbids reversing $(b, c) = (3, 4)$ into $(4, 3)$.',
     relations: [
       { kind: 'requires', target: '11/lem-11.3' },
       { kind: 'requires', target: '11/thm-11.1' },
@@ -270,6 +278,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'With strict inequality $a_1 < a_2 < \\dots < a_n$, bounding the tail by $\\frac{1}{k} + \\frac{1}{k+1} + \\cdots$ is much sharper than $\\frac{n-k+1}{k}$ and prunes candidates rapidly.',
+    pitfall:
+      'In $(a_3 - 3)(a_4 - 3) = 9$, accidentally keeping the equal factor pair $(3, 3) \\mapsto (a_3, a_4) = (6, 6)$ violates the strict ordering $a_3 < a_4$; likewise, using the weaker non-strict bound $3/a_2 \\ge 5/6$ leaves $a_2 = 3$ alive until you tighten with $\\frac{1}{4} + \\frac{1}{5} < \\frac{1}{2}$.',
     relations: [
       { kind: 'requires', target: '11/lem-11.3' },
     ],
@@ -324,6 +334,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Whenever adjacent binomial coefficients $\\binom{n}{r}\\binom{n+1}{r}$ must form a square, factor out the common block $R^2$ to reduce immediately to $(n + 1)(n - r + 1) = k^2$.',
+    pitfall:
+      'Forgetting the domain constraint $n \\ge 10$ counts the degenerate factorization $(5, 5) \\mapsto n = 9$ (where $(n + 1)(n - 9) = 0^2$ and $\\binom{9}{10} = 0$), giving Option (C) $2$ instead of the true answer Option (B) $1$.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
     ],
@@ -377,6 +389,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'This is Hadamard’s divisibility theorem: for $\\pm 1$ orthogonal columns, summing $(1 + u_k)(1 + v_k) \\in \\{0, 4\\}$ turns orthogonality directly into $4 \\mid n$.',
+    pitfall:
+      'Using only two columns (columns $1$ and $2$) gives merely $2 \\mid n$ (which holds for the $2 \\times 2$ Hadamard matrix $\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$); the hypothesis $n \\ge 3$ is indispensable so a third mutually orthogonal column exists to force $4 \\mid n$.',
   },
   {
     id: 'l2.22',
@@ -429,6 +443,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'In every $3 \\times 3$ magic square, summing all four lines through the center yields $S = 3e$; then double-counting any shared corner entry determines $e$ immediately.',
+    pitfall:
+      'Assuming a $3 \\times 3$ magic square must use consecutive numbers (or guessing $S$ from row $1$ alone) fails here because the entries are arbitrary positive integers; and always verify that the resulting completion has positive entries (no negative or zero cells).',
     relations: [
       { kind: 'motivates', target: '11/l2.28' },
     ],
@@ -484,6 +500,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'When counting geometric points parametrized by $(n, n^k)$, separate the fixed bases $n = 0$ and $n = 1$ first so distinct exponents $k \\ge 1$ are not counted as distinct points.',
+    pitfall:
+      'Two traps sit side by side: forgetting that $n = 0$ and $n = 1$ collapse infinitely many $k \\ge 1$ onto just two distinct points $(0, 0)$ and $(1, 1)$, and misreading “strictly inside” as $x^2 + y^2 \\le 100$ (or forgetting $n = 0$ since the prompt says $n \\ge 0$, not $n \\ge 1$).',
     relations: [
       { kind: 'requires', target: '11/lem-11.3' },
     ],
@@ -537,6 +555,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'When solving $a^{M - x^2} \\in \\mathbb{Z}$ over $x \\in \\mathbb{R}$, every integer $1 \\le m \\le a^M$ contributes preimages $x = \\pm\\sqrt{M - \\log_a m}$ ($2a^M - 1$ solutions in total), not only integer values of $M - x^2$.',
+    pitfall:
+      'Restricting $21 - x^2$ to nonnegative integers ($0, 1, \\dots, 21$) forgets that $x \\in \\mathbb{R}$ can be irrational: e.g. $x = \\pm\\sqrt{21 - \\log_3 2}$ still satisfies $3^{21 - x^2} = 2 \\in \\mathbb{Z}$, yielding $2 \\cdot 3^{21} - 1$ real solutions rather than $43$ (or $9$ if $x \\in \\mathbb{Z}$).',
     relations: [
       { kind: 'requires', target: '11/lem-11.3' },
     ],
@@ -592,6 +612,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'For forbidden-gcd pairing problems, partition the set by parity first: odd-containing pairs automatically avoid even gcds, reducing the count to the surviving pairs inside the even subset.',
+    pitfall:
+      'Forbidding all even-even pairs drops the valid pair $\\{4, 8\\}$ (since $\\gcd(4, 8) = 4 \\neq 2$) and undercounts the answer as $4! = 24$ instead of $36$; conversely, forgetting that the four pairs are unordered can overcount by $4!$ or by $2$ when pairing the last two odds.',
     relations: [
       { kind: 'requires', target: '1/def-1.6' },
     ],
@@ -641,6 +663,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'For $k$-digit permutations of $n$ nonzero digits without repetition, each digit appears $P(n, k)/n$ times per column, giving total sum $\\frac{P(n, k)}{n}(\\sum d_i) \\cdot \\frac{10^k - 1}{9}$.',
+    pitfall:
+      'Dividing $P(5, 4) = 120$ by the number of places $4$ instead of the number of digits $5$ gives a false per-column frequency of $30$ instead of $24$; also note that this symmetry formula would break if $0$ belonged to the digit set because $0$ cannot occupy the leading place.',
     relations: [
       { kind: 'requires', target: '3/def-3.10' },
       { kind: 'requires', target: '3/def-3.2' },
@@ -688,6 +712,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'When counting integers below $10^k$ with digit sum $S \\le 9$, leading-zero padding converts the problem directly to unrestricted Stars and Bars $\\binom{S + k - 1}{k - 1}$.',
+    pitfall:
+      'Unrestricted Stars and Bars works cleanly here only because the target digit sum $7$ satisfies $7 \\le 9$; if the digit sum were $10$ or larger, solutions with some $d_i \\ge 10$ would have to be subtracted via Inclusion-Exclusion, and if $10^8$ itself were included ($\\le 10^8$), its digit sum is $1 \\neq 7$.',
     relations: [
       { kind: 'requires', target: '3/def-3.2' },
     ],
@@ -739,6 +765,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an $n \\times n$ grid has additive entries $a_{ij} = f(i) + g(j)$ (such as $n(i - 1) + j$), every rook placement sums to the invariant $\\sum f(i) + \\sum g(j) = \\frac{n(n^2 + 1)}{2}$.',
+    pitfall:
+      'Writing $a_{ij} = 8i + j$ instead of $8(i - 1) + j$ shifts every row up by $8$ and yields $324$ instead of $260$; check $(i, j) = (1, 1) \\mapsto 1$ and $(8, 8) \\mapsto 64$ before summing, and note that this invariance fails if rows alternate direction (snake numbering), where $a_{ij}$ is no longer $f(i) + g(j)$.',
   },
   {
     id: 'l2.29',
@@ -785,6 +813,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'To locate $N$ in a triangular array, estimate $r \\approx \\sqrt{2N}$ to bracket $T_{r-1} < N \\le T_r$, and read the column directly as $N - T_{r-1}$.',
+    pitfall:
+      'Watch off-by-one boundaries when $N = T_r$ exactly: $T_{r-1} < N \\le T_r$ places $T_r$ in row $r$, column $r$ (not row $r + 1$, column $0$), and subtracting $T_r$ instead of $T_{r-1}$ gives a negative offset instead of the 1-indexed column $N - T_{r-1}$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.2' },
     ],
@@ -853,6 +883,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Evaluating the Vieta quadratic $f(t)$ at $t = 0$ and $t = y$ is often cleaner than bounding $x\' = C(y)/x$ directly: $f(0) > 0 > f(y)$ simultaneously proves $x\' \\in \\mathbb{Z}_{>0}$, $x\' < y < x$, and rules out $x = y$.',
+    pitfall:
+      'Two traps break standard Vieta proofs here: first, you cannot enlarge the domain to $y = 0$ because $ab - 1 = -1$ flips the sign of $k$ (producing $k = -(a^2 + 0)$), so the descent must stop at $y = 1$ instead of $y = 0$; second, you must verify $x\' y > 1$ (since $(1, 1)$ is forbidden by $ab > 1$, which holds when $y \\ge 2$ and $x\' \\ge 1$) and rule out $k = 1, 2$ first so $f(y) \\le 3 - y^2 < 0$.',
     relations: [
       { kind: 'requires', target: '1/def-1.1' },
       { kind: 'requires', target: '11/thm-11.11' },
@@ -905,6 +937,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'Consecutive-leg Pythagorean triples $x^2 + (x + 1)^2 = z^2$ correspond bijectively to the odd powers $(1 + \\sqrt{2})^{2n+1}$ ($n \\ge 1$) solving the negative Pell equation $u^2 - 2z^2 = -1$.',
+    pitfall:
+      'Watch three details: $(u_0, z_0) = (1, 1)$ solves $u^2 - 2z^2 = -1$ yet produces the degenerate triple $(0, 1, 1)$ with $x = 0$, so positive triples start at $n = 1$ ($(7, 5) \\mapsto (3, 4, 5)$); multiplying by $1 + \\sqrt{2}$ instead of $(1 + \\sqrt{2})^2 = 3 + 2\\sqrt{2}$ lands on the $+1$ branch ($u^2 - 2z^2 = +1$) and fails; and you must note $u_n$ is always odd so $x_n = (u_n - 1)/2$ is an integer.',
     relations: [
       { kind: 'requires', target: '11/def-11.5' },
       { kind: 'requires', target: '11/thm-11.14' },
@@ -970,6 +1004,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'One descent step links the nested Pythagorean system ($x^2 + y^2 = z^2, x^2 + z^2 = w^2$) directly to Worked Example 11.20 ($p^2 + q^2 = z_1^2, p^2 - q^2 = w_1^2$), showing both systems are equivalent faces of Fermat’s congruent-number obstruction.',
+    pitfall:
+      'Do not leave $x$ and $y$ symmetric after assuming $\\gcd(x, y) = 1$: $x$ appears in both equations, so you must explicitly use $w^2 = x^2 + z^2$ modulo $4$ to force $x$ even and $y$ odd; otherwise $w^2 - y^2 = 2x^2$ would not yield $ab = 2m^2$ with $\\gcd(a, b) = 1$.',
     relations: [
       { kind: 'requires', target: '11/lem-11.6' },
       { kind: 'requires', target: '11/thm-11.7' },
@@ -1024,6 +1060,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     ],
     takeaway:
       'In a system of linear-in-$d$ square conditions $ad - 1 = k^2$, look for two coefficients whose difference is $8$ ($13 - 5 = 8$): once parity makes both roots even, dividing their difference by $4$ exposes $v^2 - u^2 = 2d \\equiv 2 \\pmod{4}$.',
+    pitfall:
+      'Trying to eliminate $d$ from $2d - 1 = x^2$ and $5d - 1 = y^2$ leads to the generalized Pell equation $2y^2 - 5x^2 = 3$, which actually has infinitely many integer solutions and produces no contradiction by itself; the winning move is pairing $5d - 1$ with $13d - 1$ after using $2d - 1 = x^2$ solely to force $d$ odd.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
     ],

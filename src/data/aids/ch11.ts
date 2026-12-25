@@ -26,7 +26,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/bridge-11.1': {
     whyItWorks:
-      'Viewing $a^2 - k b a + (b^2 - k) = 0$ as a quadratic in one variable exposes a second root $a\' = k b - a = (b^2 - k)/a$. Because replacing the larger coordinate by $a\'$ strictly lowers the sum whenever $a > b$ and $a\' > 0$, a minimal positive solution must reach a boundary case where $a \\le b$ or $a\' \\le 0$.',
+      'Viewing $a^2 - k b a + (b^2 - k) = 0$ as a monic quadratic in $a$ exposes a second root $a\' = k b - a = (b^2 - k)/a$. Because replacing the larger coordinate by $a\'$ strictly lowers the sum whenever $a \\ge b \\ge 1$ and keeps $a\' \\ge 0$ (ruling out $a\' \\le -1$ via the original equation), a minimal solution in $\\mathbb{Z}_{\\ge 0}^2 \\setminus \\{(0, 0)\\}$ must hit the axis $b = 0$ where $a^2 = k$.',
     toyExample: {
       title: 'One Vieta Jump on a² + b² = 4(ab + 1)',
       setup: 'Start from $(a, b) = (8, 2)$ (check: $64 + 4 = 68 = 4(16 + 1)$). Fix $b = 2$ and replace $a$:',
@@ -165,8 +165,10 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     toyExample: {
       title: 'Solving x² − 7y² = 1 via √7 = [2; 1, 1, 1, 4]',
       setup: 'The period has length $L = 4$ (even), so evaluate convergent $p_3 / q_3$ for $[2; 1, 1, 1]$:',
-      math: ['[2; 1, 1, 1] = 2 + \\frac{1}{1 + \\frac{1}{1 + 1}} = 2 + \\frac{2}{3} = \\frac{8}{3} \\implies 8^2 - 7(3^2) = 64 - 63 = 1'],
-      result: 'Evaluating that single convergent gives the fundamental solution $(8, 3)$.',
+      math: [
+        '\\sqrt{7} = [2;\\, \\overline{1, 1, 1, 4}] \\implies [2; 1, 1, 1] = 2 + \\frac{1}{1 + \\frac{1}{1 + 1}} = 2 + \\frac{2}{3} = \\frac{8}{3} \\implies 8^2 - 7(3^2) = 64 - 63 = 1',
+      ],
+      result: 'Evaluating the convergent $p_{L-1}/q_{L-1} = p_3/q_3$ (one index before $a_L = 2a_0 = 4$) gives the fundamental solution $(8, 3)$.',
     },
     quickCheck: {
       question: 'If the continued fraction of $\\sqrt{d}$ has an odd period length $L$, what does the $(L - 1)$-th convergent $p_{L-1}/q_{L-1}$ solve?',
@@ -181,7 +183,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/thm-11.17': {
     whyItWorks:
-      'Euler’s four-square norm identity makes the set of sums of four squares closed under multiplication, reducing the theorem to primes $p$. For odd primes, pigeonhole produces $x^2 + y^2 + 1 = mp$ with $1 \\le m < p$, and descent reduces $m$ to $1$.',
+      'Euler’s four-square norm identity makes sums of four squares closed under multiplication, reducing the theorem to odd primes $p$. For each odd prime $p$, Pigeonhole produces $x^2 + y^2 + 1^2 + 0^2 = mp$ with $1 \\le m < p$, and descent (halving when $m$ is even, or reducing coordinates modulo $m$ into $(-m/2, m/2)$ when $m > 1$ is odd) shrinks $m$ down to $1$.',
     toyExample: {
       title: 'Multiplying Two 4-Square Sums via Euler’s Identity',
       setup: 'Write $3 = 1^2 + 1^2 + 1^2 + 0^2$ and $5 = 2^2 + 1^2 + 0^2 + 0^2$:',
@@ -369,7 +371,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/def-11.12': {
     whyItWorks:
-      'Pell’s equation $x^2 - dy^2 = 1$ describes elements of norm $+1$ in $\\mathbb{Z}[\\sqrt{d}]$. Because $(x + y\\sqrt{d})(x - y\\sqrt{d}) = 1$, positive solutions satisfy $x + y\\sqrt{d} > 1$ with conjugate $0 < x - y\\sqrt{d} < 1$, forcing every positive solution to be a positive integer power of the smallest unit $> 1$.',
+      'Pell’s equation $x^2 - dy^2 = 1$ describes elements of norm $+1$ in $\\mathbb{Z}[\\sqrt{d}]$. Because $(x + y\\sqrt{d})(x - y\\sqrt{d}) = 1$, positive solutions satisfy $x + y\\sqrt{d} > 1$ with conjugate $0 < x - y\\sqrt{d} < 1$, and $x = \\sqrt{1 + dy^2}$ increases strictly with $y \\ge 1$, so minimizing $x$, $y$, or $x + y\\sqrt{d}$ uniquely selects the same fundamental solution $(x_1, y_1)$ whose powers generate all positive solutions.',
     toyExample: {
       title: 'Fundamental Solution for d = 2 vs. d = 3',
       setup: 'Compare $d = 2$ (negative Pell solvable) with $d = 3$ ($x^2 - 3y^2 = -1$ impossible mod $3$):',

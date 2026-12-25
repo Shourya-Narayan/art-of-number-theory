@@ -67,6 +67,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'For $\\frac{1}{x} + \\frac{1}{y} = \\frac{1}{k}$ in positive integers, SFFT yields $(x - k)(y - k) = k^2$; since negative factor pairs are bounded by $(k - 1)^2 < k^2$, the exact count of ordered positive solutions is $\\tau(k^2)$.',
+    pitfall:
+      'Do not mix up the domains of parts (a) and (b): part (a) is over $\\mathbb{Z}^2$, so omitting negative factorizations $(-1, -25), (-25, -1), (-5, -5)$ drops half of the $6$ solutions; part (b) is over $\\mathbb{Z}_{>0}^2$, where negative factor pairs of $36$ violate $x, y \\ge 1$, and unordered vs. ordered counting differs because $(12, 12)$ is counted once while the other $8$ pairs reverse.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
       { kind: 'motivates', target: '11/l2.17' },
@@ -123,6 +125,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Scaling $n^2 + Bn + C = k^2$ by $4$ turns any odd $B$ into an integer difference of squares $(2k)^2 - (2n + B)^2 = 4C - B^2$; for sums of squares shifted by $8z$, check modulo $8$ first.',
+    pitfall:
+      'In part (a), forgetting that $n$ ranges over all of $\\mathbb{Z}$ (not only $n > 0$) drops the three negative solutions $n = -1, -4, -9$ obtained from swapping $u > v$; in part (b), checking only modulo $4$ fails to find an obstruction because $x^2 + y^2 \\equiv 2 \\equiv 6 \\pmod{4}$ is solvable with two odd squares, so modulo $8$ is needed.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
       { kind: 'motivates', target: '11/l2.12' },
@@ -179,6 +183,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'A primitive Pythagorean perimeter always factors as $2s(s + t)$ with $s < s + t < 2s$, while homogeneous equations with geometric-progression coefficients $(1, p, p^2)$ descend cyclically modulo $p$.',
+    pitfall:
+      'In part (a), failing to check both $\\gcd(s, t) = 1$ and $s \\not\\equiv t \\pmod{2}$ (and the strict inequality $s < s + t < 2s$) can admit invalid or non-primitive pairs; in part (b), using $x + y + z$ instead of $|x| + |y| + |z|$ fails as a descent invariant because $x, y, z$ can be negative in $x^3 + 2y^3 + 4z^3 = 0$.',
     relations: [
       { kind: 'requires', target: '11/thm-11.10' },
       { kind: 'requires', target: '11/thm-11.7' },
@@ -232,6 +238,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Once $(x_1, y_1)$ is found for $x^2 - dy^2 = 1$, iterating $z_{n+1} = 2x_1 z_n - z_{n-1}$ computes successive solutions with far less arithmetic than expanding binomial powers.',
+    pitfall:
+      'Watch two common slips in the Pell recurrence: forgetting the trivial seed $(x_0, y_0) = (1, 0)$ when computing $(x_2, y_2) = (2x_1 x_1 - x_0,\\; 2x_1 y_1 - y_0) = (127, 48)$ (using $0$ for $x_0$ gives $128$, which fails), and writing $x_1 z_n - z_{n-1}$ instead of $2x_1 z_n - z_{n-1}$ by dropping the factor of $2$ in the trace.',
     relations: [
       { kind: 'requires', target: '11/def-11.12' },
       { kind: 'requires', target: '11/thm-11.14' },
@@ -289,6 +297,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'For $xy + ax + by = c$, add $ab$ to factor as $(x + b)(y + a) = c + ab$, include both signs of divisors over $\\mathbb{Z}^2$, and translate positivity constraints directly into an interval on $d = x + b$.',
+    pitfall:
+      'Two SFFT slips cost easy marks here: swapping the shifts to write $(x + 2)(y + 3)$ instead of $(x + 3)(y + 2)$ (check $3y$ comes from $3 \\cdot y$), and forgetting the $6$ negative divisors of $20$ when counting all solutions over $\\mathbb{Z}^2$ (which cuts $12$ down to $6$).',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
       { kind: 'motivates', target: '11/l1.1' },
@@ -348,6 +358,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Always verify boundary values when switching from $\\mathbb{Z}$ to $\\mathbb{Z}_{>0}$: requiring $b \\ge 1$ removes $1 = 1^2 - 0^2$ and $4 = 2^2 - 0^2$ alongside all $n \\equiv 2 \\pmod{4}$.',
+    pitfall:
+      'Listing only the ten values $n \\equiv 2 \\pmod{4}$ up to $40$ and omitting $1$ and $4$ is the classic CMI 2018 trap: $1 = 1^2 - 0^2$ and $4 = 2^2 - 0^2$ use $b = 0$, which is forbidden by the requirement that $a$ and $b$ be positive integers.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
     ],
@@ -403,6 +415,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'When the asymptotic square root of a polynomial produces a half-integer term such as $n/2$, split into even and odd cases so the bounding expressions $Q(n)$ and $Q(n) + 1$ are genuine integers.',
+    pitfall:
+      'Writing $(n^3 + n/2 - 1)^2 < P(n) < (n^3 + n/2)^2$ for all $n \\ge 3$ is invalid when $n$ is odd because $n^3 + n/2 \\notin \\mathbb{Z}$; likewise, failing to check the finite window $n \\le 2$ before applying the $n \\ge 3$ bound misses the solution $n = 2$ ($P(2) = 81 = 9^2$) as well as $n = 0$ if $0 \\in \\mathbb{N}$.',
     relations: [
       { kind: 'requires', target: '11/thm-11.4' },
     ],
@@ -457,6 +471,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'When an equation $an + b = k^2$ is linear in $n$, congruence conditions on $k$ parametrize every solution polynomially without needing Pell’s equation.',
+    pitfall:
+      'Plugging $t = 0$ ($m = 1$) into $n = 6t^2 + 6t - 1$ gives $n = -1$ and $k^2 = 9$, which fails because $-1, 0, 1, 2, 3, 4$ are not six consecutive natural numbers; forgetting to enforce $n \\ge 1$ falsely reports $9$ instead of $81$ as the smallest such square.',
     relations: [
       { kind: 'motivates', target: '11/l2.10' },
     ],
@@ -512,6 +528,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a prime $p$ appears as a factor of one side in $p f(p) = \\prod Q_i(n)$, Euclid’s Lemma bounds $p \\le \\max Q_i(n)$ and reduces the problem to comparing polynomial degrees.',
+    pitfall:
+      'Using $p \\le n^2 + 1$ without checking small $n$ separately can drop $(p, n) = (5, 2)$, where $p = 5 = 2^2 + 1$ meets the upper bound with equality; also remember that $p \\mid n^3(n-1)(n+1)(n^2+1)$ implies $p$ divides one factor only because $p$ is prime (Euclid’s Lemma would fail for composite $p$).',
     relations: [
       { kind: 'requires', target: '11/thm-11.4' },
     ],
@@ -571,6 +589,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'In $\\sum a_i = \\prod a_i$ problems, isolate the entries $b_j \\ge 2$ and eliminate $n$ via $n - k = \\prod b_j - \\sum b_j$; the boundary case $k = 2$ reduces immediately to SFFT.',
+    pitfall:
+      'Forgetting to rule out $k = 0$ and $k = 1$ (where every entry, or all but one, equals $1$) leaves a gap in $k \\ge 2$; and in the equality characterization, remember that $b_1 = 2$ forces $b_2 = n$ for any $n \\ge 2$, giving $(1, \\dots, 1, 2, n)$ (including $(2, 2)$ at $n = 2$, not only $n \\ge 3$).',
     relations: [
       { kind: 'requires', target: '11/lem-11.3' },
       { kind: 'requires', target: '11/thm-11.1' },
@@ -638,6 +658,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Factoring $a^2 = (c - b)(c + b)$ handles conditions involving $c - b$ directly, and checking strict side ordering $a < b < c$ at the end catches reversed triples such as $(4, 3, 5)$.',
+    pitfall:
+      'In the $d = 2$ family $(4m, 4m^2 - 1, 4m^2 + 1)$, forgetting to enforce the problem’s strict ordering $a < b < c$ accidentally includes $m = 1$, which produces $(4, 3, 5)$ with $a > b$ (and duplicates the $3$-$4$-$5$ triangle already counted as $(3, 4, 5)$ under $d = 1$); also check $4 \\nmid d$ separately from odd primes dividing $d$.',
     relations: [
       { kind: 'requires', target: '11/def-11.5' },
       { kind: 'requires', target: '11/thm-11.7' },
@@ -698,6 +720,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Every Pythagorean triple with $c - b = 1$ satisfies $a^2 = 2b + 1 = 2c - 1$, which simultaneously gives $4 \\mid b$ and the pair of congruences $a^2 \\equiv b \\equiv -1 \\pmod{c}$.',
+    pitfall:
+      'In part (iii), only showing $2 \\mid b$ (instead of $4 \\mid b$) is insufficient to sign-evaluate $(a^2)^{b/2} \\equiv (-1)^{b/2} \\pmod{c}$: you need $b/2$ to be even so $(-1)^{b/2} = +1$ cancels $b^a \\equiv (-1)^a = -1 \\pmod{c}$.',
   },
   {
     id: 'l2.8',
@@ -749,6 +773,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'More generally, the number of ways to write $n$ as a sum of one or more consecutive positive integers equals the number of odd divisors of $n$, because every odd divisor $m \\mid n$ pairs uniquely with $2n/m$.',
+    pitfall:
+      'When constructing $r$ and $a$ from $2n = 2^{l+1} m$, assigning $r = m$ blindly fails whenever $m > 2^{l+1}$ because $2a + 1 = 2^{l+1} - m < 0$ yields negative starting terms; you must take $r = \\min(2^{l+1}, m)$ so $a = (v - u - 1)/2 \\ge 0$ guarantees strictly positive summands.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
     ],
@@ -804,6 +830,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'When two primes satisfy $p_1 p_2 = a^2 - 4$, excluding $a - 2 = 1$ forces $|p_1 - p_2| = 4$; three primes in an arithmetic progression whose step is coprime to $3$ must start at $3$.',
+    pitfall:
+      'Forgetting to check the trivial factorization $(a - 2, a + 2) = (1, p_1 p_2)$ leaves an unjustified leap from $p_1 p_2 = (a - 2)(a + 2)$ to $|p_2 - p_1| = 4$; also do not forget both ordered triples $(7, 3, 11)$ and $(7, 11, 3)$ since the statement requires only $p_2 \\neq p_3$, not $p_2 < p_3$.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
     ],
@@ -856,6 +884,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'The sum of $2m$ consecutive integers equals $m(2n + 2m - 1)$ with $v_2 = v_2(m)$: whenever $v_2(m)$ is odd (for instance $4, 12, 20$ consecutive integers), the sum is never a perfect square.',
+    pitfall:
+      'Checking $S_{12} = 6(2n + 11)$ only modulo $3$ fails to rule out squares because $2n + 11$ can be a multiple of $3$ (making $v_3(S_{12})$ even), whereas $2n + 11$ is odd for every $n \\in \\mathbb{Z}$ so $v_2(S_{12}) = 1$ blocks squares unconditionally.',
   },
   {
     id: 'l2.11',
@@ -907,6 +937,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a congruence forces a prime $p$ to divide every variable of a homogeneous equation, rescale by $p$ and re-apply the base divisibility lemma to collect any extra factor of $p$.',
+    pitfall:
+      'Stopping after the first mod-$3$ check ($3 \\mid a, b, c \\implies 3^3 \\mid abc$) is the exact trap Option (C) sets: dividing out $3$ yields another Pythagorean triple $(a\', b\', c\')$, which still must have $3 \\mid a\' b\'$ and supplies a fourth factor of $3$.',
     relations: [
       { kind: 'requires', target: '11/def-11.2' },
       { kind: 'requires', target: '11/lem-11.8' },
@@ -962,6 +994,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'On MSQ questions asking when $n^2 + Bn + C$ is a square, factoring $(2k - 2n - B)(2k + 2n + B) = 4C - B^2$ enumerates every integer solution and automatically exposes symmetric pairs around $-B/2$.',
+    pitfall:
+      'On an MSQ, stopping after finding $n = -8$ from $(u, v) = (1, 7)$ misses the symmetric twin $n = -11$ from $(7, 1)$ (because $2k - 2n - 19$ and $2k + 2n + 19$ can be ordered either way when $2n + 19$ changes sign).',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
       { kind: 'motivates', target: '11/l2.21' },
@@ -1016,6 +1050,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'When a symmetric quadratic $p^2 + q^2 + kpq = m^2$ lies near $(p \\pm q)^2$, absorbing $(p \\pm q)^2$ produces a difference of squares equal to $(k \\mp 2)pq$, whose factor difference is linear in $p$ and $q$.',
+    pitfall:
+      'When enumerating factor pairs of $5pq$, do not forget that $5$ can equal $p$ or $q$ (creating the divisor split $\\{25, q\\}$ when $p = 5$, or $\\{p, 25\\}$ when $q = 5$); and do not stop at finding $(3, 11)$ without checking the other factorizations to prove $q = 11$ is the maximum.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
     ],
@@ -1069,5 +1105,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     ],
     takeaway:
       'Always test modulo $2$ before completing the square on expressions of the form $x^2 + y^2 \\pm x \\pm y$: every polynomial $n^2 \\pm n = n(n \\pm 1)$ is even for all $n \\in \\mathbb{Z}$.',
+    pitfall:
+      'Jumping straight into multiplying by $4$ to write $(2x + 1)^2 + (2y - 1)^2 = 8086$ hides the instant mod-$2$ contradiction and wastes time factoring $8086$ (where the mod-$4$ obstruction $2 \\equiv 8086 \\equiv 2$ does not even catch it until mod $8$: $1 + 1 \\equiv 2 \\not\\equiv 6 \\pmod{8}$).',
   },
 ];

@@ -122,6 +122,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In a symmetric square-bounding problem over nonnegative integers, handle $y = 0$ before assuming $x \\ge y \\ge 1$, then bound the expression built around the larger variable first so the linear relation carries into the second bound.',
+    pitfall:
+      'Assuming $x \\ge y \\ge 1$ from the outset discards the entire infinite boundary family $(3t^2, 0)$ and $(0, 3t^2)$ (including $(0, 0)$) permitted by nonnegative integers; and skipping the small case $y = 1$ before applying the $y \\ge 2$ squeeze drops $(1, 1)$.',
     relations: [
       { kind: 'requires', target: '11/lem-11.3' },
       { kind: 'requires', target: '11/thm-11.4' },
@@ -189,6 +191,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When an equation combines a square with a high power $z^k$, test the prime $p = 2k + 1$ (if prime) first: Fermat’s Little Theorem restricts $z^k$ to $0, 1,$ or $-1 \\pmod{p}$, leaving only three residues to test as quadratic residues.',
+    pitfall:
+      'Testing only small moduli like $3, 4,$ or $9$ misses the obstruction because $z^9$ covers many residues modulo $3, 4,$ and $8$; you need a prime $p$ with $9 \\mid (p - 1)$ (smallest is $p = 19$) and must keep track of the minus sign in $147^{157} \\equiv (-5)^{157} = -5^{157} \\pmod{19}$.',
     relations: [
       { kind: 'appliesTo', target: '11/l1.2' },
       { kind: 'appliesTo', target: '11/l2.16' },
@@ -273,6 +277,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When a Pythagorean triangle satisfies a symmetric condition in $x, y, z$, test direct elimination of $z$ before parametrizing, and do not assume primitivity unless the problem explicitly restricts to primitive triples.',
+    pitfall:
+      'Parametrizing as $(2st, s^2 - t^2, s^2 + t^2)$ without a scaling factor $d \\ge 1$ restricts to primitive triples and misses the scaled solution $(6, 8, 10) = 2(3, 4, 5)$; conversely, in the SFFT route, forgetting to verify $z = \\frac{1}{2}xy - (x + y) > 0$ risks accepting extraneous roots introduced when squaring.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
     ],
@@ -338,6 +344,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Equivalently, there is no non-constant three-term arithmetic progression of squares $w^2, x^2, z^2$ whose common difference $y^2$ is also a square; in number-theoretic terms, $1$ is not a congruent number.',
+    pitfall:
+      'Do not assume $\\gcd(z, w) = 1$ or $\\gcd(a, b) = 1$ without proof: from $\\gcd(x, y) = 1$ alone, $z$ and $w$ could still share $2$ unless you first rule out $x$ even (which forces $w^2 = x^2 - y^2 \\equiv 3 \\pmod{4}$) so $z, w$ are odd and share no prime factor with $2x^2$ and $2y^2$.',
     relations: [
       { kind: 'requires', target: '11/lem-11.6' },
       { kind: 'requires', target: '11/thm-11.7' },
@@ -393,6 +401,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Contrast the two standard stopping loci in Vieta jumping: $ab + 1 \\mid a^2 + b^2$ terminates on the axis $y = 0$ (giving $k = x^2$), whereas $ab \\mid a^2 + b^2 + 1$ keeps roots strictly positive and terminates on the diagonal $x = y$ (giving $k = 3$).',
+    pitfall:
+      'Trying to prove $x\' < x$ from $x \\ge y$ alone fails at the diagonal $x = y = 1$, where $x\' = (1^2 + 1)/1 = 2 > 1$ jumps upward instead of downward; you must separate the boundary $x = y$ before using $x \\ge y + 1$ to show $y^2 + 1 < x^2$.',
     relations: [
       { kind: 'requires', target: '11/thm-11.11' },
       { kind: 'motivates', target: '11/l3.1' },
@@ -450,6 +460,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To prove a quadratic relation such as $n(n + 1) = 2m^2$ has infinitely many solutions, complete the square to isolate $X^2 - dY^2 = 1$ and verify that the recovery map from $(X, Y)$ back to the original variables preserves integrality and sign.',
+    pitfall:
+      'Forgetting to verify the converse recovery $n = (x - 1)/2 \\in \\mathbb{Z}_{>0}$ leaves a real gap in Pell reductions (here $x^2 = 8y^2 + 1$ guarantees $x$ is odd and $x \\ge 3$ for $y \\ge 1$, whereas $(x_0, y_0) = (1, 0)$ gives $n = 0$, which must be excluded when $n \\in \\mathbb{Z}_{>0}$).',
     relations: [
       { kind: 'requires', target: '11/def-11.12' },
       { kind: 'requires', target: '11/thm-11.14' },
@@ -507,6 +519,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For an odd-length sum of consecutive squares, center at the middle term $n$ to isolate $n^2 - pk^2 = -c$; then filter $n$ by its congruence mod $p$ to find a base seed and multiply by $(x_1 + y_1\\sqrt{p})^m$ for infinitely many solutions.',
+    pitfall:
+      'Accepting $n = 1$ (since $1^2 - 11 \\cdot 1^2 = -10$) breaks the problem because the $11$ consecutive integers centered at $n = 1$ are $-4, -3, \\dots, 6$, which are not all positive; enforcing $n - 5 \\ge 1$ ($n \\ge 6$) is essential, and note that $(23 + 7\\sqrt{11})(10 + 3\\sqrt{11})^m$ proves infinitude without claiming every solution of $n^2 - 11k^2 = -10$ lies in that single orbit.',
     relations: [
       { kind: 'requires', target: '11/thm-11.14' },
     ],
