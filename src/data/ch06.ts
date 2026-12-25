@@ -9,7 +9,7 @@ import { CH06_PROBLEM_ITEMS } from './ch06_problems';
  * Complete verified syllabus (48 items: 2 Bridges + 46 core items):
  * - 2 Foundation Bridges (bridge-6.0..bridge-6.1)
  * - 20 Def / Thm / Lem (Thm 6.9 -> `divisor-tensor`, Thm 6.10 -> `totient-buckets`, Thm 6.15 -> `hasse-divisors`)
- * - 7 Worked Examples (we-6.19..we-6.25)
+ * - 7 Worked Examples (we-6.17..we-6.23)
  * - 5 Level 1 Problems (l1.1..l1.5)
  * - 9 Level 2 Problems (l2.1..l2.9, including 6 official ISI/CMI PYQs)
  * - 5 Level 3 Olympiad Problems (l3.1..l3.5)

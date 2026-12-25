@@ -9,7 +9,7 @@ import type { ProofItemData } from './types';
  * Complete verified syllabus (37 items: 2 Bridges + 35 core items):
  * - 2 Foundation Bridges (bridge-8.0, bridge-8.1)
  * - 12 Def / Thm / Lem (Lem 8.4 -> `ultrametric-lock`, Thm 8.5 -> `legendre-kummer`, Thm 8.6 -> `kummer-carries`, Thm 8.9 -> `lte-tower`, Thm 8.11 -> `zsigmondy-birth`)
- * - 7 Worked Examples (we-8.14..we-8.20)
+ * - 7 Worked Examples (we-8.13..we-8.19)
  * - 5 Level 1 Problems (l1.1..l1.5)
  * - 6 Level 2 Problems (l2.1..l2.6, including 4 official ISI/CMI PYQs)
  * - 5 Level 3 Olympiad Problems (l3.1..l3.5)

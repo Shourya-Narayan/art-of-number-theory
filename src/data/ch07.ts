@@ -9,7 +9,7 @@ import type { ProofItemData } from './types';
  * Complete verified syllabus (41 items: 2 Bridges + 39 core items):
  * - 2 Foundation Bridges (bridge-7.0, bridge-7.1)
  * - 12 Def / Thm / Lem (Thm 7.5 -> `hermite-jumps`, Thm 7.7 -> `gauss-hyperbola`, Thm 7.9 -> `dirichlet-hyperbola`, Thm 7.10 -> `beatty-partition`)
- * - 9 Worked Examples (we-7.13..we-7.21)
+ * - 9 Worked Examples (we-7.12..we-7.20)
  * - 5 Level 1 Problems (l1.1..l1.5)
  * - 8 Level 2 Problems (l2.1 -> `offset-floor-descent` .. l2.8, including official ISI/CMI PYQs)
  * - 5 Level 3 Olympiad Problems (l3.1..l3.5)
