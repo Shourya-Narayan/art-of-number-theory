@@ -1,5 +1,5 @@
 import { AlertTriangle, RefreshCw, ShieldAlert, WifiOff } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 
 export interface OfflineIndicatorProps {
   pendingSyncCount?: number;
@@ -269,7 +269,7 @@ export function useOnlineStatus() {
   return isOnline;
 }
 
-export function OfflineIndicator({
+export const OfflineIndicator = memo(function OfflineIndicator({
   pendingSyncCount = 0,
   pendingProgressSyncCount = 0,
   isSyncing = false,
@@ -361,4 +361,4 @@ export function OfflineIndicator({
       )}
     </div>
   );
-}
+});

@@ -116,14 +116,14 @@ export function computeTotientBuckets(nIn: number): {
     const g = gcd(k, n);
     const num = k / g;
     const den = n / g;
-    map.get(den)!.push({ rawNum: k, rawDen: n, num, den, g });
+    map.get(den)?.push({ rawNum: k, rawDen: n, num, den, g });
   }
 
   const buckets: TotientBucket[] = divs.map((d) => ({
     d,
     g: n / d,
     phiD: eulerPhi(d),
-    fractions: map.get(d)!,
+    fractions: map.get(d) ?? [],
   }));
 
   const sumPhiD = buckets.reduce((acc, b) => acc + b.phiD, 0);

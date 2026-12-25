@@ -99,17 +99,19 @@ const STAGE_ORDER: LearningStageId[] = ['bridges', 'theory', 'examples', 'practi
  * immediately see the intended study order instead of a flat list.
  */
 export function groupChapterLearningPath(items: ProofSummary[]): LearningStageGroup[] {
-  const buckets = new Map<LearningStageId, ProofSummary[]>();
-  for (const id of STAGE_ORDER) {
-    buckets.set(id, []);
-  }
+  const buckets: Record<LearningStageId, ProofSummary[]> = {
+    bridges: [],
+    theory: [],
+    examples: [],
+    practice: [],
+    reference: [],
+  };
   for (const item of items) {
-    const stageId = classifyLearningStage(item.kind);
-    buckets.get(stageId)!.push(item);
+    buckets[classifyLearningStage(item.kind)].push(item);
   }
   const groups: LearningStageGroup[] = [];
   for (const id of STAGE_ORDER) {
-    const stageItems = buckets.get(id)!;
+    const stageItems = buckets[id];
     if (stageItems.length > 0) {
       groups.push({
         id,

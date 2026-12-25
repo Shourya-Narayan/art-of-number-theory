@@ -1,6 +1,6 @@
-# Codebase Architecture & AI Navigation Map
+# Codebase Architecture & Navigation Map
 
-This document is the authoritative map of **The Art of Number Theory** so contributors and AI assistants can jump straight to the right file without scanning the entire repository. For concise agent rules, invariants, and task recipes, see [`AGENTS.md`](./AGENTS.md) or [`CLAUDE.md`](./CLAUDE.md).
+This document is the authoritative map of **The Art of Number Theory** so contributors can jump straight to the right file without scanning the entire repository.
 
 ---
 
@@ -48,15 +48,12 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 ## 2. Directory Structure
 
 ```text
-├── AGENTS.md                         # Concise AI agent handbook (commands, invariants, task recipes)
-├── CLAUDE.md                         # Claude Code root entry point importing AGENTS.md & ARCHITECTURE.md
 ├── ARCHITECTURE.md                   # This feature-to-file index & system data flow
 ├── .env.example                      # Optional server, HMR & base-path environment variables
 ├── .editorconfig                     # Cross-platform UTF-8, LF & 2-space indent defaults
 ├── .gitattributes                    # Enforces LF line endings across Windows/Linux sandboxes
 ├── eslint.config.js                  # ESLint flat config linting firestore.rules security invariants
 ├── .github/
-│   ├── copilot-instructions.md       # GitHub Copilot repository instructions
 │   ├── PULL_REQUEST_TEMPLATE.md      # Verification checklist for PRs
 │   ├── ISSUE_TEMPLATE/               # Structured bug report & curriculum/proof request forms
 │   └── workflows/deploy.yml          # CI checks + GitHub Pages build & deployment
@@ -349,7 +346,9 @@ This section documents what is already optimized in the runtime/build pipeline a
 - **Build-time catalog compaction**: `scripts/compactCatalogModules.ts` packs `src/data/atlasEntries.ts`, `src/data/atlasSearch.ts`, and `src/data/pyqMeta.ts` into positional tuples at Vite build time.
 - **Lazy Firebase SDK split**: `vendor-firebase-firestore` (`505.69 kB` raw / `152.70 kB` gzip) and `vendor-firebase-core` (`135.19 kB` raw / `38.19 kB` gzip) stay completely out of the eager boot payload; `AuthContext.tsx` only imports Firebase Auth when a prior session hint exists or the user signs in, and Firestore loads only after sign-in.
 - **Compiled single-pass engines**: `src/engine/theoremLinks.ts` compiles all named theorem patterns into one combined regex + O(1) lookup table, `src/engine/proofGraph.ts` uses dense integer arrays with `Uint32Array` visit stamps, and `AtlasDrawer` / Chapter 12 search inputs wrap filtering in `useDeferredValue`.
-- **Lazy overlay & route splitting**: `AlgebraicWhiteboard`, `Chapter12CommandCenter`, `AtlasDrawer`, `NotesDrawer`, `StudyInsightsTab`, `SettingsModal`, `CommandPaletteModal`, `KeyboardShortcutsModal`, and `TheoremPreviewPopover` are code-split via `lazy()` / `createRetryableLazy()`.
+- **Per-section chapter chunks & deferred Atlas search**: `src/data/loadProof.ts` routes item loads to per-section dynamic chunks (`bridges`, `theory`, `examples`, `problems` / `problemsA`+`problemsB`) keyed by item `kind`, cutting worst-case single-proof data downloads from `224.01 kB` (`ch11`) down to `25-111 kB` (and `73.43 kB` raw / `21.82 kB` gz for initial `ch01_theory`), while `AtlasDrawer` defers the `174.87 kB` `atlasSearch` bundle until search focus, typing, or concept chip browse.
+- **Lazy overlay & route splitting with local recovery boundaries**: `AlgebraicWhiteboard`, `Chapter12CommandCenter`, `AtlasDrawer`, `NotesDrawer`, `StudyInsightsTab`, `SettingsModal`, `CommandPaletteModal`, `KeyboardShortcutsModal`, and `TheoremPreviewPopover` are code-split via `lazy()` / `createRetryableLazy()` and isolated inside local `ChunkBoundary` wrappers.
+- **Mobile & drag-safe GPU compositing**: `src/styles/islands.css` drops live `backdrop-filter: blur(...)` while dragging floating islands (`.island-dragging`), on compact phones (`<= 719px`), and when reduced motion is enabled.
 
 ### 4.2 Measured Production Bundle & Asset Snapshot
 
@@ -366,32 +365,20 @@ Measured from the production `vite build` output (`dist/`):
 | `vendor-katex-*.js` + `vendor-katex-*.css` | 285.6 kB | 85.0 kB | Lazy (Algebraic / Split / Ch.12 / Preview / LazyMath only) |
 | `vendor-firebase-firestore-*.js` | 505.69 kB | 152.70 kB | Lazy (signed-in users only) |
 | `vendor-firebase-core-*.js` | 135.19 kB | 38.19 kB | Lazy (session restore / sign-in only) |
-| Per-chapter data chunks (`ch01`..`ch11`) | 121.70-224.01 kB | 37.00-69.30 kB | Lazy per chapter (`ch11` largest at `224.01 kB` raw / `69.30 kB` gz) |
-| `atlasSearch-*.js` | 174.87 kB | 58.70 kB | Lazy (fetched when Atlas opens) |
+| Per-section chapter data chunks (`ch01`..`ch11`) | 8.0-111.28 kB | 3.0-31.15 kB | Lazy per section (`ch01_theory`: `73.43 kB` / `21.82 kB` gz; `ch11_theory`: `91.25 kB` / `28.37 kB` gz; `ch11_examples`: `26.57 kB`) |
+| `atlasSearch-*.js` | 174.87 kB | 58.70 kB | Lazy (fetched only on search focus, query input, or concept chips) |
 | `Chapter12CommandCenter-*.js` | 130.48 kB | 34.41 kB | Lazy (Ch.12 dashboard) |
 | `public/favicon.ico` (Workbox precache: `92.05 KiB`) | 5.28 kB | - | Multi-size 16/32/48px ICO (`public/favicon.svg` is `0.7 kB`) |
 | Offline pack `shared` manifest (66 files) | 2,219.4 kB | - | `.woff2`-only KaTeX fonts (`250.2 kB`), shell, Ch.1 launch & lazy readers |
 
 ### 4.3 Known Bottlenecks & Optimization Backlog
 
-#### Medium Priority
-
-1. **Monolithic Per-Chapter Data & Search Chunks**
-   - **Location**: `src/data/ch01.ts`..`ch11.ts`, `src/data/atlasSearch.ts`, `src/data/loadProof.ts`
-   - **Root cause**: Each chapter barrel combines `theory`, `examples`, and `problems` into a single dynamic chunk (`122-224 kB` raw; `ch11` = `224.01 kB` / `69.30 kB` gz), so opening one theorem downloads all ~50 items in that chapter. Similarly, opening `AtlasDrawer` fetches the entire `174.87 kB` (`58.70 kB` gz) `atlasSearch` corpus before full-text queries run.
-   - **Fix**: Route `loadChapterMap` to per-section chunks (`theory` vs `examples` vs `problems`) keyed by item `kind`, and consider splitting `atlasSearch` by chapter or loading it only when the user actually types into the Atlas search box.
-
 #### Low Priority / Hygiene
 
-2. **Synchronous Whole-Store `localStorage` Serialization on Event/Stroke Writes**
+1. **Synchronous Whole-Store `localStorage` Serialization on Event/Stroke Writes**
    - **Location**: `src/lib/localLearningStore.ts`, `src/lib/localStudyStore.ts`
    - **Root cause**: Appending a single learning event (envelope up to 1,500 events) or finishing a scribble stroke (up to 40 proofs x 80 strokes) synchronously calls `JSON.stringify` + `localStorage.setItem` on the main thread for the entire JSON blob.
    - **Fix**: Debounce/coalesce non-critical ink/time flushes with `requestIdleCallback` + `pagehide` flush, or migrate large ink/event logs to IndexedDB if payload sizes grow.
-
-3. **Simultaneous `backdrop-filter` Layers & Unused `dependencies` in `package.json`**
-   - **Location**: `src/styles/*.css`, `src/components/*.tsx`, `package.json`
-   - **Root cause**: Up to 20 CSS/component rules apply `backdrop-filter: blur(...)` across floating islands and overlays over an active 2D canvas, increasing mobile GPU compositing bandwidth during drag/split interactions. Separately, `package.json` lists `motion` and `@google/genai` under `dependencies` with zero imports across `src/` and `server/`, plus dev/test tooling (`firebase-tools`, `eslint`, `@firebase/rules-unit-testing`) under `dependencies` instead of `devDependencies` (tree-shaken out of client `dist/`, but slows `npm ci` and bloats `node_modules`).
-   - **Fix**: Restrict blur to active drawers/modals (or use opaque frosted surfaces on small mobile viewports / while dragging), and prune or move unused/dev packages in `package.json`.
 
 ---
 

@@ -1045,8 +1045,8 @@ function orderWeakPrerequisitesBottomUp(
       if (!prereq || prereq.key === id || !nodeById.has(prereq.key)) continue;
       if (seenPrereqsForNode.has(prereq.key)) continue;
       seenPrereqsForNode.add(prereq.key);
-      dependentsInScope.get(prereq.key)!.push(id);
-      inDegree.set(id, inDegree.get(id)! + 1);
+      dependentsInScope.get(prereq.key)?.push(id);
+      inDegree.set(id, (inDegree.get(id) ?? 0) + 1);
     }
   }
 

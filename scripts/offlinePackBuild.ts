@@ -21,10 +21,13 @@ export function createOfflinePackCatalog(bundle: Rolldown.OutputBundle): Offline
       .map((id) => id?.replaceAll('\\', '/') ?? '');
     let chapterRoot = false;
     for (const id of ids) {
-      const match = id.match(/\/src\/(data(?:\/aids|\/bridges)?|proofs)\/ch(0[1-9]|1[0-2])\.ts$/);
+      const match = id.match(
+        /\/src\/(data(?:\/aids|\/bridges)?|proofs)\/ch(0[1-9]|1[0-2])(?:_(theory|examples|problems(?:_part[AB])?))?\.ts$/
+      );
       if (!match) continue;
       chapterRoots[Number(match[2]) - 1].add(chunk.fileName);
-      found.add(match[1] + '/' + Number(match[2]));
+      const groupKey = match[3] ? `${match[1]}:${match[3]}` : match[1];
+      found.add(groupKey + '/' + Number(match[2]));
       chapterRoot = true;
     }
     // Include lazily loaded UI, graph, search and reader entry points. Firebase
@@ -55,7 +58,27 @@ export function createOfflinePackCatalog(bundle: Rolldown.OutputBundle): Offline
   const chapters: Record<number, string[]> = {};
   for (const [idx, roots] of chapterRoots.entries()) {
     const ch = idx + 1;
-    const groups = ch === 12 ? ['data', 'proofs'] : ['data', 'proofs', 'data/aids', 'data/bridges'];
+    const groups =
+      ch === 12
+        ? ['data', 'proofs']
+        : ch === 11
+          ? [
+              'data:theory',
+              'data:examples',
+              'data:problems_partA',
+              'data:problems_partB',
+              'proofs',
+              'data/aids',
+              'data/bridges',
+            ]
+          : [
+              'data:theory',
+              'data:examples',
+              'data:problems',
+              'proofs',
+              'data/aids',
+              'data/bridges',
+            ];
     for (const group of groups) {
       if (!found.has(group + '/' + ch)) throw new Error(`Missing offline root for ${group}, Ch. ${ch}`);
     }

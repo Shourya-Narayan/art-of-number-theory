@@ -197,18 +197,19 @@ export const SprintPlannerTab = memo(function SprintPlannerTab({
                         {lbl}
                       </span>
                     ))}
-                    {entry.weakPrereqItem && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onJumpTo(entry.weakPrereqItem!.chapter, entry.weakPrereqItem!.id)
-                        }
-                        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--red-soft)] text-[var(--red)] cursor-pointer"
-                      >
-                        <ShieldAlert size={10} />
-                        <span>Fix {entry.weakPrereqItem.badge} first</span>
-                      </button>
-                    )}
+                    {entry.weakPrereqItem && (() => {
+                      const weakPrereq = entry.weakPrereqItem;
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => onJumpTo(weakPrereq.chapter, weakPrereq.id)}
+                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--red-soft)] text-[var(--red)] cursor-pointer"
+                        >
+                          <ShieldAlert size={10} />
+                          <span>Fix {weakPrereq.badge} first</span>
+                        </button>
+                      );
+                    })()}
                   </div>
                 </div>
               );

@@ -92,15 +92,19 @@ export interface AuthoritativeProgressSnapshot {
   data: () => Record<string, unknown>;
 }
 
-export interface AuthoritativeProgressPage {
+export interface AuthoritativeProgressPage<
+  TDoc extends AuthoritativeProgressSnapshot = AuthoritativeProgressSnapshot,
+> {
   metadata?: SnapshotAuthorityMetadata;
-  docs: AuthoritativeProgressSnapshot[];
+  docs: readonly TDoc[];
   size: number;
 }
 
-export interface ReadAllProgressOptions {
+export interface ReadAllProgressOptions<
+  TDoc extends AuthoritativeProgressSnapshot = AuthoritativeProgressSnapshot,
+> {
   pageSize?: number;
-  fetchPage?: (cursor: AuthoritativeProgressSnapshot | undefined, pageSize: number) => Promise<AuthoritativeProgressPage>;
+  fetchPage?: (cursor: TDoc | undefined, pageSize: number) => Promise<AuthoritativeProgressPage<TDoc>>;
 }
 
 function assertAuthoritativeSnapshot(
@@ -130,6 +134,8 @@ function readMillis(value: unknown): number {
   return ms;
 }
 
+const VALID_PROGRESS_STATUSES = new Set<ProgressStatus>(['in_progress', 'mastered', 'bookmarked']);
+
 function readProgress(snap: AuthoritativeProgressSnapshot, expectedUid?: string): ProofProgressDoc {
   assertAuthoritativeSnapshot(snap.metadata, 'progress document');
   const data = snap.data();
@@ -142,18 +148,33 @@ function readProgress(snap: AuthoritativeProgressSnapshot, expectedUid?: string)
   if (expectedUid && data.ownerId !== expectedUid) {
     throw new Error('Rejected Firestore progress snapshot for a different owner.');
   }
+  if (
+    typeof data.chapter !== 'number' ||
+    !Number.isInteger(data.chapter) ||
+    data.chapter < 1 ||
+    data.chapter > 12 ||
+    typeof data.itemId !== 'string' ||
+    typeof data.badge !== 'string' ||
+    typeof data.title !== 'string' ||
+    typeof data.status !== 'string' ||
+    !VALID_PROGRESS_STATUSES.has(data.status as ProgressStatus) ||
+    typeof data.bookmarked !== 'boolean' ||
+    typeof data.note !== 'string'
+  ) {
+    throw new Error('Invalid Firestore progress document fields.');
+  }
   const createdAtMs = readMillis(data.createdAt);
   const updatedAtMs = readMillis(data.updatedAt);
   return {
     itemKey: snap.id,
     ownerId: data.ownerId,
-    chapter: data.chapter as number,
-    itemId: data.itemId as string,
-    badge: data.badge as string,
-    title: data.title as string,
-    status: data.status as ProofProgressDoc['status'],
-    bookmarked: data.bookmarked as boolean,
-    note: data.note as string,
+    chapter: data.chapter,
+    itemId: data.itemId,
+    badge: data.badge,
+    title: data.title,
+    status: data.status as ProgressStatus,
+    bookmarked: data.bookmarked,
+    note: data.note,
     createdAtMs,
     updatedAtMs,
   };
@@ -161,29 +182,14 @@ function readProgress(snap: AuthoritativeProgressSnapshot, expectedUid?: string)
 
 const PAGE_SIZE = 100;
 
-export async function readAllProgress(
-  db: Firestore,
+async function paginateProgress<TDoc extends AuthoritativeProgressSnapshot>(
   uid: string,
-  options?: ReadAllProgressOptions
+  pageSize: number,
+  fetchPage: (cursor: TDoc | undefined, limitCount: number) => Promise<AuthoritativeProgressPage<TDoc>>
 ): Promise<Record<string, ProofProgressDoc>> {
-  const pageSize = options?.pageSize && options.pageSize > 0 ? Math.trunc(options.pageSize) : PAGE_SIZE;
-  const fetchPage =
-    options?.fetchPage ??
-    (async (cursor: AuthoritativeProgressSnapshot | undefined, limitCount: number) => {
-      const base = query(
-        collection(db, 'users', uid, 'progress'),
-        where('ownerId', '==', uid),
-        orderBy(documentId()),
-        limit(limitCount)
-      );
-      return getDocsFromServer(
-        cursor ? query(base, startAfter(cursor as unknown as QueryDocumentSnapshot)) : base
-      );
-    });
-
   const progress: Record<string, ProofProgressDoc> = Object.create(null);
   const seenCursorIds = new Set<string>();
-  let cursor: AuthoritativeProgressSnapshot | undefined;
+  let cursor: TDoc | undefined;
   do {
     const page = await fetchPage(cursor, pageSize);
     assertAuthoritativeSnapshot(page.metadata, 'progress query');
@@ -202,6 +208,28 @@ export async function readAllProgress(
     cursor = nextCursor;
   } while (cursor);
   return progress;
+}
+
+export async function readAllProgress<
+  TDoc extends AuthoritativeProgressSnapshot = AuthoritativeProgressSnapshot,
+>(
+  db: Firestore,
+  uid: string,
+  options?: ReadAllProgressOptions<TDoc>
+): Promise<Record<string, ProofProgressDoc>> {
+  const pageSize = options?.pageSize && options.pageSize > 0 ? Math.trunc(options.pageSize) : PAGE_SIZE;
+  if (options?.fetchPage) {
+    return paginateProgress(uid, pageSize, options.fetchPage);
+  }
+  return paginateProgress<QueryDocumentSnapshot>(uid, pageSize, async (cursor, limitCount) => {
+    const base = query(
+      collection(db, 'users', uid, 'progress'),
+      where('ownerId', '==', uid),
+      orderBy(documentId()),
+      limit(limitCount)
+    );
+    return getDocsFromServer(cursor ? query(base, startAfter(cursor)) : base);
+  });
 }
 
 export async function writeProgress(

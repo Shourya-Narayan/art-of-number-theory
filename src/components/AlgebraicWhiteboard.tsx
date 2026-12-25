@@ -1387,7 +1387,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
             >
               Main Solution ({item.steps.length} steps)
             </button>
-            {item.altSolutions!.map((alt, i) => (
+            {(item.altSolutions ?? []).map((alt, i) => (
               <button
                 key={alt.title}
                 type="button"
@@ -1676,9 +1676,10 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
             <div className="space-y-2" role="group" aria-label="Understanding check choices">
               {item.quickCheck.options.map((optionText, optIdx) => {
+                const answerIndex = item.quickCheck?.answerIndex ?? -1;
                 const isSelected = selectedCheckOption === optIdx;
                 const isAnswered = selectedCheckOption !== null;
-                const isCorrectOption = optIdx === item.quickCheck!.answerIndex;
+                const isCorrectOption = optIdx === answerIndex;
                 const letter = String.fromCharCode(65 + optIdx);
 
                 let optionClass =
@@ -1703,7 +1704,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                     aria-pressed={isSelected}
                     onClick={() => {
                       setSelectedCheckOption(optIdx);
-                      onRecordQuickCheck?.(optIdx, optIdx === item.quickCheck!.answerIndex);
+                      onRecordQuickCheck?.(optIdx, optIdx === answerIndex);
                     }}
                     className={`w-full text-left px-3 py-2.5 rounded-xl border transition cursor-pointer flex items-start justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] ${optionClass}`}
                   >

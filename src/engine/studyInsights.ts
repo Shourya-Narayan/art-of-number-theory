@@ -254,7 +254,7 @@ function mapItemsToTechniques(
         if (hay.includes(kw)) kwHits++;
       }
       if (isStarter || (inChapter && kwHits >= 1) || kwHits >= 2) {
-        byConcept.get(entry.concept.id)!.push(item);
+        byConcept.get(entry.concept.id)?.push(item);
         matchedAny = true;
       }
     }
@@ -263,7 +263,7 @@ function mapItemsToTechniques(
     if (!matchedAny) {
       const fallback = normalizedKeywords.find((entry) => entry.chapters.has(item.chapter));
       if (fallback) {
-        byConcept.get(fallback.concept.id)!.push(item);
+        byConcept.get(fallback.concept.id)?.push(item);
       }
     }
   }
@@ -274,7 +274,7 @@ function mapItemsToTechniques(
 
 /**
  * Computes a learner-isolated analytics snapshot covering study streaks, 14-day activity
- * heatmap, 19-technique mastery readiness, and an auto-curated Mistake Notebook.
+ * heatmap, 23-technique mastery readiness, and an auto-curated Mistake Notebook.
  */
 export function buildStudyInsights({
   items,

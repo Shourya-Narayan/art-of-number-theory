@@ -24,35 +24,31 @@
     "test:reliability": "tsx --test tests/learnerIsolation.test.ts tests/inkIsolation.test.ts tests/offlinePack.test.ts tests/historySync.test.ts tests/offlineStatus.test.ts src/lib/offlineChapters.test.ts src/lib/localStudyStore.test.ts src/hooks/useLearningHistory.test.ts src/lib/localLearningStore.test.ts src/lib/chunkRecovery.test.ts tests/progressSync.test.ts tests/readerRecovery.test.ts tests/authRecovery.test.ts tests/privatePreferences.test.ts tests/studyTime.test.ts src/engine/activeProofSession.test.ts src/engine/learningHistory.test.ts src/engine/mastery.test.ts firestore.rules.test.ts tests/guidedNavigation.test.ts tests/canvasInteraction.test.ts src/hooks/useGuidedSession.test.ts src/engine/revisionPlanner.test.ts src/engine/learningSession.test.ts src/engine/mockExam.test.ts src/engine/studyInsights.test.ts"
   },
   "dependencies": {
-    "@firebase/eslint-plugin-security-rules": "^0.0.2",
-    "@firebase/rules-unit-testing": "^6.0.0",
-    "@google/genai": "^3.8.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/katex": "^0.16.8",
-    "@vitejs/plugin-react": "^6.1.1",
     "dotenv": "^17.2.3",
-    "eslint": "^10.16.0",
     "express": "^4.21.2",
     "firebase": "^13.4.0",
-    "firebase-admin": "^14.6.0",
-    "firebase-tools": "^15.38.1",
     "katex": "^0.19.1",
     "lucide-react": "^0.546.0",
-    "motion": "^12.23.24",
     "react": "^19.0.1",
-    "react-dom": "^19.0.1",
-    "vite": "^8.3.0"
+    "react-dom": "^19.0.1"
   },
   "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.3",
     "@types/express": "^4.17.21",
+    "@types/katex": "^0.16.8",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "autoprefixer": "^10.4.21",
+    "@vitejs/plugin-react": "^6.1.1",
     "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "firebase-tools": "^15.38.1",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
+    "vite": "^8.3.0",
     "vite-plugin-pwa": "^2.0.0"
   }
 }

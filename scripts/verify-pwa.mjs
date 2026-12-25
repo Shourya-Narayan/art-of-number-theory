@@ -137,8 +137,8 @@ async function readPack(file) {
 }
 for (let ch = 1; ch <= 12; ch++) {
   const files = [...catalog.shared, ...catalog.chapters[ch]];
-  const prefix = 'assets/ch' + String(ch).padStart(2, '0') + '-';
-  const roots = assets.filter((file) => ('assets/' + file).startsWith(prefix));
+  const chPattern = new RegExp(`^ch${String(ch).padStart(2, '0')}[-_]`);
+  const roots = assets.filter((file) => chPattern.test(file));
   assert.ok(roots.length > 0);
   for (const root of roots) assert.ok(files.includes('assets/' + root), 'Missing chapter file ' + root);
   cached.clear();

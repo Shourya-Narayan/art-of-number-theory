@@ -259,8 +259,10 @@ function dispatchOfflineChaptersChanged(manifest: OfflineChapterManifest): void 
           })
         : typeof Event === 'function'
           ? new Event(OFFLINE_CHAPTERS_CHANGED)
-          : ({ type: OFFLINE_CHAPTERS_CHANGED } as unknown as Event);
-    window.dispatchEvent(event);
+          : null;
+    if (event) {
+      window.dispatchEvent(event);
+    }
   } catch {
     // Ignore restricted/partial window environments
   }

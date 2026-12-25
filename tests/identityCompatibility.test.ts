@@ -12,9 +12,14 @@ import {
   type CompatibilityFixture,
 } from '../scripts/curriculumAudit.ts';
 import { validateCurriculumSchema } from '../scripts/curriculumValidation.ts';
-import { resolveProofItem } from '../src/data/catalogIndex.ts';
+import { ALL_PROOF_ITEMS, ITEMS_BY_CHAPTER, resolveProofItem } from '../src/data/catalogIndex.ts';
 import { getContentId } from '../src/data/contentIdentity.ts';
-import { preloadInitialProof } from '../src/data/loadProof.ts';
+import {
+  loadChapterBundleModules,
+  loadProof,
+  preloadInitialProof,
+  resolveProofSections,
+} from '../src/data/loadProof.ts';
 import { CURRICULUM_SCHEMA_VERSION, type ProofSummary } from '../src/data/types.ts';
 import { formatHash, parseHash } from '../src/engine/math/routing.ts';
 import { getProofNeighborhood, getProofNodeKey } from '../src/engine/proofGraph.ts';
@@ -805,4 +810,26 @@ test('negative audit: ambiguous targets, alias collisions, self/duplicate relati
     report.issues.forwardRequiresViolations.includes('1/thm-1.10 requires 2/thm-2.7'),
     'Expected forward-chapter requires violation on 1/thm-1.10'
   );
+});
+
+test('per-section loader resolves all 550 catalog items and offline chapter bundles cleanly', async () => {
+  for (const summary of ALL_PROOF_ITEMS) {
+    const sections = resolveProofSections(summary);
+    assert.ok(sections.length >= 1, `Expected at least one section for ${getContentId(summary)}`);
+    const loaded = await loadProof(summary);
+    assert.equal(getContentId(loaded.item), getContentId(summary));
+    if (summary.mode === 'live') {
+      assert.equal(loaded.renderer?.id, summary.liveModuleId);
+    } else {
+      assert.equal(loaded.renderer, null);
+    }
+  }
+  for (let ch = 1; ch <= 12; ch++) {
+    const expectedItems = ITEMS_BY_CHAPTER[ch] ?? [];
+    const expectedLive = expectedItems.filter((item) => item.mode === 'live').length;
+    const bundle = await loadChapterBundleModules(ch);
+    assert.equal(bundle.chapter, ch);
+    assert.equal(bundle.itemCount, expectedItems.length, `Chapter ${ch} itemCount mismatch`);
+    assert.equal(bundle.liveCount, expectedLive, `Chapter ${ch} liveCount mismatch`);
+  }
 });

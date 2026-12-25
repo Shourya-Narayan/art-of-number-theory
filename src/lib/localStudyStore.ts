@@ -1143,9 +1143,9 @@ function shouldUploadLocalEntry(
     return false;
   }
   const cloudUnchangedSinceConfirm =
-    Boolean(prevConfirmed) &&
-    prevConfirmed!.updatedAtMs === cloudDoc.updatedAtMs &&
-    sameSemanticProgress(prevConfirmed!, cloudDoc);
+    prevConfirmed !== undefined &&
+    prevConfirmed.updatedAtMs === cloudDoc.updatedAtMs &&
+    sameSemanticProgress(prevConfirmed, cloudDoc);
   return localDoc.updatedAtMs > cloudDoc.updatedAtMs || (isPending && cloudUnchangedSinceConfirm);
 }
 

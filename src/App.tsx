@@ -1,5 +1,6 @@
 import { AlertTriangle, X } from 'lucide-react';
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChunkBoundary, ChunkFallbackNotice, createRetryableLazy } from './components/ChunkBoundary';
 import { LiveModeToggle } from './components/LiveModeToggle';
 import { LoadingSkeleton } from './components/LoadingSkeleton';
 import { SliderIsland } from './components/SliderIsland';
@@ -59,10 +60,10 @@ import {
 } from './lib/initialProofRecovery';
 import type { ThemeMode, ToolMode } from './types/proof';
 
-const AlgebraicWhiteboard = lazy(() =>
+const AlgebraicWhiteboard = createRetryableLazy(() =>
   import('./components/AlgebraicWhiteboard').then((m) => ({ default: m.AlgebraicWhiteboard }))
 );
-const Chapter12CommandCenter = lazy(() =>
+const Chapter12CommandCenter = createRetryableLazy(() =>
   import('./components/Chapter12CommandCenter').then((m) => ({
     default: m.Chapter12CommandCenter,
   }))
@@ -325,6 +326,7 @@ function WhiteboardApp({
   );
 
   const cancelGuidedMoveRef = useRef<() => void>(() => {});
+  const handleManualNavigationBridge = useCallback(() => cancelGuidedMoveRef.current(), []);
   const nav = useProofNavigation({
     initial,
     orderedItems: orderedCatalogItems,
@@ -336,7 +338,7 @@ function WhiteboardApp({
     onStopPlayback: handleStopPlaybackBridge,
     onCloseDrawer: closeDrawer,
     onProofCommitted: handleProofCommitted,
-    onManualNavigation: () => cancelGuidedMoveRef.current(),
+    onManualNavigation: handleManualNavigationBridge,
   });
 
   const playback = usePlaybackController({
@@ -583,15 +585,13 @@ function WhiteboardApp({
       metrics: guidedSession.completedSummary.metrics,
       onRestart: handleRestartGuidedSession,
       onDismiss: guidedSession.dismissCompletedSummary,
-      onNavigateItem: (target: ProofSummary) => {
-        void nav.switchToItem(target, 0);
-      },
+      onNavigateItem: handleNavigateDirectItem,
     };
   }, [
     guidedSession.completedSummary,
     handleRestartGuidedSession,
     guidedSession.dismissCompletedSummary,
-    nav.switchToItem,
+    handleNavigateDirectItem,
   ]);
 
   const dockGuidedSession: StoryDockGuidedSession | null = useMemo(() => {
@@ -886,67 +886,104 @@ function WhiteboardApp({
 
         {/* Interactive Algebraic Proof Whiteboard */}
         {nav.showAlgebraicPane && (
-          <Suspense fallback={<LoadingSkeleton variant="pane" />}>
-            <AlgebraicWhiteboard
-              key={learnerKey}
-              item={nav.activeItem}
-              steps={playback.activeAlgebraicSteps}
-              activeStepIdx={playback.clampedStepIdx}
-              altSolIdx={nav.altSolIdx}
-              practiceMode={playback.practiceMode}
-              keyIdeaVisible={playback.keyIdeaVisible}
-              solutionRevealed={playback.solutionRevealed}
-              revealAllSteps={playback.revealAllSteps}
-              hoverTagStore={hoverTagStore}
-              splitMode={nav.isSplitMode}
-              splitWidthRatio={splitRatio}
-              notesOpen={notesOpen}
-              hasModeToggle={nav.isLiveItem && !drawerOpen}
-              studyOrderMode={personalization.studyOrderMode}
-              onSelectStep={playback.jumpToStep}
-              onSelectAltSol={handleSelectAltSol}
-              onTogglePracticeMode={playback.handleTogglePractice}
-              onShowKeyIdea={handleShowKeyIdea}
-              onStartStepping={playback.handleStartStepping}
-              onRevealAll={playback.handleRevealAll}
-              onNavigateRef={handleNavigateDirectItem}
-              itemLearningSummary={learningHistory.summaries[getContentId(nav.activeItem)] ?? null}
-              learningSummaries={learningHistory.summaries}
-              progressMap={progressMap}
-              hasAttemptFinalized={activeSession.hasAttemptFinalized}
-              loggedAttemptOutcome={activeSession.loggedAttemptOutcome}
-              onRecordQuickCheck={activeSession.notifyQuickCheckAnswer}
-              onRecordPracticeAttempt={activeSession.notifyPracticeAttempt}
-              onRecordConfidence={activeSession.notifyConfidenceRating}
-              onSolvedIndependently={handleSolvedIndependently}
-              sessionView={sessionView}
-              guidedSessionBar={whiteboardGuidedSessionBar}
-              completedSessionSummary={whiteboardCompletedSessionSummary}
-            />
-          </Suspense>
+          <ChunkBoundary
+            onReset={AlgebraicWhiteboard.reset}
+            fallback={({ error, isChunkError, isOffline, retry }) => (
+              <div
+                className="algebraic-viewport flex items-center justify-center p-6"
+                style={nav.isSplitMode ? { left: `${Math.round(splitRatio * 1000) / 10}%` } : undefined}
+              >
+                <div className="sketch-card max-w-[440px] w-full p-5">
+                  <ChunkFallbackNotice
+                    feature="Algebraic proof reader"
+                    error={error}
+                    isChunkError={isChunkError}
+                    isOffline={isOffline}
+                    onRetry={retry}
+                  />
+                </div>
+              </div>
+            )}
+          >
+            <Suspense fallback={<LoadingSkeleton variant="pane" />}>
+              <AlgebraicWhiteboard
+                key={learnerKey}
+                item={nav.activeItem}
+                steps={playback.activeAlgebraicSteps}
+                activeStepIdx={playback.clampedStepIdx}
+                altSolIdx={nav.altSolIdx}
+                practiceMode={playback.practiceMode}
+                keyIdeaVisible={playback.keyIdeaVisible}
+                solutionRevealed={playback.solutionRevealed}
+                revealAllSteps={playback.revealAllSteps}
+                hoverTagStore={hoverTagStore}
+                splitMode={nav.isSplitMode}
+                splitWidthRatio={splitRatio}
+                notesOpen={notesOpen}
+                hasModeToggle={nav.isLiveItem && !drawerOpen}
+                studyOrderMode={personalization.studyOrderMode}
+                onSelectStep={playback.jumpToStep}
+                onSelectAltSol={handleSelectAltSol}
+                onTogglePracticeMode={playback.handleTogglePractice}
+                onShowKeyIdea={handleShowKeyIdea}
+                onStartStepping={playback.handleStartStepping}
+                onRevealAll={playback.handleRevealAll}
+                onNavigateRef={handleNavigateDirectItem}
+                itemLearningSummary={learningHistory.summaries[getContentId(nav.activeItem)] ?? null}
+                learningSummaries={learningHistory.summaries}
+                progressMap={progressMap}
+                hasAttemptFinalized={activeSession.hasAttemptFinalized}
+                loggedAttemptOutcome={activeSession.loggedAttemptOutcome}
+                onRecordQuickCheck={activeSession.notifyQuickCheckAnswer}
+                onRecordPracticeAttempt={activeSession.notifyPracticeAttempt}
+                onRecordConfidence={activeSession.notifyConfidenceRating}
+                onSolvedIndependently={handleSolvedIndependently}
+                sessionView={sessionView}
+                guidedSessionBar={whiteboardGuidedSessionBar}
+                completedSessionSummary={whiteboardCompletedSessionSummary}
+              />
+            </Suspense>
+          </ChunkBoundary>
         )}
 
         {/* Chapter 12 Exam Command Center */}
         {nav.isCommandCenter && (
-          <Suspense fallback={<LoadingSkeleton variant="pane" />}>
-            <Chapter12CommandCenter
-              key={`${learnerKey}:${nav.activeItem.chapter}-${nav.activeItem.id}`}
-              initialTab={getCommandCenterInitialTab(nav.activeItem)}
-              initialPyqFilter={
-                nav.activeItem.id === 'cmi-pyq-index'
-                  ? 'CMI'
-                  : nav.activeItem.id === 'isi-pyq-index'
-                    ? 'ISI'
-                    : 'All'
-              }
-              splitMode={nav.isSplitMode}
-              learningSummaries={learningHistory.summaries}
-              progressMap={progressMap}
-              onStartCustomSession={guidedSession.startCustomSession}
-              onRecordExamEvents={handleRecordExamEvents}
-              onNavigateItem={handleNavigateDirectItem}
-            />
-          </Suspense>
+          <ChunkBoundary
+            onReset={Chapter12CommandCenter.reset}
+            fallback={({ error, isChunkError, isOffline, retry }) => (
+              <div className="algebraic-viewport flex items-center justify-center p-6">
+                <div className="sketch-card max-w-[440px] w-full p-5">
+                  <ChunkFallbackNotice
+                    feature="Chapter 12 Command Center"
+                    error={error}
+                    isChunkError={isChunkError}
+                    isOffline={isOffline}
+                    onRetry={retry}
+                  />
+                </div>
+              </div>
+            )}
+          >
+            <Suspense fallback={<LoadingSkeleton variant="pane" />}>
+              <Chapter12CommandCenter
+                key={`${learnerKey}:${nav.activeItem.chapter}-${nav.activeItem.id}`}
+                initialTab={getCommandCenterInitialTab(nav.activeItem)}
+                initialPyqFilter={
+                  nav.activeItem.id === 'cmi-pyq-index'
+                    ? 'CMI'
+                    : nav.activeItem.id === 'isi-pyq-index'
+                      ? 'ISI'
+                      : 'All'
+                }
+                splitMode={nav.isSplitMode}
+                learningSummaries={learningHistory.summaries}
+                progressMap={progressMap}
+                onStartCustomSession={guidedSession.startCustomSession}
+                onRecordExamEvents={handleRecordExamEvents}
+                onNavigateItem={handleNavigateDirectItem}
+              />
+            </Suspense>
+          </ChunkBoundary>
         )}
 
         {/* Top Floating Chrome */}

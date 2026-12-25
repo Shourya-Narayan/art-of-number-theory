@@ -1,6 +1,7 @@
 import { AlertTriangle, X } from 'lucide-react';
 import {
   Component,
+  createElement,
   lazy,
   type ComponentProps,
   type ComponentType,
@@ -10,6 +11,7 @@ import {
 } from 'react';
 import { isChunkLoadError } from '../lib/chunkRecovery';
 
+// Matches @types/react's own `React.lazy<T extends ComponentType<any>>` constraint.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export interface RetryableLazyComponent<T extends ComponentType<any>> {
   (props: ComponentProps<T>): ReactNode;
@@ -27,8 +29,7 @@ export function createRetryableLazy<T extends ComponentType<any>>(
   let LazyImpl: LazyExoticComponent<T> = lazy(loader);
 
   function RetryableLazy(props: ComponentProps<T>) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    return <LazyImpl {...(props as any)} />;
+    return createElement(LazyImpl as ComponentType<ComponentProps<T>>, props);
   }
 
   RetryableLazy.reset = () => {

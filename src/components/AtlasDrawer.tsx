@@ -177,14 +177,17 @@ export const AtlasDrawer = memo(function AtlasDrawer({
   );
   const [selectedConceptId, setSelectedConceptId] = useState<string | null>(null);
   const [showConceptsBar, setShowConceptsBar] = useState(false);
+  const [searchRequested, setSearchRequested] = useState(false);
   const offline = useOfflineChapters({ enabled: open });
   const deferredQuery = useDeferredValue(searchQuery);
   const isGlobalSearch = deferredQuery.trim().length > 0 || selectedConceptId !== null;
+  const shouldLoadSearchBundle =
+    open && (isGlobalSearch || showConceptsBar || searchRequested || focusOnMount);
 
   useEffect(() => {
-    if (!open) return;
+    if (!shouldLoadSearchBundle) return;
     let cancelled = false;
-    // Titles and exact links work without the optional full-text index.
+    // Defer the 175 kB search corpus until the reader focuses search, types, or opens concept chips.
     const refresh = () => {
       void loadAtlasSearchBundle().then((bundle) => {
         if (!cancelled) setSearchBundle(bundle);
@@ -196,7 +199,7 @@ export const AtlasDrawer = memo(function AtlasDrawer({
       cancelled = true;
       window.removeEventListener('online', refresh);
     };
-  }, [open]);
+  }, [shouldLoadSearchBundle]);
 
   const activeMeta = useMemo(
     () => CHAPTER_METAS.find((c) => c.number === activeChapterTab) || CHAPTER_METAS[0],
@@ -468,9 +471,7 @@ export const AtlasDrawer = memo(function AtlasDrawer({
             type="text"
             value={searchQuery}
             onFocus={() => {
-              if (!cachedAtlasBundle) {
-                void loadAtlasSearchBundle().then(setSearchBundle).catch(() => {});
-              }
+              setSearchRequested(true);
             }}
             onChange={(e) => onChangeSearch(e.target.value)}
             placeholder="Search proofs, concepts, or symbols (e.g. LTE, CRT, Vieta, Bézout, φ)…"

@@ -135,24 +135,27 @@ export function usePersonalization({
       setSkipPersistTarget(null);
       activePendingThemeRestore = null;
     } else {
-      const persisted = preIncognitoSnapshot ? null : loadPersonalizationSettings();
-      const restored: PersonalizationSnapshot = preIncognitoSnapshot
-        ? {
-            sourcePersonalization: preIncognitoSnapshot.sourcePersonalization,
-            personalization: clonePersonalization(preIncognitoSnapshot.personalization),
-            theme: preIncognitoSnapshot.theme,
-            speed: preIncognitoSnapshot.speed,
-            showGrid: preIncognitoSnapshot.showGrid,
-            inkColor: preIncognitoSnapshot.inkColor,
-          }
-        : {
-            sourcePersonalization: null,
-            personalization: persisted!,
-            theme: getSurfaceTheme(persisted!.surfaceTheme).polarity,
-            speed: persisted!.defaultSpeed,
-            showGrid: persisted!.gridPattern !== 'none',
-            inkColor: persisted!.defaultInk,
-          };
+      let restored: PersonalizationSnapshot;
+      if (preIncognitoSnapshot) {
+        restored = {
+          sourcePersonalization: preIncognitoSnapshot.sourcePersonalization,
+          personalization: clonePersonalization(preIncognitoSnapshot.personalization),
+          theme: preIncognitoSnapshot.theme,
+          speed: preIncognitoSnapshot.speed,
+          showGrid: preIncognitoSnapshot.showGrid,
+          inkColor: preIncognitoSnapshot.inkColor,
+        };
+      } else {
+        const persisted = loadPersonalizationSettings();
+        restored = {
+          sourcePersonalization: null,
+          personalization: persisted,
+          theme: getSurfaceTheme(persisted.surfaceTheme).polarity,
+          speed: persisted.defaultSpeed,
+          showGrid: persisted.gridPattern !== 'none',
+          inkColor: persisted.defaultInk,
+        };
+      }
 
       const alreadyPersisted =
         restored.sourcePersonalization === null ||

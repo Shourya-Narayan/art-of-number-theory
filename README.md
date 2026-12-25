@@ -9,7 +9,7 @@
 ![Canvas](https://img.shields.io/badge/HTML5-Canvas-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-Firestore%20%2B%20Auth-DD2C00?style=flat-square&logo=firebase&logoColor=white)
 
-> **For contributors & AI agents:** Start with [`AGENTS.md`](./AGENTS.md) (or [`CLAUDE.md`](./CLAUDE.md)) for fast inspection (`npm run ai:inspect`), hard invariants, and task recipes, and [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the complete feature-to-file index, storage map, and performance bottleneck audit.
+> **For contributors:** See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the complete feature-to-file index, storage map, fast inspection (`npm run ai:inspect`), and performance bottleneck audit.
 
 ---
 

@@ -40,9 +40,6 @@ function runHygieneCheck() {
     path.join(ROOT, 'index.html'),
     path.join(ROOT, 'README.md'),
     path.join(ROOT, 'ARCHITECTURE.md'),
-    path.join(ROOT, 'AGENTS.md'),
-    path.join(ROOT, 'CLAUDE.md'),
-    path.join(ROOT, '.github/copilot-instructions.md'),
     path.join(ROOT, '.github/PULL_REQUEST_TEMPLATE.md'),
   ].filter((f) => fs.existsSync(f));
 
@@ -52,11 +49,8 @@ function runHygieneCheck() {
     const lines = fs.readFileSync(file, 'utf8').split('\n');
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
-      // Allow explicit prohibition regex/assertion lines in tests, AGENTS.md, and this script
+      // Allow explicit prohibition regex/assertion lines in tests and this script
       if (rel.endsWith('.test.ts') && (line.includes('em-dash') || line.includes('buzzRe'))) {
-        continue;
-      }
-      if (rel === 'AGENTS.md' && line.includes('banned')) {
         continue;
       }
       if (rel === 'scripts/check-repo.mjs' && (line.includes('BANNED_BUZZWORDS') || line.includes('effortlessly|effortless'))) {
@@ -80,8 +74,6 @@ function runHygieneCheck() {
 }
 
 const ROOT_FILES = new Set([
-  'AGENTS.md',
-  'CLAUDE.md',
   'ARCHITECTURE.md',
   'README.md',
   'package.json',
@@ -168,11 +160,8 @@ function runDocAndConfigCheck() {
 
   // 2. Validate backtick-quoted repo paths in documentation files exist on disk
   const docFiles = [
-    'AGENTS.md',
-    'CLAUDE.md',
     'ARCHITECTURE.md',
     'README.md',
-    '.github/copilot-instructions.md',
   ];
   for (const relDoc of docFiles) {
     const fullDoc = path.join(ROOT, relDoc);

@@ -1,6 +1,7 @@
-import { memo, Suspense, type RefObject } from 'react';
+import { memo, Suspense, useCallback, type RefObject } from 'react';
 import type { ContentId } from '../data/contentIdentity';
 import type { AtlasFilterTag, ProofItemData, ProofSummary } from '../data/types';
+import type { StudyOrderMode } from '../engine/studyArcs';
 import type {
   ConfidenceLevel,
   ItemLearningSummary,
@@ -196,6 +197,10 @@ export const WorkspaceOverlays = memo(function WorkspaceOverlays({
   const isGuestSession = !onSyncNow;
   const indicatorPendingSyncCount = isGuestSession ? 0 : pendingSyncCount;
   const indicatorPendingProgressCount = isGuestSession ? 0 : pendingProgressSyncCount;
+  const handleChangeStudyOrderMode = useCallback(
+    (studyOrderMode: StudyOrderMode) => onUpdateSettings({ studyOrderMode }),
+    [onUpdateSettings]
+  );
   const hasInitialHistorySync =
     !onSyncNow || !learningHistoryStats ? true : learningHistoryStats.lastSyncedAtMs !== null;
   return (
@@ -278,7 +283,7 @@ export const WorkspaceOverlays = memo(function WorkspaceOverlays({
               learningSummaries={learningSummaries}
               progressMap={progressMap}
               studyOrderMode={personalization.studyOrderMode}
-              onChangeStudyOrderMode={(studyOrderMode) => onUpdateSettings({ studyOrderMode })}
+              onChangeStudyOrderMode={handleChangeStudyOrderMode}
               activeSessionActive={guidedSessionActive}
               onStartGuidedSession={onStartGuidedSession}
               onClose={onCloseDrawer}

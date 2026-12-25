@@ -459,10 +459,12 @@ function applyEventsToRollups(
 
   for (const event of sortedEvents) {
     let acc = working[event.contentId] as ArchivedItemRollup | undefined;
-    if (!acc) {
+    let dayKeys = dayKeysMap.get(event.contentId);
+    if (!acc || !dayKeys) {
       acc = createEmptyArchivedRollup(event.contentId);
       working[event.contentId] = acc;
-      dayKeysMap.set(event.contentId, new Set<string>());
+      dayKeys = new Set<string>();
+      dayKeysMap.set(event.contentId, dayKeys);
       lastAttemptAtMsMap.set(event.contentId, null);
     }
 
@@ -474,7 +476,7 @@ function applyEventsToRollups(
         : Math.max(acc.lastActivityAtMs, event.occurredAtMs);
     acc.totalStudySec += event.durationSec;
 
-    dayKeysMap.get(event.contentId)!.add(getLocalDayKey(event.occurredAtMs));
+    dayKeys.add(getLocalDayKey(event.occurredAtMs));
 
     if (event.kind === 'study_visit') {
       acc.visitCount += 1;
@@ -1007,9 +1009,8 @@ export function mergeLearningHistories(
     nowMs?: number;
   }
 ): LearningHistoryMergePlan {
-  const hasExplicitOwner =
-    typeof options?.ownerId === 'string' && OWNER_ID_PATTERN.test(options.ownerId.trim());
-  const safeOwnerId = hasExplicitOwner ? options!.ownerId!.trim() : null;
+  const rawOwnerId = typeof options?.ownerId === 'string' ? options.ownerId.trim() : '';
+  const safeOwnerId = OWNER_ID_PATTERN.test(rawOwnerId) ? rawOwnerId : null;
 
   const rawLocalEnvelopeOwner =
     typeof localEnvelope.ownerId === 'string' && OWNER_ID_PATTERN.test(localEnvelope.ownerId.trim())
