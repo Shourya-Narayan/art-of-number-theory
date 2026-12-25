@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, type RefObject } from 'react';
 
 const FOCUS_RING_CLASS =
   'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]';
@@ -14,6 +14,9 @@ export interface ProofOutlineRailProps {
   sections: ReadonlyArray<ProofOutlineSection>;
   activeSectionId: string | null;
   scrollProgress: number;
+  progressFillRef?: RefObject<HTMLDivElement | null>;
+  progressLabelRef?: RefObject<HTMLSpanElement | null>;
+  progressBarRef?: RefObject<HTMLDivElement | null>;
   onJumpSection: (id: string) => void;
 }
 
@@ -21,6 +24,9 @@ export const ProofOutlineRail = memo(function ProofOutlineRail({
   sections,
   activeSectionId,
   scrollProgress,
+  progressFillRef,
+  progressLabelRef,
+  progressBarRef,
   onJumpSection,
 }: ProofOutlineRailProps) {
   if (sections.length === 0) return null;
@@ -42,11 +48,15 @@ export const ProofOutlineRail = memo(function ProofOutlineRail({
           <span className="text-[10px] font-bold uppercase tracking-[0.09em] text-[var(--muted)]">
             On this proof
           </span>
-          <span className="text-[10px] font-medium tabular-nums text-[var(--muted)]/80">
+          <span
+            ref={progressLabelRef}
+            className="text-[10px] font-medium tabular-nums text-[var(--muted)]/80"
+          >
             {progressPct}%
           </span>
         </div>
         <div
+          ref={progressBarRef}
           className="h-[2px] w-full rounded-full bg-[var(--island-border)] overflow-hidden"
           role="progressbar"
           aria-label="Proof reading progress"
@@ -55,8 +65,9 @@ export const ProofOutlineRail = memo(function ProofOutlineRail({
           aria-valuenow={progressPct}
         >
           <div
-            className="h-full bg-[var(--accent)] rounded-full transition-[width] duration-150 ease-out"
-            style={{ width: `${progressPct}%` }}
+            ref={progressFillRef}
+            className="h-full w-full bg-[var(--accent)] rounded-full origin-left will-change-transform"
+            style={{ transform: `scaleX(${clampedProgress})` }}
           />
         </div>
       </div>

@@ -20,7 +20,7 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 | **Movable floating islands, edge-snap auto-rotate, right-click styling** | `src/hooks/useFloatingIsland.ts`, `src/components/IslandStylePopover.tsx`, `src/engine/personalization.ts` | `useFloatingIsland`, `FLOATING_ISLANDS`, `IslandStylePopover` (`#islandStylePopover`) |
 | **Settings Modal (Appearance / Board / Reading / Account)** | `src/components/SettingsModal.tsx`, `src/components/settings/{AppearanceTab,BoardTab,ReadingTab,AccountTab}.tsx` | `#settingsModal`, surface themes, accents, island tones, grid styles, pen widths, reading/math scales, `Inter` default reading font, auth |
 | **Personalization state, CSS variables & DOM theme sync** | `src/hooks/usePersonalization.ts`, `src/engine/personalization.ts` | `usePersonalization`, `PersonalizationSettings`, `data-theme`, `data-surface`, `data-accent`, `--reading-scale`, `--math-scale` |
-| **Interactive HTML5 Canvas (geometry + scribble ink + pan/zoom)** | `src/components/WhiteboardCanvas.tsx`, `src/hooks/useScribbleInk.ts`, `src/hooks/useCanvasViewportGestures.ts`, `src/engine/roughEngine.ts`, `src/engine/canvasUi.ts`, `src/engine/touchGestures.ts` | `#geometryCanvas`, `#scribbleCanvas`, on-demand RAF, declarative `usesPointerHover`, `drawPillBar`, spacing-clamped `drawModularWheel`/`drawNumberLine`, `findHitRegion`, `roughEngine` |
+| **Interactive HTML5 Canvas (geometry + scribble ink + pan/zoom)** | `src/components/WhiteboardCanvas.tsx`, `src/hooks/useScribbleInk.ts`, `src/hooks/useCanvasViewportGestures.ts`, `src/engine/hoverTagStore.ts`, `src/engine/roughEngine.ts`, `src/engine/canvasUi.ts`, `src/engine/touchGestures.ts` | `#geometryCanvas`, `#scribbleCanvas` (offscreen committed-stroke backing canvas), on-demand RAF, zero-re-render `hoverTagStore`, declarative `usesPointerHover`, `drawPillBar`, spacing-clamped `drawModularWheel`/`drawNumberLine`, `findHitRegion`, `roughEngine` |
 | **Formal Algebraic Proof Whiteboard, Outline Rail & Practice Mode** | `src/components/AlgebraicWhiteboard.tsx`, `src/components/ProofOutlineRail.tsx`, `src/components/MathText.tsx`, `src/components/StructuredMathText.tsx`, `src/engine/statementLayout.ts`, `src/components/StatementDiagram.tsx` | `AlgebraicWhiteboard` (`780px` measure, step timeline spine, Split View step-to-canvas hover spotlighting), `ProofOutlineRail` (`On this proof` scroll spy), multi-paragraph `\n\n` structuring, cached KaTeX |
 | **Inline theorem auto-linking & hover/tap preview popover** | `src/engine/theoremLinks.ts`, `src/context/TheoremLinkContext.tsx`, `src/components/TheoremPreviewPopover.tsx` | Single-pass alternation regex `tokenizeTheoremLinks` + O(1) lookup table, hover (desktop) & tap-preview/second-tap-jump (touch) `TheoremPreviewPopover` |
 | **Dependency Map (Depends On / Used By mini-graph)** | `src/components/ProofDependencyGraph.tsx`, `src/components/proofNeighborhoodDisplay.ts`, `src/engine/proofGraph.ts`, `src/data/pyqMeta.ts` | `ProofDependencyGraph`, discovery relation display helpers, dense integer-indexed `buildProofGraph`, cached neighborhoods |
@@ -164,6 +164,7 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 │   │   ├── math/                     # Focused math modules (`core`, `routing`, `numberTheory`, `bigMath`, `models/ch01`..`ch11`)
 │   │   ├── mathUtils.ts              # Backward-compatible barrel re-export for `engine/math/*`
 │   │   ├── canvasUi.ts               # Shared `drawPillBar`, wheel, grid, plot axis, number-line & `findHitRegion` primitives
+│   │   ├── hoverTagStore.ts          # Pub/sub hover-tag store isolating Split View & chip spotlighting from root App
 │   │   ├── roughEngine.ts            # Deterministic `mulberry32` zero-allocation hand-drawn canvas primitives
 │   │   ├── statementLayout.ts        # Multi-paragraph (`\n\n`), sub-part (a)/(b)/(c) & MCQ statement parser
 │   │   ├── theoremLinks.ts           # Single-pass regex tokenizer + O(1) lookup table for theorem references
@@ -341,7 +342,10 @@ This section documents what is already optimized in the runtime/build pipeline a
 - **Single-layout responsive Chapter 12 tables**: `src/components/ch12/{FormulaSheetTab,PyqExplorerTab,TriggersTab}.tsx` gate desktop tables vs. mobile cards through `src/hooks/useMediaQuery.ts` (avoiding 2x duplicate `<MathText>` DOM trees) and apply CSS `content-visibility: auto` (`.ch12-cv-card` / `.ch12-cv-row`) to skip off-screen card layout/paint (verified in `tests/proofMap.test.ts`).
 - **Idle & hover prefetching**: `useProofNavigation` prefetches adjacent proofs via `requestIdleCallback`, and `AtlasDrawer` prefetches on hover/focus (`src/data/loadProof.ts` `prefetchProof`).
 - **On-demand 2D Canvas RAF loop**: `WhiteboardCanvas` halts `requestAnimationFrame` at 0% CPU when idle or in Algebraic mode, and only repaints on pointer moves for the 4 modules declaring `usesPointerHover: true` (`frobenius-lanes`, `carrom-billiard`, `lucas-sierpinski`, `nt-roadmap-dag`). Canvas DPR is capped at `2`.
-- **Compositor-only playback progress**: `StoryDock` updates the playhead progress bar imperatively via `progressBarRef.current.style.transform = scaleX(...)` with zero React re-renders per frame.
+- **Compositor-only playback & outline progress**: `StoryDock` updates the playhead progress bar imperatively via `progressBarRef.current.style.transform = scaleX(...)`, and `AlgebraicWhiteboard` (`OutlineRailSync`) caches section offsets via `ResizeObserver` while updating `ProofOutlineRail`'s progress fill via `transform: scaleX(...)` with zero per-scroll DOM geometry queries or React re-renders.
+- **Isolated `hoverTagStore` & memoized overlay shell**: `src/engine/hoverTagStore.ts` decouples Split View step hovering and `StoryDock` chip spotlighting from `WhiteboardApp` state; `WhiteboardCanvas` subscribes directly to schedule repaints without React reconciliation, and `WorkspaceOverlays` is memoized with stable callbacks.
+- **Offscreen committed-strokes ink layer**: `src/hooks/useScribbleInk.ts` caches committed pen/highlighter strokes on an offscreen backing canvas and blits them in O(1) via `drawImage` during `pointermove`, re-stroking only the active stroke.
+- **Shared WeakMap mastery index & true LRU caches**: `Chapter12CommandCenter` and `buildStudyInsights` pass `ALL_PROOF_ITEMS` directly to `buildMasteryIndex()` so all sibling views share one `WeakMap`-cached 550-item mastery map, while `MathText.tsx` (`SEGMENTS_CACHE`, `KATEX_HTML_CACHE`) and `TheoremPreviewPopover.tsx` (`RESOLVED_PREVIEW_CACHE`) promote keys on hit for O(1) LRU eviction.
 - **Build-time catalog compaction**: `scripts/compactCatalogModules.ts` packs `src/data/atlasEntries.ts`, `src/data/atlasSearch.ts`, and `src/data/pyqMeta.ts` into positional tuples at Vite build time.
 - **Lazy Firebase SDK split**: `vendor-firebase-firestore` (`505.69 kB` raw / `152.70 kB` gzip) and `vendor-firebase-core` (`135.19 kB` raw / `38.19 kB` gzip) stay completely out of the eager boot payload; `AuthContext.tsx` only imports Firebase Auth when a prior session hint exists or the user signs in, and Firestore loads only after sign-in.
 - **Compiled single-pass engines**: `src/engine/theoremLinks.ts` compiles all named theorem patterns into one combined regex + O(1) lookup table, `src/engine/proofGraph.ts` uses dense integer arrays with `Uint32Array` visit stamps, and `AtlasDrawer` / Chapter 12 search inputs wrap filtering in `useDeferredValue`.
@@ -372,44 +376,19 @@ Measured from the production `vite build` output (`dist/`):
 
 #### Medium Priority
 
-1. **Root `WhiteboardApp` Re-Renders on `hoverTag` Changes**
-   - **Location**: `src/App.tsx`, `src/components/AlgebraicWhiteboard.tsx`, `src/components/StoryDock.tsx`, `src/components/WorkspaceOverlays.tsx`
-   - **Root cause**: `hoverTag` state lives at the top of `WhiteboardApp`. Hovering over step cards in Split View or formula chips in `StoryDock` re-renders `WhiteboardApp` and reconciles `TopToolbar`, `ZoomIsland`, `SliderIsland`, and `WorkspaceOverlays` (which receives unmemoized inline closures such as `onCloseNotes={() => setNotesOpen(false)}` and `onSelectAtlasItem={(item) => ...}`).
-   - **Fix**: Move `hoverTag` into a lightweight pub/sub store or ref-backed subscription consumed only by `WhiteboardCanvas`, `AlgebraicWhiteboard`, and `StoryDock`, and memoize `WorkspaceOverlays` callbacks in `App.tsx`.
-
-2. **Repeated 550-Item `buildMasteryIndex()` Computation Across Sibling Views**
-   - **Location**: `src/components/AlgebraicWhiteboard.tsx`, `src/components/AtlasDrawer.tsx`, `src/components/Chapter12CommandCenter.tsx`, `src/components/ProofDependencyGraph.tsx`, `src/components/ProgressNotesTab.tsx`, `src/engine/studyInsights.ts`, `src/hooks/useGuidedSession.ts`
-   - **Root cause**: Each mounted consumer independently runs `buildMasteryIndex(ALL_PROOF_ITEMS, learningSummaries, progressMap)` over all 550 catalog items whenever `learningSummaries` or `progressMap` changes (e.g., logging a study visit, confidence rating, or bookmark).
-   - **Fix**: Compute `masteryById` once in a memoized hook in `WhiteboardApp` (keyed by `learningSummaries` and `progressMap`) and pass the shared `ReadonlyMap` down to consumers.
-
-3. **Per-Scroll-Frame Layout Reads & Width Animation in `OutlineRailSync` / `ProofOutlineRail`**
-   - **Location**: `src/components/AlgebraicWhiteboard.tsx` (`OutlineRailSync`), `src/components/ProofOutlineRail.tsx`
-   - **Root cause**: Inside each scroll animation frame, `syncFromScroll` calls `window.getComputedStyle(el).scrollPaddingTop` and `node.getBoundingClientRect()` on every section and step card, then triggers a React state update that animates `ProofOutlineRail`'s progress bar via `style={{ width: ... }}` (layout-invalidating instead of compositor-only).
-   - **Fix**: Cache `scrollPaddingTop` on mount/resize, switch active-section tracking to an `IntersectionObserver` (or cached `offsetTop` boundaries updated on `ResizeObserver`), and animate the rail progress fill with GPU `transform: scaleX(...)` via a ref.
-
-4. **Full-Array Scribble Canvas Redraw on Every `pointermove`**
-   - **Location**: `src/hooks/useScribbleInk.ts` (`redrawScribbles`, `handleScribbleMove`)
-   - **Root cause**: Every pointer move while drawing/highlighting clears the full 2x-DPR `#scribbleCanvas` and re-strokes every committed stroke plus the entire active stroke from point 0. On long sessions (up to `MAX_STROKES_PER_PROOF = 80`, `MAX_POINTS_PER_STROKE = 400`), pointer latency scales linearly with total accumulated points.
-   - **Fix**: Keep committed strokes cached on `#scribbleCanvas` (or an offscreen backing canvas) and incrementally draw only the newest quadratic segment during `handleScribbleMove`, reserving full redraws for undo, clear, pan, theme, or resize events.
-
-5. **Monolithic Per-Chapter Data & Search Chunks**
+1. **Monolithic Per-Chapter Data & Search Chunks**
    - **Location**: `src/data/ch01.ts`..`ch11.ts`, `src/data/atlasSearch.ts`, `src/data/loadProof.ts`
    - **Root cause**: Each chapter barrel combines `theory`, `examples`, and `problems` into a single dynamic chunk (`122-224 kB` raw; `ch11` = `224.01 kB` / `69.30 kB` gz), so opening one theorem downloads all ~50 items in that chapter. Similarly, opening `AtlasDrawer` fetches the entire `174.87 kB` (`58.70 kB` gz) `atlasSearch` corpus before full-text queries run.
    - **Fix**: Route `loadChapterMap` to per-section chunks (`theory` vs `examples` vs `problems`) keyed by item `kind`, and consider splitting `atlasSearch` by chapter or loading it only when the user actually types into the Atlas search box.
 
 #### Low Priority / Hygiene
 
-6. **Synchronous Whole-Store `localStorage` Serialization on Event/Stroke Writes**
+2. **Synchronous Whole-Store `localStorage` Serialization on Event/Stroke Writes**
    - **Location**: `src/lib/localLearningStore.ts`, `src/lib/localStudyStore.ts`
    - **Root cause**: Appending a single learning event (envelope up to 1,500 events) or finishing a scribble stroke (up to 40 proofs x 80 strokes) synchronously calls `JSON.stringify` + `localStorage.setItem` on the main thread for the entire JSON blob.
    - **Fix**: Debounce/coalesce non-critical ink/time flushes with `requestIdleCallback` + `pagehide` flush, or migrate large ink/event logs to IndexedDB if payload sizes grow.
 
-7. **FIFO Instead of True LRU Eviction in KaTeX & Preview Caches**
-   - **Location**: `src/components/MathText.tsx` (`SEGMENTS_CACHE`, `KATEX_HTML_CACHE`), `src/components/TheoremPreviewPopover.tsx` (`RESOLVED_PREVIEW_CACHE`)
-   - **Root cause**: Cache hits return without re-inserting the key, so eviction (`Map.keys().next().value`) is FIFO rather than LRU and can evict hot symbols (`p`, `n`, `\gcd(a,b)`) after long multi-chapter sessions.
-   - **Fix**: Promote keys on cache hit (`cache.delete(key); cache.set(key, val)`) for O(1) true LRU eviction.
-
-8. **Simultaneous `backdrop-filter` Layers & Unused `dependencies` in `package.json`**
+3. **Simultaneous `backdrop-filter` Layers & Unused `dependencies` in `package.json`**
    - **Location**: `src/styles/*.css`, `src/components/*.tsx`, `package.json`
    - **Root cause**: Up to 20 CSS/component rules apply `backdrop-filter: blur(...)` across floating islands and overlays over an active 2D canvas, increasing mobile GPU compositing bandwidth during drag/split interactions. Separately, `package.json` lists `motion` and `@google/genai` under `dependencies` with zero imports across `src/` and `server/`, plus dev/test tooling (`firebase-tools`, `eslint`, `@firebase/rules-unit-testing`) under `dependencies` instead of `devDependencies` (tree-shaken out of client `dist/`, but slows `npm ci` and bloats `node_modules`).
    - **Fix**: Restrict blur to active drawers/modals (or use opaque frosted surfaces on small mobile viewports / while dragging), and prune or move unused/dev packages in `package.json`.

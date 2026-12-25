@@ -1262,3 +1262,34 @@ test('Chapter 12 tabs mount only a single responsive layout instead of duplicate
     }
   }
 });
+
+test('hoverTagStore isolates updates and ProofOutlineRail uses compositor-only scaleX progress', async () => {
+  const { createHoverTagStore } = await import('../src/engine/hoverTagStore');
+  const { ProofOutlineRail } = await import('../src/components/ProofOutlineRail');
+
+  const store = createHoverTagStore();
+  const seen: Array<string | null> = [];
+  const unsubscribe = store.subscribe((tag) => seen.push(tag));
+
+  assert.equal(store.get(), null);
+  store.set('step-1');
+  store.set('step-1'); // duplicate write is a no-op
+  store.set(null);
+  unsubscribe();
+  store.set('step-2');
+
+  assert.deepEqual(seen, ['step-1', null]);
+  assert.equal(store.get(), 'step-2');
+
+  const railHtml = renderToStaticMarkup(createElement(ProofOutlineRail, {
+    sections: [
+      { id: 'wb-sec-statement', label: 'Statement', kind: 'section' },
+      { id: 'wb-sec-step-0', label: 'Step 1', kind: 'step', stepIndex: 0 },
+    ],
+    activeSectionId: 'wb-sec-statement',
+    scrollProgress: 0.42,
+    onJumpSection: noOp,
+  }));
+  assert.match(railHtml, /transform:scaleX\(0\.42\)/);
+  assert.doesNotMatch(railHtml, /style="width:42%"/);
+});

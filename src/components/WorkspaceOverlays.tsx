@@ -1,4 +1,4 @@
-import { Suspense, type RefObject } from 'react';
+import { memo, Suspense, type RefObject } from 'react';
 import type { ContentId } from '../data/contentIdentity';
 import type { AtlasFilterTag, ProofItemData, ProofSummary } from '../data/types';
 import type {
@@ -116,7 +116,7 @@ export interface WorkspaceOverlaysProps {
 }
 
 /** Lazy-loaded drawers, settings dialog, snap preview, connectivity badge, and transient toast overlays. */
-export function WorkspaceOverlays({
+export const WorkspaceOverlays = memo(function WorkspaceOverlays({
   activeItem,
   activeChapterTab,
   notesOpen,
@@ -481,4 +481,4 @@ export function WorkspaceOverlays({
       )}
     </>
   );
-}
+});

@@ -139,6 +139,45 @@ export interface UseScribbleInkOptions {
   startMiddlePan: (e: React.PointerEvent<HTMLCanvasElement>) => boolean;
 }
 
+function drawSmoothStroke(
+  ctx: CanvasRenderingContext2D,
+  st: ScribbleStroke,
+  theme: ThemeMode,
+  penWidthPx: number
+): void {
+  if (st.points.length < 2) return;
+  ctx.save();
+  ctx.strokeStyle = getInkHex(st.color, theme);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  if (st.tool === 'highlight') {
+    ctx.lineWidth = 20;
+    ctx.globalAlpha = theme === 'dark' ? 0.34 : 0.36;
+  } else {
+    ctx.lineWidth = penWidthPx;
+    ctx.globalAlpha = 0.92;
+  }
+  ctx.beginPath();
+  ctx.moveTo(st.points[0].x, st.points[0].y);
+  for (let i = 1; i < st.points.length - 1; i++) {
+    const xc = (st.points[i].x + st.points[i + 1].x) / 2;
+    const yc = (st.points[i].y + st.points[i + 1].y) / 2;
+    ctx.quadraticCurveTo(st.points[i].x, st.points[i].y, xc, yc);
+  }
+  const last = st.points[st.points.length - 1];
+  ctx.lineTo(last.x, last.y);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function getSafeDpr(): number {
+  const rawDpr = typeof window !== 'undefined' ? window.devicePixelRatio : 1;
+  return Math.min(
+    typeof rawDpr === 'number' && Number.isFinite(rawDpr) && rawDpr > 0 ? rawDpr : 1,
+    2
+  );
+}
+
 /** Manages per-proof scribble strokes, quadratic smoothing, resize rescaling, and owner-isolated LRU local storage. */
 export function useScribbleInk({
   scribbleCanvasRef,
@@ -163,6 +202,8 @@ export function useScribbleInk({
 
   const strokesRef = useRef<ScribbleStroke[]>([]);
   const activeStrokeRef = useRef<ScribbleStroke | null>(null);
+  const committedCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const committedDirtyRef = useRef<boolean>(true);
   const activePointerIdRef = useRef<number | null>(null);
   const capturedPointerIdRef = useRef<number | null>(null);
   const scopeEpochRef = useRef<number>(0);
@@ -185,59 +226,103 @@ export function useScribbleInk({
   const panStateRef = useRef({ visibleGeometry, pan, theme, penWidthPx });
   panStateRef.current = { visibleGeometry, pan, theme, penWidthPx };
 
-  const redrawScribbles = useCallback(() => {
-    const canvas = scribbleCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const rawDpr = typeof window !== 'undefined' ? window.devicePixelRatio : 1;
-    const dpr = Math.min(
-      typeof rawDpr === 'number' && Number.isFinite(rawDpr) && rawDpr > 0 ? rawDpr : 1,
-      2
-    );
-    const cur = panStateRef.current;
-
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.scale(dpr, dpr);
-    if (cur.visibleGeometry) {
-      if (Math.abs(cur.pan.x) > 0.5 || Math.abs(cur.pan.y) > 0.5) {
-        ctx.translate(cur.pan.x, cur.pan.y);
+  const syncCommittedLayer = useCallback(
+    (width: number, height: number, dpr: number): HTMLCanvasElement | null => {
+      if (typeof document === 'undefined' || width <= 0 || height <= 0) return null;
+      let offscreen = committedCanvasRef.current;
+      if (!offscreen) {
+        offscreen = document.createElement('canvas');
+        committedCanvasRef.current = offscreen;
+        committedDirtyRef.current = true;
       }
-    }
+      if (offscreen.width !== width || offscreen.height !== height) {
+        offscreen.width = width;
+        offscreen.height = height;
+        committedDirtyRef.current = true;
+      }
+      if (!committedDirtyRef.current) return offscreen;
 
-    const all = activeStrokeRef.current
-      ? [...strokesRef.current, activeStrokeRef.current]
-      : strokesRef.current;
+      const offCtx = offscreen.getContext('2d');
+      if (!offCtx) return null;
+      const cur = panStateRef.current;
+      offCtx.save();
+      offCtx.setTransform(1, 0, 0, 1, 0, 0);
+      offCtx.clearRect(0, 0, offscreen.width, offscreen.height);
+      offCtx.scale(dpr, dpr);
+      if (cur.visibleGeometry) {
+        if (Math.abs(cur.pan.x) > 0.5 || Math.abs(cur.pan.y) > 0.5) {
+          offCtx.translate(cur.pan.x, cur.pan.y);
+        }
+      }
+      for (const st of strokesRef.current) {
+        drawSmoothStroke(offCtx, st, cur.theme, cur.penWidthPx);
+      }
+      offCtx.restore();
+      committedDirtyRef.current = false;
+      return offscreen;
+    },
+    []
+  );
 
-    for (const st of all) {
-      if (st.points.length < 2) continue;
+  const renderScribbleFrame = useCallback(
+    (committedChanged: boolean) => {
+      if (committedChanged) {
+        committedDirtyRef.current = true;
+      }
+      const canvas = scribbleCanvasRef.current;
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const dpr = getSafeDpr();
+      const cur = panStateRef.current;
+
       ctx.save();
-      ctx.strokeStyle = getInkHex(st.color, cur.theme);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      if (st.tool === 'highlight') {
-        ctx.lineWidth = 20;
-        ctx.globalAlpha = cur.theme === 'dark' ? 0.34 : 0.36;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const committed =
+        typeof ctx.drawImage === 'function'
+          ? syncCommittedLayer(canvas.width, canvas.height, dpr)
+          : null;
+
+      if (committed) {
+        ctx.drawImage(committed, 0, 0);
+        if (activeStrokeRef.current) {
+          ctx.scale(dpr, dpr);
+          if (cur.visibleGeometry) {
+            if (Math.abs(cur.pan.x) > 0.5 || Math.abs(cur.pan.y) > 0.5) {
+              ctx.translate(cur.pan.x, cur.pan.y);
+            }
+          }
+          drawSmoothStroke(ctx, activeStrokeRef.current, cur.theme, cur.penWidthPx);
+        }
       } else {
-        ctx.lineWidth = cur.penWidthPx;
-        ctx.globalAlpha = 0.92;
+        ctx.scale(dpr, dpr);
+        if (cur.visibleGeometry) {
+          if (Math.abs(cur.pan.x) > 0.5 || Math.abs(cur.pan.y) > 0.5) {
+            ctx.translate(cur.pan.x, cur.pan.y);
+          }
+        }
+        for (const st of strokesRef.current) {
+          drawSmoothStroke(ctx, st, cur.theme, cur.penWidthPx);
+        }
+        if (activeStrokeRef.current) {
+          drawSmoothStroke(ctx, activeStrokeRef.current, cur.theme, cur.penWidthPx);
+        }
       }
-      ctx.beginPath();
-      ctx.moveTo(st.points[0].x, st.points[0].y);
-      for (let i = 1; i < st.points.length - 1; i++) {
-        const xc = (st.points[i].x + st.points[i + 1].x) / 2;
-        const yc = (st.points[i].y + st.points[i + 1].y) / 2;
-        ctx.quadraticCurveTo(st.points[i].x, st.points[i].y, xc, yc);
-      }
-      const last = st.points[st.points.length - 1];
-      ctx.lineTo(last.x, last.y);
-      ctx.stroke();
+
       ctx.restore();
-    }
-    ctx.restore();
-  }, [scribbleCanvasRef]);
+    },
+    [scribbleCanvasRef, syncCommittedLayer]
+  );
+
+  const redrawScribbles = useCallback(() => {
+    renderScribbleFrame(true);
+  }, [renderScribbleFrame]);
+
+  const redrawActiveStroke = useCallback(() => {
+    renderScribbleFrame(false);
+  }, [renderScribbleFrame]);
 
   const rescaleStrokesForViewport = useCallback((w: number, h: number) => {
     const prev = strokesViewportRef.current;
@@ -357,9 +442,9 @@ export function useScribbleInk({
         color: inkColorRef.current,
         points: [{ x, y }],
       };
-      redrawScribbles();
+      redrawActiveStroke();
     },
-    [redrawScribbles]
+    [redrawActiveStroke]
   );
 
   const handleScribbleMove = useCallback(
@@ -376,9 +461,9 @@ export function useScribbleInk({
       const x = e.clientX - rect.left - panX;
       const y = e.clientY - rect.top - panY;
       activeStrokeRef.current.points.push({ x, y });
-      redrawScribbles();
+      redrawActiveStroke();
     },
-    [redrawScribbles]
+    [redrawActiveStroke]
   );
 
   const handleScribbleUp = useCallback(

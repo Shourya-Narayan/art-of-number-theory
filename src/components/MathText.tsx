@@ -21,7 +21,12 @@ const KATEX_HTML_CACHE = new Map<string, string>();
 export function splitMathSegments(input: string): MathSegment[] {
   if (!input) return [];
   const cached = SEGMENTS_CACHE.get(input);
-  if (cached) return cached;
+  if (cached) {
+    // True O(1) LRU promotion on hit
+    SEGMENTS_CACHE.delete(input);
+    SEGMENTS_CACHE.set(input, cached);
+    return cached;
+  }
 
   const segments: MathSegment[] = [];
   let i = 0;
@@ -91,7 +96,12 @@ export function splitMathSegments(input: string): MathSegment[] {
 export function renderKatexHtml(latex: string, displayMode: boolean): string {
   const key = `${displayMode ? 'D' : 'I'}:${latex}`;
   const cached = KATEX_HTML_CACHE.get(key);
-  if (cached !== undefined) return cached;
+  if (cached !== undefined) {
+    // True O(1) LRU promotion on hit
+    KATEX_HTML_CACHE.delete(key);
+    KATEX_HTML_CACHE.set(key, cached);
+    return cached;
+  }
 
   let html: string;
   try {

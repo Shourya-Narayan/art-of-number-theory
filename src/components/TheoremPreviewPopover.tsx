@@ -26,8 +26,18 @@ const MAX_PREVIEW_CACHE_SIZE = 200;
 
 const RESOLVED_PREVIEW_CACHE = new Map<string, ProofItemData>();
 
+function readCachedResolvedItem(key: string): ProofItemData | null {
+  const existing = RESOLVED_PREVIEW_CACHE.get(key);
+  if (!existing) return null;
+  RESOLVED_PREVIEW_CACHE.delete(key);
+  RESOLVED_PREVIEW_CACHE.set(key, existing);
+  return existing;
+}
+
 function cacheResolvedItem(key: string, item: ProofItemData): void {
-  if (RESOLVED_PREVIEW_CACHE.size >= MAX_PREVIEW_CACHE_SIZE) {
+  if (RESOLVED_PREVIEW_CACHE.has(key)) {
+    RESOLVED_PREVIEW_CACHE.delete(key);
+  } else if (RESOLVED_PREVIEW_CACHE.size >= MAX_PREVIEW_CACHE_SIZE) {
     const oldest = RESOLVED_PREVIEW_CACHE.keys().next().value;
     if (oldest !== undefined) RESOLVED_PREVIEW_CACHE.delete(oldest);
   }
@@ -111,7 +121,7 @@ export const TheoremPreviewPopover = forwardRef<
   const localRef = useRef<HTMLDivElement | null>(null);
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const targetKey = getContentId(target);
-  const cachedItem = RESOLVED_PREVIEW_CACHE.get(targetKey) ?? null;
+  const cachedItem = readCachedResolvedItem(targetKey);
 
   useEffect(() => {
     if (bodyRef.current) {
@@ -130,7 +140,7 @@ export const TheoremPreviewPopover = forwardRef<
   }));
 
   useEffect(() => {
-    const existing = RESOLVED_PREVIEW_CACHE.get(targetKey);
+    const existing = readCachedResolvedItem(targetKey);
     if (existing) {
       setFetchState({ key: targetKey, item: existing, failed: false });
       return;

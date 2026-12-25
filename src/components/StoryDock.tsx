@@ -10,7 +10,17 @@ import {
   RotateCcw,
   Sparkles,
 } from 'lucide-react';
-import { lazy, memo, Suspense, useRef, type CSSProperties, type RefObject } from 'react';
+import {
+  lazy,
+  memo,
+  Suspense,
+  useCallback,
+  useRef,
+  useSyncExternalStore,
+  type CSSProperties,
+  type RefObject,
+} from 'react';
+import type { HoverTagStore } from '../engine/hoverTagStore';
 import type { UnifiedSessionView } from '../engine/learningSession';
 import { rangeFillPercent } from '../engine/personalization';
 import { classifyHorizontalSwipe } from '../engine/touchGestures';
@@ -55,7 +65,8 @@ export interface StoryDockProps {
   isPlaying: boolean;
   progressBarRef: RefObject<HTMLDivElement | null>;
   speed: number;
-  hoverTag: string | null;
+  hoverTag?: string | null;
+  hoverTagStore?: HoverTagStore;
   collapsed?: boolean;
   hasVisualCanvas?: boolean;
   practiceMode?: boolean;
@@ -74,7 +85,7 @@ export interface StoryDockProps {
   onReplay: () => void;
   onCycleSpeed: () => void;
   onChangeSpeed: (s: number) => void;
-  onHoverTag: (tag: string | null) => void;
+  onHoverTag?: (tag: string | null) => void;
 }
 
 function formatSpeed(s: number): string {
@@ -91,7 +102,8 @@ export const StoryDock = memo(function StoryDock({
   isPlaying,
   progressBarRef,
   speed,
-  hoverTag,
+  hoverTag: hoverTagProp = null,
+  hoverTagStore,
   collapsed = false,
   hasVisualCanvas = true,
   practiceMode = false,
@@ -110,8 +122,31 @@ export const StoryDock = memo(function StoryDock({
   onReplay,
   onCycleSpeed,
   onChangeSpeed,
-  onHoverTag,
+  onHoverTag: onHoverTagProp,
 }: StoryDockProps) {
+  const subscribeHoverTag = useCallback(
+    (onStoreChange: () => void) => (hoverTagStore ? hoverTagStore.subscribe(onStoreChange) : () => {}),
+    [hoverTagStore]
+  );
+  const getHoverTagSnapshot = useCallback(
+    () => (hoverTagStore ? hoverTagStore.get() : hoverTagProp),
+    [hoverTagStore, hoverTagProp]
+  );
+  const hoverTag = useSyncExternalStore(
+    subscribeHoverTag,
+    getHoverTagSnapshot,
+    getHoverTagSnapshot
+  );
+  const onHoverTag = useCallback(
+    (tag: string | null) => {
+      if (hoverTagStore) {
+        hoverTagStore.set(tag);
+      } else {
+        onHoverTagProp?.(tag);
+      }
+    },
+    [hoverTagStore, onHoverTagProp]
+  );
   const dockIsland = useFloatingIsland<HTMLElement>('dock', islandController);
   const isAlgebraicCompact = !hasVisualCanvas && !collapsed;
   const hideAllPracticeSpoilers = sessionView

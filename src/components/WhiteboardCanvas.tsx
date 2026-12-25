@@ -7,6 +7,7 @@ import {
   useRef,
 } from 'react';
 import { clamp, computePanelLayout, easeOutCubic } from '../engine/math/core';
+import type { HoverTagStore } from '../engine/hoverTagStore';
 import { getPalette } from '../engine/roughEngine';
 import { useCanvasViewportGestures } from '../hooks/useCanvasViewportGestures';
 import { useScribbleInk } from '../hooks/useScribbleInk';
@@ -39,7 +40,8 @@ interface WhiteboardCanvasProps {
   inkColor: InkColor;
   penWidthPx?: number;
   reducedMotion?: boolean;
-  hoverTag: string | null;
+  hoverTag?: string | null;
+  hoverTagStore?: HoverTagStore;
   fontKey?: string;
   replayNonce: number;
   onStepAutoAdvance: () => void;
@@ -75,7 +77,8 @@ export const WhiteboardCanvas = memo(forwardRef<WhiteboardCanvasHandle, Whiteboa
       inkColor,
       penWidthPx = 3.2,
       reducedMotion = false,
-      hoverTag,
+      hoverTag = null,
+      hoverTagStore,
       fontKey,
       replayNonce,
       onStepAutoAdvance,
@@ -122,7 +125,7 @@ export const WhiteboardCanvas = memo(forwardRef<WhiteboardCanvasHandle, Whiteboa
       extra,
       theme,
       reducedMotion,
-      hoverTag,
+      hoverTag: hoverTagStore ? hoverTagStore.get() : hoverTag,
       onStepAutoAdvance,
       onPlaybackDone,
       onPlayProgress,
@@ -143,7 +146,7 @@ export const WhiteboardCanvas = memo(forwardRef<WhiteboardCanvasHandle, Whiteboa
       extra,
       theme,
       reducedMotion,
-      hoverTag,
+      hoverTag: hoverTagStore ? hoverTagStore.get() : hoverTag,
       onStepAutoAdvance,
       onPlaybackDone,
       onPlayProgress,
@@ -246,6 +249,16 @@ export const WhiteboardCanvas = memo(forwardRef<WhiteboardCanvasHandle, Whiteboa
     useEffect(() => {
       markDirtyAndSchedule();
     }, [proof, visibleGeometry, viewportWidthFraction, zoom, pan.x, pan.y, stepIdx, param, extra, theme, hoverTag, fontKey, isPlaying, markDirtyAndSchedule]);
+
+    // Subscribe directly to hoverTagStore so pointer hovers repaint canvas without React re-renders
+    useEffect(() => {
+      if (!hoverTagStore) return;
+      latestRef.current.hoverTag = hoverTagStore.get();
+      return hoverTagStore.subscribe((nextTag) => {
+        latestRef.current.hoverTag = nextTag;
+        markDirtyAndSchedule();
+      });
+    }, [hoverTagStore, markDirtyAndSchedule]);
 
     // Cancel cross-fade immediately on theme toggle & redraw geometry
     useEffect(() => {

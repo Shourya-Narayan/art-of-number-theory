@@ -23,12 +23,14 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
   type RefObject,
 } from 'react';
 import { ALL_PROOF_ITEMS, ITEMS_BY_CHAPTER } from '../data/catalogIndex';
 import { getContentId, type ContentId } from '../data/contentIdentity';
 import type { AlgebraicStep, ItemKind, ProofItemData, ProofSummary } from '../data/types';
+import type { HoverTagStore } from '../engine/hoverTagStore';
 import type {
   ConfidenceRating,
   PracticeAttemptOutcome,
@@ -134,14 +136,26 @@ const OutlineRailSync = memo(function OutlineRailSync({
   resetKey,
   onJumpSection,
 }: OutlineRailSyncProps) {
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSectionId, setActiveSectionId] = useState<string | null>(
     () => sections[0]?.id ?? null
   );
+  const progressFillRef = useRef<HTMLDivElement | null>(null);
+  const progressLabelRef = useRef<HTMLSpanElement | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const lastPctRef = useRef<number>(0);
 
-  // Reset rail highlights cleanly when switching proofs or solutions
+  // Reset rail highlights and imperative progress cleanly when switching proofs or solutions
   useEffect(() => {
-    setScrollProgress(0);
+    lastPctRef.current = 0;
+    if (progressFillRef.current) {
+      progressFillRef.current.style.transform = 'scaleX(0)';
+    }
+    if (progressLabelRef.current) {
+      progressLabelRef.current.textContent = '0%';
+    }
+    if (progressBarRef.current) {
+      progressBarRef.current.setAttribute('aria-valuenow', '0');
+    }
     setActiveSectionId(sections[0]?.id ?? null);
   }, [resetKey]);
 
@@ -151,6 +165,10 @@ const OutlineRailSync = memo(function OutlineRailSync({
     if (!container || sections.length === 0) return;
 
     let rafId: number | null = null;
+    let metricsDirty = true;
+    let cachedScrollPadTop = 88;
+    let cachedMaxScroll = 0;
+    let cachedSectionOffsets: Array<{ id: string; top: number }> = [];
 
     const getSectionNode = (section: ProofOutlineSection): HTMLElement | null => {
       if (section.kind === 'step' && section.stepIndex !== undefined) {
@@ -159,33 +177,63 @@ const OutlineRailSync = memo(function OutlineRailSync({
       return sectionRefs.current[section.id] ?? null;
     };
 
+    const measureLayout = () => {
+      metricsDirty = false;
+      const el = containerRef.current;
+      if (!el) return;
+      cachedScrollPadTop = parseFloat(window.getComputedStyle(el).scrollPaddingTop) || 88;
+      cachedMaxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
+      const containerRect = el.getBoundingClientRect();
+      const baseScrollTop = el.scrollTop;
+      const measured: Array<{ id: string; top: number }> = [];
+      for (const section of sections) {
+        const node = getSectionNode(section);
+        if (!node) continue;
+        measured.push({
+          id: section.id,
+          top: node.getBoundingClientRect().top - containerRect.top + baseScrollTop,
+        });
+      }
+      cachedSectionOffsets = measured;
+    };
+
     const syncFromScroll = () => {
       rafId = null;
       const el = containerRef.current;
       if (!el || sections.length === 0) return;
+      if (metricsDirty) measureLayout();
 
-      const maxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
-      const rawProgress = maxScroll > 1 ? Math.min(1, Math.max(0, el.scrollTop / maxScroll)) : 0;
-      const quantizedProgress = Math.round(rawProgress * 200) / 200;
+      const scrollTop = el.scrollTop;
+      const rawProgress =
+        cachedMaxScroll > 1 ? Math.min(1, Math.max(0, scrollTop / cachedMaxScroll)) : 0;
+      const nextPct = Math.round(rawProgress * 100);
 
-      const containerRect = el.getBoundingClientRect();
-      const scrollPadTop = parseFloat(window.getComputedStyle(el).scrollPaddingTop) || 88;
-      const activationY = containerRect.top + scrollPadTop + 36;
+      // Update rail fill via GPU transform without triggering a React re-render per scroll frame
+      if (progressFillRef.current) {
+        progressFillRef.current.style.transform = `scaleX(${rawProgress})`;
+      }
+      if (nextPct !== lastPctRef.current) {
+        lastPctRef.current = nextPct;
+        if (progressLabelRef.current) {
+          progressLabelRef.current.textContent = `${nextPct}%`;
+        }
+        if (progressBarRef.current) {
+          progressBarRef.current.setAttribute('aria-valuenow', String(nextPct));
+        }
+      }
 
+      const activationScrollTop = scrollTop + cachedScrollPadTop + 36;
       let nextActive: string | null = sections[0]?.id ?? null;
-      if (maxScroll > 1 && el.scrollTop >= maxScroll - 8) {
+      if (cachedMaxScroll > 1 && scrollTop >= cachedMaxScroll - 8) {
         nextActive = sections[sections.length - 1]?.id ?? nextActive;
       } else {
-        for (const section of sections) {
-          const node = getSectionNode(section);
-          if (!node) continue;
-          if (node.getBoundingClientRect().top <= activationY) {
-            nextActive = section.id;
+        for (let i = 0; i < cachedSectionOffsets.length; i++) {
+          if (cachedSectionOffsets[i].top <= activationScrollTop) {
+            nextActive = cachedSectionOffsets[i].id;
           }
         }
       }
 
-      setScrollProgress((prev) => (prev === quantizedProgress ? prev : quantizedProgress));
       setActiveSectionId((prev) => (prev === nextActive ? prev : nextActive));
     };
 
@@ -194,13 +242,28 @@ const OutlineRailSync = memo(function OutlineRailSync({
       rafId = window.requestAnimationFrame(syncFromScroll);
     };
 
-    scheduleSync();
+    const markDirtyAndSync = () => {
+      metricsDirty = true;
+      scheduleSync();
+    };
+
+    markDirtyAndSync();
     container.addEventListener('scroll', scheduleSync, { passive: true });
-    window.addEventListener('resize', scheduleSync, { passive: true });
+    window.addEventListener('resize', markDirtyAndSync, { passive: true });
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(markDirtyAndSync);
+      resizeObserver.observe(container);
+      if (container.firstElementChild) {
+        resizeObserver.observe(container.firstElementChild);
+      }
+    }
 
     return () => {
       container.removeEventListener('scroll', scheduleSync);
-      window.removeEventListener('resize', scheduleSync);
+      window.removeEventListener('resize', markDirtyAndSync);
+      resizeObserver?.disconnect();
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
       }
@@ -216,7 +279,10 @@ const OutlineRailSync = memo(function OutlineRailSync({
     <ProofOutlineRail
       sections={sections}
       activeSectionId={resolvedActiveId}
-      scrollProgress={scrollProgress}
+      scrollProgress={0}
+      progressFillRef={progressFillRef}
+      progressLabelRef={progressLabelRef}
+      progressBarRef={progressBarRef}
       onJumpSection={onJumpSection}
     />
   );
@@ -272,7 +338,8 @@ export interface AlgebraicWhiteboardProps {
   keyIdeaVisible: boolean;
   solutionRevealed: boolean;
   revealAllSteps: boolean;
-  hoverTag: string | null;
+  hoverTag?: string | null;
+  hoverTagStore?: HoverTagStore;
   onHoverTag?: (tag: string | null) => void;
   splitMode?: boolean;
   splitWidthRatio?: number;
@@ -330,8 +397,9 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   keyIdeaVisible,
   solutionRevealed,
   revealAllSteps,
-  hoverTag,
-  onHoverTag,
+  hoverTag: hoverTagProp = null,
+  hoverTagStore,
+  onHoverTag: onHoverTagProp,
   splitMode = false,
   splitWidthRatio,
   notesOpen = false,
@@ -374,6 +442,27 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   const [loggedOutcome, setLoggedOutcome] = useState<PracticeAttemptOutcome | null>(null);
   const [sessionConfidence, setSessionConfidence] = useState<ConfidenceLevel | null>(null);
   const prevPracticeModeRef = useRef(practiceMode);
+
+  const subscribeHoverTag = useCallback(
+    (onStoreChange: () => void) => (hoverTagStore ? hoverTagStore.subscribe(onStoreChange) : () => {}),
+    [hoverTagStore]
+  );
+  const getHoverTagSnapshot = useCallback(
+    () => (hoverTagStore ? hoverTagStore.get() : hoverTagProp),
+    [hoverTagStore, hoverTagProp]
+  );
+  const hoverTag = useSyncExternalStore(
+    subscribeHoverTag,
+    getHoverTagSnapshot,
+    getHoverTagSnapshot
+  );
+  const onHoverTag = useMemo(
+    () =>
+      hoverTagStore
+        ? (tag: string | null) => hoverTagStore.set(tag)
+        : onHoverTagProp,
+    [hoverTagStore, onHoverTagProp]
+  );
 
   const handleMiddleMouseDown = (e: React.MouseEvent<HTMLElement>) => {
     if (e.button === 1) {

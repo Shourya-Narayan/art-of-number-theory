@@ -79,12 +79,13 @@ export const Chapter12CommandCenter = memo(function Chapter12CommandCenter({
     []
   );
 
+  // Pass ALL_PROOF_ITEMS directly so buildMasteryIndex hits the shared WeakMap cache across sibling views.
   const masteryById = useMemo(
     () =>
       needsRevisionData
-        ? buildMasteryIndex(studyItems, learningSummaries, progressMap)
+        ? buildMasteryIndex(ALL_PROOF_ITEMS, learningSummaries, progressMap)
         : null,
-    [needsRevisionData, studyItems, learningSummaries, progressMap]
+    [needsRevisionData, learningSummaries, progressMap]
   );
 
   const graph = useMemo(

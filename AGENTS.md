@@ -77,6 +77,7 @@ Prefer `npm run ai:inspect` with `--show` or `--chapter` over opening multi-thou
 - `src/engine/math/bigMath.ts`: Shared BigInt helpers (`bigGcd`, `bigModInv`, `solveBigCrt`, `vpBig`, `distinctPrimeFactorsBig`)
 - `src/engine/math/models/ch01.ts` .. `ch11.ts`: Per-chapter simulation models for live canvases (also re-exported via `src/engine/mathUtils.ts` for tests)
 - `src/engine/canvasUi.ts`: Shared `drawPillBar`, `drawModularWheel`, `drawCellGrid`, `createPlotFrame` / `drawPlotGridAndAxes`, `drawNumberLine`, `hitTestRegion`, and `findHitRegion` visualization primitives with mobile spacing clamps
+- `src/engine/hoverTagStore.ts`: Lightweight pub/sub hover-tag store isolating Split View & chip spotlighting from root React reconciliation
 - `src/engine/statementLayout.ts`: Multi-paragraph (`\n\n`), multi-part `(a)/(b)/(c)`, and MCQ statement parser backing `StructuredMathText.tsx` (`src/engine/statementLayout.test.ts`)
 - `src/engine/theoremLinks.ts`: Single-pass compiled regex tokenizer + O(1) lookup map for inline theorem links
 - `src/engine/proofGraph.ts` builds a directed graph from `relations`. Use `getProofNeighborhood` for the catalog and `getProofNeighborhoodFromGraph` for custom input. `auditTypedRelationGraph` reports invalid links and cycles.

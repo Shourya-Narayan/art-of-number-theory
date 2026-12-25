@@ -287,8 +287,9 @@ export function buildStudyInsights({
 }: BuildStudyInsightsParams): StudyInsightsSnapshot {
   const safeNowMs = sanitizeNowMs(nowMs);
   const studyItems = items.filter((item) => item.chapter !== 12 && item.kind !== 'Ref');
+  // Pass `items` directly (e.g. ALL_PROOF_ITEMS) so buildMasteryIndex hits the shared WeakMap cache.
   const masteryById =
-    providedMasteryById ?? buildMasteryIndex(studyItems, learningSummaries, progressMap);
+    providedMasteryById ?? buildMasteryIndex(items, learningSummaries, progressMap);
 
   let trackedCount = 0;
   let masteredCount = 0;

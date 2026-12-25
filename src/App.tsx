@@ -18,6 +18,7 @@ import { ALL_PROOF_ITEMS, DEFAULT_INITIAL_ITEM, findExactProofItem } from './dat
 import { getContentId } from './data/contentIdentity';
 import { loadProof, preloadInitialProof } from './data/loadProof';
 import type { LiveViewMode, ProofSummary } from './data/types';
+import { createHoverTagStore } from './engine/hoverTagStore';
 import type { LearningEvent, LearningEventInput } from './engine/learningHistory';
 import {
   deriveUnifiedSessionView,
@@ -199,7 +200,7 @@ function WhiteboardApp({
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [tool, setTool] = useState<ToolMode>('drag');
   const [scribbleCount, setScribbleCount] = useState<number>(0);
-  const [hoverTag, setHoverTag] = useState<string | null>(null);
+  const hoverTagStore = useMemo(() => createHoverTagStore(), []);
   const { splitRatio, setSplitRatio, resetSplitRatio } = useSplitViewRatio({ incognito });
 
   // Drawers, modals, search filters & transient toast state
@@ -314,9 +315,9 @@ function WhiteboardApp({
     setParam(target.renderer?.slider?.defaultValue ?? 0);
     setExtra(target.renderer?.defaultExtra ?? {});
     setPan({ x: 0, y: 0 });
-    setHoverTag(null);
+    hoverTagStore.set(null);
     setDepsPopoverOpen(false);
-  }, [setDepsPopoverOpen]);
+  }, [hoverTagStore, setDepsPopoverOpen]);
 
   const orderedCatalogItems = useMemo(
     () => getOrderedCatalogItems(ALL_PROOF_ITEMS, personalization.studyOrderMode),
@@ -739,6 +740,36 @@ function WhiteboardApp({
     }
   }, [nav.switchToItem]);
 
+  const handleCloseNotes = useCallback(() => setNotesOpen(false), [setNotesOpen]);
+  const handleCloseSettings = useCallback(() => setSettingsOpen(false), [setSettingsOpen]);
+  const handleCloseContextMenu = useCallback(() => setIslandContextMenu(null), [setIslandContextMenu]);
+  const handleCloseCommandPalette = useCallback(
+    () => setCommandPaletteOpen(false),
+    [setCommandPaletteOpen]
+  );
+  const handleCloseShortcuts = useCallback(() => setShortcutsOpen(false), [setShortcutsOpen]);
+  const handleSelectNoteItem = useCallback(
+    (item: ProofSummary) => {
+      void nav.switchToItem(item, 0);
+      showToast(`Opened ${item.badge}`);
+    },
+    [nav.switchToItem, showToast]
+  );
+  const handleSelectAtlasItem = useCallback(
+    (item: ProofSummary) => {
+      void nav.switchToItem(item, 0);
+      closeDrawer();
+    },
+    [nav.switchToItem, closeDrawer]
+  );
+  const handleStartCustomSessionFromOverlay = useCallback(
+    (params: Parameters<typeof guidedSession.startCustomSession>[0]) => {
+      void guidedSession.startCustomSession(params);
+      if (window.innerWidth < 1180) setNotesOpen(false);
+    },
+    [guidedSession.startCustomSession, setNotesOpen]
+  );
+
   useWorkspaceShortcuts({
     settingsOpen,
     setSettingsOpen,
@@ -814,7 +845,7 @@ function WhiteboardApp({
           inkColor={inkColor}
           penWidthPx={getPenWidthPx(personalization.penWidth)}
           reducedMotion={personalization.reducedMotion}
-          hoverTag={hoverTag}
+          hoverTagStore={hoverTagStore}
           fontKey={personalization.fontId}
           replayNonce={playback.replayNonce}
           onStepAutoAdvance={playback.handleStepAutoAdvance}
@@ -866,8 +897,7 @@ function WhiteboardApp({
               keyIdeaVisible={playback.keyIdeaVisible}
               solutionRevealed={playback.solutionRevealed}
               revealAllSteps={playback.revealAllSteps}
-              hoverTag={hoverTag}
-              onHoverTag={setHoverTag}
+              hoverTagStore={hoverTagStore}
               splitMode={nav.isSplitMode}
               splitWidthRatio={splitRatio}
               notesOpen={notesOpen}
@@ -994,7 +1024,7 @@ function WhiteboardApp({
           isPlaying={playback.isPlaying}
           progressBarRef={progressBarRef}
           speed={speed}
-          hoverTag={hoverTag}
+          hoverTagStore={hoverTagStore}
           hasVisualCanvas={nav.showGeometryCanvas}
           collapsed={dockCollapsed}
           practiceMode={playback.practiceMode && !playback.useCanvasSteps}
@@ -1013,7 +1043,6 @@ function WhiteboardApp({
           onReplay={playback.handleReplay}
           onCycleSpeed={playback.handleCycleSpeed}
           onChangeSpeed={setSpeed}
-          onHoverTag={setHoverTag}
         />
 
         {/* Floating Workspace Zoom Control */}
@@ -1052,18 +1081,12 @@ function WhiteboardApp({
           onChangeSearch={setSearchQuery}
           onChangeFilter={setFilterTag}
           onResetFilters={resetSearchFilters}
-          onCloseNotes={() => setNotesOpen(false)}
+          onCloseNotes={handleCloseNotes}
           onCloseDrawer={closeDrawer}
-          onCloseSettings={() => setSettingsOpen(false)}
-          onCloseContextMenu={() => setIslandContextMenu(null)}
-          onSelectNoteItem={(item) => {
-            void nav.switchToItem(item, 0);
-            showToast(`Opened ${item.badge}`);
-          }}
-          onSelectAtlasItem={(item) => {
-            void nav.switchToItem(item, 0);
-            closeDrawer();
-          }}
+          onCloseSettings={handleCloseSettings}
+          onCloseContextMenu={handleCloseContextMenu}
+          onSelectNoteItem={handleSelectNoteItem}
+          onSelectAtlasItem={handleSelectAtlasItem}
           onUpdateSettings={handleUpdatePersonalization}
           onUpdateIsland={handleUpdateIsland}
           onResetSingleIsland={handleResetSingleIsland}
@@ -1072,7 +1095,7 @@ function WhiteboardApp({
           onPreviewIslandChange={setSettingsPreviewIsland}
           onResetSettings={handleResetPersonalization}
           onSelectSurfaceTheme={handleSelectSurfaceTheme}
-          onOpenAppearanceSettings={() => handleOpenSettings('appearance')}
+          onOpenAppearanceSettings={handleOpenAppearanceSettings}
           learningSummaries={learningHistory.summaries}
           learningEvents={learningHistory.events}
           onRecordConfidence={activeSession.notifyConfidenceRating}
@@ -1088,15 +1111,12 @@ function WhiteboardApp({
           onClearLearningHistory={handleClearLearningHistory}
           guidedSessionActive={Boolean(guidedSession.session)}
           onStartGuidedSession={handleStartGuidedSession}
-          onStartCustomSession={(params) => {
-            void guidedSession.startCustomSession(params);
-            if (window.innerWidth < 1180) setNotesOpen(false);
-          }}
+          onStartCustomSession={handleStartCustomSessionFromOverlay}
           onOpenConceptSearch={handleOpenConceptSearch}
           commandPaletteOpen={commandPaletteOpen}
-          onCloseCommandPalette={() => setCommandPaletteOpen(false)}
+          onCloseCommandPalette={handleCloseCommandPalette}
           shortcutsOpen={shortcutsOpen}
-          onCloseShortcuts={() => setShortcutsOpen(false)}
+          onCloseShortcuts={handleCloseShortcuts}
           historyEntries={nav.navHistory.entries}
           isLiveItem={nav.isLiveItem}
           practiceMode={playback.practiceMode}
