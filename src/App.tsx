@@ -763,7 +763,7 @@ function WhiteboardApp({
   return (
     <TheoremLinkProvider currentItem={nav.activeItem} onNavigate={handleNavigateInlineTheorem}>
       <main
-        className={`whiteboard-stage ${showGrid ? `show-grid grid-${personalization.gridPattern}` : ''} ${notesOpen ? 'notes-open' : ''} ${dockCollapsed ? 'dock-collapsed' : ''}`}
+        className={`whiteboard-stage ${showGrid ? `show-grid grid-${personalization.gridPattern}` : ''} ${notesOpen ? 'notes-open' : ''} ${dockCollapsed ? 'dock-collapsed' : !nav.showGeometryCanvas ? 'dock-algebraic-compact' : ''}`}
       >
         {/* Dual Canvas Layers: #geometryCanvas + #scribbleCanvas */}
         <WhiteboardCanvas
@@ -838,6 +838,7 @@ function WhiteboardApp({
               revealAllSteps={playback.revealAllSteps}
               hoverTag={hoverTag}
               splitMode={nav.isSplitMode}
+              notesOpen={notesOpen}
               hasModeToggle={nav.isLiveItem && !drawerOpen}
               studyOrderMode={personalization.studyOrderMode}
               onSelectStep={playback.jumpToStep}
@@ -902,6 +903,7 @@ function WhiteboardApp({
           onHistoryJump={nav.handleHistoryJump}
           onCopyLink={handleCopyLink}
           tool={tool}
+          isReadingOnly={!nav.showGeometryCanvas}
           onSelectTool={setTool}
           inkColor={inkColor}
           onSelectInk={setInkColor}
@@ -959,6 +961,7 @@ function WhiteboardApp({
           progressBarRef={progressBarRef}
           speed={speed}
           hoverTag={hoverTag}
+          hasVisualCanvas={nav.showGeometryCanvas}
           collapsed={dockCollapsed}
           practiceMode={playback.practiceMode && !playback.useCanvasSteps}
           solutionRevealed={playback.solutionRevealed}

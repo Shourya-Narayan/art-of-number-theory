@@ -55,6 +55,7 @@ interface StoryDockProps {
   speed: number;
   hoverTag: string | null;
   collapsed?: boolean;
+  hasVisualCanvas?: boolean;
   practiceMode?: boolean;
   solutionRevealed?: boolean;
   revealAllSteps?: boolean;
@@ -88,6 +89,7 @@ export const StoryDock = memo(function StoryDock({
   speed,
   hoverTag,
   collapsed = false,
+  hasVisualCanvas = true,
   practiceMode = false,
   solutionRevealed = true,
   revealAllSteps = true,
@@ -105,6 +107,7 @@ export const StoryDock = memo(function StoryDock({
   onHoverTag,
 }: StoryDockProps) {
   const dockIsland = useFloatingIsland<HTMLElement>('dock', islandController);
+  const isAlgebraicCompact = !hasVisualCanvas && !collapsed;
   const hideAllPracticeSpoilers = sessionView
     ? sessionView.hidePracticeSpoilers
     : practiceMode && !solutionRevealed;
@@ -157,15 +160,15 @@ export const StoryDock = memo(function StoryDock({
     <section
       id="storyDock"
       {...dockIsland.props}
-      className={`island ${dockIsland.className} ${collapsed ? 'is-collapsed' : ''}`}
-      aria-label="Proof playback and symbolic steps"
+      className={`island ${dockIsland.className} ${!hasVisualCanvas ? 'is-algebraic-compact' : ''} ${collapsed ? 'is-collapsed' : ''}`}
+      aria-label={hasVisualCanvas ? 'Proof playback and symbolic steps' : 'Proof navigation and steps'}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
       {/* Smooth-fading GPU-composited playback progress bar (zero React re-renders during playback) */}
       <div
         ref={progressBarRef}
-        className={`play-progress ${!isPlaying ? 'idle' : ''}`}
+        className={`play-progress ${!isPlaying || !hasVisualCanvas ? 'idle' : ''}`}
       />
 
       {!collapsed && guidedSession && (
@@ -223,7 +226,7 @@ export const StoryDock = memo(function StoryDock({
               type="button"
               onClick={onToggleCollapse}
               className="text-left min-w-0 flex-1 flex items-center gap-1.5 bg-transparent border-0 p-0 cursor-pointer"
-              aria-label="Expand proof steps and formulas"
+              aria-label={hasVisualCanvas ? 'Expand proof steps and formulas' : 'Expand proof steps'}
             >
               <span className="text-[12px] font-bold text-[var(--ink)] truncate">
                 {hideAllPracticeSpoilers ? title : step?.label || title}
@@ -256,7 +259,7 @@ export const StoryDock = memo(function StoryDock({
         </div>
 
         <div className="transport-group">
-          {!collapsed && (
+          {!collapsed && hasVisualCanvas && (
             <>
               <button
                 type="button"
@@ -297,17 +300,23 @@ export const StoryDock = memo(function StoryDock({
             <ChevronLeft size={16} />
           </button>
 
-          <button
-            type="button"
-            id="playPauseBtn"
-            className={`tool-btn ${collapsed ? 'icon-only' : ''} ${isPlaying ? 'active' : ''}`}
-            onClick={onTogglePlay}
-            title="Play / Pause proof animation (Space)"
-            aria-label={isPlaying ? 'Pause proof' : 'Play proof'}
-          >
-            {isPlaying ? <Pause size={14} /> : <Play size={14} />}
-            {!collapsed && <span className="play-label">{isPlaying ? 'Pause' : 'Play'}</span>}
-          </button>
+          {hasVisualCanvas ? (
+            <button
+              type="button"
+              id="playPauseBtn"
+              className={`tool-btn ${collapsed ? 'icon-only' : ''} ${isPlaying ? 'active' : ''}`}
+              onClick={onTogglePlay}
+              title="Play / Pause proof animation (Space)"
+              aria-label={isPlaying ? 'Pause proof' : 'Play proof'}
+            >
+              {isPlaying ? <Pause size={14} /> : <Play size={14} />}
+              {!collapsed && <span className="play-label">{isPlaying ? 'Pause' : 'Play'}</span>}
+            </button>
+          ) : isAlgebraicCompact && !hideAllPracticeSpoilers ? (
+            <span className="dock-step-counter" aria-live="polite">
+              {stepIdx + 1} / {Math.max(1, steps.length)}
+            </span>
+          ) : null}
 
           <button
             type="button"
@@ -320,7 +329,7 @@ export const StoryDock = memo(function StoryDock({
             <ChevronRight size={16} />
           </button>
 
-          {!collapsed && (
+          {!collapsed && hasVisualCanvas && (
             <button
               type="button"
               className="tool-btn icon-only"
@@ -338,7 +347,13 @@ export const StoryDock = memo(function StoryDock({
               id="dockCollapseBtn"
               className="tool-btn icon-only dock-collapse-btn"
               onClick={onToggleCollapse}
-              title={collapsed ? 'Expand steps & formulas' : 'Collapse dock to mini bar'}
+              title={
+                collapsed
+                  ? hasVisualCanvas
+                    ? 'Expand steps & formulas'
+                    : 'Expand proof steps'
+                  : 'Collapse dock to mini bar'
+              }
               aria-label={collapsed ? 'Expand steps dock' : 'Collapse steps dock'}
               aria-expanded={!collapsed}
             >
@@ -370,8 +385,8 @@ export const StoryDock = memo(function StoryDock({
         </div>
       )}
 
-      {/* Symbolic Formula Strip (hidden in Practice Mode until steps are revealed) */}
-      {!collapsed && !hideAllPracticeSpoilers && (
+      {/* Symbolic Formula Strip (hidden in compact algebraic mode and in Practice Mode until steps are revealed) */}
+      {!collapsed && !isAlgebraicCompact && !hideAllPracticeSpoilers && (
         <div id="formulaStrip" aria-label="Symbolic identities">
           {chips.length > 0 ? (
             chips.map((chip, idx) => {

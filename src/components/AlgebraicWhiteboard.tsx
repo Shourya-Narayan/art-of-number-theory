@@ -16,10 +16,10 @@ import {
   Star,
   XCircle,
 } from 'lucide-react';
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { ALL_PROOF_ITEMS, ITEMS_BY_CHAPTER } from '../data/catalogIndex';
 import { getContentId, type ContentId } from '../data/contentIdentity';
-import type { AlgebraicStep, ProofItemData, ProofSummary } from '../data/types';
+import type { AlgebraicStep, ItemKind, ProofItemData, ProofSummary } from '../data/types';
 import type {
   ConfidenceRating,
   PracticeAttemptOutcome,
@@ -48,6 +48,7 @@ import { getCatalogProofGraph, getProofNeighborhood } from '../engine/proofGraph
 import { toSafeItemKey } from '../lib/studyValidation';
 import { MathBlock, MathText } from './MathText';
 import { ProofDependencyGraph } from './ProofDependencyGraph';
+import { ProofOutlineRail, type ProofOutlineSection } from './ProofOutlineRail';
 import {
   formatMapJumpButton,
   getMasteryDisplayMeta,
@@ -94,6 +95,123 @@ const ATTEMPT_OUTCOME_LABELS: Record<PracticeAttemptOutcome, string> = {
   revealed_solution: 'Needed solution',
   skipped: 'Skipped',
 };
+
+const ITEM_KIND_LABELS: Record<ItemKind, string> = {
+  Bridge: 'Foundation Bridge',
+  Def: 'Definition',
+  Thm: 'Theorem',
+  Lem: 'Lemma',
+  WE: 'Worked Example',
+  L1: 'Level 1 Problem',
+  L2: 'Level 2 Problem',
+  L3: 'Level 3 Challenge',
+  Ref: 'Reference',
+};
+
+interface OutlineRailSyncProps {
+  containerRef: RefObject<HTMLElement | null>;
+  sectionRefs: RefObject<Record<string, HTMLElement | null>>;
+  stepRefs: RefObject<Array<HTMLDivElement | null>>;
+  sections: ReadonlyArray<ProofOutlineSection>;
+  resetKey: string;
+  onJumpSection: (id: string) => void;
+}
+
+const OutlineRailSync = memo(function OutlineRailSync({
+  containerRef,
+  sectionRefs,
+  stepRefs,
+  sections,
+  resetKey,
+  onJumpSection,
+}: OutlineRailSyncProps) {
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSectionId, setActiveSectionId] = useState<string | null>(
+    () => sections[0]?.id ?? null
+  );
+
+  // Reset rail highlights cleanly when switching proofs or solutions
+  useEffect(() => {
+    setScrollProgress(0);
+    setActiveSectionId(sections[0]?.id ?? null);
+  }, [resetKey]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const container = containerRef.current;
+    if (!container || sections.length === 0) return;
+
+    let rafId: number | null = null;
+
+    const getSectionNode = (section: ProofOutlineSection): HTMLElement | null => {
+      if (section.kind === 'step' && section.stepIndex !== undefined) {
+        return stepRefs.current[section.stepIndex] ?? null;
+      }
+      return sectionRefs.current[section.id] ?? null;
+    };
+
+    const syncFromScroll = () => {
+      rafId = null;
+      const el = containerRef.current;
+      if (!el || sections.length === 0) return;
+
+      const maxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
+      const rawProgress = maxScroll > 1 ? Math.min(1, Math.max(0, el.scrollTop / maxScroll)) : 0;
+      const quantizedProgress = Math.round(rawProgress * 200) / 200;
+
+      const containerRect = el.getBoundingClientRect();
+      const scrollPadTop = parseFloat(window.getComputedStyle(el).scrollPaddingTop) || 88;
+      const activationY = containerRect.top + scrollPadTop + 36;
+
+      let nextActive: string | null = sections[0]?.id ?? null;
+      if (maxScroll > 1 && el.scrollTop >= maxScroll - 8) {
+        nextActive = sections[sections.length - 1]?.id ?? nextActive;
+      } else {
+        for (const section of sections) {
+          const node = getSectionNode(section);
+          if (!node) continue;
+          if (node.getBoundingClientRect().top <= activationY) {
+            nextActive = section.id;
+          }
+        }
+      }
+
+      setScrollProgress((prev) => (prev === quantizedProgress ? prev : quantizedProgress));
+      setActiveSectionId((prev) => (prev === nextActive ? prev : nextActive));
+    };
+
+    const scheduleSync = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(syncFromScroll);
+    };
+
+    scheduleSync();
+    container.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
+
+    return () => {
+      container.removeEventListener('scroll', scheduleSync);
+      window.removeEventListener('resize', scheduleSync);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
+  }, [containerRef, sectionRefs, stepRefs, sections, resetKey]);
+
+  const resolvedActiveId =
+    activeSectionId && sections.some((s) => s.id === activeSectionId)
+      ? activeSectionId
+      : (sections[0]?.id ?? null);
+
+  return (
+    <ProofOutlineRail
+      sections={sections}
+      activeSectionId={resolvedActiveId}
+      scrollProgress={scrollProgress}
+      onJumpSection={onJumpSection}
+    />
+  );
+});
 
 function getCompletedEntryStatusMeta(entry: GuidedSessionItem): {
   label: string;
@@ -147,6 +265,7 @@ export interface AlgebraicWhiteboardProps {
   revealAllSteps: boolean;
   hoverTag: string | null;
   splitMode?: boolean;
+  notesOpen?: boolean;
   hasModeToggle?: boolean;
   studyOrderMode?: StudyOrderMode;
   itemLearningSummary?: ItemLearningSummary | null;
@@ -202,6 +321,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   revealAllSteps,
   hoverTag,
   splitMode = false,
+  notesOpen = false,
   hasModeToggle = false,
   studyOrderMode = 'arcs',
   itemLearningSummary = null,
@@ -225,8 +345,10 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   completedSessionSummary = null,
 }: AlgebraicWhiteboardProps) {
   const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
   const containerRef = useRef<HTMLDivElement | null>(null);
   const depGraphWrapRef = useRef<HTMLDivElement | null>(null);
+  const skipNextAutoStepScrollRef = useRef(false);
   const middlePanRef = useRef<{
     pointerId: number;
     startX: number;
@@ -336,6 +458,11 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
     const didRevealPractice = practiceMode && solutionRevealed && !prev.revealed;
     if (!didStepChange && !didRevealPractice) return;
 
+    if (skipNextAutoStepScrollRef.current) {
+      skipNextAutoStepScrollRef.current = false;
+      return;
+    }
+
     const node = stepRefs.current[activeStepIdx];
     if (node) {
       node.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -415,8 +542,127 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   const showSteps = !practiceMode || solutionRevealed;
   const maxVisibleStepIdx =
     !practiceMode || revealAllSteps ? steps.length - 1 : activeStepIdx;
+  const visibleStepCount = showSteps ? Math.min(steps.length, maxVisibleStepIdx + 1) : 0;
   const showTakeaway =
     !practiceMode || revealAllSteps || (solutionRevealed && activeStepIdx >= steps.length - 1);
+  const kindLabel = ITEM_KIND_LABELS[item.kind];
+  const hasMasteryPill = Boolean(
+    currentMastery &&
+      currentMasteryDisplay &&
+      (currentMastery.tier !== 'unseen' || currentMastery.needsReview)
+  );
+  const hasSessionPhasePill = Boolean(sessionView && sessionView.supportsPracticeMode);
+  const hasHeaderStatusRow = Boolean(
+    item.isPyq ||
+      showEssential ||
+      showLowProb ||
+      hasMasteryPill ||
+      hasSessionPhasePill ||
+      item.bookFigure
+  );
+  const outlineSections = useMemo<ProofOutlineSection[]>(() => {
+    const list: ProofOutlineSection[] = [
+      {
+        id: 'wb-sec-statement',
+        label:
+          item.kind === 'Bridge'
+            ? 'Setup'
+            : item.kind === 'Def'
+              ? 'Definition'
+              : item.kind === 'Thm' || item.kind === 'Lem'
+                ? 'Statement'
+                : 'Problem',
+        kind: 'section',
+      },
+    ];
+
+    if (!practiceMode || keyIdeaVisible || solutionRevealed) {
+      list.push({ id: 'wb-sec-idea', label: 'Core Idea', kind: 'section' });
+    }
+
+    if ((!practiceMode || solutionRevealed) && item.toyExample) {
+      list.push({ id: 'wb-sec-example', label: 'Example', kind: 'section' });
+    }
+
+    if (showSteps && visibleStepCount > 0) {
+      list.push({ id: 'wb-sec-steps', label: 'Steps', kind: 'section' });
+      for (let idx = 0; idx < visibleStepCount; idx++) {
+        const step = steps[idx];
+        if (!step) continue;
+        list.push({
+          id: `wb-sec-step-${idx}`,
+          label: step.label,
+          kind: 'step',
+          stepIndex: idx,
+        });
+      }
+    }
+
+    if (showTakeaway) {
+      list.push({ id: 'wb-sec-takeaway', label: 'Takeaway', kind: 'section' });
+      if (item.pitfall) {
+        list.push({ id: 'wb-sec-pitfall', label: 'Watch Out', kind: 'section' });
+      }
+      if (item.quickCheck) {
+        list.push({ id: 'wb-sec-check', label: 'Quick Check', kind: 'section' });
+      }
+      if (hasNeighborhood) {
+        list.push({ id: 'wb-sec-map', label: 'Proof Map', kind: 'section' });
+      }
+    }
+
+    return list;
+  }, [
+    item.kind,
+    item.toyExample,
+    item.pitfall,
+    item.quickCheck,
+    practiceMode,
+    keyIdeaVisible,
+    solutionRevealed,
+    showSteps,
+    visibleStepCount,
+    steps,
+    showTakeaway,
+    hasNeighborhood,
+  ]);
+  const handleJumpOutlineSection = useCallback(
+    (id: string) => {
+      if (typeof window === 'undefined') return;
+      const container = containerRef.current;
+      if (!container) return;
+
+      let targetNode: HTMLElement | null = null;
+      if (id.startsWith('wb-sec-step-')) {
+        const idx = Number.parseInt(id.slice('wb-sec-step-'.length), 10);
+        if (!Number.isNaN(idx)) {
+          targetNode = stepRefs.current[idx] ?? null;
+          if (idx !== activeStepIdx) {
+            skipNextAutoStepScrollRef.current = true;
+            onSelectStep(idx);
+          }
+        }
+      } else {
+        targetNode = sectionRefs.current[id] ?? null;
+      }
+
+      if (!targetNode) return;
+      const containerRect = container.getBoundingClientRect();
+      const targetRect = targetNode.getBoundingClientRect();
+      const scrollPadTop = parseFloat(window.getComputedStyle(container).scrollPaddingTop) || 88;
+      const top = Math.max(0, container.scrollTop + (targetRect.top - containerRect.top) - scrollPadTop);
+      const reducedMotion =
+        document.documentElement.dataset.reducedMotion === 'true' ||
+        window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
+
+      container.scrollTo({
+        top,
+        behavior: reducedMotion ? 'auto' : 'smooth',
+      });
+    },
+    [activeStepIdx, onSelectStep]
+  );
+  const outlineResetKey = `${contentId}/${altSolIdx}`;
   const activeConfidence: ConfidenceLevel | null =
     sessionConfidence ?? effectiveSummary?.latestConfidence ?? null;
   const effectiveLoggedOutcome = loggedAttemptOutcome ?? loggedOutcome;
@@ -446,20 +692,21 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   };
 
   return (
-    <section
-      ref={containerRef}
-      id="algebraicWhiteboard"
-      className={`algebraic-viewport ${splitMode ? 'split-pane' : ''} ${hasModeToggle ? 'has-mode-toggle' : ''} ${isMiddlePanning ? 'cursor-grabbing select-none' : ''}`}
-      aria-label={`${item.badge} Algebraic Proof Whiteboard`}
-      onMouseDown={handleMiddleMouseDown}
-      onAuxClick={(e) => {
-        if (e.button === 1) e.preventDefault();
-      }}
-      onPointerDown={handleMiddlePointerDown}
-      onPointerMove={handleMiddlePointerMove}
-      onPointerUp={handleMiddlePointerUp}
-      onPointerCancel={handleMiddlePointerUp}
-    >
+    <>
+      <section
+        ref={containerRef}
+        id="algebraicWhiteboard"
+        className={`algebraic-viewport ${splitMode ? 'split-pane' : ''} ${hasModeToggle ? 'has-mode-toggle' : ''} ${isMiddlePanning ? 'cursor-grabbing select-none' : ''}`}
+        aria-label={`${item.badge} Algebraic Proof Whiteboard`}
+        onMouseDown={handleMiddleMouseDown}
+        onAuxClick={(e) => {
+          if (e.button === 1) e.preventDefault();
+        }}
+        onPointerDown={handleMiddlePointerDown}
+        onPointerMove={handleMiddlePointerMove}
+        onPointerUp={handleMiddlePointerUp}
+        onPointerCancel={handleMiddlePointerUp}
+      >
       <div className="space-y-4 sm:space-y-5 pb-6">
         {/* Completed Guided Session Summary Card */}
         {completedSessionSummary && (
@@ -545,36 +792,38 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
         {/* Header Strip */}
         <div className="sketch-card px-4 sm:px-5 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div className="min-w-0 flex-1 space-y-1.5">
-            <div className="flex items-center gap-1.5 flex-wrap">
+            <div className="flex items-center gap-x-2 gap-y-1 flex-wrap">
               <span className="proof-badge">{item.badge}</span>
-              <span className="px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[var(--btn-hover)] text-[var(--muted)] border border-[var(--chip-border)]">
-                Ch.{item.chapter} · {item.kind}
+              <span className="text-[12px] font-medium text-[var(--muted)] leading-snug">
+                Ch.{item.chapter} · {kindLabel}
+                {item.source ? ` · ${item.source}` : ''}
               </span>
-              {item.source && (
-                <span className="px-2 py-0.5 rounded-md text-[10.5px] font-semibold bg-[var(--chip-bg)] text-[var(--ink)] border border-[var(--chip-border)]">
-                  {item.source}
-                </span>
-              )}
-              {item.isPyq && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[var(--red)]/12 text-[var(--red)] border border-[var(--red)]/35">
-                  <Award size={11} />
-                  PYQ
-                </span>
-              )}
-              {showEssential && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold)]/35">
-                  <Star size={10} fill="currentColor" />
-                  Essential
-                </span>
-              )}
-              {showLowProb && (
-                <span className="text-[11px] font-semibold text-[var(--muted)] px-1">
-                  Bonus Deep Proof
-                </span>
-              )}
-              {currentMastery &&
-                currentMasteryDisplay &&
-                (currentMastery.tier !== 'unseen' || currentMastery.needsReview) && (
+            </div>
+
+            <h2 className="hand-heading text-[26px] sm:text-[31px] font-bold text-[var(--ink)] leading-snug sm:leading-tight m-0">
+              {item.title}
+            </h2>
+
+            {hasHeaderStatusRow && (
+              <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
+                {item.isPyq && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold leading-none bg-[var(--red)]/12 text-[var(--red)] border border-[var(--red)]/35">
+                    <Award size={11} />
+                    PYQ
+                  </span>
+                )}
+                {showEssential && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold leading-none bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold)]/35">
+                    <Star size={10} fill="currentColor" />
+                    Essential
+                  </span>
+                )}
+                {showLowProb && (
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10.5px] font-semibold leading-none bg-[var(--violet)]/10 text-[var(--violet)] border border-[var(--violet)]/28">
+                    Bonus Deep Proof
+                  </span>
+                )}
+                {hasMasteryPill && currentMastery && currentMasteryDisplay && (
                   <span
                     data-testid="whiteboard-mastery-pill"
                     title={currentMastery.reasons.join(' · ')}
@@ -583,24 +832,20 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                     {currentMasteryDisplay.label}
                   </span>
                 )}
-              {sessionView && sessionView.supportsPracticeMode && (
-                <span
-                  data-testid="whiteboard-session-phase"
-                  className="inline-flex items-center px-2 py-0.5 rounded-md border text-[10.5px] font-semibold leading-none tabular-nums bg-[var(--chip-bg)] text-[var(--muted)] border-[var(--chip-border)]"
-                >
-                  {sessionView.phaseStep}/{sessionView.phaseTotal} · {sessionView.phaseLabel}
-                </span>
-              )}
-            </div>
-
-            <h2 className="hand-heading text-[26px] sm:text-[31px] font-bold text-[var(--ink)] leading-snug sm:leading-tight m-0">
-              {item.title}
-            </h2>
-
-            {item.bookFigure && (
-              <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent)]">
-                <BookOpen size={12} />
-                <span>{item.bookFigure}</span>
+                {hasSessionPhasePill && sessionView && (
+                  <span
+                    data-testid="whiteboard-session-phase"
+                    className="inline-flex items-center px-2 py-0.5 rounded-md border text-[10.5px] font-semibold leading-none tabular-nums bg-[var(--accent-soft)]/70 text-[var(--accent)] border-[var(--accent-border)]/75"
+                  >
+                    {sessionView.phaseStep}/{sessionView.phaseTotal} · {sessionView.phaseLabel}
+                  </span>
+                )}
+                {item.bookFigure && (
+                  <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent)] pl-0.5">
+                    <BookOpen size={12} />
+                    <span>{item.bookFigure}</span>
+                  </span>
+                )}
               </div>
             )}
           </div>
@@ -868,7 +1113,13 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           )}
 
         {/* Statement / Problem Box */}
-        <div className="sketch-card sketch-statement px-4 sm:px-5 py-4 sm:py-4.5">
+        <div
+          ref={(el) => {
+            sectionRefs.current['wb-sec-statement'] = el;
+          }}
+          data-outline-section="wb-sec-statement"
+          className="sketch-card sketch-statement px-4 sm:px-5 py-4 sm:py-4.5"
+        >
           <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)] mb-2">
             {item.kind === 'Bridge'
               ? 'Foundation Bridge · Intuition & Setup'
@@ -948,7 +1199,13 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
         {/* Core Idea Callout */}
         {(!practiceMode || keyIdeaVisible || solutionRevealed) && (
-          <div className="marker-wash-blue px-4 sm:px-5 py-4 space-y-3">
+          <div
+            ref={(el) => {
+              sectionRefs.current['wb-sec-idea'] = el;
+            }}
+            data-outline-section="wb-sec-idea"
+            className="marker-wash-blue px-4 sm:px-5 py-4 space-y-3"
+          >
             <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--blue)]">
               <Lightbulb size={14} />
               <span>Core Idea</span>
@@ -979,7 +1236,14 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
         {/* Small Concrete Example */}
         {(!practiceMode || solutionRevealed) && item.toyExample && (
-          <div id="toyExampleCard" className="sketch-card px-4 sm:px-5 py-4 space-y-3">
+          <div
+            ref={(el) => {
+              sectionRefs.current['wb-sec-example'] = el;
+            }}
+            data-outline-section="wb-sec-example"
+            id="toyExampleCard"
+            className="sketch-card px-4 sm:px-5 py-4 space-y-3"
+          >
             <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--green)]">
               <Compass size={14} />
               <span>Small Example · {item.toyExample.title}</span>
@@ -988,7 +1252,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
               <MathText text={item.toyExample.setup} />
             </div>
             {item.toyExample.math.length > 0 && (
-              <div className="px-3.5 sm:px-4 py-3 rounded-xl bg-[var(--bg)] border border-[var(--island-border)] space-y-2 overflow-x-auto">
+              <div className="math-scroll-box px-3.5 sm:px-4 py-3 rounded-xl bg-[var(--bg)] border border-[var(--island-border)] space-y-2 overflow-x-auto">
                 {item.toyExample.math.map((latex, mIdx) => (
                   <MathBlock key={mIdx} latex={latex} />
                 ))}
@@ -1038,62 +1302,114 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
         {/* Step-by-Step Algebraic Derivation Cards */}
         {showSteps && (
-          <div className="space-y-3.5">
-            {steps.slice(0, maxVisibleStepIdx + 1).map((step, idx) => {
-              const isActive = idx === activeStepIdx;
-              const isSpotlight = Boolean(hoverTag && step.tag && hoverTag === step.tag);
-              return (
-                <div
-                  key={`${step.label}-${idx}`}
-                  ref={(el) => {
-                    stepRefs.current[idx] = el;
-                  }}
-                  onClick={() => onSelectStep(idx)}
-                  className={`sketch-step-card px-4 sm:px-5 py-4 cursor-pointer ${
-                    isActive ? 'is-active' : ''
-                  } ${step.isKeyManipulation ? 'is-key' : ''} ${
-                    isSpotlight ? 'is-spotlight' : ''
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
-                    <span className="text-[14.5px] sm:text-[15px] font-semibold tracking-[-0.01em] text-[var(--ink)] flex items-center gap-2 leading-snug">
-                      <span
-                        className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-[11.5px] font-bold shrink-0 tabular-nums ${
-                          isActive
-                            ? 'bg-[var(--accent)] text-white'
-                            : 'bg-[var(--btn-hover)] text-[var(--muted)]'
-                        }`}
-                      >
-                        {idx + 1}
-                      </span>
-                      <span>{step.label}</span>
-                    </span>
-                    {step.isKeyManipulation && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold)]/40">
-                        <Star size={10} fill="currentColor" />
-                        Key Step
-                      </span>
+          <div
+            ref={(el) => {
+              sectionRefs.current['wb-sec-steps'] = el;
+            }}
+            data-outline-section="wb-sec-steps"
+            className="space-y-3.5"
+          >
+            <div className="relative">
+              {steps.slice(0, maxVisibleStepIdx + 1).map((step, idx) => {
+                const isActive = idx === activeStepIdx;
+                const isCompleted = idx < activeStepIdx;
+                const isSpotlight = Boolean(hoverTag && step.tag && hoverTag === step.tag);
+                const hasUpperConnector = idx > 0;
+                const hasLowerConnector = idx < visibleStepCount - 1;
+                const badgeToneClass = isActive
+                  ? 'bg-[var(--accent)] text-white shadow-[0_0_0_3px_var(--accent-soft)]'
+                  : isCompleted
+                    ? 'bg-[color-mix(in_srgb,var(--accent)_16%,var(--bg))] text-[var(--accent)] border border-[var(--accent)]/60'
+                    : 'bg-[var(--prose-card-bg,var(--bg))] text-[var(--muted)] border border-[var(--chip-border)]';
+
+                return (
+                  <div
+                    key={`${step.label}-${idx}`}
+                    className={`relative pb-3.5 last:pb-0 ${splitMode ? '' : 'pl-0 sm:pl-9'}`}
+                  >
+                    {!splitMode && (
+                      <>
+                        {hasUpperConnector && (
+                          <span
+                            aria-hidden="true"
+                            className={`hidden sm:block absolute left-[11px] top-0 h-[15px] w-[2px] transition-colors duration-200 ${
+                              idx <= activeStepIdx
+                                ? 'bg-[var(--accent)]'
+                                : 'bg-[var(--island-border)]'
+                            }`}
+                          />
+                        )}
+                        {hasLowerConnector && (
+                          <span
+                            aria-hidden="true"
+                            className={`hidden sm:block absolute left-[11px] top-[39px] bottom-0 w-[2px] transition-colors duration-200 ${
+                              idx < activeStepIdx
+                                ? 'bg-[var(--accent)]'
+                                : 'bg-[var(--island-border)]'
+                            }`}
+                          />
+                        )}
+                        <span
+                          aria-hidden="true"
+                          onClick={() => onSelectStep(idx)}
+                          className={`hidden sm:inline-flex items-center justify-center absolute left-0 top-[15px] z-[1] w-6 h-6 rounded-full text-[11.5px] font-bold tabular-nums cursor-pointer transition-colors duration-150 ${badgeToneClass}`}
+                        >
+                          {idx + 1}
+                        </span>
+                      </>
                     )}
-                  </div>
 
-                  {step.math && step.math.length > 0 && (
-                    <div className="my-3 px-3.5 sm:px-4 py-3 rounded-xl bg-[var(--bg)] border border-[var(--island-border)] space-y-2 overflow-x-auto">
-                      {step.math.map((latex, mIdx) => (
-                        <MathBlock key={mIdx} latex={latex} />
-                      ))}
+                    <div
+                      ref={(el) => {
+                        stepRefs.current[idx] = el;
+                      }}
+                      data-outline-section={`wb-sec-step-${idx}`}
+                      onClick={() => onSelectStep(idx)}
+                      className={`sketch-step-card px-4 sm:px-5 py-4 cursor-pointer ${
+                        isActive ? 'is-active' : ''
+                      } ${step.isKeyManipulation ? 'is-key' : ''} ${
+                        isSpotlight ? 'is-spotlight' : ''
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                        <span className="text-[14.5px] sm:text-[15px] font-semibold tracking-[-0.01em] text-[var(--ink)] flex items-center gap-2 leading-snug">
+                          <span
+                            className={`${
+                              splitMode ? 'inline-flex' : 'inline-flex sm:hidden'
+                            } items-center justify-center w-6 h-6 rounded-full text-[11.5px] font-bold shrink-0 tabular-nums ${badgeToneClass}`}
+                          >
+                            {idx + 1}
+                          </span>
+                          <span>{step.label}</span>
+                        </span>
+                        {step.isKeyManipulation && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold)]/40">
+                            <Star size={10} fill="currentColor" />
+                            Key Step
+                          </span>
+                        )}
+                      </div>
+
+                      {step.math && step.math.length > 0 && (
+                        <div className="math-scroll-box my-3 px-3.5 sm:px-4 py-3 rounded-xl bg-[var(--bg)] border border-[var(--island-border)] space-y-2 overflow-x-auto">
+                          {step.math.map((latex, mIdx) => (
+                            <MathBlock key={mIdx} latex={latex} />
+                          ))}
+                        </div>
+                      )}
+
+                      <StructuredMathText
+                        text={step.note}
+                        className="text-[15px] sm:text-[15.5px] leading-[1.78] text-[var(--ink)]/92"
+                        variant="compact"
+                        tone="accent"
+                        parseOptions={CALLOUT_PARSE_OPTIONS}
+                      />
                     </div>
-                  )}
-
-                  <StructuredMathText
-                    text={step.note}
-                    className="text-[15px] sm:text-[15.5px] leading-[1.78] text-[var(--ink)]/92"
-                    variant="compact"
-                    tone="accent"
-                    parseOptions={CALLOUT_PARSE_OPTIONS}
-                  />
-                </div>
-              );
-            })}
+                  </div>
+                );
+              })}
+            </div>
 
             {/* Progressive step reveal footer when stepping inside Practice Mode */}
             {practiceMode && !revealAllSteps && activeStepIdx < steps.length - 1 && (
@@ -1123,7 +1439,13 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
         {/* Key Takeaway Band */}
         {showTakeaway && (
-          <div className="marker-wash-gold px-4 sm:px-5 py-4 space-y-1.5">
+          <div
+            ref={(el) => {
+              sectionRefs.current['wb-sec-takeaway'] = el;
+            }}
+            data-outline-section="wb-sec-takeaway"
+            className="marker-wash-gold px-4 sm:px-5 py-4 space-y-1.5"
+          >
             <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--gold)]">
               <Star size={14} fill="currentColor" />
               <span>Key Takeaway</span>
@@ -1140,7 +1462,13 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
         {/* Optional Watch Out Callout */}
         {showTakeaway && item.pitfall && (
-          <div className="marker-wash-red px-4 sm:px-5 py-4 space-y-1.5">
+          <div
+            ref={(el) => {
+              sectionRefs.current['wb-sec-pitfall'] = el;
+            }}
+            data-outline-section="wb-sec-pitfall"
+            className="marker-wash-red px-4 sm:px-5 py-4 space-y-1.5"
+          >
             <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--red)]">
               <AlertTriangle size={14} />
               <span>Watch Out</span>
@@ -1157,7 +1485,14 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
         {/* Quick Check */}
         {showTakeaway && item.quickCheck && (
-          <div id="quickCheckCard" className="sketch-card px-4 sm:px-5 py-4 space-y-3.5">
+          <div
+            ref={(el) => {
+              sectionRefs.current['wb-sec-check'] = el;
+            }}
+            data-outline-section="wb-sec-check"
+            id="quickCheckCard"
+            className="sketch-card px-4 sm:px-5 py-4 space-y-3.5"
+          >
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2 flex-wrap">
                 <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--accent)]">
@@ -1369,7 +1704,14 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
         {/* Interactive Proof Map (hidden in Practice Mode until revealed) */}
         {hasNeighborhood && showTakeaway && (
-          <div ref={depGraphWrapRef} className="pt-1">
+          <div
+            ref={(el) => {
+              depGraphWrapRef.current = el;
+              sectionRefs.current['wb-sec-map'] = el;
+            }}
+            data-outline-section="wb-sec-map"
+            className="pt-1"
+          >
             <ProofDependencyGraph
               item={item}
               onNavigate={onNavigateRef}
@@ -1440,5 +1782,17 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
         )}
       </div>
     </section>
+
+    {!splitMode && !notesOpen && outlineSections.length > 0 && (
+      <OutlineRailSync
+        containerRef={containerRef}
+        sectionRefs={sectionRefs}
+        stepRefs={stepRefs}
+        sections={outlineSections}
+        resetKey={outlineResetKey}
+        onJumpSection={handleJumpOutlineSection}
+      />
+    )}
+    </>
   );
 });

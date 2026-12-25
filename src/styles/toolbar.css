@@ -60,9 +60,9 @@
   flex-shrink: 0;
 }
 
-/* Slightly tighter internal button padding at 1241–1420px so all 4 top islands keep crisp air between them */
+/* Slightly tighter internal button padding at 1241-1420px so all 4 top islands keep crisp air between them */
 @media (max-width: 1420px) and (min-width: 1241px) {
-  .center-island .tool-btn {
+  .center-island .tool-btn:not(.icon-only) {
     padding: 0 7px;
   }
   .top-toolbar .island {
@@ -75,7 +75,7 @@
   .center-island .btn-text {
     display: none;
   }
-  .center-island .tool-btn {
+  .center-island .tool-btn:not(.icon-only) {
     padding: 0 7px;
   }
 }
@@ -113,6 +113,27 @@
   align-items: center;
   gap: 4px;
   padding: 5px 12px;
+}
+
+.top-toolbar .center-island.is-annotate-collapsed {
+  padding: 5px 7px;
+}
+
+.top-toolbar .center-island .annotate-toggle-btn {
+  color: var(--muted);
+  padding: 0 10px;
+}
+
+.top-toolbar .center-island .annotate-toggle-btn:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.top-toolbar .center-island .annotate-close-btn {
+  color: var(--muted);
+}
+
+.top-toolbar .center-island .annotate-close-btn:hover:not(:disabled) {
+  color: var(--ink);
 }
 
 .account-btn {
@@ -153,6 +174,10 @@
   .top-toolbar .island {
     padding: 4px 10px;
     max-width: 100%;
+  }
+
+  .top-toolbar .center-island.is-annotate-collapsed {
+    padding: 4px 7px;
   }
 
   .top-toolbar-left {

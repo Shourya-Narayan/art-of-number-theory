@@ -21,6 +21,7 @@ import {
   Undo2,
   UserCheck,
   UserCircle2,
+  X,
 } from 'lucide-react';
 import { memo, useEffect, useRef, useState } from 'react';
 import type { HistoryEntry } from '../engine/navHistory';
@@ -68,6 +69,7 @@ interface TopToolbarProps {
   settingsOpen: boolean;
   onOpenSettings: (tab?: SettingsTabId) => void;
   islandController: FloatingIslandController;
+  isReadingOnly?: boolean;
 }
 
 export const TopToolbar = memo(function TopToolbar({
@@ -108,9 +110,11 @@ export const TopToolbar = memo(function TopToolbar({
   settingsOpen,
   onOpenSettings,
   islandController,
+  isReadingOnly = false,
 }: TopToolbarProps) {
   const [historyOpen, setHistoryOpen] = useState(false);
   const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
+  const [annotateExpanded, setAnnotateExpanded] = useState(false);
   const historyMenuRef = useRef<HTMLDivElement | null>(null);
   const mobileHistorySheetRef = useRef<HTMLDivElement | null>(null);
   const mobileToolsRef = useRef<HTMLDivElement | null>(null);
@@ -165,6 +169,7 @@ export const TopToolbar = memo(function TopToolbar({
     : 'Sign in';
   const zoomModified = Math.abs(zoom - 1) > 0.005;
   const mobileToolsActive = mobileToolsOpen || tool !== 'drag' || zoomModified;
+  const showFullTools = !isReadingOnly || annotateExpanded || tool !== 'drag';
 
   return (
     <>
@@ -367,92 +372,133 @@ export const TopToolbar = memo(function TopToolbar({
         <div
           id="toolsIsland"
           {...toolsIsland.props}
-          className={`island center-island ${toolsIsland.className}`}
+          className={`island center-island ${isReadingOnly && !showFullTools ? 'is-annotate-collapsed' : ''} ${toolsIsland.className}`}
         >
-          <button
-            type="button"
-            className={`tool-btn ${tool === 'drag' ? 'active' : ''}`}
-            onClick={() => onSelectTool('drag')}
-            title="Drag handles & click nodes (1)"
-          >
-            <Hand size={15} />
-            <span className="btn-text">Drag</span>
-          </button>
-
-          <button
-            type="button"
-            className={`tool-btn ${tool === 'highlight' ? 'active' : ''}`}
-            onClick={() => onSelectTool('highlight')}
-            title="Highlighter chisel (2)"
-          >
-            <Highlighter size={15} />
-            <span className="btn-text">Highlight</span>
-          </button>
-
-          <button
-            type="button"
-            className={`tool-btn ${tool === 'pen' ? 'active' : ''}`}
-            onClick={() => onSelectTool('pen')}
-            title="Marker pen (3)"
-          >
-            <PenTool size={15} />
-            <span className="btn-text">Pen</span>
-          </button>
-
-          <div className="tool-divider" />
-
-          <div className="ink-swatch-group flex items-center gap-1.5 px-1" role="radiogroup" aria-label="Ink color">
-            {INK_SWATCHES.map((sw) => (
+          {isReadingOnly && !showFullTools ? (
+            <button
+              type="button"
+              id="annotateToggleBtn"
+              className="tool-btn annotate-toggle-btn"
+              onClick={() => setAnnotateExpanded(true)}
+              title="Open drawing & highlight tools (2 Highlight, 3 Pen)"
+              aria-expanded={false}
+            >
+              <PenTool size={14} />
+              <span>Annotate</span>
+              {canUndo && (
+                <span
+                  className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"
+                  aria-label="Proof has ink annotations"
+                />
+              )}
+            </button>
+          ) : (
+            <>
               <button
-                key={sw.id}
                 type="button"
-                className={`ink-swatch ${inkColor === sw.id ? 'active' : ''}`}
-                style={{ backgroundColor: theme === 'dark' ? sw.dark : sw.light }}
-                onClick={() => onSelectInk(sw.id)}
-                title={sw.label}
-                aria-label={sw.label}
-                aria-checked={inkColor === sw.id}
-                role="radio"
-              />
-            ))}
-          </div>
+                className={`tool-btn ${tool === 'drag' ? 'active' : ''}`}
+                onClick={() => onSelectTool('drag')}
+                title="Drag handles & click nodes (1)"
+              >
+                <Hand size={15} />
+                <span className="btn-text">Drag</span>
+              </button>
 
-          <div className="tool-divider" />
+              <button
+                type="button"
+                className={`tool-btn ${tool === 'highlight' ? 'active' : ''}`}
+                onClick={() => onSelectTool('highlight')}
+                title="Highlighter chisel (2)"
+              >
+                <Highlighter size={15} />
+                <span className="btn-text">Highlight</span>
+              </button>
 
-          <button
-            type="button"
-            className="tool-btn"
-            onClick={onUndo}
-            disabled={!canUndo}
-            title="Undo scribble (Ctrl+Z)"
-            aria-label="Undo scribble"
-          >
-            <Undo2 size={15} />
-            <span className="btn-text">Undo</span>
-          </button>
+              <button
+                type="button"
+                className={`tool-btn ${tool === 'pen' ? 'active' : ''}`}
+                onClick={() => onSelectTool('pen')}
+                title="Marker pen (3)"
+              >
+                <PenTool size={15} />
+                <span className="btn-text">Pen</span>
+              </button>
 
-          <button
-            type="button"
-            className="tool-btn"
-            onClick={onErase}
-            disabled={!canUndo}
-            title="Clear scribbles"
-            aria-label="Erase scribbles"
-          >
-            <Eraser size={15} />
-            <span className="btn-text">Erase</span>
-          </button>
+              <div className="tool-divider" />
 
-          <button
-            type="button"
-            className="tool-btn"
-            onClick={onReset}
-            title="Reset proof & clear ink (R)"
-            aria-label="Reset proof"
-          >
-            <RotateCcw size={15} />
-            <span className="btn-text">Reset</span>
-          </button>
+              <div className="ink-swatch-group flex items-center gap-1.5 px-1" role="radiogroup" aria-label="Ink color">
+                {INK_SWATCHES.map((sw) => (
+                  <button
+                    key={sw.id}
+                    type="button"
+                    className={`ink-swatch ${inkColor === sw.id ? 'active' : ''}`}
+                    style={{ backgroundColor: theme === 'dark' ? sw.dark : sw.light }}
+                    onClick={() => onSelectInk(sw.id)}
+                    title={sw.label}
+                    aria-label={sw.label}
+                    aria-checked={inkColor === sw.id}
+                    role="radio"
+                  />
+                ))}
+              </div>
+
+              <div className="tool-divider" />
+
+              <button
+                type="button"
+                className="tool-btn"
+                onClick={onUndo}
+                disabled={!canUndo}
+                title="Undo scribble (Ctrl+Z)"
+                aria-label="Undo scribble"
+              >
+                <Undo2 size={15} />
+                <span className="btn-text">Undo</span>
+              </button>
+
+              <button
+                type="button"
+                className="tool-btn"
+                onClick={onErase}
+                disabled={!canUndo}
+                title="Clear scribbles"
+                aria-label="Erase scribbles"
+              >
+                <Eraser size={15} />
+                <span className="btn-text">Erase</span>
+              </button>
+
+              <button
+                type="button"
+                className="tool-btn"
+                onClick={onReset}
+                title="Reset proof & clear ink (R)"
+                aria-label="Reset proof"
+              >
+                <RotateCcw size={15} />
+                <span className="btn-text">Reset</span>
+              </button>
+
+              {isReadingOnly && (
+                <>
+                  <div className="tool-divider" />
+                  <button
+                    type="button"
+                    id="annotateCloseBtn"
+                    className="tool-btn icon-only annotate-close-btn"
+                    onClick={() => {
+                      onSelectTool('drag');
+                      setAnnotateExpanded(false);
+                    }}
+                    title="Hide drawing tools"
+                    aria-label="Hide drawing tools"
+                  >
+                    <X size={14} />
+                  </button>
+                </>
+              )}
+            </>
+          )}
         </div>
       </div>
 

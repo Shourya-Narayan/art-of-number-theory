@@ -29,6 +29,19 @@
   -webkit-overflow-scrolling: touch;
 }
 
+/* Subtle horizontal overflow scroll-fade hints on wide display-math boxes */
+.math-scroll-box {
+  background-image:
+    linear-gradient(to right, var(--bg), var(--bg)),
+    linear-gradient(to left, var(--bg), var(--bg)),
+    linear-gradient(to right, color-mix(in srgb, var(--ink) 14%, transparent), transparent),
+    linear-gradient(to left, color-mix(in srgb, var(--ink) 14%, transparent), transparent);
+  background-position: left center, right center, left center, right center;
+  background-repeat: no-repeat;
+  background-size: 20px 100%, 20px 100%, 12px 100%, 12px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+
 .math-inline {
   display: inline;
   padding-inline: 0.04em;
@@ -121,6 +134,16 @@
   scroll-padding-top: calc(var(--toolbar-bottom) + 56px);
 }
 
+.whiteboard-stage.dock-algebraic-compact .algebraic-viewport:not(.split-pane) {
+  padding-bottom: 118px;
+  scroll-padding-bottom: 118px;
+}
+
+.whiteboard-stage.dock-collapsed .algebraic-viewport:not(.split-pane) {
+  padding-bottom: 86px;
+  scroll-padding-bottom: 86px;
+}
+
 @media (min-width: 1180px) {
   .whiteboard-stage.notes-open .algebraic-viewport:not(.split-pane) {
     right: 468px;
@@ -148,6 +171,11 @@
     padding: calc(var(--toolbar-bottom) + 10px) 12px calc(196px + env(safe-area-inset-bottom, 0px));
     scroll-padding-top: calc(var(--toolbar-bottom) + 14px);
     scroll-padding-bottom: calc(196px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .whiteboard-stage.dock-algebraic-compact .algebraic-viewport:not(.split-pane) {
+    padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px));
   }
 
   .whiteboard-stage.dock-collapsed .algebraic-viewport {

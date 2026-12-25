@@ -155,8 +155,32 @@ function renderProseRun(
             title={label}
             aria-label={label}
             data-theorem-ref={`ch${target.chapter}/${target.id}`}
+            onMouseEnter={(e) => {
+              linkCtx.openPreview?.(target, e.currentTarget, 'hover');
+            }}
+            onMouseLeave={() => {
+              linkCtx.scheduleClosePreview?.();
+            }}
+            onFocus={(e) => {
+              linkCtx.openPreview?.(target, e.currentTarget, 'hover');
+            }}
+            onBlur={() => {
+              linkCtx.scheduleClosePreview?.();
+            }}
             onClick={(e) => {
               e.stopPropagation();
+              const isCoarsePointer =
+                typeof window !== 'undefined' &&
+                Boolean(window.matchMedia?.('(pointer: coarse)').matches);
+              if (
+                isCoarsePointer &&
+                linkCtx.openPreview &&
+                !linkCtx.isPreviewOpenFor?.(target)
+              ) {
+                linkCtx.openPreview(target, e.currentTarget, 'tap');
+                return;
+              }
+              linkCtx.closePreview?.();
               navigate(target);
             }}
           >
