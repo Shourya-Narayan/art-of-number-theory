@@ -219,7 +219,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/thm-9.5': {
     whyItWorks:
-      'Modulo the composite $M = a^n - 1$, every smaller positive power satisfies $1 < a^k < M$, so $\\operatorname{ord}_M(a) = n$ immediately; Theorem 9.2(1) then forces $n \\mid \\varphi(a^n - 1)$.',
+      'Modulo the composite $M = a^n - 1$, every smaller positive power $1 \\le k < n$ satisfies $0 < a^k - 1 < M$, so $M \\nmid (a^k - 1)$ and $\\operatorname{ord}_M(a) = n$ immediately; Theorem 9.2(1) then forces $n \\mid \\varphi(a^n - 1)$.',
     toyExample: {
       title: 'Check n | φ(aⁿ − 1) on a = 2, n = 5 and a = 3, n = 4',
       setup: 'Compute $\\varphi(2^5 - 1)$ and $\\varphi(3^4 - 1)$:',
@@ -450,7 +450,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       result: 'Here $p = 13 \\equiv 5 \\pmod{8}$ achieves both prescribed characters simultaneously, and the Fibonacci entry points match $(5/11) = +1$ and $(5/13) = -1$.',
     },
     quickCheck: {
-      question: 'To guarantee infinitely many primes $p$ with $\\left(\\frac{2}{p}\\right) = -1$ and $\\left(\\frac{q}{p}\\right) = \\left(\\frac{p}{q}\\right)$ (zero QR flip sign for every odd $q$), which congruence mod $8$ should you impose on $p$?',
+      question: 'To guarantee infinitely many primes $p$ with $\\left(\\frac{2}{p}\\right) = -1$ and $\\left(\\frac{q}{p}\\right) = \\left(\\frac{p}{q}\\right)$ (no QR sign flip for any odd $q$), which congruence mod $8$ should you impose on $p$?',
       options: [
         '$p \\equiv 1 \\pmod{8}$',
         '$p \\equiv 3 \\pmod{8}$',

@@ -46,6 +46,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an element has even order $2k$ modulo a prime $p$, its half-power $a^k$ must equal $-1 \\pmod{p}$; remember that this fails for composite moduli, such as $\\operatorname{ord}_{15}(4) = 2$ with $4^1 \\not\\equiv -1 \\pmod{15}$.',
+    pitfall:
+      'Applying part (b) to a composite modulus $n$ or omitting the minimality check $a^k \\not\\equiv 1 \\pmod{p}$. Modulo composite $15$, $\\operatorname{ord}_{15}(4) = 2$ is even yet $4^1 \\not\\equiv -1 \\pmod{15}$ because $15 = 3 \\cdot 5$ splits across $(4 - 1)(4 + 1)$; similarly, knowing only $a^{2k} \\equiv 1 \\pmod{p}$ without exact order $2k$ still permits $a^k \\equiv +1 \\pmod{p}$.',
     relations: [
       { kind: 'requires', target: '9/def-9.1' },
       { kind: 'requires', target: '9/thm-9.2' },
@@ -92,6 +94,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The hypothesis $p > 3$ is sharp: for $p = 3$ the sole primitive root is $2 \\equiv -1 \\pmod{3}$, which is self-inverse, whereas for every $p > 3$ the order $p - 1 \\ge 4$ excludes self-inverses and pairs all generators into $g \\cdot g^{-1} \\equiv 1$.',
+    pitfall:
+      'Overlooking the condition $p > 3$ or confusing the product of primitive roots with Wilson’s product $(p - 1)! \\equiv -1 \\pmod{p}$. At $p = 3$, the sole primitive root is $2 \\equiv -1 \\pmod{3}$, which equals its own inverse and gives product $-1$ rather than $+1$, whereas every $p > 3$ has $p - 1 \\ge 4$ and excludes self-inverse generators.',
     relations: [
       { kind: 'requires', target: '9/thm-9.2' },
       { kind: 'requires', target: '9/thm-9.8' },
@@ -142,6 +146,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Always reduce the numerator modulo $p$ using small signed residues before applying Quadratic Reciprocity, and test $ax^2 + bx + c \\equiv 0 \\pmod{p}$ ($p \\nmid 2a$) by multiplying by $4a$ to evaluate $\\left(\\frac{b^2 - 4ac}{p}\\right)$.',
+    pitfall:
+      'Flipping a composite or negative numerator directly in Quadratic Reciprocity, or testing the discriminant $b^2 - 4ac$ without checking $p \\nmid 2a$. Always peel out $-1$ and powers of $2$ before flipping odd primes (replacing $71$ with $-2 \\pmod{73}$ avoids flipping altogether), and note that if $p \\mid a$ the quadratic collapses to a linear congruence where the discriminant test no longer applies.',
     relations: [
       { kind: 'requires', target: '9/thm-9.12' },
       { kind: 'requires', target: '9/thm-9.14' },
@@ -174,7 +180,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. n = 2026 = 2 · 1013: unique split of prime 1013 = 22² + 23²',
         math: ['x \\equiv y \\pmod{2} \\implies a := \\frac{y + x}{2},\\; b := \\frac{y - x}{2} \\in \\mathbb{Z}, \\qquad a^2 + b^2 = \\frac{x^2 + y^2}{2} = 1013 = 22^2 + 23^2 \\implies (x, y) = (1, 45)'],
-        note: 'Because $x^2 + y^2 = 2026$ is even, $x$ and $y$ share the same parity, making $a = (y + x)/2$ and $b = (y - x)/2$ nonnegative integers with $a^2 + b^2 = 1013$. Trial division up to $31 < \\sqrt{1013}$ confirms $1013 \\equiv 1 \\pmod{4}$ is prime, so uniqueness (Thm 9.18(1)) fixes $\\{a, b\\} = \\{22, 23\\}$ and hence $(x, y) = (1, 45)$.',
+        note: 'Because $x^2 + y^2 = 2026$ is even, $x$ and $y$ share the same parity, making $a = (y + x)/2$ and $b = (y - x)/2$ nonnegative integers with $a \\ge b \\ge 0$ and $a^2 + b^2 = 1013$. Trial division up to $31 < \\sqrt{1013}$ confirms $1013 \\equiv 1 \\pmod{4}$ is prime, so uniqueness (Thm 9.18(1)) fixes $(a, b) = (23, 22)$ and hence $(x, y) = (1, 45)$.',
         isKeyManipulation: true,
         tag: 'sq-2026',
         chips: [{ text: '$2026 \\implies (1, 45)$ unique', tone: 'green', tag: 'sq-2026' }],
@@ -189,6 +195,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To list all representations $x^2 + y^2 = n$, peel off every factor $q^2$ ($q \\equiv 3 \\pmod{4}$) using Theorem 9.16, and reduce $x^2 + y^2 = 2m$ to $a^2 + b^2 = m$ via $a = (y + x)/2$, $b = (y - x)/2$.',
+    pitfall:
+      'Omitting the boundary pair $(0, 45)$ for $2025 = 0^2 + 45^2$ when the problem asks for $0 \\le x \\le y$, or failing to certify that $1013$ is prime before declaring $(1, 45)$ unique for $2026$. If $1013$ factored into two primes congruent to $1 \\pmod{4}$, Brahmagupta–Fibonacci would produce two distinct representations.',
     relations: [
       { kind: 'requires', target: '9/thm-9.16' },
       { kind: 'requires', target: '9/thm-9.18' },
@@ -246,6 +254,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Keep the $p = 7$ table as a quick sanity check for Chapter 9 identities: orders divide $p - 1$, primitive roots sit at $\\gcd(k, p - 1) = 1$, and quadratic residues are the even powers of any primitive root.',
+    pitfall:
+      'Stopping the primitive-root check at $g^{(p-1)/2} \\not\\equiv 1 \\pmod{p}$ and declaring $6$ a primitive root modulo $7$ because $6^3 \\equiv -1 \\not\\equiv 1 \\pmod{7}$. You must test $g^{(p-1)/q} \\not\\equiv 1 \\pmod{p}$ for every prime $q \\mid (p - 1)$: here $q = 3$ checks $6^2 \\equiv 1 \\pmod{7}$, showing $\\operatorname{ord}_7(6) = 2 < 6$.',
     relations: [
       { kind: 'requires', target: '9/def-9.1' },
       { kind: 'requires', target: '9/thm-9.2' },
@@ -299,6 +309,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever solutions to $f^{(n)}(z) = z$ partition by minimal period $d \\mid n$, count all fixed points of $f^{(m)}$ first to form $\\sum_{d \\mid m} N(d)$, then recover $N(n)$ via Möbius inversion or Inclusion–Exclusion over the prime divisors of $n$.',
+    pitfall:
+      'Reporting all $2^{2025} - 1$ solutions of $f^{(2025)}(z) = z$ instead of isolating exact minimal period $2025$, or subtracting $2^{675} - 1$ and $2^{405} - 1$ without adding back their shared overlap $2^{135} - 1$. Also avoid writing $2^n$ instead of $2^n - 1$: because $z = 0$ does not lie on $S^1$, $z^{2^n} = z$ simplifies to $z^{2^n - 1} = 1$.',
     relations: [
       { kind: 'requires', target: '9/thm-9.2' },
     ],
@@ -345,6 +357,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Any integer quadratic $ax^2 + bx + c$ with $a, b, c$ all odd satisfies $\\Delta = b^2 - 4ac \\equiv 5 \\pmod{8}$, which rules out rational roots immediately because $5$ is not a square modulo $8$.',
+    pitfall:
+      'Stopping after checking the discriminant $\\Delta = b^2 - 4ac$ modulo $4$: because $\\Delta \\equiv 1 \\pmod{4}$ is a valid square modulo $4$, a mod-$4$ test reveals no contradiction. Whenever $b$ is odd and the term $4ac$ carries a factor of $4$, step up to modulo $8$ where $b^2 \\equiv 1 \\pmod{8}$ forces $\\Delta \\equiv 5 \\pmod{8}$.',
     relations: [
       { kind: 'requires', target: '9/thm-9.14' },
       { kind: 'motivates', target: '9/l2.3' },
@@ -392,6 +406,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For base-$10$ square obstructions with possible trailing zeros, compare $v_2(m)$ against $v_5(m)$ directly: any non-zero tail $r$ with $v_2(r) \\not\\equiv v_5(r) \\pmod{2}$ rules out $m$ being a square regardless of how many zeros follow.',
+    pitfall:
+      'Checking only the units digit (which fails because $4^2 = 16$ and $6^2 = 36$ both end in $6$) or assuming $m$ itself ends in $6$ without stripping trailing zeros first. If $m$ has $t \\ge 1$ trailing zeros (such as $600$), $m \\equiv 0 \\pmod{4}$ hides the mod-$4$ obstruction until you factor out $10^t$ and compare $v_2(m) = t + 1$ with $v_5(m) = t$.',
     relations: [
       { kind: 'motivates', target: '9/l2.4' },
     ],
@@ -439,6 +455,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Parametrizing an odd square as $(2k + 1)^2 = 8 \\cdot \\frac{k(k + 1)}{2} + 1$ identifies $8n + 1 = \\text{square}$ with $n$ being a triangular number, and the consecutive-square squeeze $k^2 < k(k + 1) < (k + 1)^2$ proves $2n$ is never a square for $k \\ge 1$.',
+    pitfall:
+      'Guessing that a triangular number $n = k(k + 1)/2$ cannot itself be a square (refuted immediately by $n = 1$, and also by $n = 36 = 8 \\cdot 9 / 2$), or forgetting where the hypothesis $n > 0$ enters: at $n = 0$ ($k = 0$), both $8n + 1 = 1^2$ and $2n = 0^2$ are squares, so $k \\ge 1$ is essential for the strict squeeze $k^2 < k(k + 1) < (k + 1)^2$.',
   },
   {
     id: 'l2.5',
@@ -481,6 +499,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an equation asks for integer solutions to $x^2 + y^2 = n$, check $n \\bmod 4$ first: $n \\equiv 3 \\pmod{4}$ rules out solutions immediately without requiring factorization.',
+    pitfall:
+      'Assuming the converse of the mod-$4$ test and concluding that $n \\equiv 1 \\pmod{4}$ guarantees a sum-of-two-squares representation (false: $21 = 3 \\cdot 7 \\equiv 1 \\pmod{4}$ fails because $v_3(21) = v_7(21) = 1$ are odd), or factoring $2007 = 3^2 \\cdot 223$ and stopping at the even power $3^2$ without checking $223 \\equiv 3 \\pmod{4}$.',
     relations: [
       { kind: 'requires', target: '9/thm-9.18' },
     ],
@@ -512,12 +532,12 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\gcd(n, p - 1) = 1 \\implies n = 1$', tone: 'blue', tag: 'min-p-minus' }],
       },
       {
-        label: '2. Part (2): n | (2ⁿ + 1) forces ordp(2) | gcd(2n, p − 1) | 2',
-        math: ['n > 1 \\text{ odd},\\; p := P^-(n) \\ge 3: \\quad 2^n \\equiv -1 \\implies 2^{2n} \\equiv 1 \\pmod{p} \\implies d := \\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) \\mid 2'],
-        note: 'Again $2^n + 1$ is odd, so the smallest prime divisor $p$ of $n > 1$ is odd and satisfies $\\gcd(n, p - 1) = 1$. Therefore $\\gcd(2n, p - 1)$ divides $2$, restricting $d = \\operatorname{ord}_p(2)$ to $\\{1, 2\\}$.',
+        label: '2. Part (2): n | (2ⁿ + 1) forces ordp(2) | gcd(2n, p − 1) = 2',
+        math: ['n > 1 \\text{ odd},\\; p := P^-(n) \\ge 3: \\quad 2^n \\equiv -1 \\implies 2^{2n} \\equiv 1 \\pmod{p} \\implies d := \\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2'],
+        note: 'Again $2^n + 1$ is odd, so the smallest prime divisor $p$ of $n > 1$ is odd and satisfies $\\gcd(n, p - 1) = 1$. Since $p - 1$ is even, $\\gcd(2n, p - 1) = 2$, restricting $d = \\operatorname{ord}_p(2)$ to $\\{1, 2\\}$.',
         isKeyManipulation: true,
         tag: 'min-p-plus',
-        chips: [{ text: '$d \\mid \\gcd(2n, p - 1) \\mid 2$', tone: 'green', tag: 'min-p-plus' }],
+        chips: [{ text: '$d \\mid \\gcd(2n, p - 1) = 2$', tone: 'green', tag: 'min-p-plus' }],
       },
       {
         label: '3. Rule out d = 1 to force d = 2, p = 3, and 3 | n',
@@ -529,6 +549,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Choosing $p$ to be the smallest prime divisor of $n$ automatically forces $\\gcd(n, p - 1) = 1$, a standard Olympiad move whenever $n$ divides an exponential expression $a^n \\pm 1$.',
+    pitfall:
+      'Selecting an arbitrary prime factor $p \\mid n$ rather than the smallest prime divisor $p = P^-(n)$, or forgetting to establish $n$ odd first. Only the minimal prime factor guarantees $\\gcd(n, p - 1) = 1$: for $n = 21$, choosing the larger factor $p = 7$ leaves $\\gcd(21, 6) = 3 > 1$ and breaks the order collapse.',
     relations: [
       { kind: 'requires', target: '9/thm-9.2' },
     ],
@@ -573,6 +595,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Observing that $a^{2^k} + 1 = \\Phi_{2^{k+1}}(a)$ unifies WE 9.23 and WE 9.24: evaluating $2$-power cyclotomic polynomials at $2p_1 \\cdots p_m$ gives an elementary proof of Dirichlet’s theorem for every progression $1 \\pmod{2^{k+1}}$.',
+    pitfall:
+      'Applying $2^{k+1} \\mid (p - 1)$ to $p = 2$ (when $a$ is odd, $a^{2^k} + 1$ is even and divisible by $2$, which violates $2^{k+1} \\mid (p - 1)$ for $k \\ge 1$), or omitting the factor $2$ from $a = 2p_1 \\cdots p_m$, which makes $N = a^{2^k} + 1$ even and lets $q = 2$ divide $N$.',
     relations: [
       { kind: 'requires', target: '9/thm-9.2' },
       { kind: 'generalizes', target: '9/we-9.23' },
@@ -621,6 +645,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To prove impossibility for Mordell equations $y^2 = x^3 + c$, shift both sides to a sum of squares $y^2 + d^2 = x^3 + (c + d^2)$ whose cubic side factors, force a factor congruent to $3 \\pmod{4}$, and apply Theorem 9.16.',
+    pitfall:
+      'Extracting a prime divisor $p \\equiv 3 \\pmod{4}$ without checking positivity first: a negative integer congruent to $3 \\pmod{4}$ (such as $-1$ or $-5$) need not have any prime factor congruent to $3 \\pmod{4}$. That is why we use $x^2 - 2x + 4 = (x - 1)^2 + 3 \\ge 3$ rather than $x + 2$ (which can equal $-1$ at $x = -3$ unless $x \\ge -1$ is proved first).',
     relations: [
       { kind: 'requires', target: '9/thm-9.16' },
     ],
@@ -672,6 +698,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Multiplying Legendre indicators $\\frac{1}{4}(1 \\pm (\\frac{a}{p}))(1 \\pm (\\frac{a+1}{p}))$ and pulling out $a^2$ inside $\\left(\\frac{a(a + 1)}{p}\\right)$ gives exact closed formulas for all four consecutive QR/QNR pair counts modulo $p$.',
+    pitfall:
+      'Setting the truncated linear sums $\\sum_{a=1}^{p-2} \\left(\\frac{a}{p}\\right)$ and $\\sum_{a=1}^{p-2} \\left(\\frac{a+1}{p}\\right)$ equal to $0$, or forgetting the factor of $1/4$ from the two indicators. Omitting $a = p - 1$ from the first sum and $a + 1 = 1$ from the second leaves $-\\left(\\frac{-1}{p}\\right)$ and $-1$, producing the exact split between $\\frac{p - 5}{4}$ and $\\frac{p - 3}{4}$.',
     relations: [
       { kind: 'requires', target: '9/def-9.11' },
       { kind: 'requires', target: '9/thm-9.12' },
@@ -718,6 +746,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any safe prime $p = 2q + 1$ ($q \\ge 3$ prime), every quadratic non-residue $a \\not\\equiv -1 \\pmod{p}$ is automatically a primitive root modulo $p$, since $\\left(\\frac{a}{p}\\right) = -1$ rules out orders $1$ and $q$ and $a \\not\\equiv -1$ rules out order $2$.',
+    pitfall:
+      'Checking only $\\left(\\frac{a}{p}\\right) = -1$ without ruling out $\\operatorname{ord}_p(a) = 2$, or applying part (a) when $q \\equiv 3 \\pmod{4}$. For a safe prime with $q \\equiv 3 \\pmod{4}$ (such as $p = 23 = 2 \\cdot 11 + 1$), $p \\equiv 7 \\pmod{8}$ makes $\\left(\\frac{2}{p}\\right) = +1$ (so $2$ has order $q$, not $2q$), while $a = -1$ is a non-residue of order $2$ rather than a primitive root.',
     relations: [
       { kind: 'requires', target: '9/thm-9.12' },
       { kind: 'requires', target: '9/thm-9.14' },

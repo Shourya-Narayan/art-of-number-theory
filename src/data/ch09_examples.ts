@@ -48,6 +48,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'A primitive root $r$ modulo $p$ lifts to every $p^k$ ($k \\ge 2$) whenever $r^{p-1} \\not\\equiv 1 \\pmod{p^2}$ (if that fails, $r + p$ always succeeds), and any odd primitive root modulo $p^k$ automatically generates modulo $2p^k$.',
+    pitfall:
+      'Assuming every primitive root $r$ modulo $p$ lifts to $p^2$, or reusing an even generator modulo $p^2$ (such as $g = 2$) as a primitive root modulo $2p^2$. Here $7$ is primitive modulo $5$ yet $7^4 = 2401 \\equiv 1 \\pmod{25}$ (order $4 < 20$), while $2$ fails modulo $50$ because $\\gcd(2, 50) = 2 > 1$; verify $r^{p-1} \\not\\equiv 1 \\pmod{p^2}$ and add $p^k$ to even generators for $2p^k$.',
     relations: [
       { kind: 'requires', target: '9/def-9.6' },
       { kind: 'requires', target: '9/thm-9.2' },
@@ -121,6 +123,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an order bound on $2$ gives $q \\equiv 1 \\pmod{8}$, quadratic reciprocity upgrades the exponent condition to $2^{(q-1)/2} \\equiv 1 \\pmod{q}$, gaining an extra factor of $2$ in the divisor of $q - 1$.',
+    pitfall:
+      'Applying $q \\equiv 1 \\pmod{2^{n+2}}$ to $n = 0$ or $n = 1$, or overlooking where $n \\ge 2$ enters the proof. For $F_0 = 3$ and $F_1 = 5$, only $3 \\equiv 1 \\pmod{2}$ and $5 \\equiv 1 \\pmod{4}$ hold (not $1 \\pmod{4}$ or $1 \\pmod{8}$), because $n \\ge 2$ is required to guarantee $8 \\mid 2^{n+1} \\mid (q - 1)$ and hence $\\left(\\frac{2}{q}\\right) = +1$.',
     relations: [
       { kind: 'requires', target: '9/thm-9.2' },
       { kind: 'motivates', target: '9/we-9.22' },
@@ -167,6 +171,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For prime divisors of $b^n + 1$, absorbing the odd part of $n = 2^k m$ into the base $a = b^m$ isolates the pure $2$-power order $2^{k+1}$, whereas testing the raw base $b$ when $n = p$ is prime restricts $\\operatorname{ord}_q(b)$ to $\\{2, 2p\\}$.',
+    pitfall:
+      'Dropping the exceptional prime $q = 3$ when $n = p$ is an odd prime, or extending $q \\equiv 1 \\pmod{2n}$ to composite odd $n$. Since $2^p + 1 \\equiv (-1)^p + 1 = 0 \\pmod{3}$, $q = 3$ divides $2^p + 1$ for every odd $p$ (giving order $2$); and for composite odd $n = 15$, $2^{15} + 1 = 3^2 \\cdot 11 \\cdot 331$ has prime factor $11 \\not\\equiv 1 \\pmod{30}$ because $\\operatorname{ord}_{11}(2) = 10$ is a proper divisor of $30$.',
     relations: [
       { kind: 'requires', target: '9/thm-9.2' },
       { kind: 'motivates', target: '9/l3.1' },
@@ -211,6 +217,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whereas the linear expression $4P - 1$ suffices to produce primes congruent to $3 \\pmod{4}$ (Thm 2.10), forcing primes into $1 \\pmod{4}$ requires a quadratic polynomial: $(2P)^2 + 1$ guarantees that every prime factor makes $-1$ a quadratic residue.',
+    pitfall:
+      'Omitting the factor of $2$ inside Euclid’s construction and setting $N = (p_1 p_2 \\cdots p_k)^2 + 1$: because every $p_i \\equiv 1 \\pmod{4}$ is odd, $(p_1 \\cdots p_k)^2 + 1 \\equiv 2 \\pmod{4}$ is even, letting the prime divisor $q = 2 \\not\\equiv 1 \\pmod{4}$ enter unless you include $2$ inside the square (making $N$ odd) or divide out $2$ first.',
     relations: [
       { kind: 'requires', target: '9/thm-9.14' },
       { kind: 'motivates', target: '9/we-9.24' },
@@ -255,6 +263,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Evaluating a cyclotomic polynomial at $mP$ (here $\\Phi_8(2p_1 \\cdots p_k)$) excludes $2$ and every listed prime while forcing $\\operatorname{ord}_q(2p_1 \\cdots p_k) = m$, yielding an elementary proof of Dirichlet’s theorem for $p \\equiv 1 \\pmod{m}$.',
+    pitfall:
+      'Replacing $n^4 + 1 = \\Phi_8(n)$ by a quadratic such as $n^2 - 2$ or $n^2 + 2$ when trying to produce primes $p \\equiv 1 \\pmod{8}$. Odd prime divisors of $n^2 - 2$ satisfy $\\left(\\frac{2}{p}\\right) = +1$, which admits $p \\equiv 7 \\pmod{8}$ (e.g., $3^2 - 2 = 7$), and odd prime divisors of $n^2 + 2$ admit $p \\equiv 3 \\pmod{8}$; isolating $1 \\pmod{8}$ alone requires forcing exact order $8$ via $n^4 + 1$.',
     relations: [
       { kind: 'requires', target: '9/thm-9.2' },
     ],
@@ -285,7 +295,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '2. Compute 29¹³ ≡ −1 (mod 53) and cancel its sign with 2²⁶ ≡ −1',
         math: [
-          '29^2 \\equiv (-24)^2 = 576 \\equiv -7 \\pmod{53} \\implies 29^{13} \\equiv (-24)(-7)^6 \\equiv (-24)(-4)^3 \\equiv 264 \\equiv -1 \\pmod{53}',
+          '29^2 \\equiv (-24)^2 = 576 \\equiv -7 \\pmod{53} \\implies 29^{13} \\equiv (-24)(-7)^6 \\equiv (-24)(-4)^3 \\equiv (-24)(-11) = 264 \\equiv -1 \\pmod{53}',
           '53 \\equiv 5 \\pmod{8} \\implies 2^{26} \\equiv \\left(\\frac{2}{53}\\right) = -1 \\implies 29 \\equiv 29 \\cdot 2^{26} \\cdot 29^{13} = \\big(2^{13} \\cdot 29^7\\big)^2 \\pmod{53}',
         ],
         note: 'Since $29^{13} \\equiv -1$ and $2^{26} \\equiv -1 \\pmod{53}$, their product is $1 \\pmod{53}$. Multiplying $29$ by $2^{26} \\cdot 29^{13}$ turns the odd exponent $1$ of $29$ into the even exponent $14$, exposing an explicit square root.',
@@ -303,6 +313,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any prime $p \\equiv 5 \\pmod{8}$ and quadratic residue $a$, check $a^{(p-1)/4} \\pmod{p}$: if it equals $+1$, then $x \\equiv a^{(p+3)/8}$ is a square root; if it equals $-1$, multiplying by $2^{(p-1)/2} \\equiv -1$ gives the explicit root $x \\equiv 2^{(p-1)/4} a^{(p+3)/8} \\pmod{p}$.',
+    pitfall:
+      'Applying the $p \\equiv 3 \\pmod{4}$ formula $x \\equiv a^{(p+1)/4} \\pmod{p}$ to a prime $p \\equiv 5 \\pmod{8}$ (here $(53 + 1)/4$ is not an integer), or reporting only one root $33$ without its partner $53 - 33 = 20$. For $p \\equiv 5 \\pmod{8}$, you must test $a^{(p-1)/4} \\pmod{p}$ first: $a^{(p+3)/8}$ works only when it equals $+1$, while $-1$ requires multiplying by $2^{(p-1)/4}$.',
     relations: [
       { kind: 'requires', target: '9/thm-9.12' },
       { kind: 'requires', target: '9/thm-9.14' },
@@ -353,6 +365,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Factoring $a^2$ out of $\\left(\\frac{a(c - a)}{p}\\right) = \\left(\\frac{ca^{-1} - 1}{p}\\right)$ converts a quadratic character sum into a complete sum missing one residue, a standard technique for counting points on quadratic curves over $\\mathbb{F}_p$.',
+    pitfall:
+      'Applying the change of variables $u = c a^{-1} - 1$ without separating $a = 0$ and the degenerate case $c \\equiv 0 \\pmod{p}$ first. When $p \\mid c$, $c a^{-1} - 1$ collapses constantly to $-1$ instead of sweeping $\\mathbb{F}_p \\setminus \\{-1\\}$, so $N_p(0) = p + (p - 1)\\left(\\frac{-1}{p}\\right)$ differs sharply from the nonzero formula $N_p(c) = p - \\left(\\frac{-1}{p}\\right)$.',
     relations: [
       { kind: 'requires', target: '9/def-9.11' },
       { kind: 'requires', target: '9/thm-9.12' },
@@ -400,6 +414,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When $p - 1 = 2^m$ is a power of $2$ (a Fermat prime), quadratic non-residues and primitive roots modulo $p$ are the exact same set, so Quadratic Reciprocity alone suffices to certify a generator.',
+    pitfall:
+      'Forgetting either hypothesis "$n \\ge 1$" or "$F_n$ is prime", or assuming every quadratic non-residue is a primitive root for an arbitrary prime $p$. At $n = 0$, $3 \\mid F_0 = 3$; at $n = 5$, $F_5 = 641 \\cdot 6700417$ is composite (with no primitive root by Thm 9.9); and modulo $p = 7$, $6$ is a non-residue yet has order $2 < 6$ because $p - 1$ has an odd prime factor.',
     relations: [
       { kind: 'requires', target: '9/thm-9.12' },
       { kind: 'requires', target: '9/thm-9.15' },

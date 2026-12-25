@@ -12,7 +12,7 @@ export const CH09_BRIDGES: ProofItemData[] = [
     priority: 'essential',
     source: 'Foundation Bridge · Before Def 9.1 & Thm 9.8',
     statement:
-      'Euler’s Theorem shows $a^{\\varphi(m)} \\equiv 1 \\pmod{m}$ whenever $\\gcd(a, m) = 1$, though $a$ often returns to $1$ earlier. The **multiplicative order** $\\operatorname{ord}_m(a)$ is the smallest positive integer $k$ with $a^k \\equiv 1 \\pmod{m}$. When $\\operatorname{ord}_m(a) = \\varphi(m)$, we call $a$ a **primitive root** modulo $m$, meaning its powers generate all $\\varphi(m)$ reduced residues.',
+      'Euler’s Theorem (Thm 5.10) shows $a^{\\varphi(m)} \\equiv 1 \\pmod{m}$ whenever $\\gcd(a, m) = 1$, though $a$ often returns to $1$ earlier. The **multiplicative order** $\\operatorname{ord}_m(a)$ is the smallest positive integer $k$ with $a^k \\equiv 1 \\pmod{m}$. When $\\operatorname{ord}_m(a) = \\varphi(m)$, we call $a$ a **primitive root** modulo $m$, meaning its powers generate all $\\varphi(m)$ reduced residues.',
     keyIdea:
       'The powers $1, a, a^2, \\dots \\pmod{m}$ form a cycle of exact length $d = \\operatorname{ord}_m(a)$, so $a^N \\equiv 1 \\pmod{m}$ holds if and only if $d \\mid N$.',
     whyItWorks:
@@ -33,7 +33,7 @@ export const CH09_BRIDGES: ProofItemData[] = [
         math: [
           'a^{2^k} \\equiv -1 \\pmod{p} \\; (p \\text{ odd}) \\implies a^{2^{k+1}} \\equiv 1,\\; a^{2^k} \\not\\equiv 1 \\implies \\operatorname{ord}_p(a) = 2^{k+1}',
         ],
-        note: 'Squaring gives $a^{2^{k+1}} \\equiv 1 \\pmod{p}$, so $\\operatorname{ord}_p(a) \\mid 2^{k+1}$. Every proper divisor of $2^{k+1}$ divides $2^k$, yet $a^{2^k} \\equiv -1 \\not\\equiv 1 \\pmod{p}$ (since $p$ is odd). Hence $\\operatorname{ord}_p(a) = 2^{k+1}$, forcing $2^{k+1} \\mid (p - 1)$.',
+        note: 'Squaring gives $a^{2^{k+1}} \\equiv 1 \\pmod{p}$, and $a^{2^k} \\equiv -1 \\pmod{p}$ implies $p \\nmid a$, so $\\operatorname{ord}_p(a) \\mid 2^{k+1}$. Every proper divisor of $2^{k+1}$ divides $2^k$, yet $a^{2^k} \\equiv -1 \\not\\equiv 1 \\pmod{p}$ (since $p$ is odd). Hence $\\operatorname{ord}_p(a) = 2^{k+1}$, forcing $2^{k+1} \\mid (p - 1)$.',
         isKeyManipulation: true,
         tag: 'b90-neg1',
         chips: [{ text: '$a^{2^k} \\equiv -1 \\implies 2^{k+1} \\mid (p - 1)$', tone: 'gold', tag: 'b90-neg1' }],
@@ -45,7 +45,7 @@ export const CH09_BRIDGES: ProofItemData[] = [
         ],
         note: 'When $g$ generates $(\\mathbb{Z}/p\\mathbb{Z})^\\times$, writing $x \\equiv g^u$ and $y \\equiv g^v \\pmod{p}$ converts a power congruence $x^k \\equiv y \\pmod{p}$ into the linear congruence $ku \\equiv v \\pmod{p - 1}$, determining both solvability and root count.',
         tag: 'b90-pr',
-        chips: [{ text: '$g^u \\cdot g^v = g^{u+v \\bmod (p-1)}$', tone: 'violet', tag: 'b90-pr' }],
+        chips: [{ text: '$g^u \\cdot g^v \\equiv g^{u+v \\bmod (p-1)} \\pmod{p}$', tone: 'violet', tag: 'b90-pr' }],
       },
       {
         label: '4. Testing whether g is a primitive root mod p',
@@ -60,7 +60,7 @@ export const CH09_BRIDGES: ProofItemData[] = [
     takeaway:
       'Translate $a^N \\equiv 1 \\pmod{p}$ into $\\operatorname{ord}_p(a) \\mid \\gcd(N, p - 1)$, use $a^{2^k} \\equiv -1$ to pin down exact order $2^{k+1}$, and use primitive roots to convert power congruences into linear congruences modulo $p - 1$.',
     pitfall:
-      'Concluding $\\operatorname{ord}_p(a) = k$ from $a^k \\equiv 1 \\pmod{p}$ alone. That congruence only gives $\\operatorname{ord}_p(a) \\mid k$; proper divisors of $k$ must still be ruled out.',
+      'Concluding $\\operatorname{ord}_p(a) = k$ from $a^k \\equiv 1 \\pmod{p}$ alone, or assuming every modulus $m$ has a primitive root. The congruence $a^k \\equiv 1 \\pmod{p}$ gives only $\\operatorname{ord}_p(a) \\mid k$ until proper divisors of $k$ are ruled out, and for composite $m \\notin \\{1, 2, 4, p^k, 2p^k\\}$ no unit ever reaches order $\\varphi(m)$ (Thm 9.9).',
     relations: [
       { kind: 'appliesTo', target: '9/l1.5' },
       { kind: 'motivates', target: '9/def-9.1' },
