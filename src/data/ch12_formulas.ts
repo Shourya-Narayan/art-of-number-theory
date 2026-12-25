@@ -31,8 +31,8 @@ export interface TriageStep {
 export const CH12_TRIAGE_PROTOCOL: TriageStep[] = [
   {
     num: 1,
-    title: 'Classify the Universe',
-    body: 'Is it linear/lattice (Chapter 1), prime-exponent/factoring (Chapter 2), digit/base (Chapter 3), modular/CRT/Euler (Chapters 4 and 5), divisor-sum (Chapter 6), floor/conjugate (Chapter 7), valuation/LTE (Chapter 8), orders/QR/two-squares (Chapter 9), integer polynomial (Chapter 10), or nonlinear Diophantine (Chapter 11)?',
+    title: 'Classify the Problem Domain',
+    body: 'Is it linear/lattice (Chapter 1), prime-exponent/factoring (Chapter 2), digit/base (Chapter 3), modular/CRT/Hensel/Euler (Chapters 4 and 5), divisor-sum (Chapter 6), floor/conjugate (Chapter 7), valuation/LTE (Chapter 8), orders/QR/two-squares (Chapter 9), integer polynomial (Chapter 10), or nonlinear Diophantine (Chapter 11)?',
   },
   {
     num: 2,
@@ -42,7 +42,7 @@ export const CH12_TRIAGE_PROTOCOL: TriageStep[] = [
   {
     num: 3,
     title: 'Audit Hypotheses Before Committing',
-    body: 'Before quoting Euler ($a^{\\varphi(n)} \\equiv 1$), LTE ($v_p(x^n \\pm y^n)$), Beatty, or Zsigmondy, verify $\\gcd(a, n) = 1$, $p \\nmid x, y$, parity of $n$, $4 \\mid x - y$, irrationality, and the three Zsigmondy exceptions.',
+    body: 'Before quoting Euler ($a^{\\varphi(n)} \\equiv 1$), LTE ($v_p(x^n \\pm y^n)$), Beatty, Kronecker, or Zsigmondy, verify $\\gcd(a, n) = 1$, $p \\nmid x, y$, parity of $n$, $4 \\mid (x - y)$, irrationality, all Galois conjugates, and the three Zsigmondy exceptions.',
   },
   {
     num: 4,
@@ -52,7 +52,7 @@ export const CH12_TRIAGE_PROTOCOL: TriageStep[] = [
 ];
 
 /**
- * Section 12.1: Ten Master Formula Reference Cards (Tables 12.1–12.10, verbatim from ch12.pdf pp. 2–7)
+ * Section 12.1: Eleven Master Formula Reference Cards (Tables 12.1–12.11)
  */
 export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
   {
@@ -87,7 +87,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 1.10', chapter: 1, targetId: 'thm-1.10' },
         ],
         formula:
-          '$\\gcd(a, b) = \\gcd(b, a \\bmod b) = \\gcd(a - kb, b)$ ($\\forall k \\in \\mathbb{Z}$); $\\gcd(a, 0) = |a|$.',
+          'For $a, b \\in \\mathbb{Z}$ not both $0$: $\\gcd(a, b) = \\gcd(b, a \\bmod b) = \\gcd(a - kb, b)$ ($\\forall k \\in \\mathbb{Z}$); $\\gcd(a, 0) = |a|$ ($a \\ne 0$).',
         traps:
           'Works for polynomials too: subtract multiples of one generator to eliminate high powers of $n$.',
       },
@@ -98,7 +98,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 1.15', chapter: 1, targetId: 'thm-1.15' },
         ],
         formula:
-          '$\\gcd(a, b) = \\min\\{ax + by > 0 : x, y \\in \\mathbb{Z}\\}$; $a\\mathbb{Z} + b\\mathbb{Z} = \\gcd(a, b)\\mathbb{Z}$, $a\\mathbb{Z} \\cap b\\mathbb{Z} = \\operatorname{lcm}(a, b)\\mathbb{Z}$.',
+          'For $a, b$ not both $0$: $\\gcd(a, b) = \\min\\{ax + by > 0 : x, y \\in \\mathbb{Z}\\}$; $a\\mathbb{Z} + b\\mathbb{Z} = \\gcd(a, b)\\mathbb{Z}$, and for $a, b \\ne 0$, $a\\mathbb{Z} \\cap b\\mathbb{Z} = \\operatorname{lcm}(a, b)\\mathbb{Z}$.',
         traps:
           'Any nonempty $S \\subseteq \\mathbb{Z}$ ($S \\neq \\{0\\}$) closed under subtraction has the form $S = d\\mathbb{Z}$ ($d = \\min S_{>0}$); if $S = \\{0\\}$, $d = 0$.',
       },
@@ -106,9 +106,9 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         concept: 'Euclid’s Lemma',
         refs: [{ label: 'Thm 1.8', chapter: 1, targetId: 'thm-1.8' }],
         formula:
-          'Prime $p \\mid ab \\implies p \\mid a$ or $p \\mid b$; $\\gcd(a, b) = 1$ and $a \\mid bc \\implies a \\mid c$.',
+          'Prime $p \\mid ab \\implies p \\mid a$ or $p \\mid b$; more generally (Thm 1.8(d)), $\\gcd(a, b) = 1$ and $a \\mid bc \\implies a \\mid c$.',
         traps:
-          'Coprimality is mandatory: $6 \\mid 4 \\cdot 3$, yet $6 \\nmid 4$ and $6 \\nmid 3$.',
+          'Coprimality is mandatory: $6 \\mid 4 \\cdot 3$, yet $6 \\nmid 4$ and $6 \\nmid 3$. Also by Thm 1.8(c), $a \\mid c$, $b \\mid c$, and $\\gcd(a, b) = 1 \\implies ab \\mid c$.',
       },
       {
         concept: 'Linear Diophantine',
@@ -116,15 +116,15 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         formula:
           '$ax + by = c$ solvable over $\\mathbb{Z}^2 \\iff d = \\gcd(a, b) \\mid c$; $x = x_0 + \\frac{b}{d}t$, $y = y_0 - \\frac{a}{d}t$ ($t \\in \\mathbb{Z}$).',
         traps:
-          'Divide by $d$ first to get $(A, B, C) = (a/d, b/d, c/d)$. The lattice step is $(B, -A)$. For $a,b>0, c\\ge 0$, the count in $\\mathbb{Z}_{\\ge 0}^2$ is $\\lfloor C/(AB) \\rfloor + 0$ or $1$ ($= \\lfloor dc/(ab) \\rfloor + 0$ or $1$); check the endpoints directly.',
+          'Divide by $d$ first to get $(A, B, C) = (a/d, b/d, c/d)$. The lattice step is $(B, -A)$. For $a, b > 0, c \\ge 0$, the count in $\\mathbb{Z}_{\\ge 0}^2$ is $\\lfloor C/(AB) \\rfloor + 0$ or $1$ ($= \\lfloor dc/(ab) \\rfloor + 0$ or $1$); check the endpoints directly.',
       },
       {
         concept: 'Two-Coin Frobenius',
         refs: [{ label: 'Thm 1.13', chapter: 1, targetId: 'thm-1.13' }],
         formula:
-          'For $a, b \\in \\mathbb{Z}_{>0}$, $\\gcd(a, b) = 1$: largest $n$ outside $a\\mathbb{Z}_{\\ge 0} + b\\mathbb{Z}_{\\ge 0}$ is $ab - a - b$; $(a - 1)(b - 1)/2$ non-representables.',
+          'For $a, b \\ge 2$ with $\\gcd(a, b) = 1$: largest integer outside $a\\mathbb{Z}_{\\ge 0} + b\\mathbb{Z}_{\\ge 0}$ is $ab - a - b$, with $(a - 1)(b - 1)/2$ nonnegative gaps.',
         traps:
-          'Exactly one of $n$ and $(ab - a - b) - n$ is representable. If $x, y \\ge 1$ strictly, bound becomes $ab$.',
+          'For $0 \\le n \\le ab - a - b$, exactly one of $n$ and $(ab - a - b) - n$ is representable. If $x, y \\ge 1$ strictly, the largest non-representable integer shifts up to $ab$.',
       },
     ],
   },
@@ -152,7 +152,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 2.13', chapter: 2, targetId: 'thm-2.13' },
         ],
         formula:
-          '$v_p(ab) = v_p(a) + v_p(b)$; $a \\mid b \\iff v_p(a) \\le v_p(b)\\;\\forall p$; $n = m^k \\iff k \\mid v_p(n)\\;\\forall p$.',
+          'For $a, b, n, k \\in \\mathbb{Z}_{>0}$: $v_p(ab) = v_p(a) + v_p(b)$; $a \\mid b \\iff v_p(a) \\le v_p(b)\\;\\forall p$; $n = m^k \\iff k \\mid v_p(n)\\;\\forall p$.',
         traps:
           'Converts multiplicative divisibility and $k$-th power equations into linear exponent inequalities.',
       },
@@ -163,7 +163,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 2.14', chapter: 2, targetId: 'thm-2.14' },
         ],
         formula:
-          '$\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$; $\\gcd(a, b, c)\\operatorname{lcm}(ab, bc, ca) = abc$ and $\\operatorname{lcm}(a, b, c)\\gcd(ab, bc, ca) = abc$.',
+          'For $a, b, c \\in \\mathbb{Z}_{>0}$: $\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$; $\\gcd(a, b, c)\\operatorname{lcm}(ab, bc, ca) = abc$ and $\\operatorname{lcm}(a, b, c)\\gcd(ab, bc, ca) = abc$.',
         traps:
           '$\\gcd(a, b, c)\\operatorname{lcm}(a, b, c) \\ne abc$ in general; prove identities via $\\alpha \\le \\beta \\le \\gamma$ at any prime $p$.',
       },
@@ -187,15 +187,15 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         formula:
           '$xy + ax + by = k \\iff (x + b)(y + a) = k + ab$; for $c \\neq 0$, $cxy + ax + by = k \\iff (cx + b)(cy + a) = ck + ab$.',
         traps:
-          'Test negative divisor pairs of $k + ab$ as well as positive ones when solving over $\\mathbb{Z}$.',
+          'Test negative divisor pairs as well as positive ones over $\\mathbb{Z}$; for $c \\neq \\pm 1$, retain only divisors $u \\mid (ck + ab)$ with $u \\equiv b \\pmod{c}$ and $(ck + ab)/u \\equiv a \\pmod{c}$.',
       },
       {
         concept: 'Sophie Germain & Cyclotomics',
         refs: [{ label: 'Thm 2.15', chapter: 2, targetId: 'thm-2.15' }],
         formula:
-          '$a^4 + 4b^4 = ((a + b)^2 + b^2)((a - b)^2 + b^2)$; $a^n - b^n$ and odd $a^n + b^n$ series expansions; three-cube identity.',
+          '$a^4 + 4b^4 = ((a + b)^2 + b^2)((a - b)^2 + b^2)$; $a^n - b^n = (a - b)\\sum_{j=0}^{n-1} a^{n-1-j}b^j$ and odd $a^n + b^n$; $a^3 + b^3 + c^3 - 3abc = \\frac{1}{2}(a + b + c)\\sum_{\\mathrm{cyc}}(a - b)^2$.',
         traps:
-          'If $a^n + b^n$ is prime ($a, b > 1$), $n = 2^k$. If $2^n - 1$ is prime, $n$ is prime. Note $\\sum_{\\mathrm{cyc}}(a - b)^2 = 0 \\iff a = b = c$.',
+          'If $a^n + b^n$ is prime ($a, b > 1$), then $n = 2^k$. If $a^n - 1$ is prime ($a \\ge 2, n \\ge 2$), then $a = 2$ and $n$ is prime. Note $\\sum_{\\mathrm{cyc}}(a - b)^2 = 0 \\iff a = b = c$.',
       },
       {
         concept: 'Dirichlet Primes & No Prime Polynomial',
@@ -206,7 +206,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         formula:
           'For $\\gcd(a, d) = 1$, $a + kd$ hits infinitely many primes; no non-constant $P \\in \\mathbb{Z}[X]$ produces only primes for all $n \\ge m$.',
         traps:
-          'Always verify $\\gcd(a, d) = 1$ before quoting Dirichlet; for non-primality, pick $n_0 \\ge m$ with $|P(n_0)| \\ge 2$ and any prime $p \\mid P(n_0)$, which divides $P(n_0 + kp)$ for all $k$.',
+          'Always verify $\\gcd(a, d) = 1$ before quoting Dirichlet; for non-primality, pick $n_0 \\ge m$ with $|P(n_0)| \\ge 2$ and any prime $p \\mid P(n_0)$, which divides $P(n_0 + kp)$ for all $k$ (and $|P(n_0 + kp)| > p$ for large $k$).',
       },
     ],
   },
@@ -226,7 +226,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 3.3', chapter: 3, targetId: 'thm-3.3' },
         ],
         formula:
-          'Unique base-$b$ expansion for $b \\ge 2$; digit count $d_b(N) = \\lfloor\\log_b N\\rfloor + 1 \\iff b^{k-1} \\le N < b^k$.',
+          'For $b \\ge 2$ and $N \\in \\mathbb{Z}_{>0}$: unique base-$b$ expansion; $d_b(N) = \\lfloor\\log_b N\\rfloor + 1 = k \\iff b^{k-1} \\le N < b^k$.',
         traps:
           'Watch fractional carries in $\\lfloor m\\log_{10} n \\rfloor$ unless $\\log_{10} n \\in \\mathbb{Z}$.',
       },
@@ -247,7 +247,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         formula:
           '$2^k, 5^k$: last $k$ digits; $3, 9$: $\\sum d_i$; $11$: $\\sum (-1)^i d_i$; $1001 = 7 \\cdot 11 \\cdot 13$: alternating $3$-digit blocks; $999 = 27 \\cdot 37$: sum of $3$-digit blocks; $101$: alt. $2$-digit blocks.',
         traps:
-          'Shortcut for $13$: $10^6 \\equiv 1 \\pmod{13}$ reduces block indices modulo $6$ with cyclic digit weights $(+1, +10, +9, -1, -10, -9)$.',
+          'Shortcut for $13$: $10^6 \\equiv 1 \\pmod{13}$ reduces decimal digit indices modulo $6$ with cyclic place weights $(+1, -3, -4, -1, +3, +4)$, equivalently $(+1, +10, +9, -1, -10, -9)$.',
       },
       {
         concept: 'Repunit GCD & Divisibility',
@@ -269,9 +269,9 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 3.15', chapter: 3, targetId: 'thm-3.15' },
         ],
         formula:
-          '$N = \\sum_{i=1}^{m} f_i \\cdot i!$ ($0 \\le f_i \\le i$); $q = a_1 + \\sum_{k=2}^{n} \\frac{a_k}{k!}$; Zeckendorf: $N = \\sum F_{k_j}$ uniquely with $k_1 \\ge 2$ and $k_{j+1} \\ge k_j + 2$.',
+          '$N = \\sum_{i=1}^{m} f_i \\cdot i!$ ($0 \\le f_i \\le i$, $f_m > 0$); $q \\in \\mathbb{Q}_{>0}$: $q = a_1 + \\sum_{k=2}^{n} \\frac{a_k}{k!}$ ($a_1 \\ge 0$, $0 \\le a_k \\le k - 1$); Zeckendorf ($F_1 = F_2 = 1$): $N = \\sum F_{k_j}$ uniquely with $k_1 \\ge 2$ and $k_{j+1} \\ge k_j + 2$.',
         traps:
-          'Greedy extraction works for both bases; Zeckendorf uniqueness relies on $\\sum_{j \\ge 0} F_{k - 2j} < F_{k+1}$ (no two adjacent Fibonacci terms).',
+          'Greedy extraction works for all three bases (for $q = u/v$, termination occurs by $k \\le v$); Zeckendorf uniqueness relies on $\\sum_{j \\ge 0} F_{k - 2j} < F_{k+1}$ (with no two adjacent Fibonacci terms).',
       },
     ],
   },
@@ -303,9 +303,9 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         concept: 'Equal Sets Principle',
         refs: [{ label: 'Lem 4.9', chapter: 4, targetId: 'lem-4.9' }],
         formula:
-          'If $S$ is a CRS (or RRS) $\\bmod m$: $S + c$ is a CRS; $aS$ is a CRS/RRS iff $\\gcd(a, m) = 1$; $S^{-1}$ is an RRS.',
+          'For a CRS $S$ and RRS $R$ modulo $m$: $S + c$ is a CRS; $aS$ is a CRS and $aR$ is an RRS iff $\\gcd(a, m) = 1$; $R^{-1} = \\{u^{-1} : u \\in R\\}$ is an RRS.',
         traps:
-          'Drives quick proofs of FLT, Wilson, and Wolstenholme via permutation invariance.',
+          'Drives quick proofs of FLT, Wilson, and Wolstenholme via permutation invariance (note $R + c$ is generally not an RRS).',
       },
       {
         concept: 'Modular Fractions',
@@ -324,7 +324,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         formula:
           'Pairwise coprime $m_i$: $M = \\prod m_i$, $M_i = M/m_i$, $M_i y_i \\equiv 1 \\pmod{m_i}$, $x \\equiv \\sum a_i e_i \\pmod{M}$ ($e_i = M_i y_i$).',
         traps:
-          'Orthogonal idempotents satisfy $e_i^2 \\equiv e_i$, $e_i e_j \\equiv 0$ ($i \\ne j$), $\\sum e_i \\equiv 1 \\pmod{M}$.',
+          'Verify pairwise coprimality $\\gcd(m_i, m_j) = 1$ ($i \\ne j$) first; orthogonal idempotents satisfy $e_i^2 \\equiv e_i$, $e_i e_j \\equiv 0$ ($i \\ne j$), $\\sum e_i \\equiv 1 \\pmod{M}$.',
       },
       {
         concept: 'Non-Coprime CRT',
@@ -335,7 +335,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           'Never multiply non-coprime moduli; split each $m_i$ into prime powers and check compatibility.',
       },
       {
-        concept: 'Roots & Power Traps',
+        concept: 'Roots, Hensel Lifting & Power Traps',
         refs: [
           { label: 'Lem 4.13', chapter: 4, targetId: 'lem-4.13' },
           { label: 'Lem 4.15', chapter: 4, targetId: 'lem-4.15' },
@@ -343,7 +343,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         formula:
           'Degree-$d$ polynomial over $\\mathbb{F}_p$ has $\\le d$ roots; $x^2 \\equiv x \\pmod{n}$ has $2^{\\omega(n)}$ roots. $x^2 \\bmod 8 \\in \\{0, 1, 4\\}$; $x^3 \\bmod 7, 9 \\in \\{0, \\pm 1\\}$.',
         traps:
-          'Do not deduce $x(x - 1) \\equiv 0 \\pmod{n} \\implies x \\equiv 0, 1$ when $n$ is composite.',
+          'Do not deduce $x(x - 1) \\equiv 0 \\pmod{n} \\implies x \\equiv 0, 1$ for composite $n$. Under Hensel lifting $\\bmod p^k$ (Thm 4.16), a simple root ($p \\nmid P\'(r)$) lifts uniquely, while a singular root ($p \\mid P\'(r)$) gives $p$ lifts if $p^{j+1} \\mid P(r)$ and $0$ otherwise.',
       },
     ],
   },
@@ -381,9 +381,9 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Lem 5.16', chapter: 5, targetId: 'lem-5.16' },
         ],
         formula:
-          'Prime $p \\ge 2 \\iff (p - 1)! \\equiv -1 \\pmod{p}$; $\\prod_{(a, n)=1} a \\equiv -1 \\pmod{n}$ iff $n \\in \\{2, 4, p^k, 2p^k\\}$ ($p$ odd), else $+1$.',
+          'Prime $p \\ge 2 \\iff (p - 1)! \\equiv -1 \\pmod{p}$; $\\prod_{\\gcd(a, n) = 1} a \\equiv -1 \\pmod{n}$ iff $n \\in \\{2, 4, p^k, 2p^k\\}$ ($p$ odd prime, $k \\ge 1$), else $+1$.',
         traps:
-          '$(p - k)! \\equiv (-1)^k ((k - 1)!)^{-1} \\pmod{p}$. For composite $n > 4$, $(n - 1)! \\equiv 0 \\pmod{n}$.',
+          'For $1 \\le k \\le p$: $(p - k)! \\equiv (-1)^k ((k - 1)!)^{-1} \\pmod{p}$. For composite $n > 4$, $(n - 1)! \\equiv 0 \\pmod{n}$ (unique exception $n = 4$: $3! \\equiv 2 \\pmod{4}$).',
       },
       {
         concept: 'Euler’s $\\varphi(n)$ & Shift',
@@ -402,7 +402,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         concept: 'Freshman’s Dream & Power Sums',
         refs: [{ label: 'Lem 5.14', chapter: 5, targetId: 'lem-5.14' }],
         formula:
-          '$(x + y)^p \\equiv x^p + y^p \\pmod{p}$; $X^p - X \\equiv \\prod_{a=0}^{p-1}(X - a)$; $\\sum_{a=1}^{p-1} a^k \\equiv -1$ if $(p - 1) \\mid k$, else $0 \\pmod{p}$.',
+          '$(x + y)^p \\equiv x^p + y^p \\pmod{p}$; $X^p - X \\equiv \\prod_{a=0}^{p-1}(X - a)$; for $k \\in \\mathbb{Z}_{\\ge 0}$, $\\sum_{a=1}^{p-1} a^k \\equiv -1 \\pmod{p}$ if $(p - 1) \\mid k$, and $0 \\pmod{p}$ otherwise.',
         traps:
           'Essential for binomial coefficient expansions modulo primes and character sums in $\\mathbb{F}_p$.',
       },
@@ -412,7 +412,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         formula:
           '$\\binom{n}{m} \\equiv \\prod_i \\binom{n_i}{m_i} \\pmod{p}$ from base-$p$ digits $n_i, m_i \\in \\{0, \\dots, p - 1\\}$.',
         traps:
-          '$2 \\nmid \\binom{n}{m} \\iff m_i \\le n_i\\;\\forall i$ (so row $n$ of Pascal’s triangle has $2^{S_2(n)}$ odd entries).',
+          'For $p = 2$: $2 \\nmid \\binom{n}{m} \\iff m_i \\le n_i\\;\\forall i$ in binary (row $n$ of Pascal’s triangle has $2^{S_2(n)}$ odd entries); for general prime $p$, $p \\mid \\binom{n}{m}$ iff $m_i > n_i$ for some digit $i$.',
       },
       {
         concept: 'Wolstenholme’s Theorem',
@@ -428,7 +428,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 5.20', chapter: 5, targetId: 'thm-5.20' },
         ],
         formula:
-          'Lucas/Pocklington: $n - 1 = FR$ ($F > \\sqrt{n}$) with $a^{n-1} \\equiv 1 \\pmod{n}$ and $\\gcd(a^{(n-1)/q} - 1, n) = 1$ ($\\forall q \\mid F$) certifies $n$ prime; Miller-Rabin ($n - 1 = 2^h m$): prime $n$ forces $a^m \\equiv 1$ or $a^{2^j m} \\equiv -1 \\pmod{n}$.',
+          'Lucas/Pocklington: $n - 1 = FR$ ($F > \\sqrt{n}$) with $a^{n-1} \\equiv 1 \\pmod{n}$ and $\\gcd(a^{(n-1)/q} - 1, n) = 1$ ($\\forall q \\mid F$) certifies $n$ prime; Miller-Rabin (odd $n > 1$, $n - 1 = 2^h m$, $m$ odd): prime $n$ ($n \\nmid a$) forces $a^m \\equiv 1$ or $a^{2^j m} \\equiv -1 \\pmod{n}$ for some $0 \\le j < h$.',
         traps:
           'Strong pseudoprime witnesses defeat Carmichael numbers such as $561$ (base $2$ reaches $1$ via $67 \\not\\equiv \\pm 1$).',
       },
@@ -447,9 +447,9 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         concept: 'Divisor Functions',
         refs: [{ label: 'Thm 6.2', chapter: 6, targetId: 'thm-6.2' }],
         formula:
-          '$\\tau(n) = \\prod_i (a_i + 1) \\le 2\\sqrt{n}$; $\\sigma(n) = \\prod_i \\frac{p_i^{a_i + 1} - 1}{p_i - 1}$; $\\sigma_k(n) = \\prod_i \\frac{p_i^{k(a_i + 1)} - 1}{p_i^k - 1}$ ($k \\ge 1$).',
+          '$\\tau(n) = \\prod_i (a_i + 1) < 2\\sqrt{n}$; $\\sigma(n) = \\prod_i \\frac{p_i^{a_i + 1} - 1}{p_i - 1}$; $\\sigma_k(n) = \\prod_i \\frac{p_i^{k(a_i + 1)} - 1}{p_i^k - 1}$ ($k \\ge 1$).',
         traps:
-          '$\\tau(n)$ is odd $\\iff n$ is a square. Because $\\tau, \\sigma, \\sigma_k$ are multiplicative, checking identities on prime powers $n = p^k$ suffices.',
+          '$\\tau(n)$ is odd $\\iff n$ is a square. Because $\\tau, \\sigma, \\sigma_k$ are multiplicative, checking identities on prime powers $n = p^e$ suffices.',
       },
       {
         concept: 'Divisor Pairing Laws',
@@ -499,7 +499,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 6.20', chapter: 6, targetId: 'thm-6.20' },
         ],
         formula:
-          'Even perfect $\\iff 2^{p-1}(2^p - 1)$ ($2^p - 1$ prime); any odd perfect $n = p^\\alpha m^2$ ($p \\equiv \\alpha \\equiv 1 \\pmod{4}$). $F_n = 2^{2^n} + 1$ ($n \\ge 1$) is prime $\\iff 3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$ (Pepin).',
+          'Even perfect $\\iff n = 2^{p-1}(2^p - 1)$ with $p$ and $2^p - 1$ prime; any odd perfect $n = p^\\alpha m^2$ ($p \\nmid m$, $p \\equiv \\alpha \\equiv 1 \\pmod{4}$). $F_n = 2^{2^n} + 1$ ($n \\ge 1$) is prime $\\iff 3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$ (Pepin).',
         traps:
           'Prime factors of $2^p - 1$ ($p$ odd prime) satisfy $q \\equiv 1 \\pmod{2p}$ and $q \\equiv \\pm 1 \\pmod{8}$; factors of $F_n$ ($n \\ge 2$) satisfy $p \\equiv 1 \\pmod{2^{n+2}}$ (yielding $641 \\mid F_5$).',
       },
@@ -564,9 +564,9 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 7.11', chapter: 7, targetId: 'thm-7.11' },
         ],
         formula:
-          'Irrational $\\alpha, \\beta > 0$ with $1/\\alpha + 1/\\beta = 1 \\implies \\lfloor n\\alpha \\rfloor$ & $\\lfloor n\\beta \\rfloor$ partition $\\mathbb{Z}_{>0}$. For $\\alpha = a + \\sqrt{b}$, $\\beta = a - \\sqrt{b}$: $S_n = \\alpha^n + \\beta^n \\in 2\\mathbb{Z}$.',
+          'Irrational $\\alpha, \\beta > 0$ with $1/\\alpha + 1/\\beta = 1 \\implies \\lfloor n\\alpha \\rfloor$ & $\\lfloor n\\beta \\rfloor$ partition $\\mathbb{Z}_{>0}$. For $a, b \\in \\mathbb{Z}_{>0}$ ($b$ nonsquare), $\\alpha = a + \\sqrt{b}$, $\\beta = a - \\sqrt{b}$: $S_n = \\alpha^n + \\beta^n \\in 2\\mathbb{Z}$.',
         traps:
-          'Beatty fails if $\\alpha, \\beta \\in \\mathbb{Q}$. If $-1 < \\beta < 0$, $\\lfloor \\alpha^n \\rfloor$ alternates between $S_n - 1$ (even $n$) and $S_n$ (odd $n$).',
+          'Beatty fails if $\\alpha, \\beta \\in \\mathbb{Q}$. For $n \\ge 1$: if $0 < \\beta < 1$, $\\lfloor \\alpha^n \\rfloor = S_n - 1$; if $-1 < \\beta < 0$, $\\lfloor \\alpha^n \\rfloor$ alternates between $S_n - 1$ (even $n$) and $S_n$ (odd $n$).',
       },
     ],
   },
@@ -605,25 +605,25 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         concept: 'LTE Odd $p$',
         refs: [{ label: 'Thm 8.9', chapter: 8, targetId: 'thm-8.9' }],
         formula:
-          'For odd $p$ ($p \\nmid x, y$): if $p \\mid x - y$, $v_p(x^n - y^n) = v_p(x - y) + v_p(n)$; if $p \\mid x + y$ and $n$ odd, $v_p(x^n + y^n) = v_p(x + y) + v_p(n)$.',
+          'Odd prime $p \\nmid x, y$ and $n \\in \\mathbb{Z}_{>0}$: if $p \\mid (x - y)$, $v_p(x^n - y^n) = v_p(x - y) + v_p(n)$; if $p \\mid (x + y)$ and $n$ odd, $v_p(x^n + y^n) = v_p(x + y) + v_p(n)$.',
         traps:
-          'Verify $p \\nmid x, y$ first (factor out $\\gcd(x, y)$ if needed). If $n$ is even and $p \\mid x + y$, then $v_p(x^n + y^n) = 0$.',
+          'Verify $p \\nmid x, y$ and $p \\mid (x \\mp y)$ first (factor out $\\gcd(x, y)$ if needed). If $n$ is even and $p \\mid (x + y)$, then $x^n + y^n \\equiv 2x^n \\not\\equiv 0 \\pmod{p}$, so $v_p(x^n + y^n) = 0$.',
       },
       {
         concept: 'LTE $p = 2$',
         refs: [{ label: 'Thm 8.10', chapter: 8, targetId: 'thm-8.10' }],
         formula:
-          'Odd $x, y$: if $4 \\mid x - y$, $v_2(x^n - y^n) = v_2(x - y) + v_2(n)$. In general for even $n$: $v_2(x^n - y^n) = v_2(x - y) + v_2(x + y) + v_2(n) - 1$; odd $n$: $v_2(x^n \\mp y^n) = v_2(x \\mp y)$.',
+          'Odd $x, y$ and $n \\in \\mathbb{Z}_{>0}$: if $4 \\mid (x - y)$, $v_2(x^n - y^n) = v_2(x - y) + v_2(n)$. For general even $n$: $v_2(x^n - y^n) = v_2(x - y) + v_2(x + y) + v_2(n) - 1$; for odd $n$: $v_2(x^n \\mp y^n) = v_2(x \\mp y)$.',
         traps:
-          'Even-$n$ sum case: for odd $x, y$ and even $n$, $v_2(x^n + y^n) = 1$ always (no extra lifting occurs).',
+          'Even-$n$ sum trap: for odd $x, y$ and even $n$, $x^n + y^n \\equiv 2 \\pmod{4}$, so $v_2(x^n + y^n) = 1$ with no extra lifting. Do not use $v_2(x - y) + v_2(n)$ when $4 \\nmid (x - y)$ and $n$ is even.',
       },
       {
         concept: 'Zsigmondy’s Theorem',
         refs: [{ label: 'Thm 8.11', chapter: 8, targetId: 'thm-8.11' }],
         formula:
-          'Coprime $a > b \\ge 1$, $n \\ge 2$: $a^n - b^n$ has a primitive prime $p \\equiv 1 \\pmod{n}$ except $(2, 1, 6)$ or $(n = 2, a + b = 2^k)$; $a^n + b^n$ has a primitive prime $p \\equiv 1 \\pmod{2n}$ except $(2, 1, 3)$.',
+          'Coprime $a > b \\ge 1$, $n \\ge 2$: $a^n - b^n$ has a primitive prime $p \\equiv 1 \\pmod{n}$ except $(a, b, n) = (2, 1, 6)$ or $(n = 2,\\; a + b = 2^k)$; $a^n + b^n$ has an odd primitive prime $p \\equiv 1 \\pmod{2n}$ except $(2, 1, 3)$.',
         traps:
-          'Check whether $a = 2, b = 1$ hits the two exceptions $2^6 - 1 = 9 \\cdot 7$ and $2^3 + 1 = 9$, or $(n = 2, a + b = 2^k)$.',
+          'Verify $\\gcd(a, b) = 1$ and $n \\ge 2$ first, then test all three exceptions explicitly: $2^6 - 1 = 9 \\cdot 7$, $2^3 + 1 = 9$, and $(n = 2,\\; a + b = 2^k)$ ($k \\ge 2$).',
       },
     ],
   },
@@ -656,9 +656,9 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 9.22', chapter: 9, targetId: 'thm-9.22' },
         ],
         formula:
-          '$(\\mathbb{Z}/m\\mathbb{Z})^\\times$ is cyclic $\\iff m \\in \\{1, 2, 4, p^k, 2p^k\\}$ ($p$ odd), with $\\varphi(\\varphi(m))$ primitive roots. When $m$ has a primitive root and $\\gcd(a, m) = 1$, $x^k \\equiv a \\pmod{m}$ is solvable $\\iff a^{\\varphi(m)/d} \\equiv 1 \\pmod{m}$ ($d = \\gcd(k, \\varphi(m))$).',
+          '$(\\mathbb{Z}/m\\mathbb{Z})^\\times$ is cyclic $\\iff m \\in \\{1, 2, 4, p^e, 2p^e\\}$ ($p$ odd prime, $e \\ge 1$), with $\\varphi(\\varphi(m))$ primitive roots. For $m \\in \\{2, 4, p^e, 2p^e\\}$ and $\\gcd(a, m) = 1$, $x^k \\equiv a \\pmod{m}$ is solvable $\\iff a^{\\varphi(m)/d} \\equiv 1 \\pmod{m}$ ($d = \\gcd(k, \\varphi(m))$).',
         traps:
-          'Generator test: $g^{\\varphi(m)/q} \\not\\equiv 1 \\pmod{m}$ for every prime $q \\mid \\varphi(m)$. Solvable $k$-th power congruence gives exactly $d$ incongruent roots.',
+          'Generator test: $g^{\\varphi(m)/q} \\not\\equiv 1 \\pmod{m}$ for every prime $q \\mid \\varphi(m)$. When solvable, $x^k \\equiv a \\pmod{m}$ has exactly $d$ incongruent roots.',
       },
       {
         concept: 'Euler’s Criterion',
@@ -686,7 +686,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Lem 9.17', chapter: 9, targetId: 'lem-9.17' },
         ],
         formula:
-          'If $p \\equiv 3 \\pmod{4}$ divides $a^2 + b^2$, then $p \\mid a$ and $p \\mid b$. Thue: $\\gcd(a, m) = 1 \\implies \\exists\\,0 < |x|, |y| \\le \\sqrt{m}$ with $ax \\equiv y \\pmod{m}$.',
+          'If prime $p \\equiv 3 \\pmod{4}$ divides $a^2 + b^2$, then $p \\mid a$ and $p \\mid b$. Thue: for $m \\ge 2$ and $\\gcd(a, m) = 1$, $\\exists\\,1 \\le x, |y| \\le \\lfloor\\sqrt{m}\\rfloor$ with $ax \\equiv y \\pmod{m}$ (strictly $< \\sqrt{p}$ for prime $p$).',
         traps:
           'Thue’s lemma follows from Pigeonhole on $(\\lfloor\\sqrt{m}\\rfloor + 1)^2 > m$ pairs $(u, v)$.',
       },
@@ -702,7 +702,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         concept: 'Composite Quadratic Congruences',
         refs: [{ label: 'Thm 9.21', chapter: 9, targetId: 'thm-9.21' }],
         formula:
-          'For $\\gcd(a, n) = 1$: $x^2 \\equiv a \\pmod{p^k}$ (odd $p$) solvable $\\iff \\left(\\frac{a}{p}\\right) = 1$ ($2$ roots); $\\bmod 2^k$ ($k \\ge 3$) solvable $\\iff a \\equiv 1 \\pmod{8}$ ($4$ roots); combine via CRT for $2^{\\omega_{\\text{odd}}(n) + \\delta}$ roots.',
+          'For $\\gcd(a, n) = 1$ ($n = 2^e \\prod_{i=1}^r p_i^{k_i}$): $x^2 \\equiv a \\pmod{p_i^{k_i}}$ solvable $\\iff \\left(\\frac{a}{p_i}\\right) = 1$ ($2$ roots); $\\bmod 2^e$ solvable iff $e \\le 1$ ($1$ root), $e = 2$ with $a \\equiv 1 \\pmod{4}$ ($2$ roots), or $e \\ge 3$ with $a \\equiv 1 \\pmod{8}$ ($4$ roots), giving $2^{r + \\delta}$ roots ($\\delta = 0, 1, 2$).',
         traps:
           'Do not rely on a composite Jacobi symbol $\\left(\\frac{a}{n}\\right) = 1$ alone: $\\left(\\frac{2}{15}\\right) = 1$, yet $x^2 \\equiv 2 \\pmod{15}$ has no solution.',
       },
@@ -713,7 +713,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 9.24', chapter: 9, targetId: 'thm-9.24' },
         ],
         formula:
-          '$\\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1$ ($p \\nmid c$); $N(x^2 + y^2 \\equiv a \\pmod{p}) = p - (-1)^{(p-1)/2}$; QR + CRT + Dirichlet prescribes $\\left(\\frac{q_i}{p}\\right)$ and yields $p \\mid F_{p - (5/p)}$ ($p \\ne 5$).',
+          'Odd prime $p$: $\\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1$ ($p \\nmid c$); for $p \\nmid a$, $N(x^2 + y^2 \\equiv a \\pmod{p}) = p - (-1)^{(p-1)/2}$; QR + CRT + Dirichlet prescribes $\\left(\\frac{q_i}{p}\\right)$ and yields $p \\mid F_{p - (5/p)}$ ($p \\ne 5$).',
         traps:
           'Character sum equals $p - 1$ (not $-1$) when $p \\mid c$; prescribed QR proves $\\mathbb{Q}$-linear independence of $\\sqrt{n_i}$ for distinct squarefree $n_i$.',
       },
@@ -743,7 +743,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 10.7', chapter: 10, targetId: 'thm-10.7' },
         ],
         formula:
-          '$P(X) = \\sum c_i X^i \\in \\mathbb{Z}[X]$, $P(p/q) = 0$ ($\\gcd(p, q) = 1$) $\\implies p \\mid c_0, q \\mid c_n$. Nonzero deg-$d$ $P \\in \\mathbb{F}_p[X]$ has $\\le d$ roots in $\\mathbb{F}_p$.',
+          '$P(X) = \\sum_{i=0}^{n} c_i X^i \\in \\mathbb{Z}[X]$ ($c_n \\ne 0$), $P(p/q) = 0$ ($\\gcd(p, q) = 1, q \\ge 1$) $\\implies p \\mid c_0, q \\mid c_n$. Nonzero deg-$d$ $P \\in \\mathbb{F}_p[X]$ has $\\le d$ roots in $\\mathbb{F}_p$.',
         traps:
           'If $P$ is monic ($c_n = 1$), every rational root is an integer. Lagrange’s bound fails modulo composite $m$.',
       },
@@ -751,7 +751,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         concept: 'Polynomial Bézout & Resultant Bound',
         refs: [{ label: 'Thm 10.23', chapter: 10, targetId: 'thm-10.23' }],
         formula:
-          'Coprime $F, G \\in \\mathbb{Q}[X] \\implies \\exists\\,A_0, B_0 \\in \\mathbb{Z}[X],\\, C \\in \\mathbb{Z}_{>0}$ with $A_0 F + B_0 G = C$, so $\\gcd(F(n), G(n)) \\mid C$ for all $n \\in \\mathbb{Z}$.',
+          'For $F, G \\in \\mathbb{Z}[X]$ coprime in $\\mathbb{Q}[X]$, $\\exists\\,A_0, B_0 \\in \\mathbb{Z}[X],\\, C \\in \\mathbb{Z}_{>0}$ with $A_0 F + B_0 G = C$, so $\\gcd(F(n), G(n)) \\mid C$ for all $n \\in \\mathbb{Z}$.',
         traps:
           'Bézout lives in $\\mathbb{Q}[X]$ first; clearing denominators introduces the positive integer constant $C$, not necessarily $1$ in $\\mathbb{Z}[X]$.',
       },
@@ -762,7 +762,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 10.24', chapter: 10, targetId: 'thm-10.24' },
         ],
         formula:
-          '$f \\in \\mathbb{F}_p[X]$ has $\\deg f$ distinct roots in $\\mathbb{F}_p \\iff f(X) \\mid (X^p - X)$; $\\varepsilon_a(X) = 1 - (X - a)^{p-1}$ interpolates every function $\\mathbb{F}_p \\to \\mathbb{F}_p$ with degree $\\le p - 1$.',
+          'Nonzero $f \\in \\mathbb{F}_p[X]$ has $\\deg f$ distinct roots in $\\mathbb{F}_p \\iff f(X) \\mid (X^p - X)$; $\\varepsilon_a(X) = 1 - (X - a)^{p-1}$ interpolates every function $\\mathbb{F}_p \\to \\mathbb{F}_p$ with degree $\\le p - 1$.',
         traps:
           'Pointwise equality $f(a) = g(a)$ ($\\forall a \\in \\mathbb{F}_p$) means $(X^p - X) \\mid (f - g)$, not coefficient equality ($X^p \\ne X$ in $\\mathbb{F}_p[X]$).',
       },
@@ -775,9 +775,9 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 10.16', chapter: 10, targetId: 'thm-10.16' },
         ],
         formula:
-          'Nonconstant $P \\in \\mathbb{Z}[X]$ hits infinitely many prime divisors. Prim. $P \\in \\mathbb{Z}[X]$ irred. in $\\mathbb{Z}[X] \\iff$ irred. in $\\mathbb{Q}[X]$. Eisenstein ($p \\nmid c_n, p \\mid c_{<n}, p^2 \\nmid c_0$) $\\implies$ irred.',
+          'Nonconstant $P \\in \\mathbb{Z}[X]$ hits infinitely many prime divisors. Prim. $P \\in \\mathbb{Z}[X]$ irred. in $\\mathbb{Z}[X] \\iff$ irred. in $\\mathbb{Q}[X]$. Eisenstein ($p \\nmid c_n, p \\mid c_{<n}, p^2 \\nmid c_0$) $\\implies$ irred. in $\\mathbb{Q}[X]$.',
         traps:
-          'Shift $P(X + a)$ when Eisenstein fails directly (e.g. $\\Phi_p(X + 1)$ proves $\\Phi_p$ irreducible).',
+          'Eisenstein gives irreducibility in $\\mathbb{Z}[X]$ once $P$ is primitive. Shift $P(X + a)$ or reverse $X^n P(1/X)$ when Eisenstein fails directly (e.g. $\\Phi_p(X + 1)$ proves $\\Phi_p$ irreducible).',
       },
       {
         concept: 'Algebraic Integers & Kronecker',
@@ -811,7 +811,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
         formula:
           'Primitive triples ($2 \\mid b$): $(m^2 - n^2, 2mn, m^2 + n^2)$ ($m > n > 0$, $\\gcd(m, n) = 1$, $2 \\nmid m + n$). Minimal solution yields smaller positive solution $\\implies$ no solution.',
         traps:
-          'Always enforce opposite parity $m \\not\\equiv n \\pmod{2}$; $60 \\mid abc$ for every triple. Works cleanly on $x^4 \\pm y^4 = z^2$ and $x^2 + y^2 = pz^2$.',
+          'Always enforce opposite parity $m \\not\\equiv n \\pmod{2}$; $60 \\mid abc$ for every triple. Infinite descent settles $x^4 \\pm y^4 = z^2$ and $x^2 + y^2 = pz^2$ for prime $p \\equiv 3 \\pmod{4}$.',
       },
       {
         concept: 'Vieta Jumping',
@@ -828,9 +828,9 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 11.15', chapter: 11, targetId: 'thm-11.15' },
         ],
         formula:
-          '$x^2 - dy^2 = 1$ ($d > 0$ non-square): all $(x_n, y_n)$ via $x_n + y_n\\sqrt{d} = (x_1 + y_1\\sqrt{d})^n$ from minimal $(x_1, y_1)$.',
+          '$x^2 - dy^2 = 1$ ($d > 0$ nonsquare): all positive $(x_n, y_n)$ via $x_n + y_n\\sqrt{d} = (x_1 + y_1\\sqrt{d})^n$ ($n \\ge 1$) from fundamental $(x_1, y_1)$ ($n = 0$ gives $(1, 0)$).',
         traps:
-          'Negative Pell $x^2 - dy^2 = -1$ is impossible whenever $4 \\mid d$ or any prime $q \\equiv 3 \\pmod{4}$ divides $d$ (necessary, not sufficient: $d = 34 = 2\\cdot 17$ still has no solution).',
+          'Negative Pell $x^2 - dy^2 = -1$ is impossible whenever $4 \\mid d$ or any prime $q \\equiv 3 \\pmod{4}$ divides $d$ (necessary, not sufficient: $d = 34 = 2 \\cdot 17$ still has no solution).',
       },
       {
         concept: 'Three-Square Obstruction & Four-Square Theorem',
@@ -839,7 +839,7 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 11.18', chapter: 11, targetId: 'thm-11.18' },
         ],
         formula:
-          'No $n = 4^a(8b + 7)$ is a sum of $3$ squares (Legendre), whereas every $n \\in \\mathbb{Z}_{\\ge 0}$ equals $x^2 + y^2 + z^2 + w^2$ (Lagrange).',
+          'No $n = 4^a(8b + 7)$ ($a, b \\in \\mathbb{Z}_{\\ge 0}$) is a sum of $3$ squares (and every other $n \\ge 0$ is, Legendre), whereas every $n \\in \\mathbb{Z}_{\\ge 0}$ equals $x^2 + y^2 + z^2 + w^2$ (Lagrange).',
         traps:
           'Dividing out $4^a$ works because $x^2 + y^2 + z^2 \\equiv 0 \\pmod{4}$ forces $x, y, z$ all even; four squares evade the $7 \\pmod{8}$ barrier via $1 + 1 + 1 + 4 = 7$.',
       },
@@ -850,9 +850,9 @@ export const CH12_FORMULA_CARDS: MasterFormulaCard[] = [
           { label: 'Thm 11.20', chapter: 11, targetId: 'thm-11.20' },
         ],
         formula:
-          'Convergents satisfy $p_k q_{k-1} - q_k p_{k-1} = (-1)^{k-1}$ and $|x - a/b| < \\frac{1}{2b^2} \\implies a/b$ is a convergent (Legendre); adjacent Farey terms $a/b < c/d$ satisfy $bc - ad = 1$ with mediant $\\frac{a+c}{b+d}$.',
+          'Convergents satisfy $p_k q_{k-1} - q_k p_{k-1} = (-1)^{k-1}$, and $\\gcd(a, b) = 1, b > 0, |x - a/b| < \\frac{1}{2b^2} \\implies a/b$ is a convergent (Legendre); adjacent Farey terms $a/b < c/d$ satisfy $bc - ad = 1$ with mediant $\\frac{a+c}{b+d}$.',
         traps:
-          'For Pell $x^2 - dy^2 = \\pm 1$, every solution arises from convergents of $\\sqrt{d}$ because $|\\sqrt{d} - x/y| < \\frac{1}{2y^2}$ once $x, y$ are positive.',
+          'For Pell $x^2 - dy^2 = \\pm 1$ ($d \\ge 2$ nonsquare), every positive solution satisfies $|\\sqrt{d} - x/y| < \\frac{1}{2y^2}$ and therefore appears among the convergents $p_k/q_k$ of $\\sqrt{d}$.',
       },
     ],
   },

@@ -52,30 +52,32 @@ export const CH12_ITEMS: ProofItemData[] = [
         label: '1. Part I: Foundations (Ch. 1–3)',
         math: ['\\text{WOP} \\to \\text{Bézout/Ideals} \\to \\text{FTA/Valuations} \\to \\text{Base-}b\\text{ \\& Repunits}'],
         note: 'Divisibility, Division Algorithm, Bézout, Frobenius, FTA, $v_p$ lattice laws, base-$b$ blocks, and Cantor factorial base (Tables 12.1–12.3).',
-        tag: 'dag-p1',
+        tag: 'part1',
       },
       {
         label: '2. Part II: Modular Arithmetic (Ch. 4–6)',
         math: ['\\text{CRT \\& Equal Sets} \\to \\text{FLT/Euler/Wilson/Lucas} \\to \\text{Dirichlet \\& Möbius}'],
-        note: 'Congruence rings, orthogonal idempotents, non-coprime Euler shift, divisor functions, and Möbius inversion (Tables 12.4–12.6).',
-        tag: 'dag-p2',
+        note: 'Congruence rings, orthogonal idempotents, Hensel lifting, non-coprime Euler shift, divisor functions, and Möbius inversion (Tables 12.4–12.6).',
+        tag: 'part2',
       },
       {
         label: '3. Part III: Deep Tools (Ch. 7–9)',
         math: ['\\text{Floors/Beatty} + \\text{Legendre/Kummer/LTE} + \\text{Orders/QR/}x^2+y^2'],
         note: 'Hermite, Gauss lattice sums, Dirichlet hyperbola, exact $p$-adic lifting, Zsigmondy, primitive roots, and Two-Square Theorem (Tables 12.7–12.9).',
-        tag: 'dag-p3',
+        tag: 'part3',
       },
       {
         label: '4. Part IV: Synthesis & Exam Playbook (Ch. 10–12)',
         math: ['\\mathbb{Z}[X]\\text{ \\& Eisenstein} + \\text{6-Play Diophantines} \\to \\text{116 Official PYQs}'],
         note: 'Master Law $(a - b) \\mid (P(a) - P(b))$, algebraic integers, Kronecker, Pythagorean descent, Vieta jumping, Pell, and continued fractions (Tables 12.10–12.11) backed by the full Chapter 12 Command Center.',
         isKeyManipulation: true,
-        tag: 'dag-p4',
+        tag: 'part4',
       },
     ],
     takeaway:
-      'Audit every hypothesis alongside every conclusion before quoting a theorem: $\\gcd(a, m) = 1$, $p \\nmid x, y$, $n$ odd, $4 \\mid x - y$, monic $P \\in \\mathbb{Z}[X]$, and the three Zsigmondy exceptions.',
+      'Audit every hypothesis alongside every conclusion before quoting a theorem: $\\gcd(a, m) = 1$, $p \\nmid x, y$, $n$ odd, $4 \\mid (x - y)$, monic $P \\in \\mathbb{Z}[X]$, and the three Zsigmondy exceptions.',
+    pitfall:
+      'Invoking a downstream theorem without checking its upstream hypotheses: skipping $\\gcd(a, m) = 1$ in Euler’s theorem, $p \\nmid x, y$ or $4 \\mid (x - y)$ in LTE, or composite-modulus root multiplicity after leaving $\\mathbb{F}_p$.',
   },
   {
     id: 'exam-playbook',
@@ -95,7 +97,7 @@ export const CH12_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Follow the 90-Second Problem Checklist',
-        math: ['\\text{Classify Domain} \\to \\text{Test Small Cases (12.2)} \\to \\text{Verify Hypotheses} \\to \\text{Check Boundary Cases}'],
+        math: ['\\text{Classify Domain} \\to \\text{Test Small Cases (Sec. 12.2)} \\to \\text{Verify Hypotheses} \\to \\text{Check Boundary Cases}'],
         note: 'Browse all $11$ Formula Reference Cards and search all $42$ Pattern Signals in the interactive Command Center.',
         isKeyManipulation: true,
         tag: 'cmd-play',
@@ -103,6 +105,8 @@ export const CH12_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Review all $42$ Pattern Signals until each structural cue immediately reminds you of both the standard first move and the hypotheses that can fail.',
+    pitfall:
+      'Committing to a heavy method before spending 60 seconds on $n = 1, 2, 3$ and small moduli ($\\bmod 3, 4, 8, 9$); many timed ISI and CMI problems reduce directly to parity, $\\bmod 4$, or a finite size bound.',
   },
   {
     id: 'isi-pyq-index',
@@ -130,6 +134,8 @@ export const CH12_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Use Table 12.20’s chapter distribution (led by Ch.11 with $25$ unique ISI PYQs and Ch.3 with $14$) to allocate timed revision where ISI tests heaviest.',
+    pitfall:
+      'Treating an ISI UGA multiple-select (MSQ) item as single-choice, or ending an ISI UGB proof at a divisibility upper bound without exhibiting an explicit witness attaining the bound.',
   },
   {
     id: 'cmi-pyq-index',
@@ -157,6 +163,8 @@ export const CH12_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'On CMI Part A questions, always sanity-check extreme boundary cases ($p = 2, 3$, $n = 0, 1$, prime powers, and non-integer real inputs) before finalizing your answer.',
+    pitfall:
+      'Overlooking degenerate cases on CMI Part A multi-part statements: check $p = 2, 3$, $n = 0, 1$, prime powers, the trivial subset $\\{0\\}$, and non-integer real inputs before committing to an option.',
   },
   {
     id: 'study-roadmap',
@@ -182,6 +190,8 @@ export const CH12_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Reserve Days 26–28 for blind flashcards across all $42$ triggers, four timed $2$-hour mock papers, and blank-paper re-solves of every missed PYQ.',
+      'Reserve Days 26–28 for blind flashcards across all $42$ pattern signals, four timed $2$-hour mock papers, and blank-paper re-solves of every missed PYQ.',
+    pitfall:
+      'Reading solutions passively instead of attempting each PYQ blind after a 90-second trigger check; every missed problem needs a full blank-paper re-solve during Days 26–28.',
   },
 ];

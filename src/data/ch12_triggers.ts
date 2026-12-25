@@ -23,9 +23,9 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     targetId: 'thm-1.13',
     signal: '$ax + by = c$, two-coin weights, or lattice reachability',
     firstStrike:
-      'Divide by $d = \\gcd(a, b)$; check $d \\mid c$ and apply Two-Coin Frobenius $AB - A - B$ to the reduced coprime pair $(A, B) = (a/d, b/d)$ (Theorem 1.13).',
+      'Divide by $d = \\gcd(a, b)$; check $d \\mid c$ and apply Two-Coin Frobenius $AB - A - B$ to the reduced coprime pair $(A, B) = (a/d, b/d)$ when $A, B \\ge 2$ (Theorem 1.13).',
     secondStrike:
-      'Check $x, y \\ge 0$ vs. $x, y \\ge 1$; verify boundary $t$-values directly.',
+      'Check $x, y \\ge 0$ vs. $x, y \\ge 1$ (which shifts the threshold to $AB$); verify boundary $t$-values directly.',
     refs: [
       { label: 'Thm 1.12', chapter: 1, targetId: 'thm-1.12' },
       { label: 'Thm 1.13', chapter: 1, targetId: 'thm-1.13' },
@@ -38,9 +38,9 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     targetId: 'lem-1.9',
     signal: '$\\gcd(f(n), g(n))$ with $f, g \\in \\mathbb{Z}[X]$',
     firstStrike:
-      'Subtract polynomial multiples of $f$ from $g$ (Lemma 1.9) to eliminate $n$ down to a constant $C$.',
+      'Subtract polynomial multiples of $f$ from $g$ (Lemma 1.9) or apply polynomial Bézout (Theorem 10.23) to eliminate $n$ down to a constant $C$.',
     secondStrike:
-      'Every divisor of $C$ is a candidate; check which primes actually occur for some $n$.',
+      'Every divisor of $C$ is a candidate, not automatically attained; check parity/residues and exhibit an $n$ achieving the maximum.',
     refs: [
       { label: 'Lem 1.9', chapter: 1, targetId: 'lem-1.9' },
       { label: 'L2.2', chapter: 1, targetId: 'l2.2' },
@@ -95,9 +95,9 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     targetId: 'thm-2.16',
     signal: 'Prove $\\sum \\sqrt{p_i}$ or $\\log_a b$ is irrational',
     firstStrike:
-      'Isolate one radical and square (or write $a^r = b^s$ and compare prime factors via FTA, Theorem 2.16).',
+      'Isolate one radical and square (or write $a^r = b^s$ and compare prime valuations via FTA, Theorem 2.16).',
     secondStrike:
-      'Watch for square roots whose products simplify to rationals; square strategically.',
+      'Watch for radical products that simplify (e.g., $\\sqrt{3}\\sqrt{7} = \\sqrt{21}$): isolate the product radical before squaring, and check exponent proportionality for $\\log_a b$.',
     refs: [{ label: 'Thm 2.16', chapter: 2, targetId: 'thm-2.16' }],
   },
   {
@@ -105,11 +105,11 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     part: 'I',
     chapter: 2,
     targetId: 'thm-2.15',
-    signal: 'Prime $p$ of form $a^n + b^n$ or $a^n - b^n$ ($a, b > 1$)',
+    signal: 'Prime $p$ of form $a^n + b^n$ or $a^n - b^n$ ($a > b \\ge 1$)',
     firstStrike:
-      'Factor out odd divisors of $n$: $a^n + b^n$ prime $\\implies n = 2^k$; $a^n - 1$ prime ($n \\ge 2$) $\\implies a = 2$, $n$ prime.',
+      'Factor out odd divisors of $n$: $a^n + b^n$ prime ($a, b > 1$) $\\implies n = 2^k$; $a^n - 1$ prime ($a \\ge 2, n \\ge 2$) $\\implies a = 2$ and $n$ is prime.',
     secondStrike:
-      'Check $a - b = 1$ (if $a > b \\ge 1$ in $a^n - b^n$); $2^n - 1$ is composite whenever $n$ is composite.',
+      'For $a^n - b^n$ prime ($n \\ge 2$), $a - b = 1$ and $n$ prime are both necessary; $2^n - 1$ is composite whenever $n$ is composite.',
     refs: [
       { label: 'Thm 2.15', chapter: 2, targetId: 'thm-2.15' },
       { label: 'Ch.2 L2.11', chapter: 2, targetId: 'l2.11' },
@@ -139,7 +139,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Group in $3$-digit blocks ($10^3 \\equiv -1$ modulo $7, 11,$ and $13$; $10^3 \\equiv 1 \\pmod{37}$) or $2$-digit blocks ($10^2 \\equiv -1 \\pmod{101}$) via Theorem 3.8.',
     secondStrike:
-      'For $13$, remember $10^6 \\equiv 1 \\pmod{13}$ reduces block indices $\\bmod 6$.',
+      'For $13$, remember $10^6 \\equiv 1 \\pmod{13}$ makes individual digit place weights periodic $\\bmod 6$, while $3$-digit blocks alternate sign.',
     refs: [
       { label: 'Thm 3.5', chapter: 3, targetId: 'thm-3.5' },
       { label: 'Thm 3.8', chapter: 3, targetId: 'thm-3.8' },
@@ -154,7 +154,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Use $\\gcd(R_m^{(b)}, R_n^{(b)}) = R_{\\gcd(m, n)}^{(b)}$ and $R_m^{(b)} \\mid R_n^{(b)} \\iff m \\mid n$ (Lemma 3.11).',
     secondStrike:
-      'Remember $v_3(R_n) = v_3(n)$, while $\\gcd(R_n, 10) = 1$.',
+      'Remember $v_3(R_n) = v_3(n)$, while $\\gcd(R_n, 10) = 1$ and $\\gcd(k, 10) = 1 \\implies k \\mid R_{\\varphi(9k)}$.',
     refs: [{ label: 'Lem 3.11', chapter: 3, targetId: 'lem-3.11' }],
   },
   {
@@ -196,7 +196,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Check compatibility $a_i \\equiv a_j \\pmod{\\gcd(m_i, m_j)}$ (Theorem 4.8); split into maximal prime powers.',
     secondStrike:
-      'Never multiply non-coprime moduli; solution lives modulo $\\operatorname{lcm}(m_1, \\dots, m_k)$.',
+      'Do not multiply non-coprime moduli; the unique solution lives modulo $\\operatorname{lcm}(m_1, \\dots, m_k)$.',
     refs: [
       { label: 'Thm 4.7', chapter: 4, targetId: 'thm-4.7' },
       { label: 'Thm 4.8', chapter: 4, targetId: 'thm-4.8' },
@@ -230,7 +230,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Factor $m$, compute $\\varphi(m)$, check $\\gcd(a, m) = 1$, and cascade Euler’s Theorem (Theorem 5.10) upward.',
     secondStrike:
-      'Do not reduce exponents $\\bmod m$. If $\\gcd(a, m) > 1$, use CRT or $\\varphi(m) + (k \\bmod \\varphi(m))$ (Lemma 5.15).',
+      'Do not reduce exponents $\\bmod m$. If $\\gcd(a, m) > 1$, split $m$ by CRT or use $a^k \\equiv a^{\\varphi(m) + (k \\bmod \\varphi(m))} \\pmod{m}$ for $k \\ge \\varphi(m)$ (Lemma 5.15).',
     refs: [
       { label: 'Thm 5.10', chapter: 5, targetId: 'thm-5.10' },
       { label: 'Lem 5.15', chapter: 5, targetId: 'lem-5.15' },
@@ -245,7 +245,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Anchor at Wilson $(p - 1)! \\equiv -1 \\pmod{p}$ (Theorem 5.4) and step backward; truncate $k! \\equiv 0 \\pmod{10^r}$ once $v_5(k!) \\ge r$ (always guaranteed by $k \\ge 5r$, and earlier for $r \\ge 6$).',
     secondStrike:
-      'Check $p \\ge 2$; for composite $n > 4$, $(n - 1)! \\equiv 0 \\pmod{n}$.',
+      'Verify $p$ is prime before quoting Wilson; for composite $n > 4$, $(n - 1)! \\equiv 0 \\pmod{n}$ (unique exception $n = 4$, where $3! \\equiv 2 \\pmod{4}$).',
     refs: [{ label: 'Thm 5.4', chapter: 5, targetId: 'thm-5.4' }],
   },
   {
@@ -293,7 +293,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Recognize Dirichlet convolution $g = f * \\mathbf{1}$ and invert via Möbius $f = g * \\mu$ (Theorem 6.15).',
     secondStrike:
-      'Check multiplicativity of $f, g$ first; prove identities on $n = p^k$ only.',
+      'Check multiplicativity of $f$ and $g$ first; once multiplicative, verifying an identity on prime powers $n = p^e$ suffices.',
     refs: [
       { label: 'Thm 6.10', chapter: 6, targetId: 'thm-6.10' },
       { label: 'Thm 6.15', chapter: 6, targetId: 'thm-6.15' },
@@ -306,9 +306,9 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     targetId: 'thm-6.5',
     signal: 'Even perfect number or $\\sigma(n) = kn$',
     firstStrike:
-      'Invoke Euclid–Euler $n = 2^{p-1}(2^p - 1)$ (Theorem 6.5) or work with $\\sigma(n)/n$.',
+      'Invoke Euclid–Euler $n = 2^{p-1}(2^p - 1)$ with $p$ and $2^p - 1$ prime (Theorem 6.5), or track the ratio $\\sigma(n)/n$.',
     secondStrike:
-      'Remember $\\sigma(p^k)/p^k < \\frac{p}{p - 1}$; test prime powers to bound small prime factors.',
+      'Remember $\\sigma(p^e)/p^e < \\frac{p}{p - 1}$; test prime powers to bound small prime factors.',
     refs: [{ label: 'Thm 6.5', chapter: 6, targetId: 'thm-6.5' }],
   },
   {
@@ -350,7 +350,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Pair with algebraic conjugate: $S_n = (a + \\sqrt{b})^n + (a - \\sqrt{b})^n \\in 2\\mathbb{Z}$ (Theorem 7.11).',
     secondStrike:
-      'Check the sign of $\\beta = a - \\sqrt{b} \\in (-1, 1)$: if $\\beta < 0$, the parity of $n$ shifts $\\lfloor \\alpha^n \\rfloor$ by $1$.',
+      'Check the sign of $\\beta = a - \\sqrt{b} \\in (-1, 1)$: if $0 < \\beta < 1$, $\\lfloor \\alpha^n \\rfloor = S_n - 1$ ($n \\ge 1$); if $-1 < \\beta < 0$, parity of $n$ alternates $\\lfloor \\alpha^n \\rfloor$ between $S_n - 1$ (even $n$) and $S_n$ (odd $n$).',
     refs: [{ label: 'Thm 7.11', chapter: 7, targetId: 'thm-7.11' }],
   },
   {
@@ -389,7 +389,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Apply Kummer’s Theorem (Theorem 8.6): count carries in $m + n$ in base $p$; $v_2\\binom{2n}{n} = S_2(n)$.',
     secondStrike:
-      'For $\\binom{p^k}{j}$ ($1 \\le j < p^k$), recall the instant formula $v_p\\binom{p^k}{j} = k - v_p(j)$.',
+      'For $\\binom{p^k}{j}$ ($1 \\le j < p^k$), recall the direct formula $v_p\\binom{p^k}{j} = k - v_p(j)$.',
     refs: [{ label: 'Thm 8.6', chapter: 8, targetId: 'thm-8.6' }],
   },
   {
@@ -399,9 +399,9 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     targetId: 'thm-8.9',
     signal: 'High powers in $x^n \\pm y^n$ or $a^x - b^y = c$',
     firstStrike:
-      'Apply LTE (Theorems 8.9 and 8.10) after factoring out $\\gcd(x, y)$, or Zsigmondy (Theorem 8.11) to cap $n \\le 6$.',
+      'Apply LTE (Theorems 8.9 and 8.10) after factoring out $\\gcd(x, y)$, or Zsigmondy (Theorem 8.11) to force primitive primes and bound $n$.',
     secondStrike:
-      'Watch for even-$n$ sums ($v_p = 0$ for odd $p \\mid x + y$; $v_2 = 1$ for $p = 2$) and the condition $4 \\mid (x - y)$ when $p = 2$.',
+      'Verify $p \\nmid x, y$ first, watch for even-$n$ sums ($v_p = 0$ for odd $p \\mid x + y$; $v_2 = 1$ for $p = 2$), check $4 \\mid (x - y)$ at $p = 2$, and test all three Zsigmondy exceptions.',
     refs: [
       { label: 'Thm 8.9', chapter: 8, targetId: 'thm-8.9' },
       { label: 'Thm 8.10', chapter: 8, targetId: 'thm-8.10' },
@@ -451,7 +451,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Complete the square $(2ax + b)^2 \\equiv b^2 - 4ac \\pmod{p}$ and evaluate $\\left(\\frac{\\Delta}{p}\\right)$ via QR (Theorem 9.15).',
     secondStrike:
-      'Separate $p = 2$ and $p \\mid a$ before multiplying by $4a$.',
+      'Handle $p = 2$ and $p \\mid a$ separately before multiplying by $4a$, and check $\\Delta \\equiv 0 \\pmod{p}$ ($1$ double root) before applying Euler’s criterion.',
     refs: [{ label: 'Thm 9.15', chapter: 9, targetId: 'thm-9.15' }],
   },
   {
@@ -475,7 +475,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Build monic $P(x) = 0$ in $\\mathbb{Z}[X]$ (Theorem 10.6 $\\implies x \\in \\mathbb{Z}$); shift $P(X + a)$ for Eisenstein (Theorem 10.15).',
     secondStrike:
-      'Verify $P$ is monic before concluding rational roots are integers.',
+      'Verify $P$ is monic before concluding rational roots are integers, and confirm $P$ is primitive before transferring irreducibility from $\\mathbb{Q}[X]$ to $\\mathbb{Z}[X]$.',
     refs: [
       { label: 'Thm 10.6', chapter: 10, targetId: 'thm-10.6' },
       { label: 'Thm 10.15', chapter: 10, targetId: 'thm-10.15' },
@@ -488,9 +488,9 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     targetId: 'thm-11.1',
     signal: 'Quadratic Diophantine $x^2 + ax + b = y^2$ or $xy + ax + by = c$',
     firstStrike:
-      'Complete square ($4y^2 - (2x + a)^2 = 4b - a^2$, Theorem 11.1) or SFFT $(x + b)(y + a) = c + ab$.',
+      'Complete the square ($4y^2 - (2x + a)^2 = 4b - a^2$, Theorem 11.1) or apply SFFT $(x + b)(y + a) = c + ab$ (scale by $d$ first for $dxy + ax + by = c$).',
     secondStrike:
-      'Always test negative divisors as well as positive ones when solving over $\\mathbb{Z}$.',
+      'Test negative divisor pairs as well as positive ones over $\\mathbb{Z}$, and check parity or congruence filters when solving back for $x$ and $y$.',
     refs: [{ label: 'Thm 11.1', chapter: 11, targetId: 'thm-11.1' }],
   },
   {
@@ -512,7 +512,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     targetId: 'thm-11.11',
     signal: 'Symmetric $a^2 + b^2 + k = mab$ or $a^2 + b^2 = q(ab + 1)$',
     firstStrike:
-      'Assume minimal $a + b$ with $a \\ge b$; use Vieta root $a\' = mb - a = (b^2 + k)/a$ (Theorem 11.11) to descend.',
+      'Enlarge the domain to include $0$ when needed, assume minimal $a + b$ with $a \\ge b$, and flip via Vieta root $a\' = mb - a = (b^2 + k)/a$ (or $(b^2 - q)/a$ for $a^2 + b^2 = q(ab + 1)$, Theorem 11.11).',
     secondStrike:
       'Rule out $a\' < 0$ (domain membership), and check the boundary $a\' = 0$ ($b^2 + k = 0$ or $b^2 = q$) and diagonal $a = b$ before claiming $a\' < a$.',
     refs: [{ label: 'Thm 11.11', chapter: 11, targetId: 'thm-11.11' }],
@@ -524,7 +524,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     targetId: 'thm-2.17',
     signal: 'Constructive existence: "prove infinitely many $n$ such that..." or prescribed primes mod $d$',
     firstStrike:
-      'Assign disjoint prime-power divisibility via CRT (Theorem 4.7), invoke Dirichlet’s Theorem (Theorem 2.17) on $\\gcd(a, d) = 1$, or force algebraic structure via Pell / wishful thinking.',
+      'Assign disjoint prime-power divisibility via CRT (Theorem 4.7), invoke Dirichlet’s Theorem (Theorem 2.17) on $\\gcd(a, d) = 1$, or generate infinite algebraic families via Pell recurrences.',
     secondStrike:
       'Verify $\\gcd(a, d) = 1$ before applying Dirichlet and ensure all chosen CRT moduli are pairwise coprime so no local constraints collide.',
     refs: [
@@ -539,7 +539,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     targetId: 'thm-9.21',
     signal: 'Quadratic congruence $x^2 \\equiv a \\pmod{n}$ with composite $n$ or prime power $2^k, p^k$',
     firstStrike:
-      'Split $n$ into prime powers by CRT: require $\\left(\\frac{a}{p}\\right) = 1$ for odd $p^k$ and $a \\equiv 1 \\pmod{8}$ for $2^k$ ($k \\ge 3$, Theorem 9.21).',
+      'Split $n$ into prime powers by CRT: require $\\left(\\frac{a}{p}\\right) = 1$ for odd $p^k$, $a \\equiv 1 \\pmod{4}$ for $4 \\parallel n$, and $a \\equiv 1 \\pmod{8}$ for $2^k$ ($k \\ge 3$, Theorem 9.21).',
     secondStrike:
       'Do not conclude solvability from a composite Jacobi symbol $\\left(\\frac{a}{n}\\right) = 1$ alone: $\\left(\\frac{2}{15}\\right) = 1$ even though $x^2 \\equiv 2 \\pmod{15}$ has no solution.',
     refs: [
@@ -586,7 +586,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Reduce modulo $8$ (squares lie in $\\{0, 1, 4\\}$, blocking $8b + 7$) and descend by parity modulo $4$ whenever $4 \\mid n$ (Theorem 11.18).',
     secondStrike:
-      'Three squares fail on $4^a(8b + 7)$, whereas four squares represent every non-negative integer (Theorem 11.17); keep the $3$-square and $4$-square criteria separate.',
+      'Three squares fail precisely on $4^a(8b + 7)$ ($a, b \\ge 0$), whereas four squares represent every non-negative integer (Theorem 11.17); keep the $3$-square and $4$-square criteria separate.',
     refs: [
       { label: 'Thm 11.18', chapter: 11, targetId: 'thm-11.18' },
       { label: 'Thm 11.17', chapter: 11, targetId: 'thm-11.17' },
@@ -601,7 +601,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     firstStrike:
       'Invoke Legendre’s continued-fraction criterion ($a/b$ must be a convergent $p_k/q_k$, Theorem 11.19) or the Farey unimodular determinant $bc - ad = 1$ (Theorem 11.20).',
     secondStrike:
-      'Verify $\\gcd(a, b) = 1$ and the strict constant $\\frac{1}{2b^2}$ before claiming $a/b$ is a convergent (the bound $\\frac{1}{b^2}$ alone is too weak).',
+      'Verify $\\gcd(a, b) = 1$, $b > 0$, and the strict constant $\\frac{1}{2b^2}$ before claiming $a/b$ is a convergent (the bound $\\frac{1}{b^2}$ alone is too weak).',
     refs: [
       { label: 'Thm 11.19', chapter: 11, targetId: 'thm-11.19' },
       { label: 'Thm 11.20', chapter: 11, targetId: 'thm-11.20' },

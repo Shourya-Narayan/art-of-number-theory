@@ -24,7 +24,7 @@ export interface SprintDayBlock {
 }
 
 export const CH12_DAILY_DRILL_LOOP =
-  'Daily Drill Loop: Read Stage 1–2 proofs → Memorize Ch. card → Blind-trigger drill (90s/prob) → Full Level 2 PYQ write-ups.';
+  'Daily Drill Loop: Read Stage 1–2 proofs → Memorize the chapter card → Blind-trigger drill (90s/problem) → Full Level 2 PYQ write-ups.';
 
 /**
  * Section 12.4: Figure 12.2 Four-Week ISI & CMI Number Theory Sprint Roadmap (ch12.pdf p. 19)
@@ -37,7 +37,7 @@ export const CH12_SPRINT_WEEKS: SprintWeekPlan[] = [
     title: 'Euclidean, FTA, Bases & Repunits',
     pyqQuota: '40 PYQs (Ch. 1–3)',
     focus:
-      'Master Division Algorithm, Bézout, Ideal Theorem, Frobenius symmetry, multiset $v_p$ lattice laws, SFFT, block divisibility rules, repunits, and Cantor factorial base.',
+      'Master the Division Algorithm, Bézout’s Identity, Ideal Theorem, Frobenius symmetry, multiset $v_p$ lattice laws, SFFT, block divisibility rules, repunits, and Cantor factorial base.',
     liveTargets: [
       { label: 'Ch.1 Euclid Tiling', chapter: 1, targetId: 'thm-1.10' },
       { label: 'Ch.1 Frobenius Lanes', chapter: 1, targetId: 'thm-1.13' },
@@ -52,7 +52,7 @@ export const CH12_SPRINT_WEEKS: SprintWeekPlan[] = [
     title: 'CRT, Equal Sets, Euler/Lucas, Möbius',
     pyqQuota: '24 PYQs (Ch. 4–6)',
     focus:
-      'Lock in cancellation law, Equal Sets, CRT idempotents, non-coprime CRT, FLT, Korselt, Wilson, non-coprime Euler shift, Lucas’s Theorem, Dirichlet convolution, and Möbius inversion.',
+      'Lock in the cancellation law, Equal Sets, CRT idempotents, non-coprime CRT, Hensel lifting, FLT, Korselt, Wilson, non-coprime Euler shift, Lucas’s Theorem, Dirichlet convolution, and Möbius inversion.',
     liveTargets: [
       { label: 'Ch.4 CRT Grid', chapter: 4, targetId: 'thm-4.7' },
       { label: 'Ch.4 Equal Sets', chapter: 4, targetId: 'lem-4.9' },
@@ -68,7 +68,7 @@ export const CH12_SPRINT_WEEKS: SprintWeekPlan[] = [
     title: 'Floors, vₚ/LTE, Orders, QR & x² + y²',
     pyqQuota: '15 PYQs (Ch. 7–9)',
     focus:
-      'Master Hermite’s identity, Gauss lattice sums, Dirichlet hyperbola, Beatty, algebraic conjugates, Legendre, Kummer, all $4$ LTE cases, Zsigmondy, multiplicative orders, QR, and Two-Square Theorem.',
+      'Master Hermite’s identity, Gauss lattice sums, Dirichlet hyperbola, Beatty’s theorem, algebraic conjugates, Legendre, Kummer, all $4$ LTE cases, Zsigmondy, multiplicative orders, primitive roots, QR, and Fermat’s Two-Square Theorem.',
     liveTargets: [
       { label: 'Ch.7 Gauss Lattice', chapter: 7, targetId: 'thm-7.7' },
       { label: 'Ch.7 Dirichlet Hyperbola', chapter: 7, targetId: 'thm-7.9' },
@@ -86,7 +86,7 @@ export const CH12_SPRINT_WEEKS: SprintWeekPlan[] = [
     title: 'ℤ[X], Diophantine 6-Play & Timed Mocks',
     pyqQuota: '37 PYQs + Mocks',
     focus:
-      'Synthesize $(a - b) \\mid (P(a) - P(b))$, Rational Root, Eisenstein, algebraic integers, Pythagorean triples, descent, Vieta jumping, Pell, blind 42-trigger drills, and full 2-hour mocks.',
+      'Synthesize $(a - b) \\mid (P(a) - P(b))$, Rational Root, polynomial Bézout, Eisenstein, algebraic integers, Kronecker, Pythagorean descent, Vieta jumping, Pell, continued fractions, blind $42$-signal drills, and full $2$-hour mocks.',
     liveTargets: [
       { label: 'Ch.10 Finite Diff', chapter: 10, targetId: 'thm-10.11' },
       { label: 'Ch.11 Vieta Jumping', chapter: 11, targetId: 'thm-11.11' },
@@ -146,7 +146,7 @@ export const CH12_SPRINT_DAYS: SprintDayBlock[] = [
     week: 2,
     chaptersLabel: 'Chapter 4',
     coreTheory:
-      'Cancellation law, Equal Sets, CRT + idempotents, non-coprime CRT, small-modulus squares/cubes, prefix-sum PHP.',
+      'Cancellation law, Equal Sets, CRT with idempotents, non-coprime CRT, Hensel lifting, small-modulus squares and cubes, prefix-sum Pigeonhole.',
     mandatorySummary:
       'ISI UGB 2026 Q6, 2017 Q1, 2016 M Q8; UGA 2023 Q11, 2022 Q19, 2016 M Q18; CMI 2021 A2, 2020 A10, 2010 B1, 2015 B3.',
     targets: [
@@ -212,7 +212,7 @@ export const CH12_SPRINT_DAYS: SprintDayBlock[] = [
     coreTheory:
       'Multiplicative order, primitive root criterion ($1, 2, 4, p^k, 2p^k$), Euler’s criterion, QR + supplements, Thue’s lemma, Two-Square Theorem.',
     mandatorySummary:
-      'ISI UGB 2026 Q4, 2016 S Q26; UGA 2020 Q19, 2016 S Q61/Q75; Level 3 QR & x² + y² proofs.',
+      'ISI UGB 2026 Q4, 2016 S Q26; UGA 2020 Q19, 2016 S Q61/Q75; Level 3 QR and $x^2 + y^2$ proofs.',
     targets: [
       { label: 'ISI UGB 2026 Q4', chapter: 9, targetId: 'l2.1' },
       { label: 'ISI 2016 S Q26', chapter: 9, targetId: 'l2.3' },
@@ -228,7 +228,7 @@ export const CH12_SPRINT_DAYS: SprintDayBlock[] = [
     week: 4,
     chaptersLabel: 'Chapters 10 & 11',
     coreTheory:
-      '$(a - b) \\mid (P(a) - P(b))$, Rational Root, Eisenstein, algebraic integers, Pythagorean triples, descent, Vieta jumping, Pell.',
+      '$(a - b) \\mid (P(a) - P(b))$, Rational Root, polynomial Bézout, Eisenstein, algebraic integers, Kronecker, Pythagorean triples, descent, Vieta jumping, Pell, three/four squares, and continued fractions.',
     mandatorySummary:
       'ISI UGB 2019 Q7, 2020 Q1/Q7, 2019 Q1, 2018 Q7, 2017 Q6, 2026 Q8; UGA 2024 Q24, 2022 Q23; CMI 2014 B2, 2012 B7, 2019 A6, 2016 B6.',
     targets: [
@@ -252,11 +252,11 @@ export const CH12_SPRINT_DAYS: SprintDayBlock[] = [
     week: 4,
     chaptersLabel: 'Chapter 12 Mocks',
     coreTheory:
-      'Blind-flashcard drill across Tables 12.11–12.13 (all $36$ triggers); sit two $2$-hour UGA/CMI-A speed papers + two $2$-hour UGB/CMI-B proof papers.',
+      'Blind-flashcard drill across Section 12.2 (all $42$ pattern signals); sit two $2$-hour UGA/CMI-A speed papers and two $2$-hour UGB/CMI-B proof papers.',
     mandatorySummary:
-      'Re-solve every missed PYQ in Tables 12.14–12.19 from blank paper; audit edge cases ($p = 2, 3$, $4 \\nmid x - y$, $n$ even).',
+      'Re-solve every missed PYQ in Tables 12.14–12.19 from blank paper; audit boundary cases ($p = 2, 3$, $4 \\nmid (x - y)$, $n$ even, composite moduli).',
     targets: [
-      { label: '36 Trigger Drill', chapter: 12, targetId: 'exam-playbook' },
+      { label: '42 Signal Drill', chapter: 12, targetId: 'exam-playbook' },
       { label: 'ISI Directory (101)', chapter: 12, targetId: 'isi-pyq-index' },
       { label: 'CMI Directory (26)', chapter: 12, targetId: 'cmi-pyq-index' },
       { label: 'Fig 12.1 Mastery DAG', chapter: 12, targetId: 'nt-roadmap-dag' },

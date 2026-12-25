@@ -45,7 +45,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.1',
     locationLabel: 'Ch.9 L2.1',
     keyIdea:
-      '$f^{(n)}(z) = z^{2^n}$; $\\gcd(2^a - 1, 2^b - 1) = 2^{\\gcd(a, b)} - 1$ plus Möbius on $2025 = 3^4 5^2$.',
+      '$f^{(n)}(z) = z^{2^n}$ reduces $f^{(n)}(z) = z$ to $z^{2^n - 1} = 1$; $\\gcd(2^a - 1, 2^b - 1) = 2^{\\gcd(a, b)} - 1$ plus Inclusion–Exclusion on $2025 = 3^4 \\cdot 5^2$.',
   },
   {
     id: 'isi-2026-ugb-q6',
@@ -125,7 +125,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.6',
     locationLabel: 'Ch.7 L2.6',
     keyIdea:
-      'Divisible by $9$ and $15 \\iff 45 \\mid j$; count $\\lfloor 2024/45 \\rfloor = 44$ over $2024$.',
+      'Divisible by $9$ and $15 \\iff 45 \\mid j$; $\\lfloor 2024/45 \\rfloor = 44$ out of $2024 = 44 \\cdot 46$, giving $1/46$.',
     isBorderline: true,
   },
   {
@@ -166,7 +166,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.10',
     locationLabel: 'Ch.2 L2.10',
     keyIdea:
-      '$[9901, 10000]$ captures every prime $p \\le 100$; least coprime composite $\\ge 101^2$.',
+      '$\\frac{10000!}{9900!} = \\prod_{k=9901}^{10000} k$ captures every prime $p \\le 100$; least coprime composite $\\ge 101^2 > 10000$.',
   },
   {
     id: 'isi-2024-uga-q21',
@@ -206,7 +206,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.24',
     locationLabel: 'Ch.11 L2.24',
     keyIdea:
-      'Set $3^{21 - x^2} = m \\in \\mathbb{Z}_{>0}$; $1 \\le m \\le 3^{21}$ yields $x^2 = 21 - \\log_3 m$ ($2 \\cdot 3^{21} - 1$ reals).',
+      'Set $3^{21 - x^2} = m \\in \\mathbb{Z}_{>0}$; $1 \\le m \\le 3^{21}$ yields $x^2 = 21 - \\log_3 m$, giving $2 \\cdot 3^{21} - 1$ real solutions.',
     isBorderline: true,
   },
   {
@@ -246,7 +246,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.3',
     locationLabel: 'Ch.5 L2.3',
     keyIdea:
-      'Expand $(1 + 400)^{50}$ and track trailing zeros via $v_2, v_5$ of leading terms.',
+      'Expand $(1 + 400)^{50}$ modulo $10^5$ to isolate the $3$ consecutive zeros immediately left of the units digit $1$.',
   },
   {
     id: 'isi-2023-uga-q8',
@@ -259,7 +259,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.8',
     locationLabel: 'Ch.3 L2.8',
     keyIdea:
-      'Units digit $5$; alternating sum $\\bmod 11$ on permutations of $\\{2, 3, 4, 7, 8\\}$.',
+      'Units digit $5$; alternating sum $\\bmod 11$ on $\\{2, 3, 4, 7, 8\\}$ forces $\\{d_2, d_4\\} = \\{7, 8\\}$, giving $2! \\cdot 3! = 12$.',
   },
   {
     id: 'isi-2023-uga-q11',
@@ -272,7 +272,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.7',
     locationLabel: 'Ch.4 L2.7',
     keyIdea:
-      'Eliminate $x, y$ in $4x + 3y \\equiv 2, 2x + 4y \\equiv 5 \\pmod{7}$ to evaluate $11x + 5y \\bmod 7$.',
+      'Eliminate $x, y$ in $4x + 3y \\equiv 2, 2x + 4y \\equiv 5 \\pmod{7}$ to get $(0, 3) \\pmod{7}$ and $11x + 5y \\equiv 1 \\pmod{7}$.',
   },
   {
     id: 'isi-2023-uga-q15',
@@ -351,7 +351,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.6',
     locationLabel: 'Ch.1 L2.6',
     keyIdea:
-      '$N \\mid \\gcd(104 - 71, 159 - 104) = \\gcd(33, 55) = 11 \\implies N = 11, r = 5$.',
+      '$N \\mid \\gcd(104 - 71, 159 - 104) = \\gcd(33, 55) = 11 \\implies N = 11, r = 5$ ($3N + 4r = 53$).',
   },
   {
     id: 'isi-2022-uga-q19',
@@ -364,7 +364,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.8',
     locationLabel: 'Ch.4 L2.8',
     keyIdea:
-      'Reduce $2022 \\equiv 6 \\pmod{7}$; test all $7$ residue classes $n \\equiv 0, 1, \\dots, 6 \\pmod{7}$ across $1 \\le n \\le 22$.',
+      'Reduce $2022 \\equiv -1 \\pmod{7}$; testing the $7$ classes $\\bmod 7$ gives roots $1, 2, 5 \\pmod{7}$ ($10$ values in $[1, 22]$).',
   },
 
   // Table 12.15: Part II (2019–2022, 20 entries)
@@ -379,7 +379,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.22',
     locationLabel: 'Ch.11 L2.22',
     keyIdea:
-      'Magic-sum linear invariants ($S = 3c, 2c = a + b$) determine column sum.',
+      'Magic-sum linear invariants ($S = 3e$ for center $e$, equating row $1$ and anti-diagonal) give $e = 32$ and $S = 96$.',
     isBorderline: true,
   },
   {
@@ -553,7 +553,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.4',
     locationLabel: 'Ch.7 L2.4',
     keyIdea:
-      '$=$ 2016 Model UGA Q7; split $x = n + f$ ($0 \\le f < 1$) in $|2x - \\lfloor x \\rfloor| = 4$.',
+      'Identical to 2016 Model UGA Q7; split $x = n + f$ ($0 \\le f < 1$) in $|2x - \\lfloor x \\rfloor| = 4$.',
     isBorderline: true,
   },
   {
@@ -607,7 +607,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.8',
     locationLabel: 'Ch.11 L2.8',
     keyIdea:
-      '$2n = r(2a + r - 1)$ requires an odd factor $> 1$; fails iff $n = 2^\\ell$.',
+      '$a + \\cdots + (a + r - 1) = n \\implies 2n = r(2a + r - 1)$ ($a \\ge 1, r \\ge 2$) requires an odd factor $> 1$; fails iff $n = 2^\\ell$.',
   },
   {
     id: 'isi-2019-ugb-q7',
@@ -633,7 +633,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.9',
     locationLabel: 'Ch.1 L2.9',
     keyIdea:
-      'Solve $2x + y = a, x + 2y = b$; check $x, y \\in \\mathbb{Z}_{\\ge 0}$ and $3 \\mid (a + b)$.',
+      'Solve $x + 2y = X,\\; 2x + y = Y$; check cone $X/2 \\le Y \\le 2X$ and $3 \\mid (X + Y)$ (neither $P$ nor $Q$ is reachable).',
   },
 
   // Table 12.16: Part III (2016 Model–2019, 19 entries)
@@ -661,7 +661,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.10',
     locationLabel: 'Ch.1 L2.10',
     keyIdea:
-      'Score $4x - y$ ($x, y \\ge 0, x + y \\le 20$); count reachable integers in $[-20, 80]$.',
+      'Shift $\\{-1, 0, 4\\}$ by $+1$ to $\\{0, 1, 5\\}$: complement $100 - S$ misses the $6$ Frobenius gaps of $(4, 5)$, leaving $95$ sums.',
     isBorderline: true,
   },
   {
@@ -794,7 +794,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.15',
     locationLabel: 'Ch.2 L2.15',
     keyIdea:
-      '$(a - 2)(b - 2)(c - 2) = 30$; minimize $abc$ over factor triples of $30$.',
+      'Interior $(a - 2)(b - 2)(c - 2) = 30$; balanced triple $(2, 3, 5)$ minimizes $abc$ at $4 \\cdot 5 \\cdot 7 = 140$.',
     isBorderline: true,
   },
   {
@@ -808,7 +808,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.10',
     locationLabel: 'Ch.4 L2.10',
     keyIdea:
-      '$\\tan(n\\theta)$ from $(1 + 2i)^n$: track parity of real/imag parts via induction $\\bmod 2$.',
+      'Write $\\tan(n\\theta) = p_n/q_n$ via tangent addition (equivalently $(1 + 2i)^n$): induction $\\bmod 2$ keeps $q_n$ odd.',
   },
   {
     id: 'isi-2017-ugb-q5',
@@ -873,7 +873,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.6',
     locationLabel: 'Ch.4 L2.6',
     keyIdea:
-      'Frog at $T_k \\bmod n$; $(2k + 1)^2 \\equiv 8T_k + 1 \\pmod{n}$ omits residues for odd $n$.',
+      'Frog visits shifted triangular numbers $T_{k+1} - 1 \\bmod n$; for odd $n$, symmetry $m \\leftrightarrow n - 1 - m$ caps visited leaves at $(n + 1)/2 < n$.',
   },
   {
     id: 'isi-2016m-uga-q4',
@@ -942,7 +942,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.9',
     locationLabel: 'Ch.4 L2.9',
     keyIdea:
-      '$374 = 2 \\cdot 11 \\cdot 17$; build maximal run of non-coprime ints via CRT sieve.',
+      '$374 = 2 \\cdot 11 \\cdot 17$; $2$ covers half and $11, 17$ cover at most two odds in $6$ consecutive integers (CRT hits $5$), giving $N = 6$.',
   },
   {
     id: 'isi-2016m-uga-q24',
@@ -968,7 +968,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.26',
     locationLabel: 'Ch.11 L2.26',
     keyIdea:
-      '$=$ 2015 UGB Q1 / 2016 UGA Q2; place-value symmetry gives $399960$.',
+      'Same as 2015 UGB Q1 / 2016 UGA Q2; place-value symmetry gives $399960$.',
     isBorderline: true,
   },
   {
@@ -982,7 +982,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.27',
     locationLabel: 'Ch.11 L2.27',
     keyIdea:
-      'Nonneg. $8$-digit tuples summing to $7$: stars-and-bars $\\binom{14}{7} = 3432$.',
+      'Pad $[0, 10^8 - 1]$ to $8$-digit strings summing to $7$ ($\\le 9$, no digit cap): stars-and-bars gives $\\binom{14}{7} = 3432$.',
     isBorderline: true,
   },
   {
@@ -996,7 +996,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.28',
     locationLabel: 'Ch.11 L2.28',
     keyIdea:
-      '$=$ 2015 UGB Q2; entry $8(i - 1) + j$ summed over permutation gives $260$.',
+      'Same as 2015 UGB Q2; entry $8(i - 1) + j$ summed over any permutation gives $260$.',
     isBorderline: true,
   },
   {
@@ -1010,7 +1010,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.4',
     locationLabel: 'Ch.3 L2.4',
     keyIdea:
-      '$=$ 2015 UGB Q4; $R_{3^n}/R_{3^{n-1}} = 10^{2 \\cdot 3^{n-1}} + 10^{3^{n-1}} + 1 \\equiv 0 \\pmod{3}$.',
+      'Same as 2015 UGB Q4; $R_{3^n}/R_{3^{n-1}} = 10^{2 \\cdot 3^{n-1}} + 10^{3^{n-1}} + 1 \\equiv 0 \\pmod{3}$.',
   },
   {
     id: 'isi-2016s-ugb-q18',
@@ -1076,7 +1076,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.12',
     locationLabel: 'Ch.2 L2.12',
     keyIdea:
-      '$a + b, ab \\in \\mathbb{Q} \\implies a$ root of quadratic; $b_1 = 1 - a, b_2 = 1/a$.',
+      '$a + b, ab \\in \\mathbb{Q} \\implies a$ is a quadratic surd; for (b), choose $b_1 \\in \\{-a, 1 - a\\}$ and $b_2 \\in \\{1/a, 2/a\\}$ to avoid $a^2 \\in \\mathbb{Q}$ or $a + 1/a \\in \\mathbb{Q}$.',
     isBorderline: true,
   },
   {
@@ -1131,7 +1131,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.6',
     locationLabel: 'Ch.2 L2.6',
     keyIdea:
-      '$v_p(a * b) = |v_p(a) - v_p(b)|$: closure & identity hold; associativity fails on $(2, 2, 4)$.',
+      '$v_p(a * b) = |v_p(a) - v_p(b)|$: closure & identity ($i = 1$) hold; associativity fails on $(2, 4, 8)$.',
   },
   {
     id: 'isi-2016s-uga-q2',
@@ -1159,7 +1159,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     chapter: 5,
     targetId: 'l2.5',
     locationLabel: 'Ch.5 L2.5',
-    keyIdea: '$=$ 2015 UGA Q2; reduce $2004^5 \\equiv 4^5 \\equiv 4 \\pmod{10}$.',
+    keyIdea: 'Same as 2015 UGA Q2; reduce $2004^5 \\equiv 4^5 \\equiv 4 \\pmod{10}$.',
   },
   {
     id: 'isi-2016s-uga-q30',
@@ -1185,7 +1185,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.7',
     locationLabel: 'Ch.3 L2.7',
     keyIdea:
-      '$=$ 2026 UGA Grp A Q18; $10^6 \\equiv 1 \\pmod{13}$ reduces $50$-digit string.',
+      'Same as 2026 UGA Grp A Q18; $10^6 \\equiv 1 \\pmod{13}$ reduces $50$-digit string.',
     isRepeat: true,
   },
   {
@@ -1199,7 +1199,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.4',
     locationLabel: 'Ch.9 L2.4',
     keyIdea:
-      '$=$ 2015 UGA Q3; $8n + 1 = (2k + 1)^2 \\implies 2n = k(k + 1)$ never a square.',
+      'Same as 2015 UGA Q3; $8n + 1 = (2k + 1)^2 \\implies 2n = k(k + 1)$ never a square.',
   },
   {
     id: 'isi-2016s-uga-q67',
@@ -1212,7 +1212,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.6',
     locationLabel: 'Ch.5 L2.6',
     keyIdea:
-      '$=$ 2015 UGA Q21; $k! \\equiv 0 \\pmod{10}$ for $k \\ge 5 \\implies$ units digit $3$.',
+      'Same as 2015 UGA Q21; $k! \\equiv 0 \\pmod{10}$ for $k \\ge 5 \\implies$ units digit $3$.',
   },
   {
     id: 'isi-2016s-uga-q72',
@@ -1224,7 +1224,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     chapter: 6,
     targetId: 'l2.4',
     locationLabel: 'Ch.6 L2.4',
-    keyIdea: '$=$ 2015 UGA Q27; $\\sum_{d \\mid n} 1/d = \\sigma(n)/n = 72/n$.',
+    keyIdea: 'Same as 2015 UGA Q27; $\\sum_{d \\mid n} 1/d = \\sigma(n)/n = 72/n$.',
   },
   {
     id: 'isi-2016s-uga-q73',
@@ -1237,7 +1237,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.11',
     locationLabel: 'Ch.4 L2.11',
     keyIdea:
-      '$=$ 2015 UGA Q28; verify ring axioms for $\\mathbb{Z}[1/2]$ and $\\mathbb{Z}_{(2)}$.',
+      'Same as 2015 UGA Q28; verify ring axioms for $\\mathbb{Z}[1/2]$ and $\\mathbb{Z}_{(2)}$.',
     isBorderline: true,
   },
   {
@@ -1317,7 +1317,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     chapter: 3,
     targetId: 'l2.4',
     locationLabel: 'Ch.3 L2.4',
-    keyIdea: 'Repeat of 2016 Sample UGB Q7 ($3^n \\mid a_n$).',
+    keyIdea: 'Repeat of 2016 Sample UGB Q7 ($3 a_{n-1} \\mid a_n$, hence $3^n \\mid a_n$).',
     isRepeat: true,
   },
   {
@@ -1428,7 +1428,7 @@ export const CH12_CMI_PYQS: PyqDirectoryRow[] = [
     chapter: 4,
     targetId: 'l2.2',
     locationLabel: 'Ch.4 L2.2',
-    keyIdea: 'Solve simultaneous congruences $\\bmod 25$ and $\\bmod 19$ inside $[1, 475]$.',
+    keyIdea: 'Find CRT idempotents $a, b \\pmod{475}$ ($475 = 25 \\cdot 19$), then combine $c \\equiv 10b + 4a \\pmod{475}$ to get $(400, 76, 460)$.',
   },
   {
     id: 'cmi-2019-a1',
@@ -1440,7 +1440,7 @@ export const CH12_CMI_PYQS: PyqDirectoryRow[] = [
     chapter: 6,
     targetId: 'l2.5',
     locationLabel: 'Ch.6 L2.5',
-    keyIdea: '$2019 = 3 \\cdot 673 \\implies \\Phi_1(2019^{2019}) = 2020^2$; iterate $\\tau$ down to $2$.',
+    keyIdea: '$2019 = 3 \\cdot 673 \\implies \\Phi_1(2019^{2019}) = 2020^2$; iterating $\\tau$ gives $2020^2 \\to 45 \\to 6 \\to 4 \\to 3 \\to 2$ ($k = 6$).',
   },
   {
     id: 'cmi-2019-a6',
@@ -1452,7 +1452,7 @@ export const CH12_CMI_PYQS: PyqDirectoryRow[] = [
     chapter: 11,
     targetId: 'l2.2',
     locationLabel: 'Ch.11 L2.2',
-    keyIdea: 'Sandwich $n^6 + n^4 + 1$ between consecutive squares (split even/odd $n$).',
+    keyIdea: 'Sandwich $n^6 + n^4 + 1$ between consecutive squares (split even vs. odd $n$); unique positive solution $n = 2$.',
   },
   {
     id: 'cmi-2018-a5',
@@ -1476,7 +1476,7 @@ export const CH12_CMI_PYQS: PyqDirectoryRow[] = [
     chapter: 1,
     targetId: 'l2.4',
     locationLabel: 'Ch.1 L2.4',
-    keyIdea: 'Unfold reflections onto $\\mathbb{Z}^2$ lattice; $\\gcd(p, q) = 1$ yields $2(p + q)$ bounces.',
+    keyIdea: 'Unfold reflections onto $\\mathbb{Z}^2$ lattice (independent $x, y$ oscillations); $\\gcd(p, q) = 1$ yields $2(p + q)$ bounces.',
   },
   {
     id: 'cmi-2017-a4',
@@ -1544,11 +1544,11 @@ export const CH12_CMI_PYQS: PyqDirectoryRow[] = [
     paperType: 'CMI Part A',
     year: '2015',
     paperQ: 'Part A, Q3',
-    topicTag: 'Magic Numbers / GCD',
+    topicTag: 'Magic Numbers / LCM',
     chapter: 1,
     targetId: 'l2.1',
     locationLabel: 'Ch.1 L2.1',
-    keyIdea: 'Non-coprime closure under addition holds iff $n = p^k$ is a prime power.',
+    keyIdea: '$\\operatorname{lcm}(a, b) = n \\implies n \\in \\{a, b\\}$ holds iff $n = p^k$ is a prime power (any coprime split $n = uv$ fails); hence $128$ and $127$ work.',
   },
   {
     id: 'cmi-2015-b3',
@@ -1584,7 +1584,7 @@ export const CH12_CMI_PYQS: PyqDirectoryRow[] = [
     chapter: 2,
     targetId: 'l2.3',
     locationLabel: 'Ch.2 L2.3',
-    keyIdea: 'Counterexamples for $\\alpha + \\beta$ and $\\alpha/(1 - c)$; $\\int_0^\\pi (\\beta\\cos x + c)\\,dx = \\pi c$.',
+    keyIdea: '(a) fails via $\\alpha = 1/\\sqrt{2},\\; \\beta = 1 - 1/\\sqrt{2}$; (b) sum $\\alpha/(1 - c)$ and (c) $\\int_0^\\pi (\\beta\\cos x + c)\\,dx = c\\pi$ must both be irrational.',
   },
   {
     id: 'cmi-2014-a6',
@@ -1608,7 +1608,7 @@ export const CH12_CMI_PYQS: PyqDirectoryRow[] = [
     chapter: 10,
     targetId: 'l2.2',
     locationLabel: 'Ch.10 L2.2',
-    keyIdea: 'Prove $x \\in \\mathbb{Q}$ via ratio/polynomial, then Rational Root forces $x \\in \\mathbb{Z}$.',
+    keyIdea: 'Ratio $\\frac{x^{2014} - x^{2004}}{x^{2009} - x^{2004}} = x^5 + 1 \\in \\mathbb{Q}$ yields $x \\in \\mathbb{Q}$; Rational Root on $X^{2014} - X^{2004} - m = 0$ forces $x \\in \\mathbb{Z}$.',
   },
   {
     id: 'cmi-2013-b3',
@@ -1656,7 +1656,7 @@ export const CH12_CMI_PYQS: PyqDirectoryRow[] = [
     chapter: 11,
     targetId: 'l2.3',
     locationLabel: 'Ch.11 L2.3',
-    keyIdea: '$6a + 15 = 3(2a + 5) = m^2 \\implies m = 3(2k + 1)$ odd $\\ge 9$; smallest $81$.',
+    keyIdea: '$6a + 15 = 3(2a + 5) = m^2 \\implies m = 3(2k + 1)$ odd $\\ge 9$ ($a \\ge 1$); smallest square $81$.',
   },
   {
     id: 'cmi-2011-c1',
@@ -1692,7 +1692,7 @@ export const CH12_CMI_PYQS: PyqDirectoryRow[] = [
     chapter: 2,
     targetId: 'l2.1',
     locationLabel: 'Ch.2 L2.1',
-    keyIdea: 'Isolate $\\sqrt{21} = S - (\\sqrt{3} + \\sqrt{7})$ and square to contradict $\\sqrt{21} \\notin \\mathbb{Q}$.',
+    keyIdea: 'Isolate $\\sqrt{3} + \\sqrt{7} = S - \\sqrt{21}$ and square so $2\\sqrt{21}$ aligns, yielding $\\sqrt{21} = (S^2 + 11)/(2(S + 1)) \\in \\mathbb{Q}$, contradiction.',
   },
   {
     id: 'cmi-2010-b1',
