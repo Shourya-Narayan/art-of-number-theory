@@ -200,6 +200,7 @@ export function useFloatingIsland<T extends HTMLElement = HTMLDivElement>(
       const handleEnd = (ev: PointerEvent) => {
         if (ev.pointerId !== pointerId) return;
         cleanup();
+        activeDragCleanupRef.current = null;
         if (!dragging) return;
 
         const vw = window.innerWidth;

@@ -186,16 +186,19 @@ export function useWorkspaceShortcuts(options: UseWorkspaceShortcutsOptions) {
       if (isTextInput) return;
 
       // Alt+← / Alt+→ jump back and forward through visited tabs history
-      if (ev.altKey && ev.key === 'ArrowLeft') {
+      if (ev.altKey && !ev.ctrlKey && !ev.metaKey && ev.key === 'ArrowLeft') {
         ev.preventDefault();
         onHistoryBack();
         return;
       }
-      if (ev.altKey && ev.key === 'ArrowRight') {
+      if (ev.altKey && !ev.ctrlKey && !ev.metaKey && ev.key === 'ArrowRight') {
         ev.preventDefault();
         onHistoryForward();
         return;
       }
+
+      // Never intercept browser/OS modifier shortcuts (Ctrl/Cmd+C, Ctrl/Cmd+R, Ctrl/Cmd+A, etc.)
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
 
       if (ev.key === '/') {
         ev.preventDefault();

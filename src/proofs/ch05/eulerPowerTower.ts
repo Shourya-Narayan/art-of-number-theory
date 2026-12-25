@@ -123,7 +123,7 @@ export const eulerPowerTowerProof: ProofModule = {
       const active = stepIdx === 0 ? i === 0 : stepIdx === 1 ? i >= 1 : true;
       const isBase = i === 0;
       const col = isBase ? pal.green : i === nTiers - 1 ? pal.violet : pal.blue;
-      const fill = isBase && stepIdx === 2 ? pal.greenSoft : active ? pal.cardBg : pal.cardBg;
+      const fill = isBase && stepIdx === 2 ? pal.greenSoft : pal.cardBg;
 
       roughRoundRect(ctx, cx - boxW / 2, y, boxW, boxH, 9, {
         fill,

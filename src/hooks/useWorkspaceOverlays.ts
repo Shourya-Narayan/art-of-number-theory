@@ -61,6 +61,13 @@ export function useWorkspaceOverlays(learnerKey?: string) {
   }, []);
 
   useEffect(() => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = null;
+    }
+  }, [learnerKey]);
+
+  useEffect(() => {
     if (!drawerOpen) focusAtlasSearch.current = false;
   }, [drawerOpen]);
 

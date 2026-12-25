@@ -31,8 +31,7 @@ export const hermiteJumpsProof: ProofModule = {
     step: 1,
     defaultValue: 5, // Fig 7.2 uses n = 5, {x} = 0.70
     formatValue: (v, extra) => {
-      const fIdx = clamp(Math.round(Number(extra?.fracIdx ?? 0)), 0, FRAC_PRESETS.length - 1);
-      const u = FRAC_PRESETS[fIdx];
+      const u = getActiveFrac(v, extra);
       return `n = ${Math.round(v)}, {x} = ${u.toFixed(2)}`;
     },
   },

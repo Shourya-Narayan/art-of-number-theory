@@ -118,17 +118,10 @@ export function computeHenselLiftTree(
         const deriv = 2 * root;
         const isSimple = mod(deriv, p) !== 0;
         const tValues: number[] = [];
-        if (k < maxK) {
-          for (let t = 0; t < p; t++) {
-            const cand = root + t * pk;
-            if (mod(cand * cand - c, nextMod) === 0) tValues.push(t);
-          }
-        } else {
-          // Inspect one lookahead step to distinguish dying singular leaves
-          for (let t = 0; t < p; t++) {
-            const cand = root + t * pk;
-            if (mod(cand * cand - c, nextMod) === 0) tValues.push(t);
-          }
+        // Always probe one step ahead (even at k === maxK) to distinguish dying singular leaves
+        for (let t = 0; t < p; t++) {
+          const cand = root + t * pk;
+          if (mod(cand * cand - c, nextMod) === 0) tValues.push(t);
         }
         const status: HenselNode['status'] = isSimple
           ? 'unique-lift'

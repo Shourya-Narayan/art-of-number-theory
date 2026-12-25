@@ -35,10 +35,11 @@ import type {
   ConfidenceRating,
   PracticeAttemptOutcome,
 } from '../engine/activeProofSession';
-import type {
-  ConfidenceLevel,
-  ItemLearningSummary,
-  PracticeOutcome,
+import {
+  firstAnswerResult,
+  type ConfidenceLevel,
+  type ItemLearningSummary,
+  type PracticeOutcome,
 } from '../engine/learningHistory';
 import type {
   GuidedSessionItem,
@@ -1641,22 +1642,25 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                   <HelpCircle size={13} />
                   <span>Quick Check</span>
                 </div>
-                {itemLearningSummary &&
-                  itemLearningSummary.quickCheckFirstAttempts > 0 &&
-                  selectedCheckOption === null && (
-                    <span
-                      id="quickCheckHistoryChip"
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-semibold border tabular-nums ${
-                        itemLearningSummary.lastQuickCheckCorrect === true
-                          ? 'bg-[var(--green-soft)] text-[var(--green)] border-[var(--green)]/35'
-                          : 'bg-[var(--chip-bg)] text-[var(--muted)] border-[var(--chip-border)]'
-                      }`}
-                    >
-                      {itemLearningSummary.lastQuickCheckCorrect === true
-                        ? 'Correct on first try'
-                        : 'Missed on first try'}
-                    </span>
-                  )}
+                {effectiveSummary &&
+                  effectiveSummary.quickCheckFirstAttempts > 0 &&
+                  selectedCheckOption === null && (() => {
+                    const firstTryCorrect = firstAnswerResult(effectiveSummary) === true;
+                    return (
+                      <span
+                        id="quickCheckHistoryChip"
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-semibold border tabular-nums ${
+                          firstTryCorrect
+                            ? 'bg-[var(--green-soft)] text-[var(--green)] border-[var(--green)]/35'
+                            : 'bg-[var(--chip-bg)] text-[var(--muted)] border-[var(--chip-border)]'
+                        }`}
+                      >
+                        {firstTryCorrect
+                          ? 'Correct on first try'
+                          : 'Missed on first try'}
+                      </span>
+                    );
+                  })()}
               </div>
               {selectedCheckOption !== null && (
                 <button

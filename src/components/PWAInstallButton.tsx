@@ -1,5 +1,5 @@
 import { Download, Share, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 
 interface PWAInstallButtonProps {
@@ -15,6 +15,18 @@ export function PWAInstallButton({
 }: PWAInstallButtonProps) {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
+
+  useEffect(() => {
+    if (!showIOSGuide || typeof window === 'undefined') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setShowIOSGuide(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showIOSGuide]);
 
   if (isInstalled) {
     return null;
@@ -58,6 +70,9 @@ export function PWAInstallButton({
 
         {showIOSGuide && (
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Add to Home Screen instructions"
             className="fixed inset-0 z-[70] flex items-center justify-center bg-black/45 p-4 backdrop-blur-xs"
             onClick={() => setShowIOSGuide(false)}
           >

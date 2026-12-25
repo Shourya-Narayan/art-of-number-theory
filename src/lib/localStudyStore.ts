@@ -615,10 +615,10 @@ export function partitionLegacyLocalProgress(storage?: StorageLike | null): {
     } else {
       let bucket = byUid.get(clean.ownerId);
       if (!bucket) {
-        bucket = Object.create(null);
-        byUid.set(clean.ownerId, bucket!);
+        bucket = Object.create(null) as Record<string, ProofProgressDoc>;
+        byUid.set(clean.ownerId, bucket);
       }
-      bucket![clean.itemKey] = mergeDocWinner(bucket![clean.itemKey], clean).winner;
+      bucket[clean.itemKey] = mergeDocWinner(bucket[clean.itemKey], clean).winner;
     }
   }
 

@@ -193,7 +193,7 @@ export function carmichaelLambda(n: number): number {
     e2++;
   }
   if (e2 === 2) result = lcm(result, 2);
-  else if (e2 >= 3) result = lcm(result, 1 << (e2 - 2));
+  else if (e2 >= 3) result = lcm(result, 2 ** (e2 - 2));
 
   for (let p = 3; p * p <= x; p += 2) {
     if (x % p === 0) {

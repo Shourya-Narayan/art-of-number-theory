@@ -90,8 +90,6 @@ export const polyDivOrbitProof: ProofModule = {
     const compactBar = layout.leftW < 470;
     const kPills = [2, 3, 4, 5];
     const dPills = [1, 2, 3];
-    const kCenterOffset = compactBar ? -Math.min(72, layout.leftW * 0.19) : -90;
-    const dCenterOffset = compactBar ? Math.min(118, layout.leftW * 0.27) : 135;
 
     const kBar = drawPillBar(
       ctx,
@@ -109,7 +107,7 @@ export const polyDivOrbitProof: ProofModule = {
         pillW: compactBar ? 54 : 68,
         gap: 6,
         fontSize: compactBar ? 11 : 12,
-        centerX: layout.leftCx + kCenterOffset,
+        centerX: compactBar ? layout.leftCx : layout.leftCx - 90,
         seedBase: 29010,
         seedStep: 13,
       }
@@ -132,7 +130,7 @@ export const polyDivOrbitProof: ProofModule = {
         pillW: 48,
         gap: 6,
         fontSize: compactBar ? 11 : 12,
-        centerX: compactBar ? layout.leftCx : layout.leftCx + dCenterOffset,
+        centerX: compactBar ? layout.leftCx : layout.leftCx + 135,
         seedBase: 29110,
       }
     );

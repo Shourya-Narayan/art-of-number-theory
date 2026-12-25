@@ -106,7 +106,7 @@ export const totientBucketsProof: ProofModule = {
 
     const stripCells: GridCellSpec[] = [];
     for (let k = 1; k <= n; k++) {
-      const bucketObj = bk.buckets.find((b) => b.fractions.some((f) => f.rawNum === k))!;
+      const bucketObj = bk.buckets.find((b) => b.fractions.some((f) => f.rawNum === k)) ?? bk.buckets[0];
       const bi = denomToBucketIdx.get(bucketObj.d) ?? 0;
       const col = stepIdx >= 1 ? bucketColors[bi % bucketColors.length] : pal.blue;
       const isDim = selB >= 0 && bi !== selB;

@@ -223,6 +223,7 @@ export const pandigitalRepunitProof: ProofModule = {
         y: rowTopY,
         w: colW,
         h: rowBotY + 38 - rowTopY,
+        hoverTag: `pancol-${i}`,
         cursor: 'pointer',
         onClick: () => setExtra?.('flipMask', flipMask ^ (1 << i)),
       });

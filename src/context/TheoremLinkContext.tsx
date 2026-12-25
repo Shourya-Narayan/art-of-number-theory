@@ -1,6 +1,5 @@
 import {
   createContext,
-  lazy,
   Suspense,
   useCallback,
   useContext,
@@ -10,12 +9,17 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import {
+  ChunkBoundary,
+  ChunkFallbackNotice,
+  createRetryableLazy,
+} from '../components/ChunkBoundary';
 import { getContentId } from '../data/contentIdentity';
 import type { ProofSummary } from '../data/types';
 
 // Keep TheoremPreviewPopover (and its MathText -> katex import chain) outside the
 // initial entry chunk so Visual-mode first paint stays KaTeX-free.
-const TheoremPreviewPopover = lazy(() =>
+const TheoremPreviewPopover = createRetryableLazy(() =>
   import('../components/TheoremPreviewPopover').then((m) => ({
     default: m.TheoremPreviewPopover,
   }))
@@ -267,18 +271,48 @@ export function TheoremLinkProvider({
     <TheoremLinkContext.Provider value={value}>
       {children}
       {typeof window !== 'undefined' && activePreview ? (
-        <Suspense fallback={null}>
-          <TheoremPreviewPopover
-            ref={popoverRef}
-            target={activePreview.target}
-            anchorRect={activePreview.rect}
-            mode={activePreview.mode}
-            onMouseEnter={cancelClosePreview}
-            onMouseLeave={scheduleClosePreview}
-            onClose={closePreview}
-            onNavigate={handleNavigateFromPreview}
-          />
-        </Suspense>
+        <ChunkBoundary
+          onReset={() => TheoremPreviewPopover.reset()}
+          fallback={({ error, isChunkError, isOffline, retry }) => (
+            <div
+              ref={popoverRef}
+              role="dialog"
+              aria-label="Theorem preview unavailable"
+              onMouseEnter={cancelClosePreview}
+              onMouseLeave={scheduleClosePreview}
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                left: `${Math.max(12, Math.min(activePreview.rect.left, window.innerWidth - 332))}px`,
+                top: `${Math.max(12, Math.min(activePreview.rect.bottom + 8, window.innerHeight - 180))}px`,
+                width: 'min(320px, calc(100vw - 24px))',
+                fontFamily: 'var(--font-ui)',
+              }}
+              className="fixed z-[70] rounded-2xl border border-[var(--island-border)] bg-[var(--prose-card-bg,var(--bg))] p-3.5 shadow-xl backdrop-blur-xl"
+            >
+              <ChunkFallbackNotice
+                feature="Theorem preview"
+                error={error}
+                isChunkError={isChunkError}
+                isOffline={isOffline}
+                onRetry={retry}
+                onClose={closePreview}
+              />
+            </div>
+          )}
+        >
+          <Suspense fallback={null}>
+            <TheoremPreviewPopover
+              ref={popoverRef}
+              target={activePreview.target}
+              anchorRect={activePreview.rect}
+              mode={activePreview.mode}
+              onMouseEnter={cancelClosePreview}
+              onMouseLeave={scheduleClosePreview}
+              onClose={closePreview}
+              onNavigate={handleNavigateFromPreview}
+            />
+          </Suspense>
+        </ChunkBoundary>
       ) : null}
     </TheoremLinkContext.Provider>
   );

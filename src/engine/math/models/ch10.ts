@@ -130,5 +130,3 @@ export function computeEisensteinNewtonPolygon(presetIdxIn: number): EisensteinN
     failureReason,
   };
 }
-
-/** Ch. 11 (Thm 11.4, Fig 11.2): Polynomial Square-Squeezing Q(n)^2 < P(n) < (Q(n)+1)^2. */

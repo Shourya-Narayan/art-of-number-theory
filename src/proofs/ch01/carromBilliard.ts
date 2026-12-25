@@ -34,8 +34,14 @@ const CARROM_PRESETS: CarromPreset[] = [
   { p: 1, q: 1, x0: 0.5, y0: 0.5, tag: 'Corner Pocket!' },
 ];
 
-function getCarromPreset(idx: number): CarromPreset {
-  return CARROM_PRESETS[clamp(Math.round(idx), 0, CARROM_PRESETS.length - 1)];
+function getCarromState(idx: number, extra?: Record<string, number>) {
+  const presetIdx = clamp(Math.round(idx), 0, CARROM_PRESETS.length - 1);
+  const pr = CARROM_PRESETS[presetIdx];
+  const hasCustomForPreset =
+    extra?.preset === presetIdx && Number.isFinite(extra.x0) && Number.isFinite(extra.y0);
+  const x0 = clamp(hasCustomForPreset ? extra.x0 : pr.x0, 0.06, 0.94);
+  const y0 = clamp(hasCustomForPreset ? extra.y0 : pr.y0, 0.06, 0.94);
+  return { presetIdx, pr, x0, y0 };
 }
 
 function fmtCoord(v: number): string {
@@ -62,9 +68,9 @@ export const carromBilliardProof: ProofModule = {
     max: CARROM_PRESETS.length - 1,
     step: 1,
     defaultValue: 0,
-    formatValue: (v) => {
-      const pr = getCarromPreset(v);
-      const traj = computeCarromTrajectory(pr.p, pr.q, pr.x0, pr.y0);
+    formatValue: (v, extra) => {
+      const { pr, x0, y0 } = getCarromState(v, extra);
+      const traj = computeCarromTrajectory(pr.p, pr.q, x0, y0);
       return `v=(${pr.p},${pr.q}) · ${traj.totalBounces} bounces · ${pr.tag}`;
     },
   },
@@ -72,14 +78,14 @@ export const carromBilliardProof: ProofModule = {
     {
       label: '1 · Initial State & First Bounce (a)',
       duration: 2400,
-      chips: (idx) => {
-        const pr = getCarromPreset(idx);
-        const traj = computeCarromTrajectory(pr.p, pr.q, pr.x0, pr.y0);
+      chips: (idx, extra) => {
+        const { pr, x0, y0 } = getCarromState(idx, extra);
+        const traj = computeCarromTrajectory(pr.p, pr.q, x0, y0);
         const firstText = traj.firstBounceVelocity
           ? `1st bounce → (${traj.firstBounceVelocity[0]}, ${traj.firstBounceVelocity[1]})`
           : `Hits corner pocket!`;
         return [
-          { text: `State [(${fmtCoord(pr.x0)}, ${fmtCoord(pr.y0)}); (${pr.p}, ${pr.q})]`, tag: 'folded', tone: 'blue' },
+          { text: `State [(${fmtCoord(x0)}, ${fmtCoord(y0)}); (${pr.p}, ${pr.q})]`, tag: 'folded', tone: 'blue' },
           { text: firstText, tag: 'first', tone: traj.firstEdge === 'vertical' ? 'blue' : 'gold' },
         ];
       },
@@ -87,9 +93,9 @@ export const carromBilliardProof: ProofModule = {
     {
       label: '2 · Even Parity Rule (b)',
       duration: 2600,
-      chips: (idx) => {
-        const pr = getCarromPreset(idx);
-        const traj = computeCarromTrajectory(pr.p, pr.q, pr.x0, pr.y0);
+      chips: (idx, extra) => {
+        const { pr, x0, y0 } = getCarromState(idx, extra);
+        const traj = computeCarromTrajectory(pr.p, pr.q, x0, y0);
         return [
           { text: `V = ${traj.verticalBounces} (even), H = ${traj.horizontalBounces} (even)`, tag: 'parity', tone: 'violet' },
           { text: `B = 2a + 2b ≠ 5`, tag: 'parity', tone: 'red' },
@@ -99,9 +105,9 @@ export const carromBilliardProof: ProofModule = {
     {
       label: '3 · 1D Return Time 2/p (c)',
       duration: 2700,
-      chips: (idx) => {
-        const pr = getCarromPreset(idx);
-        const traj = computeCarromTrajectory(pr.p, pr.q, pr.x0, pr.y0);
+      chips: (idx, extra) => {
+        const { pr, x0, y0 } = getCarromState(idx, extra);
+        const traj = computeCarromTrajectory(pr.p, pr.q, x0, y0);
         return [
           { text: `Return time T = ${fmtReturnTime(traj.gcdVal)}`, tag: 'time', tone: 'blue' },
           { text: `x-period ${pr.p > 0 ? `2/${pr.p}` : '∞'} · y-period ${pr.q > 0 ? `2/${pr.q}` : '∞'}`, tag: 'time', tone: 'gold' },
@@ -112,9 +118,9 @@ export const carromBilliardProof: ProofModule = {
       label: '4 · Unfolded Lattice & 2(p+q) (d)',
       duration: 2900,
       isResult: true,
-      chips: (idx) => {
-        const pr = getCarromPreset(idx);
-        const traj = computeCarromTrajectory(pr.p, pr.q, pr.x0, pr.y0);
+      chips: (idx, extra) => {
+        const { pr, x0, y0 } = getCarromState(idx, extra);
+        const traj = computeCarromTrajectory(pr.p, pr.q, x0, y0);
         return [
           { text: `Even tile (${2 * traj.reducedP}, ${2 * traj.reducedQ})`, tag: 'target', tone: 'green' },
           {
@@ -131,11 +137,7 @@ export const carromBilliardProof: ProofModule = {
     },
   ],
   render: ({ ctx, pal, layout, stepIdx, t, param, extra, hoverTag, pointer, registerHandle }) => {
-    const presetIdx = clamp(Math.round(param), 0, CARROM_PRESETS.length - 1);
-    const pr = CARROM_PRESETS[presetIdx];
-    const hasCustomForPreset = extra.preset === presetIdx && Number.isFinite(extra.x0) && Number.isFinite(extra.y0);
-    const x0 = clamp(hasCustomForPreset ? extra.x0 : pr.x0, 0.06, 0.94);
-    const y0 = clamp(hasCustomForPreset ? extra.y0 : pr.y0, 0.06, 0.94);
+    const { presetIdx, pr, x0, y0 } = getCarromState(param, extra);
 
     const traj = computeCarromTrajectory(pr.p, pr.q, x0, y0);
     const prog = easeOutCubic(t);

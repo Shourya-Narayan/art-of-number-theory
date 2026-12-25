@@ -196,20 +196,7 @@ export const pellHyperbolaProof: ProofModule = {
       }
       ctx.stroke();
       ctx.restore();
-    }
-
-    drawLegendRow(
-      ctx,
-      pal,
-      [
-        { label: 'x²−2y² = +1', tone: 'blue', swatch: 'line' },
-        { label: 'x²−2y² = −1', tone: 'red', swatch: 'line' },
-        { label: 'αᵐ hop', tone: 'violet', swatch: 'dot' },
-      ],
-      stage.cx,
-      Math.min(layout.safeBot - 12, stage.bottom + 24),
-      { fontSize: 12, maxWidth: layout.leftW - 24, seedBase: 22800 }
-    );;
+    };
 
     drawHyperbola(true, pal.blue);
     drawHyperbola(false, pal.red);

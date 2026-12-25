@@ -200,6 +200,7 @@ export const WhiteboardCanvas = memo(forwardRef<WhiteboardCanvasHandle, Whiteboa
         viewportWidthFraction,
         zoom,
         pan,
+        hoverTagStore,
         onSetParam,
         onSetExtra,
         onPinchZoom,

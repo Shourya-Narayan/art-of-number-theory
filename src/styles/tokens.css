@@ -18,7 +18,9 @@
   --accent-border: rgba(105, 101, 219, 0.36);
 
   --blue: #1971c2;
+  --blue-soft: rgba(25, 113, 194, 0.12);
   --red: #e03131;
+  --red-soft: rgba(224, 49, 49, 0.12);
   --green: #2f9e44;
   --green-soft: rgba(47, 158, 68, 0.14);
   --gold: #e67700;
@@ -52,7 +54,9 @@
   --accent-border: rgba(139, 135, 255, 0.44);
 
   --blue: #4dabf7;
+  --blue-soft: rgba(77, 171, 247, 0.16);
   --red: #ff6b6b;
+  --red-soft: rgba(255, 107, 107, 0.16);
   --green: #51cf66;
   --green-soft: rgba(81, 207, 102, 0.18);
   --gold: #ffd43b;

@@ -1,5 +1,6 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { findHitRegion } from '../engine/canvasUi';
+import type { HoverTagStore } from '../engine/hoverTagStore';
 import { computePanelLayout } from '../engine/math/core';
 import { computePinchZoom, pointerDistance } from '../engine/touchGestures';
 import { clampPanOffset, screenToCanvasPoint } from '../engine/zoomControl';
@@ -11,6 +12,7 @@ interface GestureStateSnapshot {
   viewportWidthFraction: number;
   zoom: number;
   pan: { x: number; y: number };
+  hoverTagStore?: HoverTagStore;
   onSetParam: (v: number) => void;
   onSetExtra: (k: string, v: number) => void;
   onPinchZoom?: (nextZoom: number) => void;
@@ -36,6 +38,7 @@ export function useCanvasViewportGestures({
   const layoutRef = useRef<PanelLayout>(computePanelLayout(1440, 900, Boolean(snapshot.proof?.slider)));
   const draggingHandleRef = useRef<DragHandleHit | null>(null);
   const pointerRef = useRef<{ x: number; y: number } | null>(null);
+  const canvasHoverTagRef = useRef<string | null>(null);
   const activeTouchesRef = useRef<Map<number, { x: number; y: number }>>(new Map());
   const pinchRef = useRef<{ startDist: number; startZoom: number } | null>(null);
   const middlePanRef = useRef<{
@@ -51,6 +54,23 @@ export function useCanvasViewportGestures({
 
   const snapRef = useRef(snapshot);
   snapRef.current = snapshot;
+
+  const setCanvasHoverTag = useCallback((nextTag: string | null) => {
+    const prev = canvasHoverTagRef.current;
+    if (prev === nextTag) return;
+    canvasHoverTagRef.current = nextTag;
+    const store = snapRef.current.hoverTagStore;
+    if (!store) return;
+    if (nextTag === null) {
+      if (store.get() === prev) store.set(null);
+    } else {
+      store.set(nextTag);
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => setCanvasHoverTag(null);
+  }, [snapshot.proof?.id, tool, setCanvasHoverTag]);
 
   const toLogicalPointer = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -149,7 +169,11 @@ export function useCanvasViewportGestures({
       if (Math.hypot(x - h.x, y - h.y) <= h.radius + hitPad) {
         cancelTransition();
         draggingHandleRef.current = h;
-        e.currentTarget.setPointerCapture(e.pointerId);
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          // ignore if pointer capture unavailable
+        }
         setCanvasCursor('grabbing');
         return;
       }
@@ -201,19 +225,25 @@ export function useCanvasViewportGestures({
       markDirtyAndSchedule();
     }
 
-    if (tool !== 'drag') return;
+    if (tool !== 'drag') {
+      setCanvasHoverTag(null);
+      return;
+    }
 
     for (const h of handlesRef.current) {
       if (Math.hypot(x - h.x, y - h.y) <= h.radius + 6) {
+        setCanvasHoverTag(null);
         setCanvasCursor('grab');
         return;
       }
     }
     const hit = findHitRegion(regionsRef.current, x, y);
     if (hit) {
+      setCanvasHoverTag(hit.hoverTag ?? null);
       setCanvasCursor(hit.cursor || 'pointer');
       return;
     }
+    setCanvasHoverTag(null);
     setCanvasCursor('default');
   };
 
@@ -239,6 +269,7 @@ export function useCanvasViewportGestures({
   const handleGeomPointerLeave = () => {
     if (!draggingHandleRef.current && !middlePanRef.current) {
       pointerRef.current = null;
+      setCanvasHoverTag(null);
       if (snapRef.current.proof?.usesPointerHover) {
         markDirtyAndSchedule();
       }

@@ -1,5 +1,5 @@
 import { Check, Layers, Sparkles, Type } from 'lucide-react';
-import { lazy, Suspense, useState, type CSSProperties } from 'react';
+import { Suspense, useState, type CSSProperties } from 'react';
 import {
   FONT_PRESETS,
   MAX_MATH_SCALE,
@@ -11,8 +11,9 @@ import {
   type FontCategory,
   type PersonalizationSettings,
 } from '../../engine/personalization';
+import { ChunkBoundary, createRetryableLazy } from '../ChunkBoundary';
 
-const LazyMathText = lazy(() =>
+const LazyMathText = createRetryableLazy(() =>
   import('../LazyMath').then((m) => ({ default: m.LazyMathText }))
 );
 
@@ -139,7 +140,8 @@ export function ReadingTab({ settings, onUpdateSettings }: ReadingTabProps) {
             fontSize: `${Math.round(15 * settings.readingScale * 10) / 10}px`,
           }}
         >
-          <Suspense
+          <ChunkBoundary
+            onReset={LazyMathText.reset}
             fallback={
               <span>
                 Bézout&apos;s Identity: For integers a, b not both zero, there exist integers x, y
@@ -147,11 +149,20 @@ export function ReadingTab({ settings, onUpdateSettings }: ReadingTabProps) {
               </span>
             }
           >
-            <LazyMathText
-              disableLinks
-              text="Bézout's Identity: For integers $a, b$ not both zero, there exist $x, y \in \mathbb{Z}$ with $ax + by = \gcd(a,b)$."
-            />
-          </Suspense>
+            <Suspense
+              fallback={
+                <span>
+                  Bézout&apos;s Identity: For integers a, b not both zero, there exist integers x, y
+                  with ax + by = gcd(a, b).
+                </span>
+              }
+            >
+              <LazyMathText
+                disableLinks
+                text="Bézout's Identity: For integers $a, b$ not both zero, there exist $x, y \in \mathbb{Z}$ with $ax + by = \gcd(a,b)$."
+              />
+            </Suspense>
+          </ChunkBoundary>
         </div>
       </div>
 

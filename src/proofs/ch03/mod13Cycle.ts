@@ -99,7 +99,7 @@ export const mod13CycleProof: ProofModule = {
     const blk = computeAlternatingBlockMod13(N);
     const p = easeOutCubic(t);
 
-    const { y: presetY, pillW } = drawPillBar(
+    const { bottomY: pillBot } = drawPillBar(
       ctx,
       pal,
       layout,
@@ -113,14 +113,13 @@ export const mod13CycleProof: ProofModule = {
       registerRegion,
       { y: layout.safeTop + 2, pillW: 106, pillH: 24, gap: 7, fontSize: 11.5, seedBase: 5010 }
     );
-    const pillH = pillW > 0 ? 24 : 24;
 
     const hoverRes = hoverTag?.startsWith('res-') ? Number(hoverTag.slice(4)) : -1;
     const pinnedRes = extra?.focusRes ?? -1;
     const activeRes = hoverRes >= 0 ? hoverRes : pinnedRes;
 
     const stage = computeStageBox(layout, {
-      topY: presetY + pillH + 12,
+      topY: pillBot + 12,
       bottomPad: 24,
       centerShiftY: stepIdx >= 3 ? -16 : 4,
     });
@@ -232,6 +231,7 @@ export const mod13CycleProof: ProofModule = {
         hitRadius: 14,
         outerLabel,
         outerColor: isAct ? pal.gold : isNegOne && stepIdx >= 2 ? pal.red : inOrbit ? pal.ink : pal.muted,
+        hoverTag: `res-${r}`,
         onClick: () => setExtra?.('focusRes', pinnedRes === r ? -1 : r),
       };
     });

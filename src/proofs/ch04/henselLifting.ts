@@ -37,13 +37,14 @@ export const henselLiftingProof: ProofModule = {
   slider: {
     label: 'Depth k',
     min: 1,
-    max: 3,
+    max: 4,
     step: 1,
     defaultValue: 3,
     formatValue: (v, extra) => {
       const pid = clamp(Math.round(Number(extra?.presetIdx ?? 0)), 0, HENSEL_PRESETS.length - 1);
       const pr = HENSEL_PRESETS[pid];
-      return `Up to ${pr.p}^${Math.round(v)} = ${Math.pow(pr.p, Math.round(v))}`;
+      const k = clamp(Math.round(v), 1, pr.maxK);
+      return `Up to ${pr.p}^${k} = ${Math.pow(pr.p, k)}`;
     },
   },
   defaultExtra: { presetIdx: 0, selLevel: 0, selRootIdx: 0 },
@@ -76,7 +77,7 @@ export const henselLiftingProof: ProofModule = {
       },
     },
   ],
-  render: ({ ctx, pal, layout, stepIdx, t, param, extra, hoverTag, registerRegion, setExtra }) => {
+  render: ({ ctx, pal, layout, stepIdx, t, param, extra, hoverTag, registerRegion, setParam, setExtra }) => {
     const presetIdx = clamp(Math.round(Number(extra?.presetIdx ?? 0)), 0, HENSEL_PRESETS.length - 1);
     const pr = HENSEL_PRESETS[presetIdx];
     const maxK = clamp(Math.round(param), 1, pr.maxK);
@@ -96,6 +97,7 @@ export const henselLiftingProof: ProofModule = {
           setExtra?.('presetIdx', idx);
           setExtra?.('selLevel', 0);
           setExtra?.('selRootIdx', 0);
+          setParam?.(item.maxK);
         },
       })),
       registerRegion,

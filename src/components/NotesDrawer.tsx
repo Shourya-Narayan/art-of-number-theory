@@ -1,5 +1,5 @@
 import { BarChart3, BookmarkCheck, LogIn, LogOut, X } from 'lucide-react';
-import { lazy, Suspense, useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { getContentId, type ContentId } from '../data/contentIdentity';
 import type { ProofItemData, ProofSummary } from '../data/types';
@@ -11,9 +11,10 @@ import type {
 import type { CreateCustomGuidedSessionParams } from '../engine/sessionLifecycle';
 import type { ProofProgressDoc } from '../lib/studyStore';
 import type { UseProofProgressResult } from '../hooks/useProofProgress';
+import { ChunkBoundary, ChunkFallbackNotice, createRetryableLazy } from './ChunkBoundary';
 import { ProgressNotesTab } from './ProgressNotesTab';
 
-const StudyInsightsTab = lazy(() =>
+const StudyInsightsTab = createRetryableLazy(() =>
   import('./StudyInsightsTab').then((m) => ({ default: m.StudyInsightsTab }))
 );
 
@@ -217,22 +218,37 @@ export function NotesDrawer({
               />
             </>
           ) : (
-            <Suspense
-              fallback={
-                <p role="status" className="text-xs text-[var(--muted)] py-4 text-center">
-                  Loading study insights…
-                </p>
-              }
+            <ChunkBoundary
+              onReset={StudyInsightsTab.reset}
+              fallback={({ error, isChunkError, isOffline, retry }) => (
+                <div className="py-2">
+                  <ChunkFallbackNotice
+                    feature="Study Insights"
+                    error={error}
+                    isChunkError={isChunkError}
+                    isOffline={isOffline}
+                    onRetry={retry}
+                  />
+                </div>
+              )}
             >
-              <StudyInsightsTab
-                learningSummaries={learningSummaries}
-                learningEvents={learningEvents}
-                progressMap={progressMap}
-                onSelectProofItem={onSelectProofItem}
-                onStartCustomSession={onStartCustomSession}
-                onOpenConceptSearch={onOpenConceptSearch}
-              />
-            </Suspense>
+              <Suspense
+                fallback={
+                  <p role="status" className="text-xs text-[var(--muted)] py-4 text-center">
+                    Loading study insights…
+                  </p>
+                }
+              >
+                <StudyInsightsTab
+                  learningSummaries={learningSummaries}
+                  learningEvents={learningEvents}
+                  progressMap={progressMap}
+                  onSelectProofItem={onSelectProofItem}
+                  onStartCustomSession={onStartCustomSession}
+                  onOpenConceptSearch={onOpenConceptSearch}
+                />
+              </Suspense>
+            </ChunkBoundary>
           )}
         </div>
       </aside>

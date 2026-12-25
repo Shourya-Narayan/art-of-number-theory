@@ -200,5 +200,3 @@ export function computeFermatDescentStep(presetIdxIn: number): FermatDescentMode
     obstruction: missing.length > 0 ? missing.join(', ') : 'strict descent z_1 < z_0',
   };
 }
-
-// Unused helper imports check: modInverse & primeFactorization kept in shared header if needed

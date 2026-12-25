@@ -25,6 +25,14 @@ const SCALE_PRESETS: Array<{ trits: number[]; label: string }> = [
   { trits: [0, 1, -1, 1, 0], label: 'Sparse Balanced' },
 ];
 
+function getActiveTrits(v: number, extra?: Record<string, number>): { idx: number; trits: number[] } {
+  const idx = clamp(Math.round(v), 0, SCALE_PRESETS.length - 1);
+  const base = SCALE_PRESETS[idx].trits;
+  const useCustom = extra?.presetIdx === idx;
+  const trits = base.map((d, i) => (useCustom && extra?.[`t${i}`] !== undefined ? extra[`t${i}`] : d));
+  return { idx, trits };
+}
+
 export const balancedTernaryScaleProof: ProofModule = {
   id: 'balanced-ternary-scale',
   chapter: 3,
@@ -39,13 +47,8 @@ export const balancedTernaryScaleProof: ProofModule = {
     step: 1,
     defaultValue: 0,
     formatValue: (v, extra) => {
-      const idx = clamp(Math.round(v), 0, SCALE_PRESETS.length - 1);
-      const base = SCALE_PRESETS[idx].trits;
-      const cur = base.map((d, i) => {
-        const key = `t${i}`;
-        return extra?.[key] !== undefined ? extra[key] : d;
-      });
-      const bt = computeBalancedTernaryScale(cur);
+      const { trits } = getActiveTrits(v, extra);
+      const bt = computeBalancedTernaryScale(trits);
       return `W = ${bt.readingW >= 0 ? `+${bt.readingW}` : bt.readingW}`;
     },
   },
@@ -54,9 +57,8 @@ export const balancedTernaryScaleProof: ProofModule = {
       label: '1 · Pan Reading W = Σεᵢ3ⁱ',
       duration: 2400,
       chips: (v, extra) => {
-        const idx = clamp(Math.round(v), 0, SCALE_PRESETS.length - 1);
-        const cur = SCALE_PRESETS[idx].trits.map((d, i) => extra?.[`t${i}`] ?? d);
-        const bt = computeBalancedTernaryScale(cur);
+        const { trits } = getActiveTrits(v, extra);
+        const bt = computeBalancedTernaryScale(trits);
         return [
           { text: `W = L − R = ${bt.readingW}`, tag: 'bt-sum', tone: 'blue' },
           { text: `εᵢ ∈ {−1, 0, +1}`, tag: 'bt-sum', tone: 'ink' },
@@ -67,9 +69,8 @@ export const balancedTernaryScaleProof: ProofModule = {
       label: '2 · Shift +(3^k−1)/2 Unpacks',
       duration: 2600,
       chips: (v, extra) => {
-        const idx = clamp(Math.round(v), 0, SCALE_PRESETS.length - 1);
-        const cur = SCALE_PRESETS[idx].trits.map((d, i) => extra?.[`t${i}`] ?? d);
-        const bt = computeBalancedTernaryScale(cur);
+        const { trits } = getActiveTrits(v, extra);
+        const bt = computeBalancedTernaryScale(trits);
         return [
           { text: `W + ${bt.offset} = ${bt.shiftedSum}`, tag: 'bt-dec', tone: 'gold' },
           { text: `Base 3: (${[...bt.base3Digits].reverse().join('')})₃`, tag: 'bt-dec', tone: 'gold' },
@@ -96,10 +97,7 @@ export const balancedTernaryScaleProof: ProofModule = {
     },
   ],
   render: ({ ctx, pal, layout, stepIdx, t, param, extra, hoverTag, registerRegion, setParam, setExtra }) => {
-    const idx = clamp(Math.round(param), 0, SCALE_PRESETS.length - 1);
-    const curTrits = SCALE_PRESETS[idx].trits.map((d, i) =>
-      extra?.[`t${i}`] !== undefined ? extra[`t${i}`] : d
-    );
+    const { idx, trits: curTrits } = getActiveTrits(param, extra);
     const bt = computeBalancedTernaryScale(curTrits);
     const prog = easeOutCubic(t);
 
@@ -115,7 +113,7 @@ export const balancedTernaryScaleProof: ProofModule = {
         tone: 'blue',
         onClick: () => {
           setParam?.(i);
-          pr.trits.forEach((val, j) => setExtra?.(`t${j}`, val));
+          setExtra?.('presetIdx', -1);
         },
       })),
       registerRegion,
@@ -217,7 +215,8 @@ export const balancedTernaryScaleProof: ProofModule = {
           hoverTag: `wt-${wIdx}`,
           onClick: () => {
             const next = eps === -1 ? 0 : eps === 0 ? 1 : -1;
-            setExtra?.(`t${wIdx}`, next);
+            setExtra?.('presetIdx', idx);
+            curTrits.forEach((val, j) => setExtra?.(`t${j}`, j === wIdx ? next : val));
           },
         };
       }),
