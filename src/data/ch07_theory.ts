@@ -154,7 +154,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'The equivalence $k \\le \\lfloor x \\rfloor \\iff k \\le x$ for $k \\in \\mathbb{Z}$ collapses $\\lfloor f(\\lfloor x \\rfloor) \\rfloor = \\lfloor f(x) \\rfloor$ whenever $f$ is continuous, strictly increasing, and satisfies $f^{-1}(\\mathbb{Z}) \\subseteq \\mathbb{Z}$.\n\nThis applies to $x/n$ on $\\mathbb{R}$ and $\\sqrt{x}$ on $[0, \\infty)$: by the Intermediate Value Theorem, any integer strictly between $f(\\lfloor x \\rfloor)$ and $f(x)$ would force $f$ to hit an integer at a non-integer.',
     pitfall:
-      'Do not count multiples of $n$ in the closed range $\\{a, \\dots, b\\}$ as $\\lfloor b/n \\rfloor - \\lfloor a/n \\rfloor$: that misses $a$ whenever $n \\mid a$. Use $\\lfloor b/n \\rfloor - \\lfloor (a - 1)/n \\rfloor$ instead.\n\nAlso remember that nesting collapse $\\lfloor \\lfloor x \\rfloor / r \\rfloor = \\lfloor x / r \\rfloor$ requires $r \\in \\mathbb{Z}_{>0}$: for $x = 3.6$ and $r = 1.8$, $\\lfloor 3/1.8 \\rfloor = 1 \\neq 2 = \\lfloor 3.6/1.8 \\rfloor$.',
+      'Counting multiples of $n$ in the closed range $\\{a, \\dots, b\\}$ as $\\lfloor b/n \\rfloor - \\lfloor a/n \\rfloor$ drops $a$ whenever $n \\mid a$; use $\\lfloor b/n \\rfloor - \\lfloor (a - 1)/n \\rfloor$ instead.\n\nKeep in mind as well that nesting collapse $\\lfloor \\lfloor x \\rfloor / r \\rfloor = \\lfloor x / r \\rfloor$ requires $r \\in \\mathbb{Z}_{>0}$: for $x = 3.6$ and $r = 1.8$, $\\lfloor 3/1.8 \\rfloor = 1 \\neq 2 = \\lfloor 3.6/1.8 \\rfloor$.',
   },
   {
     id: 'thm-7.4',
@@ -524,7 +524,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever you face $\\sum_{k=1}^n \\tau(k)$, $\\sum_{k=1}^n \\sigma(k)$, or any $\\sum_{d=1}^n f(d)\\lfloor n/d \\rfloor$, invoke the Floor–Divisor Bridge in either direction to convert between divisor sums and floor counts.',
     pitfall:
-      'Do not put the outer summatory function $F(d)$ on the right-hand side instead of the inner function $f(d)$: for example, $\\sum_{k=1}^n \\sigma(k) = \\sum_{d=1}^n d\\lfloor n/d \\rfloor$, not $\\sum_{d=1}^n \\sigma(d)\\lfloor n/d \\rfloor$. Always verify $F = f * \\mathbf{1}$ before swapping.',
+      'Placing the outer summatory function $F(d)$ on the right-hand side instead of the inner function $f(d)$ breaks the swap: for example, $\\sum_{k=1}^n \\sigma(k) = \\sum_{d=1}^n d\\lfloor n/d \\rfloor$, not $\\sum_{d=1}^n \\sigma(d)\\lfloor n/d \\rfloor$. Always verify $F = f * \\mathbf{1}$ before exchanging sums.',
     relations: [
       { kind: 'requires', target: '7/lem-7.3' },
       { kind: 'motivates', target: '7/l3.5' },

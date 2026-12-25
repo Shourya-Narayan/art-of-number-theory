@@ -60,7 +60,7 @@ export const CH10_BRIDGES: ProofItemData[] = [
     takeaway:
       'Start integer-polynomial problems with $(a - b) \\mid (P(a) - P(b))$, subtract repeated values $P(X) - c = \\prod(X - a_i)Q(X)$, and remember that $\\binom{X}{k}$ spans all integer-valued polynomials.',
     pitfall:
-      'Do not assume that $P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$ forces $P(X) \\in \\mathbb{Z}[X]$ or preserves $(a - b) \\mid (P(a) - P(b))$. For $P(X) = \\binom{X}{2}$, the difference $P(2) - P(0) = 1$ is not divisible by $2$.\n\nFor a polynomial of degree $d$, being integer-valued guarantees only $d!\\, P(X) \\in \\mathbb{Z}[X]$ via the Newton binomial expansion.',
+      'Assuming $P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$ forces $P(X) \\in \\mathbb{Z}[X]$ or preserves $(a - b) \\mid (P(a) - P(b))$ fails already at $P(X) = \\binom{X}{2}$, where $P(2) - P(0) = 1$ is not divisible by $2$.\n\nFor a degree-$d$ polynomial, taking integer values on $\\mathbb{Z}$ guarantees only $d!\\, P(X) \\in \\mathbb{Z}[X]$ via the Newton binomial expansion.',
     relations: [
       { kind: 'motivates', target: '10/def-10.1' },
       { kind: 'motivates', target: '10/thm-10.11' },

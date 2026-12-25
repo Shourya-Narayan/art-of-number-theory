@@ -24,6 +24,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 382,
     statement:
       'Let $P \\in \\mathbb{Z}[X]$ satisfy $P(2) = 5$ and $P(5) = 23$.\n(a) Prove that there is no integer $n$ such that $P(n) = 12$.\n(b) Determine all possible remainders of $P(11)$ upon division by $18$, and exhibit a polynomial realizing every possible remainder.',
+    hint:
+      'Apply $(a - b) \\mid (P(a) - P(b))$ from Theorem 10.4 at both $a = 2$ and $a = 5$. For (a), compare the divisors of $12 - 5$ and $12 - 23$ with $n - 2$ and $n - 5$; for (b), merge the congruences modulo $9$ and $6$ and construct witnesses.',
     keyIdea:
       'Given two evaluations $P(2) = 5$ and $P(5) = 23$ of an integer polynomial, start by applying $(a - b) \\mid (P(a) - P(b))$ to both anchor points.\n\nIn part (a), intersecting the divisor lists of $7$ and $11$ rules out $P(n) = 12$. In part (b), combining congruences modulo $9$ and $6$ pins down $P(11)$ modulo $\\operatorname{lcm}(9, 6) = 18$.',
     steps: [
@@ -88,6 +90,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 382,
     statement:
       '(a) Find all solutions to $x^2 \\equiv 1 \\pmod{24}$ in $\\{0, 1, \\dots, 23\\}$ and explain why this does not contradict Lagrange’s Theorem (Thm 10.7).\n(b) Find the unique polynomial $R(X) \\in \\mathbb{F}_5[X]$ of degree $\\le 4$ such that $R(x) \\equiv x^5 - 2x^2 + 3 \\pmod{5}$ for all $x \\in \\mathbb{Z}$.',
+    hint:
+      'For (a), split modulo $24 = 8 \\cdot 3$ via CRT and count roots modulo $8$ and modulo $3$ separately. For (b), use Fermat’s Little Theorem ($x^5 \\equiv x \\pmod{5}$) to drop the degree of $X^5 - 2X^2 + 3$ to at most $4$.',
     keyIdea:
       'Composite moduli fail the domain hypothesis of Lagrange’s Theorem, so for (a) splitting modulo $24 = 8 \\cdot 3$ via CRT counts solutions across the prime-power factors; for (b), reducing modulo the prime $5$ lets us replace $X^5$ with $X$ via Fermat’s Little Theorem to reach the unique representative of degree at most $4$.',
     steps: [
@@ -142,6 +146,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 383,
     statement:
       '(a) Factor $P(X) = 6X^3 - 11X^2 - 4X + 4$ completely over $\\mathbb{Z}[X]$ using the Rational Root Theorem.\n(b) Prove that $\\alpha = \\sqrt[3]{2} + \\sqrt[3]{4}$ is irrational.',
+    hint:
+      'In (a), list rational root candidates via Theorem 10.6 and prune quickly using $P(1)$ and $P(-1)$. In (b), cube $\\alpha = \\sqrt[3]{2} + \\sqrt[3]{4}$ using $(u + v)^3 = u^3 + v^3 + 3uv(u + v)$ to obtain a monic cubic in $\\mathbb{Z}[X]$.',
     keyIdea:
       'For (a), the Rational Root Theorem with $P(\\pm 1)$ filtering narrows candidates for $6X^3 - 11X^2 - 4X + 4$ to a quick test; for (b), noticing that $\\sqrt[3]{2}\\cdot\\sqrt[3]{4} = 2$ suggests cubing $\\alpha = \\sqrt[3]{2} + \\sqrt[3]{4}$ to obtain the monic cubic $X^3 - 6X - 6 = 0$, whose rational roots would have to be integers.',
     steps: [
@@ -201,6 +207,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 384,
     statement:
       'Find the unique polynomial $P(X) \\in \\mathbb{Q}[X]$ of degree $\\le 3$ satisfying $P(0) = 1,\\; P(1) = 4,\\; P(2) = 11,\\; P(3) = 26$. Prove that $P(n) \\in \\mathbb{Z}$ for every $n \\in \\mathbb{Z}$ and compute $P(10)$.',
+    hint:
+      'Build the forward-difference table for $P(0), P(1), P(2), P(3)$ and read the left edge into Newton’s binomial basis $P(X) = \\sum c_k \\binom{X}{k}$ (Theorem 10.11). Check uniqueness by Theorem 10.10 before evaluating $P(10)$.',
     keyIdea:
       'Values at the four consecutive integers $0, 1, 2, 3$ signal Newton’s forward-difference basis rather than a $4 \\times 4$ linear system: the left edge of the difference triangle directly gives the coefficients $c_k$ in $P(X) = \\sum c_k \\binom{X}{k}$, proving integer-valuedness and simplifying $P(10)$ at the same time.',
     steps: [
@@ -263,6 +271,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 385,
     statement:
       'Prove that both of the following polynomials are irreducible in $\\mathbb{Q}[X]$:\n(a) $P(X) = 3X^5 - 10X^3 + 20X^2 - 15X + 5$,\n(b) $Q(X) = X^3 - 3X - 1$.',
+    hint:
+      'In (a), scan the coefficients for a single prime dividing every coefficient except the leading one so Theorem 10.15 applies directly. In (b), shift $X = Y + 1$ to expose a prime for Eisenstein (or rule out integer roots via Theorem 10.6).',
     keyIdea:
       'Checking divisibility of coefficients by small primes immediately suggests direct Eisenstein at $p = 5$ for (a); in (b), the constant term $-1$ blocks direct Eisenstein, so shifting $X = Y + 1$ cancels the linear term and exposes Eisenstein at $p = 3$.',
     steps: [
@@ -327,6 +337,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 385,
     statement:
       'Let $f(x)$ be a polynomial with integer coefficients. Define a sequence of integers by $a_1 = f(0)$ and $a_n = f(a_{n-1})$ for $n \\ge 2$. Suppose there exists $k \\ge 3$ such that $a_k = 0$. Prove that either $a_1 = 0$ or $a_2 = 0$.',
+    hint:
+      'Set $a_0 = 0$ so $a_n = f^{(n)}(0)$ returns to $0$ at step $k$. Let $m \\ge 1$ be the smallest positive index with $a_m = 0$ so the cycle elements are pairwise distinct, then invoke Theorem 10.5.',
     keyIdea:
       'Recognizing $a_1 = f(0), a_n = f(a_{n-1})$ as the forward orbit of $a_0 := 0$ under an integer polynomial links the problem directly to the cycle-length bound (Thm 10.5); to apply it rigorously, pass to the minimal index $m \\ge 1$ with $a_m = 0$ so that $a_0, \\dots, a_{m-1}$ are pairwise distinct.',
     steps: [
@@ -382,6 +394,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 386,
     statement:
       'Let $x$ be a real number such that both $x^{2014} - x^{2004}$ and $x^{2009} - x^{2004}$ are integers. Prove that $x$ must be an integer.',
+    hint:
+      'Handle $x = 0$ and $x^5 = 1$ separately, then factor $x^{2004}$ out of both differences and divide them to express $x^5 + 1$ as a ratio of integers. Use Bézout on $\\gcd(5, 2004) = 1$ to show $x \\in \\mathbb{Q}$, then apply Theorem 10.6(c).',
     keyIdea:
       'Factoring out the shared power $x^{2004}$ exposes $x^{2004}(x^{10} - 1)$ and $x^{2004}(x^5 - 1)$, whose ratio simplifies cleanly to $x^5 + 1 \\in \\mathbb{Q}$.\n\nFrom $x^5 \\in \\mathbb{Q}$ and $x^{2004} \\in \\mathbb{Q}$, the relation $5 \\cdot 401 - 2004 = 1$ yields $x \\in \\mathbb{Q}$, and the Monic Rational Root Theorem upgrades rationality to integrality.',
     steps: [
@@ -448,6 +462,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 387,
     statement:
       'Let $a, b$ be integers, and define a sequence by $c_0 = 0$, $c_1$ any integer, and $c_{n+2} = a c_{n+1} + b c_n$ for all $n \\ge 0$. Let $k \\ge 1$ be any positive integer with $\\gcd(k, b) = 1$. Prove that $k \\mid c_n$ for infinitely many $n \\ge 0$.',
+    hint:
+      'Track consecutive residue pairs $(c_n, c_{n+1}) \\bmod k$ in $(\\mathbb{Z}/k\\mathbb{Z})^2$. Use Pigeonhole to find a repeat, then use $\\gcd(k, b) = 1$ to invert the recurrence step by step back to index $0$.',
     keyIdea:
       'Proving $k \\mid c_n$ for infinitely many $n$ starting from $c_0 = 0$ suggests showing that the sequence is purely periodic modulo $k$: tracking consecutive pairs $(c_n, c_{n+1}) \\bmod k$ forces a repeat by Pigeonhole, and $\\gcd(k, b) = 1$ makes the recurrence invertible so we can step backward to index $0$.',
     steps: [
@@ -512,6 +528,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 387,
     statement:
       'Let $i = \\sqrt{-1}$ and let $\\omega = e^{2\\pi i/3}$ be a primitive cube root of unity (so $\\omega^2 + \\omega + 1 = 0$). Construct a nonzero polynomial $f(x) \\in \\mathbb{Z}[x]$ such that $f(i + \\omega) = 0$.',
+    hint:
+      'Set $\\alpha = i + \\omega$, isolate $i = \\alpha - \\omega$, and square both sides to eliminate $i$ via $i^2 = -1$. Use $\\omega^2 = -\\omega - 1$ to solve linearly for $\\omega$ in terms of $\\alpha$, then plug back into $\\omega^2 + \\omega + 1 = 0$.',
     keyIdea:
       'Rather than expanding high powers of $\\alpha = i + \\omega$, isolate $i = \\alpha - \\omega$ and square once to eliminate $i$ via $i^2 = -1$; replacing $\\omega^2 = -\\omega - 1$ then turns the equation linear in $\\omega$, expressing $\\omega$ rationally in $\\alpha$ for substitution back into $\\omega^2 + \\omega + 1 = 0$.',
     steps: [
@@ -578,6 +596,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 388,
     statement:
       'Let $P(x) \\in \\mathbb{Z}[x]$ be a monic polynomial such that both $P(0)$ and $P(1)$ are odd integers. Prove that $P(x) = 0$ has no integer root (in fact, no rational root).',
+    hint:
+      'Evaluate $P(r) \\bmod 2$ for an arbitrary integer $r$: since $r \\equiv 0$ or $1 \\pmod{2}$, compare $P(r) \\pmod{2}$ against $P(0)$ and $P(1)$ via Theorem 10.4, then apply the Monic Rational Root Theorem.',
     keyIdea:
       'When asked to rule out integer roots of $P \\in \\mathbb{Z}[x]$ given only the parities of $P(0)$ and $P(1)$, working modulo $2$ is the natural first check: every integer $r$ is congruent to $0$ or $1$ modulo $2$, so $P(r) \\equiv P(r \\bmod 2) \\equiv 1 \\pmod{2}$ can never vanish.',
     steps: [
@@ -633,6 +653,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 388,
     statement:
       'Prove that the equation $x^5 + x = 10$ has a unique real root $r$, and prove that $r$ is irrational.',
+    hint:
+      'Check that $g(x) = x^5 + x - 10$ is strictly increasing on $\\mathbb{R}$ and evaluate $g(1)$ and $g(2)$ to pin the unique real root $r$ strictly inside $(1, 2)$. Why does that immediately imply $r \\notin \\mathbb{Q}$ by Theorem 10.6(c)?',
     keyIdea:
       'Testing all divisors of $10$ works, but spotting that $g(x) = x^5 + x - 10$ is strictly increasing with $g(1) < 0 < g(2)$ is cleaner: this proves both existence and uniqueness of the real root $r$ and traps it in $(1, 2)$, where it cannot be an integer and hence cannot be rational by the Monic Rational Root Theorem.',
     steps: [
@@ -689,6 +711,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 389,
     statement:
       'The number of integers $n$ for which the polynomial $X^3 - X + n = 0$ has three distinct integer roots is:\n(A) $0$  (B) $1$  (C) $2$  (D) infinitely many.',
+    hint:
+      'Let $r_1, r_2, r_3 \\in \\mathbb{Z}$ be the three distinct roots and write Vieta’s formulas for $r_1 + r_2 + r_3$ and $r_1 r_2 + r_2 r_3 + r_3 r_1$. Compute $r_1^2 + r_2^2 + r_3^2$ from those two symmetric sums to bound all three roots.',
     keyIdea:
       'Because the $X^2$ coefficient is $0$ and the $X$ coefficient is $-1$, Vieta’s formulas fix both the sum and pairwise sum of the three integer roots; computing $r_1^2 + r_2^2 + r_3^2 = e_1^2 - 2e_2 = 2$ restricts every root to $\\{-1, 0, 1\\}$ and leaves only $n = 0$.',
     steps: [
@@ -747,6 +771,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 390,
     statement:
       'Suppose $f : \\mathbb{Z} \\to \\mathbb{Z}$ satisfies $f(x)f(y) = f(x + y) + f(x - y)$ for all $x, y \\in \\mathbb{Z}$, and $f(1) = 3$. Then $f(7)$ equals:\n(A) $123$  (B) $322$  (C) $843$  (D) $2207$.',
+    hint:
+      'Plug $y = 0$ (with $x = 1$) into $f(x)f(y) = f(x + y) + f(x - y)$ to find $f(0)$, then set $y = 1$ to derive a second-order linear recurrence for $f(n)$ and step up to $f(7)$.',
     keyIdea:
       'In a functional equation of the form $f(x)f(y) = f(x + y) + f(x - y)$ with $f(1) = 3$, substituting $y = 0$ and $y = 1$ is the natural entry point: $y = 0$ pins down $f(0) = 2$, and $y = 1$ yields the linear recurrence $f(n + 1) = 3f(n) - f(n - 1)$ leading straight to $f(7)$.',
     steps: [
@@ -807,6 +833,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 10.7 · Cross-Divisibility & Shared Midpoint Mirror Lock for IMO 2006 Q5',
     statement:
       'Let $P(X) \\in \\mathbb{Z}[X]$ be a polynomial of degree $n > 1$, and let $k \\ge 1$ be a positive integer. Define $Q(X) := P(P(\\cdots P(X)\\cdots))$ ($k$ times). Prove that there are at most $n$ integers $t$ such that $Q(t) = t$.',
+    hint:
+      'Use Theorem 10.5 to reduce every integer solution of $P^{(k)}(t) = t$ to $P(P(t)) = t$. If a $2$-cycle $\\{t_0, t_1\\}$ exists, apply Theorem 10.4 between any periodic point $t$ and both $t_0, t_1$ to pin $t + P(t) = t_0 + t_1$.',
     keyIdea:
       'An arbitrary iterate $P^{(k)}(t) = t$ has degree $n^k$, so the first move is to invoke Theorem 10.5 to collapse every integer solution to $P(P(t)) = t$.\n\nIf a genuine $2$-cycle $\\{t_0, t_1\\}$ exists, cross-divisibility against $t_0$ and $t_1$ forces every periodic point $t$ to share the midpoint $P(t) + t = t_0 + t_1$, reducing the count to a degree-$n$ equation.',
     steps: [
@@ -877,6 +905,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 391,
     statement:
       'Let $P(X) \\in \\mathbb{Z}[X]$ be any non-constant polynomial, and let $k, m \\ge 1$ be positive integers. Prove that there exist infinitely many positive integers $n$ such that each of the $k$ consecutive polynomial values $P(n + 1), P(n + 2), \\dots, P(n + k)$ is nonzero and has at least $m$ distinct prime divisors.',
+    hint:
+      'Invoke Schur’s Theorem (Theorem 10.12) to choose $km$ distinct primes $p_{i,j}$ together with witnesses $P(r_{i,j}) \\equiv 0 \\pmod{p_{i,j}}$. Combine $n \\equiv r_{i,j} - i \\pmod{p_{i,j}}$ by CRT and choose $n$ larger than every real root of $P$.',
     keyIdea:
       'Wanting $k$ consecutive polynomial values $P(n + i)$ to each carry at least $m$ distinct prime factors echoes the CRT pool construction of WE 10.31, except the primes must actually divide values of $P$.\n\nSchur’s Theorem (Thm 10.12) supplies $km$ distinct primes $p_{i,j}$ with roots $P(r_{i,j}) \\equiv 0 \\pmod{p_{i,j}}$, and CRT aligns them via $n \\equiv r_{i,j} - i \\pmod{p_{i,j}}$.',
     steps: [
@@ -935,6 +965,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 392,
     statement:
       'Construct a strictly increasing sequence of positive integers $a_1 < a_2 < a_3 < \\dots$ such that for **every** integer $c \\in \\mathbb{Z}$ (positive, zero, or negative), the shifted sequence $\\{a_k + c : k \\ge 1\\}$ contains at most finitely many prime numbers.',
+    hint:
+      'Pick $a_k$ inside a growing factorial gap whose margins on both sides exceed $k$, such as $a_k = (2k + 2)! + k + 2$. Check that for any fixed $c \\in \\mathbb{Z}$, once $k \\ge |c|$, the shifted offset $k + 2 + c$ divides $(2k + 2)!$.',
     keyIdea:
       'A single sequence whose shift $a_k + c$ becomes composite for every fixed $c \\in \\mathbb{Z}$ once $k$ is large suggests centering $a_k$ inside a growing factorial gap: setting $a_k = (2k + 2)! + k + 2$ places the offset $k + 2 + c$ inside $[2, 2k + 2]$ whenever $k \\ge |c|$, so it automatically divides $(2k + 2)!$.',
     steps: [
@@ -989,6 +1021,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 393,
     statement:
       'Let $r \\in \\mathbb{Q}$ be a rational number.\n(a) Prove that $2\\cos(r\\pi)$ is an algebraic integer ($2\\cos(r\\pi) \\in \\overline{\\mathbb{Z}}$).\n(b) Deduce **Niven’s Theorem**: if $\\cos(r\\pi) \\in \\mathbb{Q}$, then $\\cos(r\\pi) \\in \\{0, \\pm\\tfrac{1}{2}, \\pm 1\\}$.\n(c) Deduce the complete rational values of $\\sin(r\\pi)$ and $\\tan(r\\pi)$ for $r \\in \\mathbb{Q}$.',
+    hint:
+      'Write $r = a/b$ and set $\\zeta = e^{i\\pi a/b}$ so $2\\cos(r\\pi) = \\zeta + \\zeta^{-1}$. Since $\\zeta^{2b} = 1$, use ring closure of $\\overline{\\mathbb{Z}}$ (Theorem 10.19) to deduce $2\\cos(r\\pi) \\in \\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z}$ inside $[-2, 2]$.',
     keyIdea:
       'Relating $\\cos(r\\pi)$ to roots of unity via $2\\cos(r\\pi) = \\zeta + \\zeta^{-1}$ moves the problem into the ring of algebraic integers $\\overline{\\mathbb{Z}}$.\n\nBecause $\\zeta$ and $\\zeta^{-1}$ satisfy $X^{2b} - 1 = 0$, ring closure puts $2\\cos(r\\pi)$ in $\\overline{\\mathbb{Z}}$, so rationality forces $2\\cos(r\\pi) \\in \\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z} \\cap [-2, 2]$.',
     steps: [
@@ -1051,6 +1085,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     page: 394,
     statement:
       'Prove that for every positive integer $n \\ge 1$, there exists a strictly increasing $n$-term arithmetic progression $M, 2M, 3M, \\dots, nM$ consisting entirely of **proper perfect powers** (integers of the form $m^k$ with integers $m \\ge 2$ and $k \\ge 2$).',
+    hint:
+      'Instead of picking new primes for each multiple, let $M$ be supported solely on the primes $p_1, \\dots, p_r \\le n$ and choose $n$ distinct primes $q_1, \\dots, q_n$. For each $p_j$, solve a CRT system for $e_j = v_{p_j}(M)$ so $q_i \\mid (e_j + v_{p_j}(i))$.',
     keyIdea:
       'Assigning primes directly to $M, 2M, \\dots, nM$ fails because the multipliers $1, 2, \\dots, n$ share small prime factors.\n\nInstead, build $M$ purely from primes $p_j \\le n$ and apply exponent-level CRT to $e_j = v_{p_j}(M)$ modulo $n$ distinct prime target exponents $q_1, \\dots, q_n$.',
     steps: [

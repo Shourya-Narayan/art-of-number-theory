@@ -14,6 +14,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 222,
     statement:
       'Prove that for every positive integer $n \\in \\mathbb{N}$, $\\sum_{d \\mid n} \\tau(d)^3 = \\left(\\sum_{d \\mid n} \\tau(d)\\right)^2$.',
+    hint:
+      'Check whether both the left-hand side and right-hand side are multiplicative functions of $n$ using Theorem 6.9. Once reduced to a single prime power $n = p^k$, evaluate both sums explicitly as functions of $k$.',
     keyIdea:
       'Both sides are multiplicative functions of $n$ (by Thm 6.9), reducing the identity to a single prime power $n = p^k$, where it becomes Nicomachus’s classical identity $\\sum_{j=1}^{k+1} j^3 = (\\sum_{j=1}^{k+1} j)^2$.',
     steps: [
@@ -65,6 +67,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 223,
     statement:
       'Define **Liouville’s function** $\\lambda(n) = (-1)^{\\Omega(n)}$, where $\\Omega(n)$ counts prime factors with multiplicity (so $\\lambda(1) = 1$). Prove that for every $n \\in \\mathbb{N}$: (a) $\\sum_{d \\mid n} \\lambda(d) = \\begin{cases} 1 & \\text{if } n \\text{ is a perfect square,} \\\\ 0 & \\text{otherwise;} \\end{cases}$ (b) $\\sum_{d \\mid n} 2^{\\omega(d)} = \\tau(n^2)$, where $\\omega(d)$ is the number of distinct prime factors of $d$.',
+    hint:
+      'Verify that $\\lambda(n)$ and $2^{\\omega(n)}$ are multiplicative so Theorem 6.9 restricts both identities to a single prime power $n = p^k$. Pay close attention to the $i = 0$ divisor $d = 1$ in part (b).',
     keyIdea:
       'Both $\\lambda(n)$ and $2^{\\omega(n)}$ are multiplicative, so by Thm 6.9 we check each divisor sum on $n = p^k$: $\\sum_{i=0}^k (-1)^i$ alternates $1, 0, 1, 0, \\dots$, while $1 + 2k = \\tau(p^{2k})$.',
     steps: [
@@ -116,6 +120,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 223,
     statement:
       'A positive integer $n$ is called **multiplicatively perfect** if the product of all its positive divisors equals $n^2$, i.e., $\\prod_{d \\mid n} d = n^2$ (equivalently, the product of all proper divisors of $n$ equals $n$). Characterize all multiplicatively perfect numbers.',
+    hint:
+      'Express the product of all positive divisors $\\prod_{d \\mid n} d$ in terms of $\\tau(n)$ using Theorem 6.3(1), then equate it to $n^2$. Remember to check the special base $n = 1$ separately before comparing exponents.',
     keyIdea:
       'Replace $\\prod_{d \\mid n} d$ by $n^{\\tau(n)/2}$ (Thm 6.3), turning the multiplicative condition immediately into $\\tau(n) = 4$ (plus the degenerate $n = 1$).',
     steps: [
@@ -168,6 +174,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 224,
     statement:
       'Prove that for every positive integer $n \\in \\mathbb{N}$: (a) $\\sum_{d \\mid n} \\frac{\\mu(d)^2}{\\varphi(d)} = \\frac{n}{\\varphi(n)}$; (b) $\\sum_{d \\mid n} \\sigma(d) = \\sum_{d \\mid n} \\frac{n}{d}\\,\\tau(d)$.',
+    hint:
+      'For (a), check multiplicativity and notice that $\\mu(d)^2$ drops every divisor divisible by $p^2$ on $n = p^k$. For (b), write both sides in Dirichlet convolution notation and apply associativity.',
     keyIdea:
       'For (a), use multiplicativity and square-free truncation on $p^k$ to get $1 + \\frac{1}{p-1} = \\frac{p}{p-1}$; for (b), translate both sides into Dirichlet convolution and apply associativity $(\\operatorname{id} * \\mathbf{1}) * \\mathbf{1} = \\operatorname{id} * (\\mathbf{1} * \\mathbf{1})$.',
     steps: [
@@ -227,6 +235,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 225,
     statement:
       'Let $n = 2^{31} \\cdot 3^{19}$. How many positive integer divisors of $n^2$ are strictly smaller than $n$ but do not divide $n$?',
+    hint:
+      'Pair each divisor $d$ of $n^2$ with its complementary divisor $n^2 / d$, noting that $n$ pairs with itself. Count all divisors of $n^2$ strictly below $n$, then subtract the proper divisors of $n$.',
     keyIdea:
       'Pair every divisor $d$ of $n^2$ with $n^2/d$: exactly $\\frac{\\tau(n^2) - 1}{2}$ divisors of $n^2$ are strictly less than $n$. Every proper divisor of $n$ is among them, so simply subtract $\\tau(n) - 1$.',
     steps: [
@@ -288,6 +298,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 225,
     statement:
       'Prove that for every positive integer $n \\in \\mathbb{N}$: (a) $\\sum_{k=1}^n \\sigma(k) \\le n^2$; (b) $\\sum_{k=1}^n \\frac{\\sigma(k)}{k} \\le 2n - 1 < 2n$.',
+    hint:
+      'Reverse the order of summation in $\\sum_{k=1}^n \\sum_{d \\mid k}$ to count how many integers $k \\le n$ are divisible by a fixed $d$. Bound $\\lfloor n/d \\rfloor \\le n/d$ and compare the resulting sum with a telescoping series.',
     keyIdea:
       'Swap the order of summation to count how many times each divisor $d \\in \\{1, \\dots, n\\}$ divides $k \\le n$ (exactly $\\lfloor n/d \\rfloor$ times), then bound $\\lfloor n/d \\rfloor \\le n/d$ and telescope.',
     steps: [
@@ -346,6 +358,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 226,
     statement:
       'Suppose $n > 1$ is an **odd perfect number** ($\\sigma(n) = 2n$ with $n$ odd). Prove that: (a) **Euler’s form**: $n = p^a m^2$, where $p$ is a prime not dividing $m$, and $p \\equiv a \\equiv 1 \\pmod{4}$; (b) **At least three distinct prime factors**: $\\omega(n) \\ge 3$.',
+    hint:
+      'In (a), compare the $2$-adic valuation of $\\sigma(n)$ against $v_2(2n) = 1$ to show that only one prime power $\\sigma(p^a)$ can be even and must satisfy $2 \\parallel \\sigma(p^a)$. In (b), bound $\\sigma(n)/n$ above by $\\prod_{p \\mid n} \\frac{p}{p - 1}$.',
     keyIdea:
       'Start with the $2$-adic valuation of $\\sigma(n) = 2n$: since $v_2(2n) = 1$, exactly one prime-power factor $\\sigma(p^a)$ can be even, and it must satisfy $\\sigma(p^a) \\equiv 2 \\pmod{4}$. This forces all other exponents to be even and pins $p \\equiv a \\equiv 1 \\pmod{4}$.\n\nFor part (b), compare $\\sigma(n)/n = 2$ against the strict upper bound $\\prod \\frac{p_i}{p_i - 1}$.',
     steps: [
@@ -415,6 +429,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 228,
     statement:
       '(a) Find the smallest positive integer $n$ with $\\tau(n) = 12$. (b) Prove that there is no positive integer $n$ with $\\sigma(n) = 10$.',
+    hint:
+      'In (a), list all factorizations of $12$ into factors $\\ge 2$ and assign the largest exponents to the smallest primes $2, 3, 5$. In (b), use $\\sigma(n) \\ge n + 1$ for $n > 1$ to cap candidate values of $n$ below $10$.',
     keyIdea:
       'For (a), list all factorizations of $12$ into integers $\\ge 2$ and assign the largest exponents to the smallest primes $2, 3, 5$; for (b), observe $\\sigma(n) \\ge n + 1$ for $n > 1$, so any solution must satisfy $n \\le 9$, which we check exhaustively.',
     steps: [
@@ -466,6 +482,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 228,
     statement:
       'Prove that $\\sigma(n)$ is odd if and only if $n = m^2$ or $n = 2m^2$ for some positive integer $m$.',
+    hint:
+      'Write $n = 2^a \\prod p_i^{e_i}$ with distinct odd primes $p_i$ and factor $\\sigma(n)$ multiplicatively. Check the parity of $\\sigma(2^a)$ separately from the parity of $\\sigma(p_i^{e_i}) = 1 + p_i + \\dots + p_i^{e_i}$.',
     keyIdea:
       'Factor $\\sigma(n) = \\sigma(2^a) \\prod_{p_i \\text{ odd}} \\sigma(p_i^{e_i})$. The power-of-$2$ factor $\\sigma(2^a) = 2^{a+1} - 1$ is always odd, while each odd-prime factor $\\sigma(p_i^{e_i}) \\equiv e_i + 1 \\pmod{2}$ is odd if and only if $e_i$ is even.',
     steps: [
@@ -501,7 +519,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Compare the two parity characterizations: $\\tau(n)$ is odd $\\iff n = m^2$, whereas $\\sigma(n)$ is odd $\\iff n = m^2$ or $n = 2m^2$, because $\\sigma(2^a) = 2^{a+1} - 1$ is always odd.',
     pitfall:
-      'Do not conflate the parity criterion for $\\sigma(n)$ with that for $\\tau(n)$: $\\tau(n)$ is odd if and only if $n = m^2$, whereas $\\sigma(n)$ is odd if and only if $n = m^2$ or $n = 2m^2$.\n\nThe extra $2m^2$ family enters because $\\sigma(2^a) = 2^{a+1} - 1$ is odd for every $a \\ge 0$, whether $a$ is even or odd.',
+      'The parity rules for $\\sigma(n)$ and $\\tau(n)$ differ by a factor of $2$: $\\tau(n)$ is odd if and only if $n = m^2$, whereas $\\sigma(n)$ is odd if and only if $n = m^2$ or $n = 2m^2$.\n\nThe extra $2m^2$ family enters because $\\sigma(2^a) = 2^{a+1} - 1$ is odd for every $a \\ge 0$, whether $a$ is even or odd.',
     relations: [
       { kind: 'commonlyConfusedWith', target: '6/thm-6.3' },
     ],
@@ -518,6 +536,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 229,
     statement:
       'Prove that every even perfect number $n = 2^{p-1}(2^p - 1)$ satisfies: (a) $n$ ends in the digit $6$ or the two digits $28$ in base $10$; (b) if $n > 6$, then $n \\equiv 1 \\pmod{9}$ (i.e., its iterated digital root is $1$).',
+    hint:
+      'Check $p = 2$ separately, then split odd primes $p$ into $p \\equiv 1 \\pmod{4}$ and $p \\equiv 3 \\pmod{4}$ to inspect $2^{p-1}(2^p - 1)$ modulo $10$ and modulo $100$. For part (b), use the period of $2^k$ modulo $9$.',
     keyIdea:
       'For $p = 2$, $n = 6$. Every odd prime $p$ satisfies $p \\equiv 1$ or $3 \\pmod{4}$; plugging $p = 4k + 1$ and $p = 4k + 3$ into $2^{p-1}(2^p - 1)$ immediately pins $n \\pmod{10}$ (and $\\pmod{100}$ for $p = 4k + 3$), while $2^6 \\equiv 1 \\pmod{9}$ handles part (b).',
     steps: [
@@ -610,6 +630,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 230,
     statement:
       'Find all prime numbers $p$ such that $p^2 + 11$ has exactly $6$ positive divisors (i.e., $\\tau(p^2 + 11) = 6$).',
+    hint:
+      'Check $p = 2$ and $p = 3$ by hand first. For every prime $p \\ge 5$, determine $p^2 + 11$ modulo $12$ and compare $\\tau(p^2 + 11)$ with $\\tau(12)$ when $p^2 + 11 > 12$.',
     keyIdea:
       'Test $p = 2, 3$ first; for every prime $p \\ge 5$, $\\gcd(p, 6) = 1$ forces $p^2 \\equiv 1 \\pmod{12}$ and hence $12 \\mid (p^2 + 11)$. Because $\\tau(12) = 6$ already, any strictly larger multiple of $12$ has at least $7$ divisors.',
     steps: [
@@ -657,6 +679,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 230,
     statement:
       '(a) Evaluate $F(n) = \\sum_{d \\mid n} \\mu(d)\\,\\varphi(d)$ in closed product form and verify your answer at $n = 12$. (b) Prove that $\\varphi(n)\\,\\tau(n) \\ge n$ for every positive integer $n \\in \\mathbb{N}$.',
+    hint:
+      'Reduce both parts to prime powers $n = p^e$ using multiplicativity. In (a), $\\mu(p^i) = 0$ for $i \\ge 2$ leaves only two terms; in (b), rewrite the inequality as $\\prod \\frac{\\varphi(p^e)\\tau(p^e)}{p^e} \\ge 1$ and bound each factor.',
     keyIdea:
       'Both parts are multiplicative: for (a), square-free truncation yields $\\prod_{p\\mid n}(1 - \\varphi(p)) = \\prod_{p\\mid n}(2 - p)$; for (b), reduce $\\varphi(n)\\tau(n)/n \\ge 1$ to a single prime power $p^e$, where $(1 - 1/p)(e + 1) \\ge \\frac{1}{2} \\cdot 2 = 1$.',
     steps: [

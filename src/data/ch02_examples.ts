@@ -17,6 +17,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 71,
     statement:
       '(a) Find all positive integers $n$ such that $n^4 + 4$ is prime. (b) Prove that there do not exist primes $p$ and $q$ satisfying $p - 4 = q^4$.',
+    hint:
+      'Add and subtract $4n^2$ to rewrite $n^4 + 4$ as a difference of two squares (Theorem 2.15(3)). Since a prime cannot equal a product of two integers greater than $1$, pin down when the smaller factor equals $1$.',
     keyIdea:
       'A quartic of the form $n^4 + 4$ has the exact shape $a^4 + 4b^4$ with $a = n$ and $b = 1$, pointing straight to Sophie Germain\'s identity in Thm 2.15(3). Once factored into two positive integers, primality forces the smaller factor to equal $1$.',
     steps: [
@@ -64,6 +66,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 72,
     statement:
       '(a) Prove that $n^5 + n^4 + 1$ is composite for every integer $n > 1$. (b) Factor $27{,}000{,}001$ completely into primes.',
+    hint:
+      'In (a), add and subtract $n^2$ (or evaluate small cases $n = 2, 3$) to expose a quadratic factor $n^2 + n + 1$. In (b), spot $27{,}000{,}001 = 300^3 + 1$ and look for a difference of squares inside the quadratic cofactor.',
     keyIdea:
       'In part (a), testing small values like $n = 2 \\mapsto 49 = 7 \\cdot 7$ and $n = 3 \\mapsto 325 = 13 \\cdot 25$ hints at $n^2 + n + 1$ as a factor. Equivalently, a cube root of unity $\\omega$ satisfies $\\omega^5 + \\omega^4 + 1 = \\omega^2 + \\omega + 1 = 0$.\n\nIn part (b), writing $27{,}000{,}001 = 300^3 + 1$ starts with a sum of cubes, and $300 = 3 \\cdot 10^2$ puts $x^2 - x + 1$ into difference-of-squares form.',
     steps: [
@@ -129,6 +133,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 73,
     statement:
       'Prove that if $m, n \\in \\mathbb{Z}_{>0}$ satisfy $\\operatorname{lcm}(m, n) + \\gcd(m, n) = m + n$, then one of $m, n$ divides the other (and conversely, every such pair satisfies the equation).',
+    hint:
+      'Write $m = dx$ and $n = dy$ with $d = \\gcd(m, n)$ and $\\gcd(x, y) = 1$, then divide out $d$ to obtain an equation in $x$ and $y$ alone. Apply Simon’s Favorite Factoring Trick (or compare $v_p$ at each prime).',
     keyIdea:
       'Whenever an equation mixes $\\gcd(m, n)$, $\\operatorname{lcm}(m, n)$, and linear terms $m + n$, the standard opening move is to write $m = dx$ and $n = dy$ with $d = \\gcd(m, n)$ and $\\gcd(x, y) = 1$, which removes both $\\gcd$ and $\\operatorname{lcm}$ and leaves a bilinear equation in $x, y$.',
     steps: [
@@ -205,6 +211,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 73,
     statement:
       'Find the number of ordered triples $(a, b, c)$ of positive integers such that $\\operatorname{lcm}(a, b) = 1000$, $\\operatorname{lcm}(b, c) = 2000$, and $\\operatorname{lcm}(c, a) = 2000$.',
+    hint:
+      'Factor $1000$ and $2000$ into prime powers and treat the exponents of $2$ and $5$ separately via Theorem 2.13. For each prime, count valid exponent triples $(x, y, z)$ satisfying the three pairwise maxima.',
     keyIdea:
       'Because the constraints are purely about $\\operatorname{lcm}$ and $1000 = 2^3 5^3$, $2000 = 2^4 5^3$ only involve the primes $2$ and $5$, Theorem 2.13 lets us separate the count completely into an exponent problem at $p = 2$ and an independent exponent problem at $p = 5$.',
     steps: [
@@ -268,6 +276,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 2.3 · Divisor-Pairing Involution d ↔ n²/d on 2457 Divisors of n²',
     statement:
       'How many positive integer divisors of $n^2$ are strictly less than $n$ yet do not divide $n$, when $n = 2^{31} \\cdot 3^{19}$?',
+    hint:
+      'Pair every divisor $d \\mid n^2$ with its partner $n^2 / d$, noting that $n$ is the sole self-paired divisor. Count how many divisors of $n^2$ fall strictly below $n$, then remove those that already divide $n$.',
     keyIdea:
       'Asking for divisors of $n^2$ that are less than $n$ is a classic clue to pair each divisor $d$ of $n^2$ with its complement $n^2/d$. Because $n$ is the exact geometric midpoint of every pair, half of the non-$n$ divisors of $n^2$ lie below $n$, and we can simply subtract the proper divisors of $n$.',
     steps: [
@@ -364,6 +374,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 76,
     statement:
       '(a) Show that if $k, a \\in \\mathbb{Z}_{>0}$ satisfy $\\sqrt[k]{a} \\in \\mathbb{Q}$, then $\\sqrt[k]{a} \\in \\mathbb{Z}$. (b) Prove that $\\log_6 15$ is irrational.',
+    hint:
+      'Assume rationality in lowest terms ($u/v$ or $m/n$) and clear the radical or logarithm to reach an equality of positive integer powers. Compare prime exponents on both sides using Theorem 2.7.',
     keyIdea:
       'Both parts ask for irrationality of a root or a logarithm. The natural first step is to assume the quantity is rational and eliminate the radical or logarithm to reach a pure integer power equation ($r^k = a s^k$ or $6^m = 15^n$), where unique prime factorization applies.',
     steps: [
@@ -435,6 +447,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 76,
     statement:
       'Prove that for any positive integers $m$ and $n$, the sum $S = \\dfrac{1}{m} + \\dfrac{1}{m+1} + \\cdots + \\dfrac{1}{m+n}$ is not an integer.',
+    hint:
+      'Multiply the sum by $L = \\operatorname{lcm}(m, m + 1, \\dots, m + n)$ and inspect the $2$-adic valuation of each summand $L / j$. Show that exactly one denominator achieves the maximal power of $2$, making one term odd and all others even.',
     keyIdea:
       'When proving a sum of reciprocals is not an integer, clearing denominators by $L = \\operatorname{lcm}(m, \\dots, m + n)$ turns the claim into a divisibility question about a single prime.\n\nThe prime $2$ is the natural choice: in any block of at least two consecutive integers, the highest power of $2$ dividing a term occurs uniquely.',
     steps: [
@@ -491,6 +505,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     priority: 'essential',
     page: 77,
     statement: 'Prove that for every prime $p \\ge 5$, the integer $p^2 + 2$ is composite.',
+    hint:
+      'Since $p \\ge 5$ excludes $2$ and $3$, check what remainders $p$ can leave modulo $3$. Compute $p^2 + 2 \\pmod{3}$ and verify that $p^2 + 2$ strictly exceeds $3$.',
     keyIdea:
       'The condition $p \\ge 5$ explicitly excludes the two primes $2$ and $3$. That is a strong hint to reduce $p$ modulo $3$: since $3 \\nmid p$, we get $p \\equiv \\pm 1 \\pmod{3}$, which forces $p^2 + 2$ to be a multiple of $3$.',
     steps: [
@@ -540,6 +556,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 78,
     statement:
       'Show that for every integer $n \\ge 1$, $n! + (n+1)! + (n+2)! = n!(n+2)^2$, and determine all integers $n$ with $1 \\le n \\le 10$ for which $n! + (n+1)! + (n+2)!$ is a perfect square.',
+    hint:
+      'Pull the common factor $n!$ out of all three terms and simplify the remaining quadratic in $n$. Once a square factor separates out, test $n!$ itself for an odd prime exponent at the largest prime $p \\le n$.',
     keyIdea:
       'Because the three terms $n!$, $(n + 1)!$, and $(n + 2)!$ all share the common factor $n!$, factoring out $n!$ is the immediate move. Once the cofactor simplifies to $(n + 2)^2$, the entire square test reduces to checking whether $n!$ itself is a square.',
     steps: [
@@ -589,6 +607,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     source: 'Chapter 2 Foundation',
     page: 78,
     statement: 'Find all pairs of positive integers $(x, y)$ satisfying $2xy - 3x - 5y = 1$.',
+    hint:
+      'Multiply both sides by $2$ so that $4xy = (2x)(2y)$ factors cleanly inside $\\mathbb{Z}$ as $(2x - 5)(2y - 3) = K$. List all integer factor pairs of $K$ that keep both $x$ and $y$ positive.',
     keyIdea:
       'The equation has a single bilinear term $2xy$ plus linear terms in $x$ and $y$, which is the signature of SFFT (Thm 2.15(1)). Because the coefficient of $xy$ is $2 \\neq 1$, multiply through by $2$ first so the factored form stays inside $\\mathbb{Z}$.',
     steps: [
@@ -640,6 +660,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 79,
     statement:
       'Let $a, b \\in \\mathbb{Z}_{>0}$ satisfy $\\gcd(a, b) = 12$ and $\\operatorname{lcm}(a, b) = 2520$. Determine the number of ordered pairs $(a, b)$, and find the minimum possible value of $a + b$.',
+    hint:
+      'Write $a = 12x$ and $b = 12y$ with $\\gcd(x, y) = 1$ and $xy = 2520/12$. Prime-factor $210$ to count how prime factors split between $x$ and $y$, then balance $x$ and $y$ near $\\sqrt{210}$ to minimize $x + y$.',
     keyIdea:
       'Fixing both $\\gcd(a, b) = 12$ and $\\operatorname{lcm}(a, b) = 2520$ tells us the minimum and maximum exponent at every prime $p$ via Theorem 2.13(3). Factoring $12$ and $2520$ counts the pairs right away, and normalizing $a = 12x, b = 12y$ turns minimizing $a + b$ into balancing two coprime factors of $2520/12 = 210$.',
     steps: [
@@ -696,6 +718,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 80,
     statement:
       'Using the Fundamental Theorem of Arithmetic, prove that if $p$ and $q$ are distinct primes, then $\\sqrt{p} + \\sqrt{q}$ is irrational.',
+    hint:
+      'Suppose $\\sqrt{p} + \\sqrt{q} = r \\in \\mathbb{Q}$ and square both sides to isolate $\\sqrt{pq}$. Then check whether $pq$ can be a rational square by comparing $v_p$ on both sides.',
     keyIdea:
       'A sum of two square roots $\\sqrt{p} + \\sqrt{q}$ becomes much simpler after squaring once: the two individual radicals disappear into $p + q$, leaving a single radical $\\sqrt{pq}$ that can be isolated and tested by $p$-adic parity.',
     steps: [

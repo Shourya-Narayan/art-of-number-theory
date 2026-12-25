@@ -14,6 +14,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 111,
     statement:
       'If $792$ divides the seven-digit integer $\\overline{13xy45z}$, find all possible triples of digits $(x, y, z)$.',
+    hint:
+      'Factor $792$ into pairwise coprime prime powers $8 \\cdot 9 \\cdot 11$. Use the last-three-digit test for $8$ to fix $z$ immediately, then combine the $9$- and $11$-tests on $x + y$ and $x - y$.',
     keyIdea:
       'When a divisibility condition involves a composite modulus like $792$, factor it into pairwise coprime pieces first: $792 = 8 \\cdot 9 \\cdot 11$. The factor $8$ depends only on the last three digits, which determines $z$ right away and reduces the remaining constraints to $x + y \\pmod 9$ and $x - y \\pmod{11}$.',
     steps: [
@@ -83,6 +85,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 112,
     statement:
       'The product of $7$ and the six-digit number $\\overline{abcdef}$ is equal to the product of $6$ and the six-digit number $\\overline{defabc}$. Find these two six-digit numbers.',
+    hint:
+      'Group the digits into two $3$-digit blocks $X = \\overline{abc}$ and $Y = \\overline{def}$ instead of six single digits. Rewrite both six-digit numbers in terms of $1000X + Y$ and $1000Y + X$, and watch for a common factor.',
     keyIdea:
       'Notice that the six digits move only in $3$-digit blocks, so introducing six digit variables would obscure the structure. Treating $X = \\overline{abc}$ and $Y = \\overline{def}$ as base-$1000$ digits gives one two-variable linear equation whose coefficients differ by $1001$.',
     steps: [
@@ -123,7 +127,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'When digits shift in fixed blocks of length $r$, rewrite the number in base $10^r$: the resulting linear relation naturally produces factors of $10^r \\pm 1$ (here $1001 = 7 \\cdot 11 \\cdot 13$).',
     pitfall:
-      'Do not forget the leading-digit constraints $a \\neq 0$ and $d \\neq 0$, which enforce $100 \\le X, Y \\le 999$; checking $Y \\le 999$ rules out $k \\ge 2$ since $538 \\cdot 2 = 1076 > 999$.',
+      'Forgetting the nonzero leading-digit constraints $a \\neq 0$ and $d \\neq 0$ overlooks $100 \\le X, Y \\le 999$; enforcing $Y \\le 999$ is precisely what eliminates $k \\ge 2$ since $538 \\cdot 2 = 1076 > 999$.',
     relations: [
       { kind: 'requires', target: '1/lem-1.9' },
       { kind: 'requires', target: '1/thm-1.8' },
@@ -143,6 +147,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 112,
     statement:
       'Determine all positive integers $n \\ge 2$ such that the base-$n$ repunit $R_5^{(n)} = (11111)_n = n^4 + n^3 + n^2 + n + 1$ is a perfect square.',
+    hint:
+      'Multiply $n^4 + n^3 + n^2 + n + 1$ by $4$ to clear fractions when completing the square on the top two terms, then trap $4R_5^{(n)}$ between two consecutive integer squares for large $n$.',
     keyIdea:
       'When a monic even-degree polynomial is required to be a perfect square, try bounding it between squares of lower-degree polynomials. Here $n^4 + n^3 + n^2 + n + 1$ has an odd $n^3$ coefficient, so completing the square directly would introduce $\\frac{1}{2}n$; multiplying by $4$ keeps all coefficients integral.',
     steps: [
@@ -231,6 +237,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 113,
     statement:
       'Given that $(f_1, f_2, f_3, \\dots, f_j)$ is the factorial base expansion of $N = 16! - 32! + 48! - 64! + \\dots + 1968! - 1984! + 2000!$, meaning $N = \\sum_{i=1}^j f_i \\cdot i!$ with $0 \\le f_i \\le i$ and $f_j > 0$, find the value of $f_1 - f_2 + f_3 - f_4 + \\dots + (-1)^{j-1} f_j$.',
+    hint:
+      'Negative digits are not allowed in factorial base, so group consecutive pairs $(48! - 32!), \\dots, (2000! - 1984!)$. Express each difference $B! - A!$ using the telescoping sum $\\sum_{k=A}^{B-1} k \\cdot k!$.',
     keyIdea:
       'The alternating signs in $N = 16! + (48! - 32!) + \\dots + (2000! - 1984!)$ prevent reading off factorial-base digits directly because negative digits are forbidden. Pairing each subtracted factorial with the larger one beside it via $B! - A! = \\sum_{k=A}^{B-1} k \\cdot k!$ converts every difference into legal nonnegative digits.',
     steps: [
@@ -286,6 +294,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 114,
     statement:
       '(a) (*Russia 1999*) In the decimal expansion of $n \\in \\mathbb{Z}_{>0}$, each digit (except the leftmost) is strictly greater than the digit immediately to its left. Find $S(9n)$. (b) (*IMO 1976*) Let $A = S(4444^{4444})$ and $B = S(A)$. Find $S(B)$.',
+    hint:
+      'In (a), compute $9n$ as $10n - n$ and track the single borrow created by strictly increasing digits. In (b), bound the digit count of $4444^{4444}$ to shrink $A, B,$ and $S(B)$ below $18$, then reduce modulo $9$.',
     keyIdea:
       'In (a), multiplying by $9$ is easiest to track as $10n - n$, where strictly increasing digits control every borrow in the subtraction. In (b), three applications of $S$ compress the bound on $S(B)$ well below $18$, leaving the residue modulo $9$ to determine $S(B)$ uniquely.',
     steps: [
@@ -335,7 +345,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'For iterated digit sums of large powers, pair the coarse bound $N < 10^D \\implies S(N) \\le 9D$ (until the range shrinks below $18$) with a modulo-$9$ evaluation.',
     pitfall:
-      'Do not treat $S(x)$ as increasing in $x$ when bounding $B = S(A)$: although $A \\le 159{,}984$ has $S(159{,}984) = 36$, the smaller integer $99{,}999$ achieves $S(99{,}999) = 45$, so maximize $S$ over the entire interval $[1, 159{,}984]$.',
+      'Treating $S(x)$ as an increasing function of $x$ gives the wrong bound on $B = S(A)$: although $A \\le 159{,}984$ has $S(159{,}984) = 36$, the smaller number $99{,}999$ achieves $S(99{,}999) = 45$, so maximize $S$ over the entire range $[1, 159{,}984]$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.3' },
       { kind: 'requires', target: '3/thm-3.8' },
@@ -354,6 +364,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 115,
     statement:
       'Prove that for every positive integer $n$, there exists an $n$-digit positive integer divisible by $5^n$ whose decimal digits are all odd.',
+    hint:
+      'Try induction on $n$ by adding one odd digit $d$ to the left of an existing $n$-digit multiple $5^n M$: write $d \\cdot 10^n + 5^n M = 5^n(2^n d + M)$ and check what $2^n d$ covers modulo $5$.',
     keyIdea:
       'Divisibility by $5^n$ depends only on the last $n$ digits, which points toward induction on $n$ by prepending one digit on the left. Prepending $d$ turns $5^n M$ into $5^n(2^n d + M)$, so it suffices that the five odd digits cover every residue class modulo $5$.',
     steps: [
@@ -412,6 +424,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 116,
     statement:
       'The strictly increasing sequence $1, 3, 4, 9, 10, 12, 13, \\dots$ consists of all positive integers that are powers of $3$ or sums of distinct powers of $3$. Find the $100$-th term of this sequence.',
+    hint:
+      'Rewrite the defining condition in base $3$: what digits are allowed in the ternary expansion of a term? Match that digit alphabet bijectively with base $2$ while preserving numerical order.',
     keyIdea:
       'A sum of distinct powers of $3$ is an integer whose base-$3$ digits all lie in $\\{0, 1\\}$. Because $\\{0, 1\\}$ is also the digit alphabet of base $2$, reading binary expansions as base-$3$ strings enumerates the sequence in increasing order.',
     steps: [
@@ -470,6 +484,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 3.4 · Columnwise Zero-Carry Decomposition of X + Y = 99999',
     statement:
       'A $10$-digit positive integer is called **interesting** if all $10$ of its digits are distinct and it is divisible by $11111$. How many interesting integers are there?',
+    hint:
+      'Compute the digit sum of any $10$-digit pandigital number first to see a hidden factor of $9$. Combine $9 \\mid N$ with $11111 \\mid N$ to split $N$ into two $5$-digit halves $X$ and $Y$ modulo $10^5 - 1$.',
     keyIdea:
       'Every $10$-digit pandigital number uses each digit $0\\text{–}9$ once, so its digit sum is $45$ and divisibility by $9$ holds automatically. Pairing $9 \\mid N$ with $11111 \\mid N$ upgrades the divisor to $99999 = 10^5 - 1$, folding $N$ into the $5$-digit sum $X + Y = 99999$.',
     steps: [
@@ -537,6 +553,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 118,
     statement:
       'Establish divisibility criteria by $3$ and by $8$ for integers written in base $9$, and use your rules to test whether $(447836)_9$ is divisible by $3$ and by $8$.',
+    hint:
+      'Check how $3$ and $8$ sit relative to the base $b = 9$: one divides $b$ itself and the other equals $b - 1$. Apply Theorem 3.7 to each case before testing $(447836)_9$.',
     keyIdea:
       'Look at how the target divisors $3$ and $8$ relate to the base $b = 9$: $3$ divides $9$ itself, whereas $8 = 9 - 1$. Theorem 3.7 therefore gives a last-digit rule for $3$ and a digit-sum rule for $8$.',
     steps: [
@@ -573,7 +591,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'In base $b$, divisors of $b$ inspect only the units digit (just as $2$ and $5$ do in base $10$), while divisors of $b - 1$ inspect the base-$b$ digit sum (just as $3$ and $9$ do in base $10$).',
     pitfall:
-      'Do not carry decimal habits into base $9$: in base $9$, divisibility by $3$ depends only on the units digit $a_0$ (not the digit sum), because $3 \\mid 9$, whereas divisibility by $8 = 9 - 1$ uses the digit sum.',
+      'Carrying decimal intuition into base $9$ is a frequent mistake: in base $9$, divisibility by $3$ checks only the units digit $a_0$ (since $3 \\mid 9$), whereas the digit-sum test governs $8 = 9 - 1$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.7' },
     ],
@@ -591,6 +609,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 118,
     statement:
       'Let $N$ be a positive decimal integer and $\\operatorname{rev}(N)$ be the integer formed by reversing its digits (allowing leading zeros to drop). Prove that: (a) $9 \\mid (N - \\operatorname{rev}(N))$; (b) every decimal palindrome with an even number of digits is divisible by $11$.',
+    hint:
+      'Evaluate both $N$ and $\\operatorname{rev}(N)$ modulo $9$ via Theorem 3.8(1) for part (a). In part (b), pair each digit of an even-length palindrome with its mirror partner and inspect their sign parity modulo $11$.',
     keyIdea:
       'Both parts come directly from Theorem 3.8: reversing a number leaves its digit sum unchanged modulo $9$, and in an even-length palindrome every digit matches its mirror image at an index of opposite parity modulo $11$.',
     steps: [
@@ -648,6 +668,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 119,
     statement:
       'A $10$-digit ISBN $a_1 a_2 \\dots a_{10}$ satisfies $a_i \\in \\{0, \\dots, 9\\}$ ($1 \\le i \\le 9$), $a_{10} \\in \\{0, \\dots, 9, \\mathrm{X}\\}$ (where $\\mathrm{X} = 10$), and $\\sum_{k=1}^{10} k a_k \\equiv 0 \\pmod{11}$. Prove that transposing any two distinct digits $a_i \\neq a_j$ ($i \\neq j$) is always detected by the check congruence.',
+    hint:
+      'Let $W$ and $W\'$ be the weighted sums before and after swapping $a_i$ and $a_j$. Simplify $W\' - W$ into a product of two differences, and use the fact that $11$ is prime.',
     keyIdea:
       'To test whether swapping $a_i$ and $a_j$ can go undetected, compute the exact change $W\' - W$ in the weighted check sum. It factors cleanly as $(j - i)(a_i - a_j)$, and primality of $11$ prevents a product of two nonzero residues from vanishing modulo $11$.',
     steps: [
@@ -703,6 +725,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 119,
     statement:
       '(a) Factor the repunit $R_6 = 111111$ completely into primes. (b) Prove that for every integer $n \\ge 1$, the base-$9$ repunit $R_n^{(9)} = (\\underbrace{11 \\dots 1}_{n})_9$ is a triangular number (of the form $\\frac{k(k+1)}{2}$ for some $k \\in \\mathbb{Z}_{>0}$).',
+    hint:
+      'In (a), split $111111 = 111 \\cdot 1001$ and factor each three-digit piece. In (b), express the base-$9$ repunit as $(9^n - 1)/8$ and apply difference of squares to $9^n - 1$.',
     keyIdea:
       'In (a), $6 = 3 \\cdot 2$ suggests splitting $111111$ into two $3$-digit blocks $111 \\cdot 1001$. In (b), rewriting the base-$9$ repunit as $(9^n - 1)/8$ exposes $9^n - 1 = (3^n - 1)(3^n + 1)$, a product of two consecutive even integers.',
     steps: [
@@ -759,6 +783,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 120,
     statement:
       '(a) Knowing that $2^{29}$ is a nine-digit decimal integer all of whose digits are distinct, determine the missing digit without computing $2^{29}$. (b) Call a positive integer $N$ a **$7\\text{–}10$ double** if reading the base-$7$ digits of $N$ in base $10$ yields $2N$ (e.g., $51 = (102)_7$ gives $102 = 2 \\cdot 51$). Find the largest $7\\text{–}10$ double.',
+    hint:
+      'In (a), the sum of all ten digits is $45$, so $2^{29} \\equiv -d \\pmod{9}$ isolates the missing digit $d$. In (b), compare $10^k$ with $2 \\cdot 7^k$ to find the maximum possible number of base-$7$ digits before solving.',
     keyIdea:
       'In (a), knowing nine of the ten distinct decimal digits means the digit sum is $45 - d$, so reducing $2^{29}$ modulo $9$ isolates the missing digit $d$. In (b), comparing place values $10^k$ versus $2 \\cdot 7^k$ grows quickly enough to cap the base-$7$ length at $3$ digits.',
     steps: [

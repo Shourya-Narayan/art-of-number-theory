@@ -213,7 +213,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Reserve the slash $b/a$ for rational quotients once divisibility is known; writing $b = ac$ keeps divisibility proofs clean and purely integral.',
     pitfall:
-      'Do not deduce $|x| \\le |y|$ from $x \\mid y$ without ruling out $y = 0$: the complete implication is $x \\mid y \\implies y = 0 \\text{ or } |x| \\le |y|$ (for example, $7 \\mid 0$ holds with $|7| > |0|$). Also remember $0 \\nmid b$ whenever $b \\neq 0$.',
+      'Skipping the $y = 0$ case when deducing $|x| \\le |y|$ from $x \\mid y$ is a classic trap: the full rule is $x \\mid y \\implies y = 0 \\text{ or } |x| \\le |y|$ (so $7 \\mid 0$ holds with $|7| > |0|$). Keep in mind as well that $0 \\nmid b$ for every $b \\neq 0$.',
   },
   {
     id: 'thm-1.5',
@@ -475,7 +475,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Two routine habits come directly from this theorem: factor out $d = \\gcd(a, b)$ via $a = du, b = dv$ with $\\gcd(u, v) = 1$, and prove $\\gcd(A, B) = 1$ by displaying an explicit combination $Ax + By = 1$.',
     pitfall:
-      'Do not cancel $b$ from $a \\mid bc$ without checking $\\gcd(a, b) = 1$: for example, $6 \\mid 4\\cdot 3$, yet neither $6 \\mid 4$ nor $6 \\mid 3$.',
+      'Canceling $b$ from $a \\mid bc$ fails whenever $\\gcd(a, b) > 1$: for instance, $6 \\mid 4 \\cdot 3$, yet neither $6 \\mid 4$ nor $6 \\mid 3$. Verify coprimality before dropping a factor.',
     relations: [
       { kind: 'requires', target: '1/def-1.6' },
       { kind: 'requires', target: '1/thm-1.7' },
@@ -523,7 +523,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'The reduction $\\gcd(a, b) = \\gcd(a - kb, b)$ for arbitrary $k \\in \\mathbb{Z}$ is the basic step behind both numerical Euclidean computations and symbolic cancellation of variables.',
     pitfall:
-      'Do not replace $\\gcd(a, b)$ by $\\gcd(ma - kb, b)$ when $|m| > 1$ without accounting for $\\gcd(m, b)$: scaling by $m$ can introduce spurious common factors shared by $m$ and $b$ (for example, $\\gcd(3, 4) = 1$, whereas $\\gcd(2\\cdot 3 - 4, 4) = \\gcd(2, 4) = 2$).',
+      'Replacing $\\gcd(a, b)$ with $\\gcd(ma - kb, b)$ for $|m| > 1$ can inject spurious divisors shared by $m$ and $b$: for example, $\\gcd(3, 4) = 1$, whereas $\\gcd(2 \\cdot 3 - 4, 4) = \\gcd(2, 4) = 2$. Track $\\gcd(m, b)$ whenever you scale the first entry.',
     relations: [{ kind: 'requires', target: '1/thm-1.5' }],
   },
   {

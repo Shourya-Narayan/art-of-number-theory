@@ -111,6 +111,7 @@ test('tokenizeTheoremLinks is 100% lossless across every text field in the 531-i
     };
     const texts = [
       item.statement,
+      item.hint ?? '',
       item.keyIdea,
       item.whyItWorks ?? '',
       item.takeaway,

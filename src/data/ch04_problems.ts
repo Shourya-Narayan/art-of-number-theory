@@ -15,6 +15,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     page: 158,
     statement:
       'If $p$ is a prime number, which of the following are true? (a) For every prime $p$, $p^2 - p$ is divisible by $3$. (b) For every prime $p > 3$, exactly $p - 1$ or $p + 1$ is divisible by $6$. (c) For every prime $p > 3$, $p^2 - 1$ is divisible by $24$. (d) For every prime $p > 3$, one of $p + 1$, $p + 3$ and $p + 5$ is divisible by $8$.',
+    hint:
+      'Test $p = 2$ and $p = 3$ right away on any statement that omits $p > 3$. For $p > 3$, check the possible residues of $p$ modulo $6$ and modulo $8$, and use $24 = 3 \\cdot 8$ for (c).',
     keyIdea:
       'For universal statements over primes, first test the exceptional small primes $p = 2, 3$ where hypotheses omit $p > 3$, then classify $p > 3$ by its reduced residue classes modulo $6$ and modulo $8$, splitting $24 = 3 \\cdot 8$ by CRT.',
     steps: [
@@ -75,6 +77,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     page: 159,
     statement:
       'Find positive integers $a, b, c \\le 475$ such that: $a \\equiv 0 \\pmod{25}$, $a \\equiv 1 \\pmod{19}$; $b \\equiv 1 \\pmod{25}$, $b \\equiv 0 \\pmod{19}$; $c \\equiv 10 \\pmod{25}$, $c \\equiv 4 \\pmod{19}$.',
+    hint:
+      'Notice $475 = 25 \\cdot 19$, so $a$ and $b$ are the CRT idempotents for $(25, 19)$. Solve for $a$ first via $25k \\equiv 1 \\pmod{19}$, deduce $b$ from $a + b \\equiv 1 \\pmod{475}$, and build $c$ as a linear combination of $a$ and $b$.',
     keyIdea:
       'Notice $475 = 25 \\cdot 19$: the requested integers $a$ and $b$ are the two CRT idempotents modulo $475$, so finding $a$ gives $b$ immediately from $a + b \\equiv 1 \\pmod{475}$ and produces $c$ as the linear combination $10b + 4a \\pmod{475}$.',
     steps: [
@@ -152,6 +156,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     page: 159,
     statement:
       'Let $a_1, a_2, \\dots, a_{100}$ be $100$ positive integers. Show that for some $m, n$ with $1 \\le m \\le n \\le 100$, $\\sum_{i=m}^{n} a_i$ is divisible by $100$. Similar problem: Prove that there exists a number consisting of only $1$s and $0$s that is divisible by $3$.',
+    hint:
+      'Form the $101$ prefix sums $S_0 = 0, S_1 = a_1, \\dots, S_{100} = a_1 + \\dots + a_{100}$ and reduce them modulo $100$. Apply Pigeonhole to find two matching prefix sums whose difference is a contiguous block.',
     keyIdea:
       'A contiguous sum $\\sum_{i=m}^n a_i$ is a difference of two prefix sums $S_n - S_{m-1}$; including the empty prefix $S_0 = 0$ creates $101$ prefix sums for only $100$ residue classes modulo $100$, forcing a collision by Lemma 4.13(1).',
     steps: [
@@ -200,6 +206,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     page: 160,
     statement:
       '(a) Show that there are exactly $2$ numbers $a$ in $\\{2, 3, \\dots, 9999\\}$ for which $a^2 - a$ is divisible by $10000$. Find these values of $a$. (b) Let $n$ be a positive integer. For how many numbers $a$ in $\\{2, 3, \\dots, n^2 - 1\\}$ is $a^2 - a$ divisible by $n^2$? State your answer suitably in terms of $n$ and justify.',
+    hint:
+      'Factor $a^2 - a = a(a - 1)$ and observe that $a$ and $a - 1$ are coprime. For each prime power $p_i^{2e_i} \\parallel n^2$, decide how many choices exist for which factor it divides, then subtract the two trivial endpoints $0$ and $1$.',
     keyIdea:
       'Factor $a^2 - a = a(a - 1)$ and notice $\\gcd(a, a - 1) = 1$: each prime power $p_i^{2e_i}$ dividing $n^2$ must divide either $a$ or $a - 1$ entirely, turning the count into independent binary choices combined by CRT.',
     steps: [
@@ -259,6 +267,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 4.3 · Four-Pair Partition L1..L4 of (Z/3Z)^2 \\ {(0,0)}',
     statement:
       'Let $\\mathbb{N}$ denote the set of natural numbers, and let $(a_i, b_i)$, $1 \\le i \\le 9$, be nine distinct tuples in $\\mathbb{N} \\times \\mathbb{N}$. Show that there are three distinct elements in the set $\\{2^{a_i} 3^{b_i} : 1 \\le i \\le 9\\}$ whose product is a perfect cube.',
+    hint:
+      'Check that $2^A 3^B$ is a cube if and only if $A \\equiv B \\equiv 0 \\pmod{3}$. Reduce the $9$ pairs modulo $3$ into $(\\mathbb{Z}/3\\mathbb{Z})^2$ and test whether any class repeats three times or whether five distinct classes force a zero-sum triple.',
     keyIdea:
       'A product $2^{a_i + a_j + a_k} 3^{b_i + b_j + b_k}$ is a perfect cube solely according to whether both exponent sums vanish modulo $3$; reducing each pair $(a_i, b_i)$ modulo $3$ converts the problem into finding three vectors summing to $(0, 0)$ among $9$ points in $(\\mathbb{Z}/3\\mathbb{Z})^2$.',
     steps: [
@@ -316,6 +326,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 4.4 · Circle Collapse for Odd n = 5 vs. Complete Leaf Coverage for n = 4',
     statement:
       'Consider $n$ ($> 1$) lotus leaves placed around a circle. A frog jumps from one leaf to another in the following manner. It starts from some selected leaf. From there, it skips exactly one leaf in the clockwise direction and jumps to the next one. Then it skips exactly two leaves in the clockwise direction and jumps to the next one. Then it skips three leaves again in the clockwise direction and jumps to the next one, and so on. Notice that the frog may visit the same leaf more than once. Suppose it turns out that if the frog continues this way, then all the leaves are visited by the frog sometime or the other. Show that $n$ cannot be odd.',
+    hint:
+      'Number the leaves $0, 1, \\dots, n - 1$ and write a closed formula for the frog’s leaf after $k$ jumps as a triangular number modulo $n$. For odd $n$, check whether $m \\mapsto m(m + 1) \\pmod{n}$ can ever be surjective.',
     keyIdea:
       'Labeling leaves $0, 1, \\dots, n - 1$ turns the frog’s $k$-th position into a shifted triangular number $\\frac{(k + 1)(k + 2)}{2} - 1 \\pmod{n}$. Whenever $n$ is odd, $2$ is invertible modulo $n$, so we can inspect the quadratic polynomial $m(m + 1) \\pmod{n}$, whose symmetry around $-1/2$ forces collisions.',
     steps: [
@@ -371,6 +383,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     page: 163,
     statement:
       'Suppose $x$ and $y$ are positive integers. If $4x + 3y$ and $2x + 4y$ are divided by $7$, then the respective remainders are $2$ and $5$. If $11x + 5y$ is divided by $7$, then the remainder equals: (A) $0$ (B) $1$ (C) $2$ (D) $3$.',
+    hint:
+      'Multiply the second congruence $2x + 4y \\equiv 5 \\pmod{7}$ by $2$ so the $x$-coefficients match, then subtract to solve for $y$ and $x$ modulo $7$ before evaluating $11x + 5y \\pmod{7}$.',
     keyIdea:
       'Because the modulus $7$ is prime, we can solve for $x$ and $y$ modulo $7$ by ordinary linear elimination: doubling $2x + 4y \\equiv 5$ matches the $4x$ coefficient in $4x + 3y \\equiv 2$, isolating $y$ in one subtraction.',
     steps: [
@@ -418,6 +432,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     page: 163,
     statement:
       'The number of positive integers $n$ less than or equal to $22$ such that $7$ divides $n^5 + 4n^4 + 3n^3 + 2022$ is: (A) $7$ (B) $8$ (C) $9$ (D) $10$.',
+    hint:
+      'Reduce $2022 \\pmod{7}$ first and evaluate the polynomial on the balanced residues $\\{0, \\pm 1, \\pm 2, \\pm 3\\}$ modulo $7$. Count how many integers in $[1, 22]$ fall into each root class, watching the extra entry $22 \\equiv 1 \\pmod{7}$.',
     keyIdea:
       'Divisibility of an integer polynomial $P(n)$ by $7$ depends only on $n \\bmod 7$ (Theorem 4.2(3)), and $7$ is small enough to check all seven classes directly once $2022$ is reduced to $-1 \\pmod{7}$ and representatives are chosen in $\\{0, \\pm 1, \\pm 2, \\pm 3\\}$.',
     steps: [
@@ -473,6 +489,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     page: 164,
     statement:
       'Let $N$ be a number such that whenever you take $N$ consecutive positive integers, at least one of them is coprime to $374$. What is the smallest possible value of $N$? (A) $4$ (B) $5$ (C) $6$ (D) $7$.',
+    hint:
+      'Factor $374$ into distinct primes first. In any run of consecutive integers, even numbers already share a factor of $2$, so count the odd slots and use CRT to see how many consecutive odd numbers can be hit by the remaining primes.',
     keyIdea:
       'Factor $374 = 2 \\cdot 11 \\cdot 17$ first: every second integer is already eliminated by $2$, so we only need to see how many odd slots in a block of consecutive integers can be covered by $11$ and $17$, using CRT to build the longest blocked run.',
     steps: [
@@ -527,6 +545,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     page: 165,
     statement:
       'Let the sequence $\\{a_n\\}_{n \\ge 1}$ be defined by $a_n = \\tan(n\\theta)$, where $\\tan(\\theta) = 2$. Show that for all $n$, $a_n$ is a rational number which can be written with an odd denominator.',
+    hint:
+      'Express $a_{n+1} = \\tan((n + 1)\\theta)$ in terms of $a_n$ and $\\tan(\\theta) = 2$ by the tangent addition formula. Assuming $a_n = p_n/q_n$ with $q_n$ odd, check the parity of the new denominator $q_n - 2p_n$.',
     keyIdea:
       'The tangent addition formula expresses $\\tan((n + 1)\\theta)$ in terms of $\\tan(n\\theta)$ and $2$, with denominator $1 - 2\\tan(n\\theta)$; writing $\\tan(n\\theta) = p_n/q_n$ with $q_n$ odd gives a new denominator $q_n - 2p_n \\equiv q_n \\equiv 1 \\pmod{2}$, which stays odd and therefore also guarantees $\\cos((n + 1)\\theta) \\ne 0$.',
     steps: [
@@ -600,6 +620,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     page: 165,
     statement:
       'A subset $W \\subseteq \\mathbb{R}$ is called a ring if $1 \\in W$ and for all $a, b \\in W$, $a - b, ab \\in W$. Let $S = \\{m/2^n \\mid m, n \\text{ integers}\\}$ and $T = \\{p/q \\mid p, q \\text{ integers}, q \\text{ odd}\\}$. Then: (A) neither $S$ nor $T$ is a ring (B) $S$ is a ring $T$ is not a ring (C) $T$ is a ring $S$ is not a ring (D) both $S$ and $T$ are rings.',
+    hint:
+      'Verify the ring axioms $1 \\in W$, $a - b \\in W$, and $ab \\in W$ directly for $S$ and $T$ by taking common denominators. Ask whether the allowed denominator sets $\\{2^n\\}$ and $\\{\\text{odd integers}\\}$ are closed under multiplication.',
     keyIdea:
       'Both $S$ and $T$ restrict denominators to a subset of integers closed under multiplication (powers of $2$ in $S$, odd integers in $T$), which is the exact property needed for common denominators and products to stay inside the set.',
     steps: [
@@ -654,6 +676,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     page: 166,
     statement:
       '(a) Prove that there does not exist a polynomial $P(X) \\in \\mathbb{Z}[X]$ such that $P(7) = 5$ and $P(15) = 9$. (b) Suppose $P(X) \\in \\mathbb{Z}[X]$ satisfies $P(a) = b$, $P(b) = c$, and $P(c) = a$ for integers $a, b, c$. Prove that $a = b = c$.',
+    hint:
+      'Use the polynomial divisibility rule $(u - v) \\mid (P(u) - P(v))$ from Theorem 4.2(3). In (b), apply it to all three pairs $(a, b)$, $(b, c)$, and $(c, a)$ to chain their differences into equal magnitudes.',
     keyIdea:
       'Whenever an unknown integer polynomial $P \\in \\mathbb{Z}[X]$ is constrained only by values at a few integers, Theorem 4.2(3) supplies $(u - v) \\mid (P(u) - P(v))$.\n\nIn part (b), applying this cyclically around $(a, b, c)$ chains three divisibilities into equal absolute differences.',
     steps: [
@@ -705,6 +729,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     page: 167,
     statement:
       '(a) Find all residue classes $x \\pmod{15}$ satisfying $x^2 + 3x + 2 \\equiv 0 \\pmod{15}$. (b) Decide whether there exists an integer $n$ satisfying $n \\equiv 5 \\pmod{14}$ and $n \\equiv 11 \\pmod{21}$. If not, replace $11$ by $12$ and find the least positive solution $n$.',
+    hint:
+      'In (a), factor the quadratic and solve modulo $3$ and modulo $5$ separately before combining all pairs by CRT. In (b), compute $\\gcd(14, 21) = 7$ first and test whether the two remainders agree modulo $7$.',
     keyIdea:
       'In (a), factoring $(x + 1)(x + 2) \\equiv 0 \\pmod{15}$ does not stop at $x \\equiv -1, -2$ because $15$ is composite; splitting modulo $3$ and modulo $5$ lets us recombine all $2 \\times 2 = 4$ pairs via CRT. In (b), $\\gcd(14, 21) = 7$ means we must test compatibility modulo $7$ first.',
     steps: [
@@ -763,6 +789,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     page: 167,
     statement:
       'Let $a, b, c_0, c_1 \\in \\mathbb{Z}$ and define $\\{c_n\\}_{n \\ge 0}$ recursively by $c_{n+2} = a c_{n+1} + b c_n$ for all $n \\ge 0$. Let $k \\ge 1$ satisfy $\\gcd(k, b) = 1$. Show that if $k$ divides at least one term $c_{n_0}$ of the sequence, then $k$ divides $c_n$ for infinitely many $n \\ge 0$.',
+    hint:
+      'Track consecutive pairs $(c_n, c_{n+1}) \\bmod k$ as states in the finite set $(\\mathbb{Z}/k\\mathbb{Z})^2$. Use Pigeonhole to obtain a repeat, then use $\\gcd(b, k) = 1$ to step the recurrence backward uniquely to index $n_0$.',
     keyIdea:
       'A single multiple $c_{n_0} \\equiv 0 \\pmod{k}$ might sit inside a preperiod unless the recurrence runs backward uniquely modulo $k$.\n\nThe hypothesis $\\gcd(k, b) = 1$ makes the state transition on $(\\mathbb{Z}/k\\mathbb{Z})^2$ invertible, upgrading eventual periodicity to pure periodicity by Lemma 4.13(2).',
     steps: [
@@ -811,6 +839,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     page: 168,
     statement:
       'Let $a, b \\ge 2$ be coprime positive integers. (a) Prove that $ab - a - b$ cannot be written in the form $ax + by$ with integers $x, y \\ge 0$. (b) Prove that every integer $n \\ge (a - 1)(b - 1)$ can be written in the form $n = ax + by$ with integers $x, y \\ge 0$.',
+    hint:
+      'In (a), rewrite $ax + by = ab - a - b$ as $a(x + 1) + b(y + 1) = ab$ and apply Euclid’s Lemma. In (b), use Lemma 4.9 to pick $y \\in \\{0, \\dots, a - 1\\}$ with $by \\equiv n \\pmod{a}$, then check the lower bound on $ax = n - by$.',
     keyIdea:
       'In (a), adding $a + b$ to both sides turns $ax + by = ab - a - b$ into $a(x + 1) + b(y + 1) = ab$, where coprimality forces each summand to be at least $ab$. In (b), to make $x \\ge 0$ in $ax = n - by$, choose $y$ as small as possible in its residue class modulo $a$: $\\{0, b, 2b, \\dots, (a - 1)b\\}$ forms a CRS modulo $a$.',
     steps: [
@@ -871,6 +901,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 4.5 · CRT Row/Column Prime-Product Grid (n = 3) for Invisible Lattice Square',
     statement:
       'Prove that for every positive integer $n \\ge 1$, there exist positive integers $x_0, y_0$ such that for all $1 \\le i, j \\le n$, $\\gcd(x_0 + i, y_0 + j) > 1$.',
+    hint:
+      'Place $n^2$ distinct primes $p_{i,j}$ into the cells of an $n \\times n$ matrix, let $A_i$ be each row product and $B_j$ be each column product, and check whether CRT can solve $x_0 \\equiv -i \\pmod{A_i}$ and $y_0 \\equiv -j \\pmod{B_j}$ separately.',
     keyIdea:
       'We want each cell $(i, j)$ of an $n \\times n$ grid to carry a common prime $p_{i,j}$ dividing both $x_0 + i$ and $y_0 + j$; picking $n^2$ distinct primes keeps all row products pairwise coprime and all column products pairwise coprime, so two independent CRT systems solve for $x_0$ and $y_0$.',
     steps: [
@@ -922,6 +954,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     page: 169,
     statement:
       'Let $n \\ge 3$ be an odd integer, and let $R$ be a reduced residue system modulo $n$. Prove that $\\prod_{x \\in R} x \\equiv -1 \\pmod{n}$ if $n = p^k$ is a power of an odd prime $p$, and $\\prod_{x \\in R} x \\equiv +1 \\pmod{n}$ if $n$ has at least two distinct odd prime factors.',
+    hint:
+      'Pair each unit $x \\in R$ with its modular inverse $x^{-1}$ so only solutions to $x^2 \\equiv 1 \\pmod{n}$ survive in the product. Split $n$ into odd prime powers via CRT to count how many self-inverse pairs $\\{x, -x\\}$ exist.',
     keyIdea:
       'Just as in Wilson’s Theorem (Lemma 4.10), pairing every unit $x \\in R$ with its inverse $x^{-1}$ cancels all non-self-inverse elements, reducing $\\prod_{x \\in R} x$ to the product of solutions to $x^2 \\equiv 1 \\pmod{n}$, which we can list cleanly across odd prime powers via CRT.',
     steps: [
@@ -982,6 +1016,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 4.6 · Two-Stage Proof of Schur’s Theorem + CRT (P(0) ≠ 0)',
     statement:
       'Let $P(X) \\in \\mathbb{Z}[X]$ be a non-constant polynomial with integer coefficients. Prove that for every positive integer $k \\ge 1$, there exists an integer $n$ such that $P(n)$ has at least $k$ distinct prime divisors.',
+    hint:
+      'Suppose only finitely many primes $q_1, \\dots, q_r$ divide values of $P$, and let $Q = q_1 \\cdots q_r$. After handling $P(0) = 0$, evaluate $P(cQt)$ where $c = P(0) \\neq 0$, factor out $c$, and combine local prime witnesses by CRT.',
     keyIdea:
       'Once we know $k$ distinct primes $q_1, \\dots, q_k$ that each divide some value $P(n_i)$, CRT merges $n \\equiv n_i \\pmod{q_i}$ into a single $n$ with $q_1 \\cdots q_k \\mid P(n)$.\n\nThe real bottleneck is producing infinitely many such primes when $c = P(0) \\ne 0$. Substituting $X = cQt$ factors out $c$ and leaves $1 + Qt\\,T(t) \\equiv 1 \\pmod{Q}$, forcing a new prime outside $Q$.',
     steps: [

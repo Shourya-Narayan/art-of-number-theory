@@ -39,6 +39,67 @@ const NOTATION_RULES: ReadonlyArray<readonly [string, RegExp]> = [
 
 const BAD_STEP_LABEL_RE = /[$\\]|_\{|_[a-zA-Z0-9\u0370-\u03ff]/;
 
+export const HINT_SPOILER_RE =
+  /\b(?:Option\s*\([A-E]\)|Choice\s*\([A-E]\)|Answer\s*:|Q\.E\.D\.|final\s+answer\b|hence\s+the\s+answer\b)/i;
+
+export const MAX_NOTE_PARAGRAPH_CHARS = 420;
+export const MAX_KEY_WHY_JACCARD = 0.30;
+export const MAX_HINT_KEY_JACCARD = 0.48;
+export const MAX_CHAPTER_DO_NOT_PITFALL_RATIO = 0.25;
+
+/**
+ * Computes content-word Jaccard similarity (alphabetic tokens >= 4 chars outside
+ * `$...$` math) to detect copy-pasted or near-duplicate prose fields.
+ */
+export function computeContentWordJaccard(a: string, b: string): number {
+  const tokenize = (raw: string): Set<string> =>
+    new Set(
+      raw
+        .toLowerCase()
+        .replace(/\$[^$]*\$/g, ' ')
+        .replace(/[^a-z\s]/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length >= 4)
+    );
+  const sa = tokenize(a);
+  const sb = tokenize(b);
+  if (sa.size === 0 || sb.size === 0) return 0;
+  let inter = 0;
+  for (const w of sa) {
+    if (sb.has(w)) inter++;
+  }
+  return inter / (sa.size + sb.size - inter);
+}
+
+export function checkHintQuality(
+  location: string,
+  hint: string,
+  keyIdea?: string
+): ProseVoiceViolation[] {
+  const out: ProseVoiceViolation[] = [];
+  const trimmed = hint.trim();
+  if (trimmed.length < 45) {
+    out.push({ location, rule: 'hint-too-short', sample: `len=${trimmed.length}` });
+  } else if (trimmed.length > 320) {
+    out.push({ location, rule: 'hint-too-long', sample: `len=${trimmed.length}` });
+  }
+  const spoiler = trimmed.match(HINT_SPOILER_RE);
+  if (spoiler) {
+    out.push({ location, rule: `hint-spoiler(${spoiler[0]})`, sample: trimmed.slice(0, 120) });
+  }
+  if (keyIdea) {
+    const ov = computeContentWordJaccard(trimmed, keyIdea);
+    if (ov >= MAX_HINT_KEY_JACCARD) {
+      out.push({
+        location,
+        rule: 'hint-echoes-keyIdea',
+        sample: `jaccard=${ov.toFixed(2)}`,
+      });
+    }
+  }
+  return out;
+}
+
 /**
  * Checks whether a plain-text segment (outside $...$ math delimiters) contains
  * a prose exclamation mark rather than a plain-Unicode factorial such as `n!`, `(n+1)!`, or `5!`.
@@ -177,8 +238,11 @@ export async function auditChapterVoice(chapterFilter?: number): Promise<ProseVo
     ? ALL_PROOF_ITEMS.filter((it) => it.chapter === chapterFilter)
     : ALL_PROOF_ITEMS;
 
+  const chapterPitfallStats = new Map<number, { total: number; doNot: number }>();
+
   for (const item of items) {
     const cid = getContentId(item);
+    const aid = LEARNING_AIDS[cid];
     const checkField = (field: string, val: string | undefined, opts?: { allowBold?: boolean }) => {
       if (!val) return;
       violations.push(...checkProseVoiceText(`${cid}.${field}`, val, opts));
@@ -187,10 +251,50 @@ export async function auditChapterVoice(chapterFilter?: number): Promise<ProseVo
 
     checkField('title', item.title);
     checkField('statement', item.statement, { allowBold: true });
+    checkField('hint', item.hint);
     checkField('keyIdea', item.keyIdea);
     checkField('whyItWorks', item.whyItWorks);
     checkField('takeaway', item.takeaway);
     checkField('pitfall', item.pitfall);
+
+    const isProblemOrWe =
+      item.chapter <= 11 &&
+      (item.kind === 'WE' || item.kind === 'L1' || item.kind === 'L2' || item.kind === 'L3');
+    if (isProblemOrWe) {
+      if (!item.hint || !item.hint.trim()) {
+        violations.push({ location: `${cid}.hint`, rule: 'missing-problem-hint', sample: item.kind });
+      } else {
+        violations.push(...checkHintQuality(`${cid}.hint`, item.hint, item.keyIdea));
+      }
+    } else if (item.hint) {
+      violations.push(...checkHintQuality(`${cid}.hint`, item.hint, item.keyIdea));
+    }
+
+    if (item.whyItWorks && aid?.whyItWorks) {
+      violations.push({
+        location: `${cid}.aid.whyItWorks`,
+        rule: 'shadowed-whyItWorks',
+        sample: 'Both item.whyItWorks and LEARNING_AIDS[cid].whyItWorks are set',
+      });
+    }
+    const resolvedWhy = item.whyItWorks ?? aid?.whyItWorks;
+    if (resolvedWhy && item.keyIdea) {
+      const ov = computeContentWordJaccard(item.keyIdea, resolvedWhy);
+      if (ov >= MAX_KEY_WHY_JACCARD) {
+        violations.push({
+          location: `${cid}.whyItWorks`,
+          rule: 'echo-keyIdea-whyItWorks',
+          sample: `jaccard=${ov.toFixed(2)}`,
+        });
+      }
+    }
+
+    if (item.chapter <= 11 && item.pitfall) {
+      const stats = chapterPitfallStats.get(item.chapter) ?? { total: 0, doNot: 0 };
+      stats.total++;
+      if (/^Do not\b/.test(item.pitfall.trim())) stats.doNot++;
+      chapterPitfallStats.set(item.chapter, stats);
+    }
 
     if (item.chapter >= 2 && item.chapter <= 11 && (item.steps.length < 3 || item.steps.length > 6)) {
       violations.push({ location: cid, rule: 'step-count', sample: `got ${item.steps.length}` });
@@ -229,6 +333,15 @@ export async function auditChapterVoice(chapterFilter?: number): Promise<ProseVo
         if (item.chapter <= 11 && st.note.trim().length < 75) {
           violations.push({ location: `${loc}.note`, rule: 'note-too-short', sample: `len=${st.note.trim().length}` });
         }
+        for (const para of st.note.split(/\n\n+/)) {
+          if (para.trim().length > MAX_NOTE_PARAGRAPH_CHARS) {
+            violations.push({
+              location: `${loc}.note`,
+              rule: 'wall-of-text-note',
+              sample: `paraLen=${para.trim().length} > ${MAX_NOTE_PARAGRAPH_CHARS}`,
+            });
+          }
+        }
         for (const latex of st.math ?? []) {
           try {
             katex.renderToString(latex, { displayMode: true, throwOnError: true, strict: false });
@@ -248,7 +361,6 @@ export async function auditChapterVoice(chapterFilter?: number): Promise<ProseVo
       });
     }
 
-    const aid = LEARNING_AIDS[cid];
     if (aid) {
       checkField('aid.whyItWorks', aid.whyItWorks);
       if (aid.toyExample) {
@@ -268,6 +380,16 @@ export async function auditChapterVoice(chapterFilter?: number): Promise<ProseVo
         checkField('aid.quickCheck.explanation', aid.quickCheck.explanation);
         aid.quickCheck.options.forEach((opt, i) => checkField(`aid.quickCheck.options[${i}]`, opt));
       }
+    }
+  }
+
+  for (const [ch, stats] of chapterPitfallStats.entries()) {
+    if (stats.total >= 20 && stats.doNot / stats.total > MAX_CHAPTER_DO_NOT_PITFALL_RATIO) {
+      violations.push({
+        location: `ch${ch}.pitfalls`,
+        rule: 'pitfall-opener-monotony',
+        sample: `${stats.doNot}/${stats.total} (${((stats.doNot / stats.total) * 100).toFixed(1)}%) start with "Do not"`,
+      });
     }
   }
 

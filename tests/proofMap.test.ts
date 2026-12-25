@@ -313,6 +313,83 @@ test('AlgebraicWhiteboard hides attempt buttons once finalized, wraps Practice s
   assert.match(preReveal, /id="stepForwardPracticeBtn"[^>]*focus-visible:outline-2/);
   assert.match(preReveal, /id="revealAllBtn"[^>]*focus-visible:outline-2/);
 
+  // Spoiler-free Practice Mode Hint: when item.hint is set, clicking Hint shows ONLY item.hint
+  // and keeps item.keyIdea and item.whyItWorks hidden until solutionRevealed becomes true.
+  const hintedItem = {
+    ...item,
+    hint: 'Compare the fixed lower coefficients using Vieta sums before solving for individual roots.',
+    keyIdea: 'Unique post-reveal blueprint marker XYZ_KEY_IDEA.',
+    whyItWorks: 'Unique post-reveal intuition marker XYZ_WHY_WORKS.',
+  };
+  const hintHiddenHtml = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item: hintedItem,
+    steps: hintedItem.steps,
+    altSolIdx: 0,
+    practiceMode: true,
+    solutionRevealed: false,
+    revealAllSteps: false,
+    activeStepIdx: 0,
+    keyIdeaVisible: false,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+  assert.match(hintHiddenHtml, /id="revealKeyIdeaBtn"[^>]*>.*?<span>Hint<\/span>/s);
+  assert.doesNotMatch(hintHiddenHtml, /Compare the fixed lower coefficients/);
+  assert.doesNotMatch(hintHiddenHtml, /XYZ_KEY_IDEA|XYZ_WHY_WORKS/);
+
+  const hintShownHtml = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item: hintedItem,
+    steps: hintedItem.steps,
+    altSolIdx: 0,
+    practiceMode: true,
+    solutionRevealed: false,
+    revealAllSteps: false,
+    activeStepIdx: 0,
+    keyIdeaVisible: true,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+  assert.match(hintShownHtml, /data-testid="practice-hint-callout"/);
+  assert.match(hintShownHtml, /Compare the fixed lower coefficients/);
+  assert.doesNotMatch(hintShownHtml, /XYZ_KEY_IDEA|XYZ_WHY_WORKS/);
+
+  const hintRevealedHtml = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item: hintedItem,
+    steps: hintedItem.steps,
+    altSolIdx: 0,
+    practiceMode: true,
+    solutionRevealed: true,
+    revealAllSteps: false,
+    activeStepIdx: 0,
+    keyIdeaVisible: true,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+  assert.match(hintRevealedHtml, /data-testid="core-idea-callout"/);
+  assert.match(hintRevealedHtml, /XYZ_KEY_IDEA/);
+  assert.match(hintRevealedHtml, /XYZ_WHY_WORKS/);
+
   const stepping = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
     item,
     steps: item.steps,

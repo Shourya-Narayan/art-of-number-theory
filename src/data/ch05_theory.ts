@@ -1315,7 +1315,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'The Gauss–Wilson classification gives $P_n \\equiv -1 \\pmod{n}$ if and only if $n \\in \\{2, 4, p^k, 2p^k\\}$ ($p$ an odd prime), which are precisely the moduli that admit primitive roots in Chapter 9.',
     pitfall:
-      'Do not assume $P_n \\equiv -1 \\pmod{n}$ holds for every prime power $2^k$ or every composite $n$: for $n = 8 = 2^3$, $P_8 = 1 \\cdot 3 \\cdot 5 \\cdot 7 = 105 \\equiv +1 \\pmod{8}$, and for $n = 15 = 3 \\cdot 5$, $P_{15} \\equiv +1 \\pmod{15}$ because $|S_n| = 4$ pairs involutions into $(-1)(-1) = +1$.',
+      'Assuming $P_n \\equiv -1 \\pmod{n}$ for every prime power $2^k$ or every composite $n$ fails as soon as $|S_n| \\ge 4$: for $n = 8 = 2^3$, $P_8 = 1 \\cdot 3 \\cdot 5 \\cdot 7 = 105 \\equiv +1 \\pmod{8}$, and for $n = 15 = 3 \\cdot 5$, $P_{15} \\equiv +1 \\pmod{15}$ because $|S_n| = 4$ pairs involutions into $(-1)(-1) = +1$.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
       { kind: 'motivates', target: '5/thm-5.17' },

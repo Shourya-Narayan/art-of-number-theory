@@ -22,6 +22,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 268,
     statement:
       '(a) Prove that $\\lfloor nx \\rfloor \\ge n\\lfloor x \\rfloor$ for all $x \\in \\mathbb{R}$ and $n \\in \\mathbb{Z}_{>0}$, and exhibit an example of strict inequality. (b) Solve $\\lfloor 3x \\rfloor = 2x + 1$ for all $x \\in \\mathbb{R}$.',
+    hint:
+      'In (a), split $x = \\lfloor x \\rfloor + \\{x\\}$ and drop $n\\{x\\} \\ge 0$. In (b), observe that $2x + 1$ must equal an integer $m$, solve for $x$ in terms of $m$, and impose the double inequality $m \\le 3x < m + 1$.',
     keyIdea:
       'For (a), substitute $x = \\lfloor x \\rfloor + \\{x\\}$ and use $\\{x\\} \\ge 0$; for (b), note that $m = 2x + 1$ must be an integer, rewrite $x = (m-1)/2$, and apply the fundamental floor sandwich $m \\le 3x < m + 1$.',
     steps: [
@@ -71,6 +73,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 269,
     statement:
       'Find the number of positive integers in $\\{1, 2, \\dots, 1000\\}$ that are divisible by $4$, but divisible by neither $6$ nor $10$.',
+    hint:
+      'Convert "divisible by $4$ and $6$" and "divisible by $4$ and $10$" into multiples of their least common multiples, then count each set in $\\{1, \\dots, 1000\\}$ with Lemma 7.3(2) and apply Inclusion-Exclusion.',
     keyIdea:
       'Translate each divisibility condition into a least common multiple ($\\operatorname{lcm}(4, 6) = 12$, $\\operatorname{lcm}(4, 10) = 20$, and $\\operatorname{lcm}(4, 6, 10) = 60$), then apply Lem 7.3(2) with Inclusion–Exclusion.',
     steps: [
@@ -118,6 +122,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 269,
     statement:
       'Prove that for every positive integer $n \\in \\mathbb{Z}_{>0}$, $\\left\\lfloor \\sqrt{n} + \\sqrt{n + 1} \\right\\rfloor = \\left\\lfloor \\sqrt{4n + 2} \\right\\rfloor$.',
+    hint:
+      'Square $\\sqrt{n} + \\sqrt{n + 1}$ and compare it with $4n + 1$ and $4n + 2$ using $n^2 < n^2 + n < (n + \\frac{1}{2})^2$. Check modulo $4$ whether any integer square can lie between them.',
     keyIdea:
       'Square both expressions: $(\\sqrt{n} + \\sqrt{n+1})^2 = 2n + 1 + 2\\sqrt{n^2 + n}$ lies strictly between $4n + 1$ and $4n + 2$, and because $4n + 2 \\equiv 2 \\pmod{4}$ cannot be a perfect square, no square $m^2$ can separate them.',
     steps: [
@@ -168,6 +174,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 270,
     statement:
       'Evaluate both floor sums in closed form using Gauss’s Lattice-Point Identity (Thm 7.7): (a) $\\displaystyle \\sum_{k=1}^{22} \\left\\lfloor \\frac{13k}{23} \\right\\rfloor$; (b) $\\displaystyle \\sum_{k=1}^{20} \\left\\lfloor \\frac{6k}{21} \\right\\rfloor$.',
+    hint:
+      'Compute $d = \\gcd(p, q)$ for each sum first, then plug into the general Gauss Lattice-Point Identity (Theorem 7.7), keeping the diagonal correction $(d - 1)/2$ in part (b).',
     keyIdea:
       'Apply the general diagonal-count formula $\\sum_{k=1}^{q-1} \\lfloor pk/q \\rfloor = \\frac{(p-1)(q-1) + (d-1)}{2}$ with $d = \\gcd(p, q)$. Part (a) has $d = 1$ with no interior diagonal points, while Part (b) has $d = 3$, adding $(3 - 1)/2 = 1$ for the diagonal.',
     steps: [
@@ -215,6 +223,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 271,
     statement:
       'Use Dirichlet’s Hyperbola Method (Thm 7.9) to compute $\\displaystyle \\sum_{k=1}^{50} \\tau(k)$ in $O(\\sqrt{50})$ arithmetic operations, and verify the parity of your answer using the number of perfect squares up to $50$.',
+    hint:
+      'Set $s = \\lfloor \\sqrt{50} \\rfloor = 7$ and evaluate $2\\sum_{d=1}^7 \\lfloor 50/d \\rfloor - s^2$ via Theorem 7.9. Check that the parity of your final total matches the parity of $s$.',
     keyIdea:
       'With $s = \\lfloor \\sqrt{50} \\rfloor = 7$, Dirichlet’s formula compresses $50$ divisor counts into just $7$ integer divisions: $2\\sum_{d=1}^7 \\lfloor 50/d \\rfloor - 7^2$.',
     steps: [
@@ -271,6 +281,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 271,
     statement:
       'Define $f : \\mathbb{Z}_{>0} \\to \\mathbb{Z}_{>0}$ by $f(n) = n + \\lfloor \\sqrt{n} \\rfloor$. Prove that for every starting integer $n \\in \\mathbb{Z}_{>0}$, repeatedly applying $f$ eventually reaches a perfect square.',
+    hint:
+      'Write $n$ relative to the squares $k^2 \\le n < (k + 1)^2$ by splitting the interval into $[k^2, k^2 + k]$ and $[k^2 + k + 1, (k + 1)^2 - 1]$. Track how the distance above $k^2 + k$ changes after one or two applications of $f$.',
     keyIdea:
       'Since $\\lfloor \\sqrt{n} \\rfloor = k$ is constant on $[k^2, (k + 1)^2 - 1]$, split that block into its lower half $k^2 + r$ ($0 \\le r \\le k$) and upper half $k^2 + k + t$ ($1 \\le t \\le k$).\n\nFrom the upper half, $f$ sends $n$ to $(k + 1)^2 + (t - 1)$, landing on a square when $t = 1$ and otherwise returning to the next upper half in two steps with $t$ reduced by $1$.',
     steps: [
@@ -329,6 +341,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 272,
     statement:
       'What is the integral part $[(9 + \\sqrt{80})^{20}]$ (where $[x] = \\lfloor x \\rfloor$)?\n(A) $(9 + \\sqrt{80})^{20} + (9 - \\sqrt{80})^{20}$  (B) $(9 + \\sqrt{80})^{20} - (9 - \\sqrt{80})^{20}$  (C) $(9 + \\sqrt{80})^{20} + (9 - \\sqrt{80})^{20} - 1$  (D) $(9 + \\sqrt{80})^{20} - (9 - \\sqrt{80})^{20} - 1$.',
+    hint:
+      'Let $\\alpha = 9 + \\sqrt{80}$ and check the size of its conjugate $\\beta = 9 - \\sqrt{80}$. Combine the fact that $\\alpha^{20} + \\beta^{20}$ is an integer with $0 < \\beta^{20} < 1$ via Theorem 7.11.',
     keyIdea:
       'Pair $\\alpha = 9 + \\sqrt{80}$ with its conjugate $\\beta = 9 - \\sqrt{80} = \\frac{1}{9 + \\sqrt{80}} \\in (0, 1)$. Because $\\alpha^{20} + \\beta^{20}$ is an integer and $0 < \\beta^{20} < 1$, Thm 7.11(1) gives $[\\alpha^{20}] = \\alpha^{20} + \\beta^{20} - 1$.',
     steps: [
@@ -379,6 +393,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 273,
     statement:
       'Find $\\displaystyle \\lim_{n \\to \\infty} \\left\\{ (3 + 2\\sqrt{2})^n \\right\\}$, where $\\{x\\} = x - \\lfloor x \\rfloor$ denotes the fractional part of $x$.\n(A) $0$  (B) $1$  (C) $1/2$  (D) The limit does not exist.',
+    hint:
+      'Rewrite $2\\sqrt{2} = \\sqrt{8}$ and pair $\\alpha = 3 + \\sqrt{8}$ with its conjugate $\\beta = 3 - \\sqrt{8} \\in (0, 1)$. Express $\\{\\alpha^n\\}$ in terms of $\\beta^n$ using $\\alpha^n + \\beta^n \\in \\mathbb{Z}$, then let $n \\to \\infty$.',
     keyIdea:
       'Write $\\alpha = 3 + 2\\sqrt{2} = 3 + \\sqrt{8}$ and $\\beta = 3 - \\sqrt{8} \\in (0, 1)$. Then $\\alpha^n + \\beta^n \\in \\mathbb{Z}$ gives $\\{\\alpha^n\\} = 1 - \\beta^n \\to 1$ as $n \\to \\infty$.',
     steps: [
@@ -427,6 +443,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 273,
     statement:
       'How many real solutions $x \\in \\mathbb{R}$ does the equation $|2x - [x]| = 4$ have (where $[x] = \\lfloor x \\rfloor$)?\n(A) $4$  (B) $2$  (C) $3$  (D) $0$.',
+    hint:
+      'Decompose $x = n + f$ with $n \\in \\mathbb{Z}$ and $f \\in [0, 1)$ so $2x - \\lfloor x \\rfloor$ simplifies to $n + 2f$. Solve $n + 2f = 4$ and $n + 2f = -4$ separately under the constraint $0 \\le 2f < 2$.',
     keyIdea:
       'Write $x = n + f$ with $n \\in \\mathbb{Z}$ and $f \\in [0, 1)$. Then $2x - [x] = n + 2f$, so $|n + 2f| = 4$ splits into two intervals $4 - n \\in [0, 2)$ and $-4 - n \\in [0, 2)$, giving two integer values of $n$ in each case.',
     steps: [
@@ -476,6 +494,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 274,
     statement:
       'Consider the sequence $1, 2, 2, 3, 3, 3, 4, 4, 4, 4, \\dots$, where every positive integer $k$ appears exactly $k$ consecutive times. What is the $2020$-th term of this sequence?\n(A) $62$  (B) $63$  (C) $64$  (D) $65$.',
+    hint:
+      'Compute the cumulative index at the end of block $k$ as the triangular number $T_k = \\frac{k(k + 1)}{2}$. Find the unique integer $k$ satisfying $T_{k-1} < 2020 \\le T_k$.',
     keyIdea:
       'The cumulative length of blocks $1$ through $k$ is the triangular number $T_k = \\frac{k(k+1)}{2}$, so the $n$-th term equals $k$ if and only if $T_{k-1} < n \\le T_k$. Checking near $\\sqrt{4040}$ gives $T_{63} = 2016 < 2020 \\le 2080 = T_{64}$.',
     steps: [
@@ -525,6 +545,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 275,
     statement:
       'An integer $j$ is chosen uniformly at random from $\\{1, 2, \\dots, 2024\\}$. What is the probability that $j$ is divisible by both $9$ and $15$?\n(A) $\\frac{1}{45}$  (B) $\\frac{1}{46}$  (C) $\\frac{45}{2024}$  (D) $\\frac{1}{135}$.',
+    hint:
+      'A number divisible by both $9$ and $15$ is a multiple of $\\operatorname{lcm}(9, 15) = 45$. Count multiples of $45$ up to $2024$ (notice $2024 = 45^2 - 1$) and divide by $2024$.',
     keyIdea:
       'Divisible by both $9$ and $15$ means divisible by $\\operatorname{lcm}(9, 15) = 45$. Factoring $2024 = 45^2 - 1 = 44 \\cdot 46$ gives $\\lfloor 2024/45 \\rfloor = 44$ and probability $44/(44 \\cdot 46) = 1/46$.',
     steps: [
@@ -572,6 +594,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 275,
     statement:
       'Find all real numbers $x \\in \\mathbb{R}$ satisfying $4x^2 - 40\\lfloor x \\rfloor + 51 = 0$.',
+    hint:
+      'Put $n = \\lfloor x \\rfloor$ so $4x^2 = 40n - 51$, which tells you the sign and minimum value of $n$ immediately. Rewrite $n \\le x < n + 1$ as $4n^2 \\le 4x^2 < 4(n + 1)^2$ to isolate all valid integers $n$.',
     keyIdea:
       'Set $n = \\lfloor x \\rfloor$; then $4x^2 = 40n - 51 \\ge 0$ forces $n \\ge 2$ (and $x > 0$). Squaring $n \\le x < n + 1$ produces two quadratic inequalities in $n$ whose intersection isolates all valid values of $n$.',
     steps: [
@@ -624,6 +648,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 276,
     statement:
       'How many integers $k \\in \\{1, 2, \\dots, 1000\\}$ can be expressed in the form $k = \\lfloor 2x \\rfloor + \\lfloor 4x \\rfloor + \\lfloor 6x \\rfloor + \\lfloor 8x \\rfloor$ for some real number $x \\in \\mathbb{R}$?',
+    hint:
+      'Check how $g(x) = \\lfloor 2x \\rfloor + \\lfloor 4x \\rfloor + \\lfloor 6x \\rfloor + \\lfloor 8x \\rfloor$ changes when $x$ increases by $\\frac{1}{2}$. Track every jump of $g(x)$ on $[0, \\frac{1}{2})$ to find which residues modulo $10$ occur.',
     keyIdea:
       'Since all four coefficients $2, 4, 6, 8$ are even, $g(x + \\frac{1}{2}) = g(x) + 10$. The full range of $g$ is therefore determined by the residue classes modulo $10$ attained on the single half-period $[0, \\frac{1}{2})$.',
     steps: [
@@ -680,6 +706,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 277,
     statement:
       'Consider the strictly increasing sequence $a_1, a_2, \\dots = 1, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, \\dots$ formed by taking the first $1$ odd positive integer, then the next $2$ even integers, then the next $3$ odd integers, then the next $4$ even integers, and so on. Prove that for every $n \\in \\mathbb{Z}_{>0}$, $a_n = 2n - \\left\\lfloor \\sqrt{2n} + \\frac{1}{2} \\right\\rfloor$.',
+    hint:
+      'Inspect the step $a_{j+1} - a_j$ inside a constant-parity block versus across a boundary between consecutive blocks. Express $a_n$ in terms of $n$ and the block number $k$, then solve $T_{k-1} < n \\le T_k$ for $k$.',
     keyIdea:
       'Look at the first differences $a_{j+1} - a_j$: within a block of constant parity the step is $+2$, while across each of the $k - 1$ block boundaries before block $k$ the step is $+1$. Hence $a_n = 2n - k$, and inverting $T_{k-1} < n \\le T_k$ yields $k = \\lfloor \\sqrt{2n} + \\frac{1}{2} \\rfloor$.',
     steps: [
@@ -727,6 +755,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 278,
     statement:
       'Let $\\lambda > 0$ be the positive root of $t^2 - 1998t - 1 = 0$. Define the sequence $x_0 = 1$ and $x_{n+1} = \\lfloor \\lambda x_n \\rfloor$ for all $n \\ge 0$. Find the remainder when $x_{1998}$ is divided by $1998$.',
+    hint:
+      'Use $\\lambda^2 - 1998\\lambda - 1 = 0$ to rewrite $\\lambda = 1998 + \\frac{1}{\\lambda}$ and pull $1998x_n$ outside the floor. Bound $x_n / \\lambda$ using $x_n < \\lambda x_{n-1} < x_n + 1$ to turn the floor recursion into a linear recurrence.',
     keyIdea:
       'Use the quadratic equation for $\\lambda$ to write $\\lambda = 1998 + \\frac{1}{\\lambda}$, which gives $x_{n+1} = 1998x_n + \\lfloor x_n / \\lambda \\rfloor$.\n\nDividing $x_n < \\lambda x_{n-1} < x_n + 1$ by $\\lambda$ then traps $x_n / \\lambda$ inside $(x_{n-1} - 1, x_{n-1})$, turning the floor recursion into the linear recurrence $x_{n+1} = 1998x_n + x_{n-1} - 1$.',
     steps: [
@@ -778,6 +808,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 279,
     statement:
       'Prove that for every real number $x \\in \\mathbb{R}$ and every positive integer $n \\in \\mathbb{Z}_{>0}$, $\\displaystyle \\lfloor nx \\rfloor \\ge \\sum_{k=1}^n \\frac{\\lfloor kx \\rfloor}{k}$.',
+    hint:
+      'Let $y_k = \\lfloor kx \\rfloor$ and $T_k = \\sum_{i=1}^k y_i$. Pair terms $y_i + y_{k-i} \\le y_k$ to prove $2T_{k-1} \\le (k - 1)y_k$, deduce that $\\frac{T_k}{k(k + 1)}$ is non-decreasing, and rewrite the target sum by Abel summation.',
     keyIdea:
       'Set $y_k = \\lfloor kx \\rfloor$ and $T_k = \\sum_{i=1}^k y_i$. Pairwise superadditivity $y_i + y_{k-i} \\le y_k$ gives $2T_{k-1} \\le (k-1)y_k$, which makes $\\frac{T_k}{k(k+1)}$ non-decreasing; Abel summation then bounds the weighted sum directly by $y_n$.',
     steps: [
@@ -830,6 +862,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 280,
     statement:
       'Find all real numbers $x \\in \\mathbb{R}$ satisfying $x\\Bigl\\lfloor x\\bigl\\lfloor x\\lfloor x \\rfloor \\bigr\\rfloor \\Bigr\\rfloor = 88$.',
+    hint:
+      'Rule out negative $x$ by size first, then bound $\\lfloor x \\rfloor$ using $x^4 \\approx 88$. Once $\\lfloor x \\rfloor = 3$ is fixed, introduce $k = \\lfloor 3x \\rfloor \\in \\{9, 10, 11\\}$ and $m = \\lfloor kx \\rfloor$ so $x = 88/m$ leaves a short integer check.',
     keyIdea:
       'First use size bounds (checking both positive and negative $x$) to narrow $x$ to $(3, 4)$, so $\\lfloor x \\rfloor = 3$. Setting $k = \\lfloor 3x \\rfloor \\in \\{9, 10, 11\\}$ and $m = \\lfloor kx \\rfloor$ yields $x = 88/m$ with $m^2 \\le 88k < m(m + 1)$, and checking $k = 9, 10, 11$ uniquely selects $x = 22/7$.',
     steps: [
@@ -884,6 +918,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     page: 280,
     statement:
       'For each positive integer $n$, let $r(n) = \\sum_{k=1}^n (n \\bmod k)$ be the sum of the remainders when $n$ is divided by $1, 2, \\dots, n$. Prove that there exist infinitely many integers $n \\ge 2$ such that $r(n) = r(n - 1)$.',
+    hint:
+      'Replace $n \\bmod k$ by $n - k\\lfloor n/k \\rfloor$ and compute the difference $r(n) - r(n - 1)$. Simplify $\\lfloor n/k \\rfloor - \\lfloor (n - 1)/k \\rfloor$ for $k \\mid n$ versus $k \\nmid n$ to express $r(n) - r(n - 1)$ in terms of $\\sigma(n)$.',
     keyIdea:
       'Write $n \\bmod k = n - k\\lfloor n/k \\rfloor$ and take the first difference $r(n) - r(n - 1)$. Since $\\lfloor n/k \\rfloor - \\lfloor (n-1)/k \\rfloor$ equals $1$ when $k \\mid n$ and $0$ otherwise, the difference simplifies to $2n - 1 - \\sigma(n)$, which vanishes for every power of two $n = 2^m$.',
     steps: [

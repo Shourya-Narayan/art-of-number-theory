@@ -140,7 +140,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     pitfall:
-      'Do not assume every coefficient of $\\Phi_n(X)$ always lies in $\\{-1, 0, 1\\}$: while true for all $n < 105$, $\\Phi_{105}(X)$ (the first index divisible by three distinct odd primes $3 \\cdot 5 \\cdot 7$) has coefficient $-2$ on $X^7$ and $X^{41}$. Also remember $\\Phi_1(0) = -1$, whereas $\\Phi_n(0) = +1$ for all $n \\ge 2$.',
+      'Assuming every coefficient of $\\Phi_n(X)$ lies in $\\{-1, 0, 1\\}$ holds up to $n = 104$ and then breaks at $\\Phi_{105}(X)$ (the first index divisible by three distinct odd primes $3 \\cdot 5 \\cdot 7$), which carries $-2$ on $X^7$ and $X^{41}$. Note also that $\\Phi_1(0) = -1$, whereas $\\Phi_n(0) = +1$ for every $n \\ge 2$.',
     takeaway:
       'Every $a^n - 1$ factors over $\\mathbb{Z}$ as $\\prod_{d \\mid n} \\Phi_d(a)$, and $\\Phi_n(0) = \\pm 1$ guarantees that $\\Phi_n(a)$ is always coprime to $a$.',
     relations: [
@@ -402,7 +402,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     pitfall:
-      'Do not confuse the number of primitive roots modulo $p$ with $\\varphi(p) = p - 1$: there are $\\varphi(p - 1) = \\varphi(\\varphi(p))$ primitive roots, not $p - 1$.\n\nRemember too that Theorem 9.8 is non-constructive. Finding a concrete generator $g$ still requires verifying $g^{(p-1)/q} \\not\\equiv 1 \\pmod{p}$ for every prime $q \\mid (p - 1)$.',
+      'Confusing the count of primitive roots modulo $p$ with $\\varphi(p) = p - 1$ overcounts drastically: there are $\\varphi(p - 1) = \\varphi(\\varphi(p))$ primitive roots, not $p - 1$.\n\nKeep in mind that Theorem 9.8 is non-constructive: certifying a concrete generator $g$ still requires verifying $g^{(p-1)/q} \\not\\equiv 1 \\pmod{p}$ for every prime $q \\mid (p - 1)$.',
     takeaway:
       'Pairing an upper bound ($\\psi(d) \\le \\varphi(d)$) with an exact sum identity ($\\sum \\psi(d) = \\sum \\varphi(d)$) proves existence and exact counts simultaneously, a template that recurs across finite-field algebra.',
     relations: [
@@ -810,7 +810,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Keep both supplements close at hand: $-1$ is a quadratic residue if and only if $p \\equiv 1 \\pmod{4}$, and $2$ is a quadratic residue if and only if $p \\equiv \\pm 1 \\pmod{8}$. They strip out every sign and power of $2$ before you apply Quadratic Reciprocity to odd primes.',
     pitfall:
-      'Do not confuse the mod-$8$ classes of the Second Supplement: $\\left(\\frac{2}{p}\\right) = +1$ holds for $p \\equiv 1, 7 \\pmod{8}$ (i.e., $\\pm 1 \\pmod{8}$), not $p \\equiv 1, 3 \\pmod{8}$. As a quick check, $2 \\equiv 3^2 \\pmod{7}$ ($7 \\equiv -1 \\pmod{8}$), while squares modulo $3$ are only $\\{0, 1\\}$.',
+      'Mixing up the mod-$8$ classes of the Second Supplement is a common slip: $\\left(\\frac{2}{p}\\right) = +1$ holds for $p \\equiv 1, 7 \\pmod{8}$ (i.e., $\\pm 1 \\pmod{8}$), not $p \\equiv 1, 3 \\pmod{8}$. As a sanity check, $2 \\equiv 3^2 \\pmod{7}$ ($7 \\equiv -1 \\pmod{8}$), while squares modulo $3$ are only $\\{0, 1\\}$.',
     relations: [
       { kind: 'requires', target: '9/def-9.11' },
       { kind: 'requires', target: '9/lem-9.13' },
@@ -1285,7 +1285,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     pitfall:
-      'Do not set the grid bound to $k = \\lfloor \\sqrt{p} \\rfloor - 1$ instead of $k = \\lfloor \\sqrt{p} \\rfloor$: you need $(k + 1)^2 > p$ grid pairs to guarantee a Pigeonhole collision across $p$ residues.\n\nAlso remember that $y_0 = y_1 - y_2$ can be negative, with $1 \\le |y_0| < \\sqrt{p}$, so keep the $\\pm$ sign when writing $ax \\equiv \\pm y \\pmod{p}$ in positive integers.',
+      'Setting the grid bound to $k = \\lfloor \\sqrt{p} \\rfloor - 1$ instead of $k = \\lfloor \\sqrt{p} \\rfloor$ leaves too few pairs: you need $(k + 1)^2 > p$ grid points to force a Pigeonhole collision across $p$ residues.\n\nWatch the sign of $y_0 = y_1 - y_2$ as well: since $1 \\le |y_0| < \\sqrt{p}$ can be negative, retain $\\pm$ when writing $ax \\equiv \\pm y \\pmod{p}$ in positive integers.',
     takeaway:
       'Thue’s Lemma represents any nonzero residue $a \\bmod p$ as a small modular fraction $y_0 / x_0 \\pmod{p}$ with both $|x_0|$ and $|y_0|$ strictly below $\\sqrt{p}$, converting $a^2 \\equiv -1 \\pmod{p}$ directly into $x_0^2 + y_0^2 = p$.',
   },
@@ -1407,7 +1407,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'A positive integer $n$ is a sum of two squares if and only if every prime $q \\equiv 3 \\pmod{4}$ enters $n$ with an even exponent, and every prime $p \\equiv 1 \\pmod{4}$ has a unique representation up to signs and order.',
     pitfall:
-      'Do not reject odd powers of $2$ in the general criterion: $2 = 1^2 + 1^2$ is itself a sum of two squares, so $v_2(n)$ may be any nonnegative integer (even or odd). Only primes $q \\equiv 3 \\pmod{4}$ are required to have even exponents.',
+      'Rejecting odd powers of $2$ in the two-square criterion is an easy mistake: $2 = 1^2 + 1^2$ is already a sum of two squares, so $v_2(n)$ may be any nonnegative integer (even or odd). Only primes $q \\equiv 3 \\pmod{4}$ must appear with even exponents.',
     relations: [
       { kind: 'requires', target: '9/lem-9.17' },
       { kind: 'requires', target: '9/thm-9.14' },

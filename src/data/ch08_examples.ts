@@ -17,6 +17,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 299,
     statement:
       'Prove that for every integer $n \\ge 2$, the partial sum of odd reciprocals $O_n = 1 + \\frac{1}{3} + \\frac{1}{5} + \\dots + \\frac{1}{2n - 1}$ is never an integer.',
+    hint:
+      'All denominators are odd, so $v_2$ cannot distinguish them. Switch to $p = 3$, take the highest power $3^M \\le 2n - 1$, and check whether any other odd denominator up to $2n - 1$ can be divisible by $3^M$ before applying Lemma 8.4.',
     keyIdea:
       'Since every denominator is odd, $v_2$ gives $0$ on every term; move to $p = 3$ instead and show that the highest power $3^M \\le 2n - 1$ occurs uniquely among $1, 3, 5, \\dots, 2n - 1$, giving a unique minimum $v_3(1/3^M) = -M < 0$ for Lem 8.4.',
     steps: [
@@ -47,7 +49,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'When all denominators are odd ($v_2 = 0$ on every term), switch to $p = 3$: because odd multiples of $3^M$ coprime to $3$ jump directly from $1 \\cdot 3^M$ to $5 \\cdot 3^M > 3^{M+1}$, the maximal power $3^M$ is automatically unique.',
     pitfall:
-      'Do not try $p = 2$ (all odd denominators have $v_2 = 0$) or an arbitrary larger prime like $p = 5$: among the odd integers up to $15$, both $5$ and $15 = 3 \\cdot 5$ achieve the maximal $v_5 = 1$, breaking uniqueness. The prime $p = 3$ works precisely because the next odd multiple coprime to $3$ is $5 \\cdot 3^M > 3^{M+1}$.',
+      'Using $p = 2$ fails because every odd denominator has $v_2 = 0$, and picking a larger prime like $p = 5$ breaks uniqueness ($5$ and $15 = 3 \\cdot 5$ both tie at $v_5 = 1$). Choosing $p = 3$ works because the next odd multiple coprime to $3$ is $5 \\cdot 3^M > 3^{M+1}$.',
     relations: [
       { kind: 'requires', target: '8/lem-8.4' },
       { kind: 'motivates', target: '8/l3.1' },
@@ -66,6 +68,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 300,
     statement:
       '(a) Let $s$ and $t$ be positive integers such that $7^s \\parallel 400!$ and $3^t \\parallel ((3!)!)!$. Compute $s + t$. (b) Find the smallest positive integer $n$ such that $n!$ ends in exactly $290$ zeros in base $10$.',
+    hint:
+      'Use Legendre’s floor sum (Theorem 8.5) in (a) after simplifying $((3!)!)! = 720!$. In (b), rewrite $v_5(n!) = 290$ using the digit-sum form $n = 4(290) + S_5(n)$ to get a sharp starting guess near $1160$.',
     keyIdea:
       'Apply Legendre’s floor formula from Thm 8.5 directly for (a), and invert Legendre’s base-5 digit-sum formula $290 = (n - S_5(n))/4 \\iff n = 1160 + S_5(n)$ for (b).',
     steps: [
@@ -105,7 +109,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'To invert $v_p(n!) = T$, rewrite Legendre’s digit-sum formula as $n = (p - 1)T + S_p(n)$, evaluate $v_p\\bigl(((p - 1)T)!\\bigr)$ as a starting estimate, and step upward by multiples of $p$ to cover the remaining deficit.',
     pitfall:
-      'Do not apply Legendre’s formula directly with composite base $10$: $v_p$ is defined only for primes $p$, so base-$10$ trailing zeros equal $\\min(v_2(n!), v_5(n!)) = v_5(n!)$.\n\nAlso check the final step carefully because $v_5(n!)$ jumps by $v_5(n) \\ge 2$ at multiples of $25$: for example, $v_5(24!) = 4$ jumps straight to $v_5(25!) = 6$, skipping $5$.',
+      'Applying Legendre’s formula directly to the composite base $10$ fails because $v_p$ requires a prime $p$; base-$10$ trailing zeros instead equal $\\min(v_2(n!), v_5(n!)) = v_5(n!)$.\n\nWatch the final step closely because $v_5(n!)$ jumps by $v_5(n) \\ge 2$ at multiples of $25$: for instance, $v_5(24!) = 4$ skips straight to $v_5(25!) = 6$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.5' },
       { kind: 'appliesTo', target: '8/l1.1' },
@@ -123,6 +127,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 301,
     statement:
       '(a) Let $m$ and $n$ be positive integers. Prove that $m!\\,(n!)^m \\mid (mn)!$. (b) Let $n > 2$ be a composite integer. Prove that not all of the binomial coefficients $\\binom{n}{1}, \\binom{n}{2}, \\dots, \\binom{n}{n-1}$ are divisible by $n$.',
+    hint:
+      'In (a), fix a prime $p$ and compare $v_p(m!) + m\\,v_p(n!)$ with $v_p((mn)!)$ by splitting Legendre’s sum at $p^s \\le n < p^{s+1}$. In (b), choose a prime $p \\mid n$ with $p^s \\le n < p^{s+1}$ and test $k = p^{s-1}$ if $n = p^s$ or $k = p^s$ otherwise.',
     keyIdea:
       'In (a), fix a prime $p$ and split Legendre’s sum for $(mn)!$ at $p^s \\le n < p^{s+1}$. In (b), pick a prime $p \\mid n$ with $p^s \\le n < p^{s+1}$ and test $k = p^{s-1}$ when $n = p^s$ versus $k = p^s$ when $n \\neq p^s$.',
     steps: [
@@ -205,6 +211,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 302,
     statement:
       '(a) Let $p$ be a prime and $k \\ge 1$. For every $1 \\le j \\le p^k - 1$, prove that $v_p\\!\\binom{p^k}{j} = k - v_p(j)$. In particular, $p \\mid \\binom{p^k}{j}$ for all $1 \\le j \\le p^k - 1$. (b) Prove that for every integer $n \\ge 1$, $v_2\\!\\binom{2n}{n} = S_2(n)$.',
+    hint:
+      'Invoke Theorem 8.6 in both parts: for (a), look at the rightmost nonzero base-$p$ digit of $j$ when adding $j$ and $p^k - j$ to reach $p^k$ (every column from there up to $p^{k-1}$ overflows); for (b), evaluate Kummer’s digit-sum formula on $n + n = 2n$ in base $2$.',
     keyIdea:
       'Apply Kummer’s Theorem from Thm 8.6: in (a), trace the base-$p$ carries of $j + (p^k - j) = p^k$ starting from the lowest nonzero digit $a = v_p(j)$, and in (b), apply the digit-sum formula with $m = n$ and $p = 2$.',
     steps: [
@@ -255,6 +263,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 303,
     statement:
       '(a) Find all positive integers $n$ such that $3^{n-1} \\mid 2^n + 1$. (b) Compute $v_7(3^{147} + 4^{147})$ and $v_3(10^{3^k} - 1)$ for every integer $k \\ge 0$.',
+    hint:
+      'In (a), check $2^n + 1 \\pmod{3}$ to establish that $n$ must be odd, then apply odd-prime sum LTE at $p = 3$ to convert $3^{n-1} \\mid (2^n + 1)$ into $n \\le 2 + v_3(n)$. In (b), verify every LTE precondition before evaluating.',
     keyIdea:
       'In (a), rule out even $n$ mod $3$ first so odd-prime sum LTE applies at $p = 3$, turning $3^{n-1} \\mid 2^n + 1$ into $n \\le 2 + v_3(n)$ and pitting $3^e$ against $2 + e$. In (b), verify odd-prime LTE preconditions line by line.',
     steps: [
@@ -311,6 +321,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 303,
     statement:
       'Find all pairs $(x, y)$ of positive integers satisfying $3^x - 2^y = 1$.',
+    hint:
+      'Rewrite the equation as $3^x - 1^x = 2^y$ and take $v_2$ of both sides via Theorem 8.10. Treat odd $x$ and even $x$ separately, remembering that $4 \\nmid (3 - 1)$ brings $v_2(3 + 1) - 1$ into the even case.',
     keyIdea:
       'Rewrite $3^x - 1^x = 2^y$ and take $v_2$ of both sides via Thm 8.10, branching on the parity of $x$ because $4 \\nmid (3 - 1)$.',
     steps: [
@@ -385,6 +397,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 304,
     statement:
       'Find all triples $(x, y, z)$ of positive integers satisfying $3^x - 1 = 2^y \\cdot 5^z$.',
+    hint:
+      'Reduce $3^x - 1 = 2^y 5^z$ modulo $5$ first to force $4 \\mid x$, which already introduces both $2$ and $5$ via $3^4 - 1 = 80$. Then test $x = 4m \\ge 8$ using Theorem 8.11 (or double LTE at $p = 2$ and $p = 5$).',
     keyIdea:
       'Reduce modulo $5$ first to force $4 \\mid x$ (so $3^4 - 1 = 80 = 2^4 \\cdot 5$ already supplies both primes $2$ and $5$). Then rule out $x = 4m \\ge 8$ either via Zsigmondy’s Theorem (Thm 8.11) or via a self-contained double-LTE bound at $p = 2$ and $p = 5$.',
     steps: [

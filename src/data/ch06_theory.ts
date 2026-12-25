@@ -101,7 +101,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'For any problem giving $\\tau(n)$, factor the target $\\tau$-value into factors $\\ge 2$ to recover candidate exponent patterns $(e_1, \\dots, e_r)$; to minimize $n$, assign larger exponents to smaller primes $2, 3, 5, \\dots$.',
     pitfall:
-      'Do not forget the $+1$ in $\\tau(n) = \\prod(e_i + 1)$ or drop exponent $e_i = 1$ on bare prime factors, and never plug $k = 0$ into the geometric quotient $\\frac{p^{k(e+1)} - 1}{p^k - 1}$ (which divides by $p^0 - 1 = 0$ instead of giving $e + 1$).',
+      'Omitting the $+1$ in $\\tau(n) = \\prod(e_i + 1)$ or dropping exponent $e_i = 1$ on bare prime factors skews every count, and plugging $k = 0$ into the geometric quotient $\\frac{p^{k(e+1)} - 1}{p^k - 1}$ divides by $p^0 - 1 = 0$ instead of returning $e + 1$.',
     relations: [
       { kind: 'requires', target: '6/def-6.1' },
     ],
@@ -203,7 +203,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever a problem mentions an odd divisor count, a product of all divisors, or a sum of divisor reciprocals, immediately invoke the involution $d \\leftrightarrow n/d$ (used verbatim in ISI UGA 2023 Q15 and ISI 2016 UGA Q72).',
     pitfall:
-      'Do not confuse $\\tau(n) < 2\\sqrt{n}$ with $\\tau(n) \\le \\sqrt{n}$: for $n = 12$, $\\tau(12) = 6 > \\sqrt{12} \\approx 3.46$, whereas $6 < 2\\sqrt{12} \\approx 6.93$ holds for all $n \\ge 1$.',
+      'Confusing $\\tau(n) < 2\\sqrt{n}$ with $\\tau(n) \\le \\sqrt{n}$ breaks on small composites: for $n = 12$, $\\tau(12) = 6 > \\sqrt{12} \\approx 3.46$, whereas $6 < 2\\sqrt{12} \\approx 6.93$ holds for every $n \\ge 1$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -251,7 +251,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Keep both standard counterexamples in mind: $M_{11} = 23 \\cdot 89$ shows that $p$ prime does not imply $M_p$ prime, and $F_5 = 641 \\cdot 6700417$ shows that Fermat’s primality conjecture fails at $n = 5$.',
     pitfall:
-      'Do not confuse the full divisor sum $\\sigma(n) = 2n$ with the aliquot sum $s(n) = \\sigma(n) - n = n$. Also, primality of $p$ does not guarantee that $M_p = 2^p - 1$ is prime, as $M_{11} = 23 \\cdot 89$ shows, and Fermat numbers are not all prime since $641 \\mid F_5$.',
+      'Keep the full divisor sum $\\sigma(n) = 2n$ distinct from the aliquot sum $s(n) = \\sigma(n) - n = n$. Primality of $p$ does not guarantee that $M_p = 2^p - 1$ is prime ($M_{11} = 23 \\cdot 89$), and Fermat numbers are not all prime ($641 \\mid F_5$).',
     relations: [
       { kind: 'requires', target: '6/def-6.1' },
     ],
@@ -530,7 +530,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Goldbach’s telescoping identity $\\prod_{k=0}^{n-1} F_k = F_n - 2$ proves pairwise coprimality, yielding Pólya’s proof that there are infinitely many primes.\n\nFor $n \\ge 2$, the explicit square root $u = a(a^2 - 1)$ of $2$ modulo $p$ upgrades $2^{n+1} \\mid (p - 1)$ to $2^{n+2} \\mid (p - 1)$ using only Fermat’s Little Theorem.',
     pitfall:
-      'Do not apply the Euler–Lucas bound $p \\equiv 1 \\pmod{2^{n+2}}$ to $n = 0$ or $n = 1$: $F_0 = 3 \\not\\equiv 1 \\pmod{4}$ and $F_1 = 5 \\not\\equiv 1 \\pmod{8}$ because forming $a = 2^{2^{n-2}}$ requires $n \\ge 2$. Also, pairwise coprimality of $F_n$ does not imply that every $F_n$ is prime.',
+      'Applying the Euler-Lucas bound $p \\equiv 1 \\pmod{2^{n+2}}$ at $n = 0$ or $n = 1$ fails ($F_0 = 3 \\not\\equiv 1 \\pmod{4}$ and $F_1 = 5 \\not\\equiv 1 \\pmod{8}$) because forming $a = 2^{2^{n-2}}$ requires $n \\ge 2$. Pairwise coprimality of $F_n$ also does not mean every $F_n$ is prime.',
     relations: [
       { kind: 'requires', target: '6/def-6.4' },
       { kind: 'appliesTo', target: '6/l2.9' },
@@ -601,7 +601,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Use $q \\equiv 1 \\pmod{2p}$ with $q \\equiv \\pm 1 \\pmod{8}$ to test factors of Mersenne numbers, $p \\equiv 1 \\pmod{2^{n+2}}$ to search for Fermat factors (such as $641 = 5 \\cdot 2^7 + 1$), and Pepin’s congruence $3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$ to test Fermat primality via $2^n - 1$ squarings.',
     pitfall:
-      'Do not apply Pepin’s test at $n = 0$ ($F_0 = 3$ is prime yet $3^{(3 - 1)/2} = 3 \\equiv 0 \\not\\equiv -1 \\pmod{3}$ because $3 \\mid F_0$). Also check the index bounds: $p \\equiv 1 \\pmod{2^{n+2}}$ requires $n \\ge 2$, and $q \\equiv \\pm 1 \\pmod{8}$ for $M_p$ requires $p$ odd.',
+      'Pepin’s test excludes $n = 0$ because $3 \\mid F_0 = 3$, giving $3^{(3 - 1)/2} = 3 \\equiv 0 \\not\\equiv -1 \\pmod{3}$ despite $F_0$ being prime. Check the other index guards too: $p \\equiv 1 \\pmod{2^{n+2}}$ needs $n \\ge 2$, and $q \\equiv \\pm 1 \\pmod{8}$ for $M_p$ needs $p$ odd.',
     relations: [
       { kind: 'requires', target: '6/lem-6.6' },
       { kind: 'requires', target: '6/thm-6.7' },
@@ -704,7 +704,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Theorem 6.9 drives most divisor-sum arguments in Chapter 6: once $f$ is multiplicative, $F = f * \\mathbf{1}$ is also multiplicative, so it suffices to evaluate $F(p^e)$ on prime powers. The converse holds as well by Thm 6.15.',
     pitfall:
-      'Do not confuse multiplicative with completely multiplicative: $\\varphi, \\tau, \\sigma, \\mu$ are multiplicative, not completely multiplicative.\n\nEven when $f$ is completely multiplicative, such as $\\mathbf{1}$ or $\\operatorname{id}$, its divisor sum $F(n) = \\sum_{d \\mid n} f(d)$ factors only on coprime pairs $\\gcd(m, n) = 1$; for instance, $\\tau(2 \\cdot 2) = 3 \\neq 4 = \\tau(2)\\tau(2)$.',
+      'Keep multiplicative distinct from completely multiplicative: $\\varphi, \\tau, \\sigma, \\mu$ are multiplicative only on coprime inputs.\n\nEven when $f$ is completely multiplicative, such as $\\mathbf{1}$ or $\\operatorname{id}$, its divisor sum $F(n) = \\sum_{d \\mid n} f(d)$ factors only when $\\gcd(m, n) = 1$; for instance, $\\tau(2 \\cdot 2) = 3 \\neq 4 = \\tau(2)\\tau(2)$.',
     relations: [
       { kind: 'requires', target: '6/def-6.8' },
       { kind: 'motivates', target: '6/thm-6.10' },
@@ -885,7 +885,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Associativity of $*$ lets you rewrite convolutions cleanly: e.g., $\\sigma * \\mathbf{1} = (\\operatorname{id} * \\mathbf{1}) * \\mathbf{1} = \\operatorname{id} * (\\mathbf{1} * \\mathbf{1}) = \\operatorname{id} * \\tau$ in one line (WE 6.20b).',
     pitfall:
-      'Do not assume every nonzero arithmetic function has a Dirichlet inverse (for instance, $f(n) = n - 1$ has $f(1) = 0$ and is not invertible in $(\\mathcal{A}, +, *)$), and do not confuse the Dirichlet inverse $f^{-1}$ with the pointwise reciprocal $1/f$ (for example, $\\mathbf{1}^{-1} = \\mu$, not $\\mathbf{1}$).',
+      'Not every nonzero arithmetic function has a Dirichlet inverse (for instance, $f(n) = n - 1$ has $f(1) = 0$ and is non-invertible in $(\\mathcal{A}, +, *)$), and the Dirichlet inverse $f^{-1}$ is distinct from the pointwise reciprocal $1/f$ (for example, $\\mathbf{1}^{-1} = \\mu$, not $\\mathbf{1}$).',
     relations: [
       { kind: 'requires', target: '6/def-6.11' },
     ],
@@ -932,7 +932,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever you see $\\sum_{d\\mid n} \\mu(d) g(d)$ with $g$ multiplicative, collapse it immediately to $\\prod_{p\\mid n}(1 - g(p))$; this single identity handles L1.5a, WE 6.20a, and Euler’s $\\varphi$-product directly.',
     pitfall:
-      'Do not write $\\mu(n) = (-1)^{\\omega(n)}$ for non-square-free $n$ (for example, $\\mu(12) = 0$, not $(-1)^2 = +1$, because $2^2 \\mid 12$), and keep in mind that $\\mu(1) = +1$ (the empty product of zero primes gives $(-1)^0 = 1$).',
+      'Writing $\\mu(n) = (-1)^{\\omega(n)}$ fails on non-square-free integers (for example, $\\mu(12) = 0$, not $(-1)^2 = +1$, because $2^2 \\mid 12$). Remember also that $\\mu(1) = +1$, since the empty product of zero primes gives $(-1)^0 = 1$.',
     relations: [
       { kind: 'motivates', target: '6/we-6.18' },
     ],
@@ -1172,7 +1172,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Memorize the four generator identities ($\\tau = \\mathbf{1} * \\mathbf{1}$, $\\sigma = \\operatorname{id}*\\mathbf{1}$, $\\varphi = \\operatorname{id}*\\mu$, $\\mu = \\mathbf{1}^{-1}$): any convolution among $\\tau, \\sigma, \\varphi, \\mu$ reduces to rearranging factors of $\\mathbf{1}$ and $\\operatorname{id}$.',
     pitfall:
-      'Do not confuse Dirichlet convolution $(f * g)(n) = \\sum_{d \\mid n} f(d)g(n/d)$ with pointwise multiplication $(f \\cdot g)(n) = f(n)g(n)$: for example, $(\\operatorname{id} * \\operatorname{id})(n) = n\\tau(n)$, not $n^2$.',
+      'Keep Dirichlet convolution $(f * g)(n) = \\sum_{d \\mid n} f(d)g(n/d)$ separate from pointwise multiplication $(f \\cdot g)(n) = f(n)g(n)$: for example, $(\\operatorname{id} * \\operatorname{id})(n) = n\\tau(n)$, not $n^2$.',
     relations: [
       { kind: 'requires', target: '6/def-6.11' },
       { kind: 'requires', target: '6/thm-6.10' },

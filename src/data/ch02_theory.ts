@@ -116,6 +116,8 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     page: 60,
     statement:
       '(a) Find the complete prime factorization of $2093$. (b) Prove that $509$ is prime.',
+    hint:
+      'Compute $\\lfloor\\sqrt{n}\\rfloor$ first to cap your trial-division prime list. Whenever you discover a prime divisor $p$ of $2093$, divide it out and shrink your square-root cutoff for the remaining quotient.',
     keyIdea:
       'When asked to factor or certify primality of a concrete three- or four-digit integer, start by computing $\\lfloor\\sqrt{n}\\rfloor$ to bound the candidate primes ($45$ for $2093$, $22$ for $509$), and recompute the square-root bound each time a factor is pulled out.',
     steps: [

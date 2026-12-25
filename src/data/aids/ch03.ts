@@ -57,8 +57,6 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '3/thm-3.8': {
-    whyItWorks:
-      'Every decimal test reduces $10$ (or $10^2, 10^3$) modulo a divisor where the base collapses to $0, 1,$ or $-1$: $10 \\equiv 1 \\pmod 9$, $10 \\equiv -1 \\pmod{11}$, $10^3 \\equiv -1 \\pmod{1001 = 7 \\cdot 11 \\cdot 13}$, and $10^3 \\equiv 1 \\pmod{999 = 27 \\cdot 37}$.',
     toyExample: {
       title: 'Testing 84,735 Modulo 9, 11, 7, and 13',
       setup: 'Use digit sums for $9$ and $11$, and the $3$-digit alternating block rule $B_0 - B_1$ for $7, 11,$ and $13$:',
@@ -140,8 +138,6 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '3/thm-3.5': {
-    whyItWorks:
-      'Long division in base $b$ multiplies the remainder by $b$ at each step modulo $q$. Factors of $q$ sharing primes with $b$ clear in $t$ steps (the preperiod from $q_0$), leaving a coprime part $q_1$ whose cycle of powers $b^L \\equiv 1 \\pmod{q_1}$ sets the period $L = \\operatorname{ord}_{q_1}(b)$.',
     toyExample: {
       title: 'Preperiod and Period of 7/60 in Base 10',
       setup: 'Split $60 = 2^2 \\cdot 3 \\cdot 5$ into $q_0 = 2^2 \\cdot 5 = 20$ ($10$-smooth part) and $q_1 = 3$ (coprime part):',
@@ -280,8 +276,6 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '3/thm-3.15': {
-    whyItWorks:
-      'Whenever two consecutive Fibonacci numbers appear in a sum, $F_{k-1} + F_k = F_{k+1}$ merges them into a single larger term. Forbidding adjacent indices removes this redundancy, and the maximal non-adjacent tail below $F_k$ is strictly less than $F_k$, so greedy subtraction yields a unique representation.',
     toyExample: {
       title: 'Greedy Zeckendorf Representation of 50',
       setup: 'Using $F_2 = 1, F_3 = 2, F_4 = 3, F_5 = 5, F_6 = 8, F_7 = 13, F_8 = 21, F_9 = 34$, subtract the largest available Fibonacci number at each step:',
@@ -357,7 +351,7 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '3/l3.4': {
     whyItWorks:
-      'With weights $1, 3, \\dots, 3^{26}$, a balance-scale reading $W = \\sum_{i=0}^{26} \\varepsilon_i 3^i$ has coefficients $\\varepsilon_i \\in \\{-1, 0, +1\\}$ recording each weight’s pan.\n\nBecause balanced ternary expansions are unique, a single weighing reveals all $27$ pan placements at once, letting $3$ weighings give the $27 = 3^3$ objects distinct ternary addresses.',
+      'Shifting every scale measurement by $\\frac{3^{27} - 1}{2}$ maps signs $\\{-1, 0, +1\\}$ bijectively onto ordinary base-$3$ digits $\\{0, 1, 2\\}$, so one integer output simultaneously encodes all $27$ pan decisions with zero collision.\n\nThree trials therefore assign each mystery item an ordered triple of states, matching the $3^3 = 27$ coordinates of a $3 \\times 3 \\times 3$ cube.',
     toyExample: {
       title: 'Decoding a 3-Weight Trial {1, 3, 9} from W = −5',
       setup: 'Suppose Left $-$ Right reads $W = -5$. Shift by $(3^3 - 1)/2 = 13$ to obtain standard base-$3$ digits:',

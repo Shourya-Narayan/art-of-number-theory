@@ -170,7 +170,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'In asymptotic limits, $D_b(a^n)/n$ can be replaced directly by $\\log_b a$ (as in ISI UGA 2018 Q18), while exact parity conditions on $D_b(a^n)$ reduce to statements about $\\lfloor n \\log_b a \\rfloor$ (as in ISI UGB 2023 Q1).',
     pitfall:
-      'Do not confuse $\\lfloor \\log_b N \\rfloor + 1$ with $\\lceil \\log_b N \\rceil$. They disagree at exact powers of $b$: for $N = 100 = 10^2$, $\\lfloor \\log_{10} 100 \\rfloor + 1 = 3$ digits, whereas $\\lceil \\log_{10} 100 \\rceil = 2$ undercounts by $1$.',
+      'Confusing $\\lfloor \\log_b N \\rfloor + 1$ with $\\lceil \\log_b N \\rceil$ causes an off-by-one error on every exact power of $b$: for $N = 100 = 10^2$, $\\lfloor \\log_{10} 100 \\rfloor + 1 = 3$ digits, whereas $\\lceil \\log_{10} 100 \\rceil = 2$ undercounts by $1$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.1' },
     ],
@@ -316,6 +316,8 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     page: 102,
     statement:
       '(a) Compute the remainder of $5^{110}$ upon division by $131$ using binary exponentiation. (b) Find the minimal preperiod and period length of $\\frac{7}{60}$ in base $10$ and of $\\frac{1}{7}$ in base $2$.',
+    hint:
+      'In (a), write $110$ in base $2$ and build $5^{110} \\bmod 131$ by repeated squaring using small signed residues. In (b), split each denominator into its base-smooth part $q_0$ and coprime part $q_1$ to apply Theorem 3.5.',
     keyIdea:
       'For the first part, computing $5^{110}$ by $109$ multiplications is unnecessary: expanding $110$ in binary builds $5^{110}$ from six squarings modulo $131$, while negative residues keep the arithmetic small.\n\nFor the second part, Theorem 3.5(c) reduces both period questions to factoring each reduced denominator as $q = q_0 q_1$.',
     steps: [
@@ -651,7 +653,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'In any problem involving repeated digits, rewriting $\\overline{dd\\dots d}$ as $d(10^n - 1)/9$ at the outset brings Lemma 3.11 and Theorem 3.12 into play.',
     pitfall:
-      'Do not omit the factor $b - 1$ in the denominator ($R_n = (10^n - 1)/9$, not $10^n - 1$). Also note that $n$ being prime does not make $R_n$ prime: $R_3 = 111 = 3 \\cdot 37$ and $R_5 = 11111 = 41 \\cdot 271$ are both composite.',
+      'Dropping the denominator $b - 1$ turns $R_n = (10^n - 1)/9$ into $9R_n = 10^n - 1$. Keep in mind also that prime $n$ does not imply prime $R_n$: both $R_3 = 111 = 3 \\cdot 37$ and $R_5 = 11111 = 41 \\cdot 271$ are composite.',
   },
   {
     id: 'lem-3.11',
@@ -771,7 +773,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Every integer coprime to $10$ divides infinitely many decimal repunits (in particular $k \\mid R_{\\varphi(9k)}$ once Euler\'s Theorem is proved in Chapter 5), while powers of $3$ obey $v_3(R_n) = v_3(n)$.',
     pitfall:
-      'Do not apply part (c) to $p = 3$: because $R_n = (10^n - 1)/9$ divides out $9 = 3^2$, we have $\\operatorname{ord}_3(10) = 1 \\mid 1$ yet $3 \\nmid R_1 = 1$. Powers of $3$ must be handled by $v_3(R_n) = v_3(n)$ instead.',
+      'Part (c) breaks down at $p = 3$ because $R_n = (10^n - 1)/9$ cancels two factors of $3$: we have $\\operatorname{ord}_3(10) = 1 \\mid 1$, yet $3 \\nmid R_1 = 1$. Always switch to $v_3(R_n) = v_3(n)$ for powers of $3$.',
     relations: [
       { kind: 'requires', target: '3/def-3.10' },
       { kind: 'requires', target: '3/lem-3.11' },

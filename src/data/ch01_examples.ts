@@ -19,6 +19,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     page: 28,
     statement:
       'Mr. Smith cashes a check for $d$ dollars and $c$ cents ($0 \\le d, c \\le 99$). The teller accidentally swaps dollars and cents, paying $c$ dollars and $d$ cents. After spending $68$ cents, Mr. Smith notices he has twice the original amount of the check. Determine the exact amount of the original check.',
+    hint:
+      'Translate both check amounts into cents to form one linear Diophantine equation, then compare the ratio of its two coefficients to shrink the search space using $0 \\le c, d \\le 99$.',
     keyIdea:
       'Writing the equation in cents gives $98c - 199d = 68$ with $0 \\le c, d \\le 99$. Notice $199$ is close to $2\\cdot 98$: rewriting $199 = 2\\cdot 98 + 3$ isolates a small parameter $k = c - 2d$ whose range is tiny.',
     steps: [
@@ -81,7 +83,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     takeaway:
       'On a bounded linear Diophantine equation, divide the larger coefficient by the smaller ($199 = 2\\cdot 98 + 3$) before running Extended Euclid; substituting the quotient often reduces the search to a few values.',
     pitfall:
-      'Do not forget the check-range bounds $0 \\le c, d \\le 99$: the unbounded equation $98c - 199d = 68$ has infinitely many positive integer solutions (the next is $k = 4$, giving $d = 108, c = 220$), and only $k = 1$ stays below $100$ cents.',
+      'Leaving out the check-range bounds $0 \\le c, d \\le 99$ misses what pins down the unique answer: the unbounded equation $98c - 199d = 68$ admits infinitely many positive solutions (the next is $k = 4$, giving $d = 108, c = 220$), and only $k = 1$ keeps both entries below $100$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.12' },
       { kind: 'appliesTo', target: '1/l1.5' },
@@ -99,6 +101,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     page: 29,
     statement:
       'Find the greatest common divisor of all integers in the infinite sequence $\\{2002^k + 2 : k \\in \\mathbb{Z}_{>0}\\}$, i.e., $\\gcd(2002 + 2,\\; 2002^2 + 2,\\; 2002^3 + 2,\\; \\dots)$.',
+    hint:
+      'Every common divisor of the whole sequence must already divide its first two terms. Use Lemma 1.9 to eliminate $2002$ between $2002 + 2$ and $2002^2 + 2$, then test what survives across all $k$.',
     keyIdea:
       'When asked for the $\\gcd$ of an infinite sequence, the first two terms already bound every common divisor. Comparing $2002 + 2$ with $2002^2 + 2$ suggests substituting $x = 2002$ into a polynomial remainder identity.',
     steps: [
@@ -154,6 +158,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     page: 30,
     statement:
       'Let $a, b$ be distinct positive integers such that $(a^2 + ab + b^2) \\mid ab(a + b)$. Prove that $|a - b| > \\sqrt[3]{ab}$.',
+    hint:
+      'Since every term has a clean degree in $(a, b)$, write $a = du$ and $b = dv$ with $d = \\gcd(a, b)$. Cancel $d^2$ from both sides and check whether $u^2 + uv + v^2$ can share a factor with $uv(u + v)$.',
     keyIdea:
       'The divisibility $(a^2 + ab + b^2) \\mid ab(a + b)$ is homogeneous of degree $2$ on the left and degree $3$ on the right. Pulling out $d = \\gcd(a, b)$ cancels $d^2$ and leaves a single factor of $d$ on the right, which should yield a lower bound on $d$.',
     steps: [
@@ -215,6 +221,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     page: 31,
     statement:
       'Find all pairs of positive integers $(m, n)$ such that $\\operatorname{lcm}(m, n) + \\gcd(m, n) = m + n$.',
+    hint:
+      'Introduce $d = \\gcd(m, n)$ and set $m = du, n = dv$ with $\\gcd(u, v) = 1$. Once you divide the entire equation by $d$, look for a simple two-factor grouping in $u$ and $v$.',
     keyIdea:
       'The appearance of both $\\gcd(m, n)$ and $\\operatorname{lcm}(m, n)$ points directly to $\\operatorname{lcm}(m, n) = mn/d$ (or $m = du, n = dv$). Clearing $d$ produces a bilinear expression $mn - dm - dn + d^2 = 0$ that factors immediately.',
     steps: [
@@ -264,9 +272,9 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Equations combining $\\gcd(m, n)$ and $\\operatorname{lcm}(m, n)$ almost always simplify under $m = du, n = dv$ ($\\gcd(u, v) = 1$), since both $\\gcd = d$ and $\\operatorname{lcm} = duv$ become monomials.',
+      'Equations combining $\\gcd(m, n)$ and $\\operatorname{lcm}(m, n)$ almost always simplify under $m = du, n = dv$ ($\\gcd(u, v) = 1$), since both $\\gcd = d$ and $\\operatorname{lcm} = duv$ become monomials (revisited via prime exponents and SFFT in WE 2.19).',
     pitfall:
-      'Do not replace $\\operatorname{lcm}(m, n)$ by $mn$ without dividing by $d = \\gcd(m, n)$: the factor $d$ is essential because every pair with $m \\mid n$ or $n \\mid m$ (such as $(4, 12)$, where $d = 4 > 1$) solves the equation, and in a "find all" question you must verify the converse as well.',
+      'Writing $mn$ in place of $\\operatorname{lcm}(m, n)$ drops the divisor $d = \\gcd(m, n)$ and throws away every solution with $m \\mid n$ or $n \\mid m$ (such as $(4, 12)$, where $d = 4 > 1$). In any "find all" problem, check the converse as well.',
     relations: [
       { kind: 'requires', target: '1/thm-1.11' },
       { kind: 'appliesTo', target: '1/l2.11' },
@@ -285,6 +293,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     page: 32,
     statement:
       'Let $m, n$ be coprime positive integers. Determine all possible values of $d = \\gcd(5^m + 7^m,\\; 5^n + 7^n)$ (and exactly when each occurs).',
+    hint:
+      'Pass from sums to differences by observing that $a^m + b^m$ divides $a^{2m} - b^{2m}$, then apply Lemma 1.17 (or Bézout on $mx - ny = 1$) to bound any common divisor modulo $d$.',
     keyIdea:
       'Because $\\gcd(m, n) = 1$, Bézout provides positive integers $x, y$ with $mx - ny = 1$. Raising $5^m \\equiv -7^m \\pmod{d}$ and $5^n \\equiv -7^n \\pmod{d}$ to the $x$-th and $y$-th powers cancels the exponents and reduces $d$ to a divisor of a small constant.',
     steps: [
@@ -371,6 +381,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     page: 33,
     statement:
       'Let $a, m, n$ be positive integers, $g = \\gcd(m, n)$, $u = m/g$, and $v = n/g$. Prove that $\\gcd(a^m + 1,\\; a^n + 1) = a^g + 1$ if $u$ and $v$ are both odd; otherwise (when one of $u, v$ is even) it equals $1$ if $a$ is even and $2$ if $a$ is odd.',
+    hint:
+      'Factor out $g = \\gcd(m, n)$ by setting $A = a^g$, $u = m/g$, and $v = n/g$. Embed $A^u + 1$ and $A^v + 1$ into $A^{2u} - 1$ and $A^{2v} - 1$ to pin down $A^2 \\pmod{d}$, then check parities of $u$ and $v$.',
     keyIdea:
       'After absorbing $g = \\gcd(m, n)$ into $A = a^g$, the reduced exponents $u = m/g$ and $v = n/g$ are coprime. As in WE 1.24, passing to $A^{2u} - 1$ and $A^{2v} - 1$ lets Lemma 1.17 force $A^2 \\equiv 1 \\pmod{d}$, after which $A^u \\equiv -1 \\pmod{d}$ splits cleanly according to the parity of $u$.',
     steps: [
@@ -448,6 +460,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 1.5 · Open Rectangle (0,b)×(0,a) Diagonal Reflection',
     statement:
       'Let $a, b$ be positive integers. Find the number of triples of positive integers $(x, y, z)$ satisfying $ax + by + z = ab$.',
+    hint:
+      'Rewrite $z > 0$ as the inequality $ax + by < ab$ on positive integer pairs $(x, y)$, and pair each lattice point inside $(0, b) \\times (0, a)$ with its reflection across the center of the rectangle.',
     keyIdea:
       'Since $z = ab - ax - by$ is uniquely determined by $(x, y)$, the problem asks to count lattice points $(x, y) \\in \\mathbb{Z}_{>0}^2$ strictly below the diagonal $ax + by = ab$. Placing these points inside the $(b - 1) \\times (a - 1)$ rectangle invites a half-turn symmetry $(x, y) \\leftrightarrow (b - x, a - y)$.',
     steps: [
@@ -521,6 +535,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 1.6 · Balanced Remainder Interval (-|b|/2, |b|/2]',
     statement:
       'Prove that for any integers $a, b$ with $b \\neq 0$, there exist unique integers $q, r$ such that $a = bq + r$ and $-\\frac{|b|}{2} < r \\le \\frac{|b|}{2}$. Compute $(q, r)$ for $(a, b) = (-23, 5)$ and $(47, -10)$.',
+    hint:
+      'Start with the usual quotient and remainder $(q_0, r_0)$ from Theorem 1.3 with $0 \\le r_0 < |b|$. Ask how to adjust $q_0$ by $\\pm 1$ whenever $r_0$ lies in the upper half $(|b|/2, |b|)$.',
     keyIdea:
       'The standard Division Algorithm already places $r_0$ in $[0, |b|)$. When $r_0$ exceeds $|b|/2$, subtracting $|b|$ shifts the remainder into $(-|b|/2, 0)$ while a matching shift of $q_0$ by $\\pm 1$ preserves $bq + r = a$.',
     steps: [
@@ -576,6 +592,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     page: 37,
     statement:
       'For any integer $n$: (a) prove $\\gcd(n, n+k) \\mid k$ (for $k \\neq 0$, or $n, k$ not both zero); (b) prove $\\gcd(2n+1, 9n+4) = 1$; (c) prove $\\gcd(5n+2, 7n+3) = 1$.',
+    hint:
+      'Pick small integer multipliers for the two linear expressions so that subtracting them cancels $n$ completely, leaving a tiny constant that every common divisor must divide.',
     keyIdea:
       'When two expressions are linear in the same variable $n$, cross-multiplying by their leading coefficients eliminates $n$ and leaves a constant (matching the $2 \\times 2$ determinant in Lem 1.19a) that any common divisor must divide.',
     steps: [
@@ -624,6 +642,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     page: 37,
     statement:
       'Assume $\\gcd(a, b) = 1$. Prove: (a) $\\gcd(a+b, a-b) \\in \\{1, 2\\}$; (b) $\\gcd(2a+b, a+2b) \\in \\{1, 3\\}$; (c) $\\gcd(a+b, a^2-ab+b^2) \\in \\{1, 3\\}$.',
+    hint:
+      'Use linear combinations to eliminate $b$ (and then $a$) so any common divisor $d$ divides both $ka$ and $kb$ for a small integer $k$. In (c), relate $a^2 - ab + b^2$ to $(a + b)^2$.',
     keyIdea:
       'Given $\\gcd(a, b) = 1$, eliminate one variable at a time to obtain multiples $ka$ and $kb$, since $\\gcd(ka, kb) = |k|\\gcd(a, b) = |k|$. For the quadratic pair in (c), express $a^2 - ab + b^2$ in terms of $a + b$ and $ab$.',
     steps: [
@@ -676,6 +696,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     page: 38,
     statement:
       '(a) Universal Property of LCM: Prove that for any $a, b > 0$ and any common multiple $M$ of $a$ and $b$, $\\operatorname{lcm}(a, b) \\mid M$. (b) Associativity of GCD: Prove that $\\gcd(a, b, c) = \\gcd(\\gcd(a, b), c)$ for integers $a, b, c$ (with $a, b$ not both zero).',
+    hint:
+      'For (a), check that the set of all common multiples of $a$ and $b$ is closed under subtraction and invoke Theorem 1.15. For (b), show both sides share the exact same set of common divisors.',
     keyIdea:
       'The common multiples of $a$ and $b$ are closed under subtraction, so Thm 1.15 identifies them as the multiples of their least positive element $\\operatorname{lcm}(a, b)$. Part (b) follows directly from comparing common-divisor sets via Thm 1.8(e).',
     steps: [
@@ -751,6 +773,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     page: 39,
     statement:
       '(a) Find all integer solutions to $221x + 35y = 11$. (b) Find all positive integer solutions to $158x - 57y = 7$ and determine the minimum value of $x + y$.',
+    hint:
+      'Before filling an Extended Euclid table, check whether reducing one coefficient modulo the other yields a small particular solution $(x_0, y_0)$. Then use Theorem 1.12 and impose $x, y > 0$ in (b).',
     keyIdea:
       'Before running a full Extended Euclidean table, divide the larger coefficient by the smaller or reduce modulo the smaller coefficient to find a convenient particular solution $(x_0, y_0)$, then write the parametric family from Thm 1.12.',
     steps: [
@@ -828,6 +852,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     page: 39,
     statement:
       'Warm up your Euclidean reflexes on three quick checks: (a) Compute $\\gcd(119, 51)$ and write it as $119x + 51y$; (b) Find all possible values of $\\gcd(n + 5,\\; 2n + 17)$ as $n$ runs over $\\mathbb{Z}$; (c) Decide whether $15x + 21y = 100$ has any integer solutions.',
+    hint:
+      'Take each part directly from the core Chapter 1 tools: Euclidean division in (a), subtracting a multiple of $n + 5$ in (b), and checking the Bézout solvability test $\\gcd(a, b) \\mid c$ in (c).',
     keyIdea:
       'Each part exercises one standard Chapter 1 move: two Euclidean divisions for the first, matching leading coefficients to eliminate $n$ in the second, and checking whether $\\gcd(15, 21)$ divides $100$ before attempting to solve the third.',
     whyItWorks:

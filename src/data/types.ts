@@ -98,6 +98,11 @@ export type ProofSummary = LiveProofSummary | AlgebraicProofSummary;
 export interface ProofBodyFields {
   page?: number;
   statement: string;
+  /**
+   * Spoiler-free 1-2 sentence Socratic nudge shown in Practice Mode before revealing
+   * `keyIdea` and `steps`. Required on all problem items (`WE`, `L1`, `L2`, `L3`) in Ch. 1-11.
+   */
+  hint?: string;
   keyIdea: string;
   whyItWorks?: string;
   toyExample?: ToyExampleData;

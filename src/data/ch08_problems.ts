@@ -21,6 +21,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 305,
     statement:
       'Compute $v_2(100!)$, $v_3(100!)$, and $v_5(100!)$. Hence determine the exact number of trailing zeros of $100!$ in base $10$ and in base $12$.',
+    hint:
+      'Compute $v_2(100!)$, $v_3(100!)$, and $v_5(100!)$ using Theorem 8.5. Then factor each base ($10 = 2 \\cdot 5$ and $12 = 2^2 \\cdot 3$) and find which prime-power requirement runs out first.',
     keyIdea:
       'Apply Legendre’s floor formula (Thm 8.5) at $p = 2, 3, 5$ (cross-checking with base-$p$ digits), then take $\\min_{p \\mid b} \\lfloor v_p(100!) / v_p(b) \\rfloor$ for bases $b = 10$ and $b = 12$.',
     steps: [
@@ -54,7 +56,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Trailing zeros of $n!$ in composite base $b = \\prod p_i^{e_i}$ equal $\\min_i \\lfloor v_{p_i}(n!)/e_i \\rfloor$; check the small prime power ($2^2$ in base $12$) alongside the largest prime factor ($3$).',
     pitfall:
-      'Do not apply Legendre’s formula directly to a composite base $b$. For base $10$, $\\lfloor 100/10 \\rfloor + \\lfloor 100/100 \\rfloor = 11$ misses over half of the $24$ trailing zeros because factors of $2$ and $5$ arise from separate integers.\n\nAlso never assume the largest prime factor of $b$ is the bottleneck: check every $\\lfloor v_{p_i}(n!)/e_i \\rfloor$, since high powers of small primes like $2^3$ in base $24$ often run out first.',
+      'Plugging a composite base $b$ directly into Legendre’s floor sum undercounts severely: for base $10$, $\\lfloor 100/10 \\rfloor + \\lfloor 100/100 \\rfloor = 11$ misses more than half of the $24$ trailing zeros because factors of $2$ and $5$ arrive from different integers.\n\nCheck every $\\lfloor v_{p_i}(n!)/e_i \\rfloor$ rather than assuming the largest prime factor of $b$ is the bottleneck, since high powers like $2^3$ in base $24$ often run out first.',
     relations: [
       { kind: 'requires', target: '8/thm-8.5' },
       { kind: 'motivates', target: '8/l2.1' },
@@ -72,6 +74,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 306,
     statement:
       'Prove that $2^n \\nmid n!$ for every positive integer $n$. Moreover, determine all positive integers $n$ for which $2^{n-1} \\mid n!$.',
+    hint:
+      'Express $v_2(n!)$ in terms of the binary digit sum $S_2(n)$ using Legendre’s second form in Theorem 8.5. What lower bound does $S_2(n)$ obey for $n \\ge 1$, and which integers achieve $S_2(n) = 1$?',
     keyIdea:
       'Legendre’s digit-sum formula (Thm 8.5) at $p = 2$ simplifies to $v_2(n!) = n - S_2(n)$, turning factorial $2$-adic divisibility directly into binary digit counts.',
     steps: [
@@ -119,6 +123,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 306,
     statement:
       'Using Kummer’s Theorem, compute $v_2\\!\\binom{100}{37}$, $v_3\\!\\binom{100}{37}$, and $v_5\\!\\binom{100}{37}$ both via base-$p$ carries and via digit sums.',
+    hint:
+      'Express $37$, $63$, and their sum $100$ in base $2$, base $3$, and base $5$. Count the column overflows directly in each addition, then cross-check every result with the digit-sum form of Theorem 8.6.',
     keyIdea:
       'Write $\\binom{100}{37} = \\binom{37 + 63}{37}$ and apply Kummer’s Theorem (Thm 8.6) by expanding $37$, $63$, and $100$ in bases $2$, $3$, and $5$, counting carries and checking against $(S_p(37) + S_p(63) - S_p(100))/(p - 1)$.',
     steps: [
@@ -166,6 +172,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 307,
     statement:
       'Evaluate each of the following valuations: (a) $v_3(7^{81} - 4^{81})$, (b) $v_5(11^{75} + 14^{75})$, (c) $v_2(5^{24} - 3^{24})$, (d) $v_2(5^{24} + 3^{24})$.',
+    hint:
+      'Check the LTE hypotheses before applying any formula: $p \\nmid x, y$, $p \\mid (x \\mp y)$, odd exponent for sum-LTE, and for $p = 2$ distinguish $v_2(x^n - y^n)$ (when $4 \\nmid (x - y)$) from even-$n$ sums $x^n + y^n$.',
     keyIdea:
       'Work through the LTE decision chart (Fig 8.5), checking $p \\nmid x, y$, $p \\mid x \\mp y$, exponent parity, and whether $4 \\mid (x - y)$ for $p = 2$.',
     steps: [
@@ -199,7 +207,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Before computing $v_2(x^n \\pm y^n)$ for even $n$, remember both rules: sums $x^n + y^n$ stay at $v_2 = 1$, while differences $x^n - y^n$ equal $v_2(x - y) + v_2(x + y) + v_2(n) - 1$.',
     pitfall:
-      'Do not apply odd-prime LTE to part (c): $v_2(5 - 3) + v_2(24) = 4$ misses $v_2(5 + 3) - 1 = 2$ because $4 \\nmid (5 - 3)$, undercounting the true value $6$.\n\nLikewise, do not apply sum-LTE to part (d) where the exponent $n = 24$ is even: that would guess $v_2(5 + 3) + v_2(24) = 6$ instead of the true value $1$.',
+      'Using odd-prime LTE on part (c) gives $v_2(5 - 3) + v_2(24) = 4$, missing $v_2(5 + 3) - 1 = 2$ because $4 \\nmid (5 - 3)$ and undercounting the true value $6$.\n\nLikewise, sum-LTE does not apply to part (d) where the exponent $n = 24$ is even: it would predict $v_2(5 + 3) + v_2(24) = 6$ instead of the actual valuation $1$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.10' },
       { kind: 'requires', target: '8/thm-8.9' },
@@ -217,6 +225,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 308,
     statement:
       'Find all triples $(a, b, c)$ of non-negative integers with $a \\ge b \\ge c \\ge 0$ satisfying $3^a + 3^b + 3^c = 2457$.',
+    hint:
+      'Compute $v_3(2457)$ by factoring out powers of $3$. Check whether $a = b = c$ or $b = c$ can happen first; once $c$ is strictly smallest, apply Lemma 8.4 to peel off $c$, divide by $3^c$, and repeat.',
     keyIdea:
       'Factor $2457 = 27 \\cdot 91$ and peel off $c$, then $b$, then $a$ using the Unique Minimum Principle (Lem 8.4) at $p = 3$, checking equal-exponent cases $b = c$ and $a = b$ first.',
     steps: [
@@ -273,6 +283,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 308,
     statement:
       'Find the smallest integer $n$ for which $\\dfrac{50!}{24^n}$ is not an integer.',
+    hint:
+      'Verify that non-positive $n$ always leaves an integer, then factor $24 = 2^3 \\cdot 3$. Find the largest $n$ satisfying both $3n \\le v_2(50!)$ and $n \\le v_3(50!)$ via Theorem 8.5, and step up by $1$.',
     keyIdea:
       'First verify that every $n \\le 0$ gives an integer ($50! \\cdot 24^{|n|} \\in \\mathbb{Z}$), so $n \\ge 1$. Then factor $24 = 2^3 \\cdot 3$ and compare $3n \\le v_2(50!)$ against $n \\le v_3(50!)$ via Legendre’s formula (Thm 8.5).',
     steps: [
@@ -325,6 +337,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 309,
     statement:
       'Let $P$ be the set of all numbers obtained by multiplying five distinct integers between $1$ and $100$. What is the largest integer $n$ such that $2^n$ divides at least one element of $P$?\n(A) $8$  (B) $20$  (C) $24$  (D) $25$.',
+    hint:
+      'Since $v_2$ turns products into sums, maximizing $v_2(x_1 \\cdots x_5)$ means picking the five distinct numbers in $\\{1, \\dots, 100\\}$ with the largest individual $2$-adic valuations. List multiples of $64$, $32$, and $16$ from the top down.',
     keyIdea:
       'By Thm 8.2(1), $v_2(x_1 x_2 x_3 x_4 x_5) = \\sum_{i=1}^5 v_2(x_i)$. Group $\\{1, \\dots, 100\\}$ from the top down by $v_2(x)$ (listing odd multiples of $64, 32, 16$) and choose the five largest valuations.',
     steps: [
@@ -376,6 +390,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 309,
     statement:
       'Let $a \\ge b \\ge c \\ge 0$ be integers such that $2^a + 2^b - 2^c = 144$. Then $a + b - c$ equals:\n(A) $7$  (B) $8$  (C) $9$  (D) $10$.',
+    hint:
+      'Factor $144 = 2^4 \\cdot 9$ and test the tied cases $b = c$ and $a = b$ first. Once $c < b < a$, Lemma 8.4 fixes $c = v_2(144)$, after which dividing by $2^c$ and adding $1$ exposes $b$ and $a$.',
     keyIdea:
       'Factor $144 = 2^4 \\cdot 9$ and apply the Unique Minimum Principle (Lem 8.4) at $p = 2$ twice (after ruling out $b = c$ and $a = b$) to determine $c = 4$, then $b = 5$, then $a = 7$.',
     steps: [
@@ -406,7 +422,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'On $2^a \\pm 2^b \\pm 2^c = N$, check equal-exponent cancellation ($b = c$) first, then peel off the smallest exponent as $v_2(N)$ and repeat.',
     pitfall:
-      'Do not set $c = v_2(144)$ before checking the tied cases $b = c$ (where $2^b - 2^c$ vanishes completely, jumping the valuation from $c$ to $a$) and $a = b$ (where $2^a + 2^a = 2^{a+1}$ raises the valuation by $1$). Also watch the requested expression at the end: $a + b - c = 8$, not $a + b + c$.',
+      'Setting $c = v_2(144)$ before testing equal-exponent ties risks missing cancellations: $b = c$ cancels $2^b - 2^c$ completely (jumping the valuation to $a$), and $a = b$ doubles $2^a + 2^a = 2^{a+1}$. Check the target expression $a + b - c$ at the end rather than $a + b + c$.',
     relations: [
       { kind: 'requires', target: '8/lem-8.4' },
     ],
@@ -425,6 +441,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 310,
     statement:
       'The number of triples $(a, b, c)$ of positive integers satisfying $2^a - 5^b 7^c = 1$ is:\n(A) infinite  (B) $2$  (C) $1$  (D) $0$.',
+    hint:
+      'Reduce $2^a - 1 = 5^b 7^c$ modulo $5$ before trying LTE: what divisibility does $2^a \\equiv 1 \\pmod{5}$ force on $a$, and what extra prime factor does that immediately introduce into $2^a - 1$?',
     keyIdea:
       'Before reaching for LTE or Zsigmondy, reduce $2^a - 1 = 5^b 7^c$ modulo $5$: $\\operatorname{ord}_5(2) = 4$ forces $4 \\mid a$, so $2^4 - 1 = 15$ divides $2^a - 1$, introducing the forbidden prime factor $3$.',
     steps: [
@@ -469,6 +487,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 310,
     statement:
       'Show that for any positive integers $a$ and $b$, the product $(36a + b)(a + 36b)$ cannot be a power of $2$.',
+    hint:
+      'Since both factors are homogeneous in $(a, b)$, pull out $2^r$ where $r = \\min(v_2(a), v_2(b))$ so at least one of the reduced variables $a_0, b_0$ is odd. Check the parity of $(36a_0 + b_0)(a_0 + 36b_0)$ and compare its size to $1$.',
     keyIdea:
       'Because $(36a + b)(a + 36b)$ is homogeneous of degree $2$ in $(a, b)$, divide out the common $2$-adic power $2^r$ where $r = \\min(v_2(a), v_2(b))$ so at least one coordinate is odd, then reduce modulo $2$ to produce an odd factor $\\ge 37 > 1$.',
     steps: [
@@ -519,6 +539,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 311,
     statement:
       'Let $a, b, c$ be nonzero integers. Prove that $\\dfrac{\\operatorname{lcm}(a, b, c)^2}{\\operatorname{lcm}(a, b)\\,\\operatorname{lcm}(b, c)\\,\\operatorname{lcm}(c, a)} = \\dfrac{\\gcd(a, b, c)^2}{\\gcd(a, b)\\,\\gcd(b, c)\\,\\gcd(c, a)}$.',
+    hint:
+      'Take the $p$-adic valuation of both sides for an arbitrary prime $p$. By symmetry assume $v_p(a) \\le v_p(b) \\le v_p(c)$, replace $\\gcd$ and $\\operatorname{lcm}$ by $\\min$ and $\\max$ via Theorem 8.2, and simplify both sides.',
     keyIdea:
       'Fix an arbitrary prime $p$ and order $x = v_p(a) \\le y = v_p(b) \\le z = v_p(c)$ by symmetry. Applying Thm 8.2(3) reduces both $v_p(\\text{LHS})$ and $v_p(\\text{RHS})$ to the middle exponent $-y$.',
     steps: [
@@ -573,6 +595,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 313,
     statement:
       'Prove that for any positive integers $m$ and $n$, the rational sum $S(m, n) = \\dfrac{1}{m} + \\dfrac{1}{m + 1} + \\dots + \\dfrac{1}{m + n}$ is never an integer.',
+    hint:
+      'Let $k$ be the largest $2$-adic valuation occurring in $I = \\{m, m + 1, \\dots, m + n\\}$. Show that between any two odd multiples of $2^k$ lies an even multiple of $2^k$, making the $v_2$-maximizer unique, then invoke Lemma 8.4.',
     keyIdea:
       'Inspect $p = 2$ on the contiguous block $I = \\{m, m + 1, \\dots, m + n\\}$ ($n \\ge 1$). Between any two odd multiples of $2^k$ lies an even multiple of $2^k$ (hence a multiple of $2^{k+1}$), so the maximum $k = \\max_{j \\in I} v_2(j) \\ge 1$ is attained by a unique $j^* \\in I$.',
     steps: [
@@ -603,7 +627,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Between any two odd multiples of $2^k$ lies an even multiple of $2^k$ (a multiple of $2^{k+1}$), so the maximum $v_2$ on any finite interval of consecutive integers is always achieved uniquely.',
     pitfall:
-      'Do not imitate the standard harmonic-sum proof by hunting for the largest pure power $2^k \\in I$: an interval like $\\{5, 6, 7\\}$ contains no power of $2$ at all, yet $6 = 2 \\cdot 3$ still uniquely maximizes $v_2$.\n\nLikewise, switching to an odd prime such as $p = 3$ breaks uniqueness on short intervals: on $\\{3, 4, 5, 6\\}$, both $3$ and $6$ tie at $v_3 = 1$ because $2 \\cdot 3^k$ does not raise $v_3$.',
+      'Hunting for the largest pure power $2^k \\in I$ as in the $1 + \\frac{1}{2} + \\dots + \\frac{1}{n}$ proof fails on shifted slices like $\\{5, 6, 7\\}$, which contain no pure power of $2$ at all yet still have a unique $v_2$-maximizer at $6 = 2 \\cdot 3$.\n\nSwitching to an odd prime such as $p = 3$ also breaks uniqueness on short intervals: in $\\{3, 4, 5, 6\\}$, both $3$ and $6$ tie at $v_3 = 1$ because $2 \\cdot 3^k$ does not raise $v_3$.',
     relations: [
       { kind: 'requires', target: '8/lem-8.4' },
       { kind: 'alternativeOf', target: '1/l3.4' },
@@ -620,6 +644,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 313,
     statement:
       'Define the $n$-th Catalan number $C_n = \\dfrac{1}{n + 1}\\binom{2n}{n}$ for integers $n \\ge 0$. (a) Using Kummer’s Theorem directly (without binomial subtraction identities), prove that $C_n \\in \\mathbb{Z}$ for every $n \\ge 0$. (b) Determine all integers $n \\ge 0$ for which $C_n$ is odd.',
+    hint:
+      'In (a), let $e = v_p(n + 1)$, inspect the $e$ lowest base-$p$ digits of $n$, and use Theorem 8.6 to show $n + n$ produces at least $e$ base-$p$ carries. In (b), write $n + 1 = 2^e(2q + 1)$ and compute $v_2(C_n)$ via $v_2\\binom{2n}{n} = S_2(n)$.',
     keyIdea:
       'In (a), set $e = v_p(n + 1)$: the congruence $n \\equiv -1 \\pmod{p^e}$ forces the $e$ lowest base-$p$ digits of $n$ to equal $p - 1$, producing at least $e$ carries in $n + n$. In (b), write $n + 1 = 2^e(2q + 1)$ to simplify $v_2(C_n)$ directly to $S_2(q)$.',
     steps: [
@@ -674,6 +700,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 314,
     statement:
       'Find all positive integers $n \\ge 1$ such that $n^2 \\mid 2^n + 1$.',
+    hint:
+      'Assuming $n > 1$, pick the smallest prime factor $p \\mid n$ and use $\\gcd(n, p - 1) = 1$ with $2^{2n} \\equiv 1 \\pmod{p}$ to pin down $p = 3$. Then apply odd-prime LTE at $p = 3$ to bound $v_3(n)$ and repeat the smallest-prime step on $n/3$.',
     keyIdea:
       'Take the smallest prime factor $p \\mid n$: because $\\gcd(n, p - 1) = 1$, $\\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2$ forces $p = 3$. Then odd-prime sum LTE caps $v_3(n) = 1$, and repeating the smallest-prime argument on $b = n/3$ eliminates $b > 1$.',
     steps: [
@@ -734,6 +762,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 315,
     statement:
       'Find all triples $(x, y, z)$ of positive integers satisfying $3^x + 1 = 2^y \\cdot 5^z$.',
+    hint:
+      'Reduce $3^x + 1 = 2^y 5^z$ modulo $5$ first to determine $x \\bmod 4$. Use the evenness of $x$ to pin down $v_2(3^x + 1)$ via Theorem 8.10(4), then rewrite $3^x + 1 = 9^k + 1$ with odd $k$ to apply odd-prime LTE at $p = 5$.',
     keyIdea:
       'Inspect $3^x + 1 \\equiv 0 \\pmod{5}$ first to force $x \\equiv 2 \\pmod{4}$. That congruence both pins $v_2(3^x + 1) = 1$ (since $x$ is even) and rewrites $3^x + 1 = 9^k + 1$ with $k$ odd, setting up odd-prime sum LTE at $p = 5$.',
     steps: [
@@ -786,6 +816,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     page: 315,
     statement:
       'Determine whether there exists a positive integer $n$ divisible by exactly $2000$ distinct prime numbers such that $n \\mid 2^n + 1$.',
+    hint:
+      'Try building $n_k$ inductively starting from $n_1 = 3$ by multiplying $n_k$ by $3p$, where $p > 3$ is a fresh prime dividing $M = \\frac{2^{3n_k} + 1}{2^{n_k} + 1}$. Use odd-prime LTE at $p = 3$ to show $M/3 > 1$ and $\\gcd(M/3, 2^{n_k} + 1) = 1$.',
     keyIdea:
       'The answer is yes: construct $n_k$ inductively from $n_1 = 3$ via $n_{k+1} = 3p\\,n_k$, where $p > 3$ is a new prime dividing the cofactor $M = \\frac{2^{3n_k} + 1}{2^{n_k} + 1}$. Odd-prime LTE at $p = 3$ pins $v_3(M) = 1$, forcing $M/3 > 1$ to contribute such a prime $p$.',
     steps: [

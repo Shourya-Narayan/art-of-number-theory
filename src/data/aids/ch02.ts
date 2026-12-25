@@ -104,8 +104,6 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '2/thm-2.7': {
-    whyItWorks:
-      'Strong induction repeatedly splits any composite number into smaller factors until only primes remain (existence). Euclid’s Lemma then forces every prime on one side of a factorization equality to match a prime on the other, allowing cancellation one prime at a time (uniqueness).',
     toyExample: {
       title: 'Unique prime factorization of 360',
       setup: 'Different initial splits of $360$ ($36 \\cdot 10$ or $18 \\cdot 20$) still produce the same prime powers:',
@@ -294,8 +292,6 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '2/thm-2.17': {
-    whyItWorks:
-      'Modulo $d$, every prime $p \\nmid d$ falls into one of the $\\varphi(d)$ residue classes coprime to $d$. Dirichlet’s Theorem guarantees that every such coprime class contains infinitely many primes, so any consistent system of CRT conditions with $\\gcd(a, d) = 1$ is satisfied by infinitely many primes.',
     toyExample: {
       title: 'Quadratic Euclid constructions (2P)² + 1 and 8P² − 1',
       setup: 'Evaluate $(2P)^2 + 1$ at $P = 17$ and $8P^2 - 1$ at $P = 7$:',
@@ -313,8 +309,6 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '2/thm-2.18': {
-    whyItWorks:
-      'Integer polynomials preserve divisibility under input shifts: if a prime $p$ divides $P(n_0)$, then $p \\mid P(n_0 + kp)$ for every integer $k$. Because a non-constant polynomial grows unboundedly in magnitude, $|P(n_0 + kp)| > p$ for all sufficiently large $k$, producing infinitely many composite values.',
     toyExample: {
       title: 'Composite values of Euler’s quadratic E(n) = n² + n + 41',
       setup: 'Use $E(0) = 41$ and evaluate at $n = 40$ and $n = 41k$:',

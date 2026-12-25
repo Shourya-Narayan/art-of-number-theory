@@ -127,8 +127,6 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '5/thm-5.13': {
-    whyItWorks:
-      'In $\\mathbb{F}_p[X]$, Freshman’s Dream $(1 + X)^p = 1 + X^p$ iterates cleanly to $(1 + X)^{p^i} = 1 + X^{p^i}$. Writing $n$ in base $p$ therefore factors $(1 + X)^n = \\prod_i (1 + X^{p^i})^{n_i}$.\n\nBecause the base-$p$ representation of $m$ is unique, there is only one way to form $X^m$ across the factors, so its coefficient is simply the product of the digit binomials $\\binom{n_i}{m_i}$.',
     toyExample: {
       title: 'Computing C(43, 17) mod 5 via Base-5 Digits',
       setup: 'Write $43 = (133)_5$ and $17 = (032)_5$ in base $5$ (padding $17$ with a leading $0$), then multiply digitwise:',
@@ -159,8 +157,6 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '5/thm-5.18': {
-    whyItWorks:
-      'Given any finite set $S$ of primes congruent to $1 \\pmod{4}$ with product $P$, let $q$ be a prime divisor of $(2P)^2 + 1$. Then $q$ is odd and satisfies $(2P)^2 \\equiv -1 \\pmod{q}$.\n\nRaising both sides to $(q - 1)/2$ and applying Fermat’s Little Theorem gives $(-1)^{(q-1)/2} \\equiv 1 \\pmod{q}$, forcing $q \\equiv 1 \\pmod{4}$. Since every prime in $S$ divides $2P$, $q$ cannot lie in $S$.',
     toyExample: {
       title: 'Constructing a New 4k + 1 Prime from {5}',
       setup: 'Take $S = \\{5\\}$ and form $N = (2 \\cdot 5)^2 + 1$:',
@@ -393,8 +389,6 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '5/thm-5.19': {
-    whyItWorks:
-      'Every integer $n > 1$ has at most $n - 1$ units modulo $n$, reaching $\\varphi(n) = n - 1$ if and only if $n$ is prime.\n\nExhibiting a base $a$ of order $n - 1$ in Lucas’s test, or of order divisible by a known factor $F > \\sqrt{n}$ modulo every prime $p \\mid n$ in Pocklington’s test, forces every prime factor of $n$ to exceed $\\sqrt{n}$, proving $n$ is prime.',
     toyExample: {
       title: 'Certifying n = 97 Is Prime via Proth’s Test',
       setup: 'Write $97 = 3 \\cdot 2^5 + 1$ ($k = 3 < 2^5 = 32$, so $F = 32 > \\sqrt{97}$) and compute $5^{48} \\bmod 97$ by repeated squaring:',
@@ -415,8 +409,6 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '5/thm-5.20': {
-    whyItWorks:
-      'In a prime field $\\mathbb{F}_p$, the only square roots of $1$ are $\\pm 1$. Tracking the repeated-squaring chain $a^m, a^{2m}, \\dots, a^{n-1} \\pmod{n}$ catches any composite whose prime factors reach $1$ at different heights, including every Carmichael number, by exhibiting a nontrivial square root of $1$.',
     toyExample: {
       title: 'Exposing Carmichael Number 561 with Base a = 2',
       setup: 'Factor $561 - 1 = 560 = 2^4 \\cdot 35$ ($h = 4, m = 35$) and repeatedly square $2^{35} \\bmod 561$:',

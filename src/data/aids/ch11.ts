@@ -5,8 +5,6 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   // CHAPTER 11: NONLINEAR DIOPHANTINE EQUATIONS
   // =========================================================================
   '11/bridge-11.0': {
-    whyItWorks:
-      'Nonlinear integer equations rarely invert directly, so standard methods act as successive filters: small moduli rule out impossible residue patterns, size inequalities confine variables to finite ranges, factoring turns sums into finite divisor lists, and descent reduces a minimal solution to a smaller one.',
     toyExample: {
       title: 'Ruling Out x² + y² = 403 Modulo 4',
       setup: 'Before factoring or bounding, check $403 \\bmod 4$:',
@@ -25,8 +23,6 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '11/bridge-11.1': {
-    whyItWorks:
-      'Viewing $a^2 - k b a + (b^2 - k) = 0$ as a monic quadratic in $a$ exposes a second integer root $a\' = k b - a = (b^2 - k)/a$.\n\nWhenever $a \\ge b \\ge 1$, the original equation rules out $a\' \\le -1$ while Vieta’s product forces $a\' < a$. Thus the minimal solution in $\\mathbb{Z}_{\\ge 0}^2 \\setminus \\{(0, 0)\\}$ cannot stay off the axes and must land on $b = 0$, where $a^2 = k$.',
     toyExample: {
       title: 'One Vieta Jump on a² + b² = 4(ab + 1)',
       setup: 'Start from $(a, b) = (8, 2)$ (check: $64 + 4 = 68 = 4(16 + 1)$). Fix $b = 2$ and replace $a$:',
@@ -46,7 +42,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/thm-11.1': {
     whyItWorks:
-      'Factoring $x^2 - y^2 = (x - y)(x + y) = uv$ gives $u + v = 2x$, forcing $u$ and $v$ to share the same parity. Their product is therefore either odd or divisible by $4$, never $2 \\pmod{4}$.\n\nRequiring positive integers $a > b \\ge 1$ imposes $v \\ge u + 2$, which forces $uv \\ge 3$ for odd factors and $uv \\ge 8$ for even factors, additionally excluding $1$ and $4$.',
+      'Squares leave only residues $0$ and $1$ modulo $4$, so subtracting two squares can produce $0, 1,$ or $3 \\pmod{4}$ but never $2 \\pmod{4}$.\n\nConversely, every odd integer $2k + 1 = (k + 1)^2 - k^2$ and every multiple of four $4k = (k + 1)^2 - (k - 1)^2$ splits cleanly, while insisting on positive squares $a > b \\ge 1$ forbids setting $k = 0$ or $k = 1$ and drops $1$ and $4$.',
     toyExample: {
       title: 'Testing n = 4, 6, 7, 8 Over ℤ vs. Positive Integers ℤ>0',
       setup: 'Check which integers can be written as $x^2 - y^2$ over $\\mathbb{Z}$ versus $a^2 - b^2$ with $a, b \\in \\mathbb{Z}_{>0}$:',
@@ -61,8 +57,6 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '11/thm-11.7': {
-    whyItWorks:
-      'Rewriting $x^2 = (z - y)(z + y)$ makes $(z - y)/2$ and $(z + y)/2$ coprime positive integers whose product is the square $(x/2)^2$. Lemma 11.6 then forces them to be squares $t^2$ and $s^2$, recovering every primitive triple.',
     toyExample: {
       title: 'Generating Primitive Pythagorean Triples from (s, t)',
       setup: 'Substitute coprime opposite-parity pairs $s > t \\ge 1$ into $(2st,\\; s^2 - t^2,\\; s^2 + t^2)$:',
@@ -81,8 +75,6 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '11/thm-11.9': {
-    whyItWorks:
-      'Parametrizing the outer Pythagorean equation $(x_0^2)^2 + (y_0^2)^2 = z_0^2$ with $x_0$ even gives $x_0^2 = 2st$ and $y_0^2 = s^2 - t^2$, exposing a nested primitive triple $(t, y_0, s)$.\n\nParametrizing that inner triple and applying Lemma 11.6 produces a strictly smaller positive solution $(x_1, y_1, z_1)$ with $1 \\le z_1 < z_0$, contradicting Well-Ordering.',
     toyExample: {
       title: 'Why Fermat Proved x⁴ + y⁴ = z² Instead of x⁴ + y⁴ = z⁴',
       setup: 'Strengthening the right-hand side from $z^4$ to $z^2$ lets the descent close cleanly:',
@@ -101,8 +93,6 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '11/thm-11.11': {
-    whyItWorks:
-      'Minimizing $a + b$ among positive counterexamples for a fixed nonsquare $k$ tightly constrains the flipped root $a\' = kb - a = (b^2 - k)/a$. Having $a\' = 0$ is impossible since it would make $k = b^2$ a square.\n\nHaving $a\' < 0$ is impossible because $k(a\'b + 1) = (a\')^2 + b^2 > 0$ clashes with $a\'b + 1 \\le 0$ for $b \\ge 1$. That leaves $0 < a\' < a$, contradicting minimality of $a + b$.',
     toyExample: {
       title: 'Tracing the IMO 1988 P6 Ladder for k = 9',
       setup: 'For $k = 3^2 = 9$, starting from $(0, 3)$ and stepping upward with $a_{n+1} = 9 a_n - a_{n-1}$:',
@@ -117,8 +107,6 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '11/thm-11.14': {
-    whyItWorks:
-      'The norm $(x + y\\sqrt{d})(x - y\\sqrt{d}) = x^2 - dy^2$ is multiplicative: multiplying two norm-$1$ elements produces another norm-$1$ element, so positive integer powers of the smallest solution $(x_1 + y_1\\sqrt{d})^n$ generate all infinitely many positive solutions.',
     toyExample: {
       title: 'Pell Recurrence for x² − 2y² = 1',
       setup: 'Fundamental solution $(x_1, y_1) = (3, 2)$. Multiply $(x_n + y_n\\sqrt{2})$ by $(3 + 2\\sqrt{2})$:',
@@ -160,8 +148,6 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '11/thm-11.16': {
-    whyItWorks:
-      'Every quadratic irrational $\\sqrt{d}$ has a purely periodic tail in its continued fraction; the convergents at the end of each period minimize $|p^2 - dq^2|$ and hit $\\pm 1$ directly.',
     toyExample: {
       title: 'Solving x² − 7y² = 1 via √7 = [2; 1, 1, 1, 4]',
       setup: 'The period has length $L = 4$ (even), so evaluate convergent $p_3 / q_3$ for $[2; 1, 1, 1]$:',
@@ -182,8 +168,6 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '11/thm-11.17': {
-    whyItWorks:
-      'Euler’s four-square norm identity makes sums of four squares closed under multiplication, reducing the theorem to odd primes $p$. For any odd prime $p$, Pigeonhole yields $x^2 + y^2 + 1^2 + 0^2 = mp$ with $1 \\le m < p$.\n\nDescent then shrinks $m$ down to $1$, halving $m$ when it is even and reducing coordinates modulo $m$ into $(-m/2, m/2)$ whenever $m > 1$ is odd.',
     toyExample: {
       title: 'Multiplying Two 4-Square Sums via Euler’s Identity',
       setup: 'Write $3 = 1^2 + 1^2 + 1^2 + 0^2$ and $5 = 2^2 + 1^2 + 0^2 + 0^2$:',
@@ -394,8 +378,6 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '11/thm-11.18': {
-    whyItWorks:
-      'Every integer square is congruent to $0, 1,$ or $4 \\pmod{8}$, so a sum of three squares can never be congruent to $7 \\pmod{8}$. Whenever $4 \\mid (x^2 + y^2 + z^2)$, reducing modulo $4$ forces $x, y, z$ all even, letting us divide out $4^a$ repeatedly until $8b + 7$ fails mod $8$.',
     toyExample: {
       title: 'Why 28 = 4¹ · 7 Fails Three Squares Even Though 28 ≡ 4 (mod 8)',
       setup: 'Suppose $x^2 + y^2 + z^2 = 28$ and divide out factors of $4$:',
@@ -420,8 +402,6 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '11/thm-11.19': {
-    whyItWorks:
-      'Repeatedly taking floors and reciprocals builds a product of determinant-$(-1)$ matrices $\\begin{pmatrix} a_k & 1 \\\\ 1 & 0 \\end{pmatrix}$, whose convergents $p_k/q_k$ bracket $x$ alternately from below and above with error under $1/(q_k q_{k+1})$.\n\nConversely, any reduced fraction $a/b$ within $\\frac{1}{2b^2}$ of $x$ forces a continued-fraction tail $\\omega > 1$, proving $a/b$ must be a convergent of $x$.',
     toyExample: {
       title: 'Convergents of √2 = [1; 2, 2, 2, …] & Unimodular Determinant',
       setup: 'Compute the first four convergents using $p_k = a_k p_{k-1} + p_{k-2}$ and $q_k = a_k q_{k-1} + q_{k-2}$:',
@@ -446,8 +426,6 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '11/thm-11.20': {
-    whyItWorks:
-      'Two consecutive Farey fractions $a/b < c/d$ satisfy $bc - ad = 1$, so the lattice triangle $(0,0), (b,a), (d,c)$ has minimal area $1/2$ and contains no interior lattice points. Any fraction strictly between them therefore has denominator $k = bv + du \\ge b + d$, uniquely minimized at the mediant $(a + c)/(b + d)$.',
     toyExample: {
       title: 'Checking the Neighbor Law & Mediant Insertion from ℱ₃ to ℱ₄',
       setup: 'Inspect consecutive neighbors $1/3 < 1/2$ in $\\mathcal{F}_3 = (0/1, 1/3, 1/2, 2/3, 1/1)$:',

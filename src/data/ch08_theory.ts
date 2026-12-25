@@ -643,7 +643,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     pitfall:
-      'Do not apply odd-prime LTE $v_2(x^n - y^n) = v_2(x - y) + v_2(n)$ at $p = 2$ without checking $4 \\mid (x - y)$ or including $v_2(x + y) - 1$: on $v_2(3^2 - 1^2)$, odd-prime LTE gives $1 + 1 = 2$ instead of $v_2(8) = 3$. Also, even-$n$ sums $x^n + y^n$ for odd $x, y$ always have $v_2 = 1$.',
+      'Applying odd-prime LTE $v_2(x^n - y^n) = v_2(x - y) + v_2(n)$ at $p = 2$ without checking $4 \\mid (x - y)$ or including $v_2(x + y) - 1$ misses powers of $2$: on $v_2(3^2 - 1^2)$, it gives $1 + 1 = 2$ instead of $v_2(8) = 3$. Even-$n$ sums $x^n + y^n$ for odd $x, y$ stay at $v_2 = 1$.',
     takeaway:
       'At $p = 2$, branch on the parity of $n$ first: odd $n$ gives $v_2(x \\mp y)$, even-$n$ sums have $v_2 = 1$, and even-$n$ differences obey $v_2(x - y) + v_2(x + y) + v_2(n) - 1$.',
     relations: [

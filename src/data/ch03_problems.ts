@@ -15,6 +15,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 121,
     statement:
       'Prove that every positive rational number can be expressed uniquely as a finite sum of the form $a_1 + \\frac{a_2}{2!} + \\frac{a_3}{3!} + \\dots + \\frac{a_n}{n!}$, where $a_n$ are integers such that $0 \\le a_n \\le n - 1$ for all $n > 1$.',
+    hint:
+      'Extract digits greedily by setting $a_k = \\lfloor k r_{k-1} \\rfloor$ and $r_k = k r_{k-1} - a_k$, and track $v! \\cdot r_v$ for $q = u/v$ to prove termination. For uniqueness, telescope the maximum possible tail beyond index $j$.',
     keyIdea:
       'Just as base-$b$ digits come from repeatedly multiplying remainders by $b$ and taking the floor, here the weights are $1/k!$. Multiplying by $k$ at stage $k$ gives $a_k = \\lfloor k r_{k-1} \\rfloor$, and for $q = u/v$ the factor $v!$ clears the denominator by step $v$.\n\nFor uniqueness (Theorem 3.14), the telescoping identity $\\frac{k - 1}{k!} = \\frac{1}{(k - 1)!} - \\frac{1}{k!}$ bounds every tail strictly below $1/(j - 1)!$.',
     steps: [
@@ -73,6 +75,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 122,
     statement:
       'Determine all integers $n > 1$ such that every power of $n$ has an odd number of digits.',
+    hint:
+      'Use Theorem 3.3(a) to translate "odd number of digits" into parity of $\\lfloor k \\log_{10} n \\rfloor$. Separate exact powers of $10$ from non-powers, where $\\frac{1}{2}\\log_{10} n$ is irrational and its fractional parts can land in $(1/2, 1)$.',
     keyIdea:
       'Testing small bases suggests that powers of $100$ work while bases like $2$ or $3$ quickly hit an even digit count.\n\nTranslating the digit count via Theorem 3.3(a) requires $\\lfloor k \\log_{10} n \\rfloor$ to be even for all $k \\ge 1$. This splits cleanly between powers of $10$ and non-powers of $10$, where $\\beta = \\frac{1}{2} \\log_{10} n$ is irrational.',
     steps: [
@@ -113,7 +117,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Hitting $(1/2, 1)$ with multiples of an irrational $\\beta$ does not require Kronecker\'s density theorem: whenever $\\delta = \\{\\beta\\} \\in (0, 1/2)$, the integer $k = \\lfloor 1/(2\\delta) \\rfloor + 1$ places $k\\delta$ directly inside $(1/2, 1/2 + \\delta) \\subset (1/2, 1)$.',
     pitfall:
-      'Do not omit the Case 1 parity filter: odd powers of $10$ such as $n = 10$ or $n = 10^3$ have rational $\\log_{10} n$, yet fail at $k = 1$ since $D_{10}(10) = 2$ and $D_{10}(10^3) = 4$ are even.',
+      'Skipping the Case 1 parity check lets odd powers of $10$ slip through: $n = 10$ and $n = 10^3$ have rational $\\log_{10} n$, yet fail immediately at $k = 1$ because $D_{10}(10) = 2$ and $D_{10}(10^3) = 4$ are even.',
     relations: [
       { kind: 'requires', target: '2/thm-2.16' },
       { kind: 'requires', target: '3/thm-3.3' },
@@ -133,6 +137,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 123,
     statement:
       'Let $g : \\mathbb{N} \\to \\mathbb{N}$ with $g(n)$ being the product of the digits of $n$. (a) Prove that $g(n) \\le n$ for all $n \\in \\mathbb{N}$. (b) Find all $n \\in \\mathbb{N}$, for which $n^2 - 12n + 36 = g(n)$.',
+    hint:
+      'In (a), replace every digit after the leading digit $d_k$ by $9$ and compare $d_k \\cdot 9^k$ with $d_k \\cdot 10^k$. In (b), complete the square $(n - 6)^2 = g(n)$ and use part (a) to trap $n$ in a tiny interval.',
     keyIdea:
       'Part (a) compares a product of digits against a base-$10$ expansion, so replacing every non-leading digit by $9 < 10$ bounds $g(n) \\le d_k \\cdot 9^k \\le d_k \\cdot 10^k \\le n$.\n\nIn part (b), rewriting $n^2 - 12n + 36 = (n - 6)^2$ pairs with that upper bound to give $(n - 6)^2 \\le n$, restricting $n$ to the single-digit interval $[4, 9]$ where $g(n) = n$.',
     steps: [
@@ -190,6 +196,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 123,
     statement:
       'Let $a_n = 1 \\dots 1$ with $3^n$ digits. Prove that $a_n$ is divisible by $3 a_{n-1}$.',
+    hint:
+      'Express $a_n$ as a sum of three shifted copies of $a_{n-1}$, letting $x = 10^{3^{n-1}}$. Factor out $a_{n-1}$ and check the remaining three-term quotient modulo $3$.',
     keyIdea:
       'Notice that $a_n$ consists of three identical blocks of $a_{n-1}$ written side by side. Translating that block structure via $x = 10^{3^{n-1}}$ turns $a_n / a_{n-1}$ into the cube-difference quotient $(x^3 - 1)/(x - 1) = x^2 + x + 1$, whose residue modulo $3$ is $1 + 1 + 1 \\equiv 0$.',
     steps: [
@@ -245,6 +253,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 124,
     statement:
       'For any positive integer $n$, let $f(n)$ be the remainder obtained on dividing $n$ by $9$. For example, $f(263) = 2$. (a) Let $n$ be a three-digit number and $m$ be the sum of its digits. Show that $f(m) = f(n)$. (b) Show that $f(n_1 n_2) = f(f(n_1) \\cdot f(n_2))$ where $n_1, n_2$ are any two positive three-digit integers.',
+    hint:
+      'Without using congruence shorthand, write each integer as $9q + f(n)$ via Theorem 1.3. In (a), expand $100a + 10b + c = 9(11a + b) + (a + b + c)$, and in (b), expand $(9q_1 + r_1)(9q_2 + r_2)$.',
     keyIdea:
       'Because the problem defines $f(n)$ directly via Euclidean division without assuming congruence arithmetic, write $n = 9q + f(n)$ from Theorem 1.3 (with $f(0) = 0$ when $9 \\mid n_1 n_2$). In both parts, separating out a multiple of $9$ leaves two expressions with the same remainder in $\\{0, \\dots, 8\\}$.',
     steps: [
@@ -302,6 +312,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 125,
     statement:
       'Find a four digit number $M$ such that the number $N = 4 \\times M$ has the following properties: (a) $N$ is also a four digit number. (b) $N$ has the same digits as in $M$ but in the reverse order.',
+    hint:
+      'Bound the leading digit $a$ first using $4M < 10000$ and the fact that $4M$ is even. Once $a$ pins down the units digit $d$ via $4d \\equiv a \\pmod{10}$, expand the middle two digits.',
     keyIdea:
       'Expanding $4 \\cdot \\overline{abcd} = \\overline{dcba}$ right away gives one equation in four digits. Instead, work from the outside in: the $4$-digit cap $4M < 10000$ and evenness of $4M$ determine $a = 2$ and $d = 8$ first, collapsing the remaining relation to $13b + 1 = 2c$.',
     steps: [
@@ -361,6 +373,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 125,
     statement:
       'Let $N$ be a $50$ digit number. All the digits except the $26$th one from the right are $1$. If $N$ is divisible by $13$, then the unknown digit is: (A) $1$ (B) $3$ (C) $7$ (D) $9$.',
+    hint:
+      'Write $N = R_{50} + (d - 1)10^{25}$ and use $10^3 \\equiv -1 \\pmod{13}$ (so $10^6 \\equiv 1 \\pmod{13}$). Reduce both $R_{50}$ and $10^{25}$ modulo $13$ to get a linear congruence for $d$.',
     keyIdea:
       'A long string of $1$s tested modulo $13$ points straight to $1001 = 7 \\cdot 11 \\cdot 13$ (so $10^3 \\equiv -1 \\pmod{13}$). Grouping the $50$ digits into $3$-digit blocks from the right cancels paired $111$ blocks in one step and reduces $N \\equiv 0 \\pmod{13}$ to a single congruence in $d$.',
     steps: [
@@ -449,6 +463,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 126,
     statement:
       'How many numbers formed by rearranging the digits of $234578$ are divisible by $55$? (A) $0$ (B) $12$ (C) $36$ (D) $72$.',
+    hint:
+      'Split $55 = 5 \\cdot 11$ so the units digit is forced immediately. Then let $E$ and $O$ be the even- and odd-position digit sums, use $E + O = 29$ together with bounds on $E - O$ to find the only possible pair $(E, O)$.',
     keyIdea:
       'Factor $55 = 5 \\cdot 11$. Divisibility by $5$ fixes $d_0 = 5$ since $0$ is not among the digits; for divisibility by $11$, rather than testing subsets by trial, bound $E - O$ and match its parity with $E + O = 29$ to determine $(E, O) = (20, 9)$ uniquely.',
     steps: [
@@ -488,7 +504,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'When counting digit permutations divisible by $11$, pair $E + O = S(N)$ with the range bound on $E - O$ and the parity condition $E - O \\equiv E + O \\pmod 2$ to isolate the exact target values of $E$ and $O$.',
     pitfall:
-      'Do not waste time checking $E - O = 0$: because $E + O = 29$ is odd, $E - O$ must also be odd, ruling out $0$ immediately and leaving $E - O = 11$ as the only valid multiple of $11$ in $[-9, 11]$.',
+      'Testing $E - O = 0$ is wasted work once you notice $E + O = 29$ is odd: $E - O$ must share the same parity as $E + O$, ruling out $0$ and leaving $E - O = 11$ as the sole multiple of $11$ in $[-9, 11]$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.8' },
     ],
@@ -507,6 +523,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 127,
     statement:
       'Any positive real number $x$ can be expanded as $x = a_n \\cdot 2^n + a_{n-1} \\cdot 2^{n-1} + \\dots + a_1 \\cdot 2^1 + a_0 \\cdot 2^0 + a_{-1} \\cdot 2^{-1} + a_{-2} \\cdot 2^{-2} + \\dots$, for some $n \\ge 0$, where each $a_i \\in \\{0, 1\\}$. In the above-described expansion of $21.1875$, the smallest positive integer $k$ such that $a_{-k} \\neq 0$ is: (A) $3$ (B) $2$ (C) $1$ (D) $4$.',
+    hint:
+      'Ignore the integer part $21$ and convert $0.1875$ into a reduced fraction $p/q$. Compare that fraction against powers of $2^{-1}$ (and check that any dual binary tail agrees up to the first nonzero bit).',
     keyIdea:
       'The integer part $21$ affects only $a_0, \\dots, a_n$, so focus directly on the fractional part $0.1875 = 3/16$. Rewriting $3/16 = 2^{-3} + 2^{-4}$ gives the terminating binary tail immediately, and because $3/16$ is dyadic we also check that its dual non-terminating expansion agrees on the first three fractional bits.',
     steps: [
@@ -563,6 +581,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 127,
     statement:
       'A number is called a palindrome if it reads the same backward or forward. For example, $112211$ is a palindrome. How many $6$-digit palindromes are divisible by $495$? (A) $10$ (B) $11$ (C) $30$ (D) $45$.',
+    hint:
+      'Factor $495 = 5 \\cdot 9 \\cdot 11$ and check which condition holds automatically for every $6$-digit palindrome $\\overline{abccba}$. Use divisibility by $5$ to fix $a$, then count pairs $(b, c)$ satisfying the $9$-test.',
     keyIdea:
       'Factor the composite divisor $495 = 5 \\cdot 9 \\cdot 11$ into pairwise coprime tests. Every $6$-digit palindrome $\\overline{abccba}$ has alternating digit sum $0$ and is already divisible by $11$ (Problem L1.2(b)); divisibility by $5$ together with $a \\neq 0$ fixes $a = 5$, leaving only a modulo-$9$ count on pairs $(b, c)$.',
     steps: [
@@ -622,6 +642,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 128,
     statement:
       'Let $p(n)$ be the number of digits of $8^n$ in base $6$, and $q(n)$ be the number of digits of $6^n$ in base $4$. Find $\\lim_{n \\to \\infty} \\frac{p(n) q(n)}{n^2}$. (A) $1$ (B) $\\frac{3}{4}$ (C) $\\frac{3}{2}$ (D) $2$.',
+    hint:
+      'Factor the limit into $(p(n)/n) \\cdot (q(n)/n)$ and evaluate each factor separately using Theorem 3.3(b). Combine the two logarithms via the change-of-base identity.',
     keyIdea:
       'Both $p(n) = D_6(8^n)$ and $q(n) = D_4(6^n)$ grow linearly in $n$, so rewrite $\\frac{p(n) q(n)}{n^2}$ as the product $\\frac{p(n)}{n} \\cdot \\frac{q(n)}{n}$. Theorem 3.3(b) evaluates the two limits to $\\log_6 8$ and $\\log_4 6$, whose product simplifies directly by change of base.',
     steps: [
@@ -676,6 +698,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 128,
     statement:
       'Using only the digits $2, 3$ and $9$, how many six digit numbers can be formed which are divisible by $6$? (A) $41$ (B) $80$ (C) $81$ (D) $161$.',
+    hint:
+      'Use $6 = 2 \\cdot 3$: only one digit in $\\{2, 3, 9\\}$ can sit in the units place. Notice that $3$ and $9$ are both $0 \\pmod{3}$, so group valid strings by how many of the first five digits equal $2$.',
     keyIdea:
       'Split $6 = 2 \\cdot 3$. Since $2$ is the only even digit available in $\\{2, 3, 9\\}$, divisibility by $2$ forces $d_0 = 2$; then because $3 \\equiv 9 \\equiv 0 \\pmod 3$, the digit sum modulo $3$ depends solely on how many of the first five digits equal $2$.',
     steps: [
@@ -734,6 +758,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 3.5 · Power-of-2 Josephus Invariance on 2^3 = 8 Elements',
     statement:
       '$1, 2, \\dots, 128$ are arranged clockwise in a circle. First delete $2$, skip $3$, delete $4$, and keep skipping one available number and deleting the next until one remains. What is the last number left? (A) $1$ (B) $63$ (C) $127$ (D) None of the above.',
+    hint:
+      'Test $N = 2, 4, 8$ by hand to guess the survivor and see what happens after one full sweep around a circle of size $2^m$: which element is deleted last, and which element starts the next round?',
     keyIdea:
       'Observe that $128 = 2^7$, and trace small powers of $2$ ($2, 4, 8$) to see that $1$ survives in each case. Because $2^m$ is even, one full pass deletes the last element right before the starting label $x_0$, leaving $2^{m-1}$ elements under the same rule and with the same starting label $x_0$.',
     steps: [
@@ -800,6 +826,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 130,
     statement:
       'Which of the following is the sum of an infinite geometric sequence whose terms come from $\\left\\{1, \\frac{1}{2}, \\frac{1}{4}, \\dots, \\frac{1}{2^n}, \\dots\\right\\}$? (A) $\\frac{1}{5}$ (B) $\\frac{1}{7}$ (C) $\\frac{1}{9}$ (D) $\\frac{1}{11}$.',
+    hint:
+      'Write the first term as $2^{-k}$ and common ratio as $2^{-m}$ ($m \\ge 1$), sum the infinite geometric series, and set it equal to $1/q$ for odd $q$. Compare powers of $2$ on both sides to see what form $q$ must take.',
     keyIdea:
       'Since every term of the geometric sequence belongs to $\\{2^{-n} : n \\ge 0\\}$, both the first term $a = 2^{-k}$ and the ratio $r = 2^{-m}$ with $m \\ge 1$ are powers of $2^{-1}$.\n\nWriting the sum as $2^{m-k}/(2^m - 1)$ and comparing $2$-adic valuations against $1/q$ for odd $q$ shows that the achievable odd denominators are precisely $q = 2^m - 1$.',
     steps: [
@@ -859,6 +887,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 3.2 · Place-Value Block Factorization xyxyxy = 10101 · xy',
     statement:
       'A positive integer $N$ has its first, third and fifth digits equal and its second, fourth and sixth digits equal. In other words, when written in the usual decimal system it has the form $\\overline{xyxyxy}$, where $x$ and $y$ are the digits. Show that $N$ cannot be a perfect power, i.e., $N$ cannot equal $a^b$, where $a$ and $b$ are positive integers with $b > 1$.',
+    hint:
+      'Pull out the repeating block $\\overline{xy}$ to write $N = \\overline{xy} \\cdot 10101$, then prime-factor $10101$. Ask what $N = a^b$ ($b \\ge 2$) forces about every prime dividing $10101$ to the first power.',
     keyIdea:
       'Whenever an integer is formed by repeating a digit block, factor out the block first: $\\overline{xyxyxy} = \\overline{xy} \\cdot 10101$ (Figure 3.2).\n\nSince $10101 = 3 \\cdot 7 \\cdot 13 \\cdot 37$ is square-free, writing $N = a^b$ with $b \\ge 2$ forces every prime divisor of $10101$ to divide $\\overline{xy}$ as well, giving $10101 \\mid \\overline{xy}$ despite $\\overline{xy} \\le 99$.',
     steps: [
@@ -926,6 +956,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 132,
     statement:
       'Determine all positive integers $n$ such that $n$ has a positive multiple whose decimal digits are all nonzero.',
+    hint:
+      'Rule out multiples of $10$ first, then factor $n = p^k m$ with $p \\in \\{2, 5\\}$ and $\\gcd(m, 10) = 1$. Build a zero-free multiple of $p^k$ on the right as in WE 3.20, then repeat a padded block $m$ times to gain divisibility by $m$.',
     keyIdea:
       'Clearly $10 \\nmid n$ is necessary because every multiple of $10$ ends in $0$. For sufficiency, split $n$ into coprime parts $n = p^k m$ with $p \\in \\{2, 5\\}$ and $\\gcd(m, 10) = 1$.\n\nHandle $p^k$ locally on the last $k$ digits by prefix induction (Worked Example 3.20), then pad on the left to a multiple of $\\operatorname{ord}_m(10)$ and concatenate $m$ copies so the result is divisible by $m$.',
     steps: [
@@ -996,6 +1028,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 133,
     statement:
       'Let $S(x)$ denote the sum of the decimal digits of a positive integer $x$. (a) Prove that $\\frac{S(x)}{S(2x)} \\le 5$ for all $x \\in \\mathbb{Z}_{>0}$. Can this bound be improved? (b) Prove that $\\frac{S(x)}{S(3x)}$ is unbounded above.',
+    hint:
+      'For (a), link $2x$ back to $x$ through $10x = 5(2x)$ and use subadditivity of digit sums (Theorem 3.9). For (b), search for a family of integers $x_m$ whose digit sum grows with $m$ while $3x_m$ collapses through carries.',
     keyIdea:
       'Ask what distinguishes multiplying by $2$ from multiplying by $3$ in base $10$. Because $2 \\mid 10$, we can pass from $2x$ back to $x$ via $10x = 5 \\cdot (2x)$ without altering the digit sum, so subadditivity gives $S(x) = S(5 \\cdot 2x) \\le 5 S(2x)$.\n\nBy contrast, $\\gcd(3, 10) = 1$ allows a long carry chain in $3x_m = 10^m + 2$ to collapse $S(x_m) = 3m + 1$ down to $3$.',
     steps: [
@@ -1051,6 +1085,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 133,
     statement:
       'Prove that the repunit sequence $1, 11, 111, \\dots$ contains an infinite subsequence of pairwise relatively prime numbers.',
+    hint:
+      'Recall Lemma 3.11(b): $\\gcd(R_m, R_n) = R_{\\gcd(m, n)}$. Which infinite set of positive integers has every pair coprime so that $\\gcd(m, n) = 1$ forces $\\gcd(R_m, R_n) = R_1 = 1$?',
     keyIdea:
       'Whenever a problem asks for pairwise coprime terms in a sequence with a known GCD formula, check how the GCD depends on the indices.\n\nHere Lemma 3.11(b) gives $\\gcd(R_m, R_n) = R_{\\gcd(m, n)}$ with $R_1 = 1$. Choosing pairwise coprime indices, most directly the primes $p_1 < p_2 < \\dots$ from Theorem 2.9, resolves the problem at once.',
     steps: [
@@ -1087,7 +1123,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever a sequence obeys $\\gcd(a_m, a_n) = a_{\\gcd(m, n)}$ with $a_1 = 1$ (repunits, Mersenne numbers, or Fibonacci numbers), indexing by primes $p_1 < p_2 < \\dots$ produces an infinite pairwise coprime subsequence (compare with the prime-free Sylvester recurrence in Chapter 1 L3.2).',
     pitfall:
-      'Do not claim that prime-indexed repunits $R_{p_k}$ are prime numbers (for instance, $R_3 = 111 = 3 \\cdot 37$ and $R_5 = 11111 = 41 \\cdot 271$ are composite); the proof needs only $\\gcd(p_i, p_j) = 1$, which makes $R_{p_i}$ and $R_{p_j}$ coprime even when both are composite.',
+      'Claiming that prime-indexed repunits $R_{p_k}$ are prime numbers is false ($R_3 = 111 = 3 \\cdot 37$ and $R_5 = 11111 = 41 \\cdot 271$ are both composite). The argument needs only $\\gcd(p_i, p_j) = 1$, which makes $R_{p_i}$ and $R_{p_j}$ coprime regardless of compositeness.',
     relations: [
       { kind: 'requires', target: '2/thm-2.9' },
       { kind: 'requires', target: '3/lem-3.11' },
@@ -1107,6 +1143,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 3.6 · Minimal 38-Integer Gap [999981, 1000018] Avoiding 11 | S(n)',
     statement:
       '(a) Prove that among any $39$ consecutive positive integers, at least one has decimal digit sum divisible by $11$. (b) Find the smallest block of $38$ consecutive positive integers none of which has digit sum divisible by $11$.',
+    hint:
+      'Look at any full decade $[10A, 10A + 9]$: its digit sums cover $10$ consecutive integers, so when can it dodge every multiple of $11$? Track how $S(A + 1) - S(A)$ depends on trailing nines of $A$ across three consecutive decades.',
     keyIdea:
       'Inside any full decade $D_A = [10A, 10A + 9]$, the digit sums are $10$ consecutive integers $S(A), \\dots, S(A) + 9$, so $D_A$ avoids multiples of $11$ if and only if $S(A) \\equiv 1 \\pmod{11}$.\n\nAny $39$ consecutive integers contain three consecutive decades $D_A, D_{A+1}, D_{A+2}$. Via $S(A + 1) = S(A) - 9t + 1$, forcing $S(A + 1) \\equiv S(A) \\pmod{11}$ requires $A$ to end in $t \\ge 5$ nines, so $A + 1$ ends in $0$ and breaks $S(A + 2) \\equiv 1 \\pmod{11}$.',
     steps: [
@@ -1176,6 +1214,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     page: 135,
     statement:
       'Find the smallest number of weighings on a balance scale needed to identify the individual weights of $27$ objects known to weigh $1, 3, 3^2, \\dots, 3^{26}$ in some order, where each weighing reports the exact signed difference (weight in left pan minus weight in right pan).',
+    hint:
+      'Assign each object $+1$ (left pan), $0$ (aside), or $-1$ (right pan) so each scale reading is a sum $\\sum \\varepsilon_i 3^i$. Ask how many unique objects one reading distinguishes, and apply Pigeonhole to prove $2$ weighings cannot suffice.',
     keyIdea:
       'Because the weights are $1, 3, \\dots, 3^{26}$ and each object goes in the left pan with coefficient $+1$, aside with $0$, or in the right pan with $-1$, every scale reading is a balanced ternary sum $W = \\sum_{i=0}^{26} \\varepsilon_i 3^i$.\n\nUniqueness of base-$3$ representation means a single reading recovers the pan placement of every weight $3^i$ at once, reducing the problem to giving the $27 = 3^3$ objects distinct length-$3$ ternary codewords.',
     steps: [
@@ -1242,6 +1282,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 3.7 · Why Base-p Digits {0, ..., p-2} Form the Exact Greedy AP-Free Sequence',
     statement:
       'Let $p$ be an odd prime. Define $(a_n)_{n \\ge 0}$ by $a_0 = 0, a_1 = 1, \\dots, a_{p-2} = p - 2$, and for $n \\ge p - 1$, let $a_n$ be the least positive integer greater than $a_{n-1}$ that does not form a non-constant $p$-term arithmetic progression with any $p - 1$ preceding terms. Prove that for all $n \\ge 0$, $a_n$ is obtained by writing $n$ in base $p - 1$ and reading the resulting digit string in base $p$.',
+    hint:
+      'Describe the candidate set $S$ by which base-$p$ digit is missing, and verify by strong induction two facts: no $p$-term AP can stay inside $S$ (look at the lowest nonzero base-$p$ column of $d$), and every $y \\notin S$ finishes a $p$-term AP.',
     keyIdea:
       'Reading base-$(p - 1)$ strings in base $p$ produces precisely the set $S$ of nonnegative integers whose base-$p$ expansion omits digit $p - 1$, just as in Worked Example 3.21.\n\nTo show the greedy sequence coincides with $S$ by strong induction, verify two complementary claims: $S$ contains no non-constant $p$-term AP, and every $y \\notin S$ completes a $p$-term AP with $p - 1$ smaller elements of $S$.',
     steps: [

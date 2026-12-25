@@ -18,6 +18,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     isPyq: true,
     page: 197,
     statement: 'Find the remainder given by $3^{89} \\times 7^{86}$ when divided by $17$.',
+    hint:
+      'Apply Fermat’s Little Theorem modulo $17$ to reduce both exponents modulo $16$ first. Then evaluate the small leftover powers of $3$ and $7$ modulo $17$ using signed residues near $0$.',
     keyIdea:
       'Because $17$ is prime and divides neither $3$ nor $7$, Fermat’s Little Theorem immediately reduces both exponents $89$ and $86$ modulo $16$; from there, working with small signed residues keeps the arithmetic manageable by hand.',
     steps: [
@@ -75,6 +77,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     page: 198,
     statement:
       'Let $\\varphi(n)$ denote the number of positive integers less than $n$ that are relatively prime to $n$. In other words, $\\varphi(n)$ counts all $m$ such that $\\gcd(m, n) = 1$. The number $n = 110179$ is a product of two primes $p$ and $q$. We also know that $\\varphi(n) = 109480$. Find the values of $p$ and $q$.',
+    hint:
+      'Rule out $p = q$ first (check whether $n$ is a square), then expand $\\varphi(pq) = (p - 1)(q - 1) = pq - (p + q) + 1$. Use $n - \\varphi(n) + 1$ to find $p + q$ and solve the resulting quadratic for $p$ and $q$.',
     keyIdea:
       'When given both $n = pq$ and $\\varphi(n)$, the standard entry point is the identity $\\varphi(pq) = (p - 1)(q - 1) = pq - (p + q) + 1$ (after checking $p \\ne q$): subtracting $\\varphi(n)$ from $n$ immediately yields $p + q$, reducing the problem to a quadratic.',
     steps: [
@@ -131,6 +135,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     page: 199,
     statement:
       'The number of consecutive zeroes adjacent to the digit in the unit’s place of $401^{50}$ is: (A) $3$   (B) $4$   (C) $49$   (D) $50$.',
+    hint:
+      'Write $401 = 1 + 400$ and expand $(1 + 400)^{50}$ using the Binomial Theorem. Check the highest power of $10$ dividing each term $k \\ge 2$ (remembering factors of $5$ inside $\\binom{50}{2}$) to isolate the trailing digits.',
     keyIdea:
       'Asking for consecutive zeroes just before the units digit of $401^{50}$ is a congruence question modulo powers of $10$, and the base $401 = 1 + 400$ sits right next to $1$, so expanding $(1 + 400)^{50}$ by the Binomial Theorem truncates after two terms.',
     steps: [
@@ -183,6 +189,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     page: 199,
     statement:
       'Let $1, \\omega, \\omega^2$ be the cube roots of unity. Then the product $(1 - \\omega + \\omega^2)(1 - \\omega^2 + \\omega^{2^2})(1 - \\omega^{2^2} + \\omega^{2^3})\\cdots(1 - \\omega^{2^9} + \\omega^{2^{10}})$ equals: (A) $2^{10}$   (B) $3^{10}$   (C) $2^{10}\\omega$   (D) $3^{10}\\omega^2$.',
+    hint:
+      'Because $\\omega^3 = 1$, reduce each exponent $2^k$ modulo $3$ first to see that the factors alternate between two simple forms. Use $1 + \\omega + \\omega^2 = 0$ to collapse every trinomial into a single monomial.',
     keyIdea:
       'Since $\\omega^3 = 1$, every exponent $2^k$ only matters modulo $3$, where $2^k \\equiv (-1)^k \\pmod{3}$ alternates between $1$ and $2$. Using $1 + \\omega + \\omega^2 = 0$ then reduces every trinomial factor to a single monomial.',
     steps: [
@@ -238,6 +246,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     page: 200,
     statement:
       'The last digit of $(2004)^5$ is: (A) $4$   (B) $8$   (C) $6$   (D) $2$.',
+    hint:
+      'Reduce the base $2004$ modulo $10$ first, then inspect $a^5$ modulo $2$ and modulo $5$ using Fermat’s Little Theorem (or compute the tiny cycle of powers of $4$ modulo $10$) without assuming $\\gcd(4, 10) = 1$.',
     keyIdea:
       'Finding the units digit means working modulo $10 = 2 \\cdot 5$. Reducing the base modulo $10$ first and checking the fifth power modulo $2$ and modulo $5$ via Fermat’s Little Theorem gives the answer without computing $4^5$.',
     steps: [
@@ -267,7 +277,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Since $a^5 \\equiv a \\pmod{2}$ and $a^5 \\equiv a \\pmod{5}$ for every integer $a$, CRT gives $a^5 \\equiv a \\pmod{10}$, so raising an integer to the fifth power always preserves its units digit.',
     pitfall:
-      'Do not invoke Euler’s Theorem to claim $4^4 \\equiv 1 \\pmod{10}$. Because $\\gcd(4, 10) = 2 > 1$, Euler’s Theorem fails modulo $10$, and in fact $4^4 = 256 \\equiv 6 \\not\\equiv 1 \\pmod{10}$.\n\nThat invalid step happens to hide itself at exponent $5$, since $6 \\cdot 4 \\equiv 4 \\pmod{10}$, yet it predicts the wrong last digit $1$ instead of $6$ for $2004^4$.',
+      'Invoking Euler’s Theorem to claim $4^4 \\equiv 1 \\pmod{10}$ is invalid because $\\gcd(4, 10) = 2 > 1$: directly $4^4 = 256 \\equiv 6 \\not\\equiv 1 \\pmod{10}$.\n\nThat error happens to hide at exponent $5$ since $6 \\cdot 4 \\equiv 4 \\pmod{10}$, yet it predicts the wrong last digit $1$ instead of $6$ for $2004^4$.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
       { kind: 'requires', target: '5/thm-5.1' },
@@ -286,6 +296,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     page: 200,
     statement:
       'The digit in the unit’s place of the number $1! + 2! + 3! + \\cdots + 99!$ is: (A) $3$   (B) $0$   (C) $1$   (D) $7$.',
+    hint:
+      'Check the smallest $k$ for which $10$ divides $k!$. Once all terms from $k!$ onward end in $0$, only a tiny finite prefix contributes to the units digit.',
     keyIdea:
       'Whenever a problem asks for a long factorial sum modulo a small number $m$, check when $m$ first divides $k!$: here $10 \\mid k!$ for every $k \\ge 5$, so only the first four terms survive modulo $10$.',
     steps: [
@@ -335,6 +347,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     page: 201,
     statement:
       'The last digit of $9! + 3^{9966}$ is: (A) $3$   (B) $9$   (C) $7$   (D) $1$.',
+    hint:
+      'Handle $9!$ and $3^{9966}$ separately modulo $10$: check whether $10 \\mid 9!$, and since $\\gcd(3, 10) = 1$, reduce the exponent $9966$ modulo $\\varphi(10) = 4$ using the last two digits of $9966$.',
     keyIdea:
       'To find the units digit of $9! + 3^{9966}$, handle the two pieces separately modulo $10$: $9!$ is divisible by $10$, and $\\gcd(3, 10) = 1$ lets Euler’s Theorem reduce the exponent $9966$ modulo $\\varphi(10) = 4$.',
     steps: [
@@ -367,7 +381,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Since $10 \\mid n!$ for $n \\ge 5$, factorials $\\ge 5!$ contribute zero to the units digit, leaving a pure Euler mod-$4$ exponent reduction on $3^{9966}$.',
     pitfall:
-      'Do not reduce an exponent modulo $10$ instead of $\\varphi(10) = 4$. That fails whenever the tens digit is odd, as in $3^{10} \\equiv 3^2 = 9 \\not\\equiv 3^0 \\pmod{10}$.\n\nLikewise, use the last two digits $66$ of $9966$ to find its remainder modulo $4$, not just the units digit $6$, because $16 \\equiv 0 \\pmod{4}$ whereas $6 \\equiv 2 \\pmod{4}$.',
+      'Reducing an exponent modulo $10$ instead of $\\varphi(10) = 4$ breaks whenever the tens digit is odd, as in $3^{10} \\equiv 3^2 = 9 \\not\\equiv 3^0 \\pmod{10}$.\n\nUse the last two digits $66$ of $9966$ to find its remainder modulo $4$, not merely the units digit $6$, because $16 \\equiv 0 \\pmod{4}$ whereas $6 \\equiv 2 \\pmod{4}$.',
     relations: [
       { kind: 'requires', target: '5/thm-5.10' },
     ],
@@ -384,6 +398,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     page: 201,
     statement:
       'Let $p$ be a prime and let $a, b \\in \\mathbb{Z}$. Prove that if $a^p \\equiv b^p \\pmod{p}$, then $a^p \\equiv b^p \\pmod{p^2}$.',
+    hint:
+      'Start by reducing $a^p \\equiv b^p \\pmod{p}$ via Theorem 5.1 to deduce $a \\equiv b \\pmod{p}$. Set $a = b + kp$ and expand $(b + kp)^p$ by the Binomial Theorem modulo $p^2$.',
     keyIdea:
       'To upgrade a congruence from modulo $p$ to modulo $p^2$, first strip the exponent $p$ modulo $p$ via Fermat’s Little Theorem to get $a \\equiv b \\pmod{p}$. Writing $a = b + kp$ and expanding $(b + kp)^p$ then produces the extra factor of $p$ automatically.',
     steps: [
@@ -434,6 +450,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     page: 202,
     statement:
       'Prove that every prime divisor $p$ of the Fermat number $F_n = 2^{2^n} + 1$ ($n \\ge 1$) satisfies $p \\equiv 1 \\pmod{2^{n+1}}$.',
+    hint:
+      'Rewrite $p \\mid (2^{2^n} + 1)$ as $2^{2^n} \\equiv -1 \\pmod{p}$ and square both sides to get $2^{2^{n+1}} \\equiv 1 \\pmod{p}$. Compare $2^{n+1}$ against $p - 1$ using $d = \\gcd(2^{n+1}, p - 1)$ and rule out $d \\mid 2^n$.',
     keyIdea:
       'Seeing $p \\mid (2^{2^n} + 1)$ gives $2^{2^n} \\equiv -1 \\pmod{p}$, which squaring turns into $2^{2^{n+1}} \\equiv 1 \\pmod{p}$. Comparing this exponent $2^{n+1}$ against Fermat’s exponent $p - 1$ via $d = \\gcd(2^{n+1}, p - 1)$ forces $2^{n+1} \\mid (p - 1)$.',
     steps: [
@@ -489,6 +507,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     page: 202,
     statement:
       'Let $p$ be a prime and $n \\ge 2$ an integer. Prove that $p \\mid \\binom{n}{k}$ for all $1 \\le k \\le n - 1$ if and only if $n = p^r$ for some integer $r \\ge 1$.',
+    hint:
+      'Translate the condition on $\\binom{n}{k} \\pmod{p}$ into base-$p$ digits via Theorem 5.13. If $n$ is not a pure power of $p$, pick $k = p^r$ to be the largest power of $p$ strictly below $n$ and evaluate $\\binom{n}{p^r} \\pmod{p}$.',
     keyIdea:
       'A condition on $\\binom{n}{k} \\bmod p$ across all $1 \\le k \\le n - 1$ points directly to Lucas’s Theorem (Theorem 5.13). In base $p$, a prime power $p^r$ has a single nonzero digit, whereas any other $n > 1$ lets us test $k = p^r$ (the largest power of $p$ strictly below $n$) to read off the leading base-$p$ digit of $n$.',
     steps: [
@@ -537,6 +557,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     page: 203,
     statement:
       'Define the sequence $(a_n)_{n \\ge 1}$ recursively by $a_1 = 2$ and $a_{n+1} = 2^{a_n}$ for $n \\ge 1$. Prove that for every positive integer $m$, the sequence $(a_n \\bmod m)_{n \\ge 1}$ is eventually constant.',
+    hint:
+      'Try strong induction on $m$ using Euler’s Theorem to pass from $m$ down to $\\varphi(m) < m$. To handle even $m$ where $\\gcd(2, m) > 1$, split $m = 2^e u$ ($u$ odd) by CRT and track both components.',
     keyIdea:
       'Because the modulus drops from $m$ to $\\varphi(m) < m$ each time Euler’s Theorem reduces a power tower, strong induction on $m$ is the natural framework.\n\nThe only obstacle is $\\gcd(2, m) > 1$. Splitting $m = 2^e u$ with $u$ odd via CRT clears it: the $2$-part vanishes once $a_n \\ge e$, while the odd part drops to $\\varphi(u) < m$.',
     steps: [
@@ -585,6 +607,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     page: 203,
     statement:
       'Let $n \\ge 1$ and $m \\ge 1$ be positive integers such that $\\gcd(m, \\varphi(n)) = 1$. (a) Prove that for every integer $a$ with $\\gcd(a, n) = 1$, the congruence $x^m \\equiv a \\pmod{n}$ has a unique solution modulo $n$. (b) Suppose in addition that $n$ is square-free. Prove that $x^m \\equiv a \\pmod{n}$ has a unique solution modulo $n$ for every integer $a \\in \\mathbb{Z}$ (even if $\\gcd(a, n) > 1$).',
+    hint:
+      'Since $\\gcd(m, \\varphi(n)) = 1$, find $d > 0$ with $md \\equiv 1 \\pmod{\\varphi(n)}$ and test $x \\equiv a^d \\pmod{n}$. For part (b), verify $y^{md} \\equiv y \\pmod{p}$ for every prime $p \\mid n$ (including $p \\mid y$) and combine via CRT.',
     keyIdea:
       'Because $\\gcd(m, \\varphi(n)) = 1$, Bézout’s identity supplies a positive integer $d$ with $md \\equiv 1 \\pmod{\\varphi(n)}$, making $x \\mapsto x^d$ the natural inverse of $x \\mapsto x^m$. When $n$ is square-free, checking $y^{md} \\equiv y \\pmod{p}$ at each prime $p \\mid n$ extends the identity even to non-units.',
     steps: [
@@ -641,6 +665,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     page: 204,
     statement:
       'Determine all positive integers relatively prime to every term of the infinite sequence $a_n = 2^n + 3^n + 6^n - 1$ ($n \\ge 1$).',
+    hint:
+      'Compute $a_1$ and $a_2$ to catch $p = 2$ and $p = 3$ right away. Notice $\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = 1$, and ask which exponent $n$ turns $6 a_n$ into a combination of $(p - 1)$-th powers modulo any prime $p \\ge 5$.',
     keyIdea:
       'Computing the first two terms $a_1 = 10$ and $a_2 = 48$ suggests that every prime divides some term, leaving $1$ as the only answer.\n\nSpotting $\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = 1$ points directly to $n = p - 2$ for primes $p \\ge 5$, since multiplying by $6$ turns $2^{p-2}, 3^{p-2},$ and $6^{p-2}$ into $(p - 1)$-th powers.',
     steps: [
@@ -673,7 +699,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'The identity $\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = 1$ is the key structural observation: multiplying $a_{p-2}$ by $6$ yields $3 \\cdot 2^{p-1} + 2 \\cdot 3^{p-1} + 6^{p-1} - 6 \\equiv 0 \\pmod{p}$ for every prime $p \\ge 5$.',
     pitfall:
-      'Do not apply the $n = p - 2$ argument to $p = 2$ or $p = 3$. At $p = 2$, the index $p - 2 = 0$ lies outside $n \\ge 1$; at $p = 3$, $\\gcd(6, 3) = 3 > 1$ blocks cancelling $6$, and indeed $3 \\nmid a_1 = 10$.\n\nHandling $p = 2$ and $p = 3$ separately via $a_1 = 10$ and $a_2 = 48$ is essential, as is explicitly confirming that $k = 1$ works.',
+      'Applying the $n = p - 2$ argument to $p = 2$ or $p = 3$ fails at both small primes: $p = 2$ pushes $p - 2 = 0$ outside $n \\ge 1$, while $p = 3$ gives $\\gcd(6, 3) = 3 > 1$ (blocking cancellation of $6$, and indeed $3 \\nmid a_1 = 10$).\n\nHandle $p = 2$ and $p = 3$ explicitly via $a_1 = 10$ and $a_2 = 48$, and confirm that $k = 1$ works.',
     relations: [
       { kind: 'requires', target: '2/lem-2.6' },
       { kind: 'requires', target: '5/thm-5.1' },
@@ -690,6 +716,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     page: 205,
     statement:
       'Let $p \\ge 5$ be a prime and let $a \\ge b \\ge 0$ be integers. Prove that $\\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p^3}$.',
+    hint:
+      'Write $(1 + X)^p = (1 + X^p) + p\\,f(X)$ in $\\mathbb{Z}[X]$ and raise both sides to the $a$-th power modulo $p^3$. Track the coefficient of $X^{bp}$ in the linear and quadratic error terms using Theorem 5.12 (Wolstenholme).',
     keyIdea:
       'Recalling how Lucas’s Theorem proves $\\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p}$ by comparing $[X^{bp}]$ in $(1 + X)^{ap} \\equiv (1 + X^p)^a \\pmod{p}$, we lift the same polynomial identity modulo $p^3$ by writing $(1 + X)^p = (1 + X^p) + p\\,f(X)$ and tracking the $p$ and $p^2$ error terms.',
     steps: [
@@ -753,6 +781,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     page: 206,
     statement:
       'Prove that for every odd prime $p$, $\\sum_{k=1}^{p-1} k^{p-1} \\equiv p + (p - 1)! \\pmod{p^2}$.',
+    hint:
+      'Define the Fermat quotients $q_p(k)$ via $k^{p-1} = 1 + p\\,q_p(k)$ and the Wilson quotient $w_p$ via $(p - 1)! = -1 + p\\,w_p$. Evaluate $\\bigl((p - 1)!\\bigr)^{p-1} \\pmod{p^2}$ in two different ways to equate $\\sum q_p(k)$ with $w_p$.',
     keyIdea:
       'Modulo $p$, the congruence reduces to $(p - 1) \\equiv 0 + (-1) \\pmod{p}$, which already holds by Fermat and Wilson.\n\nTo capture the next digit modulo $p^2$, introduce the Fermat quotients $k^{p-1} = 1 + p\\,q_p(k)$ and Wilson quotient $(p - 1)! = -1 + p\\,w_p$, then connect their sum and product by evaluating $((p - 1)!)^{p-1} \\bmod p^2$ in two ways.',
     steps: [

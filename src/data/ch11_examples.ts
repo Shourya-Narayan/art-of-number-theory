@@ -18,6 +18,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 414,
     statement:
       'Find all pairs of integers $(x, y) \\in \\mathbb{Z}^2$ such that $3xy - 5x - 7y = 19$, and count how many solutions exist.',
+    hint:
+      'Multiply the entire equation by the $xy$-coefficient $3$ so that $9xy = (3x)(3y)$ factors cleanly in $\\mathbb{Z}$ as $(3x - 7)(3y - 5) = K$. Test all signed divisors of $K$ and keep those yielding integer $x$ and $y$.',
     keyIdea:
       'A bilinear equation $axy + bx + cy = d$ with leading coefficient $a \\neq 1$ cannot be factored directly into $(x + \\cdot)(y + \\cdot)$ over $\\mathbb{Z}$ because of fractions. Scaling both sides by $a = 3$ absorbs the denominators into $(3x - 7)(3y - 5) = 92$, leaving a finite divisor check modulo $3$.',
     steps: [
@@ -75,6 +77,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 415,
     statement:
       'Find all pairs $(x, y)$ of **nonnegative** integers such that $x^2 + 3y$ and $y^2 + 3x$ are simultaneously perfect squares.',
+    hint:
+      'By symmetry assume $x \\ge y \\ge 0$, handle the boundary $y = 0$ first, and for $x \\ge y \\ge 1$ sandwich $x^2 + 3y$ between $x^2$ and $(x + 2)^2$. That leaves only two linear cases for $x^2 + 3y$ to substitute into $y^2 + 3x$.',
     keyIdea:
       'Two symmetric expressions of the form $x^2 + O(x)$ naturally suggest ordering $x \\ge y \\ge 0$ and trapping the larger square between consecutive squares. Checking the boundary $y = 0$ first isolates an infinite family, after which $x \\ge y \\ge 1$ sandwiches $x^2 + 3y$ tightly enough to force a linear relation.',
     steps: [
@@ -142,6 +146,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 416,
     statement:
       'Prove that the system of equations\n$$x^6 + x^3 + x^3 y + y = 147^{157}, \\qquad x^3 + x^3 y + y^2 + y + z^9 = 157^{147}$$\nhas no solutions in integers $x, y, z$.',
+    hint:
+      'Add the two equations together to combine the $x, y$ terms into a single square $(x^3 + y + 1)^2$ plus $z^9$. Then reduce modulo $p = 19$ (since $9 \\mid (19 - 1)$ compresses $z^9$ into $\\{-1, 0, 1\\}$) and check quadratic residues.',
     keyIdea:
       'Notice that the two left-hand sides contain $x^6$, $y^2$, and twice each of $x^3$, $x^3 y$, and $y$: adding them completes $(x^3 + y + 1)^2$ and leaves only $u^2 + z^9 = \\text{const}$. To eliminate a ninth power modulo a prime $p$, the natural choice is $p = 2 \\cdot 9 + 1 = 19$, where $z^9$ takes at most three values.',
     steps: [
@@ -211,6 +217,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 417,
     statement:
       'Find all Pythagorean triangles whose areas are equal to their perimeters.',
+    hint:
+      'Write $\\frac{1}{2}xy = x + y + z$, isolate $z = \\frac{1}{2}xy - x - y$, and substitute into $x^2 + y^2 = z^2$. Watch $x^2 + y^2$ cancel out and factor the remaining bilinear equation in $x$ and $y$ via SFFT.',
     keyIdea:
       'The problem asks for all integer right triangles, not only primitive ones, so any parametrization must keep a common scale factor $d$. Even simpler: isolating $z = \\frac{1}{2}xy - (x + y)$ and squaring makes $x^2 + y^2$ cancel identically from $x^2 + y^2 = z^2$, leaving a clean SFFT equation in $x$ and $y$.',
     steps: [
@@ -295,6 +303,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 417,
     statement:
       'Prove that the system of simultaneous equations\n$$x^2 + y^2 = z^2 \\qquad \\text{and} \\qquad x^2 - y^2 = w^2$$\nadmits **no** solution in positive integers $x, y, z, w$.',
+    hint:
+      'Assume a positive solution with minimal $x$ (so $\\gcd(x, y) = 1$), verify parity to see $z$ and $w$ are odd, then add and subtract $z^2 = x^2 + y^2$ and $w^2 = x^2 - y^2$ to form a new Pythagorean equation with hypotenuse $x$.',
     keyIdea:
       'Adding and subtracting $z^2 = x^2 + y^2$ and $w^2 = x^2 - y^2$ produces the new Pythagorean equation $\\bigl(\\frac{z+w}{2}\\bigr)^2 + \\bigl(\\frac{z-w}{2}\\bigr)^2 = x^2$ together with $\\frac{z+w}{2}\\cdot\\frac{z-w}{2} = 2(y/2)^2$.\n\nChoosing a positive solution with minimal $x$ lets us parametrize this derived primitive triple and descend to a strictly smaller positive solution with $p < x$.',
     steps: [
@@ -364,6 +374,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 419,
     statement:
       'Let $a, b \\in \\mathbb{Z}_{>0}$ be positive integers such that $ab$ divides $a^2 + b^2 + 1$. Prove that\n$$\\frac{a^2 + b^2 + 1}{ab} = 3.$$',
+    hint:
+      'Set $k = (a^2 + b^2 + 1)/(ab)$ and choose a positive solution $(x, y)$ with $x \\ge y$ minimizing $x + y$. View $t^2 - kyt + (y^2 + 1) = 0$ as a quadratic in $t$, check that its second root $x\' = (y^2 + 1)/x$ stays positive, and ask when $x\' \\ge x$ forces $x = y$.',
     keyIdea:
       'Rewriting the divisibility as $a^2 - (kb)a + (b^2 + 1) = 0$ exposes a symmetric quadratic in $a$ and $b$. Pick a positive solution $(x, y)$ with $x \\ge y$ minimizing $x + y$.\n\nReplacing $x$ by the second root $x\' = (y^2 + 1)/x$ keeps $x\'$ strictly positive, so the descent can never reach an axis and must terminate on the diagonal $x = y$.',
     steps: [
@@ -421,6 +433,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 419,
     statement:
       'Prove that there exist infinitely many triangular numbers $T_n = \\frac{n(n + 1)}{2}$ ($n \\in \\mathbb{Z}_{>0}$) that are perfect squares, and find the first four such triangular numbers.',
+    hint:
+      'Set $\\frac{n(n + 1)}{2} = m^2$, multiply by $8$, and add $1$ to complete the square in $n$: $(2n + 1)^2 - 8m^2 = 1$. Apply Theorem 11.14 to Pell’s equation $X^2 - 8Y^2 = 1$ and verify that every solution has $X$ odd.',
     keyIdea:
       'Asking for infinitely many integer solutions to a quadratic equation $n(n + 1) = 2m^2$ points directly to Pell’s equation. Multiplying by $4$ and adding $1$ completes the square in $n$, turning the equation into $(2n + 1)^2 - 8m^2 = 1$ so every positive Pell solution recovers an integer $n$.',
     steps: [
@@ -480,6 +494,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 420,
     statement:
       'Find the smallest example of $11$ consecutive positive integers the sum of whose squares is a perfect square, and prove that infinitely many such $11$-tuples exist.',
+    hint:
+      'Label the $11$ consecutive positive integers symmetrically as $n - 5, \\dots, n, \\dots, n + 5$ ($n \\ge 6$) so linear cross-terms cancel. Factor out $11$ to reach $n^2 - 11k^2 = -10$, find the least $n \\ge 6$, and multiply by powers of the Pell unit for $d = 11$.',
     keyIdea:
       'Centering an odd number of consecutive terms at their midpoint $n$ cancels all odd cross-terms and pulls out a factor of $11$, reducing the condition to $n^2 - 11k^2 = -10$.\n\nTesting residues modulo $11$ locates the minimal center $n \\ge 6$, and multiplying by powers of the fundamental unit $10 + 3\\sqrt{11}$ then generates infinitely many valid $11$-tuples.',
     steps: [

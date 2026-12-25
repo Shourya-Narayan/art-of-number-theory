@@ -4,7 +4,9 @@ import katex from 'katex';
 import { renderKatexHtml, splitMathSegments } from '../components/MathText';
 import {
   auditChapterVoice,
+  checkHintQuality,
   checkProseVoiceText,
+  computeContentWordJaccard,
   findProseExclamations,
 } from '../../scripts/proseVoiceCheck';
 import {
@@ -728,6 +730,7 @@ test('Strict KaTeX validation: zero raw unparsed $ and zero KaTeX parse errors a
 
   for (const item of ALL_PROOF_ITEMS) {
     validateMixedText(`${item.id}.statement`, item.statement);
+    if (item.hint) validateMixedText(`${item.id}.hint`, item.hint);
     validateMixedText(`${item.id}.keyIdea`, item.keyIdea);
     validateMixedText(`${item.id}.takeaway`, item.takeaway);
     if (item.whyItWorks) validateMixedText(`${item.id}.whyItWorks`, item.whyItWorks);
@@ -788,6 +791,7 @@ test('Prose hygiene & performance regression: zero em-dashes, zero AI-slop buzzw
     const fields: Array<[string, string | undefined]> = [
       ['title', item.title],
       ['statement', item.statement],
+      ['hint', item.hint],
       ['keyIdea', item.keyIdea],
       ['whyItWorks', item.whyItWorks],
       ['takeaway', item.takeaway],
@@ -953,6 +957,7 @@ test('Mathematical notation rigor: zero ill-defined symbols, composite valuation
     const base = `ch${item.chapter}/${item.id}`;
     checkText(`${base}.title`, item.title);
     checkText(`${base}.statement`, item.statement);
+    checkText(`${base}.hint`, item.hint);
     checkText(`${base}.keyIdea`, item.keyIdea);
     checkText(`${base}.whyItWorks`, item.whyItWorks);
     checkText(`${base}.takeaway`, item.takeaway);
@@ -1029,6 +1034,28 @@ test('Automated non-AI prose-voice linter: unit edge cases and zero violations a
   assert.ok(checkProseVoiceText('tmpl', 'Think of the modulus as a clock.').some((v) => v.rule.startsWith('ai-template')));
   assert.ok(checkProseVoiceText('bold', 'Notice **every** step works.').some((v) => v.rule === 'mid-sentence-bold'));
   assert.deepEqual(checkProseVoiceText('stmt', 'Let $n$ be **positive**.', { allowBold: true }), []);
+
+  // Pedagogical hint quality & overlap guards
+  assert.ok(checkHintQuality('h1', 'Too short').some((v) => v.rule === 'hint-too-short'));
+  assert.ok(
+    checkHintQuality('h2', 'Compute the discriminant modulo 8 to conclude Option (A) directly.').some(
+      (v) => v.rule.startsWith('hint-spoiler')
+    )
+  );
+  assert.ok(
+    computeContentWordJaccard(
+      'Gauss Lemma forces any monic factor of a monic integer polynomial to stay inside.',
+      'Gauss Lemma forces any monic factor of a monic integer polynomial to stay inside.'
+    ) === 1
+  );
+  assert.deepEqual(
+    checkHintQuality(
+      'h3',
+      'Compare the fixed coefficients of $X^2$ and $X$ via Vieta sums to bound the sum of squares of the integer roots.',
+      'Vieta fixes $e_1 = 0, e_2 = -1$, so $r_1^2 + r_2^2 + r_3^2 = 2$ forces $\\{-1, 0, 1\\}$ and $n = 0$.'
+    ),
+    []
+  );
 
   // Entire 12-chapter curriculum, bridges, learning aids, and Ch.12 tables must pass cleanly
   const violations = await auditChapterVoice();

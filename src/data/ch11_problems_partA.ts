@@ -22,6 +22,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 421,
     statement:
       '(a) Find all pairs of integers $(x, y)$ such that $x^2 + 6x - y^2 = 16$.\n(b) Find the number of ordered pairs of positive integers $(x, y)$ satisfying $\\frac{1}{x} + \\frac{1}{y} = \\frac{1}{6}$.',
+    hint:
+      'In (a), complete the square in $x$ to form $(x + 3)^2 - y^2 = 25$ and list factor pairs of $25$. In (b), clear denominators to rewrite the equation as $(x - 6)(y - 6) = 36$ and apply positivity $x, y > 0$.',
     keyIdea:
       'Both equations become finite divisor counts once rewritten as products. In (a), the even linear term $6x$ completes directly to $(x + 3)^2 - y^2 = 25$; in (b), clearing denominators turns a sum of reciprocals into the bilinear equation $(x - 6)(y - 6) = 36$, where positivity rules out negative factor pairs.',
     steps: [
@@ -87,6 +89,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 422,
     statement:
       '(a) Find all integers $n$ such that $n^2 + 5n + 13$ is a perfect square.\n(b) Prove that the equation $x^2 + y^2 - 8z = 6$ has no integer solutions $(x, y, z) \\in \\mathbb{Z}^3$.',
+    hint:
+      'In (a), multiply $n^2 + 5n + 13 = k^2$ by $4$ to complete the square without fractions and factor $(2k)^2 - (2n + 5)^2 = 27$. In (b), reduce the equation modulo $8$ and check all sums of two squares modulo $8$.',
     keyIdea:
       'In (a), the odd linear coefficient $5$ would introduce halves if we completed the square directly, so scaling by $4$ keeps everything integral and factors $(2k - 2n - 5)(2k + 2n + 5) = 27$. In (b), the term $-8z$ vanishes modulo $8$, inviting a direct quadratic-residue check mod $8$.',
     steps: [
@@ -146,6 +150,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 423,
     statement:
       '(a) Find all primitive Pythagorean triples $(x, y, z)$ with perimeter $x + y + z = 70$.\n(b) Use Fermat’s method of infinite descent to show that $x^3 + 2y^3 + 4z^3 = 0$ has no solution in integers other than $(0, 0, 0)$.',
+    hint:
+      'In (a), plug Euclid’s parametrization (Theorem 11.7) into $x + y + z = 70$ to factor $2s(s + t) = 70$ with $s < s + t < 2s$. In (b), pick a minimal nonzero solution and inspect $x, y,$ and $z$ modulo $2$ in cyclic order.',
     keyIdea:
       'In (a), substituting the primitive parametrization makes the perimeter factor cleanly as $2s(s + t) = 70$, with $s < s + t < 2s$ leaving almost no divisor pairs. In (b), the homogeneous coefficients $1, 2, 4$ cycle under halving, pointing directly to a three-step $2$-adic descent on a minimal nonzero solution.',
     steps: [
@@ -202,6 +208,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 423,
     statement:
       'Find the fundamental solution $(x_1, y_1)$ to Pell’s equation $x^2 - 7y^2 = 1$, write the linear recurrences for $(x_n, y_n)$, and compute the first three positive integer solutions $(x_1, y_1), (x_2, y_2), (x_3, y_3)$.',
+    hint:
+      'Check $y = 1, 2, 3, \\dots$ in $7y^2 + 1$ until you hit a square to locate $(x_1, y_1)$, then use $(x_n + y_n\\sqrt{7}) = (x_1 + y_1\\sqrt{7})^n$ and the trace recurrence $z_{n+1} = 2x_1 z_n - z_{n-1}$ from Theorem 11.14.',
     keyIdea:
       'For small nonsquare $d = 7$, testing $y = 1, 2, 3, \\dots$ in $7y^2 + 1 = x^2$ quickly locates the minimal seed $(x_1, y_1) = (8, 3)$. From there, Theorem 11.14 gives the trace recurrence $z_{n+1} = 2x_1 z_n - z_{n-1} = 16z_n - z_{n-1}$ directly.',
     steps: [
@@ -258,6 +266,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 423,
     statement:
       'Find all pairs of integers $(x, y) \\in \\mathbb{Z}^2$ satisfying $xy + 2x + 3y = 14$, and count how many of them have both $x > 0$ and $y > 0$.',
+    hint:
+      'Add $2 \\cdot 3 = 6$ to both sides to factor $xy + 2x + 3y + 6 = (x + 3)(y + 2) = 20$. Enumerate all positive and negative divisor pairs of $20$, then filter for $x > 0$ and $y > 0$.',
     keyIdea:
       'Whenever an equation has the monic bilinear form $xy + ax + by = c$, grouping $x(y + a) + b(y + a)$ tells you the exact missing constant is $ab$. Adding $2 \\cdot 3 = 6$ to both sides produces $(x + 3)(y + 2) = 20$, reducing the problem to the divisors of $20$.',
     whyItWorks:
@@ -322,6 +332,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 424,
     statement:
       'List in increasing order all positive integers $n \\le 40$ such that $n$ cannot be written in the form $a^2 - b^2$, where $a$ and $b$ are **positive** integers.',
+    hint:
+      'Recall Theorem 11.1: over $\\mathbb{Z}$, $n = a^2 - b^2$ fails precisely for $n \\equiv 2 \\pmod{4}$. Now impose $a > b \\ge 1$ and check which small integers lose their only representation because $b = 0$ is excluded.',
     keyIdea:
       'Over $\\mathbb{Z}$, a difference of squares misses only $n \\equiv 2 \\pmod{4}$. Because the problem demands positive integers $a, b \\ge 1$, we must also check the small values whose only integer representations use $b = 0$, namely $n = 1$ and $n = 4$.',
     steps: [
@@ -378,6 +390,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 425,
     statement:
       'For what values of $n \\in \\mathbb{N}$ is $n^6 + n^4 + 1$ a square of a natural number? (Note $P(-n) = P(n)$ if negative integers are also allowed.)',
+    hint:
+      'Test $n = 0, 1, 2$ directly first. For $n \\ge 3$, compare $n^6 + n^4 + 1$ against $(n^3 + \\lfloor n/2 \\rfloor)^2$ and $(n^3 + \\lfloor n/2 \\rfloor + 1)^2$ by splitting into even $n = 2k$ and odd $n = 2k + 1$.',
     keyIdea:
       'For an even-degree polynomial $n^6 + n^4 + 1$, the binomial expansion $\\sqrt{n^6 + n^4 + 1} = n^3 + n/2 - \\dots$ tells us the nearest squares immediately. Because $n/2$ is a half-integer for odd $n$, splitting $n \\ge 3$ by parity traps $P(n)$ strictly between consecutive integer squares.',
     steps: [
@@ -434,6 +448,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 425,
     statement:
       'Prove that there are infinitely many perfect squares that can be written as a sum of six consecutive natural numbers. Find the smallest such square.',
+    hint:
+      'Sum six consecutive natural numbers $n + (n + 1) + \\dots + (n + 5)$ to obtain $6n + 15 = k^2$. Note that $3 \\mid k$ and $k$ is odd, then write $k = 3(2t + 1)$ to express $n$ directly as a polynomial in $t$.',
     keyIdea:
       'Writing the six consecutive numbers as $n, n + 1, \\dots, n + 5$ gives a linear expression in $n$, namely $6n + 15 = 3(2n + 5) = k^2$. Because $n$ appears linearly, extracting $3 \\mid k$ and matching parity solves for $n$ directly as a quadratic in a free parameter $t$.',
     steps: [
@@ -491,6 +507,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 426,
     statement:
       'Find all pairs $(p, n)$ of positive integers where $p$ is a prime number and $p^3 - p = n^7 - n^3$.',
+    hint:
+      'Factor both sides completely into $p(p - 1)(p + 1) = n^3(n - 1)(n + 1)(n^2 + 1)$. Since $p$ is prime, $p$ must divide one factor on the right, capping $p \\le n^2 + 1$; compare $p^3 - p$ with $n^7 - n^3$ for $n \\ge 3$.',
     keyIdea:
       'Both sides factor completely: $p(p - 1)(p + 1) = n^3(n - 1)(n + 1)(n^2 + 1)$. Since $p$ is prime, Euclid’s Lemma forces $p$ to divide one of the four factors on the right, capping $p \\le n^2 + 1$ and creating an immediate degree mismatch ($p^3 \\lesssim n^6$ versus $n^7$).',
     steps: [
@@ -548,6 +566,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 427,
     statement:
       'Let $n \\ge 2$ and let $a_1 \\le a_2 \\le \\dots \\le a_n$ be positive integers such that $\\sum_{i=1}^n a_i = \\prod_{i=1}^n a_i$. Prove that $\\sum_{i=1}^n a_i \\le 2n$ and determine when equality holds.',
+    hint:
+      'Separate the entries $b_1, \\dots, b_k \\ge 2$ from the $n - k$ ones, and use $\\sum a_i = \\prod a_i$ to express $n - k = \\prod b_j - \\sum b_j$. Substitute into $2n - \\sum a_i$ and analyze $k = 2$ (via SFFT) and $k \\ge 3$ separately.',
     keyIdea:
       'In a sum-equals-product equation, entries equal to $1$ increase the sum without changing the product. Separating out the $k$ entries $b_j \\ge 2$ lets us eliminate $n$ through $n - k = \\prod b_j - \\sum b_j$.\n\nSubstituting this into $2n - S$ yields $\\prod b_j - 2\\sum b_j + 2k$, which factors cleanly via SFFT when $k = 2$ and remains strictly positive for every $k \\ge 3$.',
     steps: [
@@ -609,6 +629,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 427,
     statement:
       'Consider a right-angled triangle with integer-valued sides $a < b < c$ where $a, b, c$ are pairwise coprime. Let $d = c - b$. Suppose $d$ divides $a$.\n(a) Prove that $d \\le 2$.\n(b) Find all such triangles (all possible triplets $(a, b, c)$) with perimeter less than $100$.',
+    hint:
+      'Rewrite $a^2 = c^2 - b^2 = d(c + b)$ with $d = c - b$ and set $a = dk$ to solve for $2b$ and $2c$ in terms of $d$ and $k$. Use pairwise coprimality of $(a, b, c)$ to rule out odd primes dividing $d$ and $4 \\mid d$, then list perimeters under $100$.',
     keyIdea:
       'Because $d = c - b$ appears naturally in $a^2 = c^2 - b^2 = (c - b)(c + b)$, writing $a = dk$ solves directly for $2b = d(k^2 - 1)$ and $2c = d(k^2 + 1)$ without needing the full Pythagorean parametrization. Pairwise coprimality then eliminates every odd prime dividing $d$ as well as $4 \\mid d$.',
     steps: [
@@ -680,6 +702,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 429,
     statement:
       'Let $a, b, c \\in \\mathbb{N}$ be such that $a^2 + b^2 = c^2$ and $c - b = 1$. Prove that:\n(i) $a$ is odd,\n(ii) $b$ is divisible by $4$,\n(iii) $a^b + b^a$ is divisible by $c$.',
+    hint:
+      'Substitute $c = b + 1$ into $a^2 + b^2 = c^2$ to get $a^2 = 2b + 1 = 2c - 1$. Use this single equation to deduce $a$ is odd, check $a^2 \\equiv 1 \\pmod{8}$ for $4 \\mid b$, and reduce $a^b + b^a$ modulo $c$ using $b \\equiv -1$ and $a^2 \\equiv -1 \\pmod{c}$.',
     keyIdea:
       'Substituting $c = b + 1$ into $a^2 = c^2 - b^2$ immediately expresses $a^2 = 2b + 1 = 2c - 1$. That single identity yields parity of $a$, divisibility $4 \\mid b$, and the simultaneous congruences $b \\equiv -1$ and $a^2 \\equiv -1 \\pmod{c}$, which evaluate $a^b + b^a \\pmod{c}$ directly.',
     steps: [
@@ -736,6 +760,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 429,
     statement:
       'Prove that the positive integers $n$ that **cannot** be written as a sum of $r$ consecutive positive integers, with $r > 1$, are precisely those of the form $n = 2^l$ for some $l \\ge 0$.',
+    hint:
+      'Write a sum of $r > 1$ consecutive positive integers starting at $a + 1$ using the arithmetic-series formula to get $2n = r(2a + r + 1)$. Inspect the parities of the two factors to link representations bijectively to odd divisors $m \\ge 3$ of $n$.',
     keyIdea:
       'Writing $(a + 1) + \\dots + (a + r) = n$ with the arithmetic-series formula converts the problem into the factorization $2n = r(2a + r + 1)$.\n\nSince $r$ and $2a + r + 1$ differ by the odd integer $2a + 1$, valid sums with $r \\ge 2$ correspond bijectively to opposite-parity factorizations of $2n$ whose factors are both at least $2$.',
     steps: [
@@ -793,6 +819,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 430,
     statement:
       'Let $p_1, p_2, p_3$ be primes with $p_2 \\neq p_3$, such that $4 + p_1 p_2$ and $4 + p_1 p_3$ are perfect squares. Find all possible values of $(p_1, p_2, p_3)$.',
+    hint:
+      'Rewrite $4 + p_1 p_2 = a^2$ as $p_1 p_2 = (a - 2)(a + 2)$. Since $p_1$ and $p_2$ are primes, test the only possible factorizations of $p_1 p_2$ into two integers differing by $4$, then inspect the resulting primes modulo $3$.',
     keyIdea:
       'Moving $4$ to the square side factors $p_1 p_2 = (a - 2)(a + 2)$ into two positive integers differing by $4$. Because $p_1 p_2$ is a product of two primes, the only factorizations are $(1, p_1 p_2)$ (which fails since $5$ is prime) and $\\{p_1, p_2\\}$, forcing three primes in arithmetic progression with common difference $4$.',
     steps: [
@@ -849,6 +877,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 430,
     statement:
       'Show that the sum of $12$ consecutive integers can never be a perfect square. Give an example of $11$ consecutive integers whose sum is a perfect square.',
+    hint:
+      'Write the sum of $12$ consecutive integers starting at $n$ as $12n + 66 = 6(2n + 11)$ and check its $2$-adic valuation (or residue modulo $4$). For $11$ consecutive integers, center them at their midpoint $n$ so the sum is $11n$.',
     keyIdea:
       'Computing the sum of $12$ consecutive integers gives $12n + 66 = 6(2n + 11)$, whose $2$-adic valuation is identically $1$ regardless of $n$, preventing a square. By contrast, an odd block of $11$ consecutive integers centered at $n$ sums simply to $11n$, so choosing $n = 11$ yields $11^2$.',
     steps: [
@@ -901,6 +931,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 431,
     statement:
       'Let $P = \\{abc : a, b, c \\text{ positive integers, } a^2 + b^2 = c^2, \\text{ and } 3 \\text{ divides } c\\}$. What is the largest integer $n$ such that $3^n$ divides every element of $P$?\n(A) $1$  (B) $2$  (C) $3$  (D) $4$',
+    hint:
+      'Check $a^2 + b^2 = c^2$ modulo $3$ when $3 \\mid c$ to see that $3$ must divide both $a$ and $b$ as well. Divide $(a, b, c)$ by $3$ and apply Lemma 11.8(a) to the scaled Pythagorean triple $(a/3, b/3, c/3)$ to find one more factor of $3$.',
     keyIdea:
       'Since $a^2 + b^2 = c^2$ with $3 \\mid c$, checking modulo $3$ forces $3 \\mid a$ and $3 \\mid b$ as well, already giving $3^3 \\mid abc$. Dividing the whole triple by $3$ leaves a smaller Pythagorean triple $(a\', b\', c\')$, which by Lemma 11.8(a) contributes a fourth factor of $3$.',
     steps: [
@@ -958,6 +990,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 432,
     statement:
       'If $n^2 + 19n + 92$ is a perfect square, then the possible values of $n$ may be:\n(A) $-19$  (B) $-8$  (C) $-4$  (D) $-11$',
+    hint:
+      'Multiply $n^2 + 19n + 92 = k^2$ by $4$ to eliminate fractions and factor $(2k - 2n - 19)(2k + 2n + 19) = 7$. List all integer factor pairs of $7$ to catch every valid value of $n$.',
     keyIdea:
       'Since $19$ is odd, multiplying $n^2 + 19n + 92 = k^2$ by $4$ completes the square without fractions: $(2k - 2n - 19)(2k + 2n + 19) = 7$. Factoring the prime $7$ gives all integer solutions at once so we do not miss the second valid option on an MSQ.',
     steps: [
@@ -1014,6 +1048,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 432,
     statement:
       'Let $p < q$ be prime numbers such that $p^2 + q^2 + 7pq$ is a perfect square. Then the largest possible value of $q$ is:\n(A) $7$  (B) $11$  (C) $23$  (D) $29$',
+    hint:
+      'Compare $p^2 + q^2 + 7pq$ with $(p + q)^2$: subtracting $(p + q)^2$ from $m^2$ factors into $(m - p - q)(m + p + q) = 5pq$. Since $5, p, q$ are primes, enumerate divisor pairs of $5pq$ and use $(v - u) = 2(p + q)$.',
     keyIdea:
       'Because $p^2 + q^2$ sits one term away from $(p + q)^2$, rewriting $m^2 - (p + q)^2 = 5pq$ factors the equation as $(m - p - q)(m + p + q) = 5pq$. Since $5, p, q$ are primes, the right-hand side has very few divisor pairs, and the difference of factors $v - u = 2(p + q)$ turns each case into a linear or SFFT equation.',
     steps: [
@@ -1070,6 +1106,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     page: 433,
     statement:
       'The number of all integer solutions of the equation $x^2 + y^2 + x - y = 2021$ is:\n(A) $5$  (B) $7$  (C) $1$  (D) $0$',
+    hint:
+      'Before trying to complete the square, test the left-hand side modulo $2$: group $x^2 + x = x(x + 1)$ and $y^2 - y = y(y - 1)$ and compare their parities with $2021$.',
     keyIdea:
       'Before completing the square in $x$ and $y$, inspect the equation modulo $2$: pairing $x^2 + x = x(x + 1)$ and $y^2 - y = y(y - 1)$ exposes two products of consecutive integers, making the left-hand side even while $2021$ is odd.',
     steps: [

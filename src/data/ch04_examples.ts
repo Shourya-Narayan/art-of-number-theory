@@ -14,6 +14,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 150,
     statement:
       'Solve the simultaneous system of congruences $x \\equiv 5 \\pmod{12}$, $x \\equiv 13 \\pmod{20}$, $x \\equiv 17 \\pmod{24}$.',
+    hint:
+      'Factor each modulus $12, 20, 24$ into prime powers and split the system into congruences modulo powers of $2, 3,$ and $5$. Check compatibility on shared primes, keep only the highest power of each prime, and apply CRT.',
     keyIdea:
       'Because $12, 20, 24$ share factors of $2$ and $3$, coprime CRT does not apply directly; splitting each congruence into prime-power moduli exposes every overlap so we can verify consistency and retain only the highest power of each prime.',
     steps: [
@@ -79,6 +81,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 151,
     statement:
       'Solve the linear system of congruences $7x + 3y \\equiv 10 \\pmod{16}$, $2x + 5y \\equiv 9 \\pmod{16}$.',
+    hint:
+      'Check the determinant $\\Delta = ad - bc$ modulo $16$ first: if $\\gcd(\\Delta, 16) = 1$, Lemma 4.6 lets you invert $\\Delta$ modulo $16$ and solve for $x$ and $y$ cleanly without branching.',
     keyIdea:
       'For a $2 \\times 2$ linear system with a common modulus $16$, first compute the determinant $\\Delta = ad - bc$; if $\\Delta$ is odd (coprime to $16$), Cramer’s rule applies directly in $\\mathbb{Z}/16\\mathbb{Z}$ without casework.',
     steps: [
@@ -133,6 +137,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 152,
     statement:
       'Let $m \\ge 1$ be a positive integer. For which values of $m$ do there exist two complete residue systems $\\{a_1, \\dots, a_m\\}$ and $\\{b_1, \\dots, b_m\\}$ modulo $m$ such that $\\{a_1 + b_1, a_2 + b_2, \\dots, a_m + b_m\\}$ is also a complete residue system modulo $m$?',
+    hint:
+      'Because the pairing order of $a_i$ and $b_i$ is arbitrary, look for an order-independent invariant: sum all $m$ elements modulo $m$ on both sides and check when $\\frac{m(m - 1)}{2} \\equiv 0 \\pmod{m}$. Remember to construct a pairing for valid $m$.',
     keyIdea:
       'Since the hypothesis involves three complete residue systems paired in an arbitrary order, an order-independent invariant is the natural probe: summing all $m$ elements modulo $m$ compares $\\sum (a_i + b_i)$ against $\\sum a_i + \\sum b_i$ and separates odd $m$ from even $m$.',
     steps: [
@@ -187,6 +193,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 152,
     statement:
       'Prove that for every prime $p \\ge 5$, the numerator of the harmonic sum $H_{p-1} = 1 + \\frac{1}{2} + \\frac{1}{3} + \\dots + \\frac{1}{p - 1}$, written in lowest terms, is divisible by $p^2$.',
+    hint:
+      'Pair symmetric terms $\\frac{1}{k} + \\frac{1}{p - k}$ so a factor of $p$ pulls out immediately. That reduces divisibility by $p^2$ to showing $\\sum_{k=1}^{p-1} k^{-2} \\equiv 0 \\pmod{p}$, where $k \\mapsto k^{-1}$ permutes $\\mathbb{F}_p^\\times$.',
     keyIdea:
       'Pairing symmetric fractions $\\frac{1}{k} + \\frac{1}{p - k} = \\frac{p}{k(p - k)}$ pulls one explicit factor of $p$ out of $H_{p-1}$, reducing a mod-$p^2$ question to showing a sum of modular reciprocals vanishes modulo $p$, where the bijection $k \\mapsto k^{-1}$ replaces $\\sum k^{-2}$ by $\\sum j^2$.',
     steps: [
@@ -249,6 +257,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 153,
     statement:
       'Let $p$ be an odd prime, and let $(a_1, \\dots, a_p)$ and $(b_1, \\dots, b_p)$ be two permutations of $\\{1, 2, \\dots, p\\}$. Prove that the products $a_1 b_1, a_2 b_2, \\dots, a_p b_p$ cannot form a complete residue system modulo $p$.',
+    hint:
+      'Try a multiplicative invariant across all $p$ products $a_i b_i$, but remove the unique index where $a_i b_i \\equiv 0 \\pmod{p}$ first so the product does not vanish. Compare both sides modulo $p$ using Lemma 4.10.',
     keyIdea:
       'Just as summing tests an additive CRS pairing (WE 4.18), multiplying all entries is the natural invariant for a multiplicative one; we only need to remove the single multiple of $p$ first so the product does not vanish, then compare the remaining product modulo $p$ via Wilson’s Theorem.',
     steps: [
@@ -300,6 +310,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 154,
     statement:
       'Prove that for every positive integer $k \\ge 1$, there exist $k$ consecutive positive integers $n + 1, n + 2, \\dots, n + k$ none of which is squarefree. Construct explicitly the smallest positive triple of consecutive integers divisible by $2^2, 3^2, 5^2$ respectively.',
+    hint:
+      'Pick $k$ distinct primes $p_1, \\dots, p_k$ and force $p_i^2$ to divide $n + i$ for each $i = 1, \\dots, k$. Translate those divisibilities into a system of congruences for $n$ with pairwise coprime moduli.',
     keyIdea:
       'To force $k$ consecutive integers $n + 1, \\dots, n + k$ all to fail squarefreeness, assign each position its own prime square $p_i^2$ and require $p_i^2 \\mid (n + i)$; those conditions become independent congruences $n \\equiv -i \\pmod{p_i^2}$ solvable by CRT.',
     steps: [
@@ -359,6 +371,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 154,
     statement:
       'Prove that every positive integer $n \\ge 1$ has a nonzero multiple whose decimal digits consist exclusively of $0$’s and $1$’s. Prove further that if $\\gcd(n, 10) = 1$, then $n$ divides a repunit $R_m = \\underbrace{11\\dots 1}_{m \\text{ ones}}$ for some $1 \\le m \\le n$.',
+    hint:
+      'Consider the $n + 1$ repunits $R_1, R_2, \\dots, R_{n+1}$ modulo $n$. What does a Pigeonhole collision $R_j \\equiv R_i \\pmod{n}$ tell you about their difference $R_j - R_i$, and what cancels when $\\gcd(n, 10) = 1$?',
     keyIdea:
       'The difference of two repunits $R_j - R_i$ consists purely of $1$s followed by $0$s, and it is divisible by $n$ precisely when $R_j \\equiv R_i \\pmod{n}$; taking $n + 1$ repunits therefore guarantees a collision modulo $n$ by Pigeonhole.',
     steps: [
@@ -413,6 +427,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 155,
     statement:
       '(a) Find all incongruent solutions modulo $28$ to $12x \\equiv 20 \\pmod{28}$. (b) Find the least positive integer $x$ satisfying $34x \\equiv 18 \\pmod{89}$.',
+    hint:
+      'Compute $d = \\gcd(a, m)$ first in each congruence: in (a), divide $a, b,$ and $m$ by $d$ and lift all $d$ solutions back to mod $28$; in (b), cancel $\\gcd(34, 18) = 2$ (coprime to $89$) before inverting.',
     keyIdea:
       'Start every linear congruence by checking $d = \\gcd(a, m)$ and any factor shared by $a$ and $b$. In part (a), $d = 4$ divides $20$ and yields four lifts from mod $7$. In part (b), canceling $2$, which is coprime to $89$, shrinks the numbers before running Extended Euclid.',
     steps: [
@@ -474,6 +490,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 155,
     statement:
       'Find the smallest positive integer $x$ leaving remainders $3, 4, 5$ when divided by $7, 9, 11$, respectively. Then determine the remainder when $x^2 + x$ is divided by $693$.',
+    hint:
+      'Compare twice each remainder against its modulus ($6$ vs $7$, $8$ vs $9$, $10$ vs $11$). Spot the constant congruence satisfied by $2x$ across all three moduli, then evaluate $x^2 + x$ using modular fractions.',
     keyIdea:
       'Comparing each remainder to half its modulus reveals a single pattern: $2 \\cdot 3 = 6 \\equiv -1 \\pmod{7}$, $2 \\cdot 4 = 8 \\equiv -1 \\pmod{9}$, and $2 \\cdot 5 = 10 \\equiv -1 \\pmod{11}$. Doubling $x$ collapses the CRT system at once and lets us evaluate $x^2 + x$ as a modular fraction.',
     steps: [
@@ -531,6 +549,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 156,
     statement:
       'Let $\\{r_1, r_2, \\dots, r_m\\}$ be a complete residue system modulo an odd integer $m \\ge 1$ satisfying $\\gcd(3, m) = 1$. Prove that $\\sum_{i=1}^{m} (2r_i + 5) \\equiv 0 \\pmod{m}$ and $\\sum_{i=1}^{m} r_i^2 \\equiv 0 \\pmod{m}$.',
+    hint:
+      'Because a sum modulo $m$ depends only on the residue classes, replace $\\{r_1, \\dots, r_m\\}$ with $\\{0, 1, \\dots, m - 1\\}$. Evaluate both closed-form sums and check where $\\gcd(2, m) = \\gcd(3, m) = 1$ clears the denominators.',
     keyIdea:
       'The hypothesis $\\gcd(2, m) = \\gcd(3, m) = 1$ is equivalent to $\\gcd(6, m) = 1$, which is precisely the denominator $6$ in the sum-of-squares formula; replacing $\\{r_i\\}$ by the canonical CRS $\\{0, 1, \\dots, m - 1\\}$ turns both congruences into divisibility checks on closed forms.',
     steps: [
@@ -582,6 +602,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 157,
     statement:
       'Prove that neither $x^2 - 7y^2 = 5$ nor $x^3 + y^3 + z^3 = 2021$ has any integer solutions.',
+    hint:
+      'Pick a small modulus that drops a variable or compresses powers into a tiny set: reduce the first equation modulo $7$, and check what residues integer cubes leave modulo $9$ in the second.',
     keyIdea:
       'When looking for a modular obstruction, choose a modulus that either drops a term outright or forces high powers into a small subset of residues: mod $7$ removes $7y^2$ in the first equation, and mod $9$ restricts every cube to $\\{-1, 0, 1\\}$ in the second.',
     steps: [
@@ -632,6 +654,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 157,
     statement:
       'Find the last two decimal digits of $3^{2026} + 7^{2026}$ by combining congruences modulo $4$ and modulo $25$ via CRT.',
+    hint:
+      'Split modulo $100$ into modulo $4$ and modulo $25$ via CRT. Modulo $25$, compute small powers of $3$ and $7$ until you hit $\\pm 1 \\pmod{25}$, then lift the pair of remainders back to modulo $100$.',
     keyIdea:
       'Finding the last two digits means working modulo $100 = 4 \\cdot 25$, which splits cleanly by CRT into mod $4$ and mod $25$; modulo $25$, checking small powers of $3$ and $7$ locates powers congruent to $-1$ so the exponent $2026$ drops without invoking Euler’s Theorem.',
     steps: [
@@ -685,6 +709,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 158,
     statement:
       'Work through three core modular calculations: (a) Find the remainder when $2^{100}$ is divided by $7$; (b) Solve $4x \\equiv 6 \\pmod{14}$ completely; (c) Find the smallest positive integer $x$ leaving remainder $2$ mod $3$ and remainder $4$ mod $5$.',
+    hint:
+      'Find a tiny power of $2$ congruent to $1 \\pmod{7}$ for (a), divide the modulus by $\\gcd(4, 14)$ in (b), and notice that both remainders in (c) sit $1$ below their moduli.',
     keyIdea:
       'Each part drills a routine entry move: look for a small power hitting $\\pm 1$ to reduce the exponent in the first part, divide the modulus by $\\gcd(c, m)$ when canceling in the second, and either substitute $x = 5t + 4$ or spot the shared deficit $-1$ in the third.',
     whyItWorks:

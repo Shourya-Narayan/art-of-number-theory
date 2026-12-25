@@ -14,6 +14,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     page: 231,
     statement:
       'For any positive integer $n$, let $f_1(n)$ denote the number of positive divisors of $n$ congruent to $1 \\pmod{3}$, and let $f_2(n)$ denote the number of positive divisors of $n$ congruent to $2 \\pmod{3}$. Define $f(n) = f_1(n) - f_2(n)$. (a) Prove that $f$ is multiplicative, i.e., $f(mn) = f(m)f(n)$ whenever $\\gcd(m, n) = 1$. (b) Compute $f(5^{2022})$ and $f(21^{2022})$.',
+    hint:
+      'Define a function $\\chi(d)$ taking $+1$ for $d \\equiv 1 \\pmod{3}$, $-1$ for $d \\equiv 2 \\pmod{3}$, and $0$ for $3 \\mid d$. Check that $\\chi$ is completely multiplicative, express $f = \\chi * \\mathbf{1}$ via Theorem 6.9, and evaluate $f(p^k)$.',
     keyIdea:
       'To prove $f$ is multiplicative without casework on divisors of $mn$, encode the signs with the completely multiplicative mod-$3$ character $\\chi(d) \\in \\{1, -1, 0\\}$ for $d \\equiv 1, 2, 0 \\pmod{3}$.\n\nThen $f(n) = \\sum_{d \\mid n} \\chi(d)$ is multiplicative by Thm 6.9, and evaluating $f(p^k)$ across the three prime classes modulo $3$ resolves part (b) directly.',
     steps: [
@@ -62,7 +64,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever an ISI/CMI problem asks for $f_a(n) - f_b(n)$ over divisors in residue classes mod $m$, immediately construct a multiplicative Dirichlet character $\\chi$ so $f = \\chi * \\mathbf{1}$ inherits multiplicativity via Thm 6.9.',
     pitfall:
-      'Do not try to prove multiplicativity separately for $f_1(n)$ and $f_2(n)$: neither count is multiplicative on its own (for example, $f_1(2) = 1$ and $f_1(5) = 1$, yet $f_1(10) = 2 \\neq 1 \\cdot 1$ because $2 \\cdot 5 \\equiv 1 \\pmod{3}$). Only their signed difference $f_1 - f_2 = \\chi * \\mathbf{1}$ is multiplicative.',
+      'Attempting to prove multiplicativity separately for $f_1(n)$ and $f_2(n)$ hits an immediate counterexample: $f_1(2) = 1$ and $f_1(5) = 1$, yet $f_1(10) = 2 \\neq 1 \\cdot 1$ because $2 \\cdot 5 \\equiv 1 \\pmod{3}$. Only their signed difference $f_1 - f_2 = \\chi * \\mathbf{1}$ is multiplicative.',
     relations: [
       { kind: 'requires', target: '6/def-6.8' },
       { kind: 'requires', target: '6/thm-6.9' },
@@ -81,6 +83,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     page: 232,
     statement:
       'Suppose $S$ is a set of $51$ distinct positive integers such that every $n \\in S$ has exactly $2023$ positive divisors and no prime divisor of $n$ exceeds $11$. Prove that at least one element of $S$ is a perfect cube (i.e., $n = m^3$ for some integer $m$).',
+    hint:
+      'Factor $2023$ into primes to see every possible prime-exponent pattern producing $\\tau(n) = 2023$. Count how many integers built solely from $\\{2, 3, 5, 7, 11\\}$ can avoid being perfect cubes and compare with $51$.',
     keyIdea:
       'Factor $2023 = 7 \\cdot 17^2$ to list all possible exponent multisets giving $\\tau(n) = 2023$. Counting how many non-cube integers can be built from the five primes $\\{2, 3, 5, 7, 11\\}$ yields $20 + 30 = 50 < 51$, forcing at least one cube in $S$ by the Pigeonhole Principle.',
     steps: [
@@ -147,6 +151,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     page: 233,
     statement:
       'Let $n$ be a positive integer having exactly $27$ positive divisors (including $1$ and $n$). What is the product of all $27$ positive divisors of $n$? **(A)** $n^{13}$  **(B)** $n^{27}$  **(C)** $n^{27/2}$  **(D)** $n^{14}$.',
+    hint:
+      'Use Theorem 6.3(1) to express the product of all positive divisors of $n$ directly in terms of $\\tau(n) = 27$. Check why an odd divisor count guarantees that the fractional exponent still represents an integer.',
     keyIdea:
       'Apply the divisor-product formula $\\prod_{d \\mid n} d = n^{\\tau(n)/2}$ (Thm 6.3(1)) directly with $\\tau(n) = 27$, and verify that $n^{27/2}$ is indeed an integer because $\\tau(n) = 27$ is odd, forcing $n = m^2$.',
     steps: [
@@ -176,7 +182,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Do not be put off by the half-integer exponent $n^{27/2}$: whenever $\\tau(n)$ is odd, $n$ is a perfect square, so $n^{\\tau(n)/2} = (\\sqrt{n})^{\\tau(n)}$ is always an integer.',
     pitfall:
-      'Do not dismiss $n^{27/2}$ as non-integral and guess $n^{13}$ or $n^{14}$: whenever $\\tau(n)$ is odd, $n = m^2$ is a perfect square, so $n^{27/2} = m^{27}$ is an integer. Choosing $n^{13}$ drops the unpaired middle divisor $\\sqrt{n}$, whereas $n^{14}$ overcounts it as a full factor of $n$.',
+      'Dismissing $n^{27/2}$ as non-integral leads straight to the traps $n^{13}$ or $n^{14}$: whenever $\\tau(n)$ is odd, $n = m^2$ is a perfect square, so $n^{27/2} = m^{27}$ is an integer. Choosing $n^{13}$ drops the unpaired middle divisor $\\sqrt{n}$, whereas $n^{14}$ overcounts it as a full factor of $n$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.3' },
     ],
@@ -194,6 +200,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     page: 233,
     statement:
       'Let $1 = d_1 < d_2 < \\cdots < d_k = n$ be all the positive divisors of a positive integer $n$. If $d_1 + d_2 + \\cdots + d_k = 72$, what is the value of $\\frac{1}{d_1} + \\frac{1}{d_2} + \\cdots + \\frac{1}{d_k}$? **(A)** $\\frac{1}{72}$  **(B)** $\\frac{k}{72}$  **(C)** $\\frac{72}{n}$  **(D)** Cannot be uniquely determined from the given information.',
+    hint:
+      'Put the reciprocal sum over the common denominator $n$: as $d_i$ runs over all positive divisors of $n$, what set does $n / d_i$ traverse? Relate the resulting numerator to $d_1 + \\dots + d_k = 72$.',
     keyIdea:
       'Multiply and divide by $n$: since $\\{n/d_i\\}$ is the exact same set of divisors $\\{d_1, \\dots, d_k\\}$, $\\sum_{i=1}^k \\frac{1}{d_i} = \\frac{1}{n}\\sum_{i=1}^k \\frac{n}{d_i} = \\frac{\\sigma(n)}{n} = \\frac{72}{n}$.',
     steps: [
@@ -245,6 +253,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     page: 234,
     statement:
       'For any positive integer $n$, let $\\Phi(n) = \\tau(n)$ be the number of positive divisors of $n$, and define the $k$-th iterate $\\Phi_k(n) = \\underbrace{\\Phi(\\Phi(\\cdots \\Phi}_{k \\text{ times}}(n)\\cdots))$. Find the smallest positive integer $k$ such that $\\Phi_k(2019^{2019}) = 2$.',
+    hint:
+      'Factor $2019$ completely into primes first (checking primality of the larger cofactor up to its square root), then compute $\\tau(2019^{2019})$ and apply $\\tau$ step by step until you hit $2$, counting transitions carefully.',
     keyIdea:
       'Factor $2019 = 3 \\cdot 673$ carefully (verify $673$ is prime up to $\\sqrt{673} < 26$), then iterate $\\tau$ step-by-step: $2019^{2019} \\to 2020^2 \\to 45 \\to 6 \\to 4 \\to 3 \\to 2$, counting $k = 6$ steps.',
     steps: [
@@ -307,6 +317,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     page: 235,
     statement:
       'How many positive integers $n \\le 60$ have exactly $6$ positive divisors (i.e., $\\tau(n) = 6$)?',
+    hint:
+      'List the possible exponent patterns giving $\\tau(n) = 6$, namely $p^5$ and $p^2 q$ with distinct primes $p, q$. Count each shape up to $60$ systematically by fixing the squared prime $p$ first.',
     keyIdea:
       'Factor $6 = 6 = 3 \\cdot 2$ to get the only two prime-factorization shapes $p^5$ and $p^2 q$ ($p \\ne q$), then enumerate systematically by $p = 2, 3, 5, 7$ so nothing is missed or counted twice.',
     steps: [
@@ -364,6 +376,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     page: 235,
     statement:
       'Evaluate the sum $S(n) = \\sum_{\\substack{a, b \\ge 1 \\\\ \\gcd(a, b) = 1,\\; ab \\mid n}} \\frac{a}{b}$ for $n = 27000 = 2^3 \\cdot 3^3 \\cdot 5^3$.',
+    hint:
+      'Check whether $S(n)$ is multiplicative across coprime factors of $n$. On a single prime power $p^e$, notice that $\\gcd(a, b) = 1$ forces either $a = 1$ or $b = 1$, turning $S(p^e)$ into two geometric sums.',
     keyIdea:
       'When a sum ranges over coprime pairs $(a, b)$ with $ab \\mid n$, check whether the sum is multiplicative in $n$. Here $S(n)$ splits across coprime factors, and on a prime power $p^e$, $\\gcd(a, b) = 1$ forces at least one of $a, b$ to be $1$, turning $S(p^e)$ into a symmetric two-sided geometric sum.',
     steps: [
@@ -429,6 +443,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     page: 236,
     statement:
       'Prove that for every positive integer $n \\in \\mathbb{N}$, $\\sum_{d=1}^n \\varphi(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor = \\frac{n(n + 1)}{2}$.',
+    hint:
+      'Start from $\\sum_{k=1}^n k = \\frac{n(n + 1)}{2}$, substitute Gauss’s identity $k = \\sum_{d \\mid k} \\varphi(d)$ inside the sum, and swap the order of summation to count multiples of each $d$ up to $n$.',
     keyIdea:
       'Apply the double-counting summation swap to Gauss’s identity $k = \\sum_{d \\mid k} \\varphi(d)$ summed over $k = 1, 2, \\dots, n$.',
     steps: [
@@ -480,6 +496,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     page: 237,
     statement:
       '(a) Let $a \\ge 1$ and $n \\ge 1$ be integers, and let $p$ be any odd prime divisor of $a^{2^n} + 1$. Prove that $p \\equiv 1 \\pmod{2^{n+1}}$. (b) Deduce that for every integer $n \\ge 1$, there are infinitely many primes congruent to $1 \\pmod{2^{n+1}}$.',
+    hint:
+      'In (a), square $a^{2^n} \\equiv -1 \\pmod{p}$ to pin down the exact multiplicative order of $a$ modulo $p$ and apply Fermat’s Little Theorem. In (b), imitate Euclid’s proof by setting $a = 2 p_1 \\cdots p_k$ in $a^{2^n} + 1$.',
     keyIdea:
       'From $a^{2^n} \\equiv -1 \\pmod{p}$, squaring yields $a^{2^{n+1}} \\equiv 1 \\pmod{p}$, which pins $\\operatorname{ord}_p(a) = 2^{n+1}$ and hence $2^{n+1} \\mid (p - 1)$. For infinitude, apply part (a) to $a = 2\\,p_1 \\cdots p_k$ inside $a^{2^n} + 1$.',
     steps: [
@@ -536,6 +554,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 6.4 · Per-Prime Phase Table for R(p, b) = p^b/(4b + 1)',
     statement:
       'Find all positive integers $m$ such that $m = \\tau(m)^4$.',
+    hint:
+      'Since $m$ is a fourth power, write $m = \\prod p_i^{4b_i}$ and take fourth roots to rewrite the equation as $\\prod \\frac{p_i^{b_i}}{4b_i + 1} = 1$. Rule out $p = 2$ by parity, then find which pairs $(p, b)$ make $\\frac{p^b}{4b + 1} \\le 1$.',
     keyIdea:
       'Because $m = \\tau(m)^4$ is a fourth power, write $m = \\prod p_i^{4b_i}$ and take fourth roots to obtain $\\prod \\frac{p_i^{b_i}}{4b_i + 1} = 1$. Parity eliminates $p = 2$ since every $4b_i + 1$ is odd, and for odd primes only $(3, 1)$ falls below $1$, pinning all four solutions $\\{1, 625, 6561, 4100625\\}$.',
     steps: [
@@ -617,6 +637,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     page: 239,
     statement:
       'For any positive integer $n$, let $\\tau(n)$ denote the number of positive divisors of $n$. Determine all positive integers $k$ such that $\\frac{\\tau(n^2)}{\\tau(n)} = k$ for some positive integer $n$.',
+    hint:
+      'Observe first that $\\tau(n^2) = \\prod (2e_i + 1)$ is odd, so $k$ must be odd. For sufficiency, factor $k + 1 = 2^s u$ ($u$ odd) and design a chain of exponents whose ratios $\\frac{2e_j + 1}{e_j + 1}$ telescope to $k / u$.',
     keyIdea:
       'Since $\\tau(n^2) = \\prod (2e_i + 1)$ is odd, $k$ must be odd. To construct every odd $k$ by strong induction, write $k + 1 = 2^s u$ with $u$ odd and build a telescoping product of ratios $\\frac{2y - 1}{y}$ equal to $k/u$.\n\nSetting $y_s = (2^s - 1)u$ and iterating $y_{j-1} = 2y_j - 1$ makes $\\prod_{j=1}^s \\frac{2y_j - 1}{y_j} = \\frac{y_0}{y_s} = \\frac{k}{u}$.',
     steps: [
@@ -688,6 +710,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     page: 240,
     statement:
       'Let $p_1, p_2, \\dots, p_n$ be distinct primes greater than $3$. Prove that $2^{p_1 p_2 \\cdots p_n} + 1$ has at least $4^n$ positive divisors, i.e., $\\tau\\bigl(2^{p_1 p_2 \\cdots p_n} + 1\\bigr) \\ge 4^n$.',
+    hint:
+      'Ask what factor you gain when stepping from $P = p_1 \\cdots p_{n-1}$ to $Pp$: write $2^{Pp} + 1 = (2^P + 1)B$, strip any shared divisor $\\gcd(2^P + 1, B)$, and show the coprime quotient still splits into at least two prime factors so $\\tau$ multiplies by at least $4$.',
     keyIdea:
       'Induct on $n$: write $2^{Pp} + 1 = (2^P + 1) B$, strip $d = \\gcd(2^P + 1, B) \\in \\{1, p\\}$ to get $B\' = B/d$ coprime to $2^P + 1$, and prove $B\'$ has at least $2$ distinct prime factors (so $\\tau(B\') \\ge 4$) by comparing $m_p = (2^p+1)/3 \\mid B\'$ and its LTE-bounded prime powers against the size of $B\'$.',
     steps: [
@@ -762,6 +786,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     page: 241,
     statement:
       'Define the **von Mangoldt function** $\\Lambda : \\mathbb{N} \\to \\mathbb{R}$ by $\\Lambda(n) = \\ln p$ if $n = p^k$ for a prime $p$ and integer $k \\ge 1$, and $\\Lambda(n) = 0$ otherwise. Prove: (a) $\\sum_{d \\mid n} \\Lambda(d) = \\ln n$ for all $n \\in \\mathbb{N}$, and deduce by Möbius inversion that $\\Lambda(n) = -\\sum_{d \\mid n} \\mu(d)\\ln d$; (b) prove the Dirichlet convolution triple identities $\\varphi * \\tau = \\sigma$ and $\\varphi * \\sigma = \\operatorname{id} * \\operatorname{id} = \\operatorname{id} \\cdot \\tau$ (i.e., $(\\varphi * \\sigma)(n) = n\\,\\tau(n)$).',
+    hint:
+      'In (a), expand $\\ln n = \\sum e_i \\ln p_i$ and group the prime-power divisors of $n$ by prime base before inverting with Theorem 6.15. In (b), rewrite $\\tau, \\sigma,$ and $\\varphi$ in terms of $\\mathbf{1}, \\operatorname{id},$ and $\\mu$ under convolution.',
     keyIdea:
       'For (a), each prime power $p_i^{e_i} \\parallel n$ has exactly $e_i$ prime-power divisors $p_i, p_i^2, \\dots, p_i^{e_i}$, each contributing $\\ln p_i$ for a total of $e_i \\ln p_i$; Möbius inversion + $\\sum \\mu(d) = 0$ then simplifies $\\Lambda(n)$. For (b), expand $\\tau, \\sigma, \\varphi$ in the Dirichlet ring $(\\mathcal{A}, +, *)$.',
     steps: [
@@ -831,6 +857,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 6.5 · Two Double Counts of Coprime Pairs C(n) (n = 6)',
     statement:
       'Let $n \\in \\mathbb{N}$ and let $C(n) = \\bigl|\\{(a, b) \\in \\{1, \\dots, n\\}^2 : \\gcd(a, b) = 1\\}\\bigr|$ be the number of visible (coprime) lattice points in the $n \\times n$ grid. Prove: (a) $\\sum_{d=1}^n \\mu(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor^2 = C(n) = 2\\sum_{k=1}^n \\varphi(k) - 1$; (b) $\\sum_{d=1}^n \\mu(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor = 1$, and deduce the universal Mertens-type bound $\\left|\\sum_{d=1}^n \\frac{\\mu(d)}{d}\\right| \\le 1$ for every $n \\in \\mathbb{N}$.',
+    hint:
+      'In (a), count visible pairs $(a, b)$ two ways: once via $\\sum_{d \\mid \\gcd(a, b)} \\mu(d)$ and once by symmetry across $a = b$. In (b), swap $\\sum_{k=1}^n \\sum_{d \\mid k} \\mu(d) = 1$ and split $\\lfloor n/d \\rfloor = n/d - \\{n/d\\}$.',
     keyIdea:
       'For part (a), count $C(n)$ twice: inserting $\\varepsilon(\\gcd(a,b)) = \\sum_{d\\mid a,\\, d\\mid b} \\mu(d)$ and swapping sums gives $\\sum \\mu(d)\\lfloor n/d \\rfloor^2$, while splitting the $n \\times n$ grid along $a = b$ gives $2\\sum \\varphi(k) - 1$.\n\nFor part (b), swap the sum $\\sum_{k=1}^n \\varepsilon(k) = 1$ and then rewrite $\\lfloor n/d \\rfloor = n/d - \\{n/d\\}$.',
     steps: [

@@ -22,6 +22,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 433,
     statement:
       'For a positive integer $n$, the equation $x^2 = n + y^2$, $x, y$ integers, does not have a solution if and only if\n(A) $n = 2$.\n(B) $n$ is a prime number.\n(C) $n$ is an odd number.\n(D) $n$ is an even number not divisible by $4$.',
+    hint:
+      'Rewrite $x^2 - y^2 = n$ as $(x - y)(x + y) = n$ and observe that $x - y$ and $x + y$ have the same parity. Which positive integers $n$ fail to factor into two integers of matching parity (Theorem 11.1)?',
     keyIdea:
       'Moving $y^2$ to the left turns $x^2 = n + y^2$ into $(x - y)(x + y) = n$ over $\\mathbb{Z}$. Because the two factors differ by $2y$, they must share the same parity, immediately pointing to $n \\equiv 2 \\pmod{4}$ as the exact obstruction of Theorem 11.1(a).',
     steps: [
@@ -77,6 +79,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 434,
     statement:
       'The number of pairs of integers $(x, y)$ satisfying the equation $xy(x + y + 1) = 5^{2018} + 1$ is:\n(A) $0$  (B) $2$  (C) $1009$  (D) $2018$',
+    hint:
+      'Check the parity of the three factors $x$, $y$, and $x + y + 1$ by summing them: an odd sum forces either zero or two of them to be even. Compare $xy(x + y + 1) \\pmod{4}$ against $5^{2018} + 1 \\pmod{4}$.',
     keyIdea:
       'A huge right-hand side $5^{2018} + 1$ with answer choice $0$ signals a small-modulus obstruction. Notice that $5^{2018} + 1 \\equiv 2 \\pmod{4}$, while the three factors $x, y, x + y + 1$ sum to $2(x + y) + 1$ (odd), so either zero or two of them are even.',
     steps: [
@@ -128,6 +132,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 434,
     statement:
       'The sum of all natural numbers $a$ such that $a^2 - 16a + 67$ is a perfect square is:\n(A) $10$  (B) $12$  (C) $16$  (D) $22$',
+    hint:
+      'Complete the square directly on $a^2 - 16a + 67 = k^2$ to obtain $(a - 8)^2 + 3 = k^2$, then rewrite it as $(k - (a - 8))(k + (a - 8)) = 3$ and solve over natural numbers $a$.',
     keyIdea:
       'Because the linear coefficient $-16$ is even, we can complete the square directly without scaling by $4$: $(a - 8)^2 + 3 = k^2$ turns into a difference of squares equal to the prime $3$, leaving only two positive factorizations.',
     steps: [
@@ -182,6 +188,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 435,
     statement:
       'The number of triples $(a, b, c)$ of positive integers satisfying the equation $\\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c} = 1 + \\frac{2}{abc}$ and such that $a < b < c$, equals:\n(A) $3$  (B) $2$  (C) $1$  (D) $0$',
+    hint:
+      'Use the strict ordering $a < b < c$ to bound the smallest denominator $a$: check whether $a \\ge 3$ can reach $1$, test $a = 1$, and once $a = 2$ is forced, clear denominators to solve the remaining SFFT equation in $b$ and $c$.',
     keyIdea:
       'The strict ordering $a < b < c$ lets us bound the smallest denominator $a$ immediately by comparing against $1$: $a \\ge 3$ makes the left-hand side strictly smaller than $1$, while $a = 1$ collapses to $b + c = 2$, forcing $a = 2$ and leaving a two-variable SFFT in $(b, c)$.',
     steps: [
@@ -240,6 +248,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 435,
     statement:
       'Let $a_1 < a_2 < a_3 < a_4$ be positive integers such that $\\sum_{i=1}^{4} \\frac{1}{a_i} = \\frac{11}{6}$. Then, $a_4 - a_2$ equals\n(A) $11$  (B) $10$  (C) $9$  (D) $8$',
+    hint:
+      'Bound the smallest denominator $a_1$ using $a_1 < a_2 < a_3 < a_4$ by comparing $\\frac{1}{a_1} + \\frac{1}{a_1+1} + \\frac{1}{a_1+2} + \\frac{1}{a_1+3}$ with $\\frac{11}{6}$. Repeat the same upper bound on $a_2$, then finish $(a_3, a_4)$ via SFFT.',
     keyIdea:
       'Because $11/6 > 1$ is large for a sum of four distinct unit fractions, sequential bounding on $a_1 < a_2 < a_3 < a_4$ pins down the smallest denominators one by one: $a_1 \\ge 2$ falls short of $11/6$, then $a_2 \\ge 3$ falls short of $5/6$, leaving a two-term SFFT for $(a_3, a_4)$.',
     steps: [
@@ -297,6 +307,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 436,
     statement:
       'The number of integers $n \\ge 10$ such that the product $\\binom{n}{10} \\cdot \\binom{n+1}{10}$ is a perfect square is\n(A) $0$  (B) $1$  (C) $2$  (D) $3$',
+    hint:
+      'Write out the ratio of $\\binom{n + 1}{10}$ to $\\binom{n}{10}$ (or factor out the shared square block from their product) to reduce the square condition directly to $(n + 1)(n - 9) = k^2$, then complete the square around $n - 4$.',
     keyIdea:
       'In the product of two consecutive binomial coefficients $\\binom{n}{10}$ and $\\binom{n+1}{10}$, nine of the ten numerator factors and the entire denominator $10!$ appear twice. Pulling out that rational square $R^2$ leaves only $(n + 1)(n - 9) = k^2$, which factors cleanly after centering at $n - 4$.',
     steps: [
@@ -354,6 +366,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 437,
     statement:
       'Let $n \\ge 3$. Let $A = ((a_{ij}))_{1 \\le i, j \\le n}$ be an $n \\times n$ matrix such that $a_{ij} \\in \\{1, -1\\}$ for all $1 \\le i, j \\le n$. Suppose that $a_{k1} = 1$ for all $1 \\le k \\le n$ and $\\sum_{k=1}^{n} a_{ki} a_{kj} = 0$ for all $i \\ne j$. Show that $n$ is a multiple of $4$.',
+    hint:
+      'Pick columns $2$ and $3$ alongside the all-$1$ first column, and sum the nonnegative quantity $(1 + a_{k2})(1 + a_{k3})$ over $k = 1, \\dots, n$. Check what values each summand can take and what the expanded sum evaluates to by orthogonality.',
     keyIdea:
       'With $n \\ge 3$, we have three mutually orthogonal columns: the all-$1$ column plus columns $2$ and $3$. To convert pairwise zero dot products into a divisibility by $4$, construct an indicator sum $(1 + a_{k2})(1 + a_{k3})$ whose individual terms lie in $\\{0, 4\\}$ while its expanded sum evaluates to $n$.',
     steps: [
@@ -405,6 +419,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 437,
     statement:
       'For the incomplete $3 \\times 3$ positive-integer magic square below, what is the column sum?\n$$\\begin{pmatrix} 27 & 36 & \\cdot \\\\ \\cdot & \\cdot & \\cdot \\\\ 31 & \\cdot & \\cdot \\end{pmatrix}$$\n(A) $90$  (B) $96$  (C) $94$  (D) $99$',
+    hint:
+      'Sum all four lines passing through the center cell $e$ (middle row, middle column, and both diagonals) to prove the magic sum satisfies $S = 3e$. Then express the missing top-right corner in two ways using Row $1$ and the anti-diagonal.',
     keyIdea:
       'Notice the three given numbers $27, 36, 31$ all lie on the two lines meeting at the unknown top-right corner $c$: Row $1$ and the anti-diagonal. Once we recall (or derive) $S = 3e$ for the center entry $e$, computing $c$ along both lines gives a single linear equation for $e$.',
     steps: [
@@ -462,6 +478,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 438,
     statement:
       'How many points $(n, n^k)$ with integers $n \\ge 0$, $k \\ge 1$ lie strictly inside the circle of radius $10$ centred at the origin?\n(A) $11$  (B) $12$  (C) $15$  (D) $17$',
+    hint:
+      'Write the condition as $n^2 + n^{2k} < 100$ to cap $n \\le 7$, then count valid $k \\ge 1$ for each $n$. Be careful at $n = 0$ and $n = 1$, where every exponent $k \\ge 1$ collapses onto the same geometric point.',
     keyIdea:
       'The condition $n^2 + n^{2k} < 100$ bounds $n \\le 7$ immediately since $8^2 + 8^2 = 128 > 100$, so a direct case-by-case count in $n$ is tiny. The only subtlety is counting distinct geometric points rather than pairs $(n, k)$, because $n = 0$ and $n = 1$ collapse all $k \\ge 1$ onto $(0, 0)$ and $(1, 1)$.',
     steps: [
@@ -520,6 +538,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 439,
     statement:
       'The set of all real numbers $x$ for which $3^{21 - x^2}$ is an integer has\n(A) $3$ elements  (B) $15$ elements  (C) $24$ elements  (D) infinitely many elements',
+    hint:
+      'Read the domain carefully: $x$ is any real number, not only an integer. Determine the full continuous range of $f(x) = 3^{21 - x^2}$ on $\\mathbb{R}$ and check how many real solutions $x$ exist for each integer $m$ inside that range.',
     keyIdea:
       'Because $x$ ranges over all of $\\mathbb{R}$ rather than $\\mathbb{Z}$, $3^{21 - x^2}$ does not need $21 - x^2$ to be an integer: by the Intermediate Value Theorem, $f(x) = 3^{21 - x^2}$ attains every value in $(0, 3^{21}]$, so we count real preimages for every integer $1 \\le m \\le 3^{21}$.',
     steps: [
@@ -574,6 +594,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 439,
     statement:
       'In how many ways can you divide the set of eight numbers $\\{2, 3, \\dots, 9\\}$ into $4$ pairs such that no pair of numbers has g.c.d. equal to $2$?',
+    hint:
+      'Split $\\{2, 3, \\dots, 9\\}$ into evens $\\{2, 4, 6, 8\\}$ and odds $\\{3, 5, 7, 9\\}$: any pair containing an odd number avoids $\\gcd = 2$. Which pairs inside $\\{2, 4, 6, 8\\}$ are still allowed, and how many valid matchings arise in each case?',
     keyIdea:
       'A pair can have $\\gcd = 2$ only if both entries are even. Splitting $\\{2, \\dots, 9\\}$ into evens $E = \\{2, 4, 6, 8\\}$ and odds $O = \\{3, 5, 7, 9\\}$ isolates the forbidden edges inside $E$, where $\\{4, 8\\}$ is the sole legal even-even pair.',
     steps: [
@@ -632,6 +654,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 440,
     statement:
       'Find the sum of all distinct $4$-digit numbers formed from $\\{1, 2, 3, 4, 5\\}$ without repetition.',
+    hint:
+      'Rather than adding $120$ numbers directly, sum each decimal place separately: by symmetry among the five nonzero digits $\\{1, 2, 3, 4, 5\\}$, count how many times each digit occupies the units, tens, hundreds, and thousands places.',
     keyIdea:
       'Instead of listing $120$ four-digit numbers, sum column by column: because $0$ is not in the digit set, symmetry among $\\{1, 2, 3, 4, 5\\}$ ensures each digit appears the same number of times ($120/5 = 24$) in every decimal position.',
     steps: [
@@ -682,6 +706,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     isPyq: true,
     page: 440,
     statement: 'How many natural numbers $< 10^8$ have sum of digits equal to $7$?',
+    hint:
+      'Pad every nonnegative integer below $10^8$ with leading zeros into an $8$-digit tuple $(d_7, \\dots, d_0)$. Because the target digit sum is $7 \\le 9$, no upper-bound constraint $d_i \\le 9$ can be violated, letting Stars and Bars count directly.',
     keyIdea:
       'Pad every integer in $[0, 10^8 - 1]$ with leading zeros to an $8$-digit string $d_7 \\dots d_0$. Because the target sum $7$ is at most $9$, no single digit can exceed $9$, so the count reduces directly to unrestricted Stars and Bars on $d_0 + \\dots + d_7 = 7$.',
     steps: [
@@ -732,6 +758,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 441,
     statement:
       'An $8 \\times 8$ chessboard has its squares filled row-wise with the numbers $1, 2, \\dots, 64$. Show that choosing one entry from each row and each column always gives a sum equal to $260$.',
+    hint:
+      'Write the number in row $i$ and column $j$ ($1 \\le i, j \\le 8$) explicitly as $a_{ij} = 8(i - 1) + j$. Sum $a_{i,\\sigma(i)}$ over any permutation $\\sigma$ of $\\{1, \\dots, 8\\}$ by splitting the $i$-sum and the $\\sigma(i)$-sum.',
     keyIdea:
       'Writing the entry in row $i$, column $j$ in linear coordinates as $a_{ij} = 8(i - 1) + j$ separates the row and column contributions. Summing over any permutation $(i, \\sigma(i))$ adds every row index once and every column index once, making the total independent of $\\sigma$.',
     steps: [
@@ -782,6 +810,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 442,
     statement:
       'Consider the triangular array of natural numbers (row $1$ consists of $1$, row $2$ consists of $2, 3$, row $3$ consists of $4, 5, 6$, and row $r$ contains the next $r$ consecutive natural numbers). Find the row and column of $20096$.',
+    hint:
+      'Row $r$ finishes at the triangular number $T_r = r(r + 1)/2$. Estimate $r$ from $\\sqrt{2 \\cdot 20096} \\approx 200$, find the unique $r$ with $T_{r-1} < 20096 \\le T_r$, and compute the column as $20096 - T_{r-1}$.',
     keyIdea:
       'Since row $r$ ends at the $r$-th triangular number $T_r = r(r + 1)/2$, we locate $20096$ by approximating $r \\approx \\sqrt{2 \\cdot 20096} \\approx 200$ and bracketing $T_{r-1} < 20096 \\le T_r$.',
     steps: [
@@ -835,6 +865,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 442,
     statement:
       'Let $a$ and $b$ be positive integers with $ab > 1$ such that $ab - 1$ divides $a^2 + b^2$. Prove that\n$$\\frac{a^2 + b^2}{ab - 1} = 5.$$',
+    hint:
+      'Rewrite $a^2 + b^2 = k(ab - 1)$ as $f(t) = t^2 - kyt + (y^2 + k) = 0$ for a minimal positive solution $(x, y)$ with $x \\ge y \\ge 1$ and $ab > 1$. Rule out $k \\le 2$ first, then check the signs of $f(0)$ and $f(y)$ to force $y = 1$.',
     keyIdea:
       'Rewriting $a^2 + b^2 = k(ab - 1)$ as $x^2 - kyx + (y^2 + k) = 0$ invites Vieta jumping, with the twist that $ab > 1$ excludes $(1, 1)$ and forces $x\' > 0$.\n\nRuling out $k = 1, 2$ first lets us evaluate $f(t)$ at $t = 0$ and $t = y$: any minimal solution with $y \\ge 2$ descends to $1 \\le x\' < y$, forcing $y = 1$.',
     steps: [
@@ -902,6 +934,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 443,
     statement:
       'Prove that there exist infinitely many primitive Pythagorean triples $(x, x + 1, z)$ whose legs are consecutive positive integers, characterize *all* such triples via Pell’s equation, and compute the first four triples explicitly.',
+    hint:
+      'Expand $x^2 + (x + 1)^2 = z^2$ to $2x^2 + 2x + 1 = z^2$, multiply by $2$, and complete the square in $x$ to obtain the negative Pell equation $(2x + 1)^2 - 2z^2 = -1$. Apply Theorem 11.15 using odd powers of $1 + \\sqrt{2}$.',
     keyIdea:
       'Expanding $x^2 + (x + 1)^2 = z^2$ gives $2x^2 + 2x + 1 = z^2$, which is quadratic in $x$ and $z$. Multiplying by $2$ completes the square into the negative Pell equation $(2x + 1)^2 - 2z^2 = -1$, whose complete positive solution set is given by the odd powers of $1 + \\sqrt{2}$ in Theorem 11.15.',
     steps: [
@@ -957,6 +991,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 444,
     statement:
       'Prove that there exists no Pythagorean triangle whose hypotenuse and one leg form the legs of another Pythagorean triangle; equivalently, show that the simultaneous system\n$$x^2 + y^2 = z^2 \\qquad \\text{and} \\qquad x^2 + z^2 = w^2$$\nhas no solutions in positive integers $x, y, z, w$.',
+    hint:
+      'Divide out $\\gcd(x, y)$ so $\\gcd(x, y) = 1$, check $w^2 = x^2 + z^2$ modulo $4$ to determine which of $x, y$ is even, then add and subtract $w^2 - x^2 = z^2$ and $z^2 - x^2 = y^2$ to set up a primitive triple leading back to WE 11.20.',
     keyIdea:
       'Rewriting the system as $w^2 + y^2 = 2z^2$ and $w^2 - y^2 = 2x^2$ mirrors Worked Example 11.20. Dividing out $\\gcd(x, y)$ forces $x = 2m$ to be even while $y, z,$ and $w$ are odd.\n\nSetting $a = (w + y)/2$ and $b = (w - y)/2$ then builds a primitive triple $(a, b, z)$ with $ab = 2m^2$, which reduces straight to $p^2 + q^2$ and $p^2 - q^2$ both being squares.',
     steps: [
@@ -1025,6 +1061,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     page: 445,
     statement:
       'Let $d$ be any positive integer not equal to $2$, $5$, or $13$. Show that one can find distinct $a, b$ in the set $\\{2, 5, 13, d\\}$ such that $ab - 1$ is not a perfect square.',
+    hint:
+      'Assume $2d - 1 = x^2$, $5d - 1 = y^2$, and $13d - 1 = z^2$ all hold. Use the first equation modulo $4$ to fix the parity of $d$ (and hence of $y$ and $z$), then subtract $5d - 1$ from $13d - 1$ and divide by $4$ to inspect modulo $4$.',
     keyIdea:
       'Assuming all three products with $d$ are squares gives $2d - 1 = x^2$, $5d - 1 = y^2$, and $13d - 1 = z^2$. The first equation modulo $4$ forces $d$ to be odd, which makes both $y$ and $z$ even.\n\nBecause the coefficients $13$ and $5$ differ by $8$, subtracting $(13d - 1) - (5d - 1) = 8d$ and dividing by $4$ exposes the impossible difference of squares $v^2 - u^2 = 2d \\equiv 2 \\pmod{4}$.',
     steps: [

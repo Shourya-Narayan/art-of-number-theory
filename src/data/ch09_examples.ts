@@ -16,6 +16,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 336,
     statement:
       'Find all primitive roots modulo $25$ and exhibit one primitive root modulo $50$.',
+    hint:
+      'Find a primitive root $r$ modulo $5$ first, then test whether $r^4 \\not\\equiv 1 \\pmod{25}$ to lift it to a generator $g$ modulo $25$. Take powers $g^i$ with $\\gcd(i, 20) = 1$ for all primitive roots mod $25$, and pick an odd one for mod $50$.',
     keyIdea:
       'Both $25 = 5^2$ and $50 = 2 \\cdot 5^2$ belong to the cyclic list in Theorem 9.9, so we never need to test all $20$ units modulo $25$ by hand.\n\nStart with a primitive root $r$ modulo $5$ and verify $r^{p-1} \\not\\equiv 1 \\pmod{p^2}$ to lift it to a generator $g$ modulo $25$. The remaining $\\varphi(20) = 8$ roots come from $g^i$ with $\\gcd(i, 20) = 1$, and any odd one generates modulo $50$.',
     steps: [
@@ -49,7 +51,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'A primitive root $r$ modulo $p$ lifts to every $p^k$ ($k \\ge 2$) whenever $r^{p-1} \\not\\equiv 1 \\pmod{p^2}$ (if that fails, $r + p$ always succeeds), and any odd primitive root modulo $p^k$ automatically generates modulo $2p^k$.',
     pitfall:
-      'Do not assume every primitive root $r$ modulo $p$ lifts to $p^2$. For example, $7$ is primitive modulo $5$, yet $7^4 = 2401 \\equiv 1 \\pmod{25}$, so its order modulo $25$ is only $4 < 20$.\n\nAlso avoid reusing an even generator modulo $p^2$, such as $g = 2$, for the modulus $2p^2$. Because $\\gcd(2, 50) = 2 > 1$, $2$ is not even a unit modulo $50$; add $p^k$ to make an even generator odd.',
+      'Assuming every primitive root $r$ modulo $p$ automatically lifts to $p^2$ fails at $p = 5$: $7$ is primitive modulo $5$, yet $7^4 = 2401 \\equiv 1 \\pmod{25}$, giving order $4 < 20$.\n\nReusing an even generator modulo $p^2$ (such as $g = 2$) for $2p^2$ also breaks because $\\gcd(2, 50) = 2 > 1$ is not a unit modulo $50$; add $p^k$ to make an even generator odd.',
     relations: [
       { kind: 'requires', target: '9/def-9.6' },
       { kind: 'requires', target: '9/thm-9.2' },
@@ -67,6 +69,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 337,
     statement:
       'Prove that for every $n \\ge 2$, every prime divisor $q$ of the Fermat number $F_n = 2^{2^n} + 1$ satisfies $q \\equiv 1 \\pmod{2^{n+2}}$.',
+    hint:
+      'From $2^{2^n} \\equiv -1 \\pmod{q}$, pin down $\\operatorname{ord}_q(2) = 2^{n+1}$ so $2^{n+1} \\mid (q - 1)$. For $n \\ge 2$, note that $8 \\mid (q - 1)$ makes $2$ a quadratic residue modulo $q$, allowing Euler’s Criterion to supply the extra factor of $2$.',
     keyIdea:
       'From $2^{2^n} \\equiv -1 \\pmod{q}$, order arithmetic pins down $\\operatorname{ord}_q(2) = 2^{n+1}$, giving $2^{n+1} \\mid (q - 1)$. That is still one factor of $2$ short of the desired $2^{n+2}$.\n\nWhen $n \\ge 2$, we gain the missing factor of $2$ by proving $2$ is a square modulo $q$. Either build the explicit square root $y = 2^{3m} - 2^m$ or use $q \\equiv 1 \\pmod{8}$ with the Second Supplement, then apply Fermat’s Little Theorem to get $2^{(q-1)/2} \\equiv 1 \\pmod{q}$.',
     steps: [
@@ -124,7 +128,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever an order bound on $2$ gives $q \\equiv 1 \\pmod{8}$, quadratic reciprocity upgrades the exponent condition to $2^{(q-1)/2} \\equiv 1 \\pmod{q}$, gaining an extra factor of $2$ in the divisor of $q - 1$.',
     pitfall:
-      'Do not apply $q \\equiv 1 \\pmod{2^{n+2}}$ to $n = 0$ or $n = 1$, and do not overlook where $n \\ge 2$ enters the proof. At $F_0 = 3$ and $F_1 = 5$, only $3 \\equiv 1 \\pmod{2}$ and $5 \\equiv 1 \\pmod{4}$ hold.\n\nThe hypothesis $n \\ge 2$ is what guarantees $8 \\mid 2^{n+1} \\mid (q - 1)$, forcing $q \\equiv 1 \\pmod{8}$ and therefore $\\left(\\frac{2}{q}\\right) = +1$.',
+      'Applying $q \\equiv 1 \\pmod{2^{n+2}}$ to $n = 0$ or $n = 1$ fails immediately: $F_0 = 3$ satisfies only $3 \\equiv 1 \\pmod{2}$ and $F_1 = 5$ satisfies only $5 \\equiv 1 \\pmod{4}$.\n\nThe condition $n \\ge 2$ is precisely what forces $8 \\mid 2^{n+1} \\mid (q - 1)$, giving $q \\equiv 1 \\pmod{8}$ and $\\left(\\frac{2}{q}\\right) = +1$.',
     relations: [
       { kind: 'requires', target: '9/thm-9.2' },
       { kind: 'motivates', target: '9/we-9.22' },
@@ -142,6 +146,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 338,
     statement:
       'Let $n \\ge 1$ be a positive integer and write $n = 2^k m$ with $k \\ge 0$ and $m$ odd. Prove that every prime divisor $q$ of $2^n + 1$ satisfies $q \\equiv 1 \\pmod{2^{k+1}}$, and show further that if $n = p$ is an odd prime, then every prime divisor $q$ of $2^p + 1$ satisfies either $q = 3$ or $q \\equiv 1 \\pmod{2p}$.',
+    hint:
+      'Write $2^n + 1 = (2^m)^{2^k} + 1$ and compute the multiplicative order of $a = 2^m$ modulo $q$ for the first claim. When $n = p$ is an odd prime, track $\\operatorname{ord}_q(2)$ directly instead: which divisors of $2p$ do not divide $p$?',
     keyIdea:
       'When $n$ is not a power of $2$, write $n = 2^k m$ with $m$ odd to uncover a Fermat-type congruence $(2^m)^{2^k} \\equiv -1 \\pmod{q}$. Packing the odd factor $m$ into the base $a = 2^m$ fixes $\\operatorname{ord}_q(a) = 2^{k+1}$.\n\nFor the second part with $n = p$ an odd prime, keep the base as $2$ itself. Then $\\operatorname{ord}_q(2)$ must divide $2p$ without dividing $p$, leaving only the two options $2$ and $2p$.',
     steps: [
@@ -172,7 +178,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'For prime divisors of $b^n + 1$, absorbing the odd part of $n = 2^k m$ into the base $a = b^m$ isolates the pure $2$-power order $2^{k+1}$, whereas testing the raw base $b$ when $n = p$ is prime restricts $\\operatorname{ord}_q(b)$ to $\\{2, 2p\\}$.',
     pitfall:
-      'Do not drop the exceptional prime $q = 3$ when $n = p$ is an odd prime. Since $2^p + 1 \\equiv (-1)^p + 1 = 0 \\pmod{3}$, $3$ divides $2^p + 1$ for every odd $p$, corresponding to order $2$.\n\nAlso avoid extending $q \\equiv 1 \\pmod{2n}$ to composite odd $n$. At $n = 15$, $2^{15} + 1 = 3^2 \\cdot 11 \\cdot 331$ is divisible by $11 \\not\\equiv 1 \\pmod{30}$ because $\\operatorname{ord}_{11}(2) = 10$ is a proper divisor of $30$.',
+      'Overlooking the prime $q = 3$ when $n = p$ is an odd prime misses a guaranteed divisor: $2^p + 1 \\equiv (-1)^p + 1 = 0 \\pmod{3}$ holds for every odd $p$, corresponding to order $2$.\n\nExtending $q \\equiv 1 \\pmod{2n}$ to composite odd $n$ also fails: $2^{15} + 1 = 3^2 \\cdot 11 \\cdot 331$ is divisible by $11 \\not\\equiv 1 \\pmod{30}$ because $\\operatorname{ord}_{11}(2) = 10$ is a proper divisor of $30$.',
     relations: [
       { kind: 'requires', target: '9/thm-9.2' },
       { kind: 'motivates', target: '9/l3.1' },
@@ -189,6 +195,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 338,
     statement:
       'Prove that every odd prime divisor $p$ of $n^2 + 1$ ($n \\in \\mathbb{Z}$) satisfies $p \\equiv 1 \\pmod{4}$, and deduce that there are infinitely many primes congruent to $1 \\pmod{4}$.',
+    hint:
+      'From $n^2 \\equiv -1 \\pmod{p}$, apply the First Supplement (Theorem 9.14) to pin $p \\bmod 4$. To prove infinitude in Euclid’s style, build $N = (2p_1 \\cdots p_k)^2 + 1$ so $N$ stays odd and coprime to every $p_i$.',
     keyIdea:
       'Any odd prime $p \\mid (n^2 + 1)$ satisfies $n^2 \\equiv -1 \\pmod{p}$, which is the exact condition $\\left(\\frac{-1}{p}\\right) = +1$ characterizing $p \\equiv 1 \\pmod{4}$.\n\nBecause every odd prime factor of a square plus $1$ lands in that class, Euclid’s argument adapts via $N = (2p_1 p_2 \\cdots p_k)^2 + 1$. The factor of $2$ keeps $N$ odd, and adding $1$ rules out every listed prime.',
     steps: [
@@ -218,7 +226,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'Whereas the linear expression $4P - 1$ suffices to produce primes congruent to $3 \\pmod{4}$ (Thm 2.10), forcing primes into $1 \\pmod{4}$ requires a quadratic polynomial: $(2P)^2 + 1$ guarantees that every prime factor makes $-1$ a quadratic residue.',
     pitfall:
-      'Do not omit the factor of $2$ in Euclid’s construction by setting $N = (p_1 p_2 \\cdots p_k)^2 + 1$. Since every $p_i \\equiv 1 \\pmod{4}$ is odd, that number is congruent to $2 \\pmod{4}$ and is even.\n\nThat lets the prime factor $q = 2 \\not\\equiv 1 \\pmod{4}$ slip in. Including $2$ inside the square keeps $N$ odd, or you must divide out the single factor of $2$ first.',
+      'Omitting the factor of $2$ in Euclid’s construction via $N = (p_1 p_2 \\cdots p_k)^2 + 1$ makes $N \\equiv 2 \\pmod{4}$ because every $p_i \\equiv 1 \\pmod{4}$ is odd.\n\nThat lets the even prime $q = 2 \\not\\equiv 1 \\pmod{4}$ enter as a divisor; placing $2$ inside the square keeps $N$ odd, or you must divide out the single factor of $2$ first.',
     relations: [
       { kind: 'requires', target: '9/thm-9.14' },
       { kind: 'motivates', target: '9/we-9.24' },
@@ -235,6 +243,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 339,
     statement:
       'Prove that every odd prime divisor $p$ of $n^4 + 1$ satisfies $p \\equiv 1 \\pmod{8}$, and deduce that there are infinitely many primes congruent to $1 \\pmod{8}$.',
+    hint:
+      'For any odd prime $p \\mid (n^4 + 1)$, rewrite $n^4 \\equiv -1 \\pmod{p}$ and determine $\\operatorname{ord}_p(n)$ using Theorem 9.2. Then adapt Euclid’s construction by evaluating $(2p_1 \\cdots p_k)^4 + 1$.',
     keyIdea:
       'To force prime divisors into $1 \\pmod{8}$ instead of $1 \\pmod{4}$, replace $n^2 + 1$ by $n^4 + 1 = \\Phi_8(n)$. Any odd prime $p \\mid (n^4 + 1)$ satisfies $n^4 \\equiv -1 \\pmod{p}$, which pins down $\\operatorname{ord}_p(n) = 8 \\mid (p - 1)$, and evaluating at $2p_1 \\cdots p_k$ then completes the Euclid-style proof.',
     steps: [
@@ -264,7 +274,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'Evaluating a cyclotomic polynomial at $mP$ (here $\\Phi_8(2p_1 \\cdots p_k)$) excludes $2$ and every listed prime while forcing $\\operatorname{ord}_q(2p_1 \\cdots p_k) = m$, yielding an elementary proof of Dirichlet’s theorem for $p \\equiv 1 \\pmod{m}$.',
     pitfall:
-      'Do not replace $n^4 + 1 = \\Phi_8(n)$ with a quadratic such as $n^2 - 2$ or $n^2 + 2$ when chasing primes $p \\equiv 1 \\pmod{8}$.\n\nOdd prime divisors of $n^2 - 2$ satisfy $\\left(\\frac{2}{p}\\right) = +1$, which also permits $p \\equiv 7 \\pmod{8}$, as in $3^2 - 2 = 7$. Likewise $n^2 + 2$ permits $p \\equiv 3 \\pmod{8}$; isolating $1 \\pmod{8}$ alone requires forcing exact order $8$ via $n^4 + 1$.',
+      'Replacing $n^4 + 1 = \\Phi_8(n)$ with a quadratic such as $n^2 - 2$ or $n^2 + 2$ fails to isolate $p \\equiv 1 \\pmod{8}$.\n\nOdd prime divisors of $n^2 - 2$ satisfy $\\left(\\frac{2}{p}\\right) = +1$, which also admits $p \\equiv 7 \\pmod{8}$ (as in $3^2 - 2 = 7$), while $n^2 + 2$ admits $p \\equiv 3 \\pmod{8}$; pinning $1 \\pmod{8}$ requires exact order $8$ via $n^4 + 1$.',
     relations: [
       { kind: 'requires', target: '9/thm-9.2' },
     ],
@@ -281,6 +291,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 340,
     statement:
       'Determine whether $x^2 \\equiv 29 \\pmod{53}$ is solvable, and if so, find all solutions modulo $53$.',
+    hint:
+      'Evaluate $\\left(\\frac{29}{53}\\right)$ via Quadratic Reciprocity first. Because $53 \\equiv 5 \\pmod{8}$, inspect $29^{13} \\pmod{53}$: if it equals $-1$, multiply by $2^{26} \\equiv -1 \\pmod{53}$ to obtain an even exponent whose square root is immediate.',
     keyIdea:
       'Before hunting for a square root of $29$ modulo $53$, use Quadratic Reciprocity to confirm solvability in one line. Once $\\left(\\frac{29}{53}\\right) = +1$, note that $53 \\equiv 5 \\pmod{8}$, so Euler’s Criterion gives $29^{26} \\equiv 1$ and hence $29^{13} \\equiv \\pm 1 \\pmod{53}$.\n\nWhen $29^{13} \\equiv -1$, multiplying by the quadratic non-residue $2^{26} \\equiv -1$ restores $+1$ and raises the exponent of $29$ to an even number, letting us extract a square root directly.',
     steps: [
@@ -314,7 +326,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'For any prime $p \\equiv 5 \\pmod{8}$ and quadratic residue $a$, check $a^{(p-1)/4} \\pmod{p}$: if it equals $+1$, then $x \\equiv a^{(p+3)/8}$ is a square root; if it equals $-1$, multiplying by $2^{(p-1)/2} \\equiv -1$ gives the explicit root $x \\equiv 2^{(p-1)/4} a^{(p+3)/8} \\pmod{p}$.',
     pitfall:
-      'Do not apply the $p \\equiv 3 \\pmod{4}$ shortcut $x \\equiv a^{(p+1)/4} \\pmod{p}$ when $p \\equiv 5 \\pmod{8}$, since $(53 + 1)/4$ is not even an integer. Also remember to report both roots, $33$ and $53 - 33 = 20$.\n\nFor $p \\equiv 5 \\pmod{8}$, always evaluate $a^{(p-1)/4} \\pmod{p}$ first. The formula $a^{(p+3)/8}$ works only when that value is $+1$; getting $-1$ requires multiplying by $2^{(p-1)/4}$.',
+      'Applying the $p \\equiv 3 \\pmod{4}$ formula $x \\equiv a^{(p+1)/4} \\pmod{p}$ when $p \\equiv 5 \\pmod{8}$ fails immediately because $(53 + 1)/4$ is not an integer. Remember as well to report both roots, $33$ and $53 - 33 = 20$.\n\nFor $p \\equiv 5 \\pmod{8}$, evaluate $a^{(p-1)/4} \\pmod{p}$ first: $a^{(p+3)/8}$ works only when that check gives $+1$, whereas $-1$ requires multiplying by $2^{(p-1)/4}$.',
     relations: [
       { kind: 'requires', target: '9/thm-9.12' },
       { kind: 'requires', target: '9/thm-9.14' },
@@ -333,6 +345,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 341,
     statement:
       'Let $p$ be an odd prime and $c \\in \\mathbb{F}_p$. Using Legendre character sums, compute the exact number $N_p(c)$ of solutions $(x, y) \\in \\mathbb{F}_p^2$ to $x^2 + y^2 \\equiv c \\pmod{p}$ for both $c \\equiv 0$ and $c \\not\\equiv 0 \\pmod{p}$, and deduce that every residue modulo $p$ is a sum of two squares in $\\mathbb{F}_p$.',
+    hint:
+      'Separate $c \\equiv 0$ from $c \\not\\equiv 0 \\pmod{p}$, and write the number of solutions for a fixed $a = x^2$ as $(1 + (\\frac{a}{p}))(1 + (\\frac{c - a}{p}))$. Expand over $a \\in \\mathbb{F}_p$, drop the vanishing linear sums, and substitute $b = a^{-1}$ in the product sum.',
     keyIdea:
       'Pairing squares $x^2$ and $y^2$ directly is awkward because quadratic residues sit irregularly inside $\\mathbb{F}_p$. Instead, count roots of $x^2 \\equiv a$ and $y^2 \\equiv c - a$ algebraically using the indicator $1 + \\left(\\frac{u}{p}\\right)$.\n\nBoth linear Legendre sums vanish by Theorem 9.12(2), leaving only the quadratic sum $\\sum_a \\left(\\frac{a(c - a)}{p}\\right)$. Factoring out $a^2$ and setting $b = a^{-1}$ evaluates it cleanly.',
     steps: [
@@ -385,6 +399,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 342,
     statement:
       'Let $F_n = 2^{2^n} + 1$ ($n \\ge 1$) be a Fermat prime (for example $F_1 = 5, F_2 = 17, F_3 = 257, F_4 = 65537$). Prove that $3$ is a primitive root modulo $F_n$.',
+    hint:
+      'Observe that $\\varphi(F_n) = 2^{2^n}$ has $2$ as its only prime divisor. What single Legendre-symbol check (via Euler’s Criterion) therefore certifies that $3$ has full order $2^{2^n}$ modulo $F_n$, and what is $F_n \\bmod 12$ for $n \\ge 1$?',
     keyIdea:
       'Proving that a fixed small integer is a primitive root for an entire infinite family of primes is unusual, so look at $\\varphi(F_n) = F_n - 1 = 2^{2^n}$.\n\nBecause $2$ is the only prime dividing $2^{2^n}$, the primitive-root test collapses to a single half-power check $3^{(F_n - 1)/2} \\not\\equiv 1 \\pmod{F_n}$. Euler’s Criterion identifies that condition with $\\left(\\frac{3}{F_n}\\right) = -1$.',
     steps: [

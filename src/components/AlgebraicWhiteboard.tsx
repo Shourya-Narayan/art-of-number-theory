@@ -643,6 +643,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   const showLowProb = item.priority === 'low-prob' || item.priority === 'both';
   const hasAltSolutions = Boolean(item.altSolutions && item.altSolutions.length > 0);
   const showSteps = !practiceMode || solutionRevealed;
+  const showPracticeHintOnly = Boolean(practiceMode && !solutionRevealed && item.hint);
   const maxVisibleStepIdx =
     !practiceMode || revealAllSteps ? steps.length - 1 : activeStepIdx;
   const visibleSteps = showSteps ? steps.slice(0, maxVisibleStepIdx + 1) : [];
@@ -687,7 +688,11 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
     ];
 
     if (!practiceMode || keyIdeaVisible || solutionRevealed) {
-      list.push({ id: 'wb-sec-idea', label: 'Core Idea', kind: 'section' });
+      list.push({
+        id: 'wb-sec-idea',
+        label: showPracticeHintOnly ? 'Hint' : 'Core Idea',
+        kind: 'section',
+      });
     }
 
     if ((!practiceMode || solutionRevealed) && item.toyExample) {
@@ -730,6 +735,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
     practiceMode,
     keyIdeaVisible,
     solutionRevealed,
+    showPracticeHintOnly,
     showSteps,
     visibleStepCount,
     steps,
@@ -1280,10 +1286,15 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                   type="button"
                   id="revealKeyIdeaBtn"
                   onClick={onShowKeyIdea}
+                  title={
+                    item.hint
+                      ? 'Reveal a spoiler-free hint without showing the answer or full strategy'
+                      : 'Reveal the core idea before stepping through the solution'
+                  }
                   className="tool-btn border border-[var(--blue)]/40 text-[var(--blue)] bg-[var(--blue)]/10 hover:bg-[var(--blue)]/15 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
                 >
                   <Lightbulb size={14} />
-                  <span>Key Idea</span>
+                  <span>{item.hint ? 'Hint' : 'Key Idea'}</span>
                 </button>
               )}
               <button
@@ -1308,27 +1319,33 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           </div>
         )}
 
-        {/* Core Idea Callout */}
+        {/* Spoiler-Free Practice Hint OR Core Idea Callout */}
         {(!practiceMode || keyIdeaVisible || solutionRevealed) && (
           <div
             ref={(el) => {
               sectionRefs.current['wb-sec-idea'] = el;
             }}
             data-outline-section="wb-sec-idea"
+            data-testid={showPracticeHintOnly ? 'practice-hint-callout' : 'core-idea-callout'}
             className="marker-wash-blue px-4 sm:px-5 py-4 space-y-3"
           >
             <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--blue)]">
               <Lightbulb size={14} />
-              <span>Core Idea</span>
+              <span>{showPracticeHintOnly ? 'Hint' : 'Core Idea'}</span>
             </div>
             <StructuredMathText
-              text={item.keyIdea}
+              text={showPracticeHintOnly ? item.hint! : item.keyIdea}
               className="text-[15px] leading-[1.75] text-[var(--ink)]"
               variant="compact"
               tone="blue"
               parseOptions={CALLOUT_PARSE_OPTIONS}
             />
-            {item.whyItWorks && (
+            {showPracticeHintOnly && (
+              <p className="text-[12px] text-[var(--muted)] leading-snug pt-0.5 m-0">
+                Try working from this nudge first. Open Step 1 or Reveal All above when you are ready for the full strategy.
+              </p>
+            )}
+            {!showPracticeHintOnly && item.whyItWorks && (
               <div className="pt-3 border-t border-[var(--blue)]/20 space-y-1">
                 <div className="text-[11.5px] font-bold uppercase tracking-wider text-[var(--blue)]">
                   Why This Works

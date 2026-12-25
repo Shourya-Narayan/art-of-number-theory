@@ -13,6 +13,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 261,
     statement:
       'For all real numbers $x, y \\in \\mathbb{R}$, prove that $\\lfloor 2x \\rfloor + \\lfloor 2y \\rfloor \\ge \\lfloor x \\rfloor + \\lfloor y \\rfloor + \\lfloor x + y \\rfloor$, and determine exactly when equality holds.',
+    hint:
+      'Use Theorem 7.2(1) to subtract $\\lfloor x \\rfloor$ and $\\lfloor y \\rfloor$ from both sides so the inequality depends only on the fractional parts $u = \\{x\\}$ and $v = \\{y\\}$ in $[0, 1)$. Assume $u \\ge v$ and split at $u = \\frac{1}{2}$ and $u + v = 1$.',
     keyIdea:
       'Strip out the integer anchors $\\lfloor x \\rfloor$ and $\\lfloor y \\rfloor$ using integer-shift invariance (Thm 7.2(1)) so only fractional parts $\\{x\\}, \\{y\\} \\in [0, 1)$ remain, then order $\\{x\\} \\ge \\{y\\}$.',
     steps: [
@@ -67,6 +69,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 262,
     statement:
       'Suppose $r$ is a real number satisfying $\\left\\lfloor r + \\frac{19}{100} \\right\\rfloor + \\left\\lfloor r + \\frac{20}{100} \\right\\rfloor + \\cdots + \\left\\lfloor r + \\frac{91}{100} \\right\\rfloor = 546$. Find $\\lfloor 100r \\rfloor$.',
+    hint:
+      'Count how many terms appear in the sum and notice that every term equals either $\\lfloor r \\rfloor$ or $\\lfloor r \\rfloor + 1$. Divide $546$ by the term count to determine $\\lfloor r \\rfloor$ and pinpoint the exact index where the floor jumps by $+1$.',
     keyIdea:
       'All $73$ summands take at most two consecutive integer values $\\lfloor r \\rfloor$ and $\\lfloor r \\rfloor + 1$; divide $546$ by $73$ to lock $\\lfloor r \\rfloor = 7$ and count the exact jump index where $\\lfloor r + k/100 \\rfloor$ switches from $7$ to $8$.',
     steps: [
@@ -121,6 +125,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 263,
     statement:
       'Let $x \\ge 0$ be a nonnegative real number. Prove that $\\sum_{k=0}^{\\infty} \\left\\lfloor \\frac{x + 2^k}{2^{k+1}} \\right\\rfloor = \\lfloor x \\rfloor$. What changes if $x < 0$?',
+    hint:
+      'Rewrite each term $\\left\\lfloor \\frac{x + 2^k}{2^{k+1}} \\right\\rfloor$ as $\\left\\lfloor \\frac{x}{2^{k+1}} + \\frac{1}{2} \\right\\rfloor$ and apply Hermite’s Identity for $n = 2$ to telescope the partial sums. Check carefully what happens to $\\lfloor x / 2^{K+1} \\rfloor$ when $x < 0$.',
     keyIdea:
       'Rewrite each summand using the $n = 2$ specialization of Hermite’s Identity (Thm 7.5), $\\left\\lfloor y + \\frac{1}{2} \\right\\rfloor = \\lfloor 2y \\rfloor - \\lfloor y \\rfloor$, to telescope the partial sums to $\\lfloor x \\rfloor - \\lfloor x / 2^{K+1} \\rfloor$.',
     steps: [
@@ -174,6 +180,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 263,
     statement:
       'Let $a$ and $b$ be positive integers. Prove that the number of nonnegative integer triples $(x, y, z) \\in \\mathbb{Z}_{\\ge 0}^3$ satisfying $ax + by + z = ab$ is $\\frac{(a + 1)(b + 1) + \\gcd(a, b) + 1}{2}$.',
+    hint:
+      'Eliminate $z \\ge 0$ to turn the equation into the lattice inequality $ax + by \\le ab$ over $x, y \\ge 0$. Count the valid $y$ values for each $0 \\le x \\le b$ as a floor sum, then apply Theorem 7.7.',
     keyIdea:
       'Project triples $(x, y, z) \\in \\mathbb{Z}_{\\ge 0}^3$ onto lattice points $(x, y)$ satisfying $ax + by \\le ab$, sum $\\lfloor a - \\frac{a}{b}x \\rfloor + 1$ over $0 \\le x \\le b$, and invoke Gauss’s general identity (Thm 7.7).',
     steps: [
@@ -253,6 +261,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 264,
     statement:
       'For any positive integer $N \\in \\mathbb{Z}_{>0}$, establish both identities: (1) $\\tau(N) = \\sum_{k=1}^N \\left(\\left\\lfloor \\frac{N}{k} \\right\\rfloor - \\left\\lfloor \\frac{N - 1}{k} \\right\\rfloor\\right)$; (2) $N = \\sum_{n=1}^{2N} \\tau(n) - \\sum_{m=1}^N \\left\\lfloor \\frac{2N}{m} \\right\\rfloor$.',
+    hint:
+      'Start from Theorem 7.8: $\\sum_{n=1}^M \\tau(n) = \\sum_{k=1}^M \\lfloor M/k \\rfloor$. For (1), subtract the identity at $N - 1$ from the identity at $N$; for (2), evaluate at $M = 2N$ and notice what $\\lfloor 2N/m \\rfloor$ equals for $N < m \\le 2N$.',
     keyIdea:
       'Both identities follow directly from the Floor–Divisor Summation Bridge (Thm 7.8) applied to $\\sum_{n=1}^M \\tau(n) = \\sum_{k=1}^M \\lfloor M/k \\rfloor$: take discrete differences at $N$ and $N - 1$ for Part 1, and split the $2N$ sum at $m = N$ for Part 2.',
     steps: [
@@ -303,6 +313,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 265,
     statement:
       'Let $\\{a_n\\}_{n=1}^\\infty = \\{2, 3, 5, 6, 7, 8, 10, \\dots\\}$ be the increasing sequence of all positive integers that are not perfect squares. Prove that for every positive integer $n \\in \\mathbb{Z}_{>0}$, $a_n = n + \\left\\lfloor \\sqrt{n} + \\frac{1}{2} \\right\\rfloor$.',
+    hint:
+      'Let $m = \\lfloor \\sqrt{n} + \\frac{1}{2} \\rfloor$, translate that floor into the strict inequality $m - \\frac{1}{2} < \\sqrt{n} < m + \\frac{1}{2}$, and square it to show that $n + m$ sits strictly between $m^2$ and $(m + 1)^2$.',
     keyIdea:
       'Set $m = \\left\\lfloor \\sqrt{n} + \\frac{1}{2} \\right\\rfloor$. Squaring the strict sandwich $m - \\frac{1}{2} < \\sqrt{n} < m + \\frac{1}{2}$ places $n + m$ strictly between $m^2$ and $(m+1)^2$, showing that $\\{1, \\dots, n + m\\}$ contains exactly $m$ squares and therefore $n$ non-squares.',
     steps: [
@@ -353,6 +365,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 266,
     statement:
       'Let $\\phi = \\frac{1 + \\sqrt{5}}{2}$ be the golden ratio, and define $a_n = \\lfloor n\\phi \\rfloor$ and $b_n = \\lfloor n\\phi^2 \\rfloor$ for $n \\in \\mathbb{Z}_{>0}$. Prove that $\\{a_n\\}$ and $\\{b_n\\}$ partition $\\mathbb{Z}_{>0}$, that $b_n = a_n + n$, and that $a_{a_n + 1} = b_n + 1$ for every $n \\ge 1$.',
+    hint:
+      'Divide $\\phi^2 = \\phi + 1$ by $\\phi^2$ to verify Beatty’s condition (Theorem 7.10) and deduce $b_n = a_n + n$. For $a_{a_n + 1}$, write $a_n = n\\phi - \\{n\\phi\\}$ inside $(a_n + 1)\\phi$ and bound the leftover fractional term.',
     keyIdea:
       'Use $\\phi^2 = \\phi + 1$ to obtain $\\frac{1}{\\phi} + \\frac{1}{\\phi^2} = 1$ (triggering Beatty’s Theorem) and $b_n = a_n + n$, then substitute $a_n = n\\phi - \\{n\\phi\\}$ inside $(a_n + 1)\\phi$ to trap it strictly between $b_n + 1$ and $b_n + 2$.',
     steps: [
@@ -405,6 +419,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 266,
     statement:
       'Prove that for every positive integer $n \\in \\mathbb{Z}_{>0}$, $\\left\\lfloor (3 + \\sqrt{5})^n \\right\\rfloor$ is odd, and in fact $2^n$ divides $\\left\\lfloor (3 + \\sqrt{5})^n \\right\\rfloor + 1$.',
+    hint:
+      'Introduce the conjugate $\\beta = 3 - \\sqrt{5} \\in (0, 1)$ and set $S_n = \\alpha^n + \\beta^n$. Relate $\\lfloor \\alpha^n \\rfloor + 1$ directly to $S_n$ via Theorem 7.11, then prove $2^n \\mid S_n$ using the second-order recurrence for $S_n$.',
     keyIdea:
       'Pair $\\alpha = 3 + \\sqrt{5}$ with $\\beta = 3 - \\sqrt{5} \\in (0, 1)$ via Thm 7.11(1) to identify $\\lfloor \\alpha^n \\rfloor + 1 = S_n = \\alpha^n + \\beta^n$, then prove $2^n \\mid S_n$ by 2-step induction on the quadratic recurrence $S_{n+2} = 6S_{n+1} - 4S_n$.',
     steps: [
@@ -456,6 +472,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 267,
     statement:
       'Solve the following system of equations over $\\mathbb{R}$: $x + \\lfloor y \\rfloor + \\{z\\} = 200.0$, $\\{x\\} + y + \\lfloor z \\rfloor = 190.1$, $\\lfloor x \\rfloor + \\{y\\} + z = 178.8$.',
+    hint:
+      'Add all three equations together first and simplify using $t + \\lfloor t \\rfloor + \\{t\\} = 2t$ to obtain $x + y + z$. Subtract each original equation from that sum to isolate one integer floor plus one fractional part.',
     keyIdea:
       'Since each variable appears once as $t$, once as $\\lfloor t \\rfloor$, and once as $\\{t\\}$, summing all three equations uses $t + \\lfloor t \\rfloor + \\{t\\} = 2t$ to yield $x + y + z = 284.45$. Subtracting each equation from $x + y + z$ then isolates one integer floor plus one fractional part.',
     steps: [

@@ -17,6 +17,8 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 374,
     statement:
       'Let $P(X) \\in \\mathbb{Z}[X]$ be a polynomial with integer coefficients, and suppose there exist four pairwise distinct integers $a, b, c, d$ such that $P(a) = P(b) = P(c) = P(d) = 5$. Prove that there is no integer $n$ with $P(n) = 8$. More generally, show that $P(n) \\notin \\{2, 3, 4, 6, 7, 8\\}$ for every $n \\in \\mathbb{Z}$.',
+    hint:
+      'Apply Theorem 10.3 to the shifted polynomial $P(X) - 5$: since $a, b, c, d$ are four distinct roots in $\\mathbb{Z}$, factor out $(X - a)(X - b)(X - c)(X - d)$ in $\\mathbb{Z}[X]$ and bound the smallest possible product of four distinct nonzero integers.',
     keyIdea:
       'Seeing $P \\in \\mathbb{Z}[X]$ take the same value $5$ at four distinct integers suggests shifting by $5$ so that $(X - a)(X - b)(X - c)(X - d)$ divides $P(X) - 5$ in $\\mathbb{Z}[X]$; at any integer $n$ with $P(n) \\neq 5$, four distinct nonzero linear factors force $|P(n) - 5| \\ge 1 \\cdot 1 \\cdot 2 \\cdot 2 = 4$.',
     steps: [
@@ -85,6 +87,8 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 375,
     statement:
       'Let $p$ be a prime and $d \\ge 1$ be any positive integer. Prove that the congruence $x^d \\equiv 1 \\pmod{p}$ has **exactly** $g = \\gcd(d, p - 1)$ incongruent solutions modulo $p$.',
+    hint:
+      'First use Bézout on $g = \\gcd(d, p - 1)$ with Fermat’s Little Theorem to show $x^d \\equiv 1 \\iff x^g \\equiv 1 \\pmod{p}$. Then factor $X^{p-1} - 1 = (X^g - 1)H(X)$ in $\\mathbb{F}_p[X]$ and squeeze both factors using Theorem 10.7.',
     keyIdea:
       'An exact root count modulo a prime $p$ invites a two-sided squeeze via Lagrange’s Theorem (Thm 10.7).\n\nFirst combine Bézout’s identity with Fermat’s Little Theorem to reduce $x^d \\equiv 1$ to $x^g \\equiv 1$ where $g = \\gcd(d, p - 1)$. Then factor $X^{p-1} - 1 = (X^g - 1)H(X)$ in $\\mathbb{F}_p[X]$ so both factors must attain their degree upper bounds.',
     steps: [
@@ -145,6 +149,8 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 376,
     statement:
       'Let $P \\in \\mathbb{Z}[X]$ and $x \\in \\mathbb{Z}$.\n(a) Prove that if $P(P(P(x))) = x$, then $P(x) = x$.\n(b) More generally, if $P^{(k)}(x) = x$ for some $k \\ge 1$, prove that $P(x) = x$ whenever $k$ is odd, and $P(P(x)) = x$ whenever $k$ is even.',
+    hint:
+      'Before invoking Theorem 10.5 on $P^{(k)}(x) = x$, choose the smallest positive integer $m$ with $P^{(m)}(x) = x$ so the cycle elements $x, P(x), \\dots, P^{(m-1)}(x)$ are pairwise distinct and $m \\mid k$.',
     keyIdea:
       'Given an arbitrary iterate condition $P^{(k)}(x) = x$, the orbit may revisit $x$ before step $k$, so Theorem 10.5 cannot be applied until the vertices are known to be distinct; passing to the minimal return time $m \\ge 1$ guarantees pairwise distinct vertices and $m \\mid k$, forcing $m \\in \\{1, 2\\}$.',
     steps: [
@@ -203,6 +209,8 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 376,
     statement:
       'Let $P(X) \\in \\mathbb{Q}[X]$ be a **monic** polynomial of degree $d \\ge 1$ such that $P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$. Prove that\n$$g := \\gcd\\{P(n) : n \\in \\mathbb{Z}\\} \\mid d!,$$\nand show that the bound $g = d!$ is sharp.',
+    hint:
+      'Express the $d$-th forward difference $\\Delta^d P(0)$ in two ways: once as an integer linear combination of $P(0), P(1), \\dots, P(d)$ and once in terms of the leading coefficient of a monic degree-$d$ polynomial. Test $P(X) = X(X-1)\\cdots(X-d+1)$ for sharpness.',
     keyIdea:
       'To bound a common divisor of $P(n)$ without knowing the lower coefficients of a monic degree-$d$ polynomial, isolate its leading coefficient using an integer combination of evaluations.\n\nThe $d$-th forward difference $\\Delta^d P(0)$ equals $d!$ on one side and an integer combination of $P(0), P(1), \\dots, P(d)$ on the other.',
     steps: [
@@ -257,6 +265,8 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 377,
     statement:
       'Consider $P(X) = X^4 + 1 \\in \\mathbb{Z}[X]$.\n(a) Prove that $P(X)$ is **irreducible in $\\mathbb{Q}[X]$**.\n(b) Prove that for **every** prime $p$, $P(X)$ is **reducible in $\\mathbb{F}_p[X]$** (showing that the mod-$p$ irreducibility test is sufficient, not necessary).',
+    hint:
+      'In (a), shift $X = Y + 1$ so Eisenstein’s Criterion applies at $p = 2$. In (b), check $p = 2$ directly, and for odd $p$ factor $X^4 + 1$ using a square root of $-1$, $2$, or $-2$ modulo $p$ via multiplicativity of the Legendre symbol.',
     keyIdea:
       'The constant term $1$ blocks direct Eisenstein on $X^4 + 1$, so testing the shift $X = Y + 1$ reveals Eisenstein at $p = 2$ and proves irreducibility over $\\mathbb{Q}$.\n\nLocally modulo an odd prime $p$, rewriting $X^4 + 1$ as three differences of squares shows that at least one of $-1, 2, -2$ is a quadratic residue by multiplicativity of the Legendre symbol.',
     steps: [
@@ -323,6 +333,8 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 10.6 · Four Conjugates of X⁴ − 10X² + 1 & Failure of Quadratic Factors',
     statement:
       'Find the minimal polynomial $m_\\alpha(X) \\in \\mathbb{Q}[X]$ of $\\alpha = \\sqrt{2} + \\sqrt{3}$ and prove rigorously that it is irreducible over $\\mathbb{Q}$. (Bonus: verify that $m_\\alpha(X)$ is also reducible modulo every prime $p$.)',
+    hint:
+      'Square $\\alpha = \\sqrt{2} + \\sqrt{3}$ twice to build a monic quartic $P(X) \\in \\mathbb{Z}[X]$ with roots $\\pm\\sqrt{2} \\pm \\sqrt{3}$. Rule out linear factors by Theorem 10.6, and check the three products $(X - \\alpha)(X - \\beta)$ to rule out rational quadratics.',
     keyIdea:
       'Squaring $\\alpha = \\sqrt{2} + \\sqrt{3}$ twice eliminates the radicals and produces the monic quartic $P(X) = X^4 - 10X^2 + 1$.\n\nRather than equating indeterminate quadratic coefficients, list all four roots $\\pm\\sqrt{2} \\pm \\sqrt{3}$. The Rational Root Theorem rules out linear factors, and checking the three pairings of $\\sqrt{2} + \\sqrt{3}$ with its conjugates rules out quadratic factors.',
     steps: [
@@ -394,6 +406,8 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 380,
     statement:
       'Prove that for every positive integer $k \\ge 1$, there exists a prime number $p$ such that all $2k$ flanking integers $p - k, \\dots, p - 1, p + 1, \\dots, p + k$ are divisible by the square of a prime (and in particular composite).',
+    hint:
+      'Assign $2k$ distinct primes $q_j$ to the offsets $j \\in \\{\\pm 1, \\dots, \\pm k\\}$ and require $x \\equiv -j \\pmod{q_j^2}$ via CRT. How big must each $q_j$ be chosen so that $\\gcd(x, \\prod q_j^2) = 1$ holds and Dirichlet’s Theorem supplies a prime $p$?',
     keyIdea:
       'Wanting $2k$ flanking neighbors $p + j$ divisible by prime squares points to assigning a distinct prime $q_j$ to each offset via CRT ($x \\equiv -j \\pmod{q_j^2}$); to lift $x$ to a prime $p$ via Dirichlet’s Theorem, the crucial safeguard is choosing every $q_j > k$ so that $q_j \\nmid j$ and $\\gcd(a, M) = 1$ holds automatically.',
     steps: [
@@ -458,6 +472,8 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     page: 381,
     statement:
       'Prove that for any positive integers $k, m, B \\ge 1$, there exist $k$ consecutive positive integers $x + 1, x + 2, \\dots, x + k$ such that every one of them is composite and has at least $m$ distinct prime divisors strictly greater than $B$.',
+    hint:
+      'Pick $km$ distinct primes strictly greater than $B$ and group them into $k$ disjoint products $M_1, \\dots, M_k$ of $m$ primes each. Solve $x \\equiv -i \\pmod{M_i}$ by CRT, and lift $x$ large enough so each $x + i$ strictly exceeds $M_i$.',
     keyIdea:
       'Whenever a problem asks for $k$ consecutive integers to each carry $m$ distinct prime factors exceeding $B$, budgeting $km$ distinct primes above $B$ into $k$ disjoint pools makes the bucket products $M_1, \\dots, M_k$ pairwise coprime for CRT; lifting $x > \\max_i M_i$ then guarantees compositeness even when $m = 1$.',
     steps: [

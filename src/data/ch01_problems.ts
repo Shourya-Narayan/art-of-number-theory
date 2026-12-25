@@ -20,6 +20,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     page: 40,
     statement:
       'Call a positive integer $n \\ge 2$ a "magic number" if for every $a, b \\in \\mathbb{Z}_{>0}$, $\\operatorname{lcm}(a, b) = n$ implies either $a = n$ or $b = n$. Which of the following are magic numbers? (i) $100$, (ii) $128$, (iii) $127$, (iv) $121\\cdot 13$.',
+    hint:
+      'Try splitting a small composite like $6 = 2 \\cdot 3$ into coprime factors $u, v > 1$ to see what breaks the rule. Which positive integers $n \\ge 2$ have no nontrivial coprime factorization?',
     keyIdea:
       'Test a small composite number like $6$: since $\\operatorname{lcm}(2, 3) = 6$, any coprime factorization $n = uv$ with $1 < u, v < n$ breaks the condition. Only prime powers $n = p^k$ avoid such a split, so check whether prime powers are always magic numbers.',
     steps: [
@@ -74,6 +76,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     page: 40,
     statement:
       'Find the largest possible value of $\\gcd(2n + 9,\\; 6n^2 + 11n - 2)$ as $n$ ranges over all positive integers, and exhibit an $n$ attaining it.',
+    hint:
+      'Use Lemma 1.9 (or Lemma 1.19) to eliminate $n$ from $6n^2 + 11n - 2$ using $2n + 9$. Remember that $2n + 9$ is always odd, so check which divisors of the resulting constant are actually attainable.',
     keyIdea:
       'When asked for the maximum of $\\gcd(an + b, P(n))$, eliminate $n$ step by step using Lemma 1.9 until a constant $C$ remains. That gives an upper bound dividing $C$, and we still need to strip factors coprime to $an + b$ and exhibit an integer $n$ attaining the bound.',
     steps: [
@@ -141,6 +145,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     page: 41,
     statement:
       'Let $S \\subseteq \\mathbb{Z}_{\\ge 0}$ be a subset containing $0$ such that: (1) $1 \\notin S$; (2) if $a, b \\in S$, then $a + b \\in S$; (3) if $a, b \\in S$ with $a \\ge b$, then $a - b \\in S$. Determine which statements must be true: (i) $S$ is either $\\{0\\}$ or infinite; (ii) if $a, b \\in S$ are not both zero, then $\\gcd(a, b) \\in S$; (iii) $S$ contains an even positive integer; (iv) $S$ cannot contain two consecutive odd integers.',
+    hint:
+      'Extend $S$ symmetrically to negative integers by setting $I = S \\cup (-S)$ and verify that $I$ is closed under subtraction. Apply Theorem 1.15, and remember not to overlook the case $S = \\{0\\}$.',
     keyIdea:
       'Closure under both addition and nonnegative subtraction is the nonnegative half of an additive subgroup of $\\mathbb{Z}$. Mirroring $S$ across $0$ to form $I = S \\cup (-S)$ lets us apply Theorem 1.15 to classify every possible set $S$ at once.',
     steps: [
@@ -204,6 +210,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     statementDiagram: 'carrom-examples',
     statement:
       'Treat the unit square in the plane as a carrom board. Assume the striker is just a point, moving with no friction (so it goes forever), and that when it hits an edge, the angle of reflection is equal to the angle of incidence, as in real life. If the striker ever hits a corner it falls into the pocket and disappears. The trajectory of the striker is completely determined by its starting point $(x, y)$ and its initial velocity $\\overrightarrow{(p, q)}$.\n\nIf the striker eventually returns to its initial state (i.e. initial position and initial velocity), we define its bounce number to be the number of edges it hits before returning to its initial state for the first time. For example, the trajectory with initial state $[(.5, .5);\\; \\overrightarrow{(1, 0)}]$ has bounce number $2$ and it returns to its initial state for the first time in $2$ time units. And the trajectory with initial state $[(.25, .75);\\; \\overrightarrow{(1, 1)}]$ has bounce number $4$.\n\n(a) Suppose the striker has initial state $[(.5, .5);\\; \\overrightarrow{(p, q)}]$. If $p > q \\ge 0$ then what is its velocity after it hits an edge for the first time? What if $q > p \\ge 0$? [2 marks]\n(b) Draw a trajectory with bounce number $5$ or justify why it is impossible. [3 marks]\n(c) Consider the trajectory with initial state $[(x, y);\\; \\overrightarrow{(p, 0)}]$ where $p$ is a positive integer. In how much time will the striker first return to its initial state? [2 marks]\n(d) What is the bounce number for the initial state $[(x, y);\\; \\overrightarrow{(p, q)}]$ where $p, q$ are relatively prime positive integers, assuming the striker never hits a corner? [8 marks]',
+    hint:
+      'Track the horizontal and vertical coordinates independently (or unfold the unit square into a grid of reflected squares). Count how many wall crossings occur along each axis before both position and velocity repeat.',
     keyIdea:
       'At each wall bounce, only one velocity component flips sign while the other stays untouched. That means the $x$- and $y$-coordinates evolve as independent one-dimensional oscillations.\n\nEquivalently, unfolding the square across its walls straightens the trajectory into a ray on $\\mathbb{Z}^2$, turning return to the initial state into a synchronization problem between two periods.',
     steps: [
@@ -314,6 +322,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     page: 43,
     statement:
       'Let $p$ be a prime number. What is the set of all possible values of $\\gcd(p^3 + p^2 + p + 11,\\; p^2 + 1)$? (A) $\\{1, 2, 5, 10\\}$ (B) $\\{2, 5, 10\\}$ (C) $\\{1, 5, 10\\}$ (D) $\\{1, 2, 10\\}$.',
+    hint:
+      'Perform one polynomial division of $p^3 + p^2 + p + 11$ by $p^2 + 1$ to leave a constant remainder. Then test $p = 2$ and odd primes $p \\ge 3$ separately to see which divisors of that constant occur.',
     keyIdea:
       'Whenever one argument in a polynomial $\\gcd$ has higher degree than the other, divide the higher-degree polynomial by the lower-degree one using Lemma 1.9. Here $p^3 + p^2 + p + 11$ divides neatly by $p^2 + 1$ with constant remainder $10$, and the hypothesis that $p$ is prime then restricts parity.',
     steps: [
@@ -372,6 +382,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     page: 44,
     statement:
       'A positive integer $N > 1$ divides $71, 104,$ and $159$ leaving the same remainder $r$. Find $3N + 4r$. (A) $53$ (B) $55$ (C) $57$ (D) $59$.',
+    hint:
+      'If $71$, $104$, and $159$ all leave the same remainder $r$ upon division by $N$, what must $N$ divide when you subtract one number from another? Remember to verify $N > 1$ before computing $3N + 4r$.',
     keyIdea:
       'When an unknown modulus $N$ leaves the same unknown remainder $r$ on several integers, subtracting the numbers eliminates $r$ altogether. Thus $N$ must divide every pairwise difference, narrowing $N$ to a divisor of $\\gcd(104 - 71, 159 - 104) = 11$.',
     steps: [
@@ -407,7 +419,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'A positive integer $N$ leaves the same remainder on $a, b, c$ if and only if $N$ divides $\\gcd(b - a,\\, c - b)$.',
     pitfall:
-      'Do not swap $N$ and $r$ when evaluating the final expression $3N + 4r$: substituting $N = 5, r = 11$ yields $3(5) + 4(11) = 59$, which is the distractor Option (D). Also note that checking the third difference $159 - 71 = 88$ is automatic since $88 = 33 + 55$, and remember $N > 1$ is what rules out $N = 1$.',
+      'Watch the variable order in $3N + 4r$: swapping $N$ and $r$ evaluates $3(5) + 4(11) = 59$, which is the distractor Option (D). Checking the third difference $159 - 71 = 88$ is redundant since $88 = 33 + 55$, and the condition $N > 1$ is what eliminates $N = 1$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.3' },
       { kind: 'requires', target: '1/thm-1.5' },
@@ -427,6 +439,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     page: 44,
     statement:
       'Three classes have $60$, $84$, and $108$ students respectively. They must be split into equal-sized groups such that each group contains the same number of students from each class (equivalently, maximum number of identical teams). What is the minimum possible number of students in each group? (A) $12$ (B) $15$ (C) $18$ (D) $21$.',
+    hint:
+      'Call the number of identical teams $k$. Since each class splits evenly across those $k$ teams, find the largest possible $k$ first, and check carefully whether the question asks for $k$ or for the team size.',
     keyIdea:
       'Since the total number of students $60 + 84 + 108 = 252$ is fixed, minimizing the size of each group is equivalent to maximizing the number of identical groups $k$. Because each class splits evenly across the $k$ groups, $k$ must be a common divisor of $60, 84,$ and $108$.',
     steps: [
@@ -480,6 +494,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     page: 45,
     statement:
       'Let $f: \\mathbb{Z} \\to \\mathbb{Z}$ satisfy $f(x + y) = f(x) + f(y) - 2f(x)f(y)$ for all $x, y \\in \\mathbb{Z}$. (a) Show that $f(0) = 0$ and the image of $f$ is contained in $\\{0, 1\\}$. (b) Characterize all such functions $f$ using ideals of $\\mathbb{Z}$.',
+    hint:
+      'Start by plugging $y = 0$ into the equation to find $f(0)$, and look for a linear change of variables $g(x) = 1 - 2f(x)$ that turns the right side into a product. For (b), inspect the zero set $f^{-1}(0)$.',
     keyIdea:
       'The bilinear term $-2f(x)f(y)$ in $f(x + y) = f(x) + f(y) - 2f(x)f(y)$ hints at factoring $(1 - 2f(x))(1 - 2f(y))$. Multiplying by $-2$ and adding $1$ turns the equation into $g(x + y) = g(x)g(y)$ for $g(x) = 1 - 2f(x)$.\n\nAlternatively, the zero-set $K = f^{-1}(0)$ is directly closed under subtraction, so Theorem 1.15 describes it as $d\\mathbb{Z}$.',
     steps: [
@@ -558,6 +574,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 1.8 · Reachable Cone Spanned by (1,2) and (2,1)',
     statement:
       'Starting at $(0, 0)$, a token can move in each step by either $v_1 = (1, 2)$ or $v_2 = (2, 1)$. Consider the two target points $P = (30, 63)$ and $Q = (100, 100)$. Which of $P, Q$ can be reached? (A) Both $P$ and $Q$ (B) Only $P$ (C) Only $Q$ (D) Neither $P$ nor $Q$.',
+    hint:
+      'Set $a(1, 2) + b(2, 1) = (X, Y)$ and solve explicitly for $a$ and $b$ in terms of $X$ and $Y$. Check both conditions required for a valid walk: integrality (divisibility by $3$) and nonnegativity ($a, b \\ge 0$).',
     keyIdea:
       'Asking whether $(X, Y)$ can be reached by nonnegative steps $(1, 2)$ and $(2, 1)$ is asking whether $a(1, 2) + b(2, 1) = (X, Y)$ has a solution in $\\mathbb{Z}_{\\ge 0}$. Solving the $2 \\times 2$ linear system explicitly separates the problem into a divisibility check (from the determinant $3$) and two inequalities ($a, b \\ge 0$).',
     steps: [
@@ -635,6 +653,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 1.9 · Shift +1 Trick: {-1, 0, 4} → {0, 1, 5}',
     statement:
       'How many integers $S$ can be written as the sum of $20$ numbers, each chosen from the set $\\{-1, 0, 4\\}$? (A) $91$ (B) $93$ (C) $95$ (D) $97$.',
+    hint:
+      'Shift every chosen number upward by $+1$ so the allowed entries become $\\{0, 1, 5\\}$, then measure each sum downward from its maximum $100$ to express missing values as nonnegative combinations of $4$ and $5$.',
     keyIdea:
       'When summing $20$ choices from three values $\\{-1, 0, 4\\}$, adding $+1$ to every entry shifts the alphabet to $\\{0, 1, 5\\}$ so that picking $0$ simply acts as slack. The maximum sum is $100$, and measuring downward from $100$ expresses the deficit $100 - T = 5a + 4b$ as a two-coin $(4, 5)$ Frobenius problem.',
     steps: [
@@ -707,6 +727,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     page: 48,
     statement:
       'Let $x, y, z$ be positive integers such that $\\frac{1}{x} - \\frac{1}{y} = \\frac{1}{z}$, and let $h = \\gcd(x, y, z)$. Prove that $hxyz$ and $h(y - x)$ are both perfect squares.',
+    hint:
+      'Factor out $h = \\gcd(x, y, z)$ so the reduced triple $(X, Y, Z)$ is mutually coprime, then clear fractions to get $Z(Y - X) = XY$. Pull out $d = \\gcd(X, Y)$ and look for coprime pairs forced to match.',
     keyIdea:
       'Because $\\frac{1}{x} - \\frac{1}{y} = \\frac{1}{z}$ is homogeneous, dividing out $h = \\gcd(x, y, z)$ reduces the problem to showing that $Y - X$ and $XYZ$ are squares when $\\gcd(X, Y, Z) = 1$.\n\nFactoring out $d = \\gcd(X, Y)$ then yields a product equation between coprime pairs, where Euclid’s Lemma forces exact equality.',
     steps: [
@@ -784,6 +806,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     page: 50,
     statement:
       '(a) Prove that $\\gcd(n! + 1,\\; (n+1)! + 1) = 1$ for every positive integer $n$. (b) Prove that the fraction $\\frac{12n + 1}{30n + 2}$ is irreducible for every integer $n$ (IMO 1959 Problem 1).',
+    hint:
+      'In each part, eliminate the fastest-growing term by subtracting a carefully chosen multiple of the smaller argument using Lemma 1.9. A single subtraction leaves a constant remainder in each case.',
     keyIdea:
       'Both parts ask for the $\\gcd$ of two expressions whose dominant terms are related by a simple multiple: $(n + 1)! = (n + 1)\\cdot n!$ in (a), and $\\operatorname{lcm}(12, 30) = 60$ in (b). Eliminating the leading term by Lemma 1.9 leaves a small remainder in each case.',
     steps: [
@@ -838,6 +862,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     page: 51,
     statement:
       'Let $m > n > 0$ be positive integers. Prove that $\\operatorname{lcm}(m, n) + \\operatorname{lcm}(m + 1, n + 1) > \\frac{2mn}{\\sqrt{m - n}}$.',
+    hint:
+      'Write $\\operatorname{lcm}(m, n) = mn/d_1$ and $\\operatorname{lcm}(m+1, n+1) = (m+1)(n+1)/d_2$, where $d_1, d_2$ are the respective GCDs. Ask what both $d_1$ and $d_2$ divide, whether $\\gcd(d_1, d_2) = 1$, and how AM-GM enters.',
     keyIdea:
       'The right-hand side $\\frac{2mn}{\\sqrt{m - n}}$ has the shape of an AM–GM lower bound on $\\frac{mn}{d_1} + \\frac{mn}{d_2}$ with $d_1 d_2 \\le m - n$. Rewriting $\\operatorname{lcm}$ via $d_1 = \\gcd(m, n)$ and $d_2 = \\gcd(m + 1, n + 1)$ immediately suggests checking whether $d_1$ and $d_2$ are coprime divisors of $m - n$.',
     steps: [
@@ -893,6 +919,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     page: 52,
     statement:
       'Without invoking the infinitude of primes or unique prime factorization, prove that: (a) **Sylvester’s sequence** $s_1 = 2,\\; s_{k+1} = s_1 s_2 \\cdots s_k + 1$ ($k \\ge 1$) is pairwise coprime; (b) **Fermat’s sequence** $F_n = 2^{2^n} + 1$ ($n \\ge 0$) is pairwise coprime; and (c) any strong divisibility sequence $\\{u_m\\}$ with $\\gcd(u_m, u_n) = u_{\\gcd(m,n)}$ and $u_1 = 1$ admits an infinite pairwise coprime subsequence.',
+    hint:
+      'For (a) and (b), relate each term to the product of all earlier terms so Lemma 1.9 shrinks $\\gcd(a_n, a_i)$ to $\\gcd(1, a_i)$ or $\\gcd(2, a_i)$. In (c), feed one of those pairwise coprime sequences into the indices.',
     keyIdea:
       'To prove pairwise coprimality without primes, we want $\\gcd(a_n, a_i)$ to reduce by Lemma 1.9 to $\\gcd(r, a_i) = 1$ for a small constant $r$. Sylvester’s recurrence gives $r = 1$ by definition, and testing small Fermat numbers ($3, 5, 17, 257$) reveals $F_n = F_0 F_1 \\cdots F_{n-1} + 2$, giving $r = 2$ with every $F_i$ odd.',
     steps: [
@@ -953,6 +981,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 1.11 · Shift-and-Adjoin-0 Inductive Ladder',
     statement:
       'Prove that for every integer $n \\ge 2$, there exists a set $S$ of $n$ positive integers such that $(a - b)^2 \\mid ab$ for all distinct $a, b \\in S$.',
+    hint:
+      'Try induction on $n$ by allowing $0$ temporarily, since $(x - 0)^2 \\mid x \\cdot 0$ holds automatically. Ask how shifting every element up by a single huge common multiple $L$ preserves all pairwise differences and divisibilities.',
     keyIdea:
       'Adding a constant $L$ to every element preserves all pairwise differences $x_i - x_j$, and choosing $L$ divisible by every $(x_i - x_j)^2$ also preserves the divisibility $(x_i - x_j)^2 \\mid x_i x_j$.\n\nThat shift leaves room to insert $0$ at the bottom, because $(x - 0)^2 \\mid x \\cdot 0$ holds for every integer $x$, growing the set by one element at each inductive step.',
     steps: [
@@ -1015,6 +1045,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 1.12 · Unique Highest Power of 2 in [m, m+n]',
     statement:
       'Prove that for any positive integers $m, n$, the partial harmonic sum $H = \\frac{1}{m} + \\frac{1}{m+1} + \\dots + \\frac{1}{m+n}$ is never an integer.',
+    hint:
+      'Test small ranges like $\\frac{1}{3} + \\frac{1}{4} + \\frac{1}{5}$ and look at the largest power of $2$ dividing any denominator. Check whether two integers in $[m, m + n]$ can tie for that highest $2$-adic exponent.',
     keyIdea:
       'When adding fractions $1/j$ over consecutive integers, test a small interval like $1/3 + 1/4 + 1/5$. The unique denominator $4$ carries the highest power of $2$, so clearing all smaller powers of $2$ and all odd factors leaves a single half-integer term.\n\nThe core question is whether the maximal power of $2$ in $[m, m + n]$ is always attained uniquely.',
     steps: [
@@ -1062,7 +1094,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'To show that a sum of unit fractions is not an integer, check whether a unique denominator maximizes $v_2(j)$ (or $v_p(j)$ for some prime $p$); multiplying by $p^{k-1}B$ clears every other term while leaving a single non-integer fraction.',
     pitfall:
-      'Do not replace $p = 2$ by an odd prime like $p = 3$. Between two multiples $3^k a$ and $3^k b$ with $3 \\nmid a, b$, the next multiple $3^k(a + 1)$ need not be divisible by $3^{k+1}$: in $[3, 6]$, both $3$ and $6$ share the maximum valuation $v_3 = 1$.\n\nAlso check $n \\ge 1$: when $n = 0$ and $m = 1$, the single term $1/1 = 1$ is an integer.',
+      'Replacing $p = 2$ with an odd prime such as $p = 3$ breaks uniqueness: between two multiples $3^k a$ and $3^k b$ with $3 \\nmid a, b$, the intermediate multiple $3^k(a + 1)$ need not carry $3^{k+1}$ (on $[3, 6]$, both $3$ and $6$ tie at $v_3 = 1$).\n\nNotice also why $n \\ge 1$ matters: when $n = 0$ and $m = 1$, the single term $1/1 = 1$ is an integer.',
     relations: [
       { kind: 'requires', target: '1/def-1.1' },
       { kind: 'requires', target: '1/thm-1.5' },
@@ -1082,6 +1114,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     page: 55,
     statement:
       'Let $a, b$ be distinct integers with $\\gcd(a, b) = 1$ (or more generally any $a \\neq b$ with $\\gcd(a-b, b) = 1$), and let $n \\in \\mathbb{Z}_{>0}$. Prove that $\\gcd\\!\\left(\\frac{a^n - b^n}{a - b},\\; a - b\\right) = \\gcd(n,\\; a - b)$.',
+    hint:
+      'Expand $\\frac{a^n - b^n}{a - b}$ as a sum of $n$ monomials and replace every $a$ by $b$ modulo $a - b$. Once the sum simplifies to a single multiple of $b^{n-1}$, use Lemma 1.16 to strip the coprime factor.',
     keyIdea:
       'We want the $\\gcd$ of $\\frac{a^n - b^n}{a - b}$ with $a - b$, so reduce the expanded quotient $a^{n-1} + a^{n-2}b + \\dots + b^{n-1}$ modulo $a - b$. Since $a \\equiv b \\pmod{a - b}$, every term becomes $b^{n-1}$, reducing the sum to $nb^{n-1}$, after which coprimality strips $b^{n-1}$.',
     steps: [

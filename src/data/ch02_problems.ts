@@ -18,6 +18,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 80,
     statement:
       'Using the fact that $\\sqrt{n}$ is an irrational number whenever $n$ is not a perfect square, show that $S = \\sqrt{3} + \\sqrt{7} + \\sqrt{21}$ is irrational.',
+    hint:
+      'Notice that $\\sqrt{3}\\sqrt{7} = \\sqrt{21}$. Move $\\sqrt{21}$ to the side of $S$ before squaring so that both sides generate only multiples of $\\sqrt{21}$, letting you solve for $\\sqrt{21}$ rationally.',
     keyIdea:
       'Notice the multiplicative relation $3 \\cdot 7 = 21$ among the three radicals. If we isolate $\\sqrt{21}$ with the rational $S$ before squaring, the cross-term on the left ($2\\sqrt{3}\\sqrt{7} = 2\\sqrt{21}$) matches the cross-term on the right ($-2S\\sqrt{21}$), leaving $\\sqrt{21}$ as the only radical.',
     steps: [
@@ -97,6 +99,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     priority: 'essential',
     page: 81,
     statement: 'Prove that $\\dfrac{\\ln(12)}{\\ln(18)}$ is irrational.',
+    hint:
+      'Set $\\ln(12)/\\ln(18) = m/n$ with positive integers $m, n$, rewrite the equation as $12^n = 18^m$, and compare the exponents of $2$ and $3$ on both sides using unique prime factorization.',
     keyIdea:
       'A ratio of logarithms $\\ln(12)/\\ln(18)$ turns into a pure integer power equation $12^n = 18^m$ once you assume it equals $m/n$ and exponentiate. Even though $12$ and $18$ share the same primes $2$ and $3$, comparing their exponent vectors via FTA settles rationality immediately.',
     steps: [
@@ -148,6 +152,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 81,
     statement:
       'Let $\\alpha, \\beta$ and $c$ be positive numbers less than $1$, with $c$ rational and $\\alpha, \\beta$ irrational. Determine which of the following must be true: (a) The number $\\alpha + \\beta$ must be irrational. (b) The infinite sum $\\sum_{i=0}^{\\infty} \\alpha c^i = \\alpha + \\alpha c + \\alpha c^2 + \\cdots$ must be irrational. (c) The value of the integral $\\int_0^\\pi (\\beta \\cos x + c)\\,dx$ must be irrational.',
+    hint:
+      'Check whether two irrationals in $(0, 1)$ can cancel out by summing to $1$ in (a). For (b) and (c), evaluate the geometric series and definite integral explicitly first, then test whether a nonzero rational factor preserves irrationality.',
     keyIdea:
       'Test each statement by checking whether the irrational parts can cancel out. In the first claim, two irrationals in $(0, 1)$ can still sum to $1$.\n\nIn the remaining two claims, compute the closed forms $\\alpha/(1 - c)$ and $c\\pi$ first, reducing each to closure of $\\mathbb{Q}$ under nonzero multiplication.',
     steps: [
@@ -202,6 +208,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 82,
     statement:
       'Positive integers $a$ and $b$, possibly equal, are chosen randomly from among the divisors of $400$. The numbers $a, b$ are chosen independently, each divisor being equally likely to be chosen. Find the probability that $\\gcd(a, b) = 1$ and $\\operatorname{lcm}(a, b) = 400$.',
+    hint:
+      'Prime-factor $400 = 2^4 \\cdot 5^2$ to find the total number of divisor pairs $(a, b)$. Then ask where each full prime power $2^4$ and $5^2$ must go when $\\gcd(a, b) = 1$ and $\\operatorname{lcm}(a, b) = 400$.',
     keyIdea:
       'Whenever both $\\gcd(a, b)$ and $\\operatorname{lcm}(a, b)$ are fixed, factor the modulus $400 = 2^4 \\cdot 5^2$ and translate the conditions into $p$-adic valuations. Requiring $\\gcd = 1$ and $\\operatorname{lcm} = 400$ forces each prime power to sit completely inside $a$ or completely inside $b$.',
     steps: [
@@ -256,6 +264,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 83,
     statement:
       'Show that there are exactly $16$ pairs of integers $(x, y)$ such that $11x + 8y + 17 = xy$.',
+    hint:
+      'Rearrange the equation to $xy - 11x - 8y = 17$ and add a constant to both sides to factor it as $(x - 8)(y - 11) = K$. Remember that both positive and negative integer divisors of $K$ yield valid pairs in $\\mathbb{Z}^2$.',
     keyIdea:
       'The presence of the product $xy$ alongside linear terms $11x$ and $8y$ immediately points to SFFT (Thm 2.15(1)). Also pay close attention to the domain: the problem asks for integers $(x, y) \\in \\mathbb{Z}^2$, not positive integers, so negative divisors of the right-hand side count too.',
     steps: [
@@ -306,6 +316,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 83,
     statement:
       'Suppose $S$ is the set of all positive integers. For $a, b \\in S$, define $a * b = \\dfrac{\\operatorname{lcm}(a, b)}{\\gcd(a, b)}$. For example, $8 * 12 = 6$. Show that exactly two of the following three properties are satisfied: (a) If $a, b \\in S$ then $a * b \\in S$. (b) $(a * b) * c = a * (b * c)$ for all $a, b, c \\in S$. (c) There exists an element $i \\in S$ such that $a * i = a$ for all $a \\in S$.',
+    hint:
+      'Translate $a * b = \\operatorname{lcm}(a, b)/\\gcd(a, b)$ into prime-exponent coordinates using Theorem 2.13: what simple function of $v_p(a)$ and $v_p(b)$ equals $v_p(a * b)$? Test closure, identity, and associativity on powers of $2$.',
     keyIdea:
       'When a binary operation on $\\mathbb{Z}_{>0}$ is defined purely in terms of $\\gcd$ and $\\operatorname{lcm}$, translate it into $p$-adic valuations first. Once you see that $v_p(a * b) = |v_p(a) - v_p(b)|$, closure and the identity $i = 1$ are transparent, and you know immediately to test associativity on powers of $2$.',
     steps: [
@@ -361,6 +373,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 84,
     statement:
       'The number of ways one can express $2^2 3^3 5^5 7^7$ as a product of two numbers $a$ and $b$, where $\\gcd(a, b) = 1$, and $1 < a < b$, is: (A) $5$  (B) $6$  (C) $7$  (D) $8$.',
+    hint:
+      'Because $\\gcd(a, b) = 1$, no prime factor can be divided between $a$ and $b$. Count how many ways to assign each prime-power block $p_i^{e_i}$ to $a$ or $b$, then apply the strict inequalities $1 < a < b$.',
     keyIdea:
       'The condition $\\gcd(a, b) = 1$ means no prime can be split between $a$ and $b$. Consequently, each prime-power factor $2^2, 3^3, 5^5, 7^7$ moves as an indivisible unit into either $a$ or $b$, so the specific exponents play no role in the count.',
     steps: [
@@ -409,6 +423,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 84,
     statement:
       'What is the number of ordered triplets $(a, b, c)$, where $a, b, c$ are positive integers (not necessarily distinct), such that $abc = 1000$? (A) $64$  (B) $100$  (C) $200$  (D) $560$.',
+    hint:
+      'Factor $1000 = 2^3 \\cdot 5^3$ and write $a = 2^{x_1} 5^{y_1}$, $b = 2^{x_2} 5^{y_2}$, $c = 2^{x_3} 5^{y_3}$. Count nonnegative integer triples summing to $3$ independently for the exponents of $2$ and $5$, then multiply.',
     keyIdea:
       'Factoring $1000 = 2^3 \\cdot 5^3$ shows that $abc = 1000$ imposes two completely independent sum constraints on the exponents of $2$ and $5$ across $a, b, c$. That turns the multiplicative count into two identical stars-and-bars problems.',
     steps: [
@@ -463,6 +479,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 2.4 · Mod-30 Sieve on S₁ = {7, …, 36} (8 Coprime Survivors, All Prime)',
     statement:
       'Let $n \\ge 1$. The maximum possible number of primes in the set $\\{n+6, n+7, \\dots, n+34, n+35\\}$ is: (A) $7$  (B) $8$  (C) $12$  (D) $13$.',
+    hint:
+      'Every entry in the $30$-term block is at least $7$, so any prime inside it must avoid multiples of $2, 3,$ and $5$. Count how many residues modulo $30$ are coprime to $30$, then check the earliest block $n = 1$.',
     keyIdea:
       'Two details stand out right away: the block has length $30 = 2 \\cdot 3 \\cdot 5$, and its smallest possible entry is $n + 6 \\ge 7 > 5$.\n\nNo prime in the block can be divisible by $2, 3,$ or $5$, so sieving out their multiples caps the count at $\\varphi(30) = 8$, after which we test $n = 1$ to see if $8$ is achieved.',
     steps: [
@@ -534,6 +552,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 86,
     statement:
       'Let $n > 1$ be the smallest composite integer that is coprime to $\\dfrac{10000!}{9900!}$. Then: (A) $n \\le 100$  (B) $100 < n \\le 9900$  (C) $9900 < n \\le 10000$  (D) $n > 10000$.',
+    hint:
+      'Rewrite the factorial quotient as a product of $100$ consecutive positive integers. Which primes are guaranteed to divide at least one term in that block, and what is the smallest composite number avoiding all of them?',
     keyIdea:
       'Rewrite the factorial ratio as the product of $100$ consecutive integers $M = 9901 \\cdot 9902 \\cdots 10000$. Because any $100$ consecutive integers contain a multiple of every prime $p \\le 100$, no prime up to $100$ can divide $n$, so a composite $n$ coprime to $M$ must be at least $101^2 = 10201$.',
     steps: [
@@ -582,6 +602,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 86,
     statement:
       'Suppose $a, b$ and $n$ are positive integers, all greater than one. If $a^n + b^n$ is prime, what can you say about $n$? (A) The integer $n$ must be $2$  (B) The integer $n$ need not be $2$, but must be a power of $2$  (C) The integer $n$ need not be a power of $2$, but must be even  (D) None of the above is necessarily true.',
+    hint:
+      'Factor out the largest power of $2$ from $n = 2^r k$ ($k$ odd) and test Theorem 2.15(2) on $(a^{2^r})^k + (b^{2^r})^k$. Once odd factors $k > 1$ are ruled out, check a small example with $n = 4$ to see if $n = 2$ is forced.',
     keyIdea:
       'Sums of like powers $X^k + Y^k$ factor algebraically whenever the exponent $k$ is odd (Thm 2.15(2)). Writing $n = 2^r k$ with $k$ odd lets us regroup $a^n + b^n = (a^{2^r})^k + (b^{2^r})^k$, so any odd divisor $k \\ge 3$ forces $a^n + b^n$ to be composite; we then test $n = 4$ to check whether $n = 2$ is forced.',
     steps: [
@@ -634,6 +656,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 87,
     statement:
       'Suppose that $a$ is an irrational number. (a) If there is a real number $b$ such that both $(a + b)$ and $ab$ are rational numbers, show that $a$ is a quadratic surd ($r \\pm \\sqrt{s}$ with $r, s \\in \\mathbb{Q}$ and $\\sqrt{s} \\notin \\mathbb{Q}$). (b) Show that there are two real numbers $b_1$ and $b_2$ such that (i) $a + b_1 \\in \\mathbb{Q}$ but $ab_1 \\notin \\mathbb{Q}$, and (ii) $a + b_2 \\notin \\mathbb{Q}$ but $ab_2 \\in \\mathbb{Q}$.',
+    hint:
+      'For (a), observe that $a$ and $b$ are the two roots of a monic quadratic with rational coefficients. For (b), start with simple guesses $b_1 = -a$ and $b_2 = 1/a$, and ask how shifting the rational target by $1$ rescues any edge case.',
     keyIdea:
       'For the first part, knowing $a + b$ and $ab$ are rational makes $a$ a root of the rational quadratic $(x - a)(x - b) = 0$, matching Thm 2.16(3).\n\nFor the second part, try $b_1 = -a$ and $b_2 = 1/a$, which fail only if $a^2 \\in \\mathbb{Q}$ or $a + 1/a \\in \\mathbb{Q}$. Shifting the target by $1$ gives backups $1 - a$ and $2/a$, whose outputs differ by $a$ or $1/a \\notin \\mathbb{Q}$.',
     steps: [
@@ -692,6 +716,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 88,
     statement:
       'Let $x$ be an irrational number. If $a, b, c$ and $d$ are rational numbers such that $\\dfrac{ax + b}{cx + d}$ is a rational number, which of the following must be true? (A) $ad = bc$  (B) $ac = bd$  (C) $ab = cd$  (D) $a = d = 0$.',
+    hint:
+      'Set the fraction equal to a rational number $q$ and multiply out the denominator to group all terms with $x$ on one side. Ask what must happen to the rational coefficient of $x$ so that $x$ does not become rational.',
     keyIdea:
       'Whenever a rational expression in a single irrational $x$ is given to be rational, name its value $q \\in \\mathbb{Q}$ and isolate $x$ linearly. Clearing the denominator gives $(a - qc)x = qd - b$ with rational coefficients, which forces both sides to vanish so that $x$ cannot be expressed as a quotient of rationals.',
     steps: [
@@ -740,6 +766,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 89,
     statement:
       'Let $T$ be a right-angled triangle whose side lengths are in GP, and $n(T)$ the number of integer-length sides of $T$. Maximum value of $n(T)$: (A) $0$  (B) $1$  (C) $2$  (D) $3$.',
+    hint:
+      'Label the triangle’s sides $a, ar, ar^2$ with $r > 1$ and apply Pythagoras to solve for $r^2$. Once you test whether $r$ and $r^2$ are rational, check how many of $a, ar, ar^2$ can be integers simultaneously.',
     keyIdea:
       'Scaling a triangle preserves right angles and geometric progressions, so writing the sides as $a, ar, ar^2$ ($r > 1$) lets $a$ cancel out of Pythagoras and fixes the ratio $r$ uniquely. Once $r^2 = (1 + \\sqrt{5})/2$ and $r$ are shown irrational, no two sides can have a rational ratio, capping $n(T)$ at $1$.',
     steps: [
@@ -788,6 +816,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 2.5 · Optimal 4 × 5 × 7 Solid Block (n = 140) Enclosing 2 × 3 × 5 = 30 Invisible Core',
     statement:
       '$n$ unit cubes are glued together into a rectangular solid block. If $30$ unit cubes are completely invisible, what is the minimum possible value of $n$? (A) $204$  (B) $180$  (C) $140$  (D) $84$.',
+    hint:
+      'Peeling the $1$-cube outer surface off an $a \\times b \\times c$ box leaves an interior box of volume $(a - 2)(b - 2)(c - 2) = 30$. List all unordered triples $(x, y, z)$ with $xyz = 30$ and compare $(x + 2)(y + 2)(z + 2)$.',
     keyIdea:
       'Removing the $1$-cube-thick outer shell from an $a \\times b \\times c$ block leaves an interior $(a - 2) \\times (b - 2) \\times (c - 2)$ box of invisible cubes.\n\nThat reduces the problem to minimizing $(x + 2)(y + 2)(z + 2)$ over positive integer factorizations $xyz = 30$, leaving only five unordered triples to compare.',
     steps: [
@@ -863,6 +893,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 90,
     statement:
       'Find all prime numbers $p$ such that $p^2 + 11$ has exactly $6$ positive divisors (including $1$ and $p^2 + 11$).',
+    hint:
+      'Test $p = 2$ and $p = 3$ directly first. For every prime $p \\ge 5$, check $p^2 + 11$ modulo $3$ and modulo $4$ to discover a fixed proper divisor that already has $6$ divisors of its own.',
     keyIdea:
       'Whenever a problem places a small cap on $\\tau(p^2 + c)$ for a prime $p$, check how $p^2$ behaves modulo small numbers first.\n\nFor every prime $p \\ge 5$, we have $12 \\mid (p^2 - 1)$ and hence $12 \\mid (p^2 + 11)$. Because $12$ already supplies $6$ divisors, any larger multiple $p^2 + 11 > 12$ has at least $7$ divisors.',
     steps: [
@@ -916,6 +948,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 91,
     statement:
       'Find all finite collections of prime numbers (not necessarily distinct) whose product is $10$ times their sum.',
+    hint:
+      'Since $10$ divides the product of the primes, Lemma 2.6 forces $2$ and $5$ to belong to the collection. Cancel $10$, order the remaining $k$ primes $q_1 \\le \\dots \\le q_k$, and compare product growth against sum growth for $k \\ge 4$.',
     keyIdea:
       'Since $10$ divides the product of primes $p_1 \\cdots p_n$, Euclid’s Lemma (Lem 2.6) forces both $2$ and $5$ to appear in the collection. Canceling $10$ leaves a smaller product-equals-sum equation $q_1 \\cdots q_k = 7 + q_1 + \\cdots + q_k$, where products grow exponentially faster than sums once $k \\ge 4$.',
     steps: [
@@ -977,6 +1011,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 92,
     statement:
       'Prove that a positive integer $n$ cannot be written as a sum of two or more consecutive positive integers if and only if $n$ is a power of $2$ (i.e., $n = 2^k$ for some $k \\ge 0$).',
+    hint:
+      'Write a sum of $k \\ge 2$ consecutive positive integers starting at $a$ as $2n = k(2a + k - 1)$. Check the parities of the two factors $k$ and $2a + k - 1$ to link representations directly to odd divisors $d \\ge 3$ of $n$.',
     keyIdea:
       'Whenever a problem asks about sums of consecutive integers, write out the arithmetic series $n = k(2a + k - 1)/2$ and clear the denominator to get $2n = k(2a + k - 1)$.\n\nChecking parity shows that $k$ and $2a + k - 1$ always have opposite parity. That immediately separates powers of $2$ from integers admitting an odd divisor $d \\ge 3$.',
     steps: [
@@ -1030,6 +1066,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 93,
     statement:
       'Let $S = \\{105, 106, \\dots, 210\\}$. Find the smallest positive integer $m$ such that every $m$-element subset of $S$ contains at least two integers that are not relatively prime.',
+    hint:
+      'Ask instead for the largest pairwise coprime subset of $S$: every prime in $S$ can be included freely, while each composite in $S$ must have a prime divisor $p \\le \\lfloor\\sqrt{210}\\rfloor$ by Theorem 2.4. Can you realize that upper bound?',
     keyIdea:
       'Asking for the smallest $m$ that forces a shared prime factor is equivalent to finding $1$ plus the maximum size of a pairwise coprime subset of $S$.\n\nPrimes in $S$ are coprime to every other element of $S$, while by Theorem 2.4 every composite in $S$ uses a prime $p \\le \\lfloor\\sqrt{210}\\rfloor = 14$. That caps the composites in any pairwise coprime subset at $6$.',
     steps: [
@@ -1085,6 +1123,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 94,
     statement:
       'Let $a < b < c$ be prime numbers such that $a, b, c, a+b-c, a+c-b, b+c-a,$ and $a+b+c$ are seven distinct prime numbers. Prove that $a + b + c \\ge 29$, and find the minimum possible difference between the largest and smallest of these seven primes.',
+    hint:
+      'Check parities first to eliminate $a = 2$, then analyze $(a, b, c) \\pmod{3}$. Show that at least one of the seven prime sums or differences must be divisible by $3$, forcing the smallest of the seven primes to equal $3$.',
     keyIdea:
       'Whenever several linear combinations of primes must all be prime, check small moduli $2$ and $3$ right away. Parity rules out $a = 2$ and size rules out $a = 3$, leaving $a, b, c \\equiv \\pm 1 \\pmod{3}$.\n\nBy pigeonhole, either $a + b + c$ or one of the signed combinations $x + y - z$ is divisible by $3$, forcing the smallest prime $a + b - c$ to equal $3$.',
     steps: [
@@ -1144,6 +1184,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     page: 95,
     statement:
       'For every integer $n \\ge 1$, let $P(n) := \\prod_{p \\le n} p$ denote the primorial product of all primes not exceeding $n$ (with empty product $P(1) = 1$). Prove by elementary means that $P(n) < 4^n$ for every positive integer $n$.',
+    hint:
+      'Use strong induction on $n$: the even step $n = 2m$ is immediate, while for $n = 2m + 1$ look at the binomial coefficient $\\binom{2m + 1}{m}$. Compare which primes divide it with its upper bound inside $(1 + 1)^{2m + 1}$.',
     keyIdea:
       'To prove $P(n) < 4^n$ by strong induction, the even case $n = 2m$ is free because $2m$ is composite for $m \\ge 2$. The odd case $n = 2m + 1$ needs a clean bound $\\prod_{m+1 < p \\le 2m+1} p < 4^m$.\n\nThe binomial coefficient $\\binom{2m+1}{m}$ supplies both halves at once: every prime in $(m + 1, 2m + 1]$ divides its numerator $(2m + 1)!$ without dividing $m!(m + 1)!$, and it appears twice in $(1 + 1)^{2m+1} = 2 \\cdot 4^m$.',
     steps: [
@@ -1213,6 +1255,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     bookFigure: 'Fig 2.7 · Binary-Exponent Telescoping Chain for N = q₀^a q₁^(2a) ··· q_(m-1)^(2^(m-1)a)',
     statement:
       'Determine all positive integers $k$ for which there exists a positive integer $n$ such that $\\dfrac{\\tau(n^2)}{\\tau(n)} = k$, where $\\tau(m)$ denotes the number of positive divisors of $m$.',
+    hint:
+      'Write $\\tau(n^2)/\\tau(n) = \\prod (2e_i + 1)/(e_i + 1)$ to check parity of $k$ first. For building any odd $k$ by strong induction, inspect how a chain of doubled exponents $a, 2a, 4a, \\dots$ telescopes the product of ratios.',
     keyIdea:
       'Expanding $\\tau(n^2)/\\tau(n) = \\prod (2a_i + 1)/(a_i + 1)$ shows right away that $\\tau(n^2)$ is odd, forcing $k$ to be odd.\n\nTo build any odd $k$ by strong induction, choose doubling exponents $a, 2a, 4a, \\dots$ so the fractions $(2a+1)/(a+1) \\cdot (4a+1)/(2a+1) \\cdots$ telescope to $(2^m a + 1)/(a + 1)$. This reduces $k$ to the smaller odd part $u$ of $k + 1 = 2^m u$.',
     steps: [

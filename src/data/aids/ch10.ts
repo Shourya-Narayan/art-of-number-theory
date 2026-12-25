@@ -5,8 +5,6 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   // CHAPTER 10: INTEGER POLYNOMIALS & IRREDUCIBILITY
   // =========================================================================
   '10/bridge-10.0': {
-    whyItWorks:
-      'Every monomial difference $a^k - b^k$ factors as $(a - b)(a^{k-1} + \\dots + b^{k-1})$ with an integer cofactor. Summing with integer coefficients preserves this factor, so $(a - b) \\mid (P(a) - P(b))$ holds simultaneously for every pair of integers $a \\neq b$.',
     toyExample: {
       title: 'Ruling Out an Integer Polynomial in One Step',
       setup: 'Can any polynomial $P \\in \\mathbb{Z}[X]$ satisfy $P(2) = 5$ and $P(7) = 12$?',
@@ -21,8 +19,6 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '10/bridge-10.1': {
-    whyItWorks:
-      'Expanding $a_n(X - r_1)\\cdots(X - r_n)$ expresses every coefficient directly as a sign-alternating symmetric polynomial in the roots. Over $\\mathbb{Z}$, each integer root also pulls out a monic linear factor $(X - r_i)$ with integer quotient.',
     toyExample: {
       title: 'Computing (1 + r₁)(1 + r₂)(1 + r₃) Without Finding Roots',
       setup: 'Let $r_1, r_2, r_3$ be the roots of $P(X) = X^3 - 2X^2 + 5X - 1 = (X - r_1)(X - r_2)(X - r_3)$:',
@@ -37,8 +33,6 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '10/thm-10.4': {
-    whyItWorks:
-      'Because $a - b$ divides $a^k - b^k$ for every nonnegative exponent $k$, linearity passes that divisibility through $P(a) - P(b) = \\sum c_k (a^k - b^k)$ with an integer quotient. In modular arithmetic, evaluating $P(X)$ therefore commutes with reduction modulo $m$.',
     toyExample: {
       title: 'Pinning Down P(10) from Two Values',
       setup: 'Suppose $P \\in \\mathbb{Z}[X]$ has $P(1) = 4$ and $P(4) = 13$:',
@@ -57,8 +51,6 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '10/thm-10.11': {
-    whyItWorks:
-      'The product of $k$ consecutive integers is divisible by $k!$, so $\\binom{X}{k}$ takes integer values at every integer despite having denominator $k!$. Because $\\Delta \\binom{X}{k} = \\binom{X}{k-1}$, these polynomials form the exact $\\mathbb{Z}$-basis of all integer-valued polynomials.',
     toyExample: {
       title: 'Expanding X(X + 1)/2 in the Binomial Basis',
       setup: 'Notice that $P(X) = \\frac{1}{2}X^2 + \\frac{1}{2}X \\notin \\mathbb{Z}[X]$, yet $P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$:',
@@ -73,8 +65,6 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '10/thm-10.15': {
-    whyItWorks:
-      'Reducing a hypothetical nontrivial factorization $P = AB$ modulo $p$ turns $P(X) \\equiv a_n X^n \\pmod{p}$, forcing both $A$ and $B$ to have constant terms divisible by $p$. That implies $p^2 \\mid a_0$, contradicting $p^2 \\nmid a_0$.',
     toyExample: {
       title: 'Irreducibility of X⁴ + 6X² + 15X + 3 via Eisenstein',
       setup: 'Test Eisenstein’s Criterion at the prime $p = 3$:',
@@ -456,7 +446,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.19': {
     whyItWorks:
-      'Gauss’s Lemma forces any monic factor of a monic integer polynomial to stay in $\\mathbb{Z}[X]$, which proves $m_\\alpha \\in \\mathbb{Z}[X]$ for every algebraic integer $\\alpha \\in \\overline{\\mathbb{Z}}$.\n\nFor ring closure, multiplication by $\\alpha \\pm \\beta$ or $\\alpha\\beta$ on the finite spanning set $\\{\\alpha^i \\beta^j\\}$ defines an integer matrix whose characteristic polynomial is monic in $\\mathbb{Z}[X]$.',
+      'Because a monic integer polynomial is already primitive, rational denominators cannot hide inside its irreducible factors over $\\mathbb{Q}[X]$, keeping every minimal polynomial integral and forcing $\\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z}$.\n\nEncoding $\\alpha$ and $\\beta$ as linear operators on a finitely generated $\\mathbb{Z}$-module lets Cayley-Hamilton produce monic integer relations for sums and products without computing explicit polynomials by hand.',
     toyExample: {
       title: 'Ring Closure for Algebraic Integers',
       setup: 'Test $\\alpha = \\frac{1+\\sqrt{5}}{2}$ and $\\beta = \\sqrt{2}$ inside $\\overline{\\mathbb{Z}}$:',
@@ -480,7 +470,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/lem-10.20': {
     whyItWorks:
-      'Writing $a = qb + r$ gives $X^a - 1 = X^r(X^{qb} - 1) + (X^r - 1)$, where $X^b - 1$ divides $X^{qb} - 1$ inside $\\mathbb{Z}[X]$. Every step of the integer Euclidean algorithm on the exponents $(a, b)$ therefore induces an exact polynomial division step with integer quotient.',
+      'Evaluating the geometric identity $X^{qb} - 1 = (X^b - 1)(1 + X^b + \\dots + X^{(q-1)b})$ isolates the leftover power $X^r - 1$ without ever introducing fractions.\n\nThis polynomial parallel to Lemma 1.17 shows why roots of unity shared by $X^a - 1$ and $X^b - 1$ are precisely the $\\gcd(a, b)$-th roots of unity.',
     toyExample: {
       title: 'Verifying Bézout for X⁶ − 1 and X⁴ − 1',
       setup: 'Compute $\\gcd(X^6 - 1, X^4 - 1)$ directly by exponent reduction:',
@@ -527,8 +517,6 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '10/thm-10.23': {
-    whyItWorks:
-      'Running Euclid’s Algorithm in $\\mathbb{Q}[X]$ lowers the degree strictly at each step until the monic polynomial GCD $D = AF + BG$ emerges.\n\nWhen $F, G \\in \\mathbb{Z}[X]$ share no complex root, we get $D = 1$. Clearing rational denominators by a positive integer $C$ gives $A_0 F + B_0 G = C$, forcing $\\gcd(F(n), G(n)) \\mid C$ for all $n \\in \\mathbb{Z}$.',
     toyExample: {
       title: 'Uniform Integer GCD Bound for n² + 1 and n³ + 2',
       setup: 'Eliminate $X$ from $F(X) = X^2 + 1$ and $G(X) = X^3 + 2$ using Euclidean division in $\\mathbb{Z}[X]$:',
@@ -553,8 +541,6 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '10/thm-10.24': {
-    whyItWorks:
-      'In $\\mathbb{F}_p[X]$, $X^p - X$ is the square-free product of all $p$ linear factors $(X - a)$, so a polynomial $f$ has $\\deg f$ distinct roots in $\\mathbb{F}_p$ precisely when $f \\mid (X^p - X)$.\n\nMeanwhile, Fermat’s Little Theorem turns $1 - (X - a)^{p-1}$ into point indicators on $\\mathbb{F}_p$, and reducing exponents modulo $p$ compresses $\\sum X^{a_i}$ modulo $\\Phi_p(X)$ to degree at most $p - 1$.',
     toyExample: {
       title: 'Indicator Basis & Residue-Exponent Check for p = 3',
       setup: 'Build the indicator at $a = 1$ in $\\mathbb{F}_3[X]$ and test $\\Phi_3(X) = X^2 + X + 1$ on $X^7 + X^5 + X^3$:',
@@ -579,8 +565,6 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '10/thm-10.25': {
-    whyItWorks:
-      'Every elementary symmetric polynomial in $\\alpha_1^k, \\dots, \\alpha_d^k$ stays in $\\mathbb{Z}$, while $|\\alpha_i| \\le 1$ confines the coefficients of $P_k(X) = \\prod(X - \\alpha_i^k)$ to $[-\\binom{d}{j}, \\binom{d}{j}]$.\n\nBecause only finitely many integer polynomials can occur across all $k \\ge 1$, two powers must collide with $\\alpha^m = \\alpha^n$ ($m > n$), forcing $\\alpha^{m-n} = 1$.',
     toyExample: {
       title: 'Root of Unity vs. Unit-Disk Non-Example',
       setup: 'Contrast $\\alpha = \\frac{1 + i\\sqrt{3}}{2}$ (root of $X^2 - X + 1$) against $\\beta = \\sqrt{2} - 1$ (root of $X^2 + 2X - 1$):',

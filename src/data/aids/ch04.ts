@@ -127,8 +127,6 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '4/lem-4.9': {
-    whyItWorks:
-      'Because $\\mathbb{Z}/m\\mathbb{Z}$ is finite, $x \\mapsto ax \\bmod m$ is a bijection precisely when it is injective. By Theorem 4.3, this holds if and only if $\\gcd(a, m) = 1$. Otherwise $d = \\gcd(a, m) > 1$ maps residue classes $d$-to-$1$ onto the multiples of $d$.',
     toyExample: {
       title: 'Permuting Mod 5 by Multiplying by 3',
       setup: 'Multiply $\\{0, 1, 2, 3, 4\\}$ by $a = 3$ (coprime to $5$):',
@@ -147,8 +145,6 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '4/thm-4.16': {
-    whyItWorks:
-      'Expanding $P(r + t p^k)$ modulo $p^{k+1}$ drops all terms of degree $2$ or higher in $t p^k$, leaving the linear approximation $P(r) + t p^k P\'(r) \\equiv 0 \\pmod{p^{k+1}}$. Dividing by $p^k$ gives a linear congruence for the base-$p$ digit $t$, which has a unique solution whenever $p \\nmid P\'(r)$.',
     toyExample: {
       title: 'Lifting x² ≡ 2 (mod 7) to Modulo 49',
       setup: 'Start with root $r = 3$ of $P(x) = x^2 - 2 \\equiv 0 \\pmod{7}$, where $P\'(3) = 6 \\equiv -1 \\not\\equiv 0 \\pmod{7}$:',
@@ -292,7 +288,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '4/lem-4.14': {
     whyItWorks:
-      'In the binomial expansion of $(b + q m^k)^m$, the $j = 1$ term picks up a factor of $m$ from $\\binom{m}{1} = m$ (reaching $m^{k+1}$), while every $j \\ge 2$ term carries $m^{jk}$ with $jk \\ge 2k \\ge k + 1$, so all terms past $b^m$ vanish modulo $m^{k+1}$.',
+      'Raising both sides to the $m$-th power forces every error term beyond $b^m$ to gain at least one additional factor of $m$: the linear perturbation multiplies by the exponent $m$ itself, and quadratic or higher perturbations multiply $m^k$ against itself.\n\nUnlike prime-only Hensel lifting, this exponent boost works for every composite modulus $m$ without needing derivatives.',
     toyExample: {
       title: 'Lifting 3 ≡ 1 (mod 2) Through Powers of 2',
       setup: 'Apply Lemma 4.14 repeatedly with $m = 2$, raising to the $2$-nd power at each step:',
@@ -328,7 +324,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '4/l3.3': {
     whyItWorks:
-      'Every grid cell $(x_0 + i, y_0 + j)$ needs a common prime divisor $p_{i,j}$. Assigning $n^2$ distinct primes to the $n^2$ cells makes both the row products $A_i = \\prod_j p_{i,j}$ and the column products $B_j = \\prod_i p_{i,j}$ pairwise coprime.\n\nCRT then solves for $x_0$ and $y_0$ independently via $x_0 \\equiv -i \\pmod{A_i}$ and $y_0 \\equiv -j \\pmod{B_j}$, ensuring $p_{i,j} \\mid \\gcd(x_0 + i, y_0 + j)$ at every cell.',
+      'Visible lattice points from the origin correspond precisely to coprime coordinate pairs, so hiding an entire square block means giving every interior coordinate pair a shared prime obstacle.\n\nDedicating a fresh prime to each position decouples the horizontal shifts from the vertical shifts, guaranteeing that no prime appears in two distinct moduli within the same congruence system.',
     toyExample: {
       title: 'Constructing a 2 × 2 Invisible Block Using {2, 3, 5, 7}',
       setup: 'Place $p = \\begin{pmatrix} 2 & 3 \\\\ 5 & 7 \\end{pmatrix}$ so row products are $A_1 = 6, A_2 = 35$ and column products are $B_1 = 10, B_2 = 21$:',

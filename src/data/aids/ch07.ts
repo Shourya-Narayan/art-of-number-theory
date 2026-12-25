@@ -23,8 +23,6 @@ export const CH07_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '7/bridge-7.1': {
-    whyItWorks:
-      'Every positive integer pair $(x, y)$ with $xy \\le N$ satisfies $x \\le \\sqrt{N}$ or $y \\le \\sqrt{N}$ (otherwise $xy > N$). Reflecting across the diagonal $y = x$ doubles the region $x \\le s = \\lfloor\\sqrt{N}\\rfloor$ and subtracts the $s \\times s$ overlap square, cutting $O(N)$ terms down to $O(\\sqrt{N})$.',
     toyExample: {
       title: 'Counting Pairs xy ≤ 16 in 4 Divisions Instead of 16',
       setup: 'Set $s = \\lfloor\\sqrt{16}\\rfloor = 4$, sum the first $4$ columns $\\lfloor 16/k \\rfloor$, double, and subtract $4^2$:',

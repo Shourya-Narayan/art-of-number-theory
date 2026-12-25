@@ -131,7 +131,7 @@ export const CH07_BRIDGES: ProofItemData[] = [
     takeaway:
       'Viewing floor sums such as $\\sum \\lfloor N/k \\rfloor$ or $\\sum \\lfloor kp/q \\rfloor$ as lattice points under a curve makes double-counting by columns, level sets, and reflection symmetries straightforward.',
     pitfall:
-      'Do not forget to subtract the double-counted $\\lfloor\\sqrt{N}\\rfloor^2$ square when reflecting across $y = x$.\n\nLikewise, do not take $s = \\lceil\\sqrt{N}\\rceil$ instead of $\\lfloor\\sqrt{N}\\rfloor$: for non-square $N$, the $s \\times s$ square contains points with $xy > N$ outside $H_N$, so subtracting $s^2$ over-subtracts and undercounts $|H_N|$.',
+      'Forgetting to subtract the double-counted $\\lfloor\\sqrt{N}\\rfloor^2$ square when reflecting across $y = x$ inflates every count by $s^2$.\n\nTaking $s = \\lceil\\sqrt{N}\\rceil$ instead of $\\lfloor\\sqrt{N}\\rfloor$ introduces the opposite error: for non-square $N$, the $s \\times s$ square contains points with $xy > N$ outside $H_N$, so subtracting $s^2$ over-subtracts and undercounts $|H_N|$.',
     relations: [
       { kind: 'motivates', target: '7/thm-7.7' },
       { kind: 'motivates', target: '7/thm-7.8' },

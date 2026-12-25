@@ -54,7 +54,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Keep track of the ambient coefficient ring: divisibility in $\\mathbb{Q}[X]$ ignores nonzero rational scalars, whereas $\\mathbb{Z}[X]$ permits only unit scaling by $\\pm 1$ and unrestricted Euclidean division only by divisors with leading coefficient $\\pm 1$.',
     pitfall:
-      'Do not confuse a formal polynomial $P(X) \\in \\mathbb{F}_p[X]$ with the function $x \\mapsto P(x)$ on $\\mathbb{F}_p$: $X^p$ and $X$ have distinct degrees $p$ and $1$, yet induce the same function modulo $p$.',
+      'Keep a formal polynomial $P(X) \\in \\mathbb{F}_p[X]$ distinct from the evaluation map $x \\mapsto P(x)$ on $\\mathbb{F}_p$: $X^p$ and $X$ have different degrees $p$ and $1$, yet define the exact same function modulo $p$.',
   },
   {
     id: 'thm-10.2',
@@ -178,7 +178,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever an integer polynomial $P \\in \\mathbb{Z}[X]$ takes the same value $c$ at distinct integers $a_1, \\dots, a_k$, write $P(X) - c = (X - a_1)\\cdots(X - a_k)Q(X)$ with $Q \\in \\mathbb{Z}[X]$.',
     pitfall:
-      'Do not apply the root-count bound $\\#\\text{roots} \\le \\deg P$ modulo a composite modulus $m$: $\\mathbb{Z}/m\\mathbb{Z}$ has zero divisors, so $X^2 - 1 \\equiv 0 \\pmod{8}$ has $4$ roots ($1, 3, 5, 7$) and $X(X - 1) \\equiv 0 \\pmod{6}$ has $4$ roots ($0, 1, 3, 4$) despite degree $2$.',
+      'Applying the root bound $\\#\\text{roots} \\le \\deg P$ modulo a composite $m$ fails because $\\mathbb{Z}/m\\mathbb{Z}$ contains zero divisors: $X^2 - 1 \\equiv 0 \\pmod{8}$ has $4$ roots ($1, 3, 5, 7$) and $X(X - 1) \\equiv 0 \\pmod{6}$ has $4$ roots ($0, 1, 3, 4$) despite degree $2$.',
     relations: [
       { kind: 'requires', target: '10/def-10.1' },
       { kind: 'requires', target: '10/thm-10.2' },

@@ -23,8 +23,6 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '8/bridge-8.1': {
-    whyItWorks:
-      'Each base-$p$ carry trades $p$ units in column $i$ for $1$ unit in column $i + 1$, lowering the digit sum by $p - 1$ per carry and linking Legendre’s formula directly to Kummer’s theorem.\n\nAt $p = 2$, the exponent $p - 1 = 1$ no longer forces $p^2 \\mid d^{p-1}$ in $(x^p - y^p)/(x - y)$: when $v_2(d) = 1$, $v_2(d^2) = 2$ ties $v_2(2yd) = 2$, so $x + y$ adds extra factors of $2$ whenever $x \\equiv -y \\pmod{4}$.',
     toyExample: {
       title: 'Two Side-by-Side Checks: Base-3 Carries in C(11, 5) & the p = 2 LTE Jump',
       setup: 'Add $5 = (12)_3$ and $6 = (20)_3$ in base $3$, and compare $v_2(3^2 - 1^2)$ with odd-prime LTE:',
@@ -63,7 +61,7 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '8/thm-8.3': {
     whyItWorks:
-      'When $v_p(a) < v_p(b)$, factoring out the smaller prime power $p^{v_p(a)}$ from $a + b$ leaves a unit coprime to $p$ plus a multiple of $p$, so their sum cannot gain any extra factor of $p$.',
+      'In $p$-adic geometry, integers with larger valuation are closer to $0$, so the ultrametric law says adding a much smaller $p$-adic perturbation cannot alter the size of the dominant term.\n\nCancellation can raise the valuation only when the two summands match in valuation and their leading $p$-free digits sum to a multiple of $p$.',
     toyExample: {
       title: 'Why 1 + 1/2 + 1/3 + 1/4 Is Not an Integer',
       setup: 'Inspect the $2$-adic valuation of each term:',
@@ -102,8 +100,6 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '8/thm-8.5': {
-    whyItWorks:
-      'Every multiple of $p$ in $\\{1, \\dots, n\\}$ contributes one factor of $p$ ($\\lfloor n/p \\rfloor$ of them), every multiple of $p^2$ contributes a second ($\\lfloor n/p^2 \\rfloor$), and summing over all powers $p^k \\le n$ yields $v_p(n!)$.',
     toyExample: {
       title: 'Trailing Zeros of 100! via Legendre',
       setup: 'Compute $v_5(100!)$ (since $v_2(100!) > v_5(100!)$, factors of $5$ determine the trailing zeros):',
@@ -118,8 +114,6 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '8/thm-8.6': {
-    whyItWorks:
-      'Trading $p$ units in one base-$p$ column for $1$ unit in the next reduces the digit sum by $p - 1$ per carry, so $\\frac{S_p(m) + S_p(n) - S_p(m+n)}{p - 1}$ counts the exact number of carries when adding $m + n$.',
     toyExample: {
       title: 'Checking Kummer’s Carry Rule on C(10, 3) for p = 2',
       setup: 'Write $3 = (011)_2$ and $7 = (111)_2$ in binary and add them:',
@@ -196,8 +190,6 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '8/thm-8.13': {
-    whyItWorks:
-      'Every prime $p \\in (\\frac{2}{3}n, n]$ divides $(2n)!$ twice and $(n!)^2$ twice, so it drops out of $\\binom{2n}{n}$, while Kummer’s bound caps every smaller prime power at $2n$. For $n \\ge 468$, primes $\\le \\frac{2}{3}n$ cannot account for $\\frac{4^n}{2n}$, forcing at least one prime in $(n, 2n]$.',
     toyExample: {
       title: 'How Erdős’s Middle Gap Clears on C(20, 10)',
       setup: 'Factor the central binomial coefficient $\\binom{20}{10}$ ($n = 10$, where $\\frac{2}{3}n \\approx 6.67$):',

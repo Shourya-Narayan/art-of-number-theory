@@ -100,7 +100,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '6/thm-6.9': {
     whyItWorks:
-      'When $\\gcd(m, n) = 1$, every divisor $d \\mid mn$ factors uniquely as $d = d_1 d_2$ with $d_1 \\mid m$, $d_2 \\mid n$, and $\\gcd(d_1, d_2) = 1$. Summing $f(d_1 d_2) = f(d_1)f(d_2)$ over all such pairs factors directly into $F(m)F(n)$.',
+      'Coprimality splits the divisor lattice of $mn$ into a Cartesian product of the divisor lists of $m$ and $n$.\n\nSumming a multiplicative weight across that grid distributes cleanly into separate row and column totals, which is why $\\tau$, $\\sigma$, and every convolution $f * \\mathbf{1}$ inherit multiplicativity automatically.',
     toyExample: {
       title: 'Sum of Divisors σ = id * 1 Is Multiplicative',
       setup: 'Check $\\sigma(15) = \\sigma(3)\\sigma(5)$ by distributing divisor pairs:',
@@ -185,7 +185,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '6/def-6.4': {
     whyItWorks:
-      'Comparing $\\sigma(n)$ against $2n$ sorts integers into deficient, perfect, and abundant classes, while Mersenne numbers $M_n = 2^n - 1$ and Fermat numbers $F_n = 2^{2^n} + 1$ govern how powers of $2$ behave inside $\\sigma(n)$.',
+      'Comparing the sum of proper divisors $s(n) = \\sigma(n) - n$ against $n$ itself measures whether a number’s factors fall short of, match, or overshoot its own size.\n\nPowers of $2$ sit almost on that balance point because $\\sigma(2^{k-1}) = 2^k - 1$, tying even perfect numbers directly to primes of the form $2^k - 1$ and motivating the sister family $2^{2^n} + 1$.',
     toyExample: {
       title: 'Classifying n = 6, 10, 12 and Checking M₅, F₅',
       setup: 'Compare $\\sigma(n)$ against $2n$ and check the primality of $M_5$ and $F_5$:',
@@ -224,7 +224,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '6/thm-6.7': {
     whyItWorks:
-      'Setting $x_k = 2^{2^k}$ gives $F_k = x_k + 1$ and $x_{k+1} = x_k^2$, so multiplying $(x_0 - 1) = 1$ by $F_0 F_1 \\cdots F_{n-1}$ telescopes by repeated difference of squares to $x_n - 1 = F_n - 2$. Any common divisor of $F_m$ and $F_n$ ($m < n$) therefore divides $2$, which is impossible because every $F_k$ is odd.',
+      'Successively applying the difference-of-squares identity doubles the exponent of $2$ at every stage, collapsing the product of all earlier Fermat terms into $F_n - 2$.\n\nBecause two odd numbers differing by a multiple of $F_m$ cannot share an odd prime factor with $2$, each new Fermat number must introduce fresh prime divisors, giving Pólya’s short proof that primes are infinite.',
     toyExample: {
       title: 'Telescoping F₀ · F₁ · F₂ = F₃ − 2',
       setup: 'Multiply the first three Fermat numbers $3 \\cdot 5 \\cdot 17$:',
@@ -263,7 +263,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '6/thm-6.10': {
     whyItWorks:
-      'Every fraction $k/n$ ($1 \\le k \\le n$) reduces uniquely to lowest terms $m/d$ with $d \\mid n$, $1 \\le m \\le d$, and $\\gcd(m, d) = 1$. Grouping the $n$ fractions by reduced denominator $d$ puts exactly $\\varphi(d)$ fractions in each group, so their sizes sum to $n$.',
+      'Every integer $k \\in \\{1, \\dots, n\\}$ has a unique overlap $g = \\gcd(k, n)$ dividing $n$, and dividing out $g$ maps that class bijectively onto the $\\varphi(n/g)$ units modulo $d = n/g$.\n\nCounting those disjoint fibers across all divisors $d \\mid n$ recovers all $n$ elements without overlap, expressing $\\varphi * \\mathbf{1} = \\operatorname{id}$ combinatorially.',
     toyExample: {
       title: 'Grouping All 12 Fractions k/12 by Reduced Denominator',
       setup: 'Reduce $1/12, 2/12, \\dots, 12/12$ to lowest terms and group by denominator $d \\mid 12$:',
@@ -321,7 +321,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '6/def-6.13': {
     whyItWorks:
-      'Setting $\\mu(p) = -1$ and $\\mu(p^e) = 0$ for $e \\ge 2$ assigns the inclusion-exclusion sign $(-1)^r$ to each squarefree product of $r$ distinct primes dividing $n$, while dropping divisors with repeated prime factors.',
+      'To invert a divisor sum $F = f * \\mathbf{1}$ without losing track of overlapping prime multiples, we need weights that cancel every nonempty subset of prime divisors to $0$.\n\nAssigning $-1$ to each single prime and annihilating prime squares builds the exact Dirichlet inverse $\\mu = \\mathbf{1}^{-1}$ via $(1 - 1)^r = 0$.',
     toyExample: {
       title: 'Evaluating μ(n) on Squarefree and Non-Squarefree Inputs',
       setup: 'Count distinct primes only when every prime exponent equals $1$:',
@@ -374,8 +374,6 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '6/thm-6.19': {
-    whyItWorks:
-      'For an odd perfect number $n$, we have $v_2(\\sigma(n)) = v_2(2n) = 1$. Exactly one prime-power factor $\\sigma(p^\\alpha)$ is even, and it must satisfy $2 \\parallel \\sigma(p^\\alpha)$.\n\nEvery other prime power has odd divisor sum and hence an even exponent, forming $m^2$, while $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$ forces $p \\equiv \\alpha \\equiv 1 \\pmod{4}$.',
     toyExample: {
       title: 'Why n = 3³ · 5² and n = 5³ · 3² Cannot Be Odd Perfect',
       setup: 'Check $v_2(\\sigma(p^\\alpha))$ modulo $4$ on candidate odd prime powers:',
@@ -397,8 +395,6 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
   },
   '6/thm-6.20': {
-    whyItWorks:
-      'Order bounds on $2$ force every prime divisor of $M_p$ to satisfy $q \\equiv 1 \\pmod{2p}$ and every prime divisor of $F_n$ for $n \\ge 2$ to satisfy $q \\equiv 1 \\pmod{2^{n+2}}$.\n\nMoreover, for $n \\ge 1$, the congruence $F_n \\equiv 5 \\pmod{12}$ forces $\\left(\\frac{3}{F_n}\\right) = -1$ whenever $F_n$ is prime, turning Euler’s Criterion into Pepin’s exact primality test.',
     toyExample: {
       title: 'Running Pepin’s Test on F₂ = 17 and Euler’s 641 | F₅ Check',
       setup: 'For $F_2 = 2^4 + 1 = 17$, compute $3^{(17 - 1)/2} = 3^8 \\bmod 17$ by three squarings:',

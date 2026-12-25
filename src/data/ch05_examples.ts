@@ -16,6 +16,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     source: 'Burton',
     page: 189,
     statement: 'Prove that for every integer $n$, $42 \\mid (n^7 - n)$.',
+    hint:
+      'Factor $42$ into distinct primes and test $n^7 - n$ modulo each prime separately. Check how each $p - 1$ divides $7 - 1 = 6$ so Theorem 5.1 applies to every prime factor before merging via CRT.',
     keyIdea:
       'To prove a polynomial $n^k - n$ is divisible by a composite number, factor the modulus into prime powers first. Here $42 = 2 \\cdot 3 \\cdot 7$ is square-free, and $p - 1$ divides $7 - 1 = 6$ for each prime $p \\in \\{2, 3, 7\\}$, so Fermat’s Little Theorem settles each factor separately.',
     steps: [
@@ -70,6 +72,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 190,
     bookFigure: 'Fig 5.5 · Euler Power-Tower Cascade Modulo 100 for 7^(7^7)',
     statement: 'Find the last two digits of $7^{7^7}$.',
+    hint:
+      'Working modulo $100$, verify $\\gcd(7, 100) = 1$ and compute the first few powers of $7$ modulo $100$ before jumping straight to $\\varphi(100) = 40$. Spot a tiny exponent $k$ with $7^k \\equiv 1 \\pmod{100}$, then reduce $7^7 \\bmod k$.',
     keyIdea:
       'Finding the last two digits means working modulo $100$. Since $\\gcd(7, 100) = 1$, Euler’s Theorem gives $7^{40} \\equiv 1 \\pmod{100}$, and checking small powers of $7$ first reveals the much shorter period $7^4 = 2401 \\equiv 1 \\pmod{100}$.',
     steps: [
@@ -121,6 +125,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 191,
     statement:
       'Let $p$ be an odd prime. Prove that $1^2 \\cdot 3^2 \\cdot 5^2 \\cdots (p - 2)^2 \\equiv (-1)^{(p+1)/2} \\pmod{p}$.',
+    hint:
+      'Start from Wilson’s congruence $(p - 1)! \\equiv -1 \\pmod{p}$ and separate the product into odd factors and even factors. Replace each even factor $2k$ by $-(p - 2k)$ modulo $p$ and count how many minus signs appear.',
     keyIdea:
       'A product of half the nonzero residues modulo $p$ squared suggests folding Wilson’s product $(p - 1)! \\equiv -1 \\pmod{p}$. Splitting $(p - 1)!$ into odd and even factors and rewriting each even factor $2k$ as $-(p - 2k)$ turns the even half into a second copy of the odd factors.',
     steps: [
@@ -150,7 +156,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'When a product runs over every second residue in $\\{1, \\dots, p - 1\\}$ (odds or evens), rewriting the complementary half via $x \\equiv -(p - x) \\pmod{p}$ turns $(p - 1)!$ into a signed square.',
     pitfall:
-      'Do not drop the extra factor of $-1$ coming from Wilson’s Theorem $(p - 1)! \\equiv -1 \\pmod{p}$: combining it with $(-1)^{(p-1)/2}$ shifts the exponent to $(p + 1)/2$. A quick check at $p = 5$ catches sign errors immediately ($1^2 \\cdot 3^2 = 9 \\equiv -1 = (-1)^3 \\pmod{5}$).',
+      'Dropping the extra factor of $-1$ from Wilson’s Theorem $(p - 1)! \\equiv -1 \\pmod{p}$ leaves the sign off by one step: combining it with $(-1)^{(p-1)/2}$ shifts the exponent to $(p + 1)/2$. Testing $p = 5$ catches sign errors right away ($1^2 \\cdot 3^2 = 9 \\equiv -1 = (-1)^3 \\pmod{5}$).',
     relations: [
       { kind: 'requires', target: '5/thm-5.4' },
     ],
@@ -168,6 +174,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 192,
     statement:
       'Let $m$ and $n$ be relatively prime positive integers ($\\gcd(m, n) = 1$). Prove that $m^{\\varphi(n)} + n^{\\varphi(m)} \\equiv 1 \\pmod{mn}$.',
+    hint:
+      'Because $\\gcd(m, n) = 1$, CRT splits a congruence modulo $mn$ into two independent checks modulo $m$ and modulo $n$. Evaluate $m^{\\varphi(n)} + n^{\\varphi(m)}$ modulo each factor using Theorem 5.10.',
     keyIdea:
       'Seeing a congruence modulo a coprime product $mn$ with exponents $\\varphi(n)$ and $\\varphi(m)$ points straight to CRT: check the sum modulo $m$ and modulo $n$ separately, where one term drops out and the other is $1$ by Euler’s Theorem.',
     steps: [
@@ -219,6 +227,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     mode: 'algebraic',
     page: 192,
     statement: 'Find the last two digits of $6^{2025}$.',
+    hint:
+      'Check $\\gcd(6, 100)$ first: since $6$ is even, you cannot reduce the exponent directly modulo $\\varphi(100) = 40$. Split modulo $100$ into modulo $4$ and modulo $25$ via CRT (or apply Lemma 5.15).',
     keyIdea:
       'First check $\\gcd(6, 100) = 2 > 1$: because $6$ and $100$ are not coprime, Euler’s Theorem cannot be applied directly modulo $100$. Split $100 = 4 \\cdot 25$ via CRT (or use the shifted reduction of Lemma 5.15).',
     steps: [
@@ -274,7 +284,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever $\\gcd(a, n) > 1$, split $n$ into coprime prime powers via CRT or shift the reduced exponent by $+\\varphi(n)$ (Lemma 5.15); for last two digits of even powers, $76$ is idempotent (mod $100$) because $4 \\mid 76$ and $76 \\equiv 1 \\pmod{25}$.',
     pitfall:
-      'Do not apply Euler’s Theorem directly to $6^k \\bmod 100$: since $\\gcd(6, 100) = 2 > 1$, $6^{40} \\equiv 76 \\not\\equiv 1 \\pmod{100}$. Reducing $6^{2000}$ blindly to $6^{2000 \\bmod 40} = 6^0 = 1$ predicts $01$ instead of the true last two digits $76$.',
+      'Applying Euler’s Theorem directly to $6^k \\bmod 100$ fails because $\\gcd(6, 100) = 2 > 1$: in fact $6^{40} \\equiv 76 \\not\\equiv 1 \\pmod{100}$. Reducing $6^{2000}$ blindly to $6^{2000 \\bmod 40} = 6^0 = 1$ predicts $01$ instead of the true last two digits $76$.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
       { kind: 'requires', target: '5/lem-5.15' },
@@ -293,6 +303,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 193,
     statement:
       'Compute: (a) $\\binom{2026}{1013} \\bmod 3$; (b) $\\binom{1000}{400} \\bmod 7$; (c) all integers $n \\ge 0$ for which every binomial coefficient $\\binom{n}{k}$ ($0 \\le k \\le n$) is odd.',
+    hint:
+      'Convert the upper and lower indices into base $p$ and apply Theorem 5.13 digit by digit for (a) and (b). In (c), ask what binary expansion of $n$ ensures no base-$2$ digit of $k$ can ever exceed the matching digit of $n$.',
     keyIdea:
       'Large binomial coefficients modulo a small prime $p$ call for Lucas’s Theorem (Theorem 5.13): convert both arguments to base $p$ and compare digits. In (c), choosing $k = 2^j$ detects any $0$-bit in the binary expansion of $n$.',
     steps: [
@@ -348,6 +360,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     priority: 'essential',
     page: 194,
     statement: 'Prove that no integer $n > 1$ divides $2^n - 1$.',
+    hint:
+      'Assume $n > 1$ divides $2^n - 1$ and let $p$ be the smallest prime factor of $n$. Compare $2^n \\equiv 1 \\pmod{p}$ with $2^{p-1} \\equiv 1 \\pmod{p}$ using $\\gcd(n, p - 1)$: why must that greatest common divisor equal $1$?',
     keyIdea:
       'When $n$ appears both as the modulus and in the exponent, pass to the smallest prime factor $p$ of $n$. Because no prime dividing $n$ is smaller than $p$, we automatically have $\\gcd(n, p - 1) = 1$, forcing $2^1 \\equiv 1 \\pmod{p}$.',
     steps: [
@@ -400,6 +414,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     mode: 'algebraic',
     page: 194,
     statement: 'Find the remainder when $2^{1000} + 3^{1000}$ is divided by $13$.',
+    hint:
+      'Use Fermat’s Little Theorem modulo the prime $13$ to reduce the exponent $1000$ modulo $12$. Check whether $3$ already hits $1 \\pmod{13}$ at an even smaller divisor of $12$ to shorten the calculation.',
     keyIdea:
       'Because $13$ is prime and divides neither $2$ nor $3$, reduce the exponent $1000$ modulo $12$ using Fermat’s Little Theorem, and note that $3^3 = 27 \\equiv 1 \\pmod{13}$ cuts the work for $3^{1000}$ even further.',
     steps: [
@@ -438,7 +454,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Before computing $a^r \\bmod p$ from $r = E \\bmod (p - 1)$, check small divisors of $p - 1$: noticing $3^3 \\equiv 1 \\pmod{13}$ reduces $3^{1000}$ modulo $3$ in one division.',
     pitfall:
-      'Do not reduce the exponent $1000$ modulo $13$ instead of $p - 1 = 12$. That gives $1000 \\equiv 12 \\pmod{13}$ and predicts $2^{12} + 3^{12} \\equiv 2 \\pmod{13}$ instead of $6$.\n\nLikewise, do not rewrite $2^{1000} + 3^{1000}$ as $(2 + 3)^{1000}$: Freshman’s Dream $(a + b)^E \\equiv a^E + b^E \\pmod{p}$ holds when $E$ is a power of $p$, not for an arbitrary exponent.',
+      'Reducing the exponent $1000$ modulo $13$ instead of $p - 1 = 12$ yields $1000 \\equiv 12 \\pmod{13}$ and predicts $2^{12} + 3^{12} \\equiv 2 \\pmod{13}$ instead of $6$.\n\nLikewise, avoid rewriting $2^{1000} + 3^{1000}$ as $(2 + 3)^{1000}$: Freshman’s Dream $(a + b)^E \\equiv a^E + b^E \\pmod{p}$ holds when $E$ is a power of $p$, not for an arbitrary exponent.',
     relations: [
       { kind: 'requires', target: '5/thm-5.1' },
       { kind: 'motivates', target: '5/l2.1' },
@@ -455,6 +471,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     priority: 'essential',
     page: 195,
     statement: 'Find the remainder when $15! + 16! + 17!$ is divided by $19$.',
+    hint:
+      'Factor $15!$ out of the sum $15! + 16! + 17!$ first so only one factorial remains. Then relate $15!$ to $18! \\equiv -1 \\pmod{19}$ by multiplying by $16 \\cdot 17 \\cdot 18 \\equiv (-3)(-2)(-1) \\pmod{19}$.',
     keyIdea:
       'Factorials just below a prime $p$ point straight to Wilson’s Theorem ($18! \\equiv -1 \\pmod{19}$). Pull out the smallest factorial $15!$ first so only one factorial needs to be computed modulo $19$.',
     steps: [
@@ -499,6 +517,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     mode: 'algebraic',
     page: 195,
     statement: 'Find all positive integers $n$ such that $\\varphi(n) = 12$.',
+    hint:
+      'For any odd prime $p$ dividing $n$, $(p - 1)$ must divide $\\varphi(n) = 12$. List every odd prime with $(p - 1) \\mid 12$, check which prime squares can divide $n$, and branch systematically from the largest prime downward.',
     keyIdea:
       'In an equation $\\varphi(n) = M$, every odd prime $p \\mid n$ contributes a factor $p - 1$ to $M$. Listing all primes with $(p - 1) \\mid 12$ yields a tiny finite pool, and branching from the largest odd prime downward prevents missed or duplicate cases.',
     steps: [
@@ -556,6 +576,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 196,
     statement:
       'Using Lucas’s Theorem and the Chinese Remainder Theorem, find the units digit of $\\binom{2024}{1387}$.',
+    hint:
+      'Split modulo $10$ into the two prime moduli $2$ and $5$ before invoking Theorem 5.13. Expand $2024$ and $1387$ in base $2$ and base $5$, evaluate both residues, and combine them modulo $10$.',
     keyIdea:
       'Lucas’s Theorem requires a prime modulus, so split $\\bmod 10$ into $\\bmod 2$ and $\\bmod 5$, compute each residue via base-$2$ and base-$5$ digits, and recombine using CRT.',
     steps: [
@@ -591,7 +613,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Because $10 = 2 \\cdot 5$ is square-free, finding the last decimal digit of any binomial coefficient reduces cleanly to two independent base-$p$ Lucas calculations (mod $2$ and mod $5$) merged by CRT.',
     pitfall:
-      'Do not apply Lucas’s Theorem directly in base $10$. Because $10$ is composite, comparing decimal digits of $2024$ and $1387$ gives $\\binom{2}{1}\\binom{0}{3}\\binom{2}{8}\\binom{4}{7} = 0$, predicting units digit $0$ instead of $8$.\n\nAlways decompose square-free composite moduli into prime factors first, and align base-$p$ digits from the units place.',
+      'Applying Lucas’s Theorem directly in base $10$ fails because $10$ is composite: comparing decimal digits of $2024$ and $1387$ gives $\\binom{2}{1}\\binom{0}{3}\\binom{2}{8}\\binom{4}{7} = 0$, predicting units digit $0$ instead of $8$.\n\nSplit square-free composite moduli into prime factors first, and align base-$p$ digits from the units place.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
       { kind: 'requires', target: '5/thm-5.13' },
@@ -609,6 +631,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     page: 197,
     statement:
       'Verify that $561 = 3 \\cdot 11 \\cdot 17$, $1729 = 7 \\cdot 13 \\cdot 19$, and $2821 = 7 \\cdot 13 \\cdot 31$ are all Carmichael numbers, and prove that no number of the form $3p$ ($p$ prime) can be a Carmichael number.',
+    hint:
+      'Apply Theorem 5.3 (Korselt’s Criterion) by verifying both square-freeness and $(p - 1) \\mid (n - 1)$ at every prime divisor. For $n = 3p$, reduce $3p - 1$ modulo $p - 1$ to test $(p - 1) \\mid (3p - 1)$.',
     keyIdea:
       'Korselt’s Criterion (Theorem 5.3) turns Carmichael verification into pure divisibility checks: test square-freeness and $(p - 1) \\mid (n - 1)$ for each prime factor, and for $n = 3p$ simplify $3p - 1 = 3(p - 1) + 2$.',
     steps: [
@@ -642,7 +666,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'For a candidate family $kp$, writing $kp - 1 = k(p - 1) + (k - 1)$ reduces Korselt’s condition $(p - 1) \\mid (kp - 1)$ directly to $(p - 1) \\mid (k - 1)$.',
     pitfall:
-      'Do not check $(p - 1) \\mid (n - 1)$ without also testing square-freeness. In the family $3p$, $p = 3$ gives $n = 9$, which satisfies $(3 - 1) \\mid 8$ yet fails because $3^2 \\mid 9$, as $2^8 \\equiv 4 \\not\\equiv 1 \\pmod{9}$.\n\nLikewise, verify that every factor in the product is genuinely prime before running Korselt’s checks.',
+      'Checking $(p - 1) \\mid (n - 1)$ without testing square-freeness lets prime squares sneak through: in the family $3p$, $p = 3$ gives $n = 9$, which satisfies $(3 - 1) \\mid 8$ yet fails because $3^2 \\mid 9$ ($2^8 \\equiv 4 \\not\\equiv 1 \\pmod{9}$).\n\nVerify that every factor in the product is genuinely prime before running Korselt’s checks.',
     relations: [
       { kind: 'requires', target: '5/def-5.2' },
       { kind: 'requires', target: '5/thm-5.3' },

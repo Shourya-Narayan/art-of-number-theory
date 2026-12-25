@@ -725,6 +725,7 @@ function buildItemPayload(item, graph, { full = false } = {}) {
   return {
     ...base,
     statement: item.statement,
+    hint: item.hint ?? null,
     keyIdea: item.keyIdea,
     whyItWorks: item.whyItWorks ?? aidEntry?.whyItWorks ?? null,
     takeaway: item.takeaway,
@@ -1068,6 +1069,7 @@ async function main() {
 
     if (full) {
       console.log(`  statement: ${p.statement}`);
+      if (p.hint) console.log(`  hint:      ${p.hint}`);
       console.log(`  keyIdea:   ${p.keyIdea}`);
       if (p.whyItWorks) console.log(`  why:       ${p.whyItWorks}`);
       console.log('  steps:');
