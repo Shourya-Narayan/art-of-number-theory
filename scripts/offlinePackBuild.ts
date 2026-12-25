@@ -34,7 +34,7 @@ export function createOfflinePackCatalog(bundle: Rolldown.OutputBundle): Offline
     )) common.add(chunk.fileName);
   }
   for (const file of Object.keys(bundle)) {
-    if (/^assets\/[^/]+\.(?:css|woff2|woff|ttf)$/.test(file)) common.add(file);
+    if (/^assets\/[^/]+\.(?:css|woff2)$/.test(file)) common.add(file);
   }
   // Opening the installed PWA without a hash starts on the Chapter 1 flagship.
   for (const file of chapterRoots[0]) common.add(file);
@@ -71,6 +71,24 @@ export function createOfflinePackCatalog(bundle: Rolldown.OutputBundle): Offline
   }
   const content = { entry: entry.fileName, shared, chapters, hashes };
   return { ...content, version: digest(JSON.stringify(content)) };
+}
+
+/**
+ * Removes legacy `.woff` and `.ttf` fallbacks from KaTeX `@font-face` rules before
+ * Vite's CSS asset pipeline emits them. Every browser supporting this ES-module +
+ * CSS `color-mix()` app natively supports `.woff2`, saving ~798 kB of redundant
+ * fonts from `dist/assets/` and the shared offline chapter pack.
+ */
+export function stripLegacyKatexFonts(): Plugin {
+  return {
+    name: 'strip-legacy-katex-fonts',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!/katex(?:\.min)?\.css(?:$|\?)/.test(id.replaceAll('\\', '/'))) return null;
+      const stripped = code.replace(/,url\([^)]+\.(?:woff|ttf)\)\s*format\([^)]+\)/g, '');
+      return stripped === code ? null : { code: stripped, map: null };
+    },
+  };
 }
 
 export function offlinePackBuild(): Plugin {

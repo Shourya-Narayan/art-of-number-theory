@@ -8,25 +8,25 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 
 | User-Facing Feature / Prompt Topic | Primary Files | Key Symbols / Notes |
 | :--- | :--- | :--- |
-| **App shell & top-level composition** | `src/App.tsx`, `src/main.tsx` | `App`, `WhiteboardApp`, pre-mount `preloadInitialProof()` |
+| **App shell, cold-load skeletons & top-level composition** | `src/App.tsx`, `src/main.tsx`, `src/components/LoadingSkeleton.tsx` | `App`, `WhiteboardApp`, pre-mount `preloadInitialProof()`, theme-aware page/pane skeletons |
 | **Proof navigation, deep links, history & idle prefetch** | `src/hooks/useProofNavigation.ts`, `src/engine/navHistory.ts` | `useProofNavigation`, `switchToItem`, `prefetchProof` |
 | **Step playback, RAF timer, Practice Mode & speed** | `src/hooks/usePlaybackController.ts` | `usePlaybackController`, `dockSteps`, `jumpToStep`, `handleTogglePractice` |
-| **Live Visual / Algebraic / Split switcher & Map popover** | `src/components/LiveModeToggle.tsx` | `LiveModeToggle`, `#liveModeToggle`, `#visualDepsPopover` |
-| **Top floating islands (Nav, Tools, Notes/Account, Display)** | `src/components/TopToolbar.tsx`, `src/components/toolbar/MobileToolbarSheets.tsx` | `TopToolbar`, `MobileToolbarSheets`, `#navIsland`, `#toolsIsland`, `#studioIsland`, `#controlsIsland` |
-| **Bottom Proof Story Dock (step pills, play/pause, speed, formula chips)** | `src/components/StoryDock.tsx`, `src/components/LazyMath.tsx` | `StoryDock`, `#storyDock`, GPU `scaleX` progress bar, lazy KaTeX chips |
+| **Live Visual / Algebraic / Split switcher, resizable divider & Map popover** | `src/components/LiveModeToggle.tsx`, `src/components/SplitViewDivider.tsx`, `src/hooks/useSplitViewRatio.ts` | `LiveModeToggle`, `#liveModeToggle`, `#visualDepsPopover`, draggable `35%-65%` Split View (`nt-split-ratio-v1`) |
+| **Top floating islands (Nav, on-demand Annotate Tools, Notes/Account, Display)** | `src/components/TopToolbar.tsx`, `src/components/toolbar/MobileToolbarSheets.tsx` | `TopToolbar`, `MobileToolbarSheets`, `#navIsland`, `#toolsIsland` (collapses to `Annotate` pill in reading-only mode), `#studioIsland`, `#controlsIsland`, Command Palette & `?` triggers |
+| **Bottom Proof Story Dock (step pills, compact reading mode, collapse & mobile nav)** | `src/components/StoryDock.tsx`, `src/components/LazyMath.tsx` | `StoryDock`, `#storyDock`, GPU `scaleX` progress bar, lazy KaTeX chips, compact algebraic strip, desktop collapse & mobile collapsed Next/Prev item navigation |
+| **Command Palette (`Ctrl/Cmd+K`) & Keyboard Shortcuts sheet (`?`)** | `src/components/CommandPaletteModal.tsx`, `src/components/KeyboardShortcutsModal.tsx`, `src/hooks/useWorkspaceShortcuts.ts` | Lazy-loaded fuzzy 550-item/chapter/action jump palette, full grouped keyboard reference sheet, global shortcuts & `Alt + Scroll` zoom |
 | **Floating Zoom Island (`-` / `100%` / `+` + pan reset)** | `src/components/ZoomIsland.tsx`, `src/engine/zoomControl.ts` | `ZoomIsland`, `DEFAULT_ZOOM`, `stepZoomIn`, `stepZoomOut` |
 | **Contextual Canvas Parameter Slider Island** | `src/components/SliderIsland.tsx` | `SliderIsland`, vertical/horizontal drag-rotatable slider |
 | **Movable floating islands, edge-snap auto-rotate, right-click styling** | `src/hooks/useFloatingIsland.ts`, `src/components/IslandStylePopover.tsx`, `src/engine/personalization.ts` | `useFloatingIsland`, `FLOATING_ISLANDS`, `IslandStylePopover` (`#islandStylePopover`) |
-| **Settings Modal (Appearance / Board / Reading / Account)** | `src/components/SettingsModal.tsx`, `src/components/settings/{AppearanceTab,BoardTab,ReadingTab,AccountTab}.tsx` | `#settingsModal`, surface themes, accents, island tones, grid styles, pen widths, reading/math scales, fonts, auth |
+| **Settings Modal (Appearance / Board / Reading / Account)** | `src/components/SettingsModal.tsx`, `src/components/settings/{AppearanceTab,BoardTab,ReadingTab,AccountTab}.tsx` | `#settingsModal`, surface themes, accents, island tones, grid styles, pen widths, reading/math scales, `Inter` default reading font, auth |
 | **Personalization state, CSS variables & DOM theme sync** | `src/hooks/usePersonalization.ts`, `src/engine/personalization.ts` | `usePersonalization`, `PersonalizationSettings`, `data-theme`, `data-surface`, `data-accent`, `--reading-scale`, `--math-scale` |
-| **Keyboard shortcuts & `Alt + Scroll` zoom** | `src/hooks/useWorkspaceShortcuts.ts` | `useWorkspaceShortcuts` (`Space`, `Left/Right`, `Alt+Left/Right`, `[/]`, `A`, `P`/`H`, `/`, `1/2/3`, `S/+/-`, `G`, `D`, `C`, `R`, `Esc`) |
 | **Interactive HTML5 Canvas (geometry + scribble ink + pan/zoom)** | `src/components/WhiteboardCanvas.tsx`, `src/hooks/useScribbleInk.ts`, `src/hooks/useCanvasViewportGestures.ts`, `src/engine/roughEngine.ts`, `src/engine/canvasUi.ts`, `src/engine/touchGestures.ts` | `#geometryCanvas`, `#scribbleCanvas`, on-demand RAF, declarative `usesPointerHover`, `drawPillBar`, spacing-clamped `drawModularWheel`/`drawNumberLine`, `findHitRegion`, `roughEngine` |
-| **Formal Algebraic Proof Whiteboard & Practice Mode** | `src/components/AlgebraicWhiteboard.tsx`, `src/components/MathText.tsx`, `src/components/StatementDiagram.tsx` | `AlgebraicWhiteboard`, spoiler-free Practice Mode, Key Idea, worked examples, 10-second checks, cached KaTeX |
-| **Inline theorem auto-linking** | `src/engine/theoremLinks.ts`, `src/context/TheoremLinkContext.tsx` | Single-pass alternation regex `tokenizeTheoremLinks` + O(1) lookup table |
+| **Formal Algebraic Proof Whiteboard, Outline Rail & Practice Mode** | `src/components/AlgebraicWhiteboard.tsx`, `src/components/ProofOutlineRail.tsx`, `src/components/MathText.tsx`, `src/components/StructuredMathText.tsx`, `src/engine/statementLayout.ts`, `src/components/StatementDiagram.tsx` | `AlgebraicWhiteboard` (`780px` measure, step timeline spine, Split View step-to-canvas hover spotlighting), `ProofOutlineRail` (`On this proof` scroll spy), multi-paragraph `\n\n` structuring, cached KaTeX |
+| **Inline theorem auto-linking & hover/tap preview popover** | `src/engine/theoremLinks.ts`, `src/context/TheoremLinkContext.tsx`, `src/components/TheoremPreviewPopover.tsx` | Single-pass alternation regex `tokenizeTheoremLinks` + O(1) lookup table, hover (desktop) & tap-preview/second-tap-jump (touch) `TheoremPreviewPopover` |
 | **Dependency Map (Depends On / Used By mini-graph)** | `src/components/ProofDependencyGraph.tsx`, `src/components/proofNeighborhoodDisplay.ts`, `src/engine/proofGraph.ts`, `src/data/pyqMeta.ts` | `ProofDependencyGraph`, discovery relation display helpers, dense integer-indexed `buildProofGraph`, cached neighborhoods |
 | **Unified learning & guided sessions** | `src/engine/learningSession.ts`, `src/engine/sessionLifecycle.ts`, `src/hooks/useGuidedSession.ts`, `src/components/StoryDock.tsx`, `src/components/AlgebraicWhiteboard.tsx`, `src/components/AtlasDrawer.tsx` | Unified Study/Practice phase (`deriveUnifiedSessionView`), navigation-confirmed multi-item queues (`isNavigating`, `needsResume`, `AbortSignal` cancellation), completion summaries |
 | **Curriculum validation and release comparison** | `scripts/curriculumAudit.ts`, `scripts/curriculumValidation.ts`, `scripts/relationMigrationCompare.ts`, `tests/relationMigration.test.ts` | `auditTypedRelationGraph`, `CONCEPT_TAXONOMY` strict target checks, `npm run ai:compare`, [identity and authoring rules](#curriculum-identity-and-relationships) |
-| **Workspace overlays, drawers, settings & toast chrome** | `src/components/WorkspaceOverlays.tsx`, `src/components/ChunkBoundary.tsx`, `src/hooks/useWorkspaceOverlays.ts` | Lazy `NotesDrawer`, `AtlasDrawer`, `SettingsModal`, `IslandStylePopover`, retryable chunk boundaries, snap preview & copy toast |
+| **Workspace overlays, drawers, modals & toast chrome** | `src/components/WorkspaceOverlays.tsx`, `src/components/ChunkBoundary.tsx`, `src/hooks/useWorkspaceOverlays.ts` | Lazy `NotesDrawer`, `AtlasDrawer`, `SettingsModal`, `CommandPaletteModal`, `KeyboardShortcutsModal`, `IslandStylePopover`, retryable chunk boundaries, smart resize collapse preservation, snap preview & copy toast |
 | **12-Chapter Atlas Drawer & full-text search** | `src/components/AtlasDrawer.tsx`, `src/engine/studyArcs.ts`, `src/data/contentIdentity.ts`, `src/data/catalogIndex.ts`, `src/data/atlasEntries.ts`, `src/data/atlasSearch.ts` | `AtlasDrawer`, Study Arcs / Book Order toggle, chapter study-track guidance, mastery meters, prerequisite-aware recommendations, centralized `ContentId` lookup, packed `atlasSearch`, hover prefetch |
 | **Adaptive revision & exam planner** | `src/engine/revisionPlanner.ts`, `src/components/Chapter12CommandCenter.tsx`, `src/components/ch12/{SprintPlannerTab,PyqExplorerTab}.tsx` | Spaced-repetition decay, ISI/CMI exam-yield ranking, prerequisite-first budget blocks (`ScheduledRevisionItem`), deduplicated PYQ drill launcher |
 | **Offline chapter downloads & reliable sync** | `src/lib/{offlineChapters,offlinePack,chunkRecovery,initialProofRecovery}.ts`, `src/hooks/useOfflineChapters.ts`, `src/components/OfflineIndicator.tsx`, `src/components/settings/OfflineChaptersCard.tsx`, `src/components/settings/AccountTab.tsx`, `src/hooks/{useLearningHistory,useProofProgress}.ts` | [Verified downloads and sync](#verified-downloads-and-sync) |
@@ -35,13 +35,13 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 | **Local-first + Incognito + Firestore progress sync** | `src/hooks/useProofProgress.ts`, `src/lib/localStudyStore.ts`, `src/lib/studyStore.ts`, `src/lib/firestoreProgress.ts` | [Learner isolation](#learner-isolation), pending edits and confirmed Firestore snapshots |
 | **Learning history, mastery & recommendations** | `src/engine/learningHistory.ts`, `src/engine/activeProofSession.ts`, `src/engine/mastery.ts`, `src/engine/learningPath.ts`, `src/lib/localLearningStore.ts`, `src/lib/firestoreLearningHistory.ts`, `src/hooks/useLearningHistory.ts`, `src/hooks/useActiveProofSession.ts` | Per-learner event log and archived summaries, mastery tiers, prerequisite readiness, study targets and lazy Firestore sync |
 | **Google Auth, User Profile & Incognito mode** | `src/context/AuthContext.tsx`, `src/lib/firebaseAuth.ts`, `src/lib/firebase.ts`, `firestore.rules` | `AuthProvider`, `useAuth`, lazy Firestore init, `signInWithGoogle`, `enterIncognito`, `exitIncognito` |
-| **Chapter 12 Exam Command Center & Mock Exam Hall** | `src/components/Chapter12CommandCenter.tsx`, `src/components/ch12/{FormulaSheetTab,TriggersTab,PyqExplorerTab,SprintPlannerTab,MockExamTab}.tsx`, `src/engine/mockExam.ts`, `src/data/ch12_*.ts` | Formula sheets, trigger signals, 127 ISI/CMI PYQs, adaptive sprint planner, spoiler-locked timed ISI/CMI mock exam simulator with honest self-grading & weak-spot repair |
+| **Chapter 12 Exam Command Center & Mock Exam Hall** | `src/components/Chapter12CommandCenter.tsx`, `src/components/ch12/{FormulaSheetTab,TriggersTab,PyqExplorerTab,SprintPlannerTab,MockExamTab}.tsx`, `src/hooks/useMediaQuery.ts`, `src/engine/mockExam.ts`, `src/data/ch12_*.ts` | Formula sheets, trigger signals, 127 ISI/CMI PYQs (single-layout responsive `useMediaQuery` + `content-visibility: auto`), adaptive sprint planner, spoiler-locked timed ISI/CMI mock exam simulator with honest self-grading & weak-spot repair |
 | **Math engine, visual models & deep-link routing** | `src/engine/mathUtils.ts`, `src/engine/math/{core,routing,numberTheory,bigMath}.ts`, `src/engine/math/models/ch01.ts`..`ch11.ts` | `parseHash`, `formatHash`, pure NT + BigInt primitives & per-chapter visual proof simulation models |
 | **Live visual proof renderers (56 modules)** | `src/proofs/ch01/`..`ch11/`, `src/proofs/ch12.ts` | Lazy-loaded per chapter via `src/data/loadProof.ts` |
 | **Per-chapter bridges & learning aids** | `src/data/bridges/ch01.ts`..`ch11.ts`, `src/data/aids/ch01.ts`..`ch11.ts` | Per-chapter lazy bundles (eliminates shared 150 KB cross-chapter chunks) |
 | **Modular stylesheets & theme palettes** | `src/index.css`, `src/styles/{tokens,toolbar,dock,drawers,whiteboard,islands}.css` | Clean domain CSS partials imported in exact cascade order |
 | **Express server, Brotli/Gzip compression & security headers** | `server.ts`, `server/middleware.ts` | Dev Vite middleware + production cached `br`/`gzip` static hosting + `/api/health` |
-| **AI repo inspection, checks, smoke & PWA verification** | `scripts/ai-inspect.mjs`, `scripts/curriculumAudit.ts`, `scripts/check-repo.mjs`, `scripts/verify-pwa.mjs`, `src/proofs/renderSmoke.test.ts`, `tests/identityCompatibility.test.ts`, `vite.config.ts` | `npm run ai:inspect` (`--audit [--json]`), `npm run check` (`strict` tsc), baseline fixture `tests/fixtures/phase1-baseline.json`, headless 56-module canvas smoke suite, build-time compaction, `vite-plugin-pwa` |
+| **AI repo inspection, checks, prose voice, smoke & PWA verification** | `scripts/ai-inspect.mjs`, `scripts/curriculumAudit.ts`, `scripts/check-repo.mjs`, `scripts/proseVoiceCheck.ts`, `scripts/verify-pwa.mjs`, `src/proofs/renderSmoke.test.ts`, `tests/identityCompatibility.test.ts`, `vite.config.ts` | `npm run ai:inspect` (`--audit [--json]`), `npm run check` (`strict` tsc + hygiene + voice linter + ESLint + doc checks + all tests), baseline fixture `tests/fixtures/phase1-baseline.json`, headless 56-module canvas smoke suite, build-time compaction, `vite-plugin-pwa` |
 
 ---
 
@@ -72,6 +72,7 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 │   ├── offlinePackBuild.ts           # Walks Vite build chunks to generate offline asset & hash catalogs
 │   ├── offlinePackWorker.js          # Service worker handler verifying & serving offline chapter packs
 │   ├── compactCatalogModules.ts      # Vite compact catalog plugin & source parity checker
+│   ├── proseVoiceCheck.ts            # Editorial textbook prose-voice & notation linter (`npm run check:voice`)
 │   ├── check-repo.mjs                # Single verification gate (`npm run check`)
 │   └── verify-pwa.mjs                # Verifies manifest, icons & service worker for `/` and `/art-of-number-theory/`
 ├── src/
@@ -87,19 +88,21 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 │   │   └── islands.css               # Sketch cards, drag states, per-island tones, vertical auto-rotate snap
 │   ├── context/
 │   │   ├── AuthContext.tsx           # Firebase Google Auth, user profile hydration & Incognito state
-│   │   └── TheoremLinkContext.tsx    # Inline theorem jump handler context
+│   │   └── TheoremLinkContext.tsx    # Inline theorem jump handler & hover/tap preview popover state
 │   ├── hooks/
 │   │   ├── useProofNavigation.ts     # Proof switching, deep links, history stack & idle neighbor prefetch
 │   │   ├── usePlaybackController.ts  # Step playback, Algebraic RAF timer, Practice Mode & speed presets
 │   │   ├── useFloatingIsland.ts      # Pointer drag, edge-snap rotation, long-press activate, right-click menu
 │   │   ├── usePersonalization.ts     # Personalization state, CSS var syncing, island layout/style actions
+│   │   ├── useSplitViewRatio.ts      # Persisted desktop Split View ratio (35%-65%, Incognito-safe)
+│   │   ├── useMediaQuery.ts          # SSR-safe `useSyncExternalStore` breakpoint hook for single-layout Ch.12 views
 │   │   ├── useProofProgress.ts       # Local-first, Incognito & Firestore progress/note hydration + merge
 │   │   ├── useLearningHistory.ts     # Append-only learning history hydration, Incognito isolation & cloud sync
 │   │   ├── useActiveProofSession.ts  # Visibility-aware dwell timer, bfcache handling, Practice & quick-check capture
 │   │   ├── useGuidedSession.ts       # Confirmed-navigation multi-item guided session runner & queue orchestrator
 │   │   ├── useOfflineChapters.ts     # Verified chapter download state, worker handshake & cross-tab sync
-│   │   ├── useWorkspaceShortcuts.ts  # Global keyboard shortcuts + Alt+Scroll zoom listener
-│   │   ├── useWorkspaceOverlays.ts   # Drawers, modal tabs, search filters, resize collapse & transient toasts
+│   │   ├── useWorkspaceShortcuts.ts  # Global keyboard shortcuts (`Ctrl+K`, `?`, etc.) + Alt+Scroll zoom listener
+│   │   ├── useWorkspaceOverlays.ts   # Drawers, modal tabs, search filters, smart resize collapse & transient toasts
 │   │   ├── useCanvasViewportGestures.ts # Middle-mouse pan, pinch zoom, handle drags & nearest-circle region hit-tests
 │   │   ├── useScribbleInk.ts         # Per-proof pen/highlighter strokes, smoothing, resize rescale & ink persistence
 │   │   └── usePWAInstall.ts          # beforeinstallprompt listener & install trigger
@@ -109,10 +112,16 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 │   │   ├── toolbar/                  # MobileToolbarSheets extracted from TopToolbar
 │   │   ├── WorkspaceOverlays.tsx     # Lazy drawers/modals shell, IslandStylePopover, snap ghost, OfflineIndicator & toast
 │   │   ├── ChunkBoundary.tsx         # Retryable error boundary isolating lazy accessory chunks & reader panels
+│   │   ├── LoadingSkeleton.tsx       # Theme-aware cold-load (`page`) & Suspense (`pane`) proof skeletons
+│   │   ├── CommandPaletteModal.tsx   # Lazy `Ctrl/Cmd+K` fuzzy search across 550 items, chapters, recents & actions
+│   │   ├── KeyboardShortcutsModal.tsx # Lazy `?` grouped workspace keyboard reference sheet
 │   │   ├── LiveModeToggle.tsx        # Floating Visual/Algebraic/Split toggle + dependency map popover
-│   │   ├── LazyMath.tsx              # Browser-only lazy KaTeX + CSS wrapper for StoryDock chips
+│   │   ├── SplitViewDivider.tsx      # Draggable & keyboard-accessible desktop Split View divider (35%-65%)
+│   │   ├── ProofOutlineRail.tsx      # Subtle right-margin `On this proof` section/step outline rail & progress meter
+│   │   ├── TheoremPreviewPopover.tsx # Hover/tap theorem statement + Core Idea preview card with jump action
+│   │   ├── LazyMath.tsx              # Browser-only lazy KaTeX + CSS wrapper for StoryDock chips & ReadingTab
 │   │   ├── MathText.tsx              # Pure cached KaTeX inline/block renderer (Node-test safe)
-│   │   ├── StructuredMathText.tsx    # Structured multi-part list & MCQ statement renderer
+│   │   ├── StructuredMathText.tsx    # Multi-paragraph (`\n\n`), multi-part list & MCQ statement renderer
 │   │   ├── Chapter12CommandCenter.tsx# Memoized Ch.12 tab shell
 │   │   ├── SettingsModal.tsx         # Split-pane settings dialog shell + left sidebar
 │   │   ├── TopToolbar.tsx            # Nav, Tools, Notes/Account, and Display floating islands
@@ -154,8 +163,9 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 │   ├── engine/
 │   │   ├── math/                     # Focused math modules (`core`, `routing`, `numberTheory`, `bigMath`, `models/ch01`..`ch11`)
 │   │   ├── mathUtils.ts              # Backward-compatible barrel re-export for `engine/math/*`
-│   │   ├── canvasUi.ts               # Shared `drawPillBar`, wheel, grid, plot axis, number-line & `hitTestRegion` primitives
+│   │   ├── canvasUi.ts               # Shared `drawPillBar`, wheel, grid, plot axis, number-line & `findHitRegion` primitives
 │   │   ├── roughEngine.ts            # Deterministic `mulberry32` zero-allocation hand-drawn canvas primitives
+│   │   ├── statementLayout.ts        # Multi-paragraph (`\n\n`), sub-part (a)/(b)/(c) & MCQ statement parser
 │   │   ├── theoremLinks.ts           # Single-pass regex tokenizer + O(1) lookup table for theorem references
 │   │   ├── proofGraph.ts             # Explicit proof relationships, cached neighborhoods and exam routes
 │   │   │                             # `buildProofGraph`, `getProofNeighborhood`, `auditTypedRelationGraph`
@@ -220,14 +230,31 @@ This document is the authoritative map of **The Art of Number Theory** so contri
 
 ## 3. Data & Interaction Flow
 
-1. **Zero-Waterfall Initial Load**: `src/main.tsx` calls `preloadInitialProof()` before React mounts, kicking off the active chapter chunk + optional live canvas renderer + per-chapter learning aids in parallel with React boot. Visual-mode initial loads never download `vendor-katex` or `katex.min.css` until Algebraic/Split/Ch.12/Notes opens.
-2. **Instant Navigation & Prefetching**: `useProofNavigation` prefetches neighboring items during browser idle time (`requestIdleCallback`), and `AtlasDrawer` prefetches on item hover/focus so switching proofs feels instantaneous.
-3. **Dual Views**: Every item with a matching renderer in `src/proofs/chXX.ts` (`isLiveItem`) supports **Visual**, **Algebraic**, and **Split** modes (`A` key). Items without a canvas renderer open directly in **Algebraic** mode (or **Chapter 12 Command Center** for reference dashboards).
-4. **Whiteboard Interaction**:
+1. **Zero-Waterfall Initial Load & Skeletons**: `src/main.tsx` calls `preloadInitialProof()` before React mounts, kicking off the active chapter chunk + optional live canvas renderer + per-chapter learning aids in parallel with React boot while `LoadingSkeleton` renders a theme-matched cold-load shell (and Suspense fallback for lazy Algebraic / Chapter 12 panes). Visual-mode initial loads stay completely KaTeX-free (`TheoremPreviewPopover` is lazy-loaded inside `TheoremLinkContext.tsx`, verified by `scripts/verify-pwa.mjs`).
+2. **Instant Navigation & Prefetching**: `useProofNavigation` prefetches neighboring items during browser idle time (`requestIdleCallback`), `AtlasDrawer` prefetches on item hover/focus, and `CommandPaletteModal` (`Ctrl/Cmd+K`) provides instant client-side fuzzy jumps over the in-memory `ALL_PROOF_ITEMS` catalog without waiting for `atlasSearch`.
+3. **Dual Views, Resizable Split View & Editorial Reading UX**:
+   - Every item with a matching renderer in `src/proofs/chXX.ts` (`isLiveItem`) supports **Visual**, **Algebraic**, and **Split** modes (`A` key). Items without a canvas renderer open directly in **Algebraic** mode (or **Chapter 12 Command Center** for reference dashboards).
+   - Desktop Split View (`>= 980px`) mounts `SplitViewDivider`, letting readers drag or arrow-key the canvas width between `35%` and `65%` (`nt-split-ratio-v1`, double-click resets to `52%`), while hovering any tagged algebraic step card spotlights the matching region on the live canvas via `hoverTag`.
+   - `AlgebraicWhiteboard` renders proofs in an editorial `780px` reading measure using `Inter` by default (`Caveat` headings, `Shantell Sans` canvases), splits `\n\n` multi-paragraph prose via `StructuredMathText`, renders `.math-scroll-box` overflow fades on wide equations, connects steps along a timeline spine, exposes a subtle right-margin `ProofOutlineRail` (`>= 1280px`), and opens `TheoremPreviewPopover` on hover (desktop) or first tap (touch) over inline theorem links.
+4. **Focused Chrome & Whiteboard Interaction**:
+   - In reading-only algebraic views, `TopToolbar` collapses drawing controls behind an on-demand **Annotate** pill and `StoryDock` condenses into a compact single-row footer; desktop users can collapse the dock to a corner pill, and mobile collapsed docks preserve direct Previous/Next proof controls.
    - `WhiteboardCanvas` renders `#geometryCanvas` (live proof) underneath `#scribbleCanvas` (user ink).
    - Middle-mouse drag pans `#geometryCanvas` in Visual/Split mode, or drag-scrolls `.algebraic-viewport` in Algebraic mode.
-   - `Alt + Scroll` adjusts workspace zoom (`--content-zoom` CSS variable); clicking the `%` badge in `ZoomIsland` resets both zoom (`100%`) and pan (`{x: 0, y: 0}`).
+   - `Alt + Scroll` (or `Ctrl/Cmd + - / + / 0`) adjusts workspace zoom (`--content-zoom` CSS variable); clicking the `%` badge in `ZoomIsland` resets both zoom (`100%`) and pan (`{x: 0, y: 0}`).
 5. **Notes and history** stay available while a profile loads or the device is offline. The application loads Firestore dynamically for signed-in users.
+
+### Client storage & persistence keys
+
+| `localStorage` Key | Owner / Scope | Module | Incognito Behavior |
+| :--- | :--- | :--- | :--- |
+| `nt-personalization-v1` | Device preference (themes, fonts, scales, island positions) | `src/engine/personalization.ts` | In-memory copy only; never writes to storage |
+| `nt-split-ratio-v1` | Device preference (Split View ratio `0.35..0.65`) | `src/hooks/useSplitViewRatio.ts` | In-memory copy only; skips reads and writes |
+| `art-of-nt:zoom` | Device preference (zoom scale `0.6..1.5`) | `src/engine/zoomControl.ts` | In-memory copy only; never writes to storage |
+| `nt_has_auth_session_v1` | Auth startup hint (`'1'` when a Firebase session existed) | `src/context/AuthContext.tsx` | Read-only check; Incognito suppresses cloud restore |
+| `aont:local-progress:v1` / `aont:local-progress:uid:v1:<uid>` | Guest / per-UID progress, bookmarks & notes (+ `aont:local-progress:guest-imports:v1` claim ledger) | `src/lib/localStudyStore.ts` | In-memory only; discarded on Incognito exit |
+| `aont:learning-history:v2:guest` / `aont:learning-history:v2:uid:<uid>` | Guest / per-UID learning events (max 1,500) & rollups (migrates legacy `aont:learning-history:v1`) | `src/lib/localLearningStore.ts` | In-memory only; discarded on Incognito exit |
+| `aont:proof-ink:v1` / `aont:proof-ink:v1:uid:<uid>` | Guest / per-UID whiteboard scribble strokes (LRU cap: 40 proofs) | `src/hooks/useScribbleInk.ts`, `src/lib/localStudyStore.ts` | In-memory only; never persisted |
+| `aont:offline-chapters:v1` | Installed offline chapter manifest metadata (+ `aont:offline-chapters-changed` cross-tab ping) | `src/lib/offlineChapters.ts` | Device-wide PWA cache metadata |
 
 ### Learner isolation
 
@@ -302,7 +329,94 @@ The release contains 995 inferred pairs. The reviewed graph retains 749 prerequi
 
 ---
 
-## 4. Verification Commands
+## 4. Performance Architecture & Known Bottlenecks
+
+This section documents what is already optimized in the runtime/build pipeline alongside measured bottlenecks discovered by auditing `dist/` artifacts and React/Canvas/KaTeX hot paths.
+
+### 4.1 What Is Already Optimized
+
+- **Pre-mount initial proof preload**: `src/main.tsx` starts `preloadInitialProof()` before `createRoot().render(...)`, overlapping the first chapter/renderer/aids network fetch with React hydration.
+- **Strict lazy KaTeX & theorem-preview boundary**: `src/context/TheoremLinkContext.tsx` lazy-loads `src/components/TheoremPreviewPopover.tsx` behind `<Suspense fallback={null}>`, keeping `vendor-katex-*.js` (`259.03 kB`) and `vendor-katex-*.css` completely out of `dist/index.html` on Visual-mode first paint (guarded by `scripts/verify-pwa.mjs`).
+- **Modern `.woff2`-only KaTeX fonts & lean PWA precache**: `stripLegacyKatexFonts()` in `scripts/offlinePackBuild.ts` (wired in `vite.config.ts`) removes legacy `.woff` and `.ttf` fallbacks from `katex.min.css` before asset emission, cutting emitted KaTeX fonts from 59 files (`1,047.8 kB`) to 19 `.woff2` files (`250.2 kB`) and trimming the offline shared pack by `~800 kB`. `public/favicon.ico` is a compact multi-size 16/32/48px ICO (`5.28 kB`), keeping the Workbox precache at `92.05 KiB` (guarded by `scripts/verify-pwa.mjs`).
+- **Single-layout responsive Chapter 12 tables**: `src/components/ch12/{FormulaSheetTab,PyqExplorerTab,TriggersTab}.tsx` gate desktop tables vs. mobile cards through `src/hooks/useMediaQuery.ts` (avoiding 2x duplicate `<MathText>` DOM trees) and apply CSS `content-visibility: auto` (`.ch12-cv-card` / `.ch12-cv-row`) to skip off-screen card layout/paint (verified in `tests/proofMap.test.ts`).
+- **Idle & hover prefetching**: `useProofNavigation` prefetches adjacent proofs via `requestIdleCallback`, and `AtlasDrawer` prefetches on hover/focus (`src/data/loadProof.ts` `prefetchProof`).
+- **On-demand 2D Canvas RAF loop**: `WhiteboardCanvas` halts `requestAnimationFrame` at 0% CPU when idle or in Algebraic mode, and only repaints on pointer moves for the 4 modules declaring `usesPointerHover: true` (`frobenius-lanes`, `carrom-billiard`, `lucas-sierpinski`, `nt-roadmap-dag`). Canvas DPR is capped at `2`.
+- **Compositor-only playback progress**: `StoryDock` updates the playhead progress bar imperatively via `progressBarRef.current.style.transform = scaleX(...)` with zero React re-renders per frame.
+- **Build-time catalog compaction**: `scripts/compactCatalogModules.ts` packs `src/data/atlasEntries.ts`, `src/data/atlasSearch.ts`, and `src/data/pyqMeta.ts` into positional tuples at Vite build time.
+- **Lazy Firebase SDK split**: `vendor-firebase-firestore` (`505.69 kB` raw / `152.70 kB` gzip) and `vendor-firebase-core` (`135.19 kB` raw / `38.19 kB` gzip) stay completely out of the eager boot payload; `AuthContext.tsx` only imports Firebase Auth when a prior session hint exists or the user signs in, and Firestore loads only after sign-in.
+- **Compiled single-pass engines**: `src/engine/theoremLinks.ts` compiles all named theorem patterns into one combined regex + O(1) lookup table, `src/engine/proofGraph.ts` uses dense integer arrays with `Uint32Array` visit stamps, and `AtlasDrawer` / Chapter 12 search inputs wrap filtering in `useDeferredValue`.
+- **Lazy overlay & route splitting**: `AlgebraicWhiteboard`, `Chapter12CommandCenter`, `AtlasDrawer`, `NotesDrawer`, `StudyInsightsTab`, `SettingsModal`, `CommandPaletteModal`, `KeyboardShortcutsModal`, and `TheoremPreviewPopover` are code-split via `lazy()` / `createRetryableLazy()`.
+
+### 4.2 Measured Production Bundle & Asset Snapshot
+
+Measured from the production `vite build` output (`dist/`):
+
+| Artifact / Group | Raw Size | Gzip Size | Load Timing / Notes |
+| :--- | ---: | ---: | :--- |
+| **Total `dist/assets/` (113 files)** | **5,098.8 kB** | **1,714.0 kB** | 92 JS (`4,712.2 kB`), 2 CSS (`136.4 kB`), 19 `.woff2` KaTeX fonts (`250.2 kB`) |
+| **Eager `index.html` boot (16 assets)** | **753.38 kB** | **212.56 kB** | KaTeX-free Visual-mode entry + `modulepreload` + eager CSS |
+| `index-*.js` (app shell + hooks + chrome) | 268.49 kB | 78.08 kB | Eager |
+| `vendor-react-*.js` | 213.10 kB | 65.83 kB | Eager |
+| `index-*.css` | 109.80 kB | 18.42 kB | Eager |
+| `atlasEntries-*.js` | 76.43 kB | 20.42 kB | Eager (550-item compact catalog metadata) |
+| `vendor-katex-*.js` + `vendor-katex-*.css` | 285.6 kB | 85.0 kB | Lazy (Algebraic / Split / Ch.12 / Preview / LazyMath only) |
+| `vendor-firebase-firestore-*.js` | 505.69 kB | 152.70 kB | Lazy (signed-in users only) |
+| `vendor-firebase-core-*.js` | 135.19 kB | 38.19 kB | Lazy (session restore / sign-in only) |
+| Per-chapter data chunks (`ch01`..`ch11`) | 121.70-224.01 kB | 37.00-69.30 kB | Lazy per chapter (`ch11` largest at `224.01 kB` raw / `69.30 kB` gz) |
+| `atlasSearch-*.js` | 174.87 kB | 58.70 kB | Lazy (fetched when Atlas opens) |
+| `Chapter12CommandCenter-*.js` | 130.48 kB | 34.41 kB | Lazy (Ch.12 dashboard) |
+| `public/favicon.ico` (Workbox precache: `92.05 KiB`) | 5.28 kB | - | Multi-size 16/32/48px ICO (`public/favicon.svg` is `0.7 kB`) |
+| Offline pack `shared` manifest (66 files) | 2,219.4 kB | - | `.woff2`-only KaTeX fonts (`250.2 kB`), shell, Ch.1 launch & lazy readers |
+
+### 4.3 Known Bottlenecks & Optimization Backlog
+
+#### Medium Priority
+
+1. **Root `WhiteboardApp` Re-Renders on `hoverTag` Changes**
+   - **Location**: `src/App.tsx`, `src/components/AlgebraicWhiteboard.tsx`, `src/components/StoryDock.tsx`, `src/components/WorkspaceOverlays.tsx`
+   - **Root cause**: `hoverTag` state lives at the top of `WhiteboardApp`. Hovering over step cards in Split View or formula chips in `StoryDock` re-renders `WhiteboardApp` and reconciles `TopToolbar`, `ZoomIsland`, `SliderIsland`, and `WorkspaceOverlays` (which receives unmemoized inline closures such as `onCloseNotes={() => setNotesOpen(false)}` and `onSelectAtlasItem={(item) => ...}`).
+   - **Fix**: Move `hoverTag` into a lightweight pub/sub store or ref-backed subscription consumed only by `WhiteboardCanvas`, `AlgebraicWhiteboard`, and `StoryDock`, and memoize `WorkspaceOverlays` callbacks in `App.tsx`.
+
+2. **Repeated 550-Item `buildMasteryIndex()` Computation Across Sibling Views**
+   - **Location**: `src/components/AlgebraicWhiteboard.tsx`, `src/components/AtlasDrawer.tsx`, `src/components/Chapter12CommandCenter.tsx`, `src/components/ProofDependencyGraph.tsx`, `src/components/ProgressNotesTab.tsx`, `src/engine/studyInsights.ts`, `src/hooks/useGuidedSession.ts`
+   - **Root cause**: Each mounted consumer independently runs `buildMasteryIndex(ALL_PROOF_ITEMS, learningSummaries, progressMap)` over all 550 catalog items whenever `learningSummaries` or `progressMap` changes (e.g., logging a study visit, confidence rating, or bookmark).
+   - **Fix**: Compute `masteryById` once in a memoized hook in `WhiteboardApp` (keyed by `learningSummaries` and `progressMap`) and pass the shared `ReadonlyMap` down to consumers.
+
+3. **Per-Scroll-Frame Layout Reads & Width Animation in `OutlineRailSync` / `ProofOutlineRail`**
+   - **Location**: `src/components/AlgebraicWhiteboard.tsx` (`OutlineRailSync`), `src/components/ProofOutlineRail.tsx`
+   - **Root cause**: Inside each scroll animation frame, `syncFromScroll` calls `window.getComputedStyle(el).scrollPaddingTop` and `node.getBoundingClientRect()` on every section and step card, then triggers a React state update that animates `ProofOutlineRail`'s progress bar via `style={{ width: ... }}` (layout-invalidating instead of compositor-only).
+   - **Fix**: Cache `scrollPaddingTop` on mount/resize, switch active-section tracking to an `IntersectionObserver` (or cached `offsetTop` boundaries updated on `ResizeObserver`), and animate the rail progress fill with GPU `transform: scaleX(...)` via a ref.
+
+4. **Full-Array Scribble Canvas Redraw on Every `pointermove`**
+   - **Location**: `src/hooks/useScribbleInk.ts` (`redrawScribbles`, `handleScribbleMove`)
+   - **Root cause**: Every pointer move while drawing/highlighting clears the full 2x-DPR `#scribbleCanvas` and re-strokes every committed stroke plus the entire active stroke from point 0. On long sessions (up to `MAX_STROKES_PER_PROOF = 80`, `MAX_POINTS_PER_STROKE = 400`), pointer latency scales linearly with total accumulated points.
+   - **Fix**: Keep committed strokes cached on `#scribbleCanvas` (or an offscreen backing canvas) and incrementally draw only the newest quadratic segment during `handleScribbleMove`, reserving full redraws for undo, clear, pan, theme, or resize events.
+
+5. **Monolithic Per-Chapter Data & Search Chunks**
+   - **Location**: `src/data/ch01.ts`..`ch11.ts`, `src/data/atlasSearch.ts`, `src/data/loadProof.ts`
+   - **Root cause**: Each chapter barrel combines `theory`, `examples`, and `problems` into a single dynamic chunk (`122-224 kB` raw; `ch11` = `224.01 kB` / `69.30 kB` gz), so opening one theorem downloads all ~50 items in that chapter. Similarly, opening `AtlasDrawer` fetches the entire `174.87 kB` (`58.70 kB` gz) `atlasSearch` corpus before full-text queries run.
+   - **Fix**: Route `loadChapterMap` to per-section chunks (`theory` vs `examples` vs `problems`) keyed by item `kind`, and consider splitting `atlasSearch` by chapter or loading it only when the user actually types into the Atlas search box.
+
+#### Low Priority / Hygiene
+
+6. **Synchronous Whole-Store `localStorage` Serialization on Event/Stroke Writes**
+   - **Location**: `src/lib/localLearningStore.ts`, `src/lib/localStudyStore.ts`
+   - **Root cause**: Appending a single learning event (envelope up to 1,500 events) or finishing a scribble stroke (up to 40 proofs x 80 strokes) synchronously calls `JSON.stringify` + `localStorage.setItem` on the main thread for the entire JSON blob.
+   - **Fix**: Debounce/coalesce non-critical ink/time flushes with `requestIdleCallback` + `pagehide` flush, or migrate large ink/event logs to IndexedDB if payload sizes grow.
+
+7. **FIFO Instead of True LRU Eviction in KaTeX & Preview Caches**
+   - **Location**: `src/components/MathText.tsx` (`SEGMENTS_CACHE`, `KATEX_HTML_CACHE`), `src/components/TheoremPreviewPopover.tsx` (`RESOLVED_PREVIEW_CACHE`)
+   - **Root cause**: Cache hits return without re-inserting the key, so eviction (`Map.keys().next().value`) is FIFO rather than LRU and can evict hot symbols (`p`, `n`, `\gcd(a,b)`) after long multi-chapter sessions.
+   - **Fix**: Promote keys on cache hit (`cache.delete(key); cache.set(key, val)`) for O(1) true LRU eviction.
+
+8. **Simultaneous `backdrop-filter` Layers & Unused `dependencies` in `package.json`**
+   - **Location**: `src/styles/*.css`, `src/components/*.tsx`, `package.json`
+   - **Root cause**: Up to 20 CSS/component rules apply `backdrop-filter: blur(...)` across floating islands and overlays over an active 2D canvas, increasing mobile GPU compositing bandwidth during drag/split interactions. Separately, `package.json` lists `motion` and `@google/genai` under `dependencies` with zero imports across `src/` and `server/`, plus dev/test tooling (`firebase-tools`, `eslint`, `@firebase/rules-unit-testing`) under `dependencies` instead of `devDependencies` (tree-shaken out of client `dist/`, but slows `npm ci` and bloats `node_modules`).
+   - **Fix**: Restrict blur to active drawers/modals (or use opaque frosted surfaces on small mobile viewports / while dragging), and prune or move unused/dev packages in `package.json`.
+
+---
+
+## 5. Verification Commands
 
 Run these after modifying code:
 
@@ -313,8 +427,10 @@ npm run ai:inspect -- --show <query>                       # Full item inspectio
 npm run ai:compare                                         # Compare all relationships and recommendations with the release
 npm run test:fast                                          # Unit tests excluding the full syllabus sweep
 npm run test:reliability                                   # Phase 8.5 isolation, sync, study-time, navigation & canvas regressions
+npm run check:voice                                        # Editorial prose-voice & notation audit across Ch.1-12
 npm run lint:rules                                         # ESLint security rules check on firestore.rules
-npm run check                                              # Strict unused-code tsc + hygiene + ESLint + doc checks + all tests
+npm run check                                              # Strict unused-code tsc + hygiene + ESLint + doc checks + voice linter + all tests
 npm run test:emulator                                      # Firestore progress & learning-events emulator tests (requires Java 21)
 npm run build                                              # Production Vite + PWA bundle
+npm run verify:pwa -- /                                    # Verify manifest, icons & offline pack hashes
 ```

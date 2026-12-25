@@ -1,5 +1,7 @@
 import {
   createContext,
+  lazy,
+  Suspense,
   useCallback,
   useContext,
   useEffect,
@@ -8,9 +10,16 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { TheoremPreviewPopover } from '../components/TheoremPreviewPopover';
 import { getContentId } from '../data/contentIdentity';
 import type { ProofSummary } from '../data/types';
+
+// Keep TheoremPreviewPopover (and its MathText -> katex import chain) outside the
+// initial entry chunk so Visual-mode first paint stays KaTeX-free.
+const TheoremPreviewPopover = lazy(() =>
+  import('../components/TheoremPreviewPopover').then((m) => ({
+    default: m.TheoremPreviewPopover,
+  }))
+);
 
 const HOVER_OPEN_DELAY_MS = 180;
 const HOVER_CLOSE_DELAY_MS = 220;
@@ -258,16 +267,18 @@ export function TheoremLinkProvider({
     <TheoremLinkContext.Provider value={value}>
       {children}
       {typeof window !== 'undefined' && activePreview ? (
-        <TheoremPreviewPopover
-          ref={popoverRef}
-          target={activePreview.target}
-          anchorRect={activePreview.rect}
-          mode={activePreview.mode}
-          onMouseEnter={cancelClosePreview}
-          onMouseLeave={scheduleClosePreview}
-          onClose={closePreview}
-          onNavigate={handleNavigateFromPreview}
-        />
+        <Suspense fallback={null}>
+          <TheoremPreviewPopover
+            ref={popoverRef}
+            target={activePreview.target}
+            anchorRect={activePreview.rect}
+            mode={activePreview.mode}
+            onMouseEnter={cancelClosePreview}
+            onMouseLeave={scheduleClosePreview}
+            onClose={closePreview}
+            onNavigate={handleNavigateFromPreview}
+          />
+        </Suspense>
       ) : null}
     </TheoremLinkContext.Provider>
   );

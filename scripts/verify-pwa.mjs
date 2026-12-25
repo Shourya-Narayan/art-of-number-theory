@@ -94,13 +94,24 @@ cacheStores.set(cacheName, cached);
 const launchKey = new URL('?aont-verified-start', base).href;
 const entryHref = html.match(/<script type="module"[^>]* src="([^"]+)"/)?.[1];
 assert.equal(new URL(entryHref, base).href, new URL(catalog.entry, base).href);
-for (const prefix of ['AlgebraicWhiteboard', 'AtlasDrawer', 'atlasSearch', 'vendor-katex', 'SettingsModal']) {
+assert.doesNotMatch(
+  html,
+  /vendor-katex/,
+  'Initial index.html boot must stay KaTeX-free for Visual-mode first paint'
+);
+for (const prefix of ['AlgebraicWhiteboard', 'AtlasDrawer', 'atlasSearch', 'vendor-katex', 'SettingsModal', 'TheoremPreviewPopover']) {
   assert.ok(catalog.shared.some((name) => name.startsWith('assets/' + prefix + '-')), 'Missing ' + prefix);
 }
 assert.ok(catalog.shared.some((file) => file.endsWith('.woff2')));
 assert.ok(catalog.shared.some((file) => file.endsWith('.css')));
 assert.ok(catalog.shared.includes('index.html') && catalog.shared.includes(catalog.entry));
+const faviconStat = await stat(assetPath('favicon.ico'));
+assert.ok(faviconStat.size > 0 && faviconStat.size <= 32 * 1024, `favicon.ico unexpectedly large: ${faviconStat.size} bytes`);
 const assets = await readdir(assetPath('assets/'));
+assert.ok(
+  !assets.some((file) => /\.(?:woff|ttf)$/.test(file)),
+  'Legacy .woff/.ttf fonts should be stripped in favor of .woff2'
+);
 for (const name of assets.filter((file) => /\.(?:js|css|ttf|woff2?)$/.test(file))) {
   const needed = !/firebase|firestore|studyStore/i.test(name);
   assert.equal(Object.hasOwn(catalog.hashes, 'assets/' + name), needed, name);

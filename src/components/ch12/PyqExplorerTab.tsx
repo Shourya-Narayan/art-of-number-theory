@@ -17,6 +17,7 @@ import type {
   CreateCustomGuidedSessionParams,
   CustomGuidedSessionEntry,
 } from '../../engine/sessionLifecycle';
+import { SM_BREAKPOINT_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
 import { MathText } from '../MathText';
 
 export type PyqFilterChip = 'All' | 'ISI' | 'CMI' | PyqPaperType;
@@ -78,6 +79,7 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
   const [hideRepeats, setHideRepeats] = useState(false);
   const [adaptiveOrder, setAdaptiveOrder] = useState(false);
   const deferredQuery = useDeferredValue(pyqQuery);
+  const isDesktop = useMediaQuery(SM_BREAKPOINT_QUERY, true);
 
   const pyqPriorityById = useMemo(() => {
     const map = new Map<string, AdaptivePyqTarget>();
@@ -288,34 +290,103 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
         </div>
       )}
 
-      {/* Main Searchable & Clickable PYQ Directory Table (Desktop) */}
-      <div className="hidden sm:block sketch-card overflow-x-auto">
-        <table className="w-full text-left border-collapse text-[13px]">
-          <thead>
-            <tr className="bg-[var(--btn-hover)]/70 border-b border-[var(--island-border)] text-[11px] uppercase tracking-wide text-[var(--muted)]">
-              <th className="py-2 px-3 w-[8%] font-bold">Year</th>
-              <th className="py-2 px-3 w-[16%] font-bold">Paper / Q#</th>
-              <th className="py-2 px-3 w-[17%] font-bold">Topic Tag</th>
-              <th className="py-2 px-3 w-[13%] font-bold">Location</th>
-              <th className="py-2 px-3 w-[46%] font-bold">Core Technique / Key Idea</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[var(--island-border)]/70">
-            {filteredPyqs.map((row) => {
-              const pyqMetaInfo = pyqPriorityById.get(row.id);
-              return (
-              <tr
-                key={row.id}
-                onClick={() => onJumpTo(row.chapter, row.targetId)}
-                className="align-top hover:bg-[var(--accent-soft)]/45 cursor-pointer transition-colors"
-                title={`Open #ch${row.chapter}/${row.targetId}`}
-              >
-                <td className="py-2 px-3 font-bold text-[var(--ink)] whitespace-nowrap">
-                  {row.year}
-                </td>
-                <td className="py-2 px-3 whitespace-nowrap">
+      {/* Main Searchable & Clickable PYQ Directory (single active viewport layout) */}
+      {isDesktop ? (
+        <div className="sketch-card overflow-x-auto">
+          <table className="w-full text-left border-collapse text-[13px]">
+            <thead>
+              <tr className="bg-[var(--btn-hover)]/70 border-b border-[var(--island-border)] text-[11px] uppercase tracking-wide text-[var(--muted)]">
+                <th className="py-2 px-3 w-[8%] font-bold">Year</th>
+                <th className="py-2 px-3 w-[16%] font-bold">Paper / Q#</th>
+                <th className="py-2 px-3 w-[17%] font-bold">Topic Tag</th>
+                <th className="py-2 px-3 w-[13%] font-bold">Location</th>
+                <th className="py-2 px-3 w-[46%] font-bold">Core Technique / Key Idea</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--island-border)]/70">
+              {filteredPyqs.map((row) => {
+                const pyqMetaInfo = pyqPriorityById.get(row.id);
+                return (
+                <tr
+                  key={row.id}
+                  onClick={() => onJumpTo(row.chapter, row.targetId)}
+                  className="align-top hover:bg-[var(--accent-soft)]/45 cursor-pointer transition-colors"
+                  title={`Open #ch${row.chapter}/${row.targetId}`}
+                >
+                  <td className="py-2 px-3 font-bold text-[var(--ink)] whitespace-nowrap">
+                    {row.year}
+                  </td>
+                  <td className="py-2 px-3 whitespace-nowrap">
+                    <span
+                      className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-bold mr-1.5 ${
+                        row.exam === 'ISI'
+                          ? 'bg-[var(--blue)]/15 text-[var(--blue)]'
+                          : 'bg-[var(--red)]/15 text-[var(--red)]'
+                      }`}
+                    >
+                      {row.exam}
+                    </span>
+                    <span className="font-bold text-[var(--ink)]">{row.paperQ}</span>
+                    {row.isRepeat && (
+                      <span className="ml-1.5 px-1 py-0.5 rounded text-[9.5px] font-bold bg-[var(--btn-hover)] text-[var(--muted)]">
+                        Repeat
+                      </span>
+                    )}
+                    {pyqMetaInfo && (
+                      <span
+                        className={`ml-1.5 px-1.5 py-0.5 rounded text-[9.5px] font-bold ${getPyqStatusBadgeClass(
+                          pyqMetaInfo.statusLabel
+                        )}`}
+                      >
+                        {pyqMetaInfo.statusLabel}
+                      </span>
+                    )}
+                  </td>
+                  <td className="py-2 px-3 font-semibold text-[var(--ink)]">{row.topicTag}</td>
+                  <td className="py-2 px-3 whitespace-nowrap">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onJumpTo(row.chapter, row.targetId);
+                      }}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] cursor-pointer"
+                    >
+                      <span>#ch{row.chapter}/{row.targetId}</span>
+                      <ExternalLink size={10} />
+                    </button>
+                  </td>
+                  <td className="py-2.5 px-3 text-[var(--ink)]/82 leading-[1.65]">
+                    <MathText text={row.keyIdea} />
+                  </td>
+                </tr>
+              );
+              })}
+              {filteredPyqs.length === 0 && (
+                <tr>
+                  <td colSpan={5} className="py-6 text-center text-[var(--muted)] font-semibold">
+                    No PYQ entries match the current filter. Clear search or reset filters above.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="space-y-2.5" aria-label="PYQ Directory Cards">
+          {filteredPyqs.map((row) => {
+            const pyqMetaInfo = pyqPriorityById.get(row.id);
+            return (
+            <button
+              key={`m-pyq-${row.id}`}
+              type="button"
+              onClick={() => onJumpTo(row.chapter, row.targetId)}
+              className="sketch-card ch12-cv-row w-full text-left p-3 space-y-1.5 cursor-pointer active:scale-[0.99] transition-transform"
+            >
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-1.5 flex-wrap">
                   <span
-                    className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-bold mr-1.5 ${
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
                       row.exam === 'ISI'
                         ? 'bg-[var(--blue)]/15 text-[var(--blue)]'
                         : 'bg-[var(--red)]/15 text-[var(--red)]'
@@ -323,111 +394,43 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
                   >
                     {row.exam}
                   </span>
-                  <span className="font-bold text-[var(--ink)]">{row.paperQ}</span>
+                  <span className="text-[12.5px] font-bold text-[var(--ink)]">
+                    {row.year} · {row.paperQ}
+                  </span>
                   {row.isRepeat && (
-                    <span className="ml-1.5 px-1 py-0.5 rounded text-[9.5px] font-bold bg-[var(--btn-hover)] text-[var(--muted)]">
+                    <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-[var(--btn-hover)] text-[var(--muted)]">
                       Repeat
                     </span>
                   )}
                   {pyqMetaInfo && (
                     <span
-                      className={`ml-1.5 px-1.5 py-0.5 rounded text-[9.5px] font-bold ${getPyqStatusBadgeClass(
+                      className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold ${getPyqStatusBadgeClass(
                         pyqMetaInfo.statusLabel
                       )}`}
                     >
                       {pyqMetaInfo.statusLabel}
                     </span>
                   )}
-                </td>
-                <td className="py-2 px-3 font-semibold text-[var(--ink)]">{row.topicTag}</td>
-                <td className="py-2 px-3 whitespace-nowrap">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onJumpTo(row.chapter, row.targetId);
-                    }}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] cursor-pointer"
-                  >
-                    <span>#ch{row.chapter}/{row.targetId}</span>
-                    <ExternalLink size={10} />
-                  </button>
-                </td>
-                <td className="py-2.5 px-3 text-[var(--ink)]/82 leading-[1.65]">
-                  <MathText text={row.keyIdea} />
-                </td>
-              </tr>
-            );
-            })}
-            {filteredPyqs.length === 0 && (
-              <tr>
-                <td colSpan={5} className="py-6 text-center text-[var(--muted)] font-semibold">
-                  No PYQ entries match the current filter. Clear search or reset filters above.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Mobile Stacked PYQ Cards */}
-      <div className="sm:hidden space-y-2.5" aria-label="PYQ Directory Cards">
-        {filteredPyqs.map((row) => {
-          const pyqMetaInfo = pyqPriorityById.get(row.id);
-          return (
-          <button
-            key={`m-pyq-${row.id}`}
-            type="button"
-            onClick={() => onJumpTo(row.chapter, row.targetId)}
-            className="sketch-card w-full text-left p-3 space-y-1.5 cursor-pointer active:scale-[0.99] transition-transform"
-          >
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <span
-                  className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                    row.exam === 'ISI'
-                      ? 'bg-[var(--blue)]/15 text-[var(--blue)]'
-                      : 'bg-[var(--red)]/15 text-[var(--red)]'
-                  }`}
-                >
-                  {row.exam}
+                </div>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]">
+                  <span>#ch{row.chapter}/{row.targetId}</span>
+                  <ExternalLink size={10} />
                 </span>
-                <span className="text-[12.5px] font-bold text-[var(--ink)]">
-                  {row.year} · {row.paperQ}
-                </span>
-                {row.isRepeat && (
-                  <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-[var(--btn-hover)] text-[var(--muted)]">
-                    Repeat
-                  </span>
-                )}
-                {pyqMetaInfo && (
-                  <span
-                    className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold ${getPyqStatusBadgeClass(
-                      pyqMetaInfo.statusLabel
-                    )}`}
-                  >
-                    {pyqMetaInfo.statusLabel}
-                  </span>
-                )}
               </div>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]">
-                <span>#ch{row.chapter}/{row.targetId}</span>
-                <ExternalLink size={10} />
-              </span>
+              <div className="text-[13.5px] font-bold text-[var(--ink)] leading-snug">{row.topicTag}</div>
+              <div className="text-[13px] text-[var(--muted)] leading-relaxed">
+                <MathText text={row.keyIdea} />
+              </div>
+            </button>
+            );
+          })}
+          {filteredPyqs.length === 0 && (
+            <div className="sketch-card py-6 px-4 text-center text-[12.5px] text-[var(--muted)] font-semibold">
+              No PYQ entries match the current filter. Clear search or reset filters above.
             </div>
-            <div className="text-[13.5px] font-bold text-[var(--ink)] leading-snug">{row.topicTag}</div>
-            <div className="text-[13px] text-[var(--muted)] leading-relaxed">
-              <MathText text={row.keyIdea} />
-            </div>
-          </button>
-          );
-        })}
-        {filteredPyqs.length === 0 && (
-          <div className="sketch-card py-6 px-4 text-center text-[12.5px] text-[var(--muted)] font-semibold">
-            No PYQ entries match the current filter. Clear search or reset filters above.
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      )}
 
       {/* Table 12.20: Chapter-by-Chapter PYQ Distribution Summary */}
       <div className="sketch-card px-4 py-3.5 space-y-2.5">

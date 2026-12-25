@@ -281,6 +281,17 @@
   }
 }
 
+/* Skip layout/paint for off-screen Chapter 12 formula cards and mobile rows */
+.ch12-cv-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+
+.ch12-cv-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 128px;
+}
+
 @media (pointer: coarse) and (max-width: 420px) {
   .top-toolbar .tool-btn {
     min-height: 34px;

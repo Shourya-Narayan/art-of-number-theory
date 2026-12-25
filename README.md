@@ -2,14 +2,14 @@
 
 > Interactive hand-drawn visual proofs, step-by-step KaTeX derivations, and an ISI / CMI / Olympiad study workbench covering all 12 chapters of *The Art of Number Theory*.
 
-![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![KaTeX](https://img.shields.io/badge/KaTeX-Math-1E293B?style=flat-square)
 ![Canvas](https://img.shields.io/badge/HTML5-Canvas-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-Firestore%20%2B%20Auth-DD2C00?style=flat-square&logo=firebase&logoColor=white)
 
-> **For contributors & AI agents:** Start with [`AGENTS.md`](./AGENTS.md) (or [`CLAUDE.md`](./CLAUDE.md)) for fast inspection (`npm run ai:inspect`), hard invariants, and task recipes, and [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the complete feature-to-file index.
+> **For contributors & AI agents:** Start with [`AGENTS.md`](./AGENTS.md) (or [`CLAUDE.md`](./CLAUDE.md)) for fast inspection (`npm run ai:inspect`), hard invariants, and task recipes, and [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the complete feature-to-file index, storage map, and performance bottleneck audit.
 
 ---
 
@@ -42,14 +42,16 @@ This project turns the whole 12-chapter arc into a live, tactile whiteboard you 
 ## What's inside
 
 - **56 live interactive HTML5 Canvas proofs** rendered with a custom deterministic sketchy geometry engine (`mulberry32` seeded strokes, hachure fills, animated step transitions, draggable handles, and spotlight tags).
-- **550 indexed theorems, lemmas, worked examples, 22 beginner Foundation Bridges, and ISI / CMI / Olympiad problems** across **Chapters 1–12**, each with full KaTeX statements, Core Idea and intuition notes, progressive algebraic steps, spoiler-free Practice Mode, and takeaways.
-- **Visual · Algebraic · Split views**: switch between the live canvas proof, the formal KaTeX derivation, or both side by side without losing your place.
+- **550 indexed theorems, lemmas, worked examples, 22 beginner Foundation Bridges, 229 learning aids, and ISI / CMI / Olympiad problems** across **Chapters 1-12**, each with full KaTeX statements, Core Idea and intuition notes, progressive multi-paragraph algebraic steps, spoiler-free Practice Mode, and takeaways.
+- **Editorial reading experience**: calm textbook typography (`Inter` default body font at a `780px` reading measure, `Caveat` headings, `Shantell Sans` canvases), connected proof-step timeline, horizontal overflow scroll fades on wide equations, hover/tap inline theorem preview cards (`TheoremPreviewPopover`), and a subtle right-margin **On this proof** outline rail (`ProofOutlineRail`).
+- **Visual · Algebraic · Resizable Split views**: switch between the live canvas proof, the formal KaTeX derivation, or a draggable desktop Split View (`35%-65%` saved ratio) with bidirectional step-to-canvas hover spotlighting.
+- **Command Palette (`Ctrl/Cmd + K`) & Keyboard Shortcuts sheet (`?`)**: instant fuzzy jump to any of the 550 items, chapters, recent history, or workspace actions, plus a full keyboard reference sheet.
 - **Proof map** shows which results a proof needs, where it is used and which exam questions it leads to. Optional examples, alternative approaches and common mix-ups appear separately. Practice Mode hides the map until you reveal the solution.
-- **Whiteboard ink & navigation**: draw or highlight directly over diagrams and proofs in 4 colors, hold middle-mouse to pan the board, and use `Alt + Scroll` to zoom (click the `%` badge to reset to `100%`).
-- **Movable floating islands & personalizations**: freely repositionable toolbars with edge-snapping vertical rotation, per-island opacity & color tones (via Settings or right-click menu), curated surface themes, accent palettes, drafting grid styles, reading/math scaling, and typography controls.
+- **Focused chrome, whiteboard ink & mobile ergonomics**: reading-only algebraic views collapse the drawing strip behind an on-demand **Annotate** pill and shrink the bottom Story Dock into a compact single-row strip (with desktop collapse and mobile Next/Prev item controls). Draw or highlight directly over diagrams and proofs in 4 colors, hold middle-mouse to pan, and use `Alt + Scroll` to zoom.
+- **Movable floating islands & personalizations**: freely repositionable toolbars with edge-snapping vertical rotation, per-island opacity & color tones (via Settings or right-click menu), curated surface themes, accent palettes, drafting grid styles, reading/math scaling, typography controls, and theme-aware cold-load skeletons.
 - **Notes drawer, mastery engine, study insights & local-first cloud sync**: bookmark theorems, track honest mastery tiers (`Unseen`, `Studying`, `Practiced`, `Mastered`, `Review`), inspect your 14-day activity heatmap, 23-technique mastery radar, and auto-curated Mistake Notebook with one-click guided drills and KaTeX-ready Markdown study sheet export, run unified multi-item guided study/practice sessions (`Smart Session`, `Chapter Drill`, `Review Queue`), write personal KaTeX study notes, and sync activity logs locally or via optional Google Sign-In + Firestore with private Incognito mode.
-- **Chapter 12 Exam Command Center & Mock Exam Hall**: 11 master formula sheets, 42 rapid exam-hall trigger signals, 127 searchable ISI & CMI PYQs, an adaptive forgetting-curve & exam-priority revision planner, a spoiler-locked timed ISI/CMI Mock Exam Simulator with honest self-grading and weak-spot repair sessions, a 4-week sprint planner, and a clickable dependency roadmap.
-- **Concept & technique search, deep links & offline PWA**: search by theorem name, mathematical symbol, or Olympiad technique (LTE, CRT, Bézout, Vieta jumping, Quadratic Reciprocity), share deep links (`#ch3/thm-3.8@3?view=algebraic`, `#ch11/vieta-jumping@2`, plus `view=split` and `solution=<n>`), download chapters 1–12 for offline study, and auto-sync queued offline changes on reconnect.
+- **Chapter 12 Exam Command Center & Mock Exam Hall**: 11 master formula cards (71 formula rows), 42 rapid exam-hall trigger signals, 127 searchable ISI & CMI PYQs, an adaptive forgetting-curve & exam-priority revision planner, a spoiler-locked timed ISI/CMI Mock Exam Simulator with honest self-grading and weak-spot repair sessions, a 4-week sprint planner, and a clickable dependency roadmap.
+- **Concept & technique search, deep links & offline PWA**: search by theorem name, mathematical symbol, or Olympiad technique (LTE, CRT, Bézout, Vieta jumping, Quadratic Reciprocity), share deep links (`#ch3/thm-3.8@3?view=algebraic`, `#ch11/vieta-jumping@2`, plus `view=split` and `solution=<n>`), download chapters 1-12 for offline study, and auto-sync queued offline changes on reconnect.
 
 ---
 
@@ -76,19 +78,24 @@ This project turns the whole 12-chapter arc into a live, tactile whiteboard you 
 
 | Input | Action |
 | :--- | :--- |
+| `Ctrl/Cmd + K` | Open Command Palette (jump to proofs, chapters, recent items, or quick actions) |
+| `?` | Toggle Keyboard Shortcuts reference sheet |
+| `/` | Open Chapter Atlas & focus search |
+| `[` / `]` | Previous / Next item in chapter |
+| `{` / `}` | Previous / Next chapter |
+| `Alt + ←` / `Alt + →` | Back / Forward through visited items |
 | `Space` | Play / Pause proof animation |
 | `←` / `→` | Previous / Next step |
-| `Alt+←` / `Alt+→` | Back / Forward through visited items |
-| `[` / `]` | Previous / Next item in chapter |
-| `A` | Cycle `Visual → Algebraic → Split` |
-| `P` / `H` | Toggle spoiler-free Practice mode |
-| `/` | Open Atlas & focus search |
+| `A` | Cycle `Visual -> Algebraic -> Split` |
+| `P` / `H` | Toggle spoiler-free Practice Mode |
 | `1` / `2` / `3` | Drag / Highlighter / Pen tool |
+| `Ctrl/Cmd + Z` | Undo last whiteboard scribble |
 | `S` / `-` / `+` | Cycle or nudge playback speed |
 | `G` / `D` | Toggle grid / Dark mode |
 | `C` | Copy shareable deep link |
 | `R` | Reset proof & clear ink |
-| `Esc` | Close open drawers & modals |
+| `Ctrl/Cmd + -` / `+` / `0` | Zoom out / Zoom in / Reset zoom |
+| `Esc` | Close active popover, modal, or drawer |
 | `Middle-Mouse Drag` | Pan Visual canvas / drag-scroll Algebraic board |
 | `Alt + Scroll` | Zoom board in / out (click `%` badge to reset) |
 
@@ -148,7 +155,8 @@ npm run ai:inspect -- --graph 1/thm-1.10  # Inspect Euclid's proof connections
 npm run ai:compare                    # Review relationship changes from the published release
 npm run test:fast                     # Unit tests excluding the full syllabus sweep
 npm run test:reliability              # Learner isolation, sync, study-time, guided nav & canvas interaction regressions
-npm run check                         # Strict unused-code tsc + hygiene + ESLint rules + doc checks + full tests
+npm run check                         # Strict unused-code tsc + hygiene + ESLint rules + doc checks + voice linter + full tests
+npm run check:voice                   # Editorial prose-voice & notation audit across Ch.1-12 (add -- --chapter N)
 npm run typecheck                     # Strict TypeScript check (--noUnusedLocals --noUnusedParameters)
 npm run lint:rules                    # ESLint security rules check on firestore.rules
 npm run build                         # Production Vite bundle -> dist/
@@ -172,4 +180,5 @@ VITE_BASE_PATH=/art-of-number-theory/ npm run build && node scripts/verify-pwa.m
 - **Proxies**: Set `TRUSTED_PROXY_CIDRS` to your reverse proxy CIDR(s)/IP(s) when deploying behind a load balancer.
 - **Full-stack Node hosting**: Run `npm run build` and start with `NODE_ENV=production npm start`.
 - **Firestore rules**: Deploy `firestore.rules` to your Firebase project whenever updating cloud progress/note schemas.
-- **GitHub Pages**: Pull requests and pushes to `main` run the full `check` gate (strict unused-code TypeScript, prose hygiene, Firestore rules ESLint, doc checks, and unit/syllabus tests), curriculum audits (`ai:inspect -- --audit` and `ai:compare`), Firestore emulator tests, and PWA verification for `/` and `/art-of-number-theory/`; pushes to `main` deploy to GitHub Pages via `.github/workflows/deploy.yml`.
+- **GitHub Pages**: Pull requests and pushes to `main` run the full `check` gate (strict unused-code TypeScript, prose hygiene, Firestore rules ESLint, doc checks, voice linter, and unit/syllabus tests), curriculum audits (`ai:inspect -- --audit` and `ai:compare`), Firestore emulator tests, and PWA verification for `/` and `/art-of-number-theory/`; pushes to `main` deploy to GitHub Pages via `.github/workflows/deploy.yml`.
+- **Performance & known bottlenecks**: Measured production bundle sizes, initial boot breakdown, offline-pack footprint, and prioritized runtime optimization notes are tracked in [Performance Architecture & Known Bottlenecks](./ARCHITECTURE.md#4-performance-architecture--known-bottlenecks).

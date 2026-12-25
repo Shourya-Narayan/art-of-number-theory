@@ -8,7 +8,7 @@
 
 ## Verification
 
-- [ ] `npm run check` passes (strict `tsc`, prose hygiene, `eslint .`, doc checks, full `npm test`)
-- [ ] `npm run build` passes (if UI, styles, Vite config, or assets changed)
+- [ ] `npm run check` passes (strict `tsc`, prose hygiene, `eslint .`, doc checks, voice linter, full `npm test`)
+- [ ] `npm run build` passes and keeps lazy KaTeX/Firebase chunk boundaries intact (if UI, styles, Vite config, or assets changed)
 - [ ] `npm run verify:pwa -- /` passes (if PWA, routing, or `index.html` changed)
 - [ ] `npm run test:emulator` passes (if `firestore.rules` or Firestore sync changed)

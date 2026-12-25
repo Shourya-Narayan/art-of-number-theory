@@ -7,7 +7,7 @@ import { atlasEntries } from './src/data/atlasEntries';
 import { atlasSearch } from './src/data/atlasSearch';
 import { pyqMeta } from './src/data/pyqMeta';
 import { createAtlasCompactPlugin } from './scripts/compactCatalogModules';
-import { offlinePackBuild } from './scripts/offlinePackBuild';
+import { offlinePackBuild, stripLegacyKatexFonts } from './scripts/offlinePackBuild';
 import { formatValidationIssues, validateRepoCurriculum } from './scripts/curriculumValidation';
 import {VitePWA} from 'vite-plugin-pwa';
 
@@ -41,6 +41,7 @@ export default defineConfig(({ command }) => {
               }
             : undefined,
       }),
+      stripLegacyKatexFonts(),
       react(),
       tailwindcss(),
       offlinePackBuild(),

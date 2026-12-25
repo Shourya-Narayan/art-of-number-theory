@@ -1,6 +1,7 @@
 import { ExternalLink, Search, ShieldCheck } from 'lucide-react';
 import { memo, useDeferredValue, useMemo, useState } from 'react';
 import { CH12_FORMULA_CARDS, CH12_TRIAGE_PROTOCOL } from '../../data/ch12';
+import { SM_BREAKPOINT_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
 import { MathText } from '../MathText';
 
 interface FormulaSheetTabProps {
@@ -11,6 +12,7 @@ export const FormulaSheetTab = memo(function FormulaSheetTab({ onJumpTo }: Formu
   const [formulaCardFilter, setFormulaCardFilter] = useState<number | 'All'>('All');
   const [formulaQuery, setFormulaQuery] = useState('');
   const deferredQuery = useDeferredValue(formulaQuery);
+  const isDesktop = useMediaQuery(SM_BREAKPOINT_QUERY, true);
 
   const filteredFormulaCards = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
@@ -76,7 +78,7 @@ export const FormulaSheetTab = memo(function FormulaSheetTab({ onJumpTo }: Formu
 
       {/* Cards List */}
       {filteredFormulaCards.map((card) => (
-        <div key={card.num} className="sketch-card px-4 py-3.5 space-y-2.5">
+        <div key={card.num} className="sketch-card ch12-cv-card px-4 py-3.5 space-y-2.5">
           <div className="flex items-start justify-between gap-2 flex-wrap">
             <div>
               <div className="flex items-center gap-2 flex-wrap">
@@ -99,88 +101,90 @@ export const FormulaSheetTab = memo(function FormulaSheetTab({ onJumpTo }: Formu
             </button>
           </div>
 
-          {/* Desktop Table */}
-          <div className="hidden sm:block overflow-x-auto rounded-xl border border-[var(--island-border)]">
-            <table className="w-full text-left border-collapse text-[13.5px]">
-              <thead>
-                <tr className="bg-[var(--btn-hover)]/70 border-b border-[var(--island-border)] text-[11px] uppercase tracking-wide text-[var(--muted)]">
-                  <th className="py-2.5 px-3.5 w-[23%] font-bold">Concept / Result</th>
-                  <th className="py-2.5 px-3.5 w-[42%] font-bold">Exact Formula / Statement</th>
-                  <th className="py-2.5 px-3.5 w-[35%] font-bold">Conditions &amp; Edge Cases</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--island-border)]/70">
-                {card.rows.map((row, idx) => (
-                  <tr
-                    key={`${card.num}-${idx}`}
-                    className="align-top hover:bg-[var(--btn-hover)]/30 transition-colors"
-                  >
-                    <td className="py-2.5 px-3">
-                      <div className="font-bold text-[var(--ink)] leading-snug">
-                        <MathText text={row.concept} />
-                      </div>
-                      <div className="flex items-center gap-1 flex-wrap mt-1.5">
-                        {row.refs.map((ref) => (
-                          <button
-                            key={`${ref.chapter}-${ref.targetId}`}
-                            type="button"
-                            onClick={() => onJumpTo(ref.chapter, ref.targetId)}
-                            className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10.5px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] hover:brightness-95 cursor-pointer"
-                            title={`Jump to #ch${ref.chapter}/${ref.targetId}`}
-                          >
-                            <span>{ref.label}</span>
-                            <ExternalLink size={9} />
-                          </button>
-                        ))}
-                      </div>
-                    </td>
-                    <td className="py-3 px-3.5 text-[var(--ink)] leading-[1.7]">
-                      <MathText text={row.formula} />
-                    </td>
-                    <td className="py-3 px-3.5 text-[var(--ink)]/80 leading-[1.68]">
-                      <MathText text={row.traps} />
-                    </td>
+          {isDesktop ? (
+            /* Desktop Table */
+            <div className="overflow-x-auto rounded-xl border border-[var(--island-border)]">
+              <table className="w-full text-left border-collapse text-[13.5px]">
+                <thead>
+                  <tr className="bg-[var(--btn-hover)]/70 border-b border-[var(--island-border)] text-[11px] uppercase tracking-wide text-[var(--muted)]">
+                    <th className="py-2.5 px-3.5 w-[23%] font-bold">Concept / Result</th>
+                    <th className="py-2.5 px-3.5 w-[42%] font-bold">Exact Formula / Statement</th>
+                    <th className="py-2.5 px-3.5 w-[35%] font-bold">Conditions &amp; Edge Cases</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Mobile Stacked Cards */}
-          <div className="sm:hidden space-y-2.5">
-            {card.rows.map((row, idx) => (
-              <div
-                key={`m-${card.num}-${idx}`}
-                className="rounded-xl border border-[var(--island-border)] bg-[var(--bg)]/80 p-3 space-y-2"
-              >
-                <div className="flex items-start justify-between gap-2 flex-wrap">
-                  <div className="text-[14px] font-bold text-[var(--ink)] leading-snug">
-                    <MathText text={row.concept} />
+                </thead>
+                <tbody className="divide-y divide-[var(--island-border)]/70">
+                  {card.rows.map((row, idx) => (
+                    <tr
+                      key={`${card.num}-${idx}`}
+                      className="align-top hover:bg-[var(--btn-hover)]/30 transition-colors"
+                    >
+                      <td className="py-2.5 px-3">
+                        <div className="font-bold text-[var(--ink)] leading-snug">
+                          <MathText text={row.concept} />
+                        </div>
+                        <div className="flex items-center gap-1 flex-wrap mt-1.5">
+                          {row.refs.map((ref) => (
+                            <button
+                              key={`${ref.chapter}-${ref.targetId}`}
+                              type="button"
+                              onClick={() => onJumpTo(ref.chapter, ref.targetId)}
+                              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10.5px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] hover:brightness-95 cursor-pointer"
+                              title={`Jump to #ch${ref.chapter}/${ref.targetId}`}
+                            >
+                              <span>{ref.label}</span>
+                              <ExternalLink size={9} />
+                            </button>
+                          ))}
+                        </div>
+                      </td>
+                      <td className="py-3 px-3.5 text-[var(--ink)] leading-[1.7]">
+                        <MathText text={row.formula} />
+                      </td>
+                      <td className="py-3 px-3.5 text-[var(--ink)]/80 leading-[1.68]">
+                        <MathText text={row.traps} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            /* Mobile Stacked Cards */
+            <div className="space-y-2.5" aria-label={`${card.title} Formula Cards`}>
+              {card.rows.map((row, idx) => (
+                <div
+                  key={`m-${card.num}-${idx}`}
+                  className="ch12-cv-row rounded-xl border border-[var(--island-border)] bg-[var(--bg)]/80 p-3 space-y-2"
+                >
+                  <div className="flex items-start justify-between gap-2 flex-wrap">
+                    <div className="text-[14px] font-bold text-[var(--ink)] leading-snug">
+                      <MathText text={row.concept} />
+                    </div>
+                    <div className="flex items-center gap-1 flex-wrap">
+                      {row.refs.map((ref) => (
+                        <button
+                          key={`m-${ref.chapter}-${ref.targetId}`}
+                          type="button"
+                          onClick={() => onJumpTo(ref.chapter, ref.targetId)}
+                          className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-[11px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] cursor-pointer"
+                        >
+                          <span>{ref.label}</span>
+                          <ExternalLink size={9} />
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                  <div className="flex items-center gap-1 flex-wrap">
-                    {row.refs.map((ref) => (
-                      <button
-                        key={`m-${ref.chapter}-${ref.targetId}`}
-                        type="button"
-                        onClick={() => onJumpTo(ref.chapter, ref.targetId)}
-                        className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-[11px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] cursor-pointer"
-                      >
-                        <span>{ref.label}</span>
-                        <ExternalLink size={9} />
-                      </button>
-                    ))}
+                  <div className="text-[14px] text-[var(--ink)] leading-[1.65] px-2.5 py-2 rounded-lg bg-[var(--chip-bg)] border border-[var(--chip-border)] overflow-x-auto">
+                    <MathText text={row.formula} />
+                  </div>
+                  <div className="text-[13px] text-[var(--muted)] leading-relaxed">
+                    <span className="font-bold text-[var(--gold)] mr-1">Note:</span>
+                    <MathText text={row.traps} />
                   </div>
                 </div>
-                <div className="text-[14px] text-[var(--ink)] leading-[1.65] px-2.5 py-2 rounded-lg bg-[var(--chip-bg)] border border-[var(--chip-border)] overflow-x-auto">
-                  <MathText text={row.formula} />
-                </div>
-                <div className="text-[13px] text-[var(--muted)] leading-relaxed">
-                  <span className="font-bold text-[var(--gold)] mr-1">Note:</span>
-                  <MathText text={row.traps} />
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       ))}
 

@@ -1,3 +1,4 @@
+import 'katex/dist/katex.min.css';
 import { ArrowRight } from 'lucide-react';
 import {
   forwardRef,

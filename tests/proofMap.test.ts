@@ -1208,3 +1208,57 @@ test('AtlasDrawer renders Study Arcs vs Book Order toggle and Chapter 3 study-tr
   assert.match(ch3Html, /data-testid="atlas-study-track-tip"/);
   assert.match(ch3Html, /Open Ch\. 4 first/);
 });
+
+test('Chapter 12 tabs mount only a single responsive layout instead of duplicate desktop+mobile MathText trees', async () => {
+  const { Chapter12CommandCenter } = await loadChapter12CommandCenter();
+
+  const renderTabs = () => ({
+    formulas: renderToStaticMarkup(createElement(Chapter12CommandCenter, {
+      initialTab: 'formulas',
+      onNavigateItem: noOp,
+    })),
+    triggers: renderToStaticMarkup(createElement(Chapter12CommandCenter, {
+      initialTab: 'triggers',
+      onNavigateItem: noOp,
+    })),
+    pyqs: renderToStaticMarkup(createElement(Chapter12CommandCenter, {
+      initialTab: 'pyqs',
+      onNavigateItem: noOp,
+    })),
+  });
+
+  // Desktop default (Node SSR fallback = true): only desktop tables mount, zero mobile card wrappers
+  const desktop = renderTabs();
+  assert.match(desktop.formulas, /<table\b/);
+  assert.doesNotMatch(desktop.formulas, /Formula Cards"/);
+  assert.match(desktop.triggers, /<table\b/);
+  assert.doesNotMatch(desktop.triggers, /aria-label="Trigger Signal Cards"/);
+  assert.match(desktop.pyqs, /<table\b/);
+  assert.doesNotMatch(desktop.pyqs, /aria-label="PYQ Directory Cards"/);
+
+  // Mobile breakpoint (< 640px): only mobile card lists mount, zero duplicate desktop tables
+  const prevWindow = (globalThis as { window?: unknown }).window;
+  (globalThis as { window?: unknown }).window = {
+    matchMedia: () => ({
+      matches: false,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }),
+  };
+  try {
+    const mobile = renderTabs();
+    assert.doesNotMatch(mobile.formulas, /<table\b/);
+    assert.match(mobile.formulas, /Formula Cards"/);
+    assert.doesNotMatch(mobile.triggers, /<table\b/);
+    assert.match(mobile.triggers, /aria-label="Trigger Signal Cards"/);
+    assert.match(mobile.pyqs, /aria-label="PYQ Directory Cards"/);
+    // Table 12.20 summary stays visible below the cards, while the 127-row PYQ directory table is omitted
+    assert.doesNotMatch(mobile.pyqs, /Core Technique \/ Key Idea/);
+  } finally {
+    if (prevWindow === undefined) {
+      delete (globalThis as { window?: unknown }).window;
+    } else {
+      (globalThis as { window?: unknown }).window = prevWindow;
+    }
+  }
+});
