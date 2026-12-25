@@ -45,6 +45,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a divisor-sum identity is built from multiplicative functions, prove both sides are multiplicative via Thm 6.9 and verify the identity on a single prime power $p^k$ rather than expanding on general $n$.',
+    pitfall:
+      'Do not write $\\tau(p^k)^3 = (k + 1)^3$ and drop the divisor sum, or assume that $\\sum_{d \\mid n} f(d)^3 = \\bigl(\\sum_{d \\mid n} f(d)\\bigr)^2$ holds for general multiplicative functions $f$: it relies specifically on $\\tau(p^i) = i + 1$ running through consecutive integers $1, 2, \\dots, k + 1$ (replacing $\\tau$ by $\\sigma$ fails already at $n = 2$, where $1^3 + 3^3 = 28 \\neq 16 = (1 + 3)^2$).',
     relations: [
       { kind: 'requires', target: '6/def-6.8' },
       { kind: 'requires', target: '6/thm-6.9' },
@@ -95,6 +97,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Note the subtle edge value at $i = 0$: $\\omega(1) = 0 \\implies 2^{\\omega(1)} = 1$, while $\\omega(p^i) = 1 \\implies 2^{\\omega(p^i)} = 2$ for all $i \\ge 1$. Also remember $2^{\\omega(d)} = \\sum_{c \\mid d} \\mu(c)^2 = (|\\mu| * \\mathbf{1})(d)$, giving $\\tau(n^2) = (|\\mu| * \\tau)(n)$.',
+    pitfall:
+      'Two frequent prime-power errors: treating $2^{\\omega(p^i)}$ as $2^i$ (forgetting that $\\omega(p^i) = 1$ counts distinct primes, not multiplicity, unlike $\\Omega(p^i) = i$) and setting $2^{\\omega(1)} = 2$ instead of $2^0 = 1$ at $i = 0$. Also keep Liouville’s $\\lambda(n) = (-1)^{\\Omega(n)}$ distinct from $\\mu(n)$: $\\lambda(4) = +1$ whereas $\\mu(4) = 0$.',
     relations: [
       { kind: 'requires', target: '6/def-6.8' },
       { kind: 'requires', target: '6/thm-6.9' },
@@ -144,6 +148,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Always check the degenerate base $n = 1$ separately whenever equating exponents in $n^A = n^B$, since $1^A = 1^B$ holds even when $A \\ne B$.',
+    pitfall:
+      'Equating exponents in $n^{\\tau(n)/2} = n^2$ is valid only for $n > 1$: $n = 1$ satisfies $\\prod_{d \\mid 1} d = 1 = 1^2$ even though $\\tau(1) = 1 \\neq 4$ (and if a problem explicitly requires $n > 1$ via proper divisors, verify whether $n = 1$ is excluded). Also do not forget the prime-cube family $n = p^3$ alongside $n = pq$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
       { kind: 'requires', target: '6/thm-6.3' },
@@ -175,15 +181,15 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '2. Part (a): Evaluate F(p^k) with square-free truncation',
         math: ['F(p^k) = \\frac{\\mu(1)^2}{\\varphi(1)} + \\frac{\\mu(p)^2}{\\varphi(p)} + 0 = 1 + \\frac{1}{p - 1} = \\frac{p}{p - 1} = \\frac{p^k}{p^{k-1}(p-1)} = \\frac{p^k}{\\varphi(p^k)}'],
-        note: 'All terms $p^i$ with $i \\ge 2$ vanish because $\\mu(p^i) = 0$. Thus $F(p^k) = G(p^k)$ for all $k \\ge 1$, proving $F(n) = n/\\varphi(n)$ for every $n \\in \\mathbb{N}$.',
+        note: 'All terms $p^i$ with $i \\ge 2$ vanish because $\\mu(p^i) = 0$ (and at $k = 0$, $F(1) = G(1) = 1$). Thus $F(p^k) = G(p^k)$ for all $k \\ge 0$, proving $F(n) = n/\\varphi(n)$ for every $n \\in \\mathbb{N}$.',
         isKeyManipulation: true,
         tag: 'part-a-pk',
         chips: [{ text: '$1 + \\frac{1}{p-1} = \\frac{p}{p-1}$', tone: 'green', tag: 'part-a-pk' }],
       },
       {
         label: '3. Part (b): One-line Dirichlet convolution proof',
-        math: ['\\text{LHS} = (\\sigma * \\mathbf{1})(n) = \\bigl((\\operatorname{id} * \\mathbf{1}) * \\mathbf{1}\\bigr)(n) = \\bigl(\\operatorname{id} * (\\mathbf{1} * \\mathbf{1})\\bigr)(n) = (\\operatorname{id} * \\tau)(n) = \\sum_{d \\mid n} \\frac{n}{d}\\,\\tau(d)'],
-        note: 'Commutativity and associativity of Dirichlet convolution (Thm 6.12) eliminate all double-sum index chasing in a single algebraic chain.',
+        math: ['\\text{LHS} = (\\sigma * \\mathbf{1})(n) = \\bigl((\\operatorname{id} * \\mathbf{1}) * \\mathbf{1}\\bigr)(n) = \\bigl(\\operatorname{id} * (\\mathbf{1} * \\mathbf{1})\\bigr)(n) = (\\tau * \\operatorname{id})(n) = \\sum_{d \\mid n} \\frac{n}{d}\\,\\tau(d)'],
+        note: 'Commutativity and associativity of Dirichlet convolution (Thm 6.12) turn $\\operatorname{id} * \\tau$ into $\\tau * \\operatorname{id} = \\sum_{d \\mid n} \\tau(d)\\,(n/d)$, eliminating double-sum index chasing in a single algebraic chain.',
         isKeyManipulation: true,
         tag: 'part-b-conv',
         chips: [{ text: '$\\sigma * \\mathbf{1} = \\operatorname{id} * \\tau$', tone: 'gold', tag: 'part-b-conv' }],
@@ -198,6 +204,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Keep both tools side-by-side: use $p^k$-reduction when $\\mu^2$ or $\\varphi$ appears in quotients, and use Dirichlet ring associativity whenever sums over $\\tau, \\sigma, \\varphi, \\mathbf{1}, \\operatorname{id}$ appear.',
+    pitfall:
+      'In part (a), do not replace $\\mu(d)^2$ with $\\mu(d)$: squaring makes every square-free divisor contribute $+1$ (even when $\\mu(d) = -1$), giving $1 + \\frac{1}{p - 1} = \\frac{p}{p - 1}$ instead of $1 - \\frac{1}{p - 1}$. In part (b), keep $(\\sigma * \\mathbf{1})(n) = (\\operatorname{id} * \\tau)(n)$ distinct from the pointwise product $n\\,\\tau(n)$: at $n = 6$, $(\\sigma * \\mathbf{1})(6) = 20$ whereas $6\\,\\tau(6) = 24$.',
     relations: [
       { kind: 'requires', target: '6/def-6.11' },
       { kind: 'requires', target: '6/def-6.13' },
@@ -261,6 +269,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any two-prime number $n = p^a q^b$, the count of divisors of $n^2$ below $n$ not dividing $n$ collapses algebraically to $ab$; a great sanity check on the exact formula $\\frac{\\tau(n^2)+1}{2} - \\tau(n)$.',
+    pitfall:
+      'Subtracting $\\tau(n)$ instead of $\\tau(n) - 1$ creates an off-by-one error because $d = n$ was already excluded when counting divisors of $n^2$ strictly smaller than $n$. Also note that the shortcut $N = ab$ holds only for two-prime numbers $n = p^a q^b$; for three or more primes, use the general formula $\\frac{\\tau(n^2) + 1}{2} - \\tau(n)$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
       { kind: 'requires', target: '6/thm-6.3' },
@@ -315,6 +325,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Double-counting $\\sum_{k=1}^n \\sum_{d\\mid k} f(d) = \\sum_{d=1}^n f(d)\\lfloor n/d \\rfloor$ is the master summation-swap lemma connecting Chapter 6 divisor sums to Chapter 7 floor identities.',
+    pitfall:
+      'In part (b), do not replace $1/d^2$ with $1/(d(d + 1))$ (which gives a lower bound rather than an upper bound); use $1/d^2 < 1/((d - 1)d)$ starting from $d = 2$ while keeping the $d = 1$ term separate so the telescoping sum avoids dividing by $0$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.3' },
       { kind: 'appliesTo', target: '6/l2.8' },
@@ -383,6 +395,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Two reusable ideas appear together here: tracking $v_2(\\sigma(n))$ restricts prime exponents modulo $2$ and $4$, and bounding $\\sigma(n)/n < \\prod_{p\\mid n} \\frac{p}{p-1}$ rules out small values of $\\omega(n)$.',
+    pitfall:
+      'Do not drop the strict inequality in $\\frac{\\sigma(q^e)}{q^e} = \\frac{q - q^{-e}}{q - 1} < \\frac{q}{q - 1}$, and note that this abundancy bound alone does not rule out $\\omega(n) = 3$: $\\frac{3}{2} \\cdot \\frac{5}{4} \\cdot \\frac{7}{6} = \\frac{35}{16} > 2$ (which is why odd abundant numbers such as $945 = 3^3 \\cdot 5 \\cdot 7$ exist with three prime factors).',
     relations: [
       { kind: 'requires', target: '6/def-6.4' },
       { kind: 'appliesTo', target: '6/l1.2' },
@@ -433,6 +447,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Because $\\sigma(n) \\ge n + 1$ for every $n > 1$, solving $\\sigma(n) = K$ reduces to a finite search over $n \\le K - 1$ (with $n = K - 1$ working if and only if $K - 1$ is prime).',
+    pitfall:
+      'In part (a), do not assume that maximizing the number of distinct prime factors always minimizes $n$: here $2^2 \\cdot 3 \\cdot 5 = 60$ beats $2^3 \\cdot 3^2 = 72$, whereas for $\\tau(n) = 8$, $2^3 \\cdot 3 = 24$ is smaller than $2 \\cdot 3 \\cdot 5 = 30$. Always compare every candidate factorization of the target $\\tau(n)$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
       { kind: 'motivates', target: '6/l2.6' },
@@ -484,6 +500,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Compare the two parity characterizations: $\\tau(n)$ is odd $\\iff n = m^2$, whereas $\\sigma(n)$ is odd $\\iff n = m^2$ or $n = 2m^2$, because $\\sigma(2^a) = 2^{a+1} - 1$ is always odd.',
+    pitfall:
+      'Do not conflate the parity criterion for $\\sigma(n)$ with that for $\\tau(n)$: $\\tau(n)$ is odd iff $n = m^2$, whereas $\\sigma(n)$ is odd iff $n = m^2$ or $n = 2m^2$, because $\\sigma(2^a) = 2^{a+1} - 1$ is odd for every $a \\ge 0$ (regardless of whether $a$ is even or odd).',
     relations: [
       { kind: 'commonlyConfusedWith', target: '6/thm-6.3' },
     ],
@@ -573,6 +591,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Writing $16^k = 1 + 5t$ turns the mod-$100$ check for $p = 4k + 3$ into a one-line polynomial expansion $(4+20t)(7+40t) = 28 + 100(3t+8t^2)$ with zero casework.',
+    pitfall:
+      'Watch the two boundary details: $n = 6$ ($p = 2$) ends in $6$ but fails part (b) because $6 \\equiv 6 \\not\\equiv 1 \\pmod{9}$, and when $p = 4k + 1$ ($p = 5, 13, 17, \\dots$), the tens digit is not fixed (for instance, $496$ ends in $96$ while $33550336$ ends in $36$); only $p = 4k + 3$ locks the last two digits to $28$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.5' },
     ],
@@ -619,6 +639,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When $p$ is prime and $p^2 + c$ appears, check $p^2 \\equiv 1 \\pmod{24}$ for $p \\ge 5$: if some fixed divisor $d \\mid (1 + c)$ already has $\\tau(d) \\ge K$, monotonicity ($d \\mid N$ and $d < N \\implies \\tau(N) \\ge \\tau(d) + 1$) immediately rules out all $p \\ge 5$.',
+    pitfall:
+      'Do not jump straight to $p \\equiv \\pm 1 \\pmod{6}$ without testing the exceptional primes $p = 2$ and $p = 3$ first: $p = 3$ is the unique solution precisely because it escapes $p^2 \\equiv 1 \\pmod{12}$. Also verify $p^2 + 11 > 12$ before invoking strict divisibility monotonicity ($d \\mid N$ and $d < N \\implies \\tau(N) > \\tau(d)$).',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -674,6 +696,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Write multiplicative inequalities such as $\\varphi(n)\\tau(n) \\ge n$ or $\\sigma(n)/n < \\prod p/(p-1)$ as a product over $p^e \\parallel n$, reducing the inequality to bounding a single two-variable factor in $(p, e)$.',
+    pitfall:
+      'In part (a), do not replace $\\varphi(p) = p - 1$ with $p$: $1 - \\varphi(p) = 1 - (p - 1) = 2 - p$ (not $1 - p$), which is why $F(n) = 0$ for every even $n$ and why $F(n)$ is negative whenever $n$ has an odd number of distinct odd prime factors (such as $F(3) = -1$). In part (b), verify $n = 1$ directly since its prime-power product is empty.',
     relations: [
       { kind: 'requires', target: '6/def-6.13' },
       { kind: 'requires', target: '6/thm-6.2' },

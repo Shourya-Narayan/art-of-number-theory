@@ -52,7 +52,7 @@ export const CH06_BRIDGES: ProofItemData[] = [
         math: [
           '\\text{Step A: Confirm both LHS and RHS are multiplicative} \\quad\\longrightarrow\\quad \\text{Step B: Check } \\text{LHS}(p^k) = \\text{RHS}(p^k)',
         ],
-        note: 'This method proves Gauss’s identity $\\sum_{d \\mid n} \\varphi(d) = n$, Liouville’s cube identity, and Jacobi’s normalized two-square count $r_2(n)/4 = d_1(n) - d_3(n)$ (note that $r_2(n)/4$ is multiplicative, whereas $r_2(n)$ itself has $r_2(1) = 4 \\neq 1$) without multi-prime casework.',
+        note: 'This method proves Gauss’s identity $\\sum_{d \\mid n} \\varphi(d) = n$, Liouville’s cube identity, and Jacobi’s normalized two-square count $r_2(n)/4 = d_1(n) - d_3(n)$ (note that $r_2(n)/4$ is multiplicative, whereas $r_2(n)$ itself has $r_2(1) = 4 \\neq 1$) by checking $p^k$ for all primes $p$ and $k \\ge 1$ (both sides equal $1$ at $n = 1$).',
         tag: 'b60-rec',
         chips: [{ text: 'Check multiplicative, then test $p^k$', tone: 'green', tag: 'b60-rec' }],
       },
@@ -60,7 +60,7 @@ export const CH06_BRIDGES: ProofItemData[] = [
     takeaway:
       'Whenever both sides of a divisor-sum identity are multiplicative, reduce the proof to a single prime power $n = p^k$, where the divisors are just $1, p, \\dots, p^k$.',
     pitfall:
-      'Applying $f(mn) = f(m)f(n)$ when $\\gcd(m, n) > 1$, such as writing $\\varphi(4) = \\varphi(2)\\varphi(2) = 1$ instead of $\\varphi(4) = 2$.',
+      'Applying $f(mn) = f(m)f(n)$ when $\\gcd(m, n) > 1$ (such as writing $\\varphi(4) = \\varphi(2)\\varphi(2) = 1$ instead of $\\varphi(4) = 2$), or forgetting to check the normalization $f(1) = 1$ (for instance, $r_2(1) = 4 \\neq 1$, so $r_2(n)/4$ is multiplicative rather than $r_2(n)$ itself).',
     relations: [
       { kind: 'motivates', target: '6/def-6.1' },
       { kind: 'motivates', target: '6/def-6.8' },
@@ -122,13 +122,13 @@ export const CH06_BRIDGES: ProofItemData[] = [
         ],
         note: 'In convolution notation, $F = f * \\mathbf{1}$ means summing $f$ over all divisors, and convolving with $\\mu$ inverts this operation since $F * \\mu = f * (\\mathbf{1} * \\mu) = f * \\varepsilon = f$. Whenever $F(n)$ is easy to count (such as the $2^n$ binary strings of length $n$, i.e., periodic sequences of period dividing $n$), Möbius inversion recovers the primitive count $f(n)$ of minimal period $n$.',
         tag: 'b61-inv',
-        chips: [{ text: '$F = f * 1 \\iff f = F * \\mu$', tone: 'green', tag: 'b61-inv' }],
+        chips: [{ text: '$F = f * \\mathbf{1} \\iff f = F * \\mu$', tone: 'green', tag: 'b61-inv' }],
       },
     ],
     takeaway:
       'The identity $\\sum_{d \\mid n} \\mu(d) = \\varepsilon(n)$ ($1$ if $n = 1$, $0$ if $n > 1$) both detects coprimality and inverts divisor sums $F(n) = \\sum_{d \\mid n} f(d)$.',
     pitfall:
-      'Forgetting that $\\mu(d) = 0$ on every non-squarefree divisor ($4, 8, 9, 12, 18, \\dots$); only the $2^{\\omega(n)}$ squarefree divisors of $n$ contribute to a Möbius sum.',
+      'Forgetting that $\\mu(d) = 0$ on every non-squarefree divisor ($4, 8, 9, 12, 18, \\dots$), so only the $2^{\\omega(n)}$ squarefree divisors contribute, or replacing $\\sum_{d \\mid n} \\mu(d)$ with $0$ without checking $n = 1$ (where the sum equals $1$).',
     relations: [
       { kind: 'motivates', target: '6/def-6.13' },
       { kind: 'motivates', target: '6/lem-6.14' },

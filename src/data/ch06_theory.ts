@@ -26,7 +26,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Power-sum family σₖ(n) unifies τ and σ',
         math: ['\\sigma_k(n) = \\sum_{d \\mid n} d^k, \\qquad \\tau(n) = \\sigma_0(n) = \\sum_{d \\mid n} 1, \\qquad \\sigma(n) = \\sigma_1(n) = \\sum_{d \\mid n} d'],
-        note: 'All sums range strictly over positive divisors $d \\ge 1$ of $n$. Negative divisors are excluded by convention.',
+        note: 'All sums range strictly over positive divisors $d \\ge 1$ of $n$ (negative divisors are excluded by convention); at $n = 1$ this gives $\\tau(1) = \\sigma(1) = \\sigma_k(1) = 1$, while $k = -1$ gives the reciprocal divisor sum $\\sigma_{-1}(n) = \\sigma(n)/n$.',
         isKeyManipulation: true,
         tag: 'sigma-k',
         chips: [
@@ -93,7 +93,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '4. Collapse each finite geometric series',
         math: ['\\sigma_k(n) = \\prod_{i=1}^r \\frac{p_i^{k(e_i + 1)} - 1}{p_i^k - 1} \\quad (p_i^k \\ne 1), \\qquad \\sigma(n) = \\prod_{i=1}^r \\frac{p_i^{e_i + 1} - 1}{p_i - 1}'],
-        note: 'Setting $k = 1$ yields the closed-form product for $\\sigma(n)$; for $n = 360 = 2^3 \\cdot 3^2 \\cdot 5$, $\\tau(360) = 4 \\cdot 3 \\cdot 2 = 24$ and $\\sigma(360) = 15 \\cdot 13 \\cdot 6 = 1170$.',
+        note: 'Setting $k = 1$ yields the closed-form product for $\\sigma(n)$ (and at $n = 1$, the empty product equals $1$, matching $\\tau(1) = \\sigma_k(1) = 1$). For $n = 360 = 2^3 \\cdot 3^2 \\cdot 5$, $\\tau(360) = 4 \\cdot 3 \\cdot 2 = 24$ and $\\sigma(360) = 15 \\cdot 13 \\cdot 6 = 1170$.',
         tag: 'geo-closed',
         chips: [{ text: '$\\sigma(p^e) = \\frac{p^{e+1}-1}{p-1}$', tone: 'violet', tag: 'geo-closed' }],
       },
@@ -225,7 +225,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Classification by abundancy index σ(n)/n',
         math: ['\\frac{\\sigma(n)}{n} < 2 \\;\\text{(deficient)}, \\qquad \\frac{\\sigma(n)}{n} = 2 \\;\\text{(perfect)}, \\qquad \\frac{\\sigma(n)}{n} > 2 \\;\\text{(abundant)}'],
-        note: 'Since $\\sigma(p^k)/p^k = \\frac{p^{k+1}-1}{p^k(p-1)} < \\frac{p}{p-1} \\le 2$, every prime power $p^k$ is strictly deficient.',
+        note: 'Since $\\sigma(p^k)/p^k = \\frac{p^{k+1}-1}{p^k(p-1)} < \\frac{p}{p-1} \\le 2$ (and $\\sigma(1)/1 = 1 < 2$), $n = 1$ and every prime power $p^k$ are strictly deficient.',
         tag: 'abundancy',
         chips: [{ text: '$\\sigma(n) = 2n$', tone: 'blue', tag: 'abundancy' }],
       },
@@ -274,21 +274,21 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Sufficiency (Euclid, Elements IX.36)',
         math: ['n = 2^{p-1} M_p, \\quad \\gcd(2^{p-1}, M_p) = 1 \\implies \\sigma(n) = \\sigma(2^{p-1})\\sigma(M_p) = (2^p - 1)(2^p) = 2n'],
-        note: 'Since $M_p = 2^p - 1$ is an odd prime, it is coprime to $2^{p-1}$ and satisfies $\\sigma(M_p) = M_p + 1 = 2^p$. Multiplying by $\\sigma(2^{p-1}) = 2^p - 1$ yields $2n$ immediately.',
+        note: 'Since $p \\ge 2$ is prime, $M_p = 2^p - 1 \\ge 3$ is an odd prime, hence $\\gcd(2^{p-1}, M_p) = 1$ and $\\sigma(M_p) = M_p + 1 = 2^p$. Multiplying by $\\sigma(2^{p-1}) = \\frac{2^p - 1}{2 - 1} = 2^p - 1$ yields $2n$ directly.',
         tag: 'euclid-dir',
         chips: [{ text: '$\\sigma(2^{p-1}M_p) = 2n$', tone: 'green', tag: 'euclid-dir' }],
       },
       {
         label: '2. Necessity setup: strip the 2-part of even perfect n',
         math: ['n = 2^{k-1} m \\quad (k \\ge 2,\\; m \\text{ odd}) \\implies 2^k m = 2n = \\sigma(n) = (2^k - 1)\\sigma(m)'],
-        note: 'Because $n$ is even, $v_2(n) = k - 1 \\ge 1$, so $k \\ge 2$ and $2^k - 1 \\ge 3$. Multiplicativity splits $\\sigma(2^{k-1}m) = (2^k - 1)\\sigma(m)$.',
+        note: 'Because $n$ is even, $v_2(n) = k - 1 \\ge 1$, so $k \\ge 2$, $2^k - 1 \\ge 3$, and $m$ is odd with $\\gcd(2^{k-1}, m) = 1$. Multiplicativity of $\\sigma$ then splits $\\sigma(2^{k-1}m) = \\sigma(2^{k-1})\\sigma(m) = (2^k - 1)\\sigma(m)$.',
         tag: 'euler-setup',
         chips: [{ text: '$(2^k-1)\\sigma(m) = 2^k m$', tone: 'blue', tag: 'euler-setup' }],
       },
       {
         label: '3. Divisibility gives m = (2^k − 1)q and σ(m) = m + q',
         math: ['\\gcd(2^k - 1, 2^k) = 1 \\implies (2^k - 1) \\mid m \\implies m = (2^k - 1)q,\\quad \\sigma(m) = 2^k q = m + q'],
-        note: 'Write $m = (2^k - 1)q$ for a positive integer $q$. Substituting into $(2^k - 1)\\sigma(m) = 2^k m$ cancels $2^k - 1$ and gives $\\sigma(m) = 2^k q = (2^k - 1)q + q = m + q$.',
+        note: 'Since $2^k - (2^k - 1) = 1$, $\\gcd(2^k - 1, 2^k) = 1$, so Euclid’s Lemma (Thm 1.8) gives $(2^k - 1) \\mid m$. Writing $m = (2^k - 1)q$ ($q \\in \\mathbb{N}$) and canceling $2^k - 1$ in $(2^k - 1)\\sigma(m) = 2^k m$ gives $\\sigma(m) = 2^k q = (2^k - 1)q + q = m + q$.',
         isKeyManipulation: true,
         tag: 'sigma-mq',
         chips: [{ text: '$\\sigma(m) = m + q$', tone: 'gold', tag: 'sigma-mq' }],
@@ -335,7 +335,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
               '\\sum_{d \\mid m} \\frac{1}{d} = \\frac{1}{m}\\sum_{d \\mid m} \\frac{m}{d} = \\frac{\\sigma(m)}{m} = 1 + \\frac{1}{2^k - 1}',
               '\\{1,\\; 2^k - 1\\} \\subseteq \\{d : d \\mid m\\} \\implies \\{d : d \\mid m\\} = \\{1,\\; 2^k - 1\\} \\implies m = 2^k - 1 \\text{ is prime}',
             ],
-            note: 'Pairing each divisor $d$ with $m/d$ identifies $\\sigma(m)/m = \\sum_{d \\mid m} 1/d$. Since $1$ and $2^k - 1$ already divide $m$ and their reciprocals sum to the entire value $1 + 1/(2^k - 1)$, no third positive divisor of $m$ can exist. Therefore $m$ has exactly two positive divisors, so $m = 2^k - 1$ is prime, which forces $k = p$ to be prime (since $k = ab$ with $a, b > 1$ would yield the proper factor $2^a - 1 \\mid 2^k - 1$ by Lem 6.6).',
+            note: 'Pairing each divisor $d$ with $m/d$ identifies $\\sigma(m)/m = \\sum_{d \\mid m} 1/d$. Since $1$ and $2^k - 1$ are distinct divisors of $m$ whose reciprocals already equal the entire sum $1 + 1/(2^k - 1)$, no third positive divisor of $m$ can exist. Because the largest divisor of $m$ is $m$ itself, $m = 2^k - 1$ has exactly two positive divisors and is therefore prime, forcing $k = p$ to be prime (since $k = ab$ with $a, b > 1$ yields the proper factor $2^a - 1 \\mid 2^k - 1$ by Lem 6.6).',
             isKeyManipulation: true,
             tag: 'perf-alt-sum',
             chips: [{ text: '$\\sum_{d\\mid m} 1/d = 1 + \\frac{1}{2^k-1}$', tone: 'green', tag: 'perf-alt-sum' }],
@@ -453,7 +453,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. FLT and Bézout pin q ≡ 1 (mod 2p)',
         math: ['2^p \\equiv 1 \\pmod{q},\\; 2^{q-1} \\equiv 1 \\pmod{q} \\implies 2^{\\gcd(p,\\, q-1)} \\equiv 1 \\pmod{q},\\; 2 \\not\\equiv 1 \\pmod{q} \\implies p \\mid (q - 1)'],
-        note: 'Since $q \\mid (2^p - 1)$ is an odd prime, Fermat’s Little Theorem (Thm 5.1) gives $2^{q-1} \\equiv 1 \\pmod{q}$. Writing $d = \\gcd(p, q - 1) = px + (q - 1)y$ (Thm 1.12) gives $2^d \\equiv 1 \\pmod{q}$ (equivalently $\\operatorname{ord}_q(2) = p$ divides $q - 1$, Thm 9.2); since $2 \\not\\equiv 1 \\pmod{q}$ and $p$ is prime, $d = p$, so $p \\mid (q - 1)$. Because $q - 1$ is also even and $p$ is odd, $2p \\mid (q - 1)$.',
+        note: 'Since $q \\mid (2^p - 1)$ is an odd prime, $2$ is invertible modulo $q$ and Fermat’s Little Theorem (Thm 5.1) gives $2^{q-1} \\equiv 1 \\pmod{q}$. Writing $d = \\gcd(p, q - 1) = px + (q - 1)y$ by Bézout’s Identity (Thm 1.7) gives $2^d \\equiv (2^p)^x (2^{q-1})^y \\equiv 1 \\pmod{q}$ (equivalently $\\operatorname{ord}_q(2) = p$ divides $q - 1$, Thm 9.2); since $2 \\not\\equiv 1 \\pmod{q}$ and $p$ is prime, $d = p$, so $p \\mid (q - 1)$. Because $q - 1$ is also even and $p$ is odd, $2p \\mid (q - 1)$.',
         isKeyManipulation: true,
         tag: 'q-mod-2p',
         chips: [{ text: '$q \\equiv 1 \\pmod{2p}$', tone: 'gold', tag: 'q-mod-2p' }],
@@ -512,7 +512,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Order of 2 mod p gives 2^(n+1) | (p − 1)',
         math: ['p \\mid F_n \\implies 2^{2^n} \\equiv -1 \\pmod{p} \\implies 2^{2^{n+1}} \\equiv 1 \\pmod{p} \\implies \\operatorname{ord}_p(2) = 2^{n+1} \\mid (p - 1)'],
-        note: 'Because $p \\mid (2^{2^n} + 1)$ is odd, $2^{2^n} \\equiv -1 \\not\\equiv 1 \\pmod{p}$ and squaring gives $2^{2^{n+1}} \\equiv 1 \\pmod{p}$. Writing $d = \\gcd(2^{n+1}, p - 1)$, Fermat’s Little Theorem (Thm 5.1) and Bézout give $2^d \\equiv 1 \\pmod{p}$; every proper divisor of $2^{n+1}$ divides $2^n$ (which gives $-1$), forcing $d = 2^{n+1} = \\operatorname{ord}_p(2) \\mid (p - 1)$.',
+        note: 'Because $p \\mid (2^{2^n} + 1)$ is odd, $2$ is invertible modulo $p$, $2^{2^n} \\equiv -1 \\not\\equiv 1 \\pmod{p}$, and squaring gives $2^{2^{n+1}} \\equiv 1 \\pmod{p}$. Writing $d = \\gcd(2^{n+1}, p - 1)$, Fermat’s Little Theorem (Thm 5.1) and Bézout’s Identity (Thm 1.7) give $2^d \\equiv 1 \\pmod{p}$; every proper divisor of $2^{n+1}$ divides $2^n$ (which gives $-1$), forcing $d = 2^{n+1} = \\operatorname{ord}_p(2) \\mid (p - 1)$.',
         tag: 'ord-fermat',
         chips: [{ text: '$\\operatorname{ord}_p(2) = 2^{n+1}$', tone: 'gold', tag: 'ord-fermat' }],
       },
@@ -633,7 +633,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Prime-power splitting principle',
         math: ['n = \\prod_{i=1}^r p_i^{e_i} \\implies f(n) = \\prod_{i=1}^r f(p_i^{e_i}) \\qquad (\\text{completely mult.: } \\prod_{i=1}^r f(p_i)^{e_i})'],
-        note: 'By induction on $r$, pairwise coprime prime powers split apart. Hence two multiplicative functions agree everywhere iff they agree on every $p^e$.',
+        note: 'By induction on $r$, pairwise coprime prime powers split apart. Since $F(1) = G(1) = 1$ automatically, two multiplicative functions agree everywhere iff they agree on every prime power $p^e$ ($e \\ge 1$).',
         isKeyManipulation: true,
         tag: 'pk-split',
         chips: [{ text: '$F(n)=G(n) \\iff F(p^e)=G(p^e)$', tone: 'green', tag: 'pk-split' }],
@@ -655,7 +655,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Never waste time proving an identity between multiplicative functions on general $n = \\prod p_i^{e_i}$: prove both sides are multiplicative (usually via Thm 6.9) and verify the one-variable identity on $n = p^e$.',
     pitfall:
-      'The sum $f + g$ of multiplicative functions is almost never multiplicative, whereas pointwise product $f \\cdot g$, quotient $f/g$ (where nonzero), and Dirichlet convolution $f * g$ preserve multiplicativity.',
+      'The sum $f + g$ of multiplicative functions is never multiplicative (already at $n = 1$, $(f + g)(1) = 1 + 1 = 2 \\neq 1$), whereas pointwise product $f \\cdot g$, quotient $f/g$ (where nonzero), and Dirichlet convolution $f * g$ preserve multiplicativity.',
     relations: [
       { kind: 'requires', target: '6/def-6.1' },
     ],
@@ -680,25 +680,25 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Divisor tensor bijection for coprime m, n',
         math: ['\\gcd(m, n) = 1 \\implies \\bigl\\{d : d \\mid mn\\bigr\\} \\xleftrightarrow{\\;1\\text{-to-}1\\;} \\bigl\\{(d_1, d_2) : d_1 \\mid m,\\; d_2 \\mid n\\bigr\\}'],
-        note: 'Given $d \\mid mn$, set $d_1 = \\gcd(d, m)$ and $d_2 = \\gcd(d, n)$. Since $\\gcd(m, n) = 1$, $d = d_1 d_2$ uniquely, and $\\gcd(d_1, d_2) = 1$.',
+        note: 'Given $d \\mid mn$, set $d_1 = \\gcd(d, m)$ and $d_2 = \\gcd(d, n)$. Since $\\gcd(m, n) = 1$, each prime power dividing $d$ divides either $m$ or $n$ exclusively, so $d = d_1 d_2$ uniquely with $\\gcd(d_1, d_2) = 1$.',
         isKeyManipulation: true,
-        tag: 'tensor-bij',
-        chips: [{ text: '$d = d_1 d_2,\\; \\gcd(d_1,d_2)=1$', tone: 'blue', tag: 'tensor-bij' }],
+        tag: 'bij',
+        chips: [{ text: '$d = d_1 d_2,\\; \\gcd(d_1,d_2)=1$', tone: 'blue', tag: 'bij' }],
       },
       {
-        label: '2. Factor the sum F(mn) = F(m)F(n)',
+        label: '2. Factor the tensor grid F(mn) = F(m)F(n)',
         math: ['F(mn) = \\sum_{d \\mid mn} f(d) = \\sum_{d_1 \\mid m} \\sum_{d_2 \\mid n} f(d_1 d_2) = \\sum_{d_1 \\mid m} \\sum_{d_2 \\mid n} f(d_1) f(d_2) = F(m) F(n)'],
-        note: 'First note $F(1) = f(1) = 1 \\neq 0$, so $F$ is not identically zero. Multiplicativity of $f$ splits $f(d_1 d_2) = f(d_1)f(d_2)$ because $\\gcd(d_1, d_2) = 1$; then the independent double sum factors cleanly into $F(m)F(n)$.',
+        note: 'First note $F(1) = f(1) = 1 \\neq 0$, so $F$ is not identically zero. In every cell $(d_1, d_2)$ of the divisor tensor grid, $\\gcd(d_1, d_2) = 1$ splits $f(d_1 d_2) = f(d_1)f(d_2)$, so summing across rows and columns factors cleanly into $F(m)F(n)$.',
         isKeyManipulation: true,
-        tag: 'sum-factor',
-        chips: [{ text: '$F(mn) = F(m)F(n)$', tone: 'green', tag: 'sum-factor' }],
+        tag: 'grid',
+        chips: [{ text: '$f(d_1 d_2) = f(d_1)f(d_2)$', tone: 'green', tag: 'grid' }],
       },
       {
-        label: '3. Prime-power product expansion',
+        label: '3. Sum equality and prime-power product expansion',
         math: ['F\\!\\left(\\prod_{i=1}^r p_i^{e_i}\\right) = \\prod_{i=1}^r F(p_i^{e_i}) = \\prod_{i=1}^r \\sum_{a=0}^{e_i} f(p_i^a)'],
-        note: 'Applying this to $f = \\mathbf{1}$ gives $\\tau$, to $f = \\operatorname{id}_k$ gives $\\sigma_k$, and to $f = \\varphi$ gives Gauss’s identity in one line.',
-        tag: 'euler-prod',
-        chips: [{ text: '$F(n) = \\prod \\sum_{a=0}^{e_i} f(p_i^a)$', tone: 'gold', tag: 'euler-prod' }],
+        note: 'Iterating $F(mn) = F(m)F(n)$ across the prime factorization of $n$ (with $F(1) = 1$) gives $\\tau$ for $f = \\mathbf{1}$, $\\sigma_k$ for $f = \\operatorname{id}_k$, and Gauss’s identity for $f = \\varphi$.',
+        tag: 'sum',
+        chips: [{ text: '$F(n) = \\prod \\sum_{a=0}^{e_i} f(p_i^a)$', tone: 'gold', tag: 'sum' }],
       },
     ],
     takeaway:
@@ -731,25 +731,25 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Partition {1, 2, …, n} by gcd(k, n)',
         math: ['S_g = \\{k \\in \\{1, \\dots, n\\} : \\gcd(k, n) = g\\}, \\qquad \\bigsqcup_{g \\mid n} S_g = \\{1, 2, \\dots, n\\}'],
-        note: 'Every integer $1 \\le k \\le n$ has a unique greatest common divisor $g = \\gcd(k, n)$ which divides $n$, partitioning the $n$ fractions $k/n$ into disjoint buckets.',
-        tag: 'gcd-partition',
-        chips: [{ text: '$\\bigsqcup_{g \\mid n} S_g = \\{1,\\dots,n\\}$', tone: 'blue', tag: 'gcd-partition' }],
+        note: 'Every integer $1 \\le k \\le n$ has a unique greatest common divisor $g = \\gcd(k, n)$ dividing $n$, partitioning the $n$ raw fractions $1/n, \\dots, n/n$ into disjoint buckets.',
+        tag: 'raw',
+        chips: [{ text: '$\\bigsqcup_{g \\mid n} S_g = \\{1,\\dots,n\\}$', tone: 'blue', tag: 'raw' }],
       },
       {
         label: '2. Reduce fractions k/n = m/d in lowest terms',
         math: ['\\gcd(k, n) = g \\iff k = gm \\text{ with } 1 \\le m \\le \\frac{n}{g} \\text{ and } \\gcd\\!\\left(m, \\frac{n}{g}\\right) = 1'],
-        note: 'Write $d = n/g$ and $m = k/g$. Then $k/n = m/d$ is in lowest terms with $1 \\le m \\le d$ and $\\gcd(m, d) = 1$, so $|S_g| = \\varphi(n/g) = \\varphi(d)$.',
+        note: 'Write $d = n/g$ and $m = k/g$. Then $k/n = m/d$ is in lowest terms with $1 \\le m \\le d$ and $\\gcd(m, d) = 1$, so the reduced-denominator bucket for $d$ has size $|S_g| = \\varphi(n/g) = \\varphi(d)$.',
         isKeyManipulation: true,
-        tag: 'reduce-bucket',
-        chips: [{ text: '$|S_g| = \\varphi(n/g)$', tone: 'green', tag: 'reduce-bucket' }],
+        tag: 'buckets',
+        chips: [{ text: '$|S_g| = \\varphi(n/g) = \\varphi(d)$', tone: 'green', tag: 'buckets' }],
       },
       {
         label: '3. Sum bucket sizes across all divisors d | n',
         math: ['n = \\sum_{g \\mid n} |S_g| = \\sum_{g \\mid n} \\varphi\\!\\left(\\frac{n}{g}\\right) = \\sum_{d \\mid n} \\varphi(d)'],
-        note: 'As $g$ ranges over all divisors of $n$, $d = n/g$ ranges over the same divisor set. For $n = 12$: $\\varphi(1)+\\varphi(2)+\\varphi(3)+\\varphi(4)+\\varphi(6)+\\varphi(12) = 1+1+2+2+2+4 = 12$.',
+        note: 'As $g$ ranges over all divisors of $n$, $d = n/g$ ranges over the same divisor set (including $d = 1$ at $n = 1$). For $n = 12$: $\\varphi(1)+\\varphi(2)+\\varphi(3)+\\varphi(4)+\\varphi(6)+\\varphi(12) = 1+1+2+2+2+4 = 12$.',
         isKeyManipulation: true,
-        tag: 'gauss-sum',
-        chips: [{ text: '$\\sum_{d \\mid n} \\varphi(d) = n$', tone: 'gold', tag: 'gauss-sum' }],
+        tag: 'sum',
+        chips: [{ text: '$\\sum_{d \\mid n} \\varphi(d) = n$', tone: 'gold', tag: 'sum' }],
       },
     ],
     altSolutions: [
@@ -760,7 +760,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '1. Multiplicativity of F(n) = ∑ (d | n) φ(d)',
             math: ['\\varphi \\text{ multiplicative} \\xrightarrow{\\text{Thm 6.9}} F(n) = \\sum_{d \\mid n} \\varphi(d) \\text{ multiplicative}'],
-            note: 'Both $F(n)$ and $\\operatorname{id}(n) = n$ are multiplicative, so it suffices to check $F(p^e) = p^e$ on prime powers.',
+            note: 'Because $\\varphi$ is multiplicative (Thm 5.8), both $F(n)$ and $\\operatorname{id}(n) = n$ are multiplicative, so it suffices to check $F(p^e) = p^e$ on prime powers $p^e$ ($e \\ge 1$; at $n = 1$, $F(1) = \\varphi(1) = 1$).',
             tag: 'alt-mult',
             chips: [{ text: '$F$ multiplicative', tone: 'blue', tag: 'alt-mult' }],
           },
@@ -826,7 +826,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Immediate convolution dictionary',
         math: ['\\tau = \\mathbf{1} * \\mathbf{1}, \\qquad \\sigma = \\operatorname{id} * \\mathbf{1}, \\qquad \\sigma_k = \\operatorname{id}_k * \\mathbf{1}, \\qquad \\varphi * \\mathbf{1} = \\operatorname{id}'],
-        note: 'Every classical divisor function is a 1-step convolution of elementary completely multiplicative functions.',
+        note: 'Every classical divisor function is a one-step convolution of elementary completely multiplicative functions (and once $\\mu = \\mathbf{1}^{-1}$ is defined in Def 6.13, $\\varphi * \\mathbf{1} = \\operatorname{id}$ inverts to $\\varphi = \\operatorname{id} * \\mu$).',
         tag: 'dict',
         chips: [{ text: '$\\tau=\\mathbf{1}*\\mathbf{1},\\;\\sigma=\\operatorname{id}*\\mathbf{1}$', tone: 'violet', tag: 'dict' }],
       },
@@ -861,7 +861,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Existence and recursion for Dirichlet inverse f⁻¹',
         math: ['g(1) = \\frac{1}{f(1)}, \\qquad g(n) = -\\frac{1}{f(1)} \\sum_{\\substack{d \\mid n \\\\ d < n}} g(d)\\, f\\!\\left(\\frac{n}{d}\\right) \\quad (n > 1)'],
-        note: 'Evaluating $(f * g)(1) = f(1)g(1) = 1$ requires $f(1) \\ne 0$. For $n > 1$, separating the $d = n$ term from $\\sum_{d \\mid n} g(d)f(n/d) = 0$ uniquely determines $g(n)$ by strong induction.',
+        note: 'Evaluating $(f * g)(1) = f(1)g(1) = 1$ requires $f(1) \\ne 0$. For $n > 1$, separating the $d = n$ term from $\\sum_{d \\mid n} g(d)f(n/d) = 0$ defines $g(n)$ uniquely by strong induction (and associativity confirms $f * g = \\varepsilon = f * g\' \\implies g = g * f * g\' = g\'$).',
         isKeyManipulation: true,
         tag: 'dir-inv',
         chips: [{ text: '$f \\text{ invertible} \\iff f(1) \\ne 0$', tone: 'green', tag: 'dir-inv' }],
@@ -910,7 +910,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         math: ['\\mu(n) = \\begin{cases} 1 & n = 1, \\\\ (-1)^r & n = p_1 \\cdots p_r \\text{ (distinct primes)}, \\\\ 0 & p^2 \\mid n \\text{ for some prime } p \\end{cases}'],
         note: 'For $n = 1, \\dots, 12$: $\\mu(n) = 1, -1, -1, 0, -1, 1, -1, 0, 0, 1, -1, 0$. Notice $\\mu(n)^2$ is the exact indicator function of square-free integers.',
         tag: 'mu-def',
-        chips: [{ text: '$\\mu^2(n) = [n \\text{ square-free}]$', tone: 'blue', tag: 'mu-def' }],
+        chips: [{ text: '$\\mu(n)^2 = \\mathbf{1}_{\\text{sqf}}(n)$', tone: 'blue', tag: 'mu-def' }],
       },
       {
         label: '2. Multiplicativity of μ',
@@ -1010,39 +1010,39 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           'F = f * \\mathbf{1}',
           'F * \\mu = (f * \\mathbf{1}) * \\mu = f * (\\mathbf{1} * \\mu) = f * \\varepsilon = f',
         ],
-        note: 'Using associativity (Thm 6.12) and $\\mathbf{1} * \\mu = \\varepsilon$ (Lem 6.14), convolving both sides of $F = f * \\mathbf{1}$ with $\\mu$ immediately isolates $f = F * \\mu$.',
+        note: 'Over the divisor poset $D(n)$, $F = f * \\mathbf{1}$ sums $f$ across all divisors of $n$. Using associativity (Thm 6.12) and $\\mathbf{1} * \\mu = \\varepsilon$ (Lem 6.14), convolving both sides with $\\mu$ immediately isolates $f = F * \\mu$.',
         isKeyManipulation: true,
-        tag: 'inv-fwd',
-        chips: [{ text: '$f = F * \\mu$', tone: 'blue', tag: 'inv-fwd' }],
+        tag: 'poset',
+        chips: [{ text: '$f = F * \\mu$', tone: 'blue', tag: 'poset' }],
       },
       {
-        label: '2. Explicit double-sum verification',
+        label: '2. Explicit double-sum verification via duality d ↔ n/d',
         math: [
           '\\sum_{d \\mid n} \\mu\\!\\left(\\frac{n}{d}\\right) F(d) = \\sum_{d \\mid n} \\mu\\!\\left(\\frac{n}{d}\\right) \\sum_{c \\mid d} f(c)',
           '= \\sum_{c \\mid n} f(c) \\sum_{k \\mid (n/c)} \\mu(k) = \\sum_{c \\mid n} f(c)\\,\\varepsilon\\!\\left(\\frac{n}{c}\\right) = f(n)',
         ],
-        note: 'Set $k = n/d$, so pairs $(c, d)$ with $c \\mid d \\mid n$ correspond bijectively to pairs $(c, k)$ with $c \\mid n$ and $k \\mid (n/c)$ (via $d = n/k$). Every term $c < n$ vanishes by $\\sum_{k \\mid (n/c)} \\mu(k) = 0$ (Lem 6.14), leaving only $c = n$ with coefficient $\\mu(1) = 1$.',
-        tag: 'inv-explicit',
-        chips: [{ text: '$\\sum_{k \\mid (n/c)} \\mu(k) = [c=n]$', tone: 'green', tag: 'inv-explicit' }],
+        note: 'Using the poset duality $k = n/d$, pairs $(c, d)$ with $c \\mid d \\mid n$ correspond bijectively to pairs $(c, k)$ with $c \\mid n$ and $k \\mid (n/c)$ (via $d = n/k$). Every term $c < n$ vanishes by $\\sum_{k \\mid (n/c)} \\mu(k) = 0$ (Lem 6.14), leaving only $c = n$ with coefficient $\\mu(1) = 1$.',
+        tag: 'dual',
+        chips: [{ text: '$\\sum_{k \\mid (n/c)} \\mu(k) = \\varepsilon(n/c)$', tone: 'green', tag: 'dual' }],
       },
       {
-        label: '3. Backward direction: recover F = f ∗ 1',
+        label: '3. Backward direction via squarefree cancellation',
         math: [
           'f = F * \\mu \\implies f * \\mathbf{1} = (F * \\mu) * \\mathbf{1} = F * (\\mu * \\mathbf{1}) = F * \\varepsilon = F',
         ],
-        note: 'Because $\\mu$ and $\\mathbf{1}$ are mutual inverses in $(\\mathcal{A}, +, *)$, the equivalence $F = f * \\mathbf{1} \\iff f = F * \\mu$ is completely symmetric.',
-        tag: 'inv-bwd',
-        chips: [{ text: '$F = f * \\mathbf{1} \\iff f = F * \\mu$', tone: 'gold', tag: 'inv-bwd' }],
+        note: 'Because $\\mu$ is supported on the $2^{\\omega(n)}$ squarefree divisors where $\\mu * \\mathbf{1} = \\varepsilon$, convolving $f = F * \\mu$ with $\\mathbf{1}$ cancels every inner divisor sum and recovers $F$, making $F = f * \\mathbf{1} \\iff f = F * \\mu$ completely symmetric.',
+        tag: 'sqf',
+        chips: [{ text: '$F = f * \\mathbf{1} \\iff f = F * \\mu$', tone: 'gold', tag: 'sqf' }],
       },
       {
-        label: '4. Converse of Sum-over-Divisors (Thm 6.9)',
+        label: '4. Möbius inversion payoff and converse of Thm 6.9',
         math: [
           'F \\text{ multiplicative},\\; \\mu \\text{ multiplicative} \\implies f = F * \\mu \\text{ multiplicative}',
         ],
-        note: 'By Thm 6.12(6), the Dirichlet convolution of two multiplicative functions is multiplicative. Thus $F = f * \\mathbf{1}$ is multiplicative if and only if $f$ is multiplicative.',
+        note: 'By Thm 6.12(6), the Dirichlet convolution of two multiplicative functions is multiplicative, so $F = f * \\mathbf{1}$ is multiplicative iff $f$ is multiplicative. Applying $f = F * \\mu$ to Gauss’s identity $F(n) = n$ immediately yields $\\varphi(n) = \\sum_{d \\mid n} \\mu(n/d)\\, d$, shown on the Hasse lattice.',
         isKeyManipulation: true,
-        tag: 'conv-mult',
-        chips: [{ text: '$F \\text{ mult.} \\iff f \\text{ mult.}$', tone: 'violet', tag: 'conv-mult' }],
+        tag: 'mobius',
+        chips: [{ text: '$F \\text{ mult.} \\iff f \\text{ mult.}$', tone: 'violet', tag: 'mobius' }],
       },
     ],
     altSolutions: [
@@ -1098,7 +1098,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'The classical arithmetic functions satisfy the following Dirichlet convolution identities and their Möbius inversions: (1) $\\tau = \\mathbf{1} * \\mathbf{1} \\iff \\mathbf{1} = \\tau * \\mu$; (2) $\\sigma = \\operatorname{id} * \\mathbf{1} \\iff \\operatorname{id} = \\sigma * \\mu$; (3) $\\sigma_k = \\operatorname{id}_k * \\mathbf{1} \\iff \\operatorname{id}_k = \\sigma_k * \\mu$; (4) $\\varphi * \\mathbf{1} = \\operatorname{id} \\iff \\varphi = \\operatorname{id} * \\mu$, yielding $\\varphi(n) = \\sum_{d \\mid n} \\mu(d)\\frac{n}{d} = n \\prod_{p \\mid n}\\left(1 - \\frac{1}{p}\\right)$; (5) $\\varphi * \\tau = \\sigma$ and $\\varphi * \\sigma = \\operatorname{id} * \\operatorname{id} = \\operatorname{id} \\cdot \\tau$ (pointwise: $(\\varphi * \\sigma)(n) = n\\,\\tau(n)$).',
     keyIdea:
-      'Once $\\tau, \\sigma, \\varphi$ are expressed as products of the generators $\\mathbf{1}, \\operatorname{id}, \\mu$, every classical identity becomes a 1-line cancellation in the commutative ring $(\\mathcal{A}, +, *)$.',
+      'Once $\\tau, \\sigma, \\varphi$ are expressed as products of the generators $\\mathbf{1}, \\operatorname{id}, \\mu$, every classical identity becomes a one-line cancellation in the commutative ring $(\\mathcal{A}, +, *)$.',
     steps: [
       {
         label: '1. Direct inversions for τ, σ, and σₖ',
@@ -1152,7 +1152,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
               '(\\varphi * \\sigma)(p^k) = \\varphi(1)\\sigma(p^k) + \\sum_{j=1}^k \\varphi(p^j)\\sigma(p^{k-j})',
               '= \\frac{p^{k+1} - 1}{p - 1} + \\sum_{j=1}^k p^{j-1}(p - 1) \\cdot \\frac{p^{k - j + 1} - 1}{p - 1}',
             ],
-            note: 'The factor $(p - 1)$ from $\\varphi(p^j) = p^{j-1}(p - 1)$ cancels the $(p - 1)$ denominator of $\\sigma(p^{k-j})$ in every term $1 \\le j \\le k$, turning the sum into $p^k - p^{j-1}$.',
+            note: 'For $k = 0$, both sides equal $1$. For $k \\ge 1$, the factor $(p - 1)$ from $\\varphi(p^j) = p^{j-1}(p - 1)$ cancels the $(p - 1)$ denominator of $\\sigma(p^{k-j})$ in every term $1 \\le j \\le k$, turning the sum into $p^k - p^{j-1}$.',
             isKeyManipulation: true,
             tag: 'pp-expand',
             chips: [{ text: '$(p - 1)$ cancels in every term', tone: 'green', tag: 'pp-expand' }],
@@ -1219,14 +1219,14 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         tag: 'prime-powers',
         chips: [
           { text: '$p \\equiv 1 \\implies e + 1$', tone: 'green', tag: 'prime-powers' },
-          { text: '$q \\equiv 3 \\implies [2 \\mid e]$', tone: 'gold', tag: 'prime-powers' },
+          { text: '$q \\equiv 3 \\implies 1 \\text{ if } 2 \\mid e,\\; 0 \\text{ else}$', tone: 'gold', tag: 'prime-powers' },
         ],
       },
       {
         label: '3. Count Norm-n Gaussian Integers Modulo 4 Units',
         math: [
           'N(x + iy) = x^2 + y^2 = n, \\qquad \\mathbb{Z}[i]^{\\times} = \\{\\pm 1, \\pm i\\} \\; (|\\mathbb{Z}[i]^{\\times}| = 4)',
-          '2 = -i(1 + i)^2 \\; (1\\text{ choice}), \\quad p = \\pi\\bar{\\pi} \\; (\\pi^j\\bar{\\pi}^{e-j}:\\; e+1\\text{ choices}), \\quad q \\text{ inert} \\; (q^{e/2}:\\; [2 \\mid e]\\text{ choices})',
+          '2 = -i(1 + i)^2 \\; (1\\text{ choice}), \\quad p = \\pi\\bar{\\pi} \\; (\\pi^j\\bar{\\pi}^{e-j}:\\; e+1\\text{ choices}), \\quad q \\text{ inert} \\; (q^{e/2}:\\; 1 \\text{ if } 2 \\mid e,\\; 0 \\text{ else})',
         ],
         note: 'Assuming unique factorization in $\\mathbb{Z}[i]$ and prime splitting (cf. Chapter 9, Thm 9.18), count non-associate Gaussian integers (classes modulo $\\{\\pm 1, \\pm i\\}$) of norm $n$: each odd prime $p \\equiv 1 \\pmod{4}$ splits as $p = \\pi\\bar{\\pi}$ with $\\pi, \\bar{\\pi}$ non-associate (if $\\bar{\\pi} = u\\pi$ for $\\pi = a + bi$ and $u \\in \\{\\pm 1, \\pm i\\}$, then $a = 0$, $b = 0$, or $a = \\pm b$, forcing $p = a^2 + b^2$ to be a square or even), giving $e + 1$ choices $\\pi^j\\bar{\\pi}^{e-j}$; each $q \\equiv 3 \\pmod{4}$ stays inert (no $a^2 + b^2 = q$ since squares are $0, 1 \\pmod{4}$), giving $1$ choice if $2 \\mid e$ and $0$ otherwise; and $2 = -i(1+i)^2$ gives $1$ choice. By UFD splitting across coprime prime powers, $r_2(n)/4$ is multiplicative and equals $f(p^e)$ on every prime power.',
         isKeyManipulation: true,
@@ -1296,7 +1296,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'k = n - k \\iff n = 2k \\implies \\gcd(k, 2k) = k > 1 \\; (n \\ge 3) \\implies \\text{no fixed points} \\implies 2 \\mid \\varphi(n)',
         ],
-        note: 'Because $k = n - k$ would force $n = 2k$ and $\\gcd(k, 2k) = k > 1$ for $n \\ge 3$, the involution $k \\mapsto n - k$ has no fixed points, partitioning the coprime residues into disjoint pairs and proving that $\\varphi(n)$ is even for all $n \\ge 3$.',
+        note: 'Because $k = n - k$ forces $n = 2k$ and $\\gcd(k, 2k) = k > 1$ for $n \\ge 3$, the involution $k \\mapsto n - k$ has no fixed points, partitioning the coprime residues into disjoint pairs and proving that $\\varphi(n)$ is even for all $n \\ge 3$ (whereas $n = 2$ has the lone fixed point $k = 1$, matching $\\varphi(2) = 1$).',
         tag: 'sym-even',
         chips: [{ text: 'No fixed points $\\implies 2 \\mid \\varphi(n)$ ($n \\ge 3$)', tone: 'green', tag: 'sym-even' }],
       },
@@ -1304,7 +1304,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'When a problem asks for the sum of reduced residues below $n$ (or the average of all reduced fractions $k/n$ in $(0, 1)$), pairing $k \\leftrightarrow n - k$ gives the answer immediately: the average is $n/2$ (or $1/2$ for fractions).',
     pitfall:
-      'Check the hypothesis $n > 1$: at $n = 1$, $\\frac{1}{2}(1)\\varphi(1) = \\frac{1}{2}$ fails because the sole coprime residue $k = 1$ equals $n$ rather than lying strictly below $n$.',
+      'Check the hypothesis $n > 1$: at $n = 1$, $\\frac{1}{2}(1)\\varphi(1) = \\frac{1}{2}$ fails because the sole coprime residue $k = 1$ equals $n$ rather than lying strictly below $n$ (so the sum over $1 \\le k < 1$ is $0$ and over $1 \\le k \\le 1$ is $1$, neither matching $\\frac{1}{2}$).',
     relations: [
       { kind: 'requires', target: '1/lem-1.9' },
       { kind: 'requires', target: '5/def-5.6' },

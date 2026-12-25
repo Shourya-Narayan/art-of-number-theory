@@ -61,6 +61,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an ISI/CMI problem asks for $f_a(n) - f_b(n)$ over divisors in residue classes mod $m$, immediately construct a multiplicative Dirichlet character $\\chi$ so $f = \\chi * \\mathbf{1}$ inherits multiplicativity via Thm 6.9.',
+    pitfall:
+      'Do not try to prove multiplicativity separately for $f_1(n)$ and $f_2(n)$: neither count is multiplicative on its own (for example, $f_1(2) = 1$ and $f_1(5) = 1$, yet $f_1(10) = 2 \\neq 1 \\cdot 1$ because $2 \\cdot 5 \\equiv 1 \\pmod{3}$). Only their signed difference $f_1 - f_2 = \\chi * \\mathbf{1}$ is multiplicative.',
     relations: [
       { kind: 'requires', target: '6/def-6.8' },
       { kind: 'requires', target: '6/thm-6.9' },
@@ -125,6 +127,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Keep recent year factorizations ready ($2023 = 7 \\cdot 17^2$, $2024 = 2^3 \\cdot 11 \\cdot 23$, $2025 = 3^4 \\cdot 5^2$, $2026 = 2 \\cdot 1013$): problems fixing $\\tau(n)$ and a finite prime set often yield an exact count of non-powers that triggers Pigeonhole.',
+    pitfall:
+      'Two counting errors break the pigeonhole bound $50 < 51$: overcounting the symmetric template $p^6 q^{16} r^{16}$ as $5 \\cdot 4 \\cdot 3 = 60$ instead of dividing by $2!$ for the equal exponents $16, 16$ (giving $5 \\cdot \\binom{4}{2} = 30$), or omitting the two-factor splitting $2023 = 17 \\cdot 119$ corresponding to $\\{16, 118\\}$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -171,6 +175,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Do not be put off by the half-integer exponent $n^{27/2}$: whenever $\\tau(n)$ is odd, $n$ is a perfect square, so $n^{\\tau(n)/2} = (\\sqrt{n})^{\\tau(n)}$ is always an integer.',
+    pitfall:
+      'Do not dismiss $n^{27/2}$ as non-integral and guess $n^{13}$ or $n^{14}$: whenever $\\tau(n)$ is odd, $n = m^2$ is a perfect square, so $n^{27/2} = m^{27}$ is an integer. Choosing $n^{13}$ drops the unpaired middle divisor $\\sqrt{n}$, whereas $n^{14}$ overcounts it as a full factor of $n$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.3' },
     ],
@@ -219,6 +225,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Recognizing $\\sum_{d\\mid n} 1/d = \\sigma(n)/n$ (Thm 6.3(3)) immediately resolves reciprocal-divisor sums without needing the prime factorization of $n$.',
+    pitfall:
+      'Do not pick option (D) ("cannot be uniquely determined") just because several integers satisfy $\\sigma(n) = 72$ ($n = 30, 46, 51, 55, 71$): option (C) is explicitly written in terms of $n$ as $72/n$, which holds universally for every such $n$. Also avoid inverting the sum naively to $1/72$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.3' },
     ],
@@ -279,6 +287,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In iterated $\\tau$-chain problems, verify primality of every cofactor up to $\\sqrt{N}$ ($673$ and $101$ here) and count transitions rather than nodes so you do not slip by $1$.',
+    pitfall:
+      'Two frequent errors in iterated-$\\tau$ problems: counting the $7$ numbers in the sequence $2019^{2019} \\to \\dots \\to 2$ instead of the $6$ applications of $\\Phi$, and skipping the primality check on $673$ or $101$ (if either were composite, $\\Phi_1$ or $\\Phi_2$ would change completely).',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -336,6 +346,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When counting integers of the form $p^2 q \\le N$, loop over the prime with the larger exponent $p$ first ($p \\le \\sqrt{N/2}$) and exclude $q = p$; this keeps the casework short and avoids duplicates.',
+    pitfall:
+      'Three classic slips in this CMI count: forgetting the $p^5$ template ($n = 32$), failing to exclude $q = p$ inside $p^2 q$ (which falsely includes $2^3 = 8$ and $3^3 = 27$, both having $\\tau = 4$ rather than $6$), or overlooking cases with $q < p$ such as $3^2 \\cdot 2 = 18$ and $5^2 \\cdot 2 = 50$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -361,7 +373,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           '\\gcd(m, n) = 1,\\; ab \\mid mn,\\; \\gcd(a, b) = 1 \\iff a = a_1 a_2,\\; b = b_1 b_2 \\text{ with } a_1 b_1 \\mid m,\\; a_2 b_2 \\mid n,\\; \\gcd(a_i, b_i) = 1',
           'S(mn) = \\sum \\frac{a_1}{b_1} \\cdot \\frac{a_2}{b_2} = S(m)S(n)',
         ],
-        note: 'Each coprime pair $(a, b)$ with $ab \\mid mn$ splits uniquely into coprime pairs $(a_1, b_1)$ for $m$ and $(a_2, b_2)$ for $n$, factoring the sum completely.',
+        note: 'First note $S(1) = 1/1 = 1$. For $\\gcd(m, n) = 1$, each coprime pair $(a, b)$ with $ab \\mid mn$ splits uniquely into coprime pairs $(a_1, b_1)$ for $m$ and $(a_2, b_2)$ for $n$, factoring the sum completely.',
         isKeyManipulation: true,
         tag: 's-mult',
         chips: [{ text: '$S(mn) = S(m)S(n)$', tone: 'blue', tag: 's-mult' }],
@@ -397,6 +409,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Notice the underlying identity: $S(p^e) = \\frac{\\sigma(p^{2e})}{p^e}$, so $S(n) = \\frac{\\sigma(n^2)}{n}$ for all $n$. Checking multiplicativity first turns a coupled two-variable divisor sum into a three-factor product.',
+    pitfall:
+      'Do not double-count the pair $(a, b) = (1, 1)$ when expanding $S(p^e) = 1 + \\sum_{j=1}^e p^j + \\sum_{j=1}^e p^{-j}$, and do not drop the divisibility constraint $ab \\mid n$ (which couples $a$ and $b$ on composite $n$, even though coprimality on $p^e$ forces one of $a, b$ to equal $1$).',
     relations: [
       { kind: 'requires', target: '6/def-6.8' },
       { kind: 'requires', target: '6/thm-6.2' },
@@ -446,6 +460,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever $\\sum_{d=1}^n f(d) \\lfloor n/d \\rfloor$ appears, reverse the summation swap into $\\sum_{k=1}^n (f * \\mathbf{1})(k)$. For $f = \\varphi$, $f * \\mathbf{1} = \\operatorname{id}$ converts it directly to $\\sum_{k=1}^n k = n(n+1)/2$.',
+    pitfall:
+      'Do not omit the $d = 1$ term $\\varphi(1)\\lfloor n/1 \\rfloor = n$ or try to approximate $\\lfloor n/d \\rfloor$ by $n/d$: dropping the floor destroys the exact double-counting link to Gauss’s identity $\\sum_{d \\mid k} \\varphi(d) = k$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.10' },
       { kind: 'motivates', target: '6/l3.5' },
@@ -504,6 +520,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Keep this two-step pattern ready: any odd prime dividing $a^{2^n} + 1$ satisfies $\\operatorname{ord}_p(a) = 2^{n+1} \\mid (p - 1)$, and choosing $a = 2\\prod p_i$ yields infinitely many primes $\\equiv 1 \\pmod{2^{n+1}}$ by elementary order arithmetic.',
+    pitfall:
+      'Part (a) requires $p$ to be an odd prime: for odd $a$, $p = 2$ divides $a^{2^n} + 1$ even though $2 \\not\\equiv 1 \\pmod{2^{n+1}}$. That is why part (b) puts the factor $2$ inside $a = 2 p_1 \\cdots p_k$: making $a$ even forces $N = a^{2^n} + 1$ to be odd, so every prime divisor $q \\mid N$ is odd and satisfies part (a).',
   },
   {
     id: 'l3.1',
@@ -563,7 +581,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           'R(3, 1) = \\frac{3}{5} \\implies \\prod_{\\substack{p_i \\ge 5 \\\\ R(p_i, b_i) > 1}} R(p_i, b_i) = \\frac{5}{3}',
           '\\min_{\\substack{p \\ge 5 \\\\ R > 1}} R(p, b) = R(7, 1) = \\frac{7}{5}, \\qquad \\left(\\frac{7}{5}\\right)^2 = \\frac{49}{25} > \\frac{5}{3} \\implies \\text{at most } 1 \\text{ factor } > 1',
         ],
-        note: 'Since $(7/5)^2 = 49/25 = 1.96 > 5/3 \\approx 1.67$, at most one prime $p \\ge 5$ can have $R(p, b) > 1$, so it must satisfy $R(p, b) = 5/3$: $3 p^b = 5(4b + 1) \\implies 5 \\mid p \\implies p = 5 \\implies 3 \\cdot 5^{b-1} = 4b + 1$, which has no solution for $b \\ge 2$ ($15 > 9$, and LHS multiplies by $5$ per step while RHS adds $4$).',
+        note: 'Because $p = 3$ is already used by $(3, 1)$, every other active prime satisfies $p \\ge 5$, so the smallest possible factor $> 1$ is $R(7, 1) = 7/5$. Since $(7/5)^2 = 49/25 = 1.96 > 5/3 \\approx 1.67$, at most one prime $p \\ge 5$ can have $R(p, b) > 1$, forcing $R(p, b) = 5/3$: $3 p^b = 5(4b + 1) \\implies 5 \\mid p \\implies p = 5 \\implies 3 \\cdot 5^{b-1} = 4b + 1$, which has no solution for $b \\ge 2$ ($15 > 9$, and LHS multiplies by $5$ per step while RHS adds $4$).',
         isKeyManipulation: true,
         tag: 'case-lt1',
         chips: [{ text: '$R(p,b) = 5/3$ has no solution', tone: 'violet', tag: 'case-lt1' }],
@@ -581,6 +599,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When an equation equates $m$ to a power of $\\tau(m)$, normalize it to $\\prod R(p_i, b_i) = 1$, eliminate $p = 2$ by parity, and use the smallest factor exceeding $1$ ($R(7,1) = 7/5$) to bound how many factors above $1$ can appear.',
+    pitfall:
+      'Do not omit the empty-product solution $m = 1$ ($\\tau(1)^4 = 1$) or the combined product $m = 3^8 \\cdot 5^4 = 4100625$ once $R(3, 2) = R(5, 1) = 1$ are identified, and do not skip Case 2: proving that $R(3, 1) = 3/5 < 1$ cannot be balanced by any factors exceeding $1$ is essential to rule out further solutions.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -650,6 +670,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To build an arbitrary odd integer $k$ as a product of fractions $\\frac{2y-1}{y}$, shift to $y - 1 \\mapsto 2(y - 1)$: iterating $y \\mapsto 2y - 1$ $s$ times scales $y_s - 1$ by $2^s$ to absorb the $2$-part of $k + 1 = 2^s u$.',
+    pitfall:
+      'Two technical points in the induction cannot be skipped: you must choose the fresh primes $p_1, \\dots, p_s$ coprime to the inductive integer $m$ so that $\\tau(n^2)/\\tau(n)$ multiplies cleanly as $u \\cdot (k/u)$ (reusing a prime already dividing $m$ alters its exponent instead of multiplying fractions), and you must confirm $y_j \\ge 2$ so every exponent $e_j = y_j - 1$ is positive.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -722,6 +744,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To prove a cyclotomic cofactor $B\'$ has at least two distinct prime factors (giving $\\tau(B\') \\ge 4$), extract one known divisor $m_p \\mid B\'$, bound all $m_p$-prime powers in $B\'$ via LTE ($R \\le m_p P$), and compare $B\'$ against $R$ by size.',
+    pitfall:
+      'Do not assume $B = (2^{Pp} + 1)/(2^P + 1)$ is automatically coprime to $2^P + 1$: when $p \\mid (2^P + 1)$ (for example, $p = 11$ divides $2^5 + 1 = 33$), $p$ divides both $2^P + 1$ and $B$, so you must strip $d = \\gcd(2^P + 1, B) \\in \\{1, p\\}$ via LTE before applying multiplicativity of $\\tau$. Also note why $p_i > 3$ is required: $2^3 + 1 = 9$ has only $\\tau(9) = 3 < 4^1$ divisors.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -787,6 +811,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Von Mangoldt’s identity $\\Lambda * \\mathbf{1} = \\ln$ is central to analytic number theory (matching $-\\zeta\'(s)/\\zeta(s)$). Notice that $\\Lambda$ is not multiplicative, yet Möbius inversion still applies because Thm 6.15 does not require multiplicativity.',
+    pitfall:
+      'Do not hesitate to apply Möbius inversion to $\\Lambda * \\mathbf{1} = \\ln$ just because neither $\\Lambda$ nor $\\ln$ is multiplicative: Theorem 6.15 holds for all arithmetic functions (even when $f(1) = 0$, as here with $\\Lambda(1) = \\ln 1 = 0$). Also watch the minus sign in $\\Lambda(n) = -\\sum_{d \\mid n} \\mu(d)\\ln d$, which comes from $\\ln(n/d) = \\ln n - \\ln d$.',
     relations: [
       { kind: 'requires', target: '6/lem-6.14' },
       { kind: 'requires', target: '6/thm-6.15' },
@@ -850,6 +876,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Splitting $\\lfloor n/d \\rfloor = n/d - \\{n/d\\}$ inside $\\sum_{d=1}^n \\mu(d)\\lfloor n/d \\rfloor = 1$ separates $n\\sum \\mu(d)/d$ from at most $n - 2$ fractional parts in $[0, 1)$, proving $|\\sum_{d=1}^n \\mu(d)/d| \\le 1$ directly.',
+    pitfall:
+      'In part (a), do not forget the diagonal point $(1, 1)$ when splitting the $n \\times n$ grid into $a < b$ and $a > b$: writing $2\\sum_{k=1}^n \\varphi(k)$ double-counts $(1, 1)$ because $\\varphi(1) = 1$, so you must subtract $1$. In part (b), handle $n = 1$ separately and use both endpoints $d = 1$ and $d = n$ having $\\{n/d\\} = 0$; dropping only $d = 1$ gives the weaker bound $1 + (n - 1) = n$ rather than $n - 1 < n$.',
     relations: [
       { kind: 'requires', target: '6/lem-6.14' },
     ],

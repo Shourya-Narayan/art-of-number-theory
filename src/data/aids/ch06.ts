@@ -252,7 +252,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '\\varphi(4) = 2 \\neq 1 \\cdot 1 = \\varphi(2)\\varphi(2), \\qquad \\varphi(12) = \\varphi(4)\\varphi(3) = 2 \\cdot 2 = 4',
         '\\operatorname{id}_2(2 \\cdot 2) = 16 = \\operatorname{id}_2(2)\\operatorname{id}_2(2)',
       ],
-      result: 'Standard functions such as $\\tau, \\sigma, \\varphi, \\mu$ are multiplicative only on coprime pairs, whereas $n^k$ and Legendre symbols are completely multiplicative.',
+      result: 'Standard functions such as $\\tau, \\sigma, \\varphi, \\mu$ are multiplicative only on coprime pairs, whereas $n^k$ and the Legendre symbol $\\left(\\frac{\\cdot}{p}\\right)$ (for a fixed odd prime $p$) are completely multiplicative.',
     },
     quickCheck: {
       question: 'If $f$ is non-zero and multiplicative, what must $f(1)$ equal?',
