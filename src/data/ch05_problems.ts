@@ -164,7 +164,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'For a base of the form $1 + c \\cdot 10^m$, expanding $(1 + c \\cdot 10^m)^N$ by the Binomial Theorem isolates the trailing digits in the first few terms, especially when binomial coefficients contribute extra factors of $2$ or $5$.',
     pitfall:
-      'Confusing the $4$ trailing zeroes of $50 \\cdot 400 = 20000$ with the answer (B): adding the constant term $1$ gives $\\dots 20001$, which has only $3$ zeroes adjacent to the units digit. Equally, never ignore the $k = 2$ term $\\binom{50}{2} 400^2$ without checking its factors of $5$, since $400^2$ alone carries only $10^4$ and would disturb the $10^4$ place if $\\binom{50}{2}$ were not divisible by $5$.',
+      'Do not confuse the $4$ trailing zeroes of $50 \\cdot 400 = 20000$ with Option (B): adding the constant term $1$ gives $\\dots 20001$, which has only $3$ zeroes adjacent to the units digit.\n\nAlso never skip checking factors of $5$ in the $k = 2$ term $\\binom{50}{2} 400^2$, since $400^2$ alone carries only $10^4$ and would alter the $10^4$ digit if $5$ did not divide $\\binom{50}{2}$.',
     relations: [
       { kind: 'requires', target: '4/thm-4.2' },
       { kind: 'motivates', target: '5/l2.8' },
@@ -251,7 +251,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Split Modulo 2 and Modulo 5 via FLT',
         math: ['4^5 \\equiv 0 \\pmod{2}, \\qquad 4^5 \\equiv 4 \\pmod{5} \\;\\text{ (Theorem 5.1(b))}'],
-        note: 'In fact, $a^5 \\equiv a \\pmod{2}$ (same parity) and $a^5 \\equiv a \\pmod{5}$ (Theorem 5.1(b)) hold for every integer $a$, so the fifth power of any integer ends in the same units digit as $a$.',
+        note: 'In fact, $a^5 \\equiv a \\pmod{2}$ holds by parity and $a^5 \\equiv a \\pmod{5}$ holds by Theorem 5.1(b) for every integer $a$, so the fifth power of any integer ends in the same units digit as $a$.',
         isKeyManipulation: true,
         tag: 'crt',
         chips: [{ text: '$a^5 \\equiv a \\pmod{2 \\cdot 5}$', tone: 'gold', tag: 'crt' }],
@@ -267,7 +267,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Since $a^5 \\equiv a \\pmod{2}$ and $a^5 \\equiv a \\pmod{5}$ for every integer $a$, CRT gives $a^5 \\equiv a \\pmod{10}$, so raising an integer to the fifth power always preserves its units digit.',
     pitfall:
-      'Applying Euler’s Theorem directly to claim $4^4 \\equiv 1 \\pmod{10}$: because $\\gcd(4, 10) = 2 > 1$, Euler’s Theorem fails modulo $10$ (in fact $4^4 = 256 \\equiv 6 \\not\\equiv 1 \\pmod{10}$). That invalid step happens to mask itself at exponent $5$ ($6 \\cdot 4 \\equiv 4 \\pmod{10}$), yet gives the wrong last digit on $2004^4$ (predicting $1$ instead of $6$).',
+      'Do not invoke Euler’s Theorem to claim $4^4 \\equiv 1 \\pmod{10}$. Because $\\gcd(4, 10) = 2 > 1$, Euler’s Theorem fails modulo $10$, and in fact $4^4 = 256 \\equiv 6 \\not\\equiv 1 \\pmod{10}$.\n\nThat invalid step happens to hide itself at exponent $5$, since $6 \\cdot 4 \\equiv 4 \\pmod{10}$, yet it predicts the wrong last digit $1$ instead of $6$ for $2004^4$.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
       { kind: 'requires', target: '5/thm-5.1' },
@@ -315,7 +315,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Any factorial sum $\\sum_{k=1}^{N} k!$ evaluated modulo $m$ collapses immediately to the finite prefix $k < m$ (or even smaller if $m$ is composite, e.g., $k \\le 4$ for $m = 10$).',
     pitfall:
-      'Accidentally including $0! = 1$ when the sum begins at $1!$ (shifting $33$ to $34$ and changing the units digit from $3$ to $4$), or confusing the truncation threshold of $k! \\bmod m$: for $m = 10$, $k!$ vanishes starting at $k = 5$ (not $k = 10$), whereas for prime-power moduli like $m = 9$ it starts at $k = 6$ (since $3^2 \\nmid 5!$).',
+      'Do not accidentally include $0! = 1$ when the sum starts at $1!$, which shifts $33$ to $34$ and changes the units digit from $3$ to $4$.\n\nAlso watch the truncation threshold of $k! \\bmod m$: for $m = 10$, $k!$ vanishes starting at $k = 5$ rather than $k = 10$, whereas for $m = 9$ it starts at $k = 6$ because $3^2 \\nmid 5!$.',
     relations: [
       { kind: 'requires', target: '4/thm-4.2' },
       { kind: 'motivates', target: '5/l2.7' },
@@ -367,7 +367,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Since $10 \\mid n!$ for $n \\ge 5$, factorials $\\ge 5!$ contribute zero to the units digit, leaving a pure Euler mod-$4$ exponent reduction on $3^{9966}$.',
     pitfall:
-      'Reducing an exponent modulo $10$ instead of $\\varphi(10) = 4$ (which fails whenever the tens digit is odd, for example $3^{10} \\equiv 3^2 = 9 \\not\\equiv 3^0 \\pmod{10}$), or checking only the last digit of $9966$ to find its remainder modulo $4$ instead of the last two digits $66$ (since $10 \\not\\equiv 0 \\pmod{4}$, $16 \\equiv 0 \\pmod{4}$ while $6 \\equiv 2 \\pmod{4}$).',
+      'Do not reduce an exponent modulo $10$ instead of $\\varphi(10) = 4$. That fails whenever the tens digit is odd, as in $3^{10} \\equiv 3^2 = 9 \\not\\equiv 3^0 \\pmod{10}$.\n\nLikewise, use the last two digits $66$ of $9966$ to find its remainder modulo $4$, not just the units digit $6$, because $16 \\equiv 0 \\pmod{4}$ whereas $6 \\equiv 2 \\pmod{4}$.',
     relations: [
       { kind: 'requires', target: '5/thm-5.10' },
     ],
@@ -416,7 +416,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Writing $a = b + kp$ and expanding $(b + kp)^p$ upgrades any prime congruence $a \\equiv b \\pmod{p}$ automatically to $a^p \\equiv b^p \\pmod{p^2}$ (a key prototype for Lifting the Exponent in Chapter 8).',
     pitfall:
-      'Assuming the same automatic lift holds for composite moduli $m$ or lifts all the way to $\\pmod{p^3}$: for composite $m = 8$, $3^8 \\equiv 1^8 \\pmod{8}$ fails to lift modulo $64$ ($3^8 = 6561 \\equiv 33 \\not\\equiv 1 \\pmod{64}$) because $a^m \\equiv b^m \\pmod{m}$ no longer forces $a \\equiv b \\pmod{m}$; and even for prime $p = 3$, $4^3 \\equiv 1^3 \\pmod{3}$ lifts to $64 \\equiv 1 \\pmod{9}$ yet fails modulo $27$.',
+      'Do not assume this lift holds for composite moduli $m$. For $m = 8$, $3^8 \\equiv 1^8 \\pmod{8}$ fails to lift modulo $64$, since $3^8 = 6561 \\equiv 33 \\not\\equiv 1 \\pmod{64}$ and $a^m \\equiv b^m \\pmod{m}$ no longer forces $a \\equiv b \\pmod{m}$.\n\nEven for prime $p$, the congruence does not automatically reach $\\pmod{p^3}$: at $p = 3$, $4^3 \\equiv 1^3 \\pmod{3}$ lifts to $64 \\equiv 1 \\pmod{9}$ yet fails modulo $27$.',
     relations: [
       { kind: 'requires', target: '5/lem-5.11' },
       { kind: 'requires', target: '5/thm-5.1' },
@@ -472,7 +472,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'When $2^K \\equiv -1 \\pmod{p}$ for an odd prime $p$, $d = \\gcd(2K, p - 1)$ cannot divide $K$ (else $2^K \\equiv +1 \\pmod{p}$), forcing the full $2$-power $2^{n+1}$ to divide $p - 1$.',
     pitfall:
-      'Inferring $2^{n+1} \\mid (p - 1)$ solely from $2^{2^{n+1}} \\equiv 1 \\pmod{p}$ without ruling out smaller divisors $2^m$ ($m \\le n$): congruence to $1$ at exponent $2^{n+1}$ does not fix the order (for example, $2^4 \\equiv 1 \\pmod{3}$ even though $4 \\nmid 2$). Both $2^{2^n} \\equiv -1 \\pmod{p}$ and $p \\ge 3$ (so $-1 \\not\\equiv 1 \\pmod{p}$) are essential to force $d = 2^{n+1}$.',
+      'Do not infer $2^{n+1} \\mid (p - 1)$ from $2^{2^{n+1}} \\equiv 1 \\pmod{p}$ alone without ruling out smaller divisors $2^m$ for $m \\le n$. Hitting $1$ at exponent $2^{n+1}$ does not fix the order, as shown by $2^4 \\equiv 1 \\pmod{3}$ where $4 \\nmid 2$.\n\nBoth $2^{2^n} \\equiv -1 \\pmod{p}$ and $p \\ge 3$, which guarantees $-1 \\not\\equiv 1 \\pmod{p}$, are essential to force $d = 2^{n+1}$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.7' },
       { kind: 'requires', target: '5/thm-5.1' },
@@ -518,7 +518,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever a prime $p$ must fail to divide some $\\binom{n}{k}$ ($1 \\le k \\le n - 1$), test $k = p^r$ where $p^r$ is the largest power of $p$ strictly below $n$: Lucas’s Theorem evaluates $\\binom{n}{p^r} \\equiv n_r \\not\\equiv 0 \\pmod{p}$ immediately.',
     pitfall:
-      'Testing only $k = 1$ or $k = p$ in the necessity direction fails when $n$ is divisible by a higher power of $p$: for $n = 2p^2$, both $\\binom{2p^2}{1} = 2p^2$ and $\\binom{2p^2}{p}$ are divisible by $p$, and only the highest power $k = p^2 < n$ detects $\\binom{2p^2}{p^2} \\equiv 2 \\not\\equiv 0 \\pmod{p}$. Also remember to allow $r = 0$ (testing $k = 1$) when $2 \\le n < p$.',
+      'Testing only $k = 1$ or $k = p$ in the necessity direction fails whenever $n$ is divisible by a higher power of $p$.\n\nFor $n = 2p^2$, both $\\binom{2p^2}{1} = 2p^2$ and $\\binom{2p^2}{p}$ are divisible by $p$, so only the largest power $k = p^2 < n$ detects $\\binom{2p^2}{p^2} \\equiv 2 \\not\\equiv 0 \\pmod{p}$. Also allow $r = 0$, testing $k = 1$, when $2 \\le n < p$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.1' },
       { kind: 'requires', target: '5/lem-5.11' },
@@ -538,7 +538,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Define the sequence $(a_n)_{n \\ge 1}$ recursively by $a_1 = 2$ and $a_{n+1} = 2^{a_n}$ for $n \\ge 1$. Prove that for every positive integer $m$, the sequence $(a_n \\bmod m)_{n \\ge 1}$ is eventually constant.',
     keyIdea:
-      'Because the modulus drops from $m$ to $\\varphi(m) < m$ every time Euler’s Theorem reduces a power tower, strong induction on $m$ is the natural framework. The only obstacle is $\\gcd(2, m) > 1$, which we bypass by splitting $m = 2^e u$ ($u$ odd) via CRT: the $2$-part becomes $0$ once $a_n \\ge e$, and the odd part drops to $\\varphi(u) < m$.',
+      'Because the modulus drops from $m$ to $\\varphi(m) < m$ each time Euler’s Theorem reduces a power tower, strong induction on $m$ is the natural framework.\n\nThe only obstacle is $\\gcd(2, m) > 1$. Splitting $m = 2^e u$ with $u$ odd via CRT clears it: the $2$-part vanishes once $a_n \\ge e$, while the odd part drops to $\\varphi(u) < m$.',
     steps: [
       {
         label: '1. Base Case and Strict Descent φ(u) < m',
@@ -566,7 +566,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Splitting $m = 2^e u$ ($u$ odd) separates the non-coprime factor $2^e$ (which divides $a_n$ once $a_{n-1} \\ge e$) from the odd factor $u$, where $\\varphi(u) < m$ allows strong induction via Euler’s Theorem to stabilize the tower modulo any $m$.',
     pitfall:
-      'Inducting directly from $m$ to $\\varphi(m)$ without handling non-coprime even moduli: when $2 \\mid m$, Euler’s Theorem $2^{\\varphi(m)} \\equiv 1 \\pmod{m}$ fails, so you must either split $m = 2^e u$ via CRT and enforce $a_{n-1} \\ge e$, or apply Lemma 5.15 with $a_{n-1} \\ge \\varphi(m)$. Also track the one-step index shift $N = \\max(N_1, N_2) + 1$ since $a_n$ depends on $a_{n-1}$.',
+      'Do not induct directly from $m$ to $\\varphi(m)$ without handling even moduli. When $2 \\mid m$, Euler’s Theorem $2^{\\varphi(m)} \\equiv 1 \\pmod{m}$ fails, so either split $m = 2^e u$ via CRT and enforce $a_{n-1} \\ge e$, or apply Lemma 5.15 with $a_{n-1} \\ge \\varphi(m)$.\n\nAlso track the one-step index shift $N = \\max(N_1, N_2) + 1$, because $a_n$ depends on $a_{n-1}$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.2' },
       { kind: 'requires', target: '4/thm-4.7' },
@@ -611,7 +611,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
           'p \\mid n \\implies (p - 1) \\mid \\varphi(n): \\quad p \\mid y \\implies y^{md} \\equiv 0 \\equiv y; \\quad p \\nmid y \\implies y^{md} = y(y^{\\varphi(n)})^k \\equiv y \\pmod{p}',
           'n \\text{ square-free} \\xrightarrow{\\text{CRT}} y^{md} \\equiv y \\pmod{n} \\quad (\\forall\\, y \\in \\mathbb{Z})',
         ],
-        note: 'By Theorem 5.8 and Theorem 5.1(a), $y^{md} \\equiv y \\pmod{p}$ holds for every integer $y$ and every prime $p \\mid n$. Because $n$ is square-free, CRT (Theorem 4.7) merges these congruences to $y^{md} \\equiv y \\pmod{n}$ for all $y \\in \\mathbb{Z}$, yielding both existence ($(a^d)^m \\equiv a$) and uniqueness ($x \\equiv x^{md} = (x^m)^d \\equiv a^d$) for every $a \\in \\mathbb{Z}$.',
+        note: 'By Theorem 5.8 and Theorem 5.1(a), $y^{md} \\equiv y \\pmod{p}$ holds for every integer $y$ and every prime $p \\mid n$. Because $n$ is square-free, CRT (Theorem 4.7) merges these into $y^{md} \\equiv y \\pmod{n}$ for all $y \\in \\mathbb{Z}$.\n\nFor every $a \\in \\mathbb{Z}$, this gives both existence via $(a^d)^m \\equiv a \\pmod{n}$ and uniqueness via $x \\equiv x^{md} = (x^m)^d \\equiv a^d \\pmod{n}$.',
         isKeyManipulation: true,
         tag: 'partb',
         chips: [{ text: '$y^{md} \\equiv y \\pmod{n}$ for all $y$', tone: 'green', tag: 'partb' }],
@@ -620,7 +620,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'This is the algebraic core of RSA: solving $md \\equiv 1 \\pmod{\\varphi(n)}$ makes $x \\mapsto x^m \\bmod n$ and $y \\mapsto y^d \\bmod n$ mutual inverses on $(\\mathbb{Z}/n\\mathbb{Z})^\\times$, and for square-free $n$ the identity $y^{md} \\equiv y \\pmod{n}$ extends to all of $\\mathbb{Z}/n\\mathbb{Z}$.',
     pitfall:
-      'Assuming part (b) remains valid when $n$ is not square-free: for $n = 4$ and $m = 3$ (where $\\gcd(3, \\varphi(4)) = \\gcd(3, 2) = 1$), $x^3 \\equiv 0 \\pmod{4}$ has two solutions $x \\equiv 0, 2 \\pmod{4}$ and $x^3 \\equiv 2 \\pmod{4}$ has none, because nilpotent non-units fail $y^{md} \\equiv y \\pmod{p^2}$. In part (a), remember to prove $\\gcd(x, n) = 1$ from $x^m \\equiv a \\pmod{n}$ before invoking Euler’s Theorem on $x$.',
+      'Do not assume part (b) holds when $n$ is not square-free. At $n = 4$ and $m = 3$, $\\gcd(3, \\varphi(4)) = 1$, yet $x^3 \\equiv 0 \\pmod{4}$ has two solutions $0, 2$ and $x^3 \\equiv 2 \\pmod{4}$ has none, because nilpotent non-units fail $y^{md} \\equiv y \\pmod{p^2}$.\n\nIn part (a), remember to deduce $\\gcd(x, n) = 1$ from $x^m \\equiv a \\pmod{n}$ before invoking Euler’s Theorem on $x$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.7' },
       { kind: 'requires', target: '4/thm-4.7' },
@@ -642,7 +642,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Determine all positive integers relatively prime to every term of the infinite sequence $a_n = 2^n + 3^n + 6^n - 1$ ($n \\ge 1$).',
     keyIdea:
-      'Computing the first two terms ($a_1 = 10$, $a_2 = 48$) suggests that every prime divides some term, leaving $1$ as the only answer. Spotting the unit-fraction identity $\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = 1$ points directly to $n = p - 2$ for primes $p \\ge 5$, since multiplying by $6$ turns $2^{p-2}, 3^{p-2}, 6^{p-2}$ into $(p - 1)$-th powers.',
+      'Computing the first two terms $a_1 = 10$ and $a_2 = 48$ suggests that every prime divides some term, leaving $1$ as the only answer.\n\nSpotting $\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = 1$ points directly to $n = p - 2$ for primes $p \\ge 5$, since multiplying by $6$ turns $2^{p-2}, 3^{p-2},$ and $6^{p-2}$ into $(p - 1)$-th powers.',
     steps: [
       {
         label: '1. Catch Small Primes p ∈ {2, 3, 5} on a₁ and a₂',
@@ -673,7 +673,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'The identity $\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = 1$ is the key structural observation: multiplying $a_{p-2}$ by $6$ yields $3 \\cdot 2^{p-1} + 2 \\cdot 3^{p-1} + 6^{p-1} - 6 \\equiv 0 \\pmod{p}$ for every prime $p \\ge 5$.',
     pitfall:
-      'Applying the $n = p - 2$ argument to $p = 2$ or $p = 3$: at $p = 2$, the index $p - 2 = 0$ lies outside $n \\ge 1$, and at $p = 3$, $\\gcd(6, 3) = 3 > 1$ blocks cancelling $6$ (indeed $3 \\nmid a_1 = 10$). Handling $p = 2$ and $p = 3$ separately via $a_1 = 10$ and $a_2 = 48$ is essential, as is explicitly confirming that $k = 1$ works.',
+      'Do not apply the $n = p - 2$ argument to $p = 2$ or $p = 3$. At $p = 2$, the index $p - 2 = 0$ lies outside $n \\ge 1$; at $p = 3$, $\\gcd(6, 3) = 3 > 1$ blocks cancelling $6$, and indeed $3 \\nmid a_1 = 10$.\n\nHandling $p = 2$ and $p = 3$ separately via $a_1 = 10$ and $a_2 = 48$ is essential, as is explicitly confirming that $k = 1$ works.',
     relations: [
       { kind: 'requires', target: '2/lem-2.6' },
       { kind: 'requires', target: '5/thm-5.1' },
@@ -727,7 +727,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
           '\\frac{1}{p}\\binom{p}{k} = \\frac{1}{k}\\binom{p - 1}{k - 1} \\equiv \\frac{(-1)^{k-1}}{k} \\pmod{p}',
           '[X^p]\\bigl(f(X)^2\\bigr) \\equiv \\sum_{k=1}^{p-1} \\frac{1}{k^2} \\equiv \\sum_{k=1}^{p-1} k^2 = \\frac{(p - 1)p(2p - 1)}{6} \\equiv 0 \\pmod{p}',
         ],
-        note: 'By Lemma 5.11(2) and (5), the inversion bijection $k \\mapsto k^{-1}$ on $(\\mathbb{Z}/p\\mathbb{Z})^\\times$, and $\\gcd(6, p) = 1$ ($p \\ge 5$), we get $[X^p](f(X)^2) \\equiv 0 \\pmod{p}$; multiplying by $\\binom{a}{2}p^2$ makes the entire third term divisible by $p^3$, yielding $\\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p^3}$.',
+        note: 'Since $p \\ge 5$ gives $\\gcd(6, p) = 1$, combining Lemma 5.11(2) and (5) with the inversion bijection $k \\mapsto k^{-1}$ on $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ yields $[X^p](f(X)^2) \\equiv 0 \\pmod{p}$.\n\nMultiplying by $\\binom{a}{2}p^2$ makes the entire third term divisible by $p^3$, yielding $\\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p^3}$.',
         tag: 'kill',
         chips: [{ text: '$\\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p^3}$', tone: 'green', tag: 'kill' }],
       },
@@ -735,7 +735,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Lifting $(1 + X)^{ap} = ((1 + X^p) + p\\,f(X))^a$ modulo $p^3$ eliminates the linear $p\\,f(X)$ term by degree ($p \\nmid \\deg$) and the quadratic $p^2 f(X)^2$ term via $\\sum_{k=1}^{p-1} k^{-2} \\equiv 0 \\pmod{p}$ for $p \\ge 5$.',
     pitfall:
-      'Extending Ljunggren’s congruence to $p = 2$ or $p = 3$: the condition $p \\ge 5$ is forced by $\\gcd(6, p) = 1$ in $\\sum_{k=1}^{p-1} k^2 = \\frac{(p - 1)p(2p - 1)}{6} \\equiv 0 \\pmod{p}$. Indeed, for $p = 3$ we get $\\binom{6}{3} = 20 \\not\\equiv 2 = \\binom{2}{1} \\pmod{27}$, and for $p = 2$ we get $\\binom{4}{2} = 6 \\not\\equiv 2 \\pmod{8}$.',
+      'Do not extend Ljunggren’s congruence to $p = 2$ or $p = 3$: the condition $p \\ge 5$ is forced by $\\gcd(6, p) = 1$ in $\\sum_{k=1}^{p-1} k^2 = \\frac{(p - 1)p(2p - 1)}{6} \\equiv 0 \\pmod{p}$.\n\nIndeed, at $p = 3$ we get $\\binom{6}{3} = 20 \\not\\equiv 2 = \\binom{2}{1} \\pmod{27}$, and at $p = 2$ we get $\\binom{4}{2} = 6 \\not\\equiv 2 \\pmod{8}$.',
     relations: [
       { kind: 'requires', target: '5/lem-5.11' },
       { kind: 'generalizes', target: '5/thm-5.12' },
@@ -754,7 +754,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Prove that for every odd prime $p$, $\\sum_{k=1}^{p-1} k^{p-1} \\equiv p + (p - 1)! \\pmod{p^2}$.',
     keyIdea:
-      'Modulo $p$, the congruence reduces to $(p - 1) \\equiv 0 + (-1) \\pmod{p}$, which already holds by Fermat and Wilson. To capture the next digit modulo $p^2$, introduce the Fermat quotients $k^{p-1} = 1 + p\\,q_p(k)$ and Wilson quotient $(p - 1)! = -1 + p\\,w_p$, then connect their sum and product by evaluating $((p - 1)!)^{p-1} \\bmod p^2$ in two ways.',
+      'Modulo $p$, the congruence reduces to $(p - 1) \\equiv 0 + (-1) \\pmod{p}$, which already holds by Fermat and Wilson.\n\nTo capture the next digit modulo $p^2$, introduce the Fermat quotients $k^{p-1} = 1 + p\\,q_p(k)$ and Wilson quotient $(p - 1)! = -1 + p\\,w_p$, then connect their sum and product by evaluating $((p - 1)!)^{p-1} \\bmod p^2$ in two ways.',
     steps: [
       {
         label: '1. Express Power Sum via Fermat Quotients qₚ(k)',
@@ -795,7 +795,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever a mod-$p^2$ identity mixes $\\sum_{k=1}^{p-1} k^{p-1}$ with $(p - 1)!$, write $k^{p-1} = 1 + p\\,q_p(k)$ and $(p - 1)! = -1 + p\\,w_p$, then equate two expansions of $((p - 1)!)^{p-1} \\bmod p^2$.',
     pitfall:
-      'Dropping the hypothesis that $p$ is odd: at $p = 2$, the exponent $p - 1 = 1$ is odd so $(-1)^{p-1} = -1 \\neq +1$, and indeed $1^1 = 1 \\not\\equiv 3 = 2 + 1! \\pmod{4}$. Also watch the double negative in $(p - 1)(-1)^{p-2} p\\,w_p = -(p - 1)p\\,w_p \\equiv +p\\,w_p \\pmod{p^2}$: missing the sign flip turns $p + (p - 1)!$ into $p - 2 - (p - 1)!$.',
+      'Do not drop the hypothesis that $p$ is odd: at $p = 2$, the exponent $p - 1 = 1$ is odd so $(-1)^{p-1} = -1 \\neq +1$, and indeed $1^1 = 1 \\not\\equiv 3 = 2 + 1! \\pmod{4}$.\n\nAlso watch the double negative in $(p - 1)(-1)^{p-2} p\\,w_p = -(p - 1)p\\,w_p \\equiv +p\\,w_p \\pmod{p^2}$: missing that sign flip turns $p + (p - 1)!$ into $p - 2 - (p - 1)!$.',
     relations: [
       { kind: 'requires', target: '5/thm-5.1' },
       { kind: 'requires', target: '5/thm-5.4' },

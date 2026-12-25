@@ -438,7 +438,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Before computing $a^r \\bmod p$ from $r = E \\bmod (p - 1)$, check small divisors of $p - 1$: noticing $3^3 \\equiv 1 \\pmod{13}$ reduces $3^{1000}$ modulo $3$ in one division.',
     pitfall:
-      'Reducing the exponent $1000$ modulo the modulus $13$ instead of $p - 1 = 12$ (which gives $1000 \\equiv 12 \\pmod{13}$ and predicts $2^{12} + 3^{12} \\equiv 2 \\pmod{13}$ instead of $6$), or rewriting $2^{1000} + 3^{1000}$ as $(2 + 3)^{1000}$: Freshman’s Dream $(a + b)^E \\equiv a^E + b^E \\pmod{p}$ holds when $E$ is a power of $p$, not for an arbitrary exponent.',
+      'Do not reduce the exponent $1000$ modulo $13$ instead of $p - 1 = 12$. That gives $1000 \\equiv 12 \\pmod{13}$ and predicts $2^{12} + 3^{12} \\equiv 2 \\pmod{13}$ instead of $6$.\n\nLikewise, do not rewrite $2^{1000} + 3^{1000}$ as $(2 + 3)^{1000}$: Freshman’s Dream $(a + b)^E \\equiv a^E + b^E \\pmod{p}$ holds when $E$ is a power of $p$, not for an arbitrary exponent.',
     relations: [
       { kind: 'requires', target: '5/thm-5.1' },
       { kind: 'motivates', target: '5/l2.1' },
@@ -591,7 +591,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'Because $10 = 2 \\cdot 5$ is square-free, finding the last decimal digit of any binomial coefficient reduces cleanly to two independent base-$p$ Lucas calculations (mod $2$ and mod $5$) merged by CRT.',
     pitfall:
-      'Applying Lucas’s Theorem directly in base $10$: because $10$ is composite, comparing decimal digits of $2024$ and $1387$ yields $\\binom{2}{1}\\binom{0}{3}\\binom{2}{8}\\binom{4}{7} = 0$, predicting units digit $0$ instead of the true digit $8$. Always decompose square-free composite moduli into prime factors first, and align base-$p$ digits from the units place.',
+      'Do not apply Lucas’s Theorem directly in base $10$. Because $10$ is composite, comparing decimal digits of $2024$ and $1387$ gives $\\binom{2}{1}\\binom{0}{3}\\binom{2}{8}\\binom{4}{7} = 0$, predicting units digit $0$ instead of $8$.\n\nAlways decompose square-free composite moduli into prime factors first, and align base-$p$ digits from the units place.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
       { kind: 'requires', target: '5/thm-5.13' },
@@ -642,7 +642,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'For a candidate family $kp$, writing $kp - 1 = k(p - 1) + (k - 1)$ reduces Korselt’s condition $(p - 1) \\mid (kp - 1)$ directly to $(p - 1) \\mid (k - 1)$.',
     pitfall:
-      'Checking only $(p - 1) \\mid (n - 1)$ without testing square-freeness: in the family $3p$, the case $p = 3$ gives $n = 9$, which satisfies $(3 - 1) \\mid 8$ yet is not Carmichael because $3^2 \\mid 9$ ($2^8 \\equiv 4 \\not\\equiv 1 \\pmod{9}$). Likewise, verify that every factor in the product is genuinely prime before running Korselt’s checks.',
+      'Do not check $(p - 1) \\mid (n - 1)$ without also testing square-freeness. In the family $3p$, $p = 3$ gives $n = 9$, which satisfies $(3 - 1) \\mid 8$ yet fails because $3^2 \\mid 9$, as $2^8 \\equiv 4 \\not\\equiv 1 \\pmod{9}$.\n\nLikewise, verify that every factor in the product is genuinely prime before running Korselt’s checks.',
     relations: [
       { kind: 'requires', target: '5/def-5.2' },
       { kind: 'requires', target: '5/thm-5.3' },

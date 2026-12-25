@@ -16,7 +16,7 @@ export const CH05_BRIDGES: ProofItemData[] = [
     keyIdea:
       'Check two things before reducing an exponent: first whether $\\gcd(a, n) = 1$, and second whether $n$ is prime or composite. Coprime bases reduce modulo $p - 1$, $\\varphi(n)$, or $\\lambda(n)$; non-coprime bases require splitting $n$ into prime powers via CRT or shifting the exponent past the initial pre-period.',
     whyItWorks:
-      'When $\\gcd(a, n) = 1$, multiplication by $a$ is invertible modulo $n$, so the sequence $1, a, a^2, \\dots \\pmod{n}$ is purely periodic and returns to $1$ after a divisor of $\\varphi(n)$ steps. When $\\gcd(a, n) > 1$, no positive power of $a$ can equal $1 \\pmod{n}$; instead, the sequence passes through a short pre-period before entering a cycle.',
+      'When $\\gcd(a, n) = 1$, multiplication by $a$ is invertible modulo $n$, so the sequence $1, a, a^2, \\dots \\pmod{n}$ is purely periodic and returns to $1$ after a divisor of $\\varphi(n)$ steps.\n\nWhen $\\gcd(a, n) > 1$, no positive power of $a$ can equal $1 \\pmod{n}$. Instead, the sequence passes through a short pre-period before entering a cycle.',
     steps: [
       {
         label: '1. Prime modulus p: Fermat’s Little Theorem',
@@ -42,7 +42,7 @@ export const CH05_BRIDGES: ProofItemData[] = [
         math: [
           '2^{100} \\bmod 100:\\quad 2^{100} \\equiv 0 \\pmod{4},\\quad 2^{20} \\equiv 1 \\pmod{25} \\implies 2^{100} \\equiv 1 \\pmod{25} \\implies 2^{100} \\equiv 76 \\pmod{100}',
         ],
-        note: 'Euler’s theorem does not give $2^{40} \\equiv 1 \\pmod{100}$ because $2^{40}$ is even. Splitting $100 = 4 \\cdot 25$ separates the shared prime: modulo $4$ the power is $0$, modulo $25$ we have $\\gcd(2, 25) = 1$ so Euler applies, and CRT recombines $(0, 1)$ to $76 \\pmod{100}$ (alternatively, Lemma 5.15 shifts the exponent to $2^{40 + (100 \\bmod 40)} = 2^{60} \\equiv 76 \\pmod{100}$).',
+        note: 'Euler’s theorem does not give $2^{40} \\equiv 1 \\pmod{100}$ because $2^{40}$ is even. Splitting $100 = 4 \\cdot 25$ separates the shared prime: modulo $4$ the power is $0$, modulo $25$ we have $\\gcd(2, 25) = 1$ so Euler applies, and CRT recombines $(0, 1)$ to $76 \\pmod{100}$.\n\nAlternatively, Lemma 5.15 shifts the exponent directly to $2^{40 + (100 \\bmod 40)} = 2^{60} \\equiv 76 \\pmod{100}$.',
         isKeyManipulation: true,
         tag: 'b50-trap',
         chips: [{ text: 'When $\\gcd(a, n) > 1$, split $n$ into prime powers', tone: 'violet', tag: 'b50-trap' }],
@@ -121,7 +121,7 @@ export const CH05_BRIDGES: ProofItemData[] = [
         math: [
           'n = ab \\; (1 < a < b < n) \\implies ab \\mid (n - 1)!; \\qquad n = p^2 \\; (p \\ge 3) \\implies p \\cdot (2p) \\mid (n - 1)!',
         ],
-        note: 'Take $a$ to be the smallest prime factor of composite $n$ and set $b = n/a$. If $a < b$, then $a$ and $b$ appear as distinct factors in $(n - 1)!$, so $n = ab \\mid (n - 1)!$. Otherwise $n = a^2$ with $a$ prime: for $a \\ge 3$, $a < 2a < a^2$ places both $a$ and $2a$ inside $(n - 1)!$, leaving $n = 4$ as the sole exception because $2a = 4$ is not less than $4$.',
+        note: 'Take $a$ to be the smallest prime factor of composite $n$ and set $b = n/a$. If $a < b$, then $a$ and $b$ appear as distinct factors in $(n - 1)!$, so $n = ab \\mid (n - 1)!$.\n\nOtherwise $n = a^2$ with $a$ prime. For $a \\ge 3$, we have $a < 2a < a^2$, placing both $a$ and $2a$ inside $(n - 1)!$. That leaves $n = 4$ as the sole exception, since $2a = 4$ is not less than $4$.',
         tag: 'b51-comp',
         chips: [{ text: 'Composite $n > 4 \\implies (n - 1)! \\equiv 0$', tone: 'green', tag: 'b51-comp' }],
       },
