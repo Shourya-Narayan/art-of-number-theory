@@ -55,6 +55,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'After reducing exponents modulo $p - 1$, switching to signed least residues ($\\pm 1, \\pm 2, \\pm 4$) during repeated squaring keeps every intermediate value small.',
+    pitfall:
+      'Reducing the exponents $89$ and $86$ modulo $17$ rather than $p - 1 = 16$ (which maps them to $4$ and $1$ and gives $3^4 \\cdot 7 \\equiv 6 \\pmod{17}$ instead of $7$), or dropping a minus sign when taking odd powers of signed residues such as $(-2)^3 = -8$.',
     relations: [
       { kind: 'requires', target: '5/thm-5.1' },
     ],
@@ -107,6 +109,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Knowing both $n = pq$ ($p \\ne q$) and $\\varphi(n) = (p - 1)(q - 1)$ recovers $p + q = n - \\varphi(n) + 1$, which determines $p$ and $q$ as the roots of $X^2 - (p + q)X + n = 0$ (always ruling out $p = q$ first).',
+    pitfall:
+      'Omitting the $+1$ when recovering $p + q = n - \\varphi(n) + 1$ from $(p - 1)(q - 1) = pq - (p + q) + 1$ (using $699$ instead of $700$ gives non-square discriminant $47885$), or writing $\\varphi(pq) = (p - 1)(q - 1)$ without first ruling out the equal-prime case $p = q$, where $\\varphi(p^2) = p^2 - p$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.4' },
       { kind: 'requires', target: '5/thm-5.8' },
@@ -159,6 +163,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For a base of the form $1 + c \\cdot 10^m$, expanding $(1 + c \\cdot 10^m)^N$ by the Binomial Theorem isolates the trailing digits in the first few terms, especially when binomial coefficients contribute extra factors of $2$ or $5$.',
+    pitfall:
+      'Confusing the $4$ trailing zeroes of $50 \\cdot 400 = 20000$ with the answer (B): adding the constant term $1$ gives $\\dots 20001$, which has only $3$ zeroes adjacent to the units digit. Equally, never ignore the $k = 2$ term $\\binom{50}{2} 400^2$ without checking its factors of $5$, since $400^2$ alone carries only $10^4$ and would disturb the $10^4$ place if $\\binom{50}{2}$ were not divisible by $5$.',
     relations: [
       { kind: 'requires', target: '4/thm-4.2' },
       { kind: 'motivates', target: '5/l2.8' },
@@ -211,6 +217,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Powers of an $m$-th root of unity depend only on the exponent modulo $m$; here $2^k \\bmod 3$ alternates, and pairing the two resulting factor types turns $(-2\\omega)(-2\\omega^2)$ into the real constant $4$.',
+    pitfall:
+      'Miscounting the factors from $k = 0$ through $k = 9$ as $9$ rather than $10$, or forgetting that $1 - \\omega + \\omega^2$ equals $-2\\omega$ (not $+2\\omega$ or $0$): an odd-count or sign slip leaves an unwanted $\\omega$ or $-1$ factor in the final product.',
     relations: [
       { kind: 'requires', target: '4/thm-4.2' },
       { kind: 'requires', target: '5/thm-5.1' },
@@ -258,6 +266,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Since $a^5 \\equiv a \\pmod{2}$ and $a^5 \\equiv a \\pmod{5}$ for every integer $a$, CRT gives $a^5 \\equiv a \\pmod{10}$, so raising an integer to the fifth power always preserves its units digit.',
+    pitfall:
+      'Applying Euler’s Theorem directly to claim $4^4 \\equiv 1 \\pmod{10}$: because $\\gcd(4, 10) = 2 > 1$, Euler’s Theorem fails modulo $10$ (in fact $4^4 = 256 \\equiv 6 \\not\\equiv 1 \\pmod{10}$). That invalid step happens to mask itself at exponent $5$ ($6 \\cdot 4 \\equiv 4 \\pmod{10}$), yet gives the wrong last digit on $2004^4$ (predicting $1$ instead of $6$).',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
       { kind: 'requires', target: '5/thm-5.1' },
@@ -304,6 +314,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Any factorial sum $\\sum_{k=1}^{N} k!$ evaluated modulo $m$ collapses immediately to the finite prefix $k < m$ (or even smaller if $m$ is composite, e.g., $k \\le 4$ for $m = 10$).',
+    pitfall:
+      'Accidentally including $0! = 1$ when the sum begins at $1!$ (shifting $33$ to $34$ and changing the units digit from $3$ to $4$), or confusing the truncation threshold of $k! \\bmod m$: for $m = 10$, $k!$ vanishes starting at $k = 5$ (not $k = 10$), whereas for prime-power moduli like $m = 9$ it starts at $k = 6$ (since $3^2 \\nmid 5!$).',
     relations: [
       { kind: 'requires', target: '4/thm-4.2' },
       { kind: 'motivates', target: '5/l2.7' },
@@ -354,6 +366,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Since $10 \\mid n!$ for $n \\ge 5$, factorials $\\ge 5!$ contribute zero to the units digit, leaving a pure Euler mod-$4$ exponent reduction on $3^{9966}$.',
+    pitfall:
+      'Reducing an exponent modulo $10$ instead of $\\varphi(10) = 4$ (which fails whenever the tens digit is odd, for example $3^{10} \\equiv 3^2 = 9 \\not\\equiv 3^0 \\pmod{10}$), or checking only the last digit of $9966$ to find its remainder modulo $4$ instead of the last two digits $66$ (since $10 \\not\\equiv 0 \\pmod{4}$, $16 \\equiv 0 \\pmod{4}$ while $6 \\equiv 2 \\pmod{4}$).',
     relations: [
       { kind: 'requires', target: '5/thm-5.10' },
     ],
@@ -401,6 +415,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Writing $a = b + kp$ and expanding $(b + kp)^p$ upgrades any prime congruence $a \\equiv b \\pmod{p}$ automatically to $a^p \\equiv b^p \\pmod{p^2}$ (a key prototype for Lifting the Exponent in Chapter 8).',
+    pitfall:
+      'Assuming the same automatic lift holds for composite moduli $m$ or lifts all the way to $\\pmod{p^3}$: for composite $m = 8$, $3^8 \\equiv 1^8 \\pmod{8}$ fails to lift modulo $64$ ($3^8 = 6561 \\equiv 33 \\not\\equiv 1 \\pmod{64}$) because $a^m \\equiv b^m \\pmod{m}$ no longer forces $a \\equiv b \\pmod{m}$; and even for prime $p = 3$, $4^3 \\equiv 1^3 \\pmod{3}$ lifts to $64 \\equiv 1 \\pmod{9}$ yet fails modulo $27$.',
     relations: [
       { kind: 'requires', target: '5/lem-5.11' },
       { kind: 'requires', target: '5/thm-5.1' },
@@ -455,6 +471,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When $2^K \\equiv -1 \\pmod{p}$ for an odd prime $p$, $d = \\gcd(2K, p - 1)$ cannot divide $K$ (else $2^K \\equiv +1 \\pmod{p}$), forcing the full $2$-power $2^{n+1}$ to divide $p - 1$.',
+    pitfall:
+      'Inferring $2^{n+1} \\mid (p - 1)$ solely from $2^{2^{n+1}} \\equiv 1 \\pmod{p}$ without ruling out smaller divisors $2^m$ ($m \\le n$): congruence to $1$ at exponent $2^{n+1}$ does not fix the order (for example, $2^4 \\equiv 1 \\pmod{3}$ even though $4 \\nmid 2$). Both $2^{2^n} \\equiv -1 \\pmod{p}$ and $p \\ge 3$ (so $-1 \\not\\equiv 1 \\pmod{p}$) are essential to force $d = 2^{n+1}$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.7' },
       { kind: 'requires', target: '5/thm-5.1' },
@@ -484,7 +502,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Necessity (⇒): Trap Non-Prime-Power n Between p^r and p^(r+1)',
         math: ['p^r < n < p^{r+1} \\implies 1 \\le p^r \\le n - 1, \\qquad n = \\sum_{i=0}^{r} n_i p^i \\; (1 \\le n_r \\le p - 1)'],
-        note: 'Because $n \\ge 2$ is not a power of $p$, the inequality $p^r < n$ is strict, so $k = p^r$ is a valid interior index in $\\{1, \\dots, n - 1\\}$.',
+        note: 'Because $n \\ge 2$ is not a power of $p$, choosing the unique integer $r \\ge 0$ with $p^r < n < p^{r+1}$ (including $r = 0$ when $2 \\le n < p$) makes the inequality $p^r < n$ strict, so $k = p^r$ is a valid interior index in $\\{1, \\dots, n - 1\\}$.',
         tag: 'trap',
         chips: [{ text: 'Test $k = p^r \\in [1, n - 1]$', tone: 'gold', tag: 'trap' }],
       },
@@ -499,6 +517,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a prime $p$ must fail to divide some $\\binom{n}{k}$ ($1 \\le k \\le n - 1$), test $k = p^r$ where $p^r$ is the largest power of $p$ strictly below $n$: Lucas’s Theorem evaluates $\\binom{n}{p^r} \\equiv n_r \\not\\equiv 0 \\pmod{p}$ immediately.',
+    pitfall:
+      'Testing only $k = 1$ or $k = p$ in the necessity direction fails when $n$ is divisible by a higher power of $p$: for $n = 2p^2$, both $\\binom{2p^2}{1} = 2p^2$ and $\\binom{2p^2}{p}$ are divisible by $p$, and only the highest power $k = p^2 < n$ detects $\\binom{2p^2}{p^2} \\equiv 2 \\not\\equiv 0 \\pmod{p}$. Also remember to allow $r = 0$ (testing $k = 1$) when $2 \\le n < p$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.1' },
       { kind: 'requires', target: '5/lem-5.11' },
@@ -545,6 +565,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Splitting $m = 2^e u$ ($u$ odd) separates the non-coprime factor $2^e$ (which divides $a_n$ once $a_{n-1} \\ge e$) from the odd factor $u$, where $\\varphi(u) < m$ allows strong induction via Euler’s Theorem to stabilize the tower modulo any $m$.',
+    pitfall:
+      'Inducting directly from $m$ to $\\varphi(m)$ without handling non-coprime even moduli: when $2 \\mid m$, Euler’s Theorem $2^{\\varphi(m)} \\equiv 1 \\pmod{m}$ fails, so you must either split $m = 2^e u$ via CRT and enforce $a_{n-1} \\ge e$, or apply Lemma 5.15 with $a_{n-1} \\ge \\varphi(m)$. Also track the one-step index shift $N = \\max(N_1, N_2) + 1$ since $a_n$ depends on $a_{n-1}$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.2' },
       { kind: 'requires', target: '4/thm-4.7' },
@@ -579,7 +601,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
           'x_1 = a^d \\implies x_1^m = a^{md} = a \\cdot (a^{\\varphi(n)})^k \\equiv a \\pmod{n}',
           'x^m \\equiv a \\implies \\gcd(x, n) = 1 \\implies x \\equiv x(x^{\\varphi(n)})^k = (x^m)^d \\equiv a^d \\pmod{n}',
         ],
-        note: 'Theorem 5.10 proves both existence ($x_1 = a^d$) and uniqueness ($x \\equiv a^d \\pmod{n}$) whenever $\\gcd(a, n) = 1$.',
+        note: 'If any prime divided both $x$ and $n$, it would also divide $x^m \\equiv a \\pmod{n}$, contradicting $\\gcd(a, n) = 1$; thus $\\gcd(x, n) = 1$, and Theorem 5.10 proves both existence ($x_1 = a^d$) and uniqueness ($x \\equiv a^d \\pmod{n}$).',
         tag: 'parta',
         chips: [{ text: 'Unique unit root $x \\equiv a^d$', tone: 'gold', tag: 'parta' }],
       },
@@ -597,6 +619,8 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'This is the algebraic core of RSA: solving $md \\equiv 1 \\pmod{\\varphi(n)}$ makes $x \\mapsto x^m \\bmod n$ and $y \\mapsto y^d \\bmod n$ mutual inverses on $(\\mathbb{Z}/n\\mathbb{Z})^\\times$, and for square-free $n$ the identity $y^{md} \\equiv y \\pmod{n}$ extends to all of $\\mathbb{Z}/n\\mathbb{Z}$.',
+    pitfall:
+      'Assuming part (b) remains valid when $n$ is not square-free: for $n = 4$ and $m = 3$ (where $\\gcd(3, \\varphi(4)) = \\gcd(3, 2) = 1$), $x^3 \\equiv 0 \\pmod{4}$ has two solutions $x \\equiv 0, 2 \\pmod{4}$ and $x^3 \\equiv 2 \\pmod{4}$ has none, because nilpotent non-units fail $y^{md} \\equiv y \\pmod{p^2}$. In part (a), remember to prove $\\gcd(x, n) = 1$ from $x^m \\equiv a \\pmod{n}$ before invoking Euler’s Theorem on $x$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.7' },
       { kind: 'requires', target: '4/thm-4.7' },
@@ -641,13 +665,15 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Cancel 6 and Conclude Unique Answer k = 1',
         math: ['\\gcd(6, p) = 1 \\implies p \\mid a_{p-2} \\quad (\\forall\\, p \\ge 5) \\implies \\text{unique answer is } 1'],
-        note: 'By Euclid’s Lemma (Lemma 2.6), since $\\gcd(6, p) = 1$, $p$ divides $a_{p-2}$. Thus every prime $p$ divides some term $a_n$, so no integer $k > 1$ is coprime to all terms, leaving $1$ as the unique answer.',
+        note: 'By Euclid’s Lemma (Theorem 1.8(d) / Lemma 2.6), since $\\gcd(6, p) = 1$, $p$ divides $a_{p-2}$. Thus every prime $p$ divides some term $a_n$, so no integer $k > 1$ is coprime to all terms, leaving $1$ as the unique answer.',
         tag: 'ans',
         chips: [{ text: 'Unique answer: $1$', tone: 'green', tag: 'ans' }],
       },
     ],
     takeaway:
       'The identity $\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = 1$ is the key structural observation: multiplying $a_{p-2}$ by $6$ yields $3 \\cdot 2^{p-1} + 2 \\cdot 3^{p-1} + 6^{p-1} - 6 \\equiv 0 \\pmod{p}$ for every prime $p \\ge 5$.',
+    pitfall:
+      'Applying the $n = p - 2$ argument to $p = 2$ or $p = 3$: at $p = 2$, the index $p - 2 = 0$ lies outside $n \\ge 1$, and at $p = 3$, $\\gcd(6, 3) = 3 > 1$ blocks cancelling $6$ (indeed $3 \\nmid a_1 = 10$). Handling $p = 2$ and $p = 3$ separately via $a_1 = 10$ and $a_2 = 48$ is essential, as is explicitly confirming that $k = 1$ works.',
     relations: [
       { kind: 'requires', target: '2/lem-2.6' },
       { kind: 'requires', target: '5/thm-5.1' },
@@ -701,13 +727,15 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
           '\\frac{1}{p}\\binom{p}{k} = \\frac{1}{k}\\binom{p - 1}{k - 1} \\equiv \\frac{(-1)^{k-1}}{k} \\pmod{p}',
           '[X^p]\\bigl(f(X)^2\\bigr) \\equiv \\sum_{k=1}^{p-1} \\frac{1}{k^2} \\equiv \\sum_{k=1}^{p-1} k^2 = \\frac{(p - 1)p(2p - 1)}{6} \\equiv 0 \\pmod{p}',
         ],
-        note: 'By Lemma 5.11(2) and $\\gcd(6, p) = 1$ ($p \\ge 5$), $[X^p](f(X)^2) \\equiv 0 \\pmod{p}$; multiplying by $\\binom{a}{2}p^2$ makes the entire third term divisible by $p^3$, yielding $\\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p^3}$.',
+        note: 'By Lemma 5.11(2) and (5), the inversion bijection $k \\mapsto k^{-1}$ on $(\\mathbb{Z}/p\\mathbb{Z})^\\times$, and $\\gcd(6, p) = 1$ ($p \\ge 5$), we get $[X^p](f(X)^2) \\equiv 0 \\pmod{p}$; multiplying by $\\binom{a}{2}p^2$ makes the entire third term divisible by $p^3$, yielding $\\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p^3}$.',
         tag: 'kill',
         chips: [{ text: '$\\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p^3}$', tone: 'green', tag: 'kill' }],
       },
     ],
     takeaway:
       'Lifting $(1 + X)^{ap} = ((1 + X^p) + p\\,f(X))^a$ modulo $p^3$ eliminates the linear $p\\,f(X)$ term by degree ($p \\nmid \\deg$) and the quadratic $p^2 f(X)^2$ term via $\\sum_{k=1}^{p-1} k^{-2} \\equiv 0 \\pmod{p}$ for $p \\ge 5$.',
+    pitfall:
+      'Extending Ljunggren’s congruence to $p = 2$ or $p = 3$: the condition $p \\ge 5$ is forced by $\\gcd(6, p) = 1$ in $\\sum_{k=1}^{p-1} k^2 = \\frac{(p - 1)p(2p - 1)}{6} \\equiv 0 \\pmod{p}$. Indeed, for $p = 3$ we get $\\binom{6}{3} = 20 \\not\\equiv 2 = \\binom{2}{1} \\pmod{27}$, and for $p = 2$ we get $\\binom{4}{2} = 6 \\not\\equiv 2 \\pmod{8}$.',
     relations: [
       { kind: 'requires', target: '5/lem-5.11' },
       { kind: 'generalizes', target: '5/thm-5.12' },
@@ -759,13 +787,15 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
           'p\\sum_{k=1}^{p-1} q_p(k) \\equiv p\\,w_p = (p - 1)! + 1 \\pmod{p^2}',
           '\\sum_{k=1}^{p-1} k^{p-1} \\equiv (p - 1) + (p - 1)! + 1 = p + (p - 1)! \\pmod{p^2}',
         ],
-        note: 'Substituting $p\\sum q_p(k) \\equiv (p - 1)! + 1 \\pmod{p^2}$ into Step 1 completes Lerch’s congruence.',
+        note: 'Equating Steps 2 and 3 and cancelling $1$ gives $p\\sum_{k=1}^{p-1} q_p(k) \\equiv p\\,w_p = (p - 1)! + 1 \\pmod{p^2}$; substituting this back into Step 1 yields $\\sum_{k=1}^{p-1} k^{p-1} \\equiv (p - 1) + (p - 1)! + 1 = p + (p - 1)! \\pmod{p^2}$.',
         tag: 'equate',
         chips: [{ text: '$\\sum k^{p-1} \\equiv p + (p - 1)! \\pmod{p^2}$', tone: 'green', tag: 'equate' }],
       },
     ],
     takeaway:
       'Whenever a mod-$p^2$ identity mixes $\\sum_{k=1}^{p-1} k^{p-1}$ with $(p - 1)!$, write $k^{p-1} = 1 + p\\,q_p(k)$ and $(p - 1)! = -1 + p\\,w_p$, then equate two expansions of $((p - 1)!)^{p-1} \\bmod p^2$.',
+    pitfall:
+      'Dropping the hypothesis that $p$ is odd: at $p = 2$, the exponent $p - 1 = 1$ is odd so $(-1)^{p-1} = -1 \\neq +1$, and indeed $1^1 = 1 \\not\\equiv 3 = 2 + 1! \\pmod{4}$. Also watch the double negative in $(p - 1)(-1)^{p-2} p\\,w_p = -(p - 1)p\\,w_p \\equiv +p\\,w_p \\pmod{p^2}$: missing the sign flip turns $p + (p - 1)!$ into $p - 2 - (p - 1)!$.',
     relations: [
       { kind: 'requires', target: '5/thm-5.1' },
       { kind: 'requires', target: '5/thm-5.4' },

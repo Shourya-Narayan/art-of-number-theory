@@ -2,7 +2,7 @@ import type { ProofItemData } from './types';
 
 /**
  * Chapter 5: Fermat's Little Theorem, Euler's, Wilson's & Binomial Congruences
- * Theory Inventory (16 items): Thm 5.1 through Lem 5.16 (original PDF pp. 172–187)
+ * Theory Inventory (20 items): Thm 5.1 through Thm 5.20 (original PDF pp. 172–187 + curriculum pillars)
  */
 export const CH05_THEORY_ITEMS: ProofItemData[] = [
   {
@@ -32,7 +32,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Prove S Permutes {1, 2, …, p − 1} (mod p)',
         math: ['ja \\equiv ka \\pmod{p} \\implies p \\mid (k - j)a \\implies p \\mid (k - j) \\implies j = k'],
-        note: 'The $p - 1$ elements of $S$ are pairwise incongruent and nonzero modulo $p$, so their least positive residues $\\{x \\bmod p : x \\in S\\}$ equal $\\{1, 2, \\dots, p - 1\\}$ in some permuted order (Lemma 4.9(2)).',
+        note: 'Since $p \\nmid a$, Lemma 2.6 converts $p \\mid (k - j)a$ to $p \\mid (k - j)$, and $|k - j| < p$ forces $j = k$. Thus the $p - 1$ elements of $S$ are pairwise incongruent and nonzero modulo $p$, so their least positive residues $\\{x \\bmod p : x \\in S\\}$ equal $\\{1, 2, \\dots, p - 1\\}$ in some permuted order (Lemma 4.9(2)).',
         isKeyManipulation: true,
         tag: 'perm',
         chips: [{ text: '$aR \\equiv R \\pmod{p}$', tone: 'gold', tag: 'perm' }],
@@ -68,7 +68,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
               'k!\\binom{p}{k} = p(p - 1)\\cdots(p - k + 1) \\implies p \\mid \\binom{p}{k} \\quad (1 \\le k \\le p - 1)',
               '(x + y)^p = x^p + \\sum_{k=1}^{p-1} \\binom{p}{k} x^{p-k} y^k + y^p \\equiv x^p + y^p \\pmod{p}',
             ],
-            note: 'Because $p$ is prime and $1 \\le k \\le p - 1$, $p$ divides the numerator of $\\binom{p}{k}$ while $\\gcd(k!, p) = 1$ prevents cancellation, so every interior binomial term vanishes modulo $p$.',
+            note: 'Because $p$ is prime and $1 \\le k \\le p - 1$, $p$ divides the numerator of $\\binom{p}{k}$ while $\\gcd(k!, p) = 1$, so Theorem 1.8(d) (Euclid’s Lemma) forces $p \\mid \\binom{p}{k}$ and every interior binomial term vanishes modulo $p$.',
             isKeyManipulation: true,
             tag: 'fd',
             chips: [{ text: '$(x + y)^p \\equiv x^p + y^p$', tone: 'blue', tag: 'fd' }],
@@ -96,7 +96,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '2. Minimal Rotation Period Forces Orbit Size p',
             math: ['d = \\min\\{t \\ge 1 : \\text{shift}_t(w) = w\\} \\implies d \\mid p \\implies d \\in \\{1, p\\}'],
-            note: 'By the Division Algorithm (Theorem 1.3), $p = qd + r$ ($0 \\le r < d$) gives $\\text{shift}_r(w) = w$, forcing $r = 0$. Since $w$ is non-monochromatic, $d \\ne 1$, so $d = p$.',
+            note: 'By the Division Algorithm (Theorem 1.3), write $p = qd + r$ ($0 \\le r < d$). Since shifting by $p$ or $q$ times by $d$ leaves $w$ unchanged, we get $\\text{shift}_r(w) = \\text{shift}_p(w) = w$, contradicting minimality of $d$ unless $r = 0$. Because $w$ is non-monochromatic, $d \\ne 1$, so $d = p$.',
             isKeyManipulation: true,
             tag: 'neck2',
             chips: [{ text: 'Every orbit has size $p$', tone: 'gold', tag: 'neck2' }],
@@ -114,7 +114,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'When a prime $p$ does not divide $a$, reduce exponents modulo $p - 1$ rather than modulo $p$; for example, $5^{2026} = (5^{12})^{168} \\cdot 5^{10} \\equiv 5^{10} \\equiv 12 \\pmod{13}$.',
     pitfall:
-      'Reducing exponents modulo $p$ instead of $p - 1$: modulo $11$, $2^{11} \\equiv 2^{11 \\bmod 10} = 2^1 \\equiv 2 \\pmod{11}$, not $2^{11 \\bmod 11} = 1$.',
+      'Reducing exponents modulo $p$ instead of $p - 1$ (modulo $11$, $2^{11} \\equiv 2^{11 \\bmod 10} = 2^1 \\equiv 2 \\pmod{11}$, not $2^{11 \\bmod 11} = 1$), or applying $a^{p-1} \\equiv 1 \\pmod{p}$ when $p \\mid a$ (where $a^{p-1} \\equiv 0$, not $1$; use the unconditional form $a^p \\equiv a \\pmod{p}$ instead).',
     relations: [
       { kind: 'requires', target: '2/lem-2.6' },
       { kind: 'requires', target: '4/lem-4.9' },
@@ -148,7 +148,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Infinitely Many Base-2 Pseudoprimes via Mersenne Lift',
         math: ['n \\mid (2^n - 2) = M_n - 1 \\implies 2^{M_n - 1} \\equiv 1 \\pmod{2^n - 1}, \\qquad M_n = 2^n - 1'],
-        note: 'If $n$ is an odd base-$2$ pseudoprime with divisor $1 < d < n$, then $(2^d - 1) \\mid (2^n - 1)$ makes $M_n$ composite while $n \\mid (M_n - 1)$ preserves $2^{M_n - 1} \\equiv 1 \\pmod{M_n}$.',
+        note: 'If $n$ is an odd base-$2$ pseudoprime with proper divisor $1 < d < n$, then $1 < 2^d - 1 < M_n$ and $(2^d - 1) \\mid (2^n - 1)$ make $M_n$ odd composite, while $2^n \\equiv 1 \\pmod{M_n}$ and $n \\mid (2^n - 2) = M_n - 1$ give $2^{M_n - 1} = (2^n)^{(M_n - 1)/n} \\equiv 1 \\pmod{M_n}$.',
         isKeyManipulation: true,
         tag: 'mersenne',
         chips: [{ text: '$M_n = 2^n - 1$ is base-2 psp', tone: 'gold', tag: 'mersenne' }],
@@ -162,7 +162,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Passing $2^{n-1} \\equiv 1 \\pmod{n}$ does not prove primality ($341$ fails at base $3$), and even passing the Fermat congruence for every coprime base admits composite solutions, namely the Carmichael numbers ($561, 1105, 1729, 2821, \\dots$).',
+      'Passing $2^{n-1} \\equiv 1 \\pmod{n}$ does not prove primality ($341$ fails at base $3$), and even passing the Fermat congruence for every coprime base admits composite solutions, namely the Carmichael numbers ($561, 1105, 1729, 2465, 2821, \\dots$).',
     pitfall:
       'Confusing a base-$2$ pseudoprime with a Carmichael number ($341 = 11 \\cdot 31$ passes base $2$ yet fails base $3$), or treating the congruence $a^{n-1} \\equiv 1 \\pmod{n}$ as a sufficient test for primality.',
     relations: [
@@ -210,14 +210,14 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Necessity (⇒): Lift Primitive Root g mod p via CRT',
         math: ['a \\equiv g \\pmod{p}, \\quad a \\equiv 1 \\pmod{n/p} \\implies \\gcd(a, n) = 1 \\implies g^{n-1} \\equiv 1 \\pmod{p}'],
-        note: 'Let $g$ have exact multiplicative order $p - 1$ modulo $p$ (Theorem 9.8). Since $n$ is square-free, $\\gcd(p, n/p) = 1$, so Theorem 4.7 builds $a$ with $\\gcd(a, n) = 1$; writing $n - 1 = q(p - 1) + r$ ($0 \\le r < p - 1$) gives $g^r \\equiv 1 \\pmod{p}$, forcing $r = 0$, i.e., $(p - 1) \\mid (n - 1)$.',
+        note: 'Let $g$ have exact multiplicative order $p - 1$ modulo $p$ (Theorem 9.8, proved in Chapter 9). Since $n$ is square-free, $\\gcd(p, n/p) = 1$, so Theorem 4.7 builds $a$ with $\\gcd(a, n) = 1$ (by Lemma 1.16(a)); writing $n - 1 = q(p - 1) + r$ ($0 \\le r < p - 1$) gives $g^r \\equiv 1 \\pmod{p}$, forcing $r = 0$, i.e., $(p - 1) \\mid (n - 1)$.',
         tag: 'primroot',
         chips: [{ text: '$(p - 1) \\mid (n - 1)$', tone: 'violet', tag: 'primroot' }],
       },
       {
         label: '4. Two Structural Consequences: Odd & ≥ 3 Prime Factors',
         math: ['2 \\mid (p - 1) \\mid (n - 1) \\implies n \\text{ odd}; \\qquad n = pq \\; (p < q) \\implies (q - 1) \\mid (p - 1) \\; (\\text{contra.})'],
-        note: 'Since $n > 1$ is both composite and square-free, it cannot be a power of $2$ and therefore has an odd prime factor $p \\mid n$, forcing $2 \\mid (p - 1) \\mid (n - 1)$, so $n$ is odd; moreover $n$ cannot be a semiprime $pq$ ($p < q$), since $pq - 1 = p(q - 1) + (p - 1)$ forces $(q - 1) \\mid (p - 1)$.',
+        note: 'Since $n > 1$ is both composite and square-free, it cannot be a power of $2$ and therefore has an odd prime factor $p \\mid n$, forcing $2 \\mid (p - 1) \\mid (n - 1)$, so $n$ is odd; moreover $n$ cannot be a semiprime $pq$ ($p < q$), since $pq - 1 = p(q - 1) + (p - 1)$ forces $(q - 1) \\mid (p - 1)$, contradicting $0 < p - 1 < q - 1$.',
         tag: 'conseq',
         chips: [{ text: 'Odd & $\\ge 3$ prime factors', tone: 'red', tag: 'conseq' }],
       },
@@ -276,7 +276,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           '561 - 1 = 560 = 2^4 \\cdot 35 \\; (h = 4,\\; m = 35): \\quad 2^{35} \\equiv 263,\\; 2^{70} \\equiv 166,\\; 2^{140} \\equiv 67,\\; 2^{280} \\equiv 1 \\pmod{561}',
           '67^2 \\equiv 1 \\pmod{561},\\; 67 \\not\\equiv \\pm 1 \\pmod{561} \\implies \\gcd(67 - 1, 561) = \\gcd(66, 561) = 33',
         ],
-        note: 'Although $561 = 3 \\cdot 11 \\cdot 17$ satisfies $a^{560} \\equiv 1 \\pmod{561}$ for every coprime base, base $a = 2$ reaches $1$ at $2^{280}$ directly from $67 \\not\\equiv -1 \\pmod{561}$. Because $67$ is a nontrivial square root of $1$ modulo $561$ ($67 \\equiv 1 \\pmod{33}$ and $67 \\equiv -1 \\pmod{17}$), taking $\\gcd(67 - 1, 561) = 33$ splits $561$ nontrivially.',
+        note: 'Although $561 = 3 \\cdot 11 \\cdot 17$ satisfies $a^{560} \\equiv 1 \\pmod{561}$ for every coprime base, base $a = 2$ reaches $1$ at $2^{280}$ directly from $67 \\not\\equiv -1 \\pmod{561}$. Whenever $n \\mid (x - 1)(x + 1)$ with $n \\nmid (x \\pm 1)$, Theorem 1.8(d) ensures $1 < \\gcd(x - 1, n) < n$; here $\\gcd(67 - 1, 561) = 33$ splits $561 = 33 \\cdot 17$ nontrivially.',
         isKeyManipulation: true,
         tag: 'mr-561',
         chips: [
@@ -361,7 +361,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           'n = ab \\; (1 < a < b < n) \\implies ab \\mid (n - 1)!',
           'n = a^2 \\; (a \\ge 3) \\implies a < 2a < n \\implies a^2 \\mid 2a^2 \\mid (n - 1)!',
         ],
-        note: 'If $n = 4$, direct inspection gives $3! = 6 \\equiv 2 \\not\\equiv -1 \\pmod{4}$; for all composite $n > 4$, $(n - 1)! \\equiv 0 \\not\\equiv -1 \\pmod{n}$. Hence $(p - 1)! \\equiv -1 \\pmod{p}$ characterizes primality exactly.',
+        note: 'If $n = 4$, direct inspection gives $3! = 6 \\equiv 2 \\not\\equiv -1 \\pmod{4}$. For any composite $n > 4$, taking $a$ to be its smallest prime factor and $b = n/a$ either yields $1 < a < b < n$ (so $n = ab \\mid (n - 1)!$) or forces $n = a^2$ with $a \\ge 3$ (so $a < 2a < n$ gives $n \\mid (n - 1)!$). Hence $(p - 1)! \\equiv -1 \\pmod{p}$ characterizes primality exactly.',
         tag: 'result',
         chips: [
           { text: 'Composite $n > 4 \\implies 0$', tone: 'gold', tag: 'result' },
@@ -451,7 +451,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           'p \\equiv 1 \\pmod{4} \\implies -1 \\equiv (p - 1)! \\equiv \\left(\\left(\\frac{p - 1}{2}\\right)!\\right)^2 \\pmod{p}',
           'x^2 - x_0^2 = (x - x_0)(x + x_0) \\equiv 0 \\pmod{p} \\implies x \\equiv \\pm \\left(\\frac{p - 1}{2}\\right)! \\pmod{p}',
         ],
-        note: 'Since $(p - 1)/2$ is even, $(-1)^{(p-1)/2} = 1$, giving an explicit root $x_0 = ((p - 1)/2)!$; primality of $p$ ensures $\\pm x_0$ are the only two solutions (e.g., for $p = 13$, $6! = 720 \\equiv 5$, and $5^2 \\equiv -1 \\pmod{13}$).',
+        note: 'Since $(p - 1)/2$ is even, $(-1)^{(p-1)/2} = 1$, giving an explicit root $x_0 = ((p - 1)/2)!$. Because $p$ is odd and $p \\nmid x_0$, we have $x_0 \\not\\equiv -x_0 \\pmod{p}$, and primality of $p$ ensures $\\pm x_0$ are the only two incongruent solutions (e.g., for $p = 13$, $6! = 720 \\equiv 5$, and $5^2 \\equiv -1 \\pmod{13}$).',
         tag: 'roots',
         chips: [{ text: '$x \\equiv \\pm ((p - 1)/2)! \\pmod{p}$', tone: 'green', tag: 'roots' }],
       },
@@ -466,7 +466,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
             math: [
               '\\operatorname{ord}_p(g) = p - 1 \\implies \\bigl(g^{(p-1)/2}\\bigr)^2 = g^{p-1} \\equiv 1 \\pmod{p}, \\quad g^{(p-1)/2} \\not\\equiv 1 \\pmod{p} \\implies g^{(p-1)/2} \\equiv -1 \\pmod{p}',
             ],
-            note: 'Because $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ is cyclic of order $p - 1$ (Thm 9.8), pick a primitive root $g$ modulo $p$. The residue $y = g^{(p-1)/2}$ satisfies $y^2 \\equiv 1 \\pmod{p}$ without being $1$, and since $p$ is prime the only non-$1$ square root of $1$ is $-1$.',
+            note: 'Because $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ is cyclic of order $p - 1$ (Thm 9.8, proved in Chapter 9), pick a primitive root $g$ modulo $p$. The residue $y = g^{(p-1)/2}$ satisfies $y^2 \\equiv 1 \\pmod{p}$ without being $1$, and since $p$ is prime the only non-$1$ square root of $1$ is $-1$.',
             tag: 'prim-neg1',
             chips: [{ text: '$g^{(p-1)/2} \\equiv -1 \\pmod{p}$', tone: 'blue', tag: 'prim-neg1' }],
           },
@@ -485,7 +485,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
             math: [
               'x^2 \\equiv -1 \\not\\equiv 1 \\pmod{p}, \\; x^4 \\equiv 1 \\pmod{p} \\implies \\operatorname{ord}_p(x) = 4 \\implies 4 \\mid (p - 1)',
             ],
-            note: 'Conversely, any root $x$ of $x^2 \\equiv -1 \\pmod{p}$ ($p$ odd) satisfies $x^2 \\not\\equiv 1$ and $x^4 \\equiv 1$, forcing $\\operatorname{ord}_p(x) = 4$. Since every element’s order divides $p - 1$, this forces $p \\equiv 1 \\pmod{4}$.',
+            note: 'Conversely, any root $x$ of $x^2 \\equiv -1 \\pmod{p}$ ($p$ odd) satisfies $p \\nmid x$, $x^2 \\not\\equiv 1$, and $x^4 \\equiv 1$, forcing $\\operatorname{ord}_p(x) = 4$. Writing $p - 1 = 4q + r$ ($0 \\le r < 4$) with $x^{p-1} \\equiv 1 \\pmod{p}$ (Thm 5.1(a)) gives $x^r \\equiv 1 \\pmod{p}$, forcing $r = 0$ and $p \\equiv 1 \\pmod{4}$.',
             tag: 'prim-conv',
             chips: [{ text: '$\\operatorname{ord}_p(x) = 4 \\implies 4 \\mid (p - 1)$', tone: 'green', tag: 'prim-conv' }],
           },
@@ -495,7 +495,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'An odd prime $p$ admits a square root of $-1$ if and only if $p \\equiv 1 \\pmod{4}$, and folding $(p - 1)!$ at the midpoint gives the explicit solution $x \\equiv \\pm((p - 1)/2)! \\pmod{p}$.',
     pitfall:
-      'Dropping the hypothesis that $p$ is odd (for $p = 2$, $x = 1$ solves $x^2 \\equiv -1 \\pmod{2}$ even though $2 \\not\\equiv 1 \\pmod{4}$), or using $x_0 = ((p - 1)/2)!$ when $p \\equiv 3 \\pmod{4}$, where $((p - 1)/2)!^2 \\equiv +1 \\pmod{p}$ rather than $-1$.',
+      'Dropping the hypothesis that $p$ is odd (for $p = 2$, $x = 1$ solves $x^2 \\equiv -1 \\pmod{2}$ even though $2 \\not\\equiv 1 \\pmod{4}$), or using $x_0 = ((p - 1)/2)!$ when $p \\equiv 3 \\pmod{4}$, where $\\bigl(((p - 1)/2)!\\bigr)^2 \\equiv +1 \\pmod{p}$ rather than $-1$.',
     relations: [
       { kind: 'requires', target: '5/thm-5.1' },
       { kind: 'requires', target: '5/thm-5.4' },
@@ -886,7 +886,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
             math: [
               'a^{\\varphi(p^k)} = 1 + mp^k \\implies a^{\\varphi(p^{k+1})} = (1 + mp^k)^p = 1 + \\binom{p}{1}mp^k + \\sum_{j=2}^{p} \\binom{p}{j} m^j p^{jk}',
             ],
-            note: 'The base case $k = 1$ is Theorem 5.1(a). For $j = 1$, $\\binom{p}{1}mp^k = mp^{k+1} \\equiv 0 \\pmod{p^{k+1}}$; for every $j \\ge 2$, $jk \\ge 2k \\ge k + 1$, so $p^{jk} \\equiv 0 \\pmod{p^{k+1}}$ as well.',
+            note: 'The base case $k = 1$ is Theorem 5.1(a), and for $k \\ge 1$ we have $\\varphi(p^{k+1}) = p\\varphi(p^k)$. For $j = 1$, $\\binom{p}{1}mp^k = mp^{k+1} \\equiv 0 \\pmod{p^{k+1}}$; for every $j \\ge 2$, $jk \\ge 2k \\ge k + 1$, so $p^{jk} \\equiv 0 \\pmod{p^{k+1}}$ as well.',
             isKeyManipulation: true,
             tag: 'lift',
             chips: [{ text: '$(1 + mp^k)^p \\equiv 1 \\pmod{p^{k+1}}$', tone: 'green', tag: 'lift' }],
@@ -925,14 +925,14 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Interior Divisibility p | C(p, k)',
         math: ['k!\\binom{p}{k} = p(p - 1)\\cdots(p - k + 1), \\qquad \\gcd(k!, p) = 1 \\implies p \\mid \\binom{p}{k}'],
-        note: 'Proved in Theorem 5.1 (Proof 2) via Lemma 2.6 since every factor of $k!$ is strictly less than $p$.',
+        note: 'Proved in Theorem 5.1 (Proof 2) via Theorem 1.8(d) / Lemma 2.6, since every factor of $k!$ is strictly less than $p$ and therefore $\\gcd(k!, p) = 1$.',
         tag: 'part1',
         chips: [{ text: '$p \\mid \\binom{p}{k}$', tone: 'blue', tag: 'part1' }],
       },
       {
         label: '2. Alternating Row Congruence C(p − 1, k) ≡ (−1)^k (mod p)',
         math: ['k!\\binom{p - 1}{k} = (p - 1)(p - 2)\\cdots(p - k) \\equiv (-1)(-2)\\cdots(-k) = (-1)^k k! \\pmod{p}'],
-        note: 'Because $0 \\le k \\le p - 1$, $\\gcd(k!, p) = 1$; cancelling $k!$ via Theorem 4.3 yields $\\binom{p - 1}{k} \\equiv (-1)^k \\pmod{p}$.',
+        note: 'For $k = 0$, $\\binom{p - 1}{0} = 1 = (-1)^0$ holds directly. For $1 \\le k \\le p - 1$, $\\gcd(k!, p) = 1$, so cancelling $k!$ via Theorem 4.3 yields $\\binom{p - 1}{k} \\equiv (-1)^k \\pmod{p}$.',
         isKeyManipulation: true,
         tag: 'part2',
         chips: [{ text: '$\\binom{p-1}{k} \\equiv (-1)^k \\pmod{p}$', tone: 'gold', tag: 'part2' }],
@@ -959,7 +959,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '\\frac{1}{p}\\binom{p}{k} = \\frac{(p - 1)!}{k\\,(k - 1)!(p - k)!} = \\frac{1}{k}\\binom{p - 1}{k - 1} \\equiv \\frac{(-1)^{k-1}}{k} \\pmod{p} \\qquad (1 \\le k \\le p - 1)',
         ],
-        note: 'Cancelling $p$ once via the absorption identity rewrites $\\frac{1}{p}\\binom{p}{k}$ as $\\frac{1}{k}\\binom{p - 1}{k - 1}$, and Step 2 with index $k - 1$ yields $\\frac{(-1)^{k-1}}{k} \\pmod{p}$. This congruence holds modulo $p$ and not modulo $p^2$: lifting to $\\pmod{p^2}$ introduces the harmonic-number correction term $1 - p H_{k-1}$ studied in Wolstenholme’s Theorem (Theorem 5.12).',
+        note: 'Cancelling $p$ once via the absorption identity rewrites $\\frac{1}{p}\\binom{p}{k}$ as $\\frac{1}{k}\\binom{p - 1}{k - 1}$, and Step 2 with index $k - 1$ yields $\\frac{(-1)^{k-1}}{k} \\pmod{p}$. This congruence holds modulo $p$ and not modulo $p^2$: lifting to $\\pmod{p^2}$ multiplies the right-hand side by $(1 - p H_{k-1})$, connecting directly to Wolstenholme’s Theorem (Theorem 5.12).',
         isKeyManipulation: true,
         tag: 'part5',
         chips: [{ text: '$\\frac{1}{p}\\binom{p}{k} \\equiv \\frac{(-1)^{k-1}}{k} \\pmod{p}$', tone: 'gold', tag: 'part5' }],
@@ -968,7 +968,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Working in $\\mathbb{F}_p[X]$ with $(1 + X)^p \\equiv 1 + X^p \\pmod{p}$ alongside factorial cancellation yields all five binomial congruences directly, providing the ingredients for Babbage, Wolstenholme, Lucas, and Ljunggren.',
     pitfall:
-      'Upgrading $\\frac{1}{p}\\binom{p}{k} \\equiv \\frac{(-1)^{k-1}}{k} \\pmod{p}$ to $\\pmod{p^2}$ fails: for $p = 7$ and $k = 2$, $2 \\cdot \\frac{1}{7}\\binom{7}{2} = 6 \\equiv -1 \\pmod{7}$, yet $6 \\not\\equiv -1 \\pmod{49}$; lifting to $\\pmod{p^2}$ requires the harmonic-number correction $-p H_{k-1}$ from Wolstenholme’s Theorem (Theorem 5.12). Remember also that $\\binom{p}{k} \\equiv 0 \\pmod{p}$ fails at the endpoints $k = 0$ and $k = p$.',
+      'Upgrading $\\frac{1}{p}\\binom{p}{k} \\equiv \\frac{(-1)^{k-1}}{k} \\pmod{p}$ to $\\pmod{p^2}$ fails: for $p = 7$ and $k = 2$, $2 \\cdot \\frac{1}{7}\\binom{7}{2} = 6 \\equiv -1 \\pmod{7}$, yet $6 \\not\\equiv -1 \\pmod{49}$; lifting to $\\pmod{p^2}$ requires the factor $(1 - p H_{k-1})$, giving $\\frac{1}{p}\\binom{p}{k} \\equiv \\frac{(-1)^{k-1}}{k}(1 - p H_{k-1}) \\pmod{p^2}$. Remember also that $\\binom{p}{k} \\equiv 0 \\pmod{p}$ fails at the endpoints $k = 0$ and $k = p$.',
     relations: [
       { kind: 'requires', target: '2/lem-2.6' },
       { kind: 'requires', target: '4/thm-4.3' },
@@ -1006,7 +1006,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           '2H_{p-1} = \\sum_{k=1}^{p-1} \\left(\\frac{1}{k} + \\frac{1}{p - k}\\right) = \\sum_{k=1}^{p-1} \\frac{p}{k(p - k)} \\equiv -p\\sum_{k=1}^{p-1} \\frac{1}{k^2} \\pmod{p^2}',
           '\\sum_{k=1}^{p-1} \\frac{1}{k^2} \\equiv \\sum_{k=1}^{p-1} k^2 = \\frac{(p - 1)p(2p - 1)}{6} \\equiv 0 \\pmod{p} \\quad (p \\ge 5)',
         ],
-        note: 'Working in the modular localization $\\mathbb{Z}_{(p)}$ (Lemma 4.12(3)), $k \\mapsto k^{-1}$ permutes $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ and $p \\ge 5$ makes $6$ invertible mod $p$. Cancelling $2$ gives $H_{p-1} \\equiv 0 \\pmod{p^2}$.',
+        note: 'Working in the modular localization $\\mathbb{Z}_{(p)}$ (Lemma 4.12(3)), $k(p - k) \\equiv -k^2 \\pmod{p}$ lifts upon multiplying by $p$ to $\\frac{p}{k(p - k)} \\equiv -\\frac{p}{k^2} \\pmod{p^2}$. Since $k \\mapsto k^{-1}$ permutes $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ and $p \\ge 5$ makes $6$ invertible mod $p$, cancelling $2$ gives $H_{p-1} \\equiv 0 \\pmod{p^2}$.',
         isKeyManipulation: true,
         tag: 'harm',
         chips: [{ text: '$H_{p-1} \\equiv 0 \\pmod{p^2}$', tone: 'gold', tag: 'harm' }],
@@ -1025,7 +1025,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Babbage’s congruence ($\\bmod p^2$ for $p \\ge 3$) and Wolstenholme’s theorem ($\\bmod p^3$ and $p^2 \\mid \\operatorname{num}(H_{p-1})$ for $p \\ge 5$) are the standard tools for prime-power binomial congruences; the condition $p \\ge 5$ enters precisely because $\\gcd(6, p) = 1$ is needed in $\\sum_{k=1}^{p-1} k^2 = \\frac{(p-1)p(2p-1)}{6}$.',
     pitfall:
-      'Never apply Wolstenholme’s $\\pmod{p^3}$ upgrade or $p^2 \\mid \\operatorname{num}(H_{p-1})$ at $p = 3$ (or $p = 2$): for $p = 3$, Babbage holds ($\\binom{6}{3} = 20 \\equiv 2 \\pmod{9}$), yet $\\binom{6}{3} = 20 \\not\\equiv 2 \\pmod{27}$ and $H_2 = 3/2$ has only one factor of $3$ because $6$ is not invertible mod $3$.',
+      'Never apply Wolstenholme’s $\\pmod{p^3}$ upgrade or $p^2 \\mid \\operatorname{num}(H_{p-1})$ at $p = 3$ (or $p = 2$): for $p = 3$, Babbage holds ($\\binom{6}{3} = 20 \\equiv 2 \\pmod{9}$), yet $\\binom{6}{3} = 20 \\not\\equiv 2 \\pmod{27}$ and $H_2 = 3/2$ has only one factor of $3$ because $6$ is not invertible mod $3$; for $p = 2$, even $\\binom{3}{1} = 3 \\not\\equiv 1 \\pmod{4}$ fails.',
     relations: [
       { kind: 'requires', target: '4/lem-4.12' },
       { kind: 'requires', target: '5/lem-5.11' },
@@ -1056,7 +1056,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           '(1 + X)^{p^i} \\equiv 1 + X^{p^i} \\pmod{p}',
           '\\bigl((1 + X^{p^i}) + p\\,g(X)\\bigr)^p \\equiv 1 + X^{p^{i+1}} \\pmod{p}',
         ],
-        note: 'The base case $i = 0$ is immediate. Raising $(1 + X)^{p^i} = 1 + X^{p^i} + p\\,g(X)$ to the $p$-th power via Lemma 5.11(1) eliminates all interior binomial terms modulo $p$.',
+        note: 'The base case $i = 0$ is immediate. Raising $(1 + X)^{p^i} = 1 + X^{p^i} + p\\,g(X)$ to the $p$-th power sends every term carrying $(p\\,g(X))^j$ ($j \\ge 1$) to $0 \\pmod{p}$, and Lemma 5.11(1) eliminates the interior terms of $(1 + X^{p^i})^p$ modulo $p$.',
         tag: 'odd',
         chips: [{ text: '$(1 + X)^{p^i} \\equiv 1 + X^{p^i}$', tone: 'blue', tag: 'odd' }],
       },
@@ -1088,7 +1088,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         label: '4. Modulo 2 Sierpiński Parity & Row Count 2^(S₂(n))',
         math: [
           '\\binom{n}{k} \\text{ odd} \\iff \\forall\\, i,\\; k_i \\le n_i \\quad (\\text{bit mask } k \\subseteq n)',
-          'S_2(n) := \\sum_{i=0}^{r} n_i \\implies \\#\\{0 \\le k \\le n : \\binom{n}{k} \\text{ odd}\\} = 2^{S_2(n)} \\qquad (\\text{all odd iff } n = 2^r - 1)',
+          'S_2(n) := \\sum_{i=0}^{r} n_i \\implies \\#\\{0 \\le k \\le n : \\binom{n}{k} \\text{ odd}\\} = 2^{S_2(n)} \\qquad (\\text{all odd iff } n = 2^r - 1,\\; r \\ge 0)',
         ],
         note: 'At $p = 2$, $\\binom{n_i}{k_i} \\bmod 2$ is nonzero if and only if $k_i \\le n_i$ at every binary digit. Letting $S_2(n) = \\sum n_i$ denote the binary digit sum (number of $1$-bits of $n$, matching Theorem 3.9), each $1$-bit allows two choices $k_i \\in \\{0, 1\\}$ while each $0$-bit forces $k_i = 0$, giving $2^{S_2(n)}$ odd entries in row $n$ and the fractal Sierpiński pattern.',
         isKeyManipulation: true,
@@ -1135,7 +1135,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Lucas’s Theorem reduces large binomial coefficients modulo $p$ to products of single-digit binomial coefficients in base $p$; any digit with $m_i > n_i$ forces $\\binom{n}{m} \\equiv 0 \\pmod{p}$, and for $p = 2$ rows of Pascal’s triangle are all odd precisely when $n = 2^r - 1$.',
     pitfall:
-      'Always pad the shorter base-$p$ expansion with leading zeros up to the highest power of $p$ in $\\max(n, m)$ so no $m_i > n_i = 0$ mismatch is missed.',
+      'Lucas’s Theorem holds only for a prime modulus $p$ (it fails for prime powers or composites: $\\binom{4}{2} = 6 \\equiv 2 \\pmod{4}$, whereas base-$4$ digits $(10)_4$ and $(02)_4$ would give $\\binom{1}{0}\\binom{0}{2} = 0$). Also pad the shorter base-$p$ expansion with leading zeros up to the highest power of $p$ in $\\max(n, m)$ so no $m_i > n_i = 0$ mismatch is missed.',
     relations: [
       { kind: 'requires', target: '3/thm-3.1' },
       { kind: 'requires', target: '5/lem-5.11' },
@@ -1160,7 +1160,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Root Bound in Fp[X] (Lagrange’s Polynomial Principle)',
         math: ['p \\nmid \\operatorname{lc}(f),\\; f(r) \\equiv 0 \\pmod{p} \\implies f(X) \\equiv (X - r)q(X) \\pmod{p}, \\qquad \\deg(f \\bmod p) = d \\implies \\#\\text{roots} \\le d'],
-        note: 'By induction on $d = \\deg(f \\bmod p)$ (base case $d = 0$: a nonzero constant modulo $p$ has $0$ roots), polynomial division by $X - r$ drops the degree by $1$ while each other root $s \\not\\equiv r \\pmod{p}$ must be a root of $q(X)$ since $\\mathbb{F}_p$ is a field.',
+        note: 'By induction on $d = \\deg(f \\bmod p)$ (base case $d = 0$: a nonzero constant modulo $p$ has $0$ roots), polynomial division by $X - r$ drops the degree by $1$ while each other root $s \\not\\equiv r \\pmod{p}$ must be a root of $q(X)$ since $\\mathbb{F}_p$ has no zero divisors (Lemma 4.15).',
         tag: 'roots',
         chips: [{ text: 'Degree $d \\implies \\le d$ roots', tone: 'blue', tag: 'roots' }],
       },
@@ -1231,7 +1231,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           'p \\nmid a: \\quad a^{\\varphi(n)} \\equiv 1 \\pmod{p^e} \\implies \\text{period } L \\mid \\varphi(n)',
           'p \\mid a: \\quad k \\ge e \\implies a^k \\equiv 0 \\pmod{p^e}',
         ],
-        note: 'Write $k = q\\varphi(n) + r$ with $r = k \\bmod \\varphi(n)$. Once the exponent exceeds the maximum prime-power exponent $e$ among primes dividing $\\gcd(a, n)$, the sequence becomes purely periodic with a period dividing $\\varphi(n)$.',
+        note: 'Write $k = q\\varphi(n) + r$ with $r = k \\bmod \\varphi(n)$. Once the exponent reaches or exceeds the maximum prime-power exponent $e$ among primes dividing $\\gcd(a, n)$, the sequence becomes purely periodic with a period dividing $\\varphi(n)$.',
         isKeyManipulation: true,
         tag: 'cycle',
         chips: [
@@ -1335,7 +1335,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     page: 187,
     source: 'Curriculum Pillar · Sharp Euler Exponent',
     statement:
-      'Define Carmichael’s function $\\lambda(n)$ as the smallest positive integer $m$ such that $a^m \\equiv 1 \\pmod{n}$ for every integer $a$ with $\\gcd(a, n) = 1$. Then $\\lambda(1) = \\lambda(2) = 1$, $\\lambda(4) = 2$, $\\lambda(2^k) = 2^{k-2}$ for $k \\ge 3$, $\\lambda(p^k) = \\varphi(p^k) = p^{k-1}(p - 1)$ for every odd prime $p$, and for $n = \\prod_{i=1}^r p_i^{e_i}$: $\\lambda(n) = \\operatorname{lcm}\\!\\bigl(\\lambda(p_1^{e_1}), \\dots, \\lambda(p_r^{e_r})\\bigr)$. Moreover, $\\lambda(n) \\mid \\varphi(n)$ always, with $\\lambda(n) = \\varphi(n)$ iff $n \\in \\{1, 2, 4, p^k, 2p^k\\}$.',
+      'Define Carmichael’s function $\\lambda(n)$ as the smallest positive integer $m$ such that $a^m \\equiv 1 \\pmod{n}$ for every integer $a$ with $\\gcd(a, n) = 1$. Then $\\lambda(1) = \\lambda(2) = 1$, $\\lambda(4) = 2$, $\\lambda(2^k) = 2^{k-2}$ for $k \\ge 3$, $\\lambda(p^k) = \\varphi(p^k) = p^{k-1}(p - 1)$ for every odd prime $p$, and for $n = \\prod_{i=1}^r p_i^{e_i}$: $\\lambda(n) = \\operatorname{lcm}\\!\\bigl(\\lambda(p_1^{e_1}), \\dots, \\lambda(p_r^{e_r})\\bigr)$. Moreover, $\\lambda(n) \\mid \\varphi(n)$ always, with $\\lambda(n) = \\varphi(n)$ iff $n \\in \\{1, 2, 4, p^k, 2p^k\\}$ ($p$ an odd prime, $k \\ge 1$).',
     keyIdea:
       'Euler’s $\\varphi(n)$ multiplies the prime-power group orders, whereas CRT combines simultaneous congruences $a^m \\equiv 1 \\pmod{p_i^{e_i}}$ through their least common multiple $\\operatorname{lcm}$, tightening Euler’s exponent whenever prime-power periods share common factors or $8 \\mid n$.',
     steps: [
@@ -1437,7 +1437,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'p \\equiv 1 \\pmod{F} \\implies p \\ge F + 1 > \\sqrt{n} \\quad (\\forall\\, p \\mid n) \\implies n \\text{ is prime}',
         ],
-        note: 'Every composite integer $n$ has at least one prime divisor $p \\le \\sqrt{n}$. Because Step 2 forces every prime factor of $n$ to satisfy $p \\ge F + 1 > \\sqrt{n}$, $n$ cannot have two prime factors and must be prime using only a partial factorization of $n - 1$.',
+        note: 'Every composite integer $n$ has at least one prime divisor $p \\le \\sqrt{n}$ (Theorem 2.4). Because Step 2 forces every prime factor of $n$ to satisfy $p \\ge F + 1 > \\sqrt{n}$, $n$ cannot have two prime factors and must be prime using only a partial factorization of $n - 1$.',
         tag: 'pock-sqrt',
         chips: [{ text: '$F > \\sqrt{n} \\implies$ no prime $p \\le \\sqrt{n}$', tone: 'green', tag: 'pock-sqrt' }],
       },

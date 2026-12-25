@@ -41,7 +41,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'Computing 5³⁸ mod 11',
       setup: 'Since $11$ is prime and $11 \\nmid 5$, Fermat’s Little Theorem gives $5^{10} \\equiv 1 \\pmod{11}$:',
       math: ['38 = 3(10) + 8 \\implies 5^{38} \\equiv 5^8 \\pmod{11}, \\quad 5^2 \\equiv 3 \\implies 5^8 \\equiv 3^4 = 81 \\equiv 4 \\pmod{11}'],
-      result: 'Reducing $38$ modulo $10$ to $8$ reduces the problem to computing $3^4 \\bmod 11 = 4$.',
+      result: 'Replacing the exponent $38$ by $38 \\bmod 10 = 8$ simplifies $5^{38} \\bmod 11$ to computing $3^4 \\bmod 11 = 4$.',
     },
     quickCheck: {
       question: 'For a prime $p$ and any integer $a$ (including multiples of $p$), which congruence always holds?',
@@ -175,7 +175,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Because $a^2 + 1 \\equiv 1 \\pmod{4}$ for all $a$',
       ],
       answerIndex: 1,
-      explanation: 'From $a^2 \\equiv -1 \\pmod{q}$, raising to $(q - 1)/2$ gives $(-1)^{(q-1)/2} \\equiv a^{q-1} \\equiv 1 \\pmod{q}$, forcing $(q - 1)/2$ to be even, i.e., $q \\equiv 1 \\pmod{4}$.',
+      explanation: 'From $a^2 \\equiv -1 \\pmod{q}$ (noting $q \\nmid a$ since $q \\mid (a^2 + 1)$), raising to $(q - 1)/2$ gives $(-1)^{(q-1)/2} \\equiv a^{q-1} \\equiv 1 \\pmod{q}$, forcing $(q - 1)/2$ to be even, i.e., $q \\equiv 1 \\pmod{4}$.',
     },
   },
   '5/def-5.2': {
@@ -222,7 +222,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/thm-5.5': {
     whyItWorks:
-      'Over $\\mathbb{F}_p$, $-1$ is a square iff $(-1)^{(p-1)/2} \\equiv 1 \\pmod{p}$, which holds iff $p \\equiv 1 \\pmod{4}$. Pairing $k$ with $p - k \\equiv -k$ turns Wilson’s $(p - 1)! \\equiv -1$ into $(-1)^{(p-1)/2}(((p - 1)/2)!)^2 \\equiv -1$, giving an explicit solution when $p \\equiv 1 \\pmod{4}$.',
+      'Over $\\mathbb{F}_p$ (for odd prime $p$), $-1$ is a square iff $(-1)^{(p-1)/2} \\equiv 1 \\pmod{p}$, which holds iff $p \\equiv 1 \\pmod{4}$. Pairing $k$ with $p - k \\equiv -k$ turns Wilson’s $(p - 1)! \\equiv -1$ into $(-1)^{(p-1)/2}\\bigl(((p - 1)/2)!\\bigr)^2 \\equiv -1$, giving an explicit solution when $p \\equiv 1 \\pmod{4}$.',
     toyExample: {
       title: 'Constructing a Square Root of −1 Modulo 13',
       setup: 'Since $13 \\equiv 1 \\pmod{4}$, compute $\\left(\\frac{13 - 1}{2}\\right)! = 6!$ modulo $13$:',
@@ -295,7 +295,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/thm-5.12': {
     whyItWorks:
-      'By Vandermonde’s identity, $\\binom{2p}{p} - 2 = \\sum_{k=1}^{p-1} \\binom{p}{k}^2$. Each term is divisible by $p^2$ (giving Babbage’s congruence), and factoring out $p^2$ leaves $\\sum_{k=1}^{p-1} (\\frac{1}{p}\\binom{p}{k})^2 \\equiv \\sum_{k=1}^{p-1} k^{-2} \\pmod{p}$, which vanishes modulo $p$ whenever $p \\ge 5$.',
+      'By Vandermonde’s identity, $\\binom{2p}{p} - 2 = \\sum_{k=1}^{p-1} \\binom{p}{k}^2$. Each term is divisible by $p^2$ (giving Babbage’s congruence), and factoring out $p^2$ leaves $\\sum_{k=1}^{p-1} \\bigl(\\frac{1}{p}\\binom{p}{k}\\bigr)^2 \\equiv \\sum_{k=1}^{p-1} k^{-2} \\pmod{p}$, which vanishes modulo $p$ whenever $p \\ge 5$.',
     toyExample: {
       title: 'Checking Wolstenholme’s Theorem at p = 5',
       setup: 'Compute $\\binom{10}{5}$ and the numerator of $H_4$ modulo powers of $5$:',
@@ -356,7 +356,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/lem-5.16': {
     whyItWorks:
-      'Pairing each unit $a$ with $a^{-1}$ cancels every element of order $> 2$ from $P_n$, leaving the product of solutions to $x^2 \\equiv 1 \\pmod{n}$. These involutions pair into $\\{x, -x\\}$, each pair contributing $-1$, so the product is $-1$ when only $\\{\\pm 1\\}$ solve $x^2 \\equiv 1$ ($n \\in \\{4, p^k, 2p^k\\}$, plus $n = 2$) and $+1$ when there are four or more square roots of $1$.',
+      'Pairing each unit $a$ with $a^{-1}$ cancels every element of order $> 2$ from $P_n$, leaving the product of the $2$-torsion subgroup $S_n = \\{x : x^2 \\equiv 1 \\pmod{n}\\}$. For $n \\ge 3$, $|S_n| = 2^t$ partitions into $2^{t-1}$ disjoint pairs $\\{x, -x\\}$, each multiplying to $-1$; thus $P_n \\equiv (-1)^{2^{t-1}}$ is $-1$ when $t = 1$ ($n \\in \\{4, p^k, 2p^k\\}$, plus $n = 2$) and $+1$ when $t \\ge 2$ ($|S_n| \\ge 4$).',
     toyExample: {
       title: 'Product of Units Mod 10 vs. Mod 8',
       setup: 'Multiply all units modulo $10 = 2 \\cdot 5$ (cyclic) and modulo $8$ (non-cyclic):',
@@ -434,7 +434,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '$n$ must be a prime power $p^k$',
       ],
       answerIndex: 0,
-      explanation: 'Modulo a prime $p$, $x^2 \\equiv 1 \\pmod{p}$ has only the two roots $\\pm 1$ (Lem 4.15). Any $x \\not\\equiv \\pm 1$ with $x^2 \\equiv 1 \\pmod{n}$ yields a nontrivial factor $\\gcd(x - 1, n)$ of $n$.',
+      explanation: 'Modulo a prime $p$, $x^2 \\equiv 1 \\pmod{p}$ has only the two roots $\\pm 1$ (Lem 4.15). Any $x \\not\\equiv \\pm 1$ with $x^2 \\equiv 1 \\pmod{n}$ satisfies $n \\mid (x - 1)(x + 1)$ with $n \\nmid (x \\pm 1)$, so Theorem 1.8(d) yields a nontrivial factor $1 < \\gcd(x - 1, n) < n$.',
     },
   },
 };

@@ -195,7 +195,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '3. Combine modulo mn using coprimality',
         math: ['m \\mid (S - 1),\\; n \\mid (S - 1),\\; \\gcd(m, n) = 1 \\implies mn \\mid (S - 1) \\implies m^{\\varphi(n)} + n^{\\varphi(m)} \\equiv 1 \\pmod{mn}'],
-        note: 'Because $m$ and $n$ both divide $S - 1$ and $\\gcd(m, n) = 1$, their product $mn$ divides $S - 1$, yielding $m^{\\varphi(n)} + n^{\\varphi(m)} \\equiv 1 \\pmod{mn}$.',
+        note: 'Because $m$ and $n$ both divide $S - 1$ and $\\gcd(m, n) = 1$, Theorem 1.8(c) (equivalently CRT, Theorem 4.7) implies $mn \\mid (S - 1)$, yielding $m^{\\varphi(n)} + n^{\\varphi(m)} \\equiv 1 \\pmod{mn}$.',
         tag: 'merge',
         chips: [{ text: '$m^{\\varphi(n)} + n^{\\varphi(m)} \\equiv 1 \\pmod{mn}$', tone: 'green', tag: 'merge' }],
       },
@@ -367,7 +367,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'd = \\gcd(n, p - 1) = nx - (p - 1)y \\quad (x, y \\in \\mathbb{Z}_{>0})',
           '2^d \\cdot (2^{p-1})^y = 2^{nx} = (2^n)^x \\equiv 1^x = 1 \\pmod{p} \\implies 2^d \\equiv 1 \\pmod{p}',
         ],
-        note: 'Choose positive integers $x, y$ via Bézout’s identity (Theorem 1.7) so $nx - (p - 1)y = d$. Since $2^n \\equiv 1$ and $2^{p-1} \\equiv 1 \\pmod{p}$, it follows that $2^d \\equiv 1 \\pmod{p}$.',
+        note: 'Starting from any Bézout pair $nx_0 + (p - 1)y_0 = d$ (Theorem 1.7) and shifting $x = x_0 + t(p - 1)$, $y = -y_0 + tn$ for large $t$ yields positive integers $x, y$ with $nx - (p - 1)y = d$. Since $2^n \\equiv 1$ and $2^{p-1} \\equiv 1 \\pmod{p}$, it follows that $2^d \\equiv 1 \\pmod{p}$.',
         isKeyManipulation: true,
         tag: 'bezout',
         chips: [{ text: '$2^{\\gcd(n, p - 1)} \\equiv 1 \\pmod{p}$', tone: 'violet', tag: 'bezout' }],
@@ -437,6 +437,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Before computing $a^r \\bmod p$ from $r = E \\bmod (p - 1)$, check small divisors of $p - 1$: noticing $3^3 \\equiv 1 \\pmod{13}$ reduces $3^{1000}$ modulo $3$ in one division.',
+    pitfall:
+      'Reducing the exponent $1000$ modulo the modulus $13$ instead of $p - 1 = 12$ (which gives $1000 \\equiv 12 \\pmod{13}$ and predicts $2^{12} + 3^{12} \\equiv 2 \\pmod{13}$ instead of $6$), or rewriting $2^{1000} + 3^{1000}$ as $(2 + 3)^{1000}$: Freshman’s Dream $(a + b)^E \\equiv a^E + b^E \\pmod{p}$ holds when $E$ is a power of $p$, not for an arbitrary exponent.',
     relations: [
       { kind: 'requires', target: '5/thm-5.1' },
       { kind: 'motivates', target: '5/l2.1' },
@@ -481,6 +483,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Always factor $(p - k)!$ out of linear factorial sums near $p$, then compute $(p - k)! \\pmod{p}$ in one step from $(p - 1)! \\equiv -1 \\pmod{p}$ using small negative residues.',
+    pitfall:
+      'Dropping a minus sign when stepping backward from $18! \\equiv -1 \\pmod{19}$ (counting three negative factors $(-3)(-2)(-1) = -6$ is crucial; writing $+6 \\cdot 15! \\equiv -1$ flips the remainder from $7$ to $12$), or stopping at the negative residue $-12$ instead of converting to the standard remainder $7 \\in \\{0, \\dots, 18\\}$.',
     relations: [
       { kind: 'requires', target: '5/thm-5.4' },
     ],
@@ -533,6 +537,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To solve $\\varphi(n) = M$, list all primes $p$ with $(p - 1) \\mid M$, bound exponents $e \\ge 2$ via $p^{e-1} \\mid M$, and branch downward from the largest odd prime (using parity of $\\varphi$ to prune odd targets $> 1$).',
+    pitfall:
+      'Forgetting that every odd solution $n$ pairs with $2n$ because $\\varphi(2) = 1$ (dropping $26 = 2 \\cdot 13$ or $42 = 2 \\cdot 21$), or assuming $n$ must be square-free and missing prime-power solutions such as $36 = 2^2 \\cdot 3^2$ (whenever $p \\mid M$, higher powers $p^e$ with $p^{e-1}(p - 1) \\mid M$ must be checked).',
     relations: [
       { kind: 'requires', target: '5/lem-5.7' },
       { kind: 'requires', target: '5/thm-5.8' },
@@ -584,6 +590,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Because $10 = 2 \\cdot 5$ is square-free, finding the last decimal digit of any binomial coefficient reduces cleanly to two independent base-$p$ Lucas calculations (mod $2$ and mod $5$) merged by CRT.',
+    pitfall:
+      'Applying Lucas’s Theorem directly in base $10$: because $10$ is composite, comparing decimal digits of $2024$ and $1387$ yields $\\binom{2}{1}\\binom{0}{3}\\binom{2}{8}\\binom{4}{7} = 0$, predicting units digit $0$ instead of the true digit $8$. Always decompose square-free composite moduli into prime factors first, and align base-$p$ digits from the units place.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
       { kind: 'requires', target: '5/thm-5.13' },
@@ -633,6 +641,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For a candidate family $kp$, writing $kp - 1 = k(p - 1) + (k - 1)$ reduces Korselt’s condition $(p - 1) \\mid (kp - 1)$ directly to $(p - 1) \\mid (k - 1)$.',
+    pitfall:
+      'Checking only $(p - 1) \\mid (n - 1)$ without testing square-freeness: in the family $3p$, the case $p = 3$ gives $n = 9$, which satisfies $(3 - 1) \\mid 8$ yet is not Carmichael because $3^2 \\mid 9$ ($2^8 \\equiv 4 \\not\\equiv 1 \\pmod{9}$). Likewise, verify that every factor in the product is genuinely prime before running Korselt’s checks.',
     relations: [
       { kind: 'requires', target: '5/def-5.2' },
       { kind: 'requires', target: '5/thm-5.3' },

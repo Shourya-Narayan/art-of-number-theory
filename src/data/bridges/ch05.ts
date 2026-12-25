@@ -32,7 +32,7 @@ export const CH05_BRIDGES: ProofItemData[] = [
         math: [
           '\\gcd(a, n) = 1 \\implies a^{\\varphi(n)} \\equiv 1 \\pmod{n} \\quad\\text{and sharper: }\\; a^{\\lambda(n)} \\equiv 1 \\pmod{n}',
         ],
-        note: 'For $n = 100 = 4 \\cdot 25$, Euler’s theorem gives $\\varphi(100) = 40$, whereas Carmichael’s exponent $\\lambda(100) = \\operatorname{lcm}(\\varphi(4), \\varphi(25)) = \\operatorname{lcm}(2, 20) = 20$ already reduces every coprime base to $1$.',
+        note: 'For $n = 100 = 4 \\cdot 25$, Euler’s theorem gives $\\varphi(100) = 40$, whereas Carmichael’s exponent $\\lambda(100) = \\operatorname{lcm}(\\lambda(4), \\lambda(25)) = \\operatorname{lcm}(2, 20) = 20$ already reduces every coprime base to $1$.',
         isKeyManipulation: true,
         tag: 'b50-eul',
         chips: [{ text: '$\\lambda(100) = 20$ improves on $\\varphi(100) = 40$', tone: 'gold', tag: 'b50-eul' }],
@@ -42,7 +42,7 @@ export const CH05_BRIDGES: ProofItemData[] = [
         math: [
           '2^{100} \\bmod 100:\\quad 2^{100} \\equiv 0 \\pmod{4},\\quad 2^{20} \\equiv 1 \\pmod{25} \\implies 2^{100} \\equiv 1 \\pmod{25} \\implies 2^{100} \\equiv 76 \\pmod{100}',
         ],
-        note: 'Euler’s theorem does not give $2^{40} \\equiv 1 \\pmod{100}$ because $2^{40}$ is even. Splitting $100 = 4 \\cdot 25$ separates the shared prime: modulo $4$ the power is $0$, modulo $25$ we have $\\gcd(2, 25) = 1$ so Euler applies, and CRT recombines $(0, 1)$ to $76 \\pmod{100}$.',
+        note: 'Euler’s theorem does not give $2^{40} \\equiv 1 \\pmod{100}$ because $2^{40}$ is even. Splitting $100 = 4 \\cdot 25$ separates the shared prime: modulo $4$ the power is $0$, modulo $25$ we have $\\gcd(2, 25) = 1$ so Euler applies, and CRT recombines $(0, 1)$ to $76 \\pmod{100}$ (alternatively, Lemma 5.15 shifts the exponent to $2^{40 + (100 \\bmod 40)} = 2^{60} \\equiv 76 \\pmod{100}$).',
         isKeyManipulation: true,
         tag: 'b50-trap',
         chips: [{ text: 'When $\\gcd(a, n) > 1$, split $n$ into prime powers', tone: 'violet', tag: 'b50-trap' }],
@@ -60,7 +60,7 @@ export const CH05_BRIDGES: ProofItemData[] = [
     takeaway:
       'Always check $\\gcd(a, n) = 1$ first. For coprime bases, reduce exponents modulo $\\varphi(n)$ or $\\lambda(n)$; when $\\gcd(a, n) > 1$, factor $n$ into prime powers via CRT or use the non-coprime shift in Lemma 5.15.',
     pitfall:
-      'Applying $a^{\\varphi(n)} \\equiv 1 \\pmod{n}$ when $\\gcd(a, n) > 1$; for instance, $2^{\\varphi(10)} = 2^4 = 16 \\equiv 6 \\not\\equiv 1 \\pmod{10}$.',
+      'Applying $a^{\\varphi(n)} \\equiv 1 \\pmod{n}$ when $\\gcd(a, n) > 1$ (for instance, $2^{\\varphi(10)} = 2^4 = 16 \\equiv 6 \\not\\equiv 1 \\pmod{10}$), or reducing an exponent modulo $n$ instead of $\\varphi(n)$ or $\\lambda(n)$ (for instance, $3^{10} \\equiv 3^{10 \\bmod 4} = 9 \\not\\equiv 1 = 3^{10 \\bmod 10} \\pmod{10}$).',
     relations: [
       { kind: 'motivates', target: '5/lem-5.15' },
       { kind: 'motivates', target: '5/thm-5.1' },
@@ -101,7 +101,7 @@ export const CH05_BRIDGES: ProofItemData[] = [
         math: [
           'a \\equiv a^{-1} \\pmod{p} \\iff a^2 - 1 = (a - 1)(a + 1) \\equiv 0 \\pmod{p} \\iff a \\in \\{1,\\; p - 1\\}',
         ],
-        note: 'For $p = 2$, $1! = 1 \\equiv -1 \\pmod{2}$ holds directly. For an odd prime $p$, Euclid’s Lemma forces $p \\mid (a - 1)$ or $p \\mid (a + 1)$, so every residue in $\\{2, \\dots, p - 2\\}$ is distinct from its inverse, giving $(p - 3)/2$ disjoint pairs.',
+        note: 'For $p = 2$, $1! = 1 \\equiv -1 \\pmod{2}$ holds directly. For an odd prime $p$, Euclid’s Lemma (Lemma 2.6) forces $p \\mid (a - 1)$ or $p \\mid (a + 1)$, so every residue in $\\{2, \\dots, p - 2\\}$ is distinct from its inverse, giving $(p - 3)/2$ disjoint pairs.',
         tag: 'b51-self',
         chips: [{ text: 'Self-inverses mod $p$: only $\\pm 1$', tone: 'gold', tag: 'b51-self' }],
       },
@@ -121,7 +121,7 @@ export const CH05_BRIDGES: ProofItemData[] = [
         math: [
           'n = ab \\; (1 < a < b < n) \\implies ab \\mid (n - 1)!; \\qquad n = p^2 \\; (p \\ge 3) \\implies p \\cdot (2p) \\mid (n - 1)!',
         ],
-        note: 'If $n$ factors as $ab$ with $1 < a < b < n$, both $a$ and $b$ appear in $(n - 1)!$. If $n = p^2$ with $p \\ge 3$, then $p < 2p < p^2$, so both $p$ and $2p$ appear and $p^2 \\mid (n - 1)!$. Only $n = 4$ misses this because $2p = 4$ is not less than $4$.',
+        note: 'Take $a$ to be the smallest prime factor of composite $n$ and set $b = n/a$. If $a < b$, then $a$ and $b$ appear as distinct factors in $(n - 1)!$, so $n = ab \\mid (n - 1)!$. Otherwise $n = a^2$ with $a$ prime: for $a \\ge 3$, $a < 2a < a^2$ places both $a$ and $2a$ inside $(n - 1)!$, leaving $n = 4$ as the sole exception because $2a = 4$ is not less than $4$.',
         tag: 'b51-comp',
         chips: [{ text: 'Composite $n > 4 \\implies (n - 1)! \\equiv 0$', tone: 'green', tag: 'b51-comp' }],
       },
