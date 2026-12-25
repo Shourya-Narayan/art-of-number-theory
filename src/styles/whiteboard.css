@@ -156,7 +156,7 @@
   right: 16px;
   top: calc(var(--toolbar-bottom) + 48px);
   bottom: 188px;
-  width: min(560px, calc(47vw - 16px));
+  width: max(300px, calc((1 - var(--split-canvas-ratio, 0.52)) * 100vw - 24px));
   padding: 4px 8px 16px;
   scroll-padding-top: 8px;
   scroll-padding-bottom: 16px;

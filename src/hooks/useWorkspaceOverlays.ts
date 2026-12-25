@@ -2,13 +2,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { SettingsTabId } from '../components/SettingsModal';
 import type { AtlasFilterTag } from '../data/types';
 
-/** Owns workspace drawers, settings dialog, search filters, snap indicators, and transient toast state. */
+/** Owns workspace drawers, settings dialog, command palette, shortcuts help, search filters, and transient toast state. */
 export function useWorkspaceOverlays(learnerKey?: string) {
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
   const [notesOpen, setNotesOpen] = useState<boolean>(false);
   const [depsPopoverOpen, setDepsPopoverOpen] = useState<boolean>(false);
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
   const [settingsTab, setSettingsTab] = useState<SettingsTabId>('appearance');
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState<boolean>(false);
   const [dockCollapsed, setDockCollapsed] = useState<boolean>(
     () => typeof window !== 'undefined' && window.innerWidth < 768
   );
@@ -21,6 +23,8 @@ export function useWorkspaceOverlays(learnerKey?: string) {
     setDrawerOpen(false);
     setNotesOpen(false);
     setDepsPopoverOpen(false);
+    setCommandPaletteOpen(false);
+    setShortcutsOpen(false);
     setSearchQuery('');
     setFilterTag('All');
     setToastMsg(null);
@@ -29,6 +33,7 @@ export function useWorkspaceOverlays(learnerKey?: string) {
   const focusAtlasSearch = useRef(false);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const prevNarrowRef = useRef(typeof window !== 'undefined' && window.innerWidth < 768);
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -40,7 +45,11 @@ export function useWorkspaceOverlays(learnerKey?: string) {
 
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth >= 768) setDockCollapsed(false);
+      const isNarrow = window.innerWidth < 768;
+      if (prevNarrowRef.current && !isNarrow) {
+        setDockCollapsed(false);
+      }
+      prevNarrowRef.current = isNarrow;
     };
     window.addEventListener('resize', onResize);
     return () => {
@@ -61,8 +70,24 @@ export function useWorkspaceOverlays(learnerKey?: string) {
     setDrawerOpen(false);
     setNotesOpen(false);
     setDepsPopoverOpen(false);
+    setCommandPaletteOpen(false);
+    setShortcutsOpen(false);
     setSettingsTab(tab);
     setSettingsOpen(true);
+  }, []);
+
+  const handleOpenCommandPalette = useCallback(() => {
+    setSettingsOpen(false);
+    setShortcutsOpen(false);
+    setDepsPopoverOpen(false);
+    setCommandPaletteOpen(true);
+  }, []);
+
+  const handleOpenShortcuts = useCallback(() => {
+    setCommandPaletteOpen(false);
+    setSettingsOpen(false);
+    setDepsPopoverOpen(false);
+    setShortcutsOpen(true);
   }, []);
 
   const handleFocusAtlasSearch = useCallback(() => {
@@ -90,6 +115,10 @@ export function useWorkspaceOverlays(learnerKey?: string) {
     settingsOpen,
     setSettingsOpen,
     settingsTab,
+    commandPaletteOpen,
+    setCommandPaletteOpen,
+    shortcutsOpen,
+    setShortcutsOpen,
     dockCollapsed,
     setDockCollapsed,
     searchQuery,
@@ -102,6 +131,8 @@ export function useWorkspaceOverlays(learnerKey?: string) {
     showToast,
     closeDrawer,
     handleOpenSettings,
+    handleOpenCommandPalette,
+    handleOpenShortcuts,
     handleFocusAtlasSearch,
     resetSearchFilters,
   };

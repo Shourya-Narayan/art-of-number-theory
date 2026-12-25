@@ -1,4 +1,6 @@
 import {
+  ArrowLeft,
+  ArrowRight,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -44,7 +46,7 @@ export interface StoryDockGuidedSession {
   onEnd: () => void;
 }
 
-interface StoryDockProps {
+export interface StoryDockProps {
   badge: string;
   title: string;
   hint?: string;
@@ -63,6 +65,8 @@ interface StoryDockProps {
   guidedSession?: StoryDockGuidedSession | null;
   islandController: FloatingIslandController;
   onToggleCollapse?: () => void;
+  onPrevProof?: () => void;
+  onNextProof?: () => void;
   onSelectStep: (idx: number) => void;
   onPrevStep: () => void;
   onNextStep: () => void;
@@ -97,6 +101,8 @@ export const StoryDock = memo(function StoryDock({
   guidedSession = null,
   islandController,
   onToggleCollapse,
+  onPrevProof,
+  onNextProof,
   onSelectStep,
   onPrevStep,
   onNextStep,
@@ -339,6 +345,38 @@ export const StoryDock = memo(function StoryDock({
             >
               <RotateCcw size={14} />
             </button>
+          )}
+
+          {collapsed && !hasVisualCanvas && (onPrevProof || onNextProof) && (
+            <div className="show-phone-only items-center">
+              <div className="tool-divider show-phone-only" aria-hidden="true" />
+              {onPrevProof && (
+                <span className={onNextProof ? 'hidden min-[420px]:inline-flex mr-[3px]' : 'inline-flex'}>
+                  <button
+                    type="button"
+                    id="dockPrevItemBtn"
+                    className="tool-btn icon-only show-phone-only"
+                    onClick={onPrevProof}
+                    title="Previous syllabus item"
+                    aria-label="Previous syllabus item"
+                  >
+                    <ArrowLeft size={14} />
+                  </button>
+                </span>
+              )}
+              {onNextProof && (
+                <button
+                  type="button"
+                  id="dockNextItemBtn"
+                  className="tool-btn icon-only show-phone-only"
+                  onClick={onNextProof}
+                  title="Next syllabus item"
+                  aria-label="Next syllabus item"
+                >
+                  <ArrowRight size={14} />
+                </button>
+              )}
+            </div>
           )}
 
           {onToggleCollapse && (

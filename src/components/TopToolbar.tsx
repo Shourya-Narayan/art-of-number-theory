@@ -11,10 +11,12 @@ import {
   Hand,
   Highlighter,
   History,
+  Keyboard,
   Link2,
   Moon,
   PenTool,
   RotateCcw,
+  Search,
   Settings,
   SlidersHorizontal,
   Sun,
@@ -31,7 +33,7 @@ import { PWAInstallButton } from './PWAInstallButton';
 import type { SettingsTabId } from './SettingsModal';
 import { INK_SWATCHES, MobileToolbarSheets } from './toolbar/MobileToolbarSheets';
 
-interface TopToolbarProps {
+export interface TopToolbarProps {
   proof: { chapter: number; badge: string; title: string };
   drawerOpen: boolean;
   onToggleDrawer: () => void;
@@ -70,6 +72,8 @@ interface TopToolbarProps {
   onOpenSettings: (tab?: SettingsTabId) => void;
   islandController: FloatingIslandController;
   isReadingOnly?: boolean;
+  onOpenCommandPalette?: () => void;
+  onOpenShortcuts?: () => void;
 }
 
 export const TopToolbar = memo(function TopToolbar({
@@ -111,6 +115,8 @@ export const TopToolbar = memo(function TopToolbar({
   onOpenSettings,
   islandController,
   isReadingOnly = false,
+  onOpenCommandPalette,
+  onOpenShortcuts,
 }: TopToolbarProps) {
   const [historyOpen, setHistoryOpen] = useState(false);
   const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
@@ -364,6 +370,25 @@ export const TopToolbar = memo(function TopToolbar({
           >
             <Link2 size={15} />
           </button>
+
+          <button
+            type="button"
+            id="commandPaletteBtn"
+            className="tool-btn hide-phone"
+            onClick={() => {
+              setHistoryOpen(false);
+              setMobileToolsOpen(false);
+              (onOpenCommandPalette ?? onToggleDrawer)();
+            }}
+            title="Quick search & commands (Ctrl+K or /)"
+            aria-label="Open quick search"
+          >
+            <Search size={14} />
+            <span className="hidden xl:inline text-[var(--muted)]">Search</span>
+            <kbd className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded bg-[var(--chip-bg)] border border-[var(--chip-border)] text-[10px] font-bold text-[var(--muted)] leading-none">
+              /
+            </kbd>
+          </button>
         </div>
       </div>
 
@@ -606,6 +631,23 @@ export const TopToolbar = memo(function TopToolbar({
           >
             {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
           </button>
+
+          {onOpenShortcuts && (
+            <button
+              type="button"
+              id="shortcutsHelpBtn"
+              className="tool-btn icon-only hide-phone"
+              onClick={() => {
+                setHistoryOpen(false);
+                setMobileToolsOpen(false);
+                onOpenShortcuts();
+              }}
+              title="Keyboard shortcuts (?)"
+              aria-label="Keyboard shortcuts"
+            >
+              <Keyboard size={15} />
+            </button>
+          )}
 
           <button
             type="button"

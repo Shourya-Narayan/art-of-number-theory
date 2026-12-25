@@ -2,7 +2,11 @@ import { useEffect, useRef } from 'react';
 import type { LiveViewMode } from '../data/types';
 import type { ToolMode } from '../types/proof';
 
-interface UseWorkspaceShortcutsOptions {
+export interface UseWorkspaceShortcutsOptions {
+  commandPaletteOpen?: boolean;
+  setCommandPaletteOpen?: (open: boolean) => void;
+  shortcutsOpen?: boolean;
+  setShortcutsOpen?: (open: boolean) => void;
   settingsOpen: boolean;
   setSettingsOpen: (open: boolean) => void;
   drawerOpen: boolean;
@@ -48,6 +52,10 @@ export function useWorkspaceShortcuts(options: UseWorkspaceShortcutsOptions) {
   useEffect(() => {
     const onKeyDown = (ev: KeyboardEvent) => {
       const {
+        commandPaletteOpen = false,
+        setCommandPaletteOpen,
+        shortcutsOpen = false,
+        setShortcutsOpen,
         settingsOpen,
         setSettingsOpen,
         drawerOpen,
@@ -89,7 +97,30 @@ export function useWorkspaceShortcuts(options: UseWorkspaceShortcutsOptions) {
           target.tagName === 'SELECT' ||
           target.isContentEditable);
 
+      if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && ev.key.toLowerCase() === 'k') {
+        if (setCommandPaletteOpen) {
+          ev.preventDefault();
+          const nextOpen = !commandPaletteOpen;
+          if (nextOpen) {
+            if (shortcutsOpen) setShortcutsOpen?.(false);
+            if (settingsOpen) setSettingsOpen(false);
+          }
+          setCommandPaletteOpen(nextOpen);
+          return;
+        }
+      }
+
       if (ev.key === 'Escape') {
+        if (commandPaletteOpen) {
+          ev.preventDefault();
+          setCommandPaletteOpen?.(false);
+          return;
+        }
+        if (shortcutsOpen) {
+          ev.preventDefault();
+          setShortcutsOpen?.(false);
+          return;
+        }
         if (settingsOpen) {
           ev.preventDefault();
           setSettingsOpen(false);
@@ -112,7 +143,23 @@ export function useWorkspaceShortcuts(options: UseWorkspaceShortcutsOptions) {
         return;
       }
 
-      if (settingsOpen) return;
+      if (
+        ev.key === '?' &&
+        !isTextInput &&
+        !ev.ctrlKey &&
+        !ev.metaKey &&
+        !ev.altKey &&
+        !commandPaletteOpen &&
+        !settingsOpen
+      ) {
+        if (setShortcutsOpen) {
+          ev.preventDefault();
+          setShortcutsOpen(!shortcutsOpen);
+          return;
+        }
+      }
+
+      if (commandPaletteOpen || shortcutsOpen || settingsOpen) return;
 
       if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z' && !isTextInput) {
         ev.preventDefault();
@@ -261,8 +308,14 @@ export function useWorkspaceShortcuts(options: UseWorkspaceShortcutsOptions) {
     let wheelAccum = 0;
     let lastWheelTs = 0;
     const onWheel = (ev: WheelEvent) => {
-      const { settingsOpen, onZoomIn, onZoomOut } = latestRef.current;
-      if (!ev.altKey || settingsOpen) return;
+      const {
+        commandPaletteOpen = false,
+        shortcutsOpen = false,
+        settingsOpen,
+        onZoomIn,
+        onZoomOut,
+      } = latestRef.current;
+      if (!ev.altKey || commandPaletteOpen || shortcutsOpen || settingsOpen) return;
       ev.preventDefault();
       const now = performance.now();
       if (now - lastWheelTs > 220) wheelAccum = 0;

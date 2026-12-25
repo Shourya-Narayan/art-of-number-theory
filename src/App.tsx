@@ -1,7 +1,9 @@
 import { AlertTriangle, X } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LiveModeToggle } from './components/LiveModeToggle';
+import { LoadingSkeleton } from './components/LoadingSkeleton';
 import { SliderIsland } from './components/SliderIsland';
+import { SplitViewDivider } from './components/SplitViewDivider';
 import { StoryDock, type StoryDockGuidedSession } from './components/StoryDock';
 import { TopToolbar } from './components/TopToolbar';
 import {
@@ -12,7 +14,7 @@ import { WorkspaceOverlays } from './components/WorkspaceOverlays';
 import { ZoomIsland } from './components/ZoomIsland';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { TheoremLinkProvider } from './context/TheoremLinkContext';
-import { ALL_PROOF_ITEMS, DEFAULT_INITIAL_ITEM } from './data/catalogIndex';
+import { ALL_PROOF_ITEMS, DEFAULT_INITIAL_ITEM, findExactProofItem } from './data/catalogIndex';
 import { getContentId } from './data/contentIdentity';
 import { loadProof, preloadInitialProof } from './data/loadProof';
 import type { LiveViewMode, ProofSummary } from './data/types';
@@ -46,6 +48,7 @@ import {
   type LoadedProof,
 } from './hooks/useProofNavigation';
 import { useProofProgress } from './hooks/useProofProgress';
+import { useSplitViewRatio } from './hooks/useSplitViewRatio';
 import { useWorkspaceOverlays } from './hooks/useWorkspaceOverlays';
 import { useWorkspaceShortcuts } from './hooks/useWorkspaceShortcuts';
 import { toSafeItemKey } from './lib/studyValidation';
@@ -158,7 +161,7 @@ export default function App() {
           )}
         </>
       ) : (
-        <p role="status">Loading proof…</p>
+        <LoadingSkeleton variant="page" />
       )}
     </AuthProvider>
   );
@@ -197,6 +200,7 @@ function WhiteboardApp({
   const [tool, setTool] = useState<ToolMode>('drag');
   const [scribbleCount, setScribbleCount] = useState<number>(0);
   const [hoverTag, setHoverTag] = useState<string | null>(null);
+  const { splitRatio, setSplitRatio, resetSplitRatio } = useSplitViewRatio({ incognito });
 
   // Drawers, modals, search filters & transient toast state
   const overlays = useWorkspaceOverlays(learnerKey);
@@ -210,6 +214,10 @@ function WhiteboardApp({
     settingsOpen,
     setSettingsOpen,
     settingsTab,
+    commandPaletteOpen,
+    setCommandPaletteOpen,
+    shortcutsOpen,
+    setShortcutsOpen,
     dockCollapsed,
     setDockCollapsed,
     searchQuery,
@@ -222,6 +230,8 @@ function WhiteboardApp({
     showToast,
     closeDrawer,
     handleOpenSettings,
+    handleOpenCommandPalette,
+    handleOpenShortcuts,
     handleFocusAtlasSearch,
     resetSearchFilters,
   } = overlays;
@@ -722,9 +732,20 @@ function WhiteboardApp({
     [nav.switchToItem]
   );
 
+  const handleOpenChapter12 = useCallback(() => {
+    const target = findExactProofItem(12, 'exam-playbook');
+    if (target) {
+      void nav.switchToItem(target, 0);
+    }
+  }, [nav.switchToItem]);
+
   useWorkspaceShortcuts({
     settingsOpen,
     setSettingsOpen,
+    commandPaletteOpen,
+    setCommandPaletteOpen,
+    shortcutsOpen,
+    setShortcutsOpen,
     drawerOpen,
     setDrawerOpen,
     notesOpen,
@@ -774,7 +795,7 @@ function WhiteboardApp({
           inkOwnerUid={user?.uid}
           persistInk={authReady && !incognito}
           visibleGeometry={nav.showGeometryCanvas}
-          viewportWidthFraction={nav.isSplitMode ? 0.52 : 1}
+          viewportWidthFraction={nav.isSplitMode ? splitRatio : 1}
           zoom={zoom}
           pan={pan}
           stepIdx={
@@ -823,9 +844,18 @@ function WhiteboardApp({
           />
         )}
 
+        {/* Resizable Split View Divider (desktop >= 980px) */}
+        {nav.isSplitMode && (
+          <SplitViewDivider
+            ratio={splitRatio}
+            onChangeRatio={setSplitRatio}
+            onResetRatio={resetSplitRatio}
+          />
+        )}
+
         {/* Interactive Algebraic Proof Whiteboard */}
         {nav.showAlgebraicPane && (
-          <Suspense fallback={<p role="status">Loading…</p>}>
+          <Suspense fallback={<LoadingSkeleton variant="pane" />}>
             <AlgebraicWhiteboard
               key={learnerKey}
               item={nav.activeItem}
@@ -837,7 +867,9 @@ function WhiteboardApp({
               solutionRevealed={playback.solutionRevealed}
               revealAllSteps={playback.revealAllSteps}
               hoverTag={hoverTag}
+              onHoverTag={setHoverTag}
               splitMode={nav.isSplitMode}
+              splitWidthRatio={splitRatio}
               notesOpen={notesOpen}
               hasModeToggle={nav.isLiveItem && !drawerOpen}
               studyOrderMode={personalization.studyOrderMode}
@@ -866,7 +898,7 @@ function WhiteboardApp({
 
         {/* Chapter 12 Exam Command Center */}
         {nav.isCommandCenter && (
-          <Suspense fallback={<p role="status">Loading…</p>}>
+          <Suspense fallback={<LoadingSkeleton variant="pane" />}>
             <Chapter12CommandCenter
               key={`${learnerKey}:${nav.activeItem.chapter}-${nav.activeItem.id}`}
               initialTab={getCommandCenterInitialTab(nav.activeItem)}
@@ -928,6 +960,8 @@ function WhiteboardApp({
           onAccountClick={handleOpenAccountSettings}
           settingsOpen={settingsOpen}
           onOpenSettings={handleOpenAppearanceSettings}
+          onOpenCommandPalette={handleOpenCommandPalette}
+          onOpenShortcuts={handleOpenShortcuts}
           islandController={islandController}
         />
 
@@ -973,6 +1007,8 @@ function WhiteboardApp({
           onSelectStep={playback.jumpToStep}
           onPrevStep={playback.handlePrevStep}
           onNextStep={playback.handleNextStep}
+          onPrevProof={nav.handlePrevProof}
+          onNextProof={nav.handleNextProof}
           onTogglePlay={playback.handleTogglePlay}
           onReplay={playback.handleReplay}
           onCycleSpeed={playback.handleCycleSpeed}
@@ -1057,6 +1093,20 @@ function WhiteboardApp({
             if (window.innerWidth < 1180) setNotesOpen(false);
           }}
           onOpenConceptSearch={handleOpenConceptSearch}
+          commandPaletteOpen={commandPaletteOpen}
+          onCloseCommandPalette={() => setCommandPaletteOpen(false)}
+          shortcutsOpen={shortcutsOpen}
+          onCloseShortcuts={() => setShortcutsOpen(false)}
+          historyEntries={nav.navHistory.entries}
+          isLiveItem={nav.isLiveItem}
+          practiceMode={playback.practiceMode}
+          onTogglePractice={playback.handleTogglePractice}
+          onCycleLiveViewMode={nav.handleCycleLiveViewMode}
+          onToggleTheme={handleToggleLightDark}
+          onToggleGrid={handleToggleGrid}
+          onOpenNotes={handleToggleNotes}
+          onOpenShortcuts={handleOpenShortcuts}
+          onOpenChapter12={handleOpenChapter12}
         />
       </main>
     </TheoremLinkProvider>

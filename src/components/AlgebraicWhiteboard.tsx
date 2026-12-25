@@ -16,7 +16,16 @@ import {
   Star,
   XCircle,
 } from 'lucide-react';
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type RefObject,
+} from 'react';
 import { ALL_PROOF_ITEMS, ITEMS_BY_CHAPTER } from '../data/catalogIndex';
 import { getContentId, type ContentId } from '../data/contentIdentity';
 import type { AlgebraicStep, ItemKind, ProofItemData, ProofSummary } from '../data/types';
@@ -264,7 +273,9 @@ export interface AlgebraicWhiteboardProps {
   solutionRevealed: boolean;
   revealAllSteps: boolean;
   hoverTag: string | null;
+  onHoverTag?: (tag: string | null) => void;
   splitMode?: boolean;
+  splitWidthRatio?: number;
   notesOpen?: boolean;
   hasModeToggle?: boolean;
   studyOrderMode?: StudyOrderMode;
@@ -320,7 +331,9 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   solutionRevealed,
   revealAllSteps,
   hoverTag,
+  onHoverTag,
   splitMode = false,
+  splitWidthRatio,
   notesOpen = false,
   hasModeToggle = false,
   studyOrderMode = 'arcs',
@@ -542,7 +555,14 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   const showSteps = !practiceMode || solutionRevealed;
   const maxVisibleStepIdx =
     !practiceMode || revealAllSteps ? steps.length - 1 : activeStepIdx;
-  const visibleStepCount = showSteps ? Math.min(steps.length, maxVisibleStepIdx + 1) : 0;
+  const visibleSteps = showSteps ? steps.slice(0, maxVisibleStepIdx + 1) : [];
+  const visibleStepCount = visibleSteps.length;
+  const hasLiveHoverSync =
+    splitMode && Boolean(onHoverTag) && visibleSteps.some((s) => Boolean(s.tag));
+  const splitPaneStyle: CSSProperties | undefined =
+    splitMode && typeof splitWidthRatio === 'number' && Number.isFinite(splitWidthRatio)
+      ? ({ '--split-canvas-ratio': String(splitWidthRatio) } as CSSProperties)
+      : undefined;
   const showTakeaway =
     !practiceMode || revealAllSteps || (solutionRevealed && activeStepIdx >= steps.length - 1);
   const kindLabel = ITEM_KIND_LABELS[item.kind];
@@ -696,6 +716,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
       <section
         ref={containerRef}
         id="algebraicWhiteboard"
+        style={splitPaneStyle}
         className={`algebraic-viewport ${splitMode ? 'split-pane' : ''} ${hasModeToggle ? 'has-mode-toggle' : ''} ${isMiddlePanning ? 'cursor-grabbing select-none' : ''}`}
         aria-label={`${item.badge} Algebraic Proof Whiteboard`}
         onMouseDown={handleMiddleMouseDown}
@@ -1309,11 +1330,25 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
             data-outline-section="wb-sec-steps"
             className="space-y-3.5"
           >
+            {hasLiveHoverSync && (
+              <div
+                data-testid="split-hover-sync-cue"
+                className="text-[11.5px] text-[var(--muted)] flex items-center gap-1.5 px-1"
+              >
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 rounded-full bg-[var(--blue)] shrink-0 shadow-[0_0_0_3px_color-mix(in_srgb,var(--blue)_22%,transparent)]"
+                />
+                <span>Hover any step to spotlight its matching part on the canvas</span>
+              </div>
+            )}
+
             <div className="relative">
-              {steps.slice(0, maxVisibleStepIdx + 1).map((step, idx) => {
+              {visibleSteps.map((step, idx) => {
                 const isActive = idx === activeStepIdx;
                 const isCompleted = idx < activeStepIdx;
                 const isSpotlight = Boolean(hoverTag && step.tag && hoverTag === step.tag);
+                const canHoverSync = Boolean(splitMode && onHoverTag && step.tag);
                 const hasUpperConnector = idx > 0;
                 const hasLowerConnector = idx < visibleStepCount - 1;
                 const badgeToneClass = isActive
@@ -1365,6 +1400,8 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                       }}
                       data-outline-section={`wb-sec-step-${idx}`}
                       onClick={() => onSelectStep(idx)}
+                      onMouseEnter={canHoverSync ? () => onHoverTag?.(step.tag!) : undefined}
+                      onMouseLeave={canHoverSync ? () => onHoverTag?.(null) : undefined}
                       className={`sketch-step-card px-4 sm:px-5 py-4 cursor-pointer ${
                         isActive ? 'is-active' : ''
                       } ${step.isKeyManipulation ? 'is-key' : ''} ${
@@ -1382,10 +1419,26 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                           </span>
                           <span>{step.label}</span>
                         </span>
-                        {step.isKeyManipulation && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold)]/40">
-                            <Star size={10} fill="currentColor" />
-                            Key Step
+                        {(isSpotlight || step.isKeyManipulation) && (
+                          <span className="inline-flex items-center gap-1.5 flex-wrap">
+                            {isSpotlight && (
+                              <span
+                                data-testid="step-spotlight-badge"
+                                className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10.5px] font-semibold leading-none bg-[var(--blue)]/12 text-[var(--blue)] border border-[var(--blue)]/35 shrink-0"
+                              >
+                                <span
+                                  aria-hidden="true"
+                                  className="w-1.5 h-1.5 rounded-full bg-[var(--blue)] shadow-[0_0_6px_var(--blue)]"
+                                />
+                                <span>{splitMode ? 'Spotlighted on canvas' : 'Spotlighted'}</span>
+                              </span>
+                            )}
+                            {step.isKeyManipulation && (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold)]/40">
+                                <Star size={10} fill="currentColor" />
+                                Key Step
+                              </span>
+                            )}
                           </span>
                         )}
                       </div>

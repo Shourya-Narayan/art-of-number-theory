@@ -6,6 +6,7 @@ import type {
   ItemLearningSummary,
   LearningEvent,
 } from '../engine/learningHistory';
+import type { HistoryEntry } from '../engine/navHistory';
 import type { GuidedSessionPreset } from '../engine/learningSession';
 import type { CreateCustomGuidedSessionParams } from '../engine/sessionLifecycle';
 import type {
@@ -31,6 +32,12 @@ const NotesDrawer = createRetryableLazy(() =>
 );
 const SettingsModal = createRetryableLazy(() =>
   import('./SettingsModal').then((m) => ({ default: m.SettingsModal }))
+);
+const CommandPaletteModal = createRetryableLazy(() =>
+  import('./CommandPaletteModal').then((m) => ({ default: m.CommandPaletteModal }))
+);
+const KeyboardShortcutsModal = createRetryableLazy(() =>
+  import('./KeyboardShortcutsModal').then((m) => ({ default: m.KeyboardShortcutsModal }))
 );
 
 export interface WorkspaceOverlaysProps {
@@ -92,6 +99,20 @@ export interface WorkspaceOverlaysProps {
   ) => void;
   onStartCustomSession?: (params: CreateCustomGuidedSessionParams) => void;
   onOpenConceptSearch?: (query: string) => void;
+  commandPaletteOpen?: boolean;
+  onCloseCommandPalette?: () => void;
+  shortcutsOpen?: boolean;
+  onCloseShortcuts?: () => void;
+  historyEntries?: readonly HistoryEntry[];
+  isLiveItem?: boolean;
+  practiceMode?: boolean;
+  onTogglePractice?: () => void;
+  onCycleLiveViewMode?: () => void;
+  onToggleTheme?: () => void;
+  onToggleGrid?: () => void;
+  onOpenNotes?: () => void;
+  onOpenShortcuts?: () => void;
+  onOpenChapter12?: () => void;
 }
 
 /** Lazy-loaded drawers, settings dialog, snap preview, connectivity badge, and transient toast overlays. */
@@ -151,6 +172,20 @@ export function WorkspaceOverlays({
   onStartGuidedSession,
   onStartCustomSession,
   onOpenConceptSearch,
+  commandPaletteOpen = false,
+  onCloseCommandPalette,
+  shortcutsOpen = false,
+  onCloseShortcuts,
+  historyEntries,
+  isLiveItem = false,
+  practiceMode = false,
+  onTogglePractice,
+  onCycleLiveViewMode,
+  onToggleTheme,
+  onToggleGrid,
+  onOpenNotes,
+  onOpenShortcuts,
+  onOpenChapter12,
 }: WorkspaceOverlaysProps) {
   const effectiveProgressSyncError = progressSyncError ?? progressState === 'error';
   const effectiveProgressSyncLoading = progressSyncLoading ?? progressState === 'loading';
@@ -337,6 +372,90 @@ export function WorkspaceOverlays({
               onExportLearningHistory={onExportLearningHistory}
               onClearLearningHistory={onClearLearningHistory}
             />
+          </Suspense>
+        </ChunkBoundary>
+      )}
+
+      {commandPaletteOpen && onCloseCommandPalette && (
+        <ChunkBoundary
+          onReset={CommandPaletteModal.reset}
+          fallback={({ error, isChunkError, isOffline, retry }) => (
+            <div
+              className="fixed inset-0 z-[75] flex items-start justify-center pt-[12vh] px-3"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Command palette unavailable"
+            >
+              <div
+                className="fixed inset-0 bg-slate-950/45 dark:bg-black/65 backdrop-blur-[3px]"
+                aria-hidden="true"
+                onClick={onCloseCommandPalette}
+              />
+              <div className="relative z-10 w-full max-w-[440px] rounded-2xl border border-[var(--island-border)] bg-[var(--drawer-bg)] p-5 shadow-[0_24px_64px_rgba(15,23,42,0.28)]">
+                <ChunkFallbackNotice
+                  feature="Command palette"
+                  error={error}
+                  isChunkError={isChunkError}
+                  isOffline={isOffline}
+                  onRetry={retry}
+                  onClose={onCloseCommandPalette}
+                />
+              </div>
+            </div>
+          )}
+        >
+          <Suspense fallback={null}>
+            <CommandPaletteModal
+              open={commandPaletteOpen}
+              onClose={onCloseCommandPalette}
+              onSelectItem={onSelectAtlasItem}
+              historyEntries={historyEntries}
+              currentChapter={activeItem.chapter}
+              isLiveItem={isLiveItem}
+              practiceMode={practiceMode}
+              onTogglePractice={onTogglePractice}
+              onCycleLiveViewMode={onCycleLiveViewMode}
+              onToggleTheme={onToggleTheme}
+              onToggleGrid={onToggleGrid}
+              onOpenNotes={onOpenNotes}
+              onOpenSettings={onOpenAppearanceSettings}
+              onOpenShortcuts={onOpenShortcuts}
+              onOpenChapter12={onOpenChapter12}
+            />
+          </Suspense>
+        </ChunkBoundary>
+      )}
+
+      {shortcutsOpen && onCloseShortcuts && (
+        <ChunkBoundary
+          onReset={KeyboardShortcutsModal.reset}
+          fallback={({ error, isChunkError, isOffline, retry }) => (
+            <div
+              className="fixed inset-0 z-[75] flex items-center justify-center p-3"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Keyboard shortcuts unavailable"
+            >
+              <div
+                className="fixed inset-0 bg-slate-950/45 dark:bg-black/65 backdrop-blur-[3px]"
+                aria-hidden="true"
+                onClick={onCloseShortcuts}
+              />
+              <div className="relative z-10 w-full max-w-[440px] rounded-2xl border border-[var(--island-border)] bg-[var(--drawer-bg)] p-5 shadow-[0_24px_64px_rgba(15,23,42,0.28)]">
+                <ChunkFallbackNotice
+                  feature="Keyboard shortcuts"
+                  error={error}
+                  isChunkError={isChunkError}
+                  isOffline={isOffline}
+                  onRetry={retry}
+                  onClose={onCloseShortcuts}
+                />
+              </div>
+            </div>
+          )}
+        >
+          <Suspense fallback={null}>
+            <KeyboardShortcutsModal open={shortcutsOpen} onClose={onCloseShortcuts} />
           </Suspense>
         </ChunkBoundary>
       )}
