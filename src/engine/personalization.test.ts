@@ -46,11 +46,11 @@ test('clampToolbarOpacity and speed/scale clamps enforce bounds', () => {
 
 test('FONT_PRESETS, SURFACE_THEMES, ACCENT_PALETTES, and GRID_PATTERNS provide complete curated sets', () => {
   const ids = new Set(FONT_PRESETS.map((f) => f.id));
-  for (const required of ['shantell', 'system', 'arial', 'helvetica', 'verdana', 'georgia', 'times', 'courier', 'consolas', 'caveat']) {
+  for (const required of ['inter', 'shantell', 'system', 'arial', 'helvetica', 'verdana', 'georgia', 'times', 'courier', 'consolas', 'caveat']) {
     assert.ok(ids.has(required as never), `Missing standard font preset: ${required}`);
   }
   assert.equal(getFontPreset('georgia').label, 'Georgia');
-  assert.equal(getFontPreset('nonexistent').id, 'shantell');
+  assert.equal(getFontPreset('nonexistent').id, 'inter');
 
   assert.equal(SURFACE_THEMES.length, 4);
   assert.equal(ACCENT_PALETTES.length, 6);

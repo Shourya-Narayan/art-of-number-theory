@@ -74,7 +74,7 @@ export const TriggersTab = memo(function TriggersTab({ onJumpTo }: TriggersTabPr
 
       {/* Desktop Table */}
       <div className="hidden sm:block sketch-card overflow-x-auto">
-        <table className="w-full text-left border-collapse text-[12.5px]">
+        <table className="w-full text-left border-collapse text-[13.5px]">
           <thead>
             <tr className="bg-[var(--btn-hover)]/70 border-b border-[var(--island-border)] text-[11px] uppercase tracking-wide text-[var(--muted)]">
               <th className="py-2.5 px-3 w-[5%] font-bold">#</th>
@@ -111,10 +111,10 @@ export const TriggersTab = memo(function TriggersTab({ onJumpTo }: TriggersTabPr
                     ))}
                   </div>
                 </td>
-                <td className="py-2.5 px-3 text-[var(--ink)] leading-relaxed">
+                <td className="py-3 px-3.5 text-[var(--ink)] leading-[1.68]">
                   <MathText text={tr.firstStrike} />
                 </td>
-                <td className="py-2.5 px-3 text-[var(--muted)] leading-relaxed">
+                <td className="py-3 px-3.5 text-[var(--ink)]/82 leading-[1.68]">
                   <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[var(--red)] mr-1">
                     <AlertTriangle size={11} />
                     Watch out:

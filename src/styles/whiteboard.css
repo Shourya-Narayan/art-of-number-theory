@@ -1,11 +1,11 @@
 /* KaTeX theme harmonization & Reading/Math Scaling */
 .katex {
-  font-size: calc(1.04em * var(--math-scale, 1));
+  font-size: calc(1.03em * var(--math-scale, 1));
   color: var(--ink);
 }
 
 .katex-display {
-  margin: 0.4em 0 !important;
+  margin: 0.5em 0 !important;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
@@ -31,6 +31,7 @@
 
 .math-inline {
   display: inline;
+  padding-inline: 0.04em;
   overflow-wrap: break-word;
 }
 
@@ -105,9 +106,14 @@
 
 .algebraic-viewport > div {
   width: 100%;
-  max-width: 920px;
+  max-width: 960px;
   margin-inline: auto;
   zoom: calc(var(--content-zoom, 1) * var(--reading-scale, 1));
+}
+
+/* Optimal textbook reading measure (~68-76ch at 15.5px Inter) for proof reading */
+#algebraicWhiteboard.algebraic-viewport:not(.split-pane) > div {
+  max-width: 780px;
 }
 
 .algebraic-viewport.has-mode-toggle {

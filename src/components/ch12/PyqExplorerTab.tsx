@@ -290,7 +290,7 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
 
       {/* Main Searchable & Clickable PYQ Directory Table (Desktop) */}
       <div className="hidden sm:block sketch-card overflow-x-auto">
-        <table className="w-full text-left border-collapse text-[12px]">
+        <table className="w-full text-left border-collapse text-[13px]">
           <thead>
             <tr className="bg-[var(--btn-hover)]/70 border-b border-[var(--island-border)] text-[11px] uppercase tracking-wide text-[var(--muted)]">
               <th className="py-2 px-3 w-[8%] font-bold">Year</th>
@@ -353,7 +353,7 @@ export const PyqExplorerTab = memo(function PyqExplorerTab({
                     <ExternalLink size={10} />
                   </button>
                 </td>
-                <td className="py-2 px-3 text-[var(--muted)] leading-relaxed">
+                <td className="py-2.5 px-3 text-[var(--ink)]/82 leading-[1.65]">
                   <MathText text={row.keyIdea} />
                 </td>
               </tr>

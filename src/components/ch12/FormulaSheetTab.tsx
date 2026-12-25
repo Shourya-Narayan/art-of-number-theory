@@ -101,12 +101,12 @@ export const FormulaSheetTab = memo(function FormulaSheetTab({ onJumpTo }: Formu
 
           {/* Desktop Table */}
           <div className="hidden sm:block overflow-x-auto rounded-xl border border-[var(--island-border)]">
-            <table className="w-full text-left border-collapse text-[12.5px]">
+            <table className="w-full text-left border-collapse text-[13.5px]">
               <thead>
                 <tr className="bg-[var(--btn-hover)]/70 border-b border-[var(--island-border)] text-[11px] uppercase tracking-wide text-[var(--muted)]">
-                  <th className="py-2 px-3 w-[23%] font-bold">Concept / Result</th>
-                  <th className="py-2 px-3 w-[42%] font-bold">Exact Formula / Statement</th>
-                  <th className="py-2 px-3 w-[35%] font-bold">Conditions &amp; Edge Cases</th>
+                  <th className="py-2.5 px-3.5 w-[23%] font-bold">Concept / Result</th>
+                  <th className="py-2.5 px-3.5 w-[42%] font-bold">Exact Formula / Statement</th>
+                  <th className="py-2.5 px-3.5 w-[35%] font-bold">Conditions &amp; Edge Cases</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--island-border)]/70">
@@ -134,10 +134,10 @@ export const FormulaSheetTab = memo(function FormulaSheetTab({ onJumpTo }: Formu
                         ))}
                       </div>
                     </td>
-                    <td className="py-2.5 px-3 text-[var(--ink)] leading-relaxed">
+                    <td className="py-3 px-3.5 text-[var(--ink)] leading-[1.7]">
                       <MathText text={row.formula} />
                     </td>
-                    <td className="py-2.5 px-3 text-[var(--muted)] leading-relaxed">
+                    <td className="py-3 px-3.5 text-[var(--ink)]/80 leading-[1.68]">
                       <MathText text={row.traps} />
                     </td>
                   </tr>

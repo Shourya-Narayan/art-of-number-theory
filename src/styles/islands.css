@@ -1,8 +1,8 @@
-/* Hand-drawn sketch border cards */
+/* Calm, high-contrast reading cards over the whiteboard stage */
 .sketch-card {
-  background: var(--island-bg);
-  border: 1.75px solid var(--island-border);
-  border-radius: 14px 18px 15px 16px / 16px 14px 18px 15px;
+  background: var(--prose-card-bg, var(--island-bg));
+  border: 1.5px solid var(--island-border);
+  border-radius: 15px;
   box-shadow: var(--island-shadow);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -11,18 +11,22 @@
 }
 
 .sketch-statement {
-  background: color-mix(in srgb, var(--accent-soft) 45%, var(--island-bg));
-  border: 2px solid color-mix(in srgb, var(--accent) 42%, var(--island-border));
+  background: color-mix(in srgb, var(--accent-soft) 32%, var(--prose-card-bg, var(--island-bg)));
+  border: 1.75px solid color-mix(in srgb, var(--accent) 38%, var(--island-border));
 }
 
 .sketch-step-card {
-  background: var(--island-bg);
+  background: var(--prose-card-bg, var(--island-bg));
   border: 1.5px solid var(--chip-border);
-  border-radius: 13px 15px 14px 12px;
+  border-radius: 14px;
   content-visibility: auto;
   contain-intrinsic-size: auto 150px;
   overflow-wrap: break-word;
   transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sketch-step-card:hover:not(.is-active) {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--chip-border));
 }
 
 .sketch-step-card.is-active {
@@ -32,7 +36,7 @@
 
 .sketch-step-card.is-key {
   border-left: 4px solid var(--gold);
-  background: color-mix(in srgb, var(--gold-soft) 55%, var(--island-bg));
+  background: color-mix(in srgb, var(--gold-soft) 34%, var(--prose-card-bg, var(--island-bg)));
 }
 
 .sketch-step-card.is-spotlight {
@@ -41,23 +45,26 @@
 }
 
 .marker-wash-gold {
-  background: linear-gradient(104deg, color-mix(in srgb, var(--gold-soft) 88%, transparent) 0%, color-mix(in srgb, var(--gold-soft) 58%, transparent) 100%);
-  border: 1.5px solid color-mix(in srgb, var(--gold) 50%, transparent);
-  border-radius: 14px 12px 15px 13px;
+  background: color-mix(in srgb, var(--gold-soft) 52%, var(--prose-card-bg, var(--island-bg)));
+  border: 1.5px solid color-mix(in srgb, var(--gold) 40%, var(--island-border));
+  border-left: 4px solid var(--gold);
+  border-radius: 14px;
   overflow-wrap: break-word;
 }
 
 .marker-wash-red {
-  background: color-mix(in srgb, var(--red) 9%, var(--island-bg));
-  border: 1.5px dashed color-mix(in srgb, var(--red) 46%, transparent);
-  border-radius: 13px;
+  background: color-mix(in srgb, var(--red) 6.5%, var(--prose-card-bg, var(--island-bg)));
+  border: 1.5px solid color-mix(in srgb, var(--red) 34%, var(--island-border));
+  border-left: 4px solid color-mix(in srgb, var(--red) 82%, transparent);
+  border-radius: 14px;
   overflow-wrap: break-word;
 }
 
 .marker-wash-blue {
-  background: color-mix(in srgb, var(--blue) 9%, var(--island-bg));
-  border: 1.5px solid color-mix(in srgb, var(--blue) 36%, transparent);
-  border-radius: 13px;
+  background: color-mix(in srgb, var(--blue) 6.5%, var(--prose-card-bg, var(--island-bg)));
+  border: 1.5px solid color-mix(in srgb, var(--blue) 32%, var(--island-border));
+  border-left: 4px solid var(--blue);
+  border-radius: 14px;
   overflow-wrap: break-word;
 }
 

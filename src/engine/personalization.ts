@@ -78,6 +78,7 @@ export type PenWidthId = 'thin' | 'medium' | 'bold';
 export type FontCategory = 'Whiteboard' | 'Sans-Serif' | 'Serif' | 'Monospace' | 'Handwriting';
 
 export type FontPresetId =
+  | 'inter'
   | 'shantell'
   | 'system'
   | 'arial'
@@ -196,12 +197,22 @@ export interface FontPreset {
   category: FontCategory;
   uiStack: string;
   handStack: string;
+  /** Optional canvas UI label stack so hand-drawn visuals can keep whiteboard lettering when prose uses Inter. */
+  canvasUiStack?: string;
 }
 
 export const FONT_PRESETS: FontPreset[] = [
   {
+    id: 'inter',
+    label: 'Inter + Sketch Headings (Default)',
+    category: 'Whiteboard',
+    uiStack: '"Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    handStack: '"Caveat", cursive, system-ui, sans-serif',
+    canvasUiStack: '"Shantell Sans", "Inter", system-ui, sans-serif',
+  },
+  {
     id: 'shantell',
-    label: 'Shantell Sans (Default)',
+    label: 'Shantell Sans (Whiteboard)',
     category: 'Whiteboard',
     uiStack: '"Shantell Sans", cursive, system-ui, sans-serif',
     handStack: '"Caveat", cursive, system-ui, sans-serif',
@@ -355,7 +366,7 @@ export const DEFAULT_PERSONALIZATION: PersonalizationSettings = {
   defaultInk: 'gold',
   penWidth: 'medium',
   defaultSpeed: 0.5,
-  fontId: 'shantell',
+  fontId: 'inter',
   readingScale: 1.0,
   mathScale: 1.0,
   reducedMotion: false,

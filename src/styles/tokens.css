@@ -4,7 +4,7 @@
 [data-theme="light"] {
   color-scheme: light;
   --font-hand: "Caveat", cursive;
-  --font-ui: "Shantell Sans", cursive, system-ui, sans-serif;
+  --font-ui: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --reading-scale: 1;
   --math-scale: 1;
 
@@ -26,7 +26,8 @@
   --violet: #6741d9;
   --halo: rgba(255, 255, 255, 0.88);
 
-  --island-bg: rgba(255, 255, 255, 0.92);
+  --island-bg: rgba(255, 255, 255, 0.94);
+  --prose-card-bg: rgba(255, 255, 255, 0.985);
   --island-border: rgba(30, 30, 36, 0.11);
   --island-shadow: 0 4px 18px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05);
   --btn-hover: rgba(105, 101, 219, 0.09);
@@ -59,7 +60,8 @@
   --violet: #b197fc;
   --halo: rgba(18, 18, 18, 0.84);
 
-  --island-bg: rgba(24, 24, 28, 0.92);
+  --island-bg: rgba(24, 24, 28, 0.94);
+  --prose-card-bg: rgba(22, 22, 27, 0.98);
   --island-border: rgba(241, 245, 249, 0.12);
   --island-shadow: 0 6px 24px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.32);
   --btn-hover: rgba(139, 135, 255, 0.14);
@@ -79,7 +81,8 @@
   --muted: #6c6355;
   --ghost: #d4c8b2;
   --halo: rgba(251, 248, 241, 0.9);
-  --island-bg: rgba(251, 248, 241, 0.94);
+  --island-bg: rgba(251, 248, 241, 0.95);
+  --prose-card-bg: rgba(252, 249, 242, 0.985);
   --island-border: rgba(58, 49, 35, 0.13);
   --chip-bg: rgba(244, 238, 226, 0.96);
   --chip-border: rgba(58, 49, 35, 0.16);
@@ -96,7 +99,8 @@
   --muted: #93a7bf;
   --ghost: #33455e;
   --halo: rgba(15, 23, 34, 0.86);
-  --island-bg: rgba(20, 30, 44, 0.93);
+  --island-bg: rgba(20, 30, 44, 0.94);
+  --prose-card-bg: rgba(18, 27, 40, 0.98);
   --island-border: rgba(226, 238, 252, 0.13);
   --chip-bg: rgba(24, 36, 54, 0.95);
   --chip-border: rgba(226, 238, 252, 0.16);

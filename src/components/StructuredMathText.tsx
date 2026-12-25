@@ -6,7 +6,7 @@ import {
 } from '../engine/statementLayout';
 import { MathText } from './MathText';
 
-export type StructuredTone = 'accent' | 'blue' | 'gold';
+export type StructuredTone = 'accent' | 'blue' | 'gold' | 'red';
 
 interface StructuredMathTextProps {
   text: string;
@@ -23,19 +23,31 @@ const TONE_BADGE_CLASSES: Record<StructuredTone, string> = {
   accent: 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent-border)]',
   blue: 'bg-[var(--blue)]/12 text-[var(--blue)] border-[var(--blue)]/30',
   gold: 'bg-[var(--gold-soft)] text-[var(--gold)] border-[var(--gold)]/35',
+  red: 'bg-[var(--red)]/12 text-[var(--red)] border-[var(--red)]/35',
 };
 
 const TONE_RAIL_CLASSES: Record<StructuredTone, string> = {
   accent: 'border-[var(--accent-border)]',
   blue: 'border-[var(--blue)]/30',
   gold: 'border-[var(--gold)]/35',
+  red: 'border-[var(--red)]/35',
 };
 
 const TONE_NESTED_MARKER_CLASSES: Record<StructuredTone, string> = {
   accent: 'text-[var(--accent)]',
   blue: 'text-[var(--blue)]',
   gold: 'text-[var(--gold)]',
+  red: 'text-[var(--red)]',
 };
+
+function splitParagraphs(text: string): string[] {
+  if (!text.includes('\n\n')) return [text];
+  const parts = text
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  return parts.length > 0 ? parts : [text];
+}
 
 function renderBlocks(
   blocks: StructuredBlock[],
@@ -61,10 +73,22 @@ function renderBlocks(
             ? 'pt-1'
             : 'pt-2.5 border-t border-[var(--island-border)]/70'
           : '';
+      const paragraphs = splitParagraphs(block.text);
+      if (paragraphs.length === 1) {
+        return (
+          <p key={key} className={`m-0 whitespace-pre-line ${afterListSpacing}`}>
+            <MathText text={paragraphs[0]} disableLinks={disableLinks} />
+          </p>
+        );
+      }
       return (
-        <p key={key} className={`m-0 whitespace-pre-line ${afterListSpacing}`}>
-          <MathText text={block.text} disableLinks={disableLinks} />
-        </p>
+        <div key={key} className={`space-y-2.5 ${afterListSpacing}`}>
+          {paragraphs.map((para, pIdx) => (
+            <p key={`${key}-p-${pIdx}`} className="m-0 whitespace-pre-line">
+              <MathText text={para} disableLinks={disableLinks} />
+            </p>
+          ))}
+        </div>
       );
     }
 
@@ -212,16 +236,31 @@ export const StructuredMathText = memo(function StructuredMathText({
     [text, detectChoices, allowLooseIntro]
   );
 
-  // Fast path: plain single paragraph -> zero extra wrapper overhead
+  // Fast path: plain paragraph(s) with no list/choices overhead
   if (blocks.length === 1 && blocks[0].type === 'paragraph') {
+    const paragraphs = splitParagraphs(blocks[0].text);
+    if (paragraphs.length === 1) {
+      return (
+        <div className={`whitespace-pre-line ${className || ''}`}>
+          <MathText text={paragraphs[0]} disableLinks={disableLinks} />
+        </div>
+      );
+    }
     return (
-      <div className={`whitespace-pre-line ${className || ''}`}>
-        <MathText text={blocks[0].text} disableLinks={disableLinks} />
+      <div
+        data-structured-prose="true"
+        className={`space-y-2.5 ${className || ''}`}
+      >
+        {paragraphs.map((para, pIdx) => (
+          <p key={`p-${pIdx}`} className="m-0 whitespace-pre-line">
+            <MathText text={para} disableLinks={disableLinks} />
+          </p>
+        ))}
       </div>
     );
   }
 
-  const stackGap = variant === 'compact' ? 'space-y-1.5' : 'space-y-3';
+  const stackGap = variant === 'compact' ? 'space-y-2' : 'space-y-3';
 
   return (
     <div

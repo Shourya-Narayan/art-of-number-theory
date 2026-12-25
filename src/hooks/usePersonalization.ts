@@ -243,7 +243,7 @@ export function usePersonalization({
       rootStyle.setProperty('--reading-scale', String(personalization.readingScale));
       rootStyle.setProperty('--math-scale', String(personalization.mathScale));
     }
-    setCanvasFontStacks(preset.uiStack, preset.handStack);
+    setCanvasFontStacks(preset.canvasUiStack ?? preset.uiStack, preset.handStack);
   }, [personalization]);
 
   // Propagate restored theme back to parent App state before paint without mutating parent during render

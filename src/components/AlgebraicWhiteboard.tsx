@@ -460,7 +460,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
       onPointerUp={handleMiddlePointerUp}
       onPointerCancel={handleMiddlePointerUp}
     >
-      <div className="space-y-3.5 pb-4">
+      <div className="space-y-4 sm:space-y-5 pb-6">
         {/* Completed Guided Session Summary Card */}
         {completedSessionSummary && (
           <div
@@ -543,7 +543,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
         )}
 
         {/* Header Strip */}
-        <div className="sketch-card px-3.5 sm:px-4 py-3 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
+        <div className="sketch-card px-4 sm:px-5 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex items-center gap-1.5 flex-wrap">
               <span className="proof-badge">{item.badge}</span>
@@ -593,7 +593,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
               )}
             </div>
 
-            <h2 className="hand-heading text-[23px] sm:text-[26px] font-bold text-[var(--ink)] leading-snug sm:leading-tight m-0">
+            <h2 className="hand-heading text-[26px] sm:text-[31px] font-bold text-[var(--ink)] leading-snug sm:leading-tight m-0">
               {item.title}
             </h2>
 
@@ -868,8 +868,8 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           )}
 
         {/* Statement / Problem Box */}
-        <div className="sketch-card sketch-statement px-3.5 sm:px-4 py-3.5">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)] mb-1.5">
+        <div className="sketch-card sketch-statement px-4 sm:px-5 py-4 sm:py-4.5">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)] mb-2">
             {item.kind === 'Bridge'
               ? 'Foundation Bridge · Intuition & Setup'
               : item.kind === 'Def'
@@ -880,7 +880,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           </div>
           <StructuredMathText
             text={item.statement}
-            className="text-[15.5px] sm:text-[14px] leading-[1.68] sm:leading-relaxed text-[var(--ink)]"
+            className="text-[15.5px] sm:text-[16px] leading-[1.78] text-[var(--ink)]"
             variant="statement"
             tone="accent"
           />
@@ -948,22 +948,30 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
         {/* Core Idea Callout */}
         {(!practiceMode || keyIdeaVisible || solutionRevealed) && (
-          <div className="marker-wash-blue px-3.5 sm:px-4 py-3 space-y-2">
-            <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--blue)]">
-              <Lightbulb size={13} />
+          <div className="marker-wash-blue px-4 sm:px-5 py-4 space-y-3">
+            <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--blue)]">
+              <Lightbulb size={14} />
               <span>Core Idea</span>
             </div>
             <StructuredMathText
               text={item.keyIdea}
-              className="text-[14.5px] sm:text-[13.5px] leading-[1.65] sm:leading-relaxed text-[var(--ink)]"
+              className="text-[15px] leading-[1.75] text-[var(--ink)]"
               variant="compact"
               tone="blue"
               parseOptions={CALLOUT_PARSE_OPTIONS}
             />
             {item.whyItWorks && (
-              <div className="pt-2 border-t border-[var(--blue)]/20 text-[14px] sm:text-[13px] leading-[1.65] sm:leading-relaxed text-[var(--ink)]">
-                <span className="font-bold text-[var(--blue)]">Why this works: </span>
-                <MathText text={item.whyItWorks} />
+              <div className="pt-3 border-t border-[var(--blue)]/20 space-y-1">
+                <div className="text-[11.5px] font-bold uppercase tracking-wider text-[var(--blue)]">
+                  Why This Works
+                </div>
+                <StructuredMathText
+                  text={item.whyItWorks}
+                  className="text-[14.5px] sm:text-[15px] leading-[1.75] text-[var(--ink)]/92"
+                  variant="compact"
+                  tone="blue"
+                  parseOptions={CALLOUT_PARSE_OPTIONS}
+                />
               </div>
             )}
           </div>
@@ -971,23 +979,23 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
         {/* Small Concrete Example */}
         {(!practiceMode || solutionRevealed) && item.toyExample && (
-          <div id="toyExampleCard" className="sketch-card px-3.5 sm:px-4 py-3.5 space-y-2.5">
-            <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--green)]">
-              <Compass size={13} />
+          <div id="toyExampleCard" className="sketch-card px-4 sm:px-5 py-4 space-y-3">
+            <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--green)]">
+              <Compass size={14} />
               <span>Small Example · {item.toyExample.title}</span>
             </div>
-            <div className="text-[14px] sm:text-[13px] leading-[1.65] sm:leading-relaxed text-[var(--ink)]">
+            <div className="text-[14.5px] sm:text-[15px] leading-[1.75] text-[var(--ink)]/92">
               <MathText text={item.toyExample.setup} />
             </div>
             {item.toyExample.math.length > 0 && (
-              <div className="px-2.5 sm:px-3 py-2 rounded-lg bg-[var(--bg)]/75 border border-[var(--island-border)] space-y-1.5 overflow-x-auto">
+              <div className="px-3.5 sm:px-4 py-3 rounded-xl bg-[var(--bg)] border border-[var(--island-border)] space-y-2 overflow-x-auto">
                 {item.toyExample.math.map((latex, mIdx) => (
                   <MathBlock key={mIdx} latex={latex} />
                 ))}
               </div>
             )}
-            <div className="text-[14px] sm:text-[13px] leading-[1.65] sm:leading-relaxed text-[var(--ink)] pt-0.5">
-              <span className="font-bold text-[var(--green)]">What this shows: </span>
+            <div className="text-[14.5px] sm:text-[15px] leading-[1.75] text-[var(--ink)] pt-0.5">
+              <span className="font-semibold text-[var(--green)]">What this shows: </span>
               <MathText text={item.toyExample.result} />
             </div>
           </div>
@@ -1030,7 +1038,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
         {/* Step-by-Step Algebraic Derivation Cards */}
         {showSteps && (
-          <div className="space-y-2.5">
+          <div className="space-y-3.5">
             {steps.slice(0, maxVisibleStepIdx + 1).map((step, idx) => {
               const isActive = idx === activeStepIdx;
               const isSpotlight = Boolean(hoverTag && step.tag && hoverTag === step.tag);
@@ -1041,16 +1049,16 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                     stepRefs.current[idx] = el;
                   }}
                   onClick={() => onSelectStep(idx)}
-                  className={`sketch-step-card px-3.5 sm:px-4 py-3 cursor-pointer ${
+                  className={`sketch-step-card px-4 sm:px-5 py-4 cursor-pointer ${
                     isActive ? 'is-active' : ''
                   } ${step.isKeyManipulation ? 'is-key' : ''} ${
                     isSpotlight ? 'is-spotlight' : ''
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
-                    <span className="text-[13.5px] sm:text-[12.5px] font-bold text-[var(--ink)] flex items-center gap-1.5">
+                  <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                    <span className="text-[14.5px] sm:text-[15px] font-semibold tracking-[-0.01em] text-[var(--ink)] flex items-center gap-2 leading-snug">
                       <span
-                        className={`inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-bold shrink-0 ${
+                        className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-[11.5px] font-bold shrink-0 tabular-nums ${
                           isActive
                             ? 'bg-[var(--accent)] text-white'
                             : 'bg-[var(--btn-hover)] text-[var(--muted)]'
@@ -1061,7 +1069,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                       <span>{step.label}</span>
                     </span>
                     {step.isKeyManipulation && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold)]/40">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold)]/40">
                         <Star size={10} fill="currentColor" />
                         Key Step
                       </span>
@@ -1069,16 +1077,20 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                   </div>
 
                   {step.math && step.math.length > 0 && (
-                    <div className="my-2 px-2.5 sm:px-3 py-2 rounded-lg bg-[var(--bg)]/75 border border-[var(--island-border)] space-y-1.5 overflow-x-auto">
+                    <div className="my-3 px-3.5 sm:px-4 py-3 rounded-xl bg-[var(--bg)] border border-[var(--island-border)] space-y-2 overflow-x-auto">
                       {step.math.map((latex, mIdx) => (
                         <MathBlock key={mIdx} latex={latex} />
                       ))}
                     </div>
                   )}
 
-                  <div className="text-[14.5px] sm:text-[13px] leading-[1.68] sm:leading-relaxed text-[var(--ink)]">
-                    <MathText text={step.note} />
-                  </div>
+                  <StructuredMathText
+                    text={step.note}
+                    className="text-[15px] sm:text-[15.5px] leading-[1.78] text-[var(--ink)]/92"
+                    variant="compact"
+                    tone="accent"
+                    parseOptions={CALLOUT_PARSE_OPTIONS}
+                  />
                 </div>
               );
             })}
@@ -1111,14 +1123,14 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
         {/* Key Takeaway Band */}
         {showTakeaway && (
-          <div className="marker-wash-gold px-3.5 sm:px-4 py-3.5 space-y-1">
-            <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--gold)]">
-              <Star size={13} fill="currentColor" />
+          <div className="marker-wash-gold px-4 sm:px-5 py-4 space-y-1.5">
+            <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--gold)]">
+              <Star size={14} fill="currentColor" />
               <span>Key Takeaway</span>
             </div>
             <StructuredMathText
               text={item.takeaway}
-              className="text-[14.5px] sm:text-[13.5px] leading-[1.65] sm:leading-relaxed text-[var(--ink)] font-medium"
+              className="text-[15px] leading-[1.75] text-[var(--ink)] font-medium"
               variant="compact"
               tone="gold"
               parseOptions={CALLOUT_PARSE_OPTIONS}
@@ -1128,20 +1140,24 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
         {/* Optional Watch Out Callout */}
         {showTakeaway && item.pitfall && (
-          <div className="marker-wash-red px-3.5 sm:px-4 py-3 space-y-1">
-            <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--red)]">
-              <AlertTriangle size={13} />
+          <div className="marker-wash-red px-4 sm:px-5 py-4 space-y-1.5">
+            <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--red)]">
+              <AlertTriangle size={14} />
               <span>Watch Out</span>
             </div>
-            <div className="text-[14px] sm:text-[13px] leading-[1.65] sm:leading-relaxed text-[var(--ink)]">
-              <MathText text={item.pitfall} />
-            </div>
+            <StructuredMathText
+              text={item.pitfall}
+              className="text-[14.5px] sm:text-[15px] leading-[1.75] text-[var(--ink)]/92"
+              variant="compact"
+              tone="red"
+              parseOptions={CALLOUT_PARSE_OPTIONS}
+            />
           </div>
         )}
 
         {/* Quick Check */}
         {showTakeaway && item.quickCheck && (
-          <div id="quickCheckCard" className="sketch-card px-3.5 sm:px-4 py-3.5 space-y-3">
+          <div id="quickCheckCard" className="sketch-card px-4 sm:px-5 py-4 space-y-3.5">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2 flex-wrap">
                 <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide text-[var(--accent)]">
@@ -1177,7 +1193,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
               )}
             </div>
 
-            <div className="text-[14.5px] sm:text-[13.5px] leading-[1.65] sm:leading-relaxed font-medium text-[var(--ink)]">
+            <div className="text-[15px] leading-[1.7] font-medium text-[var(--ink)]">
               <MathText text={item.quickCheck.question} />
             </div>
 
@@ -1218,7 +1234,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                       <span className="inline-flex items-center justify-center w-5 h-5 rounded-md text-[11px] font-bold bg-[var(--bg)]/80 border border-[var(--island-border)] shrink-0 mt-0.5">
                         {letter}
                       </span>
-                      <span className="text-[14px] sm:text-[13px] leading-relaxed sm:leading-snug min-w-0">
+                      <span className="text-[14.5px] leading-[1.62] min-w-0">
                         <MathText text={optionText} disableLinks />
                       </span>
                     </span>
@@ -1242,7 +1258,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
             {selectedCheckOption !== null && (
               <div
                 id="quickCheckFeedback"
-                className="pt-2.5 border-t border-[var(--island-border)] text-[14px] sm:text-[13px] leading-[1.65] sm:leading-relaxed text-[var(--ink)] space-y-1"
+                className="pt-3 border-t border-[var(--island-border)] text-[14.5px] leading-[1.72] text-[var(--ink)] space-y-1.5"
               >
                 <div
                   className={`inline-flex items-center gap-1.5 text-[12px] font-bold ${

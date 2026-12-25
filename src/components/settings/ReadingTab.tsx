@@ -133,10 +133,10 @@ export function ReadingTab({ settings, onUpdateSettings }: ReadingTabProps) {
 
         {/* Live Typography & KaTeX Preview */}
         <div
-          className="px-3.5 py-2.5 rounded-lg bg-[var(--chip-bg)] border border-[var(--island-border)] text-[var(--ink)] leading-relaxed"
+          className="px-4 py-3 rounded-lg bg-[var(--chip-bg)] border border-[var(--island-border)] text-[var(--ink)] leading-[1.75]"
           style={{
             fontFamily: activeFont.uiStack,
-            fontSize: `${Math.round(13 * settings.readingScale * 10) / 10}px`,
+            fontSize: `${Math.round(15 * settings.readingScale * 10) / 10}px`,
           }}
         >
           <Suspense
