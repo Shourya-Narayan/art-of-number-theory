@@ -63,6 +63,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For composite divisors built from $2^k, 9,$ and $11$ (such as $72, 88, 396,$ or $792$), apply the trailing-digit test first and pair $x + y \\pmod 9$ with $x - y \\pmod{11}$ via the parity check $x + y \\equiv x - y \\pmod 2$.',
+    pitfall:
+      'Factor $792$ into pairwise coprime moduli $8 \\cdot 9 \\cdot 11$ (not non-coprime factors like $12 \\cdot 66$), and remember that $x + y = 17, x - y = -3$ gives $(x, y) = (7, 10)$, which must be rejected because $y = 10$ is not a decimal digit.',
     relations: [
       { kind: 'requires', target: '1/thm-1.8' },
       { kind: 'requires', target: '3/thm-3.8' },
@@ -120,6 +122,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When digits shift in fixed blocks of length $r$, rewrite the number in base $10^r$: the resulting linear relation naturally produces factors of $10^r \\pm 1$ (here $1001 = 7 \\cdot 11 \\cdot 13$).',
+    pitfall:
+      'Do not forget the leading-digit constraints $a \\neq 0$ and $d \\neq 0$, which enforce $100 \\le X, Y \\le 999$; checking $Y \\le 999$ rules out $k \\ge 2$ since $538 \\cdot 2 = 1076 > 999$.',
     relations: [
       { kind: 'requires', target: '1/lem-1.9' },
       { kind: 'requires', target: '1/thm-1.8' },
@@ -207,6 +211,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For Diophantine equations $P(n) = y^2$ with $\\deg P = 4$, scaling by $4$ when the cubic coefficient is odd lets you sandwich $4P(n)$ between integer squares without parity casework (generalized in Theorem 11.4).',
+    pitfall:
+      'Do not attempt $(n^2 + n/2)^2 < M(n) < (n^2 + n/2 + 1)^2$ directly without scaling by $4$ or splitting on parity, because $n^2 + n/2$ is not an integer when $n$ is odd; also remember $n \\ge 2$ excludes the root $n = -1$.',
     relations: [
       { kind: 'requires', target: '3/def-3.10' },
       { kind: 'motivates', target: '11/thm-11.4' },
@@ -261,6 +267,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Any difference of two factorials $B! - A!$ expands directly into maximal factorial-base digits $\\sum_{k=A}^{B-1} k \\cdot k!$, so Theorem 3.13 reads off the exact digits whenever the intervals $[A, B - 1]$ are disjoint.',
+    pitfall:
+      'Watch the sign of the lone $16!$ term: index $i = 16$ is even, so $(-1)^{16-1} f_{16} = -1$ (not $+1$), and never read negative coefficients from $-32!$ directly as factorial-base digits.',
     relations: [
       { kind: 'requires', target: '3/thm-3.13' },
     ],
@@ -285,7 +293,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         label: '1. Part (a): Columnwise subtraction 9n = 10n − n',
         math: [
           'n = \\overline{a_k a_{k-1} \\dots a_1 a_0}, \\qquad 1 \\le a_k < a_{k-1} < \\dots < a_1 < a_0 \\le 9',
-          '\\text{Units: } 10 - a_0, \\quad \\text{Tens: } a_0 - a_1 - 1, \\quad \\text{Higher } (1 \\le i \\le k-1):\\; a_i - a_{i+1}, \\quad \\text{Lead: } a_k',
+          '\\text{Units } (10^0):\\; 10 - a_0, \\quad \\text{Tens } (10^1):\\; a_0 - a_1 - 1, \\quad 10^{i+1} \\; (1 \\le i \\le k-1):\\; a_i - a_{i+1}, \\quad 10^{k+1}:\\; a_k',
         ],
         note: 'For a single digit ($k = 0$), $9a_0$ has tens digit $a_0 - 1$ and units digit $10 - a_0$, summing to $9$. For $k \\ge 1$, the units column borrows $1$ from the tens column; since $a_0 > a_1$ gives $a_0 - 1 \\ge a_1$ and $a_i > a_{i+1}$ for all $i \\ge 1$, no further borrows occur.',
         isKeyManipulation: true,
@@ -326,6 +334,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For iterated digit sums of large powers, pair the coarse bound $N < 10^D \\implies S(N) \\le 9D$ (until the range shrinks below $18$) with a modulo-$9$ evaluation.',
+    pitfall:
+      'Do not treat $S(x)$ as increasing in $x$ when bounding $B = S(A)$: although $A \\le 159{,}984$ has $S(159{,}984) = 36$, the smaller integer $99{,}999$ achieves $S(99{,}999) = 45$, so maximize $S$ over the entire interval $[1, 159{,}984]$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.3' },
       { kind: 'requires', target: '3/thm-3.8' },
@@ -381,6 +391,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Prefix induction $N_d = d \\cdot 10^n + p^n M = p^n((10/p)^n d + M)$ constructs $n$-digit multiples of $p^n$ ($p \\in \\{2, 5\\}$) whenever the allowed digit set contains a complete residue system modulo $p$ (reused in Problem L2.17).',
+    pitfall:
+      'Appending a new odd digit on the right ($10N + d$) fails because it changes the whole number modulo $5^n$; prepending on the left ($d \\cdot 10^n + N$) automatically preserves divisibility by $5^n$ since $5^n \\mid 10^n$.',
     relations: [
       { kind: 'requires', target: '1/lem-1.16' },
       { kind: 'requires', target: '1/thm-1.8' },
@@ -436,6 +448,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Any set of integers whose base-$b$ digits are restricted to a $d$-element subset $D \\subseteq \\{0, \\dots, b - 1\\}$ is ordered identically to base $d$, because lexicographic order on digit strings matches numeric order in every base (used again in Problem L3.5).',
+    pitfall:
+      'Check whether the sequence starts at $1$ ($1$-indexed, matching $1 = (1)_2 \\mapsto (1)_3 = 1$) or at $0$ ($0$-indexed); shifting by $0$ changes the $100$-th term to $\\Phi(99)$ instead of $\\Phi(100)$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.1' },
       { kind: 'motivates', target: '3/l3.5' },
@@ -558,6 +572,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In base $b$, divisors of $b$ inspect only the units digit (just as $2$ and $5$ do in base $10$), while divisors of $b - 1$ inspect the base-$b$ digit sum (just as $3$ and $9$ do in base $10$).',
+    pitfall:
+      'Do not carry decimal habits into base $9$: in base $9$, divisibility by $3$ depends only on the units digit $a_0$ (not the digit sum), because $3 \\mid 9$, whereas divisibility by $8 = 9 - 1$ uses the digit sum.',
     relations: [
       { kind: 'requires', target: '3/thm-3.7' },
     ],
@@ -612,6 +628,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Both facts generalize to any base $b$: permuting base-$b$ digits preserves the residue modulo $b - 1$, and every even-length base-$b$ palindrome is divisible by $b + 1$ (used in Problem L2.10).',
+    pitfall:
+      'Part (b) requires an even number of digits: odd-length palindromes have a middle digit that does not pair off and pairs of mirror digits that share the same sign, so numbers like $101$ and $131$ are not divisible by $11$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.8' },
       { kind: 'motivates', target: '3/l2.10' },
@@ -666,6 +684,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Choosing a prime modulus $p$ for a linear check sum $\\sum k a_k \\pmod p$ ensures there are no zero divisors, which is why ISBN-10 uses modulo $11$ (with $\\mathrm{X} = 10$) rather than modulo $10$.',
+    pitfall:
+      'Transposition detection fails for a composite modulus such as $10$: swapping two digits differing by $5$ at positions $2$ apart changes the weighted sum by $2 \\cdot 5 = 10 \\equiv 0 \\pmod{10}$, escaping detection.',
     relations: [
       { kind: 'requires', target: '2/lem-2.6' },
     ],
@@ -718,6 +738,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Keep $111111 = 3 \\cdot 7 \\cdot 11 \\cdot 13 \\cdot 37$ in mind (it reappears in Problem L2.15 via $10101 = R_6 / 11$), and whenever a repunit has a square base $b = m^2$, factor $b^n - 1 = (m^n - 1)(m^n + 1)$.',
+    pitfall:
+      'In part (b), check explicitly that $k = (3^n - 1)/2$ is an integer (using that $3^n$ is odd); the analogous formula fails for even square bases such as $b = 4$, where $R_2^{(4)} = 5$ is not triangular.',
     relations: [
       { kind: 'requires', target: '3/def-3.10' },
       { kind: 'requires', target: '3/thm-3.8' },
@@ -771,13 +793,15 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'a = 6 \\implies 4b + c = 12 \\; (0 \\le b, c \\le 6) \\implies (b, c) \\in \\{(3, 0), (2, 4)\\}',
           '(630)_7 = 6 \\cdot 49 + 3 \\cdot 7 = 315, \\qquad 630 = 2 \\cdot 315',
         ],
-        note: 'Every $1$- or $2$-digit base-$7$ number is less than $49$. For $k = 2$, $100a + 10b + c = 2(49a + 7b + c)$ simplifies to $2a = 4b + c$; setting the maximal leading digit $a = 6$ gives $(b, c) \\in \\{(3, 0), (2, 4)\\}$, and $(630)_7 = 315$ beats $(624)_7 = 312$.',
+        note: 'Every $1$- or $2$-digit base-$7$ number is less than $49$, and any $3$-digit base-$7$ number with $a \\le 5$ is strictly less than $(600)_7 = 294$. For $k = 2$, $100a + 10b + c = 2(49a + 7b + c)$ simplifies to $2a = 4b + c$; setting the maximal leading digit $a = 6$ gives $(b, c) \\in \\{(3, 0), (2, 4)\\}$, and $(630)_7 = 315$ beats $(624)_7 = 312$.',
         tag: 'd710-max',
         chips: [{ text: 'Max $7\\text{–}10$ double $= 315$', tone: 'green', tag: 'd710-max' }],
       },
     ],
     takeaway:
       'When the same digit string is evaluated in two bases $b_1 < b_2$, isolating the leading term $(b_2^k - c b_1^k)a_k$ against the maximal tail $c(b_1^k - 1)$ bounds the number of digits $k$ before any casework.',
+    pitfall:
+      'In part (a), $d \\equiv 4 \\pmod 9$ pins down $d = 4$ uniquely only because $4 \\not\\equiv 0 \\pmod 9$ (had the remainder been $0 \\pmod 9$, both $d = 0$ and $d = 9$ would remain possible). In part (b), remember that base-$7$ digits satisfy $0 \\le b, c \\le 6$, ruling out $(b, c) = (1, 8)$ in $4b + c = 12$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.1' },
       { kind: 'requires', target: '3/thm-3.8' },

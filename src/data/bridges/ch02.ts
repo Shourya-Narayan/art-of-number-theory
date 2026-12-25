@@ -30,9 +30,9 @@ export const CH02_BRIDGES: ProofItemData[] = [
       {
         label: '2. Divisibility as coordinatewise ≤',
         math: [
-          'a \\mid b \\iff v_p(a) \\le v_p(b) \\quad \\text{for every prime } p',
+          'a \\mid b \\iff v_p(a) \\le v_p(b) \\quad \\text{for every prime } p \\qquad (a, b \\in \\mathbb{Z}_{>0})',
         ],
-        note: 'For instance, $a^2 \\mid b^2$ means $2v_p(a) \\le 2v_p(b)$ at every prime $p$. Dividing both sides by $2$ gives $v_p(a) \\le v_p(b)$ for all $p$, proving $a \\mid b$ without tracking individual factors.',
+        note: 'For positive integers $a, b$, $a^2 \\mid b^2$ means $2v_p(a) \\le 2v_p(b)$ at every prime $p$. Dividing both sides by $2$ gives $v_p(a) \\le v_p(b)$ for all $p$, proving $a \\mid b$ without tracking individual factors.',
         isKeyManipulation: true,
         tag: 'b20-div',
         chips: [{ text: '$a \\mid b \\iff \\forall p,\\; v_p(a) \\le v_p(b)$', tone: 'gold', tag: 'b20-div' }],
@@ -50,15 +50,15 @@ export const CH02_BRIDGES: ProofItemData[] = [
       {
         label: '4. Perfect powers and coprime splitting',
         math: [
-          'n = m^k \\iff k \\mid v_p(n) \\; (\\forall p); \\qquad \\gcd(a, b) = 1 \\iff \\min(v_p(a), v_p(b)) = 0 \\; (\\forall p)',
+          'n = m^k \\; (m \\in \\mathbb{Z}_{>0}) \\iff k \\mid v_p(n) \\; (\\forall p); \\qquad \\gcd(a, b) = 1 \\iff \\min(v_p(a), v_p(b)) = 0 \\; (\\forall p)',
         ],
-        note: 'When $\\gcd(a, b) = 1$, no prime divides both $a$ and $b$, so for every prime $p$ at least one of $v_p(a), v_p(b)$ is $0$. Thus if $ab = c^k$ with $a, b > 0$, each prime exponent $v_p(c^k) = k v_p(c)$ sits wholly in $a$ or wholly in $b$, forcing both $a$ and $b$ to be $k$-th powers.',
+        note: 'When $\\gcd(a, b) = 1$, no prime divides both $a$ and $b$, so for every prime $p$ at least one of $v_p(a), v_p(b)$ is $0$. Thus if $ab = c^k$ with $a, b, c, k \\in \\mathbb{Z}_{>0}$, each prime exponent $v_p(c^k) = k v_p(c)$ sits wholly in $a$ or wholly in $b$, forcing both $a$ and $b$ to be $k$-th powers.',
         tag: 'b20-pow',
         chips: [{ text: 'Coprime $\\iff$ disjoint prime supports', tone: 'green', tag: 'b20-pow' }],
       },
     ],
     takeaway:
-      'Whenever a problem involves divisibility, $\\gcd$, $\\operatorname{lcm}$, or perfect powers, rewriting the statement in terms of $v_p$ decouples the primes and reduces it to inequalities or linear congruences on nonnegative integers.',
+      'Whenever a problem involves divisibility, $\\gcd$, $\\operatorname{lcm}$, or perfect powers, rewriting the statement in terms of $v_p$ decouples the primes and reduces it to inequalities or divisibility conditions on nonnegative integers.',
     pitfall:
       'The two-variable identity $\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$ does not generalize naively to three numbers: for $a = b = c = 2$, we have $\\min(1,1,1) + \\max(1,1,1) = 2 \\neq 3$, because the middle exponent is omitted.',
     relations: [
@@ -109,7 +109,7 @@ export const CH02_BRIDGES: ProofItemData[] = [
         math: [
           '\\text{Cross multiples of } p \\text{ starting at } p^2,\\; p^2 + p,\\; p^2 + 2p, \\dots \\quad (\\text{every } kp < p^2 \\text{ has a prime factor } < p)',
         ],
-        note: 'When sieving up to $N = 100$, crossing out multiples of $2, 3, 5,$ and $7$ removes every composite, because any composite $m \\le 100$ has a prime divisor at most $7$. For a fixed prime $p$, any smaller multiple $kp$ with $2 \\le k < p$ already shares a prime factor strictly below $p$ and was crossed out earlier.',
+        note: 'When sieving up to $N = 100$, crossing out multiples of $2, 3, 5,$ and $7$ removes every composite, because any composite $m \\le 100$ has a prime divisor $p \\le \\sqrt{100} = 10$, hence $p \\in \\{2, 3, 5, 7\\}$. For a fixed prime $p$, any smaller multiple $kp$ with $2 \\le k < p$ already shares a prime factor strictly below $p$ and was crossed out earlier.',
         isKeyManipulation: true,
         tag: 'b21-sieve',
         chips: [{ text: 'Sieve up to $100$ needs only $2, 3, 5, 7$', tone: 'violet', tag: 'b21-sieve' }],
@@ -117,9 +117,10 @@ export const CH02_BRIDGES: ProofItemData[] = [
       {
         label: '4. The 6k ± 1 residue filter',
         math: [
-          'p > 3 \\implies p \\not\\equiv 0, 2, 3, 4 \\pmod{6} \\implies p \\equiv 1 \\text{ or } 5 \\equiv \\pm 1 \\pmod{6}',
+          'p = 6k + r \\; (r \\in \\{0, 1, 2, 3, 4, 5\\}), \\quad 2 \\nmid p \\implies r \\notin \\{0, 2, 4\\}, \\quad 3 \\nmid p \\implies r \\notin \\{0, 3\\}',
+          '\\therefore\\; r \\in \\{1, 5\\} \\implies p = 6k + 1 \\text{ or } 6k + 5 = 6(k+1) - 1 \\quad (p \\equiv \\pm 1 \\pmod{6})',
         ],
-        note: 'Removing multiples of $2$ and $3$ leaves only the two residue classes $1$ and $5$ modulo $6$, i.e., $6k \\pm 1$. This condition is necessary for every prime $p > 3$, though not sufficient, as composite numbers like $25 = 6(4) + 1$ also fall in these classes.',
+        note: 'By the Division Algorithm (Thm 1.3), write any prime $p > 3$ as $p = 6k + r$ with $0 \\le r \\le 5$. Since $p > 3$ is prime, $2 \\nmid p$ rules out $r \\in \\{0, 2, 4\\}$ and $3 \\nmid p$ rules out $r \\in \\{0, 3\\}$, leaving $r \\in \\{1, 5\\}$ (i.e., $6k \\pm 1$). This condition is necessary for every prime $p > 3$, though not sufficient, as composites like $25 = 6(4) + 1$ also satisfy it.',
         tag: 'b21-6k',
         chips: [{ text: 'Every prime $> 3$ is $6k \\pm 1$', tone: 'green', tag: 'b21-6k' }],
       },

@@ -99,16 +99,16 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '4. Certify primality of 271 and 331',
         math: [
-          '\\lfloor\\sqrt{271}\\rfloor = 16,\\; \\lfloor\\sqrt{331}\\rfloor = 18 \\implies \\text{check } p \\in \\{2,3,5,7,11,13,17\\}',
+          '\\lfloor\\sqrt{271}\\rfloor = 16 \\; (p \\le 13), \\qquad \\lfloor\\sqrt{331}\\rfloor = 18 \\; (p \\le 17)',
           '27{,}000{,}001 = 7 \\cdot 43 \\cdot 271 \\cdot 331',
         ],
-        note: 'Since $\\lfloor\\sqrt{271}\\rfloor = 16$ and $\\lfloor\\sqrt{331}\\rfloor = 18$, Theorem 2.4 requires checking primes up to $17$. Direct division ($271 = 7\\cdot 38+5 = 11\\cdot 24+7 = 13\\cdot 20+11 = 17\\cdot 15+16$ and $331 = 7\\cdot 47+2 = 11\\cdot 30+1 = 13\\cdot 25+6 = 17\\cdot 19+8$) confirms both are prime.',
+        note: 'Both $271$ and $331$ end in $1$ and have digit sums $10$ and $7$, ruling out $2, 3,$ and $5$. By Theorem 2.4, $271$ requires testing only $p \\in \\{7, 11, 13\\}$ ($271 = 7\\cdot 38+5 = 11\\cdot 24+7 = 13\\cdot 20+11$) and $331$ requires $p \\in \\{7, 11, 13, 17\\}$ ($331 = 7\\cdot 47+2 = 11\\cdot 30+1 = 13\\cdot 25+6 = 17\\cdot 19+8$), confirming that both are prime.',
         tag: 'cyc-done',
         chips: [{ text: '$7 \\cdot 43 \\cdot 271 \\cdot 331$', tone: 'green', tag: 'cyc-done' }],
       },
     ],
     takeaway:
-      'Two algebraic patterns worth keeping in mind: $n^{3a+2} + n^{3b+1} + 1$ is always divisible by $n^2 + n + 1$, and whenever $x = 3t^2$, the quadratic $x^2 - x + 1 = (x + 1)^2 - (3t)^2$ factors as a difference of squares.',
+      'Two algebraic patterns worth keeping in mind: $n^{3a+2} + n^{3b+1} + 1$ ($a, b \\in \\mathbb{Z}_{\\ge 0}$) is divisible by $n^2 + n + 1$, and whenever $x = 3t^2$, the quadratic $x^2 - x + 1 = (x + 1)^2 - (3t)^2$ factors as a difference of squares.',
     pitfall:
       'In complete factorization problems, do not stop at $301 \\cdot 89{,}701$ just because small primes miss $89{,}701$: whenever $x^2 - x + 1$ has $x = 3t^2$, it splits further as $(3t^2 + 1)^2 - (3t)^2$, and you still must certify that the final factors ($271$ and $331$) are prime up to their square roots.',
     relations: [
@@ -278,16 +278,16 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'd \\mid n^2 \\iff d = p^x q^y \\;\\text{ with }\\; 0 \\le x \\le 2a,\\; 0 \\le y \\le 2b',
         ],
         note: 'Squaring $n = 2^{31} \\cdot 3^{19}$ doubles both exponents to $n^2 = 2^{62} \\cdot 3^{38}$. By Theorem 2.13(5), the divisors of $n^2$ correspond to the $(2a + 1) \\times (2b + 1)$ grid with $a = 31, b = 19$, giving $\\tau(n^2) = 63 \\cdot 39 = 2457$ divisors.',
-        tag: 'a95-tau',
-        chips: [{ text: '$\\tau(n^2) = 2457$', tone: 'blue', tag: 'a95-tau' }],
+        tag: 'grid',
+        chips: [{ text: '$\\tau(n^2) = 2457$', tone: 'blue', tag: 'grid' }],
       },
       {
         label: '2. Pair d with n²/d to count divisors below n',
         math: ['d = \\frac{n^2}{d} \\iff d = n \\implies \\#\\{d \\mid n^2 : d < n\\} = \\frac{\\tau(n^2) - 1}{2} = \\frac{2457 - 1}{2} = 1228'],
         note: 'The pairing $d \\leftrightarrow n^2/d$ (or $(x, y) \\leftrightarrow (2a - x, 2b - y)$ on exponents) fixes only $d = n$. Every other pair has one element strictly less than $n$ and one strictly greater, so exactly $(\\tau(n^2) - 1)/2 = 1228$ divisors of $n^2$ are less than $n$.',
         isKeyManipulation: true,
-        tag: 'a95-inv',
-        chips: [{ text: '$(\\tau(n^2)-1)/2 = 1228$', tone: 'gold', tag: 'a95-inv' }],
+        tag: 'inv',
+        chips: [{ text: '$(\\tau(n^2)-1)/2 = 1228$', tone: 'gold', tag: 'inv' }],
       },
       {
         label: '3. Subtract the proper divisors of n',
@@ -296,8 +296,11 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           '\\#\\{d \\mid n^2 : d < n,\\; d \\nmid n\\} = 1228 - 639 = 589',
         ],
         note: 'Every proper divisor of $n$ divides $n^2$ and is strictly less than $n$, corresponding to the subgrid $[0, a] \\times [0, b]$ minus $(a, b)$. There are $\\tau(n) - 1 = 32 \\cdot 20 - 1 = 639$ such divisors, leaving $1228 - 639 = 589$.',
-        tag: 'a95-sub',
-        chips: [{ text: '$1228 - 639 = 589$', tone: 'violet', tag: 'a95-sub' }],
+        tag: 'boxn',
+        chips: [
+          { text: '$\\tau(n) - 1 = 639$', tone: 'violet', tag: 'boxn' },
+          { text: '$1228 - 639 = 589$', tone: 'green', tag: 'target' },
+        ],
       },
       {
         label: '4. Observe the general count ab',
@@ -305,8 +308,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           '\\frac{(2a+1)(2b+1)-1}{2} - \\bigl((a+1)(b+1)-1\\bigr) = ab = 31 \\cdot 19 = 589',
         ],
         note: 'Expanding the difference algebraically simplifies to $((2a+1)(2b+1) - 1)/2 - ((a+1)(b+1) - 1) = ab = 31 \\cdot 19 = 589$. Geometrically, removing the divisors of $n$ leaves two $a \\times b$ rectangles swapped by $d \\leftrightarrow n^2/d$, so half of their $2ab$ points lie below $n$.',
-        tag: 'a95-done',
-        chips: [{ text: 'Exact count $= ab = 589$', tone: 'green', tag: 'a95-done' }],
+        tag: 'target',
+        chips: [{ text: 'Exact count $= ab = 589$', tone: 'green', tag: 'target' }],
       },
     ],
     altSolutions: [
@@ -441,7 +444,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'r := \\max\\{v_2(k) : m \\le k \\le m + n\\} \\ge 1',
           'a = 2^r u < b = 2^r v \\; (u, v \\text{ odd}) \\implies c := 2^r(u + 1) \\in (a, b),\\; v_2(c) \\ge r + 1',
         ],
-        note: 'Since $n \\ge 1$, the interval $[m, m + n]$ contains at least one even integer, so $r = \\max_{m \\le k \\le m+n} v_2(k) \\ge 1$. If two terms $a = 2^r u < b = 2^r v$ (with $u, v$ odd) both attained $v_2 = r$, then $u + 1$ is even and $c = 2^r(u + 1) \\in (a, b) \\subset [m, m + n]$ would satisfy $v_2(c) \\ge r + 1$, contradicting the maximality of $r$.',
+        note: 'Since $n \\ge 1$, the interval $[m, m + n]$ contains at least one even integer, so $r = \\max_{m \\le k \\le m+n} v_2(k) \\ge 1$. If two terms $a = 2^r u < b = 2^r v$ (with $u, v$ odd) both attained $v_2 = r$, then $u < v$ being odd forces $u + 2 \\le v$, so $u < u + 1 < v$ and $c = 2^r(u + 1)$ lies strictly inside $(a, b) \\subset [m, m + n]$ with $u + 1$ even and $v_2(c) \\ge r + 1$, contradicting the maximality of $r$.',
         isKeyManipulation: true,
         tag: 'harm2-uniq',
         chips: [{ text: 'Unique $a$ with $v_2(a) = r$', tone: 'gold', tag: 'harm2-uniq' }],
@@ -516,6 +519,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a problem restricts to primes $p \\ge 5$, test the expression modulo $3$ (and modulo $4$ or $6$): every prime $p \\ge 5$ satisfies $p \\equiv \\pm 1 \\pmod{6}$, so $24 \\mid (p^2 - 1)$.',
+    pitfall:
+      'Proving $3 \\mid (p^2 + 2)$ alone does not finish the proof: you must check $p^2 + 2 > 3$ so $3$ is a proper divisor, and note why the hypothesis $p \\ge 5$ is tight (at $p = 3$, $3^2 + 2 = 11$ is prime).',
     relations: [
       { kind: 'requires', target: '1/thm-1.3' },
       { kind: 'motivates', target: '2/l2.16' },
@@ -567,6 +572,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To show $n!$ ($n \\ge 2$) is not a square, take the largest prime $p \\le n$: whenever $n < 2p$, $p$ divides only one factor in $n!$ and yields $v_p(n!) = 1$ (which holds for all $n \\ge 2$ by Bertrand\'s Postulate).',
+    pitfall:
+      'Do not test $n! + (n + 1)! + (n + 2)!$ by brute-force evaluation for large $n$ or overlook that $(n + 2)^2$ is already a square; factoring out $n!$ first isolates $n!$ so a single odd prime valuation $v_p(n!) = 1$ rules out $2 \\le n \\le 10$ cleanly.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
     ],
@@ -606,13 +613,15 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           '(2x - 5, 2y - 3) = (1, 17) \\implies (x, y) = (3, 10)',
           '(2x - 5, 2y - 3) = (17, 1) \\implies (x, y) = (11, 2)',
         ],
-        note: 'Solving $(2x - 5, 2y - 3) = (1, 17)$ and $(17, 1)$ gives $(x, y) = (3, 10)$ and $(11, 2)$. Checking both in $2xy - 3x - 5y$: $60 - 9 - 50 = 1$ and $44 - 33 - 10 = 1$.',
+        note: 'Because $17$ is odd, both factors in $(1, 17)$ and $(17, 1)$ are odd, so solving $2x - 5 = d_1, 2y - 3 = d_2$ yields integers: $(x, y) = (3, 10)$ and $(11, 2)$. Checking both in $2xy - 3x - 5y$: $60 - 9 - 50 = 1$ and $44 - 33 - 10 = 1$.',
         tag: 'l13-ans',
         chips: [{ text: '$(3, 10)$ and $(11, 2)$', tone: 'green', tag: 'l13-ans' }],
       },
     ],
     takeaway:
       'For $cxy + ax + by = k$ with $c \\neq 1$, multiplying by $c$ first yields $(cx + b)(cy + a) = ck + ab$ in $\\mathbb{Z}$; always check domain lower bounds explicitly before discarding negative factor pairs.',
+    pitfall:
+      'On non-monic SFFT equations $(cx + b)(cy + a) = K$, check both the domain lower bounds and the congruence conditions $d_1 \\equiv b \\pmod{c}$, $d_2 \\equiv a \\pmod{c}$ so that $x$ and $y$ are genuine integers (here $17$ is odd, so parity passes automatically, but even $K$ can produce fractional solutions).',
     relations: [
       { kind: 'requires', target: '2/thm-2.15' },
       { kind: 'motivates', target: '2/l2.5' },
@@ -646,8 +655,11 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Normalize a = 12x, b = 12y to minimize a + b',
-        math: ['a = 12x,\\; b = 12y \\;(\\gcd(x,y) = 1), \\qquad xy = \\frac{2520}{12} = 210 = 2\\cdot 3\\cdot 5\\cdot 7'],
-        note: 'Writing $a = 12x$ and $b = 12y$ with $\\gcd(x, y) = 1$ gives $xy = 2520/12 = 210$. Assuming $x \\le y$, the sum $a + b = 12(x + 210/x)$ decreases strictly as $x$ approaches $\\sqrt{210} \\approx 14.49$.',
+        math: [
+          'a = 12x,\\; b = 12y \\;(\\gcd(x,y) = 1), \\qquad xy = \\frac{2520}{12} = 210 = 2\\cdot 3\\cdot 5\\cdot 7',
+          '0 < x_1 < x_2 \\le \\sqrt{210} \\implies \\left(x_1 + \\frac{210}{x_1}\\right) - \\left(x_2 + \\frac{210}{x_2}\\right) = (x_2 - x_1)\\left(\\frac{210}{x_1 x_2} - 1\\right) > 0',
+        ],
+        note: 'Writing $a = 12x$ and $b = 12y$ with $\\gcd(x, y) = 1$ gives $xy = 2520/12 = 210$. Assuming $x \\le y$, we have $x \\le \\sqrt{210} \\approx 14.49$, and the algebraic difference above proves $x + 210/x$ decreases strictly on $(0, \\sqrt{210}]$ as $x$ increases toward $\\sqrt{210}$.',
         isKeyManipulation: true,
         tag: 'l14-min',
         chips: [{ text: '$xy = 210,\\; x \\to \\sqrt{210}$', tone: 'gold', tag: 'l14-min' }],
@@ -661,7 +673,9 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Given $\\gcd(a, b) = g$ and $\\operatorname{lcm}(a, b) = L$ with $g \\mid L$, there are $2^{\\omega(L/g)}$ ordered pairs $(a, b)$, and $a + b = g(x + y)$ is minimized by the coprime factorization $xy = L/g$ closest to $\\sqrt{L/g}$.',
+      'Given $\\gcd(a, b) = g$ and $\\operatorname{lcm}(a, b) = L$ with $g \\mid L$, there are $2^k$ ordered pairs $(a, b)$ (where $k = \\omega(L/g)$ is the number of distinct primes dividing $L/g$), and $a + b = g(x + y)$ is minimized by the coprime factorization $xy = L/g$ closest to $\\sqrt{L/g}$.',
+    pitfall:
+      'Distinguish ordered pairs ($2^4 = 16$) from unordered pairs ($8$), and remember that when $L/g$ is not squarefree, you must discard non-coprime splits $xy = L/g$ (such as $6 \\cdot 6 = 36$) before minimizing $x + y$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.8' },
       { kind: 'requires', target: '2/thm-2.13' },
@@ -708,8 +722,33 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\sqrt{p} + \\sqrt{q} \\notin \\mathbb{Q}$', tone: 'green', tag: 'l15-done' }],
       },
     ],
+    altSolutions: [
+      {
+        title: 'Alt: Conjugate rationalization without squaring',
+        summary: 'Divides p - q by r = √p + √q to obtain √p - √q ∈ Q, then averages the two rational values to isolate √p ∈ Q.',
+        steps: [
+          {
+            label: '1. Rationalize via the conjugate √p - √q',
+            math: ['r = \\sqrt{p} + \\sqrt{q} \\in \\mathbb{Q}_{>0} \\implies \\sqrt{p} - \\sqrt{q} = \\frac{p - q}{r} \\in \\mathbb{Q}'],
+            note: 'Because $p, q > 0$, the sum $r = \\sqrt{p} + \\sqrt{q}$ is strictly positive. Dividing the identity $(\\sqrt{p} + \\sqrt{q})(\\sqrt{p} - \\sqrt{q}) = p - q$ by $r \\in \\mathbb{Q}_{>0}$ shows that $\\sqrt{p} - \\sqrt{q} = (p - q)/r$ is also rational.',
+            isKeyManipulation: true,
+            tag: 'l15-alt1',
+            chips: [{ text: '$\\sqrt{p} - \\sqrt{q} = (p-q)/r \\in \\mathbb{Q}$', tone: 'gold', tag: 'l15-alt1' }],
+          },
+          {
+            label: '2. Average the sum and difference to isolate √p',
+            math: ['\\sqrt{p} = \\frac{1}{2}\\left(r + \\frac{p - q}{r}\\right) \\in \\mathbb{Q} \\quad (\\text{contradicts Thm 2.16(1)})'],
+            note: 'Adding $\\sqrt{p} + \\sqrt{q} = r$ and $\\sqrt{p} - \\sqrt{q} = (p - q)/r$ and dividing by $2$ forces $\\sqrt{p} \\in \\mathbb{Q}$. Since $v_p(p) = 1$ is odd, Theorem 2.16(1) rules out $\\sqrt{p} \\in \\mathbb{Q}$, a contradiction.',
+            tag: 'l15-alt2',
+            chips: [{ text: '$\\sqrt{p} \\in \\mathbb{Q}$ (contradiction)', tone: 'green', tag: 'l15-alt2' }],
+          },
+        ],
+      },
+    ],
     takeaway:
       'Squaring $\\sqrt{p} + \\sqrt{q}$ reduces a two-radical sum to a single radical $\\sqrt{pq}$, which Theorem 2.16(1) rules out because $v_p(pq) = 1$ is odd.',
+    pitfall:
+      'In the squaring proof, distinctness $p \\neq q$ is required for $v_p(pq) = 1$ (if $p = q$, then $\\sqrt{pq} = p \\in \\mathbb{Q}$, though $\\sqrt{p} + \\sqrt{p} = 2\\sqrt{p}$ is still irrational directly from $\\sqrt{p} \\notin \\mathbb{Q}$).',
     relations: [
       { kind: 'requires', target: '2/thm-2.16' },
       { kind: 'requires', target: '2/thm-2.7' },

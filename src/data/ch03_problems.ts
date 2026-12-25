@@ -53,6 +53,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Greedy extraction $a_k = \\lfloor k r_{k-1} \\rfloor$ terminates because $v! \\cdot (u/v) \\in \\mathbb{Z}$ forces $r_v = 0$, and uniqueness follows by multiplying the remaining tail by $j!$ and applying $\\sum_{k=j+1}^N \\frac{k - 1}{k!} < \\frac{1}{j!}$.',
+    pitfall:
+      'State the no-trailing-zeros rule ($n = 1$ for $q \\in \\mathbb{Z}_{>0}$, and $a_n \\neq 0$ otherwise) explicitly, and note that $a_1 = \\lfloor q \\rfloor$ has no upper bound unlike $0 \\le a_k \\le k - 1$ for $k \\ge 2$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.14' },
     ],
@@ -110,6 +112,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Hitting $(1/2, 1)$ with multiples of an irrational $\\beta$ does not require Kronecker\'s density theorem: whenever $\\delta = \\{\\beta\\} \\in (0, 1/2)$, the integer $k = \\lfloor 1/(2\\delta) \\rfloor + 1$ places $k\\delta$ directly inside $(1/2, 1/2 + \\delta) \\subset (1/2, 1)$.',
+    pitfall:
+      'Do not omit the Case 1 parity filter: odd powers of $10$ such as $n = 10$ or $n = 10^3$ have rational $\\log_{10} n$, yet fail at $k = 1$ since $D_{10}(10) = 2$ and $D_{10}(10^3) = 4$ are even.',
     relations: [
       { kind: 'requires', target: '2/thm-2.16' },
       { kind: 'requires', target: '3/thm-3.3' },
@@ -166,6 +170,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a polynomial in $n$ equals $g(n)$ (or $S(n)$), applying $g(n) \\le d_k \\cdot 9^k \\le n$ reduces the search to a small finite interval before any casework.',
+    pitfall:
+      'Do not stop at the inequality $4 \\le n \\le 9$: you must still solve $(n - 6)^2 = g(n) = n$ on that range, which leaves only the endpoints $n = 4$ and $n = 9$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.1' },
     ],
@@ -219,6 +225,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Viewing $a_n$ as three copies of $a_{n-1}$ gives $a_n / a_{n-1} = 10^{2 \\cdot 3^{n-1}} + 10^{3^{n-1}} + 1$, whose digit sum is $3$; inducting yields $3^n \\mid R_{3^n}$, matching Theorem 3.12(b).',
+    pitfall:
+      'Do not mistake the quotient $a_n / a_{n-1}$ for $111$: it is $10^{2 \\cdot 3^{n-1}} + 10^{3^{n-1}} + 1$ (which equals $111$ only at $n = 1$), and its digit sum $3$ shows $3 \\mid Q_n$ while $9 \\nmid Q_n$.',
     relations: [
       { kind: 'requires', target: '3/def-3.10' },
       { kind: 'requires', target: '3/thm-3.12' },
@@ -332,6 +340,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In digit-reversal multiplication problems ($k \\cdot \\overline{abcd} = \\overline{dcba}$), constrain the outer digits first using the no-overflow bound $ka < 10$ and the units-digit congruence $kd \\equiv a \\pmod{10}$ before expanding.',
+    pitfall:
+      'Do not drop the $4$-digit condition $a \\neq 0$: allowing $a = 0$ would leave $a \\in \\{0, 2\\}$ when testing parity of $4M$, whereas $1 \\le a \\le 2$ with $2 \\mid a$ immediately forces $a = 2$.',
     relations: [
       { kind: 'requires', target: '3/def-3.2' },
       { kind: 'requires', target: '3/thm-3.1' },
@@ -417,6 +427,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For an all-$1$s integer with one altered digit $d$ at position $k$ from the right ($10^{k-1}$), writing $N = R_n + (d - 1) 10^{k-1}$ and reducing $n$ and $k - 1$ modulo $\\operatorname{ord}_p(10)$ (which equals $6$ for $p \\in \\{7, 13\\}$) avoids block-indexing errors.',
+    pitfall:
+      'Watch the $1$-based index trap: the $26$th digit from the right has place value $10^{25}$ (not $10^{26}$ and not $10^{24}$). Misindexing to $10^{24}$ (the $26$th digit from the left) gives $d = 3$ (Option B), while misindexing to $10^{26}$ gives $d = 7$ (Option C).',
     relations: [
       { kind: 'requires', target: '3/lem-3.11' },
       { kind: 'requires', target: '3/thm-3.5' },
@@ -475,6 +487,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When counting digit permutations divisible by $11$, pair $E + O = S(N)$ with the range bound on $E - O$ and the parity condition $E - O \\equiv E + O \\pmod 2$ to isolate the exact target values of $E$ and $O$.',
+    pitfall:
+      'Do not waste time checking $E - O = 0$: because $E + O = 29$ is odd, $E - O$ must also be odd, ruling out $0$ immediately and leaving $E - O = 11$ as the only valid multiple of $11$ in $[-9, 11]$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.8' },
     ],
@@ -587,6 +601,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Factoring $495 = 5 \\cdot 9 \\cdot 11$ decomposes the palindrome count cleanly: $11$ holds for every even-length palindrome, $5$ fixes $a = 5$ via $a \\neq 0$, and $9$ leaves $b + c \\in \\{4, 13\\}$.',
+    pitfall:
+      'Remember that $a$ is both the leading and trailing digit, so $5 \\mid N$ cannot take $a = 0$; also $b + c = 13$ restricts $b$ to $\\{4, \\dots, 9\\}$ ($6$ pairs, since $c = 13 - b \\le 9$).',
     relations: [
       { kind: 'requires', target: '1/thm-1.8' },
       { kind: 'requires', target: '3/thm-3.8' },
@@ -640,6 +656,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In limits of ratios involving $D_b(a^n)/n$, replace each factor by $\\log_b a$ via Theorem 3.3(b) and combine logarithms with change of base: $(\\log_6 8)(\\log_4 6) = \\log_4 8 = 3/2$.',
+    pitfall:
+      'Watch the order of base and argument when canceling logarithms: $(\\log_6 8)(\\log_4 6) = \\frac{\\ln 8}{\\ln 4} = \\frac{3}{2}$, not $\\frac{2}{3}$, and justify dropping the floor via the $O(1/n) \\to 0$ sandwich from Theorem 3.3(b).',
     relations: [
       { kind: 'requires', target: '3/thm-3.3' },
     ],
@@ -754,7 +772,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           'N = 2^m + \\ell \\; (0 \\le \\ell < 2^m):\\quad \\text{first } \\ell \\text{ deletions land at } x_0\' = 2\\ell + 1 \\text{ with } 2^m \\text{ left}',
           'N = (1 b_{m-1}\\dots b_0)_2 \\implies J(N) = (b_{m-1}\\dots b_0 1)_2 = 2\\ell + 1',
         ],
-        note: 'For general $N = 2^m + \\ell$, once the first $\\ell$ even elements $2, 4, \\dots, 2\\ell$ are removed, $2^m$ elements remain headed by $2\\ell + 1$. Applying the power-of-$2$ invariance yields $J(N) = 2\\ell + 1$, which rotates the leading binary bit of $N$ to the units place.',
+        note: 'For general $N = 2^m + \\ell$ ($0 \\le \\ell < 2^m$, so $2\\ell + 1 \\le 2^m + \\ell = N$), once the first $\\ell$ even elements $2, 4, \\dots, 2\\ell$ are removed, $2^m$ elements remain headed by $2\\ell + 1$. Applying the power-of-$2$ invariance yields $J(N) = 2\\ell + 1$, which rotates the leading binary bit of $N$ to the units place.',
         isKeyManipulation: true,
         tag: 'bits',
         chips: [{ text: '$(1b\\dots)_2 \\mapsto (b\\dots 1)_2$', tone: 'violet', tag: 'bits' }],
@@ -762,6 +780,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For the standard Josephus rule (skip $1$, delete $2$), writing $N = 2^m + \\ell$ with $0 \\le \\ell < 2^m$ yields $J(N) = 2\\ell + 1$ (left-rotating the leading binary bit of $N$ to the units place); at every exact power of $2$, $\\ell = 0$ gives $J(2^m) = 1$.',
+    pitfall:
+      'Always check which element is deleted first: here $2$ is deleted first (skip $1$, delete $2$), giving $J(2^m) = 1$; if a variant deletes $1$ first instead, every label shifts and $2^m$ survives.',
     relations: [
       { kind: 'requires', target: '3/def-3.2' },
     ],
@@ -816,6 +836,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In base $2$, a purely periodic fraction with one $1$-bit per period of length $m$ equals $(0.\\overline{0\\dots 01})_2 = \\sum_{j=1}^{\\infty} 2^{-mj} = \\frac{1}{2^m - 1}$, singling out $\\frac{1}{7} = \\frac{1}{2^3 - 1}$.',
+    pitfall:
+      'Do not confuse a single geometric progression with an arbitrary repeating binary expansion: $\\frac{1}{5} = (0.\\overline{0011})_2$ has two $1$-bits per period, so it is a sum of two geometric series from $\\{2^{-n}\\}$, not one.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
       { kind: 'requires', target: '3/def-3.10' },
@@ -883,6 +905,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a repeating-block integer factors as $N = K \\cdot M$ with $K$ squarefree and $K > M > 0$, $N$ cannot be a $b$-th power for any $b \\ge 2$, because every prime dividing $K$ would have to divide $M$ as well.',
+    pitfall:
+      'Testing a single prime factor like $37 \\mid \\overline{xy}$ still leaves $\\overline{xy} \\in \\{37, 74\\}$ to check; combining all four prime factors of squarefree $10101 = 3 \\cdot 7 \\cdot 13 \\cdot 37$ forces $10101 \\mid \\overline{xy} \\le 99$ in one line.',
     relations: [
       { kind: 'requires', target: '2/lem-2.6' },
       { kind: 'requires', target: '2/thm-2.13' },
@@ -951,6 +975,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To construct decimal multiples with restricted digits, split $n = p^k m$ ($p \\in \\{2, 5\\}$, $\\gcd(m, 10) = 1$): handle $p^k$ on the last $k$ digits by prefix induction, then pad to a multiple of $\\operatorname{ord}_m(10)$ and concatenate $m$ copies.',
+    pitfall:
+      'Do not confuse $10 \\nmid n$ with $\\gcd(n, 10) = 1$: integers divisible by $2$ alone (such as $12$, with $12 \\cdot 11 = 132$) or by $5$ alone (such as $15$, with $15 \\cdot 9 = 135$) do admit zero-free multiples, which is why Stage 1 handles $p^k$ before Stage 2 handles $m$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.8' },
       { kind: 'requires', target: '3/thm-3.5' },
@@ -1006,6 +1032,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In base $10$, $S(x)/S(kx)$ is bounded precisely when every prime factor of $k$ divides $10$ (so $kx$ divides $10^r x$); otherwise a sparse multiple of $k$ such as $10^m + 2 = 3x_m$ collapses arbitrarily large digit sums through carries.',
+    pitfall:
+      'Do not confuse $S(2x) \\le 2 S(x)$ with the reversed ratio $S(x)/S(2x) \\le 5$: bounding $S(x)$ above in terms of $S(2x)$ relies on $10x = 5(2x)$ keeping $S(10x) = S(x)$, which is why the trick works for $k = 2$ and $5$ but fails for $k = 3$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.9' },
     ],
@@ -1058,6 +1086,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a sequence obeys $\\gcd(a_m, a_n) = a_{\\gcd(m, n)}$ with $a_1 = 1$ (repunits, Mersenne numbers, or Fibonacci numbers), indexing by primes $p_1 < p_2 < \\dots$ produces an infinite pairwise coprime subsequence (compare with the prime-free Sylvester recurrence in Chapter 1 L3.2).',
+    pitfall:
+      'Do not claim that prime-indexed repunits $R_{p_k}$ are prime numbers (for instance, $R_3 = 111 = 3 \\cdot 37$ and $R_5 = 11111 = 41 \\cdot 271$ are composite); the proof needs only $\\gcd(p_i, p_j) = 1$, which makes $R_{p_i}$ and $R_{p_j}$ coprime even when both are composite.',
     relations: [
       { kind: 'requires', target: '2/thm-2.9' },
       { kind: 'requires', target: '3/lem-3.11' },
@@ -1126,6 +1156,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Incrementing an integer ending in $t$ nines satisfies $S(A + 1) = S(A) - 9t + 1$; since $A + 1$ then ends in $0$, a large carry reset can occur between two adjacent decades but never twice in a row.',
+    pitfall:
+      'Finding $t = 5$ and $A = 99999$ from $9t \\equiv 1 \\pmod{11}$ is not enough on its own for part (b): you must also show $r \\neq 1$ forces three full decades and verify that both partial-decade wings $[999981, 999989]$ and $[1000010, 1000018]$ avoid multiples of $11$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.9' },
     ],
@@ -1189,6 +1221,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Balanced ternary $\\{-1, 0, +1\\}$ turns a balance scale on powers of $3$ into a parallel base-$3$ decoder: $k$ weighings identify up to $3^k$ weights $1, 3, \\dots, 3^{3^k - 1}$, and the Pigeonhole Principle shows $\\lceil \\log_3 N \\rceil$ is optimal even adaptively.',
+    pitfall:
+      'Do not assume the weighings must be non-adaptive when proving the lower bound: applying the Pigeonhole Principle sequentially to the largest pan group of weighing $1$ ($\\ge 9$ objects) and then weighing $2$ ($\\ge 3$ objects) proves that even adaptive strategies fail in $2$ weighings.',
     relations: [
       { kind: 'requires', target: '3/thm-3.1' },
     ],
@@ -1250,13 +1284,15 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           '\\{a_0, \\dots, a_{n-1}\\} = S \\cap [0, b_{n-1}], \\qquad y \\in (b_{n-1}, b_n) \\implies y \\notin S \\; (\\text{forbidden by Claim 2})',
           'b_n \\in S \\text{ avoids } p\\text{-term APs by Claim 1} \\implies a_n = b_n',
         ],
-        note: 'Assuming $a_k = b_k$ for all $k < n$, every integer $y \\in (b_{n-1}, b_n)$ lies outside $S$ and is blocked by Claim 2 using elements of $S \\cap [0, b_{n-1}]$, while $b_n \\in S$ is admissible by Claim 1. Hence $a_n = b_n$ for all $n \\ge 0$.',
+        note: 'Assuming $a_k = b_k$ for all $k < n$, every integer $y \\in (b_{n-1}, b_n)$ lies outside $S$, so Claim 2 supplies $x_0 < \\dots < x_{p-2} < y$ in $S$; since $x_j < y < b_n$ and $x_j \\in S$, all $x_j$ lie in $S \\cap [0, b_{n-1}] = \\{a_0, \\dots, a_{n-1}\\}$, blocking $y$. Meanwhile $b_n \\in S$ is admissible by Claim 1, giving $a_n = b_n$ for all $n \\ge 0$.',
         tag: 'ap-ind',
         chips: [{ text: '$a_n = b_n$ for all $n \\ge 0$', tone: 'green', tag: 'ap-ind' }],
       },
     ],
     takeaway:
       'Greedy sequences avoiding $p$-term arithmetic progressions live naturally in base $p$: isolate the lowest nonzero base-$p$ column of $d = p^r d\'$ to rule out APs inside digit-$(p - 1)$-free integers, and replace all $(p - 1)$-digits simultaneously by $0, 1, \\dots, p - 2$ to prove every omitted integer is blocked.',
+    pitfall:
+      'Primality of $p$ is essential in Claim 1: for composite $m = 4$, the base-$4$ numbers $0, 2, 4 = (10)_4, 6 = (12)_4$ all omit digit $3$, yet $(0, 2, 4, 6)$ forms a $4$-term arithmetic progression because $d = 2$ shares a factor with $4$ and never cycles column $0$ through all $4$ residues.',
     relations: [
       { kind: 'requires', target: '3/thm-3.1' },
     ],

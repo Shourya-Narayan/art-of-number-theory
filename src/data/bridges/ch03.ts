@@ -40,9 +40,10 @@ export const CH03_BRIDGES: ProofItemData[] = [
       {
         label: '3. Grouping digits into base bᵐ via 1001 = 7 · 11 · 13',
         math: [
-          '10^3 = 1000 = 1001 - 1 = 7 \\cdot 11 \\cdot 13 - 1 \\implies 10^3 \\equiv -1 \\pmod{7},\\; \\pmod{11},\\; \\text{and } \\pmod{13}',
+          '10^3 = 1000 = 1001 - 1 \\equiv -1 \\pmod{1001} \\qquad (1001 = 7 \\cdot 11 \\cdot 13)',
+          'N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001}',
         ],
-        note: 'Partitioning a decimal integer into $3$-digit blocks rewrites it in base $B = 1000$. Because $1000 = 1001 - 1 \\equiv -1$ modulo each prime factor of $1001 = 7 \\cdot 11 \\cdot 13$, the alternating sum of $3$-digit blocks gives the residue modulo $7, 11,$ and $13$ simultaneously.',
+        note: 'Partitioning a decimal integer into $3$-digit blocks from right to left rewrites it in base $B = 1000$. Because $1000 = 1001 - 1 \\equiv -1$ modulo $1001 = 7 \\cdot 11 \\cdot 13$, the single alternating sum $B_0 - B_1 + B_2 - \\dots$ gives the residue modulo $7, 11,$ and $13$ simultaneously.',
         isKeyManipulation: true,
         tag: 'b30-1001',
         chips: [{ text: '$1001 = 7 \\cdot 11 \\cdot 13$', tone: 'violet', tag: 'b30-1001' }],

@@ -143,7 +143,7 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '2/thm-2.13': {
     whyItWorks:
-      'Raising a prime factorization $m = \\prod p^{e_p}$ to the $k$-th power multiplies every prime exponent by $k$. Conversely, if $k \\mid v_p(n)$ for every prime $p$, setting $m = \\prod p^{v_p(n)/k}$ writes $n$ explicitly as $m^k$.',
+      'By unique prime factorization (Thm 2.7), primes never interfere under multiplication, so every multiplicative property holds for integers if and only if the matching exponent rule holds at each prime $p$: products add exponents, divisibility compares them by $\\le$, $\\gcd$ and $\\operatorname{lcm}$ take $\\min$ and $\\max$, divisors choose each coordinate independently in $[0, v_p(n)]$, and $k$-th powers scale every exponent by $k$.',
     toyExample: {
       title: 'Smallest multiplier turning 72 into a perfect cube',
       setup: 'Factor $72 = 2^3 \\cdot 3^2$ and check each prime exponent modulo $3$:',
@@ -185,10 +185,10 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     whyItWorks:
       'Modulo $4$, any product of integers congruent to $1 \\pmod{4}$ stays congruent to $1 \\pmod{4}$. Constructing $N = 4(q_1 \\cdots q_r) - 1 \\equiv 3 \\pmod{4}$ ensures that the prime factors of $N$ cannot all be $1 \\pmod{4}$, forcing a prime $p \\equiv 3 \\pmod{4}$ outside the finite list.',
     toyExample: {
-      title: 'Euclid-style step for 4k + 3 primes on {7, 11}',
-      setup: 'Starting from $q_1 = 7$ and $q_2 = 11$, form $N = 4(7 \\cdot 11) - 1$:',
-      math: ['N = 4(77) - 1 = 307 \\equiv 3 \\pmod{4} \\quad (307 \\text{ is prime})'],
-      result: 'Using $\\{3, 7, 11\\}$ gives $N = 4(231) - 1 = 923 = 13 \\cdot 71$, where $71 \\equiv 3 \\pmod{4}$ is a new prime of the form $4k + 3$.',
+      title: 'Euclid-style step for 4k + 3 primes on {3, 7, 11}',
+      setup: 'Starting from $\\{3, 7, 11\\}$ ($Q = 231$), form $N = 4Q - 1$:',
+      math: ['N = 4(231) - 1 = 923 = 13 \\cdot 71 \\quad (13 \\equiv 1 \\pmod{4},\\; 71 \\equiv 3 \\pmod{4})'],
+      result: 'Even though $N = 923$ is composite, its prime factors cannot all be $1 \\pmod{4}$, forcing the new prime $71 \\equiv 3 \\pmod{4}$ outside $\\{3, 7, 11\\}$.',
     },
     quickCheck: {
       question: 'Why does $4(p_1 \\cdots p_r) + 1$ fail to guarantee a prime of the form $4k + 1$?',
@@ -314,7 +314,7 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '2/thm-2.18': {
     whyItWorks:
-      'Integer polynomials preserve divisibility under input shifts: if $P(n_0) = \\pm p$, then $p \\mid P(n_0 + kp)$ for every integer $k$. Because a non-constant polynomial grows unboundedly in magnitude, $|P(n_0 + kp)| > p$ for all sufficiently large $k$, producing infinitely many composite values.',
+      'Integer polynomials preserve divisibility under input shifts: if a prime $p$ divides $P(n_0)$, then $p \\mid P(n_0 + kp)$ for every integer $k$. Because a non-constant polynomial grows unboundedly in magnitude, $|P(n_0 + kp)| > p$ for all sufficiently large $k$, producing infinitely many composite values.',
     toyExample: {
       title: 'Composite values of Euler’s quadratic E(n) = n² + n + 41',
       setup: 'Use $E(0) = 41$ and evaluate at $n = 40$ and $n = 41k$:',
@@ -355,9 +355,9 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     whyItWorks:
       'Every integer from $n + 6$ to $n + 35$ is at least $7 > 5$, so no prime in the block can be divisible by $2, 3,$ or $5$. Any $30$ consecutive integers cover every residue modulo $30$ once, so sieving out multiples of $2, 3,$ and $5$ leaves at most $\\varphi(30) = 8$ candidates, and $n = 1$ achieves all $8$.',
     toyExample: {
-      title: 'Why n = 20 achieves fewer than 8 primes (49 = 7²)',
-      setup: 'At $n = 20$, the block $S_{20} = \\{26, 27, \\dots, 55\\}$ still contains $8$ integers coprime to $30$:',
-      math: ['\\{29, 31, 37, 41, 43, 47, 49, 53\\} \\quad (\\text{here } 49 = 7^2 \\text{ is composite})'],
+      title: 'Why n = 15 achieves fewer than 8 primes (49 = 7²)',
+      setup: 'At $n = 15$, the block $S_{15} = \\{21, 22, \\dots, 50\\}$ still contains $8$ integers coprime to $30$:',
+      math: ['\\{23, 29, 31, 37, 41, 43, 47, 49\\} \\quad (\\text{here } 49 = 7^2 \\text{ is composite, leaving } 7 \\text{ primes})'],
       result: 'Being coprime to $30$ is necessary for primes greater than $5$ (yielding the upper bound $8$), so only blocks avoiding composites like $7^2 = 49$ reach all $8$ primes.',
     },
     quickCheck: {

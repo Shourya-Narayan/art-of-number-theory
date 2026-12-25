@@ -58,12 +58,15 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '3/thm-3.8': {
     whyItWorks:
-      'Since $10 \\equiv 1 \\pmod 9$ and $10 \\equiv -1 \\pmod{11}$, each power $10^k$ reduces to $1$ modulo $9$ (and modulo $3$) and to $(-1)^k$ modulo $11$, reducing divisibility tests to plain or alternating digit sums.',
+      'Every decimal test reduces $10$ (or $10^2, 10^3$) modulo a divisor where the base collapses to $0, 1,$ or $-1$: $10 \\equiv 1 \\pmod 9$, $10 \\equiv -1 \\pmod{11}$, $10^3 \\equiv -1 \\pmod{1001 = 7 \\cdot 11 \\cdot 13}$, and $10^3 \\equiv 1 \\pmod{999 = 27 \\cdot 37}$.',
     toyExample: {
-      title: 'Testing 84,735 Modulo 9 and 11',
-      setup: 'Sum the digits of $84,735$ modulo $9$ and alternate signs from the right modulo $11$:',
-      math: ['8 + 4 + 7 + 3 + 5 = 27 \\equiv 0 \\pmod{9}, \\qquad 5 - 3 + 7 - 4 + 8 = 13 \\equiv 2 \\pmod{11}'],
-      result: 'Thus $9 \\mid 84735$, whereas $84735 \\equiv 2 \\pmod{11}$ is not divisible by $11$.',
+      title: 'Testing 84,735 Modulo 9, 11, 7, and 13',
+      setup: 'Use digit sums for $9$ and $11$, and the $3$-digit alternating block rule $B_0 - B_1$ for $7, 11,$ and $13$:',
+      math: [
+        'S = 8 + 4 + 7 + 3 + 5 = 27 \\equiv 0 \\pmod{9}, \\qquad S_{\\text{alt}} = 5 - 3 + 7 - 4 + 8 = 13 \\equiv 2 \\pmod{11}',
+        'B_0 - B_1 = 735 - 84 = 651 = 7 \\cdot 93 = 13 \\cdot 50 + 1 \\implies 7 \\mid 84735,\\; 84735 \\equiv 1 \\pmod{13}',
+      ],
+      result: 'Thus $9 \\mid 84735$ and $7 \\mid 84735$, while $84735 \\equiv 2 \\pmod{11}$ (also confirmed by $651 = 11 \\cdot 59 + 2$) and $84735 \\equiv 1 \\pmod{13}$.',
     },
     quickCheck: {
       question: 'Which digit $d$ makes the 5-digit number $47d25$ divisible by $9$?',
