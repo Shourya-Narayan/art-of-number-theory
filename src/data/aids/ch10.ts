@@ -153,10 +153,10 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       result: 'The Remainder Theorem links division by $(X - r)$ directly to evaluation at $X = r$.',
     },
     quickCheck: {
-      question: 'A nonzero polynomial $P(X) \\in \\mathbb{Q}[X]$ of degree $4$ vanishes at $0, 1, 2, 3, 4$. What must $P(X)$ be?',
+      question: 'A polynomial $P(X) \\in \\mathbb{Q}[X]$ of degree at most $4$ vanishes at $0, 1, 2, 3, 4$. What must $P(X)$ be?',
       options: [
         'A constant nonzero polynomial',
-        'Identically zero, contradicting nonzero degree $4$',
+        'The zero polynomial $P(X) \\equiv 0$',
         'Divisible by $X^5 + 1$',
         'Only possible if $P$ has non-integer coefficients',
       ],
@@ -342,7 +342,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       setup: 'Factor out the content of $P(X) = 6X^2 - 12X + 18$:',
       math: [
         'c(P) = \\gcd(6, 12, 18) = 6 \\implies P(X) = 6(X^2 - 2X + 3)',
-        '\\gcd(1, 2, 3) = 1 \\implies P^*(X) = X^2 - 2X + 3 \\text{ is primitive}',
+        '\\gcd(1, 2, 3) = 1 \\implies P_0(X) = X^2 - 2X + 3 \\text{ is primitive}',
       ],
       result: '$P$ is irreducible in $\\mathbb{Q}[X]$ (since $6$ is a unit in $\\mathbb{Q}$), yet reducible in $\\mathbb{Z}[X]$ because $6 \\neq \\pm 1$.',
     },
@@ -379,7 +379,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'The content of $P$ must be $1$',
       ],
       answerIndex: 1,
-      explanation: 'Because $c(A^* B^*) = 1$, rational scaling denominators cancel cleanly against $c(P) \\in \\mathbb{Z}$, leaving integer polynomials of the same degrees.',
+      explanation: 'Because $c(F_0 G_0) = 1$ for the primitive parts $F_0, G_0 \\in \\mathbb{Z}[X]$, rational scaling denominators cancel cleanly against $c(P) \\in \\mathbb{Z}$, leaving integer polynomials of the same degrees.',
     },
   },
   '10/thm-10.16': {

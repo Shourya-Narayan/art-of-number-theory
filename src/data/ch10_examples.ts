@@ -28,7 +28,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         note: 'Because $a, b, c, d$ are four pairwise distinct roots of the integer polynomial $P(X) - 5$, Theorem 10.3(c) guarantees that $(X - a)(X - b)(X - c)(X - d)$ divides $P(X) - 5$ inside $\\mathbb{Z}[X]$.',
         isKeyManipulation: true,
         tag: 'we-10.24-fac',
-        chips: [{ text: 'Q(X) ∈ ℤ[X]', tone: 'blue' }],
+        chips: [{ text: 'Q(X) ∈ ℤ[X]', tone: 'blue', tag: 'we-10.24-fac' }],
       },
       {
         label: '2. Evaluate at Hypothetical Solution P(n) = 8',
@@ -37,7 +37,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         ],
         note: 'Set $d_1 = n - a$, $d_2 = n - b$, $d_3 = n - c$, and $d_4 = n - d$. Since $a, b, c, d$ are distinct integers, $d_1, d_2, d_3, d_4$ are four pairwise distinct integer divisors of $3$.',
         tag: 'we-10.24-eval',
-        chips: [{ text: '4 distinct divisors of 3', tone: 'violet' }],
+        chips: [{ text: '4 distinct divisors of 3', tone: 'violet', tag: 'we-10.24-eval' }],
       },
       {
         label: '3. Divisor Product Bound Rules Out P(n) = 8',
@@ -47,7 +47,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         note: 'The integer $3$ has only four divisors in total, so $d_1, d_2, d_3, d_4$ must be $\\{-3, -1, 1, 3\\}$ in some order; their product is $9$, which cannot divide $3$, ruling out $P(n) = 8$.',
         isKeyManipulation: true,
         tag: 'we-10.24-kill',
-        chips: [{ text: 'Product = 9 ∤ 3 (⊥)', tone: 'red' }],
+        chips: [{ text: 'Product = 9 ∤ 3 (⊥)', tone: 'red', tag: 'we-10.24-kill' }],
       },
       {
         label: '4. General Forbidden Band 2, 3, 4, 6, 7, 8',
@@ -58,13 +58,15 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'we-10.24-band',
         chips: [
-          { text: '|∏ dᵢ| ≥ 4, |Q(n)| ≥ 1', tone: 'green' },
-          { text: 'Both 1 and 9 achievable', tone: 'gold' },
+          { text: '|∏ dᵢ| ≥ 4, |Q(n)| ≥ 1', tone: 'green', tag: 'we-10.24-band' },
+          { text: 'Both 1 and 9 achievable', tone: 'gold', tag: 'we-10.24-band' },
         ],
       },
     ],
     takeaway:
       'When an integer polynomial takes the same value $c$ at $k$ distinct integers, factoring $P(X) - c = \\prod(X - a_i)Q(X)$ forces every other output $P(n) \\neq c$ to differ from $c$ by at least the minimum product of $k$ distinct nonzero integers.',
+    pitfall:
+      'Two common errors on this pattern: (1) forgetting that $P \\in \\mathbb{Z}[X]$ is required so that $Q(X)$ stays in $\\mathbb{Z}[X]$ (for the integer-valued polynomial $P(X) = 5 + 3\\binom{X}{4} \\notin \\mathbb{Z}[X]$, $P(0) = P(1) = P(2) = P(3) = 5$ yet $P(4) = 8$); and (2) assuming $P(n) = 1$ is also forbidden when $Q(n)$ can be negative (for instance, $P(X) = 5 - (X^2 - 1)(X^2 - 4)$ attains $P(0) = 1$).',
     relations: [
       { kind: 'requires', target: '10/thm-10.3' },
       { kind: 'requires', target: '10/thm-10.4' },
@@ -95,7 +97,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         note: 'First, $x^d \\equiv 1 \\pmod{p}$ ($d \\ge 1$) forces $p \\nmid x$, so $x \\in \\mathbb{F}_p^\\times$ is invertible (making negative exponents in $u, v$ well-defined) and $x^{p-1} \\equiv 1 \\pmod{p}$ by FLT. Conversely, since $g \\mid d$, $x^g \\equiv 1 \\implies x^d = (x^g)^{d/g} \\equiv 1 \\pmod{p}$, so $x^d \\equiv 1$ and $x^g \\equiv 1$ have the same solution set in $\\mathbb{F}_p^\\times$.',
         isKeyManipulation: true,
         tag: 'we-10.25-bez',
-        chips: [{ text: 'xᵈ ≡ 1 ⇔ xᵍ ≡ 1 (mod p)', tone: 'blue' }],
+        chips: [{ text: 'xᵈ ≡ 1 ⇔ xᵍ ≡ 1 (mod p)', tone: 'blue', tag: 'we-10.25-bez' }],
       },
       {
         label: '2. Factor Xᵖ⁻¹ − 1 in 𝔽ₚ[X]',
@@ -104,7 +106,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         ],
         note: 'Because $g \\mid (p - 1)$, the polynomial $X^{p-1} - 1$ splits as $(X^g - 1)H(X)$ in $\\mathbb{F}_p[X]$, where $X^g - 1$ has degree $g$ and the cofactor $H(X)$ is monic of degree $p - 1 - g$.',
         tag: 'we-10.25-fac',
-        chips: [{ text: 'deg H = p − 1 − g', tone: 'ink' }],
+        chips: [{ text: 'deg H = p − 1 − g', tone: 'ink', tag: 'we-10.25-fac' }],
       },
       {
         label: '3. Two-Sided Root Count Squeeze via Lagrange’s Theorem',
@@ -116,13 +118,15 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'we-10.25-sqz',
         chips: [
-          { text: 'p − 1 ≤ r + s ≤ p − 1', tone: 'green' },
-          { text: 'Exact root count = g', tone: 'gold' },
+          { text: 'p − 1 ≤ r + s ≤ p − 1', tone: 'green', tag: 'we-10.25-sqz' },
+          { text: 'Exact root count = g', tone: 'gold', tag: 'we-10.25-sqz' },
         ],
       },
     ],
     takeaway:
       'Whenever a polynomial $F(X) = A(X)B(X)$ has $\\deg F$ distinct roots in $\\mathbb{F}_p$, Lagrange’s upper bounds $\\#\\text{roots}(A) \\le \\deg A$ and $\\#\\text{roots}(B) \\le \\deg B$ must both hold with equality.',
+    pitfall:
+      'Three pitfalls to avoid: (1) writing $(x^d)^u (x^{p-1})^v \\equiv 1$ without first noting $p \\nmid x$ so $x^{-1} \\bmod p$ exists when $u$ or $v$ is negative; (2) applying $\\gcd(d, p - 1)$ to a composite modulus $m$ (modulo $8$, $x^2 \\equiv 1$ has $4$ roots rather than $\\gcd(2, \\varphi(8)) = 2$); and (3) thinking Lagrange’s Theorem alone proves equality, when it only gives the upper bound $\\le g$ until paired with $X^{p-1} - 1 = (X^g - 1)H(X)$.',
     relations: [
       { kind: 'requires', target: '10/thm-10.7' },
       { kind: 'requires', target: '10/thm-10.8' },
@@ -151,7 +155,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         ],
         note: 'Because $x_k = x_0$, the set of positive return times is nonempty, so by the Well-Ordering Principle there exists a smallest positive integer $m \\le k$ satisfying $x_m = x_0$.',
         tag: 'we-10.26-min',
-        chips: [{ text: 'Well-Ordering on return time', tone: 'blue' }],
+        chips: [{ text: 'Well-Ordering on return time', tone: 'blue', tag: 'we-10.26-min' }],
       },
       {
         label: '2. Prove Orbit Vertices Are Pairwise Distinct and m | k',
@@ -163,8 +167,8 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'we-10.26-dist',
         chips: [
-          { text: 'x₀,…,xₘ₋₁ pairwise distinct', tone: 'violet' },
-          { text: 'm | k', tone: 'green' },
+          { text: 'x₀,…,xₘ₋₁ pairwise distinct', tone: 'violet', tag: 'we-10.26-dist' },
+          { text: 'm | k', tone: 'green', tag: 'we-10.26-dist' },
         ],
       },
       {
@@ -175,11 +179,13 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         note: 'Since $x_0, x_1, \\dots, x_{m-1}$ are pairwise distinct integers forming a cycle under $P \\in \\mathbb{Z}[X]$, Theorem 10.5 forces $m \\in \\{1, 2\\}$. Together with $m \\mid k$, an odd $k$ forces $m = 1$ ($P(x) = x$), while an even $k$ gives $P(P(x)) = x$.',
         isKeyManipulation: true,
         tag: 'we-10.26-done',
-        chips: [{ text: 'Odd k ⇒ P(x) = x', tone: 'gold' }],
+        chips: [{ text: 'Odd k ⇒ P(x) = x', tone: 'gold', tag: 'we-10.26-done' }],
       },
     ],
     takeaway:
       'Before invoking Theorem 10.5 on a periodic condition $P^{(k)}(x) = x$, pass to the minimal period $m$: this simultaneously proves vertex distinctness and supplies the divisibility $m \\mid k$.',
+    pitfall:
+      'Do not apply Theorem 10.5 directly to $x, P(x), \\dots, P^{(k-1)}(x)$ without first passing to the minimal return time $m$: the list may repeat elements before step $k$ (violating distinctness), and only $m \\mid k$ separates odd $k$ (forcing $m = 1$) from even $k$ (where $m = 2$ occurs, as in $P(X) = 1 - X$ with $P^{(4)}(0) = 0$ yet $P(0) = 1 \\neq 0$).',
     relations: [
       { kind: 'requires', target: '10/thm-10.5' },
       { kind: 'appliesTo', target: '10/l2.1' },
@@ -207,7 +213,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         ],
         note: 'Each application of the forward difference operator lowers the degree by $1$ and multiplies the leading coefficient by the current degree, so $\\Delta^d P$ reduces all lower-degree terms to $0$ and leaves the constant $d! \\cdot 1 = d!$.',
         tag: 'we-10.27-lead',
-        chips: [{ text: 'ΔᵈP(0) = d!', tone: 'blue' }],
+        chips: [{ text: 'ΔᵈP(0) = d!', tone: 'blue', tag: 'we-10.27-lead' }],
       },
       {
         label: '2. Express ΔᵈP(0) as an Integer Combination of Values',
@@ -217,7 +223,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         note: 'By the closed form for iterated forward differences (Def 10.9), every coefficient $(-1)^{d-j}\\binom{d}{j}$ is an integer. Since $g \\mid P(j)$ for each $0 \\le j \\le d$, $g$ divides the entire right-hand side and therefore $g \\mid d!$.',
         isKeyManipulation: true,
         tag: 'we-10.27-comb',
-        chips: [{ text: 'g | P(0),…,P(d) ⇒ g | d!', tone: 'green' }],
+        chips: [{ text: 'g | P(0),…,P(d) ⇒ g | d!', tone: 'green', tag: 'we-10.27-comb' }],
       },
       {
         label: '3. Sharpness via Falling Factorial Polynomial',
@@ -226,11 +232,13 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         ],
         note: 'The falling factorial $P(X) = X(X - 1)\\cdots(X - d + 1)$ is monic of degree $d$ in $\\mathbb{Z}[X]$; for every $n \\in \\mathbb{Z}$, $P(n) = d!\\binom{n}{d}$ is divisible by $d!$, while $P(d) = d!$, showing that $g = d!$ is attained.',
         tag: 'we-10.27-sharp',
-        chips: [{ text: 'Sharp at X(X−1)⋯(X−d+1)', tone: 'gold' }],
+        chips: [{ text: 'Sharp at X(X−1)⋯(X−d+1)', tone: 'gold', tag: 'we-10.27-sharp' }],
       },
     ],
     takeaway:
       'To bound the GCD of all integer values of a degree-$d$ polynomial, apply $\\Delta^d$: the identity $\\sum_{j=0}^d (-1)^{d-j}\\binom{d}{j} P(j) = d!\\,a_d$ eliminates every lower coefficient in a single step.',
+    pitfall:
+      'Dropping the monic hypothesis breaks the bound $g \\mid d!$: for a general degree-$d$ integer-valued polynomial $P(X) = a_d X^d + \\dots$, Pólya’s Theorem guarantees $d!\\, a_d \\in \\mathbb{Z}$, so the sharp divisibility bound becomes $g \\mid (d!\\, a_d)$ rather than $g \\mid d!$ (for instance, $P(X) = 10X$ has $d = 1$ yet $g = 10 \\nmid 1!$).',
     relations: [
       { kind: 'requires', target: '10/def-10.9' },
       { kind: 'requires', target: '10/thm-10.11' },
@@ -260,7 +268,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         note: 'At $p = 2$, we have $2 \\nmid 1$, $2 \\mid 4, 6, 4, 2$, and $4 \\nmid 2$. By Theorem 10.15, $P(Y + 1)$ is irreducible in $\\mathbb{Q}[Y]$, so $X^4 + 1$ is irreducible in $\\mathbb{Q}[X]$.',
         isKeyManipulation: true,
         tag: 'we-10.28-eis',
-        chips: [{ text: 'Eisenstein at p = 2 after +1 shift', tone: 'green' }],
+        chips: [{ text: 'Eisenstein at p = 2 after +1 shift', tone: 'green', tag: 'we-10.28-eis' }],
       },
       {
         label: '2. Mod 2 Factorization',
@@ -269,7 +277,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         ],
         note: 'In characteristic $2$, expanding $(X + 1)^4$ drops all middle binomial coefficients modulo $2$, so $X^4 + 1$ splits completely into linear factors over $\\mathbb{F}_2$.',
         tag: 'we-10.28-mod2',
-        chips: [{ text: 'p = 2: (X + 1)⁴', tone: 'ink' }],
+        chips: [{ text: 'p = 2: (X + 1)⁴', tone: 'ink', tag: 'we-10.28-mod2' }],
       },
       {
         label: '3. Three Quadratic Identities for Odd Primes p',
@@ -279,7 +287,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         note: 'If $-1 \\equiv a^2 \\pmod{p}$, then $X^4 + 1 \\equiv (X^2 - a)(X^2 + a)$. If $2 \\equiv b^2 \\pmod{p}$, then $X^4 + 1 \\equiv (X^2 + bX + 1)(X^2 - bX + 1)$. If $-2 \\equiv c^2 \\pmod{p}$, then $X^4 + 1 \\equiv (X^2 + cX - 1)(X^2 - cX - 1)$.',
         isKeyManipulation: true,
         tag: 'we-10.28-ids',
-        chips: [{ text: 'Governed by −1, 2, −2 mod p', tone: 'blue' }],
+        chips: [{ text: 'Governed by −1, 2, −2 mod p', tone: 'blue', tag: 'we-10.28-ids' }],
       },
       {
         label: '4. Legendre Symbol Product Guarantees a Split Mod Every Odd p',
@@ -289,11 +297,13 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         note: 'Because the product of two $-1$ values is $+1$, the three symbols cannot all equal $-1$. Consequently, at least one of $-1, 2, -2$ is a square modulo $p$, splitting $X^4 + 1$ into two quadratics in $\\mathbb{F}_p[X]$ for every odd prime $p$.',
         isKeyManipulation: true,
         tag: 'we-10.28-qr',
-        chips: [{ text: 'Reducible mod every prime p', tone: 'gold' }],
+        chips: [{ text: 'Reducible mod every prime p', tone: 'gold', tag: 'we-10.28-qr' }],
       },
     ],
     takeaway:
       'Irreducibility modulo some prime $p$ (with $p \\nmid \\operatorname{lc}(P)$) implies irreducibility over $\\mathbb{Q}$, but the converse fails: both $X^4 + 1$ and $X^4 - 10X^2 + 1$ are irreducible in $\\mathbb{Q}[X]$ yet factor modulo every prime $p$.',
+    pitfall:
+      'Concluding that $P \\in \\mathbb{Z}[X]$ is reducible over $\\mathbb{Q}$ because it factors modulo every prime $p$ (or modulo several small primes) is invalid: the mod-$p$ irreducibility test is one-way only. Also note that showing $X^4 + 1$ has no rational roots does not prove irreducibility over $\\mathbb{Q}$, since degree-$4$ polynomials can split into two quadratics.',
     relations: [
       { kind: 'requires', target: '10/thm-10.15' },
       { kind: 'motivates', target: '10/we-10.29' },
@@ -324,7 +334,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         note: 'Set $P(X) := X^4 - 10X^2 + 1 \\in \\mathbb{Z}[X]$, which is monic with $P(\\alpha) = 0$. Its four complex roots are $r_1 = \\sqrt{2}+\\sqrt{3}$, $r_2 = \\sqrt{2}-\\sqrt{3}$, $r_3 = -\\sqrt{2}+\\sqrt{3}$, and $r_4 = -\\sqrt{2}-\\sqrt{3}$.',
         isKeyManipulation: true,
         tag: 'we-10.29-poly',
-        chips: [{ text: 'P(X) = X⁴ − 10X² + 1', tone: 'blue' }],
+        chips: [{ text: 'P(X) = X⁴ − 10X² + 1', tone: 'blue', tag: 'we-10.29-poly' }],
       },
       {
         label: '2. Rule Out Rational (Linear) Factors via RRT',
@@ -333,7 +343,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         ],
         note: 'Because $P$ is monic with constant term $1$, the only possible rational roots are $\\pm 1$, neither of which vanishes. Thus $P$ has no degree-$1$ factor in $\\mathbb{Q}[X]$.',
         tag: 'we-10.29-rrt',
-        chips: [{ text: 'P(±1) = −8 ≠ 0', tone: 'ink' }],
+        chips: [{ text: 'P(±1) = −8 ≠ 0', tone: 'ink', tag: 'we-10.29-rrt' }],
       },
       {
         label: '3. Rule Out Quadratic Factors via Conjugate Pairings',
@@ -346,8 +356,8 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'we-10.29-pair',
         chips: [
-          { text: 'All 3 pairings irrational', tone: 'green' },
-          { text: 'deg(√2 + √3) = 4', tone: 'gold' },
+          { text: 'All 3 pairings irrational', tone: 'green', tag: 'we-10.29-pair' },
+          { text: 'deg(√2 + √3) = 4', tone: 'gold', tag: 'we-10.29-pair' },
         ],
       },
       {
@@ -357,11 +367,13 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         ],
         note: 'Modulo $2$ we have $(X+1)^4$; modulo $3$, $(X^2+1)^2$; and modulo every prime $p \\ge 5$, at least one of $2, 3, 6$ is a quadratic residue mod $p$ (making one of $8 = 4\\cdot 2$, $12 = 4\\cdot 3$, $24 = 4\\cdot 6$ a square mod $p$), so $P$ factors modulo every prime $p$.',
         tag: 'we-10.29-local',
-        chips: [{ text: 'One of 2, 3, 6 is always QR', tone: 'violet' }],
+        chips: [{ text: 'One of 2, 3, 6 is always QR', tone: 'violet', tag: 'we-10.29-local' }],
       },
     ],
     takeaway:
       'For a degree-$4$ polynomial whose complex roots are known explicitly, checking the three conjugate pairings of one root is cleaner and less error-prone than expanding indeterminate quadratic factors.',
+    pitfall:
+      'Finding a monic integer polynomial $P(X) = X^4 - 10X^2 + 1$ with $P(\\sqrt{2} + \\sqrt{3}) = 0$ and showing $P(\\pm 1) \\neq 0$ does not yet certify $m_\\alpha = P$: for degree $4$, you must also rule out a product of two irreducible quadratics in $\\mathbb{Q}[X]$ (as $X^4 + 4$ shows, having no rational roots is insufficient for degree $\\ge 4$).',
     relations: [
       { kind: 'requires', target: '10/def-10.17' },
       { kind: 'requires', target: '10/thm-10.18' },
@@ -393,7 +405,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         note: 'Selecting $q_j > k$ ensures that $q_j \\nmid j$ for every nonzero offset $j \\in \\{\\pm 1, \\dots, \\pm k\\}$, which is exactly what guarantees coprimality when we invoke Dirichlet’s Theorem in Step 3.',
         isKeyManipulation: true,
         tag: 'we-10.30-pick',
-        chips: [{ text: 'Guard: qⱼ > k ≥ |j|', tone: 'blue' }],
+        chips: [{ text: 'Guard: qⱼ > k ≥ |j|', tone: 'blue', tag: 'we-10.30-pick' }],
       },
       {
         label: '2. Assemble the Simultaneous CRT Congruence',
@@ -402,7 +414,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         ],
         note: 'Because the $2k$ moduli $q_j^2$ are powers of distinct primes and hence pairwise coprime, CRT yields a unique residue class $a \\bmod M$ satisfying $q_j^2 \\mid (x + j)$ for all $2k$ offsets.',
         tag: 'we-10.30-crt',
-        chips: [{ text: 'qⱼ² | (x + j) for ±1,…,±k', tone: 'violet' }],
+        chips: [{ text: 'qⱼ² | (x + j) for ±1,…,±k', tone: 'violet', tag: 'we-10.30-crt' }],
       },
       {
         label: '3. Verify gcd(a, M) = 1 and Invoke Dirichlet',
@@ -412,7 +424,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         note: 'Since no prime divisor $q_j$ of $M$ divides $a$, we have $\\gcd(a, M) = 1$, so Dirichlet’s Theorem on primes in arithmetic progressions supplies infinitely many primes $p \\equiv a \\pmod{M}$.',
         isKeyManipulation: true,
         tag: 'we-10.30-dir',
-        chips: [{ text: 'gcd(a, M) = 1 ⇒ Dirichlet applies', tone: 'green' }],
+        chips: [{ text: '$\\gcd(a, M) = 1 \\implies$ Dirichlet applies', tone: 'green', tag: 'we-10.30-dir' }],
       },
       {
         label: '4. Choose Prime p > M to Keep Every Neighbor Positive',
@@ -421,11 +433,13 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         ],
         note: 'Choosing any such prime $p > M$ ensures that all $2k$ neighbors $p - k, \\dots, p - 1, p + 1, \\dots, p + k$ are positive integers divisible by prime squares $q_j^2$ (and strictly larger than $q_j^2$).',
         tag: 'we-10.30-lift',
-        chips: [{ text: 'Isolated prime p constructed', tone: 'gold' }],
+        chips: [{ text: 'Isolated prime p constructed', tone: 'gold', tag: 'we-10.30-lift' }],
       },
     ],
     takeaway:
       'In a CRT + Dirichlet construction, pick the auxiliary primes strictly larger than the maximum offset $|j|$: this guarantees $\\gcd(a, M) = 1$ with no extra casework.',
+    pitfall:
+      'Omitting the guard $q_j > k$ can break Dirichlet’s coprimality hypothesis $\\gcd(a, M) = 1$: if any prime satisfies $q_j \\mid j$ (such as $q_2 = 2$ at offset $j = 2$), then $a \\equiv -2 \\equiv 0 \\pmod{2}$ forces $2 \\mid \\gcd(a, M)$, so $a + tM$ contains no primes above $2$. Also remember to require $p > M$ so that every $p - j$ stays positive.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
       { kind: 'requires', target: '10/thm-10.22' },
@@ -454,7 +468,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         ],
         note: 'Because there are infinitely many primes, we may select $km$ distinct primes strictly greater than $B$ and partition them into $k$ disjoint pools of size $m$.',
         tag: 'we-10.31-pool',
-        chips: [{ text: 'km distinct primes > B', tone: 'blue' }],
+        chips: [{ text: 'km distinct primes > B', tone: 'blue', tag: 'we-10.31-pool' }],
       },
       {
         label: '2. Form Pairwise Coprime Bucket Moduli Mᵢ',
@@ -464,7 +478,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         note: 'Because the $k$ prime pools are pairwise disjoint, no prime divides two distinct products $M_i$ and $M_j$, making the moduli $M_1, \\dots, M_k$ pairwise coprime.',
         isKeyManipulation: true,
         tag: 'we-10.31-mod',
-        chips: [{ text: 'gcd(Mᵢ, Mⱼ) = 1', tone: 'violet' }],
+        chips: [{ text: '$\\gcd(M_i, M_j) = 1$', tone: 'violet', tag: 'we-10.31-mod' }],
       },
       {
         label: '3. Solve CRT and Lift x > max Mᵢ',
@@ -475,13 +489,15 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'we-10.31-crt',
         chips: [
-          { text: '≥ m prime factors > B', tone: 'green' },
-          { text: 'x > max Mᵢ ⇒ composite even for m=1', tone: 'gold' },
+          { text: '≥ m prime factors > B', tone: 'green', tag: 'we-10.31-crt' },
+          { text: 'x > max Mᵢ ⇒ composite even for m=1', tone: 'gold', tag: 'we-10.31-crt' },
         ],
       },
     ],
     takeaway:
       'To force $k$ consecutive integers to each possess $m$ distinct prime factors, allocate $km$ distinct primes into $k$ disjoint buckets so that CRT pairwise coprimality is automatic, then lift $x$ above every bucket modulus to guarantee compositeness.',
+    pitfall:
+      'Two easy oversights: (1) reusing a prime $q > B$ in two different buckets destroys pairwise coprimality of $M_1, \\dots, M_k$ and breaks CRT; and (2) forgetting to lift $x > \\max_i M_i$ fails when $m = 1$, because the minimal positive CRT solution could yield $x + i = q_{i,1}$, which is prime rather than composite.',
     relations: [
       { kind: 'requires', target: '10/thm-10.22' },
       { kind: 'motivates', target: '10/l3.2' },

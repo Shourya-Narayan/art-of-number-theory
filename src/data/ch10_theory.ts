@@ -29,8 +29,8 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'def-10.1-deg',
         chips: [
-          { text: 'deg(PQ) = deg P + deg Q', tone: 'blue' },
-          { text: 'deg 0 = −∞', tone: 'ink' },
+          { text: 'deg(PQ) = deg P + deg Q', tone: 'blue', tag: 'def-10.1-deg' },
+          { text: 'deg 0 = −∞', tone: 'ink', tag: 'def-10.1-deg' },
         ],
       },
       {
@@ -40,7 +40,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Inverting the leading coefficient $b_m = 2$ forces denominators into $\\mathbb{Q}[X]$; Euclidean division for arbitrary $A \\in \\mathbb{Z}[X]$ fails to stay in $\\mathbb{Z}[X]$ whenever $b_m \\neq \\pm 1$.',
         tag: 'def-10.1-escape',
-        chips: [{ text: '2X − 1 forces ½', tone: 'red' }],
+        chips: [{ text: '2X − 1 forces ½', tone: 'red', tag: 'def-10.1-escape' }],
       },
       {
         label: '3. Monic Division Stays Inside ℤ[X]',
@@ -48,7 +48,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'When the divisor is monic ($b_m = 1$), each quotient term subtracts an integer multiple of $B(X)$, keeping both $Q$ and $R$ inside $\\mathbb{Z}[X]$.',
         isKeyManipulation: true,
         tag: 'def-10.1-monic',
-        chips: [{ text: 'Monic divisor ⇒ Q, R ∈ ℤ[X]', tone: 'green' }],
+        chips: [{ text: 'Monic divisor ⇒ Q, R ∈ ℤ[X]', tone: 'green', tag: 'def-10.1-monic' }],
       },
     ],
     takeaway:
@@ -77,7 +77,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         math: ['\\deg A < \\deg B \\implies Q(X) := 0, \\qquad R(X) := A(X)'],
         note: 'If $\\deg A < \\deg B$ (including $A = 0$ with $\\deg 0 = -\\infty$), setting $Q = 0$ and $R = A$ directly satisfies $A = BQ + R$ in both $F[X]$ and $\\mathbb{Z}[X]$.',
         tag: 'thm-10.2-base',
-        chips: [{ text: 'Q = 0, R = A', tone: 'ink' }],
+        chips: [{ text: 'Q = 0, R = A', tone: 'ink', tag: 'thm-10.2-base' }],
       },
       {
         label: '2. Leading-Term Elimination Step',
@@ -88,8 +88,8 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'thm-10.2-elim',
         chips: [
-          { text: 'Drop deg strictly', tone: 'blue' },
-          { text: 'bₘ = ±1 ⇒ stays in ℤ[X]', tone: 'green' },
+          { text: 'Drop deg strictly', tone: 'blue', tag: 'thm-10.2-elim' },
+          { text: 'bₘ = ±1 ⇒ stays in ℤ[X]', tone: 'green', tag: 'thm-10.2-elim' },
         ],
       },
       {
@@ -99,7 +99,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'By strong induction on $\\deg A$, we write $A_1 = BQ_1 + R$ with $\\deg R < m$; combining the leading quotient term with $Q_1$ establishes existence of $Q$ and $R$ in the target ring.',
         tag: 'thm-10.2-ind',
-        chips: [{ text: 'Strong induction on n', tone: 'violet' }],
+        chips: [{ text: 'Strong induction on n', tone: 'violet', tag: 'thm-10.2-ind' }],
       },
       {
         label: '4. Uniqueness via Degree Contradiction',
@@ -109,7 +109,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'If $Q_1 \\neq Q_2$, then $\\deg(B(Q_1 - Q_2)) = \\deg B + \\deg(Q_1 - Q_2) \\ge \\deg B$, contradicting $\\deg(R_2 - R_1) < \\deg B$. Thus $Q_1 = Q_2$ and consequently $R_1 = R_2$.',
         isKeyManipulation: true,
         tag: 'thm-10.2-uniq',
-        chips: [{ text: 'deg LHS ≥ deg B > deg RHS (⊥)', tone: 'gold' }],
+        chips: [{ text: 'deg LHS ≥ deg B > deg RHS (⊥)', tone: 'gold', tag: 'thm-10.2-uniq' }],
       },
     ],
     takeaway:
@@ -142,14 +142,14 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Because $X - r$ is monic, Theorem 10.2 produces $Q \\in R[X]$ and a constant $c \\in R$ even when $R = \\mathbb{Z}$. Evaluating at $X = r$ forces $c = P(r)$.',
         isKeyManipulation: true,
         tag: 'thm-10.3-rem',
-        chips: [{ text: 'Substitute X = r ⇒ c = P(r)', tone: 'blue' }],
+        chips: [{ text: 'Substitute X = r ⇒ c = P(r)', tone: 'blue', tag: 'thm-10.3-rem' }],
       },
       {
         label: '2. Factor Theorem Equivalence',
         math: ['P(r) = 0 \\iff P(X) = (X - r)Q(X) \\iff (X - r) \\mid P(X)'],
         note: 'The remainder $P(r)$ vanishes if and only if $P(X) = (X - r)Q(X)$, establishing $(X - r) \\mid P(X)$ inside the same ring $R[X]$.',
         tag: 'thm-10.3-fac',
-        chips: [{ text: 'P(r) = 0 ⇔ (X − r) | P', tone: 'green' }],
+        chips: [{ text: 'P(r) = 0 ⇔ (X − r) | P', tone: 'green', tag: 'thm-10.3-fac' }],
       },
       {
         label: '3. Inductive Multi-Root Peeling',
@@ -161,8 +161,8 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'thm-10.3-multi',
         chips: [
-          { text: 'No zero divisors ⇒ Q(rₖ) = 0', tone: 'violet' },
-          { text: '≤ deg P roots', tone: 'gold' },
+          { text: 'No zero divisors ⇒ Q(rₖ) = 0', tone: 'violet', tag: 'thm-10.3-multi' },
+          { text: '≤ deg P roots', tone: 'gold', tag: 'thm-10.3-multi' },
         ],
       },
       {
@@ -172,13 +172,13 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'In $\\mathbb{Z}/8\\mathbb{Z}$, zero divisors such as $2 \\cdot 4 \\equiv 0$ break Step 3: the quadratic $X^2 - 1$ has degree $2$ yet $4$ distinct roots modulo $8$.',
         tag: 'thm-10.3-warn',
-        chips: [{ text: 'Integral domain required', tone: 'red' }],
+        chips: [{ text: 'Integral domain required', tone: 'red', tag: 'thm-10.3-warn' }],
       },
     ],
     takeaway:
       'Whenever an integer polynomial $P \\in \\mathbb{Z}[X]$ takes the same value $c$ at distinct integers $a_1, \\dots, a_k$, write $P(X) - c = (X - a_1)\\cdots(X - a_k)Q(X)$ with $Q \\in \\mathbb{Z}[X]$.',
     pitfall:
-      'Never apply the root-count bound $\\#\\text{roots} \\le \\deg P$ modulo a composite modulus $m$: $\\mathbb{Z}/m\\mathbb{Z}$ has zero divisors and permits more than $\\deg P$ roots.',
+      'Do not apply the root-count bound $\\#\\text{roots} \\le \\deg P$ modulo a composite modulus $m$: $\\mathbb{Z}/m\\mathbb{Z}$ has zero divisors, so $X^2 - 1 \\equiv 0 \\pmod{8}$ has $4$ roots ($1, 3, 5, 7$) and $X(X - 1) \\equiv 0 \\pmod{6}$ has $4$ roots ($0, 1, 3, 4$) despite degree $2$.',
     relations: [
       { kind: 'requires', target: '10/def-10.1' },
       { kind: 'requires', target: '10/thm-10.2' },
@@ -209,7 +209,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'If $G = 0$, terminate immediately with $D = F/\\operatorname{lc}(F)$, $A = 1/\\operatorname{lc}(F)$, and $B = 0$. Otherwise, applying Theorem 10.2 repeatedly in the field polynomial ring $\\mathbb{Q}[X]$ produces a strictly decreasing sequence of nonnegative degrees $\\deg R_1 > \\deg R_2 > \\dots \\ge 0$, which must terminate at some $R_{m+1} = 0$. Dividing the last nonzero remainder $R_m$ by its leading coefficient gives a monic polynomial $D \\in \\mathbb{Q}[X]$.',
         tag: 'thm-10.23-euclid',
-        chips: [{ text: 'Strictly dropping deg terminates', tone: 'blue' }],
+        chips: [{ text: 'Strictly dropping deg terminates', tone: 'blue', tag: 'thm-10.23-euclid' }],
       },
       {
         label: '2. Back-Substitution Proves Polynomial Bézout AF + BG = D',
@@ -220,7 +220,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'By induction on $k$, every remainder $R_k$ is a $\\mathbb{Q}[X]$-linear combination of $F$ and $G$, and walking back up the division chain shows $D \\mid R_k$ for all $k$, so $D \\mid F$ and $D \\mid G$. Any other common divisor $H$ divides $AF + BG = D$, establishing uniqueness of monic $D = \\gcd(F, G)$.',
         isKeyManipulation: true,
         tag: 'thm-10.23-bezout',
-        chips: [{ text: 'AF + BG = D in ℚ[X]', tone: 'green' }],
+        chips: [{ text: 'AF + BG = D in ℚ[X]', tone: 'green', tag: 'thm-10.23-bezout' }],
       },
       {
         label: '3. No Common Complex Root Forces D = 1 and Clears Denominators',
@@ -228,10 +228,10 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           'F, G \\text{ share no root in } \\mathbb{C} \\iff \\deg D = 0 \\iff D = 1',
           'C := \\operatorname{lcm}(\\text{denominators of } A, B) \\in \\mathbb{Z}_{>0} \\implies A_0(X)F(X) + B_0(X)G(X) = C \\quad (A_0, B_0 \\in \\mathbb{Z}[X])',
         ],
-        note: 'If $\\deg D \\ge 1$, the Fundamental Theorem of Algebra supplies a complex root $\\alpha$ of $D$, which is a common root of $F$ and $G$; conversely any common root vanishes at $AF + BG = D$. When $D = 1$, multiplying $AF + BG = 1$ by the positive LCM $C$ of all denominators in $A, B$ gives integer polynomials $A_0 = CA$ and $B_0 = CB$ with $A_0 F + B_0 G = C$.',
+        note: 'If $\\deg D \\ge 1$, the Fundamental Theorem of Algebra supplies a complex root $\\alpha$ of $D$, which is a common root of $F$ and $G$; conversely, any common root $\\alpha \\in \\mathbb{C}$ of $F$ and $G$ satisfies $D(\\alpha) = A(\\alpha)F(\\alpha) + B(\\alpha)G(\\alpha) = 0$, forcing $\\deg D \\ge 1$. When $D = 1$, multiplying $AF + BG = 1$ by the positive LCM $C$ of all denominators in $A, B$ gives integer polynomials $A_0 = CA$ and $B_0 = CB$ with $A_0 F + B_0 G = C$.',
         isKeyManipulation: true,
         tag: 'thm-10.23-clear',
-        chips: [{ text: 'A₀F + B₀G = C ∈ ℤ>0', tone: 'violet' }],
+        chips: [{ text: 'A₀F + B₀G = C ∈ ℤ>0', tone: 'violet', tag: 'thm-10.23-clear' }],
       },
       {
         label: '4. Uniform Integer GCD Bound and Concrete Verification',
@@ -243,8 +243,8 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'thm-10.23-bound',
         chips: [
-          { text: 'gcd(F(n), G(n)) | C ∀n', tone: 'gold' },
-          { text: 'gcd(n²+1, n³+2) | 5', tone: 'blue' },
+          { text: '$\\gcd(F(n), G(n)) \\mid C$', tone: 'gold', tag: 'thm-10.23-bound' },
+          { text: '$\\gcd(n^2 + 1, n^3 + 2) \\mid 5$', tone: 'blue', tag: 'thm-10.23-bound' },
         ],
       },
     ],
@@ -282,7 +282,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Write $X^a - 1 = X^r(X^{qb} - 1) + (X^r - 1)$ and factor $X^{qb} - 1 = (X^b - 1)(1 + X^b + \\dots + X^{(q-1)b})$ with an integer polynomial quotient.',
         isKeyManipulation: true,
         tag: 'lem-10.20-step',
-        chips: [{ text: 'Remainder = Xʳ − 1', tone: 'blue' }],
+        chips: [{ text: 'Remainder = Xʳ − 1', tone: 'blue', tag: 'lem-10.20-step' }],
       },
       {
         label: '2. Back-Substitute to Integer Bézout Identity',
@@ -292,16 +292,16 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Iterating the division step on the exponent pair $(a, b) \\mapsto (b, r)$ terminates at $(g, 0)$ where $g := \\gcd(a, b)$; unwinding the quotients produces explicit $U, V \\in \\mathbb{Z}[X]$ with $U(X)(X^a - 1) + V(X)(X^b - 1) = X^g - 1$. Since $g \\mid a$ and $g \\mid b$, $X^g - 1$ also divides both $X^a - 1$ and $X^b - 1$ in $\\mathbb{Z}[X]$, proving $\\gcd_{\\mathbb{Q}[X]}(X^a - 1, X^b - 1) = X^g - 1$.',
         isKeyManipulation: true,
         tag: 'lem-10.20-bez',
-        chips: [{ text: '$\\gcd(X^a - 1, X^b - 1) = X^{\\gcd(a,b)} - 1$', tone: 'green' }],
+        chips: [{ text: '$\\gcd(X^a - 1, X^b - 1) = X^{\\gcd(a,b)} - 1$', tone: 'green', tag: 'lem-10.20-bez' }],
       },
       {
         label: '3. Root & Shifted-Power Consequences',
         math: [
           'X^a - X^b = X^b(X^{a-b} - 1), \\qquad X^c - X^b = X^b(X^{c-b} - 1)',
         ],
-        note: 'Evaluating at $\\alpha$ with $\\alpha^a = \\alpha^b = 1$ gives $\\alpha^{\\gcd(a,b)} = 1$. Multiplying the Bézout identity for $(a - b, c - b)$ by $X^b$ yields $P \\mid X^b(X^{\\gcd(a-b,c-b)} - 1)$.',
+        note: 'Evaluating part (a) at $\\alpha$ with $\\alpha^a = \\alpha^b = 1$ gives $\\alpha^{\\gcd(a,b)} = 1$. Multiplying the Bézout identity for $(a - b, c - b)$ by $X^b$ writes $X^b(X^{\\gcd(a-b,c-b)} - 1) = U(X)(X^a - X^b) + V(X)(X^c - X^b)$, so any common divisor $P$ of $X^a - X^b$ and $X^c - X^b$ divides $X^b(X^{\\gcd(a-b,c-b)} - 1)$.',
         tag: 'lem-10.20-shift',
-        chips: [{ text: 'Factor out Xᵇ first', tone: 'gold' }],
+        chips: [{ text: 'Factor out Xᵇ first', tone: 'gold', tag: 'lem-10.20-shift' }],
       },
     ],
     takeaway:
@@ -337,7 +337,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Subtracting $P(a) - P(b)$ cancels the constant term $a_0$, leaving a sum of weighted differences $a_k(a^k - b^k)$ for $k \\ge 1$, each of which contains a factor of $(a - b)$.',
         tag: 'thm-10.4-diff',
-        chips: [{ text: 'a₀ cancels', tone: 'ink' }],
+        chips: [{ text: 'a₀ cancels', tone: 'ink', tag: 'thm-10.4-diff' }],
       },
       {
         label: '2. Factor Out (a − b) from Each Power',
@@ -348,8 +348,8 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'thm-10.4-fac',
         chips: [
-          { text: '(a − b) | (P(a) − P(b))', tone: 'blue' },
-          { text: 'a ≡ b ⇒ P(a) ≡ P(b)', tone: 'green' },
+          { text: '(a − b) | (P(a) − P(b))', tone: 'blue', tag: 'thm-10.4-fac' },
+          { text: 'a ≡ b ⇒ P(a) ≡ P(b)', tone: 'green', tag: 'thm-10.4-fac' },
         ],
       },
       {
@@ -361,7 +361,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Applying the divisibility law to the pairs $(10, 1)$ and $(10, 4)$ yields congruences modulo $9$ and modulo $6$, which combine modulo $\\operatorname{lcm}(9, 6) = 18$.',
         isKeyManipulation: true,
         tag: 'thm-10.4-ex',
-        chips: [{ text: 'Combine via lcm(9, 6) = 18', tone: 'gold' }],
+        chips: [{ text: 'Combine via lcm(9, 6) = 18', tone: 'gold', tag: 'thm-10.4-ex' }],
       },
     ],
     takeaway:
@@ -396,11 +396,12 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           'k \\ge 2 \\implies d_i := a_{i+1} - a_i \\neq 0 \\; (a_{k+1}:=a_1) \\implies d_i \\mid (P(a_{i+1}) - P(a_i)) = d_{i+1}',
           '|d_1| \\mid |d_2| \\mid \\dots \\mid |d_k| \\mid |d_1| \\implies |d_1| = |d_2| = \\dots = |d_k| = d > 0',
         ],
-        note: 'If $k \\le 2$, the bound $k \\le 2$ already holds, so assume $k \\ge 2$ (in fact $k \\ge 3$ for contradiction) with indices read cyclically modulo $k$. Distinctness of $a_1, \\dots, a_k$ then guarantees every $d_i \\neq 0$, so positive integers forming a divisibility loop must all equal a single constant $d > 0$.',
+        note: 'If $k = 1$, the bound $k \\le 2$ already holds, so assume $k \\ge 2$ with indices read cyclically modulo $k$ ($a_{k+1} := a_1$). Because $a_1, \\dots, a_k$ are pairwise distinct, every step $d_i = a_{i+1} - a_i$ is nonzero; applying Theorem 10.4 around the cycle traps $|d_1|, \\dots, |d_k|$ in a cyclic divisibility chain of positive integers, forcing all $|d_i| = d > 0$.',
         isKeyManipulation: true,
-        tag: 'thm-10.5-chain',
+        tag: 'chain',
         chips: [
-          { text: '|d₁| = |d₂| = ⋯ = |dₖ| = d', tone: 'blue' },
+          { text: '$d_i \\mid d_{i+1}$ around cycle', tone: 'blue', tag: 'chain' },
+          { text: '$|d_1| = |d_2| = \\dots = |d_k| = d$', tone: 'gold', tag: 'equal' },
         ],
       },
       {
@@ -408,10 +409,10 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'd_1 + d_2 + \\dots + d_k = \\sum_{i=1}^k (a_{i+1} - a_i) = 0, \\qquad d_i \\in \\{+d, -d\\}',
         ],
-        note: 'The steps cannot all be $+d$ (sum $+kd > 0$) nor all $-d$ (sum $-kd < 0$), so somewhere around the cycle two consecutive steps must have opposite signs, giving $d_i + d_{i+1} = 0$.',
+        note: 'The steps cannot all be $+d$ (sum $+kd > 0$) nor all $-d$ (sum $-kd < 0$), and in fact odd $k \\ge 3$ already fails parity since an odd number of $\\pm d$ terms cannot sum to $0$. Somewhere around the cycle two consecutive steps must have opposite signs, giving $d_i + d_{i+1} = 0$.',
         isKeyManipulation: true,
-        tag: 'thm-10.5-flip',
-        chips: [{ text: 'Adjacent +d and −d', tone: 'violet' }],
+        tag: 'flip',
+        chips: [{ text: '$\\sum d_i = 0 \\implies$ adjacent $+d, -d$', tone: 'violet', tag: 'flip' }],
       },
       {
         label: '3. Immediate Backtrack Contradicts k ≥ 3',
@@ -419,10 +420,10 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           'd_i + d_{i+1} = (a_{i+1} - a_i) + (a_{i+2} - a_{i+1}) = a_{i+2} - a_i = 0 \\implies a_{i+2} = a_i',
         ],
         note: 'If $k \\ge 3$, then $a_{i+2}$ and $a_i$ (with indices read cyclically modulo $k$) are distinct vertices of the cycle, contradicting $a_{i+2} = a_i$. Hence $k \\in \\{1, 2\\}$, and $k = 2$ does occur (for example, $P(X) = 2 + X - X^2$ swaps $0 \\leftrightarrow 2$).',
-        tag: 'thm-10.5-end',
+        tag: 'verdict',
         chips: [
-          { text: 'aᵢ₊₂ = aᵢ ⇒ k ≤ 2', tone: 'green' },
-          { text: '0 ↔ 2 under 2+X−X²', tone: 'gold' },
+          { text: '$a_{i+2} = a_i$ breaks distinctness', tone: 'red', tag: 'collision' },
+          { text: '$k \\le 2$; $0 \\leftrightarrow 2$ under $2 + X - X^2$', tone: 'green', tag: 'verdict' },
         ],
       },
     ],
@@ -458,7 +459,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Multiply $P(u/v) = 0$ by $v^n$: moving $a_0 v^n$ to the right shows $u \\mid a_0 v^n$, and moving $a_n u^n$ to the right shows $v \\mid a_n u^n$.',
         isKeyManipulation: true,
         tag: 'thm-10.6-clear',
-        chips: [{ text: 'Multiply by vⁿ', tone: 'blue' }],
+        chips: [{ text: 'Multiply by vⁿ', tone: 'blue', tag: 'thm-10.6-clear' }],
       },
       {
         label: '2. Coprimality Forces u | a₀ and v | aₙ',
@@ -469,8 +470,8 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'thm-10.6-div',
         chips: [
-          { text: 'u | a₀, v | aₙ', tone: 'green' },
-          { text: 'Monic ⇒ r ∈ ℤ', tone: 'gold' },
+          { text: 'u | a₀, v | aₙ', tone: 'green', tag: 'thm-10.6-div' },
+          { text: 'Monic ⇒ r ∈ ℤ', tone: 'gold', tag: 'thm-10.6-div' },
         ],
       },
       {
@@ -481,7 +482,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Since $\\gcd(vm - u, v) = \\gcd(u, v) = 1$, we have $\\gcd(vm - u, v^n) = 1$, hence $(vm - u) \\mid P(m)$ for every $m \\in \\mathbb{Z}$. Checking $m = \\pm 1$ eliminates most invalid candidates quickly.',
         isKeyManipulation: true,
         tag: 'thm-10.6-step',
-        chips: [{ text: '(vm − u) | P(m)', tone: 'violet' }],
+        chips: [{ text: '(vm − u) | P(m)', tone: 'violet', tag: 'thm-10.6-step' }],
       },
       {
         label: '4. Fast Factoring Example',
@@ -490,7 +491,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Here $P(1) = 6$ and $P(-1) = 12$; filtering $u \\mid 2, v \\mid 6$ by $(v - u) \\mid 6$ and $(v + u) \\mid 12$ quickly isolates the roots $r \\in \\{\\frac{1}{2}, \\frac{1}{3}, -2\\}$.',
         tag: 'thm-10.6-ex',
-        chips: [{ text: 'P(±1) filters out false roots', tone: 'ink' }],
+        chips: [{ text: 'P(±1) filters out false roots', tone: 'ink', tag: 'thm-10.6-ex' }],
       },
     ],
     takeaway:
@@ -524,7 +525,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         math: ['P(X) = a_0 \\text{ with } p \\nmid a_0 \\implies P(x) \\equiv 0 \\pmod{p} \\text{ has } 0 \\text{ roots}'],
         note: 'Start the induction at degree $d = 0$: a nonzero constant $a_0 \\not\\equiv 0 \\pmod{p}$ can never vanish modulo $p$, so it has $0 \\le 0$ roots in $\\mathbb{F}_p$.',
         tag: 'thm-10.7-base',
-        chips: [{ text: 'd = 0 ⇒ 0 roots', tone: 'ink' }],
+        chips: [{ text: 'd = 0 ⇒ 0 roots', tone: 'ink', tag: 'thm-10.7-base' }],
       },
       {
         label: '2. Peel One Root via Monic Division',
@@ -534,7 +535,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'If $P$ has no root modulo $p$, then $0 \\le d$ holds at once. Otherwise pick any root $r$: factoring out $(X - r)$ lowers the degree to $d - 1$ while preserving the leading coefficient $a_d \\not\\equiv 0 \\pmod{p}$.',
         isKeyManipulation: true,
         tag: 'thm-10.7-peel',
-        chips: [{ text: 'deg Q = d − 1, p ∤ lc(Q)', tone: 'blue' }],
+        chips: [{ text: 'deg Q = d − 1, p ∤ lc(Q)', tone: 'blue', tag: 'thm-10.7-peel' }],
       },
       {
         label: '3. Euclid’s Lemma Prevents Extra Roots',
@@ -545,8 +546,8 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'thm-10.7-ind',
         chips: [
-          { text: 'Primality of p is essential', tone: 'green' },
-          { text: '≤ 1 + (d − 1) = d roots', tone: 'gold' },
+          { text: 'Primality of p is essential', tone: 'green', tag: 'thm-10.7-ind' },
+          { text: '≤ 1 + (d − 1) = d roots', tone: 'gold', tag: 'thm-10.7-ind' },
         ],
       },
       {
@@ -556,7 +557,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'By CRT, $X^2 - 1$ acquires $2^r$ roots modulo a product of $r$ distinct odd primes, and $4$ roots modulo $8$, illustrating why Lagrange’s bound holds only modulo a prime $p$.',
         tag: 'thm-10.7-over',
-        chips: [{ text: 'Composite m ⇒ root overflow', tone: 'red' }],
+        chips: [{ text: 'Composite m ⇒ root overflow', tone: 'red', tag: 'thm-10.7-over' }],
       },
     ],
     takeaway:
@@ -590,19 +591,19 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Both $X^p - X$ and $\\prod_{a=0}^{p-1}(X - a)$ have leading term $X^p$, so subtracting cancels the degree-$p$ term and lowers $\\deg D$ to at most $p - 1$.',
         tag: 'thm-10.8-diff',
-        chips: [{ text: 'Leading Xᵖ cancels', tone: 'blue' }],
+        chips: [{ text: 'Leading Xᵖ cancels', tone: 'blue', tag: 'thm-10.8-diff' }],
       },
       {
         label: '2. Fermat’s Little Theorem Gives p Roots',
         math: [
           '\\forall a \\in \\mathbb{F}_p:\\; a^p - a \\equiv 0 \\implies D(a) \\equiv 0 \\pmod{p} \\implies D \\equiv 0 \\text{ in } \\mathbb{F}_p[X]',
         ],
-        note: 'Because $D$ has $p > \\deg D$ roots in $\\mathbb{F}_p$, Theorem 10.7 forces $D \\equiv 0$ identically. Dividing by $X$ yields $X^{p-1} - 1 \\equiv \\prod_{a=1}^{p-1}(X - a)$, whose constant term recovers Wilson’s Theorem $(p - 1)! \\equiv -1 \\pmod{p}$.',
+        note: 'Because $D$ has $p > \\deg D$ roots in $\\mathbb{F}_p$, Theorem 10.7 forces $D \\equiv 0$ identically. Dividing by $X$ yields $X^{p-1} - 1 \\equiv \\prod_{a=1}^{p-1}(X - a)$, whose constant term $(-1)^{p-1}(p - 1)! \\equiv -1 \\pmod{p}$ recovers Wilson’s Theorem $(p - 1)! \\equiv -1 \\pmod{p}$ for every prime $p$ (including $p = 2$).',
         isKeyManipulation: true,
         tag: 'thm-10.8-flt',
         chips: [
-          { text: 'Xᵖ − X ≡ ∏(X − a)', tone: 'green' },
-          { text: 'Recovers Wilson’s Theorem', tone: 'gold' },
+          { text: 'Xᵖ − X ≡ ∏(X − a)', tone: 'green', tag: 'thm-10.8-flt' },
+          { text: 'Recovers Wilson’s Theorem', tone: 'gold', tag: 'thm-10.8-flt' },
         ],
       },
       {
@@ -613,7 +614,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Because $a^p - a = 0$ for every $a \\in \\mathbb{F}_p$, we have $P(a) = R(a)$ everywhere. Thus $P$ vanishes on $\\mathbb{F}_p$ iff $R$ has $p$ roots iff $R \\equiv 0$ iff $(X^p - X) \\mid P$.',
         isKeyManipulation: true,
         tag: 'thm-10.8-collapse',
-        chips: [{ text: 'Reduce Xᵖ → X repeatedly', tone: 'violet' }],
+        chips: [{ text: 'Reduce Xᵖ → X repeatedly', tone: 'violet', tag: 'thm-10.8-collapse' }],
       },
       {
         label: '4. Uniqueness Below Degree p',
@@ -622,7 +623,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Applying part (b) to $P - Q$ of degree $\\le p - 1$ forces $(X^p - X) \\mid (P - Q)$, which is impossible unless $P - Q \\equiv 0$ in $\\mathbb{F}_p[X]$.',
         tag: 'thm-10.8-uniq',
-        chips: [{ text: 'Unique rep of deg ≤ p − 1', tone: 'ink' }],
+        chips: [{ text: 'Unique rep of deg ≤ p − 1', tone: 'ink', tag: 'thm-10.8-uniq' }],
       },
     ],
     takeaway:
@@ -655,7 +656,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Because one of any two consecutive integers $n, n - 1$ is even, $\\binom{n}{2}$ is always an integer even though its coefficients are half-integers.',
         tag: 'def-10.9-ex',
-        chips: [{ text: 'P(ℤ) ⊆ ℤ ⇏ P ∈ ℤ[X]', tone: 'red' }],
+        chips: [{ text: 'P(ℤ) ⊆ ℤ ⇏ P ∈ ℤ[X]', tone: 'red', tag: 'def-10.9-ex' }],
       },
       {
         label: '2. Degree Drop & Leading Coefficient Law',
@@ -665,19 +666,19 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'By the Binomial Theorem, $X^d$ cancels and leaves leading term $d X^{d-1}$, matching the degree-lowering behavior of differentiation.',
         isKeyManipulation: true,
         tag: 'def-10.9-drop',
-        chips: [{ text: 'deg(ΔP) = deg P − 1', tone: 'blue' }],
+        chips: [{ text: 'deg(ΔP) = deg P − 1', tone: 'blue', tag: 'def-10.9-drop' }],
       },
       {
         label: '3. Iterated Action and Closed-Form Alternating Sum',
         math: [
           '\\Delta^d P(X) = d!\\, a_d, \\qquad \\Delta^k P(X) = \\sum_{j=0}^{k} (-1)^{k-j}\\binom{k}{j} P(X + j)',
         ],
-        note: 'Applying $\\Delta$ $d$ times multiplies $a_d$ by $d(d - 1)\\cdots 1 = d!$, and writing $\\Delta = E - I$ (where $EP(X) = P(X + 1)$) produces the alternating binomial formula.',
+        note: 'Applying $\\Delta$ $d$ times multiplies $a_d$ by $d(d - 1)\\cdots 1 = d!$, and writing $\\Delta = E - I$ (where $EP(X) = P(X + 1)$ commutes with $I$) produces the alternating binomial formula.',
         isKeyManipulation: true,
         tag: 'def-10.9-iter',
         chips: [
-          { text: '$\\Delta^d P = d!\\, a_d$', tone: 'green' },
-          { text: 'Δ = E − I', tone: 'gold' },
+          { text: '$\\Delta^d P = d!\\, a_d$', tone: 'green', tag: 'def-10.9-iter' },
+          { text: 'Δ = E − I', tone: 'gold', tag: 'def-10.9-iter' },
         ],
       },
     ],
@@ -715,8 +716,8 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'thm-10.10-basis',
         chips: [
-          { text: 'deg Lᵢ = d', tone: 'blue' },
-          { text: 'xᵢ ≠ xⱼ ⇒ denom ≠ 0', tone: 'ink' },
+          { text: 'deg Lᵢ = d', tone: 'blue', tag: 'thm-10.10-basis' },
+          { text: 'xᵢ ≠ xⱼ ⇒ denom ≠ 0', tone: 'ink', tag: 'thm-10.10-basis' },
         ],
       },
       {
@@ -727,7 +728,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Evaluating at $X = x_i$ makes every factor $\\frac{x_i - x_j}{x_i - x_j} = 1$, whereas evaluating at $X = x_j$ ($j \\neq i$) makes the $j$-th numerator factor vanish.',
         isKeyManipulation: true,
         tag: 'thm-10.10-delta',
-        chips: [{ text: 'Lᵢ(xⱼ) = δᵢⱼ', tone: 'green' }],
+        chips: [{ text: 'Lᵢ(xⱼ) = δᵢⱼ', tone: 'green', tag: 'thm-10.10-delta' }],
       },
       {
         label: '3. Assemble the Interpolant P(X)',
@@ -737,7 +738,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'As a linear combination of degree-$d$ polynomials, $P$ has degree $\\le d$, and evaluating at each node $x_k$ recovers $P(x_k) = y_k$ directly.',
         tag: 'thm-10.10-build',
-        chips: [{ text: 'Existence proved', tone: 'violet' }],
+        chips: [{ text: 'Existence proved', tone: 'violet', tag: 'thm-10.10-build' }],
       },
       {
         label: '4. Uniqueness via Root-Count Bound',
@@ -748,7 +749,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Any two solutions $P_1, P_2$ of degree $\\le d$ produce a difference $D$ with $d + 1$ distinct roots; by Theorem 10.3(c), $D$ must be the zero polynomial, so $P_1 = P_2$.',
         isKeyManipulation: true,
         tag: 'thm-10.10-uniq',
-        chips: [{ text: 'd + 1 roots ⇒ P₁ = P₂', tone: 'gold' }],
+        chips: [{ text: 'd + 1 roots ⇒ P₁ = P₂', tone: 'gold', tag: 'thm-10.10-uniq' }],
       },
     ],
     takeaway:
@@ -785,39 +786,48 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '\\Delta \\binom{X}{k} = \\binom{X+1}{k} - \\binom{X}{k} = \\binom{X}{k-1} \\quad (k \\ge 1), \\qquad \\Delta \\binom{X}{0} = 0',
         ],
-        note: 'Because $\\binom{X}{0}, \\dots, \\binom{X}{d}$ have distinct degrees $0, 1, \\dots, d$, they form a $\\mathbb{Q}$-basis for polynomials of degree $\\le d$, so $P(X) = \\sum_{k=0}^d c_k \\binom{X}{k}$ uniquely.',
+        note: 'Because $\\binom{X}{0}, \\dots, \\binom{X}{d}$ have distinct degrees $0, 1, \\dots, d$, they form a $\\mathbb{Q}$-basis for polynomials of degree $\\le d$, so $P(X) = \\sum_{k=0}^d c_k \\binom{X}{k}$ uniquely, and $\\Delta$ shifts every basis index down by $1$.',
         isKeyManipulation: true,
-        tag: 'thm-10.11-basis',
-        chips: [{ text: 'Δ C(X, k) = C(X, k − 1)', tone: 'blue' }],
+        tag: 'row0',
+        chips: [
+          { text: '$P(X) = \\sum c_k \\binom{X}{k}$ on row $0$', tone: 'blue', tag: 'row0' },
+          { text: '$\\Delta\\binom{X}{k} = \\binom{X}{k - 1}$', tone: 'violet', tag: 'row1' },
+        ],
       },
       {
         label: '2. Read Off cₖ from the Left Edge ΔᵏP(0)',
         math: [
           '(\\Delta^m P)(X) = \\sum_{k=m}^{d} c_k \\binom{X}{k - m} \\implies (\\Delta^m P)(0) = c_m',
         ],
-        note: 'At $X = 0$, we have $\\binom{0}{0} = 1$ while $\\binom{0}{r} = 0$ for every $r \\ge 1$, so evaluating the $m$-th forward difference at $0$ isolates $c_m$ directly.',
+        note: 'At $X = 0$, we have $\\binom{0}{0} = 1$ while $\\binom{0}{r} = 0$ for every $r \\ge 1$, so evaluating the $m$-th forward difference row at $0$ reads off $c_m$ along the left spine of the difference triangle.',
         isKeyManipulation: true,
-        tag: 'thm-10.11-edge',
-        chips: [{ text: 'cₖ = ΔᵏP(0)', tone: 'green' }],
+        tag: 'row1',
+        chips: [
+          { text: '$\\Delta^1 P$ lowers degree by $1$', tone: 'violet', tag: 'row1' },
+          { text: 'Spine entries $c_k = \\Delta^k P(0)$', tone: 'green', tag: 'spine' },
+        ],
       },
       {
         label: '3. Equivalence (i) ⇔ (ii) and (i) ⇔ (iii)',
         math: [
           'P(n_0 + j) \\in \\mathbb{Z} \\; (0 \\le j \\le d) \\implies \\Delta^k P(n_0) \\in \\mathbb{Z} \\implies P(X) = \\sum_{k=0}^d \\Delta^k P(n_0)\\binom{X - n_0}{k}',
         ],
-        note: 'The implication (i)$\\Rightarrow$(ii) is immediate. For (ii)$\\Rightarrow$(i), applying part (a) to $P(X + n_0)$ gives $P(X) = \\sum_{k=0}^d \\Delta^k P(n_0)\\binom{X - n_0}{k}$; since $P(n_0 + j) \\in \\mathbb{Z}$ ($0 \\le j \\le d$), every $\\Delta^k P(n_0) \\in \\mathbb{Z}$, and $\\binom{n - n_0}{k} \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$ (including negative $n - n_0$, since $\\binom{-m}{k} = (-1)^k \\binom{m+k-1}{k}$), proving $P(n) \\in \\mathbb{Z}$. Setting $n_0 = 0$ gives (i)$\\Leftrightarrow$(iii) via $c_k = \\Delta^k P(0)$.',
+        note: 'The implication (i)$\\Rightarrow$(ii) is immediate. For (ii)$\\Rightarrow$(i), applying part (a) to $P(X + n_0)$ gives $P(X) = \\sum_{k=0}^d \\Delta^k P(n_0)\\binom{X - n_0}{k}$ (with $\\Delta^d P$ constant and $\\Delta^{d+1} P \\equiv 0$); since $P(n_0 + j) \\in \\mathbb{Z}$ ($0 \\le j \\le d$), every $\\Delta^k P(n_0) \\in \\mathbb{Z}$, and $\\binom{n - n_0}{k} \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$ (including negative $n - n_0$, since $\\binom{-m}{k} = (-1)^k \\binom{m+k-1}{k}$), proving $P(n) \\in \\mathbb{Z}$. Setting $n_0 = 0$ gives (i)$\\Leftrightarrow$(iii) via $c_k = \\Delta^k P(0)$.',
         isKeyManipulation: true,
-        tag: 'thm-10.11-equiv',
-        chips: [{ text: 'd + 1 consecutive values suffice', tone: 'gold' }],
+        tag: 'row2',
+        chips: [
+          { text: '$\\Delta^d P$ constant from $d + 1$ values', tone: 'gold', tag: 'row2' },
+          { text: '$\\Delta^{d+1} P \\equiv 0$ closes the triangle', tone: 'green', tag: 'row3' },
+        ],
       },
       {
         label: '4. Denominator Bound d! P(X) ∈ ℤ[X]',
         math: [
           'd!\\, P(X) = \\sum_{k=0}^{d} c_k \\frac{d!}{k!} X(X-1)\\cdots(X-k+1) \\in \\mathbb{Z}[X]',
         ],
-        note: 'Multiplying by $d!$ clears every denominator $k!$ into an integer polynomial, which in turn yields $(a - b) \\mid d!(P(a) - P(b))$ for every integer-valued polynomial $P$ of degree $d$.',
-        tag: 'thm-10.11-denom',
-        chips: [{ text: 'd! P(X) ∈ ℤ[X]', tone: 'violet' }],
+        note: 'Because every spine coefficient $c_k = \\Delta^k P(0)$ is an integer, multiplying by $d!$ clears every denominator $k!$ into an integer polynomial, which in turn yields $(a - b) \\mid d!(P(a) - P(b))$ for every integer-valued polynomial $P$ of degree $d$.',
+        tag: 'spine',
+        chips: [{ text: 'Spine $c_k \\in \\mathbb{Z} \\implies d!\\, P(X) \\in \\mathbb{Z}[X]$', tone: 'green', tag: 'spine' }],
       },
     ],
     altSolutions: [
@@ -884,7 +894,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Because $P$ is non-constant, it has only finitely many roots, so for all sufficiently large primes $p$ we have $P(p) \\neq 0$ and $p \\mid P(p)$, yielding infinitely many primes in $\\mathcal{P}(P)$.',
         tag: 'thm-10.12-zero',
-        chips: [{ text: 'P(0) = 0 ⇒ p | P(p)', tone: 'ink' }],
+        chips: [{ text: 'P(0) = 0 ⇒ p | P(p)', tone: 'ink', tag: 'thm-10.12-zero' }],
       },
       {
         label: '2. Assume Finitely Many Primes when c = P(0) ≠ 0',
@@ -893,7 +903,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Suppose for contradiction that only finitely many primes appear in $\\mathcal{P}(P)$ (setting $M := 1$ if $\\mathcal{P}(P) = \\varnothing$), and write $P(X) = c + XQ(X)$ with $Q \\in \\mathbb{Z}[X]$ nonzero.',
         tag: 'thm-10.12-setup',
-        chips: [{ text: 'M = p₁⋯pᵣ', tone: 'blue' }],
+        chips: [{ text: 'M = p₁⋯pᵣ', tone: 'blue', tag: 'thm-10.12-setup' }],
       },
       {
         label: '3. Scale Out c at Multiple cmM',
@@ -904,8 +914,8 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'thm-10.12-scale',
         chips: [
-          { text: 'Nₘ = 1 + mM Q(cmM)', tone: 'violet' },
-          { text: '|Nₘ| > 1 for large m', tone: 'gold' },
+          { text: 'Nₘ = 1 + mM Q(cmM)', tone: 'violet', tag: 'thm-10.12-scale' },
+          { text: '|Nₘ| > 1 for large m', tone: 'gold', tag: 'thm-10.12-scale' },
         ],
       },
       {
@@ -916,7 +926,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Since $|N_m| > 1$, $N_m$ has some prime divisor $q$. Then $q \\mid cN_m = P(cmM) \\neq 0$, so $q \\in \\mathcal{P}(P)$ must divide $M$, contradicting $N_m \\equiv 1 \\pmod{M}$.',
         isKeyManipulation: true,
         tag: 'thm-10.12-contra',
-        chips: [{ text: 'q | Nₘ ⇒ q ∉ {p₁,…,pᵣ}', tone: 'green' }],
+        chips: [{ text: 'q | Nₘ ⇒ q ∉ {p₁,…,pᵣ}', tone: 'green', tag: 'thm-10.12-contra' }],
       },
     ],
     altSolutions: [
@@ -964,7 +974,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Schur’s Theorem serves both as an obstruction (no non-constant $P \\in \\mathbb{Z}[X]$ takes only prime values) and as an inexhaustible prime source for CRT constructions such as L3.2.',
     pitfall:
-      'Always handle $P(0) = 0$ before dividing by $c = P(0)$ (or shift to an anchor $a$ with $P(a) \\neq 0$), and explicitly justify $|N_m| > 1$ via $|P(x)| \\to \\infty$ so that $N_m \\neq \\pm 1$ is guaranteed to have a prime divisor.',
+      'Handle $P(0) = 0$ before dividing by $c = P(0)$ (or shift to an anchor $a$ with $P(a) \\neq 0$), remember that $P$ must be non-constant (a constant like $P(X) = 6$ only supplies primes $\\{2, 3\\}$), and explicitly justify $|N_m| > 1$ via $|P(x)| \\to \\infty$ so that $N_m \\neq \\pm 1$ is guaranteed to have a prime divisor.',
     relations: [
       { kind: 'requires', target: '10/thm-10.4' },
       { kind: 'motivates', target: '10/thm-10.22' },
@@ -994,7 +1004,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Choose any $n$ distinct primes (for instance the first $n$ primes $2, 3, 5, \\dots, p_n$); their $k$-th powers share no prime factors and are pairwise coprime.',
         tag: 'thm-10.22-primes',
-        chips: [{ text: 'n distinct primes pᵢ', tone: 'blue' }],
+        chips: [{ text: 'n distinct primes pᵢ', tone: 'blue', tag: 'thm-10.22-primes' }],
       },
       {
         label: '2. Solve Simultaneous CRT Congruences',
@@ -1004,7 +1014,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'By the Chinese Remainder Theorem, there is a unique residue $x_0 \\in \\{0, 1, \\dots, M - 1\\}$ satisfying all $n$ congruences simultaneously, giving infinitely many solutions $x = x_0 + tM$ ($t \\ge 1$).',
         isKeyManipulation: true,
         tag: 'thm-10.22-crt',
-        chips: [{ text: 'pᵢᵏ | (x + i) for all i', tone: 'green' }],
+        chips: [{ text: 'pᵢᵏ | (x + i) for all i', tone: 'green', tag: 'thm-10.22-crt' }],
       },
       {
         label: '3. Lift Above M to Guarantee Strict Compositeness',
@@ -1013,7 +1023,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Because $x_0 \\ge 0$, choosing $t \\ge 1$ ensures $x \\ge M$ and hence $x + i > M \\ge p_i^k \\ge 4$ for every $1 \\le i \\le n$ (and since $k \\ge 2$, every positive multiple of $p_i^k$ is already composite).',
         tag: 'thm-10.22-lift',
-        chips: [{ text: 'Infinitely many x = x₀ + tM', tone: 'violet' }],
+        chips: [{ text: 'Infinitely many x = x₀ + tM', tone: 'violet', tag: 'thm-10.22-lift' }],
       },
       {
         label: '4. Concrete Numerical Check (n = 3, k = 2)',
@@ -1023,7 +1033,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Using $p_1 = 2, p_2 = 3, p_3 = 5$ produces the consecutive triple $(548, 549, 550)$, visibly divisible by $2^2$, $3^2$, and $5^2$ respectively.',
         tag: 'thm-10.22-ex',
-        chips: [{ text: '548, 549, 550 verified', tone: 'gold' }],
+        chips: [{ text: '548, 549, 550 verified', tone: 'gold', tag: 'thm-10.22-ex' }],
       },
     ],
     takeaway:
@@ -1059,7 +1069,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Dividing all coefficients of $P$ by their positive GCD produces a primitive polynomial $P_0 \\in \\mathbb{Z}[X]$ whose coefficients share no common prime factor.',
         tag: 'def-10.13-cont',
-        chips: [{ text: 'P = c(P)·P₀', tone: 'blue' }],
+        chips: [{ text: 'P = c(P)·P₀', tone: 'blue', tag: 'def-10.13-cont' }],
       },
       {
         label: '2. Extension to Rational Polynomials',
@@ -1069,7 +1079,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Clearing denominators of $G \\in \\mathbb{Q}[X]$ and factoring out the numerator GCD gives a unique positive rational content $c(G) = u/v$ times a primitive integer polynomial $G_0$.',
         isKeyManipulation: true,
         tag: 'def-10.13-rat',
-        chips: [{ text: 'Unique primitive shadow G₀', tone: 'green' }],
+        chips: [{ text: 'Unique primitive shadow G₀', tone: 'green', tag: 'def-10.13-rat' }],
       },
       {
         label: '3. Subtle Contrast: ℚ[X] vs ℤ[X] Irreducibility',
@@ -1078,7 +1088,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'In $\\mathbb{Q}[X]$, $2$ is a unit so $2(X + 1)$ is trivial; in $\\mathbb{Z}[X]$, $2 \\neq \\pm 1$ is a non-unit. Gauss’s Lemma shows that for primitive polynomials, the two notions of irreducibility agree.',
         tag: 'def-10.13-diff',
-        chips: [{ text: '2 is a unit in ℚ, not in ℤ', tone: 'gold' }],
+        chips: [{ text: '2 is a unit in ℚ, not in ℤ', tone: 'gold', tag: 'def-10.13-diff' }],
       },
     ],
     takeaway:
@@ -1112,7 +1122,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Suppose for contradiction some prime $p$ divides every coefficient of $D = AB$. Since $A$ and $B$ are primitive, each has a smallest index ($i_0$ and $j_0$) whose coefficient is not divisible by $p$.',
         tag: 'lem-10.14-min',
-        chips: [{ text: 'Minimal i₀, j₀ with p ∤ coeff', tone: 'blue' }],
+        chips: [{ text: 'Minimal i₀, j₀ with p ∤ coeff', tone: 'blue', tag: 'lem-10.14-min' }],
       },
       {
         label: '2. Isolate the Surviving Product Coefficient',
@@ -1122,7 +1132,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Every other pair $(i, j)$ summing to $i_0 + j_0$ has either $i < i_0$ (so $p \\mid a_i$) or $j < j_0$ (so $p \\mid b_j$). Thus $d_{i_0 + j_0} \\equiv a_{i_0} b_{j_0} \\not\\equiv 0 \\pmod{p}$, contradicting $p \\mid d_{i_0 + j_0}$.',
         isKeyManipulation: true,
         tag: 'lem-10.14-surv',
-        chips: [{ text: 'd(i₀+j₀) ≡ a(i₀)b(j₀) ≢ 0', tone: 'green' }],
+        chips: [{ text: 'd(i₀+j₀) ≡ a(i₀)b(j₀) ≢ 0', tone: 'green', tag: 'lem-10.14-surv' }],
       },
       {
         label: '3. Multiplicativity of Content c(AB) = c(A)c(B)',
@@ -1132,7 +1142,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Write $A = c(A)A_0$ and $B = c(B)B_0$ with $A_0, B_0 \\in \\mathbb{Z}[X]$ primitive. Since $A_0 B_0$ is primitive by part (a), $c(A_0 B_0) = 1$, giving $c(AB) = c(A)c(B)$ immediately.',
         tag: 'lem-10.14-mult',
-        chips: [{ text: 'c(AB) = c(A) c(B)', tone: 'violet' }],
+        chips: [{ text: 'c(AB) = c(A) c(B)', tone: 'violet', tag: 'lem-10.14-mult' }],
       },
       {
         label: '4. Transfer Rational Factorizations to ℤ[X]',
@@ -1143,7 +1153,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'For nonzero $P$, clear denominators and pull out positive contents to write $G = \\frac{u_1}{v_1} G_0$, $H = \\frac{u_2}{v_2} H_0$, and $P = c(P)P_0$ with $u_i, v_i \\in \\mathbb{Z}_{>0}$ and $G_0, H_0, P_0 \\in \\mathbb{Z}[X]$ primitive. Taking contents on both sides (since $G_0 H_0$ is primitive and all scalars are positive) forces $u_1 u_2 / (v_1 v_2) = c(P) \\in \\mathbb{Z}_{>0}$. Setting $\\alpha := u_2 / v_2$ and $\\beta := v_2 / u_2$ gives $\\alpha\\beta = 1$, $\\alpha G = c(P)G_0 \\in \\mathbb{Z}[X]$, and $\\beta H = H_0 \\in \\mathbb{Z}[X]$, so $P = (\\alpha G)(\\beta H)$ in $\\mathbb{Z}[X]$ (if $P = 0$, WLOG $G = 0$, pick $\\beta \\in \\mathbb{Z}_{>0}$ clearing denominators of $H$ and $\\alpha := 1/\\beta$). For primitive $P$, no factor in $\\mathbb{Z}[X]$ can be a constant $\\neq \\pm 1$ (since it would divide $c(P) = 1$), so irreducibility in $\\mathbb{Q}[X]$ and $\\mathbb{Z}[X]$ coincide.',
         isKeyManipulation: true,
         tag: 'lem-10.14-transfer',
-        chips: [{ text: 'ℚ[X] factor ⇒ ℤ[X] factor', tone: 'gold' }],
+        chips: [{ text: 'ℚ[X] factor ⇒ ℤ[X] factor', tone: 'gold', tag: 'lem-10.14-transfer' }],
       },
     ],
     altSolutions: [
@@ -1210,9 +1220,12 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'P(X) = G(X)H(X), \\quad G = \\sum_{i=0}^r b_i X^i, \\; H = \\sum_{j=0}^s c_j X^j \\in \\mathbb{Z}[X], \\quad r, s \\ge 1',
         ],
-        note: 'By Gauss’s Lemma (Lem 10.14), any nontrivial factorization of $P$ in $\\mathbb{Q}[X]$ produces a factorization $P = GH$ in $\\mathbb{Z}[X]$ with $r + s = n$ and $1 \\le r, s < n$.',
-        tag: 'thm-10.15-gauss',
-        chips: [{ text: '1 ≤ r, s < n', tone: 'blue' }],
+        note: 'By Gauss’s Lemma (Lem 10.14), any nontrivial factorization of $P$ in $\\mathbb{Q}[X]$ produces a factorization $P = GH$ in $\\mathbb{Z}[X]$ with $r + s = n$ and $1 \\le r, s < n$. Geometrically, conditions (1)–(3) place the $p$-adic Newton polygon on the single segment from $(0, 1)$ to $(n, 0)$ with no interior lattice points.',
+        tag: 'poly',
+        chips: [
+          { text: 'Lift $P = GH$ to $\\mathbb{Z}[X]$, $1 \\le r, s < n$', tone: 'blue', tag: 'poly' },
+          { text: 'Newton hull $(0, 1) \\to (n, 0)$', tone: 'gold', tag: 'hull' },
+        ],
       },
       {
         label: '2. Split the Constant Term a₀ = b₀ c₀',
@@ -1221,8 +1234,8 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Condition (2) gives $p \\mid b_0 c_0$, while condition (3) prevents $p$ from dividing both $b_0$ and $c_0$; swapping $G$ and $H$ if necessary, we may take $p \\mid b_0$ and $p \\nmid c_0$.',
         isKeyManipulation: true,
-        tag: 'thm-10.15-const',
-        chips: [{ text: 'p | b₀, p ∤ c₀', tone: 'green' }],
+        tag: 'split',
+        chips: [{ text: '$p \\mid b_0$ and $p \\nmid c_0$', tone: 'violet', tag: 'split' }],
       },
       {
         label: '3. Find the Minimal Index k with p ∤ bₖ',
@@ -1230,18 +1243,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           'p \\nmid a_n = b_r c_s \\implies p \\nmid b_r \\implies \\exists\\text{ minimal } k \\in \\{1, \\dots, r\\} \\text{ with } p \\nmid b_k',
         ],
         note: 'Because $p \\nmid b_r$, not all coefficients of $G$ are multiples of $p$; since $p \\mid b_0$, the smallest index with $p \\nmid b_k$ satisfies $1 \\le k \\le r < n$.',
-        tag: 'thm-10.15-mink',
-        chips: [{ text: '1 ≤ k ≤ r < n', tone: 'violet' }],
+        tag: 'minimal',
+        chips: [{ text: 'Minimal $k \\le r < n$ with $p \\nmid b_k$', tone: 'gold', tag: 'minimal' }],
       },
       {
         label: '4. Coefficient aₖ Contradicts Condition (2)',
         math: [
           'a_k = b_k c_0 + b_{k-1} c_1 + \\dots + b_0 c_k \\equiv b_k c_0 \\not\\equiv 0 \\pmod{p} \\quad (\\bot)',
         ],
-        note: 'Every term $b_i c_{k-i}$ with $i < k$ is divisible by $p$, while $p \\nmid b_k$ and $p \\nmid c_0$ force $p \\nmid a_k$ with $k < n$, contradicting condition (2).',
+        note: 'Setting $c_j := 0$ for $j > s$, every term $b_i c_{k-i}$ with $i < k$ is divisible by $p$, while $p \\nmid b_k$ and $p \\nmid c_0$ force $p \\nmid a_k$ with $k < n$, contradicting condition (2) and proving irreducibility over $\\mathbb{Q}$.',
         isKeyManipulation: true,
-        tag: 'thm-10.15-contra',
-        chips: [{ text: 'p ∤ aₖ with k < n (⊥)', tone: 'red' }],
+        tag: 'verdict',
+        chips: [{ text: '$a_k \\equiv b_k c_0 \\not\\equiv 0 \\pmod{p}$ ($\\bot$)', tone: 'green', tag: 'verdict' }],
       },
     ],
     altSolutions: [
@@ -1308,7 +1321,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'The substitution $X = Y + 1$ is a ring automorphism of $\\mathbb{Q}[X]$ preserving degrees, so $\\Phi_p(X)$ is irreducible over $\\mathbb{Q}$ if and only if $\\Phi_p(Y + 1)$ is.',
         tag: 'thm-10.16-shift',
-        chips: [{ text: 'Shift X = Y + 1', tone: 'blue' }],
+        chips: [{ text: 'Shift X = Y + 1', tone: 'blue', tag: 'thm-10.16-shift' }],
       },
       {
         label: '2. Binomial Expansion of Φₚ(Y + 1)',
@@ -1318,19 +1331,19 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Subtracting $1$ cancels the constant term of $(Y + 1)^p$, and dividing through by $Y$ shifts every exponent down by $1$, leaving constant term $\\binom{p}{1} = p$.',
         isKeyManipulation: true,
         tag: 'thm-10.16-bin',
-        chips: [{ text: 'Constant term = p', tone: 'violet' }],
+        chips: [{ text: 'Constant term = p', tone: 'violet', tag: 'thm-10.16-bin' }],
       },
       {
         label: '3. Verify All Three Eisenstein Conditions at p',
         math: [
           'p \\nmid 1, \\qquad p \\mid \\binom{p}{k} \\; (1 \\le k \\le p - 1), \\qquad p^2 \\nmid p',
         ],
-        note: 'The leading coefficient is $1$, every non-leading coefficient $\\binom{p}{k}$ ($1 \\le k \\le p - 1$) is divisible by prime $p$, and the constant term $p$ is not divisible by $p^2$.',
+        note: 'The leading coefficient is $1$; for every $1 \\le k \\le p - 1$, prime $p$ divides the numerator $p!$ of $\\binom{p}{k}$ but neither $k!$ nor $(p - k)!$, so $p \\mid \\binom{p}{k}$; and $p^2 \\nmid p$ holds for the constant term.',
         isKeyManipulation: true,
         tag: 'thm-10.16-eis',
         chips: [
-          { text: 'Eisenstein at p', tone: 'green' },
-          { text: 'Φₚ(X) irreducible', tone: 'gold' },
+          { text: 'Eisenstein at p', tone: 'green', tag: 'thm-10.16-eis' },
+          { text: 'Φₚ(X) irreducible', tone: 'gold', tag: 'thm-10.16-eis' },
         ],
       },
     ],
@@ -1370,7 +1383,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'If $f$ has $\\deg f$ distinct roots $r_1, \\dots, r_d \\in \\mathbb{F}_p$, then $f = c\\prod(X - r_i)$ divides $\\prod_{a \\in \\mathbb{F}_p}(X - a) = X^p - X$. Conversely, if $X^p - X = fg$, Theorem 10.7 bounds the roots of $f$ and $g$ by $\\deg f$ and $\\deg g$, yet their sum must cover all $p$ elements of $\\mathbb{F}_p$, forcing $\\#\\text{roots}(f) = \\deg f$.',
         isKeyManipulation: true,
         tag: 'thm-10.24-split',
-        chips: [{ text: 'deg f distinct roots ⇔ f | (Xᵖ − X)', tone: 'blue' }],
+        chips: [{ text: 'deg f distinct roots ⇔ f | (Xᵖ − X)', tone: 'blue', tag: 'thm-10.24-split' }],
       },
       {
         label: '2. Indicator Basis εₐ(X) = 1 − (X − a)ᵖ⁻¹ and Unique Interpolation',
@@ -1381,7 +1394,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'By Fermat’s Little Theorem, $(x - a)^{p-1} = 1$ for every $x \\neq a$ in $\\mathbb{F}_p$, making $\\varepsilon_a$ an exact point indicator of degree $p - 1$ (agreeing with the Lagrange basis polynomial of Theorem 10.10, since $\\prod_{b \\neq a}(a - b) = (p-1)! \\equiv -1 \\pmod{p}$). Uniqueness of $H$ with $\\deg H \\le p - 1$ follows directly from Theorem 10.8(c).',
         isKeyManipulation: true,
         tag: 'thm-10.24-ind',
-        chips: [{ text: 'εₐ(X) = 1 − (X − a)ᵖ⁻¹', tone: 'green' }],
+        chips: [{ text: 'εₐ(X) = 1 − (X − a)ᵖ⁻¹', tone: 'green', tag: 'thm-10.24-ind' }],
       },
       {
         label: '3. Reduce Exponents Modulo p Against Xᵖ − 1 and Φₚ(X)',
@@ -1391,7 +1404,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Because $\\Phi_p(X) \\mid (X^p - 1)$ and $(X^p - 1) \\mid (X^{pq_i} - 1)$ in $\\mathbb{Z}[X]$, reducing every exponent $a_i$ to its remainder $r_i \\in \\{0, \\dots, p - 1\\}$ leaves the residue class modulo $\\Phi_p(X)$ unchanged, producing a polynomial $R(X)$ of degree $\\le p - 1$ whose coefficients $c_r$ count each residue mod $p$.',
         tag: 'thm-10.24-red',
-        chips: [{ text: 'Reduce exponents aᵢ mod p', tone: 'violet' }],
+        chips: [{ text: 'Reduce exponents aᵢ mod p', tone: 'violet', tag: 'thm-10.24-red' }],
       },
       {
         label: '4. Constant-Multiple Lock Forces a Complete Residue System',
@@ -1402,7 +1415,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Since $\\Phi_p$ is monic of degree $p - 1$, $\\Phi_p \\mid R$ holds iff $R = k\\,\\Phi_p$ for an integer $k$, forcing all multiplicities $c_r = k$. Summing gives $pk = p$, so $k = 1$ iff $\\{a_0, \\dots, a_{p-1}\\}$ covers every residue mod $p$ once. By irreducibility of $\\Phi_p$ (Thm 10.16), this is also equivalent to $\\sum_{i=0}^{p-1} \\zeta_p^{a_i} = 0$.',
         isKeyManipulation: true,
         tag: 'thm-10.24-crs',
-        chips: [{ text: 'Φₚ | ∑Xᵃⁱ ⇔ {aᵢ} is CRS mod p', tone: 'gold' }],
+        chips: [{ text: 'Φₚ | ∑Xᵃⁱ ⇔ {aᵢ} is CRS mod p', tone: 'gold', tag: 'thm-10.24-crs' }],
       },
     ],
     takeaway:
@@ -1439,7 +1452,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Multiplying any rational polynomial by the LCM of its denominators produces a nonzero integer polynomial with the exact same roots.',
         tag: 'def-10.17-alg',
-        chips: [{ text: 'Algebraic ⇔ root in ℤ[X]', tone: 'blue' }],
+        chips: [{ text: 'Algebraic ⇔ root in ℤ[X]', tone: 'blue', tag: 'def-10.17-alg' }],
       },
       {
         label: '2. Monic Requirement Distinguishes Algebraic Integers',
@@ -1450,8 +1463,8 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'def-10.17-int',
         chips: [
-          { text: 'φ = (1+√5)/2 ∈ ℤ̄', tone: 'green' },
-          { text: '½ ∉ ℤ̄', tone: 'red' },
+          { text: 'φ = (1+√5)/2 ∈ ℤ̄', tone: 'green', tag: 'def-10.17-int' },
+          { text: '½ ∉ ℤ̄', tone: 'red', tag: 'def-10.17-int' },
         ],
       },
       {
@@ -1461,7 +1474,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Every algebraic number carries a canonical monic minimal polynomial $m_\\alpha(X)$ whose degree equals the dimension $[\\mathbb{Q}(\\alpha) : \\mathbb{Q}]$.',
         tag: 'def-10.17-min',
-        chips: [{ text: '$m_\\alpha$ monic of min deg', tone: 'gold' }],
+        chips: [{ text: '$m_\\alpha$ monic of min deg', tone: 'gold', tag: 'def-10.17-min' }],
       },
     ],
     takeaway:
@@ -1492,7 +1505,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'By the Well-Ordering Principle, a minimum degree $d \\ge 1$ exists; dividing a witness of degree $d$ by its leading coefficient gives a monic polynomial $m_\\alpha$ of degree $d$.',
         tag: 'thm-10.18-ex',
-        chips: [{ text: 'Well-Ordering on deg', tone: 'ink' }],
+        chips: [{ text: 'Well-Ordering on deg', tone: 'ink', tag: 'thm-10.18-ex' }],
       },
       {
         label: '2. Divisibility Property via Euclidean Division',
@@ -1502,7 +1515,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'If $R \\neq 0$, then $R \\in \\mathbb{Q}[X]$ would vanish at $\\alpha$ with strictly smaller degree than $m_\\alpha$, contradicting minimality. Hence $R \\equiv 0$ and $m_\\alpha \\mid P$.',
         isKeyManipulation: true,
         tag: 'thm-10.18-div',
-        chips: [{ text: '$P(\\alpha) = 0 \\iff m_\\alpha \\mid P$', tone: 'blue' }],
+        chips: [{ text: '$P(\\alpha) = 0 \\iff m_\\alpha \\mid P$', tone: 'blue', tag: 'thm-10.18-div' }],
       },
       {
         label: '3. Uniqueness & Irreducibility',
@@ -1513,8 +1526,8 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         isKeyManipulation: true,
         tag: 'thm-10.18-irr',
         chips: [
-          { text: '$m_\\alpha$ irreducible in $\\mathbb{Q}[X]$', tone: 'green' },
-          { text: 'Unique monic irreducible', tone: 'gold' },
+          { text: '$m_\\alpha$ irreducible in $\\mathbb{Q}[X]$', tone: 'green', tag: 'thm-10.18-irr' },
+          { text: 'Unique monic irreducible', tone: 'gold', tag: 'thm-10.18-irr' },
         ],
       },
       {
@@ -1524,7 +1537,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Since $m_\\alpha \\mid P$, $\\deg m_\\alpha \\ge 1$, and $P$ is irreducible, the quotient must be a nonzero constant; both polynomials being monic forces $P = m_\\alpha$.',
         tag: 'thm-10.18-conv',
-        chips: [{ text: 'Monic + Irred + $P(\\alpha)=0 \\Rightarrow m_\\alpha$', tone: 'violet' }],
+        chips: [{ text: 'Monic + Irred + $P(\\alpha)=0 \\Rightarrow m_\\alpha$', tone: 'violet', tag: 'thm-10.18-conv' }],
       },
     ],
     takeaway:
@@ -1561,7 +1574,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Because $P$ and $m_\\alpha$ are monic, the quotient $Q$ is also monic. Clearing denominators of $m_\\alpha$ and $Q$ by minimal positive integers $d_1, d_2$ makes $d_1 m_\\alpha$ and $d_2 Q$ primitive in $\\mathbb{Z}[X]$ (primitivity holds because $m_\\alpha$ and $Q$ are monic: any prime $p$ dividing all coefficients of $d_1 m_\\alpha$ would divide its leading coefficient $d_1$, making $(d_1/p)m_\\alpha \\in \\mathbb{Z}[X]$ and contradicting minimality of $d_1$). Gauss’s Lemma makes their product primitive, so $1 = c(d_1 d_2 P) = d_1 d_2 c(P) = d_1 d_2$, forcing $d_1 = d_2 = 1$ and $m_\\alpha \\in \\mathbb{Z}[X]$.',
         isKeyManipulation: true,
         tag: 'thm-10.19-a',
-        chips: [{ text: '$d_1 d_2 = 1 \\Rightarrow m_\\alpha \\in \\mathbb{Z}[X]$', tone: 'blue' }],
+        chips: [{ text: '$d_1 d_2 = 1 \\Rightarrow m_\\alpha \\in \\mathbb{Z}[X]$', tone: 'blue', tag: 'thm-10.19-a' }],
       },
       {
         label: '2. Proof of (b): ℤ̄ ∩ ℚ = ℤ',
@@ -1571,7 +1584,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'This follows directly from part (a) (or the Monic Rational Root Theorem 10.6(c)): any rational number that is also an algebraic integer must be an ordinary integer.',
         isKeyManipulation: true,
         tag: 'thm-10.19-b',
-        chips: [{ text: 'ℤ̄ ∩ ℚ = ℤ (used in Niven)', tone: 'green' }],
+        chips: [{ text: 'ℤ̄ ∩ ℚ = ℤ (used in Niven)', tone: 'green', tag: 'thm-10.19-b' }],
       },
       {
         label: '3. Build Finite Integer Spanning Set for α, β ∈ ℤ̄',
@@ -1580,7 +1593,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'If $\\alpha, \\beta$ satisfy monic integer polynomials of degrees $m$ and $n$, then higher powers $\\alpha^m, \\beta^n$ reduce to $\\mathbb{Z}$-linear combinations of lower powers, so $\\mathbb{Z}[\\alpha, \\beta]$ is spanned over $\\mathbb{Z}$ by the $N = mn$ products $v_1, \\dots, v_N$ in $\\mathcal{B}$.',
         tag: 'thm-10.19-span',
-        chips: [{ text: 'N = mn generators', tone: 'violet' }],
+        chips: [{ text: 'N = mn generators', tone: 'violet', tag: 'thm-10.19-span' }],
       },
       {
         label: '4. Characteristic Polynomial Gives a Monic Integer Relation',
@@ -1588,10 +1601,10 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           '\\gamma \\in \\{\\alpha \\pm \\beta,\\, \\alpha\\beta\\} \\implies \\gamma v_r = \\sum_{s=1}^N c_{rs} v_s \\; (c_{rs} \\in \\mathbb{Z}), \\qquad C := (c_{rs}) \\in \\mathbb{Z}^{N \\times N}',
           '(\\gamma I_N - C)v = 0 \\; (v \\neq 0) \\implies \\det(\\gamma I_N - C) = 0',
         ],
-        note: 'Let $C = (c_{rs}) \\in \\mathbb{Z}^{N \\times N}$ be the integer coefficient matrix and $I_N$ the $N \\times N$ identity matrix. Because $1 = \\alpha^0 \\beta^0 \\in \\mathcal{B}$, the column vector $v = (v_1, \\dots, v_N)^T$ is nonzero and lies in $\\ker(\\gamma I_N - C)$, giving $\\det(\\gamma I_N - C) = 0$ with $F(X) := \\det(X I_N - C) \\in \\mathbb{Z}[X]$ monic. The same spanning argument over $\\mathbb{Q}$ (with $C \\in \\mathbb{Q}^{N \\times N}$) closes $\\overline{\\mathbb{Q}}$ under $\\pm$ and $\\cdot$, and for nonzero $\\alpha \\in \\overline{\\mathbb{Q}}$ solving $\\sum_{j=0}^d c_j \\alpha^j = 0$ ($c_0 \\neq 0$), reversing coefficients shows $\\sum_{j=0}^d c_j (1/\\alpha)^{d-j} = 0$, proving $\\overline{\\mathbb{Q}}$ is a subfield of $\\mathbb{C}$.',
+        note: 'Let $C = (c_{rs}) \\in \\mathbb{Z}^{N \\times N}$ be the integer coefficient matrix and $I_N$ the $N \\times N$ identity matrix. Because $1 = \\alpha^0 \\beta^0 \\in \\mathcal{B}$, the column vector $v = (v_1, \\dots, v_N)^T$ is nonzero and lies in $\\ker(\\gamma I_N - C)$, giving $\\det(\\gamma I_N - C) = 0$ with $F(X) := \\det(X I_N - C) \\in \\mathbb{Z}[X]$ monic. The same spanning argument over $\\mathbb{Q}$ (with $C \\in \\mathbb{Q}^{N \\times N}$) closes $\\overline{\\mathbb{Q}}$ under $\\pm$ and $\\cdot$, and for nonzero $\\alpha \\in \\overline{\\mathbb{Q}}$, its minimal polynomial $\\sum_{j=0}^d c_j X^j$ has $c_0 \\neq 0$ (by irreducibility), so reversing coefficients yields $\\sum_{j=0}^d c_j (1/\\alpha)^{d-j} = 0$, proving $\\overline{\\mathbb{Q}}$ is a subfield of $\\mathbb{C}$.',
         isKeyManipulation: true,
         tag: 'thm-10.19-det',
-        chips: [{ text: 'det(XI − C) monic ∈ ℤ[X]', tone: 'gold' }],
+        chips: [{ text: 'det(XI − C) monic ∈ ℤ[X]', tone: 'gold', tag: 'thm-10.19-det' }],
       },
     ],
     takeaway:
@@ -1629,7 +1642,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'By Theorems 10.18 and 10.19, $m_\\alpha \\in \\mathbb{Z}[X]$ is monic and irreducible over $\\mathbb{Q}$, so any $g \\in \\mathbb{Z}[X]$ vanishing at $\\alpha$ is divisible by $m_\\alpha$ and vanishes at all conjugates $\\alpha_i$. Since the formal derivative $m_\\alpha\' \\neq 0$ has degree $d - 1 < d$, irreducibility forces $\\gcd(m_\\alpha, m_\\alpha\') = 1$, guaranteeing all $d$ conjugates are distinct.',
         tag: 'thm-10.25-conj',
-        chips: [{ text: 'g(α) = 0 ⇒ g(αᵢ) = 0 ∀i', tone: 'blue' }],
+        chips: [{ text: 'g(α) = 0 ⇒ g(αᵢ) = 0 ∀i', tone: 'blue', tag: 'thm-10.25-conj' }],
       },
       {
         label: '2. Build Integer Power-Root Polynomials Pₖ(X)',
@@ -1639,7 +1652,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'For every $k \\ge 1$, each coefficient $(-1)^j e_j(\\alpha_1^k, \\dots, \\alpha_d^k)$ is a symmetric polynomial with integer coefficients in $\\alpha_1, \\dots, \\alpha_d$. By the Fundamental Theorem of Symmetric Polynomials, it is an integer polynomial in $e_1(\\alpha_1, \\dots, \\alpha_d), \\dots, e_d(\\alpha_1, \\dots, \\alpha_d) \\in \\mathbb{Z}$ (the signed coefficients of $m_\\alpha$), proving $P_k \\in \\mathbb{Z}[X]$.',
         isKeyManipulation: true,
         tag: 'thm-10.25-pk',
-        chips: [{ text: 'Symmetry ⇒ Pₖ(X) ∈ ℤ[X]', tone: 'violet' }],
+        chips: [{ text: 'Symmetry ⇒ Pₖ(X) ∈ ℤ[X]', tone: 'violet', tag: 'thm-10.25-pk' }],
       },
       {
         label: '3. Bound Every Coefficient via |αᵢ| ≤ 1 to Limit Distinct Pₖ',
@@ -1650,7 +1663,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Since $e_j(\\alpha_1^k, \\dots, \\alpha_d^k)$ is a sum of $\\binom{d}{j}$ products of $j$ factors each having modulus $\\le 1$, the triangle inequality traps every integer coefficient of $P_k$ inside $[-\\binom{d}{j}, \\binom{d}{j}]$. Therefore the infinite sequence $P_1, P_2, P_3, \\dots$ takes only finitely many distinct polynomial values.',
         isKeyManipulation: true,
         tag: 'thm-10.25-bound',
-        chips: [{ text: '|cⱼ| ≤ C(d, j) ⇒ finitely many Pₖ', tone: 'green' }],
+        chips: [{ text: '|cⱼ| ≤ C(d, j) ⇒ finitely many Pₖ', tone: 'green', tag: 'thm-10.25-bound' }],
       },
       {
         label: '4. Finite Root Pool and Pigeonhole Force αʳ = 1',
@@ -1661,7 +1674,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Because only finitely many distinct polynomials $P_k$ occur and each has degree $d$, the union $S$ of all their complex roots is finite. Since $\\alpha^k = \\alpha_1^k$ is a root of $P_k(X)$ for every $k \\ge 1$, the Pigeonhole Principle forces $\\alpha^m = \\alpha^n$ for some $m > n \\ge 1$; dividing by $\\alpha^n \\neq 0$ yields $\\alpha^{m - n} = 1$.',
         isKeyManipulation: true,
         tag: 'thm-10.25-pigeon',
-        chips: [{ text: 'αᵐ = αⁿ ⇒ αʳ = 1', tone: 'gold' }],
+        chips: [{ text: 'αᵐ = αⁿ ⇒ αʳ = 1', tone: 'gold', tag: 'thm-10.25-pigeon' }],
       },
     ],
     takeaway:

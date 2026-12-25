@@ -14,7 +14,7 @@ export const CH10_BRIDGES: ProofItemData[] = [
     statement:
       'Over $\\mathbb{R}$, a polynomial can interpolate any finite set of points $(a_i, y_i)$ with distinct $a_i$. Over $\\mathbb{Z}[X]$, integer values are tightly constrained by **$(a - b) \\mid (P(a) - P(b))$** for all integers $a, b$, which is the starting point for most Olympiad polynomial problems.',
     keyIdea:
-      'When a problem gives values of $P \\in \\mathbb{Z}[X]$ at specific integers (such as $P(1) = 5$ and $P(4) = 9$), test $(a - b) \\mid (P(a) - P(b))$ right away; pairwise differences often rule out existence or restrict $P(x)$ to a small finite set.',
+      'When a problem gives values of $P \\in \\mathbb{Z}[X]$ at specific integers (such as $P(1) = 5$ and $P(4) = 9$), test $(a - b) \\mid (P(a) - P(b))$ right away; pairwise differences often rule out existence at once or pin down values at other integers modulo their LCM.',
     whyItWorks:
       'Because $P(X) = \\sum c_k X^k$ has integer coefficients, $a - b$ factors out of every term $a^k - b^k$ in $P(a) - P(b) = \\sum c_k(a^k - b^k)$. Consequently, inputs congruent modulo $d$ must yield outputs congruent modulo $d$.',
     steps: [
@@ -33,7 +33,7 @@ export const CH10_BRIDGES: ProofItemData[] = [
         math: [
           'P(a_1) = P(a_2) = \\dots = P(a_k) = c \\implies P(X) - c = (X - a_1)(X - a_2)\\cdots(X - a_k)Q(X) \\quad \\bigl(Q \\in \\mathbb{Z}[X]\\bigr)',
         ],
-        note: 'When $P$ takes the same value $c$ at $k$ distinct integers $a_1, \\dots, a_k$, subtracting $c$ makes each $a_i$ a root of $P(X) - c$ in $\\mathbb{Z}[X]$. Evaluating at another integer $n$ then expresses $P(n) - c$ as a multiple of $k$ distinct nonzero integers $(n - a_i)$.',
+        note: 'When $P$ takes the same value $c$ at $k$ distinct integers $a_1, \\dots, a_k$, subtracting $c$ makes each $a_i$ a root of $P(X) - c$ in $\\mathbb{Z}[X]$. Evaluating at another integer $n \\notin \\{a_1, \\dots, a_k\\}$ then expresses $P(n) - c$ as a multiple of $k$ distinct nonzero integers $(n - a_i)$.',
         isKeyManipulation: true,
         tag: 'b100-fac',
         chips: [{ text: 'Subtract $c$ to factor out $\\prod(X - a_i)$', tone: 'gold', tag: 'b100-fac' }],
@@ -52,7 +52,7 @@ export const CH10_BRIDGES: ProofItemData[] = [
         math: [
           'P(X) \\text{ irreducible over } \\mathbb{Q} \\iff P(X + c) \\text{ irreducible over } \\mathbb{Q} \\quad (\\forall c \\in \\mathbb{Z})',
         ],
-        note: 'When Eisenstein’s Criterion (Thm 10.15) does not apply directly to $P(X)$ (as with $X^4 + X^3 + X^2 + X + 1$), substitute $X \\mapsto Y \\pm 1$. Translation preserves irreducibility over $\\mathbb{Q}$ and often exposes a prime dividing every non-leading coefficient.',
+        note: 'When Eisenstein’s Criterion (Thm 10.15) does not apply directly to $P(X)$ (as with $X^4 + X^3 + X^2 + X + 1$), substitute $X = Y + c$ (often $c = \\pm 1$). Translation preserves irreducibility over $\\mathbb{Q}$ and often exposes a prime dividing every non-leading coefficient.',
         tag: 'b100-eis',
         chips: [{ text: 'Test $P(X \\pm 1)$ for shifted Eisenstein', tone: 'green', tag: 'b100-eis' }],
       },
@@ -60,7 +60,7 @@ export const CH10_BRIDGES: ProofItemData[] = [
     takeaway:
       'Start integer-polynomial problems with $(a - b) \\mid (P(a) - P(b))$, subtract repeated values $P(X) - c = \\prod(X - a_i)Q(X)$, and remember that $\\binom{X}{k}$ spans all integer-valued polynomials.',
     pitfall:
-      'Assuming that $P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$ implies $P(X) \\in \\mathbb{Z}[X]$; for $d = \\deg P$, it only guarantees $d!\\, P(X) \\in \\mathbb{Z}[X]$ via the Newton binomial expansion.',
+      'Assuming that $P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$ implies $P(X) \\in \\mathbb{Z}[X]$ (or that $(a - b) \\mid (P(a) - P(b))$ still holds): for $P(X) = \\binom{X}{2}$, $P(2) - P(0) = 1$ is not divisible by $2$; for $d = \\deg P$, integer-valuedness only guarantees $d!\\, P(X) \\in \\mathbb{Z}[X]$ via the Newton binomial expansion.',
     relations: [
       { kind: 'motivates', target: '10/def-10.1' },
       { kind: 'motivates', target: '10/thm-10.11' },
