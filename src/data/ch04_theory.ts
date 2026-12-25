@@ -99,7 +99,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Polynomial Congruence Invariance',
         math: ['P(a) = \\sum_{j=0}^{s} c_j a^j \\equiv \\sum_{j=0}^{s} c_j b^j = P(b) \\pmod{m}'],
-        note: 'Applying $a^j \\equiv b^j \\pmod{m}$, multiplying termwise by $c_j \\in \\mathbb{Z}$, and summing over $j = 0, \\dots, s$ gives $P(a) \\equiv P(b) \\pmod{m}$ for every $P \\in \\mathbb{Z}[X]$.',
+        note: 'Applying $a^j \\equiv b^j \\pmod{m}$, multiplying termwise by $c_j \\in \\mathbb{Z}$, and summing over $j = 0, \\dots, s$ gives $P(a) \\equiv P(b) \\pmod{m}$ for every $P \\in \\mathbb{Z}[X]$. Setting $m = |a - b|$ when $a \\neq b$ yields the divisibility identity $(a - b) \\mid (P(a) - P(b))$.',
         isKeyManipulation: true,
         tag: 'poly',
         chips: [
@@ -111,7 +111,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Polynomial invariance $(a - b) \\mid (P(a) - P(b))$ unifies decimal divisibility tests, periodicity of $P(n) \\bmod m$, and Euler’s proof that no non-constant polynomial in $\\mathbb{Z}[X]$ takes only prime values.',
     pitfall:
-      'Reducing exponents modulo $m$ ($1 \\equiv 4 \\pmod{3}$, yet $2^1 = 2 \\not\\equiv 16 \\equiv 1 \\pmod{3}$; exponents reduce modulo $\\varphi(m)$ or $\\operatorname{ord}_m(c)$ in Chapter 5, not $m$), or lifting a congruence upward from a divisor $n \\mid m$ to $m$.',
+      'Reducing exponents modulo $m$ ($1 \\equiv 4 \\pmod{3}$, yet $2^1 = 2 \\not\\equiv 16 \\equiv 1 \\pmod{3}$; exponents reduce modulo $\\varphi(m)$ or $\\operatorname{ord}_m(a)$ in Chapter 5, not $m$), or lifting a congruence upward from a divisor $n \\mid m$ to $m$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.5' },
       { kind: 'requires', target: '4/def-4.1' },
@@ -135,7 +135,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Rewrite the Congruence as Divisibility',
-        math: ['ca \\equiv cb \\pmod{m} \\iff m \\mid c(a - b) \\iff c(a - b) = km'],
+        math: ['ca \\equiv cb \\pmod{m} \\iff m \\mid c(a - b) \\iff \\exists\\, k \\in \\mathbb{Z},\\; c(a - b) = km'],
         note: 'Unpacking $ca \\equiv cb \\pmod{m}$ into $m \\mid c(a - b)$ puts the problem back in $\\mathbb{Z}$, where any factor shared by $c$ and $m$ can be factored out explicitly.',
         tag: 'unpack',
         chips: [{ text: '$m \\mid c(a - b)$', tone: 'blue', tag: 'unpack' }],
@@ -154,7 +154,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Cancel the Coprime Factor via Euclid’s Lemma',
         math: ['\\frac{m}{d} \\Bigm| \\frac{c}{d}(a - b) \\iff \\frac{m}{d} \\Bigm| (a - b) \\iff a \\equiv b \\pmod{\\frac{m}{d}}'],
-        note: 'Since $\\gcd(c/d, m/d) = 1$, Euclid’s Lemma (Theorem 1.8(d)) shows $(m/d) \\mid (a - b)$ is equivalent to the original relation; when $d = 1$, the modulus $m$ is unchanged.',
+        note: 'Since $\\gcd(c/d, m/d) = 1$, Euclid’s Lemma (Theorem 1.8(d)) gives the forward implication $(m/d) \\mid (a - b)$, while the converse is immediate upon multiplying by $c$; when $d = 1$, the modulus $m$ is unchanged.',
         tag: 'euclid',
         chips: [
           { text: '$a \\equiv b \\pmod{m/d}$', tone: 'violet', tag: 'euclid' },
@@ -251,7 +251,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '\\frac{a}{d} x \\equiv \\frac{b}{d} \\pmod{\\frac{m}{d}}, \\qquad \\frac{a}{d} u + \\frac{m}{d} v = 1 \\implies x_0 = \\frac{b}{d} u',
         ],
-        note: 'When $d \\mid b$, dividing out $d$ leaves $\\gcd(a/d, m/d) = 1$. Bézout’s Identity (Theorem 1.7) gives $u, v \\in \\mathbb{Z}$ with $(a/d)u \\equiv 1 \\pmod{m/d}$, so $x_0 = (b/d)u$ is the unique solution modulo $m/d$ by Theorem 4.3.',
+        note: 'When $d \\mid b$, dividing $m \\mid (ax - b)$ by $d$ yields the equivalent congruence $(a/d)x \\equiv (b/d) \\pmod{m/d}$ with $\\gcd(a/d, m/d) = 1$. Bézout’s Identity (Theorem 1.7) gives $u, v \\in \\mathbb{Z}$ with $(a/d)u \\equiv 1 \\pmod{m/d}$, so $x_0 = (b/d)u$ is the unique solution modulo $m/d$ by Theorem 4.3.',
         isKeyManipulation: true,
         tag: 'bezout',
         chips: [
@@ -264,7 +264,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'x = x_0 + k\\frac{m}{d}, \\qquad x_0 + k_1\\frac{m}{d} \\equiv x_0 + k_2\\frac{m}{d} \\pmod{m} \\iff d \\mid (k_1 - k_2)',
         ],
-        note: 'Two lifts $x_0 + k_1(m/d)$ and $x_0 + k_2(m/d)$ coincide modulo $m$ if and only if $k_1 \\equiv k_2 \\pmod{d}$. Hence $k = 0, 1, \\dots, d - 1$ give exactly $d$ incongruent solutions modulo $m$.',
+        note: 'Two lifts $x_0 + k_1(m/d)$ and $x_0 + k_2(m/d)$ coincide modulo $m$ if and only if $k_1 \\equiv k_2 \\pmod{d}$. Because every integer $k$ reduces modulo $d$ to a unique index in $\\{0, 1, \\dots, d - 1\\}$, these $d$ values exhaust all solutions modulo $m$ without repetition.',
         tag: 'lifts',
         chips: [
           { text: '$x_0 + k(m/d)$', tone: 'violet', tag: 'lifts' },
@@ -312,7 +312,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Invert Δ Modulo m',
-        math: ['\\gcd(\\Delta, m) = 1 \\implies \\exists!\\, \\Delta^{-1} \\pmod{m}:\\; x \\equiv \\Delta^{-1}(dr - bs),\\; y \\equiv \\Delta^{-1}(as - cr)'],
+        math: ['\\gcd(\\Delta, m) = 1 \\implies \\exists!\\, \\Delta^{-1} \\pmod{m}:\\; x \\equiv \\Delta^{-1}(dr - bs),\\; y \\equiv \\Delta^{-1}(as - cr) \\pmod{m}'],
         note: 'Because $\\gcd(\\Delta, m) = 1$, Theorem 4.5 supplies a unique modular inverse $\\Delta^{-1} \\pmod{m}$, showing that any solution $(x, y)$ modulo $m$ must match these formulas.',
         tag: 'invert',
         chips: [
@@ -355,54 +355,58 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       'Because $m_i$ is coprime to $M_i = M/m_i$, we can scale $M_i$ to hit $1 \\pmod{m_i}$ while staying divisible by every other modulus $m_j$. The resulting elements $e_i$ act as independent coordinate basis vectors in $\\prod \\mathbb{Z}/m_j\\mathbb{Z}$, allowing any tuple of remainders $(a_1, \\dots, a_r)$ to be assembled without interference.',
     steps: [
       {
-        label: '1. Invert Mᵢ = M/mᵢ Modulo mᵢ',
+        label: '1. Reduction Map Φ onto the Product Grid',
         math: [
-          'M_i = \\frac{M}{m_i}, \\qquad \\gcd(m_i, M_i) = 1',
-          '\\exists\\, y_i \\in \\mathbb{Z}:\\; M_i y_i \\equiv 1 \\pmod{m_i}, \\qquad e_i := M_i y_i',
+          '\\Phi : \\mathbb{Z}/M\\mathbb{Z} \\longrightarrow \\prod_{i=1}^{r} \\mathbb{Z}/m_i\\mathbb{Z}, \\qquad \\Phi(x \\bmod M) = (x \\bmod m_1,\\; \\dots,\\; x \\bmod m_r)',
+          '\\Phi(x + y) = \\Phi(x) + \\Phi(y), \\qquad \\Phi(xy) = \\Phi(x)\\Phi(y)',
         ],
-        note: 'Pairwise coprimality together with Lemma 1.16(a) implies $\\gcd(m_i, M_i) = 1$, so Theorem 4.5 guarantees an inverse $y_i$ of $M_i$ modulo $m_i$.',
+        note: 'Because each $m_i$ divides $M = \\prod_{j=1}^r m_j$, changing $x$ by a multiple of $M$ preserves every coordinate $x \\bmod m_i$, so $\\Phi$ is a well-defined ring homomorphism by Theorem 4.2(2). On the $5 \\times 3$ product grid ($M = 15$), each cell $(a, b)$ represents a simultaneous target pair $(x \\bmod 5,\\; x \\bmod 3)$.',
+        tag: 'grid',
+        chips: [
+          { text: '$\\Phi : \\mathbb{Z}/M\\mathbb{Z} \\to \\prod \\mathbb{Z}/m_i\\mathbb{Z}$', tone: 'blue', tag: 'grid' },
+          { text: '$\\mathbb{Z}/15\\mathbb{Z} \\to \\mathbb{Z}/5\\mathbb{Z} \\times \\mathbb{Z}/3\\mathbb{Z}$', tone: 'gold', tag: 'grid' },
+        ],
+      },
+      {
+        label: '2. Uniqueness Modulo M and Diagonal Walk Injectivity',
+        math: [
+          '\\Phi(x \\bmod M) = \\Phi(x\' \\bmod M) \\iff m_i \\mid (x - x\') \\; (\\forall\\, i) \\implies M = \\prod_{i=1}^{r} m_i \\mid (x - x\')',
+          'k \\longmapsto (k \\bmod 5,\\; k \\bmod 3) \\quad \\text{visits all } 15 \\text{ cells without repeating}',
+        ],
+        note: 'If $x$ and $x\'$ satisfy the same system, then $m_i \\mid (x - x\')$ for every $i$. Pairwise coprimality together with Theorem 1.8(c) and Lemma 1.16(a) inductively forces $M \\mid (x - x\')$, proving uniqueness and injectivity of $\\Phi$: on the $5 \\times 3$ grid, the diagonal $(+1, +1)$ walk never collides before $k = 15$.',
+        tag: 'walk',
+        chips: [
+          { text: '$m_i \\mid (x - x\') \\implies M \\mid (x - x\')$', tone: 'blue', tag: 'walk' },
+          { text: '$k \\mapsto (k \\bmod 5,\\; k \\bmod 3)$ injective', tone: 'green', tag: 'walk' },
+        ],
+      },
+      {
+        label: '3. Construct Orthogonal Idempotents eᵢ = Mᵢ yᵢ',
+        math: [
+          'M_i = \\frac{M}{m_i}, \\quad \\gcd(m_i, M_i) = 1 \\implies \\exists\\, y_i:\\; M_i y_i \\equiv 1 \\pmod{m_i}, \\qquad e_i := M_i y_i',
+          'e_i \\equiv \\begin{cases} 1 \\pmod{m_i}, \\\\ 0 \\pmod{m_j} & (j \\ne i), \\end{cases} \\qquad e_i^2 \\equiv e_i,\\; e_i e_j \\equiv 0 \\pmod{M} \\; (i \\ne j)',
+        ],
+        note: 'Pairwise coprimality and Lemma 1.16(a) give $\\gcd(m_i, M_i) = 1$, so Theorem 4.5 supplies $y_i$ with $e_i = M_i y_i \\equiv 1 \\pmod{m_i}$, while $m_j \\mid M_i$ forces $e_i \\equiv 0 \\pmod{m_j}$ ($j \\neq i$). For $(m_1, m_2) = (5, 3)$, this yields $e_5 = 6 \\leftrightarrow (1, 0)$ and $e_3 = 10 \\leftrightarrow (0, 1)$, with $6 + 10 = 16 \\equiv 1 \\pmod{15}$.',
         isKeyManipulation: true,
-        tag: 'idemp',
+        tag: 'idem5',
         chips: [
-          { text: '$M_i y_i \\equiv 1 \\pmod{m_i}$', tone: 'blue', tag: 'idemp' },
-          { text: '$e_i = M_i y_i$', tone: 'gold', tag: 'idemp' },
+          { text: '$e_5 = 6 \\leftrightarrow (1, 0)$', tone: 'gold', tag: 'idem5' },
+          { text: '$e_3 = 10 \\leftrightarrow (0, 1)$', tone: 'red', tag: 'idem3' },
         ],
       },
       {
-        label: '2. Orthogonal Idempotent Relations',
+        label: '4. Explicit Coordinate Reconstruction and Ring Isomorphism',
         math: [
-          'e_i \\equiv \\begin{cases} 1 \\pmod{m_i}, \\\\ 0 \\pmod{m_j} & (j \\ne i), \\end{cases}',
-          'e_i^2 \\equiv e_i, \\qquad e_i e_j \\equiv 0 \\pmod{M} \\; (i \\ne j)',
+          '\\bar{x} = \\sum_{i=1}^{r} a_i e_i \\implies \\bar{x} \\equiv a_k \\cdot 1 + \\sum_{i \\ne k} a_i \\cdot 0 = a_k \\pmod{m_k}',
+          '\\Phi : \\mathbb{Z}/M\\mathbb{Z} \\xrightarrow{\\;\\sim\\;} \\prod_{i=1}^{r} \\mathbb{Z}/m_i\\mathbb{Z} \\qquad \\bigl(x \\equiv 6a + 10b \\pmod{15}\\bigr)',
         ],
-        note: 'For $j \\ne i$, $m_j \\mid M_i \\mid e_i$, so $e_i \\equiv 0 \\pmod{m_j}$. For $(m_1, m_2) = (5, 3)$, this gives $e_5 = 6 \\leftrightarrow (1, 0)$ and $e_3 = 10 \\leftrightarrow (0, 1)$, with $6 + 10 = 16 \\equiv 1 \\pmod{15}$.',
-        tag: 'ortho',
+        note: 'Reducing $\\bar{x} = \\sum_{i=1}^r a_i e_i$ modulo each $m_k$ drops every $i \\neq k$ term and retains $a_k$, proving surjectivity and making $\\Phi$ a ring isomorphism. For $x \\equiv 3 \\pmod{5}$ and $x \\equiv 2 \\pmod{3}$, reconstruction gives $x \\equiv 6(3) + 10(2) = 38 \\equiv 8 \\pmod{15}$.',
+        isKeyManipulation: true,
+        tag: 'target',
         chips: [
-          { text: '$e_5 = 6 \\leftrightarrow (1,0)$', tone: 'green', tag: 'ortho' },
-          { text: '$e_3 = 10 \\leftrightarrow (0,1)$', tone: 'violet', tag: 'ortho' },
+          { text: '$x \\equiv \\sum_{i=1}^r a_i e_i \\pmod{M}$', tone: 'green', tag: 'target' },
+          { text: '$x \\equiv 6a + 10b \\pmod{15}$', tone: 'gold', tag: 'target' },
         ],
-      },
-      {
-        label: '3. Explicit Coordinate Reconstruction',
-        math: [
-          '\\bar{x} = \\sum_{i=1}^{r} a_i e_i = a_k e_k + \\sum_{i \\ne k} a_i e_i',
-          '\\bar{x} \\equiv a_k \\cdot 1 + 0 = a_k \\pmod{m_k}',
-        ],
-        note: 'Reducing $\\bar{x}$ modulo each $m_k$ drops every $i \\ne k$ term and retains $a_k$. For example, $x \\equiv 3 \\pmod{5}$ and $x \\equiv 2 \\pmod{3}$ yields $x \\equiv 6(3) + 10(2) = 38 \\equiv 8 \\pmod{15}$.',
-        tag: 'reconstruct',
-        chips: [
-          { text: '$x \\equiv \\sum_{i=1}^r a_i e_i \\pmod{M}$', tone: 'blue', tag: 'reconstruct' },
-          { text: '$x \\equiv 6u + 10v \\pmod{15}$', tone: 'gold', tag: 'reconstruct' },
-        ],
-      },
-      {
-        label: '4. Uniqueness and Ring Isomorphism',
-        math: [
-          'm_i \\mid (x - x\') \\; (\\forall i) \\implies M = \\prod_{i=1}^{r} m_i \\mid (x - x\')',
-          '\\Phi : \\mathbb{Z}/M\\mathbb{Z} \\xrightarrow{\\;\\sim\\;} \\prod_{i=1}^{r} \\mathbb{Z}/m_i\\mathbb{Z}',
-        ],
-        note: 'If $x$ and $x\'$ satisfy the same system, pairwise coprimality (Theorem 1.8(c)) forces $M \\mid (x - x\')$. Because reduction modulo $m_i$ preserves $+$ and $\\times$, $\\Phi$ is a ring isomorphism.',
-        tag: 'iso',
-        chips: [{ text: '$\\mathbb{Z}/M\\mathbb{Z} \\cong \\prod \\mathbb{Z}/m_i\\mathbb{Z}$', tone: 'green', tag: 'iso' }],
       },
     ],
     altSolutions: [
@@ -487,7 +491,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'L = \\prod_{k=1}^{s} p_k^{e_k}, \\qquad m_i = \\prod_{k=1}^{s} p_k^{v_{p_k}(m_i)}, \\qquad x \\equiv a_i \\pmod{m_i} \\iff \\forall k,\\; x \\equiv a_i \\pmod{p_k^{v_{p_k}(m_i)}}',
         ],
-        note: 'Since the prime-power factors of a single modulus $m_i$ are pairwise coprime, Theorem 4.7 replaces each congruence $x \\equiv a_i \\pmod{m_i}$ by its equivalent list of prime-power congruences.',
+        note: 'The case $L = 1$ (every $m_i = 1$) is trivial; otherwise, since the prime-power factors of a single modulus $m_i$ are pairwise coprime, Theorem 4.7 replaces each congruence $x \\equiv a_i \\pmod{m_i}$ by its equivalent list of prime-power congruences.',
         isKeyManipulation: true,
         tag: 'split',
         chips: [
@@ -500,7 +504,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           'v_{p_k}(m_{i_k}) = e_k, \\qquad p_k^{v_{p_k}(m_i)} \\mid \\gcd(m_i, m_{i_k}) \\mid (a_{i_k} - a_i)',
           'x \\equiv a_{i_k} \\pmod{p_k^{e_k}} \\; (1 \\le k \\le s) \\implies \\exists!\\, x \\pmod{L}',
         ],
-        note: 'For each prime $p_k$, choose an index $i_k$ achieving the maximum exponent $e_k$. Pairwise compatibility guarantees $x \\equiv a_{i_k} \\pmod{p_k^{e_k}}$ implies every lower-power congruence for $p_k$, and Theorem 4.7 merges the coprime powers $p_k^{e_k}$ modulo $L$.',
+        note: 'For each prime $p_k$, choose an index $i_k$ achieving the maximum exponent $e_k$, so $v_{p_k}(\\gcd(m_i, m_{i_k})) = v_{p_k}(m_i)$ for every $i$. Pairwise compatibility guarantees $x \\equiv a_{i_k} \\pmod{p_k^{e_k}}$ implies every lower-power congruence for $p_k$, and Theorem 4.7 merges the coprime powers $p_k^{e_k}$ modulo $L$.',
         tag: 'merge',
         chips: [
           { text: '$x \\equiv a_{i_k} \\pmod{p_k^{e_k}}$', tone: 'green', tag: 'merge' },
@@ -540,7 +544,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
               'g = \\gcd\\bigl(\\operatorname{lcm}(m_1, \\dots, m_r),\\; m_{r+1}\\bigr) = \\operatorname{lcm}\\bigl(\\gcd(m_1, m_{r+1}),\\; \\dots,\\; \\gcd(m_r, m_{r+1})\\bigr)',
               '\\forall i \\le r:\\; \\gcd(m_i, m_{r+1}) \\mid (A - a_i) + (a_i - a_{r+1}) = A - a_{r+1} \\implies g \\mid (A - a_{r+1})',
             ],
-            note: 'For each $1 \\le i \\le r$, $\\gcd(m_i, m_{r+1})$ divides both $A - a_i$ (since $A \\equiv a_i \\pmod{m_i}$) and $a_i - a_{r+1}$ (by pairwise compatibility), hence divides $A - a_{r+1}$. By the distributive lattice law (Thm 2.14), $g$ equals the least common multiple of these $\\gcd(m_i, m_{r+1})$, so $g \\mid (A - a_{r+1})$ and the induction closes without factoring.',
+            note: 'For each $1 \\le i \\le r$, $\\gcd(m_i, m_{r+1})$ divides both $A - a_i$ (since $A \\equiv a_i \\pmod{m_i}$) and $a_i - a_{r+1}$ (by pairwise compatibility), hence divides $A - a_{r+1}$. By the distributive lattice law (Theorem 2.14(4), applied inductively), $g$ equals the least common multiple of these $\\gcd(m_i, m_{r+1})$, so $g \\mid (A - a_{r+1})$ and the induction closes without factoring.',
             isKeyManipulation: true,
             tag: 'gcrt-alt-dist',
             chips: [{ text: 'Distributive law closes induction', tone: 'green', tag: 'gcrt-alt-dist' }],
@@ -579,8 +583,8 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         label: '1. Translation Bijection S ↦ S + c',
         math: ['r_i + c \\equiv r_j + c \\pmod{m} \\iff r_i \\equiv r_j \\pmod{m} \\iff i = j'],
         note: 'Subtracting $c$ shows that $r_i + c$ and $r_j + c$ are incongruent whenever $r_i$ and $r_j$ are, so $S + c$ consists of $m$ pairwise incongruent residues and forms a CRS modulo $m$.',
-        tag: 'shift',
-        chips: [{ text: '$S + c \\equiv S \\pmod{m}$', tone: 'blue', tag: 'shift' }],
+        tag: 'arrows',
+        chips: [{ text: '$S + c \\equiv S \\pmod{m}$', tone: 'blue', tag: 'arrows' }],
       },
       {
         label: '2. Coprime Scaling Bijection (d = 1)',
@@ -590,19 +594,19 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'When $\\gcd(a, m) = 1$, Theorem 4.3 ensures pairwise incongruence of both $aS$ and $aR$, and Lemma 1.16(a) keeps every $au_i$ coprime to $m$, so $aS$ is a CRS and $aR$ is an RRS.',
         isKeyManipulation: true,
-        tag: 'bij',
+        tag: 'gcd',
         chips: [
-          { text: '$\\gcd(a, m) = 1$', tone: 'green', tag: 'bij' },
-          { text: '$aS \\equiv S,\\; aR \\equiv R$', tone: 'gold', tag: 'bij' },
+          { text: '$\\gcd(a, m) = 1$', tone: 'green', tag: 'gcd' },
+          { text: '$aS \\equiv S,\\; aR \\equiv R$', tone: 'gold', tag: 'arrows' },
         ],
       },
       {
         label: '3. Non-Coprime d-to-1 Collapse (d > 1)',
         math: ['d = \\gcd(a, m) > 1 \\implies ax \\equiv kd \\pmod{m} \\text{ has } d \\text{ solutions for } 0 \\le k < m/d'],
-        note: 'Every multiple $ar_i$ is divisible by $d$, and Theorem 4.5 shows each of the $m/d$ multiples of $d$ modulo $m$ has exactly $d$ preimages in $S$ (e.g., $x \\mapsto 2x \\pmod{6}$ maps $2$-to-$1$ onto $\\{0, 2, 4\\}$). For $aR$, $d \\mid au_i$ implies $\\gcd(au_i, m) \\ge d > 1$, so $aR$ cannot be an RRS.',
-        tag: 'collapse',
+        note: 'Every multiple $ar_i$ is divisible by $d$, and Theorem 4.5 shows each of the $m/d$ multiples of $d$ modulo $m$ has $d$ preimages in $S$ (e.g., $x \\mapsto 2x \\pmod{6}$ maps $2$-to-$1$ onto $\\{0, 2, 4\\}$). For $aR$, $d \\mid au_i$ implies $\\gcd(au_i, m) \\ge d > 1$, so $aR$ cannot be an RRS, completing both equivalences.',
+        tag: 'image',
         chips: [
-          { text: '$d\\text{-to-}1 \\text{ onto } d\\mathbb{Z}/m\\mathbb{Z}$', tone: 'red', tag: 'collapse' },
+          { text: '$d\\text{-to-}1 \\text{ onto } d\\mathbb{Z}/m\\mathbb{Z}$', tone: 'red', tag: 'image' },
         ],
       },
     ],
@@ -647,7 +651,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Pair {2, …, p - 2} into (p - 3)/2 Inverse Pairs',
         math: ['(p - 1)! \\equiv 1 \\cdot (p - 1) \\prod_{\\text{pairs}} (a a^{-1}) \\equiv 1 \\cdot (-1) \\cdot 1 = -1 \\pmod{p}'],
-        note: 'The remaining $p - 3$ residues partition into disjoint pairs $\\{a, a^{-1}\\}$, each with product $1 \\pmod{p}$ (for instance, mod $7$: $6! = 1 \\cdot 6 \\cdot (2 \\cdot 4)(3 \\cdot 5) \\equiv -1$).',
+        note: 'The remaining $p - 3$ residues partition into $(p - 3)/2$ disjoint pairs $\\{a, a^{-1}\\}$ (empty when $p = 3$), each with product $1 \\pmod{p}$ (for instance, mod $7$: $6! = 1 \\cdot 6 \\cdot (2 \\cdot 4)(3 \\cdot 5) \\equiv -1$).',
         tag: 'pairs',
         chips: [
           { text: '$(p - 1)! \\equiv -1 \\pmod{p}$', tone: 'green', tag: 'pairs' },
@@ -705,7 +709,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Restriction to Coprime Denominators',
         math: ['\\gcd(a, m) > 1 \\implies \\frac{r}{a} \\pmod{m} \\text{ is undefined}'],
-        note: 'Expressions such as $1/2 \\pmod{6}$ or $1/5 \\pmod{10}$ have no meaning because a denominator sharing a prime factor with $m$ is not invertible in $\\mathbb{Z}/m\\mathbb{Z}$.',
+        note: 'Expressions such as $1/2 \\pmod{6}$ or $2/2 \\pmod{6}$ are undefined because a denominator sharing a factor with $m$ is not invertible in $\\mathbb{Z}/m\\mathbb{Z}$: $2x \\equiv 1 \\pmod{6}$ has no solution, while $2x \\equiv 2 \\pmod{6}$ has two solutions ($1$ and $4$).',
         tag: 'guard',
         chips: [{ text: '$\\gcd(a, m) > 1$ invalid', tone: 'red', tag: 'guard' }],
       },
@@ -921,7 +925,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           'x^2 \\equiv c \\pmod{p}: \\quad \\text{if } \\exists\\, x_0,\\; (x - x_0)(x + x_0) \\equiv 0 \\pmod{p} \\implies x \\equiv \\pm x_0 \\pmod{p}; \\text{ else } 0 \\le 2 \\text{ roots}',
           'P(r) \\equiv 0 \\pmod{p} \\implies P(X) - P(r) = (X - r)Q(X),\\; \\operatorname{lc}(Q) = \\operatorname{lc}(P),\\; \\deg(Q \\bmod p) = d - 1',
         ],
-        note: 'For $d = 0$, a constant $c$ with $p \\nmid c$ has $0$ roots. For $d \\ge 1$, if $P(r) \\equiv 0 \\pmod{p}$, write $P(X) - P(r) = (X - r)Q(X)$ with $\\operatorname{lc}(Q) = \\operatorname{lc}(P)$; because $\\mathbb{Z}/p\\mathbb{Z}$ has no zero divisors, every root other than $r$ is a root of $Q \\bmod p$, capping total roots at $d$ by induction.',
+        note: 'For $d = 0$, a constant $c$ with $p \\nmid c$ has $0$ roots. For $d \\ge 1$, if $P$ has no roots modulo $p$ the bound $0 \\le d$ is immediate; otherwise pick a root $r$ and expand $X^j - r^j = (X - r)\\sum_{i=0}^{j-1} X^{j-1-i} r^i$ termwise to write $P(X) - P(r) = (X - r)Q(X)$ in $\\mathbb{Z}[X]$ with $\\operatorname{lc}(Q) = \\operatorname{lc}(P)$. Because $\\mathbb{Z}/p\\mathbb{Z}$ has no zero divisors, every root $s \\not\\equiv r \\pmod{p}$ satisfies $Q(s) \\equiv 0 \\pmod{p}$, capping total roots at $1 + (d - 1) = d$ by induction.',
         isKeyManipulation: true,
         tag: 'lagrange',
         chips: [
@@ -976,7 +980,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           'P(r_k + t p^k) = P(r_k) + t p^k P\'(r_k) + \\sum_{m=2}^{\\deg P} \\frac{P^{(m)}(r_k)}{m!}\\, t^m p^{mk}',
           'k \\ge 1,\\; m \\ge 2 \\implies mk \\ge k + 1 \\implies P(r_k + t p^k) \\equiv P(r_k) + t p^k P\'(r_k) \\pmod{p^{k+1}}',
         ],
-        note: 'Because $P(x) \\in \\mathbb{Z}[x]$, every formal Taylor coefficient $P^{(m)}(r_k)/m!$ is an integer (as seen by expanding $(x + h)^d$ with the Binomial Theorem), so all $m \\ge 2$ terms vanish modulo $p^{k+1}$.',
+        note: 'Expanding each monomial $c_d(r_k + h)^d = \\sum_{m=0}^d c_d \\binom{d}{m} r_k^{d-m} h^m$ by the Binomial Theorem shows that every Taylor coefficient $P^{(m)}(r_k)/m! = \\sum_{d=m}^{\\deg P} c_d \\binom{d}{m} r_k^{d-m}$ is an integer (in particular, $P\'(r_k)$ and $P\'\'(r_k)/2$ lie in $\\mathbb{Z}$, with no denominator $m!$ ever dividing $p$). Hence every $m \\ge 2$ term carries $p^{mk}$ with $mk \\ge k + 1$ and vanishes modulo $p^{k+1}$.',
         isKeyManipulation: true,
         tag: 'taylor',
         chips: [
@@ -990,7 +994,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           'P(r_k) + t p^k P\'(r_k) \\equiv 0 \\pmod{p^{k+1}} \\iff t\\, P\'(r_k) \\equiv -\\frac{P(r_k)}{p^k} \\pmod{p}',
           'p \\nmid P\'(r_k) \\implies t \\equiv -\\frac{P(r_k)}{p^k}\\,(P\'(r_k))^{-1} \\pmod{p} \\quad (\\text{unique lift})',
         ],
-        note: 'By Theorem 4.5, when $p \\nmid P\'(r_k)$ this linear congruence determines $t \\pmod{p}$ uniquely, giving a unique lift $r_{k+1} = r_k + t p^k \\pmod{p^{k+1}}$. Since $r_{k+1} \\equiv r_k \\pmod{p}$, $p \\nmid P\'(r_{k+1})$ persists and induction continues to any $p^m$.',
+        note: 'By Theorem 4.5, when $p \\nmid P\'(r_k)$ this linear congruence determines $t \\pmod{p}$ uniquely, giving a unique lift $r_{k+1} = r_k + t p^k \\pmod{p^{k+1}}$ (and because $p^k \\mid P(r_k)$, inverting $P\'(r_k)$ modulo $p$ already fixes Newton’s step $r_k - P(r_k)(P\'(r_k))^{-1} \\pmod{p^{k+1}}$). Since $r_{k+1} \\equiv r_k \\pmod{p}$, $p \\nmid P\'(r_{k+1})$ persists and induction continues to every $p^m$.',
         isKeyManipulation: true,
         tag: 'simple',
         chips: [{ text: 'Unique Newton lift mod $p^{k+1}$', tone: 'green', tag: 'simple' }],

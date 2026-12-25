@@ -52,7 +52,7 @@ export const CH04_BRIDGES: ProofItemData[] = [
         math: [
           '2^{10} = 1024 \\equiv 4 \\pmod{10}, \\qquad 2^{10 \\bmod 10} = 2^0 = 1 \\not\\equiv 4 \\pmod{10}',
         ],
-        note: 'Congruences preserve bases ($a \\equiv b \\implies a^k \\equiv b^k \\pmod{m}$), not exponents. When $\\gcd(a, m) = 1$, exponents reduce modulo $\\varphi(m)$ (Chapter 5); when $\\gcd(a, m) > 1$, powers become periodic only after an initial tail (Lemma 5.15).',
+        note: 'Congruences preserve bases ($a \\equiv b \\pmod{m} \\implies a^k \\equiv b^k \\pmod{m}$ for every integer $k \\ge 0$), not exponents. When $\\gcd(a, m) = 1$, exponents reduce modulo $\\varphi(m)$ (Chapter 5); when $\\gcd(a, m) > 1$, powers become periodic only after an initial tail (Lemma 5.15).',
         tag: 'b40-exp',
         chips: [{ text: 'Reduce bases mod $m$, not exponents', tone: 'green', tag: 'b40-exp' }],
       },
@@ -89,7 +89,7 @@ export const CH04_BRIDGES: ProofItemData[] = [
       {
         label: '1. Sequential Substitution',
         math: [
-          'x \\equiv 2 \\pmod{5},\\; x \\equiv 3 \\pmod{7} \\implies x = 5t + 2 \\equiv 3 \\pmod{7} \\implies 5t \\equiv 1 \\equiv 15 \\implies t \\equiv 3 \\pmod{7}',
+          'x \\equiv 2 \\pmod{5},\\; x \\equiv 3 \\pmod{7} \\implies x = 5t + 2 \\equiv 3 \\pmod{7} \\implies 5t \\equiv 1 \\equiv 15 \\pmod{7} \\implies t \\equiv 3 \\pmod{7}',
         ],
         note: 'Writing $t = 7k + 3$ and substituting back into $x = 5t + 2$ yields $x = 5(7k + 3) + 2 = 35k + 17$, so $x \\equiv 17 \\pmod{35}$. Direct substitution checks both congruences: $17 = 3 \\cdot 5 + 2$ and $17 = 2 \\cdot 7 + 3$.',
         isKeyManipulation: true,
@@ -109,7 +109,7 @@ export const CH04_BRIDGES: ProofItemData[] = [
       {
         label: '3. Common Remainder or Common Deficit Shortcut',
         math: [
-          'x \\equiv -1 \\pmod{5},\\; x \\equiv -1 \\pmod{7},\\; x \\equiv -1 \\pmod{9} \\implies x \\equiv -1 \\pmod{\\operatorname{lcm}(5, 7, 9) = 315}',
+          'x \\equiv -1 \\pmod{5},\\; x \\equiv -1 \\pmod{7},\\; x \\equiv -1 \\pmod{9} \\implies x \\equiv -1 \\pmod{315} \\quad \\bigl(\\operatorname{lcm}(5, 7, 9) = 315\\bigr)',
         ],
         note: 'Before running substitutions, check whether all remainders equal a common constant $c$ or share a common deficit $m_i - c \\equiv -c \\pmod{m_i}$. Whenever $m_i \\mid (x - c)$ holds for every $i$, the system collapses to $x \\equiv c \\pmod{\\operatorname{lcm}(m_1, \\dots, m_k)}$.',
         isKeyManipulation: true,
@@ -121,7 +121,7 @@ export const CH04_BRIDGES: ProofItemData[] = [
         math: [
           'x \\equiv a \\pmod{m},\\; x \\equiv b \\pmod{n} \\text{ solvable} \\iff \\gcd(m, n) \\mid (a - b)',
         ],
-        note: 'When $m$ and $n$ share a factor $g = \\gcd(m, n)$ (such as $m = 6, n = 9$ with $g = 3$), both congruences must agree modulo $g$. If $a \\not\\equiv b \\pmod{g}$, no solution exists; if they agree, splitting into coprime prime powers ($\\bmod 2$ and $\\bmod 9$) gives a unique solution modulo $\\operatorname{lcm}(m, n)$.',
+        note: 'When $m$ and $n$ share a factor $g = \\gcd(m, n)$ (such as $m = 6, n = 9$ with $g = 3$), both congruences must agree modulo $g$. If $a \\not\\equiv b \\pmod{g}$, no solution exists; if they agree (and for three or more moduli, every pair agrees), splitting into coprime prime powers ($\\bmod 2$ and $\\bmod 9$) gives a unique solution modulo $\\operatorname{lcm}(m, n)$.',
         tag: 'b41-noncop',
         chips: [{ text: 'Check $\\gcd(m, n) \\mid (a - b)$', tone: 'green', tag: 'b41-noncop' }],
       },

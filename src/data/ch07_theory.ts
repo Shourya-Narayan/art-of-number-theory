@@ -46,7 +46,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Treat $\\lfloor x \\rfloor$ as rounding leftward to the greatest integer $\\le x$ (leaving integers fixed) and $\\{x\\} \\in [0, 1)$ as the nonnegative rightward offset back to $x$; this avoids sign errors on negative arguments.',
     pitfall:
-      'On negative non-integers, $\\lfloor -4.5 \\rfloor = -5$ (not $-4$) and $\\{-4.5\\} = 0.5$ (not $-0.5$). Dropping negative roots loses solutions on equations such as $|2x - \\lfloor x \\rfloor| = 4$ (L2.4).',
+      'On negative non-integers, floor rounds leftward while ceiling rounds rightward: $\\lfloor -4.5 \\rfloor = -5$ (not $-4$), $\\lceil -4.5 \\rceil = -4$ (not $-5$), and $\\{-4.5\\} = 0.5$ (not $-0.5$). Dropping negative roots loses solutions on equations such as $|2x - \\lfloor x \\rfloor| = 4$ (L2.4).',
   },
   {
     id: 'thm-7.2',
@@ -145,7 +145,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           'm \\in \\mathbb{Z} \\cap (u, v] \\iff \\lfloor u \\rfloor + 1 \\le m \\le \\lfloor v \\rfloor \\implies |\\mathbb{Z} \\cap (u, v]| = \\lfloor v \\rfloor - \\lfloor u \\rfloor',
           'a \\le kn \\le b \\iff \\frac{a-1}{n} < k \\le \\frac{b}{n} \\implies \\#\\{\\text{multiples}\\} = \\left\\lfloor \\frac{b}{n} \\right\\rfloor - \\left\\lfloor \\frac{a-1}{n} \\right\\rfloor',
         ],
-        note: 'For example, the number of multiples of $7$ in $\\{100, \\dots, 500\\}$ is $\\lfloor 500/7 \\rfloor - \\lfloor 99/7 \\rfloor = 71 - 14 = 57$.',
+        note: 'Because $a$ and $kn$ are integers, $a \\le kn \\iff a - 1 < kn$ holds for all integers $a \\le b$ (whether $n \\mid a$ or $a \\le 0$). Applying the $(u, v]$ formula to $((a - 1)/n, b/n]$ counts the multiples; for example, the multiples of $7$ in $\\{100, \\dots, 500\\}$ number $\\lfloor 500/7 \\rfloor - \\lfloor 99/7 \\rfloor = 71 - 14 = 57$.',
         isKeyManipulation: true,
         tag: 'count-mult',
         chips: [{ text: '$\\lfloor b/n \\rfloor - \\lfloor (a-1)/n \\rfloor$', tone: 'gold', tag: 'count-mult' }],
@@ -192,7 +192,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           'm_k := \\left\\lfloor \\frac{m_{k-1}}{p} \\right\\rfloor = \\left\\lfloor \\frac{\\lfloor n / p^{k-1} \\rfloor}{p} \\right\\rfloor = \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor',
           'v_5(100!) = \\lfloor 100/5 \\rfloor + \\lfloor 20/5 \\rfloor + \\lfloor 4/5 \\rfloor = 20 + 4 + 0 = 24',
         ],
-        note: 'Instead of computing large powers $p^k$, divide repeatedly by $p$ and discard remainders. This shows immediately that $100!$ ends in $24$ trailing zeros.',
+        note: 'Instead of computing large powers $p^k$, divide repeatedly by $p$ and discard remainders. Since $v_2(100!) > v_5(100!) = 24$, this shows immediately that $100!$ ends in $24$ trailing zeros.',
         isKeyManipulation: true,
         tag: 'nest-iter',
         chips: [{ text: '$m_k = \\lfloor m_{k-1}/p \\rfloor$', tone: 'gold', tag: 'nest-iter' }],
@@ -228,16 +228,16 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         label: '1. Strip ⌊x⌋ by integer-shift invariance',
         math: ['\\sum_{k=0}^{n-1} \\left\\lfloor x + \\frac{k}{n} \\right\\rfloor = n\\lfloor x \\rfloor + \\sum_{k=0}^{n-1} \\left\\lfloor \\{x\\} + \\frac{k}{n} \\right\\rfloor, \\qquad \\lfloor nx \\rfloor = n\\lfloor x \\rfloor + \\lfloor n\\{x\\} \\rfloor'],
         note: 'Canceling $n\\lfloor x \\rfloor$ from both sides reduces the proof to the unit interval $0 \\le u < 1$ (setting $u = \\{x\\}$).',
-        tag: 'strip-int',
-        chips: [{ text: 'Reduce to $u = \\{x\\} \\in [0, 1)$', tone: 'blue', tag: 'strip-int' }],
+        tag: 'strip',
+        chips: [{ text: 'Reduce to $u = \\{x\\} \\in [0, 1)$', tone: 'blue', tag: 'strip' }],
       },
       {
         label: '2. Partition [0, 1) into n bins of width 1/n',
         math: ['\\frac{j}{n} \\le u < \\frac{j+1}{n} \\quad (j \\in \\{0, 1, \\dots, n-1\\}) \\implies j \\le nu < j + 1 \\implies \\lfloor nu \\rfloor = j'],
         note: 'Every $u \\in [0, 1)$ falls in a unique subinterval $[j/n, (j+1)/n)$, fixing the right-hand side at $j = \\lfloor nu \\rfloor$.',
         isKeyManipulation: true,
-        tag: 'bin-locate',
-        chips: [{ text: '$\\frac{j}{n} \\le u < \\frac{j+1}{n} \\implies \\lfloor nu \\rfloor = j$', tone: 'green', tag: 'bin-locate' }],
+        tag: 'bins',
+        chips: [{ text: '$\\frac{j}{n} \\le u < \\frac{j+1}{n} \\implies \\lfloor nu \\rfloor = j$', tone: 'green', tag: 'bins' }],
       },
       {
         label: '3. Count exactly which shifts cross the jump threshold 1',
@@ -247,15 +247,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'When $j = 0$, every $k \\in \\{0, \\dots, n - 1\\}$ falls in the first range (so the second range is empty and the sum is $0 = j$). For $1 \\le j \\le n - 1$, $u + k/n < (j + 1 + n - 1)/n = 1 + j/n < 2$ keeps all $j$ terms of the second range inside $[1, 2)$, so the left-hand side sums to $0 \\cdot (n - j) + 1 \\cdot j = j = \\lfloor nu \\rfloor$.',
         isKeyManipulation: true,
-        tag: 'threshold-jump',
-        chips: [{ text: '$j$ terms jump to $1$', tone: 'gold', tag: 'threshold-jump' }],
+        tag: 'jump',
+        chips: [
+          { text: '$n - j$ shifts stay in $[0, 1) \\to 0$', tone: 'blue', tag: 'stay' },
+          { text: '$j$ shifts jump to $[1, 2) \\to 1$', tone: 'gold', tag: 'jump' },
+        ],
       },
       {
         label: '4. Indispensable dyadic specialization (n = 2)',
         math: ['\\lfloor x \\rfloor + \\left\\lfloor x + \\frac{1}{2} \\right\\rfloor = \\lfloor 2x \\rfloor \\iff \\left\\lfloor x + \\frac{1}{2} \\right\\rfloor = \\lfloor 2x \\rfloor - \\lfloor x \\rfloor'],
-        note: 'The $n = 2$ form telescopes infinite dyadic series like $\\sum_{k=0}^\\infty \\lfloor (x + 2^k)/2^{k+1} \\rfloor = \\lfloor x \\rfloor$ (WE 7.14).',
-        tag: 'dyadic-n2',
-        chips: [{ text: '$\\lfloor x + \\tfrac{1}{2} \\rfloor = \\lfloor 2x \\rfloor - \\lfloor x \\rfloor$', tone: 'violet', tag: 'dyadic-n2' }],
+        note: 'The $n = 2$ form telescopes infinite dyadic series such as $\\sum_{k=0}^\\infty \\lfloor (x + 2^k)/2^{k+1} \\rfloor = \\lfloor x \\rfloor$ for $x \\ge 0$ (WE 7.14).',
+        tag: 'jump',
+        chips: [{ text: '$\\lfloor x + \\tfrac{1}{2} \\rfloor = \\lfloor 2x \\rfloor - \\lfloor x \\rfloor$', tone: 'violet', tag: 'jump' }],
       },
     ],
     altSolutions: [
@@ -335,7 +338,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Whenever you see a rational floor sum $\\sum_{k=1}^{q-1} \\lfloor kp/q \\rfloor$, reverse the index $k \\mapsto q - k$ and add: Lem 7.6 evaluates every pair to $p$ or $p - 1$ instantly.',
+      'Whenever you see a rational floor sum $\\sum_{k=1}^{q-1} \\lfloor kp/q \\rfloor$, reverse the index $k \\mapsto q - k$ and add: Lem 7.6 evaluates every pair to $p$ or $p - 1$ directly.',
     pitfall:
       'Do not blindly set $\\lfloor kp/q \\rfloor + \\lfloor (q - k)p/q \\rfloor = p - 1$ without checking $\\gcd(p, q)$: whenever $d = \\gcd(p, q) > 1$, the $d - 1$ multiples $k$ of $q/d$ satisfy $q \\mid kp$ and jump up to $p$ instead of $p - 1$.',
     relations: [
@@ -367,9 +370,9 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           'S := \\sum_{k=1}^{q-1} \\left\\lfloor \\frac{kp}{q} \\right\\rfloor',
           '2S = \\sum_{k=1}^{q-1} \\left(\\left\\lfloor \\frac{kp}{q} \\right\\rfloor + \\left\\lfloor \\frac{(q - k)p}{q} \\right\\rfloor\\right)',
         ],
-        note: 'By Lem 7.6, each of the $q - 1$ paired summands equals $p$ if $q \\mid kp$ and $p - 1$ otherwise.',
-        tag: 'double-s',
-        chips: [{ text: 'Pair $k$ with $q - k$', tone: 'blue', tag: 'double-s' }],
+        note: 'Reversing $k \\mapsto q - k$ preserves $S$ and mirrors the $(q - 1) \\times (p - 1)$ interior lattice box. By Lem 7.6, each of the $q - 1$ paired summands equals $p$ if $q \\mid kp$ and $p - 1$ otherwise.',
+        tag: 'box',
+        chips: [{ text: 'Pair $k$ with $q - k$ in box', tone: 'blue', tag: 'box' }],
       },
       {
         label: '2. Count the exact d − 1 indices where q | kp',
@@ -377,10 +380,10 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           'p = dp\',\\; q = dq\',\\; \\gcd(p\', q\') = 1 \\implies (q \\mid kp \\iff q\' \\mid k)',
           'k \\in \\{q\', 2q\', \\dots, (d-1)q\'\\} \\quad (d - 1 \\text{ hits})',
         ],
-        note: 'Exactly $d - 1$ indices in $\\{1, \\dots, q - 1\\}$ satisfy $q \\mid kp$, leaving $(q - 1) - (d - 1) = q - d$ indices with $q \\nmid kp$ (valid even at $q = 1$, where $d = 1$ and the empty sum is $0$).',
+        note: 'Exactly $d - 1$ indices in $\\{1, \\dots, q - 1\\}$ satisfy $q \\mid kp$ (the $d - 1$ interior lattice points on the diagonal $y = \\frac{p}{q}x$), leaving $q - d$ indices with $q \\nmid kp$ (valid even at $q = 1$, where $d = 1$ and the empty sum is $0$).',
         isKeyManipulation: true,
-        tag: 'diag-hits',
-        chips: [{ text: '$d - 1$ hits of $p$, $q - d$ hits of $p - 1$', tone: 'green', tag: 'diag-hits' }],
+        tag: 'diag',
+        chips: [{ text: '$d - 1$ diagonal hits of $p$, $q - d$ of $p - 1$', tone: 'green', tag: 'diag' }],
       },
       {
         label: '3. Simplify 2S and divide by 2',
@@ -390,8 +393,11 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'When $d = \\gcd(p, q) = 1$, $d - 1 = 0$ leaves Gauss’s classic coprime formula $\\frac{(p-1)(q-1)}{2}$ (e.g., $p = 5, q = 7 \\implies 12$; $p = 6, q = 9, d = 3 \\implies 21$).',
         isKeyManipulation: true,
-        tag: 'gauss-formula',
-        chips: [{ text: '$S = \\frac{(p-1)(q-1) + d - 1}{2}$', tone: 'gold', tag: 'gauss-formula' }],
+        tag: 'below',
+        chips: [
+          { text: 'Lower open $\\triangle$ $+$ diagonal $= S$', tone: 'blue', tag: 'below' },
+          { text: '$S = \\frac{(p-1)(q-1) + d - 1}{2}$', tone: 'gold', tag: 'box' },
+        ],
       },
     ],
     altSolutions: [
@@ -403,16 +409,16 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
             label: '1. Count interior lattice points in (0, q) × (0, p)',
             math: ['R = (0, q) \\times (0, p) \\implies |R \\cap \\mathbb{Z}^2| = (p - 1)(q - 1)'],
             note: 'Assume $p, q \\ge 2$ (if $p = 1$ or $q = 1$, both sides equal $0$). An interior lattice point $(k, y)$ lies on the diagonal $y = \\frac{p}{q}x$ iff $q \\mid kp$, giving exactly $d - 1$ diagonal points.',
-            tag: 'geo-rect',
-            chips: [{ text: '$(p-1)(q-1)$ interior points', tone: 'blue', tag: 'geo-rect' }],
+            tag: 'box',
+            chips: [{ text: '$(p-1)(q-1)$ interior points', tone: 'blue', tag: 'box' }],
           },
           {
             label: '2. Apply 180° central rotation symmetry',
             math: ['(x, y) \\mapsto (q - x, p - y) \\implies |\\text{lower open } \\triangle| = \\frac{(p-1)(q-1) - (d-1)}{2}'],
             note: 'Central rotation preserves $R$ and the diagonal while swapping the strictly lower triangle $y < \\frac{p}{q}x$ with the strictly upper triangle $y > \\frac{p}{q}x$.',
             isKeyManipulation: true,
-            tag: 'geo-rot',
-            chips: [{ text: 'Equal upper & lower open triangles', tone: 'green', tag: 'geo-rot' }],
+            tag: 'below',
+            chips: [{ text: 'Equal upper & lower open triangles', tone: 'green', tag: 'below' }],
           },
           {
             label: '3. Slice vertically at x = k and include diagonal points',
@@ -420,8 +426,11 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
               '\\sum_{k=1}^{q-1} \\left\\lfloor \\frac{kp}{q} \\right\\rfloor = |\\text{lower open } \\triangle| + (d - 1) = \\frac{(p - 1)(q - 1) + d - 1}{2}',
             ],
             note: 'Along each vertical line $x = k$, there are $\\lfloor kp/q \\rfloor$ interior lattice points with $1 \\le y \\le \\frac{kp}{q}$, counting both the strictly lower triangle and the $d - 1$ diagonal points.',
-            tag: 'geo-slice',
-            chips: [{ text: 'Vertical slice sum $= \\frac{(p-1)(q-1)+d-1}{2}$', tone: 'gold', tag: 'geo-slice' }],
+            tag: 'diag',
+            chips: [
+              { text: '$d - 1$ diagonal points included', tone: 'gold', tag: 'diag' },
+              { text: 'Vertical slice sum $= \\frac{(p-1)(q-1)+d-1}{2}$', tone: 'blue', tag: 'below' },
+            ],
           },
         ],
       },
@@ -429,7 +438,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Check $d = \\gcd(p, q)$ before applying $\\frac{(p-1)(q-1)}{2}$: each shared divisor beyond $1$ adds $+\\frac{d-1}{2}$ from interior diagonal lattice points.',
     pitfall:
-      'Using the coprime formula $\\frac{(p - 1)(q - 1)}{2}$ when $d = \\gcd(p, q) > 1$ undercounts by $\\frac{d - 1}{2}$ (for example, $p = 6, q = 9$ has $d = 3$ and sum $21$, not $20$), and extending the sum to $k = q$ adds an extra term $\\lfloor qp/q \\rfloor = p$.',
+      'Using the coprime formula $\\frac{(p - 1)(q - 1)}{2}$ when $d = \\gcd(p, q) > 1$ overlooks the $d - 1$ interior lattice points on the diagonal $y = \\frac{p}{q}x$ and undercounts by $\\frac{d - 1}{2}$ (for example, $p = 6, q = 9$ has $d = 3$ and sum $21$, not $20$), while extending the sum to $k = q$ adds an extra term $\\lfloor qp/q \\rfloor = p$.',
     relations: [
       { kind: 'requires', target: '7/lem-7.6' },
     ],
@@ -471,7 +480,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           '\\sum_{k=1}^n \\tau(k) = \\sum_{d=1}^n \\left\\lfloor \\frac{n}{d} \\right\\rfloor, \\qquad \\sum_{k=1}^n \\sigma(k) = \\sum_{d=1}^n d\\left\\lfloor \\frac{n}{d} \\right\\rfloor',
           '\\sum_{d=1}^n \\varphi(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor = \\frac{n(n+1)}{2}, \\qquad \\sum_{d=1}^n \\mu(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor = 1',
         ],
-        note: 'Choosing $f = \\mathbf{1}, \\operatorname{id}, \\varphi, \\mu$ instantly connects Chapter 6’s divisor functions to Chapter 7’s floor sums.',
+        note: 'Choosing $f = \\mathbf{1}, \\operatorname{id}, \\varphi, \\mu$ connects Chapter 6’s divisor functions directly to Chapter 7’s floor sums.',
         tag: 'bridge-apps',
         chips: [{ text: 'Unifies $\\tau, \\sigma, \\varphi, \\mu$ floor sums', tone: 'gold', tag: 'bridge-apps' }],
       },
@@ -544,9 +553,9 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Rewrite ∑ τ(k) as lattice points under the hyperbola dq ≤ n',
         math: ['\\sum_{k=1}^n \\tau(k) = \\bigl|H_n\\bigr|, \\qquad H_n := \\bigl\\{(d, q) \\in \\mathbb{Z}_{>0}^2 : dq \\le n\\bigr\\}'],
-        note: 'Each divisor $d$ of $k \\le n$ corresponds bijectively to the ordered pair $(d, q) = (d, k/d)$ with $dq = k \\le n$.',
-        tag: 'hyp-region',
-        chips: [{ text: '$H_n = \\{(d,q) : dq \\le n\\}$', tone: 'blue', tag: 'hyp-region' }],
+        note: 'Each divisor $d$ of $k \\le n$ corresponds bijectively to the ordered pair $(d, q) = (d, k/d)$ with $dq = k \\le n$, matching the column count $\\sum_{d=1}^n \\lfloor n/d \\rfloor$ of Thm 7.8.',
+        tag: 'hyp',
+        chips: [{ text: '$H_n = \\{(d,q) : dq \\le n\\}$', tone: 'blue', tag: 'hyp' }],
       },
       {
         label: '2. Cover Hₙ with two symmetric strips A and B at s = ⌊√n⌋',
@@ -556,10 +565,10 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Since $(s+1)^2 > n$, no pair $(d, q) \\in H_n$ can have both $d \\ge s+1$ and $q \\ge s+1$, so $H_n = A \\cup B$. Meanwhile $d, q \\le s \\implies dq \\le s^2 \\le n$, so $A \\cap B$ is the full $s \\times s$ square of size $s^2$.',
         isKeyManipulation: true,
-        tag: 'hyp-cover',
+        tag: 'wings',
         chips: [
-          { text: '$|A| = |B| = \\sum_{d=1}^s \\lfloor n/d \\rfloor$', tone: 'green', tag: 'hyp-cover' },
-          { text: '$|A \\cap B| = s^2$', tone: 'gold', tag: 'hyp-cover' },
+          { text: '$|A| = |B| = \\sum_{d=1}^s \\lfloor n/d \\rfloor$', tone: 'green', tag: 'wings' },
+          { text: '$|A \\cap B| = s^2$', tone: 'gold', tag: 'overlap' },
         ],
       },
       {
@@ -570,14 +579,17 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'For $n = 20$ ($s = 4$): $\\sum_{d=1}^4 \\lfloor 20/d \\rfloor = 20+10+6+5 = 41$, giving $2(41) - 16 = 66$ (even, matching $s = 4$). The parity law independently matches Thm 6.3(2), since there are $\\lfloor \\sqrt{n} \\rfloor$ squares in $\\{1, \\dots, n\\}$.',
         isKeyManipulation: true,
-        tag: 'hyp-final',
-        chips: [{ text: '$2\\sum_{d=1}^s \\lfloor n/d \\rfloor - s^2$', tone: 'violet', tag: 'hyp-final' }],
+        tag: 'overlap',
+        chips: [
+          { text: '$2\\sum_{d=1}^s \\lfloor n/d \\rfloor - s^2$', tone: 'violet', tag: 'hyp' },
+          { text: 'Parity $\\equiv \\lfloor \\sqrt{n} \\rfloor \\pmod{2}$', tone: 'gold', tag: 'overlap' },
+        ],
       },
     ],
     takeaway:
       'Dirichlet’s Hyperbola Method shrinks an $O(n)$ divisor sum to $\\lfloor \\sqrt{n} \\rfloor$ divisions, and the parity corollary $\\sum_{k=1}^n \\tau(k) \\equiv \\lfloor \\sqrt{n} \\rfloor \\pmod{2}$ gives a quick parity check (see L1.5).',
     pitfall:
-      'Forgetting to subtract the double-counted $s^2 = \\lfloor \\sqrt{n} \\rfloor^2$ overlap square (which makes the answer always even and too large by $s^2$), or choosing upper summation limit $\\lceil \\sqrt{n} \\rceil$ instead of $\\lfloor \\sqrt{n} \\rfloor$ (which adds nonexistent pairs past the hyperbola corner).',
+      'Forgetting to subtract the double-counted $s^2 = \\lfloor \\sqrt{n} \\rfloor^2$ overlap square (which makes the result even and too large by $s^2$), or choosing $s = \\lceil \\sqrt{n} \\rceil$ instead of $\\lfloor \\sqrt{n} \\rfloor$: for any non-square $n$, $\\{1, \\dots, s\\}^2$ contains pairs with $dq > n$ outside $H_n$, so subtracting $s^2$ over-subtracts and undercounts (at $n = 10$, $s = 4$ gives $2(10 + 5 + 3 + 2) - 16 = 24$ instead of $27$).',
     relations: [
       { kind: 'requires', target: '7/thm-7.8' },
     ],
@@ -605,8 +617,11 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         label: '1. Strict monotonicity ensures distinct terms within A and B',
         math: ['\\frac{1}{\\alpha} + \\frac{1}{\\beta} = 1,\\; \\alpha, \\beta > 0 \\implies \\alpha > 1,\\; \\beta > 1 \\implies \\lfloor (n+1)\\alpha \\rfloor \\ge \\lfloor n\\alpha \\rfloor + 1'],
         note: 'Because $\\alpha > 1$ and $\\beta > 1$, every term satisfies $\\lfloor n\\alpha \\rfloor \\ge 1$ and $\\lfloor n\\beta \\rfloor \\ge 1$ (so $A, B \\subseteq \\mathbb{Z}_{>0}$), and consecutive multiples differ by more than $1$, making all terms within $A$ strictly increasing (no repeats) and likewise within $B$.',
-        tag: 'beatty-mono',
-        chips: [{ text: '$\\alpha, \\beta > 1 \\implies$ strictly increasing', tone: 'blue', tag: 'beatty-mono' }],
+        tag: 'seqA',
+        chips: [
+          { text: '$\\alpha > 1 \\implies A$ strictly increasing', tone: 'blue', tag: 'seqA' },
+          { text: '$\\beta > 1 \\implies B$ strictly increasing', tone: 'gold', tag: 'seqB' },
+        ],
       },
       {
         label: '2. Count combined terms C(N) in {1, …, N} via Universal Equivalence',
@@ -617,8 +632,11 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Let $C(N)$ count the combined number of terms from $A$ and $B$ in $\\{1, \\dots, N\\}$ (with $C(0) = 0$, matching $\\lfloor 1/\\alpha \\rfloor + \\lfloor 1/\\beta \\rfloor = 0$ since $\\alpha, \\beta > 1$). Irrationality of $\\alpha, \\beta$ guarantees that $(N+1)/\\alpha$ and $(N+1)/\\beta$ are never integers, so the count of positive integers strictly below $(N+1)/\\alpha$ is $\\lfloor (N+1)/\\alpha \\rfloor$.',
         isKeyManipulation: true,
-        tag: 'beatty-count',
-        chips: [{ text: '$C(N) = \\lfloor \\frac{N+1}{\\alpha} \\rfloor + \\lfloor \\frac{N+1}{\\beta} \\rfloor$', tone: 'green', tag: 'beatty-count' }],
+        tag: 'seqB',
+        chips: [
+          { text: '$|A \\cap \\{1,\\dots,N\\}| = \\lfloor \\frac{N+1}{\\alpha} \\rfloor$', tone: 'blue', tag: 'seqA' },
+          { text: '$|B \\cap \\{1,\\dots,N\\}| = \\lfloor \\frac{N+1}{\\beta} \\rfloor$', tone: 'gold', tag: 'seqB' },
+        ],
       },
       {
         label: '3. Reflection symmetry pins C(N) = N identically',
@@ -626,10 +644,10 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           '\\frac{N+1}{\\alpha} + \\frac{N+1}{\\beta} = (N+1)\\left(\\frac{1}{\\alpha} + \\frac{1}{\\beta}\\right) = N + 1 \\in \\mathbb{Z}',
           'C(N) = (N + 1) - 1 = N \\implies C(N) - C(N - 1) = 1 \\quad (\\forall N \\ge 1)',
         ],
-        note: 'Since $\\lfloor u \\rfloor + \\lfloor M - u \\rfloor = M - 1$ for $M \\in \\mathbb{Z}$ and $u \\notin \\mathbb{Z}$ (Thm 7.2(1)–(2)), $C(N) = N$ for all $N \\ge 0$. Thus every positive integer $N$ occurs $C(N) - C(N-1) = 1$ time across $A$ and $B$, proving $A \\cap B = \\emptyset$ and $A \\cup B = \\mathbb{Z}_{>0}$.',
+        note: 'Since $\\lfloor u \\rfloor + \\lfloor M - u \\rfloor = M - 1$ for $M \\in \\mathbb{Z}$ and $u \\notin \\mathbb{Z}$ (Thm 7.2(1)–(2)), $C(N) = N$ for all $N \\ge 0$. Thus $\\mathbf{1}_{N \\in A} + \\mathbf{1}_{N \\in B} = C(N) - C(N - 1) = 1$ for every $N \\ge 1$, proving $A \\cap B = \\emptyset$ and $A \\cup B = \\mathbb{Z}_{>0}$.',
         isKeyManipulation: true,
-        tag: 'beatty-finish',
-        chips: [{ text: '$C(N) - C(N-1) = 1 \\implies A \\sqcup B = \\mathbb{Z}_{>0}$', tone: 'gold', tag: 'beatty-finish' }],
+        tag: 'exact',
+        chips: [{ text: '$C(N) - C(N-1) = 1 \\implies A \\sqcup B = \\mathbb{Z}_{>0}$', tone: 'green', tag: 'exact' }],
       },
       {
         label: '4. Rational counterexample (3/2, 3): collisions and gaps',
@@ -637,9 +655,12 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           '\\alpha = \\frac{3}{2},\\; \\beta = 3 \\implies \\frac{1}{\\alpha} + \\frac{1}{\\beta} = 1, \\quad \\text{yet } A = \\{1, 3, 4, 6, 7, 9, \\dots\\},\\; B = \\{3, 6, 9, \\dots\\}',
           'A \\cap B = 3\\mathbb{Z}_{>0} \\ne \\emptyset, \\qquad (A \\cup B)^c = \\{2, 5, 8, 11, \\dots\\} \\ne \\emptyset',
         ],
-        note: 'Whenever $\\alpha, \\beta$ are rational satisfying $1/\\alpha + 1/\\beta = 1$, integers exist where both $N/\\alpha$ and $N/\\beta$ are integers simultaneously, causing $C(N) - C(N-1)$ to jump by $2$ (a collision in $A \\cap B$) followed by $0$ (a missing gap).',
-        tag: 'rational-trap',
-        chips: [{ text: 'Rational $\\implies$ collisions $3k$ & gaps $3k+2$', tone: 'red', tag: 'rational-trap' }],
+        note: 'Whenever $\\alpha, \\beta$ are rational satisfying $1/\\alpha + 1/\\beta = 1$, positive integers $M$ exist where both $M/\\alpha$ and $M/\\beta$ are integers simultaneously: then the strict bound $n < M/\\alpha$ leaves a missing gap at $M - 1$ ($C(M - 1) - C(M - 2) = 0$), followed immediately by a collision at $M \\in A \\cap B$ ($C(M) - C(M - 1) = 2$).',
+        tag: 'coll',
+        chips: [
+          { text: 'Collisions $A \\cap B = 3\\mathbb{Z}_{>0}$', tone: 'red', tag: 'coll' },
+          { text: 'Gaps $(A \\cup B)^c = \\{2, 5, 8, \\dots\\}$', tone: 'violet', tag: 'gap' },
+        ],
       },
     ],
     altSolutions: [
@@ -682,7 +703,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Irrationality is essential: for rational $\\alpha = 3/2, \\beta = 3$ ($\\frac{2}{3} + \\frac{1}{3} = 1$), every multiple of $3$ appears in both $A$ and $B$, while every integer $\\equiv 2 \\pmod{3}$ is omitted.',
     pitfall:
-      'Never drop irrationality when invoking Beatty’s Theorem: whenever $(N+1)/\\alpha \\in \\mathbb{Z}$, the reflection sum jumps to $N + 1$ instead of $N$, causing simultaneous collisions and gaps.',
+      'Never drop irrationality when invoking Beatty’s Theorem: when $\\alpha, \\beta \\in \\mathbb{Q}$ and $(N + 1)/\\alpha, (N + 1)/\\beta \\in \\mathbb{Z}$, the strict bound $n < (N + 1)/\\alpha$ counts $(N + 1)/\\alpha - 1$ terms rather than $\\lfloor (N + 1)/\\alpha \\rfloor$, dropping $C(N)$ to $N - 1$ (a gap at $N$) while putting $N + 1$ in $A \\cap B$ (a collision raising $C(N + 1) - C(N)$ to $2$).',
     relations: [
       { kind: 'requires', target: '7/thm-7.2' },
       { kind: 'motivates', target: '7/thm-7.12' },
@@ -735,7 +756,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'For $(p + q\\sqrt{d})^n$ such as $(3 + 2\\sqrt{2})^n$, fold $q$ under the radical as $(3 + \\sqrt{8})^n$, check the sign of $\\beta = a - \\sqrt{b} \\in (-1, 1)$ before taking floors or limits, and use the linear recurrence $S_{n+2} = 2a S_{n+1} - (a^2 - b) S_n$ for divisibility (WE 7.19).',
     pitfall:
-      'Never write $\\lim_{n \\to \\infty} \\{(a + \\sqrt{b})^n\\} = 1$ without checking $0 < a - \\sqrt{b} < 1$: for $\\alpha = 1 + \\sqrt{2}$, $\\beta = 1 - \\sqrt{2} < 0$, so the limit does not exist.',
+      'Never write $\\lim_{n \\to \\infty} \\{(a + \\sqrt{b})^n\\} = 1$ without checking $0 < a - \\sqrt{b} < 1$: if $-1 < \\beta < 0$ (such as $1 - \\sqrt{2}$), the fractional part oscillates between $0$ and $1$, and if $|\\beta| > 1$ (such as $4 - \\sqrt{5}$), $\\beta^n$ leaves $(-1, 1)$ so $\\lfloor \\alpha^n \\rfloor$ is no longer pinned to $S_n - 1$.',
     relations: [
       { kind: 'motivates', target: '7/l3.2' },
     ],
@@ -792,7 +813,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever a problem asks to approximate an irrational $\\alpha$ closely by $p/q$ (or force $\\{q\\alpha\\}$ small), place $\\{0\\alpha\\}, \\dots, \\{N\\alpha\\}$ into $N$ subintervals of width $1/N$; Pigeonhole immediately yields $|q\\alpha - p| < 1/N$.',
     pitfall:
-      'Do not omit $0\\alpha$ from the list: using only $1\\alpha, \\dots, N\\alpha$ gives $N$ points for $N$ subintervals unless you handle the endpoint subintervals separately.',
+      'Do not omit $0\\alpha$ from the list (using only $1\\alpha, \\dots, N\\alpha$ gives $N$ points for $N$ subintervals unless you treat $[0, 1/N)$ separately), and do not confuse the guaranteed range $1 \\le q \\le N$ with $q = N$ or drop the factor $1/q$ when dividing $|q\\alpha - p| < 1/N$ by $q$.',
     relations: [
       { kind: 'requires', target: '7/def-7.1' },
     ],

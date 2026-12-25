@@ -54,6 +54,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For primes $p > 3$, remember $p \\equiv \\pm 1 \\pmod{6}$ and $p^2 \\equiv 1 \\pmod{24}$; to test modulo-$8$ claims on odd primes, check all four odd classes $1, 3, 5, 7 \\pmod{8}$ (e.g., $p = 17 \\equiv 1 \\pmod{8}$).',
+    pitfall:
+      'Forgetting to test $p = 2$ on statement (a) (or checking only $p = 3$, where $3^2 - 3 = 6$ happens to be divisible by $3$), and testing only $p = 5, 7, 11, 13$ on statement (d): those four primes fall in $3, 5, 7 \\pmod{8}$, so the first counterexample does not appear until $p = 17 \\equiv 1 \\pmod{8}$.',
     relations: [
       { kind: 'requires', target: '4/def-4.4' },
       { kind: 'requires', target: '4/thm-4.7' },
@@ -130,6 +132,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For two coprime moduli $m_1, m_2$, finding one CRT idempotent $e_1 \\in [1, m_1 m_2]$ gives the other via $e_1 + e_2 = m_1 m_2 + 1$, and balanced residues like $400 \\equiv -75 \\pmod{475}$ simplify linear combinations.',
+    pitfall:
+      'Swapping the idempotent weights in the final linear combination: computing $10a + 4b$ instead of $10b + 4a$ flips the remainders to $c \\equiv 4 \\pmod{25}$ and $c \\equiv 10 \\pmod{19}$, because $a \\equiv (0 \\bmod 25,\\; 1 \\bmod 19)$ while $b \\equiv (1 \\bmod 25,\\; 0 \\bmod 19)$.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
     ],
@@ -176,6 +180,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Including $S_0 = 0$ turns $n$ terms into $n + 1$ prefix sums modulo $n$, unifying the case where a prefix itself is divisible by $n$ with the case where two nonempty prefixes collide.',
+    pitfall:
+      'Omitting the empty prefix $S_0 = 0$ leaves only $100$ prefix sums $S_1, \\dots, S_{100}$ for $100$ residue classes modulo $100$; without $S_0 = 0$, you must argue separately whether some $S_k \\equiv 0 \\pmod{100}$ or all $100$ sums fall inside the $99$ nonzero classes.',
     relations: [
       { kind: 'requires', target: '4/lem-4.13' },
     ],
@@ -231,6 +237,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Always check boundary cases like $n = 1$ separately (where $2^{\\omega(1)} - 2 = -1$ fails); structurally, $a(a - 1) \\equiv 0 \\pmod{n^2}$ counts the nontrivial idempotents of $\\mathbb{Z}/n^2\\mathbb{Z}$, which pair up to $n^2 + 1$.',
+    pitfall:
+      'Reporting $2^{\\omega(n)} - 2$ without separating the boundary case $n = 1$ (where $\\omega(1) = 0$ gives the impossible count $2^0 - 2 = -1$), or applying prime zero-product logic modulo composite $n^2$ and missing the $2^{\\omega(n)} - 2$ nontrivial CRT idempotents.',
     relations: [
       { kind: 'requires', target: '4/lem-4.15' },
       { kind: 'requires', target: '4/thm-4.7' },
@@ -285,6 +293,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The Harborth / Erdős–Ginzburg–Ziv threshold for zero-sum triples in $(\\mathbb{Z}/3\\mathbb{Z})^2$ is sharp at $9$ ($8$ fails via two copies each of $(0,0), (1,0), (0,1), (1,1)$), and translating to $(0, 0)$ with four opposite pairs is the cleanest proof.',
+    pitfall:
+      'Applying the $1$-dimensional threshold $5$ (which works in $\\mathbb{Z}/3\\mathbb{Z}$) separately to $a_i \\bmod 3$ and $b_i \\bmod 3$: triples summing to $0 \\pmod{3}$ in the first coordinate need not match those in the second, and in $(\\mathbb{Z}/3\\mathbb{Z})^2$ eight points still fail (take two copies each of $(0, 0), (1, 0), (0, 1), (1, 1)$).',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
       { kind: 'requires', target: '2/thm-2.7' },
@@ -322,7 +332,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
           'm = k + 1, \\quad f(m) = m(m + 1), \\quad m\' = n - 1 - m \\equiv -1 - m \\pmod{n}',
           'f(m\') = m\'(m\' + 1) \\equiv (-1 - m)(-m) = m(m + 1) = f(m) \\pmod{n}',
         ],
-        note: 'When $n \\ge 3$ is odd, $\\gcd(2, n) = 1$, so multiplying by $2$ and adding $2$ is a bijection on $\\mathbb{Z}/n\\mathbb{Z}$ (Lemma 4.12). Thus $x_k$ hits all $n$ leaves if and only if $f(m) = m(m + 1)$ hits all $n$ residues modulo $n$, yet $f(n - 1 - m) \\equiv f(m) \\pmod{n}$ pairs inputs symmetrically.',
+        note: 'When $n \\ge 3$ is odd, $\\gcd(2, n) = 1$, so $x \\mapsto 2(x + 1)$ is a bijection on $\\mathbb{Z}/n\\mathbb{Z}$ (Lemma 4.9(1)–(2) and Lemma 4.12). Thus $x_k$ hits all $n$ leaves if and only if $f(m) = m(m + 1)$ hits all $n$ residues modulo $n$, yet $f(n - 1 - m) \\equiv f(m) \\pmod{n}$ pairs inputs symmetrically.',
         isKeyManipulation: true,
         tag: 'mirror',
         chips: [
@@ -340,6 +350,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In fact, triangular numbers $\\frac{m(m + 1)}{2} \\pmod{n}$ cover all $n$ residues if and only if $n$ is a power of $2$; for any odd $n \\ge 3$, the reflection $m \\leftrightarrow -1 - m$ caps the image at $(n + 1)/2$ classes.',
+    pitfall:
+      'Translating "skip $j$ leaves" as stepping by $j$ instead of $j + 1$, or multiplying $\\frac{(k + 1)(k + 2)}{2}$ by $2$ without noting why $\\gcd(2, n) = 1$ is required: for even $n$ (such as $n = 4$), multiplication by $2$ is no longer a bijection on $\\mathbb{Z}/n\\mathbb{Z}$, and all four leaves are visited.',
     relations: [
       { kind: 'requires', target: '4/lem-4.12' },
       { kind: 'requires', target: '4/thm-4.3' },
@@ -387,6 +399,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Over a prime modulus $p$, linear elimination behaves just like algebra over $\\mathbb{Q}$ because every nonzero residue is invertible (Lemma 4.6); plugging $(x, y)$ back into both initial congruences verifies the arithmetic.',
+    pitfall:
+      'Subtracting the two congruences in reverse order to get $5y \\equiv -1 \\pmod{7}$ (giving $y \\equiv 4$ instead of $3$), or forgetting to double the right-hand side of $2x + 4y \\equiv 5 \\pmod{7}$ to $10 \\equiv 3 \\pmod{7}$. Substituting $(x, y) \\equiv (0, 3)$ back into both initial congruences catches these slips.',
     relations: [
       { kind: 'requires', target: '4/lem-4.6' },
     ],
@@ -438,6 +452,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For $p \\mid P(n)$ over $[1, N]$ with small prime $p$, evaluate $P$ on the balanced CRS $\\{0, \\pm 1, \\dots, \\pm (p - 1)/2\\}$, and account for the extra element in every root class $r \\in \\{1, \\dots, N \\bmod p\\}$.',
+    pitfall:
+      'Multiplying the $3$ root classes modulo $7$ by $\\lfloor 22/7 \\rfloor = 3$ to get $9$ (Option (C)) and overlooking the endpoint $n = 22 \\equiv 1 \\pmod{7}$, which contributes a fourth solution in the root class $1 \\pmod{7}$. Also track odd-power signs carefully when evaluating $P(-2)$ and $P(-3)$.',
     relations: [
       { kind: 'requires', target: '4/def-4.4' },
       { kind: 'requires', target: '4/thm-4.2' },
@@ -491,6 +507,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For $M = 2 p_1 \\cdots p_r$ with primes $p_i > 2r$, a run of $2r + 1$ consecutive integers starting even has $r$ odd slots (coverable by CRT), whereas $2r + 2$ always has $r + 1$ odd slots, giving $N_{\\min} = 2r + 2$.',
+    pitfall:
+      'Guessing $N = 4$ (assuming $3$ prime factors can block at most $3$ consecutive integers) or $N = 5$ (starting the blocked run on an odd integer instead of an even one, which blocks only $4$ terms): starting on an even integer lets $2$ cover three of the five slots, and CRT is needed to verify that a $5$-term blocked run such as $\\{252, 253, 254, 255, 256\\}$ exists.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
     ],
@@ -563,6 +581,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Being rational with an odd denominator is membership in $\\mathbb{Z}_{(2)}$ (Lemma 4.12(3)); checking parity of the denominator simultaneously proves well-definedness ($q_{n+1} \\ne 0$) and preserves $\\mathbb{Z}_{(2)}$.',
+    pitfall:
+      'Applying $\\tan((n + 1)\\theta) = \\frac{\\tan(n\\theta) + 2}{1 - 2\\tan(n\\theta)}$ without first proving that the denominator $1 - 2\\tan(n\\theta)$ is nonzero (equivalently, $\\cos((n + 1)\\theta) \\neq 0$): showing $q_n - 2p_n \\equiv 1 \\pmod{2}$ rules out $q_n - 2p_n = 0$ and preserves the odd denominator together.',
     relations: [
       { kind: 'requires', target: '4/lem-4.12' },
     ],
@@ -614,6 +634,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In general, restricting denominators in $\\mathbb{Q}$ to any multiplicatively closed set $D \\subseteq \\mathbb{Z} \\setminus \\{0\\}$ containing $1$ produces a subring of $\\mathbb{Q}$ (a localization of $\\mathbb{Z}$).',
+    pitfall:
+      'Rejecting $T$ by worrying that adding two odd-denominator fractions could introduce an even denominator (the common denominator $q_1 q_2$ of two odd integers is always odd), or omitting $N = \\max(n_1, n_2)$ when verifying subtraction in $S$ for negative exponents $n_1, n_2 \\in \\mathbb{Z}$.',
     relations: [
       { kind: 'requires', target: '4/lem-4.12' },
       { kind: 'motivates', target: '4/l2.10' },
@@ -663,6 +685,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The identity $(u - v) \\mid (P(u) - P(v))$ rules out every odd-length cycle $P(a_1) = a_2, \\dots, P(a_{2k+1}) = a_1$ in $\\mathbb{Z}[X]$ by the same argument: an odd number of $\\pm d$ terms cannot sum to $0$ when $d > 0$.',
+    pitfall:
+      'Deducing $|a - b| \\le |b - c|$ from $(a - b) \\mid (b - c)$ without first handling the case where one difference is zero (Theorem 1.5(f) requires a nonzero multiple), or assuming the same proof forbids $2$-cycles: $P(X) = -X$ satisfies $P(1) = -1$ and $P(-1) = 1$, because an even number of $\\pm d$ terms can sum to $0$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.5' },
       { kind: 'requires', target: '4/thm-4.2' },
@@ -718,6 +742,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Polynomial congruences modulo a composite $M = \\prod p_i^{e_i}$ split across prime powers via Theorem 4.7, multiplying root counts across primes, while non-coprime linear systems require checking compatibility modulo $\\gcd(m_i, m_j)$ first.',
+    pitfall:
+      'Stopping at the two obvious roots $x \\equiv -1 \\equiv 14$ and $x \\equiv -2 \\equiv 13 \\pmod{15}$ in part (a): because $15 = 3 \\cdot 5$ is composite, the two cross-solutions $x \\equiv 4$ (where $5 \\mid (x + 1)$ and $3 \\mid (x + 2)$) and $x \\equiv 8$ (where $3 \\mid (x + 1)$ and $5 \\mid (x + 2)$) are missed unless you split via CRT. In part (b), the adjusted solution repeats modulo $\\operatorname{lcm}(14, 21) = 42$, not $14 \\cdot 21 = 294$.',
     relations: [
       { kind: 'requires', target: '4/lem-4.15' },
       { kind: 'requires', target: '4/thm-4.7' },
@@ -765,6 +791,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Without $\\gcd(b, k) = 1$, an early value $c_{n_0} \\equiv 0 \\pmod{k}$ can lie inside a preperiod and never recur; invertibility of the trailing coefficient $b$ modulo $k$ is what guarantees pure periodicity.',
+    pitfall:
+      'Stopping at eventual periodicity ($\\sigma_{n + T} = \\sigma_n$ for $n \\ge s$) without inverting $\\tau$ to reach $n = 0$: if $n_0 < s$ sits inside the preperiod, eventual periodicity alone never guarantees $c_{n_0}$ recurs. Indeed, without $\\gcd(b, k) = 1$, the recurrence $c_{n+2} = c_{n+1} + 2c_n$ with $c_0 = 0, c_1 = 1$ reduces modulo $2$ to $(0, 1, 1, 1, \\dots)$, where $2$ divides only $c_0$.',
     relations: [
       { kind: 'requires', target: '4/lem-4.13' },
       { kind: 'requires', target: '4/thm-4.5' },
@@ -821,6 +849,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Compared with the involution argument in Theorem 1.13, this Equal Sets proof of Sylvester–Frobenius is remarkably short to write under exam time: fix $y \\in [0, a - 1]$ via $by \\equiv n \\pmod{a}$, then check $ax = n - by > -a$.',
+    pitfall:
+      'Omitting $\\gcd(a, b) = 1$ (without coprimality, $\\{0, b, \\dots, (a - 1)b\\}$ collapses modulo $a$ and no integer outside $\\gcd(a, b)\\mathbb{Z}$ is representable), or stopping at $ax = n - by \\ge -(a - 1)$ without using integrality of $x$ to upgrade $x > -1$ to $x \\ge 0$. Also note that requiring strictly positive $x, y \\ge 1$ raises the largest unreachable integer by $a + b$ to $ab$.',
     relations: [
       { kind: 'requires', target: '4/lem-4.9' },
       { kind: 'alternativeOf', target: '1/thm-1.13' },
@@ -872,6 +902,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'This two-dimensional CRT construction extends 1D consecutive-composite runs (WE 4.21) to grids: distinct primes per cell keep row products and column products independently pairwise coprime.',
+    pitfall:
+      'Reusing a prime $p$ in two different cells of the $n \\times n$ grid (for instance, assigning only $n$ primes along diagonals): repeating a prime in two different rows destroys pairwise coprimality of $A_1, \\dots, A_n$ and can make $x_0 \\equiv -i \\pmod{A_i}$ inconsistent modulo $p$. Also remember to choose positive representatives $x_0, y_0 \\ge 1$ from the CRT residue classes.',
     relations: [
       { kind: 'requires', target: '2/thm-2.9' },
       { kind: 'requires', target: '4/thm-4.7' },
@@ -927,6 +959,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Inverse pairing reduces the product of any finite abelian group to the product of its elements of order $2$; in $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ for $n \\ge 3$, that product is $-1$ precisely when $x^2 \\equiv 1 \\pmod{n}$ has two roots ($n = 4, p^k, 2p^k$ with $p$ odd), and $+1$ otherwise.',
+    pitfall:
+      'Assuming the odd prime-power argument carries over unchanged to powers of $2$: for $p = 2$, $\\gcd(x - 1, x + 1) = 2$ shares the prime $2$ with $2^k$, so for $k \\ge 3$ the congruence $x^2 \\equiv 1 \\pmod{2^k}$ has four roots $\\pm 1, 2^{k-1} \\pm 1$ rather than two, flipping the product to $+1 \\pmod{2^k}$ (e.g., $1 \\cdot 3 \\cdot 5 \\cdot 7 = 105 \\equiv +1 \\pmod{8}$).',
     relations: [
       { kind: 'requires', target: '4/lem-4.10' },
       { kind: 'requires', target: '4/lem-4.15' },
@@ -992,6 +1026,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever you need new prime divisors of a non-constant $P \\in \\mathbb{Z}[X]$ with $c = P(0) \\ne 0$, evaluate at $X = cQt$ so $c$ factors out and leaves $R(t) \\equiv 1 \\pmod{Q}$, then combine local witnesses via CRT.',
+    pitfall:
+      'Substituting $X = Qt$ instead of $X = cQt$ when $c = P(0) \\neq 0$: evaluating at $Qt$ leaves $P(Qt) \\equiv c \\pmod{Q}$, whose prime factors can still all lie among the primes dividing $c$ inside $Q$ rather than forcing $\\gcd(R(t), Q) = 1$. Also remember to take $t$ large enough in Step 4 so that $P(n) \\neq 0$ avoids the finitely many roots of $P$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.9' },
       { kind: 'requires', target: '4/thm-4.2' },

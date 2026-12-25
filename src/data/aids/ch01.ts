@@ -86,7 +86,7 @@ export const CH01_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '1/thm-1.3': {
     whyItWorks:
-      'Shifting $a$ by integer multiples of $b$ lands inside the interval $[0, b - 1]$, and because that interval has width less than $b$, it can contain at most one integer of the form $a - qb$.',
+      'Shifting $a$ by integer multiples of $b$ lands inside the interval $[0, |b| - 1]$, and because that interval has width less than $|b|$, it can contain at most one integer of the form $a - qb$.',
     toyExample: {
       title: 'Division Algorithm on positive vs. negative inputs',
       setup: 'Compare dividing $+23$ and $-23$ by $b = 6$:',
@@ -253,7 +253,7 @@ export const CH01_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       question: 'Two positive integers $a, b$ satisfy $\\gcd(a, b) = 4$ and $ab = 480$. What is $\\operatorname{lcm}(a, b)$?',
       options: ['$120$', '$60$', '$240$'],
       answerIndex: 0,
-      explanation: 'By Theorem 1.11, $\\operatorname{lcm}(a, b) = ab / \\gcd(a, b) = 480 / 4 = 120$.',
+      explanation: 'By Theorem 1.11(b), $\\operatorname{lcm}(a, b) = ab / \\gcd(a, b) = 480 / 4 = 120$.',
     },
   },
   '1/thm-1.12': {
@@ -352,7 +352,7 @@ export const CH01_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '1/lem-1.18': {
     whyItWorks:
-      'Consecutive Fibonacci numbers are coprime, and the addition identity $F_{u+v} = F_{u-1}F_v + F_u F_{v+1}$ drops $F_u F_{v+1}$ modulo $F_u$ before Lemma 1.16 strips the coprime factor $F_{u-1}$. Euclid’s algorithm therefore acts directly on the indices.',
+      'Consecutive Fibonacci numbers are coprime, and the addition identity $F_{u+v} = F_{u-1}F_v + F_u F_{v+1}$ drops $F_u F_{v+1}$ modulo $F_u$ before Lemma 1.16(d) strips the coprime factor $F_{u-1}$. Euclid’s algorithm therefore acts directly on the indices.',
     toyExample: {
       title: 'Computing gcd(F₁₂, F₈) via indices',
       setup: 'Use $\\gcd(F_m, F_n) = F_{\\gcd(m, n)}$ on $(m, n) = (12, 8)$:',
@@ -405,7 +405,7 @@ export const CH01_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Two consecutive odd primes',
       ],
       answerIndex: 1,
-      explanation: 'Consecutive Fibonacci numbers force every quotient to be the smallest possible ($q_i = 1$), shrinking as slowly as possible.',
+      explanation: 'Consecutive Fibonacci numbers force every quotient except the last to equal $1$ (with final quotient $q_n = 2$), shrinking remainders as slowly as possible.',
     },
   },
 };

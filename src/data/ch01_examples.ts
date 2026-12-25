@@ -174,7 +174,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           'u^2 + uv + v^2 = (u+v)^2 - uv \\implies \\gcd(u^2+uv+v^2,\\; u+v) = \\gcd(uv, u+v) = 1',
           '\\therefore\\; \\gcd\\big(u^2+uv+v^2,\\; uv(u+v)\\big) = 1',
         ],
-        note: 'Modulo $u$, $u^2 + uv + v^2 \\equiv v^2$, which is coprime to $u$; symmetrically it is coprime to $v$. Writing $u^2 + uv + v^2 = (u + v)^2 - uv$ also shows coprimality with $u + v$. By Lem 1.16(a) and Euclid’s Lemma, $(u^2 + uv + v^2) \\mid d$.',
+        note: 'Modulo $u$, $u^2 + uv + v^2 \\equiv v^2$, which is coprime to $u$; symmetrically it is coprime to $v$. Writing $u^2 + uv + v^2 = (u + v)^2 - uv$ also shows coprimality with $u + v$ by Lem 1.16(c). Combining via Lem 1.16(a) and applying Euclid’s Lemma (Thm 1.8d) yields $(u^2 + uv + v^2) \\mid d$.',
         isKeyManipulation: true,
         tag: 'rus-cop',
         chips: [{ text: '$(u^2+uv+v^2) \\mid d$', tone: 'gold', tag: 'rus-cop' }],
@@ -295,7 +295,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           '5^m \\equiv -7^m \\pmod{d}, \\quad 5^n \\equiv -7^n \\pmod{d}',
           '5^{mx} \\equiv (-1)^x 7^{mx}, \\quad 5^{ny} \\equiv (-1)^y 7^{ny} \\pmod{d}',
         ],
-        note: 'Since $\\gcd(m, n) = 1$, choose positive integers $x, y$ with $mx - ny = 1$. Notice also that $\\gcd(5, 7) = 1$ implies $\\gcd(5^m + 7^m, 5) = \\gcd(5^m + 7^m, 7) = 1$, so $\\gcd(d, 5) = \\gcd(d, 7) = 1$.',
+        note: 'Since $\\gcd(m, n) = 1$, Bézout (Thm 1.7a) and the parametric shift $(x_0 + nt, y_0 + mt)$ of Thm 1.12 yield positive integers $x, y$ with $mx - ny = 1$. Notice also that $\\gcd(5, 7) = 1$ implies $\\gcd(5^m + 7^m, 5) = \\gcd(5^m + 7^m, 7) = 1$, so $\\gcd(d, 5) = \\gcd(d, 7) = 1$.',
         isKeyManipulation: true,
         tag: 'pow57-bez',
         chips: [{ text: '$mx - ny = 1$', tone: 'blue', tag: 'pow57-bez' }],
@@ -307,7 +307,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           '\\gcd(d, 5) = 1 \\implies d \\mid (5 - (-1)^{x-y} 7) \\in \\{-2, 12\\}',
           '\\text{Thus } d \\mid 2 \\text{ (if } x \\equiv y \\pmod{2}\\text{) or } d \\mid 12 \\text{ (if } x \\not\\equiv y \\pmod{2}\\text{); in all cases } d \\mid 12',
         ],
-        note: 'Comparing $5^{mx} = 5\\cdot 5^{ny}$ with $(-1)^x 7^{mx} = (-1)^x 7\\cdot 7^{ny} \\equiv (-1)^{x-y} 7\\cdot 5^{ny} \\pmod{d}$ and canceling $5^{ny}$ (valid since $\\gcd(d, 5) = 1$) gives $d \\mid (5 - (-1)^{x-y} 7) \\in \\{-2, 12\\}$. In either case $d \\mid 12$.',
+        note: 'Comparing $5^{mx} = 5\\cdot 5^{ny}$ with $(-1)^x 7^{mx} = (-1)^x 7\\cdot 7^{ny} \\equiv (-1)^{x-y} 7\\cdot 5^{ny} \\pmod{d}$ and canceling $5^{ny}$ (valid by Lem 1.16(a) and Thm 1.8(d) since $\\gcd(d, 5) = 1$) gives $d \\mid (5 - (-1)^{x-y} 7) \\in \\{-2, 12\\}$. In either case $d \\mid 12$.',
         isKeyManipulation: true,
         tag: 'pow57-div',
         chips: [{ text: '$d \\mid 12$ or $d \\mid 2$', tone: 'gold', tag: 'pow57-div' }],
@@ -319,7 +319,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           '5^k + 7^k \\equiv (-1)^k + 1^k = \\begin{cases} 0 & (k\\text{ odd}) \\\\ 2 & (k\\text{ even}) \\end{cases} \\pmod{3}',
           '\\therefore\\; d = \\begin{cases} 12 & \\text{if } m, n \\text{ are both odd} \\\\ 2 & \\text{if one of } m, n \\text{ is even} \\end{cases}',
         ],
-        note: 'Since $\\gcd(m, n) = 1$, $m$ and $n$ cannot both be even. Checking $5^k + 7^k$ modulo $4$ and $3$ shows both $4$ and $3$ divide $5^k + 7^k$ iff $k$ is odd. Thus $d = 12$ when $m, n$ are both odd, and $d = 2$ when one of $m, n$ is even.',
+        note: 'Since $\\gcd(m, n) = 1$, $m$ and $n$ cannot both be even, and $5^k + 7^k$ is always even so $2 \\mid d$. Modulo $4$ and $3$, both $4$ and $3$ divide $5^k + 7^k$ iff $k$ is odd. Thus when $m, n$ are both odd, Thm 1.8(c) gives $12 \\mid d$ and $d = 12$; when one is even, $4 \\nmid d$ and $3 \\nmid d$ with $2 \\mid d \\mid 12$ forces $d = 2$.',
         tag: 'pow57-ans',
         chips: [{ text: '$d = 12$ (both odd), $d = 2$ (one even)', tone: 'green', tag: 'pow57-ans' }],
       },
@@ -418,7 +418,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           '0 \\equiv A^u + 1 \\equiv 1 + 1 = 2 \\pmod{d} \\implies d \\mid 2',
           '\\therefore\\; d = \\begin{cases} a^g + 1 & (v_2(m) = v_2(n)) \\\\ 1 & (v_2(m) \\neq v_2(n),\\; a \\text{ even}) \\\\ 2 & (v_2(m) \\neq v_2(n),\\; a \\text{ odd}) \\end{cases}',
         ],
-        note: 'Without loss of generality let $u$ be even. Then $A^2 \\equiv 1 \\pmod{d}$ gives $A^u = (A^2)^{u/2} \\equiv 1 \\pmod{d}$, so $0 \\equiv A^u + 1 \\equiv 2 \\pmod{d}$ and hence $d \\mid 2$. Checking parity of $a$ gives $d = 1$ if $a$ is even and $d = 2$ if $a$ is odd.',
+        note: 'Without loss of generality let $u$ be even. Then $A^2 \\equiv 1 \\pmod{d}$ gives $A^u = (A^2)^{u/2} \\equiv 1 \\pmod{d}$, so $0 \\equiv A^u + 1 \\equiv 2 \\pmod{d}$ and hence $d \\mid 2$. Because $A = a^g$ shares the parity of $a$, both $A^u + 1$ and $A^v + 1$ are odd when $a$ is even (forcing $d = 1$) and even when $a$ is odd (forcing $d = 2$).',
         isKeyManipulation: true,
         tag: 'plus-cases',
         chips: [
@@ -457,8 +457,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           'z = ab - ax - by > 0 \\iff ax + by < ab \\quad (x, y \\in \\mathbb{Z}_{>0})',
         ],
         note: 'For any positive integers $x$ and $y$, the equation $ax + by + z = ab$ determines $z = ab - ax - by$ uniquely. Requiring $z > 0$ is therefore equivalent to the strict inequality $ax + by < ab$.',
-        tag: 'tri-pairs',
-        chips: [{ text: '$z = ab - ax - by > 0$', tone: 'blue', tag: 'tri-pairs' }],
+        tag: 'pairs',
+        chips: [{ text: '$z = ab - ax - by > 0$', tone: 'blue', tag: 'pairs' }],
       },
       {
         label: '2. Bounding (x, y) inside an open rectangle',
@@ -466,9 +466,9 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           'ax + by < ab \\; (x, y \\ge 1) \\implies ax < ab - b < ab \\implies x \\le b - 1 \\quad (\\text{similarly } y \\le a - 1)',
           'R := \\{(x, y) \\in \\mathbb{Z}^2 : 1 \\le x \\le b - 1,\\; 1 \\le y \\le a - 1\\}, \\qquad |R| = (a - 1)(b - 1)',
         ],
-        note: 'Since $y \\ge 1$, the inequality $ax + by < ab$ implies $ax < ab - b < ab$, so $x \\le b - 1$, and symmetrically $y \\le a - 1$. All candidate pairs therefore lie in the $(b - 1) \\times (a - 1)$ lattice rectangle $R$, and we want those strictly below the diagonal from $(0, a)$ to $(b, 0)$.',
-        tag: 'tri-box',
-        chips: [{ text: '$|R| = (a-1)(b-1)$', tone: 'blue', tag: 'tri-box' }],
+        note: 'Since $y \\ge 1$, the inequality $ax + by < ab$ implies $ax < ab - b < ab$, so $x \\le b - 1$, and symmetrically $y \\le a - 1$. All candidate pairs therefore lie in the $(b - 1) \\times (a - 1)$ lattice rectangle $R$ (which is empty when $a = 1$ or $b = 1$, giving $0$ triples), and we want those strictly below the diagonal from $(0, a)$ to $(b, 0)$.',
+        tag: 'rect',
+        chips: [{ text: '$|R| = (a-1)(b-1)$', tone: 'blue', tag: 'rect' }],
       },
       {
         label: '3. Pairing off-diagonal points by 180° reflection',
@@ -479,8 +479,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
         ],
         note: 'The map $(x, y) \\mapsto (b - x, a - y)$ is an involution on $R$. If $ax + by = S$, then $a(b - x) + b(a - y) = 2ab - S$, so $S < ab$ if and only if $2ab - S > ab$. Hence points strictly below the diagonal pair bijectively with points strictly above it.',
         isKeyManipulation: true,
-        tag: 'tri-pair',
-        chips: [{ text: '$a(b-x)+b(a-y)=2ab-S$', tone: 'violet', tag: 'tri-pair' }],
+        tag: 'pair',
+        chips: [{ text: '$a(b-x)+b(a-y)=2ab-S$', tone: 'violet', tag: 'pair' }],
       },
       {
         label: '4. Counting diagonal points and evaluating the formula',
@@ -490,12 +490,12 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           'x = kv,\\; y = (d - k)u \\;\;(1 \\le k \\le d - 1) \\implies d - 1 \\text{ points on line}',
           '\\text{Answer} = \\frac{(a - 1)(b - 1) - (\\gcd(a, b) - 1)}{2}',
         ],
-        note: 'Writing $d = \\gcd(a, b)$, $a = du$, $b = dv$ with $\\gcd(u, v) = 1$, the diagonal equation $ax + by = ab$ becomes $ux = v(a - y)$, forcing $v \\mid x$. As $1 \\le x \\le b - 1 = dv - 1$, the solutions are $x = kv, y = (d - k)u$ for $1 \\le k \\le d - 1$, giving $d - 1$ diagonal points and $\\frac{1}{2}((a - 1)(b - 1) - (d - 1))$ triples. For $a = 4, b = 6$, this gives $(15 - 1)/2 = 7$.',
+        note: 'Writing $d = \\gcd(a, b)$, $a = du$, $b = dv$ with $\\gcd(u, v) = 1$, the diagonal equation $ax + by = ab$ becomes $ux = v(a - y)$, forcing $v \\mid x$ by Thm 1.8(d). As $1 \\le x \\le b - 1 = dv - 1$, the solutions are $x = kv, y = (d - k)u$ for $1 \\le k \\le d - 1$, giving $d - 1$ diagonal points and $\\frac{1}{2}((a - 1)(b - 1) - (d - 1))$ triples (which also equals $0$ when $a = 1$ or $b = 1$). For $a = 4, b = 6$, this gives $(15 - 1)/2 = 7$.',
         isKeyManipulation: true,
-        tag: 'tri-ans',
+        tag: 'ans',
         chips: [
-          { text: 'On line $= d - 1$', tone: 'gold', tag: 'tri-ans' },
-          { text: '$\\frac{(a-1)(b-1)-(\\gcd(a,b)-1)}{2}$', tone: 'green', tag: 'tri-ans' },
+          { text: 'On line $= d - 1$', tone: 'gold', tag: 'diag' },
+          { text: '$\\frac{(a-1)(b-1)-(\\gcd(a,b)-1)}{2}$', tone: 'green', tag: 'ans' },
         ],
       },
     ],
@@ -506,7 +506,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     relations: [{ kind: 'requires', target: '1/thm-1.12' }],
   },
 
-  // ---------- 5 LEVEL 1 FOUNDATION DRILLS (L1.1 – L1.5) ----------
+  // ---------- 6 LEVEL 1 FOUNDATION DRILLS (L1.1 – L1.6) ----------
   {
     id: 'l1.1',
     chapter: 1,
@@ -604,6 +604,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever $|ad - bc| = 1$, the linear forms $an + b$ and $cn + d$ are coprime for every integer $n$; writing the explicit linear combination proves this in one step.',
+    pitfall:
+      'Eliminating $n$ via $d \\mid |ad - bc|$ proves $\\gcd(an + b, cn + d) = 1$ only when $|ad - bc| = 1$. If $|ad - bc| > 1$, the $\\gcd$ is merely a divisor of $|ad - bc|$ and need not attain it: for instance, $2(2n + 3) - (4n + 2) = 4$ gives $\\gcd(2n + 3, 4n + 2) \\mid 4$, yet $2n + 3$ is odd so the $\\gcd$ is still $1$ for every integer $n$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.5' },
       { kind: 'motivates', target: '1/l2.13' },
@@ -646,7 +648,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           'a^2 - ab + b^2 = (a+b)^2 - 3ab',
           '\\gcd(a+b,\\; a^2-ab+b^2) = \\gcd(a+b,\\; 3ab) \\stackrel{\\gcd(a+b,ab)=1}{=} \\gcd(a+b, 3) \\in \\{1, 3\\}',
         ],
-        note: 'Writing $a^2 - ab + b^2 = (a + b)^2 - 3ab$ reduces the problem to $\\gcd(a + b, 3ab)$. Since $\\gcd(a, b) = 1$ implies $\\gcd(a + b, ab) = 1$, Lemma 1.16 strips $ab$ and bounds the common factor of the two factors of $a^3 + b^3$ to $\\{1, 3\\}$.',
+        note: 'Writing $a^2 - ab + b^2 = (a + b)^2 - 3ab$ reduces the problem to $\\gcd(a + b, 3ab)$. Since $\\gcd(a, b) = 1$ implies $\\gcd(a + b, ab) = 1$ by Lemma 1.16(c), Lemma 1.16(d) strips $ab$ and bounds the common factor of the two factors of $a^3 + b^3$ to $\\{1, 3\\}$.',
         isKeyManipulation: true,
         tag: 'form-c',
         chips: [{ text: '$a^2-ab+b^2 = (a+b)^2 - 3ab$', tone: 'green', tag: 'form-c' }],
@@ -654,6 +656,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any integer linear transformation $(pa + qb, ra + sb)$ of a coprime pair $(a, b)$, the greatest common divisor always divides the determinant $|ps - qr|$.',
+    pitfall:
+      'All three bounds depend critically on $\\gcd(a, b) = 1$: if $\\gcd(a, b) = g > 1$, then $g$ scales every homogeneous combination (for example, $(a, b) = (5, 10)$ gives $\\gcd(15, -5) = 5 \\notin \\{1, 2\\}$). Also note that even with $\\gcd(a, b) = 1$, both values occur depending on residues: for $(1, 2)$, $\\gcd(a + b, a^2 - ab + b^2) = \\gcd(3, 3) = 3$, whereas for $(1, 1)$ it equals $1$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.11' },
       { kind: 'requires', target: '1/lem-1.16' },
@@ -727,6 +731,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Every common divisor of $a$ and $b$ divides $\\gcd(a, b)$, and $\\operatorname{lcm}(a, b)$ divides every common multiple of $a$ and $b$.',
+    pitfall:
+      'In part (b), watch the zero edge case: if $a = b = 0$ and $c \\neq 0$, then $\\gcd(a, b, c) = |c|$ is well-defined, yet $\\gcd(\\gcd(0, 0), c)$ breaks under Definition 1.6 unless one places a nonzero argument in the inner pair (or uses the ideal convention $\\gcd(0, 0) = 0$). In part (a), remember that $\\operatorname{lcm}(a, b) \\mid M$ holds for $M = 0$ and negative common multiples as well, not only positive $M$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.8' },
       { kind: 'requires', target: '1/thm-1.11' },
@@ -767,7 +773,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           '\\text{Shortcut mod } 57:\\; 158x \\equiv 44x \\equiv -13x \\equiv 7 \\pmod{57}',
           '\\text{Multiply by } 4:\\; -52x \\equiv 5x \\equiv 28 \\equiv 85 \\pmod{57} \\implies x \\equiv 17 \\pmod{57};\\; \\text{take } x_0 = 17,\\; y_0 = \\frac{158(17)-7}{57} = 47',
         ],
-        note: 'Reducing modulo $57$ gives $-13x \\equiv 7 \\pmod{57}$. Multiplying by $4$ yields $5x \\equiv 28 \\equiv 85 \\pmod{57}$, so $x_0 = 17$ and $y_0 = 47$ without back-substitution. Check: $158(17) - 57(47) = 2686 - 2679 = 7$.',
+        note: 'Reducing modulo $57$ gives $-13x \\equiv 7 \\pmod{57}$. Multiplying by $4$ (valid since $\\gcd(4, 57) = 1$) yields $5x \\equiv 28 \\equiv 85 \\pmod{57}$, and dividing by $5$ (since $\\gcd(5, 57) = 1$) gives $x_0 = 17$ and $y_0 = 47$ without back-substitution. Check: $158(17) - 57(47) = 2686 - 2679 = 7$.',
         isKeyManipulation: true,
         tag: 'l15-b',
         chips: [{ text: '$(x_0, y_0) = (17, 47)$', tone: 'gold', tag: 'l15-b' }],
@@ -802,6 +808,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For $ax - by = c$ with $a, b > 0$ and $d = \\gcd(a, b)$, both $x = x_0 + (b/d)t$ and $y = y_0 + (a/d)t$ increase together with $t$, so there are infinitely many positive solutions and the smallest occurs at the least valid $t$.',
+    pitfall:
+      'Watch the sign in the parametric shift when the equation has a minus sign: for $158x - 57y = 7$ (so $a = 158$ and $b = -57$), both coordinates must shift in the same direction, $(17 + 57t, 47 + 158t)$, so that $158(57t) - 57(158t) = 0$. Using opposite signs $(17 + 57t, 47 - 158t)$ alters the left-hand side by $18012t$ and fails immediately.',
     relations: [
       { kind: 'requires', target: '1/thm-1.10' },
       { kind: 'requires', target: '1/thm-1.12' },
@@ -859,6 +867,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Keep these three habits routine: compute $\\gcd$ via Euclid, eliminate $n$ by matching leading coefficients, and verify $\\gcd(a, b) \\mid c$ before solving $ax + by = c$.',
+    pitfall:
+      'In part (b), proving $d \\mid 7$ only restricts $\\gcd(n + 5, 2n + 17)$ to a subset of $\\{1, 7\\}$; you must still exhibit integers $n$ attaining each value (such as $n = 1$ for $1$ and $n = 2$ for $7$), because for other pairs like $\\gcd(2n + 1, 4n + 6)$ elimination gives $d \\mid 4$ yet $2$ and $4$ are never attained.',
     relations: [
       { kind: 'requires', target: '1/lem-1.9' },
       { kind: 'requires', target: '1/thm-1.10' },

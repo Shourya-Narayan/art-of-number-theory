@@ -52,7 +52,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Well-Ordering is the basis for minimal-counterexample arguments: to prove $P(n)$ for all $n \\ge 0$, assume the failure set $S$ is nonempty and contradict the minimality of $m = \\min S$.',
     pitfall:
-      'Before invoking Well-Ordering on a set $S \\subseteq \\mathbb{Z}$, verify two conditions: $S$ is nonempty, and $S$ is bounded below (typically $S \\subseteq \\mathbb{Z}_{\\ge 0}$).',
+      'Forgetting to verify both nonemptiness and a lower bound invalidates Well-Ordering: $S = \\{-n : n \\in \\mathbb{Z}_{>0}\\} \\subseteq \\mathbb{Z}$ is nonempty yet has no least element, while taking $\\min S$ on an empty set of positive combinations (as in $0x + 0y > 0$) produces a spurious contradiction.',
   },
   {
     id: 'thm-1.2',
@@ -76,7 +76,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           '\\text{Suppose } na < b\\;(\\forall n \\ge 1).\\quad S = \\{b - na : n \\in \\mathbb{Z}_{>0}\\} \\subseteq \\mathbb{Z}_{>0}',
           'm = b - n_0 a = \\min S \\implies b - (n_0 + 1)a = m - a < m,\\; m - a \\in S\\;\\text{ (contradiction)}',
         ],
-        note: 'Suppose $na < b$ for all $n \\ge 1$. Then $S = \\{b - na : n \\ge 1\\}$ is a nonempty subset of $\\mathbb{Z}_{>0}$, so it has a least element $m = b - n_0 a$. Stepping to $n_0 + 1$ produces $m - a \\in S$ with $m - a < m$, contradicting minimality.',
+        note: 'Suppose $na < b$ for all $n \\ge 1$. Then $S = \\{b - na : n \\ge 1\\}$ lies in $\\mathbb{Z}_{>0}$ and is nonempty (since $b - a \\in S$ at $n = 1$), so Def 1.1 yields a least element $m = b - n_0 a$. Stepping to $n_0 + 1$ produces $m - a \\in S$ with $m - a < m$, contradicting minimality.',
         isKeyManipulation: true,
         tag: 'arch-wop',
         chips: [
@@ -90,7 +90,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'T = \\mathbb{Z}_{\\ge n_0} \\setminus S \\neq \\varnothing \\implies T - n_0 \\subseteq \\mathbb{Z}_{\\ge 0} \\implies m = \\min T > n_0',
           '\\{n_0, \\dots, m-1\\} \\subseteq S \\implies m = (m-1)+1 \\in S\\;\\text{ (contradiction)}',
         ],
-        note: 'Shifting the failure set $T = \\mathbb{Z}_{\\ge n_0} \\setminus S$ by $-n_0$ places it in $\\mathbb{Z}_{\\ge 0}$, so Def 1.1 yields $m = \\min T$. Since $n_0 \\in S$, we have $m > n_0$, so $m - 1 \\in S$ (and $\\{n_0, \\dots, m - 1\\} \\subseteq S$), which forces $m \\in S$.',
+        note: 'Shifting the failure set $T = \\mathbb{Z}_{\\ge n_0} \\setminus S$ by $-n_0$ places it in $\\mathbb{Z}_{\\ge 0}$, so Def 1.1 yields $m = \\min T$. Since $n_0 \\in S$, we have $m > n_0$; by minimality of $m$, every $k \\in \\{n_0, \\dots, m - 1\\}$ lies outside $T$ and hence in $S$ (in particular $m - 1 \\in S$), so either induction hypothesis forces $m \\in S$, a contradiction.',
         isKeyManipulation: true,
         tag: 'min-crim',
         chips: [{ text: '$m = \\min(\\mathbb{Z}_{\\ge n_0}\\setminus S)$', tone: 'gold', tag: 'min-crim' }],
@@ -99,9 +99,9 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         label: '3. Equivalence of Well-Ordering and strong induction',
         math: [
           '\\text{WOP} \\implies \\text{First Induction} \\implies \\text{Strong Induction} \\implies \\text{WOP}',
-          'U \\subseteq \\mathbb{Z}_{\\ge 0} \\text{ has no } \\min \\implies \\forall n \\ge 0,\\; (\\{0,\\dots,n-1\\}\\cap U = \\varnothing \\Rightarrow n \\notin U) \\implies U = \\varnothing',
+          'U \\subseteq \\mathbb{Z}_{\\ge 0} \\text{ has no } \\min \\implies 0 \\notin U \\;\\text{ and }\\; (\\{0,\\dots,k\\}\\cap U = \\varnothing \\Rightarrow k+1 \\notin U) \\implies U = \\varnothing',
         ],
-        note: 'First induction implies strong induction by applying it to $A = \\{k \\ge n_0 : \\{n_0, \\dots, k\\} \\subseteq S\\}$. Conversely, if $U \\subseteq \\mathbb{Z}_{\\ge 0}$ has no least element, strong induction shows $n \\notin U$ for every $n \\ge 0$, hence $U = \\varnothing$.',
+        note: 'First induction implies strong induction by applying it to $A = \\{k \\ge n_0 : \\{n_0, \\dots, k\\} \\subseteq S\\}$. Conversely, if $U \\subseteq \\mathbb{Z}_{\\ge 0}$ has no least element, then $0 \\notin U$ (otherwise $0 = \\min U$), and whenever $\\{0, \\dots, k\\} \\cap U = \\varnothing$ we must have $k + 1 \\notin U$ (otherwise $k + 1 = \\min U$); strong induction on $\\mathbb{Z}_{\\ge 0} \\setminus U$ therefore gives $U = \\varnothing$.',
         tag: 'equiv',
         chips: [{ text: 'WOP ⇔ Induction', tone: 'green', tag: 'equiv' }],
       },
@@ -155,7 +155,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'bq_1 + r_1 = bq_2 + r_2 \\implies |b|\\cdot|q_1 - q_2| = |r_2 - r_1| < |b| \\implies q_1 = q_2,\\; r_1 = r_2',
           'b > 0:\\quad 0 \\le a - bq < b \\iff q \\le \\frac{a}{b} < q + 1 \\iff q = \\left\\lfloor \\frac{a}{b} \\right\\rfloor,\\; r = a - b\\left\\lfloor \\frac{a}{b} \\right\\rfloor',
         ],
-        note: 'If $bq_1 + r_1 = bq_2 + r_2$ with $0 \\le r_1, r_2 < |b|$, then $|b|\\cdot|q_1 - q_2| = |r_2 - r_1| < |b|$, forcing $|q_1 - q_2| = 0$, so $q_1 = q_2$ and $r_1 = r_2$. When $b > 0$, dividing $0 \\le a - bq < b$ by $b$ yields $q \\le a/b < q + 1$, which uniquely characterizes $q = \\lfloor a/b \\rfloor$ and $r = a - b\\lfloor a/b \\rfloor$.',
+        note: 'If $bq_1 + r_1 = bq_2 + r_2$ with $0 \\le r_1, r_2 < |b|$, then $|r_2 - r_1| < |b|$ gives $|b|\\cdot|q_1 - q_2| = |r_2 - r_1| < |b|$, so $|q_1 - q_2| < 1$; since $q_1 - q_2 \\in \\mathbb{Z}$, we get $q_1 = q_2$ and $r_1 = r_2$. When $b > 0$, dividing $0 \\le a - bq < b$ by $b$ yields $q \\le a/b < q + 1$, uniquely characterizing $q = \\lfloor a/b \\rfloor$ and $r = a - b\\lfloor a/b \\rfloor$.',
         tag: 'unique',
         chips: [
           { text: '$|b||q_1-q_2| < |b|$', tone: 'green', tag: 'unique' },
@@ -166,7 +166,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Because the remainder is always constrained to $0 \\le r < |b|$ even when $a < 0$ or $b < 0$, the Division Algorithm partitions $\\mathbb{Z}$ canonically into $|b|$ residue classes.',
     pitfall:
-      'Be careful with negative dividends: $-23 = 5(-5) + 2$ rather than $5(-4) - 3$, and $-23 = (-7)(4) + 5$ since the remainder must lie in $[0, |-7| - 1] = [0, 6]$.',
+      'Be careful with negative dividends and negative divisors: $-23 = 5(-5) + 2$ rather than $5(-4) - 3$, and $-23 = (-7)(4) + 5$ since the remainder must lie in $[0, |-7| - 1] = [0, 6]$. Note also that $q = \\lfloor a/b \\rfloor$ holds only for $b > 0$: for $(-23, -7)$, $\\lfloor (-23)/(-7) \\rfloor = 3$, whereas the true quotient is $q = 4 = \\lceil a/b \\rceil$.',
     relations: [{ kind: 'requires', target: '1/def-1.1' }],
   },
   {
@@ -197,7 +197,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         math: ['a \\mid 0\\;(\\forall a \\neq 0)\\text{ since } 0 = a\\cdot 0, \\qquad \\pm 1 \\mid b\\;(\\forall b \\in \\mathbb{Z})'],
         note: 'Since $0 = a \\cdot 0$, every nonzero integer divides $0$. On the other hand, $0 \\cdot c = 0$ for all $c \\in \\mathbb{Z}$, so $0$ divides no nonzero integer, while $\\pm 1$ divide every integer.',
         tag: 'div-zero',
-        chips: [{ text: '$a \\mid 0$ always ($a\\neq 0$)', tone: 'green', tag: 'div-zero' }],
+        chips: [{ text: '$a \\mid 0$ for all $a \\neq 0$', tone: 'green', tag: 'div-zero' }],
       },
       {
         label: '3. Sign invariance and non-cancellation',
@@ -237,7 +237,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'b = ar,\\; a = bs \\implies a = ars \\implies rs = 1 \\implies r,s \\in \\{\\pm 1\\} \\implies a = \\pm b',
           'b = ar,\\; c = bs \\implies c = a(rs) \\implies a \\mid c',
         ],
-        note: 'Substituting integer witnesses $b = ar$ and $c = bs$ yields transitivity $c = a(rs)$ and product closure directly. For (e), $a = ars$ with $a \\neq 0$ forces $rs = 1$, hence $r, s \\in \\{\\pm 1\\}$ and $a = \\pm b$.',
+        note: 'Writing $a = a \\cdot 1$ gives (a); $ac = 1$ in $\\mathbb{Z}$ forces $a = c = \\pm 1$ for (b); $b = ar$ and $d = cs$ give $bd = (ac)(rs)$ for (c); and $b = ar, c = bs$ yield $c = a(rs)$ for (d). For (e), $b = ar$ and $a = bs$ give $a(1 - rs) = 0$; since $a \\neq 0$, we get $rs = 1$, hence $r, s \\in \\{\\pm 1\\}$ and $a = \\pm b$ (while $a = \\pm b$ clearly divides both ways).',
         tag: 'div-laws',
         chips: [{ text: '$a\\mid b,\\, b\\mid a \\iff a = \\pm b$', tone: 'blue', tag: 'div-laws' }],
       },
@@ -283,7 +283,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Definition and zero boundary case',
         math: ['d = \\gcd(a,b) > 0: \\quad d \\mid a,\\; d \\mid b, \\quad \\text{and } (c \\mid a,\\, c \\mid b \\Rightarrow c \\le d)', '\\gcd(a, 0) = |a|\\quad (a \\neq 0)'],
-        note: 'Since $a$ and $b$ are not both zero, every common divisor $c$ satisfies $c \\le \\max(|a|, |b|)$ by Thm 1.5(f), and $1$ is always a common divisor. Hence a greatest common divisor exists and is positive, with $\\gcd(a, 0) = |a|$.',
+        note: 'Every common divisor $c$ divides whichever of $a, b$ is nonzero, so $c \\le |c| \\le \\max(|a|, |b|)$ by Thm 1.5(f). Since $1$ is always a common divisor, the finite nonempty set of positive common divisors attains a unique maximum $d > 0$, with $\\gcd(a, 0) = |a|$.',
         tag: 'gcd-def',
         chips: [{ text: '$\\gcd(a,0) = |a|$', tone: 'blue', tag: 'gcd-def' }],
       },
@@ -303,7 +303,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '\\gcd(a_i, a_j) = 1\\; (i \\neq j) \\;\\land\\; a_i \\mid N \\;(\\forall i) \\implies (a_1 a_2 \\cdots a_k) \\mid N',
         ],
-        note: 'When $a_1, \\dots, a_k$ are pairwise coprime, each pair shares no nontrivial common factor, so applying Thm 1.8(c) inductively upgrades $a_i \\mid N$ for all $i$ to product divisibility $(a_1 a_2 \\cdots a_k) \\mid N$.',
+        note: 'When $a_1, \\dots, a_k$ are pairwise coprime, Lemma 1.16(a) ensures $\\gcd(a_1 \\cdots a_{j-1}, a_j) = 1$ at each stage, so applying Thm 1.8(c) inductively upgrades $a_i \\mid N$ for all $i$ to product divisibility $(a_1 a_2 \\cdots a_k) \\mid N$.',
         tag: 'pairwise-prod',
         chips: [{ text: 'Pairwise $\\Rightarrow \\prod a_i \\mid N$', tone: 'green', tag: 'pairwise-prod' }],
       },
@@ -311,7 +311,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Whenever a theorem upgrades individual divisibilities $a_i \\mid N$ to $(a_1 \\cdots a_k) \\mid N$ (including the Chinese Remainder Theorem in Chapter 4), verify pairwise coprimality rather than mutual coprimality.',
     pitfall:
-      'For $(6, 10, 15)$, we have $\\gcd(6, 10, 15) = 1$ and each of $6, 10, 15$ divides $30$, yet $6 \\cdot 10 \\cdot 15 = 900 \\nmid 30$.',
+      'For $(6, 10, 15)$, we have $\\gcd(6, 10, 15) = 1$ and each of $6, 10, 15$ divides $30$, yet $6 \\cdot 10 \\cdot 15 = 900 \\nmid 30$. Also remember that $\\gcd(0, 0)$ is excluded from Definition 1.6 because every integer divides $0$, leaving no largest common divisor.',
     relations: [{ kind: 'requires', target: '1/def-1.4' }],
   },
   {
@@ -363,7 +363,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'c \\mid a,\\; c \\mid b \\implies c \\mid (ax + by) = d \\implies c \\le d',
           'd \\mid a, b \\implies d \\mid (au + bv); \\qquad kd = a(kx) + b(ky) \\implies \\{au + bv : u,v \\in \\mathbb{Z}\\} = d\\mathbb{Z}',
         ],
-        note: 'If $c \\mid a$ and $c \\mid b$, then linearity (Thm 1.5g) gives $c \\mid (ax + by) = d$, so $c \\le d$ and therefore $d = \\gcd(a, b)$. Moreover, $d \\mid a, b$ implies every $au + bv$ lies in $d\\mathbb{Z}$, while $kd = a(kx) + b(ky)$ realizes every multiple of $d$.',
+        note: 'If $c \\mid a$ and $c \\mid b$, then linearity (Thm 1.5g) gives $c \\mid (ax + by) = d$, so $c \\le |c| \\le d$ by Thm 1.5(f) (since $d > 0$) and therefore $d = \\gcd(a, b)$, proving both (a) and (b). Moreover, $d \\mid a, b$ implies every $au + bv$ lies in $d\\mathbb{Z}$, while $kd = a(kx) + b(ky)$ realizes every multiple of $d$, proving (c).',
         tag: 'bez-ideal',
         chips: [
           { text: '$c \\mid a,b \\Rightarrow c \\mid d$', tone: 'violet', tag: 'bez-ideal' },
@@ -442,7 +442,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'ax + by = 1 \\implies \\forall c\\mid a,b:\\; c \\mid 1 \\implies \\gcd(a,b) = 1',
           'ax + by = d \\implies \\left(\\frac{a}{d}\\right)x + \\left(\\frac{b}{d}\\right)y = 1 \\implies \\gcd\\!\\left(\\frac{a}{d}, \\frac{b}{d}\\right) = 1',
         ],
-        note: 'If $ax + by = 1$, then any common divisor $c$ of $a, b$ divides $1$, giving $\\gcd(a, b) = 1$. Dividing $ax + by = d$ by $d$ yields $(a/d)x + (b/d)y = 1$, justifying the standard coprime substitution $a = du, b = dv$ with $\\gcd(u, v) = 1$.',
+        note: 'For (a), $\\gcd(a, b) = 1$ yields $ax + by = 1$ by Thm 1.7(a); conversely, if $ax + by = 1$, then any common divisor $c$ divides $1$, giving $c \\le |c| \\le 1$ and $\\gcd(a, b) = 1$. For (b), dividing $ax + by = d$ by $d$ yields $(a/d)x + (b/d)y = 1$, justifying the standard coprime substitution $a = du, b = dv$ with $\\gcd(u, v) = 1$.',
         isKeyManipulation: true,
         tag: 'norm-coprime',
         chips: [{ text: '$a=du,\\, b=dv,\\, \\gcd(u,v)=1$', tone: 'blue', tag: 'norm-coprime' }],
@@ -467,7 +467,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'c = ar,\\; b \\mid ar,\\; \\gcd(a,b)=1 \\xrightarrow{\\text{Euclid}} b \\mid r \\implies r = bs \\implies c = abs',
           'c \\mid a,\\; c \\mid b \\implies c \\mid (ax + by) = d; \\qquad \\text{converse: } d > 0,\\; c \\mid d \\implies c \\le |c| \\le d',
         ],
-        note: 'For (c), write $c = ar$; then $b \\mid ar$ with $\\gcd(a, b) = 1$ implies $b \\mid r$ by Euclid’s Lemma, so $ab \\mid c$. For (e), Bézout gives $c \\mid d$, and conversely $d > 0$ with $c \\mid d$ implies $c \\le |c| \\le d$ by Thm 1.5(f), characterizing $\\gcd(a, b)$ purely via divisibility.',
+        note: 'For (c), write $c = ar$; then $b \\mid ar$ with $\\gcd(a, b) = 1$ implies $b \\mid r$ by Euclid’s Lemma (d), so $ab \\mid c$. For (e), if $d = \\gcd(a, b)$, then $d = ax + by$ by Thm 1.7(a) forces $c \\mid d$ for every common divisor $c$; conversely, if $d > 0$ satisfies $d \\mid a, b$ and $c \\mid d$ for all common divisors $c$, then Thm 1.5(f) gives $c \\le |c| \\le d$, so $d = \\gcd(a, b)$.',
         tag: 'prod-div',
         chips: [{ text: '$a\\mid c, b\\mid c, \\gcd=1 \\Rightarrow ab\\mid c$', tone: 'violet', tag: 'prod-div' }],
       },
@@ -514,7 +514,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Equal sets imply equal maxima',
         math: ['\\operatorname{CD}(a,b) = \\operatorname{CD}(b,r) \\implies \\gcd(a, b) = \\gcd(b, r)'],
-        note: 'Since $(a, b)$ and $(b, r)$ share the exact same common divisors, their greatest elements are equal. Because $k$ in $a - kb$ may be any integer (not merely the Division Algorithm quotient), we may subtract any multiple of one argument from the other.',
+        note: 'Notice $b = r = 0$ would force $a = qb + r = 0$, so $b$ and $r$ are not both zero and $\\gcd(b, r)$ is well-defined. Since $(a, b)$ and $(b, r)$ share the exact same common divisors, their greatest elements coincide. Because $k$ in $a - kb$ may be any integer (not merely the Division Algorithm quotient), we may subtract any multiple of one argument from the other.',
         isKeyManipulation: true,
         tag: 'gcd-inv',
         chips: [{ text: '$\\gcd(a,b) = \\gcd(a - kb, b)$', tone: 'green', tag: 'gcd-inv' }],
@@ -550,15 +550,15 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         label: '1. First division and square carving',
         math: ['a = q_1 b + r_1 \\quad (0 \\le r_1 < b), \\qquad \\gcd(a, b) = \\gcd(b, r_1)'],
         note: 'Carving $q_1$ squares of side $b$ from an $a \\times b$ rectangle leaves a $b \\times r_1$ strip. By Lemma 1.9, a side length $d$ divides both $a$ and $b$ if and only if it divides both $b$ and $r_1$.',
-        tag: 'euclid-rect',
-        chips: [{ text: '$d\\mid a, d\\mid b \\iff d\\mid r_1$', tone: 'blue', tag: 'euclid-rect' }],
+        tag: 'rect',
+        chips: [{ text: '$d\\mid a, d\\mid b \\iff d\\mid r_1$', tone: 'blue', tag: 'rect' }],
       },
       {
         label: '2. Strict descent of remainders',
         math: ['b > r_1 > r_2 > \\dots > r_n > r_{n+1} = 0'],
         note: 'Each division produces a remainder strictly smaller than the previous divisor, forming a strictly decreasing chain of nonnegative integers. By Well-Ordering, some remainder $r_{n+1}$ must reach $0$ in finitely many steps (in fact $O(\\log b)$ by Lamé’s Theorem, Thm 1.20).',
-        tag: 'euclid-desc',
-        chips: [{ text: '$b > r_1 > \\dots > r_n > 0$', tone: 'gold', tag: 'euclid-desc' }],
+        tag: 'rem0',
+        chips: [{ text: '$b > r_1 > \\dots > r_n > 0$', tone: 'gold', tag: 'rem0' }],
       },
       {
         label: '3. Collapsing the chain to the last nonzero remainder',
@@ -568,8 +568,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Chaining Lemma 1.9 across all divisions gives $\\gcd(a, b) = \\gcd(r_n, 0) = r_n$. Thus the final nonzero remainder equals $\\gcd(a, b)$ and corresponds to the largest square tile fitting the $a \\times b$ rectangle.',
         isKeyManipulation: true,
-        tag: 'euclid-chain',
-        chips: [{ text: '$\\gcd(56,21) = \\gcd(21,14) = \\gcd(14,7) = 7$', tone: 'gold', tag: 'euclid-chain' }],
+        tag: 'tile',
+        chips: [{ text: '$\\gcd(56,21) = \\gcd(21,14) = \\gcd(14,7) = 7$', tone: 'gold', tag: 'tile' }],
       },
       {
         label: '4. Extended Euclidean Algorithm for Bézout coefficients',
@@ -580,8 +580,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Starting from $(x_{-1}, y_{-1}) = (1, 0)$ and $(x_0, y_0) = (0, 1)$, updating $x_{i+1} = x_{i-1} - q_{i+1} x_i$ and $y_{i+1} = y_{i-1} - q_{i+1} y_i$ maintains $r_i = ax_i + by_i$ in a single forward pass without separate back-substitution.',
         isKeyManipulation: true,
-        tag: 'ext-euclid',
-        chips: [{ text: '$6 = 132(12378) - 535(3054)$', tone: 'green', tag: 'ext-euclid' }],
+        tag: 'bezout',
+        chips: [{ text: '$6 = 132(12378) - 535(3054)$', tone: 'green', tag: 'bezout' }],
       },
     ],
     takeaway:
@@ -632,7 +632,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'a \\mid M,\\; b \\mid M \\implies M = ar = bs \\implies dur = dvs \\implies ur = vs',
           '\\gcd(u, v) = 1 \\xrightarrow{\\text{Euclid}} v \\mid r \\implies m = av \\mid ar = M',
         ],
-        note: 'If $M$ is any positive common multiple of $a$ and $b$, writing $M = ar = bs$ gives $ur = vs$. Since $\\gcd(u, v) = 1$, Euclid’s Lemma yields $v \\mid r$, so $m = av \\mid ar = M$ and hence $m \\le M$, proving $\\operatorname{lcm}(a, b) = m = ab/d$.',
+        note: 'If $M$ is any positive common multiple of $a$ and $b$, writing $M = ar = bs$ gives $ur = vs$. Since $\\gcd(u, v) = 1$, Euclid’s Lemma (Thm 1.8d) yields $v \\mid r$, so $m = av \\mid ar = M$ and hence $m \\le M$, proving $\\operatorname{lcm}(a, b) = m = ab/d$.',
         tag: 'lcm-fin',
         chips: [{ text: '$\\gcd(a,b)\\operatorname{lcm}(a,b) = ab$', tone: 'green', tag: 'lcm-fin' }],
       },
@@ -704,8 +704,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         label: '1. Solvability criterion',
         math: ['d = \\gcd(a,b) = au + bv, \\quad c = dk \\implies a(uk) + b(vk) = c'],
         note: 'If $d \\mid c$, write $c = dk$ and scale a Bézout identity $au + bv = d$ by $k$ to obtain $a(uk) + b(vk) = c$. Conversely, any integer solution $(x, y)$ exhibits $c$ as a linear combination of $a$ and $b$, so $d \\mid c$.',
-        tag: 'dio-solv',
-        chips: [{ text: '$d \\mid c \\iff \\text{solvable}$', tone: 'blue', tag: 'dio-solv' }],
+        tag: 'line',
+        chips: [{ text: '$d \\mid c \\iff \\text{solvable}$', tone: 'blue', tag: 'line' }],
       },
       {
         label: '2. Parametrizing all integer solutions',
@@ -714,10 +714,13 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'x = x_0 + Bt, \\qquad y = y_0 - At \\qquad (t \\in \\mathbb{Z})',
           'a(x_0 + Bt) + b(y_0 - At) = (ax_0 + by_0) + (aB - bA)t = c',
         ],
-        note: 'Set $A = a/d$ and $B = b/d$, so $\\gcd(A, B) = 1$. If $b = 0$ (so $A = \\pm 1, B = 0$), then $x = x_0$ and $y = y_0 - At$ ranges over $\\mathbb{Z}$ (symmetrically for $a = 0$). When $a, b \\neq 0$, Euclid’s Lemma yields $B \\mid (x - x_0)$, giving $x = x_0 + Bt$ and $y = y_0 - At$, and direct substitution confirms $ax + by = c$.',
+        note: 'Set $A = a/d$ and $B = b/d$, so $\\gcd(A, B) = 1$ by Thm 1.8(b). If $b = 0$ (so $A = \\pm 1, B = 0$), then $x = x_0$ and $y = y_0 - At$ ranges over $\\mathbb{Z}$ (symmetrically for $a = 0$). When $a, b \\neq 0$, Euclid’s Lemma (Thm 1.8d) yields $B \\mid (x - x_0)$, giving $x = x_0 + Bt$ and $y = y_0 - At$, and direct substitution confirms $ax + by = c$.',
         isKeyManipulation: true,
-        tag: 'dio-param',
-        chips: [{ text: '$x = x_0 + \\frac{b}{d}t,\\; y = y_0 - \\frac{a}{d}t$', tone: 'gold', tag: 'dio-param' }],
+        tag: 'step',
+        chips: [
+          { text: 'Base $(x_0, y_0)$', tone: 'blue', tag: 'base' },
+          { text: '$x = x_0 + \\frac{b}{d}t,\\; y = y_0 - \\frac{a}{d}t$', tone: 'gold', tag: 'step' },
+        ],
       },
       {
         label: '3. Restricting to the nonnegative quadrant',
@@ -726,8 +729,11 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           '3x + 5y = 43:\\quad (x_0, y_0) = (1, 8) \\implies -\\frac{1}{5} \\le t \\le \\frac{8}{3} \\implies t \\in \\{0, 1, 2\\}',
         ],
         note: 'Requiring $x = x_0 + Bt \\ge 0$ and $y = y_0 - At \\ge 0$ restricts $t$ to the closed interval $[-x_0/B, y_0/A]$. For $3x + 5y = 43$ with $(x_0, y_0) = (1, 8)$, this gives $t \\in \\{0, 1, 2\\}$, yielding $(1, 8), (6, 5), (11, 2)$.',
-        tag: 'dio-quad',
-        chips: [{ text: '$3x+5y=43 \\to t \\in \\{0,1,2\\}$', tone: 'green', tag: 'dio-quad' }],
+        tag: 'nonneg',
+        chips: [
+          { text: '$x \\ge 0,\\; y \\ge 0$', tone: 'blue', tag: 'quad' },
+          { text: '$3x+5y=43 \\to t \\in \\{0,1,2\\}$', tone: 'green', tag: 'nonneg' },
+        ],
       },
       {
         label: '4. Interval length and solution count',
@@ -735,16 +741,16 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'L = \\frac{y_0}{A} + \\frac{x_0}{B} = \\frac{Ax_0 + By_0}{AB} = \\frac{C}{AB}',
           'N_{\\ge 0}(a, b; c) \\in \\{\\lfloor L \\rfloor,\\; \\lfloor L \\rfloor + 1\\} \\quad (L = 43/15 \\approx 2.87 \\Rightarrow 3\\text{ solns})',
         ],
-        note: 'Since $Ax_0 + By_0 = C$, the interval width simplifies to $L = C/(AB)$, independent of the choice of $(x_0, y_0)$. Any closed interval of length $L$ contains either $\\lfloor L \\rfloor$ or $\\lfloor L \\rfloor + 1$ integers.',
+        note: 'Since $Ax_0 + By_0 = C$, the interval width simplifies to $L = C/(AB)$, independent of the choice of $(x_0, y_0)$. For any closed interval $[\\alpha, \\beta]$ of length $L = \\beta - \\alpha \\ge 0$, writing $\\alpha = n + \\theta$ ($\\theta \\in [0, 1)$) shows the integer count $\\lfloor \\beta \\rfloor - \\lceil \\alpha \\rceil + 1$ always equals $\\lfloor L \\rfloor$ or $\\lfloor L \\rfloor + 1$.',
         isKeyManipulation: true,
-        tag: 'dio-count',
-        chips: [{ text: 'Length $= C/(AB)$', tone: 'violet', tag: 'dio-count' }],
+        tag: 'count',
+        chips: [{ text: 'Length $= C/(AB)$', tone: 'violet', tag: 'count' }],
       },
     ],
     takeaway:
       'Integer solutions to $ax + by = c$ move along the line by the primitive step vector $(b/d, -a/d)$, and when $a, b > 0$ and $c \\ge 0$, the nonnegative solution count is always $\\lfloor C/(AB) \\rfloor$ or $\\lfloor C/(AB) \\rfloor + 1$.',
     pitfall:
-      'The interval-length count requires $c \\ge 0$: when $a, b > 0$ and $c < 0$, there are $0$ nonnegative solutions even though $\\lfloor C/(AB) \\rfloor < 0$.',
+      'The interval-length count requires $c \\ge 0$ (when $a, b > 0$ and $c < 0$, there are $0$ nonnegative solutions even though $\\lfloor C/(AB) \\rfloor < 0$). Also never omit dividing the step vector by $d = \\gcd(a, b)$: on $6x + 9y = 15$ starting from $(1, 1)$, stepping by $(9, -6)$ instead of $(3, -2)$ misses valid solutions such as $(4, -1)$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.7' },
       { kind: 'requires', target: '1/thm-1.10' },
@@ -778,8 +784,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Since $\\gcd(a, b) = 1$, Thm 1.12 gives an integer solution $(x_0, y_0)$ to $ax + by = n$. Dividing $x_0$ by $b$ via the Division Algorithm (Thm 1.3) gives $x_0 = bq + r$ with $0 \\le r \\le b - 1$, so $(x, y) = (r, y_0 + aq)$ is a solution in the strip $0 \\le x \\le b - 1$. By Thm 1.12, every integer solution has the form $(x + bt, y - at)$ for $t \\in \\mathbb{Z}$. Taking $t \\le -1$ forces $x + bt \\le -1 < 0$, while taking $t \\ge 1$ gives $x + bt \\ge b$ and lowers the second coordinate to $y - at < y$. Thus $(x, y)$ is the unique solution with $0 \\le x \\le b - 1$ and maximizes the second coordinate among all solutions with nonnegative first coordinate, so $n$ is representable if and only if $y \\ge 0$.',
         isKeyManipulation: true,
-        tag: 'frob-strip',
-        chips: [{ text: '$0 \\le x \\le b-1 \\Rightarrow y \\ge 0$', tone: 'blue', tag: 'frob-strip' }],
+        tag: 'lanes',
+        chips: [{ text: '$0 \\le x \\le b-1 \\Rightarrow y \\ge 0$', tone: 'blue', tag: 'lanes' }],
       },
       {
         label: '2. Proving g = ab - a - b is the threshold',
@@ -789,8 +795,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'For $n = ab - a - b$, the canonical representative has $x = b - 1$ and $y = -1 < 0$, so $n$ is not representable. For any $n > ab - a - b$, we obtain $by = n - ax > -b$, so $y > -1$, and since $y \\in \\mathbb{Z}$ this forces $y \\ge 0$.',
         isKeyManipulation: true,
-        tag: 'frob-num',
-        chips: [{ text: '$g(a,b) = ab - a - b$', tone: 'red', tag: 'frob-num' }],
+        tag: 'reach',
+        chips: [{ text: '$g(a,b) = ab - a - b$', tone: 'red', tag: 'reach' }],
       },
       {
         label: '3. Pairing n with g - n',
@@ -800,8 +806,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         ],
         note: 'Since $0 \\le x \\le b - 1$ implies $0 \\le b - 1 - x \\le b - 1$, the canonical representative of $g - n$ is $(b - 1 - x,\\; -1 - y)$. Because $y \\ge 0$ holds if and only if $-1 - y \\le -1 < 0$, exactly one of $n$ and $g - n$ is representable.',
         isKeyManipulation: true,
-        tag: 'frob-sym',
-        chips: [{ text: '$n \\leftrightarrow g - n$', tone: 'violet', tag: 'frob-sym' }],
+        tag: 'mirror',
+        chips: [{ text: '$n \\leftrightarrow g - n$', tone: 'violet', tag: 'mirror' }],
       },
       {
         label: '4. Counting non-representable integers',
@@ -810,8 +816,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           '(a, b) = (4, 7) \\implies g = 17, \\quad \\#\\{\\text{gaps}\\} = \\frac{3 \\cdot 6}{2} = 9',
         ],
         note: 'The involution $n \\leftrightarrow g - n$ pairs the $g + 1 = (a - 1)(b - 1)$ integers in $[0, g]$ so that each pair contains one representable and one non-representable integer. Thus exactly $\\frac{1}{2}(a - 1)(b - 1)$ values fail; for $(4, 7)$, $g = 17$ with $9$ gaps.',
-        tag: 'frob-count',
-        chips: [{ text: '$\\#\\text{gaps} = \\frac{(a-1)(b-1)}{2}$', tone: 'green', tag: 'frob-count' }],
+        tag: 'gap',
+        chips: [{ text: '$\\#\\text{gaps} = \\frac{(a-1)(b-1)}{2}$', tone: 'green', tag: 'gap' }],
       },
     ],
     altSolutions: [
@@ -828,8 +834,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
             ],
             note: 'Every representable integer $ax + by$ lies in the same residue class modulo $b$ as $ax$, and adding $b$ corresponds to increasing $y$ by $1$. Because $\\gcd(a, b) = 1$, the multiples $0, a, 2a, \\dots, (b - 1)a$ cover all $b$ residue classes modulo $b$, and each $ra$ is the smallest representable integer in its lane (any $x \\ge b$ gives $ax > ra$).',
             isKeyManipulation: true,
-            tag: 'frob-alt-lane',
-            chips: [{ text: 'Lane minimum $= ra$', tone: 'blue', tag: 'frob-alt-lane' }],
+            tag: 'lanes',
+            chips: [{ text: 'Lane minimum $= ra$', tone: 'blue', tag: 'lanes' }],
           },
           {
             label: '2. Read off the largest non-representable integer',
@@ -839,8 +845,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
             ],
             note: 'In lane $ra \\bmod b$, every entry $ra + kb$ ($k \\ge 0$) is representable and every nonnegative entry strictly below $ra$ is not. The largest missing entry in lane $r \\ge 1$ is therefore $ra - b$, which achieves its global maximum at $r = b - 1$, yielding $g = ab - a - b$.',
             isKeyManipulation: true,
-            tag: 'frob-alt-max',
-            chips: [{ text: '$\\max(ra - b) = ab - a - b$', tone: 'gold', tag: 'frob-alt-max' }],
+            tag: 'gap',
+            chips: [{ text: '$\\max(ra - b) = ab - a - b$', tone: 'gold', tag: 'gap' }],
           },
           {
             label: '3. Sum the gaps across all lanes by pairing r with b − r',
@@ -849,8 +855,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
               '\\#\\{\\text{all gaps}\\} = \\sum_{r=1}^{b-1} \\left\\lfloor \\frac{ra}{b} \\right\\rfloor = \\frac{(a - 1)(b - 1)}{2}',
             ],
             note: 'The nonnegative integers strictly below $ra$ in lane $r$ are $ra - b, ra - 2b, \\dots$, giving $\\lfloor ra / b \\rfloor$ gaps in lane $r$. Because $\\gcd(a, b) = 1$, $ra/b$ is never an integer for $1 \\le r \\le b - 1$, so pairing term $r$ with $b - r$ sums to $a - 1$ (connecting directly to Chapter 7, Lem 7.6) and yields $\\frac{1}{2}(a - 1)(b - 1)$ total gaps.',
-            tag: 'frob-alt-sum',
-            chips: [{ text: '$\\sum_{r=1}^{b-1} \\lfloor ra/b \\rfloor = \\frac{(a-1)(b-1)}{2}$', tone: 'green', tag: 'frob-alt-sum' }],
+            tag: 'mirror',
+            chips: [{ text: '$\\sum_{r=1}^{b-1} \\lfloor ra/b \\rfloor = \\frac{(a-1)(b-1)}{2}$', tone: 'green', tag: 'mirror' }],
           },
         ],
       },
@@ -891,8 +897,11 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           '6\\mathbb{Z} = \\{\\dots, -6, 0, 6, 12, \\dots\\}, \\qquad 10\\mathbb{Z} = \\{\\dots, -10, 0, 10, 20, \\dots\\}',
         ],
         note: 'From $x, y \\in I \\implies x - y \\in I$ and $I \\neq \\varnothing$, we obtain $0 = x - x \\in I$, $-x = 0 - x \\in I$, and $x + y = x - (-y) \\in I$. By induction, $qd \\in I$ for all $q \\in \\mathbb{Z}$ whenever $d \\in I$, so $d\\mathbb{Z} \\subseteq I$.',
-        tag: 'pit-sub',
-        chips: [{ text: '$d \\in I \\Rightarrow d\\mathbb{Z} \\subseteq I$', tone: 'blue', tag: 'pit-sub' }],
+        tag: 'idealA',
+        chips: [
+          { text: '$d \\in I \\Rightarrow d\\mathbb{Z} \\subseteq I$', tone: 'blue', tag: 'idealA' },
+          { text: '$6\\mathbb{Z},\\; 10\\mathbb{Z}$', tone: 'violet', tag: 'idealB' },
+        ],
       },
       {
         label: '2. Minimal positive generator via Well-Ordering',
@@ -900,10 +909,10 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'I = \\{0\\} \\implies I = 0\\mathbb{Z}; \\qquad I \\neq \\{0\\} \\implies I \\cap \\mathbb{Z}_{>0} \\neq \\varnothing \\implies d = \\min(I \\cap \\mathbb{Z}_{>0})',
           'x \\in I \\implies x = qd + r,\\; 0 \\le r < d \\implies r = x - qd \\in I \\implies r = 0 \\implies I = d\\mathbb{Z}',
         ],
-        note: 'If $I = \\{0\\}$, then $I = 0\\mathbb{Z}$. Otherwise $I \\cap \\mathbb{Z}_{>0}$ is nonempty, so Def 1.1 yields $d = \\min(I \\cap \\mathbb{Z}_{>0})$. Dividing any $x \\in I$ by $d$ gives $r = x - qd \\in I$ with $0 \\le r < d$, which forces $r = 0$ and hence $I = d\\mathbb{Z}$.',
+        note: 'If $I = \\{0\\}$, then $I = 0\\mathbb{Z}$. Otherwise any nonzero $x \\in I$ puts $|x| \\in I \\cap \\mathbb{Z}_{>0}$, so Def 1.1 yields $d = \\min(I \\cap \\mathbb{Z}_{>0})$. Dividing any $x \\in I$ by $d$ gives $r = x - qd \\in I$ with $0 \\le r < d$, forcing $r = 0$ and $I = d\\mathbb{Z}$; uniqueness of $d \\ge 0$ follows because $d$ is the least positive element (or $0$ if $I = \\{0\\}$).',
         isKeyManipulation: true,
-        tag: 'pit-min',
-        chips: [{ text: '$I = d\\mathbb{Z}$', tone: 'gold', tag: 'pit-min' }],
+        tag: 'gen',
+        chips: [{ text: '$I = d\\mathbb{Z}$', tone: 'gold', tag: 'gen' }],
       },
       {
         label: '3. Sum of ideals and greatest common divisor',
@@ -911,10 +920,10 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'a_1\\mathbb{Z} + \\dots + a_k\\mathbb{Z} = \\gcd(a_1, \\dots, a_k)\\mathbb{Z}',
           '6\\mathbb{Z} + 10\\mathbb{Z} = 2\\mathbb{Z} \\quad (2 = 6(2) + 10(-1))',
         ],
-        note: 'Since $a_1\\mathbb{Z} + \\dots + a_k\\mathbb{Z}$ is closed under subtraction and contains each $a_i$, its minimal positive generator $d$ divides every $a_i$ while being an integer linear combination of them, so $d = \\gcd(a_1, \\dots, a_k)$.',
+        note: 'Since $a_1\\mathbb{Z} + \\dots + a_k\\mathbb{Z}$ is closed under subtraction and nonzero (as not all $a_i$ are $0$), its unique positive generator $d$ divides every $a_i$ while being an integer linear combination of them, so $d = \\gcd(a_1, \\dots, a_k)$ by Thm 1.8(e).',
         isKeyManipulation: true,
-        tag: 'pit-sum',
-        chips: [{ text: '$a\\mathbb{Z} + b\\mathbb{Z} = \\gcd(a,b)\\mathbb{Z}$', tone: 'green', tag: 'pit-sum' }],
+        tag: 'sum',
+        chips: [{ text: '$a\\mathbb{Z} + b\\mathbb{Z} = \\gcd(a,b)\\mathbb{Z}$', tone: 'green', tag: 'sum' }],
       },
       {
         label: '4. Intersection of ideals and least common multiple',
@@ -922,9 +931,9 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'a\\mathbb{Z} \\cap b\\mathbb{Z} = \\operatorname{lcm}(a, b)\\mathbb{Z}',
           '6\\mathbb{Z} \\cap 10\\mathbb{Z} = 30\\mathbb{Z} = \\{\\dots, -30, 0, 30, 60, \\dots\\}',
         ],
-        note: 'The intersection $a\\mathbb{Z} \\cap b\\mathbb{Z}$ consists of all common multiples of $a$ and $b$ and is closed under subtraction. Its minimal positive generator is therefore $\\operatorname{lcm}(a, b)$, which shows that $\\operatorname{lcm}(a, b)$ divides every common multiple.',
-        tag: 'pit-cap',
-        chips: [{ text: '$a\\mathbb{Z} \\cap b\\mathbb{Z} = \\operatorname{lcm}(a,b)\\mathbb{Z}$', tone: 'violet', tag: 'pit-cap' }],
+        note: 'The intersection $a\\mathbb{Z} \\cap b\\mathbb{Z}$ consists of all common multiples of $a$ and $b$, is closed under subtraction, and contains $|ab| > 0$. Its minimal positive generator is therefore $\\operatorname{lcm}(a, b)$, proving that $\\operatorname{lcm}(a, b)$ divides every common multiple.',
+        tag: 'inter',
+        chips: [{ text: '$a\\mathbb{Z} \\cap b\\mathbb{Z} = \\operatorname{lcm}(a,b)\\mathbb{Z}$', tone: 'violet', tag: 'inter' }],
       },
     ],
     takeaway:
@@ -966,7 +975,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           '\\gcd(x, y) = 1 \\implies \\gcd(xz, y) = \\gcd(z, y) \\quad (y, z \\text{ not both } 0)',
           'd_1 = \\gcd(a, b),\\; a = d_1 u,\\; b = d_1 v \\implies \\gcd(a, bc) = d_1\\gcd(u, vc) = d_1\\gcd(u, c) = \\gcd(a, b)\\gcd(a, c)',
         ],
-        note: 'For (d), if $c \\mid xz$ and $c \\mid y$ with $\\gcd(x, y) = 1$, then $\\gcd(c, x) = 1$, so Euclid’s Lemma gives $c \\mid z$, matching the common divisors of $(z, y)$. For (b), write $a = d_1 u$ and $b = d_1 v$ where $d_1 = \\gcd(a, b)$ and $\\gcd(u, v) = 1$; since $\\gcd(b, c) = 1$ implies $\\gcd(d_1, c) = 1$, two uses of (d) give $\\gcd(a, bc) = d_1\\gcd(u, c) = \\gcd(a, b)\\gcd(a, c)$.',
+        note: 'For (d), if $c \\mid xz$ and $c \\mid y$ with $\\gcd(x, y) = 1$, then any common divisor of $c$ and $x$ divides $\\gcd(x, y) = 1$, so $\\gcd(c, x) = 1$ and Euclid’s Lemma (Thm 1.8d) gives $c \\mid z$, matching the common divisors of $(z, y)$. For (b), write $a = d_1 u$ and $b = d_1 v$ where $d_1 = \\gcd(a, b)$ and $\\gcd(u, v) = 1$; Thm 1.11(a) gives $\\gcd(a, bc) = d_1 \\gcd(u, vc)$, part (d) strips $v$ to give $d_1 \\gcd(u, c)$, and since $d_1 \\mid b$ implies $\\gcd(d_1, c) = 1$, part (d) restores $d_1$ to yield $d_1 \\gcd(d_1 u, c) = \\gcd(a, b)\\gcd(a, c)$.',
         isKeyManipulation: true,
         tag: 'cop-elim',
         chips: [{ text: '$\\gcd(xz, y) = \\gcd(z, y)$', tone: 'gold', tag: 'cop-elim' }],
@@ -1043,7 +1052,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'This index-descent identity gives $\\gcd(a^m - b^m, a^n - b^n)$ and $\\gcd(a^m - 1, a^n - 1)$ directly; Chapter 3 (Lem 3.11) specializes it to base-$b$ repunits $R_n^{(b)} = (b^n - 1)/(b - 1)$ by dividing out $b - 1$.',
     pitfall:
-      'Do not apply this identity to sums $a^m + 1$ and $a^n + 1$: as shown in `WE 1.25`, $\\gcd(a^m + 1, a^n + 1)$ depends on whether $v_2(m) = v_2(n)$.',
+      'Do not apply this identity to sums $a^m + 1$ and $a^n + 1$ (as `WE 1.25` shows, $\\gcd(a^m + 1, a^n + 1)$ depends on whether $v_2(m) = v_2(n)$), and do not drop the coprimality hypothesis $\\gcd(a, b) = 1$: for $a = 4, b = 2, m = 3, n = 2$, we have $\\gcd(4^3 - 2^3, 4^2 - 2^2) = \\gcd(56, 12) = 4 \\neq 4^1 - 2^1 = 2$.',
     relations: [
       { kind: 'requires', target: '1/lem-1.16' },
       { kind: 'motivates', target: '1/lem-1.18' },
@@ -1088,7 +1097,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           '\\gcd(F_{u-1}, F_u) = 1 \\xrightarrow{\\text{Lem 1.16(d)}} \\gcd(F_{u+v}, F_u) = \\gcd(F_v, F_u)',
           '\\text{Iterate } m = qn + r \\implies \\gcd(F_m, F_n) = \\gcd(F_{\\gcd(m,n)}, F_0) = F_{\\gcd(m,n)}',
         ],
-        note: 'Modulo $F_u$, the term $F_u F_{v+1}$ vanishes, leaving $\\gcd(F_{u+v}, F_u) = \\gcd(F_{u-1}F_v, F_u)$. Since $\\gcd(F_{u-1}, F_u) = 1$, Lem 1.16(d) drops $F_{u-1}$ to give $\\gcd(F_v, F_u)$; iterating the Euclidean Algorithm on $(m, n)$ reaches $\\gcd(F_{\\gcd(m, n)}, F_0) = F_{\\gcd(m, n)}$.',
+        note: 'Modulo $F_u$, the term $F_u F_{v+1}$ vanishes, leaving $\\gcd(F_{u+v}, F_u) = \\gcd(F_{u-1}F_v, F_u)$. Since $\\gcd(F_{u-1}, F_u) = 1$, Lem 1.16(d) drops $F_{u-1}$ to give $\\gcd(F_v, F_u)$; iterating Euclid’s divisions on $(m, n)$ reaches $\\gcd(F_{\\gcd(m, n)}, F_0) = F_{\\gcd(m, n)}$. Since $F_k$ is strictly increasing for $k \\ge 2$ with $F_2 = 1 < F_3 = 2$, for $m \\ge 3$ we conclude $F_m \\mid F_n \\iff F_{\\gcd(m, n)} = F_m \\iff \\gcd(m, n) = m \\iff m \\mid n$.',
         isKeyManipulation: true,
         tag: 'fib-desc',
         chips: [{ text: '$\\gcd(F_m, F_n) = F_{\\gcd(m,n)}$', tone: 'green', tag: 'fib-desc' }],
@@ -1133,7 +1142,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'a^m P(n) - a^m P\\!\\left(-\\frac{b}{a}\\right) = \\sum_{k=1}^m c_k a^{m-k}\\bigl((an)^k - (-b)^k\\bigr) \\quad \\text{is divisible by } an + b',
           '\\gcd(a, b) = 1 \\implies \\gcd(a, an + b) = 1 \\implies \\gcd(P(n), an + b) = \\gcd\\!\\left(a^m P(-b/a),\\; an + b\\right)',
         ],
-        note: 'Since $an - (-b) = an + b$ divides $(an)^k - (-b)^k$ for every $k \\ge 1$, the integer $R = a^m P(-b/a)$ satisfies $(an + b) \\mid (a^m P(n) - R)$, so $\\gcd(P(n), an + b) \\mid R$. When $\\gcd(a, b) = 1$, we have $\\gcd(a, an + b) = 1$, so Lemma 1.16(d) strips every prime factor of $a$ from $R$; in the root case $R = 0$, $(an + b) \\mid a^m P(n)$ implies $(an + b) \\mid P(n)$ by Euclid’s Lemma, making the $\\gcd$ equal $|an + b|$.',
+        note: 'Since $an - (-b) = an + b$ divides $(an)^k - (-b)^k$ for every $k \\ge 1$, the integer $R = a^m P(-b/a)$ satisfies $(an + b) \\mid (a^m P(n) - R)$, so $\\gcd(P(n), an + b) \\mid R$. When $\\gcd(a, b) = 1$, we have $\\gcd(a, an + b) = 1$, so Lemma 1.16(d) strips every prime factor of $a$ from $R$; in the root case $R = 0$, $(an + b) \\mid a^m P(n)$ implies $(an + b) \\mid P(n)$ by Euclid’s Lemma (Thm 1.8d), making the $\\gcd$ equal $|an + b|$.',
         isKeyManipulation: true,
         tag: 'poly-sub',
         chips: [
@@ -1175,7 +1184,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     keyIdea:
       'Bound the remainders from the bottom up: taking the smallest permissible quotients ($q_n \\ge 2$ at the end and $q_i \\ge 1$ earlier) forces the remainders to grow at least as fast as the Fibonacci sequence.',
     whyItWorks:
-      'Every two Euclidean steps reduce the remainder by at least a factor of $2$ ($r_{k+2} < \\frac{1}{2} r_k$). Consecutive Fibonacci numbers $(F_{n+2}, F_{n+1})$ force every quotient to equal $1$, yet even Fibonacci numbers grow exponentially like $\\phi^n \\approx 1.618^n$.',
+      'Every two Euclidean steps reduce the remainder by at least a factor of $2$ ($r_{k+2} < \\frac{1}{2} r_k$). Consecutive Fibonacci numbers $(F_{n+2}, F_{n+1})$ force every quotient except the last to equal $1$ (with final quotient $q_n = 2$), yet even Fibonacci numbers grow exponentially like $\\phi^n \\approx 1.618^n$.',
     steps: [
       {
         label: '1. Lower bounds at the bottom of the algorithm',
@@ -1211,7 +1220,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Consecutive Fibonacci numbers $(F_{n+2}, F_{n+1})$ achieve the exact worst-case step count for the Euclidean Algorithm, bounding its runtime by $O(\\log b)$ (at most $5$ divisions per decimal digit of $b$).',
     pitfall:
-      'Large quotients do not slow down Euclid’s algorithm; they shrink remainders quickly. The slowest inputs are pairs whose quotients are all $1$, namely consecutive Fibonacci numbers.',
+      'Large quotients do not slow down Euclid’s algorithm; they shrink remainders quickly. The slowest inputs are consecutive Fibonacci numbers $(F_{n+2}, F_{n+1})$, where every quotient except the last equals $1$ (and the final quotient is $q_n = 2$ from $2 = 2 \\cdot 1 + 0$).',
     relations: [
       { kind: 'requires', target: '1/thm-1.10' },
       { kind: 'requires', target: '1/lem-1.18' },

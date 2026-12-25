@@ -136,7 +136,7 @@ export const CH07_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '$\\frac{(p - 1)(q - 1)}{4}$',
       ],
       answerIndex: 1,
-      explanation: 'The open rectangle $(0, q) \\times (0, p)$ contains $(p - 1)(q - 1)$ interior lattice points, split evenly across the diagonal $y = (p/q)x$.',
+      explanation: 'When $\\gcd(p, q) = 1$, no interior lattice points lie on the diagonal $y = (p/q)x$, so the $(p - 1)(q - 1)$ interior lattice points of $(0, q) \\times (0, p)$ split evenly across the diagonal.',
     },
   },
   '7/thm-7.10': {
@@ -150,11 +150,11 @@ export const CH07_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       question: 'Why must $\\alpha$ and $\\beta$ be irrational in Beatty’s Theorem ($1/\\alpha + 1/\\beta = 1$)?',
       options: [
         'So that $\\lfloor k\\alpha \\rfloor$ is always positive',
-        'So that $N/\\alpha$ and $N/\\beta$ are never integers, preventing collisions and gaps',
+        'So that $(N + 1)/\\alpha$ and $(N + 1)/\\beta$ are never integers, preventing gaps and collisions',
         'Because rational numbers cannot satisfy $1/\\alpha + 1/\\beta = 1$',
       ],
       answerIndex: 1,
-      explanation: 'For rational $\\alpha = 2, \\beta = 2$, $B_2 = \\{2, 4, 6, \\dots\\}$ repeats every even integer twice and skips every odd integer.',
+      explanation: 'When $\\alpha, \\beta \\in \\mathbb{Q}$ hit a common integer multiple $M = m\\alpha = r\\beta$, the strict count drops at $M - 1$ (creating a gap) and $M$ lands in both sequences (creating a collision): for $\\alpha = 2, \\beta = 2$, $B_2 = \\{2, 4, 6, \\dots\\}$ repeats every even integer twice and skips every odd integer.',
     },
   },
   '7/thm-7.12': {

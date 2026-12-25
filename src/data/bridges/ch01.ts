@@ -34,7 +34,7 @@ export const CH01_BRIDGES: ProofItemData[] = [
         math: [
           'd \\mid a \\;\\text{ and }\\; d \\mid b \\implies a = du,\\; b = dv \\implies ax + by = d(ux + vy) \\implies d \\mid (ax + by)',
         ],
-        note: 'Linearity is the standard way to eliminate an unknown variable $n$. For $\\gcd(2n + 3, 5n + 7)$, any common divisor $d$ divides $5(2n + 3) - 2(5n + 7) = 1$, forcing $d = 1$ without testing individual values of $n$.',
+        note: 'Linearity is the standard way to eliminate an unknown variable $n$. For $\\gcd(2n + 3, 5n + 7)$, any positive common divisor $d$ divides $5(2n + 3) - 2(5n + 7) = 1$, forcing $d = 1$ without testing individual values of $n$.',
         isKeyManipulation: true,
         tag: 'b10-lin',
         chips: [{ text: '$d \\mid a, b \\implies d \\mid (ax + by)$', tone: 'gold', tag: 'b10-lin' }],
@@ -97,7 +97,7 @@ export const CH01_BRIDGES: ProofItemData[] = [
       {
         label: '2. Why factorization proofs use strong induction',
         math: [
-          '\\text{Assume } P(k) \\text{ holds for all } 1 \\le k < n \\implies \\text{prove } P(n)',
+          'P(n_0) \\text{ holds, and } \\bigl(\\forall\\, k \\in [n_0, n-1],\\; P(k)\\bigr) \\implies P(n)',
         ],
         note: 'To prove every integer $n \\ge 2$ has a prime factorization, knowing $P(n - 1)$ says nothing about a composite $n = ab$. Strong induction supplies both $P(a)$ and $P(b)$ at once because $2 \\le a, b < n$.',
         isKeyManipulation: true,
@@ -119,7 +119,7 @@ export const CH01_BRIDGES: ProofItemData[] = [
         math: [
           '\\text{(1) Non-emptiness } (S \\neq \\emptyset) \\qquad \\text{and} \\qquad \\text{(2) Lower bound } (x_1 \\ge 0 \\text{ or } x_1 \\ge 1)',
         ],
-        note: 'Both checks are mandatory. In Bézout’s proof (Thm 1.7), we first confirm $S = \\{ax + by > 0\\}$ is nonempty before taking $d = \\min(S)$; in descent proofs, we verify that the new value $x_1$ remains strictly positive rather than dropping to $0$ or below.',
+        note: 'Both checks are mandatory. In Bézout’s proof (Thm 1.7), we first confirm $S = \\{ax + by > 0\\}$ is nonempty (using $a^2 + b^2 \\in S$ when $a, b$ are not both zero) before taking $d = \\min(S)$; in descent proofs, we verify that the new value $x_1$ remains strictly positive rather than dropping to $0$ or below.',
         tag: 'b11-guard',
         chips: [{ text: 'Check $S \\neq \\emptyset$ and positivity', tone: 'green', tag: 'b11-guard' }],
       },

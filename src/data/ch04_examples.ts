@@ -59,6 +59,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any non-coprime system, decompose into prime powers, verify agreement on shared primes, keep only the maximal power of each prime, and work modulo $L = \\operatorname{lcm}(m_1, \\dots, m_r)$.',
+    pitfall:
+      'Applying coprime CRT directly to $12, 20, 24$ (or stating uniqueness modulo the product $12 \\cdot 20 \\cdot 24 = 5760$ instead of $L = \\operatorname{lcm}(12, 20, 24) = 120$), or skipping pairwise compatibility checks: changing $x \\equiv 13 \\pmod{20}$ to $x \\equiv 15 \\pmod{20}$ clashes modulo $\\gcd(12, 20) = 4$ ($5 \\equiv 1 \\not\\equiv 3 \\equiv 15 \\pmod{4}$) and leaves no solution.',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
       { kind: 'requires', target: '4/thm-4.8' },
@@ -111,6 +113,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Checking $\\gcd(\\Delta, m) = 1$ at the outset determines whether a $2 \\times 2$ congruence system has a unique solution via Lemma 4.6, and checking both original congruences catches arithmetic slips.',
+    pitfall:
+      'Trying to apply Cramer’s rule whenever $\\Delta \\not\\equiv 0 \\pmod{16}$ instead of checking $\\gcd(\\Delta, 16) = 1$: any even determinant (such as $\\Delta \\equiv 2$ or $4 \\pmod{16}$) has no modular inverse modulo $16$, so the system may have zero solutions or multiple solutions and must be reduced by elimination.',
     relations: [
       { kind: 'requires', target: '4/lem-4.6' },
       { kind: 'appliesTo', target: '4/l2.7' },
@@ -162,6 +166,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any problem asserting that a termwise sum of complete residue systems forms another CRS, check the sum invariant $\\sum c_i \\equiv \\frac{m(m - 1)}{2} \\pmod{m}$, which is $0$ for odd $m$ and $m/2$ for even $m$.',
+    pitfall:
+      'Assuming $\\sum_{r=0}^{m-1} r \\equiv 0 \\pmod{m}$ for every modulus $m$: when $m$ is even, $\\frac{m(m - 1)}{2} \\equiv \\frac{m}{2} \\not\\equiv 0 \\pmod{m}$ (for $m = 4$, $0 + 1 + 2 + 3 = 6 \\equiv 2 \\pmod{4}$), which is the exact obstruction ruling out even $m$. Also remember to exhibit an explicit construction for odd $m$ rather than stopping after necessity.',
     relations: [
       { kind: 'requires', target: '4/def-4.4' },
       { kind: 'requires', target: '4/lem-4.9' },
@@ -187,7 +193,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '1. Pair Symmetric Terms to Factor Out p',
         math: ['H_{p-1} = \\sum_{k=1}^{(p-1)/2} \\left(\\frac{1}{k} + \\frac{1}{p - k}\\right) = p \\sum_{k=1}^{(p-1)/2} \\frac{1}{k(p - k)}'],
-        note: 'Every denominator $k \\in \\{1, \\dots, p - 1\\}$ is coprime to $p$, so $H_{p-1} = pA$ with $A \\in \\mathbb{Z}_{(p)}$ reduces mod $p^2$ via Lemma 4.12(3). Letting $a \\in \\mathbb{Z}$ represent $A \\pmod{p^2}$, Theorem 4.3 gives $pa \\equiv 0 \\pmod{p^2} \\iff a \\equiv 0 \\pmod{p}$, reducing our goal to $A \\equiv 0 \\pmod{p}$ in $\\mathbb{Z}_{(p)}$.',
+        note: 'Every denominator $k \\in \\{1, \\dots, p - 1\\}$ is coprime to $p$, so $H_{p-1} = pA$ with $A \\in \\mathbb{Z}_{(p)} = \\mathbb{Z}_{(p^2)}$ reduces mod $p^2$ via Lemma 4.12(3). Letting $a \\in \\mathbb{Z}$ represent $A \\pmod{p^2}$, Theorem 4.3 gives $pa \\equiv 0 \\pmod{p^2} \\iff a \\equiv 0 \\pmod{p}$, reducing our goal to $A \\equiv 0 \\pmod{p}$ in $\\mathbb{Z}_{(p)}$.',
         tag: 'pair',
         chips: [
           { text: '$\\frac{1}{k} + \\frac{1}{p-k} = \\frac{p}{k(p-k)}$', tone: 'blue', tag: 'pair' },
@@ -221,6 +227,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Pairing $k$ with $p - k$ drops a mod-$p^2$ harmonic congruence to mod $p$, and $k \\mapsto k^{-1}$ turns reciprocal power sums into polynomial power sums; note why $p \\ge 5$ enters via $\\gcd(6, p) = 1$ (at $p = 3$, $H_2 = 3/2$).',
+    pitfall:
+      'Overlooking where $p \\ge 5$ is used: at $p = 3$, $\\gcd(6, 3) = 3 \\neq 1$, so $6$ does not divide $(p - 1)(2p - 1) = 10$ and $H_2 = 1 + \\frac{1}{2} = \\frac{3}{2}$ has numerator divisible only by $3$, not $3^2$. Likewise, reducing $\\frac{1}{k} + \\frac{1}{p - k}$ modulo $p$ before factoring out $p$ discards the mod-$p^2$ information.',
     relations: [
       { kind: 'requires', target: '4/lem-4.10' },
       { kind: 'requires', target: '4/lem-4.12' },
@@ -273,6 +281,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Pair WE 4.18 and WE 4.20: sums of CRSs are obstructed by the global sum invariant, while termwise products of permutations modulo an odd prime are obstructed by stripping the $0$ class and applying Wilson’s product invariant.',
+    pitfall:
+      'Multiplying all $p$ terms $a_i b_i$ together without deleting the unique index $i_0$ where $a_{i_0} = b_{i_0} = p$: keeping that factor turns both sides into $0 \\equiv 0 \\pmod{p}$ and loses the contradiction. Also note why $p$ must be odd: for $p = 2$, taking $(a_1, a_2) = (b_1, b_2) = (1, 2)$ gives $(1, 4) \\equiv (1, 0) \\pmod{2}$, which is a valid CRS.',
     relations: [
       { kind: 'requires', target: '4/lem-4.10' },
     ],
@@ -327,6 +337,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Constructing $k$ consecutive integers with prescribed local properties ($p_i^2 \\mid (n + i)$, $p_i^m \\mid (n + i)$, or composite) reduces to solving $n \\equiv -i \\pmod{M_i}$ with pairwise coprime moduli via Theorem 4.7.',
+    pitfall:
+      'Writing $n \\equiv +i \\pmod{p_i^2}$ instead of $n \\equiv -i \\pmod{p_i^2}$ flips the sign and forces $p_i^2 \\mid (n - i)$ rather than $p_i^2 \\mid (n + i)$ (here producing $n = 353$ instead of $n = 547$). Also verify that $n = 547$ is already the least positive residue modulo $4 \\cdot 9 \\cdot 25 = 900$ before reporting the triple $(548, 549, 550)$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.9' },
       { kind: 'requires', target: '4/thm-4.7' },
@@ -380,6 +392,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Colliding $n + 1$ repunits modulo $n$ requires no prime factorization or Euler’s Theorem, yet still produces a repunit multiple $R_m$ with $m \\le n$ whenever $\\gcd(n, 10) = 1$ (often sharper than the $\\varphi(9n)$ bound).',
+    pitfall:
+      'Trying to cancel $10^i$ from $n \\mid R_{j-i} \\cdot 10^i$ without the hypothesis $\\gcd(n, 10) = 1$: no even integer or multiple of $5$ can ever divide a pure repunit $R_m = 11\\dots 1$ because every $R_m$ ends in $1$, so the trailing zeros from $10^i$ are genuinely required whenever $\\gcd(n, 10) > 1$.',
     relations: [
       { kind: 'requires', target: '1/lem-1.16' },
       { kind: 'requires', target: '4/lem-4.13' },
@@ -440,6 +454,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Cancel any factor coprime to $m$ before inverting by Extended Euclid, and whenever $d = \\gcd(a, m) > 1$ divides $b$, record all $d$ lifts $x_0 + k(m/d) \\pmod{m}$.',
+    pitfall:
+      'Stopping at $x \\equiv 4 \\pmod{7}$ in part (a) instead of listing all four lifts $x \\equiv 4, 11, 18, 25 \\pmod{28}$, or mistakenly halving the modulus $89$ when canceling $2$ from $34x \\equiv 18 \\pmod{89}$ in part (b) (the modulus divides by $\\gcd(c, m)$, and here $\\gcd(2, 89) = 1$).',
     relations: [
       { kind: 'requires', target: '1/thm-1.10' },
       { kind: 'requires', target: '4/thm-4.3' },
@@ -494,6 +510,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Before computing CRT idempotents, check whether an affine combination $ax + b$ shares the same residue across all moduli; when it does, modular fractions also keep follow-up polynomial evaluations small.',
+    pitfall:
+      'Dividing $2x \\equiv -1 \\pmod{693}$ by $2$ without checking $\\gcd(2, 693) = 1$ (if the product modulus were even, $2x \\equiv -1$ would have no solution), or evaluating $(-1/2)^2 - 1/2 = -1/4$ without verifying $\\gcd(4, 693) = 1$ before converting $-1/4$ back to $173 \\pmod{693}$.',
     relations: [
       { kind: 'requires', target: '4/def-4.11' },
       { kind: 'requires', target: '4/lem-4.12' },
@@ -544,6 +562,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Over any CRS modulo $m$, $\\sum r_i \\equiv 0 \\pmod{m}$ whenever $2 \\nmid m$, and $\\sum r_i^2 \\equiv 0 \\pmod{m}$ whenever $\\gcd(6, m) = 1$.',
+    pitfall:
+      'Treating $\\frac{(m - 1)m(2m - 1)}{6}$ as automatically divisible by $m$ without verifying $\\gcd(6, m) = 1$: whenever $2 \\mid m$ or $3 \\mid m$, part of the factor $m$ cancels into the denominator $6$ (for $m = 3$, $0^2 + 1^2 + 2^2 = 5 \\equiv 2 \\not\\equiv 0 \\pmod{3}$; for $m = 2$, $0^2 + 1^2 = 1 \\not\\equiv 0 \\pmod{2}$).',
     relations: [
       { kind: 'requires', target: '1/thm-1.8' },
       { kind: 'requires', target: '4/lem-4.9' },
@@ -593,6 +613,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Standard small-modulus power sets worth knowing cold: $x^2 \\bmod 4 \\in \\{0, 1\\}$, $x^2 \\bmod 8 \\in \\{0, 1, 4\\}$, $x^3 \\bmod 7 \\in \\{0, \\pm 1\\}$, $x^3 \\bmod 9 \\in \\{0, \\pm 1\\}$, and $x^4 \\bmod 16 \\in \\{0, 1\\}$.',
+    pitfall:
+      'Testing $x^3 + y^3 + z^3 = 2021$ modulo $3$ instead of modulo $9$: modulo $3$, every residue is already a cube ($u^3 \\equiv u \\pmod{3}$), so mod $3$ gives no obstruction at all; moving up to $3^2 = 9$ restricts every cube to $\\{-1, 0, 1\\}$ and exposes the contradiction.',
     relations: [
       { kind: 'requires', target: '3/thm-3.8' },
       { kind: 'requires', target: '4/thm-4.2' },
@@ -644,6 +666,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Splitting modulo $100$ into modulo $4$ and modulo $25$ via CRT is usually cleaner than working mod $100$ directly, especially once small powers hitting $\\pm 1 \\pmod{25}$ are spotted.',
+    pitfall:
+      'Splitting modulo $100$ into non-coprime factors such as $10$ and $10$ (or $2$ and $50$), where coprime CRT fails, or misreading the parity of the quotient in $(7^2)^{1013} \\equiv (-1)^{1013} = -1 \\pmod{25}$ (the odd exponent $1013$ keeps the minus sign).',
     relations: [
       { kind: 'requires', target: '4/thm-4.7' },
     ],
@@ -701,6 +725,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Small powers congruent to $\\pm 1$, safe modulus division by $\\gcd(c, m)$, and checking for a shared deficit before CRT are the three quickest checks in routine modular computations.',
+    pitfall:
+      'Three routine slips to guard against: reducing the exponent $100$ modulo $7$ instead of modulo the period $3$ in (a) ($2^{100 \\bmod 7} = 2^2 = 4 \\neq 2$), dropping the second solution $x \\equiv 12 \\pmod{14}$ after reducing to mod $7$ in (b), and reporting $-1$ instead of the smallest positive residue $14 \\pmod{15}$ in (c).',
     relations: [
       { kind: 'requires', target: '4/thm-4.5' },
       { kind: 'requires', target: '4/thm-4.7' },

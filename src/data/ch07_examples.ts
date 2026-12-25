@@ -48,6 +48,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Before analyzing any multi-variable floor inequality, factor out $\\lfloor x \\rfloor$ and $\\lfloor y \\rfloor$ via shift invariance: the problem shrinks immediately to the unit square $[0, 1)^2$.',
+    pitfall:
+      'Claiming equality holds iff $\\{x\\}, \\{y\\} < \\tfrac{1}{2}$ misses the mixed region where $\\min(\\{x\\}, \\{y\\}) < \\tfrac{1}{2} \\le \\max(\\{x\\}, \\{y\\})$ and $\\{x\\} + \\{y\\} \\ge 1$ (for example, $x = 0.4, y = 0.7$ gives $0 + 1 = 0 + 0 + 1$). Also avoid replacing $\\lfloor 2x \\rfloor$ by $2\\lfloor x \\rfloor$, which loses the $+1$ carry needed when $\\{x\\} + \\{y\\} \\ge 1$.',
     relations: [
       { kind: 'requires', target: '7/thm-7.2' },
     ],
@@ -100,6 +102,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'A truncated sum of consecutive shifts $\\lfloor r + k/n \\rfloor$ takes only two values $\\lfloor r \\rfloor$ and $\\lfloor r \\rfloor + 1$; Euclidean division of the total by the number of terms immediately reveals both $\\lfloor r \\rfloor$ and the exact jump index $k$.',
+    pitfall:
+      'Watch both fencepost and strictness traps: there are $91 - 19 + 1 = 73$ terms (not $72$), the $38$-th term is at $k = 19 + 38 - 1 = 56$ (not $57$), and the jump gives $r + 0.56 < 8 \\le r + 0.57$, i.e. $7.43 \\le r < 7.44$ (reversing strict vs. non-strict bounds admits $r = 7.44$, where $\\lfloor 100r \\rfloor = 744$).',
     relations: [
       { kind: 'requires', target: '7/thm-7.5' },
     ],
@@ -152,6 +156,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever shifts by $2^k$ appear inside $\\lfloor (x + 2^k)/2^{k+1} \\rfloor$, split off $\\frac{1}{2}$ inside the floor and apply $\\lfloor y + \\frac{1}{2} \\rfloor = \\lfloor 2y \\rfloor - \\lfloor y \\rfloor$ to telescope, checking the sign of the tail $\\lfloor x / 2^{K+1} \\rfloor$ when $x < 0$.',
+    pitfall:
+      'Do not pass the limit inside the floor and assume $\\lim_{K \\to \\infty} \\lfloor x / 2^{K+1} \\rfloor = 0$ because $x / 2^{K+1} \\to 0$: floor is discontinuous at $0$, so for $x < 0$ the tail freezes at $-1$ rather than $0$, shifting the series to $\\lfloor x \\rfloor + 1$ (at $x = -1$, every summand is $0$, giving $0 = \\lfloor -1 \\rfloor + 1$).',
     relations: [
       { kind: 'requires', target: '7/thm-7.5' },
     ],
@@ -229,6 +235,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Counting lattice points in $ax + by \\le ab$ is equivalent to summing $\\lfloor ka/b \\rfloor$; Gauss’s Identity (Thm 7.7) evaluates the sum in one algebraic line.',
+    pitfall:
+      'Confusing nonnegative triples $\\mathbb{Z}_{\\ge 0}^3$ with strictly positive triples $\\mathbb{Z}_{>0}^3$ (WE 1.26) drops the axis boundaries $x = 0, y = 0$ and the diagonal $z = 0$ (or omits the $+1$ for $y = 0$ in each vertical slice $0 \\le y \\le \\lfloor a - ax/b \\rfloor$). Also remember the $\\gcd(a, b)$ diagonal term when $a$ and $b$ share a common factor.',
     relations: [
       { kind: 'requires', target: '7/thm-7.7' },
     ],
@@ -274,6 +282,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When $\\lfloor M/k \\rfloor$ ranges over $k > M/2$, every floor collapses identically to $1$; the exact reason Dirichlet’s Hyperbola Method only needs terms up to $\\lfloor \\sqrt{n} \\rfloor$.',
+    pitfall:
+      'In Part (1), verify that $\\lfloor (N - 1)/N \\rfloor = 0$ before merging $\\sum_{k=1}^N$ and $\\sum_{k=1}^{N-1}$ (dropping $k = N$ would lose the divisor $N$ itself); in Part (2), start the tail at $m = N + 1$ rather than $m = N$, since $m = N$ contributes $\\lfloor 2N/N \\rfloor = 2$, not $1$.',
     relations: [
       { kind: 'requires', target: '7/thm-7.8' },
       { kind: 'appliesTo', target: '7/l3.5' },
@@ -322,6 +332,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To locate the $n$-th term of $\\mathbb{Z}_{>0} \\setminus S$, find $m$ such that $\\{1, \\dots, n + m\\}$ contains $m$ elements of $S$ and $n + m \\notin S$; for squares, squaring $m - \\frac{1}{2} < \\sqrt{n} < m + \\frac{1}{2}$ avoids casework completely.',
+    pitfall:
+      'Guessing $a_n = n + \\lfloor \\sqrt{n} \\rfloor$ instead of $n + \\lfloor \\sqrt{n} + \\frac{1}{2} \\rfloor$ counts only squares up to $n$ rather than up to $n + m$, failing whenever a new square lies in $(n, n + \\lfloor \\sqrt{n} \\rfloor]$ (for example, at $n = 3$, $3 + \\lfloor \\sqrt{3} \\rfloor = 4 = 2^2$ lands directly on a square, whereas $a_3 = 5$).',
     relations: [
       { kind: 'requires', target: '7/def-7.1' },
       { kind: 'appliesTo', target: '7/l1.3' },
@@ -350,7 +362,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
           '\\phi^2 = \\phi + 1 \\implies \\frac{1}{\\phi} + \\frac{1}{\\phi^2} = 1 \\; (\\phi, \\phi^2 \\notin \\mathbb{Q}) \\implies \\{a_n\\} \\sqcup \\{b_n\\} = \\mathbb{Z}_{>0}',
           'b_n = \\lfloor n\\phi^2 \\rfloor = \\lfloor n(\\phi + 1) \\rfloor = \\lfloor n\\phi + n \\rfloor = \\lfloor n\\phi \\rfloor + n = a_n + n',
         ],
-        note: 'Also notice that $\\{n\\phi^2\\} = \\{n\\phi + n\\} = \\{n\\phi\\}$, so $n\\phi^2 = b_n + \\{n\\phi\\}$.',
+        note: 'Because $\\sqrt{5} \\notin \\mathbb{Q}$, both $\\phi$ and $\\phi^2 = \\phi + 1$ are irrational, so Thm 7.10 applies. Also notice that $\\{n\\phi^2\\} = \\{n\\phi + n\\} = \\{n\\phi\\}$, giving $n\\phi^2 = b_n + \\{n\\phi\\}$.',
         isKeyManipulation: true,
         tag: 'wythoff-b',
         chips: [{ text: '$b_n = a_n + n,\\; \\{n\\phi^2\\} = \\{n\\phi\\}$', tone: 'blue', tag: 'wythoff-b' }],
@@ -374,6 +386,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When manipulating nested Beatty terms like $a_{a_n + 1}$, replace $a_n$ with $n\\alpha - \\{n\\alpha\\}$ and use $0 < \\{n\\alpha\\} < 1$ to bound the remaining linear term strictly inside $(0, 1)$ or $(1, 2)$.',
+    pitfall:
+      'Replacing $a_n$ only by the loose bound $n\\phi - 1 < a_n < n\\phi$ instead of the exact identity $a_n = n\\phi - \\{n\\phi\\}$ widens $(a_n + 1)\\phi$ to $(n\\phi^2, n\\phi^2 + \\phi)$, which can span two integers because it discards the cancellation between $\\{n\\phi^2\\} = \\{n\\phi\\}$ and $-\\phi\\{n\\phi\\}$. Also verify $n\\phi \\notin \\mathbb{Z}$ so $0 < \\{n\\phi\\} < 1$ is strict.',
     relations: [
       { kind: 'requires', target: '7/thm-7.10' },
     ],
@@ -423,6 +437,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The conjugate $\\beta = 3 - \\sqrt{5}$ does two jobs at once: $0 < \\beta < 1$ converts $\\lfloor \\alpha^n \\rfloor + 1$ into $S_n$, while the minimal polynomial $t^2 - 6t + 4$ gives $S_{n+2} = 6S_{n+1} - 4S_n$, whose factor $4 = 2^2$ preserves $2^n \\mid S_n$ across the induction.',
+    pitfall:
+      'Verify $0 < 3 - \\sqrt{5} < 1$ explicitly (a negative conjugate or one exceeding $1$ breaks $\\lfloor \\alpha^n \\rfloor + 1 = S_n$), and use two-step strong induction from $(k, k + 1)$ to $k + 2$ rather than a one-step induction, since $S_{k+2} = 6S_{k+1} - 4S_k$ requires both $2^{k+1} \\mid S_{k+1}$ and $2^k \\mid S_k$ so that $2 \\cdot 2^{k+1}$ and $4 \\cdot 2^k$ both supply $2^{k+2}$.',
     relations: [
       { kind: 'requires', target: '7/thm-7.11' },
     ],
@@ -475,6 +491,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a symmetric system mixes $x, \\lfloor y \\rfloor, \\{z\\}$ cyclically, sum all equations to find $x + y + z$, then subtract each equation individually to decouple into $\\text{integer} + \\text{fractional} = \\text{constant}$.',
+    pitfall:
+      'Do not pair the wrong variable’s integer and fractional parts during reassembly (for example, combining $\\lfloor z \\rfloor = 84$ with $\\{y\\} = 0.45$ instead of $\\{z\\} = 0.35$ from the next equation), and on similar systems with negative right-hand sides remember that $n + f = -12.35$ forces $n = -13$ and $f = 0.65$, not $n = -12$ and $f = -0.35$.',
     relations: [
       { kind: 'requires', target: '7/def-7.1' },
     ],

@@ -51,6 +51,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an equation equates a floor $\\lfloor f(x) \\rfloor$ to a linear expression $g(x)$, immediately set $m = g(x) \\in \\mathbb{Z}$, solve for $x$ in terms of $m$, and trap $m$ with $m \\le f(x) < m + 1$.',
+    pitfall:
+      'In Part (a), remember that $n$ must be a positive integer (for $n = -2, x = 0.5$, $\\lfloor -1 \\rfloor = -1 < 0 = (-2)\\lfloor 0.5 \\rfloor$); in Part (b), forgetting to enforce $2x + 1 \\in \\mathbb{Z}$ or writing the upper floor inequality as non-strict $\\le m + 1$ admits the extraneous candidate $m = 5$ ($x = 2$, where $\\lfloor 6 \\rfloor = 6 \\neq 5$).',
     relations: [
       { kind: 'requires', target: '7/def-7.1' },
       { kind: 'requires', target: '7/thm-7.2' },
@@ -97,9 +99,9 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
       },
     ],
     pitfall:
-      'Do not multiply $4 \\times 6 = 24$ or $4 \\times 10 = 40$ when intersecting divisibility conditions; always take $\\operatorname{lcm}(a, b)$.',
+      'Do not multiply $4 \\times 6 = 24$ or $4 \\times 10 = 40$ when intersecting divisibility conditions (always use $\\operatorname{lcm}(4, 6) = 12$ and $\\operatorname{lcm}(4, 10) = 20$), and do not forget to add back the double-subtracted multiples of $\\operatorname{lcm}(4, 6, 10) = 60$.',
     takeaway:
-      'Divisibility Inclusion–Exclusion reduces instantaneously to $\\lfloor N/d \\rfloor$ sums once every intersection is replaced by $\\operatorname{lcm}$.',
+      'Divisibility Inclusion–Exclusion reduces directly to $\\lfloor N/d \\rfloor$ sums once every intersection is replaced by $\\operatorname{lcm}$.',
     relations: [
       { kind: 'requires', target: '7/lem-7.3' },
       { kind: 'motivates', target: '7/l2.6' },
@@ -148,6 +150,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'To prove $\\lfloor \\sqrt{A} \\rfloor = \\lfloor \\sqrt{B} \\rfloor$ for $A < B$, check that no perfect square $m^2$ lies in $(A, B]$; residue obstructions modulo $4$ often eliminate the only integer candidate.',
+    pitfall:
+      'Stopping at $4n + 1 < (\\sqrt{n} + \\sqrt{n + 1})^2 < 4n + 2$ does not by itself prove equal floors: two real numbers less than $1$ apart still have different floors if an integer $m^2$ falls at the upper endpoint (for example, $4n + 2 < (\\sqrt{n} + \\sqrt{n+1})^2 < 4n + 4$ fails at $n = 3$, where $\\lfloor \\sqrt{14} \\rfloor = 3 \\neq 4 = \\lfloor \\sqrt{16} \\rfloor$). You must rule out $4n + 2 = m^2$ modulo $4$.',
     relations: [
       { kind: 'requires', target: '7/def-7.1' },
     ],
@@ -192,7 +196,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
       },
     ],
     pitfall:
-      'Forgetting to check $d = \\gcd(p, q) > 1$ drops $(d-1)/2 = 1$ on Part (b) and gives $50$ instead of $51$. Compute $\\gcd(p, q)$ before applying the formula.',
+      'Forgetting to check $d = \\gcd(p, q) > 1$ drops $(d - 1)/2 = 1$ on Part (b) and gives $50$ instead of $51$, and reducing $6/21 = 2/7$ does not shrink the summation range $k = 1, \\dots, 20$ down to $k = 1, \\dots, 6$. Compute $\\gcd(p, q)$ first and keep the original upper limit $q - 1$.',
     takeaway:
       'Every rational floor sum $\\sum_{k=1}^{q-1} \\lfloor pk/q \\rfloor$ evaluates in one line to $\\frac{(p-1)(q-1) + (\\gcd(p,q) - 1)}{2}$.',
     relations: [
@@ -240,6 +244,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Dirichlet’s identity $\\sum_{k=1}^n \\tau(k) = 2\\sum_{d=1}^s \\lfloor n/d \\rfloor - s^2$ includes a built-in parity check: the total must have the same parity as $s = \\lfloor \\sqrt{n} \\rfloor$.',
+    pitfall:
+      'Forgetting to subtract the $7 \\times 7$ overlap square gives $256$ (even, immediately flagged as wrong by the parity check $\\lfloor \\sqrt{50} \\rfloor = 7 \\equiv 1 \\pmod{2}$), while summing up to $\\lceil \\sqrt{50} \\rceil = 8$ instead of $\\lfloor \\sqrt{50} \\rfloor = 7$ yields $2(128 + 6) - 64 = 204$ because the $8 \\times 8$ square over-subtracts pairs with $ab > 50$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.3' },
       { kind: 'requires', target: '7/thm-7.9' },
@@ -272,15 +278,15 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
         label: '1. Decompose [k², (k + 1)² − 1] into lower and upper halves',
         math: ['k := \\lfloor \\sqrt{n} \\rfloor \\implies n \\in [k^2,\\; k^2 + 2k] = \\underbrace{\\{k^2 + r : 0 \\le r \\le k\\}}_{\\text{lower half}} \\sqcup \\underbrace{\\{k^2 + k + t : 1 \\le t \\le k\\}}_{\\text{upper half}}'],
         note: 'On the entire block $[k^2, k^2 + 2k]$, the step size $\\lfloor \\sqrt{n} \\rfloor = k$ is constant, cleanly splitting the block at $k^2 + k$.',
-        tag: 'block-split',
-        chips: [{ text: 'Lower $k^2+r$ vs. Upper $k^2+k+t$', tone: 'blue', tag: 'block-split' }],
+        tag: 'split',
+        chips: [{ text: 'Lower $k^2+r$ vs. Upper $k^2+k+t$', tone: 'blue', tag: 'split' }],
       },
       {
         label: '2. Lower half either is a square or enters the upper half in 1 step',
         math: ['r = 0 \\implies n = k^2 \\; (\\text{done}); \\qquad 1 \\le r \\le k \\implies f(k^2 + r) = k^2 + k + r \\; (\\text{upper half with } t = r)'],
         note: 'Thus without loss of generality we may assume our iterate lies in the upper half $n = k^2 + k + t$ with offset $1 \\le t \\le k$.',
-        tag: 'enter-upper',
-        chips: [{ text: '$f(k^2+r) = k^2+k+r$', tone: 'green', tag: 'enter-upper' }],
+        tag: 'enter',
+        chips: [{ text: '$f(k^2+r) = k^2+k+r$', tone: 'green', tag: 'enter' }],
       },
       {
         label: '3. Upper half drops offset t by 1 every two steps (monovariant)',
@@ -290,20 +296,22 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
         ],
         note: 'When $t \\ge 2$, we have $1 \\le t - 1 < k + 1$, so $f(n)$ sits in the lower half of the $(k+1)$-block, and applying $f$ once more lands in the $(k+1)$-upper half with offset $t - 1$.',
         isKeyManipulation: true,
-        tag: 'monovariant-t',
-        chips: [{ text: 'Offset $t \\mapsto t - 1$ every 2 steps', tone: 'red', tag: 'monovariant-t' }],
+        tag: 'mono',
+        chips: [{ text: 'Offset $t \\mapsto t - 1$ every 2 steps', tone: 'red', tag: 'mono' }],
       },
       {
         label: '4. Well-Ordering finishes in exactly 2t − 1 steps',
         math: ['f^{2t - 1}(k^2 + k + t) = (k + t)^2 \\qquad (\\text{e.g. } 15 \\to 18 \\to 22 \\to 26 \\to 31 \\to 36 = 6^2)'],
         note: 'Since the positive integer offset $t$ decreases by $1$ every two iterations, after $t - 1$ two-step cycles it reaches $t = 1$ at block $k + t - 1$, and one final step hits $(k + t)^2$.',
         isKeyManipulation: true,
-        tag: 'hit-sq',
-        chips: [{ text: '$f^{2t-1}(k^2+k+t) = (k+t)^2$', tone: 'gold', tag: 'hit-sq' }],
+        tag: 'hit',
+        chips: [{ text: '$f^{2t-1}(k^2+k+t) = (k+t)^2$', tone: 'gold', tag: 'hit' }],
       },
     ],
     takeaway:
       'To analyze dynamics involving $\\lfloor \\sqrt{n} \\rfloor$, track $(k, \\text{offset})$ relative to consecutive squares $k^2$ and $(k+1)^2$: once the offset decreases strictly as a positive integer, termination is guaranteed.',
+    pitfall:
+      'Tracking only the raw distance $n - k^2$ fails to give a monovariant because $n - k^2$ increases by $k$ whenever $n$ moves from the lower half into the upper half (for example, $18 = 4^2 + 2 \\to 22 = 4^2 + 6$ raises $n - k^2$ from $2$ to $6$). You must split $[k^2, k^2 + 2k]$ at $k^2 + k$ and track the upper-half offset $t$ across two-step cycles.',
     relations: [
       { kind: 'requires', target: '7/def-7.1' },
     ],
@@ -350,6 +358,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever $a^2 - d = 1$, the conjugate $\\beta = a - \\sqrt{d} = 1/(a + \\sqrt{d})$ lies in $(0, 1)$, so $\\lfloor (a + \\sqrt{d})^n \\rfloor = (a + \\sqrt{d})^n + (a - \\sqrt{d})^n - 1$ for every $n \\ge 1$.',
+    pitfall:
+      'Choosing Option (A) $(9 + \\sqrt{80})^{20} + (9 - \\sqrt{80})^{20}$ forgets that adding $\\beta^{20} \\in (0, 1)$ rounds upward to the ceiling $\\lceil \\alpha^{20} \\rceil = S_{20}$ rather than the floor $S_{20} - 1$, while Option (B) $(9 + \\sqrt{80})^{20} - (9 - \\sqrt{80})^{20}$ is not even an integer (it cancels the rational terms and leaves an irrational multiple of $\\sqrt{80}$).',
     relations: [
       { kind: 'requires', target: '7/thm-7.11' },
       { kind: 'motivates', target: '7/l2.3' },
@@ -436,7 +446,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Case $+4$: $x \\in \\{3.5, 4\\}$', tone: 'green', tag: 'case-pos' }],
       },
       {
-        label: '3. Case 2: n + 2f = −4 gives 2 negative solutions - Option (A)',
+        label: '3. Case 2: n + 2f = −4 gives 2 negative solutions: Option (A)',
         math: ['0 \\le -4 - n < 2 \\iff -6 < n \\le -4 \\implies n \\in \\{-5, -4\\} \\implies (n, f) \\in \\{(-5, 0.5),\\; (-4, 0)\\} \\implies x \\in \\{-4.5,\\; -4\\}'],
         note: 'Check the negative floor carefully: $[-4.5] = -5$, so $|2(-4.5) - (-5)| = |-9 + 5| = 4$; $[-4] = -4$, so $|-8 + 4| = 4$. That gives $4$ solutions in total, Option (A).',
         isKeyManipulation: true,
@@ -445,7 +455,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
       },
     ],
     pitfall:
-      'For negative $x$, do not write $[-4.5] = -4$; the floor rounds toward $-\\infty$, so $[-4.5] = -5$ and $f = 0.5 \\ge 0$.',
+      'For negative $x$, do not write $[-4.5] = -4$ or assume the solution set is symmetric under $x \\mapsto -x$: floor rounds leftward toward $-\\infty$, so $[-4.5] = -5$ ($f = 0.5 \\ge 0$) gives a valid root, whereas $x = -3.5$ gives $|2(-3.5) - (-4)| = 3 \\neq 4$.',
     takeaway:
       'Replacing $x$ with $n + f$ ($n \\in \\mathbb{Z}, f \\in [0, 1)$) automatically respects negative floors without sign errors and turns any linear equation in $x$ and $\\lfloor x \\rfloor$ into a 2-line integer count.',
     relations: [
@@ -494,6 +504,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever block $k$ has length $k$, the block index of position $n$ is $k = \\left\\lfloor \\sqrt{2n} + \\frac{1}{2} \\right\\rfloor$, checked directly via $T_{k-1} < n \\le T_k$ (reused in L3.1).',
+    pitfall:
+      'Taking $\\lfloor \\sqrt{2 \\cdot 2020} \\rfloor = \\lfloor \\sqrt{4040} \\rfloor = 63$ (Option B) drops the $+\\frac{1}{2}$ shift in $\\lfloor \\sqrt{2n} + \\frac{1}{2} \\rfloor$ and ignores that $T_{63} = 2016$ already completes block $63$, placing index $2020$ inside block $64$; similarly, confusing $T_{k-1} < n \\le T_k$ with $T_{k-1} \\le n < T_k$ misclassifies every exact triangular index $n = T_k$.',
     relations: [
       { kind: 'requires', target: '7/def-7.1' },
       { kind: 'motivates', target: '7/l3.1' },
@@ -542,6 +554,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Factoring $2024 = 45^2 - 1 = 44 \\cdot 46$ evaluates $\\lfloor 2024/45 \\rfloor = 44$ and cancels $44$ from the denominator without long division.',
+    pitfall:
+      'Multiplying $9 \\times 15 = 135$ instead of taking $\\operatorname{lcm}(9, 15) = 45$ yields distractor (D) $1/135$, while assuming the asymptotic density $1/45$ (Option A) holds on $\\{1, \\dots, 2024\\}$ overlooks that $2024 = 45^2 - 1$ stops one short of the $45$-th multiple $2025$ (which also rules out Option C).',
     relations: [
       { kind: 'requires', target: '7/lem-7.3' },
     ],
@@ -590,6 +604,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For equations mixing $x^2$ and $\\lfloor x \\rfloor$, set $n = \\lfloor x \\rfloor$, determine the sign of $x$, and for $x \\ge 0$ translate $n \\le x < n + 1$ directly into $n^2 \\le x^2 < (n+1)^2$ (squaring reverses inequalities when $x < 0$). Because this step is an equivalence, no extraneous roots are introduced.',
+    pitfall:
+      'Checking only the lower bound $4n^2 \\le 40n - 51$ (or replacing $\\lfloor x \\rfloor$ with $x$) admits the invalid integers $n \\in \\{3, 4, 5\\}$, where $\\sqrt{40n - 51}/2 \\ge n + 1$ overshoots $[n, n + 1)$. Also remember that squaring $n \\le x < n + 1$ preserves the inequality direction only after proving $x \\ge 0$ (here forced by $40n - 51 \\ge 0 \\implies n \\ge 2$).',
     relations: [
       { kind: 'requires', target: '7/def-7.1' },
       { kind: 'motivates', target: '7/l3.4' },
@@ -641,6 +657,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any non-decreasing weighted floor sum $g(x) = \\sum \\lfloor c_i x \\rfloor$, setting $L = \\gcd(c_i)$ gives $g(x + 1/L) = g(x) + \\sum (c_i/L)$, reducing range counting to tracking jumps on $[0, 1/L)$.',
+    pitfall:
+      'Counting jump fractions without merging coincidences misses simultaneous jumps: at $x = 1/4 = 2/8$, both $\\lfloor 4x \\rfloor$ and $\\lfloor 8x \\rfloor$ jump together ($+2$, skipping $3 \\bmod 10$), and at $x = 1/2$ all four terms jump together ($+4$, skipping $7, 8, 9 \\bmod 10$). Also check the endpoint swap between $k = 0$ (excluded) and $k = 1000$ (included).',
     relations: [
       { kind: 'requires', target: '7/def-7.1' },
       { kind: 'requires', target: '7/thm-7.2' },
@@ -694,6 +712,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When a sequence increases by $+2$ inside blocks and $+1$ across boundaries, express it as $a_n = 2n - k$ and use the triangular-block inverse $k = \\lfloor \\sqrt{2n} + \\frac{1}{2} \\rfloor$.',
+    pitfall:
+      'Counting $k$ boundary steps before index $n$ instead of $k - 1$ shifts the formula to $2n - k - 1$ (failing already at $a_1 = 1$), and inverting $T_{k-1} < n \\le T_k$ requires justifying why the strict/non-strict endpoints tighten to $(k - \\frac{1}{2})^2 < 2n < (k + \\frac{1}{2})^2$ (valid because $2n \\in \\mathbb{Z}$ whereas $(k \\pm \\frac{1}{2})^2 \\in \\mathbb{Z} + \\frac{1}{4}$).',
   },
   {
     id: 'l3.2',
@@ -740,6 +760,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For any floor recursion $x_{n+1} = \\lfloor \\lambda x_n \\rfloor$ where $\\lambda = M + \\frac{1}{\\lambda}$, dividing $x_n < \\lambda x_{n-1} < x_n + 1$ by $\\lambda$ converts the floor recursion into the exact linear recurrence $x_{n+1} = Mx_n + x_{n-1} - 1$.',
+    pitfall:
+      'Failing to justify $\\lambda \\notin \\mathbb{Q}$ and $x_{n-1} \\ge 1$ leaves the lower bound $x_n \\le \\lambda x_{n-1}$ non-strict, which would allow $x_n / \\lambda = x_{n-1}$ and floor $x_{n-1}$ instead of $x_{n-1} - 1$; also reduce $-998 \\pmod{1998}$ to the canonical nonnegative remainder $1000$, and note the congruence steps by $2$ (not $1$) in the index.',
     relations: [
       { kind: 'requires', target: '7/def-7.1' },
     ],
@@ -789,6 +811,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For weighted sums of a superadditive sequence ($y_i + y_j \\le y_{i+j}$), form partial sums $T_k$, deduce $2T_{k-1} \\le (k-1)y_k$ to establish monotonicity of $T_k/[k(k+1)]$, and finish by Abel summation.',
+    pitfall:
+      'Trying to prove the bound term-by-term via $\\lfloor kx \\rfloor / k \\le \\lfloor nx \\rfloor / n$ fails: at $x = 1/2$ and $n = 3$, $\\lfloor 2x \\rfloor / 2 = 1/2 > 1/3 = \\lfloor 3x \\rfloor / 3$, even though the full sum $0 + \\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6} \\le 1 = \\lfloor 3/2 \\rfloor$ holds. Also handle $n = 1$ separately before dividing by $(k - 1)k(k + 1)$ for $k \\ge 2$.',
     relations: [
       { kind: 'requires', target: '7/thm-7.2' },
     ],
@@ -841,7 +865,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
       },
     ],
     pitfall:
-      'Do not skip $x < 0$: because four factors of $x$ yield a positive product, a complete proof must rule out negative $x$ explicitly.',
+      'Do not skip $x < 0$ (four factors of $x$ yield a positive product, so negative $x$ must be ruled out explicitly), and always verify the outer floor conditions back on candidate pairs $(k, m)$: here $k = 11, m = 31$ satisfies $m^2 \\le 88k < m(m + 1)$ yet gives $x = 88/31 < 3$, violating $\\lfloor x \\rfloor = 3$.',
     takeaway:
       'In nested floor equations $x\\lfloor x\\lfloor \\cdots \\rfloor \\rfloor = C$, bound $\\lfloor x \\rfloor$ first (checking both signs), then peel off one integer layer at a time via $x = C/m$ until only a few integer cases remain.',
     relations: [
@@ -893,6 +917,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'The discrete difference $\\lfloor n/k \\rfloor - \\lfloor (n-1)/k \\rfloor = \\mathbf{1}_{k \\mid n}$ links floor sums directly to multiplicative divisor functions ($\\tau$ in WE 7.16, $\\sigma$ here), turning remainder sums into $\\sigma(n) = 2n - 1$.',
+    pitfall:
+      'Summing $k\\mathbf{1}_{k \\mid n}$ over $1 \\le k \\le n - 1$ gives the sum of proper divisors $\\sigma(n) - n$, not $\\sigma(n)$: omitting $-n$ produces the false condition $\\sigma(n) = n - 1$ (no solutions for $n \\ge 2$). Also do not claim $n = 2^m$ are the only solutions to $\\sigma(n) = 2n - 1$; whether odd almost-perfect numbers exist is an open problem, and the problem only asks for infinitely many $n$.',
     relations: [
       { kind: 'requires', target: '6/def-6.1' },
     ],

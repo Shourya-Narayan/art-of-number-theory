@@ -57,6 +57,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For structural questions about $\\operatorname{lcm}$, decompose $n$ into maximal coprime prime-power factors $n = \\prod p_i^{e_i}$; prime powers are the only integers that cannot be written as the $\\operatorname{lcm}$ of two strictly smaller divisors.',
+    pitfall:
+      'Do not mistake "magic number" for "prime number" and exclude prime powers like $128 = 2^7$: every divisor of $2^7$ is a power of $2$, so any two proper divisors have $\\operatorname{lcm}$ at most $2^6 = 64 < 128$. Conversely, check $127$ directly (no prime $\\le \\sqrt{127} < 12$ divides $127$, so it is prime) and note $121 \\cdot 13 = 11^2 \\cdot 13$ splits into coprime factors $121$ and $13$.',
     relations: [{ kind: 'requires', target: '1/thm-1.11' }],
   },
   {
@@ -120,7 +122,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'After reducing $\\gcd(an + b, P(n))$ to $\\gcd(an + b, C)$, check whether $an + b$ is automatically coprime to any prime factor of $a$; here $2n + 9$ is odd, which reduces the candidate ceiling from $70$ to $35$.',
     pitfall:
-      'Stopping at $\\gcd(2n + 9, 70) \\le 70$ without checking parity gives the wrong answer $70$, since $2n + 9$ is never even.',
+      'Stopping at $\\gcd(2n + 9, 70) \\le 70$ without checking parity gives the wrong answer $70$, since $2n + 9$ is never even; moreover, even after lowering the ceiling to $35$, a complete Part B proof must exhibit a positive integer such as $n = 13$ attaining $35$.',
     relations: [
       { kind: 'requires', target: '1/lem-1.9' },
       { kind: 'requires', target: '1/lem-1.19' },
@@ -149,7 +151,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           'I = S \\cup (-S) \\text{ is closed under subtraction } \\implies I = d\\mathbb{Z} \\quad (\\text{Thm 1.15})',
           '1 \\notin S \\implies d = 0 \\;\\text{ or }\\; d \\ge 2 \\implies S = \\{0\\} \\;\\text{ or }\\; S = d\\mathbb{Z}_{\\ge 0}\\; (d \\ge 2)',
         ],
-        note: 'Checking all sign combinations shows $I = S \\cup (-S)$ is closed under subtraction: same-sign pairs give $\\pm|x - y| \\in I$ by (3), while opposite-sign pairs reduce to $\\pm(a + b) \\in I$ by (2). By Theorem 1.15, $I = d\\mathbb{Z}$ for some $d \\ge 0$, and $1 \\notin S$ excludes $d = 1$, leaving $S = \\{0\\}$ or $S = d\\mathbb{Z}_{\\ge 0}$ with $d \\ge 2$.',
+        note: 'Checking all four sign combinations shows $I = S \\cup (-S)$ is nonempty ($0 \\in S$) and closed under subtraction: same-sign pairs give $\\pm|x - y| \\in I$ by (3), while opposite-sign pairs give $\\pm(a + b) \\in I$ by (2). By Theorem 1.15, $I = d\\mathbb{Z}$ for some $d \\ge 0$; since $S \\subseteq \\mathbb{Z}_{\\ge 0}$, we have $S = I \\cap \\mathbb{Z}_{\\ge 0} = d\\mathbb{Z}_{\\ge 0}$, and $1 \\notin S$ excludes $d = 1$, leaving $S = \\{0\\}$ or $S = d\\mathbb{Z}_{\\ge 0}$ with $d \\ge 2$.',
         isKeyManipulation: true,
         tag: 'cmi16-ideal',
         chips: [{ text: '$S = \\{0\\}$ or $d\\mathbb{Z}_{\\ge 0}\\,(d\\ge 2)$', tone: 'gold', tag: 'cmi16-ideal' }],
@@ -178,6 +180,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever an axiom system admits the trivial subgroup $S = \\{0\\}$, test that edge case against every claim asserting the existence of a positive element.',
+    pitfall:
+      'Forgetting the trivial set $S = \\{0\\}$ leads straight into marking (iii) true: for every nontrivial ideal $S = d\\mathbb{Z}_{\\ge 0}$ ($d \\ge 2$), the multiple $2d$ is a positive even integer in $S$, so $S = \\{0\\}$ is the unique counterexample to (iii). Also verify that $I \\cap \\mathbb{Z}_{\\ge 0} = S$ (which holds because $S \\subseteq \\mathbb{Z}_{\\ge 0}$, so $(-S) \\cap \\mathbb{Z}_{\\ge 0} = \\{0\\} \\subseteq S$).',
     relations: [
       { kind: 'requires', target: '1/thm-1.7' },
       { kind: 'requires', target: '1/thm-1.15' },
@@ -206,16 +210,16 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       {
         label: 'Part (a) [2 marks]: First reflection from (0.5, 0.5)',
         math: [
-          't_{\\text{vert}} = \\frac{1 - 0.5}{p} = \\frac{1}{2p}, \\qquad t_{\\text{horiz}} = \\frac{1 - 0.5}{q} = \\frac{1}{2q}',
+          't_{\\text{vert}} = \\frac{1 - 0.5}{p} = \\frac{1}{2p} \\;(p > 0), \\qquad t_{\\text{horiz}} = \\frac{1 - 0.5}{q} = \\frac{1}{2q} \\;(q > 0)',
           'p > q \\ge 0 \\implies t_{\\text{vert}} < t_{\\text{horiz}} \\implies \\text{hits } x = 1 \\text{ first} \\implies \\overrightarrow{(-p, q)}',
           'q > p \\ge 0 \\implies t_{\\text{horiz}} < t_{\\text{vert}} \\implies \\text{hits } y = 1 \\text{ first} \\implies \\overrightarrow{(p, -q)}',
         ],
-        note: 'Starting from $(0.5, 0.5)$ with $p, q \\ge 0$, the striker moves right and up toward the walls $x = 1$ and $y = 1$. Comparing the arrival times $1/(2p)$ and $1/(2q)$ tells us which wall is struck first: a vertical wall reverses only the $x$-velocity, and a horizontal wall reverses only the $y$-velocity. (If $q = 0$, it hits $x = 1$; if $p = 0$, it hits $y = 1$.)',
+        note: 'Starting from $(0.5, 0.5)$ with $p, q \\ge 0$, the striker moves right and up toward the walls $x = 1$ and $y = 1$. Comparing the arrival times $1/(2p)$ and $1/(2q)$ tells us which wall is struck first: a vertical wall reverses only the $x$-velocity, and a horizontal wall reverses only the $y$-velocity. (If $q = 0$, it never meets $y = 1$ and hits $x = 1$; if $p = 0$, it hits $y = 1$.)',
         isKeyManipulation: true,
-        tag: 'part-a',
+        tag: 'first',
         chips: [
-          { text: '$p > q \\Rightarrow \\overrightarrow{(-p, q)}$', tone: 'blue', tag: 'part-a' },
-          { text: '$q > p \\Rightarrow \\overrightarrow{(p, -q)}$', tone: 'gold', tag: 'part-a' },
+          { text: '$p > q \\Rightarrow \\overrightarrow{(-p, q)}$', tone: 'blue', tag: 'first' },
+          { text: '$q > p \\Rightarrow \\overrightarrow{(p, -q)}$', tone: 'gold', tag: 'folded' },
         ],
       },
       {
@@ -227,8 +231,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         ],
         note: 'To restore the initial velocity $\\overrightarrow{(p, q)}$, each nonzero component must change sign an even number of times (and if a component is $0$, the striker never meets the perpendicular walls, giving $0$ bounces in that direction, which is also even). Hence the total bounce count $V + H$ is always even, so bounce number $5$ cannot occur.',
         isKeyManipulation: true,
-        tag: 'part-b',
-        chips: [{ text: '$V + H = 2a + 2b$ (always even)', tone: 'violet', tag: 'part-b' }],
+        tag: 'parity',
+        chips: [{ text: '$V + H = 2a + 2b$ (always even)', tone: 'violet', tag: 'parity' }],
       },
       {
         label: 'Part (c) [2 marks]: Return time for [(x, y); (p, 0)]',
@@ -239,8 +243,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         ],
         note: 'With $q = 0$, the striker travels purely horizontally along height $y$ at speed $p$. It passes through $(x, y)$ once earlier while moving left with velocity $\\overrightarrow{(-p, 0)}$, which is not the initial state; both position and velocity $\\overrightarrow{(p, 0)}$ are first restored after distance $2$, in time $2/p$.',
         isKeyManipulation: true,
-        tag: 'part-c',
-        chips: [{ text: 'Return time $T = 2/p$ ($2$ bounces)', tone: 'blue', tag: 'part-c' }],
+        tag: 'time',
+        chips: [{ text: 'Return time $T = 2/p$ ($2$ bounces)', tone: 'blue', tag: 'time' }],
       },
       {
         label: 'Part (d) [8 marks]: Bounce number 2(p + q) for coprime velocities',
@@ -250,12 +254,12 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           '\\frac{2k}{p} = \\frac{2m}{q} \\iff kq = mp \\;\\xrightarrow{\\;\\gcd(p,q)=1\\;}\\; k_{\\min} = p,\\; m_{\\min} = q,\\; t_{\\min} = 2',
           '\\text{Bounce number} = 2k_{\\min} + 2m_{\\min} = 2p + 2q = 2(p + q)',
         ],
-        note: 'Because vertical bounces preserve $(y, v_y)$ and horizontal bounces preserve $(x, v_x)$, the two coordinates act as independent one-dimensional motions from Part (c). Simultaneous return requires $2k/p = 2m/q$, or $kq = mp$. Since $\\gcd(p, q) = 1$, Euclid’s Lemma gives $p \\mid k$ and $q \\mid m$, so the first joint return occurs at $k = p$, $m = q$ (time $t = 2$). Avoiding corners means vertical and horizontal hits never coincide, giving $2p + 2q = 2(p + q)$ bounces.',
+        note: 'Because vertical bounces preserve $(y, v_y)$ and horizontal bounces preserve $(x, v_x)$, the two coordinates act as independent one-dimensional motions from Part (c). Simultaneous return requires $2k/p = 2m/q$, or $kq = mp$. Since $\\gcd(p, q) = 1$, Euclid’s Lemma (Thm 1.8d) gives $p \\mid k$ and $q \\mid m$, so the first joint return occurs at $k = p$, $m = q$ (time $t = 2$). Avoiding corners means vertical and horizontal hits never coincide, giving $2p + 2q = 2(p + q)$ bounces.',
         isKeyManipulation: true,
-        tag: 'part-d',
+        tag: 'total',
         chips: [
-          { text: '$k = p, m = q$ at $t = 2$', tone: 'gold', tag: 'part-d' },
-          { text: 'Bounce number $= 2(p + q)$', tone: 'green', tag: 'part-d' },
+          { text: '$k = p, m = q$ at $t = 2$', tone: 'gold', tag: 'target' },
+          { text: 'Bounce number $= 2(p + q)$', tone: 'green', tag: 'total' },
         ],
       },
     ],
@@ -271,7 +275,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
               '\\text{Tile } (a, b) \\text{ has original orientation} \\iff a \\equiv 0 \\pmod 2 \\text{ and } b \\equiv 0 \\pmod 2',
             ],
             note: 'Reflecting the board across a vertical line $X = n$ reverses horizontal orientation; reflecting across $Y = m$ reverses vertical orientation. Thus $(X(t), Y(t))$ corresponds to the exact initial state $[(x, y); \\overrightarrow{(p, q)}]$ if and only if $(X(t) - x, Y(t) - y) = (2k, 2m)$ for positive integers $k, m$.',
-            tag: 'alt-unfold',
+            tag: 'target',
           },
           {
             label: '2. Minimal even-tile hit and crossing count',
@@ -281,8 +285,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
             ],
             note: 'From $(x, y)$ to $(x + 2p, y + 2q)$ with $0 < x, y < 1$, the straight segment crosses exactly the $2p$ vertical lines $X = 1, 2, \\dots, 2p$ and the $2q$ horizontal lines $Y = 1, 2, \\dots, 2q$. Since it never hits a corner, no crossing is a lattice point $(i, j)$, so all $2p + 2q$ crossings are distinct edge bounces.',
             isKeyManipulation: true,
-            tag: 'alt-count',
-            chips: [{ text: 'Straight ray $(x,y) \\to (x+2p, y+2q)$', tone: 'green', tag: 'alt-count' }],
+            tag: 'total',
+            chips: [{ text: 'Straight ray $(x,y) \\to (x+2p, y+2q)$', tone: 'green', tag: 'total' }],
           },
         ],
       },
@@ -348,7 +352,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'In GCD problems restricted to primes, check $p = 2$ separately from odd primes $p \\ge 3$; the fixed parity of odd primes often eliminates $1$ as a possible value.',
     pitfall:
-      'Choosing Option (A) $\\{1, 2, 5, 10\\}$ ignores the primality of $p$: for example $n = 4$ gives $\\gcd(17, 10) = 1$, but $4$ is composite.',
+      'Choosing Option (A) $\\{1, 2, 5, 10\\}$ ignores primality (composite $n = 4$ gives $\\gcd(17, 10) = 1$, whereas every odd prime forces $2 \\mid (p^2 + 1)$); conversely, forgetting the even prime $p = 2$ drops $5$ from the answer, since every odd prime gives an even $\\gcd \\in \\{2, 10\\}$ and $p = 2$ is the unique prime producing $5$.',
     relations: [
       { kind: 'requires', target: '1/lem-1.9' },
       { kind: 'requires', target: '1/lem-1.19' },
@@ -402,6 +406,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'A positive integer $N$ leaves the same remainder on $a, b, c$ if and only if $N$ divides $\\gcd(b - a,\\, c - b)$.',
+    pitfall:
+      'Do not swap $N$ and $r$ when evaluating the final expression $3N + 4r$: substituting $N = 5, r = 11$ yields $3(5) + 4(11) = 59$, which is the distractor Option (D). Also note that checking the third difference $159 - 71 = 88$ is automatic since $88 = 33 + 55$, and remember $N > 1$ is what rules out $N = 1$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.3' },
       { kind: 'requires', target: '1/thm-1.5' },
@@ -454,7 +460,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'Check which quantity the question requests before selecting an answer: here $12$ is the maximum number of groups, whereas the question asks for the minimum size of each group ($252/12 = 21$, Option (D)).',
     pitfall:
-      'Option (A) $12$ is the classic distractor for students who compute $\\gcd(60, 84, 108) = 12$ and stop one step too early.',
+      'Option (A) $12$ is the classic distractor for students who compute $\\gcd(60, 84, 108) = 12$ and stop one step too early instead of dividing the total $252$ by $12$ to get the minimum group size $21$.',
     relations: [
       { kind: 'requires', target: '1/def-1.6' },
       { kind: 'requires', target: '1/l1.4' },
@@ -495,7 +501,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           'g(1)g(-1) = g(0) = 1 \\text{ in } \\mathbb{Z} \\implies g(1) = g(-1) = c \\in \\{\\pm 1\\}',
           'g(x) = g(1)^x = c^x \\in \\{\\pm 1\\} \\quad (\\forall x \\in \\mathbb{Z}) \\implies f(x) = \\frac{1 - c^x}{2} \\in \\{0, 1\\}',
         ],
-        note: 'Because $f(0) \\in \\mathbb{Z}$, $g(0) = 1 - 2f(0)$ is odd, ruling out $g(0) = 0$ ($f \\equiv 1/2$) and forcing $g(0) = 1$, so $f(0) = 0$. Since $g(\\mathbb{Z}) \\subseteq \\mathbb{Z}$, $g(1)g(-1) = 1$ forces $c := g(1) \\in \\{\\pm 1\\}$; inducting on $|x|$ yields $g(x) = c^x \\in \\{\\pm 1\\}$ and $f(\\mathbb{Z}) \\subseteq \\{0, 1\\}$.',
+        note: 'Because $f(0) \\in \\mathbb{Z}$, $g(0) = 1 - 2f(0)$ is odd, ruling out $g(0) = 0$ ($f \\equiv 1/2$) and forcing $g(0) = 1$, so $f(0) = 0$. Since $g(\\mathbb{Z}) \\subseteq \\mathbb{Z}$, $g(1)g(-1) = 1$ forces $c := g(1) = g(-1) \\in \\{\\pm 1\\}$; inducting on $|x|$ (using $c^{-1} = c$) yields $g(x) = c^x \\in \\{\\pm 1\\}$ and $f(\\mathbb{Z}) \\subseteq \\{0, 1\\}$.',
         isKeyManipulation: true,
         tag: 'ugb21-int',
         chips: [{ text: '$g(1)g(-1) = 1 \\Rightarrow c \\in \\{\\pm 1\\}$', tone: 'blue', tag: 'ugb21-int' }],
@@ -532,6 +538,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'For a functional equation of the form $f(x + y) = f(x) + f(y) - kf(x)f(y)$, substituting $g(x) = 1 - kf(x)$ converts it into Cauchy’s exponential equation $g(x + y) = g(x)g(y)$.',
+    pitfall:
+      'Use the integer codomain $f: \\mathbb{Z} \\to \\mathbb{Z}$ carefully at two places: $g(0) = g(0)^2$ also allows $g \\equiv 0$ (which gives the non-integer $f \\equiv 1/2$), and over $\\mathbb{Q}$ the identity $g(1)g(-1) = 1$ allows any nonzero $c \\in \\mathbb{Q}$ (giving $f(x) = (1 - c^x)/2$), whereas integrality restricts $c$ to $\\{\\pm 1\\}$. Always substitute both candidate functions back into the equation to confirm sufficiency.',
     relations: [{ kind: 'requires', target: '1/thm-1.15' }],
   },
   {
@@ -560,8 +568,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           '\\text{Cone constraint } a, b \\ge 0 \\iff \\frac{1}{2} X \\le Y \\le 2X',
         ],
         note: 'Each step adds $(1, 2)$ or $(2, 1)$, so every reachable point $(X, Y)$ lies in the wedge bounded by the rays $Y = \\frac{1}{2}X$ and $Y = 2X$, and its coordinate sum $X + Y$ increases by $3$ at every step.',
-        tag: 'isi19-cone',
-        chips: [{ text: '$\\frac{1}{2} X \\le Y \\le 2X$', tone: 'blue', tag: 'isi19-cone' }],
+        tag: 'cone',
+        chips: [{ text: '$\\frac{1}{2} X \\le Y \\le 2X$', tone: 'blue', tag: 'cone' }],
       },
       {
         label: '2. Inverting the 2×2 step system',
@@ -571,22 +579,22 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         ],
         note: 'Solving $a + 2b = X$ and $2a + b = Y$ gives $a = (2Y - X)/3$ and $b = (2X - Y)/3$. Thus $a, b \\in \\mathbb{Z}_{\\ge 0}$ holds if and only if $3 \\mid (X + Y)$ (which is equivalent to $3 \\mid (2Y - X)$ and $3 \\mid (2X - Y)$), $2Y \\ge X$, and $2X \\ge Y$.',
         isKeyManipulation: true,
-        tag: 'isi19-inv',
-        chips: [{ text: '$a = \\frac{2Y-X}{3},\\; b = \\frac{2X-Y}{3}$', tone: 'gold', tag: 'isi19-inv' }],
+        tag: 'mat',
+        chips: [{ text: '$a = \\frac{2Y-X}{3},\\; b = \\frac{2X-Y}{3}$', tone: 'gold', tag: 'mat' }],
       },
       {
         label: '3. Testing P = (30, 63)',
         math: ['b = \\frac{2(30) - 63}{3} = \\frac{-3}{3} = -1 < 0 \\implies P \\text{ lies outside the cone}'],
         note: 'Although $30 + 63 = 93$ is divisible by $3$, the unique linear combination reaching $P$ requires $b = -1 < 0$ (equivalently, the slope $63/30$ exceeds $2$), so $P$ lies outside the nonnegative cone.',
-        tag: 'isi19-p',
-        chips: [{ text: '$P$: $b = -1 < 0$ (unreachable)', tone: 'red', tag: 'isi19-p' }],
+        tag: 'pTest',
+        chips: [{ text: '$P$: $b = -1 < 0$ (unreachable)', tone: 'red', tag: 'pTest' }],
       },
       {
         label: '4. Testing Q = (100, 100)',
         math: ['a = b = \\frac{200 - 100}{3} = \\frac{100}{3} \\notin \\mathbb{Z} \\implies Q \\text{ fails } 3 \\mid (X + Y)'],
         note: 'Point $Q$ lies on the center ray $Y = X$ well inside the cone, but $X + Y = 200$ is not divisible by $3$, so $a$ and $b$ are not integers. Hence neither $P$ nor $Q$ is reachable, giving Option (D).',
-        tag: 'isi19-ans',
-        chips: [{ text: 'Option (D): Neither $P$ nor $Q$', tone: 'green', tag: 'isi19-ans' }],
+        tag: 'ans',
+        chips: [{ text: 'Option (D): Neither $P$ nor $Q$', tone: 'green', tag: 'ans' }],
       },
     ],
     altSolutions: [
@@ -608,6 +616,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Nonnegative lattice reachability with two independent step vectors splits into two separate conditions: a modular divisibility condition from the determinant and cone inequalities expressing $a, b \\ge 0$.',
+    pitfall:
+      'Checking only the modular invariant $3 \\mid (X + Y)$ falsely accepts $P = (30, 63)$ (where $a = 32, b = -1$ is an integer pair outside the cone), whereas checking only the slope bounds $\\frac{1}{2} X \\le Y \\le 2X$ falsely accepts $Q = (100, 100)$ (where $a = b = 100/3 \\notin \\mathbb{Z}$). Both integrality and nonnegativity ($a, b \\in \\mathbb{Z}_{\\ge 0}$) must hold together.',
     relations: [{ kind: 'requires', target: '1/thm-1.12' }],
   },
   {
@@ -678,6 +688,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Fixed-count sums from a three-element set $\\{u, v, w\\}$ reduce to a two-coin Frobenius problem by measuring downward from the maximum sum (or upward from the minimum), provided the sample count is large enough that the budget bound does not interfere with minimal representations.',
+    pitfall:
+      'Watch two common traps: first, counting the closed interval $[0, 100]$ (or $[-20, 80]$) as $100$ integers instead of $101$ gives $94$ instead of $95$; second, subtracting the full Frobenius gap count $\\frac{(a-1)(b-1)}{2}$ requires both that $g(a, b)$ lies inside the span (failing for $2$ choices from $\\{-1, 0, 4\\}$, where $g(4, 5) = 11 > 10$) and that the budget $a + b \\le N$ never blocks a representable deficit (which fails for $3$ choices from $\\{-2, 0, 3\\}$, where deficit $12 = 4 \\cdot 3$ needs $a + b = 4 > 3$).',
     relations: [
       { kind: 'requires', target: '1/thm-1.12' },
       { kind: 'requires', target: '1/thm-1.13' },
@@ -704,7 +716,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           'x = hX,\\; y = hY,\\; z = hZ \\quad (\\gcd(X, Y, Z) = 1)',
           '\\frac{1}{X} - \\frac{1}{Y} = \\frac{1}{Z} \\iff Z(Y - X) = XY',
         ],
-        note: 'Writing $(x, y, z) = (hX, hY, hZ)$ with $\\gcd(X, Y, Z) = 1$ gives $h(y - x) = h^2(Y - X)$ and $hxyz = h^4 XYZ$, so it suffices to show that $Y - X$ and $XYZ$ are both perfect squares.',
+        note: 'Writing $(x, y, z) = (hX, hY, hZ)$ with $\\gcd(X, Y, Z) = 1$ gives $h(y - x) = h^2(Y - X)$ and $hxyz = h^4 XYZ$ (note $Y > X > 0$ since $1/x - 1/y = 1/z > 0$). Thus it suffices to show that $Y - X$ and $XYZ$ are both perfect squares.',
         tag: 'uk98-norm',
         chips: [{ text: '$Z(Y - X) = XY$', tone: 'blue', tag: 'uk98-norm' }],
       },
@@ -726,7 +738,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           'Z(v - u) = d\\, uv \\implies Z = uv \\;\\text{ and }\\; d = v - u',
           'h(y - x) = h^2 d(v - u) = (hd)^2, \\qquad hxyz = h^4 (du)(dv)(uv) = (h^2 d u v)^2 = (h z d)^2',
         ],
-        note: 'In $Z(v - u) = d\\,uv$, we have $\\gcd(Z, d) = 1$ and $\\gcd(v - u, uv) = 1$. By Euclid’s Lemma, $Z \\mid uv$ and $uv \\mid Z$, so $Z = uv$ (whence $z = hZ = huv$) and $d = v - u$; substituting gives $h(y - x) = (hd)^2$ and $hxyz = (h^2 duv)^2 = (hdz)^2$.',
+        note: 'In $Z(v - u) = d\\,uv$, we have $\\gcd(Z, d) = 1$ and $\\gcd(v - u, uv) = 1$ with all factors positive. By Euclid’s Lemma (Thm 1.8d), $Z \\mid uv$ and $uv \\mid Z$, so $Z = uv$ (whence $z = hZ = huv$) and $d = v - u$; substituting gives $h(y - x) = (hd)^2$ and $hxyz = (h^2 duv)^2 = (hdz)^2$.',
         isKeyManipulation: true,
         tag: 'uk98-sq',
         chips: [{ text: '$h(y-x)=(hd)^2,\\; hxyz=(hzd)^2$', tone: 'green', tag: 'uk98-sq' }],
@@ -744,7 +756,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
               '\\text{Divide by } h^2: \\quad (Y - X)(Z - X) = X^2, \\qquad g = \\gcd(Y - X,\\; Z - X) \\implies g^2 \\mid X^2 \\implies g \\mid X, Y, Z \\implies g = 1',
               '\\implies Y - X = d^2,\\; Z - X = e^2,\\; X = de \\implies h(y - x) = (hd)^2,\\; hxyz = \\big(h^2 de(d+e)\\big)^2',
             ],
-            note: 'Let $g = \\gcd(Y - X, Z - X)$. Then $g^2 \\mid (Y - X)(Z - X) = X^2$ implies $g \\mid X$, hence $g \\mid Y$ and $g \\mid Z$, forcing $g \\mid \\gcd(X, Y, Z) = 1$. Since $Y - X$ and $Z - X$ are coprime positive integers whose product is $X^2$, both are perfect squares, giving $h(y - x) = (hd)^2$ and $hxyz = (h^2 de(d + e))^2$.',
+            note: 'Note $Y > X$ and $Z > X$ since $1/x = 1/y + 1/z > 1/y, 1/z$. Let $g = \\gcd(Y - X, Z - X)$. Then $g^2 \\mid (Y - X)(Z - X) = X^2$ implies $g \\mid X$, hence $g \\mid Y$ and $g \\mid Z$, forcing $g \\mid \\gcd(X, Y, Z) = 1$. Since $Y - X$ and $Z - X$ are coprime positive integers whose product is $X^2$, both are perfect squares, giving $h(y - x) = (hd)^2$ and $hxyz = (h^2 de(d + e))^2$.',
             isKeyManipulation: true,
           },
         ],
@@ -752,6 +764,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When positive integers satisfy $AB = CD$ with $\\gcd(A, C) = 1$ and $\\gcd(B, D) = 1$, Euclid’s Lemma forces $A = D$ and $B = C$ directly, without passing to prime factorizations.',
+    pitfall:
+      'Dividing out $h = \\gcd(x, y, z)$ makes $(X, Y, Z)$ mutually coprime, not pairwise coprime: on the smallest nontrivial solution $(x, y, z) = (6, 10, 15)$ (where $\\frac{1}{6} - \\frac{1}{10} = \\frac{1}{15}$ and $h = 1$), we still have $\\gcd(X, Y) = 2$, $\\gcd(Y, Z) = 5$, and $\\gcd(X, Z) = 3$. Assuming $\\gcd(X, Y) = 1$ immediately fails; you must factor out $d = \\gcd(X, Y)$ separately.',
     relations: [
       { kind: 'requires', target: '1/thm-1.8' },
       { kind: 'requires', target: '1/lem-1.16' },
@@ -802,6 +816,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When two expressions share a common dominant term, subtract an explicit multiple to eliminate it; the surviving remainder often reduces to $1$ or a divisor of a simpler term.',
+    pitfall:
+      'In part (a), subtracting $n! + 1$ directly from $(n + 1)! + 1$ leaves $n \\cdot n!$ without canceling the factorial, whereas scaling $n! + 1$ by $n + 1$ eliminates $(n + 1)!$ in one step and leaves $-n$. In part (b), verify that the denominator $30n + 2$ never vanishes for $n \\in \\mathbb{Z}$ (since $30 \\nmid 2$).',
     relations: [
       { kind: 'requires', target: '1/thm-1.8' },
       { kind: 'requires', target: '1/lem-1.9' },
@@ -857,6 +873,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In inequalities involving sums of $\\operatorname{lcm}$s of shifted pairs, rewrite each term as $ab/d_i$, verify that the $d_i$ are pairwise coprime divisors of $m - n$, and use $\\prod d_i \\le m - n$ together with AM–GM.',
+    pitfall:
+      'Two hypotheses are essential before writing $d_1 d_2 \\le m - n$: first, $d_1 \\mid (m - n)$ and $d_2 \\mid (m - n)$ alone do not imply $d_1 d_2 \\mid (m - n)$ without proving $\\gcd(d_1, d_2) = 1$ (using $\\gcd(m, m + 1) = 1$); second, the size bound $d_1 d_2 \\le m - n$ requires $m - n > 0$ from $m > n$. Note also that dropping $(m + 1)(n + 1)$ to $mn$ is what makes the final inequality strict ($>$ rather than $\\ge$).',
     relations: [
       { kind: 'requires', target: '1/thm-1.5' },
       { kind: 'requires', target: '1/thm-1.8' },
@@ -975,6 +993,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Shifting a set by a large common multiple $L$ and adjoining $0$ is a standard inductive construction whenever the required condition depends on pairwise differences $a - b$ and holds automatically when one variable is $0$.',
+    pitfall:
+      'Do not stop the induction at $T_n$ before removing $0$: discarding $0$ leaves $n - 1$ elements, so you must construct $T_{n+1}$ first. Also note why shifting by $L > 0$ (rather than scaling by $c$) is needed: scaling keeps $0$ fixed at $0$ and cannot create a free slot to adjoin a new element, whereas shifting moves every $x_i \\ge 0$ to $x_i + L > 0$ (strictly positive since distinct elements give $L > 0$).',
     relations: [
       { kind: 'requires', target: '1/thm-1.2' },
       { kind: 'requires', target: '1/thm-1.5' },
@@ -1005,8 +1025,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           'k = \\max\\{v_2(j) : m \\le j \\le m + n\\} \\ge 1',
         ],
         note: 'Any interval $[m, m + n]$ of length $\\ge 2$ contains at least one even integer, so the maximum $2$-adic valuation $k = \\max v_2(j)$ across the denominators is at least $1$.',
-        tag: 'harm-int',
-        chips: [{ text: '$k = \\max v_2(j) \\ge 1$', tone: 'blue', tag: 'harm-int' }],
+        tag: 'int',
+        chips: [{ text: '$k = \\max v_2(j) \\ge 1$', tone: 'blue', tag: 'int' }],
       },
       {
         label: '2. Uniqueness of the maximal power of 2',
@@ -1016,8 +1036,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         ],
         note: 'If two elements $j_1 = 2^k a < j_2 = 2^k b$ in $[m, m + n]$ both achieve the maximum $2$-adic valuation $k$, then $a$ and $b$ are odd, so $b \\ge a + 2$. Hence $a + 1$ is even, and $2^k(a + 1)$ lies strictly between $j_1$ and $j_2$ while being divisible by $2^{k+1}$, contradicting the maximality of $k$.',
         isKeyManipulation: true,
-        tag: 'harm-uniq',
-        chips: [{ text: 'Unique $j^* = 2^k u \\in [m, m+n]$', tone: 'gold', tag: 'harm-uniq' }],
+        tag: 'peak',
+        chips: [{ text: 'Unique $j^* = 2^k u \\in [m, m+n]$', tone: 'gold', tag: 'peak' }],
       },
       {
         label: '3. Multiplying by 2^(k-1) B to isolate the odd/2 term',
@@ -1028,19 +1048,21 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         ],
         note: 'Every denominator $j \\neq j^*$ has $v_2(j) \\le k - 1$ and odd part dividing $B$, so $M/j$ is an integer. Only $M/j^*$ retains a single factor of $2$ in the denominator, leaving $(B/u)/2$ with $B/u$ odd.',
         isKeyManipulation: true,
-        tag: 'harm-iso',
-        chips: [{ text: '$M\\cdot H = \\text{int} + \\frac{\\text{odd}}{2}$', tone: 'violet', tag: 'harm-iso' }],
+        tag: 'scale',
+        chips: [{ text: '$M\\cdot H = \\text{int} + \\frac{\\text{odd}}{2}$', tone: 'violet', tag: 'scale' }],
       },
       {
         label: '4. Contradiction',
         math: ['\\text{If } H \\in \\mathbb{Z},\\text{ then } M H \\in \\mathbb{Z} \\implies \\frac{B/u}{2} \\in \\mathbb{Z},\\text{ impossible since } B/u \\text{ is odd}'],
         note: 'If $H$ were an integer, then $MH$ would also be an integer, forcing $(B/u)/2 = MH - \\sum_{j \\neq j^*} M/j$ to be an integer. Since $B/u$ is odd, this is impossible, so $H \\notin \\mathbb{Z}$.',
-        tag: 'harm-done',
-        chips: [{ text: '$H \\notin \\mathbb{Z}$', tone: 'green', tag: 'harm-done' }],
+        tag: 'done',
+        chips: [{ text: '$H \\notin \\mathbb{Z}$', tone: 'green', tag: 'done' }],
       },
     ],
     takeaway:
       'To show that a sum of unit fractions is not an integer, check whether a unique denominator maximizes $v_2(j)$ (or $v_p(j)$ for some prime $p$); multiplying by $p^{k-1}B$ clears every other term while leaving a single non-integer fraction.',
+    pitfall:
+      'Do not replace $p = 2$ by an odd prime like $p = 3$: between two multiples $3^k a$ and $3^k b$ with $3 \\nmid a, b$, the next multiple $3^k(a + 1)$ need not be divisible by $3^{k+1}$ (for example, in $[3, 6]$, both $3$ and $6$ attain the maximum valuation $v_3 = 1$, so the $3$-adic peak is not unique). Also check $n \\ge 1$: for $n = 0$ and $m = 1$, the single term $1/1 = 1$ is an integer.',
     relations: [
       { kind: 'requires', target: '1/def-1.1' },
       { kind: 'requires', target: '1/thm-1.5' },
@@ -1113,6 +1135,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Reducing $\\frac{a^n - b^n}{a - b}$ modulo $a - b$ replaces every term by $b^{n-1}$ and yields $nb^{n-1}$; this elementary identity is the Chapter 1 precursor to Lifting The Exponent in Chapter 8.',
+    pitfall:
+      'The coprimality hypothesis $\\gcd(a - b, b) = 1$ (equivalently $\\gcd(a, b) = 1$) cannot be dropped: for $a = 4, b = 2, n = 3$, we have $\\frac{4^3 - 2^3}{4 - 2} = 28$ and $\\gcd(28, 2) = 2 \\neq \\gcd(3, 2) = 1$. Also do not confuse this $\\gcd$ identity with the exact $p$-adic valuation of $\\frac{a^n - b^n}{a - b}$: for $a = 3, b = 1, n = 2$, $\\gcd(4, 2) = 2 = \\gcd(2, 2)$, even though $v_2(4) = 2 > v_2(2) = 1$.',
     relations: [
       { kind: 'requires', target: '1/lem-1.9' },
       { kind: 'requires', target: '1/lem-1.16' },

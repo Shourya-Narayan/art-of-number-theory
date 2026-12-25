@@ -34,7 +34,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       options: [
         'Yes, a unique solution mod $54$',
         'Yes, a unique solution mod $18$',
-        'No, because $2 \\not\\equiv 4 \\pmod{\\gcd(6, 9) = 3}$',
+        'No, because $2 \\not\\equiv 4 \\pmod{3}$ where $\\gcd(6, 9) = 3$',
       ],
       answerIndex: 2,
       explanation: 'The first congruence forces $x \\equiv 2 \\pmod{3}$ while the second forces $x \\equiv 1 \\pmod{3}$, so no integer can satisfy both.',
@@ -123,7 +123,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       question: 'If $x \\equiv 3 \\pmod{8}$ and $x \\equiv 7 \\pmod{12}$ is solvable, modulo which number is the solution unique?',
       options: ['$96$', '$24$', '$4$'],
       answerIndex: 1,
-      explanation: 'Compatibility holds since $3 \\equiv 7 \\pmod{\\gcd(8, 12) = 4}$, and by Theorem 4.8 the solution is unique modulo $\\operatorname{lcm}(8, 12) = 24$ (explicitly $x \\equiv 19 \\pmod{24}$).',
+      explanation: 'Compatibility holds since $3 \\equiv 7 \\pmod{4}$ (where $\\gcd(8, 12) = 4$), and by Theorem 4.8 the solution is unique modulo $\\operatorname{lcm}(8, 12) = 24$ (explicitly $x \\equiv 19 \\pmod{24}$).',
     },
   },
   '4/lem-4.9': {
@@ -195,7 +195,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       question: 'Is $S = \\{0, 1, 4, 9, 16\\}$ a complete residue system mod $5$?',
       options: [
         'Yes, it has $5$ elements',
-        'No, because $1 \\equiv 16 \\equiv 1 \\pmod 5$ and $4 \\equiv 9 \\pmod 5$',
+        'No, because $16 \\equiv 1 \\pmod{5}$ and $9 \\equiv 4 \\pmod{5}$',
         'Yes, because squares are distinct',
       ],
       answerIndex: 1,

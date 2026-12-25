@@ -21,7 +21,7 @@ export const CH07_BRIDGES: ProofItemData[] = [
       {
         label: '1. The two defining inequalities',
         math: [
-          '\\lfloor x \\rfloor = n \\iff n \\le x < n + 1 \\iff x - 1 < n \\le x, \\qquad x = \\lfloor x \\rfloor + \\{x\\} \\; (0 \\le \\{x\\} < 1)',
+          '\\lfloor x \\rfloor = n \\iff n \\le x < n + 1 \\iff x - 1 < n \\le x \\; (n \\in \\mathbb{Z}), \\qquad x = \\lfloor x \\rfloor + \\{x\\} \\; (0 \\le \\{x\\} < 1)',
         ],
         note: 'Pay attention to which inequality is strict and which is non-strict. Also note that negative numbers round down (left on the number line): $\\lfloor -2.3 \\rfloor = -3$ and $\\{-2.3\\} = 0.7$, not $-2$ and $-0.3$.',
         isKeyManipulation: true,
@@ -60,7 +60,7 @@ export const CH07_BRIDGES: ProofItemData[] = [
     takeaway:
       'Replace floors by $x - 1 < \\lfloor x \\rfloor \\le x$ or $x = n + f$ ($0 \\le f < 1$), and watch for the non-integer reflection identity $\\lfloor x \\rfloor + \\lfloor -x \\rfloor = -1$.',
     pitfall:
-      'Truncating negative numbers toward zero (writing $\\lfloor -3.1 \\rfloor = -3$ instead of $-4$) or weakening the strict inequality $<$ in $x - 1 < \\lfloor x \\rfloor \\le x$.',
+      'Truncating negative numbers toward zero (writing $\\lfloor -3.1 \\rfloor = -3$ instead of $-4$) or weakening the strict inequality $<$ in $x - 1 < \\lfloor x \\rfloor \\le x$ (writing $\\lfloor x \\rfloor \\le k \\iff x \\le k + 1$ instead of $x < k + 1$ wrongly admits $x = k + 1$, where $\\lfloor x \\rfloor = k + 1$).',
     relations: [
       { kind: 'motivates', target: '7/def-7.1' },
       { kind: 'motivates', target: '7/lem-7.3' },
@@ -131,7 +131,7 @@ export const CH07_BRIDGES: ProofItemData[] = [
     takeaway:
       'Viewing floor sums such as $\\sum \\lfloor N/k \\rfloor$ or $\\sum \\lfloor kp/q \\rfloor$ as lattice points under a curve makes double-counting by columns, level sets, and reflection symmetries straightforward.',
     pitfall:
-      'Forgetting to subtract the double-counted $\\lfloor\\sqrt{N}\\rfloor^2$ square when reflecting across $y = x$, or taking $s = \\lceil\\sqrt{N}\\rceil$ instead of $\\lfloor\\sqrt{N}\\rfloor$ (which counts invalid points with $xy > N$).',
+      'Forgetting to subtract the double-counted $\\lfloor\\sqrt{N}\\rfloor^2$ square when reflecting across $y = x$, or taking $s = \\lceil\\sqrt{N}\\rceil$ instead of $\\lfloor\\sqrt{N}\\rfloor$ (for non-square $N$, the $s \\times s$ square contains points with $xy > N$ outside $H_N$, so subtracting $s^2$ over-subtracts and undercounts $|H_N|$).',
     relations: [
       { kind: 'motivates', target: '7/thm-7.7' },
       { kind: 'motivates', target: '7/thm-7.8' },
