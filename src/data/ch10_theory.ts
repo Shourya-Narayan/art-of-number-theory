@@ -115,7 +115,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Dividing any $A(X) \\in \\mathbb{Z}[X]$ by a monic polynomial such as $X - r$ or $X^2 + pX + q$ always keeps both the quotient and remainder inside $\\mathbb{Z}[X]$.',
     pitfall:
-      'Do not assume Euclidean division of $A, B \\in \\mathbb{Z}[X]$ keeps $Q, R$ inside $\\mathbb{Z}[X]$ when $\\operatorname{lc}(B) \\neq \\pm 1$: dividing $X^2$ by $2X - 1$ yields $Q(X) = \\frac{1}{2}X + \\frac{1}{4}$ and $R(X) = \\frac{1}{4}$. Over $\\mathbb{Z}[X]$, clear denominators by multiplying $A(X)$ by $\\operatorname{lc}(B)^{\\deg A - \\deg B + 1}$ before dividing (pseudo-division).',
+      'Do not assume Euclidean division of $A, B \\in \\mathbb{Z}[X]$ keeps $Q, R$ inside $\\mathbb{Z}[X]$ when $\\operatorname{lc}(B) \\neq \\pm 1$. Dividing $X^2$ by $2X - 1$ gives $Q(X) = \\frac{1}{2}X + \\frac{1}{4}$ and $R(X) = \\frac{1}{4}$.\n\nTo stay in $\\mathbb{Z}[X]$, first multiply $A(X)$ by $\\operatorname{lc}(B)^{\\deg A - \\deg B + 1}$ to clear denominators, a technique known as pseudo-division.',
     relations: [
       { kind: 'requires', target: '10/def-10.1' },
     ],
@@ -197,9 +197,9 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $F, G \\in \\mathbb{Q}[X]$ be polynomials not both zero.\n(a) **Polynomial GCD & Bézout in $\\mathbb{Q}[X]$:** The Euclidean Algorithm in $\\mathbb{Q}[X]$ produces a unique monic greatest common divisor $D = \\gcd(F, G) \\in \\mathbb{Q}[X]$ together with polynomials $A, B \\in \\mathbb{Q}[X]$ such that\n$$A(X)F(X) + B(X)G(X) = D(X).$$\n(b) **Integer Resultant Bound:** If $F, G \\in \\mathbb{Z}[X]$ share no common complex root (equivalently $D = 1$), clearing denominators yields polynomials $A_0, B_0 \\in \\mathbb{Z}[X]$ and a positive integer constant $C \\in \\mathbb{Z}_{>0}$ such that $A_0(X)F(X) + B_0(X)G(X) = C$. Consequently, $\\gcd(F(n), G(n)) \\mid C$ for all $n \\in \\mathbb{Z}$.',
     keyIdea:
-      'Because $\\mathbb{Q}[X]$ admits Euclidean division with strictly dropping degrees, Euclid’s Algorithm constructs $AF + BG = D$ just as in $\\mathbb{Z}$; when $F, G \\in \\mathbb{Z}[X]$ share no complex root ($D = 1$), clearing denominators yields $A_0 F + B_0 G = C \\in \\mathbb{Z}_{>0}$, restricting $\\gcd(F(n), G(n))$ to divisors of $C$ for every $n$.',
+      'Because $\\mathbb{Q}[X]$ admits Euclidean division with strictly dropping degrees, Euclid’s Algorithm constructs $AF + BG = D$ just as in $\\mathbb{Z}$.\n\nWhen $F, G \\in \\mathbb{Z}[X]$ share no complex root, we get $D = 1$. Clearing denominators yields $A_0 F + B_0 G = C \\in \\mathbb{Z}_{>0}$, confining $\\gcd(F(n), G(n))$ to divisors of $C$ for every integer $n$.',
     whyItWorks:
-      'In $\\mathbb{Z}$, Euclid’s Algorithm shrinks positive remainders until the last nonzero remainder exposes $\\gcd(a, b)$ as $ax + by$. Over $\\mathbb{Q}[X]$, degree plays the same role as magnitude: repeated division lowers the remainder degree until the monic GCD appears, and clearing rational denominators turns $AF + BG = 1$ into a fixed integer constant $C$ divisible by $\\gcd(F(n), G(n))$ uniformly across all $n \\in \\mathbb{Z}$.',
+      'In $\\mathbb{Z}$, Euclid’s Algorithm shrinks positive remainders until the last nonzero remainder exposes $\\gcd(a, b)$ as $ax + by$. Over $\\mathbb{Q}[X]$, polynomial degree plays the exact same role as magnitude, dropping at each step until the monic GCD appears.\n\nClearing rational denominators then turns $AF + BG = 1$ into a fixed integer constant $C$ that $\\gcd(F(n), G(n))$ must divide for every $n \\in \\mathbb{Z}$.',
     steps: [
       {
         label: '1. Euclidean Algorithm in ℚ[X] and Monic Normalization',
@@ -207,7 +207,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           'R_0 := F,\\; R_1 := G; \\qquad R_{k-1} = Q_k R_k + R_{k+1} \\quad (\\deg R_{k+1} < \\deg R_k)',
           'R_{m+1} = 0 \\implies D(X) := \\frac{1}{\\operatorname{lc}(R_m)} R_m(X) \\in \\mathbb{Q}[X] \\text{ monic}',
         ],
-        note: 'If $G = 0$, terminate immediately with $D = F/\\operatorname{lc}(F)$, $A = 1/\\operatorname{lc}(F)$, and $B = 0$. Otherwise, applying Theorem 10.2 repeatedly in the field polynomial ring $\\mathbb{Q}[X]$ produces a strictly decreasing sequence of nonnegative degrees $\\deg R_1 > \\deg R_2 > \\dots \\ge 0$, which must terminate at some $R_{m+1} = 0$. Dividing the last nonzero remainder $R_m$ by its leading coefficient gives a monic polynomial $D \\in \\mathbb{Q}[X]$.',
+        note: 'If $G = 0$, terminate right away with $D = F/\\operatorname{lc}(F)$, $A = 1/\\operatorname{lc}(F)$, and $B = 0$. Otherwise, repeated division via Theorem 10.2 in $\\mathbb{Q}[X]$ produces strictly decreasing nonnegative degrees $\\deg R_1 > \\deg R_2 > \\dots \\ge 0$.\n\nAny such sequence must terminate at some $R_{m+1} = 0$. Dividing the last nonzero remainder $R_m$ by its leading coefficient produces a monic polynomial $D \\in \\mathbb{Q}[X]$.',
         tag: 'thm-10.23-euclid',
         chips: [{ text: 'Strictly dropping deg terminates', tone: 'blue', tag: 'thm-10.23-euclid' }],
       },
@@ -228,7 +228,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           'F, G \\text{ share no root in } \\mathbb{C} \\iff \\deg D = 0 \\iff D = 1',
           'C := \\operatorname{lcm}(\\text{denominators of } A, B) \\in \\mathbb{Z}_{>0} \\implies A_0(X)F(X) + B_0(X)G(X) = C \\quad (A_0, B_0 \\in \\mathbb{Z}[X])',
         ],
-        note: 'If $\\deg D \\ge 1$, the Fundamental Theorem of Algebra supplies a complex root $\\alpha$ of $D$, which is a common root of $F$ and $G$; conversely, any common root $\\alpha \\in \\mathbb{C}$ of $F$ and $G$ satisfies $D(\\alpha) = A(\\alpha)F(\\alpha) + B(\\alpha)G(\\alpha) = 0$, forcing $\\deg D \\ge 1$. When $D = 1$, multiplying $AF + BG = 1$ by the positive LCM $C$ of all denominators in $A, B$ gives integer polynomials $A_0 = CA$ and $B_0 = CB$ with $A_0 F + B_0 G = C$.',
+        note: 'If $\\deg D \\ge 1$, the Fundamental Theorem of Algebra gives a complex root $\\alpha$ of $D$, which is also a common root of $F$ and $G$. Conversely, any common root $\\alpha \\in \\mathbb{C}$ obeys $D(\\alpha) = A(\\alpha)F(\\alpha) + B(\\alpha)G(\\alpha) = 0$, so $\\deg D \\ge 1$.\n\nWhen $D = 1$, multiply $AF + BG = 1$ by the positive LCM $C$ of all denominators in $A$ and $B$. This yields integer polynomials $A_0 = CA$ and $B_0 = CB$ satisfying $A_0 F + B_0 G = C$.',
         isKeyManipulation: true,
         tag: 'thm-10.23-clear',
         chips: [{ text: 'A₀F + B₀G = C ∈ ℤ>0', tone: 'violet', tag: 'thm-10.23-clear' }],
@@ -251,7 +251,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'When two integer polynomials $F, G \\in \\mathbb{Z}[X]$ share no complex root, polynomial Bézout produces a single constant $C \\in \\mathbb{Z}_{>0}$ with $\\gcd(F(n), G(n)) \\mid C$ for all $n \\in \\mathbb{Z}$, reducing variable GCD questions to a finite divisor check.',
     pitfall:
-      'Polynomial Bézout $A(X)F(X) + B(X)G(X) = 1$ holds in $\\mathbb{Q}[X]$, not necessarily with $C = 1$ in $\\mathbb{Z}[X]$: for coprime $F(X) = X^2 + 1$ and $G(X) = X^3 + 2$, we only obtain $A_0 F + B_0 G = 5$ in $\\mathbb{Z}[X]$ (indeed $5 \\mid F(2)$ and $5 \\mid G(2)$ rules out $C = 1$). Also note that $A_0 F + B_0 G = C$ implies divisibility $\\gcd(F(n), G(n)) \\mid C$, not equality.',
+      'Polynomial Bézout $A(X)F(X) + B(X)G(X) = 1$ holds over $\\mathbb{Q}[X]$, not necessarily with $C = 1$ in $\\mathbb{Z}[X]$. For coprime $F(X) = X^2 + 1$ and $G(X) = X^3 + 2$, $\\mathbb{Z}[X]$ gives $A_0 F + B_0 G = 5$, and $5 \\mid F(2), G(2)$ rules out $C = 1$.\n\nAlso remember that $A_0 F + B_0 G = C$ proves divisibility $\\gcd(F(n), G(n)) \\mid C$, not equality.',
     relations: [
       { kind: 'requires', target: '10/thm-10.2' },
       { kind: 'generalizes', target: '1/thm-1.7' },
@@ -289,7 +289,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'U(X)(X^a - 1) + V(X)(X^b - 1) = X^{\\gcd(a,b)} - 1, \\qquad U, V \\in \\mathbb{Z}[X]',
         ],
-        note: 'Iterating the division step on the exponent pair $(a, b) \\mapsto (b, r)$ terminates at $(g, 0)$ where $g := \\gcd(a, b)$; unwinding the quotients produces explicit $U, V \\in \\mathbb{Z}[X]$ with $U(X)(X^a - 1) + V(X)(X^b - 1) = X^g - 1$. Since $g \\mid a$ and $g \\mid b$, $X^g - 1$ also divides both $X^a - 1$ and $X^b - 1$ in $\\mathbb{Z}[X]$, proving $\\gcd_{\\mathbb{Q}[X]}(X^a - 1, X^b - 1) = X^g - 1$.',
+        note: 'Iterating the division step on $(a, b) \\mapsto (b, r)$ ends at $(g, 0)$ where $g := \\gcd(a, b)$. Unwinding the quotients produces explicit $U, V \\in \\mathbb{Z}[X]$ satisfying $U(X)(X^a - 1) + V(X)(X^b - 1) = X^g - 1$.\n\nSince $g \\mid a$ and $g \\mid b$, the polynomial $X^g - 1$ also divides both $X^a - 1$ and $X^b - 1$ in $\\mathbb{Z}[X]$, proving $\\gcd_{\\mathbb{Q}[X]}(X^a - 1, X^b - 1) = X^g - 1$.',
         isKeyManipulation: true,
         tag: 'lem-10.20-bez',
         chips: [{ text: '$\\gcd(X^a - 1, X^b - 1) = X^{\\gcd(a,b)} - 1$', tone: 'green', tag: 'lem-10.20-bez' }],
@@ -396,7 +396,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           'k \\ge 2 \\implies d_i := a_{i+1} - a_i \\neq 0 \\; (a_{k+1}:=a_1) \\implies d_i \\mid (P(a_{i+1}) - P(a_i)) = d_{i+1}',
           '|d_1| \\mid |d_2| \\mid \\dots \\mid |d_k| \\mid |d_1| \\implies |d_1| = |d_2| = \\dots = |d_k| = d > 0',
         ],
-        note: 'If $k = 1$, the bound $k \\le 2$ already holds, so assume $k \\ge 2$ with indices read cyclically modulo $k$ ($a_{k+1} := a_1$). Because $a_1, \\dots, a_k$ are pairwise distinct, every step $d_i = a_{i+1} - a_i$ is nonzero; applying Theorem 10.4 around the cycle traps $|d_1|, \\dots, |d_k|$ in a cyclic divisibility chain of positive integers, forcing all $|d_i| = d > 0$.',
+        note: 'When $k = 1$, the bound $k \\le 2$ already holds, so assume $k \\ge 2$ with indices read cyclically modulo $k$, setting $a_{k+1} := a_1$. Because $a_1, \\dots, a_k$ are pairwise distinct, every step $d_i = a_{i+1} - a_i$ is nonzero.\n\nApplying Theorem 10.4 around the cycle locks $|d_1|, \\dots, |d_k|$ into a cyclic divisibility chain of positive integers, forcing every $|d_i|$ to equal a common value $d > 0$.',
         isKeyManipulation: true,
         tag: 'chain',
         chips: [
@@ -561,9 +561,9 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Key contrapositive: if a polynomial $P \\in \\mathbb{Z}[X]$ of degree $\\le d$ has more than $d$ incongruent roots modulo a prime $p$, then every coefficient of $P$ is divisible by $p$; this upgrades Lem 9.7 to the full $\\mathbb{F}_p[X]$ framework behind function collapse (Thm 10.8) and exact splitting $f \\mid (X^p - X)$ (Thm 10.24).',
+      'Key contrapositive: if a polynomial $P \\in \\mathbb{Z}[X]$ of degree $\\le d$ has more than $d$ incongruent roots modulo a prime $p$, then $p$ divides every coefficient of $P$.\n\nThis upgrades Lemma 9.7 to the full $\\mathbb{F}_p[X]$ framework behind function collapse (Thm 10.8) and exact splitting $f \\mid (X^p - X)$ in Theorem 10.24.',
     pitfall:
-      'Two mandatory hypotheses: (1) the modulus $p$ must be prime (modulo $8$, $X^2 - 1$ has $4 > 2$ roots); and (2) $p \\nmid a_d$ must hold so that $\\deg \\overline{P} = d$ in $\\mathbb{F}_p[X]$. If $p$ divides every coefficient (such as $pX + p$), then $P(x) \\equiv 0 \\pmod{p}$ holds for all $p$ residues regardless of formal degree.',
+      'First, the modulus $p$ must be prime: modulo $8$, $X^2 - 1$ has $4 > 2$ roots.\n\nSecond, verify $p \\nmid a_d$ so that $\\deg \\overline{P} = d$ in $\\mathbb{F}_p[X]$. If $p$ divides every coefficient, as in $pX + p$, then $P(x) \\equiv 0 \\pmod{p}$ holds for all $p$ residues regardless of formal degree.',
     relations: [
       { kind: 'requires', target: '10/thm-10.3' },
     ],
@@ -611,7 +611,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'P(X) = (X^p - X)Q(X) + R(X), \\quad \\deg R \\le p - 1',
         ],
-        note: 'Because $a^p - a = 0$ for every $a \\in \\mathbb{F}_p$, we have $P(a) = R(a)$ everywhere. Thus $P$ vanishes on $\\mathbb{F}_p$ iff $R$ has $p$ roots iff $R \\equiv 0$ iff $(X^p - X) \\mid P$.',
+        note: 'Because $a^p - a = 0$ for every $a \\in \\mathbb{F}_p$, we have $P(a) = R(a)$ at every element of the field. Thus $P$ vanishes on $\\mathbb{F}_p$ if and only if $R$ has $p$ roots, which happens if and only if $R \\equiv 0$, or equivalently $(X^p - X) \\mid P$.',
         isKeyManipulation: true,
         tag: 'thm-10.8-collapse',
         chips: [{ text: 'Reduce Xᵖ → X repeatedly', tone: 'violet', tag: 'thm-10.8-collapse' }],
@@ -812,7 +812,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'P(n_0 + j) \\in \\mathbb{Z} \\; (0 \\le j \\le d) \\implies \\Delta^k P(n_0) \\in \\mathbb{Z} \\implies P(X) = \\sum_{k=0}^d \\Delta^k P(n_0)\\binom{X - n_0}{k}',
         ],
-        note: 'The implication (i)$\\Rightarrow$(ii) is immediate. For (ii)$\\Rightarrow$(i), applying part (a) to $P(X + n_0)$ gives $P(X) = \\sum_{k=0}^d \\Delta^k P(n_0)\\binom{X - n_0}{k}$ (with $\\Delta^d P$ constant and $\\Delta^{d+1} P \\equiv 0$); since $P(n_0 + j) \\in \\mathbb{Z}$ ($0 \\le j \\le d$), every $\\Delta^k P(n_0) \\in \\mathbb{Z}$, and $\\binom{n - n_0}{k} \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$ (including negative $n - n_0$, since $\\binom{-m}{k} = (-1)^k \\binom{m+k-1}{k}$), proving $P(n) \\in \\mathbb{Z}$. Setting $n_0 = 0$ gives (i)$\\Leftrightarrow$(iii) via $c_k = \\Delta^k P(0)$.',
+        note: 'If $P$ is integer-valued on $\\mathbb{Z}$, it is clearly integer-valued on any $d + 1$ consecutive integers. Conversely, applying part (a) to $P(X + n_0)$ gives $P(X) = \\sum_{k=0}^d \\Delta^k P(n_0)\\binom{X - n_0}{k}$, with $\\Delta^d P$ constant and $\\Delta^{d+1} P \\equiv 0$.\n\nSince $P(n_0 + j) \\in \\mathbb{Z}$ for $0 \\le j \\le d$, every $\\Delta^k P(n_0)$ is an integer. Moreover, $\\binom{n - n_0}{k} \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$, including negative inputs via $\\binom{-m}{k} = (-1)^k \\binom{m+k-1}{k}$, proving $P(n) \\in \\mathbb{Z}$.\n\nFinally, setting $n_0 = 0$ equates integer-valuedness with every Newton coefficient $c_k = \\Delta^k P(0)$ lying in $\\mathbb{Z}$, completing all equivalences.',
         isKeyManipulation: true,
         tag: 'row2',
         chips: [
@@ -866,7 +866,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Verifying $P(n) \\in \\mathbb{Z}$ at $d + 1$ consecutive integers suffices to prove $P(n) \\in \\mathbb{Z}$ for all integers $n$, and scaling by $d!$ puts $d!\\, P(X)$ inside $\\mathbb{Z}[X]$ so Theorem 10.4 applies.',
     pitfall:
-      'Watch for two pitfalls: (1) $P(\\mathbb{Z}) \\subseteq \\mathbb{Z}$ does not imply $P \\in \\mathbb{Z}[X]$ (for example, $\\binom{X}{2} = \\frac{1}{2}X^2 - \\frac{1}{2}X$); and (2) the $d + 1$ test integers in Pólya’s Criterion must be consecutive (for example, $P(X) = \\frac{X}{2}$ is integral at $0$ and $2$ yet fails at $1$).',
+      'First, $P(\\mathbb{Z}) \\subseteq \\mathbb{Z}$ does not imply $P \\in \\mathbb{Z}[X]$, as shown by $\\binom{X}{2} = \\frac{1}{2}X^2 - \\frac{1}{2}X$.\n\nSecond, the $d + 1$ test integers in Pólya’s Criterion must be consecutive. For instance, $P(X) = \\frac{X}{2}$ takes integer values at $0$ and $2$ yet fails at $1$.',
     relations: [
       { kind: 'requires', target: '10/def-10.9' },
     ],
@@ -1150,7 +1150,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           'G = \\frac{u_1}{v_1} G_0,\\; H = \\frac{u_2}{v_2} H_0,\\; P = c(P)P_0 \\; (G_0, H_0, P_0 \\text{ primitive},\\; u_i, v_i \\in \\mathbb{Z}_{>0})',
           'v_1 v_2\\, c(P)\\, P_0 = u_1 u_2\\, (G_0 H_0) \\implies \\frac{u_1 u_2}{v_1 v_2} = c(P) \\in \\mathbb{Z}_{>0}, \\qquad \\alpha := \\frac{u_2}{v_2},\\; \\beta := \\frac{v_2}{u_2}',
         ],
-        note: 'For nonzero $P$, clear denominators and pull out positive contents to write $G = \\frac{u_1}{v_1} G_0$, $H = \\frac{u_2}{v_2} H_0$, and $P = c(P)P_0$ with $u_i, v_i \\in \\mathbb{Z}_{>0}$ and $G_0, H_0, P_0 \\in \\mathbb{Z}[X]$ primitive. Taking contents on both sides (since $G_0 H_0$ is primitive and all scalars are positive) forces $u_1 u_2 / (v_1 v_2) = c(P) \\in \\mathbb{Z}_{>0}$. Setting $\\alpha := u_2 / v_2$ and $\\beta := v_2 / u_2$ gives $\\alpha\\beta = 1$, $\\alpha G = c(P)G_0 \\in \\mathbb{Z}[X]$, and $\\beta H = H_0 \\in \\mathbb{Z}[X]$, so $P = (\\alpha G)(\\beta H)$ in $\\mathbb{Z}[X]$ (if $P = 0$, WLOG $G = 0$, pick $\\beta \\in \\mathbb{Z}_{>0}$ clearing denominators of $H$ and $\\alpha := 1/\\beta$). For primitive $P$, no factor in $\\mathbb{Z}[X]$ can be a constant $\\neq \\pm 1$ (since it would divide $c(P) = 1$), so irreducibility in $\\mathbb{Q}[X]$ and $\\mathbb{Z}[X]$ coincide.',
+        note: 'For nonzero $P$, clear denominators and pull out positive contents to write $G = \\frac{u_1}{v_1} G_0$, $H = \\frac{u_2}{v_2} H_0$, and $P = c(P)P_0$ with $u_i, v_i \\in \\mathbb{Z}_{>0}$ and $G_0, H_0, P_0 \\in \\mathbb{Z}[X]$ primitive.\n\nBecause $G_0 H_0$ is primitive and all scalars are positive, taking contents forces $u_1 u_2/(v_1 v_2) = c(P) \\in \\mathbb{Z}_{>0}$. Set $\\alpha := u_2/v_2$ and $\\beta := v_2/u_2$ to get $\\alpha\\beta = 1$, $\\alpha G = c(P)G_0$, and $\\beta H = H_0$ in $\\mathbb{Z}[X]$.\n\nThus $P = (\\alpha G)(\\beta H)$ in $\\mathbb{Z}[X]$. If $P = 0$, assume by symmetry that $G = 0$, pick $\\beta \\in \\mathbb{Z}_{>0}$ clearing denominators of $H$, and set $\\alpha := 1/\\beta$.\n\nFinally, when $P$ is primitive, no factor in $\\mathbb{Z}[X]$ can be a constant other than $\\pm 1$, because any such constant would divide $c(P) = 1$. Hence irreducibility over $\\mathbb{Q}[X]$ and over $\\mathbb{Z}[X]$ coincide.',
         isKeyManipulation: true,
         tag: 'lem-10.14-transfer',
         chips: [{ text: 'ℚ[X] factor ⇒ ℤ[X] factor', tone: 'gold', tag: 'lem-10.14-transfer' }],
@@ -1213,14 +1213,14 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     keyIdea:
       'Transfer a hypothetical factorization $P = GH$ to $\\mathbb{Z}[X]$ via Gauss’s Lemma: since $p \\parallel a_0 = b_0 c_0$, $p$ divides exactly one of $b_0, c_0$; locating the first coefficient of $G$ not divisible by $p$ forces $p \\nmid a_k$ for some $k \\le \\deg G < n$, contradiction.',
     whyItWorks:
-      'Reducing $P(X)$ modulo $p$ deletes every lower-degree term and leaves $\\overline{P}(X) = \\overline{a_n} X^n$ in the unique factorization domain $\\mathbb{F}_p[X]$. Any nontrivial factorization $P = GH$ forces both $\\overline{G}$ and $\\overline{H}$ to be positive powers of $X$, making $p$ divide both $b_0$ and $c_0$ and hence $p^2 \\mid a_0$, contradicting condition (3).',
+      'Reducing $P(X)$ modulo $p$ deletes every lower-degree term and leaves $\\overline{P}(X) = \\overline{a_n} X^n$ in the unique factorization domain $\\mathbb{F}_p[X]$.\n\nAny nontrivial factorization $P = GH$ forces both $\\overline{G}$ and $\\overline{H}$ to be positive powers of $X$. Then $p$ divides both $b_0$ and $c_0$, giving $p^2 \\mid a_0$ against condition (3).',
     steps: [
       {
         label: '1. Lift Rational Factorization to ℤ[X]',
         math: [
           'P(X) = G(X)H(X), \\quad G = \\sum_{i=0}^r b_i X^i, \\; H = \\sum_{j=0}^s c_j X^j \\in \\mathbb{Z}[X], \\quad r, s \\ge 1',
         ],
-        note: 'By Gauss’s Lemma (Lem 10.14), any nontrivial factorization of $P$ in $\\mathbb{Q}[X]$ produces a factorization $P = GH$ in $\\mathbb{Z}[X]$ with $r + s = n$ and $1 \\le r, s < n$. Geometrically, conditions (1)–(3) place the $p$-adic Newton polygon on the single segment from $(0, 1)$ to $(n, 0)$ with no interior lattice points.',
+        note: 'By Gauss’s Lemma (Lem 10.14), any nontrivial factorization of $P$ in $\\mathbb{Q}[X]$ gives a factorization $P = GH$ in $\\mathbb{Z}[X]$ with $r + s = n$ and $1 \\le r, s < n$.\n\nGeometrically, the three Eisenstein conditions place the $p$-adic Newton polygon on the single segment from $(0, 1)$ to $(n, 0)$, which contains no interior lattice points.',
         tag: 'poly',
         chips: [
           { text: 'Lift $P = GH$ to $\\mathbb{Z}[X]$, $1 \\le r, s < n$', tone: 'blue', tag: 'poly' },
@@ -1338,7 +1338,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'p \\nmid 1, \\qquad p \\mid \\binom{p}{k} \\; (1 \\le k \\le p - 1), \\qquad p^2 \\nmid p',
         ],
-        note: 'The leading coefficient is $1$; for every $1 \\le k \\le p - 1$, prime $p$ divides the numerator $p!$ of $\\binom{p}{k}$ but neither $k!$ nor $(p - k)!$, so $p \\mid \\binom{p}{k}$; and $p^2 \\nmid p$ holds for the constant term.',
+        note: 'The leading coefficient is $1$, and $p^2 \\nmid p$ holds for the constant term. For every $1 \\le k \\le p - 1$, prime $p$ divides the numerator $p!$ of $\\binom{p}{k}$ while dividing neither $k!$ nor $(p - k)!$, forcing $p \\mid \\binom{p}{k}$.',
         isKeyManipulation: true,
         tag: 'thm-10.16-eis',
         chips: [
@@ -1370,9 +1370,9 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be a prime.\n(a) **Exact Splitting Criterion:** A nonzero polynomial $f \\in \\mathbb{F}_p[X]$ has $\\deg f$ pairwise distinct roots in $\\mathbb{F}_p$ if and only if $f(X) \\mid (X^p - X)$ in $\\mathbb{F}_p[X]$.\n(b) **Indicator Basis in $\\mathbb{F}_p[X]$:** For each $a \\in \\mathbb{F}_p$, $\\varepsilon_a(X) := 1 - (X - a)^{p-1}$ equals $1$ at $X = a$ and $0$ on $\\mathbb{F}_p \\setminus \\{a\\}$. Hence every function $h : \\mathbb{F}_p \\to \\mathbb{F}_p$ is represented uniquely by a polynomial of degree $\\le p - 1$:\n$$H(X) = \\sum_{a \\in \\mathbb{F}_p} h(a)\\,\\varepsilon_a(X).$$\n(c) **Residue-Exponent Divisibility:** For nonnegative integers $a_0, \\dots, a_{p-1}$, $\\Phi_p(X) \\mid \\sum_{i=0}^{p-1} X^{a_i}$ in $\\mathbb{Z}[X]$ if and only if $\\{a_0, \\dots, a_{p-1}\\}$ is a complete residue system modulo $p$.',
     keyIdea:
-      'Three consequences of $X^p - X = \\prod_{a \\in \\mathbb{F}_p}(X - a)$ and $\\Phi_p(X) \\mid (X^p - 1)$: exact splitting is divisibility into the squarefree product $X^p - X$; Fermat’s Little Theorem turns $1 - (X - a)^{p-1}$ into a Kronecker delta basis; and reducing exponents mod $p$ compresses $\\sum X^{a_i} \\bmod \\Phi_p(X)$ to a degree-$\\le p - 1$ multiple of $\\Phi_p$.',
+      'Three consequences follow from $X^p - X = \\prod_{a \\in \\mathbb{F}_p}(X - a)$ and $\\Phi_p(X) \\mid (X^p - 1)$. Exact splitting is simply divisibility into the square-free product $X^p - X$, and Fermat’s Little Theorem turns $1 - (X - a)^{p-1}$ into a Kronecker delta basis.\n\nFinally, reducing exponents modulo $p$ compresses $\\sum X^{a_i} \\bmod \\Phi_p(X)$ into a polynomial of degree at most $p - 1$ that must be a multiple of $\\Phi_p$.',
     whyItWorks:
-      'Over $\\mathbb{F}_p$, the single polynomial $X^p - X$ holds every element of the field as a simple root, turning root-splitting over $\\mathbb{F}_p$ into the algebraic divisibility condition $f \\mid (X^p - X)$ without computing any roots. Similarly, because $\\Phi_p(X) = 1 + X + \\dots + X^{p-1}$ is monic of degree $p - 1$, a sum of $p$ monomials $X^{a_i}$ can be a multiple of $\\Phi_p$ only if every residue $0, 1, \\dots, p - 1$ occurs with multiplicity $1$.',
+      'Over $\\mathbb{F}_p$, the single polynomial $X^p - X$ holds every field element as a simple root. That turns root-splitting over $\\mathbb{F}_p$ into the algebraic divisibility condition $f \\mid (X^p - X)$ without ever computing a root.\n\nSimilarly, because $\\Phi_p(X) = 1 + X + \\dots + X^{p-1}$ is monic of degree $p - 1$, a sum of $p$ monomials $X^{a_i}$ can be a multiple of $\\Phi_p$ only if every residue $0, 1, \\dots, p - 1$ appears with multiplicity $1$.',
     steps: [
       {
         label: '1. Exact Splitting Criterion via Root Counting on Xᵖ − X',
@@ -1380,7 +1380,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           'X^p - X = \\prod_{a \\in \\mathbb{F}_p}(X - a) \\text{ in } \\mathbb{F}_p[X]',
           'f \\mid (X^p - X) \\implies X^p - X = fg \\implies p = \\#\\text{roots}(fg) \\le \\#\\text{roots}(f) + \\#\\text{roots}(g) \\le \\deg f + \\deg g = p',
         ],
-        note: 'If $f$ has $\\deg f$ distinct roots $r_1, \\dots, r_d \\in \\mathbb{F}_p$, then $f = c\\prod(X - r_i)$ divides $\\prod_{a \\in \\mathbb{F}_p}(X - a) = X^p - X$. Conversely, if $X^p - X = fg$, Theorem 10.7 bounds the roots of $f$ and $g$ by $\\deg f$ and $\\deg g$, yet their sum must cover all $p$ elements of $\\mathbb{F}_p$, forcing $\\#\\text{roots}(f) = \\deg f$.',
+        note: 'If $f$ has $\\deg f$ distinct roots $r_1, \\dots, r_d \\in \\mathbb{F}_p$, then $f = c\\prod(X - r_i)$ divides $\\prod_{a \\in \\mathbb{F}_p}(X - a) = X^p - X$.\n\nConversely, if $X^p - X = fg$, Theorem 10.7 caps the root counts of $f$ and $g$ at $\\deg f$ and $\\deg g$. Because their union covers all $p$ elements of $\\mathbb{F}_p$, equality holds and $\\#\\text{roots}(f) = \\deg f$.',
         isKeyManipulation: true,
         tag: 'thm-10.24-split',
         chips: [{ text: 'deg f distinct roots ⇔ f | (Xᵖ − X)', tone: 'blue', tag: 'thm-10.24-split' }],
@@ -1391,7 +1391,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           '\\varepsilon_a(a) = 1 - 0^{p-1} = 1, \\qquad x \\neq a \\implies (x - a)^{p-1} = 1 \\implies \\varepsilon_a(x) = 0',
           'H(X) := \\sum_{a \\in \\mathbb{F}_p} h(a)\\,\\varepsilon_a(X) \\implies \\deg H \\le p - 1 \\text{ and } H(x) = h(x) \\; (\\forall\\, x \\in \\mathbb{F}_p)',
         ],
-        note: 'By Fermat’s Little Theorem, $(x - a)^{p-1} = 1$ for every $x \\neq a$ in $\\mathbb{F}_p$, making $\\varepsilon_a$ an exact point indicator of degree $p - 1$ (agreeing with the Lagrange basis polynomial of Theorem 10.10, since $\\prod_{b \\neq a}(a - b) = (p-1)! \\equiv -1 \\pmod{p}$). Uniqueness of $H$ with $\\deg H \\le p - 1$ follows directly from Theorem 10.8(c).',
+        note: 'By Fermat’s Little Theorem, $(x - a)^{p-1} = 1$ for every $x \\neq a$ in $\\mathbb{F}_p$, making $\\varepsilon_a$ an exact point indicator of degree $p - 1$.\n\nThis matches the Lagrange basis polynomial from Theorem 10.10 because $\\prod_{b \\neq a}(a - b) = (p - 1)! \\equiv -1 \\pmod{p}$, and uniqueness of $H$ with $\\deg H \\le p - 1$ follows from Theorem 10.8(c).',
         isKeyManipulation: true,
         tag: 'thm-10.24-ind',
         chips: [{ text: 'εₐ(X) = 1 − (X − a)ᵖ⁻¹', tone: 'green', tag: 'thm-10.24-ind' }],
@@ -1412,16 +1412,16 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           '\\Phi_p(X) \\mid R(X) \\text{ and } \\deg R \\le p - 1 = \\deg \\Phi_p \\iff R(X) = k\\,\\Phi_p(X) = \\sum_{r=0}^{p-1} k X^r \\; (k \\in \\mathbb{Z})',
           'p = \\sum_{r=0}^{p-1} c_r = pk \\implies k = 1 \\iff c_0 = c_1 = \\dots = c_{p-1} = 1',
         ],
-        note: 'Since $\\Phi_p$ is monic of degree $p - 1$, $\\Phi_p \\mid R$ holds iff $R = k\\,\\Phi_p$ for an integer $k$, forcing all multiplicities $c_r = k$. Summing gives $pk = p$, so $k = 1$ iff $\\{a_0, \\dots, a_{p-1}\\}$ covers every residue mod $p$ once. By irreducibility of $\\Phi_p$ (Thm 10.16), this is also equivalent to $\\sum_{i=0}^{p-1} \\zeta_p^{a_i} = 0$.',
+        note: 'Since $\\Phi_p$ is monic of degree $p - 1$, we have $\\Phi_p \\mid R$ if and only if $R = k\\,\\Phi_p$ for some integer $k$, forcing every multiplicity $c_r = k$. Summing gives $pk = p$, so $k = 1$ if and only if $\\{a_0, \\dots, a_{p-1}\\}$ covers every residue modulo $p$ once.\n\nBy the irreducibility of $\\Phi_p$ in Theorem 10.16, this divisibility is also equivalent to $\\sum_{i=0}^{p-1} \\zeta_p^{a_i} = 0$.',
         isKeyManipulation: true,
         tag: 'thm-10.24-crs',
         chips: [{ text: 'Φₚ | ∑Xᵃⁱ ⇔ {aᵢ} is CRS mod p', tone: 'gold', tag: 'thm-10.24-crs' }],
       },
     ],
     takeaway:
-      'Use $f \\mid (X^p - X)$ to test exact splitting in $\\mathbb{F}_p[X]$ algebraically (such as $X^d - 1 \\mid X^p - X$ when $d \\mid (p - 1)$), deploy $1 - (X - a)^{p-1}$ to build finite-field indicators (used in Chevalley–Warning), and apply $\\Phi_p(X) \\mid \\sum_{i=0}^{p-1} X^{a_i}$ to convert vanishing prime root-of-unity sums into complete residue systems.',
+      'Use $f \\mid (X^p - X)$ to test exact splitting over $\\mathbb{F}_p$ algebraically, such as $X^d - 1 \\mid X^p - X$ when $d \\mid (p - 1)$, and use $1 - (X - a)^{p-1}$ to build finite-field indicators as in Chevalley–Warning.\n\nLikewise, $\\Phi_p(X) \\mid \\sum_{i=0}^{p-1} X^{a_i}$ turns vanishing prime root-of-unity sums directly into complete residue systems.',
     pitfall:
-      'Two subtle traps: (1) $f(X) \\mid (X^p - X)$ requires distinct roots in $\\mathbb{F}_p$, so a polynomial with repeated roots such as $(X - 1)^2$ splits over $\\mathbb{F}_p$ yet does not divide $X^p - X$; (2) for composite $n$, $\\Phi_n(X) \\mid \\sum_{i=0}^{n-1} X^{a_i}$ does not force $\\{a_i\\}$ to be a complete residue system mod $n$ (for $n = 6$, $\\Phi_6(X) = X^2 - X + 1$ divides $2 + 2X^2 + 2X^4$ even though $\\{0, 2, 4, 0, 2, 4\\}$ misses every odd residue).',
+      'First, $f(X) \\mid (X^p - X)$ requires distinct roots in $\\mathbb{F}_p$. A polynomial with repeated roots like $(X - 1)^2$ splits over $\\mathbb{F}_p$ yet does not divide $X^p - X$.\n\nSecond, for composite $n$, $\\Phi_n(X) \\mid \\sum_{i=0}^{n-1} X^{a_i}$ does not force $\\{a_i\\}$ to be a complete residue system modulo $n$. At $n = 6$, $\\Phi_6(X) = X^2 - X + 1$ divides $2 + 2X^2 + 2X^4$ even though $\\{0, 2, 4, 0, 2, 4\\}$ misses every odd residue.',
     relations: [
       { kind: 'requires', target: '10/thm-10.7' },
       { kind: 'requires', target: '10/thm-10.8' },
@@ -1563,7 +1563,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     statement:
       '(a) **Minimal Polynomial Criterion:** $\\alpha \\in \\overline{\\mathbb{Z}} \\iff m_\\alpha(X) \\in \\mathbb{Z}[X]$.\n(b) **Rational Algebraic Integers:** $\\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z}$.\n(c) **Ring Closure:** If $\\alpha, \\beta \\in \\overline{\\mathbb{Z}}$, then $\\alpha + \\beta,\\; \\alpha - \\beta,$ and $\\alpha\\beta$ are all in $\\overline{\\mathbb{Z}}$ (so $\\overline{\\mathbb{Z}}$ is a subring of $\\mathbb{C}$, and similarly $\\overline{\\mathbb{Q}}$ is a subfield of $\\mathbb{C}$).',
     keyIdea:
-      'Gauss’s Lemma forces any monic factor of a monic integer polynomial to stay in $\\mathbb{Z}[X]$ (proving $m_\\alpha \\in \\mathbb{Z}[X]$), and multiplication by $\\alpha \\pm \\beta$ or $\\alpha\\beta$ on the $mn$-element spanning set $\\{\\alpha^i \\beta^j\\}$ defines an integer matrix whose characteristic polynomial is monic in $\\mathbb{Z}[X]$.',
+      'Gauss’s Lemma forces any monic factor of a monic integer polynomial to stay inside $\\mathbb{Z}[X]$, which proves $m_\\alpha \\in \\mathbb{Z}[X]$.\n\nFor ring closure, multiplication by $\\alpha \\pm \\beta$ or $\\alpha\\beta$ on the $mn$-element spanning set $\\{\\alpha^i \\beta^j\\}$ defines an integer matrix whose characteristic polynomial is monic in $\\mathbb{Z}[X]$.',
     steps: [
       {
         label: '1. Proof of (a): Minimal Polynomial Lies in ℤ[X] via Gauss’s Lemma',
@@ -1571,7 +1571,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           'P = m_\\alpha Q \\text{ in } \\mathbb{Q}[X], \\quad P \\text{ monic} \\in \\mathbb{Z}[X] \\implies d_1 m_\\alpha,\\, d_2 Q \\text{ primitive} \\in \\mathbb{Z}[X]',
           'd_1 d_2 P = (d_1 m_\\alpha)(d_2 Q) \\implies c(d_1 d_2 P) = d_1 d_2 = 1 \\implies d_1 = 1 \\implies m_\\alpha \\in \\mathbb{Z}[X]',
         ],
-        note: 'Because $P$ and $m_\\alpha$ are monic, the quotient $Q$ is also monic. Clearing denominators of $m_\\alpha$ and $Q$ by minimal positive integers $d_1, d_2$ makes $d_1 m_\\alpha$ and $d_2 Q$ primitive in $\\mathbb{Z}[X]$ (primitivity holds because $m_\\alpha$ and $Q$ are monic: any prime $p$ dividing all coefficients of $d_1 m_\\alpha$ would divide its leading coefficient $d_1$, making $(d_1/p)m_\\alpha \\in \\mathbb{Z}[X]$ and contradicting minimality of $d_1$). Gauss’s Lemma makes their product primitive, so $1 = c(d_1 d_2 P) = d_1 d_2 c(P) = d_1 d_2$, forcing $d_1 = d_2 = 1$ and $m_\\alpha \\in \\mathbb{Z}[X]$.',
+        note: 'Because $P$ and $m_\\alpha$ are monic, the quotient $Q$ is monic as well. Clear denominators of $m_\\alpha$ and $Q$ using minimal positive integers $d_1$ and $d_2$ so that $d_1 m_\\alpha$ and $d_2 Q$ lie in $\\mathbb{Z}[X]$.\n\nBoth scaled polynomials are primitive: any prime $p$ dividing all coefficients of $d_1 m_\\alpha$ would divide its leading coefficient $d_1$, putting $(d_1/p)m_\\alpha \\in \\mathbb{Z}[X]$ against minimality of $d_1$.\n\nGauss’s Lemma therefore makes $(d_1 m_\\alpha)(d_2 Q) = d_1 d_2 P$ primitive. Taking contents gives $1 = c(d_1 d_2 P) = d_1 d_2 c(P) = d_1 d_2$, forcing $d_1 = d_2 = 1$ and $m_\\alpha \\in \\mathbb{Z}[X]$.',
         isKeyManipulation: true,
         tag: 'thm-10.19-a',
         chips: [{ text: '$d_1 d_2 = 1 \\Rightarrow m_\\alpha \\in \\mathbb{Z}[X]$', tone: 'blue', tag: 'thm-10.19-a' }],
@@ -1581,7 +1581,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'q \\in \\overline{\\mathbb{Z}} \\cap \\mathbb{Q} \\implies m_q(X) = X - q \\in \\mathbb{Z}[X] \\implies q \\in \\mathbb{Z}',
         ],
-        note: 'This follows directly from part (a) (or the Monic Rational Root Theorem 10.6(c)): any rational number that is also an algebraic integer must be an ordinary integer.',
+        note: 'This follows at once from part (a), or from the Monic Rational Root Theorem in Theorem 10.6(c): any rational number that is also an algebraic integer must be an ordinary integer.',
         isKeyManipulation: true,
         tag: 'thm-10.19-b',
         chips: [{ text: 'ℤ̄ ∩ ℚ = ℤ (used in Niven)', tone: 'green', tag: 'thm-10.19-b' }],
@@ -1601,7 +1601,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           '\\gamma \\in \\{\\alpha \\pm \\beta,\\, \\alpha\\beta\\} \\implies \\gamma v_r = \\sum_{s=1}^N c_{rs} v_s \\; (c_{rs} \\in \\mathbb{Z}), \\qquad C := (c_{rs}) \\in \\mathbb{Z}^{N \\times N}',
           '(\\gamma I_N - C)v = 0 \\; (v \\neq 0) \\implies \\det(\\gamma I_N - C) = 0',
         ],
-        note: 'Let $C = (c_{rs}) \\in \\mathbb{Z}^{N \\times N}$ be the integer coefficient matrix and $I_N$ the $N \\times N$ identity matrix. Because $1 = \\alpha^0 \\beta^0 \\in \\mathcal{B}$, the column vector $v = (v_1, \\dots, v_N)^T$ is nonzero and lies in $\\ker(\\gamma I_N - C)$, giving $\\det(\\gamma I_N - C) = 0$ with $F(X) := \\det(X I_N - C) \\in \\mathbb{Z}[X]$ monic. The same spanning argument over $\\mathbb{Q}$ (with $C \\in \\mathbb{Q}^{N \\times N}$) closes $\\overline{\\mathbb{Q}}$ under $\\pm$ and $\\cdot$, and for nonzero $\\alpha \\in \\overline{\\mathbb{Q}}$, its minimal polynomial $\\sum_{j=0}^d c_j X^j$ has $c_0 \\neq 0$ (by irreducibility), so reversing coefficients yields $\\sum_{j=0}^d c_j (1/\\alpha)^{d-j} = 0$, proving $\\overline{\\mathbb{Q}}$ is a subfield of $\\mathbb{C}$.',
+        note: 'Let $C = (c_{rs}) \\in \\mathbb{Z}^{N \\times N}$ be the integer coefficient matrix and $I_N$ the $N \\times N$ identity matrix. Since $1 = \\alpha^0 \\beta^0 \\in \\mathcal{B}$, the vector $v = (v_1, \\dots, v_N)^T$ is nonzero and lies in $\\ker(\\gamma I_N - C)$.\n\nHence $\\det(\\gamma I_N - C) = 0$, where $F(X) := \\det(X I_N - C) \\in \\mathbb{Z}[X]$ is monic. The same spanning argument over $\\mathbb{Q}$, with $C \\in \\mathbb{Q}^{N \\times N}$, closes $\\overline{\\mathbb{Q}}$ under addition, subtraction, and multiplication.\n\nFor nonzero $\\alpha \\in \\overline{\\mathbb{Q}}$, irreducibility forces $c_0 \\neq 0$ in its minimal polynomial $\\sum_{j=0}^d c_j X^j$. Reversing coefficients yields $\\sum_{j=0}^d c_j (1/\\alpha)^{d-j} = 0$, proving $\\overline{\\mathbb{Q}}$ is a subfield of $\\mathbb{C}$.',
         isKeyManipulation: true,
         tag: 'thm-10.19-det',
         chips: [{ text: 'det(XI − C) monic ∈ ℤ[X]', tone: 'gold', tag: 'thm-10.19-det' }],
@@ -1610,7 +1610,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Parts (b) and (c) yield compact irrationality proofs such as Niven’s Theorem: show $2\\cos(r\\pi) = \\zeta + \\zeta^{-1} \\in \\overline{\\mathbb{Z}}$, so whenever it is rational it must be an integer in $\\{-2, -1, 0, 1, 2\\}$.',
     pitfall:
-      'The ring $\\overline{\\mathbb{Z}}$ is closed under addition, subtraction, and multiplication, not under division: $1, 2 \\in \\overline{\\mathbb{Z}}$ yet $1/2 \\notin \\overline{\\mathbb{Z}}$, and $\\sqrt{2} \\in \\overline{\\mathbb{Z}}$ yet $1/\\sqrt{2}$ has minimal polynomial $X^2 - \\frac{1}{2} \\notin \\mathbb{Z}[X]$ (only algebraic units with constant term $\\pm 1$ are invertible in $\\overline{\\mathbb{Z}}$).',
+      'The ring $\\overline{\\mathbb{Z}}$ is closed under addition, subtraction, and multiplication, but not under division. For example, $1, 2 \\in \\overline{\\mathbb{Z}}$ yet $1/2 \\notin \\overline{\\mathbb{Z}}$.\n\nSimilarly, $\\sqrt{2} \\in \\overline{\\mathbb{Z}}$ while $1/\\sqrt{2}$ has minimal polynomial $X^2 - \\frac{1}{2} \\notin \\mathbb{Z}[X]$; only algebraic units with constant term $\\pm 1$ are invertible in $\\overline{\\mathbb{Z}}$.',
     relations: [
       { kind: 'requires', target: '10/def-10.17' },
       { kind: 'requires', target: '10/lem-10.14' },
@@ -1630,9 +1630,9 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $\\alpha \\in \\overline{\\mathbb{Z}}$ be a nonzero algebraic integer with minimal polynomial $m_\\alpha(X) \\in \\mathbb{Z}[X]$ of degree $d$, and let $\\alpha = \\alpha_1, \\alpha_2, \\dots, \\alpha_d \\in \\mathbb{C}$ be all complex roots (**Galois conjugates**) of $m_\\alpha$.\n(a) **Conjugate Invariance:** For every $g \\in \\mathbb{Z}[X]$, if $g(\\alpha) = 0$, then $m_\\alpha \\mid g$ and hence $g(\\alpha_i) = 0$ for all $1 \\le i \\le d$. Moreover, the conjugates $\\alpha_1, \\dots, \\alpha_d$ are pairwise distinct.\n(b) **Kronecker’s Unit-Circle Theorem:** If every conjugate satisfies $|\\alpha_i| \\le 1$ ($1 \\le i \\le d$), then $\\alpha$ is a **root of unity** (i.e. $\\alpha^r = 1$ for some integer $r \\ge 1$).',
     keyIdea:
-      'Form the monic power-root polynomials $P_k(X) = \\prod_{i=1}^d (X - \\alpha_i^k)$: symmetry forces every $P_k$ into $\\mathbb{Z}[X]$, while $|\\alpha_i| \\le 1$ bounds every coefficient inside $[-\\binom{d}{j}, \\binom{d}{j}]$, leaving only finitely many polynomials and hence finitely many values for $\\alpha^k$, forcing $\\alpha^m = \\alpha^n \\implies \\alpha^{m-n} = 1$.',
+      'Form the monic power-root polynomials $P_k(X) = \\prod_{i=1}^d (X - \\alpha_i^k)$. Symmetry forces every $P_k$ into $\\mathbb{Z}[X]$, while $|\\alpha_i| \\le 1$ traps each coefficient inside $[-\\binom{d}{j}, \\binom{d}{j}]$.\n\nOnly finitely many polynomials $P_k$ can occur, leaving finitely many values for $\\alpha^k$ and forcing $\\alpha^m = \\alpha^n$, hence $\\alpha^{m-n} = 1$.',
     whyItWorks:
-      'Raising all conjugates $\\alpha_i$ to powers $k = 1, 2, 3, \\dots$ keeps every $\\alpha_i^k$ inside the closed unit disk, so the integer coefficients of $\\prod(X - \\alpha_i^k)$ stay inside a fixed finite box. By the Pigeonhole Principle, the sequence $\\alpha^k$ can visit only finitely many complex numbers, forcing $\\alpha^m = \\alpha^n$ and hence $\\alpha^{m-n} = 1$.',
+      'Raising all conjugates $\\alpha_i$ to powers $k = 1, 2, 3, \\dots$ keeps every $\\alpha_i^k$ inside the closed unit disk, trapping the integer coefficients of $\\prod(X - \\alpha_i^k)$ inside a fixed finite box.\n\nBy the Pigeonhole Principle, the powers $\\alpha^k$ visit only finitely many complex numbers, forcing $\\alpha^m = \\alpha^n$ and therefore $\\alpha^{m-n} = 1$.',
     steps: [
       {
         label: '1. Conjugate Invariance and Distinctness of Roots',
@@ -1640,7 +1640,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           'g \\in \\mathbb{Z}[X],\\; g(\\alpha) = 0 \\implies m_\\alpha \\mid g \\implies g(\\alpha_i) = 0 \\quad (1 \\le i \\le d)',
           '\\deg m_\\alpha\' = d - 1 < d \\text{ and } m_\\alpha \\text{ irreducible} \\implies \\gcd_{\\mathbb{Q}[X]}(m_\\alpha, m_\\alpha\') = 1',
         ],
-        note: 'By Theorems 10.18 and 10.19, $m_\\alpha \\in \\mathbb{Z}[X]$ is monic and irreducible over $\\mathbb{Q}$, so any $g \\in \\mathbb{Z}[X]$ vanishing at $\\alpha$ is divisible by $m_\\alpha$ and vanishes at all conjugates $\\alpha_i$. Since the formal derivative $m_\\alpha\' \\neq 0$ has degree $d - 1 < d$, irreducibility forces $\\gcd(m_\\alpha, m_\\alpha\') = 1$, guaranteeing all $d$ conjugates are distinct.',
+        note: 'By Theorems 10.18 and 10.19, $m_\\alpha \\in \\mathbb{Z}[X]$ is monic and irreducible over $\\mathbb{Q}$. Any $g \\in \\mathbb{Z}[X]$ vanishing at $\\alpha$ is therefore divisible by $m_\\alpha$ and vanishes at every conjugate $\\alpha_i$.\n\nMoreover, the formal derivative $m_\\alpha\' \\neq 0$ has degree $d - 1 < d$, so irreducibility forces $\\gcd(m_\\alpha, m_\\alpha\') = 1$ and guarantees that all $d$ conjugates are distinct.',
         tag: 'thm-10.25-conj',
         chips: [{ text: 'g(α) = 0 ⇒ g(αᵢ) = 0 ∀i', tone: 'blue', tag: 'thm-10.25-conj' }],
       },
@@ -1649,7 +1649,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'P_k(X) := \\prod_{i=1}^{d} (X - \\alpha_i^k) = X^d + \\sum_{j=1}^{d} (-1)^j e_j(\\alpha_1^k, \\dots, \\alpha_d^k)\\, X^{d-j} \\qquad (k \\ge 1)',
         ],
-        note: 'For every $k \\ge 1$, each coefficient $(-1)^j e_j(\\alpha_1^k, \\dots, \\alpha_d^k)$ is a symmetric polynomial with integer coefficients in $\\alpha_1, \\dots, \\alpha_d$. By the Fundamental Theorem of Symmetric Polynomials, it is an integer polynomial in $e_1(\\alpha_1, \\dots, \\alpha_d), \\dots, e_d(\\alpha_1, \\dots, \\alpha_d) \\in \\mathbb{Z}$ (the signed coefficients of $m_\\alpha$), proving $P_k \\in \\mathbb{Z}[X]$.',
+        note: 'For every $k \\ge 1$, each coefficient $(-1)^j e_j(\\alpha_1^k, \\dots, \\alpha_d^k)$ is a symmetric polynomial with integer coefficients in $\\alpha_1, \\dots, \\alpha_d$.\n\nBy the Fundamental Theorem of Symmetric Polynomials, it is an integer polynomial in the signed coefficients $e_1(\\alpha_1, \\dots, \\alpha_d), \\dots, e_d(\\alpha_1, \\dots, \\alpha_d) \\in \\mathbb{Z}$ of $m_\\alpha$, proving $P_k \\in \\mathbb{Z}[X]$.',
         isKeyManipulation: true,
         tag: 'thm-10.25-pk',
         chips: [{ text: 'Symmetry ⇒ Pₖ(X) ∈ ℤ[X]', tone: 'violet', tag: 'thm-10.25-pk' }],
@@ -1671,7 +1671,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           'S := \\bigcup_{k \\ge 1} \\{\\text{roots of } P_k\\} \\text{ is finite}, \\qquad \\{\\alpha^k : k \\ge 1\\} \\subseteq S',
           '\\exists\\, m > n \\ge 1:\\; \\alpha^m = \\alpha^n \\xrightarrow{\\alpha \\neq 0} \\alpha^{m - n} = 1',
         ],
-        note: 'Because only finitely many distinct polynomials $P_k$ occur and each has degree $d$, the union $S$ of all their complex roots is finite. Since $\\alpha^k = \\alpha_1^k$ is a root of $P_k(X)$ for every $k \\ge 1$, the Pigeonhole Principle forces $\\alpha^m = \\alpha^n$ for some $m > n \\ge 1$; dividing by $\\alpha^n \\neq 0$ yields $\\alpha^{m - n} = 1$.',
+        note: 'Because only finitely many distinct polynomials $P_k$ occur and each has degree $d$, the union $S$ of all their complex roots is finite.\n\nSince $\\alpha^k = \\alpha_1^k$ is a root of $P_k(X)$ for every $k \\ge 1$, the Pigeonhole Principle forces $\\alpha^m = \\alpha^n$ for some $m > n \\ge 1$. Dividing by $\\alpha^n \\neq 0$ yields $\\alpha^{m - n} = 1$.',
         isKeyManipulation: true,
         tag: 'thm-10.25-pigeon',
         chips: [{ text: 'αᵐ = αⁿ ⇒ αʳ = 1', tone: 'gold', tag: 'thm-10.25-pigeon' }],
@@ -1680,7 +1680,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Kronecker’s Theorem is the sharpest rigidity result for algebraic integers: any nonzero algebraic integer whose conjugates all lie inside the closed unit disk must be a root of unity, so in fact every conjugate lies strictly on the unit circle $|\\alpha_i| = 1$.',
     pitfall:
-      'Every hypothesis of Kronecker’s Theorem is essential: (1) checking only $|\\alpha| \\le 1$ fails, because $\\alpha = \\sqrt{2} - 1 \\approx 0.414 \\in \\overline{\\mathbb{Z}}$ satisfies $|\\alpha| < 1$ while its conjugate $-\\sqrt{2} - 1$ has modulus $2.414 > 1$, so $\\alpha$ is not a root of unity; (2) dropping $\\alpha \\in \\overline{\\mathbb{Z}}$ fails, because $\\alpha = \\frac{3 + 4i}{5}$ has $|\\alpha| = |\\overline{\\alpha}| = 1$ yet minimal polynomial $X^2 - \\frac{6}{5}X + 1 \\notin \\mathbb{Z}[X]$ and is not a root of unity.',
+      'First, checking $|\\alpha| \\le 1$ alone fails: $\\alpha = \\sqrt{2} - 1 \\in \\overline{\\mathbb{Z}}$ has $|\\alpha| \\approx 0.414 < 1$, yet its conjugate $-\\sqrt{2} - 1$ has modulus $2.414 > 1$, so $\\alpha$ is not a root of unity.\n\nSecond, dropping $\\alpha \\in \\overline{\\mathbb{Z}}$ also fails: $\\alpha = \\frac{3 + 4i}{5}$ satisfies $|\\alpha| = |\\overline{\\alpha}| = 1$, yet its minimal polynomial is $X^2 - \\frac{6}{5}X + 1 \\notin \\mathbb{Z}[X]$ and $\\alpha$ is not a root of unity.',
     relations: [
       { kind: 'requires', target: '10/thm-10.18' },
       { kind: 'requires', target: '10/thm-10.19' },

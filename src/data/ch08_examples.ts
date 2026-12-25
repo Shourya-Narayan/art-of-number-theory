@@ -67,7 +67,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       '(a) Let $s$ and $t$ be positive integers such that $7^s \\parallel 400!$ and $3^t \\parallel ((3!)!)!$. Compute $s + t$. (b) Find the smallest positive integer $n$ such that $n!$ ends in exactly $290$ zeros in base $10$.',
     keyIdea:
-      'Apply Legendre’s floor formula (Thm 8.5) directly for (a), and invert Legendre’s base-5 digit-sum formula $290 = (n - S_5(n))/4 \\iff n = 1160 + S_5(n)$ for (b).',
+      'Apply Legendre’s floor formula from Thm 8.5 directly for (a), and invert Legendre’s base-5 digit-sum formula $290 = (n - S_5(n))/4 \\iff n = 1160 + S_5(n)$ for (b).',
     steps: [
       {
         label: '1. Part (a): Evaluate s = v₇(400!) and t = v₃(720!) via Legendre',
@@ -105,7 +105,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'To invert $v_p(n!) = T$, rewrite Legendre’s digit-sum formula as $n = (p - 1)T + S_p(n)$, evaluate $v_p\\bigl(((p - 1)T)!\\bigr)$ as a starting estimate, and step upward by multiples of $p$ to cover the remaining deficit.',
     pitfall:
-      'Do not apply Legendre’s formula directly with composite base $10$: $v_p$ is defined only for primes $p$, so base-$10$ trailing zeros equal $\\min(v_2(n!), v_5(n!)) = v_5(n!)$. Also verify the final step carefully because $v_5(n!)$ jumps by $v_5(n) \\ge 2$ at multiples of $25$ (for example, $v_5(24!) = 4$ jumps directly to $v_5(25!) = 6$, skipping $5$).',
+      'Do not apply Legendre’s formula directly with composite base $10$: $v_p$ is defined only for primes $p$, so base-$10$ trailing zeros equal $\\min(v_2(n!), v_5(n!)) = v_5(n!)$.\n\nAlso check the final step carefully because $v_5(n!)$ jumps by $v_5(n) \\ge 2$ at multiples of $25$: for example, $v_5(24!) = 4$ jumps straight to $v_5(25!) = 6$, skipping $5$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.5' },
       { kind: 'appliesTo', target: '8/l1.1' },
@@ -187,7 +187,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     takeaway:
       'In binomial divisibility proofs, handle the pure prime-power case $n = p^s$ separately: $p^s$ lies outside $\\{1, \\dots, n - 1\\}$, so we drop down to $k = p^{s-1}$ where $v_p\\!\\binom{p^s}{p^{s-1}} = 1 < s$.',
     pitfall:
-      'In part (b), do not set $k = p^s$ without separating the prime-power case $n = p^s$, where $p^s$ falls outside $\\{1, \\dots, n - 1\\}$. Equally, taking $k = p$ instead of $k = p^s$ fails to guarantee $p \\nmid \\binom{n}{k}$: for $n = 12$, $2 \\mid \\binom{12}{2} = 66$, whereas $k = 2^3 = 8$ gives $\\binom{12}{8} = 495$ with $2 \\nmid 495$.',
+      'In part (b), do not set $k = p^s$ without separating the prime-power case $n = p^s$, since $p^s$ then lies outside $\\{1, \\dots, n - 1\\}$.\n\nLikewise, taking $k = p$ instead of $k = p^s$ does not guarantee $p \\nmid \\binom{n}{k}$: for $n = 12$, $2 \\mid \\binom{12}{2} = 66$, whereas $k = 2^3 = 8$ gives $\\binom{12}{8} = 495$ with $2 \\nmid 495$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.5' },
       { kind: 'motivates', target: '8/we-8.16' },
@@ -206,7 +206,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       '(a) Let $p$ be a prime and $k \\ge 1$. For every $1 \\le j \\le p^k - 1$, prove that $v_p\\!\\binom{p^k}{j} = k - v_p(j)$. In particular, $p \\mid \\binom{p^k}{j}$ for all $1 \\le j \\le p^k - 1$. (b) Prove that for every integer $n \\ge 1$, $v_2\\!\\binom{2n}{n} = S_2(n)$.',
     keyIdea:
-      'Apply Kummer’s Theorem (Thm 8.6): in (a), trace the base-$p$ carries of $j + (p^k - j) = p^k$ starting from the lowest nonzero digit $a = v_p(j)$; in (b), apply the digit-sum formula with $m = n$ and $p = 2$.',
+      'Apply Kummer’s Theorem from Thm 8.6: in (a), trace the base-$p$ carries of $j + (p^k - j) = p^k$ starting from the lowest nonzero digit $a = v_p(j)$, and in (b), apply the digit-sum formula with $m = n$ and $p = 2$.',
     steps: [
       {
         label: '1. Part (a): Write j in base p with a = vₚ(j) trailing zeros',
@@ -229,14 +229,14 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '3. Part (b): Apply Kummer’s digit-sum formula at m = n, p = 2',
         math: ['v_2\\!\\binom{2n}{n} = \\frac{S_2(n) + S_2(n) - S_2(2n)}{2 - 1} = 2S_2(n) - S_2(n) = S_2(n)'],
-        note: 'Multiplying $n$ by $2$ simply appends a trailing $0$ bit, leaving $S_2(2n) = S_2(n)$ unchanged. Equivalently, adding $n + n$ in binary produces a carry at position $i$ iff bit $i$ of $n$ is $1$.',
+        note: 'Multiplying $n$ by $2$ simply appends a trailing $0$ bit, leaving $S_2(2n) = S_2(n)$ unchanged. Equivalently, adding $n + n$ in binary produces a carry at position $i$ if and only if bit $i$ of $n$ is $1$.',
         isKeyManipulation: true,
         tag: 'central-s2',
         chips: [{ text: '$v_2\\binom{2n}{n} = S_2(n)$', tone: 'gold', tag: 'central-s2' }],
       },
     ],
     takeaway:
-      'Keep both identities ready: $v_p\\!\\binom{p^k}{j} = k - v_p(j)$ (which handles WE 8.15(b) Case 1 directly) and $v_2\\!\\binom{2n}{n} = S_2(n)$ (which determines Catalan parity in L3.2).',
+      'Keep both identities ready: $v_p\\!\\binom{p^k}{j} = k - v_p(j)$ handles WE 8.15(b) Case 1 directly, while $v_2\\!\\binom{2n}{n} = S_2(n)$ determines Catalan parity in L3.2.',
     pitfall:
       'Both formulas have sharp boundaries: $v_p\\!\\binom{p^k}{j} = k - v_p(j)$ requires $1 \\le j \\le p^k - 1$ (it fails at $j = 0$ and $j = p^k$), and $v_2\\!\\binom{2n}{n} = S_2(n)$ is specific to $p = 2$ (for $p = 3$ and $n = 2$, $v_3\\!\\binom{4}{2} = 1$ whereas $S_3(2) = 2$).',
     relations: [
@@ -275,7 +275,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
           'e = 0: \\; n \\le 2 \\; (n \\text{ odd}) \\implies n = 1; \\qquad e = 1: \\; 3m \\le 3 \\implies m = 1,\\; n = 3',
           'e \\ge 2: \\; n \\ge 3^e > 2 + e \\; (\\text{since } 3^2 = 9 > 4 \\text{ and } 3^{e+1} - 3^e = 2 \\cdot 3^e > 1) \\implies \\text{no solutions}',
         ],
-        note: 'Writing $n = 3^e m$ with $3 \\nmid m$ turns $n \\le 2 + v_3(n)$ into $3^e m \\le 2 + e$. For $e \\ge 2$, induction gives $3^e > 2 + e$, leaving no solutions; the remaining cases $e = 0$ ($n = 1$) and $e = 1$ ($n = 3$) both verify directly ($3^0 \\mid 3$ and $3^2 = 9 \\mid 2^3 + 1 = 9$), so $n \\in \\{1, 3\\}$.',
+        note: 'Writing $n = 3^e m$ with $3 \\nmid m$ turns $n \\le 2 + v_3(n)$ into $3^e m \\le 2 + e$. For $e \\ge 2$, induction gives $3^e > 2 + e$, leaving no solutions.\n\nThe remaining cases are $e = 0$ with $n = 1$ and $e = 1$ with $n = 3$. Both check directly, since $3^0 \\mid 3$ and $3^2 = 9 \\mid 2^3 + 1 = 9$, so $n \\in \\{1, 3\\}$.',
         isKeyManipulation: true,
         tag: 'exp-vs-lin',
         chips: [{ text: 'Part (a): $n \\in \\{1, 3\\}$', tone: 'green', tag: 'exp-vs-lin' }],
@@ -437,7 +437,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
               '\\gcd\\bigl(2^{v_2(m)},\\; 5^{v_5(m)}\\bigr) = 1 \\implies 2^{v_2(m)} 5^{v_5(m)} \\mid m \\implies 81^m - 1 = 80 \\cdot 2^{v_2(m)} 5^{v_5(m)} \\le 80m',
               'm \\ge 2 \\implies \\frac{81^m - 1}{80} = 1 + 81 + \\dots + 81^{m-1} > m \\; (\\bot) \\implies m = 1 \\implies (4, 4, 1)',
             ],
-            note: 'Because $2^{v_2(m)}$ and $5^{v_5(m)}$ are coprime divisors of $m$, their product divides $m$ and is at most $m$, giving $1 + 81 + \\dots + 81^{m-1} = (81^m - 1)/80 \\le m$. For $m \\ge 2$, the geometric sum has $m$ terms with all terms after the first at least $81 > 1$, so it strictly exceeds $m$, leaving $(4, 4, 1)$ unique without even needing induction.',
+            note: 'Because $2^{v_2(m)}$ and $5^{v_5(m)}$ are coprime divisors of $m$, their product divides $m$ and is at most $m$, giving $1 + 81 + \\dots + 81^{m-1} = (81^m - 1)/80 \\le m$.\n\nFor $m \\ge 2$, that geometric sum has $m$ terms, and every term after the first is at least $81 > 1$. Hence the sum strictly exceeds $m$, leaving $(4, 4, 1)$ unique without even needing induction.',
             isKeyManipulation: true,
             tag: 'alt-80m2',
           },

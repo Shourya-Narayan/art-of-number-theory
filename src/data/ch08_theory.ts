@@ -85,7 +85,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Characterize divisibility and rational k-th powers coordinatewise',
         math: ['\\frac{b}{a} = \\pm \\prod_p p^{v_p(b) - v_p(a)} \\in \\mathbb{Z} \\iff v_p(a) \\le v_p(b) \\; (\\forall p), \\qquad r = s^k \\; (r > 0 \\text{ if } k \\text{ even}) \\iff k \\mid v_p(r) \\; (\\forall p)'],
-        note: 'By uniqueness in FTA (Thm 2.7), $b/a$ has trivial denominator iff every exponent $v_p(b) - v_p(a) \\ge 0$. For $k$-th powers, $v_p(r) = 0$ for all but finitely many primes $p$, so $s = \\operatorname{sgn}(r)\\prod_p p^{v_p(r)/k} \\in \\mathbb{Q}^\\times$ is a finite product satisfying $s^k = r$ (using $r > 0$ when $k$ is even).',
+        note: 'By uniqueness in FTA (Thm 2.7), $b/a$ has trivial denominator if and only if every exponent satisfies $v_p(b) - v_p(a) \\ge 0$.\n\nFor $k$-th powers, $v_p(r) = 0$ for all but finitely many primes $p$, so $s = \\operatorname{sgn}(r)\\prod_p p^{v_p(r)/k} \\in \\mathbb{Q}^\\times$ is a finite product with $s^k = r$, using $r > 0$ when $k$ is even.',
         isKeyManipulation: true,
         tag: 'div-pow',
         chips: [{ text: '$a \\mid b \\iff v_p(a) \\le v_p(b)\\; (\\forall p)$', tone: 'green', tag: 'div-pow' }],
@@ -99,7 +99,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     pitfall:
-      'Two common errors: in Part (2), when $k$ is even (for instance perfect squares $k = 2$), checking $k \\mid v_p(r)$ for every prime $p$ is not enough on its own because negative rationals such as $-4$ have all even valuations yet are not real squares, so you must also verify $r > 0$; and never distribute $v_p$ across sums ($v_p(a + b) \\neq v_p(a) + v_p(b)$).',
+      'Watch for two common slips. In Part (2), when $k$ is even such as $k = 2$, checking $k \\mid v_p(r)$ for every prime $p$ is not enough on its own: negative rationals like $-4$ have all even valuations yet are not real squares, so you must also verify $r > 0$.\n\nAlso remember that $v_p$ does not distribute over addition: in general, $v_p(a + b) \\neq v_p(a) + v_p(b)$.',
     takeaway:
       'Extending Chapter 2’s exponent laws (Def 2.12, Thm 2.13) to $\\mathbb{Q}$ and $\\mathbb{Z}_{(p)}$ translates any product, quotient, power, $\\gcd$, or $\\operatorname{lcm}$ relation into coordinatewise $\\min$/$\\max$ arithmetic at a single arbitrary prime $p$.',
     relations: [
@@ -126,7 +126,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Factor out the smaller prime power pᵅ on nonzero integers',
         math: ['x = p^\\alpha u, \\quad y = p^\\beta v \\quad (\\alpha \\le \\beta,\\; p \\nmid u, v) \\implies x + y = p^\\alpha\\bigl(u + p^{\\beta - \\alpha} v\\bigr)'],
-        note: 'If $a = 0$, both claims follow directly from the convention $v_p(0) = +\\infty$, since $\\min(+\\infty, v_p(b)) = v_p(b) = v_p(0 + b)$ (and symmetrically for $b = 0$). For nonzero integers $x, y$, assume without loss of generality that $\\alpha = v_p(x) \\le v_p(y) = \\beta$; since $\\beta - \\alpha \\ge 0$, the parenthesized factor $u + p^{\\beta - \\alpha} v$ is an integer, giving $p^\\alpha \\mid (x + y)$ and thus $v_p(x + y) \\ge \\alpha$ (including $x + y = 0$, where $v_p(0) = +\\infty$).',
+        note: 'If $a = 0$, both claims follow from $v_p(0) = +\\infty$, since $\\min(+\\infty, v_p(b)) = v_p(b) = v_p(0 + b)$, and the case $b = 0$ is identical.\n\nFor nonzero integers $x, y$, assume without loss of generality that $\\alpha = v_p(x) \\le v_p(y) = \\beta$. Because $\\beta - \\alpha \\ge 0$, the cofactor $u + p^{\\beta - \\alpha} v$ is an integer, so $p^\\alpha \\mid (x + y)$ and $v_p(x + y) \\ge \\alpha$, even if $x + y = 0$.',
         isKeyManipulation: true,
         tag: 'factor-pa',
         chips: [{ text: '$x + y = p^\\alpha(u + p^{\\beta - \\alpha} v)$', tone: 'blue', tag: 'factor-pa' }],
@@ -221,7 +221,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be a prime and let $n \\in \\mathbb{Z}_{>0}$. Write the base-$p$ expansion of $n$ (Thm 3.1) as $n = \\sum_{i=0}^m d_i p^i$ ($0 \\le d_i \\le p - 1,\\; d_m > 0$), and let $S_p(n) := \\sum_{i=0}^m d_i$ denote the sum of its base-$p$ digits. Then $v_p(n!) = \\sum_{k=1}^\\infty \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\sum_{k=1}^{\\lfloor \\log_p n \\rfloor} \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\frac{n - S_p(n)}{p - 1}$. (By convention $0! = 1$, so both formulas also yield $v_p(0!) = 0$.)',
     keyIdea:
-      'Uniting Chapter 7’s floor-nesting derivation (Thm 7.4) with base-$p$ arithmetic: double-count the indicator matrix $x_{k,j}$ by columns ($v_p(n!)$) versus rows ($\\sum \\lfloor n/p^k \\rfloor$), then strip base-$p$ digit tails to telescope directly to $\\frac{n - S_p(n)}{p - 1}$.',
+      'This unites Chapter 7’s floor-nesting derivation (Thm 7.4) with base-$p$ arithmetic.\n\nDouble-count the indicator matrix $x_{k,j}$ by columns to get $v_p(n!)$ and by rows to get $\\sum \\lfloor n/p^k \\rfloor$, then strip base-$p$ digit tails to telescope directly to $\\frac{n - S_p(n)}{p - 1}$.',
     whyItWorks:
       'In the product $1 \\cdot 2 \\cdots n$, each multiple of $p$ contributes one factor of $p$ ($\\lfloor n/p \\rfloor$ integers), each multiple of $p^2$ contributes a second factor ($\\lfloor n/p^2 \\rfloor$ integers), and so on. Summing these counts by level gives $v_p(n!)$ without factoring individual integers.',
     steps: [
@@ -340,7 +340,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Sum over i = 0..r + 1 to identify digit defect with carry count',
         math: ['S_p(m) + S_p(n) + \\sum_{i=0}^r c_i = S_p(m + n) + p\\sum_{i=0}^r c_i \\implies \\frac{S_p(m) + S_p(n) - S_p(m + n)}{p - 1} = \\sum_{i=0}^r c_i'],
-        note: 'Because $c_{-1} = c_{r+1} = 0$, both carry sums equal $\\sum_{i=0}^r c_i$. Checking $\\binom{10}{3} = 120 = 2^3 \\cdot 3 \\cdot 5$: carries in $3 + 7$ give $3$ (base $2$), $1$ (base $3$), and $1$ (base $5$).',
+        note: 'Because $c_{-1} = c_{r+1} = 0$, both carry sums reduce to $\\sum_{i=0}^r c_i$. Checking $\\binom{10}{3} = 120 = 2^3 \\cdot 3 \\cdot 5$, the carries in $3 + 7$ give $3$ in base $2$, $1$ in base $3$, and $1$ in base $5$.',
         isKeyManipulation: true,
         tag: 'carries',
         chips: [{ text: '$v_p\\binom{m+n}{m} = \\#$ base-$p$ carries', tone: 'gold', tag: 'carries' }],
@@ -435,7 +435,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     pitfall:
-      'Verify all hypotheses before invoking Lemma 8.7: if $p \\mid x, y$ then $v_p(x^n - y^n)$ scales up by $n$ (for example $v_3(6^5 - 3^5) = 5 \\neq v_3(3) = 1$); if $p \\nmid (x - y)$ then the geometric cofactor can introduce $p$ (for example $v_3(2^2 - 1^2) = 1 \\neq v_3(1) = 0$); and for the sum form $x^n + y^n$ you must also check that $n$ is odd.',
+      'Verify every hypothesis before invoking Lemma 8.7. If $p$ divides both $x$ and $y$, then $v_p(x^n - y^n)$ scales up by $n$, as in $v_3(6^5 - 3^5) = 5 \\neq v_3(3) = 1$.\n\nIf $p \\nmid (x - y)$, the geometric cofactor can introduce factors of $p$, as in $v_3(2^2 - 1^2) = 1 \\neq v_3(1) = 0$. Finally, the sum form $x^n + y^n$ also requires $n$ to be odd.',
     takeaway:
       'In LTE, the coprime-to-$p$ part of $n$ leaves $v_p$ unchanged and strips off in one step for every prime, including $p = 2$.',
     relations: [
@@ -539,7 +539,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
           'n \\text{ odd},\\; p \\mid x + y \\implies v_p(x^n + y^n) = v_p\\bigl(x^n - (-y)^n\\bigr) = v_p(x + y) + v_p(n)',
           '\\text{Fallback when } p \\nmid x - y: \\; d = \\operatorname{ord}_p(xy^{-1}); \\; d \\nmid n \\Rightarrow v_p = 0, \\text{ else lift } (x^d)^{n/d} - (y^d)^{n/d}',
         ],
-        note: 'When $p \\nmid (x - y)$, let $y^{-1}$ be the modular inverse of $y \\pmod{p}$ (Thm 4.5) and $d = \\operatorname{ord}_p(xy^{-1})$ (Ch. 9 Def 9.1): if $d \\nmid n$ then $p \\nmid (x^n - y^n)$, while if $d \\mid n$ then $p \\mid (x^d - y^d)$ restores LTE. Checks: $v_3(10^{27} - 1) = 2 + 3 = 5$; $v_5(3^{100} + 2^{100}) = 0$ (even $n$); $v_5(3^{12} - 1) = v_5(81^3 - 1) = v_5(80) + v_5(3) = 1$.',
+        note: 'When $p \\nmid (x - y)$, let $y^{-1}$ be the modular inverse of $y \\pmod{p}$ (Thm 4.5) and set $d = \\operatorname{ord}_p(xy^{-1})$ (Ch. 9 Def 9.1). If $d \\nmid n$, then $p \\nmid (x^n - y^n)$; if $d \\mid n$, then $p \\mid (x^d - y^d)$ restores LTE.\n\nQuick checks: $v_3(10^{27} - 1) = 2 + 3 = 5$, $v_5(3^{100} + 2^{100}) = 0$ because $100$ is even, and $v_5(3^{12} - 1) = v_5(81^3 - 1) = v_5(80) + v_5(3) = 1$.',
         isKeyManipulation: true,
         tag: 'result',
         chips: [{ text: 'Sum LTE requires odd $n$', tone: 'gold', tag: 'result' }],
@@ -609,7 +609,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $x, y \\in \\mathbb{Z}$ be odd integers ($2 \\nmid x,\\; 2 \\nmid y$) and let $n \\in \\mathbb{Z}_{>0}$. (1) Strong Condition ($4 \\mid x - y$): If $4 \\mid x - y$, then $v_2(x^n - y^n) = v_2(x - y) + v_2(n)$. (2) General Even-$n$ Formula: If $n$ is even, then (regardless of whether $4 \\mid x - y$) $v_2(x^n - y^n) = v_2(x - y) + v_2(x + y) + v_2(n) - 1$. (3) Odd-$n$ Cases: If $n$ is odd, then $v_2(x^n - y^n) = v_2(x - y)$ and $v_2(x^n + y^n) = v_2(x + y)$. (4) Even-$n$ Sum Trap: If $n$ is even, then $x^n + y^n \\equiv 2 \\pmod{4}$, so $v_2(x^n + y^n) = 1$.',
     keyIdea:
-      'For odd $n$, Lem 8.7 fixes $v_2$ immediately; when $4 \\mid (x - y)$, $v_2(x + y) = 1$ yields a $+1$ lift on squaring; and for any even $n = 2k$, rewriting as $(x^2)^k - (y^2)^k$ guarantees $8 \\mid (x^2 - y^2)$ and reduces to the strong case.',
+      'For odd $n$, Lemma 8.7 fixes $v_2$ immediately. When $4 \\mid (x - y)$, we have $v_2(x + y) = 1$, which yields a clean $+1$ lift on squaring. For any even $n = 2k$, rewriting the difference as $(x^2)^k - (y^2)^k$ guarantees $8 \\mid (x^2 - y^2)$ and reduces to the strong case.',
     steps: [
       {
         label: '1. Odd-n cases follow directly from Lem 8.7',
@@ -629,7 +629,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. General even n = 2k lifts via (x²)ᵏ − (y²)ᵏ (where 8 | x² − y²)',
         math: ['n = 2k \\implies 8 \\mid x^2 - y^2 \\implies v_2(x^n - y^n) = v_2\\!\\left((x^2)^k - (y^2)^k\\right) = v_2(x^2 - y^2) + v_2(k) = v_2(x - y) + v_2(x + y) + v_2(n) - 1'],
-        note: 'Because $x^2 \\equiv y^2 \\equiv 1 \\pmod{8}$, we always have $4 \\mid 8 \\mid (x^2 - y^2)$, so Part (1) applies to $(x^2, y^2)$ with exponent $k = n/2$. This single formula covers both $4 \\mid (x - y)$ (where $v_2(x + y) = 1$ cancels $-1$) and $4 \\nmid (x - y)$ (where $v_2(x - y) = 1$, leaving $v_2(x + y) + v_2(n)$).',
+        note: 'Because $x^2 \\equiv y^2 \\equiv 1 \\pmod{8}$, we always have $4 \\mid 8 \\mid (x^2 - y^2)$, so Part (1) applies to $(x^2, y^2)$ with exponent $k = n/2$.\n\nThis single formula handles both regimes: when $4 \\mid (x - y)$, $v_2(x + y) = 1$ cancels the $-1$, and when $4 \\nmid (x - y)$, $v_2(x - y) = 1$ leaves $v_2(x + y) + v_2(n)$.',
         isKeyManipulation: true,
         tag: 'p2-even',
         chips: [{ text: 'Even $n$: $v_2(x-y)+v_2(x+y)+v_2(n)-1$', tone: 'gold', tag: 'p2-even' }],
@@ -667,7 +667,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $a > b \\ge 1$ be coprime integers ($\\gcd(a, b) = 1$) and let $n \\ge 2$. A prime $p$ is a primitive prime divisor of $a^n - b^n$ (resp. $a^n + b^n$) if $p \\mid a^n - b^n$ (resp. $p \\mid a^n + b^n$) and $p \\nmid a^k - b^k$ (resp. $p \\nmid a^k + b^k$) for every $1 \\le k < n$. (1) Difference Form ($a^n - b^n$): Exists except in precisely two cases: $(a, b, n) = (2, 1, 6)$, or $n = 2$ with $a + b = 2^k$ ($k \\ge 2$). (2) Sum Form ($a^n + b^n$): Exists except in the single case $(a, b, n) = (2, 1, 3)$. (3) Order & Congruence Bonus: Every primitive prime divisor $p$ of $a^n - b^n$ satisfies $p \\nmid b$, $\\operatorname{ord}_p(ab^{-1}) = n$, and $p \\equiv 1 \\pmod{n}$; every primitive prime divisor $p$ of $a^n + b^n$ is odd, satisfies $\\operatorname{ord}_p(ab^{-1}) = 2n$, and $p \\equiv 1 \\pmod{2n}$.',
     keyIdea:
-      'Zsigmondy’s existence theorem for $a^n - b^n$ (Part 1, 1892) is assumed without proof here (its full proof analyzes prime divisors of homogenized cyclotomic polynomials $\\Phi_n(a, b)$; see Ch. 9 Thm 9.4 for the cyclotomic prime arithmetic). Below we prove the order and congruence bounds (Part 3) and reduce the Sum Form (Part 2) directly to Part 1 via $a^{2n} - b^{2n}$.',
+      'We assume Zsigmondy’s 1892 existence theorem for $a^n - b^n$ (Part 1) without proof. Its full proof analyzes prime divisors of homogenized cyclotomic polynomials $\\Phi_n(a, b)$, whose prime arithmetic appears in Ch. 9 Thm 9.4.\n\nBelow, we prove the order and congruence bounds of Part 3 and reduce the Sum Form of Part 2 directly to Part 1 via $a^{2n} - b^{2n}$.',
     steps: [
       {
         label: '1. Prove order & congruence bonus p ≡ 1 (mod n) for differences',
@@ -683,7 +683,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
           'p \\mid (a^n + b^n) \\text{ primitive } (n \\ge 2) \\implies p \\text{ odd},\\; (ab^{-1})^n \\equiv -1 \\pmod{p},\\; (ab^{-1})^{2n} \\equiv 1 \\pmod{p}',
           'd := \\operatorname{ord}_p(ab^{-1}) \\mid 2n,\\; d \\nmid n \\implies v_2(d) = v_2(2n) \\ge 1 \\implies d = 2k,\\; (ab^{-1})^k \\equiv -1 \\implies k = n \\implies p \\equiv 1 \\pmod{2n}',
         ],
-        note: 'First, $p \\nmid b$ by $\\gcd(a, b) = 1$, and $p = 2$ cannot be primitive for $n \\ge 2$ because $2 \\mid (a^n + b^n)$ forces $a, b$ odd and hence $2 \\mid (a + b)$ at $k = 1$. Since $p$ is odd, $-1 \\not\\equiv 1 \\pmod{p}$, so $d := \\operatorname{ord}_p(ab^{-1})$ divides $2n$ without dividing $n$, forcing $v_2(d) = v_2(2n) \\ge 1$; writing $d = 2k$ ($k \\mid n$) gives $((ab^{-1})^k)^2 \\equiv 1$ with $(ab^{-1})^k \\not\\equiv 1$, hence $(ab^{-1})^k \\equiv -1 \\pmod{p}$ and $p \\mid (a^k + b^k)$. Primitivity forces $k = n$, so $d = 2n \\mid (p - 1)$.',
+        note: 'First, $p \\nmid b$ by $\\gcd(a, b) = 1$. Also $p = 2$ cannot be primitive for $n \\ge 2$: if $2 \\mid (a^n + b^n)$, then $a$ and $b$ are both odd, so $2 \\mid (a + b)$ already at $k = 1$.\n\nSince $p$ is odd, $-1 \\not\\equiv 1 \\pmod{p}$, so $d := \\operatorname{ord}_p(ab^{-1})$ divides $2n$ without dividing $n$, forcing $v_2(d) = v_2(2n) \\ge 1$.\n\nWrite $d = 2k$ with $k \\mid n$. Then $((ab^{-1})^k)^2 \\equiv 1$ while $(ab^{-1})^k \\not\\equiv 1$, so $(ab^{-1})^k \\equiv -1 \\pmod{p}$ and $p \\mid (a^k + b^k)$. Primitivity forces $k = n$, giving $d = 2n \\mid (p - 1)$.',
         tag: 'ord-sum',
         chips: [{ text: 'Sum primitive: $p \\equiv 1 \\pmod{2n}$', tone: 'green', tag: 'ord-sum' }],
       },
@@ -693,7 +693,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
           'p \\text{ primitive for } a^n + b^n \\iff p \\text{ primitive for } a^{2n} - b^{2n}',
           '2n \\ge 4 \\implies \\text{sole sum exception: } (a, b, 2n) = (2, 1, 6) \\iff (a, b, n) = (2, 1, 3)',
         ],
-        note: 'Assuming Part (1), match primitive primes via $a^{2n} - b^{2n} = (a^n - b^n)(a^n + b^n)$. If $p$ is primitive for $a^{2n} - b^{2n}$, then $p \\nmid (a^n - b^n)$ forces $p \\mid (a^n + b^n)$, and $p \\nmid (a^k + b^k)$ for $1 \\le k < n$ since $(a^k + b^k) \\mid (a^{2k} - b^{2k})$. Conversely, if $p$ is primitive for $a^n + b^n$, Step 2 gives $\\operatorname{ord}_p(ab^{-1}) = 2n$, so $p \\nmid (a^j - b^j)$ for all $1 \\le j < 2n$. Because $n \\ge 2$ implies $2n \\ge 4$, the $n = 2$ difference exception never occurs, leaving $(a, b, n) = (2, 1, 3)$ as the sole sum exception.',
+        note: 'Assuming Part (1), link primitive primes through $a^{2n} - b^{2n} = (a^n - b^n)(a^n + b^n)$. If $p$ is primitive for $a^{2n} - b^{2n}$, then $p \\nmid (a^n - b^n)$ forces $p \\mid (a^n + b^n)$, and $p \\nmid (a^k + b^k)$ for $1 \\le k < n$ because $(a^k + b^k) \\mid (a^{2k} - b^{2k})$.\n\nConversely, if $p$ is primitive for $a^n + b^n$, Step 2 gives $\\operatorname{ord}_p(ab^{-1}) = 2n$, so $p \\nmid (a^j - b^j)$ for $1 \\le j < 2n$. Since $2n \\ge 4$ avoids the $n = 2$ difference exception, $(a, b, n) = (2, 1, 3)$ is the sole sum exception.',
         isKeyManipulation: true,
         tag: 'exceptions',
         chips: [{ text: 'Exceptions: $(2,1,6)$, $(n=2, a+b=2^k)$, sum $(2,1,3)$', tone: 'gold', tag: 'exceptions' }],
@@ -740,7 +740,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
           'v_p\\!\\binom{2n}{n} = \\sum_{j=1}^{\\lfloor \\log_p(2n) \\rfloor} \\underbrace{\\left(\\left\\lfloor \\frac{2n}{p^j} \\right\\rfloor - 2\\left\\lfloor \\frac{n}{p^j} \\right\\rfloor\\right)}_{\\in \\{0, 1\\}} \\le \\lfloor \\log_p(2n) \\rfloor \\implies p^{v_p\\binom{2n}{n}} \\le 2n',
           '\\frac{2}{3}n < p \\le n \\; (n \\ge 3): \\quad 2p \\le 2n < 3p \\implies v_p\\!\\binom{2n}{n} = \\left\\lfloor \\frac{2n}{p} \\right\\rfloor - 2\\left\\lfloor \\frac{n}{p} \\right\\rfloor = 2 - 2 = 0',
         ],
-        note: 'By Legendre (Thm 8.5) and Kummer (Thm 8.6), each carry bit is $0$ or $1$, so every prime power dividing $\\binom{2n}{n}$ is at most $2n$ and every prime $p > \\sqrt{2n}$ appears at most to the first power. For $n \\ge 3$ and $p \\in (\\frac{2}{3}n, n]$, we have $p^2 > 2n$ ($p^2 > \\frac{4}{9}n^2 > 2n$ for $n \\ge 5$, and $3^2 = 9 > 2n$ for $n = 3, 4$), so no $j \\ge 2$ term occurs and no prime in $(\\frac{2}{3}n, n]$ divides $\\binom{2n}{n}$.',
+        note: 'By Legendre (Thm 8.5) and Kummer (Thm 8.6), each carry bit is $0$ or $1$. Thus every prime power dividing $\\binom{2n}{n}$ is at most $2n$, and every prime $p > \\sqrt{2n}$ divides $\\binom{2n}{n}$ at most once.\n\nFor $n \\ge 3$ and $p \\in (\\frac{2}{3}n, n]$, we have $p^2 > 2n$: indeed $p^2 > \\frac{4}{9}n^2 > 2n$ for $n \\ge 5$, and $3^2 = 9 > 2n$ for $n = 3, 4$. Hence no $j \\ge 2$ term occurs, and no prime in $(\\frac{2}{3}n, n]$ divides $\\binom{2n}{n}$.',
         isKeyManipulation: true,
         tag: 'erdos-gap',
         chips: [
@@ -754,7 +754,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
           '\\frac{4^n}{2n} \\le \\binom{2n}{n} = \\prod_{p \\le \\sqrt{2n}} p^{v_p} \\cdot \\prod_{\\sqrt{2n} < p \\le \\frac{2}{3}n} p^{v_p} < (2n)^{\\pi(\\sqrt{2n})} \\cdot \\prod_{p \\le \\lfloor 2n/3 \\rfloor} p < (2n)^{\\sqrt{2n}} \\cdot 4^{2n/3}',
           '4^{n/3} < (2n)^{\\sqrt{2n} + 1} \\iff g(u) := \\frac{u^2}{3} - 2(u + 1)\\log_2 u < 0 \\quad (u = \\sqrt{2n},\\text{ impossible for } n \\ge 468)',
         ],
-        note: 'Because $1$ is not prime, $\\pi(\\sqrt{2n}) < \\sqrt{2n}$, and Chebyshev’s bound (Ch. 2 L3.4) gives $\\prod_{p \\le \\lfloor 2n/3 \\rfloor} p < 4^{\\lfloor 2n/3 \\rfloor} \\le 4^{2n/3}$. Setting $u = \\sqrt{2n}$, the resulting inequality is $g(u) < 0$; since $g\'\'(u) = \\frac{2}{3} - \\frac{2(u - 1)}{u^2 \\ln 2} > 0$ for $u \\ge 5$ and $g\'(30) > 7 > 0$, $g$ is strictly increasing on $[30, \\infty)$, and at $n = 468$ ($u = \\sqrt{936} \\approx 30.59$) we already have $g(u) \\approx 312 - 311.84 > 0$, giving a contradiction for every $n \\ge 468$.',
+        note: 'Because $1$ is not prime, $\\pi(\\sqrt{2n}) < \\sqrt{2n}$, while Chebyshev’s bound (Ch. 2 L3.4) gives $\\prod_{p \\le \\lfloor 2n/3 \\rfloor} p < 4^{\\lfloor 2n/3 \\rfloor} \\le 4^{2n/3}$. Setting $u = \\sqrt{2n}$ turns the contradiction bound into $g(u) < 0$.\n\nNow $g\'\'(u) = \\frac{2}{3} - \\frac{2(u - 1)}{u^2 \\ln 2} > 0$ for $u \\ge 5$ and $g\'(30) > 7 > 0$, so $g$ increases strictly on $[30, \\infty)$. At $n = 468$, we have $u = \\sqrt{936} \\approx 30.59$ and $g(u) \\approx 312 - 311.84 > 0$, forcing a contradiction for all $n \\ge 468$.',
         isKeyManipulation: true,
         tag: 'asymptotic',
         chips: [{ text: '$4^{n/3} > (2n)^{\\sqrt{2n}+1}$ for $n \\ge 468$', tone: 'violet', tag: 'asymptotic' }],

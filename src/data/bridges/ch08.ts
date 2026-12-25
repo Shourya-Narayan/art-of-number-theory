@@ -14,7 +14,7 @@ export const CH08_BRIDGES: ProofItemData[] = [
     statement:
       'For a prime $p$ and nonzero integer $n$, the **$p$-adic valuation** $v_p(n)$ is the exponent of $p$ in the prime factorization of $|n|$, i.e., the number of times $p$ divides $n$ (with $v_p(0) := +\\infty$). Treating $v_p$ as an additive exponent turns divisibility into inequalities, and **Lifting the Exponent (LTE)** computes $v_p(x^n \\mp y^n)$ directly once its three hypotheses are checked.',
     keyIdea:
-      'The valuation $v_p$ turns multiplication into addition ($v_p(ab) = v_p(a) + v_p(b)$) and obeys the ultrametric strict-equality rule: when two summands have unequal $p$-adic valuations, the smaller valuation determines the valuation of the sum, $v_p(a + b) = \\min(v_p(a), v_p(b))$, extending to any finite sum via the Unique Minimum Principle.',
+      'The valuation $v_p$ turns multiplication into addition, $v_p(ab) = v_p(a) + v_p(b)$, and obeys the ultrametric strict-equality rule: whenever two summands have unequal $p$-adic valuations, the smaller one fixes the valuation of their sum.\n\nIn symbols, $v_p(a + b) = \\min(v_p(a), v_p(b))$ whenever $v_p(a) \\neq v_p(b)$, a rule that extends to any finite sum via the Unique Minimum Principle.',
     whyItWorks:
       'For a positive integer $n$, $v_p(n)$ counts its trailing zeros in base $p$. Adding a number with $2$ trailing zeros to one with $5$ trailing zeros yields a sum with $2$ trailing zeros; extra trailing zeros can arise only when two terms tie at the minimum valuation.',
     steps: [
@@ -32,7 +32,7 @@ export const CH08_BRIDGES: ProofItemData[] = [
         math: [
           'a = p^k u,\\; b = p^\\ell w \\; (k < \\ell,\\; p \\nmid u, w) \\implies a + b = p^k\\bigl(u + p^{\\ell - k} w\\bigr) \\implies v_p(a + b) = k = v_p(a)',
         ],
-        note: 'Factoring out $p^k$ where $k = v_p(a) < v_p(b)$ leaves a unit $u$ ($p \\nmid u$) plus a multiple of $p$, so the quotient is not divisible by $p$; clearing a common denominator lifts this rule to all of $\\mathbb{Q}$. For instance, among $\\{1, 2, \\dots, n\\}$ ($n \\ge 2$) the largest power of $2$ appears once, so $1 + 1/2 + \\dots + 1/n$ has negative $2$-adic valuation and cannot be an integer.',
+        note: 'Factoring out $p^k$, where $k = v_p(a) < v_p(b)$, leaves a unit $u$ with $p \\nmid u$ plus a multiple of $p$, so the quotient is not divisible by $p$. Clearing a common denominator lifts this property to all of $\\mathbb{Q}$.\n\nFor instance, among $\\{1, 2, \\dots, n\\}$ with $n \\ge 2$, the largest power of $2$ appears once, so $1 + 1/2 + \\dots + 1/n$ has negative $2$-adic valuation and cannot be an integer.',
         isKeyManipulation: true,
         tag: 'b80-min',
         chips: [{ text: 'Unique minimum determines $v_p$ of the sum', tone: 'gold', tag: 'b80-min' }],
@@ -52,7 +52,7 @@ export const CH08_BRIDGES: ProofItemData[] = [
         math: [
           'x, y \\text{ odd, } n \\text{ even} \\implies v_2(x^n - y^n) = v_2(x - y) + v_2(x + y) + v_2(n) - 1',
         ],
-        note: 'For $p = 2$ and even $n$, factoring $x^2 - y^2 = (x - y)(x + y)$ brings $x + y$ into play at the first doubling step; the simpler formula $v_2(x - y) + v_2(n)$ holds for even $n$ only under the stronger condition $4 \\mid (x - y)$, where $v_2(x + y) = 1$. Meanwhile, for odd $n$ we get $v_2(x^n \\mp y^n) = v_2(x \\mp y)$ with no lift, and for even $n$ the sum $x^n + y^n$ always satisfies $v_2(x^n + y^n) = 1$.',
+        note: 'For $p = 2$ and even $n$, factoring $x^2 - y^2 = (x - y)(x + y)$ brings $x + y$ into play at the first doubling step. The simpler formula $v_2(x - y) + v_2(n)$ holds for even $n$ only when $4 \\mid (x - y)$, where $v_2(x + y) = 1$.\n\nFor odd $n$, we get $v_2(x^n \\mp y^n) = v_2(x \\mp y)$ with no lift at all, while for even $n$ the sum $x^n + y^n$ always satisfies $v_2(x^n + y^n) = 1$.',
         tag: 'b80-p2',
         chips: [{ text: '$p = 2$, even $n$: include $v_2(x+y) - 1$', tone: 'green', tag: 'b80-p2' }],
       },
@@ -84,7 +84,7 @@ export const CH08_BRIDGES: ProofItemData[] = [
     keyIdea:
       'Every base-$p$ carry replaces $p$ units in digit $i$ by $1$ unit in digit $i + 1$ (a net drop of $p - 1$ in $S_p$), while in LTE odd primes satisfy $(x^p - y^p)/(x - y) \\equiv p x^{p-1} \\pmod{p^2}$ because $p - 1 \\ge 2$, whereas at $p = 2$ we have $p - 1 = 1$.',
     whyItWorks:
-      'In base $p$, carrying $1$ from column $i$ to column $i + 1$ subtracts $p$ from column $i$ and adds $1$ to column $i + 1$, lowering the sum of digits by $p - 1$. In $(y + d)^p - y^p = p y^{p-1} d + \\dots + d^p$ with $p \\mid d$ and $p \\nmid y$, odd $p$ forces $v_p(d^p) = p \\cdot v_p(d) \\ge v_p(d) + 2 > v_p(d) + 1$, whereas for $p = 2$ and $v_2(d) = 1$, the two terms $2yd$ and $d^2$ tie at $2$-adic valuation $2$.',
+      'In base $p$, carrying $1$ from column $i$ to column $i + 1$ subtracts $p$ from column $i$ and adds $1$ to column $i + 1$, lowering the sum of digits by $p - 1$.\n\nIn $(y + d)^p - y^p = p y^{p-1} d + \\dots + d^p$ with $p \\mid d$ and $p \\nmid y$, odd $p$ forces $v_p(d^p) = p \\cdot v_p(d) \\ge v_p(d) + 2 > v_p(d) + 1$. When $p = 2$ and $v_2(d) = 1$, however, $2yd$ and $d^2$ tie at valuation $2$.',
     steps: [
       {
         label: '1. Why each base-p carry reduces the digit sum by p − 1',
@@ -111,7 +111,7 @@ export const CH08_BRIDGES: ProofItemData[] = [
         math: [
           'p \\ge 3,\\; x = y + d \\; (p \\mid d,\\; p \\nmid x, y,\\; x \\neq y): \\quad \\frac{x^p - y^p}{x - y} = p y^{p-1} + \\sum_{j=2}^{p-1} \\binom{p}{j} y^{p-j} d^{j-1} + d^{p-1} \\equiv p y^{p-1} \\pmod{p^2}',
         ],
-        note: 'For an odd prime $p \\ge 3$ with $p \\nmid x, y$ and $x \\neq y$, every middle term $2 \\le j \\le p - 1$ is divisible by $p \\cdot p = p^2$ (from $\\binom{p}{j}$ and $d^{j-1}$), and the last term $d^{p-1}$ is divisible by $p^2$ because $p - 1 \\ge 2$. Since $p \\nmid y$, we have $\\frac{x^p - y^p}{x - y} \\equiv p y^{p-1} \\not\\equiv 0 \\pmod{p^2}$, giving $v_p = 1$.',
+        note: 'For an odd prime $p \\ge 3$ with $p \\nmid x, y$ and $x \\neq y$, every middle term with $2 \\le j \\le p - 1$ picks up a factor of $p^2$ from $\\binom{p}{j}$ and $d^{j-1}$, while the final term $d^{p-1}$ is divisible by $p^2$ since $p - 1 \\ge 2$.\n\nBecause $p \\nmid y$, this leaves $\\frac{x^p - y^p}{x - y} \\equiv p y^{p-1} \\not\\equiv 0 \\pmod{p^2}$, fixing $v_p = 1$.',
         tag: 'b81-odd',
         chips: [{ text: 'Odd $p$: $v_p((x^p - y^p)/(x - y)) = 1$', tone: 'violet', tag: 'b81-odd' }],
       },
