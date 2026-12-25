@@ -53,6 +53,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Trailing zeros of $n!$ in composite base $b = \\prod p_i^{e_i}$ equal $\\min_i \\lfloor v_{p_i}(n!)/e_i \\rfloor$; check the small prime power ($2^2$ in base $12$) alongside the largest prime factor ($3$).',
+    pitfall:
+      'Do not apply Legendre’s formula directly with a composite base $b$ (for base $10$, $\\lfloor 100/10 \\rfloor + \\lfloor 100/100 \\rfloor = 11$ misses more than half of the true $24$ trailing zeros because factors of $2$ and $5$ come from separate numbers). Also never assume the largest prime factor of $b$ is automatically the bottleneck: check every $\\lfloor v_{p_i}(n!)/e_i \\rfloor$, since high powers of small primes (such as $2^3$ in base $24$) often run out first.',
     relations: [
       { kind: 'requires', target: '8/thm-8.5' },
       { kind: 'motivates', target: '8/l2.1' },
@@ -99,6 +101,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Keep $v_2(n!) = n - S_2(n)$ at hand: $S_2(n) \\ge 1$ rules out $2^n \\mid n!$, and $S_2(n) = 1$ characterizes powers of $2$.',
+    pitfall:
+      'Do not omit $n = 1 = 2^0$ when listing all positive integers satisfying $2^{n-1} \\mid n!$ (since $2^0 = 1 \\mid 1!$), and do not drop the denominator $p - 1$ when transferring this identity to an odd prime $p$ (for $p = 3$, $v_3(n!) = \\frac{n - S_3(n)}{2} \\le \\frac{n - 1}{2}$, not $n - S_3(n)$).',
     relations: [
       { kind: 'requires', target: '8/thm-8.5' },
     ],
@@ -144,6 +148,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Counting carries in $k + (N - k) = N$ and evaluating $(S_p(k) + S_p(N - k) - S_p(N))/(p - 1)$ always agree; checking both catches arithmetic errors quickly.',
+    pitfall:
+      'Two frequent slips with Kummer’s Theorem on $\\binom{N}{k}$: counting carries in $N + k$ instead of $k + (N - k)$ (here $37 + 63$, not $100 + 37$, which computes $v_p\\!\\binom{137}{37}$ instead), and forgetting to divide $S_p(k) + S_p(N - k) - S_p(N)$ by $p - 1$ for odd primes $p$ (omitting $1/4$ at $p = 5$ gives $8$ instead of $2$).',
     relations: [
       { kind: 'requires', target: '8/thm-8.6' },
     ],
@@ -192,6 +198,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Before computing $v_2(x^n \\pm y^n)$ for even $n$, remember both rules: sums $x^n + y^n$ stay at $v_2 = 1$, while differences $x^n - y^n$ equal $v_2(x - y) + v_2(x + y) + v_2(n) - 1$.',
+    pitfall:
+      'Do not apply odd-prime LTE to part (c) ($v_2(5 - 3) + v_2(24) = 4$ misses $v_2(5 + 3) - 1 = 2$ because $4 \\nmid (5 - 3)$ and undercounts the true value $6$), and do not apply sum-LTE to part (d) where the exponent $n = 24$ is even (guessing $v_2(5 + 3) + v_2(24) = 6$ instead of the true value $1$).',
     relations: [
       { kind: 'requires', target: '8/thm-8.10' },
       { kind: 'requires', target: '8/thm-8.9' },
@@ -241,6 +249,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'In an ordered sum of prime powers $p^{a_1} \\pm \\dots \\pm p^{a_k} = N$, check equal-exponent cases first; once the smallest exponent is strictly unique, Lemma 8.4 sets it equal to $v_p(N)$.',
+    pitfall:
+      'Do not invoke the Unique Minimum Principle on $3^a + 3^b + 3^c = N$ without ruling out equal-exponent ties ($a = b = c$ and $b = c$) first: when three summands tie at $c$, $3^c + 3^c + 3^c = 3^{c+1}$ raises the $3$-adic valuation from $c$ to $c + 1$ (for example, $3^2 + 3^2 + 3^2 = 27$ has $v_3 = 3$, not $2$).',
     relations: [
       { kind: 'requires', target: '8/lem-8.4' },
       { kind: 'motivates', target: '8/l2.3' },
@@ -294,7 +304,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       },
     ],
     pitfall:
-      'On $m!/b^n \\notin \\mathbb{Z}$, do not assume the largest prime factor of $b$ is the bottleneck: here $2^3$ runs out at $15$ well before $3$ runs out at $22$.',
+      'Three exam traps on $50!/24^n \\notin \\mathbb{Z}$: assuming the largest prime factor $3$ is the bottleneck (here $2^3$ runs out at $15$ well before $3$ runs out at $22$), forgetting to verify that all $n \\le 0$ yield integers, and stopping at the largest integral exponent $n = 15$ instead of reporting the smallest non-integral value $n = 16$.',
     takeaway:
       'On $m!/b^n \\notin \\mathbb{Z}$, check two things: $n \\le 0$ always gives an integer so $n \\ge 1$, and the maximal exponent is $\\min_{p_i \\mid b} \\lfloor v_{p_i}(m!)/e_i \\rfloor$ across all prime factors of $b$.',
     relations: [
@@ -346,7 +356,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       },
     ],
     pitfall:
-      'Two common oversights: “five distinct integers” forbids repeating $64$, and multiples of $32$ continue past $64$ ($96 = 3 \\cdot 32$ still has $v_2 = 5$).',
+      'Two common oversights: selecting only pure powers of $2$ ($64, 32, 16, 8, 4$) falls straight into distractor (B) $20$ by missing odd multiples like $96 = 3 \\cdot 32$ and $48 = 3 \\cdot 16$; conversely, “five distinct integers” forbids repeating $64$ or $32$.',
     takeaway:
       'To maximize $v_p$ of a $k$-element subset product in $\\{1, \\dots, N\\}$, list multiples of descending powers $p^M, p^{M-1}, \\dots$ coprime to $p$ and sum the top $k$ exponents.',
     relations: [
@@ -395,6 +405,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'On $2^a \\pm 2^b \\pm 2^c = N$, check equal-exponent cancellation ($b = c$) first, then peel off the smallest exponent as $v_2(N)$ and repeat.',
+    pitfall:
+      'Do not set $c = v_2(144)$ before checking the tied cases $b = c$ (where $2^b - 2^c$ vanishes completely, jumping the valuation from $c$ to $a$) and $a = b$ (where $2^a + 2^a = 2^{a+1}$ raises the valuation by $1$). Also watch the requested expression at the end: $a + b - c = 8$, not $a + b + c$.',
     relations: [
       { kind: 'requires', target: '8/lem-8.4' },
     ],
@@ -442,6 +454,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Before applying LTE or Zsigmondy to $a^x - 1 = \\prod p_i^{e_i}$, check $d = \\operatorname{ord}_{p_i}(a) \\mid x$: often the factor $a^d - 1$ immediately introduces a prime not in the allowed set.',
+    pitfall:
+      'Do not try to apply odd-prime LTE at $p = 5$ or $p = 7$ directly to $2^a - 1$: neither prime divides $2 - 1 = 1$, so you must first reduce modulo $5$ via $\\operatorname{ord}_5(2) = 4$, which already injects the forbidden factor $3 \\mid (2^4 - 1) = 15$. Also note that positivity $b \\ge 1$ is essential: allowing $b = 0$ would permit $2^3 - 7^1 = 1$.',
   },
   {
     id: 'l2.5',
@@ -487,6 +501,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Whenever a homogeneous expression in $(a, b)$ equals a prime power $p^k$, divide out $p^{\\min(v_p(a), v_p(b))}$ so at least one variable is coprime to $p$, then reduce modulo $p$.',
+    pitfall:
+      'Do not assume $\\gcd(a, b) = 1$ without first factoring out $2^{\\min(v_2(a), v_2(b))}$ (using homogeneity of degree $2$), and do not forget the boundary case $2^0 = 1$ when claiming a power of $2$ cannot be odd: you must verify that $a_0, b_0 \\ge 1$ forces the odd factor to be at least $37 > 1$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.2' },
     ],
@@ -526,14 +542,16 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Invoke global uniqueness on positive rationals (Thm 8.2(2))',
-        math: ['v_p(\\text{LHS}) = v_p(\\text{RHS}) \\; (\\forall p) \\implies \\text{LHS} = \\text{RHS} \\quad (\\forall a, b, c \\in \\mathbb{Z} \\setminus \\{0\\})'],
-        note: 'This extends Thm 2.14(3) from Chapter 2 directly to all nonzero integers, positive or negative.',
+        math: ['v_p(\\text{LHS}) = v_p(\\text{RHS}) \\; (\\forall p) \\implies v_p(\\text{LHS}/\\text{RHS}) = 0 \\; (\\forall p) \\implies \\text{LHS} = \\text{RHS}'],
+        note: 'Since both sides are positive rationals and $v_p(\\text{LHS}/\\text{RHS}) = 0$ for every prime $p$, both $\\text{LHS}/\\text{RHS}$ and its reciprocal are positive integers by Thm 8.2(2), forcing $\\text{LHS} = \\text{RHS}$ and extending Thm 2.14(3) to all nonzero integers.',
         tag: 'global-eq',
         chips: [{ text: 'Equal at every $p \\implies$ equal in $\\mathbb{Q}_{>0}$', tone: 'gold', tag: 'global-eq' }],
       },
     ],
     takeaway:
       'Any symmetric rational identity in $\\gcd$ and $\\operatorname{lcm}$ reduces to linear arithmetic at a fixed prime $p$: order $x \\le y \\le z$ and compare the resulting combinations of $x, y, z$.',
+    pitfall:
+      'Two subtle errors: sorting $x \\le y \\le z$ holds only for a single fixed prime $p$ (the ordering of $v_p(a), v_p(b), v_p(c)$ can change from one prime to another, so never assume $a \\le b \\le c$ implies $v_p(a) \\le v_p(b) \\le v_p(c)$); and proving $v_p(\\text{LHS}) = v_p(\\text{RHS})$ for every prime $p$ only establishes $\\text{LHS} = \\pm \\text{RHS}$, so you must verify that both sides are positive before concluding equality.',
     relations: [
       { kind: 'requires', target: '8/thm-8.2' },
       { kind: 'generalizes', target: '2/thm-2.14' },
@@ -584,6 +602,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Between any two odd multiples of $2^k$ lies an even multiple of $2^k$ (a multiple of $2^{k+1}$), so the maximum $v_2$ on any finite interval of consecutive integers is always achieved uniquely.',
+    pitfall:
+      'Do not imitate the standard harmonic-sum proof by looking for the largest pure power $2^k \\in I$: an interval such as $\\{5, 6, 7\\}$ contains no power of $2$ at all, yet $6 = 2 \\cdot 3$ still uniquely maximizes $v_2$. Likewise, switching to an odd prime such as $p = 3$ breaks uniqueness on short intervals (on $\\{3, 4, 5, 6\\}$, both $3$ and $6$ tie at $v_3 = 1$ because $2 \\cdot 3^k$ does not raise $v_3$).',
     relations: [
       { kind: 'requires', target: '8/lem-8.4' },
       { kind: 'alternativeOf', target: '1/l3.4' },
@@ -627,7 +647,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           'n + 1 = 2^e(2q + 1) \\implies n = 2^{e+1}q + (2^e - 1) \\implies S_2(n) = S_2(q) + e',
           'v_2(C_n) = v_2\\!\\binom{2n}{n} - v_2(n + 1) = S_2(n) - e = S_2(q) = 0 \\iff q = 0 \\iff n = 2^e - 1 \\; (e \\ge 0)',
         ],
-        note: 'Because $2^{e+1}q$ uses bits $\\ge e + 1$ and $2^e - 1$ uses bits $0, \\dots, e - 1$, $S_2(n) = S_2(q) + e$ cancels $e$ completely. Thus $C_n$ is odd iff $n \\in \\{0, 1, 3, 7, 15, \\dots\\}$.',
+        note: 'Because $2^{e+1}q$ uses bits $\\ge e + 1$ and $2^e - 1$ uses bits $0, \\dots, e - 1$, $S_2(n) = S_2(q) + e$ cancels $e$ completely (including $n = 0$, where $e = q = 0$ and $v_2\\!\\binom{0}{0} = 0 = S_2(0)$). Thus $C_n$ is odd iff $n \\in \\{0, 1, 3, 7, 15, \\dots\\}$.',
         isKeyManipulation: true,
         tag: 'cat-odd',
         chips: [{ text: '$v_2(C_n) = S_2(q) \\implies C_n$ odd $\\iff n = 2^e - 1$', tone: 'gold', tag: 'cat-odd' }],
@@ -635,6 +655,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Writing $n + 1 = 2^e(2q + 1)$ decomposes $n = 2^{e+1}q + (2^e - 1)$ into non-overlapping binary blocks, giving the exact Catalan valuation $v_2(C_n) = S_2(q)$.',
+    pitfall:
+      'In part (a), inspect the base-$p$ digits of $n$ rather than $n + 1$: $p^e \\mid (n + 1)$ forces $e$ trailing digits equal to $p - 1$ in $n$, which create the carries in $n + n$ counted by Kummer’s Theorem. In part (b), do not miss $n = 0 = 2^0 - 1$ ($C_0 = 1$ is odd), and do not think $n + 1$ odd makes $C_n$ odd (at $n = 2$, $n + 1 = 3$ is odd yet $C_2 = 2$ is even).',
     relations: [
       { kind: 'requires', target: '8/thm-8.6' },
       { kind: 'requires', target: '8/we-8.16' },
@@ -693,6 +715,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'Taking the smallest prime factor $p \\mid n$ gives $\\gcd(n, p - 1) = 1$, restricting $\\operatorname{ord}_p(2)$ to divisors of $2$ (or $6$ on the cofactor), and LTE then bounds the prime-power exponent in $n^2 \\mid (2^n + 1)$.',
+    pitfall:
+      'Two common pitfalls on IMO 1990 Q3: forgetting to verify that $n$ is odd before invoking odd-prime sum LTE to write $v_3(2^n + 1) = 1 + v_3(n)$, and assuming Step 3 forces $q \\mid (2^3 + 1) = 9$ instead of $q \\mid (2^6 - 1) = 63$ (since $q$ only satisfies $2^{6b} \\equiv 1 \\pmod{q}$, you must isolate the candidate $q = 7$ first and then eliminate it using $2^3 \\equiv 1 \\pmod{7}$).',
     relations: [
       { kind: 'requires', target: '8/thm-8.9' },
       { kind: 'motivates', target: '8/l3.5' },
@@ -743,6 +767,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'On $3^x + 1 = 2^y \\cdot 5^z$, reducing modulo $5$ yields $x \\equiv 2 \\pmod{4}$, which fixes $v_2 = 1$ via Thm 8.10(4) and sets up odd-prime sum LTE on $9^k + 1$.',
+    pitfall:
+      'Do not apply odd-prime sum LTE at $p = 5$ directly to $3^x + 1$: $5 \\nmid (3 + 1) = 4$ and $x$ turns out to be even, violating both hypotheses. You must first deduce $x = 2k$ ($k$ odd) modulo $5$ and regroup as $9^k + 1$. Equally, once $x$ is even, do not try to lift $v_2(3^x + 1)$ past $1$, because Thm 8.10(4) forces $v_2(3^x + 1) = 1$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.10' },
       { kind: 'requires', target: '8/thm-8.9' },
@@ -776,7 +802,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           'u := 2^{n_k}, \\qquad M := \\frac{2^{3n_k} + 1}{2^{n_k} + 1} = u^2 - u + 1 = (u + 1)^2 - 3(u + 1) + 3 \\ge 57 > 3',
           '9 \\mid u + 1,\\; v_3(2^{3n_k} + 1) = v_3(2^{n_k} + 1) + 1 \\implies v_3(M) = 1 \\implies M/3 > 1 \\text{ odd, } 3 \\nmid M/3',
         ],
-        note: 'Since $3 \\mid n_k$ and $n_k$ is odd, $9 = 2^3 + 1 \\mid (u + 1)$, and odd-prime sum LTE (Thm 8.9(2)) pins $3 \\parallel M$. Thus $M/3 > 1$ has at least one prime divisor $p > 3$.',
+        note: 'Since $3 \\mid n_k$ and $n_k$ is odd, $9 = 2^3 + 1 \\mid (u + 1)$, $M = u^2 - u + 1 \\ge 57$ is odd, and odd-prime sum LTE (Thm 8.9(2)) pins $3 \\parallel M$. Thus $M/3 \\ge 19 > 1$ is odd and coprime to $3$, so it has at least one prime divisor $p > 3$.',
         isKeyManipulation: true,
         tag: 'cofactor-m',
         chips: [{ text: '$v_3(M) = 1 \\implies \\exists\\text{ prime } p > 3 \\mid M$', tone: 'green', tag: 'cofactor-m' }],
@@ -795,7 +821,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           'n_{k+1} := 3p\\,n_k: \\quad 3n_k \\mid (2^{n_k} + 1)M = 2^{3n_k} + 1,\\; p \\mid M \\mid 2^{3n_k} + 1,\\; \\gcd(3n_k, p) = 1',
           '\\implies n_{k+1} = 3p\\,n_k \\mid 2^{3n_k} + 1 \\mid (2^{3n_k})^p + 1 = 2^{n_{k+1}} + 1 \\quad (p \\text{ odd})',
         ],
-        note: 'Since $3 \\mid n_k$ and $p \\nmid n_k$, multiplying by $3p$ adds exactly one new prime ($p$) while keeping $n_{k+1}$ odd and divisible by $3$. Taking $k = 2000$ yields the desired $n_{2000}$.',
+        note: 'Since $3 \\mid n_k$ and $p \\nmid n_k$ ($p \\ge 5$ odd), we have $\\gcd(3n_k, p) = 1$, so $n_{k+1} = 3p n_k$ adds just one new prime ($p$) while preserving oddness, $3 \\mid n_{k+1}$, and $n_{k+1} \\mid (2^{n_{k+1}} + 1)$. Taking $k = 2000$ yields the desired $n_{2000}$.',
         isKeyManipulation: true,
         tag: 'step-3pn',
         chips: [{ text: '$n_{k+1} = 3p n_k \\implies \\omega = k+1$ ✓', tone: 'gold', tag: 'step-3pn' }],
@@ -803,6 +829,8 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     ],
     takeaway:
       'When constructing solutions to $n \\mid (2^n + 1)$ with arbitrarily many prime factors, step by $n \\mapsto 3pn$: LTE guarantees $v_3\\!\\left(\\frac{2^{3n} + 1}{2^n + 1}\\right) = 1$, so the odd cofactor $M/3 > 1$ always provides a fresh prime $p > 3$ coprime to $2^n + 1$.',
+    pitfall:
+      'Three subtle failure points on IMO 2000 Q5: stepping by $n_{k+1} = p n_k$ without the extra factor of $3$ loses $2^{3n_k} + 1 \\mid (2^{n_{k+1}} + 1)$ (which requires $3 \\mid n_{k+1}/n_k$); omitting $3 \\mid n_k$ from the inductive invariant lets $3p$ add two primes instead of one; and skipping the LTE proof of $v_3(M) = 1$ fails to rule out $M$ being a pure power of $3$, which would yield no new prime $p > 3$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.9' },
     ],

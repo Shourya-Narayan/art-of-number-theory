@@ -12,27 +12,27 @@ export const CH08_BRIDGES: ProofItemData[] = [
     priority: 'essential',
     source: 'Foundation Bridge · Before Def 8.1 & Thm 8.9',
     statement:
-      'For a prime $p$, the **$p$-adic valuation** $v_p(n)$ is the exponent of $p$ in the prime factorization of $n$, i.e., the number of times $p$ divides $n$. Treating $v_p$ as an additive exponent turns divisibility into inequalities, and **Lifting the Exponent (LTE)** computes $v_p(x^n \\mp y^n)$ directly once its three hypotheses are checked.',
+      'For a prime $p$ and nonzero integer $n$, the **$p$-adic valuation** $v_p(n)$ is the exponent of $p$ in the prime factorization of $|n|$, i.e., the number of times $p$ divides $n$ (with $v_p(0) := +\\infty$). Treating $v_p$ as an additive exponent turns divisibility into inequalities, and **Lifting the Exponent (LTE)** computes $v_p(x^n \\mp y^n)$ directly once its three hypotheses are checked.',
     keyIdea:
-      'The valuation $v_p$ turns multiplication into addition ($v_p(ab) = v_p(a) + v_p(b)$) and obeys the Unique Minimum Principle: when two summands have unequal $p$-adic valuations, the smaller valuation determines the valuation of the sum, $v_p(a + b) = \\min(v_p(a), v_p(b))$.',
+      'The valuation $v_p$ turns multiplication into addition ($v_p(ab) = v_p(a) + v_p(b)$) and obeys the ultrametric strict-equality rule: when two summands have unequal $p$-adic valuations, the smaller valuation determines the valuation of the sum, $v_p(a + b) = \\min(v_p(a), v_p(b))$, extending to any finite sum via the Unique Minimum Principle.',
     whyItWorks:
-      'In base $p$, $v_p(n)$ is the number of trailing zeros of $n$. Adding a number with $2$ trailing zeros to one with $5$ trailing zeros yields a sum with $2$ trailing zeros; extra trailing zeros can arise only when two terms tie at the minimum valuation.',
+      'For a positive integer $n$, $v_p(n)$ counts its trailing zeros in base $p$. Adding a number with $2$ trailing zeros to one with $5$ trailing zeros yields a sum with $2$ trailing zeros; extra trailing zeros can arise only when two terms tie at the minimum valuation.',
     steps: [
       {
         label: '1. Trailing zeros in base p and extension to Q',
         math: [
           'v_2(72) = v_2(2^3 \\cdot 9) = 3, \\qquad v_3(72) = 2, \\qquad v_5(72) = 0, \\qquad v_p\\!\\left(\\frac{a}{b}\\right) = v_p(a) - v_p(b)',
         ],
-        note: 'Extending $v_p$ to rational numbers by $v_p(a/b) = v_p(a) - v_p(b)$ gives a prime-by-prime integrality criterion: a rational number $q$ is an integer if and only if $v_p(q) \\ge 0$ for every prime $p$.',
+        note: 'Extending $v_p$ to rational numbers by $v_p(a/b) = v_p(a) - v_p(b)$ (with $v_p(0) := +\\infty$) gives a prime-by-prime integrality criterion: a rational number $q$ is an integer if and only if $v_p(q) \\ge 0$ for every prime $p$.',
         tag: 'b80-rat',
         chips: [{ text: '$q \\in \\mathbb{Z} \\iff \\forall p,\\; v_p(q) \\ge 0$', tone: 'blue', tag: 'b80-rat' }],
       },
       {
         label: '2. Unique Minimum Principle: why a single lowest valuation dominates',
         math: [
-          'v_p(a) < v_p(b) \\implies v_p(a + b) = v_p(a) \\qquad (\\text{factor out } p^{v_p(a)} \\text{ to get } u + p^{\\ge 1}w \\not\\equiv 0 \\pmod{p})',
+          'a = p^k u,\\; b = p^\\ell w \\; (k < \\ell,\\; p \\nmid u, w) \\implies a + b = p^k\\bigl(u + p^{\\ell - k} w\\bigr) \\implies v_p(a + b) = k = v_p(a)',
         ],
-        note: 'Factoring out $p^k$ where $k = v_p(a) < v_p(b)$ leaves a unit $u$ ($p \\nmid u$) plus a multiple of $p$, so the quotient is not divisible by $p$. For instance, among $\\{1, 2, \\dots, n\\}$ ($n \\ge 2$) the largest power of $2$ appears once, so $1 + 1/2 + \\dots + 1/n$ has negative $2$-adic valuation and cannot be an integer.',
+        note: 'Factoring out $p^k$ where $k = v_p(a) < v_p(b)$ leaves a unit $u$ ($p \\nmid u$) plus a multiple of $p$, so the quotient is not divisible by $p$; clearing a common denominator lifts this rule to all of $\\mathbb{Q}$. For instance, among $\\{1, 2, \\dots, n\\}$ ($n \\ge 2$) the largest power of $2$ appears once, so $1 + 1/2 + \\dots + 1/n$ has negative $2$-adic valuation and cannot be an integer.',
         isKeyManipulation: true,
         tag: 'b80-min',
         chips: [{ text: 'Unique minimum determines $v_p$ of the sum', tone: 'gold', tag: 'b80-min' }],
@@ -52,7 +52,7 @@ export const CH08_BRIDGES: ProofItemData[] = [
         math: [
           'x, y \\text{ odd, } n \\text{ even} \\implies v_2(x^n - y^n) = v_2(x - y) + v_2(x + y) + v_2(n) - 1',
         ],
-        note: 'For $p = 2$ and even $n$, factoring $x^2 - y^2 = (x - y)(x + y)$ brings $x + y$ into play at the first doubling step. The simpler formula $v_2(x - y) + v_2(n)$ holds for even $n$ only under the stronger condition $4 \\mid (x - y)$, where $v_2(x + y) = 1$.',
+        note: 'For $p = 2$ and even $n$, factoring $x^2 - y^2 = (x - y)(x + y)$ brings $x + y$ into play at the first doubling step; the simpler formula $v_2(x - y) + v_2(n)$ holds for even $n$ only under the stronger condition $4 \\mid (x - y)$, where $v_2(x + y) = 1$. Meanwhile, for odd $n$ we get $v_2(x^n \\mp y^n) = v_2(x \\mp y)$ with no lift, and for even $n$ the sum $x^n + y^n$ always satisfies $v_2(x^n + y^n) = 1$.',
         tag: 'b80-p2',
         chips: [{ text: '$p = 2$, even $n$: include $v_2(x+y) - 1$', tone: 'green', tag: 'b80-p2' }],
       },
@@ -84,7 +84,7 @@ export const CH08_BRIDGES: ProofItemData[] = [
     keyIdea:
       'Every base-$p$ carry replaces $p$ units in digit $i$ by $1$ unit in digit $i + 1$ (a net drop of $p - 1$ in $S_p$), while in LTE odd primes satisfy $(x^p - y^p)/(x - y) \\equiv p x^{p-1} \\pmod{p^2}$ because $p - 1 \\ge 2$, whereas at $p = 2$ we have $p - 1 = 1$.',
     whyItWorks:
-      'In base $p$, carrying $1$ from column $i$ to column $i + 1$ subtracts $p$ from column $i$ and adds $1$ to column $i + 1$, lowering the sum of digits by $p - 1$. In $(y + d)^p - y^p = p y^{p-1} d + \\dots + d^p$ with $p \\mid d$, odd $p$ forces $v_p(d^p) \\ge p \\cdot v_p(d) > v_p(d) + 1$, whereas for $p = 2$ and $v_2(d) = 1$, the two terms $2yd$ and $d^2$ tie at $2$-adic valuation $2$.',
+      'In base $p$, carrying $1$ from column $i$ to column $i + 1$ subtracts $p$ from column $i$ and adds $1$ to column $i + 1$, lowering the sum of digits by $p - 1$. In $(y + d)^p - y^p = p y^{p-1} d + \\dots + d^p$ with $p \\mid d$ and $p \\nmid y$, odd $p$ forces $v_p(d^p) = p \\cdot v_p(d) \\ge v_p(d) + 2 > v_p(d) + 1$, whereas for $p = 2$ and $v_2(d) = 1$, the two terms $2yd$ and $d^2$ tie at $2$-adic valuation $2$.',
     steps: [
       {
         label: '1. Why each base-p carry reduces the digit sum by p − 1',

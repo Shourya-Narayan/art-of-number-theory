@@ -24,7 +24,7 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '8/bridge-8.1': {
     whyItWorks:
-      'Each base-$p$ carry trades $p$ units in column $i$ for $1$ unit in column $i + 1$, lowering the digit sum by $p - 1$ per carry (linking Legendre’s formula directly to Kummer’s theorem). At $p = 2$, the exponent $p - 1 = 1$ no longer forces $4 \\mid d^p$ in $(y + d)^p - y^p$, so $x + y$ contributes extra factors of $2$ whenever $x \\equiv -y \\pmod{4}$.',
+      'Each base-$p$ carry trades $p$ units in column $i$ for $1$ unit in column $i + 1$, lowering the digit sum by $p - 1$ per carry (linking Legendre’s formula directly to Kummer’s theorem). At $p = 2$, the exponent $p - 1 = 1$ no longer forces $p^2 \\mid d^{p-1}$ in the quotient $(x^p - y^p)/(x - y)$ (equivalently, $v_2(d^2) = 2$ ties $v_2(2yd) = 2$ when $v_2(d) = 1$), so $x + y$ contributes extra factors of $2$ whenever $x \\equiv -y \\pmod{4}$.',
     toyExample: {
       title: 'Two Side-by-Side Checks: Base-3 Carries in C(11, 5) & the p = 2 LTE Jump',
       setup: 'Add $5 = (12)_3$ and $6 = (20)_3$ in base $3$, and compare $v_2(3^2 - 1^2)$ with odd-prime LTE:',
@@ -63,7 +63,7 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '8/thm-8.3': {
     whyItWorks:
-      'Factor out the smaller prime power $p^{v_p(a)}$ from $a + b$: the first term becomes a unit coprime to $p$ while the second stays divisible by $p$, so their sum cannot gain any extra factor of $p$.',
+      'When $v_p(a) < v_p(b)$, factoring out the smaller prime power $p^{v_p(a)}$ from $a + b$ leaves a unit coprime to $p$ plus a multiple of $p$, so their sum cannot gain any extra factor of $p$.',
     toyExample: {
       title: 'Why 1 + 1/2 + 1/3 + 1/4 Is Not an Integer',
       setup: 'Inspect the $2$-adic valuation of each term:',
@@ -219,7 +219,7 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     whyItWorks:
       'Prime valuation behaves like a logarithm at each prime $p$: products become sums ($v_p(ab) = v_p(a) + v_p(b)$), divisibility becomes coordinatewise $\\le$, and $\\gcd$/$\\operatorname{lcm}$ become $\\min$/$\\max$ at every prime.',
     toyExample: {
-      title: 'Checking v_p(gcd) = min and v_p(lcm) = max at p = 2',
+      title: 'Checking vₚ(gcd) = min and vₚ(lcm) = max at p = 2',
       setup: 'Take $a = 24 = 2^3 \\cdot 3$ and $b = 36 = 2^2 \\cdot 3^2$, and compare their $2$-adic exponents:',
       math: ['v_2(\\gcd(24, 36)) = v_2(12) = 2 = \\min(3, 2), \\qquad v_2(\\operatorname{lcm}(24, 36)) = v_2(72) = 3 = \\max(3, 2)'],
       result: 'Because $\\min(x, y) + \\max(x, y) = x + y$, the identity $\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$ holds one prime at a time.',
@@ -248,7 +248,7 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       question: 'What is $v_5(11^7 - 1)$?',
       options: ['$1$', '$2$', '$7$'],
       answerIndex: 0,
-      explanation: 'Since $5 \\mid (11 - 1) = 10$ ($v_5(10) = 1$) and $5 \\nmid 7$, Lemma 8.7 gives $v_5(11^7 - 1) = v_5(11 - 1) = 1$.',
+      explanation: 'Since $5 \\mid (11 - 1) = 10$ ($v_5(10) = 1$), $5 \\nmid 11, 1$, and $5 \\nmid 7$, Lemma 8.7 gives $v_5(11^7 - 1) = v_5(11 - 1) = 1$.',
     },
   },
   '8/lem-8.8': {
