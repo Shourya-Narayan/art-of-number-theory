@@ -45,6 +45,61 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: '$q \\ge 2 \\implies q^4 + 4 \\text{ composite}$', tone: 'green', tag: 'sg217-b' }],
       },
     ],
+    altSolutions: [
+      {
+        title: "Alt: Gaussian Integer Factorization in ℤ[i] (Origin of Sophie Germain)",
+        summary: "Factor $n^4 + 4$ over the Gaussian integers $\\mathbb{Z}[i]$ into four linear factors and take complex-conjugate norms to derive both integer factors naturally.",
+        steps: [
+          {
+            label: "1. Split n⁴ + 4 into conjugate Gaussian factors",
+            math: [
+              "n^4 + 4 = (n^2 + 2i)(n^2 - 2i)"
+            ],
+            note: "Treating $4 = -(2i)^2$ turns $n^4 + 4$ immediately into a difference of squares over $\\mathbb{Z}[i]$. Because $2i = (1 + i)^2$, each quadratic factor splits further into linear Gaussian factors.",
+            tag: "we-2.17-alt-1",
+            chips: [
+              {
+                text: "$2i = (1 + i)^2$ in $\\mathbb{Z}[i]$",
+                tone: "blue",
+                tag: "we-2.17-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Factor n² + 2i and pair each factor with its conjugate",
+            math: [
+              "n^2 + 2i = n^2 - (1 - i)^2 = (n - 1 + i)(n + 1 - i)",
+              "n^4 + 4 = |n - 1 + i|^2 \\cdot |n + 1 - i|^2 = \\bigl((n - 1)^2 + 1\\bigr)\\bigl((n + 1)^2 + 1\\bigr)"
+            ],
+            note: "Writing $-2i = (1 - i)^2$ splits $n^2 + 2i = (n - 1 + i)(n + 1 - i)$, and multiplying by the complex conjugate $n^2 - 2i$ pairs each Gaussian linear factor with its conjugate into positive integer norms.",
+            isKeyManipulation: true,
+            tag: "we-2.17-alt-2",
+            chips: [
+              {
+                text: "Norms yield integer factors",
+                tone: "violet",
+                tag: "we-2.17-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Read off primality directly from the norm sizes",
+            math: [
+              "n \\ge 2 \\implies (n - 1)^2 + 1 \\ge 2 \\text{ and } (n + 1)^2 + 1 \\ge 10 \\implies n^4 + 4 \\text{ composite}"
+            ],
+            note: "Once expressed as a product of two norms, $(n - 1)^2 + 1 = 1$ holds only at $n = 1$ (giving $5$), and every prime $q \\ge 2$ forces $q^4 + 4$ composite, finishing both parts.",
+            tag: "we-2.17-alt-3",
+            chips: [
+              {
+                text: "Unique prime at $n = 1$",
+                tone: "green",
+                tag: "we-2.17-alt-3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     takeaway:
       'Whenever an expression has the shape $A^4 + 4B^4$ (such as $n^4 + 4$ or $4^m + m^4$ for odd $m$), Sophie Germain\'s factorization reduces primality to checking when the smaller factor can equal $1$.',
     pitfall:
@@ -251,6 +306,61 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         tag: 'a87-ans',
         chips: [{ text: '$7 \\times 10 = 70$', tone: 'green', tag: 'a87-ans' }],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt: Complement Counting on Nested Exponent Cubes and Squares",
+        summary: "Count valid exponent tuples at each prime by subtracting forbidden inner boxes from $[0, e]^k$ instead of enumerating boundary faces case by case.",
+        steps: [
+          {
+            label: "1. Count p = 2 via square-shell subtraction",
+            math: [
+              "x_3 = 4,\\quad \\max(x_1, x_2) = 3 \\implies (x_1, x_2) \\in \\{0, 1, 2, 3\\}^2 \\setminus \\{0, 1, 2\\}^2",
+              "\\text{Count at } p = 2:\\; 4^2 - 3^2 = 16 - 9 = 7"
+            ],
+            note: "Because $\\max(x_1, x_2) = 3 < 4$, both $x_1$ and $x_2$ lie in $\\{0, 1, 2, 3\\}$, forcing $x_3 = 4$ to achieve the remaining two maxima. Requiring $\\max(x_1, x_2) = 3$ removes the inner $3 \\times 3$ grid from the $4 \\times 4$ grid.",
+            tag: "we-2.20-alt-1",
+            chips: [
+              {
+                text: "$4^2 - 3^2 = 7$",
+                tone: "blue",
+                tag: "we-2.20-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Count p = 5 via cube-shell subtraction",
+            math: [
+              "\\#\\{\\text{at least two } y_i = 3\\} = 4^3 - 3^3 - 3 \\cdot 3^2 = 64 - 27 - 27 = 10"
+            ],
+            note: "At $p = 5$, all three pairwise maxima equal $3$, which holds if and only if at least two coordinates of $(y_1, y_2, y_3) \\in \\{0, 1, 2, 3\\}^3$ equal $3$. Subtracting the $3^3$ triples with zero $3$s and the $3 \\cdot 3^2$ triples with exactly one $3$ leaves $10$.",
+            isKeyManipulation: true,
+            tag: "we-2.20-alt-2",
+            chips: [
+              {
+                text: "$4^3 - 3^3 - 3 \\cdot 3^2 = 10$",
+                tone: "gold",
+                tag: "we-2.20-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Multiply independent prime counts",
+            math: [
+              "\\text{Total ordered triples} = 7 \\times 10 = 70"
+            ],
+            note: "Because $v_2$ and $v_5$ vary independently by Theorem 2.13, multiplying the two box-complement counts yields $70$ ordered triples directly.",
+            tag: "we-2.20-alt-3",
+            chips: [
+              {
+                text: "$70$ triples",
+                tone: "green",
+                tag: "we-2.20-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'In counting problems with simultaneous $\\gcd$ or $\\operatorname{lcm}$ conditions, count the valid exponent tuples one prime at a time and multiply: pairwise maxima $(e, e, e)$ give $3e + 1$ triples, while $(e_1, e_2, e_2)$ with $e_1 < e_2$ fixes the third coordinate at $e_2$ and gives $2e_1 + 1$ choices.',
@@ -480,6 +590,60 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         tag: 'harm2-odd',
         chips: [{ text: '$LS = \\text{odd} + \\text{even} \\implies S \\notin \\mathbb{Z}$', tone: 'green', tag: 'harm2-odd' }],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt: Local 2-adic Denominator Split Without Computing lcm",
+        summary: "Separate the unique maximal $2$-power term $1/(2^e u)$ from the sum of all remaining terms $A/(2^{e-1} B)$ directly, avoiding $\\operatorname{lcm}(m, \\dots, m + n)$.",
+        steps: [
+          {
+            label: "1. Isolate the unique term with maximal 2-adic valuation e ≥ 1",
+            math: [
+              "S = \\frac{1}{2^e u} + \\sum_{\\substack{k = m \\\\ k \\neq 2^e u}}^{m + n} \\frac{1}{k} = \\frac{1}{2^e u} + \\frac{A}{2^{e-1} B} \\qquad (u, B \\text{ odd})"
+            ],
+            note: "As before, a unique integer $2^e u \\in [m, m + n]$ achieves the maximum $e = \\max v_2(k) \\ge 1$ with $u$ odd. Every other denominator $k$ satisfies $v_2(k) \\le e - 1$, so summing all remaining fractions produces a rational number whose denominator is divisible by at most $2^{e-1}$.",
+            tag: "we-2.23-alt-1",
+            chips: [
+              {
+                text: "Split $2^e u$ from rest",
+                tone: "blue",
+                tag: "we-2.23-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Clear everything except one factor of 2",
+            math: [
+              "2^{e-1} u B \\cdot S = \\frac{B}{2} + u A"
+            ],
+            note: "Multiply both sides by the integer $2^{e-1} u B$. If $S$ were an integer, then $2^{e-1} u B S$ and $u A$ would both be integers, forcing their difference $B/2$ to be an integer.",
+            isKeyManipulation: true,
+            tag: "we-2.23-alt-2",
+            chips: [
+              {
+                text: "$B/2 \\in \\mathbb{Z}$ clash",
+                tone: "red",
+                tag: "we-2.23-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Oddness of B yields an immediate contradiction",
+            math: [
+              "B \\text{ odd} \\implies \\frac{B}{2} \\notin \\mathbb{Z} \\implies S \\notin \\mathbb{Z}"
+            ],
+            note: "Because $B$ is a product of odd parts of denominators, $B$ is odd and $B/2$ cannot be an integer. This proves $S \\notin \\mathbb{Z}$ locally in the ring of odd-denominator fractions $\\mathbb{Z}_{(2)}$.",
+            tag: "we-2.23-alt-3",
+            chips: [
+              {
+                text: "$S \\notin \\mathbb{Z}$",
+                tone: "green",
+                tag: "we-2.23-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'Compare with Problem L3.4 in Chapter 1: using Theorem 2.13 to track $v_2(L)$ directly turns the harmonic-slice argument into a short check that one summand $L/a$ is odd while all others are even.',

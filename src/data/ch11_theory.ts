@@ -1113,7 +1113,8 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     title: 'Farey Sequences, Unimodular Neighbors & Mediant Approximation',
     kind: 'Thm',
     stage: 'Thm',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'farey-mediant-tree',
     source: 'Burton §15.4 Thm 15.10–15.11 (Farey Fractions)',
     priority: 'low-prob',
     statement:

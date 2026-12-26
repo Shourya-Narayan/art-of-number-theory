@@ -223,6 +223,60 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Infinitely many $p \\equiv 1 \\pmod{4}$', tone: 'gold', tag: 'contra-1mod4' }],
       },
     ],
+    altSolutions: [
+      {
+        title: "Alt: Pure Multiplicative Order Proof (Without Legendre Symbols)",
+        summary: "Read off $\\operatorname{ord}_p(n) = 4$ straight from $n^2 \\equiv -1 \\pmod{p}$ and apply Theorem 9.2 to get $4 \\mid (p - 1)$ without ever introducing quadratic residues.",
+        steps: [
+          {
+            label: "1. Lock ordₚ(n) = 4 directly from n² ≡ −1 (mod p)",
+            math: [
+              "p \\mid (n^2 + 1) \\; (p \\text{ odd}) \\implies n^2 \\equiv -1 \\not\\equiv 1 \\pmod{p}, \\qquad n^4 \\equiv (-1)^2 = 1 \\pmod{p}"
+            ],
+            note: "Because $p$ is odd, $-1 \\not\\equiv 1 \\pmod{p}$, so $n^2 \\not\\equiv 1 \\pmod{p}$ while $n^4 \\equiv 1 \\pmod{p}$. Thus $\\operatorname{ord}_p(n)$ divides $4$ without dividing $2$, pinning $\\operatorname{ord}_p(n) = 4$.",
+            isKeyManipulation: true,
+            tag: "we-9.23-alt-1",
+            chips: [
+              {
+                text: "$\\operatorname{ord}_p(n) = 4$",
+                tone: "blue",
+                tag: "we-9.23-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Invoke order divisibility to force p ≡ 1 (mod 4)",
+            math: [
+              "4 = \\operatorname{ord}_p(n) \\mid (p - 1) \\implies p \\equiv 1 \\pmod{4}"
+            ],
+            note: "By Theorem 9.2 and Fermat’s Little Theorem, $\\operatorname{ord}_p(n) \\mid (p - 1)$, giving $p \\equiv 1 \\pmod{4}$ immediately without referencing Euler’s Criterion or the First Supplement.",
+            tag: "we-9.23-alt-2",
+            chips: [
+              {
+                text: "$4 \\mid (p - 1)$",
+                tone: "gold",
+                tag: "we-9.23-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Finish Euclid’s infinitude argument via N = (2p₁ ⋯ pₖ)² + 1",
+            math: [
+              "q \\mid N = (2p_1 \\cdots p_k)^2 + 1 \\implies q \\text{ odd},\\; q \\notin \\{p_1, \\dots, p_k\\},\\; q \\equiv 1 \\pmod{4}"
+            ],
+            note: "This order proof scales directly to $n^{2^m} + 1$ (WE 9.24 and L3.2) where Legendre symbols no longer suffice, because $\\operatorname{ord}_p(n) = 2^{m+1}$ works identically for every $m \\ge 1$.",
+            tag: "we-9.23-alt-3",
+            chips: [
+              {
+                text: "Generalizes to $2^{m+1}$",
+                tone: "green",
+                tag: "we-9.23-alt-3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     takeaway:
       'Whereas the linear expression $4P - 1$ suffices to produce primes congruent to $3 \\pmod{4}$ (Thm 2.10), forcing primes into $1 \\pmod{4}$ requires a quadratic polynomial: $(2P)^2 + 1$ guarantees that every prime factor makes $-1$ a quadratic residue.',
     pitfall:
@@ -323,6 +377,62 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
         chips: [{ text: '$x \\equiv 20, 33 \\pmod{53}$', tone: 'gold', tag: 'roots-20-33' }],
       },
     ],
+    altSolutions: [
+      {
+        title: "Alt: Explicit √(−1) Mod 53 from 53 = 7² + 2² (Avoiding 2¹³ Calculation)",
+        summary: "Use $53 = 7^2 + 2^2$ to read off $i \\equiv 7 \\cdot 2^{-1} \\equiv 30 \\pmod{53}$ satisfying $i^2 \\equiv -1$, then take $x_0 \\equiv 30 \\cdot 29^7 \\equiv 33 \\pmod{53}$ directly.",
+        steps: [
+          {
+            label: "1. Read off a square root of −1 modulo 53 from 53 = 7² + 2²",
+            math: [
+              "53 = 7^2 + 2^2 \\implies 7^2 \\equiv -2^2 \\pmod{53} \\implies (7 \\cdot 2^{-1})^2 \\equiv -1 \\pmod{53}",
+              "2^{-1} \\equiv 27 \\pmod{53} \\implies i_0 := 7 \\cdot 27 = 189 \\equiv 30 \\pmod{53} \\quad (30^2 = 900 \\equiv -1)"
+            ],
+            note: "Because $53 \\equiv 1 \\pmod{4}$, writing $53 = 7^2 + 2^2$ gives a square root of $-1$ modulo $53$ immediately without searching for a quadratic non-residue or evaluating $2^{13} \\bmod 53$.",
+            isKeyManipulation: true,
+            tag: "we-9.25-alt-1",
+            chips: [
+              {
+                text: "$30^2 \\equiv -1 \\pmod{53}$",
+                tone: "blue",
+                tag: "we-9.25-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Compute 29⁷ mod 53 and check 29¹³ ≡ −1",
+            math: [
+              "29^2 = 841 \\equiv -7,\\quad 29^4 \\equiv 49 \\equiv -4,\\quad 29^6 \\equiv 28,\\quad 29^7 \\equiv 28 \\cdot 29 = 812 \\equiv 17 \\pmod{53}"
+            ],
+            note: "Since $29^{13} = (29^7)(29^6) \\equiv 17 \\cdot 28 = 476 = 9 \\cdot 53 - 1 \\equiv -1 \\pmod{53}$, multiplying $29^{14} \\equiv -29$ by $i_0^2 = 30^2 \\equiv -1$ cancels the negative sign.",
+            tag: "we-9.25-alt-2",
+            chips: [
+              {
+                text: "$29^7 \\equiv 17 \\pmod{53}$",
+                tone: "gold",
+                tag: "we-9.25-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Multiply by i₀ = 30 to obtain x₀ ≡ 33 (mod 53)",
+            math: [
+              "(30 \\cdot 29^7)^2 \\equiv (-1)(29^{13} \\cdot 29) \\equiv (-1)(-1)29 = 29 \\pmod{53}",
+              "x_0 \\equiv 30 \\cdot 17 = 510 \\equiv 33 \\pmod{53} \\implies x \\equiv 33, 20 \\pmod{53}"
+            ],
+            note: "Whenever $p = a^2 + b^2$ is easy to spot for $p \\equiv 5 \\pmod{8}$, $i_0 \\equiv ab^{-1} \\pmod{p}$ gives a fast one-line square root $x_0 \\equiv i_0 \\cdot a^{(p+3)/8}$ whenever $a^{(p-1)/4} \\equiv -1$.",
+            tag: "we-9.25-alt-3",
+            chips: [
+              {
+                text: "$x \\equiv 33, 20 \\pmod{53}$",
+                tone: "green",
+                tag: "we-9.25-alt-3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     takeaway:
       'For any prime $p \\equiv 5 \\pmod{8}$ and quadratic residue $a$, check $a^{(p-1)/4} \\pmod{p}$: if it equals $+1$, then $x \\equiv a^{(p+3)/8}$ is a square root; if it equals $-1$, multiplying by $2^{(p-1)/2} \\equiv -1$ gives the explicit root $x \\equiv 2^{(p-1)/4} a^{(p+3)/8} \\pmod{p}$.',
     pitfall:
@@ -376,6 +486,61 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
         tag: 'case-c-nonzero',
         chips: [{ text: '$N_p(c) = p - \\left(\\frac{-1}{p}\\right) \\ge 2$', tone: 'gold', tag: 'case-c-nonzero' }],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt (c ≢ 0): Rational Stereographic Parametrization of the Circle in 𝔽ₚ²",
+        summary: "Pick one point $(x_0, y_0)$ on $x^2 + y^2 \\equiv c \\pmod{p}$ via Pigeonhole, then sweep lines of slope $t \\in \\mathbb{F}_p \\cup \\{\\infty\\}$ to count all points geometrically without character sums.",
+        steps: [
+          {
+            label: "1. Find a base point (x₀, y₀) on the circle by Pigeonhole",
+            math: [
+              "|\\{x^2 : x \\in \\mathbb{F}_p\\}| = \\frac{p + 1}{2}, \\qquad |\\{c - y^2 : y \\in \\mathbb{F}_p\\}| = \\frac{p + 1}{2}",
+              "\\frac{p + 1}{2} + \\frac{p + 1}{2} = p + 1 > p \\implies \\exists\\, (x_0, y_0) \\in \\mathbb{F}_p^2:\\; x_0^2 + y_0^2 \\equiv c \\pmod{p}"
+            ],
+            note: "Both sets have size $(p + 1)/2$ inside the $p$-element field $\\mathbb{F}_p$, so Pigeonhole forces them to overlap at some point $(x_0, y_0)$ on the circle (already proving every $c$ is a sum of two squares in $\\mathbb{F}_p$).",
+            tag: "we-9.26-alt-1",
+            chips: [
+              {
+                text: "Pigeonhole yields base $(x_0, y_0)$",
+                tone: "blue",
+                tag: "we-9.26-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Intersect every line y − y₀ = t(x − x₀) with the circle",
+            math: [
+              "(1 + t^2)(x - x_0) \\equiv -2(x_0 + t y_0) \\pmod{p}"
+            ],
+            note: "Substituting $y = y_0 + t(x - x_0)$ into $x^2 + y^2 \\equiv x_0^2 + y_0^2 \\pmod{p}$ and factoring out $x - x_0$ gives a linear equation for the second intersection point $(x, y)$. Whenever $1 + t^2 \\not\\equiv 0 \\pmod{p}$, each slope $t \\in \\mathbb{F}_p$ produces a unique circle point (the tangent slope recovers $(x_0, y_0)$, and the vertical slope $t = \\infty$ gives $(x_0, -y_0)$).",
+            isKeyManipulation: true,
+            tag: "we-9.26-alt-2",
+            chips: [
+              {
+                text: "Bijection with $1 + t^2 \\not\\equiv 0$",
+                tone: "violet",
+                tag: "we-9.26-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Subtract the forbidden asymptotic slopes t² ≡ −1 (mod p)",
+            math: [
+              "\\#\\{t \\in \\mathbb{F}_p : t^2 \\equiv -1\\} = 1 + \\left(\\frac{-1}{p}\\right) \\implies N_p(c) = (p + 1) - \\left(1 + \\left(\\frac{-1}{p}\\right)\\right) = p - \\left(\\frac{-1}{p}\\right)"
+            ],
+            note: "Out of the $p + 1$ slopes in $\\mathbb{F}_p \\cup \\{\\infty\\}$, the only ones yielding no second finite point satisfy $1 + t^2 \\equiv 0 \\pmod{p}$ (where $x_0 + ty_0 \\not\\equiv 0$ because $c \\neq 0$). Subtracting those $1 + (-1/p)$ slopes leaves $p - (-1/p)$ points.",
+            tag: "we-9.26-alt-3",
+            chips: [
+              {
+                text: "$N_p(c) = p - (-1/p)$",
+                tone: "green",
+                tag: "we-9.26-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'Factoring $a^2$ out of $\\left(\\frac{a(c - a)}{p}\\right) = \\left(\\frac{ca^{-1} - 1}{p}\\right)$ converts a quadratic character sum into a complete sum missing one residue, a standard technique for counting points on quadratic curves over $\\mathbb{F}_p$.',

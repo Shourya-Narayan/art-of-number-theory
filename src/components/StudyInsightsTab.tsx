@@ -3,15 +3,18 @@ import {
   BookOpen,
   Download,
   Flame,
+  Lightbulb,
   Play,
   Search,
   Sparkles,
   Target,
 } from 'lucide-react';
-import { memo, useMemo, useState } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
 import { ALL_PROOF_ITEMS } from '../data/catalogIndex';
 import type { ContentId } from '../data/contentIdentity';
+import { loadProof } from '../data/loadProof';
 import type { ProofSummary } from '../data/types';
+import { MathText } from './MathText';
 import type {
   ItemLearningSummary,
   LearningEvent,
@@ -61,6 +64,28 @@ export const StudyInsightsTab = memo(function StudyInsightsTab({
 }: StudyInsightsTabProps) {
   const [techSort, setTechSort] = useState<'weakest' | 'chapter'>('weakest');
   const [exportNotice, setExportNotice] = useState<string | null>(null);
+  const [openHints, setOpenHints] = useState<Record<string, boolean>>({});
+  const [loadedHints, setLoadedHints] = useState<Record<string, string | null>>({});
+  const [loadingHints, setLoadingHints] = useState<Record<string, boolean>>({});
+
+  const handleToggleMistakeHint = useCallback(
+    (cid: ContentId, item: ProofSummary) => {
+      setOpenHints((prev) => ({ ...prev, [cid]: !prev[cid] }));
+      if (cid in loadedHints || loadingHints[cid]) return;
+      setLoadingHints((prev) => ({ ...prev, [cid]: true }));
+      loadProof(item)
+        .then(({ item: full }) => {
+          setLoadedHints((prev) => ({ ...prev, [cid]: full.hint ?? null }));
+        })
+        .catch(() => {
+          setLoadedHints((prev) => ({ ...prev, [cid]: null }));
+        })
+        .finally(() => {
+          setLoadingHints((prev) => ({ ...prev, [cid]: false }));
+        });
+    },
+    [loadedHints, loadingHints]
+  );
 
   const insights = useMemo(
     () =>
@@ -232,36 +257,85 @@ export const StudyInsightsTab = memo(function StudyInsightsTab({
             solutions, and shaky self-ratings collect here automatically.
           </p>
         ) : (
-          <div className="space-y-1.5 max-h-[210px] overflow-y-auto pr-0.5">
-            {insights.mistakes.slice(0, 12).map((entry) => (
-              <button
-                key={entry.contentId}
-                type="button"
-                onClick={() => onSelectProofItem(entry.item)}
-                className="w-full text-left rounded-lg px-2.5 py-2 bg-[var(--island-bg)] border border-[var(--island-border)] hover:border-[var(--accent-border)] transition-colors cursor-pointer space-y-1"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11.5px] font-bold text-[var(--ink)] truncate">
-                    Ch.{entry.item.chapter} · {entry.item.badge} {entry.item.title}
-                  </span>
-                  {entry.item.isPyq && (
-                    <span className="shrink-0 px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-[var(--gold-soft)] text-[var(--gold)]">
-                      PYQ
-                    </span>
+          <div className="space-y-1.5 max-h-[240px] overflow-y-auto pr-0.5">
+            {insights.mistakes.slice(0, 12).map((entry) => {
+              const isProblem =
+                entry.item.kind === 'WE' ||
+                entry.item.kind === 'L1' ||
+                entry.item.kind === 'L2' ||
+                entry.item.kind === 'L3';
+              const isHintOpen = Boolean(openHints[entry.contentId]);
+              const isHintLoading = Boolean(loadingHints[entry.contentId]);
+              const hintText = loadedHints[entry.contentId];
+
+              return (
+                <div
+                  key={entry.contentId}
+                  className="rounded-lg px-2.5 py-2 bg-[var(--island-bg)] border border-[var(--island-border)] hover:border-[var(--accent-border)] transition-colors space-y-1.5"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onSelectProofItem(entry.item)}
+                      className="min-w-0 flex-1 text-left cursor-pointer bg-transparent border-0 p-0"
+                    >
+                      <span className="block text-[11.5px] font-bold text-[var(--ink)] truncate">
+                        Ch.{entry.item.chapter} · {entry.item.badge} {entry.item.title}
+                      </span>
+                    </button>
+                    <div className="flex items-center gap-1 shrink-0">
+                      {isProblem && (
+                        <button
+                          type="button"
+                          onClick={() => handleToggleMistakeHint(entry.contentId, entry.item)}
+                          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9.5px] font-bold border cursor-pointer transition-colors ${
+                            isHintOpen
+                              ? 'bg-[var(--gold-soft)] text-[var(--gold)] border-[var(--gold)]/45'
+                              : 'bg-[var(--bg)] text-[var(--muted)] border-[var(--island-border)] hover:text-[var(--gold)]'
+                          }`}
+                          title="Preview spoiler-free opening hint"
+                        >
+                          <Lightbulb size={9} />
+                          <span>{isHintOpen ? 'Hide Hint' : 'Peek Hint'}</span>
+                        </button>
+                      )}
+                      {entry.item.isPyq && (
+                        <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-[var(--gold-soft)] text-[var(--gold)]">
+                          PYQ
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1 flex-wrap">
+                    {entry.reasons.map((reason) => (
+                      <span
+                        key={reason}
+                        className="px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-[var(--red-soft)] text-[var(--red)]"
+                      >
+                        {reason}
+                      </span>
+                    ))}
+                  </div>
+                  {isProblem && isHintOpen && (
+                    <div
+                      data-testid="mistake-hint-callout"
+                      className="rounded-md px-2.5 py-1.5 bg-[var(--gold-soft)]/55 border border-[var(--gold)]/35 text-[11px] text-[var(--ink)] leading-relaxed"
+                    >
+                      {isHintLoading ? (
+                        <span className="text-[var(--muted)]">Loading hint…</span>
+                      ) : hintText ? (
+                        <>
+                          <strong className="text-[var(--gold)] mr-1">Hint:</strong>
+                          <MathText text={hintText} disableLinks />
+                        </>
+                      ) : (
+                        <span className="text-[var(--muted)]">Open item to view full prompt.</span>
+                      )}
+                    </div>
                   )}
                 </div>
-                <div className="flex items-center gap-1 flex-wrap">
-                  {entry.reasons.map((reason) => (
-                    <span
-                      key={reason}
-                      className="px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-[var(--red-soft)] text-[var(--red)]"
-                    >
-                      {reason}
-                    </span>
-                  ))}
-                </div>
-              </button>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

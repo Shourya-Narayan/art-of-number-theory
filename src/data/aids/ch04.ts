@@ -345,4 +345,146 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       explanation: 'Theorem 4.7 requires pairwise coprime moduli $A_1, \\dots, A_n$ (and similarly $B_1, \\dots, B_n$), which is guaranteed when no prime is reused in the $n \\times n$ grid.',
     },
   },
+  '4/we-4.16': {
+    toyExample: {
+      title: 'Prime-Power Splitting on x ≡ 1 (mod 6), x ≡ 7 (mod 10)',
+      setup: 'Split $6 = 2 \\cdot 3$ and $10 = 2 \\cdot 5$ to test overlap at $p = 2$ before running CRT:',
+      math: [
+        'x \\equiv 1 \\pmod{2} \\text{ and } x \\equiv 7 \\equiv 1 \\pmod{2} \\;(\\text{compatible!})',
+        'x \\equiv 1 \\pmod{2},\\; x \\equiv 1 \\pmod{3},\\; x \\equiv 2 \\pmod{5} \\implies x \\equiv 7 \\pmod{30}',
+      ],
+      result: 'Splitting into prime powers verifies compatibility at shared primes and drops redundant lower powers automatically.',
+    },
+    quickCheck: {
+      question: 'Does the non-coprime system $x \\equiv 5 \\pmod{12}$ and $x \\equiv 11 \\pmod{18}$ admit an integer solution?',
+      options: [
+        'No, because $\\gcd(12, 18) = 6 > 1$',
+        'No, because $5 \\not\\equiv 11 \\pmod{12}$',
+        'Yes: $5 \\equiv 11 \\pmod{6}$ satisfies compatibility, giving the unique class $x \\equiv 29 \\pmod{36}$',
+      ],
+      answerIndex: 2,
+      explanation: 'Non-coprime moduli do not prevent solutions. Compatibility requires $a_1 \\equiv a_2 \\pmod{\\gcd(m_1, m_2)}$; here $11 - 5 = 6$ is divisible by $\\gcd(12, 18) = 6$, yielding $x \\equiv 29 \\pmod{36}$.',
+    },
+  },
+  '4/we-4.17': {
+    toyExample: {
+      title: 'Modular Cramer’s Rule on a 2 × 2 System Mod 8',
+      setup: 'Solve $3x + y \\equiv 5 \\pmod{8}$ and $x + 2y \\equiv 4 \\pmod{8}$:',
+      math: [
+        '\\Delta = 3(2) - 1(1) = 5, \\qquad 5^{-1} \\equiv 5 \\pmod{8}',
+        'x \\equiv 5(5\\cdot 2 - 1\\cdot 4) = 30 \\equiv 6 \\pmod{8}, \\qquad y \\equiv 5(3\\cdot 4 - 5\\cdot 1) = 35 \\equiv 3 \\pmod{8}',
+      ],
+      result: 'Checking both equations ($3\\cdot 6 + 3 = 21 \\equiv 5$ and $6 + 2\\cdot 3 = 12 \\equiv 4 \\pmod{8}$) confirms the unique solution.',
+    },
+    quickCheck: {
+      question: 'When does a $2 \\times 2$ linear congruence system $ax + by \\equiv r$, $cx + dy \\equiv s \\pmod{16}$ have a unique solution $(x, y) \\pmod{16}$ for every right-hand side $(r, s)$?',
+      options: [
+        'Whenever $\\Delta = ad - bc$ is odd',
+        'Whenever $\\Delta = ad - bc \\neq 0$',
+        'Whenever $a$ and $d$ are both odd',
+      ],
+      answerIndex: 0,
+      explanation: 'By Lemma 4.6, unique solvability holds if and only if $\\gcd(\\Delta, 16) = 1$, which for modulus $16 = 2^4$ means $\\Delta$ is odd.',
+    },
+  },
+  '4/we-4.18': {
+    toyExample: {
+      title: 'Sum Invariant at m = 3 (Works) vs. m = 4 (Fails)',
+      setup: 'Compare $\\sum_{i=1}^m c_i \\equiv \\frac{m(m - 1)}{2} \\pmod{m}$ against $2 \\cdot \\frac{m(m - 1)}{2} \\pmod{m}$:',
+      math: [
+        'm = 3:\\; (0 + 0,\\; 1 + 1,\\; 2 + 2) \\equiv (0, 2, 1) \\pmod{3} \\;(\\text{valid CRS})',
+        'm = 4:\\; \\sum (a_i + b_i) \\equiv 6 + 6 \\equiv 0 \\not\\equiv 2 \\equiv \\sum c_i \\pmod{4} \\;(\\text{impossible!})',
+      ],
+      result: 'Every even $m$ produces a parity mismatch $0 \\not\\equiv m/2 \\pmod{m}$, whereas every odd $m$ succeeds with $a_i = b_i = i$.',
+    },
+    quickCheck: {
+      question: 'For an even modulus $m$, what is the sum $0 + 1 + 2 + \\dots + (m - 1) \\pmod{m}$?',
+      options: ['$0 \\pmod{m}$', '$m/2 \\pmod{m}$', '$1 \\pmod{m}$'],
+      answerIndex: 1,
+      explanation: 'Because $m - 1$ is odd, $\\frac{m}{2}(m - 1) = \\frac{m}{2} \\cdot m - \\frac{m}{2} \\equiv \\frac{m}{2} \\pmod{m}$, which doubles to $0 \\not\\equiv m/2 \\pmod{m}$.',
+    },
+  },
+  '4/we-4.19': {
+    toyExample: {
+      title: 'Wolstenholme Numerator at p = 5 vs. Edge Failure at p = 3',
+      setup: 'Compute $H_{p-1} = \\sum_{k=1}^{p-1} \\frac{1}{k}$ explicitly for $p = 5$ and $p = 3$:',
+      math: [
+        'p = 5:\\; H_4 = 1 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} = \\frac{25}{12} \\implies 5^2 \\mid 25',
+        'p = 3:\\; H_2 = 1 + \\frac{1}{2} = \\frac{3}{2} \\implies 3 \\mid 3 \\text{ but } 3^2 \\nmid 3',
+      ],
+      result: 'At $p = 5$, $\\sum_{j=1}^4 j^2 = 30 \\equiv 0 \\pmod{5}$ supplies the second factor of $5$; at $p = 3$, $\\sum_{j=1}^2 j^2 = 5 \\not\\equiv 0 \\pmod{3}$ because $6$ is not invertible mod $3$.',
+    },
+    quickCheck: {
+      question: 'Where in the proof of $p^2 \\mid \\operatorname{num}(H_{p-1})$ is the hypothesis $p \\ge 5$ actually used?',
+      options: [
+        'To guarantee that $\\sum_{j=1}^{p-1} j^2 = \\frac{(p - 1)p(2p - 1)}{6}$ is divisible by $p$ (which fails when $p \\mid 6$)',
+        'Because $H_{p-1}$ has an odd number of terms for $p = 3$',
+        'Because $k \\mapsto k^{-1}$ is not a bijection modulo $3$',
+      ],
+      answerIndex: 0,
+      explanation: 'For $p = 2$ or $p = 3$, the denominator $6$ cancels the factor $p$ in $p(p - 1)(2p - 1)/6$; for $p \\ge 5$, $\\gcd(6, p) = 1$ keeps the factor $p$ intact.',
+    },
+  },
+  '4/we-4.20': {
+    toyExample: {
+      title: 'Wilson Product Obstruction at p = 5',
+      setup: 'Suppose $a_i b_i$ forms a CRS mod $5$. The single multiple of $5$ must come from pairing $5$ with $5$ (leaving $4$ nonzero classes):',
+      math: [
+        '\\prod_{k \\neq i} (a_k b_k) \\equiv (4!)^2 \\equiv (-1)^2 = +1 \\pmod{5}',
+        '\\text{Yet any reduced residue system satisfies } \\prod_{r=1}^4 r = 4! \\equiv -1 \\pmod{5}',
+      ],
+      result: 'Since $+1 \\not\\equiv -1 \\pmod{p}$ for every odd prime $p$, the products can never form a complete residue system.',
+    },
+    quickCheck: {
+      question: 'Why does the contradiction $(p - 1)!^2 \\equiv (p - 1)! \\pmod{p}$ fail at $p = 2$?',
+      options: [
+        'Because $+1 \\equiv -1 \\pmod{2}$, and indeed $(1, 2) \\cdot (1, 2) = (1, 4) \\equiv (1, 0) \\pmod{2}$ IS a CRS',
+        'Because $2$ has no complete residue system',
+        'Because Wilson’s Theorem is false for $p = 2$',
+      ],
+      answerIndex: 0,
+      explanation: 'Wilson’s Theorem holds for $p = 2$ ($1! \\equiv -1 \\equiv 1 \\pmod{2}$), so $+1 \\equiv -1 \\pmod{2}$ produces no clash and $(1 \\cdot 1, 2 \\cdot 2) \\equiv (1, 0)$ works.',
+    },
+  },
+  '4/we-4.21': {
+    toyExample: {
+      title: 'Two Consecutive Non-Squarefree Integers via (2², 3²)',
+      setup: 'Solve $n + 1 \\equiv 0 \\pmod{4}$ and $n + 2 \\equiv 0 \\pmod{9}$:',
+      math: [
+        'n \\equiv 3 \\pmod{4},\\; n \\equiv 7 \\pmod{9} \\implies n = 7 \\implies (n + 1, n + 2) = (8, 9) = (2^2 \\cdot 2,\\; 3^2)',
+      ],
+      result: 'Assigning distinct prime squares $p_i^2$ to consecutive positions lets CRT build non-squarefree runs of any length $k$.',
+    },
+    quickCheck: {
+      question: 'Why must the moduli $p_1^2, p_2^2, \\dots, p_k^2$ in $n \\equiv -i \\pmod{p_i^2}$ use pairwise distinct primes $p_i$?',
+      options: [
+        'So the moduli $p_i^2$ are pairwise coprime and CRT guarantees a solution',
+        'Because $p^2$ never divides an odd integer',
+        'To make $n + 1$ prime',
+      ],
+      answerIndex: 0,
+      explanation: 'Distinct primes make $p_1^2, \\dots, p_k^2$ pairwise coprime, guaranteeing a unique residue class modulo $(p_1 \\cdots p_k)^2$ by Theorem 4.7.',
+    },
+  },
+  '4/we-4.22': {
+    toyExample: {
+      title: 'Repunit Pigeonhole Collision for n = 6 vs. n = 7',
+      setup: 'Track $R_k \\bmod 6$ until two repunits repeat:',
+      math: [
+        'n = 6:\\; R_1 \\equiv 1,\\; R_2 \\equiv 5,\\; R_3 \\equiv 3,\\; R_4 \\equiv 1 \\pmod{6} \\implies R_4 - R_1 = 1110 = 6 \\cdot 185',
+        'n = 7 \\;(\\gcd(7, 10) = 1):\\; 7 \\mid R_6 = 111111 = 7 \\cdot 15873 \\quad (6 \\le 7)',
+      ],
+      result: 'Subtracting two colliding repunits yields $10^i R_{j-i}$; when $\\gcd(n, 10) = 1$, canceling $10^i$ strips every trailing zero cleanly.',
+    },
+    quickCheck: {
+      question: 'Why does the pure repunit conclusion $n \\mid R_m$ require $\\gcd(n, 10) = 1$?',
+      options: [
+        'Because every repunit $R_m$ ends in $1$, so neither $2$ nor $5$ can ever divide $R_m$',
+        'Because Pigeonhole fails when $n$ is even',
+        'Because $R_m$ is always prime',
+      ],
+      answerIndex: 0,
+      explanation: 'The difference $R_j - R_i = 10^i R_{j-i}$ always produces a $0\\text{–}1$ multiple, yet canceling $10^i$ requires $\\gcd(n, 10) = 1$ since no repunit is divisible by $2$ or $5$.',
+    },
+  },
 };

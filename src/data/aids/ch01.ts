@@ -402,4 +402,139 @@ export const CH01_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       explanation: 'Consecutive Fibonacci numbers force every quotient except the last to equal $1$ (with final quotient $q_n = 2$), shrinking remainders as slowly as possible.',
     },
   },
+  '1/we-1.20': {
+    toyExample: {
+      title: 'Checking the Quotient Substitution on 98c − 199d = 68',
+      setup: 'Set $k = c - 2d$ so $98k - 3d = 68$. Since $0 \\le c, d \\le 99$, test $k = 1, 2, 3, 4$ modulo $3$:',
+      math: [
+        'k = 1:\\; 3d = 98(1) - 68 = 30 \\implies d = 10,\\; c = 21 \\;(\\$10.21 \\text{ swapped to } \\$21.10)',
+        '\\text{Check: } 21.10 - 0.68 = 20.42 = 2 \\times 10.21; \\qquad k = 4 \\implies d = 108 > 99',
+      ],
+      result: 'Reducing $199 = 2 \\cdot 98 + 3$ cuts the entire search to one valid value $k = 1$, locking the original check at $\\$10.21$.',
+    },
+    quickCheck: {
+      question: 'In $98c - 199d = 68$ with $0 \\le c, d \\le 99$, why does substituting $k = c - 2d$ beat blind trial on $d$?',
+      options: [
+        'It guarantees $k$ must be even',
+        'It shrinks the coefficient of $d$ from $199$ down to $3$, leaving at most four values of $k$ to check mod $3$',
+        'It eliminates the upper bound $c \\le 99$',
+      ],
+      answerIndex: 1,
+      explanation: 'Writing $199 = 2 \\cdot 98 + 3$ gives $98k - 3d = 68$, so $d = (98k - 68)/3 \\in [0, 99]$ confines $k$ immediately to $\\{1, 2, 3\\}$.',
+    },
+  },
+  '1/we-1.21': {
+    toyExample: {
+      title: 'Comparing Bases b = 4 vs. b = 3 in {b^k + 2}',
+      setup: 'Use $(b^2 + 2) - (b - 2)(b + 2) = 6$ to see why $d \\mid 6$ holds for every base $b$, while the exact $\\gcd$ depends on $b \\bmod 6$:',
+      math: [
+        'b = 4:\\; \\gcd(6, 18, 66, \\dots) = 6 \\quad (4^k + 2 \\equiv 0 \\pmod{6})',
+        'b = 3:\\; \\gcd(5, 11, 29, \\dots) = 1 \\quad (3^k + 2 \\equiv 1 \\pmod{2},\\; 2 \\pmod{3})',
+      ],
+      result: 'Eliminating the base between $k = 1$ and $k = 2$ always caps $d \\mid 6$, and checking $b \\bmod 2$ and $b \\bmod 3$ determines which divisor of $6$ survives.',
+    },
+    quickCheck: {
+      question: 'What is $\\gcd(2001 + 2,\\; 2001^2 + 2,\\; 2001^3 + 2,\\; \\dots)$?',
+      options: ['$1$', '$2$', '$6$'],
+      answerIndex: 0,
+      explanation: 'Every common divisor still divides $6$, yet $2001$ is odd and divisible by $3$, so $2001^k + 2$ is odd and $\\equiv 2 \\pmod{3}$, leaving $\\gcd = 1$.',
+    },
+  },
+  '1/we-1.22': {
+    toyExample: {
+      title: 'Homogeneous Divisibility Witness (a, b) = (14, 7)',
+      setup: 'Check $(a, b) = (14, 7)$, where $d = \\gcd(14, 7) = 7$ and $(u, v) = (2, 1)$:',
+      math: [
+        'a^2 + ab + b^2 = 196 + 98 + 49 = 343 = 7^3, \\qquad ab(a + b) = 98 \\cdot 21 = 6 \\cdot 343',
+        'u^2 + uv + v^2 = 7 \\mid d = 7 \\implies |a - b| = 7 > \\sqrt[3]{98} \\approx 4.61',
+      ],
+      result: 'Canceling $d^2$ exposes $(u^2 + uv + v^2) \\mid d$, forcing $d$ to be at least $u^2 + uv + v^2$ and driving $|a - b| > \\sqrt[3]{ab}$.',
+    },
+    quickCheck: {
+      question: 'After writing $a = du$ and $b = dv$ with $\\gcd(u, v) = 1$, why does $(u^2 + uv + v^2) \\mid d\\,uv(u + v)$ imply $(u^2 + uv + v^2) \\mid d$?',
+      options: [
+        'Because $u^2 + uv + v^2$ is always prime',
+        'Because $\\gcd(u, v) = 1$ forces $u^2 + uv + v^2$ to be coprime to $u$, $v$, and $u + v$',
+        'Because $d$ must divide $uv$',
+      ],
+      answerIndex: 1,
+      explanation: 'Any prime dividing $u$ and $u^2 + uv + v^2$ divides $v^2$ (contradicting $\\gcd(u, v) = 1$), and any prime dividing $u + v$ and $(u + v)^2 - uv$ divides $uv$, so Euclid’s Lemma sends $u^2 + uv + v^2$ straight into $d$.',
+    },
+  },
+  '1/we-1.23': {
+    toyExample: {
+      title: 'Divisible Pair (6, 12) vs. Non-Divisible Pair (6, 9)',
+      setup: 'Write $m = du, n = dv$ ($\\gcd(u, v) = 1$) so $\\operatorname{lcm}(m, n) + \\gcd(m, n) - (m + n) = d(u - 1)(v - 1)$:',
+      math: [
+        '(6, 12):\\; d = 6,\\; (u, v) = (1, 2) \\implies 12 + 6 - 18 = 6(0)(1) = 0',
+        '(6, 9):\\; d = 3,\\; (u, v) = (2, 3) \\implies 18 + 3 - 15 = 3(1)(2) = 6 > 0',
+      ],
+      result: 'The gap $\\operatorname{lcm} + \\gcd - (m + n)$ vanishes if and only if $u = 1$ or $v = 1$, meaning one of $m, n$ divides the other.',
+    },
+    quickCheck: {
+      question: 'For all positive integers $m, n$, how does $\\operatorname{lcm}(m, n) + \\gcd(m, n)$ compare to $m + n$?',
+      options: [
+        'It is always $\\le m + n$',
+        'It can be strictly smaller when $\\gcd(m, n) = 1$',
+        'It is always $\\ge m + n$, with equality if and only if $m \\mid n$ or $n \\mid m$',
+      ],
+      answerIndex: 2,
+      explanation: 'Factoring out $d = \\gcd(m, n)$ yields $\\operatorname{lcm}(m, n) + \\gcd(m, n) - (m + n) = d(u - 1)(v - 1) \\ge 0$, zero precisely when $u = 1$ or $v = 1$.',
+    },
+  },
+  '1/we-1.24': {
+    toyExample: {
+      title: 'Parity Split on gcd(5^m + 7^m, 5^n + 7^n)',
+      setup: 'Evaluate two coprime exponent pairs $(m, n)$ with matching versus opposite parities:',
+      math: [
+        '(m, n) = (1, 3) \\;(\\text{both odd}):\\; \\gcd(5 + 7,\\; 125 + 343) = \\gcd(12, 468) = 12',
+        '(m, n) = (1, 2) \\;(\\text{odd, even}):\\; \\gcd(5 + 7,\\; 25 + 49) = \\gcd(12, 74) = 2',
+      ],
+      result: 'Both odd gives $12 = 5 + 7$, while one even and one odd strips the factor $3$ and extra factor of $2$, collapsing the $\\gcd$ to $2$.',
+    },
+    quickCheck: {
+      question: 'For coprime $m, n$ with $m$ odd and $n$ even, why can $3$ never divide $\\gcd(5^m + 7^m, 5^n + 7^n)$?',
+      options: [
+        'Modulo $3$, $5^n + 7^n \\equiv (-1)^n + 1^n = 2 \\not\\equiv 0 \\pmod{3}$ whenever $n$ is even',
+        'Because $5 + 7 = 12$ is not divisible by $3$',
+        'Because $3$ divides $7^n - 5^n$ only when $n$ is odd',
+      ],
+      answerIndex: 0,
+      explanation: 'Since $5 \\equiv -1$ and $7 \\equiv 1 \\pmod{3}$, an even exponent gives $5^n + 7^n \\equiv 1 + 1 = 2 \\pmod{3}$, ruling out $3$ immediately.',
+    },
+  },
+  '1/we-1.25': {
+    toyExample: {
+      title: 'Comparing v₂(m) = v₂(n) vs. v₂(m) ≠ v₂(n) at a = 3',
+      setup: 'Keep $g = \\gcd(m, n) = 3$ fixed while changing whether $v_2(m)$ matches $v_2(n)$:',
+      math: [
+        '(m, n) = (3, 9) \\;(u=1, v=3\\text{ odd}):\\; \\gcd(3^3 + 1,\\; 3^9 + 1) = \\gcd(28, 19684) = 28 = 3^3 + 1',
+        '(m, n) = (3, 6) \\;(u=1, v=2):\\; \\gcd(3^3 + 1,\\; 3^6 + 1) = \\gcd(28, 730) = 2',
+      ],
+      result: 'Matching $2$-adic valuations ($u, v$ both odd) preserves the full factor $a^g + 1$, whereas mismatched $2$-adic valuations force $A \\equiv -1$ and $A \\equiv +1$ against even powers, collapsing to $\\gcd(2, a + 1)$.',
+    },
+    quickCheck: {
+      question: 'What is $\\gcd(2^{12} + 1,\\; 2^{20} + 1)$?',
+      options: ['$2^4 + 1 = 17$', '$2$', '$1$'],
+      answerIndex: 0,
+      explanation: 'Here $g = \\gcd(12, 20) = 4$, and $u = 12/4 = 3$, $v = 20/4 = 5$ are both odd, so the formula gives $2^4 + 1 = 17$.',
+    },
+  },
+  '1/we-1.26': {
+    toyExample: {
+      title: 'Lattice Triangle Count for 4x + 6y + z = 24',
+      setup: 'For $(a, b) = (4, 6)$, the open rectangle $(b - 1) \\times (a - 1) = 5 \\times 3$ contains $15$ interior points, and the diagonal $4x + 6y = 24$ passes through $\\gcd(4, 6) - 1 = 1$ interior point $(3, 2)$:',
+      math: [
+        '\\frac{(4 - 1)(6 - 1) - (\\gcd(4, 6) - 1)}{2} = \\frac{15 - 1}{2} = 7',
+        '\\text{Valid }(x, y):\\; (1,1),(1,2),(1,3),(2,1),(2,2),(3,1),(4,1)',
+      ],
+      result: 'Half-turn symmetry $(x, y) \\leftrightarrow (6 - x, 4 - y)$ pairs the $14$ off-diagonal points into $7$ below and $7$ above the diagonal.',
+    },
+    quickCheck: {
+      question: 'How many positive integer triples $(x, y, z)$ satisfy $5x + 7y + z = 35$?',
+      options: ['$12$', '$11$', '$24$'],
+      answerIndex: 0,
+      explanation: 'Since $\\gcd(5, 7) = 1$, no interior point lies on the diagonal, so half of the $(5 - 1)(7 - 1) = 24$ rectangle points lie strictly below it, giving $24/2 = 12$.',
+    },
+  },
 };

@@ -381,4 +381,142 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       explanation: 'With digits restricted to $\\{0, 1, 2, 3\\}$, we have $a_0 = 0, a_1 = 1, a_2 = 2, a_3 = 3$, and $y = 4$ completes the $5$-term arithmetic progression $0, 1, 2, 3, 4$.',
     },
   },
+  '3/we-3.15': {
+    toyExample: {
+      title: 'Two-Modulus Digit Pin on 72 | 2a34b',
+      setup: 'Split $72 = 8 \\cdot 9$ to determine the trailing digit first, then the remaining digit:',
+      math: [
+        '8 \\mid \\overline{34b} \\implies 344 = 8 \\cdot 43 \\implies b = 4',
+        '9 \\mid (2 + a + 3 + 4 + 4) = 13 + a \\implies a = 5 \\implies 25344 = 72 \\cdot 352',
+      ],
+      result: 'Applying the trailing-block test ($8$) before the global digit tests ($9$ and $11$) avoids casework completely.',
+    },
+    quickCheck: {
+      question: 'After factoring $792 = 8 \\cdot 9 \\cdot 11$ and fixing $z$, why does pairing $x + y \\pmod{9}$ with $x - y \\pmod{11}$ drop half the candidate pairs immediately?',
+      options: [
+        'Because $x + y$ and $x - y$ must have the same parity ($x + y \\equiv x - y \\pmod{2}$)',
+        'Because $x - y$ is always positive',
+        'Because $9$ and $11$ are both prime',
+      ],
+      answerIndex: 0,
+      explanation: 'Since $(x + y) - (x - y) = 2y$ is even, any combination of residues for $x + y$ and $x - y$ with opposite parity yields non-integer $(x, y)$ and is discarded immediately.',
+    },
+  },
+  '3/we-3.16': {
+    toyExample: {
+      title: 'Verifying the Base-1000 Solution (X, Y) = (461, 538)',
+      setup: 'Write $7(1000X + Y) = 6(1000Y + X) \\iff 6994X = 5993Y$ and divide by $\\gcd(6994, 5993) = 13$:',
+      math: [
+        '538 X = 461 Y, \\qquad \\gcd(538, 461) = 1 \\implies X = 461k,\\; Y = 538k',
+        'k = 1:\\; 7 \\times 461538 = 3{,}230{,}766 = 6 \\times 538461',
+      ],
+      result: 'Treating $3$-digit chunks as single base-$1000$ digits collapses six unknowns to one ratio, and $Y \\le 999$ forces $k = 1$.',
+    },
+    quickCheck: {
+      question: 'Why does the number $1001 = 7 \\cdot 11 \\cdot 13$ appear when simplifying $6994X = 5993Y$?',
+      options: [
+        'Because $6994 - 5993 = 1001$, so $\\gcd(6994, 5993)$ must divide $1001$',
+        'Because every $6$-digit number is divisible by $1001$',
+        'Because $7 \\times 6 = 42$ divides $1001$',
+      ],
+      answerIndex: 0,
+      explanation: 'Euclidean subtraction gives $\\gcd(6994, 5993) = \\gcd(1001, 5993)$, instantly narrowing candidate common factors to $\\{7, 11, 13\\}$.',
+    },
+  },
+  '3/we-3.17': {
+    toyExample: {
+      title: 'Square Sandwich on 4M(n) at n = 2 vs. n = 3',
+      setup: 'Compare $4M(n) = 4n^4 + 4n^3 + 4n^2 + 4n + 4$ against $(2n^2 + n)^2$ and $(2n^2 + n + 2)^2$:',
+      math: [
+        'n = 2:\\; 10^2 = 100 < 4M(2) = 124 < 144 = 12^2,\\; \\text{yet } 124 \\neq 11^2',
+        'n = 3:\\; 21^2 = 441 < 4M(3) = 484 < 529 = 23^2,\\; \\text{and } 484 = 22^2 \\;(M(3) = 121 = 11^2)',
+      ],
+      result: 'Every $n \\ge 1$ traps $4M(n)$ strictly between $(2n^2 + n)^2$ and $(2n^2 + n + 2)^2$, leaving only the middle square $(2n^2 + n + 1)^2$ to solve.',
+    },
+    quickCheck: {
+      question: 'Why did we multiply $M(n) = n^4 + n^3 + n^2 + n + 1$ by $4$ before bounding it between consecutive squares?',
+      options: [
+        'Because $4M(n)$ is always divisible by $11$',
+        'Because the cubic coefficient $1$ is odd, so scaling by $4$ makes the square root start with integer terms $2n^2 + n$ instead of $n^2 + \\frac{1}{2}n$',
+        'Because $M(n)$ is negative for small $n$',
+      ],
+      answerIndex: 1,
+      explanation: 'Multiplying by $4 = 2^2$ preserves squareness while clearing the half-integer linear term $\\frac{1}{2}n$ that arises when completing a quartic square with an odd cubic coefficient.',
+    },
+  },
+  '3/we-3.18': {
+    toyExample: {
+      title: 'Telescoping a Single Factorial Difference 5! − 3!',
+      setup: 'Rewrite $5! - 3! = 114$ directly as maximal factorial-base digits:',
+      math: [
+        '5! - 3! = (5! - 4!) + (4! - 3!) = 4 \\cdot 4! + 3 \\cdot 3! = 96 + 18 = 114',
+        '\\text{Alternating digit sum on } [3, 4]:\\; (+f_3 - f_4) = 3 - 4 = -1',
+      ],
+      result: 'Every even-length block $(2b)! - (2a)!$ expands into consecutive maximal digits whose alternating sum collapses to $-1$ per pair.',
+    },
+    quickCheck: {
+      question: 'In factorial base, what are the digits $(f_1, f_2, f_3, f_4)$ of $4! - 2! = 22$?',
+      options: ['$(0, 2, 3, 0)$', '$(0, 1, 2, 1)$', '$(2, 2, 2, 0)$'],
+      answerIndex: 0,
+      explanation: 'Using $4! - 2! = 3 \\cdot 3! + 2 \\cdot 2! = 18 + 4 = 22$, the legal factorial-base digits are $f_1 = 0, f_2 = 2, f_3 = 3, f_4 = 0$.',
+    },
+  },
+  '3/we-3.19': {
+    toyExample: {
+      title: 'Borrowless Column Subtraction for 9n = 10n − n',
+      setup: 'Take $n = 1479$ (digits strictly increasing left to right) and compute $10n - n = 14790 - 1479$:',
+      math: [
+        '14790 - 1479 = 13311 \\implies S(9 \\cdot 1479) = 1 + 3 + 3 + 1 + 1 = 9',
+      ],
+      result: 'Because every borrow propagates cleanly across strictly increasing digits, the interior digits telescope and $S(9n) = 9$ universally.',
+    },
+    quickCheck: {
+      question: 'In IMO 1976 ($A = S(4444^{4444})$, $B = S(A)$), why is $S(B) \\le 12$ enough together with $S(B) \\equiv 7 \\pmod{9}$ to lock $S(B) = 7$?',
+      options: [
+        'Because $7$ is the unique integer in $[1, 12]$ congruent to $7 \\pmod{9}$ (the next is $16 > 12$)',
+        'Because $S(B)$ is always prime',
+        'Because $4444^{4444}$ is divisible by $7$',
+      ],
+      answerIndex: 0,
+      explanation: 'Once a positive integer is trapped in an interval of length $< 9$ (or $[1, 15]$ when targeting residue $7$), its residue modulo $9$ determines it uniquely.',
+    },
+  },
+  '3/we-3.20': {
+    toyExample: {
+      title: 'Building Odd-Digit Multiples of 5, 25, 125 by Left Prefixing',
+      setup: 'Start from $N_1 = 5$ and choose an odd digit $d \\in \\{1, 3, 5, 7, 9\\}$ at each step:',
+      math: [
+        'n = 2:\\; 2d + 1 \\equiv 0 \\pmod{5} \\implies d = 7 \\implies N_2 = 75 = 3 \\cdot 25',
+        'n = 3:\\; 4d + 3 \\equiv 0 \\pmod{5} \\implies d = 3 \\implies N_3 = 375 = 3 \\cdot 125',
+      ],
+      result: 'Because $\\gcd(2^n, 5) = 1$ and $\\{1, 3, 5, 7, 9\\}$ is a complete residue system mod $5$, a unique odd prefix digit always extends $N_n$ to $N_{n+1}$.',
+    },
+    quickCheck: {
+      question: 'Would the exact same left-prefix induction build an $n$-digit multiple of $5^n$ using only the five even digits $\\{0, 2, 4, 6, 8\\}$?',
+      options: [
+        'Yes, for every $n \\ge 1$',
+        'No, because the required prefix digit $d$ could be $0$, creating a leading zero that drops the digit count below $n$',
+        'No, because $\\{0, 2, 4, 6, 8\\}$ is not a complete residue system modulo $5$',
+      ],
+      answerIndex: 1,
+      explanation: 'Even though $\\{0, 2, 4, 6, 8\\}$ covers all residues modulo $5$, $N_1 = 0$ fails positivity and any step with $5 \\mid M$ forces $d = 0$, failing the $n$-digit requirement.',
+    },
+  },
+  '3/we-3.21': {
+    toyExample: {
+      title: 'Reading Binary Expansions Directly in Base 3',
+      setup: 'Map $n = 1, 2, 3, 4, 5, 6$ from base $2$ to base $3$:',
+      math: [
+        '1=(1)_2\\mapsto 1,\\; 2=(10)_2\\mapsto 3,\\; 3=(11)_2\\mapsto 4,\\; 4=(100)_2\\mapsto 9,\\; 5=(101)_2\\mapsto 10,\\; 6=(110)_2\\mapsto 12',
+        'n = 100 = (1100100)_2 \\mapsto 3^6 + 3^5 + 3^2 = 729 + 243 + 9 = 981',
+      ],
+      result: 'Lexicographic order on $\\{0, 1\\}$-strings agrees in base $2$ and base $3$, giving the $n$-th term in one conversion.',
+    },
+    quickCheck: {
+      question: 'What is the $10$-th term of the increasing sequence of sums of distinct powers of $3$?',
+      options: ['$30$', '$28$', '$31$'],
+      answerIndex: 0,
+      explanation: 'In binary, $10 = (1010)_2$, so reinterpreting the same bits in base $3$ gives $3^3 + 3^1 = 27 + 3 = 30$.',
+    },
+  },
 };

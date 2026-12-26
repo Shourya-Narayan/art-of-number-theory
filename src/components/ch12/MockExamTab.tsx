@@ -6,6 +6,7 @@ import {
   ExternalLink,
   Flag,
   HelpCircle,
+  Lightbulb,
   Pause,
   Play,
   RefreshCw,
@@ -27,6 +28,7 @@ import {
   gradeMockExamQuestion,
   markMockExamResultsCommitted,
   MOCK_EXAM_PRESET_SPECS,
+  revealMockExamHint,
   submitMockExam,
   switchMockExamQuestion,
   tickMockExamTimer,
@@ -416,6 +418,7 @@ export const MockExamTab = memo(function MockExamTab({
               >
                 <span>Q{idx + 1}</span>
                 {hasDraft && <span className="text-[var(--green)] font-bold">·</span>}
+                {q.hintRevealed && <Lightbulb size={10} className="text-[var(--gold)]" />}
                 {q.flagged && <Flag size={10} className="text-[var(--gold)]" />}
               </button>
             );
@@ -489,6 +492,47 @@ export const MockExamTab = memo(function MockExamTab({
                   <StatementDiagram kind={loadedItem.statementDiagram} />
                 )}
               </div>
+
+              {loadedItem.hint && (
+                activeQuestion.hintRevealed ? (
+                  <div
+                    data-testid="mock-exam-hint-callout"
+                    className="rounded-xl px-3.5 py-2.5 bg-[var(--gold-soft)]/70 border border-[var(--gold)]/40 text-[12.5px] text-[var(--ink)] leading-relaxed space-y-1"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[var(--gold)]">
+                        <Lightbulb size={12} />
+                        <span>Opening Hint (Spoiler-Free)</span>
+                      </span>
+                      <span className="text-[10.5px] font-semibold text-[var(--muted)]">
+                        Max grade capped at 0.5 pt
+                      </span>
+                    </div>
+                    <div>
+                      <MathText text={loadedItem.hint} disableLinks />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <button
+                      type="button"
+                      id="revealMockExamHintBtn"
+                      onClick={() =>
+                        setSession((curr) =>
+                          curr ? revealMockExamHint(curr, activeQuestion.index) : curr
+                        )
+                      }
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold bg-[var(--gold-soft)]/70 text-[var(--gold)] border border-[var(--gold)]/40 cursor-pointer hover:opacity-95"
+                    >
+                      <Lightbulb size={12} />
+                      <span>Need a Nudge? Reveal Hint (caps Q at 0.5 pt)</span>
+                    </button>
+                    <span className="text-[11px] text-[var(--muted)]">
+                      Key Idea and full proof remain locked until submission.
+                    </span>
+                  </div>
+                )
+              )}
 
               <div className="space-y-1.5">
                 <label
@@ -640,6 +684,7 @@ export const MockExamTab = memo(function MockExamTab({
               </div>
               <div className="text-[10.5px] text-[var(--muted)]">
                 {report.partialHintCount} partial
+                {report.hintsUsedCount > 0 ? ` · ${report.hintsUsedCount} hints` : ''}
               </div>
             </div>
             <div className="rounded-xl p-2.5 bg-[var(--bg)] border border-[var(--island-border)]">
@@ -692,6 +737,12 @@ export const MockExamTab = memo(function MockExamTab({
                   <span className="text-[11px] text-[var(--muted)] tabular-nums">
                     ({formatShortDuration(q.elapsedSec)})
                   </span>
+                  {q.hintRevealed && (
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold)]/35">
+                      <Lightbulb size={10} />
+                      <span>Hint Used</span>
+                    </span>
+                  )}
                 </div>
                 <button
                   type="button"
@@ -708,17 +759,23 @@ export const MockExamTab = memo(function MockExamTab({
                 <span className="text-[11px] font-bold text-[var(--muted)] mr-1">Your Grade:</span>
                 {GRADE_OPTIONS.map((opt) => {
                   const selected = q.selfGrade === opt.value;
+                  const blockedByHint = q.hintRevealed && opt.value === 'solved_independent';
                   return (
                     <button
                       key={opt.value}
                       type="button"
-                      disabled={session.resultsCommitted}
+                      disabled={session.resultsCommitted || blockedByHint}
+                      title={
+                        blockedByHint
+                          ? 'Hint was revealed during the exam; max grade is Partial / Hints (0.5 pt).'
+                          : undefined
+                      }
                       onClick={() =>
                         setSession((curr) =>
                           curr ? gradeMockExamQuestion(curr, q.index, opt.value) : curr
                         )
                       }
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition-colors disabled:opacity-60 ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition-colors disabled:opacity-45 disabled:cursor-not-allowed ${
                         selected
                           ? opt.activeClass
                           : 'bg-[var(--bg)] text-[var(--muted)] border-[var(--island-border)] hover:text-[var(--ink)]'
@@ -751,6 +808,12 @@ export const MockExamTab = memo(function MockExamTab({
                   <div className="text-[13px] text-[var(--ink)] leading-relaxed">
                     <StructuredMathText text={loadedItem.statement} />
                   </div>
+                  {loadedItem.hint && (
+                    <div className="rounded-lg px-3 py-2 bg-[var(--gold-soft)]/55 border border-[var(--gold)]/30 text-[12px] text-[var(--ink)]">
+                      <strong className="text-[var(--gold)] mr-1">Opening Hint:</strong>
+                      <MathText text={loadedItem.hint} />
+                    </div>
+                  )}
                   <div className="rounded-lg px-3 py-2 bg-[var(--blue)]/8 border border-[var(--blue)]/25 text-[12px] text-[var(--ink)]">
                     <strong className="text-[var(--blue)] mr-1">Key Idea:</strong>
                     <MathText text={loadedItem.keyIdea} />

@@ -263,4 +263,147 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       explanation: 'For $p \\ge 3$, $v_p(d^p) = p\\,v_p(d) \\ge v_p(d) + 2 > v_p(d) + 1$ always holds, preventing any tie with the $k = 1$ term.',
     },
   },
+  '8/we-8.13': {
+    toyExample: {
+      title: 'Unique Minimal 3-adic Valuation on O₅ = 1 + 1/3 + 1/5 + 1/7 + 1/9',
+      setup: 'Record $v_3$ of each summand in $O_5$:',
+      math: [
+        'v_3\\!\\left(1, \\frac{1}{3}, \\frac{1}{5}, \\frac{1}{7}, \\frac{1}{9}\\right) = (0,\\; -1,\\; 0,\\; 0,\\; \\mathbf{-2})',
+        '\\text{Unique minimum } -2 \\implies v_3(O_5) = -2 < 0 \\implies O_5 \\notin \\mathbb{Z}',
+      ],
+      result: 'Since $v_2$ vanishes on every odd denominator, switching to $p = 3$ isolates the unique maximal power $3^M \\le 2n - 1$ because $3 \\cdot 3^M = 3^{M+1}$ and $5 \\cdot 3^M > 3^{M+1}$.',
+    },
+    quickCheck: {
+      question: 'Why cannot two distinct odd integers in $\\{1, 3, 5, \\dots, 2n - 1\\}$ both have $v_3(k) = M$ where $M = \\max v_3(2j - 1)$?',
+      options: [
+        'The next odd multiple of $3^M$ coprime to $3$ is $5 \\cdot 3^M$, which is strictly larger than $3 \\cdot 3^M = 3^{M+1}$, contradicting maximality of $M$',
+        'Because $3^M$ is even',
+        'Because only powers of $3$ are odd',
+      ],
+      answerIndex: 0,
+      explanation: 'Any odd interval containing both $1 \\cdot 3^M$ and $5 \\cdot 3^M$ (or $3 \\cdot 3^M$) must contain the odd integer $3^{M+1}$, which has strictly larger $3$-adic valuation $M + 1$.',
+    },
+  },
+  '8/we-8.14': {
+    toyExample: {
+      title: 'Inverting v₅(n!) = 290 via Base-5 Digit Sum',
+      setup: 'Use Legendre’s digit-sum identity $n = 4\\,v_5(n!) + S_5(n) = 1160 + S_5(n)$ to jump straight near the answer:',
+      math: [
+        'v_5(1160!) = 232 + 46 + 9 + 1 = 288 \\;(\\text{short by } 2)',
+        'n = 1165 \\;(v_5 = 289) \\longrightarrow n = 1170 = (14140)_5 \\implies v_5(1170!) = \\frac{1170 - 10}{4} = 290',
+      ],
+      result: 'Jumping straight to $4T = 1160$ turns a blind search into a $2$-step climb by multiples of $5$.',
+    },
+    quickCheck: {
+      question: 'Is there any positive integer $n$ whose factorial $n!$ ends in exactly $5$ trailing zeros in base $10$?',
+      options: [
+        'Yes, $n = 25$',
+        'No: $v_5(24!) = 4$ and $v_5(25!) = 6$, skipping $5$ completely because $25 = 5^2$ jumps $v_5$ by $+2$',
+        'Yes, $n = 20$',
+      ],
+      answerIndex: 1,
+      explanation: 'At $n = 24$, $v_5(24!) = 4$, and multiplying by $25 = 5^2$ adds two factors of $5$ at once, leaping from $4$ straight to $6$ trailing zeros.',
+    },
+  },
+  '8/we-8.15': {
+    toyExample: {
+      title: 'Checking Both Parts at (m, n) = (3, 2) and Composite n = 9, 12',
+      setup: 'Verify $m!(n!)^m \\mid (mn)!$ and the two composite cases of part (b):',
+      math: [
+        'm = 3, n = 2:\\; 3!(2!)^3 = 6 \\cdot 8 = 48 \\mid 720 = 6! \\quad (720/48 = 15)',
+        'n = 9 = 3^2:\\; \\binom{9}{3} = 84 \\;(9 \\nmid 84); \\qquad n = 12:\\; \\binom{12}{9} = 220 \\;(3 \\nmid 220 \\implies 12 \\nmid 220)',
+      ],
+      result: 'For prime powers $n = p^s$, drop to $k = p^{s-1}$ ($v_p = 1 < s$); for non-prime-powers with $p^s < n$, choose $k = p^s$ ($v_p = 0$).',
+    },
+    quickCheck: {
+      question: 'For a composite number $n$ that is not a prime power (such as $n = 12$ with $p = 3$, $3^2 = 9 < 12$), why does choosing $k = p^s$ guarantee $n \\nmid \\binom{n}{p^s}$?',
+      options: [
+        'Because $n$ has strictly smaller $p$-adic valuation than $p^s$, or $v_p\\!\\binom{n}{p^s} = 0 < v_p(n)$ since base-$p$ addition of $p^s + (n - p^s) = n$ has zero carries',
+        'Because $\\binom{n}{p^s}$ is always odd',
+        'Because $p^s$ divides $n$',
+      ],
+      answerIndex: 0,
+      explanation: 'Writing $n = q p^s + r$ with $1 \\le q < p$ means adding $p^s$ to $(q - 1)p^s + r$ produces zero base-$p$ carries (and at $q = 1$, $r < p^s$ also produces zero carries), so $p \\nmid \\binom{n}{p^s}$.',
+    },
+  },
+  '8/we-8.16': {
+    toyExample: {
+      title: 'Base-3 Carry Count on C(27, 6) and Base-2 Count on C(12, 6)',
+      setup: 'Trace the carries directly via Kummer’s Theorem (Thm 8.6):',
+      math: [
+        'p = 3,\\; k = 3,\\; j = 6 = (020)_3:\\; (020)_3 + (210)_3 = (1000)_3 \\implies 2 \\text{ carries} = 3 - v_3(6)',
+        'n = 6 = (110)_2:\\; v_2\\!\\binom{12}{6} = v_2(924) = 2 = S_2(6)',
+      ],
+      result: 'Trailing zeros of $j$ produce no carries, while every position from $a = v_p(j)$ up to $k - 1$ carries $1$ into the next column.',
+    },
+    quickCheck: {
+      question: 'What is $v_5\\!\\binom{125}{50}$?',
+      options: ['$1$', '$2$', '$3$'],
+      answerIndex: 0,
+      explanation: 'Here $125 = 5^3$ ($k = 3$) and $v_5(50) = v_5(2 \\cdot 5^2) = 2$, so part (a) gives $v_5\\!\\binom{5^3}{50} = 3 - 2 = 1$ directly.',
+    },
+  },
+  '8/we-8.17': {
+    toyExample: {
+      title: 'Checking Preconditions on v₇(3¹⁴⁷ + 4¹⁴⁷) and 3ⁿ⁻¹ | 2ⁿ + 1',
+      setup: 'Verify odd-prime sum LTE at $p = 7$ and watch $3^{n-1} \\mid 2^n + 1$ fail right past $n = 3$:',
+      math: [
+        '7 \\mid (3 + 4),\\; 7 \\nmid 3,\\; 147 = 3 \\cdot 7^2 \\text{ odd} \\implies v_7(3^{147} + 4^{147}) = v_7(7) + v_7(147) = 1 + 2 = 3',
+        'n = 1:\\; 3^0 \\mid 3\\; (\\checkmark); \\quad n = 3:\\; 3^2 \\mid 9\\; (\\checkmark); \\quad n = 5:\\; v_3(33) = 1 < 4\\; (\\times)',
+      ],
+      result: 'LTE collapses $3^{n-1} \\mid 2^n + 1$ into $n - 1 \\le 1 + v_3(n)$, which exponential growth $3^e > 2 + e$ rules out for all $n > 3$.',
+    },
+    quickCheck: {
+      question: 'Why must $n$ be proved odd before applying odd-prime sum LTE to $v_3(2^n + 1)$?',
+      options: [
+        'Because $2^n + 1$ is only divisible by $3$ when $n$ is odd (for even $n$, $2^n + 1 \\equiv 2 \\pmod{3}$, so $v_3 = 0$ and sum LTE does not apply)',
+        'Because $v_3(n)$ is undefined for even $n$',
+        'Because $3$ is odd',
+      ],
+      answerIndex: 0,
+      explanation: 'Sum LTE requires $n$ odd so that $(x + y) \\mid (x^n + y^n)$. For even $n$, $2^n + 1 \\equiv (-1)^n + 1 = 2 \\pmod{3}$, ruling out divisibility by $3$ immediately.',
+    },
+  },
+  '8/we-8.18': {
+    toyExample: {
+      title: 'Tracing v₂(3ˣ − 1) Across x = 1, 2, 4',
+      setup: 'Compare $3^x - 1$ against $2^{v_2(3^x - 1)}$ using $p = 2$ LTE:',
+      math: [
+        'x = 1:\\; 3^1 - 1 = 2^1 \\;(\\checkmark); \\qquad x = 2:\\; 3^2 - 1 = 8 = 2^3 \\;(\\checkmark)',
+        'x = 4:\\; v_2(3^4 - 1) = v_2(3^2 - 1) + v_2(2) = 4,\\; \\text{yet } 3^4 - 1 = 80 = 2^4 \\cdot 5 > 2^4',
+      ],
+      result: 'For even $x$, $2^y = 3^x - 1$ forces $2^y = 2^{2 + v_2(x)} \\le 4x$, which already fails for $x \\ge 4$ because $3^x - 1 > 4x$.',
+    },
+    quickCheck: {
+      question: 'For an even exponent $x$, why is $v_2(3^x - 1) = 2 + v_2(x)$ instead of $v_2(3 - 1) + v_2(x) = 1 + v_2(x)$?',
+      options: [
+        'Because $4 \\nmid (3 - 1)$, so even-$n$ $p = 2$ LTE adds the extra $v_2(3 + 1) - 1 = 2 - 1 = 1$ from the factor $(3 + 1) = 4$',
+        'Because $3$ is prime',
+        'Because $v_2(x)$ is doubled for even $x$',
+      ],
+      answerIndex: 0,
+      explanation: 'Writing $3^x - 1 = 9^{x/2} - 1$ satisfies $4 \\mid (9 - 1) = 8$, giving $v_2(9 - 1) + v_2(x/2) = 3 + (v_2(x) - 1) = 2 + v_2(x)$.',
+    },
+  },
+  '8/we-8.19': {
+    toyExample: {
+      title: 'Order Lock at x = 4 vs. Zsigmondy Prime 41 at x = 8',
+      setup: 'Check the first two multiples of $4$ in $3^x - 1 = 2^y \\cdot 5^z$:',
+      math: [
+        'x = 4:\\; 3^4 - 1 = 80 = 2^4 \\cdot 5^1 \\implies (x, y, z) = (4, 4, 1) \\;(\\text{valid!})',
+        'x = 8:\\; 3^8 - 1 = 6560 = 2^5 \\cdot 5 \\cdot \\mathbf{41} \\;(\\text{primitive prime } 41 \\notin \\{2, 5\\}!)',
+      ],
+      result: 'Once $x = 4m \\ge 8$, Zsigmondy guarantees a prime $q \\mid (3^x - 1)$ that divides neither $3^1 - 1 = 2$ nor $3^4 - 1 = 80$, ruling out $\\{2, 5\\}$ immediately.',
+    },
+    quickCheck: {
+      question: 'Why must $4$ divide $x$ in any positive integer solution to $3^x - 1 = 2^y \\cdot 5^z$?',
+      options: [
+        'Because $z \\ge 1$ requires $5 \\mid (3^x - 1)$, and $\\operatorname{ord}_5(3) = 4$ forces $4 \\mid x$',
+        'Because $y$ must equal $4$',
+        'Because $3^x - 1$ is divisible by $16$ for all $x$',
+      ],
+      answerIndex: 0,
+      explanation: 'Modulo $5$, the powers of $3$ cycle $3, 4, 2, 1$ with period $4$, so $5 \\mid (3^x - 1)$ holds if and only if $4 \\mid x$.',
+    },
+  },
 };

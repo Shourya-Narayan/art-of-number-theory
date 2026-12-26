@@ -450,4 +450,164 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       explanation: 'We require both $p \\equiv 1 \\pmod{4}$ (so QR flips with $+1$ for all odd $q$) and $p \\equiv \\pm 3 \\pmod{8}$ (so $(2/p) = -1$). The unique residue class modulo $8$ satisfying both conditions is $p \\equiv 5 \\pmod{8}$.',
     },
   },
+  '9/we-9.20': {
+    toyExample: {
+      title: 'Lifting g = 2 from Mod 5 to Mod 25 and Mod 50',
+      setup: 'Check the single lift test $g^{p-1} \\not\\equiv 1 \\pmod{p^2}$ and generate the odd roots for $50$:',
+      math: [
+        '2^4 = 16 \\not\\equiv 1 \\pmod{25} \\implies 2 \\text{ generates } (\\mathbb{Z}/25\\mathbb{Z})^\\times',
+        '2^i \\bmod 25 \\;(\\gcd(i, 20) = 1):\\; \\{2, 8, 3, 12, 23, 17, 22, 13\\} \\implies \\text{odd } 3 \\text{ generates } (\\mathbb{Z}/50\\mathbb{Z})^\\times',
+      ],
+      result: 'Because $3$ is odd and generates modulo $25$, it automatically generates modulo $50 = 2 \\cdot 5^2$ (whereas $2$ fails mod $50$ since $\\gcd(2, 50) = 2$).',
+    },
+    quickCheck: {
+      question: 'Suppose $r$ is a primitive root modulo an odd prime $p$, yet $r^{p-1} \\equiv 1 \\pmod{p^2}$ (for example $r = 7$ mod $5$, where $7^4 = 2401 \\equiv 1 \\pmod{25}$). Which residue is guaranteed to be a primitive root modulo $p^2$?',
+      options: ['$r + p$', '$r^2$', '$2r$'],
+      answerIndex: 0,
+      explanation: 'Expanding $(r + p)^{p-1} \\equiv r^{p-1} + (p - 1)r^{p-2}p \\equiv 1 - r^{p-2}p \\not\\equiv 1 \\pmod{p^2}$ proves that $r + p$ always lifts cleanly whenever $r$ fails.',
+    },
+  },
+  '9/we-9.21': {
+    toyExample: {
+      title: 'Checking Euler–Lucas on Euler’s Factor 641 | F₅',
+      setup: 'For $n = 5$, Euler–Lucas forces every prime divisor $q \\mid F_5 = 2^{32} + 1$ to satisfy $q \\equiv 1 \\pmod{128}$ (since $2^{5+2} = 128$):',
+      math: [
+        'F_5 = 4{,}294{,}967{,}297 = 641 \\cdot 6{,}700{,}417',
+        '641 = 5 \\cdot 128 + 1 \\equiv 1 \\pmod{128}, \\qquad 6{,}700{,}417 = 52{,}347 \\cdot 128 + 1 \\equiv 1 \\pmod{128}',
+      ],
+      result: 'Upgrading $2^{n+1}$ to $2^{n+2}$ via $\\left(\\frac{2}{q}\\right) = +1$ lets Euler check only primes of the form $128k + 1$ ($257$, then $641$) to split $F_5$.',
+    },
+    quickCheck: {
+      question: 'Why does Euler–Lucas $q \\equiv 1 \\pmod{2^{n+2}}$ require $n \\ge 2$ (failing at $F_1 = 5$)?',
+      options: [
+        'At $n = 1$, $q = 5$ only gives $q \\equiv 1 \\pmod{4}$, not $q \\equiv 1 \\pmod{8}$, so $2$ is a quadratic non-residue modulo $5$ and we do not gain the extra factor of $2$',
+        'Because $F_1 = 5$ is composite',
+        'Because $\\operatorname{ord}_5(2) = 2$',
+      ],
+      answerIndex: 0,
+      explanation: 'For $n \\ge 2$, $2^{n+1} \\ge 8$ forces $q \\equiv 1 \\pmod{8}$, guaranteeing $\\left(\\frac{2}{q}\\right) = +1$ and doubling $2^{n+1}$ to $2^{n+2}$; at $n = 1$, $2^{n+1} = 4$ and $5 \\equiv 5 \\pmod{8}$ has $\\left(\\frac{2}{5}\\right) = -1$.',
+    },
+  },
+  '9/we-9.22': {
+    toyExample: {
+      title: 'Checking Prime Factors of 2⁶ + 1 and 2⁵ + 1',
+      setup: 'Inspect both parts of the theorem on concrete values:',
+      math: [
+        'n = 6 = 2^1 \\cdot 3:\\; 2^6 + 1 = 65 = 5 \\cdot 13 \\implies 5 \\equiv 1,\\; 13 \\equiv 1 \\pmod{4} \\;(2^{1+1} = 4)',
+        'n = 5 \\text{ (odd prime)}:\\; 2^5 + 1 = 33 = 3 \\cdot 11 \\implies q = 3 \\text{ or } 11 \\equiv 1 \\pmod{10}',
+      ],
+      result: 'Absorbing the odd part into $a = 2^m$ locks $2^{k+1} \\mid (q - 1)$, while keeping base $2$ for prime $p$ leaves only $\\operatorname{ord}_q(2) \\in \\{2, 2p\\}$.',
+    },
+    quickCheck: {
+      question: 'When $p$ is an odd prime and $q$ is a prime divisor of $2^p + 1$, why is $q = 3$ the only possible exception to $q \\equiv 1 \\pmod{2p}$?',
+      options: [
+        'Because $\\operatorname{ord}_q(2)$ divides $2p$ without dividing $p$, leaving only $2$ (which forces $q \\mid 2^2 - 1 = 3$) or $2p$ (which forces $2p \\mid q - 1$)',
+        'Because $3$ divides $2^p - 1$',
+        'Because $2^p + 1$ is always divisible by $9$',
+      ],
+      answerIndex: 0,
+      explanation: 'From $2^p \\equiv -1 \\pmod{q}$ we get $2^{2p} \\equiv 1$ and $2^p \\not\\equiv 1$, so $\\operatorname{ord}_q(2) \\in \\{2, 2p\\}$. Order $2$ gives $q \\mid (2 + 1) = 3$; order $2p$ gives $q \\equiv 1 \\pmod{2p}$.',
+    },
+  },
+  '9/we-9.23': {
+    toyExample: {
+      title: 'Inspecting Odd Prime Factors of n² + 1 and Euclid’s (2P)² + 1',
+      setup: 'Test $n^2 + 1$ on $n = 10$ and $n = 18$:',
+      math: [
+        'n = 10 = 2 \\cdot 5:\\; 10^2 + 1 = 101 \\text{ (fresh prime } \\equiv 1 \\pmod{4})',
+        'n = 18:\\; 18^2 + 1 = 325 = 5^2 \\cdot 13 \\;(\\text{every odd prime factor is } \\equiv 1 \\pmod{4})',
+      ],
+      result: 'Including the factor $2$ inside $N = (2p_1 \\cdots p_k)^2 + 1$ keeps $N$ odd so its smallest prime factor is guaranteed odd, hence $\\equiv 1 \\pmod{4}$.',
+    },
+    quickCheck: {
+      question: 'Why does the Euclid construction use $N = (2p_1 \\cdots p_k)^2 + 1$ instead of $N = (p_1 \\cdots p_k)^2 + 1$?',
+      options: [
+        'Multiplying by $2$ forces $N = (2p_1 \\cdots p_k)^2 + 1$ to be odd, immediately ensuring that every prime factor $q \\mid N$ is odd and satisfies $(-1/q) = +1$',
+        'Because $(p_1 \\cdots p_k)^2 + 1$ is always divisible by $p_1$',
+        'Because $N$ must be divisible by $4$',
+      ],
+      answerIndex: 0,
+      explanation: 'Multiplying by $2$ makes $(2P)^2 + 1$ odd, immediately guaranteeing that every prime divisor $q \\mid N$ is an odd prime without needing to strip a factor of $2$ first.',
+    },
+  },
+  '9/we-9.24': {
+    toyExample: {
+      title: 'Every Odd Prime Factor of n⁴ + 1 Lands in 1 (mod 8)',
+      setup: 'Factor $n^4 + 1$ for even $n = 2, 4, 12$:',
+      math: [
+        '2^4 + 1 = 17 \\equiv 1 \\pmod{8}, \\qquad 4^4 + 1 = 257 \\equiv 1 \\pmod{8}',
+        '12^4 + 1 = 20737 = 89 \\cdot 233 \\quad (89 = 11 \\cdot 8 + 1,\\; 233 = 29 \\cdot 8 + 1)',
+      ],
+      result: 'Since $n^4 \\equiv -1 \\pmod{p}$ locks $\\operatorname{ord}_p(n) = 8$, Lagrange’s theorem forces $8 \\mid (p - 1)$ for every odd prime factor $p$.',
+    },
+    quickCheck: {
+      question: 'If an odd prime $p$ divides $n^4 + 1$, why is $\\operatorname{ord}_p(n)$ guaranteed to equal $8$ (and never $2$ or $4$)?',
+      options: [
+        'Because $n^4 \\equiv -1 \\not\\equiv 1 \\pmod{p}$ rules out every divisor of $4$, while $n^8 \\equiv (-1)^2 = 1 \\pmod{p}$ forces $\\operatorname{ord}_p(n) \\mid 8$',
+        'Because $n$ must be a primitive root modulo $p$',
+        'Because $4$ is composite',
+      ],
+      answerIndex: 0,
+      explanation: 'Any divisor of $8$ that does not divide $4$ must equal $8$ itself, and $p$ odd ensures $-1 \\not\\equiv 1 \\pmod{p}$.',
+    },
+  },
+  '9/we-9.25': {
+    toyExample: {
+      title: 'Two-Step QR Check and Direct Square Root of 29 mod 53',
+      setup: 'Verify solvability and the explicit root $x_0 = 33$ for $x^2 \\equiv 29 \\pmod{53}$:',
+      math: [
+        '\\left(\\frac{29}{53}\\right) = \\left(\\frac{53}{29}\\right) = \\left(\\frac{-5}{29}\\right) = \\left(\\frac{29}{5}\\right) = \\left(\\frac{4}{5}\\right) = +1',
+        '33^2 = 1089 = 20 \\cdot 53 + 29 \\equiv 29 \\pmod{53} \\implies x \\equiv \\pm 33 \\equiv 33, 20 \\pmod{53}',
+      ],
+      result: 'When $p \\equiv 5 \\pmod{8}$ and $a^{(p-1)/4} \\equiv -1 \\pmod{p}$, multiplying by $2^{(p-1)/2} \\equiv -1$ produces an even exponent whose square root is immediate.',
+    },
+    quickCheck: {
+      question: 'For a prime $p \\equiv 3 \\pmod{4}$ and a quadratic residue $a \\pmod{p}$, why is $x \\equiv a^{(p+1)/4} \\pmod{p}$ always a square root with no extra $2$-factor needed?',
+      options: [
+        'Because $(p + 1)/4$ is an integer and $x^2 = a^{(p+1)/2} = a \\cdot a^{(p-1)/2} \\equiv a \\cdot (+1) = a \\pmod{p}$',
+        'Because $2$ is always a square modulo $p \\equiv 3 \\pmod{4}$',
+        'Because $a^{(p-1)/4} = 1$',
+      ],
+      answerIndex: 0,
+      explanation: 'When $p \\equiv 3 \\pmod{4}$, Euler’s Criterion $a^{(p-1)/2} \\equiv +1$ directly turns $a^{(p+1)/2} = (a^{(p+1)/4})^2$ into $a$; only $p \\equiv 1 \\pmod{4}$ requires handling $a^{(p-1)/4} = -1$.',
+    },
+  },
+  '9/we-9.26': {
+    toyExample: {
+      title: 'Counting Circle Points x² + y² ≡ c (mod p) for p = 5 vs. p = 3',
+      setup: 'Check $N_p(0) = p + (p - 1)(-1/p)$ and $N_p(c) = p - (-1/p)$ ($c \\neq 0$) directly:',
+      math: [
+        'p = 5 \\;((-1/5) = +1):\\; N_5(0) = 5 + 4 = 9,\\; N_5(1) = 5 - 1 = 4 \\;\\{(\\pm 1,0),(0,\\pm 1)\\}',
+        'p = 3 \\;((-1/3) = -1):\\; N_3(0) = 3 - 2 = 1 \\;\\{(0,0)\\},\\; N_3(1) = 3 + 1 = 4',
+      ],
+      result: 'In every case $N_p(c) \\ge p - 1 \\ge 2 > 0$ for $c \\neq 0$ (and $N_p(0) \\ge 1$), proving every residue in $\\mathbb{F}_p$ is a sum of two squares.',
+    },
+    quickCheck: {
+      question: 'For an odd prime $p \\equiv 3 \\pmod{4}$ and $c \\not\\equiv 0 \\pmod{p}$, how many solutions $(x, y) \\in \\mathbb{F}_p^2$ does $x^2 + y^2 \\equiv c \\pmod{p}$ have?',
+      options: ['$p - 1$', '$p + 1$', '$1$'],
+      answerIndex: 1,
+      explanation: 'Because $(-1/p) = -1$ when $p \\equiv 3 \\pmod{4}$, the formula $N_p(c) = p - (-1/p)$ gives $p - (-1) = p + 1$ solutions.',
+    },
+  },
+  '9/we-9.27': {
+    toyExample: {
+      title: 'Certifying 3 as a Primitive Root of F₂ = 17 in One QR Flip',
+      setup: 'Since $\\varphi(17) = 16 = 2^4$, the unique maximal proper divisor of $\\varphi(17)$ is $8$:',
+      math: [
+        '17 \\equiv 2 \\pmod{3},\\; 17 \\equiv 1 \\pmod{4} \\implies \\left(\\frac{3}{17}\\right) = \\left(\\frac{17}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1',
+        '3^8 \\equiv \\left(\\frac{3}{17}\\right) = -1 \\not\\equiv 1 \\pmod{17} \\implies \\operatorname{ord}_{17}(3) = 16',
+      ],
+      result: 'Every Fermat prime $F_n$ ($n \\ge 1$) satisfies $F_n \\equiv 2 \\pmod{3}$ and $F_n \\equiv 1 \\pmod{4}$, so $3$ is universally a primitive root.',
+    },
+    quickCheck: {
+      question: 'Why does proving $\\left(\\frac{3}{F_n}\\right) = -1$ immediately prove $3$ is a primitive root modulo a Fermat prime $F_n = 2^{2^n} + 1$, whereas $\\left(\\frac{3}{7}\\right) = -1$ does not alone prove $3$ is a primitive root modulo $7$?',
+      options: [
+        'Because $F_n - 1 = 2^{2^n}$ has only one prime factor ($2$), so ruling out $3^{(F_n-1)/2} \\equiv 1$ rules out every proper divisor; for $p = 7$, $7 - 1 = 6$ also has prime factor $3$, so you must also check $3^{6/3} = 3^2 \\not\\equiv 1 \\pmod{7}$',
+        'Because $3$ is not a primitive root modulo $7$',
+        'Because Quadratic Reciprocity fails for $p = 7$',
+      ],
+      answerIndex: 0,
+      explanation: 'A primitive root check tests $a^{(p-1)/q} \\not\\equiv 1 \\pmod{p}$ for every prime $q \\mid (p - 1)$. When $p - 1 = 2^m$, the sole prime factor is $q = 2$, matching Euler’s Criterion $\\left(\\frac{a}{p}\\right) = -1$ identically.',
+    },
+  },
 };

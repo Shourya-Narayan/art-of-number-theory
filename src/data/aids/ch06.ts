@@ -415,4 +415,134 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       explanation: 'At $n = 0$, $F_0 = 3$ is prime yet $\\gcd(3, F_0) = 3$, so $3^{(3-1)/2} \\equiv 0 \\pmod{3}$. For $n \\ge 1$, $F_n \\equiv 2 \\pmod{3}$ and $F_n \\equiv 1 \\pmod{4}$, giving $\\left(\\frac{3}{F_n}\\right) = -1$ whenever $F_n$ is prime.',
     },
   },
+  '6/we-6.17': {
+    toyExample: {
+      title: 'Checking ∑ τ(d)³ = (∑ τ(d))² at n = 6',
+      setup: 'List the divisors $d \\mid 6$ and their divisor counts $\\tau(d)$:',
+      math: [
+        'd \\in \\{1, 2, 3, 6\\} \\implies \\tau(d) = (1, 2, 2, 4)',
+        '\\sum_{d \\mid 6} \\tau(d)^3 = 1^3 + 2^3 + 2^3 + 4^3 = 81 = (1 + 2 + 2 + 4)^2',
+      ],
+      result: 'Both sides multiply across coprime factors ($n = 2 \\cdot 3$: $9 \\cdot 9 = 81$), so verifying Nicomachus’s cube-sum identity on a single prime power $p^k$ proves it for all $n$.',
+    },
+    quickCheck: {
+      question: 'When proving $F(n) = G(n)$ by prime-power reduction, why is checking $F(p^k) = G(p^k)$ insufficient by itself?',
+      options: [
+        'You must first prove that both $F$ and $G$ are multiplicative functions so prime-power equality extends to all composite $n$',
+        'Because $n = 1$ is not a prime power and must be ignored',
+        'Because Nicomachus’s identity fails when $k$ is odd',
+      ],
+      answerIndex: 0,
+      explanation: 'Two non-multiplicative functions can easily agree on all prime powers $p^k$ while disagreeing at $n = 6$; proving multiplicativity via Theorem 6.9 is what justifies $p^k$-reduction.',
+    },
+  },
+  '6/we-6.18': {
+    toyExample: {
+      title: 'Square Detector ∑ λ(d) and ∑ 2^ω(d) = τ(n²) at n = 4 vs. n = 6',
+      setup: 'Evaluate both sums on a square ($n = 4 = 2^2$) and a non-square ($n = 6 = 2 \\cdot 3$):',
+      math: [
+        'n = 4:\\; \\lambda(1) + \\lambda(2) + \\lambda(4) = 1 - 1 + 1 = 1 \\;(\\text{square!})',
+        'n = 6:\\; \\sum_{d\\mid 6} \\lambda(d) = 1 - 1 - 1 + 1 = 0, \\qquad \\sum_{d\\mid 6} 2^{\\omega(d)} = 1 + 2 + 2 + 4 = 9 = \\tau(36)',
+      ],
+      result: 'On $p^k$, $\\sum_{i=0}^k (-1)^i$ equals $1$ for even $k$ and $0$ for odd $k$, while $2^{\\omega(1)} = 1$ plus $k$ copies of $2$ gives $2k + 1 = \\tau(p^{2k})$.',
+    },
+    quickCheck: {
+      question: 'What is the value of $\\sum_{d \\mid 12} 2^{\\omega(d)}$?',
+      options: ['$12$', '$15$', '$6$'],
+      answerIndex: 1,
+      explanation: 'By part (b), $\\sum_{d \\mid 12} 2^{\\omega(d)} = \\tau(12^2) = \\tau(2^4 \\cdot 3^2) = (4 + 1)(2 + 1) = 15$.',
+    },
+  },
+  '6/we-6.19': {
+    toyExample: {
+      title: 'Checking Multiplicative Perfection on n = 6, 8, 12',
+      setup: 'Use $\\prod_{d \\mid n} d = n^{\\tau(n)/2}$ to test three small integers:',
+      math: [
+        'n = 6:\\; 1\\cdot 2\\cdot 3\\cdot 6 = 36 = 6^2 \\;(\\tau = 4,\\; \\checkmark), \\qquad n = 8:\\; 1\\cdot 2\\cdot 4\\cdot 8 = 64 = 8^2 \\;(\\tau = 4,\\; \\checkmark)',
+        'n = 12:\\; \\tau(12) = 6 \\implies \\prod_{d \\mid 12} d = 12^3 = 1728 \\neq 12^2 \\;(\\times)',
+      ],
+      result: 'Apart from $n = 1$, multiplicatively perfect numbers are precisely the numbers with $\\tau(n) = 4$, namely $p^3$ and $pq$ ($p \\neq q$).',
+    },
+    quickCheck: {
+      question: 'Which positive integer is multiplicatively perfect yet does not satisfy $\\tau(n) = 4$?',
+      options: ['$n = 4$', '$n = 1$', '$n = 16$'],
+      answerIndex: 1,
+      explanation: 'At $n = 1$, we have $\\prod_{d \\mid 1} d = 1 = 1^2$ even though $\\tau(1) = 1 \\neq 4$, because $1^A = 1^B$ does not force $A = B$.',
+    },
+  },
+  '6/we-6.20': {
+    toyExample: {
+      title: 'Verifying Both Convolution Identities at n = 6',
+      setup: 'Check parts (a) and (b) explicitly across $d \\in \\{1, 2, 3, 6\\}$:',
+      math: [
+        '\\text{(a) } \\frac{1}{\\varphi(1)} + \\frac{1}{\\varphi(2)} + \\frac{1}{\\varphi(3)} + \\frac{1}{\\varphi(6)} = 1 + 1 + \\frac{1}{2} + \\frac{1}{2} = 3 = \\frac{6}{\\varphi(6)}',
+        '\\text{(b) } \\sum_{d\\mid 6} \\sigma(d) = 1 + 3 + 4 + 12 = 20 = 6(1) + 3(2) + 2(2) + 1(4) = \\sum_{d\\mid 6} \\frac{6}{d}\\tau(d)',
+      ],
+      result: 'Part (b) is simply associativity of Dirichlet convolution: $(\\operatorname{id} * \\mathbf{1}) * \\mathbf{1} = \\operatorname{id} * (\\mathbf{1} * \\mathbf{1}) = \\operatorname{id} * \\tau$.',
+    },
+    quickCheck: {
+      question: 'Using Dirichlet convolution associativity, what single classical arithmetic function equals $\\sum_{d \\mid n} \\varphi(d)\\,\\tau(n/d)$?',
+      options: ['$\\sigma(n)$', '$n\\,\\tau(n)$', '$\\mu(n)$'],
+      answerIndex: 0,
+      explanation: 'In convolution notation, $\\varphi * \\tau = \\varphi * (\\mathbf{1} * \\mathbf{1}) = (\\varphi * \\mathbf{1}) * \\mathbf{1} = \\operatorname{id} * \\mathbf{1} = \\sigma$.',
+    },
+  },
+  '6/we-6.21': {
+    toyExample: {
+      title: 'Explicit Divisor Count for n = 12 = 2² · 3¹',
+      setup: 'List all divisors of $n^2 = 144$ strictly below $12$: $\\{1, 2, 3, 4, 6, 8, 9\\}$ ($7$ divisors):',
+      math: [
+        '\\frac{\\tau(12^2) - 1}{2} - (\\tau(12) - 1) = \\frac{15 - 1}{2} - (6 - 1) = 7 - 5 = 2 = 2 \\cdot 1',
+        '\\text{Survivors below } 12 \\text{ not dividing } 12:\\; \\{8, 9\\}',
+      ],
+      result: 'For any $n = p^a q^b$, the general formula collapses cleanly to $ab$, giving $31 \\times 19 = 589$ for $2^{31} \\cdot 3^{19}$.',
+    },
+    quickCheck: {
+      question: 'For $n = p^a$ (a single prime power), how many positive divisors of $n^2 = p^{2a}$ are strictly less than $n$ yet do not divide $n$?',
+      options: ['$a$', '$0$', '$a - 1$'],
+      answerIndex: 1,
+      explanation: 'Every divisor of $p^{2a}$ is $p^j$, and $p^j < p^a$ implies $j < a$, which automatically divides $p^a$, leaving $0$ survivors.',
+    },
+  },
+  '6/we-6.22': {
+    toyExample: {
+      title: 'Swapping Divisor Sums Explicitly at n = 4',
+      setup: 'Compare summing $\\sigma(k)$ row-by-row versus counting multiples of each divisor $d$ column-by-column:',
+      math: [
+        '\\sum_{k=1}^4 \\sigma(k) = 1 + 3 + 4 + 7 = 15 = 1\\lfloor 4/1 \\rfloor + 2\\lfloor 4/2 \\rfloor + 3\\lfloor 4/3 \\rfloor + 4\\lfloor 4/4 \\rfloor',
+        '\\sum_{k=1}^4 \\frac{\\sigma(k)}{k} = 1 + \\frac{3}{2} + \\frac{4}{3} + \\frac{7}{4} = \\frac{67}{12} \\approx 5.58 < 2(4) - 1 = 7',
+      ],
+      result: 'Dropping the floor in $d\\lfloor n/d \\rfloor \\le d(n/d) = n$ immediately caps $\\sum_{k=1}^n \\sigma(k) \\le n^2$.',
+    },
+    quickCheck: {
+      question: 'In part (b), after rewriting $\\sum_{k=1}^n \\frac{\\sigma(k)}{k} = \\sum_{d=1}^n \\frac{1}{d}\\lfloor n/d \\rfloor \\le n \\sum_{d=1}^n \\frac{1}{d^2}$, which telescoping upper bound finishes the proof?',
+      options: [
+        '$\\frac{1}{d^2} \\le \\frac{1}{d(d - 1)} = \\frac{1}{d - 1} - \\frac{1}{d}$ for $d \\ge 2$, summing to $2 - \\frac{1}{n}$',
+        '$\\frac{1}{d^2} \\le \\frac{1}{d}$ for $d \\ge 2$',
+        '$\\sum_{d=1}^n \\frac{1}{d^2} = \\frac{n + 1}{2n}$',
+      ],
+      answerIndex: 0,
+      explanation: 'Keeping $d = 1$ as $1$ and bounding $1/d^2 < 1/(d(d - 1)) = 1/(d - 1) - 1/d$ for $d \\ge 2$ telescopes directly to $1 + (1 - 1/n) = 2 - 1/n$.',
+    },
+  },
+  '6/we-6.23': {
+    toyExample: {
+      title: 'Why Two Odd Primes Can Never Reach Abundancy Ratio 2',
+      setup: 'Even using the two smallest odd primes $3$ and $5$, bound $\\sigma(3^a 5^b)/(3^a 5^b)$ strictly from above:',
+      math: [
+        '\\frac{\\sigma(3^a 5^b)}{3^a 5^b} = \\frac{3^{a+1} - 1}{2 \\cdot 3^a} \\cdot \\frac{5^{b+1} - 1}{4 \\cdot 5^b} < \\frac{3}{2} \\cdot \\frac{5}{4} = \\frac{15}{8} < 2',
+      ],
+      result: 'No odd integer with $\\omega(n) \\le 2$ can even be abundant, let alone perfect, forcing every odd perfect number to have $\\omega(n) \\ge 3$.',
+    },
+    quickCheck: {
+      question: 'In Euler’s odd perfect form $n = p^a m^2$, why must every prime divisor $q \\neq p$ of $n$ appear to an even exponent?',
+      options: [
+        'Because $v_2(\\sigma(n)) = v_2(2n) = 1$ allows only one factor $\\sigma(p^a)$ to be even, and for odd $q$, $\\sigma(q^e)$ is odd if and only if $e$ is even',
+        'Because $q^e$ must be a fourth power for every $q \\neq p$',
+        'Because $\\sigma(q^e)$ is always divisible by $4$',
+      ],
+      answerIndex: 0,
+      explanation: 'For an odd prime $q$, $\\sigma(q^e) = 1 + q + \\dots + q^e \\equiv e + 1 \\pmod{2}$, so an odd exponent makes $\\sigma(q^e)$ even. Having two odd exponents would force $4 \\mid \\sigma(n)$, contradicting $v_2(2n) = 1$.',
+    },
+  },
 };

@@ -336,9 +336,9 @@ test('full repository curriculum passes Stage 1E schema validation with exact re
   assert.deepEqual(report.issues, []);
   assert.equal(report.audit.ok, true);
   assert.equal(report.counts.items, 550);
-  assert.equal(report.counts.liveItems, 56);
-  assert.equal(report.counts.algebraicItems, 494);
-  assert.equal(report.counts.renderers, 56);
+  assert.equal(report.counts.liveItems, 63);
+  assert.equal(report.counts.algebraicItems, 487);
+  assert.equal(report.counts.renderers, 63);
   assert.equal(report.counts.typedRelations, 1049);
   assert.deepEqual(report.counts.typedRelationsByKind, {
     requires: 783,

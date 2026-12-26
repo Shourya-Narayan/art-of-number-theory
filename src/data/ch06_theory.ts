@@ -263,7 +263,8 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     title: 'Euclid–Euler Theorem on Even Perfect Numbers',
     kind: 'Thm',
     stage: 'Thm',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'euclid-euler-perfect',
     priority: 'essential',
     page: 212,
     statement:
@@ -843,7 +844,8 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     title: 'Ring Properties of Dirichlet Convolution',
     kind: 'Thm',
     stage: 'Thm',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'dirichlet-convolution',
     priority: 'low-prob',
     page: 218,
     statement:

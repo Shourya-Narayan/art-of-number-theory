@@ -401,4 +401,126 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       explanation: 'Because $\\tau(n^2) = k\\,\\tau(n)$ is a product of odd factors $2a_i + 1$, every divisor $k$ of $\\tau(n^2)$ must be odd.',
     },
   },
+  '2/we-2.5': {
+    toyExample: {
+      title: 'Shrinking the √n Ceiling While Factoring 391 and 2093',
+      setup: 'Watch the trial-division ceiling drop the moment $7$ is peeled off $2093$:',
+      math: [
+        '2093 = 7 \\cdot 299,\\; \\lfloor\\sqrt{299}\\rfloor = 17 \\implies \\text{test only } 7, 11, 13, 17 \\implies 299 = 13 \\cdot 23',
+        '391:\\; \\lfloor\\sqrt{391}\\rfloor = 19,\\; 391 = 17 \\cdot 23',
+      ],
+      result: 'Recomputing $\\lfloor\\sqrt{m}\\rfloor$ after each factor avoids re-checking smaller primes and terminates as soon as the next prime exceeds $\\sqrt{m}$.',
+    },
+    quickCheck: {
+      question: 'To certify that $509$ is prime by trial division, what is the largest prime you need to test?',
+      options: ['$19$', '$23$', '$29$'],
+      answerIndex: 0,
+      explanation: 'Because $22^2 = 484 < 509 < 529 = 23^2$, any composite factorization would have a prime factor $\\le 22$; the largest prime $\\le 22$ is $19$.',
+    },
+  },
+  '2/we-2.17': {
+    toyExample: {
+      title: 'Sophie Germain Factors of n⁴ + 4 for n = 1, 2, 3',
+      setup: 'Evaluate $n^4 + 4 = (n^2 - 2n + 2)(n^2 + 2n + 2) = ((n - 1)^2 + 1)((n + 1)^2 + 1)$:',
+      math: [
+        'n = 1:\\; 1 \\cdot 5 = 5 \\text{ (prime)}, \\qquad n = 2:\\; 2 \\cdot 10 = 20, \\qquad n = 3:\\; 5 \\cdot 17 = 85',
+      ],
+      result: 'Once $n \\ge 2$, the smaller factor $(n - 1)^2 + 1$ is at least $2$, guaranteeing compositeness for every $n \\ge 2$.',
+    },
+    quickCheck: {
+      question: 'For how many integers $n \\ge 1$ is $n^4 + 64$ prime?',
+      options: ['$1$ (only $n = 1$)', '$0$ (none at all)', '$2$ ($n = 1$ and $n = 3$)'],
+      answerIndex: 1,
+      explanation: 'With $b = 2$, $n^4 + 4 \\cdot 2^4 = ((n - 2)^2 + 4)((n + 2)^2 + 4)$; even the smaller factor is at least $4 > 1$, so $n^4 + 64$ is composite for every integer $n$.',
+    },
+  },
+  '2/we-2.18': {
+    toyExample: {
+      title: 'Cyclotomic Factor at n = 2, 3 and Aurifeuillean Split at x = 12',
+      setup: 'Verify both identities on small integers where every factor is immediately visible:',
+      math: [
+        'n = 2:\\; 2^5 + 2^4 + 1 = 49 = (2^2 + 2 + 1)(2^3 - 2 + 1) = 7 \\cdot 7',
+        'x = 3 \\cdot 2^2 = 12:\\; 12^2 - 12 + 1 = 133 = (12 + 1)^2 - 6^2 = 7 \\cdot 19',
+      ],
+      result: 'Whenever $x = 3t^2$, adding and subtracting $3x = (3t)^2$ turns $x^2 - x + 1$ into $(x + 1)^2 - (3t)^2$.',
+    },
+    quickCheck: {
+      question: 'Which quadratic polynomial divides $n^5 + n^4 + 1$ for every integer $n$?',
+      options: ['$n^2 - n + 1$', '$n^2 + n + 1$', '$n^2 + 1$'],
+      answerIndex: 1,
+      explanation: 'Since $5 \\equiv 2$ and $4 \\equiv 1 \\pmod{3}$, a primitive cube root of unity $\\omega$ satisfies $\\omega^5 + \\omega^4 + 1 = \\omega^2 + \\omega + 1 = 0$, so $(n^2 + n + 1) \\mid (n^5 + n^4 + 1)$.',
+    },
+  },
+  '2/we-2.19': {
+    toyExample: {
+      title: 'Prime-by-Prime Defect of lcm + gcd − (m + n)',
+      setup: 'Test $(m, n) = (10, 15)$ ($d = 5, x = 2, y = 3$) against $(m, n) = (5, 15)$ ($d = 5, x = 1, y = 3$):',
+      math: [
+        '(10, 15):\\; 30 + 5 - (10 + 15) = 10 = 5(2 - 1)(3 - 1) > 0',
+        '(5, 15):\\; 15 + 5 - (5 + 15) = 0 = 5(1 - 1)(3 - 1)',
+      ],
+      result: 'SFFT on $xy - x - y + 1 = (x - 1)(y - 1) = 0$ immediately pins $x = 1$ or $y = 1$.',
+    },
+    quickCheck: {
+      question: 'After setting $m = dx$ and $n = dy$ with $\\gcd(x, y) = 1$, what equation does $\\operatorname{lcm}(m, n) + \\gcd(m, n) = m + n$ simplify to?',
+      options: ['$(x - 1)(y - 1) = 0$', '$(x + 1)(y + 1) = d$', '$xy = x + y$'],
+      answerIndex: 0,
+      explanation: 'Substituting $\\operatorname{lcm} = dxy$ and $\\gcd = d$ and canceling $d > 0$ leaves $xy + 1 = x + y$, which factors as $(x - 1)(y - 1) = 0$.',
+    },
+  },
+  '2/we-2.20': {
+    toyExample: {
+      title: 'Counting Exponent Triples at a Single Prime p',
+      setup: 'Compare the two pairwise-max templates $(1, 2, 2)$ and $(2, 2, 2)$ for $(\\max(x_1, x_2), \\max(x_2, x_3), \\max(x_3, x_1))$:',
+      math: [
+        '(1, 2, 2):\\; x_3 = 2,\\; \\max(x_1, x_2) = 1 \\implies (0,1,2), (1,0,2), (1,1,2) \\;\\text{(count } 2\\cdot 1 + 1 = 3)',
+        '(2, 2, 2):\\; \\text{at least two equal } 2 \\implies 3 \\cdot 2 + 1 = 7 \\text{ triples}',
+      ],
+      result: 'Multiplying the independent prime counts yields $(2 \\cdot 3 + 1)(3 \\cdot 3 + 1) = 7 \\cdot 10 = 70$ ordered triples.',
+    },
+    quickCheck: {
+      question: 'How many ordered triples of nonnegative integers $(x_1, x_2, x_3)$ satisfy $\\max(x_1, x_2) = 3$, $\\max(x_2, x_3) = 4$, and $\\max(x_3, x_1) = 4$?',
+      options: ['$10$', '$7$', '$13$'],
+      answerIndex: 1,
+      explanation: 'Since $x_1, x_2 \\le 3 < 4$, the two maxima of $4$ force $x_3 = 4$, leaving $(x_1, x_2)$ with $\\max(x_1, x_2) = 3$: $2(3) + 1 = 7$ pairs.',
+    },
+  },
+  '2/we-2.22': {
+    toyExample: {
+      title: 'FTA Contradiction on ∛24 and log₄(6)',
+      setup: 'Clear radicals and logarithms to expose mismatched prime valuations:',
+      math: [
+        '\\sqrt[3]{24} = \\frac{r}{s} \\implies 2^3 \\cdot 3 \\cdot s^3 = r^3 \\implies 3v_3(r) = 1 + 3v_3(s) \\;(\\text{mod } 3 \\text{ clash!})',
+        '\\log_4 6 = \\frac{m}{n} \\implies 2^{2m} = 2^n \\cdot 3^n \\implies v_3(\\text{LHS}) = 0 \\neq n = v_3(\\text{RHS})',
+      ],
+      result: 'Checking a prime whose exponent fails divisibility by $k$ (or appears on only one side) settles irrationality in one line.',
+    },
+    quickCheck: {
+      question: 'Which of the following logarithms is rational?',
+      options: ['$\\log_6 15$', '$\\log_8 32$', '$\\log_{12} 18$'],
+      answerIndex: 1,
+      explanation: 'Both $8 = 2^3$ and $32 = 2^5$ have proportional prime-exponent vectors (supported only on $2$), giving $\\log_8 32 = 5/3$, whereas $6, 15$ and $12, 18$ fail proportionality.',
+    },
+  },
+  '2/we-2.23': {
+    toyExample: {
+      title: 'Unique Maximal 2-adic Valuation on [5, 11]',
+      setup: 'List $v_2(k)$ for $k = 5, 6, 7, 8, 9, 10, 11$:',
+      math: [
+        'v_2(5, 6, 7, 8, 9, 10, 11) = (0, 1, 0, \\mathbf{3}, 0, 1, 0)',
+        'L = \\operatorname{lcm}(5,\\dots,11) \\implies v_2(L) = 3,\\; \\frac{L}{8} \\text{ odd},\\; \\frac{L}{k} \\text{ even } (k \\neq 8)',
+      ],
+      result: 'Clearing denominators produces $L \\cdot S = \\text{odd} + \\text{even} = \\text{odd}$, which can never equal the even integer $L \\cdot S$ when $S \\in \\mathbb{Z}$.',
+    },
+    quickCheck: {
+      question: 'Why cannot two distinct integers in $[m, m + n]$ both achieve the maximum $2$-adic valuation $e = \\max v_2(k)$?',
+      options: [
+        'Between any two consecutive odd multiples $(2q - 1)2^e$ and $(2q + 1)2^e$ sits the even multiple $(2q)2^e$, which has $v_2 \\ge e + 1$',
+        'Because powers of $2$ are always prime',
+        'Because $\\operatorname{lcm}(m, \\dots, m + n)$ is always odd',
+      ],
+      answerIndex: 0,
+      explanation: 'Any interval containing two distinct multiples of $2^e$ with $v_2 = e$ must contain an intermediate multiple of $2^{e+1}$, contradicting maximality of $e$.',
+    },
+  },
 };

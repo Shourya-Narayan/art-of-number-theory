@@ -68,9 +68,9 @@ function createMockCanvasContext(label: string): CanvasRenderingContext2D {
   }) as unknown as CanvasRenderingContext2D;
 }
 
-test('All 56 LIVE ProofModules render cleanly without NaN coordinates across desktop/mobile layouts and steps', async () => {
+test('All 63 LIVE ProofModules render cleanly without NaN coordinates across desktop/mobile layouts and steps', async () => {
   const modules = await Promise.all(LIVE_PROOF_ITEMS.map((item) => loadRenderer(item)));
-  assert.equal(modules.length, 56);
+  assert.equal(modules.length, 63);
 
   const viewports: Array<[number, number, 'light' | 'dark']> = [
     [1440, 900, 'light'],

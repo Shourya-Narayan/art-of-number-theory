@@ -97,6 +97,7 @@ export interface MockExamQuestion {
   conceptIds: string[];
   elapsedSec: number;
   flagged: boolean;
+  hintRevealed: boolean;
   scratchpad: string;
   selfGrade: MockExamGrade | null;
 }
@@ -141,6 +142,7 @@ export interface MockExamReport {
   gradedCount: number;
   solvedCleanCount: number;
   partialHintCount: number;
+  hintsUsedCount: number;
   missedCount: number;
   blankCount: number;
   earnedPoints: number;
@@ -444,6 +446,7 @@ export function createMockExamSession({
     conceptIds: classifyQuestionConcepts(cand.item, cand.contentId, cand.topicTag, concepts),
     elapsedSec: 0,
     flagged: false,
+    hintRevealed: false,
     scratchpad: '',
     selfGrade: null,
   }));
@@ -537,6 +540,27 @@ export function toggleMockExamFlag(
   };
 }
 
+/**
+ * Reveals the spoiler-free opening hint for a question while the exam is active and unpaused.
+ * One-way per question so post-exam grading honestly caps hint-assisted solves at 0.5 pt.
+ */
+export function revealMockExamHint(
+  state: MockExamSessionState,
+  index: number
+): MockExamSessionState {
+  if (state.phase !== 'in_progress' || state.paused) return state;
+  if (!Number.isInteger(index) || index < 0 || index >= state.questions.length) {
+    return state;
+  }
+  if (state.questions[index].hintRevealed) return state;
+  return {
+    ...state,
+    questions: state.questions.map((q, i) =>
+      i === index ? { ...q, hintRevealed: true } : q
+    ),
+  };
+}
+
 /** Toggles pause state while the exam is in progress. */
 export function toggleMockExamPause(state: MockExamSessionState): MockExamSessionState {
   if (state.phase !== 'in_progress') return state;
@@ -567,11 +591,14 @@ export function gradeMockExamQuestion(
   if (!Number.isInteger(index) || index < 0 || index >= state.questions.length) {
     return state;
   }
-  if (state.questions[index].selfGrade === grade) return state;
+  const target = state.questions[index];
+  const effectiveGrade: MockExamGrade =
+    target.hintRevealed && grade === 'solved_independent' ? 'solved_with_hints' : grade;
+  if (target.selfGrade === effectiveGrade) return state;
   return {
     ...state,
     questions: state.questions.map((q, i) =>
-      i === index ? { ...q, selfGrade: grade } : q
+      i === index ? { ...q, selfGrade: effectiveGrade } : q
     ),
   };
 }
@@ -609,6 +636,7 @@ export function buildMockExamReport({
   let gradedCount = 0;
   let solvedCleanCount = 0;
   let partialHintCount = 0;
+  let hintsUsedCount = 0;
   let missedCount = 0;
   let blankCount = 0;
   let earnedPoints = 0;
@@ -628,6 +656,7 @@ export function buildMockExamReport({
 
   for (let i = 0; i < session.questions.length; i++) {
     const q = session.questions[i];
+    if (q.hintRevealed) hintsUsedCount++;
     const pts = gradePoints(q.selfGrade);
     if (q.selfGrade !== null) {
       gradedCount++;
@@ -730,6 +759,7 @@ export function buildMockExamReport({
     gradedCount,
     solvedCleanCount,
     partialHintCount,
+    hintsUsedCount,
     missedCount,
     blankCount,
     earnedPoints,

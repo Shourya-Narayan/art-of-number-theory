@@ -48,6 +48,62 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Strict iff $u,v \\ge \\tfrac{1}{2}$ or mixed with $u+v<1$', tone: 'gold', tag: 'eq-quad' }],
       },
     ],
+    altSolutions: [
+      {
+        title: "Alt: Hermite n = 2 Identity Collapse (Zero Quadrant Casework)",
+        summary: "Substitute $\\lfloor 2t \\rfloor = \\lfloor t \\rfloor + \\lfloor t + \\tfrac{1}{2} \\rfloor$ to cancel $\\lfloor x \\rfloor + \\lfloor y \\rfloor$ and finish in one line via $u - 1 < \\lfloor u \\rfloor$.",
+        steps: [
+          {
+            label: "1. Apply Hermite n = 2 to cancel ⌊x⌋ + ⌊y⌋",
+            math: [
+              "\\lfloor 2x \\rfloor + \\lfloor 2y \\rfloor = \\lfloor x \\rfloor + \\left\\lfloor x + \\frac{1}{2} \\right\\rfloor + \\lfloor y \\rfloor + \\left\\lfloor y + \\frac{1}{2} \\right\\rfloor",
+              "\\text{Target reduces to: } \\left\\lfloor x + \\frac{1}{2} \\right\\rfloor + \\left\\lfloor y + \\frac{1}{2} \\right\\rfloor \\ge \\lfloor x + y \\rfloor"
+            ],
+            note: "Using Theorem 7.5 with $n = 2$ splits $\\lfloor 2x \\rfloor$ and $\\lfloor 2y \\rfloor$ so $\\lfloor x \\rfloor + \\lfloor y \\rfloor$ cancels identically from both sides of the desired inequality.",
+            tag: "we-7.12-alt-1",
+            chips: [
+              {
+                text: "Cancel $\\lfloor x \\rfloor + \\lfloor y \\rfloor$",
+                tone: "blue",
+                tag: "we-7.12-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Bound both shifted floors strictly from below",
+            math: [
+              "\\left\\lfloor x + \\frac{1}{2} \\right\\rfloor > x - \\frac{1}{2}, \\qquad \\left\\lfloor y + \\frac{1}{2} \\right\\rfloor > y - \\frac{1}{2}",
+              "\\left\\lfloor x + \\frac{1}{2} \\right\\rfloor + \\left\\lfloor y + \\frac{1}{2} \\right\\rfloor > (x + y) - 1 \\implies \\left\\lfloor x + \\frac{1}{2} \\right\\rfloor + \\left\\lfloor y + \\frac{1}{2} \\right\\rfloor \\ge \\lfloor x + y \\rfloor"
+            ],
+            note: "Because $\\lfloor u \\rfloor > u - 1$ holds strictly for every real $u$, adding the two strict bounds places the integer $\\lfloor x + \\frac{1}{2} \\rfloor + \\lfloor y + \\frac{1}{2} \\rfloor$ strictly above $x + y - 1$. The smallest integer strictly above $x + y - 1$ is $\\lfloor x + y \\rfloor$, proving the inequality with zero casework.",
+            isKeyManipulation: true,
+            tag: "we-7.12-alt-2",
+            chips: [
+              {
+                text: "Integer $> x + y - 1 \\implies \\ge \\lfloor x + y \\rfloor$",
+                tone: "gold",
+                tag: "we-7.12-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Read off the exact equality condition from shifted fractional parts",
+            math: [
+              "\\left\\lfloor x + \\frac{1}{2} \\right\\rfloor + \\left\\lfloor y + \\frac{1}{2} \\right\\rfloor = \\lfloor x + y \\rfloor \\iff \\left\\{x + \\frac{1}{2}\\right\\} + \\left\\{y + \\frac{1}{2}\\right\\} \\ge 1"
+            ],
+            note: "Rewriting each floor as $u - \\{u\\}$ shows that the gap $\\lfloor x + \\frac{1}{2} \\rfloor + \\lfloor y + \\frac{1}{2} \\rfloor - \\lfloor x + y \\rfloor$ equals $1 + \\{x + y\\} - \\{x + \\frac{1}{2}\\} - \\{y + \\frac{1}{2}\\}$, which vanishes if and only if $\\{x + \\frac{1}{2}\\} + \\{y + \\frac{1}{2}\\} \\ge 1$.",
+            tag: "we-7.12-alt-3",
+            chips: [
+              {
+                text: "Equality iff $\\{x+\\frac{1}{2}\\}+\\{y+\\frac{1}{2}\\} \\ge 1$",
+                tone: "green",
+                tag: "we-7.12-alt-3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     takeaway:
       'Before analyzing any multi-variable floor inequality, factor out $\\lfloor x \\rfloor$ and $\\lfloor y \\rfloor$ via shift invariance: the problem shrinks immediately to the unit square $[0, 1)^2$.',
     pitfall:
@@ -159,6 +215,61 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
           { text: '$x < 0 \\implies \\lfloor x \\rfloor + 1$', tone: 'red', tag: 'tail-sign' },
         ],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt (x ≥ 0): 2-adic Valuation Partition of {1, 2, …, ⌊x⌋}",
+        summary: "Recognize $\\left\\lfloor \\frac{N + 2^k}{2^{k+1}} \\right\\rfloor$ as the exact count of integers in $\\{1, \\dots, N\\}$ with $v_2(m) = k$, so summing over all $k \\ge 0$ partitions $\\{1, \\dots, N\\}$.",
+        steps: [
+          {
+            label: "1. Replace real x ≥ 0 by the integer N = ⌊x⌋",
+            math: [
+              "N := \\lfloor x \\rfloor \\ge 0 \\implies \\left\\lfloor \\frac{x + 2^k}{2^{k+1}} \\right\\rfloor = \\left\\lfloor \\frac{N + 2^k}{2^{k+1}} \\right\\rfloor \\qquad (\\forall\\, k \\ge 0)"
+            ],
+            note: "Because $2^k$ and $2^{k+1}$ are positive integers, replacing $x$ by $\\lfloor x \\rfloor = N$ leaves $\\lfloor (x + 2^k)/2^{k+1} \\rfloor$ unchanged by Theorem 7.2(4).",
+            tag: "we-7.14-alt-1",
+            chips: [
+              {
+                text: "Reduce $x \\to N = \\lfloor x \\rfloor$",
+                tone: "blue",
+                tag: "we-7.14-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Count integers m ∈ {1, …, N} with exact 2-adic valuation k",
+            math: [
+              "v_2(m) = k \\iff m = 2^k(2j - 1) \\le N \\iff 1 \\le j \\le \\frac{N + 2^k}{2^{k+1}}",
+              "\\#\\{m \\in \\{1, \\dots, N\\} : v_2(m) = k\\} = \\left\\lfloor \\frac{N + 2^k}{2^{k+1}} \\right\\rfloor"
+            ],
+            note: "An integer $m \\in \\{1, \\dots, N\\}$ satisfies $v_2(m) = k$ if and only if $m = (2j - 1)2^k$ for a positive integer $j$ satisfying $2j - 1 \\le N/2^k$, equivalently $j \\le (N + 2^k)/2^{k+1}$.",
+            isKeyManipulation: true,
+            tag: "we-7.14-alt-2",
+            chips: [
+              {
+                text: "Counts $v_2(m) = k$ in $[1, N]$",
+                tone: "gold",
+                tag: "we-7.14-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Sum over all disjoint valuation buckets k ≥ 0",
+            math: [
+              "\\sum_{k=0}^{\\infty} \\left\\lfloor \\frac{N + 2^k}{2^{k+1}} \\right\\rfloor = \\sum_{k=0}^{\\infty} \\#\\{1 \\le m \\le N : v_2(m) = k\\} = N = \\lfloor x \\rfloor"
+            ],
+            note: "Every positive integer $m \\in \\{1, \\dots, N\\}$ has a unique $2$-adic valuation $k = v_2(m) \\ge 0$, so summing the bucket sizes across all $k \\ge 0$ counts each element of $\\{1, \\dots, N\\}$ once and equals $N = \\lfloor x \\rfloor$.",
+            tag: "we-7.14-alt-3",
+            chips: [
+              {
+                text: "Partition sum $= \\lfloor x \\rfloor$",
+                tone: "green",
+                tag: "we-7.14-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'Whenever shifts by $2^k$ appear inside $\\lfloor (x + 2^k)/2^{k+1} \\rfloor$, split off $\\frac{1}{2}$ inside the floor and apply $\\lfloor y + \\frac{1}{2} \\rfloor = \\lfloor 2y \\rfloor - \\lfloor y \\rfloor$ to telescope, checking the sign of the tail $\\lfloor x / 2^{K+1} \\rfloor$ when $x < 0$.',
@@ -450,6 +561,61 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
         tag: 'ind-2n',
         chips: [{ text: '$2^n \\mid S_n \\implies \\lfloor \\alpha^n \\rfloor$ odd', tone: 'gold', tag: 'ind-2n' }],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt: Direct Golden-Ratio Factoring 3 ± √5 = 2φ^±2 (No Recurrence Induction)",
+        summary: "Factor out $2^n$ directly using $3 \\pm \\sqrt{5} = 2\\bigl(\\tfrac{1 \\pm \\sqrt{5}}{2}\\bigr)^2$, identifying $S_n = 2^n L_{2n}$ in two lines where $L_{2n} \\in \\mathbb{Z}$ is a Lucas number.",
+        steps: [
+          {
+            label: "1. Rewrite 3 ± √5 as twice the square of the golden ratio conjugates",
+            math: [
+              "\\phi = \\frac{1 + \\sqrt{5}}{2},\\; \\bar{\\phi} = \\frac{1 - \\sqrt{5}}{2} \\implies \\phi^2 = \\frac{3 + \\sqrt{5}}{2},\\; \\bar{\\phi}^2 = \\frac{3 - \\sqrt{5}}{2}",
+              "3 + \\sqrt{5} = 2\\phi^2, \\qquad 3 - \\sqrt{5} = 2\\bar{\\phi}^2"
+            ],
+            note: "Squaring $\\phi = (1 + \\sqrt{5})/2$ gives $(6 + 2\\sqrt{5})/4 = (3 + \\sqrt{5})/2$, immediately exposing a hidden factor of $2$ inside $3 + \\sqrt{5}$ and $3 - \\sqrt{5}$.",
+            isKeyManipulation: true,
+            tag: "we-7.19-alt-1",
+            chips: [
+              {
+                text: "$3 \\pm \\sqrt{5} = 2\\phi^{\\pm 2}$",
+                tone: "blue",
+                tag: "we-7.19-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Pull 2ⁿ straight out of Sₙ = (3 + √5)ⁿ + (3 − √5)ⁿ",
+            math: [
+              "\\left\\lfloor (3 + \\sqrt{5})^n \\right\\rfloor + 1 = (3 + \\sqrt{5})^n + (3 - \\sqrt{5})^n = 2^n \\bigl(\\phi^{2n} + \\bar{\\phi}^{2n}\\bigr)"
+            ],
+            note: "Because $0 < (3 - \\sqrt{5})^n < 1$ and $S_n \\in \\mathbb{Z}$, we have $\\lfloor (3 + \\sqrt{5})^n \\rfloor + 1 = S_n = 2^n(\\phi^{2n} + \\bar{\\phi}^{2n})$.",
+            tag: "we-7.19-alt-2",
+            chips: [
+              {
+                text: "$S_n = 2^n(\\phi^{2n} + \\bar{\\phi}^{2n})$",
+                tone: "gold",
+                tag: "we-7.19-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Verify φ^(2n) + φ̄^(2n) ∈ ℤ via Theorem 7.11",
+            math: [
+              "\\phi + \\bar{\\phi} = 1 \\in \\mathbb{Z},\\; \\phi\\bar{\\phi} = -1 \\in \\mathbb{Z} \\implies L_{2n} := \\phi^{2n} + \\bar{\\phi}^{2n} \\in \\mathbb{Z} \\implies 2^n \\mid S_n"
+            ],
+            note: "Since $\\phi$ and $\\bar{\\phi}$ are roots of the monic integer polynomial $t^2 - t - 1$, Newton’s sums (Theorem 7.11) guarantee $L_{2n} = \\phi^{2n} + \\bar{\\phi}^{2n} \\in \\mathbb{Z}$, proving $2^n \\mid S_n$ immediately.",
+            tag: "we-7.19-alt-3",
+            chips: [
+              {
+                text: "$S_n = 2^n L_{2n} \\implies 2^n \\mid S_n$",
+                tone: "green",
+                tag: "we-7.19-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'The conjugate $\\beta = 3 - \\sqrt{5}$ does two jobs at once: $0 < \\beta < 1$ converts $\\lfloor \\alpha^n \\rfloor + 1$ into $S_n$, while the minimal polynomial $t^2 - 6t + 4$ gives $S_{n+2} = 6S_{n+1} - 4S_n$, whose factor $4 = 2^2$ preserves $2^n \\mid S_n$ across the induction.',

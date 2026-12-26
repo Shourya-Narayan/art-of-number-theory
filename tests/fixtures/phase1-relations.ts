@@ -635,3 +635,18 @@ export const addedPracticeChanges: Readonly<Record<string, { after: ContentId; r
     reason: 'Placing 9/thm-9.20 in the quadratic-reciprocity block before 9/thm-9.21 moves nextInChapter off 9/we-9.20, surfacing 9/we-9.20 as recommended practice.',
   },
 };
+
+/**
+ * Post-Stage-1A additive LIVE interactive Canvas upgrades.
+ * Every existing canonical ID, public hash, and storage key remains unchanged; these entries
+ * explicitly authorize upgrading mode from 'algebraic' to 'live' with a new unique liveModuleId.
+ */
+export const addedLiveUpgrades: Readonly<Record<ContentId, string>> = {
+  '4/thm-4.5': 'linear-congruence-wheel',
+  '6/thm-6.5': 'euclid-euler-perfect',
+  '6/thm-6.12': 'dirichlet-convolution',
+  '10/thm-10.10': 'lagrange-interpolation',
+  '10/thm-10.23': 'poly-bezout-resultant',
+  '10/thm-10.25': 'kronecker-unit-disk',
+  '11/thm-11.20': 'farey-mediant-tree',
+};

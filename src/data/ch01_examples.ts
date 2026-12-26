@@ -135,6 +135,61 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
         chips: [{ text: '$d = 6$', tone: 'green', tag: 'hmmt-ans' }],
       },
     ],
+    altSolutions: [
+      {
+        title: "Alt: Prime-Factor Sieve of the First Term a₁ = 2004",
+        summary: "Factor $a_1 = 2004 = 2^2 \\cdot 3 \\cdot 167$ directly and test each prime power against $a_2 = 2002^2 + 2$ using modular arithmetic, bypassing polynomial division.",
+        steps: [
+          {
+            label: "1. Factor a₁ = 2004 into prime powers",
+            math: [
+              "a_1 = 2002 + 2 = 2004 = 2^2 \\cdot 3 \\cdot 167"
+            ],
+            note: "Because $d = \\gcd(a_1, a_2, \\dots)$ divides the very first term $a_1 = 2004$, every prime-power divisor of $d$ must divide $2^2$, $3$, or $167$. This restricts the entire infinite sequence to three small moduli.",
+            tag: "we-1.21-alt-1",
+            chips: [
+              {
+                text: "$2004 = 2^2 \\cdot 3 \\cdot 167$",
+                tone: "blue",
+                tag: "we-1.21-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Eliminate 4 and 167 using a₂ = 2002² + 2",
+            math: [
+              "2002 \\equiv 2 \\pmod{4} \\implies 2002^2 + 2 \\equiv 4 + 2 \\equiv 2 \\not\\equiv 0 \\pmod{4}",
+              "2002 = 12 \\cdot 167 - 2 \\equiv -2 \\pmod{167} \\implies 2002^2 + 2 \\equiv (-2)^2 + 2 = 6 \\not\\equiv 0 \\pmod{167}"
+            ],
+            note: "Testing $a_2 = 2002^2 + 2$ rules out $4$ because $2002^2$ is divisible by $4$ while $2$ is not. Modulo $167$, $2002 \\equiv -2$ gives $a_2 \\equiv 6 \\not\\equiv 0$, so $167 \\nmid d$ as well, leaving $d \\mid 6$.",
+            isKeyManipulation: true,
+            tag: "we-1.21-alt-2",
+            chips: [
+              {
+                text: "$4 \\nmid a_2,\\; 167 \\nmid a_2$",
+                tone: "red",
+                tag: "we-1.21-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Verify 2 and 3 divide every term aₖ",
+            math: [
+              "2002^k + 2 \\equiv 0^k + 2 \\equiv 0 \\pmod{2}, \\qquad 2002^k + 2 \\equiv 1^k + 2 \\equiv 0 \\pmod{3} \\quad (k \\ge 1)"
+            ],
+            note: "Since $2002$ is even and congruent to $1 \\pmod{3}$, every term $2002^k + 2$ is divisible by both $2$ and $3$, hence by $6$. Combining $6 \\mid d$ with $d \\mid 6$ proves $d = 6$.",
+            tag: "we-1.21-alt-3",
+            chips: [
+              {
+                text: "$d = 6$",
+                tone: "green",
+                tag: "we-1.21-alt-3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     takeaway:
       'To find the $\\gcd$ of an infinite sequence $\\{a_k\\}$, eliminate the base between $a_1$ and $a_2$ to obtain a small constant divisor $D$, then check whether $D$ divides every term.',
     pitfall:
@@ -439,6 +494,62 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
         ],
       },
     ],
+    altSolutions: [
+      {
+        title: "Alt: Direct Bézout Exponent Cancellation (Without Squaring to A² − 1)",
+        summary: "After setting $A = a^g$ with coprime reduced exponents $u, v$, choose positive $x, y$ satisfying $ux - vy = 1$ and raise $A^u \\equiv -1$ and $A^v \\equiv -1$ directly.",
+        steps: [
+          {
+            label: "1. Form a positive Bézout equation ux − vy = 1",
+            math: [
+              "g = \\gcd(m, n),\\; u = \\frac{m}{g},\\; v = \\frac{n}{g} \\implies \\exists\\, x, y \\in \\mathbb{Z}_{>0}:\\; ux - vy = 1"
+            ],
+            note: "Let $d = \\gcd(A^u + 1, A^v + 1)$ where $A = a^g$. Because $\\gcd(u, v) = 1$, Theorem 1.7 supplies positive integers $x, y$ with $ux - vy = 1$, letting us cancel exponents directly modulo $d$.",
+            tag: "we-1.25-alt-1",
+            chips: [
+              {
+                text: "$ux - vy = 1$",
+                tone: "blue",
+                tag: "we-1.25-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Raise A^u ≡ −1 and A^v ≡ −1 directly modulo d",
+            math: [
+              "(-1)^x \\equiv (A^u)^x = A^{ux} = A^{vy + 1} = (A^v)^y \\cdot A \\equiv (-1)^y A \\pmod{d}",
+              "A \\equiv (-1)^{x - y} \\pmod{d}"
+            ],
+            note: "Substituting $A^u \\equiv -1$ and $A^v \\equiv -1 \\pmod{d}$ turns $A^{ux} = A^{vy} \\cdot A$ into $A \\equiv (-1)^{x-y} \\pmod{d}$. Thus $A$ is congruent directly to either $+1$ or $-1$ modulo $d$, depending on the parity of $x - y$.",
+            isKeyManipulation: true,
+            tag: "we-1.25-alt-2",
+            chips: [
+              {
+                text: "$A \\equiv (-1)^{x-y} \\pmod{d}$",
+                tone: "gold",
+                tag: "we-1.25-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Read off both parity cases directly from ux − vy = 1",
+            math: [
+              "u, v \\text{ odd} \\implies x - y \\text{ odd} \\implies A \\equiv -1 \\pmod{d} \\implies d = A + 1 = a^g + 1",
+              "u \\text{ even, } v \\text{ odd} \\implies (-1)^u = +1 \\implies d \\mid (1 + 1) = 2 \\implies d = \\gcd(2, a + 1)"
+            ],
+            note: "If $u$ and $v$ are both odd, reducing $ux - vy = 1$ modulo $2$ gives $x - y \\equiv 1 \\pmod{2}$, forcing $d \\mid (A + 1)$, which also divides both $A^u + 1$ and $A^v + 1$. If one of $u, v$ (say $u$) is even, then $A \\equiv \\pm 1$ forces $A^u \\equiv +1$, so $0 \\equiv A^u + 1 \\equiv 2 \\pmod{d}$, pinning $d = \\gcd(2, a + 1)$.",
+            tag: "we-1.25-alt-3",
+            chips: [
+              {
+                text: "Parity decides $d$",
+                tone: "green",
+                tag: "we-1.25-alt-3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     takeaway:
       'Once $A^2 \\equiv 1 \\pmod{d}$ is obtained via Lemma 1.17, parity decides everything: $v_2(m) = v_2(n)$ (both $u, v$ odd) yields $d = a^g + 1$, whereas $v_2(m) \\neq v_2(n)$ yields $d = \\gcd(2, a + 1)$.',
     pitfall:
@@ -512,6 +623,61 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           { text: '$\\frac{(a-1)(b-1)-(\\gcd(a,b)-1)}{2}$', tone: 'green', tag: 'ans' },
         ],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt: Vertical Column Slicing & Floor Reflection Pairing",
+        summary: "Count interior points column by column for $1 \\le x \\le b - 1$ using $\\lceil a - ax/b \\rceil - 1$, then pair column $x$ with column $b - x$ instead of rotating the full rectangle.",
+        steps: [
+          {
+            label: "1. Count valid y in each column x ∈ {1, …, b − 1}",
+            math: [
+              "0 < y < a - \\frac{a}{b}x \\implies N_x = \\begin{cases} a - \\frac{ax}{b} - 1 & \\text{if } b \\mid ax, \\\\ \\left\\lfloor a - \\frac{ax}{b} \\right\\rfloor & \\text{if } b \\nmid ax \\end{cases}"
+            ],
+            note: "For each fixed $x \\in \\{1, \\dots, b - 1\\}$, the positive integers $y$ strictly below $a - \\frac{ax}{b}$ count to $a - \\frac{ax}{b} - 1$ when $\\frac{ax}{b}$ is an integer (hitting the diagonal) and $\\lfloor a - \\frac{ax}{b} \\rfloor$ otherwise.",
+            tag: "we-1.26-alt-1",
+            chips: [
+              {
+                text: "Slice over $1 \\le x \\le b - 1$",
+                tone: "blue",
+                tag: "we-1.26-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Pair column x with its mirror column b − x",
+            math: [
+              "b \\mid ax \\implies N_x + N_{b-x} = \\left(a - \\frac{ax}{b} - 1\\right) + \\left(\\frac{ax}{b} - 1\\right) = a - 2",
+              "b \\nmid ax \\implies N_x + N_{b-x} = \\left\\lfloor a - \\frac{ax}{b} \\right\\rfloor + \\left\\lfloor \\frac{ax}{b} \\right\\rfloor = a - 1"
+            ],
+            note: "Summing $N_x + N_{b-x}$ exploits the reflection law $\\lfloor u \\rfloor + \\lfloor -u \\rfloor = -1$ for non-integers $u$. Every non-diagonal column pair contributes $a - 1$, while every diagonal column pair drops by $1$ to $a - 2$.",
+            isKeyManipulation: true,
+            tag: "we-1.26-alt-2",
+            chips: [
+              {
+                text: "Diagonal drops pair sum by $1$",
+                tone: "gold",
+                tag: "we-1.26-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Sum over all b − 1 columns and divide by 2",
+            math: [
+              "2T = \\sum_{x=1}^{b-1} (N_x + N_{b-x}) = (b - 1)(a - 1) - (d - 1) \\implies T = \\frac{(a - 1)(b - 1) - d + 1}{2}"
+            ],
+            note: "The condition $b \\mid ax$ with $1 \\le x \\le b - 1$ holds precisely when $(b/d) \\mid x$, giving $d - 1$ diagonal columns where $d = \\gcd(a, b)$. Summing and dividing by $2$ recovers the exact count.",
+            tag: "we-1.26-alt-3",
+            chips: [
+              {
+                text: "$T = \\frac{(a-1)(b-1) - d + 1}{2}$",
+                tone: "green",
+                tag: "we-1.26-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'Counting lattice points below $ax + by = ab$ reduces via the involution $(x, y) \\leftrightarrow (b - x, a - y)$ to subtracting the $\\gcd(a, b) - 1$ interior diagonal points from $(a - 1)(b - 1)$ and halving.',

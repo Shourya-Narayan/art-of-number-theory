@@ -63,6 +63,63 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: '$(x, y, z) = (8, 0, 6)$', tone: 'violet', tag: 'm792-ans' }],
       },
     ],
+    altSolutions: [
+      {
+        title: "Alt: Single Linear Congruence Modulo 99 on the Two-Digit Block xy",
+        summary: "After fixing $z = 6$ modulo $8$, collapse $13xy456$ into a single congruence $26T \\equiv 1 \\pmod{99}$ for $T = \\overline{xy} \\in [0, 99]$ with zero parity casework.",
+        steps: [
+          {
+            label: "1. Lock z = 6 modulo 8 and isolate T = 10x + y",
+            math: [
+              "8 \\mid \\overline{45z} \\implies z = 6 \\quad (456 = 8 \\cdot 57)",
+              "\\overline{13xy456} = 1300456 + 1000\\,T \\equiv 0 \\pmod{792} \\qquad (T = \\overline{xy} \\in [0, 99])"
+            ],
+            note: "Using $8 \\mid 792$ determines $z = 6$ right away. Instead of splitting into separate mod-$9$ and mod-$11$ equations for $x + y$ and $x - y$, keep the two missing digits packed together as the single integer $T = 10x + y$.",
+            tag: "we-3.15-alt-1",
+            chips: [
+              {
+                text: "$T = \\overline{xy} \\in [0, 99]$",
+                tone: "blue",
+                tag: "we-3.15-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Reduce coefficients modulo 792 and cancel 8",
+            math: [
+              "1300456 = 792 \\cdot 1642 - 8 \\equiv -8 \\pmod{792}, \\qquad 1000 \\equiv 208 \\pmod{792}",
+              "208\\,T \\equiv 8 \\pmod{792} \\iff 26\\,T \\equiv 1 \\pmod{99}"
+            ],
+            note: "Reducing both $1300456$ and $1000$ modulo $792$ gives $208T \\equiv 8 \\pmod{792}$. Dividing the entire congruence and modulus by $8$ yields a single coprime linear congruence $26T \\equiv 1 \\pmod{99}$.",
+            isKeyManipulation: true,
+            tag: "we-3.15-alt-2",
+            chips: [
+              {
+                text: "$26T \\equiv 1 \\pmod{99}$",
+                tone: "gold",
+                tag: "we-3.15-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Invert 26 modulo 99 to read off T = 80 uniquely",
+            math: [
+              "26 \\cdot 4 = 104 \\equiv 5 \\pmod{99},\\quad 5 \\cdot 20 = 100 \\equiv 1 \\pmod{99} \\implies 26^{-1} \\equiv 80 \\pmod{99}",
+              "T \\equiv 80 \\pmod{99} \\text{ and } 0 \\le T \\le 99 \\implies T = 80 \\implies (x, y, z) = (8, 0, 6)"
+            ],
+            note: "Multiplying $26 \\cdot 4 \\equiv 5$ by $20$ inverts $26$ mentally as $80 \\pmod{99}$ (checking $26 \\cdot 80 = 2080 = 21 \\cdot 99 + 1$). Since $80$ is the unique integer in $[0, 99]$ in that residue class, $(x, y, z) = (8, 0, 6)$ is unique.",
+            tag: "we-3.15-alt-3",
+            chips: [
+              {
+                text: "$(x, y, z) = (8, 0, 6)$",
+                tone: "green",
+                tag: "we-3.15-alt-3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     takeaway:
       'For composite divisors built from $2^k, 9,$ and $11$ (such as $72, 88, 396,$ or $792$), apply the trailing-digit test first and pair $x + y \\pmod 9$ with $x - y \\pmod{11}$ via the parity check $x + y \\equiv x - y \\pmod 2$.',
     pitfall:
@@ -342,6 +399,61 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: '$S(B) = 7$', tone: 'violet', tag: 'ds-imo-mod9' }],
       },
     ],
+    altSolutions: [
+      {
+        title: "Alt (Part a): Carry Conservation Theorem (Thm 3.9) in Three Lines",
+        summary: "Apply $S(a) + S(b) - 9c = S(a + b)$ to $n + 9n = 10n$ so $S(9n) = 9c$, then observe that strictly increasing digits allow only a single carry at the units column.",
+        steps: [
+          {
+            label: "1. Relate S(9n) directly to the carry count c of n + 9n = 10n",
+            math: [
+              "S(n) + S(9n) - 9c = S(n + 9n) = S(10n) = S(n) \\implies S(9n) = 9c"
+            ],
+            note: "By Theorem 3.9, adding $a = n$ and $b = 9n$ satisfies $S(n) + S(9n) - 9c = S(10n)$, where $c$ is the total number of carries in $n + 9n = 10n$ (equivalently, the total number of borrows in $10n - n = 9n$). Canceling $S(n)$ gives $S(9n) = 9c$ for every positive integer $n$.",
+            isKeyManipulation: true,
+            tag: "we-3.19-alt-1",
+            chips: [
+              {
+                text: "$S(9n) = 9c$",
+                tone: "blue",
+                tag: "we-3.19-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Count exact borrows in the subtraction 10n − n",
+            math: [
+              "d_{k-1} < d_{k-2} < \\cdots < d_1 < d_0 \\implies 0 - d_0 \\text{ borrows } 1",
+              "\\text{Column } 1:\\; (d_0 - 1) - d_1 \\ge 0; \\qquad \\text{Column } j \\ge 2:\\; d_{j-1} - d_j \\ge 1 > 0"
+            ],
+            note: "In column $0$, subtracting $d_0 > 0$ from $0$ triggers exactly $1$ borrow. Because $d_0 > d_1$, the reduced digit $d_0 - 1$ is still $\\ge d_1$, stopping the borrow at column $1$. Every higher column satisfies $d_{j-1} > d_j$, so zero additional borrows occur.",
+            tag: "we-3.19-alt-2",
+            chips: [
+              {
+                text: "Exact borrow count $c = 1$",
+                tone: "gold",
+                tag: "we-3.19-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Conclude S(9n) = 9 immediately",
+            math: [
+              "c = 1 \\implies S(9n) = 9 \\cdot 1 = 9"
+            ],
+            note: "Counting borrows via Theorem 3.9 bypasses writing down any explicit digits of $9n$ and shows why the answer is $9$ times the number of downward jumps in the digit sequence.",
+            tag: "we-3.19-alt-3",
+            chips: [
+              {
+                text: "$S(9n) = 9$",
+                tone: "green",
+                tag: "we-3.19-alt-3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     takeaway:
       'For iterated digit sums of large powers, pair the coarse bound $N < 10^D \\implies S(N) \\le 9D$ (until the range shrinks below $18$) with a modulo-$9$ evaluation.',
     pitfall:
@@ -400,6 +512,61 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         tag: 'odd5-trace',
         chips: [{ text: '$5 \\to 75 \\to 375 \\to 9375$', tone: 'green', tag: 'odd5-trace' }],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt: Non-Constructive Bijection & Uniqueness via Pigeonhole on {1, 3, 5, 7, 9}ⁿ",
+        summary: "Prove that all $5^n$ odd-digit $n$-digit integers occupy pairwise distinct residue classes modulo $5^n$, proving both existence and uniqueness at once.",
+        steps: [
+          {
+            label: "1. Count the domain {1, 3, 5, 7, 9}ⁿ and target ℤ/5ⁿℤ",
+            math: [
+              "\\mathcal{S}_n := \\left\\{\\sum_{i=0}^{n-1} d_i 10^i : d_i \\in \\{1, 3, 5, 7, 9\\}\\right\\}, \\qquad |\\mathcal{S}_n| = 5^n = |\\mathbb{Z}/5^n\\mathbb{Z}|"
+            ],
+            note: "Every element of $\\mathcal{S}_n$ is an $n$-digit positive integer (since $0 \\notin \\{1, 3, 5, 7, 9\\}$) with all odd digits. Both $\\mathcal{S}_n$ and $\\mathbb{Z}/5^n\\mathbb{Z}$ have exact cardinality $5^n$.",
+            tag: "we-3.20-alt-1",
+            chips: [
+              {
+                text: "$|\\mathcal{S}_n| = 5^n$",
+                tone: "blue",
+                tag: "we-3.20-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Prove injectivity modulo 5ⁿ via lowest differing digit",
+            math: [
+              "A \\equiv B \\pmod{5^n},\\; A \\neq B \\implies \\text{least } j < n \\text{ with } a_j \\neq b_j",
+              "5^{j+1} \\mid (A - B) \\implies 5 \\mid 2^j (a_j - b_j) \\implies 5 \\mid (a_j - b_j)"
+            ],
+            note: "Suppose two distinct strings $A, B \\in \\mathcal{S}_n$ agreed modulo $5^n$, and let $j$ be the lowest index where $a_j \\neq b_j$. Since $j < n$, $5^{j+1} \\mid 5^n \\mid (A - B)$. Stripping the matching digits below $j$ and dividing by $5^j$ yields $5 \\mid 2^j(a_j - b_j)$, hence $5 \\mid (a_j - b_j)$.",
+            isKeyManipulation: true,
+            tag: "we-3.20-alt-2",
+            chips: [
+              {
+                text: "Lowest differing digit clash",
+                tone: "gold",
+                tag: "we-3.20-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Pigeonhole yields existence and uniqueness modulo 5ⁿ",
+            math: [
+              "a_j, b_j \\in \\{1, 3, 5, 7, 9\\} \\text{ distinct} \\implies 5 \\nmid (a_j - b_j) \\implies \\mathcal{S}_n \\xrightarrow{\\sim} \\mathbb{Z}/5^n\\mathbb{Z}"
+            ],
+            note: "Because $\\{1, 3, 5, 7, 9\\}$ represents all $5$ distinct classes modulo $5$, $5 \\mid (a_j - b_j)$ is impossible. Thus reduction modulo $5^n$ is injective, hence bijective, guaranteeing a unique odd-digit $n$-digit multiple of $5^n$.",
+            tag: "we-3.20-alt-3",
+            chips: [
+              {
+                text: "Unique multiple of $5^n$",
+                tone: "green",
+                tag: "we-3.20-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'Prefix induction $N_d = d \\cdot 10^n + p^n M = p^n((10/p)^n d + M)$ constructs $n$-digit multiples of $p^n$ ($p \\in \\{2, 5\\}$) whenever the allowed digit set contains a complete residue system modulo $p$ (reused in Problem L2.17).',

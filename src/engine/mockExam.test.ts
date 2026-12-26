@@ -12,6 +12,7 @@ import {
   gradeMockExamQuestion,
   markMockExamResultsCommitted,
   MOCK_EXAM_PRESET_SPECS,
+  revealMockExamHint,
   submitMockExam,
   switchMockExamQuestion,
   tickMockExamTimer,
@@ -258,4 +259,48 @@ test('createMockExamSession preserves cross-preset PYQ availability without over
   });
   assert.ok(ugaPaper && ugaPaper.questions[0].paperType === 'ISI UGA');
   assert.ok(ugbPaper && ugbPaper.questions[0].paperType === 'ISI UGB');
+});
+
+test('revealMockExamHint enforces spoiler-free exam guards and honestly caps clean grades at 0.5 pt', () => {
+  const startMs = 1_760_000_000_000;
+  let state = createMockExamSession({
+    preset: 'isi_ugb_proof',
+    items: atlasEntries,
+    pyqEntries: PYQ_REFS,
+    seed: 3,
+    nowMs: startMs,
+  });
+  assert.ok(state);
+  assert.equal(state.questions.every((q) => q.hintRevealed === false), true);
+
+  // Hint cannot be revealed while paused
+  const paused = toggleMockExamPause(state);
+  assert.equal(revealMockExamHint(paused, 0), paused);
+
+  // Reveal hint on Q0 while active (one-way lock)
+  state = revealMockExamHint(state, 0);
+  assert.equal(state.questions[0].hintRevealed, true);
+  assert.equal(state.questions[1].hintRevealed, false);
+  assert.equal(revealMockExamHint(state, 0), state);
+
+  // Submit and attempt to grade Q0 as solved_independent -> honestly capped to solved_with_hints
+  const submitMs = startMs + 120_000;
+  state = submitMockExam(state, submitMs);
+  assert.equal(revealMockExamHint(state, 1), state); // No hint toggling in review phase
+
+  state = gradeMockExamQuestion(state, 0, 'solved_independent');
+  state = gradeMockExamQuestion(state, 1, 'solved_independent');
+  assert.equal(state.questions[0].selfGrade, 'solved_with_hints');
+  assert.equal(state.questions[1].selfGrade, 'solved_independent');
+
+  const report = buildMockExamReport({ session: state, nowMs: submitMs });
+  assert.equal(report.hintsUsedCount, 1);
+  assert.equal(report.solvedCleanCount, 1);
+  assert.equal(report.partialHintCount, 1);
+  assert.equal(report.earnedPoints, 1.5);
+  assert.ok(report.repairSessionInput);
+  assert.ok(
+    report.repairSessionInput.entries.some((e) => e.contentId === state!.questions[0].contentId),
+    'Hint-assisted question should appear in consolidation repair queue'
+  );
 });

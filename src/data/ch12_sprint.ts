@@ -54,10 +54,13 @@ export const CH12_SPRINT_WEEKS: SprintWeekPlan[] = [
     focus:
       'Lock in the cancellation law, Equal Sets, CRT idempotents, non-coprime CRT, Hensel lifting, FLT, Korselt, Wilson, non-coprime Euler shift, Lucas’s Theorem, Dirichlet convolution, and Möbius inversion.',
     liveTargets: [
+      { label: 'Ch.4 Linear Congruence Wheel', chapter: 4, targetId: 'thm-4.5' },
       { label: 'Ch.4 CRT Grid', chapter: 4, targetId: 'thm-4.7' },
       { label: 'Ch.4 Equal Sets', chapter: 4, targetId: 'lem-4.9' },
       { label: 'Ch.5 Wilson Wheel', chapter: 5, targetId: 'thm-5.4' },
       { label: 'Ch.5 Lucas Fractal', chapter: 5, targetId: 'thm-5.13' },
+      { label: 'Ch.6 Euclid–Euler Scale', chapter: 6, targetId: 'thm-6.5' },
+      { label: 'Ch.6 Dirichlet Lattice', chapter: 6, targetId: 'thm-6.12' },
       { label: 'Ch.6 Hasse Cube', chapter: 6, targetId: 'thm-6.15' },
     ],
   },
@@ -88,8 +91,12 @@ export const CH12_SPRINT_WEEKS: SprintWeekPlan[] = [
     focus:
       'Synthesize $(a - b) \\mid (P(a) - P(b))$, Rational Root, polynomial Bézout, Eisenstein, algebraic integers, Kronecker, Pythagorean descent, Vieta jumping, Pell, continued fractions, blind $42$-signal drills, and full $2$-hour mocks.',
     liveTargets: [
+      { label: 'Ch.10 Lagrange Basis', chapter: 10, targetId: 'thm-10.10' },
       { label: 'Ch.10 Finite Diff', chapter: 10, targetId: 'thm-10.11' },
+      { label: 'Ch.10 Poly Bézout', chapter: 10, targetId: 'thm-10.23' },
+      { label: 'Ch.10 Kronecker Disk', chapter: 10, targetId: 'thm-10.25' },
       { label: 'Ch.11 Vieta Jumping', chapter: 11, targetId: 'thm-11.11' },
+      { label: 'Ch.11 Farey Mediant Fan', chapter: 11, targetId: 'thm-11.20' },
       { label: 'Ch.12 Mastery DAG', chapter: 12, targetId: 'nt-roadmap-dag' },
     ],
   },

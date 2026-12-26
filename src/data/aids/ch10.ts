@@ -588,4 +588,160 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Kronecker’s proof relies on $P_k(X) \\in \\mathbb{Z}[X]$ so that bounded coefficients leave only finitely many polynomials. For $\\frac{3+4i}{5}$, the denominator $5$ violates $\\alpha \\in \\overline{\\mathbb{Z}}$, and its powers never repeat on the unit circle.',
     },
   },
+  '10/we-10.24': {
+    toyExample: {
+      title: 'Why Value 9 Is Reachable While 8 Is Impossible',
+      setup: 'Construct $P(X) = (X + 2)(X + 1)(X - 1)(X - 2) + 5$, which equals $5$ at $x \\in \\{-2, -1, 1, 2\\}$:',
+      math: [
+        'P(0) = (2)(1)(-1)(-2) + 5 = 4 + 5 = 9 \\;(\\text{minimum possible gap } |P(n) - 5| = 4)',
+        '|P(n) - 5| = |n - a||n - b||n - c||n - d||Q(n)| \\ge 1 \\cdot 1 \\cdot 2 \\cdot 2 = 4 \\;(\\text{rules out } \\pm 1, \\pm 2, \\pm 3)',
+      ],
+      result: 'Four distinct nonzero integers have product at least $|(-2)(-1)(1)(2)| = 4$, blocking every integer strictly inside $(1, 9) \\setminus \\{5\\}$ while allowing $1$ and $9$.',
+    },
+    quickCheck: {
+      question: 'If $P(X) \\in \\mathbb{Z}[X]$ takes the value $5$ at FIVE distinct integers, what is the smallest positive value $|P(n) - 5|$ can attain for an integer $n$ with $P(n) \\neq 5$?',
+      options: ['$4$', '$12$', '$24$'],
+      answerIndex: 1,
+      explanation: 'Five pairwise distinct nonzero integers have minimum absolute product achieved by $\\{-2, -1, 1, 2, 3\\}$, whose product is $2 \\cdot 1 \\cdot 1 \\cdot 2 \\cdot 3 = 12$.',
+    },
+  },
+  '10/we-10.25': {
+    toyExample: {
+      title: 'Exact Root Count of xᵈ ≡ 1 (mod 13) for d = 10 and d = 8',
+      setup: 'Apply $g = \\gcd(d, p - 1)$ at $p = 13$ ($p - 1 = 12$):',
+      math: [
+        'd = 10:\\; g = \\gcd(10, 12) = 2 \\implies x^{10} \\equiv 1 \\iff x^2 \\equiv 1 \\implies x \\in \\{1, 12\\} \\;(2 \\text{ roots})',
+        'd = 8:\\; g = \\gcd(8, 12) = 4 \\implies x^8 \\equiv 1 \\iff x^4 \\equiv 1 \\implies x \\in \\{1, 5, 8, 12\\} \\;(4 \\text{ roots})',
+      ],
+      result: 'Factoring $X^{12} - 1 = (X^4 - 1)(X^8 + X^4 + 1)$ over $\\mathbb{F}_{13}$ leaves no slack: $12$ total roots split as $4 + 8$, forcing every factor to hit its full degree.',
+    },
+    quickCheck: {
+      question: 'How many incongruent solutions does $x^{15} \\equiv 1 \\pmod{19}$ have?',
+      options: ['$15$', '$3$', '$6$'],
+      answerIndex: 1,
+      explanation: 'By WE 10.25, the exact number of roots of $x^d \\equiv 1 \\pmod{p}$ is $\\gcd(d, p - 1) = \\gcd(15, 18) = 3$.',
+    },
+  },
+  '10/we-10.26': {
+    toyExample: {
+      title: 'Minimal Period Allows 2-Cycles but Forbids 3-Cycles',
+      setup: 'Compare $P(X) = -X$ (period $2$) against any hypothetical $3$-cycle in $\\mathbb{Z}[X]$:',
+      math: [
+        'P(X) = -X:\\; 1 \\mapsto -1 \\mapsto 1 \\implies P^{(2)}(1) = 1 \\text{ with } P(1) \\neq 1 \\;(\\text{even } k = 2 \\text{ allows } m = 2)',
+        'P^{(3)}(x) = x \\implies \\text{minimal period } m \\mid 3 \\text{ and } m \\in \\{1, 2\\} \\implies m = 1 \\implies P(x) = x',
+      ],
+      result: 'Passing to the minimal return time $m$ ensures distinct orbit vertices for Theorem 10.5 and supplies $m \\mid k$, pinning $m = 1$ for every odd $k$.',
+    },
+    quickCheck: {
+      question: 'Why cannot Theorem 10.5 be applied directly to $x_0, P(x_0), P^{(2)}(x_0), \\dots, P^{(k-1)}(x_0)$ without first passing to the minimal return time $m$?',
+      options: [
+        'Because Theorem 10.5 requires the $m$ orbit vertices to be pairwise distinct so that every consecutive difference $x_{i+1} - x_i$ is nonzero',
+        'Because $P^{(k)}(x_0)$ might not be an integer',
+        'Because $k$ might be prime',
+      ],
+      answerIndex: 0,
+      explanation: 'Theorem 10.5 proves $|x_1 - x_0| = |x_2 - x_1| = \\dots$ using cyclic divisibility among nonzero differences; repeated vertices would create $0 \\mid 0$ and break the cycle-length proof.',
+    },
+  },
+  '10/we-10.27': {
+    toyExample: {
+      title: 'Sharpness Witness X(X − 1)(X − 2) vs. Non-Sharp X³ − X + 2',
+      setup: 'Compute $\\Delta^3 P(0) = P(3) - 3P(2) + 3P(1) - P(0) = 3! = 6$ on two monic cubics:',
+      math: [
+        'P(X) = X(X - 1)(X - 2):\\; P(n) = 6\\binom{n}{3} \\implies \\gcd\\{P(n)\\} = 6 = 3! \\;(\\text{sharp!})',
+        'Q(X) = X^3 - X + 2:\\; Q(0) = 2,\\; Q(1) = 2,\\; Q(2) = 8 \\implies \\gcd\\{Q(n)\\} = 2 \\mid 6',
+      ],
+      result: 'Since $g = \\gcd\\{P(n)\\}$ divides $P(0), P(1), \\dots, P(d)$, it automatically divides their integer combination $\\Delta^d P(0) = d!$.',
+    },
+    quickCheck: {
+      question: 'For a monic degree-$4$ polynomial $P(X) \\in \\mathbb{Q}[X]$ with $P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$, what is the sharp universal divisor ceiling $D$ such that $\\gcd\\{P(n) : n \\in \\mathbb{Z}\\} \\mid D$?',
+      options: ['$4$', '$12$', '$24$'],
+      answerIndex: 2,
+      explanation: 'For a monic degree-$d$ integer-valued polynomial, $\\Delta^d P(0) = d!$ is an integer combination of $P(0), \\dots, P(d)$, giving $g \\mid 4! = 24$ (attained by $X(X - 1)(X - 2)(X - 3)$).',
+    },
+  },
+  '10/we-10.28': {
+    toyExample: {
+      title: 'Explicit Local Factorizations of X⁴ + 1 Mod 2, 3, 5, 7',
+      setup: 'Watch all three quadratic identities split $X^4 + 1$ modulo the first four primes even though $X^4 + 1$ is irreducible over $\\mathbb{Q}$:',
+      math: [
+        'p = 2:\\; (X + 1)^4; \\qquad p = 5 \\;(-1 \\equiv 2^2):\\; (X^2 - 2)(X^2 + 2)',
+        'p = 3 \\;(-2 \\equiv 1^2):\\; (X^2 + X + 1)(X^2 - X + 1); \\qquad p = 7 \\;(2 \\equiv 3^2):\\; (X^2 + 3X + 1)(X^2 - 3X + 1)',
+      ],
+      result: 'Because $\\left(\\frac{-1}{p}\\right)\\left(\\frac{2}{p}\\right) = \\left(\\frac{-2}{p}\\right)$, the three Legendre symbols cannot all equal $-1$, so one of the three splits works at every odd prime $p$.',
+    },
+    quickCheck: {
+      question: 'What does $X^4 + 1$ teach us about the mod-$p$ irreducibility test over $\\mathbb{Q}[X]$?',
+      options: [
+        'Irreducibility modulo some prime $p \\nmid \\operatorname{lc}(P)$ proves irreducibility over $\\mathbb{Q}$, but reducibility modulo every prime $p$ does not imply reducibility over $\\mathbb{Q}$',
+        'A polynomial is irreducible over $\\mathbb{Q}$ if and only if it is irreducible modulo at least one prime $p$',
+        '$X^4 + 1$ factors over $\\mathbb{Q}[X]$ into two quadratics',
+      ],
+      answerIndex: 0,
+      explanation: 'The mod-$p$ irreducibility test is strictly one-way (sufficient, not necessary): $X^4 + 1$ is globally irreducible via shifted Eisenstein at $p = 2$, yet splits locally in $\\mathbb{F}_p[X]$ for every prime $p$.',
+    },
+  },
+  '10/we-10.29': {
+    toyExample: {
+      title: 'Eliminating All Three Quadratic Conjugate Pairings of √2 + √3',
+      setup: 'Pair $\\alpha = \\sqrt{2} + \\sqrt{3}$ with each of the three other roots of $X^4 - 10X^2 + 1$:',
+      math: [
+        '\\beta = \\sqrt{2} - \\sqrt{3} \\implies \\alpha + \\beta = 2\\sqrt{2} \\notin \\mathbb{Q}',
+        '\\beta = -\\sqrt{2} + \\sqrt{3} \\implies \\alpha + \\beta = 2\\sqrt{3} \\notin \\mathbb{Q}; \\qquad \\beta = -\\sqrt{2} - \\sqrt{3} \\implies \\alpha\\beta = -5 - 2\\sqrt{6} \\notin \\mathbb{Q}',
+      ],
+      result: 'None of the three candidate quadratic factors $(X - \\alpha)(X - \\beta)$ lies in $\\mathbb{Q}[X]$, proving $X^4 - 10X^2 + 1$ is irreducible over $\\mathbb{Q}$.',
+    },
+    quickCheck: {
+      question: 'Why did checking only the three sums and products of $\\sqrt{2} + \\sqrt{3}$ with its three conjugates suffice to rule out all quadratic factors of $X^4 - 10X^2 + 1$ in $\\mathbb{Q}[X]$?',
+      options: [
+        'Because any monic quadratic factor in $\\mathbb{Q}[X]$ either contains $\\sqrt{2} + \\sqrt{3}$ as a root (pairing it with one of the three remaining roots) or its complementary factor does',
+        'Because $X^4 - 10X^2 + 1$ has only three complex roots',
+        'Because every quadratic in $\\mathbb{Q}[X]$ has rational roots',
+      ],
+      answerIndex: 0,
+      explanation: 'In any factorization $P = Q_1 Q_2$ into two monic quadratics in $\\mathbb{Q}[X]$, the root $\\sqrt{2} + \\sqrt{3}$ lies in one of the two factors, paired with exactly one of the other three roots.',
+    },
+  },
+  '10/we-10.30': {
+    toyExample: {
+      title: 'Flanking Prime p = 17 for k = 1 via CRT on (2², 3²)',
+      setup: 'For $k = 1$, choose primes $q_{-1} = 2 > 1$ and $q_{+1} = 3 > 1$ so $p - 1$ is divisible by $4$ and $p + 1$ by $9$:',
+      math: [
+        'x \\equiv 1 \\pmod{4},\\; x \\equiv -1 \\pmod{9} \\implies x \\equiv 17 \\pmod{36},\\; \\gcd(17, 36) = 1',
+        'p = 17:\\; p - 1 = 16 = 2^4 \\;(2^2 \\mid 16), \\qquad p + 1 = 18 = 2 \\cdot 3^2 \\;(3^2 \\mid 18)',
+      ],
+      result: 'Choosing every $q_j > k$ guarantees $q_j \\nmid j$, making $\\gcd(a, M) = 1$ automatic so Dirichlet’s Theorem supplies infinitely many such primes $p$.',
+    },
+    quickCheck: {
+      question: 'Why does the proof insist on picking the $2k$ distinct primes $q_j$ to satisfy $q_j > k$?',
+      options: [
+        'Because if $q_j \\mid j$ then $x \\equiv -j \\equiv 0 \\pmod{q_j}$ would force $q_j \\mid a$, ruining $\\gcd(a, M) = 1$ needed for Dirichlet’s Theorem',
+        'Because CRT fails for small primes',
+        'Because $p - k$ would be negative otherwise',
+      ],
+      answerIndex: 0,
+      explanation: 'Since $1 \\le |j| \\le k$, choosing $q_j > k$ guarantees $q_j \\nmid j$, so $a \\equiv -j \\not\\equiv 0 \\pmod{q_j}$ for every $q_j$, certifying $\\gcd(a, M) = 1$.',
+    },
+  },
+  '10/we-10.31': {
+    toyExample: {
+      title: 'Two Consecutive Composites Carrying Primes > 3 (k = 2, m = 1, B = 3)',
+      setup: 'Pick $k m = 2$ primes $> 3$, namely $5$ and $7$, and solve $x + 1 \\equiv 0 \\pmod{5}$, $x + 2 \\equiv 0 \\pmod{7}$:',
+      math: [
+        'x \\equiv 19 \\pmod{35} \\implies x = 19 > \\max(5, 7)',
+        '(x + 1,\\; x + 2) = (20, 21) = (4 \\cdot 5,\\; 3 \\cdot 7) \\quad (\\text{both composite with primes } 5, 7 > 3)',
+      ],
+      result: 'Lifting $x > \\max_i M_i$ prevents $x + i$ from equaling $M_i$ itself, guaranteeing compositeness even in the boundary case $m = 1$.',
+    },
+    quickCheck: {
+      question: 'In WE 10.31, why must the positive CRT solution $x$ be lifted to satisfy $x > \\max_i M_i$ (especially when $m = 1$)?',
+      options: [
+        'Because when $m = 1$, each bucket $M_i = p_i$ is a single prime, so $x + i = M_i$ would leave $x + i$ prime instead of composite',
+        'Because CRT only yields negative numbers',
+        'Because $M_1, \\dots, M_k$ are not coprime for small $x$',
+      ],
+      answerIndex: 0,
+      explanation: 'If $m = 1$, $M_i$ is prime, so $M_i \\mid (x + i)$ guarantees compositeness only once $x + i > M_i$, which holds for every $i$ as soon as $x > \\max_i M_i$.',
+    },
+  },
 };

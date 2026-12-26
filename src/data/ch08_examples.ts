@@ -243,6 +243,60 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
         chips: [{ text: '$v_2\\binom{2n}{n} = S_2(n)$', tone: 'gold', tag: 'central-s2' }],
       },
     ],
+    altSolutions: [
+      {
+        title: "Alt: Absorption Identity for Part (a) & Direct Legendre Difference for Part (b)",
+        summary: "Prove $v_p\\!\\binom{p^k}{j} = k - v_p(j)$ from $j\\binom{p^k}{j} = p^k\\binom{p^k-1}{j-1}$ without counting carries, and prove $v_2\\!\\binom{2n}{n} = S_2(n)$ from $S_2(2n) = S_2(n)$.",
+        steps: [
+          {
+            label: "1. Part (a): Apply the absorption identity j·C(pᵏ, j) = pᵏ·C(pᵏ − 1, j − 1)",
+            math: [
+              "j\\binom{p^k}{j} = p^k\\binom{p^k - 1}{j - 1} \\implies v_p(j) + v_p\\!\\binom{p^k}{j} = k + v_p\\!\\binom{p^k - 1}{j - 1}"
+            ],
+            note: "Taking $v_p$ of the elementary binomial identity $j\\binom{p^k}{j} = p^k\\binom{p^k - 1}{j - 1}$ isolates $v_p\\!\\binom{p^k}{j} = k - v_p(j) + v_p\\!\\binom{p^k - 1}{j - 1}$, reducing part (a) to showing $v_p\\!\\binom{p^k - 1}{j - 1} = 0$.",
+            tag: "we-8.16-alt-1",
+            chips: [
+              {
+                text: "Absorption isolates $k - v_p(j)$",
+                tone: "blue",
+                tag: "we-8.16-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Pair numerator and denominator factors in C(pᵏ − 1, j − 1)",
+            math: [
+              "\\binom{p^k - 1}{j - 1} = \\prod_{r=1}^{j-1} \\frac{p^k - r}{r}, \\qquad v_p(p^k - r) = v_p(r) \\quad (1 \\le r < p^k)"
+            ],
+            note: "For every $1 \\le r \\le j - 1 < p^k$, we have $v_p(r) < k = v_p(p^k)$, so the Unique Minimum Principle forces $v_p(p^k - r) = v_p(r)$. Every factor of $p$ cancels term by term, proving $v_p\\!\\binom{p^k - 1}{j - 1} = 0$ and $v_p\\!\\binom{p^k}{j} = k - v_p(j)$.",
+            isKeyManipulation: true,
+            tag: "we-8.16-alt-2",
+            chips: [
+              {
+                text: "$v_p(p^k - r) = v_p(r)$ cancels",
+                tone: "gold",
+                tag: "we-8.16-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Part (b): Subtract Legendre’s base-2 digit-sum formula directly",
+            math: [
+              "v_2\\!\\binom{2n}{n} = v_2((2n)!) - 2v_2(n!) = \\bigl(2n - S_2(2n)\\bigr) - 2\\bigl(n - S_2(n)\\bigr) = 2S_2(n) - S_2(2n) = S_2(n)"
+            ],
+            note: "Doubling an integer in binary merely appends a trailing $0$-bit, leaving the sum of binary digits unchanged ($S_2(2n) = S_2(n)$). Subtracting Legendre’s formula gives $v_2\\!\\binom{2n}{n} = S_2(n)$ in one line.",
+            tag: "we-8.16-alt-3",
+            chips: [
+              {
+                text: "$S_2(2n) = S_2(n)$",
+                tone: "green",
+                tag: "we-8.16-alt-3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     takeaway:
       'Keep both identities ready: $v_p\\!\\binom{p^k}{j} = k - v_p(j)$ handles WE 8.15(b) Case 1 directly, while $v_2\\!\\binom{2n}{n} = S_2(n)$ determines Catalan parity in L3.2.',
     pitfall:
@@ -300,6 +354,61 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
         tag: 'part-b',
         chips: [{ text: '$v_7 = 3,\\; v_3(10^{3^k}-1) = 2 + k$', tone: 'gold', tag: 'part-b' }],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt (Part a): Self-Contained Induction on v₃(n) Without Citing LTE",
+        summary: "After forcing $n$ odd mod $3$, prove $v_3(2^{3^e m} + 1) = e + 1$ directly from $x^3 + 1 = (x + 1)(x^2 - x + 1)$ and $x^2 - x + 1 \\equiv 3 \\pmod{9}$.",
+        steps: [
+          {
+            label: "1. Force n odd and evaluate the base case 3 ∤ n",
+            math: [
+              "n \\text{ odd},\\; 3 \\nmid m \\implies 2^m + 1 = 3(2^{m-1} - 2^{m-2} + \\cdots + 1),\\; \\text{quotient} \\equiv m \\not\\equiv 0 \\pmod{3}"
+            ],
+            note: "Modulo $3$, even $n$ gives $2^n + 1 \\equiv 2 \\pmod{3}$, impossible for $n \\ge 2$ (and $n = 1$ works directly). For odd $m$ not divisible by $3$, each of the $m$ alternating terms $(-1)^j 2^{m-1-j}$ is congruent to $1 \\pmod{3}$, so the quotient is $\\equiv m \\not\\equiv 0 \\pmod{3}$ and $v_3(2^m + 1) = 1$.",
+            tag: "we-8.17-alt-1",
+            chips: [
+              {
+                text: "$v_3(2^m + 1) = 1$ for $3 \\nmid m$",
+                tone: "blue",
+                tag: "we-8.17-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Prove each cubing step raises v₃ by exactly 1",
+            math: [
+              "x = 3t - 1 \\implies x^3 + 1 = (x + 1)(x^2 - x + 1), \\qquad x^2 - x + 1 = 9t^2 - 9t + 3 \\equiv 3 \\pmod{9}",
+              "v_3(x^3 + 1) = v_3(x + 1) + 1 \\implies v_3(2^{3^e m} + 1) = e + 1"
+            ],
+            note: "Setting $x = 2^{3^{e-1} m} \\equiv -1 \\pmod{3}$ and writing $x = 3t - 1$ gives $x^2 - x + 1 = 3(3t^2 - 3t + 1)$, which is divisible by $3$ but never by $9$. By induction on $e$, $v_3(2^{3^e m} + 1) = e + 1$ with no external theorem required.",
+            isKeyManipulation: true,
+            tag: "we-8.17-alt-2",
+            chips: [
+              {
+                text: "$x^2 - x + 1 \\equiv 3 \\pmod{9}$",
+                tone: "gold",
+                tag: "we-8.17-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Solve 3ᵉm − 1 ≤ e + 1 to isolate n ∈ {1, 3}",
+            math: [
+              "3^e m - 1 \\le e + 1 \\implies 3^e m \\le e + 2 \\implies (e, m) \\in \\{(0, 1),\\; (1, 1)\\} \\implies n \\in \\{1, 3\\}"
+            ],
+            note: "Since $3^e \\ge 1 + 2e$, the inequality $3^e m \\le e + 2$ forces $e \\le 1$ and $m = 1$, leaving only $n = 1$ and $n = 3$.",
+            tag: "we-8.17-alt-3",
+            chips: [
+              {
+                text: "$n \\in \\{1, 3\\}$",
+                tone: "green",
+                tag: "we-8.17-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'To solve $p^{f(n)} \\mid x^n \\pm y^n$, check parity first, use LTE to translate divisibility into $f(n) \\le c + v_p(n)$, and write $n = p^e m$ to compare exponential growth $p^e$ against linear growth $c + e$.',

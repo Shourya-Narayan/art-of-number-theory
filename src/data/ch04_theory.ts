@@ -232,7 +232,8 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     title: 'Linear Congruence Criterion and Exact Solution Count',
     kind: 'Thm',
     stage: 'Thm',
-    mode: 'algebraic',
+    mode: 'live',
+    liveModuleId: 'linear-congruence-wheel',
     page: 142,
     statement:
       'Let $m \\ge 1$, $a, b \\in \\mathbb{Z}$, and $d = \\gcd(a, m)$. The linear congruence $ax \\equiv b \\pmod{m}$ admits an integer solution $x$ if and only if $d \\mid b$. When $d \\mid b$, it has exactly $d$ incongruent solutions modulo $m$, given by $x \\equiv x_0 + k \\frac{m}{d} \\pmod{m}$ for $k = 0, 1, \\dots, d - 1$, where $x_0$ is the unique solution modulo $m/d$ to $(a/d)x \\equiv b/d \\pmod{m/d}$. In particular, when $\\gcd(a, m) = 1$, $ax \\equiv b \\pmod{m}$ has a unique solution modulo $m$.',

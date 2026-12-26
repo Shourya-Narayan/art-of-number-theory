@@ -59,6 +59,60 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         ],
       },
     ],
+    altSolutions: [
+      {
+        title: "Alt: Direct Sequential Lifting (Without Prime-Power Splitting)",
+        summary: "Start from the largest modulus $x = 24t + 17$, verify the redundant congruence modulo $12$ automatically, and solve a single step modulo $20$.",
+        steps: [
+          {
+            label: "1. Parametrize the largest modulus and check mod 12",
+            math: [
+              "x = 24t + 17 \\implies x = 12(2t + 1) + 5 \\equiv 5 \\pmod{12}"
+            ],
+            note: "Writing $x = 24t + 17$ automatically satisfies $x \\equiv 5 \\pmod{12}$ for every integer $t$ because $12 \\mid 24$ and $17 \\equiv 5 \\pmod{12}$. This eliminates the first congruence in one line.",
+            tag: "we-4.16-alt-1",
+            chips: [
+              {
+                text: "$x = 24t + 17$ covers mod $12$",
+                tone: "blue",
+                tag: "we-4.16-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Substitute into the remaining congruence modulo 20",
+            math: [
+              "24t + 17 \\equiv 13 \\pmod{20} \\iff 4t \\equiv -4 \\pmod{20} \\iff t \\equiv -1 \\equiv 4 \\pmod{5}"
+            ],
+            note: "Subtracting $17$ gives $24t \\equiv -4 \\pmod{20}$, which simplifies to $4t \\equiv -4 \\pmod{20}$. Dividing the congruence and modulus by $\\gcd(4, 20) = 4$ yields $t \\equiv 4 \\pmod{5}$.",
+            isKeyManipulation: true,
+            tag: "we-4.16-alt-2",
+            chips: [
+              {
+                text: "$t \\equiv 4 \\pmod{5}$",
+                tone: "gold",
+                tag: "we-4.16-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Back-substitute t = 5s + 4 to recover x mod 120",
+            math: [
+              "x = 24(5s + 4) + 17 = 120s + 113 \\iff x \\equiv 113 \\pmod{120}"
+            ],
+            note: "Substituting $t = 5s + 4$ back into $x = 24t + 17$ gives $x \\equiv 113 \\pmod{120}$ directly, matching the prime-power CRT answer without factoring any modulus.",
+            tag: "we-4.16-alt-3",
+            chips: [
+              {
+                text: "$x \\equiv 113 \\pmod{120}$",
+                tone: "green",
+                tag: "we-4.16-alt-3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     takeaway:
       'For any non-coprime system, decompose into prime powers, verify agreement on shared primes, keep only the maximal power of each prime, and work modulo $L = \\operatorname{lcm}(m_1, \\dots, m_r)$.',
     pitfall:
@@ -114,6 +168,61 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         tag: 'verify',
         chips: [{ text: '$42 \\equiv 10,\\; 41 \\equiv 9 \\pmod{16}$', tone: 'violet', tag: 'verify' }],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt: Direct Modular Elimination Using 7⁻¹ ≡ 7 (mod 16)",
+        summary: "Exploit the self-inverse $7^2 = 49 \\equiv 1 \\pmod{16}$ to isolate $x$ directly from the first equation and substitute into the second without computing determinants.",
+        steps: [
+          {
+            label: "1. Isolate x using the self-inverse 7 · 7 ≡ 1 (mod 16)",
+            math: [
+              "7^2 = 49 \\equiv 1 \\pmod{16} \\implies x \\equiv 7(10 - 3y) = 70 - 21y \\equiv 6 - 5y \\pmod{16}"
+            ],
+            note: "Notice $7^2 = 49 = 3 \\cdot 16 + 1$, so multiplying $7x + 3y \\equiv 10 \\pmod{16}$ by $7$ isolates $x \\equiv 6 - 5y \\pmod{16}$ immediately with no Euclidean algorithm needed.",
+            tag: "we-4.17-alt-1",
+            chips: [
+              {
+                text: "$x \\equiv 6 - 5y \\pmod{16}$",
+                tone: "blue",
+                tag: "we-4.17-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Substitute into the second equation to solve for y",
+            math: [
+              "2(6 - 5y) + 5y \\equiv 9 \\pmod{16} \\iff 12 - 5y \\equiv 9 \\pmod{16} \\iff 5y \\equiv 3 \\pmod{16}",
+              "5 \\cdot 13 = 65 \\equiv 1 \\pmod{16} \\implies y \\equiv 13 \\cdot 3 = 39 \\equiv 7 \\pmod{16}"
+            ],
+            note: "Plugging $x \\equiv 6 - 5y$ into $2x + 5y \\equiv 9 \\pmod{16}$ collapses the system to $5y \\equiv 3 \\pmod{16}$. Multiplying by $5^{-1} \\equiv 13 \\pmod{16}$ pins $y \\equiv 7 \\pmod{16}$.",
+            isKeyManipulation: true,
+            tag: "we-4.17-alt-2",
+            chips: [
+              {
+                text: "$y \\equiv 7 \\pmod{16}$",
+                tone: "gold",
+                tag: "we-4.17-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Back-substitute y ≡ 7 to obtain x ≡ 3 (mod 16)",
+            math: [
+              "x \\equiv 6 - 5(7) = -29 \\equiv 3 \\pmod{16}"
+            ],
+            note: "Substituting $y \\equiv 7$ gives $x \\equiv 3 \\pmod{16}$, matching Cramer’s rule ($7 \\cdot 3 + 3 \\cdot 7 = 42 \\equiv 10$ and $2 \\cdot 3 + 5 \\cdot 7 = 41 \\equiv 9 \\pmod{16}$).",
+            tag: "we-4.17-alt-3",
+            chips: [
+              {
+                text: "$(x, y) \\equiv (3, 7) \\pmod{16}$",
+                tone: "green",
+                tag: "we-4.17-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'Checking $\\gcd(\\Delta, m) = 1$ at the outset determines whether a $2 \\times 2$ congruence system has a unique solution via Lemma 4.6, and checking both original congruences catches arithmetic slips.',
@@ -403,6 +512,60 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           { text: '$n \\mid R_m,\\; 1 \\le m \\le n$', tone: 'violet', tag: 'cancel' },
         ],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt: Explicit Construction via Euler’s Theorem Modulo 9n",
+        summary: "Instead of non-constructive Pigeonhole on $R_1, \\dots, R_{n+1}$, construct an explicit repunit length $m = \\varphi(9n)$ directly via Euler’s Theorem (with a trade-off in bound sharpness).",
+        steps: [
+          {
+            label: "1. Construct an explicit repunit multiple when gcd(n, 10) = 1",
+            math: [
+              "\\gcd(n, 10) = 1 \\implies \\gcd(9n, 10) = 1 \\implies 10^{\\varphi(9n)} \\equiv 1 \\pmod{9n} \\implies n \\mid \\frac{10^{\\varphi(9n)} - 1}{9} = R_{\\varphi(9n)}"
+            ],
+            note: "Because $10$ is coprime to $9$ and to $n$, Euler’s Theorem gives $9n \\mid (10^{\\varphi(9n)} - 1)$. Dividing both sides by $9$ exhibits the concrete repunit $R_{\\varphi(9n)}$ divisible by $n$.",
+            isKeyManipulation: true,
+            tag: "we-4.22-alt-1",
+            chips: [
+              {
+                text: "$n \\mid R_{\\varphi(9n)}$",
+                tone: "blue",
+                tag: "we-4.22-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Restore factors of 2 and 5 for arbitrary n ≥ 1",
+            math: [
+              "n = 2^a 5^b n' \\;(\\gcd(n', 10) = 1) \\implies n \\mid 10^{\\max(a, b)} R_{\\varphi(9n')}"
+            ],
+            note: "Factor out all powers of $2$ and $5$ from $n$. Since $n' \\mid R_{\\varphi(9n')}$ and $2^a 5^b \\mid 10^{\\max(a, b)}$, appending $\\max(a, b)$ trailing zeros yields an explicit $0\\text{–}1$ multiple of $n$.",
+            tag: "we-4.22-alt-2",
+            chips: [
+              {
+                text: "Append $\\max(a, b)$ zeros",
+                tone: "violet",
+                tag: "we-4.22-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Compare bound sharpness against Pigeonhole",
+            math: [
+              "\\text{Euler length: } \\varphi(9n) \\le 6n \\quad \\text{vs.} \\quad \\text{Pigeonhole length: } m \\le n"
+            ],
+            note: "Euler’s Theorem yields an explicit formula without searching for collisions, yet notice why Pigeonhole is stronger for the second clause of the problem: $\\varphi(9n)$ can exceed $n$ (for example at $n = 7$, $\\varphi(63) = 36 > 7$), whereas Pigeonhole guarantees $m \\le n$.",
+            tag: "we-4.22-alt-3",
+            chips: [
+              {
+                text: "Constructive vs. $m \\le n$",
+                tone: "gold",
+                tag: "we-4.22-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'Colliding $n + 1$ repunits modulo $n$ requires no prime factorization or Euler’s Theorem, yet still produces a repunit multiple $R_m$ with $m \\le n$ whenever $\\gcd(n, 10) = 1$ (often sharper than the $\\varphi(9n)$ bound).',

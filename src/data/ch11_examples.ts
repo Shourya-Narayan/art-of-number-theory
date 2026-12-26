@@ -57,6 +57,60 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     pitfall:
       'When $a > 1$ in $axy + bx + cy = d$, do not answer $2\\tau(|ad + bc|)$ without checking divisibility by $a$. Scaling by $a$ introduces factor pairs that fail $u \\equiv c \\pmod{a}$; here only $6$ of the $12$ divisors of $92$ produce integer $(x, y)$.',
+    altSolutions: [
+      {
+        title: "Alt: Solving for One Variable & Polynomial Long Division",
+        summary: "Isolate $y = \\frac{5x + 19}{3x - 7}$ directly, multiply by $3$ to divide cleanly as $3y = 5 + \\frac{92}{3x - 7}$, and test divisors of $92$ with zero SFFT memorization.",
+        steps: [
+          {
+            label: "1. Isolate y as a rational function of x",
+            math: [
+              "(3x - 7)y = 5x + 19 \\implies y = \\frac{5x + 19}{3x - 7} \\quad (3x - 7 \\neq 0 \\text{ for } x \\in \\mathbb{Z})"
+            ],
+            note: "Because $3x - 7$ is never zero for any integer $x$, we can safely divide by $3x - 7$ and isolate $y$ directly. Multiplying the numerator by $3$ eliminates fractions during polynomial division.",
+            tag: "we-11.16-alt-1",
+            chips: [
+              {
+                text: "Isolate $y = \\frac{5x+19}{3x-7}$",
+                tone: "blue",
+                tag: "we-11.16-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Perform Euclidean division on 3y = (15x + 57)/(3x − 7)",
+            math: [
+              "3y = \\frac{15x + 57}{3x - 7} = \\frac{5(3x - 7) + 92}{3x - 7} = 5 + \\frac{92}{3x - 7}"
+            ],
+            note: "Dividing $15x + 57$ by $3x - 7$ splits off the constant quotient $5$ and constant remainder $92$. For $y$ to be an integer, $3x - 7$ must divide $92$ and satisfy $3 \\mid (5 + 92/(3x - 7))$.",
+            isKeyManipulation: true,
+            tag: "we-11.16-alt-2",
+            chips: [
+              {
+                text: "$(3x - 7) \\mid 92$",
+                tone: "gold",
+                tag: "we-11.16-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Filter divisors d = 3x − 7 ≡ 2 (mod 3) of 92",
+            math: [
+              "d \\in \\{-46, -4, -1, 2, 23, 92\\} \\implies (x, y) \\in \\{(-13, 1), (1, -6), (2, -29), (3, 17), (10, 3), (33, 2)\\}"
+            ],
+            note: "Testing the $12$ integer divisors of $92$ for $d \\equiv 2 \\pmod{3}$ retains exactly $6$ values of $d$, automatically making $5 + 92/d$ divisible by $3$ and recovering all $6$ integer solutions.",
+            tag: "we-11.16-alt-3",
+            chips: [
+              {
+                text: "$6$ integer solutions",
+                tone: "green",
+                tag: "we-11.16-alt-3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     takeaway:
       'For a non-monic bilinear equation $axy + bx + cy = d$, scale by $a$ to obtain $(ax + c)(ay + b) = ad + bc$, then retain only the divisors $u \\mid (ad + bc)$ satisfying $u \\equiv c \\pmod{a}$ and $(ad + bc)/u \\equiv b \\pmod{a}$.',
     relations: [
@@ -123,6 +177,61 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
         tag: 'we-11.17-sol',
         chips: [{ text: '(1,1), (16,11), (11,16) + 0-family', tone: 'gold' }],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt: Completing the Square to Difference of Squares (4y + 9)² − (4b)² = 105",
+        summary: "After squeezing $x^2 + 3y = (x + 1)^2$ to obtain $2x = 3y - 1$, substitute into $y^2 + 3x = b^2$ and factor directly into divisors of $105$ instead of running a second squeeze.",
+        steps: [
+          {
+            label: "1. Substitute 2x = 3y − 1 into y² + 3x = b² and clear fractions",
+            math: [
+              "x \\ge y \\ge 1 \\implies 3y = 2x + 1 \\implies 4y^2 + 6(3y - 1) = 4b^2 \\iff 4y^2 + 18y - 6 = 4b^2"
+            ],
+            note: "Once the boundary $y = 0$ is handled and $x^2 < x^2 + 3y < (x + 2)^2$ locks $2x = 3y - 1$, substituting $x = (3y - 1)/2$ into $y^2 + 3x = b^2$ eliminates $x$ completely.",
+            tag: "we-11.17-alt-1",
+            chips: [
+              {
+                text: "$4y^2 + 18y - 6 = 4b^2$",
+                tone: "blue",
+                tag: "we-11.17-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Multiply by 4 and complete the square into a finite divisor check",
+            math: [
+              "16y^2 + 72y - 24 = 16b^2 \\iff (4y + 9)^2 - (4b)^2 = 105 \\iff (4y + 9 - 4b)(4y + 9 + 4b) = 105"
+            ],
+            note: "Multiplying by $4$ makes $72y$ divisible by $2 \\cdot 4 = 8$ cleanly, completing the square $(4y + 9)^2 - 81 - 24 = (4b)^2$ and pinning the product of two positive integer factors to $105 = 3 \\cdot 5 \\cdot 7$.",
+            isKeyManipulation: true,
+            tag: "we-11.17-alt-2",
+            chips: [
+              {
+                text: "$(4y+9-4b)(4y+9+4b) = 105$",
+                tone: "gold",
+                tag: "we-11.17-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Test the four factor pairs of 105 for 8 | (u + v − 18)",
+            math: [
+              "(u, v) = (1, 105) \\implies 8y + 18 = 106 \\implies y = 11,\\; x = 16",
+              "(u, v) = (5, 21) \\implies 8y + 18 = 26 \\implies y = 1,\\; x = 1; \\qquad (3, 35),\\; (7, 15) \\text{ fail } 8 \\mid (u + v - 18)"
+            ],
+            note: "Adding the two factors gives $u + v = 8y + 18$, so only factor pairs with $u + v \\equiv 2 \\pmod{8}$ survive, immediately isolating $(1, 1)$ and $(16, 11)$ (plus $(11, 16)$ by symmetry).",
+            tag: "we-11.17-alt-3",
+            chips: [
+              {
+                text: "$(1, 1), (16, 11), (11, 16)$",
+                tone: "green",
+                tag: "we-11.17-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'In a symmetric square-bounding problem over nonnegative integers, handle $y = 0$ before assuming $x \\ge y \\ge 1$, then bound the expression built around the larger variable first so the linear relation carries into the second bound.',
@@ -471,6 +580,61 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
         tag: 'we-11.22-vals',
         chips: [{ text: '1, 36, 1225, 41616, …', tone: 'gold' }],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt: Coprime Square Splitting & Alternating Recurrence (No Pell Machinery)",
+        summary: "Split $n(n + 1) = 2m^2$ via $\\gcd(n, n + 1) = 1$ into $|a^2 - 2b^2| = 1$, then iterate the direct identity $(a + 2b)^2 - 2(a + b)^2 = -(a^2 - 2b^2)$ from $(1, 1)$.",
+        steps: [
+          {
+            label: "1. Split n(n + 1) = 2m² using gcd(n, n + 1) = 1",
+            math: [
+              "\\gcd(n, n + 1) = 1 \\text{ and } n(n + 1) = 2m^2 \\implies (n, n + 1) = (a^2, 2b^2) \\text{ or } (2b^2, a^2)"
+            ],
+            note: "Because consecutive integers are coprime, the factor $2$ sits entirely inside whichever of $n, n + 1$ is even, and Lemma 11.6 forces the odd factor to be a square $a^2$ and the even factor to be twice a square $2b^2$, with $m = ab$.",
+            tag: "we-11.22-alt-1",
+            chips: [
+              {
+                text: "$|a^2 - 2b^2| = 1,\\; m = ab$",
+                tone: "blue",
+                tag: "we-11.22-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Generate infinitely many pairs via the elementary sign-flip identity",
+            math: [
+              "(a + 2b)^2 - 2(a + b)^2 = (a^2 + 4ab + 4b^2) - (2a^2 + 4ab + 2b^2) = -(a^2 - 2b^2)"
+            ],
+            note: "Starting from $(a_1, b_1) = (1, 1)$ (where $1^2 - 2 \\cdot 1^2 = -1$), the recurrence $(a_{k+1}, b_{k+1}) = (a_k + 2b_k,\\; a_k + b_k)$ strictly increases both coordinates while alternating $a_k^2 - 2b_k^2 = (-1)^k$, producing infinitely many solutions without invoking general Pell theory.",
+            isKeyManipulation: true,
+            tag: "we-11.22-alt-2",
+            chips: [
+              {
+                text: "$(a, b) \\mapsto (a + 2b, a + b)$",
+                tone: "gold",
+                tag: "we-11.22-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Read off the first four square triangular numbers Tₙ = (aₖ bₖ)²",
+            math: [
+              "(1, 1) \\mapsto T_1 = 1^2 = 1; \\qquad (3, 2) \\mapsto T_8 = 6^2 = 36",
+              "(7, 5) \\mapsto T_{49} = 35^2 = 1225; \\qquad (17, 12) \\mapsto T_{288} = 204^2 = 41616"
+            ],
+            note: "At every step $n = \\min(a_k^2, 2b_k^2)$ and $T_n = (a_k b_k)^2$, immediately reproducing all four minimal square triangular numbers.",
+            tag: "we-11.22-alt-3",
+            chips: [
+              {
+                text: "$1, 36, 1225, 41616$",
+                tone: "green",
+                tag: "we-11.22-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'To prove a quadratic relation such as $n(n + 1) = 2m^2$ has infinitely many solutions, complete the square to isolate $X^2 - dY^2 = 1$ and verify that the recovery map from $(X, Y)$ back to the original variables preserves integrality and sign.',

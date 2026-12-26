@@ -50,6 +50,61 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: '$42 \\mid (n^7 - n)$', tone: 'green', tag: 'merge' }],
       },
     ],
+    altSolutions: [
+      {
+        title: "Alt: Algebraic Factorization into Consecutive Integers & Mod-7 Residue Check",
+        summary: "Factor $n^7 - n$ completely over $\\mathbb{Z}[n]$ so $6 \\mid (n-1)n(n+1)$ holds immediately without FLT, and verify $7 \\mid (n^7 - n)$ by the three nonzero square classes mod $7$.",
+        steps: [
+          {
+            label: "1. Factor n⁷ − n completely over ℤ",
+            math: [
+              "n^7 - n = n(n^6 - 1) = n(n - 1)(n + 1)(n^2 + n + 1)(n^2 - n + 1)"
+            ],
+            note: "Applying difference of squares and sum/difference of cubes splits $n^7 - n$ into five integer factors, immediately exposing the product of three consecutive integers $(n - 1)n(n + 1)$.",
+            tag: "we-5.17-alt-1",
+            chips: [
+              {
+                text: "$(n - 1)n(n + 1)$ appears",
+                tone: "blue",
+                tag: "we-5.17-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Read off divisibility by 6 immediately",
+            math: [
+              "6 = 3! \\mid (n - 1)n(n + 1) \\implies 6 \\mid (n^7 - n)"
+            ],
+            note: "Among any three consecutive integers, at least one is even and one is divisible by $3$, so $6 \\mid (n^7 - n)$ holds purely algebraically without invoking Fermat’s Little Theorem.",
+            tag: "we-5.17-alt-2",
+            chips: [
+              {
+                text: "$6 \\mid (n^7 - n)$",
+                tone: "green",
+                tag: "we-5.17-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Verify 7 | (n⁷ − n) via quadratic residues mod 7",
+            math: [
+              "(n^2 + n + 1)(n^2 - n + 1) = n^4 + n^2 + 1",
+              "n \\equiv 0, \\pm 1 \\pmod{7} \\implies 7 \\mid n(n^2 - 1); \\qquad n \\equiv \\pm 2, \\pm 3 \\implies n^2 \\equiv 4, 2 \\implies n^4 + n^2 + 1 \\equiv 21, 7 \\equiv 0 \\pmod{7}"
+            ],
+            note: "Multiplying the two quadratics gives $n^4 + n^2 + 1$, which depends only on $n^2 \\bmod 7$. For $n \\not\\equiv 0, \\pm 1 \\pmod{7}$, we have $n^2 \\in \\{2, 4\\}$, both roots of $t^2 + t + 1 \\equiv 0 \\pmod{7}$. Combining $\\gcd(6, 7) = 1$ yields $42 \\mid (n^7 - n)$.",
+            isKeyManipulation: true,
+            tag: "we-5.17-alt-3",
+            chips: [
+              {
+                text: "$42 \\mid (n^7 - n)$",
+                tone: "gold",
+                tag: "we-5.17-alt-3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     takeaway:
       'Whenever a polynomial $n^k - n$ must be divisible by a square-free product $p_1 \\cdots p_r$, verify $(p_i - 1) \\mid (k - 1)$ at each prime $p_i$ (using $n^{p_i} \\equiv n \\pmod{p_i}$) and merge via CRT.',
     pitfall:
@@ -152,6 +207,60 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         tag: 'wilson',
         chips: [{ text: '$\\equiv (-1)^{(p+1)/2} \\pmod{p}$', tone: 'green', tag: 'wilson' }],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt: Double-Factorial Cancellation via Midpoint Folding (Thm 5.5)",
+        summary: "Factor $2^{(p-1)/2} ((p-1)/2)!$ out of the even terms of $(p - 1)!$, square the quotient, and invoke Wilson’s Theorem, Fermat’s Little Theorem, and Theorem 5.5.",
+        steps: [
+          {
+            label: "1. Express the odd product using factorials of p − 1 and (p − 1)/2",
+            math: [
+              "(p - 1)! = \\bigl(1 \\cdot 3 \\cdots (p - 2)\\bigr) \\cdot 2^{(p-1)/2} \\left(\\frac{p - 1}{2}\\right)!"
+            ],
+            note: "Pulling a factor of $2$ out of each of the $(p - 1)/2$ even factors $2, 4, \\dots, p - 1$ writes the even product cleanly as $2^{(p-1)/2} ((p - 1)/2)!$.",
+            tag: "we-5.19-alt-1",
+            chips: [
+              {
+                text: "Factor $2^{(p-1)/2}$ from evens",
+                tone: "blue",
+                tag: "we-5.19-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Square both sides modulo p and apply Wilson + FLT",
+            math: [
+              "1 \\equiv \\bigl((p - 1)!\\bigr)^2 = \\bigl(1^2 \\cdot 3^2 \\cdots (p - 2)^2\\bigr) \\cdot 2^{p-1} \\cdot \\left(\\left(\\frac{p - 1}{2}\\right)!\\right)^2 \\pmod{p}"
+            ],
+            note: "Squaring removes the half-exponent on $2$ so Fermat’s Little Theorem replaces $2^{p-1}$ by $1 \\pmod{p}$, while Wilson’s Theorem replaces $((p - 1)!)^2$ by $(-1)^2 = 1 \\pmod{p}$.",
+            isKeyManipulation: true,
+            tag: "we-5.19-alt-2",
+            chips: [
+              {
+                text: "$2^{p-1} \\equiv 1,\\; (p-1)!^2 \\equiv 1$",
+                tone: "gold",
+                tag: "we-5.19-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Substitute Theorem 5.5 to isolate the product of odd squares",
+            math: [
+              "\\left(\\left(\\frac{p - 1}{2}\\right)!\\right)^2 \\equiv (-1)^{(p+1)/2} \\pmod{p} \\implies 1^2 \\cdot 3^2 \\cdots (p - 2)^2 \\equiv (-1)^{(p+1)/2} \\pmod{p}"
+            ],
+            note: "Because $(-1)^{(p+1)/2}$ is its own multiplicative inverse modulo $p$, dividing both sides by $((p - 1)/2)!^2 \\equiv (-1)^{(p+1)/2}$ recovers the exact congruence immediately.",
+            tag: "we-5.19-alt-3",
+            chips: [
+              {
+                text: "$\\equiv (-1)^{(p+1)/2} \\pmod{p}$",
+                tone: "green",
+                tag: "we-5.19-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'When a product runs over every second residue in $\\{1, \\dots, p - 1\\}$ (odds or evens), rewriting the complementary half via $x \\equiv -(p - x) \\pmod{p}$ turns $(p - 1)!$ into a signed square.',
@@ -393,6 +502,60 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         tag: 'contra',
         chips: [{ text: '$d = 1 \\implies p \\mid 1$ (contradiction)', tone: 'red', tag: 'contra' }],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt: Multiplicative Order Lock on ord_p(2) (Chapter 9 Preview)",
+        summary: "Instead of running Bézout on $n$ and $p - 1$, let $d = \\operatorname{ord}_p(2)$ divide both $n$ and $p - 1$ so any prime factor $q \\mid d$ contradicts the minimality of $p$.",
+        steps: [
+          {
+            label: "1. Pin down d = ordₚ(2) dividing both n and p − 1",
+            math: [
+              "p \\mid (2^n - 1) \\text{ and } p \\mid (2^{p-1} - 1) \\implies d := \\operatorname{ord}_p(2) \\mid n \\text{ and } d \\mid (p - 1)"
+            ],
+            note: "Let $p$ be the smallest prime factor of $n > 1$; since $2^n - 1$ is odd, $p$ is odd and $\\gcd(2, p) = 1$. The order $d = \\operatorname{ord}_p(2)$ divides every exponent $k$ with $2^k \\equiv 1 \\pmod{p}$, hence divides both $n$ and $p - 1$.",
+            tag: "we-5.23-alt-1",
+            chips: [
+              {
+                text: "$d \\mid n$ and $d \\mid (p - 1)$",
+                tone: "blue",
+                tag: "we-5.23-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Rule out any prime factor q of d via minimality of p",
+            math: [
+              "d > 1 \\implies \\exists\\, \\text{prime } q \\mid d \\implies q \\mid n \\text{ and } q \\le d \\le p - 1 < p \\quad (\\text{contradiction})"
+            ],
+            note: "If $d > 1$, pick any prime divisor $q$ of $d$. Since $d \\mid n$, $q$ also divides $n$, yet $d \\mid (p - 1)$ bounds $q \\le p - 1 < p$, contradicting the choice of $p$ as the smallest prime factor of $n$.",
+            isKeyManipulation: true,
+            tag: "we-5.23-alt-2",
+            chips: [
+              {
+                text: "Minimality forces $d = 1$",
+                tone: "gold",
+                tag: "we-5.23-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Order d = 1 yields the impossibility p | (2 − 1)",
+            math: [
+              "d = 1 \\implies 2^1 \\equiv 1 \\pmod{p} \\implies p \\mid 1 \\quad (\\text{impossible})"
+            ],
+            note: "Having $\\operatorname{ord}_p(2) = 1$ forces $p \\mid (2 - 1) = 1$, which is impossible for any prime $p$. Thus no $n > 1$ can divide $2^n - 1$.",
+            tag: "we-5.23-alt-3",
+            chips: [
+              {
+                text: "No $n > 1$ divides $2^n - 1$",
+                tone: "green",
+                tag: "we-5.23-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'Whenever an integer $n$ divides $a^n - 1$, passing to the smallest prime divisor $p \\mid n$ guarantees $\\gcd(n, p - 1) = 1$, which combines with Fermat’s Little Theorem to force $a \\equiv 1 \\pmod{p}$.',

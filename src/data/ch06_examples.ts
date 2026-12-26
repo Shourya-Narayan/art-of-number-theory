@@ -45,6 +45,61 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\sum_{j=1}^{k+1} j^3 = (\\sum j)^2$', tone: 'gold', tag: 'nicomachus' }],
       },
     ],
+    altSolutions: [
+      {
+        title: "Alt: Direct Induction on ω(n) Without Invoking Theorem 6.9",
+        summary: "Peel off one prime power $n = m p^k$ ($p \\nmid m$) at a time, splitting every divisor $d \\mid n$ uniquely as $d_0 p^j$ so both sums factor directly.",
+        steps: [
+          {
+            label: "1. Verify the base case ω(n) = 0 and peel off one prime power",
+            math: [
+              "n = 1:\\; \\tau(1)^3 = 1 = (\\tau(1))^2; \\qquad n = m \\cdot p^k \\;(\\gcd(m, p) = 1)"
+            ],
+            note: "For $n = 1$ both sides equal $1$. For $n > 1$, isolate one prime-power factor $p^k \\parallel n$ and set $m = n / p^k$, so $\\omega(m) = \\omega(n) - 1$ and every divisor $d \\mid n$ writes uniquely as $d = d_0 p^j$ with $d_0 \\mid m$ and $0 \\le j \\le k$.",
+            tag: "we-6.17-alt-1",
+            chips: [
+              {
+                text: "$d = d_0 p^j$ unique split",
+                tone: "blue",
+                tag: "we-6.17-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Factor both divisor sums across m and p^k",
+            math: [
+              "\\sum_{d \\mid n} \\tau(d)^3 = \\sum_{d_0 \\mid m} \\sum_{j=0}^k \\tau(d_0)^3 (j + 1)^3 = \\left(\\sum_{d_0 \\mid m} \\tau(d_0)^3\\right) \\sum_{j=1}^{k+1} j^3",
+              "\\left(\\sum_{d \\mid n} \\tau(d)\\right)^2 = \\left(\\sum_{d_0 \\mid m} \\tau(d_0)\\right)^2 \\left(\\sum_{j=1}^{k+1} j\\right)^2"
+            ],
+            note: "Because $\\tau(d_0 p^j) = \\tau(d_0)(j + 1)$, both sums separate into the product of the $m$-sum and the $p^k$-sum without needing any general convolution theorem.",
+            isKeyManipulation: true,
+            tag: "we-6.17-alt-2",
+            chips: [
+              {
+                text: "Product splits cleanly",
+                tone: "gold",
+                tag: "we-6.17-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Close the induction with Nicomachus’s cube identity",
+            math: [
+              "\\sum_{j=1}^{k+1} j^3 = \\left(\\frac{(k + 1)(k + 2)}{2}\\right)^2 = \\left(\\sum_{j=1}^{k+1} j\\right)^2"
+            ],
+            note: "Applying the induction hypothesis on $m$ and Nicomachus’s identity on the $p^k$ factor shows that both factored products are identical, completing the induction on $\\omega(n)$.",
+            tag: "we-6.17-alt-3",
+            chips: [
+              {
+                text: "Induction on $\\omega(n)$ closes",
+                tone: "green",
+                tag: "we-6.17-alt-3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     takeaway:
       'Whenever a divisor-sum identity is built from multiplicative functions, prove both sides are multiplicative via Thm 6.9 and verify the identity on a single prime power $p^k$ rather than expanding on general $n$.',
     pitfall:
@@ -98,6 +153,61 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         tag: 'two-omega',
         chips: [{ text: '$\\sum_{d \\mid n} 2^{\\omega(d)} = \\tau(n^2)$', tone: 'gold', tag: 'two-omega' }],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt (Part b): Bijective Pairing of Coprime Divisor Pairs with Divisors of n²",
+        summary: "Interpret $\\sum_{d \\mid n} 2^{\\omega(d)}$ as counting ordered coprime pairs $(a, b)$ with $ab \\mid n$, then map $(a, b) \\mapsto a \\cdot (n/b)$ bijectively onto all divisors of $n^2$.",
+        steps: [
+          {
+            label: "1. Count ordered coprime pairs (a, b) with ab | n",
+            math: [
+              "\\#\\{(a, b) \\in \\mathbb{N}^2 : ab = d,\\; \\gcd(a, b) = 1\\} = 2^{\\omega(d)} \\implies \\sum_{d \\mid n} 2^{\\omega(d)} = \\#\\{(a, b) : ab \\mid n,\\; \\gcd(a, b) = 1\\}"
+            ],
+            note: "For any fixed divisor $d \\mid n$, choosing a coprime factorization $d = ab$ means sending each of the $\\omega(d)$ prime-power factors $p^e \\parallel d$ entirely to $a$ or entirely to $b$, giving $2^{\\omega(d)}$ ordered pairs.",
+            tag: "we-6.18-alt-1",
+            chips: [
+              {
+                text: "Coprime split count $= 2^{\\omega(d)}$",
+                tone: "blue",
+                tag: "we-6.18-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Construct the bijection Φ(a, b) = a · (n / b) onto divisors of n²",
+            math: [
+              "\\Phi(a, b) := a \\cdot \\frac{n}{b} \\mid n^2, \\qquad v_p(\\Phi(a, b)) = v_p(n) + v_p(a) - v_p(b)"
+            ],
+            note: "Since $b \\mid n$, the quotient $n/b$ is a positive integer dividing $n$, so $t = a(n/b)$ divides $n^2$. At every prime $p^e \\parallel n$, coprimality $\\gcd(a, b) = 1$ means at most one of $v_p(a), v_p(b)$ is nonzero, while $ab \\mid n$ keeps $v_p(a), v_p(b) \\le e$.",
+            isKeyManipulation: true,
+            tag: "we-6.18-alt-2",
+            chips: [
+              {
+                text: "$t = a(n/b) \\mid n^2$",
+                tone: "violet",
+                tag: "we-6.18-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Recover (a, b) uniquely from any divisor t | n²",
+            math: [
+              "v_p(t) \\ge e \\implies v_p(a) = v_p(t) - e,\\; v_p(b) = 0; \\qquad v_p(t) < e \\implies v_p(a) = 0,\\; v_p(b) = e - v_p(t)",
+              "\\sum_{d \\mid n} 2^{\\omega(d)} = \\#\\{t : t \\mid n^2\\} = \\tau(n^2)"
+            ],
+            note: "Given any divisor $t \\mid n^2$, every exponent $0 \\le v_p(t) \\le 2e$ recovers $v_p(a) = \\max(v_p(t) - e, 0)$ and $v_p(b) = \\max(e - v_p(t), 0)$ uniquely. Thus $\\Phi$ is a bijection and both counts equal $\\tau(n^2)$.",
+            tag: "we-6.18-alt-3",
+            chips: [
+              {
+                text: "Bijection proves $\\tau(n^2)$",
+                tone: "green",
+                tag: "we-6.18-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'Note the subtle edge value at $i = 0$: $\\omega(1) = 0 \\implies 2^{\\omega(1)} = 1$, while $\\omega(p^i) = 1 \\implies 2^{\\omega(p^i)} = 2$ for all $i \\ge 1$. Also remember $2^{\\omega(d)} = \\sum_{c \\mid d} \\mu(c)^2 = (|\\mu| * \\mathbf{1})(d)$, giving $\\tau(n^2) = (|\\mu| * \\tau)(n)$.',
@@ -209,6 +319,60 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         tag: 'check-6',
         chips: [{ text: '$\\text{LHS}(6) = \\text{RHS}(6) = 20$', tone: 'violet', tag: 'check-6' }],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt (Part b): Double-Counting Weighted Divisibility Chains a | b | n",
+        summary: "Evaluate $\\sum_{a \\mid b \\mid n} a$ in two orders (fixing $b$ first versus fixing $a$ first) to obtain $\\sum_{d \\mid n} \\sigma(d) = \\sum_{d \\mid n} \\frac{n}{d}\\tau(d)$ combinatorially.",
+        steps: [
+          {
+            label: "1. Sum the weight a over all divisibility chains a | b | n by fixing b first",
+            math: [
+              "S := \\sum_{\\substack{a, b \\in \\mathbb{N} \\\\ a \\mid b \\mid n}} a = \\sum_{b \\mid n} \\left(\\sum_{a \\mid b} a\\right) = \\sum_{b \\mid n} \\sigma(b)"
+            ],
+            note: "Consider the set of all ordered pairs of divisors $(a, b)$ satisfying $a \\mid b$ and $b \\mid n$, giving each pair weight $a$. Grouping by the outer divisor $b \\mid n$ produces $\\sigma(b)$ inside and $\\sum_{b \\mid n} \\sigma(b)$ overall.",
+            tag: "we-6.20-alt-1",
+            chips: [
+              {
+                text: "Fix $b$ first $\\implies \\sum \\sigma(b)$",
+                tone: "blue",
+                tag: "we-6.20-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Reverse the summation order by fixing a | n first",
+            math: [
+              "S = \\sum_{a \\mid n} a \\cdot \\#\\{b : a \\mid b \\mid n\\} = \\sum_{a \\mid n} a \\cdot \\tau\\!\\left(\\frac{n}{a}\\right)"
+            ],
+            note: "For a fixed inner divisor $a \\mid n$, writing $b = ac$ transforms $a \\mid b \\mid n$ bijectively into $c \\mid (n/a)$. There are therefore exactly $\\tau(n/a)$ valid choices for $b$, each contributing weight $a$.",
+            isKeyManipulation: true,
+            tag: "we-6.20-alt-2",
+            chips: [
+              {
+                text: "Fix $a$ first $\\implies \\sum a\\,\\tau(n/a)$",
+                tone: "gold",
+                tag: "we-6.20-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Re-index d = n / a to match the right-hand side",
+            math: [
+              "d := \\frac{n}{a} \\implies \\sum_{a \\mid n} a\\,\\tau\\!\\left(\\frac{n}{a}\\right) = \\sum_{d \\mid n} \\frac{n}{d}\\,\\tau(d)"
+            ],
+            note: "Replacing $a$ by the complementary divisor $d = n/a$ permutes the divisors of $n$ and yields $\\sum_{d \\mid n} (n/d)\\tau(d)$, mirroring Dirichlet associativity directly by double counting.",
+            tag: "we-6.20-alt-3",
+            chips: [
+              {
+                text: "Chain sum matches both sides",
+                tone: "green",
+                tag: "we-6.20-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'Keep both tools side-by-side: use $p^k$-reduction when $\\mu^2$ or $\\varphi$ appears in quotients, and use Dirichlet ring associativity whenever sums over $\\tau, \\sigma, \\varphi, \\mathbf{1}, \\operatorname{id}$ appear.',

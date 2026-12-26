@@ -429,4 +429,122 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       explanation: 'Modulo a prime $p$, $x^2 \\equiv 1 \\pmod{p}$ has only the two roots $\\pm 1$ (Lem 4.15). Any $x \\not\\equiv \\pm 1$ with $x^2 \\equiv 1 \\pmod{n}$ satisfies $n \\mid (x - 1)(x + 1)$ with $n \\nmid (x \\pm 1)$, so Theorem 1.8(d) yields a nontrivial factor $1 < \\gcd(x - 1, n) < n$.',
     },
   },
+  '5/we-5.17': {
+    toyExample: {
+      title: 'Checking 42 | (n⁷ − n) Prime by Prime at n = 2 and n = 3',
+      setup: 'Factor $42 = 2 \\cdot 3 \\cdot 7$ and verify $(p - 1) \\mid 6$ for each prime $p \\in \\{2, 3, 7\\}$:',
+      math: [
+        'n = 2:\\; 2^7 - 2 = 126 = 3 \\cdot 42; \\qquad n = 3:\\; 3^7 - 3 = 2184 = 52 \\cdot 42',
+        'p \\in \\{2, 3, 7\\} \\implies (p - 1) \\in \\{1, 2, 6\\} \\mid (7 - 1) \\implies n^7 \\equiv n \\pmod{p}',
+      ],
+      result: 'Because $2, 3, 7$ are pairwise coprime, CRT merges the three congruences into $42 \\mid (n^7 - n)$ for every integer $n$.',
+    },
+    quickCheck: {
+      question: 'Using the exact same FLT + CRT method, what is the largest positive integer $M$ that divides $n^5 - n$ for every integer $n$?',
+      options: ['$10$', '$30$', '$60$'],
+      answerIndex: 1,
+      explanation: 'Testing $n = 2$ gives $2^5 - 2 = 30 = 2 \\cdot 3 \\cdot 5$, capping $M \\mid 30$. Conversely, $p - 1 \\in \\{1, 2, 4\\}$ all divide $5 - 1 = 4$, so $2, 3, 5$ each divide $n^5 - n$, yielding $M = 30$.',
+    },
+  },
+  '5/we-5.19': {
+    toyExample: {
+      title: 'Odd-Square Folding for p = 5 and p = 7',
+      setup: 'Verify $1^2 \\cdot 3^2 \\cdots (p - 2)^2 \\equiv (-1)^{(p+1)/2} \\pmod{p}$ directly on two small odd primes:',
+      math: [
+        'p = 5:\\; 1^2 \\cdot 3^2 = 9 \\equiv -1 = (-1)^{(5+1)/2} \\pmod{5}',
+        'p = 7:\\; 1^2 \\cdot 3^2 \\cdot 5^2 = 225 = 32 \\cdot 7 + 1 \\equiv +1 = (-1)^{(7+1)/2} \\pmod{7}',
+      ],
+      result: 'Replacing each even factor $2k$ in $(p - 1)!$ with $-(p - 2k)$ flips $(p - 1)/2$ signs and turns Wilson’s $-1$ into $(-1)^{(p+1)/2}$.',
+    },
+    quickCheck: {
+      question: 'For an odd prime $p$, what is the congruence class of the product of even squares $2^2 \\cdot 4^2 \\cdots (p - 1)^2 \\pmod{p}$?',
+      options: [
+        '$(-1)^{(p+1)/2} \\pmod{p}$ (the exact same residue as the odd squares)',
+        '$-(-1)^{(p+1)/2} \\pmod{p}$ (opposite sign)',
+        '$1 \\pmod{p}$ for every odd prime $p$',
+      ],
+      answerIndex: 0,
+      explanation: 'Each even residue $2k$ equals $-(p - 2k) \\pmod{p}$, so squaring removes the minus sign: $(2k)^2 \\equiv (p - 2k)^2 \\pmod{p}$, giving the exact same product as the odd squares.',
+    },
+  },
+  '5/we-5.20': {
+    toyExample: {
+      title: 'Orthogonal CRT Check on (m, n) = (3, 4)',
+      setup: 'Since $\\gcd(3, 4) = 1$, $\\varphi(4) = 2$, and $\\varphi(3) = 2$, evaluate $3^{\\varphi(4)} + 4^{\\varphi(3)} \\bmod 12$:',
+      math: [
+        '3^2 + 4^2 = 9 + 16 = 25 = 2 \\cdot 12 + 1 \\equiv 1 \\pmod{12}',
+        '\\bmod 3:\\; 0 + 1 \\equiv 1; \\qquad \\bmod 4:\\; 1 + 0 \\equiv 1',
+      ],
+      result: 'Each modulus annihilates its own base while Euler’s Theorem turns the other power into $1$.',
+    },
+    quickCheck: {
+      question: 'Why does $m^{\\varphi(n)} + n^{\\varphi(m)} \\equiv 1 \\pmod{mn}$ fail when $\\gcd(m, n) = d > 1$?',
+      options: [
+        'Because $d$ divides both $m^{\\varphi(n)}$ and $n^{\\varphi(m)}$, so their sum is divisible by $d$ and can never be $\\equiv 1 \\pmod{d}$',
+        'Because $\\varphi(m)$ is odd when $\\gcd(m, n) > 1$',
+        'Because $mn$ is even',
+      ],
+      answerIndex: 0,
+      explanation: 'When $d = \\gcd(m, n) > 1$, we have $m^{\\varphi(n)} + n^{\\varphi(m)} \\equiv 0 + 0 = 0 \\not\\equiv 1 \\pmod{d}$, so the congruence fails right at modulus $d$.',
+    },
+  },
+  '5/we-5.21': {
+    toyExample: {
+      title: 'Watch the Period-5 Cycle of 6^k mod 100 Lock onto 76',
+      setup: 'Compute $6^k \\bmod 100$ for $k = 1, 2, 3, 4, 5, 6$:',
+      math: [
+        '6^1 = 06,\\; 6^2 = 36,\\; 6^3 \\equiv 16,\\; 6^4 \\equiv 96,\\; 6^5 \\equiv \\mathbf{76},\\; 6^6 \\equiv 56 \\pmod{100}',
+        '6^5 \\equiv 0 \\pmod{4},\\; 6^5 \\equiv 1 \\pmod{25} \\implies 6^{2025} = (6^5)^{405} \\equiv 76 \\pmod{100}',
+      ],
+      result: 'Notice $6^0 = 1$ never reappears because $6$ is not invertible mod $100$; instead $76$ acts as the cycle’s idempotent identity ($76^2 = 5776 \\equiv 76 \\pmod{100}$).',
+    },
+    quickCheck: {
+      question: 'Why does $6^{40} \\equiv 1 \\pmod{100}$ FAIL even though $\\varphi(100) = 40$?',
+      options: [
+        'Because $\\gcd(6, 100) = 2 > 1$, so $6^k$ is always even and can never be congruent to $1 \\pmod{100}$',
+        'Because $40$ is not prime',
+        'Because $6^{40} \\equiv 0 \\pmod{100}$',
+      ],
+      answerIndex: 0,
+      explanation: 'Euler’s Theorem requires $\\gcd(a, n) = 1$; here $4 \\mid 6^{40}$ while $6^{40} \\equiv 1 \\pmod{25}$, so $6^{40} \\equiv 76 \\pmod{100}$, not $1$.',
+    },
+  },
+  '5/we-5.22': {
+    toyExample: {
+      title: 'Base-3 Digit Test on C(11, 5) mod 3 and Row 7 of Pascal',
+      setup: 'Convert $11$ and $5$ to base $3$ and inspect binary digits of $n = 7$:',
+      math: [
+        '11 = (102)_3,\\; 5 = (012)_3 \\implies \\binom{11}{5} \\equiv \\binom{1}{0}\\binom{0}{1}\\binom{2}{2} = 0 \\pmod{3} \\;\\bigl(462 = 3 \\cdot 154\\bigr)',
+        'n = 7 = (111)_2:\\; \\text{row } 7 = (1, 7, 21, 35, 35, 21, 7, 1) \\text{ (all } 2^3 = 8 \\text{ entries odd!})',
+      ],
+      result: 'A single position where the lower base-$p$ digit exceeds the upper digit forces $\\binom{n}{m} \\equiv 0 \\pmod{p}$ immediately.',
+    },
+    quickCheck: {
+      question: 'Using Lucas’s Theorem modulo $2$, how many entries in row $n = 10$ of Pascal’s triangle ($\\binom{10}{0}, \\dots, \\binom{10}{10}$) are odd?',
+      options: ['$2$', '$4$', '$8$'],
+      answerIndex: 1,
+      explanation: 'Since $10 = (1010)_2$ has $S_2(10) = 2$ ones in binary, each $1$-bit offers $2$ choices ($0$ or $1$) for the corresponding bit of $k$ while $0$-bits force $0$, yielding $2^2 = 4$ odd entries.',
+    },
+  },
+  '5/we-5.23': {
+    toyExample: {
+      title: 'Testing Smallest Prime Factor on n = 15 for 2ⁿ − 1',
+      setup: 'Take $n = 15 = 3 \\cdot 5$. Its smallest prime factor is $p = 3$:',
+      math: [
+        '\\gcd(15,\\; 3 - 1) = \\gcd(15, 2) = 1 \\implies \\text{if } 3 \\mid (2^{15} - 1),\\; \\text{then } 2^1 \\equiv 1 \\pmod{3} \\;(\\text{impossible!})',
+        '\\text{Check: } 2^{15} - 1 = 32767 = 3 \\cdot 10922 + 1 \\equiv 1 \\pmod{3}',
+      ],
+      result: 'For any $n > 1$, the smallest prime $p \\mid n$ satisfies $\\gcd(n, p - 1) = 1$, forcing $2 \\equiv 1 \\pmod{p}$ and ruling out $n \\mid (2^n - 1)$.',
+    },
+    quickCheck: {
+      question: 'Why does the exact same smallest-prime proof fail to rule out $n \\mid (3^n - 1)$ for all $n > 1$?',
+      options: [
+        'Because $3^n - 1$ is even, so $p = 2$ can divide $n$ and $3 \\equiv 1 \\pmod{2}$ produces no contradiction (indeed $n = 2$ divides $3^2 - 1 = 8$)',
+        'Because Fermat’s Little Theorem does not apply to base $3$',
+        'Because $\\gcd(n, p - 1)$ can exceed $1$ for the smallest prime factor $p$ of $n$',
+      ],
+      answerIndex: 0,
+      explanation: 'At the smallest prime $p \\mid n$, we still get $3^1 \\equiv 1 \\pmod{p}$, which forces $p \\mid (3 - 1) = 2$, so $p = 2$ works (for example $n = 2, 4, 8$).',
+    },
+  },
 };

@@ -276,4 +276,177 @@ export const CH07_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       explanation: 'From upper offset $t$, the orbit hits a square in $2t - 1 = 2(2) - 1 = 3$ steps: $22 + 4 = 26$, $26 + 5 = 31$, $31 + 5 = 36 = 6^2$.',
     },
   },
+  '7/we-7.12': {
+    toyExample: {
+      title: 'Testing Equality vs. Strict Inequality on the Unit Square',
+      setup: 'After stripping $\\lfloor x \\rfloor$ and $\\lfloor y \\rfloor$, test two fractional pairs in $[0, 1)^2$:',
+      math: [
+        '\\{x\\} = 0.7,\\; \\{y\\} = 0.4:\\; \\lfloor 1.4 \\rfloor + \\lfloor 0.8 \\rfloor = 1 = 0 + 0 + \\lfloor 1.1 \\rfloor \\;(\\text{equality!})',
+        '\\{x\\} = 0.6,\\; \\{y\\} = 0.7:\\; \\lfloor 1.2 \\rfloor + \\lfloor 1.4 \\rfloor = 2 > 1 = 0 + 0 + \\lfloor 1.3 \\rfloor \\;(\\text{strict})',
+      ],
+      result: 'Both halves $\\ge 1/2$ always yield strict inequality $2 > 1$, whereas $\\max(\\{x\\}, \\{y\\}) < 1/2$ or one half $\\ge 1/2$ with $\\{x\\} + \\{y\\} \\ge 1$ achieves equality.',
+    },
+    quickCheck: {
+      question: 'For which fractional-part pair $(\\{x\\}, \\{y\\})$ does $\\lfloor 2x \\rfloor + \\lfloor 2y \\rfloor = \\lfloor x \\rfloor + \\lfloor y \\rfloor + \\lfloor x + y \\rfloor$ FAIL to hold with equality?',
+      options: [
+        '$(\\{x\\}, \\{y\\}) = (0.3, 0.4)$',
+        '$(\\{x\\}, \\{y\\}) = (0.8, 0.3)$',
+        '$(\\{x\\}, \\{y\\}) = (0.6, 0.6)$',
+      ],
+      answerIndex: 2,
+      explanation: 'At $(0.6, 0.6)$, $\\lfloor 2x \\rfloor + \\lfloor 2y \\rfloor = 1 + 1 = 2$ whereas $\\lfloor x + y \\rfloor = \\lfloor 1.2 \\rfloor = 1$, leaving a strict gap of $1$.',
+    },
+  },
+  '7/we-7.13': {
+    toyExample: {
+      title: 'Pinning the Exact Jump Index by Dividing 546 by 73',
+      setup: 'There are $91 - 19 + 1 = 73$ shifted terms, each equal to $m$ or $m + 1$:',
+      math: [
+        '546 = 7 \\cdot 73 + 35 \\implies 38 \\text{ terms equal } 7,\\; 35 \\text{ terms equal } 8',
+        '\\text{Jump between } k = 56 \\text{ and } k = 57:\\; r + \\frac{56}{100} < 8 \\le r + \\frac{57}{100} \\implies 7.43 \\le r < 7.44',
+      ],
+      result: 'The jump inequality brackets $100r$ strictly inside $[743, 744)$, locking $\\lfloor 100r \\rfloor = 743$.',
+    },
+    quickCheck: {
+      question: 'Suppose $\\sum_{k=0}^{9} \\left\\lfloor r + \\frac{k}{10} \\right\\rfloor = 34$. What is $\\lfloor 10r \\rfloor$?',
+      options: ['$34$', '$30$', '$36$'],
+      answerIndex: 0,
+      explanation: 'By Hermite’s Identity (Thm 7.5), the complete sum $\\sum_{k=0}^{9} \\lfloor r + k/10 \\rfloor$ equals $\\lfloor 10r \\rfloor$ identically, giving $34$ directly with no truncation.',
+    },
+  },
+  '7/we-7.14': {
+    toyExample: {
+      title: 'Dyadic Telescoping at x = 5 vs. Negative Tail at x = −1',
+      setup: 'Sum $\\left\\lfloor \\frac{x + 2^k}{2^{k+1}} \\right\\rfloor$ explicitly for $x = 5$ and contrast with $x = -1$:',
+      math: [
+        'x = 5:\\; \\left\\lfloor \\frac{6}{2} \\right\\rfloor + \\left\\lfloor \\frac{7}{4} \\right\\rfloor + \\left\\lfloor \\frac{9}{8} \\right\\rfloor + 0 + \\cdots = 3 + 1 + 1 = 5 = \\lfloor 5 \\rfloor',
+        'x = -1:\\; \\left\\lfloor \\frac{0}{2} \\right\\rfloor + \\left\\lfloor \\frac{1}{4} \\right\\rfloor + \\left\\lfloor \\frac{3}{8} \\right\\rfloor + \\cdots = 0 \\neq -1 = \\lfloor -1 \\rfloor',
+      ],
+      result: 'For $x < 0$, the telescoping tail $\\lfloor x / 2^{K+1} \\rfloor$ stabilizes at $-1$ rather than $0$, shifting the infinite sum to $\\lfloor x \\rfloor + 1$.',
+    },
+    quickCheck: {
+      question: 'For a strictly negative real number $x = -3.2$, what is the exact value of $\\sum_{k=0}^{\\infty} \\left\\lfloor \\frac{x + 2^k}{2^{k+1}} \\right\\rfloor$?',
+      options: ['$\\lfloor -3.2 \\rfloor = -4$', '$\\lfloor -3.2 \\rfloor + 1 = -3$', '$0$'],
+      answerIndex: 1,
+      explanation: 'The partial sum telescopes to $\\lfloor x \\rfloor - \\lfloor x / 2^{K+1} \\rfloor$. Because $x < 0$, once $2^{K+1} > |x|$ we have $-1 < x / 2^{K+1} < 0$, so the tail equals $-1$ and the sum equals $\\lfloor x \\rfloor - (-1) = -3$.',
+    },
+  },
+  '7/we-7.15': {
+    toyExample: {
+      title: 'Reconciling Nonnegative vs. Positive Lattice Triples on 4x + 6y + z = 24',
+      setup: 'For $(a, b) = (4, 6)$ ($\\gcd(4, 6) = 2$), compare Gauss’s nonnegative count against the $7$ positive triples from WE 1.26:',
+      math: [
+        '\\frac{(4 + 1)(6 + 1) + 2 + 1}{2} = \\frac{38}{2} = 19 \\text{ nonnegative triples}',
+        '7 \\text{ interior} + 5 \\;(x=0) + 6 \\;(y=0,\\; x\\ge 1) + 1 \\;\\text{diagonal }(3, 2, 0) = 19',
+      ],
+      result: 'Including the boundary rays $x = 0$, $y = 0$, and $z = 0$ adds $12$ boundary solutions cleanly to the $7$ strictly positive triples.',
+    },
+    quickCheck: {
+      question: 'How many NONNEGATIVE integer triples $(x, y, z)$ satisfy $3x + 5y + z = 15$?',
+      options: ['$13$', '$12$', '$4$'],
+      answerIndex: 0,
+      explanation: 'With $a = 3, b = 5$ and $\\gcd(3, 5) = 1$, the formula gives $\\frac{(3 + 1)(5 + 1) + 1 + 1}{2} = \\frac{26}{2} = 13$.',
+    },
+  },
+  '7/we-7.16': {
+    toyExample: {
+      title: 'Discrete Divisor Indicator at N = 6',
+      setup: 'Evaluate $\\lfloor 6/k \\rfloor - \\lfloor 5/k \\rfloor$ for every $k = 1, 2, 3, 4, 5, 6$:',
+      math: [
+        '(6 - 5) + (3 - 2) + (2 - 1) + (1 - 1) + (1 - 1) + (1 - 0) = 1 + 1 + 1 + 0 + 0 + 1 = 4 = \\tau(6)',
+      ],
+      result: 'Each term equals $1$ when $k \\mid N$ and $0$ otherwise, turning the sum directly into $\\tau(N)$.',
+    },
+    quickCheck: {
+      question: 'In part (2), why does $\\sum_{m = N + 1}^{2N} \\left\\lfloor \\frac{2N}{m} \\right\\rfloor$ collapse immediately to $N$?',
+      options: [
+        'For every $m \\in \\{N + 1, \\dots, 2N\\}$, we have $1 \\le \\frac{2N}{m} < 2$, so every single floor equals $1$ across all $N$ indices',
+        'Because $2N$ is always even',
+        'Because half the terms equal $2$ and half equal $0$',
+      ],
+      answerIndex: 0,
+      explanation: 'Once $m$ crosses $N$, the ratio $2N/m$ sits strictly below $2$ and at least $1$, making every one of the $N$ tail floors identically equal to $1$.',
+    },
+  },
+  '7/we-7.17': {
+    toyExample: {
+      title: 'Watching aₙ = n + ⌊√n + 1/2⌋ Jump Cleanly Over Perfect Squares',
+      setup: 'Test the formula right across the jump from $n = 6$ to $n = 7$ (straddling the square $9 = 3^2$):',
+      math: [
+        'n = 6:\\; a_6 = 6 + \\lfloor \\sqrt{6} + 0.5 \\rfloor = 6 + \\lfloor 2.949 \\rfloor = 8 \\quad (\\text{skips } 1, 4)',
+        'n = 7:\\; a_7 = 7 + \\lfloor \\sqrt{7} + 0.5 \\rfloor = 7 + \\lfloor 3.145 \\rfloor = 10 \\quad (\\text{skips } 1, 4, 9)',
+      ],
+      result: 'Because $\\sqrt{6} < 2.5 < \\sqrt{7}$, the half-integer shift increments $m$ from $2$ to $3$ at the exact step needed to leap over $9$.',
+    },
+    quickCheck: {
+      question: 'What is the $100$-th positive non-square integer according to $a_n = n + \\left\\lfloor \\sqrt{n} + \\frac{1}{2} \\right\\rfloor$?',
+      options: ['$109$', '$110$', '$111$'],
+      answerIndex: 1,
+      explanation: 'At $n = 100$, $\\sqrt{100} = 10$, so $\\lfloor 10 + 0.5 \\rfloor = 10$ and $a_{100} = 100 + 10 = 110$ (skipping the $10$ squares $1^2, \\dots, 10^2$ below $110$).',
+    },
+  },
+  '7/we-7.18': {
+    toyExample: {
+      title: 'Checking Wythoff Complement Pairs for n = 1, 2, 3, 4',
+      setup: 'Compute $a_n = \\lfloor n\\phi \\rfloor$, $b_n = \\lfloor n\\phi^2 \\rfloor = a_n + n$, and $a_{a_n + 1}$ with $\\phi \\approx 1.61803$:',
+      math: [
+        'n = 1:\\; a_1 = 1,\\; b_1 = 2,\\; a_{a_1 + 1} = a_2 = 3 = b_1 + 1',
+        'n = 2:\\; a_2 = 3,\\; b_2 = 5,\\; a_{a_2 + 1} = a_4 = \\lfloor 4\\phi \\rfloor = 6 = b_2 + 1',
+      ],
+      result: 'The lists $\\{1, 3, 4, 6, 8, \\dots\\}$ and $\\{2, 5, 7, 10, \\dots\\}$ partition $\\mathbb{Z}_{>0}$ cleanly with $b_n - a_n = n$.',
+    },
+    quickCheck: {
+      question: 'Which property of the golden ratio $\\phi = \\frac{1 + \\sqrt{5}}{2}$ triggers both Beatty’s partition condition and the shift identity $b_n = a_n + n$?',
+      options: [
+        '$\\phi^2 = \\phi + 1$, which gives $\\frac{1}{\\phi} + \\frac{1}{\\phi^2} = 1$ and $\\lfloor n\\phi^2 \\rfloor = \\lfloor n\\phi + n \\rfloor = \\lfloor n\\phi \\rfloor + n$',
+        '$\\phi^2 = 2\\phi$',
+        '$\\phi$ is rational',
+      ],
+      answerIndex: 0,
+      explanation: 'Dividing $\\phi^2 = \\phi + 1$ by $\\phi^2$ yields $1/\\phi + 1/\\phi^2 = 1$ for Beatty’s Theorem, while multiplying by $n$ pulls the integer $+n$ straight out of the floor.',
+    },
+  },
+  '7/we-7.19': {
+    toyExample: {
+      title: 'Verifying 2ⁿ | (⌊(3 + √5)ⁿ⌋ + 1) for n = 1, 2, 3',
+      setup: 'Track $S_n = (3 + \\sqrt{5})^n + (3 - \\sqrt{5})^n$ using $S_{n+2} = 6S_{n+1} - 4S_n$:',
+      math: [
+        'S_1 = 6 = \\lfloor 5.236 \\rfloor + 1 \\;(2^1 \\mid 6), \\qquad S_2 = 28 = \\lfloor 27.416 \\rfloor + 1 \\;(2^2 \\mid 28)',
+        'S_3 = 6(28) - 4(6) = 144 = 2^4 \\cdot 9 \\;(2^3 \\mid 144)',
+      ],
+      result: 'Since $0 < (3 - \\sqrt{5})^n < 1$, rounding $(3 + \\sqrt{5})^n$ up hits the exact integer $S_n$, and the recurrence $6S_{n+1} - 4S_n$ adds at least one factor of $2$ at every step.',
+    },
+    quickCheck: {
+      question: 'In $S_{n+2} = 6S_{n+1} - 4S_n$, why does the coefficient $4 = 2^2$ on $S_n$ matter for proving $2^n \\mid S_n$ by strong induction?',
+      options: [
+        'Because $S_n$ is only assumed divisible by $2^n$, so multiplying by $4 = 2^2$ lifts $4S_n$ to divisibility by $2^{n+2}$',
+        'Because $4$ is a perfect square',
+        'Because $6S_{n+1}$ is divisible by $3$',
+      ],
+      answerIndex: 0,
+      explanation: 'In the inductive step to $n + 2$, $6S_{n+1}$ gains one factor of $2$ ($2 \\cdot 2^{n+1} = 2^{n+2}$) while $4S_n$ needs two factors of $2$ ($2^2 \\cdot 2^n = 2^{n+2}$).',
+    },
+  },
+  '7/we-7.20': {
+    toyExample: {
+      title: 'Decoupling a Smaller Cyclic Floor-Fractional System',
+      setup: 'Solve $x + \\lfloor y \\rfloor + \\{z\\} = 5.2$, $\\{x\\} + y + \\lfloor z \\rfloor = 4.6$, $\\lfloor x \\rfloor + \\{y\\} + z = 5.0$:',
+      math: [
+        '2(x + y + z) = 14.8 \\implies x + y + z = 7.4',
+        '\\text{Subtract eq. 1: } \\{y\\} + \\lfloor z \\rfloor = 2.2 \\implies \\lfloor z \\rfloor = 2,\\; \\{y\\} = 0.2',
+        '\\text{Similarly } \\lfloor x \\rfloor = 2,\\; \\{z\\} = 0.8,\\; \\lfloor y \\rfloor = 2,\\; \\{x\\} = 0.4 \\implies (x, y, z) = (2.4, 2.2, 2.8)',
+      ],
+      result: 'Subtracting each equation from $x + y + z$ isolates one integer floor plus one fractional part in $[0, 1)$, reading off both pieces uniquely.',
+    },
+    quickCheck: {
+      question: 'When subtracting the first equation $x + \\lfloor y \\rfloor + \\{z\\} = c_1$ from $x + y + z = S$, what identity lets you read off $\\lfloor z \\rfloor$ and $\\{y\\}$ immediately from $\\{y\\} + \\lfloor z \\rfloor = S - c_1$?',
+      options: [
+        '$\\lfloor z \\rfloor \\in \\mathbb{Z}$ and $0 \\le \\{y\\} < 1$, so $\\lfloor z \\rfloor = \\lfloor S - c_1 \\rfloor$ and $\\{y\\} = \\{S - c_1\\}$ uniquely',
+        '$\\lfloor z \\rfloor = \\{y\\}$',
+        '$S - c_1$ must always be an integer',
+      ],
+      answerIndex: 0,
+      explanation: 'Every real number splits uniquely into an integer part plus a fractional part in $[0, 1)$, so $\\lfloor z \\rfloor + \\{y\\} = r$ locks both variables at once.',
+    },
+  },
 };

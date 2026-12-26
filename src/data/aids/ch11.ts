@@ -449,4 +449,168 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Automatic lowest terms follows from $b(a + c) - a(b + d) = bc - ad = 1$. For non-neighbors such as $1/3$ and $3/5$, $bc - ad = 9 - 5 = 4 > 1$, allowing $\\gcd(a + c, b + d) = \\gcd(4, 8) = 4 > 1$.',
     },
   },
+  '11/we-11.16': {
+    toyExample: {
+      title: 'Residue Filtering Mod 3 on (3x − 7)(3y − 5) = 92',
+      setup: 'Compare an accepted divisor $u = 2$ against a rejected divisor $u = 1$ of $92$:',
+      math: [
+        'u = 2 \\equiv 2 \\pmod{3},\\; v = 46 \\equiv 1 \\pmod{3} \\implies 3x - 7 = 2,\\; 3y - 5 = 46 \\implies (x, y) = (3, 17)\\; (\\checkmark)',
+        'u = 1 \\not\\equiv -7 \\equiv 2 \\pmod{3} \\implies 3x = 8 \\notin 3\\mathbb{Z} \\;(\\text{rejected!})',
+      ],
+      result: 'Scaling by $a = 3$ keeps the factorization in $\\mathbb{Z}$, and filtering divisors by $u \\equiv 2 \\pmod{3}$ leaves exactly $6$ integer pairs $(x, y)$.',
+    },
+    quickCheck: {
+      question: 'After multiplying $3xy - 5x - 7y = 19$ by $3$ to get $(3x - 7)(3y - 5) = 92$, why do you only need to check $u \\equiv 2 \\pmod{3}$ (without separately testing $v = 92/u \\equiv 1 \\pmod{3}$)?',
+      options: [
+        'Because $92 \\equiv 2 \\pmod{3}$, so whenever $u \\equiv 2 \\pmod{3}$, the complementary divisor $v = 92/u$ automatically satisfies $2v \\equiv 2 \\implies v \\equiv 1 \\pmod{3}$',
+        'Because $92$ is divisible by $3$',
+        'Because $y$ is always an integer for any $u$',
+      ],
+      answerIndex: 0,
+      explanation: 'Since $uv = 92 \\equiv 2 \\pmod{3}$ and $2 \\cdot 1 \\equiv 2 \\pmod{3}$, passing the congruence check on $u$ automatically forces the matching residue $v \\equiv 1 \\equiv -5 \\pmod{3}$.',
+    },
+  },
+  '11/we-11.17': {
+    toyExample: {
+      title: 'Checking Both the Infinite Boundary Family and Interior Solution (16, 11)',
+      setup: 'Verify a boundary solution ($y = 0$) and the largest interior solution $(16, 11)$:',
+      math: [
+        '(3, 0):\\; 3^2 + 0 = 3^2,\\; 0^2 + 9 = 3^2 \\quad (\\text{general boundary: } (3k^2, 0))',
+        '(16, 11):\\; 16^2 + 3(11) = 289 = 17^2,\\qquad 11^2 + 3(16) = 169 = 13^2',
+      ],
+      result: 'With $x \\ge y \\ge 1$, squeezing $x^2 < x^2 + 3y < (x + 2)^2$ forces $3y = 2x + 1$, collapsing the second equation to a finite bound on $y$.',
+    },
+    quickCheck: {
+      question: 'When solving $x^2 + 3y = a^2$ and $y^2 + 3x = b^2$ over nonnegative integers with $x \\ge y$, why must the case $y = 0$ be checked before claiming $x^2 < x^2 + 3y < (x + 2)^2$?',
+      options: [
+        'Because at $y = 0$ the strict lower bound $x^2 < x^2 + 3y$ fails ($x^2 + 0 = x^2$), hiding the entire infinite family $(3k^2, 0)$',
+        'Because $(x + 2)^2$ is negative at $y = 0$',
+        'Because $0$ is not a perfect square',
+      ],
+      answerIndex: 0,
+      explanation: 'Zero IS a perfect square ($0 = 0^2$), so $y = 0$ turns $x^2 + 3y$ into $x^2$ itself (breaking $x^2 < x^2 + 3y$) and yields infinitely many valid pairs $(3k^2, 0)$ and $(0, 3k^2)$.',
+    },
+  },
+  '11/we-11.18': {
+    toyExample: {
+      title: 'Checking the Mod-19 Ninth-Power Clash Directly',
+      setup: 'Adding both equations yields $(x^3 + y + 1)^2 + z^9 = 147^{157} + 157^{147} + 1$. Reduce modulo $19$:',
+      math: [
+        '147 \\equiv -5,\\; 157 \\equiv 5,\\; 5^9 \\equiv -1 \\pmod{19} \\implies \\text{RHS} \\equiv 2 + 11 + 1 = 14 \\pmod{19}',
+        'z^9 \\equiv 0, 1, \\text{ or } -1 \\pmod{19} \\implies u^2 \\equiv 13, 14, \\text{ or } 15 \\pmod{19} \\;(\\text{none a QR mod } 19)',
+      ],
+      result: 'Choosing prime $p = 2k + 1 = 19$ collapses $z^9$ to three values $\\{0, \\pm 1\\}$, leaving only three quadratic-residue tests.',
+    },
+    quickCheck: {
+      question: 'To rule out an integer equation of the form $u^2 + z^5 = C$ by modular arithmetic, which prime modulus $p$ collapses $z^5 \\bmod p$ into at most three values $\\{0, 1, -1\\}$?',
+      options: ['$p = 5$', '$p = 11$', '$p = 13$'],
+      answerIndex: 1,
+      explanation: 'At $p = 2(5) + 1 = 11$, Fermat’s Little Theorem gives $z^{10} \\equiv 1 \\pmod{11}$ for $11 \\nmid z$, so $z^5 \\equiv \\pm 1 \\pmod{11}$, leaving only $\\{0, 1, -1\\}$.',
+    },
+  },
+  '11/we-11.19': {
+    toyExample: {
+      title: 'Verifying Both Area = Perimeter Right Triangles (5, 12, 13) and (6, 8, 10)',
+      setup: 'Eliminating $z$ gives $(x - 4)(y - 4) = 8$, yielding two unordered pairs $(x, y) \\in \\{(5, 12), (6, 8)\\}$:',
+      math: [
+        '(5, 12, 13):\\; \\text{Area} = \\frac{5 \\cdot 12}{2} = 30 = 5 + 12 + 13 \\;(\\text{primitive})',
+        '(6, 8, 10):\\; \\text{Area} = \\frac{6 \\cdot 8}{2} = 24 = 6 + 8 + 10 \\;(\\text{non-primitive: } 2 \\times (3, 4, 5))',
+      ],
+      result: 'Notice that assuming primitivity at the start would miss $(6, 8, 10)$ completely.',
+    },
+    quickCheck: {
+      question: 'After reducing $\\frac{1}{2}xy = x + y + \\sqrt{x^2 + y^2}$ to $(x - 4)(y - 4) = 8$, why are negative divisor pairs like $(x - 4, y - 4) = (-1, -8)$ discarded?',
+      options: [
+        'Because $(-1, -8)$ gives $y = -4 < 0$ (and even $(-2, -4)$ gives $y = 0$), violating $x, y > 0$ for side lengths of a triangle',
+        'Because $8$ has no negative divisors',
+        'Because negative divisors violate $x^2 + y^2 = z^2$',
+      ],
+      answerIndex: 0,
+      explanation: 'Every negative divisor pair $(u, v)$ of $8$ has $\\min(u, v) \\le -4$, forcing $x \\le 0$ or $y \\le 0$, which cannot be a positive triangle leg.',
+    },
+  },
+  '11/we-11.20': {
+    toyExample: {
+      title: 'Why Small Pythagorean Triples Fail Simultaneous Squares x² ± y²',
+      setup: 'Test the first two primitive Pythagorean triples $(x, y, z)$ in $x^2 - y^2 = w^2$:',
+      math: [
+        '(4, 3, 5):\\; 4^2 + 3^2 = 5^2,\\; \\text{yet } 4^2 - 3^2 = 7 \\neq w^2',
+        '(12, 5, 13):\\; 12^2 + 5^2 = 13^2,\\; \\text{yet } 12^2 - 5^2 = 119 = 7 \\cdot 17 \\neq w^2',
+      ],
+      result: 'Infinite descent proves this obstruction is universal: any positive solution generates a strictly smaller positive solution with $p < x$, contradicting Well-Ordering.',
+    },
+    quickCheck: {
+      question: 'Geometrically, saying that $x^2 + y^2 = z^2$ and $x^2 - y^2 = w^2$ has no positive integer solution is equivalent to which classical statement?',
+      options: [
+        'No three distinct integer squares can form an arithmetic progression',
+        'There is no three-term arithmetic progression of positive squares $w^2 < x^2 < z^2$ whose common difference $y^2$ is ALSO a square (i.e., $1$ is not a congruent number)',
+        'No right triangle has integer area',
+      ],
+      answerIndex: 1,
+      explanation: 'Three squares can form an AP (for example $1^2, 5^2, 7^2$ with common difference $24$), yet the common difference $d = y^2$ can never itself be a perfect square.',
+    },
+  },
+  '11/we-11.21': {
+    toyExample: {
+      title: 'Tracing a Concrete Vieta Descent Path from (5, 2) to Diagonal (1, 1)',
+      setup: 'Check $(a, b) = (5, 2)$, where $(5^2 + 2^2 + 1)/(5 \\cdot 2) = 30/10 = 3$, and apply the Vieta flip $x\' = (y^2 + 1)/x$:',
+      math: [
+        '(5, 2) \\xrightarrow{x\' = (2^2+1)/5 = 1} (2, 1) \\xrightarrow{x\' = (1^2+1)/2 = 1} (1, 1)',
+        '\\text{At diagonal }(1, 1):\\; k = \\frac{1^2 + 1^2 + 1}{1 \\cdot 1} = 3',
+      ],
+      result: 'Because $x\' = (y^2 + 1)/x$ is strictly positive, the descent never hits an axis and must land on $x = y$, locking $k = (2x^2 + 1)/x^2 = 3$.',
+    },
+    quickCheck: {
+      question: 'Why does Vieta Jumping on $a^2 + b^2 + 1 = kab$ terminate at the diagonal $x = y$ instead of reaching an axis $y = 0$ as in IMO 1988 P6 ($a^2 + b^2 = k(ab + 1)$)?',
+      options: [
+        'Because the Vieta product formula gives $x\' = (y^2 + 1)/x > 0$, making $x\' = 0$ impossible and keeping every flipped pair strictly inside $\\mathbb{Z}_{>0}^2$',
+        'Because $k$ must be prime',
+        'Because $x\'$ is always larger than $x$',
+      ],
+      answerIndex: 0,
+      explanation: 'In IMO 1988 P6, $x\' = (y^2 - k)/x$ can drop to $0$ (landing on an axis), whereas here $x\' = (y^2 + 1)/x$ is strictly positive for all $x, y \\ge 1$, forcing descent to stop only when $x = y$.',
+    },
+  },
+  '11/we-11.22': {
+    toyExample: {
+      title: 'Generating the First Four Square Triangular Numbers from Pell (3, 1)',
+      setup: 'Iterate $X_{k+1} = 6X_k - X_{k-1}$ on $X^2 - 8Y^2 = 1$ and recover $n = (X - 1)/2$, $T_n = Y^2$:',
+      math: [
+        '(X_1, Y_1) = (3, 1) \\mapsto T_1 = 1 = 1^2; \\qquad (X_2, Y_2) = (17, 6) \\mapsto T_8 = 36 = 6^2',
+        '(X_3, Y_3) = (99, 35) \\mapsto T_{49} = 1225 = 35^2; \\qquad (X_4, Y_4) = (577, 204) \\mapsto T_{288} = 41616 = 204^2',
+      ],
+      result: 'Every solution to $X^2 - 8Y^2 = 1$ automatically has $X$ odd, so $n = (X - 1)/2$ is always a positive integer.',
+    },
+    quickCheck: {
+      question: 'After converting $n(n + 1) = 2m^2$ into $X^2 - 8Y^2 = 1$ with $X = 2n + 1$, why is $n = (X - 1)/2$ guaranteed to be an INTEGER for every positive solution $(X, Y)$ of $X^2 - 8Y^2 = 1$?',
+      options: [
+        'Because $X^2 = 8Y^2 + 1$ is always odd, forcing $X$ to be odd so $X - 1$ is always divisible by $2$',
+        'Because $8Y^2$ is divisible by $16$',
+        'Because $X$ is always prime',
+      ],
+      answerIndex: 0,
+      explanation: 'Checking the recovery map is essential after completing the square: here $X^2 \\equiv 1 \\pmod{8}$ makes $X$ odd automatically, guaranteeing $n = (X - 1)/2 \\in \\mathbb{Z}_{>0}$.',
+    },
+  },
+  '11/we-11.23': {
+    toyExample: {
+      title: 'Verifying the Minimal 11-Tuple Centered at n = 23',
+      setup: 'Check the first valid center $n \\ge 6$ solving $n^2 - 11k^2 = -10$:',
+      math: [
+        'n = 23,\\; k = 7:\\; 23^2 - 11(7^2) = 529 - 539 = -10 \\;(\\checkmark)',
+        '18^2 + 19^2 + \\cdots + 28^2 = 11(23^2 + 10) = 11(539) = 5929 = 77^2',
+      ],
+      result: 'Multiplying $(23 + 7\\sqrt{11})$ by powers of the fundamental unit $(10 + 3\\sqrt{11})$ generates infinitely many larger valid centers $n$.',
+    },
+    quickCheck: {
+      question: 'Why does the minimal positive $11$-tuple of consecutive squares reject $(n, k) = (1, 1)$ even though $1^2 - 11(1^2) = -10$ satisfies the generalized Pell equation?',
+      options: [
+        'Because $n = 1$ centers the $11$ terms at $\\{-4, -3, \\dots, 6\\}$, violating the requirement that all $11$ integers be POSITIVE ($n - 5 \\ge 1 \\iff n \\ge 6$)',
+        'Because $11(1^2 + 10) = 121$ is not a square',
+        'Because $n = 1$ is odd',
+      ],
+      answerIndex: 0,
+      explanation: 'Centering $11$ consecutive terms at $n$ spans $n - 5$ through $n + 5$; positivity requires $n - 5 \\ge 1$, ruling out $(1, 1)$ and forcing us to take the next seed $(23, 7)$.',
+    },
+  },
 };

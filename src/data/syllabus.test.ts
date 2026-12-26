@@ -604,7 +604,7 @@ test('Chapter 12 Exam Command Center: 11/11 formula cards, 42/42 signals, 101 IS
   }
 });
 
-test('Upgraded 12-chapter catalogIndex: 56 LIVE proofs, 22 Bridges, 550 items, zero stubs, dotted + legacy deep-link resolution', async () => {
+test('Upgraded 12-chapter catalogIndex: 63 LIVE proofs, 22 Bridges, 550 items, zero stubs, dotted + legacy deep-link resolution', async () => {
   assert.equal(CHAPTER_METAS.length, 12);
   assert.equal(ALL_PROOF_ITEMS.length, 550);
   const allBridges = ALL_PROOF_ITEMS.filter((it) => it.kind === 'Bridge');
@@ -613,8 +613,8 @@ test('Upgraded 12-chapter catalogIndex: 56 LIVE proofs, 22 Bridges, 550 items, z
     assert.ok(b.whyItWorks && b.whyItWorks.trim().length > 40, `Expected whyItWorks on ${b.id}`);
   }
   const liveModules = await Promise.all(LIVE_PROOF_ITEMS.map(loadRenderer));
-  assert.equal(new Set(liveModules.map((proof) => proof?.id)).size, 56);
-  assert.equal(LIVE_PROOF_ITEMS.length, 56);
+  assert.equal(new Set(liveModules.map((proof) => proof?.id)).size, 63);
+  assert.equal(LIVE_PROOF_ITEMS.length, 63);
   for (const mod of liveModules) {
     assert.ok(mod && mod.title.length <= 38, `Live ProofModule title exceeds 38 chars on ${mod?.id}: "${mod?.title}"`);
   }
@@ -650,7 +650,10 @@ test('Upgraded 12-chapter catalogIndex: 56 LIVE proofs, 22 Bridges, 550 items, z
     [3, 'l3.4', 'balanced-ternary-scale'],
     [3, 'l3.5', 'greedy-ap-base'],
     [4, 'lem-4.9', 'equal-sets-map'],
+    [4, 'thm-4.5', 'linear-congruence-wheel'],
     [5, 'lem-5.15', 'euler-lasso'],
+    [6, 'thm-6.5', 'euclid-euler-perfect'],
+    [6, 'thm-6.12', 'dirichlet-convolution'],
     [7, 'thm-7.9', 'dirichlet-hyperbola'],
     [7, 'thm-7.10', 'beatty-partition'],
     [8, 'thm-8.6', 'kummer-carries'],
@@ -658,11 +661,15 @@ test('Upgraded 12-chapter catalogIndex: 56 LIVE proofs, 22 Bridges, 550 items, z
     [9, 'thm-9.8', 'primitive-root-cycle'],
     [9, 'lem-9.17', 'thue-pigeonhole'],
     [10, 'thm-10.5', 'poly-div-orbit'],
+    [10, 'thm-10.10', 'lagrange-interpolation'],
     [10, 'thm-10.11', 'finite-diff'],
     [10, 'thm-10.15', 'eisenstein-newton'],
+    [10, 'thm-10.23', 'poly-bezout-resultant'],
+    [10, 'thm-10.25', 'kronecker-unit-disk'],
     [11, 'thm-11.4', 'square-squeezing'],
     [11, 'thm-11.9', 'fermat-descent'],
     [11, 'thm-11.15', 'pell-hyperbola'],
+    [11, 'thm-11.20', 'farey-mediant-tree'],
   ];
   for (const [ch, itemId, modId] of upgradedTargets) {
     const it = findExactProofItem(ch, itemId);
@@ -682,7 +689,7 @@ test('Upgraded 12-chapter catalogIndex: 56 LIVE proofs, 22 Bridges, 550 items, z
 });
 
 test('Upgraded 11-filter Atlas search indexes badge, title, source, statement, keyIdea, whyItWorks, and takeaway', () => {
-  assert.equal(filterProofItems(ALL_PROOF_ITEMS, '', 'LIVE', atlasSearch).length, 56);
+  assert.equal(filterProofItems(ALL_PROOF_ITEMS, '', 'LIVE', atlasSearch).length, 63);
   const bridgeFiltered = filterProofItems(ALL_PROOF_ITEMS, '', 'Bridge', atlasSearch);
   assert.equal(bridgeFiltered.length, 22);
   assert.ok(bridgeFiltered.every((it) => it.kind === 'Bridge'));

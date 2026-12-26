@@ -108,9 +108,9 @@ function uniqueSliderParams(mod: ProofModule): number[] {
   return Array.from(new Set([mod.slider.min, mod.slider.defaultValue, mod.slider.max]));
 }
 
-test('All 56 LIVE ProofModules have non-overlapping clickable circles and unhijacked centers across desktop and mobile viewports', async () => {
+test('All 63 LIVE ProofModules have non-overlapping clickable circles and unhijacked centers across desktop and mobile viewports', async () => {
   const modules = await Promise.all(LIVE_PROOF_ITEMS.map((item) => loadRenderer(item)));
-  assert.equal(modules.length, 56);
+  assert.equal(modules.length, 63);
 
   const viewports: Array<[number, number]> = [
     [1440, 900],

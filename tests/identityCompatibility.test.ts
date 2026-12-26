@@ -32,7 +32,7 @@ import {
   type StorageLike,
 } from '../src/lib/localStudyStore.ts';
 import { BLUEPRINT_LIMITS, toSafeItemKey } from '../src/lib/studyValidation.ts';
-import { addedCurriculumItems } from './fixtures/phase1-relations.ts';
+import { addedCurriculumItems, addedLiveUpgrades } from './fixtures/phase1-relations.ts';
 
 const FIXTURE_PATH = path.resolve(process.cwd(), 'tests', 'fixtures', 'phase1-baseline.json');
 
@@ -88,20 +88,20 @@ test('current identity and typed-relation audit reproduces exact curriculum inve
 
   assert.equal(report.ok, true, `Expected clean curriculum audit:\n${formatAuditReport(report)}`);
   assert.equal(report.counts.items, 550);
-  assert.equal(report.counts.liveItems, 56);
-  assert.equal(report.counts.distinctAliases, 55);
+  assert.equal(report.counts.liveItems, 63);
+  assert.equal(report.counts.distinctAliases, 62);
   assert.equal(report.counts.repeatedLocalIdCount, 28);
   assert.equal(report.counts.repeatedLocalIdItemCount, 232);
   assert.equal(report.counts.storageKeys, 550);
-  assert.equal(report.counts.learningAids, 229);
-  assert.equal(report.counts.ch12TargetOccurrences, 461);
+  assert.equal(report.counts.learningAids, 310);
+  assert.equal(report.counts.ch12TargetOccurrences, 468);
   assert.deepEqual(report.counts.ch12TargetsBySource, {
     'formula-primary': 11,
     'formula-ref': 118,
     'trigger-target': 42,
     'trigger-ref': 69,
     pyq: 127,
-    'sprint-week-live': 19,
+    'sprint-week-live': 26,
     'sprint-day': 75,
   });
   assert.equal(report.counts.pyqRows, 127);
@@ -162,12 +162,15 @@ test('immutable Stage 1A baseline fixture stays intact outside src/ and every pu
   const baseline = JSON.parse(rawText) as CompatibilityFixture;
   const currentIdentity = buildIdentityCompatibilitySnapshot(loadRepoAuditInput());
 
-  // Every Stage 1A baseline item keeps its exact identity, hash, storage key, and liveModuleId,
+  // Every Stage 1A baseline item keeps its exact identity, hash, storage key, and liveModuleId
+  // (modulo explicitly reviewed post-Stage-1A LIVE upgrades in addedLiveUpgrades),
   // while post-Stage-1A additions are accounted for strictly by addedCurriculumItems.
   const currentById = new Map(currentIdentity.items.map((item) => [item.contentId, item]));
   const baselineIds = new Set(baseline.items.map((item) => item.contentId));
   for (const baseItem of baseline.items) {
-    assert.deepEqual(currentById.get(baseItem.contentId), baseItem, `Stage 1A drift on ${baseItem.contentId}`);
+    const upgradedLiveId = addedLiveUpgrades[baseItem.contentId as keyof typeof addedLiveUpgrades];
+    const expectedItem = upgradedLiveId ? { ...baseItem, liveModuleId: upgradedLiveId } : baseItem;
+    assert.deepEqual(currentById.get(baseItem.contentId), expectedItem, `Stage 1A drift on ${baseItem.contentId}`);
   }
   const extraIds = currentIdentity.items
     .map((item) => item.contentId)
@@ -175,7 +178,19 @@ test('immutable Stage 1A baseline fixture stays intact outside src/ and every pu
     .sort();
   assert.deepEqual(extraIds, [...addedCurriculumItems].sort());
   assert.equal(currentIdentity.items.length, baseline.items.length + addedCurriculumItems.length);
-  assert.deepEqual(currentIdentity.aliases, baseline.aliases);
+
+  // Every Stage 1A baseline alias remains intact; extra aliases must match addedLiveUpgrades
+  const baselineAliasKeys = new Set(baseline.aliases.map((a) => `${a.contentId}|${a.alias}`));
+  const currentBaselineAliases = currentIdentity.aliases.filter((a) =>
+    baselineAliasKeys.has(`${a.contentId}|${a.alias}`)
+  );
+  assert.deepEqual(currentBaselineAliases, baseline.aliases);
+  const extraAliases = currentIdentity.aliases
+    .filter((a) => !baselineAliasKeys.has(`${a.contentId}|${a.alias}`))
+    .map((a) => [a.contentId, a.alias] as const)
+    .sort((x, y) => x[0].localeCompare(y[0]));
+  const expectedExtraAliases = Object.entries(addedLiveUpgrades).sort((x, y) => x[0].localeCompare(y[0]));
+  assert.deepEqual(extraAliases, expectedExtraAliases);
   assert.deepEqual(currentIdentity.repeatedLocalIds, baseline.repeatedLocalIds);
 
   // Historical Stage 1A baseline snapshot counts remain immutable in the frozen fixture
@@ -319,7 +334,11 @@ test('the initial loader restores every published proof, view, step and alternat
     const { item, renderer } = await preloadInitialProof(address);
     assert.equal(getProofNodeKey(item), entry.contentId, address);
     assert.equal(toSafeItemKey(item.chapter, item.id), entry.storageKey, address);
-    assert.equal(renderer?.id ?? null, 'alias' in entry ? entry.alias : entry.liveModuleId, address);
+    const expectedRendererId =
+      'alias' in entry
+        ? entry.alias
+        : (addedLiveUpgrades[entry.contentId as keyof typeof addedLiveUpgrades] ?? entry.liveModuleId);
+    assert.equal(renderer?.id ?? null, expectedRendererId, address);
 
     const views = renderer ? (['visual', 'split', 'algebraic'] as const) : (['algebraic'] as const);
     const writtenSolutions = [item.steps, ...(item.altSolutions ?? []).map((alt) => alt.steps)];

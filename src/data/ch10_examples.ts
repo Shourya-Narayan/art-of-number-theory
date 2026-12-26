@@ -127,6 +127,60 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         ],
       },
     ],
+    altSolutions: [
+      {
+        title: "Alt: Primitive-Root Isomorphism to a Linear Congruence (Ch. 4 + Ch. 9)",
+        summary: "Write $x \\equiv r^k \\pmod{p}$ using a primitive root $r$ (Thm 9.8) so $x^d \\equiv 1 \\pmod{p}$ becomes the linear congruence $dk \\equiv 0 \\pmod{p - 1}$, solved by Theorem 4.5.",
+        steps: [
+          {
+            label: "1. Parametrize every nonzero residue by a primitive root r",
+            math: [
+              "x \\equiv r^k \\pmod{p} \\quad (0 \\le k \\le p - 2), \\qquad \\operatorname{ord}_p(r) = p - 1"
+            ],
+            note: "Since $x = 0$ never solves $x^d \\equiv 1 \\pmod{p}$, every solution lies in $(\\mathbb{Z}/p\\mathbb{Z})^\\times$. By Theorem 9.8, a primitive root $r$ exists and puts $k \\in \\{0, 1, \\dots, p - 2\\}$ in bijection with $(\\mathbb{Z}/p\\mathbb{Z})^\\times$.",
+            tag: "we-10.25-alt-1",
+            chips: [
+              {
+                text: "$x \\equiv r^k \\pmod{p}$ bijection",
+                tone: "blue",
+                tag: "we-10.25-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Convert the power equation into a linear congruence modulo p − 1",
+            math: [
+              "x^d \\equiv 1 \\pmod{p} \\iff r^{dk} \\equiv 1 \\pmod{p} \\iff dk \\equiv 0 \\pmod{p - 1}"
+            ],
+            note: "By Theorem 9.2, $r^{dk} \\equiv 1 \\pmod{p}$ holds if and only if $\\operatorname{ord}_p(r) = p - 1$ divides $dk$. This replaces polynomial factorization over $\\mathbb{F}_p$ with a single linear congruence in $k$.",
+            isKeyManipulation: true,
+            tag: "we-10.25-alt-2",
+            chips: [
+              {
+                text: "$dk \\equiv 0 \\pmod{p - 1}$",
+                tone: "gold",
+                tag: "we-10.25-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Count exact solutions via Theorem 4.5",
+            math: [
+              "g := \\gcd(d, p - 1) \\mid 0 \\implies \\text{exact count} = g = \\gcd(d, p - 1)"
+            ],
+            note: "By Theorem 4.5, the linear congruence $dk \\equiv 0 \\pmod{p - 1}$ has exactly $g = \\gcd(d, p - 1)$ incongruent solutions $k \\pmod{p - 1}$, namely $k = j \\cdot (p - 1)/g$ for $0 \\le j < g$, yielding the exact root count.",
+            tag: "we-10.25-alt-3",
+            chips: [
+              {
+                text: "Exact count $= \\gcd(d, p - 1)$",
+                tone: "green",
+                tag: "we-10.25-alt-3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     takeaway:
       'Whenever a polynomial $F(X) = A(X)B(X)$ has $\\deg F$ distinct roots in $\\mathbb{F}_p$, Lagrange’s upper bounds $\\#\\text{roots}(A) \\le \\deg A$ and $\\#\\text{roots}(B) \\le \\deg B$ must both hold with equality.',
     pitfall:
@@ -242,6 +296,60 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         tag: 'we-10.27-sharp',
         chips: [{ text: 'Sharp at X(X−1)⋯(X−d+1)', tone: 'gold', tag: 'we-10.27-sharp' }],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt: Pólya’s Binomial Basis Expansion & Inductive Divisibility",
+        summary: "Expand $P(X) = \\sum_{k=0}^d c_k \\binom{X}{k}$ in $\\mathbb{Z}$-coefficients via Theorem 10.11, note $c_d = d!$ from monicity, and prove $g \\mid c_k$ inductively for $k = 0, \\dots, d$.",
+        steps: [
+          {
+            label: "1. Expand P(X) in the integer binomial basis and pin the top coefficient",
+            math: [
+              "P(X) = \\sum_{k=0}^{d} c_k \\binom{X}{k} \\quad (c_k \\in \\mathbb{Z}), \\qquad \\operatorname{lc}(P) = \\frac{c_d}{d!} = 1 \\implies c_d = d!"
+            ],
+            note: "Because $P$ is integer-valued on $\\mathbb{Z}$, Theorem 10.11 guarantees integer coefficients $c_0, \\dots, c_d \\in \\mathbb{Z}$. Matching the leading coefficient $1$ of $X^d$ against $c_d X^d / d!$ forces $c_d = d!$.",
+            tag: "we-10.27-alt-1",
+            chips: [
+              {
+                text: "$c_d = d!$",
+                tone: "blue",
+                tag: "we-10.27-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Induct on k = 0, 1, …, d to prove g | cₖ",
+            math: [
+              "P(0) = c_0 \\implies g \\mid c_0; \\qquad P(k) = \\sum_{j=0}^{k-1} c_j \\binom{k}{j} + c_k \\implies g \\mid c_k"
+            ],
+            note: "Because $g$ divides $P(k)$ for every integer $k$, the base evaluation $P(0) = c_0$ gives $g \\mid c_0$. Assuming $g \\mid c_0, \\dots, c_{k-1}$, the evaluation $P(k) = c_k + \\sum_{j < k} c_j \\binom{k}{j}$ immediately yields $g \\mid c_k$.",
+            isKeyManipulation: true,
+            tag: "we-10.27-alt-2",
+            chips: [
+              {
+                text: "Triangular induction $g \\mid c_k$",
+                tone: "gold",
+                tag: "we-10.27-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Read off g | d! and check sharpness immediately",
+            math: [
+              "k = d \\implies g \\mid c_d = d!; \\qquad P(X) = d!\\binom{X}{d} \\implies g = d!"
+            ],
+            note: "At $k = d$, the induction proves $g \\mid d!$. Moreover, the binomial expansion makes sharpness transparent: setting $c_0 = \\dots = c_{d-1} = 0$ and $c_d = d!$ leaves $P(X) = d!\\binom{X}{d}$, every value of which is a multiple of $d!$.",
+            tag: "we-10.27-alt-3",
+            chips: [
+              {
+                text: "$g \\mid d!$, sharp at $d!\\binom{X}{d}$",
+                tone: "green",
+                tag: "we-10.27-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'To bound the GCD of all integer values of a degree-$d$ polynomial, apply $\\Delta^d$: the identity $\\sum_{j=0}^d (-1)^{d-j}\\binom{d}{j} P(j) = d!\\,a_d$ eliminates every lower coefficient in a single step.',
@@ -381,6 +489,61 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         tag: 'we-10.29-local',
         chips: [{ text: 'One of 2, 3, 6 is always QR', tone: 'violet', tag: 'we-10.29-local' }],
       },
+    ],
+    altSolutions: [
+      {
+        title: "Alt: Field-Extension Degree Tower [ℚ(√2 + √3) : ℚ] = 4",
+        summary: "Prove $\\mathbb{Q}(\\sqrt{2} + \\sqrt{3}) = \\mathbb{Q}(\\sqrt{2}, \\sqrt{3})$ via $\\frac{1}{\\sqrt{2}+\\sqrt{3}} = \\sqrt{3} - \\sqrt{2}$ and compute the degree tower $[\\mathbb{Q}(\\sqrt{2}, \\sqrt{3}) : \\mathbb{Q}] = 2 \\cdot 2 = 4$, bypassing conjugate-pair checking.",
+        steps: [
+          {
+            label: "1. Show ℚ(α) contains both √2 and √3 individually",
+            math: [
+              "\\alpha = \\sqrt{2} + \\sqrt{3} \\implies \\frac{1}{\\alpha} = \\sqrt{3} - \\sqrt{2} \\in \\mathbb{Q}(\\alpha)",
+              "\\sqrt{3} = \\frac{\\alpha + \\alpha^{-1}}{2} \\in \\mathbb{Q}(\\alpha), \\qquad \\sqrt{2} = \\frac{\\alpha - \\alpha^{-1}}{2} \\in \\mathbb{Q}(\\alpha)"
+            ],
+            note: "Rationalizing $1/(\\sqrt{2} + \\sqrt{3}) = \\sqrt{3} - \\sqrt{2}$ shows that both $\\sqrt{2}$ and $\\sqrt{3}$ can be written as rational combinations of $\\alpha$ and $\\alpha^{-1}$ (which is itself a polynomial in $\\alpha$). Therefore $\\mathbb{Q}(\\alpha) = \\mathbb{Q}(\\sqrt{2}, \\sqrt{3})$.",
+            isKeyManipulation: true,
+            tag: "we-10.29-alt-1",
+            chips: [
+              {
+                text: "$\\mathbb{Q}(\\alpha) = \\mathbb{Q}(\\sqrt{2}, \\sqrt{3})$",
+                tone: "blue",
+                tag: "we-10.29-alt-1"
+              }
+            ]
+          },
+          {
+            label: "2. Prove √3 ∉ ℚ(√2) to lock tower degree 4",
+            math: [
+              "\\sqrt{3} = a + b\\sqrt{2} \\;(a, b \\in \\mathbb{Q}) \\implies 3 = (a^2 + 2b^2) + 2ab\\sqrt{2} \\implies ab = 0 \\;(\\text{contradiction})"
+            ],
+            note: "If $\\sqrt{3} = a + b\\sqrt{2}$ with $a, b \\in \\mathbb{Q}$, squaring forces $ab = 0$ (since $\\sqrt{2} \\notin \\mathbb{Q}$). Yet $b = 0$ implies $\\sqrt{3} \\in \\mathbb{Q}$ and $a = 0$ implies $\\sqrt{3/2} \\in \\mathbb{Q}$, both false. Hence $[\\mathbb{Q}(\\sqrt{2}, \\sqrt{3}) : \\mathbb{Q}(\\sqrt{2})] = 2$.",
+            tag: "we-10.29-alt-2",
+            chips: [
+              {
+                text: "$[\\mathbb{Q}(\\sqrt{2}, \\sqrt{3}) : \\mathbb{Q}] = 4$",
+                tone: "gold",
+                tag: "we-10.29-alt-2"
+              }
+            ]
+          },
+          {
+            label: "3. Degree 4 forces the monic quartic X⁴ − 10X² + 1 to be irreducible",
+            math: [
+              "\\deg m_\\alpha = [\\mathbb{Q}(\\alpha) : \\mathbb{Q}] = 4 \\implies m_\\alpha(X) = X^4 - 10X^2 + 1 \\text{ is irreducible over } \\mathbb{Q}"
+            ],
+            note: "Because $m_\\alpha(X)$ divides the monic quartic $X^4 - 10X^2 + 1$ and already has degree $4$, they must coincide, proving irreducibility over $\\mathbb{Q}$ without checking any factor degrees by hand.",
+            tag: "we-10.29-alt-3",
+            chips: [
+              {
+                text: "$\\deg m_\\alpha = 4 \\implies$ irreducible",
+                tone: "green",
+                tag: "we-10.29-alt-3"
+              }
+            ]
+          }
+        ]
+      }
     ],
     takeaway:
       'For a degree-$4$ polynomial whose complex roots are known explicitly, checking the three conjugate pairings of one root is cleaner and less error-prone than expanding indeterminate quadratic factors.',
