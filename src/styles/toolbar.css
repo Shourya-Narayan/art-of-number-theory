@@ -60,24 +60,20 @@
   flex-shrink: 0;
 }
 
-/* Slightly tighter internal button padding at 1241-1420px so all 4 top islands keep crisp air between them */
-@media (max-width: 1420px) and (min-width: 1241px) {
-  .center-island .tool-btn:not(.icon-only) {
-    padding: 0 7px;
-  }
-  .top-toolbar .island {
-    padding: 5px 11px;
-  }
+.nav-proof-title-btn {
+  max-width: 230px;
 }
 
-/* Hide center-island text labels below 1240px so all 4 top islands fit comfortably on one crisp row */
-@media (max-width: 1240px) {
-  .center-island .btn-text {
-    display: none;
-  }
-  .center-island .tool-btn:not(.icon-only) {
-    padding: 0 7px;
-  }
+.nav-proof-full-title {
+  display: inline;
+}
+
+.search-btn-label {
+  display: inline;
+}
+
+.search-btn-kbd {
+  display: inline-flex;
 }
 
 /* Top Floating 4-Island Chrome (Left Nav | Center Tools | Studio+Account | Display Controls) */
@@ -154,6 +150,102 @@
   cursor: pointer;
 }
 
+/* Responsive top-toolbar density tiers: single-row zero-overlap from 980px to ultrawide */
+@media (max-width: 1759px) {
+  .nav-proof-full-title {
+    display: none;
+  }
+  .nav-proof-title-btn {
+    max-width: 124px;
+  }
+}
+
+/* Below 1600px (1280px, 1366px, 1440px, 1536px laptops & tablets): compact icon-only drawing
+   tools so all 4 top islands keep crisp air between them in Visual and expanded Annotate modes */
+@media (max-width: 1599px) and (min-width: 720px) {
+  .center-island .btn-text {
+    display: none;
+  }
+  .center-island:not(.is-annotate-collapsed):not(.island-vertical) .tool-btn:not(.icon-only) {
+    width: 32px;
+    padding: 0;
+  }
+}
+
+/* Below 1380px (including 1280x800 laptops): icon-only quick search button so Nav, Tools, Studio,
+   and Controls keep generous horizontal separation even on wide badges and signed-in names */
+@media (max-width: 1379px) and (min-width: 720px) {
+  .search-btn-label,
+  .search-btn-kbd {
+    display: none;
+  }
+  .top-toolbar .left-island:not(.island-vertical) #commandPaletteBtn {
+    width: 32px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 1379px) and (min-width: 1140px) {
+  .top-toolbar .island:not(.island-vertical):not(.is-annotate-collapsed) {
+    padding: 5px 10px;
+  }
+}
+
+/* Below 1240px on desktop/tablet: icon-only Notes & Account buttons so single-row chrome stays collision-free */
+@media (max-width: 1239px) and (min-width: 720px) {
+  .studio-label,
+  .account-label {
+    display: none;
+  }
+  .top-toolbar .studio-island:not(.island-vertical) #notesToggleBtn,
+  .top-toolbar .studio-island:not(.island-vertical) .account-btn {
+    width: 32px;
+    padding: 0;
+  }
+}
+
+/* Narrow single-row desktop & landscape tablets (980-1139px): tighter rhythm to stay strictly on 1 row */
+@media (max-width: 1139px) and (min-width: 980px) {
+  .top-toolbar {
+    left: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+  .top-toolbar-slot {
+    gap: 6px;
+  }
+  .top-toolbar .island:not(.island-vertical):not(.is-annotate-collapsed) {
+    padding: 4px 8px;
+    gap: 2px;
+  }
+  .top-toolbar .tool-divider {
+    margin: 0 2px;
+  }
+  .top-toolbar .tool-btn {
+    height: 30px;
+    padding: 0 7px;
+  }
+  .top-toolbar .island:not(.island-vertical) .tool-btn.icon-only,
+  .top-toolbar .center-island:not(.is-annotate-collapsed):not(.island-vertical) .tool-btn:not(.icon-only),
+  .top-toolbar .left-island:not(.island-vertical) #commandPaletteBtn,
+  .top-toolbar .studio-island:not(.island-vertical) #notesToggleBtn,
+  .top-toolbar .studio-island:not(.island-vertical) .account-btn {
+    width: 30px;
+    padding: 0;
+  }
+  .top-toolbar .nav-proof-title-btn {
+    max-width: 82px;
+  }
+  .top-toolbar .ink-swatch-group {
+    gap: 4px;
+    padding: 0 2px;
+  }
+  .top-toolbar .ink-swatch {
+    width: 15px;
+    height: 15px;
+  }
+}
+
 /* Portrait tablets (720–979px): crisp 2-row toolbar so Studio & Controls NEVER clip off-screen */
 @media (max-width: 979px) and (min-width: 720px) {
   :root,
@@ -172,8 +264,13 @@
   }
 
   .top-toolbar .island {
-    padding: 4px 10px;
+    padding: 4px 8px;
+    gap: 2px;
     max-width: 100%;
+  }
+
+  .top-toolbar .nav-proof-title-btn {
+    max-width: 96px;
   }
 
   .top-toolbar .center-island.is-annotate-collapsed {
@@ -228,6 +325,10 @@
   .top-toolbar .island {
     padding: 4px 6px;
     gap: 2px;
+  }
+
+  .top-toolbar .nav-proof-title-btn {
+    max-width: 104px;
   }
 
   .top-toolbar-center {

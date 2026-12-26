@@ -215,12 +215,12 @@ export const TopToolbar = memo(function TopToolbar({
 
           <button
             type="button"
-            className="tool-btn nav-proof-title-btn max-w-[104px] sm:max-w-[136px] 2xl:max-w-[230px]"
+            className="tool-btn nav-proof-title-btn"
             onClick={onToggleDrawer}
             title={`${proof.badge} · ${proof.title} (click to open Atlas)`}
           >
             <span className="shrink-0 font-bold truncate">{proof.badge}</span>
-            <span className="hidden 2xl:inline truncate text-[var(--muted)] font-medium">
+            <span className="nav-proof-full-title truncate text-[var(--muted)] font-medium">
               · {proof.title}
             </span>
           </button>
@@ -384,8 +384,8 @@ export const TopToolbar = memo(function TopToolbar({
             aria-label="Open quick search"
           >
             <Search size={14} />
-            <span className="hidden xl:inline text-[var(--muted)]">Search</span>
-            <kbd className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded bg-[var(--chip-bg)] border border-[var(--chip-border)] text-[10px] font-bold text-[var(--muted)] leading-none">
+            <span className="search-btn-label text-[var(--muted)]">Search</span>
+            <kbd className="search-btn-kbd items-center px-1.5 py-0.5 rounded bg-[var(--chip-bg)] border border-[var(--chip-border)] text-[10px] font-bold text-[var(--muted)] leading-none">
               /
             </kbd>
           </button>
@@ -424,6 +424,7 @@ export const TopToolbar = memo(function TopToolbar({
                 className={`tool-btn ${tool === 'drag' ? 'active' : ''}`}
                 onClick={() => onSelectTool('drag')}
                 title="Drag handles & click nodes (1)"
+                aria-label="Drag"
               >
                 <Hand size={15} />
                 <span className="btn-text">Drag</span>
@@ -434,6 +435,7 @@ export const TopToolbar = memo(function TopToolbar({
                 className={`tool-btn ${tool === 'highlight' ? 'active' : ''}`}
                 onClick={() => onSelectTool('highlight')}
                 title="Highlighter chisel (2)"
+                aria-label="Highlight"
               >
                 <Highlighter size={15} />
                 <span className="btn-text">Highlight</span>
@@ -444,6 +446,7 @@ export const TopToolbar = memo(function TopToolbar({
                 className={`tool-btn ${tool === 'pen' ? 'active' : ''}`}
                 onClick={() => onSelectTool('pen')}
                 title="Marker pen (3)"
+                aria-label="Pen"
               >
                 <PenTool size={15} />
                 <span className="btn-text">Pen</span>
