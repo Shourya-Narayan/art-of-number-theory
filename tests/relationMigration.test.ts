@@ -28,13 +28,14 @@ test('every published pair and changed recommendation is accounted for by the fi
   const report = compareMigrationAgainstBaseline();
   assert.ok(report.ok, formatMigrationComparisonReport(report));
   assert.equal(report.baselineCommit, 'a93b6fe');
-  assert.equal(report.migratedItemCount, 550);
-  assert.equal(report.addedItemCount, 19);
+  assert.equal(report.migratedItemCount, 552);
+  assert.equal(report.addedItemCount, 22);
+  assert.equal(report.retiredItemCount, 1);
   assert.equal(report.totalBaselinePairCount, 995);
-  assert.equal(report.totalCandidatePairCount, 783);
-  assert.equal(report.preservedOwnedPairCount, 749);
-  assert.equal(report.addedPrerequisiteCount, 34);
-  assert.equal(report.discoveryCount, 266);
+  assert.equal(report.totalCandidatePairCount, 785);
+  assert.equal(report.preservedOwnedPairCount, 747);
+  assert.equal(report.addedPrerequisiteCount, 38);
+  assert.equal(report.discoveryCount, 272);
   const changes = Object.values(report.reclassifications);
   assert.equal(changes.length, 246);
   const owners = Array<number>(12).fill(0);
@@ -58,10 +59,10 @@ test('every published pair and changed recommendation is accounted for by the fi
   const direct = report.directExamComparison;
   const indirect = report.twoHopExamComparison;
   assert.deepEqual([direct.baselineCount, direct.candidateCount, direct.removed.length], [188, 149, 39]);
-  assert.deepEqual([indirect.baselineCount, indirect.candidateCount, indirect.removed.length], [309, 168, 141]);
+  assert.deepEqual([indirect.baselineCount, indirect.candidateCount, indirect.removed.length], [309, 164, 145]);
   assert.equal(report.multipleRoutes, 7);
   for (const link of [...direct.removed, ...indirect.removed]) {
-    assert.ok(link.reviewedPairs.length);
+    assert.ok(link.reviewedPairs.length || link.retired);
     for (const edge of link.reviewedPairs) assert.ok(report.reclassifications[edge], edge);
   }
   for (const link of direct.removed) assert.ok(['WE', 'L1', 'L2'].includes(lookup(link.from as ContentId).kind));

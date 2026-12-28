@@ -22,6 +22,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Evaluate Statement (a): Counterexample p = 2',
+        whyMove:
+          'Whenever a claim quantifies over all primes without excluding $2$ and $3$, test those two exceptional primes immediately before trying a general proof.',
+        lines: [
+          {
+            math: 'p = 2 \\implies p^2 - p = 2^2 - 2 = 2',
+            reason: 'Substitute the smallest prime $p = 2$, which is allowed by statement (a).',
+          },
+          {
+            math: '3 \\nmid 2 \\implies \\text{statement (a) is false}',
+            reason: 'A single valid counterexample refutes the universal claim.',
+            highlight: true,
+          },
+        ],
         math: ['p = 2 \\implies p^2 - p = 2, \\qquad 3 \\nmid 2 \\implies \\text{(a) is false}'],
         note: 'Because (a) claims the divisibility for every prime $p$ without requiring $p > 3$, checking $p = 2$ gives $p^2 - p = 2$, which is not divisible by $3$, so (a) is false.',
         tag: 'parta',
@@ -29,6 +42,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Evaluate Statement (b): Reduced Residues Modulo 6',
+        whyMove:
+          'Any prime $p > 3$ is coprime to $6$, restricting $p$ to just two classes ($\\pm 1 \\pmod{6}$) where both $p - 1$ and $p + 1$ can be checked directly.',
+        lines: [
+          {
+            math: 'p > 3 \\text{ prime} \\implies \\gcd(p, 6) = 1 \\implies p \\equiv 1 \\text{ or } -1 \\pmod{6}',
+            reason: 'The reduced residue system modulo $6$ (Def 4.4(2)) contains only $1$ and $-1$.',
+          },
+          {
+            math: 'p \\equiv 1 \\pmod{6} \\implies (p - 1,\\; p + 1) \\equiv (0, 2) \\pmod{6}; \\qquad p \\equiv -1 \\pmod{6} \\implies (p - 1,\\; p + 1) \\equiv (-2, 0) \\pmod{6}',
+            reason: 'In each case one of $p - 1, p + 1$ vanishes mod $6$ and the other is $\\pm 2 \\not\\equiv 0 \\pmod{6}$, so (b) is true.',
+            highlight: true,
+          },
+        ],
         math: ['p > 3 \\implies \\gcd(p, 6) = 1 \\implies p \\equiv 1 \\text{ or } -1 \\pmod{6}'],
         note: 'If $p \\equiv 1 \\pmod{6}$, then $6 \\mid (p - 1)$ while $p + 1 \\equiv 2 \\not\\equiv 0 \\pmod{6}$; if $p \\equiv -1 \\pmod{6}$, then $6 \\mid (p + 1)$ while $p - 1 \\equiv -2 \\not\\equiv 0 \\pmod{6}$. Hence (b) is true.',
         tag: 'partb',
@@ -36,6 +62,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Evaluate Statement (c): CRT Split 24 = 3 · 8',
+        whyMove:
+          'Split the composite modulus $24$ into its coprime prime-power factors $3$ and $8$ so we only have to square small reduced residues modulo $3$ and modulo $8$.',
+        lines: [
+          {
+            math: 'p > 3 \\implies 3 \\nmid p \\implies p \\equiv \\pm 1 \\pmod{3} \\implies p^2 \\equiv 1 \\pmod{3} \\implies 3 \\mid (p^2 - 1)',
+            reason: 'Squaring either nonzero class modulo $3$ yields $1 \\pmod{3}$.',
+          },
+          {
+            math: 'p \\text{ odd} \\implies p \\equiv \\pm 1 \\text{ or } \\pm 3 \\pmod{8} \\implies p^2 \\equiv 1 \\pmod{8} \\implies 8 \\mid (p^2 - 1)',
+            reason: 'Every odd integer satisfies $(\\pm 1)^2 = 1$ and $(\\pm 3)^2 = 9 \\equiv 1 \\pmod{8}$.',
+          },
+          {
+            math: '\\gcd(3, 8) = 1 \\xrightarrow{\\text{Thm 4.7}} 24 \\mid (p^2 - 1) \\implies \\text{statement (c) is true}',
+            reason: 'Coprime prime powers $3$ and $8$ combine by CRT (or Thm 1.8(c)) to give $24 \\mid (p^2 - 1)$.',
+            highlight: true,
+          },
+        ],
         math: [
           '3 \\nmid p \\implies p \\equiv \\pm 1 \\pmod{3} \\implies 3 \\mid (p^2 - 1)',
           'p \\equiv \\pm 1 \\text{ or } \\pm 3 \\pmod{8} \\implies p^2 \\equiv 1 \\pmod{8} \\implies 8 \\mid (p^2 - 1)',
@@ -48,6 +91,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Evaluate Statement (d): Counterexample p = 17 ≡ 1 (mod 8)',
+        whyMove:
+          'Check all four odd classes modulo $8$: three consecutive even numbers $p + 1, p + 3, p + 5$ miss $0 \\pmod{8}$ precisely when $p \\equiv 1 \\pmod{8}$, so pick the smallest prime $p = 17$ in that class.',
+        lines: [
+          {
+            math: 'p \\equiv 1 \\pmod{8} \\implies (p + 1,\\; p + 3,\\; p + 5) \\equiv (2, 4, 6) \\pmod{8}',
+            reason: 'None of the three even classes $2, 4, 6$ is congruent to $0 \\pmod{8}$.',
+          },
+          {
+            math: 'p = 17 > 3 \\implies (p + 1,\\; p + 3,\\; p + 5) = (18, 20, 22) \\implies 8 \\nmid 18, 20, 22 \\implies \\text{(d) is false}',
+            reason: 'The prime $17$ refutes (d), leaving only (b) and (c) as true statements.',
+            highlight: true,
+          },
+        ],
         math: ['p = 17 > 3 \\implies (p + 1, p + 3, p + 5) = (18, 20, 22) \\equiv (2, 4, 6) \\pmod{8} \\implies \\text{(d) is false}'],
         note: 'When $p \\equiv 1 \\pmod{8}$, as at $p = 17$, the three consecutive even numbers $p + 1, p + 3, p + 5$ are congruent to $2, 4, 6 \\pmod{8}$, so none is divisible by $8$. Hence the fourth claim is false, leaving only (b) and (c).',
         tag: 'partd',
@@ -84,6 +140,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Find the First Idempotent a = e₁₉',
+        whyMove:
+          'Recognize $475 = 25 \\cdot 19$ with $\\gcd(25, 19) = 1$: the problem is asking for the two CRT orthogonal idempotents $a, b$ and one linear combination $c$, so solve for $a = 25k$ modulo $19$ first.',
+        lines: [
+          {
+            math: '25 \\cdot 19 = 475, \\quad \\gcd(25, 19) = 1; \\qquad a \\equiv 0 \\pmod{25} \\implies a = 25k',
+            reason: 'Parametrize the mod $25$ condition so only the mod $19$ congruence remains.',
+          },
+          {
+            math: '25k \\equiv 6k \\equiv 1 \\pmod{19}, \\qquad 6(-3) = -18 \\equiv 1 \\pmod{19} \\implies k \\equiv -3 \\equiv 16 \\pmod{19}',
+            reason: 'Reduce $25 \\equiv 6 \\pmod{19}$ and invert $6$ using $6(-3) = -18 \\equiv 1$ (Thm 4.5).',
+          },
+          {
+            math: 'a = 25 \\cdot 16 = 400 \\in [1, 475] \\qquad (400 = 21 \\cdot 19 + 1)',
+            reason: 'Selecting $k = 16$ places $a = 400$ uniquely inside $\\{1, \\dots, 475\\}$.',
+            highlight: true,
+          },
+        ],
         math: [
           '25 \\cdot 19 = 475, \\qquad a = 25k \\equiv 1 \\pmod{19} \\iff 6k \\equiv 1 \\pmod{19}',
           '6 \\cdot (-3) = -18 \\equiv 1 \\pmod{19} \\implies k \\equiv -3 \\equiv 16 \\pmod{19} \\implies a = 25 \\cdot 16 = 400',
@@ -94,6 +167,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Obtain b = e₂₅ from Idempotent Complementarity',
+        whyMove:
+          'Skip a second modular inversion: adding the defining congruences of $a$ and $b$ gives $a + b \\equiv 1$ modulo both $25$ and $19$, which determines $b$ by one subtraction.',
+        lines: [
+          {
+            math: 'a + b \\equiv 0 + 1 = 1 \\pmod{25} \\;\\land\\; a + b \\equiv 1 + 0 = 1 \\pmod{19}',
+            reason: 'Add the residue pairs of $a$ and $b$ coordinatewise.',
+          },
+          {
+            math: '\\gcd(25, 19) = 1 \\xrightarrow{\\text{Thm 4.7}} a + b \\equiv 1 \\pmod{475} \\implies b = 476 - 400 = 76',
+            reason: 'Uniqueness modulo $475$ fixes $b = 76 \\in [1, 475]$ (check $76 = 4 \\cdot 19 = 3 \\cdot 25 + 1$).',
+            highlight: true,
+          },
+        ],
         math: ['a + b \\equiv 1 \\pmod{25} \\text{ and } a + b \\equiv 1 \\pmod{19} \\implies a + b \\equiv 1 \\pmod{475} \\implies b = 476 - 400 = 76'],
         note: 'Because $a + b \\equiv 1$ modulo both $25$ and $19$, Theorem 4.7 forces $a + b \\equiv 1 \\pmod{475}$, avoiding a second inversion. Check: $76 = 4 \\cdot 19$ and $76 = 3 \\cdot 25 + 1$.',
         isKeyManipulation: true,
@@ -105,6 +191,17 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Reconstruct c from the Orthogonal Idempotents',
+        lines: [
+          {
+            math: 'c \\equiv 10b + 4a \\pmod{475} \\implies c \\equiv 10(1) + 4(0) = 10 \\pmod{25},\\; c \\equiv 10(0) + 4(1) = 4 \\pmod{19}',
+            reason: 'Weight $b = e_{25}$ by $10$ and $a = e_{19}$ by $4$ per the CRT basis formula (Thm 4.7).',
+          },
+          {
+            math: '10(76) + 4(400) = 760 + 1600 = 2360 = 4 \\cdot 475 + 460 \\equiv 460 \\pmod{475} \\implies (a, b, c) = (400, 76, 460)',
+            reason: 'Reduce modulo $475$ into $[1, 475]$; verify $460 = 18 \\cdot 25 + 10 = 24 \\cdot 19 + 4$.',
+            highlight: true,
+          },
+        ],
         math: ['c \\equiv 10b + 4a = 10(76) + 4(400) = 760 + 1600 = 2360 = 4 \\cdot 475 + 460 \\equiv 460 \\pmod{475}'],
         note: 'Reducing $10b + 4a$ modulo $25$ leaves $10$ and modulo $19$ leaves $4$, so $c = 460$. Direct verification confirms $460 = 18 \\cdot 25 + 10$ and $460 = 24 \\cdot 19 + 4$, giving $(a, b, c) = (400, 76, 460)$.',
         tag: 'findc',
@@ -118,6 +215,15 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Shift a to Its Least-Absolute Residue Modulo 475',
+            whyMove:
+              'Because $a = 400$ sits close to $475$, replacing it by the small negative representative $-75 \\pmod{475}$ keeps the subsequent linear combination inside $[1, 475]$.',
+            lines: [
+              {
+                math: 'a = 400 = 475 - 75 \\equiv -75 \\pmod{475}',
+                reason: 'Shift $400$ into the least-absolute residue system modulo $475$ (Def 4.4(1)).',
+                highlight: true,
+              },
+            ],
             math: ['a = 400 = 475 - 75 \\equiv -75 \\pmod{475}'],
             note: 'Replacing $400$ by $-75 \\pmod{475}$ keeps the residue class unchanged while reducing $4a = 1600$ to $4(-75) = -300$.',
             tag: 'negres',
@@ -125,6 +231,15 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Evaluate c Without Modular Reduction',
+            whyMove:
+              'Evaluate $10b + 4a$ with $a \\equiv -75$ so the positive and negative terms partially cancel and land straight inside $[1, 475]$.',
+            lines: [
+              {
+                math: 'c \\equiv 10(76) + 4(-75) = 760 - 300 = 460 \\pmod{475}',
+                reason: 'The difference $460$ already lies in $\\{1, \\dots, 475\\}$, avoiding long division by $475$.',
+                highlight: true,
+              },
+            ],
             math: ['c \\equiv 10(76) + 4(-75) = 760 - 300 = 460 \\pmod{475}'],
             note: 'Using $b = 76$ and $a \\equiv -75 \\pmod{475}$ evaluates $10b + 4a$ directly to $460$, which already lies in $\\{1, 2, \\dots, 475\\}$.',
             isKeyManipulation: true,
@@ -163,6 +278,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Construct 101 Prefix Sums Including S₀ = 0',
+        whyMove:
+          'Express any contiguous subarray sum as a difference $S_n - S_r$ of prefix sums, and adjoin $S_0 = 0$ so there are $101$ pigeons for the $100$ residue classes modulo $100$.',
+        lines: [
+          {
+            math: 'S_0 := 0, \\qquad S_k := \\sum_{i=1}^{k} a_i \\quad (1 \\le k \\le 100)',
+            reason: 'Define $101$ prefix sums covering every starting point $r = m - 1 \\in \\{0, \\dots, 99\\}$.',
+          },
+          {
+            math: '|\\{S_0, S_1, \\dots, S_{100}\\}| = 101 > 100 = |\\mathbb{Z}/100\\mathbb{Z}|',
+            reason: 'Having $101$ sums across $100$ residue classes sets up the Pigeonhole Principle (Lem 4.13(1)).',
+            highlight: true,
+          },
+        ],
         math: ['S_0 = 0, \\qquad S_k = \\sum_{i=1}^{k} a_i \\quad (1 \\le k \\le 100)'],
         note: 'Adjoining $S_0 = 0$ to the $100$ nonempty prefix sums gives $101$ integers to assign among the $100$ residue classes modulo $100$.',
         isKeyManipulation: true,
@@ -171,6 +299,17 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Pigeonhole Collision Yields a Contiguous Multiple of 100',
+        lines: [
+          {
+            math: '\\exists\\, 0 \\le r < n \\le 100:\\; S_n \\equiv S_r \\pmod{100}',
+            reason: 'By Pigeonhole (Lem 4.13(1)), two distinct prefix sums share the same remainder modulo $100$.',
+          },
+          {
+            math: 'm := r + 1 \\implies 1 \\le m \\le n \\le 100 \\;\\land\\; \\sum_{i=m}^{n} a_i = S_n - S_r \\equiv 0 \\pmod{100}',
+            reason: 'Because $r < n$, setting $m = r + 1$ produces a valid nonempty contiguous multiple of $100$.',
+            highlight: true,
+          },
+        ],
         math: ['\\exists\\, 0 \\le r < n \\le 100:\\; S_n \\equiv S_r \\pmod{100} \\implies \\sum_{i=r+1}^{n} a_i = S_n - S_r \\equiv 0 \\pmod{100}'],
         note: 'By the Pigeonhole Principle, two prefix sums $S_r$ and $S_n$ ($r < n$) share the same remainder modulo $100$. Setting $m = r + 1$ gives $1 \\le m \\le n \\le 100$ and $100 \\mid (S_n - S_r) = \\sum_{i=m}^{n} a_i$.',
         tag: 'collide',
@@ -178,6 +317,13 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Similar Problem: 0–1 Multiple of 3',
+        lines: [
+          {
+            math: '111 = 3 \\cdot 37 \\implies 3 \\mid 111',
+            reason: 'Exhibit $111$ directly (and note WE 4.22 generalizes this to any $n \\ge 1$ via repunit collisions).',
+            highlight: true,
+          },
+        ],
         math: ['111 = 3 \\cdot 37 \\implies 3 \\mid 111'],
         note: 'The integer $111$ uses only the digit $1$ and is divisible by $3$. More generally, applying the same Pigeonhole argument to the repunits $R_1, \\dots, R_{n+1}$ modulo $n$ (WE 4.22) yields a $0$–$1$ multiple of any $n \\ge 1$.',
         tag: 'sim',
@@ -213,6 +359,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): Split 10000 = 16 · 625 via CRT',
+        whyMove:
+          'Factor $a^2 - a = a(a - 1)$ and $10000 = 16 \\cdot 625$: because consecutive integers $a, a - 1$ are coprime, each prime power divides one factor completely rather than splitting between them.',
+        lines: [
+          {
+            math: 'a^2 - a = a(a - 1), \\quad \\gcd(a, a - 1) = 1, \\quad 10000 = 2^4 \\cdot 5^4 = 16 \\cdot 625',
+            reason: 'Factor both the polynomial and the modulus into coprime prime powers.',
+          },
+          {
+            math: '16 \\mid a(a - 1) \\iff a \\equiv 0 \\text{ or } 1 \\pmod{16}, \\qquad 625 \\mid a(a - 1) \\iff a \\equiv 0 \\text{ or } 1 \\pmod{625}',
+            reason: 'No prime can divide both $a$ and $a - 1$, so $16$ and $625$ each divide $a$ or $a - 1$ wholly.',
+          },
+          {
+            math: '\\text{CRT (Thm 4.7)}: \\quad 2 \\times 2 = 4 \\text{ solutions in } \\{0, \\dots, 9999\\} \\implies 4 - 2 = 2 \\text{ in } \\{2, \\dots, 9999\\}',
+            reason: 'Subtracting the two trivial endpoints $a = 0$ and $a = 1$ leaves $2$ nontrivial solutions.',
+            highlight: true,
+          },
+        ],
         math: ['16 \\mid a(a - 1) \\iff a \\equiv 0, 1 \\pmod{16}, \\qquad 625 \\mid a(a - 1) \\iff a \\equiv 0, 1 \\pmod{625}'],
         note: 'Because $\\gcd(a, a - 1) = 1$, no prime divides both factors. Combining $(a \\bmod 16, a \\bmod 625) \\in \\{0, 1\\}^2$ via Theorem 4.7 yields $2 \\times 2 = 4$ solutions in $\\{0, \\dots, 9999\\}$, leaving $2$ after excluding $a = 0, 1$.',
         tag: 'split10k',
@@ -220,6 +383,17 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (a): Compute Both Nontrivial Solutions',
+        lines: [
+          {
+            math: '625 = 39 \\cdot 16 + 1 \\equiv 1 \\pmod{16} \\;\\land\\; 625 \\equiv 0 \\pmod{625} \\implies a_1 = 625',
+            reason: 'Notice $625$ already solves $(1 \\bmod 16,\\; 0 \\bmod 625)$ with no extra search.',
+          },
+          {
+            math: 'a_1 + a_2 \\equiv 1 \\pmod{16} \\;\\land\\; a_1 + a_2 \\equiv 1 \\pmod{625} \\implies a_2 = 10001 - 625 = 9376',
+            reason: 'Idempotent complementarity modulo $10000$ (Thm 4.7) yields $a_2 = 9376$ ($9376 = 16 \\cdot 586$, $9375 = 625 \\cdot 15$).',
+            highlight: true,
+          },
+        ],
         math: [
           '625 = 39 \\cdot 16 + 1 \\equiv 1 \\pmod{16} \\implies a_1 = 625',
           'a_1 + a_2 \\equiv 1 \\pmod{10000} \\implies a_2 = 10001 - 625 = 9376',
@@ -230,6 +404,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b): General Count via Prime Factorization and Edge Case n = 1',
+        whyMove:
+          'Generalize the binary choice at each distinct prime divisor of $n$ via CRT, and isolate the boundary case $n = 1$ explicitly because $\\{2, \\dots, n^2 - 1\\}$ is empty there.',
+        lines: [
+          {
+            math: 'n = \\prod_{i=1}^{r} p_i^{e_i} \\; (r = \\omega(n)) \\implies n^2 = \\prod_{i=1}^{r} p_i^{2e_i}',
+            reason: 'Write the prime factorization of $n^2$ ($r = \\omega(n)$ distinct prime divisors).',
+          },
+          {
+            math: 'n^2 \\mid a(a - 1) \\iff \\forall i,\\; a \\equiv 0 \\text{ or } 1 \\pmod{p_i^{2e_i}} \\xrightarrow{\\text{Thm 4.7}} 2^{\\omega(n)} \\text{ solutions in } \\{0, \\dots, n^2 - 1\\}',
+            reason: 'By Lem 4.15(2) and CRT, independent binary choices across the $r$ prime powers give $2^{\\omega(n)}$ roots.',
+          },
+          {
+            math: '\\text{Count in } \\{2, \\dots, n^2 - 1\\} = \\begin{cases} 0 & \\text{if } n = 1, \\\\ 2^{\\omega(n)} - 2 & \\text{if } n \\ge 2. \\end{cases}',
+            reason: 'For $n = 1$ the range is empty ($0$ solutions); for $n \\ge 2$, $n^2 - 1 \\ge 3$ removes both $0$ and $1$.',
+            highlight: true,
+          },
+        ],
         math: [
           'n = \\prod_{i=1}^{r} p_i^{e_i} \\; (r = \\omega(n)) \\implies n^2 \\mid a(a - 1) \\iff \\forall i,\\; a \\equiv 0 \\text{ or } 1 \\pmod{p_i^{2e_i}}',
           '\\text{Count in } \\{2, \\dots, n^2 - 1\\} = \\begin{cases} 0 & \\text{if } n = 1, \\\\ 2^{\\omega(n)} - 2 & \\text{if } n \\ge 2. \\end{cases}',
@@ -274,6 +465,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Verify Distinctness and Translate to (ℤ/3ℤ)²',
+        whyMove:
+          'Turn the multiplicative cube condition into an additive vector condition modulo $3$, checking first by unique prime factorization that distinct tuples $(a_i, b_i)$ yield $9$ distinct numbers $x_i$.',
+        lines: [
+          {
+            math: 'x_i := 2^{a_i} 3^{b_i} \\; (1 \\le i \\le 9) \\xrightarrow{\\text{Thm 2.7}} x_1, \\dots, x_9 \\text{ are pairwise distinct}',
+            reason: 'Unique prime factorization guarantees distinct exponent tuples give distinct integers.',
+          },
+          {
+            math: 'x_i x_j x_k = 2^{a_i + a_j + a_k} 3^{b_i + b_j + b_k} \\text{ is a cube} \\iff 3 \\mid (a_i + a_j + a_k) \\;\\land\\; 3 \\mid (b_i + b_j + b_k)',
+            reason: 'By Thm 2.13(5), a positive integer is a cube iff every prime exponent is divisible by $3$.',
+          },
+          {
+            math: '\\mathbf{v}_r := (a_r \\bmod 3,\\; b_r \\bmod 3) \\in (\\mathbb{Z}/3\\mathbb{Z})^2 \\implies \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\equiv (0, 0) \\pmod{3}',
+            reason: 'The goal becomes finding three distinct indices whose vectors sum to $(0, 0)$ in $(\\mathbb{Z}/3\\mathbb{Z})^2$.',
+            highlight: true,
+          },
+        ],
         math: [
           'x_i = 2^{a_i} 3^{b_i}, \\qquad x_i x_j x_k = 2^{a_i + a_j + a_k} 3^{b_i + b_j + b_k}',
           'x_i x_j x_k \\text{ is a perfect cube} \\iff \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\equiv (0, 0) \\pmod{3}, \\quad \\mathbf{v}_r := (a_r \\bmod 3, b_r \\bmod 3)',
@@ -284,6 +492,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Apply Zero-Sum Triples in (ℤ/3ℤ)²',
+        whyMove:
+          'Split by maximum multiplicity: three copies of any single class immediately sum to $(0, 0) \\pmod{3}$, while capping multiplicity at $2$ forces at least $\\lceil 9/2 \\rceil = 5$ distinct vectors that we can center at $(0, 0)$.',
+        lines: [
+          {
+            math: '\\text{Case A: some } \\mathbf{v} \\text{ occurs } \\ge 3 \\text{ times} \\implies \\mathbf{v} + \\mathbf{v} + \\mathbf{v} = 3\\mathbf{v} \\equiv (0, 0) \\pmod{3}',
+            reason: 'Three identical residue vectors immediately yield a zero-sum triple.',
+          },
+          {
+            math: '\\text{Case B: every } \\mathbf{v} \\text{ occurs } \\le 2 \\text{ times} \\implies |S| \\ge \\lceil 9/2 \\rceil = 5 \\text{ distinct vectors}',
+            reason: 'Pigeonhole forces at least $5$ distinct vectors in $S = \\{\\mathbf{v}_1, \\dots, \\mathbf{v}_9\\}$.',
+          },
+          {
+            math: '\\mathbf{v}_r\' := \\mathbf{v}_r - \\mathbf{P} \\; (\\mathbf{P} \\in S) \\implies (0, 0) \\in S\', \\qquad (\\mathbb{Z}/3\\mathbb{Z})^2 \\setminus \\{(0,0)\\} = L_1 \\sqcup L_2 \\sqcup L_3 \\sqcup L_4',
+            reason: 'Translating by $-\\mathbf{P}$ preserves $3$-term zero sums ($3\\mathbf{P} \\equiv (0,0)$) and sets up the $4$ opposite pairs $L_1..L_4$.',
+            highlight: true,
+          },
+        ],
         math: ['\\text{Case A: some } \\mathbf{v} \\text{ occurs } \\ge 3 \\text{ times} \\implies 3\\mathbf{v} \\equiv (0,0) \\pmod{3}; \\qquad \\text{Case B: } \\ge \\lceil 9/2 \\rceil = 5 \\text{ distinct } \\mathbf{v}_r'],
         note: 'Following Lemma 4.13(3), if no vector repeats $3$ times, translate one of the at least $5$ distinct vectors to $(0, 0)$ and partition $(\\mathbb{Z}/3\\mathbb{Z})^2 \\setminus \\{(0,0)\\}$ into the four opposite pairs $L_1 = \\{\\pm(1,0)\\}$, $L_2 = \\{\\pm(0,1)\\}$, $L_3 = \\{\\pm(1,1)\\}$, and $L_4 = \\{\\pm(1,-1)\\}$.',
         isKeyManipulation: true,
@@ -295,6 +520,17 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Conclude Existence of a Perfect-Cube Triple',
+        lines: [
+          {
+            math: '|S\' \\cap L_t| = 2 \\text{ for some } t \\implies (0, 0) + \\mathbf{w} + (-\\mathbf{w}) \\equiv (0, 0) \\pmod{3}',
+            reason: 'If $|S\'| > 5$ or any pair $L_t$ holds both elements, pairing with $(0, 0)$ finishes immediately.',
+          },
+          {
+            math: '|S\'| = 5,\\; |S\' \\cap L_t| = 1 \\; (\\forall t) \\xrightarrow{\\text{Lem 4.13(3)}} \\exists\\, 1 \\le i < j < k \\le 9:\\; \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\equiv (0, 0) \\pmod{3}',
+            reason: 'Picking one vector from each of $L_1, L_2, L_3, L_4$ still forces a zero-sum triple, making $x_i x_j x_k$ a cube.',
+            highlight: true,
+          },
+        ],
         math: ['\\exists\\, 1 \\le i < j < k \\le 9:\\; \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\equiv (0,0) \\pmod{3} \\implies x_i x_j x_k \\text{ is a cube}'],
         note: 'Either some pair $L_t$ has both elements present (giving $(0, 0) + \\mathbf{w} + (-\\mathbf{w}) \\equiv (0, 0)$) or selecting one vector from each $L_t$ forces a zero-sum triple as in Lemma 4.13(3). Thus three distinct elements $x_i, x_j, x_k$ have a perfect-cube product.',
         tag: 'done',
@@ -333,6 +569,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Closed Form for the Frog’s Position After k Jumps',
+        whyMove:
+          'Convert the geometric circle into $\\mathbb{Z}/n\\mathbb{Z}$ by labeling leaves $0, 1, \\dots, n - 1$; carefully note that skipping $j$ leaves advances the index by $j + 1$, giving a shifted triangular number.',
+        lines: [
+          {
+            math: 'x_0 = 0, \\qquad x_k - x_{k-1} \\equiv k + 1 \\pmod{n} \\quad (k \\ge 1)',
+            reason: 'Skipping $k$ leaves lands on the $(k + 1)$-th leaf clockwise from the current leaf.',
+          },
+          {
+            math: 'x_k \\equiv \\sum_{j=1}^{k} (j + 1) = \\left(\\sum_{j=1}^{k+1} j\\right) - 1 = \\frac{(k + 1)(k + 2)}{2} - 1 \\pmod{n}',
+            reason: 'Evaluate the telescoping arithmetic sum into a closed formula valid for all $k \\ge 0$.',
+            highlight: true,
+          },
+        ],
         math: ['x_k \\equiv \\sum_{j=1}^{k} (j + 1) = \\left(\\sum_{j=1}^{k+1} j\\right) - 1 = \\frac{(k + 1)(k + 2)}{2} - 1 \\pmod{n}'],
         note: 'Label the $n$ leaves $0, 1, \\dots, n - 1$ clockwise starting from $x_0 = 0$. Skipping $j$ leaves advances by $j + 1$ steps, giving $x_k \\equiv \\frac{(k + 1)(k + 2)}{2} - 1 \\pmod{n}$ for every $k \\ge 0$.',
         tag: 'pos',
@@ -340,6 +589,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Symmetry Involution for Odd n ≥ 3',
+        whyMove:
+          'When $n$ is odd, $\\gcd(2, n) = 1$ lets us clear the denominator $2$ bijectively via $x \\mapsto 2(x + 1)$ (Lem 4.9), exposing the quadratic symmetry $f(-1 - m) \\equiv f(m) \\pmod{n}$.',
+        lines: [
+          {
+            math: 'n \\ge 3 \\text{ odd} \\implies \\gcd(2, n) = 1 \\implies \\bigl(x \\mapsto 2(x + 1) \\bmod n\\bigr) \\text{ is a bijection on } \\mathbb{Z}/n\\mathbb{Z}',
+            reason: 'By Lem 4.9(1)–(2), shifting by $1$ and multiplying by $2$ preserves the number of distinct residues hit.',
+          },
+          {
+            math: 'm := k + 1, \\qquad f(m) := 2(x_k + 1) \\equiv m(m + 1) \\pmod{n}',
+            reason: 'Coverage of all $n$ leaves is equivalent to $f : \\mathbb{Z}/n\\mathbb{Z} \\to \\mathbb{Z}/n\\mathbb{Z}$ being surjective.',
+          },
+          {
+            math: 'm\' := n - 1 - m \\equiv -1 - m \\pmod{n} \\implies f(m\') \\equiv (-1 - m)(-m) = m(m + 1) = f(m) \\pmod{n}',
+            reason: 'Reflecting $m$ across $-1/2 \\pmod{n}$ produces identical outputs under $f$.',
+            highlight: true,
+          },
+        ],
         math: [
           'm = k + 1, \\quad f(m) = m(m + 1), \\quad m\' = n - 1 - m \\equiv -1 - m \\pmod{n}',
           'f(m\') = m\'(m\' + 1) \\equiv (-1 - m)(-m) = m(m + 1) = f(m) \\pmod{n}',
@@ -354,6 +620,17 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Upper Bound on Distinct Visited Leaves',
+        lines: [
+          {
+            math: 'm \\equiv n - 1 - m \\pmod{n} \\iff 2m \\equiv n - 1 \\pmod{n} \\iff m \\equiv \\frac{n - 1}{2} \\pmod{n}',
+            reason: 'Because $\\gcd(2, n) = 1$, Thm 4.5 shows the reflection has a unique fixed point $(n - 1)/2$.',
+          },
+          {
+            math: '|\\operatorname{Im}(f \\bmod n)| \\le 1 + \\frac{n - 1}{2} = \\frac{n + 1}{2} < n \\quad (\\forall \\text{ odd } n \\ge 3)',
+            reason: 'The remaining $n - 1$ residues collapse into $(n - 1)/2$ pairs, so at least $(n - 1)/2$ leaves are missed.',
+            highlight: true,
+          },
+        ],
         math: ['|\\operatorname{Im}(f \\bmod n)| \\le 1 + \\frac{n - 1}{2} = \\frac{n + 1}{2} < n \\quad (n \\ge 3)'],
         note: 'The involution $m \\mapsto n - 1 - m$ fixes only $m = (n - 1)/2$ and groups the other $n - 1$ residues into $(n - 1)/2$ pairs taking the same value of $f(m)$. Hence at most $(n + 1)/2 < n$ leaves are ever visited (for $n = 5$, only $\\{0, 2, 4\\}$), so $n$ cannot be odd.',
         tag: 'cap',
@@ -390,6 +667,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Eliminate x Modulo 7',
+        whyMove:
+          'Because $7$ is prime, multiplying the second congruence by $2$ is reversible (Thm 4.3) and matches the $4x$ term in the first congruence so subtraction isolates $y$.',
+        lines: [
+          {
+            math: '4x + 3y \\equiv 2 \\pmod{7}, \\qquad 2x + 4y \\equiv 5 \\pmod{7}',
+            reason: 'Translate both remainder statements into linear congruences modulo $7$.',
+          },
+          {
+            math: '2(2x + 4y) \\equiv 2 \\cdot 5 \\implies 4x + 8y \\equiv 10 \\equiv 3 \\pmod{7}',
+            reason: 'Double the second congruence ($\\gcd(2, 7) = 1$) to match the coefficient $4$ of $x$.',
+          },
+          {
+            math: '(4x + 8y) - (4x + 3y) \\equiv 3 - 2 \\pmod{7} \\implies 5y \\equiv 1 \\pmod{7}',
+            reason: 'Subtract the first congruence from the doubled second congruence to eliminate $x$.',
+            highlight: true,
+          },
+        ],
         math: ['4x + 3y \\equiv 2,\\; 2x + 4y \\equiv 5 \\pmod{7} \\implies 4x + 8y \\equiv 10 \\equiv 3 \\pmod{7}', '(4x + 8y) - (4x + 3y) \\equiv 3 - 2 \\implies 5y \\equiv 1 \\pmod{7}'],
         note: 'Doubling the second congruence matches the $4x$ term in the first; subtracting the two congruences eliminates $x$ and leaves $5y \\equiv 1 \\pmod{7}$.',
         tag: 'elim',
@@ -397,6 +691,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Invert 5 (mod 7) and Back-Substitute for x',
+        whyMove:
+          'Invert $5$ modulo the prime $7$ via $3 \\cdot 5 \\equiv 1 \\pmod{7}$ (Thm 4.5), back-substitute for $x$, and verify both original congruences before computing the target expression.',
+        lines: [
+          {
+            math: '3 \\cdot 5 = 15 \\equiv 1 \\pmod{7} \\implies y \\equiv 3 \\pmod{7}',
+            reason: 'Multiply $5y \\equiv 1 \\pmod{7}$ by $5^{-1} \\equiv 3 \\pmod{7}$.',
+          },
+          {
+            math: '4x + 3(3) \\equiv 2 \\pmod{7} \\iff 4x \\equiv -7 \\equiv 0 \\pmod{7} \\iff x \\equiv 0 \\pmod{7}',
+            reason: 'Cancel $4$ using $\\gcd(4, 7) = 1$ (Thm 4.3), yielding $(x, y) \\equiv (0, 3) \\pmod{7}$.',
+            highlight: true,
+          },
+          {
+            math: '4(0) + 3(3) = 9 \\equiv 2 \\pmod{7}, \\qquad 2(0) + 4(3) = 12 \\equiv 5 \\pmod{7}',
+            reason: 'Direct check confirms both original congruences hold.',
+          },
+        ],
         math: ['3 \\cdot 5 = 15 \\equiv 1 \\pmod{7} \\implies y \\equiv 3 \\pmod{7}', '4x + 3(3) \\equiv 2 \\implies 4x \\equiv -7 \\equiv 0 \\implies x \\equiv 0 \\pmod{7}'],
         note: 'Multiplying $5y \\equiv 1 \\pmod{7}$ by $3$ yields $y \\equiv 3 \\pmod{7}$. Substituting into $4x + 3y \\equiv 2 \\pmod{7}$ gives $4x \\equiv 0 \\pmod{7}$, hence $x \\equiv 0 \\pmod{7}$ since $\\gcd(4, 7) = 1$; checking $2(0) + 4(3) = 12 \\equiv 5 \\pmod{7}$ confirms the pair.',
         isKeyManipulation: true,
@@ -405,6 +716,13 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Evaluate 11x + 5y (mod 7)',
+        lines: [
+          {
+            math: '11x + 5y \\equiv 11(0) + 5(3) = 15 = 2 \\cdot 7 + 1 \\equiv 1 \\pmod{7} \\implies \\text{Option (B)}',
+            reason: 'Substitute $(x, y) \\equiv (0, 3) \\pmod{7}$ by Thm 4.2(2) to obtain remainder $1$.',
+            highlight: true,
+          },
+        ],
         math: ['11x + 5y \\equiv 11(0) + 5(3) = 15 \\equiv 1 \\pmod{7} \\implies \\text{Option (B)}'],
         note: 'Substituting $(x, y) \\equiv (0, 3) \\pmod{7}$ into $11x + 5y$ yields $15 \\equiv 1 \\pmod{7}$, so the remainder is $1$, corresponding to Option (B).',
         tag: 'ans',
@@ -429,6 +747,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     mode: 'algebraic',
     source: 'ISI UGA 2022, Question 19',
     isPyq: true,
+    priority: 'essential',
     page: 163,
     statement:
       'The number of positive integers $n$ less than or equal to $22$ such that $7$ divides $n^5 + 4n^4 + 3n^3 + 2022$ is: (A) $7$ (B) $8$ (C) $9$ (D) $10$.',
@@ -439,6 +758,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Reduce the Constant Term Modulo 7',
+        whyMove:
+          'By polynomial congruence invariance (Thm 4.2(3)), $7 \\mid P(n)$ depends solely on $n \\bmod 7$; first shrink the large constant $2022$ to its smallest residue $-1 \\pmod{7}$.',
+        lines: [
+          {
+            math: 'P(n) := n^5 + 4n^4 + 3n^3 + 2022, \\qquad 2022 = 7 \\cdot 288 + 6 \\equiv -1 \\pmod{7}',
+            reason: 'Divide $2022$ by $7$ to replace $+2022$ by $-1$ modulo $7$.',
+          },
+          {
+            math: 'P(n) \\equiv n^5 + 4n^4 + 3n^3 - 1 \\pmod{7}',
+            reason: 'We only need to test the reduced polynomial across a single CRS modulo $7$ (Thm 4.2(3)).',
+            highlight: true,
+          },
+        ],
         math: [
           'P(n) := n^5 + 4n^4 + 3n^3 + 2022',
           '2022 = 7 \\cdot 288 + 6 \\equiv -1 \\pmod{7} \\implies P(n) \\equiv n^5 + 4n^4 + 3n^3 - 1 \\pmod{7}',
@@ -449,6 +781,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Evaluate P(n) on the Balanced CRS {0, ±1, ±2, ±3}',
+        whyMove:
+          'Use the least-absolute CRS $\\{0, \\pm 1, \\pm 2, \\pm 3\\}$ (Def 4.4(1)) rather than $\\{0, \\dots, 6\\}$ so fifth powers stay tiny ($2^3 \\equiv 1$ and $3^3 \\equiv -1 \\pmod{7}$).',
+        lines: [
+          {
+            math: 'P(0) \\equiv -1 \\equiv 6, \\qquad P(1) \\equiv 1 + 4 + 3 - 1 = 7 \\equiv 0, \\qquad P(-1) \\equiv -1 + 4 - 3 - 1 = -1 \\equiv 6 \\pmod{7}',
+            reason: 'Evaluate at $0$ and $\\pm 1$: only $n \\equiv 1 \\pmod{7}$ is a root among these three.',
+          },
+          {
+            math: '2^3 \\equiv 1 \\implies P(2) \\equiv 4 + 1 + 3 - 1 = 7 \\equiv 0, \\qquad P(-2) \\equiv 3 + 8 - 3 - 1 = 7 \\equiv 0 \\pmod{7}',
+            reason: 'Using $2^3 \\equiv 1$ and $(-2)^3 \\equiv -1 \\pmod{7}$, both $n \\equiv 2$ and $n \\equiv -2 \\equiv 5 \\pmod{7}$ are roots.',
+          },
+          {
+            math: '3^3 \\equiv -1 \\implies P(3) \\equiv 5 + 16 + 18 - 1 = 38 \\equiv 3, \\qquad P(-3) \\equiv 2 + 16 + 3 - 1 = 20 \\equiv 6 \\pmod{7}',
+            reason: 'Neither $3$ nor $-3$ vanishes mod $7$, leaving exact root classes $n \\equiv 1, 2, 5 \\pmod{7}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(0) \\equiv -1 \\equiv 6,\\quad P(1) \\equiv 7 \\equiv 0,\\quad P(2) \\equiv 119 \\equiv 0,\\quad P(3) \\equiv 5 + 16 + 18 - 1 = 38 \\equiv 3 \\pmod{7}',
           'P(-3) \\equiv 2 + 16 + 3 - 1 = 20 \\equiv 6,\\quad P(-2) \\equiv 7 \\equiv 0,\\quad P(-1) \\equiv -1 \\equiv 6 \\pmod{7}',
@@ -460,6 +809,17 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Count Solutions in {1, 2, …, 22}',
+        lines: [
+          {
+            math: '22 = 3 \\cdot 7 + 1 \\implies \\{1, 8, 15, 22\\} \\; (4), \\quad \\{2, 9, 16\\} \\; (3), \\quad \\{5, 12, 19\\} \\; (3)',
+            reason: 'Three full blocks of length $7$ give $3$ hits per class, plus the extra endpoint $22 \\equiv 1 \\pmod{7}$.',
+          },
+          {
+            math: '\\text{Total solutions in } [1, 22] = 4 + 3 + 3 = 10 \\implies \\text{Option (D)}',
+            reason: 'Summing all three root classes yields $10$ qualifying values of $n$.',
+            highlight: true,
+          },
+        ],
         math: ['22 = 3 \\cdot 7 + 1 \\implies \\{1, 8, 15, 22\\} \\cup \\{2, 9, 16\\} \\cup \\{5, 12, 19\\} \\implies 4 + 3 + 3 = 10'],
         note: 'Writing $22 = 3 \\cdot 7 + 1$ shows that $n \\equiv 1 \\pmod{7}$ occurs $4$ times in $\\{1, \\dots, 22\\}$ while $n \\equiv 2$ and $5 \\pmod{7}$ occur $3$ times each, giving $10$ solutions, Option (D).',
         tag: 'count',
@@ -496,6 +856,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Factor 374 and Construct 5 Non-Coprime Consecutive Integers via CRT',
+        whyMove:
+          'To maximize a blocked consecutive run, start on an even integer so the prime $2$ hits three positions ($a, a + 2, a + 4$) and use CRT to place $11$ and $17$ onto the two odd slots between them.',
+        lines: [
+          {
+            math: '374 = 2 \\cdot 187 = 2 \\cdot 11 \\cdot 17',
+            reason: 'Factor $374$ into pairwise coprime primes so CRT applies.',
+          },
+          {
+            math: 'a \\equiv 0 \\pmod{2},\\quad a + 1 \\equiv 0 \\pmod{11},\\quad a + 3 \\equiv 0 \\pmod{17} \\implies a = 10 + 22t',
+            reason: 'Merge $a \\equiv 0 \\pmod{2}$ and $a \\equiv 10 \\pmod{11}$ into $a \\equiv 10 \\pmod{22}$ via Thm 4.7.',
+          },
+          {
+            math: '10 + 22t \\equiv 14 \\pmod{17} \\iff 5t \\equiv 4 \\pmod{17} \\implies t \\equiv 7 \\cdot 4 = 28 \\equiv 11 \\pmod{17} \\implies a = 252',
+            reason: 'Multiply by $5^{-1} \\equiv 7 \\pmod{17}$ ($7 \\cdot 5 = 35 \\equiv 1$); then $252..256$ are hit by $2, 11, 2, 17, 2$, forcing $N \\ge 6$.',
+            highlight: true,
+          },
+        ],
         math: [
           '374 = 2 \\cdot 11 \\cdot 17; \\qquad a \\equiv 0 \\pmod{2},\\; a + 1 \\equiv 0 \\pmod{11},\\; a + 3 \\equiv 0 \\pmod{17}',
           'a = 10 + 22t \\equiv 14 \\pmod{17} \\iff 5t \\equiv 4 \\implies t \\equiv 28 \\equiv 11 \\pmod{17} \\implies a = 252',
@@ -509,6 +886,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Prove That N = 6 Always Leaves a Coprime Integer',
+        whyMove:
+          'Now prove the matching upper bound $N \\le 6$ by counting odd slots in any $6$-term block and comparing their span against $11$ and $17$.',
+        lines: [
+          {
+            math: '\\text{Any } 6 \\text{ consecutive integers contain } 3 \\text{ odd integers: } \\{m,\\; m + 2,\\; m + 4\\}',
+            reason: 'Three even integers are eliminated by $2$, leaving three odd candidates.',
+          },
+          {
+            math: '(m + 4) - m = 4 < 11 < 17 \\implies \\text{at most } 1 \\text{ multiple of } 11 \\text{ and at most } 1 \\text{ multiple of } 17',
+            reason: 'Two distinct multiples of $p$ differ by at least $p > 4$, so each of $11, 17$ removes at most one odd slot.',
+            highlight: true,
+          },
+        ],
         math: ['\\{m, m + 2, m + 4\\} \\text{ are the } 3 \\text{ odds}; \\qquad (m + 4) - m = 4 < 11 < 17'],
         note: 'Any $6$ consecutive positive integers contain exactly $3$ odd integers spanning a width of $4$. Because $4 < 11 < 17$, at most one of those three odd integers is divisible by $11$ and at most one is divisible by $17$.',
         isKeyManipulation: true,
@@ -517,6 +907,17 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Conclude Minimal N = 6',
+        lines: [
+          {
+            math: '3 - 1 - 1 = 1 \\text{ surviving odd integer coprime to } 2 \\cdot 11 \\cdot 17 = 374 \\implies N \\le 6',
+            reason: 'At least one of the three odd integers avoids $11$ and $17$ as well as $2$.',
+          },
+          {
+            math: '6 \\le N \\le 6 \\implies N = 6 \\implies \\text{Option (C)}',
+            reason: 'Matching lower and upper bounds pin the exact minimal value to $N = 6$.',
+            highlight: true,
+          },
+        ],
         math: ['6 \\le N \\le 6 \\implies N = 6 \\implies \\text{Option (C)}'],
         note: 'Among the three odd integers in any block of $6$, at least one avoids $11$ and $17$ as well as $2$, making it coprime to $374$. Combining both bounds gives $N = 6$, Option (C).',
         tag: 'ans',
@@ -552,6 +953,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Strengthen the Induction Hypothesis Inside ℤ₍₂₎',
+        whyMove:
+          'Before invoking the tangent addition formula, include $\\cos(n\\theta) \\ne 0$ in the induction statement so well-definedness of $\\tan(n\\theta)$ is proved alongside membership in $\\mathbb{Z}_{(2)}$.',
+        lines: [
+          {
+            math: '\\mathcal{P}(n): \\quad \\cos(n\\theta) \\ne 0 \\;\\land\\; a_n = \\tan(n\\theta) = \\frac{p_n}{q_n} \\in \\mathbb{Z}_{(2)} \\quad (p_n, q_n \\in \\mathbb{Z},\\; q_n \\text{ odd})',
+            reason: 'Frame odd-denominator rationality as membership in the localization ring $\\mathbb{Z}_{(2)}$ (Lem 4.12(3)).',
+          },
+          {
+            math: 'n = 1: \\quad \\tan\\theta = 2 = \\frac{2}{1} \\implies \\cos\\theta \\ne 0 \\;\\land\\; q_1 = 1 \\text{ odd}',
+            reason: 'The base case holds because $\\tan\\theta = 2$ is given finite and has odd denominator $1$.',
+            highlight: true,
+          },
+        ],
         math: ['\\cos(n\\theta) \\ne 0 \\quad \\text{and} \\quad a_n = \\tan(n\\theta) = \\frac{p_n}{q_n} \\in \\mathbb{Z}_{(2)} \\; (p_n, q_n \\in \\mathbb{Z},\\; q_n \\text{ odd})'],
         note: 'To make the tangent addition formula rigorous at every step, include $\\cos(n\\theta) \\ne 0$ in the induction hypothesis alongside $a_n = p_n/q_n \\in \\mathbb{Z}_{(2)}$. The base case $n = 1$ holds since $\\tan\\theta = 2/1$ is well-defined and has odd denominator $1$.',
         tag: 'base',
@@ -559,6 +973,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Prove cos((n + 1)θ) ≠ 0 via Parity of qₙ - 2pₙ',
+        whyMove:
+          'Expand $\\cos((n + 1)\\theta)$ first and check $q_{n+1} = q_n - 2p_n \\pmod{2}$: an odd integer can never equal $0$, proving well-definedness and oddness in one congruence.',
+        lines: [
+          {
+            math: '\\cos((n + 1)\\theta) = \\cos(n\\theta)\\cos\\theta - \\sin(n\\theta)\\sin\\theta = \\cos(n\\theta)\\cos\\theta\\bigl(1 - \\tan(n\\theta)\\tan\\theta\\bigr)',
+            reason: 'Factor out $\\cos(n\\theta)\\cos\\theta \\ne 0$ using the induction hypothesis.',
+          },
+          {
+            math: '1 - \\tan(n\\theta)\\tan\\theta = 1 - \\frac{2p_n}{q_n} = \\frac{q_n - 2p_n}{q_n}, \\qquad q_{n+1} := q_n - 2p_n',
+            reason: 'Rewrite the factor in terms of the integers $p_n, q_n$.',
+          },
+          {
+            math: 'q_n \\equiv 1 \\pmod{2} \\implies q_{n+1} = q_n - 2p_n \\equiv 1 \\pmod{2} \\implies q_{n+1} \\ne 0 \\implies \\cos((n + 1)\\theta) \\ne 0',
+            reason: 'Because $q_{n+1}$ is odd, it cannot vanish, guaranteeing $\\tan((n + 1)\\theta)$ is well-defined.',
+            highlight: true,
+          },
+        ],
         math: ['\\cos((n + 1)\\theta) = \\cos(n\\theta)\\cos\\theta\\bigl(1 - \\tan(n\\theta)\\tan\\theta\\bigr) = \\cos(n\\theta)\\cos\\theta \\cdot \\frac{q_n - 2p_n}{q_n}'],
         note: 'Since $q_n$ is odd and $2p_n$ is even, $q_{n+1} := q_n - 2p_n \\equiv 1 \\pmod{2}$ is odd and therefore nonzero. Together with $\\cos(n\\theta) \\ne 0$ and $\\cos\\theta \\ne 0$, this ensures $\\cos((n + 1)\\theta) \\ne 0$.',
         isKeyManipulation: true,
@@ -570,6 +1001,17 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Apply the Tangent Addition Formula and Close Induction',
+        lines: [
+          {
+            math: 'a_{n+1} = \\tan(n\\theta + \\theta) = \\frac{\\tan(n\\theta) + \\tan\\theta}{1 - \\tan(n\\theta)\\tan\\theta} = \\frac{p_n/q_n + 2}{1 - 2p_n/q_n} = \\frac{p_n + 2q_n}{q_n - 2p_n}',
+            reason: 'Clear the common denominator $q_n \\ne 0$ using $\\cos((n + 1)\\theta) \\ne 0$ from Step 2.',
+          },
+          {
+            math: 'p_{n+1} := p_n + 2q_n \\in \\mathbb{Z}, \\quad q_{n+1} = q_n - 2p_n \\equiv 1 \\pmod{2} \\implies a_{n+1} = \\frac{p_{n+1}}{q_{n+1}} \\in \\mathbb{Z}_{(2)}',
+            reason: 'Canceling any common divisor of $p_{n+1}$ and $q_{n+1}$ divides $q_{n+1}$ by an odd factor, keeping it odd.',
+            highlight: true,
+          },
+        ],
         math: ['a_{n+1} = \\tan(n\\theta + \\theta) = \\frac{\\tan(n\\theta) + \\tan\\theta}{1 - \\tan(n\\theta)\\tan\\theta} = \\frac{p_n/q_n + 2}{1 - 2p_n/q_n} = \\frac{p_n + 2q_n}{q_n - 2p_n} = \\frac{p_{n+1}}{q_{n+1}}'],
         note: 'Both $p_{n+1} = p_n + 2q_n$ and $q_{n+1} = q_n - 2p_n$ are integers, and $q_{n+1}$ is odd. Reducing $p_{n+1}/q_{n+1}$ to lowest terms only divides $q_{n+1}$ by an odd divisor, so the denominator remains odd and the induction is complete.',
         tag: 'step',
@@ -583,6 +1025,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Expand via De Moivre’s Theorem',
+            whyMove:
+              'Replace tangent fractions with integer Gaussian-integer powers $(1 + 2i)^n = x_n + i y_n$ so $\\cos(n\\theta)$ and $\\sin(n\\theta)$ become proportional to integer sequences $(x_n, y_n)$.',
+            lines: [
+              {
+                math: '\\tan\\theta = 2 \\implies \\cos\\theta \\ne 0 \\;\\land\\; \\cos\\theta + i\\sin\\theta = \\cos\\theta\\,(1 + 2i)',
+                reason: 'Factor out $\\cos\\theta$ to separate the real scaling factor from the Gaussian integer $1 + 2i$.',
+              },
+              {
+                math: '\\cos(n\\theta) + i\\sin(n\\theta) = \\cos^n\\theta\\,(1 + 2i)^n = \\cos^n\\theta\\,(x_n + i y_n) \\quad (x_n, y_n \\in \\mathbb{Z})',
+                reason: 'By De Moivre’s Theorem, $\\cos(n\\theta) = x_n \\cos^n\\theta$ and $\\sin(n\\theta) = y_n \\cos^n\\theta$ with $x_1 = 1, y_1 = 2$.',
+                highlight: true,
+              },
+            ],
             math: ['\\cos(n\\theta) + i\\sin(n\\theta) = \\cos^n\\theta\\,(1 + 2i)^n = \\cos^n\\theta\\,(x_n + i y_n) \\quad (x_n, y_n \\in \\mathbb{Z})'],
             note: 'Because $\\tan\\theta = 2$, we have $\\cos\\theta + i\\sin\\theta = \\cos\\theta(1 + 2i)$. Raising to the $n$-th power defines integer sequences $(x_n, y_n)$ with $x_1 = 1, y_1 = 2$ and $\\cos(n\\theta) = x_n \\cos^n\\theta$.',
             tag: 'demoivre',
@@ -590,6 +1045,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Reduce the Recurrence xₙ₊₁ = xₙ - 2yₙ Modulo 2',
+            whyMove:
+              'Multiply by $1 + 2i$ and reduce modulo $2$: the $2y_n$ term vanishes, locking every denominator $x_n$ at $1 \\pmod{2}$ (hence nonzero and odd).',
+            lines: [
+              {
+                math: '(x_n + i y_n)(1 + 2i) = (x_n - 2y_n) + i(y_n + 2x_n) \\implies x_{n+1} = x_n - 2y_n \\equiv x_n \\pmod{2}',
+                reason: 'Reading the real part shows $x_n$ is invariant modulo $2$.',
+              },
+              {
+                math: 'x_n \\equiv x_1 = 1 \\pmod{2} \\implies x_n \\ne 0 \\implies \\cos(n\\theta) \\ne 0 \\;\\land\\; a_n = \\frac{y_n}{x_n} \\in \\mathbb{Z}_{(2)}',
+                reason: 'Every $x_n$ is odd (hence nonzero), proving $a_n = y_n/x_n$ is rational with an odd denominator.',
+                highlight: true,
+              },
+            ],
             math: ['x_{n+1} = x_n - 2y_n \\equiv x_n \\equiv \\dots \\equiv x_1 = 1 \\pmod{2} \\implies x_n \\ne 0,\\; a_n = \\frac{y_n}{x_n} \\in \\mathbb{Z}_{(2)}'],
             note: 'Multiplying $(x_n + i y_n)(1 + 2i)$ gives $x_{n+1} = x_n - 2y_n \\equiv x_n \\pmod{2}$. By induction every $x_n$ is odd, hence nonzero, so $\\cos(n\\theta) \\ne 0$ and $a_n = y_n / x_n$ is rational with an odd denominator.',
             isKeyManipulation: true,
@@ -627,6 +1095,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Verify S = {m/2ⁿ : m, n ∈ ℤ} Is a Ring',
+        whyMove:
+          'Check $1 \\in S$, closure under subtraction, and closure under multiplication directly; take $N = \\max(n_1, n_2)$ so the numerator exponents $N - n_1, N - n_2$ stay nonnegative even when $n_1, n_2 < 0$.',
+        lines: [
+          {
+            math: '1 = \\frac{1}{2^0} \\in S',
+            reason: 'Taking $m = 1, n = 0$ verifies the multiplicative identity lies in $S$.',
+          },
+          {
+            math: 'N := \\max(n_1, n_2) \\implies \\frac{m_1}{2^{n_1}} - \\frac{m_2}{2^{n_2}} = \\frac{m_1 2^{N - n_1} - m_2 2^{N - n_2}}{2^N} \\in S',
+            reason: 'Since $N - n_1, N - n_2 \\ge 0$, the numerator is an integer and the denominator is $2^N$.',
+          },
+          {
+            math: '\\frac{m_1}{2^{n_1}} \\cdot \\frac{m_2}{2^{n_2}} = \\frac{m_1 m_2}{2^{n_1 + n_2}} \\in S \\implies S = \\mathbb{Z}[1/2] \\text{ is a ring}',
+            reason: 'Products stay in $S$ because $m_1 m_2, n_1 + n_2 \\in \\mathbb{Z}$, completing all three ring axioms.',
+            highlight: true,
+          },
+        ],
         math: [
           '1 = \\frac{1}{2^0} \\in S; \\qquad N = \\max(n_1, n_2) \\implies \\frac{m_1}{2^{n_1}} - \\frac{m_2}{2^{n_2}} = \\frac{m_1 2^{N - n_1} - m_2 2^{N - n_2}}{2^N} \\in S',
           '\\frac{m_1}{2^{n_1}} \\cdot \\frac{m_2}{2^{n_2}} = \\frac{m_1 m_2}{2^{n_1 + n_2}} \\in S',
@@ -637,6 +1122,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Verify T = {p/q : p, q ∈ ℤ, q odd} = ℤ₍₂₎ Is a Ring',
+        whyMove:
+          'Recognize $T$ as the localization ring $\\mathbb{Z}_{(2)}$ from Lem 4.12(3): closure hinges on the single fact that a product of two odd integers is odd (and nonzero).',
+        lines: [
+          {
+            math: '1 = \\frac{1}{1} \\in T; \\qquad q_1, q_2 \\text{ odd} \\implies q_1 q_2 \\text{ odd and nonzero}',
+            reason: 'Odd integers contain $1$ and are closed under multiplication (no odd integer equals $0$).',
+          },
+          {
+            math: '\\frac{p_1}{q_1} - \\frac{p_2}{q_2} = \\frac{p_1 q_2 - p_2 q_1}{q_1 q_2} \\in T, \\qquad \\frac{p_1}{q_1} \\cdot \\frac{p_2}{q_2} = \\frac{p_1 p_2}{q_1 q_2} \\in T',
+            reason: 'Both difference and product share the odd denominator $q_1 q_2$, proving $T = \\mathbb{Z}_{(2)}$ is a ring (Lem 4.12(3)).',
+            highlight: true,
+          },
+        ],
         math: [
           '1 = \\frac{1}{1} \\in T; \\qquad q_1, q_2 \\text{ odd} \\implies q_1 q_2 \\text{ odd}',
           '\\frac{p_1}{q_1} - \\frac{p_2}{q_2} = \\frac{p_1 q_2 - p_2 q_1}{q_1 q_2} \\in T, \\qquad \\frac{p_1}{q_1} \\cdot \\frac{p_2}{q_2} = \\frac{p_1 p_2}{q_1 q_2} \\in T',
@@ -648,6 +1146,13 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Select the Correct Option',
+        lines: [
+          {
+            math: 'S = \\mathbb{Z}[1/2] \\text{ is a ring} \\;\\land\\; T = \\mathbb{Z}_{(2)} \\text{ is a ring} \\implies \\text{Option (D)}',
+            reason: 'Both subsets contain $1$ and are closed under subtraction and multiplication.',
+            highlight: true,
+          },
+        ],
         math: ['S \\text{ and } T \\text{ are both subrings of } \\mathbb{Q} \\implies \\text{Option (D)}'],
         note: 'Both $S = \\mathbb{Z}[1/2]$, with power-of-$2$ denominators, and $T = \\mathbb{Z}_{(2)}$, with odd denominators, contain $1$ and are closed under subtraction and multiplication. Hence both are rings, Option (D).',
         tag: 'ans',
@@ -683,6 +1188,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): Apply (u - v) | (P(u) - P(v))',
+        whyMove:
+          'We know nothing about the degree or coefficients of $P \\in \\mathbb{Z}[X]$, so invoke the universal divisibility constraint $(u - v) \\mid (P(u) - P(v))$ from Thm 4.2(3) on $u = 15, v = 7$.',
+        lines: [
+          {
+            math: 'P \\in \\mathbb{Z}[X],\\; u \\ne v \\implies u \\equiv v \\pmod{|u - v|} \\xrightarrow{\\text{Thm 4.2(3)}} (u - v) \\mid (P(u) - P(v))',
+            reason: 'Polynomial congruence invariance gives the integer divisibility rule for every pair $u, v \\in \\mathbb{Z}$.',
+          },
+          {
+            math: '(15 - 7) \\mid (P(15) - P(7)) \\implies 8 \\mid (9 - 5) = 4 \\quad (\\text{contradiction})',
+            reason: 'Because $8 \\nmid 4$, no polynomial $P \\in \\mathbb{Z}[X]$ can satisfy $P(7) = 5$ and $P(15) = 9$.',
+            highlight: true,
+          },
+        ],
         math: ['u \\equiv v \\pmod{|u - v|} \\implies (u - v) \\mid (P(u) - P(v))', '(15 - 7) \\mid (P(15) - P(7)) \\implies 8 \\mid (9 - 5) = 4 \\; (\\text{contra.})'],
         note: 'Applying Theorem 4.2(3) to $u = 15$ and $v = 7$ requires $(15 - 7) \\mid (P(15) - P(7))$, i.e., $8 \\mid 4$, which is impossible. Hence no such polynomial $P \\in \\mathbb{Z}[X]$ exists.',
         tag: 'parta',
@@ -690,6 +1208,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (b): Cyclic Divisibility Forces Equal Magnitudes',
+        whyMove:
+          'First dispose of the degenerate case where any two of $a, b, c$ match so every difference is nonzero, then chain the three cyclic divisibilities into an equality of absolute values.',
+        lines: [
+          {
+            math: 'a = b \\implies b = P(a) = P(b) = c \\implies a = b = c \\quad (\\text{similarly if } b = c \\text{ or } c = a)',
+            reason: 'Clear the zero-difference case first so Thm 1.5(f) applies safely to nonzero multiples.',
+          },
+          {
+            math: '(a - b) \\mid (P(a) - P(b)) = (b - c), \\quad (b - c) \\mid (c - a), \\quad (c - a) \\mid (a - b)',
+            reason: 'Apply Thm 4.2(3) to all three pairs $(a, b)$, $(b, c)$, and $(c, a)$ around the cycle.',
+          },
+          {
+            math: '|a - b| \\le |b - c| \\le |c - a| \\le |a - b| \\implies |a - b| = |b - c| = |c - a| =: d > 0',
+            reason: 'For nonzero integers, $x \\mid y \\implies |x| \\le |y|$ (Thm 1.5(f)), collapsing the cycle to one magnitude $d > 0$.',
+            highlight: true,
+          },
+        ],
         math: [
           '(a - b) \\mid (b - c), \\qquad (b - c) \\mid (c - a), \\qquad (c - a) \\mid (a - b)',
           '|a - b| \\le |b - c| \\le |c - a| \\le |a - b| \\implies |a - b| = |b - c| = |c - a| = d',
@@ -701,6 +1236,17 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Parity Contradiction on Three Terms ±d',
+        lines: [
+          {
+            math: 'a - b,\\; b - c,\\; c - a \\in \\{+d, -d\\} \\implies (a - b) + (b - c) + (c - a) \\in \\{\\pm 3d,\\; \\pm d\\}',
+            reason: 'Any sum of three signed copies of $d > 0$ is an odd multiple of $d$, hence nonzero.',
+          },
+          {
+            math: '(a - b) + (b - c) + (c - a) = 0 \\notin \\{\\pm 3d,\\; \\pm d\\} \\implies \\text{contradiction} \\implies a = b = c',
+            reason: 'The telescoping sum equals $0$, contradicting $d > 0$ and forcing $a = b = c$.',
+            highlight: true,
+          },
+        ],
         math: ['(a - b) + (b - c) + (c - a) = 0 \\quad \\text{vs.} \\quad \\pm d \\pm d \\pm d \\in \\{\\pm 3d, \\pm d\\} \\not\\ni 0'],
         note: 'Summing the three differences gives $0$, whereas any sum of three terms from $\\{+d, -d\\}$ equals $\\pm d$ or $\\pm 3d$, which cannot vanish for $d > 0$. This contradiction forces $a = b = c$.',
         tag: 'signs',
@@ -736,6 +1282,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): Factor and Split Across Primes 3 and 5',
+        whyMove:
+          'Because $15 = 3 \\cdot 5$ is composite, $\\mathbb{Z}/15\\mathbb{Z}$ has zero divisors (Lem 4.15); split the factored quadratic into prime moduli $3$ and $5$ where zero-product logic holds cleanly.',
+        lines: [
+          {
+            math: 'x^2 + 3x + 2 = (x + 1)(x + 2) \\equiv 0 \\pmod{15} \\iff (x + 1)(x + 2) \\equiv 0 \\pmod{3} \\;\\land\\; (x + 1)(x + 2) \\equiv 0 \\pmod{5}',
+            reason: 'Split across the coprime prime moduli $3$ and $5$ via Thm 4.7.',
+          },
+          {
+            math: 'x \\equiv -1, -2 \\implies x \\equiv 1, 2 \\pmod{3} \\;\\land\\; x \\equiv 3, 4 \\pmod{5}',
+            reason: 'Over prime moduli $3$ and $5$, Lem 4.15(1) yields $2$ roots each, hence $2 \\times 2 = 4$ residue pairs.',
+            highlight: true,
+          },
+        ],
         math: ['(x + 1)(x + 2) \\equiv 0 \\pmod{15} \\iff x \\equiv 1, 2 \\pmod{3} \\;\\text{ and }\\; x \\equiv 3, 4 \\pmod{5}'],
         note: 'Since $3$ and $5$ are prime, Lemma 4.15(1) gives $x \\equiv -1, -2$ (i.e., $1, 2 \\pmod{3}$ and $3, 4 \\pmod{5}$), yielding four independent residue pairs across $\\mathbb{Z}/3\\mathbb{Z} \\times \\mathbb{Z}/5\\mathbb{Z}$.',
         tag: 'roots',
@@ -743,6 +1302,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (a): Recombine All 4 Pairs Modulo 15',
+        whyMove:
+          'Compute the CRT idempotents $e_3 = 10$ and $e_5 = 6$ modulo $15$ once so all four residue pairs lift via the single formula $x \\equiv 10 r_3 + 6 r_5 \\pmod{15}$.',
+        lines: [
+          {
+            math: 'e_3 = 10 \\equiv (1 \\bmod 3,\\; 0 \\bmod 5), \\quad e_5 = 6 \\equiv (0 \\bmod 3,\\; 1 \\bmod 5) \\implies x \\equiv 10 r_3 + 6 r_5 \\pmod{15}',
+            reason: 'Apply the orthogonal idempotent reconstruction of Thm 4.7.',
+          },
+          {
+            math: '(1, 3) \\mapsto 28 \\equiv 13, \\qquad (1, 4) \\mapsto 34 \\equiv 4, \\qquad (2, 3) \\mapsto 38 \\equiv 8, \\qquad (2, 4) \\mapsto 44 \\equiv 14 \\pmod{15}',
+            reason: 'Evaluate all four pairs to find the complete root set $x \\equiv 4, 8, 13, 14 \\pmod{15}$.',
+            highlight: true,
+          },
+        ],
         math: [
           '(1 \\bmod 3,\\; 3 \\bmod 5) \\to 13, \\qquad (1 \\bmod 3,\\; 4 \\bmod 5) \\to 4',
           '(2 \\bmod 3,\\; 3 \\bmod 5) \\to 8, \\qquad (2 \\bmod 3,\\; 4 \\bmod 5) \\to 14 \\pmod{15}',
@@ -754,6 +1326,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b): Compatibility Check Modulo 7 and Adjusted Solution',
+        whyMove:
+          'Because $\\gcd(14, 21) = 7 > 1$, run the Generalized CRT compatibility check (Thm 4.8) modulo $7$ before trying to solve.',
+        lines: [
+          {
+            math: '\\gcd(14, 21) = 7: \\quad 5 \\equiv 5 \\not\\equiv 4 \\equiv 11 \\pmod{7} \\implies \\text{no integer solution } n',
+            reason: 'The remainders clash modulo $\\gcd(14, 21) = 7$, ruling out any solution by Thm 4.8.',
+          },
+          {
+            math: '12 \\equiv 5 \\pmod{7} \\implies \\bigl(n \\equiv 5 \\pmod{14} \\;\\land\\; n \\equiv 12 \\pmod{21} \\iff n \\equiv 5 \\pmod{14} \\;\\land\\; n \\equiv 0 \\pmod{3}\\bigr)',
+            reason: 'Replacing $11$ by $12$ restores mod $7$ agreement; dropping the redundant mod $7$ leaves $n \\equiv 0 \\pmod{3}$.',
+          },
+          {
+            math: 'n = 5 + 14t \\in \\{5, 19, 33\\} \\implies 3 \\mid 33 \\implies n \\equiv 33 \\pmod{42} \\quad \\bigl(L = \\operatorname{lcm}(14, 21) = 42\\bigr)',
+            reason: 'Testing lifts of $5 \\pmod{14}$ finds least positive $n = 33$ ($33 = 2\\cdot 14 + 5 = 21 + 12$).',
+            highlight: true,
+          },
+        ],
         math: [
           '\\gcd(14, 21) = 7: \\quad 5 \\equiv 5 \\not\\equiv 4 \\equiv 11 \\pmod{7} \\implies \\text{no solution}',
           '12 \\equiv 5 \\pmod{7} \\implies n \\equiv 5 \\pmod{14},\\; n \\equiv 0 \\pmod{3} \\implies n \\equiv 33 \\pmod{42}',
@@ -796,6 +1385,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Collide State Pairs in (ℤ/kℤ)²',
+        whyMove:
+          'Because a second-order recurrence needs two consecutive terms to determine the next term, package $(c_n, c_{n+1}) \\bmod k$ into a finite state space of size $k^2$ and trigger a Pigeonhole repeat.',
+        lines: [
+          {
+            math: '\\sigma_n := (c_n \\bmod k,\\; c_{n+1} \\bmod k) \\in (\\mathbb{Z}/k\\mathbb{Z})^2 \\quad (n \\ge 0)',
+            reason: 'Define the residue state pair at index $n$ inside the $k^2$-element set $(\\mathbb{Z}/k\\mathbb{Z})^2$.',
+          },
+          {
+            math: '|\\{\\sigma_0, \\sigma_1, \\dots, \\sigma_{k^2}\\}| \\le k^2 < k^2 + 1 \\implies \\exists\\, 0 \\le s < s + T \\le k^2:\\; \\sigma_{s+T} = \\sigma_s \\; (T \\ge 1)',
+            reason: 'By Pigeonhole on the first $k^2 + 1$ states (Lem 4.13(2)), some state repeats after $T \\ge 1$ steps.',
+            highlight: true,
+          },
+        ],
         math: ['\\sigma_n = (c_n \\bmod k,\\; c_{n+1} \\bmod k) \\in (\\mathbb{Z}/k\\mathbb{Z})^2 \\implies \\exists\\, 0 \\le s < s + T \\le k^2:\\; \\sigma_{s+T} = \\sigma_s'],
         note: 'There are only $k^2$ ordered pairs in $(\\mathbb{Z}/k\\mathbb{Z})^2$, so among the first $k^2 + 1$ state pairs $\\sigma_0, \\dots, \\sigma_{k^2}$, Pigeonhole guarantees indices $0 \\le s < s + T \\le k^2$ with $\\sigma_{s+T} = \\sigma_s$.',
         tag: 'states',
@@ -803,6 +1405,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Invert the Transition Map Using gcd(b, k) = 1',
+        whyMove:
+          'Eventual periodicity starting at index $s$ would miss $n_0$ if $n_0 < s$; use $\\gcd(b, k) = 1$ to invert $b$ modulo $k$ and prove the transition map $\\tau$ runs backward uniquely.',
+        lines: [
+          {
+            math: '\\tau : (\\mathbb{Z}/k\\mathbb{Z})^2 \\to (\\mathbb{Z}/k\\mathbb{Z})^2, \\qquad \\tau(u, v) = (v,\\; av + bu \\bmod k), \\quad \\tau(\\sigma_n) = \\sigma_{n+1}',
+            reason: 'Encode one forward step of $c_{n+2} = a c_{n+1} + b c_n \\pmod{k}$ as a deterministic map $\\tau$.',
+          },
+          {
+            math: '\\gcd(b, k) = 1 \\xrightarrow{\\text{Thm 4.5}} \\exists!\\, b^{-1} \\pmod{k}:\\; w \\equiv av + bu \\pmod{k} \\iff u \\equiv b^{-1}(w - av) \\pmod{k}',
+            reason: 'Solving uniquely for $u$ from $(v, w) = \\tau(u, v)$ proves $\\tau$ is injective on a finite set, hence bijective.',
+            highlight: true,
+          },
+        ],
         math: ['\\tau(u, v) = (v,\\; av + bu \\bmod k), \\qquad u \\equiv b^{-1}\\bigl((av + bu) - av\\bigr) \\pmod{k}'],
         note: 'Because $\\gcd(b, k) = 1$, Theorem 4.5 provides $b^{-1} \\pmod{k}$, so $(c_{n+1}, c_{n+2}) \\pmod{k}$ determines $c_n \\equiv b^{-1}(c_{n+2} - a c_{n+1}) \\pmod{k}$ uniquely. Hence $\\tau$ is a bijection on $(\\mathbb{Z}/k\\mathbb{Z})^2$.',
         isKeyManipulation: true,
@@ -811,6 +1426,17 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Pull Back to Pure Periodicity and Infinitely Many Multiples',
+        lines: [
+          {
+            math: '\\sigma_{s+T} = \\sigma_s \\implies \\tau^{-s}(\\sigma_{s+T}) = \\tau^{-s}(\\sigma_s) \\implies \\sigma_T = \\sigma_0',
+            reason: 'Applying the inverse $\\tau^{-1}$ exactly $s$ times removes the preperiod (Lem 4.13(2)).',
+          },
+          {
+            math: '\\forall n \\ge 0:\\; \\sigma_{n+T} = \\tau^n(\\sigma_T) = \\tau^n(\\sigma_0) = \\sigma_n \\implies c_{n_0 + mT} \\equiv c_{n_0} \\equiv 0 \\pmod{k} \\; (\\forall m \\ge 0)',
+            reason: 'Pure periodicity with $T \\ge 1$ repeats $k \\mid c_{n_0}$ at every index $n_0 + mT$ ($m = 0, 1, 2, \\dots$).',
+            highlight: true,
+          },
+        ],
         math: ['\\tau^{-s}(\\sigma_{s+T}) = \\tau^{-s}(\\sigma_s) \\implies \\sigma_T = \\sigma_0 \\implies c_{n_0 + mT} \\equiv c_{n_0} \\equiv 0 \\pmod{k} \\; (\\forall m \\ge 0)'],
         note: 'Applying $\\tau^{-1}$ $s$ times shifts $\\sigma_{s+T} = \\sigma_s$ back to $\\sigma_T = \\sigma_0$, so $\\sigma_{n + T} = \\sigma_n$ holds for all $n \\ge 0$. In particular, $c_{n_0 + mT} \\equiv c_{n_0} \\equiv 0 \\pmod{k}$ for every $m \\ge 0$, giving infinitely many multiples of $k$.',
         tag: 'pure',
@@ -846,6 +1472,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): Shift ab - a - b = ax + by by a + b',
+        whyMove:
+          'Move $-a - b$ to the left side to clear the negative terms into positive integers $x + 1, y + 1 \\ge 1$, exposing divisibilities by $a$ and $b$ on $ab$.',
+        lines: [
+          {
+            math: 'ax + by = ab - a - b \\; (x, y \\ge 0) \\iff a(x + 1) + b(y + 1) = ab',
+            reason: 'Add $a + b$ to both sides so $x + 1 \\ge 1$ and $y + 1 \\ge 1$ are strictly positive.',
+          },
+          {
+            math: 'a \\mid b(y + 1) \\;\\land\\; \\gcd(a, b) = 1 \\implies a \\mid (y + 1) \\implies y + 1 \\ge a',
+            reason: 'By Euclid’s Lemma (Thm 1.8(d)) and $y + 1 > 0$, the multiple $y + 1$ is at least $a$.',
+          },
+          {
+            math: 'b \\mid a(x + 1) \\;\\land\\; \\gcd(a, b) = 1 \\implies b \\mid (x + 1) \\implies x + 1 \\ge b',
+            reason: 'Symmetrically, $b \\mid (x + 1)$ with $x + 1 > 0$ forces $x + 1 \\ge b$.',
+            highlight: true,
+          },
+        ],
         math: ['a(x + 1) + b(y + 1) = ab \\implies b(y + 1) \\equiv 0 \\pmod{a},\\; a(x + 1) \\equiv 0 \\pmod{b}'],
         note: 'Assuming $ax + by = ab - a - b$ with $x, y \\ge 0$, adding $a + b$ yields $a(x + 1) + b(y + 1) = ab$. Since $\\gcd(a, b) = 1$ and $x + 1, y + 1 \\ge 1$, we obtain $a \\mid (y + 1) \\implies y + 1 \\ge a$ and $b \\mid (x + 1) \\implies x + 1 \\ge b$.',
         tag: 'parta',
@@ -853,6 +1496,13 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (a): Size Contradiction',
+        lines: [
+          {
+            math: 'a(x + 1) + b(y + 1) \\ge a \\cdot b + b \\cdot a = 2ab > ab \\quad (\\text{contradiction, since } ab > 0)',
+            reason: 'Adding the lower bounds $x + 1 \\ge b$ and $y + 1 \\ge a$ contradicts $a(x + 1) + b(y + 1) = ab$.',
+            highlight: true,
+          },
+        ],
         math: ['a(x + 1) + b(y + 1) \\ge ab + ab = 2ab > ab \\; (\\text{contra.})'],
         note: 'Both $a(x + 1)$ and $b(y + 1)$ are positive multiples of $ab$, so their sum is at least $2ab$, contradicting $a(x + 1) + b(y + 1) = ab$. Thus $ab - a - b$ has no nonnegative representation.',
         tag: 'contra',
@@ -860,6 +1510,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b): Pick the Unique y ∈ [0, a - 1] via Equal Sets',
+        whyMove:
+          'To force $x = (n - by)/a \\ge 0$, we want the smallest nonnegative $y$ making $a \\mid (n - by)$; coprime scaling (Lem 4.9(2)) guarantees a unique choice inside $\\{0, 1, \\dots, a - 1\\}$.',
+        lines: [
+          {
+            math: '\\gcd(a, b) = 1 \\xrightarrow{\\text{Lem 4.9(2)}} \\{0, b, 2b, \\dots, (a - 1)b\\} \\text{ is a CRS modulo } a',
+            reason: 'Multiplying the canonical CRS $\\{0, 1, \\dots, a - 1\\}$ by coprime $b$ hits every class modulo $a$ once.',
+          },
+          {
+            math: '\\exists!\\, y \\in \\{0, 1, \\dots, a - 1\\}:\\; by \\equiv n \\pmod{a} \\implies n - by = ax \\quad (x \\in \\mathbb{Z})',
+            reason: 'Define the integer $x := (n - by)/a$; we already have $y \\ge 0$ and need only verify $x \\ge 0$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\gcd(a, b) = 1 \\implies \\{0, b, 2b, \\dots, (a - 1)b\\} \\text{ is a CRS } \\pmod{a}',
           '\\exists!\\, y \\in \\{0, 1, \\dots, a - 1\\}:\\; n \\equiv by \\pmod{a} \\implies n - by = ax \\; (x \\in \\mathbb{Z})',
@@ -871,6 +1534,17 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Part (b): Lower-Bound ax > -a to Force x ≥ 0',
+        lines: [
+          {
+            math: 'n \\ge (a - 1)(b - 1) \\;\\land\\; y \\le a - 1 \\implies ax = n - by \\ge (a - 1)(b - 1) - b(a - 1) = -(a - 1)',
+            reason: 'Plug in the worst-case values of $n$ and $y$ to lower-bound $ax$.',
+          },
+          {
+            math: 'ax \\ge -(a - 1) > -a \\implies x > -1 \\xrightarrow{x \\in \\mathbb{Z}} x \\ge 0 \\implies n = ax + by \\; (x, y \\ge 0)',
+            reason: 'Dividing by $a > 0$ gives $x > -1$, and integrality upgrades this to $x \\ge 0$.',
+            highlight: true,
+          },
+        ],
         math: ['ax = n - by \\ge (a - 1)(b - 1) - b(a - 1) = -(a - 1) > -a \\implies x > -1 \\implies x \\ge 0'],
         note: 'Even at the maximum choice $y = a - 1$, the hypothesis $n \\ge (a - 1)(b - 1)$ keeps $ax = n - by \\ge -(a - 1) > -a$. Dividing by $a > 0$ yields $x > -1$, and since $x$ is an integer, $x \\ge 0$.',
         tag: 'bound',
@@ -908,6 +1582,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Assign n² Distinct Primes and Form Row/Column Products',
+        whyMove:
+          'Give every cell $(i, j)$ its own unique prime $p_{i,j}$ rather than reusing primes across cells: disjoint prime supports keep row products $A_i$ pairwise coprime and column products $B_j$ pairwise coprime.',
+        lines: [
+          {
+            math: '\\text{Choose } n^2 \\text{ pairwise distinct primes } p_{i,j} \\quad (1 \\le i, j \\le n)',
+            reason: 'Infinitude of primes (Thm 2.9) supplies a distinct prime witness for every cell of the $n \\times n$ grid.',
+          },
+          {
+            math: 'A_i := \\prod_{j=1}^{n} p_{i,j} \\; (1 \\le i \\le n), \\qquad B_j := \\prod_{i=1}^{n} p_{i,j} \\; (1 \\le j \\le n)',
+            reason: 'Collect row products $A_i$ for the $x$-coordinate and column products $B_j$ for the $y$-coordinate.',
+          },
+          {
+            math: '\\gcd(A_i, A_{i\'}) = 1 \\; (i \\ne i\'), \\qquad \\gcd(B_j, B_{j\'}) = 1 \\; (j \\ne j\')',
+            reason: 'Distinct rows share no primes, and distinct columns share no primes, satisfying the CRT hypothesis.',
+            highlight: true,
+          },
+        ],
         math: ['A_i := \\prod_{j=1}^{n} p_{i,j} \\; (1 \\le i \\le n), \\qquad B_j := \\prod_{i=1}^{n} p_{i,j} \\; (1 \\le j \\le n)'],
         note: 'By Euclid’s Theorem (Theorem 2.9), select $n^2$ pairwise distinct primes $p_{i,j}$ ($1 \\le i, j \\le n$). Because no prime appears in two distinct rows, $A_1, \\dots, A_n$ are pairwise coprime; likewise $B_1, \\dots, B_n$ are pairwise coprime.',
         isKeyManipulation: true,
@@ -919,6 +1610,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Solve Two Independent CRT Systems for x₀ and y₀',
+        whyMove:
+          'Decouple the 2D grid into two independent 1D CRT systems: $x_0$ only sees the row moduli $A_i$, and $y_0$ only sees the column moduli $B_j$.',
+        lines: [
+          {
+            math: 'x_0 \\equiv -i \\pmod{A_i} \\; (1 \\le i \\le n) \\xrightarrow{\\text{Thm 4.7}} \\exists\\, x_0 \\in \\mathbb{Z}_{>0}',
+            reason: 'Pairwise coprimality of $A_1, \\dots, A_n$ gives a residue class modulo $\\prod A_i$; pick a positive $x_0$.',
+          },
+          {
+            math: 'y_0 \\equiv -j \\pmod{B_j} \\; (1 \\le j \\le n) \\xrightarrow{\\text{Thm 4.7}} \\exists\\, y_0 \\in \\mathbb{Z}_{>0}',
+            reason: 'Independently, pairwise coprimality of $B_1, \\dots, B_n$ yields a positive integer $y_0$.',
+            highlight: true,
+          },
+        ],
         math: ['x_0 \\equiv -i \\pmod{A_i} \\; (1 \\le i \\le n), \\qquad y_0 \\equiv -j \\pmod{B_j} \\; (1 \\le j \\le n)'],
         note: 'Applying Theorem 4.7 once to the moduli $A_1, \\dots, A_n$ and once to $B_1, \\dots, B_n$ yields positive integers $x_0$ and $y_0$ satisfying all $2n$ congruences simultaneously.',
         tag: 'crt2d',
@@ -926,6 +1630,17 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Intersect Row i and Column j at Prime pᵢ,ⱼ',
+        lines: [
+          {
+            math: 'p_{i,j} \\mid A_i \\mid (x_0 + i) \\quad \\text{and} \\quad p_{i,j} \\mid B_j \\mid (y_0 + j) \\qquad (1 \\le i, j \\le n)',
+            reason: 'Each cell prime $p_{i,j}$ divides both the row modulus $A_i$ and the column modulus $B_j$.',
+          },
+          {
+            math: 'p_{i,j} \\mid \\gcd(x_0 + i,\\; y_0 + j) \\implies \\gcd(x_0 + i,\\; y_0 + j) \\ge p_{i,j} > 1',
+            reason: 'Every lattice point $(x_0 + i, y_0 + j)$ in the $n \\times n$ square has gcd at least $p_{i,j} > 1$.',
+            highlight: true,
+          },
+        ],
         math: ['p_{i,j} \\mid A_i \\mid (x_0 + i) \\;\\text{ and }\\; p_{i,j} \\mid B_j \\mid (y_0 + j) \\implies p_{i,j} \\mid \\gcd(x_0 + i, y_0 + j)'],
         note: 'For every $(i, j) \\in \\{1, \\dots, n\\}^2$, the prime $p_{i,j}$ divides both $A_i \\mid (x_0 + i)$ and $B_j \\mid (y_0 + j)$, so $\\gcd(x_0 + i, y_0 + j) \\ge p_{i,j} > 1$, yielding an $n \\times n$ square of lattice points invisible from the origin.',
         tag: 'intersect',
@@ -961,6 +1676,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Reduce ∏ x to the Product of Self-Inverses x² ≡ 1 (mod n)',
+        whyMove:
+          'Mimic the inverse-pairing proof of Wilson’s Theorem (Lem 4.10): every unit $x \\in R$ has a unique inverse $x^{-1} \\in R$, so pairing $x$ with $x^{-1}$ cancels all elements except those satisfying $x^2 \\equiv 1 \\pmod{n}$.',
+        lines: [
+          {
+            math: '\\forall x \\in R:\\; \\gcd(x, n) = 1 \\xrightarrow{\\text{Thm 4.5}} \\exists!\\, x^{-1} \\in R:\\; x x^{-1} \\equiv 1 \\pmod{n}',
+            reason: 'Every residue in an RRS modulo $n$ is invertible inside $R$.',
+          },
+          {
+            math: '\\prod_{x \\in R} x \\equiv \\left(\\prod_{\\{x, x^{-1}\\},\\; x \\not\\equiv x^{-1}} x x^{-1}\\right) \\cdot \\prod_{\\substack{x \\in R \\\\ x^2 \\equiv 1 \\pmod{n}}} x \\equiv \\prod_{\\substack{x \\in R \\\\ x^2 \\equiv 1 \\pmod{n}}} x \\pmod{n}',
+            reason: 'Disjoint non-self-inverse pairs multiply to $1 \\pmod{n}$, leaving only the self-inverse roots.',
+            highlight: true,
+          },
+        ],
         math: ['\\prod_{x \\in R} x \\equiv \\prod_{\\substack{x \\in R \\\\ x^2 \\equiv 1 \\pmod{n}}} x \\pmod{n}'],
         note: 'Every element $x \\in R$ satisfies $\\gcd(x, n) = 1$ and therefore has a unique inverse $x^{-1} \\in R$ (Theorem 4.5). Pairing each $x \\not\\equiv x^{-1}$ with $x^{-1}$ cancels their product to $1 \\pmod{n}$, leaving only self-inverses.',
         tag: 'selfinv',
@@ -968,6 +1696,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Split x² ≡ 1 (mod n) Across Odd Prime Powers',
+        whyMove:
+          'Use CRT to solve $x^2 \\equiv 1 \\pmod{n}$ one odd prime power at a time: because each prime $p_i$ is odd, $p_i$ cannot divide $\\gcd(x - 1, x + 1) \\mid 2$, so every local factor has exactly two roots $\\pm 1$.',
+        lines: [
+          {
+            math: 'n = \\prod_{i=1}^{r} p_i^{e_i} \\; (p_i \\ge 3 \\text{ odd}) \\xrightarrow{\\text{Thm 4.7}} \\Bigl(x^2 \\equiv 1 \\pmod{n} \\iff \\forall i,\\; p_i^{e_i} \\mid (x - 1)(x + 1)\\Bigr)',
+            reason: 'Split the congruence across pairwise coprime prime-power factors of $n$.',
+          },
+          {
+            math: '\\gcd(x - 1, x + 1) \\mid 2 \\;\\land\\; p_i \\ge 3 \\implies p_i \\nmid \\gcd(x - 1, x + 1) \\implies x \\equiv \\pm 1 \\pmod{p_i^{e_i}}',
+            reason: 'No odd prime divides both $x - 1$ and $x + 1$, so $p_i^{e_i}$ divides one factor completely (distinct since $p_i^{e_i} \\ge 3$).',
+          },
+          {
+            math: '\\{x \\in R : x^2 \\equiv 1 \\pmod{n}\\} \\xleftrightarrow{\\;\\text{Thm 4.7}\\;} \\{\\pm 1\\}^r \\qquad (2^r \\text{ self-inverse roots})',
+            reason: 'CRT bijects global self-inverses with all $2^r$ sign tuples $\\boldsymbol{\\varepsilon} = (\\varepsilon_1, \\dots, \\varepsilon_r) \\in \\{\\pm 1\\}^r$.',
+            highlight: true,
+          },
+        ],
         math: [
           'n = \\prod_{i=1}^{r} p_i^{e_i} \\; (p_i \\ge 3) \\implies \\bigl(x^2 \\equiv 1 \\pmod{n} \\iff \\forall i,\\; p_i^{e_i} \\mid (x - 1)(x + 1)\\bigr)',
           '\\gcd(x - 1, x + 1) \\mid 2 \\text{ and } p_i \\text{ odd} \\implies x \\equiv \\pm 1 \\pmod{p_i^{e_i}}',
@@ -979,6 +1724,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Case r = 1 (n = pᵏ) vs. Case r ≥ 2',
+        whyMove:
+          'Multiply the $2^r$ self-inverse roots coordinatewise inside $\\prod \\mathbb{Z}/p_i^{e_i}\\mathbb{Z}$: each coordinate hits $-1$ exactly $2^{r-1}$ times, which is odd only when $r = 1$.',
+        lines: [
+          {
+            math: 'r = 1 \\; (n = p^k \\ge 3): \\qquad \\prod_{x \\in R} x \\equiv (+1)(-1) = -1 \\pmod{p^k}',
+            reason: 'Because $p^k \\ge 3$, $+1$ and $-1$ are distinct, so the two roots multiply to $-1$.',
+          },
+          {
+            math: 'r \\ge 2: \\quad \\forall i,\\; \\prod_{x^2 \\equiv 1} x \\equiv (+1)^{2^{r-1}} (-1)^{2^{r-1}} = +1 \\pmod{p_i^{e_i}}',
+            reason: 'Each sign coordinate $\\varepsilon_i$ equals $-1$ exactly $2^{r-1}$ times, and $2^{r-1}$ is even for $r \\ge 2$.',
+          },
+          {
+            math: 'r \\ge 2 \\xrightarrow{\\text{Thm 4.7}} \\prod_{x \\in R} x \\equiv +1 \\pmod{n}',
+            reason: 'Agreeing with $+1$ modulo every prime power $p_i^{e_i}$ forces $+1$ modulo $n$ by CRT.',
+            highlight: true,
+          },
+        ],
         math: [
           'r = 1: \\quad (+1)(-1) \\equiv -1 \\pmod{p^k}',
           'r \\ge 2: \\quad \\prod_{x^2 \\equiv 1} x \\equiv (+1)^{2^{r-1}} (-1)^{2^{r-1}} = +1 \\pmod{p_i^{e_i}} \\; (\\forall i) \\implies \\prod_{x \\in R} x \\equiv +1 \\pmod{n}',
@@ -1023,6 +1785,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Case 1 (c = P(0) = 0): Direct Construction',
+        whyMove:
+          'Isolate the constant term $c = P(0)$ first: if $c = 0$, then $X \\mid P(X)$ lets us feed $k$ arbitrary primes straight into $n$, avoiding the Schur substitution altogether.',
+        lines: [
+          {
+            math: 'P(X) = a_d X^d + \\dots + a_1 X + c \\quad (d \\ge 1,\\; a_d \\ne 0); \\qquad c = 0 \\implies P(X) = X\\,S(X)',
+            reason: 'Factor out $X$ when the constant term vanishes.',
+          },
+          {
+            math: 'n := t q_1 q_2 \\cdots q_k \\; (q_1, \\dots, q_k \\text{ distinct primes}) \\implies q_1 \\cdots q_k \\mid n \\mid P(n)',
+            reason: 'Pick $k$ primes via Thm 2.9 and choose $t > 0$ large enough to avoid the at most $d$ roots of $P$ so $P(n) \\ne 0$.',
+            highlight: true,
+          },
+        ],
         math: ['P(X) = X S(X), \\qquad n = t q_1 q_2 \\cdots q_k \\implies q_1 \\cdots q_k \\mid n \\mid P(n)'],
         note: 'Write $P(X) = a_d X^d + \\dots + a_1 X + c$ with $d \\ge 1$ and $a_d \\ne 0$. If $c = 0$, pick any $k$ distinct primes $q_1, \\dots, q_k$ by Theorem 2.9.\n\nSince $P$ has at most $d$ roots, we can choose $t > 0$ large enough that $P(n) \\ne 0$, giving $q_1 \\cdots q_k \\mid n \\mid P(n)$.',
         tag: 'c0',
@@ -1030,6 +1805,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Case 2 (c ≠ 0): Schur’s Substitution X = cQt',
+        whyMove:
+          'When $c = P(0) \\ne 0$, substituting $X = Qt$ would leave $P(Qt) \\equiv c \\pmod{Q}$, which could still share primes with $c$; multiplying by $c$ lets $c$ factor out completely and forces the cofactor $R(t)$ to hit $1 \\pmod{Q}$.',
+        lines: [
+          {
+            math: '\\text{Assume only primes } p_1, \\dots, p_s \\text{ divide nonzero } P(m); \\qquad Q := p_1 \\cdots p_s',
+            reason: 'Since $|P(m)| \\to \\infty$, some $|P(m)| > 1$ ensures $s \\ge 1$ (and $Q = 1$ still works if $s = 0$).',
+          },
+          {
+            math: 'P(cQt) = c + \\sum_{j=1}^{d} a_j (cQt)^j = c\\Bigl(1 + Qt\\sum_{j=1}^{d} a_j c^{j-1} Q^{j-1} t^{j-1}\\Bigr) =: c\\,R(t)',
+            reason: 'Factoring $c$ out of every term leaves $R(t) = 1 + Qt\\,T(t) \\in \\mathbb{Z}[t]$ with leading term $a_d c^{d-1} Q^d t^d$.',
+          },
+          {
+            math: 'R(t) = 1 + Qt\\,T(t) \\equiv 1 \\pmod{Q} \\implies \\gcd(R(t), Q) = 1 \\quad (\\forall t \\in \\mathbb{Z})',
+            reason: 'No prime $p_i \\mid Q$ can ever divide $R(t)$.',
+            highlight: true,
+          },
+        ],
         math: [
           'Q = p_1 \\cdots p_s, \\qquad P(cQt) = \\sum_{j=1}^{d} a_j (cQt)^j + c = c\\bigl(1 + Qt\\,T(t)\\bigr) = c\\,R(t)',
           'R(t) \\equiv 1 \\pmod{Q} \\implies \\gcd(R(t), Q) = 1',
@@ -1044,6 +1836,17 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Produce a Fresh Prime Outside {p₁, …, pₛ}',
+        lines: [
+          {
+            math: '\\deg R = d \\ge 1 \\; (a_d c^{d-1} Q^d \\ne 0) \\implies \\lim_{t \\to \\infty} |R(t)| = \\infty \\implies \\exists\\, t \\in \\mathbb{Z}:\\; |R(t)| > 1',
+            reason: 'Because $R(t)$ is non-constant, choosing $t$ large forces $|R(t)| > 1$ and hence $P(cQt) = c R(t) \\ne 0$.',
+          },
+          {
+            math: '\\exists\\, \\text{prime } q \\mid R(t) \\mid P(cQt) \\ne 0, \\qquad \\gcd(R(t), Q) = 1 \\implies q \\notin \\{p_1, \\dots, p_s\\} \\; (\\text{contra.})',
+            reason: 'The fresh prime $q$ contradicts finiteness, proving infinitely many primes divide nonzero values of $P$.',
+            highlight: true,
+          },
+        ],
         math: ['|R(t)| \\to \\infty \\implies \\exists\\, t:\\; |R(t)| > 1 \\implies \\exists\\, \\text{prime } q \\mid R(t) \\mid P(cQt) \\ne 0,\\; q \\notin \\{p_1, \\dots, p_s\\}'],
         note: 'Since $R(t)$ is non-constant, $|R(t)| > 1$ for sufficiently large $t$, so $R(t)$ has a prime divisor $q$. Because $R(t) \\equiv 1 \\pmod{Q}$, $q \\nmid Q$ yet $q \\mid c R(t) = P(cQt) \\ne 0$, proving Schur’s Theorem that infinitely many primes divide nonzero values of $P$.',
         tag: 'fresh',
@@ -1051,6 +1854,23 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Merge k Distinct Prime Witnesses via CRT',
+        whyMove:
+          'Now that Schur’s Theorem supplies $k$ distinct primes $q_i$ dividing $P(n_i)$, merge the local inputs $n_i \\pmod{q_i}$ via CRT and shift by $t q_1 \\cdots q_k$ to keep $P(n) \\ne 0$.',
+        lines: [
+          {
+            math: 'q_i \\mid P(n_i) \\; (1 \\le i \\le k) \\xrightarrow{\\text{Thm 4.7}} \\exists\\, n_0:\\; n_0 \\equiv n_i \\pmod{q_i} \\; (1 \\le i \\le k)',
+            reason: 'Distinct primes $q_1, \\dots, q_k$ are pairwise coprime, so CRT merges all $k$ congruences.',
+          },
+          {
+            math: 'n := n_0 + t q_1 \\cdots q_k \\xrightarrow{\\text{Thm 4.2(3)}} P(n) \\equiv P(n_i) \\equiv 0 \\pmod{q_i} \\; (\\forall i)',
+            reason: 'Every shift by a multiple of $q_1 \\cdots q_k$ preserves divisibility by each $q_i$.',
+          },
+          {
+            math: 'q_1 \\cdots q_k \\mid P(n) \\quad \\text{with } P(n) \\ne 0 \\text{ for large } t',
+            reason: 'Since $P$ has at most $d$ roots, choosing $t$ large gives $P(n) \\ne 0$ with at least $k$ prime divisors.',
+            highlight: true,
+          },
+        ],
         math: [
           'q_i \\mid P(n_i) \\; (1 \\le i \\le k) \\xrightarrow{\\text{CRT}} n_0 \\equiv n_i \\pmod{q_i}, \\qquad n = n_0 + t q_1 \\cdots q_k',
           'P(n) \\equiv P(n_i) \\equiv 0 \\pmod{q_i} \\implies q_1 \\cdots q_k \\mid P(n) \\ne 0',

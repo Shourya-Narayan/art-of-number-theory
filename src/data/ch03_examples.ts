@@ -21,6 +21,23 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Factor 792 = 8 · 9 · 11 and determine z modulo 8',
+        whyMove:
+          'Split the composite divisor $792$ into pairwise coprime prime powers $8 \\cdot 9 \\cdot 11$, and apply the $8$-test first because it inspects only the trailing block $\\overline{45z}$ and isolates $z$ on its own.',
+        lines: [
+          {
+            math: 'N := \\overline{13xy45z}, \\qquad 792 = 8 \\cdot 9 \\cdot 11 \\quad (\\text{pairwise coprime})',
+            reason: 'By Thm 1.8(c), $792 \\mid N$ is equivalent to $8 \\mid N$, $9 \\mid N$, and $11 \\mid N$ simultaneously.',
+          },
+          {
+            math: '8 \\mid N \\iff 8 \\mid \\overline{45z} = 448 + (2 + z) \\iff 8 \\mid (2 + z)',
+            reason: 'Apply the last-three-digits test for $8 = 2^3$ (Thm 3.8(f)) and pull out $448 = 8 \\cdot 56$.',
+          },
+          {
+            math: '0 \\le z \\le 9 \\implies 2 \\le 2 + z \\le 11 \\implies 2 + z = 8 \\implies z = 6',
+            reason: 'The only multiple of $8$ in $[2, 11]$ is $8$, fixing the units digit $z = 6$ uniquely.',
+            highlight: true,
+          },
+        ],
         math: [
           'N := \\overline{13xy45z}, \\qquad 792 = 8 \\cdot 9 \\cdot 11 \\quad (\\text{pairwise coprime}) \\implies 8 \\mid N,\\; 9 \\mid N,\\; 11 \\mid N',
           '8 \\mid \\overline{45z} = 448 + (2 + z) \\implies 8 \\mid (2 + z), \\quad 2 \\le 2 + z \\le 11 \\implies z = 6',
@@ -31,6 +48,17 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Constrain x + y modulo 9',
+        lines: [
+          {
+            math: 'S(N) = 1 + 3 + x + y + 4 + 5 + 6 = 19 + x + y',
+            reason: 'Substitute $z = 6$ into the decimal digit sum and apply Thm 3.8(a).',
+          },
+          {
+            math: '9 \\mid (19 + x + y) \\iff x + y \\equiv 8 \\pmod{9}, \\quad 0 \\le x + y \\le 18 \\implies x + y \\in \\{8, 17\\}',
+            reason: 'Reduce $19 \\equiv 1 \\pmod{9}$ and restrict to the valid digit-sum interval $[0, 18]$.',
+            highlight: true,
+          },
+        ],
         math: [
           'S(N) = 1 + 3 + x + y + 4 + 5 + 6 = 19 + x + y',
           '9 \\mid (19 + x + y) \\iff x + y \\equiv 8 \\pmod{9} \\implies x + y \\in \\{8, 17\\}',
@@ -41,6 +69,23 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Constrain x − y modulo 11 and match parity',
+        whyMove:
+          'Since $x$ and $y$ sit in adjacent decimal columns, the $11$-test yields their difference $x - y$. Pairing $x + y$ with $x - y$ lets parity eliminate half the candidate pairs before solving.',
+        lines: [
+          {
+            math: 'S_{\\text{alt}}(N) = 6 - 5 + 4 - y + x - 3 + 1 = 3 + x - y',
+            reason: 'Form the alternating digit sum starting with $+z = +6$ at $10^0$ (Thm 3.8(b)).',
+          },
+          {
+            math: '11 \\mid (3 + x - y) \\iff x - y \\equiv 8 \\pmod{11}, \\quad -9 \\le x - y \\le 9 \\implies x - y \\in \\{-3, 8\\}',
+            reason: 'Only $-3$ and $8$ lie in $[-9, 9]$ within the residue class $8 \\pmod{11}$.',
+          },
+          {
+            math: '(x + y) + (x - y) = 2x \\implies x + y \\equiv x - y \\pmod{2}',
+            reason: 'Equal parity rules out $(8, -3)$ and $(17, 8)$, leaving only $(8, 8)$ and $(17, -3)$.',
+            highlight: true,
+          },
+        ],
         math: [
           'S_{\\text{alt}}(N) = z - 5 + 4 - y + x - 3 + 1 = 3 + x - y',
           '11 \\mid (3 + x - y) \\iff x - y \\equiv 8 \\pmod{11} \\implies x - y \\in \\{-3, 8\\}',
@@ -53,6 +98,21 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Solve the remaining systems and verify',
+        lines: [
+          {
+            math: '(x + y, x - y) = (8, 8) \\implies (x, y) = (8, 0) \\quad (0 \\le x, y \\le 9:\\text{ valid})',
+            reason: 'Adding and subtracting gives $2x = 16$ and $2y = 0$, both valid decimal digits.',
+          },
+          {
+            math: '(x + y, x - y) = (17, -3) \\implies (x, y) = (7, 10) \\quad (y = 10 > 9:\\text{ rejected})',
+            reason: 'Every decimal digit must satisfy $0 \\le y \\le 9$, so $(7, 10)$ is inadmissible.',
+          },
+          {
+            math: '1380456 = 792 \\times 1743 \\implies (x, y, z) = (8, 0, 6)',
+            reason: 'Direct multiplication verifies that $(8, 0, 6)$ is the unique solution.',
+            highlight: true,
+          },
+        ],
         math: [
           '(x + y, x - y) = (8, 8) \\implies (x, y) = (8, 0) \\; (\\text{valid})',
           '(x + y, x - y) = (17, -3) \\implies (x, y) = (7, 10) \\; (\\text{invalid, } y > 9)',
@@ -70,6 +130,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: "1. Lock z = 6 modulo 8 and isolate T = 10x + y",
+            whyMove:
+              "Once $z = 6$ is fixed by the $8$-test, keep the adjacent digits $x, y$ bundled as a single two-digit block $T = \\overline{xy}$ so the entire condition becomes one linear congruence in $T$.",
+            lines: [
+              {
+                math: "8 \\mid \\overline{45z} \\implies z = 6 \\qquad (456 = 8 \\cdot 57)",
+                reason: "By Thm 3.8(f), $z = 6$ is the unique units digit making $8 \\mid \\overline{13xy45z}$."
+              },
+              {
+                math: "\\overline{13xy456} = 1300456 + 1000\\,T \\equiv 0 \\pmod{792} \\qquad (T = \\overline{xy} \\in [0, 99])",
+                reason: "Separate the fixed digits from the unknown two-digit block $T = 10x + y$.",
+                highlight: true
+              }
+            ],
             math: [
               "8 \\mid \\overline{45z} \\implies z = 6 \\quad (456 = 8 \\cdot 57)",
               "\\overline{13xy456} = 1300456 + 1000\\,T \\equiv 0 \\pmod{792} \\qquad (T = \\overline{xy} \\in [0, 99])"
@@ -86,6 +159,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             label: "2. Reduce coefficients modulo 792 and cancel 8",
+            whyMove:
+              "Since $8$ divides the constant term, the coefficient of $T$, and the modulus $792$, canceling $8$ reduces the congruence to modulus $99$, where $\\gcd(26, 99) = 1$ guarantees a unique residue.",
+            lines: [
+              {
+                math: "1300456 = 792 \\cdot 1642 - 8 \\equiv -8 \\pmod{792}, \\qquad 1000 = 792 + 208 \\equiv 208 \\pmod{792}",
+                reason: "Compute both remainders modulo $792$ using Euclidean division (Thm 1.3)."
+              },
+              {
+                math: "208\\,T \\equiv 8 \\pmod{792} \\iff 26\\,T \\equiv 1 \\pmod{99}",
+                reason: "Divide both sides and the modulus by $8$ since $792 = 8 \\cdot 99$ and $208 = 8 \\cdot 26$.",
+                highlight: true
+              }
+            ],
             math: [
               "1300456 = 792 \\cdot 1642 - 8 \\equiv -8 \\pmod{792}, \\qquad 1000 \\equiv 208 \\pmod{792}",
               "208\\,T \\equiv 8 \\pmod{792} \\iff 26\\,T \\equiv 1 \\pmod{99}"
@@ -103,6 +189,17 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             label: "3. Invert 26 modulo 99 to read off T = 80 uniquely",
+            lines: [
+              {
+                math: "26 \\cdot 4 = 104 \\equiv 5 \\pmod{99}, \\qquad 5 \\cdot 20 = 100 \\equiv 1 \\pmod{99} \\implies 26 \\cdot 80 \\equiv 1 \\pmod{99}",
+                reason: "Multiply by $4$ to hit $5 \\pmod{99}$, then by $20$ to hit $100 \\equiv 1 \\pmod{99}$."
+              },
+              {
+                math: "T \\equiv 80 \\pmod{99} \\text{ and } 0 \\le T \\le 99 \\implies T = 80 \\implies (x, y, z) = (8, 0, 6)",
+                reason: "Check bounds: the next member $80 + 99 = 179$ exceeds $99$, so $T = 80$ is unique.",
+                highlight: true
+              }
+            ],
             math: [
               "26 \\cdot 4 = 104 \\equiv 5 \\pmod{99},\\quad 5 \\cdot 20 = 100 \\equiv 1 \\pmod{99} \\implies 26^{-1} \\equiv 80 \\pmod{99}",
               "T \\equiv 80 \\pmod{99} \\text{ and } 0 \\le T \\le 99 \\implies T = 80 \\implies (x, y, z) = (8, 0, 6)"
@@ -149,6 +246,23 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Rewrite as a base-1000 linear equation',
+        whyMove:
+          'Because the digits swap in intact $3$-digit halves, package them as base-$1000$ blocks $X = \\overline{abc}$ and $Y = \\overline{def}$ so six unknowns collapse to two.',
+        lines: [
+          {
+            math: 'X := \\overline{abc}, \\quad Y := \\overline{def} \\qquad (100 \\le X, Y \\le 999)',
+            reason: 'Both $\\overline{abcdef}$ and $\\overline{defabc}$ are six-digit integers, so $a \\neq 0$ and $d \\neq 0$ (Def 3.2).',
+          },
+          {
+            math: '7(1000 X + Y) = 6(1000 Y + X) \\iff 7000 X + 7Y = 6000 Y + 6X',
+            reason: 'Express both six-digit integers in base $1000$ and expand.',
+          },
+          {
+            math: '6994 X = 5993 Y',
+            reason: 'Collect $X$ on the left and $Y$ on the right.',
+            highlight: true,
+          },
+        ],
         math: [
           'X = \\overline{abc}, \\quad Y = \\overline{def} \\quad (100 \\le X, Y \\le 999)',
           '7(1000 X + Y) = 6(1000 Y + X) \\iff 6994 X = 5993 Y',
@@ -159,6 +273,23 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Reduce gcd(6994, 5993) using 1001 = 7 · 11 · 13',
+        whyMove:
+          'Instead of factoring $6994$ and $5993$ blindly, subtract them via Lemma 1.9: their difference is $1001 = 7 \\cdot 11 \\cdot 13$, leaving only three small primes to test.',
+        lines: [
+          {
+            math: '\\gcd(6994, 5993) = \\gcd(5993,\\; 6994 - 5993) = \\gcd(5993, 1001)',
+            reason: 'Apply one Euclidean reduction step (Lem 1.9) to expose $1001 = 7 \\cdot 11 \\cdot 13$.',
+          },
+          {
+            math: '5993 = 6 \\cdot 1001 - 13 = 13 \\cdot 461, \\qquad 7 \\nmid 461,\\; 11 \\nmid 461 \\implies \\gcd(6994, 5993) = 13',
+            reason: 'Verify $461 = 7 \\cdot 65 + 6 = 11 \\cdot 41 + 10$, so $13$ is the exact greatest common divisor.',
+          },
+          {
+            math: '538 X = 461 Y, \\qquad \\gcd(538, 461) = 1',
+            reason: 'Divide both sides by $13$ ($6994 = 13 \\cdot 538$, $5993 = 13 \\cdot 461$) to reach coprime coefficients.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\gcd(6994, 5993) = \\gcd(5993,\\; 6994 - 5993) = \\gcd(5993, 1001)',
           '5993 = 6 \\cdot 1001 - 13 = 13 \\cdot 461, \\qquad 7 \\nmid 461,\\; 11 \\nmid 461 \\implies \\gcd = 13',
@@ -171,6 +302,21 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Apply Euclid\'s Lemma and bound Y ≤ 999',
+        lines: [
+          {
+            math: '\\gcd(538, 461) = 1 \\implies 461 \\mid X,\\; 538 \\mid Y \\implies X = 461k,\\; Y = 538k \\quad (k \\in \\mathbb{Z}_{>0})',
+            reason: 'Euclid\'s Lemma (Thm 1.8(d)) parameterizes every positive solution by a single integer $k$.',
+          },
+          {
+            math: 'Y = 538k \\le 999 \\implies k = 1 \\implies (X, Y) = (461, 538) \\quad (100 \\le 461, 538 \\le 999)',
+            reason: 'Any $k \\ge 2$ gives $Y \\ge 1076 > 999$, while $k = 1$ satisfies both $3$-digit bounds.',
+          },
+          {
+            math: '7 \\times 461538 = 3230766 = 6 \\times 538461',
+            reason: 'Direct check confirms that $461538$ and $538461$ are the unique six-digit numbers.',
+            highlight: true,
+          },
+        ],
         math: [
           '461 \\mid X,\\; 538 \\mid Y \\implies X = 461k,\\; Y = 538k \\quad (k \\in \\mathbb{Z}_{>0})',
           'Y \\le 999 \\implies k = 1 \\implies (X, Y) = (461, 538)',
@@ -211,6 +357,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Scale by 4 to avoid half-integer coefficients',
+        whyMove:
+          'Matching $n^4 + n^3$ directly needs $(n^2 + n/2)^2$, which is not an integer when $n$ is odd. Scaling by the square $4 = 2^2$ preserves squareness while keeping every polynomial coefficient integral.',
+        lines: [
+          {
+            math: 'M(n) := n^4 + n^3 + n^2 + n + 1 = y^2 \\iff 4 M(n) = (2y)^2',
+            reason: 'Conversely, if $4M(n) = z^2$, then $2 \\mid z^2 \\implies 2 \\mid z$, so $z = 2y$ and $M(n) = y^2$.',
+          },
+          {
+            math: '4 M(n) = 4n^4 + 4n^3 + 4n^2 + 4n + 4',
+            reason: 'The top two terms $4n^4 + 4n^3$ now match $(2n^2 + n)^2$ with integer coefficients.',
+            highlight: true,
+          },
+        ],
         math: [
           'M(n) := n^4 + n^3 + n^2 + n + 1 = y^2 \\iff 4 M(n) = (2y)^2',
           '4 M(n) = 4n^4 + 4n^3 + 4n^2 + 4n + 4',
@@ -222,6 +381,23 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Bound 4M(n) strictly between two squares',
+        whyMove:
+          'Compare $4M(n)$ with $(2n^2 + n + c)^2$ for small integer shifts $c = 0, 1, 2$ so the $n^4$ and $n^3$ terms cancel and the remaining $n^2$ term pins $4M(n)$ between squares of bases differing by $2$.',
+        lines: [
+          {
+            math: '(2n^2 + n)^2 = 4n^4 + 4n^3 + n^2 < 4M(n) \\qquad (\\text{gap } 3n^2 + 4n + 4 > 0)',
+            reason: 'Every term in the difference $4M(n) - (2n^2 + n)^2$ is strictly positive for $n \\ge 2$.',
+          },
+          {
+            math: '(2n^2 + n + 2)^2 = 4n^4 + 4n^3 + 9n^2 + 4n + 4 > 4M(n) \\qquad (\\text{gap } 5n^2 > 0)',
+            reason: 'The upper square exceeds $4M(n)$ by $5n^2 > 0$ for every $n \\ge 2$.',
+          },
+          {
+            math: '(2n^2 + n)^2 < 4M(n) < (2n^2 + n + 2)^2 \\implies 4M(n) = (2n^2 + n + 1)^2',
+            reason: 'The unique integer square strictly between $A^2$ and $(A + 2)^2$ is $(A + 1)^2$.',
+            highlight: true,
+          },
+        ],
         math: [
           '(2n^2 + n)^2 = 4n^4 + 4n^3 + n^2 < 4 M(n)',
           '(2n^2 + n + 2)^2 = 4n^4 + 4n^3 + 9n^2 + 4n + 4 > 4 M(n)',
@@ -233,6 +409,21 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Solve 4M(n) = (2n² + n + 1)²',
+        lines: [
+          {
+            math: '4n^4 + 4n^3 + 4n^2 + 4n + 4 = (2n^2 + n + 1)^2 = 4n^4 + 4n^3 + 5n^2 + 2n + 1',
+            reason: 'Expand the forced middle square so the quartic and cubic terms cancel identically.',
+          },
+          {
+            math: 'n^2 - 2n - 3 = (n - 3)(n + 1) = 0 \\implies n = 3 \\quad (\\text{since } n \\ge 2)',
+            reason: 'Discard $n = -1$ because the base must satisfy $n \\ge 2$ (Def 3.10).',
+          },
+          {
+            math: 'R_5^{(3)} = 3^4 + 3^3 + 3^2 + 3 + 1 = 81 + 27 + 9 + 3 + 1 = 121 = 11^2',
+            reason: 'Verify that $n = 3$ indeed produces a perfect square.',
+            highlight: true,
+          },
+        ],
         math: [
           '4n^4 + 4n^3 + 4n^2 + 4n + 4 = (2n^2 + n + 1)^2 = 4n^4 + 4n^3 + 5n^2 + 2n + 1',
           'n^2 - 2n - 3 = (n - 3)(n + 1) = 0 \\implies n = 3 \\quad (n \\ge 2)',
@@ -250,6 +441,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Even case n = 2m',
+            whyMove:
+              'When $n = 2m$ is even, $n/2 = m$ is already an integer, so we can bracket $M(n)$ directly between $(n^2 + m)^2$ and $(n^2 + m + 1)^2$ without scaling.',
+            lines: [
+              {
+                math: '(n^2 + m)^2 = n^4 + n^3 + \\tfrac{1}{4} n^2 < M(n) \\qquad (M(n) - (n^2 + m)^2 = \\tfrac{3}{4}n^2 + n + 1 > 0)',
+                reason: 'Substitute $m = n/2$ and verify that the lower gap is strictly positive for $n \\ge 2$.',
+              },
+              {
+                math: '(n^2 + m + 1)^2 = n^4 + n^3 + \\tfrac{9}{4} n^2 + n + 1 > M(n) \\qquad (\\text{gap } \\tfrac{5}{4}n^2 > 0)',
+                reason: '$M(n)$ lies strictly between two consecutive integer squares, so no even $n \\ge 2$ works.',
+                highlight: true,
+              },
+            ],
             math: [
               '(n^2 + m)^2 = n^4 + n^3 + \\tfrac{1}{4} n^2 < M(n) < n^4 + n^3 + \\tfrac{9}{4} n^2 + n + 1 = (n^2 + m + 1)^2',
             ],
@@ -260,6 +464,23 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Odd case n = 2m + 1',
+            whyMove:
+              'When $n = 2m + 1 \\ge 3$ is odd, $m = (n - 1)/2$ sits just below $n/2$, so check $(n^2 + m)^2$ below $M(n)$ and $(n^2 + m + 1)^2$ at or above $M(n)$.',
+            lines: [
+              {
+                math: '(n^2 + m)^2 = \\left(n^2 + \\frac{n - 1}{2}\\right)^2 = n^4 + n^3 - \\tfrac{3}{4} n^2 - \\tfrac{1}{2} n + \\tfrac{1}{4} < M(n)',
+                reason: 'The difference $M(n) - (n^2 + m)^2 = \\frac{7}{4}n^2 + \\frac{3}{2}n + \\frac{3}{4}$ is strictly positive.',
+              },
+              {
+                math: '(n^2 + m + 1)^2 - M(n) = \\left(n^2 + \\frac{n + 1}{2}\\right)^2 - M(n) = \\frac{(n - 3)(n + 1)}{4} \\ge 0',
+                reason: 'For odd $n \\ge 3$, $M(n) \\in ((n^2 + m)^2, (n^2 + m + 1)^2]$ can be a square only when $(n - 3)(n + 1) = 0$.',
+                highlight: true,
+              },
+              {
+                math: '(n - 3)(n + 1) = 0,\\; n \\ge 3 \\implies n = 3 \\quad (R_5^{(3)} = 121 = 11^2)',
+                reason: 'Equality with the upper square occurs uniquely at $n = 3$.',
+              },
+            ],
             math: [
               '(n^2 + m)^2 = n^4 + n^3 - \\tfrac{3}{4} n^2 - \\tfrac{1}{2} n + \\tfrac{1}{4} < M(n)',
               '(n^2 + m + 1)^2 - M(n) = \\frac{(n - 3)(n + 1)}{4} \\ge 0',
@@ -301,6 +522,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Telescoping differences of factorials into valid digits',
+        whyMove:
+          'Factorial-base digits must satisfy $0 \\le f_i \\le i$, so eliminate every negative sign by pairing each $-n!$ with the larger adjacent $+(n + 16)!$ and expanding via the telescoping identity $(k + 1)! - k! = k \\cdot k!$.',
+        lines: [
+          {
+            math: '(k + 1)! - k! = (k + 1 - 1) \\cdot k! = k \\cdot k!',
+            reason: 'Factor out $k!$ so the coefficient $f_k = k$ already meets the legal digit bound $0 \\le k \\le k$.',
+          },
+          {
+            math: '(n + 16)! - n! = \\sum_{k=n}^{n+15} \\bigl((k + 1)! - k!\\bigr) = \\sum_{k=n}^{n+15} k \\cdot k!',
+            reason: 'Telescoping converts each subtracted pair into $16$ maximal nonnegative factorial-base digits.',
+            highlight: true,
+          },
+        ],
         math: [
           '(n + 16)! - n! = \\sum_{k=n}^{n+15} \\bigl((k + 1)! - k!\\bigr) = \\sum_{k=n}^{n+15} k \\cdot k!',
         ],
@@ -311,6 +545,23 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Decompose N into 63 disjoint index blocks',
+        whyMove:
+          'Before reading off $f_i$ from the expanded sum, verify that the index blocks never overlap so no carry can occur, allowing Theorem 3.13 to identify every digit uniquely.',
+        lines: [
+          {
+            math: '1984 = 32 \\cdot 62, \\quad 2000 = 32 \\cdot 62 + 16 \\implies N = 16! + \\sum_{m=1}^{62} \\bigl((32m + 16)! - (32m)!\\bigr)',
+            reason: 'Leave $16!$ alone and group the remaining $124$ terms into $62$ consecutive positive differences.',
+          },
+          {
+            math: 'N = 1 \\cdot 16! + \\sum_{m=1}^{62} \\sum_{k=32m}^{32m+15} k \\cdot k!',
+            reason: 'Apply Step 1 to each pair $(32m + 16)! - (32m)!$; top active index is $j = 32(62) + 15 = 1999$.',
+          },
+          {
+            math: '\\{16\\},\\; [32, 47],\\; [64, 79],\\; \\dots,\\; [1984, 1999] \\text{ pairwise disjoint} \\xrightarrow{\\text{Thm 3.13}} f_i \\text{ read off directly}',
+            reason: 'Because the blocks are disjoint and every digit lies in $[0, i]$, uniqueness in Thm 3.13 fixes every $f_i$.',
+            highlight: true,
+          },
+        ],
         math: [
           'N = 16! + \\sum_{m=1}^{62} \\bigl((32m + 16)! - (32m)!\\bigr) = 1 \\cdot 16! + \\sum_{m=1}^{62} \\sum_{k=32m}^{32m+15} k \\cdot k!',
         ],
@@ -320,6 +571,21 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Evaluate the alternating sum pair by pair',
+        lines: [
+          {
+            math: 'i = 16:\\quad (-1)^{16 - 1} f_{16} = -1',
+            reason: 'Index $16$ is even, so its sign in $\\sum (-1)^{i-1} f_i$ is negative.',
+          },
+          {
+            math: '(-1)^{2t - 1}(2t) + (-1)^{2t}(2t + 1) = -2t + (2t + 1) = +1',
+            reason: 'Each block $[32m, 32m + 15]$ starts at an even index and splits into $8$ pairs contributing $+1$ each.',
+          },
+          {
+            math: '\\sum_{i=1}^{1999} (-1)^{i-1} f_i = 62 \\cdot 8 - 1 = 496 - 1 = 495',
+            reason: 'Combine the $62$ blocks of $+8$ with the $-1$ from $i = 16$.',
+            highlight: true,
+          },
+        ],
         math: [
           'i = 16:\\; (-1)^{15} f_{16} = -1',
           '(-1)^{2t - 1}(2t) + (-1)^{2t}(2t + 1) = -2t + (2t + 1) = +1',
@@ -350,7 +616,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     priority: 'essential',
     page: 114,
     statement:
-      '(a) (*Russia 1999*) In the decimal expansion of $n \\in \\mathbb{Z}_{>0}$, each digit (except the leftmost) is strictly greater than the digit immediately to its left. Find $S(9n)$. (b) (*IMO 1976*) Let $A = S(4444^{4444})$ and $B = S(A)$. Find $S(B)$.',
+      '(a) (Russia 1999) In the decimal expansion of $n \\in \\mathbb{Z}_{>0}$, each digit (except the leftmost) is strictly greater than the digit immediately to its left. Find $S(9n)$. (b) (IMO 1976) Let $A = S(4444^{4444})$ and $B = S(A)$. Find $S(B)$.',
     hint:
       'In (a), compute $9n$ as $10n - n$ and track the single borrow created by strictly increasing digits. In (b), bound the digit count of $4444^{4444}$ to shrink $A, B,$ and $S(B)$ below $18$, then reduce modulo $9$.',
     keyIdea:
@@ -358,6 +624,23 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): Columnwise subtraction 9n = 10n − n',
+        whyMove:
+          'Multiplying a variable digit string by $9$ creates messy carries, whereas rewriting $9n = 10n - n$ lines up adjacent digits $a_i$ above $a_{i+1}$ so the monotonicity $a_i > a_{i+1}$ controls every borrow.',
+        lines: [
+          {
+            math: 'n = \\overline{a_k a_{k-1} \\dots a_1 a_0}, \\qquad 1 \\le a_k < a_{k-1} < \\dots < a_1 < a_0 \\le 9',
+            reason: 'Index digits from right to left so moving left decreases each digit strictly.',
+          },
+          {
+            math: 'k = 0:\\; 9a_0 = 10(a_0 - 1) + (10 - a_0) \\implies S(9a_0) = (a_0 - 1) + (10 - a_0) = 9',
+            reason: 'Check single-digit $n = a_0 \\in \\{1, \\dots, 9\\}$ separately before taking $k \\ge 1$.',
+          },
+          {
+            math: 'k \\ge 1:\\; 10^0:\\; 10 - a_0,\\quad 10^1:\\; a_0 - a_1 - 1,\\quad 10^{i+1}:\\; a_i - a_{i+1} \\; (1 \\le i < k),\\quad 10^{k+1}:\\; a_k',
+            reason: 'Since $a_0 > a_1$ gives $a_0 - 1 \\ge a_1$ and $a_i > a_{i+1}$ for $i \\ge 1$, only column $10^0$ borrows.',
+            highlight: true,
+          },
+        ],
         math: [
           'n = \\overline{a_k a_{k-1} \\dots a_1 a_0}, \\qquad 1 \\le a_k < a_{k-1} < \\dots < a_1 < a_0 \\le 9',
           '\\text{Units } (10^0):\\; 10 - a_0, \\quad \\text{Tens } (10^1):\\; a_0 - a_1 - 1, \\quad 10^{i+1} \\; (1 \\le i \\le k-1):\\; a_i - a_{i+1}, \\quad 10^{k+1}:\\; a_k',
@@ -369,6 +652,17 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (a): Telescoping the digit sum of 9n',
+        lines: [
+          {
+            math: 'S(9n) = a_k + \\sum_{i=1}^{k-1} (a_i - a_{i+1}) + (a_0 - a_1 - 1) + (10 - a_0)',
+            reason: 'Sum all $k + 2$ nonnegative digits of $9n$ (the middle sum is empty when $k = 1$).',
+          },
+          {
+            math: '= a_k + (a_1 - a_k) + (a_0 - a_1 - 1) + (10 - a_0) = 9',
+            reason: 'Every variable $a_0, a_1, \\dots, a_k$ cancels in pairs, leaving $S(9n) = 9$.',
+            highlight: true,
+          },
+        ],
         math: [
           'S(9n) = a_k + \\sum_{i=1}^{k-1} (a_i - a_{i+1}) + (a_0 - a_1 - 1) + (10 - a_0) = 9',
         ],
@@ -378,6 +672,23 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b): Bounding S(B) into [1, 12]',
+        whyMove:
+          'Three iterations of $S$ compress a huge power rapidly: bound the number of digits of $4444^{4444}$ via powers of $10$ until $S(B)$ is trapped in an interval shorter than $18$, so modulo $9$ fixes it uniquely.',
+        lines: [
+          {
+            math: 'N = 4444^{4444} < (10^4)^{4444} = 10^{17776} \\implies D_{10}(N) \\le 17776 \\implies A = S(N) \\le 9 \\cdot 17776 = 159{,}984',
+            reason: 'By Thm 3.3(a), $N < 10^{17776}$ has at most $17776$ decimal digits, each at most $9$.',
+          },
+          {
+            math: '1 \\le A \\le 159{,}984 \\implies B = S(A) \\le \\max\\bigl(S(99{,}999),\\, S(149{,}999)\\bigr) = \\max(45, 41) = 45',
+            reason: 'Check both $5$-digit numbers (max at $99{,}999$) and $6$-digit numbers $\\le 159{,}984$ (max at $149{,}999$).',
+          },
+          {
+            math: '1 \\le B \\le 45 \\implies 1 \\le S(B) \\le S(39) = 3 + 9 = 12',
+            reason: 'Every integer in $[40, 45]$ has digit sum $\\le 9$, so $39$ maximizes $S(B)$ on $[1, 45]$.',
+            highlight: true,
+          },
+        ],
         math: [
           'N = 4444^{4444} < (10^4)^{4444} = 10^{17776} \\implies A = S(N) \\le 9 \\cdot 17776 = 159{,}984',
           'B = S(A) \\le S(99{,}999) = 45, \\qquad 1 \\le S(B) \\le S(39) = 3 + 9 = 12',
@@ -388,6 +699,27 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Part (b): Determining S(B) modulo 9',
+        whyMove:
+          'Because $S(m) \\equiv m \\pmod{9}$ is invariant under every iteration of $S$, reduce $4444^{4444}$ modulo $9$ and match the residue against the tight interval $[1, 12]$.',
+        lines: [
+          {
+            math: 'S(B) \\equiv B \\equiv A \\equiv 4444^{4444} \\pmod{9}',
+            reason: 'Apply $S(m) \\equiv m \\pmod{9}$ (Thm 3.8(a)) three times in succession.',
+          },
+          {
+            math: '4444 \\equiv 4+4+4+4 = 16 \\equiv -2 \\pmod{9}, \\qquad (-2)^3 = -8 \\equiv 1 \\pmod{9}',
+            reason: 'Reduce the base to $-2 \\pmod{9}$ and spot the small cycle $(-2)^3 \\equiv 1 \\pmod{9}$.',
+          },
+          {
+            math: '4444 = 3 \\cdot 1481 + 1 \\implies 4444^{4444} \\equiv ((-2)^3)^{1481} \\cdot (-2) \\equiv -2 \\equiv 7 \\pmod{9}',
+            reason: 'Write the exponent modulo $3$ to evaluate the power in one step.',
+          },
+          {
+            math: 'S(B) \\equiv 7 \\pmod{9} \\text{ and } 1 \\le S(B) \\le 12 \\implies S(B) = 7',
+            reason: 'The next member $7 + 9 = 16$ exceeds $12$, so $S(B) = 7$ is uniquely determined.',
+            highlight: true,
+          },
+        ],
         math: [
           'S(B) \\equiv B \\equiv A \\equiv 4444^{4444} \\pmod{9}',
           '4444 \\equiv 16 \\equiv -2 \\pmod{9}, \\quad (-2)^3 = -8 \\equiv 1 \\pmod{9}, \\quad 4444 = 3 \\cdot 1481 + 1',
@@ -406,6 +738,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: "1. Relate S(9n) directly to the carry count c of n + 9n = 10n",
+            whyMove:
+              "Use Theorem 3.9(b) on $n + 9n = 10n$ so $S(n)$ cancels out on both sides, converting the digit sum $S(9n)$ directly into $9$ times the carry count $c$.",
+            lines: [
+              {
+                math: "S(n) + S(9n) - 9c = S(n + 9n) = S(10n) = S(n)",
+                reason: "Apply Thm 3.9(b) in base $10$ and use that multiplying by $10$ appends a $0$ without changing $S$."
+              },
+              {
+                math: "S(9n) = 9c",
+                reason: "Canceling $S(n)$ shows that $S(9n)$ equals $9$ times the borrow count $c$ in $10n - n$.",
+                highlight: true
+              }
+            ],
             math: [
               "S(n) + S(9n) - 9c = S(n + 9n) = S(10n) = S(n) \\implies S(9n) = 9c"
             ],
@@ -422,6 +767,17 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             label: "2. Count exact borrows in the subtraction 10n − n",
+            lines: [
+              {
+                math: "n = \\overline{d_{k-1} \\dots d_1 d_0} \\; (1 \\le d_{k-1} < \\dots < d_0 \\le 9) \\implies 0 - d_0 \\text{ borrows } 1",
+                reason: "Since $d_0 \\ge 1$, column $0$ of $10n - n$ requires a borrow of $1$ from column $1$."
+              },
+              {
+                math: "\\text{Column } 1:\\; (d_0 - 1) - d_1 \\ge 0; \\qquad \\text{Column } j \\ge 2:\\; d_{j-1} - d_j \\ge 1 > 0",
+                reason: "Strict inequality $d_{j-1} > d_j$ stops the borrow at column $1$ (with $d_1 = 0$ if $k = 1$) and prevents any higher borrows.",
+                highlight: true
+              }
+            ],
             math: [
               "d_{k-1} < d_{k-2} < \\cdots < d_1 < d_0 \\implies 0 - d_0 \\text{ borrows } 1",
               "\\text{Column } 1:\\; (d_0 - 1) - d_1 \\ge 0; \\qquad \\text{Column } j \\ge 2:\\; d_{j-1} - d_j \\ge 1 > 0"
@@ -438,6 +794,13 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             label: "3. Conclude S(9n) = 9 immediately",
+            lines: [
+              {
+                math: "c = 1 \\implies S(9n) = 9 \\cdot 1 = 9",
+                reason: "Substitute $c = 1$ into $S(9n) = 9c$ from Step 1 to finish part (a).",
+                highlight: true
+              }
+            ],
             math: [
               "c = 1 \\implies S(9n) = 9 \\cdot 1 = 9"
             ],
@@ -483,6 +846,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Base case and left-prefix induction setup',
+        whyMove:
+          'Because $5^n \\mid 10^n$, prepending a digit $d$ on the left of an $n$-digit multiple of $5^n$ keeps $5^n$ dividing the number while letting us tune the quotient modulo $5$.',
+        lines: [
+          {
+            math: 'N_1 = 5 \\qquad (1\\text{-digit, odd, } 5^1 \\mid 5)',
+            reason: 'Verify the base case $n = 1$ directly.',
+          },
+          {
+            math: 'N = \\overline{a_{n-1}\\dots a_0} = 5^n M \\implies N_d := d \\cdot 10^n + N = d \\cdot 5^n 2^n + 5^n M = 5^n(2^n d + M)',
+            reason: 'For any odd $d \\in \\{1, 3, 5, 7, 9\\}$, $N_d$ is an $(n + 1)$-digit odd-digit integer divisible by $5^n$.',
+            highlight: true,
+          },
+        ],
         math: [
           'N_1 = 5 \\quad (\\text{1-digit, odd, } 5^1 \\mid 5)',
           'N = \\overline{a_{n-1}\\dots a_0} = 5^n M \\implies N_d := d \\cdot 10^n + N = d \\cdot 5^n 2^n + 5^n M = 5^n(2^n d + M)',
@@ -493,6 +869,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Complete residue system modulo 5',
+        whyMove:
+          'To ensure some odd digit $d$ makes $5 \\mid (2^n d + M)$, check that the five odd digits occupy all five residue classes modulo $5$ and that scaling by $2^n$ permutes them bijectively.',
+        lines: [
+          {
+            math: '\\{r \\bmod 5 : r \\in \\{1, 3, 5, 7, 9\\}\\} = \\{0, 1, 2, 3, 4\\}, \\qquad \\gcd(2^n, 5) = 1',
+            reason: 'The five odd digits form a complete residue system modulo $5$, and $2^n$ is coprime to $5$.',
+          },
+          {
+            math: '(2^n d_1 + M) \\equiv (2^n d_2 + M) \\pmod{5} \\implies 5 \\mid 2^n(d_1 - d_2) \\xrightarrow{\\text{Thm 1.8(d)}} 5 \\mid (d_1 - d_2) \\implies d_1 = d_2',
+            reason: 'Distinct odd digits produce $5$ pairwise distinct residues $2^n d + M \\pmod{5}$, covering $0 \\pmod{5}$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\{r \\bmod 5 : r \\in \\{1, 3, 5, 7, 9\\}\\} = \\{0, 1, 2, 3, 4\\}, \\qquad \\gcd(2^n, 5) = 1',
           '5 \\mid 2^n(d_1 - d_2) \\implies 5 \\mid (d_1 - d_2) \\implies d_1 = d_2',
@@ -504,6 +893,17 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Closing the induction and small terms',
+        lines: [
+          {
+            math: '\\exists!\\, d \\in \\{1, 3, 5, 7, 9\\} : 5 \\mid (2^n d + M) \\implies 5^{n+1} \\mid 5^n(2^n d + M) = N_d',
+            reason: 'Choose that unique odd digit $d$ to complete the inductive step (Lem 1.16).',
+            highlight: true,
+          },
+          {
+            math: 'N_1 = 5 \\to N_2 = 75 = 3 \\cdot 5^2 \\to N_3 = 375 = 3 \\cdot 5^3 \\to N_4 = 9375 = 15 \\cdot 5^4',
+            reason: 'Concrete check of the first four terms confirms the recursive construction.',
+          },
+        ],
         math: [
           '\\exists!\\, d \\in \\{1, 3, 5, 7, 9\\} : 5 \\mid (2^n d + M) \\implies 5^{n+1} \\mid N_d',
           'N_1 = 5 \\to N_2 = 75 = 3 \\cdot 5^2 \\to N_3 = 375 = 3 \\cdot 5^3 \\to N_4 = 9375 = 15 \\cdot 5^4',
@@ -520,6 +920,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: "1. Count the domain {1, 3, 5, 7, 9}ⁿ and target ℤ/5ⁿℤ",
+            whyMove:
+              "Notice that there are $5^n$ odd-digit $n$-digit strings and $5^n$ residue classes modulo $5^n$. Showing the reduction map is injective proves both existence and uniqueness at once by Pigeonhole.",
+            lines: [
+              {
+                math: "\\mathcal{S}_n := \\left\\{\\sum_{i=0}^{n-1} d_i 10^i : d_i \\in \\{1, 3, 5, 7, 9\\}\\right\\}",
+                reason: "Because $0 \\notin \\{1, 3, 5, 7, 9\\}$, every element of $\\mathcal{S}_n$ is an $n$-digit positive integer."
+              },
+              {
+                math: "|\\mathcal{S}_n| = 5^n = |\\mathbb{Z}/5^n\\mathbb{Z}|",
+                reason: "Matching cardinalities mean injectivity of $N \\mapsto N \\bmod 5^n$ automatically implies bijectivity.",
+                highlight: true
+              }
+            ],
             math: [
               "\\mathcal{S}_n := \\left\\{\\sum_{i=0}^{n-1} d_i 10^i : d_i \\in \\{1, 3, 5, 7, 9\\}\\right\\}, \\qquad |\\mathcal{S}_n| = 5^n = |\\mathbb{Z}/5^n\\mathbb{Z}|"
             ],
@@ -535,6 +948,23 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             label: "2. Prove injectivity modulo 5ⁿ via lowest differing digit",
+            whyMove:
+              "To show two distinct strings cannot agree modulo $5^n$, isolate their lowest differing column $j < n$: dividing $A - B$ by $5^j$ exposes $5 \\mid 2^j(a_j - b_j)$ just as in Theorem 3.1.",
+            lines: [
+              {
+                math: "A, B \\in \\mathcal{S}_n,\\; A \\neq B,\\; A \\equiv B \\pmod{5^n} \\implies \\text{least } j \\in \\{0, \\dots, n - 1\\} \\text{ with } a_j \\neq b_j",
+                reason: "By Well-Ordering, two distinct strings have a smallest differing digit index $j < n$."
+              },
+              {
+                math: "A - B = 10^j (a_j - b_j) + 10^{j+1} Q, \\qquad 5^{j+1} \\mid 5^n \\mid (A - B)",
+                reason: "Matching digits below $j$ cancel, and $j + 1 \\le n$ gives $5^{j+1} \\mid (A - B)$."
+              },
+              {
+                math: "5^{j+1} \\mid 5^j \\bigl(2^j(a_j - b_j) + 5 \\cdot 2^{j+1} Q\\bigr) \\implies 5 \\mid 2^j(a_j - b_j) \\xrightarrow{\\text{Thm 1.8(d)}} 5 \\mid (a_j - b_j)",
+                reason: "Divide by $5^j$, drop the multiple of $5$, and cancel $\\gcd(2^j, 5) = 1$.",
+                highlight: true
+              }
+            ],
             math: [
               "A \\equiv B \\pmod{5^n},\\; A \\neq B \\implies \\text{least } j < n \\text{ with } a_j \\neq b_j",
               "5^{j+1} \\mid (A - B) \\implies 5 \\mid 2^j (a_j - b_j) \\implies 5 \\mid (a_j - b_j)"
@@ -552,6 +982,17 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             label: "3. Pigeonhole yields existence and uniqueness modulo 5ⁿ",
+            lines: [
+              {
+                math: "a_j, b_j \\in \\{1, 3, 5, 7, 9\\} \\text{ distinct} \\implies |a_j - b_j| \\in \\{2, 4, 6, 8\\} \\implies 5 \\nmid (a_j - b_j)",
+                reason: "No two distinct odd digits differ by a multiple of $5$, contradicting Step 2."
+              },
+              {
+                math: "\\mathcal{S}_n \\xrightarrow{\\sim} \\mathbb{Z}/5^n\\mathbb{Z} \\implies \\exists!\\, N \\in \\mathcal{S}_n \\text{ with } N \\equiv 0 \\pmod{5^n}",
+                reason: "An injective map between finite sets of equal size $5^n$ is bijective, hitting $0 \\pmod{5^n}$ once.",
+                highlight: true
+              }
+            ],
             math: [
               "a_j, b_j \\in \\{1, 3, 5, 7, 9\\} \\text{ distinct} \\implies 5 \\nmid (a_j - b_j) \\implies \\mathcal{S}_n \\xrightarrow{\\sim} \\mathbb{Z}/5^n\\mathbb{Z}"
             ],
@@ -598,6 +1039,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Describing S via base-3 digits in {0, 1}',
+        whyMove:
+          'Translate "sum of distinct powers of $3$" into a digit constraint in base $3$: each coefficient $\\varepsilon_i$ lies in $\\{0, 1\\}$, which is the exact digit alphabet of binary.',
+        lines: [
+          {
+            math: 'S = \\left\\{\\sum_{i=0}^{m} \\varepsilon_i 3^i > 0 : \\varepsilon_i \\in \\{0, 1\\}\\right\\}',
+            reason: 'Choosing a nonempty subset of distinct powers $3^i$ means setting base-$3$ digits in $\\{0, 1\\}$.',
+          },
+          {
+            math: '\\Phi\\!\\left(\\sum_{i=0}^{m} \\varepsilon_i 2^i\\right) := \\sum_{i=0}^{m} \\varepsilon_i 3^i \\qquad (\\Phi : \\mathbb{Z}_{>0} \\xrightarrow{\\sim} S)',
+            reason: 'Uniqueness of base-$2$ and base-$3$ expansions (Thm 3.1) makes $\\Phi$ well-defined and bijective.',
+            highlight: true,
+          },
+        ],
         math: [
           'S = \\left\\{\\sum_{i=0}^{m} \\varepsilon_i 3^i > 0 : \\varepsilon_i \\in \\{0, 1\\}\\right\\}, \\qquad \\Phi\\!\\left(\\sum_{i=0}^{m} \\varepsilon_i 2^i\\right) := \\sum_{i=0}^{m} \\varepsilon_i 3^i',
         ],
@@ -607,6 +1061,23 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Verifying that Φ is strictly increasing',
+        whyMove:
+          'A bijection alone does not guarantee that $\\Phi(100)$ is the $100$-th term; verify strict monotonicity by comparing two binary strings at their highest differing bit $r$.',
+        lines: [
+          {
+            math: '1 \\le j < k \\implies \\text{highest differing bit } r \\text{ has } \\varepsilon_r(j) = 0,\\; \\varepsilon_r(k) = 1',
+            reason: 'Because $2^r > \\sum_{i=0}^{r-1} 2^i = 2^r - 1$, the larger integer $k$ must carry the $1$ at bit $r$.',
+          },
+          {
+            math: '\\Phi(k) - \\Phi(j) \\ge 3^r - \\sum_{i=0}^{r-1} 3^i = 3^r - \\frac{3^r - 1}{2} = \\frac{3^r + 1}{2} > 0',
+            reason: 'Matched digits above $r$ cancel, and even maximal lower digits $1$ in $j$ cannot overtake $3^r$.',
+          },
+          {
+            math: '\\Phi(1) < \\Phi(2) < \\dots < \\Phi(k) < \\dots \\implies \\text{the } k\\text{-th term of } S \\text{ is } \\Phi(k)',
+            reason: 'A strictly increasing bijection from $\\mathbb{Z}_{>0}$ onto $S$ enumerates $S$ in ascending order.',
+            highlight: true,
+          },
+        ],
         math: [
           'j < k \\implies \\varepsilon_r(j) = 0,\\; \\varepsilon_r(k) = 1 \\text{ at highest differing bit } r',
           '\\Phi(k) - \\Phi(j) \\ge 3^r - \\sum_{i=0}^{r-1} 3^i = 3^r - \\frac{3^r - 1}{2} = \\frac{3^r + 1}{2} > 0',
@@ -618,6 +1089,17 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Evaluating Φ(100) via binary conversion',
+        lines: [
+          {
+            math: '100 = 64 + 32 + 4 = 2^6 + 2^5 + 2^2 = (1100100)_2',
+            reason: 'Decompose $100$ greedily into distinct powers of $2$ (Def 3.2).',
+          },
+          {
+            math: '\\Phi(100) = (1100100)_3 = 3^6 + 3^5 + 3^2 = 729 + 243 + 9 = 981',
+            reason: 'Replace each base $2$ by base $3$ and evaluate the sum.',
+            highlight: true,
+          },
+        ],
         math: [
           '100 = 64 + 32 + 4 = (1100100)_2',
           '\\Phi(100) = (1100100)_3 = 3^6 + 3^5 + 3^2 = 729 + 243 + 9 = 981',
@@ -658,6 +1140,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Upgrading 11111 ∣ N to 99999 ∣ N',
+        whyMove:
+          'Check the digit sum of a $10$-digit pandigital number first: spotting the free factor $9$ upgrades the awkward divisor $11111$ into $99999 = 10^5 - 1$, where $10^5 \\equiv 1$ simplifies everything.',
+        lines: [
+          {
+            math: 'N := \\overline{abcdefghij} \\;(\\text{digits } 0\\text{–}9 \\text{ once each}) \\implies S(N) = 0 + 1 + \\dots + 9 = 45 \\implies 9 \\mid N',
+            reason: 'By Thm 3.8(a), every $10$-digit pandigital number is divisible by $9$.',
+          },
+          {
+            math: 'S(11111) = 5 \\implies 3 \\nmid 11111 \\implies \\gcd(9, 11111) = 1 \\xrightarrow{\\text{Thm 1.8(c)}} 9 \\cdot 11111 = 99999 \\mid N',
+            reason: 'Coprimality combines $9 \\mid N$ and $11111 \\mid N$ into divisibility by $99999 = 10^5 - 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           'N := \\overline{abcdefghij} \\;(\\text{all 10 digits distinct}), \\qquad S(N) = 0 + 1 + \\dots + 9 = 45 \\implies 9 \\mid N',
           '\\gcd(9, 11111) = 1 \\implies 9 \\cdot 11111 = 99999 \\mid N',
@@ -668,6 +1163,23 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Splitting into five-digit blocks X + Y = 99999',
+        whyMove:
+          'Because $99999 = 10^5 - 1$, split the $10$ digits into two $5$-digit blocks $X$ and $Y$ (base $10^5$) so $N \\equiv X + Y \\pmod{99999}$ and size bounds pin $X + Y$ to one value.',
+        lines: [
+          {
+            math: 'X := \\overline{abcde},\\; Y := \\overline{fghij} \\implies N = 10^5 X + Y = (10^5 - 1)X + (X + Y) \\equiv X + Y \\pmod{99999}',
+            reason: 'Reduce $10^5 \\equiv 1 \\pmod{99999}$ (Thm 3.7(b) in base $10^5$).',
+          },
+          {
+            math: '0 < X \\le 98765 < 99999,\\quad 0 < Y \\le 98765 < 99999 \\implies 0 < X + Y < 2 \\cdot 99999',
+            reason: 'Distinct digits prevent either $5$-digit block from reaching $99999$ or equaling $0$.',
+          },
+          {
+            math: '99999 \\mid (X + Y) \\text{ and } 0 < X + Y < 2 \\cdot 99999 \\implies X + Y = 99999',
+            reason: 'The sole multiple of $99999$ inside $(0, 2 \\cdot 99999)$ is $99999$ itself.',
+            highlight: true,
+          },
+        ],
         math: [
           'X := \\overline{abcde},\\; Y := \\overline{fghij}: \\quad N = 10^5 X + Y \\equiv X + Y \\equiv 0 \\pmod{99999}',
           '0 < X + Y < 2 \\cdot 99999 \\implies X + Y = 99999',
@@ -678,6 +1190,23 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Distinct digits forbid carries in X + Y = 99999',
+        whyMove:
+          'Test whether column addition $X + Y = 99999$ can carry: inspecting the rightmost carrying column exposes a sum of $19$, which two distinct digits can never reach.',
+        lines: [
+          {
+            math: '\\text{Rightmost carrying column (incoming carry } 0\\text{)}: \\quad u + v = 9 + 10 = 19',
+            reason: 'To output digit $9$ while generating a carry of $1$ with no incoming carry, the column sum must be $19$.',
+          },
+          {
+            math: 'u, v \\in \\{0, \\dots, 9\\} \\text{ distinct} \\implies u + v \\le 8 + 9 = 17 < 19 \\quad (\\text{contradiction})',
+            reason: 'No pair of distinct decimal digits sums to $19$, so zero carries occur in $X + Y = 99999$.',
+          },
+          {
+            math: 'a + f = b + g = c + h = d + i = e + j = 9',
+            reason: 'With zero carries across all five columns, every vertical pair sums to $9$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{Distinct digits} \\implies \\text{max column sum } 8 + 9 = 17 < 19 \\implies \\text{no carries}',
           'a + f = b + g = c + h = d + i = e + j = 9',
@@ -689,6 +1218,21 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Counting valid arrangements and excluding a = 0',
+        lines: [
+          {
+            math: '\\text{5 pairs: } \\{0, 9\\},\\; \\{1, 8\\},\\; \\{2, 7\\},\\; \\{3, 6\\},\\; \\{4, 5\\} \\implies 5! \\cdot 2^5 = 120 \\cdot 32 = 3840 \\text{ strings}',
+            reason: 'Permute the $5$ pairs across columns in $5!$ ways and orient each pair vertically in $2^5$ ways.',
+          },
+          {
+            math: 'X + Y = 99999 \\implies N = 99999 X + 99999 = 99999(X + 1) \\implies 11111 \\mid N',
+            reason: 'Verify sufficiency: every such pandigital string is automatically divisible by $99999$ and hence by $11111$.',
+          },
+          {
+            math: 'a \\neq 0 \\text{ removes } \\frac{1}{10} \\text{ of strings by symmetry} \\implies \\frac{9}{10} \\cdot 3840 = 3456',
+            reason: 'All $10$ digits appear equally often in the leading slot $a$ ($384$ strings start with $0$), leaving $3456$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{5 pairs: } \\{0, 9\\},\\; \\{1, 8\\},\\; \\{2, 7\\},\\; \\{3, 6\\},\\; \\{4, 5\\} \\implies 5! \\cdot 2^5 = 120 \\cdot 32 = 3840 \\text{ strings}',
           '\\text{Exclude } a = 0 \\text{ (fraction } \\tfrac{1}{10} \\text{ by symmetry): } \\frac{9}{10} \\cdot 3840 = 3456',
@@ -727,6 +1271,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Criterion for divisibility by 3 in base 9',
+        whyMove:
+          'Compare the divisor $3$ directly against the base $b = 9$: because $3 \\mid 9^1$, every place value from $9^1$ upward vanishes modulo $3$, giving a single-digit trailing test.',
+        lines: [
+          {
+            math: 'N = (a_k \\dots a_1 a_0)_9 = \\sum_{i=0}^{k} a_i 9^i',
+            reason: 'Write $N$ as a base-$9$ digit polynomial (Thm 3.1).',
+          },
+          {
+            math: '3 \\mid 9^1 \\xrightarrow{\\text{Thm 3.7(d)}} N \\equiv a_0 \\pmod{3} \\iff \\bigl(3 \\mid N \\iff 3 \\mid a_0\\bigr)',
+            reason: 'Every term $a_i 9^i$ ($i \\ge 1$) is divisible by $3$, leaving only the units digit $a_0$.',
+            highlight: true,
+          },
+        ],
         math: [
           'N = \\sum_{i=0}^{k} a_i 9^i = (a_k \\dots a_1 a_0)_9, \\qquad 3 \\mid 9^1 \\implies N \\equiv a_0 \\pmod{3}',
         ],
@@ -736,6 +1293,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Criterion for divisibility by 8 in base 9',
+        whyMove:
+          'Recognize $8 = 9 - 1$: just as $9 = 10 - 1$ governs the digit sum in base $10$, $b - 1 = 8$ governs the base-$9$ digit sum via Theorem 3.7(b).',
+        lines: [
+          {
+            math: '9 \\equiv 1 \\pmod{8} \\implies 9^i \\equiv 1^i = 1 \\pmod{8} \\quad (\\forall\\, i \\ge 0)',
+            reason: 'Every power of the base $9$ reduces to $1$ modulo $8$.',
+          },
+          {
+            math: 'N = \\sum_{i=0}^{k} a_i 9^i \\equiv \\sum_{i=0}^{k} a_i = S_9(N) \\pmod{8} \\iff \\bigl(8 \\mid N \\iff 8 \\mid S_9(N)\\bigr)',
+            reason: 'Apply Thm 3.7(b) with $b = 9$ and $d = 8$ to equate divisibility with the base-$9$ digit sum.',
+            highlight: true,
+          },
+        ],
         math: [
           '8 \\mid (9 - 1) \\implies N \\equiv \\sum_{i=0}^{k} a_i = S_9(N) \\pmod{8}',
         ],
@@ -746,6 +1316,17 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Testing (447836)₉ against both criteria',
+        lines: [
+          {
+            math: 'N = (447836)_9:\\quad a_0 = 6 = 3 \\cdot 2 \\implies 3 \\mid N',
+            reason: 'The base-$9$ units digit $6$ is divisible by $3$, passing Step 1.',
+          },
+          {
+            math: 'S_9(N) = 4 + 4 + 7 + 8 + 3 + 6 = 32 = 8 \\cdot 4 \\implies 8 \\mid N \\quad (\\text{and } 24 \\mid N)',
+            reason: 'The base-$9$ digit sum $32$ is divisible by $8$, passing Step 2; coprimality gives $24 \\mid N$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a_0 = 6 \\; (3 \\mid 6) \\implies 3 \\mid N',
           'S_9(N) = 4 + 4 + 7 + 8 + 3 + 6 = 32 = 8 \\cdot 4 \\implies 8 \\mid N',
@@ -783,6 +1364,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): Digit-sum invariance under reversal',
+        whyMove:
+          'Because $N \\equiv S(N) \\pmod{9}$ depends only on the multiset of digits and not their positions, compare $S(N)$ with $S(\\operatorname{rev}(N))$ directly.',
+        lines: [
+          {
+            math: 'N = \\sum_{i=0}^{k} a_i 10^i, \\qquad \\operatorname{rev}(N) = \\sum_{i=0}^{k} a_{k-i} 10^i',
+            reason: 'Trailing zeros of $N$ become leading zeros in $\\operatorname{rev}(N)$ and contribute $0$ to the digit sum.',
+          },
+          {
+            math: 'N \\equiv S(N) = \\sum_{i=0}^{k} a_i = S(\\operatorname{rev}(N)) \\equiv \\operatorname{rev}(N) \\pmod{9} \\implies 9 \\mid (N - \\operatorname{rev}(N))',
+            reason: 'Reversing only reorders the sum of digits, so Thm 3.8(a) forces equal residues modulo $9$.',
+            highlight: true,
+          },
+        ],
         math: [
           'N = \\overline{a_k \\dots a_1 a_0}, \\qquad \\operatorname{rev}(N) = \\sum_{i=0}^{k} a_{k-i} 10^i',
           'N \\equiv S(N) = S(\\operatorname{rev}(N)) \\equiv \\operatorname{rev}(N) \\pmod{9} \\implies 9 \\mid (N - \\operatorname{rev}(N))',
@@ -793,6 +1387,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (b): Mirror indices have opposite parity',
+        whyMove:
+          'Index a $2m$-digit palindrome from $0$ to $2m - 1$: every digit pairs with its mirror twin at an index whose sum with $i$ is odd, forcing opposite signs in the $11$-test.',
+        lines: [
+          {
+            math: 'P = \\overline{a_{2m-1} a_{2m-2} \\dots a_1 a_0}, \\qquad a_{2m-1-i} = a_i \\quad (0 \\le i \\le m - 1)',
+            reason: 'An even-length palindrome splits cleanly into $m$ mirror pairs with no lone center digit.',
+          },
+          {
+            math: '(2m - 1 - i) + i = 2m - 1 \\text{ (odd)} \\implies (-1)^{2m-1-i} = -(-1)^i',
+            reason: 'Two integers with an odd sum have opposite parity, so their alternating signs negate each other.',
+            highlight: true,
+          },
+        ],
         math: [
           'P = \\overline{a_{2m-1} a_{2m-2} \\dots a_1 a_0}, \\qquad a_{2m-1-i} = a_i \\quad (0 \\le i \\le m - 1)',
           '(2m - 1 - i) + i = 2m - 1 \\text{ (odd)} \\implies (-1)^{2m-1-i} = -(-1)^i',
@@ -804,6 +1411,17 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Cancellation of the alternating digit sum',
+        lines: [
+          {
+            math: 'S_{\\text{alt}}(P) = \\sum_{i=0}^{m-1} \\bigl((-1)^i a_i + (-1)^{2m-1-i} a_{2m-1-i}\\bigr) = \\sum_{i=0}^{m-1} \\bigl((-1)^i - (-1)^i\\bigr) a_i = 0',
+            reason: 'Substitute $a_{2m-1-i} = a_i$ and $(-1)^{2m-1-i} = -(-1)^i$ so all $m$ pairs vanish identically.',
+          },
+          {
+            math: 'P \\equiv S_{\\text{alt}}(P) = 0 \\pmod{11} \\implies 11 \\mid P',
+            reason: 'By Thm 3.8(b), zero alternating digit sum proves $11 \\mid P$.',
+            highlight: true,
+          },
+        ],
         math: [
           'S_{\\text{alt}}(P) = \\sum_{i=0}^{m-1} \\bigl((-1)^i a_i + (-1)^{2m-1-i} a_{2m-1-i}\\bigr) = \\sum_{i=0}^{m-1} \\bigl((-1)^i - (-1)^i\\bigr) a_i = 0',
           'P \\equiv S_{\\text{alt}}(P) = 0 \\pmod{11} \\implies 11 \\mid P',
@@ -842,6 +1460,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Computing the change W\' − W in the check sum',
+        whyMove:
+          'An error escapes detection if and only if the new weighted sum $W\'$ stays congruent to $W \\equiv 0 \\pmod{11}$, so subtract $W\' - W$ to cancel all eight untouched positions.',
+        lines: [
+          {
+            math: 'W = \\sum_{k=1}^{10} k a_k \\equiv 0 \\pmod{11}, \\qquad 1 \\le i < j \\le 10 \\; (\\text{by symmetry})',
+            reason: 'Without loss of generality assume $i < j$; the remaining eight terms of $W\'$ match $W$.',
+          },
+          {
+            math: 'W\' - W = (i a_j + j a_i) - (i a_i + j a_j) = (j - i)(a_i - a_j)',
+            reason: 'Group terms by $a_i$ and $a_j$ to factor the change cleanly into two differences.',
+            highlight: true,
+          },
+        ],
         math: [
           'W = \\sum_{k=1}^{10} k a_k \\equiv 0 \\pmod{11}',
           'W\' - W = (i a_j + j a_i) - (i a_i + j a_j) = (j - i)(a_i - a_j)',
@@ -852,6 +1483,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Bounding both factors away from multiples of 11',
+        whyMove:
+          'Check the strict size bounds on both factors $j - i$ and $a_i - a_j$: neither can equal $0$ or reach $11$, keeping both indivisible by $11$.',
+        lines: [
+          {
+            math: '1 \\le i < j \\le 10 \\implies 1 \\le j - i \\le 9 \\implies 11 \\nmid (j - i)',
+            reason: 'The position gap is a positive integer strictly smaller than $11$.',
+          },
+          {
+            math: 'a_i, a_j \\in \\{0, \\dots, 10\\},\\; a_i \\neq a_j \\implies 1 \\le |a_i - a_j| \\le 10 \\implies 11 \\nmid (a_i - a_j)',
+            reason: 'Even when $a_{10} = \\mathrm{X} = 10$, two distinct symbols differ by at least $1$ and at most $10$.',
+            highlight: true,
+          },
+        ],
         math: [
           '1 \\le i < j \\le 10 \\implies 1 \\le j - i \\le 9 \\implies 11 \\nmid (j - i)',
           'a_i, a_j \\in \\{0, \\dots, 10\\},\\; a_i \\neq a_j \\implies 1 \\le |a_i - a_j| \\le 10 \\implies 11 \\nmid (a_i - a_j)',
@@ -863,6 +1507,17 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Applying Euclid\'s Lemma for the prime 11',
+        lines: [
+          {
+            math: '11 \\text{ prime},\\; 11 \\nmid (j - i),\\; 11 \\nmid (a_i - a_j) \\xrightarrow{\\text{Lem 2.6}} 11 \\nmid (j - i)(a_i - a_j) = W\' - W',
+            reason: 'Euclid\'s Lemma forbids a prime from dividing a product without dividing one of the factors.',
+          },
+          {
+            math: 'W\' \\not\\equiv W \\equiv 0 \\pmod{11}',
+            reason: 'Hence the corrupted ISBN fails the check congruence, detecting the transposition.',
+            highlight: true,
+          },
+        ],
         math: [
           '11 \\text{ prime} \\implies 11 \\nmid (j - i)(a_i - a_j) \\implies W\' \\not\\equiv W \\equiv 0 \\pmod{11}',
         ],
@@ -899,6 +1554,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): Factoring 111111 into 3-digit blocks',
+        whyMove:
+          'Split the $6$-digit repunit into two identical $3$-digit blocks $111 \\cdot 1001$ so both factors break immediately via $111 = 3 \\cdot 37$ and the benchmark identity $1001 = 7 \\cdot 11 \\cdot 13$.',
+        lines: [
+          {
+            math: 'R_6 = 111111 = 111 \\cdot 1000 + 111 = 111 \\cdot 1001',
+            reason: 'Factor out the repeated $3$-digit block $111$ (Def 3.10).',
+          },
+          {
+            math: '111 = 3 \\cdot 37, \\quad 1001 = 7 \\cdot 11 \\cdot 13 \\implies R_6 = 3 \\cdot 7 \\cdot 11 \\cdot 13 \\cdot 37',
+            reason: 'All five factors are prime (Thm 3.8(c) and $3 \\cdot 37 = 111$), completing the prime factorization.',
+            highlight: true,
+          },
+        ],
         math: [
           'R_6 = 111111 = 111 \\cdot 1001 = (3 \\cdot 37) \\cdot (7 \\cdot 11 \\cdot 13) = 3 \\cdot 7 \\cdot 11 \\cdot 13 \\cdot 37',
         ],
@@ -908,6 +1576,19 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (b): Difference-of-squares factorization in base 9',
+        whyMove:
+          'Rewrite the base-$9$ repunit in closed form $(9^n - 1)/8$: spotting $9^n = (3^n)^2$ splits the numerator into consecutive even factors $3^n - 1$ and $3^n + 1$, absorbing two factors of $2$ from $8$.',
+        lines: [
+          {
+            math: 'R_n^{(9)} = \\sum_{j=0}^{n-1} 9^j = \\frac{9^n - 1}{9 - 1} = \\frac{(3^n)^2 - 1}{8}',
+            reason: 'Apply the geometric-series repunit formula (Def 3.10) and rewrite $9^n = (3^n)^2$.',
+          },
+          {
+            math: '= \\frac{(3^n - 1)(3^n + 1)}{8} = \\frac{1}{2} \\left(\\frac{3^n - 1}{2}\\right) \\left(\\frac{3^n + 1}{2}\\right)',
+            reason: 'Factor as a difference of squares and split $8 = 2 \\cdot 2 \\cdot 2$ across the two even factors.',
+            highlight: true,
+          },
+        ],
         math: [
           'R_n^{(9)} = \\frac{9^n - 1}{9 - 1} = \\frac{(3^n - 1)(3^n + 1)}{8} = \\frac{1}{2} \\left(\\frac{3^n - 1}{2}\\right) \\left(\\frac{3^n + 1}{2}\\right)',
         ],
@@ -918,6 +1599,17 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Identifying k = (3ⁿ − 1)/2 and checking small n',
+        lines: [
+          {
+            math: '3^n \\ge 3 \\text{ odd} \\implies k := \\frac{3^n - 1}{2} \\in \\mathbb{Z}_{>0}, \\qquad \\frac{3^n + 1}{2} = k + 1',
+            reason: 'Check integrality and positivity explicitly: $3^n - 1 \\ge 2$ is even, and $(3^n + 1)/2$ exceeds $k$ by $1$.',
+          },
+          {
+            math: 'R_n^{(9)} = \\frac{k(k + 1)}{2} \\qquad \\left(R_1^{(9)} = 1 = \\tfrac{1\\cdot 2}{2},\\; R_2^{(9)} = 10 = \\tfrac{4\\cdot 5}{2},\\; R_3^{(9)} = 91 = \\tfrac{13\\cdot 14}{2}\\right)',
+            reason: 'Every base-$9$ repunit is triangular, verified directly for $n = 1, 2, 3$.',
+            highlight: true,
+          },
+        ],
         math: [
           'k := \\frac{3^n - 1}{2} \\in \\mathbb{Z}_{>0}, \\qquad \\frac{3^n + 1}{2} = k + 1 \\implies R_n^{(9)} = \\frac{k(k + 1)}{2}',
           'R_1^{(9)} = 1 = \\frac{1 \\cdot 2}{2}, \\quad R_2^{(9)} = 10 = \\frac{4 \\cdot 5}{2}, \\quad R_3^{(9)} = 91 = \\frac{13 \\cdot 14}{2}',
@@ -957,6 +1649,23 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): Finding the missing digit modulo 9',
+        whyMove:
+          'When nine of the ten distinct digits $0\\text{–}9$ appear once each, their sum is $45 - d$, so evaluating $2^{29} \\pmod{9}$ via Theorem 3.8(a) isolates the missing digit $d$ without computing $2^{29}$.',
+        lines: [
+          {
+            math: 'S(2^{29}) = (0 + 1 + \\dots + 9) - d = 45 - d \\equiv -d \\pmod{9}',
+            reason: 'The nine distinct digits sum to $45 - d$, and $45 = 9 \\cdot 5 \\equiv 0 \\pmod{9}$.',
+          },
+          {
+            math: '2^6 = 64 \\equiv 1 \\pmod{9} \\implies 2^{29} = (2^6)^4 \\cdot 2^5 \\equiv 1^4 \\cdot 32 \\equiv 5 \\pmod{9}',
+            reason: 'Use the small power cycle $2^6 \\equiv 1 \\pmod{9}$ to reduce $2^{29}$ mentally.',
+          },
+          {
+            math: '-d \\equiv 5 \\pmod{9} \\implies d \\equiv 4 \\pmod{9} \\quad (0 \\le d \\le 9) \\implies d = 4',
+            reason: 'Because $4$ is the unique digit in $[0, 9]$ congruent to $4 \\pmod{9}$, $d = 4$ is forced.',
+            highlight: true,
+          },
+        ],
         math: [
           'S(2^{29}) = (0 + 1 + \\dots + 9) - d = 45 - d \\equiv -d \\pmod{9}',
           '2^6 = 64 \\equiv 1 \\pmod{9} \\implies 2^{29} = (2^6)^4 \\cdot 2^5 \\equiv 1^4 \\cdot 32 \\equiv 5 \\pmod{9}',
@@ -969,6 +1678,23 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (b): Bounding the number of base-7 digits',
+        whyMove:
+          'Because $10^k$ grows faster than $2 \\cdot 7^k$, isolate the leading term $(10^k - 2 \\cdot 7^k)a_k$ against the maximal lower-digit tail to cap the base-$7$ length before searching.',
+        lines: [
+          {
+            math: '(10^k - 2 \\cdot 7^k) a_k = \\sum_{i=0}^{k-1} a_i (2 \\cdot 7^i - 10^i) \\le 6 \\sum_{i=0}^{k-1} 2 \\cdot 7^i = 2(7^k - 1)',
+            reason: 'Drop $-a_i 10^i \\le 0$, cap each base-$7$ digit $a_i \\le 6$ (Thm 3.1), and sum the geometric series.',
+          },
+          {
+            math: 'k \\ge 4:\\; 10^k > 4 \\cdot 7^k \\;(\\text{base } 10^4 = 10000 > 9604 = 4 \\cdot 7^4) \\implies (10^k - 2 \\cdot 7^k) a_k > 2 \\cdot 7^k > 2(7^k - 1)',
+            reason: 'Induction multiplying LHS by $10$ and RHS by $7$ rules out every $k \\ge 4$ since $a_k \\ge 1$.',
+          },
+          {
+            math: 'k = 3:\\; 314a + 2b = 4c + d \\quad (a \\ge 1 \\implies \\text{LHS} \\ge 314 > 30 \\ge \\text{RHS}) \\implies k \\le 2',
+            reason: 'Substituting $k = 3$ with $0 \\le b, c, d \\le 6$ also fails, capping $N$ at $3$ base-$7$ digits.',
+            highlight: true,
+          },
+        ],
         math: [
           '(10^k - 2 \\cdot 7^k) a_k = \\sum_{i=0}^{k-1} a_i (2 \\cdot 7^i - 10^i) \\le 6 \\sum_{i=0}^{k-1} 2 \\cdot 7^i = 2(7^k - 1)',
           'k \\ge 4: \\; 10^4 = 10000 > 9604 = 4 \\cdot 7^4 \\implies (10^k - 2 \\cdot 7^k) a_k > 2 \\cdot 7^k > 2(7^k - 1)',
@@ -981,6 +1707,21 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b): Maximizing over 3-digit base-7 solutions',
+        lines: [
+          {
+            math: '100a + 10b + c = 2(49a + 7b + c) \\iff 2a = 4b + c \\qquad (1 \\le a \\le 6,\\; 0 \\le b, c \\le 6)',
+            reason: 'Simplify the $3$-digit base-$7$ equation; any $1$- or $2$-digit number is $< 49$.',
+          },
+          {
+            math: 'a = 6 \\implies 4b + c = 12 \\; (0 \\le b, c \\le 6) \\implies (b, c) \\in \\{(3, 0),\\; (2, 4)\\}',
+            reason: 'Maximize the leading digit $a = 6$ first (since $a \\le 5$ gives $< (600)_7 = 294$); $b = 1$ needs $c = 8 > 6$.',
+          },
+          {
+            math: '(630)_7 = 6 \\cdot 49 + 3 \\cdot 7 = 315 > (624)_7 = 312, \\qquad 630 = 2 \\cdot 315',
+            reason: 'Compare the two maximal candidates and verify that $N = 315$ is the largest $7\\text{–}10$ double.',
+            highlight: true,
+          },
+        ],
         math: [
           '100a + 10b + c = 2(49a + 7b + c) \\iff 2a = 4b + c',
           'a = 6 \\implies 4b + c = 12 \\; (0 \\le b, c \\le 6) \\implies (b, c) \\in \\{(3, 0), (2, 4)\\}',

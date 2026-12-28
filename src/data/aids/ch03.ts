@@ -225,7 +225,7 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '3/thm-3.12': {
     whyItWorks:
-      'Since $R_n = (10^n - 1)/9$, a prime $p \\notin \\{2, 3, 5\\}$ divides $R_n$ if and only if $10^n \\equiv 1 \\pmod p$, meaning $\\operatorname{ord}_p(10) \\mid n$. For $p = 3$, the denominator $9$ cancels two factors of $3$ from $v_3(10^n - 1)$ and leaves $v_3(R_n) = v_3(n)$.',
+      'Since $R_n = (10^n - 1)/9$, a prime $p \\notin \\{2, 3, 5\\}$ divides $R_n$ if and only if $10^n \\equiv 1 \\pmod p$, meaning $\\operatorname{ord}_p(10) \\mid n$. For $p = 3$, dividing by $9$ removes two copies of $3$ from $10^n - 1$ (subtracting $2$ from $v_3(10^n - 1)$) and leaves $v_3(R_n) = v_3(n)$.',
     toyExample: {
       title: 'Testing Powers of 3 and 7 Against Rₙ',
       setup: 'Evaluate $v_3(R_{18})$ (with $18 = 3^2 \\cdot 2$) and compute $\\operatorname{ord}_7(10)$:',

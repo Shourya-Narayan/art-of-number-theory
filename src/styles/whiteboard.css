@@ -119,14 +119,27 @@
 
 .algebraic-viewport > div {
   width: 100%;
-  max-width: 960px;
+  max-width: 1240px;
   margin-inline: auto;
   zoom: calc(var(--content-zoom, 1) * var(--reading-scale, 1));
 }
 
-/* Optimal textbook reading measure (~68-76ch at 15.5px Inter) for proof reading */
+/* Wide desktop reading measure so proofs and display math use the full non-rail canvas */
 #algebraicWhiteboard.algebraic-viewport:not(.split-pane) > div {
-  max-width: 780px;
+  max-width: 1240px;
+}
+
+/* Reserve only the right ProofOutlineRail lane on xl desktops so the left margin is not wasted */
+@media (min-width: 1280px) {
+  .whiteboard-stage:not(.notes-open) #algebraicWhiteboard.algebraic-viewport:not(.split-pane):not(.has-interactive-bridge) {
+    padding-left: 36px;
+    padding-right: 224px;
+  }
+}
+
+/* Interactive flowchart Bridges use a wide canvas measure so diagrams never crowd */
+#algebraicWhiteboard.algebraic-viewport.has-interactive-bridge:not(.split-pane) > div {
+  max-width: 1240px;
 }
 
 .algebraic-viewport.has-mode-toggle {

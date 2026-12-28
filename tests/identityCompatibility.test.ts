@@ -32,7 +32,7 @@ import {
   type StorageLike,
 } from '../src/lib/localStudyStore.ts';
 import { BLUEPRINT_LIMITS, toSafeItemKey } from '../src/lib/studyValidation.ts';
-import { addedCurriculumItems, addedLiveUpgrades } from './fixtures/phase1-relations.ts';
+import { addedCurriculumItems, addedLiveUpgrades, retiredCurriculumItems } from './fixtures/phase1-relations.ts';
 
 const FIXTURE_PATH = path.resolve(process.cwd(), 'tests', 'fixtures', 'phase1-baseline.json');
 
@@ -40,6 +40,10 @@ test('the inspector resolves each canonical ID and saved hash to exactly one sou
   const fixture = JSON.parse(fs.readFileSync(FIXTURE_PATH, 'utf8')) as CompatibilityFixture;
   const matchedIds = (query: string) => resolveMatches(query).matches.map(getContentId);
   for (const { contentId, publicHash } of fixture.items) {
+    if (contentId in retiredCurriculumItems) {
+      assert.deepEqual(matchedIds(contentId), [], `Retired item ${contentId} should not remain in catalog`);
+      continue;
+    }
     assert.deepEqual(matchedIds(contentId), [contentId], contentId);
     assert.deepEqual(matchedIds(publicHash), [contentId], publicHash);
   }
@@ -87,13 +91,13 @@ test('current identity and typed-relation audit reproduces exact curriculum inve
   const report = auditCurriculum(loadRepoAuditInput());
 
   assert.equal(report.ok, true, `Expected clean curriculum audit:\n${formatAuditReport(report)}`);
-  assert.equal(report.counts.items, 550);
+  assert.equal(report.counts.items, 552);
   assert.equal(report.counts.liveItems, 63);
   assert.equal(report.counts.distinctAliases, 62);
   assert.equal(report.counts.repeatedLocalIdCount, 28);
   assert.equal(report.counts.repeatedLocalIdItemCount, 232);
-  assert.equal(report.counts.storageKeys, 550);
-  assert.equal(report.counts.learningAids, 310);
+  assert.equal(report.counts.storageKeys, 552);
+  assert.equal(report.counts.learningAids, 312);
   assert.equal(report.counts.ch12TargetOccurrences, 468);
   assert.deepEqual(report.counts.ch12TargetsBySource, {
     'formula-primary': 11,
@@ -105,21 +109,21 @@ test('current identity and typed-relation audit reproduces exact curriculum inve
     'sprint-day': 75,
   });
   assert.equal(report.counts.pyqRows, 127);
-  assert.equal(report.counts.typedRelations, 1049);
+  assert.equal(report.counts.typedRelations, 1057);
   assert.deepEqual(report.counts.typedRelationsByKind, {
-    requires: 783,
+    requires: 785,
     appliesTo: 47,
-    motivates: 194,
+    motivates: 200,
     generalizes: 15,
     alternativeOf: 5,
     commonlyConfusedWith: 5,
   });
-  assert.equal(report.counts.requiresEdges, 783);
-  assert.equal(report.counts.discoveryRelations, 266);
+  assert.equal(report.counts.requiresEdges, 785);
+  assert.equal(report.counts.discoveryRelations, 272);
   assert.equal(report.counts.discoveryOnlyItems, 40);
   assert.equal(report.counts.isolatedItems, 5);
   assert.equal(report.counts.directExamLinkCount, 149);
-  assert.equal(report.counts.twoHopExamLinkCount, 168);
+  assert.equal(report.counts.twoHopExamLinkCount, 164);
   assert.equal(report.counts.twoHopMultiIntermediateCount, 7);
 
   // Every hard issue bucket must be empty
@@ -143,9 +147,9 @@ test('current identity and typed-relation audit reproduces exact curriculum inve
   // Human-readable output includes PASS, actual typed-graph counts, and zero em-dashes
   const formatted = formatAuditReport(report);
   assert.ok(formatted.includes('Status: PASS'));
-  assert.ok(formatted.includes('550'));
-  assert.ok(formatted.includes('1049 (783 requires, 266 discovery)'));
-  assert.ok(formatted.includes('149 direct PYQ links | 168 two-hop PYQ links (7 with multiple intermediates)'));
+  assert.ok(formatted.includes('552'));
+  assert.ok(formatted.includes('1057 (785 requires, 272 discovery)'));
+  assert.ok(formatted.includes('149 direct PYQ links | 164 two-hop PYQ links (7 with multiple intermediates)'));
   assert.ok(formatted.includes('40 discovery-only | 5 isolated'));
   assert.equal(formatted.includes('\u2014'), false);
 });
@@ -168,6 +172,14 @@ test('immutable Stage 1A baseline fixture stays intact outside src/ and every pu
   const currentById = new Map(currentIdentity.items.map((item) => [item.contentId, item]));
   const baselineIds = new Set(baseline.items.map((item) => item.contentId));
   for (const baseItem of baseline.items) {
+    const retired = retiredCurriculumItems[baseItem.contentId as keyof typeof retiredCurriculumItems];
+    if (retired) {
+      assert.equal(currentById.has(baseItem.contentId), false, `Retired item ${baseItem.contentId} must be removed`);
+      assert.equal(currentById.has(retired.mergedInto), true, `Missing merge target ${retired.mergedInto}`);
+      const [chStr, localId] = baseItem.contentId.split('/');
+      assert.equal(getContentId(resolveProofItem(Number(chStr), localId)!), retired.mergedInto);
+      continue;
+    }
     const upgradedLiveId = addedLiveUpgrades[baseItem.contentId as keyof typeof addedLiveUpgrades];
     const expectedItem = upgradedLiveId ? { ...baseItem, liveModuleId: upgradedLiveId } : baseItem;
     assert.deepEqual(currentById.get(baseItem.contentId), expectedItem, `Stage 1A drift on ${baseItem.contentId}`);
@@ -177,7 +189,10 @@ test('immutable Stage 1A baseline fixture stays intact outside src/ and every pu
     .filter((id) => !baselineIds.has(id))
     .sort();
   assert.deepEqual(extraIds, [...addedCurriculumItems].sort());
-  assert.equal(currentIdentity.items.length, baseline.items.length + addedCurriculumItems.length);
+  assert.equal(
+    currentIdentity.items.length,
+    baseline.items.length + addedCurriculumItems.length - Object.keys(retiredCurriculumItems).length
+  );
 
   // Every Stage 1A baseline alias remains intact; extra aliases must match addedLiveUpgrades
   const baselineAliasKeys = new Set(baseline.aliases.map((a) => `${a.contentId}|${a.alias}`));
@@ -331,9 +346,13 @@ test('the initial loader restores every published proof, view, step and alternat
   const fixture = JSON.parse(fs.readFileSync(FIXTURE_PATH, 'utf8')) as CompatibilityFixture;
   for (const entry of [...fixture.items, ...fixture.aliases]) {
     const address = 'legacyHash' in entry ? entry.legacyHash : entry.publicHash;
+    const retired = retiredCurriculumItems[entry.contentId as keyof typeof retiredCurriculumItems];
+    const expectedContentId = retired ? retired.mergedInto : entry.contentId;
     const { item, renderer } = await preloadInitialProof(address);
-    assert.equal(getProofNodeKey(item), entry.contentId, address);
-    assert.equal(toSafeItemKey(item.chapter, item.id), entry.storageKey, address);
+    assert.equal(getProofNodeKey(item), expectedContentId, address);
+    if (!retired) {
+      assert.equal(toSafeItemKey(item.chapter, item.id), entry.storageKey, address);
+    }
     const expectedRendererId =
       'alias' in entry
         ? entry.alias
@@ -349,7 +368,7 @@ test('the initial loader restores every published proof, view, step and alternat
         for (const step of steps.keys()) {
           const hash = formatHash(chapter, id, step, view, solution);
           const restored = await preloadInitialProof(hash);
-          assert.equal(getProofNodeKey(restored.item), entry.contentId, hash);
+          assert.equal(getProofNodeKey(restored.item), expectedContentId, hash);
           assert.equal(restored.view, view, hash);
           assert.equal(restored.stepIdx, step, hash);
           assert.equal(restored.solution, solution, hash);
@@ -831,7 +850,7 @@ test('negative audit: ambiguous targets, alias collisions, self/duplicate relati
   );
 });
 
-test('per-section loader resolves all 550 catalog items and offline chapter bundles cleanly', async () => {
+test('per-section loader resolves all 552 catalog items and offline chapter bundles cleanly', async () => {
   for (const summary of ALL_PROOF_ITEMS) {
     const sections = resolveProofSections(summary);
     assert.ok(sections.length >= 1, `Expected at least one section for ${getContentId(summary)}`);

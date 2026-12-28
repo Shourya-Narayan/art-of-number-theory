@@ -5,8 +5,8 @@ import { CH01_THEORY_ITEMS } from './ch01_theory';
 import type { ProofItemData } from './types';
 
 /**
- * Complete Chapter 1 dataset from ch01.pdf (pages 8–57) + 2 Beginner Bridges:
- * 2 Bridges + 19 Def/Thm/Lem + 7 WE + 6 L1 + 12 L2 (incl. 10 ISI/CMI PYQs) + 5 L3 = 51 verified items.
+ * Complete Chapter 1 dataset from ch01.pdf (pages 8-57) + 2 Beginner Bridges:
+ * 2 Bridges + 21 Def/Thm/Lem + 7 WE + 6 L1 + 12 L2 (incl. 10 ISI/CMI PYQs) + 5 L3 = 53 verified items.
  */
 export const CH01_ITEMS: ProofItemData[] = [
   ...CH01_BRIDGES,

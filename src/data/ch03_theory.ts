@@ -9,6 +9,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton §4.3',
     priority: 'both',
     page: 99,
@@ -74,6 +75,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton §4.3',
     page: 100,
     statement:
@@ -127,6 +129,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton / ISI UGA Benchmark',
     priority: 'essential',
     page: 100,
@@ -183,6 +186,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Real Analysis & Base Systems',
     page: 101,
     statement:
@@ -233,6 +237,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton §4.3 & Formal Analysis',
     priority: 'both',
     page: 101,
@@ -323,6 +328,22 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Binary expansion of 110 and repeated squaring mod 131',
+        whyMove: 'Write the exponent $110$ in binary so six modular squarings generate every power $5^{2^i} \\bmod 131$ needed, switching to small signed residues whenever a value exceeds $131/2$.',
+        lines: [
+          {
+            math: '110 = 64 + 32 + 8 + 4 + 2 = (1101110)_2',
+            reason: 'The $1$-bits tell us exactly which power-of-$2$ exponents will be multiplied together.',
+          },
+          {
+            math: '5^2 \\equiv 25, \\quad 5^4 \\equiv 625 \\equiv 101 \\equiv -30, \\quad 5^8 \\equiv (-30)^2 = 900 \\equiv 114 \\equiv -17 \\pmod{131}',
+            reason: 'Using $-30$ and $-17$ keeps intermediate squares small ($900$ and $289$ instead of $101^2$ and $114^2$).',
+          },
+          {
+            math: '5^{16} \\equiv (-17)^2 = 289 \\equiv 27, \\quad 5^{32} \\equiv 27^2 = 729 \\equiv 74, \\quad 5^{64} \\equiv 74^2 = 5476 \\equiv 105 \\pmod{131}',
+            reason: 'Check each reduction: $289 = 2(131) + 27$, $729 = 5(131) + 74$, and $5476 = 41(131) + 105$.',
+            highlight: true,
+          },
+        ],
         math: [
           '110 = 64 + 32 + 8 + 4 + 2 = (1101110)_2',
           '5^2 \\equiv 25, \\quad 5^4 \\equiv 625 \\equiv 101 \\equiv -30, \\quad 5^8 \\equiv (-30)^2 = 900 \\equiv 114 \\equiv -17 \\pmod{131}',
@@ -335,6 +356,22 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Combining the powers for the 1-bits of 110',
+        whyMove: 'Multiply only the five powers matching the $1$-bits of $110$, reducing modulo $131$ after each product.',
+        lines: [
+          {
+            math: '5^{110} = 5^{64} \\cdot 5^{32} \\cdot 5^8 \\cdot 5^4 \\cdot 5^2 \\equiv 105 \\cdot 74 \\cdot 114 \\cdot 101 \\cdot 25 \\pmod{131}',
+            reason: 'Matches $110 = 64 + 32 + 8 + 4 + 2$ from Step 1 (skipping $5^{16}$ and $5^1$).',
+          },
+          {
+            math: '105 \\cdot 74 = 7770 \\equiv 41, \\qquad 41 \\cdot 114 = 4674 \\equiv 89 \\equiv -42 \\pmod{131}',
+            reason: 'Check: $7770 = 59(131) + 41$ and $4674 = 35(131) + 89$, then replace $89$ by $-42$.',
+          },
+          {
+            math: '(-42)(-30) = 1260 \\equiv 81, \\qquad 81 \\cdot 25 = 2025 \\equiv 60 \\pmod{131}',
+            reason: 'Check: $1260 = 9(131) + 81$ and $2025 = 15(131) + 60$, yielding remainder $60$.',
+            highlight: true,
+          },
+        ],
         math: [
           '5^{110} = 5^{64} \\cdot 5^{32} \\cdot 5^8 \\cdot 5^4 \\cdot 5^2 \\equiv 105 \\cdot 74 \\cdot 114 \\cdot 101 \\cdot 25 \\pmod{131}',
           '105 \\cdot 74 = 7770 \\equiv 41, \\quad 41 \\cdot 114 = 4674 \\equiv 89 \\equiv -42 \\pmod{131}',
@@ -346,6 +383,23 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Preperiod and period of 7/60 in base 10 and 1/7 in base 2',
+        whyMove: 'Verify both fractions are in lowest terms first, then split each denominator $q = q_0 q_1$ into its base-smooth part $q_0$ and base-coprime part $q_1$ (Thm 3.5(c)).',
+        lines: [
+          {
+            math: '\\frac{7}{60} \\text{ (base 10): } \\gcd(7, 60) = 1,\\; 60 = (2^2 \\cdot 5) \\cdot 3 \\implies q_0 = 20,\\; q_1 = 3',
+            reason: 'The primes $2, 5$ divide base $10$, while $\\gcd(3, 10) = 1$.',
+          },
+          {
+            math: '20 \\nmid 10^1,\\; 20 \\mid 10^2 \\implies t = 2; \\qquad 10^1 \\equiv 1 \\pmod{3} \\implies L = \\operatorname{ord}_3(10) = 1',
+            reason: 'Confirms $\\frac{7}{60} = 0.11\\overline{6}$ (preperiod $2$, period $1$).',
+            highlight: true,
+          },
+          {
+            math: '\\frac{1}{7} \\text{ (base 2): } q_0 = 1,\\; q_1 = 7 \\implies t = 0; \\qquad 2^1 = 2,\\; 2^2 = 4,\\; 2^3 \\equiv 1 \\pmod{7} \\implies L = 3',
+            reason: 'Since $q_0 = 1$, there is no preperiod, and $\\operatorname{ord}_7(2) = 3$ confirms $\\frac{1}{7} = (0.\\overline{001})_2$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\frac{7}{60} \\text{ (base 10): } 60 = (2^2 \\cdot 5) \\cdot 3 \\implies q_0 = 20,\\; q_1 = 3 \\implies t = 2,\\; L = \\operatorname{ord}_3(10) = 1',
           '\\frac{1}{7} \\text{ (base 2): } q_0 = 1,\\; q_1 = 7 \\implies t = 0,\\; 2^1=2,\\; 2^2=4,\\; 2^3 \\equiv 1 \\pmod 7 \\implies L = \\operatorname{ord}_7(2) = 3',
@@ -378,6 +432,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton §4.3',
     page: 103,
     statement:
@@ -445,6 +500,22 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Base-10 criteria for 9, 3, 11, and powers of 2 and 5',
+        whyMove: 'Apply Theorem 3.7 directly in base $b = 10$ so $b - 1 = 9$, $b + 1 = 11$, and $b^k = 10^k = 2^k 5^k$ produce all single-digit and tail rules at once.',
+        lines: [
+          {
+            math: '10 \\equiv 1 \\pmod{9} \\;\\text{ and }\\; \\pmod{3} \\implies N \\equiv S(N) \\pmod{9} \\;\\text{ and }\\; \\pmod{3}',
+            reason: 'Theorem 3.7(b) with $d \\in \\{3, 9\\}$ replaces every power $10^i$ by $1$.',
+          },
+          {
+            math: '10 \\equiv -1 \\pmod{11} \\implies N \\equiv S_{\\text{alt}}(N) = \\sum_{i=0}^{h} (-1)^i a_i \\pmod{11}',
+            reason: 'Theorem 3.7(c) with $d = 11$ replaces $10^i$ by $(-1)^i$, starting with $+a_0$ at the right.',
+          },
+          {
+            math: 'm \\in \\{2^k, 5^k\\} \\implies m \\mid 10^k \\xrightarrow{\\text{Thm 3.7(d)}} \\bigl(m \\mid N \\iff m \\mid \\overline{a_{k-1}\\dots a_0}\\bigr)',
+            reason: 'Every term $a_i 10^i$ with $i \\ge k$ is already divisible by $2^k$ and $5^k$.',
+            highlight: true,
+          },
+        ],
         math: [
           'N \\equiv S(N) \\pmod{9} \\text{ and } \\pmod{3}, \\qquad N \\equiv S_{\\text{alt}}(N) \\pmod{11}',
           '2^k \\mid 10^k,\\; 5^k \\mid 10^k \\implies m \\mid N \\iff m \\mid \\overline{a_{k-1}\\dots a_0} \\quad (m \\in \\{2^k, 5^k\\})',
@@ -458,6 +529,18 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Base-1000 criteria via 1001 = 7·11·13 and 999 = 27·37',
+        whyMove: 'Regroup the decimal digits into $3$-digit blocks $B_j$ to switch into base $b = 1000$, where $b + 1 = 1001 = 7 \\cdot 11 \\cdot 13$ and $b - 1 = 999 = 27 \\cdot 37$.',
+        lines: [
+          {
+            math: '1000 \\equiv -1 \\pmod{1001 = 7\\cdot 11\\cdot 13} \\implies N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001}',
+            reason: 'Theorem 3.7(c) at $b = 1000$ matches the antipode $10^3 \\equiv -1$ on the $13$-clock and tests $7, 11, 13$ simultaneously.',
+            highlight: true,
+          },
+          {
+            math: '1000 \\equiv 1 \\pmod{999 = 27\\cdot 37} \\implies N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 + B_1 + B_2 + \\dots \\pmod{999}',
+            reason: 'Theorem 3.7(b) at $b = 1000$ reduces $N$ modulo $999$, $27$, and $37$ to the plain sum of $3$-digit blocks.',
+          },
+        ],
         math: [
           'N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001 = 7 \\cdot 11 \\cdot 13}',
           'N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 + B_1 + B_2 + \\dots \\pmod{999 = 27 \\cdot 37}',
@@ -472,6 +555,18 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Base-100 criteria for 101 and 99',
+        whyMove: 'Regroup digits in pairs to work in base $b = 100$, where $b + 1 = 101$ and $b - 1 = 99$.',
+        lines: [
+          {
+            math: '100 \\equiv -1 \\pmod{101} \\implies N = \\sum_{j \\ge 0} C_j (100)^j \\equiv C_0 - C_1 + C_2 - \\dots \\pmod{101}',
+            reason: 'Theorem 3.7(c) with $b = 100$ alternates signs on $2$-digit blocks from right to left.',
+          },
+          {
+            math: '100 \\equiv 1 \\pmod{99} \\implies N = \\sum_{j \\ge 0} C_j (100)^j \\equiv C_0 + C_1 + C_2 + \\dots \\pmod{99}',
+            reason: 'Theorem 3.7(b) with $b = 100$ sums the $2$-digit blocks directly (covering $9, 11,$ and $99$ at once).',
+            highlight: true,
+          },
+        ],
         math: [
           'N = \\sum_{j \\ge 0} C_j (100)^j \\equiv C_0 - C_1 + C_2 - \\dots \\pmod{101}',
           'N = \\sum_{j \\ge 0} C_j (100)^j \\equiv C_0 + C_1 + C_2 + \\dots \\pmod{99}',
@@ -482,6 +577,21 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Worked check on N = 123,456,789 modulo 7, 13, and 37',
+        lines: [
+          {
+            math: 'B_0 = 789,\\; B_1 = 456,\\; B_2 = 123 \\implies N \\equiv 789 - 456 + 123 = 456 \\pmod{1001}',
+            reason: 'Alternating the three $3$-digit blocks reduces a $9$-digit number to $456$ in one subtraction.',
+          },
+          {
+            math: '456 = 7 \\cdot 65 + 1 = 13 \\cdot 35 + 1 \\implies N \\equiv 1 \\pmod{7} \\;\\text{ and }\\; N \\equiv 1 \\pmod{13}',
+            reason: 'Reducing $456$ modulo $7$ and $13$ gives both remainders immediately (and $456 = 11\\cdot 41 + 5$ gives $N \\equiv 5 \\pmod{11}$).',
+            highlight: true,
+          },
+          {
+            math: 'N \\equiv 789 + 456 + 123 = 1368 = 37 \\cdot 36 + 36 \\equiv -1 \\pmod{37}',
+            reason: 'Plain block sum gives $N \\equiv -1 \\pmod{37}$, showing $37 \\nmid N$ while $37 \\mid (N + 1)$.',
+          },
+        ],
         math: [
           'B_0 = 789,\\; B_1 = 456,\\; B_2 = 123 \\implies N \\equiv 789 - 456 + 123 = 456 \\pmod{1001}',
           '456 = 7 \\cdot 65 + 1 = 13 \\cdot 35 + 1 \\implies N \\equiv 1 \\pmod{7} \\text{ and } N \\equiv 1 \\pmod{13}',
@@ -519,6 +629,22 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Columnwise addition and carry conservation',
+        whyMove: 'Write the exact base-$b$ carry equation in every column $i$ and sum over all columns so the carries collapse into a single net loss of $(b - 1)$ per carry.',
+        lines: [
+          {
+            math: 'm = \\sum_{i=0}^{k} x_i b^i,\\quad n = \\sum_{i=0}^{k} y_i b^i,\\quad m + n = \\sum_{i=0}^{k+1} z_i b^i \\qquad (x_{k+1} = y_{k+1} = 0)',
+            reason: 'Zero-pad $m$ and $n$ to equal length $k + 1$ so every column aligns.',
+          },
+          {
+            math: 'x_i + y_i + \\varepsilon_{i-1} = z_i + b \\varepsilon_i \\quad (\\varepsilon_{-1} = \\varepsilon_{k+1} = 0,\\; \\varepsilon_i \\in \\{0, 1\\})',
+            reason: 'Since $x_i + y_i + \\varepsilon_{i-1} \\le 2(b - 1) + 1 = 2b - 1 < 2b$, each outgoing carry $\\varepsilon_i$ is $0$ or $1$.',
+          },
+          {
+            math: '\\sum_{i=0}^{k+1} (x_i + y_i) + \\sum_{i=0}^{k} \\varepsilon_i = \\sum_{i=0}^{k+1} z_i + b\\sum_{i=0}^{k} \\varepsilon_i \\implies S_b(m + n) = S_b(m) + S_b(n) - (b - 1)c_b(m, n)',
+            reason: 'Moving $\\sum \\varepsilon_i$ to the right subtracts $b - 1$ for every carry, proving part (b) with $c_b(m, n) = \\sum_{i=0}^k \\varepsilon_i$.',
+            highlight: true,
+          },
+        ],
         math: [
           'm = \\sum_{i=0}^{k} x_i b^i,\\; n = \\sum_{i=0}^{k} y_i b^i,\\; m + n = \\sum_{i=0}^{k+1} z_i b^i \\quad (x_{k+1} = y_{k+1} = 0)',
           'x_i + y_i + \\varepsilon_{i-1} = z_i + b \\varepsilon_i \\; (\\varepsilon_{-1} = \\varepsilon_{k+1} = 0) \\implies S_b(m + n) = S_b(m) + S_b(n) - (b - 1)\\sum_{i=0}^{k} \\varepsilon_i',
@@ -530,6 +656,17 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Congruence (a), subadditivity, and zero-carry equality',
+        lines: [
+          {
+            math: 'n \\equiv S_b(n) \\pmod{b - 1} \\qquad (\\forall\\, n \\in \\mathbb{Z}_{\\ge 0})',
+            reason: 'Direct specialization of Thm 3.7(b) with $d = b - 1$ (and $0 \\equiv S_b(0) = 0$ covers $n = 0$).',
+          },
+          {
+            math: 'c_b(m, n) \\ge 0,\\; b - 1 > 0 \\implies S_b(m + n) \\le S_b(m) + S_b(n) \\quad (\\text{eq.} \\iff c_b(m, n) = 0)',
+            reason: 'Because every carry is nonnegative, equality holds if and only if $\\varepsilon_i = 0$ in every column.',
+            highlight: true,
+          },
+        ],
         math: [
           'n \\equiv S_b(n) \\pmod{b - 1}, \\qquad c_b(m, n) \\ge 0 \\implies S_b(m + n) \\le S_b(m) + S_b(n) \\;(\\text{eq.} \\iff \\forall i,\\; \\varepsilon_i = 0)',
         ],
@@ -539,6 +676,18 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Submultiplicativity bounds via repeated addition',
+        whyMove: 'Combine subadditivity with shift invariance $S_b(x b^i) = S_b(x)$ to bound $S_b(mn)$ through the base-$b$ digits of $n$.',
+        lines: [
+          {
+            math: 'S_b(mn) = S_b(\\underbrace{n + \\dots + n}_{m}) \\le m S_b(n), \\qquad S_b(mn) \\le n S_b(m)',
+            reason: 'Iterating subadditivity $m$ times (and symmetrically $n$ times) gives $S_b(mn) \\le \\min(m S_b(n), n S_b(m))$.',
+          },
+          {
+            math: 'n = \\sum_{i=0}^{h} y_i b^i \\implies S_b(mn) = S_b\\!\\left(\\sum_{i=0}^{h} m y_i b^i\\right) \\le \\sum_{i=0}^{h} S_b(m y_i) \\le \\sum_{i=0}^{h} y_i S_b(m) = S_b(m) S_b(n)',
+            reason: 'Appending $i$ trailing zeros leaves $S_b(m y_i b^i) = S_b(m y_i)$, and applying $S_b(m y_i) \\le y_i S_b(m)$ term by term finishes part (c).',
+            highlight: true,
+          },
+        ],
         math: [
           'S_b(mn) = S_b(\\underbrace{n + \\dots + n}_{m}) \\le m S_b(n), \\qquad S_b(mn) \\le n S_b(m)',
           'S_b(mn) = S_b\\!\\left(\\sum_{i=0}^{h} m y_i b^i\\right) \\le \\sum_{i=0}^{h} S_b(m y_i) \\le \\sum_{i=0}^{h} y_i S_b(m) = S_b(m) S_b(n)',
@@ -549,6 +698,22 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Legendre prime-base valuation identity',
+        whyMove: 'Expand $n = \\sum_{i=0}^k a_i p^i$ inside Legendre’s sum $\\sum_{r \\ge 1} \\lfloor n/p^r \\rfloor$ so the floor trims the lower digits cleanly, then swap the order of summation.',
+        lines: [
+          {
+            math: '\\left\\lfloor \\frac{n}{p^r} \\right\\rfloor = \\sum_{i=r}^{k} a_i p^{i-r} \\qquad \\left(\\text{since } 0 \\le \\sum_{i=0}^{r-1} a_i p^{i-r} \\le 1 - p^{-r} < 1\\right)',
+            reason: 'Dividing $n$ by $p^r$ puts digits $i < r$ strictly inside $[0, 1)$, so taking the floor drops them cleanly.',
+          },
+          {
+            math: 'v_p(n!) = \\sum_{r=1}^{k} \\left\\lfloor \\frac{n}{p^r} \\right\\rfloor = \\sum_{r=1}^{k} \\sum_{i=r}^{k} a_i p^{i-r} = \\sum_{i=1}^{k} a_i \\sum_{r=1}^{i} p^{i-r}',
+            reason: 'Each $j \\le n$ contributes $1$ for each $1 \\le r \\le v_p(j)$ (Thm 8.5); swapping $1 \\le r \\le i \\le k$ isolates a geometric sum.',
+          },
+          {
+            math: 'v_p(n!) = \\sum_{i=0}^{k} a_i \\frac{p^i - 1}{p - 1} = \\frac{1}{p - 1}\\left(\\sum_{i=0}^{k} a_i p^i - \\sum_{i=0}^{k} a_i\\right) = \\frac{n - S_p(n)}{p - 1}',
+            reason: 'Summing $\\sum_{r=1}^i p^{i-r} = (p^i - 1)/(p - 1)$ (including $i = 0$ where both sides are $0$) proves part (d).',
+            highlight: true,
+          },
+        ],
         math: [
           'v_p(n!) = \\sum_{r=1}^{k} \\left\\lfloor \\frac{n}{p^r} \\right\\rfloor = \\sum_{r=1}^{k} \\sum_{i=r}^{k} a_i p^{i-r} = \\sum_{i=1}^{k} a_i \\sum_{r=1}^{i} p^{i-r}',
           'v_p(n!) = \\sum_{i=0}^{k} a_i \\frac{p^i - 1}{p - 1} = \\frac{n - S_p(n)}{p - 1}',
@@ -567,6 +732,18 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Exact formula for a single +1 increment in base b',
+            whyMove: 'Count how many trailing digits of $x$ equal $b - 1$ so you can compute the exact digit-sum change from a single $+1$ step.',
+            lines: [
+              {
+                math: 'x = (\\dots d_t \\underbrace{(b - 1)\\cdots(b - 1)}_{t})_b \\; (d_t < b - 1) \\implies x + 1 = (\\dots (d_t + 1)\\underbrace{0\\cdots 0}_{t})_b',
+                reason: 'Adding $1$ rolls all $t$ trailing $(b - 1)$ digits over to $0$ and stops when $d_t$ increments to $d_t + 1 < b$.',
+              },
+              {
+                math: 'S_b(x + 1) = S_b(x) + 1 - (b - 1)t \\le S_b(x) + 1',
+                reason: 'Each rolled-over digit drops by $b - 1$ while $d_t$ rises by $1$, so $t \\ge 0$ forces $S_b(x + 1) \\le S_b(x) + 1$.',
+                highlight: true,
+              },
+            ],
             math: [
               'x = (\\dots d_t \\underbrace{(b - 1)\\cdots(b - 1)}_{t})_b \\; (d_t < b - 1) \\implies x + 1 = (\\dots (d_t + 1)\\underbrace{0\\cdots 0}_{t})_b',
               'S_b(x + 1) = S_b(x) + 1 - (b - 1)t \\le S_b(x) + 1',
@@ -578,6 +755,18 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Shift the increment law to any place value bⁱ',
+            whyMove: 'Notice that adding $b^i$ leaves digits below column $i$ untouched and runs the exact $+1$ odometer rule from column $i$ upward.',
+            lines: [
+              {
+                math: 'x = u b^i + v \\; (0 \\le v < b^i) \\implies x + b^i = (u + 1) b^i + v',
+                reason: 'Splitting off the lower $i$ digits keeps them unchanged when adding $b^i$.',
+              },
+              {
+                math: 'S_b(x + b^i) = S_b(u + 1) + S_b(v) = S_b(x) + 1 - (b - 1)t_i \\le S_b(x) + 1',
+                reason: 'Applying Step 1 to $u$ shows adding any single power $b^i$ increases $S_b$ by at most $1$.',
+                highlight: true,
+              },
+            ],
             math: [
               'S_b(x + b^i) = S_b(x) + 1 - (b - 1)t_i \\le S_b(x) + 1',
             ],
@@ -587,6 +776,17 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Sum over all digits of n to prove subadditivity',
+            lines: [
+              {
+                math: 'n = \\sum_{i=0}^{h} y_i b^i = \\sum_{i=0}^{h} \\underbrace{(b^i + \\dots + b^i)}_{y_i\\text{ times}} \\qquad \\left(\\text{total } \\sum_{i=0}^{h} y_i = S_b(n) \\text{ unit steps}\\right)',
+                reason: 'Decompose adding $n$ to $m$ into $S_b(n)$ single-column additions of powers $b^i$.',
+              },
+              {
+                math: 'S_b(m + n) \\le S_b(m) + \\sum_{i=0}^{h} y_i = S_b(m) + S_b(n)',
+                reason: 'Each of the $S_b(n)$ additions raises $S_b$ by at most $1$ (Step 2), proving subadditivity by induction.',
+                highlight: true,
+              },
+            ],
             math: [
               'n = \\sum_{i=0}^{h} y_i b^i \\implies S_b(m + n) \\le S_b(m) + \\sum_{i=0}^{h} y_i = S_b(m) + S_b(n)',
             ],
@@ -614,6 +814,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton / Titu 104',
     page: 106,
     statement:
@@ -663,6 +864,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Titu 104',
     priority: 'essential',
     page: 106,
@@ -718,6 +920,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Titu 104 / Olympiad Core',
     priority: 'essential',
     page: 107,
@@ -788,6 +991,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Titu Prop. 1.42',
     priority: 'essential',
     page: 108,
@@ -844,6 +1048,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Cantor Series / ISI UGB 2021 Q3',
     priority: 'essential',
     page: 108,
@@ -907,6 +1112,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton §14.3 Thm 14.4 · 104 NT Prop 1.43',
     statement:
       'Let $F_1 = 1, F_2 = 1, F_3 = 2, F_4 = 3, F_5 = 5, \\dots$ be the Fibonacci sequence ($F_{n+2} = F_{n+1} + F_n$). Every positive integer $N$ can be written uniquely as a sum of distinct non-consecutive Fibonacci numbers with indices $\\ge 2$: $N = \\sum_{j=1}^{r} F_{k_j}$, where $r \\ge 1$, $k_1 \\ge 2$, and $k_{j+1} \\ge k_j + 2$ for every $1 \\le j < r$.',

@@ -9,6 +9,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 209,
     statement:
@@ -58,6 +59,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 210,
     statement:
@@ -114,6 +116,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 211,
     bookFigure: 'Fig 6.1 · Hasse Divisor Lattice of n = 36 = 2² · 3²',
@@ -169,6 +172,22 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Partition Divisors Around the Threshold √n',
+            whyMove: 'Split all positive divisors of $n$ around the threshold $\\sqrt{n}$ so complementary pairing matches $D_{<}$ bijectively with $D_{>}$ while isolating any self-partner $\\sqrt{n}$.',
+            lines: [
+              {
+                math: 'D_{<} := \\{d \\mid n : 1 \\le d < \\sqrt{n}\\}, \\qquad D_{>} := \\{d \\mid n : d > \\sqrt{n}\\}, \\qquad D_{=} := \\{d \\mid n : d = \\sqrt{n}\\}',
+                reason: 'Every positive divisor of $n$ falls into exactly one of these three pairwise disjoint sets.',
+              },
+              {
+                math: 'd \\in D_{<} \\iff 1 \\le d < \\sqrt{n} \\iff \\frac{n}{d} > \\sqrt{n} \\iff \\frac{n}{d} \\in D_{>}',
+                reason: 'Dividing $n$ by $d$ reverses the inequality across $\\sqrt{n}$, so $d \\mapsto n/d$ bijects $D_{<}$ onto $D_{>}$.',
+              },
+              {
+                math: 'k := |D_{<}| = |D_{>}|, \\qquad |D_{=}| = \\begin{cases} 1 & n = m^2, \\\\ 0 & n \\ne m^2 \\end{cases} \\implies \\tau(n) = 2k + |D_{=}|',
+                reason: 'Summing the three disjoint class sizes decomposes $\\tau(n)$ into $k$ complementary pairs plus the fixed-point indicator $|D_{=}|$.',
+                highlight: true,
+              },
+            ],
             math: [
               'D_{<} := \\{d \\mid n : 1 \\le d < \\sqrt{n}\\}, \\qquad D_{>} := \\{d \\mid n : d > \\sqrt{n}\\}, \\qquad D_{=} := \\{d \\mid n : d = \\sqrt{n}\\}',
               'd \\mapsto \\frac{n}{d} \\text{ bijects } D_{<} \\xrightarrow{\\sim} D_{>} \\implies |D_{<}| = |D_{>}| =: k, \\qquad \\tau(n) = 2k + |D_{=}|',
@@ -179,6 +198,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Pair Each d ∈ D< With n/d ∈ D> to Evaluate ∏ d',
+            whyMove: 'Group each small divisor $d \\in D_{<}$ directly with its partner $n/d \\in D_{>}$ so every pair multiplies to $n$ without needing to square the full divisor product.',
+            lines: [
+              {
+                math: '\\prod_{d \\mid n} d = \\left(\\prod_{d \\in D_{<}} d \\cdot \\frac{n}{d}\\right) \\cdot \\prod_{d \\in D_{=}} d = \\left(\\prod_{d \\in D_{<}} n\\right) \\cdot \\bigl(n^{1/2}\\bigr)^{|D_{=}|}',
+                reason: 'The bijection $D_{<} \\xrightarrow{\\sim} D_{>}$ pairs every $d < \\sqrt{n}$ with $n/d > \\sqrt{n}$ into a factor equal to $n$.',
+              },
+              {
+                math: '\\prod_{d \\mid n} d = n^k \\cdot n^{|D_{=}|/2} = n^{(2k + |D_{=}|)/2} = n^{\\tau(n)/2}',
+                reason: 'Combining the $k$ paired factors with the lone midpoint $\\sqrt{n}$ (when $n$ is a square) yields $n^{\\tau(n)/2}$ cleanly.',
+                highlight: true,
+              },
+            ],
             math: [
               '\\prod_{d \\mid n} d = \\left(\\prod_{d \\in D_{<}} d \\cdot \\frac{n}{d}\\right) \\cdot \\prod_{d \\in D_{=}} d = n^k \\cdot (n^{1/2})^{|D_{=}|} = n^{(2k + |D_{=}|)/2} = n^{\\tau(n)/2}',
             ],
@@ -189,6 +220,22 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Bound Integer Divisors in [1, √n] to Obtain τ(n) ≤ 2√n',
+            whyMove: 'Count how many positive integers can fit inside $[1, \\sqrt{n}]$ to cap $k + |D_{=}|$ at $\\lfloor\\sqrt{n}\\rfloor$ and deduce the strict universal bound $\\tau(n) < 2\\sqrt{n}$.',
+            lines: [
+              {
+                math: 'D_{<} \\cup D_{=} \\subseteq \\{1, 2, \\dots, \\lfloor\\sqrt{n}\\rfloor\\} \\implies k + |D_{=}| \\le \\lfloor\\sqrt{n}\\rfloor \\le \\sqrt{n}',
+                reason: 'Every divisor at most $\\sqrt{n}$ is a distinct positive integer in $[1, \\lfloor\\sqrt{n}\\rfloor]$, bounding their count.',
+              },
+              {
+                math: '\\tau(n) = 2k + |D_{=}| = 2(k + |D_{=}|) - |D_{=}| \\le 2\\lfloor\\sqrt{n}\\rfloor - |D_{=}|',
+                reason: 'Doubling $k + |D_{=}|$ counts the fixed point $\\sqrt{n}$ twice when $|D_{=}| = 1$, so subtracting $|D_{=}|$ corrects the total.',
+              },
+              {
+                math: 'n = m^2:\\; \\tau(n) \\le 2\\sqrt{n} - 1 < 2\\sqrt{n}; \\qquad n \\ne m^2:\\; \\tau(n) \\le 2\\lfloor\\sqrt{n}\\rfloor < 2\\sqrt{n}',
+                reason: 'Square $n$ drops by $1$ while non-square $n$ satisfies $\\lfloor\\sqrt{n}\\rfloor < \\sqrt{n}$, proving $\\tau(n) < 2\\sqrt{n}$ for every $n \\ge 1$.',
+                highlight: true,
+              },
+            ],
             math: [
               'D_{<} \\cup D_{=} \\subseteq \\{1, 2, \\dots, \\lfloor\\sqrt{n}\\rfloor\\} \\implies k + |D_{=}| \\le \\lfloor\\sqrt{n}\\rfloor \\le \\sqrt{n}',
               '\\tau(n) = 2k + |D_{=}| = 2(k + |D_{=}|) - |D_{=}| \\le 2\\sqrt{n} - |D_{=}| < 2\\sqrt{n}',
@@ -216,6 +263,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     page: 212,
     statement:
       'A positive integer $n$ is called: (1) **perfect** if $\\sigma(n) = 2n$ (equivalently $s(n) = n$); (2) **deficient** if $\\sigma(n) < 2n$ (e.g., all primes and prime powers); (3) **abundant** if $\\sigma(n) > 2n$ (smallest: $12$, smallest odd: $945$). For integers $n \\ge 1$, the $n$-th **Mersenne number** is $M_n = 2^n - 1$ (a **Mersenne prime** when $M_n$ is prime). For integers $n \\ge 0$, the $n$-th **Fermat number** is $F_n = 2^{2^n} + 1$ (a **Fermat prime** when $F_n$ is prime; the known Fermat primes are $F_0=3, F_1=5, F_2=17, F_3=257, F_4=65537$, while $F_5 = 641 \\cdot 6700417$).',
@@ -274,6 +322,22 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Sufficiency (Euclid, Elements IX.36)',
+        whyMove: 'Split $n = 2^{p-1} M_p$ into coprime factors so multiplicativity of $\\sigma$ evaluates $\\sigma(2^{p-1})$ and $\\sigma(M_p)$ separately.',
+        lines: [
+          {
+            math: 'p \\ge 2,\\; M_p = 2^p - 1 \\text{ odd prime} \\implies \\gcd(2^{p-1}, M_p) = 1',
+            reason: 'Because $M_p = 2^p - 1 \\ge 3$ is an odd prime, it shares no prime factor with the power of $2$.',
+          },
+          {
+            math: '\\sigma(2^{p-1}) = \\frac{2^p - 1}{2 - 1} = 2^p - 1 = M_p, \\qquad \\sigma(M_p) = M_p + 1 = 2^p',
+            reason: 'Apply the prime-power divisor-sum formula (Thm 6.2) to $2^{p-1}$ and the prime $M_p$.',
+          },
+          {
+            math: '\\sigma(n) = \\sigma(2^{p-1})\\,\\sigma(M_p) = (2^p - 1) \\cdot 2^p = 2 \\cdot 2^{p-1}(2^p - 1) = 2n',
+            reason: 'Multiplicativity of $\\sigma$ (Thm 6.2) multiplies the two factors straight into $2n$, proving $n$ is perfect.',
+            highlight: true,
+          },
+        ],
         math: ['n = 2^{p-1} M_p, \\quad \\gcd(2^{p-1}, M_p) = 1 \\implies \\sigma(n) = \\sigma(2^{p-1})\\sigma(M_p) = (2^p - 1)(2^p) = 2n'],
         note: 'Since $p \\ge 2$ is prime, $M_p = 2^p - 1 \\ge 3$ is an odd prime, hence $\\gcd(2^{p-1}, M_p) = 1$ and $\\sigma(M_p) = M_p + 1 = 2^p$. Multiplying by $\\sigma(2^{p-1}) = \\frac{2^p - 1}{2 - 1} = 2^p - 1$ yields $2n$ directly.',
         tag: 'euclid-dir',
@@ -281,6 +345,22 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Necessity setup: strip the 2-part of even perfect n',
+        whyMove: 'Factor out the full power of $2$ from an even perfect number $n = 2^{k-1}m$ ($m$ odd) so $\\sigma(n) = 2n$ isolates $\\sigma(m)$ against $m$.',
+        lines: [
+          {
+            math: 'n \\text{ even} \\implies n = 2^{k-1} m \\quad (k \\ge 2,\\; m \\text{ odd},\\; \\gcd(2^{k-1}, m) = 1)',
+            reason: 'Every even positive integer has $v_2(n) = k - 1 \\ge 1$, making $k \\ge 2$, $2^k - 1 \\ge 3$, and $m$ coprime to $2^{k-1}$.',
+          },
+          {
+            math: '\\sigma(n) = \\sigma(2^{k-1})\\,\\sigma(m) = (2^k - 1)\\,\\sigma(m)',
+            reason: 'Since $\\gcd(2^{k-1}, m) = 1$, Thm 6.2 splits $\\sigma(n)$ and evaluates $\\sigma(2^{k-1}) = 2^k - 1$.',
+          },
+          {
+            math: '\\sigma(n) = 2n \\implies (2^k - 1)\\,\\sigma(m) = 2 \\cdot 2^{k-1} m = 2^k m',
+            reason: 'Equating $\\sigma(n)$ to $2n$ produces the core divisibility equation tying $m$ and $\\sigma(m)$.',
+            highlight: true,
+          },
+        ],
         math: ['n = 2^{k-1} m \\quad (k \\ge 2,\\; m \\text{ odd}) \\implies 2^k m = 2n = \\sigma(n) = (2^k - 1)\\sigma(m)'],
         note: 'Because $n$ is even, $v_2(n) = k - 1 \\ge 1$, so $k \\ge 2$, $2^k - 1 \\ge 3$, and $m$ is odd with $\\gcd(2^{k-1}, m) = 1$. Multiplicativity of $\\sigma$ then splits $\\sigma(2^{k-1}m) = \\sigma(2^{k-1})\\sigma(m) = (2^k - 1)\\sigma(m)$.',
         tag: 'euler-setup',
@@ -288,6 +368,22 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Divisibility gives m = (2^k − 1)q and σ(m) = m + q',
+        whyMove: 'Exploit $\\gcd(2^k - 1, 2^k) = 1$ via Euclid’s Lemma to force $(2^k - 1) \\mid m$, writing $m = (2^k - 1)q$ and simplifying $\\sigma(m)$ to $m + q$.',
+        lines: [
+          {
+            math: '2^k - (2^k - 1) = 1 \\implies \\gcd(2^k - 1,\\; 2^k) = 1',
+            reason: 'Consecutive integers are always coprime, so $2^k - 1$ shares no factor with $2^k$.',
+          },
+          {
+            math: '(2^k - 1) \\mid 2^k m,\\; \\gcd(2^k - 1,\\; 2^k) = 1 \\xrightarrow{\\text{Thm 1.8}} (2^k - 1) \\mid m \\implies m = (2^k - 1)q \\; (q \\in \\mathbb{N})',
+            reason: 'Euclid’s Lemma (Thm 1.8) forces $2^k - 1$ to divide $m$, introducing the integer quotient $q = m/(2^k - 1)$.',
+          },
+          {
+            math: '(2^k - 1)\\,\\sigma(m) = 2^k(2^k - 1)q \\implies \\sigma(m) = 2^k q = (2^k - 1)q + q = m + q',
+            reason: 'Cancelling $2^k - 1 > 0$ expresses $\\sigma(m)$ as the sum of just two divisors of $m$, namely $m$ and $q$.',
+            highlight: true,
+          },
+        ],
         math: ['\\gcd(2^k - 1, 2^k) = 1 \\implies (2^k - 1) \\mid m \\implies m = (2^k - 1)q,\\quad \\sigma(m) = 2^k q = m + q'],
         note: 'Since $2^k - (2^k - 1) = 1$, $\\gcd(2^k - 1, 2^k) = 1$, so Euclid’s Lemma (Thm 1.8) gives $(2^k - 1) \\mid m$. Writing $m = (2^k - 1)q$ ($q \\in \\mathbb{N}$) and canceling $2^k - 1$ in $(2^k - 1)\\sigma(m) = 2^k m$ gives $\\sigma(m) = 2^k q = (2^k - 1)q + q = m + q$.',
         isKeyManipulation: true,
@@ -296,8 +392,24 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Divisor-sum squeeze forces q = 1 and m = 2^k − 1 prime',
+        whyMove: 'Compare the exact identity $\\sigma(m) = m + q$ against the known divisors $\\{1, q, m\\}$ of $m$ to prove $q = 1$, forcing $m = 2^k - 1$ to be prime.',
+        lines: [
+          {
+            math: 'k \\ge 2 \\implies 2^k - 1 \\ge 3 \\implies q = \\frac{m}{2^k - 1} < m \\quad \\text{and} \\quad q \\mid m',
+            reason: 'Since $2^k - 1 \\ge 3$, the quotient $q$ is a proper positive divisor of $m$.',
+          },
+          {
+            math: 'q > 1 \\implies 1,\\; q,\\; m \\text{ distinct divisors of } m \\implies \\sigma(m) \\ge m + q + 1 > m + q \\; (\\text{contradiction})',
+            reason: 'Having three distinct positive divisors would push $\\sigma(m)$ strictly above $m + q$, contradicting Step 3.',
+          },
+          {
+            math: 'q = 1 \\implies m = 2^k - 1,\\quad \\sigma(m) = m + 1 \\implies m = 2^k - 1 \\text{ is prime (and } k = p \\text{ is prime)}',
+            reason: 'Only $q = 1$ survives, giving $\\sigma(m) = m + 1$ so $m$ is prime; any composite $k = ab$ ($a, b > 1$) yields the proper factor $(2^a - 1) \\mid (2^k - 1)$.',
+            highlight: true,
+          },
+        ],
         math: ['q < m \\text{ and } q \\mid m \\implies \\sigma(m) \\ge m + q + 1 \\text{ if } q > 1 \\;(\\text{contradiction}) \\implies q = 1'],
-        note: 'Because $2^k - 1 \\ge 3$, $q$ is a proper divisor of $m$. If $q > 1$, then $1, q, m$ are three distinct divisors of $m$, forcing $\\sigma(m) \\ge m + q + 1 > m + q$, a contradiction.\n\nTherefore $q = 1$, $m = 2^k - 1$, and $\\sigma(m) = m + 1$, so $m$ is prime. Moreover, $k$ must be prime: if $k = ab$ with $a, b > 1$, then $2^a - 1$ would properly divide $2^k - 1$ (Lem 6.6).',
+        note: 'Because $2^k - 1 \\ge 3$, $q$ is a proper divisor of $m$. If $q > 1$, then $1, q, m$ are three distinct divisors of $m$, forcing $\\sigma(m) \\ge m + q + 1 > m + q$, a contradiction.\n\nTherefore $q = 1$, $m = 2^k - 1$, and $\\sigma(m) = m + 1$, so $m$ is prime. Moreover, $k$ must be prime: if $k = ab$ with $a, b > 1$, then $2^a - 1$ would properly divide $(2^a)^b - 1 = 2^k - 1$, so $m$ is a prime of the form $2^p - 1$ (studied next as Mersenne primes).',
         isKeyManipulation: true,
         tag: 'q-equals-1',
         chips: [
@@ -314,6 +426,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Express the abundancy ratio σ(m)/m for n = 2^(k−1)m',
+            whyMove: 'Divide $\\sigma(n) = 2n$ by $n = 2^{k-1}m$ so the multiplicative abundancy index $\\sigma(n)/n$ isolates $\\sigma(m)/m$ as $1 + 1/(2^k - 1)$.',
+            lines: [
+              {
+                math: 'n = 2^{k-1}m \\; (k \\ge 2,\\; m \\text{ odd}) \\implies \\frac{\\sigma(n)}{n} = \\frac{\\sigma(2^{k-1})}{2^{k-1}} \\cdot \\frac{\\sigma(m)}{m} = 2',
+                reason: 'Since $\\gcd(2^{k-1}, m) = 1$, multiplicativity of $\\sigma$ (Thm 6.2) splits the abundancy index $\\sigma(n)/n$.',
+              },
+              {
+                math: '\\frac{\\sigma(2^{k-1})}{2^{k-1}} = \\frac{2^k - 1}{2^{k-1}} \\implies \\frac{\\sigma(m)}{m} = \\frac{2^k}{2^k - 1} = 1 + \\frac{1}{2^k - 1}',
+                reason: 'Substituting $\\sigma(2^{k-1}) = 2^k - 1$ solves directly for $\\sigma(m)/m$ as $1$ plus a single unit fraction.',
+                highlight: true,
+              },
+            ],
             math: [
               '2 = \\frac{\\sigma(n)}{n} = \\frac{\\sigma(2^{k-1})}{2^{k-1}} \\cdot \\frac{\\sigma(m)}{m} = \\frac{2^k - 1}{2^{k-1}} \\cdot \\frac{\\sigma(m)}{m} \\implies \\frac{\\sigma(m)}{m} = \\frac{2^k}{2^k - 1} = 1 + \\frac{1}{2^k - 1}',
             ],
@@ -323,6 +447,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Confirm 2^k − 1 is a divisor of m',
+            whyMove: 'Clear denominators in $\\sigma(m)/m = 2^k/(2^k - 1)$ to verify that $2^k - 1$ actually belongs to the divisor set of $m$.',
+            lines: [
+              {
+                math: '(2^k - 1)\\,\\sigma(m) = 2^k m, \\qquad \\gcd(2^k - 1,\\; 2^k) = 1',
+                reason: 'Cross-multiplying gives an integer divisibility relation where $2^k - 1$ is odd and coprime to $2^k$.',
+              },
+              {
+                math: '(2^k - 1) \\mid 2^k m \\xrightarrow{\\text{Thm 1.8}} (2^k - 1) \\mid m \\quad (2^k - 1 \\ge 3 > 1)',
+                reason: 'Euclid’s Lemma (Thm 1.8) guarantees that $2^k - 1$ is a genuine divisor of $m$ distinct from $1$.',
+                highlight: true,
+              },
+            ],
             math: [
               '(2^k - 1)\\,\\sigma(m) = 2^k m, \\quad \\gcd(2^k - 1,\\; 2^k) = 1 \\implies (2^k - 1) \\mid m',
             ],
@@ -332,11 +468,27 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Exhaust the reciprocal divisor sum to force m = 2^k − 1 prime',
+            whyMove: 'Rewrite $\\sigma(m)/m$ as the reciprocal divisor sum $\\sum_{d \\mid m} 1/d$ via Thm 6.3(3) so the two known divisors $1$ and $2^k - 1$ saturate the entire sum.',
+            lines: [
+              {
+                math: '\\sum_{d \\mid m} \\frac{1}{d} = \\frac{\\sigma(m)}{m} = 1 + \\frac{1}{2^k - 1}',
+                reason: 'By Thm 6.3(3), the abundancy index $\\sigma(m)/m$ equals the sum of reciprocals of all positive divisors of $m$.',
+              },
+              {
+                math: '\\{1,\\; 2^k - 1\\} \\subseteq \\{d : d \\mid m\\} \\implies \\sum_{d \\mid m} \\frac{1}{d} \\ge \\frac{1}{1} + \\frac{1}{2^k - 1} = 1 + \\frac{1}{2^k - 1}',
+                reason: 'Because $1$ and $2^k - 1$ are distinct positive divisors of $m$, their reciprocals already match the full sum.',
+              },
+              {
+                math: '\\{d : d \\mid m\\} = \\{1,\\; 2^k - 1\\} \\implies m = 2^k - 1 \\text{ is prime (with } k = p \\text{ prime)}',
+                reason: 'No third positive divisor can contribute a positive reciprocal, so $m = 2^k - 1$ has only two divisors and is prime.',
+                highlight: true,
+              },
+            ],
             math: [
               '\\sum_{d \\mid m} \\frac{1}{d} = \\frac{1}{m}\\sum_{d \\mid m} \\frac{m}{d} = \\frac{\\sigma(m)}{m} = 1 + \\frac{1}{2^k - 1}',
               '\\{1,\\; 2^k - 1\\} \\subseteq \\{d : d \\mid m\\} \\implies \\{d : d \\mid m\\} = \\{1,\\; 2^k - 1\\} \\implies m = 2^k - 1 \\text{ is prime}',
             ],
-            note: 'Pairing each divisor $d$ with $m/d$ identifies $\\sigma(m)/m = \\sum_{d \\mid m} 1/d$. Because $1$ and $2^k - 1$ are distinct divisors of $m$ whose reciprocals already exhaust the entire sum $1 + 1/(2^k - 1)$, no third positive divisor of $m$ can exist.\n\nSince the largest divisor of $m$ is $m$ itself, $m = 2^k - 1$ has only two positive divisors and is prime. Consequently $k = p$ must also be prime, because a composite $k = ab$ with $a, b > 1$ would produce the proper factor $2^a - 1 \\mid 2^k - 1$ (Lem 6.6).',
+            note: 'Pairing each divisor $d$ with $m/d$ identifies $\\sigma(m)/m = \\sum_{d \\mid m} 1/d$. Because $1$ and $2^k - 1$ are distinct divisors of $m$ whose reciprocals already exhaust the entire sum $1 + 1/(2^k - 1)$, no third positive divisor of $m$ can exist.\n\nSince the largest divisor of $m$ is $m$ itself, $m = 2^k - 1$ has only two positive divisors and is prime. Consequently $k = p$ must also be prime, because a composite $k = ab$ with $a, b > 1$ would produce the proper factor $(2^a - 1) \\mid (2^{ab} - 1)$, so $m$ is a prime of the form $2^p - 1$.',
             isKeyManipulation: true,
             tag: 'perf-alt-sum',
             chips: [{ text: '$\\sum_{d\\mid m} 1/d = 1 + \\frac{1}{2^k-1}$', tone: 'green', tag: 'perf-alt-sum' }],
@@ -362,6 +514,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton Thm 11.7 · 104 NT Thm 1.52',
     statement:
       'If $n$ is an odd perfect number (that is, $n$ is odd and $\\sigma(n) = 2n$), then $n$ must have the canonical form $n = p^\\alpha m^2$, where $p$ is a prime not dividing $m$ (called Euler’s special prime) and both $p \\equiv 1 \\pmod{4}$ and $\\alpha \\equiv 1 \\pmod{4}$.',
@@ -430,6 +583,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 213,
     statement:
@@ -485,6 +639,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 213,
     statement:
@@ -545,6 +700,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton Thm 11.5–11.6, 11.8, 11.10–11.11 · 104 NT Thm 1.50',
     statement:
       '(1) **Mersenne Divisor Restrictions**: If $p$ is an odd prime, every prime divisor $q \\mid M_p = 2^p - 1$ satisfies $q \\equiv 1 \\pmod{2p}$ and $q \\equiv \\pm 1 \\pmod{8}$. (2) **Fermat Divisor Restriction (Euler–Lucas)**: For every integer $n \\ge 2$, every prime divisor $p \\mid F_n = 2^{2^n} + 1$ satisfies $p \\equiv 1 \\pmod{2^{n+2}}$. (3) **Pepin’s Primality Test (1877)**: For every integer $n \\ge 1$, the Fermat number $F_n = 2^{2^n} + 1$ is prime if and only if $3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$.',
@@ -617,6 +773,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 214,
     statement:
@@ -680,6 +837,22 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Divisor tensor bijection for coprime m, n',
+        whyMove: 'Use $\\gcd(m, n) = 1$ to decompose every divisor $d \\mid mn$ uniquely into a pair $(d_1, d_2)$ of divisors of $m$ and $n$, turning a 1D divisor list into a 2D product grid.',
+        lines: [
+          {
+            math: '\\gcd(m, n) = 1,\\; d \\mid mn \\implies d_1 := \\gcd(d, m) \\mid m, \\qquad d_2 := \\gcd(d, n) \\mid n',
+            reason: 'Projecting $d$ onto $m$ and $n$ separates the prime powers dividing $m$ from those dividing $n$.',
+          },
+          {
+            math: 'd = d_1 d_2 \\quad \\text{with} \\quad \\gcd(d_1, d_2) = 1',
+            reason: 'Because $m$ and $n$ share no prime factors, every prime power $p^a \\parallel d$ enters either $d_1$ or $d_2$ exclusively (Thm 2.4).',
+          },
+          {
+            math: '\\Phi : \\{d : d \\mid mn\\} \\xrightarrow{\\;\\sim\\;} \\{(d_1, d_2) : d_1 \\mid m,\\; d_2 \\mid n\\}, \\qquad d \\longmapsto (d_1, d_2), \\quad \\Phi^{-1}(d_1, d_2) = d_1 d_2',
+            reason: 'Conversely, any pair $(d_1, d_2)$ with $d_1 \\mid m$ and $d_2 \\mid n$ has $\\gcd(d_1, d_2) = 1$ and $d_1 d_2 \\mid mn$, giving a clean bijection.',
+            highlight: true,
+          },
+        ],
         math: ['\\gcd(m, n) = 1 \\implies \\bigl\\{d : d \\mid mn\\bigr\\} \\xleftrightarrow{\\;1\\text{-to-}1\\;} \\bigl\\{(d_1, d_2) : d_1 \\mid m,\\; d_2 \\mid n\\bigr\\}'],
         note: 'Given $d \\mid mn$, set $d_1 = \\gcd(d, m)$ and $d_2 = \\gcd(d, n)$. Since $\\gcd(m, n) = 1$, each prime power dividing $d$ divides either $m$ or $n$ exclusively, so $d = d_1 d_2$ uniquely with $\\gcd(d_1, d_2) = 1$.',
         isKeyManipulation: true,
@@ -688,6 +861,22 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Factor the tensor grid F(mn) = F(m)F(n)',
+        whyMove: 'Re-index $\\sum_{d \\mid mn} f(d)$ across the $(d_1, d_2)$ bijection grid so multiplicativity of $f$ separates the double sum into $F(m)F(n)$.',
+        lines: [
+          {
+            math: 'F(1) = \\sum_{d \\mid 1} f(d) = f(1) = 1 \\ne 0',
+            reason: 'Since $f$ is multiplicative, $f(1) = 1$ (Def 6.8), confirming $F$ is not identically zero.',
+          },
+          {
+            math: 'F(mn) = \\sum_{d \\mid mn} f(d) = \\sum_{d_1 \\mid m} \\sum_{d_2 \\mid n} f(d_1 d_2) = \\sum_{d_1 \\mid m} \\sum_{d_2 \\mid n} f(d_1)\\, f(d_2)',
+            reason: 'In every grid cell $(d_1, d_2)$, $\\gcd(d_1, d_2) = 1$ splits $f(d_1 d_2) = f(d_1)f(d_2)$ by multiplicativity of $f$.',
+          },
+          {
+            math: 'F(mn) = \\left(\\sum_{d_1 \\mid m} f(d_1)\\right)\\!\\left(\\sum_{d_2 \\mid n} f(d_2)\\right) = F(m)\\,F(n)',
+            reason: 'Pulling $f(d_1)$ outside the inner sum over $d_2$ factors the grid into $F(m)F(n)$, proving $F$ is multiplicative.',
+            highlight: true,
+          },
+        ],
         math: ['F(mn) = \\sum_{d \\mid mn} f(d) = \\sum_{d_1 \\mid m} \\sum_{d_2 \\mid n} f(d_1 d_2) = \\sum_{d_1 \\mid m} \\sum_{d_2 \\mid n} f(d_1) f(d_2) = F(m) F(n)'],
         note: 'First note $F(1) = f(1) = 1 \\neq 0$, so $F$ is not identically zero. In every cell $(d_1, d_2)$ of the divisor tensor grid, $\\gcd(d_1, d_2) = 1$ splits $f(d_1 d_2) = f(d_1)f(d_2)$, so summing across rows and columns factors cleanly into $F(m)F(n)$.',
         isKeyManipulation: true,
@@ -696,6 +885,22 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Sum equality and prime-power product expansion',
+        whyMove: 'Apply Def 6.8’s prime-power splitting principle to the multiplicative function $F$ to convert the global sum into a product of single-prime sums.',
+        lines: [
+          {
+            math: 'n = \\prod_{i=1}^r p_i^{e_i} \\implies F(n) = \\prod_{i=1}^r F(p_i^{e_i})',
+            reason: 'Pairwise coprime prime powers $p_i^{e_i}$ split $F(n)$ via Step 2 and induction on $r$ (with $F(1) = 1$).',
+          },
+          {
+            math: 'F(p_i^{e_i}) = \\sum_{d \\mid p_i^{e_i}} f(d) = \\sum_{a=0}^{e_i} f(p_i^a) = 1 + f(p_i) + f(p_i^2) + \\cdots + f(p_i^{e_i})',
+            reason: 'The positive divisors of $p_i^{e_i}$ are $1, p_i, p_i^2, \\dots, p_i^{e_i}$, with $f(1) = 1$.',
+          },
+          {
+            math: 'F(n) = \\prod_{i=1}^r \\left(1 + f(p_i) + f(p_i^2) + \\cdots + f(p_i^{e_i})\\right)',
+            reason: 'Substituting $f = \\mathbf{1}$, $\\operatorname{id}_k$, or $\\varphi$ recovers $\\tau$, $\\sigma_k$, and $\\sum_{d \\mid n}\\varphi(d)$ cleanly.',
+            highlight: true,
+          },
+        ],
         math: ['F\\!\\left(\\prod_{i=1}^r p_i^{e_i}\\right) = \\prod_{i=1}^r F(p_i^{e_i}) = \\prod_{i=1}^r \\sum_{a=0}^{e_i} f(p_i^a)'],
         note: 'Iterating $F(mn) = F(m)F(n)$ across the prime factorization of $n$ (with $F(1) = 1$) gives $\\tau$ for $f = \\mathbf{1}$, $\\sigma_k$ for $f = \\operatorname{id}_k$, and Gauss’s identity for $f = \\varphi$.',
         tag: 'sum',
@@ -731,6 +936,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Partition {1, 2, …, n} by gcd(k, n)',
+        whyMove: 'Group the $n$ integers $1, 2, \\dots, n$ (equivalently the raw fractions $1/n, \\dots, n/n$) by their exact value of $g = \\gcd(k, n)$ so every integer lands in one disjoint bucket $S_g$.',
+        lines: [
+          {
+            math: 'S_g := \\{k \\in \\{1, 2, \\dots, n\\} : \\gcd(k, n) = g\\} \\qquad (g \\mid n)',
+            reason: 'For each $1 \\le k \\le n$, $g = \\gcd(k, n)$ is a uniquely determined positive divisor of $n$.',
+          },
+          {
+            math: '\\{1, 2, \\dots, n\\} = \\bigsqcup_{g \\mid n} S_g \\implies n = \\sum_{g \\mid n} |S_g|',
+            reason: 'Because the buckets $S_g$ are pairwise disjoint and cover $\\{1, \\dots, n\\}$, their sizes sum to $n$.',
+            highlight: true,
+          },
+        ],
         math: ['S_g = \\{k \\in \\{1, \\dots, n\\} : \\gcd(k, n) = g\\}, \\qquad \\bigsqcup_{g \\mid n} S_g = \\{1, 2, \\dots, n\\}'],
         note: 'Every integer $1 \\le k \\le n$ has a unique greatest common divisor $g = \\gcd(k, n)$ dividing $n$, partitioning the $n$ raw fractions $1/n, \\dots, n/n$ into disjoint buckets.',
         tag: 'raw',
@@ -738,6 +955,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Reduce fractions k/n = m/d in lowest terms',
+        whyMove: 'Divide numerator and denominator of $k/n$ by $g = \\gcd(k, n)$ to biject each bucket $S_g$ onto the reduced numerators modulo $d = n/g$, showing $|S_g| = \\varphi(d)$.',
+        lines: [
+          {
+            math: 'k \\in S_g \\iff \\gcd(k, n) = g \\iff k = gm \\;\\text{ with }\\; 1 \\le m \\le \\frac{n}{g} \\;\\text{ and }\\; \\gcd\\!\\left(m,\\; \\frac{n}{g}\\right) = 1',
+            reason: 'Factoring out $g = \\gcd(k, n)$ scales the range $1 \\le k \\le n$ to $1 \\le m \\le n/g$ and drops the $\\gcd$ to $1$ (Lem 1.16).',
+          },
+          {
+            math: 'd := \\frac{n}{g}, \\qquad \\frac{k}{n} = \\frac{m}{d} \\text{ in lowest terms} \\implies |S_g| = \\#\\{1 \\le m \\le d : \\gcd(m, d) = 1\\} = \\varphi(d) = \\varphi\\!\\left(\\frac{n}{g}\\right)',
+            reason: 'By Def 5.6, the number of reduced numerators $1 \\le m \\le d$ coprime to $d$ is precisely $\\varphi(d)$.',
+            highlight: true,
+          },
+        ],
         math: ['\\gcd(k, n) = g \\iff k = gm \\text{ with } 1 \\le m \\le \\frac{n}{g} \\text{ and } \\gcd\\!\\left(m, \\frac{n}{g}\\right) = 1'],
         note: 'Write $d = n/g$ and $m = k/g$. Then $k/n = m/d$ is in lowest terms with $1 \\le m \\le d$ and $\\gcd(m, d) = 1$, so the reduced-denominator bucket for $d$ has size $|S_g| = \\varphi(n/g) = \\varphi(d)$.',
         isKeyManipulation: true,
@@ -746,6 +975,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Sum bucket sizes across all divisors d | n',
+        whyMove: 'Substitute $|S_g| = \\varphi(n/g)$ into $n = \\sum_{g \\mid n} |S_g|$ and re-index via the complementary divisor bijection $d = n/g$.',
+        lines: [
+          {
+            math: 'n = \\sum_{g \\mid n} |S_g| = \\sum_{g \\mid n} \\varphi\\!\\left(\\frac{n}{g}\\right)',
+            reason: 'Replacing each bucket size $|S_g|$ with $\\varphi(n/g)$ from Step 2 expresses $n$ as a divisor sum.',
+          },
+          {
+            math: 'g \\longleftrightarrow d = \\frac{n}{g} \\text{ bijects } D(n) \\to D(n) \\implies \\sum_{g \\mid n} \\varphi\\!\\left(\\frac{n}{g}\\right) = \\sum_{d \\mid n} \\varphi(d) = n',
+            reason: 'Reversing the divisor index via Thm 6.3(1) yields Gauss’s identity $\\sum_{d \\mid n} \\varphi(d) = n$ for all $n \\ge 1$.',
+            highlight: true,
+          },
+        ],
         math: ['n = \\sum_{g \\mid n} |S_g| = \\sum_{g \\mid n} \\varphi\\!\\left(\\frac{n}{g}\\right) = \\sum_{d \\mid n} \\varphi(d)'],
         note: 'As $g$ ranges over all divisors of $n$, $d = n/g$ ranges over the same divisor set (including $d = 1$ at $n = 1$). For $n = 12$: $\\varphi(1)+\\varphi(2)+\\varphi(3)+\\varphi(4)+\\varphi(6)+\\varphi(12) = 1+1+2+2+2+4 = 12$.',
         isKeyManipulation: true,
@@ -760,6 +1001,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Multiplicativity of F(n) = ∑ (d | n) φ(d)',
+            whyMove: 'Use Thm 6.9 to lift multiplicativity of $\\varphi$ to its divisor sum $F(n) = \\sum_{d \\mid n} \\varphi(d)$, collapsing the proof to prime powers $n = p^e$.',
+            lines: [
+              {
+                math: '\\varphi \\text{ multiplicative (Thm 5.8)} \\xrightarrow{\\text{Thm 6.9}} F(n) := \\sum_{d \\mid n} \\varphi(d) \\text{ is multiplicative}',
+                reason: 'The Sum-over-Divisors Theorem transfers multiplicativity from $\\varphi$ to $F$, with $F(1) = \\varphi(1) = 1$.',
+              },
+              {
+                math: 'F(n) = n \\;\\forall n \\ge 1 \\iff F(p^e) = p^e \\;\\forall \\text{ prime powers } p^e \\; (e \\ge 1)',
+                reason: 'Since both $F$ and $\\operatorname{id}$ are multiplicative, Def 6.8 reduces equality to prime powers.',
+                highlight: true,
+              },
+            ],
             math: ['\\varphi \\text{ multiplicative} \\xrightarrow{\\text{Thm 6.9}} F(n) = \\sum_{d \\mid n} \\varphi(d) \\text{ multiplicative}'],
             note: 'Because $\\varphi$ is multiplicative (Thm 5.8), both $F(n)$ and $\\operatorname{id}(n) = n$ are multiplicative, so it suffices to check $F(p^e) = p^e$ on prime powers $p^e$ ($e \\ge 1$; at $n = 1$, $F(1) = \\varphi(1) = 1$).',
             tag: 'alt-mult',
@@ -767,6 +1020,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Telescope the prime-power sum',
+            whyMove: 'Write $\\varphi(p^j) = p^j - p^{j-1}$ for each $j \\ge 1$ (Lem 5.7) so adjacent terms cancel in a telescoping chain down to $p^e$.',
+            lines: [
+              {
+                math: 'F(p^e) = \\sum_{j=0}^e \\varphi(p^j) = \\varphi(1) + \\sum_{j=1}^e \\bigl(p^j - p^{j-1}\\bigr)',
+                reason: 'Divisors of $p^e$ are $1, p, \\dots, p^e$, with $\\varphi(1) = 1$ and $\\varphi(p^j) = p^j - p^{j-1}$ by Lem 5.7.',
+              },
+              {
+                math: 'F(p^e) = 1 + (p - 1) + (p^2 - p) + \\cdots + (p^e - p^{e-1}) = p^e',
+                reason: 'Every intermediate power $p^j$ ($0 \\le j \\le e - 1$) cancels with $-p^j$ in the next bracket, leaving $p^e$.',
+                highlight: true,
+              },
+            ],
             math: ['F(p^e) = \\sum_{j=0}^e \\varphi(p^j) = 1 + (p - 1) + (p^2 - p) + \\cdots + (p^e - p^{e-1}) = p^e'],
             note: 'Every intermediate term $p^j$ ($0 \\le j \\le e-1$) cancels with $-p^j$ from the next summand, leaving $p^e$.',
             isKeyManipulation: true,
@@ -775,6 +1040,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Reassemble over the prime factorization of n',
+            whyMove: 'Multiply the verified prime-power identities $F(p_i^{e_i}) = p_i^{e_i}$ across the canonical factorization of $n$ to recover $F(n) = n$.',
+            lines: [
+              {
+                math: 'n = 1:\\; F(1) = \\varphi(1) = 1; \\qquad n > 1:\\; n = \\prod_{i=1}^r p_i^{e_i} \\; (p_i \\text{ distinct primes})',
+                reason: 'The base case $n = 1$ holds directly, and every $n > 1$ splits into pairwise coprime prime powers (Thm 2.4).',
+              },
+              {
+                math: 'F(n) = \\prod_{i=1}^r F(p_i^{e_i}) = \\prod_{i=1}^r p_i^{e_i} = n',
+                reason: 'Multiplicativity of $F$ recombines the Step 2 prime-power values into $n$, completing the proof for every $n \\in \\mathbb{N}$.',
+                highlight: true,
+              },
+            ],
             math: ['F(n) = \\prod_{i=1}^r F(p_i^{e_i}) = \\prod_{i=1}^r p_i^{e_i} = n'],
             note: 'Multiplying across all prime powers dividing $n$ recovers $\\sum_{d \\mid n} \\varphi(d) = n$ for every $n \\in \\mathbb{N}$.',
             tag: 'alt-done',
@@ -799,6 +1076,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 217,
     statement:
@@ -855,6 +1133,22 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Commutativity, associativity, distributivity, and identity ε',
+        whyMove: 'Rewrite convolutions in the symmetric factorization form $\\sum_{ab = n}$ and $\\sum_{abc = n}$ so every commutative-ring axiom becomes a direct re-indexing of finite sums.',
+        lines: [
+          {
+            math: '(f * g)(n) = \\sum_{ab = n} f(a)g(b) = \\sum_{ba = n} g(b)f(a) = (g * f)(n)',
+            reason: 'Swapping the ordered pair $(a, b) \\leftrightarrow (b, a)$ proves commutativity.',
+          },
+          {
+            math: '\\bigl((f * g) * h\\bigr)(n) = \\sum_{dc = n}\\left(\\sum_{ab = d} f(a)g(b)\\right)h(c) = \\sum_{abc = n} f(a)g(b)h(c) = \\bigl(f * (g * h)\\bigr)(n)',
+            reason: 'Both parenthesizations expand to the exact same sum over ordered positive factorizations $abc = n$.',
+          },
+          {
+            math: '\\bigl(f * (g + h)\\bigr)(n) = \\sum_{ab = n} f(a)\\bigl(g(b) + h(b)\\bigr) = (f * g)(n) + (f * h)(n), \\qquad (f * \\varepsilon)(n) = f(n)\\varepsilon(1) = f(n)',
+            reason: 'Linearity gives distributivity, and $\\varepsilon(b) = 0$ for $b > 1$ leaves only the $b = 1$ term in $f * \\varepsilon$.',
+            highlight: true,
+          },
+        ],
         math: ['(f * g)(n) = \\sum_{ab = n} f(a)g(b) = (g * f)(n), \\qquad ((f * g) * h)(n) = \\sum_{abc = n} f(a)g(b)h(c)'],
         note: 'Swapping $a \\leftrightarrow b$ proves commutativity, grouping $abc = n$ as $(ab)c$ or $a(bc)$ proves associativity, and linearity of finite sums over $ab = n$ gives distributivity $f * (g + h) = f * g + f * h$. Since $\\varepsilon(b) = 0$ except at $b = 1$, $(f * \\varepsilon)(n) = f(n)\\varepsilon(1) = f(n)$.',
         tag: 'ring-laws',
@@ -862,6 +1156,22 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Existence and recursion for Dirichlet inverse f⁻¹',
+        whyMove: 'Solve $(f * g)(n) = \\varepsilon(n)$ inductively from $n = 1$ upward by peeling off the $d = n$ term $g(n)f(1)$, which isolates $f(1) \\ne 0$ as the exact invertibility threshold.',
+        lines: [
+          {
+            math: '(f * g)(1) = f(1)g(1) = \\varepsilon(1) = 1 \\iff f(1) \\ne 0 \\;\\text{ and }\\; g(1) = \\frac{1}{f(1)}',
+            reason: 'Evaluating at $n = 1$ proves $f(1) \\ne 0$ is necessary and uniquely fixes the base value $g(1)$.',
+          },
+          {
+            math: 'n > 1:\\; 0 = \\varepsilon(n) = g(n)f(1) + \\sum_{\\substack{d \\mid n \\\\ d < n}} g(d)\\,f\\!\\left(\\frac{n}{d}\\right) \\iff g(n) = -\\frac{1}{f(1)}\\sum_{\\substack{d \\mid n \\\\ d < n}} g(d)\\,f\\!\\left(\\frac{n}{d}\\right)',
+            reason: 'Since every divisor $d < n$ is already defined, strong induction builds $g = f^{-1}$ uniquely when $f(1) \\ne 0$.',
+          },
+          {
+            math: 'f * g = \\varepsilon = f * g\' \\implies g = g * \\varepsilon = g * (f * g\') = (g * f) * g\' = \\varepsilon * g\' = g\'',
+            reason: 'Associativity and commutativity from Step 1 confirm the Dirichlet inverse $f^{-1}$ is unique.',
+            highlight: true,
+          },
+        ],
         math: ['g(1) = \\frac{1}{f(1)}, \\qquad g(n) = -\\frac{1}{f(1)} \\sum_{\\substack{d \\mid n \\\\ d < n}} g(d)\\, f\\!\\left(\\frac{n}{d}\\right) \\quad (n > 1)'],
         note: 'Evaluating $(f * g)(1) = f(1)g(1) = 1$ requires $f(1) \\ne 0$. For $n > 1$, separating the $d = n$ term from $\\sum_{d \\mid n} g(d)f(n/d) = 0$ defines $g(n)$ uniquely by strong induction (and associativity confirms $f * g = \\varepsilon = f * g\' \\implies g = g * f * g\' = g\'$).',
         isKeyManipulation: true,
@@ -870,6 +1180,22 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Closure of multiplicative functions under *',
+        whyMove: 'Lift Thm 6.9’s coprime divisor bijection to ordered factorizations $ab = mn$ so $(f * g)(mn)$ separates into independent sums over $a_1 b_1 = m$ and $a_2 b_2 = n$.',
+        lines: [
+          {
+            math: '(f * g)(1) = f(1)g(1) = 1 \\cdot 1 = 1 \\ne 0',
+            reason: 'Since $f$ and $g$ are multiplicative, $f(1) = g(1) = 1$, so $f * g$ is not identically zero.',
+          },
+          {
+            math: '\\gcd(m, n) = 1,\\; ab = mn \\xleftrightarrow{\\;1\\text{-to-}1\\;} a = a_1 a_2,\\; b = b_1 b_2 \\quad (a_1 b_1 = m,\\; a_2 b_2 = n,\\; \\gcd(a_1, a_2) = \\gcd(b_1, b_2) = 1)',
+            reason: 'Setting $a_1 = \\gcd(a, m)$, $a_2 = \\gcd(a, n)$ (and similarly for $b$) splits each factorization uniquely across $m$ and $n$.',
+          },
+          {
+            math: '(f * g)(mn) = \\sum_{\\substack{a_1 b_1 = m \\\\ a_2 b_2 = n}} f(a_1)f(a_2)\\,g(b_1)g(b_2) = \\left(\\sum_{a_1 b_1 = m} f(a_1)g(b_1)\\right)\\!\\left(\\sum_{a_2 b_2 = n} f(a_2)g(b_2)\\right) = (f * g)(m)(f * g)(n)',
+            reason: 'Multiplicativity splits $f(a_1 a_2)$ and $g(b_1 b_2)$, factoring the double sum into $(f * g)(m)(f * g)(n)$.',
+            highlight: true,
+          },
+        ],
         math: ['\\gcd(m, n) = 1 \\implies (f * g)(mn) = \\sum_{\\substack{a_1 b_1 = m \\\\ a_2 b_2 = n}} f(a_1)f(a_2)g(b_1)g(b_2) = (f*g)(m)(f*g)(n)'],
         note: 'First, $(f * g)(1) = f(1)g(1) = 1 \\neq 0$, so $f * g$ is not identically zero. Every factorization $ab = mn$ with $\\gcd(m, n) = 1$ splits uniquely as $a = a_1 a_2$, $b = b_1 b_2$ with $a_1 b_1 = m$, $a_2 b_2 = n$, and $\\gcd(a_1, a_2) = \\gcd(b_1, b_2) = 1$, factoring $(f * g)(mn) = (f * g)(m)(f * g)(n)$.',
         isKeyManipulation: true,
@@ -878,6 +1204,22 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Inverse of a multiplicative function is multiplicative',
+        whyMove: 'Construct a candidate multiplicative function $h$ that agrees with $g = f^{-1}$ on prime powers, then use Step 3 and inverse uniqueness to force $g = h$.',
+        lines: [
+          {
+            math: 'g := f^{-1} \\implies g(1) = \\frac{1}{f(1)} = 1; \\qquad \\text{define multiplicative } h \\text{ by } h(p^e) := g(p^e) \\; (\\forall p^e)',
+            reason: 'By Def 6.8, prescribing $h(p^e) = g(p^e)$ on all prime powers defines a unique multiplicative function $h$.',
+          },
+          {
+            math: '(f * h)(p^e) = \\sum_{j=0}^e f(p^{e-j})\\,h(p^j) = \\sum_{j=0}^e f(p^{e-j})\\,g(p^j) = (f * g)(p^e) = \\varepsilon(p^e)',
+            reason: 'Every divisor of $p^e$ is a prime power $p^j$, where $h$ and $g$ coincide identically.',
+          },
+          {
+            math: 'f * h,\\; \\varepsilon \\text{ both multiplicative (Step 3)} \\implies f * h = \\varepsilon \\xrightarrow{\\text{Step 2}} f^{-1} = g = h \\text{ is multiplicative}',
+            reason: 'Two multiplicative functions agreeing on all prime powers are equal (Def 6.8), and uniqueness of inverses forces $g = h$.',
+            highlight: true,
+          },
+        ],
         math: ['h(p^e) := g(p^e) \\text{ mult.} \\implies (f * h)(p^e) = (f * g)(p^e) = \\varepsilon(p^e) \\implies f * h = \\varepsilon \\implies g = h'],
         note: 'Since $f(1) = 1$, its inverse $g = f^{-1}$ also satisfies $g(1) = 1$, so we can define a multiplicative function $h$ uniquely via $h(p^e) := g(p^e)$ on prime powers.\n\nEvery divisor of $p^e$ is a prime power $p^j$ with $0 \\le j \\le e$, where $h(p^j) = g(p^j)$, so $(f * h)(p^e) = (f * g)(p^e) = \\varepsilon(p^e)$. Because $f * h$ and $\\varepsilon$ are both multiplicative, $f * h = \\varepsilon$, and uniqueness of inverses forces $f^{-1} = h$.',
         tag: 'inv-mult',
@@ -900,6 +1242,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 219,
     statement:
@@ -947,6 +1290,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 219,
     statement:
@@ -1008,6 +1352,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Forward direction: convolve F = f ∗ 1 with μ',
+        whyMove: 'Translate $F(n) = \\sum_{d \\mid n} f(d)$ into the Dirichlet ring equation $F = f * \\mathbf{1}$ so right-multiplication by $\\mu = \\mathbf{1}^{-1}$ isolates $f$ in one associative step.',
+        lines: [
+          {
+            math: 'F(n) = \\sum_{d \\mid n} f(d) = (f * \\mathbf{1})(n) \\quad \\forall n \\in \\mathbb{N} \\iff F = f * \\mathbf{1}',
+            reason: 'By Def 6.11, summing $f$ over the divisor poset $D(n)$ is precisely convolution with $\\mathbf{1}$.',
+          },
+          {
+            math: 'F * \\mu = (f * \\mathbf{1}) * \\mu = f * (\\mathbf{1} * \\mu) = f * \\varepsilon = f',
+            reason: 'Associativity (Thm 6.12) and the fundamental identity $\\mathbf{1} * \\mu = \\varepsilon$ (Lem 6.14) cancel $\\mathbf{1}$ cleanly.',
+            highlight: true,
+          },
+        ],
         math: [
           'F = f * \\mathbf{1}',
           'F * \\mu = (f * \\mathbf{1}) * \\mu = f * (\\mathbf{1} * \\mu) = f * \\varepsilon = f',
@@ -1019,6 +1375,22 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Explicit double-sum verification via duality d ↔ n/d',
+        whyMove: 'Verify the ring cancellation explicitly by swapping the order of summation over $c \\mid d \\mid n$ and re-indexing $k = n/d$ so Lem 6.14 cancels every $c < n$ term.',
+        lines: [
+          {
+            math: '\\sum_{d \\mid n} \\mu\\!\\left(\\frac{n}{d}\\right) F(d) = \\sum_{d \\mid n} \\mu\\!\\left(\\frac{n}{d}\\right) \\sum_{c \\mid d} f(c) = \\sum_{c \\mid n} f(c) \\sum_{\\substack{d \\mid n \\\\ c \\mid d}} \\mu\\!\\left(\\frac{n}{d}\\right)',
+            reason: 'Expanding $F(d)$ and swapping the double sum collects the total weight multiplying each inner value $f(c)$.',
+          },
+          {
+            math: 'k := \\frac{n}{d} \\implies \\bigl(c \\mid d \\mid n \\iff c \\mid n \\text{ and } k \\mid \\frac{n}{c}\\bigr) \\implies \\sum_{\\substack{d \\mid n \\\\ c \\mid d}} \\mu\\!\\left(\\frac{n}{d}\\right) = \\sum_{k \\mid (n/c)} \\mu(k)',
+            reason: 'Under the duality $k = n/d$, the condition $c \\mid d \\mid n$ rewrites as $ck \\mid n$, i.e., $k \\mid (n/c)$.',
+          },
+          {
+            math: '\\sum_{c \\mid n} f(c) \\sum_{k \\mid (n/c)} \\mu(k) = \\sum_{c \\mid n} f(c)\\,\\varepsilon\\!\\left(\\frac{n}{c}\\right) = f(n)\\,\\mu(1) = f(n)',
+            reason: 'By Lem 6.14, $\\sum_{k \\mid (n/c)} \\mu(k) = \\varepsilon(n/c)$ vanishes for every $c < n$, leaving only the apex $f(n)$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\sum_{d \\mid n} \\mu\\!\\left(\\frac{n}{d}\\right) F(d) = \\sum_{d \\mid n} \\mu\\!\\left(\\frac{n}{d}\\right) \\sum_{c \\mid d} f(c)',
           '= \\sum_{c \\mid n} f(c) \\sum_{k \\mid (n/c)} \\mu(k) = \\sum_{c \\mid n} f(c)\\,\\varepsilon\\!\\left(\\frac{n}{c}\\right) = f(n)',
@@ -1029,6 +1401,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Backward direction via squarefree cancellation',
+        whyMove: 'Prove the converse $f = F * \\mu \\implies F = f * \\mathbf{1}$ symmetrically by convolving both sides with $\\mathbf{1}$ and cancelling $\\mu * \\mathbf{1} = \\varepsilon$.',
+        lines: [
+          {
+            math: 'f(n) = \\sum_{d \\mid n} \\mu(d)\\,F\\!\\left(\\frac{n}{d}\\right) = (F * \\mu)(n) \\quad \\forall n \\in \\mathbb{N} \\iff f = F * \\mu',
+            reason: 'Both forms $\\sum \\mu(d)F(n/d)$ and $\\sum \\mu(n/d)F(d)$ agree by commutativity (Thm 6.12(1)).',
+          },
+          {
+            math: 'f * \\mathbf{1} = (F * \\mu) * \\mathbf{1} = F * (\\mu * \\mathbf{1}) = F * \\varepsilon = F',
+            reason: 'Associativity (Thm 6.12) and $\\mu * \\mathbf{1} = \\varepsilon$ (Lem 6.14) cancel $\\mu$ on the squarefree divisors, recovering $F = f * \\mathbf{1}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'f = F * \\mu \\implies f * \\mathbf{1} = (F * \\mu) * \\mathbf{1} = F * (\\mu * \\mathbf{1}) = F * \\varepsilon = F',
         ],
@@ -1038,6 +1422,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Möbius inversion payoff and converse of Thm 6.9',
+        whyMove: 'Combine $f = F * \\mu$ with multiplicativity of $\\mu$ and closure of multiplicative functions under $*$ (Thm 6.12(6)) to prove the converse of Thm 6.9.',
+        lines: [
+          {
+            math: 'F \\text{ multiplicative},\\; \\mu \\text{ multiplicative (Def 6.13)} \\xrightarrow{\\text{Thm 6.12(6)}} f = F * \\mu \\text{ is multiplicative}',
+            reason: 'Because $f$ is the Dirichlet convolution of two multiplicative functions, $f$ inherits multiplicativity immediately.',
+          },
+          {
+            math: 'F(n) = \\sum_{d \\mid n} \\varphi(d) = n \\implies \\varphi(n) = \\sum_{d \\mid n} \\mu\\!\\left(\\frac{n}{d}\\right) d = \\sum_{d \\mid n} \\mu(d)\\,\\frac{n}{d}',
+            reason: 'Inverting Gauss’s identity (Thm 6.10) illustrates the Hasse lattice cancellation and yields Euler’s formula in one line.',
+            highlight: true,
+          },
+        ],
         math: [
           'F \\text{ multiplicative},\\; \\mu \\text{ multiplicative} \\implies f = F * \\mu \\text{ multiplicative}',
         ],
@@ -1054,6 +1450,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Index proper divisors by missing prime factors',
+            whyMove: 'Cover all proper divisors $c < n$ by the $r$ maximal proper-divisor shells $A_i = \\{c : c \\mid (n/p_i)\\}$ so $c = n$ is the lone element outside $\\bigcup_{i=1}^r A_i$.',
+            lines: [
+              {
+                math: 'n = 1:\\; f(1) = F(1); \\qquad n = p_1^{e_1}\\cdots p_r^{e_r} \\; (r \\ge 1), \\qquad A_i := \\left\\{c \\in \\mathbb{N} : c \\mid \\frac{n}{p_i}\\right\\}',
+                reason: 'For $n = 1$ the formula is trivial; for $n > 1$, each $A_i$ collects divisors missing at least one power of $p_i$.',
+              },
+              {
+                math: 'c \\mid n,\\; c < n \\iff \\exists\\, i \\in \\{1, \\dots, r\\}:\\; v_{p_i}(c) < e_i \\iff c \\in \\bigcup_{i=1}^r A_i',
+                reason: 'A divisor $c$ is strictly smaller than $n$ if and only if at least one prime $p_i$ drops below its exponent $e_i$, leaving only $c = n$ outside.',
+                highlight: true,
+              },
+            ],
             math: ['n = p_1^{e_1} \\cdots p_r^{e_r}, \\qquad A_i := \\{c \\mid n : c \\mid (n / p_i)\\} \\quad (1 \\le i \\le r)'],
             note: 'When $n = 1$, $r = 0$ and the formula reduces directly to $f(1) = F(1)$. For $n > 1$, every proper divisor $c < n$ divides $n/p_i$ for at least one prime $p_i \\mid n$, whereas $c = n$ belongs to none of the sets $A_i$.',
             tag: 'ie-sets',
@@ -1061,6 +1469,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Intersections correspond to square-free divisors k | n',
+            whyMove: 'Identify each intersection $\\bigcap_{i \\in S} A_i$ as the full divisor set of $n/k_S$ for the square-free product $k_S = \\prod_{i \\in S} p_i$, matching inclusion–exclusion signs to $\\mu(k_S)$.',
+            lines: [
+              {
+                math: 'S \\subseteq \\{1, \\dots, r\\},\\; k_S := \\prod_{i \\in S} p_i \\implies \\bigcap_{i \\in S} A_i = \\left\\{c \\in \\mathbb{N} : c \\mid \\frac{n}{k_S}\\right\\}',
+                reason: 'Missing at least one power of every $p_i$ ($i \\in S$) is equivalent to dividing $n / \\prod_{i \\in S} p_i = n/k_S$.',
+              },
+              {
+                math: '\\sum_{c \\in \\bigcap_{i \\in S} A_i} f(c) = \\sum_{c \\mid (n/k_S)} f(c) = F\\!\\left(\\frac{n}{k_S}\\right), \\qquad (-1)^{|S|} = \\mu(k_S)',
+                reason: 'Summing $f$ over the intersection evaluates to $F(n/k_S)$, and the sign $(-1)^{|S|}$ matches $\\mu(k_S)$ by Def 6.13.',
+                highlight: true,
+              },
+            ],
             math: ['\\bigcap_{i \\in S} A_i = \\left\\{c : c \\mid \\frac{n}{\\prod_{i \\in S} p_i}\\right\\} \\implies \\sum_{c \\in \\bigcap_{i \\in S} A_i} f(c) = F\\!\\left(\\frac{n}{k_S}\\right), \\quad k_S := \\prod_{i \\in S} p_i'],
             note: 'A subset $S \\subseteq \\{1, \\dots, r\\}$ of size $|S|$ corresponds bijectively to the square-free divisor $k_S$ with sign $(-1)^{|S|} = \\mu(k_S)$.',
             isKeyManipulation: true,
@@ -1069,6 +1489,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Apply Inclusion–Exclusion to isolate f(n)',
+            whyMove: 'Subtract the weighted union $\\bigcup_{i=1}^r A_i$ from $F(n)$ via Inclusion–Exclusion and pad the sum with zero-weighted non-squarefree divisors $k \\mid n$.',
+            lines: [
+              {
+                math: 'f(n) = F(n) - \\sum_{c \\in \\bigcup_{i=1}^r A_i} f(c) = \\sum_{S \\subseteq \\{1,\\dots,r\\}} (-1)^{|S|}\\, F\\!\\left(\\frac{n}{k_S}\\right)',
+                reason: 'The Principle of Inclusion–Exclusion cancels every proper divisor $c < n$ and leaves $f(n)$ with weight $1$.',
+              },
+              {
+                math: '\\sum_{S \\subseteq \\{1,\\dots,r\\}} \\mu(k_S)\\, F\\!\\left(\\frac{n}{k_S}\\right) = \\sum_{k \\mid n} \\mu(k)\\, F\\!\\left(\\frac{n}{k}\\right)',
+                reason: 'Any divisor $k \\mid n$ divisible by a prime square has $\\mu(k) = 0$ (Def 6.13), extending the sum cleanly over all $k \\mid n$.',
+                highlight: true,
+              },
+            ],
             math: ['f(n) = F(n) - \\sum_{i} F(n/p_i) + \\sum_{i < j} F(n/(p_i p_j)) - \\cdots = \\sum_{k \\mid n} \\mu(k)\\, F\\!\\left(\\frac{n}{k}\\right)'],
             note: 'Non-square-free divisors carry $\\mu(k) = 0$ and drop out automatically, showing that Möbius inversion is inclusion–exclusion on the divisor lattice.',
             tag: 'ie-done',
@@ -1095,6 +1527,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 220,
     statement:
@@ -1143,6 +1576,22 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Reduce to prime powers p^k by multiplicativity',
+            whyMove: 'Invoke closure of multiplicative functions under Dirichlet convolution and pointwise products so the identity reduces to verifying a single prime power $n = p^k$.',
+            lines: [
+              {
+                math: '\\varphi,\\; \\sigma \\text{ multiplicative} \\xrightarrow{\\text{Thm 6.12(6)}} \\varphi * \\sigma \\text{ is multiplicative}',
+                reason: 'Dirichlet convolution preserves multiplicativity (Thm 6.12(6)), and $(\\varphi * \\sigma)(1) = 1$.',
+              },
+              {
+                math: '\\operatorname{id},\\; \\tau \\text{ multiplicative} \\implies (\\operatorname{id} \\cdot \\tau)(mn) = mn\\,\\tau(m)\\tau(n) \\quad (\\gcd(m, n) = 1)',
+                reason: 'The pointwise product of two multiplicative functions is multiplicative by Def 6.8.',
+              },
+              {
+                math: '(\\varphi * \\sigma)(n) = n\\,\\tau(n) \\;\\forall n \\ge 1 \\iff (\\varphi * \\sigma)(p^k) = p^k\\,\\tau(p^k) \\;\\forall \\text{ prime powers } p^k',
+                reason: 'By Def 6.8’s prime-power splitting principle, matching values on every $p^k$ ($k \\ge 1$) proves global equality.',
+                highlight: true,
+              },
+            ],
             math: ['\\varphi,\\; \\sigma \\text{ multiplicative} \\implies \\varphi * \\sigma \\text{ and } \\operatorname{id} \\cdot \\tau \\text{ are both multiplicative}'],
             note: 'Because both sides are multiplicative (Thm 6.12(6)), agreement on every prime power $n = p^k$ forces equality for all $n \\ge 1$.',
             tag: 'pp-mult',
@@ -1150,6 +1599,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Expand (φ ∗ σ)(p^k) term by term',
+            whyMove: 'Separate the $j = 0$ term from $j \\ge 1$ so the factor $(p - 1)$ inside $\\varphi(p^j) = p^{j-1}(p - 1)$ cancels the denominator of $\\sigma(p^{k-j})$.',
+            lines: [
+              {
+                math: '(\\varphi * \\sigma)(p^k) = \\varphi(1)\\sigma(p^k) + \\sum_{j=1}^k \\varphi(p^j)\\,\\sigma(p^{k-j})',
+                reason: 'Divisors of $p^k$ are $p^j$ ($0 \\le j \\le k$); $\\varphi(1) = 1$ differs from the $j \\ge 1$ formula $p^{j-1}(p - 1)$.',
+              },
+              {
+                math: '\\varphi(p^j)\\,\\sigma(p^{k-j}) = p^{j-1}(p - 1) \\cdot \\frac{p^{k - j + 1} - 1}{p - 1} = p^{j-1}\\bigl(p^{k - j + 1} - 1\\bigr) = p^k - p^{j-1}',
+                reason: 'By Lem 5.7 and Thm 6.2, the $(p - 1)$ factors cancel cleanly for every $1 \\le j \\le k$, leaving $p^k - p^{j-1}$.',
+                highlight: true,
+              },
+            ],
             math: [
               '(\\varphi * \\sigma)(p^k) = \\varphi(1)\\sigma(p^k) + \\sum_{j=1}^k \\varphi(p^j)\\sigma(p^{k-j})',
               '= \\frac{p^{k+1} - 1}{p - 1} + \\sum_{j=1}^k p^{j-1}(p - 1) \\cdot \\frac{p^{k - j + 1} - 1}{p - 1}',
@@ -1161,6 +1622,18 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Collapse the geometric sum to (k + 1) p^k',
+            whyMove: 'Sum the $k$ identical copies of $p^k$ and subtract the finite geometric series $\\sum_{j=1}^k p^{j-1}$ against the leading $\\sigma(p^k)$ fraction.',
+            lines: [
+              {
+                math: '(\\varphi * \\sigma)(p^k) = \\frac{p^{k+1} - 1}{p - 1} + \\sum_{j=1}^k \\bigl(p^k - p^{j-1}\\bigr) = \\frac{p^{k+1} - 1}{p - 1} + k p^k - \\frac{p^k - 1}{p - 1}',
+                reason: 'Summing $p^{j-1}$ from $j = 1$ to $k$ evaluates to the finite geometric sum $(p^k - 1)/(p - 1)$.',
+              },
+              {
+                math: '\\frac{(p^{k+1} - 1) - (p^k - 1)}{p - 1} + k p^k = \\frac{p^k(p - 1)}{p - 1} + k p^k = p^k + k p^k = (k + 1)p^k = p^k\\,\\tau(p^k)',
+                reason: 'The two fractions simplify to $p^k$, combining with $k p^k$ to match $p^k\\tau(p^k)$ (Thm 6.2) for every $k \\ge 1$.',
+                highlight: true,
+              },
+            ],
             math: [
               '(\\varphi * \\sigma)(p^k) = \\frac{p^{k+1} - 1}{p - 1} + \\sum_{j=1}^k \\bigl(p^k - p^{j-1}\\bigr) = \\frac{p^{k+1} - 1}{p - 1} + k p^k - \\frac{p^k - 1}{p - 1} = (k + 1)p^k = p^k \\tau(p^k)',
             ],
@@ -1191,6 +1664,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 221,
     source: 'Curriculum Pillar · Dirichlet Convolution Application',
@@ -1264,6 +1738,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     source: 'Classic Pairing Gem · Burton §7.2',
     statement:

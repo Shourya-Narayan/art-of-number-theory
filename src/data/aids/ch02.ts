@@ -136,7 +136,7 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Yes, as long as $2$ is included in the product',
       ],
       answerIndex: 1,
-      explanation: 'For $2\\cdot 3\\cdot 5\\cdot 7\\cdot 11\\cdot 13 + 1 = 30031 = 59 \\cdot 509$, the number $N$ is composite. The proof only needs some prime divisor $q \\mid N$, which cannot be any $p_i$ because $N \\equiv 1 \\pmod{p_i}$.',
+      explanation: 'For $2\\cdot 3\\cdot 5\\cdot 7\\cdot 11\\cdot 13 + 1 = 30031 = 59 \\cdot 509$, the number $N$ is composite. The proof only needs some prime divisor $q \\mid N$, which cannot be any $p_i$ because dividing $N$ by $p_i$ leaves remainder $1$.',
     },
   },
   '2/thm-2.13': {
@@ -144,8 +144,8 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       'By unique prime factorization (Thm 2.7), distinct primes never interfere under multiplication. Every multiplicative relation among integers therefore holds if and only if the matching exponent rule holds at each prime $p$.\n\nProducts add exponents, divisibility checks coordinatewise $\\le$, $\\gcd$ and $\\operatorname{lcm}$ take $\\min$ and $\\max$, divisors pick each coordinate independently in $[0, v_p(n)]$, and $k$-th powers scale every exponent by $k$.',
     toyExample: {
       title: 'Smallest multiplier turning 72 into a perfect cube',
-      setup: 'Factor $72 = 2^3 \\cdot 3^2$ and check each prime exponent modulo $3$:',
-      math: ['72 \\cdot m = 2^3 \\cdot 3^2 \\cdot m \\text{ is a cube} \\implies v_3(m) \\equiv 1 \\pmod{3} \\implies m_{\\min} = 3 \\; (72 \\cdot 3 = 216 = 6^3)'],
+      setup: 'Factor $72 = 2^3 \\cdot 3^2$ and check divisibility of each prime exponent by $3$:',
+      math: ['72 \\cdot m = 2^3 \\cdot 3^2 \\cdot m \\text{ is a cube} \\implies 3 \\mid (2 + v_3(m)) \\implies m_{\\min} = 3 \\; (72 \\cdot 3 = 216 = 6^3)'],
       result: 'The exponent of $2$ is already a multiple of $3$, while $3^2$ needs one additional factor of $3$ to reach $3^3$.',
     },
     quickCheck: {
@@ -181,22 +181,22 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '2/thm-2.10': {
     whyItWorks:
-      'Modulo $4$, any product of integers congruent to $1 \\pmod{4}$ stays congruent to $1 \\pmod{4}$. Constructing $N = 4(q_1 \\cdots q_r) - 1 \\equiv 3 \\pmod{4}$ ensures that the prime factors of $N$ cannot all be $1 \\pmod{4}$, forcing a prime $p \\equiv 3 \\pmod{4}$ outside the finite list.',
+      'Any product of integers of the form $4a + 1$ stays of the form $4m + 1$ because $(4a + 1)(4b + 1) = 4(4ab + a + b) + 1$. Constructing $N = 4(q_1 \\cdots q_r) - 1 = 4(Q - 1) + 3$ ensures that the prime factors of $N$ cannot all be of the form $4a + 1$, forcing a prime $p = 4k + 3$ outside the finite list.',
     toyExample: {
       title: 'Euclid-style step for 4k + 3 primes on {3, 7, 11}',
       setup: 'Starting from $\\{3, 7, 11\\}$ ($Q = 231$), form $N = 4Q - 1$:',
-      math: ['N = 4(231) - 1 = 923 = 13 \\cdot 71 \\quad (13 \\equiv 1 \\pmod{4},\\; 71 \\equiv 3 \\pmod{4})'],
-      result: 'Even though $N = 923$ is composite, its prime factors cannot all be $1 \\pmod{4}$, forcing the new prime $71 \\equiv 3 \\pmod{4}$ outside $\\{3, 7, 11\\}$.',
+      math: ['N = 4(231) - 1 = 923 = 13 \\cdot 71 \\quad (13 = 4\\cdot 3 + 1,\\; 71 = 4\\cdot 17 + 3)'],
+      result: 'Even though $N = 923$ is composite, its prime factors cannot all have the form $4a + 1$, forcing the new prime $71 = 4(17) + 3$ outside $\\{3, 7, 11\\}$.',
     },
     quickCheck: {
       question: 'Why does $4(p_1 \\cdots p_r) + 1$ fail to guarantee a prime of the form $4k + 1$?',
       options: [
-        '$4P + 1$ can factor as $(4a+3)(4b+3) \\equiv 1 \\pmod{4}$ using only $4k+3$ primes',
+        '$4P + 1$ can factor as $(4a + 3)(4b + 3) = 4(4ab + 3a + 3b + 2) + 1$ using only $4k + 3$ primes',
         '$4P + 1$ is always even',
         'There are only finitely many $4k + 1$ primes',
       ],
       answerIndex: 0,
-      explanation: 'Two factors congruent to $3 \\pmod{4}$ multiply to $(-1)(-1) \\equiv 1 \\pmod{4}$; for example, $4(5) + 1 = 21 = 3 \\cdot 7$ has only $4k + 3$ prime factors.',
+      explanation: 'Two factors of the form $4a + 3$ and $4b + 3$ multiply to $4(4ab + 3a + 3b + 2) + 1$; for example, $4(5) + 1 = 21 = 3 \\cdot 7$ has only $4k + 3$ prime factors.',
     },
   },
   '2/thm-2.11': {
@@ -296,10 +296,10 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'Quadratic Euclid constructions (2P)² + 1 and 8P² − 1',
       setup: 'Evaluate $(2P)^2 + 1$ at $P = 17$ and $8P^2 - 1$ at $P = 7$:',
       math: [
-        '(2 \\cdot 17)^2 + 1 = 1157 = 13 \\cdot 89 \\quad (13, 89 \\equiv 1 \\pmod{4})',
-        '8(7)^2 - 1 = 391 = 17 \\cdot 23 \\quad (17 \\equiv 1 \\pmod{8},\\; 23 \\equiv -1 \\pmod{8})',
+        '(2 \\cdot 17)^2 + 1 = 1157 = 13 \\cdot 89 \\quad (13 = 4\\cdot 3 + 1,\\; 89 = 4\\cdot 22 + 1)',
+        '8(7)^2 - 1 = 391 = 17 \\cdot 23 \\quad (17 = 8\\cdot 2 + 1,\\; 23 = 8\\cdot 3 - 1)',
       ],
-      result: 'Even when composite, every prime factor of $(2P)^2 + 1$ is $1 \\pmod{4}$, and $8P^2 - 1 \\equiv -1 \\pmod{8}$ must have a prime factor congruent to $-1 \\pmod{8}$ (here $23$).',
+      result: 'Even when composite, every prime factor of $(2P)^2 + 1$ has the form $4k + 1$, and $8P^2 - 1$ must have a prime factor of the form $8k - 1$ (here $23$).',
     },
     quickCheck: {
       question: 'Which arithmetic progression ($k \\ge 0$) is guaranteed by Dirichlet’s Theorem to contain infinitely many primes?',
@@ -347,7 +347,7 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '2/l2.9': {
     whyItWorks:
-      'Every integer from $n + 6$ to $n + 35$ is at least $7 > 5$, so no prime in the block can be divisible by $2, 3,$ or $5$. Any $30$ consecutive integers cover every residue modulo $30$ once, so sieving out multiples of $2, 3,$ and $5$ leaves at most $\\varphi(30) = 8$ candidates, and $n = 1$ achieves all $8$.',
+      'Every integer from $n + 6$ to $n + 35$ is at least $7 > 5$, so no prime in the block can be divisible by $2, 3,$ or $5$. Any $30$ consecutive integers hit every remainder upon division by $30$ once, so sieving out multiples of $2, 3,$ and $5$ leaves $30 - 15 - 5 - 2 = 8$ candidates (later denoted $\\varphi(30) = 8$ in Chapter 6), and $n = 1$ achieves all $8$.',
     toyExample: {
       title: 'Why n = 15 achieves fewer than 8 primes (49 = 7²)',
       setup: 'At $n = 15$, the block $S_{15} = \\{21, 22, \\dots, 50\\}$ still contains $8$ integers coprime to $30$:',
@@ -356,9 +356,9 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
     quickCheck: {
       question: 'How many integers in any block of $30$ consecutive integers are coprime to $30 = 2\\cdot 3\\cdot 5$?',
-      options: ['$7$', '$\\varphi(30) = 8$', '$10$'],
+      options: ['$7$', '$8$', '$10$'],
       answerIndex: 1,
-      explanation: 'Thirty consecutive integers form a complete residue system modulo $30$, so exactly $\\varphi(30) = 30(1 - 1/2)(1 - 1/3)(1 - 1/5) = 8$ of them are coprime to $30$.',
+      explanation: 'Any $30$ consecutive integers contain $15$ even terms, $5$ odd multiples of $3$, and $2$ multiples of $5$ among the remaining $6k \\pm 1$ terms, leaving $30 - 15 - 5 - 2 = 8$ integers coprime to $30$ (later written $\\varphi(30) = 8$).',
     },
   },
   '2/l3.4': {
@@ -448,7 +448,7 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       question: 'Which quadratic polynomial divides $n^5 + n^4 + 1$ for every integer $n$?',
       options: ['$n^2 - n + 1$', '$n^2 + n + 1$', '$n^2 + 1$'],
       answerIndex: 1,
-      explanation: 'Since $5 \\equiv 2$ and $4 \\equiv 1 \\pmod{3}$, a primitive cube root of unity $\\omega$ satisfies $\\omega^5 + \\omega^4 + 1 = \\omega^2 + \\omega + 1 = 0$, so $(n^2 + n + 1) \\mid (n^5 + n^4 + 1)$.',
+      explanation: 'Adding and subtracting $n^3$ gives $n^5 + n^4 + 1 = n^3(n^2 + n + 1) - (n^3 - 1) = (n^2 + n + 1)(n^3 - n + 1)$, so $(n^2 + n + 1)$ divides $n^5 + n^4 + 1$ for every integer $n$.',
     },
   },
   '2/we-2.19': {
@@ -490,7 +490,7 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'FTA Contradiction on ∛24 and log₄(6)',
       setup: 'Clear radicals and logarithms to expose mismatched prime valuations:',
       math: [
-        '\\sqrt[3]{24} = \\frac{r}{s} \\implies 2^3 \\cdot 3 \\cdot s^3 = r^3 \\implies 3v_3(r) = 1 + 3v_3(s) \\;(\\text{mod } 3 \\text{ clash!})',
+        '\\sqrt[3]{24} = \\frac{r}{s} \\implies 2^3 \\cdot 3 \\cdot s^3 = r^3 \\implies 3v_3(r) = 1 + 3v_3(s) \\;(\\text{impossible: } 3 \\mid 3v_3(r) \\text{ yet } 3 \\nmid (1 + 3v_3(s)))',
         '\\log_4 6 = \\frac{m}{n} \\implies 2^{2m} = 2^n \\cdot 3^n \\implies v_3(\\text{LHS}) = 0 \\neq n = v_3(\\text{RHS})',
       ],
       result: 'Checking a prime whose exponent fails divisibility by $k$ (or appears on only one side) settles irrationality in one line.',

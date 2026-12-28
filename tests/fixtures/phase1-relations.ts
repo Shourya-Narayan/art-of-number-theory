@@ -541,6 +541,9 @@ export type ReviewedPrerequisite = readonly [
  * Every published Stage 1A item, alias, storage key, exam link, and practice suggestion stays intact.
  */
 export const addedCurriculumItems: readonly ContentId[] = [
+  '1/thm-1.2a',
+  '1/thm-1.2b',
+  '1/lem-1.8a',
   '2/thm-2.17',
   '2/thm-2.18',
   '3/thm-3.15',
@@ -563,6 +566,10 @@ export const addedCurriculumItems: readonly ContentId[] = [
 ];
 
 export const addedItemPrerequisites: readonly ReviewedPrerequisite[] = [
+  ['1/thm-1.2a', '1/def-1.1', 'The Archimedean Property proves na >= b directly from Well-Ordering on the positive gap set {b - na} (1/def-1.1).'],
+  ['1/thm-1.2b', '1/def-1.1', 'Minimal Criminal and Infinite Descent formalize the no-infinite-descent consequence of Well-Ordering (1/def-1.1).'],
+  ['1/lem-1.8a', '1/thm-1.3', 'Euclid Division Algorithm intuition writes a = bq + r with 0 <= r < b using the Division Algorithm (1/thm-1.3).'],
+  ['1/lem-1.8a', '1/def-1.6', 'Euclid Division Algorithm builds prime-factor intuition directly for the greatest common divisor (1/def-1.6).'],
   ['2/thm-2.17', '2/thm-2.9', 'Dirichlet elementary special cases build on Euclid-style infinitude of primes (2/thm-2.9).'],
   ['2/thm-2.17', '1/thm-1.7', 'Coprimality condition gcd(a, d) = 1 relies on Bezout/GCD fundamentals (1/thm-1.7).'],
   ['2/thm-2.18', '2/def-2.1', 'No prime-generating integer polynomial proves composite values directly from prime/composite definition (2/def-2.1).'],
@@ -600,6 +607,12 @@ export const addedItemPrerequisites: readonly ReviewedPrerequisite[] = [
 ];
 
 export const addedItemConnections: readonly ReviewedRelation[] = [
+  ['1/bridge-1.0', 'motivates', '1/thm-1.5', 'Bridge 1.0 introduces divisibility notation and integer translation motivating Basic Laws of Divisibility (1/thm-1.5).'],
+  ['1/bridge-1.0', 'motivates', '1/def-1.6', 'Bridge 1.0 covers divisibility and common-divisor notation motivating Greatest Common Divisor (1/def-1.6).'],
+  ['1/thm-1.2a', 'motivates', '1/thm-1.3', 'The Archimedean Property guarantees nonempty nonnegative remainder sets motivating the Division Algorithm (1/thm-1.3).'],
+  ['1/thm-1.2b', 'motivates', '11/thm-11.9', 'Chapter 1 Minimal Criminal and Infinite Descent motivate Fermat two-stage descent for FLT n = 4 (11/thm-11.9).'],
+  ['1/lem-1.8a', 'motivates', '1/lem-1.9', 'Euclid Division Algorithm prime-factor intuition motivates the formal invariance proof in Lemma 1.9 (1/lem-1.9).'],
+  ['1/lem-1.8a', 'motivates', '1/thm-1.10', 'Euclid Division Algorithm pictorial reduction gcd(a, b) = gcd(b, r) motivates the iterative Euclidean Algorithm (1/thm-1.10).'],
   ['2/thm-2.17', 'motivates', '4/thm-4.7', 'Dirichlet primes in arithmetic progressions motivate combining local congruence constraints with CRT (4/thm-4.7).'],
   ['2/thm-2.18', 'motivates', '10/thm-10.12', 'No prime-generating integer polynomial previews Schur Theorem on infinitely many prime divisors of P(n) (10/thm-10.12).'],
   ['3/thm-3.15', 'alternativeOf', '3/thm-3.13', 'Zeckendorf Fibonacci representation pairs with Cantor factorial base (3/thm-3.13) as a greedy non-standard radix system.'],
@@ -633,6 +646,19 @@ export const addedPracticeChanges: Readonly<Record<string, { after: ContentId; r
   '9/thm-9.20': {
     after: '9/we-9.20',
     reason: 'Placing 9/thm-9.20 in the quadratic-reciprocity block before 9/thm-9.21 moves nextInChapter off 9/we-9.20, surfacing 9/we-9.20 as recommended practice.',
+  },
+};
+
+/**
+ * Post-Stage-1A explicitly retired redundant items merged into an existing canonical page.
+ * Legacy deep links redirect to `mergedInto` via RETIRED_CONTENT_REDIRECTS in catalogIndex.ts.
+ */
+export const retiredCurriculumItems: Readonly<
+  Record<ContentId, { mergedInto: ContentId; reason: string }>
+> = {
+  '1/def-1.4': {
+    mergedInto: '1/bridge-1.0',
+    reason: 'Divisibility definition, zero cases, sign invariance, and non-cancellation are already covered in full by Bridge 1.0 (1/bridge-1.0).',
   },
 };
 

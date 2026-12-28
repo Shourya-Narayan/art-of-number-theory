@@ -2,7 +2,7 @@ import type { ProofItemData } from './types';
 
 /**
  * Chapter 8: Deep Worked Examples (7/7 items, zero stubs):
- * we-8.13 through we-8.19, with altSolutions on we-8.15, we-8.18, and we-8.19.
+ * we-8.13 through we-8.19, with altSolutions on we-8.15, we-8.16, we-8.17, we-8.18, and we-8.19.
  */
 export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
   {
@@ -24,6 +24,23 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Maximize v₃(2k − 1) over the odd denominators 1, 3, …, 2n − 1',
+        whyMove:
+          'Because every denominator in $O_n$ is odd, $v_2$ equals $0$ on every term and detects nothing. Switch to the next prime $p = 3$, maximize $v_3(2k - 1)$ across the denominators, and factor a maximizer as $3^M u$.',
+        lines: [
+          {
+            math: 'O_n = 1 + \\frac{1}{3} + \\frac{1}{5} + \\dots + \\frac{1}{2n - 1}, \\qquad v_2\\!\\left(\\frac{1}{2k - 1}\\right) = 0 \\quad (1 \\le k \\le n)',
+            reason: 'Every denominator $2k - 1$ is odd, so $2$-adic valuation cannot isolate a negative term.',
+          },
+          {
+            math: 'M := \\max_{1 \\le k \\le n} v_3(2k - 1) \\ge 1 \\qquad (\\text{since } n \\ge 2 \\implies 3 \\le 2n - 1)',
+            reason: 'Because $n \\ge 2$, the term $1/3$ already appears in $O_n$, guaranteeing $M \\ge 1$.',
+          },
+          {
+            math: '2k_0 - 1 = 3^M u \\qquad (u \\in \\mathbb{Z}_{>0},\\; u \\text{ odd},\\; 3 \\nmid u)',
+            reason: 'Pick an odd denominator attaining $v_3 = M$ and factor out $3^M$; its cofactor $u$ is odd and coprime to $3$.',
+            highlight: true,
+          },
+        ],
         math: ['M := \\max_{1 \\le k \\le n} v_3(2k - 1) \\ge 1, \\qquad 2k_0 - 1 = 3^M u \\quad (u \\text{ odd},\\; 3 \\nmid u)'],
         note: 'Because $n \\ge 2$, the fraction $1/3$ already sits inside $O_n$, guaranteeing that the highest power of $3$ among the denominators is at least $M \\ge 1$.',
         tag: 'max-v3',
@@ -31,6 +48,23 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Prove u = 1 so 3ᴹ is the unique denominator achieving v₃ = M',
+        whyMove:
+          'To invoke the Unique Minimum Principle (Lem 8.4), we must rule out ties at valuation $-M$. Test whether any odd cofactor $u > 1$ coprime to $3$ can fit inside $2n - 1$ without leaving room for $3^{M+1}$.',
+        lines: [
+          {
+            math: 'u > 1,\\; u \\text{ odd},\\; 3 \\nmid u \\implies u \\ge 5',
+            reason: 'Among odd positive integers greater than $1$, $u = 3$ is divisible by $3$, so the smallest candidate is $u = 5$.',
+          },
+          {
+            math: '3^{M+1} = 3 \\cdot 3^M < 5 \\cdot 3^M \\le 3^M u = 2k_0 - 1 \\le 2n - 1',
+            reason: 'Comparing $3 \\cdot 3^M$ against $u \\cdot 3^M$ places the odd integer $3^{M+1}$ inside the denominator range $\\{1, 3, \\dots, 2n - 1\\}$.',
+          },
+          {
+            math: 'v_3(3^{M+1}) = M + 1 > M = \\max_{1 \\le k \\le n} v_3(2k - 1) \\; (\\bot) \\implies u = 1,\\; 2k_0 - 1 = 3^M',
+            reason: 'Having $3^{M+1}$ among the denominators contradicts the maximality of $M$, forcing $u = 1$ uniquely.',
+            highlight: true,
+          },
+        ],
         math: ['u \\ge 3,\\; u \\text{ odd},\\; 3 \\nmid u \\implies u \\ge 5 \\implies 3^{M+1} = 3 \\cdot 3^M < 5 \\cdot 3^M \\le 3^M u = 2k_0 - 1 \\le 2n - 1 \\; (\\bot)'],
         note: 'Since $3^{M+1}$ is itself an odd positive integer $\\le 2n - 1$, it would appear as a denominator in $O_n$ with $v_3(3^{M+1}) = M + 1 > M$, contradicting the maximality of $M$.',
         isKeyManipulation: true,
@@ -39,6 +73,19 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Apply the Unique Minimum Principle (Lem 8.4) at p = 3',
+        whyMove:
+          'Passing to reciprocals flips the sign of $v_3$ by Thm 8.2(1): the unique maximum $v_3(3^M) = M$ becomes the unique minimum $v_3(1/3^M) = -M < 0$, which settles non-integrality by Lem 8.4.',
+        lines: [
+          {
+            math: 'v_3\\!\\left(\\frac{1}{3^M}\\right) = -M, \\qquad v_3\\!\\left(\\frac{1}{2k - 1}\\right) = -v_3(2k - 1) \\ge -(M - 1) > -M \\quad (2k - 1 \\neq 3^M)',
+            reason: 'By Thm 8.2(1) and uniqueness of $3^M$, every other reciprocal in $O_n$ has $3$-adic valuation strictly greater than $-M$.',
+          },
+          {
+            math: 'v_3(O_n) = v_3\\!\\left(\\frac{1}{3^M}\\right) = -M < 0 \\implies O_n \\notin \\mathbb{Z}_{(3)} \\implies O_n \\notin \\mathbb{Z}',
+            reason: 'Apply the Unique Minimum Principle (Lem 8.4) and Def 8.1(d): every integer has $v_3 \\ge 0$, so $O_n$ is never an integer.',
+            highlight: true,
+          },
+        ],
         math: ['v_3\\!\\left(\\frac{1}{3^M}\\right) = -M < v_3\\!\\left(\\frac{1}{2k - 1}\\right) \\; (\\forall 2k - 1 \\neq 3^M) \\implies v_3(O_n) = -M < 0 \\implies O_n \\notin \\mathbb{Z}'],
         note: 'Because every integer has $v_3 \\ge 0$, obtaining $v_3(O_n) = -M < 0$ proves $O_n \\notin \\mathbb{Z}$ for all $n \\ge 2$.',
         isKeyManipulation: true,
@@ -75,6 +122,27 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): Evaluate s = v₇(400!) and t = v₃(720!) via Legendre',
+        whyMove:
+          'Simplify the nested factorial $((3!)!)!$ from the inside out first, then apply Legendre’s floor formula (Thm 8.5) via repeated integer division by $p$ so you never have to compute large prime powers by hand.',
+        lines: [
+          {
+            math: '3! = 6, \\qquad (3!)! = 6! = 720 \\implies ((3!)!)! = 720!',
+            reason: 'Collapse the nested factorials from the innermost layer outward before evaluating $v_3$.',
+          },
+          {
+            math: 's = v_7(400!) = \\left\\lfloor \\frac{400}{7} \\right\\rfloor + \\left\\lfloor \\frac{400}{49} \\right\\rfloor + \\left\\lfloor \\frac{400}{343} \\right\\rfloor = 57 + 8 + 1 = 66',
+            reason: 'Apply Legendre’s floor sum (Thm 8.5) at $p = 7$; stop after $7^3 = 343$ because $7^4 = 2401 > 400$.',
+          },
+          {
+            math: 't = v_3(720!) = \\left\\lfloor \\frac{720}{3} \\right\\rfloor + \\left\\lfloor \\frac{720}{9} \\right\\rfloor + \\left\\lfloor \\frac{720}{27} \\right\\rfloor + \\left\\lfloor \\frac{720}{81} \\right\\rfloor + \\left\\lfloor \\frac{720}{243} \\right\\rfloor = 240 + 80 + 26 + 8 + 2 = 356',
+            reason: 'Divide iteratively by $3$ ($720 \\to 240 \\to 80 \\to 26 \\to 8 \\to 2$) and stop since $3^6 = 729 > 720$.',
+          },
+          {
+            math: 's + t = 66 + 356 = 422',
+            reason: 'Sum the two exact prime-power exponents to complete Part (a).',
+            highlight: true,
+          },
+        ],
         math: [
           '((3!)!)! = (6!)! = 720!, \\qquad s = v_7(400!) = \\left\\lfloor \\frac{400}{7} \\right\\rfloor + \\left\\lfloor \\frac{400}{49} \\right\\rfloor + \\left\\lfloor \\frac{400}{343} \\right\\rfloor = 57 + 8 + 1 = 66',
           't = v_3(720!) = 240 + 80 + 26 + 8 + 2 = 356 \\implies s + t = 66 + 356 = 422',
@@ -85,6 +153,27 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (b): Invert base-5 digit-sum Legendre to anchor at n = 1160',
+        whyMove:
+          'Base-$10$ trailing zeros cannot be computed by plugging composite $10$ into Legendre; instead write them as $\\min(v_2(n!), v_5(n!)) = v_5(n!)$ and rearrange the base-$5$ digit-sum formula $v_5(n!) = (n - S_5(n))/4$ to land right next to the solution.',
+        lines: [
+          {
+            math: '10 = 2 \\cdot 5, \\quad v_2(n!) \\ge v_5(n!) \\implies \\#\\{\\text{trailing zeros of } n!\\} = \\min\\bigl(v_2(n!),\\; v_5(n!)\\bigr) = v_5(n!)',
+            reason: 'Every factor of $10$ pairs one $2$ with one $5$, and $5$ is always the rarer prime in $n!$.',
+          },
+          {
+            math: 'v_5(n!) = \\frac{n - S_5(n)}{5 - 1} = 290 \\iff n = 4 \\cdot 290 + S_5(n) = 1160 + S_5(n)',
+            reason: 'Invert Legendre’s base-$5$ digit-sum form (Thm 8.5): since $S_5(n) > 0$, we must have $n > 1160$.',
+          },
+          {
+            math: '1160 = 1\\cdot 625 + 4\\cdot 125 + 1\\cdot 25 + 2\\cdot 5 + 0 = (14120)_5 \\implies S_5(1160) = 8',
+            reason: 'Convert the anchor $1160$ to base $5$ to read off its digit sum $S_5(1160) = 1 + 4 + 1 + 2 + 0 = 8$.',
+          },
+          {
+            math: 'v_5(1160!) = \\frac{1160 - 8}{4} = 288 \\qquad (\\text{deficit of } 290 - 288 = 2)',
+            reason: 'Evaluate $v_5(1160!)$ directly from the digit-sum formula; we need two additional factors of $5$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{trailing zeros of } n! = \\min\\bigl(v_2(n!),\\; v_5(n!)\\bigr) = v_5(n!) = \\frac{n - S_5(n)}{4} = 290 \\iff n = 1160 + S_5(n)',
           '1160 = (14120)_5 \\implies S_5(1160) = 8 \\implies v_5(1160!) = 288',
@@ -96,6 +185,23 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Step upward by multiples of 5 to lock smallest n = 1170',
+        whyMove:
+          'Because $v_5(n!)$ jumps only at multiples of $5$, march upward from $1160$ in steps of $5$ and check $v_5(n)$ at each step so you cannot accidentally skip past $290$ at a multiple of $25$.',
+        lines: [
+          {
+            math: '1165 = 5 \\cdot 233 \\; (5 \\nmid 233) \\implies v_5(1165) = 1 \\implies v_5(1165!) = 288 + 1 = 289',
+            reason: 'Adding $5$ crosses one simple multiple of $5$, raising the valuation from $288$ to $289$.',
+          },
+          {
+            math: '1170 = 5 \\cdot 234 \\; (5 \\nmid 234) \\implies v_5(1170) = 1 \\implies v_5(1170!) = 289 + 1 = 290',
+            reason: 'Stepping to $1170$ adds one more factor of $5$ without hitting a multiple of $25$, landing on $290$ precisely.',
+          },
+          {
+            math: '1170 = (14140)_5,\\; S_5(1170) = 10 \\implies v_5(1170!) = \\frac{1170 - 10}{4} = 290; \\qquad v_5(1169!) = 289',
+            reason: 'Cross-check with Thm 8.5 and verify $1169!$ stops at $289$, establishing $n = 1170$ as the minimal solution.',
+            highlight: true,
+          },
+        ],
         math: [
           '1165 = 5 \\cdot 233 \\; (+1 \\to 289), \\qquad 1170 = 5 \\cdot 234 = (14140)_5 \\; (+1 \\to 290)',
           'v_5(1170!) = \\frac{1170 - 10}{4} = 290',
@@ -134,9 +240,30 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): Split Legendre sum for (mn)! at threshold pˢ ≤ n < pˢ⁺¹',
+        whyMove:
+          'By Thm 8.2(2), proving $m!\\,(n!)^m \\mid (mn)!$ reduces to checking $v_p((mn)!) \\ge v_p(m!) + m\\,v_p(n!)$ for an arbitrary prime $p$. Split Legendre’s sum for $(mn)!$ at $p^s \\le n < p^{s+1}$ so the first $s$ levels supply $m\\,v_p(n!)$ and the tail $i > s$ supplies $v_p(m!)$.',
+        lines: [
+          {
+            math: 'p > n \\implies v_p(n!) = 0,\\; \\left\\lfloor \\frac{mn}{p^i} \\right\\rfloor \\ge \\left\\lfloor \\frac{m}{p^i} \\right\\rfloor \\implies v_p((mn)!) \\ge v_p(m!) + m\\,v_p(n!)',
+            reason: 'Handle the degenerate case $p > n$ first, where $v_p(n!) = 0$ and monotonicity of floors suffices immediately.',
+          },
+          {
+            math: 'p \\le n: \\text{ choose } s \\ge 1 \\text{ with } p^s \\le n < p^{s+1} \\implies v_p(n!) = \\sum_{i=1}^s \\left\\lfloor \\frac{n}{p^i} \\right\\rfloor,\\quad \\left\\lfloor \\frac{n}{p^s} \\right\\rfloor \\ge 1',
+            reason: 'Define the cutoff $s = \\lfloor \\log_p n \\rfloor$ so all terms with $i > s$ vanish in Legendre’s sum for $v_p(n!)$.',
+          },
+          {
+            math: '\\sum_{i=1}^\\infty \\left\\lfloor \\frac{mn}{p^i} \\right\\rfloor = \\sum_{i=1}^s \\left\\lfloor m \\cdot \\frac{n}{p^i} \\right\\rfloor + \\sum_{j=1}^\\infty \\left\\lfloor \\frac{m}{p^j} \\cdot \\frac{n}{p^s} \\right\\rfloor \\ge m\\sum_{i=1}^s \\left\\lfloor \\frac{n}{p^i} \\right\\rfloor + \\sum_{j=1}^\\infty \\left\\lfloor \\frac{m}{p^j} \\right\\rfloor \\left\\lfloor \\frac{n}{p^s} \\right\\rfloor',
+            reason: 'Re-index the tail via $i = s + j$ and apply $\\lfloor xy \\rfloor \\ge \\lfloor x \\rfloor \\lfloor y \\rfloor$ for non-negative reals $x, y$.',
+          },
+          {
+            math: 'v_p((mn)!) \\ge m\\,v_p(n!) + \\left\\lfloor \\frac{n}{p^s} \\right\\rfloor v_p(m!) \\ge m\\,v_p(n!) + v_p(m!) \\quad (\\forall p) \\implies m!\\,(n!)^m \\mid (mn)!',
+            reason: 'Substitute $\\lfloor n/p^s \\rfloor \\ge 1$ and apply Thm 8.2(2) across all primes $p$ to establish divisibility.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\sum_{i=1}^\\infty \\left\\lfloor \\frac{mn}{p^i} \\right\\rfloor = \\sum_{i=1}^s \\left\\lfloor m \\cdot \\frac{n}{p^i} \\right\\rfloor + \\sum_{j=1}^\\infty \\left\\lfloor \\frac{m}{p^j} \\cdot \\frac{n}{p^s} \\right\\rfloor \\ge m\\sum_{i=1}^s \\left\\lfloor \\frac{n}{p^i} \\right\\rfloor + \\sum_{j=1}^\\infty \\left\\lfloor \\frac{m}{p^j} \\right\\rfloor \\left\\lfloor \\frac{n}{p^s} \\right\\rfloor',
-          '= m\\,v_p(n!) + \\left\\lfloor \\frac{n}{p^s} \\right\\rfloor v_p(m!) \\ge m\\,v_p(n!) + v_p(m!)'
+          '= m\\,v_p(n!) + \\left\\lfloor \\frac{n}{p^s} \\right\\rfloor v_p(m!) \\ge m\\,v_p(n!) + v_p(m!)',
         ],
         note: 'When $p > n$, $v_p(n!) = 0$ and $\\lfloor m/p^i \\rfloor \\le \\lfloor mn/p^i \\rfloor$ holds directly; for $p \\le n$, splitting at $p^s \\le n < p^{s+1}$ gives $\\sum_{i=1}^s \\lfloor n/p^i \\rfloor = v_p(n!)$ (since $p^{s+1} > n$) and $\\lfloor n/p^s \\rfloor \\ge 1$, yielding $m\\,v_p(n!) + v_p(m!)$.',
         isKeyManipulation: true,
@@ -145,6 +272,27 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (b) Case 1 (n = pˢ, s ≥ 2): Drop to k = pˢ⁻¹',
+        whyMove:
+          'To exhibit one $k \\in \\{1, \\dots, n - 1\\}$ with $n \\nmid \\binom{n}{k}$, pick a prime $p \\mid n$ and set $p^s \\le n < p^{s+1}$. If $n = p^s$ is a pure prime power, $k = p^s$ lies outside $\\{1, \\dots, n - 1\\}$, so drop one notch to $k = p^{s-1}$ and compare $v_p$ against $s = v_p(n)$.',
+        lines: [
+          {
+            math: 'p \\mid n \\text{ prime},\\; p^s \\le n < p^{s+1}; \\qquad n = p^s \\text{ composite} \\implies s \\ge 2,\\; 1 \\le p^{s-1} \\le n - 1',
+            reason: 'Because $n > 2$ is composite, $n = p^s$ forces $s \\ge 2$, ensuring $k = p^{s-1}$ is an admissible index.',
+          },
+          {
+            math: 'v_p\\!\\binom{p^s}{p^{s-1}} = \\sum_{i=1}^s \\left(\\left\\lfloor \\frac{p^s}{p^i} \\right\\rfloor - \\left\\lfloor \\frac{p^{s-1}}{p^i} \\right\\rfloor - \\left\\lfloor \\frac{p^s - p^{s-1}}{p^i} \\right\\rfloor\\right)',
+            reason: 'Expand $v_p\\!\\binom{p^s}{p^{s-1}} = v_p((p^s)!) - v_p((p^{s-1})!) - v_p((p^s - p^{s-1})!)$ by Legendre’s formula (Thm 8.5).',
+          },
+          {
+            math: '1 \\le i \\le s - 1: \\; p^{s-i} - p^{s-1-i} - (p^{s-i} - p^{s-1-i}) = 0; \\qquad i = s: \\; 1 - 0 - 0 = 1',
+            reason: 'For $i < s$ every quotient is an integer and cancels; at $i = s$ we get $1 - 0 - 0 = 1$ since $0 < p^s - p^{s-1} < p^s$.',
+          },
+          {
+            math: 'v_p\\!\\binom{p^s}{p^{s-1}} = 1 < s = v_p(n) \\implies n \\nmid \\binom{n}{p^{s-1}}',
+            reason: 'Since $v_p\\!\\binom{n}{k} < v_p(n)$, Thm 8.2(2) confirms that $n$ cannot divide $\\binom{n}{p^{s-1}}$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{Pick any prime } p \\mid n \\text{ and define } s \\ge 1 \\text{ by } p^s \\le n < p^{s+1}. \\quad \\text{If } n = p^s \\; (\\text{composite} \\implies s \\ge 2):',
           'v_p\\!\\binom{p^s}{p^{s-1}} = \\sum_{i=1}^s \\left(\\left\\lfloor \\frac{p^s}{p^i} \\right\\rfloor - \\left\\lfloor \\frac{p^{s-1}}{p^i} \\right\\rfloor - \\left\\lfloor \\frac{p^s - p^{s-1}}{p^i} \\right\\rfloor\\right) = 0 + \\dots + 0 + (1 - 0 - 0) = 1 < s = v_p(n)',
@@ -156,6 +304,23 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b) Case 2 (n ≠ pˢ): Choose k = pˢ ∈ {1, …, n − 1}',
+        whyMove:
+          'When $n$ is not a pure power of $p$, the largest power $p^s < n$ lies strictly inside $\\{1, \\dots, n - 1\\}$. Setting $k = p^s$ aligns every level $1 \\le i \\le s$ with an integer shift $p^{s-i}$, forcing every Legendre bracket to vanish.',
+        lines: [
+          {
+            math: 'n \\neq p^s,\\; p^s \\le n < p^{s+1} \\implies 1 \\le p^s \\le n - 1,\\; \\left\\lfloor \\frac{n}{p^i} \\right\\rfloor = 0 \\quad (i > s)',
+            reason: 'Now $k = p^s$ is valid in $\\{1, \\dots, n - 1\\}$, and Legendre’s sum terminates at $i = s$.',
+          },
+          {
+            math: '1 \\le i \\le s \\implies \\left\\lfloor \\frac{n - p^s}{p^i} \\right\\rfloor = \\left\\lfloor \\frac{n}{p^i} - p^{s-i} \\right\\rfloor = \\left\\lfloor \\frac{n}{p^i} \\right\\rfloor - p^{s-i}',
+            reason: 'Because $p^{s-i}$ is an integer for every $1 \\le i \\le s$, it pulls straight out of the floor function.',
+          },
+          {
+            math: 'v_p\\!\\binom{n}{p^s} = \\sum_{i=1}^s \\left(\\left\\lfloor \\frac{n}{p^i} \\right\\rfloor - p^{s-i} - \\left(\\left\\lfloor \\frac{n}{p^i} \\right\\rfloor - p^{s-i}\\right)\\right) = 0 \\implies p \\nmid \\binom{n}{p^s} \\implies n \\nmid \\binom{n}{p^s}',
+            reason: 'Every term in the sum cancels to $0$, so $p$ does not divide $\\binom{n}{p^s}$ and therefore $n$ cannot divide it either.',
+            highlight: true,
+          },
+        ],
         math: ['1 \\le p^s \\le n - 1 \\implies v_p\\!\\binom{n}{p^s} = \\sum_{i=1}^s \\left(\\left\\lfloor \\frac{n}{p^i} \\right\\rfloor - p^{s-i} - \\left(\\left\\lfloor \\frac{n}{p^i} \\right\\rfloor - p^{s-i}\\right)\\right) = 0 \\implies p \\nmid \\binom{n}{p^s}'],
         note: 'For $i > s$ all floors vanish, and for $1 \\le i \\le s$ subtracting the integer $p^{s-i}$ pulls outside the floor, giving $v_p = 0$ and hence $n \\nmid \\binom{n}{p^s}$.',
         isKeyManipulation: true,
@@ -170,12 +335,38 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Form m ordered groups of size n from mn labeled objects',
+            whyMove:
+              'Whenever a ratio of factorials resembles a multinomial count, interpret it combinatorially: counting partitions into $m$ equal groups proves integrality without checking any prime valuation.',
+            lines: [
+              {
+                math: '\\binom{mn}{n}\\binom{(m-1)n}{n}\\cdots\\binom{2n}{n}\\binom{n}{n}',
+                reason: 'Choose $n$ objects for Group $1$, then $n$ from the remaining $(m - 1)n$ for Group $2$, continuing down to Group $m$.',
+              },
+              {
+                math: '= \\frac{(mn)!}{n!\\,((m-1)n)!} \\cdot \\frac{((m-1)n)!}{n!\\,((m-2)n)!} \\cdots \\frac{n!}{n!\\,0!} = \\frac{(mn)!}{(n!)^m}',
+                reason: 'Intermediate factorials telescope pairwise, leaving $(mn)! / (n!)^m$ ordered partitions.',
+                highlight: true,
+              },
+            ],
             math: ['\\binom{mn}{n}\\binom{(m-1)n}{n}\\cdots\\binom{n}{n} = \\frac{(mn)!}{(n!)^m}'],
             note: 'Sequentially choosing $n$ objects for Group $1$, then Group $2$, …, up to Group $m$ counts all ordered partitions.',
             tag: 'ord-part',
           },
           {
             label: '2. Divide by m! to remove the ordering of the m equal-sized groups',
+            whyMove:
+              'Because all $m$ groups have the same size $n$, permuting the group labels produces $m!$ distinct ordered tuples for each unordered partition, so $m!$ divides the ordered count evenly.',
+            lines: [
+              {
+                math: '\\text{Each unlabeled partition yields } m! \\text{ distinct labeled tuples } (G_1, \\dots, G_m)',
+                reason: 'The $m$ nonempty blocks are pairwise disjoint and equal in size, so permuting their $m$ labels gives $m!$ distinct arrangements.',
+              },
+              {
+                math: '\\#\\{\\text{unlabeled partitions of } mn \\text{ items into } m \\text{ groups of size } n\\} = \\frac{(mn)!}{m!\\,(n!)^m} \\in \\mathbb{Z}_{>0}',
+                reason: 'Dividing the ordered count by $m!$ counts a finite nonempty set of partitions, forcing the ratio to be a positive integer.',
+                highlight: true,
+              },
+            ],
             math: ['\\#\\{\\text{unlabeled partitions of } mn \\text{ items into } m \\text{ groups of size } n\\} = \\frac{(mn)!}{m!\\,(n!)^m} \\in \\mathbb{Z}_{>0}'],
             note: 'Each unordered partition corresponds to exactly $m!$ ordered partitions, so the quotient is a positive integer.',
             isKeyManipulation: true,
@@ -183,6 +374,13 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Compare with the p-adic Legendre proof',
+            lines: [
+              {
+                math: '\\frac{(mn)!}{m!\\,(n!)^m} \\in \\mathbb{Z}_{>0} \\iff m!\\,(n!)^m \\mid (mn)! \\qquad (\\forall m, n \\in \\mathbb{Z}_{>0})',
+                reason: 'Integrality of the partition count proves the divisibility directly, matching the Legendre valuation bound.',
+                highlight: true,
+              },
+            ],
             math: ['m!\\,(n!)^m \\mid (mn)! \\quad \\forall m, n \\in \\mathbb{Z}_{>0}'],
             note: 'Both approaches confirm divisibility cleanly; Legendre generalizes even when no direct combinatorial model exists.',
             tag: 'comb-done',
@@ -218,6 +416,19 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): Write j in base p with a = vₚ(j) trailing zeros',
+        whyMove:
+          'By Kummer’s Theorem (Thm 8.6), $v_p\\!\\binom{p^k}{j}$ counts base-$p$ carries in $j + (p^k - j) = p^k$. Write $j$ in base $p$ so its trailing zeros expose $a = v_p(j)$ and locate the exact column where the first carry begins.',
+        lines: [
+          {
+            math: '1 \\le j \\le p^k - 1 \\implies a := v_p(j) \\in \\{0, 1, \\dots, k - 1\\}',
+            reason: 'Since $j$ is positive and strictly less than $p^k$, its $p$-adic valuation cannot reach $k$.',
+          },
+          {
+            math: 'j = (c_{k-1} \\dots c_{a+1} c_a \\underbrace{0 \\dots 0}_{a})_p \\qquad (1 \\le c_a \\le p - 1,\\; 0 \\le c_i \\le p - 1)',
+            reason: 'In base $p$, $p^a \\parallel j$ means $j$ ends in $a$ zero digits followed by a nonzero digit $c_a$ at position $a$.',
+            highlight: true,
+          },
+        ],
         math: ['a := v_p(j) \\in \\{0, \\dots, k - 1\\}, \\qquad j = (c_{k-1} \\dots c_a \\underbrace{0 \\dots 0}_{a})_p \\quad (1 \\le c_a \\le p - 1)'],
         note: 'Because $j + (p^k - j) = p^k = (10\\dots 0)_p$, the digits of $p^k - j$ are uniquely determined position by position.',
         tag: 'base-p-j',
@@ -225,6 +436,27 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Count exact carries in j + (pᵏ − j) = pᵏ to get k − vₚ(j)',
+        whyMove:
+          'Read the base-$p$ digits of $p^k - j$ directly from $j + (p^k - j) = (10\\dots 0)_p$: zero columns below position $a$ stay quiet, position $a$ overflows to $p$, and every higher column up to $k - 1$ absorbs the incoming carry and overflows again.',
+        lines: [
+          {
+            math: '\\text{Positions } 0 \\le i \\le a - 1: \\quad 0 + 0 = 0 \\quad (\\text{carry } 0)',
+            reason: 'Both $j$ and $p^k - j$ are divisible by $p^a$, so all columns below position $a$ add $0 + 0$ with no carry.',
+          },
+          {
+            math: '\\text{Position } a: \\quad c_a + (p - c_a) = p \\quad (\\text{sum digit } 0,\\; \\text{carry } 1)',
+            reason: 'Since $1 \\le c_a \\le p - 1$ and the target digit of $p^k$ at column $a$ is $0$, the complementary digit is $p - c_a$, triggering a carry.',
+          },
+          {
+            math: '\\text{Positions } a + 1 \\le i \\le k - 1: \\quad c_i + (p - 1 - c_i) + 1 = p \\quad (\\text{sum digit } 0,\\; \\text{carry } 1)',
+            reason: 'With incoming carry $1$, each remaining column up to $k - 1$ must sum to $p$ to output $0$, propagating the carry into position $k$.',
+          },
+          {
+            math: 'v_p\\!\\binom{p^k}{j} = \\#\\{a, a + 1, \\dots, k - 1\\} = k - a = k - v_p(j) \\ge 1',
+            reason: 'Apply Kummer’s Theorem (Thm 8.6): $k - a$ carries occur, proving $v_p\\!\\binom{p^k}{j} = k - v_p(j)$ and $p \\mid \\binom{p^k}{j}$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{Pos } 0\\dots a-1: 0 + 0 = 0 \\; (0 \\text{ carries}); \\qquad \\text{Pos } a: c_a + (p - c_a) = p \\; (\\text{carry } 1)',
           '\\text{Pos } i \\in \\{a+1, \\dots, k-1\\}: c_i + (p - 1 - c_i) + 1 = p \\; (\\text{carry } 1) \\implies v_p\\!\\binom{p^k}{j} = (k - 1) - a + 1 = k - v_p(j)',
@@ -236,6 +468,19 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b): Apply Kummer’s digit-sum formula at m = n, p = 2',
+        whyMove:
+          'For central binomial coefficients $\\binom{2n}{n}$, Kummer’s digit-sum form simplifies cleanly at $p = 2$ because the denominator $p - 1$ equals $1$ and doubling $n$ leaves the binary digit sum $S_2(2n) = S_2(n)$ unchanged.',
+        lines: [
+          {
+            math: '2n \\text{ in base } 2 \\text{ appends one trailing } 0 \\text{ to } n \\implies S_2(2n) = S_2(n)',
+            reason: 'Shifting every binary bit left by one place leaves the count of $1$-bits invariant.',
+          },
+          {
+            math: 'v_2\\!\\binom{2n}{n} = \\frac{S_2(n) + S_2(n) - S_2(2n)}{2 - 1} = 2S_2(n) - S_2(n) = S_2(n)',
+            reason: 'Substitute $m = n$ and $p = 2$ into Kummer’s digit-sum identity (Thm 8.6) to evaluate $v_2\\!\\binom{2n}{n}$ directly.',
+            highlight: true,
+          },
+        ],
         math: ['v_2\\!\\binom{2n}{n} = \\frac{S_2(n) + S_2(n) - S_2(2n)}{2 - 1} = 2S_2(n) - S_2(n) = S_2(n)'],
         note: 'Multiplying $n$ by $2$ simply appends a trailing $0$ bit, leaving $S_2(2n) = S_2(n)$ unchanged. Equivalently, adding $n + n$ in binary produces a carry at position $i$ if and only if bit $i$ of $n$ is $1$.',
         isKeyManipulation: true,
@@ -250,8 +495,21 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: "1. Part (a): Apply the absorption identity j·C(pᵏ, j) = pᵏ·C(pᵏ − 1, j − 1)",
+            whyMove:
+              "When you want $v_p\\!\\binom{p^k}{j} = k - v_p(j)$ without base-$p$ expansions, apply the absorption identity $j\\binom{p^k}{j} = p^k\\binom{p^k - 1}{j - 1}$ to pull $k - v_p(j)$ out in one algebraic step.",
+            lines: [
+              {
+                math: "j\\binom{p^k}{j} = j \\cdot \\frac{(p^k)!}{j!\\,(p^k - j)!} = p^k \\cdot \\frac{(p^k - 1)!}{(j - 1)!\\,(p^k - j)!} = p^k\\binom{p^k - 1}{j - 1}",
+                reason: "Verify the absorption identity directly from the factorial formula for $1 \\le j \\le p^k - 1$.",
+              },
+              {
+                math: "v_p(j) + v_p\\!\\binom{p^k}{j} = k + v_p\\!\\binom{p^k - 1}{j - 1} \\iff v_p\\!\\binom{p^k}{j} = k - v_p(j) + v_p\\!\\binom{p^k - 1}{j - 1}",
+                reason: "Apply $v_p(ab) = v_p(a) + v_p(b)$ (Thm 8.2(1)); it now suffices to show $v_p\\!\\binom{p^k - 1}{j - 1} = 0$.",
+                highlight: true,
+              },
+            ],
             math: [
-              "j\\binom{p^k}{j} = p^k\\binom{p^k - 1}{j - 1} \\implies v_p(j) + v_p\\!\\binom{p^k}{j} = k + v_p\\!\\binom{p^k - 1}{j - 1}"
+              "j\\binom{p^k}{j} = p^k\\binom{p^k - 1}{j - 1} \\implies v_p(j) + v_p\\!\\binom{p^k}{j} = k + v_p\\!\\binom{p^k - 1}{j - 1}",
             ],
             note: "Taking $v_p$ of the elementary binomial identity $j\\binom{p^k}{j} = p^k\\binom{p^k - 1}{j - 1}$ isolates $v_p\\!\\binom{p^k}{j} = k - v_p(j) + v_p\\!\\binom{p^k - 1}{j - 1}$, reducing part (a) to showing $v_p\\!\\binom{p^k - 1}{j - 1} = 0$.",
             tag: "we-8.16-alt-1",
@@ -259,14 +517,31 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
               {
                 text: "Absorption isolates $k - v_p(j)$",
                 tone: "blue",
-                tag: "we-8.16-alt-1"
-              }
-            ]
+                tag: "we-8.16-alt-1",
+              },
+            ],
           },
           {
             label: "2. Pair numerator and denominator factors in C(pᵏ − 1, j − 1)",
+            whyMove:
+              "Expand $\\binom{p^k - 1}{j - 1}$ as a product of ratios $(p^k - r)/r$: because $r < p^k$ keeps $v_p(r) < k = v_p(p^k)$, strict ultrametric equality (Thm 8.3) pairs off every factor of $p$ between numerator and denominator.",
+            lines: [
+              {
+                math: "\\binom{p^k - 1}{j - 1} = \\prod_{r=1}^{j-1} \\frac{p^k - r}{r} \\qquad (1 \\le r \\le j - 1 < p^k)",
+                reason: "Match the $r$-th factor $p^k - r$ in the falling factorial numerator against $r$ in $(j - 1)!$.",
+              },
+              {
+                math: "1 \\le r < p^k \\implies v_p(r) < k = v_p(p^k) \\xrightarrow{\\text{Thm 8.3}} v_p(p^k - r) = \\min\\bigl(k, v_p(r)\\bigr) = v_p(r)",
+                reason: "Unequal $p$-adic valuations trigger strict ultrametric equality, so numerator and denominator share the same $v_p$ at every $r$.",
+              },
+              {
+                math: "v_p\\!\\binom{p^k - 1}{j - 1} = \\sum_{r=1}^{j-1}\\bigl(v_p(p^k - r) - v_p(r)\\bigr) = 0 \\implies v_p\\!\\binom{p^k}{j} = k - v_p(j)",
+                reason: "All prime factors $p$ cancel pairwise, leaving $v_p\\!\\binom{p^k - 1}{j - 1} = 0$ and finishing Part (a).",
+                highlight: true,
+              },
+            ],
             math: [
-              "\\binom{p^k - 1}{j - 1} = \\prod_{r=1}^{j-1} \\frac{p^k - r}{r}, \\qquad v_p(p^k - r) = v_p(r) \\quad (1 \\le r < p^k)"
+              "\\binom{p^k - 1}{j - 1} = \\prod_{r=1}^{j-1} \\frac{p^k - r}{r}, \\qquad v_p(p^k - r) = v_p(r) \\quad (1 \\le r < p^k)",
             ],
             note: "For every $1 \\le r \\le j - 1 < p^k$, we have $v_p(r) < k = v_p(p^k)$, so the Unique Minimum Principle forces $v_p(p^k - r) = v_p(r)$. Every factor of $p$ cancels term by term, proving $v_p\\!\\binom{p^k - 1}{j - 1} = 0$ and $v_p\\!\\binom{p^k}{j} = k - v_p(j)$.",
             isKeyManipulation: true,
@@ -275,14 +550,25 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
               {
                 text: "$v_p(p^k - r) = v_p(r)$ cancels",
                 tone: "gold",
-                tag: "we-8.16-alt-2"
-              }
-            ]
+                tag: "we-8.16-alt-2",
+              },
+            ],
           },
           {
             label: "3. Part (b): Subtract Legendre’s base-2 digit-sum formula directly",
+            lines: [
+              {
+                math: "v_2((2n)!) = 2n - S_2(2n), \\qquad v_2(n!) = n - S_2(n)",
+                reason: "Apply Legendre’s base-$2$ digit-sum formula (Thm 8.5) to both factorials in $\\binom{2n}{n} = (2n)!/(n!)^2$.",
+              },
+              {
+                math: "v_2\\!\\binom{2n}{n} = \\bigl(2n - S_2(2n)\\bigr) - 2\\bigl(n - S_2(n)\\bigr) = 2S_2(n) - S_2(2n) = S_2(n)",
+                reason: "Cancel $2n - 2n$ and substitute $S_2(2n) = S_2(n)$ to recover $v_2\\!\\binom{2n}{n} = S_2(n)$ directly.",
+                highlight: true,
+              },
+            ],
             math: [
-              "v_2\\!\\binom{2n}{n} = v_2((2n)!) - 2v_2(n!) = \\bigl(2n - S_2(2n)\\bigr) - 2\\bigl(n - S_2(n)\\bigr) = 2S_2(n) - S_2(2n) = S_2(n)"
+              "v_2\\!\\binom{2n}{n} = v_2((2n)!) - 2v_2(n!) = \\bigl(2n - S_2(2n)\\bigr) - 2\\bigl(n - S_2(n)\\bigr) = 2S_2(n) - S_2(2n) = S_2(n)",
             ],
             note: "Doubling an integer in binary merely appends a trailing $0$-bit, leaving the sum of binary digits unchanged ($S_2(2n) = S_2(n)$). Subtracting Legendre’s formula gives $v_2\\!\\binom{2n}{n} = S_2(n)$ in one line.",
             tag: "we-8.16-alt-3",
@@ -290,12 +576,12 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
               {
                 text: "$S_2(2n) = S_2(n)$",
                 tone: "green",
-                tag: "we-8.16-alt-3"
-              }
-            ]
-          }
-        ]
-      }
+                tag: "we-8.16-alt-3",
+              },
+            ],
+          },
+        ],
+      },
     ],
     takeaway:
       'Keep both identities ready: $v_p\\!\\binom{p^k}{j} = k - v_p(j)$ handles WE 8.15(b) Case 1 directly, while $v_2\\!\\binom{2n}{n} = S_2(n)$ determines Catalan parity in L3.2.',
@@ -324,6 +610,23 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): Force n odd via mod 3, then apply odd-prime sum LTE',
+        whyMove:
+          'Never invoke odd-prime sum LTE on $2^n + 1$ until you prove $n$ is odd. Check $2^n + 1 \\pmod{3}$ first to rule out even $n \\ge 2$, then verify every hypothesis of Thm 8.9(2) to convert the divisibility into an inequality in $v_3(n)$.',
+        lines: [
+          {
+            math: 'n \\ge 2 \\text{ even} \\implies 3 \\mid 3^{n-1} \\mid (2^n + 1), \\quad \\text{yet } 2^n + 1 \\equiv (-1)^n + 1 = 2 \\not\\equiv 0 \\pmod{3} \\; (\\bot)',
+            reason: 'For any even $n \\ge 2$, $n - 1 \\ge 1$ requires $3 \\mid (2^n + 1)$, contradicting $2^n + 1 \\equiv 2 \\pmod{3}$; hence $n$ is odd.',
+          },
+          {
+            math: 'p = 3 \\text{ odd},\\; 3 \\nmid 2, 1,\\; 3 \\mid (2 + 1),\\; n \\text{ odd} \\xrightarrow{\\text{Thm 8.9(2)}} v_3(2^n + 1) = v_3(2 + 1) + v_3(n) = 1 + v_3(n)',
+            reason: 'Every hypothesis of odd-prime sum LTE holds at $p = 3$, giving the exact $3$-adic valuation $1 + v_3(n)$.',
+          },
+          {
+            math: '3^{n-1} \\mid (2^n + 1) \\iff n - 1 \\le 1 + v_3(n) \\iff n \\le 2 + v_3(n)',
+            reason: 'Translate divisibility by $3^{n-1}$ into a valuation inequality via Thm 8.2(2).',
+            highlight: true,
+          },
+        ],
         math: [
           'n \\text{ even } (n \\ge 2) \\implies 2^n + 1 \\equiv (-1)^n + 1 = 2 \\not\\equiv 0 \\pmod{3} \\; (\\bot) \\implies n \\text{ odd}',
           '3 \\mid 2 + 1,\\; 3 \\nmid 2, 1 \\xrightarrow{\\text{Thm 8.9(2)}} v_3(2^n + 1) = v_3(2 + 1) + v_3(n) = 1 + v_3(n)',
@@ -335,6 +638,23 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Write n = 3ᵉm (3 ∤ m) and pit 3ᵉ against 2 + e',
+        whyMove:
+          'To solve an inequality mixing $n$ with $v_3(n)$, factor out the $3$-part $n = 3^e m$ ($3 \\nmid m$) so $v_3(n) = e$ becomes an explicit variable and exponential growth $3^e$ quickly overtakes linear growth $2 + e$.',
+        lines: [
+          {
+            math: 'n = 3^e m \\; (e = v_3(n) \\ge 0,\\; 3 \\nmid m,\\; m \\text{ odd}) \\implies 3^e m \\le 2 + e',
+            reason: 'Substitute $n = 3^e m$ into $n \\le 2 + v_3(n)$; because $n$ is odd, the cofactor $m$ must also be odd.',
+          },
+          {
+            math: 'e = 0: \\; m \\le 2 \\; (m \\text{ odd}) \\implies m = 1,\\; n = 1; \\qquad e = 1: \\; 3m \\le 3 \\implies m = 1,\\; n = 3',
+            reason: 'Test $e = 0$ and $e = 1$ directly; both candidates satisfy $3^0 \\mid 3$ and $3^2 = 9 \\mid 2^3 + 1 = 9$.',
+          },
+          {
+            math: 'e \\ge 2: \\; 3^e m \\ge 3^e > 2 + e \\quad (3^2 = 9 > 4,\\; 3^{e+1} - 3^e = 2 \\cdot 3^e > 1) \\implies n \\in \\{1, 3\\}',
+            reason: 'Induction proves $3^e > 2 + e$ for all $e \\ge 2$, leaving $n \\in \\{1, 3\\}$ as the complete solution set.',
+            highlight: true,
+          },
+        ],
         math: [
           'e = 0: \\; n \\le 2 \\; (n \\text{ odd}) \\implies n = 1; \\qquad e = 1: \\; 3m \\le 3 \\implies m = 1,\\; n = 3',
           'e \\ge 2: \\; n \\ge 3^e > 2 + e \\; (\\text{since } 3^2 = 9 > 4 \\text{ and } 3^{e+1} - 3^e = 2 \\cdot 3^e > 1) \\implies \\text{no solutions}',
@@ -346,6 +666,19 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b): Verify preconditions and compute both valuations in 1 line',
+        whyMove:
+          'In Part (b), verify every LTE precondition explicitly before writing the formula: check that $p$ is odd, $p$ divides neither base, $p$ divides $x + y$ or $x - y$, and the exponent is odd for the sum case.',
+        lines: [
+          {
+            math: 'p = 7 \\text{ odd},\\; 7 \\nmid 3, 4,\\; 7 \\mid (3 + 4),\\; 147 = 3 \\cdot 7^2 \\text{ odd} \\xrightarrow{\\text{Thm 8.9(2)}} v_7(3^{147} + 4^{147}) = v_7(7) + v_7(147) = 1 + 2 = 3',
+            reason: 'All odd-prime sum LTE hypotheses hold at $p = 7$, and factoring $147 = 3 \\cdot 7^2$ gives $v_7(147) = 2$.',
+          },
+          {
+            math: 'p = 3 \\text{ odd},\\; 3 \\nmid 10, 1,\\; 3 \\mid (10 - 1) \\xrightarrow{\\text{Thm 8.9(1)}} v_3(10^{3^k} - 1) = v_3(9) + v_3(3^k) = 2 + k \\quad (\\forall k \\ge 0)',
+            reason: 'Difference LTE applies for every $k \\ge 0$ regardless of exponent parity, yielding $2 + k$ (check $k = 0$: $v_3(9) = 2$).',
+            highlight: true,
+          },
+        ],
         math: [
           '7 \\mid 3 + 4,\\; 147 = 3 \\cdot 7^2 \\text{ odd} \\implies v_7(3^{147} + 4^{147}) = v_7(7) + v_7(147) = 1 + 2 = 3',
           '3 \\mid 10 - 1,\\; 3 \\nmid 10, 1 \\implies v_3(10^{3^k} - 1) = v_3(9) + v_3(3^k) = 2 + k \\quad (\\forall k \\ge 0)',
@@ -362,8 +695,25 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: "1. Force n odd and evaluate the base case 3 ∤ n",
+            whyMove:
+              "If you want a self-contained proof without quoting LTE, first establish $n$ odd modulo $3$, then factor $2^m + 1$ for $3 \\nmid m$ directly to pin down the base valuation $v_3(2^m + 1) = 1$.",
+            lines: [
+              {
+                math: "n \\ge 2 \\text{ even} \\implies 2^n + 1 \\equiv 2 \\not\\equiv 0 \\pmod{3} \\; (\\bot) \\implies n \\text{ odd}",
+                reason: "Exclude even $n \\ge 2$ modulo $3$ as before (while $n = 1$ satisfies $3^0 \\mid 3$ directly).",
+              },
+              {
+                math: "m \\text{ odd},\\; 3 \\nmid m \\implies 2^m + 1 = (2 + 1)\\sum_{j=0}^{m-1} (-1)^j 2^{m-1-j}, \\qquad (-1)^j 2^{m-1-j} \\equiv (-1)^{m-1} = 1 \\pmod{3}",
+                reason: "Factor out $2 + 1 = 3$; because $2 \\equiv -1 \\pmod{3}$ and $m - 1$ is even, every term in the quotient is $\\equiv 1 \\pmod{3}$.",
+              },
+              {
+                math: "\\sum_{j=0}^{m-1} (-1)^j 2^{m-1-j} \\equiv m \\not\\equiv 0 \\pmod{3} \\implies v_3(2^m + 1) = 1",
+                reason: "The quotient is not divisible by $3$, establishing the base case $v_3(2^m + 1) = 1$ whenever $3 \\nmid m$.",
+                highlight: true,
+              },
+            ],
             math: [
-              "n \\text{ odd},\\; 3 \\nmid m \\implies 2^m + 1 = 3(2^{m-1} - 2^{m-2} + \\cdots + 1),\\; \\text{quotient} \\equiv m \\not\\equiv 0 \\pmod{3}"
+              "n \\text{ odd},\\; 3 \\nmid m \\implies 2^m + 1 = 3(2^{m-1} - 2^{m-2} + \\cdots + 1),\\; \\text{quotient} \\equiv m \\not\\equiv 0 \\pmod{3}",
             ],
             note: "Modulo $3$, even $n$ gives $2^n + 1 \\equiv 2 \\pmod{3}$, impossible for $n \\ge 2$ (and $n = 1$ works directly). For odd $m$ not divisible by $3$, each of the $m$ alternating terms $(-1)^j 2^{m-1-j}$ is congruent to $1 \\pmod{3}$, so the quotient is $\\equiv m \\not\\equiv 0 \\pmod{3}$ and $v_3(2^m + 1) = 1$.",
             tag: "we-8.17-alt-1",
@@ -371,15 +721,32 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
               {
                 text: "$v_3(2^m + 1) = 1$ for $3 \\nmid m$",
                 tone: "blue",
-                tag: "we-8.17-alt-1"
-              }
-            ]
+                tag: "we-8.17-alt-1",
+              },
+            ],
           },
           {
             label: "2. Prove each cubing step raises v₃ by exactly 1",
+            whyMove:
+              "Write the exponent as $3^e m$ and step $x \\mapsto x^3$ one factor of $3$ at a time: factoring $x^3 + 1 = (x + 1)(x^2 - x + 1)$ reduces the induction step to checking $x^2 - x + 1 \\pmod{9}$ for $x \\equiv -1 \\pmod{3}$.",
+            lines: [
+              {
+                math: "x := 2^{3^{e-1} m} \\equiv -1 \\pmod{3} \\implies x = 3t - 1 \\; (t \\in \\mathbb{Z}), \\qquad x^3 + 1 = (x + 1)(x^2 - x + 1)",
+                reason: "Since $3^{e-1} m$ is odd, $x \\equiv (-1)^{\\text{odd}} = -1 \\pmod{3}$, allowing the parametrization $x = 3t - 1$.",
+              },
+              {
+                math: "x^2 - x + 1 = (3t - 1)^2 - (3t - 1) + 1 = 9t^2 - 9t + 3 = 3(3t^2 - 3t + 1) \\equiv 3 \\pmod{9}",
+                reason: "The cofactor $x^2 - x + 1$ is always divisible by $3$ and never by $9$, so $v_3(x^2 - x + 1) = 1$.",
+              },
+              {
+                math: "v_3(x^3 + 1) = v_3(x + 1) + 1 \\xrightarrow{\\text{induction on } e} v_3(2^{3^e m} + 1) = e + 1",
+                reason: "Adding $1$ at each of the $e$ cubing steps builds $v_3(2^{3^e m} + 1) = e + 1$ from the base case $e = 0$.",
+                highlight: true,
+              },
+            ],
             math: [
               "x = 3t - 1 \\implies x^3 + 1 = (x + 1)(x^2 - x + 1), \\qquad x^2 - x + 1 = 9t^2 - 9t + 3 \\equiv 3 \\pmod{9}",
-              "v_3(x^3 + 1) = v_3(x + 1) + 1 \\implies v_3(2^{3^e m} + 1) = e + 1"
+              "v_3(x^3 + 1) = v_3(x + 1) + 1 \\implies v_3(2^{3^e m} + 1) = e + 1",
             ],
             note: "Setting $x = 2^{3^{e-1} m} \\equiv -1 \\pmod{3}$ and writing $x = 3t - 1$ gives $x^2 - x + 1 = 3(3t^2 - 3t + 1)$, which is divisible by $3$ but never by $9$. By induction on $e$, $v_3(2^{3^e m} + 1) = e + 1$ with no external theorem required.",
             isKeyManipulation: true,
@@ -388,14 +755,25 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
               {
                 text: "$x^2 - x + 1 \\equiv 3 \\pmod{9}$",
                 tone: "gold",
-                tag: "we-8.17-alt-2"
-              }
-            ]
+                tag: "we-8.17-alt-2",
+              },
+            ],
           },
           {
             label: "3. Solve 3ᵉm − 1 ≤ e + 1 to isolate n ∈ {1, 3}",
+            lines: [
+              {
+                math: "3^{n-1} \\mid (2^n + 1) \\iff 3^e m - 1 \\le e + 1 \\iff 3^e m \\le e + 2",
+                reason: "Substitute $n = 3^e m$ and $v_3(2^n + 1) = e + 1$ into the divisibility condition $n - 1 \\le v_3(2^n + 1)$.",
+              },
+              {
+                math: "3^e \\ge 1 + 2e \\; (\\forall e \\ge 0) \\text{ and } 3^2 = 9 > 4 \\implies (e, m) \\in \\{(0, 1),\\; (1, 1)\\} \\implies n \\in \\{1, 3\\}",
+                reason: "Exponential growth eliminates $e \\ge 2$ and forces $m = 1$ for $e \\in \\{0, 1\\}$, giving $n = 1$ and $n = 3$.",
+                highlight: true,
+              },
+            ],
             math: [
-              "3^e m - 1 \\le e + 1 \\implies 3^e m \\le e + 2 \\implies (e, m) \\in \\{(0, 1),\\; (1, 1)\\} \\implies n \\in \\{1, 3\\}"
+              "3^e m - 1 \\le e + 1 \\implies 3^e m \\le e + 2 \\implies (e, m) \\in \\{(0, 1),\\; (1, 1)\\} \\implies n \\in \\{1, 3\\}",
             ],
             note: "Since $3^e \\ge 1 + 2e$, the inequality $3^e m \\le e + 2$ forces $e \\le 1$ and $m = 1$, leaving only $n = 1$ and $n = 3$.",
             tag: "we-8.17-alt-3",
@@ -403,12 +781,12 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
               {
                 text: "$n \\in \\{1, 3\\}$",
                 tone: "green",
-                tag: "we-8.17-alt-3"
-              }
-            ]
-          }
-        ]
-      }
+                tag: "we-8.17-alt-3",
+              },
+            ],
+          },
+        ],
+      },
     ],
     takeaway:
       'To solve $p^{f(n)} \\mid x^n \\pm y^n$, check parity first, use LTE to translate divisibility into $f(n) \\le c + v_p(n)$, and write $n = p^e m$ to compare exponential growth $p^e$ against linear growth $c + e$.',
@@ -437,6 +815,23 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Case 1 (x odd): Odd-n branch of Thm 8.10 forces y = 1',
+        whyMove:
+          'Rewrite $3^x - 2^y = 1$ as $3^x - 1^x = 2^y$ so $y = v_2(3^x - 1^x)$. At $p = 2$, Thm 8.10 branches on the parity of the exponent $x$ because $4 \\nmid (3 - 1)$, so treat odd $x$ first where no lifting can occur.',
+        lines: [
+          {
+            math: '3^x - 1^x = 2^y \\implies y = v_2(3^x - 1^x) \\qquad (2 \\nmid 3,\\; 2 \\nmid 1)',
+            reason: 'Isolate $2^y$ and take $v_2$ of both sides; both bases $3$ and $1$ are odd, matching Thm 8.10.',
+          },
+          {
+            math: 'x \\text{ odd} \\xrightarrow{\\text{Thm 8.10(3)}} y = v_2(3^x - 1^x) = v_2(3 - 1) = 1',
+            reason: 'For odd exponent $x$, the coprime-exponent branch (Lem 8.7 / Thm 8.10(3)) permits no lifting beyond $v_2(2) = 1$.',
+          },
+          {
+            math: '3^x = 2^1 + 1 = 3 \\implies (x, y) = (1, 1)',
+            reason: 'Substitute $y = 1$ back into $3^x - 2^y = 1$ to obtain the unique odd-$x$ solution $(1, 1)$.',
+            highlight: true,
+          },
+        ],
         math: ['y = v_2(3^x - 1^x) = v_2(3 - 1) = 1 \\implies 3^x = 2^1 + 1 = 3 \\implies (x, y) = (1, 1)'],
         note: 'Since $3$ and $1$ are odd and $x$ is odd, Thm 8.10(3) forbids any lifting beyond $v_2(3 - 1) = 1$.',
         tag: 'odd-x',
@@ -444,6 +839,19 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Case 2 (x even): General even-n p = 2 LTE gives y = 2 + v₂(x)',
+        whyMove:
+          'When $x$ is even, check whether $4 \\mid (3 - 1)$ before lifting: because $3 - 1 = 2$ is not divisible by $4$, you must use the general even-$n$ $p = 2$ LTE formula (Thm 8.10(2)) including $v_2(3 + 1) - 1$.',
+        lines: [
+          {
+            math: 'x \\text{ even},\\; 2 \\nmid 3, 1,\\; 4 \\nmid (3 - 1) \\xrightarrow{\\text{Thm 8.10(2)}} y = v_2(3 - 1) + v_2(3 + 1) + v_2(x) - 1',
+            reason: 'Apply the general even-$n$ formula of $p = 2$ LTE because the strong condition $4 \\mid (3 - 1)$ fails here.',
+          },
+          {
+            math: 'y = v_2(2) + v_2(4) + v_2(x) - 1 = 1 + 2 + v_2(x) - 1 = 2 + v_2(x)',
+            reason: 'Evaluate $v_2(2) = 1$ and $v_2(4) = 2$ to pin $y$ in terms of $v_2(x)$.',
+            highlight: true,
+          },
+        ],
         math: ['y = v_2(3^x - 1^x) = v_2(3 - 1) + v_2(3 + 1) + v_2(x) - 1 = 1 + 2 + v_2(x) - 1 = 2 + v_2(x)'],
         note: 'Because $4 \\nmid (3 - 1)$, omitting the $v_2(3 + 1) - 1 = 1$ term would underestimate the exponent instead of giving $2 + v_2(x)$.',
         isKeyManipulation: true,
@@ -452,6 +860,23 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Bound 3ˣ − 1 = 2ʸ ≤ 4x to isolate (x, y) = (2, 3)',
+        whyMove:
+          'Replace $2^{v_2(x)}$ by the elementary divisor bound $2^{v_2(x)} \\le x$: turning $2^y = 4 \\cdot 2^{v_2(x)}$ into $3^x - 1 \\le 4x$ pits exponential growth against linear growth and leaves only $x = 2$.',
+        lines: [
+          {
+            math: '2^{v_2(x)} \\mid x \\implies 2^{v_2(x)} \\le x \\implies 3^x - 1 = 2^y = 4 \\cdot 2^{v_2(x)} \\le 4x',
+            reason: 'Substitute $y = 2 + v_2(x)$ and bound the highest power of $2$ dividing $x$ above by $x$ itself.',
+          },
+          {
+            math: 'x = 2: \\; 3^2 - 1 = 8 = 4(2) \\implies y = 3; \\qquad x \\ge 3 \\implies 3^x - 1 > 4x \\; (\\bot)',
+            reason: 'At $x = 3$, $26 > 12$, and inductively $3^{x+1} - 1 = 3(3^x - 1) + 2 > 12x + 2 > 4(x + 1)$ for all $x \\ge 3$.',
+          },
+          {
+            math: '(x, y) \\in \\{(1, 1),\\; (2, 3)\\}',
+            reason: 'Combine the odd-$x$ solution $(1, 1)$ and the even-$x$ solution $(2, 3)$ and verify $3^1 - 2^1 = 1$, $3^2 - 2^3 = 1$.',
+            highlight: true,
+          },
+        ],
         math: ['2^{v_2(x)} \\le x \\implies 3^x - 1 = 2^y = 4 \\cdot 2^{v_2(x)} \\le 4x \\implies x = 2 \\; (3^2 - 1 = 8 = 2^3) \\implies (x, y) \\in \\{(1, 1),\\; (2, 3)\\}'],
         note: 'For all $x \\ge 3$, $3^x - 1 > 4x$ by induction: at $x = 3$, $26 > 12$; and $3^{x+1} - 1 = 3(3^x - 1) + 2 > 12x + 2 > 4(x + 1)$.',
         isKeyManipulation: true,
@@ -466,12 +891,38 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Factor 3²ᵐ − 1 into consecutive even factors',
+            whyMove:
+              'When the exponent $x = 2m$ is even, $3^{2m} - 1$ factors as a difference of squares into two positive integers whose product is a pure power of $2$, avoiding $p = 2$ LTE altogether.',
+            lines: [
+              {
+                math: 'x = 2m \\; (m \\ge 1) \\implies 3^{2m} - 1 = (3^m - 1)(3^m + 1) = 2^y',
+                reason: 'Apply the difference-of-squares factorization to split $2^y$ into two positive integer factors.',
+              },
+              {
+                math: '3^m - 1 = 2^a, \\qquad 3^m + 1 = 2^b \\qquad (1 \\le a < b,\\; a + b = y)',
+                reason: 'By unique factorization (FTA, Thm 2.7), every positive divisor of $2^y$ is itself a power of $2$.',
+                highlight: true,
+              },
+            ],
             math: ['x = 2m \\; (m \\ge 1) \\implies (3^m - 1)(3^m + 1) = 2^y'],
             note: 'Writing $x = 2m$ splits $3^{2m} - 1 = (3^m - 1)(3^m + 1) = 2^y$; by unique factorization, every divisor of $2^y$ is a power of $2$, so both factors must be powers of $2$.',
             tag: 'dos-fac',
           },
           {
             label: '2. Only powers of 2 differing by 2 are 2 and 4',
+            whyMove:
+              'Subtract the two factor equations to eliminate $3^m$: powers of $2$ grow by doubling, so their consecutive gaps exceed $2$ as soon as the smaller power passes $2$.',
+            lines: [
+              {
+                math: '2^b - 2^a = (3^m + 1) - (3^m - 1) = 2 \\implies 2^a(2^{b-a} - 1) = 2',
+                reason: 'Factor out the smaller power $2^a$; since $b > a$, the second factor $2^{b-a} - 1$ is odd and positive.',
+              },
+              {
+                math: '2^a = 2 \\text{ and } 2^{b-a} - 1 = 1 \\implies a = 1,\\; b = 2 \\implies 3^m - 1 = 2,\\; 3^m + 1 = 4 \\implies m = 1',
+                reason: 'Comparing $2$-adic valuations fixes $a = 1$ and $b - a = 1$, leaving $3^m = 3$ and $m = 1$.',
+                highlight: true,
+              },
+            ],
             math: ['(3^m + 1) - (3^m - 1) = 2 \\implies 3^m - 1 = 2,\\; 3^m + 1 = 4 \\implies m = 1'],
             note: 'Once the smaller power reaches $4$, consecutive powers of $2$ differ by at least $8 - 4 = 4 > 2$, so the only powers of $2$ differing by $2$ are $2$ and $4$.',
             isKeyManipulation: true,
@@ -479,6 +930,13 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Recover (x, y) = (2, 3) alongside odd case (1, 1)',
+            lines: [
+              {
+                math: 'm = 1 \\implies x = 2m = 2,\\; y = a + b = 3 \\implies (x, y) \\in \\{(1, 1),\\; (2, 3)\\}',
+                reason: 'Combine $(2, 3)$ with the odd-$x$ solution $(1, 1)$ from Case 1 to obtain all solutions.',
+                highlight: true,
+              },
+            ],
             math: ['m = 1 \\implies x = 2,\\; y = 3 \\implies (x, y) \\in \\{(1, 1),\\; (2, 3)\\}'],
             note: 'Setting $3^m - 1 = 2$ gives $m = 1$, hence $x = 2$ and $y = 3$, confirming $(1, 1)$ and $(2, 3)$ as the only solutions.',
             tag: 'dos-done',
@@ -513,6 +971,23 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Order lock modulo 5 forces 4 | x and yields m = 1 solution (4, 4, 1)',
+        whyMove:
+          'Whenever an exponential equation restricts $a^x - 1$ to a fixed set of primes, start by reducing modulo each odd prime on the right-hand side: here $5 \\mid (3^x - 1)$ forces $\\operatorname{ord}_5(3) = 4 \\mid x$ and produces the base solution at $m = 1$.',
+        lines: [
+          {
+            math: 'z \\ge 1 \\implies 5 \\mid (3^x - 1) \\iff 3^x \\equiv 1 \\pmod{5}',
+            reason: 'Use positivity $z \\ge 1$ to extract a modulo-$5$ congruence on the exponent $x$.',
+          },
+          {
+            math: '3^1 \\equiv 3,\\; 3^2 \\equiv 4,\\; 3^3 \\equiv 2,\\; 3^4 \\equiv 1 \\pmod{5} \\implies \\operatorname{ord}_5(3) = 4 \\implies x = 4m \\; (m \\in \\mathbb{Z}_{>0})',
+            reason: 'Compute the multiplicative order of $3$ modulo $5$ directly; thus $4$ divides $x$.',
+          },
+          {
+            math: 'm = 1 \\implies x = 4,\\quad 3^4 - 1 = 80 = 2^4 \\cdot 5^1 \\implies (x, y, z) = (4, 4, 1)',
+            reason: 'Evaluate the minimal case $m = 1$, which already supplies both primes $2$ and $5$ and gives a valid solution.',
+            highlight: true,
+          },
+        ],
         math: ['z \\ge 1 \\implies 5 \\mid 3^x - 1,\\; \\operatorname{ord}_5(3) = 4 \\implies x = 4m \\; (m \\in \\mathbb{Z}_{>0}); \\qquad m = 1 \\implies 3^4 - 1 = 80 = 2^4 \\cdot 5^1'],
         note: 'Powers of $3 \\pmod 5$ cycle $3, 4, 2, 1$, forcing $4 \\mid x$ and immediately producing $(x, y, z) = (4, 4, 1)$.',
         isKeyManipulation: true,
@@ -521,6 +996,23 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. For m ≥ 2 (x ≥ 8), Zsigmondy produces a forbidden primitive prime',
+        whyMove:
+          'Because $3^1 - 1 = 2$ and $3^4 - 1 = 80$ already account for both allowed primes $2$ and $5$, apply Zsigmondy’s Theorem (Thm 8.11(1)) to $3^x - 1^x$ for $x = 4m \\ge 8$ after checking its two difference-form exceptions.',
+        lines: [
+          {
+            math: 'a = 3 > b = 1,\\; \\gcd(3, 1) = 1,\\; x = 4m \\ge 8',
+            reason: 'Verify the coprimality and size hypotheses of Zsigmondy’s Difference Form (Thm 8.11(1)).',
+          },
+          {
+            math: '(3, 1, x) \\neq (2, 1, 6) \\quad \\text{and} \\quad x \\ge 8 \\neq 2',
+            reason: 'Check both difference-form Zsigmondy exceptions explicitly: neither $(2, 1, 6)$ nor $n = 2$ with $a + b = 2^k$ occurs.',
+          },
+          {
+            math: '\\xrightarrow{\\text{Thm 8.11(1)}} \\exists\\text{ prime } p \\mid (3^x - 1) \\text{ such that } p \\nmid (3^k - 1) \\quad (\\forall 1 \\le k < x)',
+            reason: 'Zsigmondy’s Theorem guarantees a primitive prime divisor $p$ dividing $3^x - 1$ and no earlier $3^k - 1$.',
+            highlight: true,
+          },
+        ],
         math: ['x = 4m \\ge 8 > 6,\\; x \\neq 2 \\xrightarrow{\\text{Thm 8.11(1)}} \\exists\\text{ prime } p \\mid 3^x - 1 \\text{ with } p \\nmid 3^k - 1 \\; (1 \\le k < x)'],
         note: 'Since $(3, 1, x)$ avoids both Zsigmondy exceptions ($(2, 1, 6)$ and $x = 2$), a primitive prime $p$ must divide $3^x - 1$.',
         isKeyManipulation: true,
@@ -529,6 +1021,19 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Primitive prime avoids {2, 5}, contradicting 3ˣ − 1 = 2ʸ · 5ᶻ',
+        whyMove:
+          'Play the primitivity condition against the earlier indices $k = 1$ and $k = 4$: since $2 \\mid (3^1 - 1)$ and $5 \\mid (3^4 - 1)$, a primitive prime for $x \\ge 8$ cannot belong to $\\{2, 5\\}$, creating an immediate contradiction.',
+        lines: [
+          {
+            math: '1 < 4 < 8 \\le x \\implies p \\nmid (3^1 - 1) = 2 \\quad \\text{and} \\quad p \\nmid (3^4 - 1) = 2^4 \\cdot 5',
+            reason: 'Primitivity forbids $p$ from dividing $3^k - 1$ for any $1 \\le k < x$, in particular $k = 1$ and $k = 4$.',
+          },
+          {
+            math: 'p \\notin \\{2, 5\\} \\quad \\text{while} \\quad p \\mid (3^x - 1) = 2^y \\cdot 5^z \\; (\\bot) \\implies m = 1,\\; (x, y, z) = (4, 4, 1)',
+            reason: 'Only $2$ and $5$ divide $2^y 5^z$, ruling out $m \\ge 2$ and establishing $(4, 4, 1)$ as the unique triple.',
+            highlight: true,
+          },
+        ],
         math: ['p \\nmid 3^1 - 1 = 2 \\;\\text{ and }\\; p \\nmid 3^4 - 1 = 2^4 \\cdot 5 \\implies p \\notin \\{2, 5\\} \\; (\\bot) \\implies (x, y, z) = (4, 4, 1)'],
         note: 'Because $p$ is a primitive prime divisor of $3^{4m} - 1$ ($m \\ge 2$), it cannot divide $3^1 - 1 = 2$ or $3^4 - 1 = 80$, so $p \\notin \\{2, 5\\}$, contradicting $3^x - 1 = 2^y 5^z$ and leaving $(4, 4, 1)$ unique.',
         isKeyManipulation: true,
@@ -543,12 +1048,38 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Evaluate y = v₂(3⁴ᵐ − 1) via even-n p = 2 LTE (Thm 8.10(2))',
+            whyMove:
+              'To eliminate $m \\ge 2$ without quoting Zsigmondy, compute both unknown exponents $y$ and $z$ explicitly via LTE after substituting $x = 4m$, starting with the general even-$n$ formula at $p = 2$.',
+            lines: [
+              {
+                math: 'x = 4m \\text{ even},\\; 2 \\nmid 3, 1,\\; 4 \\nmid (3 - 1) \\xrightarrow{\\text{Thm 8.10(2)}} y = v_2(3 - 1) + v_2(3 + 1) + v_2(4m) - 1',
+                reason: 'Apply even-$n$ $p = 2$ LTE carefully because $4 \\nmid (3 - 1) = 2$ prevents dropping $v_2(3 + 1) - 1$.',
+              },
+              {
+                math: 'y = 1 + 2 + (2 + v_2(m)) - 1 = 4 + v_2(m)',
+                reason: 'Substitute $v_2(2) = 1$, $v_2(4) = 2$, and $v_2(4m) = 2 + v_2(m)$ to determine $y$ in terms of $v_2(m)$.',
+                highlight: true,
+              },
+            ],
             math: ['y = v_2(3^{4m} - 1) = v_2(3 - 1) + v_2(3 + 1) + v_2(4m) - 1 = 1 + 2 + (2 + v_2(m)) - 1 = 4 + v_2(m)'],
             note: 'Since $x = 4m$ is even, the $p = 2$ LTE formula gives $y = v_2(2) + v_2(4) + v_2(4m) - 1 = 1 + 2 + (2 + v_2(m)) - 1 = 4 + v_2(m)$.',
             tag: 'alt-v2',
           },
           {
             label: '2. Regroup 3⁴ᵐ − 1 = 81ᵐ − 1 and apply odd-prime LTE at p = 5',
+            whyMove:
+              'Because $5 \\nmid (3 - 1) = 2$, odd-prime LTE cannot touch $3^x - 1$ directly; bundle $3^4 = 81$ so $5 \\mid (81 - 1) = 80$, which satisfies every hypothesis of Thm 8.9(1).',
+            lines: [
+              {
+                math: '3^{4m} - 1 = 81^m - 1^m, \\qquad p = 5 \\text{ odd},\\; 5 \\nmid 81, 1,\\; 5 \\mid (81 - 1) = 80',
+                reason: 'Regroup by the order $d = 4$ so the base difference $81 - 1 = 80$ becomes divisible by $5$.',
+              },
+              {
+                math: '\\xrightarrow{\\text{Thm 8.9(1)}} z = v_5(81^m - 1^m) = v_5(80) + v_5(m) = 1 + v_5(m)',
+                reason: 'Apply odd-prime difference LTE at $p = 5$ with $v_5(80) = 1$ to pin $z = 1 + v_5(m)$.',
+                highlight: true,
+              },
+            ],
             math: ['5 \\mid 81 - 1,\\; 5 \\nmid 81, 1 \\xrightarrow{\\text{Thm 8.9(1)}} z = v_5(81^m - 1) = v_5(80) + v_5(m) = 1 + v_5(m)'],
             note: 'Regrouping by $d = \\operatorname{ord}_5(3) = 4$ ensures $5 \\mid (81 - 1)$ so odd-prime LTE applies directly.',
             isKeyManipulation: true,
@@ -556,6 +1087,23 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Rule out m ≥ 2 via the coprime divisor bound 81ᵐ − 1 ≤ 80m',
+            whyMove:
+              'Combine $y = 4 + v_2(m)$ and $z = 1 + v_5(m)$ using coprimality of $2^{v_2(m)}$ and $5^{v_5(m)}$: their product divides $m$ and hence cannot exceed $m$, turning $81^m - 1 = 2^y 5^z$ into a geometric-sum contradiction for $m \\ge 2$.',
+            lines: [
+              {
+                math: '2^y \\cdot 5^z = 2^{4 + v_2(m)} \\cdot 5^{1 + v_5(m)} = 80 \\cdot 2^{v_2(m)} 5^{v_5(m)}',
+                reason: 'Substitute the two LTE formulas back into $81^m - 1 = 2^y 5^z$ and factor out $2^4 \\cdot 5 = 80$.',
+              },
+              {
+                math: '\\gcd\\bigl(2^{v_2(m)},\\; 5^{v_5(m)}\\bigr) = 1 \\implies 2^{v_2(m)} 5^{v_5(m)} \\mid m \\implies 81^m - 1 \\le 80m',
+                reason: 'Coprime prime-power divisors of $m$ have product dividing $m$ (Thm 1.8(c)), bounding the right-hand side by $80m$.',
+              },
+              {
+                math: 'm \\ge 2 \\implies \\frac{81^m - 1}{80} = 1 + 81 + \\dots + 81^{m-1} > m \\; (\\bot) \\implies m = 1,\\; (x, y, z) = (4, 4, 1)',
+                reason: 'For $m \\ge 2$, the geometric sum has $m$ terms with at least one term $\\ge 81 > 1$, so $m = 1$ is the sole solution.',
+                highlight: true,
+              },
+            ],
             math: [
               '\\gcd\\bigl(2^{v_2(m)},\\; 5^{v_5(m)}\\bigr) = 1 \\implies 2^{v_2(m)} 5^{v_5(m)} \\mid m \\implies 81^m - 1 = 80 \\cdot 2^{v_2(m)} 5^{v_5(m)} \\le 80m',
               'm \\ge 2 \\implies \\frac{81^m - 1}{80} = 1 + 81 + \\dots + 81^{m-1} > m \\; (\\bot) \\implies m = 1 \\implies (4, 4, 1)',

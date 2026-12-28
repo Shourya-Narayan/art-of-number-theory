@@ -13,6 +13,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 283,
     statement:
@@ -64,6 +65,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 284,
     statement:
@@ -115,6 +117,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     bookFigure: 'Fig 8.1 · Ultrametric Tower at p = 3: Lock vs. Cancellation Jump',
     page: 285,
@@ -175,6 +178,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Group all non-minimal terms into B and bound vₚ(B)',
+        whyMove: 'Bundle the remaining $m - 1$ summands into one quantity $B$ so the Ultrametric Inequality collapses the $m$-term sum into a two-term comparison $a_{i_0} + B$.',
+        lines: [
+          {
+            math: 'B := \\sum_{i \\neq i_0} a_i, \\qquad \\mu := \\min_{i \\neq i_0} v_p(a_i) > v_p(a_{i_0})',
+            reason: 'The strict uniqueness hypothesis ensures every term inside $B$ has valuation at least $\\mu > v_p(a_{i_0})$ (with $m = 1$ immediate).',
+          },
+          {
+            math: 'v_p(B) = v_p\\!\\left(\\sum_{i \\neq i_0} a_i\\right) \\ge \\min_{i \\neq i_0} v_p(a_i) = \\mu > v_p(a_{i_0})',
+            reason: 'Applying Theorem 8.3 inductively across the $m - 1$ summands shows $v_p(B)$ cannot fall below $\\mu$, even if cancellation makes $B = 0$ ($v_p(0) = +\\infty$).',
+            highlight: true,
+          },
+        ],
         math: ['B := \\sum_{i \\neq i_0} a_i \\implies v_p(B) \\ge \\min_{i \\neq i_0} v_p(a_i) > v_p(a_{i_0})'],
         note: 'For $m = 1$ the claim is immediate; for $m \\ge 2$, applying Thm 8.3 inductively to the $m - 1$ terms in $B$ ensures $v_p(B)$ cannot drop below $\\min_{i \\neq i_0} v_p(a_i) > v_p(a_{i_0})$ (including $B = 0$, where $v_p(0) = +\\infty$).',
         isKeyManipulation: true,
@@ -183,6 +198,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Apply strict ultrametric equality to aᵢ₀ + B',
+        whyMove: 'Feed the strict separation $v_p(a_{i_0}) < v_p(B)$ directly into the strict-equality clause of Theorem 8.3 to freeze the valuation of the full sum.',
+        lines: [
+          {
+            math: 'v_p(a_{i_0}) < v_p(B) \\implies v_p(a_{i_0}) \\neq v_p(B)',
+            reason: 'Any internal cancellation among terms of $B$ can only push $v_p(B)$ higher, never down to $v_p(a_{i_0})$.',
+          },
+          {
+            math: 'v_p(a_1 + \\dots + a_m) = v_p(a_{i_0} + B) \\stackrel{\\text{Thm 8.3}}{=} \\min\\bigl(v_p(a_{i_0}), v_p(B)\\bigr) = v_p(a_{i_0})',
+            reason: 'Strict ultrametric equality locks the sum’s $p$-adic valuation at the lone minimal term $v_p(a_{i_0})$.',
+            highlight: true,
+          },
+        ],
         math: ['v_p(a_{i_0}) \\neq v_p(B) \\implies v_p(a_1 + \\dots + a_m) = v_p(a_{i_0} + B) = \\min\\bigl(v_p(a_{i_0}), v_p(B)\\bigr) = v_p(a_{i_0})'],
         note: 'Regardless of how the terms in $B$ cancel among themselves, their combined valuation remains strictly above $v_p(a_{i_0})$, so the unique minimum determines the valuation of the sum.',
         isKeyManipulation: true,
@@ -191,6 +218,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Immediate non-integrality corollary when vₚ(aᵢ₀) < 0',
+        whyMove: 'Compare the locked negative valuation $v_p(\\sum a_i) < 0$ against the local-ring integrality criterion $\\mathbb{Z} \\subseteq \\mathbb{Z}_{(p)} = \\{r : v_p(r) \\ge 0\\}$.',
+        lines: [
+          {
+            math: 'v_p(a_{i_0}) < 0 \\xrightarrow{\\text{Step 2}} v_p\\!\\left(\\sum_{i=1}^m a_i\\right) = v_p(a_{i_0}) < 0',
+            reason: 'The exact valuation of the sum inherits the strict negativity of the unique minimum.',
+          },
+          {
+            math: 'z \\in \\mathbb{Z} \\implies z \\in \\mathbb{Z}_{(p)} \\implies v_p(z) \\ge 0 \\implies \\sum_{i=1}^m a_i \\notin \\mathbb{Z}_{(p)} \\supseteq \\mathbb{Z}',
+            reason: 'By Def 8.1(d), a negative $p$-adic valuation at even one prime $p$ rules out integrality completely.',
+            highlight: true,
+          },
+        ],
         math: ['v_p(a_{i_0}) < 0 \\implies v_p\\!\\left(\\sum_{i=1}^m a_i\\right) < 0 \\implies \\sum_{i=1}^m a_i \\notin \\mathbb{Z}_{(p)} \\supseteq \\mathbb{Z}'],
         note: 'Every integer $z \\in \\mathbb{Z}$ satisfies $v_p(z) \\ge 0$, so a single negative unique minimum rules out integrality immediately (used in WE 8.13, Lem 8.8, L1.5, L2.3, and L3.1).',
         tag: 'nonint',
@@ -227,6 +266,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Build the m × n prime-power indicator matrix M = (xₖ,ⱼ)',
+        whyMove: 'Encode every divisibility relation $p^k \\mid j$ inside an $m \\times n$ zero-one grid so counting the same $1$-entries by columns versus by rows turns $v_p(n!)$ into a sum of floors.',
+        lines: [
+          {
+            math: 'm := \\lfloor \\log_p n \\rfloor \\qquad (1 \\le k \\le m,\\; 1 \\le j \\le n)',
+            reason: 'Since $p^{m+1} > n$, no integer $j \\in \\{1, \\dots, n\\}$ can have $v_p(j) > m$ (and for $n < p$ both sides equal $0$).',
+          },
+          {
+            math: 'x_{k,j} := \\begin{cases} 1 & \\text{if } p^k \\mid j, \\\\ 0 & \\text{otherwise} \\end{cases} \\implies \\sum_{k=1}^{m} x_{k,j} = v_p(j)',
+            reason: 'If $p^e \\parallel j$, then column $j$ holds $1$ in rows $k = 1, \\dots, e$ and $0$ above, building a tower of height $v_p(j)$.',
+            highlight: true,
+          },
+        ],
         math: [
           'm := \\lfloor \\log_p n \\rfloor \\qquad (1 \\le k \\le m,\\; 1 \\le j \\le n)',
           'x_{k,j} := \\begin{cases} 1 & \\text{if } p^k \\mid j, \\\\ 0 & \\text{otherwise} \\end{cases}',
@@ -237,6 +288,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Sum M by columns vs. rows (Layer-Cake Double Counting)',
+        whyMove: 'Swap the order of summation in the finite matrix $M$ so column totals give $v_p(n!)$ while horizontal row totals count multiples of $p^k$ in $\\{1, \\dots, n\\}$.',
+        lines: [
+          {
+            math: '\\sum_{j=1}^{n} \\sum_{k=1}^{m} x_{k,j} = \\sum_{j=1}^{n} v_p(j) = v_p\\!\\left(\\prod_{j=1}^{n} j\\right) = v_p(n!)',
+            reason: 'Additivity of $v_p$ (Thm 8.2(1)) turns the sum of all column heights into $v_p(n!)$.',
+          },
+          {
+            math: '\\sum_{k=1}^{m} \\sum_{j=1}^{n} x_{k,j} = \\sum_{k=1}^{m} \\#\\{1 \\le j \\le n : p^k \\mid j\\} = \\sum_{k=1}^{m} \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\sum_{k=1}^{\\infty} \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor',
+            reason: 'Row $k$ holds $\\lfloor n/p^k \\rfloor$ ones (Lem 7.3(2)), and terms vanish for $k > m$, proving Legendre’s floor form.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\sum_{j=1}^n \\sum_{k=1}^m x_{k,j} = \\sum_{j=1}^n v_p(j) = v_p(n!)',
           '\\sum_{k=1}^m \\sum_{j=1}^n x_{k,j} = \\sum_{k=1}^m \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\sum_{k=1}^\\infty \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor',
@@ -248,6 +311,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Collapse to the base-p digit-sum formula (n − Sₚ(n))/(p − 1)',
+        whyMove: 'Write $n = \\sum_{i=0}^m d_i p^i$ in base $p$ so dividing by $p^k$ and flooring simply drops the lowest $k$ digits, turning the double sum into geometric series.',
+        lines: [
+          {
+            math: '0 \\le \\sum_{i=0}^{k-1} d_i p^i \\le p^k - 1 < p^k \\implies \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\sum_{i=k}^{m} d_i p^{i-k}',
+            reason: 'The low $k$ base-$p$ digits form a tail strictly smaller than $p^k$, so the floor strips them off cleanly.',
+          },
+          {
+            math: 'v_p(n!) = \\sum_{k=1}^{m} \\sum_{i=k}^{m} d_i p^{i-k} = \\sum_{i=1}^{m} d_i \\sum_{k=1}^{i} p^{i-k} = \\sum_{i=0}^{m} d_i \\frac{p^i - 1}{p - 1} = \\frac{n - S_p(n)}{p - 1}',
+            reason: 'Swapping $1 \\le k \\le i \\le m$ and summing $1 + p + \\dots + p^{i-1} = (p^i - 1)/(p - 1)$ yields Legendre’s base-$p$ digit-sum formula.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\sum_{i=k}^m d_i p^{i-k} \\implies v_p(n!) = \\sum_{i=1}^m d_i \\sum_{k=1}^i p^{i-k}',
           '= \\sum_{i=0}^m d_i \\frac{p^i - 1}{p - 1} = \\frac{n - S_p(n)}{p - 1}',
@@ -265,6 +340,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Split n/pᵏ into high integer digits and strict < 1 tail',
+            whyMove: 'Separate the base-$p$ expansion of $n/p^k$ at index $i = k$ so we can bound the fractional tail strictly below $1$ via the finite geometric sum.',
+            lines: [
+              {
+                math: '\\frac{n}{p^k} = \\sum_{i=k}^{m} d_i p^{i-k} + \\frac{1}{p^k}\\sum_{i=0}^{k-1} d_i p^i \\qquad (0 \\le d_i \\le p - 1)',
+                reason: 'Terms with $i \\ge k$ are integers, while terms with $0 \\le i \\le k - 1$ collect into a nonnegative tail.',
+              },
+              {
+                math: '0 \\le \\sum_{i=0}^{k-1} d_i p^i \\le (p - 1)\\sum_{i=0}^{k-1} p^i = p^k - 1 < p^k \\implies \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\sum_{i=k}^{m} d_i p^{i-k}',
+                reason: 'Because the tail quotient sits in $[0, 1)$, taking the floor deletes it completely.',
+                highlight: true,
+              },
+            ],
             math: [
               '\\frac{n}{p^k} = \\sum_{i=k}^m d_i p^{i-k} + \\frac{1}{p^k}\\sum_{i=0}^{k-1} d_i p^i',
               '0 \\le \\sum_{i=0}^{k-1} d_i p^i \\le (p - 1)\\sum_{i=0}^{k-1} p^i = p^k - 1 < p^k',
@@ -275,6 +362,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Swap 1 ≤ k ≤ i ≤ m and sum each geometric block',
+            whyMove: 'Regroup the triangular index region $1 \\le k \\le i \\le m$ by fixed digit index $i$ so each digit $d_i$ multiplies a clean geometric sum.',
+            lines: [
+              {
+                math: 'v_p(n!) = \\sum_{k=1}^{m} \\sum_{i=k}^{m} d_i p^{i-k} = \\sum_{i=1}^{m} d_i \\sum_{k=1}^{i} p^{i-k}',
+                reason: 'Every pair $(k, i)$ with $1 \\le k \\le i \\le m$ appears once in both orders of summation.',
+              },
+              {
+                math: '\\sum_{k=1}^{i} p^{i-k} = 1 + p + p^2 + \\dots + p^{i-1} = \\frac{p^i - 1}{p - 1} \\implies v_p(n!) = \\sum_{i=1}^{m} d_i \\frac{p^i - 1}{p - 1}',
+                reason: 'Summing the geometric series replaces the inner $k$-sum with $(p^i - 1)/(p - 1)$ for every $i \\ge 1$.',
+                highlight: true,
+              },
+            ],
             math: [
               'v_p(n!) = \\sum_{k=1}^m \\sum_{i=k}^m d_i p^{i-k} = \\sum_{i=1}^m d_i \\sum_{k=1}^i p^{i-k}',
               '= \\sum_{i=1}^m d_i \\frac{p^i - 1}{p - 1}',
@@ -285,6 +384,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Reinsert i = 0 and check v₂(12!) = 10 & v₅(100!) = 24',
+            whyMove: 'Include the zero term $d_0(p^0 - 1)/(p - 1) = 0$ so the numerator reconstructs $n = \\sum_{i=0}^m d_i p^i$ minus $S_p(n) = \\sum_{i=0}^m d_i$.',
+            lines: [
+              {
+                math: '\\sum_{i=0}^{m} d_i \\frac{p^i - 1}{p - 1} = \\frac{\\sum_{i=0}^{m} d_i p^i - \\sum_{i=0}^{m} d_i}{p - 1} = \\frac{n - S_p(n)}{p - 1}',
+                reason: 'Adding $i = 0$ contributes $0$ and matches the full base-$p$ expansion and digit sum of $n$.',
+                highlight: true,
+              },
+              {
+                math: '12 = (1100)_2 \\implies v_2(12!) = \\frac{12 - 2}{1} = 10; \\qquad 100 = (400)_5 \\implies v_5(100!) = \\frac{100 - 4}{4} = 24',
+                reason: 'Both benchmark checks agree with the floor sum, and $p = 2$ simplifies to $v_2(n!) = n - S_2(n)$.',
+              },
+            ],
             math: [
               '\\sum_{i=0}^m d_i \\frac{p^i - 1}{p - 1} = \\frac{n - S_p(n)}{p - 1}',
               '12 = (1100)_2 \\implies \\frac{12 - 2}{1} = 10, \\quad 100 = (400)_5 \\implies \\frac{100 - 4}{4} = 24',
@@ -324,6 +435,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Substitute Legendre’s digit-sum formula into C(m + n, m)',
+        whyMove: 'Express $\\binom{m+n}{m} = \\frac{(m+n)!}{m!\\,n!}$ using Legendre’s base-$p$ digit-sum formula (Thm 8.5) so the linear terms $(m + n) - m - n$ cancel completely.',
+        lines: [
+          {
+            math: 'v_p\\!\\binom{m + n}{m} = v_p\\bigl((m + n)!\\bigr) - v_p(m!) - v_p(n!)',
+            reason: 'Logarithmic valuation laws (Thm 8.2(1)) expand the factorial quotient into a signed sum (with $m = 0$ or $n = 0$ giving $0$).',
+          },
+          {
+            math: '= \\frac{\\bigl(m + n - S_p(m + n)\\bigr) - \\bigl(m - S_p(m)\\bigr) - \\bigl(n - S_p(n)\\bigr)}{p - 1} = \\frac{S_p(m) + S_p(n) - S_p(m + n)}{p - 1}',
+            reason: 'Canceling $m + n - m - n = 0$ isolates the base-$p$ digit-sum defect divided by $p - 1$.',
+            highlight: true,
+          },
+        ],
         math: ['v_p\\!\\binom{m + n}{m} = v_p((m + n)!) - v_p(m!) - v_p(n!) = \\frac{(m + n - S_p(m+n)) - (m - S_p(m)) - (n - S_p(n))}{p - 1} = \\frac{S_p(m) + S_p(n) - S_p(m + n)}{p - 1}'],
         note: 'When $m = 0$ or $n = 0$, both sides equal $0$ ($0! = 1$, $S_p(0) = 0$, and adding $0$ creates $0$ carries). In general, the linear terms $m + n - m - n$ cancel completely, leaving only the base-$p$ digit-sum defect divided by $p - 1$.',
         isKeyManipulation: true,
@@ -332,6 +455,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Write the base-p column addition equations with carries cᵢ ∈ {0, 1}',
+        whyMove: 'Track base-$p$ addition column by column from $i = 0$ to $r + 1$ so each carry $c_i \\in \\{0, 1\\}$ appears explicitly in an exact linear identity.',
+        lines: [
+          {
+            math: 'a_i + b_i + c_{i-1} = s_i + p\\,c_i \\qquad (0 \\le i \\le r + 1,\\; 0 \\le s_i \\le p - 1,\\; c_{-1} = 0)',
+            reason: 'Pad shorter expansions with leading $0$ digits up to $r + 1$, where $a_{r+1} = b_{r+1} = 0$ gives $s_{r+1} = c_r$ and $c_{r+1} = 0$.',
+          },
+          {
+            math: 'a_i + b_i + c_{i-1} \\le (p - 1) + (p - 1) + 1 = 2p - 1 < 2p \\implies c_i \\in \\{0, 1\\}',
+            reason: 'By induction on $i$, no column sum can reach $2p$, so every carry takes value strictly $0$ or $1$.',
+            highlight: true,
+          },
+        ],
         math: ['a_i + b_i + c_{i-1} = s_i + p\\,c_i \\qquad (0 \\le s_i \\le p - 1,\\; c_{-1} = 0,\\; c_i \\in \\{0, 1\\})'],
         note: 'Let $r$ be the highest base-$p$ digit index of $m$ and $n$ (padding shorter expansions with $0$). Inductively, $a_i + b_i + c_{i-1} \\le (p-1) + (p-1) + 1 = 2p - 1 < 2p$, so every carry is strictly $0$ or $1$; at top position $r + 1$, $a_{r+1} = b_{r+1} = 0$ gives $s_{r+1} = c_r \\in \\{0, 1\\}$ and $c_{r+1} = 0$.',
         tag: 'carries',
@@ -339,6 +474,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Sum over i = 0..r + 1 to identify digit defect with carry count',
+        whyMove: 'Add all $r + 2$ column equations together so the incoming and outgoing carry sums combine into $(p - 1)\\sum c_i$ and match Step 1.',
+        lines: [
+          {
+            math: '\\sum_{i=0}^{r+1} a_i + \\sum_{i=0}^{r+1} b_i + \\sum_{i=0}^{r+1} c_{i-1} = \\sum_{i=0}^{r+1} s_i + p\\sum_{i=0}^{r+1} c_i',
+            reason: 'The digit sums equal $S_p(m)$, $S_p(n)$, and $S_p(m + n)$, while $c_{-1} = c_{r+1} = 0$ makes both carry sums equal $\\sum_{i=0}^r c_i$.',
+          },
+          {
+            math: 'S_p(m) + S_p(n) - S_p(m + n) = (p - 1)\\sum_{i=0}^{r} c_i \\implies v_p\\!\\binom{m + n}{m} = \\sum_{i=0}^{r} c_i',
+            reason: 'Dividing by $p - 1$ equates Step 1’s digit-sum defect with the exact count of base-$p$ carries.',
+            highlight: true,
+          },
+        ],
         math: ['S_p(m) + S_p(n) + \\sum_{i=0}^r c_i = S_p(m + n) + p\\sum_{i=0}^r c_i \\implies \\frac{S_p(m) + S_p(n) - S_p(m + n)}{p - 1} = \\sum_{i=0}^r c_i'],
         note: 'Because $c_{-1} = c_{r+1} = 0$, both carry sums reduce to $\\sum_{i=0}^r c_i$. Checking $\\binom{10}{3} = 120 = 2^3 \\cdot 3 \\cdot 5$, the carries in $3 + 7$ give $3$ in base $2$, $1$ in base $3$, and $1$ in base $5$.',
         isKeyManipulation: true,
@@ -354,6 +501,14 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Expand vₚ(C(m + n, m)) as a sum of Legendre floor differences',
+            whyMove: 'Apply Legendre’s floor sum directly to $(m + n)!$, $m!$, and $n!$ so each level $k \\ge 1$ yields a binary indicator $t_k \\in \\{0, 1\\}$.',
+            lines: [
+              {
+                math: 'v_p\\!\\binom{m + n}{m} = \\sum_{k=1}^{\\infty} t_k, \\qquad t_k := \\left\\lfloor \\frac{m + n}{p^k} \\right\\rfloor - \\left\\lfloor \\frac{m}{p^k} \\right\\rfloor - \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor',
+                reason: 'Every term $t_k$ vanishes once $p^k > m + n$, and Theorem 7.2(4) restricts each $t_k$ to $\\{0, 1\\}$.',
+                highlight: true,
+              },
+            ],
             math: [
               'v_p\\!\\binom{m + n}{m} = \\sum_{k=1}^{\\infty} \\left(\\left\\lfloor \\frac{m + n}{p^k} \\right\\rfloor - \\left\\lfloor \\frac{m}{p^k} \\right\\rfloor - \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor\\right)',
             ],
@@ -363,6 +518,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Divide m and n by p^k to isolate the remainder sum',
+            whyMove: 'Reduce $m$ and $n$ modulo $p^k$ via the Division Algorithm so the quotients cancel identically and $t_k$ detects whether the $k$-digit remainders overflow $p^k$.',
+            lines: [
+              {
+                math: 'm = q_1 p^k + r_1,\\; n = q_2 p^k + r_2 \\quad (0 \\le r_1, r_2 < p^k)',
+                reason: 'By the Division Algorithm (Thm 1.3), $q_1 = \\lfloor m/p^k \\rfloor$ and $q_2 = \\lfloor n/p^k \\rfloor$.',
+              },
+              {
+                math: 't_k = \\left\\lfloor q_1 + q_2 + \\frac{r_1 + r_2}{p^k} \\right\\rfloor - q_1 - q_2 = \\left\\lfloor \\frac{r_1 + r_2}{p^k} \\right\\rfloor = \\begin{cases} 1 & \\text{if } r_1 + r_2 \\ge p^k, \\\\ 0 & \\text{if } r_1 + r_2 < p^k \\end{cases}',
+                reason: 'Integer-shift invariance cancels $q_1 + q_2$, and $0 \\le r_1 + r_2 < 2p^k$ pins $t_k = 1 \\iff r_1 + r_2 \\ge p^k$.',
+                highlight: true,
+              },
+            ],
             math: [
               'm = q_1 p^k + r_1,\\quad n = q_2 p^k + r_2 \\quad (0 \\le r_1, r_2 < p^k)',
               't_k = \\left\\lfloor \\frac{r_1 + r_2}{p^k} \\right\\rfloor = \\begin{cases} 1 & \\text{if } r_1 + r_2 \\ge p^k, \\\\ 0 & \\text{if } r_1 + r_2 < p^k \\end{cases}',
@@ -374,6 +541,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Identify r₁ + r₂ ≥ p^k with a carry into column k',
+            whyMove: 'Interpret $r_1$ and $r_2$ as the lowest $k$ base-$p$ digits of $m$ and $n$ so overflow $r_1 + r_2 \\ge p^k$ matches carry $c_{k-1} = 1$ column by column.',
+            lines: [
+              {
+                math: 'r_1 = \\sum_{i=0}^{k-1} a_i p^i,\\; r_2 = \\sum_{i=0}^{k-1} b_i p^i \\implies \\bigl(r_1 + r_2 \\ge p^k \\iff c_{k-1} = 1\\bigr)',
+                reason: 'Adding the lowest $k$ base-$p$ digits reaches or exceeds $p^k$ if and only if column $k - 1$ carries $1$ into column $k$.',
+              },
+              {
+                math: 'v_p\\!\\binom{m + n}{m} = \\sum_{k=1}^{\\infty} t_k = \\sum_{k=1}^{\\infty} c_{k-1} = \\#\\{\\text{base-}p\\text{ carries in } m + n\\}',
+                reason: 'Summing $t_k = c_{k-1}$ over all levels $k \\ge 1$ counts every base-$p$ carry once.',
+                highlight: true,
+              },
+            ],
             math: [
               'r_1 = \\sum_{i=0}^{k-1} a_i p^i, \\quad r_2 = \\sum_{i=0}^{k-1} b_i p^i \\implies \\bigl(r_1 + r_2 \\ge p^k \\iff c_{k-1} = 1\\bigr)',
               'v_p\\!\\binom{m + n}{m} = \\sum_{k=1}^{\\infty} t_k = \\sum_{k=1}^{\\infty} c_{k-1} = \\#\\{\\text{base-}p\\text{ carries in } m + n\\}',
@@ -403,6 +582,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 290,
     statement:
@@ -451,6 +631,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     bookFigure: 'Fig 8.4 · Odd Prime Unique Min vs. p = 2 Lifting Tie at v₂(x − y) = 1',
     page: 290,
@@ -517,6 +698,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Factor n = pᵉm (p ∤ m) and strip m via Lem 8.7',
+        whyMove: 'Separate the exponent into its pure prime-power part $p^e$ and its $p$-free part $m$ so Lemma 8.7 discards $m$ immediately without changing $v_p$.',
+        lines: [
+          {
+            math: 'n = p^e m \\quad (e := v_p(n) \\ge 0,\\; p \\nmid m), \\qquad X := x^{p^e},\\; Y := y^{p^e}',
+            reason: 'Raising $x \\equiv y \\pmod{p}$ to $p^e$ keeps $p \\mid (X - Y)$ and $p \\nmid X, Y$.',
+          },
+          {
+            math: 'v_p(x^n - y^n) = v_p(X^m - Y^m) \\stackrel{\\text{Lem 8.7}}{=} v_p(X - Y) = v_p(x^{p^e} - y^{p^e})',
+            reason: 'Because $p \\nmid m$, Lemma 8.7 strips the $p$-free exponent $m$ cleanly, leaving a pure $p^e$-th power.',
+            highlight: true,
+          },
+        ],
         math: ['n = p^e m \\; (e = v_p(n),\\; p \\nmid m) \\implies v_p(x^n - y^n) = v_p\\!\\left((x^{p^e})^m - (y^{p^e})^m\\right) = v_p(x^{p^e} - y^{p^e})'],
         note: 'Since $x \\equiv y \\pmod{p}$, we also have $x^{p^e} \\equiv y^{p^e} \\pmod{p}$ and $p \\nmid x^{p^e}, y^{p^e}$, so Lem 8.7 strips the $p$-free factor $m$ cleanly, leaving base difference $d = x - y$ lifted purely by powers of $p$.',
         tag: 'base',
@@ -524,6 +717,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Induct on k = 0..e using Lem 8.8 (+1 per factor of p)',
+        whyMove: 'Iterate the odd-prime $+1$ lifting step (Lem 8.8) one power of $p$ at a time across $k = 0, 1, \\dots, e - 1$ to accumulate the exact lift $+e = +v_p(n)$.',
+        lines: [
+          {
+            math: 'p \\mid (x^{p^k} - y^{p^k}),\\; p \\nmid x^{p^k}, y^{p^k} \\xrightarrow{\\text{Lem 8.8}} v_p(x^{p^{k+1}} - y^{p^{k+1}}) = v_p(x^{p^k} - y^{p^k}) + 1',
+            reason: 'At every stage $k$, oddness $p \\ge 3$ preserves the strict binomial gap ($k = 1$ at $a + 1$ vs. $k \\ge 2$ at $\\ge a + 2$).',
+          },
+          {
+            math: 'v_p(x^{p^e} - y^{p^e}) = v_p(x - y) + e \\implies v_p(x^n - y^n) = v_p(x - y) + v_p(n)',
+            reason: 'Base case $k = 0$ is immediate, so $e = v_p(n)$ lifts establish the Difference Form of odd-prime LTE.',
+            highlight: true,
+          },
+        ],
         math: ['v_p(x^{p^{k+1}} - y^{p^{k+1}}) = v_p\\!\\left((x^{p^k})^p - (y^{p^k})^p\\right) = v_p(x^{p^k} - y^{p^k}) + 1 = v_p(x - y) + k + 1'],
         note: 'At $k = 0$ the identity is immediate. At each stage, Lem 8.8 locks a $+1$ lift because oddness ($p \\ge 3$) keeps the $k = 1$ binomial term at valuation $a + 1$ strictly below every higher term (including $d^p$ at $pa \\ge a + 2$); setting $k = e = v_p(n)$ yields $v_p(x^n - y^n) = v_p(x - y) + v_p(n)$.',
         isKeyManipulation: true,
@@ -535,6 +740,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Sum form via y ↦ −y (odd n only) & precondition fallback',
+        whyMove: 'Map $y \\mapsto -y$ for odd $n$ to convert $x^n + y^n$ into a difference, and handle $p \\nmid (x - y)$ by grouping powers into blocks of multiplicative order $d = \\operatorname{ord}_p(xy^{-1})$.',
+        lines: [
+          {
+            math: 'n \\text{ odd},\\; p \\mid (x + y) \\implies v_p(x^n + y^n) = v_p\\bigl(x^n - (-y)^n\\bigr) = v_p(x + y) + v_p(n)',
+            reason: 'When $n$ is odd, $(-y)^n = -y^n$ preserves all Difference Form hypotheses for $(x, -y)$.',
+            highlight: true,
+          },
+          {
+            math: 'p \\nmid (x - y),\\; d := \\operatorname{ord}_p(xy^{-1}): \\quad d \\nmid n \\Rightarrow v_p = 0, \\quad d \\mid n \\Rightarrow v_p(x^n - y^n) = v_p(x^d - y^d) + v_p(n/d)',
+            reason: 'Grouping $(x^d)^{n/d} - (y^d)^{n/d}$ restores $p \\mid (x^d - y^d)$ whenever $d \\mid n$, while $d \\nmid n$ rules out divisibility by $p$.',
+          },
+        ],
         math: [
           'n \\text{ odd},\\; p \\mid x + y \\implies v_p(x^n + y^n) = v_p\\bigl(x^n - (-y)^n\\bigr) = v_p(x + y) + v_p(n)',
           '\\text{Fallback when } p \\nmid x - y: \\; d = \\operatorname{ord}_p(xy^{-1}); \\; d \\nmid n \\Rightarrow v_p = 0, \\text{ else lift } (x^d)^{n/d} - (y^d)^{n/d}',
@@ -552,6 +769,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Strip the coprime factor of n and set x = y + kpᵐ (p ∤ k)',
+            whyMove: 'Strip the $p$-free factor $r$ of $n = p^e r$ first, then parameterize the exact prime-power gap as $x = y + k p^m$ with $p \\nmid k$ so congruences mod $p^{m+2}$ become transparent.',
+            lines: [
+              {
+                math: 'n = p^e r \\; (e = v_p(n),\\; p \\nmid r), \\qquad X := x^{p^e},\\; Y := y^{p^e} \\implies \\frac{X^r - Y^r}{X - Y} \\equiv r Y^{r-1} \\not\\equiv 0 \\pmod{p}',
+                reason: 'Because $p \\nmid r$ and $p \\nmid Y$, the geometric cofactor has valuation $0$, reducing to $v_p(x^{p^e} - y^{p^e})$.',
+              },
+              {
+                math: 'x \\neq y \\implies x = y + k p^m \\qquad \\bigl(m := v_p(x - y) \\ge 1,\\; p \\nmid k\\bigr)',
+                reason: 'Isolating the unit $k$ and exact exponent $m$ tracks every power of $p$ inside $(y + k p^m)^p - y^p$.',
+                highlight: true,
+              },
+            ],
             math: [
               'n = p^e r \\; (e = v_p(n),\\; p \\nmid r), \\qquad X := x^{p^e},\\; Y := y^{p^e},\\; x = y + k p^m \\quad \\bigl(m = v_p(x - y) \\ge 1,\\; p \\nmid k\\bigr)',
               '\\frac{X^r - Y^r}{X - Y} = \\sum_{j=0}^{r-1} X^{r-1-j} Y^j \\equiv r Y^{r-1} \\not\\equiv 0 \\pmod{p} \\implies v_p(x^n - y^n) = v_p(x^{p^e} - y^{p^e})',
@@ -562,6 +791,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Prove every j ≥ 2 term in (y + kpᵐ)ᵖ − yᵖ vanishes mod pᵐ⁺²',
+            whyMove: 'Work modulo $p^{m+2}$ instead of computing full valuations: every $j \\ge 2$ term disappears cleanly mod $p^{m+2}$, isolating the linear $j = 1$ term.',
+            lines: [
+              {
+                math: '(y + k p^m)^p - y^p = p y^{p-1} k p^m + \\sum_{j=2}^{p-1} \\binom{p}{j} y^{p-j} k^j p^{jm} + k^p p^{pm}',
+                reason: 'Expanding via the Binomial Theorem cancels $y^p$ and leaves terms for $1 \\le j \\le p$.',
+              },
+              {
+                math: '2 \\le j \\le p - 1:\\; p \\mid \\binom{p}{j} \\Rightarrow 1 + jm \\ge 1 + 2m \\ge m + 2; \\qquad j = p:\\; p \\ge 3 \\Rightarrow pm \\ge 3m \\ge m + 2',
+                reason: 'Since $m \\ge 1$ and $p \\ge 3$, every single summand with $j \\ge 2$ is divisible by $p^{m+2}$.',
+                highlight: true,
+              },
+            ],
             math: [
               '(y + k p^m)^p - y^p = p y^{p-1} k p^m + \\sum_{j=2}^{p-1} \\binom{p}{j} y^{p-j} k^j p^{jm} + k^p p^{pm}',
               '2 \\le j \\le p - 1: \\; p \\mid \\binom{p}{j} \\implies p^{1 + 2m} \\mid \\binom{p}{j} p^{jm}; \\qquad p \\ge 3 \\implies pm \\ge 3m \\ge m + 2',
@@ -573,6 +814,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Isolate xᵖ − yᵖ ≡ kyᵖ⁻¹pᵐ⁺¹ (mod pᵐ⁺²) and induct on e = vₚ(n)',
+            whyMove: 'Read off the exact divisibility $p^{m+1} \\parallel (x^p - y^p)$ from the surviving $j = 1$ congruence, then repeat $e = v_p(n)$ times.',
+            lines: [
+              {
+                math: 'x^p - y^p \\equiv k y^{p-1} p^{m+1} \\pmod{p^{m+2}}, \\qquad p \\nmid k y^{p-1} \\implies v_p(x^p - y^p) = m + 1',
+                reason: 'Because $k$ and $y$ are both coprime to $p$, $p^{m+1}$ divides $x^p - y^p$ while $p^{m+2}$ does not.',
+              },
+              {
+                math: 'v_p(x^{p^e} - y^{p^e}) = v_p(x - y) + e = v_p(x - y) + v_p(n)',
+                reason: 'Applying the congruence $e$ times to $(x^{p^t}, y^{p^t})$ completes odd-prime LTE directly.',
+                highlight: true,
+              },
+            ],
             math: [
               'x^p - y^p \\equiv k y^{p-1} p^{m+1} \\pmod{p^{m+2}}, \\qquad p \\nmid k y^{p-1} \\implies v_p(x^p - y^p) = m + 1 = v_p(x - y) + 1',
               'v_p(x^{p^e} - y^{p^e}) = v_p(x - y) + e = v_p(x - y) + v_p(n)',
@@ -603,6 +856,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     bookFigure: 'Fig 8.5 · Complete LTE Decision Flowchart (p = 2 Branches)',
     page: 293,
@@ -671,6 +925,18 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Prove order & congruence bonus p ≡ 1 (mod n) for differences',
+        whyMove: 'Translate primitivity of $p \\mid (a^n - b^n)$ into the exact multiplicative order of $ab^{-1}$ modulo $p$ so Fermat’s Little Theorem immediately forces $n \\mid (p - 1)$.',
+        lines: [
+          {
+            math: 'p \\mid (a^n - b^n),\\; \\gcd(a, b) = 1 \\implies p \\nmid b \\implies (ab^{-1})^n \\equiv 1 \\pmod{p}',
+            reason: 'If $p \\mid b$, then $p \\mid a^n$ forces $p \\mid a$, contradicting $\\gcd(a, b) = 1$; thus $b^{-1} \\pmod{p}$ exists.',
+          },
+          {
+            math: 'p \\nmid (a^k - b^k) \\; (1 \\le k < n) \\implies \\operatorname{ord}_p(ab^{-1}) = n \\xrightarrow{\\text{FLT}} n \\mid (p - 1) \\iff p \\equiv 1 \\pmod{n}',
+            reason: 'Any smaller exponent $k$ with $(ab^{-1})^k \\equiv 1 \\pmod{p}$ would give $p \\mid (a^k - b^k)$, contradicting primitivity.',
+            highlight: true,
+          },
+        ],
         math: ['p \\mid a^n - b^n \\text{ primitive} \\implies p \\nmid b,\\quad \\operatorname{ord}_p(ab^{-1}) = n \\implies n \\mid (p - 1) \\iff p \\equiv 1 \\pmod{n}'],
         note: 'If $p \\mid b$, then $p \\mid a^n$ contradicts $\\gcd(a, b) = 1$; if $(ab^{-1})^k \\equiv 1 \\pmod{p}$ for $1 \\le k < n$, then $p \\mid a^k - b^k$, contradicting primitivity.',
         isKeyManipulation: true,
@@ -679,6 +945,22 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Prove p is odd and p ≡ 1 (mod 2n) for sums aⁿ + bⁿ (n ≥ 2)',
+        whyMove: 'First rule out $p = 2$ (which already divides $a + b$ when $a, b$ are odd), then use $(ab^{-1})^n \\equiv -1 \\not\\equiv 1 \\pmod{p}$ to pin the multiplicative order at $2n$.',
+        lines: [
+          {
+            math: 'p \\mid (a^n + b^n) \\text{ primitive } (n \\ge 2) \\implies p \\nmid b,\\; p \\text{ odd},\\; (ab^{-1})^n \\equiv -1 \\pmod{p}',
+            reason: 'If $p = 2$ divides $a^n + b^n$ with $\\gcd(a, b) = 1$, then $a, b$ are both odd, so $2 \\mid (a + b)$ at $k = 1$, contradicting primitivity.',
+          },
+          {
+            math: 'd := \\operatorname{ord}_p(ab^{-1}):\\; d \\mid 2n,\\; d \\nmid n \\implies v_2(d) = v_2(2n) \\ge 1 \\implies d = 2k \\; (k \\mid n)',
+            reason: 'Squaring gives $(ab^{-1})^{2n} \\equiv 1$, while odd $p$ keeps $-1 \\not\\equiv 1 \\pmod{p}$, forcing $d$ to be even.',
+          },
+          {
+            math: '\\bigl((ab^{-1})^k\\bigr)^2 \\equiv 1,\\; (ab^{-1})^k \\not\\equiv 1 \\implies (ab^{-1})^k \\equiv -1 \\implies p \\mid (a^k + b^k) \\implies k = n \\implies p \\equiv 1 \\pmod{2n}',
+            reason: 'Primitivity forces $k = n$, locking $\\operatorname{ord}_p(ab^{-1}) = 2n \\mid (p - 1)$.',
+            highlight: true,
+          },
+        ],
         math: [
           'p \\mid (a^n + b^n) \\text{ primitive } (n \\ge 2) \\implies p \\text{ odd},\\; (ab^{-1})^n \\equiv -1 \\pmod{p},\\; (ab^{-1})^{2n} \\equiv 1 \\pmod{p}',
           'd := \\operatorname{ord}_p(ab^{-1}) \\mid 2n,\\; d \\nmid n \\implies v_2(d) = v_2(2n) \\ge 1 \\implies d = 2k,\\; (ab^{-1})^k \\equiv -1 \\implies k = n \\implies p \\equiv 1 \\pmod{2n}',
@@ -689,6 +971,23 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Reduce Sum Form (2) directly to Difference Form (1) via a²ⁿ − b²ⁿ',
+        whyMove: 'Factor $a^{2n} - b^{2n} = (a^n - b^n)(a^n + b^n)$ to build a bijection between primitive prime divisors of $a^n + b^n$ and those of $a^{2n} - b^{2n}$, inheriting Part (1)’s exceptions directly.',
+        lines: [
+          {
+            math: 'a^{2n} - b^{2n} = (a^n - b^n)(a^n + b^n), \\qquad (a^k + b^k) \\mid (a^{2k} - b^{2k}) \\; (1 \\le k < n)',
+            reason: 'A primitive prime $p$ of $a^{2n} - b^{2n}$ avoids $a^n - b^n$ and every $a^{2k} - b^{2k}$, so it divides $a^n + b^n$ primitively.',
+          },
+          {
+            math: 'p \\text{ primitive for } a^n + b^n \\stackrel{\\text{Step 2}}{\\implies} \\operatorname{ord}_p(ab^{-1}) = 2n \\implies p \\text{ primitive for } a^{2n} - b^{2n}',
+            reason: 'Conversely, order $2n$ prevents $p$ from dividing $a^j - b^j$ for every $1 \\le j < 2n$, completing the equivalence.',
+            highlight: true,
+          },
+          {
+            math: 'n \\ge 2 \\implies 2n \\ge 4 \\implies \\text{sole exception: } (a, b, 2n) = (2, 1, 6) \\iff (a, b, n) = (2, 1, 3)',
+            reason: 'Because $2n \\ge 4$ bypasses the $2n = 2$ difference exception, $(2, 1, 3)$ is the unique sum exception.',
+            highlight: true,
+          },
+        ],
         math: [
           'p \\text{ primitive for } a^n + b^n \\iff p \\text{ primitive for } a^{2n} - b^{2n}',
           '2n \\ge 4 \\implies \\text{sole sum exception: } (a, b, 2n) = (2, 1, 6) \\iff (a, b, n) = (2, 1, 3)',
@@ -715,6 +1014,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 296,
     source: 'Curriculum Pillar · Erdős 1932 Elementary Proof',

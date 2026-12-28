@@ -120,7 +120,7 @@ test('thematic Foundation Bridges sit inside their matching Study Arcs rather th
   assert.equal(findArc(11, 'bridge-11.1')?.id, 'ch11-arc-4');
 });
 
-test('getOrderedCatalogItems preserves all 550 items and Chapter 3 study-track guidance points to Ch. 4', () => {
+test('getOrderedCatalogItems preserves all 552 items and Chapter 3 study-track guidance points to Ch. 4', () => {
   const book = getOrderedCatalogItems(ALL_PROOF_ITEMS, 'book');
   const arcs = getOrderedCatalogItems(ALL_PROOF_ITEMS, 'arcs');
   assert.equal(book.length, ALL_PROOF_ITEMS.length);

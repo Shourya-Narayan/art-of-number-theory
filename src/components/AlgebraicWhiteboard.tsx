@@ -68,8 +68,16 @@ import {
   hasProofNeighborhoodContent,
   MASTERY_BADGE_TONE_CLASSES,
 } from './proofNeighborhoodDisplay';
+import { getConceptBoardSpec } from '../data/boards';
 import { StatementDiagram } from './StatementDiagram';
 import { StructuredMathText } from './StructuredMathText';
+import { ConceptWhiteboardBoard } from './bridges/ConceptWhiteboardBoard';
+import { DivisionAlgorithmBoard } from './bridges/DivisionAlgorithmBoard';
+import { EuclidDivisionAlgorithmBoard } from './bridges/EuclidDivisionAlgorithmBoard';
+import { InductionPrincipleBoard } from './bridges/InductionPrincipleBoard';
+import { InductionWopDescentFlowchart } from './bridges/InductionWopDescentFlowchart';
+import { InfiniteDescentBoard } from './bridges/InfiniteDescentBoard';
+import { WopPrincipleBoard } from './bridges/WopPrincipleBoard';
 
 const FOCUS_RING_CLASS =
   'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]';
@@ -643,6 +651,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   const showLowProb = item.priority === 'low-prob' || item.priority === 'both';
   const hasAltSolutions = Boolean(item.altSolutions && item.altSolutions.length > 0);
   const showSteps = !practiceMode || solutionRevealed;
+  const showPreRevealHintBox = Boolean(practiceMode && !solutionRevealed && keyIdeaVisible);
   const showPracticeHintOnly = Boolean(practiceMode && !solutionRevealed && item.hint);
   const maxVisibleStepIdx =
     !practiceMode || revealAllSteps ? steps.length - 1 : activeStepIdx;
@@ -671,7 +680,32 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
       hasSessionPhasePill ||
       item.bookFigure
   );
+  const conceptBoardSpec =
+    item.interactiveBridge === 'concept-whiteboard' ? getConceptBoardSpec(contentId) : null;
+  const hasInteractiveBridge =
+    !splitMode &&
+    !practiceMode &&
+    Boolean(
+      item.interactiveBridge &&
+        (item.interactiveBridge !== 'concept-whiteboard' || conceptBoardSpec)
+    );
+  const isReaderExerciseItem =
+    steps.length === 1 &&
+    steps[0]?.note.trim() === 'The proofs are left as an exercise to the reader.';
   const outlineSections = useMemo<ProofOutlineSection[]>(() => {
+    if (hasInteractiveBridge) {
+      const list: ProofOutlineSection[] = [
+        { id: 'wb-sec-flowchart', label: 'Flowchart', kind: 'section' },
+      ];
+      if (showTakeaway && item.quickCheck) {
+        list.push({ id: 'wb-sec-check', label: 'Quick Check', kind: 'section' });
+      }
+      if (showTakeaway && hasNeighborhood) {
+        list.push({ id: 'wb-sec-map', label: 'Proof Map', kind: 'section' });
+      }
+      return list;
+    }
+
     const list: ProofOutlineSection[] = [
       {
         id: 'wb-sec-statement',
@@ -687,10 +721,10 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
       },
     ];
 
-    if (!practiceMode || keyIdeaVisible || solutionRevealed) {
+    if (showPreRevealHintBox) {
       list.push({
         id: 'wb-sec-idea',
-        label: showPracticeHintOnly ? 'Hint' : 'Core Idea',
+        label: 'Hint',
         kind: 'section',
       });
     }
@@ -700,16 +734,20 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
     }
 
     if (showSteps && visibleStepCount > 0) {
-      list.push({ id: 'wb-sec-steps', label: 'Steps', kind: 'section' });
-      for (let idx = 0; idx < visibleStepCount; idx++) {
-        const step = steps[idx];
-        if (!step) continue;
-        list.push({
-          id: `wb-sec-step-${idx}`,
-          label: step.label,
-          kind: 'step',
-          stepIndex: idx,
-        });
+      if (steps.length === 1) {
+        list.push({ id: 'wb-sec-steps', label: steps[0]?.label || 'Proof', kind: 'section' });
+      } else {
+        list.push({ id: 'wb-sec-steps', label: 'Steps', kind: 'section' });
+        for (let idx = 0; idx < visibleStepCount; idx++) {
+          const step = steps[idx];
+          if (!step) continue;
+          list.push({
+            id: `wb-sec-step-${idx}`,
+            label: step.label,
+            kind: 'step',
+            stepIndex: idx,
+          });
+        }
       }
     }
 
@@ -728,6 +766,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
     return list;
   }, [
+    hasInteractiveBridge,
     item.kind,
     item.toyExample,
     item.pitfall,
@@ -735,6 +774,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
     practiceMode,
     keyIdeaVisible,
     solutionRevealed,
+    showPreRevealHintBox,
     showPracticeHintOnly,
     showSteps,
     visibleStepCount,
@@ -813,7 +853,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
         ref={containerRef}
         id="algebraicWhiteboard"
         style={splitPaneStyle}
-        className={`algebraic-viewport ${splitMode ? 'split-pane' : ''} ${hasModeToggle ? 'has-mode-toggle' : ''} ${isMiddlePanning ? 'cursor-grabbing select-none' : ''}`}
+        className={`algebraic-viewport ${splitMode ? 'split-pane' : ''} ${hasModeToggle ? 'has-mode-toggle' : ''} ${hasInteractiveBridge ? 'has-interactive-bridge' : ''} ${isMiddlePanning ? 'cursor-grabbing select-none' : ''}`}
         aria-label={`${item.badge} Algebraic Proof Whiteboard`}
         onMouseDown={handleMiddleMouseDown}
         onAuxClick={(e) => {
@@ -1229,6 +1269,36 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
             </div>
           )}
 
+        {/* Interactive Bridge / Principle Board (replaces the standard prose wall) */}
+        {hasInteractiveBridge ? (
+          <div
+            ref={(el) => {
+              sectionRefs.current['wb-sec-flowchart'] = el;
+            }}
+            data-outline-section="wb-sec-flowchart"
+          >
+            {item.interactiveBridge === 'wop-principle-board' ? (
+              <WopPrincipleBoard />
+            ) : item.interactiveBridge === 'induction-principle-board' ? (
+              <InductionPrincipleBoard />
+            ) : item.interactiveBridge === 'infinite-descent-board' ? (
+              <InfiniteDescentBoard />
+            ) : item.interactiveBridge === 'division-algorithm-board' ? (
+              <DivisionAlgorithmBoard />
+            ) : item.interactiveBridge === 'euclid-division-algorithm-board' ? (
+              <EuclidDivisionAlgorithmBoard />
+            ) : item.interactiveBridge === 'concept-whiteboard' && conceptBoardSpec ? (
+              <ConceptWhiteboardBoard boardId={contentId} spec={conceptBoardSpec} />
+            ) : (
+              <InductionWopDescentFlowchart
+                activeStepIdx={activeStepIdx}
+                onSelectStep={onSelectStep}
+                onNavigateRef={onNavigateRef}
+              />
+            )}
+          </div>
+        ) : (
+          <>
         {/* Statement / Problem Box */}
         <div
           ref={(el) => {
@@ -1319,19 +1389,19 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           </div>
         )}
 
-        {/* Spoiler-Free Practice Hint OR Core Idea Callout */}
-        {(!practiceMode || keyIdeaVisible || solutionRevealed) && (
+        {/* Pre-Reveal Practice Mode Hint (never rendered in normal reading or post-reveal view) */}
+        {showPreRevealHintBox && (
           <div
             ref={(el) => {
               sectionRefs.current['wb-sec-idea'] = el;
             }}
             data-outline-section="wb-sec-idea"
-            data-testid={showPracticeHintOnly ? 'practice-hint-callout' : 'core-idea-callout'}
-            className="marker-wash-blue px-4 sm:px-5 py-4 space-y-3"
+            data-testid="practice-hint-callout"
+            className="marker-wash-blue px-4 sm:px-5 py-4 space-y-2.5"
           >
             <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--blue)]">
               <Lightbulb size={14} />
-              <span>{showPracticeHintOnly ? 'Hint' : 'Core Idea'}</span>
+              <span>Hint</span>
             </div>
             <StructuredMathText
               text={showPracticeHintOnly ? item.hint! : item.keyIdea}
@@ -1340,25 +1410,9 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
               tone="blue"
               parseOptions={CALLOUT_PARSE_OPTIONS}
             />
-            {showPracticeHintOnly && (
-              <p className="text-[12px] text-[var(--muted)] leading-snug pt-0.5 m-0">
-                Try working from this nudge first. Open Step 1 or Reveal All above when you are ready for the full strategy.
-              </p>
-            )}
-            {!showPracticeHintOnly && item.whyItWorks && (
-              <div className="pt-3 border-t border-[var(--blue)]/20 space-y-1">
-                <div className="text-[11.5px] font-bold uppercase tracking-wider text-[var(--blue)]">
-                  Why This Works
-                </div>
-                <StructuredMathText
-                  text={item.whyItWorks}
-                  className="text-[14.5px] sm:text-[15px] leading-[1.75] text-[var(--ink)]/92"
-                  variant="compact"
-                  tone="blue"
-                  parseOptions={CALLOUT_PARSE_OPTIONS}
-                />
-              </div>
-            )}
+            <p className="text-[12px] text-[var(--muted)] leading-snug pt-0.5 m-0">
+              Try working from this nudge first. Open Step 1 or Reveal All above when you are ready for the full proof.
+            </p>
           </div>
         )}
 
@@ -1456,6 +1510,8 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                 const isCompleted = idx < activeStepIdx;
                 const isSpotlight = Boolean(hoverTag && step.tag && hoverTag === step.tag);
                 const canHoverSync = Boolean(splitMode && onHoverTag && step.tag);
+                const showStepNumbers = steps.length > 1;
+                const showStepTimeline = !splitMode && showStepNumbers;
                 const hasUpperConnector = idx > 0;
                 const hasLowerConnector = idx < visibleStepCount - 1;
                 const badgeToneClass = isActive
@@ -1467,9 +1523,9 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                 return (
                   <div
                     key={`${step.label}-${idx}`}
-                    className={`relative pb-3.5 last:pb-0 ${splitMode ? '' : 'pl-0 sm:pl-9'}`}
+                    className={`relative pb-3.5 last:pb-0 ${showStepTimeline ? 'pl-0 sm:pl-9' : ''}`}
                   >
-                    {!splitMode && (
+                    {showStepTimeline && (
                       <>
                         {hasUpperConnector && (
                           <span
@@ -1517,13 +1573,15 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                     >
                       <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
                         <span className="text-[14.5px] sm:text-[15px] font-semibold tracking-[-0.01em] text-[var(--ink)] flex items-center gap-2 leading-snug">
-                          <span
-                            className={`${
-                              splitMode ? 'inline-flex' : 'inline-flex sm:hidden'
-                            } items-center justify-center w-6 h-6 rounded-full text-[11.5px] font-bold shrink-0 tabular-nums ${badgeToneClass}`}
-                          >
-                            {idx + 1}
-                          </span>
+                          {showStepNumbers && (
+                            <span
+                              className={`${
+                                splitMode ? 'inline-flex' : 'inline-flex sm:hidden'
+                              } items-center justify-center w-6 h-6 rounded-full text-[11.5px] font-bold shrink-0 tabular-nums ${badgeToneClass}`}
+                            >
+                              {idx + 1}
+                            </span>
+                          )}
                           <span>{step.label}</span>
                         </span>
                         {(isSpotlight || step.isKeyManipulation) && (
@@ -1550,12 +1608,55 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                         )}
                       </div>
 
-                      {step.math && step.math.length > 0 && (
-                        <div className="math-scroll-box my-3 px-3.5 sm:px-4 py-3 rounded-xl bg-[var(--bg)] border border-[var(--island-border)] space-y-2 overflow-x-auto">
-                          {step.math.map((latex, mIdx) => (
-                            <MathBlock key={mIdx} latex={latex} />
+                      {step.whyMove && (
+                        <div className="my-2.5 rounded-xl border border-[var(--blue)]/30 bg-[var(--blue-soft)]/25 px-3.5 py-2 flex items-start gap-2 text-[13.5px] sm:text-[14px] leading-[1.64] text-[var(--ink)]/92">
+                          <Compass size={14} className="text-[var(--blue)] shrink-0 mt-1" />
+                          <div>
+                            <span className="font-semibold text-[var(--blue)]">
+                              How to think of this move:{' '}
+                            </span>
+                            <MathText text={step.whyMove} />
+                          </div>
+                        </div>
+                      )}
+
+                      {step.lines && step.lines.length > 0 ? (
+                        <div className="my-3 rounded-xl border border-[var(--island-border)] bg-[var(--bg)] divide-y divide-[var(--island-border)]/70 overflow-hidden">
+                          {step.lines.map((line, lIdx) => (
+                            <div
+                              key={lIdx}
+                              className={`grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-2 lg:gap-4 items-center px-3.5 sm:px-4 py-2.5 ${
+                                line.highlight
+                                  ? 'bg-[var(--accent-soft)]/20 border-l-[3px] border-l-[var(--accent)]'
+                                  : ''
+                              }`}
+                            >
+                              <div className="math-scroll-box overflow-x-auto">
+                                <MathBlock latex={line.math} />
+                              </div>
+                              <div className="flex items-start gap-2 text-[13.5px] sm:text-[14px] leading-[1.6] text-[var(--ink)]/86 lg:border-l lg:border-[var(--island-border)]/70 lg:pl-3.5">
+                                <span
+                                  aria-hidden="true"
+                                  className="text-[var(--accent)] font-bold shrink-0"
+                                >
+                                  ←
+                                </span>
+                                <span>
+                                  <MathText text={line.reason} />
+                                </span>
+                              </div>
+                            </div>
                           ))}
                         </div>
+                      ) : (
+                        step.math &&
+                        step.math.length > 0 && (
+                          <div className="math-scroll-box my-3 px-3.5 sm:px-4 py-3 rounded-xl bg-[var(--bg)] border border-[var(--island-border)] space-y-2 overflow-x-auto">
+                            {step.math.map((latex, mIdx) => (
+                              <MathBlock key={mIdx} latex={latex} />
+                            ))}
+                          </div>
+                        )
                       )}
 
                       <StructuredMathText
@@ -1641,6 +1742,8 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
               parseOptions={CALLOUT_PARSE_OPTIONS}
             />
           </div>
+        )}
+          </>
         )}
 
         {/* Quick Check */}
@@ -1786,8 +1889,11 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           </div>
         )}
 
-        {/* Attempt & Confidence Check-in (strictly gated behind showTakeaway) */}
-        {showTakeaway && item.kind !== 'Ref' && (
+        {/* Attempt & Confidence Check-in (strictly gated behind showTakeaway; omitted on interactive concept bridges and reader-exercise pages outside Practice Mode) */}
+        {showTakeaway &&
+          item.kind !== 'Ref' &&
+          !hasInteractiveBridge &&
+          (practiceMode || !isReaderExerciseItem) && (
           <div
             id="attemptCheckinStrip"
             className="sketch-card px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
@@ -1947,7 +2053,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
       </div>
     </section>
 
-    {!splitMode && !notesOpen && outlineSections.length > 0 && (
+    {!splitMode && !notesOpen && !hasInteractiveBridge && outlineSections.length > 0 && (
       <OutlineRailSync
         containerRef={containerRef}
         sectionRefs={sectionRefs}

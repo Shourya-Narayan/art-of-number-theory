@@ -20,6 +20,18 @@ export const CH06_BRIDGES: ProofItemData[] = [
     steps: [
       {
         label: '1. Multiplicative vs. completely multiplicative',
+        whyMove: 'Separate coprime splitting ($\\gcd(m, n) = 1$) from unrestricted splitting right away so prime powers $p^k$ stay grouped together.',
+        lines: [
+          {
+            math: '\\gcd(m, n) = 1 \\implies f(mn) = f(m)f(n); \\qquad \\tau(2)\\tau(3) = 2 \\cdot 2 = 4 = \\tau(6)',
+            reason: 'Coprime factors split cleanly under any multiplicative function (including $\\tau, \\sigma, \\varphi,$ and $\\mu$).',
+          },
+          {
+            math: '\\gcd(2, 2) = 2 > 1 \\implies \\tau(2 \\cdot 2) = \\tau(4) = 3 \\neq 4 = \\tau(2)\\tau(2)',
+            reason: 'Non-coprime products do not split unless $f$ is completely multiplicative; keep each prime power $p^k$ intact.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\tau(2)\\tau(3) = 2 \\cdot 2 = 4 = \\tau(6), \\qquad \\tau(2)\\tau(2) = 4 \\neq 3 = \\tau(4)',
         ],
@@ -29,6 +41,22 @@ export const CH06_BRIDGES: ProofItemData[] = [
       },
       {
         label: '2. Prime-power values of τ, σ, φ, and μ',
+        whyMove: 'Evaluate each classical function on a single prime power $p^k$ first, then multiply across the canonical factorization $n = \\prod p_i^{e_i}$.',
+        lines: [
+          {
+            math: '\\tau(p^k) = k + 1, \\qquad \\sigma(p^k) = 1 + p + \\cdots + p^k = \\frac{p^{k+1} - 1}{p - 1}',
+            reason: 'A prime power $p^k$ has divisors $1, p, \\dots, p^k$, giving $k + 1$ divisors and a finite geometric sum.',
+          },
+          {
+            math: '\\varphi(p^k) = p^k - p^{k-1} \\; (k \\ge 1), \\qquad \\mu(p^k) = \\begin{cases} 1 & k = 0, \\\\ -1 & k = 1, \\\\ 0 & k \\ge 2 \\end{cases}',
+            reason: 'Removing multiples of $p$ yields $\\varphi(p^k)$, while $\\mu(p^k)$ drops to $0$ as soon as $k \\ge 2$.',
+          },
+          {
+            math: 'n = 360 = 2^3 \\cdot 3^2 \\cdot 5^1 \\implies \\tau(360) = 4 \\cdot 3 \\cdot 2 = 24, \\qquad \\varphi(360) = 4 \\cdot 6 \\cdot 4 = 96',
+            reason: 'Multiplying the prime-power factors avoids listing all $24$ divisors or checking all $360$ residues.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\tau(p^k) = k + 1, \\quad \\sigma(p^k) = \\frac{p^{k+1}-1}{p-1}, \\quad \\varphi(p^k) = \\begin{cases} 1 & k = 0, \\\\ p^k - p^{k-1} & k \\ge 1, \\end{cases} \\quad \\mu(p^k) = \\begin{cases} 1 & k=0, \\\\ -1 & k=1, \\\\ 0 & k \\ge 2 \\end{cases}',
         ],
@@ -39,6 +67,18 @@ export const CH06_BRIDGES: ProofItemData[] = [
       },
       {
         label: '3. Dirichlet convolution on a prime power',
+        whyMove: 'Restrict $(f * g)(n)$ to a single prime power $n = p^k$ so the divisor sum becomes a one-index sum over $0 \\le j \\le k$.',
+        lines: [
+          {
+            math: '(f * g)(n) = \\sum_{d \\mid n} f(d)\\, g\\!\\left(\\frac{n}{d}\\right) = \\sum_{ab = n} f(a)\\, g(b)',
+            reason: 'Dirichlet convolution pairs every divisor $d$ with its complementary divisor $n/d$.',
+          },
+          {
+            math: 'n = p^k \\implies D(p^k) = \\{1, p, p^2, \\dots, p^k\\} \\implies (f * g)(p^k) = \\sum_{j = 0}^k f(p^j)\\, g(p^{k - j})',
+            reason: 'On a single prime power, the convolution turns into a finite sum over exponent $j$ that often telescopes.',
+            highlight: true,
+          },
+        ],
         math: [
           '(f * g)(n) = \\sum_{d \\mid n} f(d)\\, g\\!\\left(\\frac{n}{d}\\right) \\implies (f * g)(p^k) = \\sum_{j=0}^k f(p^j)\\, g(p^{k-j})',
         ],
@@ -49,6 +89,18 @@ export const CH06_BRIDGES: ProofItemData[] = [
       },
       {
         label: '4. Two-step verification for multiplicative identities',
+        whyMove: 'Confirm multiplicativity on both sides first (including normalization at $n = 1$), and only then verify equality on $n = p^k$.',
+        lines: [
+          {
+            math: '\\text{Step A: } F, G \\text{ multiplicative } \\bigl(F(1) = G(1) = 1\\bigr) \\quad\\land\\quad \\text{Step B: } F(p^k) = G(p^k) \\; (\\forall\\, p,\\; k \\ge 1)',
+            reason: 'Because $n = \\prod p_i^{e_i}$ splits into pairwise coprime prime powers, Steps A and B force $F(n) = G(n)$ for all $n$.',
+            highlight: true,
+          },
+          {
+            math: 'r_2(1) = 4 \\neq 1 \\implies \\frac{r_2(n)}{4} = d_1(n) - d_3(n) \\text{ is multiplicative (not } r_2 \\text{ itself)}',
+            reason: 'Checking $n = 1$ prevents misapplying multiplicativity to unnormalized counts like $r_2(n)$.',
+          },
+        ],
         math: [
           '\\text{Step A: Confirm both LHS and RHS are multiplicative} \\quad\\longrightarrow\\quad \\text{Step B: Check } \\text{LHS}(p^k) = \\text{RHS}(p^k)',
         ],
@@ -88,6 +140,18 @@ export const CH06_BRIDGES: ProofItemData[] = [
     steps: [
       {
         label: '1. Reading μ(d) as Inclusion-Exclusion signs',
+        whyMove: 'Match each squarefree divisor $d \\mid n$ to the intersection of multiples of its prime factors so $\\mu(d) = (-1)^{\\omega(d)}$ supplies the exact alternating Inclusion-Exclusion sign.',
+        lines: [
+          {
+            math: '\\mu(1) = +1, \\quad \\mu(2) = \\mu(3) = \\mu(5) = -1, \\quad \\mu(6) = \\mu(10) = +1, \\quad \\mu(4) = \\mu(12) = 0',
+            reason: 'Single primes carry $-1$, products of two distinct primes carry $+1$, and any prime square yields $0$.',
+          },
+          {
+            math: '\\varphi(30) = 30 - \\frac{30}{2} - \\frac{30}{3} - \\frac{30}{5} + \\frac{30}{6} + \\frac{30}{10} + \\frac{30}{15} - \\frac{30}{30} = \\sum_{d \\mid 30} \\mu(d)\\,\\frac{30}{d} = 8',
+            reason: 'Inclusion-Exclusion over the prime divisors $2, 3, 5$ of $30$ matches the Möbius sum $\\sum_{d \\mid 30} \\mu(d)(30/d)$ term for term.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\mu(1) = +1, \\quad \\mu(2) = \\mu(3) = \\mu(5) = -1, \\quad \\mu(6) = \\mu(10) = +1, \\quad \\mu(4) = \\mu(12) = 0',
         ],
@@ -98,6 +162,18 @@ export const CH06_BRIDGES: ProofItemData[] = [
       },
       {
         label: '2. Why ∑ μ(d) vanishes for every n > 1',
+        whyMove: 'Drop all non-squarefree divisors (where $\\mu(d) = 0$) and group the surviving $2^k$ squarefree divisors by their number of prime factors $j$ so the Binomial Theorem collapses the sum.',
+        lines: [
+          {
+            math: 'n = p_1^{e_1} \\cdots p_k^{e_k} \\; (k \\ge 1) \\implies \\sum_{d \\mid n} \\mu(d) = \\sum_{d \\mid p_1 \\cdots p_k} \\mu(d)',
+            reason: 'Every divisor containing $p_i^2$ carries $\\mu(d) = 0$, leaving only subsets of the $k$ distinct prime factors.',
+          },
+          {
+            math: '\\sum_{d \\mid p_1 \\cdots p_k} \\mu(d) = \\sum_{j = 0}^k \\binom{k}{j} (-1)^j = (1 - 1)^k = 0 \\; (k \\ge 1), \\qquad \\sum_{d \\mid 1} \\mu(d) = 1',
+            reason: 'Choosing $j$ of the $k$ primes gives sign $(-1)^j$, summing to $(1 - 1)^k = 0$ for $n > 1$ while keeping $1$ at $n = 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           'n = p_1^{e_1} \\cdots p_k^{e_k} \\; (k \\ge 1) \\implies \\sum_{d \\mid n} \\mu(d) = \\sum_{j=0}^{k} \\binom{k}{j} (-1)^j = (1 - 1)^k = 0',
         ],
@@ -108,6 +184,18 @@ export const CH06_BRIDGES: ProofItemData[] = [
       },
       {
         label: '3. Detecting coprimality via ∑ μ(d)',
+        whyMove: 'Evaluate Step 2 at $m = \\gcd(a, b)$ so the nonlinear coprimality condition $\\gcd(a, b) = 1$ turns into a linear sum over common divisors $d$.',
+        lines: [
+          {
+            math: '\\mathbf{1}_{\\gcd(a, b) = 1} := \\begin{cases} 1 & \\gcd(a, b) = 1, \\\\ 0 & \\gcd(a, b) > 1 \\end{cases} = \\sum_{d \\mid \\gcd(a, b)} \\mu(d)',
+            reason: 'The Möbius divisor sum equals $1$ precisely when $\\gcd(a, b) = 1$ and $0$ whenever $\\gcd(a, b) > 1$.',
+          },
+          {
+            math: '\\sum_{d \\mid \\gcd(a, b)} \\mu(d) = \\sum_{\\substack{d \\mid a \\\\ d \\mid b}} \\mu(d)',
+            reason: 'Replacing $d \\mid \\gcd(a, b)$ with $d \\mid a$ and $d \\mid b$ removes the $\\gcd$ constraint and lets you swap summation order.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\mathbf{1}_{\\gcd(a, b) = 1} := \\begin{cases} 1 & \\text{if } \\gcd(a, b) = 1, \\\\ 0 & \\text{if } \\gcd(a, b) > 1 \\end{cases} = \\sum_{d \\mid \\gcd(a, b)} \\mu(d) = \\sum_{\\substack{d \\mid a \\\\ d \\mid b}} \\mu(d)',
         ],
@@ -117,6 +205,18 @@ export const CH06_BRIDGES: ProofItemData[] = [
       },
       {
         label: '4. Möbius inversion as inverting a divisor sum',
+        whyMove: 'Write $F(n) = \\sum_{d \\mid n} f(d)$ as the Dirichlet product $F = f * \\mathbf{1}$ so convolving both sides with $\\mu = \\mathbf{1}^{-1}$ isolates $f$ in one step.',
+        lines: [
+          {
+            math: 'F(n) = \\sum_{d \\mid n} f(d) \\; (\\forall\\, n) \\iff F = f * \\mathbf{1}',
+            reason: 'Summing $f$ across all positive divisors of $n$ is Dirichlet convolution with the constant function $\\mathbf{1}$.',
+          },
+          {
+            math: 'F * \\mu = (f * \\mathbf{1}) * \\mu = f * (\\mathbf{1} * \\mu) = f * \\varepsilon = f \\iff f(n) = \\sum_{d \\mid n} \\mu(d)\\, F\\!\\left(\\frac{n}{d}\\right)',
+            reason: 'Because $\\mathbf{1} * \\mu = \\varepsilon$, convolving $F$ with $\\mu$ cancels every proper-divisor contribution and recovers $f(n)$.',
+            highlight: true,
+          },
+        ],
         math: [
           'F(n) = \\sum_{d \\mid n} f(d) \\quad (\\forall n) \\iff f(n) = \\sum_{d \\mid n} \\mu(d)\\, F\\!\\left(\\frac{n}{d}\\right) \\quad (\\forall n)',
         ],

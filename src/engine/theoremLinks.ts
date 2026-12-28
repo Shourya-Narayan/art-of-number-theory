@@ -74,7 +74,8 @@ interface PhraseDef extends NamedTargetSpec {
 const NAMED_THEOREM_DEFS: PhraseDef[] = [
   // Ch. 1
   { phrases: ['Well-Ordering Principle'], chapter: 1, id: 'def-1.1' },
-  { phrases: ['Archimedean Property'], chapter: 1, id: 'thm-1.2' },
+  { phrases: ['Archimedean Property'], chapter: 1, id: 'thm-1.2a' },
+  { phrases: ['Method of Infinite Descent', 'Infinite Descent', 'Minimal Criminal'], chapter: 1, id: 'thm-1.2b' },
   { phrases: ['Division Algorithm'], chapter: 1, id: 'thm-1.3' },
   {
     phrases: ["Bezout's Identity", "Bezout's Theorem", "Bezout's Lemma"],

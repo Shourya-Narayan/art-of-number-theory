@@ -318,7 +318,7 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     quickCheck: {
       question: 'For a composite number $n$ that is not a prime power (such as $n = 12$ with $p = 3$, $3^2 = 9 < 12$), why does choosing $k = p^s$ guarantee $n \\nmid \\binom{n}{p^s}$?',
       options: [
-        'Because $n$ has strictly smaller $p$-adic valuation than $p^s$, or $v_p\\!\\binom{n}{p^s} = 0 < v_p(n)$ since base-$p$ addition of $p^s + (n - p^s) = n$ has zero carries',
+        'Because $v_p\\!\\binom{n}{p^s} = 0 < v_p(n)$: adding $p^s + (n - p^s) = n$ in base $p$ produces zero carries',
         'Because $\\binom{n}{p^s}$ is always odd',
         'Because $p^s$ divides $n$',
       ],
@@ -390,8 +390,8 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'Order Lock at x = 4 vs. Zsigmondy Prime 41 at x = 8',
       setup: 'Check the first two multiples of $4$ in $3^x - 1 = 2^y \\cdot 5^z$:',
       math: [
-        'x = 4:\\; 3^4 - 1 = 80 = 2^4 \\cdot 5^1 \\implies (x, y, z) = (4, 4, 1) \\;(\\text{valid!})',
-        'x = 8:\\; 3^8 - 1 = 6560 = 2^5 \\cdot 5 \\cdot \\mathbf{41} \\;(\\text{primitive prime } 41 \\notin \\{2, 5\\}!)',
+        'x = 4:\\; 3^4 - 1 = 80 = 2^4 \\cdot 5^1 \\implies (x, y, z) = (4, 4, 1) \\;(\\text{valid})',
+        'x = 8:\\; 3^8 - 1 = 6560 = 2^5 \\cdot 5 \\cdot \\mathbf{41} \\;(\\text{primitive prime } 41 \\notin \\{2, 5\\})',
       ],
       result: 'Once $x = 4m \\ge 8$, Zsigmondy guarantees a prime $q \\mid (3^x - 1)$ that divides neither $3^1 - 1 = 2$ nor $3^4 - 1 = 80$, ruling out $\\{2, 5\\}$ immediately.',
     },

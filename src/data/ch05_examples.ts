@@ -23,6 +23,19 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Factor 42 into pairwise coprime primes',
+        whyMove:
+          'Split the composite divisor $42$ into pairwise coprime primes $2 \\cdot 3 \\cdot 7$ so CRT converts one composite divisibility into three independent prime checks, each matching $(p - 1) \\mid (7 - 1)$.',
+        lines: [
+          {
+            math: '42 = 2 \\cdot 3 \\cdot 7, \\qquad \\gcd(2, 3) = \\gcd(2, 7) = \\gcd(3, 7) = 1',
+            reason: 'Factor $42$ into pairwise coprime prime moduli so CRT (Thm 4.7) applies cleanly.',
+          },
+          {
+            math: '42 \\mid (n^7 - n) \\iff 2 \\mid (n^7 - n),\\; 3 \\mid (n^7 - n),\\; \\text{and } 7 \\mid (n^7 - n)',
+            reason: 'Equivalently, we verify $n^7 \\equiv n$ modulo $2$, $3$, and $7$ independently.',
+            highlight: true,
+          },
+        ],
         math: ['42 = 2 \\cdot 3 \\cdot 7, \\qquad \\operatorname{lcm}(2, 3, 7) = 42'],
         note: 'By Theorem 4.7 (CRT), it suffices to show $n^7 \\equiv n$ modulo $7$, modulo $3$, and modulo $2$ independently.',
         tag: 'factor',
@@ -30,6 +43,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Check modulo 7 and modulo 3 using Fermat’s Little Theorem',
+        whyMove:
+          'Invoke the unconditional form $n^p \\equiv n \\pmod{p}$ rather than $n^{p-1} \\equiv 1 \\pmod{p}$ so we never split cases on $p \\mid n$, then iterate $n^3 \\equiv n \\pmod{3}$ twice to reduce $n^7$ down to $n$.',
+        lines: [
+          {
+            math: 'n^7 \\equiv n \\pmod{7}',
+            reason: 'Apply the unconditional form of Fermat’s Little Theorem (Thm 5.1(b)) directly at $p = 7$.',
+          },
+          {
+            math: 'n^3 \\equiv n \\pmod{3} \\implies n^7 = (n^3)^2 \\cdot n \\equiv n^2 \\cdot n = n^3 \\pmod{3}',
+            reason: 'Apply Thm 5.1(b) at $p = 3$ and replace each $n^3$ factor by $n$ modulo $3$.',
+          },
+          {
+            math: 'n^7 \\equiv n^3 \\equiv n \\pmod{3} \\implies 7 \\mid (n^7 - n) \\text{ and } 3 \\mid (n^7 - n)',
+            reason: 'One final reduction $n^3 \\equiv n \\pmod{3}$ settles both odd prime factors.',
+            highlight: true,
+          },
+        ],
         math: [
           'n^7 \\equiv n \\pmod{7}',
           'n^3 \\equiv n \\pmod{3} \\implies n^7 = (n^3)^2 \\cdot n \\equiv n^2 \\cdot n = n^3 \\equiv n \\pmod{3}',
@@ -44,6 +74,17 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Check modulo 2 and combine by CRT',
+        lines: [
+          {
+            math: 'n^2 \\equiv n \\pmod{2} \\implies n^7 \\equiv n \\pmod{2}',
+            reason: 'Raising $n$ to any positive power preserves parity (Thm 5.1(b) at $p = 2$).',
+          },
+          {
+            math: '2 \\mid (n^7 - n),\\; 3 \\mid (n^7 - n),\\; 7 \\mid (n^7 - n) \\implies 42 \\mid (n^7 - n)',
+            reason: 'Since $2, 3,$ and $7$ are pairwise coprime, CRT (Thm 4.7) merges all three divisibilities.',
+            highlight: true,
+          },
+        ],
         math: ['n^2 \\equiv n \\pmod{2} \\implies n^7 \\equiv n \\pmod{2} \\implies 42 \\mid (n^7 - n)'],
         note: '$n$ and $n^7$ have the same parity, so $2 \\mid (n^7 - n)$. Since $2, 3,$ and $7$ are pairwise coprime and each divides $n^7 - n$, their product $42$ divides $n^7 - n$.',
         tag: 'merge',
@@ -57,6 +98,19 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: "1. Factor n⁷ − n completely over ℤ",
+            whyMove:
+              "Factor $n^7 - n$ over $\\mathbb{Z}[n]$ so the three consecutive integers $(n - 1)n(n + 1)$ settle divisibility by $6$ algebraically, leaving only a degree-$4$ factor to test modulo $7$.",
+            lines: [
+              {
+                math: "n^7 - n = n(n^6 - 1) = n(n^3 - 1)(n^3 + 1)",
+                reason: "Pull out $n$ and split $n^6 - 1$ as a difference of squares."
+              },
+              {
+                math: "n^7 - n = n(n - 1)(n + 1)(n^2 + n + 1)(n^2 - n + 1)",
+                reason: "Factor $n^3 - 1$ and $n^3 + 1$ to expose the consecutive triple $(n - 1)n(n + 1)$.",
+                highlight: true
+              }
+            ],
             math: [
               "n^7 - n = n(n^6 - 1) = n(n - 1)(n + 1)(n^2 + n + 1)(n^2 - n + 1)"
             ],
@@ -72,6 +126,17 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             label: "2. Read off divisibility by 6 immediately",
+            lines: [
+              {
+                math: "2 \\mid (n - 1)n(n + 1) \\quad \\text{and} \\quad 3 \\mid (n - 1)n(n + 1)",
+                reason: "Among any three consecutive integers, at least one is even and one is divisible by $3$."
+              },
+              {
+                math: "6 = 3! \\mid (n - 1)n(n + 1) \\implies 6 \\mid (n^7 - n)",
+                reason: "Because $\\gcd(2, 3) = 1$, $6$ divides $(n - 1)n(n + 1)$ and therefore divides $n^7 - n$.",
+                highlight: true
+              }
+            ],
             math: [
               "6 = 3! \\mid (n - 1)n(n + 1) \\implies 6 \\mid (n^7 - n)"
             ],
@@ -87,6 +152,27 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             label: "3. Verify 7 | (n⁷ − n) via quadratic residues mod 7",
+            whyMove:
+              "Recombine the two quadratic factors into $n^4 + n^2 + 1$ so the mod-$7$ check depends only on $n^2 \\bmod 7$, collapsing the four remaining residue classes $\\pm 2, \\pm 3$ into just two squares $4$ and $2$.",
+            lines: [
+              {
+                math: "(n^2 + n + 1)(n^2 - n + 1) = (n^2 + 1)^2 - n^2 = n^4 + n^2 + 1",
+                reason: "Multiply the two quadratics to obtain a polynomial purely in $t = n^2$."
+              },
+              {
+                math: "n \\equiv 0, \\pm 1 \\pmod{7} \\implies 7 \\mid n(n - 1)(n + 1)",
+                reason: "The three classes $0, 1, -1 \\pmod{7}$ already make the linear triple vanish modulo $7$."
+              },
+              {
+                math: "n \\equiv \\pm 2 \\implies n^2 \\equiv 4 \\implies n^4 + n^2 + 1 \\equiv 16 + 4 + 1 = 21 \\equiv 0 \\pmod{7}",
+                reason: "Evaluating $t^2 + t + 1$ at $t = 4$ gives a multiple of $7$ for $n \\equiv \\pm 2 \\pmod{7}$."
+              },
+              {
+                math: "n \\equiv \\pm 3 \\implies n^2 \\equiv 2 \\implies n^4 + n^2 + 1 \\equiv 4 + 2 + 1 = 7 \\equiv 0 \\pmod{7} \\implies 42 \\mid (n^7 - n)",
+                reason: "At $t = 2$, $t^2 + t + 1 = 7 \\equiv 0 \\pmod{7}$; merging with $6 \\mid (n^7 - n)$ via $\\gcd(6, 7) = 1$ finishes the proof.",
+                highlight: true
+              }
+            ],
             math: [
               "(n^2 + n + 1)(n^2 - n + 1) = n^4 + n^2 + 1",
               "n \\equiv 0, \\pm 1 \\pmod{7} \\implies 7 \\mid n(n^2 - 1); \\qquad n \\equiv \\pm 2, \\pm 3 \\implies n^2 \\equiv 4, 2 \\implies n^4 + n^2 + 1 \\equiv 21, 7 \\equiv 0 \\pmod{7}"
@@ -134,6 +220,19 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Check coprimality and find a small period dividing φ(100)',
+        whyMove:
+          'Verify $\\gcd(7, 100) = 1$ so Euler’s Theorem applies, then test small divisors of $\\varphi(100) = 40$ first: spotting the much shorter period $7^4 \\equiv 1 \\pmod{100}$ shrinks the upper exponent modulus from $40$ to $4$.',
+        lines: [
+          {
+            math: '\\gcd(7, 100) = 1, \\qquad \\varphi(100) = \\varphi(4)\\varphi(25) = 2 \\cdot 20 = 40',
+            reason: 'Confirm coprimality with $100 = 2^2 \\cdot 5^2$ and compute $\\varphi(100)$ by Thm 5.8 so Thm 5.10 applies.',
+          },
+          {
+            math: '7^2 = 49, \\qquad 7^4 = 49^2 = 2401 = 24 \\cdot 100 + 1 \\equiv 1 \\pmod{100}',
+            reason: 'Squaring $7^2 = 49$ reveals the small period $4 \\mid 40$, cutting the exponent work tenfold.',
+            highlight: true,
+          },
+        ],
         math: ['\\gcd(7, 100) = 1, \\quad \\varphi(100) = \\varphi(4)\\varphi(25) = 40, \\qquad 7^2 = 49, \\quad 7^4 = 49^2 = 2401 \\equiv 1 \\pmod{100}'],
         note: 'Theorem 5.10 gives $7^{40} \\equiv 1 \\pmod{100}$, and checking small divisors of $40$ finds $7^4 = 2401 \\equiv 1 \\pmod{100}$. This reduces the whole problem to knowing the exponent $7^7$ modulo $4$.',
         isKeyManipulation: true,
@@ -145,6 +244,19 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Reduce the exponent 7⁷ modulo 4',
+        whyMove:
+          'Because $7^4 \\equiv 1 \\pmod{100}$, only the residue $7^7 \\bmod 4$ affects $7^{7^7} \\bmod 100$, and replacing $7$ by $-1 \\pmod{4}$ evaluates that residue in one mental step.',
+        lines: [
+          {
+            math: '7 \\equiv -1 \\pmod{4} \\implies 7^7 \\equiv (-1)^7 = -1 \\equiv 3 \\pmod{4}',
+            reason: 'Reduce the base $7$ modulo $4$ first so the odd seventh power flips $-1$ back to $-1 \\equiv 3$.',
+          },
+          {
+            math: '7^7 = 4k + 3 \\qquad (k \\in \\mathbb{Z}_{>0})',
+            reason: 'Write the congruence as an explicit integer decomposition for substituting into $7^{7^7}$.',
+            highlight: true,
+          },
+        ],
         math: ['7 \\equiv -1 \\pmod{4} \\implies 7^7 \\equiv (-1)^7 = -1 \\equiv 3 \\pmod{4}'],
         note: 'Because $7^4 \\equiv 1 \\pmod{100}$, the exponent $7^7$ only matters modulo $4$. Since $7 \\equiv -1 \\pmod{4}$, we get $7^7 \\equiv (-1)^7 \\equiv 3 \\pmod{4}$, so $7^7 = 4k + 3$ for some positive integer $k$.',
         tag: 'exp',
@@ -152,6 +264,17 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Evaluate modulo 100',
+        lines: [
+          {
+            math: '7^{7^7} = 7^{4k+3} = (7^4)^k \\cdot 7^3 \\equiv 1^k \\cdot 7^3 \\pmod{100}',
+            reason: 'Substitute $7^7 = 4k + 3$ and replace $7^4$ by $1 \\pmod{100}$ from Step 1.',
+          },
+          {
+            math: '7^3 = 343 \\equiv 43 \\pmod{100}',
+            reason: 'Compute $7^3 = 343$ and read off its last two digits: $43$.',
+            highlight: true,
+          },
+        ],
         math: ['7^{7^7} = (7^4)^k \\cdot 7^3 \\equiv 1^k \\cdot 343 \\equiv 43 \\pmod{100}'],
         note: 'Substituting $7^7 = 4k + 3$ gives $7^{7^7} = (7^4)^k \\cdot 7^3 \\equiv 7^3 = 343 \\equiv 43 \\pmod{100}$, so the last two digits of $7^{7^7}$ are $43$.',
         tag: 'lift',
@@ -187,6 +310,19 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Split (p − 1)! into odd and even factors',
+        whyMove:
+          'Start from $(p - 1)!$ and separate its odd and even factors: Wilson’s Theorem pins down the full product to $-1 \\pmod{p}$, and folding the even half onto the odd half will square the odd residues.',
+        lines: [
+          {
+            math: '\\{1, 2, \\dots, p - 1\\} = \\{1, 3, \\dots, p - 2\\} \\sqcup \\{2, 4, \\dots, p - 1\\}',
+            reason: 'Because $p$ is odd, the $p - 1$ nonzero residues partition into $(p - 1)/2$ odd and $(p - 1)/2$ even integers.',
+          },
+          {
+            math: '(p - 1)! = \\left(\\prod_{k=1}^{(p-1)/2} (2k - 1)\\right)\\left(\\prod_{k=1}^{(p-1)/2} (2k)\\right)',
+            reason: 'Group all odd factors into the first product and all even factors into the second.',
+            highlight: true,
+          },
+        ],
         math: ['(p - 1)! = \\prod_{k=1}^{(p-1)/2} (2k - 1) \\cdot \\prod_{k=1}^{(p-1)/2} (2k)'],
         note: 'Because $p$ is odd, $\\{1, 2, \\dots, p - 1\\}$ partitions into $(p - 1)/2$ odd integers and $(p - 1)/2$ even integers.',
         tag: 'split',
@@ -194,6 +330,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Rewrite each even factor as a negated odd factor',
+        whyMove:
+          'Reflect each even residue $2k$ to $-(p - 2k)$ modulo $p$: subtracting an even integer from the odd prime $p$ yields an odd integer, turning the even product into a signed second copy of the odd factors.',
+        lines: [
+          {
+            math: '2k \\equiv -(p - 2k) \\pmod{p} \\qquad \\left(1 \\le k \\le \\frac{p - 1}{2}\\right)',
+            reason: 'Reflect every even factor across $p$; since $p$ is odd, $p - 2k$ is odd.',
+          },
+          {
+            math: '\\prod_{k=1}^{(p-1)/2} (2k) \\equiv (-1)^{(p-1)/2}\\prod_{k=1}^{(p-1)/2} (p - 2k) = (-1)^{(p-1)/2}\\bigl(1 \\cdot 3 \\cdots (p - 2)\\bigr) \\pmod{p}',
+            reason: 'As $2k$ runs from $2$ to $p - 1$, $p - 2k$ runs over $p - 2, \\dots, 1$ and pulls out $(p - 1)/2$ minus signs.',
+          },
+          {
+            math: '(p - 1)! \\equiv (-1)^{(p-1)/2}\\bigl(1 \\cdot 3 \\cdot 5 \\cdots (p - 2)\\bigr)^2 \\pmod{p}',
+            reason: 'Multiply by the original odd product from Step 1 to form the square of the odd residues.',
+            highlight: true,
+          },
+        ],
         math: ['2k \\equiv -(p - 2k) \\pmod{p} \\implies (p - 1)! \\equiv (-1)^{(p-1)/2}\\bigl(1 \\cdot 3 \\cdot 5 \\cdots (p - 2)\\bigr)^2 \\pmod{p}'],
         note: 'As $2k$ runs over $2, 4, \\dots, p - 1$, the complement $p - 2k$ runs over the odd integers $p - 2, p - 4, \\dots, 1$ in reverse order, producing $(p - 1)/2$ factors of $-1$.',
         isKeyManipulation: true,
@@ -202,6 +355,21 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Apply Wilson’s Theorem and solve for the product of odd squares',
+        lines: [
+          {
+            math: '(p - 1)! \\equiv -1 \\pmod{p}',
+            reason: 'Apply Wilson’s Theorem (Thm 5.4) to the prime modulus $p$.',
+          },
+          {
+            math: '(-1)^{(p-1)/2}\\bigl(1^2 \\cdot 3^2 \\cdots (p - 2)^2\\bigr) \\equiv -1 \\pmod{p}',
+            reason: 'Equate the folded expression from Step 2 with $-1 \\pmod{p}$.',
+          },
+          {
+            math: '1^2 \\cdot 3^2 \\cdot 5^2 \\cdots (p - 2)^2 \\equiv (-1)\\cdot(-1)^{(p-1)/2} = (-1)^{(p+1)/2} \\pmod{p}',
+            reason: 'Multiply both sides by $(-1)^{(p-1)/2}$ (its own inverse) to isolate the odd-square product.',
+            highlight: true,
+          },
+        ],
         math: ['(p - 1)! \\equiv -1 \\pmod{p} \\implies 1^2 \\cdot 3^2 \\cdot 5^2 \\cdots (p - 2)^2 \\equiv (-1)\\cdot(-1)^{(p-1)/2} = (-1)^{(p+1)/2} \\pmod{p}'],
         note: 'By Theorem 5.4, $(p - 1)! \\equiv -1 \\pmod{p}$. Multiplying both sides of the congruence from Step 2 by $(-1)^{(p-1)/2}$ isolates the product of odd squares as $(-1)^{(p+1)/2} \\pmod{p}$.',
         tag: 'wilson',
@@ -215,6 +383,19 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: "1. Express the odd product using factorials of p − 1 and (p − 1)/2",
+            whyMove:
+              "Pull a factor of $2$ out of each of the $(p - 1)/2$ even factors in $(p - 1)!$ to express the even half via $((p - 1)/2)!$, connecting the problem directly to Theorem 5.5.",
+            lines: [
+              {
+                math: "2 \\cdot 4 \\cdot 6 \\cdots (p - 1) = 2^{(p-1)/2}\\left(1 \\cdot 2 \\cdots \\frac{p - 1}{2}\\right) = 2^{(p-1)/2}\\left(\\frac{p - 1}{2}\\right)!",
+                reason: "Factor one $2$ from each of the $(p - 1)/2$ even terms in $(p - 1)!$."
+              },
+              {
+                math: "(p - 1)! = \\bigl(1 \\cdot 3 \\cdots (p - 2)\\bigr) \\cdot 2^{(p-1)/2}\\left(\\frac{p - 1}{2}\\right)!",
+                reason: "Combine with the odd factors to link the odd product to $(p - 1)!$ and $((p - 1)/2)!$.",
+                highlight: true
+              }
+            ],
             math: [
               "(p - 1)! = \\bigl(1 \\cdot 3 \\cdots (p - 2)\\bigr) \\cdot 2^{(p-1)/2} \\left(\\frac{p - 1}{2}\\right)!"
             ],
@@ -230,6 +411,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             label: "2. Square both sides modulo p and apply Wilson + FLT",
+            whyMove:
+              "Square the factorial identity so the half-exponent $2^{(p-1)/2}$ becomes $2^{p-1} \\equiv 1 \\pmod{p}$ by Fermat’s Little Theorem, removing the power of $2$ while forming both target squares simultaneously.",
+            lines: [
+              {
+                math: "\\bigl((p - 1)!\\bigr)^2 = \\bigl(1^2 \\cdot 3^2 \\cdots (p - 2)^2\\bigr) \\cdot 2^{p-1} \\cdot \\left(\\left(\\frac{p - 1}{2}\\right)!\\right)^2",
+                reason: "Square every factor in Step 1 so the exponent $(p - 1)/2$ doubles to $p - 1$."
+              },
+              {
+                math: "\\bigl((p - 1)!\\bigr)^2 \\equiv (-1)^2 = 1 \\pmod{p}, \\qquad 2^{p-1} \\equiv 1 \\pmod{p}",
+                reason: "Apply Wilson’s Theorem (Thm 5.4) and Fermat’s Little Theorem (Thm 5.1(a), since $p$ is odd)."
+              },
+              {
+                math: "1 \\equiv \\bigl(1^2 \\cdot 3^2 \\cdots (p - 2)^2\\bigr) \\cdot \\left(\\left(\\frac{p - 1}{2}\\right)!\\right)^2 \\pmod{p}",
+                reason: "Substitute both unit congruences to pair the odd-square product with $((p - 1)/2)!^2$.",
+                highlight: true
+              }
+            ],
             math: [
               "1 \\equiv \\bigl((p - 1)!\\bigr)^2 = \\bigl(1^2 \\cdot 3^2 \\cdots (p - 2)^2\\bigr) \\cdot 2^{p-1} \\cdot \\left(\\left(\\frac{p - 1}{2}\\right)!\\right)^2 \\pmod{p}"
             ],
@@ -246,6 +444,17 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             label: "3. Substitute Theorem 5.5 to isolate the product of odd squares",
+            lines: [
+              {
+                math: "\\left(\\left(\\frac{p - 1}{2}\\right)!\\right)^2 \\equiv (-1)^{(p+1)/2} \\pmod{p}",
+                reason: "Recall the midpoint-folding congruence established in Theorem 5.5."
+              },
+              {
+                math: "1^2 \\cdot 3^2 \\cdots (p - 2)^2 \\equiv (-1)^{(p+1)/2} \\pmod{p}",
+                reason: "Multiply both sides by $(-1)^{(p+1)/2}$, which is its own inverse modulo $p$.",
+                highlight: true
+              }
+            ],
             math: [
               "\\left(\\left(\\frac{p - 1}{2}\\right)!\\right)^2 \\equiv (-1)^{(p+1)/2} \\pmod{p} \\implies 1^2 \\cdot 3^2 \\cdots (p - 2)^2 \\equiv (-1)^{(p+1)/2} \\pmod{p}"
             ],
@@ -290,6 +499,19 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Apply Euler’s Theorem modulo n and modulo m',
+        whyMove:
+          'Because $\\gcd(m, n) = 1$ and the exponents are $\\varphi(n)$ and $\\varphi(m)$, apply Euler’s Theorem in both directions first so each term is already evaluated modulo the opposite factor.',
+        lines: [
+          {
+            math: '\\gcd(m, n) = 1 \\implies m^{\\varphi(n)} \\equiv 1 \\pmod{n}',
+            reason: 'Apply Euler’s Theorem (Thm 5.10) with base $m$ and modulus $n$.',
+          },
+          {
+            math: '\\gcd(n, m) = 1 \\implies n^{\\varphi(m)} \\equiv 1 \\pmod{m}',
+            reason: 'Apply Thm 5.10 symmetrically with base $n$ and modulus $m$.',
+            highlight: true,
+          },
+        ],
         math: ['\\gcd(m, n) = 1 \\implies m^{\\varphi(n)} \\equiv 1 \\pmod{n} \\quad\\text{and}\\quad n^{\\varphi(m)} \\equiv 1 \\pmod{m}'],
         note: 'Because $m$ and $n$ are coprime, Theorem 5.10 applies symmetrically to both $m \\bmod n$ and $n \\bmod m$.',
         tag: 'euler',
@@ -300,6 +522,19 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Evaluate S modulo m and modulo n',
+        whyMove:
+          'Project $S = m^{\\varphi(n)} + n^{\\varphi(m)}$ onto each factor $m$ and $n$ separately: since every totient is at least $1$, one power is divisible by the modulus and drops out while the other equals $1$.',
+        lines: [
+          {
+            math: '\\varphi(n) \\ge 1 \\implies m \\mid m^{\\varphi(n)} \\implies S = m^{\\varphi(n)} + n^{\\varphi(m)} \\equiv 0 + 1 = 1 \\pmod{m}',
+            reason: 'Modulo $m$, the first term vanishes and the second equals $1$ by Step 1.',
+          },
+          {
+            math: '\\varphi(m) \\ge 1 \\implies n \\mid n^{\\varphi(m)} \\implies S = m^{\\varphi(n)} + n^{\\varphi(m)} \\equiv 1 + 0 = 1 \\pmod{n}',
+            reason: 'Modulo $n$, the second term vanishes and the first equals $1$ by Step 1.',
+            highlight: true,
+          },
+        ],
         math: [
           'S = m^{\\varphi(n)} + n^{\\varphi(m)} \\equiv 0 + 1 = 1 \\pmod{m} \\qquad (\\varphi(n) \\ge 1 \\implies m \\mid m^{\\varphi(n)})',
           'S = m^{\\varphi(n)} + n^{\\varphi(m)} \\equiv 1 + 0 = 1 \\pmod{n} \\qquad (\\varphi(m) \\ge 1 \\implies n \\mid n^{\\varphi(m)})',
@@ -311,6 +546,17 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Combine modulo mn using coprimality',
+        lines: [
+          {
+            math: 'm \\mid (S - 1) \\quad \\text{and} \\quad n \\mid (S - 1)',
+            reason: 'Rewrite both Step 2 congruences as divisibilities of $S - 1$.',
+          },
+          {
+            math: '\\gcd(m, n) = 1 \\implies mn \\mid (S - 1) \\implies m^{\\varphi(n)} + n^{\\varphi(m)} \\equiv 1 \\pmod{mn}',
+            reason: 'Merge the coprime divisors via Thm 1.8(c) (equivalently CRT, Thm 4.7).',
+            highlight: true,
+          },
+        ],
         math: ['m \\mid (S - 1),\\; n \\mid (S - 1),\\; \\gcd(m, n) = 1 \\implies mn \\mid (S - 1) \\implies m^{\\varphi(n)} + n^{\\varphi(m)} \\equiv 1 \\pmod{mn}'],
         note: 'Because $m$ and $n$ both divide $S - 1$ and $\\gcd(m, n) = 1$, Theorem 1.8(c) (equivalently CRT, Theorem 4.7) implies $mn \\mid (S - 1)$, yielding $m^{\\varphi(n)} + n^{\\varphi(m)} \\equiv 1 \\pmod{mn}$.',
         tag: 'merge',
@@ -343,6 +589,19 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Evaluate modulo 4',
+        whyMove:
+          'Because $\\gcd(6, 100) = 2 > 1$ blocks direct Euler reduction modulo $100$, split $100 = 4 \\cdot 25$ into coprime prime powers and settle the non-coprime factor $4$ first.',
+        lines: [
+          {
+            math: '100 = 4 \\cdot 25, \\qquad \\gcd(4, 25) = 1, \\qquad \\gcd(6, 100) = 2 > 1',
+            reason: 'Separate the $2$-part from the $5$-part so Euler’s Theorem applies cleanly to the coprime modulus $25$.',
+          },
+          {
+            math: '2 \\mid 6 \\text{ and } 2025 \\ge 2 \\implies 2^2 \\mid 6^{2025} \\implies 6^{2025} \\equiv 0 \\pmod{4}',
+            reason: 'Any power $6^k$ with $k \\ge 2$ carries at least $2^2 = 4$, fixing the mod-$4$ residue.',
+            highlight: true,
+          },
+        ],
         math: ['2025 \\ge 2 \\implies 4 \\mid 6^{2025} \\implies 6^{2025} \\equiv 0 \\pmod{4}'],
         note: 'Because $2 \\mid 6$, any power $6^k$ with $k \\ge 2$ is divisible by $2^2 = 4$, so $6^{2025} \\equiv 0 \\pmod{4}$.',
         tag: 'mod4',
@@ -350,6 +609,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Apply Euler’s Theorem modulo 25',
+        whyMove:
+          'Switch to the coprime modulus $25$: now $\\gcd(6, 25) = 1$ lets Euler’s Theorem cut $2025$ modulo $\\varphi(25) = 20$ down to $5$, which repeated squaring evaluates in two lines.',
+        lines: [
+          {
+            math: '\\gcd(6, 25) = 1, \\qquad \\varphi(25) = 25 - 5 = 20 \\implies 6^{20} \\equiv 1 \\pmod{25}',
+            reason: 'Compute $\\varphi(5^2) = 20$ via Lem 5.7 and apply Euler’s Theorem (Thm 5.10).',
+          },
+          {
+            math: '2025 = 101 \\cdot 20 + 5 \\implies 6^{2025} = (6^{20})^{101} \\cdot 6^5 \\equiv 6^5 \\pmod{25}',
+            reason: 'Drop $101$ full $20$-cycles modulo $25$ to leave $6^5$.',
+          },
+          {
+            math: '6^2 = 36 \\equiv 11, \\quad 6^4 \\equiv 121 \\equiv -4 \\implies 6^5 \\equiv (-4) \\cdot 6 = -24 \\equiv 1 \\pmod{25}',
+            reason: 'Square twice with signed residues to obtain $6^{2025} \\equiv 1 \\pmod{25}$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\gcd(6, 25) = 1,\\; \\varphi(25) = 20 \\implies 6^{2025} \\equiv 6^{2025 \\bmod 20} = 6^5 \\pmod{25}',
           '6^2 = 36 \\equiv 11,\\; 6^4 \\equiv 121 \\equiv -4 \\implies 6^5 \\equiv (-4) \\cdot 6 = -24 \\equiv 1 \\pmod{25}',
@@ -361,6 +637,17 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Recombine modulo 100 via CRT',
+        lines: [
+          {
+            math: 'x \\equiv 1 \\pmod{25} \\text{ and } 0 \\le x < 100 \\implies x \\in \\{1, 26, 51, 76\\}',
+            reason: 'List all four residues in $[0, 99]$ congruent to $1 \\pmod{25}$.',
+          },
+          {
+            math: 'x \\equiv 0 \\pmod{4} \\implies x = 76 \\implies 6^{2025} \\equiv 76 \\pmod{100}',
+            reason: 'Among the four candidates, only $76 = 4 \\cdot 19$ is divisible by $4$ (Thm 4.7), fixing the last two digits as $76$.',
+            highlight: true,
+          },
+        ],
         math: ['x \\equiv 0 \\pmod{4},\\; x \\equiv 1 \\pmod{25} \\implies x \\equiv 76 \\pmod{100}'],
         note: 'Among $1, 26, 51, 76 \\pmod{100}$, the unique multiple of $4$ is $76$. Thus the last two digits of $6^{2025}$ are $76$.',
         tag: 'crt',
@@ -374,6 +661,19 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Shift the exponent by +φ(100) = +40 via Lemma 5.15',
+            whyMove:
+              'Avoid splitting $100$ into $4 \\cdot 25$ by invoking Lemma 5.15 directly: keeping the $+\\varphi(100) = +40$ buffer stays strictly past the non-coprime preperiod modulo $100$.',
+            lines: [
+              {
+                math: '\\varphi(100) = 40, \\qquad 2025 \\ge 40, \\qquad 2025 = 50 \\cdot 40 + 25 \\equiv 25 \\pmod{40}',
+                reason: 'Check the threshold $k \\ge \\varphi(100)$ required by Lemma 5.15 and reduce $2025$ modulo $40$.',
+              },
+              {
+                math: '6^{2025} \\equiv 6^{40 + 25} = 6^{65} \\pmod{100}',
+                reason: 'Apply the shifted reduction $a^k \\equiv a^{\\varphi(n) + (k \\bmod \\varphi(n))} \\pmod{n}$ (Lem 5.15).',
+                highlight: true,
+              },
+            ],
             math: ['\\varphi(100) = 40,\\; 2025 \\ge 40,\\; 2025 \\equiv 25 \\pmod{40} \\implies 6^{2025} \\equiv 6^{40 + 25} = 6^{65} \\pmod{100}'],
             note: 'Lemma 5.15 gives $6^{2025} \\equiv 6^{65} \\pmod{100}$ directly without splitting into $4$ and $25$.',
             isKeyManipulation: true,
@@ -382,6 +682,17 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Simplify using 76² ≡ 76 (mod 100)',
+            lines: [
+              {
+                math: '6^5 = 7776 \\equiv 76 \\pmod{100}, \\qquad 76^2 = 5776 \\equiv 76 \\pmod{100}',
+                reason: 'Compute $6^5 \\bmod 100$ and verify that $76$ is idempotent modulo $100$.',
+              },
+              {
+                math: '6^{65} = (6^5)^{13} \\equiv 76^{13} \\equiv 76 \\pmod{100}',
+                reason: 'Repeatedly applying $76^2 \\equiv 76 \\pmod{100}$ collapses any positive power of $76$ to $76$.',
+                highlight: true,
+              },
+            ],
             math: ['6^5 = 7776 \\equiv 76 \\pmod{100}, \\quad 76^2 = 5776 \\equiv 76 \\pmod{100} \\implies 6^{65} = (6^5)^{13} \\equiv 76^{13} \\equiv 76 \\pmod{100}'],
             note: 'Because $4 \\mid 76$ and $76 \\equiv 1 \\pmod{25}$, $76$ is idempotent modulo $100$, so $76^{13} \\equiv 76 \\pmod{100}$.',
             tag: 'idemp',
@@ -419,6 +730,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): base-3 expansion shows a zero factor at the units digit',
+        whyMove:
+          'Convert $2026$ and $1013$ to base $3$ for Lucas’s Theorem (Thm 5.13): if any base-$3$ digit of $1013$ exceeds the matching digit of $2026$, a single zero factor settles the entire congruence.',
+        lines: [
+          {
+            math: '2026 = 2 \\cdot 729 + 2 \\cdot 243 + 1 \\cdot 81 + 1 = (2210001)_3, \\qquad 1013 = (1101112)_3',
+            reason: 'Expand both indices in base $3$ using Thm 3.1 (checking $2026 \\equiv 1$ and $1013 \\equiv 2 \\pmod{3}$).',
+          },
+          {
+            math: 'n_0 = 1 < 2 = m_0 \\implies \\binom{n_0}{m_0} = \\binom{1}{2} = 0',
+            reason: 'Compare the units digits in base $3$: since $m_0 > n_0$, the units factor vanishes.',
+          },
+          {
+            math: '\\binom{2026}{1013} \\equiv \\prod_{i=0}^{6} \\binom{n_i}{m_i} = 0 \\pmod{3}',
+            reason: 'By Lucas’s Theorem (Thm 5.13), one zero factor forces the whole product to be $0 \\pmod{3}$.',
+            highlight: true,
+          },
+        ],
         math: [
           '2026 = (2210001)_3, \\qquad 1013 = (1101112)_3',
           'm_0 = 2 > 1 = n_0 \\implies \\binom{1}{2} = 0 \\implies \\binom{2026}{1013} \\equiv 0 \\pmod{3}',
@@ -429,6 +757,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (b): base-7 digitwise product',
+        whyMove:
+          'Expand $1000$ and $400$ in base $7$ using $7^3 = 343$ and $7^2 = 49$: every digit of $400$ equals $1$, so Lucas’s Theorem reduces $\\binom{1000}{400} \\bmod 7$ to the product of the four digits of $1000$.',
+        lines: [
+          {
+            math: '1000 = 2 \\cdot 343 + 6 \\cdot 49 + 2 \\cdot 7 + 6 = (2626)_7, \\qquad 400 = 1 \\cdot 343 + 1 \\cdot 49 + 1 \\cdot 7 + 1 = (1111)_7',
+            reason: 'Write both $1000$ and $400$ in base $7$ (Thm 3.1).',
+          },
+          {
+            math: '\\binom{1000}{400} \\equiv \\binom{2}{1}\\binom{6}{1}\\binom{2}{1}\\binom{6}{1} = 2 \\cdot 6 \\cdot 2 \\cdot 6 \\pmod{7}',
+            reason: 'Apply Lucas’s Theorem (Thm 5.13) digit by digit modulo $7$.',
+          },
+          {
+            math: '2 \\cdot 6 \\cdot 2 \\cdot 6 = 144 = 20 \\cdot 7 + 4 \\equiv 4 \\pmod{7}',
+            reason: 'Reduce the product modulo $7$ (or note $6 \\equiv -1 \\pmod{7}$, giving $(-2)^2 = 4$).',
+            highlight: true,
+          },
+        ],
         math: [
           '1000 = 2\\cdot 343 + 6\\cdot 49 + 2\\cdot 7 + 6 = (2626)_7, \\qquad 400 = (1111)_7',
           '\\binom{1000}{400} \\equiv \\binom{2}{1}\\binom{6}{1}\\binom{2}{1}\\binom{6}{1} = 2 \\cdot 6 \\cdot 2 \\cdot 6 = 144 \\equiv 4 \\pmod{7}',
@@ -439,6 +784,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (c): characterizing rows of Pascal’s triangle with all odd entries',
+        whyMove:
+          'Test single-bit probes $k = 2^j \\le n$ in base $2$: by Lucas’s Theorem modulo $2$, a row has an even entry if and only if some $k \\le n$ puts a $1$-bit where $n$ has a $0$-bit, and $k = 2^j$ detects any $0$-bit of $n$.',
+        lines: [
+          {
+            math: '\\binom{n}{k} \\equiv \\prod_{i \\ge 0} \\binom{n_i}{k_i} \\pmod{2}, \\qquad \\binom{n_i}{k_i} = 0 \\iff (n_i, k_i) = (0, 1)',
+            reason: 'At $p = 2$, Thm 5.13 makes $\\binom{n}{k}$ even precisely when some binary position has $n_i = 0$ and $k_i = 1$.',
+          },
+          {
+            math: '\\exists\\, j \\text{ with } 2^j < n,\\; n_j = 0 \\implies \\binom{n}{2^j} \\equiv \\binom{0}{1} \\cdots = 0 \\pmod{2}',
+            reason: 'Probing with $k = 2^j \\le n$ forces an even entry whenever $n$ has any $0$-bit below its leading bit.',
+          },
+          {
+            math: '\\binom{n}{k} \\equiv 1 \\pmod{2} \\; (\\forall\\, 0 \\le k \\le n) \\iff n_i = 1 \\; (\\forall\\, i) \\iff n = 2^m - 1 \\quad (m \\ge 0)',
+            reason: 'Including $n = 0 = 2^0 - 1$, all-odd rows occur if and only if $n$ consists entirely of $1$-bits.',
+            highlight: true,
+          },
+        ],
         math: ['\\binom{n}{k} \\equiv 1 \\pmod{2} \\; (\\forall\\, 0 \\le k \\le n) \\iff n_i = 1 \\; (\\forall\\, i) \\iff n = 2^m - 1 \\; (m \\ge 0)'],
         note: 'If $n$ had any zero binary digit $n_j = 0$, choosing $k = 2^j \\le n$ forces $k_j = 1 > 0 = n_j$, making $\\binom{n}{2^j}$ even. Conversely, if all binary digits of $n$ are $1$ (or $n = 0$), every $k \\le n$ satisfies $k_i \\le 1 = n_i$, so every entry in row $n$ is odd.',
         isKeyManipulation: true,
@@ -476,6 +838,19 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Choose the smallest prime factor p of n',
+        whyMove:
+          'Pass to the smallest prime factor $p$ of $n$ rather than an arbitrary prime divisor: $p \\mid n$ pairs $2^n \\equiv 1 \\pmod{p}$ with Fermat’s $2^{p-1} \\equiv 1 \\pmod{p}$, while minimality of $p$ will force $\\gcd(n, p - 1) = 1$.',
+        lines: [
+          {
+            math: 'n \\mid (2^n - 1) \\implies n \\text{ is odd} \\implies p := \\min\\{q \\text{ prime} : q \\mid n\\} \\ge 3',
+            reason: 'Because $2^n - 1$ is odd for $n > 1$, every prime divisor of $n$ is odd, so its smallest prime divisor satisfies $p \\ge 3$.',
+          },
+          {
+            math: 'p \\mid n \\mid (2^n - 1) \\implies 2^n \\equiv 1 \\pmod{p}, \\qquad \\gcd(2, p) = 1 \\implies 2^{p-1} \\equiv 1 \\pmod{p}',
+            reason: 'Combine the divisibility hypothesis with Fermat’s Little Theorem (Thm 5.1(a)) modulo $p$.',
+            highlight: true,
+          },
+        ],
         math: ['n \\mid (2^n - 1) \\implies n \\text{ odd}, \\quad p = \\min\\{q \\text{ prime} : q \\mid n\\} \\ge 3 \\implies 2^n \\equiv 1 \\pmod{p}, \\quad 2^{p-1} \\equiv 1 \\pmod{p}'],
         note: 'Because $2^n - 1$ is odd, $n$ is odd and its smallest prime divisor satisfies $p \\ge 3$. Then $p \\mid n \\mid (2^n - 1)$ gives $2^n \\equiv 1 \\pmod{p}$, while Theorem 5.1(a) gives $2^{p-1} \\equiv 1 \\pmod{p}$.',
         tag: 'minp',
@@ -486,6 +861,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Combine exponents n and p − 1 via Bézout',
+        whyMove:
+          'Express $d = \\gcd(n, p - 1)$ as $nx - (p - 1)y$ with positive integers $x, y$: keeping both multipliers positive avoids negative exponents modulo $p$ and compresses both congruences into $2^d \\equiv 1 \\pmod{p}$.',
+        lines: [
+          {
+            math: 'd := \\gcd(n, p - 1) = nx - (p - 1)y \\qquad (x, y \\in \\mathbb{Z}_{>0})',
+            reason: 'Shift any Bézout pair (Thm 1.7) by $+t(p - 1)$ and $+tn$ for large $t$ so $x > 0$ and $y > 0$.',
+          },
+          {
+            math: '2^d \\cdot (2^{p-1})^y = 2^{d + (p - 1)y} = 2^{nx} = (2^n)^x',
+            reason: 'Rewrite $nx = d + (p - 1)y$ as an identity of positive powers of $2$.',
+          },
+          {
+            math: '2^d \\cdot 1^y \\equiv 1^x = 1 \\pmod{p} \\implies 2^d \\equiv 1 \\pmod{p}',
+            reason: 'Substitute $2^{p-1} \\equiv 1$ and $2^n \\equiv 1 \\pmod{p}$ to pull the exponent down to $d$.',
+            highlight: true,
+          },
+        ],
         math: [
           'd = \\gcd(n, p - 1) = nx - (p - 1)y \\quad (x, y \\in \\mathbb{Z}_{>0})',
           '2^d \\cdot (2^{p-1})^y = 2^{nx} = (2^n)^x \\equiv 1^x = 1 \\pmod{p} \\implies 2^d \\equiv 1 \\pmod{p}',
@@ -497,6 +889,17 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Minimality of p forces gcd(n, p − 1) = 1',
+        lines: [
+          {
+            math: 'q \\text{ prime},\\; q \\mid n \\implies q \\ge p > p - 1 \\implies q \\nmid (p - 1)',
+            reason: 'By minimality of $p$, no prime factor of $n$ can divide the smaller positive integer $p - 1$.',
+          },
+          {
+            math: 'd = \\gcd(n, p - 1) = 1 \\implies 2^1 \\equiv 1 \\pmod{p} \\implies p \\mid 1 \\quad (\\text{contradiction})',
+            reason: 'No prime divides $1$, so no integer $n > 1$ can divide $2^n - 1$.',
+            highlight: true,
+          },
+        ],
         math: ['q \\mid n \\implies q \\ge p > p - 1 \\implies q \\nmid (p - 1) \\implies d = 1 \\implies 2^1 \\equiv 1 \\pmod{p} \\; (\\text{contradiction})'],
         note: 'Every prime divisor $q$ of $n$ satisfies $q \\ge p > p - 1$, so $q \\nmid (p - 1)$. Hence $d = \\gcd(n, p - 1) = 1$, giving $2 \\equiv 1 \\pmod{p}$, which is impossible. Thus no $n > 1$ divides $2^n - 1$.',
         tag: 'contra',
@@ -510,6 +913,19 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: "1. Pin down d = ordₚ(2) dividing both n and p − 1",
+            whyMove:
+              "Introduce $d = \\operatorname{ord}_p(2)$, the smallest positive exponent with $2^d \\equiv 1 \\pmod{p}$: its divisibility property replaces the Bézout shift with two clean conditions $d \\mid n$ and $d \\mid (p - 1)$.",
+            lines: [
+              {
+                math: "p := \\min\\{q \\text{ prime} : q \\mid n\\} \\ge 3 \\implies 2^n \\equiv 1 \\pmod{p} \\text{ and } 2^{p-1} \\equiv 1 \\pmod{p}",
+                reason: "Because $2^n - 1$ is odd, $p$ is an odd prime dividing $n$, so Thm 5.1(a) gives $2^{p-1} \\equiv 1 \\pmod{p}$."
+              },
+              {
+                math: "d := \\operatorname{ord}_p(2) \\implies d \\mid n \\quad \\text{and} \\quad d \\mid (p - 1)",
+                reason: "The multiplicative order divides every exponent $k$ satisfying $2^k \\equiv 1 \\pmod{p}$.",
+                highlight: true
+              }
+            ],
             math: [
               "p \\mid (2^n - 1) \\text{ and } p \\mid (2^{p-1} - 1) \\implies d := \\operatorname{ord}_p(2) \\mid n \\text{ and } d \\mid (p - 1)"
             ],
@@ -525,6 +941,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             label: "2. Rule out any prime factor q of d via minimality of p",
+            whyMove:
+              "Suppose $d > 1$ and pick any prime divisor $q \\mid d$: chaining $q \\mid d \\mid n$ against $q \\mid d \\mid (p - 1)$ traps $q$ strictly below $p$, contradicting the minimality of $p$ and forcing $d = 1$.",
+            lines: [
+              {
+                math: "\\text{Suppose } d > 1 \\implies \\exists\\, \\text{prime } q \\mid d",
+                reason: "Every integer greater than $1$ admits at least one prime divisor."
+              },
+              {
+                math: "q \\mid d \\mid n \\implies q \\mid n, \\qquad q \\mid d \\mid (p - 1) \\implies q \\le p - 1 < p",
+                reason: "Chain both divisibilities to obtain a prime factor of $n$ strictly smaller than $p$."
+              },
+              {
+                math: "\\text{Contradicts } p = \\min\\{q \\text{ prime} : q \\mid n\\} \\implies d = 1",
+                reason: "Since no prime can divide $d$, the order must equal $1$.",
+                highlight: true
+              }
+            ],
             math: [
               "d > 1 \\implies \\exists\\, \\text{prime } q \\mid d \\implies q \\mid n \\text{ and } q \\le d \\le p - 1 < p \\quad (\\text{contradiction})"
             ],
@@ -541,6 +974,13 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             label: "3. Order d = 1 yields the impossibility p | (2 − 1)",
+            lines: [
+              {
+                math: "\\operatorname{ord}_p(2) = 1 \\implies 2^1 \\equiv 1 \\pmod{p} \\implies p \\mid (2 - 1) = 1 \\quad (\\text{impossible})",
+                reason: "No prime divides $1$, proving that no integer $n > 1$ divides $2^n - 1$.",
+                highlight: true
+              }
+            ],
             math: [
               "d = 1 \\implies 2^1 \\equiv 1 \\pmod{p} \\implies p \\mid 1 \\quad (\\text{impossible})"
             ],
@@ -584,6 +1024,19 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Find periods of 2 and 3 modulo 13',
+        whyMove:
+          'Verify coprimality with the prime $13$ so Fermat’s Little Theorem gives period $12$ for both bases, then inspect small powers of $3$ first to catch the much shorter cycle $3^3 \\equiv 1 \\pmod{13}$.',
+        lines: [
+          {
+            math: '13 \\text{ prime},\\; 13 \\nmid 2,\\; 13 \\nmid 3 \\implies 2^{12} \\equiv 1 \\pmod{13} \\text{ and } 3^{12} \\equiv 1 \\pmod{13}',
+            reason: 'Apply Fermat’s Little Theorem (Thm 5.1(a)) modulo $13$ to both bases.',
+          },
+          {
+            math: '3^3 = 27 = 2 \\cdot 13 + 1 \\equiv 1 \\pmod{13}',
+            reason: 'Spot a smaller divisor $3 \\mid 12$ that already brings $3^k$ back to $1 \\pmod{13}$.',
+            highlight: true,
+          },
+        ],
         math: ['2^{12} \\equiv 1 \\pmod{13}, \\qquad 3^{12} \\equiv 1 \\pmod{13}, \\qquad 3^3 = 27 = 2 \\cdot 13 + 1 \\equiv 1 \\pmod{13}'],
         note: 'Since $13$ is prime and coprime to both $2$ and $3$, Theorem 5.1(a) gives period $12$, while checking small powers gives the shorter cycle $3^3 \\equiv 1 \\pmod{13}$.',
         tag: 'periods',
@@ -594,6 +1047,19 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Reduce both powers by dividing 1000',
+        whyMove:
+          'Divide the exponent $1000$ by each base’s own period ($12$ for $2$, and $3$ for $3$): discarding complete $1$-cycles collapses $2^{1000}$ and $3^{1000}$ to tiny powers $2^4$ and $3^1$.',
+        lines: [
+          {
+            math: '1000 = 83 \\cdot 12 + 4 \\implies 2^{1000} = (2^{12})^{83} \\cdot 2^4 \\equiv 1^{83} \\cdot 16 \\equiv 3 \\pmod{13}',
+            reason: 'Divide $1000$ by $12$ and reduce $2^4 = 16 = 13 + 3$ modulo $13$.',
+          },
+          {
+            math: '1000 = 333 \\cdot 3 + 1 \\implies 3^{1000} = (3^3)^{333} \\cdot 3^1 \\equiv 1^{333} \\cdot 3 = 3 \\pmod{13}',
+            reason: 'Divide $1000$ by the shorter period $3$ to evaluate $3^{1000} \\bmod 13$ in one line.',
+            highlight: true,
+          },
+        ],
         math: [
           '1000 = 83 \\cdot 12 + 4 \\implies 2^{1000} = (2^{12})^{83} \\cdot 2^4 \\equiv 16 \\equiv 3 \\pmod{13}',
           '1000 = 333 \\cdot 3 + 1 \\implies 3^{1000} = (3^3)^{333} \\cdot 3^1 \\equiv 3 \\pmod{13}',
@@ -608,6 +1074,13 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Add the two residues modulo 13',
+        lines: [
+          {
+            math: '2^{1000} + 3^{1000} \\equiv 3 + 3 = 6 \\pmod{13}',
+            reason: 'Add the two reduced residues modulo $13$; since $0 \\le 6 < 13$, the remainder is $6$.',
+            highlight: true,
+          },
+        ],
         math: ['2^{1000} + 3^{1000} \\equiv 3 + 3 = 6 \\pmod{13}'],
         note: 'Since both $2^{1000}$ and $3^{1000}$ are congruent to $3 \\pmod{13}$, their sum is congruent to $3 + 3 = 6 \\pmod{13}$, so the remainder is $6$.',
         tag: 'sum',
@@ -641,6 +1114,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Factor out 15! using negative residues',
+        whyMove:
+          'Pull out the smallest factorial $15!$ first and swap $16, 17$ for negative residues $-3, -2 \\pmod{19}$: collapsing all three terms into one multiple of $15!$ avoids repeating Wilson back-steps.',
+        lines: [
+          {
+            math: '15! + 16! + 17! = 15!\\,(1 + 16 + 16 \\cdot 17)',
+            reason: 'Factor out $15!$ so only a single factorial needs to be computed modulo $19$.',
+          },
+          {
+            math: '16 \\equiv -3 \\pmod{19}, \\qquad 17 \\equiv -2 \\pmod{19}',
+            reason: 'Replace numbers just below $19$ by small negative residues to simplify the bracket.',
+          },
+          {
+            math: '15! + 16! + 17! \\equiv 15!\\,\\bigl(1 + (-3) + (-3)(-2)\\bigr) = 4 \\cdot 15! \\pmod{19}',
+            reason: 'Evaluate $1 - 3 + 6 = 4$ modulo $19$ to leave $4 \\cdot 15!$.',
+            highlight: true,
+          },
+        ],
         math: ['15! + 16! + 17! = 15!(1 + 16 + 16 \\cdot 17) \\equiv 15!\\bigl(1 - 3 + (-3)(-2)\\bigr) = 4 \\cdot 15! \\pmod{19}'],
         note: 'Replacing $16 \\equiv -3$ and $17 \\equiv -2 \\pmod{19}$ simplifies the bracket directly to $1 - 3 + 6 = 4$, leaving $4 \\cdot 15! \\pmod{19}$.',
         tag: 'factor',
@@ -648,6 +1138,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Step backward from 18! ≡ −1 (mod 19)',
+        whyMove:
+          'Multiply $15!$ up to $18!$ using the negative residues $(-3)(-2)(-1)$: Wilson’s Theorem anchors $18! \\equiv -1 \\pmod{19}$, turning $15! \\bmod 19$ into a one-step modular inverse.',
+        lines: [
+          {
+            math: '18! = 15! \\cdot 16 \\cdot 17 \\cdot 18 \\equiv 15! \\cdot (-3)(-2)(-1) = -6 \\cdot 15! \\pmod{19}',
+            reason: 'Complete $15!$ up to $18!$ and reduce $16, 17, 18$ to $-3, -2, -1 \\pmod{19}$.',
+          },
+          {
+            math: '18! \\equiv -1 \\pmod{19} \\implies -6 \\cdot 15! \\equiv -1 \\pmod{19} \\implies 6 \\cdot 15! \\equiv 1 \\pmod{19}',
+            reason: 'Invoke Wilson’s Theorem (Thm 5.4) at the prime $19$ and cancel the minus sign.',
+          },
+          {
+            math: '6 \\cdot (-3) = -18 \\equiv 1 \\pmod{19} \\implies 15! \\equiv -3 \\pmod{19}',
+            reason: 'Multiply both sides by $6^{-1} \\equiv -3 \\pmod{19}$ to isolate $15!$.',
+            highlight: true,
+          },
+        ],
         math: ['15! \\cdot (-3)(-2)(-1) \\equiv 18! \\equiv -1 \\pmod{19} \\implies -6 \\cdot 15! \\equiv -1 \\implies 6 \\cdot 15! \\equiv 1 \\pmod{19}'],
         note: 'Since $6 \\cdot (-3) = -18 \\equiv 1 \\pmod{19}$, multiplying both sides by $-3$ gives $15! \\equiv -3 \\pmod{19}$.',
         isKeyManipulation: true,
@@ -656,6 +1163,13 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Substitute and reduce modulo 19',
+        lines: [
+          {
+            math: '15! + 16! + 17! \\equiv 4 \\cdot (-3) = -12 \\equiv 7 \\pmod{19}',
+            reason: 'Substitute $15! \\equiv -3 \\pmod{19}$ into Step 1 and add $19$ to read off the remainder $7$.',
+            highlight: true,
+          },
+        ],
         math: ['15! + 16! + 17! \\equiv 4 \\cdot (-3) = -12 \\equiv 7 \\pmod{19}'],
         note: 'Multiplying the bracket value $4$ by $15! \\equiv -3 \\pmod{19}$ gives $-12$, and adding $19$ yields the remainder $7$.',
         tag: 'final',
@@ -687,6 +1201,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. List candidate odd primes and bound their exponents',
+        whyMove:
+          'Use the prime-power product formula for $\\varphi(n)$ to filter candidate odd primes first: every odd prime $p \\mid n$ forces $(p - 1) \\mid 12$, and $p^2 \\mid n$ forces $p \\mid 12$, cutting an infinite search down to four odd primes.',
+        lines: [
+          {
+            math: 'n = 2^a \\prod p_i^{e_i} \\implies \\varphi(n) = \\varphi(2^a) \\prod p_i^{e_i - 1}(p_i - 1) = 12',
+            reason: 'Factor $\\varphi(n)$ via multiplicativity (Thm 5.8) and the prime-power formula (Lem 5.7).',
+          },
+          {
+            math: '(p_i - 1) \\mid 12 \\implies p_i - 1 \\in \\{2, 4, 6, 12\\} \\implies p_i \\in \\{3, 5, 7, 13\\}',
+            reason: 'Keep even divisors $d \\mid 12$ for which $d + 1$ is an odd prime ($1 + 1 = 2$ is even, $3 + 1 = 4$ is composite).',
+          },
+          {
+            math: 'p_i^2 \\mid n \\implies p_i \\mid 12 \\implies p_i = 3, \\qquad \\varphi(3^3) = 18 > 12 \\implies e_3 \\le 2',
+            reason: 'Among odd primes only $3$ divides $12$, and $\\varphi(27) = 18 > 12$ caps its exponent at $2$.',
+            highlight: true,
+          },
+        ],
         math: ['(p_i - 1) \\mid 12 \\implies p_i - 1 \\in \\{2, 4, 6, 12\\} \\implies p_i \\in \\{3, 5, 7, 13\\}'],
         note: 'Write $n = 2^a \\prod p_i^{e_i}$. If $p_i^2 \\mid n$, then $p_i \\mid \\varphi(n) = 12$, so among odd primes only $p_i = 3$ can have exponent $\\ge 2$, and at most $e_i = 2$ since $\\varphi(27) = 18 > 12$.',
         isKeyManipulation: true,
@@ -695,6 +1226,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Branch by largest odd prime: 13, 7, and 5',
+        whyMove:
+          'Branch downward from the largest odd prime dividing $n$: dividing out $\\varphi(p) = p - 1$ reduces each branch to a tiny target totient, and parity of $\\varphi(m)$ prunes odd targets above $1$ right away.',
+        lines: [
+          {
+            math: '13 \\mid n: \\quad \\varphi(n/13) = \\frac{12}{12} = 1 \\implies \\frac{n}{13} \\in \\{1, 2\\} \\implies n \\in \\{13, 26\\}',
+            reason: 'Since $e_{13} = 1$, $\\gcd(13, n/13) = 1$; the only solutions to $\\varphi(m) = 1$ are $m = 1, 2$.',
+          },
+          {
+            math: '7 \\mid n\\; (13 \\nmid n): \\quad \\varphi(n/7) = \\frac{12}{6} = 2 \\implies \\frac{n}{7} \\in \\{3, 4, 6\\} \\implies n \\in \\{21, 28, 42\\}',
+            reason: 'Since $e_7 = 1$, solve $\\varphi(m) = 2$ to get $m \\in \\{3, 4, 6\\}$, all coprime to $7$.',
+          },
+          {
+            math: '5 \\mid n\\; (7, 13 \\nmid n): \\quad \\varphi(n/5) = \\frac{12}{4} = 3 \\quad (\\text{no solution})',
+            reason: 'Because $\\varphi(m)$ is even for every $m \\ge 3$, $\\varphi(m) = 3$ is impossible, eliminating $5 \\mid n$.',
+            highlight: true,
+          },
+        ],
         math: [
           '13 \\mid n: \\quad \\varphi(n/13) = 1 \\implies n/13 \\in \\{1, 2\\} \\implies n \\in \\{13, 26\\}',
           '7 \\mid n\\; (13 \\nmid n): \\quad \\varphi(n/7) = 2 \\implies n/7 \\in \\{3, 4, 6\\} \\implies n \\in \\{21, 28, 42\\}',
@@ -709,6 +1257,21 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Check {2, 3}-smooth integers and collect all 6 solutions',
+        lines: [
+          {
+            math: 'n = 2^a \\cdot 3^b \\; (b \\in \\{0, 1, 2\\}): \\quad b \\le 1 \\implies \\varphi(2^a) \\in \\{6, 12\\} \\quad (\\text{impossible})',
+            reason: 'Since $\\varphi(2^a)$ is $1$ or $2^{a-1}$, it cannot equal $6$ or $12$, ruling out $b = 0$ and $b = 1$.',
+          },
+          {
+            math: 'b = 2: \\quad \\varphi(9) = 6 \\implies \\varphi(2^a) = 2 \\implies a = 2 \\implies n = 2^2 \\cdot 3^2 = 36',
+            reason: 'With $9 \\mid n$, $\\varphi(2^a) = 2$ forces $a = 2$, contributing the sole prime-power-square solution $36$.',
+          },
+          {
+            math: 'n \\in \\{13,\\; 21,\\; 26,\\; 28,\\; 36,\\; 42\\}',
+            reason: 'Collect all $6$ solutions across the disjoint branches ($2 + 3 + 0 + 1 = 6$).',
+            highlight: true,
+          },
+        ],
         math: [
           '9 \\mid n \\implies \\varphi(9) = 6 \\implies \\varphi(2^a) = 2 \\implies a = 2 \\implies n = 36',
           'n \\in \\{13,\\; 21,\\; 26,\\; 28,\\; 36,\\; 42\\}',
@@ -746,6 +1309,19 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Evaluate modulo 2 via binary digits',
+        whyMove:
+          'Split modulo $10$ into the primes $2$ and $5$ because Lucas’s Theorem applies only modulo primes, and check $p = 2$ first since comparing the units bits alone decides parity at a glance.',
+        lines: [
+          {
+            math: '2024 = (11111101000)_2, \\qquad 1387 = (10101101011)_2',
+            reason: 'Convert both indices to binary (in particular $2024$ is even so $n_0 = 0$, while $1387$ is odd so $m_0 = 1$).',
+          },
+          {
+            math: 'n_0 = 0 < 1 = m_0 \\implies \\binom{n_0}{m_0} = \\binom{0}{1} = 0 \\implies \\binom{2024}{1387} \\equiv 0 \\pmod{2}',
+            reason: 'By Lucas’s Theorem (Thm 5.13) at $p = 2$, the units-bit mismatch forces divisibility by $2$.',
+            highlight: true,
+          },
+        ],
         math: [
           '2024 = (11111101000)_2, \\qquad 1387 = (10101101011)_2',
           'n_0 = 0 < 1 = m_0 \\implies \\binom{0}{1} = 0 \\implies \\binom{2024}{1387} \\equiv 0 \\pmod{2}',
@@ -756,6 +1332,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Evaluate modulo 5 via base-5 digits',
+        whyMove:
+          'Expand $2024$ and $1387$ in base $5$ using $5^4 = 625, 5^3 = 125,$ and $5^2 = 25$: aligning their five base-$5$ digits turns $\\binom{2024}{1387} \\bmod 5$ into a product of five small binomials.',
+        lines: [
+          {
+            math: '2024 = 3 \\cdot 625 + 1 \\cdot 125 + 0 \\cdot 25 + 4 \\cdot 5 + 4 = (31044)_5',
+            reason: 'Convert $2024$ to base $5$ via repeated division (Thm 3.1).',
+          },
+          {
+            math: '1387 = 2 \\cdot 625 + 1 \\cdot 125 + 0 \\cdot 25 + 2 \\cdot 5 + 2 = (21022)_5',
+            reason: 'Convert $1387$ to base $5$ and align digits by place value.',
+          },
+          {
+            math: '\\binom{2024}{1387} \\equiv \\binom{3}{2}\\binom{1}{1}\\binom{0}{0}\\binom{4}{2}\\binom{4}{2} = 3 \\cdot 1 \\cdot 1 \\cdot 6 \\cdot 6 = 108 \\equiv 3 \\pmod{5}',
+            reason: 'Apply Lucas’s Theorem (Thm 5.13) digit by digit modulo $5$ and reduce $108 \\equiv 3 \\pmod{5}$.',
+            highlight: true,
+          },
+        ],
         math: [
           '2024 = (31044)_5, \\qquad 1387 = (21022)_5',
           '\\binom{2024}{1387} \\equiv \\binom{3}{2}\\binom{1}{1}\\binom{0}{0}\\binom{4}{2}\\binom{4}{2} = 3 \\cdot 1 \\cdot 1 \\cdot 6 \\cdot 6 = 108 \\equiv 3 \\pmod{5}',
@@ -767,6 +1360,13 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Recombine modulo 10 via CRT',
+        lines: [
+          {
+            math: 'x \\equiv 0 \\pmod{2} \\quad \\text{and} \\quad x \\equiv 3 \\pmod{5} \\implies x \\equiv 8 \\pmod{10}',
+            reason: 'Between $3$ and $8$ (the two mod-$10$ residues congruent to $3 \\pmod{5}$), only $8$ is even (Thm 4.7), so the units digit is $8$.',
+            highlight: true,
+          },
+        ],
         math: ['x \\equiv 0 \\pmod{2},\\; x \\equiv 3 \\pmod{5} \\implies x \\equiv 8 \\pmod{10}'],
         note: 'The unique even residue modulo $10$ congruent to $3 \\pmod{5}$ is $8$, so the units digit is $8$.',
         tag: 'crt10',
@@ -801,6 +1401,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Verify Korselt’s Criterion on 561, 1729, and 2821',
+        whyMove:
+          'Apply Korselt’s Criterion (Thm 5.3) instead of testing every coprime base $a$: checking square-freeness and $(p_i - 1) \\mid (n - 1)$ at each prime factor certifies all three Carmichael numbers in three divisions each.',
+        lines: [
+          {
+            math: '561 = 3 \\cdot 11 \\cdot 17: \\quad 561 - 1 = 560 = 2 \\cdot 280 = 10 \\cdot 56 = 16 \\cdot 35',
+            reason: 'Square-free product of three distinct primes with $2, 10, 16 \\mid 560$.',
+          },
+          {
+            math: '1729 = 7 \\cdot 13 \\cdot 19: \\quad 1729 - 1 = 1728 = 6 \\cdot 288 = 12 \\cdot 144 = 18 \\cdot 96',
+            reason: 'Square-free product of three distinct primes with $6, 12, 18 \\mid 1728$.',
+          },
+          {
+            math: '2821 = 7 \\cdot 13 \\cdot 31: \\quad 2821 - 1 = 2820 = 6 \\cdot 470 = 12 \\cdot 235 = 30 \\cdot 94',
+            reason: 'Square-free product of three distinct primes with $6, 12, 30 \\mid 2820$; by Thm 5.3 all three are Carmichael.',
+            highlight: true,
+          },
+        ],
         math: [
           '561 - 1 = 560 = 2 \\cdot 280 = 10 \\cdot 56 = 16 \\cdot 35',
           '1729 - 1 = 1728 = 6 \\cdot 288 = 12 \\cdot 144 = 18 \\cdot 96',
@@ -812,6 +1429,23 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Apply Korselt’s condition to n = 3p',
+        whyMove:
+          'Rewrite $3p - 1$ as $3(p - 1) + 2$ to isolate the multiple of $p - 1$: this collapses Korselt’s divisibility condition $(p - 1) \\mid (3p - 1)$ into $(p - 1) \\mid 2$, leaving only two primes to test.',
+        lines: [
+          {
+            math: 'n = 3p \\text{ Carmichael} \\implies (p - 1) \\mid (3p - 1)',
+            reason: 'Apply Korselt’s divisibility condition (Thm 5.3) at the prime factor $p$.',
+          },
+          {
+            math: '3p - 1 = 3(p - 1) + 2 \\implies (p - 1) \\mid 2',
+            reason: 'Subtract the multiple $3(p - 1)$ from $3p - 1$ to expose the constant remainder $2$.',
+          },
+          {
+            math: 'p - 1 \\in \\{1, 2\\} \\implies p \\in \\{2, 3\\}',
+            reason: 'The positive divisors of $2$ are $1$ and $2$, narrowing all candidates to $p = 2$ or $p = 3$.',
+            highlight: true,
+          },
+        ],
         math: ['(p - 1) \\mid (3p - 1) = 3(p - 1) + 2 \\implies (p - 1) \\mid 2 \\implies p - 1 \\in \\{1, 2\\}'],
         note: 'By Theorem 5.3, any Carmichael number $n = 3p$ must satisfy $(p - 1) \\mid (3p - 1)$, which reduces to $(p - 1) \\mid 2$ and restricts $p$ to $\\{2, 3\\}$.',
         isKeyManipulation: true,
@@ -820,6 +1454,17 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Rule out p = 2 and p = 3',
+        lines: [
+          {
+            math: 'p = 2 \\implies 3p = 6: \\quad (3 - 1) = 2 \\nmid (6 - 1) = 5 \\quad (\\text{fails Korselt})',
+            reason: 'For $n = 6$, the prime factor $3$ fails $(3 - 1) \\mid (n - 1)$ (equivalently $5^5 \\equiv 5 \\not\\equiv 1 \\pmod{6}$).',
+          },
+          {
+            math: 'p = 3 \\implies 3p = 9 = 3^2 \\quad (\\text{not square-free, and } 2^8 \\equiv 4 \\not\\equiv 1 \\pmod{9})',
+            reason: 'Square-freeness in Thm 5.3 fails at $n = 9$, ruling out every integer of the form $3p$.',
+            highlight: true,
+          },
+        ],
         math: ['p = 3 \\implies 3p = 9 \\text{ (not square-free: } 3^2 \\mid 9,\\text{ and } 2^8 \\equiv 4 \\not\\equiv 1 \\pmod{9}\\text{)}; \\qquad p = 2 \\implies 3p = 6 \\text{ (even, } 2 \\nmid 5\\text{)}'],
         note: 'Neither $6$ nor $9$ is a Carmichael number, so no integer of the form $3p$ is Carmichael (consistent with the fact that every Carmichael number has at least three distinct prime factors).',
         tag: 'elim',

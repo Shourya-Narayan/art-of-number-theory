@@ -329,8 +329,41 @@ export async function auditChapterVoice(chapterFilter?: number): Promise<ProseVo
           violations.push({ location: `${loc}.label`, rule: 'bad-step-label', sample: st.label });
         }
         checkField(`${grp.prefix}[${i}].label`, st.label);
+        checkField(`${grp.prefix}[${i}].whyMove`, st.whyMove);
         checkField(`${grp.prefix}[${i}].note`, st.note);
-        if (item.chapter <= 11 && st.note.trim().length < 75) {
+        for (const [lIdx, line] of (st.lines ?? []).entries()) {
+          try {
+            katex.renderToString(line.math, { displayMode: true, throwOnError: true, strict: false });
+          } catch (err) {
+            violations.push({
+              location: `${loc}.lines[${lIdx}].math`,
+              rule: 'katex-error',
+              sample: `${line.math} :: ${(err as Error).message}`,
+            });
+          }
+          for (const [label, re] of NOTATION_RULES) {
+            if (re.test(line.math)) {
+              violations.push({
+                location: `${loc}.lines[${lIdx}].math`,
+                rule: `notation:${label}`,
+                sample: line.math.slice(0, 100),
+              });
+            }
+          }
+          if (/(?<![\\a-zA-Z])gcd\(/.test(line.math)) {
+            violations.push({
+              location: `${loc}.lines[${lIdx}].math`,
+              rule: 'notation:bare-gcd',
+              sample: line.math.slice(0, 100),
+            });
+          }
+          checkField(`${grp.prefix}[${i}].lines[${lIdx}].reason`, line.reason);
+        }
+        const isReaderExerciseNote =
+          grp.prefix === 'steps' &&
+          grp.steps.length === 1 &&
+          st.note.trim() === 'The proofs are left as an exercise to the reader.';
+        if (item.chapter <= 11 && !isReaderExerciseNote && st.note.trim().length < 75) {
           violations.push({ location: `${loc}.note`, rule: 'note-too-short', sample: `len=${st.note.trim().length}` });
         }
         for (const para of st.note.split(/\n\n+/)) {

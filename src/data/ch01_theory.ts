@@ -1,7 +1,7 @@
 import type { ProofItemData } from './types';
 
 /**
- * Chapter 1: Section 1.1–1.5: Definitions, Theorems & Lemmas (19 verified items from ch01.pdf)
+ * Chapter 1: Section 1.1-1.5: Definitions, Theorems & Lemmas (21 verified items from ch01.pdf)
  */
 export const CH01_THEORY_ITEMS: ProofItemData[] = [
   {
@@ -12,6 +12,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'wop-principle-board',
     source: 'Burton §1.1',
     priority: 'essential',
     page: 8,
@@ -58,50 +59,49 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     id: 'thm-1.2',
     chapter: 1,
     badge: 'Thm 1.2',
-    title: 'Archimedean Property and Finite Induction',
+    title: 'Principle of Finite Induction (Weak & Strong)',
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'induction-principle-board',
     source: 'Burton §1.1',
     priority: 'both',
     page: 8,
     statement:
-      '(a) Archimedean Property: For any $a, b \\in \\mathbb{Z}_{>0}$, there exists $n \\in \\mathbb{Z}_{>0}$ with $na \\ge b$. (b) First Principle of Finite Induction: If $S \\subseteq \\mathbb{Z}_{\\ge n_0}$ satisfies $n_0 \\in S$ and $(k \\in S \\Rightarrow k+1 \\in S)$, then $S = \\mathbb{Z}_{\\ge n_0}$. (c) Strong Induction: If $S \\subseteq \\mathbb{Z}_{\\ge n_0}$ satisfies $n_0 \\in S$ and $(\\{n_0,\\dots,k\\} \\subseteq S \\Rightarrow k+1 \\in S)$, then $S = \\mathbb{Z}_{\\ge n_0}$.',
+      '(a) First Principle of Finite Induction (Weak Induction): If $S \\subseteq \\mathbb{Z}_{\\ge n_0}$ satisfies $n_0 \\in S$ and $(k \\in S \\Rightarrow k + 1 \\in S)$, then $S = \\mathbb{Z}_{\\ge n_0}$.\n(b) Second Principle of Finite Induction (Strong Induction): If $S \\subseteq \\mathbb{Z}_{\\ge n_0}$ satisfies $n_0 \\in S$ and $(\\{n_0, \\dots, k\\} \\subseteq S \\Rightarrow k + 1 \\in S)$, then $S = \\mathbb{Z}_{\\ge n_0}$.',
     keyIdea:
       'Translate the set of counterexamples into $\\mathbb{Z}_{\\ge 0}$ and take its least element $m$ via Well-Ordering; the inductive hypothesis then applies to smaller integers and forces a contradiction.',
     steps: [
       {
-        label: '1. Archimedean property via Well-Ordering',
-        math: [
-          '\\text{Suppose } na < b\\;(\\forall n \\ge 1).\\quad S = \\{b - na : n \\in \\mathbb{Z}_{>0}\\} \\subseteq \\mathbb{Z}_{>0}',
-          'm = b - n_0 a = \\min S \\implies b - (n_0 + 1)a = m - a < m,\\; m - a \\in S\\;\\text{ (contradiction)}',
-        ],
-        note: 'Suppose $na < b$ for all $n \\ge 1$. Then $S = \\{b - na : n \\ge 1\\}$ lies in $\\mathbb{Z}_{>0}$ and is nonempty (since $b - a \\in S$ at $n = 1$), so Def 1.1 yields a least element $m = b - n_0 a$. Stepping to $n_0 + 1$ produces $m - a \\in S$ with $m - a < m$, contradicting minimality.',
-        isKeyManipulation: true,
-        tag: 'arch-wop',
-        chips: [
-          { text: '$S = \\{b - na\\}$', tone: 'blue', tag: 'arch-wop' },
-          { text: '$m - a < m$', tone: 'red', tag: 'arch-wop' },
-        ],
-      },
-      {
-        label: '2. Induction from a minimal counterexample',
+        label: '1. Weak induction from a minimal counterexample',
         math: [
           'T = \\mathbb{Z}_{\\ge n_0} \\setminus S \\neq \\varnothing \\implies T - n_0 \\subseteq \\mathbb{Z}_{\\ge 0} \\implies m = \\min T > n_0',
-          '\\{n_0, \\dots, m-1\\} \\subseteq S \\implies m = (m-1)+1 \\in S\\;\\text{ (contradiction)}',
+          'm - 1 \\notin T \\implies m - 1 \\in S \\implies m = (m - 1) + 1 \\in S\\;\\text{ (contradiction)}',
         ],
-        note: 'Shifting the failure set $T = \\mathbb{Z}_{\\ge n_0} \\setminus S$ by $-n_0$ places it in $\\mathbb{Z}_{\\ge 0}$, so Def 1.1 guarantees a least element $m = \\min T$. Since $n_0 \\in S$, we must have $m > n_0$.\n\nBy minimality of $m$, every integer $k \\in \\{n_0, \\dots, m - 1\\}$ lies outside $T$ and hence belongs to $S$, including $m - 1$. Either induction hypothesis then forces $m \\in S$, contradicting $m \\in T$.',
+        note: 'Shifting the failure set $T = \\mathbb{Z}_{\\ge n_0} \\setminus S$ by $-n_0$ places it in $\\mathbb{Z}_{\\ge 0}$, so Def 1.1 guarantees a least element $m = \\min T$. Since $n_0 \\in S$, we must have $m > n_0$, so $m - 1 \\ge n_0$ lies outside $T$ and belongs to $S$. The inductive step then forces $m \\in S$, contradicting $m \\in T$.',
         isKeyManipulation: true,
-        tag: 'min-crim',
-        chips: [{ text: '$m = \\min(\\mathbb{Z}_{\\ge n_0}\\setminus S)$', tone: 'gold', tag: 'min-crim' }],
+        tag: 'weak-ind',
+        chips: [{ text: '$m = \\min(\\mathbb{Z}_{\\ge n_0}\\setminus S)$', tone: 'blue', tag: 'weak-ind' }],
       },
       {
-        label: '3. Equivalence of Well-Ordering and strong induction',
+        label: '2. Strong induction via the strengthened prefix set',
         math: [
-          '\\text{WOP} \\implies \\text{First Induction} \\implies \\text{Strong Induction} \\implies \\text{WOP}',
+          'A = \\{k \\in \\mathbb{Z}_{\\ge n_0} : \\{n_0, \\dots, k\\} \\subseteq S\\}',
+          'n_0 \\in A \\;\\text{ and }\\; (k \\in A \\implies \\{n_0, \\dots, k\\} \\subseteq S \\implies k + 1 \\in S \\implies k + 1 \\in A)',
+          '\\implies A = \\mathbb{Z}_{\\ge n_0} \\implies S = \\mathbb{Z}_{\\ge n_0}',
+        ],
+        note: 'First induction directly implies strong induction when applied to the prefix set $A = \\{k \\ge n_0 : \\{n_0, \\dots, k\\} \\subseteq S\\}$. Alternatively, taking $m = \\min(\\mathbb{Z}_{\\ge n_0} \\setminus S) > n_0$ directly gives $\\{n_0, \\dots, m - 1\\} \\subseteq S$, so the strong hypothesis forces $m \\in S$.',
+        isKeyManipulation: true,
+        tag: 'strong-ind',
+        chips: [{ text: 'Prefix set $A \\implies S = \\mathbb{Z}_{\\ge n_0}$', tone: 'gold', tag: 'strong-ind' }],
+      },
+      {
+        label: '3. Closing the loop: strong induction implies Well-Ordering',
+        math: [
+          '\\text{WOP} \\implies \\text{Weak Induction} \\implies \\text{Strong Induction} \\implies \\text{WOP}',
           'U \\subseteq \\mathbb{Z}_{\\ge 0} \\text{ has no } \\min \\implies 0 \\notin U \\;\\text{ and }\\; (\\{0,\\dots,k\\}\\cap U = \\varnothing \\Rightarrow k+1 \\notin U) \\implies U = \\varnothing',
         ],
-        note: 'First induction implies strong induction when applied to the strengthened set $A = \\{k \\ge n_0 : \\{n_0, \\dots, k\\} \\subseteq S\\}$. Conversely, suppose $U \\subseteq \\mathbb{Z}_{\\ge 0}$ has no least element. Then $0 \\notin U$, because $0$ would otherwise be $\\min U$.\n\nLikewise, whenever $\\{0, \\dots, k\\} \\cap U = \\varnothing$, we must have $k + 1 \\notin U$ or else $k + 1 = \\min U$. Strong induction on $\\mathbb{Z}_{\\ge 0} \\setminus U$ therefore shows every $n \\ge 0$ lies outside $U$, forcing $U = \\varnothing$.',
+        note: 'Suppose $U \\subseteq \\mathbb{Z}_{\\ge 0}$ has no least element. Then $0 \\notin U$, because $0$ would otherwise be $\\min U$.\n\nLikewise, whenever $\\{0, \\dots, k\\} \\cap U = \\varnothing$, we must have $k + 1 \\notin U$ or else $k + 1 = \\min U$. Strong induction on $\\mathbb{Z}_{\\ge 0} \\setminus U$ therefore shows every $n \\ge 0$ lies outside $U$, forcing $U = \\varnothing$.',
         tag: 'equiv',
         chips: [{ text: 'WOP ⇔ Induction', tone: 'green', tag: 'equiv' }],
       },
@@ -116,6 +116,120 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     ],
   },
   {
+    id: 'thm-1.2a',
+    chapter: 1,
+    badge: 'Thm 1.2a',
+    title: 'The Archimedean Property',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
+    source: 'Burton §1.1',
+    priority: 'essential',
+    page: 8,
+    statement:
+      'If $a$ and $b$ are any positive integers, then there exists a positive integer $n$ such that $na \\ge b$.',
+    keyIdea:
+      'Assume $na < b$ for every positive integer $n$ and collect the positive gaps $S = \\{b - na : n \\in \\mathbb{Z}_{>0}\\} \\subseteq \\mathbb{Z}_{>0}$. Well-Ordering picks a least gap $m = b - n_0 a$, and taking one more step of size $a$ produces a strictly smaller gap $m - a \\in S$.',
+    steps: [
+      {
+        label: '1. Assume the contrary and form the positive gap set S',
+        math: [
+          '\\text{Suppose } na < b \\; (\\forall\\, n \\in \\mathbb{Z}_{>0}).\\qquad S = \\{b - na : n \\in \\mathbb{Z}_{>0}\\}',
+          'n = 1 \\implies b - a > 0 \\implies S \\neq \\varnothing \\quad\\text{and}\\quad S \\subseteq \\mathbb{Z}_{>0}',
+        ],
+        note: 'Assuming $na < b$ for every $n \\ge 1$ forces every difference $b - na$ to be a strictly positive integer. At $n = 1$, $b - a \\in S$, so $S$ is a nonempty subset of $\\mathbb{Z}_{>0}$.',
+        tag: 'arch-set',
+        chips: [{ text: '$S = \\{b - na : n \\ge 1\\} \\subseteq \\mathbb{Z}_{>0}$', tone: 'blue', tag: 'arch-set' }],
+      },
+      {
+        label: '2. Take the least gap via Well-Ordering and step by a',
+        math: [
+          'm = b - n_0 a = \\min S \\quad (\\text{by Def 1.1})',
+          'b - (n_0 + 1)a = (b - n_0 a) - a = m - a \\in S \\quad\\text{with}\\quad m - a < m \\; (\\bot)',
+        ],
+        note: 'By Def 1.1 (Well-Ordering), $S$ has a least element $m = b - n_0 a$ for some $n_0 \\in \\mathbb{Z}_{>0}$. Stepping from $n_0$ to $n_0 + 1$ yields $b - (n_0 + 1)a = m - a \\in S$. Since $a \\ge 1$, we have $m - a < m$, contradicting the minimality of $m$.',
+        isKeyManipulation: true,
+        tag: 'arch-wop',
+        chips: [{ text: '$m - a < m$ contradicts $\\min S$', tone: 'red', tag: 'arch-wop' }],
+      },
+      {
+        label: '3. Explicit witness and role in the Division Algorithm',
+        math: [
+          'a \\ge 1 \\implies ba \\ge b \\; (n = b \\text{ already works}), \\qquad \\exists\\, q \\in \\mathbb{Z}:\\; a - qb \\ge 0',
+        ],
+        note: 'Over $\\mathbb{Z}_{>0}$, choosing $n = b$ already gives $ba \\ge b$ because $a \\ge 1$. The Well-Ordering proof matters because it requires no division and guarantees that the nonnegative remainder set $\\{a - qb \\ge 0\\}$ in the Division Algorithm (Thm 1.3) is nonempty even when $a < 0$.',
+        tag: 'arch-role',
+        chips: [{ text: 'Feeds Division Algorithm (Thm 1.3)', tone: 'green', tag: 'arch-role' }],
+      },
+    ],
+    takeaway:
+      'No matter how small the positive step $a \\ge 1$ and how large the target $b \\ge 1$, finitely many multiples of $a$ reach or exceed $b$.',
+    pitfall:
+      'Do not omit the strict positivity requirement $a \\in \\mathbb{Z}_{>0}$: if $a = 0$, then $na = 0 < b$ for every $n$, and $m - a = m$ fails to give a strictly smaller element of $S$.',
+    relations: [
+      { kind: 'requires', target: '1/def-1.1' },
+      { kind: 'motivates', target: '1/thm-1.3' },
+    ],
+  },
+  {
+    id: 'thm-1.2b',
+    chapter: 1,
+    badge: 'Thm 1.2b',
+    title: 'Minimal Criminal and Infinite Descent',
+    kind: 'Thm',
+    stage: 'Thm',
+    mode: 'algebraic',
+    interactiveBridge: 'infinite-descent-board',
+    source: 'Burton §1.1 & Fermat',
+    priority: 'essential',
+    page: 8,
+    statement:
+      'There exists no infinite strictly decreasing sequence of positive integers $x_0 > x_1 > x_2 > \\dots > 0$. Equivalently, if assuming a nonempty set $C \\subseteq \\mathbb{Z}_{>0}$ of positive counterexamples (or solutions) allows one to construct from its least element $m = \\min C$ another element $m_1 \\in C$ with $0 < m_1 < m$, then $C = \\varnothing$.',
+    keyIdea:
+      'Pick the smallest positive offender $m = \\min C$ (the Minimal Criminal) via Well-Ordering and construct a strictly smaller positive offender $0 < m_1 < m$, contradicting minimality.',
+    steps: [
+      {
+        label: '1. Minimal Criminal form via Well-Ordering',
+        math: [
+          'C \\subseteq \\mathbb{Z}_{>0},\\; C \\neq \\varnothing \\implies m = \\min C \\quad (\\text{by Def 1.1})',
+          'm \\in C \\implies \\exists\\, m_1 \\in C \\text{ with } 0 < m_1 < m \\; (\\bot) \\implies C = \\varnothing',
+        ],
+        note: 'Collect all positive integer sizes of counterexamples or nontrivial solutions into $C \\subseteq \\mathbb{Z}_{>0}$. If $C$ were nonempty, Def 1.1 produces a least element $m = \\min C$. Producing a valid member $m_1 \\in C$ with $0 < m_1 < m$ contradicts minimality and forces $C = \\varnothing$.',
+        isKeyManipulation: true,
+        tag: 'min-crim-wop',
+        chips: [{ text: '$m = \\min C \\implies 0 < m_1 < m\\;(\\bot)$', tone: 'green', tag: 'min-crim-wop' }],
+      },
+      {
+        label: '2. Infinite Descent sequence formulation',
+        math: [
+          'x_0 \\in \\mathbb{Z}_{>0} \\implies x_0 > x_1 > x_2 > \\dots > 0 \\quad (\\text{impossible in } \\mathbb{Z}_{>0})',
+        ],
+        note: 'Iterating the shrinking step $x_k \\mapsto x_{k+1}$ with $0 < x_{k+1} < x_k$ produces an infinite strictly decreasing sequence in $\\mathbb{Z}_{>0}$, whose set of values would have no least element.',
+        tag: 'inf-desc-seq',
+        chips: [{ text: 'No infinite descent in $\\mathbb{Z}_{>0}$', tone: 'gold', tag: 'inf-desc-seq' }],
+      },
+      {
+        label: '3. Mandatory strict positivity check',
+        math: [
+          'a^3 + 2b^3 + 4c^3 = 0,\\; (a, b, c) \\neq (0, 0, 0) \\implies M = |a| + |b| + |c| > 0 \\implies 0 < \\frac{M}{2} < M \\; (\\bot)',
+        ],
+        note: 'Always verify that the smaller object stays strictly inside the positive set ($m_1 > 0$). Allowing $m_1 = 0$ lets descent terminate at the trivial solution $(0, 0, 0)$ instead of contradicting minimality.',
+        isKeyManipulation: true,
+        tag: 'pos-check',
+        chips: [{ text: 'Verify $0 < m_1 < m$', tone: 'red', tag: 'pos-check' }],
+      },
+    ],
+    takeaway:
+      'Minimal Criminal and Infinite Descent are the contrapositive, downward-stepping form of Well-Ordering: choose an explicit positive integer measure to minimize and prove the new solution remains strictly positive.',
+    pitfall:
+      'Forgetting to prove $m_1 > 0$ breaks a descent argument: if the smaller tuple can collapse to $(0, 0, 0)$, the sequence stops legitimately at $0$ and yields no contradiction.',
+    relations: [
+      { kind: 'requires', target: '1/def-1.1' },
+      { kind: 'motivates', target: '11/thm-11.9' },
+    ],
+  },
+  {
     id: 'thm-1.3',
     chapter: 1,
     badge: 'Thm 1.3',
@@ -123,6 +237,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'division-algorithm-board',
     source: 'Burton §2.1',
     priority: 'both',
     page: 9,
@@ -134,7 +249,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Constructing a nonempty remainder set',
         math: ['S = \\{a - bx : x \\in \\mathbb{Z},\\; a - bx \\ge 0\\} \\subseteq \\mathbb{Z}_{\\ge 0}'],
-        note: 'Taking $x = -|a|\\cdot\\operatorname{sgn}(b)$ gives $a - bx = a + |a|\\cdot|b| \\ge a + |a| \\ge 0$, since $|b| \\ge 1$. Thus $S$ is a nonempty subset of $\\mathbb{Z}_{\\ge 0}$ and has a least element by Def 1.1.',
+        note: 'Take $x = -|a|$ if $b > 0$, or $x = |a|$ if $b < 0$. Either way $-bx = |a|\\cdot|b| \\ge |a|$ (since $|b| \\ge 1$), so $a - bx = a + |a|\\cdot|b| \\ge a + |a| \\ge 0$. Thus $S$ is nonempty and has a least element by Def 1.1.',
         tag: 'rem-set',
         chips: [{ text: '$S = \\{a - bx \\ge 0\\}$', tone: 'blue', tag: 'rem-set' }],
       },
@@ -144,7 +259,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'r = \\min S = a - bq \\ge 0',
           '\\text{If } r \\ge |b|,\\text{ then } s = r - |b| = a - b(q \\pm 1) \\in S \\text{ with } 0 \\le s < r',
         ],
-        note: 'Let $r = \\min S = a - bq \\ge 0$. If $r \\ge |b|$, then subtracting $|b|$ (by shifting $q$ by $\\operatorname{sgn}(b) = \\pm 1$) produces $s = r - |b| \\in S$ with $0 \\le s < r$, contradicting the minimality of $r$. Hence $0 \\le r < |b|$.',
+        note: 'Let $r = \\min S = a - bq \\ge 0$. If $r \\ge |b|$, subtracting $|b|$ (shifting $q$ to $q + 1$ when $b > 0$, or $q - 1$ when $b < 0$) puts $s = r - |b|$ into $S$ with $0 \\le s < r$, contradicting $r = \\min S$. Hence $0 \\le r < |b|$.',
         isKeyManipulation: true,
         tag: 'min-rem',
         chips: [{ text: '$0 \\le r < |b|$', tone: 'gold', tag: 'min-rem' }],
@@ -170,52 +285,6 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     relations: [{ kind: 'requires', target: '1/def-1.1' }],
   },
   {
-    id: 'def-1.4',
-    chapter: 1,
-    badge: 'Def 1.4',
-    title: 'Divisibility',
-    kind: 'Def',
-    stage: 'Thm',
-    mode: 'algebraic',
-    source: 'Burton §2.2',
-    priority: 'essential',
-    page: 11,
-    statement:
-      'For integers $a, b$ with $a \\neq 0$, we say $a$ divides $b$ (written $a \\mid b$) if there exists an integer $c \\in \\mathbb{Z}$ such that $b = ac$. Otherwise we write $a \\nmid b$.',
-    keyIdea:
-      'Rewrite each divisibility hypothesis $a \\mid b$ as an integer equation $b = ac$ rather than introducing rational fractions.',
-    steps: [
-      {
-        label: '1. Multiplicative definition',
-        math: ['a \\mid b \\iff \\exists\\, c \\in \\mathbb{Z}\\text{ such that } b = ac \\quad (a \\neq 0)'],
-        note: 'The statement $a \\mid b$ is a logical assertion ("$b$ is an integer multiple of $a$"), whereas $b/a$ is a rational number. Translating $a \\mid b$ into $b = ac$ keeps all subsequent manipulations inside $\\mathbb{Z}$.',
-        tag: 'div-def',
-        chips: [{ text: '$a \\mid b \\iff b = ac$', tone: 'blue', tag: 'div-def' }],
-      },
-      {
-        label: '2. Zero and unit cases',
-        math: ['a \\mid 0\\;(\\forall a \\neq 0)\\text{ since } 0 = a\\cdot 0, \\qquad \\pm 1 \\mid b\\;(\\forall b \\in \\mathbb{Z})'],
-        note: 'Since $0 = a \\cdot 0$, every nonzero integer divides $0$. On the other hand, $0 \\cdot c = 0$ for all $c \\in \\mathbb{Z}$, so $0$ divides no nonzero integer, while $\\pm 1$ divide every integer.',
-        tag: 'div-zero',
-        chips: [{ text: '$a \\mid 0$ for all $a \\neq 0$', tone: 'green', tag: 'div-zero' }],
-      },
-      {
-        label: '3. Sign invariance and non-cancellation',
-        math: [
-          'a \\mid b \\iff (-a) \\mid b \\iff a \\mid (-b), \\qquad 6 \\mid 4 \\cdot 3 \\text{ yet } 6 \\nmid 4,\\; 6 \\nmid 3',
-        ],
-        note: 'Negating $a$ or $b$ merely replaces $c$ by $-c$ in $b = ac$, so signs do not affect divisibility. Note however that $a \\mid bc$ does not imply $a \\mid b$ or $a \\mid c$ in general; for instance, $6 \\mid 4\\cdot 3$ while $6 \\nmid 4$ and $6 \\nmid 3$.',
-        isKeyManipulation: true,
-        tag: 'div-trap',
-        chips: [{ text: '$a\\mid bc \\not\\Rightarrow a\\mid b\\text{ or }c$', tone: 'red', tag: 'div-trap' }],
-      },
-    ],
-    takeaway:
-      'Reserve the slash $b/a$ for rational quotients once divisibility is known; writing $b = ac$ keeps divisibility proofs clean and purely integral.',
-    pitfall:
-      'Skipping the $y = 0$ case when deducing $|x| \\le |y|$ from $x \\mid y$ is a classic trap: the full rule is $x \\mid y \\implies y = 0 \\text{ or } |x| \\le |y|$ (so $7 \\mid 0$ holds with $|7| > |0|$). Keep in mind as well that $0 \\nmid b$ for every $b \\neq 0$.',
-  },
-  {
     id: 'thm-1.5',
     chapter: 1,
     badge: 'Thm 1.5',
@@ -232,37 +301,16 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       'Every property follows by writing each divisibility relation as a product in $\\mathbb{Z}$; among them, linearity (g) eliminates variables and the size bound (f) turns divisibility by a nonzero constant into finitely many cases.',
     steps: [
       {
-        label: '1. Order, product, and unit laws (a)–(e)',
-        math: [
-          'b = ar,\\; a = bs \\implies a = ars \\implies rs = 1 \\implies r,s \\in \\{\\pm 1\\} \\implies a = \\pm b',
-          'b = ar,\\; c = bs \\implies c = a(rs) \\implies a \\mid c',
-        ],
-        note: 'Writing $a = a \\cdot 1$ gives reflexivity, while $ac = 1$ in $\\mathbb{Z}$ forces $a = c = \\pm 1$ for the unit law. For products and transitivity, $b = ar$ and $d = cs$ yield $bd = (ac)(rs)$, and $b = ar, c = bs$ give $c = a(rs)$.\n\nFor mutual divisibility in part (e), $b = ar$ and $a = bs$ combine into $a(1 - rs) = 0$. Since $a \\neq 0$, we obtain $rs = 1$, so $r, s \\in \\{\\pm 1\\}$ and $a = \\pm b$. Conversely, $a = \\pm b$ divides in both directions.',
-        tag: 'div-laws',
-        chips: [{ text: '$a\\mid b,\\, b\\mid a \\iff a = \\pm b$', tone: 'blue', tag: 'div-laws' }],
-      },
-      {
-        label: '2. Size bound for nonzero multiples (f)',
-        math: ['a \\mid b,\\; b \\neq 0 \\implies b = ac\\text{ with } |c| \\ge 1 \\implies |a| \\le |a|\\cdot|c| = |b|'],
-        note: 'If $a \\mid b$ and $b \\neq 0$, then $b = ac$ with $c \\neq 0$, so $|c| \\ge 1$ and $|a| \\le |a|\\cdot|c| = |b|$. Thus proving $D \\mid K$ for a nonzero constant $K$ restricts $D$ to finitely many candidates.',
-        isKeyManipulation: true,
-        tag: 'size-bound',
-        chips: [{ text: '$b \\neq 0 \\Rightarrow |a| \\le |b|$', tone: 'gold', tag: 'size-bound' }],
-      },
-      {
-        label: '3. Linearity of divisibility (g)',
-        math: ['b = ar,\\; c = as \\implies bx + cy = a(rx + sy) \\implies a \\mid (bx + cy)'],
-        note: 'From $b = ar$ and $c = as$, we obtain $bx + cy = a(rx + sy)$ for any integers $x, y$, so $a \\mid (bx + cy)$. Choosing $x$ and $y$ to cancel a variable $n$ reduces variable divisibility to a constant bound.',
-        isKeyManipulation: true,
-        tag: 'linearity',
-        chips: [{ text: '$a \\mid (bx + cy)$', tone: 'green', tag: 'linearity' }],
+        label: 'Proofs left to the reader',
+        math: [],
+        note: 'The proofs are left as an exercise to the reader.',
+        tag: 'div-exercise',
       },
     ],
     takeaway:
       'To bound $\\gcd(f(n), g(n))$, combine linearity (g) to eliminate $n$ into a constant $K$, check $K \\neq 0$, and apply the size bound (f) to conclude $d \\mid K$.',
     pitfall:
       'In the size bound (f), the hypothesis $b \\neq 0$ cannot be omitted: $a \\mid 0$ places no upper bound on $|a|$. Whenever $K$ depends on a parameter, handle the case $K = 0$ separately.',
-    relations: [{ kind: 'requires', target: '1/def-1.4' }],
   },
   {
     id: 'def-1.6',
@@ -272,6 +320,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton §2.2',
     priority: 'essential',
     page: 12,
@@ -299,20 +348,23 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$(6,10,15)$ mutually $\\neq$ pairwise', tone: 'red', tag: 'pairwise' }],
       },
       {
-        label: '3. Product divisibility for pairwise coprime divisors',
+        label: '3. Sign symmetry and direct divisibility cases',
         math: [
-          '\\gcd(a_i, a_j) = 1\\; (i \\neq j) \\;\\land\\; a_i \\mid N \\;(\\forall i) \\implies (a_1 a_2 \\cdots a_k) \\mid N',
+          '\\gcd(a, b) = \\gcd(b, a) = \\gcd(|a|, |b|), \\qquad \\gcd(a, 1) = 1',
+          'a \\neq 0 \\;\\land\\; a \\mid b \\implies \\gcd(a, b) = |a|, \\qquad a, b \\neq 0 \\implies 1 \\le \\gcd(a, b) \\le \\min(|a|, |b|)',
         ],
-        note: 'When $a_1, \\dots, a_k$ are pairwise coprime, Lemma 1.16(a) ensures $\\gcd(a_1 \\cdots a_{j-1}, a_j) = 1$ at each stage, so applying Thm 1.8(c) inductively upgrades $a_i \\mid N$ for all $i$ to product divisibility $(a_1 a_2 \\cdots a_k) \\mid N$.',
-        tag: 'pairwise-prod',
-        chips: [{ text: 'Pairwise $\\Rightarrow \\prod a_i \\mid N$', tone: 'green', tag: 'pairwise-prod' }],
+        note: 'Because $c \\mid a \\iff c \\mid (-a)$, changing the signs of $a$ or $b$ leaves their common divisors unchanged, so $\\gcd(a, b) = \\gcd(|a|, |b|)$. Whenever $a \\neq 0$ and $a \\mid b$, the integer $|a|$ divides both $a$ and $b$, while every common divisor $c$ divides $a$ and satisfies $c \\le |a|$ by Thm 1.5(f), giving $\\gcd(a, b) = |a|$.',
+        tag: 'gcd-basic',
+        chips: [
+          { text: '$\\gcd(a, b) = \\gcd(|a|, |b|)$', tone: 'green', tag: 'gcd-basic' },
+          { text: '$a \\mid b \\Rightarrow \\gcd(a, b) = |a|$', tone: 'blue', tag: 'gcd-basic' },
+        ],
       },
     ],
     takeaway:
-      'Whenever a theorem upgrades individual divisibilities $a_i \\mid N$ to $(a_1 \\cdots a_k) \\mid N$ (including the Chinese Remainder Theorem in Chapter 4), verify pairwise coprimality rather than mutual coprimality.',
+      'From the definition alone, $\\gcd(a, b)$ is always positive and unaffected by signs ($\\gcd(a, b) = \\gcd(|a|, |b|)$), and for three or more integers, pairwise coprimality ($\\gcd(a_i, a_j) = 1$ for every pair) is strictly stronger than mutual coprimality ($\\gcd(a_1, \\dots, a_k) = 1$).',
     pitfall:
       'For $(6, 10, 15)$, we have $\\gcd(6, 10, 15) = 1$ and each of $6, 10, 15$ divides $30$, yet $6 \\cdot 10 \\cdot 15 = 900 \\nmid 30$. Also remember that $\\gcd(0, 0)$ is excluded from Definition 1.6 because every integer divides $0$, leaving no largest common divisor.',
-    relations: [{ kind: 'requires', target: '1/def-1.4' }],
   },
   {
     id: 'thm-1.7',
@@ -322,6 +374,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton §2.2',
     priority: 'essential',
     page: 12,
@@ -330,7 +383,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     keyIdea:
       'Apply Well-Ordering to the set $S = \\{au + bv > 0 : u, v \\in \\mathbb{Z}\\}$ of positive linear combinations, and divide $a$ by $d = \\min S$ so that the remainder $r \\in S \\cup \\{0\\}$ is forced to be $0$.',
     whyItWorks:
-      'The set of integer linear combinations of $a$ and $b$ is closed under subtraction and therefore under taking remainders. Consequently, its smallest positive element $d$ must divide both $a$ and $b$; otherwise the leftover remainder would be a smaller positive combination.',
+      'By the Well-Ordering Principle, the set of positive combinations $au + bv$ has a least element $d$. Because subtracting combinations stays inside the same set, the remainder $r = a - qd$ ($0 \\le r < d$) from repeated subtraction of $d$ from $a$ is also a combination. Any nonzero remainder $0 < r < d$ would contradict the Well-Ordering minimum $d$, forcing $r = 0$ and hence $d \\mid a, b$.',
     steps: [
       {
         label: '1. Choosing the smallest positive combination',
@@ -358,16 +411,16 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '3. Maximality and ideal equality',
+        label: '3. Maximality and the set of all combinations',
         math: [
           'c \\mid a,\\; c \\mid b \\implies c \\mid (ax + by) = d \\implies c \\le d',
           'd \\mid a, b \\implies d \\mid (au + bv); \\qquad kd = a(kx) + b(ky) \\implies \\{au + bv : u,v \\in \\mathbb{Z}\\} = d\\mathbb{Z}',
         ],
-        note: 'If $c \\mid a$ and $c \\mid b$, then linearity from Thm 1.5g gives $c \\mid (ax + by) = d$. Since $d > 0$, the size bound in Thm 1.5f yields $c \\le |c| \\le d$, so $d = \\gcd(a, b)$. This proves the first two claims.\n\nMoreover, because $d$ divides both $a$ and $b$, every integer combination $au + bv$ lies in $d\\mathbb{Z}$. Conversely, $kd = a(kx) + b(ky)$ realizes every multiple of $d$, proving part (c).',
+        note: 'If $c \\mid a$ and $c \\mid b$, then linearity from Thm 1.5(g) gives $c \\mid \\text{LHS} = ax + by$, so $c \\mid \\text{RHS} = d$. Since $d > 0$, Thm 1.5(f) yields $c \\le |c| \\le d$, proving $d = \\gcd(a, b)$.\n\nMoreover, because $d$ divides $a$ and $b$, every combination $au + bv$ is a multiple of $d$ (lies in $d\\mathbb{Z}$). Conversely, $kd = a(kx) + b(ky)$ hits every multiple of $d$, proving part (c).',
         tag: 'bez-ideal',
         chips: [
           { text: '$c \\mid a,b \\Rightarrow c \\mid d$', tone: 'violet', tag: 'bez-ideal' },
-          { text: '$a\\mathbb{Z}+b\\mathbb{Z} = d\\mathbb{Z}$', tone: 'green', tag: 'bez-ideal' },
+          { text: '$\\{au + bv\\} = d\\mathbb{Z}$', tone: 'green', tag: 'bez-ideal' },
         ],
       },
     ],
@@ -383,7 +436,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
               'r_{-1} = |a|,\\; r_0 = |b|, \\qquad r_{i-1} = q_{i+1} r_i + r_{i+1} \\quad (0 \\le r_{i+1} < r_i)',
               'r_n = \\gcd(a, b) > 0, \\qquad r_{n+1} = 0',
             ],
-            note: 'Assume without loss of generality that $a, b > 0$ (sign flips merely negate $x$ or $y$, and if $b = 0$ then $a\\cdot\\operatorname{sgn}(a) + 0\\cdot 0 = |a|$). Repeated Division Algorithm steps yield strictly decreasing remainders ending at $r_n = \\gcd(a, b)$.',
+            note: 'Assume without loss of generality that $a, b > 0$ (sign flips merely negate $x$ or $y$, and if $b = 0$ then $a(\\pm 1) + 0\\cdot 0 = |a|$). Repeated Division Algorithm steps yield strictly decreasing remainders ending at $r_n = \\gcd(a, b)$.',
             tag: 'bez-alt-run',
             chips: [{ text: '$r_n = \\gcd(a, b)$', tone: 'blue', tag: 'bez-alt-run' }],
           },
@@ -412,7 +465,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Bézout’s Identity turns the order-based definition of $\\gcd(a, b)$ into an algebraic equation $ax + by = d$, which directly yields Euclid’s Lemma and the characterization of ideals in $\\mathbb{Z}$.',
+      'Bézout’s Identity turns the order-based definition of $\\gcd(a, b)$ into the algebraic equation $ax + by = d$, letting you prove divisibility and coprimality statements directly by multiplying and combining linear equations.',
     pitfall:
       'Exhibiting integers $x, y$ with $ax + by = k$ does not show $\\gcd(a, b) = k$; it shows only $\\gcd(a, b) \\mid k$ (for instance, $6(3) + 10(-1) = 8$ while $\\gcd(6, 10) = 2$). Only $k = 1$ forces $\\gcd(a, b) = 1$, and Bézout pairs are never unique since $(x + bt, y - at)$ also satisfy the equation.',
     relations: [
@@ -428,6 +481,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton §2.2',
     priority: 'essential',
     page: 13,
@@ -482,6 +536,54 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     ],
   },
   {
+    id: 'lem-1.8a',
+    chapter: 1,
+    badge: 'Sec 1.9',
+    title: "Euclid's Division Algorithm",
+    kind: 'Lem',
+    stage: 'Thm',
+    mode: 'algebraic',
+    interactiveBridge: 'euclid-division-algorithm-board',
+    source: 'Prime-Factor GCD Intuition · Before Lem 1.9',
+    priority: 'essential',
+    page: 14,
+    statement:
+      'Let $a, b$ be integers with $b > 0$, and write $a = bq + r$ with $0 \\le r < b$. Factoring out common prime factors explains why $\\gcd(a + b, b) = \\gcd(a, b)$, $\\gcd(a + 3b, b) = \\gcd(a, b)$, and in general $\\gcd(a, b) = \\gcd(r, b)$.',
+    keyIdea:
+      'Factoring $d = \\gcd(m, n)$ out of $m + n = d(u + v)$ leaves coprime cofactors $\\gcd(u, v) = 1$, so adding or subtracting multiples of $b$ preserves every common factor shared with $b$.',
+    steps: [
+      {
+        label: '1. Factoring out gcd(m, n) from a sum',
+        math: ['m = p^2 q,\\; n = p q^2 r \\implies m + n = pq(p + qr) = \\gcd(m, n)(p + qr)'],
+        note: 'Writing $m = du$ and $n = dv$ with $d = \\gcd(m, n)$ pulls $d$ outside $m + n = d(u + v)$, leaving two coprime cofactors $\\gcd(u, v) = 1$.',
+        tag: 'prime-gcd',
+      },
+      {
+        label: '2. Stepping from a + b and a + 3b to a = bq + r',
+        math: ['\\gcd(a + b, b) = \\gcd(a, b), \\qquad \\gcd(a + 3b, b) = \\gcd(a, b)'],
+        note: 'Adding any integer multiple of $b$ leaves the common factors with $b$ unchanged, motivating $\\gcd(a, b) = \\gcd(r, b)$ whenever $a = bq + r$.',
+        isKeyManipulation: true,
+        tag: 'gcd-shift',
+      },
+      {
+        label: '3. Pictorial reduction on a = b × q + r',
+        math: ['a = b \\times q + r \\implies \\gcd(a, b) = \\gcd(b, r)'],
+        note: 'Replacing the pair $(a, b)$ by the smaller pair $(b, r)$ at every division step is the core step behind Lemma 1.9 and Theorem 1.10.',
+        tag: 'gcd-pic',
+      },
+    ],
+    takeaway:
+      'Remember the reduction pictorially on $a = b \\times q + r$: the top pair $\\gcd(a, b)$ always equals the bottom pair $\\gcd(b, r)$.',
+    pitfall:
+      'Only integer multiples of $b$ can be added to or subtracted from $a$ without changing $\\gcd(a, b)$; multiplying $a$ itself by a factor $k > 1$ can introduce extra common factors shared with $b$.',
+    relations: [
+      { kind: 'requires', target: '1/thm-1.3' },
+      { kind: 'requires', target: '1/def-1.6' },
+      { kind: 'motivates', target: '1/lem-1.9' },
+      { kind: 'motivates', target: '1/thm-1.10' },
+    ],
+  },
+  {
     id: 'lem-1.9',
     chapter: 1,
     badge: 'Lem 1.9',
@@ -489,6 +591,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton §2.3',
     priority: 'essential',
     page: 14,
@@ -513,7 +616,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Equal sets imply equal maxima',
-        math: ['\\operatorname{CD}(a,b) = \\operatorname{CD}(b,r) \\implies \\gcd(a, b) = \\gcd(b, r)'],
+        math: ['\\{c \\in \\mathbb{Z} : c \\mid a,\\; c \\mid b\\} = \\{c \\in \\mathbb{Z} : c \\mid b,\\; c \\mid r\\} \\implies \\gcd(a, b) = \\gcd(b, r)'],
         note: 'Notice that $b = r = 0$ would force $a = qb + r = 0$, so $b$ and $r$ are not both zero and $\\gcd(b, r)$ is well-defined. Because $(a, b)$ and $(b, r)$ share the exact same common divisors, their greatest elements coincide.\n\nNotice also that $k$ in $a - kb$ may be any integer, not merely the Division Algorithm quotient. That lets us subtract any multiple of one argument from the other.',
         isKeyManipulation: true,
         tag: 'gcd-inv',
@@ -548,37 +651,88 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. First division and square carving',
+        whyMove: 'Replace the larger number $a$ by its remainder $r_1 < b$ without losing any common divisor.',
+        lines: [
+          {
+            math: 'a = q_1 b + r_1 \\qquad (0 \\le r_1 < b)',
+            reason: 'Divide $a$ by $b$ using the Division Algorithm (Thm 1.3).',
+          },
+          {
+            math: '\\gcd(a, b) = \\gcd(b, r_1)',
+            reason: 'By Lem 1.9, $(a, b)$ and $(b, r_1)$ share the exact same common divisors.',
+            highlight: true,
+          },
+        ],
         math: ['a = q_1 b + r_1 \\quad (0 \\le r_1 < b), \\qquad \\gcd(a, b) = \\gcd(b, r_1)'],
-        note: 'Carving $q_1$ squares of side $b$ from an $a \\times b$ rectangle leaves a $b \\times r_1$ strip. By Lemma 1.9, a side length $d$ divides both $a$ and $b$ if and only if it divides both $b$ and $r_1$.',
+        note: 'Geometrically, carving $q_1$ squares of side $b$ from an $a \\times b$ rectangle leaves a $b \\times r_1$ strip. By Lemma 1.9, a square of side $d$ tiles the original rectangle if and only if it tiles the leftover strip.',
         tag: 'rect',
         chips: [{ text: '$d\\mid a, d\\mid b \\iff d\\mid r_1$', tone: 'blue', tag: 'rect' }],
       },
       {
         label: '2. Strict descent of remainders',
+        whyMove: 'Repeat the division on the new smaller pair; because remainders drop strictly inside $\\mathbb{Z}_{\\ge 0}$, the process must stop.',
+        lines: [
+          {
+            math: 'r_{i-1} = q_{i+1} r_i + r_{i+1} \\qquad (0 \\le r_{i+1} < r_i)',
+            reason: 'Each division produces a remainder strictly smaller than the previous divisor.',
+          },
+          {
+            math: 'b = r_0 > r_1 > r_2 > \\dots > r_n > r_{n+1} = 0',
+            reason: 'By Well-Ordering (Def 1.1), a strictly decreasing sequence in $\\mathbb{Z}_{\\ge 0}$ must reach $0$ in finitely many steps.',
+            highlight: true,
+          },
+        ],
         math: ['b > r_1 > r_2 > \\dots > r_n > r_{n+1} = 0'],
-        note: 'Each division produces a remainder strictly smaller than the previous divisor, forming a strictly decreasing chain of nonnegative integers. By Well-Ordering, some remainder $r_{n+1}$ must reach $0$ in finitely many steps (in fact $O(\\log b)$ by Lamé’s Theorem, Thm 1.20).',
+        note: 'Because every remainder drops by at least $1$ inside $\\mathbb{Z}_{\\ge 0}$, Well-Ordering (Def 1.1) forces the sequence to hit $r_{n+1} = 0$ after finitely many divisions.',
         tag: 'rem0',
         chips: [{ text: '$b > r_1 > \\dots > r_n > 0$', tone: 'gold', tag: 'rem0' }],
       },
       {
         label: '3. Collapsing the chain to the last nonzero remainder',
+        lines: [
+          {
+            math: '\\gcd(a, b) = \\gcd(b, r_1) = \\gcd(r_1, r_2) = \\dots = \\gcd(r_n, 0) = r_n',
+            reason: 'Chain Lem 1.9 across every division, then apply $\\gcd(r_n, 0) = r_n$ (Def 1.6).',
+            highlight: true,
+          },
+          {
+            math: '56 = 2 \\cdot 21 + 14, \\quad 21 = 1 \\cdot 14 + 7, \\quad 14 = 2 \\cdot 7 + 0 \\implies \\gcd(56, 21) = 7',
+            reason: 'On $(56, 21)$, the last nonzero remainder is $7$, the largest square tile fitting the $56 \\times 21$ rectangle.',
+          },
+        ],
         math: [
           '\\gcd(a, b) = \\gcd(b, r_1) = \\gcd(r_1, r_2) = \\dots = \\gcd(r_n, 0) = r_n',
           '56 = 2\\cdot 21 + 14, \\quad 21 = 1\\cdot 14 + 7, \\quad 14 = 2\\cdot 7 + 0 \\implies \\gcd(56, 21) = 7',
         ],
-        note: 'Chaining Lemma 1.9 across all divisions gives $\\gcd(a, b) = \\gcd(r_n, 0) = r_n$. Thus the final nonzero remainder equals $\\gcd(a, b)$ and corresponds to the largest square tile fitting the $a \\times b$ rectangle.',
+        note: 'Every division preserves the greatest common divisor, so the last nonzero remainder $r_n$ equals $\\gcd(a, b)$ without ever factoring $a$ or $b$.',
         isKeyManipulation: true,
         tag: 'tile',
         chips: [{ text: '$\\gcd(56,21) = \\gcd(21,14) = \\gcd(14,7) = 7$', tone: 'gold', tag: 'tile' }],
       },
       {
         label: '4. Extended Euclidean Algorithm for Bézout coefficients',
+        whyMove: 'Keep every remainder written as $r_i = ax_i + by_i$ as you go, so $r_n = ax_n + by_n$ drops out automatically at the end.',
+        lines: [
+          {
+            math: 'r_{-1} = a(1) + b(0), \\qquad r_0 = a(0) + b(1)',
+            reason: 'Start with $(x_{-1}, y_{-1}) = (1, 0)$ and $(x_0, y_0) = (0, 1)$.',
+          },
+          {
+            math: 'r_{i+1} = r_{i-1} - q_{i+1} r_i = a(x_{i-1} - q_{i+1} x_i) + b(y_{i-1} - q_{i+1} y_i)',
+            reason: 'Subtracting $q_{i+1}$ times row $i$ from row $i - 1$ updates $(x_{i+1}, y_{i+1})$ in one forward pass.',
+            highlight: true,
+          },
+          {
+            math: '12378 = 4 \\cdot 3054 + 162, \\; \\dots, \\; 24 = 1 \\cdot 18 + 6, \\; 18 = 3 \\cdot 6 + 0 \\implies 6 = 132(12378) - 535(3054)',
+            reason: 'Example: check $132 \\cdot 12378 - 535 \\cdot 3054 = 1633896 - 1633890 = 6$.',
+          },
+        ],
         math: [
           '12378 = 4\\cdot 3054 + 162, \\quad 3054 = 18\\cdot 162 + 138, \\quad 162 = 1\\cdot 138 + 24',
           '138 = 5\\cdot 24 + 18, \\quad 24 = 1\\cdot 18 + 6, \\quad 18 = 3\\cdot 6 + 0',
           '6 = 132\\cdot 12378 - 535\\cdot 3054',
         ],
-        note: 'Starting from $(x_{-1}, y_{-1}) = (1, 0)$ and $(x_0, y_0) = (0, 1)$, updating $x_{i+1} = x_{i-1} - q_{i+1} x_i$ and $y_{i+1} = y_{i-1} - q_{i+1} y_i$ maintains $r_i = ax_i + by_i$ in a single forward pass without separate back-substitution.',
+        note: 'Tracking $x_{i+1} = x_{i-1} - q_{i+1}x_i$ and $y_{i+1} = y_{i-1} - q_{i+1}y_i$ alongside the remainders produces explicit Bézout coefficients $ax_n + by_n = r_n$ in a single forward pass.',
         isKeyManipulation: true,
         tag: 'bezout',
         chips: [{ text: '$6 = 132(12378) - 535(3054)$', tone: 'green', tag: 'bezout' }],
@@ -601,6 +755,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton §2.3–2.4',
     priority: 'both',
     page: 16,
@@ -610,11 +765,11 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       'For the scaling law, factor $|k|$ out of the least positive linear combination in Bézout’s Identity; for $\\gcd\\cdot\\operatorname{lcm} = ab$, set $a = du, b = dv$ with $\\gcd(u, v) = 1$ and verify $m = duv$ divides every common multiple.',
     steps: [
       {
-        label: '1. Scaling law via Bézout minima',
+        label: '1. Scaling law via sign invariance and Bézout minima',
         math: [
-          '\\gcd(ka, kb) = \\min\\{(ka)x + (kb)y > 0\\} = |k|\\cdot\\min\\{au + bv > 0\\} = |k|\\gcd(a,b)',
+          '\\gcd(ka, kb) = \\gcd(|k|a,\\; |k|b) = \\min\\{|k|(ax + by) > 0\\} = |k|\\cdot\\min\\{ax + by > 0\\} = |k|\\gcd(a, b)',
         ],
-        note: 'Setting $(u, v) = (\\operatorname{sgn}(k)x, \\operatorname{sgn}(k)y)$ accounts for negative $k$ and bijects $\\mathbb{Z}^2$. Factoring $|k|$ out of every positive combination $(ka)x + (kb)y$ scales the minimum by $|k|$, yielding $\\gcd(ka, kb) = |k|\\gcd(a, b)$.',
+        note: 'By sign invariance (Def 1.6), $\\gcd(ka, kb) = \\gcd(|k|a, |k|b)$ with $|k| > 0$. Since $|k|(ax + by) > 0 \\iff ax + by > 0$, factoring $|k|$ out of every positive combination scales the Bézout minimum by $|k|$, yielding $\\gcd(ka, kb) = |k|\\gcd(a, b)$.',
         tag: 'scale-law',
         chips: [{ text: '$\\gcd(ka,kb) = |k|\\gcd(a,b)$', tone: 'blue', tag: 'scale-law' }],
       },
@@ -702,19 +857,51 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Solvability criterion',
+        whyMove: 'Bézout (Thm 1.7(c)) already told us the set of all values of $ax + by$ is $d\\mathbb{Z}$; here we verify both directions explicitly.',
+        lines: [
+          {
+            math: 'ax + by = c \\implies d \\mid \\underbrace{(ax + by)}_{\\text{LHS}} \\implies d \\mid \\underbrace{c}_{\\text{RHS}}',
+            reason: 'Necessity: $d = \\gcd(a, b)$ divides $a$ and $b$, so by Thm 1.5(g) $d$ divides $c$.',
+          },
+          {
+            math: 'd \\mid c \\implies c = dk; \\qquad au + bv = d \\xrightarrow{\\times k} a(uk) + b(vk) = c',
+            reason: 'Sufficiency: scale a Bézout pair $(u, v)$ (Thm 1.7) by $k = c/d$ to build $(x_0, y_0) = (uk, vk)$.',
+            highlight: true,
+          },
+        ],
         math: ['d = \\gcd(a,b) = au + bv, \\quad c = dk \\implies a(uk) + b(vk) = c'],
-        note: 'If $d \\mid c$, write $c = dk$ and scale a Bézout identity $au + bv = d$ by $k$ to obtain $a(uk) + b(vk) = c$. Conversely, any integer solution $(x, y)$ exhibits $c$ as a linear combination of $a$ and $b$, so $d \\mid c$.',
+        note: 'Thus $ax + by = c$ has at least one integer solution if and only if $d = \\gcd(a, b)$ divides $c$. Always test $d \\mid c$ before computing anything.',
         tag: 'line',
         chips: [{ text: '$d \\mid c \\iff \\text{solvable}$', tone: 'blue', tag: 'line' }],
       },
       {
         label: '2. Parametrizing all integer solutions',
+        whyMove: 'Subtract the known solution $ax_0 + by_0 = c$ from $ax + by = c$ to cancel $c$, then divide by $d$ so Euclid’s Lemma applies.',
+        lines: [
+          {
+            math: '(ax + by) - (ax_0 + by_0) = c - c = 0 \\implies a(x - x_0) = -b(y - y_0)',
+            reason: 'Canceling $c$ turns the equation into a homogeneous equality.',
+          },
+          {
+            math: 'A = \\frac{a}{d},\\; B = \\frac{b}{d} \\implies A(x - x_0) = -B(y - y_0) \\quad (\\gcd(A, B) = 1)',
+            reason: 'Divide by $d > 0$; Thm 1.8(b) guarantees $A$ and $B$ are coprime.',
+          },
+          {
+            math: 'B \\mid A(x - x_0) \\;\\land\\; \\gcd(A, B) = 1 \\xrightarrow{\\text{Thm 1.8(d)}} B \\mid (x - x_0) \\implies x = x_0 + Bt',
+            reason: 'When $a, b \\neq 0$, Euclid’s Lemma forces $x - x_0 = Bt$ ($t \\in \\mathbb{Z}$); substituting gives $y = y_0 - At$.',
+            highlight: true,
+          },
+          {
+            math: 'a(x_0 + Bt) + b(y_0 - At) = (ax_0 + by_0) + (aB - bA)t = c + (dAB - dBA)t = c',
+            reason: 'Direct check confirms every $t \\in \\mathbb{Z}$ works (and if $b = 0$, $A = \\pm 1, B = 0$ still gives $(x_0, y_0 - At)$).',
+          },
+        ],
         math: [
           'a(x - x_0) = -b(y - y_0) \\xrightarrow{\\div d} A(x - x_0) = -B(y - y_0),\\quad \\gcd(A, B) = 1',
           'x = x_0 + Bt, \\qquad y = y_0 - At \\qquad (t \\in \\mathbb{Z})',
           'a(x_0 + Bt) + b(y_0 - At) = (ax_0 + by_0) + (aB - bA)t = c',
         ],
-        note: 'Set $A = a/d$ and $B = b/d$, so $\\gcd(A, B) = 1$ by Thm 1.8b. If $b = 0$, then $A = \\pm 1$ and $B = 0$, so $x = x_0$ while $y = y_0 - At$ ranges over all of $\\mathbb{Z}$, and the case $a = 0$ is symmetric.\n\nWhen $a, b \\neq 0$, Euclid’s Lemma (Thm 1.8d) forces $B \\mid (x - x_0)$. Writing $x = x_0 + Bt$ gives $y = y_0 - At$, and direct substitution confirms $ax + by = c$.',
+        note: 'Starting from any particular solution $(x_0, y_0)$, every integer solution is reached by stepping along the primitive vector $(b/d, -a/d)$ for $t \\in \\mathbb{Z}$.',
         isKeyManipulation: true,
         tag: 'step',
         chips: [
@@ -724,11 +911,23 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Restricting to the nonnegative quadrant',
+        whyMove: 'Translate $x \\ge 0$ and $y \\ge 0$ directly into lower and upper bounds on the single integer parameter $t$.',
+        lines: [
+          {
+            math: 'x_0 + Bt \\ge 0 \\iff t \\ge -\\frac{x_0}{B}; \\qquad y_0 - At \\ge 0 \\iff t \\le \\frac{y_0}{A}',
+            reason: 'Because $A, B > 0$, dividing preserves both inequalities.',
+          },
+          {
+            math: '3x + 5y = 43:\\; (x_0, y_0) = (1, 8) \\implies -\\frac{1}{5} \\le t \\le \\frac{8}{3} \\implies t \\in \\{0, 1, 2\\}',
+            reason: 'The three integer values $t = 0, 1, 2$ give $(1, 8), (6, 5), (11, 2)$.',
+            highlight: true,
+          },
+        ],
         math: [
           'x \\ge 0 \\;\\land\\; y \\ge 0 \\iff -\\frac{x_0}{B} \\le t \\le \\frac{y_0}{A}',
           '3x + 5y = 43:\\quad (x_0, y_0) = (1, 8) \\implies -\\frac{1}{5} \\le t \\le \\frac{8}{3} \\implies t \\in \\{0, 1, 2\\}',
         ],
-        note: 'Requiring $x = x_0 + Bt \\ge 0$ and $y = y_0 - At \\ge 0$ restricts $t$ to the closed interval $[-x_0/B, y_0/A]$. For $3x + 5y = 43$ with $(x_0, y_0) = (1, 8)$, this gives $t \\in \\{0, 1, 2\\}$, yielding $(1, 8), (6, 5), (11, 2)$.',
+        note: 'Requiring both coordinates to be nonnegative confines $t$ to the closed interval $[-x_0/B,\\; y_0/A]$, turning the problem into counting integers inside one interval.',
         tag: 'nonneg',
         chips: [
           { text: '$x \\ge 0,\\; y \\ge 0$', tone: 'blue', tag: 'quad' },
@@ -737,11 +936,22 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Interval length and solution count',
+        lines: [
+          {
+            math: 'L = \\frac{y_0}{A} - \\left(-\\frac{x_0}{B}\\right) = \\frac{Ax_0 + By_0}{AB} = \\frac{C}{AB}',
+            reason: 'Since $Ax_0 + By_0 = C = c/d$, the interval width $L$ is independent of the choice of $(x_0, y_0)$.',
+            highlight: true,
+          },
+          {
+            math: '[\\alpha, \\beta] \\text{ of length } L = \\beta - \\alpha \\ge 0 \\implies \\#([\\alpha, \\beta] \\cap \\mathbb{Z}) \\in \\{\\lfloor L \\rfloor,\\; \\lfloor L \\rfloor + 1\\}',
+            reason: 'Any closed interval of length $L$ contains either $\\lfloor L \\rfloor$ or $\\lfloor L \\rfloor + 1$ integers (on $3x + 5y = 43$, $L = 43/15 \\approx 2.87$ gives $3$).',
+          },
+        ],
         math: [
           'L = \\frac{y_0}{A} + \\frac{x_0}{B} = \\frac{Ax_0 + By_0}{AB} = \\frac{C}{AB}',
           'N_{\\ge 0}(a, b; c) \\in \\{\\lfloor L \\rfloor,\\; \\lfloor L \\rfloor + 1\\} \\quad (L = 43/15 \\approx 2.87 \\Rightarrow 3\\text{ solns})',
         ],
-        note: 'Since $Ax_0 + By_0 = C$, the interval width simplifies to $L = C/(AB)$, completely independent of the base solution $(x_0, y_0)$.\n\nFor any closed interval $[\\alpha, \\beta]$ of length $L = \\beta - \\alpha \\ge 0$, writing $\\alpha = n + \\theta$ with $\\theta \\in [0, 1)$ shows that the integer count $\\lfloor \\beta \\rfloor - \\lceil \\alpha \\rceil + 1$ is either $\\lfloor L \\rfloor$ or $\\lfloor L \\rfloor + 1$.',
+        note: 'Writing $\\alpha = n + \\theta$ with $n \\in \\mathbb{Z}$ and $0 \\le \\theta < 1$ places $\\beta = n + L + \\theta$, so the integer count $\\lfloor \\beta \\rfloor - \\lceil \\alpha \\rceil + 1$ is always $\\lfloor L \\rfloor$ or $\\lfloor L \\rfloor + 1$.',
         isKeyManipulation: true,
         tag: 'count',
         chips: [{ text: 'Length $= C/(AB)$', tone: 'violet', tag: 'count' }],
@@ -774,82 +984,181 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     keyIdea:
       'Translate any integer solution of $ax + by = n$ into the unique solution with $0 \\le x \\le b - 1$; representability reduces to the sign of $y$, and $n \\mapsto g - n$ negates that sign inside the same strip.',
     whyItWorks:
-      'Every integer $n$ has a unique smallest nonnegative $x \\in [0, b - 1]$ satisfying $ax \\equiv n \\pmod{b}$, which maximizes the leftover $y = (n - ax)/b$. Thus $n$ is representable if and only if $y \\ge 0$, and reflecting $n$ to $g - n$ maps $x$ to $b - 1 - x$ while sending $y$ to $-1 - y$.',
+      'Because shifting any solution $(x_0, y_0)$ by $(bt, -at)$ changes $x$ by multiples of $b$, every integer $n$ has a unique solution with $0 \\le x \\le b - 1$, and minimizing $x \\ge 0$ maximizes $y = (n - ax)/b$. Thus $n$ is representable iff $y \\ge 0$, and reflecting $n$ to $g - n$ maps $x$ to $b - 1 - x$ while sending $y$ to $-1 - y$.',
     steps: [
       {
         label: '1. Choosing a canonical representative',
+        whyMove: 'Among all integer solutions $(x_0 + bt,\\; y_0 - at)$ to $ax + by = n$, pick the one with the smallest nonnegative $x$, because making $x$ as small as possible makes $y$ as large as possible.',
+        lines: [
+          {
+            math: 'ax_0 + by_0 = n; \\qquad x_0 = bq + r \\; (0 \\le r \\le b - 1)',
+            reason: 'Thm 1.12 gives one integer solution (since $\\gcd(a, b) = 1$), and Thm 1.3 divides $x_0$ by $b$.',
+          },
+          {
+            math: '(x, y) := (r,\\; y_0 + aq) \\implies ax + by = a(x_0 - bq) + b(y_0 + aq) = n',
+            reason: 'This solution satisfies $0 \\le x \\le b - 1$; all solutions are $(x + bt,\\; y - at)$ by Thm 1.12.',
+          },
+          {
+            math: 't \\le -1 \\Rightarrow x + bt < 0; \\qquad t \\ge 1 \\Rightarrow y - at < y',
+            reason: 'So $(x, y)$ uniquely maximizes $y$ among all solutions with nonnegative $x$: $n$ is representable $\\iff y \\ge 0$.',
+            highlight: true,
+          },
+        ],
         math: [
           'x_0 = bq + r \\;\\;(0 \\le r \\le b - 1) \\implies n = a(bq + r) + by_0 = ar + b(y_0 + aq)',
           '(x, y) := (r,\\; y_0 + aq) \\implies \\text{all solutions are } (x + bt,\\; y - at),\\; t \\in \\mathbb{Z}',
         ],
-        note: 'Since $\\gcd(a, b) = 1$, Thm 1.12 gives an integer solution $(x_0, y_0)$ to $ax + by = n$. Dividing $x_0$ by $b$ via the Division Algorithm (Thm 1.3) gives $x_0 = bq + r$ with $0 \\le r \\le b - 1$, so $(x, y) = (r, y_0 + aq)$ is a solution in the strip $0 \\le x \\le b - 1$.\n\nBy Thm 1.12, every integer solution has the form $(x + bt, y - at)$ for $t \\in \\mathbb{Z}$. Taking $t \\le -1$ forces $x + bt \\le -1 < 0$, while taking $t \\ge 1$ gives $x + bt \\ge b$ and lowers the second coordinate to $y - at < y$.\n\nThus $(x, y)$ is the unique solution with $0 \\le x \\le b - 1$ and maximizes the second coordinate among all solutions with nonnegative first coordinate, so $n$ is representable if and only if $y \\ge 0$.',
+        note: 'Reducing $x$ into the strip $0 \\le x \\le b - 1$ turns the two-variable representability question into a single sign test: $n$ is representable if and only if its canonical $y$ satisfies $y \\ge 0$.',
         isKeyManipulation: true,
         tag: 'lanes',
         chips: [{ text: '$0 \\le x \\le b-1 \\Rightarrow y \\ge 0$', tone: 'blue', tag: 'lanes' }],
       },
       {
         label: '2. Proving g = ab - a - b is the threshold',
+        lines: [
+          {
+            math: 'g = ab - a - b = a(b - 1) + b(-1) \\implies (x, y) = (b - 1,\\; -1) \\; (y < 0)',
+            reason: 'Because $0 \\le b - 1 \\le b - 1$, this is the canonical pair for $g$; since $y = -1 < 0$, $g$ is not representable.',
+            highlight: true,
+          },
+          {
+            math: 'n > ab - a - b \\implies by = n - ax > (ab - a - b) - a(b - 1) = -b \\implies y > -1',
+            reason: 'Since $x \\le b - 1$, $n - ax$ strictly exceeds $-b$; dividing by $b > 0$ forces $y > -1$.',
+          },
+          {
+            math: 'y \\in \\mathbb{Z} \\;\\land\\; y > -1 \\implies y \\ge 0 \\implies n \\text{ is representable}',
+            reason: 'The smallest integer strictly greater than $-1$ is $0$.',
+          },
+        ],
         math: [
           'ab - a - b = a(b - 1) + b(-1) \\implies y = -1 < 0 \\quad (\\text{impossible})',
           'n > ab - a - b \\implies by = n - ax > (ab - a - b) - a(b - 1) = -b \\implies y \\ge 0',
         ],
-        note: 'For $n = ab - a - b$, the canonical representative has $x = b - 1$ and $y = -1 < 0$, so $n$ is not representable. For any $n > ab - a - b$, we obtain $by = n - ax > -b$, so $y > -1$, and since $y \\in \\mathbb{Z}$ this forces $y \\ge 0$.',
+        note: 'Thus $g = ab - a - b$ is unreachable, while every integer $n > g$ forces $y \\ge 0$ and is representable, proving part (b).',
         isKeyManipulation: true,
         tag: 'reach',
         chips: [{ text: '$g(a,b) = ab - a - b$', tone: 'red', tag: 'reach' }],
       },
       {
         label: '3. Pairing n with g - n',
+        whyMove: 'Subtract $n = ax + by$ from $g = a(b - 1) + b(-1)$ and notice the new $x$-coordinate stays right inside $[0, b - 1]$.',
+        lines: [
+          {
+            math: 'g - n = \\bigl(a(b - 1) + b(-1)\\bigr) - (ax + by) = a(b - 1 - x) + b(-1 - y)',
+            reason: 'Group the $a$-terms and $b$-terms.',
+          },
+          {
+            math: '0 \\le x \\le b - 1 \\implies 0 \\le b - 1 - x \\le b - 1',
+            reason: 'So $(b - 1 - x,\\; -1 - y)$ is automatically the canonical pair for $g - n$.',
+          },
+          {
+            math: 'y \\ge 0 \\iff -1 - y \\le -1 < 0',
+            reason: 'Exactly one of $y$ and $-1 - y$ is nonnegative, so exactly one of $n$ and $g - n$ is representable.',
+            highlight: true,
+          },
+        ],
         math: [
           'g - n = (ab - a - b) - (ax + by) = a\\underbrace{(b - 1 - x)}_{\\in [0, b-1]} + b(-1 - y)',
           'y \\ge 0 \\iff -1 - y \\le -1 < 0',
         ],
-        note: 'Since $0 \\le x \\le b - 1$ implies $0 \\le b - 1 - x \\le b - 1$, the canonical representative of $g - n$ is $(b - 1 - x,\\; -1 - y)$. Because $y \\ge 0$ holds if and only if $-1 - y \\le -1 < 0$, exactly one of $n$ and $g - n$ is representable.',
+        note: 'Reflecting across $g$ mirrors $[0, g]$ onto itself while flipping the sign of the canonical $y$-coordinate, proving the Symmetry Law (a).',
         isKeyManipulation: true,
         tag: 'mirror',
         chips: [{ text: '$n \\leftrightarrow g - n$', tone: 'violet', tag: 'mirror' }],
       },
       {
         label: '4. Counting non-representable integers',
+        lines: [
+          {
+            math: '\\#\\{0, 1, \\dots, g\\} = g + 1 = ab - a - b + 1 = (a - 1)(b - 1)',
+            reason: 'Count all integers in $[0, g]$ (including $0$); note $g$ is always odd so $n \\neq g - n$ for every $n$.',
+          },
+          {
+            math: '\\#\\{\\text{non-representable}\\} = \\frac{g + 1}{2} = \\frac{(a - 1)(b - 1)}{2}',
+            reason: 'By Step 3, each mirror pair $\\{n, g - n\\}$ has exactly one unreachable integer.',
+            highlight: true,
+          },
+          {
+            math: '(a, b) = (4, 7) \\implies g = 28 - 4 - 7 = 17, \\qquad \\#\\text{gaps} = \\frac{3 \\cdot 6}{2} = 9',
+            reason: 'Check: the $9$ gaps for $(4, 7)$ are $\\{1, 2, 3, 5, 6, 9, 10, 13, 17\\}$.',
+          },
+        ],
         math: [
           '\\#\\{\\text{non-representable}\\} = \\frac{g + 1}{2} = \\frac{(a - 1)(b - 1)}{2}',
           '(a, b) = (4, 7) \\implies g = 17, \\quad \\#\\{\\text{gaps}\\} = \\frac{3 \\cdot 6}{2} = 9',
         ],
-        note: 'The involution $n \\leftrightarrow g - n$ pairs the $g + 1 = (a - 1)(b - 1)$ integers in $[0, g]$ so that each pair contains one representable and one non-representable integer. Thus exactly $\\frac{1}{2}(a - 1)(b - 1)$ values fail; for $(4, 7)$, $g = 17$ with $9$ gaps.',
+        note: 'Because $g = ab - a - b$ is odd whenever $\\gcd(a, b) = 1$ (at least one of $a, b$ is odd, making $g + 1 = (a - 1)(b - 1)$ even), no integer pairs with itself, so exactly half of $[0, g]$ is non-representable.',
         tag: 'gap',
         chips: [{ text: '$\\#\\text{gaps} = \\frac{(a-1)(b-1)}{2}$', tone: 'green', tag: 'gap' }],
       },
     ],
     altSolutions: [
       {
-        title: 'Proof 2 · Residue-Lane Counting Modulo b (Fig 1.3 View)',
+        title: 'Proof 2 · Remainder-Lane Counting by Division by b (Fig 1.3 View)',
         summary:
-          'Partition $\\mathbb{Z}_{\\ge 0}$ into the $b$ residue lanes modulo $b$, locate the smallest representable entry $ra$ in each lane, and count the gaps below it directly.',
+          'Partition $\\mathbb{Z}_{\\ge 0}$ into the $b$ lanes by remainder upon division by $b$, locate the smallest representable entry $ra$ in each lane, and count the gaps below it directly.',
         steps: [
           {
-            label: '1. Find the least representable entry in each residue class mod b',
-            math: [
-              '\\{0,\\; a,\\; 2a,\\; \\dots,\\; (b - 1)a\\} \\text{ hits every residue class mod } b \\text{ once } (\\gcd(a, b) = 1)',
-              '\\min\\{\\text{representable } n \\equiv ra \\pmod{b}\\} = ra \\qquad (0 \\le r \\le b - 1)',
+            label: '1. Find the least representable entry in each remainder lane',
+            lines: [
+              {
+                math: '0 \\le r_1 < r_2 \\le b - 1:\\; b \\mid (r_2 a - r_1 a) \\xrightarrow{\\text{Thm 1.8(d)}} b \\mid (r_2 - r_1) \\; (\\bot)',
+                reason: 'Because $\\gcd(a, b) = 1$, the $b$ numbers $0, a, 2a, \\dots, (b - 1)a$ leave all $b$ distinct remainders upon division by $b$.',
+              },
+              {
+                math: '\\text{Lane of } ra:\\; \\{ra + kb : k \\ge 0\\} \\text{ are representable; } ra - b,\\; ra - 2b,\\; \\dots \\text{ are not}',
+                reason: 'Any $x \\ge b$ gives $ax + by \\ge ab > (b - 1)a$, so $ra$ is the smallest representable entry in its lane.',
+                highlight: true,
+              },
             ],
-            note: 'Every representable integer $ax + by$ lies in the same residue class modulo $b$ as $ax$, and adding $b$ corresponds to increasing $y$ by $1$.\n\nBecause $\\gcd(a, b) = 1$, the multiples $0, a, 2a, \\dots, (b - 1)a$ cover all $b$ residue classes modulo $b$. Each $ra$ is the smallest representable integer in its lane, since any $x \\ge b$ gives $ax > ra$.',
+            math: [
+              '\\{0,\\; a,\\; 2a,\\; \\dots,\\; (b - 1)a\\} \\text{ hits every remainder on division by } b \\text{ once } (\\gcd(a, b) = 1)',
+              '\\min\\{\\text{representable } n \\text{ in the lane of } ra\\} = ra \\qquad (0 \\le r \\le b - 1)',
+            ],
+            note: 'Every representable integer $ax + by$ has the same remainder upon division by $b$ as $ax$, and adding $b$ corresponds to increasing $y$ by $1$.\n\nBecause $\\gcd(a, b) = 1$, the multiples $0, a, 2a, \\dots, (b - 1)a$ cover all $b$ remainder lanes. Each $ra$ is the smallest representable integer in its lane, since any $x \\ge b$ gives $ax > ra$.',
             isKeyManipulation: true,
             tag: 'lanes',
             chips: [{ text: 'Lane minimum $= ra$', tone: 'blue', tag: 'lanes' }],
           },
           {
             label: '2. Read off the largest non-representable integer',
+            lines: [
+              {
+                math: '\\max\\{\\text{non-representable in lane } r\\} = ra - b \\qquad (1 \\le r \\le b - 1)',
+                reason: 'In lane $r = 0$, $0$ is already representable (zero gaps); for $r \\ge 1$, stepping once below $ra$ gives $ra - b$.',
+              },
+              {
+                math: 'g(a, b) = \\max_{1 \\le r \\le b - 1} (ra - b) = (b - 1)a - b = ab - a - b',
+                reason: 'The maximum occurs in the highest lane $r = b - 1$.',
+                highlight: true,
+              },
+            ],
             math: [
               '\\max\\{\\text{non-representable in lane } r\\} = ra - b \\qquad (1 \\le r \\le b - 1)',
               'g(a, b) = \\max_{1 \\le r \\le b - 1} (ra - b) = (b - 1)a - b = ab - a - b',
             ],
-            note: 'In lane $ra \\bmod b$, every entry $ra + kb$ ($k \\ge 0$) is representable and every nonnegative entry strictly below $ra$ is not. The largest missing entry in lane $r \\ge 1$ is therefore $ra - b$, which achieves its global maximum at $r = b - 1$, yielding $g = ab - a - b$.',
+            note: 'In the remainder lane of $ra$, every entry $ra + kb$ ($k \\ge 0$) is representable and every nonnegative entry strictly below $ra$ is not. The largest missing entry in lane $r \\ge 1$ is therefore $ra - b$, achieving its maximum at $r = b - 1$, yielding $g = ab - a - b$.',
             isKeyManipulation: true,
             tag: 'gap',
             chips: [{ text: '$\\max(ra - b) = ab - a - b$', tone: 'gold', tag: 'gap' }],
           },
           {
             label: '3. Sum the gaps across all lanes by pairing r with b − r',
+            lines: [
+              {
+                math: '\\#\\{\\text{gaps in lane } r\\} = \\left\\lfloor \\frac{ra}{b} \\right\\rfloor \\qquad (1 \\le r \\le b - 1)',
+                reason: 'The nonnegative numbers $ra - kb \\ge 0$ with $k \\ge 1$ satisfy $1 \\le k \\le \\lfloor ra/b \\rfloor$.',
+              },
+              {
+                math: '\\frac{ra}{b} \\notin \\mathbb{Z} \\implies \\left\\lfloor \\frac{ra}{b} \\right\\rfloor + \\left\\lfloor \\frac{(b - r)a}{b} \\right\\rfloor = a - 1',
+                reason: 'Because $\\gcd(a, b) = 1$, $b \\nmid ra$, so $\\lfloor u \\rfloor + \\lfloor a - u \\rfloor = a - 1$.',
+              },
+              {
+                math: '\\#\\{\\text{all gaps}\\} = \\sum_{r=1}^{b-1} \\left\\lfloor \\frac{ra}{b} \\right\\rfloor = \\frac{(a - 1)(b - 1)}{2}',
+                reason: 'Pairing $r$ with $b - r$ sums $2 \\cdot (\\#\\text{gaps}) = (b - 1)(a - 1)$ (connects to Chapter 7, Lem 7.6).',
+                highlight: true,
+              },
+            ],
             math: [
               '\\#\\{\\text{gaps in lane } r\\} = \\left\\lfloor \\frac{ra}{b} \\right\\rfloor, \\qquad \\left\\lfloor \\frac{ra}{b} \\right\\rfloor + \\left\\lfloor \\frac{(b - r)a}{b} \\right\\rfloor = a - 1 \\quad (1 \\le r \\le b - 1)',
               '\\#\\{\\text{all gaps}\\} = \\sum_{r=1}^{b-1} \\left\\lfloor \\frac{ra}{b} \\right\\rfloor = \\frac{(a - 1)(b - 1)}{2}',
@@ -892,11 +1201,23 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Closure properties of an additive subgroup',
+        whyMove: 'From the single rule "$x, y \\in I \\implies x - y \\in I$", deduce that $I$ automatically contains $0$, negatives, sums, and all integer multiples.',
+        lines: [
+          {
+            math: 'x \\in I \\implies 0 = x - x \\in I \\implies -x = 0 - x \\in I',
+            reason: 'Since $I \\neq \\varnothing$, pick any $x \\in I$; subtracting $x$ from itself puts $0$ in $I$, then $0 - x$ puts $-x$ in $I$.',
+          },
+          {
+            math: 'x, y \\in I \\implies x + y = x - (-y) \\in I \\implies d \\in I \\Rightarrow d\\mathbb{Z} \\subseteq I',
+            reason: 'Repeatedly adding $d$ or $-d$ (by induction) places every integer multiple $qd$ inside $I$.',
+            highlight: true,
+          },
+        ],
         math: [
           'x, y \\in I \\implies 0 = x - x \\in I,\\; -x = 0 - x \\in I,\\; x + y = x - (0 - y) \\in I',
           '6\\mathbb{Z} = \\{\\dots, -6, 0, 6, 12, \\dots\\}, \\qquad 10\\mathbb{Z} = \\{\\dots, -10, 0, 10, 20, \\dots\\}',
         ],
-        note: 'From $x, y \\in I \\implies x - y \\in I$ and $I \\neq \\varnothing$, we obtain $0 = x - x \\in I$, $-x = 0 - x \\in I$, and $x + y = x - (-y) \\in I$. By induction, $qd \\in I$ for all $q \\in \\mathbb{Z}$ whenever $d \\in I$, so $d\\mathbb{Z} \\subseteq I$.',
+        note: 'Closure under subtraction automatically gives $0 \\in I$, negation, addition, and every integer multiple $qd$ of any $d \\in I$, so $d\\mathbb{Z} \\subseteq I$.',
         tag: 'idealA',
         chips: [
           { text: '$d \\in I \\Rightarrow d\\mathbb{Z} \\subseteq I$', tone: 'blue', tag: 'idealA' },
@@ -905,39 +1226,77 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Minimal positive generator via Well-Ordering',
+        whyMove: 'Just as in Bézout (Thm 1.7), take the smallest positive element $d \\in I$ and divide any $x \\in I$ by $d$ so the remainder $r$ must be $0$.',
+        lines: [
+          {
+            math: 'I = \\{0\\} \\implies I = 0\\mathbb{Z}; \\qquad I \\neq \\{0\\} \\implies |x| \\in I \\cap \\mathbb{Z}_{>0} \\implies d = \\min(I \\cap \\mathbb{Z}_{>0})',
+            reason: 'If $I$ has a nonzero $x$, then $x$ or $-x$ is positive, so Well-Ordering (Def 1.1) gives a least positive element $d$.',
+          },
+          {
+            math: 'x \\in I \\implies x = qd + r \\; (0 \\le r < d) \\implies r = x - qd \\in I',
+            reason: 'By Step 1, $qd \\in I$, so subtraction closure puts $r = x - qd$ inside $I$.',
+          },
+          {
+            math: '0 < r < d \\text{ contradicts } d = \\min(I \\cap \\mathbb{Z}_{>0}) \\; (\\bot) \\implies r = 0 \\implies I = d\\mathbb{Z}',
+            reason: 'Every $x \\in I$ is a multiple of $d$, giving $I \\subseteq d\\mathbb{Z} \\subseteq I$; uniqueness holds because $d$ is the unique minimum.',
+            highlight: true,
+          },
+        ],
         math: [
           'I = \\{0\\} \\implies I = 0\\mathbb{Z}; \\qquad I \\neq \\{0\\} \\implies I \\cap \\mathbb{Z}_{>0} \\neq \\varnothing \\implies d = \\min(I \\cap \\mathbb{Z}_{>0})',
           'x \\in I \\implies x = qd + r,\\; 0 \\le r < d \\implies r = x - qd \\in I \\implies r = 0 \\implies I = d\\mathbb{Z}',
         ],
-        note: 'If $I = \\{0\\}$, then $I = 0\\mathbb{Z}$. Otherwise any nonzero $x \\in I$ places $|x| \\in I \\cap \\mathbb{Z}_{>0}$, so Def 1.1 supplies a least positive element $d = \\min(I \\cap \\mathbb{Z}_{>0})$.\n\nDividing any $x \\in I$ by $d$ gives $r = x - qd \\in I$ with $0 \\le r < d$, forcing $r = 0$ and hence $I = d\\mathbb{Z}$. Uniqueness of $d \\ge 0$ follows because $d$ is the least positive element of $I$, or $0$ when $I = \\{0\\}$.',
+        note: 'Well-Ordering forces every nonzero ideal $I$ to equal all multiples of its smallest positive element $d$, while the trivial ideal $\\{0\\}$ equals $0\\mathbb{Z}$.',
         isKeyManipulation: true,
         tag: 'gen',
         chips: [{ text: '$I = d\\mathbb{Z}$', tone: 'gold', tag: 'gen' }],
       },
       {
         label: '3. Sum of ideals and greatest common divisor',
+        lines: [
+          {
+            math: 'I = a_1\\mathbb{Z} + \\dots + a_k\\mathbb{Z} = \\{a_1 x_1 + \\dots + a_k x_k : x_i \\in \\mathbb{Z}\\} = d\\mathbb{Z}',
+            reason: 'Closed under subtraction and nonzero (not all $a_i = 0$), so Step 2 gives a unique generator $d > 0$.',
+          },
+          {
+            math: 'a_i \\in d\\mathbb{Z} \\Rightarrow d \\mid a_i; \\qquad g \\mid a_1, \\dots, a_k \\Rightarrow g \\mid (a_1 x_1 + \\dots + a_k x_k) = d',
+            reason: 'So $d$ divides every $a_i$ and every common divisor $g$ divides $d$, matching Thm 1.8(e): $d = \\gcd(a_1, \\dots, a_k)$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a_1\\mathbb{Z} + \\dots + a_k\\mathbb{Z} = \\gcd(a_1, \\dots, a_k)\\mathbb{Z}',
           '6\\mathbb{Z} + 10\\mathbb{Z} = 2\\mathbb{Z} \\quad (2 = 6(2) + 10(-1))',
         ],
-        note: 'Since $a_1\\mathbb{Z} + \\dots + a_k\\mathbb{Z}$ is closed under subtraction and nonzero (as not all $a_i$ are $0$), its unique positive generator $d$ divides every $a_i$ while being an integer linear combination of them, so $d = \\gcd(a_1, \\dots, a_k)$ by Thm 1.8(e).',
+        note: 'Applying $I = d\\mathbb{Z}$ to $a_1\\mathbb{Z} + \\dots + a_k\\mathbb{Z}$ immediately extends Bézout’s Identity to $k$ integers at once (e.g., $6\\mathbb{Z} + 10\\mathbb{Z} = 2\\mathbb{Z}$).',
         isKeyManipulation: true,
         tag: 'sum',
         chips: [{ text: '$a\\mathbb{Z} + b\\mathbb{Z} = \\gcd(a,b)\\mathbb{Z}$', tone: 'green', tag: 'sum' }],
       },
       {
         label: '4. Intersection of ideals and least common multiple',
+        lines: [
+          {
+            math: 'I = a\\mathbb{Z} \\cap b\\mathbb{Z} = \\{\\text{all common multiples of } a \\text{ and } b\\}',
+            reason: 'Closed under subtraction and nonzero since $|ab| > 0$ lies in $I$.',
+          },
+          {
+            math: 'I = m\\mathbb{Z} \\quad \\text{where } m = \\min(I \\cap \\mathbb{Z}_{>0}) = \\operatorname{lcm}(a, b)',
+            reason: 'The smallest positive common multiple generates the entire intersection: $a\\mathbb{Z} \\cap b\\mathbb{Z} = \\operatorname{lcm}(a, b)\\mathbb{Z}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a\\mathbb{Z} \\cap b\\mathbb{Z} = \\operatorname{lcm}(a, b)\\mathbb{Z}',
           '6\\mathbb{Z} \\cap 10\\mathbb{Z} = 30\\mathbb{Z} = \\{\\dots, -30, 0, 30, 60, \\dots\\}',
         ],
-        note: 'The intersection $a\\mathbb{Z} \\cap b\\mathbb{Z}$ consists of all common multiples of $a$ and $b$, is closed under subtraction, and contains $|ab| > 0$. Its minimal positive generator is therefore $\\operatorname{lcm}(a, b)$, proving that $\\operatorname{lcm}(a, b)$ divides every common multiple.',
+        note: 'For example, $6\\mathbb{Z} \\cap 10\\mathbb{Z} = 30\\mathbb{Z}$. This proves in one line that $\\operatorname{lcm}(a, b)$ divides every common multiple of $a$ and $b$.',
         tag: 'inter',
         chips: [{ text: '$a\\mathbb{Z} \\cap b\\mathbb{Z} = \\operatorname{lcm}(a,b)\\mathbb{Z}$', tone: 'violet', tag: 'inter' }],
       },
     ],
     takeaway:
-      'Recognizing that a subset of $\\mathbb{Z}$ is closed under subtraction reduces it immediately to $d\\mathbb{Z}$, a clean observation used in ISI UGB 2021 Q2 (`L2.8`) and CMI 2016 A7 (`L2.3`).',
+      'Recognizing that a subset of $\\mathbb{Z}$ is closed under subtraction reduces it directly to $d\\mathbb{Z}$, a clean observation used in later Chapter 1 exam problems.',
     pitfall:
       'Closure under addition alone is not enough: the additive submonoid $\\{4x + 7y : x, y \\ge 0\\}$ has Frobenius gaps and does not equal $d\\mathbb{Z}$ because it lacks subtraction. Also note the trivial ideal $I = \\{0\\} = 0\\mathbb{Z}$ has no positive generator.',
     relations: [{ kind: 'requires', target: '1/thm-1.7' }],
@@ -950,6 +1309,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton §2.3 / Titu 104',
     priority: 'both',
     page: 22,
@@ -1010,6 +1370,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'L2',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Titu 104 / MONT',
     priority: 'essential',
     page: 23,
@@ -1036,7 +1397,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           '\\gcd(a, b) = 1 \\implies \\gcd(b, a^n - b^n) = \\gcd(b, a^n) = 1 \\xrightarrow{\\text{Lem 1.16(a)}} \\gcd(b^{qn}, a^n - b^n) = 1',
           '\\xrightarrow{\\text{Lem 1.16(d)}} \\gcd(a^m - b^m, a^n - b^n) = \\gcd(a^r - b^r, a^n - b^n)',
         ],
-        note: 'Since $a^n - b^n$ divides $a^{qn} - b^{qn}$, Lemma 1.9 reduces the $\\gcd$ to $\\gcd(b^{qn}(a^r - b^r), a^n - b^n)$. From $\\gcd(a, b) = 1$, we have $\\gcd(b, a^n - b^n) = \\gcd(b, a^n) = 1$, so Lem 1.16(a, d) strips the coprime factor $b^{qn}$ (when $q = 0$, $b^0 = 1$ drops out immediately) and leaves $\\gcd(a^r - b^r, a^n - b^n)$.',
+        note: 'Since $a^n - b^n$ divides $a^{qn} - b^{qn}$, Lemma 1.9 reduces the $\\gcd$ to $\\gcd(b^{qn}(a^r - b^r), a^n - b^n)$. From $\\gcd(a, b) = 1$, we have $\\gcd(b, a^n - b^n) = \\gcd(b, a^n) = 1$, so Lem 1.16(a, d) strips the coprime factor $b^{qn}$ (when $q = 0$, $b^0 = 1$ drops out directly) and leaves $\\gcd(a^r - b^r, a^n - b^n)$.',
         isKeyManipulation: true,
         tag: 'exp-strip',
         chips: [{ text: '$(m, n) \\to (n, r)$', tone: 'blue', tag: 'exp-strip' }],
@@ -1052,7 +1413,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'This index-descent identity gives $\\gcd(a^m - b^m, a^n - b^n)$ and $\\gcd(a^m - 1, a^n - 1)$ directly; Chapter 3 (Lem 3.11) specializes it to base-$b$ repunits $R_n^{(b)} = (b^n - 1)/(b - 1)$ by dividing out $b - 1$.',
     pitfall:
-      'Do not apply this identity to sums $a^m + 1$ and $a^n + 1$ (as `WE 1.25` shows, $\\gcd(a^m + 1, a^n + 1)$ depends on whether $v_2(m) = v_2(n)$), and do not drop the coprimality hypothesis $\\gcd(a, b) = 1$: for $a = 4, b = 2, m = 3, n = 2$, we have $\\gcd(4^3 - 2^3, 4^2 - 2^2) = \\gcd(56, 12) = 4 \\neq 4^1 - 2^1 = 2$.',
+      'Do not apply this identity to sums $a^m + 1$ and $a^n + 1$ (as `WE 1.25` shows, $\\gcd(a^m + 1, a^n + 1)$ depends on whether $m/\\gcd(m, n)$ and $n/\\gcd(m, n)$ are both odd), and do not drop the coprimality hypothesis $\\gcd(a, b) = 1$: for $a = 4, b = 2, m = 3, n = 2$, we have $\\gcd(4^3 - 2^3, 4^2 - 2^2) = \\gcd(56, 12) = 4 \\neq 4^1 - 2^1 = 2$.',
     relations: [
       { kind: 'requires', target: '1/lem-1.16' },
       { kind: 'motivates', target: '1/lem-1.18' },
@@ -1067,6 +1428,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'L2',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Burton §14.2 / Titu 104',
     priority: 'essential',
     page: 24,
@@ -1097,7 +1459,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           '\\gcd(F_{u-1}, F_u) = 1 \\xrightarrow{\\text{Lem 1.16(d)}} \\gcd(F_{u+v}, F_u) = \\gcd(F_v, F_u)',
           '\\text{Iterate } m = qn + r \\implies \\gcd(F_m, F_n) = \\gcd(F_{\\gcd(m,n)}, F_0) = F_{\\gcd(m,n)}',
         ],
-        note: 'Modulo $F_u$, the term $F_u F_{v+1}$ vanishes, leaving $\\gcd(F_{u+v}, F_u) = \\gcd(F_{u-1}F_v, F_u)$. Since $\\gcd(F_{u-1}, F_u) = 1$, Lem 1.16d drops $F_{u-1}$ to give $\\gcd(F_v, F_u)$. Iterating Euclid’s divisions on $(m, n)$ then reaches $\\gcd(F_{\\gcd(m, n)}, F_0) = F_{\\gcd(m, n)}$.\n\nBecause $F_k$ increases strictly for $k \\ge 2$ with $F_2 = 1 < F_3 = 2$, for every $m \\ge 3$ we obtain $F_m \\mid F_n \\iff F_{\\gcd(m, n)} = F_m \\iff \\gcd(m, n) = m \\iff m \\mid n$.',
+        note: 'Subtracting the multiple $F_u F_{v+1}$ via Lem 1.9 leaves $\\gcd(F_{u+v}, F_u) = \\gcd(F_{u-1}F_v, F_u)$. Since $\\gcd(F_{u-1}, F_u) = 1$, Lem 1.16(d) drops $F_{u-1}$ to give $\\gcd(F_v, F_u)$. Iterating Euclid’s divisions on $(m, n)$ then reaches $\\gcd(F_{\\gcd(m, n)}, F_0) = F_{\\gcd(m, n)}$.\n\nBecause $F_k$ increases strictly for $k \\ge 2$ with $F_2 = 1 < F_3 = 2$, for every $m \\ge 3$ we obtain $F_m \\mid F_n \\iff F_{\\gcd(m, n)} = F_m \\iff \\gcd(m, n) = m \\iff m \\mid n$.',
         isKeyManipulation: true,
         tag: 'fib-desc',
         chips: [{ text: '$\\gcd(F_m, F_n) = F_{\\gcd(m,n)}$', tone: 'green', tag: 'fib-desc' }],
@@ -1117,6 +1479,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'L2',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'MONT / ISI-CMI Core',
     priority: 'both',
     page: 25,
@@ -1161,7 +1524,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'To find the maximum of $\\gcd(P(n), an + b)$ as in `L2.2` and `L2.5`, evaluate $a^m P(-b/a)$, strip all prime factors of $a$ when $\\gcd(a, b) = 1$, and exhibit an integer $n$ attaining the divisor.',
     pitfall:
-      'Proving $d \\mid R$ gives only an upper bound on the $\\gcd$. Always check attainability by finding an $n$ with both $d \\mid (an + b)$ and $d \\mid P(n)$ (note that $an + b \\equiv 0 \\pmod{R}$ guarantees $R \\mid P(n)$ only after all factors of $a$ are stripped under $\\gcd(a, b) = 1$).',
+      'Proving $d \\mid R$ gives only an upper bound on the $\\gcd$. Always check attainability by finding an $n$ with both $d \\mid (an + b)$ and $d \\mid P(n)$ (note that $R \\mid (an + b)$ guarantees $R \\mid P(n)$ only after all factors of $a$ are stripped under $\\gcd(a, b) = 1$).',
     relations: [
       { kind: 'requires', target: '1/thm-1.5' },
       { kind: 'requires', target: '1/lem-1.9' },
@@ -1177,6 +1540,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Lamé (1844) / Burton §2.3',
     priority: 'essential',
     statement:

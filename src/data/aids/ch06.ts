@@ -95,7 +95,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Yes, because $2^{11} - 1$ is odd',
       ],
       answerIndex: 1,
-      explanation: 'The Euclid-Euler theorem requires $2^p - 1$ itself to be prime, not merely $p$. Here $p = 11$ is the smallest prime with $M_p$ composite.',
+      explanation: 'The Euclid–Euler theorem requires $2^p - 1$ itself to be prime, not merely $p$. Here $p = 11$ is the smallest prime with $M_p$ composite.',
     },
   },
   '6/thm-6.9': {
@@ -441,7 +441,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'Square Detector ∑ λ(d) and ∑ 2^ω(d) = τ(n²) at n = 4 vs. n = 6',
       setup: 'Evaluate both sums on a square ($n = 4 = 2^2$) and a non-square ($n = 6 = 2 \\cdot 3$):',
       math: [
-        'n = 4:\\; \\lambda(1) + \\lambda(2) + \\lambda(4) = 1 - 1 + 1 = 1 \\;(\\text{square!})',
+        'n = 4:\\; \\lambda(1) + \\lambda(2) + \\lambda(4) = 1 - 1 + 1 = 1 \\;(\\text{square})',
         'n = 6:\\; \\sum_{d\\mid 6} \\lambda(d) = 1 - 1 - 1 + 1 = 0, \\qquad \\sum_{d\\mid 6} 2^{\\omega(d)} = 1 + 2 + 2 + 4 = 9 = \\tau(36)',
       ],
       result: 'On $p^k$, $\\sum_{i=0}^k (-1)^i$ equals $1$ for even $k$ and $0$ for odd $k$, while $2^{\\omega(1)} = 1$ plus $k$ copies of $2$ gives $2k + 1 = \\tau(p^{2k})$.',

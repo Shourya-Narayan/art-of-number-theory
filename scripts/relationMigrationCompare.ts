@@ -19,6 +19,7 @@ import {
   addedPracticeChanges,
   additionalConnections,
   reclassifiedPairs,
+  retiredCurriculumItems,
   reviewedPractice,
   type ReviewedRelation,
 } from '../tests/fixtures/phase1-relations.ts';
@@ -58,6 +59,7 @@ function compareExamLinks(
   previous: readonly ExamLink[],
   current: readonly ExamLink[],
   changes: ReadonlyMap<string, ReviewedPair>,
+  retiredIds: ReadonlySet<string>,
   issues: string[],
 ) {
   const remaining = new Map(current.map(link => [examKey(link), link]));
@@ -68,12 +70,16 @@ function compareExamLinks(
     const key = examKey(link);
     const match = remaining.get(key);
     if (!match) {
+      const retiredEndpoint =
+        retiredIds.has(link.from) ||
+        retiredIds.has(link.examItem) ||
+        Boolean(link.via && retiredIds.has(link.via));
       const path = link.via
         ? [dependencyKey(link.via, link.from), dependencyKey(link.examItem, link.via)]
         : [dependencyKey(link.examItem, link.from)];
       const reviewedPairs = path.filter(edge => changes.has(edge));
-      if (!reviewedPairs.length) issues.push(`Unexplained missing exam link ${key}`);
-      removed.push({ ...link, reviewedPairs });
+      if (!reviewedPairs.length && !retiredEndpoint) issues.push(`Unexplained missing exam link ${key}`);
+      removed.push({ ...link, reviewedPairs, retired: retiredEndpoint });
       continue;
     }
     remaining.delete(key);
@@ -96,14 +102,19 @@ export function compareMigrationAgainstBaseline(
   const audit = auditTypedRelationGraph(items);
   const issues = audit.issues.map(issue => issue.message);
   const { pairs, changes } = indexReviews(issues);
-  const expected = new Set([...pairs.keys()].filter(key => !changes.has(key)));
+  const retiredIds = new Set<string>(Object.keys(retiredCurriculumItems));
+  const expected = new Set(
+    [...pairs.entries()]
+      .filter(([key, pair]) => !changes.has(key) && !retiredIds.has(pair.dependent) && !retiredIds.has(pair.prerequisite))
+      .map(([key]) => key),
+  );
   const addedPrereqs = new Set(addedItemPrerequisites.map(
     ([dependent, prerequisite]) => dependencyKey(dependent, prerequisite),
   ));
   const discovery = new Set([...reclassifiedPairs, ...additionalConnections, ...addedItemConnections].map(
     ([source, kind, target]) => discoveryKey(source, kind, target),
   ));
-  const originalIds = new Set(baseline.items.map(item => item.contentId));
+  const originalIds = new Set(baseline.items.map(item => item.contentId).filter(id => !retiredIds.has(id)));
   const reviewedAddedIds = new Set<string>(addedCurriculumItems);
   const remainingAddedIds = new Set<string>(addedCurriculumItems);
   const practice = new Map<string, string>(Object.entries(publishedPractice));
@@ -179,8 +190,8 @@ export function compareMigrationAgainstBaseline(
   for (const edge of addedPrereqs) issues.push(`Missing reviewed added prerequisite ${edge}`);
   for (const id of expectedPractice.keys()) issues.push(`Missing reviewed practice change on ${id}`);
   for (const id of expectedAddedPractice.keys()) issues.push(`Missing reviewed added practice change on ${id}`);
-  const directExamComparison = compareExamLinks(baseline.directExamLinks, direct, changes, issues);
-  const twoHopExamComparison = compareExamLinks(baseline.twoHopExamLinks, indirect, changes, issues);
+  const directExamComparison = compareExamLinks(baseline.directExamLinks, direct, changes, retiredIds, issues);
+  const twoHopExamComparison = compareExamLinks(baseline.twoHopExamLinks, indirect, changes, retiredIds, issues);
   const theory = new Set<string>(items.filter(item => isTheoryKind(item.kind)).map(getContentId));
   for (const link of directExamComparison.removed) {
     if (theory.has(link.from)) issues.push(`Lost direct theory exam link ${examKey(link)}`);
@@ -192,6 +203,7 @@ export function compareMigrationAgainstBaseline(
     baselineCommit: baseline.baselineCommit,
     migratedItemCount: items.length,
     addedItemCount: addedCurriculumItems.length - remainingAddedIds.size,
+    retiredItemCount: retiredIds.size,
     totalBaselinePairCount: pairs.size,
     totalCandidatePairCount,
     preservedOwnedPairCount,

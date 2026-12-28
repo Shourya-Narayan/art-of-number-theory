@@ -167,7 +167,7 @@ test('buildStudyInsights computes streaks, 14-day heatmap, 23-technique readines
     nowMs,
   });
 
-  assert.equal(insights.totalStudyItems, 545);
+  assert.equal(insights.totalStudyItems, 547);
   assert.equal(insights.totalStudySec, 900);
   assert.equal(insights.independentSolves, 2);
   assert.equal(insights.quickCheckFirstAttempts, 2);

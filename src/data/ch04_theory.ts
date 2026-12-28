@@ -9,6 +9,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     page: 139,
     statement:
       'Let $m \\ge 1$ be a positive integer (the modulus). Two integers $a$ and $b$ are congruent modulo $m$, written $a \\equiv b \\pmod{m}$, if $m \\mid (a - b)$, i.e., $a - b = km$ for some $k \\in \\mathbb{Z}$. Otherwise $a$ and $b$ are incongruent modulo $m$, written $a \\not\\equiv b \\pmod{m}$. By Theorem 1.3, every $a \\in \\mathbb{Z}$ is congruent modulo $m$ to a unique $r \\in \\{0, 1, \\dots, m - 1\\}$, called the least nonnegative residue of $a$ modulo $m$.',
@@ -66,6 +67,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'both',
     page: 140,
     statement:
@@ -126,6 +128,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 141,
     statement:
@@ -179,6 +182,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     page: 141,
     statement:
       'Let $m \\ge 1$ be an integer. (1) A set $S = \\{r_1, r_2, \\dots, r_m\\}$ of $m$ integers is a complete residue system (CRS) modulo $m$ if every integer is congruent modulo $m$ to exactly one $r_i \\in S$ (equivalently, $r_i \\not\\equiv r_j \\pmod{m}$ for all $i \\ne j$). The canonical CRS is $\\{0, 1, \\dots, m - 1\\}$; for odd $m$, $\\{-\\frac{m-1}{2}, \\dots, 0, \\dots, \\frac{m-1}{2}\\}$ is the least-absolute CRS. (2) A set $R = \\{u_1, u_2, \\dots, u_{\\varphi(m)}\\}$ is a reduced residue system (RRS) modulo $m$ if $\\gcd(u_i, m) = 1$ for every $i$, the elements $u_i$ are pairwise incongruent modulo $m$, and every integer $x$ with $\\gcd(x, m) = 1$ is congruent modulo $m$ to some $u_i$. Here $\\varphi(m) = |\\{1 \\le k \\le m : \\gcd(k, m) = 1\\}|$ is Euler’s totient function.',
@@ -242,6 +246,18 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Equivalence to a Linear Diophantine Equation',
+        whyMove: 'Translate $ax \\equiv b \\pmod{m}$ back into an integer equation $ax + my = b$ so Chapter 1’s Linear Diophantine Theorem (Thm 1.12) resolves solvability at once.',
+        lines: [
+          {
+            math: 'ax \\equiv b \\pmod{m} \\iff m \\mid (ax - b) \\iff \\exists\\, y \\in \\mathbb{Z}:\\; ax + my = b',
+            reason: 'Definition 4.1 converts the congruence into an integer linear combination of $a$ and $m$.',
+          },
+          {
+            math: '\\bigl(\\exists\\, x, y \\in \\mathbb{Z}:\\; ax + my = b\\bigr) \\iff d = \\gcd(a, m) \\mid b',
+            reason: 'By Theorem 1.12, the Diophantine equation has a solution iff $d = \\gcd(a, m)$ divides $b$.',
+            highlight: true,
+          },
+        ],
         math: ['\\bigl(\\exists\\, x \\in \\mathbb{Z}:\\; ax \\equiv b \\pmod{m}\\bigr) \\iff \\bigl(\\exists\\, x, y \\in \\mathbb{Z}:\\; ax + my = b\\bigr) \\iff d = \\gcd(a, m) \\mid b'],
         note: 'By Theorem 1.12, the integer equation $ax + my = b$ has a solution if and only if $d = \\gcd(a, m)$ divides $b$, establishing the solvability criterion.',
         tag: 'dioph',
@@ -249,6 +265,22 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Reduce Modulo m/d and Solve via Bézout',
+        whyMove: 'Divide out $d = \\gcd(a, m)$ from $a, b,$ and $m$ simultaneously so the reduced coefficient $a/d$ becomes coprime to $m/d$ and invertible by Bézout’s Identity.',
+        lines: [
+          {
+            math: 'm \\mid (ax - b) \\iff \\frac{m}{d} \\Bigm| \\left(\\frac{a}{d}x - \\frac{b}{d}\\right) \\iff \\frac{a}{d} x \\equiv \\frac{b}{d} \\pmod{\\frac{m}{d}}',
+            reason: 'Dividing the integer divisibility by $d > 0$ yields an equivalent congruence with $\\gcd(a/d, m/d) = 1$ (Thm 1.8(b)).',
+          },
+          {
+            math: '\\frac{a}{d} u + \\frac{m}{d} v = 1 \\implies \\frac{a}{d} u \\equiv 1 \\pmod{\\frac{m}{d}} \\implies x_0 := \\frac{b}{d} u',
+            reason: 'Bézout’s Identity (Thm 1.7) supplies $u$ inverting $a/d$ modulo $m/d$, giving one solution $x_0 = (b/d)u$.',
+          },
+          {
+            math: '\\frac{a}{d} x \\equiv \\frac{a}{d} x_0 \\pmod{\\frac{m}{d}} \\xrightarrow{\\text{Thm 4.3}} x \\equiv x_0 \\pmod{\\frac{m}{d}}',
+            reason: 'Because $\\gcd(a/d, m/d) = 1$, modular cancellation forces $x_0$ to be unique modulo $m/d$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\frac{a}{d} x \\equiv \\frac{b}{d} \\pmod{\\frac{m}{d}}, \\qquad \\frac{a}{d} u + \\frac{m}{d} v = 1 \\implies x_0 = \\frac{b}{d} u',
         ],
@@ -262,6 +294,22 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Count the d Incongruent Lifts Modulo m',
+        whyMove: 'Unroll the single class $x \\equiv x_0 \\pmod{m/d}$ into $x = x_0 + k(m/d)$ and check when two lifts collide modulo $m$.',
+        lines: [
+          {
+            math: 'x \\equiv x_0 \\pmod{\\frac{m}{d}} \\iff x = x_0 + k\\frac{m}{d} \\qquad (k \\in \\mathbb{Z})',
+            reason: 'Every solution is a shift of $x_0$ by an integer multiple of $m/d$.',
+          },
+          {
+            math: 'x_0 + k_1\\frac{m}{d} \\equiv x_0 + k_2\\frac{m}{d} \\pmod{m} \\iff m \\Bigm| (k_1 - k_2)\\frac{m}{d} \\iff d \\mid (k_1 - k_2)',
+            reason: 'Dividing the divisibility by $m/d > 0$ shows two lifts agree modulo $m$ iff $k_1 \\equiv k_2 \\pmod{d}$.',
+          },
+          {
+            math: 'k \\in \\{0, 1, \\dots, d - 1\\} \\implies d \\text{ incongruent lifts mod } m \\quad (\\text{e.g. } 4x \\equiv 8 \\pmod{12} \\Rightarrow x \\equiv 2, 5, 8, 11)',
+            reason: 'Choosing one representative per class modulo $d$ exhausts all solutions modulo $m$ without repetition (unique when $d = 1$).',
+            highlight: true,
+          },
+        ],
         math: [
           'x = x_0 + k\\frac{m}{d}, \\qquad x_0 + k_1\\frac{m}{d} \\equiv x_0 + k_2\\frac{m}{d} \\pmod{m} \\iff d \\mid (k_1 - k_2)',
         ],
@@ -291,6 +339,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     page: 142,
     statement:
       'Let $m \\ge 1$ and $a, b, c, d, r, s \\in \\mathbb{Z}$. Consider the system of congruences in $x, y$: $ax + by \\equiv r \\pmod{m}$ and $cx + dy \\equiv s \\pmod{m}$, and put $\\Delta = ad - bc$. If $\\gcd(\\Delta, m) = 1$, then the system has a unique solution $(x, y)$ modulo $m$, given by $x \\equiv \\Delta^{-1}(dr - bs) \\pmod{m}$ and $y \\equiv \\Delta^{-1}(as - cr) \\pmod{m}$, where $\\Delta\\Delta^{-1} \\equiv 1 \\pmod{m}$.',
@@ -357,6 +406,18 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Reduction Map Φ onto the Product Grid',
+        whyMove: 'Package all $r$ congruences at once as a single coordinate map $\\Phi$ from $\\mathbb{Z}/M\\mathbb{Z}$ onto the product grid $\\prod_{i=1}^r \\mathbb{Z}/m_i\\mathbb{Z}$.',
+        lines: [
+          {
+            math: '\\Phi : \\mathbb{Z}/M\\mathbb{Z} \\longrightarrow \\prod_{i=1}^{r} \\mathbb{Z}/m_i\\mathbb{Z}, \\qquad \\Phi(x \\bmod M) = (x \\bmod m_1,\\; \\dots,\\; x \\bmod m_r)',
+            reason: 'Since each $m_i \\mid M$, changing $x$ by a multiple of $M$ preserves every $x \\bmod m_i$ (Thm 4.2(2)), making $\\Phi$ well-defined.',
+          },
+          {
+            math: '\\Phi(x + y) = \\Phi(x) + \\Phi(y), \\qquad \\Phi(xy) = \\Phi(x)\\Phi(y)',
+            reason: 'Ring compatibility in every coordinate (Thm 4.2(2)) makes $\\Phi$ a ring homomorphism.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\Phi : \\mathbb{Z}/M\\mathbb{Z} \\longrightarrow \\prod_{i=1}^{r} \\mathbb{Z}/m_i\\mathbb{Z}, \\qquad \\Phi(x \\bmod M) = (x \\bmod m_1,\\; \\dots,\\; x \\bmod m_r)',
           '\\Phi(x + y) = \\Phi(x) + \\Phi(y), \\qquad \\Phi(xy) = \\Phi(x)\\Phi(y)',
@@ -370,6 +431,22 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Uniqueness Modulo M and Diagonal Walk Injectivity',
+        whyMove: 'Prove $\\Phi$ is injective first: if two integers share every remainder mod $m_i$, pairwise coprimality forces their difference to be divisible by the full product $M$.',
+        lines: [
+          {
+            math: '\\Phi(x \\bmod M) = \\Phi(x\' \\bmod M) \\iff m_i \\mid (x - x\') \\quad (\\forall\\, 1 \\le i \\le r)',
+            reason: 'Matching coordinates means every modulus $m_i$ divides the difference $x - x\'$.',
+          },
+          {
+            math: '\\gcd(m_i, m_j) = 1 \\; (i \\neq j) \\xrightarrow{\\text{Thm 1.8(c), Lem 1.16(a)}} M = \\prod_{i=1}^{r} m_i \\mid (x - x\') \\iff x \\equiv x\' \\pmod{M}',
+            reason: 'Inductively multiplying pairwise coprime divisors proves uniqueness modulo $M$ and injectivity of $\\Phi$.',
+            highlight: true,
+          },
+          {
+            math: 'k \\longmapsto (k \\bmod 5,\\; k \\bmod 3) \\quad \\text{visits all } 15 \\text{ cells without collision}',
+            reason: 'On the $5 \\times 3$ grid, the diagonal $(+1, +1)$ walk returns to $(0, 0)$ only at $k = 15$.',
+          },
+        ],
         math: [
           '\\Phi(x \\bmod M) = \\Phi(x\' \\bmod M) \\iff m_i \\mid (x - x\') \\; (\\forall\\, i) \\implies M = \\prod_{i=1}^{r} m_i \\mid (x - x\')',
           'k \\longmapsto (k \\bmod 5,\\; k \\bmod 3) \\quad \\text{visits all } 15 \\text{ cells without repeating}',
@@ -383,6 +460,22 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Construct Orthogonal Idempotents eᵢ = Mᵢ yᵢ',
+        whyMove: 'To build an explicit inverse to $\\Phi$, construct standard basis elements $e_i$ that equal $1 \\pmod{m_i}$ while vanishing modulo every other $m_j$ by starting from $M_i = M/m_i$.',
+        lines: [
+          {
+            math: 'M_i := \\frac{M}{m_i} = \\prod_{j \\neq i} m_j \\xrightarrow{\\text{Lem 1.16(a)}} \\gcd(m_i, M_i) = 1',
+            reason: 'Because $m_i$ is coprime to every $m_j$ ($j \\neq i$), it is coprime to their product $M_i$.',
+          },
+          {
+            math: '\\exists\\, y_i \\in \\mathbb{Z}:\\; M_i y_i \\equiv 1 \\pmod{m_i} \\; (\\text{Thm 4.5}), \\qquad e_i := M_i y_i',
+            reason: 'Inverting $M_i$ modulo $m_i$ keeps $m_j \\mid M_i \\mid e_i$ for all $j \\neq i$, so $\\Phi(e_i) = (0, \\dots, 1, \\dots, 0)$.',
+            highlight: true,
+          },
+          {
+            math: '(m_1, m_2) = (5, 3):\\quad e_5 = 3 \\cdot 2 = 6 \\leftrightarrow (1, 0), \\qquad e_3 = 5 \\cdot 2 = 10 \\leftrightarrow (0, 1)',
+            reason: 'Verify orthogonality: $e_5^2 = 36 \\equiv 6$, $e_3^2 = 100 \\equiv 10$, $e_5 e_3 = 60 \\equiv 0$, and $6 + 10 \\equiv 1 \\pmod{15}$.',
+          },
+        ],
         math: [
           'M_i = \\frac{M}{m_i}, \\quad \\gcd(m_i, M_i) = 1 \\implies \\exists\\, y_i:\\; M_i y_i \\equiv 1 \\pmod{m_i}, \\qquad e_i := M_i y_i',
           'e_i \\equiv \\begin{cases} 1 \\pmod{m_i}, \\\\ 0 \\pmod{m_j} & (j \\ne i), \\end{cases} \\qquad e_i^2 \\equiv e_i,\\; e_i e_j \\equiv 0 \\pmod{M} \\; (i \\ne j)',
@@ -397,6 +490,18 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Explicit Coordinate Reconstruction and Ring Isomorphism',
+        whyMove: 'Weight each basis idempotent $e_i$ by its target residue $a_i$ and sum them; reducing modulo any $m_k$ eliminates every other term.',
+        lines: [
+          {
+            math: '\\bar{x} := \\sum_{i=1}^{r} a_i e_i \\implies \\bar{x} \\equiv a_k \\cdot 1 + \\sum_{i \\neq k} a_i \\cdot 0 = a_k \\pmod{m_k}',
+            reason: 'Because $e_k \\equiv 1 \\pmod{m_k}$ and $e_i \\equiv 0 \\pmod{m_k}$ for $i \\neq k$, $\\bar{x}$ hits every target simultaneously.',
+            highlight: true,
+          },
+          {
+            math: '\\Phi : \\mathbb{Z}/M\\mathbb{Z} \\xrightarrow{\\;\\sim\\;} \\prod_{i=1}^{r} \\mathbb{Z}/m_i\\mathbb{Z} \\qquad \\bigl(x \\equiv 6a + 10b \\pmod{15}\\bigr)',
+            reason: 'Existence (surjectivity) plus Step 2 (injectivity) makes $\\Phi$ a ring isomorphism; e.g., $(3, 2) \\mapsto 6(3) + 10(2) = 38 \\equiv 8 \\pmod{15}$.',
+          },
+        ],
         math: [
           '\\bar{x} = \\sum_{i=1}^{r} a_i e_i \\implies \\bar{x} \\equiv a_k \\cdot 1 + \\sum_{i \\ne k} a_i \\cdot 0 = a_k \\pmod{m_k}',
           '\\Phi : \\mathbb{Z}/M\\mathbb{Z} \\xrightarrow{\\;\\sim\\;} \\prod_{i=1}^{r} \\mathbb{Z}/m_i\\mathbb{Z} \\qquad \\bigl(x \\equiv 6a + 10b \\pmod{15}\\bigr)',
@@ -418,6 +523,18 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Define the Reduction Map and Match Cardinalities',
+            whyMove: 'Bypass constructing modular inverses entirely by comparing the finite sizes of the domain $\\mathbb{Z}/M\\mathbb{Z}$ and codomain $\\prod \\mathbb{Z}/m_i\\mathbb{Z}$.',
+            lines: [
+              {
+                math: '\\Phi : \\mathbb{Z}/M\\mathbb{Z} \\longrightarrow \\prod_{i=1}^{r} \\mathbb{Z}/m_i\\mathbb{Z}, \\qquad \\Phi(x \\bmod M) = (x \\bmod m_1,\\; \\dots,\\; x \\bmod m_r)',
+                reason: 'Well-defined because $m_i \\mid M$ implies $x \\equiv y \\pmod{M} \\Rightarrow x \\equiv y \\pmod{m_i}$ for each $i$.',
+              },
+              {
+                math: '|\\mathbb{Z}/M\\mathbb{Z}| = M = \\prod_{i=1}^{r} m_i = \\left|\\prod_{i=1}^{r} \\mathbb{Z}/m_i\\mathbb{Z}\\right|',
+                reason: 'Domain and codomain are finite sets of identical cardinality $M$.',
+                highlight: true,
+              },
+            ],
             math: [
               '\\Phi : \\mathbb{Z}/M\\mathbb{Z} \\longrightarrow \\prod_{i=1}^{r} \\mathbb{Z}/m_i\\mathbb{Z}, \\qquad \\Phi(x \\bmod M) = (x \\bmod m_1,\\; \\dots,\\; x \\bmod m_r)',
               '|\\mathbb{Z}/M\\mathbb{Z}| = M = \\prod_{i=1}^{r} m_i = \\left|\\prod_{i=1}^{r} \\mathbb{Z}/m_i\\mathbb{Z}\\right|',
@@ -428,6 +545,18 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Prove Injectivity via Pairwise Coprimality',
+            whyMove: 'Reduce injectivity to a pure divisibility check: if two residues match in every coordinate, pairwise coprimality upgrades divisibility by each $m_i$ to divisibility by $M$.',
+            lines: [
+              {
+                math: '\\Phi(x \\bmod M) = \\Phi(y \\bmod M) \\iff m_i \\mid (x - y) \\quad (\\forall\\, 1 \\le i \\le r)',
+                reason: 'Equal tuples mean $x$ and $y$ agree modulo every $m_i$.',
+              },
+              {
+                math: '\\gcd(m_i, m_j) = 1 \\; (i \\neq j) \\xrightarrow{\\text{Thm 1.8(c)}} M = \\prod_{i=1}^{r} m_i \\mid (x - y) \\iff x \\equiv y \\pmod{M}',
+                reason: 'Proves $\\Phi$ is injective (two distinct classes modulo $M$ never land on the same tuple).',
+                highlight: true,
+              },
+            ],
             math: [
               '\\Phi(x \\bmod M) = \\Phi(y \\bmod M) \\iff m_i \\mid (x - y) \\quad (\\forall\\, 1 \\le i \\le r)',
               '\\gcd(m_i, m_j) = 1 \\; (i \\neq j) \\xrightarrow{\\text{Thm 1.8(c)}} M = \\prod_{i=1}^{r} m_i \\mid (x - y) \\iff x \\equiv y \\pmod{M}',
@@ -439,6 +568,18 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Deduce Surjectivity by Equal Finite Size',
+            whyMove: 'Invoke the Pigeonhole Principle: an injective map between two finite sets of the exact same size $M$ must be surjective.',
+            lines: [
+              {
+                math: '\\Phi \\text{ injective} \\;\\land\\; |\\text{dom}(\\Phi)| = |\\text{cod}(\\Phi)| = M < \\infty \\implies \\Phi \\text{ is bijective}',
+                reason: 'Every tuple $(a_1, \\dots, a_r)$ admits a unique preimage $x \\bmod M$ without computing any inverse.',
+                highlight: true,
+              },
+              {
+                math: '\\Phi(x + y) = \\Phi(x) + \\Phi(y), \\qquad \\Phi(xy) = \\Phi(x)\\Phi(y)',
+                reason: 'Ring compatibility (Thm 4.2(2)) upgrades the bijection to a ring isomorphism.',
+              },
+            ],
             math: [
               '\\Phi \\text{ injective and } |\\text{dom}(\\Phi)| = |\\text{cod}(\\Phi)| = M < \\infty \\implies \\Phi \\text{ is bijective}',
               '\\Phi(x + y) = \\Phi(x) + \\Phi(y), \\qquad \\Phi(xy) = \\Phi(x)\\Phi(y)',
@@ -467,6 +608,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 144,
     statement:
@@ -520,6 +662,18 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Base case r = 2 via Linear Congruence (Thm 4.5)',
+            whyMove: 'Avoid prime factoring altogether: parametrize the first congruence as $x = a_1 + m_1 t$ and solve the resulting linear congruence in $t$ by Theorem 4.5.',
+            lines: [
+              {
+                math: 'x \\equiv a_1 \\pmod{m_1} \\iff x = a_1 + m_1 t \\implies m_1 t \\equiv a_2 - a_1 \\pmod{m_2}',
+                reason: 'Substituting $x = a_1 + m_1 t$ converts the two-congruence system into a single linear congruence in $t$.',
+              },
+              {
+                math: 'd := \\gcd(m_1, m_2) \\mid (a_2 - a_1) \\xrightarrow{\\text{Thm 4.5}} \\exists!\\, t \\pmod{\\frac{m_2}{d}} \\implies \\exists!\\, x \\pmod{\\frac{m_1 m_2}{d} = \\operatorname{lcm}(m_1, m_2)}',
+                reason: 'Unique $t \\pmod{m_2/d}$ produces unique $x = a_1 + m_1 t$ modulo $m_1(m_2/d) = \\operatorname{lcm}(m_1, m_2)$.',
+                highlight: true,
+              },
+            ],
             math: [
               'x = a_1 + m_1 t \\equiv a_2 \\pmod{m_2} \\iff m_1 t \\equiv a_2 - a_1 \\pmod{m_2}',
               'd = \\gcd(m_1, m_2) \\mid (a_2 - a_1) \\implies \\exists!\\, t \\pmod{\\frac{m_2}{d}} \\implies \\exists!\\, x \\pmod{\\operatorname{lcm}(m_1, m_2)}',
@@ -531,6 +685,18 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Inductive merge of x ≡ A (mod Lᵣ) with x ≡ aᵣ₊₁ (mod mᵣ₊₁)',
+            whyMove: 'Collapse the first $r$ congruences into one class $A \\pmod{L_r}$ by induction, leaving a single $2$-congruence merge with $m_{r+1}$.',
+            lines: [
+              {
+                math: 'L_r := \\operatorname{lcm}(m_1, \\dots, m_r), \\qquad x \\equiv A \\pmod{L_r} \\;\\land\\; x \\equiv a_{r+1} \\pmod{m_{r+1}}',
+                reason: 'By the induction hypothesis, the first $r$ congruences are equivalent to $x \\equiv A \\pmod{L_r}$.',
+              },
+              {
+                math: 'g := \\gcd(L_r,\\; m_{r+1}); \\qquad \\text{Step 1 merges uniquely mod } \\operatorname{lcm}(L_r, m_{r+1}) = L_{r+1} \\iff g \\mid (A - a_{r+1})',
+                reason: 'The entire inductive step reduces to verifying one divisibility: $g \\mid (A - a_{r+1})$.',
+                highlight: true,
+              },
+            ],
             math: [
               'L_r = \\operatorname{lcm}(m_1, \\dots, m_r), \\qquad g := \\gcd(L_r,\\; m_{r+1})',
               '\\text{Solvable} \\iff g \\mid (A - a_{r+1})',
@@ -541,6 +707,22 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Verify g | (A − aᵣ₊₁) by gcd-lcm distributivity',
+            whyMove: 'Distribute $\\gcd(-, m_{r+1})$ across $\\operatorname{lcm}(m_1, \\dots, m_r)$ via Theorem 2.14(4) so pairwise compatibility supplies every piece of $g$.',
+            lines: [
+              {
+                math: '\\forall\\, 1 \\le i \\le r:\\quad \\gcd(m_i, m_{r+1}) \\mid (A - a_i) \\;\\land\\; \\gcd(m_i, m_{r+1}) \\mid (a_i - a_{r+1})',
+                reason: 'The first holds since $m_i \\mid (A - a_i)$; the second is the given pairwise compatibility hypothesis.',
+              },
+              {
+                math: '\\forall\\, i \\le r:\\; \\gcd(m_i, m_{r+1}) \\mid (A - a_{r+1}) \\implies \\operatorname{lcm}_{1 \\le i \\le r}\\bigl(\\gcd(m_i, m_{r+1})\\bigr) \\mid (A - a_{r+1})',
+                reason: 'Adding the two differences shows every pairwise GCD divides $A - a_{r+1}$, hence so does their LCM.',
+              },
+              {
+                math: 'g = \\gcd\\bigl(\\operatorname{lcm}(m_1, \\dots, m_r),\\; m_{r+1}\\bigr) \\xrightarrow{\\text{Thm 2.14(4)}} \\operatorname{lcm}\\bigl(\\gcd(m_1, m_{r+1}),\\; \\dots,\\; \\gcd(m_r, m_{r+1})\\bigr) \\mid (A - a_{r+1})',
+                reason: 'Lattice distributivity identifies that LCM with $g$, completing the induction without factoring.',
+                highlight: true,
+              },
+            ],
             math: [
               'g = \\gcd\\bigl(\\operatorname{lcm}(m_1, \\dots, m_r),\\; m_{r+1}\\bigr) = \\operatorname{lcm}\\bigl(\\gcd(m_1, m_{r+1}),\\; \\dots,\\; \\gcd(m_r, m_{r+1})\\bigr)',
               '\\forall i \\le r:\\; \\gcd(m_i, m_{r+1}) \\mid (A - a_i) + (a_i - a_{r+1}) = A - a_{r+1} \\implies g \\mid (A - a_{r+1})',
@@ -582,6 +764,18 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Translation Bijection S ↦ S + c',
+        whyMove: 'Since $|S + c| = |S| = m$ is finite, proving $S + c$ is a CRS reduces to verifying that shifting by $c$ never creates a collision modulo $m$.',
+        lines: [
+          {
+            math: 'r_i + c \\equiv r_j + c \\pmod{m} \\iff r_i \\equiv r_j \\pmod{m} \\iff i = j',
+            reason: 'Subtracting $c$ from both sides (Thm 4.2(2)) proves the $m$ shifted elements stay pairwise incongruent.',
+            highlight: true,
+          },
+          {
+            math: '|S + c| = m \\;\\land\\; \\text{pairwise incongruent mod } m \\implies S + c \\text{ is a CRS modulo } m',
+            reason: 'By Definition 4.4, any $m$ pairwise incongruent integers cover every class of $\\mathbb{Z}/m\\mathbb{Z}$ once.',
+          },
+        ],
         math: ['r_i + c \\equiv r_j + c \\pmod{m} \\iff r_i \\equiv r_j \\pmod{m} \\iff i = j'],
         note: 'Subtracting $c$ shows that $r_i + c$ and $r_j + c$ are incongruent whenever $r_i$ and $r_j$ are, so $S + c$ consists of $m$ pairwise incongruent residues and forms a CRS modulo $m$.',
         tag: 'arrows',
@@ -589,6 +783,18 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Coprime Scaling Bijection (d = 1)',
+        whyMove: 'Use Modular Cancellation (Thm 4.3) to test injectivity of $x \\mapsto ax \\bmod m$, and Lemma 1.16(a) to keep units inside the reduced residue system.',
+        lines: [
+          {
+            math: 'd = \\gcd(a, m) = 1 \\xrightarrow{\\text{Thm 4.3}} \\bigl(ar_i \\equiv ar_j \\pmod{m} \\iff r_i \\equiv r_j \\pmod{m} \\iff i = j\\bigr)',
+            reason: 'Coprime cancellation preserves pairwise incongruence, so $aS$ has $m$ distinct classes and is a CRS.',
+            highlight: true,
+          },
+          {
+            math: '\\gcd(a, m) = 1 \\;\\land\\; \\gcd(u_i, m) = 1 \\xrightarrow{\\text{Lem 1.16(a)}} \\gcd(au_i, m) = 1',
+            reason: 'Every scaled unit $au_i$ remains coprime to $m$, and Thm 4.3 keeps all $\\varphi(m)$ classes distinct, so $aR$ is an RRS.',
+          },
+        ],
         math: [
           'd = \\gcd(a, m) = 1 \\implies \\bigl(ar_i \\equiv ar_j \\pmod{m} \\iff i = j\\bigr)',
           '\\gcd(a, m) = \\gcd(u_i, m) = 1 \\implies \\gcd(au_i, m) = 1 \\implies aR \\text{ is an RRS}',
@@ -603,6 +809,22 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Non-Coprime d-to-1 Collapse (d > 1)',
+        whyMove: 'Apply Theorem 4.5 to $ax \\equiv b \\pmod{m}$ when $d = \\gcd(a, m) > 1$ to see the exact image subgroup and fiber size $d$.',
+        lines: [
+          {
+            math: 'd = \\gcd(a, m) > 1 \\implies \\forall\\, r_i,\\; d \\mid a r_i \\implies \\operatorname{Im}(x \\mapsto ax \\bmod m) \\subseteq \\{0, d, 2d, \\dots, (m/d - 1)d\\}',
+            reason: 'Every output is divisible by $d$, missing all residues not divisible by $d$ (so $aS$ cannot be a CRS).',
+          },
+          {
+            math: '0 \\le k < \\frac{m}{d} \\implies d \\mid kd \\xrightarrow{\\text{Thm 4.5}} ax \\equiv kd \\pmod{m} \\text{ has } d \\text{ solutions in } S',
+            reason: 'Each of the $m/d$ multiples of $d$ receives $d$ preimages (e.g., $x \\mapsto 2x \\pmod{6}$ hits $\\{0, 2, 4\\}$ twice each).',
+            highlight: true,
+          },
+          {
+            math: 'd \\mid au_i \\;\\land\\; d \\mid m \\implies \\gcd(au_i, m) \\ge d > 1 \\implies aR \\text{ is not an RRS}',
+            reason: 'No element of $aR$ stays coprime to $m$, proving the converse direction of both equivalences.',
+          },
+        ],
         math: ['d = \\gcd(a, m) > 1 \\implies ax \\equiv kd \\pmod{m} \\text{ has } d \\text{ solutions for } 0 \\le k < m/d'],
         note: 'Every multiple $ar_i$ is divisible by $d$, and Theorem 4.5 shows each of the $m/d$ multiples of $d$ modulo $m$ has $d$ preimages in $S$ (e.g., $x \\mapsto 2x \\pmod{6}$ maps $2$-to-$1$ onto $\\{0, 2, 4\\}$). For $aR$, $d \\mid au_i$ implies $\\gcd(au_i, m) \\ge d > 1$, so $aR$ cannot be an RRS, completing both equivalences.',
         tag: 'image',
@@ -629,6 +851,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     page: 145,
     statement:
       'Let $p$ be a prime. For every $a \\in \\{1, 2, \\dots, p - 1\\}$, there is a unique inverse $a^{-1} \\in \\{1, 2, \\dots, p - 1\\}$ with $a a^{-1} \\equiv 1 \\pmod{p}$, and $a \\equiv a^{-1} \\pmod{p}$ holds iff $a \\in \\{1, p - 1\\}$. Consequently, $(p - 1)! \\equiv -1 \\pmod{p}$. Conversely, if an integer $n \\ge 2$ satisfies $(n - 1)! \\equiv -1 \\pmod{n}$, then $n$ is prime.',
@@ -683,6 +906,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     page: 146,
     statement:
       'Let $m \\ge 1$ and $a, r \\in \\mathbb{Z}$ with $a \\ne 0$ and $\\gcd(a, m) = 1$. The modular fraction $\\frac{r}{a} \\pmod{m}$ denotes the unique residue class $r \\cdot a^{-1} \\pmod{m}$, i.e., the unique solution $x \\pmod{m}$ to $ax \\equiv r \\pmod{m}$.',
@@ -731,6 +955,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     page: 146,
     statement:
       'Let $m \\ge 1$ and suppose $a, b, k \\in \\mathbb{Z} \\setminus \\{0\\}$ are all coprime to $m$. Then: (1) Scaling and Compatibility: $\\frac{kr}{ka} \\equiv \\frac{r}{a} \\pmod{m}$; moreover, if $r_1 \\equiv r_2 \\pmod{m}$ and $a_1 \\equiv a_2 \\pmod{m}$ with $a_1, a_2 \\neq 0$ and $\\gcd(a_1, m) = 1$, then $\\frac{r_1}{a_1} \\equiv \\frac{r_2}{a_2} \\pmod{m}$. (2) Fraction Arithmetic: $\\frac{r}{a} + \\frac{s}{b} \\equiv \\frac{rb + sa}{ab} \\pmod{m}$ and $\\frac{r}{a} \\cdot \\frac{s}{b} \\equiv \\frac{rs}{ab} \\pmod{m}$. (3) Rational Localization Ring $\\mathbb{Z}_{(m)}$: Let $\\mathbb{Z}_{(m)}$ be the set of rational numbers expressible as $p/q \\in \\mathbb{Q}$ with $p, q \\in \\mathbb{Z}$, $q \\neq 0$, and $\\gcd(q, m) = 1$. Then $\\mathbb{Z}_{(m)}$ is a subring of $\\mathbb{Q}$, and the reduction map $\\pi_m : \\mathbb{Z}_{(m)} \\to \\mathbb{Z}/m\\mathbb{Z}$ defined by $\\pi_m(p/q) = p q^{-1} \\bmod m$ is a well-defined ring homomorphism.',
@@ -787,6 +1012,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 147,
     bookFigure: 'Fig 4.3 · Four-Pair Partition L1..L4 of (Z/3Z)^2 \\ {(0,0)}',
@@ -854,6 +1080,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 148,
     statement:
@@ -903,6 +1130,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 149,
     statement:
@@ -977,6 +1205,22 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Taylor Expand P(rₖ + t·pᵏ) Modulo pᵏ⁺¹',
+        whyMove: 'Perturb $r_k$ by $t p^k$ (the general class congruent to $r_k \\pmod{p^k}$) and expand by the Binomial Theorem so every term of order $m \\ge 2$ drops out modulo $p^{k+1}$.',
+        lines: [
+          {
+            math: 'P(r_k + h) = P(r_k) + h P\'(r_k) + \\sum_{m=2}^{\\deg P} \\frac{P^{(m)}(r_k)}{m!}\\, h^m, \\qquad \\frac{P^{(m)}(r_k)}{m!} = \\sum_{d=m}^{\\deg P} c_d \\binom{d}{m} r_k^{d-m} \\in \\mathbb{Z}',
+            reason: 'Expanding each monomial $c_d(r_k + h)^d$ guarantees every Taylor coefficient is an integer with no $m!$ denominator.',
+          },
+          {
+            math: 'h = t p^k,\\; k \\ge 1,\\; m \\ge 2 \\implies mk \\ge 2k \\ge k + 1 \\implies p^{k+1} \\mid h^m',
+            reason: 'Every quadratic and higher perturbation term vanishes modulo $p^{k+1}$.',
+          },
+          {
+            math: 'P(r_k + t p^k) \\equiv P(r_k) + t p^k P\'(r_k) \\pmod{p^{k+1}}',
+            reason: 'Leaves a purely linear expression in the unknown base-$p$ digit $t$.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(r_k + t p^k) = P(r_k) + t p^k P\'(r_k) + \\sum_{m=2}^{\\deg P} \\frac{P^{(m)}(r_k)}{m!}\\, t^m p^{mk}',
           'k \\ge 1,\\; m \\ge 2 \\implies mk \\ge k + 1 \\implies P(r_k + t p^k) \\equiv P(r_k) + t p^k P\'(r_k) \\pmod{p^{k+1}}',
@@ -991,6 +1235,22 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Divide by pᵏ to Solve the Linear Lift Congruence',
+        whyMove: 'Because $p^k$ divides both $P(r_k)$ and $t p^k P\'(r_k)$, divide the entire congruence by $p^k$ to reduce lifting to a single linear congruence modulo $p$.',
+        lines: [
+          {
+            math: 'P(r_k) + t p^k P\'(r_k) \\equiv 0 \\pmod{p^{k+1}} \\iff t\\, P\'(r_k) \\equiv -\\frac{P(r_k)}{p^k} \\pmod{p}',
+            reason: 'Dividing the modulus and both sides by $p^k$ (Thm 4.3) exposes a linear congruence in $t \\pmod{p}$.',
+          },
+          {
+            math: 'p \\nmid P\'(r_k) \\xrightarrow{\\text{Thm 4.5}} t \\equiv -\\frac{P(r_k)}{p^k}\\,(P\'(r_k))^{-1} \\pmod{p} \\implies r_{k+1} \\equiv r_k - P(r_k)(P\'(r_k))^{-1} \\pmod{p^{k+1}}',
+            reason: 'Inverting $P\'(r_k)$ modulo $p$ fixes $t \\pmod{p}$ uniquely, producing Newton’s step modulo $p^{k+1}$.',
+            highlight: true,
+          },
+          {
+            math: 'r_{k+1} \\equiv r_k \\pmod{p} \\implies P\'(r_{k+1}) \\equiv P\'(r_k) \\not\\equiv 0 \\pmod{p}',
+            reason: 'Simplicity persists automatically at level $k + 1$, so induction lifts $r_k$ uniquely to every $p^m$.',
+          },
+        ],
         math: [
           'P(r_k) + t p^k P\'(r_k) \\equiv 0 \\pmod{p^{k+1}} \\iff t\\, P\'(r_k) \\equiv -\\frac{P(r_k)}{p^k} \\pmod{p}',
           'p \\nmid P\'(r_k) \\implies t \\equiv -\\frac{P(r_k)}{p^k}\\,(P\'(r_k))^{-1} \\pmod{p} \\quad (\\text{unique lift})',
@@ -1002,6 +1262,22 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Singular Case (p | P\'(rₖ)) and Generalized 2j + 1 Threshold',
+        whyMove: 'When $P\'(r_k) = p^j u$ ($p \\nmid u$) vanishes mod $p$, stepping by $t p^k$ leaves $0 \\cdot t$; shift the step size down to $t p^{k-j}$ so the linear term lands on $p^k u$ while quadratic terms still die whenever $2(k - j) \\ge k + 1$.',
+        lines: [
+          {
+            math: 'p \\mid P\'(r_k):\\quad 0 \\cdot t \\equiv -\\frac{P(r_k)}{p^k} \\pmod{p} \\implies \\begin{cases} p \\text{ lifts } (t \\in \\{0, \\dots, p-1\\}) & \\text{if } p^{k+1} \\mid P(r_k), \\\\ 0 \\text{ lifts} & \\text{if } p^{k+1} \\nmid P(r_k) \\end{cases}',
+            reason: 'In the standard step $r_k + t p^k$, the derivative term disappears mod $p$, so $t$ either is free or impossible.',
+          },
+          {
+            math: 'P\'(r) = p^j u \\; (p \\nmid u),\\; k \\ge 2j + 1:\\quad s := r + t p^{k-j} \\implies 2(k - j) \\ge k + 1',
+            reason: 'The condition $k \\ge 2j + 1$ is the exact threshold keeping $(t p^{k-j})^2 \\equiv 0 \\pmod{p^{k+1}}$.',
+          },
+          {
+            math: 'P(s) \\equiv P(r) + t p^k u \\equiv 0 \\pmod{p^{k+1}} \\iff t u \\equiv -\\frac{P(r)}{p^k} \\pmod{p}',
+            reason: 'Fixes $t \\pmod{p}$ and $s \\pmod{p^{k+1-j}}$ uniquely (giving $p^j$ classes mod $p^{k+1}$), and $k - j \\ge j + 1$ keeps $v_p(P\'(s)) = j$.',
+            highlight: true,
+          },
+        ],
         math: [
           'p \\mid P\'(r_k): \\quad 0 \\cdot t \\equiv -\\frac{P(r_k)}{p^k} \\pmod{p} \\implies \\begin{cases} p \\text{ lifts} & \\text{if } p^{k+1} \\mid P(r_k), \\\\ 0 \\text{ lifts} & \\text{if } p^{k+1} \\nmid P(r_k) \\end{cases}',
           'P\'(r) = p^j u \\; (p \\nmid u),\\; k \\ge 2j + 1: \\quad P(r + t p^{k-j}) \\equiv P(r) + t p^k u \\equiv 0 \\pmod{p^{k+1}} \\iff t u \\equiv -\\frac{P(r)}{p^k} \\pmod{p}',
@@ -1012,6 +1288,18 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Worked Lifts: √2 mod 7³ and Singular √1 mod 2⁴',
+        whyMove: 'Compare one simple lift ($p = 7$) against one singular lift ($p = 2, j = 1$) to see why the $2j + 1$ step shift $3 + 4t$ succeeds where $3 + 8t$ fails.',
+        lines: [
+          {
+            math: 'P(x) = x^2 - 2,\\; p = 7:\\quad r_1 = 3,\\; P\'(3) = 6 \\equiv -1 \\pmod{7},\\; t_1 \\equiv -(7/7)(-1)^{-1} = 1 \\implies r_2 = 10',
+            reason: 'Next step: $P(10) = 98 = 2 \\cdot 49$, so $t_2 \\equiv -2(-1)^{-1} = 2$ and $r_3 = 10 + 2(49) = 108$ ($108^2 - 2 = 34 \\cdot 7^3$).',
+            highlight: true,
+          },
+          {
+            math: 'P(x) = x^2 - 1,\\; p = 2,\\; j = 1:\\quad r = 3 \\pmod{8},\\; P(3 + 4t) = 8 + 24t + 16t^2 \\equiv 8(1 + t) \\pmod{16}',
+            reason: 'Requires $t \\equiv 1 \\pmod{2}$, giving $s = 3 + 4 = 7 \\pmod{8}$, i.e., $7$ and $15 \\pmod{16}$ ($7^2 - 1 = 48$, $15^2 - 1 = 224$).',
+          },
+        ],
         math: [
           'P(x) = x^2 - 2,\\; p = 7: \\quad r_1 = 3 \\xrightarrow{t=1} r_2 = 10 \\xrightarrow{t=2} r_3 = 108 \\quad (108^2 - 2 = 34 \\cdot 7^3)',
           'P(x) = x^2 - 1,\\; p = 2,\\; j = 1: \\quad r \\equiv 3 \\pmod{8},\\; P(3 + 4t) \\equiv 8(1 + t) \\pmod{16} \\implies t \\equiv 1 \\pmod{2} \\implies s \\equiv 7 \\pmod{8} \\; (7, 15 \\bmod 16)',

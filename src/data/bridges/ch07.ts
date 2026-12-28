@@ -20,6 +20,18 @@ export const CH07_BRIDGES: ProofItemData[] = [
     steps: [
       {
         label: '1. The two defining inequalities',
+        whyMove: 'Translate the opaque floor bracket $\\lfloor x \\rfloor = n$ into a linear double inequality or the canonical split $x = n + f$ so ordinary algebra applies.',
+        lines: [
+          {
+            math: '\\lfloor x \\rfloor = n \\iff n \\le x < n + 1 \\iff x - 1 < n \\le x \\qquad (n \\in \\mathbb{Z})',
+            reason: 'The left bound $n \\le x$ is non-strict while the right bound $x < n + 1$ is strict, pinning $n$ uniquely.',
+            highlight: true,
+          },
+          {
+            math: 'x = \\lfloor x \\rfloor + \\{x\\} \\; (0 \\le \\{x\\} < 1); \\qquad x = -2.3 \\implies \\lfloor -2.3 \\rfloor = -3,\\; \\{-2.3\\} = 0.7',
+            reason: 'Because $-3 \\le -2.3 < -2$, negative arguments round leftward on the number line and keep $\\{x\\} \\in [0, 1)$ nonnegative.',
+          },
+        ],
         math: [
           '\\lfloor x \\rfloor = n \\iff n \\le x < n + 1 \\iff x - 1 < n \\le x \\; (n \\in \\mathbb{Z}), \\qquad x = \\lfloor x \\rfloor + \\{x\\} \\; (0 \\le \\{x\\} < 1)',
         ],
@@ -30,6 +42,18 @@ export const CH07_BRIDGES: ProofItemData[] = [
       },
       {
         label: '2. Carry rule for the floor of a sum',
+        whyMove: 'Decompose both $x$ and $y$ into integer plus fractional parts so the non-additivity of $\\lfloor x + y \\rfloor$ reduces to a single carry bit $\\lfloor \\{x\\} + \\{y\\} \\rfloor \\in \\{0, 1\\}$.',
+        lines: [
+          {
+            math: 'x = \\lfloor x \\rfloor + \\{x\\},\\; y = \\lfloor y \\rfloor + \\{y\\} \\implies \\lfloor x + y \\rfloor = \\lfloor x \\rfloor + \\lfloor y \\rfloor + \\lfloor \\{x\\} + \\{y\\} \\rfloor',
+            reason: 'Integer-shift invariance pulls $\\lfloor x \\rfloor + \\lfloor y \\rfloor$ outside, leaving the bounded fractional sum $\\{x\\} + \\{y\\} \\in [0, 2)$.',
+          },
+          {
+            math: '\\lfloor \\{x\\} + \\{y\\} \\rfloor = \\begin{cases} 0 & \\text{if } \\{x\\} + \\{y\\} < 1, \\\\ 1 & \\text{if } \\{x\\} + \\{y\\} \\ge 1 \\end{cases}',
+            reason: 'Since $0 \\le \\{x\\} + \\{y\\} < 2$, the carry takes value $1$ if and only if the two fractional parts reach or cross $1$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\lfloor x + y \\rfloor = \\lfloor x \\rfloor + \\lfloor y \\rfloor + \\begin{cases} 0 & \\text{if } \\{x\\} + \\{y\\} < 1, \\\\ 1 & \\text{if } \\{x\\} + \\{y\\} \\ge 1 \\end{cases}',
         ],
@@ -40,6 +64,18 @@ export const CH07_BRIDGES: ProofItemData[] = [
       },
       {
         label: '3. Reflection identity ⌊x⌋ + ⌊−x⌋',
+        whyMove: 'Negate $x = n + f$ and borrow $1$ whenever $0 < f < 1$ so the negative fractional part $-f$ re-enters $[0, 1)$ as $1 - f$.',
+        lines: [
+          {
+            math: 'x = n \\in \\mathbb{Z} \\implies \\lfloor x \\rfloor + \\lfloor -x \\rfloor = n + (-n) = 0',
+            reason: 'Integers stay fixed under floor and cancel cleanly with their negatives.',
+          },
+          {
+            math: 'x = n + f \\; (0 < f < 1) \\implies -x = (-n - 1) + (1 - f) \\implies \\lfloor x \\rfloor + \\lfloor -x \\rfloor = n + (-n - 1) = -1',
+            reason: 'Because $0 < 1 - f < 1$, uniqueness of the split locks $\\lfloor -x \\rfloor = -n - 1$, driving Gauss’s sum (Thm 7.7) and Beatty’s Theorem (Thm 7.10).',
+            highlight: true,
+          },
+        ],
         math: [
           '\\lfloor x \\rfloor + \\lfloor -x \\rfloor = \\begin{cases} 0 & \\text{if } x \\in \\mathbb{Z}, \\\\ -1 & \\text{if } x \\notin \\mathbb{Z} \\end{cases}',
         ],
@@ -49,6 +85,18 @@ export const CH07_BRIDGES: ProofItemData[] = [
       },
       {
         label: '4. Integer shifts and counting multiples',
+        whyMove: 'Extract whole integers freely from any floor bracket and tie $\\lfloor N/d \\rfloor$ directly to counting multiples of $d$ in $\\{1, \\dots, N\\}$.',
+        lines: [
+          {
+            math: '\\lfloor x \\rfloor \\le x < \\lfloor x \\rfloor + 1 \\iff \\lfloor x \\rfloor + m \\le x + m < (\\lfloor x \\rfloor + m) + 1 \\implies \\lfloor x + m \\rfloor = \\lfloor x \\rfloor + m',
+            reason: 'Shifting by any integer $m \\in \\mathbb{Z}$ moves the unit interval without changing the fractional part $\\{x\\}$.',
+          },
+          {
+            math: '1 \\le qd \\le N \\iff 1 \\le q \\le \\frac{N}{d} \\iff 1 \\le q \\le \\left\\lfloor \\frac{N}{d} \\right\\rfloor',
+            reason: 'Because $q$ is an integer, the multiples $d, 2d, \\dots, \\lfloor N/d \\rfloor d$ number $\\lfloor N/d \\rfloor$ for all $N \\in \\mathbb{Z}_{\\ge 0}$ and $d \\in \\mathbb{Z}_{>0}$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\lfloor x + m \\rfloor = \\lfloor x \\rfloor + m \\; (\\forall m \\in \\mathbb{Z}), \\qquad \\#\\{k \\in \\{1, \\dots, N\\} : d \\mid k\\} = \\left\\lfloor \\frac{N}{d} \\right\\rfloor \\; (N \\in \\mathbb{Z}_{\\ge 0},\\; d \\in \\mathbb{Z}_{>0})',
         ],
@@ -87,6 +135,18 @@ export const CH07_BRIDGES: ProofItemData[] = [
     steps: [
       {
         label: '1. Interpret each floor term as a vertical column',
+        whyMove: 'Translate the algebraic sum $\\sum_{k=1}^N \\lfloor N/k \\rfloor$ into a geometric lattice set $H_N$ under the hyperbola $y = N/x$ so two-way slicing and symmetry become visible.',
+        lines: [
+          {
+            math: 'H_N := \\bigl\\{(x, y) \\in \\mathbb{Z}_{>0}^2 : xy \\le N\\bigr\\}',
+            reason: 'Collect every positive first-quadrant lattice point lying on or below the hyperbola $xy = N$.',
+          },
+          {
+            math: 'x = k \\implies 1 \\le y \\le \\frac{N}{k} \\implies \\#\\{y \\in \\mathbb{Z}_{>0} : ky \\le N\\} = \\left\\lfloor \\frac{N}{k} \\right\\rfloor \\implies |H_N| = \\sum_{k=1}^{N} \\left\\lfloor \\frac{N}{k} \\right\\rfloor',
+            reason: 'Summing vertical column heights across $k = 1, 2, \\dots, N$ equates $|H_N|$ with the floor sum.',
+            highlight: true,
+          },
+        ],
         math: [
           'H_N := \\bigl\\{(x, y) \\in \\mathbb{Z}_{>0}^2 : xy \\le N\\bigr\\}, \\qquad \\#\\{y \\in \\mathbb{Z}_{>0} : y \\le N/k\\} = \\left\\lfloor \\frac{N}{k} \\right\\rfloor',
         ],
@@ -96,6 +156,18 @@ export const CH07_BRIDGES: ProofItemData[] = [
       },
       {
         label: '2. Slice Hₙ along hyperbolas xy = n to obtain ∑ τ(n)',
+        whyMove: 'Regroup the same set $H_N$ by the value of the product $n = xy$ so each level curve counts divisor pairs of $n$.',
+        lines: [
+          {
+            math: 'H_N = \\bigsqcup_{n=1}^{N} \\bigl\\{(x, y) \\in \\mathbb{Z}_{>0}^2 : xy = n\\bigr\\}',
+            reason: 'Every point $(x, y) \\in H_N$ determines a unique product $n = xy \\in \\{1, \\dots, N\\}$.',
+          },
+          {
+            math: '\\bigl|\\{(x, y) : xy = n\\}\\bigr| = \\tau(n) \\implies \\sum_{k=1}^{N} \\left\\lfloor \\frac{N}{k} \\right\\rfloor = |H_N| = \\sum_{n=1}^{N} \\tau(n)',
+            reason: 'Each divisor $x \\mid n$ fixes $y = n/x$ uniquely, equating the column floor sum with $\\sum_{n=1}^N \\tau(n)$ (Thm 7.8).',
+            highlight: true,
+          },
+        ],
         math: [
           'H_N = \\bigsqcup_{n=1}^{N} \\bigl\\{(x, y) \\in \\mathbb{Z}_{>0}^2 : xy = n\\bigr\\} \\implies \\sum_{k=1}^{N} \\left\\lfloor \\frac{N}{k} \\right\\rfloor = |H_N| = \\sum_{n=1}^{N} \\tau(n)',
         ],
@@ -106,6 +178,22 @@ export const CH07_BRIDGES: ProofItemData[] = [
       },
       {
         label: '3. Split across y = x at s = ⌊√N⌋ into two strips and a square',
+        whyMove: 'Exploit the reflection symmetry $(x, y) \\leftrightarrow (y, x)$ of $xy \\le N$ by cutting at $s = \\lfloor \\sqrt{N} \\rfloor$, where no point can miss both strips.',
+        lines: [
+          {
+            math: 's := \\lfloor \\sqrt{N} \\rfloor \\implies (s + 1)^2 > N \\implies \\forall\\, (x, y) \\in H_N:\\; x \\le s \\;\\lor\\; y \\le s',
+            reason: 'If both $x \\ge s + 1$ and $y \\ge s + 1$, then $xy \\ge (s + 1)^2 > N$, so $W_x := \\{x \\le s\\}$ and $W_y := \\{y \\le s\\}$ cover $H_N$.',
+          },
+          {
+            math: '(x, y) \\leftrightarrow (y, x) \\implies |W_x| = |W_y| = \\sum_{k=1}^{s} \\left\\lfloor \\frac{N}{k} \\right\\rfloor',
+            reason: 'Swapping coordinates maps $W_x$ bijectively onto $W_y$, giving both wings the exact same size.',
+          },
+          {
+            math: 'x, y \\le s \\implies xy \\le s^2 \\le N \\implies W_x \\cap W_y = \\{1, \\dots, s\\}^2 \\implies |W_x \\cap W_y| = s^2',
+            reason: 'Every point in the $s \\times s$ corner square lies under $xy \\le N$, so the overlap is the full square of size $s^2$.',
+            highlight: true,
+          },
+        ],
         math: [
           's := \\lfloor \\sqrt{N} \\rfloor, \\qquad W_x := \\{(x, y) \\in H_N : x \\le s\\}, \\qquad W_y := \\{(x, y) \\in H_N : y \\le s\\}',
           '(x, y) \\leftrightarrow (y, x) \\implies |W_x| = |W_y| = \\sum_{k=1}^{s} \\left\\lfloor \\frac{N}{k} \\right\\rfloor, \\qquad W_x \\cap W_y = \\{1, \\dots, s\\}^2',
@@ -120,6 +208,18 @@ export const CH07_BRIDGES: ProofItemData[] = [
       },
       {
         label: '4. Reduce O(N) terms to O(√N) via Inclusion-Exclusion',
+        whyMove: 'Combine the two symmetric wings and subtract the double-counted overlap square once to compress $N$ terms down to $\\lfloor \\sqrt{N} \\rfloor$ terms.',
+        lines: [
+          {
+            math: '\\sum_{n=1}^{N} \\tau(n) = |W_x \\cup W_y| = |W_x| + |W_y| - |W_x \\cap W_y| = 2\\sum_{k=1}^{\\lfloor\\sqrt{N}\\rfloor} \\left\\lfloor \\frac{N}{k} \\right\\rfloor - \\lfloor \\sqrt{N} \\rfloor^2',
+            reason: 'Two-set inclusion-exclusion subtracts the $s^2$ corner points counted by both wings, shrinking $N$ divisions to $\\lfloor \\sqrt{N} \\rfloor$.',
+            highlight: true,
+          },
+          {
+            math: 'N = 10000:\\; s = 100 \\text{ terms instead of } 10000; \\qquad \\sum_{n=1}^{N} \\tau(n) \\equiv \\lfloor \\sqrt{N} \\rfloor \\pmod{2}',
+            reason: 'Reducing modulo $2$ cancels the doubled wing and leaves $-s^2 \\equiv s \\pmod{2}$, previewing Thm 7.9.',
+          },
+        ],
         math: [
           '\\sum_{n=1}^{N} \\tau(n) = |W_x| + |W_y| - |W_x \\cap W_y| = 2\\sum_{k=1}^{\\lfloor\\sqrt{N}\\rfloor} \\left\\lfloor \\frac{N}{k} \\right\\rfloor - \\lfloor \\sqrt{N} \\rfloor^2',
         ],

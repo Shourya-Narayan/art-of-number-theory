@@ -21,6 +21,19 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Express f(n) as a divisor sum of a mod-3 character χ',
+        whyMove:
+          'Neither $f_1(n)$ nor $f_2(n)$ is multiplicative on its own; encoding their difference as a single divisor sum $\\sum_{d \\mid n} \\chi(d)$ prepares us to apply Theorem 6.9 without divisor casework.',
+        lines: [
+          {
+            math: '\\chi(d) := \\begin{cases} 1 & \\text{if } d \\equiv 1 \\pmod{3}, \\\\ -1 & \\text{if } d \\equiv 2 \\pmod{3}, \\\\ 0 & \\text{if } 3 \\mid d \\end{cases}',
+            reason: 'Assign weight $+1, -1, 0$ according to the residue class of $d$ modulo $3$.',
+          },
+          {
+            math: 'f(n) = f_1(n) - f_2(n) = \\sum_{\\substack{d \\mid n \\\\ d \\equiv 1 \\pmod{3}}} 1 - \\sum_{\\substack{d \\mid n \\\\ d \\equiv 2 \\pmod{3}}} 1 = \\sum_{d \\mid n} \\chi(d)',
+            reason: 'Combine both divisor counts into one sum over all positive divisors $d \\mid n$ weighted by $\\chi(d)$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\chi(d) := \\begin{cases} 1 & d \\equiv 1 \\pmod{3}, \\\\ -1 & d \\equiv 2 \\pmod{3}, \\\\ 0 & 3 \\mid d, \\end{cases} \\qquad f(n) = f_1(n) - f_2(n) = \\sum_{d \\mid n} \\chi(d)',
         ],
@@ -31,6 +44,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Prove χ is completely multiplicative, so f is multiplicative',
+        whyMove:
+          'Check $\\chi(ab) = \\chi(a)\\chi(b)$ on the $3 \\times 3$ residue multiplication table modulo $3$; once $\\chi$ is multiplicative, Theorem 6.9 yields multiplicativity of $f = \\chi * \\mathbf{1}$ directly.',
+        lines: [
+          {
+            math: '3 \\mid ab \\iff (3 \\mid a \\text{ or } 3 \\mid b) \\implies \\chi(ab) = 0 = \\chi(a)\\chi(b)',
+            reason: 'Primality of $3$ handles every pair where at least one factor is divisible by $3$.',
+          },
+          {
+            math: '1 \\cdot 1 \\equiv 1,\\quad 1 \\cdot 2 \\equiv 2,\\quad 2 \\cdot 2 \\equiv 1 \\pmod{3} \\implies \\chi(ab) = \\chi(a)\\chi(b) \\; (3 \\nmid a, b)',
+            reason: 'Check the nonzero classes mod $3$: $(+1)(+1) = +1$, $(+1)(-1) = -1$, and $(-1)(-1) = +1$.',
+          },
+          {
+            math: '\\chi \\text{ completely multiplicative} \\xrightarrow{\\text{Thm 6.9}} f(n) = \\sum_{d \\mid n} \\chi(d) \\text{ is multiplicative}',
+            reason: 'Since $\\chi(1) = 1$, Theorem 6.9 guarantees $f(mn) = f(m)f(n)$ whenever $\\gcd(m, n) = 1$.',
+            highlight: true,
+          },
+        ],
         math: ['\\chi(ab) = \\chi(a)\\chi(b) \\;\\forall a, b \\in \\mathbb{N} \\xrightarrow{\\text{Thm 6.9}} f = \\chi * \\mathbf{1} \\text{ is multiplicative}'],
         note: 'Checking the $3 \\times 3$ multiplication table modulo $3$ ($1 \\cdot 1 \\equiv 1$, $1 \\cdot 2 \\equiv 2$, $2 \\cdot 2 \\equiv 1$, and $0 \\cdot x \\equiv 0$) confirms $\\chi(ab) = \\chi(a)\\chi(b)$ for all $a, b$. By Thm 6.9, $f = \\sum_{d\\mid n} \\chi(d)$ is multiplicative.',
         isKeyManipulation: true,
@@ -39,6 +69,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Compute f(p^k) across the three prime classes mod 3',
+        whyMove:
+          'Evaluate $f$ on a single prime power $p^k$ in each of the three mod-$3$ classes so any composite argument in part (b) factors into known prime-power values.',
+        lines: [
+          {
+            math: 'p = 3:\\quad f(3^k) = \\chi(1) + \\sum_{j=1}^k \\chi(3^j) = 1 + 0 = 1',
+            reason: 'Every positive power of $3$ has $\\chi(3^j) = 0$, leaving only the $d = 1$ term.',
+          },
+          {
+            math: 'p \\equiv 1 \\pmod{3}:\\quad \\chi(p^j) = 1^j = 1 \\implies f(p^k) = \\sum_{j=0}^k 1 = k + 1',
+            reason: 'Every power of a $1 \\pmod{3}$ prime stays $1 \\pmod{3}$, contributing $+1$ for each $0 \\le j \\le k$.',
+          },
+          {
+            math: 'p \\equiv 2 \\pmod{3}:\\quad \\chi(p^j) = (-1)^j \\implies f(p^k) = \\sum_{j=0}^k (-1)^j = \\begin{cases} 1 & \\text{if } k \\text{ is even,} \\\\ 0 & \\text{if } k \\text{ is odd} \\end{cases}',
+            reason: 'Powers of a $2 \\pmod{3}$ prime alternate sign, canceling in pairs when $k$ is odd and leaving $1$ when $k$ is even.',
+            highlight: true,
+          },
+        ],
         math: [
           'f(3^k) = 1 + 0 + \\cdots + 0 = 1, \\qquad f(p^k) = k + 1 \\; (p \\equiv 1 \\pmod{3})',
           'f(p^k) = \\sum_{j=0}^k (-1)^j = \\begin{cases} 1 & k \\text{ even}, \\\\ 0 & k \\text{ odd} \\end{cases} \\quad (p \\equiv 2 \\pmod{3})',
@@ -49,6 +96,22 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Part (b): Evaluate f(5^2022) and f(21^2022)',
+        lines: [
+          {
+            math: '5 \\equiv 2 \\pmod{3},\\; 2022 \\text{ even} \\implies f(5^{2022}) = 1',
+            reason: 'Apply the $p \\equiv 2 \\pmod{3}$ formula from Step 3 with the even exponent $k = 2022$.',
+            highlight: true,
+          },
+          {
+            math: '21^{2022} = 3^{2022} \\cdot 7^{2022},\\; \\gcd(3^{2022}, 7^{2022}) = 1 \\implies f(21^{2022}) = f(3^{2022})\\,f(7^{2022})',
+            reason: 'Factor $21^{2022}$ into coprime prime powers and split $f$ via part (a).',
+          },
+          {
+            math: 'f(3^{2022}) = 1,\\; 7 \\equiv 1 \\pmod{3} \\implies f(7^{2022}) = 2022 + 1 = 2023 \\implies f(21^{2022}) = 1 \\cdot 2023 = 2023',
+            reason: 'Substitute both prime-power evaluations from Step 3 to complete part (b).',
+            highlight: true,
+          },
+        ],
         math: [
           '5 \\equiv 2 \\pmod{3},\\; 2022 \\text{ even} \\implies f(5^{2022}) = 1',
           '21^{2022} = 3^{2022} \\cdot 7^{2022} \\implies f(21^{2022}) = f(3^{2022})\\,f(7^{2022}) = 1 \\cdot (2022 + 1) = 2023',
@@ -90,6 +153,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Factor 2023 and list all exponent multisets',
+        whyMove:
+          'Start by factoring the target divisor count $2023$: Theorem 6.2(1) converts every unordered factorization of $2023$ into integers $\\ge 2$ into a complete catalog of admissible prime-exponent signatures.',
+        lines: [
+          {
+            math: '2023 = 7 \\cdot 289 = 7 \\cdot 17^2 \\qquad (7 \\text{ and } 17 \\text{ prime})',
+            reason: 'Factor $2023$ into primes by checking small prime divisors ($2023 = 7 \\cdot 289 = 7 \\cdot 17^2$).',
+          },
+          {
+            math: '\\tau(n) = \\prod_{i=1}^r (e_i + 1) = 7 \\cdot 17^2 \\implies (e_1 + 1, \\dots, e_r + 1) \\in \\bigl\\{(2023),\\; (7, 289),\\; (17, 119),\\; (7, 17, 17)\\bigr\\}',
+            reason: 'List all four unordered factorizations of $7 \\cdot 17^2$ into integers $\\ge 2$.',
+          },
+          {
+            math: '\\text{Allowed exponent multisets } \\{e_i\\}:\\; \\{2022\\},\\; \\{6, 288\\},\\; \\{16, 118\\},\\; \\{6, 16, 16\\}',
+            reason: 'Subtract $1$ from each factor to obtain the four possible prime-exponent shapes of $n \\in S$.',
+            highlight: true,
+          },
+        ],
         math: [
           '2023 = 7 \\cdot 17^2 = 7 \\cdot 289, \\qquad \\tau(n) = \\prod_{i=1}^r (e_i + 1) = 2023',
           '\\text{Allowed } \\{e_i\\}:\\; \\{2022\\},\\; \\{6, 288\\},\\; \\{16, 118\\},\\; \\{6, 16, 16\\}',
@@ -101,6 +181,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Classify each exponent multiset as cube vs non-cube',
+        whyMove:
+          'Test every exponent multiset modulo $3$: an integer is a perfect cube if and only if every prime exponent is divisible by $3$, splitting the four shapes cleanly into cube and non-cube templates.',
+        lines: [
+          {
+            math: 'n = \\prod_{i=1}^r p_i^{e_i} \\text{ is a cube} \\iff 3 \\mid e_i \\text{ for all } i',
+            reason: 'Use the prime-exponent characterization of perfect cubes from unique factorization.',
+          },
+          {
+            math: '\\{2022\\}:\\; 2022 = 3 \\cdot 674; \\qquad \\{6, 288\\}:\\; 6 = 3 \\cdot 2,\\; 288 = 3 \\cdot 96 \\implies \\text{both are cubes}',
+            reason: 'Every exponent in $\\{2022\\}$ and $\\{6, 288\\}$ is divisible by $3$, so every integer of these shapes is a cube.',
+          },
+          {
+            math: '\\{16, 118\\}:\\; 16 \\equiv 1 \\pmod{3}; \\qquad \\{6, 16, 16\\}:\\; 16 \\equiv 1 \\pmod{3} \\implies \\text{exact two non-cube shapes}',
+            reason: 'Only shapes containing exponent $16$ fail divisibility by $3$ and produce non-cubes.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{Cubes (all } 3 \\mid e_i\\text{): } \\{2022\\} \\; (3 \\mid 2022), \\quad \\{6, 288\\} \\; (3 \\mid 6, 288)',
           '\\text{Non-cubes: } \\{16, 118\\} \\; (3 \\nmid 16), \\quad \\{6, 16, 16\\} \\; (3 \\nmid 16)',
@@ -112,6 +209,27 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Count all distinct non-cubes built from primes ≤ 11',
+        whyMove:
+          'With only five primes $\\{2, 3, 5, 7, 11\\}$ available, count the exact number of integers matching the two non-cube templates, dividing by $2!$ where two exponents coincide.',
+        lines: [
+          {
+            math: 'P := \\{p \\text{ prime} : p \\le 11\\} = \\{2, 3, 5, 7, 11\\}, \\qquad |P| = 5',
+            reason: 'List all primes not exceeding $11$; every prime factor of $n \\in S$ must come from this $5$-element set.',
+          },
+          {
+            math: '\\text{Shape } p^{16} q^{118} \\; (p \\ne q):\\quad 5 \\cdot 4 = 20 \\text{ distinct integers}',
+            reason: 'Because $16 \\ne 118$, choosing an ordered pair $(p, q)$ of distinct primes from $P$ gives $20$ numbers.',
+          },
+          {
+            math: '\\text{Shape } p^6 q^{16} r^{16} \\; (p, q, r \\text{ distinct}):\\quad 5 \\cdot \\binom{4}{2} = 5 \\cdot 6 = 30 \\text{ distinct integers}',
+            reason: 'Choose $p$ in $5$ ways and the unordered pair $\\{q, r\\}$ (sharing equal exponent $16$) in $\\binom{4}{2} = 6$ ways.',
+          },
+          {
+            math: '\\#\\{\\text{all eligible non-cubes}\\} = 20 + 30 = 50',
+            reason: 'The two non-cube templates are disjoint (different $\\omega(n)$), giving exactly $50$ possible non-cubes.',
+            highlight: true,
+          },
+        ],
         math: [
           'P = \\{2, 3, 5, 7, 11\\} \\; (|P| = 5)',
           '\\text{Type } p^{16} q^{118}:\\; 5 \\cdot 4 = 20, \\qquad \\text{Type } p^6 q^{16} r^{16}:\\; 5 \\cdot \\binom{4}{2} = 30',
@@ -123,6 +241,17 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Pigeonhole finish: 51 > 50 forces at least one cube',
+        lines: [
+          {
+            math: '\\{n \\in S : n \\text{ non-cube}\\} \\subseteq \\{\\text{all eligible non-cubes}\\} \\implies \\bigl|\\{n \\in S : n \\text{ non-cube}\\}\\bigr| \\le 50',
+            reason: 'Every non-cube element of $S$ must come from the $50$-element pool counted in Step 3.',
+          },
+          {
+            math: '|S| = 51 > 50 \\implies \\exists\\, n \\in S \\text{ with } n = m^3',
+            reason: 'By the Pigeonhole Principle, $51$ distinct integers cannot all lie inside $50$ non-cubes, forcing a perfect cube.',
+            highlight: true,
+          },
+        ],
         math: ['|S| = 51 > 50 = \\#\\{\\text{all possible non-cubes}\\} \\implies \\exists\\, n \\in S \\text{ with } n = m^3'],
         note: 'Because there exist at most $50$ distinct non-cube positive integers satisfying the divisor and prime constraints, any set $S$ of $51$ distinct integers must contain at least one cube.',
         tag: 'pigeon-51',
@@ -158,6 +287,19 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Invoke the divisor-product formula from Thm 6.3(1)',
+        whyMove:
+          'Instead of guessing prime factorizations for $\\tau(n) = 27$, invoke Theorem 6.3(1) directly: pairing $d$ with $n/d$ expresses the entire divisor product purely in terms of $n$ and $\\tau(n)$.',
+        lines: [
+          {
+            math: 'P := \\prod_{d \\mid n} d \\implies P^2 = \\left(\\prod_{d \\mid n} d\\right)\\left(\\prod_{d \\mid n} \\frac{n}{d}\\right) = \\prod_{d \\mid n} n = n^{\\tau(n)}',
+            reason: 'Multiply $P$ by its reversed product over complementary divisors $n/d$ so every factor collapses to $n$.',
+          },
+          {
+            math: '\\tau(n) = 27 \\implies P = n^{\\tau(n)/2} = n^{27/2}',
+            reason: 'Take the positive square root via Theorem 6.3(1) and substitute $\\tau(n) = 27$.',
+            highlight: true,
+          },
+        ],
         math: ['P = \\prod_{d \\mid n} d = n^{\\tau(n)/2} = n^{27/2}'],
         note: 'Instead of guessing what the $27$ divisors look like, pair each $d$ with its partner $n/d$: every pair multiplies to $n$, giving $P^2 = n^{27}$ and hence $P = n^{27/2}$ in one line.',
         isKeyManipulation: true,
@@ -166,6 +308,17 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Confirm integrality via odd τ(n) ⇒ n is a square',
+        lines: [
+          {
+            math: '\\tau(n) = 27 \\text{ is odd} \\xrightarrow{\\text{Thm 6.3(2)}} n = m^2 \\text{ for some } m \\in \\mathbb{N}',
+            reason: 'An odd divisor count forces $n$ to be a perfect square, so $\\sqrt{n} = m$ is an integer.',
+          },
+          {
+            math: 'P = n^{13} \\cdot \\sqrt{n} = n^{13} \\cdot n^{1/2} = n^{27/2} = m^{27} \\in \\mathbb{N}',
+            reason: 'The $26$ non-central divisors form $13$ pairs multiplying to $n$, and multiplying by $\\sqrt{n}$ gives $n^{27/2}$.',
+            highlight: true,
+          },
+        ],
         math: ['\\tau(n) = 27 \\text{ (odd)} \\implies n = m^2 \\implies P = (m^2)^{27/2} = m^{27} \\in \\mathbb{N}'],
         note: 'The $26$ divisors other than $\\sqrt{n} = m$ form $13$ complementary pairs each multiplying to $n$, contributing $n^{13}$; multiplying by the unmatched middle divisor $\\sqrt{n} = n^{1/2}$ gives $n^{13} \\cdot n^{1/2} = n^{27/2}$.',
         tag: 'middle-div',
@@ -173,6 +326,13 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Select the exact MCQ option',
+        lines: [
+          {
+            math: 'P = n^{27/2} \\quad \\Longrightarrow \\quad \\text{Correct option: (C) } n^{27/2}',
+            reason: 'Match $n^{27/2}$ to option (C), rejecting (A) $n^{13}$ (drops $\\sqrt{n}$) and (D) $n^{14}$ (overcounts $\\sqrt{n}$ as $n$).',
+            highlight: true,
+          },
+        ],
         math: ['\\text{Correct option: (C) } n^{27/2}'],
         note: 'Beware the distractors: option (A), $n^{13}$, drops the unpaired central divisor $\\sqrt{n}$, while option (D), $n^{14}$, overcounts $\\sqrt{n}$ as a full factor of $n$.',
         tag: 'opt-c',
@@ -207,6 +367,19 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Factor out 1/n from the reciprocal sum',
+        whyMove:
+          'Put the reciprocal sum over the common denominator $n$ by factoring out $1/n$: this replaces each fraction $1/d_i$ with the integer complementary divisor $n/d_i$.',
+        lines: [
+          {
+            math: '\\frac{1}{d_i} = \\frac{1}{n} \\cdot \\frac{n}{d_i} \\qquad (1 \\le i \\le k)',
+            reason: 'Multiply numerator and denominator of each reciprocal by $n$ so $n/d_i$ is an integer divisor of $n$.',
+          },
+          {
+            math: '\\sum_{i=1}^k \\frac{1}{d_i} = \\frac{1}{n} \\sum_{i=1}^k \\frac{n}{d_i}',
+            reason: 'Pull the common factor $1/n$ outside the finite sum.',
+            highlight: true,
+          },
+        ],
         math: ['\\sum_{i=1}^k \\frac{1}{d_i} = \\frac{1}{n} \\sum_{i=1}^k \\frac{n}{d_i}'],
         note: 'Pulling $1/n$ outside converts every fraction $1/d_i$ into the integer complementary divisor $n/d_i$.',
         tag: 'pull-n',
@@ -214,6 +387,19 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Re-index using divisor-set symmetry',
+        whyMove:
+          'Use the complementary involution $d \\mapsto n/d$ (Thm 6.3(3)) so the numerator sum $\\sum n/d_i$ collapses directly to the given divisor sum $\\sigma(n) = 72$ without needing the factorization of $n$.',
+        lines: [
+          {
+            math: '1 = d_1 < d_2 < \\cdots < d_k = n \\implies \\left\\{\\frac{n}{d_1}, \\frac{n}{d_2}, \\dots, \\frac{n}{d_k}\\right\\} = \\{d_k, d_{k-1}, \\dots, d_1\\}',
+            reason: 'The involution $d \\mapsto n/d$ reverses the ordered list of all positive divisors of $n$.',
+          },
+          {
+            math: '\\sum_{i=1}^k \\frac{n}{d_i} = \\sum_{i=1}^k d_i = \\sigma(n) = 72 \\implies \\sum_{i=1}^k \\frac{1}{d_i} = \\frac{72}{n}',
+            reason: 'Substitute the given sum $d_1 + \\cdots + d_k = 72$ to express the reciprocal sum as $72/n$.',
+            highlight: true,
+          },
+        ],
         math: ['\\left\\{\\frac{n}{d_1}, \\frac{n}{d_2}, \\dots, \\frac{n}{d_k}\\right\\} = \\{d_k, d_{k-1}, \\dots, d_1\\} \\implies \\sum_{i=1}^k \\frac{n}{d_i} = \\sigma(n) = 72'],
         note: 'By Thm 6.3(3), the complementary divisors are simply the divisors of $n$ in reverse order, so their sum is still $\\sigma(n) = 72$.',
         isKeyManipulation: true,
@@ -222,6 +408,17 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Verify with actual integers n having σ(n) = 72',
+        lines: [
+          {
+            math: 'n = 30:\\; \\sigma(30) = (1 + 2)(1 + 3)(1 + 5) = 72, \\qquad \\sum_{d \\mid 30} \\frac{1}{d} = \\frac{72}{30} = \\frac{12}{5}',
+            reason: 'Check the identity on $n = 30$, a composite integer with $\\sigma(30) = 72$.',
+          },
+          {
+            math: 'n = 71 \\text{ prime}:\\; \\sigma(71) = 72, \\qquad 1 + \\frac{1}{71} = \\frac{72}{71} \\implies \\text{Correct option: (C) } \\frac{72}{n}',
+            reason: 'Different values of $n$ give different fractions, confirming option (C) $\\frac{72}{n}$ is the unique formula in $n$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\sum_{i=1}^k \\frac{1}{d_i} = \\frac{72}{n} \\quad \\Longrightarrow \\quad \\text{Correct option: (C)}',
           '\\text{Check } n = 30 \\; (\\sigma(30)=72):\\; \\sum_{d\\mid 30} \\frac{1}{d} = \\frac{72}{30} = \\frac{12}{5}; \\quad n = 71:\\; 1 + \\frac{1}{71} = \\frac{72}{71}',
@@ -260,6 +457,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Factor 2019 = 3 · 673 and verify 673 is prime',
+        whyMove:
+          'Computing $\\Phi_1(2019^{2019}) = \\tau(2019^{2019})$ requires the complete prime factorization of $2019$; after dividing out $3$, check primality of $673$ up to $\\lfloor\\sqrt{673}\\rfloor = 25$ so no hidden prime factor alters the entire chain.',
+        lines: [
+          {
+            math: '2 + 0 + 1 + 9 = 12 \\implies 3 \\mid 2019 \\implies 2019 = 3 \\cdot 673',
+            reason: 'Pull out the factor $3$ via the digit-sum test to expose the cofactor $673$.',
+          },
+          {
+            math: '25^2 = 625 < 673 < 676 = 26^2 \\implies \\text{test primes } p \\in \\{2, 3, 5, 7, 11, 13, 17, 19, 23\\}',
+            reason: 'By Theorem 2.4, $673$ is prime if no prime up to $\\lfloor\\sqrt{673}\\rfloor = 25$ divides it.',
+          },
+          {
+            math: 'p \\nmid 673 \\; (\\forall p \\le 23) \\implies 673 \\text{ is prime} \\implies 2019^{2019} = 3^{2019} \\cdot 673^{2019}',
+            reason: 'All nine trial divisions leave nonzero remainders, confirming the prime factorization of $2019^{2019}$.',
+            highlight: true,
+          },
+        ],
         math: ['2019 = 3 \\cdot 673, \\qquad \\lfloor\\sqrt{673}\\rfloor = 25, \\qquad p \\in \\{2,3,5,7,11,13,17,19,23\\} \\implies p \\nmid 673'],
         note: 'Quick checks: $673 = 7\\cdot 96+1$, $11\\cdot 61+2$, $13\\cdot 51+10$, $17\\cdot 39+10$, $19\\cdot 35+8$, $23\\cdot 29+6$. Thus $673$ is prime and $2019^{2019} = 3^{2019} \\cdot 673^{2019}$.',
         isKeyManipulation: true,
@@ -268,6 +482,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. First two iterates: Φ₁ and Φ₂',
+        whyMove:
+          'Apply Theorem 6.2(1) to shrink $2019^{2019}$ down to $2020^2$ in one step, then prime-factor $2020$ carefully (confirming $101$ is prime) to compute $\\Phi_2$.',
+        lines: [
+          {
+            math: '\\Phi_1(2019^{2019}) = \\tau(3^{2019} \\cdot 673^{2019}) = (2019 + 1)(2019 + 1) = 2020^2',
+            reason: 'Apply $\\tau(\\prod p_i^{e_i}) = \\prod (e_i + 1)$ to the prime factorization from Step 1.',
+          },
+          {
+            math: '2020 = 20 \\cdot 101 = 2^2 \\cdot 5 \\cdot 101 \\; (101 \\text{ prime}) \\implies 2020^2 = 2^4 \\cdot 5^2 \\cdot 101^2',
+            reason: 'Verify $101$ is prime (not divisible by $2, 3, 5, 7$) and double each exponent for $2020^2$.',
+          },
+          {
+            math: '\\Phi_2(2019^{2019}) = \\tau(2^4 \\cdot 5^2 \\cdot 101^2) = (4 + 1)(2 + 1)(2 + 1) = 5 \\cdot 3 \\cdot 3 = 45',
+            reason: 'Evaluate the second iterate cleanly to land on the small integer $45$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\Phi_1(2019^{2019}) = \\tau(3^{2019} \\cdot 673^{2019}) = (2019 + 1)(2019 + 1) = 2020^2',
           '2020 = 2^2 \\cdot 5 \\cdot 101 \\implies 2020^2 = 2^4 \\cdot 5^2 \\cdot 101^2 \\implies \\Phi_2 = (4+1)(2+1)(2+1) = 45',
@@ -279,6 +510,21 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Remaining iterates Φ₃ through Φ₆',
+        lines: [
+          {
+            math: '\\Phi_3 = \\tau(45) = \\tau(3^2 \\cdot 5) = (2 + 1)(1 + 1) = 6',
+            reason: 'Factor $45 = 3^2 \\cdot 5$ to obtain the third iterate $\\Phi_3 = 6$.',
+          },
+          {
+            math: '\\Phi_4 = \\tau(6) = \\tau(2 \\cdot 3) = 4, \\qquad \\Phi_5 = \\tau(4) = \\tau(2^2) = 3',
+            reason: 'Apply $\\tau$ twice more: $6 \\mapsto 4$ and $4 \\mapsto 3$ (not yet $2$).',
+          },
+          {
+            math: '\\Phi_6 = \\tau(3) = 2',
+            reason: 'Since $3$ is prime, $\\tau(3) = 2$ reaches the fixed point $2$ on the sixth application.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\Phi_3 = \\tau(45) = \\tau(3^2 \\cdot 5) = 3 \\cdot 2 = 6',
           '\\Phi_4 = \\tau(6) = \\tau(2 \\cdot 3) = 4, \\qquad \\Phi_5 = \\tau(4) = \\tau(2^2) = 3, \\qquad \\Phi_6 = \\tau(3) = 2',
@@ -289,6 +535,17 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Conclude minimum k = 6',
+        lines: [
+          {
+            math: '2019^{2019} \\xrightarrow{1} 2020^2 \\xrightarrow{2} 45 \\xrightarrow{3} 6 \\xrightarrow{4} 4 \\xrightarrow{5} 3 \\xrightarrow{6} 2',
+            reason: 'Count the six transitions (applications of $\\Phi$), noting $\\Phi_5 = 3 \\ne 2$ and $\\Phi_6 = 2$.',
+          },
+          {
+            math: 'k_{\\min} = 6',
+            reason: 'Conclude that $k = 6$ is the smallest positive integer with $\\Phi_k(2019^{2019}) = 2$.',
+            highlight: true,
+          },
+        ],
         math: ['\\Phi_5(2019^{2019}) = 3 \\ne 2, \\qquad \\Phi_6(2019^{2019}) = 2 \\implies k_{\\min} = 6'],
         note: 'The chain has length $6$: $2019^{2019} \\xrightarrow{1} 2020^2 \\xrightarrow{2} 45 \\xrightarrow{3} 6 \\xrightarrow{4} 4 \\xrightarrow{5} 3 \\xrightarrow{6} 2$.',
         tag: 'ans-k6',
@@ -324,6 +581,19 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Determine all prime templates for τ(n) = 6',
+        whyMove:
+          'Invert Theorem 6.2(1) on $\\tau(n) = 6$ first: factoring $6$ into integers $\\ge 2$ partitions all eligible numbers into two disjoint prime-exponent shapes so no integer is missed or double-counted.',
+        lines: [
+          {
+            math: '\\tau(n) = \\prod_{i=1}^r (e_i + 1) = 6 \\implies (e_1 + 1, \\dots, e_r + 1) \\in \\{(6),\\; (3, 2)\\}',
+            reason: 'List the two unordered factorizations of $6$ into integers $\\ge 2$.',
+          },
+          {
+            math: 'n = p^5 \\quad \\text{or} \\quad n = p^2 q \\qquad (p, q \\text{ distinct primes})',
+            reason: 'Subtract $1$ from each factor to obtain the two disjoint prime-factorization templates.',
+            highlight: true,
+          },
+        ],
         math: ['\\tau(n) = 6 = 6 \\text{ or } 3 \\cdot 2 \\implies n = p^5 \\;\\text{ or }\\; n = p^2 q \\quad (p, q \\text{ distinct primes})'],
         note: 'Read $\\tau(n) = (e_1 + 1)(e_2 + 1)\\cdots = 6$ backwards: since $6$ only factors as $6$ or $3 \\cdot 2$ using integers $\\ge 2$, every solution must match either $p^5$ or $p^2 q$.',
         tag: 'templates-6',
@@ -331,6 +601,17 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Template 1: n = p⁵ ≤ 60',
+        lines: [
+          {
+            math: 'p = 2:\\; 2^5 = 32 \\le 60; \\qquad p \\ge 3:\\; p^5 \\ge 3^5 = 243 > 60',
+            reason: 'Check primes in increasing order; every prime $p \\ge 3$ exceeds $60$ when raised to the fifth power.',
+          },
+          {
+            math: '\\text{Template } p^5 \\text{ solutions: } \\{32\\} \\qquad (1 \\text{ integer})',
+            reason: 'Record the unique fifth-power prime solution $n = 32$.',
+            highlight: true,
+          },
+        ],
         math: ['2^5 = 32 \\le 60, \\qquad 3^5 = 243 > 60 \\implies \\{32\\} \\quad (1 \\text{ integer})'],
         note: 'Fifth powers grow explosively: $2^5 = 32$ fits comfortably below $60$, while the very next prime gives $3^5 = 243 > 60$, so template $p^5$ yields only $32$.',
         tag: 'case-p5',
@@ -338,6 +619,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Template 2: n = p²q ≤ 60 organized by p',
+        whyMove:
+          'Loop over the squared prime $p$ rather than $q$: because $p^2 \\le 60/2 = 30$ stops at $p = 5$ and $p$ is uniquely identified by exponent $2$, the enumeration is short and duplicate-free.',
+        lines: [
+          {
+            math: 'p = 2:\\; 4q \\le 60 \\implies q \\le 15,\\; q \\ne 2 \\implies q \\in \\{3, 5, 7, 11, 13\\} \\implies \\{12, 20, 28, 44, 52\\} \\; (5)',
+            reason: 'List all odd primes $q \\le 15$ to get $5$ integers of the form $4q$.',
+          },
+          {
+            math: 'p = 3:\\; 9q \\le 60 \\implies q \\le 6,\\; q \\ne 3 \\implies q \\in \\{2, 5\\} \\implies \\{18, 45\\} \\; (2)',
+            reason: 'Include $q = 2 < 3$ and exclude $q = 3$ (which would give $3^3 = 27$ with $\\tau = 4$), yielding $2$ integers.',
+          },
+          {
+            math: 'p = 5:\\; 25q \\le 60 \\implies q \\le 2,\\; q \\ne 5 \\implies q = 2 \\implies \\{50\\} \\; (1); \\qquad p \\ge 7:\\; 49 \\cdot 2 = 98 > 60',
+            reason: 'Only $q = 2$ fits for $p = 5$, and every prime $p \\ge 7$ already exceeds $60$ even at $q = 2$.',
+            highlight: true,
+          },
+        ],
         math: [
           'p = 2:\\; 4q \\le 60 \\implies q \\le 15,\\; q \\ne 2 \\implies q \\in \\{3, 5, 7, 11, 13\\} \\implies \\{12, 20, 28, 44, 52\\} \\; (5)',
           'p = 3:\\; 9q \\le 60 \\implies q \\le 6,\\; q \\ne 3 \\implies q \\in \\{2, 5\\} \\implies \\{18, 45\\} \\; (2)',
@@ -350,6 +648,13 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Total count',
+        lines: [
+          {
+            math: '\\text{Solutions} = \\{12, 18, 20, 28, 32, 44, 45, 50, 52\\} \\implies \\text{Total} = 1 + 5 + 2 + 1 = 9',
+            reason: 'Sum the disjoint counts across $p^5$ and $p^2 q$ to conclude there are exactly $9$ such integers.',
+            highlight: true,
+          },
+        ],
         math: ['\\text{Total} = 1 + 5 + 2 + 1 = 9 \\qquad (\\{12, 18, 20, 28, 32, 44, 45, 50, 52\\})'],
         note: 'Summing the disjoint cases ($1$ from $p^5$ plus $5 + 2 + 1$ from $p^2 q$) gives exactly $9$ numbers $\\le 60$ with six divisors, with zero overlap or missed cases.',
         tag: 'total-9',
@@ -383,6 +688,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Prove S(n) is multiplicative',
+        whyMove:
+          'Enumerating coprime pairs $(a, b)$ dividing $27000$ directly is tedious; checking multiplicativity of $S(n)$ first breaks the calculation into three small prime powers $2^3, 3^3, 5^3$.',
+        lines: [
+          {
+            math: 'S(1) = \\frac{1}{1} = 1; \\qquad \\gcd(m, n) = 1,\\; ab \\mid mn,\\; \\gcd(a, b) = 1',
+            reason: 'Check $S(1) = 1$ and take coprime $m, n$ with a valid coprime divisor pair $(a, b)$ for $mn$.',
+          },
+          {
+            math: 'a = a_1 a_2,\\; b = b_1 b_2 \\quad \\bigl(a_1 = \\gcd(a, m),\\; a_2 = \\gcd(a, n),\\; b_1 = \\gcd(b, m),\\; b_2 = \\gcd(b, n)\\bigr)',
+            reason: 'Unique factorization bijects each valid $(a, b)$ onto independent coprime pairs $(a_1, b_1)$ for $m$ and $(a_2, b_2)$ for $n$.',
+          },
+          {
+            math: 'S(mn) = \\sum_{\\substack{a_1 b_1 \\mid m \\\\ \\gcd(a_1, b_1) = 1}} \\sum_{\\substack{a_2 b_2 \\mid n \\\\ \\gcd(a_2, b_2) = 1}} \\frac{a_1}{b_1} \\cdot \\frac{a_2}{b_2} = S(m)S(n)',
+            reason: 'Factor the double sum to establish that $S(n)$ is multiplicative (Def 6.8).',
+            highlight: true,
+          },
+        ],
         math: [
           '\\gcd(m, n) = 1,\\; ab \\mid mn,\\; \\gcd(a, b) = 1 \\iff a = a_1 a_2,\\; b = b_1 b_2 \\text{ with } a_1 b_1 \\mid m,\\; a_2 b_2 \\mid n,\\; \\gcd(a_i, b_i) = 1',
           'S(mn) = \\sum \\frac{a_1}{b_1} \\cdot \\frac{a_2}{b_2} = S(m)S(n)',
@@ -394,6 +716,19 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Evaluate S(p^e) on a prime power',
+        whyMove:
+          'On a single prime power $p^e$, the coprimality condition $\\gcd(a, b) = 1$ forbids $p$ from dividing both $a$ and $b$, collapsing the two-variable sum into one geometric series in powers of $p$.',
+        lines: [
+          {
+            math: 'ab \\mid p^e,\\; \\gcd(a, b) = 1 \\implies (a, b) \\in \\{(1, 1)\\} \\cup \\{(p^j, 1)\\}_{j=1}^e \\cup \\{(1, p^j)\\}_{j=1}^e',
+            reason: 'At least one of $a, b$ must equal $1$, while the other ranges over $p^1, \\dots, p^e$.',
+          },
+          {
+            math: 'S(p^e) = \\sum_{j=-e}^{e} p^j = p^{-e} \\sum_{m=0}^{2e} p^m = \\frac{p^{2e+1} - 1}{p^e(p - 1)} = \\frac{\\sigma(p^{2e})}{p^e}',
+            reason: 'Factor out $p^{-e}$ and collapse the $2e + 1$ geometric terms by Theorem 6.2(2).',
+            highlight: true,
+          },
+        ],
         math: [
           'a b \\mid p^e,\\; \\gcd(a, b) = 1 \\implies (a, b) \\in \\{(1,1)\\} \\cup \\{(p^j, 1)\\}_{j=1}^e \\cup \\{(1, p^j)\\}_{j=1}^e',
           'S(p^e) = \\sum_{j=-e}^{e} p^j = p^{-e} \\sum_{m=0}^{2e} p^m = \\frac{p^{2e+1} - 1}{p^e(p - 1)}',
@@ -405,6 +740,17 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Plug in 27000 = 2³ · 3³ · 5³',
+        lines: [
+          {
+            math: 'S(2^3) = \\frac{2^7 - 1}{2^3(2 - 1)} = \\frac{127}{8}, \\qquad S(3^3) = \\frac{3^7 - 1}{3^3(3 - 1)} = \\frac{2186}{54} = \\frac{1093}{27}',
+            reason: 'Evaluate $S(p^3)$ at $p = 2$ and $p = 3$ using $2^7 = 128$ and $3^7 = 2187$.',
+          },
+          {
+            math: 'S(5^3) = \\frac{5^7 - 1}{5^3(5 - 1)} = \\frac{78124}{500} = \\frac{19531}{125}',
+            reason: 'Evaluate $S(5^3)$ using $5^7 = 78125$ and dividing numerator and denominator by $4$.',
+            highlight: true,
+          },
+        ],
         math: [
           'S(2^3) = \\frac{2^7 - 1}{2^3(1)} = \\frac{127}{8}, \\qquad S(3^3) = \\frac{3^7 - 1}{3^3(2)} = \\frac{2186}{54} = \\frac{1093}{27}',
           'S(5^3) = \\frac{5^7 - 1}{5^3(4)} = \\frac{78124}{500} = \\frac{19531}{125}',
@@ -415,6 +761,17 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Multiply the three prime-power factors',
+        lines: [
+          {
+            math: 'S(27000) = S(2^3)\\,S(3^3)\\,S(5^3) = \\frac{127}{8} \\cdot \\frac{1093}{27} \\cdot \\frac{19531}{125}',
+            reason: 'Combine the three coprime prime-power factors by multiplicativity of $S$.',
+          },
+          {
+            math: '127 \\cdot 1093 = 138811,\\quad 138811 \\cdot 19531 = 2711117641,\\quad 8 \\cdot 27 \\cdot 125 = 27000 \\implies S(27000) = \\frac{2711117641}{27000}',
+            reason: 'Multiply numerators and denominators, confirming the denominator equals $n = 27000$ as in $\\sigma(n^2)/n$.',
+            highlight: true,
+          },
+        ],
         math: ['S(27000) = \\frac{127 \\cdot 1093 \\cdot 19531}{8 \\cdot 27 \\cdot 125} = \\frac{138811 \\cdot 19531}{27000} = \\frac{2711117641}{27000}'],
         note: 'Check the denominator: $8 \\cdot 27 \\cdot 125 = 27000 = n$, which matches the general identity $S(n) = \\frac{\\sigma(n^2)}{n}$.',
         tag: 'final-ratio',
@@ -450,6 +807,19 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Expand each integer k via Gauss’s identity',
+        whyMove:
+          'Start from the right-hand side $\\frac{n(n+1)}{2} = \\sum_{k=1}^n k$ and substitute Gauss’s identity $k = \\sum_{d \\mid k} \\varphi(d)$: this places $\\varphi(d)$ inside a double sum ready to be swapped.',
+        lines: [
+          {
+            math: '\\frac{n(n + 1)}{2} = \\sum_{k=1}^n k',
+            reason: 'Write the triangular number $\\frac{n(n + 1)}{2}$ as the sum of the first $n$ positive integers.',
+          },
+          {
+            math: 'k = \\sum_{d \\mid k} \\varphi(d) \\implies \\frac{n(n + 1)}{2} = \\sum_{k=1}^n \\sum_{d \\mid k} \\varphi(d)',
+            reason: 'Replace each integer $k$ by Gauss’s divisor-sum identity (Thm 6.10).',
+            highlight: true,
+          },
+        ],
         math: ['\\frac{n(n+1)}{2} = \\sum_{k=1}^n k = \\sum_{k=1}^n \\sum_{d \\mid k} \\varphi(d)'],
         note: 'By Thm 6.10, every integer $k \\in \\{1, \\dots, n\\}$ equals the sum of $\\varphi(d)$ over its positive divisors $d \\mid k$.',
         tag: 'gauss-expand',
@@ -457,6 +827,19 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Swap the order of summation',
+        whyMove:
+          'Reverse the summation order over pairs $(d, k)$ with $1 \\le d \\le k \\le n$ and $d \\mid k$: fixing $d$ first turns the inner sum into the exact count $\\lfloor n/d \\rfloor$ of multiples of $d$ up to $n$.',
+        lines: [
+          {
+            math: '\\sum_{k=1}^n \\sum_{d \\mid k} \\varphi(d) = \\sum_{d=1}^n \\varphi(d) \\sum_{\\substack{1 \\le k \\le n \\\\ d \\mid k}} 1',
+            reason: 'Interchange the $k$-sum and $d$-sum so $\\varphi(d)$ factors out of the inner count.',
+          },
+          {
+            math: '\\#\\{k \\in \\{1, \\dots, n\\} : d \\mid k\\} = \\left\\lfloor \\frac{n}{d} \\right\\rfloor \\implies \\sum_{d=1}^n \\varphi(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor = \\frac{n(n + 1)}{2}',
+            reason: 'Each $d \\in \\{1, \\dots, n\\}$ divides $d, 2d, \\dots, \\lfloor n/d \\rfloor d$, completing the proof.',
+            highlight: true,
+          },
+        ],
         math: ['\\sum_{k=1}^n \\sum_{d \\mid k} \\varphi(d) = \\sum_{d=1}^n \\varphi(d) \\sum_{\\substack{1 \\le k \\le n \\\\ d \\mid k}} 1 = \\sum_{d=1}^n \\varphi(d) \\left\\lfloor \\frac{n}{d} \\right\\rfloor'],
         note: 'For each fixed $d \\in \\{1, \\dots, n\\}$, the multiples of $d$ in $\\{1, \\dots, n\\}$ are $d, 2d, \\dots, \\lfloor n/d \\rfloor d$, so $\\varphi(d)$ is counted exactly $\\lfloor n/d \\rfloor$ times.',
         isKeyManipulation: true,
@@ -465,6 +848,17 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Verify on n = 5 and note the general template',
+        lines: [
+          {
+            math: 'n = 5:\\; \\varphi(1)\\cdot 5 + \\varphi(2)\\cdot 2 + \\varphi(3)\\cdot 1 + \\varphi(4)\\cdot 1 + \\varphi(5)\\cdot 1 = 5 + 2 + 2 + 2 + 4 = 15 = \\frac{5 \\cdot 6}{2}',
+            reason: 'Verify the identity concretely at $n = 5$ using $\\varphi(1), \\dots, \\varphi(5) = 1, 1, 2, 2, 4$.',
+          },
+          {
+            math: 'F = f * \\mathbf{1} \\implies \\sum_{k=1}^n F(k) = \\sum_{d=1}^n f(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor',
+            reason: 'Record the general summation-swap template connecting any divisor sum $F = f * \\mathbf{1}$ to floor sums.',
+            highlight: true,
+          },
+        ],
         math: [
           'n = 5:\\; 1(5) + 1(2) + 2(1) + 2(1) + 4(1) = 15 = \\frac{5 \\cdot 6}{2} \\;\\checkmark',
           '\\text{General template: } F = f * \\mathbf{1} \\implies \\sum_{k=1}^n F(k) = \\sum_{d=1}^n f(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor',
@@ -503,6 +897,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Pin the multiplicative order of a modulo p',
+        whyMove:
+          'To constrain an odd prime divisor $p \\mid (a^{2^n} + 1)$ modulo $2^{n+1}$, translate divisibility into a congruence and determine the exact multiplicative order of $a$ modulo $p$.',
+        lines: [
+          {
+            math: 'p \\mid (a^{2^n} + 1) \\implies \\gcd(a, p) = 1 \\text{ and } a^{2^n} \\equiv -1 \\pmod{p}',
+            reason: 'If $p \\mid a$ then $p \\mid 1$, impossible; hence $a$ is invertible mod $p$ with $a^{2^n} \\equiv -1 \\pmod{p}$.',
+          },
+          {
+            math: 'a^{2^{n+1}} = (a^{2^n})^2 \\equiv (-1)^2 = 1 \\pmod{p}, \\qquad a^{2^n} \\equiv -1 \\not\\equiv 1 \\pmod{p}',
+            reason: 'Squaring reaches $1 \\pmod{p}$, while $p$ odd guarantees $-1 \\not\\equiv 1 \\pmod{p}$.',
+          },
+          {
+            math: 'd := \\operatorname{ord}_p(a) \\implies d \\mid 2^{n+1} \\text{ and } d \\nmid 2^n \\implies \\operatorname{ord}_p(a) = 2^{n+1}',
+            reason: 'Every proper divisor of $2^{n+1}$ divides $2^n$, so the exact multiplicative order must be $2^{n+1}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'p \\mid (a^{2^n} + 1) \\implies a^{2^n} \\equiv -1 \\pmod{p} \\implies a^{2^{n+1}} \\equiv 1 \\pmod{p}',
           'd := \\operatorname{ord}_p(a) \\implies d \\mid 2^{n+1}, \\quad d \\nmid 2^n \\;(\\text{since } -1 \\not\\equiv 1 \\pmod{p})',
@@ -514,6 +925,19 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Apply Fermat’s Little Theorem to get p ≡ 1 (mod 2^(n+1))',
+        whyMove:
+          'Compare the exact order $\\operatorname{ord}_p(a) = 2^{n+1}$ against Fermat’s Little Theorem $a^{p-1} \\equiv 1 \\pmod{p}$: divisibility of exponents turns the order straight into a congruence on $p$.',
+        lines: [
+          {
+            math: '\\gcd(a, p) = 1 \\xrightarrow{\\text{Thm 5.1}} a^{p-1} \\equiv 1 \\pmod{p} \\implies \\operatorname{ord}_p(a) \\mid (p - 1)',
+            reason: 'By Fermat’s Little Theorem and the divisibility property of multiplicative order, $\\operatorname{ord}_p(a)$ divides $p - 1$.',
+          },
+          {
+            math: '2^{n+1} \\mid (p - 1) \\implies p \\equiv 1 \\pmod{2^{n+1}}',
+            reason: 'Substitute $\\operatorname{ord}_p(a) = 2^{n+1}$ from Step 1 to finish part (a).',
+            highlight: true,
+          },
+        ],
         math: ['a^{p-1} \\equiv 1 \\pmod{p} \\implies \\operatorname{ord}_p(a) \\mid (p - 1) \\implies 2^{n+1} \\mid (p - 1) \\implies p \\equiv 1 \\pmod{2^{n+1}}'],
         note: 'Remark: when $a = 2$ and $n \\ge 2$, $8 \\mid (p-1)$ further upgrades this to $p \\equiv 1 \\pmod{2^{n+2}}$ via $\\left(\\frac{2}{p}\\right) = 1$ (Thm 6.7).',
         isKeyManipulation: true,
@@ -522,6 +946,19 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b): Euclid-style construction for infinitude',
+        whyMove:
+          'To force a new odd prime congruent to $1 \\pmod{2^{n+1}}$ via part (a), build a Euclid number $a^{2^n} + 1$ with $a = 2p_1 \\cdots p_k$ even (keeping $N$ odd) and divisible by every listed prime.',
+        lines: [
+          {
+            math: '\\text{Assume finitely many primes } p_1, \\dots, p_k \\equiv 1 \\pmod{2^{n+1}} \\qquad (k \\ge 0)',
+            reason: 'Argue by contradiction, taking the empty product as $1$ when $k = 0$.',
+          },
+          {
+            math: 'a := 2\\,p_1 p_2 \\cdots p_k, \\qquad N := a^{2^n} + 1 \\ge 2^{2^n} + 1 \\ge 5',
+            reason: 'The factor $2$ makes $a$ even so $N > 1$ is odd, guaranteeing at least one odd prime divisor $q \\mid N$.',
+            highlight: true,
+          },
+        ],
         math: ['\\text{Assume finitely many } p_1, \\dots, p_k \\equiv 1 \\pmod{2^{n+1}} \\; (k \\ge 0). \\quad \\text{Set } N = \\bigl(2\\, p_1 p_2 \\cdots p_k\\bigr)^{2^n} + 1'],
         note: 'Following Euclid’s argument (taking the empty product as $1$ if $k = 0$, so $N = 2^{2^n} + 1 \\ge 5 > 1$), setting $N = (2p_1\\cdots p_k)^{2^n} + 1$ guarantees that $N > 1$ is odd and coprime to every listed prime $p_i$, so any prime divisor $q \\mid N$ lies outside the list.',
         isKeyManipulation: true,
@@ -530,6 +967,17 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Derive a new prime q ≡ 1 (mod 2^(n+1))',
+        lines: [
+          {
+            math: 'q \\mid N = a^{2^n} + 1 \\; (q \\text{ odd prime}) \\xrightarrow{\\text{part (a)}} q \\equiv 1 \\pmod{2^{n+1}}',
+            reason: 'Every prime divisor $q$ of the odd integer $N$ is odd, so part (a) applies directly to $q$.',
+          },
+          {
+            math: 'N = (2p_1 \\cdots p_k)^{2^n} + 1 \\equiv 1 \\pmod{p_i} \\implies q \\notin \\{p_1, \\dots, p_k\\}',
+            reason: 'None of $p_1, \\dots, p_k$ divides $N$, producing a new prime $\\equiv 1 \\pmod{2^{n+1}}$ and contradicting finiteness.',
+            highlight: true,
+          },
+        ],
         math: ['q \\mid N \\xrightarrow{\\text{part (a)}} q \\equiv 1 \\pmod{2^{n+1}}, \\qquad N \\equiv 1 \\pmod{p_i} \\implies q \\notin \\{p_1, \\dots, p_k\\}'],
         note: 'This contradicts the assumption that $p_1, \\dots, p_k$ exhaust all primes congruent to $1 \\pmod{2^{n+1}}$, giving an elementary special case of Dirichlet’s theorem.',
         tag: 'inf-primes',
@@ -561,6 +1009,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Fourth-power form and parity elimination of p = 2',
+        whyMove:
+          'Use the fact that $m = \\tau(m)^4$ is a fourth power to write every prime exponent of $m$ as $4b_i$: taking fourth roots immediately exposes a parity obstruction that eliminates $p = 2$.',
+        lines: [
+          {
+            math: 'm = \\tau(m)^4 \\implies m = \\prod_{i=1}^r p_i^{4b_i} \\; (b_i \\ge 1) \\implies \\tau(m) = \\prod_{i=1}^r (4b_i + 1)',
+            reason: 'Every exponent in a fourth power is a multiple of $4$, and Theorem 6.2(1) evaluates $\\tau(m)$.',
+          },
+          {
+            math: 'm^{1/4} = \\tau(m) \\implies \\prod_{i=1}^r p_i^{b_i} = \\prod_{i=1}^r (4b_i + 1)',
+            reason: 'Take positive fourth roots of both sides to balance prime powers against linear factors $4b_i + 1$.',
+          },
+          {
+            math: '\\forall i:\\; 4b_i + 1 \\text{ is odd} \\implies \\prod_{i=1}^r p_i^{b_i} \\text{ is odd} \\implies 2 \\nmid m \\implies p_i \\ge 3 \\;\\forall i',
+            reason: 'A product of odd integers is odd, ruling out the even prime $p = 2$ completely.',
+            highlight: true,
+          },
+        ],
         math: [
           'm = \\tau(m)^4 \\implies m = \\prod_{i=1}^r p_i^{4b_i} \\; (b_i \\ge 1) \\implies \\prod_{i=1}^r p_i^{b_i} = \\tau(m) = \\prod_{i=1}^r (4b_i + 1)',
           '\\text{Every } 4b_i + 1 \\text{ is odd} \\implies 2 \\nmid m \\implies p_i \\ge 3 \\;\\forall i',
@@ -575,6 +1040,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Per-prime phase table for R(p, b) = p^b / (4b + 1)',
+        whyMove:
+          'Normalize the balanced equation into $\\prod R(p_i, b_i) = 1$ with $R(p, b) = p^b/(4b + 1)$: because exponential growth beats linear growth for $p \\ge 3$, almost every pair $(p, b)$ exceeds $1$.',
+        lines: [
+          {
+            math: 'R(p, b) := \\frac{p^b}{4b + 1} \\implies \\prod_{i=1}^r R(p_i, b_i) = 1 \\qquad (p_i \\ge 3,\\; b_i \\ge 1)',
+            reason: 'Divide $\\prod p_i^{b_i} = \\prod (4b_i + 1)$ by the right-hand side to compare each prime power against $1$.',
+          },
+          {
+            math: '\\frac{R(p, b + 1)}{R(p, b)} = p \\cdot \\frac{4b + 1}{4b + 5} \\ge 3 \\cdot \\frac{5}{9} = \\frac{5}{3} > 1 \\qquad (p \\ge 3,\\; b \\ge 1)',
+            reason: 'Confirm that $R(p, b)$ increases strictly with $b$ (and with $p$), capping all small cases cleanly.',
+          },
+          {
+            math: 'R(3, 1) = \\frac{3}{5} < 1, \\quad R(3, 2) = 1, \\quad R(5, 1) = 1; \\qquad \\text{all other } (p \\ge 3, b \\ge 1):\\; R(p, b) > 1',
+            reason: 'Check $R(3, 3) = 27/13 > 1$, $R(5, 2) = 25/9 > 1$, and $R(p, 1) \\ge 7/5 > 1$ for $p \\ge 7$.',
+            highlight: true,
+          },
+        ],
         math: [
           'R(p, b) := \\frac{p^b}{4b + 1}, \\qquad \\prod_{i=1}^r R(p_i, b_i) = 1',
           'R(3, 1) = \\frac{3}{5} < 1, \\quad R(3, 2) = 1, \\quad R(5, 1) = 1; \\qquad \\text{all other } (p \\ge 3, b \\ge 1) \\text{ have } R(p, b) > 1',
@@ -586,6 +1068,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Case 1: Every active prime satisfies R(pᵢ, bᵢ) = 1',
+        whyMove:
+          'Split on whether the lone sub-unit factor $(p, b) = (3, 1)$ appears: when it is absent, every factor satisfies $R \\ge 1$, so every active prime must hit $R = 1$ exactly.',
+        lines: [
+          {
+            math: '(3, 1) \\text{ absent} \\implies R(p_i, b_i) \\ge 1 \\;\\forall i \\text{ and } \\prod R(p_i, b_i) = 1 \\implies R(p_i, b_i) = 1 \\;\\forall i',
+            reason: 'A product of numbers $\\ge 1$ equals $1$ if and only if every individual factor equals $1$.',
+          },
+          {
+            math: 'R(p, b) = 1 \\iff (p, b) \\in \\{(3, 2),\\; (5, 1)\\}',
+            reason: 'Read off the exact two unit pairs from the phase table established in Step 2.',
+          },
+          {
+            math: 'm \\in \\bigl\\{1,\\; 5^4 = 625,\\; 3^8 = 6561,\\; 3^8 \\cdot 5^4 = 4100625\\bigr\\}',
+            reason: 'Each of the $2^2 = 4$ subsets of $\\{(3, 2), (5, 1)\\}$ yields a solution (empty subset gives $m = 1$).',
+            highlight: true,
+          },
+        ],
         math: [
           'R(p, b) = 1 \\iff (p, b) \\in \\{(3, 2),\\, (5, 1)\\}',
           'm \\in \\bigl\\{1,\\; 5^4 = 625,\\; 3^8 = 6561,\\; 3^8 \\cdot 5^4 = 4100625\\bigr\\}',
@@ -597,6 +1096,27 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Case 2: (3, 1) occurs, forcing remaining product = 5/3 (impossible)',
+        whyMove:
+          'When $(3, 1)$ occurs with $R(3, 1) = 3/5$, bound the number of balancing factors $> 1$ using the smallest available ratio $R(7, 1) = 7/5$: since $(7/5)^2 > 5/3$, at most one prime can balance $3/5$.',
+        lines: [
+          {
+            math: 'R(3, 1) = \\frac{3}{5} \\implies \\prod_{\\substack{p_i \\ge 5 \\\\ R(p_i, b_i) > 1}} R(p_i, b_i) = \\frac{5}{3}',
+            reason: 'Cancel any unit factor $R(5, 1) = 1$ if present; the remaining factors exceeding $1$ must multiply to $5/3$.',
+          },
+          {
+            math: '\\min_{\\substack{p \\ge 5 \\\\ R(p, b) > 1}} R(p, b) = R(7, 1) = \\frac{7}{5}, \\qquad \\left(\\frac{7}{5}\\right)^2 = \\frac{49}{25} > \\frac{5}{3}',
+            reason: 'Two or more factors $\\ge 7/5$ already exceed $5/3$, leaving a single prime power with $R(p, b) = 5/3$.',
+          },
+          {
+            math: '\\frac{p^b}{4b + 1} = \\frac{5}{3} \\implies 3p^b = 5(4b + 1) \\implies p = 5 \\implies 3 \\cdot 5^{b-1} = 4b + 1 \\; (b \\ge 2)',
+            reason: 'Since $5 \\mid 3p^b$ forces $p = 5$, cancel $5$ (noting $b = 1$ gives $R(5, 1) = 1 \\ne 5/3$).',
+          },
+          {
+            math: 'b = 2:\\; 3 \\cdot 5 = 15 > 9 = 4(2) + 1; \\qquad b \\ge 2 \\implies 3 \\cdot 5^{b-1} > 4b + 1 \\implies \\text{no solution}',
+            reason: 'At $b = 2$ we have $15 > 9$, and incrementing $b$ multiplies the left-hand side by $5$ while adding $4$ to the right-hand side.',
+            highlight: true,
+          },
+        ],
         math: [
           'R(3, 1) = \\frac{3}{5} \\implies \\prod_{\\substack{p_i \\ge 5 \\\\ R(p_i, b_i) > 1}} R(p_i, b_i) = \\frac{5}{3}',
           '\\min_{\\substack{p \\ge 5 \\\\ R > 1}} R(p, b) = R(7, 1) = \\frac{7}{5}, \\qquad \\left(\\frac{7}{5}\\right)^2 = \\frac{49}{25} > \\frac{5}{3} \\implies \\text{at most } 1 \\text{ factor } > 1',
@@ -608,6 +1128,17 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '5. Verify all four solutions',
+        lines: [
+          {
+            math: 'm = 1:\\; \\tau(1)^4 = 1^4 = 1; \\qquad m = 625 = 5^4:\\; \\tau(5^4)^4 = 5^4 = 625',
+            reason: 'Verify the first two surviving candidates directly in $m = \\tau(m)^4$.',
+          },
+          {
+            math: 'm = 6561 = 3^8:\\; \\tau(3^8)^4 = 9^4 = 6561; \\qquad m = 4100625 = 3^8 \\cdot 5^4:\\; (9 \\cdot 5)^4 = 45^4 = 4100625',
+            reason: 'Confirm the remaining two candidates to conclude $m \\in \\{1, 625, 6561, 4100625\\}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'm = 1:\\; 1^4 = 1, \\qquad m = 625 = 5^4:\\; 5^4 = 625',
           'm = 6561 = 3^8:\\; 9^4 = 6561, \\qquad m = 4100625 = 3^8 \\cdot 5^4:\\; (9 \\cdot 5)^4 = 45^4 = 4100625',
@@ -644,6 +1175,19 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Necessity: k must be an odd positive integer',
+        whyMove:
+          'Expand $\\tau(n^2)/\\tau(n)$ using Theorem 6.2(1) first: reading the numerator $\\tau(n^2) = \\prod (2e_i + 1)$ immediately reveals a parity obstruction that eliminates every even $k$.',
+        lines: [
+          {
+            math: 'n = \\prod_{i=1}^r p_i^{e_i} \\implies \\tau(n) = \\prod_{i=1}^r (e_i + 1), \\qquad \\tau(n^2) = \\prod_{i=1}^r (2e_i + 1)',
+            reason: 'Squaring $n$ doubles each exponent $e_i$ to $2e_i$, giving $\\tau(n^2)$ via Theorem 6.2(1).',
+          },
+          {
+            math: 'k = \\frac{\\tau(n^2)}{\\tau(n)} = \\prod_{i=1}^r \\frac{2e_i + 1}{e_i + 1} \\implies k \\mid \\tau(n^2) = \\prod_{i=1}^r (2e_i + 1) \\implies k \\text{ is odd}',
+            reason: 'Every factor $2e_i + 1$ is odd, so $\\tau(n^2)$ is odd and its divisor $k$ must be an odd positive integer.',
+            highlight: true,
+          },
+        ],
         math: ['n = \\prod_{i=1}^r p_i^{e_i} \\implies k = \\frac{\\tau(n^2)}{\\tau(n)} = \\prod_{i=1}^r \\frac{2e_i + 1}{e_i + 1}'],
         note: 'Since $\\tau(n^2) = \\prod_{i=1}^r (2e_i + 1)$ is a product of odd integers, $\\tau(n^2)$ is odd. Because $k \\mid \\tau(n^2)$, $k$ must be an odd positive integer.',
         isKeyManipulation: true,
@@ -652,6 +1196,19 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Reformulate sufficiency using exponents eᵢ = yᵢ − 1',
+        whyMove:
+          'Substitute $y_i = e_i + 1 \\ge 2$ so each prime contributes the cleaner ratio $(2y_i - 1)/y_i$; because infinitely many primes exist, multiplying fresh coprime primes lets us multiply ratios freely.',
+        lines: [
+          {
+            math: 'y_i := e_i + 1 \\ge 2 \\implies \\frac{2e_i + 1}{e_i + 1} = \\frac{2y_i - 1}{y_i}',
+            reason: 'Shift each exponent by $1$ so the denominator is simply $y_i$ and the numerator is $2y_i - 1$.',
+          },
+          {
+            math: 'f(n) := \\frac{\\tau(n^2)}{\\tau(n)} \\text{ is multiplicative}: \\quad \\gcd(m, m\') = 1 \\implies f(mm\') = f(m)f(m\')',
+            reason: 'Choosing fresh primes coprime to $m$ lets us multiply achieved ratios by any finite product $\\prod (2y_j - 1)/y_j$.',
+            highlight: true,
+          },
+        ],
         math: ['y_i := e_i + 1 \\ge 2 \\implies \\frac{2e_i + 1}{e_i + 1} = \\frac{2y_i - 1}{y_i}'],
         note: 'Since there are infinitely many primes, any finite multiset of integers $y_1, \\dots, y_r \\ge 2$ can be assigned to distinct primes $p_1, \\dots, p_r$ with exponents $e_i = y_i - 1 \\ge 1$. Moreover, if $n_1, n_2$ are coprime, the ratio is multiplicative: $f(n_1 n_2) = f(n_1)f(n_2)$.',
         tag: 'y-reform',
@@ -659,6 +1216,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Strong induction: factor k + 1 = 2^s u and define telescoping chain',
+        whyMove:
+          'To cancel denominators in a product of fractions $(2y_j - 1)/y_j$, chain them via $y_{j-1} = 2y_j - 1$: because $y_{j-1} - 1 = 2(y_j - 1)$ doubles the shifted term at each step, factoring out $2^s \\parallel (k + 1)$ dictates the exact starting value $y_s = (2^s - 1)u$.',
+        lines: [
+          {
+            math: '\\text{Base } k = 1:\\; n = 1 \\implies \\frac{\\tau(1)}{\\tau(1)} = 1. \\qquad \\text{For odd } k \\ge 3:\\; k + 1 = 2^s u \\; (s \\ge 1,\\; u \\text{ odd})',
+            reason: 'Verify $k = 1$ directly and strip the exact power of $2$ from the even integer $k + 1$.',
+          },
+          {
+            math: 'y_s := (2^s - 1)u, \\qquad y_{j-1} := 2y_j - 1 \\qquad (j = s, s - 1, \\dots, 1)',
+            reason: 'Define a chain of $s$ integers so each numerator $2y_j - 1$ matches the next denominator $y_{j-1}$.',
+          },
+          {
+            math: 'k = 2^s u - 1 \\ge 3 \\implies (s \\ge 2 \\text{ or } u \\ge 3) \\implies y_s = (2^s - 1)u \\ge 3 \\implies y_0 > y_1 > \\cdots > y_s \\ge 3',
+            reason: 'Verify every $y_j \\ge 3 > 1$ so all prime exponents $e_j = y_j - 1$ are positive integers.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{Base } k = 1:\\; n = 1. \\qquad \\text{For odd } k \\ge 3,\\; \\text{write } k + 1 = 2^s u \\; (s \\ge 1,\\; u \\text{ odd})',
           'y_s := (2^s - 1)u, \\qquad y_{j-1} := 2y_j - 1 \\quad (j = s, s-1, \\dots, 1)',
@@ -670,6 +1244,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Compute y₀ = k(2ˢ − 1) and telescope the product to k/u',
+        whyMove:
+          'Solve the linear recurrence $y_{j-1} - 1 = 2(y_j - 1)$ in closed form to confirm that the top of the telescoping product $y_0 / y_s$ simplifies cleanly to $k / u$.',
+        lines: [
+          {
+            math: 'y_{j-1} - 1 = 2(y_j - 1) \\implies y_0 - 1 = 2^s(y_s - 1) = 2^s u(2^s - 1) - 2^s',
+            reason: 'Unroll the doubling recurrence $s$ times from $y_s - 1$ up to $y_0 - 1$.',
+          },
+          {
+            math: 'y_0 - 1 = (k + 1)(2^s - 1) - 2^s = k(2^s - 1) - 1 \\implies y_0 = k(2^s - 1)',
+            reason: 'Substitute $2^s u = k + 1$ and simplify to obtain the closed form $y_0 = k(2^s - 1)$.',
+          },
+          {
+            math: '\\prod_{j=1}^s \\frac{2y_j - 1}{y_j} = \\prod_{j=1}^s \\frac{y_{j-1}}{y_j} = \\frac{y_0}{y_s} = \\frac{k(2^s - 1)}{(2^s - 1)u} = \\frac{k}{u}',
+            reason: 'Cancel all intermediate terms $y_1, \\dots, y_{s-1}$ and the common factor $2^s - 1$ to land on $k/u$.',
+            highlight: true,
+          },
+        ],
         math: [
           'y_{j-1} - 1 = 2(y_j - 1) \\implies y_0 - 1 = 2^s(y_s - 1) = 2^s u(2^s - 1) - 2^s = (k+1)(2^s - 1) - 2^s = k(2^s - 1) - 1',
           '\\prod_{j=1}^s \\frac{2y_j - 1}{y_j} = \\prod_{j=1}^s \\frac{y_{j-1}}{y_j} = \\frac{y_0}{y_s} = \\frac{k(2^s - 1)}{(2^s - 1)u} = \\frac{k}{u}',
@@ -681,6 +1272,21 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '5. Close strong induction (u < k) with fresh primes',
+        lines: [
+          {
+            math: 's \\ge 1,\\; k \\ge 3 \\implies u = \\frac{k + 1}{2^s} \\le \\frac{k + 1}{2} < k \\qquad (u \\text{ odd})',
+            reason: 'Verify $u$ is strictly smaller than $k$, allowing us to invoke the strong induction hypothesis for $u$.',
+          },
+          {
+            math: '\\exists\\, m \\in \\mathbb{N}:\\; \\frac{\\tau(m^2)}{\\tau(m)} = u; \\qquad n := m \\prod_{j=1}^s p_j^{y_j - 1} \\; (p_j \\text{ distinct primes } \\nmid m)',
+            reason: 'Attach $s$ fresh primes outside the prime support of $m$ so multiplicativity applies cleanly.',
+          },
+          {
+            math: '\\frac{\\tau(n^2)}{\\tau(n)} = \\frac{\\tau(m^2)}{\\tau(m)} \\prod_{j=1}^s \\frac{2y_j - 1}{y_j} = u \\cdot \\frac{k}{u} = k \\implies \\text{all odd } k \\in \\mathbb{N}',
+            reason: 'Multiply the inductive ratio $u$ by the telescoping ratio $k/u$ to achieve every odd positive integer $k$.',
+            highlight: true,
+          },
+        ],
         math: [
           'u = \\frac{k + 1}{2^s} \\le \\frac{k + 1}{2} < k \\; (k \\ge 3) \\xrightarrow{\\text{IH}} \\exists\\, m:\\; \\frac{\\tau(m^2)}{\\tau(m)} = u',
           'n := m \\prod_{j=1}^s p_j^{y_j - 1} \\; (p_j \\nmid m) \\implies \\frac{\\tau(n^2)}{\\tau(n)} = u \\cdot \\frac{k}{u} = k',
@@ -717,6 +1323,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Base case n = 1 and two helper claims (GCD & odd-prime LTE)',
+        whyMove:
+          'Establish the $n = 1$ base case and record the two divisibility lemmas (exponential GCD and odd-prime LTE) that control shared prime factors in the inductive step $P \\mapsto Pp$.',
+        lines: [
+          {
+            math: 'n = 1:\\; p_1 \\ge 5 \\implies v_3(2^{p_1} + 1) = v_3(2 + 1) + v_3(p_1) = 1, \\quad \\frac{2^{p_1} + 1}{3} \\ge \\frac{33}{3} = 11 > 1 \\implies \\tau(2^{p_1} + 1) \\ge 4',
+            reason: 'Since $3 \\parallel (2^{p_1} + 1)$ and the cofactor is $\\ge 11$, $2^{p_1} + 1$ has at least two distinct prime factors.',
+            highlight: true,
+          },
+          {
+            math: '\\text{Claim A (odd } a, b\\text{): } \\gcd(2^a + 1, 2^b + 1) = 2^{\\gcd(a, b)} + 1',
+            reason: 'Recall the odd-exponent GCD identity from Chapter 1 (Euclidean descent on exponents).',
+          },
+          {
+            math: '\\text{Claim B (LTE, } q \\text{ odd prime, } m \\text{ odd, } q \\nmid x, y\\text{): } q \\mid (x + y) \\implies v_q(x^m + y^m) = v_q(x + y) + v_q(m)',
+            reason: 'Record odd-prime Lifting the Exponent for odd sums $x^m + y^m$, applied in Steps 2 and 3.',
+          },
+        ],
         math: [
           'n = 1:\\; p_1 \\ge 5 \\implies v_3(2^{p_1} + 1) = v_3(3) + v_3(p_1) = 1,\\; \\frac{2^{p_1}+1}{3} \\ge 11 > 1 \\implies \\tau(2^{p_1}+1) \\ge 4',
           '\\text{Claim A (odd } a,b\\text{): } \\gcd(2^a+1, 2^b+1) = 2^{\\gcd(a,b)}+1; \\qquad \\text{Claim B (LTE, } q \\text{ odd prime, } m \\text{ odd, } q \\nmid x, y\\text{): } q \\mid (x+y) \\implies v_q(x^m+y^m) = v_q(x+y)+v_q(m)',
@@ -727,6 +1350,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Inductive step: factor A^p + 1 = (A + 1)B and strip d = gcd(A+1, B)',
+        whyMove:
+          'To multiply the divisor count by at least $4$ when appending $p = p_n$, factor out $2^P + 1$ and strip any shared factor $d = \\gcd(2^P + 1, B) \\in \\{1, p\\}$ so the cofactor $B\'$ is coprime to $2^P + 1$.',
+        lines: [
+          {
+            math: 'P := p_1 \\cdots p_{n-1},\\; p := p_n,\\; A := 2^P \\implies 2^{Pp} + 1 = A^p + 1 = (A + 1)B, \\quad B = \\sum_{j=0}^{p-1} (-1)^{p-1-j} A^j',
+            reason: 'Factor $A^p + 1$ using the odd prime $p$ so the inductive term $A + 1 = 2^P + 1$ separates out.',
+          },
+          {
+            math: 'A \\equiv -1 \\pmod{A + 1} \\implies B \\equiv \\sum_{j=0}^{p-1} (-1)^{p-1} = p \\pmod{A + 1} \\implies d := \\gcd(A + 1, B) \\in \\{1, p\\}',
+            reason: 'Substitute $A \\equiv -1$ into $B$: since $p$ is prime, any common divisor of $A + 1$ and $B$ divides $p$.',
+          },
+          {
+            math: 'd = p \\implies v_p(A^p + 1) = v_p(A + 1) + v_p(p) = v_p(A + 1) + 1 \\implies p \\parallel B \\implies \\gcd\\!\\left(A + 1,\\; \\frac{B}{d}\\right) = 1',
+            reason: 'Odd-prime LTE (Claim B) shows $p^2 \\nmid B$, so setting $B\' := B/d$ removes all shared primes cleanly.',
+            highlight: true,
+          },
+        ],
         math: [
           'P := p_1 \\cdots p_{n-1},\\; p := p_n,\\; A := 2^P \\implies 2^{Pp} + 1 = (A + 1)B, \\quad B = \\sum_{j=0}^{p-1} (-1)^{p-1-j} A^j',
           'A \\equiv -1 \\pmod{A+1} \\implies B \\equiv p \\pmod{A+1} \\implies d := \\gcd(A+1, B) \\in \\{1, p\\}',
@@ -738,6 +1378,27 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Show mₚ = (2ᵖ + 1)/3 divides B′ and cap all primes dividing mₚ',
+        whyMove:
+          'To prove $B\'$ has at least two distinct prime factors (giving $\\tau(B\') \\ge 4$), extract one guaranteed nontrivial divisor $m_p = (2^p + 1)/3 \\mid B\'$ and bound the total contribution $R$ of all primes dividing $m_p$ via LTE.',
+        lines: [
+          {
+            math: 'm_p := \\frac{2^p + 1}{3} \\ge 11,\\; 3 \\nmid m_p; \\qquad \\gcd(2^P + 1, 2^p + 1) = 2^{\\gcd(P, p)} + 1 = 3 \\implies \\gcd(A + 1, m_p) = 1',
+            reason: 'By Claim B, $3 \\parallel (2^p + 1)$ so $3 \\nmid m_p$, and Claim A gives $\\gcd(A + 1, 2^p + 1) = 3$, making $m_p$ coprime to $A + 1$.',
+          },
+          {
+            math: '2^p + 1 \\mid 2^{Pp} + 1 = (A + 1)d B\',\\; \\gcd(A + 1, m_p) = 1,\\; p \\nmid m_p \\; (2^p + 1 \\equiv 3 \\not\\equiv 0 \\pmod{p}) \\implies m_p \\mid B\'',
+            reason: 'Since $p > 3$, Fermat’s Little Theorem gives $2^p + 1 \\equiv 3 \\not\\equiv 0 \\pmod{p}$, forcing $m_p \\mid B\'$.',
+          },
+          {
+            math: 'q \\mid m_p \\implies v_q(B\') = v_q(2^{Pp} + 1) = v_q(2^p + 1) + v_q(P) = v_q(m_p) + v_q(P)',
+            reason: 'Apply Claim B with $x = 2^p, y = 1, m = P$ to pin the exact $q$-adic valuation of $B\'$ for every prime $q \\mid m_p$.',
+          },
+          {
+            math: 'R := \\prod_{q \\mid m_p} q^{v_q(B\')} = m_p \\prod_{q \\mid m_p} q^{v_q(P)} \\le m_p P < 2^p \\cdot 2^P = 2^{P + p}',
+            reason: 'Collect every prime power in $B\'$ coming from primes of $m_p$; using $m_p < 2^p$ and $P < 2^P$ caps $R$ below $2^{P+p}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'm_p := \\frac{2^p + 1}{3} \\ge 11, \\quad \\gcd(A + 1, 2^p + 1) = 2^{\\gcd(P, p)} + 1 = 3 \\implies \\gcd(A + 1, m_p) = 1 \\implies m_p \\mid B\'',
           'q \\mid m_p \\implies v_q(B\') = v_q(2^{Pp}+1) = v_q(2^p+1) + v_q(P) = v_q(m_p) + v_q(P) \\implies R := \\prod_{q \\mid m_p} q^{v_q(B\')} \\le m_p P',
@@ -749,6 +1410,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Size comparison forces a second prime factor in B′ ⇒ τ(B′) ≥ 4',
+        whyMove:
+          'Compare a power-of-$2$ lower bound on $B\'$ against the upper bound $R < 2^{P+p}$: proving $B\' > R$ guarantees a prime divisor $q_2 \\mid B\'$ outside the primes dividing $m_p$, forcing $\\omega(B\') \\ge 2$.',
+        lines: [
+          {
+            math: 'd \\le p < 2^p,\\; 2^P + 1 < 2^{P+1} \\implies B\' = \\frac{2^{Pp} + 1}{d(2^P + 1)} > \\frac{2^{Pp}}{2^p \\cdot 2^{P+1}} = 2^{Pp - P - p - 1}',
+            reason: 'Bound the denominator $d(2^P + 1)$ above by $2^{P + p + 1}$ to get a clean power-of-$2$ lower bound on $B\'$.',
+          },
+          {
+            math: '(Pp - P - p - 1) - (P + p) = (P - 2)(p - 2) - 5 \\ge (5 - 2)(7 - 2) - 5 = 10 > 0',
+            reason: 'Because $P$ and $p$ are distinct odd integers built from primes $\\ge 5$, $\\{P, p\\} \\ge \\{5, 7\\}$, making the exponent gap positive.',
+          },
+          {
+            math: 'B\' > 2^{P + p} > R \\implies \\frac{B\'}{R} > 1 \\implies \\exists\\, q_1 \\mid m_p,\\; \\exists\\, q_2 \\mid \\frac{B\'}{R} \\; (q_2 \\ne q_1) \\implies \\tau(B\') \\ge 2 \\cdot 2 = 4',
+            reason: 'Two distinct prime factors $q_1, q_2$ divide $B\'$, so Theorem 6.2(1) yields $\\tau(B\') \\ge 4$.',
+            highlight: true,
+          },
+        ],
         math: [
           'B\' = \\frac{2^{Pp}+1}{d(2^P+1)} > \\frac{2^{Pp}}{2^p \\cdot 2^{P+1}} = 2^{Pp - P - p - 1}',
           '(Pp - P - p - 1) - (P + p) = (P - 2)(p - 2) - 5 \\ge (5 - 2)(7 - 2) - 5 = 10 > 0 \\implies B\' > 2^{P+p} > R',
@@ -760,6 +1438,17 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '5. Complete the induction',
+        lines: [
+          {
+            math: '\\gcd\\bigl((A + 1)d,\\; B\'\\bigr) = 1,\\qquad d \\mid (A + 1) \\implies \\tau\\bigl((A + 1)d\\bigr) \\ge \\tau(A + 1)',
+            reason: 'Multiplying $A + 1$ by $d \\in \\{1, p\\}$ cannot decrease its divisor count, and $B\'$ is coprime to $(A + 1)d$.',
+          },
+          {
+            math: '\\tau(2^{Pp} + 1) = \\tau\\bigl((A + 1)d\\bigr)\\,\\tau(B\') \\ge \\tau(A + 1)\\,\\tau(B\') \\ge 4^{n-1} \\cdot 4 = 4^n',
+            reason: 'Combine multiplicativity of $\\tau$, the induction hypothesis, and $\\tau(B\') \\ge 4$ to finish the proof.',
+            highlight: true,
+          },
+        ],
         math: ['\\tau(2^{Pp} + 1) = \\tau\\bigl((A+1) d B\'\\bigr) \\ge \\tau(A+1)\\,\\tau(B\') \\ge 4^{n-1} \\cdot 4 = 4^n'],
         note: 'Because $\\gcd(A+1, B\') = 1$ and $d \\mid (A+1)$ can only increase exponents of primes already in $A+1$, $\\tau((A+1)dB\') \\ge \\tau(A+1)\\tau(B\') \\ge 4^n$.',
         tag: 'ind-done',
@@ -793,6 +1482,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): Sum Λ(d) over all prime-power divisors of n',
+        whyMove:
+          'Because $\\Lambda(d)$ is nonzero only on prime powers $p^k$, group the divisors of $n = \\prod p_i^{e_i}$ by prime base so the divisor sum collapses directly to $\\sum e_i \\ln p_i = \\ln n$.',
+        lines: [
+          {
+            math: 'n = 1:\\; \\sum_{d \\mid 1} \\Lambda(d) = \\Lambda(1) = 0 = \\ln 1; \\qquad n = \\prod_{i=1}^r p_i^{e_i}',
+            reason: 'Check $n = 1$ separately and write the canonical prime factorization for $n > 1$.',
+          },
+          {
+            math: '\\sum_{d \\mid n} \\Lambda(d) = \\sum_{i=1}^r \\sum_{k=1}^{e_i} \\Lambda(p_i^k) = \\sum_{i=1}^r \\sum_{k=1}^{e_i} \\ln p_i',
+            reason: 'Drop all non-prime-power divisors (where $\\Lambda = 0$) and substitute $\\Lambda(p_i^k) = \\ln p_i$.',
+          },
+          {
+            math: '\\sum_{d \\mid n} \\Lambda(d) = \\sum_{i=1}^r e_i \\ln p_i = \\ln\\!\\left(\\prod_{i=1}^r p_i^{e_i}\\right) = \\ln n \\iff \\Lambda * \\mathbf{1} = \\ln',
+            reason: 'Combine the $e_i$ copies of $\\ln p_i$ via logarithm laws to express unique factorization as $\\Lambda * \\mathbf{1} = \\ln$.',
+            highlight: true,
+          },
+        ],
         math: ['n = \\prod_{i=1}^r p_i^{e_i} \\implies \\sum_{d \\mid n} \\Lambda(d) = \\sum_{i=1}^r \\sum_{k=1}^{e_i} \\Lambda(p_i^k) = \\sum_{i=1}^r \\sum_{k=1}^{e_i} \\ln p_i = \\sum_{i=1}^r e_i \\ln p_i = \\ln n'],
         note: 'Non-prime-power divisors contribute $0$, and for $n = 1$ the empty sum is $0 = \\ln 1$. Thus $\\Lambda * \\mathbf{1} = \\ln$, the logarithmic form of unique prime factorization.',
         isKeyManipulation: true,
@@ -801,6 +1507,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Invert via Möbius Inversion (Thm 6.15) to isolate −∑ μ(d) ln d',
+        whyMove:
+          'Apply Möbius inversion to $\\Lambda * \\mathbf{1} = \\ln$ (which requires no multiplicativity) and split $\\ln(n/d) = \\ln n - \\ln d$ so Lemma 6.14 cancels the $\\ln n$ term completely.',
+        lines: [
+          {
+            math: '\\Lambda * \\mathbf{1} = \\ln \\xrightarrow{\\text{Thm 6.15}} \\Lambda(n) = (\\ln * \\mu)(n) = \\sum_{d \\mid n} \\mu(d)\\,\\ln\\!\\left(\\frac{n}{d}\\right)',
+            reason: 'Invert $\\Lambda * \\mathbf{1} = \\ln$ directly using Theorem 6.15.',
+          },
+          {
+            math: '\\Lambda(n) = (\\ln n)\\sum_{d \\mid n} \\mu(d) - \\sum_{d \\mid n} \\mu(d)\\ln d = (\\ln n)\\,\\varepsilon(n) - \\sum_{d \\mid n} \\mu(d)\\ln d',
+            reason: 'Expand $\\ln(n/d) = \\ln n - \\ln d$ and apply Lemma 6.14 ($\\sum_{d \\mid n} \\mu(d) = \\varepsilon(n)$).',
+          },
+          {
+            math: '(\\ln n)\\,\\varepsilon(n) = 0 \\; (\\forall n \\ge 1) \\implies \\Lambda(n) = -\\sum_{d \\mid n} \\mu(d)\\ln d',
+            reason: 'For $n > 1$, $\\varepsilon(n) = 0$, while for $n = 1$, $\\ln 1 = 0$; hence the leading term vanishes for every $n \\ge 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\Lambda(n) = (\\ln * \\mu)(n) = \\sum_{d \\mid n} \\mu(d)\\,\\ln\\!\\left(\\frac{n}{d}\\right) = (\\ln n)\\underbrace{\\sum_{d \\mid n} \\mu(d)}_{\\varepsilon(n)} - \\sum_{d \\mid n} \\mu(d)\\ln d',
           '\\Lambda(n) = -\\sum_{d \\mid n} \\mu(d)\\ln d \\qquad (\\forall n \\ge 1)',
@@ -812,6 +1535,24 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b): Dirichlet ring derivation of φ ∗ τ = σ and φ ∗ σ = n τ(n)',
+        whyMove:
+          'Expand $\\tau = \\mathbf{1} * \\mathbf{1}$ and $\\sigma = \\mathbf{1} * \\operatorname{id}$ inside the Dirichlet ring $(\\mathcal{A}, +, *)$ so associativity pairs $\\varphi$ with $\\mathbf{1}$ and invokes Gauss’s identity $\\varphi * \\mathbf{1} = \\operatorname{id}$.',
+        lines: [
+          {
+            math: '\\tau = \\mathbf{1} * \\mathbf{1}, \\qquad \\sigma = \\mathbf{1} * \\operatorname{id}, \\qquad \\varphi * \\mathbf{1} = \\operatorname{id}',
+            reason: 'Recall the generator identities from Def 6.11 and Theorem 6.10.',
+          },
+          {
+            math: '\\varphi * \\tau = \\varphi * (\\mathbf{1} * \\mathbf{1}) = (\\varphi * \\mathbf{1}) * \\mathbf{1} = \\operatorname{id} * \\mathbf{1} = \\sigma',
+            reason: 'Regroup by associativity of $*$ (Thm 6.12) and substitute $\\varphi * \\mathbf{1} = \\operatorname{id}$.',
+            highlight: true,
+          },
+          {
+            math: '\\varphi * \\sigma = \\varphi * (\\mathbf{1} * \\operatorname{id}) = (\\varphi * \\mathbf{1}) * \\operatorname{id} = \\operatorname{id} * \\operatorname{id}',
+            reason: 'Apply the same associativity pivot to reduce $\\varphi * \\sigma$ to $\\operatorname{id} * \\operatorname{id}$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\varphi * \\tau = \\varphi * (\\mathbf{1} * \\mathbf{1}) = (\\varphi * \\mathbf{1}) * \\mathbf{1} = \\operatorname{id} * \\mathbf{1} = \\sigma',
           '\\varphi * \\sigma = \\varphi * (\\mathbf{1} * \\operatorname{id}) = (\\varphi * \\mathbf{1}) * \\operatorname{id} = \\operatorname{id} * \\operatorname{id}',
@@ -826,6 +1567,17 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Evaluate (id ∗ id)(n) = n τ(n) and verify at n = 6',
+        lines: [
+          {
+            math: '(\\operatorname{id} * \\operatorname{id})(n) = \\sum_{d \\mid n} d \\cdot \\frac{n}{d} = \\sum_{d \\mid n} n = n\\,\\tau(n) = (\\operatorname{id} \\cdot \\tau)(n)',
+            reason: 'Every product $d \\cdot (n/d)$ equals the constant $n$, summed over the $\\tau(n)$ divisors of $n$.',
+            highlight: true,
+          },
+          {
+            math: 'n = 6:\\; (\\varphi * \\sigma)(6) = \\varphi(1)\\sigma(6) + \\varphi(2)\\sigma(3) + \\varphi(3)\\sigma(2) + \\varphi(6)\\sigma(1) = 12 + 4 + 6 + 2 = 24 = 6\\,\\tau(6)',
+            reason: 'Confirm $(\\varphi * \\sigma)(6) = 24 = 6 \\cdot 4$ explicitly on the composite test case $n = 6$.',
+          },
+        ],
         math: [
           '(\\operatorname{id} * \\operatorname{id})(n) = \\sum_{d \\mid n} d \\cdot \\frac{n}{d} = \\sum_{d \\mid n} n = n\\,\\tau(n)',
           'n = 6:\\; \\sum_{d \\mid 6} \\varphi(d)\\sigma(6/d) = 1(12) + 1(4) + 2(3) + 2(1) = 24 = 6 \\cdot 4 = 6\\,\\tau(6)',
@@ -864,6 +1616,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a), Count 1: Möbius sifter on the n × n grid',
+        whyMove:
+          'Replace the coupled condition $\\gcd(a, b) = 1$ with Lemma 6.14’s linear sum $\\sum_{d \\mid \\gcd(a, b)} \\mu(d)$: swapping sums decouples $a$ and $b$ into independent multiples of $d$ inside $\\{1, \\dots, n\\}$.',
+        lines: [
+          {
+            math: '\\varepsilon\\bigl(\\gcd(a, b)\\bigr) = \\sum_{d \\mid \\gcd(a, b)} \\mu(d) = \\sum_{\\substack{d \\mid a \\\\ d \\mid b}} \\mu(d)',
+            reason: 'Invoke Lemma 6.14 to turn the coprimality indicator into a sum over common divisors $d$.',
+          },
+          {
+            math: 'C(n) = \\sum_{a=1}^n \\sum_{b=1}^n \\sum_{\\substack{d \\mid a \\\\ d \\mid b}} \\mu(d) = \\sum_{d=1}^n \\mu(d) \\left(\\sum_{\\substack{1 \\le a \\le n \\\\ d \\mid a}} 1\\right)\\left(\\sum_{\\substack{1 \\le b \\le n \\\\ d \\mid b}} 1\\right)',
+            reason: 'Interchange the sum over $d$ with the double sum over $(a, b)$ so the two inner counts factor.',
+          },
+          {
+            math: 'C(n) = \\sum_{d=1}^n \\mu(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor^2',
+            reason: 'Each inner sum counts the $\\lfloor n/d \\rfloor$ multiples of $d$ in $\\{1, \\dots, n\\}$, giving the first formula for $C(n)$.',
+            highlight: true,
+          },
+        ],
         math: [
           'C(n) = \\sum_{a=1}^n \\sum_{b=1}^n \\varepsilon\\bigl(\\gcd(a, b)\\bigr) = \\sum_{a=1}^n \\sum_{b=1}^n \\sum_{\\substack{d \\mid a \\\\ d \\mid b}} \\mu(d) = \\sum_{d=1}^n \\mu(d) \\left(\\sum_{\\substack{1 \\le a \\le n \\\\ d \\mid a}} 1\\right)\\left(\\sum_{\\substack{1 \\le b \\le n \\\\ d \\mid b}} 1\\right) = \\sum_{d=1}^n \\mu(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor^2',
         ],
@@ -874,6 +1643,23 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (a), Count 2: Split the n × n grid along the diagonal a = b',
+        whyMove:
+          'Count the same visible lattice points geometrically by splitting the $n \\times n$ square along the diagonal $a = b$: each off-diagonal triangle groups cleanly by its larger coordinate $k = \\max(a, b)$.',
+        lines: [
+          {
+            math: '\\{(a, b) : a = b,\\; \\gcd(a, b) = 1\\} = \\{(1, 1)\\} \\implies |\\{a = b\\}| = 1',
+            reason: 'On the diagonal, $\\gcd(a, a) = a = 1$ holds exclusively at $(1, 1)$.',
+          },
+          {
+            math: 'k := \\max(a, b) \\ge 2 \\implies |\\{1 \\le a < k : \\gcd(a, k) = 1\\}| = \\varphi(k)',
+            reason: 'For each fixed $k \\ge 2$, the smaller coordinate has $\\varphi(k)$ coprime choices above the diagonal and $\\varphi(k)$ below.',
+          },
+          {
+            math: 'C(n) = 2\\sum_{k=2}^n \\varphi(k) + 1 = 2\\sum_{k=1}^n \\varphi(k) - 2\\varphi(1) + 1 = 2\\sum_{k=1}^n \\varphi(k) - 1',
+            reason: 'Fold $k = 1$ into the sum via $\\varphi(1) = 1$, equating both counts of $C(n)$ to finish part (a).',
+            highlight: true,
+          },
+        ],
         math: [
           'C(n) = |\\{a < b\\}| + |\\{a > b\\}| + |\\{a = b\\}| = 2\\sum_{k=2}^n \\varphi(k) + 1 = 2\\sum_{k=1}^n \\varphi(k) - 1',
         ],
@@ -884,6 +1670,19 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b): Establish the Möbius floor identity ∑ μ(d)⌊n/d⌋ = 1',
+        whyMove:
+          'Sum Lemma 6.14’s identity $\\sum_{d \\mid k} \\mu(d) = \\varepsilon(k)$ over $k = 1, \\dots, n$ and swap the summation order: every $k \\ge 2$ vanishes on the left, producing an exact floor-sum equation equal to $1$.',
+        lines: [
+          {
+            math: '\\sum_{k=1}^n \\varepsilon(k) = \\varepsilon(1) + \\sum_{k=2}^n 0 = 1',
+            reason: 'Only the $k = 1$ term is nonzero in $\\sum_{k=1}^n \\varepsilon(k)$.',
+          },
+          {
+            math: '1 = \\sum_{k=1}^n \\sum_{d \\mid k} \\mu(d) = \\sum_{d=1}^n \\mu(d) \\sum_{\\substack{1 \\le k \\le n \\\\ d \\mid k}} 1 = \\sum_{d=1}^n \\mu(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor',
+            reason: 'Substitute Lemma 6.14 and reverse the order of summation to count multiples of $d$ up to $n$.',
+            highlight: true,
+          },
+        ],
         math: ['1 = \\sum_{k=1}^n \\varepsilon(k) = \\sum_{k=1}^n \\sum_{d \\mid k} \\mu(d) = \\sum_{d=1}^n \\mu(d) \\left\\lfloor \\frac{n}{d} \\right\\rfloor'],
         note: 'Since $\\varepsilon(1) = 1$ and $\\varepsilon(k) = 0$ for all $k \\ge 2$, summing Lem 6.14 from $k = 1$ to $n$ and swapping sums yields $\\sum_{d=1}^n \\mu(d)\\lfloor n/d \\rfloor = 1$.',
         isKeyManipulation: true,
@@ -892,6 +1691,27 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Split ⌊n/d⌋ = n/d − {n/d} to prove |∑ μ(d)/d| ≤ 1',
+        whyMove:
+          'Separate each floor into its exact quotient minus fractional part $\\lfloor n/d \\rfloor = n/d - \\{n/d\\}$ to isolate the harmonic-Möbius sum; noting that both endpoints $d = 1$ and $d = n$ have zero fractional part keeps the triangle-inequality sum strictly below $n$.',
+        lines: [
+          {
+            math: 'n = 1:\\; \\left|\\frac{\\mu(1)}{1}\\right| = 1 \\le 1; \\qquad n \\ge 2:\\; \\left\\lfloor \\frac{n}{d} \\right\\rfloor = \\frac{n}{d} - \\left\\{\\frac{n}{d}\\right\\}',
+            reason: 'Verify $n = 1$ directly, then decompose the floor into real quotient minus fractional part in $[0, 1)$.',
+          },
+          {
+            math: '1 = \\sum_{d=1}^n \\mu(d)\\left(\\frac{n}{d} - \\left\\{\\frac{n}{d}\\right\\}\\right) \\implies n\\sum_{d=1}^n \\frac{\\mu(d)}{d} = 1 + \\sum_{d=2}^{n-1} \\mu(d)\\left\\{\\frac{n}{d}\\right\\}',
+            reason: 'Isolate $n\\sum \\mu(d)/d$ and drop the endpoints $d = 1$ and $d = n$, where $\\{n/1\\} = \\{n/n\\} = 0$.',
+          },
+          {
+            math: '\\left|n\\sum_{d=1}^n \\frac{\\mu(d)}{d}\\right| \\le 1 + \\sum_{d=2}^{n-1} |\\mu(d)|\\left\\{\\frac{n}{d}\\right\\} \\le 1 + (n - 2) = n - 1 < n',
+            reason: 'Apply the triangle inequality using $|\\mu(d)| \\le 1$ and $0 \\le \\{n/d\\} < 1$ over the $n - 2$ interior terms (empty sum at $n = 2$).',
+          },
+          {
+            math: '\\left|\\sum_{d=1}^n \\frac{\\mu(d)}{d}\\right| \\le 1 \\qquad (\\text{with strict inequality } < 1 \\text{ for all } n \\ge 2)',
+            reason: 'Divide through by $n > 0$ to prove the universal Mertens-type bound for every $n \\in \\mathbb{N}$.',
+            highlight: true,
+          },
+        ],
         math: [
           '1 = \\sum_{d=1}^n \\mu(d)\\left(\\frac{n}{d} - \\left\\{\\frac{n}{d}\\right\\}\\right) \\implies n \\sum_{d=1}^n \\frac{\\mu(d)}{d} = 1 + \\sum_{d=1}^n \\mu(d)\\left\\{\\frac{n}{d}\\right\\}',
           'd = 1 \\text{ and } d = n \\text{ have } \\left\\{\\frac{n}{d}\\right\\} = 0 \\implies \\left|n \\sum_{d=1}^n \\frac{\\mu(d)}{d}\\right| \\le 1 + \\sum_{d=2}^{n-1} 1 \\cdot 1 = n - 1 < n \\; (n \\ge 2)',

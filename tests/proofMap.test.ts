@@ -386,9 +386,10 @@ test('AlgebraicWhiteboard hides attempt buttons once finalized, wraps Practice s
     onRevealAll: noOp,
     onNavigateRef: noOp,
   }));
-  assert.match(hintRevealedHtml, /data-testid="core-idea-callout"/);
-  assert.match(hintRevealedHtml, /XYZ_KEY_IDEA/);
-  assert.match(hintRevealedHtml, /XYZ_WHY_WORKS/);
+  assert.doesNotMatch(hintRevealedHtml, /data-testid="core-idea-callout"/);
+  assert.doesNotMatch(hintRevealedHtml, /data-testid="practice-hint-callout"/);
+  assert.doesNotMatch(hintRevealedHtml, /Core Idea|Why This Works/);
+  assert.doesNotMatch(hintRevealedHtml, /XYZ_KEY_IDEA|XYZ_WHY_WORKS/);
 
   const stepping = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
     item,
@@ -731,7 +732,7 @@ test('AtlasDrawer renders chapter mastery progress, target recommendations, and 
   }));
 
   assert.match(html, /data-testid="atlas-chapter-mastery"/);
-  assert.match(html, /1\/51 mastered/);
+  assert.match(html, /1\/53 mastered/);
   assert.match(html, /data-testid="atlas-recommendations"/);
   assert.match(html, /Recommended Next/);
   assert.match(html, /Mastered/);
@@ -1369,4 +1370,431 @@ test('hoverTagStore isolates updates and ProofOutlineRail uses compositor-only s
   }));
   assert.match(railHtml, /transform:scaleX\(0\.42\)/);
   assert.doesNotMatch(railHtml, /style="width:42%"/);
+});
+
+test('Bridge 1.1 renders interactive Induction/WOP/Infinite Descent flowchart while Bridge 1.0 stays standard', async () => {
+  const { AlgebraicWhiteboard } = await loadAlgebraicWhiteboard();
+
+  const { item: bridge11 } = await loadProof(lookup('1/bridge-1.1'), { view: 'algebraic' });
+  assert.equal(bridge11.interactiveBridge, 'wop-induction-descent-flowchart');
+
+  const html11 = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item: bridge11,
+    steps: bridge11.steps,
+    altSolIdx: 0,
+    practiceMode: false,
+    solutionRevealed: true,
+    revealAllSteps: true,
+    activeStepIdx: 0,
+    keyIdeaVisible: true,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+
+  assert.match(html11, /data-testid="bridge-1-1-flowchart"/);
+  assert.match(html11, /id="flowchartInductionPillar"/);
+  assert.match(html11, /id="flowchartWopPillar"/);
+  assert.match(html11, /id="flowchartDescentPillar"/);
+  assert.match(html11, /id="flowchartGoToInduction"/);
+  assert.match(html11, /id="flowchartGoToWop"/);
+  assert.match(html11, /id="flowchartGoToDescent"/);
+  assert.match(html11, /id="flowchartTheoremsRoot"/);
+  assert.doesNotMatch(html11, /id="flowchartTheoremsNote"/);
+  assert.doesNotMatch(html11, /data-testid="flowchart-detail-inspector"/);
+  assert.doesNotMatch(html11, />hover</i);
+  assert.match(html11, /id="flowchartDominoNode"/);
+  assert.match(html11, /id="flowchartWopFailsRealNode"/);
+  assert.match(html11, /id="flowchartWopSetsNode"/);
+  assert.match(html11, /id="flowchartMinimalCriminalNode"/);
+  assert.match(html11, /Strong Induction/);
+  assert.match(html11, /Weak Induction/);
+  assert.match(html11, /Definition of Induction/);
+  assert.match(html11, /Definition of WOP/);
+  assert.match(html11, /Definition of Infinite Descent/);
+  assert.match(html11, /Elementary Number Theory Theorems/);
+  assert.doesNotMatch(html11, /Fundamental Number Theory Theorems/);
+  assert.match(html11, /equivalent/);
+  assert.match(html11, /proves/);
+  assert.match(html11, /id="quickCheckCard"/);
+  assert.match(html11, /has-interactive-bridge/);
+  assert.doesNotMatch(html11, /katex-error/);
+  assert.doesNotMatch(html11, /Use Case \+ Others/i);
+  assert.doesNotMatch(html11, /Open in This Book/);
+  assert.doesNotMatch(html11, /id="attemptCheckinStrip"/);
+  const visibleHtml11 = html11.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, '');
+  assert.doesNotMatch(visibleHtml11, /\\sqrt|\\implies|\\subseteq|\\min|\\bot/);
+  assert.doesNotMatch(html11, /data-outline-section="wb-sec-statement"/);
+  assert.doesNotMatch(html11, /data-outline-section="wb-sec-steps"/);
+  assert.doesNotMatch(html11, /data-testid="proof-outline-rail"/);
+
+  const { item: bridge10 } = await loadProof(lookup('1/bridge-1.0'), { view: 'algebraic' });
+  assert.equal(bridge10.interactiveBridge, undefined);
+  const html10 = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item: bridge10,
+    steps: bridge10.steps,
+    altSolIdx: 0,
+    practiceMode: false,
+    solutionRevealed: true,
+    revealAllSteps: true,
+    activeStepIdx: 0,
+    keyIdeaVisible: true,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+  assert.doesNotMatch(html10, /data-testid="bridge-1-1-flowchart"/);
+  assert.match(html10, /data-outline-section="wb-sec-statement"/);
+  assert.match(html10, /\\text\{LHS\}/);
+  assert.match(html10, /\\text\{RHS\}/);
+  assert.doesNotMatch(html10, /katex-error/);
+
+  // Def 1.1 (Well-Ordering Principle) uses bespoke WopPrincipleBoard with Quick Check,
+  // Proof Dependency Map (+ downstream PYQs), and Continue Learning, without confidence self-check.
+  const { item: wopItem } = await loadProof(lookup('1/def-1.1'), { view: 'algebraic' });
+  assert.equal(wopItem.interactiveBridge, 'wop-principle-board');
+  const htmlWop = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item: wopItem,
+    steps: wopItem.steps,
+    altSolIdx: 0,
+    practiceMode: false,
+    solutionRevealed: true,
+    revealAllSteps: true,
+    activeStepIdx: 0,
+    keyIdeaVisible: true,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+  assert.match(htmlWop, /data-testid="wop-principle-board"/);
+  assert.match(htmlWop, /Basic Intuition/);
+  assert.match(htmlWop, /hint: completing the square/);
+  assert.match(htmlWop, /Try to find what that/);
+  assert.match(htmlWop, /Think: why the property fails in/);
+  assert.match(htmlWop, /id="quickCheckCard"/);
+  assert.match(htmlWop, /data-outline-section="wb-sec-map"/);
+  assert.match(htmlWop, /Downstream ISI \/ CMI PYQs/);
+  assert.match(htmlWop, /id="continueLearningStrip"/);
+  assert.doesNotMatch(htmlWop, /id="attemptCheckinStrip"/);
+  assert.doesNotMatch(htmlWop, /Self-check: how solid does this proof feel/);
+  assert.doesNotMatch(htmlWop, /data-outline-section="wb-sec-statement"/);
+  assert.doesNotMatch(htmlWop, /data-outline-section="wb-sec-steps"/);
+  assert.doesNotMatch(htmlWop, /katex-error/);
+  const visibleHtmlWop = htmlWop.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, '');
+  assert.doesNotMatch(visibleHtmlWop, /\\subseteq|\\varnothing|\\exists|\\mathbb/);
+
+  // Finite Induction (1/thm-1.2), Archimedean Property (1/thm-1.2a), and Minimal Criminal / Infinite Descent (1/thm-1.2b) are separate pages
+  const indSummary = lookup('1/thm-1.2');
+  const archSummary = lookup('1/thm-1.2a');
+  const descSummary = lookup('1/thm-1.2b');
+  assert.match(indSummary.title, /Induction/i);
+  assert.doesNotMatch(indSummary.title, /Archimedean/i);
+  assert.match(archSummary.title, /Archimedean/i);
+  assert.doesNotMatch(archSummary.title, /Induction/i);
+  assert.match(descSummary.title, /Minimal Criminal/i);
+  assert.match(descSummary.title, /Infinite Descent/i);
+
+  const { item: indFull } = await loadProof(indSummary, { view: 'algebraic' });
+  assert.equal(indFull.interactiveBridge, 'induction-principle-board');
+  const htmlInd = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item: indFull,
+    steps: indFull.steps,
+    altSolIdx: 0,
+    practiceMode: false,
+    solutionRevealed: true,
+    revealAllSteps: true,
+    activeStepIdx: 0,
+    keyIdeaVisible: true,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+  assert.match(htmlInd, /data-testid="induction-principle-board"/);
+  assert.match(htmlInd, /First Principle of Induction/);
+  assert.match(htmlInd, /Second Principle of Induction/);
+  assert.match(htmlInd, /Sum of Powers of 2/);
+  assert.match(htmlInd, /The Binomial Theorem/);
+  assert.match(htmlInd, /Exponential Bound on the Lucas Sequence/);
+  assert.match(htmlInd, /data-testid="induction-practice-list"/);
+  assert.match(htmlInd, /12 problems/);
+  assert.doesNotMatch(htmlInd, /lg:grid-cols-2/);
+  const practiceSlice = htmlInd.slice(htmlInd.indexOf('data-testid="induction-practice-list"'));
+  assert.doesNotMatch(practiceSlice, /md:grid-cols-2/);
+  assert.doesNotMatch(htmlInd, /id="attemptCheckinStrip"/);
+  assert.doesNotMatch(htmlInd, /katex-error/);
+
+  const { item: descFull } = await loadProof(descSummary, { view: 'algebraic' });
+  assert.equal(descFull.interactiveBridge, 'infinite-descent-board');
+  const htmlDesc = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item: descFull,
+    steps: descFull.steps,
+    altSolIdx: 0,
+    practiceMode: false,
+    solutionRevealed: true,
+    revealAllSteps: true,
+    activeStepIdx: 0,
+    keyIdeaVisible: true,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+  assert.match(htmlDesc, /data-testid="infinite-descent-board"/);
+  assert.match(htmlDesc, /Minimal Criminal \(WOP Form\)/);
+  assert.match(htmlDesc, /Infinite Descent \(Fermat Form\)/);
+  assert.match(htmlDesc, /Irrationality of √2/);
+  assert.match(htmlDesc, /data-testid="descent-practice-list"/);
+  assert.match(htmlDesc, /8 problems/);
+  assert.doesNotMatch(htmlDesc, /lg:grid-cols-2/);
+  const descentPracticeSlice = htmlDesc.slice(htmlDesc.indexOf('data-testid="descent-practice-list"'));
+  assert.doesNotMatch(descentPracticeSlice, /md:grid-cols-2/);
+  assert.doesNotMatch(htmlDesc, /id="attemptCheckinStrip"/);
+  assert.doesNotMatch(htmlDesc, /katex-error/);
+
+  // Thm 1.3 (The Division Algorithm) renders DivisionAlgorithmBoard with only the WOP proof
+  const { item: divAlg } = await loadProof(lookup('1/thm-1.3'), { view: 'algebraic' });
+  assert.equal(divAlg.interactiveBridge, 'division-algorithm-board');
+  const htmlDiv = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item: divAlg,
+    steps: divAlg.steps,
+    altSolIdx: 0,
+    practiceMode: false,
+    solutionRevealed: true,
+    revealAllSteps: true,
+    activeStepIdx: 0,
+    keyIdeaVisible: true,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+  assert.match(htmlDiv, /data-testid="division-algorithm-board"/);
+  assert.match(htmlDiv, /Proof using WOP/);
+  assert.match(htmlDiv, /data-testid="div-alg-wop-proof"/);
+  assert.doesNotMatch(htmlDiv, /Using Strong Induction|div-alg-induction-proof/);
+  assert.match(htmlDiv, /id="quickCheckCard"/);
+  assert.doesNotMatch(htmlDiv, /katex-error/);
+  const visibleHtmlDiv = htmlDiv.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, '');
+  assert.doesNotMatch(visibleHtmlDiv, /\\lfloor|\\operatorname|\\mathbb|\\implies/);
+
+  // Redundant Def 1.4 is retired (covered by Bridge 1.0)
+  assert.equal(findProofItemByContentId('1/def-1.4'), null);
+
+  // Thm 1.5 leaves its proofs as an exercise to the reader
+  const { item: thm15 } = await loadProof(lookup('1/thm-1.5'), { view: 'algebraic' });
+  assert.equal(thm15.steps.length, 1);
+  const htmlThm15 = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item: thm15,
+    steps: thm15.steps,
+    altSolIdx: 0,
+    practiceMode: false,
+    solutionRevealed: true,
+    revealAllSteps: true,
+    activeStepIdx: 0,
+    keyIdeaVisible: true,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+  assert.match(htmlThm15, /The proofs are left as an exercise to the reader\./);
+  assert.doesNotMatch(htmlThm15, /sm:pl-9/);
+  assert.doesNotMatch(htmlThm15, /id="attemptCheckinStrip"/);
+  assert.doesNotMatch(htmlThm15, /katex-error/);
+
+  // Sec 1.9 (1/lem-1.8a, Euclid's Division Algorithm) renders its bespoke board right before Lem 1.9
+  const { item: euclidIntro } = await loadProof(lookup('1/lem-1.8a'), { view: 'algebraic' });
+  assert.equal(euclidIntro.interactiveBridge, 'euclid-division-algorithm-board');
+  const htmlEuclidIntro = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item: euclidIntro,
+    steps: euclidIntro.steps,
+    altSolIdx: 0,
+    practiceMode: false,
+    solutionRevealed: true,
+    revealAllSteps: true,
+    activeStepIdx: 0,
+    keyIdeaVisible: true,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+  assert.match(htmlEuclidIntro, /data-testid="euclid-division-algorithm-board"/);
+  assert.match(htmlEuclidIntro, /data-testid="euclid-pictorial-diagram"/);
+  assert.match(htmlEuclidIntro, /Question 1\./);
+  assert.match(htmlEuclidIntro, /Question 2\./);
+  assert.match(htmlEuclidIntro, /Think of the gcd in terms of common prime factors!/);
+  assert.doesNotMatch(htmlEuclidIntro, /katex-error/);
+  const visibleEuclidIntro = htmlEuclidIntro.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, '');
+  assert.doesNotMatch(visibleEuclidIntro, /\\gcd|\\times|\\le/);
+
+  // L1.2 uses repeated subtraction gcd(a, b) = gcd(a - b, b), without forward-referencing Bezout or Thm 1.8
+  const { item: l12 } = await loadProof(lookup('1/l1.2'), { view: 'algebraic' });
+  const htmlL12 = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item: l12,
+    steps: l12.steps,
+    altSolIdx: 0,
+    practiceMode: false,
+    solutionRevealed: true,
+    revealAllSteps: true,
+    activeStepIdx: 0,
+    keyIdeaVisible: true,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+  assert.match(htmlL12, /Repeated subtraction for \(b\)/);
+  assert.match(htmlL12, /Repeated subtraction for \(c\)/);
+  assert.doesNotMatch(htmlL12, /Bézout|Bezout|Thm 1\.8/);
+  assert.doesNotMatch(htmlL12, /katex-error/);
+
+  // All 11 Chapter 1 concept-whiteboard pages render cleanly without KaTeX errors, raw LaTeX, or check-in strips
+  const ch1ConceptBoardIds: ContentId[] = [
+    '1/thm-1.2a',
+    '1/def-1.6',
+    '1/thm-1.7',
+    '1/thm-1.8',
+    '1/lem-1.9',
+    '1/thm-1.11',
+    '1/lem-1.16',
+    '1/lem-1.17',
+    '1/lem-1.18',
+    '1/lem-1.19',
+    '1/thm-1.20',
+  ];
+  for (const cid of ch1ConceptBoardIds) {
+    const { item: boardItem } = await loadProof(lookup(cid), { view: 'algebraic' });
+    assert.equal(boardItem.interactiveBridge, 'concept-whiteboard', cid);
+    const htmlBoard = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+      item: boardItem,
+      steps: boardItem.steps,
+      altSolIdx: 0,
+      practiceMode: false,
+      solutionRevealed: true,
+      revealAllSteps: true,
+      activeStepIdx: 0,
+      keyIdeaVisible: true,
+      hoverTag: null,
+      splitMode: false,
+      onSelectStep: noOp,
+      onSelectAltSol: noOp,
+      onTogglePracticeMode: noOp,
+      onShowKeyIdea: noOp,
+      onStartStepping: noOp,
+      onRevealAll: noOp,
+      onNavigateRef: noOp,
+    }));
+    assert.match(htmlBoard, /data-testid="concept-whiteboard-board"/, cid);
+    assert.match(htmlBoard, /data-testid="concept-interactive-check"/, cid);
+    assert.doesNotMatch(htmlBoard, /id="attemptCheckinStrip"/, cid);
+    assert.doesNotMatch(htmlBoard, /katex-error/, cid);
+    const visibleBoard = htmlBoard.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, '');
+    assert.doesNotMatch(visibleBoard, /\\gcd|\\implies|\\subseteq|\\mathbb|\\operatorname|\\lfloor|\$/, cid);
+    if (cid === '1/def-1.6') {
+      const def16Body = htmlBoard.slice(0, htmlBoard.indexOf('data-outline-section="wb-sec-map"'));
+      assert.match(def16Body, /Mutually Coprime/);
+      assert.match(def16Body, /Pairwise Coprime/);
+      assert.doesNotMatch(def16Body, /Thm 1\.8|Lemma 1\.16|Chinese Remainder Theorem/);
+    }
+  }
+
+  // All 13 Chapter 2 concept-whiteboard pages render cleanly without KaTeX errors, raw LaTeX, or check-in strips
+  const ch2ConceptBoardIds: ContentId[] = [
+    '2/def-2.1',
+    '2/thm-2.4',
+    '2/lem-2.6',
+    '2/thm-2.7',
+    '2/def-2.8',
+    '2/thm-2.10',
+    '2/thm-2.11',
+    '2/def-2.12',
+    '2/thm-2.14',
+    '2/thm-2.15',
+    '2/thm-2.16',
+    '2/thm-2.17',
+    '2/thm-2.18',
+  ];
+  for (const cid of ch2ConceptBoardIds) {
+    const { item: boardItem } = await loadProof(lookup(cid), { view: 'algebraic' });
+    assert.equal(boardItem.interactiveBridge, 'concept-whiteboard', cid);
+    const htmlBoard = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+      item: boardItem,
+      steps: boardItem.steps,
+      altSolIdx: 0,
+      practiceMode: false,
+      solutionRevealed: true,
+      revealAllSteps: true,
+      activeStepIdx: 0,
+      keyIdeaVisible: true,
+      hoverTag: null,
+      splitMode: false,
+      onSelectStep: noOp,
+      onSelectAltSol: noOp,
+      onTogglePracticeMode: noOp,
+      onShowKeyIdea: noOp,
+      onStartStepping: noOp,
+      onRevealAll: noOp,
+      onNavigateRef: noOp,
+    }));
+    assert.match(htmlBoard, /data-testid="concept-whiteboard-board"/, cid);
+    assert.match(htmlBoard, /data-testid="concept-interactive-check"/, cid);
+    assert.doesNotMatch(htmlBoard, /id="attemptCheckinStrip"/, cid);
+    assert.doesNotMatch(htmlBoard, /katex-error/, cid);
+    const visibleBoard = htmlBoard.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, '');
+    assert.doesNotMatch(visibleBoard, /\\gcd|\\implies|\\subseteq|\\mathbb|\\operatorname|\\lfloor|\$/, cid);
+    if (cid === '2/def-2.1') {
+      const def21Body = htmlBoard.slice(0, htmlBoard.indexOf('data-outline-section="wb-sec-map"'));
+      assert.doesNotMatch(def21Body, /Lem 2\.6|Lemma 2\.6/);
+    }
+  }
 });

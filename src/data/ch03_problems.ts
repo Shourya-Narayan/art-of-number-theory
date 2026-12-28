@@ -22,6 +22,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Canonical form convention and bounded fractional tail',
+        whyMove:
+          'First bound the maximal fractional tail by telescoping $\\frac{k - 1}{k!}$: proving the tail stays strictly below $1$ forces $a_1 = \\lfloor q \\rfloor$ and clarifies why banning trailing zeros makes $n$ unique.',
+        lines: [
+          {
+            math: '0 \\le \\sum_{k=2}^{n} \\frac{a_k}{k!} \\le \\sum_{k=2}^{n} \\frac{k - 1}{k!} = \\sum_{k=2}^{n} \\left(\\frac{1}{(k - 1)!} - \\frac{1}{k!}\\right) = 1 - \\frac{1}{n!} < 1',
+            reason: 'Bound $a_k \\le k - 1$ and telescope $\\frac{k - 1}{k!} = \\frac{1}{(k - 1)!} - \\frac{1}{k!}$ (Thm 3.14).',
+          },
+          {
+            math: 'a_1 = \\lfloor q \\rfloor \\in \\mathbb{Z}_{\\ge 0}, \\qquad n = 1 \\; (q \\in \\mathbb{Z}_{>0}) \\;\\text{ or }\\; a_n \\neq 0 \\; (q \\notin \\mathbb{Z}_{>0})',
+            reason: 'Since the tail lies in $[0, 1)$, $a_1$ is the integer part of $q$, and banning trailing zeros fixes $n$.',
+            highlight: true,
+          },
+        ],
         math: [
           '0 \\le \\sum_{k=2}^{n} \\frac{a_k}{k!} \\le \\sum_{k=2}^{n} \\left(\\frac{1}{(k-1)!} - \\frac{1}{k!}\\right) = 1 - \\frac{1}{n!} < 1',
         ],
@@ -31,6 +44,27 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Existence via greedy multiplication and v! termination',
+        whyMove:
+          'Peel off each coefficient $a_k$ greedily by multiplying the current remainder by $k$ and taking the floor; for $q = u/v$, multiplying the finite identity by $v!$ forces the $v$-th remainder to be an integer in $[0, 1)$, hence $0$.',
+        lines: [
+          {
+            math: 'q \\in \\mathbb{Z}_{>0} \\implies n = 1,\\; a_1 = q; \\qquad q = \\frac{u}{v} \\notin \\mathbb{Z} \\; (v \\ge 2) \\implies a_1 = \\lfloor q \\rfloor,\\; r_1 = q - a_1 \\in (0, 1)',
+            reason: 'Handle integer $q$ directly and isolate the positive fractional part $r_1 \\in (0, 1)$ when $v \\ge 2$.',
+          },
+          {
+            math: 'a_k = \\lfloor k r_{k-1} \\rfloor \\in \\{0, \\dots, k - 1\\}, \\qquad r_k = k r_{k-1} - a_k \\in [0, 1) \\quad (2 \\le k \\le v)',
+            reason: 'Since $0 \\le k r_{k-1} < k$, each extracted digit satisfies $0 \\le a_k \\le k - 1$ with remainder $r_k \\in [0, 1)$.',
+          },
+          {
+            math: 'q = a_1 + \\sum_{k=2}^{v} \\frac{a_k}{k!} + \\frac{r_v}{v!}',
+            reason: 'Iterate $r_{k-1} = (a_k + r_k)/k$ from $k = 2$ up to $k = v$.',
+          },
+          {
+            math: 'r_v = v! q - v!\\left(a_1 + \\sum_{k=2}^{v} \\frac{a_k}{k!}\\right) \\in \\mathbb{Z} \\cap [0, 1) \\implies r_v = 0',
+            reason: 'Both $v! q = (v - 1)! u$ and every $v!/k!$ ($k \\le v$) are integers, forcing $r_v = 0$ and finite termination.',
+            highlight: true,
+          },
+        ],
         math: [
           'q = \\frac{u}{v} \\; (v \\ge 2), \\qquad a_1 = \\lfloor q \\rfloor,\\; r_1 = q - a_1 \\in (0, 1)',
           'a_k = \\lfloor k r_{k-1} \\rfloor \\in \\{0, \\dots, k-1\\}, \\qquad r_k = k r_{k-1} - a_k \\in [0, 1)',
@@ -43,6 +77,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Uniqueness via telescoping tail bound and j! floor extraction',
+        whyMove:
+          'Pad two expansions to a common length $N$ and cancel matched prefixes: multiplying the remaining equality by $j!$ traps both tails strictly inside $[0, 1)$ via the telescoping bound, so taking floors locks $a_j = b_j$.',
+        lines: [
+          {
+            math: '0 \\le \\sum_{k=j}^{N} \\frac{a_k}{k!} \\le \\sum_{k=j}^{N} \\left(\\frac{1}{(k - 1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(j - 1)!} - \\frac{1}{N!} < \\frac{1}{(j - 1)!}',
+            reason: 'Bound any fractional tail starting at $j \\ge 2$ strictly below $1/(j - 1)!$.',
+          },
+          {
+            math: 'a_j + j! \\sum_{k=j+1}^{N} \\frac{a_k}{k!} = b_j + j! \\sum_{k=j+1}^{N} \\frac{b_k}{k!}, \\qquad 0 \\le j! \\sum_{k=j+1}^{N} \\frac{a_k}{k!},\\; j! \\sum_{k=j+1}^{N} \\frac{b_k}{k!} < 1',
+            reason: 'After canceling equal terms up to $j - 1$ and multiplying by $j!$, both scaled tails lie in $[0, 1)$.',
+          },
+          {
+            math: '\\text{Take floors of both sides} \\implies a_j = b_j \\quad (\\forall\\, 1 \\le j \\le N)',
+            reason: 'Induction matches every coefficient, and banning trailing zeros forces equal terminal lengths.',
+            highlight: true,
+          },
+        ],
         math: [
           '0 \\le \\sum_{k=j}^{N} \\frac{a_k}{k!} \\le \\sum_{k=j}^{N} \\left(\\frac{1}{(k-1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(j-1)!} - \\frac{1}{N!} < \\frac{1}{(j-1)!}',
           'a_j + j! \\sum_{k=j+1}^{N} \\frac{a_k}{k!} = b_j + j! \\sum_{k=j+1}^{N} \\frac{b_k}{k!} \\implies a_j = b_j',
@@ -82,6 +133,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Translate odd digit count into parity of the floor',
+        whyMove:
+          'Convert the word condition "odd number of digits" into an arithmetic formula via Theorem 3.3(a), then settle the exact-power-of-$10$ case immediately so only non-powers of $10$ remain.',
+        lines: [
+          {
+            math: '\\alpha := \\log_{10} n > 0, \\qquad D_{10}(n^k) = \\lfloor k \\alpha \\rfloor + 1 \\text{ odd} \\iff \\lfloor k \\alpha \\rfloor \\text{ even } (\\forall\\, k \\ge 1)',
+            reason: 'Apply the base-$10$ digit-count formula $D_{10}(N) = \\lfloor \\log_{10} N \\rfloor + 1$ (Thm 3.3(a)).',
+          },
+          {
+            math: '\\text{Case 1: } n = 10^m \\; (m \\ge 1) \\implies D_{10}(n^k) = mk + 1 \\;\\xrightarrow{k = 1}\\; 2 \\mid m \\implies m = 2t \\; (t \\in \\mathbb{Z}_{>0})',
+            reason: 'At $k = 1$, $m + 1$ must be odd, so $m$ is even; conversely, $n = 10^{2t}$ gives $2tk + 1$, odd for all $k \\ge 0$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\alpha := \\log_{10} n > 0, \\qquad D_{10}(n^k) := \\lfloor k \\alpha \\rfloor + 1 \\;(\\text{decimal digits of } n^k) \\text{ odd} \\iff \\lfloor k \\alpha \\rfloor \\text{ even } (\\forall k \\ge 1)',
         ],
@@ -91,6 +155,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Case 2: irrationality of (1/2) log₁₀ n',
+        whyMove:
+          'Halve $\\alpha$ to $\\beta = \\alpha/2$ so the parity of $\\lfloor 2k\\beta \\rfloor$ reads off directly from whether $\\{k\\beta\\}$ lies below or above $1/2$. First prove $\\beta$ is irrational via unique prime factorization.',
+        lines: [
+          {
+            math: '\\log_{10} n = \\frac{p}{q} \\; (p, q \\in \\mathbb{Z}_{>0}) \\implies n^q = 10^p = 2^p 5^p \\xrightarrow{\\text{Thm 2.7}} n = 2^u 5^v,\\; qu = p = qv \\implies n = 10^u',
+            reason: 'Unique prime factorization (Thm 2.7 / Thm 2.16(2)) shows $\\log_{10} n$ is rational only for powers of $10$.',
+          },
+          {
+            math: 'n \\neq 10^m \\implies \\beta := \\frac{\\alpha}{2} \\notin \\mathbb{Q} \\implies \\{k\\beta\\} \\in (0, 1) \\text{ and } \\{\\beta\\} \\neq \\frac{1}{2} \\quad (\\forall\\, k \\ge 1)',
+            reason: 'Because $\\beta$ is irrational, no nonzero integer multiple $k\\beta$ is an integer or half-integer.',
+          },
+          {
+            math: '\\lfloor k\\alpha \\rfloor = \\lfloor 2k\\beta \\rfloor = 2\\lfloor k\\beta \\rfloor + \\lfloor 2\\{k\\beta\\} \\rfloor \\text{ odd} \\iff \\{k\\beta\\} \\in (1/2, 1)',
+            reason: 'Decompose $k\\beta = \\lfloor k\\beta \\rfloor + \\{k\\beta\\}$; if $\\{\\beta\\} \\in (1/2, 1)$, then $k = 1$ already produces an even digit count.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\log_{10} n = \\frac{p}{q} \\implies n^q = 10^p = 2^p 5^p \\implies n = 2^u 5^v,\\; qu = p = qv \\implies n = 10^u',
           '\\beta := \\frac{\\alpha}{2} \\notin \\mathbb{Q} \\implies \\{k\\beta\\} \\in (0, 1) \\;\\text{ and }\\; \\{\\beta\\} \\neq \\frac{1}{2} \\quad (\\forall k \\ge 1)',
@@ -103,6 +184,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Elementary multiple landing in (1/2, 1)',
+        whyMove:
+          'When $\\delta = \\{\\beta\\} \\in (0, 1/2)$, you do not need heavy density theorems: stepping by $\\delta < 1/2$ cannot jump clean over the interval $(1/2, 1)$ of width $1/2$, so choose the very first multiple exceeding $1/2$.',
+        lines: [
+          {
+            math: '\\delta := \\{\\beta\\} \\in (0, 1/2), \\qquad k := \\left\\lfloor \\frac{1}{2\\delta} \\right\\rfloor + 1 \\in \\mathbb{Z}_{>0}',
+            reason: 'Define $k$ as the smallest positive integer with $k\\delta > 1/2$.',
+          },
+          {
+            math: '\\frac{1}{2\\delta} < k \\le \\frac{1}{2\\delta} + 1 \\implies \\frac{1}{2} < k\\delta \\le \\frac{1}{2} + \\delta < 1',
+            reason: 'Multiply the floor bounds by $\\delta > 0$ and use $\\delta < 1/2$ to keep $k\\delta$ strictly below $1$.',
+          },
+          {
+            math: 'k\\beta = k\\lfloor \\beta \\rfloor + k\\delta \\implies \\{k\\beta\\} = k\\delta \\in (1/2, 1) \\implies D_{10}(n^k) \\text{ even} \\implies n = 10^{2t}',
+            reason: 'Every non-power of $10$ fails at this $k$, leaving $n = 10^{2t}$ ($t \\in \\mathbb{Z}_{>0}$) as all solutions.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\delta := \\{\\beta\\} \\in (0, 1/2), \\qquad k := \\left\\lfloor \\frac{1}{2\\delta} \\right\\rfloor + 1 \\in \\mathbb{Z}_{>0}',
           '\\frac{1}{2\\delta} < k \\le \\frac{1}{2\\delta} + 1 \\implies \\frac{1}{2} < k\\delta \\le \\frac{1}{2} + \\delta < 1',
@@ -144,6 +242,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): digit-product bound g(n) ≤ n',
+        whyMove:
+          'Keep the leading digit $d_k$ intact and cap each of the $k$ lower digits by $9 < 10$: that turns $g(n)$ into $d_k \\cdot 9^k$, which sits directly below the leading base-$10$ term $d_k \\cdot 10^k \\le n$.',
+        lines: [
+          {
+            math: 'n = \\overline{d_k d_{k-1} \\dots d_0} = \\sum_{i=0}^{k} d_i 10^i \\qquad (d_k \\ge 1,\\; 0 \\le d_i \\le 9)',
+            reason: 'Write $n \\ge 1$ in decimal via Thm 3.1 (if $0 \\in \\mathbb{N}$, check $g(0) = 0 \\le 0$ directly).',
+          },
+          {
+            math: 'g(n) = d_k \\prod_{i=0}^{k-1} d_i \\le d_k \\cdot 9^k \\le d_k \\cdot 10^k \\le \\sum_{i=0}^{k} d_i 10^i = n',
+            reason: 'Cap each non-leading digit by $9$, use $9^k \\le 10^k$, and drop nonnegative lower terms.',
+            highlight: true,
+          },
+        ],
         math: [
           'n = \\overline{d_k d_{k-1} \\dots d_0} \\quad (d_k \\ge 1,\\; 0 \\le d_i \\le 9)',
           'g(n) = d_k \\prod_{i=0}^{k-1} d_i \\le d_k \\cdot 9^k \\le d_k \\cdot 10^k \\le \\sum_{i=0}^{k} d_i 10^i = n',
@@ -154,6 +265,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (b): restrict the domain via (n − 6)² ≤ n',
+        whyMove:
+          'Recognize $n^2 - 12n + 36 = (n - 6)^2$ and plug in the bound $g(n) \\le n$ from part (a) to collapse an infinite search down to six integers.',
+        lines: [
+          {
+            math: '(n - 6)^2 = n^2 - 12n + 36 = g(n) \\le n',
+            reason: 'Combine the given quadratic equation with $g(n) \\le n$ from part (a).',
+          },
+          {
+            math: 'n^2 - 13n + 36 \\le 0 \\iff (n - 4)(n - 9) \\le 0 \\iff 4 \\le n \\le 9',
+            reason: 'Factor the quadratic inequality to confine every candidate to single-digit integers in $[4, 9]$.',
+            highlight: true,
+          },
+        ],
         math: [
           '(n - 6)^2 = g(n) \\le n \\implies n^2 - 13n + 36 \\le 0 \\implies (n - 4)(n - 9) \\le 0',
           '4 \\le n \\le 9',
@@ -165,6 +289,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Solve on the single-digit range where g(n) = n',
+        lines: [
+          {
+            math: 'n \\in \\{4, 5, 6, 7, 8, 9\\} \\implies g(n) = n \\implies (n - 6)^2 = n \\iff (n - 4)(n - 9) = 0',
+            reason: 'Every $n \\in [4, 9]$ is a single digit, so $g(n) = n$ turns the inequality back into an exact quadratic.',
+          },
+          {
+            math: 'g(4) = 4 = (4 - 6)^2, \\qquad g(9) = 9 = (9 - 6)^2 \\implies n \\in \\{4, 9\\}',
+            reason: 'Both roots $4$ and $9$ lie in $[4, 9]$ and satisfy the original equation.',
+            highlight: true,
+          },
+        ],
         math: [
           'n \\in \\{4, 5, 6, 7, 8, 9\\} \\implies g(n) = n \\implies (n - 6)^2 = n \\iff (n - 4)(n - 9) = 0',
           'g(4) = 4 = (4 - 6)^2, \\qquad g(9) = 9 = (9 - 6)^2 \\implies n \\in \\{4, 9\\}',
@@ -203,6 +338,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Rewrite the 3ⁿ-digit repunit via block substitution',
+        whyMove:
+          'Hide the nested tower of exponents $10^{3^n}$ under one variable $x := 10^{3^{n-1}}$ so $a_n$ and $a_{n-1}$ become a simple cube-versus-linear pair.',
+        lines: [
+          {
+            math: 'a_n = R_{3^n} = \\frac{10^{3^n} - 1}{9} \\qquad (n \\ge 1,\\; a_0 = 1)',
+            reason: 'Express the $3^n$-digit repunit in closed geometric form (Def 3.10).',
+          },
+          {
+            math: 'x := 10^{3^{n-1}} \\implies x^3 = 10^{3^n}, \\qquad a_{n-1} = \\frac{x - 1}{9}, \\qquad a_n = \\frac{x^3 - 1}{9}',
+            reason: 'The substitution turns $a_n / a_{n-1}$ into $(x^3 - 1)/(x - 1)$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a_n = R_{3^n} = \\frac{10^{3^n} - 1}{9} \\quad (a_0 = 1), \\qquad x := 10^{3^{n-1}}',
         ],
@@ -212,6 +360,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Factor the difference of cubes x³ − 1',
+        lines: [
+          {
+            math: 'x^3 - 1 = (x - 1)(x^2 + x + 1)',
+            reason: 'Apply the difference-of-cubes identity (Thm 2.15(2)).',
+          },
+          {
+            math: 'a_n = \\frac{x - 1}{9}(x^2 + x + 1) = a_{n-1}\\, Q_n, \\qquad Q_n := 10^{2 \\cdot 3^{n-1}} + 10^{3^{n-1}} + 1 \\in \\mathbb{Z}_{>0}',
+            reason: 'Factor out $a_{n-1}$ explicitly; it remains only to verify $3 \\mid Q_n$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a_n = \\frac{x^3 - 1}{9} = \\frac{x - 1}{9}(x^2 + x + 1) = a_{n-1}\\left(10^{2 \\cdot 3^{n-1}} + 10^{3^{n-1}} + 1\\right)',
         ],
@@ -221,6 +380,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Show 3 ∣ (x² + x + 1) modulo 3',
+        whyMove:
+          'Reduce $Q_n = x^2 + x + 1$ modulo $3$: since $10 \\equiv 1 \\pmod{3}$ (equivalently $Q_n$ has three $1$-digits and all other digits $0$), its residue modulo $3$ is $1 + 1 + 1 = 3 \\equiv 0$.',
+        lines: [
+          {
+            math: '10 \\equiv 1 \\pmod{3} \\implies Q_n = 10^{2 \\cdot 3^{n-1}} + 10^{3^{n-1}} + 1 \\equiv 1 + 1 + 1 = 3 \\equiv 0 \\pmod{3}',
+            reason: 'By Thm 3.8(a), $Q_n$ has decimal digit sum $S(Q_n) = 3$, so $3 \\mid Q_n$.',
+          },
+          {
+            math: 'Q_n = 3k \\; (k \\in \\mathbb{Z}_{>0}) \\implies a_n = 3k\\, a_{n-1} \\implies 3 a_{n-1} \\mid a_n',
+            reason: 'Writing $Q_n = 3k$ displays the integer quotient $k$ proving $3 a_{n-1} \\mid a_n$.',
+            highlight: true,
+          },
+        ],
         math: [
           '10 \\equiv 1 \\pmod 3 \\implies 10^{2 \\cdot 3^{n-1}} + 10^{3^{n-1}} + 1 \\equiv 1 + 1 + 1 = 3 \\equiv 0 \\pmod 3',
           '10^{2 \\cdot 3^{n-1}} + 10^{3^{n-1}} + 1 = 3k \\implies a_n = 3k \\, a_{n-1} \\implies 3 a_{n-1} \\mid a_n',
@@ -260,6 +432,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Division-algorithm definition of f(n)',
+        whyMove:
+          'Ground the proof directly in Theorem 1.3 (existence and uniqueness of quotient and remainder) so neither part assumes congruence arithmetic or Theorem 3.8 ahead of time.',
+        lines: [
+          {
+            math: 'n = 9q + f(n), \\qquad q \\in \\mathbb{Z}_{\\ge 0}, \\quad f(n) \\in \\{0, 1, \\dots, 8\\} \\quad (\\text{with } f(0) = 0)',
+            reason: 'Theorem 1.3 fixes the remainder $f(n)$ uniquely in $\\{0, \\dots, 8\\}$; $f(0) = 0$ covers $9 \\mid n_1 n_2$.',
+          },
+          {
+            math: 'x = 9Q + r \\; (r \\in \\{0, \\dots, 8\\}) \\implies f(x) = r',
+            reason: 'Uniqueness in Thm 1.3 lets us read off $f(x)$ whenever $x$ is written as a multiple of $9$ plus $r < 9$.',
+            highlight: true,
+          },
+        ],
         math: [
           'n = 9q + f(n), \\qquad q \\in \\mathbb{Z}_{\\ge 0}, \\quad f(n) \\in \\{0, 1, \\dots, 8\\}',
         ],
@@ -269,6 +454,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (a): separate 9(11a + b) from three-digit n',
+        whyMove:
+          'Split $100 = 99 + 1$ and $10 = 9 + 1$ to pull a clean multiple of $9$ out of $n = \\overline{abc}$, leaving the digit sum $m = a + b + c$ whose own division by $9$ gives the remainder of $n$.',
+        lines: [
+          {
+            math: 'n = 100a + 10b + c = (99a + 9b) + (a + b + c) = 9(11a + b) + m',
+            reason: 'Isolate the multiple $9(11a + b)$ from the digit sum $m = a + b + c$.',
+          },
+          {
+            math: 'm = 9q_m + f(m) \\implies n = 9(11a + b + q_m) + f(m) \\xrightarrow{\\text{Thm 1.3}} f(n) = f(m)',
+            reason: 'Because $0 \\le f(m) \\le 8$, uniqueness of the Euclidean remainder forces $f(n) = f(m)$.',
+            highlight: true,
+          },
+        ],
         math: [
           'n = 100a + 10b + c = (99a + 9b) + (a + b + c) = 9(11a + b) + m',
           'm = 9q_m + f(m) \\implies n = 9(11a + b + q_m) + f(m) \\implies f(n) = f(m)',
@@ -280,6 +478,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b): expand the product n₁ n₂ modulo 9',
+        lines: [
+          {
+            math: 'n_1 n_2 = (9q_1 + f(n_1))(9q_2 + f(n_2)) = 9\\bigl(9q_1 q_2 + q_1 f(n_2) + q_2 f(n_1)\\bigr) + f(n_1) f(n_2)',
+            reason: 'Every cross-term involving $q_1$ or $q_2$ carries a factor of $9$, leaving only $f(n_1) f(n_2)$.',
+          },
+          {
+            math: 'f(n_1) f(n_2) = 9q_3 + f\\bigl(f(n_1) f(n_2)\\bigr) \\implies n_1 n_2 = 9Q + f\\bigl(f(n_1) f(n_2)\\bigr) \\xrightarrow{\\text{Thm 1.3}} f(n_1 n_2) = f\\bigl(f(n_1) \\cdot f(n_2)\\bigr)',
+            reason: 'Since $0 \\le f(f(n_1) f(n_2)) \\le 8$, uniqueness of the remainder proves part (b).',
+            highlight: true,
+          },
+        ],
         math: [
           'n_1 n_2 = (9q_1 + f(n_1))(9q_2 + f(n_2)) = 9\\bigl(9q_1 q_2 + q_1 f(n_2) + q_2 f(n_1)\\bigr) + f(n_1) f(n_2)',
           'f(n_1) f(n_2) = 9q_3 + f\\bigl(f(n_1) f(n_2)\\bigr) \\implies f(n_1 n_2) = f\\bigl(f(n_1) \\cdot f(n_2)\\bigr)',
@@ -319,6 +528,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Determine the leading digit a = 2',
+        whyMove:
+          'Attack the outermost digits before expanding all four: staying inside $4$ digits caps $M < 2500$, while evenness of $N = 4M$ restricts its units digit $a$, fixing $a = 2$ right away.',
+        lines: [
+          {
+            math: 'M = \\overline{abcd},\\; N = \\overline{dcba} \\qquad (a, d \\in \\{1, \\dots, 9\\},\\; b, c \\in \\{0, \\dots, 9\\})',
+            reason: 'Both $M$ and $N$ are $4$-digit integers, so neither leading digit $a$ nor $d$ can be $0$ (Def 3.2).',
+          },
+          {
+            math: '4M = N < 10000 \\implies M < 2500 \\implies a \\in \\{1, 2\\}, \\qquad 2 \\mid 4M = N \\implies 2 \\mid a \\implies a = 2',
+            reason: 'The only even digit in $\\{1, 2\\}$ is $a = 2$.',
+            highlight: true,
+          },
+        ],
         math: [
           'M = \\overline{abcd},\\; N = \\overline{dcba} \\quad (a, d \\in \\{1, \\dots, 9\\},\\; b, c \\in \\{0, \\dots, 9\\})',
           '4M = N < 10000 \\implies M < 2500 \\implies a \\in \\{1, 2\\}, \\qquad 2 \\mid N \\implies 2 \\mid a \\implies a = 2',
@@ -329,6 +551,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Determine the units digit d = 8',
+        lines: [
+          {
+            math: 'a = 2 \\implies M \\ge 2000 \\implies N = 4M \\ge 8000 \\implies d \\in \\{8, 9\\}',
+            reason: 'The leading digit $d$ of $N = 4M$ is at least $8$.',
+          },
+          {
+            math: '4d \\equiv a = 2 \\pmod{10}:\\quad 4 \\cdot 8 = 32 \\equiv 2,\\; 4 \\cdot 9 = 36 \\equiv 6 \\pmod{10} \\implies d = 8',
+            reason: 'Matching units digits of $4M$ and $N$ eliminates $d = 9$ and forces $d = 8$.',
+            highlight: true,
+          },
+        ],
         math: [
           'M \\ge 2000 \\implies N = 4M \\ge 8000 \\implies d \\in \\{8, 9\\}',
           '4d \\equiv a = 2 \\pmod{10}: \\quad 4 \\cdot 8 = 32 \\equiv 2,\\; 4 \\cdot 9 = 36 \\equiv 6 \\implies d = 8',
@@ -339,6 +572,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Simplify 4M = N to 13b + 1 = 2c and solve',
+        whyMove:
+          'Now plug $a = 2$ and $d = 8$ into the full base-$10$ expansion so the $8000$ terms cancel and the middle two digits collapse to a tiny linear equation bounded by $c \\le 9$.',
+        lines: [
+          {
+            math: '4(2000 + 100b + 10c + 8) = 8000 + 100c + 10b + 2 \\iff 390b + 30 = 60c \\iff 13b + 1 = 2c',
+            reason: 'Cancel $8000$, collect $b$ and $c$, and divide through by $30$.',
+          },
+          {
+            math: 'c \\le 9 \\implies 13b + 1 = 2c \\le 18 \\implies b \\in \\{0, 1\\}, \\qquad 2 \\mid (13b + 1) \\implies b = 1,\\; c = 7',
+            reason: 'Bounding $2c \\le 18$ leaves $b \\in \\{0, 1\\}$, and evenness of $13b + 1$ forces $b = 1$, hence $c = 7$.',
+          },
+          {
+            math: '4 \\times 2178 = 8712 \\implies M = 2178',
+            reason: 'Direct verification confirms $M = 2178$ is the unique four-digit solution.',
+            highlight: true,
+          },
+        ],
         math: [
           '4(2000 + 100b + 10c + 8) = 8000 + 100c + 10b + 2 \\iff 390b + 30 = 60c \\iff 13b + 1 = 2c',
           'c \\le 9 \\implies 13b + 1 \\le 18 \\implies b \\in \\{0, 1\\}; \\quad 2 \\mid (13b + 1) \\implies b = 1,\\; c = 7',
@@ -380,6 +630,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Partition the 50 digits into 17 three-digit blocks',
+        whyMove:
+          'Because $13 \\mid 1001 = 10^3 + 1$, partition $N$ from right to left into $3$-digit blocks $B_0, B_1, \\dots, B_{16}$ so nearly every block equals $111$ and cancels in alternating pairs.',
+        lines: [
+          {
+            math: '\\text{26th digit from the right sits at } 10^{25} \\qquad (25 = 3 \\cdot 8 + 1 \\implies \\text{middle digit of } B_8)',
+            reason: 'Carefully convert $1$-based position $26$ from the right to $0$-based exponent $25$.',
+          },
+          {
+            math: 'B_0, \\dots, B_7 = 111 \\; (10^0\\text{–}10^{23}), \\qquad B_8 = \\overline{1d1} = 101 + 10d \\; (10^{24}\\text{–}10^{26})',
+            reason: 'The first eight blocks are $111$, and block $B_8$ holds the unknown digit $d$ in its tens slot.',
+          },
+          {
+            math: 'B_9, \\dots, B_{15} = 111 \\; (10^{27}\\text{–}10^{47}), \\qquad B_{16} = 11 \\; (10^{48}, 10^{49})',
+            reason: 'Seven more full blocks of $111$ precede the two-digit top block $B_{16} = 11$.',
+            highlight: true,
+          },
+        ],
         math: [
           'B_0, \\dots, B_7 = 111 \\; (10^0\\text{–}10^{23}), \\qquad B_8 = \\overline{1d1} = 101 + 10d \\; (10^{24}\\text{–}10^{26})',
           'B_9, \\dots, B_{15} = 111 \\; (10^{27}\\text{–}10^{47}), \\qquad B_{16} = 11 \\; (10^{48}, 10^{49})',
@@ -390,6 +657,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Cancel paired 111 blocks via alternating sum modulo 13',
+        whyMove:
+          'Apply the alternating $3$-digit block rule of Theorem 3.8(c): identical adjacent $111$ blocks wipe each other out in pairs, collapsing the $50$-digit integer to three terms.',
+        lines: [
+          {
+            math: '(B_0 - B_1) + \\dots + (B_6 - B_7) = 0, \\qquad -B_9 + (B_{10} - B_{11}) + (B_{12} - B_{13}) + (B_{14} - B_{15}) = -111',
+            reason: 'Eight lower blocks cancel in four pairs, while seven upper blocks leave one unpaired $-111$.',
+          },
+          {
+            math: 'N \\equiv \\sum_{j=0}^{16} (-1)^j B_j = 0 + (101 + 10d) - 111 + 11 = 10d + 1 \\pmod{13}',
+            reason: 'By Thm 3.8(c) ($13 \\mid 1001$), the entire $50$-digit integer reduces to $10d + 1 \\pmod{13}$.',
+            highlight: true,
+          },
+        ],
         math: [
           '(B_0 - B_1) + \\dots + (B_6 - B_7) = 0, \\qquad -B_9 + B_{10} - \\dots - B_{15} = -111',
           'N \\equiv \\sum_{j=0}^{16} (-1)^j B_j = (101 + 10d) - 111 + 11 = 10d + 1 \\pmod{13}',
@@ -401,6 +681,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Solve 10d + 1 ≡ 0 (mod 13)',
+        lines: [
+          {
+            math: '10d + 1 \\equiv -3d + 1 \\equiv 0 \\pmod{13} \\iff 3d \\equiv 1 \\equiv 27 \\pmod{13} \\iff d \\equiv 9 \\pmod{13}',
+            reason: 'Replace $10 \\equiv -3 \\pmod{13}$ and divide by $\\gcd(3, 13) = 1$ using $27 = 2 \\cdot 13 + 1$.',
+          },
+          {
+            math: '0 \\le d \\le 9 \\implies d = 9 \\quad (10 \\cdot 9 + 1 = 91 = 7 \\cdot 13,\\text{ Option D})',
+            reason: 'Only $d = 9$ lies in the decimal digit range $\\{0, \\dots, 9\\}$.',
+            highlight: true,
+          },
+        ],
         math: [
           '10d + 1 \\equiv -3d + 1 \\equiv 0 \\pmod{13} \\iff 3d \\equiv 1 \\equiv 27 \\pmod{13} \\iff d \\equiv 9 \\pmod{13}',
           '0 \\le d \\le 9 \\implies d = 9 \\quad \\text{(Option D)}',
@@ -417,6 +708,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Reduce R₅₀ and 10²⁵ modulo period 6',
+            whyMove:
+              'Avoid block indexing altogether by separating the single altered digit from the repunit $R_{50}$ and reducing exponents modulo $\\operatorname{ord}_{13}(10) = 6$.',
+            lines: [
+              {
+                math: 'N = R_{50} + (d - 1) \\cdot 10^{25}',
+                reason: 'Start from $50$ ones and add $(d - 1)$ at place value $10^{25}$.',
+              },
+              {
+                math: '13 \\mid 1001 \\mid R_6 \\xrightarrow{\\text{Lem 3.11(a)}} 13 \\mid R_{48} \\implies R_{50} = 100 R_{48} + 11 \\equiv 11 \\pmod{13}',
+                reason: 'Because $6 \\mid 48$, stripping the leading $48$ ones leaves only the trailing $11$.',
+              },
+              {
+                math: '10^6 \\equiv 1 \\pmod{13},\\; 25 = 6 \\cdot 4 + 1 \\implies 10^{25} = (10^6)^4 \\cdot 10 \\equiv 10 \\pmod{13}',
+                reason: 'Period $6$ collapses $10^{25}$ immediately to $10^1 = 10 \\pmod{13}$.',
+                highlight: true,
+              },
+            ],
             math: [
               'N = R_{50} + (d - 1) \\cdot 10^{25}',
               '13 \\mid R_6 \\mid R_{48} \\implies R_{50} = 100 R_{48} + 11 \\equiv 11 \\pmod{13}',
@@ -429,6 +737,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Solve the resulting congruence in d',
+            lines: [
+              {
+                math: '0 \\equiv N \\equiv 11 + 10(d - 1) = 10d + 1 \\pmod{13}',
+                reason: 'Substitute both reduced residues from Step 1.',
+              },
+              {
+                math: '10 \\cdot 9 + 1 = 91 = 7 \\cdot 13 \\implies d = 9 \\quad \\text{(Option D)}',
+                reason: 'Unique digit solution in $\\{0, \\dots, 9\\}$ since $\\gcd(10, 13) = 1$.',
+                highlight: true,
+              },
+            ],
             math: [
               '0 \\equiv N \\equiv 11 + 10(d - 1) = 10d + 1 \\pmod{13} \\implies d = 9',
             ],
@@ -470,6 +789,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Fix units digit d₀ = 5 modulo 5',
+        whyMove:
+          'Split $55 = 5 \\cdot 11$ into coprime tests and apply the $5$-test first because it inspects only the units place and locks $d_0 = 5$ immediately.',
+        lines: [
+          {
+            math: 'N := \\overline{d_5 d_4 d_3 d_2 d_1 d_0}, \\qquad 55 = 5 \\cdot 11 \\; (\\gcd(5, 11) = 1) \\implies 5 \\mid N \\text{ and } 11 \\mid N',
+            reason: 'Factor $55$ into coprime moduli via Thm 1.8(c).',
+          },
+          {
+            math: '5 \\mid N \\iff d_0 \\in \\{0, 5\\}, \\qquad 0 \\notin \\{2, 3, 4, 5, 7, 8\\} \\implies d_0 = 5',
+            reason: 'Only $5$ is available among the given digits, fixing $d_0 = 5$ uniquely (Thm 3.8(f)).',
+            highlight: true,
+          },
+        ],
         math: [
           'N := \\overline{d_5 d_4 d_3 d_2 d_1 d_0}, \\qquad 55 = 5 \\cdot 11 \\; (\\gcd(5, 11) = 1) \\implies 5 \\mid N \\text{ and } 11 \\mid N',
           '0 \\notin \\{2, 3, 4, 5, 7, 8\\} \\implies d_0 = 5',
@@ -480,6 +812,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Bound E − O and filter by parity modulo 11',
+        whyMove:
+          'Instead of brute-forcing subsets for the $11$-test, combine the fixed total $E + O = 29$ with min/max bounds on $E - O$ and parity ($E - O \\equiv E + O \\pmod{2}$) to pinpoint $(E, O)$ cleanly.',
+        lines: [
+          {
+            math: 'E := d_0 + d_2 + d_4, \\quad O := d_1 + d_3 + d_5, \\qquad E + O = 2 + 3 + 4 + 5 + 7 + 8 = 29 \\text{ (odd)}',
+            reason: 'Separate even-index and odd-index digit sums; $11 \\mid N \\iff 11 \\mid (E - O)$ (Thm 3.8(b)).',
+          },
+          {
+            math: '10 = 5 + 2 + 3 \\le E \\le 5 + 7 + 8 = 20, \\qquad 9 = 2 + 3 + 4 \\le O \\le 4 + 7 + 8 = 19 \\implies -9 \\le E - O \\le 11',
+            reason: 'With $d_0 = 5$ fixed in $E$, sum the two smallest and two largest remaining digits for $E$ (and three for $O$).',
+          },
+          {
+            math: '11 \\mid (E - O),\\; E - O \\equiv 29 \\equiv 1 \\pmod{2},\\; E - O \\in [-9, 11] \\implies E - O = 11 \\implies E = 20,\\; O = 9',
+            reason: 'Parity rules out $E - O = 0$, leaving $E - O = 11$ as the sole multiple of $11$ in $[-9, 11]$.',
+            highlight: true,
+          },
+        ],
         math: [
           'E = d_0 + d_2 + d_4, \\quad O = d_1 + d_3 + d_5, \\qquad E + O = 2 + 3 + 4 + 5 + 7 + 8 = 29 \\text{ (odd)}',
           '10 = 5 + 2 + 3 \\le E \\le 5 + 7 + 8 = 20, \\qquad 9 = 2 + 3 + 4 \\le O \\le 4 + 7 + 8 = 19',
@@ -492,6 +841,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Count valid arrangements of both position sets',
+        lines: [
+          {
+            math: 'd_0 = 5,\\; E = 20 \\implies d_2 + d_4 = 15 \\implies \\{d_2, d_4\\} = \\{7, 8\\} \\; (2! = 2 \\text{ ways})',
+            reason: 'The only pair among $\\{2, 3, 4, 7, 8\\}$ summing to $15$ is $\\{7, 8\\}$.',
+          },
+          {
+            math: '\\{d_1, d_3, d_5\\} = \\{2, 3, 4\\} \\; (3! = 6 \\text{ ways}) \\implies 2! \\cdot 3! = 12 \\quad \\text{(Option B)}',
+            reason: 'Every digit is nonzero so no leading-zero exclusion is needed; multiplying gives $12$ numbers.',
+            highlight: true,
+          },
+        ],
         math: [
           'd_0 = 5 \\implies d_2 + d_4 = 15 \\implies \\{d_2, d_4\\} = \\{7, 8\\} \\; (2! = 2)',
           '\\{d_1, d_3, d_5\\} = \\{2, 3, 4\\} \\; (3! = 6) \\implies 2 \\cdot 6 = 12 \\quad \\text{(Option B)}',
@@ -530,6 +890,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Convert integer and fractional parts into base 2',
+        whyMove:
+          'Separate the integer part $21$ from the fractional part $0.1875$: reducing $0.1875$ to a fraction with a power-of-$2$ denominator exposes the exact negative powers of $2$ at a glance.',
+        lines: [
+          {
+            math: '21 = 16 + 4 + 1 = 2^4 + 2^2 + 2^0 = (10101)_2',
+            reason: 'Convert the integer part into base $2$; it affects only indices $i \\ge 0$ (Def 3.4).',
+          },
+          {
+            math: '0.1875 = \\frac{1875}{10000} = \\frac{3}{16} = \\frac{2 + 1}{16} = 2^{-3} + 2^{-4} \\implies 21.1875 = (10101.0011)_2',
+            reason: 'Dividing numerator and denominator by $625$ reveals the terminating binary tail $.0011_2$.',
+            highlight: true,
+          },
+        ],
         math: [
           '21 = 16 + 4 + 1 = 2^4 + 2^2 + 2^0 = (10101)_2',
           '0.1875 = \\frac{1875}{10000} = \\frac{3}{16} = \\frac{2 + 1}{16} = 2^{-3} + 2^{-4}',
@@ -540,6 +913,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Check the dual non-terminating 2-adic representation',
+        whyMove:
+          'Because $3/16$ is a dyadic rational, Theorem 3.5(b) allows a second expansion ending in repeated $1$s; verify that this alternate expansion does not change the index of the first nonzero fractional bit.',
+        lines: [
+          {
+            math: '2^{-4} = \\sum_{j=5}^{\\infty} 2^{-j} \\implies (10101.0011)_2 = (10101.0010\\overline{1})_2',
+            reason: 'By Thm 3.5(b), replacing the last nonzero bit $a_{-4} = 1$ by $0\\overline{1}$ yields the sole dual expansion.',
+          },
+          {
+            math: '2^{-3} < \\frac{3}{16} < 2^{-2} \\implies (a_{-1}, a_{-2}, a_{-3}) = (0, 0, 1) \\text{ in both expansions}',
+            reason: 'Because $3/16$ is strictly above $2^{-3}$ and strictly below $2^{-2}$, the first nonzero bit stays at $k = 3$.',
+            highlight: true,
+          },
+        ],
         math: [
           '(10101.0011)_2 = (10101.0010\\overline{1})_2, \\qquad 2^{-3} < \\frac{3}{16} < 2^{-2}',
         ],
@@ -550,6 +936,13 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Conclude minimal index k = 3',
+        lines: [
+          {
+            math: 'a_{-1} = a_{-2} = 0, \\quad a_{-3} = 1 \\implies k = 3 \\quad \\text{(Option A)}',
+            reason: 'In both valid binary expansions of $21.1875$, the least positive index with $a_{-k} \\neq 0$ is $3$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a_{-1} = a_{-2} = 0, \\quad a_{-3} = 1 \\implies k = 3 \\quad \\text{(Option A)}',
         ],
@@ -588,6 +981,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Factor 495 = 5 · 9 · 11 and note 11 divides every 6-digit palindrome',
+        whyMove:
+          'Factor $495$ into pairwise coprime prime powers $5 \\cdot 9 \\cdot 11$ so each divisor tests a distinct feature of $\\overline{abccba}$; divisibility by $11$ drops out for free.',
+        lines: [
+          {
+            math: 'N = \\overline{abccba} \\; (1 \\le a \\le 9,\\; 0 \\le b, c \\le 9), \\qquad 495 = 5 \\cdot 9 \\cdot 11 \\; (\\text{pairwise coprime})',
+            reason: 'By Thm 1.8(c), $495 \\mid N$ is equivalent to $5 \\mid N$, $9 \\mid N$, and $11 \\mid N$.',
+          },
+          {
+            math: 'S_{\\text{alt}}(N) = a - b + c - c + b - a = 0 \\xrightarrow{\\text{Thm 3.8(b)}} 11 \\mid N \\; (\\text{for all } a, b, c)',
+            reason: 'Every even-length decimal palindrome is divisible by $11$ automatically (Problem L1.2(b)).',
+            highlight: true,
+          },
+        ],
         math: [
           'N = \\overline{abccba} \\quad (1 \\le a \\le 9,\\; 0 \\le b, c \\le 9), \\qquad 495 = 5 \\cdot 9 \\cdot 11',
           'S_{\\text{alt}}(N) = a - b + c - c + b - a = 0 \\implies 11 \\mid N \\; (\\text{automatic})',
@@ -598,6 +1004,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Fix outer digit a = 5 via modulo 5 and the leading-digit rule',
+        lines: [
+          {
+            math: '5 \\mid N \\iff a \\in \\{0, 5\\}',
+            reason: 'The units digit of $\\overline{abccba}$ is $a$ (Thm 3.8(f)).',
+          },
+          {
+            math: 'N \\text{ has } 6 \\text{ digits} \\implies a \\neq 0 \\implies a = 5',
+            reason: 'Because $a$ is also the leading digit (Def 3.2), $a = 0$ is forbidden and $a = 5$ is fixed.',
+            highlight: true,
+          },
+        ],
         math: [
           '5 \\mid N \\implies a \\in \\{0, 5\\}, \\qquad a \\neq 0 \\implies a = 5',
         ],
@@ -607,6 +1024,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Count valid pairs (b, c) modulo 9',
+        whyMove:
+          'Substitute $a = 5$ into the digit sum $S(N) = 2(a + b + c)$ and cancel the factor $2$ using $\\gcd(2, 9) = 1$, reducing the problem to counting digit pairs $(b, c)$ with two possible sums.',
+        lines: [
+          {
+            math: '9 \\mid S(N) = 2(5 + b + c) \\xrightarrow{\\gcd(2, 9) = 1} 9 \\mid (5 + b + c)',
+            reason: 'Apply Thm 3.8(a) and cancel $2$ via Euclid\'s Lemma (Thm 1.8(d)).',
+          },
+          {
+            math: '0 \\le b + c \\le 18 \\implies 5 \\le 5 + b + c \\le 23 \\implies 5 + b + c \\in \\{9, 18\\} \\iff b + c \\in \\{4, 13\\}',
+            reason: 'Only $9$ and $18$ are multiples of $9$ inside $[5, 23]$.',
+          },
+          {
+            math: 'b + c = 4:\\; b \\in \\{0, 1, 2, 3, 4\\} \\; (5); \\qquad b + c = 13:\\; b \\in \\{4, 5, 6, 7, 8, 9\\} \\; (6) \\implies 5 + 6 = 11 \\; (\\text{Option B})',
+            reason: 'Each valid $b$ uniquely determines $c \\in [0, 9]$, giving $11$ palindromes in total.',
+            highlight: true,
+          },
+        ],
         math: [
           '9 \\mid S(N) = 2(a + b + c) = 2(5 + b + c) \\iff 9 \\mid (5 + b + c)',
           '5 \\le 5 + b + c \\le 23 \\implies 5 + b + c \\in \\{9, 18\\} \\iff b + c \\in \\{4, 13\\}',
@@ -649,6 +1083,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Express p(n) and q(n) using Theorem 3.3(a)',
+        whyMove:
+          'Convert both base-$b$ digit counts into explicit floor-logarithm formulas via Theorem 3.3(a), and split $p(n)q(n)/n^2$ into $(p(n)/n)(q(n)/n)$ so each factor has a clean finite limit.',
+        lines: [
+          {
+            math: 'p(n) = D_6(8^n) = \\lfloor n \\log_6 8 \\rfloor + 1, \\qquad q(n) = D_4(6^n) = \\lfloor n \\log_4 6 \\rfloor + 1',
+            reason: 'Apply $D_b(a^n) = \\lfloor n \\log_b a \\rfloor + 1$ (Thm 3.3(a)) to both sequences.',
+          },
+          {
+            math: '\\frac{p(n) q(n)}{n^2} = \\frac{p(n)}{n} \\cdot \\frac{q(n)}{n}',
+            reason: 'Isolating each linear growth factor prepares for Theorem 3.3(b) and the product limit law.',
+            highlight: true,
+          },
+        ],
         math: [
           'p(n) = D_6(8^n) = \\lfloor n \\log_6 8 \\rfloor + 1, \\qquad q(n) = D_4(6^n) = \\lfloor n \\log_4 6 \\rfloor + 1',
         ],
@@ -658,6 +1105,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Take individual limits via Theorem 3.3(b)',
+        lines: [
+          {
+            math: '\\log_6 8 < \\frac{p(n)}{n} \\le \\log_6 8 + \\frac{1}{n}, \\qquad \\log_4 6 < \\frac{q(n)}{n} \\le \\log_4 6 + \\frac{1}{n}',
+            reason: 'Use $x - 1 < \\lfloor x \\rfloor \\le x$ to trap each rounding error inside $(0, 1/n]$.',
+          },
+          {
+            math: '\\lim_{n \\to \\infty} \\frac{p(n)}{n} = \\log_6 8, \\qquad \\lim_{n \\to \\infty} \\frac{q(n)}{n} = \\log_4 6',
+            reason: 'The Squeeze Theorem (Thm 3.3(b)) evaluates both individual limits.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\lim_{n \\to \\infty} \\frac{p(n)}{n} = \\log_6 8, \\qquad \\lim_{n \\to \\infty} \\frac{q(n)}{n} = \\log_4 6',
         ],
@@ -667,6 +1125,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Evaluate the product via change of base',
+        whyMove:
+          'Notice that $6$ sits as the base of $\\log_6 8$ and the argument of $\\log_4 6$: switching both logarithms to $\\ln$ cancels $\\ln 6$ cleanly and leaves only powers of $2$.',
+        lines: [
+          {
+            math: '\\lim_{n \\to \\infty} \\frac{p(n) q(n)}{n^2} = (\\log_6 8)(\\log_4 6) = \\frac{\\ln 8}{\\ln 6} \\cdot \\frac{\\ln 6}{\\ln 4}',
+            reason: 'Apply the product law for finite limits and change both logarithms to base $e$.',
+          },
+          {
+            math: '= \\frac{\\ln(2^3)}{\\ln(2^2)} = \\frac{3 \\ln 2}{2 \\ln 2} = \\frac{3}{2} \\quad \\text{(Option C)}',
+            reason: 'Cancel $\\ln 6$ and then $\\ln 2 > 0$ to obtain the exact rational limit $3/2$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\lim_{n \\to \\infty} \\frac{p(n) q(n)}{n^2} = (\\log_6 8)(\\log_4 6) = \\frac{\\ln 8}{\\ln 6} \\cdot \\frac{\\ln 6}{\\ln 4} = \\frac{3 \\ln 2}{2 \\ln 2} = \\frac{3}{2} \\quad \\text{(Option C)}',
         ],
@@ -705,6 +1176,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Split 6 = 2 · 3 and fix units digit d₀ = 2',
+        whyMove:
+          'Break $6 = 2 \\cdot 3$ into coprime tests: divisibility by $2$ pins down the units digit immediately because $2$ is the sole even digit in $\\{2, 3, 9\\}$.',
+        lines: [
+          {
+            math: 'N = \\overline{d_5 d_4 d_3 d_2 d_1 d_0} \\; (d_i \\in \\{2, 3, 9\\}), \\qquad 6 \\mid N \\iff 2 \\mid N \\text{ and } 3 \\mid S(N)',
+            reason: 'Use $\\gcd(2, 3) = 1$ (Thm 1.8(c)) together with the $2$- and $3$-tests (Thm 3.8(a),(f)).',
+          },
+          {
+            math: '2 \\mid N \\iff d_0 \\text{ even} \\implies d_0 = 2',
+            reason: 'Neither $3$ nor $9$ is even, leaving five free positions $(d_5, d_4, d_3, d_2, d_1) \\in \\{2, 3, 9\\}^5$.',
+            highlight: true,
+          },
+        ],
         math: [
           'N = \\overline{d_5 d_4 d_3 d_2 d_1 d_0} \\; (d_i \\in \\{2, 3, 9\\}), \\qquad 6 \\mid N \\iff 2 \\mid N \\text{ and } 3 \\mid S(N)',
           '\\text{Only even digit in } \\{2, 3, 9\\} \\text{ is } 2 \\implies d_0 = 2',
@@ -715,6 +1199,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Parameterize by the multiplicity k of digit 2 in the first five places',
+        whyMove:
+          'Observe that both $3$ and $9$ vanish modulo $3$: grouping strings by the number $k$ of $2$s among $d_1, \\dots, d_5$ collapses the divisibility condition to a single congruence on $k$.',
+        lines: [
+          {
+            math: 'k := \\#\\{i \\in \\{1, \\dots, 5\\} : d_i = 2\\}, \\qquad 3 \\equiv 9 \\equiv 0 \\pmod{3} \\implies S(N) \\equiv 2(k + 1) \\pmod{3}',
+            reason: 'Count $k$ copies of $2$ in the first five places plus $d_0 = 2$, while every $3$ or $9$ adds $0 \\pmod{3}$.',
+          },
+          {
+            math: '3 \\mid 2(k + 1) \\xrightarrow{\\gcd(2, 3) = 1} 3 \\mid (k + 1) \\quad (0 \\le k \\le 5) \\iff k \\in \\{2, 5\\}',
+            reason: 'Within $0 \\le k \\le 5$, only $k = 2$ and $k = 5$ make $k + 1$ divisible by $3$.',
+            highlight: true,
+          },
+        ],
         math: [
           'k := \\#\\{i \\in \\{1, \\dots, 5\\} : d_i = 2\\}, \\qquad 3 \\equiv 9 \\equiv 0 \\pmod 3 \\implies S(N) \\equiv 2(k + 1) \\pmod 3',
           '3 \\mid S(N) \\iff 3 \\mid (k + 1) \\; (0 \\le k \\le 5) \\iff k \\in \\{2, 5\\}',
@@ -726,6 +1223,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Sum the binomial counts for k = 2 and k = 5',
+        lines: [
+          {
+            math: '\\text{Fixed } k:\\; \\binom{5}{k} \\text{ slots for } 2, \\quad 2^{5 - k} \\text{ choices from } \\{3, 9\\} \\text{ for the remaining slots}',
+            reason: 'None of the digits is $0$, so every assignment yields a valid $6$-digit integer.',
+          },
+          {
+            math: '\\binom{5}{2} 2^3 + \\binom{5}{5} 2^0 = 10 \\cdot 8 + 1 \\cdot 1 = 81 \\quad \\text{(Option C)}',
+            reason: 'Sum the counts for $k = 2$ and $k = 5$ to get $81$ valid multiples of $6$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\binom{5}{2} 2^3 + \\binom{5}{5} 2^0 = 10 \\cdot 8 + 1 \\cdot 1 = 81 \\quad \\text{(Option C)}',
         ],
@@ -765,6 +1273,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Formulate the power-of-2 induction hypothesis',
+        whyMove:
+          'Recognize $128 = 2^7$ and generalize the labels to an arbitrary sequence $(x_0, x_1, \\dots, x_{2^m - 1})$ so one full lap reduces the problem cleanly from $2^m$ to $2^{m-1}$ without re-indexing.',
+        lines: [
+          {
+            math: 'P(m):\\; \\text{on } (x_0, x_1, \\dots, x_{2^m - 1}) \\text{ with skip } x_0,\\text{ delete } x_1,\\dots,\\text{ the survivor is } x_0',
+            reason: 'State the induction claim for arbitrary distinct labels so the sub-circle after Round 1 matches $P(m - 1)$.',
+          },
+          {
+            math: '\\text{Base case } m = 0:\\; (x_0) \\text{ has } 2^0 = 1 \\text{ element} \\implies \\text{survivor is } x_0',
+            reason: 'With one element left, zero deletions take place and $x_0$ survives immediately.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{Circle of } 2^m \\text{ elements } (x_0, x_1, \\dots, x_{2^m - 1}):\\; \\text{skip } x_0, \\text{ delete } x_1, \\dots \\implies \\text{survivor is } x_0',
         ],
@@ -774,6 +1295,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Round 1 deletes odd-indexed entries and resets to x₀',
+        whyMove:
+          'Track the last element of the first lap carefully: because $2^m$ ($m \\ge 1$) is even, the final entry $x_{2^m - 1}$ is deleted right before $x_0$, handing the "skip" turn straight back to $x_0$.',
+        lines: [
+          {
+            math: '\\text{Skip } x_0, x_2, \\dots, x_{2^m - 2}; \\qquad \\text{Delete } x_1, x_3, \\dots, x_{2^m - 1}',
+            reason: 'For $m \\ge 1$, the circle has even size $2^m$, so every odd-indexed entry is removed in Round 1.',
+          },
+          {
+            math: 'x_{2^m - 1} \\text{ deleted last} \\implies \\text{next action skips } x_0 \\text{ and deletes } x_2',
+            reason: 'Round 2 begins in the exact same phase on the $2^{m-1}$ survivors $(x_0, x_2, \\dots, x_{2^m - 2})$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{Skip } x_0, x_2, \\dots, x_{2^m - 2}; \\qquad \\text{Delete } x_1, x_3, \\dots, x_{2^m - 1}',
           'x_{2^m - 1} \\text{ deleted last} \\implies \\text{next action skips } x_0 \\text{ and deletes } x_2',
@@ -785,6 +1319,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Halve repeatedly down to survivor J(128) = 1',
+        lines: [
+          {
+            math: 'P(m - 1) \\text{ on } (x_0, x_2, \\dots, x_{2^m - 2}) \\implies \\text{survivor is } x_0 \\quad (\\forall\\, m \\ge 0)',
+            reason: 'Applying the induction hypothesis proves $P(m)$ for every nonnegative integer $m$.',
+          },
+          {
+            math: 'm = 7,\\; 2^7 = 128,\\; x_0 = 1 \\implies J(128) = 1 \\quad \\text{(Option A)}',
+            reason: 'Setting $m = 7$ on $(1, 2, \\dots, 128)$ gives $1$ as the final survivor.',
+            highlight: true,
+          },
+        ],
         math: [
           'm = 7,\\; 2^7 = 128,\\; x_0 = 1 \\implies J(128) = 1 \\quad \\text{(Option A)}',
         ],
@@ -794,6 +1339,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. General binary left-rotation formula J(N) = 2ℓ + 1',
+        whyMove:
+          'Extend the power-of-$2$ lemma to any $N$: write $N = 2^m + \\ell$ and run just the first $\\ell$ deletions until exactly $2^m$ elements remain, then read off the new head label $x_0\'$.',
+        lines: [
+          {
+            math: 'N = 2^m + \\ell \\; (0 \\le \\ell < 2^m):\\quad \\text{delete } 2, 4, \\dots, 2\\ell \\implies 2^m \\text{ elements remain, headed by } x_0\' = 2\\ell + 1',
+            reason: 'Verify $2\\ell + 1 \\le 2^m + \\ell = N$, so the process has not yet wrapped past $N$ when $2^m$ elements remain.',
+          },
+          {
+            math: 'P(m) \\text{ on the remaining } 2^m \\text{ circle} \\implies J(N) = x_0\' = 2\\ell + 1',
+            reason: 'Power-of-$2$ invariance immediately declares the current head $2\\ell + 1$ the winner.',
+          },
+          {
+            math: 'N = (1 b_{m-1} \\dots b_0)_2 = 2^m + \\ell \\implies J(N) = 2\\ell + 1 = (b_{m-1} \\dots b_0 1)_2',
+            reason: 'Subtracting $2^m$, doubling, and adding $1$ left-rotates the top binary bit to the units place (Def 3.2).',
+            highlight: true,
+          },
+        ],
         math: [
           'N = 2^m + \\ell \\; (0 \\le \\ell < 2^m):\\quad \\text{first } \\ell \\text{ deletions land at } x_0\' = 2\\ell + 1 \\text{ with } 2^m \\text{ left}',
           'N = (1 b_{m-1}\\dots b_0)_2 \\implies J(N) = (b_{m-1}\\dots b_0 1)_2 = 2\\ell + 1',
@@ -833,6 +1395,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Parameterize first term a = 2⁻ᵏ and ratio r = 2⁻ᵐ',
+        whyMove:
+          'Force both the first term $a$ and second term $ar$ to lie in $\\{2^{-n} : n \\ge 0\\}$ with $0 < r < 1$ for convergence: that pins $a = 2^{-k}$ and $r = 2^{-m}$ and gives one closed fraction for the sum.',
+        lines: [
+          {
+            math: 'a = 2^{-k} \\; (k \\in \\mathbb{Z}_{\\ge 0}), \\qquad 0 < r < 1,\\; ar \\in \\{2^{-n}\\} \\implies r = 2^{-m} \\; (m \\in \\mathbb{Z}_{>0})',
+            reason: 'Because $ar = 2^{-k} r$ is a strictly smaller power of $2^{-1}$, the ratio $r$ must equal $2^{-m}$ with $m \\ge 1$.',
+          },
+          {
+            math: 'S = \\sum_{j=0}^{\\infty} a r^j = \\frac{2^{-k}}{1 - 2^{-m}} = \\frac{2^{m - k}}{2^m - 1}',
+            reason: 'Sum the convergent geometric series and multiply top and bottom by $2^m$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a = 2^{-k} \\; (k \\in \\mathbb{Z}_{\\ge 0}), \\qquad 0 < r < 1,\\; ar \\in \\{2^{-n}\\} \\implies r = 2^{-m} \\; (m \\ge 1)',
           'S = \\frac{2^{-k}}{1 - 2^{-m}} = \\frac{2^{m-k}}{2^m - 1}',
@@ -843,6 +1418,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Compare 2-adic valuations against 1/q for odd q',
+        whyMove:
+          'Cross-multiply $S = 1/q$ and count powers of $2$ via $v_2$: because both $q$ and $2^m - 1$ are odd, the power $2^{m-k}$ must disappear completely, pinning $q = 2^m - 1$.',
+        lines: [
+          {
+            math: '\\frac{2^{m - k}}{2^m - 1} = \\frac{1}{q} \\; (q \\in \\{5, 7, 9, 11\\}) \\implies \\begin{cases} q \\cdot 2^{m - k} = 2^m - 1 & \\text{if } m \\ge k, \\\\ q = 2^{k - m}(2^m - 1) & \\text{if } k > m. \\end{cases}',
+            reason: 'Clear denominators separately depending on the sign of $m - k$ so both sides are positive integers.',
+          },
+          {
+            math: 'v_2(q) = 0,\\; v_2(2^m - 1) = 0 \\; (m \\ge 1) \\xrightarrow{\\text{Thm 2.13(1)}} |m - k| = 0 \\implies k = m,\\; q = 2^m - 1',
+            reason: 'Taking $v_2$ on both sides forces $m - k = 0$, so $q$ must be a Mersenne integer $2^m - 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           'S = \\frac{1}{q} \\; (q \\in \\{5, 7, 9, 11\\}) \\implies \\begin{cases} q \\cdot 2^{m-k} = 2^m - 1 & \\text{if } m \\ge k, \\\\ q = 2^{k-m}(2^m - 1) & \\text{if } k > m. \\end{cases}',
           'v_2(q) = v_2(2^m - 1) = 0 \\implies m - k = 0 \\implies k = m,\\; q = 2^m - 1',
@@ -854,6 +1442,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Identify the unique Mersenne denominator q = 7 = 2³ − 1',
+        lines: [
+          {
+            math: '\\{2^m - 1 : m \\ge 1\\} = \\{1, 3, 7, 15, \\dots\\} \\implies \\{5, 7, 9, 11\\} \\cap \\{2^m - 1\\} = \\{7\\}',
+            reason: 'Among the four given denominators, only $7 = 2^3 - 1$ has the required Mersenne form (Def 3.10).',
+          },
+          {
+            math: '\\sum_{j=1}^{\\infty} 2^{-3j} = \\frac{1}{8} + \\frac{1}{64} + \\frac{1}{512} + \\dots = \\frac{1}{7} = (0.\\overline{001})_2 \\quad \\text{(Option B)}',
+            reason: 'Setting $k = m = 3$ constructs the explicit geometric series summing to $1/7$.',
+            highlight: true,
+          },
+        ],
         math: [
           '7 = 2^3 - 1 \\in \\{5, 7, 9, 11\\}, \\qquad \\sum_{j=1}^{\\infty} 2^{-3j} = \\frac{1}{8} + \\frac{1}{64} + \\frac{1}{512} + \\dots = \\frac{1}{7} = (0.\\overline{001})_2',
         ],
@@ -894,6 +1493,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Factor three repeated blocks via base-100 place value',
+        whyMove:
+          'Pull the repeating two-digit block $\\overline{xy}$ out of $\\overline{xyxyxy}$ in base $100$: separating a fixed constant $10101$ from a tiny bounded factor $\\overline{xy} \\le 99$ sets up a prime-exponent clash.',
+        lines: [
+          {
+            math: '10 \\le \\overline{xy} = 10x + y \\le 99 \\qquad (1 \\le x \\le 9,\\; 0 \\le y \\le 9)',
+            reason: 'Because $N$ is a $6$-digit integer, its leading digit satisfies $x \\ge 1$, so $\\overline{xy} \\in [10, 99]$.',
+          },
+          {
+            math: 'N = \\overline{xyxyxy} = \\overline{xy} \\cdot 10^4 + \\overline{xy} \\cdot 10^2 + \\overline{xy} = \\overline{xy} \\cdot 10101',
+            reason: 'Factor out $\\overline{xy}$ using base-$100$ place value.',
+            highlight: true,
+          },
+        ],
         math: [
           '10 \\le \\overline{xy} = 10x + y \\le 99 \\quad (1 \\le x \\le 9,\\; 0 \\le y \\le 9)',
           'N = \\overline{xyxyxy} = \\overline{xy} \\cdot (10^4 + 10^2 + 1) = \\overline{xy} \\cdot 10101',
@@ -904,6 +1516,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Factor 10101 = 3 · 7 · 13 · 37 into distinct primes',
+        lines: [
+          {
+            math: '10101 = \\frac{10^6 - 1}{99} = \\frac{111111}{11} = \\frac{3 \\cdot 7 \\cdot 11 \\cdot 13 \\cdot 37}{11}',
+            reason: 'Relate $10101$ to $R_6 = 111111$ from Problem L1.4(a).',
+          },
+          {
+            math: '10101 = 3 \\cdot 7 \\cdot 13 \\cdot 37 \\qquad \\bigl(v_p(10101) = 1 \\text{ for each } p \\in \\{3, 7, 13, 37\\}\\bigr)',
+            reason: 'All four prime factors appear to exponent $1$, making $10101$ squarefree.',
+            highlight: true,
+          },
+        ],
         math: [
           '10101 = \\frac{10^6 - 1}{99} = \\frac{R_6}{11} = 3 \\cdot 7 \\cdot 13 \\cdot 37 \\quad (\\text{all exponents equal } 1)',
         ],
@@ -913,6 +1536,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Compare p-adic valuations on each prime divisor of 10101',
+        whyMove:
+          'In any $b$-th power $N = a^b$ ($b \\ge 2$), every prime dividing $N$ must occur with exponent at least $2$; since $10101$ supplies only exponent $1$ for each prime, $\\overline{xy}$ must supply a matching copy of every prime.',
+        lines: [
+          {
+            math: 'N = a^b \\; (b \\ge 2),\\; p \\in \\{3, 7, 13, 37\\} \\implies p \\mid a^b \\xrightarrow{\\text{Lem 2.6}} p \\mid a \\implies v_p(N) = b\\, v_p(a) \\ge b \\ge 2',
+            reason: 'Every prime dividing $a^b$ divides $a$, raising its valuation in $N$ to at least $b \\ge 2$.',
+          },
+          {
+            math: 'v_p(\\overline{xy}) = v_p(N) - v_p(10101) \\ge 2 - 1 = 1 \\implies p \\mid \\overline{xy} \\quad (\\forall\\, p \\in \\{3, 7, 13, 37\\})',
+            reason: 'By additivity of $v_p$ (Thm 2.13), $\\overline{xy}$ must be divisible by all four primes $3, 7, 13, 37$.',
+            highlight: true,
+          },
+        ],
         math: [
           'N = a^b \\; (b \\ge 2), \\quad p \\in \\{3, 7, 13, 37\\} \\implies p \\mid N = a^b \\implies p \\mid a \\implies v_p(N) = b v_p(a) \\ge b \\ge 2',
           'v_p(\\overline{xy}) = v_p(N) - v_p(10101) \\ge 2 - 1 = 1 \\implies p \\mid \\overline{xy}',
@@ -924,6 +1560,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Derive a size contradiction against 10 ≤ xy ≤ 99',
+        lines: [
+          {
+            math: '3 \\mid \\overline{xy},\\; 7 \\mid \\overline{xy},\\; 13 \\mid \\overline{xy},\\; 37 \\mid \\overline{xy} \\xrightarrow{\\text{Thm 1.8(c)}} 3 \\cdot 7 \\cdot 13 \\cdot 37 = 10101 \\mid \\overline{xy}',
+            reason: 'Distinct primes are pairwise coprime, so their product $10101$ divides $\\overline{xy}$.',
+          },
+          {
+            math: '10 \\le \\overline{xy} \\le 99 < 10101 \\quad (\\text{contradicts Thm 1.5(f)}) \\implies N \\neq a^b',
+            reason: 'No positive integer $\\le 99$ can be divisible by $10101$, proving $N$ is never a perfect power.',
+            highlight: true,
+          },
+        ],
         math: [
           '3, 7, 13, 37 \\text{ distinct primes dividing } \\overline{xy} \\implies 3 \\cdot 7 \\cdot 13 \\cdot 37 = 10101 \\mid \\overline{xy}',
           '10 \\le \\overline{xy} \\le 99 < 10101 \\quad (\\text{contradicts Theorem 1.5(f)})',
@@ -963,6 +1610,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Necessity and coprime splitting n = pᵏ m',
+        whyMove:
+          'First rule out the obvious obstruction $10 \\mid n$; for every remaining $n$, at most one of $2$ or $5$ divides $n$, splitting $n$ into a local trailing-digit part $p^k$ and a base-$10$-coprime part $m$.',
+        lines: [
+          {
+            math: '10 \\mid n \\implies 10 \\mid N \\text{ for every multiple } N \\implies \\text{units digit of } N \\text{ is } 0 \\; (\\text{impossible})',
+            reason: 'Any positive multiple of a multiple of $10$ must end in $0$, proving $10 \\nmid n$ is necessary.',
+          },
+          {
+            math: '10 \\nmid n \\implies n = p^k m \\qquad (p \\in \\{2, 5\\},\\; k \\in \\mathbb{Z}_{\\ge 0},\\; \\gcd(m, 10) = 1)',
+            reason: 'Because $2$ and $5$ cannot both divide $n$, factor out the full $2$- or $5$-power $p^k$ leaving $\\gcd(m, 10) = 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           '10 \\mid n \\implies \\text{every positive multiple ends in } 0 \\; (\\text{impossible})',
           '10 \\nmid n \\implies n = p^k m \\quad (p \\in \\{2, 5\\},\\; k \\in \\mathbb{Z}_{\\ge 0},\\; \\gcd(m, 10) = 1)',
@@ -973,6 +1633,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Stage 1: build a k-digit zero-free multiple B of pᵏ',
+        whyMove:
+          'Satisfy divisibility by $p^k$ on the rightmost $k$ digits via prefix induction (Worked Example 3.20): whatever zero-free digits we later prepend on the left will automatically preserve $p^k \\mid N$.',
+        lines: [
+          {
+            math: 'k = 0:\\; B = 0 \\text{ (empty block)}; \\qquad p = 5:\\; \\text{WE 3.20 yields } k\\text{-digit odd-digit } B \\text{ with } 5^k \\mid B',
+            reason: 'Handle $k = 0$ trivially and reuse WE 3.20 directly when $p = 5$ (all odd digits are nonzero).',
+          },
+          {
+            math: 'p = 2:\\; B_1 = 2, \\qquad B_{j+1} = d \\cdot 10^j + 2^j M_j = 2^j(5^j d + M_j), \\quad d \\in \\{1, 2\\}',
+            reason: 'Since $5^j$ is odd and $\\{1, 2\\}$ covers both parities, a unique nonzero $d \\in \\{1, 2\\}$ makes $5^j d + M_j$ even.',
+            highlight: true,
+          },
+        ],
         math: [
           'p = 5:\\; \\text{WE 3.20 gives } k\\text{-digit odd-digit } B \\text{ with } 5^k \\mid B',
           'p = 2:\\; B_1 = 2,\\quad B_{j+1} = d \\cdot 10^j + 2^j M_j = 2^j(5^j d + M_j),\\; d \\in \\{1, 2\\}',
@@ -983,6 +1656,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Stage 2: pad to a period multiple s and repeat m times',
+        whyMove:
+          'To gain divisibility by $m$ without disturbing $p^k$ or inserting zeros, left-pad $B$ with $1$s until its length $s$ is a multiple of $\\operatorname{ord}_m(10)$, then concatenate $m$ copies so every copy shifts by $10^s \\equiv 1 \\pmod{m}$.',
+        lines: [
+          {
+            math: 'm = 1:\\; N = B \\; (k \\ge 1) \\text{ or } N = 1 \\; (n = 1); \\qquad m \\ge 2:\\; L := \\operatorname{ord}_m(10) \\ge 1,\\; s := L(k + 1) > k',
+            reason: 'Handle $m = 1$ directly; for $m \\ge 2$, $\\gcd(m, 10) = 1$ guarantees $L = \\operatorname{ord}_m(10)$ exists (Thm 3.5(c)).',
+          },
+          {
+            math: 'B\' := R_{s - k} \\cdot 10^k + B \\qquad (\\text{zero-free, exact length } s,\\; p^k \\mid B\')',
+            reason: 'Prepending $s - k \\ge 1$ ones keeps all digits nonzero and preserves $p^k \\mid B\'$ since $p^k \\mid 10^k$.',
+          },
+          {
+            math: 'N := \\underbrace{\\overline{B\' B\' \\dots B\'}}_{m \\text{ copies}} = B\' \\sum_{j=0}^{m-1} 10^{js}',
+            reason: 'Concatenating $m$ copies of the $s$-digit block $B\'$ uses only nonzero digits.',
+            highlight: true,
+          },
+        ],
         math: [
           'L = \\operatorname{ord}_m(10) \\ge 1 \\; (10^L \\equiv 1 \\pmod m), \\qquad s := L(k + 1) > k',
           'B\' := R_{s-k} \\cdot 10^k + B \\implies p^k \\mid B\' \\; (\\text{zero-free, } s \\text{ digits})',
@@ -995,6 +1685,21 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Verify both pᵏ ∣ N and m ∣ N',
+        lines: [
+          {
+            math: 'p^k \\mid B\' \\text{ and } B\' \\mid N \\implies p^k \\mid N',
+            reason: 'The common block factor $B\'$ carries $p^k$ into $N$.',
+          },
+          {
+            math: 'L \\mid s \\implies 10^s \\equiv 1 \\pmod{m} \\implies \\sum_{j=0}^{m-1} 10^{js} \\equiv \\sum_{j=0}^{m-1} 1 = m \\equiv 0 \\pmod{m} \\implies m \\mid N',
+            reason: 'Every shifted block contributes $1 \\pmod{m}$, so the $m$-term sum is divisible by $m$.',
+          },
+          {
+            math: '\\gcd(p^k, m) = 1 \\xrightarrow{\\text{Thm 1.8(c)}} n = p^k m \\mid N \\quad (\\text{all digits of } N \\text{ nonzero})',
+            reason: 'Coprimality combines $p^k \\mid N$ and $m \\mid N$, completing the characterization $10 \\nmid n$.',
+            highlight: true,
+          },
+        ],
         math: [
           'p^k \\mid B\' \\implies p^k \\mid N',
           'L \\mid s \\implies 10^s \\equiv 1 \\pmod m \\implies \\sum_{j=0}^{m-1} 10^{js} \\equiv m \\equiv 0 \\pmod m \\implies m \\mid N',
@@ -1035,6 +1740,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): relate S(x) to S(2x) via S(x) = S(10x)',
+        whyMove:
+          'We need an upper bound on $S(x)$ in terms of $S(2x)$, not the reverse; use the base-$10$ invariance $S(x) = S(10x) = S(5 \\cdot 2x)$ so submultiplicativity (Theorem 3.9(c)) pulls out a factor of $5$.',
+        lines: [
+          {
+            math: 'S(x) = S(10x) = S(5 \\cdot 2x) \\le 5\\, S(2x)',
+            reason: 'Multiplying by $10$ appends a $0$ without changing $S$, and Thm 3.9(c) gives $S(5y) \\le 5 S(y)$.',
+          },
+          {
+            math: 'S(2x) > 0 \\implies \\frac{S(x)}{S(2x)} \\le 5 \\qquad (\\forall\\, x \\in \\mathbb{Z}_{>0})',
+            reason: 'Divide by $S(2x) \\ge 1$ to establish the universal upper bound $5$.',
+            highlight: true,
+          },
+        ],
         math: [
           'S(x) = S(10x) = S(5 \\cdot 2x) \\le 5 \\, S(2x) \\implies \\frac{S(x)}{S(2x)} \\le 5',
         ],
@@ -1045,6 +1763,13 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (a): verify sharpness at x = 5',
+        lines: [
+          {
+            math: 'x = 5 \\implies S(5) = 5,\\; S(2 \\cdot 5) = S(10) = 1 \\implies \\frac{S(5)}{S(10)} = 5',
+            reason: 'Equality is attained at $x = 5$, proving the bound $5$ cannot be improved.',
+            highlight: true,
+          },
+        ],
         math: [
           'x = 5 \\implies \\frac{S(5)}{S(10)} = \\frac{5}{1} = 5',
         ],
@@ -1054,6 +1779,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b): construct the family 3xₘ = 10ᵐ + 2',
+        whyMove:
+          'To blow up $S(x)/S(3x)$, choose $3x_m$ to be an almost-all-zero multiple of $3$ like $10^m + 2$: dividing by $3$ fills all $m$ digits with $3$s and a $4$, making $S(x_m)$ grow linearly while $S(3x_m)$ stays fixed at $3$.',
+        lines: [
+          {
+            math: 'S(10^m + 2) = 1 + 2 = 3 \\xrightarrow{\\text{Thm 3.8(a)}} 3 \\mid (10^m + 2) \\quad (\\forall\\, m \\ge 1)',
+            reason: 'Confirm $x_m := (10^m + 2)/3$ is a positive integer for every $m \\ge 1$.',
+          },
+          {
+            math: 'x_m = \\frac{10^m - 1}{3} + 1 = \\underbrace{33\\dots 3}_{m - 1 \\text{ threes}}4 \\implies S(x_m) = 3(m - 1) + 4 = 3m + 1',
+            reason: 'Since $(10^m - 1)/3 = 3 R_m = \\overline{33\\dots 3}$, adding $1$ changes only the units digit to $4$.',
+          },
+          {
+            math: '\\frac{S(x_m)}{S(3 x_m)} = \\frac{3m + 1}{3} > m \\xrightarrow{m \\to \\infty} \\infty',
+            reason: 'For any bound $M$, picking $m \\ge M$ exceeds $M$, proving $S(x)/S(3x)$ is unbounded above.',
+            highlight: true,
+          },
+        ],
         math: [
           'x_m := \\frac{10^m + 2}{3} = \\underbrace{33\\dots 3}_{m - 1 \\text{ threes}}4, \\qquad 3 x_m = 10^m + 2 = 1\\underbrace{00\\dots 0}_{m - 1}2',
           'S(x_m) = 3(m - 1) + 4 = 3m + 1, \\quad S(3 x_m) = 1 + 2 = 3 \\implies \\frac{S(x_m)}{S(3 x_m)} = \\frac{3m + 1}{3} > m \\to \\infty',
@@ -1092,6 +1834,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Recall the repunit GCD identity from Lemma 3.11',
+        whyMove:
+          'Reduce pairwise coprimality of repunits $R_m, R_n$ to pairwise coprimality of their indices $m, n$ by invoking the strong-divisibility law of Lemma 3.11(b).',
+        lines: [
+          {
+            math: '\\gcd(R_m, R_n) = R_{\\gcd(m, n)} \\qquad (\\forall\\, m, n \\in \\mathbb{Z}_{>0})',
+            reason: 'Apply Lemma 3.11(b) in base $10$ ($R_n = (10^n - 1)/9$).',
+          },
+          {
+            math: '\\gcd(m, n) = 1 \\implies \\gcd(R_m, R_n) = R_1 = 1',
+            reason: 'Hence any infinite set of pairwise coprime indices produces pairwise coprime repunits.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\gcd(R_m, R_n) = R_{\\gcd(m, n)} \\quad (\\forall\\, m, n \\in \\mathbb{Z}_{>0}), \\qquad R_1 = 1',
         ],
@@ -1101,6 +1856,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Select the infinite prime-indexed subsequence',
+        lines: [
+          {
+            math: 'p_1 < p_2 < p_3 < \\dots \\quad (\\text{all primes, infinite by Thm 2.9})',
+            reason: 'Euclid\'s Theorem supplies an infinite strictly increasing sequence of prime indices.',
+          },
+          {
+            math: '(R_{p_k})_{k \\ge 1} = (R_2, R_3, R_5, R_7, \\dots) = (11, 111, 11111, 1111111, \\dots)',
+            reason: 'Because $n \\mapsto R_n = (10^n - 1)/9$ is strictly increasing, $(R_{p_k})$ is an infinite subsequence of distinct repunits.',
+            highlight: true,
+          },
+        ],
         math: [
           'p_1 < p_2 < p_3 < \\dots \\text{ (all primes, infinite by Theorem 2.9)}',
           '(R_{p_k})_{k \\ge 1} = (R_2, R_3, R_5, R_7, \\dots) = (11, 111, 11111, 1111111, \\dots)',
@@ -1111,6 +1877,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Verify pairwise coprimality for every pair i < j',
+        whyMove:
+          'Check every pair $(i, j)$ with $i < j$ directly through Lemma 3.11(b), without ever needing the individual terms $R_{p_k}$ themselves to be prime.',
+        lines: [
+          {
+            math: 'i < j \\implies p_i \\neq p_j \\text{ distinct primes} \\implies \\gcd(p_i, p_j) = 1',
+            reason: 'Two distinct primes share no common divisor greater than $1$.',
+          },
+          {
+            math: '\\gcd(R_{p_i}, R_{p_j}) = R_{\\gcd(p_i, p_j)} = R_1 = 1 \\qquad (\\forall\\, 1 \\le i < j)',
+            reason: 'Substitute into Step 1 to confirm $(R_{p_k})_{k \\ge 1}$ is pairwise relatively prime.',
+            highlight: true,
+          },
+        ],
         math: [
           'i < j \\implies \\gcd(p_i, p_j) = 1 \\implies \\gcd(R_{p_i}, R_{p_j}) = R_{\\gcd(p_i, p_j)} = R_1 = 1',
         ],
@@ -1150,6 +1929,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Full-decade criterion and three decades in any 39-block',
+        whyMove:
+          'Group integers into full decades $D_A = [10A, 10A + 9]$ where $S(n)$ steps cleanly by $+1$ ten times in a row: dodging $0 \\pmod{11}$ across ten consecutive integers pins $S(A) \\equiv 1 \\pmod{11}$ uniquely.',
+        lines: [
+          {
+            math: 'D_A := \\{10A, 10A + 1, \\dots, 10A + 9\\} \\implies S(D_A) = \\{S(A), S(A) + 1, \\dots, S(A) + 9\\}',
+            reason: 'Within one decade, only the units digit changes from $0$ to $9$, with zero carries.',
+          },
+          {
+            math: 'D_A \\text{ avoids } 11 \\mid S(n) \\iff S(A) \\equiv 1 \\pmod{11}',
+            reason: 'Ten consecutive residues modulo $11$ omit $0 \\pmod{11}$ if and only if they run from $1$ to $10 \\pmod{11}$.',
+          },
+          {
+            math: 'I = [x, x + 38] \\implies \\exists\\, 10A \\in [x, x + 9] \\implies 10A + 29 \\le x + 38 \\implies D_A, D_{A+1}, D_{A+2} \\subset I',
+            reason: 'Any $39$ consecutive integers contain three full consecutive decades, forcing $S(A) \\equiv S(A+1) \\equiv S(A+2) \\equiv 1 \\pmod{11}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'D_A := \\{10A, 10A + 1, \\dots, 10A + 9\\} \\text{ has digit sums } S(A), S(A)+1, \\dots, S(A)+9',
           'D_A \\text{ avoids } 11 \\mid S(n) \\iff S(A) \\equiv 1 \\pmod{11}',
@@ -1162,6 +1958,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Carry-drop equation forces t ≥ 5 trailing nines and breaks A + 2',
+        whyMove:
+          'Apply the carry identity (Theorem 3.9(b)) to $A + 1$: keeping $S(A + 1) \\equiv S(A) \\pmod{11}$ demands $t \\ge 5$ trailing nines in $A$, which guarantees $A + 1$ ends in $0$ and cannot carry again at $A + 2$.',
+        lines: [
+          {
+            math: 'S(A + 1) = S(A) + 1 - 9t \\equiv S(A) \\pmod{11} \\implies 9t \\equiv 1 \\pmod{11}',
+            reason: 'Here $t = c_{10}(A, 1) \\ge 0$ is the number of trailing nines of $A$ (Thm 3.9(b)).',
+          },
+          {
+            math: '9 \\cdot 5 = 45 \\equiv 1 \\pmod{11} \\implies t \\equiv 5 \\pmod{11} \\implies t \\ge 5',
+            reason: 'Invert $9$ modulo $11$ to show $A$ must end in at least $5$ nines.',
+          },
+          {
+            math: 'A + 1 \\text{ ends in } t \\ge 5 \\text{ zeros (0 trailing nines)} \\implies S(A + 2) = S(A + 1) + 1 \\equiv 2 \\not\\equiv 1 \\pmod{11}',
+            reason: 'With zero carries on $A + 1 \\to A + 2$, $D_{A+2} \\subset I$ must contain a multiple of $11$, proving part (a).',
+            highlight: true,
+          },
+        ],
         math: [
           'S(A + 1) = S(A) - 9t + 1 \\equiv S(A) \\pmod{11} \\implies 9t \\equiv 1 \\pmod{11} \\implies t \\equiv 5 \\pmod{11} \\implies t \\ge 5',
           'A + 1 \\text{ ends in } t \\ge 5 \\text{ zeros (0 trailing nines)} \\implies S(A + 2) = S(A + 1) + 1 \\equiv 2 \\not\\equiv 1 \\pmod{11}',
@@ -1173,6 +1986,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b): force alignment of a 38-block J = [10A − 9, 10A + 28]',
+        whyMove:
+          'To minimize a valid $38$-block $J = [x, x + 37]$, check $x \\bmod 10$ first: every residue except $1 \\pmod{10}$ still traps three full decades inside $J$, forcing $x = 10A - 9$ and $A \\ge 99999$.',
+        lines: [
+          {
+            math: 'x = 10k + r \\; (0 \\le r \\le 9):\\quad r = 0 \\implies D_k, D_{k+1}, D_{k+2} \\subset J \\; (10k + 29 \\le 10k + 37)',
+            reason: 'If $r = 0$, $J$ contains three consecutive decades and fails by part (a).',
+          },
+          {
+            math: '2 \\le r \\le 9 \\implies 10k + r + 37 \\ge 10k + 39 \\implies D_{k+1}, D_{k+2}, D_{k+3} \\subset J \\; (\\text{fails by part (a)})',
+            reason: 'Any $r \\ge 2$ shifts the right endpoint far enough to enclose three full decades as well.',
+          },
+          {
+            math: 'r = 1,\\; A := k + 1 \\implies J = [10A - 9, 10A + 28] \\supset D_A, D_{A+1} \\implies t \\ge 5 \\implies A \\ge 99999',
+            reason: 'Only $r = 1$ avoids three full decades; Step 2 on $D_A, D_{A+1}$ requires $A$ to end in $\\ge 5$ nines, so $A \\ge 99999$.',
+            highlight: true,
+          },
+        ],
         math: [
           'J = [x, x + 37],\\; x = 10k + r:\\quad r = 0 \\Rightarrow D_k, D_{k+1}, D_{k+2} \\subset J; \\quad 2 \\le r \\le 9 \\Rightarrow D_{k+1}, D_{k+2}, D_{k+3} \\subset J',
           'r = 1,\\; A := k + 1 \\implies J = [10A - 9, 10A + 28] \\supset D_A, D_{A+1} \\implies t \\ge 5 \\implies A \\ge 99999',
@@ -1183,6 +2013,21 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Verify that A = 99999 yields the minimal block [999981, 1000018]',
+        lines: [
+          {
+            math: 'A = 99999 \\implies S(A) = 45 \\equiv 1 \\pmod{11}, \\qquad x = 10A - 9 = 999981, \\quad x + 37 = 1000018',
+            reason: 'Check that the lower bound $A = 99999$ already satisfies $S(A) \\equiv 1 \\pmod{11}$.',
+          },
+          {
+            math: '[999981, 999989]: S \\in [45, 53], \\quad D_{99999}: S \\in [45, 54], \\quad D_{100000}: S \\in [1, 10], \\quad [1000010, 1000018]: S \\in [2, 10]',
+            reason: 'None of the four sub-intervals ($9 + 10 + 10 + 9 = 38$ integers) contains a multiple of $11$.',
+          },
+          {
+            math: 'S(999980) = 44,\\; S(1000019) = 11 \\implies \\text{minimal } 38\\text{-block is } [999981,\\; 1000018]',
+            reason: 'Both flanking endpoints hit multiples of $11$, confirming exactness and minimality.',
+            highlight: true,
+          },
+        ],
         math: [
           'A = 99999 \\implies S(99999) = 45 \\equiv 1 \\pmod{11}, \\qquad x = 10(99999) - 9 = 999981',
           '[999981, 999989]: S \\in [45, 53], \\quad D_{99999}: S \\in [45, 54], \\quad D_{100000}: S \\in [1, 10], \\quad [1000010, 1000018]: S \\in [2, 10]',
@@ -1221,6 +2066,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Encode the pan difference as a balanced ternary sum',
+        whyMove:
+          'Model the three physical choices for each object (left pan, aside, right pan) as coefficients $+1, 0, -1$: because the weights are powers of $3$, every scale reading is a balanced ternary polynomial.',
+        lines: [
+          {
+            math: '\\varepsilon_i := \\begin{cases} +1 & \\text{weight } 3^i \\text{ in left pan}, \\\\ 0 & \\text{weight } 3^i \\text{ set aside}, \\\\ -1 & \\text{weight } 3^i \\text{ in right pan} \\end{cases} \\qquad (0 \\le i \\le 26)',
+            reason: 'Associate each unknown power-of-$3$ weight with its three-state pan indicator.',
+          },
+          {
+            math: 'W = (\\text{left pan}) - (\\text{right pan}) = \\sum_{i=0}^{26} \\varepsilon_i 3^i \\qquad (\\varepsilon_i \\in \\{-1, 0, +1\\})',
+            reason: 'Express the exact signed scale output $W$ as a balanced ternary sum.',
+            highlight: true,
+          },
+        ],
         math: [
           'W = \\sum_{i=0}^{26} \\varepsilon_i 3^i \\quad (\\varepsilon_i \\in \\{-1, 0, +1\\})',
         ],
@@ -1230,6 +2088,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Shift by (3²⁷ − 1)/2 to decode all 27 pans at once',
+        whyMove:
+          'To invoke standard base-$3$ uniqueness (Theorem 3.1) on signed digits $\\{-1, 0, +1\\}$, add $1$ to every coefficient by shifting $W$ by $\\sum_{i=0}^{26} 3^i = (3^{27} - 1)/2$.',
+        lines: [
+          {
+            math: '\\sum_{i=0}^{26} 3^i = \\frac{3^{27} - 1}{2} \\implies W + \\frac{3^{27} - 1}{2} = \\sum_{i=0}^{26} (\\varepsilon_i + 1) 3^i',
+            reason: 'Shifting by $(3^{27} - 1)/2$ moves every coefficient into standard base-$3$ digits $\\varepsilon_i + 1 \\in \\{0, 1, 2\\}$.',
+          },
+          {
+            math: '\\text{Uniqueness in base } 3 \\; (\\text{Thm 3.1}) \\implies W \\text{ uniquely determines } (\\varepsilon_0, \\varepsilon_1, \\dots, \\varepsilon_{26})',
+            reason: 'One reading tells us, for every weight $3^i$, which pan held it in that weighing.',
+            highlight: true,
+          },
+        ],
         math: [
           'W + \\frac{3^{27} - 1}{2} = \\sum_{i=0}^{26} (\\varepsilon_i + 1) 3^i \\quad (\\varepsilon_i + 1 \\in \\{0, 1, 2\\})',
         ],
@@ -1240,6 +2111,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Upper bound: 27 distinct codewords in {−1, 0, +1}³',
+        lines: [
+          {
+            math: '\\mathbf{v}_j = (v_{j,1}, v_{j,2}, v_{j,3}) \\in \\{-1, 0, +1\\}^3 \\qquad (1 \\le j \\le 27 = 3^3,\\; \\text{all distinct})',
+            reason: 'Assign each of the $27$ objects a unique $3$-weighing schedule across Left, Aside, Right.',
+          },
+          {
+            math: '(W_1, W_2, W_3) \\xrightarrow{\\text{Step 2}} (\\varepsilon_{i,1}, \\varepsilon_{i,2}, \\varepsilon_{i,3}) = \\mathbf{v}_j \\implies \\text{weight } 3^i \\text{ belongs to object } j',
+            reason: 'Decoding all three readings recovers the unique codeword of each weight $3^i$, proving $3$ weighings suffice.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\mathbf{v}_j = (v_{j,1}, v_{j,2}, v_{j,3}) \\in \\{-1, 0, +1\\}^3 \\quad (1 \\le j \\le 27 = 3^3)',
           '(W_1, W_2, W_3) \\longmapsto (\\varepsilon_{i,1}, \\varepsilon_{i,2}, \\varepsilon_{i,3}) = \\mathbf{v}_j \\; \\text{uniquely identifies object } j',
@@ -1250,6 +2132,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Lower bound: two weighings fail by the Pigeonhole Principle',
+        whyMove:
+          'To rule out $2$ weighings even for adaptive strategies, apply Pigeonhole sequentially to the $3$-way pan partition of each weighing: some triple of objects must share the exact same two-weighing history.',
+        lines: [
+          {
+            math: '\\text{Weighing 1 partitions } 27 \\text{ objects into } (L_1, A_1, R_1) \\implies \\max(|L_1|, |A_1|, |R_1|) \\ge \\lceil 27/3 \\rceil = 9',
+            reason: 'Some pan group $G_1$ in weighing $1$ contains at least $9$ objects.',
+          },
+          {
+            math: '\\text{Weighing 2 partitions } G_1 \\text{ into } (L_2, A_2, R_2) \\implies \\exists\\, G_2 \\subseteq G_1 \\text{ with } |G_2| \\ge \\lceil 9/3 \\rceil = 3',
+            reason: 'Even after adapting to $W_1$, at least $3$ objects share identical pan placements in both weighings.',
+          },
+          {
+            math: '\\text{Permuting weights inside } G_2 \\text{ preserves } (W_1, W_2) \\implies \\text{minimum is } 3 \\text{ weighings}',
+            reason: 'Since $(W_1, W_2)$ cannot distinguish objects in $G_2$, $2$ weighings fail and $3$ is optimal.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{Weighing 1 partition } (L_1, A_1, R_1) \\implies \\max(|L_1|, |A_1|, |R_1|) \\ge \\lceil 27/3 \\rceil = 9',
           '\\text{Weighing 2 partition } (L_2, A_2, R_2) \\text{ of those } \\ge 9 \\implies \\ge \\lceil 9/3 \\rceil = 3 \\text{ share identical history}',
@@ -1289,6 +2188,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Identify S via the base-(p − 1) to base-p bijection',
+        whyMove:
+          'First characterize the target sequence $(b_n)$ cleanly by its base-$p$ digits: reinterpreting base-$(p - 1)$ strings in base $p$ enumerates the exact set $S$ of integers omitting digit $p - 1$ in increasing order.',
+        lines: [
+          {
+            math: 'S := \\left\\{\\sum_{i=0}^{k} c_i p^i : c_i \\in \\{0, 1, \\dots, p - 2\\}\\right\\} = \\{b_0 < b_1 < b_2 < \\dots\\}',
+            reason: 'By Thm 3.1 and the order-preserving digit morphism of WE 3.21, $b_n$ is $n$ written in base $p - 1$ and read in base $p$.',
+          },
+          {
+            math: 'b_i = a_i = i \\qquad (0 \\le i \\le p - 2)',
+            reason: 'Verify the initial $p - 1$ terms match the definition of $(a_n)$, anchoring the strong induction.',
+            highlight: true,
+          },
+        ],
         math: [
           'S := \\left\\{\\sum_{i=0}^{k} c_i p^i : c_i \\in \\{0, 1, \\dots, p - 2\\}\\right\\} = \\{b_0 < b_1 < b_2 < \\dots\\}',
           'b_i = a_i = i \\quad (0 \\le i \\le p - 2)',
@@ -1299,6 +2211,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Claim 1: S contains no non-constant p-term AP',
+        whyMove:
+          'Adding a common difference $d > 0$ can cause messy carries in high columns, so zoom in on the lowest nonzero base-$p$ column $r = v_p(d)$ of $d$: zero carry enters column $r$, where primality of $p$ forces every digit to appear.',
+        lines: [
+          {
+            math: 'x_j = x_0 + j d \\in S \\; (0 \\le j \\le p - 1,\\; d > 0), \\qquad d = p^r d\' \\quad (r = v_p(d),\\; p \\nmid d\')',
+            reason: 'Factor out the highest power $p^r$ dividing the positive common difference $d$.',
+          },
+          {
+            math: 'p^r \\mid jd \\implies \\text{columns } < r \\text{ are unchanged} \\implies c_r(x_j) \\equiv c_r(x_0) + j d\' \\pmod{p}',
+            reason: 'Because lower columns $< r$ receive zero contribution from $jd$, no carry enters column $p^r$.',
+          },
+          {
+            math: 'p \\text{ prime},\\; p \\nmid d\' \\implies \\{c_r(x_0) + j d\' \\bmod p\\}_{j=0}^{p-1} = \\{0, \\dots, p - 1\\} \\implies \\exists\\, j,\\; c_r(x_j) = p - 1 \\; (\\bot)',
+            reason: 'Hitting digit $p - 1$ contradicts $x_j \\in S$, proving $S$ contains no non-constant $p$-term AP.',
+            highlight: true,
+          },
+        ],
         math: [
           'x_j = x_0 + j d \\in S \\; (0 \\le j \\le p - 1), \\qquad d = p^r d\' \\; (r = v_p(d),\\; p \\nmid d\')',
           'c_r(x_j) \\equiv c_r(x_0) + j d\' \\pmod{p} \\quad (\\text{zero carry from columns } < r)',
@@ -1310,6 +2239,23 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Claim 2: every y ∉ S completes a p-term AP inside S',
+        whyMove:
+          'Given $y \\notin S$, look at all base-$p$ columns holding the forbidden digit $p - 1$: replacing every $(p - 1)$-digit in lockstep by $0, 1, \\dots, p - 2$ builds a carry-free $p$-term AP in $S$ ending right at $y$.',
+        lines: [
+          {
+            math: 'y = \\sum_{i=0}^{k} y_i p^i \\notin S \\implies I := \\{i : y_i = p - 1\\} \\neq \\varnothing',
+            reason: 'By definition of $S$, at least one base-$p$ digit of $y$ equals $p - 1$.',
+          },
+          {
+            math: 'x_j := \\sum_{i \\notin I} y_i p^i + \\sum_{i \\in I} j p^i \\in S \\; (0 \\le j \\le p - 2), \\qquad d := \\sum_{i \\in I} p^i \\ge 1',
+            reason: 'Every digit of $x_j$ lies in $\\{0, \\dots, p - 2\\}$, so all $p - 1$ terms belong to $S$.',
+          },
+          {
+            math: 'x_0 < x_1 < \\dots < x_{p-2} < y, \\qquad x_j = x_0 + j d, \\quad y = x_0 + (p - 1) d',
+            reason: 'Verify that $(x_0, x_1, \\dots, x_{p-2}, y)$ is a non-constant $p$-term AP strictly below $y$.',
+            highlight: true,
+          },
+        ],
         math: [
           'y = \\sum_{i=0}^{k} y_i p^i \\notin S \\implies I := \\{i : y_i = p - 1\\} \\neq \\varnothing',
           'x_j := \\sum_{i \\notin I} y_i p^i + \\sum_{i \\in I} j p^i \\in S \\; (0 \\le j \\le p - 2), \\qquad d := \\sum_{i \\in I} p^i \\ge 1',
@@ -1322,6 +2268,21 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Close the strong induction aₙ = bₙ',
+        lines: [
+          {
+            math: '\\text{Strong IH } (n \\ge p - 1):\\; a_k = b_k \\; (\\forall\\, k < n) \\implies \\{a_0, \\dots, a_{n-1}\\} = S \\cap [0, b_{n-1}]',
+            reason: 'Because $(b_k)$ lists $S$ in increasing order, the first $n$ terms of $S$ exhaust $S \\cap [0, b_{n-1}]$.',
+          },
+          {
+            math: 'y \\in (b_{n-1}, b_n) \\implies y \\notin S \\xrightarrow{\\text{Claim 2}} x_0 < \\dots < x_{p-2} < y < b_n \\text{ in } S \\cap [0, b_{n-1}] = \\{a_0, \\dots, a_{n-1}\\}',
+            reason: 'Every candidate $y$ strictly between $b_{n-1}$ and $b_n$ is blocked by a $p$-term AP in $\\{a_0, \\dots, a_{n-1}\\}$.',
+          },
+          {
+            math: 'b_n \\in S \\text{ avoids } p\\text{-term APs by Claim 1} \\implies a_n = b_n \\quad (\\forall\\, n \\ge 0)',
+            reason: 'Since $b_n$ is the least admissible integer above $a_{n-1} = b_{n-1}$, strong induction proves $a_n = b_n$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\{a_0, \\dots, a_{n-1}\\} = S \\cap [0, b_{n-1}], \\qquad y \\in (b_{n-1}, b_n) \\implies y \\notin S \\; (\\text{forbidden by Claim 2})',
           'b_n \\in S \\text{ avoids } p\\text{-term APs by Claim 1} \\implies a_n = b_n',

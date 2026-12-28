@@ -9,6 +9,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 246,
     bookFigure: 'Fig 7.1 · Step-Function Anatomy of y = ⌊x⌋ and Sawtooth y = {x}',
@@ -56,6 +57,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 247,
     statement:
@@ -117,6 +119,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 248,
     statement:
@@ -164,6 +167,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 249,
     statement:
@@ -226,6 +230,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Strip ⌊x⌋ by integer-shift invariance',
+        whyMove: 'Factor out the whole-number part $\\lfloor x \\rfloor$ from every summand and from $\\lfloor nx \\rfloor$ so the problem collapses onto the unit interval $u = \\{x\\} \\in [0, 1)$.',
+        lines: [
+          {
+            math: 'x = \\lfloor x \\rfloor + u \\; (u := \\{x\\} \\in [0, 1)) \\implies \\left\\lfloor x + \\frac{k}{n} \\right\\rfloor = \\lfloor x \\rfloor + \\left\\lfloor u + \\frac{k}{n} \\right\\rfloor',
+            reason: 'Integer-shift invariance (Thm 7.2(1)) pulls $\\lfloor x \\rfloor$ outside each of the $n$ floor terms.',
+          },
+          {
+            math: '\\sum_{k=0}^{n-1} \\left\\lfloor x + \\frac{k}{n} \\right\\rfloor = n\\lfloor x \\rfloor + \\sum_{k=0}^{n-1} \\left\\lfloor u + \\frac{k}{n} \\right\\rfloor, \\qquad \\lfloor nx \\rfloor = n\\lfloor x \\rfloor + \\lfloor nu \\rfloor',
+            reason: 'Canceling $n\\lfloor x \\rfloor$ from both sides reduces Hermite’s Identity to proving $\\sum_{k=0}^{n-1} \\lfloor u + k/n \\rfloor = \\lfloor nu \\rfloor$ for $u \\in [0, 1)$.',
+            highlight: true,
+          },
+        ],
         math: ['\\sum_{k=0}^{n-1} \\left\\lfloor x + \\frac{k}{n} \\right\\rfloor = n\\lfloor x \\rfloor + \\sum_{k=0}^{n-1} \\left\\lfloor \\{x\\} + \\frac{k}{n} \\right\\rfloor, \\qquad \\lfloor nx \\rfloor = n\\lfloor x \\rfloor + \\lfloor n\\{x\\} \\rfloor'],
         note: 'Canceling $n\\lfloor x \\rfloor$ from both sides reduces the proof to the unit interval $0 \\le u < 1$ (setting $u = \\{x\\}$).',
         tag: 'strip',
@@ -233,6 +249,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Partition [0, 1) into n bins of width 1/n',
+        whyMove: 'Locate $u \\in [0, 1)$ in its unique subinterval $[j/n, (j + 1)/n)$ so the right-hand side $\\lfloor nu \\rfloor$ freezes at the integer $j$.',
+        lines: [
+          {
+            math: '[0, 1) = \\bigsqcup_{j=0}^{n-1} \\left[\\frac{j}{n},\\; \\frac{j + 1}{n}\\right) \\implies \\exists!\\, j \\in \\{0, 1, \\dots, n - 1\\}:\\; \\frac{j}{n} \\le u < \\frac{j + 1}{n}',
+            reason: 'The $n$ half-open bins partition $[0, 1)$ disjointly, assigning $u$ a unique bin index $j$.',
+          },
+          {
+            math: '\\frac{j}{n} \\le u < \\frac{j + 1}{n} \\iff j \\le nu < j + 1 \\iff \\lfloor nu \\rfloor = j',
+            reason: 'Multiplying through by $n > 0$ evaluates the right-hand side $\\lfloor nu \\rfloor$ to $j$.',
+            highlight: true,
+          },
+        ],
         math: ['\\frac{j}{n} \\le u < \\frac{j+1}{n} \\quad (j \\in \\{0, 1, \\dots, n-1\\}) \\implies j \\le nu < j + 1 \\implies \\lfloor nu \\rfloor = j'],
         note: 'Every $u \\in [0, 1)$ falls in a unique subinterval $[j/n, (j+1)/n)$, fixing the right-hand side at $j = \\lfloor nu \\rfloor$.',
         isKeyManipulation: true,
@@ -241,6 +269,22 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Count exactly which shifts cross the jump threshold 1',
+        whyMove: 'Split the index $k \\in \\{0, \\dots, n - 1\\}$ at $k = n - j$ so every shift below stays in $[0, 1)$ (floor $0$) and every shift above lands in $[1, 2)$ (floor $1$).',
+        lines: [
+          {
+            math: '0 \\le k \\le n - 1 - j \\implies 0 \\le u + \\frac{k}{n} < \\frac{j + 1 + k}{n} \\le \\frac{n}{n} = 1 \\implies \\left\\lfloor u + \\frac{k}{n} \\right\\rfloor = 0',
+            reason: 'The first $n - j$ shifts never reach $1$, contributing $0$ each (and if $j = 0$, all $n$ terms lie here).',
+          },
+          {
+            math: 'n - j \\le k \\le n - 1 \\implies 1 \\le \\frac{j + k}{n} \\le u + \\frac{k}{n} < \\frac{j + 1 + n - 1}{n} = 1 + \\frac{j}{n} < 2 \\implies \\left\\lfloor u + \\frac{k}{n} \\right\\rfloor = 1',
+            reason: 'The remaining $j$ shifts cross $1$ without reaching $2$, contributing $1$ each.',
+          },
+          {
+            math: '\\sum_{k=0}^{n-1} \\left\\lfloor u + \\frac{k}{n} \\right\\rfloor = (n - j) \\cdot 0 + j \\cdot 1 = j = \\lfloor nu \\rfloor',
+            reason: 'Summing both blocks matches Step 2 and completes the proof of Hermite’s Identity.',
+            highlight: true,
+          },
+        ],
         math: [
           '0 \\le k \\le n - 1 - j \\implies 0 \\le u + \\frac{k}{n} < \\frac{j + k + 1}{n} \\le 1 \\implies \\left\\lfloor u + \\frac{k}{n} \\right\\rfloor = 0',
           'n - j \\le k \\le n - 1 \\implies 1 \\le \\frac{j + k}{n} \\le u + \\frac{k}{n} < \\frac{j + n}{n} = 1 + \\frac{j}{n} < 2 \\implies \\left\\lfloor u + \\frac{k}{n} \\right\\rfloor = 1',
@@ -255,6 +299,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Indispensable dyadic specialization (n = 2)',
+        whyMove: 'Set $n = 2$ and isolate $\\lfloor x + 1/2 \\rfloor$ as a difference of floors so dyadic sums telescope cleanly.',
+        lines: [
+          {
+            math: 'n = 2 \\implies \\lfloor x \\rfloor + \\left\\lfloor x + \\frac{1}{2} \\right\\rfloor = \\lfloor 2x \\rfloor \\iff \\left\\lfloor x + \\frac{1}{2} \\right\\rfloor = \\lfloor 2x \\rfloor - \\lfloor x \\rfloor',
+            reason: 'Turning a half-shifted floor into $\\lfloor 2x \\rfloor - \\lfloor x \\rfloor$ creates immediate telescoping pairs.',
+            highlight: true,
+          },
+          {
+            math: '\\left\\lfloor \\frac{x + 2^k}{2^{k+1}} \\right\\rfloor = \\left\\lfloor \\frac{x}{2^{k+1}} + \\frac{1}{2} \\right\\rfloor = \\left\\lfloor \\frac{x}{2^k} \\right\\rfloor - \\left\\lfloor \\frac{x}{2^{k+1}} \\right\\rfloor',
+            reason: 'Replacing $x$ by $x/2^{k+1}$ converts each summand of WE 7.14 into a consecutive difference.',
+          },
+        ],
         math: ['\\lfloor x \\rfloor + \\left\\lfloor x + \\frac{1}{2} \\right\\rfloor = \\lfloor 2x \\rfloor \\iff \\left\\lfloor x + \\frac{1}{2} \\right\\rfloor = \\lfloor 2x \\rfloor - \\lfloor x \\rfloor'],
         note: 'The $n = 2$ form telescopes infinite dyadic series such as $\\sum_{k=0}^\\infty \\lfloor (x + 2^k)/2^{k+1} \\rfloor = \\lfloor x \\rfloor$ for $x \\ge 0$ (WE 7.14).',
         tag: 'jump',
@@ -268,6 +324,14 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Define the discrepancy function g(x)',
+            whyMove: 'Package the difference between the two sides into one function $g(x)$ so showing $1/n$-periodicity shrinks the domain from $\\mathbb{R}$ to $[0, 1/n)$.',
+            lines: [
+              {
+                math: 'g(x) := \\sum_{k=0}^{n-1} \\left\\lfloor x + \\frac{k}{n} \\right\\rfloor - \\lfloor nx \\rfloor \\qquad (x \\in \\mathbb{R})',
+                reason: 'Hermite’s Identity is equivalent to $g(x) = 0$ for every real $x$.',
+                highlight: true,
+              },
+            ],
             math: ['g(x) := \\sum_{k=0}^{n-1} \\left\\lfloor x + \\frac{k}{n} \\right\\rfloor - \\lfloor nx \\rfloor'],
             note: 'Rather than expanding the floors term by term, define $g(x)$ as the left-hand side minus the right-hand side. Once we show $g(x)$ has period $1/n$ and vanishes on $[0, 1/n)$, it vanishes identically on $\\mathbb{R}$.',
             tag: 'alt-def',
@@ -275,6 +339,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Prove 1/n-periodicity by cyclic shift',
+            whyMove: 'Advance $x$ by $1/n$ so the $n$ summands rotate by one index and the single $+1$ carry cancels against $\\lfloor nx + 1 \\rfloor$.',
+            lines: [
+              {
+                math: 'g\\!\\left(x + \\frac{1}{n}\\right) = \\sum_{k=0}^{n-1} \\left\\lfloor x + \\frac{k + 1}{n} \\right\\rfloor - \\lfloor nx + 1 \\rfloor = \\sum_{m=1}^{n-1} \\left\\lfloor x + \\frac{m}{n} \\right\\rfloor + \\lfloor x + 1 \\rfloor - (\\lfloor nx \\rfloor + 1)',
+                reason: 'Reindexing $m = k + 1$ shifts the sum and leaves $m = n$ as $\\lfloor x + 1 \\rfloor$, while Thm 7.2(1) pulls $+1$ out of $\\lfloor nx + 1 \\rfloor$.',
+              },
+              {
+                math: '\\lfloor x + 1 \\rfloor = \\lfloor x \\rfloor + 1 \\implies g\\!\\left(x + \\frac{1}{n}\\right) = \\sum_{m=0}^{n-1} \\left\\lfloor x + \\frac{m}{n} \\right\\rfloor + 1 - \\lfloor nx \\rfloor - 1 = g(x)',
+                reason: 'The two $+1$ terms cancel identically, proving $g$ is periodic with period $1/n$.',
+                highlight: true,
+              },
+            ],
             math: [
               'g\\!\\left(x + \\frac{1}{n}\\right) = \\sum_{k=1}^{n-1} \\left\\lfloor x + \\frac{k}{n} \\right\\rfloor + \\lfloor x + 1 \\rfloor - \\lfloor nx + 1 \\rfloor = \\sum_{k=0}^{n-1} \\left\\lfloor x + \\frac{k}{n} \\right\\rfloor + 1 - (\\lfloor nx \\rfloor + 1) = g(x)',
             ],
@@ -285,6 +361,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Vanish identically on [0, 1/n)',
+            whyMove: 'Evaluate $g(x)$ on the base period $[0, 1/n)$, where every single argument stays strictly below $1$ and all floors collapse to $0$.',
+            lines: [
+              {
+                math: '0 \\le x < \\frac{1}{n} \\implies 0 \\le x + \\frac{k}{n} < \\frac{k + 1}{n} \\le 1 \\; (0 \\le k \\le n - 1), \\qquad 0 \\le nx < 1',
+                reason: 'Every term on both sides lies inside $[0, 1)$, so every floor equals $0$.',
+              },
+              {
+                math: 'g(x) = 0 - 0 = 0 \\text{ on } \\left[0, \\frac{1}{n}\\right) \\xrightarrow{1/n\\text{-periodic}} g(x) = 0 \\; (\\forall\\, x \\in \\mathbb{R})',
+                reason: 'Every real $x$ translates by an integer multiple of $1/n$ into $[0, 1/n)$, so $g \\equiv 0$ everywhere.',
+                highlight: true,
+              },
+            ],
             math: ['0 \\le x < \\frac{1}{n} \\implies 0 \\le x + \\frac{k}{n} < 1 \\; (0 \\le k \\le n-1) \\text{ and } 0 \\le nx < 1 \\implies g(x) = 0'],
             note: 'Since every floor vanishes on $[0, 1/n)$, $1/n$-periodicity forces $g(x) = 0$ for all $x \\in \\mathbb{R}$.',
             tag: 'alt-zero',
@@ -306,6 +394,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 252,
     statement:
@@ -366,6 +455,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Reverse index k ↦ q − k and double the sum',
+        whyMove: 'Pair each summand $\\lfloor kp/q \\rfloor$ with its mirror image $\\lfloor (q - k)p/q \\rfloor$ so Lemma 7.6 eliminates every floor bracket at once.',
+        lines: [
+          {
+            math: 'S := \\sum_{k=1}^{q-1} \\left\\lfloor \\frac{kp}{q} \\right\\rfloor = \\sum_{k=1}^{q-1} \\left\\lfloor \\frac{(q - k)p}{q} \\right\\rfloor',
+            reason: 'Replacing $k$ by $q - k$ reverses the index set $\\{1, \\dots, q - 1\\}$ without changing the sum.',
+          },
+          {
+            math: '2S = \\sum_{k=1}^{q-1} \\left(\\left\\lfloor \\frac{kp}{q} \\right\\rfloor + \\left\\lfloor \\frac{(q - k)p}{q} \\right\\rfloor\\right), \\qquad \\text{each pair } = \\begin{cases} p & q \\mid kp, \\\\ p - 1 & q \\nmid kp \\end{cases}',
+            reason: 'By Rational Floor Symmetry (Lem 7.6), every paired term simplifies to $p$ or $p - 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           'S := \\sum_{k=1}^{q-1} \\left\\lfloor \\frac{kp}{q} \\right\\rfloor',
           '2S = \\sum_{k=1}^{q-1} \\left(\\left\\lfloor \\frac{kp}{q} \\right\\rfloor + \\left\\lfloor \\frac{(q - k)p}{q} \\right\\rfloor\\right)',
@@ -376,6 +477,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Count the exact d − 1 indices where q | kp',
+        whyMove: 'Factor out $d = \\gcd(p, q)$ so Euclid’s Lemma reduces $q \\mid kp$ to $q\' \\mid k$, counting the exact number of diagonal lattice hits.',
+        lines: [
+          {
+            math: 'p = dp\',\\; q = dq\',\\; \\gcd(p\', q\') = 1 \\implies \\bigl(q \\mid kp \\iff dq\' \\mid kdp\' \\iff q\' \\mid kp\' \\xrightarrow{\\text{Thm 1.8(d)}} q\' \\mid k\\bigr)',
+            reason: 'Canceling $d$ and applying Euclid’s Lemma isolates the divisibility condition on $k$ alone.',
+          },
+          {
+            math: 'k \\in \\{1, \\dots, dq\' - 1\\} \\;\\land\\; q\' \\mid k \\iff k \\in \\{q\', 2q\', \\dots, (d - 1)q\'\\} \\quad (d - 1 \\text{ hits})',
+            reason: 'That leaves $(q - 1) - (d - 1) = q - d$ indices with $q \\nmid kp$ (and handles $q = 1$ with $d = 1$ and $0$ hits).',
+            highlight: true,
+          },
+        ],
         math: [
           'p = dp\',\\; q = dq\',\\; \\gcd(p\', q\') = 1 \\implies (q \\mid kp \\iff q\' \\mid k)',
           'k \\in \\{q\', 2q\', \\dots, (d-1)q\'\\} \\quad (d - 1 \\text{ hits})',
@@ -387,6 +500,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Simplify 2S and divide by 2',
+        whyMove: 'Tally the $d - 1$ pairs equal to $p$ with the $q - d$ pairs equal to $p - 1$, factor the product, and divide by $2$.',
+        lines: [
+          {
+            math: '2S = (d - 1)p + (q - d)(p - 1) = dp - p + pq - q - dp + d = pq - p - q + d',
+            reason: 'The $+dp$ and $-dp$ terms cancel cleanly, leaving $(p - 1)(q - 1) + (d - 1)$.',
+          },
+          {
+            math: 'S = \\frac{(p - 1)(q - 1) + d - 1}{2} \\xrightarrow{d = 1} \\frac{(p - 1)(q - 1)}{2}',
+            reason: 'Dividing by $2$ establishes the general formula, which specializes to Gauss’s coprime identity when $d = 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           '2S = (d - 1)p + (q - d)(p - 1) = pq - p - q + d',
           'S = \\frac{(p - 1)(q - 1) + d - 1}{2}',
@@ -407,6 +532,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Count interior lattice points in (0, q) × (0, p)',
+            whyMove: 'Place the lattice box $R = (0, q) \\times (0, p)$ in the plane and separate the points lying directly on the diagonal $y = (p/q)x$ from those strictly off it.',
+            lines: [
+              {
+                math: 'R := (0, q) \\times (0, p) \\implies \\bigl|R \\cap \\mathbb{Z}^2\\bigr| = (p - 1)(q - 1)',
+                reason: 'Interior integer coordinates satisfy $1 \\le x \\le q - 1$ and $1 \\le y \\le p - 1$ (if $p = 1$ or $q = 1$, both sides equal $0$).',
+              },
+              {
+                math: 'y = \\frac{p}{q}x \\in \\mathbb{Z} \\iff q \\mid px \\iff x \\in \\{q\', 2q\', \\dots, (d - 1)q\'\\} \\quad (d - 1 \\text{ diagonal points})',
+                reason: 'Writing $p = dp\', q = dq\'$ shows there are $d - 1$ interior lattice points on the diagonal.',
+                highlight: true,
+              },
+            ],
             math: ['R = (0, q) \\times (0, p) \\implies |R \\cap \\mathbb{Z}^2| = (p - 1)(q - 1)'],
             note: 'Assume $p, q \\ge 2$, since if $p = 1$ or $q = 1$ both sides equal $0$. An interior lattice point $(k, y)$ lies on the diagonal $y = \\frac{p}{q}x$ if and only if $q \\mid kp$, giving exactly $d - 1$ diagonal points.',
             tag: 'box',
@@ -414,6 +551,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Apply 180° central rotation symmetry',
+            whyMove: 'Rotate the rectangle by $180^\\circ$ about its center $(q/2, p/2)$ to biject the strictly lower open triangle onto the strictly upper open triangle.',
+            lines: [
+              {
+                math: '(x, y) \\longmapsto (q - x, p - y): \\quad y < \\frac{p}{q}x \\iff p - y > p - \\frac{p}{q}x = \\frac{p}{q}(q - x)',
+                reason: 'Central rotation preserves $R \\cap \\mathbb{Z}^2$ and the diagonal while exchanging the lower and upper open triangles.',
+              },
+              {
+                math: '|\\text{lower open } \\triangle| = |\\text{upper open } \\triangle| = \\frac{(p - 1)(q - 1) - (d - 1)}{2}',
+                reason: 'Removing the $d - 1$ diagonal points splits the remaining interior lattice points evenly in half.',
+                highlight: true,
+              },
+            ],
             math: ['(x, y) \\mapsto (q - x, p - y) \\implies |\\text{lower open } \\triangle| = \\frac{(p-1)(q-1) - (d-1)}{2}'],
             note: 'Central rotation preserves $R$ and the diagonal while swapping the strictly lower triangle $y < \\frac{p}{q}x$ with the strictly upper triangle $y > \\frac{p}{q}x$.',
             isKeyManipulation: true,
@@ -422,6 +571,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Slice vertically at x = k and include diagonal points',
+            whyMove: 'Count lattice points on or below the diagonal column by column at $x = k$, then add the $d - 1$ diagonal points to the lower open triangle.',
+            lines: [
+              {
+                math: '\\#\\left\\{y \\in \\mathbb{Z}_{>0} : y \\le \\frac{kp}{q}\\right\\} = \\left\\lfloor \\frac{kp}{q} \\right\\rfloor \\implies \\sum_{k=1}^{q-1} \\left\\lfloor \\frac{kp}{q} \\right\\rfloor = |\\text{lower open } \\triangle| + (d - 1)',
+                reason: 'Non-strict $y \\le kp/q$ captures every point strictly below the diagonal together with every point on it.',
+              },
+              {
+                math: '\\sum_{k=1}^{q-1} \\left\\lfloor \\frac{kp}{q} \\right\\rfloor = \\frac{(p - 1)(q - 1) - (d - 1)}{2} + (d - 1) = \\frac{(p - 1)(q - 1) + d - 1}{2}',
+                reason: 'Combining the fractions recovers the general Gauss identity geometrically.',
+                highlight: true,
+              },
+            ],
             math: [
               '\\sum_{k=1}^{q-1} \\left\\lfloor \\frac{kp}{q} \\right\\rfloor = |\\text{lower open } \\triangle| + (d - 1) = \\frac{(p - 1)(q - 1) + d - 1}{2}',
             ],
@@ -451,6 +612,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 254,
     statement:
@@ -492,6 +654,14 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Weight First-Quadrant Lattice Points Under the Hyperbola dm ≤ n',
+            whyMove: 'Encode divisor pairs $(d, m)$ with $dm \\le n$ as weighted lattice points in the first quadrant so two different geometric slicings compute the exact same total weight $W(H_n)$.',
+            lines: [
+              {
+                math: 'H_n := \\bigl\\{(d, m) \\in \\mathbb{Z}_{>0}^2 : dm \\le n\\bigr\\}, \\qquad W(H_n) := \\sum_{(d, m) \\in H_n} f(d)',
+                reason: 'Each lattice point $(d, m)$ under $xy = n$ carries column weight $f(d)$ (for $f = \\mathbf{1}$, $W(H_n) = |H_n|$).',
+                highlight: true,
+              },
+            ],
             math: [
               'H_n := \\bigl\\{(d, m) \\in \\mathbb{Z}_{>0}^2 : dm \\le n\\bigr\\}, \\qquad W(H_n) := \\sum_{(d, m) \\in H_n} f(d)',
             ],
@@ -501,6 +671,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Group Hₙ Along Hyperbola Level Curves dm = k',
+            whyMove: 'Partition $H_n$ by constant product $dm = k$ so each slice $L_k$ sums $f(d)$ over all positive divisors $d \\mid k$.',
+            lines: [
+              {
+                math: 'H_n = \\bigsqcup_{k=1}^{n} L_k, \\qquad L_k := \\bigl\\{(d, m) \\in \\mathbb{Z}_{>0}^2 : dm = k\\bigr\\}',
+                reason: 'Every point $(d, m) \\in H_n$ lies on a unique level curve $dm = k$ with $1 \\le k \\le n$.',
+              },
+              {
+                math: 'W(L_k) = \\sum_{d \\mid k} f(d) = F(k) \\implies W(H_n) = \\sum_{k=1}^{n} F(k)',
+                reason: 'On $L_k$, each divisor $d \\mid k$ fixes $m = k/d$ uniquely, summing the slice weights to $\\sum_{k=1}^n F(k)$.',
+                highlight: true,
+              },
+            ],
             math: [
               'H_n = \\bigsqcup_{k=1}^{n} L_k, \\qquad L_k := \\{(d, m) \\in \\mathbb{Z}_{>0}^2 : dm = k\\} \\implies W(H_n) = \\sum_{k=1}^{n} \\sum_{d \\mid k} f(d) = \\sum_{k=1}^{n} F(k)',
             ],
@@ -511,6 +693,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Regroup Hₙ by Vertical Columns d = 1, …, n',
+            whyMove: 'Now slice the exact same weighted region $H_n$ into vertical columns at $x = d$, where every point shares the same weight $f(d)$.',
+            lines: [
+              {
+                math: 'C_d := \\left\\{(d, m) : 1 \\le m \\le \\frac{n}{d}\\right\\} \\implies |C_d| = \\left\\lfloor \\frac{n}{d} \\right\\rfloor, \\qquad W(C_d) = f(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor',
+                reason: 'Column $C_d$ holds $\\lfloor n/d \\rfloor$ lattice points, each weighted by $f(d)$.',
+              },
+              {
+                math: '\\sum_{k=1}^{n} F(k) = W(H_n) = \\sum_{d=1}^{n} W(C_d) = \\sum_{d=1}^{n} f(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor',
+                reason: 'Equating the two disjoint partitions of $W(H_n)$ proves Theorem 7.8 geometrically.',
+                highlight: true,
+              },
+            ],
             math: [
               'C_d := \\{(d, m) : 1 \\le m \\le n/d\\}, \\qquad |C_d| = \\left\\lfloor \\frac{n}{d} \\right\\rfloor \\implies W(H_n) = \\sum_{d=1}^{n} f(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor',
             ],
@@ -552,6 +746,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Rewrite ∑ τ(k) as lattice points under the hyperbola dq ≤ n',
+        whyMove: 'Identify $\\sum_{k=1}^n \\tau(k)$ with the symmetric first-quadrant lattice region $H_n$ so swapping coordinates $(d, q) \\leftrightarrow (q, d)$ becomes an exact symmetry.',
+        lines: [
+          {
+            math: 'H_n := \\bigl\\{(d, q) \\in \\mathbb{Z}_{>0}^2 : dq \\le n\\bigr\\}',
+            reason: 'Each divisor $d \\mid k$ ($1 \\le k \\le n$) corresponds bijectively to $(d, q) = (d, k/d) \\in H_n$.',
+          },
+          {
+            math: '\\sum_{k=1}^{n} \\tau(k) = \\bigl|H_n\\bigr| = \\sum_{d=1}^{n} \\left\\lfloor \\frac{n}{d} \\right\\rfloor',
+            reason: 'Counting $H_n$ by products $dq = k$ matches the column count from Thm 7.8.',
+            highlight: true,
+          },
+        ],
         math: ['\\sum_{k=1}^n \\tau(k) = \\bigl|H_n\\bigr|, \\qquad H_n := \\bigl\\{(d, q) \\in \\mathbb{Z}_{>0}^2 : dq \\le n\\bigr\\}'],
         note: 'Each divisor $d$ of $k \\le n$ corresponds bijectively to the ordered pair $(d, q) = (d, k/d)$ with $dq = k \\le n$, matching the column count $\\sum_{d=1}^n \\lfloor n/d \\rfloor$ of Thm 7.8.',
         tag: 'hyp',
@@ -559,6 +765,22 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Cover Hₙ with two symmetric strips A and B at s = ⌊√n⌋',
+        whyMove: 'Slice $H_n$ at $s = \\lfloor \\sqrt{n} \\rfloor$: because $(s + 1)^2 > n$, every point has at least one coordinate $\\le s$, and reflection equates the two strips.',
+        lines: [
+          {
+            math: 's := \\lfloor \\sqrt{n} \\rfloor, \\qquad A := \\{(d, q) \\in H_n : d \\le s\\}, \\qquad B := \\{(d, q) \\in H_n : q \\le s\\}',
+            reason: 'Since $(s + 1)^2 > n$, no point in $H_n$ can have both $d \\ge s + 1$ and $q \\ge s + 1$, so $H_n = A \\cup B$.',
+          },
+          {
+            math: '(d, q) \\leftrightarrow (q, d) \\implies |A| = |B| = \\sum_{d=1}^{s} \\left\\lfloor \\frac{n}{d} \\right\\rfloor',
+            reason: 'Coordinate reflection maps $A$ bijectively onto $B$, and each column $d \\le s$ contains $\\lfloor n/d \\rfloor$ lattice points.',
+          },
+          {
+            math: '1 \\le d, q \\le s \\implies dq \\le s^2 \\le n \\implies A \\cap B = \\{1, \\dots, s\\}^2 \\implies |A \\cap B| = s^2',
+            reason: 'Every point of the $s \\times s$ corner square satisfies $dq \\le n$, fixing the overlap at $s^2$.',
+            highlight: true,
+          },
+        ],
         math: [
           'A := \\{(d, q) \\in H_n : d \\le s\\}, \\qquad B := \\{(d, q) \\in H_n : q \\le s\\}',
           '|A| = |B| = \\sum_{d=1}^s \\left\\lfloor \\frac{n}{d} \\right\\rfloor, \\qquad A \\cup B = H_n, \\qquad A \\cap B = \\{1, \\dots, s\\}^2',
@@ -573,6 +795,19 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Inclusion–exclusion and immediate parity corollary',
+        whyMove: 'Apply $|A \\cup B| = |A| + |B| - |A \\cap B|$ to collapse the sum to $s$ terms, then reduce modulo $2$ to read off the parity at once.',
+        lines: [
+          {
+            math: '\\sum_{k=1}^{n} \\tau(k) = |A| + |B| - |A \\cap B| = 2\\sum_{d=1}^{s} \\left\\lfloor \\frac{n}{d} \\right\\rfloor - s^2',
+            reason: 'Doubling the vertical wing $A$ covers both strips, and subtracting $s^2$ removes the double-counted overlap square.',
+            highlight: true,
+          },
+          {
+            math: '\\sum_{k=1}^{n} \\tau(k) \\equiv 0 - s^2 \\equiv s = \\lfloor \\sqrt{n} \\rfloor \\pmod{2}',
+            reason: 'Because $2\\sum \\lfloor n/d \\rfloor$ is even and $s^2 \\equiv s \\pmod{2}$, the parity equals the number of squares $\\le n$ (agreeing with Thm 6.3).',
+            highlight: true,
+          },
+        ],
         math: [
           '\\sum_{k=1}^n \\tau(k) = |A| + |B| - |A \\cap B| = 2\\sum_{d=1}^s \\left\\lfloor \\frac{n}{d} \\right\\rfloor - s^2',
           '\\sum_{k=1}^n \\tau(k) \\equiv -s^2 \\equiv s = \\lfloor \\sqrt{n} \\rfloor \\pmod{2}',
@@ -615,6 +850,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Strict monotonicity ensures distinct terms within A and B',
+        whyMove: 'First verify $\\alpha, \\beta > 1$ from $1/\\alpha + 1/\\beta = 1$ so neither sequence ever repeats an integer or drops to $0$, making term-counting equal to set-size counting.',
+        lines: [
+          {
+            math: '\\alpha, \\beta > 0 \\;\\land\\; \\frac{1}{\\alpha} + \\frac{1}{\\beta} = 1 \\implies \\frac{1}{\\alpha} < 1,\\; \\frac{1}{\\beta} < 1 \\implies \\alpha > 1,\\; \\beta > 1',
+            reason: 'Because both reciprocals are positive and sum to $1$, each reciprocal lies strictly below $1$.',
+          },
+          {
+            math: '(n + 1)\\alpha = n\\alpha + \\alpha > n\\alpha + 1 \\implies \\lfloor (n + 1)\\alpha \\rfloor \\ge \\lfloor n\\alpha + 1 \\rfloor = \\lfloor n\\alpha \\rfloor + 1',
+            reason: 'Since $(n + 1)\\alpha > n\\alpha + 1$, monotonicity and integer shift guarantee $\\lfloor (n + 1)\\alpha \\rfloor \\ge \\lfloor n\\alpha \\rfloor + 1 \\ge 2$, so $A$ and $B$ are strictly increasing subsets of $\\mathbb{Z}_{>0}$.',
+            highlight: true,
+          },
+        ],
         math: ['\\frac{1}{\\alpha} + \\frac{1}{\\beta} = 1,\\; \\alpha, \\beta > 0 \\implies \\alpha > 1,\\; \\beta > 1 \\implies \\lfloor (n+1)\\alpha \\rfloor \\ge \\lfloor n\\alpha \\rfloor + 1'],
         note: 'Because $\\alpha > 1$ and $\\beta > 1$, every term satisfies $\\lfloor n\\alpha \\rfloor \\ge 1$ and $\\lfloor n\\beta \\rfloor \\ge 1$ (so $A, B \\subseteq \\mathbb{Z}_{>0}$), and consecutive multiples differ by more than $1$, making all terms within $A$ strictly increasing (no repeats) and likewise within $B$.',
         tag: 'seqA',
@@ -625,6 +872,22 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Count combined terms C(N) in {1, …, N} via Universal Equivalence',
+        whyMove: 'Count all terms from $A$ and $B$ up to $N$ together so irrationality turns the strict upper bound $n < (N + 1)/\\alpha$ directly into a floor.',
+        lines: [
+          {
+            math: 'C(N) := \\bigl|A \\cap \\{1, \\dots, N\\}\\bigr| + \\bigl|B \\cap \\{1, \\dots, N\\}\\bigr| \\qquad (C(0) = 0)',
+            reason: 'Because $A$ and $B$ have no internal repeats (Step 1), counting indices $n \\ge 1$ equals counting set elements.',
+          },
+          {
+            math: '\\lfloor n\\alpha \\rfloor \\le N \\iff n\\alpha < N + 1 \\iff 1 \\le n < \\frac{N + 1}{\\alpha}',
+            reason: 'An integer $\\lfloor n\\alpha \\rfloor$ is at most $N$ iff $n\\alpha$ stays strictly below $N + 1$.',
+          },
+          {
+            math: '\\alpha, \\beta \\notin \\mathbb{Q} \\implies \\frac{N + 1}{\\alpha}, \\frac{N + 1}{\\beta} \\notin \\mathbb{Z} \\implies C(N) = \\left\\lfloor \\frac{N + 1}{\\alpha} \\right\\rfloor + \\left\\lfloor \\frac{N + 1}{\\beta} \\right\\rfloor',
+            reason: 'Because $(N + 1)/\\alpha$ is never an integer, the strict count of positive integers below it equals its floor.',
+            highlight: true,
+          },
+        ],
         math: [
           'C(N) := \\bigl|A \\cap \\{1, \\dots, N\\}\\bigr| + \\bigl|B \\cap \\{1, \\dots, N\\}\\bigr| \\qquad (C(0) = 0)',
           '\\lfloor n\\alpha \\rfloor \\le N \\iff n\\alpha < N + 1 \\iff n < \\frac{N + 1}{\\alpha}',
@@ -640,6 +903,23 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Reflection symmetry pins C(N) = N identically',
+        whyMove: 'Use $1/\\alpha + 1/\\beta = 1$ to show the two floor arguments sum to the integer $N + 1$, so Theorem 7.2’s reflection identity collapses $C(N)$ to $N$.',
+        lines: [
+          {
+            math: '\\frac{N + 1}{\\alpha} + \\frac{N + 1}{\\beta} = (N + 1)\\left(\\frac{1}{\\alpha} + \\frac{1}{\\beta}\\right) = N + 1 \\in \\mathbb{Z}',
+            reason: 'The two non-integer arguments are complementary around the integer $M = N + 1$.',
+          },
+          {
+            math: 'u := \\frac{N + 1}{\\alpha} \\notin \\mathbb{Z} \\implies C(N) = \\lfloor u \\rfloor + \\lfloor (N + 1) - u \\rfloor = (N + 1) + \\lfloor u \\rfloor + \\lfloor -u \\rfloor = N',
+            reason: 'By Thm 7.2(1)–(2), integer shift extracts $N + 1$ and non-integer reflection supplies $-1$, giving $C(N) = N$ for all $N \\ge 0$.',
+            highlight: true,
+          },
+          {
+            math: '\\mathbf{1}_{N \\in A} + \\mathbf{1}_{N \\in B} = C(N) - C(N - 1) = N - (N - 1) = 1 \\qquad (\\forall\\, N \\ge 1)',
+            reason: 'Each positive integer $N$ belongs to one of $A$ or $B$ (never neither, never both), proving $A \\sqcup B = \\mathbb{Z}_{>0}$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\frac{N+1}{\\alpha} + \\frac{N+1}{\\beta} = (N+1)\\left(\\frac{1}{\\alpha} + \\frac{1}{\\beta}\\right) = N + 1 \\in \\mathbb{Z}',
           'C(N) = (N + 1) - 1 = N \\implies C(N) - C(N - 1) = 1 \\quad (\\forall N \\ge 1)',
@@ -651,6 +931,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Rational counterexample (3/2, 3): collisions and gaps',
+        whyMove: 'Test rational $\\alpha = 3/2, \\beta = 3$ to pinpoint how losing irrationality causes $(N + 1)/\\alpha$ and $(N + 1)/\\beta$ to hit integers simultaneously, creating paired gaps and collisions.',
+        lines: [
+          {
+            math: '\\alpha = \\frac{3}{2},\\; \\beta = 3 \\implies \\frac{1}{\\alpha} + \\frac{1}{\\beta} = \\frac{2}{3} + \\frac{1}{3} = 1; \\quad A = \\{1, 3, 4, 6, 7, 9, \\dots\\},\\; B = \\{3, 6, 9, \\dots\\}',
+            reason: 'Both sequences hit every positive multiple of $3$ while omitting every integer congruent to $2 \\pmod{3}$.',
+          },
+          {
+            math: 'M = 3m \\implies C(M - 1) = (2m - 1) + (m - 1) = M - 2 \\implies C(M - 1) - C(M - 2) = 0,\\; C(M) - C(M - 1) = 2',
+            reason: 'At every integer hit $M = m\\alpha = r\\beta$, the strict count drops by $1$ at $M - 1$ (gap) and jumps by $2$ at $M$ (collision).',
+            highlight: true,
+          },
+        ],
         math: [
           '\\alpha = \\frac{3}{2},\\; \\beta = 3 \\implies \\frac{1}{\\alpha} + \\frac{1}{\\beta} = 1, \\quad \\text{yet } A = \\{1, 3, 4, 6, 7, 9, \\dots\\},\\; B = \\{3, 6, 9, \\dots\\}',
           'A \\cap B = 3\\mathbb{Z}_{>0} \\ne \\emptyset, \\qquad (A \\cup B)^c = \\{2, 5, 8, 11, \\dots\\} \\ne \\emptyset',
@@ -670,6 +962,22 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Disjointness (A ∩ B = ∅) by strict sandwich',
+            whyMove: 'Assume a collision $k = \\lfloor i\\alpha \\rfloor = \\lfloor j\\beta \\rfloor$, isolate $1/\\alpha$ and $1/\\beta$ inside strict bounds, and add them using $1/\\alpha + 1/\\beta = 1$.',
+            lines: [
+              {
+                math: 'k = \\lfloor i\\alpha \\rfloor = \\lfloor j\\beta \\rfloor \\implies k < i\\alpha < k + 1 \\;\\land\\; k < j\\beta < k + 1',
+                reason: 'Irrationality of $\\alpha, \\beta$ sharpens $k \\le i\\alpha$ and $k \\le j\\beta$ into strict inequalities.',
+              },
+              {
+                math: '\\frac{i}{k + 1} < \\frac{1}{\\alpha} < \\frac{i}{k}, \\quad \\frac{j}{k + 1} < \\frac{1}{\\beta} < \\frac{j}{k} \\xrightarrow{\\text{add}} \\frac{i + j}{k + 1} < 1 < \\frac{i + j}{k}',
+                reason: 'Since $k \\ge 1$, dividing by $k$ and $k + 1$ preserves strict inequalities, and adding replaces $1/\\alpha + 1/\\beta$ with $1$.',
+              },
+              {
+                math: 'k < i + j < k + 1 \\qquad (\\text{contradiction with } i + j \\in \\mathbb{Z})',
+                reason: 'No integer lies strictly between consecutive integers $k$ and $k + 1$, proving $A \\cap B = \\emptyset$.',
+                highlight: true,
+              },
+            ],
             math: [
               'k = \\lfloor i\\alpha \\rfloor = \\lfloor j\\beta \\rfloor \\implies k < i\\alpha < k+1 \\text{ and } k < j\\beta < k+1',
               '\\implies \\frac{i}{k+1} < \\frac{1}{\\alpha} < \\frac{i}{k},\\quad \\frac{j}{k+1} < \\frac{1}{\\beta} < \\frac{j}{k} \\implies \\frac{i+j}{k+1} < 1 < \\frac{i+j}{k} \\implies k < i + j < k + 1',
@@ -681,6 +989,22 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Coverage (A ∪ B = ℤ>0) by maximizing i, j ≥ 0 with iα < k and jβ < k',
+            whyMove: 'Assume $k \\ge 1$ is missed by both $A$ and $B$; stepping past the maximal multiples $i\\alpha < k$ and $j\\beta < k$ must leap all the way across $[k, k + 1)$.',
+            lines: [
+              {
+                math: 'i := \\max\\{m \\in \\mathbb{Z}_{\\ge 0} : m\\alpha < k\\}, \\qquad j := \\max\\{m \\in \\mathbb{Z}_{\\ge 0} : m\\beta < k\\}',
+                reason: 'Allowing $m = 0$ ensures both maxima exist even when $k < \\alpha$ or $k < \\beta$.',
+              },
+              {
+                math: 'k \\notin A \\cup B \\implies i\\alpha < k < k + 1 < (i + 1)\\alpha \\;\\land\\; j\\beta < k < k + 1 < (j + 1)\\beta',
+                reason: 'Irrationality blocks equality at $k$ and $k + 1$, while $k \\notin A \\cup B$ blocks $(i + 1)\\alpha$ and $(j + 1)\\beta$ from landing inside $(k, k + 1)$.',
+              },
+              {
+                math: '\\frac{i}{k} < \\frac{1}{\\alpha} < \\frac{i + 1}{k + 1}, \\qquad \\frac{j}{k} < \\frac{1}{\\beta} < \\frac{j + 1}{k + 1}',
+                reason: 'Solving both chains for $1/\\alpha$ and $1/\\beta$ isolates the two reciprocals for addition.',
+                highlight: true,
+              },
+            ],
             math: [
               'i := \\max\\{m \\in \\mathbb{Z}_{\\ge 0} : m\\alpha < k\\},\\; j := \\max\\{m \\in \\mathbb{Z}_{\\ge 0} : m\\beta < k\\}',
               'k \\notin A \\cup B \\implies i\\alpha < k < k+1 < (i+1)\\alpha \\text{ and } j\\beta < k < k+1 < (j+1)\\beta \\implies \\frac{i}{k} < \\frac{1}{\\alpha} < \\frac{i+1}{k+1},\\; \\frac{j}{k} < \\frac{1}{\\beta} < \\frac{j+1}{k+1}',
@@ -691,6 +1015,18 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Add bounds to trap k between consecutive integers',
+            whyMove: 'Sum the two reciprocal inequalities from Step 2 to force $k$ strictly between $i + j$ and $i + j + 1$.',
+            lines: [
+              {
+                math: '\\frac{i + j}{k} < \\frac{1}{\\alpha} + \\frac{1}{\\beta} = 1 < \\frac{i + j + 2}{k + 1}',
+                reason: 'Adding the two pairs of strict inequalities replaces $1/\\alpha + 1/\\beta$ with $1$.',
+              },
+              {
+                math: 'i + j < k \\;\\land\\; k + 1 < i + j + 2 \\implies i + j < k < i + j + 1 \\qquad (\\text{contradiction})',
+                reason: 'No integer $k$ sits strictly between consecutive integers $i + j$ and $i + j + 1$, proving $A \\cup B = \\mathbb{Z}_{>0}$.',
+                highlight: true,
+              },
+            ],
             math: ['\\frac{i+j}{k} < \\frac{1}{\\alpha} + \\frac{1}{\\beta} = 1 < \\frac{i+j+2}{k+1} \\implies i + j < k < i + j + 1'],
             note: 'No integer $k$ can lie strictly between consecutive integers $i + j$ and $i + j + 1$. That contradiction shows no integer is skipped, so $A \\cup B = \\mathbb{Z}_{>0}$.',
             isKeyManipulation: true,
@@ -717,6 +1053,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 258,
     bookFigure: 'Fig 7.6 · Unit-Interval Squeezing for αⁿ = Sₙ − βⁿ',
@@ -769,6 +1106,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     source: 'Dirichlet (1842) · Pigeonhole Masterpiece',
     statement:

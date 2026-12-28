@@ -281,13 +281,13 @@ export const CH07_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'Testing Equality vs. Strict Inequality on the Unit Square',
       setup: 'After stripping $\\lfloor x \\rfloor$ and $\\lfloor y \\rfloor$, test two fractional pairs in $[0, 1)^2$:',
       math: [
-        '\\{x\\} = 0.7,\\; \\{y\\} = 0.4:\\; \\lfloor 1.4 \\rfloor + \\lfloor 0.8 \\rfloor = 1 = 0 + 0 + \\lfloor 1.1 \\rfloor \\;(\\text{equality!})',
+        '\\{x\\} = 0.7,\\; \\{y\\} = 0.4:\\; \\lfloor 1.4 \\rfloor + \\lfloor 0.8 \\rfloor = 1 = 0 + 0 + \\lfloor 1.1 \\rfloor \\;(\\text{equality})',
         '\\{x\\} = 0.6,\\; \\{y\\} = 0.7:\\; \\lfloor 1.2 \\rfloor + \\lfloor 1.4 \\rfloor = 2 > 1 = 0 + 0 + \\lfloor 1.3 \\rfloor \\;(\\text{strict})',
       ],
       result: 'Both halves $\\ge 1/2$ always yield strict inequality $2 > 1$, whereas $\\max(\\{x\\}, \\{y\\}) < 1/2$ or one half $\\ge 1/2$ with $\\{x\\} + \\{y\\} \\ge 1$ achieves equality.',
     },
     quickCheck: {
-      question: 'For which fractional-part pair $(\\{x\\}, \\{y\\})$ does $\\lfloor 2x \\rfloor + \\lfloor 2y \\rfloor = \\lfloor x \\rfloor + \\lfloor y \\rfloor + \\lfloor x + y \\rfloor$ FAIL to hold with equality?',
+      question: 'For which fractional-part pair $(\\{x\\}, \\{y\\})$ does $\\lfloor 2x \\rfloor + \\lfloor 2y \\rfloor = \\lfloor x \\rfloor + \\lfloor y \\rfloor + \\lfloor x + y \\rfloor$ fail to hold with equality?',
       options: [
         '$(\\{x\\}, \\{y\\}) = (0.3, 0.4)$',
         '$(\\{x\\}, \\{y\\}) = (0.8, 0.3)$',
@@ -342,7 +342,7 @@ export const CH07_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       result: 'Including the boundary rays $x = 0$, $y = 0$, and $z = 0$ adds $12$ boundary solutions cleanly to the $7$ strictly positive triples.',
     },
     quickCheck: {
-      question: 'How many NONNEGATIVE integer triples $(x, y, z)$ satisfy $3x + 5y + z = 15$?',
+      question: 'How many nonnegative integer triples $(x, y, z)$ satisfy $3x + 5y + z = 15$?',
       options: ['$13$', '$12$', '$4$'],
       answerIndex: 0,
       explanation: 'With $a = 3, b = 5$ and $\\gcd(3, 5) = 1$, the formula gives $\\frac{(3 + 1)(5 + 1) + 1 + 1}{2} = \\frac{26}{2} = 13$.',

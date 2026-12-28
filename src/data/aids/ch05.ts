@@ -499,7 +499,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       result: 'Notice $6^0 = 1$ never reappears because $6$ is not invertible mod $100$; instead $76$ acts as the cycle’s idempotent identity ($76^2 = 5776 \\equiv 76 \\pmod{100}$).',
     },
     quickCheck: {
-      question: 'Why does $6^{40} \\equiv 1 \\pmod{100}$ FAIL even though $\\varphi(100) = 40$?',
+      question: 'Why does $6^{40} \\equiv 1 \\pmod{100}$ fail even though $\\varphi(100) = 40$?',
       options: [
         'Because $\\gcd(6, 100) = 2 > 1$, so $6^k$ is always even and can never be congruent to $1 \\pmod{100}$',
         'Because $40$ is not prime',
@@ -515,7 +515,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       setup: 'Convert $11$ and $5$ to base $3$ and inspect binary digits of $n = 7$:',
       math: [
         '11 = (102)_3,\\; 5 = (012)_3 \\implies \\binom{11}{5} \\equiv \\binom{1}{0}\\binom{0}{1}\\binom{2}{2} = 0 \\pmod{3} \\;\\bigl(462 = 3 \\cdot 154\\bigr)',
-        'n = 7 = (111)_2:\\; \\text{row } 7 = (1, 7, 21, 35, 35, 21, 7, 1) \\text{ (all } 2^3 = 8 \\text{ entries odd!})',
+        'n = 7 = (111)_2:\\; \\text{row } 7 = (1, 7, 21, 35, 35, 21, 7, 1) \\text{ (all } 2^3 = 8 \\text{ entries odd)}',
       ],
       result: 'A single position where the lower base-$p$ digit exceeds the upper digit forces $\\binom{n}{m} \\equiv 0 \\pmod{p}$ immediately.',
     },
@@ -531,7 +531,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'Testing Smallest Prime Factor on n = 15 for 2ⁿ − 1',
       setup: 'Take $n = 15 = 3 \\cdot 5$. Its smallest prime factor is $p = 3$:',
       math: [
-        '\\gcd(15,\\; 3 - 1) = \\gcd(15, 2) = 1 \\implies \\text{if } 3 \\mid (2^{15} - 1),\\; \\text{then } 2^1 \\equiv 1 \\pmod{3} \\;(\\text{impossible!})',
+        '\\gcd(15,\\; 3 - 1) = \\gcd(15, 2) = 1 \\implies \\text{if } 3 \\mid (2^{15} - 1),\\; \\text{then } 2^1 \\equiv 1 \\pmod{3} \\;(\\text{impossible})',
         '\\text{Check: } 2^{15} - 1 = 32767 = 3 \\cdot 10922 + 1 \\equiv 1 \\pmod{3}',
       ],
       result: 'For any $n > 1$, the smallest prime $p \\mid n$ satisfies $\\gcd(n, p - 1) = 1$, forcing $2 \\equiv 1 \\pmod{p}$ and ruling out $n \\mid (2^n - 1)$.',

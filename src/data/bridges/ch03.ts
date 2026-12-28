@@ -20,6 +20,18 @@ export const CH03_BRIDGES: ProofItemData[] = [
     steps: [
       {
         label: '1. Place value as polynomial evaluation',
+        whyMove: 'Write any base-$b$ integer as a polynomial $P(b)$ so modular arithmetic on the single base $b$ governs every digit position at once.',
+        lines: [
+          {
+            math: '(d_k \\dots d_1 d_0)_b = \\sum_{i=0}^k d_i b^i = P(b) \\qquad (0 \\le d_i \\le b - 1)',
+            reason: 'The digits $d_k, \\dots, d_0$ are literally the integer coefficients of $P(X) = \\sum_{i=0}^k d_i X^i$.',
+            highlight: true,
+          },
+          {
+            math: '4729 = 4\\cdot 10^3 + 7\\cdot 10^2 + 2\\cdot 10 + 9, \\qquad (1011)_2 = 1\\cdot 2^3 + 0\\cdot 2^2 + 1\\cdot 2 + 1 = 11',
+            reason: 'The exact same polynomial evaluation works in base $10$, base $2$, or any integer base $b \\ge 2$.',
+          },
+        ],
         math: [
           '(d_k \\dots d_1 d_0)_b = \\sum_{i=0}^k d_i b^i = P(b), \\qquad 0 \\le d_i \\le b - 1',
         ],
@@ -29,6 +41,19 @@ export const CH03_BRIDGES: ProofItemData[] = [
       },
       {
         label: '2. Digit sum modulo b − 1 and alternating sum modulo b + 1',
+        whyMove: 'Choose a modulus where $b$ reduces to $1$ or $-1$ so every power $b^i$ collapses to $1$ or $(-1)^i$ inside $P(b)$.',
+        lines: [
+          {
+            math: 'b \\equiv 1 \\pmod{b - 1} \\implies P(b) \\equiv P(1) = \\sum_{i=0}^k d_i \\pmod{b - 1}',
+            reason: 'In base $10$, $b - 1 = 9$ (and its divisor $3$) gives the plain digit-sum rule; in base $16$, it tests $15$.',
+            highlight: true,
+          },
+          {
+            math: 'b \\equiv -1 \\pmod{b + 1} \\implies P(b) \\equiv P(-1) = \\sum_{i=0}^k (-1)^i d_i \\pmod{b + 1}',
+            reason: 'In base $10$, $b + 1 = 11$ gives the alternating digit-sum rule ($+d_0 - d_1 + d_2 - \\dots$); in base $16$, it tests $17$.',
+            highlight: true,
+          },
+        ],
         math: [
           'b \\equiv 1 \\pmod{b - 1} \\implies P(b) \\equiv \\sum_{i=0}^k d_i \\pmod{b - 1}; \\qquad b \\equiv -1 \\pmod{b + 1} \\implies P(b) \\equiv \\sum_{i=0}^k (-1)^i d_i \\pmod{b + 1}',
         ],
@@ -39,6 +64,18 @@ export const CH03_BRIDGES: ProofItemData[] = [
       },
       {
         label: '3. Grouping digits into base bᵐ via 1001 = 7 · 11 · 13',
+        whyMove: 'Group decimal digits into blocks of $3$ to switch to base $B = 1000$, where $B + 1 = 1001$ splits into $7 \\cdot 11 \\cdot 13$.',
+        lines: [
+          {
+            math: '10^3 = 1000 = 1001 - 1 \\equiv -1 \\pmod{1001} \\qquad (1001 = 7 \\cdot 11 \\cdot 13)',
+            reason: 'Every $3$-digit shift multiplies by $-1$ modulo $1001$, and therefore modulo $7, 11,$ and $13$ simultaneously.',
+          },
+          {
+            math: 'N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001}',
+            reason: 'One alternating sum of $3$-digit blocks from right to left yields the remainder modulo $7, 11,$ and $13$ at once.',
+            highlight: true,
+          },
+        ],
         math: [
           '10^3 = 1000 = 1001 - 1 \\equiv -1 \\pmod{1001} \\qquad (1001 = 7 \\cdot 11 \\cdot 13)',
           'N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001}',
@@ -50,6 +87,18 @@ export const CH03_BRIDGES: ProofItemData[] = [
       },
       {
         label: '4. Base conversion by repeated Euclidean division',
+        whyMove: 'Factor $b$ out of every higher term in $P(b)$ so dividing $n$ by $b$ reads off the units digit $d_0$ as the remainder.',
+        lines: [
+          {
+            math: 'n = b\\bigl(d_k b^{k-1} + \\dots + d_1\\bigr) + d_0 = b q + d_0 \\qquad (0 \\le d_0 < b)',
+            reason: 'By uniqueness in the Division Algorithm (Thm 1.3), the remainder is $d_0$ and the quotient $q$ shifts all higher digits right by one slot.',
+          },
+          {
+            math: '11 = 2(5) + 1,\\; 5 = 2(2) + 1,\\; 2 = 2(1) + 0,\\; 1 = 2(0) + 1 \\implies 11 = (1011)_2',
+            reason: 'Iterating until $q = 0$ and reading remainders bottom-to-top recovers the unique base-$b$ expansion.',
+            highlight: true,
+          },
+        ],
         math: [
           'n = b q + d_0 \\quad (0 \\le d_0 < b) \\implies \\text{remainders read bottom-to-top spell } (d_k \\dots d_1 d_0)_b',
         ],
@@ -87,6 +136,18 @@ export const CH03_BRIDGES: ProofItemData[] = [
     steps: [
       {
         label: '1. Writing a block of repeated digits as one exponential',
+        whyMove: 'Sum the geometric progression $1 + b + \\dots + b^{n-1}$ to collapse an $n$-digit string of identical digits into a single power $b^n$.',
+        lines: [
+          {
+            math: '(b - 1) \\sum_{j=0}^{n-1} b^j = b^n - 1 \\implies R_n^{(b)} := (\\underbrace{11\\dots 1}_{n})_b = \\frac{b^n - 1}{b - 1}',
+            reason: 'Multiplying by $b - 1$ telescopes all intermediate powers of $b$, leaving $b^n - 1$.',
+          },
+          {
+            math: 'R_n = \\frac{10^n - 1}{9}, \\qquad \\underbrace{dd\\dots d}_{n} = d \\cdot \\frac{10^n - 1}{9}',
+            reason: 'For example, $111 = (10^3 - 1)/9$ and $777 = 7(10^3 - 1)/9$, replacing $n$ terms by one exponential.',
+            highlight: true,
+          },
+        ],
         math: [
           'R_n := \\underbrace{11\\dots 1}_{n\\text{ ones}} = \\frac{10^n - 1}{9}, \\qquad \\underbrace{dd\\dots d}_{n} = d \\cdot \\frac{10^n - 1}{9}',
         ],
@@ -97,6 +158,22 @@ export const CH03_BRIDGES: ProofItemData[] = [
       },
       {
         label: '2. Rewriting 44…488…89 as a square',
+        whyMove: 'Rewrite the trailing $88\\dots 89$ as $88\\dots 8 + 1$ so both blocks have the same length $n$, then substitute $u = 10^n$ to reveal a quadratic.',
+        lines: [
+          {
+            math: 'N = \\underbrace{44\\dots 4}_{n}\\underbrace{88\\dots 8}_{n-1}9 = 4\\cdot \\frac{10^n - 1}{9}\\cdot 10^n + 8\\cdot \\frac{10^n - 1}{9} + 1',
+            reason: 'Shifting the block of $n$ fours left by $10^n$ places both blocks on the common denominator $9$.',
+          },
+          {
+            math: 'u := 10^n \\implies N = \\frac{4u(u - 1) + 8(u - 1) + 9}{9} = \\frac{4u^2 + 4u + 1}{9} = \\left(\\frac{2u + 1}{3}\\right)^2',
+            reason: 'Expanding the numerator collects into the exact square $(2u + 1)^2$.',
+            highlight: true,
+          },
+          {
+            math: 'S(2\\cdot 10^n + 1) = 2 + 1 = 3 \\implies 3 \\mid (2\\cdot 10^n + 1) \\implies \\frac{2\\cdot 10^n + 1}{3} = \\underbrace{66\\dots 6}_{n-1}7 \\in \\mathbb{Z}',
+            reason: 'Checking integrality of the base completes the proof that $49 = 7^2$, $4489 = 67^2$, $444889 = 667^2$, and so on.',
+          },
+        ],
         math: [
           'N = \\underbrace{44\\dots 4}_{n}\\underbrace{88\\dots 8}_{n-1}9 = 4\\cdot \\frac{10^n - 1}{9}\\cdot 10^n + 8\\cdot \\frac{10^n - 1}{9} + 1',
           '= \\frac{4\\cdot 10^{2n} + 4\\cdot 10^n + 1}{9} = \\left(\\frac{2\\cdot 10^n + 1}{3}\\right)^2 = (\\underbrace{66\\dots 6}_{n-1}7)^2',
@@ -108,6 +185,18 @@ export const CH03_BRIDGES: ProofItemData[] = [
       },
       {
         label: '3. Composite length implies composite repunit',
+        whyMove: 'Partition a string of $dk$ ones into $k$ equal chunks of length $d$ so $R_d$ factors out directly.',
+        lines: [
+          {
+            math: 'n = dk \\implies R_{dk} = \\underbrace{11\\dots 1}_{d} \\cdot \\bigl(1 + 10^d + 10^{2d} + \\dots + 10^{(k-1)d}\\bigr)',
+            reason: 'Each chunk of $d$ ones is $R_d$ multiplied by a power of $10^d$, proving $d \\mid n \\implies R_d \\mid R_n$.',
+            highlight: true,
+          },
+          {
+            math: 'R_6 = 111111 = 111 \\cdot 1001 = 11 \\cdot 10101 \\implies \\text{prime } R_n \\; (n \\ge 2) \\text{ requires prime } n',
+            reason: 'If $n = dk$ with $d, k \\ge 2$, both factors strictly exceed $1$, so $R_n$ is composite (note $R_1 = 1$ is a unit).',
+          },
+        ],
         math: [
           'n = dk \\implies \\underbrace{11\\dots 1}_{dk} = \\underbrace{11\\dots 1}_{d} \\cdot \\bigl(1 + 10^d + 10^{2d} + \\dots + 10^{(k-1)d}\\bigr)',
         ],
@@ -117,6 +206,18 @@ export const CH03_BRIDGES: ProofItemData[] = [
       },
       {
         label: '4. Repunit GCD reduces to index GCD',
+        whyMove: 'Align the top $n$ ones of $R_m$ with $10^{m-n} R_n$ and subtract so the remainder is the shorter repunit $R_{m-n}$.',
+        lines: [
+          {
+            math: 'm > n \\implies R_m - 10^{m-n} R_n = R_{m-n} \\xrightarrow{\\text{Lem 1.9}} \\gcd(R_m, R_n) = \\gcd(R_{m-n}, R_n)',
+            reason: 'Subtracting a multiple of $R_n$ mirrors one subtraction step of the Euclidean algorithm inside the indices.',
+          },
+          {
+            math: '\\gcd(R_m, R_n) = R_{\\gcd(m, n)} \\qquad (\\text{e.g., } \\gcd(R_6, R_9) = \\gcd(R_6, R_3) = R_3 = 111)',
+            reason: 'Repeating until the two indices coincide terminates at $\\gcd(m, n)$ and outputs $R_{\\gcd(m, n)}$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\gcd(R_m, R_n) = R_{\\gcd(m, n)} \\qquad (\\text{e.g., } \\gcd(R_6, R_9) = R_3 = 111)',
         ],

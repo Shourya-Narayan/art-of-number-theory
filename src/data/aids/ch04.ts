@@ -203,8 +203,8 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       'Eliminating one variable in a $2 \\times 2$ system multiplies by the adjugate matrix and leaves $\\Delta = ad - bc$ on the diagonal. Modulo $m$, multiplying by $\\Delta^{-1}$ is valid whenever $\\gcd(\\Delta, m) = 1$, reproducing Cramer’s rule in $\\mathbb{Z}/m\\mathbb{Z}$.',
     toyExample: {
       title: 'Solving 2x + 3y ≡ 1 and 5x + y ≡ 4 (mod 7)',
-      setup: 'Compute $\\Delta = 2\\cdot 1 - 3\\cdot 5 = -13 \\equiv 1 \\pmod 7$, which is coprime to $7$:',
-      math: ['x \\equiv 1^{-1}(1\\cdot 1 - 3\\cdot 4) = -11 \\equiv 3 \\pmod 7, \\qquad y \\equiv 1^{-1}(2\\cdot 4 - 5\\cdot 1) = 3 \\pmod 7'],
+      setup: 'Compute $\\Delta = 2\\cdot 1 - 3\\cdot 5 = -13 \\equiv 1 \\pmod{7}$, which is coprime to $7$:',
+      math: ['x \\equiv 1^{-1}(1\\cdot 1 - 3\\cdot 4) = -11 \\equiv 3 \\pmod{7}, \\qquad y \\equiv 1^{-1}(2\\cdot 4 - 5\\cdot 1) = 3 \\pmod{7}'],
       result: 'Checking both congruences confirms $2(3) + 3(3) = 15 \\equiv 1$ and $5(3) + 3 = 18 \\equiv 4 \\pmod{7}$.',
     },
     quickCheck: {
@@ -220,7 +220,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     toyExample: {
       title: 'Inverse Pairing in (ℤ/7ℤ)× Proves 6! ≡ −1 (mod 7)',
       setup: 'Group $\\{2, 3, 4, 5\\}$ into inverse pairs modulo $7$:',
-      math: ['(2 \\cdot 4) \\equiv 1, \\quad (3 \\cdot 5) \\equiv 1 \\pmod 7 \\implies 6! = 1 \\cdot (2\\cdot 4)(3\\cdot 5) \\cdot 6 \\equiv 6 \\equiv -1 \\pmod 7'],
+      math: ['(2 \\cdot 4) \\equiv 1, \\quad (3 \\cdot 5) \\equiv 1 \\pmod{7} \\implies 6! = 1 \\cdot (2\\cdot 4)(3\\cdot 5) \\cdot 6 \\equiv 6 \\equiv -1 \\pmod{7}'],
       result: 'Both interior pairs multiply to $1 \\pmod{7}$, leaving $1 \\cdot (-1) = -1$.',
     },
     quickCheck: {
@@ -240,7 +240,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     toyExample: {
       title: 'Evaluating 1/2 + 1/3 Modulo 7',
       setup: 'Since $\\gcd(2, 7) = \\gcd(3, 7) = 1$, either add as $5/6$ first or invert $2^{-1} \\equiv 4$ and $3^{-1} \\equiv 5 \\pmod{7}$:',
-      math: ['\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6} \\equiv \\frac{5}{-1} = -5 \\equiv 2 \\pmod 7 \\qquad (4 + 5 = 9 \\equiv 2)'],
+      math: ['\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6} \\equiv \\frac{5}{-1} = -5 \\equiv 2 \\pmod{7} \\qquad (4 + 5 = 9 \\equiv 2)'],
       result: 'Combining the rational fractions to $5/6$ and replacing $6$ by $-1 \\pmod{7}$ avoids computing separate inverses.',
     },
     quickCheck: {
@@ -256,7 +256,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     toyExample: {
       title: 'Summing 1 + 1/2 + 1/3 Modulo 5 via Fraction Addition',
       setup: 'Combine $1 + 1/2 + 1/3 = 11/6$ in $\\mathbb{Z}_{(5)}$ before reducing modulo $5$:',
-      math: ['\\frac{11}{6} \\equiv \\frac{1}{1} = 1 \\pmod 5 \\qquad (\\text{check: } 1 + 3 + 2 = 6 \\equiv 1 \\pmod 5)'],
+      math: ['\\frac{11}{6} \\equiv \\frac{1}{1} = 1 \\pmod{5} \\qquad (\\text{check: } 1 + 3 + 2 = 6 \\equiv 1 \\pmod{5})'],
       result: 'Adding rational terms before applying $\\pi_5$ reduces the entire sum in one step instead of inverting each denominator separately.',
     },
     quickCheck: {
@@ -276,7 +276,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     toyExample: {
       title: 'Zero-Sum Subarray Mod 4 Among {3, 1, 2, 3}',
       setup: 'List the $5$ prefix sums modulo $4$ ($P_0 = 0, P_1 = 3, P_2 = 0, P_3 = 2, P_4 = 1$):',
-      math: ['P_0 \\equiv P_2 \\equiv 0 \\pmod 4 \\implies a_1 + a_2 = 3 + 1 = 4 \\equiv 0 \\pmod 4'],
+      math: ['P_0 \\equiv P_2 \\equiv 0 \\pmod{4} \\implies a_1 + a_2 = 3 + 1 = 4 \\equiv 0 \\pmod{4}'],
       result: 'Five prefix sums placed into four residue classes modulo $4$ guarantee at least one matching pair.',
     },
     quickCheck: {
@@ -292,7 +292,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     toyExample: {
       title: 'Lifting 3 ≡ 1 (mod 2) Through Powers of 2',
       setup: 'Apply Lemma 4.14 repeatedly with $m = 2$, raising to the $2$-nd power at each step:',
-      math: ['3 \\equiv 1 \\pmod 2 \\implies 3^2 = 9 \\equiv 1 \\pmod 4 \\implies 9^2 = 81 \\equiv 1 \\pmod 8'],
+      math: ['3 \\equiv 1 \\pmod{2} \\implies 3^2 = 9 \\equiv 1 \\pmod{4} \\implies 9^2 = 81 \\equiv 1 \\pmod{8}'],
       result: 'Each squaring adds at least one factor of $2$ to the modulus, and the same binomial argument works for any integer $m \\ge 1$, composite or prime.',
     },
     quickCheck: {
@@ -350,7 +350,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'Prime-Power Splitting on x ≡ 1 (mod 6), x ≡ 7 (mod 10)',
       setup: 'Split $6 = 2 \\cdot 3$ and $10 = 2 \\cdot 5$ to test overlap at $p = 2$ before running CRT:',
       math: [
-        'x \\equiv 1 \\pmod{2} \\text{ and } x \\equiv 7 \\equiv 1 \\pmod{2} \\;(\\text{compatible!})',
+        'x \\equiv 1 \\pmod{2} \\text{ and } x \\equiv 7 \\equiv 1 \\pmod{2} \\;(\\text{compatible})',
         'x \\equiv 1 \\pmod{2},\\; x \\equiv 1 \\pmod{3},\\; x \\equiv 2 \\pmod{5} \\implies x \\equiv 7 \\pmod{30}',
       ],
       result: 'Splitting into prime powers verifies compatibility at shared primes and drops redundant lower powers automatically.',
@@ -393,7 +393,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       setup: 'Compare $\\sum_{i=1}^m c_i \\equiv \\frac{m(m - 1)}{2} \\pmod{m}$ against $2 \\cdot \\frac{m(m - 1)}{2} \\pmod{m}$:',
       math: [
         'm = 3:\\; (0 + 0,\\; 1 + 1,\\; 2 + 2) \\equiv (0, 2, 1) \\pmod{3} \\;(\\text{valid CRS})',
-        'm = 4:\\; \\sum (a_i + b_i) \\equiv 6 + 6 \\equiv 0 \\not\\equiv 2 \\equiv \\sum c_i \\pmod{4} \\;(\\text{impossible!})',
+        'm = 4:\\; \\sum (a_i + b_i) \\equiv 6 + 6 \\equiv 0 \\not\\equiv 2 \\equiv \\sum c_i \\pmod{4} \\;(\\text{impossible})',
       ],
       result: 'Every even $m$ produces a parity mismatch $0 \\not\\equiv m/2 \\pmod{m}$, whereas every odd $m$ succeeds with $a_i = b_i = i$.',
     },
@@ -438,7 +438,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     quickCheck: {
       question: 'Why does the contradiction $(p - 1)!^2 \\equiv (p - 1)! \\pmod{p}$ fail at $p = 2$?',
       options: [
-        'Because $+1 \\equiv -1 \\pmod{2}$, and indeed $(1, 2) \\cdot (1, 2) = (1, 4) \\equiv (1, 0) \\pmod{2}$ IS a CRS',
+        'Because $+1 \\equiv -1 \\pmod{2}$, and indeed $(1, 2) \\cdot (1, 2) = (1, 4) \\equiv (1, 0) \\pmod{2}$ is a CRS',
         'Because $2$ has no complete residue system',
         'Because Wilson’s Theorem is false for $p = 2$',
       ],

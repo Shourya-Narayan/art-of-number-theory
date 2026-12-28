@@ -30,9 +30,22 @@ export interface TypedRelation {
   target: ContentId;
 }
 
+export interface DerivationLine {
+  /** Display-mode KaTeX equation/expression (without surrounding `$$`). */
+  math: string;
+  /** Concise plain-English/KaTeX reason right beside the equation. */
+  reason: string;
+  /** Optional accent highlight for the key hinge line. */
+  highlight?: boolean;
+}
+
 export interface AlgebraicStep {
   /** Plain Unicode label (no `$` delimiters, LaTeX backslashes, or `_subscript` syntax). */
   label: string;
+  /** Optional 1-2 line "How to think of this move" teacher cue shown before the algebra. */
+  whyMove?: string;
+  /** Optional 2-column chalkboard derivation (`equation | reason`). */
+  lines?: DerivationLine[];
   /** Display-mode KaTeX strings rendered without surrounding `$$`. */
   math?: string[];
   /** Mixed prose + `$...$` KaTeX explanation (must be >= 75 chars for Chapters 1 to 11). */
@@ -114,6 +127,14 @@ export interface ProofBodyFields {
   pitfall?: string;
   bookFigure?: string;
   statementDiagram?: 'carrom-examples';
+  interactiveBridge?:
+    | 'wop-induction-descent-flowchart'
+    | 'wop-principle-board'
+    | 'induction-principle-board'
+    | 'infinite-descent-board'
+    | 'division-algorithm-board'
+    | 'euclid-division-algorithm-board'
+    | 'concept-whiteboard';
 }
 
 export type LiveProofItemData = LiveProofSummary & ProofBodyFields;

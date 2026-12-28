@@ -16,7 +16,7 @@ import {
 
 test('proofGraph is antisymmetric, loop-free, matches exact corpus counts, and covers all Ch.1-11 items', () => {
   const graph = getCatalogProofGraph();
-  assert.equal(graph.nodesByKey.size, 550);
+  assert.equal(graph.nodesByKey.size, 552);
   assert.equal(graph.nodesByKey.size, ALL_PROOF_ITEMS.length);
 
   let totalRequiresDeps = 0;
@@ -130,21 +130,21 @@ test('proofGraph is antisymmetric, loop-free, matches exact corpus counts, and c
   }
 
   assert.deepEqual(authoredByKind, {
-    requires: 783,
+    requires: 785,
     appliesTo: 47,
-    motivates: 194,
+    motivates: 200,
     generalizes: 15,
     alternativeOf: 5,
     commonlyConfusedWith: 5,
   });
   const totalAuthored = Object.values(authoredByKind).reduce((acc, n) => acc + n, 0);
   const discoveryAuthored = totalAuthored - authoredByKind.requires;
-  assert.equal(totalAuthored, 1049);
-  assert.equal(discoveryAuthored, 266);
-  assert.equal(totalRequiresDeps, 783);
-  assert.equal(totalRequiresUses, 783);
+  assert.equal(totalAuthored, 1057);
+  assert.equal(discoveryAuthored, 272);
+  assert.equal(totalRequiresDeps, 785);
+  assert.equal(totalRequiresUses, 785);
   assert.equal(totalDirectPyqs, 149);
-  assert.equal(totalIndirectPyqs, 168);
+  assert.equal(totalIndirectPyqs, 164);
   assert.equal(multiIntermediateIndirectPairs, 7);
   assert.equal(discoveryOnlyCount, 40);
   assert.equal(isolatedKeys.length, 5);

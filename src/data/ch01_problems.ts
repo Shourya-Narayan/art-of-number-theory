@@ -27,32 +27,67 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Numbers with two distinct prime factors fail',
+        whyMove: 'Test $n = 6 = 2 \\cdot 3$: $\\operatorname{lcm}(2, 3) = 6$, even though neither $2$ nor $3$ equals $6$. Generalize that coprime split to any $n$ with two distinct prime divisors.',
+        lines: [
+          {
+            math: 'n = u v \\qquad \\bigl(u = p^e,\\; v = n / p^e,\\; p \\nmid v\\bigr)',
+            reason: 'Pick a prime $p \\mid n$ and let $p^e$ be the highest power of $p$ dividing $n$; then $1 < u, v < n$.',
+          },
+          {
+            math: '\\gcd(u, v) = \\gcd(p^e, v) = 1 \\xrightarrow{\\text{Thm 1.11(b)}} \\operatorname{lcm}(u, v) = \\frac{uv}{1} = uv = n',
+            reason: 'Because $p \\nmid v$, Lem 1.16(a) gives $\\gcd(p^e, v) = 1$, so $(u, v)$ breaks the magic-number rule.',
+            highlight: true,
+          },
+        ],
         math: [
           'n = u v \\text{ with } \\gcd(u, v) = 1,\\; 1 < u, v < n \\implies \\operatorname{lcm}(u, v) = uv = n',
         ],
-        note: 'If $n$ has at least two distinct prime factors, pick a prime $p \\mid n$ with maximal power $p^e \\parallel n$ and write $n = uv$ where $u = p^e$ and $v = n/p^e$. Then $1 < u, v < n$ and $\\gcd(u, v) = 1$, so $\\operatorname{lcm}(u, v) = uv = n$, showing $n$ is not a magic number.',
+        note: 'Thus any integer divisible by at least two distinct primes splits as a nontrivial coprime product $n = uv$ with $\\operatorname{lcm}(u, v) = n$, so it cannot be a magic number.',
         isKeyManipulation: true,
         tag: 'cmi15-split',
         chips: [{ text: '2 distinct primes $\\Rightarrow$ not a magic number', tone: 'red', tag: 'cmi15-split' }],
       },
       {
         label: '2. Prime powers are magic numbers',
+        whyMove: 'For $n = p^k$, every divisor of $n$ is itself a power of $p$, so any two divisors are ordered by divisibility: one always divides the other.',
+        lines: [
+          {
+            math: 'a \\mid p^k,\\; b \\mid p^k \\implies a = p^i,\\; b = p^j \\qquad (0 \\le i, j \\le k)',
+            reason: 'Any divisor of $p^k$ shares no prime other than $p$, so it has the form $p^i$.',
+          },
+          {
+            math: '\\operatorname{lcm}(p^i, p^j) = p^{\\max(i, j)} = p^k \\implies \\max(i, j) = k \\implies a = p^k \\text{ or } b = p^k',
+            reason: 'The smaller power divides the larger power, so their $\\operatorname{lcm}$ is simply the larger one.',
+            highlight: true,
+          },
+        ],
         math: [
           'n = p^k \\implies a = p^i,\\; b = p^j \\quad (0 \\le i, j \\le k)',
           '\\operatorname{lcm}(p^i, p^j) = p^{\\max(i,j)} = p^k \\implies \\max(i, j) = k \\implies a = n \\text{ or } b = n',
         ],
-        note: 'When $n = p^k$, every divisor of $n$ has the form $p^i$ with $0 \\le i \\le k$. Hence $\\operatorname{lcm}(p^i, p^j) = p^{\\max(i,j)} = p^k$ forces $\\max(i, j) = k$, so either $a = n$ or $b = n$. Thus the magic numbers are precisely the prime powers $p^k$ ($k \\ge 1$).',
+        note: 'Combining Steps 1 and 2 gives a complete characterization: $n \\ge 2$ is a magic number if and only if $n = p^k$ for some prime $p$ and exponent $k \\ge 1$.',
         isKeyManipulation: true,
         tag: 'cmi15-pp',
         chips: [{ text: 'Magic number $\\iff n = p^k$', tone: 'gold', tag: 'cmi15-pp' }],
       },
       {
         label: '3. Testing the four candidates',
+        lines: [
+          {
+            math: '\\text{(i) } 100 = 2^2 \\cdot 5^2 \\implies \\text{no } (\\operatorname{lcm}(4, 25) = 100), \\qquad \\text{(ii) } 128 = 2^7 \\implies \\text{yes}',
+            reason: '$100$ splits into coprime factors $4$ and $25$; $128 = 2^7$ is a single prime power.',
+          },
+          {
+            math: '\\text{(iii) } 127 \\text{ is prime } (2, 3, 5, 7, 11 \\nmid 127) \\implies \\text{yes}, \\qquad \\text{(iv) } 121 \\cdot 13 = 11^2 \\cdot 13 \\implies \\text{no}',
+            reason: 'Since $11^2 = 121 < 127 < 13^2$, checking primes $\\le 11$ confirms $127$ is prime; $121 \\cdot 13$ has two primes.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{(i) } 100 = 2^2\\cdot 5^2 \\;(\\text{no: } \\operatorname{lcm}(4,25)=100), \\qquad \\text{(ii) } 128 = 2^7 \\;(\\text{yes})',
           '\\text{(iii) } 127 \\text{ is prime } (127^1)\\;(\\text{yes}), \\qquad \\text{(iv) } 121\\cdot 13 = 11^2\\cdot 13 \\;(\\text{no})',
         ],
-        note: 'Factoring each candidate settles all four cases directly: $100 = 2^2 \\cdot 5^2$ and $121\\cdot 13 = 11^2 \\cdot 13$ have two distinct prime factors, whereas $128 = 2^7$ and $127$ are single prime powers. Therefore only (ii) and (iii) are magic numbers.',
+        note: 'Checking prime factorizations directly separates single prime powers from mixed products: only (ii) $128 = 2^7$ and (iii) $127$ (prime) are magic numbers.',
         tag: 'cmi15-ans',
         chips: [{ text: 'Answer: (ii) 128 and (iii) 127', tone: 'green', tag: 'cmi15-ans' }],
       },
@@ -83,15 +118,43 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Eliminating the n² term',
+        whyMove: 'Notice $6n^2 = 3n(2n)$ divides cleanly by $2n$ with no scaling needed. Subtract $3n(2n + 9)$ via Lem 1.9 to drop the degree from $2$ to $1$.',
+        lines: [
+          {
+            math: '(6n^2 + 11n - 2) - 3n(2n + 9) = (6n^2 + 11n - 2) - (6n^2 + 27n) = -16n - 2',
+            reason: 'The $6n^2$ terms cancel cleanly.',
+          },
+          {
+            math: '\\gcd(2n + 9,\\; 6n^2 + 11n - 2) = \\gcd(2n + 9,\\; -16n - 2) = \\gcd(2n + 9,\\; 16n + 2)',
+            reason: 'Lem 1.9 preserves the $\\gcd$, and sign invariance (Def 1.6) drops the minus sign.',
+            highlight: true,
+          },
+        ],
         math: ['(6n^2 + 11n - 2) - 3n(2n + 9) = -16n - 2', '\\gcd(2n + 9,\\; 6n^2 + 11n - 2) = \\gcd(2n + 9,\\; 16n + 2)'],
-        note: 'Subtracting $3n(2n + 9)$ removes the leading $6n^2$ term by Lemma 1.9, reducing the quadratic entry to $-16n - 2$ without changing the $\\gcd$. Since $\\gcd(a, -b) = \\gcd(a, b)$, we may replace $-16n - 2$ by $16n + 2$.',
+        note: 'One Euclidean subtraction removes $n^2$ completely and leaves $\\gcd(2n + 9, 16n + 2)$ with no extra factors introduced.',
         tag: 'cmi15b5-1',
         chips: [{ text: '$\\gcd(2n+9,\\, 16n+2)$', tone: 'blue', tag: 'cmi15b5-1' }],
       },
       {
         label: '2. Eliminating the linear term and stripping 2',
+        whyMove: 'Match $16n = 8(2n)$ and subtract $8(2n + 9)$ via Lem 1.9; then check whether $2n + 9$ can ever share a factor of $2$ with the constant.',
+        lines: [
+          {
+            math: '(16n + 2) - 8(2n + 9) = (16n + 2) - (16n + 72) = -70',
+            reason: 'Cancels $16n$ and leaves the constant $-70$.',
+          },
+          {
+            math: '\\gcd(2n + 9,\\; 16n + 2) = \\gcd(2n + 9,\\; 70) = \\gcd(2n + 9,\\; 2 \\cdot 35)',
+            reason: 'Lem 1.9 + Def 1.6 give an exact equality (not merely a divisibility bound).',
+          },
+          {
+            math: '2n + 9 \\text{ is always odd} \\implies \\gcd(2n + 9,\\; 2) = 1 \\xrightarrow{\\text{Lem 1.16(d)}} \\gcd(2n + 9,\\; 35) \\le 35',
+            reason: 'Strip the coprime factor $2$ via Lem 1.16(d); the maximum cannot exceed $35$.',
+            highlight: true,
+          },
+        ],
         math: ['(16n + 2) - 8(2n + 9) = -70', '\\gcd(2n + 9,\\; 16n + 2) = \\gcd(2n + 9,\\; 70) = \\gcd(2n + 9,\\; 35)'],
-        note: 'Subtracting $8(2n + 9)$ eliminates $n$ completely and leaves $-70$, so the $\\gcd$ equals $\\gcd(2n + 9, 70)$. Because $2n + 9$ is odd for every integer $n$, we have $\\gcd(2n + 9, 2) = 1$, so Lemma 1.16(d) strips the factor $2$ and lowers the bound to $35$.',
+        note: 'Because $2n + 9$ is odd for every integer $n$, the factor $2$ drops out of $70$, tightening the ceiling from $70$ down to $35$.',
         isKeyManipulation: true,
         tag: 'cmi15b5-2',
         chips: [
@@ -100,8 +163,20 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Exhibiting an attaining value n = 13',
-        math: ['2n + 9 \\equiv 0 \\pmod{35} \\iff 2n \\equiv 26 \\pmod{35} \\iff n \\equiv 13 \\pmod{35}', 'n = 13: \\quad 2(13)+9 = 35, \\quad 6(13)^2 + 11(13) - 2 = 1155 = 35 \\cdot 33'],
-        note: 'A divisibility bound does not establish a maximum until we construct an attaining $n$. Setting $2n + 9 = 35$ yields $n = 13$, where $6(13)^2 + 11(13) - 2 = 1155 = 35 \\cdot 33$, confirming that the maximum is $35$ (attained whenever $n \\equiv 13 \\pmod{35}$).',
+        whyMove: 'To prove $35$ is actually achieved (not just an upper bound), make $2n + 9$ equal $35$ directly.',
+        lines: [
+          {
+            math: '2n + 9 = 35 \\iff 2n = 26 \\iff n = 13 \\in \\mathbb{Z}_{>0}',
+            reason: 'Since $35 - 9 = 26$ is even, $n = 13$ gives $2n + 9 = 35$ cleanly.',
+          },
+          {
+            math: 'n = 13:\\quad 2(13) + 9 = 35, \\qquad 6(13)^2 + 11(13) - 2 = 1014 + 143 - 2 = 1155 = 35 \\cdot 33',
+            reason: 'Direct substitution confirms $\\gcd(35, 1155) = 35$, proving the exact maximum is $35$.',
+            highlight: true,
+          },
+        ],
+        math: ['2n + 9 = 35 \\iff n = 13', 'n = 13: \\quad 2(13)+9 = 35, \\quad 6(13)^2 + 11(13) - 2 = 1155 = 35 \\cdot 33'],
+        note: 'More generally, every positive integer $n = 13 + 35k$ ($k \\ge 0$) makes $2n + 9 = 35(2k + 1)$ a multiple of $35$ and attains the maximum value $35$.',
         tag: 'cmi15b5-3',
         chips: [{ text: 'Max $= 35$ at $n = 13$', tone: 'green', tag: 'cmi15b5-3' }],
       },
@@ -113,11 +188,22 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Evaluating 4P(-9/2)',
+            lines: [
+              {
+                math: '4P\\!\\left(-\\frac{9}{2}\\right) = 6(-9)^2 + 22(-9) - 8 = 486 - 198 - 8 = 280 = 2^3 \\cdot 35',
+                reason: 'Lem 1.19(b)(i) gives $d \\mid 280$.',
+              },
+              {
+                math: '\\gcd(2, 9) = 1 \\implies \\gcd(2^3,\\; 2n + 9) = 1 \\xrightarrow{\\text{Lem 1.19(b)(ii)}} d \\mid 35',
+                reason: 'Strip $2^3$ completely; $n = 13$ attains $35$.',
+                highlight: true,
+              },
+            ],
             math: [
               '4P\\!\\left(-\\frac{9}{2}\\right) = 6(-9)^2 + 22(-9) - 8 = 486 - 198 - 8 = 280 = 2^3 \\cdot 35',
               '\\text{Strip } 2^3 \\text{ (since } 2n+9 \\text{ is odd)} \\implies d \\mid 35',
             ],
-            note: 'Multiplying $P(n)$ by $2^2 = 4$ clears the denominator in $P(-9/2)$ and gives $d \\mid 280 = 2^3 \\cdot 35$. Since $2n + 9$ is always odd, stripping $2^3$ leaves $d \\mid 35$, which is attained at $2n + 9 = 35$, i.e., $n = 13$.',
+            note: 'Multiplying $P(n)$ by $2^2 = 4$ evaluates $d \\mid 280 = 2^3 \\cdot 35$, and stripping $2^3$ lands straight on $d \\mid 35$, attained at $n = 13$.',
             isKeyManipulation: true,
           },
         ],
@@ -152,34 +238,70 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Classifying S as {0} or dℤ≥0',
+        whyMove: 'Theorem 1.15 classifies subsets of all of $\\mathbb{Z}$ closed under subtraction. Reflect $S$ across $0$ to form $I = S \\cup (-S)$, check all four sign cases of $x - y$, and read off $S$ immediately.',
+        lines: [
+          {
+            math: 'a, b \\in S:\\quad a - b = \\pm|a - b| \\in I, \\qquad (-a) - (-b) = b - a \\in I',
+            reason: 'Same-sign differences land in $S$ or $-S$ by axiom (3).',
+          },
+          {
+            math: 'a, b \\in S:\\quad a - (-b) = a + b \\in S \\subseteq I, \\qquad (-a) - b = -(a + b) \\in -S \\subseteq I',
+            reason: 'Opposite-sign differences land in $S$ or $-S$ by axiom (2).',
+          },
+          {
+            math: 'I = d\\mathbb{Z} \\; (\\text{Thm 1.15}) \\implies S = I \\cap \\mathbb{Z}_{\\ge 0} = d\\mathbb{Z}_{\\ge 0}; \\qquad 1 \\notin S \\implies d = 0 \\text{ or } d \\ge 2',
+            reason: 'Since $S \\subseteq \\mathbb{Z}_{\\ge 0}$, $(-S) \\cap \\mathbb{Z}_{\\ge 0} = \\{0\\} \\subseteq S$, so $S = \\{0\\}$ or $S = d\\mathbb{Z}_{\\ge 0}$ ($d \\ge 2$).',
+            highlight: true,
+          },
+        ],
         math: [
-          'x, y \\in S \\Rightarrow x - y = \\pm|x - y| \\in I; \\qquad x \\in S,\\; -b \\in -S \\Rightarrow x - (-b) = x + b \\in S \\subseteq I',
           'I = S \\cup (-S) \\text{ is closed under subtraction } \\implies I = d\\mathbb{Z} \\quad (\\text{Thm 1.15})',
           '1 \\notin S \\implies d = 0 \\;\\text{ or }\\; d \\ge 2 \\implies S = \\{0\\} \\;\\text{ or }\\; S = d\\mathbb{Z}_{\\ge 0}\\; (d \\ge 2)',
         ],
-        note: 'Because $0 \\in S$, the mirrored set $I = S \\cup (-S)$ is nonempty. Checking all four sign combinations shows $I$ is closed under subtraction: same-sign pairs give $\\pm|x - y| \\in I$ by axiom (3), and opposite-sign pairs give $\\pm(a + b) \\in I$ by axiom (2).\n\nBy Theorem 1.15, $I = d\\mathbb{Z}$ for some $d \\ge 0$. Since $S \\subseteq \\mathbb{Z}_{\\ge 0}$, we get $S = I \\cap \\mathbb{Z}_{\\ge 0} = d\\mathbb{Z}_{\\ge 0}$, and $1 \\notin S$ rules out $d = 1$, leaving $S = \\{0\\}$ or $S = d\\mathbb{Z}_{\\ge 0}$ with $d \\ge 2$.',
+        note: 'Knowing every valid set is either $S = \\{0\\}$ or $S = d\\mathbb{Z}_{\\ge 0}$ with $d \\ge 2$ settles all four multiple-choice statements directly.',
         isKeyManipulation: true,
         tag: 'cmi16-ideal',
         chips: [{ text: '$S = \\{0\\}$ or $d\\mathbb{Z}_{\\ge 0}\\,(d\\ge 2)$', tone: 'gold', tag: 'cmi16-ideal' }],
       },
       {
         label: '2. Evaluating statements (i) and (ii)',
+        lines: [
+          {
+            math: '\\text{(i) } d = 0 \\implies S = \\{0\\}; \\qquad d \\ge 2 \\implies S = \\{0, d, 2d, 3d, \\dots\\} \\text{ is infinite} \\implies \\text{true}',
+            reason: 'Every nontrivial $d\\mathbb{Z}_{\\ge 0}$ contains infinitely many multiples of $d$.',
+          },
+          {
+            math: '\\text{(ii) } a, b \\in d\\mathbb{Z}_{\\ge 0} \\implies d \\mid a,\\; d \\mid b \\implies d \\mid \\gcd(a, b) \\implies \\gcd(a, b) \\in d\\mathbb{Z}_{\\ge 0} = S \\implies \\text{true}',
+            reason: 'By Thm 1.8(e), $d$ divides $\\gcd(a, b) > 0$, so $\\gcd(a, b)$ is a positive multiple of $d$ in $S$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{(i) } d = 0 \\Rightarrow S = \\{0\\};\\quad d \\ge 2 \\Rightarrow S = d\\mathbb{Z}_{\\ge 0} \\text{ is infinite } \\implies \\text{true}',
           '\\text{(ii) } a, b \\in S \\;(\\text{not both } 0) \\implies d \\mid \\gcd(a, b) \\implies \\gcd(a, b) \\in d\\mathbb{Z}_{\\ge 0} = S \\implies \\text{true}',
         ],
-        note: 'Both claims (i) and (ii) follow directly from $S = d\\mathbb{Z}_{\\ge 0}$. You can also prove the second claim without Theorem 1.15: Euclid’s subtraction steps on $a, b \\in S$ stay inside $S$ by the subtraction axiom and terminate at $\\gcd(a, b) \\in S$.',
+        note: 'Both (i) and (ii) must hold (note that (ii) also follows directly without Thm 1.15: Euclid’s subtractions stay inside $S$ by axiom (3) and finish at $\\gcd(a, b) \\in S$).',
         tag: 'cmi16-t',
         chips: [{ text: '(i) true, (ii) true', tone: 'green', tag: 'cmi16-t' }],
       },
       {
         label: '3. Evaluating statements (iii) and (iv)',
+        lines: [
+          {
+            math: '\\text{(iii) Counterexample: } S = \\{0\\} \\text{ satisfies (1), (2), (3) yet contains no positive even integer} \\implies \\text{false}',
+            reason: 'Always test the trivial subgroup $S = \\{0\\}$ against any claim asserting a positive element exists.',
+            highlight: true,
+          },
+          {
+            math: '\\text{(iv) } 2k - 1,\\; 2k + 1 \\in S \\xrightarrow{\\text{axiom (3)}} 2 \\in S; \\quad \\text{or by (ii): } \\gcd(2k - 1, 2k + 1) = 1 \\in S \\;(\\bot)',
+            reason: 'Consecutive odd integers are coprime ($\\gcd(2k - 1, 2k + 1) = \\gcd(2k - 1, 2) = 1$), contradicting $1 \\notin S$. Thus (iv) is true.',
+          },
+        ],
         math: [
           '\\text{(iii) Counterexample: } S = \\{0\\} \\text{ contains no positive even integer } \\implies \\text{false}',
-          '\\text{(iv) If } 2k-1, 2k+1 \\in S \\implies \\gcd(2k-1, 2k+1) = 1 \\in S \\;(\\text{contradiction})',
-          '\\text{Hence } S \\text{ cannot contain consecutive odd integers } \\implies \\text{(iv) true.}',
+          '\\text{(iv) If } 2k-1, 2k+1 \\in S \\implies \\gcd(2k-1, 2k+1) = 1 \\in S \\;(\\text{contradiction}) \\implies \\text{true}',
         ],
-        note: 'The trivial set $S = \\{0\\}$ satisfies all three axioms yet contains no positive integers at all, so claim (iii) is false.\n\nFor claim (iv), any two consecutive odd integers are coprime. Containing both would force $1 = \\gcd(2k - 1, 2k + 1) \\in S$ by the previous step, contradicting $1 \\notin S$, so the claim is true.',
+        note: 'Thus (i), (ii), and (iv) are true, while (iii) fails solely because $S = \\{0\\}$ is allowed by the axioms.',
         tag: 'cmi16-f',
         chips: [{ text: 'Check the $S = \\{0\\}$ edge case', tone: 'red', tag: 'cmi16-f' }],
       },
@@ -217,12 +339,28 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: 'Part (a) [2 marks]: First reflection from (0.5, 0.5)',
+        whyMove: 'Compare the time needed to reach the right wall $x = 1$ against the time needed to reach the top wall $y = 1$; whichever arrives earlier flips only its own velocity component.',
+        lines: [
+          {
+            math: 't_{\\text{vert}} = \\frac{1 - 0.5}{p} = \\frac{1}{2p} \\;(p > 0), \\qquad t_{\\text{horiz}} = \\frac{1 - 0.5}{q} = \\frac{1}{2q} \\;(q > 0)',
+            reason: 'Distance to either wall from $(0.5, 0.5)$ is $0.5 = 1/2$.',
+          },
+          {
+            math: 'p > q \\ge 0 \\implies \\text{hits vertical wall } x = 1 \\text{ first} \\implies \\text{new velocity } \\overrightarrow{(-p, q)}',
+            reason: 'If $q > 0$, $1/(2p) < 1/(2q)$; if $q = 0$, the striker moves horizontally straight into $x = 1$.',
+            highlight: true,
+          },
+          {
+            math: 'q > p \\ge 0 \\implies \\text{hits horizontal wall } y = 1 \\text{ first} \\implies \\text{new velocity } \\overrightarrow{(p, -q)}',
+            reason: 'A horizontal edge reflects only the $y$-component of velocity.',
+            highlight: true,
+          },
+        ],
         math: [
           't_{\\text{vert}} = \\frac{1 - 0.5}{p} = \\frac{1}{2p} \\;(p > 0), \\qquad t_{\\text{horiz}} = \\frac{1 - 0.5}{q} = \\frac{1}{2q} \\;(q > 0)',
-          'p > q \\ge 0 \\implies t_{\\text{vert}} < t_{\\text{horiz}} \\implies \\text{hits } x = 1 \\text{ first} \\implies \\overrightarrow{(-p, q)}',
-          'q > p \\ge 0 \\implies t_{\\text{horiz}} < t_{\\text{vert}} \\implies \\text{hits } y = 1 \\text{ first} \\implies \\overrightarrow{(p, -q)}',
+          'p > q \\ge 0 \\implies \\overrightarrow{(-p, q)}, \\qquad q > p \\ge 0 \\implies \\overrightarrow{(p, -q)}',
         ],
-        note: 'Starting from $(0.5, 0.5)$ with $p, q \\ge 0$, the striker moves right and up toward the walls $x = 1$ and $y = 1$. Comparing the arrival times $1/(2p)$ and $1/(2q)$ reveals which wall is struck first.\n\nA vertical wall reverses only the $x$-velocity, and a horizontal wall reverses only the $y$-velocity. In the boundary cases, $q = 0$ hits $x = 1$ directly and $p = 0$ hits $y = 1$.',
+        note: 'Because $p, q \\ge 0$ and the striker starts at the center $(0.5, 0.5)$, the larger speed component reaches its wall first and reverses sign while the other component stays unchanged.',
         isKeyManipulation: true,
         tag: 'first',
         chips: [
@@ -232,37 +370,80 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       },
       {
         label: 'Part (b) [3 marks]: Why bounce number 5 is impossible',
+        whyMove: 'To return to the exact initial velocity $\\overrightarrow{(p, q)}$, count how many times each coordinate velocity flips sign.',
+        lines: [
+          {
+            math: 'v_x^{\\text{final}} = (-1)^V v_x = v_x, \\qquad v_y^{\\text{final}} = (-1)^H v_y = v_y',
+            reason: 'Let $V$ be the count of vertical-wall hits and $H$ be the count of horizontal-wall hits.',
+          },
+          {
+            math: 'v_x \\neq 0 \\Rightarrow V \\text{ even} \\quad (v_x = 0 \\Rightarrow V = 0 \\text{ even}); \\qquad \\text{similarly } H \\text{ is even}',
+            reason: 'Each nonzero velocity component must flip an even number of times (and a zero component causes $0$ hits).',
+          },
+          {
+            math: 'V = 2a,\\; H = 2b \\implies B = V + H = 2(a + b) \\text{ is always even} \\implies B \\neq 5',
+            reason: 'Every closed trajectory has an even bounce number, so bounce number $5$ is impossible.',
+            highlight: true,
+          },
+        ],
         math: [
-          '\\text{Vertical bounce: } (v_x, v_y) \\mapsto (-v_x, v_y), \\qquad \\text{Horizontal bounce: } (v_x, v_y) \\mapsto (v_x, -v_y)',
           'v_x^{\\text{final}} = (-1)^V v_x = v_x \\;\\text{ and }\\; v_y^{\\text{final}} = (-1)^H v_y = v_y',
           '\\implies V = 2a \\text{ and } H = 2b \\text{ are both even} \\implies B = V + H = 2(a + b) \\neq 5',
         ],
-        note: 'To restore the initial velocity $\\overrightarrow{(p, q)}$, each nonzero velocity component must reverse sign an even number of times.\n\nIf a component is $0$, the striker never meets the perpendicular walls, giving $0$ bounces in that direction, which is also even. Thus the total bounce count $V + H$ is always even, ruling out bounce number $5$.',
+        note: 'Both vertical bounces $V$ and horizontal bounces $H$ must be even to restore the initial velocity vector, so their sum $V + H$ can never equal $5$.',
         isKeyManipulation: true,
         tag: 'parity',
         chips: [{ text: '$V + H = 2a + 2b$ (always even)', tone: 'violet', tag: 'parity' }],
       },
       {
         label: 'Part (c) [2 marks]: Return time for [(x, y); (p, 0)]',
-        math: [
-          '\\text{Path: } (x, y) \\xrightarrow{1 - x} (1, y) \\xrightarrow{\\;1\\;} (0, y) \\xrightarrow{\\;x\\;} (x, y)',
-          '\\text{Total distance} = (1 - x) + 1 + x = 2 \\quad (\\text{independent of } x)',
-          'T = \\frac{\\text{distance}}{\\text{speed}} = \\frac{2}{p} \\text{ time units} \\quad (\\text{with bounce number } 2)',
+        lines: [
+          {
+            math: '(x, y) \\xrightarrow{1 - x} (1, y) \\xrightarrow{\\;1\\;} (0, y) \\xrightarrow{\\;x\\;} (x, y)',
+            reason: 'Total horizontal distance before restoring position and rightward velocity $+p$ is $(1 - x) + 1 + x = 2$.',
+          },
+          {
+            math: 'T = \\frac{\\text{distance}}{\\text{speed}} = \\frac{2}{p} \\text{ time units} \\qquad (\\text{with } 2 \\text{ bounces})',
+            reason: 'Independent of $x$. Note the earlier pass through $(x, y)$ has leftward velocity $-p$, not $+p$.',
+            highlight: true,
+          },
         ],
-        note: 'With $q = 0$, the striker travels purely horizontally along height $y$ at speed $p$. It passes through $(x, y)$ once earlier while moving left with velocity $\\overrightarrow{(-p, 0)}$, which is not the initial state; both position and velocity $\\overrightarrow{(p, 0)}$ are first restored after distance $2$, in time $2/p$.',
+        math: [
+          '\\text{Total distance} = (1 - x) + 1 + x = 2 \\implies T = \\frac{2}{p} \\text{ time units}',
+        ],
+        note: 'One full horizontal period (restoring both $x$ and rightward velocity $+p$) always covers distance $2$ in time $2/p$ and uses $2$ vertical-wall bounces.',
         isKeyManipulation: true,
         tag: 'time',
         chips: [{ text: 'Return time $T = 2/p$ ($2$ bounces)', tone: 'blue', tag: 'time' }],
       },
       {
         label: 'Part (d) [8 marks]: Bounce number 2(p + q) for coprime velocities',
+        whyMove: 'Part (c) is a deliberate stepping stone: since vertical walls never touch $(y, v_y)$ and horizontal walls never touch $(x, v_x)$, the two axes return independently at multiples of $2/p$ and $2/q$.',
+        lines: [
+          {
+            math: 'x\\text{-state } (x, +p) \\text{ returns at } t = \\frac{2k}{p} \\; (k \\ge 1,\\; 2k \\text{ vertical bounces})',
+            reason: 'Apply Part (c) to the horizontal motion alone.',
+          },
+          {
+            math: 'y\\text{-state } (y, +q) \\text{ returns at } t = \\frac{2m}{q} \\; (m \\ge 1,\\; 2m \\text{ horizontal bounces})',
+            reason: 'Apply Part (c) symmetrically to the vertical motion alone.',
+          },
+          {
+            math: '\\frac{2k}{p} = \\frac{2m}{q} \\iff kq = mp \\xrightarrow{\\gcd(p, q) = 1,\\; \\text{Thm 1.8(d)}} p \\mid k \\;\\land\\; q \\mid m',
+            reason: 'Euclid’s Lemma forces the smallest positive solution to be $k_{\\min} = p$ and $m_{\\min} = q$ (at time $t = 2$).',
+            highlight: true,
+          },
+          {
+            math: '\\text{Bounce number} = 2k_{\\min} + 2m_{\\min} = 2p + 2q = 2(p + q)',
+            reason: 'Because the striker never hits a corner, vertical and horizontal hits never happen simultaneously, so bounces add directly.',
+            highlight: true,
+          },
+        ],
         math: [
-          'x\\text{-state } (x, +p) \\text{ returns at } t = \\frac{2k}{p} \\; (k \\in \\mathbb{Z}_{>0},\\; 2k \\text{ vertical bounces})',
-          'y\\text{-state } (y, +q) \\text{ returns at } t = \\frac{2m}{q} \\; (m \\in \\mathbb{Z}_{>0},\\; 2m \\text{ horizontal bounces})',
           '\\frac{2k}{p} = \\frac{2m}{q} \\iff kq = mp \\;\\xrightarrow{\\;\\gcd(p,q)=1\\;}\\; k_{\\min} = p,\\; m_{\\min} = q,\\; t_{\\min} = 2',
           '\\text{Bounce number} = 2k_{\\min} + 2m_{\\min} = 2p + 2q = 2(p + q)',
         ],
-        note: 'Because vertical bounces preserve $(y, v_y)$ and horizontal bounces preserve $(x, v_x)$, the two coordinates act as independent one-dimensional motions from Part (c). Simultaneous return requires $2k/p = 2m/q$, or equivalently $kq = mp$.\n\nSince $\\gcd(p, q) = 1$, Euclid’s Lemma (Thm 1.8d) gives $p \\mid k$ and $q \\mid m$, so the first joint return occurs at $k = p$ and $m = q$ at time $t = 2$. Avoiding corners ensures vertical and horizontal hits never coincide, giving $2p + 2q = 2(p + q)$ bounces.',
+        note: 'Decoupling the two axes reduces Part (d) straight to $kq = mp$ with $\\gcd(p, q) = 1$, pinning the first simultaneous return at $t = 2$ with $2(p + q)$ edge bounces.',
         isKeyManipulation: true,
         tag: 'total',
         chips: [
@@ -278,20 +459,41 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Straightening the path by reflecting tiles',
+            lines: [
+              {
+                math: '(X(t), Y(t)) = (x + pt,\\; y + qt) \\qquad (t \\ge 0)',
+                reason: 'Reflect the square across each crossed wall so the billiard path becomes a straight ray.',
+              },
+              {
+                math: '\\text{Original state restored} \\iff (X(t) - x,\\; Y(t) - y) = (2k,\\; 2m) \\quad (k, m \\in \\mathbb{Z}_{>0})',
+                reason: 'Even tile coordinates $(2k, 2m)$ restore both the exact position inside the square and the original orientation.',
+              },
+            ],
             math: [
               '(X(t), Y(t)) = (x + pt,\\; y + qt), \\qquad t \\ge 0',
-              '\\text{Tile } (a, b) \\text{ has original orientation} \\iff a \\equiv 0 \\pmod 2 \\text{ and } b \\equiv 0 \\pmod 2',
+              '\\text{Original state} \\iff (pt, qt) = (2k, 2m) \\; (k, m \\in \\mathbb{Z}_{>0})',
             ],
-            note: 'Reflecting the board across a vertical line $X = n$ reverses horizontal orientation; reflecting across $Y = m$ reverses vertical orientation. Thus $(X(t), Y(t))$ corresponds to the exact initial state $[(x, y); \\overrightarrow{(p, q)}]$ if and only if $(X(t) - x, Y(t) - y) = (2k, 2m)$ for positive integers $k, m$.',
+            note: 'Reflecting across a vertical wall flips horizontal orientation and across a horizontal wall flips vertical orientation, so both repeat precisely on even-numbered grid tiles $(2k, 2m)$.',
             tag: 'target',
           },
           {
             label: '2. Minimal even-tile hit and crossing count',
+            lines: [
+              {
+                math: '(pt, qt) = (2k, 2m) \\implies kq = mp \\xrightarrow{\\gcd(p, q) = 1} (2k, 2m)_{\\min} = (2p, 2q) \\text{ at } t = 2',
+                reason: 'Smallest positive integers $(k, m)$ with $kq = mp$ are $k = p, m = q$.',
+              },
+              {
+                math: '\\text{Vertical lines } X = 1, \\dots, 2p \\;(2p) \\;+\\; \\text{Horizontal lines } Y = 1, \\dots, 2q \\;(2q) = 2(p + q)',
+                reason: 'No corner hit means no grid intersection $(i, j)$ is struck, so all $2p + 2q$ crossings are distinct bounces.',
+                highlight: true,
+              },
+            ],
             math: [
               '(pt, qt) = (2k, 2m) \\implies \\frac{k}{m} = \\frac{p}{q} \\;\\xrightarrow{\\;\\gcd(p,q)=1\\;}\\; (2k, 2m)_{\\min} = (2p, 2q) \\text{ at } t = 2',
               '\\text{Vertical grid lines crossed: } 2p, \\quad \\text{Horizontal grid lines crossed: } 2q \\implies 2(p + q)',
             ],
-            note: 'From $(x, y)$ to $(x + 2p, y + 2q)$ with $0 < x, y < 1$, the straight segment crosses exactly the $2p$ vertical lines $X = 1, 2, \\dots, 2p$ and the $2q$ horizontal lines $Y = 1, 2, \\dots, 2q$. Since it never hits a corner, no crossing is a lattice point $(i, j)$, so all $2p + 2q$ crossings are distinct edge bounces.',
+            note: 'Counting the $2p$ vertical and $2q$ horizontal unit grid lines crossed along the straight segment from $(x, y)$ to $(x + 2p, y + 2q)$ recovers $2(p + q)$ directly.',
             isKeyManipulation: true,
             tag: 'total',
             chips: [{ text: 'Straight ray $(x,y) \\to (x+2p, y+2q)$', tone: 'green', tag: 'total' }],
@@ -329,32 +531,63 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Polynomial Euclidean reduction',
+        whyMove: 'Group $p^3 + p = p(p^2 + 1)$ and $p^2 + 11 = (p^2 + 1) + 10$ to divide the cubic by $p^2 + 1$ cleanly in one line.',
+        lines: [
+          {
+            math: 'p^3 + p^2 + p + 11 = (p^3 + p) + (p^2 + 1) + 10 = (p + 1)(p^2 + 1) + 10',
+            reason: 'Factor out $(p^2 + 1)$ cleanly, leaving constant remainder $10$.',
+          },
+          {
+            math: '\\gcd(p^3 + p^2 + p + 11,\\; p^2 + 1) = \\gcd(p^2 + 1,\\; 10)',
+            reason: 'Lem 1.9 drops $(p + 1)(p^2 + 1)$, restricting every possible value to a divisor of $10$: $\\{1, 2, 5, 10\\}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'p^3 + p^2 + p + 11 = (p + 1)(p^2 + 1) + 10',
           '\\gcd(p^3 + p^2 + p + 11,\\; p^2 + 1) = \\gcd(p^2 + 1,\\; 10)',
         ],
-        note: 'Grouping terms gives $p^3 + p^2 + p + 11 = (p + 1)(p^2 + 1) + 10$. Applying Lemma 1.9 reduces the cubic $\\gcd$ to $\\gcd(p^2 + 1, 10)$, so every possible value must be a divisor of $10$.',
+        note: 'One polynomial division collapses the entire problem to determining which divisors of $10$ can equal $\\gcd(p^2 + 1, 10)$ when $p$ is prime.',
         isKeyManipulation: true,
         tag: 'isi21-red',
         chips: [{ text: '$\\gcd(p^2 + 1, 10)$', tone: 'gold', tag: 'isi21-red' }],
       },
       {
         label: '2. Ruling out 1 using prime parity',
+        whyMove: 'Every prime is either $p = 2$ or an odd integer $p \\ge 3$; test both cases against the parity of $p^2 + 1$.',
+        lines: [
+          {
+            math: 'p = 2 \\implies p^2 + 1 = 5 \\implies \\gcd(5, 10) = 5 \\neq 1',
+            reason: 'The only even prime yields $5$.',
+          },
+          {
+            math: 'p \\text{ odd prime} \\implies p^2 \\text{ odd} \\implies p^2 + 1 \\text{ even} \\implies 2 \\mid \\gcd(p^2 + 1,\\; 10)',
+            reason: 'So $\\gcd(p^2 + 1, 10)$ is even ($2$ or $10$), never $1$.',
+            highlight: true,
+          },
+        ],
         math: [
           'p = 2 \\implies p^2 + 1 = 5 \\implies \\gcd(5, 10) = 5',
           'p \\text{ odd prime} \\implies p^2 + 1 \\text{ is even} \\implies 2 \\mid \\gcd(p^2 + 1, 10)',
         ],
-        note: 'No prime $p$ gives $\\gcd(p^2 + 1, 10) = 1$: when $p = 2$, we get $\\gcd(5, 10) = 5$, and when $p$ is an odd prime, $p^2 + 1$ is even, so $2$ divides $\\gcd(p^2 + 1, 10)$.',
+        note: 'Because $p = 2$ gives $5$ and every odd prime makes $p^2 + 1$ even, the value $1$ is impossible for prime $p$.',
         isKeyManipulation: true,
         tag: 'isi21-par',
         chips: [{ text: '$1$ cannot occur for prime $p$', tone: 'red', tag: 'isi21-par' }],
       },
       {
         label: '3. Verifying all three values {2, 5, 10}',
+        lines: [
+          {
+            math: 'p = 2:\\; \\gcd(5, 10) = 5, \\qquad p = 3:\\; \\gcd(10, 10) = 10, \\qquad p = 5:\\; \\gcd(26, 10) = 2',
+            reason: 'All three surviving divisors of $10$ are attained by the first three primes, giving Option (B).',
+            highlight: true,
+          },
+        ],
         math: [
           'p = 2 \\to \\gcd(5, 10) = 5, \\qquad p = 3 \\to \\gcd(10, 10) = 10, \\qquad p = 5 \\to \\gcd(26, 10) = 2',
         ],
-        note: 'Testing the first three primes $p = 2, 3, 5$ produces $5, 10,$ and $2$ respectively. Since $1$ is excluded and every remaining divisor of $10$ is attained, the set of possible values is $\\{2, 5, 10\\}$, which is Option (B).',
+        note: 'Since $1$ is ruled out and $2, 5, 10$ are each witnessed by $p = 5, 2, 3$, the exact set of possible values is $\\{2, 5, 10\\}$, Option (B).',
         tag: 'isi21-ans',
         chips: [{ text: 'Option (B): $\\{2, 5, 10\\}$', tone: 'green', tag: 'isi21-ans' }],
       },
@@ -389,29 +622,63 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Canceling the unknown remainder r',
+        whyMove: 'Both $N$ and $r$ are unknown; subtracting the division equations eliminates $r$ immediately and leaves exact multiples of $N$.',
+        lines: [
+          {
+            math: '71 = Nq_1 + r, \\qquad 104 = Nq_2 + r, \\qquad 159 = Nq_3 + r \\qquad (0 \\le r < N)',
+            reason: 'Write each division explicitly via Thm 1.3.',
+          },
+          {
+            math: '104 - 71 = N(q_2 - q_1) = 33, \\qquad 159 - 104 = N(q_3 - q_2) = 55',
+            reason: 'The unknown $r$ cancels out: $N \\mid 33$ and $N \\mid 55$.',
+            highlight: true,
+          },
+          {
+            math: 'N \\mid \\gcd(33, 55) = 11',
+            reason: 'By Thm 1.8(e), $N$ must divide $\\gcd(33, 55) = 11$ (note $159 - 71 = 88 = 33 + 55$ adds no new condition).',
+          },
+        ],
         math: [
           '71 = Nq_1 + r, \\quad 104 = Nq_2 + r, \\quad 159 = Nq_3 + r',
-          'N \\mid (104 - 71) = 33 \\;\\text{ and }\\; N \\mid (159 - 104) = 55',
+          'N \\mid (104 - 71) = 33 \\;\\text{ and }\\; N \\mid (159 - 104) = 55 \\implies N \\mid \\gcd(33, 55) = 11',
         ],
-        note: 'When two numbers share the same remainder $r$ upon division by $N$, subtracting them makes $r - r = 0$, leaving an exact multiple of $N$; so $N$ must divide both $33$ and $55$.',
+        note: 'Subtracting adjacent numbers eliminates the unknown remainder $r$ completely and forces $N \\mid 11$.',
         isKeyManipulation: true,
         tag: 'isi22-diff',
         chips: [{ text: '$N \\mid \\gcd(33, 55) = 11$', tone: 'gold', tag: 'isi22-diff' }],
       },
       {
         label: '2. Determining N = 11 and r = 5',
+        lines: [
+          {
+            math: 'N > 1 \\;\\land\\; N \\mid 11 \\implies N = 11',
+            reason: 'The only positive divisors of $11$ are $1$ and $11$; the hypothesis $N > 1$ pins $N = 11$.',
+          },
+          {
+            math: '71 = 11(6) + 5, \\qquad 104 = 11(9) + 5, \\qquad 159 = 11(14) + 5 \\implies r = 5',
+            reason: 'Check all three divisions by $11$ to confirm the shared remainder is $r = 5$.',
+            highlight: true,
+          },
+        ],
         math: [
           'N > 1 \\;\\land\\; N \\mid 11 \\implies N = 11',
           '71 = 11(6) + 5 \\implies r = 5 \\quad (104 = 11\\cdot 9 + 5,\\; 159 = 11\\cdot 14 + 5)',
         ],
-        note: 'Because $\\gcd(33, 55) = 11$ is prime and $N > 1$, the only possible divisor is $N = 11$; dividing any of the three numbers by $11$ confirms the common remainder $r = 5$.',
+        note: 'Because $N > 1$ divides the prime $11$, we are forced to take $N = 11$, and dividing $71, 104, 159$ by $11$ confirms the unique common remainder $r = 5$.',
         tag: 'isi22-nr',
         chips: [{ text: '$N = 11,\\; r = 5$', tone: 'blue', tag: 'isi22-nr' }],
       },
       {
         label: '3. Computing 3N + 4r',
+        lines: [
+          {
+            math: '3N + 4r = 3(11) + 4(5) = 33 + 20 = 53 \\qquad (\\text{Option A})',
+            reason: 'Double-check variable order: $3N + 4r$, not $3r + 4N = 59$.',
+            highlight: true,
+          },
+        ],
         math: ['3N + 4r = 3(11) + 4(5) = 33 + 20 = 53'],
-        note: 'Substituting the uniquely determined values $N = 11$ and $r = 5$ into $3N + 4r$ yields $33 + 20 = 53$, corresponding to Option (A).',
+        note: 'Substituting $N = 11$ and $r = 5$ into $3N + 4r$ gives $33 + 20 = 53$, which is Option (A).',
         tag: 'isi22-ans',
         chips: [{ text: 'Option (A): $53$', tone: 'green', tag: 'isi22-ans' }],
       },
@@ -446,27 +713,57 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Modeling identical groups as common divisors',
+        whyMove: 'Total students $= 252$ is fixed, so $(\\text{group size}) = 252 / k$ is minimized precisely when the number of groups $k$ is maximized.',
+        lines: [
+          {
+            math: 'k \\text{ identical groups} \\implies k \\mid 60, \\quad k \\mid 84, \\quad k \\mid 108',
+            reason: 'Each of the three classes must split into $k$ equal integer pieces.',
+          },
+          {
+            math: 'k \\mid \\gcd(60, 84, 108) \\implies k_{\\max} = \\gcd(60, 84, 108)',
+            reason: 'By Thm 1.8(e) and L1.4(b), the largest possible number of identical groups is the triple $\\gcd$.',
+            highlight: true,
+          },
+        ],
         math: [
           'k \\text{ identical groups} \\implies k \\mid 60, \\quad k \\mid 84, \\quad k \\mid 108 \\implies k \\mid \\gcd(60, 84, 108)',
         ],
-        note: 'Because every group receives the same integer number of students from each of the three classes, the total number of groups $k$ must simultaneously divide $60$, $84$, and $108$.',
+        note: 'Translating the word problem carefully separates the two numbers: $k$ is the number of groups, while $252/k$ is the number of students per group.',
         tag: 'isi17-mod',
         chips: [{ text: '$k \\mid 60, 84, 108$', tone: 'blue', tag: 'isi17-mod' }],
       },
       {
         label: '2. Maximizing the group count via GCD',
+        lines: [
+          {
+            math: '60 = 12 \\cdot 5, \\qquad 84 = 12 \\cdot 7, \\qquad 108 = 12 \\cdot 9',
+            reason: 'Pull out $12$ via Scaling Law (Thm 1.11(a)).',
+          },
+          {
+            math: '\\gcd(5, 7, 9) = 1 \\implies k_{\\max} = \\gcd(60, 84, 108) = 12',
+            reason: 'Since $5$ and $7$ are already coprime, no larger number of identical teams is possible.',
+            highlight: true,
+          },
+        ],
         math: [
           '60 = 12\\cdot 5, \\quad 84 = 12\\cdot 7, \\quad 108 = 12\\cdot 9, \\qquad \\gcd(5, 7, 9) = 1 \\implies k_{\\max} = 12',
         ],
-        note: 'Factoring out $12$ leaves the reduced counts $(5, 7, 9)$ with $\\gcd(5, 7, 9) = 1$, proving we cannot split the $252$ students into more than $k_{\\max} = 12$ identical groups.',
+        note: 'We can split the three classes into at most $k_{\\max} = 12$ identical groups, each containing $5$ students from Class 1, $7$ from Class 2, and $9$ from Class 3.',
         isKeyManipulation: true,
         tag: 'isi17-k',
         chips: [{ text: '$k_{\\max} = \\gcd(60,84,108) = 12$', tone: 'gold', tag: 'isi17-k' }],
       },
       {
         label: '3. Computing the minimum group size',
+        lines: [
+          {
+            math: '\\text{Min group size} = \\frac{60 + 84 + 108}{12} = 5 + 7 + 9 = 21 \\qquad (\\text{Option D})',
+            reason: 'Do not stop at $k = 12$ (Option A): the question asks for students per group, not the count of groups.',
+            highlight: true,
+          },
+        ],
         math: ['\\text{Min group size} = \\frac{60 + 84 + 108}{12} = 5 + 7 + 9 = 21'],
-        note: 'Maximizing $k$ minimizes the group size $252/k$: each of the $12$ groups receives $5 + 7 + 9 = 21$ students, giving Option (D) rather than the group count $k = 12$ in Option (A).',
+        note: 'Dividing the $252$ total students evenly across the $12$ groups gives $5 + 7 + 9 = 21$ students per group, which is Option (D).',
         tag: 'isi17-ans',
         chips: [{ text: 'Option (D): $21$', tone: 'green', tag: 'isi17-ans' }],
       },
@@ -501,36 +798,74 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Linearizing via g(x) = 1 - 2f(x)',
+        whyMove: 'Whenever you see $u + v - 2uv$, spot the factorization $(1 - 2u)(1 - 2v) = 1 - 2(u + v - 2uv)$. Multiply both sides by $-2$ and add $1$ to convert the equation into pure multiplication.',
+        lines: [
+          {
+            math: '1 - 2f(x + y) = 1 - 2f(x) - 2f(y) + 4f(x)f(y) = \\bigl(1 - 2f(x)\\bigr)\\bigl(1 - 2f(y)\\bigr)',
+            reason: 'The right-hand side factors cleanly into a product of identical expressions.',
+          },
+          {
+            math: 'g(x) := 1 - 2f(x) \\implies g(x + y) = g(x)g(y) \\qquad (\\forall\\, x, y \\in \\mathbb{Z})',
+            reason: 'Because $f(x) \\in \\mathbb{Z}$, $g(x)$ is always an odd integer.',
+            highlight: true,
+          },
+        ],
         math: [
           '1 - 2f(x+y) = 1 - 2f(x) - 2f(y) + 4f(x)f(y) = (1 - 2f(x))(1 - 2f(y))',
           '\\text{Set } g(x) = 1 - 2f(x): \\quad g(x + y) = g(x)g(y) \\quad (\\forall x, y \\in \\mathbb{Z})',
         ],
-        note: 'Multiplying the functional equation by $-2$ and adding $1$ factors the right-hand side as $(1 - 2f(x))(1 - 2f(y))$. Setting $g(x) = 1 - 2f(x)$ therefore produces an odd-valued map $g: \\mathbb{Z} \\to \\mathbb{Z}$ satisfying $g(x + y) = g(x)g(y)$.',
+        note: 'This single change of variable replaces the awkward quadratic right-hand side with the clean exponential rule $g(x + y) = g(x)g(y)$ over odd integers.',
         isKeyManipulation: true,
         tag: 'ugb21-g',
         chips: [{ text: '$g(x) = 1 - 2f(x) \\Rightarrow g(x+y)=g(x)g(y)$', tone: 'gold', tag: 'ugb21-g' }],
       },
       {
         label: '2. Classifying g on ℤ and proving image {0, 1}',
-        math: [
-          'g(0) = g(0)^2 \\implies g(0) \\in \\{0, 1\\}; \\qquad g(0) = 1 - 2f(0) \\text{ is odd} \\implies g(0) = 1 \\implies f(0) = 0',
-          'g(1)g(-1) = g(0) = 1 \\text{ in } \\mathbb{Z} \\implies g(1) = g(-1) = c \\in \\{\\pm 1\\}',
-          'g(x) = g(1)^x = c^x \\in \\{\\pm 1\\} \\quad (\\forall x \\in \\mathbb{Z}) \\implies f(x) = \\frac{1 - c^x}{2} \\in \\{0, 1\\}',
+        whyMove: 'Plug $x = y = 0$ to pin down $g(0)$, then plug $x = 1, y = -1$ and use the fact that $g(1)$ and $g(-1)$ must be integers.',
+        lines: [
+          {
+            math: 'g(0) = g(0)^2 \\implies g(0) \\in \\{0, 1\\}; \\qquad g(0) = 1 - 2f(0) \\text{ is odd} \\implies g(0) = 1 \\implies f(0) = 0',
+            reason: 'Integrality of $f(0)$ rules out $g(0) = 0$ (which would require $f(0) = 1/2$).',
+          },
+          {
+            math: 'g(1)g(-1) = g(0) = 1 \\text{ in } \\mathbb{Z} \\implies g(1) = g(-1) = c \\in \\{\\pm 1\\}',
+            reason: 'By Thm 1.5(b), the only integer divisors of $1$ are $+1$ and $-1$.',
+            highlight: true,
+          },
+          {
+            math: 'g(x) = c^{|x|} = c^x \\in \\{\\pm 1\\} \\quad (\\forall\\, x \\in \\mathbb{Z}) \\implies f(x) = \\frac{1 - c^x}{2} \\in \\{0, 1\\}',
+            reason: 'Induction on $x \\ge 0$ gives $g(x) = c^x$, and for negative $x$ we have $g(-x) = g(-1)^x = c^x$ since $c^{-1} = c$.',
+            highlight: true,
+          },
         ],
-        note: 'Because $f(0) \\in \\mathbb{Z}$, the value $g(0) = 1 - 2f(0)$ is odd. This rules out $g(0) = 0$ (which would give $f \\equiv 1/2$) and forces $g(0) = 1$, so $f(0) = 0$.\n\nSince $g$ takes integer values, $g(1)g(-1) = 1$ forces $c := g(1) = g(-1) \\in \\{\\pm 1\\}$. Inducting on $|x|$ using $c^{-1} = c$ then yields $g(x) = c^x \\in \\{\\pm 1\\}$ and $f(\\mathbb{Z}) \\subseteq \\{0, 1\\}$.',
+        math: [
+          'g(0) = g(0)^2 \\implies g(0) = 1 \\implies f(0) = 0',
+          'g(1)g(-1) = 1 \\implies c := g(1) = g(-1) \\in \\{\\pm 1\\} \\implies g(x) = c^x,\\; f(x) = \\frac{1 - c^x}{2} \\in \\{0, 1\\}',
+        ],
+        note: 'Thus $f(0) = 0$ and $f(\\mathbb{Z}) \\subseteq \\{0, 1\\}$, proving part (a) and leaving only two candidate functions corresponding to $c = 1$ and $c = -1$.',
         isKeyManipulation: true,
         tag: 'ugb21-int',
         chips: [{ text: '$g(1)g(-1) = 1 \\Rightarrow c \\in \\{\\pm 1\\}$', tone: 'blue', tag: 'ugb21-int' }],
       },
       {
-        label: '3. Describing the zero-set K as an ideal',
+        label: '3. Describing the zero-set K as an ideal and checking both solutions',
+        lines: [
+          {
+            math: 'c = 1:\\quad f(x) = 0 \\;(\\forall\\, x \\in \\mathbb{Z}) \\implies K = f^{-1}(0) = \\mathbb{Z} = 1\\mathbb{Z}',
+            reason: 'Verify: $0 = 0 + 0 - 2(0)(0)$ holds identically.',
+          },
+          {
+            math: 'c = -1:\\quad f(x) = \\begin{cases} 0 & (x \\text{ even}) \\\\ 1 & (x \\text{ odd}) \\end{cases} \\implies K = f^{-1}(0) = 2\\mathbb{Z}',
+            reason: 'Verify all parity cases: even$+$even ($0=0$), even$+$odd ($1=1$), odd$+$odd ($0 = 1 + 1 - 2$).',
+            highlight: true,
+          },
+        ],
         math: [
           'c = 1 \\implies f \\equiv 0 \\quad (K = \\mathbb{Z}); \\qquad c = -1 \\implies f(x) = \\begin{cases} 0 & (x\\text{ even}) \\\\ 1 & (x\\text{ odd}) \\end{cases} \\quad (K = 2\\mathbb{Z})',
-          'K = \\{x \\in \\mathbb{Z} : f(x) = 0\\} = \\{x \\in \\mathbb{Z} : g(x) = 1\\} \\text{ is an ideal } d\\mathbb{Z} \\; (d \\in \\{1, 2\\})',
         ],
-        note: 'Both $c = 1$ ($f \\equiv 0$, zero-set $K = \\mathbb{Z}$) and $c = -1$ ($f(x) = x \\bmod 2$, zero-set $K = 2\\mathbb{Z}$) satisfy the functional equation, giving the complete characterization with $f(\\mathbb{Z}) \\subseteq \\{0, 1\\}$.',
+        note: 'Both candidates check out in the original functional equation, so the exact solutions are the zero function ($K = \\mathbb{Z}$) and the parity indicator ($K = 2\\mathbb{Z}$).',
         tag: 'ugb21-ans',
-        chips: [{ text: '$f \\equiv 0$ or $f(x) = x \\bmod 2$', tone: 'green', tag: 'ugb21-ans' }],
+        chips: [{ text: '$f \\equiv 0$ or parity indicator', tone: 'green', tag: 'ugb21-ans' }],
       },
     ],
     altSolutions: [
@@ -540,13 +875,31 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Zero-set as an ideal and forcing d | 2',
-            math: [
-              'f(0) = 2f(0) - 2f(0)^2 \\implies f(0) = 0 \\;(\\text{since } f(0) \\in \\mathbb{Z}) \\implies 0 \\in K',
-              'f(x) = f(y) = 0 \\implies 0 = f(x) = f((x-y)+y) = f(x - y) \\implies K = f^{-1}(0) = d\\mathbb{Z} \\;(\\text{Thm 1.15})',
-              'y = -x:\\; 0 = f(0) = f(x) + f(-x) - 2f(x)f(-x) \\iff (2f(x) - 1)(2f(-x) - 1) = 1 \\implies f(x) \\in \\{0, 1\\}',
-              'y = x:\\; f(2x) = 2f(x)(1 - f(x)) = 0 \\implies 2x \\in K \\;(\\forall x \\in \\mathbb{Z}) \\implies d \\mid 2 \\implies K = \\mathbb{Z} \\text{ or } 2\\mathbb{Z}',
+            lines: [
+              {
+                math: 'f(0) = 2f(0) - 2f(0)^2 \\implies f(0)(1 - 2f(0)) = 0 \\implies f(0) = 0 \\implies 0 \\in K',
+                reason: 'Since $f(0) \\in \\mathbb{Z}$, $1 - 2f(0) \\neq 0$, forcing $f(0) = 0$.',
+              },
+              {
+                math: 'x, y \\in K \\implies 0 = f(x) = f\\bigl((x - y) + y\\bigr) = f(x - y) + 0 - 0 \\implies x - y \\in K',
+                reason: 'So $K = f^{-1}(0)$ is closed under subtraction, hence $K = d\\mathbb{Z}$ by Thm 1.15.',
+                highlight: true,
+              },
+              {
+                math: 'y = -x:\\; 0 = f(x) + f(-x) - 2f(x)f(-x) \\iff \\bigl(2f(x) - 1\\bigr)\\bigl(2f(-x) - 1\\bigr) = 1 \\implies f(x) \\in \\{0, 1\\}',
+                reason: 'The only integer factors of $1$ are $\\pm 1$, pinning $2f(x) - 1 \\in \\{\\pm 1\\}$.',
+              },
+              {
+                math: 'y = x:\\; f(2x) = 2f(x)\\bigl(1 - f(x)\\bigr) = 0 \\implies 2 \\in K \\implies d \\mid 2 \\implies K = \\mathbb{Z} \\text{ or } 2\\mathbb{Z}',
+                reason: 'Because $f(x) \\in \\{0, 1\\}$, $f(x)(1 - f(x)) = 0$ for every $x$, forcing $d \\in \\{1, 2\\}$.',
+                highlight: true,
+              },
             ],
-            note: 'When $f(x) = f(y) = 0$, substituting $(x - y, y)$ gives $0 = f(x) = f(x - y)$. Hence $K = f^{-1}(0)$ is closed under subtraction and equals $d\\mathbb{Z}$ by Theorem 1.15.\n\nSetting $y = -x$ forces $(2f(x) - 1)(2f(-x) - 1) = 1$ in $\\mathbb{Z}$, so $f(x) \\in \\{0, 1\\}$. Then $y = x$ yields $f(2x) = 0$, forcing $d \\in \\{1, 2\\}$ and recovering both solutions.',
+            math: [
+              'K = f^{-1}(0) = d\\mathbb{Z} \\;(\\text{Thm 1.15}), \\qquad \\bigl(2f(x) - 1\\bigr)\\bigl(2f(-x) - 1\\bigr) = 1 \\implies f(x) \\in \\{0, 1\\}',
+              'f(2x) = 2f(x)(1 - f(x)) = 0 \\implies d \\mid 2 \\implies K = \\mathbb{Z} \\text{ or } 2\\mathbb{Z}',
+            ],
+            note: 'Working directly on the zero-set $K = f^{-1}(0)$ uses Thm 1.15 straight away and recovers both solutions cleanly.',
             isKeyManipulation: true,
           },
         ],
@@ -581,36 +934,81 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Span of the step vectors v₁ and v₂',
+        whyMove: 'Order of moves does not affect the final position: only the nonnegative counts $a$ of $(1, 2)$-steps and $b$ of $(2, 1)$-steps matter.',
+        lines: [
+          {
+            math: 'a(1, 2) + b(2, 1) = (X, Y) \\iff a + 2b = X \\;\\land\\; 2a + b = Y \\qquad (a, b \\in \\mathbb{Z}_{\\ge 0})',
+            reason: 'A point $(X, Y)$ is reachable iff this $2 \\times 2$ system has a solution in $\\mathbb{Z}_{\\ge 0}$.',
+          },
+          {
+            math: 'X + Y = 3(a + b) \\implies 3 \\mid (X + Y), \\qquad \\frac{1}{2} X \\le Y \\le 2X',
+            reason: 'Every step adds $3$ to $X + Y$, and stays inside the wedge between rays $Y = \\frac{1}{2}X$ and $Y = 2X$.',
+          },
+        ],
         math: [
           'a(1, 2) + b(2, 1) = (X, Y) \\quad (a, b \\in \\mathbb{Z}_{\\ge 0})',
           '\\text{Cone constraint } a, b \\ge 0 \\iff \\frac{1}{2} X \\le Y \\le 2X',
         ],
-        note: 'Each step adds $(1, 2)$ or $(2, 1)$, so every reachable point $(X, Y)$ lies in the wedge bounded by the rays $Y = \\frac{1}{2}X$ and $Y = 2X$, and its coordinate sum $X + Y$ increases by $3$ at every step.',
+        note: 'Because $(1, 2)$ and $(2, 1)$ are independent, every target $(X, Y)$ has one unique rational solution $(a, b)$, which we now compute explicitly.',
         tag: 'cone',
         chips: [{ text: '$\\frac{1}{2} X \\le Y \\le 2X$', tone: 'blue', tag: 'cone' }],
       },
       {
         label: '2. Inverting the 2×2 step system',
+        whyMove: 'Eliminate $b$ via $2Y - X$ and eliminate $a$ via $2X - Y$ to solve for $a$ and $b$ directly.',
+        lines: [
+          {
+            math: '2(2a + b) - (a + 2b) = 3a = 2Y - X \\implies a = \\frac{2Y - X}{3}',
+            reason: 'Doubling the second equation cancels $b$ cleanly.',
+          },
+          {
+            math: '2(a + 2b) - (2a + b) = 3b = 2X - Y \\implies b = \\frac{2X - Y}{3}',
+            reason: 'Doubling the first equation cancels $a$ cleanly.',
+            highlight: true,
+          },
+          {
+            math: '2Y - X = 3Y - (X + Y), \\quad 2X - Y = 3X - (X + Y) \\implies a, b \\in \\mathbb{Z} \\iff 3 \\mid (X + Y)',
+            reason: 'Both numerators are divisible by $3$ precisely when $3 \\mid (X + Y)$.',
+          },
+        ],
         math: [
           'a + 2b = X, \\qquad 2a + b = Y',
           'a = \\frac{2Y - X}{3}, \\qquad b = \\frac{2X - Y}{3}',
         ],
-        note: 'Solving $a + 2b = X$ and $2a + b = Y$ gives $a = (2Y - X)/3$ and $b = (2X - Y)/3$. Thus $a, b \\in \\mathbb{Z}_{\\ge 0}$ holds if and only if $3 \\mid (X + Y)$ (which is equivalent to $3 \\mid (2Y - X)$ and $3 \\mid (2X - Y)$), $2Y \\ge X$, and $2X \\ge Y$.',
+        note: 'Thus $(X, Y)$ is reachable if and only if three checks pass together: $3 \\mid (X + Y)$, $2Y \\ge X$, and $2X \\ge Y$.',
         isKeyManipulation: true,
         tag: 'mat',
         chips: [{ text: '$a = \\frac{2Y-X}{3},\\; b = \\frac{2X-Y}{3}$', tone: 'gold', tag: 'mat' }],
       },
       {
         label: '3. Testing P = (30, 63)',
+        lines: [
+          {
+            math: 'a = \\frac{2(63) - 30}{3} = 32, \\qquad b = \\frac{2(30) - 63}{3} = \\frac{-3}{3} = -1 < 0',
+            reason: 'Although $3 \\mid (30 + 63) = 93$ gives integer $(a, b)$, $b = -1 < 0$ is illegal (slope $63/30 > 2$).',
+            highlight: true,
+          },
+        ],
         math: ['b = \\frac{2(30) - 63}{3} = \\frac{-3}{3} = -1 < 0 \\implies P \\text{ lies outside the cone}'],
-        note: 'Although $30 + 63 = 93$ is divisible by $3$, the unique linear combination reaching $P$ requires $b = -1 < 0$ (equivalently, the slope $63/30$ exceeds $2$), so $P$ lies outside the nonnegative cone.',
+        note: 'Point $P = (30, 63)$ passes the divisibility check $3 \\mid (X + Y)$ yet fails nonnegativity ($b = -1 < 0$), so $P$ cannot be reached.',
         tag: 'pTest',
         chips: [{ text: '$P$: $b = -1 < 0$ (unreachable)', tone: 'red', tag: 'pTest' }],
       },
       {
         label: '4. Testing Q = (100, 100)',
+        lines: [
+          {
+            math: 'a = b = \\frac{2(100) - 100}{3} = \\frac{100}{3} \\notin \\mathbb{Z}',
+            reason: 'Point $Q$ lies well inside the cone ($a, b > 0$), yet $3 \\nmid (100 + 100) = 200$, so $Q$ is unreachable.',
+            highlight: true,
+          },
+          {
+            math: '\\text{Neither } P \\text{ nor } Q \\text{ is reachable} \\implies \\text{Option (D)}',
+            reason: '$P$ fails nonnegativity and $Q$ fails integrality.',
+          },
+        ],
         math: ['a = b = \\frac{200 - 100}{3} = \\frac{100}{3} \\notin \\mathbb{Z} \\implies Q \\text{ fails } 3 \\mid (X + Y)'],
-        note: 'Point $Q$ lies on the center ray $Y = X$ well inside the cone, but $X + Y = 200$ is not divisible by $3$, so $a$ and $b$ are not integers. Hence neither $P$ nor $Q$ is reachable, giving Option (D).',
+        note: 'Each target trips a different half of the reachability criterion, so neither $P$ nor $Q$ is reachable, giving Option (D).',
         tag: 'ans',
         chips: [{ text: 'Option (D): Neither $P$ nor $Q$', tone: 'green', tag: 'ans' }],
       },
@@ -618,24 +1016,35 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: 'Alt: Invariant and slope check',
-        summary: 'Eliminate both targets directly using the modular invariant $X + Y \\equiv 0 \\pmod 3$ and the slope bounds $Y/X \\in [1/2, 2]$.',
+        summary: 'Eliminate both targets directly using the divisibility invariant $3 \\mid (X + Y)$ and the slope bounds $Y/X \\in [1/2, 2]$.',
         steps: [
           {
             label: '1. Two necessary reachability conditions',
+            lines: [
+              {
+                math: '\\text{Every move adds } 3 \\text{ to } X + Y \\implies 3 \\mid (X + Y) \\text{ fails for } Q = (100, 100) \\;(3 \\nmid 200)',
+                reason: 'Instantly rules out $Q$ without solving any system.',
+              },
+              {
+                math: '\\text{Every move has } Y \\le 2X \\implies P = (30, 63) \\text{ fails since } 63 > 2(30) = 60',
+                reason: 'Instantly rules out $P$ because $P$ sits above the steepest ray $Y = 2X$.',
+                highlight: true,
+              },
+            ],
             math: [
-              '\\text{Every move adds } 3 \\text{ to } X + Y \\implies 3 \\mid (X + Y) \\text{ fails for } Q=(100,100) \\; (200 \\not\\equiv 0)',
+              '\\text{Every move adds } 3 \\text{ to } X + Y \\implies 3 \\mid (X + Y) \\text{ fails for } Q=(100,100)',
               '\\text{Every move has slope } \\in [\\tfrac{1}{2}, 2] \\implies Y \\le 2X \\text{ fails for } P=(30,63) \\; (63 > 60)',
             ],
-            note: 'Every move adds $3$ to $X + Y$, which immediately rules out $Q = (100, 100)$ since $3 \\nmid 200$. Every move also has slope in $[1/2, 2]$, so any positive combination satisfies $Y \\le 2X$, ruling out $P = (30, 63)$ since $63 > 60$.',
+            note: 'On a timed exam, testing the sum invariant $3 \\mid (X + Y)$ and the boundary slope $Y \\le 2X$ rules out both points in ten seconds.',
             isKeyManipulation: true,
           },
         ],
       },
     ],
     takeaway:
-      'Nonnegative lattice reachability with two independent step vectors splits into two separate conditions: a modular divisibility condition from the determinant and cone inequalities expressing $a, b \\ge 0$.',
+      'Nonnegative lattice reachability with two independent step vectors splits into two separate conditions: a divisibility condition from the determinant and cone inequalities expressing $a, b \\ge 0$.',
     pitfall:
-      'Checking only the modular invariant $3 \\mid (X + Y)$ falsely accepts $P = (30, 63)$, where $a = 32, b = -1$ is an integer pair outside the cone.\n\nConversely, checking only the slope bounds $\\frac{1}{2} X \\le Y \\le 2X$ falsely accepts $Q = (100, 100)$, where $a = b = 100/3 \\notin \\mathbb{Z}$. Both integrality and nonnegativity ($a, b \\in \\mathbb{Z}_{\\ge 0}$) must hold together.',
+      'Checking only the divisibility invariant $3 \\mid (X + Y)$ falsely accepts $P = (30, 63)$, where $a = 32, b = -1$ is an integer pair outside the cone.\n\nConversely, checking only the slope bounds $\\frac{1}{2} X \\le Y \\le 2X$ falsely accepts $Q = (100, 100)$, where $a = b = 100/3 \\notin \\mathbb{Z}$. Both integrality and nonnegativity ($a, b \\in \\mathbb{Z}_{\\ge 0}$) must hold together.',
     relations: [{ kind: 'requires', target: '1/thm-1.12' }],
   },
   {
@@ -660,31 +1069,70 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Shifting every entry by +1',
+        whyMove: 'Adding $+1$ to all $20$ chosen entries shifts every sum $S$ by the fixed constant $+20$ (so the count of distinct sums never changes) and turns the smallest element $-1$ into $0$.',
+        lines: [
+          {
+            math: 'S = a(-1) + b(0) + c(4) \\qquad (a, b, c \\in \\mathbb{Z}_{\\ge 0},\\; a + b + c = 20)',
+            reason: 'Let $a, b, c$ count how many times we pick $-1, 0, 4$.',
+          },
+          {
+            math: 'T := S + 20 = a(0) + b(1) + c(5) = b + 5c \\qquad (b + c \\le 20,\\; 0 \\le T \\le 100)',
+            reason: 'The minimum is $0$ (all $0$s) and the maximum is $100$ (all $5$s), giving $101$ integer candidates in $[0, 100]$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a(-1) + b(0) + c(4) = S \\quad (a + b + c = 20,\\; a,b,c \\ge 0)',
           'T = S + 20 = b + 5c \\qquad (b, c \\ge 0,\\; b + c \\le 20,\\; T \\in [0, 100])',
         ],
-        note: 'Adding $1$ to each of the $20$ chosen terms replaces $\\{-1, 0, 4\\}$ by $\\{0, 1, 5\\}$ and shifts the sum to $T = S + 20 = b + 5c$, which ranges within the $101$ integers in $[0, 100]$.',
+        note: 'Because $T = S + 20$ is a bijection, counting reachable values of $S$ is identical to counting reachable values of $T = b + 5c$ inside the $101$ integers $[0, 100]$.',
         isKeyManipulation: true,
         tag: 'isi19-shift',
         chips: [{ text: '$T = b + 5c \\in [0, 100]$', tone: 'blue', tag: 'isi19-shift' }],
       },
       {
         label: '2. Measuring from the ceiling 100 via Frobenius (4, 5)',
-        math: [
-          '100 - T = 5(20 - c) - b = 5a + 4b \\quad (a, b \\ge 0,\\; a + b \\le 20)',
-          'g(4, 5) = 4\\cdot 5 - 4 - 5 = 11, \\qquad \\#\\text{gaps} = \\frac{(4-1)(5-1)}{2} = 6',
-          '\\text{Missing } u = 100 - T: \\quad \\{1, 2, 3, 6, 7, 11\\}',
+        whyMove: 'Near $T = 0$, $1$ is available so small sums have zero gaps; gaps can only occur near the ceiling $T = 100$, where trading a $5$ down to a $1$ costs $4$ and trading a $5$ down to $0$ costs $5$.',
+        lines: [
+          {
+            math: 'u := 100 - T = 5(20 - c) - b = 5(a + b) - b = 5a + 4b \\qquad (a, b \\ge 0,\\; a + b \\le 20)',
+            reason: 'Since $20 - c = a + b$, the deficit below $100$ is literally a two-coin combination of $4$ and $5$.',
+            highlight: true,
+          },
+          {
+            math: 'g(4, 5) = 4 \\cdot 5 - 4 - 5 = 11, \\qquad \\#\\text{gaps} = \\frac{(4 - 1)(5 - 1)}{2} = 6',
+            reason: 'By Frobenius (Thm 1.13), the $6$ missing deficits are $u \\in \\{1, 2, 3, 6, 7, 11\\}$.',
+          },
+          {
+            math: '0 \\le b \\le 4:\\; 5(a + b) = u + b \\le 100 + 4 = 104 \\implies 5(a + b) \\le 100 \\implies a + b \\le 20',
+            reason: 'Replacing $5$ fours by $4$ fives reduces $b$ into $[0, 4]$ while shrinking $a + b$, so the budget $a + b \\le 20$ never blocks any representable $u \\le 100$.',
+            highlight: true,
+          },
         ],
-        note: 'Writing $u = 100 - T = 5a + 4b$ reduces missing sums to Frobenius gaps of $(4, 5)$, provided the budget constraint $a + b \\le 20$ never blocks a representable $u \\le 100$.\n\nChoosing the representation with minimal $b \\in \\{0, 1, 2, 3, 4\\}$ makes $u + b = 5(a + b)$ a multiple of $5$ at most $104$, hence at most $100$. Thus $a + b \\le 20$ holds automatically, and all other values in $[0, 100]$ are attained.',
+        math: [
+          '100 - T = 5a + 4b \\quad (a, b \\ge 0,\\; a + b \\le 20)',
+          'g(4, 5) = 11, \\quad \\#\\text{gaps} = 6, \\quad \\text{Missing } u \\in \\{1, 2, 3, 6, 7, 11\\}',
+        ],
+        note: 'Verifying $a + b \\le 20$ is the crucial mathematical step: choosing the minimal $b \\in \\{0, 1, 2, 3, 4\\}$ guarantees $5(a + b) \\le 104$ and hence $a + b \\le 20$, so the exact $6$ gaps of $(4, 5)$ are the only missing values.',
         isKeyManipulation: true,
         tag: 'isi19-frob',
         chips: [{ text: 'Gaps of $4b+5a$: $\\{1,2,3,6,7,11\\}$', tone: 'gold', tag: 'isi19-frob' }],
       },
       {
         label: '3. Subtracting the 6 gaps from 101',
+        lines: [
+          {
+            math: '\\#\\{\\text{integers in } [0, 100]\\} = 100 - 0 + 1 = 101',
+            reason: 'Include both endpoints $0$ and $100$.',
+          },
+          {
+            math: '\\#\\text{achievable sums} = 101 - 6 = 95 \\qquad (\\text{Option C})',
+            reason: 'Every integer in $[0, 100]$ except $99, 98, 97, 94, 93, 89$ is achieved.',
+            highlight: true,
+          },
+        ],
         math: ['\\#\\text{achievable sums} = 101 - 6 = 95 \\quad (\\text{Option C})'],
-        note: 'Among the $101$ integers in $[0, 100]$, only the $6$ Frobenius gaps of $(4, 5)$ cannot be formed as $100 - T$, leaving $101 - 6 = 95$ achievable sums, which is Option (C).',
+        note: 'Subtracting the $6$ unreachable deficits from the $101$ integers in $[0, 100]$ leaves $95$ achievable sums, which is Option (C).',
         tag: 'isi19-ans',
         chips: [{ text: '$101 - 6 = 95$ (Option C)', tone: 'green', tag: 'isi19-ans' }],
       },
@@ -696,11 +1144,22 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Direct Frobenius reduction',
+            lines: [
+              {
+                math: 'S = 4c - a,\\; b = 20 - a - c \\ge 0 \\implies 80 - S = 4(20 - c) + a = 4(a + b) + a = 4b + 5a',
+                reason: 'Measures downward from the maximum $S = 80$ directly without shifting first.',
+              },
+              {
+                math: 'S \\in [-20, 80] \\;(101 \\text{ integers}) \\implies 101 - 6 = 95',
+                reason: 'Exact same $6$ Frobenius gaps of $(4, 5)$, giving $95$.',
+                highlight: true,
+              },
+            ],
             math: [
               'S = 4c - a,\\quad b = 20 - a - c \\ge 0 \\implies 80 - S = 4(20 - c) + a = 4b + 5a',
               'S \\in [-20, 80] \\;(101 \\text{ values}) \\setminus \\{80 - u : u \\in \\{1,2,3,6,7,11\\}\\} \\implies 101 - 6 = 95',
             ],
-            note: 'Setting $b = 20 - a - c \\ge 0$ rewrites $80 - S$ directly as $4b + 5a$ without shifting first, identifying the unreachable values in $[-20, 80]$ with the $6$ Frobenius gaps of $(4, 5)$ and yielding $101 - 6 = 95$.',
+            note: 'Measuring downward from $80$ yields $80 - S = 4b + 5a$ directly and recovers $101 - 6 = 95$.',
             isKeyManipulation: true,
           },
         ],
@@ -734,33 +1193,86 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Normalizing by h = gcd(x, y, z)',
+        whyMove: 'First divide out the triple GCD $h$: notice $h(y - x) = h^2(Y - X)$ and $hxyz = h^4 XYZ$, so $h$ automatically forms even powers and drops right out of the squareness problem.',
+        lines: [
+          {
+            math: 'x = hX,\\; y = hY,\\; z = hZ \\qquad (\\gcd(X, Y, Z) = 1)',
+            reason: 'Dividing by $h = \\gcd(x, y, z)$ leaves mutually coprime positive integers $(X, Y, Z)$.',
+          },
+          {
+            math: '\\frac{1}{X} - \\frac{1}{Y} = \\frac{1}{Z} \\iff Z(Y - X) = XY \\qquad (Y > X > 0)',
+            reason: 'Multiply through by $hXYZ > 0$; since $1/Z > 0$, we have $1/X > 1/Y$, so $Y > X$.',
+            highlight: true,
+          },
+        ],
         math: [
           'x = hX,\\; y = hY,\\; z = hZ \\quad (\\gcd(X, Y, Z) = 1)',
           '\\frac{1}{X} - \\frac{1}{Y} = \\frac{1}{Z} \\iff Z(Y - X) = XY',
         ],
-        note: 'Writing $(x, y, z) = (hX, hY, hZ)$ with $\\gcd(X, Y, Z) = 1$ gives $h(y - x) = h^2(Y - X)$ and $hxyz = h^4 XYZ$ (note $Y > X > 0$ since $1/x - 1/y = 1/z > 0$). Thus it suffices to show that $Y - X$ and $XYZ$ are both perfect squares.',
+        note: 'Remember that $(X, Y, Z)$ is only mutually coprime (not necessarily pairwise coprime, as in $(6, 10, 15)$), so we still need to pull out $d = \\gcd(X, Y)$ next.',
         tag: 'uk98-norm',
         chips: [{ text: '$Z(Y - X) = XY$', tone: 'blue', tag: 'uk98-norm' }],
       },
       {
         label: '2. Factoring out d = gcd(X, Y)',
+        whyMove: 'Write $X = du, Y = dv$ with $\\gcd(u, v) = 1$ to cancel one copy of $d$ and split $Z(v - u) = d\\,uv$ into two coprime pairs.',
+        lines: [
+          {
+            math: 'd := \\gcd(X, Y), \\qquad X = du,\\; Y = dv \\quad (\\gcd(u, v) = 1,\\; v > u)',
+            reason: 'Normalize $(X, Y)$ via Thm 1.8(b).',
+          },
+          {
+            math: 'Z \\cdot d(v - u) = d^2 uv \\xrightarrow{\\div d} Z(v - u) = d\\,uv',
+            reason: 'Cancel $d > 0$ from both sides.',
+            highlight: true,
+          },
+          {
+            math: '\\gcd(d, Z) = \\gcd(\\gcd(X, Y),\\; Z) = \\gcd(X, Y, Z) = 1',
+            reason: 'Associativity of GCD (L1.4(b)) proves $d$ and $Z$ are coprime.',
+          },
+          {
+            math: '\\gcd(v - u, u) = \\gcd(v, u) = 1,\\; \\gcd(v - u, v) = \\gcd(u, v) = 1 \\implies \\gcd(v - u,\\; uv) = 1',
+            reason: 'Lem 1.9 + Lem 1.16(a) prove $v - u$ and $uv$ are coprime.',
+          },
+        ],
         math: [
           'd = \\gcd(X, Y), \\quad X = du,\\; Y = dv \\quad (\\gcd(u, v) = 1)',
           'Z d(v - u) = d^2 uv \\iff Z(v - u) = d\\, uv',
           '\\gcd(d, Z) = 1 \\quad \\text{and} \\quad \\gcd(v - u,\\; uv) = 1',
         ],
-        note: 'Since $d$ divides both $X$ and $Y$ while $\\gcd(X, Y, Z) = 1$, we have $\\gcd(d, Z) = 1$. Likewise, $\\gcd(u, v) = 1$ implies $\\gcd(v - u, u) = \\gcd(v - u, v) = 1$, so $\\gcd(v - u, uv) = 1$.',
+        note: 'Now every factor on the left of $Z(v - u) = d\\,uv$ is coprime to one partner on the right, ready for Euclid’s Lemma.',
         isKeyManipulation: true,
         tag: 'uk98-cop',
         chips: [{ text: '$\\gcd(d, Z) = 1$', tone: 'gold', tag: 'uk98-cop' }],
       },
       {
         label: '3. Coprime equality forces both squares',
+        whyMove: 'In $Z(v - u) = d\\,uv$, use Euclid’s Lemma in both directions to prove $Z \\mid uv$ and $uv \\mid Z$, forcing $Z = uv$ and $d = v - u$ with zero prime factorization.',
+        lines: [
+          {
+            math: 'Z \\mid d\\,uv \\;\\land\\; \\gcd(Z, d) = 1 \\xrightarrow{\\text{Thm 1.8(d)}} Z \\mid uv',
+            reason: 'Euclid’s Lemma drops $d$.',
+          },
+          {
+            math: 'uv \\mid Z(v - u) \\;\\land\\; \\gcd(uv, v - u) = 1 \\xrightarrow{\\text{Thm 1.8(d)}} uv \\mid Z',
+            reason: 'Euclid’s Lemma drops $(v - u)$.',
+          },
+          {
+            math: 'Z > 0,\\; uv > 0 \\xrightarrow{\\text{Thm 1.5(e)}} Z = uv \\quad \\text{and} \\quad d = v - u',
+            reason: 'Substituting $Z = uv$ back into $Z(v - u) = d\\,uv$ immediately cancels $uv$ and leaves $d = v - u$.',
+            highlight: true,
+          },
+          {
+            math: 'h(y - x) = h^2 d(v - u) = (hd)^2, \\qquad hxyz = h^4 (du)(dv)(uv) = (h^2 duv)^2 = (hdz)^2',
+            reason: 'Check on $(6, 10, 15)$ ($h = 1, d = 2, u = 3, v = 5$): $1(10 - 6) = 4 = 2^2$, $1 \\cdot 6 \\cdot 10 \\cdot 15 = 900 = 30^2$.',
+            highlight: true,
+          },
+        ],
         math: [
           'Z(v - u) = d\\, uv \\implies Z = uv \\;\\text{ and }\\; d = v - u',
           'h(y - x) = h^2 d(v - u) = (hd)^2, \\qquad hxyz = h^4 (du)(dv)(uv) = (h^2 d u v)^2 = (h z d)^2',
         ],
-        note: 'In $Z(v - u) = d\\,uv$, we have $\\gcd(Z, d) = 1$ and $\\gcd(v - u, uv) = 1$ with all factors positive. By Euclid’s Lemma (Thm 1.8d), $Z \\mid uv$ and $uv \\mid Z$, so $Z = uv$ (whence $z = hZ = huv$) and $d = v - u$; substituting gives $h(y - x) = (hd)^2$ and $hxyz = (h^2 duv)^2 = (hdz)^2$.',
+        note: 'Pure Chapter 1 Euclid’s Lemma pins $Z = uv$ and $d = v - u$, proving both $h(y - x) = (hd)^2$ and $hxyz = (hdz)^2$ are perfect squares.',
         isKeyManipulation: true,
         tag: 'uk98-sq',
         chips: [{ text: '$h(y-x)=(hd)^2,\\; hxyz=(hzd)^2$', tone: 'green', tag: 'uk98-sq' }],
@@ -773,12 +1285,26 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Coprime square split',
+            lines: [
+              {
+                math: '\\frac{1}{y} + \\frac{1}{z} = \\frac{1}{x} \\iff x(y + z) = yz \\iff (y - x)(z - x) = x^2',
+                reason: 'Add $x^2$ to both sides of $yz - xy - xz = 0$ to factor.',
+              },
+              {
+                math: '(Y - X)(Z - X) = X^2, \\qquad g := \\gcd(Y - X,\\; Z - X) \\implies g^2 \\mid X^2 \\implies g \\mid X, Y, Z \\implies g = 1',
+                reason: 'Since $g^2 \\mid X^2$ forces $g \\mid X$ (by dividing by $\\gcd(g, X)$), $g$ divides $X, Y, Z$, so $g = 1$.',
+                highlight: true,
+              },
+              {
+                math: 'Y - X = d^2,\\; Z - X = e^2,\\; X = de \\implies h(y - x) = (hd)^2,\\; hxyz = \\bigl(h^2 de(d + e)\\bigr)^2',
+                reason: 'Coprime positive factors whose product is a square must each be squares (formalized in Ch. 2, Thm 2.7).',
+              },
+            ],
             math: [
               '\\frac{1}{y} + \\frac{1}{z} = \\frac{1}{x} \\iff (y - x)(z - x) = x^2',
-              '\\text{Divide by } h^2: \\quad (Y - X)(Z - X) = X^2, \\qquad g = \\gcd(Y - X,\\; Z - X) \\implies g^2 \\mid X^2 \\implies g \\mid X, Y, Z \\implies g = 1',
-              '\\implies Y - X = d^2,\\; Z - X = e^2,\\; X = de \\implies h(y - x) = (hd)^2,\\; hxyz = \\big(h^2 de(d+e)\\big)^2',
+              '(Y - X)(Z - X) = X^2,\\; \\gcd(Y - X, Z - X) = 1 \\implies Y - X = d^2,\\; Z - X = e^2,\\; X = de',
             ],
-            note: 'Since $1/x = 1/y + 1/z$ exceeds both $1/y$ and $1/z$, we have $Y > X$ and $Z > X$. Let $g = \\gcd(Y - X, Z - X)$. Then $g^2 \\mid (Y - X)(Z - X) = X^2$ implies $g \\mid X$, hence $g \\mid Y$ and $g \\mid Z$, forcing $g \\mid \\gcd(X, Y, Z) = 1$.\n\nBecause $Y - X$ and $Z - X$ are coprime positive integers whose product is $X^2$, both are perfect squares, giving $h(y - x) = (hd)^2$ and $hxyz = (h^2 de(d + e))^2$.',
+            note: 'Rewriting the equation as $(Y - X)(Z - X) = X^2$ with coprime positive factors immediately gives $Y - X = d^2, Z - X = e^2, X = de$, confirming both squares.',
             isKeyManipulation: true,
           },
         ],
@@ -813,26 +1339,61 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Eliminating (n+1)! to expose n in part (a)',
+        whyMove: 'Since $(n + 1)! = (n + 1) \\cdot n!$, multiply $(n! + 1)$ by $(n + 1)$ and subtract it from $(n + 1)! + 1$ so the huge factorial vanishes completely.',
+        lines: [
+          {
+            math: '\\bigl((n + 1)! + 1\\bigr) - (n + 1)(n! + 1) = (n + 1)! + 1 - (n + 1)! - n - 1 = -n',
+            reason: 'Both $(n + 1)!$ and $1$ cancel out, leaving just $-n$.',
+          },
+          {
+            math: '\\gcd\\bigl(n! + 1,\\; (n + 1)! + 1\\bigr) = \\gcd(n! + 1,\\; -n) = \\gcd(n! + 1,\\; n)',
+            reason: 'Apply Lem 1.9 and sign invariance (Def 1.6).',
+            highlight: true,
+          },
+        ],
         math: [
           '(n+1)! + 1 - (n+1)(n! + 1) = (n+1)! + 1 - (n+1)! - (n+1) = -n',
           '\\gcd(n! + 1,\\; (n+1)! + 1) = \\gcd(n! + 1,\\; n)',
         ],
-        note: 'Multiplying $n! + 1$ by $n + 1$ matches the leading factorial $(n + 1)!$, so subtracting $(n + 1)(n! + 1)$ from $(n + 1)! + 1$ via Lemma 1.9 reduces the $\\gcd$ to $\\gcd(n! + 1, n)$.',
+        note: 'One Euclidean subtraction eliminates $(n + 1)!$ and reduces the pair cleanly to $\\gcd(n! + 1, n)$.',
         isKeyManipulation: true,
         tag: 'fac-a',
         chips: [{ text: '$\\gcd(n!+1,\\, n)$', tone: 'blue', tag: 'fac-a' }],
       },
       {
         label: '2. Reducing the remainder using n | n! in part (a)',
+        lines: [
+          {
+            math: 'n \\ge 1 \\implies n! = n \\cdot (n - 1)! \\implies n \\mid n!',
+            reason: 'Every positive integer $n$ is the final factor inside $n!$.',
+          },
+          {
+            math: '\\gcd(n! + 1,\\; n) = \\gcd\\bigl((n! + 1) - n!,\\; n\\bigr) = \\gcd(1, n) = 1',
+            reason: 'Subtract the multiple $n!$ of $n$ via Lem 1.9 to reach $\\gcd(1, n) = 1$.',
+            highlight: true,
+          },
+        ],
         math: ['n \\mid n! \\implies \\gcd(n! + 1,\\; n) = \\gcd((n! + 1) - n!,\\; n) = \\gcd(1, n) = 1'],
-        note: 'Because $n$ divides $n!$ for every positive integer $n$, subtracting $n!$ inside the first entry reduces $\\gcd(n! + 1, n)$ directly to $\\gcd(1, n) = 1$.',
+        note: 'Dropping $n!$ via Lemma 1.9 finishes part (a) in one line, proving $\\gcd(n! + 1, (n + 1)! + 1) = 1$ for every $n \\ge 1$.',
         tag: 'fac-done',
         chips: [{ text: '$\\gcd(1, n) = 1$', tone: 'gold', tag: 'fac-done' }],
       },
       {
         label: '3. Linear combination for IMO 1959 P1 in part (b)',
+        whyMove: 'Match the $n$-coefficients $12$ and $30$ at their $\\operatorname{lcm}(12, 30) = 60$: multiply $12n + 1$ by $5$ and $30n + 2$ by $2$, then subtract.',
+        lines: [
+          {
+            math: '5(12n + 1) - 2(30n + 2) = (60n + 5) - (60n + 4) = 1',
+            reason: 'Exhibits $1$ as an integer linear combination of $12n + 1$ and $30n + 2$.',
+            highlight: true,
+          },
+          {
+            math: '\\gcd(12n + 1,\\; 30n + 2) = 1, \\qquad 30n + 2 \\neq 0 \\; (\\text{since } 30 \\nmid 2)',
+            reason: 'By Thm 1.8(a), the numerator and nonzero denominator are coprime for every $n \\in \\mathbb{Z}$.',
+          },
+        ],
         math: ['5(12n + 1) - 2(30n + 2) = (60n + 5) - (60n + 4) = 1', '\\therefore\\; \\gcd(12n + 1,\\; 30n + 2) = 1'],
-        note: 'Matching the $n$-coefficients at $60n$ gives $5(12n + 1) - 2(30n + 2) = 1$. By Theorem 1.8(a), this Bézout identity implies $\\gcd(12n + 1, 30n + 2) = 1$, so the fraction is irreducible for every integer $n$.',
+        note: 'Because $5(12n + 1) - 2(30n + 2) = 1$ and $30n + 2 \\neq 0$ for all $n \\in \\mathbb{Z}$, the fraction $(12n + 1)/(30n + 2)$ is always defined and irreducible.',
         isKeyManipulation: true,
         tag: 'fac-b',
         chips: [{ text: '$5(12n+1) - 2(30n+2) = 1$', tone: 'green', tag: 'fac-b' }],
@@ -869,30 +1430,75 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Showing d₁ and d₂ are coprime divisors of m - n',
+        whyMove: 'To bound $\\operatorname{lcm}(m, n) = mn/d_1$ and $\\operatorname{lcm}(m + 1, n + 1) = (m + 1)(n + 1)/d_2$ from below, we need an upper bound on the denominators $d_1$ and $d_2$. Notice that shifting both inputs by $+1$ leaves the difference $m - n$ invariant.',
+        lines: [
+          {
+            math: 'd_1 := \\gcd(m, n) \\implies d_1 \\mid m,\\; d_1 \\mid n \\xrightarrow{\\text{Thm 1.5(g)}} d_1 \\mid (m - n)',
+            reason: 'Any common divisor of $m$ and $n$ divides their difference.',
+          },
+          {
+            math: 'd_2 := \\gcd(m + 1, n + 1) \\implies d_2 \\mid (m + 1),\\; d_2 \\mid (n + 1) \\xrightarrow{\\text{Thm 1.5(g)}} d_2 \\mid \\bigl((m + 1) - (n + 1)\\bigr) = m - n',
+            reason: 'Both GCDs divide the exact same positive integer $m - n$.',
+          },
+          {
+            math: 'g \\mid d_1,\\; g \\mid d_2 \\implies g \\mid m,\\; g \\mid (m + 1) \\implies g \\mid \\bigl((m + 1) - m\\bigr) = 1 \\implies \\gcd(d_1, d_2) = 1',
+            reason: 'Consecutive integers $m$ and $m + 1$ are coprime, so $d_1$ and $d_2$ share no factor $> 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           'd_1 = \\gcd(m, n) \\mid (m - n), \\qquad d_2 = \\gcd(m+1, n+1) \\mid \\big((m+1)-(n+1)\\big) = m - n',
           '\\gcd(d_1, d_2) \\mid \\gcd(m, m+1) = 1 \\implies \\gcd(d_1, d_2) = 1',
         ],
-        note: 'Both $d_1 = \\gcd(m, n)$ and $d_2 = \\gcd(m + 1, n + 1)$ divide the fixed difference $(m + 1) - (n + 1) = m - n$. Moreover, $d_1 \\mid m$ and $d_2 \\mid (m + 1)$, so any common divisor of $d_1$ and $d_2$ divides $\\gcd(m, m + 1) = 1$, proving $\\gcd(d_1, d_2) = 1$.',
+        note: 'Both $d_1$ and $d_2$ divide the invariant difference $m - n$, and because $d_1 \\mid m$ while $d_2 \\mid (m + 1)$, they are forced to be coprime.',
         isKeyManipulation: true,
         tag: 'stp-cop',
         chips: [{ text: '$\\gcd(d_1, d_2) = 1$', tone: 'blue', tag: 'stp-cop' }],
       },
       {
         label: '2. Product divisibility gives d₁ d₂ ≤ m - n',
-        math: ['d_1 \\mid (m - n),\\; d_2 \\mid (m - n),\\; \\gcd(d_1, d_2) = 1 \\xrightarrow{\\text{Thm 1.8c}} d_1 d_2 \\mid (m - n) \\implies d_1 d_2 \\le m - n'],
-        note: 'Because $d_1$ and $d_2$ are coprime divisors of the positive integer $m - n$, Theorem 1.8c implies $d_1 d_2 \\mid (m - n)$. The divisibility size bound in Theorem 1.5f then yields $d_1 d_2 \\le m - n$.',
+        whyMove: 'Two coprime divisors of the same positive integer $m - n$ multiply to divide $m - n$, turning divisibility into the sharp size bound $d_1 d_2 \\le m - n$.',
+        lines: [
+          {
+            math: 'd_1 \\mid (m - n), \\quad d_2 \\mid (m - n), \\quad \\gcd(d_1, d_2) = 1 \\xrightarrow{\\text{Thm 1.8(c)}} d_1 d_2 \\mid (m - n)',
+            reason: 'Coprime divisors upgrade to product divisibility.',
+          },
+          {
+            math: 'm > n \\implies m - n > 0 \\xrightarrow{\\text{Thm 1.5(f)}} d_1 d_2 \\le m - n',
+            reason: 'Every positive divisor of a positive integer is at most that integer.',
+            highlight: true,
+          },
+        ],
+        math: ['d_1 \\mid (m - n),\\; d_2 \\mid (m - n),\\; \\gcd(d_1, d_2) = 1 \\xrightarrow{\\text{Thm 1.8(c)}} d_1 d_2 \\mid (m - n) \\implies d_1 d_2 \\le m - n'],
+        note: 'Theorem 1.8(c) combines the two coprime divisors into $d_1 d_2 \\mid (m - n)$, and positivity $m - n > 0$ turns divisibility into the upper bound $d_1 d_2 \\le m - n$.',
         isKeyManipulation: true,
         tag: 'stp-prod',
         chips: [{ text: '$d_1 d_2 \\le m - n$', tone: 'gold', tag: 'stp-prod' }],
       },
       {
         label: '3. Finishing with AM–GM',
+        whyMove: 'Convert both $\\operatorname{lcm}$ terms to fractions via Theorem 1.11(b), drop $(m + 1)(n + 1)$ strictly to $mn$, and apply AM–GM to pair $d_1$ and $d_2$ into $d_1 d_2$.',
+        lines: [
+          {
+            math: '\\operatorname{lcm}(m, n) + \\operatorname{lcm}(m + 1, n + 1) = \\frac{mn}{d_1} + \\frac{(m + 1)(n + 1)}{d_2}',
+            reason: 'Apply $\\operatorname{lcm}(a, b) = ab / \\gcd(a, b)$ (Thm 1.11(b)).',
+          },
+          {
+            math: '\\frac{mn}{d_1} + \\frac{(m + 1)(n + 1)}{d_2} > \\frac{mn}{d_1} + \\frac{mn}{d_2}',
+            reason: 'Since $m, n, d_2 > 0$ and $(m + 1)(n + 1) = mn + m + n + 1 > mn$, this step is strictly $>$.',
+            highlight: true,
+          },
+          {
+            math: '\\frac{mn}{d_1} + \\frac{mn}{d_2} \\stackrel{\\text{AM–GM}}{\\ge} 2\\sqrt{\\frac{mn}{d_1} \\cdot \\frac{mn}{d_2}} = \\frac{2mn}{\\sqrt{d_1 d_2}} \\ge \\frac{2mn}{\\sqrt{m - n}}',
+            reason: 'Use $d_1 d_2 \\le m - n$ in the denominator to obtain the target lower bound.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\operatorname{lcm}(m, n) + \\operatorname{lcm}(m+1, n+1) = \\frac{mn}{d_1} + \\frac{(m+1)(n+1)}{d_2} > \\frac{mn}{d_1} + \\frac{mn}{d_2}',
           '\\stackrel{\\text{AM–GM}}{\\ge} 2\\sqrt{\\frac{m^2 n^2}{d_1 d_2}} = \\frac{2mn}{\\sqrt{d_1 d_2}} \\ge \\frac{2mn}{\\sqrt{m - n}}',
         ],
-        note: 'Replacing $(m + 1)(n + 1)$ by the strictly smaller product $mn$ yields a strict inequality, and AM–GM bounds $\\frac{mn}{d_1} + \\frac{mn}{d_2}$ below by $\\frac{2mn}{\\sqrt{d_1 d_2}} \\ge \\frac{2mn}{\\sqrt{m - n}}$.',
+        note: 'Replacing $(m + 1)(n + 1)$ by the strictly smaller product $mn$ yields the strict sign $>$, and AM–GM plus $d_1 d_2 \\le m - n$ completes the proof.',
         tag: 'stp-amgm',
         chips: [{ text: '$> \\frac{2mn}{\\sqrt{d_1 d_2}} \\ge \\frac{2mn}{\\sqrt{m-n}}$', tone: 'green', tag: 'stp-amgm' }],
       },
@@ -926,38 +1532,79 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Sylvester recurrence via Euclidean reduction',
+        whyMove: 'Any earlier term $s_i$ ($1 \\le i \\le k$) is an explicit factor inside the product $s_1 \\cdots s_k$, so Lemma 1.9 drops the entire product in one subtraction.',
+        lines: [
+          {
+            math: 's_1 = 2,\\; s_2 = 3,\\; s_3 = 7,\\; s_4 = 43, \\qquad s_{k+1} = s_1 s_2 \\cdots s_k + 1',
+            reason: 'Check small terms: $2 + 1 = 3$, $2 \\cdot 3 + 1 = 7$, $2 \\cdot 3 \\cdot 7 + 1 = 43$.',
+          },
+          {
+            math: '1 \\le i \\le k \\implies s_i \\mid (s_1 s_2 \\cdots s_k)',
+            reason: 'Write $s_1 s_2 \\cdots s_k = q \\cdot s_i$ for an integer $q$.',
+          },
+          {
+            math: '\\gcd(s_{k+1},\\; s_i) = \\gcd(q s_i + 1,\\; s_i) \\stackrel{\\text{Lem 1.9}}{=} \\gcd(1,\\; s_i) = 1',
+            reason: 'Subtracting $q s_i$ leaves $\\gcd(1, s_i) = 1$ for every $1 \\le i \\le k$, with zero mention of primes.',
+            highlight: true,
+          },
+        ],
         math: [
           's_1 = 2, \\quad s_2 = 3, \\quad s_3 = 7, \\quad s_4 = 43, \\quad s_{k+1} = s_1 s_2 \\cdots s_k + 1 = s_k^2 - s_k + 1',
           '1 \\le i \\le k \\implies \\gcd(s_{k+1}, s_i) = \\gcd(s_1\\cdots s_k + 1,\\; s_i) = \\gcd(1, s_i) = 1',
         ],
-        note: 'For any $1 \\le i \\le k$, the product $s_1 \\cdots s_k$ is a multiple of $s_i$, so subtracting it via Lemma 1.9 reduces $\\gcd(s_{k+1}, s_i)$ to $\\gcd(1, s_i) = 1$ without mentioning primes.',
+        note: 'Because $s_i$ divides $s_1 \\cdots s_k$ for every $1 \\le i \\le k$, Lemma 1.9 shrinks $\\gcd(s_{k+1}, s_i)$ to $\\gcd(1, s_i) = 1$, proving pairwise coprimality directly.',
         isKeyManipulation: true,
         tag: 'syl-euclid',
         chips: [{ text: '$\\gcd(s_{k+1}, s_i) = \\gcd(1, s_i) = 1$', tone: 'blue', tag: 'syl-euclid' }],
       },
       {
         label: '2. Goldbach product identity for Fermat numbers',
+        whyMove: 'Multiply $F_0 F_1 \\cdots F_{n-1}$ by the harmless factor $2 - 1 = 1$ to trigger a difference-of-squares chain reaction $(x - 1)(x + 1) = x^2 - 1$ all the way to $F_n - 2$.',
+        lines: [
+          {
+            math: 'F_0 F_1 \\cdots F_{n-1} = (2 - 1)(2 + 1)(2^2 + 1)(2^4 + 1)\\cdots(2^{2^{n-1}} + 1)',
+            reason: 'Insert $(2 - 1) = 1$ at the front (check $n = 1$: $F_0 = 3 = 2^2 - 1 = F_1 - 2$).',
+          },
+          {
+            math: '(2 - 1)(2 + 1) = 2^2 - 1,\\quad (2^2 - 1)(2^2 + 1) = 2^4 - 1,\\; \\dots \\implies F_0 F_1 \\cdots F_{n-1} = 2^{2^n} - 1 = F_n - 2',
+            reason: 'Induction step: $(2^{2^k} - 1)(2^{2^k} + 1) = 2^{2^{k+1}} - 1$, giving $F_n = F_0 F_1 \\cdots F_{n-1} + 2$.',
+            highlight: true,
+          },
+          {
+            math: '0 \\le i < n \\implies \\gcd(F_n,\\; F_i) = \\gcd(F_0\\cdots F_{n-1} + 2,\\; F_i) \\stackrel{\\text{Lem 1.9}}{=} \\gcd(2,\\; F_i) = 1',
+            reason: 'Since $2^i \\ge 1$, $2 \\mid 2^{2^i}$, so every $F_i = 2^{2^i} + 1$ is odd and coprime to $2$.',
+            highlight: true,
+          },
+        ],
         math: [
           'F_0 F_1 \\cdots F_{n-1} = (2 - 1)(2 + 1)(2^2 + 1)\\cdots(2^{2^{n-1}} + 1) = 2^{2^n} - 1 = F_n - 2',
           '0 \\le i < n \\implies \\gcd(F_n, F_i) = \\gcd(F_0\\cdots F_{n-1} + 2,\\; F_i) = \\gcd(2, F_i) = 1',
         ],
-        note: 'Multiplying $F_0 F_1 \\cdots F_{n-1}$ by $(2 - 1) = 1$ telescopes by repeated difference of squares to $2^{2^n} - 1 = F_n - 2$. For $0 \\le i < n$, Lemma 1.9 gives $\\gcd(F_n, F_i) = \\gcd(2, F_i)$, which equals $1$ because every Fermat number $F_i = 2^{2^i} + 1$ is odd.',
+        note: 'Inserting $(2 - 1) = 1$ telescopes $F_0 \\cdots F_{n-1}$ to $F_n - 2$ by induction. Lemma 1.9 then yields $\\gcd(F_n, F_i) = \\gcd(2, F_i) = 1$ because every Fermat number $F_i$ is odd.',
         isKeyManipulation: true,
         tag: 'fermat-goldbach',
         chips: [{ text: '$F_n = F_0\\cdots F_{n-1} + 2$', tone: 'gold', tag: 'fermat-goldbach' }],
       },
       {
         label: '3. Transferring to any strong divisibility sequence',
+        whyMove: 'Now that we already own an infinite pairwise coprime sequence $\\{s_k\\}$, plug its terms into the indices of $\\{u_m\\}$ so the strong divisibility law copies pairwise coprimality across.',
+        lines: [
+          {
+            math: '\\forall\\, i < j:\\; \\gcd(s_i, s_j) = 1 \\implies \\gcd(u_{s_i},\\; u_{s_j}) = u_{\\gcd(s_i, s_j)} = u_1 = 1',
+            reason: 'Works immediately for Mersenne numbers $2^m - 1$ (Lem 1.17) and Fibonacci numbers $F_m$ (Lem 1.18).',
+            highlight: true,
+          },
+        ],
         math: [
           '\\gcd(u_{s_i}, u_{s_j}) = u_{\\gcd(s_i, s_j)} = u_1 = 1 \\qquad (\\forall\\, i < j)',
         ],
-        note: 'Indexing a strong divisibility sequence by Sylvester’s pairwise coprime terms gives $\\gcd(u_{s_i}, u_{s_j}) = u_{\\gcd(s_i, s_j)} = u_1 = 1$. This produces infinite pairwise coprime subsequences of Mersenne numbers (Lem 1.17) or Fibonacci numbers (Lem 1.18) using only Chapter 1 tools.',
+        note: 'Indexing any strong divisibility sequence by Sylvester’s terms (or Fermat’s terms) produces an infinite pairwise coprime subsequence using purely Chapter 1 tools.',
         tag: 'sds-transfer',
         chips: [{ text: 'Coprime indices $\\implies$ coprime values', tone: 'green', tag: 'sds-transfer' }],
       },
     ],
     takeaway:
-      'To construct an infinite pairwise coprime sequence directly, arrange for $a_{k+1} \\equiv 1$ (or $a_{k+1} \\equiv 2$ with all terms odd) modulo the product of prior terms; substituting such indices into any strong divisibility sequence transfers pairwise coprimality.',
+      'To build an infinite pairwise coprime sequence directly without primes, arrange for $a_{k+1} = a_1 \\cdots a_k + 1$ (or $a_1 \\cdots a_k + 2$ with every term odd); substituting those terms as indices transfers pairwise coprimality to any strong divisibility sequence.',
     pitfall:
       'In Goldbach’s proof for Fermat numbers, do not stop at $\\gcd(F_n, F_i) = \\gcd(2, F_i)$ without noting that every $F_i = 2^{2^i} + 1$ is odd; if the terms were even, the $\\gcd$ would be $2$ rather than $1$.',
     relations: [
@@ -988,35 +1635,79 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Strengthening the induction to include 0',
+        whyMove: 'Adding a new positive integer to an existing set is hard because it must satisfy $(a - b)^2 \\mid ab$ against every old element at once. Adding $0$ is completely free because $(x - 0)^2 = x^2$ divides $x \\cdot 0 = 0$ for every nonzero $x$.',
+        lines: [
+          {
+            math: 'P(k):\\; \\exists\\, T_k = \\{x_1, \\dots, x_k\\} \\subset \\mathbb{Z}_{\\ge 0} \\text{ of } k \\text{ distinct integers with } 0 \\in T_k \\text{ and } (x_i - x_j)^2 \\mid x_i x_j \\; (i \\neq j)',
+            reason: 'Strengthen the inductive claim so we build a set of size $k$ containing $0$, then discard $0$ at $k = n + 1$.',
+          },
+          {
+            math: '\\text{Base } k = 2:\\; T_2 = \\{0, 1\\}, \\qquad (1 - 0)^2 = 1 \\mid 0 \\cdot 1 = 0',
+            reason: 'Two distinct elements in $\\mathbb{Z}_{\\ge 0}$, with $0 \\in T_2$ and the single pair verified.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{Construct } T_k = \\{x_1, \\dots, x_k\\} \\subset \\mathbb{Z}_{\\ge 0} \\text{ with } (x_i - x_j)^2 \\mid x_i x_j \\; (i \\neq j)',
           '\\text{Base } k = 2: \\quad T_2 = \\{0, 1\\} \\quad ((1-0)^2 = 1 \\mid 0)',
         ],
-        note: 'Including $0$ in the inductive hypothesis (building a set $T_k$ of $k$ distinct nonnegative integers) gives a free new element at every step, since $(x - 0)^2 = x^2$ divides $x \\cdot 0 = 0$ for every integer $x$. Starting from $T_2 = \\{0, 1\\}$, we build $T_{n+1} \\subset \\mathbb{Z}_{\\ge 0}$ and discard $0$ at the end.',
+        note: 'Strengthening the induction to keep $0 \\in T_k \\subset \\mathbb{Z}_{\\ge 0}$ lets us grow the set by one element at every step, build $T_{n+1}$, and simply discard $0$ at the very end.',
         isKeyManipulation: true,
         tag: 'usa-base',
         chips: [{ text: 'Adjoin $0$: $(x-0)^2 \\mid 0$', tone: 'blue', tag: 'usa-base' }],
       },
       {
         label: '2. Shifting by L and adjoining 0',
+        whyMove: 'Slide every element of $T_k$ up by the same positive constant $L$ so every pairwise difference $x_i - x_j$ stays unchanged and $0$ becomes vacant again. Pick $L$ divisible by every $(x_i - x_j)^2$ so the product divisibility survives the shift.',
+        lines: [
+          {
+            math: 'L := \\prod_{1 \\le i < j \\le k} (x_i - x_j)^2 > 0',
+            reason: 'Since all $x_i$ are distinct, every $(x_i - x_j)^2 \\ge 1$, so $L$ is a positive common multiple of all $(x_i - x_j)^2$.',
+          },
+          {
+            math: 'T_{k+1} := \\{0\\} \\cup \\{x_1 + L,\\; x_2 + L,\\; \\dots,\\; x_k + L\\}',
+            reason: 'Every $x_i \\ge 0$ gives $x_i + L \\ge L > 0$ (none equals $0$), and $x_i + L = x_j + L \\implies x_i = x_j$, so $|T_{k+1}| = k + 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           'L = \\prod_{1 \\le i < j \\le k} (x_i - x_j)^2 \\quad (\\text{or } \\operatorname{lcm}_{i<j} (x_i - x_j)^2)',
           'T_{k+1} = \\{0\\} \\cup \\{x_1 + L,\\; x_2 + L,\\; \\dots,\\; x_k + L\\}',
         ],
-        note: 'Since $L > 0$ and every $x_i \\ge 0$, the shifted elements $x_i + L$ are distinct strictly positive integers, so adjoining $0$ produces a set $T_{k+1} \\subset \\mathbb{Z}_{\\ge 0}$ of size $k + 1$.',
+        note: 'Check on $T_2 = \\{0, 1\\}$: $L = 1$, giving $T_3 = \\{0, 1, 2\\}$; next $L = 1^2 \\cdot 2^2 \\cdot 1^2 = 4$, giving $T_4 = \\{0, 4, 5, 6\\}$ (check $(6 - 4)^2 = 4 \\mid 24$, $(5 - 4)^2 = 1 \\mid 20$, $(6 - 5)^2 = 1 \\mid 30$).',
         isKeyManipulation: true,
         tag: 'usa-shift',
         chips: [{ text: '$T_{k+1} = \\{0\\} \\cup (T_k + L)$', tone: 'gold', tag: 'usa-shift' }],
       },
       {
         label: '3. Verifying all pairs and dropping 0',
+        whyMove: 'Verify the two kinds of pairs in $T_{k+1}$ using pure Chapter 1 linear-combination divisibility (Theorem 1.5(g)), then drop $0$ from $T_{n+1}$.',
+        lines: [
+          {
+            math: '\\text{Pair } (0,\\; x_i + L): \\quad (x_i + L - 0)^2 = (x_i + L)^2 > 0 \\implies (x_i + L)^2 \\mid 0 \\cdot (x_i + L) = 0',
+            reason: 'Every nonzero integer divides $0$.',
+          },
+          {
+            math: '\\text{Pair } (x_i + L,\\; x_j + L): \\quad \\bigl((x_i + L) - (x_j + L)\\bigr)^2 = (x_i - x_j)^2',
+            reason: 'Shifting both numbers by $L$ leaves their difference untouched.',
+          },
+          {
+            math: '(x_i + L)(x_j + L) = x_i x_j + L(x_i + x_j + L)',
+            reason: 'By induction $(x_i - x_j)^2 \\mid x_i x_j$, and by choice of $L$, $(x_i - x_j)^2 \\mid L$, so Thm 1.5(g) gives $(x_i - x_j)^2 \\mid (x_i + L)(x_j + L)$.',
+            highlight: true,
+          },
+          {
+            math: 'S := T_{n+1} \\setminus \\{0\\} \\implies |S| = n,\\quad S \\subset \\mathbb{Z}_{>0}',
+            reason: 'Because $0 \\in T_{n+1}$ and all remaining elements are strictly positive, $S$ has size $n$ and satisfies $(a - b)^2 \\mid ab$ for all distinct $a, b \\in S$.',
+            highlight: true,
+          },
+        ],
         math: [
-          '\\text{Pair } (0, x_i + L): \\quad (x_i + L)^2 \\mid 0 \\; \\checkmark',
-          '\\text{Pair } (x_i + L, x_j + L): \\quad \\big((x_i+L)-(x_j+L)\\big)^2 = (x_i - x_j)^2',
-          '(x_i + L)(x_j + L) = \\underbrace{x_i x_j}_{\\text{div by }(x_i-x_j)^2} + L(x_i + x_j + L) \\equiv 0 \\pmod{(x_i - x_j)^2}',
+          '\\text{Pair } (0, x_i + L): \\quad (x_i + L)^2 \\mid 0',
+          '\\text{Pair } (x_i + L, x_j + L): \\quad (x_i - x_j)^2 \\mid x_i x_j \\;\\land\\; (x_i - x_j)^2 \\mid L \\implies (x_i - x_j)^2 \\mid \\bigl(x_i x_j + L(x_i + x_j + L)\\bigr)',
           '\\text{Finally take } S = T_{n+1} \\setminus \\{0\\} \\quad (|S| = n,\\; S \\subset \\mathbb{Z}_{>0})',
         ],
-        note: 'Any pair involving $0$ satisfies $(x_i + L)^2 \\mid 0$. For two shifted elements, the difference is unchanged and $(x_i + L)(x_j + L) = x_i x_j + L(x_i + x_j + L)$ is divisible by $(x_i - x_j)^2$ because both $x_i x_j$ and $L$ are. Finally, $S = T_{n+1} \\setminus \\{0\\}$ consists of $n$ positive integers.',
+        note: 'Pure Chapter 1 divisibility (Thm 1.5(g)) verifies every pair in $T_{k+1}$ without needing modular notation, and discarding $0$ from $T_{n+1}$ leaves $n$ positive integers.',
         tag: 'usa-fin',
         chips: [{ text: '$S = T_{n+1} \\setminus \\{0\\}$', tone: 'green', tag: 'usa-fin' }],
       },
@@ -1046,55 +1737,111 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     statement:
       'Prove that for any positive integers $m, n$, the partial harmonic sum $H = \\frac{1}{m} + \\frac{1}{m+1} + \\dots + \\frac{1}{m+n}$ is never an integer.',
     hint:
-      'Test small ranges like $\\frac{1}{3} + \\frac{1}{4} + \\frac{1}{5}$ and look at the largest power of $2$ dividing any denominator. Check whether two integers in $[m, m + n]$ can tie for that highest $2$-adic exponent.',
+      'Test small ranges like $\\frac{1}{3} + \\frac{1}{4} + \\frac{1}{5}$ and look at the largest power of $2$ dividing any denominator. Check whether two integers in $[m, m + n]$ can tie for that highest power of $2$.',
     keyIdea:
       'When adding fractions $1/j$ over consecutive integers, test a small interval like $1/3 + 1/4 + 1/5$. The unique denominator $4$ carries the highest power of $2$, so clearing all smaller powers of $2$ and all odd factors leaves a single half-integer term.\n\nThe core question is whether the maximal power of $2$ in $[m, m + n]$ is always attained uniquely.',
     steps: [
       {
         label: '1. Inspecting powers of 2 in [m, m+n]',
+        whyMove: 'To prove a sum of fractions is not an integer, look for one special denominator that survives after we clear all other denominators. Pull out as many factors of $2$ as possible from each denominator $j$.',
+        lines: [
+          {
+            math: '\\text{Write each } j \\in [m, m + n] \\text{ as } j = 2^e u \\; (e \\ge 0,\\; u \\text{ odd}), \\quad \\text{denote } v_2(j) := e',
+            reason: 'By repeated halving (Strong Induction, Thm 1.2), every positive integer splits uniquely into a power of $2$ times an odd part.',
+          },
+          {
+            math: 'n \\ge 1 \\implies |[m, m + n]| = n + 1 \\ge 2 \\implies k := \\max\\{v_2(j) : m \\le j \\le m + n\\} \\ge 1',
+            reason: 'Any two consecutive integers include an even number, so the highest power of $2$ in the interval satisfies $k \\ge 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           'H = \\sum_{j=m}^{m+n} \\frac{1}{j} \\quad (n \\ge 1 \\implies |[m, m+n]| = n + 1 \\ge 2)',
           'k = \\max\\{v_2(j) : m \\le j \\le m + n\\} \\ge 1',
         ],
-        note: 'Any interval $[m, m + n]$ of length $\\ge 2$ contains at least one even integer, so the maximum $2$-adic valuation $k = \\max v_2(j)$ across the denominators is at least $1$.',
+        note: 'Defining $v_2(j)$ as the largest exponent $e$ with $2^e \\mid j$, any interval $[m, m + n]$ with $n \\ge 1$ contains at least one even integer, so its maximum $k = \\max v_2(j)$ is at least $1$.',
         tag: 'int',
         chips: [{ text: '$k = \\max v_2(j) \\ge 1$', tone: 'blue', tag: 'int' }],
       },
       {
         label: '2. Uniqueness of the maximal power of 2',
+        whyMove: 'If two denominators tied for the highest power $2^k$, their two halves could add up to an integer ($\\frac{1}{2} + \\frac{1}{2} = 1$). Prove no tie can happen because an even integer always sits strictly between two distinct odd integers.',
+        lines: [
+          {
+            math: '\\text{Suppose } m \\le j_1 < j_2 \\le m + n \\text{ both satisfy } v_2(j_1) = v_2(j_2) = k',
+            reason: 'Write $j_1 = 2^k a$ and $j_2 = 2^k b$ with $a < b$ both odd positive integers.',
+          },
+          {
+            math: 'a < b \\text{ both odd} \\implies b \\ge a + 2 \\implies a < a + 1 < b \\;\\text{ with } a + 1 \\text{ even}',
+            reason: 'Adding $1$ to an odd integer produces an even integer strictly between $a$ and $b$.',
+          },
+          {
+            math: 'j_1 = 2^k a < 2^k(a + 1) < 2^k b = j_2 \\implies 2^k(a + 1) \\in [m, m + n] \\;\\text{ and }\\; 2^{k+1} \\mid 2^k(a + 1) \\; (\\bot)',
+            reason: 'Since $2 \\mid (a + 1)$, this middle integer has $v_2 \\ge k + 1$, contradicting the maximality of $k$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{Suppose } j_1 < j_2 \\in [m, m+n] \\text{ both have } 2^k \\mid j_i:',
           'j_1 = 2^k a,\\; j_2 = 2^k b \\; (a < b \\text{ odd} \\implies b \\ge a + 2) \\implies 2^k(a + 1) \\in (j_1, j_2) \\text{ is divisible by } 2^{k+1}',
         ],
-        note: 'If two elements $j_1 = 2^k a < j_2 = 2^k b$ in $[m, m + n]$ both achieve the maximum $2$-adic valuation $k$, then $a$ and $b$ are odd, so $b \\ge a + 2$. Hence $a + 1$ is even, and $2^k(a + 1)$ lies strictly between $j_1$ and $j_2$ while being divisible by $2^{k+1}$, contradicting the maximality of $k$.',
+        note: 'Because an even integer $a + 1$ always sits strictly between any two distinct odd integers $a < b$, the interval $[m, m + n]$ contains a unique winner $j^* = 2^k u$ ($u$ odd) achieving $v_2(j^*) = k$.',
         isKeyManipulation: true,
         tag: 'peak',
         chips: [{ text: 'Unique $j^* = 2^k u \\in [m, m+n]$', tone: 'gold', tag: 'peak' }],
       },
       {
         label: '3. Multiplying by 2^(k-1) B to isolate the odd/2 term',
+        whyMove: 'Choose a single integer multiplier $M$ that clears every denominator except $j^*$, while leaving $j^*$ with exactly one uncanceled factor of $2$ in its denominator.',
+        lines: [
+          {
+            math: 'B := \\operatorname{lcm}\\{\\text{odd parts of } m, m + 1, \\dots, m + n\\}, \\qquad M := 2^{k-1} B',
+            reason: 'Every odd part is odd, so $B$ divides the product of odd parts and must therefore be odd.',
+          },
+          {
+            math: 'j \\neq j^*:\\; j = 2^e u_j \\; (e \\le k - 1,\\; u_j \\mid B) \\implies \\frac{M}{j} = 2^{k-1-e} \\cdot \\frac{B}{u_j} \\in \\mathbb{Z}',
+            reason: 'Because $j^*$ is unique, every other $j$ has $e \\le k - 1$, so both $2^e \\mid 2^{k-1}$ and $u_j \\mid B$.',
+            highlight: true,
+          },
+          {
+            math: '\\frac{M}{j^*} = \\frac{2^{k-1} B}{2^k u} = \\frac{B / u}{2} \\qquad (B/u \\in \\mathbb{Z} \\text{ is odd})',
+            reason: 'Since $u \\mid B$ and $B$ is odd, the quotient $B/u$ must also be an odd integer.',
+            highlight: true,
+          },
+        ],
         math: [
           'B = \\operatorname{lcm}\\{\\text{odd parts of } m, m+1, \\dots, m+n\\} \\quad (B \\text{ odd})',
           'M = 2^{k-1} B \\implies \\frac{M}{j} \\in \\mathbb{Z} \\quad \\forall\\, j \\neq j^*',
           '\\frac{M}{j^*} = \\frac{2^{k-1} B}{2^k u} = \\frac{B / u}{2} \\quad (\\text{where } B/u \\text{ is an odd integer})',
         ],
-        note: 'Every denominator $j \\neq j^*$ has $v_2(j) \\le k - 1$ and odd part dividing $B$, so $M/j$ is an integer. Only $M/j^*$ retains a single factor of $2$ in the denominator, leaving $(B/u)/2$ with $B/u$ odd.',
+        note: 'Multiplying $H$ by $M = 2^{k-1} B$ clears every denominator except $j^*$ into an integer, leaving $M \\cdot H = (\\text{integer}) + \\frac{B/u}{2}$ with $B/u$ odd.',
         isKeyManipulation: true,
         tag: 'scale',
         chips: [{ text: '$M\\cdot H = \\text{int} + \\frac{\\text{odd}}{2}$', tone: 'violet', tag: 'scale' }],
       },
       {
         label: '4. Contradiction',
+        lines: [
+          {
+            math: 'H \\in \\mathbb{Z} \\implies M H \\in \\mathbb{Z} \\implies \\frac{B/u}{2} = M H - \\sum_{j \\neq j^*} \\frac{M}{j} \\in \\mathbb{Z}',
+            reason: 'Difference of two integers would have to be an integer.',
+          },
+          {
+            math: '\\frac{B/u}{2} \\in \\mathbb{Z} \\implies 2 \\mid (B/u), \\text{ contradicting that } B/u \\text{ is odd} \\implies H \\notin \\mathbb{Z}',
+            reason: 'No odd integer is divisible by $2$, so $H$ is never an integer.',
+            highlight: true,
+          },
+        ],
         math: ['\\text{If } H \\in \\mathbb{Z},\\text{ then } M H \\in \\mathbb{Z} \\implies \\frac{B/u}{2} \\in \\mathbb{Z},\\text{ impossible since } B/u \\text{ is odd}'],
-        note: 'If $H$ were an integer, then $MH$ would also be an integer, forcing $(B/u)/2 = MH - \\sum_{j \\neq j^*} M/j$ to be an integer. Since $B/u$ is odd, this is impossible, so $H \\notin \\mathbb{Z}$.',
+        note: 'If $H$ were an integer, subtracting the integer terms $\\sum_{j \\neq j^*} M/j$ from $MH$ would force $(B/u)/2$ to be an integer, contradicting that $B/u$ is odd.',
         tag: 'done',
         chips: [{ text: '$H \\notin \\mathbb{Z}$', tone: 'green', tag: 'done' }],
       },
     ],
     takeaway:
-      'To show that a sum of unit fractions is not an integer, check whether a unique denominator maximizes $v_2(j)$ (or $v_p(j)$ for some prime $p$); multiplying by $p^{k-1}B$ clears every other term while leaving a single non-integer fraction.',
+      'To show that a sum of unit fractions is not an integer, check whether a unique denominator carries the highest power of $2$; multiplying by $2^{k-1}B$ clears every other term while leaving a single odd/2 fraction.',
     pitfall:
-      'Replacing $p = 2$ with an odd prime such as $p = 3$ breaks uniqueness: between two multiples $3^k a$ and $3^k b$ with $3 \\nmid a, b$, the intermediate multiple $3^k(a + 1)$ need not carry $3^{k+1}$ (on $[3, 6]$, both $3$ and $6$ tie at $v_3 = 1$).\n\nNotice also why $n \\ge 1$ matters: when $n = 0$ and $m = 1$, the single term $1/1 = 1$ is an integer.',
+      'Replacing $2$ with $3$ breaks uniqueness: between two multiples $3^k a$ and $3^k b$ with $3 \\nmid a, b$, the intermediate multiple $3^k(a + 1)$ need not carry $3^{k+1}$ (on $[3, 6]$, both $3$ and $6$ tie with exactly one factor of $3$).\n\nNotice also why $n \\ge 1$ matters: when $n = 0$ and $m = 1$, the single term $1/1 = 1$ is an integer.',
     relations: [
       { kind: 'requires', target: '1/def-1.1' },
       { kind: 'requires', target: '1/thm-1.5' },
@@ -1115,36 +1862,77 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     statement:
       'Let $a, b$ be distinct integers with $\\gcd(a, b) = 1$ (or more generally any $a \\neq b$ with $\\gcd(a-b, b) = 1$), and let $n \\in \\mathbb{Z}_{>0}$. Prove that $\\gcd\\!\\left(\\frac{a^n - b^n}{a - b},\\; a - b\\right) = \\gcd(n,\\; a - b)$.',
     hint:
-      'Expand $\\frac{a^n - b^n}{a - b}$ as a sum of $n$ monomials and replace every $a$ by $b$ modulo $a - b$. Once the sum simplifies to a single multiple of $b^{n-1}$, use Lemma 1.16 to strip the coprime factor.',
+      'Expand $\\frac{a^n - b^n}{a - b}$ as $n$ terms $a^{n-1-j}b^j$ and compare each term with $b^{n-1}$ by subtracting $b^{n-1}$. Once $(a - b)$ divides $Q - nb^{n-1}$, apply Lemma 1.9 and Lemma 1.16.',
     keyIdea:
-      'We want the $\\gcd$ of $\\frac{a^n - b^n}{a - b}$ with $a - b$, so reduce the expanded quotient $a^{n-1} + a^{n-2}b + \\dots + b^{n-1}$ modulo $a - b$. Since $a \\equiv b \\pmod{a - b}$, every term becomes $b^{n-1}$, reducing the sum to $nb^{n-1}$, after which coprimality strips $b^{n-1}$.',
+      'Writing $Q = \\sum_{j=0}^{n-1} a^{n-1-j} b^j$ and subtracting $b^{n-1}$ from every term produces a sum of multiples of $a - b$, so $(a - b) \\mid (Q - nb^{n-1})$. Lemma 1.9 then reduces $\\gcd(Q, a - b)$ to $\\gcd(nb^{n-1}, a - b)$, where coprimality strips $b^{n-1}$.',
     steps: [
       {
         label: '1. Expanding the cyclotomic quotient',
+        whyMove: 'First express the fraction $(a^n - b^n)/(a - b)$ explicitly as an integer polynomial sum of $n$ terms so we can compare each term directly against $b^{n-1}$.',
+        lines: [
+          {
+            math: 'Q := \\frac{a^n - b^n}{a - b} = \\sum_{j=0}^{n-1} a^{n-1-j} b^j = a^{n-1} + a^{n-2}b + \\dots + ab^{n-2} + b^{n-1}',
+            reason: 'Standard geometric-sum identity (check by multiplying by $(a - b)$: all middle terms telescope).',
+            highlight: true,
+          },
+        ],
         math: ['Q = \\frac{a^n - b^n}{a - b} = a^{n-1} + a^{n-2}b + \\dots + ab^{n-2} + b^{n-1}'],
-        note: 'Expanding the geometric-series quotient $(a^n - b^n)/(a - b)$ produces $n$ homogeneous terms $a^{n-1-j}b^j$ of degree $n - 1$, each ready to be reduced modulo $a - b$.',
+        note: 'Expanding $(a^n - b^n)/(a - b)$ produces $n$ integer terms $a^{n-1-j}b^j$ ($j = 0, 1, \\dots, n - 1$), showing immediately that $Q \\in \\mathbb{Z}$.',
         tag: 'cyc-exp',
         chips: [{ text: '$Q = \\sum_{j=0}^{n-1} a^{n-1-j} b^j$', tone: 'blue', tag: 'cyc-exp' }],
       },
       {
-        label: '2. Reducing modulo a - b',
-        math: [
-          'a = b + (a - b) \\implies a^{n-1-j} b^j \\equiv b^{n-1} \\pmod{a - b}',
-          'Q \\equiv \\underbrace{b^{n-1} + b^{n-1} + \\dots + b^{n-1}}_{n \\text{ times}} = n b^{n-1} \\pmod{a - b}',
+        label: '2. Showing (a - b) divides Q - n b^(n-1)',
+        whyMove: 'To apply Lemma 1.9 to $\\gcd(Q, a - b)$, subtract $n b^{n-1}$ (one copy of $b^{n-1}$ from each of the $n$ terms of $Q$) and check that every single term difference is a multiple of $a - b$.',
+        lines: [
+          {
+            math: 'a^{n-1-j} b^j - b^{n-1} = b^j\\bigl(a^{n-1-j} - b^{n-1-j}\\bigr) \\qquad (0 \\le j \\le n - 1)',
+            reason: 'Factor out $b^j$; for $j = n - 1$ this is $0$, and for $j < n - 1$ the factor $(a - b)$ divides $a^{n-1-j} - b^{n-1-j}$.',
+          },
+          {
+            math: 'Q - n b^{n-1} = \\sum_{j=0}^{n-1} \\bigl(a^{n-1-j} b^j - b^{n-1}\\bigr) \\implies (a - b) \\mid (Q - n b^{n-1})',
+            reason: 'A sum of multiples of $(a - b)$ is itself a multiple of $(a - b)$ (Thm 1.5(g)).',
+            highlight: true,
+          },
+          {
+            math: 'Q = n b^{n-1} + k(a - b) \\xrightarrow{\\text{Lem 1.9}} \\gcd(Q,\\; a - b) = \\gcd(n b^{n-1},\\; a - b)',
+            reason: 'Lemma 1.9 drops the multiple $k(a - b)$ without changing the GCD.',
+            highlight: true,
+          },
         ],
-        note: 'Since $a = b + (a - b) \\equiv b \\pmod{a - b}$, every term $a^{n-1-j}b^j$ is congruent to $b^{n-1} \\pmod{a - b}$. Summing all $n$ terms gives $Q \\equiv nb^{n-1} \\pmod{a - b}$.',
+        math: [
+          'a^{n-1-j} b^j - b^{n-1} = b^j(a^{n-1-j} - b^{n-1-j}) \\implies (a - b) \\mid (Q - n b^{n-1})',
+          '\\gcd(Q,\\; a - b) \\stackrel{\\text{Lem 1.9}}{=} \\gcd(n b^{n-1},\\; a - b)',
+        ],
+        note: 'Subtracting $b^{n-1}$ from every term of $Q$ factors out $(a - b)$ term by term, proving $(a - b) \\mid (Q - nb^{n-1})$ using only Chapter 1 algebra so Lemma 1.9 gives $\\gcd(Q, a - b) = \\gcd(nb^{n-1}, a - b)$.',
         isKeyManipulation: true,
         tag: 'cyc-mod',
-        chips: [{ text: '$Q \\equiv n b^{n-1} \\pmod{a-b}$', tone: 'gold', tag: 'cyc-mod' }],
+        chips: [{ text: '$(a - b) \\mid (Q - n b^{n-1})$', tone: 'gold', tag: 'cyc-mod' }],
       },
       {
         label: '3. Stripping the coprime factor b^(n-1)',
+        whyMove: 'Separate $n = 1$ first (so we never write $0^0$ if $b = 0$), then use coprimality of $b$ and $a - b$ to strip $b^{n-1}$ cleanly via Lemma 1.16.',
+        lines: [
+          {
+            math: 'n = 1:\\; Q = 1 \\implies \\gcd(1,\\; a - b) = 1 = \\gcd(1,\\; a - b)',
+            reason: 'Handles $n = 1$ (including $b = 0, a = \\pm 1$) directly without using $b^0$.',
+          },
+          {
+            math: 'n \\ge 2:\\; \\gcd(a, b) = 1 \\xrightarrow{\\text{Lem 1.9}} \\gcd(a - b,\\; b) = 1 \\xrightarrow{\\text{Lem 1.16(b)}} \\gcd(a - b,\\; b^{n-1}) = 1',
+            reason: 'Raising $b$ to any positive power preserves coprimality with $a - b$.',
+          },
+          {
+            math: '\\gcd(Q,\\; a - b) = \\gcd(n b^{n-1},\\; a - b) \\stackrel{\\text{Lem 1.16(d)}}{=} \\gcd(n,\\; a - b)',
+            reason: 'Stripping the coprime multiplier $b^{n-1}$ leaves the exact target $\\gcd(n, a - b)$.',
+            highlight: true,
+          },
+        ],
         math: [
           'n = 1: \\; Q = 1 \\implies \\gcd(1,\\; a - b) = 1 = \\gcd(n,\\; a - b)',
           'n \\ge 2: \\; \\gcd(a, b) = 1 \\implies \\gcd(a - b,\\; b) = 1 \\implies \\gcd(a - b,\\; b^{n-1}) = 1',
           '\\gcd(Q,\\; a - b) = \\gcd(n b^{n-1},\\; a - b) \\stackrel{\\text{Lem 1.16(d)}}{=} \\gcd(n,\\; a - b)',
         ],
-        note: 'For $n = 1$, $Q = 1$ gives $\\gcd(1, a - b) = 1 = \\gcd(n, a - b)$ directly, avoiding $0^0$ when $b = 0$.\n\nFor $n \\ge 2$, $\\gcd(a - b, b) = 1$ implies $\\gcd(a - b, b^{n-1}) = 1$, so Lemma 1.16d strips $b^{n-1}$ and leaves $\\gcd(n, a - b)$. This elementary identity is the algebraic core behind Lifting The Exponent (LTE) in Chapter 8.',
+        note: 'Checking $n = 1$ separately avoids $0^0$ when $b = 0$; for $n \\ge 2$, Lemma 1.16(b) and 1.16(d) strip $b^{n-1}$ cleanly. This identity is the Chapter 1 core behind Lifting The Exponent (LTE) in Chapter 8.',
         isKeyManipulation: true,
         tag: 'cyc-ans',
         chips: [{ text: '$\\gcd\\!\\left(\\frac{a^n-b^n}{a-b},\\, a-b\\right) = \\gcd(n, a-b)$', tone: 'green', tag: 'cyc-ans' }],
@@ -1153,24 +1941,35 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: 'Alt: Binomial expansion with a = b + k',
-        summary: 'Set $k = a - b$ and expand $((b + k)^n - b^n)/k$ via the Binomial Theorem.',
+        summary: 'Set $k = a - b$ and expand $((b + k)^n - b^n)/k$ via the Binomial Theorem to see $k \\mid (Q - nb^{n-1})$ directly.',
         steps: [
           {
             label: '1. Expanding and canceling k',
+            lines: [
+              {
+                math: 'k := a - b \\implies \\frac{(b + k)^n - b^n}{k} = n b^{n-1} + k\\left(\\binom{n}{2} b^{n-2} + \\dots + k^{n-2}\\right)',
+                reason: 'Subtracting $b^n$ and dividing by $k$ leaves $n b^{n-1}$ plus an explicit multiple of $k$.',
+                highlight: true,
+              },
+              {
+                math: 'k \\mid (Q - n b^{n-1}) \\xrightarrow{\\text{Lem 1.9}} \\gcd(Q, k) = \\gcd(n b^{n-1}, k) \\stackrel{\\text{Lem 1.16(d)}}{=} \\gcd(n, k)',
+                reason: 'Check $n = 1$ separately ($Q = 1$); for $n \\ge 2$, strip $b^{n-1}$ since $\\gcd(b, k) = 1$.',
+              },
+            ],
             math: [
-              '\\frac{(b+k)^n - b^n}{k} = n b^{n-1} + \\binom{n}{2} b^{n-2} k + \\dots + k^{n-1} \\equiv n b^{n-1} \\pmod{k}',
+              '\\frac{(b+k)^n - b^n}{k} = n b^{n-1} + k\\left(\\binom{n}{2} b^{n-2} + \\dots + k^{n-2}\\right)',
               '\\gcd(Q, k) = \\gcd(nb^{n-1}, k) = \\gcd(n, k)',
             ],
-            note: 'Setting $k = a - b$ and expanding $(b + k)^n - b^n$ cancels $b^n$ and divides cleanly by $k$; every term with index $j \\ge 2$ retains a factor of $k$, leaving $Q \\equiv nb^{n-1} \\pmod{k}$ and hence $\\gcd(Q, k) = \\gcd(n, k)$.',
+            note: 'Setting $k = a - b$ and expanding $(b + k)^n - b^n$ cancels $b^n$ and divides cleanly by $k$; every term with index $j \\ge 2$ retains at least one factor of $k$, so $k \\mid (Q - nb^{n-1})$ and Lemma 1.9 + Lemma 1.16(d) give $\\gcd(Q, k) = \\gcd(n, k)$.',
             isKeyManipulation: true,
           },
         ],
       },
     ],
     takeaway:
-      'Reducing $\\frac{a^n - b^n}{a - b}$ modulo $a - b$ replaces every term by $b^{n-1}$ and yields $nb^{n-1}$; this elementary identity is the Chapter 1 precursor to Lifting The Exponent in Chapter 8.',
+      'Subtracting $n b^{n-1}$ from the geometric sum $Q = \\frac{a^n - b^n}{a - b}$ pulls out an explicit factor of $a - b$, letting Lemma 1.9 collapse $\\gcd(Q, a - b)$ to $\\gcd(n, a - b)$; this is the Chapter 1 precursor to Lifting The Exponent in Chapter 8.',
     pitfall:
-      'The coprimality hypothesis $\\gcd(a - b, b) = 1$, equivalently $\\gcd(a, b) = 1$, cannot be dropped. For $a = 4, b = 2, n = 3$, we get $\\frac{4^3 - 2^3}{4 - 2} = 28$ and $\\gcd(28, 2) = 2 \\neq \\gcd(3, 2) = 1$.\n\nAlso do not confuse this $\\gcd$ identity with the exact $p$-adic valuation of $\\frac{a^n - b^n}{a - b}$: for $a = 3, b = 1, n = 2$, $\\gcd(4, 2) = 2 = \\gcd(2, 2)$ even though $v_2(4) = 2 > v_2(2) = 1$.',
+      'The coprimality hypothesis $\\gcd(a - b, b) = 1$, equivalently $\\gcd(a, b) = 1$, cannot be dropped. For $a = 4, b = 2, n = 3$, we get $\\frac{4^3 - 2^3}{4 - 2} = 28$ and $\\gcd(28, 2) = 2 \\neq \\gcd(3, 2) = 1$.\n\nAlso do not confuse this $\\gcd$ identity with the exact highest power of $2$ dividing $\\frac{a^n - b^n}{a - b}$: for $a = 3, b = 1, n = 2$, we have $\\gcd(4, 2) = 2 = \\gcd(2, 2)$ even though $2^2 = 4$ divides $\\frac{3^2 - 1^2}{3 - 1} = 4$ while only $2^1$ divides $n = 2$.',
     relations: [
       { kind: 'requires', target: '1/lem-1.9' },
       { kind: 'requires', target: '1/lem-1.16' },

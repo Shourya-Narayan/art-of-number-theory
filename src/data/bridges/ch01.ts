@@ -20,40 +20,100 @@ export const CH01_BRIDGES: ProofItemData[] = [
     steps: [
       {
         label: '1. Divisibility relation vs. rational quotient',
+        whyMove:
+          'Whenever you see $a \\mid b$, immediately rewrite it as the integer product $b = ak$ so you never slip into fraction arithmetic.',
+        lines: [
+          {
+            math: 'a \\mid b \\iff \\exists\\, k \\in \\mathbb{Z} \\text{ such that } b = ak \\quad (a \\neq 0)',
+            reason: 'A true/false statement about integers, not the rational number $a/b$.',
+            highlight: true,
+          },
+          {
+            math: '3 \\mid 12 \\; (12 = 3 \\cdot 4), \\qquad \\frac{3}{12} = 0.25',
+            reason: '$3 \\mid 12$ is true (witness $k = 4$), whereas $3/12$ is a number.',
+          },
+          {
+            math: 'd \\mid 0 \\; (0 = d \\cdot 0 \\text{ for } d \\neq 0), \\qquad 0 \\nmid 5',
+            reason: 'Every nonzero integer divides $0$; no integer $k$ satisfies $5 = 0 \\cdot k$.',
+          },
+        ],
         math: [
           '3 \\mid 12 \\;\\text{ holds } (12 = 3 \\cdot 4), \\qquad \\frac{3}{12} = 0.25 \\;\\text{ is a rational number}',
           'd \\mid 0 \\; (d \\neq 0) \\;\\text{ holds } (0 = d \\cdot 0), \\qquad 0 \\mid 5 \\;\\text{ is false } (5 \\neq 0 \\cdot k)',
         ],
-        note: 'Distinguish the relation $3 \\mid 12$, which is a proposition that is true or false, from the rational number $3/12$. Also note that every nonzero integer $d$ divides $0$ because $0 = d \\cdot 0$, whereas $0$ divides no nonzero integer.',
+        note: 'Treat $a \\mid b$ as a shorthand for the integer equation $b = ak$, with the divisor on the left and the multiple on the right. Every nonzero integer divides $0$ (with $k = 0$), while $0$ divides no nonzero integer.',
         isKeyManipulation: true,
         tag: 'b10-bar',
         chips: [{ text: '$a \\mid b \\iff b = ak$', tone: 'blue', tag: 'b10-bar' }],
       },
       {
         label: '2. Linear combination closure',
+        whyMove:
+          'To eliminate a variable $n$ between two expressions, scale each so their $n$-terms match, subtract, and watch $d \\mid \\text{LHS} \\implies d \\mid \\text{RHS}$.',
+        lines: [
+          {
+            math: 'd \\mid a \\;\\land\\; d \\mid b \\implies a = du,\\; b = dv \\quad (u, v \\in \\mathbb{Z})',
+            reason: 'Translate both divisibilities into explicit integer products.',
+          },
+          {
+            math: 'ax + by = d(ux + vy) \\implies d \\mid (ax + by) \\quad (\\forall\\, x, y \\in \\mathbb{Z})',
+            reason: 'Factor out $d$; since $ux + vy \\in \\mathbb{Z}$, $d$ divides any combination.',
+            highlight: true,
+          },
+          {
+            math: 'd \\mid (2n + 3),\\; d \\mid (5n + 7) \\implies d \\mid \\underbrace{5(2n+3) - 2(5n+7)}_{\\text{LHS}} = \\underbrace{1}_{\\text{RHS}} \\implies d \\mid 1',
+            reason: 'Matching $10n$ eliminates $n$ completely, forcing any positive common divisor to equal $1$.',
+          },
+        ],
         math: [
           'd \\mid a \\;\\text{ and }\\; d \\mid b \\implies a = du,\\; b = dv \\implies ax + by = d(ux + vy) \\implies d \\mid (ax + by)',
         ],
-        note: 'Linearity is the standard way to eliminate an unknown variable $n$. For $\\gcd(2n + 3, 5n + 7)$, any positive common divisor $d$ divides $5(2n + 3) - 2(5n + 7) = 1$, forcing $d = 1$ without testing individual values of $n$.',
+        note: 'Because $d$ divides $\\text{LHS} = 5(2n + 3) - 2(5n + 7)$, it must divide $\\text{RHS} = 1$, forcing $d = 1$ for every integer $n$ without testing particular values.',
         isKeyManipulation: true,
         tag: 'b10-lin',
         chips: [{ text: '$d \\mid a, b \\implies d \\mid (ax + by)$', tone: 'gold', tag: 'b10-lin' }],
       },
       {
         label: '3. Sign invariance and nonnegative remainders',
+        lines: [
+          {
+            math: 'b = ak \\iff b = (-a)(-k) \\iff -b = a(-k)',
+            reason: 'Flipping signs only flips the integer witness $k$, so divisibility ignores signs.',
+          },
+          {
+            math: '-17 = 5(-4) + 3 \\qquad (0 \\le 3 < 5)',
+            reason: 'For a negative dividend, step down past $-17$ to $-20$ so the remainder stays in $[0, 4]$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a \\mid b \\iff (-a) \\mid b \\iff a \\mid (-b), \\qquad -17 = (-4) \\cdot 5 + 3 \\quad (0 \\le r < 5)',
         ],
-        note: 'Replacing $a$ or $b$ by its negative merely negates the witness $k$ in $b = ak$, so divisibility is unaffected by sign. In the Division Algorithm with $b > 0$, however, the remainder $r$ must satisfy $0 \\le r < b$, so dividing $-17$ by $5$ yields quotient $-4$ and remainder $3$, not $-2$.',
+        note: 'Divisibility is blind to minus signs, but remainders are not: dividing $-17$ by $5$ gives quotient $-4$ and remainder $3$, never $-2$.',
         tag: 'b10-neg',
         chips: [{ text: '$-17 = 5(-4) + 3$', tone: 'violet', tag: 'b10-neg' }],
       },
       {
-        label: '4. Standard three-step proof structure',
+        label: '4. Standard three-step proof habit',
+        lines: [
+          {
+            math: '\\text{1. Rewrite } d \\mid A \\text{ as } A = du \\; (u \\in \\mathbb{Z})',
+            reason: 'Replace the bar with an integer equation.',
+          },
+          {
+            math: '\\text{2. Substitute into } B \\text{ and factor out } d: \\; B = d(\\cdots)',
+            reason: 'Verify that every term inside the parentheses is an integer.',
+          },
+          {
+            math: '\\text{3. Read off } d \\mid B',
+            reason: 'No fractions ever enter the proof.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{1. Translate } d \\mid A \\to A = du \\quad\\longrightarrow\\quad \\text{2. Substitute and factor } d(\\dots) \\quad\\longrightarrow\\quad \\text{3. Conclude } d \\mid B',
         ],
-        note: 'To prove $d \\mid B$, avoid forming fractions $B/d$ prematurely. Write each divisibility hypothesis as an integer product $A = du$, substitute into $B$, factor out $d$, and check that the remaining cofactor is an integer.',
+        note: 'Every divisibility proof in Chapter 1 follows this exact loop: write hypotheses as integer products, combine or substitute to factor out $d$, and verify that the remaining cofactor lies in $\\mathbb{Z}$.',
         tag: 'b10-tmpl',
         chips: [{ text: 'Translate → Factor → Conclude', tone: 'green', tag: 'b10-tmpl' }],
       },
@@ -61,9 +121,11 @@ export const CH01_BRIDGES: ProofItemData[] = [
     takeaway:
       'Replace $a \\mid b$ by $b = ak$ ($k \\in \\mathbb{Z}$), use linear combinations $d \\mid (ax + by)$ to eliminate variables, and keep Division Algorithm remainders in $[0, b - 1]$.',
     pitfall:
-      'Reversing the order and writing $12 \\mid 3$ when you mean $3 \\mid 12$ (the divisor goes on the left), or writing $-17 = 5(-3) - 2$ and reporting remainder $-2$ instead of $3$.',
+      'Reversing the order and writing $12 \\mid 3$ when you mean $3 \\mid 12$ (the divisor goes on the left), assuming $a \\mid bc$ forces $a \\mid b$ or $a \\mid c$ for composite $a$ (e.g., $6 \\mid 4 \\cdot 3$ yet $6 \\nmid 4$ and $6 \\nmid 3$), or writing $-17 = 5(-3) - 2$ and reporting remainder $-2$ instead of $3$.',
     relations: [
       { kind: 'motivates', target: '1/def-1.1' },
+      { kind: 'motivates', target: '1/thm-1.5' },
+      { kind: 'motivates', target: '1/def-1.6' },
       { kind: 'motivates', target: '1/thm-1.7' },
       { kind: 'motivates', target: '1/thm-1.10' },
     ],
@@ -72,62 +134,63 @@ export const CH01_BRIDGES: ProofItemData[] = [
     id: 'bridge-1.1',
     chapter: 1,
     badge: 'Bridge 1.1',
-    title: 'Well-Ordering, Strong Induction & Infinite Descent',
+    title: 'Well-Ordering, Induction & Infinite Descent',
     kind: 'Bridge',
     stage: 'Thm',
     mode: 'algebraic',
     priority: 'essential',
-    source: 'Foundation Bridge · Before Thm 1.7 & Thm 1.12',
+    interactiveBridge: 'wop-induction-descent-flowchart',
+    source: 'Interactive Proof-Method Flowchart',
     statement:
-      'Many number-theory proofs begin by choosing a smallest positive counterexample. This move rests on the Well-Ordering Principle (WOP), which states that every nonempty subset $S \\subseteq \\mathbb{Z}_{\\ge 0}$ has a least element $m = \\min(S)$ and is logically equivalent to Strong Induction and Fermat’s Method of Infinite Descent.',
+      'Mathematical Induction (Weak and Strong), the Well-Ordering Principle (WOP), and Fermat’s Method of Infinite Descent are logically equivalent proof methods over $\\mathbb{Z}_{\\ge 0}$ that prove the elementary theorems of Number Theory.',
     keyIdea:
-      'No strictly decreasing sequence of nonnegative integers can continue indefinitely. Consequently, if every positive counterexample produces a strictly smaller positive counterexample, the set of counterexamples must be empty.',
+      'Every nonempty subset of $\\mathbb{Z}_{\\ge 0}$ has a least element, which is equivalent to both Weak/Strong Induction and the impossibility of an infinite strictly decreasing sequence in $\\mathbb{Z}_{>0}$.',
     whyItWorks:
-      'Ordinary induction steps from $n - 1$ to $n$, whereas Strong Induction assumes all earlier cases $1, \\dots, n - 1$. That broader assumption is essential whenever factoring $n = ab$ splits $n$ into smaller divisors $a, b < n$.\n\nWell-Ordering packages the exact same logic by contradiction: if any case fails, a smallest failing case exists and cannot be reduced to a smaller one.',
+      'All three principles repackage the discreteness and lower bound of $\\mathbb{Z}_{\\ge 0}$: Weak Induction steps from $n - 1$ to $n$, Strong Induction assumes all $k < n$ for divisor splits $n = ab$, WOP picks a minimal positive witness $d = \\min(S)$, and Infinite Descent rules out positive solutions via $0 < x_1 < x_0$.',
     steps: [
       {
-        label: '1. Choosing a minimal counterexample',
+        label: '1. Equivalence triad: Induction ≡ WOP ≡ Infinite Descent',
         math: [
-          'S \\subseteq \\mathbb{Z}_{\\ge 0},\\; S \\neq \\emptyset \\implies \\exists\\, m \\in S \\text{ such that } m \\le x \\; (\\forall x \\in S)',
+          '\\text{WOP} \\iff \\text{Strong Induction} \\iff \\text{Weak Induction} \\iff \\text{Infinite Descent}',
         ],
-        note: 'Well-Ordering fails over $\\mathbb{R}_{>0}$ and $\\mathbb{Z}$: the open interval $(0, 1)$ contains $1/2, 1/4, 1/8, \\dots$ with no smallest element, and $\\mathbb{Z}$ is unbounded below. Because $\\mathbb{Z}_{\\ge 0}$ is discrete and bounded below by $0$, every nonempty subset has a least element.',
-        tag: 'b11-wop',
-        chips: [{ text: 'Nonempty $S \\subseteq \\mathbb{Z}_{\\ge 0}$ has $\\min(S)$', tone: 'blue', tag: 'b11-wop' }],
+        note: 'All three proof methods prove the exact same theorems over $\\mathbb{Z}_{\\ge 0}$: choose whichever perspective fits the structure of the problem, from Division Algorithm and Bézout to FTA, Fermat Little Theorem, and Vieta Jumping.',
+        isKeyManipulation: true,
+        tag: 'b11-equiv',
+        chips: [{ text: 'Induction ≡ WOP ≡ Descent', tone: 'blue', tag: 'b11-equiv' }],
       },
       {
-        label: '2. Why factorization proofs use strong induction',
+        label: '2. Click Induction: Weak vs. Strong branches',
         math: [
-          'P(n_0) \\text{ holds, and } \\bigl(\\forall\\, k \\in [n_0, n-1],\\; P(k)\\bigr) \\implies P(n)',
+          '\\text{Weak: } P(n - 1) \\implies P(n) \\qquad\\text{vs.}\\qquad \\text{Strong: } (\\forall k < n,\\; P(k)) \\implies P(n)',
         ],
-        note: 'To prove every integer $n \\ge 2$ has a prime factorization, knowing $P(n - 1)$ says nothing about a composite $n = ab$. Strong induction supplies both $P(a)$ and $P(b)$ at once because $2 \\le a, b < n$.',
+        note: 'Weak Induction shines on $+1$ steps such as $(a + 1)^p \\equiv a^p + 1 \\pmod p$ in Fermat Little Theorem (Thm 5.1), whereas Strong Induction handles multiplicative splits $n = ab$ with $2 \\le a, b < n$ in the Fundamental Theorem of Arithmetic (Thm 2.7).',
         isKeyManipulation: true,
         tag: 'b11-strong',
-        chips: [{ text: 'Factoring $n = ab$ needs Strong Induction', tone: 'gold', tag: 'b11-strong' }],
+        chips: [{ text: 'Weak (+1) vs. Strong (n = ab)', tone: 'violet', tag: 'b11-strong' }],
       },
       {
-        label: '3. Structure of infinite descent',
+        label: '3. Click WOP: least-element witness',
         math: [
-          '\\text{Pick minimal positive } x_0 \\quad\\longrightarrow\\quad \\text{Construct } 0 < x_1 < x_0 \\quad\\longrightarrow\\quad \\text{Contradiction}',
+          'S \\subseteq \\mathbb{Z}_{\\ge 0},\\; S \\neq \\emptyset \\implies \\exists\\, m = \\min(S)',
         ],
-        note: 'This structure drives the irrationality of $\\sqrt{2}$, the impossibility of $x^4 + y^4 = z^2$ in positive integers (Thm 11.9), and Vieta Jumping (Thm 11.11): assume a minimal positive solution exists and construct a strictly smaller one.',
-        isKeyManipulation: true,
+        note: 'Well-Ordering extracts a minimal positive witness directly: taking $d = \\min\\{ax + by > 0\\}$ proves Bézout’s Identity (Thm 1.7), and minimizing nonnegative remainders proves the Division Algorithm (Thm 1.3). Always check $S \\neq \\emptyset$ and the lower bound.',
+        tag: 'b11-wop',
+        chips: [{ text: 'Nonempty $S \\subseteq \\mathbb{Z}_{\\ge 0}$ has $\\min(S)$', tone: 'gold', tag: 'b11-wop' }],
+      },
+      {
+        label: '4. Click Infinite Descent: shrinking positive solutions',
+        math: [
+          '\\text{Minimal } x_0 \\in \\mathbb{Z}_{>0} \\quad\\longrightarrow\\quad 0 < x_1 < x_0 \\quad\\longrightarrow\\quad \\bot',
+        ],
+        note: 'Infinite Descent assumes a smallest positive counterexample and constructs a strictly smaller positive one, proving $\\sqrt{2} \\notin \\mathbb{Q}$, Fermat Last Theorem for $n = 4$ (Thm 11.9), and Vieta Jumping (Thm 11.11). Always verify $x_1 > 0$.',
         tag: 'b11-desc',
-        chips: [{ text: '$0 < x_1 < x_0 \\implies \\bot$', tone: 'violet', tag: 'b11-desc' }],
-      },
-      {
-        label: '4. Two hypotheses to verify every time',
-        math: [
-          '\\text{(1) Non-emptiness } (S \\neq \\emptyset) \\qquad \\text{and} \\qquad \\text{(2) Lower bound } (x_1 \\ge 0 \\text{ or } x_1 \\ge 1)',
-        ],
-        note: 'Both checks are mandatory. In Bézout’s proof (Thm 1.7), we first confirm $S = \\{ax + by > 0\\}$ is nonempty (using $a^2 + b^2 \\in S$ when $a, b$ are not both zero) before taking $d = \\min(S)$; in descent proofs, we verify that the new value $x_1$ remains strictly positive rather than dropping to $0$ or below.',
-        tag: 'b11-guard',
-        chips: [{ text: 'Check $S \\neq \\emptyset$ and positivity', tone: 'green', tag: 'b11-guard' }],
+        chips: [{ text: '$0 < x_1 < x_0 \\implies \\bot$', tone: 'green', tag: 'b11-desc' }],
       },
     ],
     takeaway:
-      'Use Strong Induction when splitting $n = ab$, Well-Ordering when constructing a minimal positive remainder or generator $d = ax + by$, and Infinite Descent to rule out positive integer solutions.',
+      'Use Weak Induction for $+1$ steps, Strong Induction for $n = ab$ splits, WOP for minimal positive witnesses like Bézout, and Infinite Descent to eliminate positive integer solutions.',
     pitfall:
-      'Neglecting to verify that the descended value $x_1$ remains strictly positive: if $x_1 = 0$ is permitted, descent terminates at $0$ instead of giving a contradiction (which is precisely how Vieta Jumping reaches its base case).',
+      'Neglecting to verify non-emptiness $S \\neq \\emptyset$ in WOP or strict positivity $x_1 > 0$ in Infinite Descent: if $x_1 = 0$ is allowed, descent terminates cleanly at $0$ instead of giving a contradiction.',
     relations: [
       { kind: 'motivates', target: '1/thm-1.7' },
       { kind: 'motivates', target: '1/thm-1.12' },

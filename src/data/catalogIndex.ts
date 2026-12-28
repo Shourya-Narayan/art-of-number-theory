@@ -71,9 +71,14 @@ export function resolveLegacyProofRef(
   return resolveLegacyRef(CATALOG_IDENTITY_INDEX, rawRef, preferredChapter);
 }
 
+/** Redirects explicitly retired legacy IDs to the canonical item that superseded them. */
+const RETIRED_CONTENT_REDIRECTS: Readonly<Record<string, ContentId>> = {
+  '1/def-1.4': '1/bridge-1.0',
+};
+
 /**
  * Resolves any `#chN/id` deep link in O(1), supporting BOTH canonical ProofSummary IDs
- * (e.g., `thm-1.10`, `we-1.26`, `l2.9`) AND legacy v1 LIVE module IDs (`euclid-tiling`, `frobenius-lanes`, `vieta-jumping`).
+ * (e.g., `thm-1.10`, `we-1.26`, `l2.9`), retired-ID redirects, AND legacy v1 LIVE module IDs (`euclid-tiling`, `frobenius-lanes`, `vieta-jumping`).
  */
 export function resolveProofItem(chapter: number, id: string): ProofSummary | null {
   const exact = findExactContentItem(CATALOG_IDENTITY_INDEX, chapter, id);
@@ -81,9 +86,13 @@ export function resolveProofItem(chapter: number, id: string): ProofSummary | nu
 
   const normalized = normalizeLocalId(id);
   if (isValidChapterNumber(chapter) && normalized) {
-    const chapterAliasHits = CATALOG_IDENTITY_INDEX.byChapterAlias.get(
-      toContentId(chapter, normalized)
-    );
+    const cid = toContentId(chapter, normalized);
+    const redirected = RETIRED_CONTENT_REDIRECTS[cid];
+    if (redirected) {
+      const target = findContentItemByContentId(CATALOG_IDENTITY_INDEX, redirected);
+      if (target) return target;
+    }
+    const chapterAliasHits = CATALOG_IDENTITY_INDEX.byChapterAlias.get(cid);
     if (chapterAliasHits && chapterAliasHits.length > 0) {
       return atlasEntries[chapterAliasHits[0]];
     }
