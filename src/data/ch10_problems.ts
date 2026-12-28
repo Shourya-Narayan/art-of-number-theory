@@ -31,6 +31,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Apply Master Law to P(n) = 12',
+        whyMove:
+          'With no formula for $P \\in \\mathbb{Z}[X]$ except two anchor values $P(2) = 5$ and $P(5) = 23$, invoke the Master Polynomial Divisibility Law (Thm 10.4) at both anchors simultaneously to trap $n - 2$ and $n - 5$ inside small finite divisor lists.',
+        lines: [
+          {
+            math: '(n - 2) \\mid (P(n) - P(2)) = 12 - 5 = 7 \\implies n - 2 \\in \\{-7, -1, 1, 7\\}',
+            reason: 'Apply Theorem 10.4 at the anchor $b = 2$ and list all positive and negative integer divisors of $7$.',
+          },
+          {
+            math: '(n - 5) \\mid (P(n) - P(5)) = 12 - 23 = -11 \\implies n - 5 \\in \\{-11, -1, 1, 11\\}',
+            reason: 'Apply Theorem 10.4 at the second anchor $b = 5$ and list all signed divisors of $-11$.',
+            highlight: true,
+          },
+        ],
         math: [
           '(n - 2) \\mid (P(n) - P(2)) = 7, \\qquad (n - 5) \\mid (P(n) - P(5)) = -11',
         ],
@@ -41,6 +54,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Intersect the Candidate Sets for n',
+        whyMove:
+          'Shift each divisor list back to $n$ and intersect the two finite sets: if no integer $n$ appears in both lists, $P(n) = 12$ is ruled out for every polynomial $P \\in \\mathbb{Z}[X]$ matching those two values.',
+        lines: [
+          {
+            math: 'n \\in 2 + \\{-7, -1, 1, 7\\} = \\{-5, 1, 3, 9\\}',
+            reason: 'Translate the divisors of $7$ by $+2$ to list all integer candidates permitted by $P(2) = 5$.',
+          },
+          {
+            math: 'n \\in 5 + \\{-11, -1, 1, 11\\} = \\{-6, 4, 6, 16\\}',
+            reason: 'Translate the divisors of $-11$ by $+5$ to list all integer candidates permitted by $P(5) = 23$.',
+          },
+          {
+            math: '\\{-5, 1, 3, 9\\} \\cap \\{-6, 4, 6, 16\\} = \\emptyset \\implies \\nexists\\, n \\in \\mathbb{Z} \\text{ with } P(n) = 12',
+            reason: 'Because the two candidate sets are disjoint, no integer $n$ can satisfy both divisibility constraints simultaneously.',
+            highlight: true,
+          },
+        ],
         math: [
           'n \\in \\{-5, 1, 3, 9\\} \\cap \\{-6, 4, 6, 16\\} = \\emptyset \\quad (\\bot)',
         ],
@@ -51,6 +81,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Congruence Squeeze for P(11) mod 18',
+        whyMove:
+          'Evaluating Theorem 10.4 at $a = 11$ against both anchors $2$ and $5$ produces congruences modulo $9$ and $6$; since those moduli share factor $3$, merge them modulo $\\operatorname{lcm}(9, 6) = 18$.',
+        lines: [
+          {
+            math: '(11 - 2) = 9 \\mid (P(11) - 5) \\implies P(11) \\equiv 5 \\pmod{9}',
+            reason: 'Apply Theorem 10.4 to the pair $(11, 2)$ to pin down $P(11)$ modulo $9$.',
+          },
+          {
+            math: '(11 - 5) = 6 \\mid (P(11) - 23) \\implies P(11) \\equiv 23 \\equiv 5 \\pmod{6}',
+            reason: 'Apply Theorem 10.4 to the pair $(11, 5)$ and reduce $23 \\equiv 5 \\pmod{6}$.',
+          },
+          {
+            math: '9 \\mid (P(11) - 5) \\text{ and } 6 \\mid (P(11) - 5) \\implies \\operatorname{lcm}(9, 6) = 18 \\mid (P(11) - 5) \\implies P(11) \\equiv 5 \\pmod{18}',
+            reason: 'Both $9$ and $6$ divide the same difference $P(11) - 5$, so their least common multiple $18$ divides it as well.',
+            highlight: true,
+          },
+        ],
         math: [
           '(11 - 2) = 9 \\mid (P(11) - 5), \\qquad (11 - 5) = 6 \\mid (P(11) - 23)',
           'P(11) \\equiv 5 \\pmod{9}, \\quad P(11) \\equiv 23 \\equiv 5 \\pmod{6} \\implies P(11) \\equiv 5 \\pmod{\\operatorname{lcm}(9, 6) = 18}',
@@ -62,6 +109,17 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Explicit Polynomial Witness',
+        lines: [
+          {
+            math: 'P(X) := 6X - 7 \\in \\mathbb{Z}[X] \\implies P(2) = 5,\\qquad P(5) = 23',
+            reason: 'Form the linear interpolant through $(2, 5)$ and $(5, 23)$, whose slope $(23 - 5)/(5 - 2) = 6$ is an integer.',
+          },
+          {
+            math: 'P(11) = 6(11) - 7 = 59 = 3 \\cdot 18 + 5 \\equiv 5 \\pmod{18}',
+            reason: 'Confirm directly that $P(X) = 6X - 7$ realizes the unique candidate remainder $5$ modulo $18$.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(X) = 6X - 7 \\implies P(2) = 5,\\; P(5) = 23,\\; P(11) = 59 = 3 \\cdot 18 + 5',
         ],
@@ -97,6 +155,27 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Split x² ≡ 1 (mod 24) via CRT',
+        whyMove:
+          'Checking all $24$ residues by hand hides why composite moduli multiply root counts; factor $24 = 8 \\cdot 3$ into coprime prime powers and solve $x^2 \\equiv 1$ modulo $8$ and modulo $3$ separately via CRT.',
+        lines: [
+          {
+            math: '24 = 8 \\cdot 3,\\; \\gcd(8, 3) = 1 \\xLeftrightarrow{\\text{Thm 4.7}} \\bigl(x^2 \\equiv 1 \\pmod{8} \\text{ and } x^2 \\equiv 1 \\pmod{3}\\bigr)',
+            reason: 'Split the congruence modulo $24$ into two independent prime-power congruences by CRT (Thm 4.7).',
+          },
+          {
+            math: 'x^2 \\equiv 1 \\pmod{8} \\iff x \\equiv 1, 3, 5, \\text{ or } 7 \\pmod{8} \\qquad (4 \\text{ roots})',
+            reason: 'Every odd residue squares to $1 \\pmod{8}$, while even residues square to $0$ or $4 \\pmod{8}$.',
+          },
+          {
+            math: 'x^2 \\equiv 1 \\pmod{3} \\iff x \\equiv 1 \\text{ or } 2 \\pmod{3} \\qquad (2 \\text{ roots})',
+            reason: 'Modulo the prime $3$, $(x - 1)(x + 1) \\equiv 0$ has exactly two roots, $1$ and $2$.',
+          },
+          {
+            math: '\\text{Total solutions modulo } 24 = 4 \\times 2 = 8',
+            reason: 'Each choice of one root modulo $8$ and one root modulo $3$ combines uniquely modulo $24$ by CRT.',
+            highlight: true,
+          },
+        ],
         math: [
           '24 = 8 \\cdot 3, \\quad \\gcd(8, 3) = 1 \\implies x^2 \\equiv 1 \\pmod{8} \\text{ and } x^2 \\equiv 1 \\pmod{3}',
         ],
@@ -107,6 +186,17 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. List All 8 Roots & Explain Lagrange Non-Contradiction',
+        lines: [
+          {
+            math: 'x \\equiv 1, 5, 7, 11, 13, 17, 19, \\text{ or } 23 \\pmod{24} \\qquad (\\text{all } x \\text{ with } \\gcd(x, 24) = 1)',
+            reason: 'Combine the $4$ odd residues modulo $8$ with the $2$ nonzero residues modulo $3$ to enumerate all $8$ solutions in $\\{0, \\dots, 23\\}$.',
+          },
+          {
+            math: '6 \\cdot 4 = 24 \\equiv 0 \\pmod{24} \\implies \\mathbb{Z}/24\\mathbb{Z} \\text{ has zero divisors} \\implies \\text{Thm 10.7 does not apply}',
+            reason: 'Lagrange’s Theorem requires a prime modulus so $\\mathbb{F}_p$ is a field without zero divisors; composite moduli admit $8 > 2$ roots with no contradiction.',
+            highlight: true,
+          },
+        ],
         math: [
           'x \\equiv 1, 5, 7, 11, 13, 17, 19, \\text{ or } 23 \\pmod{24}',
         ],
@@ -116,6 +206,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Function Collapse Modulo 5',
+        whyMove:
+          'On $\\mathbb{F}_5$, Fermat’s Little Theorem makes $X^5 - X$ vanish identically as a function, so subtract $X^5 - X$ from $X^5 - 2X^2 + 3$ to drop the degree below $5$; Theorem 10.8(c) then guarantees uniqueness of the reduced representative.',
+        lines: [
+          {
+            math: '\\forall x \\in \\mathbb{F}_5:\\; x^5 \\equiv x \\pmod{5} \\implies (X^5 - X) \\text{ vanishes everywhere on } \\mathbb{F}_5',
+            reason: 'Use Fermat’s Little Theorem to replace $X^5$ by $X$ without changing any evaluation on $\\mathbb{F}_5$.',
+          },
+          {
+            math: 'X^5 - 2X^2 + 3 = (X^5 - X) + (-2X^2 + X + 3) \\equiv 3X^2 + X + 3 \\pmod{5}',
+            reason: 'Reduce the remaining coefficients into $\\{0, 1, 2, 3, 4\\}$ using $-2 \\equiv 3 \\pmod{5}$.',
+          },
+          {
+            math: 'R(X) = 3X^2 + X + 3 \\in \\mathbb{F}_5[X], \\qquad \\deg R = 2 \\le 4 \\quad (\\text{unique by Thm 10.8(c)})',
+            reason: 'By Theorem 10.8(c), two polynomials of degree $\\le 4$ agreeing on all of $\\mathbb{F}_5$ are identical, pinning down $R(X)$.',
+            highlight: true,
+          },
+        ],
         math: [
           'X^5 - 2X^2 + 3 = (X^5 - X) + (-2X^2 + X + 3) \\equiv 3X^2 + X + 3 \\pmod{5}',
         ],
@@ -153,6 +260,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Find Rational Roots of 6X³ − 11X² − 4X + 4',
+        whyMove:
+          'Before testing every fraction $u/v$ allowed by the Rational Root Theorem, test small integer divisors of $4$ first so a single root drops the cubic to a factorable quadratic.',
+        lines: [
+          {
+            math: 'P(X) = 6X^3 - 11X^2 - 4X + 4 \\xRightarrow{\\text{Thm 10.6(a)}} \\text{rational roots } \\tfrac{u}{v} \\text{ satisfy } u \\mid 4,\\; v \\mid 6',
+            reason: 'Apply Theorem 10.6(a) to narrow candidate rational roots to divisors of $4$ over divisors of $6$.',
+          },
+          {
+            math: 'P(2) = 6(8) - 11(4) - 4(2) + 4 = 48 - 44 - 8 + 4 = 0 \\implies (X - 2) \\mid P(X)',
+            reason: 'Confirm $X = 2$ is an integer root and divide out $(X - 2)$ by polynomial division.',
+          },
+          {
+            math: 'P(X) = (X - 2)(6X^2 + X - 2) = (X - 2)(2X - 1)(3X + 2)',
+            reason: 'Factor the remaining quadratic $6X^2 + X - 2$ over $\\mathbb{Z}[X]$ to complete the factorization.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(2) = 48 - 44 - 8 + 4 = 0 \\implies P(X) = (X - 2)(6X^2 + X - 2)',
           '6X^2 + X - 2 = (2X - 1)(3X + 2) \\implies P(X) = (X - 2)(2X - 1)(3X + 2)',
@@ -164,6 +288,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Build Monic Cubic for α = ∛2 + ∛4',
+        whyMove:
+          'Notice that the product of the two summands is $\\sqrt[3]{2} \\cdot \\sqrt[3]{4} = \\sqrt[3]{8} = 2 \\in \\mathbb{Z}$, so expanding $\\alpha^3$ via $(u + v)^3 = u^3 + v^3 + 3uv(u + v)$ closes onto a monic cubic in $\\alpha$ with integer coefficients.',
+        lines: [
+          {
+            math: 'u := \\sqrt[3]{2},\\; v := \\sqrt[3]{4} \\implies u^3 = 2,\\quad v^3 = 4,\\quad uv = \\sqrt[3]{8} = 2',
+            reason: 'Evaluate the elementary cube and product pieces of the two cube roots before expanding $(u + v)^3$.',
+          },
+          {
+            math: '\\alpha^3 = (u + v)^3 = u^3 + v^3 + 3uv(u + v) = 2 + 4 + 3(2)\\alpha = 6 + 6\\alpha',
+            reason: 'Substitute $u^3 + v^3 = 6$ and $uv = 2$, and replace $u + v$ back by $\\alpha$.',
+          },
+          {
+            math: 'M(X) := X^3 - 6X - 6 \\in \\mathbb{Z}[X] \\text{ monic}, \\qquad M(\\alpha) = 0',
+            reason: 'Move all terms to one side to exhibit a monic integer polynomial vanishing at $\\alpha$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\alpha^3 = 2 + 4 + 3\\sqrt[3]{2}\\sqrt[3]{4}\\,(\\sqrt[3]{2} + \\sqrt[3]{4}) = 6 + 6\\alpha \\implies \\alpha^3 - 6\\alpha - 6 = 0',
         ],
@@ -174,6 +315,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Trap α Between Consecutive Integers (or Use Eisenstein)',
+        whyMove:
+          'Because $M(X) = X^3 - 6X - 6$ is monic in $\\mathbb{Z}[X]$, Theorem 10.6(c) restricts its rational roots to integers; bracketing $\\alpha$ strictly between $2$ and $3$ rules out integrality and hence rationality without testing every divisor of $6$.',
+        lines: [
+          {
+            math: '1^3 < 2 < \\left(\\tfrac{4}{3}\\right)^3 = \\tfrac{64}{27}, \\quad 1^3 < 4 < \\left(\\tfrac{5}{3}\\right)^3 = \\tfrac{125}{27} \\implies 1 < \\sqrt[3]{2} < \\tfrac{4}{3},\\; 1 < \\sqrt[3]{4} < \\tfrac{5}{3}',
+            reason: 'Compare $2$ and $4$ against cubes of simple fractions to bound each cube root cleanly.',
+          },
+          {
+            math: '2 = 1 + 1 < \\alpha = \\sqrt[3]{2} + \\sqrt[3]{4} < \\tfrac{4}{3} + \\tfrac{5}{3} = 3 \\implies \\alpha \\notin \\mathbb{Z}',
+            reason: 'Add the two inequalities to trap $\\alpha$ strictly inside $(2, 3)$, ruling out any integer value.',
+          },
+          {
+            math: 'M(X) = X^3 - 6X - 6 \\text{ monic},\\; M(\\alpha) = 0,\\; \\alpha \\notin \\mathbb{Z} \\xRightarrow{\\text{Thm 10.6(c)}} \\alpha \\notin \\mathbb{Q}',
+            reason: 'By the Monic Rational Root Theorem (or Eisenstein’s Criterion at $p = 2$ or $p = 3$), $\\alpha$ is irrational.',
+            highlight: true,
+          },
+        ],
         math: [
           '1 < 2 < (\\tfrac{4}{3})^3,\\; 1 < 4 < (\\tfrac{5}{3})^3 \\implies 1 < \\sqrt[3]{2} < \\tfrac{4}{3},\\; 1 < \\sqrt[3]{4} < \\tfrac{5}{3} \\implies 2 < \\alpha < 3',
         ],
@@ -214,6 +372,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Construct the Forward Difference Triangle',
+        whyMove:
+          'Because $P$ is specified at the four consecutive integers $0, 1, 2, 3$, avoid a $4 \\times 4$ linear system: compute successive forward differences so the left diagonal supplies the Newton binomial coefficients.',
+        lines: [
+          {
+            math: '\\Delta^0 P:\\; 1,\\; 4,\\; 11,\\; 26 \\qquad \\Delta^1 P:\\; 3,\\; 7,\\; 15',
+            reason: 'Subtract adjacent values $P(k + 1) - P(k)$ to form the first-difference row.',
+          },
+          {
+            math: '\\Delta^2 P:\\; 4,\\; 8 \\qquad \\Delta^3 P:\\; 4',
+            reason: 'Subtract adjacent entries twice more until reaching the constant third-difference row.',
+          },
+          {
+            math: 'c_0 = 1,\\quad c_1 = 3,\\quad c_2 = 4,\\quad c_3 = 4 \\qquad \\bigl(c_k = (\\Delta^k P)(0),\\; \\text{Thm 10.11(a)}\\bigr)',
+            reason: 'Read off the left diagonal of the triangle to obtain all four Newton coefficients.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\Delta^0:\\; 1,\\; 4,\\; 11,\\; 26 \\qquad \\Delta^1:\\; 3,\\; 7,\\; 15 \\qquad \\Delta^2:\\; 4,\\; 8 \\qquad \\Delta^3:\\; 4',
         ],
@@ -224,6 +399,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Write Newton Form and Expand',
+        whyMove:
+          'Assemble the degree-$3$ Newton interpolant from the left diagonal, invoke Theorem 10.10 for uniqueness on the four nodes $0, 1, 2, 3$, and expand to standard monomial form to verify the simplified formula.',
+        lines: [
+          {
+            math: 'P(X) = 1 + 3\\binom{X}{1} + 4\\binom{X}{2} + 4\\binom{X}{3} \\qquad (\\text{unique of } \\deg \\le 3 \\text{ by Thm 10.10})',
+            reason: 'Substitute $c_0, c_1, c_2, c_3$ into Newton’s binomial basis; four distinct nodes pin down $P$ uniquely.',
+          },
+          {
+            math: 'P(X) = 1 + 3X + 2X(X - 1) + \\frac{2}{3}X(X - 1)(X - 2)',
+            reason: 'Replace $\\binom{X}{2} = \\frac{X(X-1)}{2}$ and $\\binom{X}{3} = \\frac{X(X-1)(X-2)}{6}$.',
+          },
+          {
+            math: 'P(X) = 1 + 3X + (2X^2 - 2X) + \\left(\\frac{2}{3}X^3 - 2X^2 + \\frac{4}{3}X\\right) = \\frac{2}{3}X^3 + \\frac{7}{3}X + 1',
+            reason: 'Collect like powers of $X$; the quadratic terms $+2X^2 - 2X^2$ cancel cleanly.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(X) = 1 + 3\\binom{X}{1} + 4\\binom{X}{2} + 4\\binom{X}{3} = 1 + 3X + 2X(X-1) + \\frac{2}{3}X(X-1)(X-2)',
           'P(X) = \\frac{2}{3}X^3 + \\frac{7}{3}X + 1',
@@ -235,6 +427,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Integer-Valuedness & Rapid Evaluation at X = 10',
+        whyMove:
+          'Keep $P(X)$ in its Newton binomial form rather than the expanded fractional form: Pólya’s Theorem (Thm 10.11) certifies integer-valuedness directly, and evaluating at $X = 10$ avoids fractional arithmetic.',
+        lines: [
+          {
+            math: 'c_0, c_1, c_2, c_3 \\in \\mathbb{Z} \\xRightarrow{\\text{Thm 10.11}} P(n) = 1 + 3\\binom{n}{1} + 4\\binom{n}{2} + 4\\binom{n}{3} \\in \\mathbb{Z} \\quad (\\forall n \\in \\mathbb{Z})',
+            reason: 'Because every Newton coefficient is an integer and $\\binom{n}{k} \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$, $P$ is integer-valued.',
+          },
+          {
+            math: 'P(10) = 1 + 3\\binom{10}{1} + 4\\binom{10}{2} + 4\\binom{10}{3} = 1 + 3(10) + 4(45) + 4(120) = 691',
+            reason: 'Evaluate at $X = 10$ without fractions (cross-check: $(2 \\cdot 1000 + 7 \\cdot 10 + 3)/3 = 2073/3 = 691$).',
+            highlight: true,
+          },
+        ],
         math: [
           'P(n) = 1 + 3\\binom{n}{1} + 4\\binom{n}{2} + 4\\binom{n}{3} \\in \\mathbb{Z} \\quad (\\forall n \\in \\mathbb{Z})',
           'P(10) = 1 + 3(10) + 4(45) + 4(120) = 1 + 30 + 180 + 480 = 691',
@@ -278,6 +483,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Direct Eisenstein on P(X) at p = 5',
+        whyMove:
+          'Before testing roots or reductions modulo small primes, scan the non-leading coefficients of $P(X)$ for a single shared prime divisor; $p = 5$ divides every non-leading coefficient (including $0$ for the missing $X^4$ term).',
+        lines: [
+          {
+            math: 'P(X) = 3X^5 + 0X^4 - 10X^3 + 20X^2 - 15X + 5 \\in \\mathbb{Z}[X]',
+            reason: 'Display the zero coefficient of $X^4$ explicitly so every degree term is accounted for.',
+          },
+          {
+            math: 'p = 5:\\quad 5 \\nmid 3, \\qquad 5 \\mid 0, -10, 20, -15, 5, \\qquad 5^2 = 25 \\nmid 5',
+            reason: 'Check all three hypotheses of Eisenstein’s Criterion (Thm 10.15) at $p = 5$.',
+          },
+          {
+            math: 'P(X) \\text{ is irreducible in } \\mathbb{Q}[X]',
+            reason: 'Theorem 10.15 (built on Gauss’s Lemma, Lem 10.14) certifies irreducibility over $\\mathbb{Q}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(X) = 3X^5 + 0X^4 - 10X^3 + 20X^2 - 15X + 5',
           '5 \\nmid 3, \\qquad 5 \\mid 0, -10, 20, -15, 5, \\qquad 25 \\nmid 5',
@@ -289,6 +511,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Shift Q(X) = X³ − 3X − 1 by X = Y + 1',
+        whyMove:
+          'No prime divides the constant term $-1$ of $Q(X) = X^3 - 3X - 1$, blocking direct Eisenstein; apply the invertible shift $X = Y + 1$ so the constant term becomes $Q(1) = -3$, matching the prime $3$ already visible in $-3X$.',
+        lines: [
+          {
+            math: 'Q(Y + 1) = (Y + 1)^3 - 3(Y + 1) - 1 = (Y^3 + 3Y^2 + 3Y + 1) - 3Y - 3 - 1',
+            reason: 'Expand $(Y + 1)^3$ by the binomial theorem and distribute $-3(Y + 1)$.',
+          },
+          {
+            math: 'Q(Y + 1) = Y^3 + 3Y^2 + 0Y - 3',
+            reason: 'Cancel the linear terms $+3Y - 3Y$, leaving every non-leading coefficient divisible by $3$.',
+            highlight: true,
+          },
+        ],
         math: [
           'Q(Y + 1) = (Y + 1)^3 - 3(Y + 1) - 1 = (Y^3 + 3Y^2 + 3Y + 1) - 3Y - 3 - 1 = Y^3 + 3Y^2 - 3',
         ],
@@ -299,6 +534,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Apply Eisenstein at p = 3 (Plus RRT Check)',
+        whyMove:
+          'Apply Eisenstein’s Criterion to $Q(Y + 1)$ at $p = 3$ and pull irreducibility back to $Q(X)$ via invertibility of $X = Y + 1$, then cross-check with the cubic Rational Root Theorem.',
+        lines: [
+          {
+            math: 'p = 3:\\quad 3 \\nmid 1, \\qquad 3 \\mid 3, 0, -3, \\qquad 3^2 = 9 \\nmid (-3)',
+            reason: 'Verify all three conditions of Theorem 10.15 for $Q(Y + 1)$ at $p = 3$.',
+          },
+          {
+            math: 'Q(Y + 1) \\text{ irreducible in } \\mathbb{Q}[Y] \\implies Q(X) \\text{ irreducible in } \\mathbb{Q}[X]',
+            reason: 'Pull irreducibility back along the invertible substitution $Y = X - 1$.',
+          },
+          {
+            math: '\\text{Check (degree 3): } Q(1) = -3 \\neq 0,\\; Q(-1) = 1 \\neq 0 \\implies \\text{no rational roots}',
+            reason: 'For a monic cubic, Theorem 10.6(c) confirms irreducibility independently since $\\pm 1$ are the only rational root candidates.',
+            highlight: true,
+          },
+        ],
         math: [
           '3 \\nmid 1, \\qquad 3 \\mid 3, 0, -3, \\qquad 9 \\nmid (-3) \\implies Q(Y + 1) \\text{ irreducible} \\implies Q(X) \\text{ irreducible}',
         ],
@@ -344,6 +596,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Adjoin a₀ = 0 and Select Minimal Return Index m',
+        whyMove:
+          'Adjoin $a_0 := 0$ so the sequence becomes the forward orbit $a_n = f^{(n)}(0)$ returning to $0$ at step $k$; before invoking Theorem 10.5, choose the smallest positive return index $m$ via Well-Ordering so no earlier term hits $0$.',
+        lines: [
+          {
+            math: 'a_0 := 0, \\qquad a_n = f(a_{n-1}) \\quad (\\forall n \\ge 1), \\qquad a_k = 0 \\text{ for some } k \\ge 3',
+            reason: 'Anchor the orbit at $a_0 = 0$ so $a_1 = f(a_0)$ and $a_k = a_0$ forms a return loop.',
+          },
+          {
+            math: 'm := \\min\\{t \\in \\mathbb{Z}_{\\ge 1} : a_t = 0\\} \\le k',
+            reason: 'Since $k$ lies in the nonempty set of positive return indices, Well-Ordering supplies a minimal return index $m \\ge 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a_0 := 0, \\quad a_{n} = f(a_{n-1}) \\; (n \\ge 1), \\qquad m := \\min\\{t \\ge 1 : a_t = 0\\}',
         ],
@@ -353,6 +618,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Prove a₀, a₁, …, aₘ₋₁ Are Pairwise Distinct',
+        whyMove:
+          'Theorem 10.5 applies only to a cycle of pairwise distinct integers; rule out any repeat $a_i = a_j$ strictly before index $m$ by iterating $f$ forward $(m - j)$ times to hit $0$ earlier than $m$.',
+        lines: [
+          {
+            math: '\\text{Suppose } 0 \\le i < j < m \\text{ with } a_i = a_j',
+            reason: 'Assume for contradiction that two orbit terms among $a_0, \\dots, a_{m-1}$ coincide.',
+          },
+          {
+            math: 'a_{m - (j - i)} = f^{(m - j)}(a_i) = f^{(m - j)}(a_j) = a_m = 0',
+            reason: 'Apply $f^{(m - j)}$ to both sides of $a_i = a_j$ to advance index $j$ to $m$.',
+          },
+          {
+            math: '0 < m - (j - i) < m \\implies \\text{contradicts minimality of } m \\implies a_0, a_1, \\dots, a_{m-1} \\text{ are pairwise distinct}',
+            reason: 'Since $m - (j - i)$ is a smaller positive return index, no repetition can occur before step $m$.',
+            highlight: true,
+          },
+        ],
         math: [
           '0 \\le i < j < m,\\; a_i = a_j \\implies a_{m - (j - i)} = f^{(m - j)}(a_i) = f^{(m - j)}(a_j) = a_m = 0',
         ],
@@ -363,6 +645,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Invoke Cycle-Length Theorem (Thm 10.5)',
+        whyMove:
+          'Now that $a_0, a_1, \\dots, a_{m-1}$ form a genuine cycle of pairwise distinct integers under $f \\in \\mathbb{Z}[X]$, invoke Theorem 10.5 to bound $m \\le 2$ and conclude $a_1 = 0$ or $a_2 = 0$.',
+        lines: [
+          {
+            math: 'f(a_0) = a_1,\\; f(a_1) = a_2,\\; \\dots,\\; f(a_{m-1}) = a_m = a_0 \\qquad (a_0, \\dots, a_{m-1} \\text{ distinct})',
+            reason: 'Record the verified $m$-cycle of pairwise distinct integers under $f \\in \\mathbb{Z}[X]$.',
+          },
+          {
+            math: 'm \\le 2 \\quad (\\text{by Thm 10.5}) \\implies m = 1 \\text{ or } m = 2 \\implies a_1 = 0 \\text{ or } a_2 = 0',
+            reason: 'Theorem 10.5 forbids integer polynomial cycles of length $\\ge 3$, leaving only $a_1 = 0$ or $a_2 = 0$.',
+            highlight: true,
+          },
+        ],
         math: [
           'f(a_0) = a_1,\\; f(a_1) = a_2,\\; \\dots,\\; f(a_{m-1}) = a_0 \\implies m \\le 2 \\implies a_1 = 0 \\text{ or } a_2 = 0',
         ],
@@ -401,6 +696,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Name the Integers and Handle Edge Case n = 0',
+        whyMove:
+          'Factor out the shared lowest power $x^{2004}$ from both integer differences to expose a clean ratio in $x^5$, but isolate the zero-denominator branch $n = 0$ first using the hypothesis $x \\in \\mathbb{R}$.',
+        lines: [
+          {
+            math: 'm := x^{2014} - x^{2004} = x^{2004}(x^{10} - 1) \\in \\mathbb{Z}, \\qquad n := x^{2009} - x^{2004} = x^{2004}(x^5 - 1) \\in \\mathbb{Z}',
+            reason: 'Name both given integers and factor out the shared power $x^{2004}$.',
+          },
+          {
+            math: 'n = 0 \\implies x^{2004} = 0 \\text{ or } x^5 = 1 \\xRightarrow{x \\in \\mathbb{R}} x = 0 \\text{ or } x = 1 \\implies x \\in \\mathbb{Z}',
+            reason: 'When $n = 0$, the real-number hypothesis excludes non-real $5$-th roots of unity and forces $x \\in \\{0, 1\\}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'm := x^{2014} - x^{2004} = x^{2004}(x^{10} - 1) \\in \\mathbb{Z}, \\qquad n := x^{2009} - x^{2004} = x^{2004}(x^5 - 1) \\in \\mathbb{Z}',
         ],
@@ -410,6 +718,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Divide m by n to Force x⁵ ∈ ℚ',
+        whyMove:
+          'With $n \\neq 0$ guaranteed, divide $m$ by $n$ so the common factor $x^{2004}(x^5 - 1)$ cancels via $x^{10} - 1 = (x^5 - 1)(x^5 + 1)$, yielding $x^5 \\in \\mathbb{Q}$.',
+        lines: [
+          {
+            math: 'n \\neq 0 \\implies x^{2004}(x^5 - 1) \\neq 0 \\implies \\frac{m}{n} = \\frac{x^{2004}(x^{10} - 1)}{x^{2004}(x^5 - 1)}',
+            reason: 'Form the rational quotient $m/n \\in \\mathbb{Q}$ safely because $n \\neq 0$.',
+          },
+          {
+            math: '\\frac{x^{10} - 1}{x^5 - 1} = x^5 + 1 \\implies x^5 + 1 = \\frac{m}{n} \\in \\mathbb{Q} \\implies x^5 \\in \\mathbb{Q}',
+            reason: 'Cancel $x^{2004}(x^5 - 1)$ and subtract $1$ to establish $x^5 \\in \\mathbb{Q}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'n \\neq 0 \\implies \\frac{m}{n} = \\frac{x^{2004}(x^{10} - 1)}{x^{2004}(x^5 - 1)} = x^5 + 1 \\in \\mathbb{Q} \\implies x^5 \\in \\mathbb{Q}',
         ],
@@ -420,6 +741,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Cascade x²⁰⁰⁴ ∈ ℚ and Use gcd(5, 2004) = 1 to Force x ∈ ℚ',
+        whyMove:
+          'Knowing $x^5 \\in \\mathbb{Q}$ recovers $x^{2004} = n / (x^5 - 1) \\in \\mathbb{Q}$ as well; since $\\gcd(5, 2004) = 1$, combine those two rational powers via Bézout ($5 \\cdot 401 - 2004 = 1$) to isolate $x \\in \\mathbb{Q}$.',
+        lines: [
+          {
+            math: 'x^5 \\in \\mathbb{Q},\\; x^5 \\neq 1 \\implies x^{2004} = \\frac{n}{x^5 - 1} \\in \\mathbb{Q} \\setminus \\{0\\}',
+            reason: 'Substitute $x^5 \\in \\mathbb{Q}$ back into $n = x^{2004}(x^5 - 1)$ to prove $x^{2004}$ is a nonzero rational number.',
+          },
+          {
+            math: '5 \\cdot 401 - 2004 = 1 \\implies x = x^{2005 - 2004} = \\frac{(x^5)^{401}}{x^{2004}} \\in \\mathbb{Q}',
+            reason: 'Express exponent $1$ from $5$ and $2004$ (Lem 10.20 / Bézout) so $x$ is a quotient of two rational numbers, proving $x \\in \\mathbb{Q}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'x^{2004} = \\frac{n}{x^5 - 1} \\in \\mathbb{Q} \\implies x = \\frac{x^{2005}}{x^{2004}} = \\frac{(x^5)^{401}}{x^{2004}} \\in \\mathbb{Q}',
         ],
@@ -430,6 +764,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Upgrade x ∈ ℚ to x ∈ ℤ via Monic RRT',
+        whyMove:
+          'Rationality alone does not finish the proof; observe that $x$ already satisfies a monic integer polynomial equation, so Theorem 10.6(c) upgrades $x \\in \\mathbb{Q}$ straight to $x \\in \\mathbb{Z}$.',
+        lines: [
+          {
+            math: 'P(X) := X^{2014} - X^{2004} - m \\in \\mathbb{Z}[X] \\text{ is monic}, \\qquad P(x) = 0',
+            reason: 'Rewrite $x^{2014} - x^{2004} = m \\in \\mathbb{Z}$ as a monic integer polynomial vanishing at $x$.',
+          },
+          {
+            math: 'x \\in \\mathbb{Q} \\text{ and } P(x) = 0 \\xRightarrow{\\text{Thm 10.6(c)}} x \\in \\mathbb{Z}',
+            reason: 'By the Monic Rational Root Theorem (Thm 10.6(c)), every rational root of a monic polynomial in $\\mathbb{Z}[X]$ is an integer.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(X) := X^{2014} - X^{2004} - m \\in \\mathbb{Z}[X] \\text{ monic}, \\qquad P(x) = 0 \\implies x \\in \\mathbb{Z}',
         ],
@@ -469,6 +816,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Pigeonhole on Finite State Pairs mod k',
+        whyMove:
+          'Each term $c_{n+2} \\bmod k$ depends solely on the two preceding residues $(c_n, c_{n+1}) \\bmod k$; since only $k^2$ such residue pairs exist, Pigeonhole forces a repeat within the first $k^2 + 1$ steps.',
+        lines: [
+          {
+            math: 'u_n := (c_n \\bmod k,\\; c_{n+1} \\bmod k) \\in (\\mathbb{Z}/k\\mathbb{Z})^2 \\qquad \\bigl(|(\\mathbb{Z}/k\\mathbb{Z})^2| = k^2\\bigr)',
+            reason: 'Pack consecutive residue pairs into a finite state space of size $k^2$.',
+          },
+          {
+            math: '\\text{Among } u_0, u_1, \\dots, u_{k^2} \\; (k^2 + 1 \\text{ pairs}),\\; \\exists\\, 0 \\le i < j \\le k^2:\\; u_i = u_j',
+            reason: 'Apply the Pigeonhole Principle to force two identical state pairs.',
+          },
+          {
+            math: 'd := j - i \\ge 1 \\implies u_i = u_{i+d}',
+            reason: 'Record the positive shift $d \\ge 1$ giving eventual periodicity from index $i$ onward.',
+            highlight: true,
+          },
+        ],
         math: [
           'u_n := (c_n \\bmod k,\\; c_{n+1} \\bmod k) \\in (\\mathbb{Z}/k\\mathbb{Z})^2 \\quad (k^2 \\text{ total states})',
         ],
@@ -478,6 +842,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Invert b mod k to Run the Recurrence Backward',
+        whyMove:
+          'Eventual periodicity $u_i = u_{i+d}$ does not guarantee that $c_0 = 0$ ever repeats if $i > 0$; use the hypothesis $\\gcd(k, b) = 1$ to invert $b \\bmod k$ so every state pair uniquely determines its predecessor.',
+        lines: [
+          {
+            math: '\\gcd(k, b) = 1 \\xRightarrow{\\text{Thm 4.5}} \\exists\\, b^{-1} \\in \\mathbb{Z} \\text{ with } b \\cdot b^{-1} \\equiv 1 \\pmod{k}',
+            reason: 'Coprimality guarantees a modular inverse $b^{-1} \\bmod k$.',
+          },
+          {
+            math: 'c_{n+2} = a c_{n+1} + b c_n \\implies c_n \\equiv b^{-1}(c_{n+2} - a c_{n+1}) \\pmod{k}',
+            reason: 'Solve the recurrence for $c_n \\bmod k$ in terms of $(c_{n+1}, c_{n+2}) \\bmod k$, making the transition $u_n \\mapsto u_{n+1}$ injective.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\gcd(k, b) = 1 \\implies \\exists\\, b^{-1} \\bmod k: \\quad c_n \\equiv b^{-1}(c_{n+2} - a c_{n+1}) \\pmod{k}',
         ],
@@ -488,6 +865,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Rewind to Pure Periodicity Starting at Index 0',
+        whyMove:
+          'Use backward determinism from Step 2 to peel off the pre-period $i$ one step at a time until $u_0 = u_d$, turning eventual periodicity into pure periodicity starting right at $c_0 = 0$.',
+        lines: [
+          {
+            math: 'u_t = u_{t+d} \\xRightarrow{\\text{Step 2}} u_{t-1} = u_{t+d-1} \\qquad (\\forall t \\ge 1)',
+            reason: 'Reversibility of the state transition lets us step both indices down by $1$.',
+          },
+          {
+            math: 'u_i = u_{i+d} \\implies u_{i-1} = u_{i+d-1} \\implies \\dots \\implies u_0 = u_d',
+            reason: 'Repeat the backward step $i$ times to reach index $0$.',
+          },
+          {
+            math: 'u_{n+d} = u_n \\qquad (\\forall n \\ge 0)',
+            reason: 'Forward induction from $u_0 = u_d$ via the recurrence establishes pure periodicity with period $d$.',
+            highlight: true,
+          },
+        ],
         math: [
           'u_i = u_{i+d} \\implies u_{i-1} = u_{i+d-1} \\implies \\dots \\implies u_0 = u_d',
         ],
@@ -498,6 +892,17 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Harvest Infinitely Many Multiples of k',
+        lines: [
+          {
+            math: '\\forall m \\ge 0:\\; u_{md} = u_0 \\implies c_{md} \\equiv c_0 = 0 \\pmod{k}',
+            reason: 'Read off the first coordinate of $u_{md} = u_0$ for every nonnegative integer $m$.',
+          },
+          {
+            math: 'k \\mid c_{md} \\qquad (\\forall m \\in \\mathbb{Z}_{\\ge 0})',
+            reason: 'Since $d \\ge 1$, the indices $n = 0, d, 2d, 3d, \\dots$ provide infinitely many terms divisible by $k$.',
+            highlight: true,
+          },
+        ],
         math: [
           'c_{md} \\equiv c_0 = 0 \\pmod{k} \\implies k \\mid c_{md} \\quad (\\forall m \\ge 0)',
         ],
@@ -535,6 +940,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Isolate i and Square to Eliminate It',
+        whyMove:
+          'Squaring $\\alpha = i + \\omega$ directly leaves an awkward cross-term $2i\\omega$; isolate $i = \\alpha - \\omega$ first so a single squaring eliminates $i$ via $i^2 = -1$.',
+        lines: [
+          {
+            math: '\\alpha := i + \\omega \\implies i = \\alpha - \\omega',
+            reason: 'Move $\\omega$ to the left so $i$ stands alone on one side of the equation.',
+          },
+          {
+            math: 'i^2 = (\\alpha - \\omega)^2 \\implies -1 = \\alpha^2 - 2\\alpha\\omega + \\omega^2',
+            reason: 'Square both sides and substitute $i^2 = -1$ to leave an algebraic relation involving only $\\alpha$ and $\\omega$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\alpha = i + \\omega \\implies i = \\alpha - \\omega \\implies -1 = \\alpha^2 - 2\\alpha\\omega + \\omega^2',
         ],
@@ -544,6 +962,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Replace ω² = −ω − 1 to Express ω Rationally in α',
+        whyMove:
+          'Use the defining relation $\\omega^2 + \\omega + 1 = 0$ to lower $\\omega^2$ to $-\\omega - 1$; the constant $-1$ cancels on both sides, turning the relation linear in $\\omega$ and isolating $(2\\alpha + 1)\\omega = \\alpha^2$.',
+        lines: [
+          {
+            math: '\\omega^2 + \\omega + 1 = 0 \\implies \\omega^2 = -\\omega - 1',
+            reason: 'Express $\\omega^2$ linearly in $\\omega$ from the minimal polynomial of the primitive cube root of unity.',
+          },
+          {
+            math: '-1 = \\alpha^2 - 2\\alpha\\omega + (-\\omega - 1) \\implies 0 = \\alpha^2 - (2\\alpha + 1)\\omega',
+            reason: 'Substitute $\\omega^2 = -\\omega - 1$ into Step 1 and cancel $-1$ from both sides.',
+          },
+          {
+            math: '(2\\alpha + 1)\\omega = \\alpha^2 \\qquad \\bigl(\\text{note } 2\\alpha + 1 = (2 + \\sqrt{3})i \\neq 0\\bigr)',
+            reason: 'Isolate $(2\\alpha + 1)\\omega = \\alpha^2$ while keeping denominators clear for the next step.',
+            highlight: true,
+          },
+        ],
         math: [
           '-1 = \\alpha^2 - 2\\alpha\\omega + (-\\omega - 1) \\implies (2\\alpha + 1)\\omega = \\alpha^2',
         ],
@@ -554,6 +989,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Substitute into (2α + 1)²(ω² + ω + 1) = 0',
+        whyMove:
+          'Multiply $\\omega^2 + \\omega + 1 = 0$ by $(2\\alpha + 1)^2$ before substituting $(2\\alpha + 1)\\omega = \\alpha^2$ so denominators clear cleanly and $\\omega$ disappears in a single step.',
+        lines: [
+          {
+            math: '(2\\alpha + 1)^2(\\omega^2 + \\omega + 1) = \\bigl((2\\alpha + 1)\\omega\\bigr)^2 + (2\\alpha + 1)\\bigl((2\\alpha + 1)\\omega\\bigr) + (2\\alpha + 1)^2 = 0',
+            reason: 'Scale the quadratic relation for $\\omega$ by $(2\\alpha + 1)^2$ so every copy of $\\omega$ appears as $(2\\alpha + 1)\\omega$.',
+          },
+          {
+            math: '\\alpha^4 + (2\\alpha + 1)\\alpha^2 + (2\\alpha + 1)^2 = 0',
+            reason: 'Substitute $(2\\alpha + 1)\\omega = \\alpha^2$ to eliminate $\\omega$ and obtain a monic quartic relation in $\\alpha$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\bigl((2\\alpha + 1)\\omega\\bigr)^2 + (2\\alpha + 1)\\bigl((2\\alpha + 1)\\omega\\bigr) + (2\\alpha + 1)^2 = 0',
           '\\alpha^4 + (2\\alpha + 1)\\alpha^2 + (2\\alpha + 1)^2 = 0',
@@ -565,6 +1013,17 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Expand to Obtain the Monic Quartic f(x)',
+        lines: [
+          {
+            math: 'f(x) := x^4 + (2x^3 + x^2) + (4x^2 + 4x + 1) = x^4 + 2x^3 + 5x^2 + 4x + 1 \\in \\mathbb{Z}[x]',
+            reason: 'Expand both products and collect like powers of $x$ to read off the integer coefficients.',
+          },
+          {
+            math: 'f(i + \\omega) = 0, \\qquad [\\mathbb{Q}(i + \\omega) : \\mathbb{Q}] = [\\mathbb{Q}(i, \\sqrt{3}) : \\mathbb{Q}] = 4 \\implies f = m_{i + \\omega}',
+            reason: 'Confirm $f \\in \\mathbb{Z}[x]$ is nonzero with $f(i + \\omega) = 0$ (and in fact minimal by degree count via $\\omega \\in \\mathbb{Q}(\\alpha)$).',
+            highlight: true,
+          },
+        ],
         math: [
           'f(x) = x^4 + (2x^3 + x^2) + (4x^2 + 4x + 1) = x^4 + 2x^3 + 5x^2 + 4x + 1',
         ],
@@ -603,6 +1062,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Split Any Candidate Integer Root by Parity',
+        whyMove:
+          'Since we are given only the parities of $P(0)$ and $P(1)$, reduce the problem modulo $2$, where every integer falls into one of two residue classes: $0 \\pmod{2}$ or $1 \\pmod{2}$.',
+        lines: [
+          {
+            math: 'r \\in \\mathbb{Z} \\implies r \\equiv 0 \\pmod{2} \\quad \\text{or} \\quad r \\equiv 1 \\pmod{2}',
+            reason: 'Partition all integers into even and odd residue classes modulo $2$.',
+          },
+          {
+            math: 'P(0) \\equiv 1 \\pmod{2} \\quad \\text{and} \\quad P(1) \\equiv 1 \\pmod{2}',
+            reason: 'Restate the given oddness hypothesis on $P(0)$ and $P(1)$ as congruences modulo $2$.',
+            highlight: true,
+          },
+        ],
         math: [
           'r \\in \\mathbb{Z} \\implies r \\equiv 0 \\pmod{2} \\quad \\text{or} \\quad r \\equiv 1 \\pmod{2}',
         ],
@@ -612,6 +1084,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Apply Master Law Modulo 2',
+        whyMove:
+          'Apply Theorem 10.4 modulo $2$ to compare $P(r)$ against $P(0)$ or $P(1)$: because $P(r)$ must be odd in both branches while $0$ is even, no integer root can exist.',
+        lines: [
+          {
+            math: 'r \\equiv 0 \\pmod{2} \\xRightarrow{\\text{Thm 10.4}} P(r) \\equiv P(0) \\equiv 1 \\pmod{2}',
+            reason: 'For even $r$, $2 \\mid (r - 0) \\mid (P(r) - P(0))$ forces $P(r)$ to be odd.',
+          },
+          {
+            math: 'r \\equiv 1 \\pmod{2} \\xRightarrow{\\text{Thm 10.4}} P(r) \\equiv P(1) \\equiv 1 \\pmod{2}',
+            reason: 'For odd $r$, $2 \\mid (r - 1) \\mid (P(r) - P(1))$ likewise forces $P(r)$ to be odd.',
+          },
+          {
+            math: '\\forall r \\in \\mathbb{Z}:\\; P(r) \\equiv 1 \\not\\equiv 0 \\pmod{2} \\implies P(r) \\neq 0',
+            reason: 'Because $0$ is even, $P(r)$ can never vanish for any integer $r$.',
+            highlight: true,
+          },
+        ],
         math: [
           'r \\equiv 0 \\pmod{2} \\implies P(r) \\equiv P(0) \\equiv 1 \\pmod{2}',
           'r \\equiv 1 \\pmod{2} \\implies P(r) \\equiv P(1) \\equiv 1 \\pmod{2}',
@@ -623,6 +1112,17 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Extend to All Rational Roots via Monic RRT',
+        lines: [
+          {
+            math: 'P \\in \\mathbb{Z}[x] \\text{ monic} \\xRightarrow{\\text{Thm 10.6(c)}} \\text{every rational root of } P \\text{ lies in } \\mathbb{Z}',
+            reason: 'Invoke the Monic Rational Root Theorem (Thm 10.6(c)) to rule out non-integer rational fractions.',
+          },
+          {
+            math: '\\text{Step 2 rules out all } r \\in \\mathbb{Z} \\implies P(x) = 0 \\text{ has no integer (or rational) root}',
+            reason: 'Combine the parity obstruction with monicity to rule out all rational roots as well.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(r) \\neq 0 \\; (\\forall r \\in \\mathbb{Z}) \\quad \\text{and} \\quad P \\text{ monic} \\implies P \\text{ has no rational root}',
         ],
@@ -660,6 +1160,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Existence and Uniqueness via Calculus',
+        whyMove:
+          'Move $10$ to one side to define $g(x) = x^5 + x - 10$; checking the derivative $g\'(x) = 5x^4 + 1 > 0$ on $\\mathbb{R}$ establishes strict monotonicity so both existence (by IVT) and uniqueness of the real root $r$ follow together.',
+        lines: [
+          {
+            math: 'g(x) := x^5 + x - 10 \\implies \\lim_{x \\to -\\infty} g(x) = -\\infty,\\quad \\lim_{x \\to +\\infty} g(x) = +\\infty',
+            reason: 'Continuity and opposite signs at $\\pm\\infty$ guarantee at least one real root by the Intermediate Value Theorem.',
+          },
+          {
+            math: 'g\'(x) = 5x^4 + 1 \\ge 1 > 0 \\quad (\\forall x \\in \\mathbb{R}) \\implies g \\text{ is strictly increasing on } \\mathbb{R}',
+            reason: 'A strictly positive derivative ensures $g$ crosses $0$ at most once on $\\mathbb{R}$.',
+          },
+          {
+            math: '\\exists!\\, r \\in \\mathbb{R} \\text{ such that } g(r) = 0',
+            reason: 'Combine IVT and strict monotonicity to establish a unique real root $r$.',
+            highlight: true,
+          },
+        ],
         math: [
           'g(x) := x^5 + x - 10, \\qquad g\'(x) = 5x^4 + 1 \\ge 1 > 0 \\quad (\\forall x \\in \\mathbb{R})',
         ],
@@ -670,6 +1187,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Trap r Strictly Between 1 and 2',
+        whyMove:
+          'Rather than listing and testing all divisors of $-10$, evaluate $g$ at two adjacent integers where the sign flips so strict monotonicity traps $r$ inside $(1, 2)$ and rules out integrality in one line.',
+        lines: [
+          {
+            math: 'g(1) = 1^5 + 1 - 10 = -8 < 0, \\qquad g(2) = 2^5 + 2 - 10 = 24 > 0',
+            reason: 'Evaluate $g$ at the consecutive integers $1$ and $2$ to identify a sign change.',
+          },
+          {
+            math: 'g(1) < g(r) = 0 < g(2) \\text{ and } g \\text{ strictly increasing} \\implies 1 < r < 2 \\implies r \\notin \\mathbb{Z}',
+            reason: 'No integer lies strictly between $1$ and $2$, proving that $r$ is not an integer.',
+            highlight: true,
+          },
+        ],
         math: [
           'g(1) = 1 + 1 - 10 = -8 < 0 < 24 = 32 + 2 - 10 = g(2) \\implies 1 < r < 2',
         ],
@@ -680,6 +1210,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Monic Rational Root Theorem Forces Irrationality',
+        whyMove:
+          'Because $g(X) = X^5 + X - 10$ is monic with integer coefficients, Theorem 10.6(c) upgrades $r \\notin \\mathbb{Z}$ directly to $r \\notin \\mathbb{Q}$.',
+        lines: [
+          {
+            math: 'g(X) = X^5 + X - 10 \\in \\mathbb{Z}[X] \\text{ is monic}, \\qquad g(r) = 0',
+            reason: 'Verify both hypotheses (monic and integer coefficients) required by Theorem 10.6(c).',
+          },
+          {
+            math: 'r \\notin \\mathbb{Z} \\xRightarrow{\\text{Thm 10.6(c)}} r \\notin \\mathbb{Q} \\quad (\\text{unique real root } r \\text{ is irrational})',
+            reason: 'Every rational root of a monic integer polynomial is an integer, so $r \\in (1, 2)$ must be irrational.',
+            highlight: true,
+          },
+        ],
         math: [
           'g(X) = X^5 + X - 10 \\in \\mathbb{Z}[X] \\text{ monic}, \\quad g(r) = 0, \\quad r \\notin \\mathbb{Z} \\implies r \\notin \\mathbb{Q}',
         ],
@@ -718,6 +1261,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Write Vieta’s Elementary Symmetric Sums',
+        whyMove:
+          'The unknown parameter $n$ sits solely in the constant term while the $X^2$ and $X$ coefficients are fixed at $0$ and $-1$; extract Vieta’s formulas for the three roots so those two fixed coefficients constrain the roots independently of $n$.',
+        lines: [
+          {
+            math: 'X^3 + 0X^2 - X + n = (X - r_1)(X - r_2)(X - r_3) \\qquad (r_1, r_2, r_3 \\in \\mathbb{Z} \\text{ distinct})',
+            reason: 'Factor the monic cubic over $\\mathbb{Z}$ via Theorem 10.3(c) for its three distinct integer roots.',
+          },
+          {
+            math: 'e_1 := r_1 + r_2 + r_3 = 0, \\qquad e_2 := r_1 r_2 + r_2 r_3 + r_3 r_1 = -1, \\qquad e_3 := r_1 r_2 r_3 = -n',
+            reason: 'Match coefficients of $X^2$, $X$, and $1$ to read off Vieta’s elementary symmetric sums.',
+            highlight: true,
+          },
+        ],
         math: [
           'r_1 + r_2 + r_3 = 0, \\qquad r_1 r_2 + r_2 r_3 + r_3 r_1 = -1, \\qquad r_1 r_2 r_3 = -n',
         ],
@@ -727,6 +1283,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Compute the Sum of Squares r₁² + r₂² + r₃²',
+        whyMove:
+          'Because $e_1 = 0$ and $e_2 = -1$ do not depend on $n$, form $r_1^2 + r_2^2 + r_3^2 = e_1^2 - 2e_2$ to turn those sign-indefinite relations into a nonnegative upper bound on every $|r_i|$.',
+        lines: [
+          {
+            math: 'r_1^2 + r_2^2 + r_3^2 = (r_1 + r_2 + r_3)^2 - 2(r_1 r_2 + r_2 r_3 + r_3 r_1) = e_1^2 - 2e_2',
+            reason: 'Express the sum of squared roots in terms of $e_1$ and $e_2$ using the symmetric square identity.',
+          },
+          {
+            math: 'r_1^2 + r_2^2 + r_3^2 = 0^2 - 2(-1) = 2',
+            reason: 'Substitute $e_1 = 0$ and $e_2 = -1$ to pin the sum of three integer squares at $2$.',
+            highlight: true,
+          },
+        ],
         math: [
           'r_1^2 + r_2^2 + r_3^2 = (r_1 + r_2 + r_3)^2 - 2(r_1 r_2 + r_2 r_3 + r_3 r_1) = 0^2 - 2(-1) = 2',
         ],
@@ -737,6 +1306,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Pin Down the Unique Root Triple and Value of n',
+        whyMove:
+          'A sum of three nonnegative integer squares equal to $2$ allows no integer of magnitude $\\ge 2$; list the surviving set $\\{-1, 0, 1\\}$, solve for $n$, and verify sufficiency explicitly.',
+        lines: [
+          {
+            math: '\\forall i:\\; r_i^2 \\le r_1^2 + r_2^2 + r_3^2 = 2 \\implies r_i \\in \\{-1, 0, 1\\}',
+            reason: 'Since $2^2 = 4 > 2$, every integer root must belong to the three-element set $\\{-1, 0, 1\\}$.',
+          },
+          {
+            math: 'r_1, r_2, r_3 \\text{ distinct} \\implies \\{r_1, r_2, r_3\\} = \\{-1, 0, 1\\} \\implies n = -r_1 r_2 r_3 = 0',
+            reason: 'Three distinct elements chosen from a $3$-element set must exhaust $\\{-1, 0, 1\\}$, pinning down $n = 0$.',
+          },
+          {
+            math: '\\text{Verify: } X^3 - X + 0 = X(X - 1)(X + 1) \\implies \\text{count of } n \\text{ is } 1 \\text{ (Option B)}',
+            reason: 'Confirm directly that $n = 0$ produces three distinct integer roots, giving $1$ valid integer $n$.',
+            highlight: true,
+          },
+        ],
         math: [
           'r_i^2 \\le 2 \\implies r_i \\in \\{-1, 0, 1\\} \\implies \\{r_1, r_2, r_3\\} = \\{-1, 0, 1\\} \\implies n = -r_1 r_2 r_3 = 0',
         ],
@@ -778,6 +1364,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Set y = 0 to Determine f(0)',
+        whyMove:
+          'To turn the functional equation into a recurrence starting from $f(1) = 3$, find $f(0)$ first; plug in $(x, y) = (1, 0)$ rather than $(0, 0)$ so the known nonzero value $f(1) = 3$ eliminates the extraneous branch $f(0) = 0$.',
+        lines: [
+          {
+            math: 'f(x)f(y) = f(x + y) + f(x - y) \\xrightarrow{x = 1,\\; y = 0} f(1)f(0) = f(1) + f(1) = 2f(1)',
+            reason: 'Specialize $(x, y) = (1, 0)$ so $f(1)$ appears linearly on both sides.',
+          },
+          {
+            math: '3\\,f(0) = 6 \\implies f(0) = 2',
+            reason: 'Divide safely by $f(1) = 3 \\neq 0$ to pin down the initial term $f(0) = 2$.',
+            highlight: true,
+          },
+        ],
         math: [
           'f(1)f(0) = f(1) + f(1) \\implies 3 f(0) = 6 \\implies f(0) = 2',
         ],
@@ -788,6 +1387,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Set y = 1 to Extract the Chebyshev-Lucas Recurrence',
+        whyMove:
+          'Holding the shift fixed at $y = 1$ couples three consecutive values $f(n - 1), f(n), f(n + 1)$ into a constant-coefficient linear recurrence driven by $f(1) = 3$.',
+        lines: [
+          {
+            math: 'f(n)f(1) = f(n + 1) + f(n - 1) \\qquad (x = n,\\; y = 1)',
+            reason: 'Substitute $x = n$ and $y = 1$ into the functional equation for every integer $n$.',
+          },
+          {
+            math: 'f(n + 1) = 3f(n) - f(n - 1) \\qquad (\\forall n \\ge 1)',
+            reason: 'Substitute $f(1) = 3$ and isolate $f(n + 1)$ to obtain the second-order Chebyshev-Lucas recurrence.',
+            highlight: true,
+          },
+        ],
         math: [
           'f(n)f(1) = f(n + 1) + f(n - 1) \\implies f(n + 1) = 3f(n) - f(n - 1)',
         ],
@@ -798,6 +1410,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. March Forward to f(7)',
+        whyMove:
+          'Step the recurrence from $(f(0), f(1)) = (2, 3)$ up to $f(7)$, then cross-check the final value with the splitting identity $f(4)f(3) = f(7) + f(1)$ to guard against arithmetic slips on an MCQ.',
+        lines: [
+          {
+            math: 'f(2) = 3(3) - 2 = 7, \\qquad f(3) = 3(7) - 3 = 18, \\qquad f(4) = 3(18) - 7 = 47',
+            reason: 'Compute $f(2), f(3), f(4)$ sequentially from $f(0) = 2$ and $f(1) = 3$.',
+          },
+          {
+            math: 'f(5) = 3(47) - 18 = 123, \\qquad f(6) = 3(123) - 47 = 322, \\qquad f(7) = 3(322) - 123 = 843',
+            reason: 'Advance three more steps through the recurrence to obtain $f(7) = 843$.',
+          },
+          {
+            math: '\\text{Check } (x = 4, y = 3):\\; f(4)f(3) - f(1) = 47 \\cdot 18 - 3 = 846 - 3 = 843 \\implies \\text{Option (C)}',
+            reason: 'Independently verify $f(7) = 843$ using the original functional equation at $(4, 3)$.',
+            highlight: true,
+          },
+        ],
         math: [
           'f(0) = 2,\\; f(1) = 3,\\; f(2) = 7,\\; f(3) = 18,\\; f(4) = 47',
           'f(5) = 3(47) - 18 = 123, \\quad f(6) = 3(123) - 47 = 322, \\quad f(7) = 3(322) - 123 = 843',
@@ -840,6 +1469,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Collapse Every Solution to P(P(t)) = t via Thm 10.5',
+        whyMove:
+          'Directly bounding roots of $P^{(k)}(X) - X$ gives only the huge degree bound $n^k$; invoke WE 10.26 (from Thm 10.5) first so every integer periodic point collapses to a $1$-cycle or $2$-cycle satisfying $P(P(t)) = t$ regardless of $k$.',
+        lines: [
+          {
+            math: 'S := \\{t \\in \\mathbb{Z} : P^{(k)}(t) = t\\}',
+            reason: 'Name the set of integer solutions to $Q(t) = P^{(k)}(t) = t$.',
+          },
+          {
+            math: '\\forall t \\in S:\\; \\text{minimal period } m \\in \\{1, 2\\} \\xRightarrow{\\text{Thm 10.5 / WE 10.26}} P(P(t)) = t',
+            reason: 'Both $m = 1$ ($P(t) = t$) and $m = 2$ ($P(P(t)) = t$) satisfy $P(P(t)) = t$, removing $k$ from the problem.',
+            highlight: true,
+          },
+        ],
         math: [
           'S := \\{t \\in \\mathbb{Z} : P^{(k)}(t) = t\\} \\implies \\forall t \\in S:\\; P(P(t)) = t',
         ],
@@ -850,6 +1492,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Case 1: Every t ∈ S Is a Fixed Point',
+        whyMove:
+          'Split according to whether $S$ contains any genuine $2$-cycle: when every $t \\in S$ is fixed by $P$, the degree-$n$ polynomial $P(X) - X$ bounds $|S|$ directly (using $n > 1$ to ensure it is nonzero).',
+        lines: [
+          {
+            math: '\\forall t \\in S:\\; P(t) = t \\implies P(t) - t = 0',
+            reason: 'Every element of $S$ is a root of the polynomial $P(X) - X \\in \\mathbb{Z}[X]$.',
+          },
+          {
+            math: '\\deg P = n > 1 \\implies \\deg(P(X) - X) = n \\ge 2 \\implies |S| \\le n',
+            reason: 'Because $n > 1$, subtracting $X$ cannot cancel the leading term of $P$, capping the root count at $n$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\forall t \\in S:\\; P(t) - t = 0 \\implies |S| \\le \\deg(P(X) - X) = n',
         ],
@@ -859,6 +1514,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Case 2: Cross-Divisibility Against a 2-Cycle {t₀, t₁}',
+        whyMove:
+          'When $S$ contains a genuine $2$-cycle $\\{t_0, t_1\\}$, $P(P(X)) - X$ has degree $n^2 > n$, which is too large; apply Theorem 10.4 back and forth between any $t \\in S$ (with $u = P(t)$) and both $t_0, t_1$ to produce two exact magnitude equalities.',
+        lines: [
+          {
+            math: 't_0 \\in S,\\; t_1 := P(t_0) \\neq t_0,\\; P(t_1) = t_0; \\qquad t \\in S,\\; u := P(t),\\; P(u) = t',
+            reason: 'Fix one genuine $2$-cycle $\\{t_0, t_1\\}$ and pair any $t \\in S$ with its image $u = P(t)$.',
+          },
+          {
+            math: '(t - t_0) \\mid (P(t) - P(t_0)) = (u - t_1) \\mid (P(u) - P(t_1)) = (t - t_0) \\implies |t - t_0| = |u - t_1|',
+            reason: 'Apply Theorem 10.4 twice to $(t, t_0)$ and $(u, t_1)$ (noting $t = t_0 \\iff u = t_1$) to prove mutual divisibility.',
+          },
+          {
+            math: '(t - t_1) \\mid (u - t_0) \\mid (t - t_1) \\implies |t - t_1| = |u - t_0|',
+            reason: 'Swap the roles of $t_0$ and $t_1$ symmetrically to obtain the second exact distance equality.',
+            highlight: true,
+          },
+        ],
         math: [
           't_1 = P(t_0) \\neq t_0, \\; P(t_1) = t_0; \\quad u := P(t) \\implies (t - t_0) \\mid (u - t_1) \\mid (t - t_0)',
           '|t - t_0| = |u - t_1| \\qquad \\text{and} \\qquad |t - t_1| = |u - t_0|',
@@ -870,6 +1542,27 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Sign Analysis Forces Shared Midpoint P(t) + t = t₀ + t₁',
+        whyMove:
+          'Check every sign combination of $|t - t_0| = |u - t_1|$ and $|t - t_1| = |u - t_0|$: all consistent branches force the shared midpoint equation $P(t) + t = t_0 + t_1$, collapsing all of $S$ into the roots of a single degree-$n$ polynomial.',
+        lines: [
+          {
+            math: '\\text{Branch } (+,+):\\; t - t_0 = u - t_1 \\text{ and } t - t_1 = u - t_0 \\implies t_1 - t_0 = t_0 - t_1 \\implies t_0 = t_1 \\; (\\bot)',
+            reason: 'Subtracting the two equations contradicts $t_0 \\neq t_1$, ruling out the $(+, +)$ sign pair.',
+          },
+          {
+            math: '\\text{Branch } (+,-):\\; t - t_0 = u - t_1 \\text{ and } t - t_1 = -(u - t_0) \\implies 2t = 2t_0 \\implies t = t_0 \\implies u + t = t_1 + t_0',
+            reason: 'Adding the two equations forces $t = t_0$ and $u = t_1$, which already satisfies $u + t = t_0 + t_1$.',
+          },
+          {
+            math: '\\text{Branch } (-,\\pm):\\; t - t_0 = -(u - t_1) \\implies u + t = t_0 + t_1',
+            reason: 'Whenever the first equation takes the minus sign, rearranging yields $u + t = t_0 + t_1$ directly.',
+          },
+          {
+            math: '\\forall t \\in S:\\; P(t) + t - (t_0 + t_1) = 0, \\quad \\deg\\bigl(P(X) + X - (t_0 + t_1)\\bigr) = n > 1 \\implies |S| \\le n',
+            reason: 'Every $t \\in S$ is a root of the same nonzero degree-$n$ polynomial, proving $|S| \\le n$.',
+            highlight: true,
+          },
+        ],
         math: [
           't - t_0 = u - t_1 \\;\\text{and}\\; t - t_1 = u - t_0 \\implies t_1 - t_0 = t_0 - t_1 \\implies t_0 = t_1 \\; (\\bot)',
           '\\text{Therefore } t - t_0 = -(u - t_1) \\implies P(t) + t = t_0 + t_1 \\quad (\\forall t \\in S)',
@@ -912,6 +1605,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Harvest km Distinct Prime Divisors via Schur’s Theorem',
+        whyMove:
+          'Unlike WE 10.31, we cannot choose arbitrary primes because each prime must actually divide some value of $P$; invoke Schur’s Theorem (Thm 10.12) to harvest $km$ distinct primes from $\\mathcal{P}(P)$ paired with modular root witnesses $r_{i,j}$.',
+        lines: [
+          {
+            math: 'P \\in \\mathbb{Z}[X] \\text{ non-constant} \\xRightarrow{\\text{Thm 10.12}} \\mathcal{P}(P) = \\{p \\text{ prime} : \\exists\\, r \\in \\mathbb{Z},\\; p \\mid P(r)\\} \\text{ is infinite}',
+            reason: 'Schur’s Theorem supplies an infinite set of prime divisors of values of $P$.',
+          },
+          {
+            math: '\\text{Pick } km \\text{ pairwise distinct primes } p_{i,j} \\in \\mathcal{P}(P) \\text{ and } r_{i,j} \\in \\mathbb{Z} \\text{ with } P(r_{i,j}) \\equiv 0 \\pmod{p_{i,j}}',
+            reason: 'Index the $km$ distinct primes and their root witnesses by $1 \\le i \\le k$ and $1 \\le j \\le m$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\mathcal{P}(P) \\text{ infinite (Thm 10.12)} \\implies \\exists\\text{ distinct primes } p_{i,j} \\text{ and } r_{i,j} \\in \\mathbb{Z}:\\; p_{i,j} \\mid P(r_{i,j})',
         ],
@@ -922,6 +1628,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Align All km Roots with CRT',
+        whyMove:
+          'Shift each witness congruence by $-i$ so that $n + i \\equiv r_{i,j} \\pmod{p_{i,j}}$ holds across all $km$ pairs simultaneously; distinctness of all $km$ primes makes the CRT moduli pairwise coprime.',
+        lines: [
+          {
+            math: 'n \\equiv r_{i,j} - i \\pmod{p_{i,j}} \\qquad (1 \\le i \\le k,\\; 1 \\le j \\le m)',
+            reason: 'Set up $km$ linear congruences aligning $n + i$ with each modular root witness $r_{i,j}$ modulo $p_{i,j}$.',
+          },
+          {
+            math: 'M := \\prod_{i=1}^{k} \\prod_{j=1}^{m} p_{i,j} \\xRightarrow{\\text{Thm 4.7}} \\exists!\\, n_0 \\bmod M:\\; n = n_0 + tM \\text{ solves all } km \\text{ congruences}',
+            reason: 'Pairwise distinct primes are pairwise coprime, so CRT (Thm 4.7) yields an infinite progression of solutions.',
+            highlight: true,
+          },
+        ],
         math: [
           'n \\equiv r_{i,j} - i \\pmod{p_{i,j}} \\quad (1 \\le i \\le k,\\; 1 \\le j \\le m)',
         ],
@@ -932,6 +1651,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Verify Divisibility via Master Law & Lift Past Roots',
+        whyMove:
+          'Transfer the modular roots to $P(n + i)$ via Theorem 10.4, and lift $t$ large enough to clear all real roots of $P$ so no value $P(n + i)$ degenerates to $0$.',
+        lines: [
+          {
+            math: 'n + i \\equiv r_{i,j} \\pmod{p_{i,j}} \\xRightarrow{\\text{Thm 10.4}} P(n + i) \\equiv P(r_{i,j}) \\equiv 0 \\pmod{p_{i,j}}',
+            reason: 'Apply the Master Polynomial Divisibility Law to prove $p_{i,j} \\mid P(n + i)$ for every $1 \\le j \\le m$.',
+          },
+          {
+            math: 'R := \\max\\bigl(\\{0\\} \\cup \\{|x| : x \\in \\mathbb{R},\\; P(x) = 0\\}\\bigr) < \\infty',
+            reason: 'Non-constant $P$ has at most $\\deg P$ real roots, so choosing $n = n_0 + tM > R$ keeps every $n + i > R$.',
+          },
+          {
+            math: '\\forall t \\text{ with } n_0 + tM > R:\\; P(n + i) \\neq 0 \\text{ and } \\prod_{j=1}^{m} p_{i,j} \\mid P(n + i) \\quad (1 \\le i \\le k)',
+            reason: 'Every sufficiently large $n = n_0 + tM$ yields $k$ consecutive nonzero values each carrying at least $m$ distinct prime divisors.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(n + i) \\equiv P(r_{i,j}) \\equiv 0 \\pmod{p_{i,j}} \\implies \\prod_{j=1}^m p_{i,j} \\mid P(n + i)',
         ],
@@ -972,6 +1708,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Define the Factorial-Shifted Sequence aₖ',
+        whyMove:
+          'One fixed sequence must force $a_k + c$ composite for every integer shift $c$ (positive, zero, or negative) once $k$ is large enough; place the offset $k + 2$ at the midpoint of $[2, 2k + 2]$ inside $(2k + 2)!$ so the safety margin equals $k$ in both directions.',
+        lines: [
+          {
+            math: 'a_k := (2k + 2)! + k + 2 \\qquad (k = 1, 2, 3, \\dots)',
+            reason: 'Define $a_k$ by pairing $(2k + 2)!$ with the centered offset $k + 2$.',
+          },
+          {
+            math: 'a_{k+1} - a_k = (2k + 4)! - (2k + 2)! + 1 > 0 \\implies a_1 < a_2 < a_3 < \\dots',
+            reason: 'Confirm that the sequence consists of positive integers and is strictly increasing.',
+            highlight: true,
+          },
+        ],
         math: [
           'a_k := (2k + 2)! + k + 2 \\qquad (k = 1, 2, 3, \\dots)',
         ],
@@ -982,6 +1731,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Trap the Offset d = k + 2 + c Inside [2, 2k + 2]',
+        whyMove:
+          'For any fixed shift $c \\in \\mathbb{Z}$, wait until $k \\ge \\max(1, |c|)$ so $-k \\le c \\le k$ holds; the centered offset $k + 2$ then absorbs $c$ while remaining inside the factorial window $[2, 2k + 2]$.',
+        lines: [
+          {
+            math: 'd := k + 2 + c, \\qquad k \\ge \\max(1, |c|) \\implies -k \\le c \\le k',
+            reason: 'Name the shifted offset $d$ and impose the threshold $k \\ge \\max(1, |c|)$.',
+          },
+          {
+            math: '2 = (k + 2) - k \\le d = k + 2 + c \\le (k + 2) + k = 2k + 2',
+            reason: 'Add $k + 2$ across $-k \\le c \\le k$ to trap $d$ inside the interval $[2, 2k + 2]$.',
+          },
+          {
+            math: '2 \\le d \\le 2k + 2 \\implies d \\mid (2k + 2)!',
+            reason: 'Because $d$ is an integer between $2$ and $2k + 2$, it appears explicitly as a factor in $(2k + 2)!$.',
+            highlight: true,
+          },
+        ],
         math: [
           'k \\ge \\max(1, |c|) \\implies 2 = k + 2 - k \\le k + 2 + c \\le k + 2 + k = 2k + 2',
         ],
@@ -992,6 +1758,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Verify Proper Divisibility Forces Compositeness',
+        whyMove:
+          'Factor $d$ out of $(2k + 2)! + d$ and verify both factors are $\\ge 2$ so $a_k + c$ cannot equal a prime $d$, proving at most finitely many shifted terms are prime.',
+        lines: [
+          {
+            math: 'a_k + c = (2k + 2)! + d = d \\cdot \\left(\\frac{(2k + 2)!}{d} + 1\\right)',
+            reason: 'Factor the divisor $d \\ge 2$ out of both terms of $a_k + c$.',
+          },
+          {
+            math: 'd \\le 2k + 2 \\implies \\frac{(2k + 2)!}{d} \\ge 1 \\implies \\frac{(2k + 2)!}{d} + 1 \\ge 2',
+            reason: 'Confirm that the integer cofactor is at least $2$, so $a_k + c$ is a product of two integers $\\ge 2$.',
+          },
+          {
+            math: '\\forall k \\ge \\max(1, |c|):\\; a_k + c \\text{ is composite} \\implies \\#\\{k \\ge 1 : a_k + c \\text{ prime}\\} \\le \\max(0, |c| - 1) < \\infty',
+            reason: 'Only indices $k < |c|$ can possibly yield primes, leaving at most finitely many primes for every $c \\in \\mathbb{Z}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a_k + c = (2k + 2)! + d = d\\Bigl(\\frac{(2k + 2)!}{d} + 1\\Bigr), \\qquad 2 \\le d < a_k + c',
         ],
@@ -1028,6 +1811,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Express 2 cos(rπ) Using a Root of Unity ζ',
+        whyMove:
+          'Trying to place $\\cos(r\\pi)$ directly in $\\overline{\\mathbb{Z}}$ fails because $\\cos(\\pi/3) = \\tfrac{1}{2} \\notin \\overline{\\mathbb{Z}}$; double it to $2\\cos(r\\pi) = \\zeta + \\zeta^{-1}$ so ring closure of $\\overline{\\mathbb{Z}}$ applies to two roots of unity.',
+        lines: [
+          {
+            math: 'r = \\frac{a}{b} \\; (a \\in \\mathbb{Z},\\; b \\in \\mathbb{Z}_{\\ge 1}), \\qquad \\zeta := e^{i\\pi a/b}',
+            reason: 'Write the rational number $r$ as a fraction and introduce the root of unity $\\zeta$.',
+          },
+          {
+            math: '\\zeta^{2b} = e^{2\\pi i a} = 1, \\quad (\\zeta^{-1})^{2b} = 1 \\implies \\zeta, \\zeta^{-1} \\in \\overline{\\mathbb{Z}}',
+            reason: 'Both $\\zeta$ and $\\zeta^{-1}$ vanish in the monic integer polynomial $X^{2b} - 1$, so both are algebraic integers (Def 10.17).',
+          },
+          {
+            math: '2\\cos(r\\pi) = \\zeta + \\zeta^{-1} \\in \\overline{\\mathbb{Z}} \\qquad (\\text{ring closure, Thm 10.19(c)})',
+            reason: 'Since $\\overline{\\mathbb{Z}}$ is closed under addition (Thm 10.19(c)), $2\\cos(r\\pi)$ is an algebraic integer.',
+            highlight: true,
+          },
+        ],
         math: [
           'r = \\frac{a}{b} \\; (b \\ge 1), \\quad \\zeta := e^{i\\pi a/b} \\implies \\zeta^{2b} - 1 = 0, \\quad (\\zeta^{-1})^{2b} - 1 = 0',
           '2\\cos(r\\pi) = \\zeta + \\zeta^{-1} \\in \\overline{\\mathbb{Z}}',
@@ -1039,6 +1839,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Intersect with ℚ and Bound Inside [−2, 2]',
+        whyMove:
+          'Once $2\\cos(r\\pi) \\in \\overline{\\mathbb{Z}}$ is established, combine the hypothesis $\\cos(r\\pi) \\in \\mathbb{Q}$ with $\\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z}$ (Thm 10.19(b)) and the real bound $|2\\cos(r\\pi)| \\le 2$ to collapse the candidates to five integers.',
+        lines: [
+          {
+            math: '\\cos(r\\pi) \\in \\mathbb{Q} \\implies 2\\cos(r\\pi) \\in \\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z} \\qquad (\\text{Thm 10.19(b)})',
+            reason: 'By Theorem 10.19(b), the only rational algebraic integers are ordinary integers.',
+          },
+          {
+            math: '|2\\cos(r\\pi)| \\le 2 \\implies 2\\cos(r\\pi) \\in \\{-2, -1, 0, 1, 2\\}',
+            reason: 'Intersect $\\mathbb{Z}$ with the real range $[-2, 2]$ of $2\\cos$.',
+          },
+          {
+            math: '\\cos(r\\pi) \\in \\left\\{0, \\pm\\tfrac{1}{2}, \\pm 1\\right\\}',
+            reason: 'Divide by $2$ to obtain Niven’s complete list of rational cosine values (all attained at $r = 0, \\tfrac{1}{3}, \\tfrac{1}{2}, \\tfrac{2}{3}, 1$).',
+            highlight: true,
+          },
+        ],
         math: [
           '\\cos(r\\pi) \\in \\mathbb{Q} \\implies 2\\cos(r\\pi) \\in \\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z}',
           '|2\\cos(r\\pi)| \\le 2 \\implies 2\\cos(r\\pi) \\in \\{-2, -1, 0, 1, 2\\} \\implies \\cos(r\\pi) \\in \\{0, \\pm\\tfrac{1}{2}, \\pm 1\\}',
@@ -1050,6 +1867,27 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Deduce sin(rπ) and tan(rπ) Rational Values',
+        whyMove:
+          'Shift the angle by $\\tfrac{1}{2}$ to reduce $\\sin(r\\pi)$ to Niven’s cosine list, and use the double-angle rational identity $\\cos(2r\\pi) = (1 - t^2)/(1 + t^2)$ to pull $\\tan(r\\pi)$ back into the same five-value classification.',
+        lines: [
+          {
+            math: '\\sin(r\\pi) = \\cos\\bigl((\\tfrac{1}{2} - r)\\pi\\bigr),\\quad \\tfrac{1}{2} - r \\in \\mathbb{Q} \\implies \\sin(r\\pi) \\in \\left\\{0, \\pm\\tfrac{1}{2}, \\pm 1\\right\\}',
+            reason: 'Since $\\tfrac{1}{2} - r$ is rational whenever $r$ is, part (b) classifies all rational values of $\\sin(r\\pi)$.',
+          },
+          {
+            math: 't := \\tan(r\\pi) \\in \\mathbb{Q} \\implies \\cos(2r\\pi) = \\frac{1 - t^2}{1 + t^2} \\in \\mathbb{Q} \\implies \\frac{1 - t^2}{1 + t^2} \\in \\left\\{0, \\pm\\tfrac{1}{2}, \\pm 1\\right\\}',
+            reason: 'Apply part (b) to the rational multiple $2r$ via the tangent double-angle formula (for $r \\notin \\mathbb{Z} + \\tfrac{1}{2}$).',
+          },
+          {
+            math: '\\frac{1 - t^2}{1 + t^2} = 1 \\Rightarrow t = 0;\\quad 0 \\Rightarrow t = \\pm 1;\\quad -1 \\Rightarrow \\text{none};\\quad \\pm\\tfrac{1}{2} \\Rightarrow t^2 \\in \\{\\tfrac{1}{3}, 3\\} \\implies t \\notin \\mathbb{Q}',
+            reason: 'Check all five cases; $\\sqrt{3} \\notin \\mathbb{Q}$ eliminates $\\pm\\tfrac{1}{2}$, and $1 - t^2 = -(1 + t^2)$ yields $1 = -1$.',
+          },
+          {
+            math: '\\sin(r\\pi) \\in \\left\\{0, \\pm\\tfrac{1}{2}, \\pm 1\\right\\}, \\qquad \\tan(r\\pi) \\in \\{0, \\pm 1\\}',
+            reason: 'Every surviving value is attained at $r \\in \\{0, \\pm\\tfrac{1}{6}, \\pm\\tfrac{1}{2}\\}$ for sine and $r \\in \\{0, \\pm\\tfrac{1}{4}\\}$ for tangent.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\sin(r\\pi) = \\cos\\bigl((\\tfrac{1}{2} - r)\\pi\\bigr) \\in \\{0, \\pm\\tfrac{1}{2}, \\pm 1\\}',
           't := \\tan(r\\pi) \\in \\mathbb{Q} \\implies \\cos(2r\\pi) = \\frac{1 - t^2}{1 + t^2} \\in \\{0, \\pm\\tfrac{1}{2}, \\pm 1\\} \\implies t \\in \\{0, \\pm 1\\}',
@@ -1092,6 +1930,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Parametrize M Over the Primes ≤ n',
+        whyMove:
+          'Ordinary CRT on the values $iM$ clashes because $1, 2, \\dots, n$ share small prime factors; instead, build $M$ purely from the primes $p_1, \\dots, p_s \\le n$ (handling $n = 1$ with $M = 4$) so every prime factor of every $iM$ stays inside one closed finite set of exponents.',
+        lines: [
+          {
+            math: '\\{p_1, \\dots, p_s\\} := \\{\\text{primes } p \\le n\\}, \\qquad M := \\prod_{j=1}^{s} p_j^{e_j} \\quad (n \\ge 2,\\; s \\ge 1,\\; e_j \\in \\mathbb{Z}_{\\ge 1})',
+            reason: 'Restrict $M$ to primes $\\le n$ (using $M = 2^2 = 4$ for $n = 1$) and require $e_j \\ge 1$ so $M \\ge 2$.',
+          },
+          {
+            math: '\\forall i \\in \\{1, \\dots, n\\}:\\; v_p(iM) = \\begin{cases} e_j + v_{p_j}(i), & p = p_j \\le n, \\\\ 0, & p > n \\end{cases}',
+            reason: 'Because no multiplier $i \\le n$ has a prime factor exceeding $n$, every valuation of $iM$ is governed solely by $e_1, \\dots, e_s$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\{p_1, \\dots, p_s\\} := \\{\\text{primes } p \\le n\\}, \\qquad M := \\prod_{j=1}^{s} p_j^{e_j} \\quad (e_j \\ge 1)',
         ],
@@ -1102,6 +1953,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Assign Distinct Target Exponents q₁, …, qₙ',
+        whyMove:
+          'Making every $iM$ a perfect $k$-th power for one shared exponent $k$ fails because $v_{p_j}(i)$ varies with $i$; assign each term $iM$ its own distinct prime target exponent $q_i$ so the divisibility conditions become coprime CRT congruences on $e_j$.',
+        lines: [
+          {
+            math: '\\text{Choose } n \\text{ distinct primes } q_1 < q_2 < \\dots < q_n \\quad (q_i \\ge 2,\\; \\gcd(q_i, q_\\ell) = 1 \\text{ for } i \\neq \\ell)',
+            reason: 'Infinitude of primes supplies $n$ pairwise distinct prime target exponents.',
+          },
+          {
+            math: 'iM \\text{ is a perfect } q_i\\text{-th power} \\iff q_i \\mid v_{p_j}(iM) = e_j + v_{p_j}(i) \\quad (\\forall 1 \\le j \\le s)',
+            reason: 'A positive integer is a $q_i$-th power if and only if $q_i$ divides every $p$-adic valuation in its prime factorization.',
+            highlight: true,
+          },
+        ],
         math: [
           'q_1 < q_2 < \\dots < q_n \\text{ distinct primes (all } \\ge 2\\text{)}',
         ],
@@ -1111,6 +1975,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Solve Exponent-Level CRT Independently for Each Prime pⱼ',
+        whyMove:
+          'Notice that the $s$ primes $p_1, \\dots, p_s$ decouple completely: for each fixed $j$, solve one independent CRT system on the exponent $e_j$ modulo the pairwise coprime primes $q_1, \\dots, q_n$.',
+        lines: [
+          {
+            math: '\\text{Fix } j \\in \\{1, \\dots, s\\}:\\quad e_j \\equiv -v_{p_j}(i) \\pmod{q_i} \\qquad (1 \\le i \\le n)',
+            reason: 'Translate $q_i \\mid (e_j + v_{p_j}(i))$ into a simultaneous congruence system for the unknown exponent $e_j$.',
+          },
+          {
+            math: 'q_1, \\dots, q_n \\text{ distinct primes} \\xRightarrow{\\text{Thm 4.7}} \\exists\\, e_j \\in \\mathbb{Z}_{\\ge 1} \\text{ solving all } n \\text{ congruences}',
+            reason: 'Apply CRT (Thm 4.7) independently for each $j = 1, \\dots, s$ and pick a positive representative $e_j \\ge 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           'e_j \\equiv -v_{p_j}(i) \\pmod{q_i} \\qquad (1 \\le i \\le n)',
         ],
@@ -1121,6 +1998,23 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Verify Every Term iM Is a Proper Perfect Power',
+        whyMove:
+          'Assemble the explicit $q_i$-th root of every term $iM$ and check the base-size safeguard $m_i \\ge 2$ (plus the trivial edge case $n = 1$) so every term is strictly a proper perfect power.',
+        lines: [
+          {
+            math: '\\forall i \\in \\{1, \\dots, n\\},\\; \\forall j \\in \\{1, \\dots, s\\}:\\; \\frac{e_j + v_{p_j}(i)}{q_i} \\in \\mathbb{Z}_{\\ge 0}',
+            reason: 'Step 3 guarantees every exponent quotient $(e_j + v_{p_j}(i))/q_i$ is a nonnegative integer.',
+          },
+          {
+            math: 'm_i := \\prod_{j=1}^{s} p_j^{(e_j + v_{p_j}(i))/q_i} \\in \\mathbb{Z} \\implies iM = m_i^{q_i} \\quad (1 \\le i \\le n)',
+            reason: 'Reconstruct each integer base $m_i$ directly from its prime factorization.',
+          },
+          {
+            math: 'n = 1 \\Rightarrow M = 2^2 = 4; \\qquad n \\ge 2 \\Rightarrow s \\ge 1,\\; e_1 \\ge 1 \\Rightarrow iM \\ge M \\ge 2 \\implies m_i \\ge 2,\\; q_i \\ge 2',
+            reason: 'Confirm $m_i \\ge 2$ and $q_i \\ge 2$ for every term, so $M < 2M < \\dots < nM$ is an $n$-term arithmetic progression of proper perfect powers.',
+            highlight: true,
+          },
+        ],
         math: [
           'q_i \\mid \\bigl(e_j + v_{p_j}(i)\\bigr) = v_{p_j}(iM) \\; (\\forall j) \\implies iM = \\Bigl(\\prod_{j=1}^s p_j^{(e_j + v_{p_j}(i))/q_i}\\Bigr)^{q_i}',
         ],

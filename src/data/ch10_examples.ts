@@ -24,6 +24,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Factor Out Four Distinct Roots of P(X) − 5',
+        whyMove:
+          'Whenever an integer polynomial hits the same target value $5$ at four distinct integers, subtract $5$ to turn those four evaluations into roots; Theorem 10.3(c) then peels off four distinct linear factors while keeping the cofactor inside $\\mathbb{Z}[X]$.',
+        lines: [
+          {
+            math: 'P(a) = P(b) = P(c) = P(d) = 5 \\implies (P - 5)(a) = (P - 5)(b) = (P - 5)(c) = (P - 5)(d) = 0',
+            reason: 'Shift $P(X)$ down by $5$ so the four pairwise distinct integers $a, b, c, d$ become roots of $P(X) - 5 \\in \\mathbb{Z}[X]$.',
+          },
+          {
+            math: 'P(X) - 5 = (X - a)(X - b)(X - c)(X - d)\\,Q(X), \\qquad Q(X) \\in \\mathbb{Z}[X]',
+            reason: 'Apply Theorem 10.3(c) (multi-root factoring over $\\mathbb{Z}[X]$ with monic linear factors) to guarantee an integer polynomial cofactor $Q$.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(X) - 5 = (X - a)(X - b)(X - c)(X - d)Q(X), \\qquad Q \\in \\mathbb{Z}[X]',
         ],
@@ -34,6 +47,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Evaluate at Hypothetical Solution P(n) = 8',
+        whyMove:
+          'Plug the hypothetical integer $n$ directly into the factored identity so $P(n) = 8$ forces four pairwise distinct integers to divide the small target $8 - 5 = 3$.',
+        lines: [
+          {
+            math: 'd_1 := n - a, \\quad d_2 := n - b, \\quad d_3 := n - c, \\quad d_4 := n - d',
+            reason: 'Name the four linear-factor values at $X = n$; distinctness of $a, b, c, d \\in \\mathbb{Z}$ makes $d_1, d_2, d_3, d_4$ pairwise distinct integers.',
+          },
+          {
+            math: '3 = P(n) - 5 = d_1 d_2 d_3 d_4 \\cdot Q(n), \\qquad Q(n) \\in \\mathbb{Z}',
+            reason: 'Substitute $P(n) = 8$ and note $Q(n) \\in \\mathbb{Z}$ (since $Q \\in \\mathbb{Z}[X]$), so $d_1, d_2, d_3, d_4$ are four distinct integer divisors of $3$.',
+            highlight: true,
+          },
+        ],
         math: [
           '3 = P(n) - 5 = (n - a)(n - b)(n - c)(n - d)Q(n)',
         ],
@@ -43,6 +69,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Divisor Product Bound Rules Out P(n) = 8',
+        whyMove:
+          'Because $3$ is prime, it has only four integer divisors in total (counting both signs), so listing them pins down the unordered set $\\{d_1, d_2, d_3, d_4\\}$ and contradicts $d_1 d_2 d_3 d_4 \\mid 3$.',
+        lines: [
+          {
+            math: '\\{d \\in \\mathbb{Z} : d \\mid 3\\} = \\{-3, -1, 1, 3\\} \\implies \\{d_1, d_2, d_3, d_4\\} = \\{-3, -1, 1, 3\\}',
+            reason: 'Since $3$ has only four integer divisors and $d_1, d_2, d_3, d_4$ are four distinct divisors of $3$, they must exhaust the entire set.',
+          },
+          {
+            math: 'd_1 d_2 d_3 d_4 = (-3)(-1)(1)(3) = 9 \\implies 3 = 9\\,Q(n) \\implies 9 \\mid 3 \\quad (\\bot)',
+            reason: 'Multiply the four divisors to get $9$, which cannot divide $3$ in $\\mathbb{Z}$, ruling out $P(n) = 8$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\{\\text{divisors of } 3\\} = \\{-3, -1, 1, 3\\} \\implies d_1 d_2 d_3 d_4 = (-3)(-1)(1)(3) = 9 \\nmid 3 \\quad (\\bot)',
         ],
@@ -53,6 +92,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. General Forbidden Band 2, 3, 4, 6, 7, 8',
+        whyMove:
+          'Rather than checking $2, 3, 4, 6, 7$ one by one via divisor lists, minimize $|d_1 d_2 d_3 d_4|$ over all quadruples of distinct nonzero integers to rule out the entire band $|P(n) - 5| \\in \\{1, 2, 3\\}$ at once.',
+        lines: [
+          {
+            math: 'P(n) \\neq 5 \\implies n \\notin \\{a, b, c, d\\} \\text{ and } Q(n) \\neq 0 \\implies d_1, d_2, d_3, d_4 \\in \\mathbb{Z} \\setminus \\{0\\} \\text{ distinct},\\; |Q(n)| \\ge 1',
+            reason: 'Ruling out $P(n) = 5$ guarantees all four distinct factors $d_i$ and the integer $Q(n)$ are nonzero.',
+          },
+          {
+            math: '|d_1 d_2 d_3 d_4| \\ge |-2| \\cdot |-1| \\cdot |1| \\cdot |2| = 4',
+            reason: 'Among nonzero integers, at most two have magnitude $1$ ($\\pm 1$) and the next smallest magnitudes are $2$ ($\\pm 2$), giving minimum product $4$.',
+          },
+          {
+            math: '|P(n) - 5| = |d_1 d_2 d_3 d_4|\\,|Q(n)| \\ge 4 \\cdot 1 = 4 \\implies P(n) \\notin \\{2, 3, 4, 6, 7, 8\\}',
+            reason: 'Multiply the bounds to exclude every integer strictly between $1$ and $9$ except $5$; $5 \\pm (X^2 - 1)(X^2 - 4)$ achieves both $9$ and $1$ at $n = 0$.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(n) \\neq 5 \\implies |d_1 d_2 d_3 d_4| \\ge |(-2)(-1)(1)(2)| = 4, \\quad |Q(n)| \\ge 1 \\implies |P(n) - 5| \\ge 4',
         ],
@@ -94,6 +150,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Reduce Exponent d to g = gcd(d, p − 1) via Bézout',
+        whyMove:
+          'Lagrange’s Theorem caps roots by degree, so $X^d - 1$ alone gives the weak bound $d$ when $d \\nmid (p - 1)$; combine $x^d \\equiv 1$ with Fermat’s Little Theorem via Bézout’s identity to collapse the exponent down to $g = \\gcd(d, p - 1)$.',
+        lines: [
+          {
+            math: 'x^d \\equiv 1 \\pmod{p}\\; (d \\ge 1) \\implies p \\nmid x \\implies x \\in \\mathbb{F}_p^\\times,\\quad x^{p-1} \\equiv 1 \\pmod{p}',
+            reason: 'Confirm $p \\nmid x$ so $x^{-1} \\bmod p$ exists (allowing negative powers) and Fermat’s Little Theorem supplies $x^{p-1} \\equiv 1 \\pmod{p}$.',
+          },
+          {
+            math: 'g := \\gcd(d, p - 1) = ud + v(p - 1)\\; (u, v \\in \\mathbb{Z}) \\implies x^g \\equiv (x^d)^u (x^{p-1})^v \\equiv 1^u \\cdot 1^v = 1 \\pmod{p}',
+            reason: 'Express $g$ by Bézout’s identity (Thm 2.4) and combine the two unit congruences inside $\\mathbb{F}_p^\\times$.',
+          },
+          {
+            math: 'g \\mid d \\implies \\bigl(x^g \\equiv 1 \\implies x^d = (x^g)^{d/g} \\equiv 1 \\pmod{p}\\bigr) \\implies \\bigl(x^d \\equiv 1 \\iff x^g \\equiv 1 \\pmod{p}\\bigr)',
+            reason: 'Verify the reverse implication from $g \\mid d$ so both congruences share the same solution set modulo $p$.',
+            highlight: true,
+          },
+        ],
         math: [
           'x^d \\equiv 1 \\pmod{p} \\; (d \\ge 1) \\implies p \\nmid x \\implies x \\in \\mathbb{F}_p^\\times,\\; x^{p-1} \\equiv 1 \\pmod{p}',
           'g = ud + v(p - 1) \\; (u, v \\in \\mathbb{Z}) \\implies x^g \\equiv (x^d)^u (x^{p-1})^v \\equiv 1^u \\cdot 1^v = 1 \\pmod{p}',
@@ -105,6 +178,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Factor Xᵖ⁻¹ − 1 in 𝔽ₚ[X]',
+        whyMove:
+          'To convert Lagrange’s upper bound $\\le g$ into an exact equality $= g$, embed $X^g - 1$ as a factor of $X^{p-1} - 1$, whose exact root count in $\\mathbb{F}_p$ is already known to be $p - 1$.',
+        lines: [
+          {
+            math: 'g \\mid (p - 1) \\implies p - 1 = g m \\quad (m \\in \\mathbb{Z}_{\\ge 1})',
+            reason: 'Write $p - 1$ as a positive integer multiple of $g = \\gcd(d, p - 1)$ so the geometric-sum factorization applies.',
+          },
+          {
+            math: 'X^{p-1} - 1 = (X^g)^m - 1 = (X^g - 1)H(X), \\qquad H(X) := \\sum_{j=0}^{m-1} X^{jg} \\in \\mathbb{F}_p[X]',
+            reason: 'Factor $X^{p-1} - 1$ in $\\mathbb{F}_p[X]$ with $\\deg(X^g - 1) = g$ and $\\deg H = (m - 1)g = p - 1 - g$.',
+            highlight: true,
+          },
+        ],
         math: [
           'p - 1 = g m \\implies X^{p-1} - 1 = (X^g - 1)H(X), \\qquad H(X) := \\sum_{j=0}^{m-1} X^{jg}',
         ],
@@ -114,6 +200,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Two-Sided Root Count Squeeze via Lagrange’s Theorem',
+        whyMove:
+          'Because $\\mathbb{F}_p$ is a field, every root of the product $(X^g - 1)H(X)$ must vanish in at least one factor; comparing the total root count $p - 1$ against the sum of the two Lagrange degree bounds forces equality in both bounds.',
+        lines: [
+          {
+            math: 'r := \\#\\{x \\in \\mathbb{F}_p : x^g = 1\\} \\le g, \\qquad s := \\#\\{x \\in \\mathbb{F}_p : H(x) = 0\\} \\le \\deg H = p - 1 - g',
+            reason: 'Apply Lagrange’s Theorem (Thm 10.7) to the nonzero polynomials $X^g - 1$ and $H(X)$ in $\\mathbb{F}_p[X]$.',
+          },
+          {
+            math: '\\forall x \\in \\mathbb{F}_p^\\times:\\; (x^g - 1)H(x) = x^{p-1} - 1 = 0 \\implies x^g = 1 \\text{ or } H(x) = 0',
+            reason: 'By Fermat’s Little Theorem and zero-divisor-freeness of the field $\\mathbb{F}_p$, all $p - 1$ nonzero residues lie in the union of the two root sets.',
+          },
+          {
+            math: 'p - 1 \\le r + s \\le g + (p - 1 - g) = p - 1 \\implies r = g,\\; s = p - 1 - g',
+            reason: 'The lower and upper bounds coincide at $p - 1$, pinning down $r = g = \\gcd(d, p - 1)$ exact roots.',
+            highlight: true,
+          },
+        ],
         math: [
           'r := \\#\\{x \\in \\mathbb{F}_p : x^g = 1\\} \\le g, \\qquad s := \\#\\{x \\in \\mathbb{F}_p : H(x) = 0\\} \\le p - 1 - g',
           'p - 1 = \\#\\{x \\in \\mathbb{F}_p : x^{p-1} = 1\\} \\le r + s \\le g + (p - 1 - g) = p - 1',
@@ -134,6 +237,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: "1. Parametrize every nonzero residue by a primitive root r",
+            whyMove:
+              "Instead of factoring polynomials in $\\mathbb{F}_p[X]$, pass to discrete logarithms via a primitive root $r$ (Thm 9.8) so multiplicative powers become linear multiples of an exponent $k$.",
+            lines: [
+              {
+                math: "x^d \\equiv 1 \\pmod{p}\\; (d \\ge 1) \\implies x \\not\\equiv 0 \\pmod{p} \\implies x \\in (\\mathbb{Z}/p\\mathbb{Z})^\\times",
+                reason: "Rule out $x \\equiv 0 \\pmod{p}$ so every solution lives inside the multiplicative unit group of order $p - 1$."
+              },
+              {
+                math: "\\exists\\, r \\text{ with } \\operatorname{ord}_p(r) = p - 1 \\implies x \\equiv r^k \\pmod{p} \\text{ for a unique } k \\in \\{0, 1, \\dots, p - 2\\}",
+                reason: "Theorem 9.8 supplies a primitive root $r$, putting units $x \\bmod p$ in bijection with exponents $k \\bmod (p - 1)$.",
+                highlight: true
+              }
+            ],
             math: [
               "x \\equiv r^k \\pmod{p} \\quad (0 \\le k \\le p - 2), \\qquad \\operatorname{ord}_p(r) = p - 1"
             ],
@@ -149,6 +265,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             label: "2. Convert the power equation into a linear congruence modulo p − 1",
+            whyMove:
+              "Substitute $x \\equiv r^k \\pmod{p}$ so Theorem 9.2(1) translates the multiplicative congruence $r^{dk} \\equiv 1 \\pmod{p}$ directly into divisibility by $\\operatorname{ord}_p(r) = p - 1$.",
+            lines: [
+              {
+                math: "x^d \\equiv 1 \\pmod{p} \\iff (r^k)^d = r^{dk} \\equiv 1 \\pmod{p}",
+                reason: "Substitute the primitive-root representation $x \\equiv r^k \\pmod{p}$ into the given power congruence."
+              },
+              {
+                math: "r^{dk} \\equiv 1 \\pmod{p} \\xLeftrightarrow{\\text{Thm 9.2(1)}} \\operatorname{ord}_p(r) \\mid dk \\iff dk \\equiv 0 \\pmod{p - 1}",
+                reason: "Since $\\operatorname{ord}_p(r) = p - 1$, Theorem 9.2(1) reduces the polynomial equation to a single linear congruence in $k$.",
+                highlight: true
+              }
+            ],
             math: [
               "x^d \\equiv 1 \\pmod{p} \\iff r^{dk} \\equiv 1 \\pmod{p} \\iff dk \\equiv 0 \\pmod{p - 1}"
             ],
@@ -165,6 +294,17 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             label: "3. Count exact solutions via Theorem 4.5",
+            lines: [
+              {
+                math: "g := \\gcd(d, p - 1) \\mid 0 \\implies dk \\equiv 0 \\pmod{p - 1} \\text{ has } g \\text{ solutions } k \\bmod (p - 1)",
+                reason: "Apply the Linear Congruence Theorem (Thm 4.5) to count incongruent solutions $k \\bmod (p - 1)$."
+              },
+              {
+                math: "k = j \\cdot \\frac{p - 1}{g}\\; (0 \\le j < g) \\implies \\#\\{x \\bmod p : x^d \\equiv 1\\} = g = \\gcd(d, p - 1)",
+                reason: "Each distinct residue $k \\bmod (p - 1)$ yields a distinct unit $x \\equiv r^k \\pmod{p}$, giving exact root count $g$.",
+                highlight: true
+              }
+            ],
             math: [
               "g := \\gcd(d, p - 1) \\mid 0 \\implies \\text{exact count} = g = \\gcd(d, p - 1)"
             ],
@@ -210,6 +350,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Define the Orbit and Minimal Return Time m',
+        whyMove:
+          'Theorem 10.5 cannot be applied to $x, P(x), \\dots, P^{(k-1)}(x)$ directly because intermediate iterates might repeat; pass first to the smallest positive return time $m$ via Well-Ordering to isolate a clean minimal cycle.',
+        lines: [
+          {
+            math: 'x_0 := x, \\qquad x_{j+1} := P(x_j) \\quad (j \\ge 0)',
+            reason: 'Name the forward orbit starting at $x_0 = x$ so the iterate condition $P^{(k)}(x) = x$ reads $x_k = x_0$.',
+          },
+          {
+            math: 'T := \\{t \\in \\mathbb{Z}_{\\ge 1} : x_t = x_0\\} \\neq \\emptyset \\implies m := \\min T \\in \\{1, \\dots, k\\}',
+            reason: 'Since $k \\in T$, the Well-Ordering Principle guarantees a minimal positive return time $m \\le k$ with $x_m = x_0$.',
+            highlight: true,
+          },
+        ],
         math: [
           'x_0 := x, \\quad x_{j+1} := P(x_j), \\qquad m := \\min\\{t \\ge 1 : x_t = x_0\\}',
         ],
@@ -219,6 +372,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Prove Orbit Vertices Are Pairwise Distinct and m | k',
+        whyMove:
+          'Theorem 10.5 requires pairwise distinct cycle vertices, and separating odd $k$ from even $k$ requires $m \\mid k$; prove both from minimality of $m$ by shifting forward to $x_m$ and by Euclidean division of $k$ by $m$.',
+        lines: [
+          {
+            math: '0 \\le i < j < m,\\; x_i = x_j \\implies x_{m - (j - i)} = P^{(m - j)}(x_i) = P^{(m - j)}(x_j) = x_m = x_0 \\quad (\\bot)',
+            reason: 'Applying $P^{(m - j)}$ to a repeat $x_i = x_j$ gives a return at $0 < m - (j - i) < m$, contradicting minimality and proving $x_0, \\dots, x_{m-1}$ are distinct.',
+          },
+          {
+            math: 'x_m = x_0 \\implies x_{t + m} = P^{(t)}(x_m) = P^{(t)}(x_0) = x_t \\quad (\\forall t \\ge 0)',
+            reason: 'Apply $P^{(t)}$ to $x_m = x_0$ to establish pure periodicity of the orbit with period $m$.',
+          },
+          {
+            math: 'k = qm + r\\; (0 \\le r < m) \\implies x_r = x_{qm + r} = x_k = x_0 \\implies r = 0 \\implies m \\mid k',
+            reason: 'Divide $k$ by $m$; a positive remainder $0 < r < m$ would violate minimality of $m$, forcing $r = 0$ and $m \\mid k$.',
+            highlight: true,
+          },
+        ],
         math: [
           '0 \\le i < j < m,\\; x_i = x_j \\implies x_{m - (j - i)} = P^{(m - j)}(x_i) = P^{(m - j)}(x_j) = x_m = x_0 \\quad (\\bot)',
           'k = qm + r \\; (0 \\le r < m) \\implies x_r = x_{qm + r} = x_k = x_0 \\implies r = 0 \\implies m \\mid k',
@@ -233,6 +403,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Apply Cycle-Length Theorem (Thm 10.5)',
+        whyMove:
+          'Now that $x_0, \\dots, x_{m-1}$ form a genuine cycle of pairwise distinct integers, apply Theorem 10.5 to cap $m \\le 2$ and combine that bound with $m \\mid k$ to split odd $k$ from even $k$.',
+        lines: [
+          {
+            math: 'P(x_0) = x_1,\\; \\dots,\\; P(x_{m-1}) = x_0 \\text{ (distinct } x_j \\in \\mathbb{Z}\\text{)} \\xRightarrow{\\text{Thm 10.5}} m \\in \\{1, 2\\}',
+            reason: 'Apply the Cycle-Length Theorem (Thm 10.5) to the verified $m$-cycle of distinct integers.',
+          },
+          {
+            math: 'k \\text{ odd and } m \\mid k \\implies m = 1 \\implies P(x) = x_1 = x_0 = x',
+            reason: 'An odd integer $k$ cannot be divisible by $2$, so $m \\in \\{1, 2\\}$ forces $m = 1$ (covering part (a) at $k = 3$).',
+          },
+          {
+            math: 'k \\text{ even} \\implies m \\in \\{1, 2\\} \\implies P(P(x)) = x_2 = x_0 = x',
+            reason: 'For even $k$, both $m = 1$ ($x_1 = x_0 \\implies x_2 = x_0$) and $m = 2$ satisfy $P(P(x)) = x$.',
+            highlight: true,
+          },
+        ],
         math: [
           'm \\le 2 \\implies \\begin{cases} k \\text{ odd} \\implies m = 1 \\implies P(x) = x, \\\\ k \\text{ even} \\implies m \\in \\{1, 2\\} \\implies P(P(x)) = x. \\end{cases}',
         ],
@@ -270,6 +457,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Evaluate ΔᵈP(0) Directly from Leading Term',
+        whyMove:
+          'Since we know only the degree $d$ and monicity of $P \\in \\mathbb{Q}[X]$, apply the $d$-th forward difference operator $\\Delta^d$ to eliminate all unknown lower-degree coefficients and isolate the leading coefficient $1$.',
+        lines: [
+          {
+            math: 'P(X) = X^d + a_{d-1}X^{d-1} + \\dots + a_0, \\qquad \\Delta(X^k) = (X + 1)^k - X^k = k X^{k-1} + \\sum_{j=0}^{k-2} \\binom{k}{j} X^j',
+            reason: 'Each forward difference $\\Delta$ lowers the degree by $1$ and multiplies the leading coefficient by the current exponent $k$.',
+          },
+          {
+            math: '\\Delta^d(X^k) = 0 \\; (k < d), \\qquad \\Delta^d(X^d) = d! \\implies (\\Delta^d P)(0) = d! \\cdot 1 = d!',
+            reason: 'Applying $\\Delta$ exactly $d$ times annihilates every term of degree $< d$ and leaves the constant $d!$ from the monic leading term $X^d$.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(X) = X^d + a_{d-1}X^{d-1} + \\dots + a_0 \\implies (\\Delta^d P)(0) = d! \\cdot 1 = d!',
         ],
@@ -279,6 +479,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Express ΔᵈP(0) as an Integer Combination of Values',
+        whyMove:
+          'Evaluate the same quantity $(\\Delta^d P)(0)$ using the closed-form alternating binomial sum (Def 10.9) so that $d!$ becomes an integer linear combination of $P(0), P(1), \\dots, P(d)$, transferring divisibility by $g$ onto $d!$.',
+        lines: [
+          {
+            math: '(\\Delta^d P)(0) = \\sum_{j=0}^{d} (-1)^{d-j}\\binom{d}{j} P(j) \\qquad (\\text{Def 10.9})',
+            reason: 'Expand the $d$-th forward difference at $0$ via the binomial formula for iterated differences.',
+          },
+          {
+            math: '\\forall j \\in \\{0, \\dots, d\\}:\\; g \\mid P(j) \\text{ and } (-1)^{d-j}\\binom{d}{j} \\in \\mathbb{Z}',
+            reason: 'By definition of $g = \\gcd\\{P(n) : n \\in \\mathbb{Z}\\}$, every term in the sum is an integer multiple of $g$.',
+          },
+          {
+            math: 'g \\mid \\sum_{j=0}^{d} (-1)^{d-j}\\binom{d}{j} P(j) = (\\Delta^d P)(0) = d!',
+            reason: 'Equate the two evaluations of $(\\Delta^d P)(0)$ to conclude $g \\mid d!$.',
+            highlight: true,
+          },
+        ],
         math: [
           'd! = (\\Delta^d P)(0) = \\sum_{j=0}^{d} (-1)^{d-j}\\binom{d}{j} P(j)',
         ],
@@ -289,6 +506,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Sharpness via Falling Factorial Polynomial',
+        whyMove:
+          'To prove the upper bound $g = d!$ is attainable, pick the monic polynomial whose values are $d!$ times consecutive binomial coefficients so $d!$ divides every $P(n)$ while being attained on the nose at $n = d$.',
+        lines: [
+          {
+            math: 'P(X) := X(X - 1)(X - 2)\\cdots(X - d + 1) = d!\\binom{X}{d} \\in \\mathbb{Z}[X]',
+            reason: 'Construct the monic falling factorial of degree $d$, which lies in $\\mathbb{Z}[X]$ and is integer-valued on $\\mathbb{Z}$.',
+          },
+          {
+            math: '\\forall n \\in \\mathbb{Z}:\\; \\binom{n}{d} \\in \\mathbb{Z} \\implies d! \\mid P(n), \\qquad P(d) = d! \\implies g = d!',
+            reason: 'Every output is a multiple of $d!$, and $P(d) = d!$ prevents any larger common divisor, certifying sharpness.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(X) = d!\\binom{X}{d} = X(X - 1)(X - 2)\\cdots(X - d + 1)',
         ],
@@ -304,6 +534,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: "1. Expand P(X) in the integer binomial basis and pin the top coefficient",
+            whyMove:
+              "Instead of computing $\\Delta^d$ directly, expand $P(X)$ in Pólya’s integer binomial basis (Thm 10.11) so monicity fixes the top coefficient $c_d = d!$ immediately.",
+            lines: [
+              {
+                math: "P(\\mathbb{Z}) \\subseteq \\mathbb{Z} \\xRightarrow{\\text{Thm 10.11}} P(X) = \\sum_{k=0}^{d} c_k \\binom{X}{k} \\quad (c_0, \\dots, c_d \\in \\mathbb{Z})",
+                reason: "Apply Pólya’s Characterization (Thm 10.11) to guarantee integer coefficients $c_k$ in the binomial basis."
+              },
+              {
+                math: "\\operatorname{lc}(P) = \\frac{c_d}{d!} = 1 \\implies c_d = d!",
+                reason: "Match the leading $X^d$ coefficient of $c_d \\binom{X}{d} = \\frac{c_d}{d!} X^d + \\dots$ against $1$ from monicity.",
+                highlight: true
+              }
+            ],
             math: [
               "P(X) = \\sum_{k=0}^{d} c_k \\binom{X}{k} \\quad (c_k \\in \\mathbb{Z}), \\qquad \\operatorname{lc}(P) = \\frac{c_d}{d!} = 1 \\implies c_d = d!"
             ],
@@ -319,6 +562,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             label: "2. Induct on k = 0, 1, …, d to prove g | cₖ",
+            whyMove:
+              "Because $\\binom{k}{j} = 0$ for every $j > k$, evaluating at $X = 0, 1, \\dots, d$ forms a lower-triangular system that propagates divisibility by $g$ from $P(k)$ onto $c_k$ one index at a time.",
+            lines: [
+              {
+                math: "k = 0:\\quad P(0) = c_0 \\implies g \\mid c_0",
+                reason: "Establish the base case $k = 0$ directly from $g \\mid P(0)$."
+              },
+              {
+                math: "P(k) = \\sum_{j=0}^{k-1} c_j \\binom{k}{j} + c_k \\binom{k}{k} \\implies c_k = P(k) - \\sum_{j=0}^{k-1} c_j \\binom{k}{j}",
+                reason: "Isolate $c_k$ using $\\binom{k}{k} = 1$ and the vanishing of $\\binom{k}{j}$ for all $j > k$."
+              },
+              {
+                math: "g \\mid P(k) \\text{ and } g \\mid c_0, \\dots, c_{k-1} \\implies g \\mid c_k \\qquad (0 \\le k \\le d)",
+                reason: "By strong induction, every term on the right is divisible by $g$, proving $g \\mid c_k$ for all $k \\le d$.",
+                highlight: true
+              }
+            ],
             math: [
               "P(0) = c_0 \\implies g \\mid c_0; \\qquad P(k) = \\sum_{j=0}^{k-1} c_j \\binom{k}{j} + c_k \\implies g \\mid c_k"
             ],
@@ -335,6 +595,17 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             label: "3. Read off g | d! and check sharpness immediately",
+            lines: [
+              {
+                math: "k = d \\implies g \\mid c_d = d!",
+                reason: "Specialize the inductive divisibility $g \\mid c_k$ to the top index $k = d$."
+              },
+              {
+                math: "c_0 = \\dots = c_{d-1} = 0,\\; c_d = d! \\implies P(X) = d!\\binom{X}{d},\\; P(d) = d! \\implies g = d!",
+                reason: "Zeroing all lower binomial coefficients gives the monic witness $d!\\binom{X}{d}$ attaining $g = d!$.",
+                highlight: true
+              }
+            ],
             math: [
               "k = d \\implies g \\mid c_d = d!; \\qquad P(X) = d!\\binom{X}{d} \\implies g = d!"
             ],
@@ -380,6 +651,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Global Irreducibility via Shifted Eisenstein (p = 2)',
+        whyMove:
+          'Direct Eisenstein fails on $X^4 + 1$ because no prime divides the constant term $1$; test the invertible shift $X = Y + 1$ so the constant term becomes $1^4 + 1 = 2$ and every middle binomial coefficient becomes even.',
+        lines: [
+          {
+            math: 'P(Y + 1) = (Y + 1)^4 + 1 = Y^4 + 4Y^3 + 6Y^2 + 4Y + 2',
+            reason: 'Substitute $X = Y + 1$ and expand by the binomial theorem.',
+          },
+          {
+            math: 'p = 2:\\quad 2 \\nmid 1, \\qquad 2 \\mid 4, 6, 4, 2, \\qquad 2^2 = 4 \\nmid 2',
+            reason: 'Verify all three hypotheses of Eisenstein’s Criterion (Thm 10.15) at $p = 2$.',
+          },
+          {
+            math: 'P(Y + 1) \\text{ irreducible in } \\mathbb{Q}[Y] \\implies X^4 + 1 \\text{ irreducible in } \\mathbb{Q}[X]',
+            reason: 'Because $X \\mapsto Y + 1$ is an invertible substitution over $\\mathbb{Q}$, irreducibility transfers back to $X^4 + 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(Y + 1) = (Y + 1)^4 + 1 = Y^4 + 4Y^3 + 6Y^2 + 4Y + 2',
         ],
@@ -390,6 +678,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Mod 2 Factorization',
+        whyMove:
+          'Handle the unique even prime $p = 2$ separately before invoking Legendre symbols, since characteristic $2$ drops all middle binomial coefficients of $(X + 1)^4$ immediately.',
+        lines: [
+          {
+            math: '(X + 1)^4 = X^4 + 4X^3 + 6X^2 + 4X + 1 \\equiv X^4 + 1 \\pmod{2}',
+            reason: 'All middle binomial coefficients $4, 6, 4$ are even and vanish in $\\mathbb{F}_2[X]$.',
+          },
+          {
+            math: 'X^4 + 1 = (X + 1)^4 \\text{ in } \\mathbb{F}_2[X] \\implies \\text{reducible modulo } 2',
+            reason: 'Thus $X^4 + 1$ splits completely into four linear factors over $\\mathbb{F}_2$.',
+            highlight: true,
+          },
+        ],
         math: [
           'X^4 + 1 \\equiv (X + 1)^4 \\pmod{2}',
         ],
@@ -399,6 +700,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Three Quadratic Identities for Odd Primes p',
+        whyMove:
+          'To factor $X^4 + 1$ modulo an arbitrary odd prime $p$ without solving quartics, complete the square in three different ways so each identity splits into two quadratics once $-1$, $2$, or $-2$ is a square modulo $p$.',
+        lines: [
+          {
+            math: '-1 \\equiv a^2 \\pmod{p} \\implies X^4 + 1 = (X^2)^2 - (-1) \\equiv (X^2 - a)(X^2 + a) \\pmod{p}',
+            reason: 'When $-1$ is a quadratic residue modulo $p$, $X^4 + 1$ splits as a difference of squares in $X^2$.',
+          },
+          {
+            math: '2 \\equiv b^2 \\pmod{p} \\implies X^4 + 1 = (X^2 + 1)^2 - 2X^2 \\equiv (X^2 + bX + 1)(X^2 - bX + 1) \\pmod{p}',
+            reason: 'Completing the square with $+2X^2$ splits $X^4 + 1$ into two quadratics whenever $2$ is a square modulo $p$.',
+          },
+          {
+            math: '-2 \\equiv c^2 \\pmod{p} \\implies X^4 + 1 = (X^2 - 1)^2 - (-2)X^2 \\equiv (X^2 + cX - 1)(X^2 - cX - 1) \\pmod{p}',
+            reason: 'Completing the square with $-2X^2$ splits $X^4 + 1$ whenever $-2$ is a square modulo $p$.',
+            highlight: true,
+          },
+        ],
         math: [
           'X^4 + 1 = (X^2)^2 - (-1) = (X^2 + 1)^2 - 2X^2 = (X^2 - 1)^2 - (-2)X^2',
         ],
@@ -409,6 +727,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Legendre Symbol Product Guarantees a Split Mod Every Odd p',
+        whyMove:
+          'Notice the three governing constants $-1, 2, -2$ satisfy $(-1) \\cdot 2 = -2$; complete multiplicativity of the Legendre symbol ensures that at least one of the three symbols must equal $+1$.',
+        lines: [
+          {
+            math: 'p \\text{ odd prime} \\implies \\left(\\frac{-1}{p}\\right)\\left(\\frac{2}{p}\\right) = \\left(\\frac{-2}{p}\\right) \\in \\{+1, -1\\}',
+            reason: 'Apply complete multiplicativity of the Legendre symbol (Thm 9.12(2)) since $p \\nmid 2$.',
+          },
+          {
+            math: '\\left(\\frac{-1}{p}\\right) = \\left(\\frac{2}{p}\\right) = -1 \\implies \\left(\\frac{-2}{p}\\right) = (-1)(-1) = +1',
+            reason: 'If both $-1$ and $2$ are quadratic nonresidues modulo $p$, their product $-2$ is necessarily a quadratic residue.',
+          },
+          {
+            math: '\\forall p \\text{ prime}:\\; X^4 + 1 \\text{ is reducible in } \\mathbb{F}_p[X]',
+            reason: 'Combining Step 2 ($p = 2$) with the three quadratic factorizations of Step 3 proves local reducibility modulo every prime $p$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\left(\\frac{-1}{p}\\right)\\left(\\frac{2}{p}\\right) = \\left(\\frac{-2}{p}\\right) \\implies \\text{at least one of } -1, 2, -2 \\text{ is a QR mod } p',
         ],
@@ -448,6 +783,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Construct a Monic Polynomial by Double Squaring',
+        whyMove:
+          'To clear two independent square roots $\\sqrt{2}$ and $\\sqrt{3}$ without leaving irrational cross-terms, square $\\alpha = \\sqrt{2} + \\sqrt{3}$ once to isolate the single radical $2\\sqrt{6}$, then square a second time to land in $\\mathbb{Z}[X]$.',
+        lines: [
+          {
+            math: '\\alpha = \\sqrt{2} + \\sqrt{3} \\implies \\alpha^2 = 5 + 2\\sqrt{6} \\implies \\alpha^2 - 5 = 2\\sqrt{6}',
+            reason: 'Square once and shift the rational part $5$ to the left so the remaining radical $2\\sqrt{6}$ stands alone.',
+          },
+          {
+            math: '(\\alpha^2 - 5)^2 = 24 \\implies \\alpha^4 - 10\\alpha^2 + 1 = 0',
+            reason: 'Square a second time to clear $\\sqrt{6}$ and obtain a monic degree-$4$ integer polynomial relation.',
+          },
+          {
+            math: 'P(X) := X^4 - 10X^2 + 1 = \\prod_{k=1}^{4} (X - r_k), \\qquad \\{r_1, r_2, r_3, r_4\\} = \\{\\pm\\sqrt{2} \\pm \\sqrt{3}\\}',
+            reason: 'List all four complex roots explicitly by flipping the signs on $\\sqrt{2}$ and $\\sqrt{3}$ (both squaring steps remain valid).',
+            highlight: true,
+          },
+        ],
         math: [
           '\\alpha^2 = 5 + 2\\sqrt{6} \\implies (\\alpha^2 - 5)^2 = 24 \\implies \\alpha^4 - 10\\alpha^2 + 1 = 0',
         ],
@@ -458,6 +810,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Rule Out Rational (Linear) Factors via RRT',
+        whyMove:
+          'Over $\\mathbb{Q}[X]$, a reducible quartic splits either as degree $1 + 3$ or as degree $2 + 2$; rule out the $1 + 3$ split first with the Monic Rational Root Theorem.',
+        lines: [
+          {
+            math: 'P(X) = X^4 - 10X^2 + 1 \\text{ monic} \\xRightarrow{\\text{Thm 10.6(c)}} \\text{rational roots divide } 1 \\implies r \\in \\{1, -1\\}',
+            reason: 'Apply Theorem 10.6(c) to restrict candidate rational roots to divisors of the constant term $1$.',
+          },
+          {
+            math: 'P(1) = P(-1) = 1 - 10 + 1 = -8 \\neq 0 \\implies P \\text{ has no linear factor in } \\mathbb{Q}[X]',
+            reason: 'Neither candidate vanishes, ruling out any degree-$1$ (and hence any degree-$3$) factor in $\\mathbb{Q}[X]$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{Candidates: } \\pm 1 \\implies P(1) = P(-1) = 1 - 10 + 1 = -8 \\neq 0',
         ],
@@ -467,6 +832,27 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Rule Out Quadratic Factors via Conjugate Pairings',
+        whyMove:
+          'Rather than expanding indeterminate quadratic factors $(X^2 + aX + b)(X^2 + cX + d)$, use unique factorization in $\\mathbb{C}[X]$: any monic quadratic factor in $\\mathbb{Q}[X]$ vanishing at $r_1 = \\sqrt{2} + \\sqrt{3}$ must pair $r_1$ with one of $r_2, r_3, r_4$.',
+        lines: [
+          {
+            math: '(X - r_1)(X - r_2) = X^2 - 2\\sqrt{2}\\,X - 1 \\notin \\mathbb{Q}[X] \\qquad (r_2 = \\sqrt{2} - \\sqrt{3})',
+            reason: 'Pairing $r_1$ with $r_2$ produces an irrational linear coefficient $-2\\sqrt{2}$.',
+          },
+          {
+            math: '(X - r_1)(X - r_3) = X^2 - 2\\sqrt{3}\\,X + 1 \\notin \\mathbb{Q}[X] \\qquad (r_3 = -\\sqrt{2} + \\sqrt{3})',
+            reason: 'Pairing $r_1$ with $r_3$ produces an irrational linear coefficient $-2\\sqrt{3}$.',
+          },
+          {
+            math: '(X - r_1)(X - r_4) = X^2 - (5 + 2\\sqrt{6}) \\notin \\mathbb{Q}[X] \\qquad (r_4 = -\\sqrt{2} - \\sqrt{3})',
+            reason: 'Pairing $r_1$ with $r_4 = -r_1$ produces an irrational constant term $-(5 + 2\\sqrt{6})$.',
+          },
+          {
+            math: 'P(X) \\text{ irreducible in } \\mathbb{Q}[X] \\xRightarrow{\\text{Thm 10.18(c)}} m_\\alpha(X) = X^4 - 10X^2 + 1',
+            reason: 'No monic quadratic factor belongs to $\\mathbb{Q}[X]$, certifying irreducibility and identifying $m_\\alpha = P$.',
+            highlight: true,
+          },
+        ],
         math: [
           '(X - r_1)(X - r_2) = X^2 - 2\\sqrt{2}\\,X - 1 \\notin \\mathbb{Q}[X]',
           '(X - r_1)(X - r_3) = X^2 - 2\\sqrt{3}\\,X + 1 \\notin \\mathbb{Q}[X]',
@@ -482,6 +868,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Bonus: Local Reducibility Modulo Every Prime p',
+        whyMove:
+          'Mirroring WE 10.28 for $X^4 + 1$, rewrite $X^4 - 10X^2 + 1$ as three differences of squares controlled by $2$, $3$, and $6$ so Legendre multiplicativity forces a factorization modulo every prime $p \\ge 5$.',
+        lines: [
+          {
+            math: 'p = 2:\\; X^4 - 10X^2 + 1 \\equiv (X + 1)^4 \\pmod{2}; \\qquad p = 3:\\; X^4 - 10X^2 + 1 \\equiv (X^2 + 1)^2 \\pmod{3}',
+            reason: 'Verify the two small primes $p = 2, 3$ directly before applying Legendre symbols.',
+          },
+          {
+            math: 'X^4 - 10X^2 + 1 = (X^2 - 1)^2 - 8X^2 = (X^2 + 1)^2 - 12X^2 = (X^2 - 5)^2 - 24',
+            reason: 'Express $P(X)$ as three differences of squares whose radicands $8 = 4\\cdot 2$, $12 = 4\\cdot 3$, and $24 = 4\\cdot 6$ carry squarefree parts $2, 3, 6$.',
+          },
+          {
+            math: 'p \\ge 5:\\; \\left(\\frac{2}{p}\\right)\\left(\\frac{3}{p}\\right) = \\left(\\frac{6}{p}\\right) \\implies \\text{at least one of } 2, 3, 6 \\text{ is a QR mod } p',
+            reason: 'Since at least one of $8, 12, 24$ is a square modulo $p$, $P(X)$ splits into two quadratics in $\\mathbb{F}_p[X]$ for every prime $p$.',
+            highlight: true,
+          },
+        ],
         math: [
           'X^4 - 10X^2 + 1 = (X^2 - 1)^2 - 8X^2 = (X^2 + 1)^2 - 12X^2 = (X^2 - 5)^2 - 24',
         ],
@@ -497,6 +900,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: "1. Show ℚ(α) contains both √2 and √3 individually",
+            whyMove:
+              "To bypass checking polynomial factorizations altogether, prove $\\mathbb{Q}(\\alpha) = \\mathbb{Q}(\\sqrt{2}, \\sqrt{3})$ so the Tower Law gives $\\deg m_\\alpha = [\\mathbb{Q}(\\alpha) : \\mathbb{Q}] = 4$; rationalizing $1/\\alpha$ isolates $\\sqrt{3} - \\sqrt{2}$ cleanly.",
+            lines: [
+              {
+                math: "\\alpha = \\sqrt{2} + \\sqrt{3} \\implies \\alpha^{-1} = \\frac{1}{\\sqrt{3} + \\sqrt{2}} = \\sqrt{3} - \\sqrt{2} \\in \\mathbb{Q}(\\alpha)",
+                reason: "Rationalize the denominator; because $\\mathbb{Q}(\\alpha)$ is a field and $\\alpha \\neq 0$, its reciprocal $\\alpha^{-1}$ lies in $\\mathbb{Q}(\\alpha)$."
+              },
+              {
+                math: "\\sqrt{3} = \\frac{\\alpha + \\alpha^{-1}}{2} \\in \\mathbb{Q}(\\alpha), \\qquad \\sqrt{2} = \\frac{\\alpha - \\alpha^{-1}}{2} \\in \\mathbb{Q}(\\alpha)",
+                reason: "Add and subtract $\\alpha$ and $\\alpha^{-1}$ to recover both radicals inside $\\mathbb{Q}(\\alpha)$."
+              },
+              {
+                math: "\\mathbb{Q}(\\sqrt{2}, \\sqrt{3}) \\subseteq \\mathbb{Q}(\\alpha) \\subseteq \\mathbb{Q}(\\sqrt{2}, \\sqrt{3}) \\implies \\mathbb{Q}(\\alpha) = \\mathbb{Q}(\\sqrt{2}, \\sqrt{3})",
+                reason: "Combine with the obvious containment $\\alpha = \\sqrt{2} + \\sqrt{3} \\in \\mathbb{Q}(\\sqrt{2}, \\sqrt{3})$ to prove field equality.",
+                highlight: true
+              }
+            ],
             math: [
               "\\alpha = \\sqrt{2} + \\sqrt{3} \\implies \\frac{1}{\\alpha} = \\sqrt{3} - \\sqrt{2} \\in \\mathbb{Q}(\\alpha)",
               "\\sqrt{3} = \\frac{\\alpha + \\alpha^{-1}}{2} \\in \\mathbb{Q}(\\alpha), \\qquad \\sqrt{2} = \\frac{\\alpha - \\alpha^{-1}}{2} \\in \\mathbb{Q}(\\alpha)"
@@ -514,6 +934,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             label: "2. Prove √3 ∉ ℚ(√2) to lock tower degree 4",
+            whyMove:
+              "Because $[\\mathbb{Q}(\\sqrt{2}) : \\mathbb{Q}] = 2$ and $\\sqrt{3}$ vanishes at $X^2 - 3$, checking $\\sqrt{3} \\notin \\mathbb{Q}(\\sqrt{2})$ fixes the top extension degree at $2$ and locks the total tower degree at $2 \\cdot 2 = 4$.",
+            lines: [
+              {
+                math: "\\sqrt{3} = a + b\\sqrt{2}\\; (a, b \\in \\mathbb{Q}) \\implies 3 = (a^2 + 2b^2) + 2ab\\sqrt{2}",
+                reason: "Assume for contradiction that $\\sqrt{3} \\in \\mathbb{Q}(\\sqrt{2})$ and square both sides."
+              },
+              {
+                math: "\\sqrt{2} \\notin \\mathbb{Q} \\implies 2ab = 0 \\implies a = 0 \\;(\\sqrt{3/2} \\in \\mathbb{Q},\\; \\bot) \\text{ or } b = 0 \\;(\\sqrt{3} \\in \\mathbb{Q},\\; \\bot)",
+                reason: "Irrationality of $\\sqrt{2}$ forces $ab = 0$, and both branches contradict irrationality of $\\sqrt{3}$ or $\\sqrt{3/2}$."
+              },
+              {
+                math: "[\\mathbb{Q}(\\sqrt{2}, \\sqrt{3}) : \\mathbb{Q}] = [\\mathbb{Q}(\\sqrt{2}, \\sqrt{3}) : \\mathbb{Q}(\\sqrt{2})] \\cdot [\\mathbb{Q}(\\sqrt{2}) : \\mathbb{Q}] = 2 \\cdot 2 = 4",
+                reason: "Apply the Tower Law to conclude that $\\mathbb{Q}(\\alpha)$ has exact degree $4$ over $\\mathbb{Q}$.",
+                highlight: true
+              }
+            ],
             math: [
               "\\sqrt{3} = a + b\\sqrt{2} \\;(a, b \\in \\mathbb{Q}) \\implies 3 = (a^2 + 2b^2) + 2ab\\sqrt{2} \\implies ab = 0 \\;(\\text{contradiction})"
             ],
@@ -529,6 +966,17 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             label: "3. Degree 4 forces the monic quartic X⁴ − 10X² + 1 to be irreducible",
+            lines: [
+              {
+                math: "m_\\alpha(X) \\mid (X^4 - 10X^2 + 1) \\text{ in } \\mathbb{Q}[X], \\qquad \\deg m_\\alpha = [\\mathbb{Q}(\\alpha) : \\mathbb{Q}] = 4",
+                reason: "By Theorem 10.18(b), the minimal polynomial divides every rational polynomial vanishing at $\\alpha$ and has degree $4$."
+              },
+              {
+                math: "m_\\alpha(X) \\text{ and } X^4 - 10X^2 + 1 \\text{ both monic of degree } 4 \\implies m_\\alpha(X) = X^4 - 10X^2 + 1",
+                reason: "Two monic polynomials of equal degree where one divides the other must coincide, certifying irreducibility over $\\mathbb{Q}$.",
+                highlight: true
+              }
+            ],
             math: [
               "\\deg m_\\alpha = [\\mathbb{Q}(\\alpha) : \\mathbb{Q}] = 4 \\implies m_\\alpha(X) = X^4 - 10X^2 + 1 \\text{ is irreducible over } \\mathbb{Q}"
             ],
@@ -576,6 +1024,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Pick 2k Distinct Primes Strictly Greater than k',
+        whyMove:
+          'We will enforce $q_j^2 \\mid (x + j)$ by CRT and then extract a prime $p \\equiv a \\pmod{M}$ via Dirichlet’s Theorem; choosing every prime $q_j > k$ up front guarantees $q_j \\nmid j$, which makes $\\gcd(a, M) = 1$ hold cleanly later.',
+        lines: [
+          {
+            math: 'J := \\{-k, \\dots, -1, 1, \\dots, k\\}, \\qquad |J| = 2k',
+            reason: 'Index the $2k$ nonzero flanking offsets around the target prime $p$.',
+          },
+          {
+            math: '\\text{Choose pairwise distinct primes } \\{q_j : j \\in J\\} \\text{ with } q_j > k \\ge |j| > 0',
+            reason: 'Infinitude of primes supplies $2k$ distinct primes exceeding $k$, guaranteeing $q_j \\nmid j$ for every $j \\in J$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\{q_j : j \\in \\{\\pm 1, \\dots, \\pm k\\}\\} \\text{ distinct primes with } q_j > k',
         ],
@@ -586,6 +1047,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Assemble the Simultaneous CRT Congruence',
+        whyMove:
+          'Assign each offset $j \\in J$ its own prime-square modulus $q_j^2$ so the $2k$ moduli are pairwise coprime and CRT collapses all $2k$ divisibility constraints into one arithmetic progression.',
+        lines: [
+          {
+            math: 'x \\equiv -j \\pmod{q_j^2} \\qquad (\\forall j \\in J)',
+            reason: 'Translate the divisibility requirement $q_j^2 \\mid (x + j)$ into a congruence on $x$ for each offset $j$.',
+          },
+          {
+            math: 'M := \\prod_{j \\in J} q_j^2, \\quad \\gcd(q_i^2, q_j^2) = 1 \\; (i \\neq j) \\xRightarrow{\\text{Thm 4.7}} \\exists!\\, a \\bmod M \\text{ solving all } 2k \\text{ congruences}',
+            reason: 'By the Chinese Remainder Theorem (Thm 4.7), the system is equivalent to a single residue class $x \\equiv a \\pmod{M}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'x \\equiv -j \\pmod{q_j^2} \\quad (j = \\pm 1, \\dots, \\pm k) \\implies x \\equiv a \\pmod{M}, \\qquad M := \\prod_{j} q_j^2',
         ],
@@ -595,6 +1069,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Verify gcd(a, M) = 1 and Invoke Dirichlet',
+        whyMove:
+          'Before invoking Dirichlet’s Theorem on the progression $a + tM$, verify its mandatory coprimality hypothesis $\\gcd(a, M) = 1$ prime by prime using the guard $q_j > k$ from Step 1.',
+        lines: [
+          {
+            math: '\\forall j \\in J:\\; a \\equiv -j \\pmod{q_j^2} \\implies a \\equiv -j \\pmod{q_j}',
+            reason: 'Reduce the CRT congruence modulo each prime factor $q_j$ of $M$.',
+          },
+          {
+            math: '1 \\le |j| \\le k < q_j \\implies q_j \\nmid (-j) \\implies q_j \\nmid a \\implies \\gcd(a, M) = 1',
+            reason: 'Because no prime divisor $q_j$ of $M$ divides $a$, $a$ and $M$ share no common prime factor.',
+          },
+          {
+            math: '\\gcd(a, M) = 1 \\xRightarrow{\\text{Dirichlet}} \\exists \\text{ infinitely many primes } p \\equiv a \\pmod{M}',
+            reason: 'Dirichlet’s Theorem on primes in arithmetic progressions supplies infinitely many primes in the CRT class $a \\bmod M$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a \\equiv -j \\pmod{q_j} \\text{ and } 1 \\le |j| \\le k < q_j \\implies q_j \\nmid a \\implies \\gcd(a, M) = 1',
         ],
@@ -605,6 +1096,17 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Choose Prime p > M to Keep Every Neighbor Positive',
+        lines: [
+          {
+            math: '\\text{Pick a prime } p \\equiv a \\pmod{M} \\text{ with } p > M',
+            reason: 'Choosing $p > M$ is possible because Dirichlet supplies infinitely many primes congruent to $a \\pmod{M}$.',
+          },
+          {
+            math: '\\forall j \\in J:\\; q_j^2 \\mid (p + j) \\quad \\text{and} \\quad p + j > M - k > q_j^2 \\ge 4',
+            reason: 'Every flanking integer $p + j$ is positive, divisible by $q_j^2$, and strictly larger than $q_j^2$, hence composite and square-divisible.',
+            highlight: true,
+          },
+        ],
         math: [
           'p > M \\implies p + j > M - k > q_j^2 \\ge 4 \\quad \\text{and} \\quad q_j^2 \\mid (p + j)',
         ],
@@ -642,6 +1144,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Allocate km Distinct Primes Strictly Greater than B',
+        whyMove:
+          'To guarantee $m$ distinct prime factors exceeding $B$ for each of $k$ consecutive integers without creating CRT conflicts, budget $km$ pairwise distinct primes above $B$ upfront and sort them into $k$ disjoint buckets.',
+        lines: [
+          {
+            math: '\\text{Select } km \\text{ pairwise distinct primes } q_{i,r} > B \\qquad (1 \\le i \\le k,\\; 1 \\le r \\le m)',
+            reason: 'Infinitude of primes allows selecting $km$ distinct primes all strictly above the threshold $B$.',
+          },
+          {
+            math: 'S_i := \\{q_{i,1}, \\dots, q_{i,m}\\} \\; (1 \\le i \\le k), \\qquad S_i \\cap S_j = \\emptyset \\; (i \\neq j)',
+            reason: 'Partition the $km$ primes into $k$ disjoint pools of size $m$, one pool reserved for each consecutive integer $x + i$.',
+            highlight: true,
+          },
+        ],
         math: [
           'q_{i,r} > B \\quad (1 \\le i \\le k,\\; 1 \\le r \\le m) \\text{ pairwise distinct}',
         ],
@@ -651,6 +1166,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Form Pairwise Coprime Bucket Moduli Mᵢ',
+        whyMove:
+          'Collapse the $m$ prime requirements for $x + i$ into one product modulus $M_i$; disjointness of the prime pools makes the resulting $k$ moduli pairwise coprime for CRT.',
+        lines: [
+          {
+            math: 'M_i := \\prod_{r=1}^{m} q_{i,r} \\qquad (1 \\le i \\le k)',
+            reason: 'Define the $i$-th bucket modulus as the product of the $m$ distinct primes assigned to $x + i$.',
+          },
+          {
+            math: 'S_i \\cap S_j = \\emptyset \\; (i \\neq j) \\implies \\gcd(M_i, M_j) = 1 \\qquad (1 \\le i < j \\le k)',
+            reason: 'No prime divides two distinct bucket products, so $M_1, \\dots, M_k$ are pairwise coprime.',
+            highlight: true,
+          },
+        ],
         math: [
           'M_i := \\prod_{r=1}^{m} q_{i,r} \\quad (1 \\le i \\le k) \\implies \\gcd(M_i, M_j) = 1 \\; (i \\neq j)',
         ],
@@ -661,6 +1189,23 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Solve CRT and Lift x > max Mᵢ',
+        whyMove:
+          'Solve $x \\equiv -i \\pmod{M_i}$ by CRT, then lift $x$ above $\\max_i M_i$; this lifting step is essential when $m = 1$, because otherwise the minimal positive CRT solution could leave $x + i = q_{i,1}$ prime rather than composite.',
+        lines: [
+          {
+            math: 'x \\equiv -i \\pmod{M_i} \\; (1 \\le i \\le k) \\xRightarrow{\\text{Thm 4.7}} x = x_0 + t \\prod_{i=1}^k M_i \\quad (t \\in \\mathbb{Z})',
+            reason: 'Apply the Chinese Remainder Theorem (Thm 4.7) to obtain infinitely many positive solutions $x$.',
+          },
+          {
+            math: '\\text{Choose } t \\text{ so } x > \\max_{1 \\le i \\le k} M_i \\implies x + i > M_i \\ge q_{i,1}',
+            reason: 'Lifting $x$ past every bucket modulus ensures each $x + i$ strictly exceeds every prime dividing it.',
+          },
+          {
+            math: '\\forall i \\in \\{1, \\dots, k\\}:\\; M_i \\mid (x + i) \\text{ and } x + i > M_i \\implies x + i \\text{ is composite with } \\ge m \\text{ prime factors } > B',
+            reason: 'Each consecutive integer $x + i$ is a proper multiple of $M_i$ (composite even when $m = 1$) and inherits all $m$ primes $q_{i,r} > B$.',
+            highlight: true,
+          },
+        ],
         math: [
           'x \\equiv -i \\pmod{M_i} \\; (1 \\le i \\le k) \\implies M_i \\mid (x + i), \\quad x > \\max_{1 \\le i \\le k} M_i',
         ],

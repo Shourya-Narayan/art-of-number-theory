@@ -599,7 +599,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       result: 'Four distinct nonzero integers have product at least $|(-2)(-1)(1)(2)| = 4$, blocking every integer strictly inside $(1, 9) \\setminus \\{5\\}$ while allowing $1$ and $9$.',
     },
     quickCheck: {
-      question: 'If $P(X) \\in \\mathbb{Z}[X]$ takes the value $5$ at FIVE distinct integers, what is the smallest positive value $|P(n) - 5|$ can attain for an integer $n$ with $P(n) \\neq 5$?',
+      question: 'If $P(X) \\in \\mathbb{Z}[X]$ takes the value $5$ at five distinct integers, what is the smallest positive value $|P(n) - 5|$ can attain for an integer $n$ with $P(n) \\neq 5$?',
       options: ['$4$', '$12$', '$24$'],
       answerIndex: 1,
       explanation: 'Five pairwise distinct nonzero integers have minimum absolute product achieved by $\\{-2, -1, 1, 2, 3\\}$, whose product is $2 \\cdot 1 \\cdot 1 \\cdot 2 \\cdot 3 = 12$.',
@@ -648,7 +648,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'Sharpness Witness X(X − 1)(X − 2) vs. Non-Sharp X³ − X + 2',
       setup: 'Compute $\\Delta^3 P(0) = P(3) - 3P(2) + 3P(1) - P(0) = 3! = 6$ on two monic cubics:',
       math: [
-        'P(X) = X(X - 1)(X - 2):\\; P(n) = 6\\binom{n}{3} \\implies \\gcd\\{P(n)\\} = 6 = 3! \\;(\\text{sharp!})',
+        'P(X) = X(X - 1)(X - 2):\\; P(n) = 6\\binom{n}{3} \\implies \\gcd\\{P(n)\\} = 6 = 3! \\;(\\text{sharp})',
         'Q(X) = X^3 - X + 2:\\; Q(0) = 2,\\; Q(1) = 2,\\; Q(2) = 8 \\implies \\gcd\\{Q(n)\\} = 2 \\mid 6',
       ],
       result: 'Since $g = \\gcd\\{P(n)\\}$ divides $P(0), P(1), \\dots, P(d)$, it automatically divides their integer combination $\\Delta^d P(0) = d!$.',

@@ -29,6 +29,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Construct Explicit Solutions for Odd n and Multiples of 4',
+        whyMove:
+          'Before hunting for a modular obstruction, check which positive integers $n$ definitely work over $\\mathbb{Z}$: consecutive squares cover every odd integer, and squares two apart cover every multiple of $4$, immediately narrowing any impossible values to $n \\equiv 2 \\pmod{4}$.',
+        lines: [
+          {
+            math: 'x^2 = n + y^2 \\iff x^2 - y^2 = n \\qquad (x, y \\in \\mathbb{Z})',
+            reason: 'Move $y^2$ to the left to put the equation in the standard difference-of-squares form of Theorem 11.1(a).',
+          },
+          {
+            math: 'n = 2k + 1 \\implies (k + 1)^2 - k^2 = 2k + 1 = n \\qquad (k \\ge 0)',
+            reason: 'Consecutive squares differ by $2k + 1$, realizing every odd positive integer (including $n = 1$ via $1^2 - 0^2$).',
+          },
+          {
+            math: 'n = 4m \\implies (m + 1)^2 - (m - 1)^2 = 4m = n \\qquad (m \\ge 1)',
+            reason: 'Squares two units apart differ by $4m$, realizing every positive multiple of $4$ (including $n = 4$ via $2^2 - 0^2$).',
+            highlight: true,
+          },
+        ],
         math: [
           'n = 2k + 1 \\implies (k + 1)^2 - k^2 = n',
           'n = 4m \\implies (m + 1)^2 - (m - 1)^2 = n',
@@ -39,6 +56,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Prove Same-Parity Obstruction for n ≡ 2 (mod 4)',
+        whyMove:
+          'To prove that every remaining residue $n \\equiv 2 \\pmod{4}$ is impossible, factor $x^2 - y^2 = (x - y)(x + y)$ and compare the two factors modulo $2$ so that any single factor of $2$ brings a second factor of $2$ with it.',
+        lines: [
+          {
+            math: 'x^2 - y^2 = (x - y)(x + y) = n',
+            reason: 'Factor the difference of squares over $\\mathbb{Z}$ into two integer factors.',
+          },
+          {
+            math: '(x + y) - (x - y) = 2y \\equiv 0 \\pmod{2} \\implies x + y \\equiv x - y \\pmod{2}',
+            reason: 'Their difference $2y$ is even, so $x - y$ and $x + y$ must share the same parity.',
+          },
+          {
+            math: '\\text{both odd} \\implies 2 \\nmid n; \\qquad \\text{both even} \\implies 4 \\mid n \\implies n \\not\\equiv 2 \\pmod{4}',
+            reason: 'Two odd factors yield an odd product, while two even factors yield a multiple of $4$, ruling out $n \\equiv 2 \\pmod{4}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'x^2 - y^2 = (x - y)(x + y) = n',
           '(x + y) - (x - y) = 2y \\equiv 0 \\pmod{2} \\implies n \\not\\equiv 2 \\pmod{4}',
@@ -50,6 +84,17 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Conclude Exact Failure Condition: Option (D)',
+        lines: [
+          {
+            math: '\\exists\\, x, y \\in \\mathbb{Z}:\\; x^2 = n + y^2 \\iff n \\not\\equiv 2 \\pmod{4}',
+            reason: 'Combine the explicit constructions in Step 1 with the parity obstruction in Step 2 into an exact equivalence.',
+          },
+          {
+            math: '\\text{No integer solution} \\iff n \\equiv 2 \\pmod{4} \\iff (2 \\mid n \\text{ and } 4 \\nmid n) \\implies \\text{Option (D)}',
+            reason: 'Translate $n \\equiv 2 \\pmod{4}$ into words: an even integer not divisible by $4$, confirming Option (D).',
+            highlight: true,
+          },
+        ],
         math: ['x^2 = n + y^2 \\text{ has no integer solution} \\iff n \\equiv 2 \\pmod{4}'],
         note: 'Since every odd integer and every multiple of $4$ can be written as $x^2 - y^2$, the only impossible values are $n \\equiv 2 \\pmod{4}$ (even numbers not divisible by $4$), confirming Option (D).',
         tag: 'l2.15-ans',
@@ -86,6 +131,19 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Sum the Three Integer Factors Modulo 2',
+        whyMove:
+          'With an astronomical right-hand side $5^{2018} + 1$ and $0$ among the answer choices, test a small modulus before attempting any factorization; adding the three left-hand factors $x$, $y$, and $x + y + 1$ immediately exposes a parity constraint.',
+        lines: [
+          {
+            math: 'x + y + (x + y + 1) = 2(x + y) + 1 \\equiv 1 \\pmod{2}',
+            reason: 'Add the three factors on the left-hand side; the $x$ and $y$ terms double, leaving an odd sum.',
+          },
+          {
+            math: '\\text{Count of even factors among } \\{x,\\, y,\\, x + y + 1\\} \\in \\{0, 2\\}',
+            reason: 'Three integers with an odd sum must have an odd number of odd entries, so either zero or two of them are even.',
+            highlight: true,
+          },
+        ],
         math: ['x + y + (x + y + 1) = 2(x + y) + 1 \\equiv 1 \\pmod{2}'],
         note: 'Because the sum of the three integer factors $x$, $y$, and $x + y + 1$ is odd, either all three factors are odd or exactly two are even and one is odd.',
         isKeyManipulation: true,
@@ -94,6 +152,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Deduce LHS Can Never Be Singly Even (Mod 4)',
+        whyMove:
+          'Because modulo $2$ allows the product to be even, lift the parity count from Step 1 to modulo $4$: zero even factors make the product odd, whereas two even factors supply at least $2 \\cdot 2 = 4$.',
+        lines: [
+          {
+            math: '\\text{0 even factors (all 3 odd)} \\implies xy(x + y + 1) \\equiv 1 \\text{ or } 3 \\pmod{4}',
+            reason: 'A product of three odd integers is odd and therefore cannot be congruent to $2 \\pmod{4}$.',
+          },
+          {
+            math: '\\text{2 even factors, 1 odd factor} \\implies 2 \\cdot 2 = 4 \\mid xy(x + y + 1) \\implies xy(x + y + 1) \\equiv 0 \\pmod{4}',
+            reason: 'Two even factors contribute at least two powers of $2$, forcing the product to vanish modulo $4$.',
+          },
+          {
+            math: '\\therefore\\; xy(x + y + 1) \\not\\equiv 2 \\pmod{4} \\qquad (\\forall\\, x, y \\in \\mathbb{Z})',
+            reason: 'Combine both cases: the left-hand side can never be singly even modulo $4$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{3 odd} \\implies xy(x + y + 1) \\text{ odd}; \\qquad \\text{2 even, 1 odd} \\implies 4 \\mid xy(x + y + 1)',
           '\\therefore\\; xy(x + y + 1) \\not\\equiv 2 \\pmod{4}',
@@ -105,6 +180,19 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Evaluate RHS Modulo 4 and Conclude 0 Solutions: Option (A)',
+        whyMove:
+          'Compare the excluded residue $2 \\pmod{4}$ against $5^{2018} + 1 \\pmod{4}$; since $5 \\equiv 1 \\pmod{4}$, the huge exponent $2018$ reduces at once.',
+        lines: [
+          {
+            math: '5 \\equiv 1 \\pmod{4} \\implies 5^{2018} + 1 \\equiv 1^{2018} + 1 = 2 \\pmod{4}',
+            reason: 'Reduce the base $5$ modulo $4$ first so the $2018$-th power collapses to $1$.',
+          },
+          {
+            math: 'xy(x + y + 1) \\not\\equiv 2 \\equiv 5^{2018} + 1 \\pmod{4} \\implies 0 \\text{ solutions} \\implies \\text{Option (A)}',
+            reason: 'The left-hand and right-hand sides cannot match modulo $4$, ruling out all integer pairs and confirming Option (A).',
+            highlight: true,
+          },
+        ],
         math: ['5^{2018} + 1 \\equiv 1^{2018} + 1 = 2 \\pmod{4} \\implies \\text{0 solutions}'],
         note: 'Since $5 \\equiv 1 \\pmod{4}$, the right-hand side satisfies $5^{2018} + 1 \\equiv 2 \\pmod{4}$, contradicting Step 2. Hence there are $0$ integer solutions, Option (A).',
         tag: 'l2.16-rhs',
@@ -139,6 +227,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Complete the Square Directly and Factor',
+        whyMove:
+          'Whenever a monic quadratic in $a$ equals $k^2$ and its linear coefficient is even, complete the square directly without multiplying by $4$; moving $(a - 8)^2$ across turns the condition into a difference of squares equal to a small constant.',
+        lines: [
+          {
+            math: 'a^2 - 16a + 67 = (a - 8)^2 - 64 + 67 = (a - 8)^2 + 3',
+            reason: 'Group $a^2 - 16a = (a - 8)^2 - 64$ and combine $-64 + 67 = 3$.',
+          },
+          {
+            math: 'k^2 - (a - 8)^2 = 3 \\iff \\bigl(k - (a - 8)\\bigr)\\bigl(k + (a - 8)\\bigr) = 3',
+            reason: 'Subtract $(a - 8)^2$ from $k^2$ and factor the difference of squares over $\\mathbb{Z}$ (Thm 11.1).',
+          },
+          {
+            math: 'k \\ge 0 \\implies \\bigl(k - (a - 8)\\bigr) + \\bigl(k + (a - 8)\\bigr) = 2k \\ge 0 \\implies \\text{both factors are positive}',
+            reason: 'Fix $k \\ge 0$ without loss of generality; positive product $3$ and nonnegative sum $2k$ rule out negative factor pairs.',
+            highlight: true,
+          },
+        ],
         math: [
           'a^2 - 16a + 67 = k^2 \\iff (a - 8)^2 + 3 = k^2',
           '\\bigl(k - (a - 8)\\bigr)\\bigl(k + (a - 8)\\bigr) = 3 \\qquad (k \\in \\mathbb{Z}_{\\ge 0})',
@@ -150,6 +255,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Enumerate Both Positive Factor Pairs of 3',
+        whyMove:
+          'Since $a - 8$ can be either positive or negative, do not force the smaller factor to come first; test both ordered positive factorizations $(1, 3)$ and $(3, 1)$ of the prime $3$ so no natural solution is dropped.',
+        lines: [
+          {
+            math: '\\bigl(k + (a - 8)\\bigr) - \\bigl(k - (a - 8)\\bigr) = 2(a - 8)',
+            reason: 'Subtract the first factor from the second to eliminate $k$ and isolate $a - 8$ directly.',
+          },
+          {
+            math: '\\bigl(k - (a - 8),\\, k + (a - 8)\\bigr) = (1, 3) \\implies 2(a - 8) = 2 \\implies a = 9,\\; k = 2',
+            reason: 'Solve the first ordered pair and check $9^2 - 16(9) + 67 = 4 = 2^2$.',
+          },
+          {
+            math: '\\bigl(k - (a - 8),\\, k + (a - 8)\\bigr) = (3, 1) \\implies 2(a - 8) = -2 \\implies a = 7,\\; k = 2',
+            reason: 'Solve the reversed ordered pair and check $7^2 - 16(7) + 67 = 4 = 2^2$, giving $a \\in \\{7, 9\\}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'k - (a - 8) = 1,\\; k + (a - 8) = 3 \\implies 2(a - 8) = 2 \\implies a = 9 \\quad (9^2 - 144 + 67 = 4 = 2^2)',
           'k - (a - 8) = 3,\\; k + (a - 8) = 1 \\implies 2(a - 8) = -2 \\implies a = 7 \\quad (7^2 - 112 + 67 = 4 = 2^2)',
@@ -160,6 +282,17 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Sum the Valid Natural Numbers: Option (C)',
+        lines: [
+          {
+            math: '7, 9 \\in \\mathbb{Z}_{>0} \\implies \\text{both integer solutions are valid natural numbers}',
+            reason: 'Verify that neither candidate falls at or below $0$ before computing the requested sum.',
+          },
+          {
+            math: '7 + 9 = 16 \\implies \\text{Option (C)}',
+            reason: 'Add the two natural solutions to obtain $16$, confirming Option (C).',
+            highlight: true,
+          },
+        ],
         math: ['7 + 9 = 16'],
         note: 'Both $a = 7$ and $a = 9$ are positive natural numbers, so summing all valid values gives $7 + 9 = 16$, confirming Option (C).',
         tag: 'l2.17-sum',
@@ -195,6 +328,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Rule Out a ≥ 3 and a = 1 via Strict Ordering',
+        whyMove:
+          'With three ordered positive denominators $a < b < c$, trap the smallest variable $a$ first by comparing the left-hand reciprocal sum against $1$: because the perturbation $2/(abc)$ is positive, the sum must strictly exceed $1$.',
+        lines: [
+          {
+            math: 'a \\ge 3 \\implies b \\ge 4,\\; c \\ge 5 \\implies \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c} \\le \\frac{1}{3} + \\frac{1}{4} + \\frac{1}{5} = \\frac{47}{60} < 1 < 1 + \\frac{2}{abc}',
+            reason: 'Use the strict ordering $a < b < c$ (Lemma 11.3) to bound the left side below $1$ whenever $a \\ge 3$.',
+          },
+          {
+            math: 'a = 1 \\implies 1 + \\frac{1}{b} + \\frac{1}{c} = 1 + \\frac{2}{bc} \\implies b + c = 2',
+            reason: 'Substitute $a = 1$, cancel $1$ from both sides, and multiply through by $bc$.',
+          },
+          {
+            math: 'b \\ge 2,\\; c \\ge 3 \\implies b + c \\ge 5 > 2 \\; (\\bot) \\implies a = 2',
+            reason: 'The strict ordering $1 < b < c$ makes $b + c = 2$ impossible, forcing $a = 2$ uniquely.',
+            highlight: true,
+          },
+        ],
         math: [
           'a \\ge 3 \\implies \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c} \\le \\frac{1}{3} + \\frac{1}{4} + \\frac{1}{5} = \\frac{47}{60} < 1 < 1 + \\frac{2}{abc}',
           'a = 1 \\implies 1 + \\frac{1}{b} + \\frac{1}{c} = 1 + \\frac{2}{bc} \\implies b + c = 2 \\quad (\\bot \\text{ since } b \\ge 2, c \\ge 3)',
@@ -206,6 +356,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Substitute a = 2 and Factor via SFFT',
+        whyMove:
+          'Fixing $a = 2$ leaves a bilinear equation in two variables $(b, c)$; clear denominators and apply Simon’s Favorite Factoring Trick (SFFT) by adding the constant product of the linear coefficients to both sides.',
+        lines: [
+          {
+            math: '\\frac{1}{2} + \\frac{1}{b} + \\frac{1}{c} = 1 + \\frac{2}{2bc} = 1 + \\frac{1}{bc}',
+            reason: 'Substitute $a = 2$ and simplify the perturbation term $2/(2bc)$ to $1/(bc)$.',
+          },
+          {
+            math: 'bc + 2c + 2b = 2bc + 2 \\iff bc - 2b - 2c + 2 = 0',
+            reason: 'Multiply through by $2bc$ and gather every term on one side.',
+          },
+          {
+            math: 'bc - 2b - 2c + 4 = 2 \\iff (b - 2)(c - 2) = 2',
+            reason: 'Add $2$ to both sides to complete the SFFT factorization $(b - 2)(c - 2) = 2$ (Thm 11.1).',
+            highlight: true,
+          },
+        ],
         math: [
           'bc + 2c + 2b = 2bc + 2 \\iff bc - 2b - 2c + 2 = 0 \\iff (b - 2)(c - 2) = 2',
         ],
@@ -216,6 +383,17 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Solve Using 0 < b − 2 < c − 2: Option (C)',
+        lines: [
+          {
+            math: '2 = a < b < c \\implies 0 < b - 2 < c - 2 \\implies (b - 2, c - 2) = (1, 2) \\implies (a, b, c) = (2, 3, 4)',
+            reason: 'Because both factors are positive with $b - 2 < c - 2$, the prime $2$ admits only the ordered pair $(1, 2)$.',
+          },
+          {
+            math: '\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} = \\frac{13}{12} = 1 + \\frac{2}{2 \\cdot 3 \\cdot 4} \\implies 1 \\text{ triple} \\implies \\text{Option (C)}',
+            reason: 'Verify $(2, 3, 4)$ directly in the original equation and confirm Option (C).',
+            highlight: true,
+          },
+        ],
         math: [
           '0 < b - 2 < c - 2 \\implies (b - 2, c - 2) = (1, 2) \\implies (a, b, c) = (2, 3, 4)',
           '\\text{Check: } \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} = \\frac{13}{12} = 1 + \\frac{2}{24}',
@@ -255,6 +433,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Squeeze a₁ = 1 via Strict Ordering',
+        whyMove:
+          'A four-term unit-fraction sum equal to $11/6$ is very large, so peel off the denominators from smallest to largest using the strict tail bound $\\frac{1}{a_1} + \\frac{1}{a_1+1} + \\frac{1}{a_1+2} + \\frac{1}{a_1+3}$ (Lemma 11.3).',
+        lines: [
+          {
+            math: 'a_1 \\ge 2 \\implies (a_1, a_2, a_3, a_4) \\ge (2, 3, 4, 5)',
+            reason: 'Strict ordering $a_1 < a_2 < a_3 < a_4$ forces each successive denominator to rise by at least $1$.',
+          },
+          {
+            math: '\\sum_{i=1}^{4} \\frac{1}{a_i} \\le \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} + \\frac{1}{5} = \\frac{77}{60} < \\frac{110}{60} = \\frac{11}{6}',
+            reason: 'Compare the maximal tail sum $77/60$ against the target $11/6 = 110/60$ to eliminate every $a_1 \\ge 2$.',
+          },
+          {
+            math: 'a_1 = 1 \\implies \\frac{1}{a_2} + \\frac{1}{a_3} + \\frac{1}{a_4} = \\frac{11}{6} - 1 = \\frac{5}{6}',
+            reason: 'Subtract $1/a_1 = 1$ from $11/6$ to reduce the problem to three denominators $2 \\le a_2 < a_3 < a_4$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a_1 \\ge 2 \\implies \\sum_{i=1}^{4} \\frac{1}{a_i} \\le \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} + \\frac{1}{5} = \\frac{77}{60} < \\frac{110}{60} = \\frac{11}{6}',
           '\\implies a_1 = 1, \\qquad \\frac{1}{a_2} + \\frac{1}{a_3} + \\frac{1}{a_4} = \\frac{5}{6}',
@@ -266,6 +461,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Squeeze a₂ = 2 by Eliminating a₂ ≥ 4 and a₂ = 3',
+        whyMove:
+          'Repeat the strict tail bound on $a_2$: a first pass rules out $a_2 \\ge 4$, and testing the boundary candidate $a_2 = 3$ directly eliminates it as well, leaving only a two-variable equation.',
+        lines: [
+          {
+            math: 'a_2 \\ge 4 \\implies \\frac{1}{a_2} + \\frac{1}{a_3} + \\frac{1}{a_4} \\le \\frac{1}{4} + \\frac{1}{5} + \\frac{1}{6} = \\frac{37}{60} < \\frac{50}{60} = \\frac{5}{6}',
+            reason: 'Any choice $a_2 \\ge 4$ falls strictly short of $5/6$, capping the remaining candidates at $a_2 \\in \\{2, 3\\}$.',
+          },
+          {
+            math: 'a_2 = 3 \\implies \\frac{1}{a_3} + \\frac{1}{a_4} = \\frac{1}{2}, \\quad \\text{but } \\frac{1}{a_3} + \\frac{1}{a_4} \\le \\frac{1}{4} + \\frac{1}{5} = \\frac{9}{20} < \\frac{1}{2}',
+            reason: 'Since $a_3 \\ge 4$ and $a_4 \\ge 5$, the remaining two reciprocals cannot reach $1/2$, ruling out $a_2 = 3$.',
+          },
+          {
+            math: 'a_2 = 2 \\implies \\frac{1}{a_3} + \\frac{1}{a_4} = \\frac{5}{6} - \\frac{1}{2} = \\frac{1}{3}',
+            reason: 'Fix $a_2 = 2$ and subtract $1/2$ from $5/6$ to isolate the final pair $(a_3, a_4)$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a_2 \\ge 4 \\implies \\frac{1}{a_2} + \\frac{1}{a_3} + \\frac{1}{a_4} \\le \\frac{1}{4} + \\frac{1}{5} + \\frac{1}{6} = \\frac{37}{60} < \\frac{50}{60} = \\frac{5}{6}',
           'a_2 = 3 \\implies \\frac{1}{a_3} + \\frac{1}{a_4} \\le \\frac{1}{4} + \\frac{1}{5} = \\frac{9}{20} < \\frac{1}{2} = \\frac{5}{6} - \\frac{1}{3}',
@@ -277,6 +489,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Solve Remaining 2-Variable SFFT and Compute a₄ − a₂',
+        whyMove:
+          'Clear denominators on $\\frac{1}{a_3} + \\frac{1}{a_4} = \\frac{1}{3}$ and factor via SFFT, then filter the divisors of $9$ by the strict inequality $a_3 < a_4$ before computing $a_4 - a_2$.',
+        lines: [
+          {
+            math: '3a_3 + 3a_4 = a_3 a_4 \\iff a_3 a_4 - 3a_3 - 3a_4 + 9 = 9 \\iff (a_3 - 3)(a_4 - 3) = 9',
+            reason: 'Multiply through by $3a_3 a_4$ and add $9$ to both sides to factor via SFFT.',
+          },
+          {
+            math: '\\frac{1}{a_3} < \\frac{1}{3} \\implies 3 < a_3 < a_4 \\implies (a_3 - 3, a_4 - 3) = (1, 9) \\implies (a_3, a_4) = (4, 12)',
+            reason: 'Strict positivity and ordering $0 < a_3 - 3 < a_4 - 3$ reject $(3, 3)$, leaving only $(1, 9)$.',
+          },
+          {
+            math: '\\text{Check: } 1 + \\frac{1}{2} + \\frac{1}{4} + \\frac{1}{12} = \\frac{22}{12} = \\frac{11}{6}; \\qquad a_4 - a_2 = 12 - 2 = 10 \\implies \\text{Option (B)}',
+            reason: 'Verify the tuple $(1, 2, 4, 12)$ directly and compute $a_4 - a_2 = 10$, confirming Option (B).',
+            highlight: true,
+          },
+        ],
         math: [
           '3a_3 + 3a_4 = a_3 a_4 \\iff (a_3 - 3)(a_4 - 3) = 9',
           '0 < a_3 - 3 < a_4 - 3 \\implies (a_3, a_4) = (4, 12), \\qquad a_4 - a_2 = 12 - 2 = 10',
@@ -314,6 +543,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Factor Out the Squared Overlap R²',
+        whyMove:
+          'Expanding two degree-$10$ polynomials would produce a hopeless degree-$20$ equation; instead, notice that $\\binom{n}{10}$ and $\\binom{n+1}{10}$ share nine numerator factors and the full denominator $10!$, so pull out their shared rational square $R^2$.',
+        lines: [
+          {
+            math: '\\binom{n}{10}\\binom{n+1}{10} = \\frac{n(n-1)\\cdots(n-9)}{10!} \\cdot \\frac{(n+1)n\\cdots(n-8)}{10!}',
+            reason: 'Expand both binomial coefficients into falling products of length $10$ over $10!$.',
+          },
+          {
+            math: '\\binom{n}{10}\\binom{n+1}{10} = \\left(\\frac{n(n-1)\\cdots(n-8)}{10!}\\right)^2 (n + 1)(n - 9) = R^2 \\cdot (n + 1)(n - 9)',
+            reason: 'Group the nine repeated factors $n, n - 1, \\dots, n - 8$ and both copies of $10!$ into the rational square $R^2$.',
+          },
+          {
+            math: 'N = R^2(n + 1)(n - 9) \\text{ is a square} \\iff \\sqrt{(n + 1)(n - 9)} = \\frac{\\sqrt{N}}{R} \\in \\mathbb{Q} \\iff (n + 1)(n - 9) = k^2',
+            reason: 'An integer with a rational square root is itself an integer square, reducing the degree-$20$ condition to a quadratic.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\binom{n}{10}\\binom{n+1}{10} = \\frac{n(n-1)\\cdots(n-9)}{10!} \\cdot \\frac{(n+1)n\\cdots(n-8)}{10!} = R^2 \\cdot (n + 1)(n - 9)',
           'R = \\frac{n(n-1)\\cdots(n-8)}{10!} \\in \\mathbb{Q}_{>0}',
@@ -325,6 +571,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Center Around the Midpoint n − 4',
+        whyMove:
+          'Because the two factors $n + 1$ and $n - 9$ differ by the even number $10$, shift to their midpoint $n - 4$ so their product becomes $(n - 4)^2 - 25$ without introducing fractions.',
+        lines: [
+          {
+            math: '(n + 1)(n - 9) = \\bigl((n - 4) + 5\\bigr)\\bigl((n - 4) - 5\\bigr) = (n - 4)^2 - 25',
+            reason: 'Rewrite $n + 1$ and $n - 9$ symmetrically around their average $n - 4$.',
+          },
+          {
+            math: '(n - 4)^2 - 25 = k^2 \\iff (n - 4)^2 - k^2 = 25 \\iff (n - 4 - k)(n - 4 + k) = 25',
+            reason: 'Move $k^2$ left and $25$ right to factor into two integer divisors of $25$ (Thm 11.1).',
+          },
+          {
+            math: 'n \\ge 10,\\; k \\ge 0 \\implies n - 4 + k \\ge 6 > 0 \\text{ and } 0 < n - 4 - k \\le n - 4 + k',
+            reason: 'Taking $k \\ge 0$ makes the larger factor positive, so both factors are positive with the smaller one first.',
+            highlight: true,
+          },
+        ],
         math: [
           '(n - 4 + 5)(n - 4 - 5) = k^2 \\iff (n - 4)^2 - k^2 = 25 \\iff (n - 4 - k)(n - 4 + k) = 25',
         ],
@@ -335,6 +598,21 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Test Positive Factor Pairs of 25 and Enforce n ≥ 10',
+        lines: [
+          {
+            math: '(n - 4 - k,\\, n - 4 + k) = (1, 25) \\implies 2(n - 4) = 26 \\implies n = 17,\\; k = 12',
+            reason: 'Add the two factors to get $2(n - 4) = 26$; check $(17 + 1)(17 - 9) = 18 \\cdot 8 = 144 = 12^2$.',
+          },
+          {
+            math: '(n - 4 - k,\\, n - 4 + k) = (5, 5) \\implies 2(n - 4) = 10 \\implies n = 9 \\quad (\\text{rejected since } n \\ge 10)',
+            reason: 'The equal factor pair $(5, 5)$ produces $n = 9$, violating the domain restriction $n \\ge 10$.',
+          },
+          {
+            math: '\\text{Valid solutions: } \\{17\\} \\implies 1 \\text{ solution} \\implies \\text{Option (B)}',
+            reason: 'Exactly one integer $n \\ge 10$ survives, confirming Option (B).',
+            highlight: true,
+          },
+        ],
         math: [
           '(1, 25) \\implies 2(n - 4) = 26 \\implies n = 17 \\quad (k = 12,\\; 18 \\cdot 8 = 144 = 12^2)',
           '(5, 5) \\implies 2(n - 4) = 10 \\implies n = 9 \\quad (\\text{violates } n \\ge 10)',
@@ -373,6 +651,19 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Specialize Orthogonality to Columns 1, 2, and 3',
+        whyMove:
+          'The hypothesis $n \\ge 3$ is a structural clue: two orthogonal $\\pm 1$ columns only force $2 \\mid n$, so isolate columns $1$, $2$, and $3$ and extract their three pairwise dot-product identities.',
+        lines: [
+          {
+            math: '\\sum_{k=1}^{n} a_{k1} a_{k2} = 0, \\qquad \\sum_{k=1}^{n} a_{k1} a_{k3} = 0, \\qquad \\sum_{k=1}^{n} a_{k2} a_{k3} = 0',
+            reason: 'Apply the column orthogonality hypothesis $\\sum_{k=1}^{n} a_{ki} a_{kj} = 0$ to the pairs $(1, 2)$, $(1, 3)$, and $(2, 3)$.',
+          },
+          {
+            math: 'a_{k1} = 1 \\; (\\forall k) \\implies \\sum_{k=1}^{n} a_{k2} = 0, \\qquad \\sum_{k=1}^{n} a_{k3} = 0, \\qquad \\sum_{k=1}^{n} a_{k2} a_{k3} = 0',
+            reason: 'Substitute $a_{k1} = 1$ into the first two equations to obtain three vanishing column sums.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\sum_{k=1}^{n} a_{k2} = 0, \\qquad \\sum_{k=1}^{n} a_{k3} = 0, \\qquad \\sum_{k=1}^{n} a_{k2} a_{k3} = 0',
         ],
@@ -382,6 +673,19 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Expand the Indicator Sum ∑(1 + aₖ₂)(1 + aₖ₃)',
+        whyMove:
+          'To turn three zero sums into a divisibility by $4$, form the row-by-row product $(1 + a_{k2})(1 + a_{k3})$ whose expansion uses precisely $1$, $a_{k2}$, $a_{k3}$, and $a_{k2}a_{k3}$ so that the entire sum collapses to $n$.',
+        lines: [
+          {
+            math: '\\sum_{k=1}^{n} (1 + a_{k2})(1 + a_{k3}) = \\sum_{k=1}^{n} (1 + a_{k2} + a_{k3} + a_{k2} a_{k3})',
+            reason: 'Expand the binomial product inside the summation for every row index $k$.',
+          },
+          {
+            math: '= \\sum_{k=1}^{n} 1 + \\sum_{k=1}^{n} a_{k2} + \\sum_{k=1}^{n} a_{k3} + \\sum_{k=1}^{n} a_{k2} a_{k3} = n + 0 + 0 + 0 = n',
+            reason: 'Split the sum linearly and substitute the three vanishing sums from Step 1.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\sum_{k=1}^{n} (1 + a_{k2})(1 + a_{k3}) = \\sum_{k=1}^{n} 1 + \\sum_{k=1}^{n} a_{k2} + \\sum_{k=1}^{n} a_{k3} + \\sum_{k=1}^{n} a_{k2} a_{k3} = n + 0 + 0 + 0 = n',
         ],
@@ -392,6 +696,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Evaluate Each Term Pointwise in {0, 4} to Force 4 | n',
+        whyMove:
+          'Evaluate the same sum pointwise instead of expanding it: because every entry lies in $\\{-1, 1\\}$, each factor $1 + a_{kj}$ belongs to $\\{0, 2\\}$, forcing every single summand to be a multiple of $4$.',
+        lines: [
+          {
+            math: 'a_{k2}, a_{k3} \\in \\{-1, 1\\} \\implies 1 + a_{k2} \\in \\{0, 2\\}, \\qquad 1 + a_{k3} \\in \\{0, 2\\}',
+            reason: 'Each factor equals $0$ when the matrix entry is $-1$ and equals $2$ when the entry is $+1$.',
+          },
+          {
+            math: '(1 + a_{k2})(1 + a_{k3}) = \\begin{cases} 4 & \\text{if } a_{k2} = a_{k3} = 1, \\\\ 0 & \\text{otherwise} \\end{cases}',
+            reason: 'The product equals $4$ precisely on rows where columns $2$ and $3$ both hold $+1$, and $0$ otherwise.',
+          },
+          {
+            math: 'c := \\left|\\{k : a_{k2} = a_{k3} = 1\\}\\right| \\in \\mathbb{Z}_{\\ge 0} \\implies n = \\sum_{k=1}^{n} (1 + a_{k2})(1 + a_{k3}) = 4c \\implies 4 \\mid n',
+            reason: 'Equate the pointwise count $4c$ with the expanded value $n$ from Step 2 to prove $4 \\mid n$.',
+            highlight: true,
+          },
+        ],
         math: [
           '(1 + a_{k2})(1 + a_{k3}) = \\begin{cases} 4 & \\text{if } a_{k2} = a_{k3} = 1, \\\\ 0 & \\text{otherwise} \\end{cases} \\implies n = 4c \\implies 4 \\mid n',
         ],
@@ -426,6 +747,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Derive the Center-Entry Law S = 3e',
+        whyMove:
+          'With six cells missing, solving a full $9$-variable system is slow; first link the unknown magic sum $S$ directly to the center entry $e$ by summing all four lines that pass through the center.',
+        lines: [
+          {
+            math: 'M = \\begin{pmatrix} 27 & 36 & c \\\\ d & e & f \\\\ 31 & h & i \\end{pmatrix}, \\qquad \\text{sum of all } 9 \\text{ entries} = 3S',
+            reason: 'Label the six unknown entries and note that adding the three rows gives a grid total of $3S$.',
+          },
+          {
+            math: '4S = (d + e + f) + (36 + e + h) + (27 + e + i) + (c + e + 31)',
+            reason: 'Sum the middle row, middle column, main diagonal, and anti-diagonal, each equal to $S$.',
+          },
+          {
+            math: '4S = (27 + 36 + c + d + e + f + 31 + h + i) + 3e = 3S + 3e \\implies S = 3e',
+            reason: 'Every outer cell appears once while $e$ appears four times, cancelling $3S$ to give $S = 3e$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\begin{pmatrix} 27 & 36 & c \\\\ d & e & f \\\\ 31 & h & i \\end{pmatrix}',
           '4S = (d + e + f) + (36 + e + h) + (27 + e + i) + (c + e + 31) = 3S + 3e \\implies S = 3e',
@@ -437,6 +775,19 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Express the Top-Right Corner c in Two Ways',
+        whyMove:
+          'Look at where the three given entries $27, 36, 31$ sit: Row $1$ holds $27$ and $36$, while the anti-diagonal holds $31$ and $e$, and both lines meet at the top-right corner $c$, so double-counting $c$ isolates $e$ directly.',
+        lines: [
+          {
+            math: '\\text{Row 1: } 27 + 36 + c = S = 3e \\implies c = 3e - 63',
+            reason: 'Use Row $1$ together with $S = 3e$ to express the shared top-right corner $c$ in terms of $e$.',
+          },
+          {
+            math: '\\text{Anti-diagonal: } 31 + e + c = S = 3e \\implies c = 2e - 31',
+            reason: 'Use the anti-diagonal through $31, e, c$ to obtain a second independent formula for $c$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{Row 1: } 27 + 36 + c = 3e \\implies c = 3e - 63',
           '\\text{Anti-diagonal: } 31 + e + c = 3e \\implies c = 2e - 31',
@@ -448,6 +799,21 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Solve for e, Compute S = 96, and Verify Full Grid: Option (B)',
+        lines: [
+          {
+            math: '3e - 63 = 2e - 31 \\implies e = 32 \\implies S = 3(32) = 96',
+            reason: 'Equate the two formulas for $c$ to find $e = 32$, then multiply by $3$ to obtain the magic sum $S = 96$.',
+          },
+          {
+            math: 'c = 33,\\; i = 37,\\; d = 38,\\; f = 26,\\; h = 28 \\implies \\begin{pmatrix} 27 & 36 & 33 \\\\ 38 & 32 & 26 \\\\ 31 & 28 & 37 \\end{pmatrix}',
+            reason: 'Complete the remaining cells from $S = 96$ to verify every entry is a positive integer.',
+          },
+          {
+            math: '\\text{Every row, column, and diagonal sums to } 96 \\implies \\text{Option (B)}',
+            reason: 'Confirm all eight line sums equal $96$ and conclude Option (B).',
+            highlight: true,
+          },
+        ],
         math: [
           '3e - 63 = 2e - 31 \\implies e = 32 \\implies S = 3(32) = 96',
           '\\text{Completion: } \\begin{pmatrix} 27 & 36 & 33 \\\\ 38 & 32 & 26 \\\\ 31 & 28 & 37 \\end{pmatrix}',
@@ -485,6 +851,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Handle Fixed Points n = 0 and n = 1 Without Double-Counting',
+        whyMove:
+          'The prompt asks for distinct points $(n, n^k)$ rather than pairs $(n, k)$; separate $n = 0$ and $n = 1$ first because for these two bases every exponent $k \\ge 1$ collapses onto the exact same geometric point.',
+        lines: [
+          {
+            math: 'x^2 + y^2 < 10^2 \\iff n^2 + n^{2k} < 100 \\qquad (n \\in \\mathbb{Z}_{\\ge 0},\\; k \\in \\mathbb{Z}_{\\ge 1})',
+            reason: 'Translate "strictly inside the circle of radius $10$" into the strict inequality $n^2 + n^{2k} < 100$.',
+          },
+          {
+            math: 'n = 0 \\implies (0, 0^k) = (0, 0) \\; (\\forall k \\ge 1), \\qquad 0^2 + 0^2 = 0 < 100 \\implies 1 \\text{ point}',
+            reason: 'Every positive exponent $k$ gives the single origin point $(0, 0)$, which lies strictly inside the circle.',
+          },
+          {
+            math: 'n = 1 \\implies (1, 1^k) = (1, 1) \\; (\\forall k \\ge 1), \\qquad 1^2 + 1^2 = 2 < 100 \\implies 1 \\text{ point}',
+            reason: 'Similarly, all $k \\ge 1$ collapse onto the single point $(1, 1)$, contributing $1$ more point.',
+            highlight: true,
+          },
+        ],
         math: [
           'n = 0:\\; (0, 0^k) = (0, 0) \\text{ for all } k \\ge 1 \\quad (0 < 100) \\implies 1\\text{ point}',
           'n = 1:\\; (1, 1^k) = (1, 1) \\text{ for all } k \\ge 1 \\quad (2 < 100) \\implies 1\\text{ point}',
@@ -496,6 +879,19 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Count Multi-Power Cases n = 2 and n = 3',
+        whyMove:
+          'For every base $n \\ge 2$, the map $k \\mapsto n^k$ is strictly increasing, so distinct exponents yield distinct points; count the bases $n = 2, 3$ that still allow $k \\ge 2$ before $n^{2k}$ exceeds $100$.',
+        lines: [
+          {
+            math: 'n = 2:\\; 4 + 4^k < 100 \\iff 4^k < 96 \\iff k \\in \\{1, 2, 3\\} \\implies (2, 2), (2, 4), (2, 8) \\; (3 \\text{ points})',
+            reason: 'Check powers of $4$: $4^3 = 64 < 96 < 256 = 4^4$, yielding $3$ distinct interior points.',
+          },
+          {
+            math: 'n = 3:\\; 9 + 9^k < 100 \\iff 9^k < 91 \\iff k \\in \\{1, 2\\} \\implies (3, 3), (3, 9) \\; (2 \\text{ points})',
+            reason: 'Check powers of $9$: $9^2 = 81 < 91 < 729 = 9^3$, yielding $2$ distinct interior points.',
+            highlight: true,
+          },
+        ],
         math: [
           'n = 2:\\; 4 + 4^k < 100 \\iff 4^k < 96 \\iff k \\in \\{1, 2, 3\\} \\implies (2, 2), (2, 4), (2, 8) \\; (3\\text{ pts})',
           'n = 3:\\; 9 + 9^k < 100 \\iff 9^k < 91 \\iff k \\in \\{1, 2\\} \\implies (3, 3), (3, 9) \\; (2\\text{ pts})',
@@ -506,6 +902,21 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Count n = 4, 5, 6, 7 and Rule Out n ≥ 8: Option (A)',
+        lines: [
+          {
+            math: 'n \\in \\{4, 5, 6, 7\\}:\\; k \\ge 2 \\implies n^{2k} \\ge 4^4 = 256 > 100; \\quad k = 1 \\implies 2n^2 \\le 2(49) = 98 < 100',
+            reason: 'For $4 \\le n \\le 7$, only $k = 1$ fits inside the circle, giving $(4,4), (5,5), (6,6), (7,7)$ ($4$ points).',
+          },
+          {
+            math: 'n \\ge 8 \\implies n^2 + n^{2k} \\ge 2n^2 \\ge 2(64) = 128 > 100 \\implies 0 \\text{ points}',
+            reason: 'Even at the minimal exponent $k = 1$, every $n \\ge 8$ lies outside the circle of radius $10$ (Lem 11.3).',
+          },
+          {
+            math: '\\text{Total distinct points} = 1 + 1 + 3 + 2 + 4 = 11 \\implies \\text{Option (A)}',
+            reason: 'Add the disjoint counts across all bases $n \\ge 0$ to obtain $11$ points, confirming Option (A).',
+            highlight: true,
+          },
+        ],
         math: [
           'n \\in \\{4, 5, 6, 7\\}:\\; n^2 + n^{2k} < 100 \\iff k = 1 \\implies (4,4),(5,5),(6,6),(7,7) \\; (4\\text{ pts})',
           'n \\ge 8 \\implies n^2 + n^{2k} \\ge 2n^2 \\ge 128 > 100 \\; (0\\text{ pts})',
@@ -545,6 +956,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Find the Exact Image of f(x) = 3^(21 − x²) over ℝ',
+        whyMove:
+          'Read the domain quantifier before doing any arithmetic: $x$ ranges over all real numbers $\\mathbb{R}$, not integers, so find the full continuous image of $f(x) = 3^{21 - x^2}$ on $\\mathbb{R}$ rather than requiring $21 - x^2$ to be an integer.',
+        lines: [
+          {
+            math: 'x \\in \\mathbb{R} \\implies x^2 \\ge 0 \\implies 21 - x^2 \\in (-\\infty, 21]',
+            reason: 'As $x$ varies over $\\mathbb{R}$, the exponent $21 - x^2$ attains every real value up to its peak $21$.',
+          },
+          {
+            math: 'f(x) = 3^{21 - x^2} \\text{ is continuous, even, and strictly decreasing on } [0, \\infty),\\; \\lim_{|x| \\to \\infty} f(x) = 0^+',
+            reason: 'Because $t \\mapsto 3^t$ is continuous and strictly increasing, $f$ decreases strictly from $3^{21}$ toward $0$ on $[0, \\infty)$.',
+          },
+          {
+            math: 'f(\\mathbb{R}) = (0, 3^{21}] \\implies \\text{integer outputs of } f \\text{ are } m \\in \\{1, 2, \\dots, 3^{21}\\}',
+            reason: 'By the Intermediate Value Theorem, $f(x)$ attains every positive integer up to $3^{21}$ and no integer outside that interval.',
+            highlight: true,
+          },
+        ],
         math: [
           'x \\in \\mathbb{R} \\implies 21 - x^2 \\le 21 \\implies f(x) = 3^{21 - x^2} \\in (0, 3^{21}]',
         ],
@@ -554,6 +982,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Count Real Preimages for Every Integer m ∈ {1, …, 3²¹}',
+        whyMove:
+          'Solve $3^{21 - x^2} = m$ explicitly for $x \\in \\mathbb{R}$ using base-$3$ logarithms so each integer $m$ in $(0, 3^{21}]$ is paired with its exact count of real preimages.',
+        lines: [
+          {
+            math: '3^{21 - x^2} = m \\iff 21 - x^2 = \\log_3 m \\iff x^2 = 21 - \\log_3 m',
+            reason: 'Take $\\log_3$ of both sides and isolate $x^2$ for each integer $1 \\le m \\le 3^{21}$.',
+          },
+          {
+            math: 'm = 3^{21} \\implies x^2 = 0 \\implies x = 0 \\qquad (1 \\text{ real solution})',
+            reason: 'At the unique maximum $m = 3^{21}$, the two symmetric roots merge into the single solution $x = 0$.',
+          },
+          {
+            math: '1 \\le m \\le 3^{21} - 1 \\implies 21 - \\log_3 m > 0 \\implies x = \\pm\\sqrt{21 - \\log_3 m} \\qquad (2 \\text{ real solutions each})',
+            reason: 'Every strictly smaller positive integer $m$ produces two distinct real preimages, symmetric about $0$.',
+            highlight: true,
+          },
+        ],
         math: [
           'm = 3^{21 - x^2} \\iff x^2 = 21 - \\log_3 m \\qquad (1 \\le m \\le 3^{21})',
           'm = 3^{21} \\implies x = 0 \\; (1\\text{ sol}); \\qquad 1 \\le m \\le 3^{21} - 1 \\implies x = \\pm\\sqrt{21 - \\log_3 m} \\; (2\\text{ sols each})',
@@ -565,6 +1010,17 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Sum Cardinality & Note Printed Exam-Choice Discrepancy',
+        lines: [
+          {
+            math: '\\left|\\{x \\in \\mathbb{R} : 3^{21 - x^2} \\in \\mathbb{Z}\\}\\right| = 1 + 2(3^{21} - 1) = 2 \\cdot 3^{21} - 1 = 20{,}920{,}706{,}405',
+            reason: 'Add the single root at $m = 3^{21}$ to the two roots for each of the $3^{21} - 1$ smaller positive integers.',
+            highlight: true,
+          },
+          {
+            math: '2 \\cdot 3^{21} - 1 \\notin \\{3, 15, 24, \\infty\\} \\qquad (\\text{contrast } 2^{1 - x^2} \\in \\mathbb{Z} \\iff x \\in \\{-1, 0, 1\\})',
+            reason: 'Record the exact finite count and note that none of printed options (A)-(D) matches the verbatim prompt.',
+          },
+        ],
         math: [
           '\\left|\\{x \\in \\mathbb{R} : 3^{21 - x^2} \\in \\mathbb{Z}\\}\\right| = 1 + 2(3^{21} - 1) = 2 \\cdot 3^{21} - 1 = 20{,}920{,}706{,}405',
         ],
@@ -601,6 +1057,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Split S into Evens E and Odds O and Inspect Even-Even Pairs',
+        whyMove:
+          'Because $\\gcd(a, b) = 2$ requires both $a$ and $b$ to be even, split $\\{2, \\dots, 9\\}$ into its even and odd halves first: every odd-containing pair is automatically legal, reducing the constraint purely to pairs inside the $4$-element even set $E$.',
+        lines: [
+          {
+            math: 'E = \\{2, 4, 6, 8\\}, \\qquad O = \\{3, 5, 7, 9\\}, \\qquad |E| = |O| = 4',
+            reason: 'Partition the eight-element set into its four even and four odd elements.',
+          },
+          {
+            math: 'a \\in O \\text{ or } b \\in O \\implies 2 \\nmid \\gcd(a, b) \\implies \\gcd(a, b) \\ne 2',
+            reason: 'Any pair containing at least one odd integer has an odd $\\gcd$ (Def 1.6) and avoids $\\gcd = 2$.',
+          },
+          {
+            math: '\\gcd(4, 8) = 4 \\ne 2, \\qquad \\gcd(2,4)=\\gcd(2,6)=\\gcd(2,8)=\\gcd(4,6)=\\gcd(6,8)=2',
+            reason: 'Check all $\\binom{4}{2} = 6$ even-even pairs: only $\\{4, 8\\}$ is permissible inside $E$.',
+            highlight: true,
+          },
+        ],
         math: [
           'E = \\{2, 4, 6, 8\\}, \\qquad O = \\{3, 5, 7, 9\\}',
           '\\gcd(4, 8) = 4 \\ne 2; \\qquad \\text{all other 5 pairs in } E \\text{ have } \\gcd = 2',
@@ -612,6 +1085,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Count Case 1 (0 Even-Even Pairs) and Case 2 (1 Even-Even Pair)',
+        whyMove:
+          'Since $\\{4, 8\\}$ is the sole legal pair inside $E$, branch cleanly on whether $\\{4, 8\\}$ is used or not; each branch reduces to counting straightforward one-to-one matchings between remaining evens and odds.',
+        lines: [
+          {
+            math: '\\text{Case 1 (0 even-even pairs): bijection } E \\leftrightarrow O \\implies 4! = 24',
+            reason: 'When no even-even pair is used, each of the $4$ evens matches a distinct odd in $4! = 24$ ways.',
+          },
+          {
+            math: '\\text{Case 2 (use } \\{4, 8\\}\\text{): pair } 2 \\text{ with } O \\text{ (4 ways), pair } 6 \\text{ with remaining } O \\text{ (3 ways)}',
+            reason: 'After fixing $\\{4, 8\\}$, assign distinct odd partners to $2$ and $6$ in $4 \\times 3 = 12$ ways.',
+          },
+          {
+            math: '\\text{Remaining } 2 \\text{ odds form the 4th pair uniquely} \\implies 4 \\times 3 \\times 1 = 12',
+            reason: 'The last two unmatched elements of $O$ pair together in $1$ way, yielding $12$ partitions in Case 2.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\text{Case 1 (bijection } E \\leftrightarrow O\\text{): } 4! = 24',
           '\\text{Case 2 (use } \\{4, 8\\}\\text{): } 4 \\times 3 \\times 1 = 12',
@@ -626,6 +1116,13 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Sum Both Disjoint Cases',
+        lines: [
+          {
+            math: '\\text{Total valid pair-partitions} = 24 + 12 = 36',
+            reason: 'The two cases are mutually exclusive and exhaustive, yielding $36$ valid $4$-pair partitions.',
+            highlight: true,
+          },
+        ],
         math: ['24 + 12 = 36 \\text{ valid partitions}'],
         note: 'Because the two cases are disjoint and exhaust all permissible pairings of $E$, adding $24 + 12$ gives the exact total of $36$ valid partitions.',
         tag: 'l2.25-ans',
@@ -661,6 +1158,19 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Count All 4-Digit Permutations and Per-Column Frequency',
+        whyMove:
+          'Adding $120$ four-digit numbers individually is impractical; because $0$ is absent from $\\{1, 2, 3, 4, 5\\}$, all five digits play completely symmetric roles in every decimal column, so count how often each digit appears in a fixed place.',
+        lines: [
+          {
+            math: 'P(5, 4) = 5 \\times 4 \\times 3 \\times 2 = 120',
+            reason: 'Choose four distinct digits in order from the five available digits to count all valid numbers.',
+          },
+          {
+            math: '\\text{Fix digit } d \\text{ in a chosen place} \\implies P(4, 3) = 4 \\times 3 \\times 2 = 24 = \\frac{120}{5} \\text{ numbers}',
+            reason: 'Equivalently, divide the $120$ permutations equally among the $5$ digits to get $24$ appearances per digit per column.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(5, 4) = 5 \\times 4 \\times 3 \\times 2 = 120',
           '\\text{Frequency of each digit } d \\in \\{1, 2, 3, 4, 5\\} \\text{ in each place} = \\frac{120}{5} = 24',
@@ -672,6 +1182,17 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Compute the Digit Sum in Any Fixed Decimal Column',
+        lines: [
+          {
+            math: '1 + 2 + 3 + 4 + 5 = 15',
+            reason: 'Sum the five available digits once.',
+          },
+          {
+            math: '\\text{Column digit sum} = 24(1 + 2 + 3 + 4 + 5) = 24 \\times 15 = 360',
+            reason: 'Multiply by the uniform frequency $24$ to get the sum of all $120$ digits in any single decimal column.',
+            highlight: true,
+          },
+        ],
         math: ['24(1 + 2 + 3 + 4 + 5) = 24 \\times 15 = 360'],
         note: 'Because each of the five digits appears $24$ times in any fixed column, the sum of the digits in each of the four decimal columns equals $24(1 + 2 + 3 + 4 + 5) = 360$.',
         tag: 'l2.26-col',
@@ -679,6 +1200,17 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Multiply by the Repunit 1111 to Obtain the Total Sum',
+        lines: [
+          {
+            math: '\\text{Total} = 360 \\cdot 10^3 + 360 \\cdot 10^2 + 360 \\cdot 10^1 + 360 \\cdot 10^0',
+            reason: 'Weight the column sum $360$ by each decimal place value from thousands down to units (Def 3.2).',
+          },
+          {
+            math: '= 360 \\times (1000 + 100 + 10 + 1) = 360 \\times 1111 = 399{,}960',
+            reason: 'Factor out $360$ and multiply by the four-digit repunit $1111$ (Def 3.10) to obtain $399{,}960$.',
+            highlight: true,
+          },
+        ],
         math: ['360 \\times (1000 + 100 + 10 + 1) = 360 \\times 1111 = 399{,}960'],
         note: 'Weighting each column sum $360$ by its place value $10^3, 10^2, 10^1, 10^0$ factors out $360$ and gives $360 \\times 1111 = 399{,}960$.',
         tag: 'l2.26-ans',
@@ -713,6 +1245,19 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Encode Every Integer in [0, 10⁸ − 1] as an 8-Digit String',
+        whyMove:
+          'Counting $1$-digit through $8$-digit numbers in eight separate cases wastes effort; pad every integer in $[0, 10^8 - 1]$ with leading zeros into a fixed-length $8$-tuple so all cases merge into a single linear equation.',
+        lines: [
+          {
+            math: 'n = \\sum_{i=0}^{7} d_i 10^i \\longleftrightarrow (d_7, d_6, \\dots, d_0) \\in \\{0, 1, \\dots, 9\\}^8',
+            reason: 'Leading-zero padding bijects integers $0 \\le n < 10^8$ with $8$-tuples of base-$10$ digits (Def 3.2) without changing the digit sum.',
+          },
+          {
+            math: 'd_0 + d_1 + d_2 + d_3 + d_4 + d_5 + d_6 + d_7 = 7, \\qquad 0 \\le d_i \\le 9',
+            reason: 'Translate the digit-sum target directly into an $8$-variable nonnegative integer equation.',
+            highlight: true,
+          },
+        ],
         math: ['d_0 + d_1 + d_2 + d_3 + d_4 + d_5 + d_6 + d_7 = 7, \\qquad d_i \\in \\mathbb{Z}_{\\ge 0}'],
         note: 'Allowing leading zeros puts integers $0 \\le n < 10^8$ in one-to-one correspondence with $8$-tuples $(d_7, \\dots, d_0) \\in \\{0, \\dots, 9\\}^8$ having the same digit sum.',
         isKeyManipulation: true,
@@ -721,6 +1266,19 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Verify Automatic Upper-Bound and Positivity Simplifications',
+        whyMove:
+          'Before applying unrestricted Stars and Bars, check the two boundary hazards: whether any digit can exceed $9$ (which would force Inclusion-Exclusion) and whether $n = 0$ sneaks into the count of natural numbers.',
+        lines: [
+          {
+            math: 'd_i \\ge 0 \\text{ and } \\sum_{j=0}^{7} d_j = 7 \\implies 0 \\le d_i \\le 7 \\le 9 \\qquad (\\forall i)',
+            reason: 'Because the target sum is $7 \\le 9$, no nonnegative solution can ever breach the upper bound $d_i \\le 9$.',
+          },
+          {
+            math: 'n = 0 \\iff (d_7, \\dots, d_0) = (0, \\dots, 0) \\implies \\sum_{j=0}^{7} d_j = 0 \\ne 7',
+            reason: 'Zero has digit sum $0 \\ne 7$, so every solution automatically represents a positive integer below $10^8$.',
+            highlight: true,
+          },
+        ],
         math: ['0 \\le d_i \\le \\sum d_j = 7 \\le 9, \\qquad n = 0 \\text{ has digit sum } 0 \\ne 7'],
         note: 'Because $7 \\le 9$, no nonnegative solution violates $d_i \\le 9$ (so no inclusion-exclusion is needed), and $n = 0$ has digit sum $0 \\ne 7$, so every solution represents a positive natural number $< 10^8$.',
         tag: 'l2.27-auto',
@@ -728,6 +1286,17 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Evaluate Unrestricted Stars and Bars',
+        lines: [
+          {
+            math: '\\text{Count} = \\binom{7 + 8 - 1}{8 - 1} = \\binom{14}{7}',
+            reason: 'Distribute $7$ identical units across $8$ ordered digit slots via Stars and Bars ($7$ dividers among $14$ positions).',
+          },
+          {
+            math: '\\binom{14}{7} = \\frac{14 \\cdot 13 \\cdot 12 \\cdot 11 \\cdot 10 \\cdot 9 \\cdot 8}{7 \\cdot 6 \\cdot 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1} = 13 \\cdot 11 \\cdot 24 = 3432',
+            reason: 'Cancel $14/7 = 2$, $12/6 = 2$, $10/5 = 2$, $8/4 = 2$, and $9/3 = 3$ to compute the exact count $3432$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\binom{7 + 8 - 1}{8 - 1} = \\binom{14}{7} = \\frac{14 \\cdot 13 \\cdot 12 \\cdot 11 \\cdot 10 \\cdot 9 \\cdot 8}{7!} = 3432',
         ],
@@ -765,6 +1334,19 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Parametrize Cell (i, j) Linearly in Row and Column Indices',
+        whyMove:
+          'Testing sample placements only confirms the value $260$ experimentally; to prove invariance across all $8! = 40{,}320$ rook placements, write the entry in row $i$, column $j$ as an explicit linear formula separating $i$ and $j$.',
+        lines: [
+          {
+            math: 'a_{ij} = 8(i - 1) + j \\qquad (1 \\le i, j \\le 8)',
+            reason: 'Row $i$ follows $i - 1$ completed rows of $8$ entries, so column $j$ holds $8(i - 1) + j$ (check $a_{11} = 1$, $a_{88} = 64$).',
+          },
+          {
+            math: '\\text{One entry per row and per column} \\iff \\bigl\\{(i,\\, \\sigma(i)) : 1 \\le i \\le 8\\bigr\\} \\text{ for a permutation } \\sigma \\in S_8',
+            reason: 'Encode any valid rook placement as a bijection $\\sigma$ assigning a distinct column $\\sigma(i)$ to each row $i$.',
+            highlight: true,
+          },
+        ],
         math: ['a_{ij} = 8(i - 1) + j \\qquad (1 \\le i, j \\le 8)'],
         note: 'Selecting one entry from each row and each column means choosing cells $(i, \\sigma(i))$ for some bijection $\\sigma : \\{1, \\dots, 8\\} \\to \\{1, \\dots, 8\\}$.',
         isKeyManipulation: true,
@@ -773,6 +1355,19 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Split the Rook Sum into Row-Part + Column-Part',
+        whyMove:
+          'Because $a_{ij}$ is an additive sum of a pure row term and a pure column term, split the rook sum into two separate sums so the permutation $\\sigma$ merely reorders the column indices without changing their total.',
+        lines: [
+          {
+            math: '\\sum_{i=1}^{8} a_{i,\\sigma(i)} = \\sum_{i=1}^{8} \\bigl(8(i - 1) + \\sigma(i)\\bigr) = 8\\sum_{i=1}^{8} (i - 1) + \\sum_{i=1}^{8} \\sigma(i)',
+            reason: 'Separate the sum linearly into the row-offset contribution and the column-index contribution.',
+          },
+          {
+            math: '\\sigma : \\{1, \\dots, 8\\} \\xrightarrow{\\sim} \\{1, \\dots, 8\\} \\implies \\sum_{i=1}^{8} \\sigma(i) = \\sum_{j=1}^{8} j',
+            reason: 'Because $\\sigma$ permutes $\\{1, \\dots, 8\\}$, every column index $1, \\dots, 8$ appears once, eliminating $\\sigma$ completely.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\sum_{i=1}^{8} a_{i, \\sigma(i)} = \\sum_{i=1}^{8} \\bigl(8(i - 1) + \\sigma(i)\\bigr) = 8\\sum_{i=1}^{8} (i - 1) + \\sum_{i=1}^{8} \\sigma(i)',
         ],
@@ -783,6 +1378,17 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Evaluate Both Sums to Confirm Invariant Value 260',
+        lines: [
+          {
+            math: '8\\sum_{i=1}^{8} (i - 1) = 8 \\cdot \\frac{7 \\cdot 8}{2} = 8 \\cdot 28 = 224, \\qquad \\sum_{j=1}^{8} j = \\frac{8 \\cdot 9}{2} = 36',
+            reason: 'Evaluate both arithmetic progressions via $1 + 2 + \\dots + m = m(m + 1)/2$.',
+          },
+          {
+            math: '\\sum_{i=1}^{8} a_{i,\\sigma(i)} = 224 + 36 = 260 \\qquad (\\forall\\, \\sigma \\in S_8)',
+            reason: 'Add the row and column totals to prove the invariant sum $260$ for every rook placement.',
+            highlight: true,
+          },
+        ],
         math: [
           '8(0 + 1 + \\dots + 7) + (1 + 2 + \\dots + 8) = 8 \\cdot \\frac{7 \\cdot 8}{2} + \\frac{8 \\cdot 9}{2} = 224 + 36 = 260',
         ],
@@ -817,6 +1423,19 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Express Row Membership via Consecutive Triangular Numbers',
+        whyMove:
+          'Rather than scanning rows one by one up to $20096$, find the cumulative count of entries at the end of row $r$; because row $k$ has $k$ entries, row endpoints are simply the triangular numbers $T_r = r(r + 1)/2$.',
+        lines: [
+          {
+            math: 'T_r = 1 + 2 + \\dots + r = \\frac{r(r + 1)}{2}',
+            reason: 'Sum the row lengths $1, 2, \\dots, r$ (Thm 1.2) to find the last entry placed in row $r$.',
+          },
+          {
+            math: 'N \\text{ lies in row } r \\iff T_{r-1} < N \\le T_r \\qquad (\\text{here } N = 20096)',
+            reason: 'Row $r$ spans the integers strictly after $T_{r-1}$ up to and including $T_r$.',
+            highlight: true,
+          },
+        ],
         math: ['T_r = \\frac{r(r + 1)}{2}, \\qquad T_{r-1} < 20096 \\le T_r'],
         note: 'Because row $k$ contains $k$ integers, the first $r$ rows together contain $1 + 2 + \\dots + r = T_r$ numbers, so $N = 20096$ lies in row $r$ if and only if $T_{r-1} < N \\le T_r$.',
         tag: 'l2.29-tri',
@@ -824,6 +1443,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Bracket 20096 Around r ≈ √(2 · 20096) ≈ 200',
+        whyMove:
+          'Since $T_r \\approx r^2 / 2$, estimate $r \\approx \\sqrt{2N}$ first so you land directly beside the exact row index without solving a messy quadratic radical.',
+        lines: [
+          {
+            math: 'r(r + 1) \\approx 2 \\cdot 20096 = 40192 \\implies r \\approx \\sqrt{40192} \\approx 200.48',
+            reason: 'Double $20096$ and take an approximate square root to pinpoint $r = 200$ as the natural test value.',
+          },
+          {
+            math: 'T_{199} = \\frac{199 \\cdot 200}{2} = 19900, \\qquad T_{200} = \\frac{200 \\cdot 201}{2} = 20100',
+            reason: 'Evaluate the two consecutive triangular numbers bracketing $20096$ directly.',
+          },
+          {
+            math: '19900 < 20096 \\le 20100 \\iff T_{199} < 20096 \\le T_{200} \\implies r = 200',
+            reason: 'Verify both the strict lower and non-strict upper inequalities to lock in row $r = 200$.',
+            highlight: true,
+          },
+        ],
         math: [
           'T_{199} = \\frac{199 \\cdot 200}{2} = 19900, \\qquad T_{200} = \\frac{200 \\cdot 201}{2} = 20100',
           '19900 < 20096 \\le 20100 \\implies r = 200',
@@ -835,6 +1471,17 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Subtract T₁₉₉ to Read Off the Column Position',
+        lines: [
+          {
+            math: '\\text{Row 200 entries: } T_{199} + 1,\\; T_{199} + 2,\\; \\dots,\\; T_{199} + 200 = 19901, \\dots, 20100',
+            reason: 'Entry $T_{199} + c$ occupies $1$-indexed column $c$ of row $200$.',
+          },
+          {
+            math: '\\text{Column} = 20096 - T_{199} = 20096 - 19900 = 196 \\implies \\text{Row } 200,\\; \\text{Column } 196',
+            reason: 'Subtract $T_{199} = 19900$ from $20096$ to read off column $196$ in row $200$.',
+            highlight: true,
+          },
+        ],
         math: ['\\text{Column} = 20096 - T_{199} = 20096 - 19900 = 196'],
         note: 'Subtracting the $T_{199} = 19900$ numbers placed in rows $1$ through $199$ leaves $20096 - 19900 = 196$, placing $20096$ in row $200$, column $196$.',
         tag: 'l2.29-col',
@@ -872,6 +1519,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Rule Out k = 1, 2 and Pick Minimal-(x + y) Pair',
+        whyMove:
+          'Symmetric degree-$2$ divisibility $(ab - 1) \\mid (a^2 + b^2)$ points to Vieta jumping (Thm 11.11), yet the descent inequality will need $k \\ge 3$; eliminate $k = 1$ and $k = 2$ upfront before taking a minimal positive solution with $xy > 1$.',
+        lines: [
+          {
+            math: 'k := \\frac{a^2 + b^2}{ab - 1} \\in \\mathbb{Z}_{>0} \\qquad (\\text{since } a^2 + b^2 > 0 \\text{ and } ab - 1 > 0)',
+            reason: 'Name the integer quotient $k$, which is strictly positive because $ab > 1$.',
+          },
+          {
+            math: 'k = 1 \\implies (a - b)^2 + a^2 + b^2 + 2 = 0 \\; (\\bot); \\qquad k = 2 \\implies (a - b)^2 = -2 \\; (\\bot)',
+            reason: 'Complete squares for $k = 1$ and $k = 2$: both force a sum of squares to be negative, so $k \\ge 3$.',
+          },
+          {
+            math: '\\text{Choose } (x, y) \\in \\mathbb{Z}_{>0}^2 \\text{ with } xy > 1,\\; x \\ge y,\\; x^2 + y^2 = k(xy - 1) \\text{ minimizing } x + y',
+            reason: 'By Well-Ordering (Def 1.1), fix a solution pair of minimum sum $x + y$, ordered with $x \\ge y \\ge 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           'k = 1 \\implies a^2 + b^2 = ab - 1 \\iff (a - b)^2 + a^2 + b^2 + 2 = 0 \\; (\\bot)',
           'k = 2 \\implies a^2 + b^2 = 2ab - 2 \\iff (a - b)^2 = -2 \\; (\\bot)',
@@ -882,6 +1546,19 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Suppose y ≥ 2 and Form the Vieta Quadratic f(t)',
+        whyMove:
+          'We want to prove that minimality forces $y = 1$ (since $y = 0$ flips the sign of $ab - 1$); assume $y \\ge 2$ for contradiction and view $x$ as one root of a monic quadratic in $t$ with $y$ and $k$ frozen.',
+        lines: [
+          {
+            math: 'f(t) := t^2 - (ky)t + (y^2 + k) = 0, \\qquad f(x) = x^2 - kxy + y^2 + k = 0',
+            reason: 'Rewrite $x^2 + y^2 = k(xy - 1)$ as a monic quadratic equation $f(x) = 0$ in the larger variable $x$.',
+          },
+          {
+            math: 'x\' := ky - x = \\frac{y^2 + k}{x} \\in \\mathbb{Z}, \\qquad f(t) = (t - x)(t - x\')',
+            reason: 'By Vieta’s formulas, the second root $x\' = ky - x$ is an integer satisfying $x + x\' = ky$ and $xx\' = y^2 + k$.',
+            highlight: true,
+          },
+        ],
         math: [
           'f(t) = t^2 - (ky)t + (y^2 + k) = (t - x)(t - x\')',
           'x\' = ky - x = \\frac{y^2 + k}{x} \\in \\mathbb{Z}',
@@ -892,6 +1569,27 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Sign-Check f(0) > 0 > f(y) to Trap 1 ≤ x′ < y',
+        whyMove:
+          'Rather than bounding $x\' = (y^2 + k)/x$ directly, evaluate the upward-opening quadratic $f(t)$ at $t = 0$ and $t = y$: opposite signs $f(0) > 0 > f(y)$ simultaneously force $x\'$ to be positive, strictly below $y$, and strictly distinct from $x$.',
+        lines: [
+          {
+            math: 'xx\' = f(0) = y^2 + k > 0 \\text{ and } x > 0 \\implies x\' \\in \\mathbb{Z}_{>0}',
+            reason: 'Because the root product $y^2 + k$ is positive and $x > 0$, the integer root $x\'$ must be at least $1$.',
+          },
+          {
+            math: 'f(y) = 2y^2 - k(y^2 - 1) \\le 2y^2 - 3(y^2 - 1) = 3 - y^2 \\le 3 - 4 = -1 < 0',
+            reason: 'Use $k \\ge 3$ and $y \\ge 2$ (so $y^2 - 1 > 0$) to certify that $f(y)$ is strictly negative.',
+          },
+          {
+            math: '(y - x)(y - x\') = f(y) < 0 \\text{ and } x \\ge y \\implies y - x < 0 \\text{ and } y - x\' > 0 \\implies 1 \\le x\' < y',
+            reason: 'Negative $f(y)$ rules out $x = y$ and forces $x\' < y < x$, trapping $x\'$ strictly inside $[1, y - 1]$.',
+          },
+          {
+            math: 'x\'y \\ge 1 \\cdot 2 = 2 > 1 \\text{ and } x\' + y < x + y \\implies \\text{contradicts minimality of } (x, y)',
+            reason: 'Verify that $(y, x\')$ still satisfies $x\'y > 1$ (avoiding $(1, 1)$) with strictly smaller sum.',
+            highlight: true,
+          },
+        ],
         math: [
           'xx\' = f(0) = y^2 + k > 0 \\implies x\' \\in \\mathbb{Z}_{>0}',
           '(y - x)(y - x\') = f(y) = 2y^2 - k(y^2 - 1) \\le 3 - y^2 \\le -1 < 0',
@@ -903,6 +1601,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '4. Force y = 1 at the Minimum and Solve (x − 1) | 2',
+        whyMove:
+          'Since every minimal solution with $y \\ge 2$ descends to a smaller valid pair, the minimum must sit on the boundary $y = 1$; substitute $y = 1$ and perform polynomial long division to expose a finite divisibility condition on $x - 1$.',
+        lines: [
+          {
+            math: 'y = 1,\\; xy > 1 \\implies x \\ge 2',
+            reason: 'Setting $y = 1$ together with $xy > 1$ forces $x > 1$.',
+          },
+          {
+            math: 'k = \\frac{x^2 + 1}{x - 1} = \\frac{(x^2 - 1) + 2}{x - 1} = x + 1 + \\frac{2}{x - 1} \\in \\mathbb{Z} \\implies (x - 1) \\mid 2',
+            reason: 'Divide $x^2 + 1$ by $x - 1$ to leave the constant remainder $2$, restricting $x - 1$ to positive divisors of $2$.',
+          },
+          {
+            math: 'x - 1 \\in \\{1, 2\\} \\implies x \\in \\{2, 3\\} \\implies k = \\frac{2^2 + 1}{2 - 1} = 5 \\text{ and } k = \\frac{3^2 + 1}{3 - 1} = 5',
+            reason: 'Evaluate both boundary solutions $(2, 1)$ and $(3, 1)$: each yields the exact quotient $k = 5$.',
+            highlight: true,
+          },
+        ],
         math: [
           'y = 1,\\; x > 1 \\implies k = \\frac{x^2 + 1}{x - 1} = x + 1 + \\frac{2}{x - 1} \\in \\mathbb{Z} \\implies (x - 1) \\mid 2',
           'x \\in \\{2, 3\\} \\implies k = \\frac{2^2 + 1}{2 - 1} = 5 \\quad \\text{and} \\quad k = \\frac{3^2 + 1}{3 - 1} = 5',
@@ -933,7 +1648,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     source: 'Burton 12.1 #12',
     page: 443,
     statement:
-      'Prove that there exist infinitely many primitive Pythagorean triples $(x, x + 1, z)$ whose legs are consecutive positive integers, characterize *all* such triples via Pell’s equation, and compute the first four triples explicitly.',
+      'Prove that there exist infinitely many primitive Pythagorean triples $(x, x + 1, z)$ whose legs are consecutive positive integers, characterize all such triples via Pell’s equation, and compute the first four triples explicitly.',
     hint:
       'Expand $x^2 + (x + 1)^2 = z^2$ to $2x^2 + 2x + 1 = z^2$, multiply by $2$, and complete the square in $x$ to obtain the negative Pell equation $(2x + 1)^2 - 2z^2 = -1$. Apply Theorem 11.15 using odd powers of $1 + \\sqrt{2}$.',
     keyIdea:
@@ -941,6 +1656,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Complete the Square into Negative Pell u² − 2z² = −1',
+        whyMove:
+          'Expanding $x^2 + (x + 1)^2 = z^2$ gives $2x^2 + 2x + 1 = z^2$, which still has a linear $2x$ term; multiply by $2$ to make the leading term $4x^2 = (2x)^2$ and complete the square into a canonical negative Pell equation.',
+        lines: [
+          {
+            math: '\\gcd(x, x + 1) = 1 \\implies \\text{every positive triple } (x, x + 1, z) \\text{ is automatically primitive}',
+            reason: 'Consecutive integers are always coprime, so no common factor greater than $1$ divides $x, x + 1,$ and $z$ (Def 11.5).',
+          },
+          {
+            math: 'x^2 + (x + 1)^2 = z^2 \\iff 2x^2 + 2x + 1 = z^2 \\iff 4x^2 + 4x + 2 = 2z^2',
+            reason: 'Expand the left-hand side and multiply through by $2$ to prepare the integer square $(2x + 1)^2$.',
+          },
+          {
+            math: '(2x + 1)^2 - 2z^2 = -1 \\xLeftrightarrow{u = 2x + 1} u^2 - 2z^2 = -1 \\qquad (u \\ge 3 \\text{ odd})',
+            reason: 'Set $u = 2x + 1$: every solution to $u^2 - 2z^2 = -1$ forces $u$ odd, and $u > 1$ bijects with $x = (u - 1)/2 \\ge 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           'x^2 + (x + 1)^2 = z^2 \\iff 4x^2 + 4x + 2 = 2z^2 \\iff (2x + 1)^2 - 2z^2 = -1',
         ],
@@ -951,6 +1683,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Generate All Positive Solutions via Odd Powers of 1 + √2',
+        whyMove:
+          'Because $u^2 - 2z^2 = -1$ asks for norm $-1$ elements in $\\mathbb{Z}[\\sqrt{2}]$, apply Theorem 11.15(b) with the fundamental unit $1 + \\sqrt{2}$ (norm $-1$): odd powers preserve norm $-1$ and exhaust all positive solutions, while even powers land on $+1$.',
+        lines: [
+          {
+            math: 'N(1 + \\sqrt{2}) = 1^2 - 2(1)^2 = -1 \\implies (u_0, z_0) = (1, 1) \\text{ is the minimal positive solution}',
+            reason: 'Identify the fundamental solution $(1, 1)$ of the negative Pell equation $u^2 - 2z^2 = -1$ (Thm 11.14).',
+          },
+          {
+            math: 'u_n + z_n\\sqrt{2} = (1 + \\sqrt{2})^{2n + 1} \\qquad (n = 0, 1, 2, \\dots)',
+            reason: 'By Theorem 11.15(b), odd powers of $1 + \\sqrt{2}$ exhaust all positive integer solutions of $u^2 - 2z^2 = -1$.',
+          },
+          {
+            math: 'n = 0 \\mapsto (1, 1) \\; (x = 0,\\text{ degenerate}); \\qquad n \\ge 1 \\implies x_n = \\frac{u_n - 1}{2} \\ge 1',
+            reason: 'Exclude $n = 0$ (which gives $x = 0$); every $n \\ge 1$ generates a distinct consecutive-leg triple $(x_n, x_n + 1, z_n)$.',
+            highlight: true,
+          },
+        ],
         math: ['u_n + z_n\\sqrt{2} = (1 + \\sqrt{2})^{2n+1} \\qquad (n = 0, 1, 2, \\dots)'],
         note: 'Since $(u_0, z_0) = (1, 1)$ is the minimal positive solution of $u^2 - 2z^2 = -1$, Theorem 11.15(b) shows that the odd powers $(1 + \\sqrt{2})^{2n+1}$ exhaust all positive solutions, yielding $x_n = (u_n - 1)/2 \\ge 1$ for every $n \\ge 1$.',
         isKeyManipulation: true,
@@ -959,6 +1708,27 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Derive the Trace-6 Recurrence and Compute the First Four Triples',
+        whyMove:
+          'Advancing from one odd power $(1 + \\sqrt{2})^{2n+1}$ to the next multiplies by $(1 + \\sqrt{2})^2 = 3 + 2\\sqrt{2}$; extract its characteristic polynomial to get a linear recurrence that generates $(u_n, z_n)$ cleanly without expanding high powers.',
+        lines: [
+          {
+            math: '\\alpha := (1 + \\sqrt{2})^2 = 3 + 2\\sqrt{2}, \\quad \\bar{\\alpha} = 3 - 2\\sqrt{2} \\implies \\alpha + \\bar{\\alpha} = 6,\\; \\alpha\\bar{\\alpha} = 1',
+            reason: 'Compute the trace $6$ and norm $1$ of the even-step multiplier $(1 + \\sqrt{2})^2$.',
+          },
+          {
+            math: '\\alpha^2 - 6\\alpha + 1 = 0 \\implies u_{n+1} = 6u_n - u_{n-1}, \\qquad z_{n+1} = 6z_n - z_{n-1}',
+            reason: 'Both sequences are linear combinations of $\\alpha^n$ and $\\bar{\\alpha}^n$, so each satisfies the trace-$6$ recurrence.',
+          },
+          {
+            math: 'n = 1:\\; (7, 5) \\Rightarrow (3, 4, 5); \\qquad n = 2:\\; (41, 29) \\Rightarrow (20, 21, 29)',
+            reason: 'Start from $(1, 1)$ and $(1 + \\sqrt{2})^3 = 7 + 5\\sqrt{2}$, then step $6(7) - 1 = 41$, $6(5) - 1 = 29$ and set $x_n = (u_n - 1)/2$.',
+          },
+          {
+            math: 'n = 3:\\; (239, 169) \\Rightarrow (119, 120, 169); \\qquad n = 4:\\; (1393, 985) \\Rightarrow (696, 697, 985)',
+            reason: 'Iterate twice more ($6 \\cdot 41 - 7 = 239$, $6 \\cdot 239 - 41 = 1393$) to list the first four triples explicitly.',
+            highlight: true,
+          },
+        ],
         math: [
           'u_{n+1} = 6u_n - u_{n-1}, \\qquad z_{n+1} = 6z_n - z_{n-1}',
           'n=1:\\; (7, 5) \\Rightarrow (3, 4, 5), \\qquad n=2:\\; (41, 29) \\Rightarrow (20, 21, 29)',
@@ -998,6 +1768,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Strip gcd(x, y) and Lock Parity: x = 2m Even, y, z, w Odd',
+        whyMove:
+          'Because both equations are homogeneous of degree $2$, divide out $d = \\gcd(x, y)$ first to obtain a primitive base triple; then check $w^2 = x^2 + z^2$ modulo $4$ to pin down which leg of $(x, y, z)$ must be even.',
+        lines: [
+          {
+            math: 'd = \\gcd(x, y) \\implies d \\mid z,\\; d \\mid w \\implies \\text{divide by } d \\text{ to assume } \\gcd(x, y) = 1',
+            reason: 'Homogeneity lets us strip $d$, making $(x, y, z)$ a primitive Pythagorean triple with $z$ odd.',
+          },
+          {
+            math: 'x \\text{ odd} \\implies w^2 = x^2 + z^2 \\equiv 1 + 1 = 2 \\pmod{4} \\; (\\bot) \\implies x = 2m \\text{ even},\\; y, z, w \\text{ odd}',
+            reason: 'Squares are $0$ or $1 \\pmod{4}$, so $x$ cannot share odd parity with $z$; hence $x = 2m$ is even and $y, z, w$ are odd.',
+          },
+          {
+            math: 'p \\mid \\gcd(w, y) \\implies p \\text{ odd and } p \\mid (w^2 + y^2) = 2z^2,\\; p \\mid (w^2 - y^2) = 2x^2 \\implies p \\mid \\gcd(x, z) = 1',
+            reason: 'Combine $w^2 \\pm y^2$ from the two equations to certify that $\\gcd(w, y) = 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\gcd(x, y) = 1 \\implies \\text{one of } x, y \\text{ even, } z \\text{ odd}',
           'x \\text{ odd} \\implies w^2 = x^2 + z^2 \\equiv 2 \\pmod{4} \\; (\\bot) \\implies x = 2m,\\; y, z, w \\text{ odd}',
@@ -1008,6 +1795,27 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Introduce Midpoint Variables a = (w + y)/2 and b = (w − y)/2',
+        whyMove:
+          'Eliminating $x$ by adding and subtracting $w^2 - x^2 = z^2$ and $z^2 - x^2 = y^2$ gives $w^2 + y^2 = 2z^2$ and $w^2 - y^2 = 2x^2$; since $w$ and $y$ are both odd, switch to their integer average and half-difference $a, b$ to build a fresh primitive triple with product $2m^2$.',
+        lines: [
+          {
+            math: 'w^2 + y^2 = 2z^2, \\qquad w^2 - y^2 = 2x^2 = 8m^2',
+            reason: 'Add and subtract $w^2 - z^2 = x^2$ and $z^2 - y^2 = x^2$, substituting $x = 2m$.',
+          },
+          {
+            math: 'a := \\frac{w + y}{2}, \\quad b := \\frac{w - y}{2} \\in \\mathbb{Z}_{>0}, \\qquad \\gcd(a, b) \\mid \\gcd(a + b, a - b) = \\gcd(w, y) = 1',
+            reason: 'Because $w > y$ are odd, $a$ and $b$ are positive coprime integers.',
+          },
+          {
+            math: 'a^2 + b^2 = \\frac{w^2 + y^2}{2} = z^2, \\qquad ab = \\frac{w^2 - y^2}{4} = 2m^2',
+            reason: 'Apply the parallelogram identity to rewrite $w^2 + y^2 = 2z^2$ and $w^2 - y^2 = 8m^2$ in terms of $a$ and $b$.',
+          },
+          {
+            math: '\\gcd(a, b) = 1,\\; ab = 2m^2 \\xRightarrow{\\text{Lem 11.6}} \\{a, b\\} = \\{u^2,\\, 2v^2\\} \\qquad (\\gcd(u, 2v) = 1)',
+            reason: 'By the Coprime Power Lemma (Lem 11.6), the even member of $\\{a, b\\}$ is $2v^2$ and the odd member is $u^2$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a = \\frac{w + y}{2},\\; b = \\frac{w - y}{2} \\in \\mathbb{Z}_{>0}, \\qquad \\gcd(a, b) = 1',
           'a^2 + b^2 = \\frac{w^2 + y^2}{2} = z^2, \\qquad ab = \\frac{w^2 - y^2}{4} = \\frac{2x^2}{4} = 2m^2',
@@ -1019,6 +1827,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Parametrize Primitive Triple (e, o, z) and Extract Fourth Powers',
+        whyMove:
+          'Now $(2v^2, u^2, z)$ is a primitive Pythagorean triple whose legs are a double square and a square; parametrize it via Theorem 11.7 so $2v^2 = 2st$ forces both parameters $s$ and $t$ to be squares, exposing $u^2 = p^4 - q^4$.',
+        lines: [
+          {
+            math: '2v^2 = 2st, \\quad u^2 = s^2 - t^2, \\quad z = s^2 + t^2 \\qquad (s > t \\ge 1,\\; \\gcd(s, t) = 1,\\; s \\not\\equiv t \\pmod{2})',
+            reason: 'Apply the Primitive Pythagorean Triple Parametrization (Thm 11.7) to $(2v^2, u^2, z)$.',
+          },
+          {
+            math: 'st = v^2,\\; \\gcd(s, t) = 1 \\xRightarrow{\\text{Lem 11.6}} s = p^2,\\; t = q^2 \\qquad (p > q \\ge 1,\\; \\gcd(p, q) = 1,\\; p \\not\\equiv q \\pmod{2})',
+            reason: 'Apply Lemma 11.6 to $st = v^2$; coprimality and opposite parity pass from $s, t$ down to $p, q$.',
+          },
+          {
+            math: 'u^2 = s^2 - t^2 = p^4 - q^4 = (p^2 + q^2)(p^2 - q^2)',
+            reason: 'Substitute $s = p^2$ and $t = q^2$ into $u^2 = s^2 - t^2$ and factor as a difference of squares.',
+            highlight: true,
+          },
+        ],
         math: [
           'e = 2st,\\; o = s^2 - t^2,\\; z = s^2 + t^2 \\qquad (\\gcd(s, t) = 1,\\; s > t \\ge 1)',
           '2v^2 = 2st \\implies st = v^2 \\implies s = p^2,\\; t = q^2 \\implies u^2 = p^4 - q^4 = (p^2 + q^2)(p^2 - q^2)',
@@ -1030,6 +1855,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '4. Collapse Directly into Worked Example 11.20 for Contradiction',
+        whyMove:
+          'Check coprimality of the two factors $p^2 + q^2$ and $p^2 - q^2$ inside $u^2 = (p^2 + q^2)(p^2 - q^2)$ so Lemma 11.6 turns both into squares, landing directly on the impossible system of Worked Example 11.20.',
+        lines: [
+          {
+            math: 'p \\not\\equiv q \\pmod{2} \\implies p^2 \\pm q^2 \\text{ are both odd}',
+            reason: 'Opposite parity of $p$ and $q$ ensures neither $p^2 + q^2$ nor $p^2 - q^2$ is divisible by $2$.',
+          },
+          {
+            math: '\\gcd(p^2 + q^2,\\, p^2 - q^2) \\mid \\gcd(2p^2, 2q^2) = 2 \\implies \\gcd(p^2 + q^2,\\, p^2 - q^2) = 1',
+            reason: 'Any common divisor divides both $2p^2$ and $2q^2$ while being odd, forcing the two factors to be coprime.',
+          },
+          {
+            math: '(p^2 + q^2)(p^2 - q^2) = u^2 \\xRightarrow{\\text{Lem 11.6}} p^2 + q^2 = z_1^2,\\; p^2 - q^2 = w_1^2 \\implies \\bot \\text{ (WE 11.20)}',
+            reason: 'By Lemma 11.6 both factors are squares, contradicting Worked Example 11.20 (no positive solution exists).',
+            highlight: true,
+          },
+        ],
         math: [
           '\\gcd(p^2 + q^2, p^2 - q^2) = 1 \\implies p^2 + q^2 = z_1^2 \\;\\text{ and }\\; p^2 - q^2 = w_1^2',
         ],
@@ -1068,6 +1910,19 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     steps: [
       {
         label: '1. Assume All Three Pairs with d Produce Perfect Squares',
+        whyMove:
+          'The three fixed pairs inside $\\{2, 5, 13\\}$ already give $ab - 1 \\in \\{9, 25, 64\\}$, so any counterexample $d$ must make all three products $2d - 1$, $5d - 1$, and $13d - 1$ squares simultaneously; write all three as a system and look for a small-modulus clash.',
+        lines: [
+          {
+            math: '2 \\cdot 5 - 1 = 3^2, \\qquad 2 \\cdot 13 - 1 = 5^2, \\qquad 5 \\cdot 13 - 1 = 8^2',
+            reason: 'Check that all three fixed pairs from $\\{2, 5, 13\\}$ already satisfy the square condition, so the failure must involve $d$.',
+          },
+          {
+            math: '\\text{Assume for contradiction: } 2d - 1 = x^2, \\quad 5d - 1 = y^2, \\quad 13d - 1 = z^2 \\qquad (x, y, z \\in \\mathbb{Z}_{>0})',
+            reason: 'Introduce positive integers $x, y, z$ for the three remaining pairs $\\{2, d\\}$, $\\{5, d\\}$, and $\\{13, d\\}$.',
+            highlight: true,
+          },
+        ],
         math: ['2d - 1 = x^2, \\qquad 5d - 1 = y^2, \\qquad 13d - 1 = z^2 \\qquad (x, y, z \\in \\mathbb{Z}_{>0})'],
         note: 'Suppose for contradiction that every pair from $\\{2, 5, 13, d\\}$ makes $ab - 1$ a square (note that $2 \\cdot 5 - 1 = 3^2$, $2 \\cdot 13 - 1 = 5^2$, and $5 \\cdot 13 - 1 = 8^2$ already hold).',
         tag: 'l3.4-setup',
@@ -1075,6 +1930,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '2. Force d Odd Modulo 4 from 2d − 1 = x²',
+        whyMove:
+          'Use the simplest equation $2d - 1 = x^2$ modulo $4$ first: because $2d - 1$ is odd, $x^2 \\equiv 1 \\pmod{4}$ pins down the parity of $d$ immediately, which in turn forces both $y$ and $z$ to be even.',
+        lines: [
+          {
+            math: '2d - 1 \\text{ odd} \\implies x \\text{ odd} \\implies x^2 \\equiv 1 \\pmod{4}',
+            reason: 'Every odd integer squares to $1 \\pmod{4}$, pinning down $2d - 1 \\pmod{4}$.',
+          },
+          {
+            math: '2d = x^2 + 1 \\equiv 1 + 1 = 2 \\pmod{4} \\implies d \\equiv 1 \\pmod{2}',
+            reason: 'Divide $2d \\equiv 2 \\pmod{4}$ by $2$ to deduce that $d$ must be odd.',
+          },
+          {
+            math: 'd \\text{ odd} \\implies 5d - 1,\\; 13d - 1 \\text{ both even} \\implies y = 2u,\\; z = 2v \\qquad (u, v \\in \\mathbb{Z}_{>0})',
+            reason: 'An even square has an even root, letting us pull a factor of $2$ out of both $y$ and $z$.',
+            highlight: true,
+          },
+        ],
         math: [
           '2d - 1 \\text{ odd} \\implies x \\text{ odd} \\implies x^2 \\equiv 1 \\pmod{4}',
           '2d = x^2 + 1 \\equiv 2 \\pmod{4} \\implies d \\text{ is odd}',
@@ -1086,6 +1958,23 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Subtract 5d − 1 from 13d − 1 and Divide by 4',
+        whyMove:
+          'Notice that the coefficients $13$ and $5$ differ by $8 = 4 \\cdot 2$: subtracting $5d - 1 = 4u^2$ from $13d - 1 = 4v^2$ cancels the $-1$ and leaves $4(v^2 - u^2) = 8d$, so dividing by $4$ exposes the forbidden singly even difference of squares $v^2 - u^2 = 2d$.',
+        lines: [
+          {
+            math: '4v^2 - 4u^2 = z^2 - y^2 = (13d - 1) - (5d - 1) = 8d',
+            reason: 'Subtract the second square equation from the third to cancel the $-1$ constants.',
+          },
+          {
+            math: 'v^2 - u^2 = 2d, \\qquad d \\text{ odd} \\implies 2d \\equiv 2 \\pmod{4}',
+            reason: 'Divide both sides by $4$ and apply the oddness of $d$ from Step 2 to evaluate the right-hand side modulo $4$.',
+          },
+          {
+            math: 'v^2 - u^2 \\equiv 2 \\pmod{4} \\implies \\bot \\text{ by Theorem 11.1(a)} \\implies \\exists\\, a, b \\in \\{2, 5, 13, d\\}:\\; ab - 1 \\neq k^2',
+            reason: 'Theorem 11.1(a) forbids any difference of integer squares from being $2 \\pmod{4}$, completing the contradiction.',
+            highlight: true,
+          },
+        ],
         math: [
           '4v^2 - 4u^2 = (13d - 1) - (5d - 1) = 8d \\implies v^2 - u^2 = 2d',
           'd \\text{ odd} \\implies 2d \\equiv 2 \\pmod{4} \\implies \\text{contradiction by Theorem 11.1(a)}',

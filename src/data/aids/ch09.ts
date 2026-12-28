@@ -65,7 +65,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'Order of a Power Formula on ord₁₃(2) = 12',
       setup: 'Given $\\operatorname{ord}_{13}(2) = 12$, find $\\operatorname{ord}_{13}(2^4)$ without computing powers:',
       math: ['\\operatorname{ord}_{13}(2^4) = \\frac{12}{\\gcd(4, 12)} = \\frac{12}{4} = 3'],
-      result: 'As a direct check, $2^4 = 16 \\equiv 3$, and $3^1 = 3, 3^2 = 9, 3^3 = 27 \\equiv 1 \\pmod{13}$ has exact order $3$.',
+      result: 'As a direct check, $2^4 = 16 \\equiv 3$, and $3^1 = 3,\\; 3^2 = 9,\\; 3^3 = 27 \\equiv 1 \\pmod{13}$ has exact order $3$.',
     },
     quickCheck: {
       question: 'Modulo $7$, we have $\\operatorname{ord}_7(2) = 3$ and $\\operatorname{ord}_7(4) = 3$. What is $\\operatorname{ord}_7(2 \\cdot 4)$?',
@@ -136,7 +136,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '\\left(\\frac{7}{19}\\right) = -\\left(\\frac{19}{7}\\right) = -\\left(\\frac{5}{7}\\right) = -\\left(\\frac{7}{5}\\right) = -\\left(\\frac{2}{5}\\right) = +1',
         '\\left(\\frac{5}{19}\\right) = +\\left(\\frac{19}{5}\\right) = \\left(\\frac{4}{5}\\right) = +1',
       ],
-      result: 'Because $7$ and $19$ are both $3 \\pmod{4}$, their flip introduces a minus sign; since $5 \\equiv 1 \\pmod{4}$, flipping $(5/19)$ preserves the sign.',
+      result: 'Because $7$ and $19$ are both $3 \\pmod{4}$, their flip introduces a minus sign; since $5 \\equiv 1 \\pmod{4}$, flipping $\\left(\\frac{5}{19}\\right)$ preserves the sign.',
     },
     quickCheck: {
       question: 'What is $\\left(\\frac{3}{13}\\right)$?',
@@ -149,7 +149,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     toyExample: {
       title: 'Testing 45, 50, and 63 as Sums of Two Squares',
       setup: 'Factor each integer and inspect the exponents of primes $q \\equiv 3 \\pmod{4}$:',
-      math: ['45 = 3^2 \\cdot 5 \\;(\\text{yes: } 6^2 + 3^2), \\quad 50 = 2 \\cdot 5^2 \\;(\\text{yes: } 7^2 + 1^2), \\quad 63 = 3^2 \\cdot 7^1 \\;(\\text{no: } v_7 = 1)'],
+      math: ['45 = 3^2 \\cdot 5 \\;(\\text{yes: } 6^2 + 3^2), \\quad 50 = 2 \\cdot 5^2 \\;(\\text{yes: } 7^2 + 1^2), \\quad 63 = 3^2 \\cdot 7^1 \\;(\\text{no: } v_7(63) = 1)'],
       result: 'A single odd exponent on a prime $q \\equiv 3 \\pmod{4}$ (here $7^1$ dividing $63$) rules out $x^2 + y^2 = 63$.',
     },
     quickCheck: {
@@ -241,14 +241,14 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     toyExample: {
       title: 'Full Orbit of g = 3 Modulo p = 7 vs. Subcycle g = 2',
       setup: 'Trace powers of $3$ and $2$ in $(\\mathbb{Z}/7\\mathbb{Z})^\\times$ ($\\varphi(7) = 6$):',
-      math: ['\\langle 3 \\rangle: 3^1\\!=\\!3,\\; 3^2\\!=\\!2,\\; 3^3\\!=\\!6,\\; 3^4\\!=\\!4,\\; 3^5\\!=\\!5,\\; 3^6\\!=\\!1 \\quad\\text{vs.}\\quad \\langle 2 \\rangle: 2,\\; 4,\\; 1'],
+      math: ['\\langle 3 \\rangle: 3^1\\!\\equiv\\!3,\\; 3^2\\!\\equiv\\!2,\\; 3^3\\!\\equiv\\!6,\\; 3^4\\!\\equiv\\!4,\\; 3^5\\!\\equiv\\!5,\\; 3^6\\!\\equiv\\!1 \\pmod{7} \\quad\\text{vs.}\\quad \\langle 2 \\rangle: 2,\\; 4,\\; 1'],
       result: '$3$ visits all $6$ units and is a primitive root modulo $7$, whereas $2$ remains inside the order-$3$ subgroup $\\{1, 2, 4\\}$.',
     },
     quickCheck: {
       question: 'Which residue is a primitive root modulo $p = 5$?',
       options: ['$1$', '$2$', '$4$'],
       answerIndex: 1,
-      explanation: 'Modulo $5$, $2^1 = 2, 2^2 = 4, 2^3 = 3, 2^4 = 1$ has order $4 = \\varphi(5)$, whereas $\\operatorname{ord}_5(1) = 1$ and $\\operatorname{ord}_5(4) = 2$.',
+      explanation: 'Modulo $5$, $2^1 \\equiv 2,\\; 2^2 \\equiv 4,\\; 2^3 \\equiv 3,\\; 2^4 \\equiv 1 \\pmod{5}$ has order $4 = \\varphi(5)$, whereas $\\operatorname{ord}_5(1) = 1$ and $\\operatorname{ord}_5(4) = 2$.',
     },
   },
   '9/lem-9.7': {
@@ -437,7 +437,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'p = 13:\\; \\left(\\frac{2}{13}\\right) = -1,\\; \\left(\\frac{3}{13}\\right) = \\left(\\frac{13}{3}\\right) = +1',
         'p = 11 \\equiv 1 \\pmod{5} \\implies 11 \\mid F_{10} = 55; \\qquad p = 13 \\equiv 3 \\pmod{5} \\implies 13 \\mid F_{14} = 377 = 13 \\cdot 29',
       ],
-      result: 'Here $p = 13 \\equiv 5 \\pmod{8}$ achieves both prescribed characters simultaneously, and the Fibonacci entry points match $(5/11) = +1$ and $(5/13) = -1$.',
+      result: 'Here $p = 13 \\equiv 5 \\pmod{8}$ achieves both prescribed characters simultaneously, and the Fibonacci entry points match $\\left(\\frac{5}{11}\\right) = +1$ and $\\left(\\frac{5}{13}\\right) = -1$.',
     },
     quickCheck: {
       question: 'To guarantee infinitely many primes $p$ with $\\left(\\frac{2}{p}\\right) = -1$ and $\\left(\\frac{q}{p}\\right) = \\left(\\frac{p}{q}\\right)$ (no QR sign flip for any odd $q$), which congruence mod $8$ should you impose on $p$?',
@@ -447,7 +447,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '$p \\equiv 5 \\pmod{8}$',
       ],
       answerIndex: 2,
-      explanation: 'We require both $p \\equiv 1 \\pmod{4}$ (so QR flips with $+1$ for all odd $q$) and $p \\equiv \\pm 3 \\pmod{8}$ (so $(2/p) = -1$). The unique residue class modulo $8$ satisfying both conditions is $p \\equiv 5 \\pmod{8}$.',
+      explanation: 'We require both $p \\equiv 1 \\pmod{4}$ (so QR flips with $+1$ for all odd $q$) and $p \\equiv \\pm 3 \\pmod{8}$ (so $\\left(\\frac{2}{p}\\right) = -1$). The unique residue class modulo $8$ satisfying both conditions is $p \\equiv 5 \\pmod{8}$.',
     },
   },
   '9/we-9.20': {
@@ -522,7 +522,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     quickCheck: {
       question: 'Why does the Euclid construction use $N = (2p_1 \\cdots p_k)^2 + 1$ instead of $N = (p_1 \\cdots p_k)^2 + 1$?',
       options: [
-        'Multiplying by $2$ forces $N = (2p_1 \\cdots p_k)^2 + 1$ to be odd, immediately ensuring that every prime factor $q \\mid N$ is odd and satisfies $(-1/q) = +1$',
+        'Multiplying by $2$ forces $N = (2p_1 \\cdots p_k)^2 + 1$ to be odd, immediately ensuring that every prime factor $q \\mid N$ is odd and satisfies $\\left(\\frac{-1}{q}\\right) = +1$',
         'Because $(p_1 \\cdots p_k)^2 + 1$ is always divisible by $p_1$',
         'Because $N$ must be divisible by $4$',
       ],
@@ -566,7 +566,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       options: [
         'Because $(p + 1)/4$ is an integer and $x^2 = a^{(p+1)/2} = a \\cdot a^{(p-1)/2} \\equiv a \\cdot (+1) = a \\pmod{p}$',
         'Because $2$ is always a square modulo $p \\equiv 3 \\pmod{4}$',
-        'Because $a^{(p-1)/4} = 1$',
+        'Because $a^{(p-1)/4} \\equiv 1 \\pmod{p}$',
       ],
       answerIndex: 0,
       explanation: 'When $p \\equiv 3 \\pmod{4}$, Euler’s Criterion $a^{(p-1)/2} \\equiv +1$ directly turns $a^{(p+1)/2} = (a^{(p+1)/4})^2$ into $a$; only $p \\equiv 1 \\pmod{4}$ requires handling $a^{(p-1)/4} = -1$.',
@@ -575,10 +575,10 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   '9/we-9.26': {
     toyExample: {
       title: 'Counting Circle Points x² + y² ≡ c (mod p) for p = 5 vs. p = 3',
-      setup: 'Check $N_p(0) = p + (p - 1)(-1/p)$ and $N_p(c) = p - (-1/p)$ ($c \\neq 0$) directly:',
+      setup: 'Check $N_p(0) = p + (p - 1)\\left(\\frac{-1}{p}\\right)$ and $N_p(c) = p - \\left(\\frac{-1}{p}\\right)$ ($c \\neq 0$) directly:',
       math: [
-        'p = 5 \\;((-1/5) = +1):\\; N_5(0) = 5 + 4 = 9,\\; N_5(1) = 5 - 1 = 4 \\;\\{(\\pm 1,0),(0,\\pm 1)\\}',
-        'p = 3 \\;((-1/3) = -1):\\; N_3(0) = 3 - 2 = 1 \\;\\{(0,0)\\},\\; N_3(1) = 3 + 1 = 4',
+        'p = 5 \\;\\left(\\left(\\frac{-1}{5}\\right) = +1\\right):\\; N_5(0) = 5 + 4 = 9,\\; N_5(1) = 5 - 1 = 4 \\;\\{(\\pm 1,0),(0,\\pm 1)\\}',
+        'p = 3 \\;\\left(\\left(\\frac{-1}{3}\\right) = -1\\right):\\; N_3(0) = 3 - 2 = 1 \\;\\{(0,0)\\},\\; N_3(1) = 3 + 1 = 4',
       ],
       result: 'In every case $N_p(c) \\ge p - 1 \\ge 2 > 0$ for $c \\neq 0$ (and $N_p(0) \\ge 1$), proving every residue in $\\mathbb{F}_p$ is a sum of two squares.',
     },
@@ -586,7 +586,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       question: 'For an odd prime $p \\equiv 3 \\pmod{4}$ and $c \\not\\equiv 0 \\pmod{p}$, how many solutions $(x, y) \\in \\mathbb{F}_p^2$ does $x^2 + y^2 \\equiv c \\pmod{p}$ have?',
       options: ['$p - 1$', '$p + 1$', '$1$'],
       answerIndex: 1,
-      explanation: 'Because $(-1/p) = -1$ when $p \\equiv 3 \\pmod{4}$, the formula $N_p(c) = p - (-1/p)$ gives $p - (-1) = p + 1$ solutions.',
+      explanation: 'Because $\\left(\\frac{-1}{p}\\right) = -1$ when $p \\equiv 3 \\pmod{4}$, the formula $N_p(c) = p - \\left(\\frac{-1}{p}\\right)$ gives $p - (-1) = p + 1$ solutions.',
     },
   },
   '9/we-9.27': {

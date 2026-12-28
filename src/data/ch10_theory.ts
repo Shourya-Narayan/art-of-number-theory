@@ -13,6 +13,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Polynomial Foundations',
     page: 353,
     statement:
@@ -64,6 +65,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Core Theorem',
     priority: 'essential',
     page: 353,
@@ -128,6 +130,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Core Theorem',
     priority: 'essential',
     page: 354,
@@ -204,6 +207,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Euclidean Algorithm in ℚ[X] and Monic Normalization',
+        whyMove: 'Run Euclidean division repeatedly in the field polynomial ring $\\mathbb{Q}[X]$ so the degrees of successive remainders drop strictly until a zero remainder exposes the last nonzero remainder $R_m$.',
+        lines: [
+          {
+            math: 'R_0 := F,\\; R_1 := G; \\qquad R_{k-1} = Q_k R_k + R_{k+1} \\quad \\bigl(\\deg R_{k+1} < \\deg R_k\\bigr)',
+            reason: 'Since $\\mathbb{Q}$ is a field, Theorem 10.2(a) divides cleanly at every step and forces strictly decreasing nonnegative degrees.',
+          },
+          {
+            math: '\\deg R_1 > \\deg R_2 > \\dots > \\deg R_m \\ge 0,\\; R_{m+1} = 0 \\implies D(X) := \\frac{1}{\\operatorname{lc}(R_m)} R_m(X) \\in \\mathbb{Q}[X]',
+            reason: 'Well-Ordering on nonnegative integers terminates the chain at $R_{m+1} = 0$, and rescaling $R_m$ produces a monic $D$.',
+            highlight: true,
+          },
+        ],
         math: [
           'R_0 := F,\\; R_1 := G; \\qquad R_{k-1} = Q_k R_k + R_{k+1} \\quad (\\deg R_{k+1} < \\deg R_k)',
           'R_{m+1} = 0 \\implies D(X) := \\frac{1}{\\operatorname{lc}(R_m)} R_m(X) \\in \\mathbb{Q}[X] \\text{ monic}',
@@ -214,6 +229,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Back-Substitution Proves Polynomial Bézout AF + BG = D',
+        whyMove: 'Unwind the remainder equations $R_{k+1} = R_{k-1} - Q_k R_k$ from top to bottom to express $D$ as $AF + BG$, then verify that $D$ shares the exact common-divisor set of $F$ and $G$.',
+        lines: [
+          {
+            math: 'R_{k+1} = R_{k-1} - Q_k R_k \\implies \\forall\\, k,\\; R_k \\in \\mathbb{Q}[X]F + \\mathbb{Q}[X]G \\implies A(X)F(X) + B(X)G(X) = D(X)',
+            reason: 'Induction from $R_0 = 1\\cdot F + 0\\cdot G$ and $R_1 = 0\\cdot F + 1\\cdot G$ writes $R_m$ and hence $D$ as a $\\mathbb{Q}[X]$-linear combination.',
+            highlight: true,
+          },
+          {
+            math: 'R_m \\mid R_{m-1} \\implies \\dots \\implies D \\mid F,\\; D \\mid G; \\qquad H \\mid F \\;\\land\\; H \\mid G \\implies H \\mid (AF + BG) = D',
+            reason: 'Walking back up shows $D$ is a common divisor, while $AF + BG = D$ forces every common divisor $H$ to divide $D$.',
+          },
+        ],
         math: [
           'R_{k+1} = R_{k-1} - Q_k R_k \\implies \\exists\\, A, B \\in \\mathbb{Q}[X]:\\; A(X)F(X) + B(X)G(X) = D(X)',
           'H \\mid F \\text{ and } H \\mid G \\implies H \\mid (AF + BG) = D',
@@ -225,6 +252,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. No Common Complex Root Forces D = 1 and Clears Denominators',
+        whyMove: 'Equate having no common complex root with $\\deg D = 0$ (so $D = 1$), then multiply $AF + BG = 1$ by the positive LCM of all denominators in $A$ and $B$ to return to $\\mathbb{Z}[X]$.',
+        lines: [
+          {
+            math: '\\exists\\, \\alpha \\in \\mathbb{C}:\\; F(\\alpha) = G(\\alpha) = 0 \\iff D(\\alpha) = 0 \\iff \\deg D \\ge 1; \\qquad \\text{no common root} \\iff D(X) = 1',
+            reason: 'Every root of $D$ is a common root of $F$ and $G$, and conversely $D(\\alpha) = A(\\alpha)F(\\alpha) + B(\\alpha)G(\\alpha) = 0$ captures any common root.',
+          },
+          {
+            math: 'C := \\operatorname{lcm}(\\text{denominators of } A, B) \\in \\mathbb{Z}_{>0},\\; A_0 := CA,\\; B_0 := CB \\in \\mathbb{Z}[X] \\implies A_0(X)F(X) + B_0(X)G(X) = C',
+            reason: 'Clearing rational denominators moves the Bézout identity into $\\mathbb{Z}[X]$ at the price of replacing $1$ with a fixed positive integer $C$.',
+            highlight: true,
+          },
+        ],
         math: [
           'F, G \\text{ share no root in } \\mathbb{C} \\iff \\deg D = 0 \\iff D = 1',
           'C := \\operatorname{lcm}(\\text{denominators of } A, B) \\in \\mathbb{Z}_{>0} \\implies A_0(X)F(X) + B_0(X)G(X) = C \\quad (A_0, B_0 \\in \\mathbb{Z}[X])',
@@ -236,6 +275,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Uniform Integer GCD Bound and Concrete Verification',
+        whyMove: 'Evaluate the integer polynomial identity $A_0(X)F(X) + B_0(X)G(X) = C$ at an arbitrary integer $n$ so every common divisor of $F(n)$ and $G(n)$ is confined to the divisors of the single constant $C$.',
+        lines: [
+          {
+            math: 'd \\mid F(n) \\;\\land\\; d \\mid G(n) \\implies d \\mid \\bigl(A_0(n)F(n) + B_0(n)G(n)\\bigr) = C \\implies \\gcd\\bigl(F(n), G(n)\\bigr) \\mid C \\quad (\\forall\\, n \\in \\mathbb{Z})',
+            reason: 'Since $A_0(n), B_0(n) \\in \\mathbb{Z}$, any common divisor $d$ divides the linear combination $C$, bounding the GCD uniformly in $n$.',
+            highlight: true,
+          },
+          {
+            math: '(1 - 2X - X^2)(X^2 + 1) + (X + 2)(X^3 + 2) = 5 \\implies \\gcd(n^2 + 1,\\, n^3 + 2) \\mid 5 \\quad \\bigl(n = 2:\\; \\gcd(5, 10) = 5\\bigr)',
+            reason: 'On $F = X^2 + 1$ and $G = X^3 + 2$, eliminating $X$ gives $C = 5$, and $n = 2$ shows that the divisor bound $5$ is sharp.',
+          },
+        ],
         math: [
           'd \\mid F(n) \\text{ and } d \\mid G(n) \\implies d \\mid \\bigl(A_0(n)F(n) + B_0(n)G(n)\\bigr) = C \\implies \\gcd(F(n), G(n)) \\mid C',
           '(1 - 2X - X^2)(X^2 + 1) + (X + 2)(X^3 + 2) = 5 \\implies \\gcd(n^2 + 1,\\, n^3 + 2) \\mid 5 \\quad (\\forall\\, n \\in \\mathbb{Z})',
@@ -267,6 +318,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Core Lemma',
     priority: 'essential',
     page: 369,
@@ -321,6 +373,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Olympiad Core #1',
     priority: 'essential',
     page: 355,
@@ -393,6 +446,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Circular Divisibility Chain of Step Lengths',
+        whyMove: 'For a cycle of length $k \\ge 2$, define the consecutive integer jumps $d_i = a_{i+1} - a_i$ and apply Theorem 10.4 around the loop so cyclic divisibility forces all step lengths $|d_i|$ to coincide.',
+        lines: [
+          {
+            math: 'k \\ge 2,\\; a_{k+1} := a_1,\\; d_i := a_{i+1} - a_i \\neq 0 \\xRightarrow{\\text{Thm 10.4}} d_i \\mid \\bigl(P(a_{i+1}) - P(a_i)\\bigr) = a_{i+2} - a_{i+1} = d_{i+1}',
+            reason: 'Pairwise distinctness guarantees every $d_i \\neq 0$, and Theorem 10.4 links each jump $d_i$ directly to the next jump $d_{i+1}$.',
+          },
+          {
+            math: '|d_1| \\mid |d_2| \\mid \\dots \\mid |d_k| \\mid |d_1| \\implies |d_1| \\le |d_2| \\le \\dots \\le |d_k| \\le |d_1| \\implies |d_1| = |d_2| = \\dots = |d_k| = d > 0',
+            reason: 'A circular divisibility chain of positive integers squeezes every magnitude into equality, leaving only a sign choice $d_i = \\pm d$.',
+            highlight: true,
+          },
+        ],
         math: [
           'k \\ge 2 \\implies d_i := a_{i+1} - a_i \\neq 0 \\; (a_{k+1}:=a_1) \\implies d_i \\mid (P(a_{i+1}) - P(a_i)) = d_{i+1}',
           '|d_1| \\mid |d_2| \\mid \\dots \\mid |d_k| \\mid |d_1| \\implies |d_1| = |d_2| = \\dots = |d_k| = d > 0',
@@ -407,6 +472,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Zero Telescoping Sum Forces a Sign Flip',
+        whyMove: 'Sum all $k$ signed jumps around the closed cycle: telescoping to zero prevents all jumps from sharing one sign, forcing an adjacent sign reversal $+d, -d$ (or $-d, +d$).',
+        lines: [
+          {
+            math: 'd_1 + d_2 + \\dots + d_k = \\sum_{i=1}^k (a_{i+1} - a_i) = 0, \\qquad d_i \\in \\{+d, -d\\} \\; (d > 0)',
+            reason: 'A closed walk returns to $a_1$, so the signed steps telescope to $0$, which also rules out odd $k \\ge 3$ by parity.',
+          },
+          {
+            math: '\\text{All } d_i = +d \\implies \\sum d_i = +kd > 0; \\quad \\text{all } d_i = -d \\implies \\sum d_i = -kd < 0 \\implies \\exists\\, i:\\; d_i + d_{i+1} = 0',
+            reason: 'Because both $+d$ and $-d$ occur around the cycle, some consecutive pair $d_i, d_{i+1}$ must carry opposite signs.',
+            highlight: true,
+          },
+        ],
         math: [
           'd_1 + d_2 + \\dots + d_k = \\sum_{i=1}^k (a_{i+1} - a_i) = 0, \\qquad d_i \\in \\{+d, -d\\}',
         ],
@@ -417,6 +494,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Immediate Backtrack Contradicts k ≥ 3',
+        whyMove: 'Expand the zero sum $d_i + d_{i+1} = 0$ of the adjacent opposite steps to see that the orbit returns to $a_i$ in two steps, contradicting distinctness whenever $k \\ge 3$.',
+        lines: [
+          {
+            math: '0 = d_i + d_{i+1} = (a_{i+1} - a_i) + (a_{i+2} - a_{i+1}) = a_{i+2} - a_i \\implies a_{i+2} = a_i',
+            reason: 'Canceling two consecutive steps of equal magnitude and opposite sign sends the orbit directly back from $a_{i+1}$ to $a_i$.',
+            highlight: true,
+          },
+          {
+            math: 'k \\ge 3 \\implies a_{i+2} \\neq a_i \\; (\\bot) \\implies k \\in \\{1, 2\\}; \\qquad P(X) = 2 + X - X^2 :\\; 0 \\leftrightarrow 2',
+            reason: 'For $k \\ge 3$, $a_{i+2}$ and $a_i$ are distinct cycle vertices, leaving only $k = 1$ and $k = 2$ (witnessed by $2 + X - X^2$).',
+          },
+        ],
         math: [
           'd_i + d_{i+1} = (a_{i+1} - a_i) + (a_{i+2} - a_{i+1}) = a_{i+2} - a_i = 0 \\implies a_{i+2} = a_i',
         ],
@@ -444,6 +533,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Core Theorem',
     priority: 'essential',
     page: 357,
@@ -512,6 +602,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Core Theorem',
     priority: 'essential',
     page: 358,
@@ -577,6 +668,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Core Theorem',
     priority: 'essential',
     page: 359,
@@ -643,6 +735,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Finite Differences',
     page: 360,
     statement:
@@ -710,6 +803,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Define Lagrange Basis Polynomials',
+        whyMove: 'Build a dedicated degree-$d$ basis polynomial $L_i(X)$ for each node $x_i$ by multiplying $(X - x_j)$ over all other nodes $j \\neq i$ and dividing by $(x_i - x_j)$ so it normalizes at $x_i$.',
+        lines: [
+          {
+            math: 'x_0, x_1, \\dots, x_d \\in F \\text{ distinct} \\implies \\forall\\, j \\neq i,\\; x_i - x_j \\neq 0 \\text{ in the field } F',
+            reason: 'Pairwise distinctness of the nodes ensures every denominator $x_i - x_j$ is invertible in the coefficient field $F$.',
+          },
+          {
+            math: 'L_i(X) := \\prod_{\\substack{0 \\le j \\le d \\\\ j \\neq i}} \\frac{X - x_j}{x_i - x_j} \\in F[X], \\qquad \\deg L_i = d \\quad (0 \\le i \\le d)',
+            reason: 'Each $L_i(X)$ is a product of $d$ linear factors over $F$, giving exact degree $d$ and roots at all $d$ nodes $x_j$ ($j \\neq i$).',
+            highlight: true,
+          },
+        ],
         math: [
           'L_i(X) := \\prod_{j \\neq i} \\frac{X - x_j}{x_i - x_j}',
           '\\deg L_i = d \\quad (0 \\le i \\le d)',
@@ -724,6 +829,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Kronecker Delta Indicator Property',
+        whyMove: 'Verify that each basis polynomial $L_i(X)$ behaves like a Kronecker delta $\\delta_{ij}$ on the node set $\\{x_0, \\dots, x_d\\}$ so scaling $L_i$ by $y_i$ never disturbs any other node.',
+        lines: [
+          {
+            math: 'L_i(x_i) = \\prod_{j \\neq i} \\frac{x_i - x_j}{x_i - x_j} = \\prod_{j \\neq i} 1 = 1',
+            reason: 'At its own node $x_i$, every numerator matches its denominator identically, making the entire product equal to $1$.',
+          },
+          {
+            math: 'k \\neq i \\implies \\text{factor } (x_k - x_k) = 0 \\text{ appears in numerator} \\implies L_i(x_k) = 0 \\implies L_i(x_k) = \\delta_{ik}',
+            reason: 'At any other node $x_k$, the $j = k$ factor vanishes, collapsing $L_i(x_k)$ to $0$ and certifying the Kronecker delta law.',
+            highlight: true,
+          },
+        ],
         math: [
           'L_i(x_i) = 1, \\qquad L_i(x_j) = 0 \\; (j \\neq i)',
         ],
@@ -734,6 +851,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Assemble the Interpolant P(X)',
+        whyMove: 'Take the weighted linear combination $P(X) = \\sum_{i=0}^d y_i L_i(X)$ so the degree stays at most $d$ while the indicator property selects $y_k$ at each node $x_k$.',
+        lines: [
+          {
+            math: 'P(X) := \\sum_{i=0}^d y_i L_i(X) \\in F[X], \\qquad \\deg P \\le \\max_{0 \\le i \\le d} \\deg L_i = d',
+            reason: 'Adding $F$-scalar multiples of degree-$d$ polynomials cannot raise the degree above $d$, establishing the degree bound.',
+          },
+          {
+            math: 'P(x_k) = \\sum_{i=0}^d y_i L_i(x_k) = \\sum_{i=0}^d y_i \\delta_{ik} = y_k \\qquad (0 \\le k \\le d)',
+            reason: 'Every term with $i \\neq k$ vanishes at $x_k$ and the $i = k$ term evaluates to $y_k \\cdot 1$, proving existence of the interpolant.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(X) := \\sum_{i=0}^{d} y_i L_i(X)',
           'P(x_k) = \\sum_{i=0}^d y_i \\delta_{ik} = y_k',
@@ -744,6 +873,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Uniqueness via Root-Count Bound',
+        whyMove: 'Subtract any two interpolating polynomials $P_1$ and $P_2$ of degree at most $d$: their difference vanishes at all $d + 1$ distinct nodes, exceeding its maximum degree and forcing $P_1 = P_2$.',
+        lines: [
+          {
+            math: 'D(X) := P_1(X) - P_2(X) \\in F[X], \\qquad \\deg D \\le d, \\qquad D(x_k) = P_1(x_k) - P_2(x_k) = y_k - y_k = 0 \\; (0 \\le k \\le d)',
+            reason: 'The difference $D$ inherits the degree ceiling $d$ while acquiring all $d + 1$ distinct nodes $x_0, \\dots, x_d$ as roots.',
+          },
+          {
+            math: 'D \\neq 0 \\xRightarrow{\\text{Thm 10.3(c)}} \\#\\text{roots}(D) \\le \\deg D \\le d < d + 1 \\; (\\bot) \\implies D \\equiv 0 \\implies P_1 = P_2',
+            reason: 'Over a field $F$, a nonzero polynomial of degree $\\le d$ cannot have $d + 1$ distinct roots, proving uniqueness.',
+            highlight: true,
+          },
+        ],
         math: [
           'D(X) := P_1(X) - P_2(X), \\quad \\deg D \\le d',
           'D(x_0) = \\dots = D(x_d) = 0 \\implies D \\equiv 0',
@@ -785,6 +926,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Binomial Basis Action of Δ',
+        whyMove: 'Switch from the monomial basis $1, X, \\dots, X^d$ to the binomial basis $\\binom{X}{0}, \\dots, \\binom{X}{d}$ because Pascal’s identity makes the forward difference operator $\\Delta$ act as a simple index shift.',
+        lines: [
+          {
+            math: '\\deg\\binom{X}{k} = k \\; (0 \\le k \\le d) \\implies \\exists!\\, c_0, \\dots, c_d \\in \\mathbb{Q} :\\; P(X) = \\sum_{k=0}^d c_k \\binom{X}{k}',
+            reason: 'Because the $d + 1$ polynomials $\\binom{X}{k}$ have distinct degrees $0, 1, \\dots, d$, they span all polynomials of degree $\\le d$ uniquely over $\\mathbb{Q}$.',
+          },
+          {
+            math: '\\Delta\\binom{X}{k} = \\binom{X + 1}{k} - \\binom{X}{k} = \\frac{X(X-1)\\cdots(X-k+2)}{k!}\\bigl((X + 1) - (X - k + 1)\\bigr) = \\binom{X}{k - 1} \\; (k \\ge 1), \\quad \\Delta\\binom{X}{0} = 0',
+            reason: 'Factoring out the $k - 1$ shared linear factors yields Pascal’s polynomial identity, dropping each basis index by $1$.',
+            highlight: true,
+          },
+        ],
         math: [
           '\\Delta \\binom{X}{k} = \\binom{X+1}{k} - \\binom{X}{k} = \\binom{X}{k-1} \\quad (k \\ge 1), \\qquad \\Delta \\binom{X}{0} = 0',
         ],
@@ -798,6 +951,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Read Off cₖ from the Left Edge ΔᵏP(0)',
+        whyMove: 'Apply $\\Delta$ repeatedly $m$ times and evaluate at $X = 0$: just like Taylor coefficients $f^{(m)}(0)/m!$, every higher binomial term vanishes at $0$ and leaves $c_m$ visible on the left spine.',
+        lines: [
+          {
+            math: '(\\Delta^m P)(X) = \\sum_{k=m}^d c_k \\binom{X}{k - m} = c_m \\binom{X}{0} + \\sum_{r=1}^{d-m} c_{m+r}\\binom{X}{r}',
+            reason: 'Iterating Step 1 eliminates every term with $k < m$ and shifts the remaining indices down by $m$, matching row $m$ of the difference table.',
+          },
+          {
+            math: '\\binom{0}{0} = 1, \\quad \\binom{0}{r} = 0 \\; (r \\ge 1) \\implies (\\Delta^m P)(0) = c_m \\qquad (0 \\le m \\le d)',
+            reason: 'Evaluating row $m$ at $X = 0$ annihilates every $r \\ge 1$ term, proving the Newton formula $c_m = (\\Delta^m P)(0)$.',
+            highlight: true,
+          },
+        ],
         math: [
           '(\\Delta^m P)(X) = \\sum_{k=m}^{d} c_k \\binom{X}{k - m} \\implies (\\Delta^m P)(0) = c_m',
         ],
@@ -811,6 +976,22 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Equivalence (i) ⇔ (ii) and (i) ⇔ (iii)',
+        whyMove: 'Shift the Newton expansion to start at $n_0$ so $d + 1$ consecutive integer values populate the entire difference triangle down to constant $\\Delta^d P$, forcing every shifted binomial coefficient into $\\mathbb{Z}$.',
+        lines: [
+          {
+            math: 'P(n_0 + j) \\in \\mathbb{Z} \\; (0 \\le j \\le d) \\implies \\Delta^k P(n_0) = \\sum_{j=0}^k (-1)^{k-j}\\binom{k}{j} P(n_0 + j) \\in \\mathbb{Z} \\quad (0 \\le k \\le d)',
+            reason: 'Each forward difference along the left edge at $n_0$ is an integer linear combination of the $d + 1$ consecutive integer values.',
+          },
+          {
+            math: 'P(X) = \\sum_{k=0}^d \\Delta^k P(n_0)\\binom{X - n_0}{k}, \\qquad \\binom{m}{k} \\in \\mathbb{Z} \\; (\\forall\\, m \\in \\mathbb{Z}) \\implies P(n) \\in \\mathbb{Z} \\; (\\forall\\, n \\in \\mathbb{Z})',
+            reason: 'Since $\\binom{m}{k} \\in \\mathbb{Z}$ for all integers $m$ (including $m < 0$ via $\\binom{-u}{k} = (-1)^k\\binom{u+k-1}{k}$), (ii) implies (i).',
+            highlight: true,
+          },
+          {
+            math: 'n_0 = 0:\\quad \\forall\\, n \\in \\mathbb{Z},\\; P(n) \\in \\mathbb{Z} \\iff \\forall\\, 0 \\le k \\le d,\\; c_k = \\Delta^k P(0) \\in \\mathbb{Z}',
+            reason: 'Setting $n_0 = 0$ equates global integer-valuedness with integrality of all $d + 1$ spine coefficients $c_0, \\dots, c_d$.',
+          },
+        ],
         math: [
           'P(n_0 + j) \\in \\mathbb{Z} \\; (0 \\le j \\le d) \\implies \\Delta^k P(n_0) \\in \\mathbb{Z} \\implies P(X) = \\sum_{k=0}^d \\Delta^k P(n_0)\\binom{X - n_0}{k}',
         ],
@@ -824,6 +1005,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Denominator Bound d! P(X) ∈ ℤ[X]',
+        whyMove: 'Multiply the integer-coefficient binomial expansion $P(X) = \\sum_{k=0}^d c_k \\binom{X}{k}$ by $d!$ so every denominator $k!$ cancels into the integer factor $d!/k!$, landing $d!\\, P(X)$ inside $\\mathbb{Z}[X]$.',
+        lines: [
+          {
+            math: 'c_k = \\Delta^k P(0) \\in \\mathbb{Z} \\implies d!\\, P(X) = \\sum_{k=0}^d c_k \\frac{d!}{k!} X(X - 1)\\cdots(X - k + 1) \\in \\mathbb{Z}[X]',
+            reason: 'For $0 \\le k \\le d$, the ratio $d!/k!$ is an integer, clearing every fractional denominator into $\\mathbb{Z}[X]$ simultaneously.',
+            highlight: true,
+          },
+          {
+            math: 'd!\\, P(X) \\in \\mathbb{Z}[X] \\xRightarrow{\\text{Thm 10.4}} (a - b) \\mid d!\\bigl(P(a) - P(b)\\bigr) \\qquad (\\forall\\, a, b \\in \\mathbb{Z})',
+            reason: 'Once scaled into $\\mathbb{Z}[X]$, Theorem 10.4 applies directly, extending the divisibility law to every integer-valued polynomial.',
+          },
+        ],
         math: [
           'd!\\, P(X) = \\sum_{k=0}^{d} c_k \\frac{d!}{k!} X(X-1)\\cdots(X-k+1) \\in \\mathbb{Z}[X]',
         ],
@@ -839,6 +1032,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Base case d = 0 and degree drop for ΔP',
+            whyMove: 'Start an induction on $d = \\deg P$ by checking the constant case $d = 0$, then pass to $\\Delta P$ because differencing lowers the degree by $1$ while preserving integer values on $\\mathbb{Z}$.',
+            lines: [
+              {
+                math: 'd = 0:\\quad P(X) = c_0 = P(0) \\in \\mathbb{Z} \\implies P(X) = c_0 \\binom{X}{0} \\quad (c_0 \\in \\mathbb{Z})',
+                reason: 'A constant integer-valued polynomial is already an integer multiple of $\\binom{X}{0} = 1$, anchoring the induction.',
+              },
+              {
+                math: 'd \\ge 1 \\implies \\deg(\\Delta P) = d - 1 \\quad\\text{and}\\quad (\\Delta P)(n) = P(n + 1) - P(n) \\in \\mathbb{Z} \\; (\\forall\\, n \\in \\mathbb{Z})',
+                reason: 'Since $\\Delta P$ has strictly smaller degree $d - 1$ and maps $\\mathbb{Z}$ into $\\mathbb{Z}$, the induction hypothesis applies directly to $\\Delta P$.',
+                highlight: true,
+              },
+            ],
             math: ['\\deg P = 0 \\implies P(X) = c_0 = P(0) \\in \\mathbb{Z}; \\qquad d \\ge 1 \\implies \\deg(\\Delta P) = d - 1'],
             note: 'For $d = 0$, a constant integer-valued polynomial has $c_0 = P(0) \\in \\mathbb{Z}$. For $d \\ge 1$, $\\Delta P$ has degree $d - 1$ and satisfies $(\\Delta P)(n) = P(n+1) - P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$.',
             tag: 'ind-drop',
@@ -846,6 +1051,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Apply induction hypothesis to ΔP and antidifference',
+            whyMove: 'Expand $\\Delta P$ in the binomial basis by induction, then subtract the shifted sum $\\sum b_k \\binom{X}{k + 1}$ whose forward difference cancels $\\Delta P$ identically.',
+            lines: [
+              {
+                math: '\\Delta P(X) = \\sum_{k=0}^{d-1} b_k \\binom{X}{k} \\; (b_k \\in \\mathbb{Z}), \\qquad Q(X) := P(X) - \\sum_{k=0}^{d-1} b_k \\binom{X}{k + 1}',
+                reason: 'Raising each binomial index from $k$ to $k + 1$ constructs an explicit discrete antiderivative for $\\Delta P$.',
+              },
+              {
+                math: '\\Delta Q(X) = \\Delta P(X) - \\sum_{k=0}^{d-1} b_k \\Delta\\binom{X}{k + 1} = \\Delta P(X) - \\sum_{k=0}^{d-1} b_k \\binom{X}{k} \\equiv 0',
+                reason: 'Using $\\Delta\\binom{X}{k+1} = \\binom{X}{k}$, the difference $Q$ has identically zero forward difference, so $Q(X + 1) = Q(X)$.',
+                highlight: true,
+              },
+            ],
             math: [
               '\\Delta P(X) = \\sum_{k=0}^{d-1} b_k \\binom{X}{k} \\; (b_k \\in \\mathbb{Z}) \\implies Q(X) := P(X) - \\sum_{k=0}^{d-1} b_k \\binom{X}{k + 1}',
               '\\Delta Q(X) = \\Delta P(X) - \\sum_{k=0}^{d-1} b_k \\binom{X}{k} \\equiv 0',
@@ -857,6 +1074,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Lock the constant Q(X) = P(0) ∈ ℤ',
+            whyMove: 'Use the root-count bound over $\\mathbb{Q}[X]$ to show a polynomial with $Q(X + 1) = Q(X)$ must be constant, then evaluate at $X = 0$ to pin that constant down to $P(0) \\in \\mathbb{Z}$.',
+            lines: [
+              {
+                math: 'Q(X + 1) = Q(X) \\implies \\forall\\, n \\in \\mathbb{Z},\\; Q(n) - Q(0) = 0 \\xRightarrow{\\text{Thm 10.3(c)}} Q(X) \\equiv Q(0)',
+                reason: 'A polynomial with infinitely many roots ($n \\in \\mathbb{Z}$) must be identically zero, forcing $Q(X)$ to equal the constant $Q(0)$.',
+              },
+              {
+                math: '\\binom{0}{k+1} = 0 \\; (k \\ge 0) \\implies Q(0) = P(0) \\in \\mathbb{Z} \\implies P(X) = P(0)\\binom{X}{0} + \\sum_{k=1}^d b_{k-1}\\binom{X}{k}',
+                reason: 'Evaluating $Q(0)$ drops every higher binomial term and leaves $P(0) \\in \\mathbb{Z}$, completing the inductive proof that every $c_k \\in \\mathbb{Z}$.',
+                highlight: true,
+              },
+            ],
             math: ['Q(X) \\equiv Q(0) = P(0) \\in \\mathbb{Z} \\implies P(X) = P(0)\\binom{X}{0} + \\sum_{k=1}^d b_{k-1}\\binom{X}{k}'],
             note: 'Any polynomial satisfying $Q(X + 1) = Q(X)$ is constant because $Q(X) - Q(0)$ vanishes at every integer, completing the induction that all Newton coefficients lie in $\\mathbb{Z}$.',
             tag: 'ind-done',
@@ -881,6 +1110,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Core Theorem',
     priority: 'essential',
     page: 363,
@@ -938,6 +1168,22 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Shift Divisibility P(n) | P(n + kP(n)) and Anchor Normalization',
+            whyMove: 'Shift the input to any integer anchor $a$ where $c = P(a) \\neq 0$ and scale the variable by $c$ so that $P(a + cY)$ factors out $c$, unifying the $P(0) = 0$ and $P(0) \\neq 0$ cases.',
+            lines: [
+              {
+                math: '\\bigl(n + kP(n)\\bigr) - n = kP(n) \\xRightarrow{\\text{Thm 10.4}} kP(n) \\mid \\bigl(P(n + kP(n)) - P(n)\\bigr) \\implies P(n) \\mid P\\bigl(n + kP(n)\\bigr)',
+                reason: 'Applying the divisibility law to an offset that is itself a multiple of $P(n)$ yields MONT Lemma 7.4.1 for all $n, k \\in \\mathbb{Z}$.',
+              },
+              {
+                math: '\\deg P = d \\ge 1 \\implies \\exists\\, a \\in \\mathbb{Z} \\text{ with } c := P(a) \\neq 0; \\qquad P(a + Z) = c + \\sum_{j=1}^d b_j Z^j \\; (b_j \\in \\mathbb{Z})',
+                reason: 'A non-constant polynomial has at most $d$ roots (Thm 10.3(c)), so picking any non-root anchor $a$ avoids dividing by zero.',
+              },
+              {
+                math: 'R(Y) := \\frac{P(a + cY)}{c} = 1 + Y\\sum_{j=1}^d b_j c^{j-1} Y^{j-1} =: 1 + Y\\,H(Y) \\in \\mathbb{Z}[Y], \\qquad \\deg R = d \\ge 1',
+                reason: 'Substituting $Z = cY$ cancels $c$ from every term and normalizes the constant term to $R(0) = 1$ inside $\\mathbb{Z}[Y]$.',
+                highlight: true,
+              },
+            ],
             math: [
               'k P(n) \\mid \\bigl(P(n + k P(n)) - P(n)\\bigr) \\implies P(n) \\mid P\\bigl(n + k P(n)\\bigr) \\quad (\\forall\\, n, k \\in \\mathbb{Z})',
               'c := P(a) \\neq 0, \\qquad P(a + Z) = c + \\sum_{j=1}^d b_j Z^j, \\qquad H(Y) := \\sum_{j=1}^d b_j c^{j-1} Y^{j-1} \\in \\mathbb{Z}[Y] \\implies R(Y) := \\frac{P(a + cY)}{c} = 1 + Y\\,H(Y) \\in \\mathbb{Z}[Y]',
@@ -952,6 +1198,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Scale by M = p₁⋯pₖ to Eliminate Any Finite Prime Set',
+            whyMove: 'Feed multiples $Y = Mt$ of the product $M = p_1\\cdots p_k$ into $R(Y) = 1 + Y H(Y)$ so every output is forced to $1 \\pmod{M}$ while still growing unboundedly in magnitude.',
+            lines: [
+              {
+                math: 'S = \\{p_1, \\dots, p_k\\}, \\qquad M := \\prod_{i=1}^k p_i \\; (M := 1 \\text{ if } S = \\varnothing) \\implies R(Mt) = 1 + Mt\\,H(Mt) \\equiv 1 \\pmod{M}',
+                reason: 'Setting $Y = Mt$ forces $R(Mt) \\equiv 1 \\pmod{M}$, decoupling $R(Mt)$ from every prime in $S$ even if some $p_i$ divides $c$.',
+              },
+              {
+                math: '\\deg R = \\deg P \\ge 1 \\implies \\lim_{t \\to \\infty} |R(Mt)| = \\infty \\implies \\exists\\, t \\in \\mathbb{Z}_{>0} \\text{ with } |R(Mt)| > 1',
+                reason: 'Because $R$ is non-constant, choosing $t$ large enough ensures $|R(Mt)| > 1$, guaranteeing that $R(Mt)$ admits a prime factor.',
+                highlight: true,
+              },
+            ],
             math: [
               'S = \\{p_1, \\dots, p_k\\}, \\quad M := \\prod_{i=1}^k p_i \\implies R(Mt) = 1 + Mt\\, H(Mt) \\equiv 1 \\pmod{M}',
               '\\deg R = \\deg P \\ge 1 \\implies \\lim_{t \\to \\infty} |R(Mt)| = \\infty \\implies \\exists\\, t \\in \\mathbb{Z}_{>0},\\; |R(Mt)| > 1',
@@ -963,6 +1221,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Harvest a Brand-New Prime Outside {p₁, …, pₖ}',
+            whyMove: 'Extract any prime divisor $q$ of $R(Mt)$ and verify both that $q$ divides the nonzero value $P(a + cMt)$ and that $q$ is coprime to $M$, ruling out every prime in $S$.',
+            lines: [
+              {
+                math: '|R(Mt)| > 1 \\implies \\exists\\, q \\text{ prime with } q \\mid R(Mt) \\implies q \\mid c\\,R(Mt) = P(a + cMt) \\neq 0',
+                reason: 'Since $c \\neq 0$ and $|R(Mt)| > 1$, the evaluation $P(a + cMt)$ is nonzero and divisible by $q$, placing $q \\in \\mathcal{P}(P)$.',
+              },
+              {
+                math: 'R(Mt) \\equiv 1 \\pmod{M} \\implies \\gcd\\bigl(R(Mt), M\\bigr) = 1 \\implies q \\nmid M \\implies q \\notin \\{p_1, \\dots, p_k\\}',
+                reason: 'Coprimality with $M$ excludes every prime in the arbitrary finite set $S$, proving $\\mathcal{P}(P)$ is infinite.',
+                highlight: true,
+              },
+            ],
             math: [
               'q \\mid R(Mt) \\implies q \\mid c\\, R(Mt) = P(a + cMt) \\neq 0 \\quad \\text{and} \\quad \\gcd(R(Mt), M) = 1 \\implies q \\notin \\{p_1, \\dots, p_k\\}',
             ],
@@ -990,6 +1260,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Core Theorem',
     priority: 'essential',
     page: 370,
@@ -1057,6 +1328,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Factorization & Gauss',
     page: 364,
     statement:
@@ -1109,6 +1381,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Core Lemma',
     priority: 'essential',
     page: 364,
@@ -1165,6 +1438,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Interpret primitivity as nonzero reduction mod every prime p',
+            whyMove: 'Translate the integer content condition $c(P) = 1$ into the ring homomorphism $\\mathbb{Z}[X] \\to \\mathbb{F}_p[X]$ so divisibility of all coefficients by $p$ becomes simply $\\overline{P} = 0$.',
+            lines: [
+              {
+                math: '\\pi_p : \\mathbb{Z}[X] \\to \\mathbb{F}_p[X], \\qquad \\overline{P}(X) := \\sum_{i=0}^n (a_i \\bmod p)\\, X^i',
+                reason: 'Reducing coefficients modulo a prime $p$ defines a ring homomorphism respecting polynomial addition and multiplication.',
+              },
+              {
+                math: 'c(P) = 1 \\iff \\forall\\, p \\text{ prime},\\; p \\nmid c(P) \\iff \\forall\\, p \\text{ prime},\\; \\overline{P} \\neq 0 \\text{ in } \\mathbb{F}_p[X]',
+                reason: 'A prime divides every coefficient of $P$ if and only if the reduced polynomial $\\overline{P}$ collapses to $0$ in $\\mathbb{F}_p[X]$.',
+                highlight: true,
+              },
+            ],
             math: ['P \\in \\mathbb{Z}[X] \\text{ is primitive} \\iff \\overline{P} \\neq 0 \\text{ in } \\mathbb{F}_p[X] \\text{ for every prime } p'],
             note: 'A prime $p$ divides all coefficients of $P$ if and only if the reduced polynomial $\\overline{P} \\in \\mathbb{F}_p[X]$ is the zero polynomial.',
             tag: 'fp-prim',
@@ -1172,6 +1457,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Invoke zero-divisor freedom of 𝔽ₚ[X]',
+            whyMove: 'Multiply the nonzero reductions $\\overline{A}$ and $\\overline{B}$ inside $\\mathbb{F}_p[X]$, where the absence of zero divisors prevents their leading terms from canceling modulo $p$.',
+            lines: [
+              {
+                math: '\\overline{A} \\neq 0,\\; \\overline{B} \\neq 0 \\text{ in } \\mathbb{F}_p[X] \\implies \\operatorname{lc}(\\overline{A}) \\not\\equiv 0,\\; \\operatorname{lc}(\\overline{B}) \\not\\equiv 0 \\pmod{p}',
+                reason: 'Each nonzero reduced polynomial has a well-defined leading coefficient in the field $\\mathbb{F}_p^\\times$.',
+              },
+              {
+                math: '\\operatorname{lc}(\\overline{A}\\,\\overline{B}) = \\operatorname{lc}(\\overline{A})\\operatorname{lc}(\\overline{B}) \\neq 0 \\text{ in } \\mathbb{F}_p \\implies \\overline{AB} = \\overline{A}\\,\\overline{B} \\neq 0 \\text{ in } \\mathbb{F}_p[X]',
+                reason: 'Because $\\mathbb{F}_p$ is a field with no zero divisors, the product $\\overline{AB}$ remains nonzero in $\\mathbb{F}_p[X]$.',
+                highlight: true,
+              },
+            ],
             math: ['\\overline{A} \\neq 0,\\; \\overline{B} \\neq 0 \\text{ in } \\mathbb{F}_p[X] \\implies \\overline{AB} = \\overline{A}\\,\\overline{B} \\neq 0 \\text{ in } \\mathbb{F}_p[X]'],
             note: 'Because $\\mathbb{F}_p$ is a field, $\\mathbb{F}_p[X]$ is an integral domain: the product of two nonzero polynomials has nonzero leading coefficient $\\operatorname{lc}(\\overline{A})\\operatorname{lc}(\\overline{B}) \\neq 0$.',
             isKeyManipulation: true,
@@ -1180,6 +1477,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Conclude AB is primitive',
+            whyMove: 'Combine Step 1 and Step 2 across all primes $p$: since $\\overline{AB} \\neq 0$ modulo every prime, no prime can divide the content of $AB$.',
+            lines: [
+              {
+                math: '\\forall\\, p \\text{ prime},\\; \\overline{AB} \\neq 0 \\text{ in } \\mathbb{F}_p[X] \\implies \\forall\\, p \\text{ prime},\\; p \\nmid c(AB)',
+                reason: 'Not a single prime divides every coefficient of $AB$, eliminating every possible prime divisor of $c(AB)$.',
+              },
+              {
+                math: 'c(AB) \\in \\mathbb{Z}_{>0} \\text{ has no prime divisors} \\implies c(AB) = 1 \\implies AB \\text{ is primitive}',
+                reason: 'The only positive integer with no prime factors is $1$, closing Gauss’s Lemma Part (a) without tracking indices.',
+                highlight: true,
+              },
+            ],
             math: ['\\forall\\, p \\text{ prime},\\; \\overline{AB} \\neq 0 \\implies c(AB) = 1'],
             note: 'No prime $p$ divides every coefficient of $AB$, so $AB$ is primitive, turning Part (a) into a direct consequence of $\\mathbb{F}_p[X]$ having no zero divisors.',
             tag: 'fp-done',
@@ -1219,6 +1528,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Lift Rational Factorization to ℤ[X]',
+        whyMove: 'Invoke Gauss’s Lemma first to replace any hypothetical nontrivial factorization of $P$ in $\\mathbb{Q}[X]$ by an integer factorization $P = GH$ in $\\mathbb{Z}[X]$ of degrees $r, s \\ge 1$, so $p$-divisibility applies directly to factor coefficients.',
+        lines: [
+          {
+            math: 'P(X) = G_0(X)H_0(X) \\text{ in } \\mathbb{Q}[X] \\; (r, s \\ge 1) \\xRightarrow{\\text{Lem 10.14}} P(X) = G(X)H(X) \\text{ in } \\mathbb{Z}[X]',
+            reason: 'Gauss’s Lemma clears rational denominators without altering degrees, giving $r + s = n$ with $1 \\le r, s < n$.',
+            highlight: true,
+          },
+          {
+            math: 'G(X) = \\sum_{i=0}^r b_i X^i,\\; H(X) = \\sum_{j=0}^s c_j X^j \\in \\mathbb{Z}[X]; \\qquad a_k = \\sum_{i+j=k} b_i c_j \\; (0 \\le k \\le n)',
+            reason: 'Expanding the product connects each coefficient $a_k$ of $P$ directly to the integer convolution of $b_i$ and $c_j$.',
+          },
+        ],
         math: [
           'P(X) = G(X)H(X), \\quad G = \\sum_{i=0}^r b_i X^i, \\; H = \\sum_{j=0}^s c_j X^j \\in \\mathbb{Z}[X], \\quad r, s \\ge 1',
         ],
@@ -1231,6 +1552,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Split the Constant Term a₀ = b₀ c₀',
+        whyMove: 'Examine the constant term equation $a_0 = b_0 c_0$ modulo $p$ and $p^2$: since $p \\parallel a_0$, Euclid’s Lemma forces $p$ into one constant term while strictly excluding it from the other.',
+        lines: [
+          {
+            math: 'p \\mid a_0 = b_0 c_0 \\implies p \\mid b_0 \\;\\lor\\; p \\mid c_0; \\qquad p^2 \\nmid a_0 = b_0 c_0 \\implies \\neg(p \\mid b_0 \\;\\land\\; p \\mid c_0)',
+            reason: 'Condition (2) puts at least one factor of $p$ into $b_0 c_0$, while condition (3) forbids $p$ from dividing both $b_0$ and $c_0$.',
+          },
+          {
+            math: '\\text{WLOG (swapping } G, H \\text{ if needed):} \\qquad p \\mid b_0 \\quad\\text{and}\\quad p \\nmid c_0',
+            reason: 'By symmetry between $G$ and $H$, we assign the sole factor of $p$ to $b_0$, leaving $c_0$ coprime to $p$.',
+            highlight: true,
+          },
+        ],
         math: [
           'p \\mid a_0 = b_0 c_0 \\quad \\text{and} \\quad p^2 \\nmid a_0 \\implies \\text{WLOG } p \\mid b_0 \\text{ and } p \\nmid c_0',
         ],
@@ -1241,6 +1574,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Find the Minimal Index k with p ∤ bₖ',
+        whyMove: 'Contrast $p \\mid b_0$ with the leading term $p \\nmid b_r$: because not all coefficients of $G$ are divisible by $p$, Well-Ordering picks a smallest index $k \\le r < n$ where $p \\nmid b_k$.',
+        lines: [
+          {
+            math: 'p \\nmid a_n = b_r c_s \\implies p \\nmid b_r \\implies \\bigl\\{i \\in \\{1, \\dots, r\\} : p \\nmid b_i\\bigr\\} \\neq \\emptyset',
+            reason: 'Condition (1) prevents $p$ from dividing the leading coefficient $b_r$ of $G$, so at least one coefficient of $G$ escapes divisibility by $p$.',
+          },
+          {
+            math: 'k := \\min\\{i \\ge 1 : p \\nmid b_i\\} \\implies 1 \\le k \\le r < n, \\qquad p \\mid b_0, b_1, \\dots, b_{k-1}, \\quad p \\nmid b_k',
+            reason: 'Because $r < n$, this first non-multiple index $k$ lies strictly below $n$, placing $a_k$ inside the range of condition (2).',
+            highlight: true,
+          },
+        ],
         math: [
           'p \\nmid a_n = b_r c_s \\implies p \\nmid b_r \\implies \\exists\\text{ minimal } k \\in \\{1, \\dots, r\\} \\text{ with } p \\nmid b_k',
         ],
@@ -1250,6 +1595,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Coefficient aₖ Contradicts Condition (2)',
+        whyMove: 'Reduce the convolution formula for $a_k$ modulo $p$: minimality of $k$ zeroes out every term $b_i c_{k-i}$ with $i < k$, leaving the single nonzero product $b_k c_0 \\not\\equiv 0 \\pmod{p}$ against condition (2).',
+        lines: [
+          {
+            math: 'a_k = b_k c_0 + b_{k-1} c_1 + \\dots + b_0 c_k \\equiv b_k c_0 + 0 + \\dots + 0 = b_k c_0 \\pmod{p} \\quad (c_j := 0 \\text{ for } j > s)',
+            reason: 'Every earlier coefficient $b_0, \\dots, b_{k-1}$ is divisible by $p$, collapsing the entire sum modulo $p$ to its first term $b_k c_0$.',
+          },
+          {
+            math: 'p \\nmid b_k \\;\\land\\; p \\nmid c_0 \\implies p \\nmid b_k c_0 \\implies p \\nmid a_k \\quad (k < n) \\;\\; (\\bot \\text{ against condition (2)})',
+            reason: 'Condition (2) demands $p \\mid a_k$ for all $k < n$, so no nontrivial factorization exists and $P$ is irreducible over $\\mathbb{Q}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'a_k = b_k c_0 + b_{k-1} c_1 + \\dots + b_0 c_k \\equiv b_k c_0 \\not\\equiv 0 \\pmod{p} \\quad (\\bot)',
         ],
@@ -1266,6 +1623,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Reduce P = GH modulo p in 𝔽ₚ[X]',
+            whyMove: 'Instead of chasing coefficient indices, reduce $P = GH$ directly into $\\mathbb{F}_p[X]$: conditions (1) and (2) erase every lower term and leave the pure monomial $\\overline{a_n} X^n$.',
+            lines: [
+              {
+                math: 'P = GH \\text{ in } \\mathbb{Z}[X] \\; (r, s \\ge 1) \\implies \\overline{P}(X) = \\overline{a_n} X^n = \\overline{G}(X)\\,\\overline{H}(X) \\text{ in } \\mathbb{F}_p[X]',
+                reason: 'Condition (2) sends $a_0, \\dots, a_{n-1}$ to $0 \\pmod{p}$, while condition (1) keeps $\\overline{a_n} \\neq 0$ in $\\mathbb{F}_p$.',
+              },
+              {
+                math: '\\deg \\overline{G} + \\deg \\overline{H} = \\deg \\overline{P} = n = r + s \\;\\land\\; \\deg \\overline{G} \\le r,\\; \\deg \\overline{H} \\le s \\implies \\deg \\overline{G} = r \\ge 1,\\; \\deg \\overline{H} = s \\ge 1',
+                reason: 'Neither factor can drop degree modulo $p$, so both $\\overline{G}$ and $\\overline{H}$ retain positive degrees $r, s \\ge 1$ in $\\mathbb{F}_p[X]$.',
+                highlight: true,
+              },
+            ],
             math: ['\\overline{P}(X) = \\overline{a_n} X^n = \\overline{G}(X)\\,\\overline{H}(X) \\quad \\text{in } \\mathbb{F}_p[X] \\quad (\\overline{a_n} \\neq 0)'],
             note: 'Conditions (1) and (2) remove every lower-degree term modulo $p$ while keeping $\\overline{a_n} \\neq 0$, so $\\deg \\overline{P} = n = \\deg \\overline{G} + \\deg \\overline{H}$ forces $\\deg \\overline{G} = r \\ge 1$ and $\\deg \\overline{H} = s \\ge 1$.',
             isKeyManipulation: true,
@@ -1274,6 +1643,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '2. Unique factorization in 𝔽ₚ[X] forces X | Ḡ and X | H̄',
+            whyMove: 'Use unique factorization in the field polynomial ring $\\mathbb{F}_p[X]$: because $X$ is irreducible, every factor of $\\overline{a_n} X^n$ must be a scalar multiple of a pure power of $X$.',
+            lines: [
+              {
+                math: '\\overline{G}(X)\\,\\overline{H}(X) = \\overline{a_n} X^n \\text{ in the UFD } \\mathbb{F}_p[X] \\implies \\overline{G}(X) = \\overline{b_r} X^r, \\quad \\overline{H}(X) = \\overline{c_s} X^s',
+                reason: 'Since $\\mathbb{F}_p[X]$ has unique factorization into irreducibles, no irreducible polynomial other than $X$ can divide $\\overline{G}$ or $\\overline{H}$.',
+                highlight: true,
+              },
+              {
+                math: 'r \\ge 1 \\;\\land\\; s \\ge 1 \\implies X \\mid \\overline{G}(X) \\quad\\text{and}\\quad X \\mid \\overline{H}(X) \\text{ in } \\mathbb{F}_p[X]',
+                reason: 'Positive degrees ensure that both $\\overline{G}$ and $\\overline{H}$ carry at least one factor of $X$, forcing both constant terms to vanish mod $p$.',
+              },
+            ],
             math: ['\\overline{G}(X) = \\overline{b_r} X^r, \\qquad \\overline{H}(X) = \\overline{c_s} X^s \\qquad (r, s \\ge 1)'],
             note: 'Because $\\mathbb{F}_p[X]$ is a UFD and $X$ is irreducible, the only divisors of $\\overline{a_n} X^n$ up to nonzero scalars in $\\mathbb{F}_p$ are powers of $X$.',
             isKeyManipulation: true,
@@ -1282,6 +1663,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             label: '3. Constant terms contradict p² ∤ a₀',
+            whyMove: 'Read off the constant terms $\\overline{b_0} = \\overline{c_0} = 0$ in $\\mathbb{F}_p$ and multiply them back in $\\mathbb{Z}$ to produce $p^2 \\mid a_0$, directly violating condition (3).',
+            lines: [
+              {
+                math: '\\overline{G}(0) = \\overline{b_0} = 0, \\quad \\overline{H}(0) = \\overline{c_0} = 0 \\text{ in } \\mathbb{F}_p \\implies p \\mid b_0 \\quad\\text{and}\\quad p \\mid c_0',
+                reason: 'Vanishing of the reduced constant terms modulo $p$ means $p$ divides both integer constant terms $b_0$ and $c_0$.',
+              },
+              {
+                math: 'p \\mid b_0 \\;\\land\\; p \\mid c_0 \\implies p^2 \\mid b_0 c_0 = a_0 \\qquad (\\bot \\text{ against condition (3): } p^2 \\nmid a_0)',
+                reason: 'Multiplying the two divisibilities violates $p^2 \\nmid a_0$, finishing Eisenstein’s Criterion in three steps over $\\mathbb{F}_p[X]$.',
+                highlight: true,
+              },
+            ],
             math: ['r, s \\ge 1 \\implies \\overline{b_0} = \\overline{c_0} = 0 \\implies p \\mid b_0 \\text{ and } p \\mid c_0 \\implies p^2 \\mid b_0 c_0 = a_0 \\; (\\bot)'],
             note: 'Since $r, s \\ge 1$, both $\\overline{G}(X)$ and $\\overline{H}(X)$ have zero constant term in $\\mathbb{F}_p[X]$, forcing $p \\mid b_0$ and $p \\mid c_0$, and thus $p^2 \\mid b_0 c_0 = a_0$, contradicting condition (3).',
             tag: 'eis-fp3',
@@ -1308,6 +1701,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Core Theorem',
     priority: 'essential',
     page: 366,
@@ -1367,6 +1761,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'MONT §5.9 Thm 5.9.5, §9.4 Ex 9.4.11 & Lem 1.12.1',
     priority: 'essential',
     statement:
@@ -1439,6 +1834,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Algebraic Numbers',
     priority: 'essential',
     page: 367,
@@ -1492,6 +1888,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Core Theorem',
     priority: 'essential',
     page: 367,
@@ -1559,6 +1956,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
+    interactiveBridge: 'concept-whiteboard',
     source: 'Chapter 10 · Algebraic Number Theory',
     priority: 'low-prob',
     page: 368,
@@ -1639,6 +2037,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Conjugate Invariance and Distinctness of Roots',
+        whyMove: 'Use the minimality and irreducibility of $m_\\alpha \\in \\mathbb{Z}[X]$ to show that every integer polynomial vanishing at $\\alpha$ also vanishes at all $d$ conjugates, and check $\\gcd(m_\\alpha, m_\\alpha\') = 1$ to certify distinctness.',
+        lines: [
+          {
+            math: '\\alpha \\in \\overline{\\mathbb{Z}} \\xRightarrow{\\text{Thm 10.19}} m_\\alpha \\in \\mathbb{Z}[X] \\text{ monic, irred.}; \\qquad g(\\alpha) = 0 \\xRightarrow{\\text{Thm 10.18}} m_\\alpha \\mid g \\implies g(\\alpha_i) = 0 \\; (1 \\le i \\le d)',
+            reason: 'Every root $\\alpha_i$ of $m_\\alpha$ satisfies $m_\\alpha(\\alpha_i) = 0$, so divisibility $m_\\alpha \\mid g$ propagates $g(\\alpha) = 0$ to all conjugates.',
+          },
+          {
+            math: '0 \\le \\deg m_\\alpha\' = d - 1 < d = \\deg m_\\alpha \\;\\land\\; m_\\alpha \\text{ irred. in } \\mathbb{Q}[X] \\implies \\gcd_{\\mathbb{Q}[X]}(m_\\alpha, m_\\alpha\') = 1',
+            reason: 'In characteristic $0$, $m_\\alpha\' \\neq 0$ cannot be divisible by the irreducible polynomial $m_\\alpha$, ruling out any repeated root.',
+            highlight: true,
+          },
+        ],
         math: [
           'g \\in \\mathbb{Z}[X],\\; g(\\alpha) = 0 \\implies m_\\alpha \\mid g \\implies g(\\alpha_i) = 0 \\quad (1 \\le i \\le d)',
           '\\deg m_\\alpha\' = d - 1 < d \\text{ and } m_\\alpha \\text{ irreducible} \\implies \\gcd_{\\mathbb{Q}[X]}(m_\\alpha, m_\\alpha\') = 1',
@@ -1649,6 +2059,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Build Integer Power-Root Polynomials Pₖ(X)',
+        whyMove: 'Form the monic polynomial $P_k(X) = \\prod_{i=1}^d (X - \\alpha_i^k)$ for each $k \\ge 1$ so symmetry in $\\alpha_1, \\dots, \\alpha_d$ keeps every coefficient inside $\\mathbb{Z}$ without computing the individual roots.',
+        lines: [
+          {
+            math: 'P_k(X) := \\prod_{i=1}^d (X - \\alpha_i^k) = X^d + \\sum_{j=1}^d (-1)^j e_j(\\alpha_1^k, \\dots, \\alpha_d^k)\\, X^{d-j} \\qquad (k \\ge 1)',
+            reason: 'Expanding the product expresses the coefficients of $P_k$ as elementary symmetric sums in the $k$-th powers of all conjugates.',
+          },
+          {
+            math: 'e_j(\\alpha_1^k, \\dots, \\alpha_d^k) \\in \\mathbb{Z}\\bigl[e_1(\\alpha_1, \\dots, \\alpha_d), \\dots, e_d(\\alpha_1, \\dots, \\alpha_d)\\bigr] \\subseteq \\mathbb{Z} \\implies P_k(X) \\in \\mathbb{Z}[X]',
+            reason: 'By the Fundamental Theorem of Symmetric Polynomials, every coefficient is an integer polynomial in the integer coefficients of $m_\\alpha$.',
+            highlight: true,
+          },
+        ],
         math: [
           'P_k(X) := \\prod_{i=1}^{d} (X - \\alpha_i^k) = X^d + \\sum_{j=1}^{d} (-1)^j e_j(\\alpha_1^k, \\dots, \\alpha_d^k)\\, X^{d-j} \\qquad (k \\ge 1)',
         ],
@@ -1659,6 +2081,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Bound Every Coefficient via |αᵢ| ≤ 1 to Limit Distinct Pₖ',
+        whyMove: 'Apply the triangle inequality with $|\\alpha_i| \\le 1$ to trap every integer coefficient of $P_k(X)$ inside a fixed bounded interval $[-\\binom{d}{j}, \\binom{d}{j}]$, leaving only finitely many possible polynomials $P_k$.',
+        lines: [
+          {
+            math: '|\\alpha_i| \\le 1 \\implies |\\alpha_i^k| = |\\alpha_i|^k \\le 1 \\implies \\bigl|e_j(\\alpha_1^k, \\dots, \\alpha_d^k)\\bigr| \\le \\sum_{1 \\le i_1 < \\dots < i_j \\le d} |\\alpha_{i_1}^k \\cdots \\alpha_{i_j}^k| \\le \\binom{d}{j}',
+            reason: 'Each $e_j$ sums $\\binom{d}{j}$ products of $j$ numbers of modulus at most $1$, bounding its absolute value independently of $k$.',
+          },
+          {
+            math: 'c_{k, j} \\in \\mathbb{Z} \\cap \\left[-\\binom{d}{j},\\, \\binom{d}{j}\\right] \\implies \\#\\{P_k : k \\ge 1\\} \\le \\prod_{j=1}^d \\left(2\\binom{d}{j} + 1\\right) < \\infty',
+            reason: 'Finitely many integer choices for each of the $d$ coefficients means the infinite sequence $P_1, P_2, \\dots$ takes only finitely many distinct values.',
+            highlight: true,
+          },
+        ],
         math: [
           '|\\alpha_i| \\le 1 \\implies |\\alpha_i^k| \\le 1 \\implies \\bigl|e_j(\\alpha_1^k, \\dots, \\alpha_d^k)\\bigr| \\le \\binom{d}{j} \\qquad (1 \\le j \\le d)',
           '\\#\\{P_k : k \\ge 1\\} \\le \\prod_{j=1}^{d} \\left(2\\binom{d}{j} + 1\\right) < \\infty',
@@ -1670,6 +2104,18 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Finite Root Pool and Pigeonhole Force αʳ = 1',
+        whyMove: 'Collect all roots of the finitely many distinct polynomials $P_k$ into one finite pool $S$: since every power $\\alpha^k$ belongs to $S$, the Pigeonhole Principle forces a collision $\\alpha^m = \\alpha^n$.',
+        lines: [
+          {
+            math: 'S := \\bigcup_{k \\ge 1} \\{\\text{roots of } P_k\\}, \\quad |S| \\le d\\cdot \\#\\{P_k : k \\ge 1\\} < \\infty, \\qquad \\forall\\, k \\ge 1,\\; P_k(\\alpha^k) = 0 \\implies \\alpha^k \\in S',
+            reason: 'Each distinct degree-$d$ polynomial contributes at most $d$ complex roots, trapping the entire infinite orbit $\\{\\alpha^k\\}_{k \\ge 1}$ inside finite $S$.',
+          },
+          {
+            math: '\\exists\\, m > n \\ge 1:\\; \\alpha^m = \\alpha^n \\xrightarrow{\\alpha \\neq 0} \\alpha^{m - n} = 1 \\qquad (r := m - n \\ge 1)',
+            reason: 'By the Pigeonhole Principle two distinct exponents collide, and dividing by $\\alpha^n \\neq 0$ proves $\\alpha$ is an $r$-th root of unity.',
+            highlight: true,
+          },
+        ],
         math: [
           'S := \\bigcup_{k \\ge 1} \\{\\text{roots of } P_k\\} \\text{ is finite}, \\qquad \\{\\alpha^k : k \\ge 1\\} \\subseteq S',
           '\\exists\\, m > n \\ge 1:\\; \\alpha^m = \\alpha^n \\xrightarrow{\\alpha \\neq 0} \\alpha^{m - n} = 1',

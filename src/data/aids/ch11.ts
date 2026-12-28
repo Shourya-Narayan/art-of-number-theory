@@ -278,7 +278,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Only if $x = y$',
       ],
       answerIndex: 1,
-      explanation: 'Squares modulo $4$ are only $0$ or $1$, so two odd squares sum to $2 \\pmod 4$, ruling out $z^2$.',
+      explanation: 'Squares modulo $4$ are only $0$ or $1$, so two odd squares sum to $2 \\pmod{4}$, ruling out $z^2$.',
     },
   },
   '11/lem-11.6': {
@@ -323,15 +323,15 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Both $x$ and $y$ are divisible by $3$',
         'Neither $x$ nor $y$ is divisible by $3$',
         'Exactly one of $x, y$ is divisible by $3$',
-        '$x + y \\equiv 1 \\pmod 3$',
+        '$x + y \\equiv 1 \\pmod{3}$',
       ],
       answerIndex: 0,
-      explanation: 'Modulo $3$, $x^2 + y^2 \\equiv 0$ forces $x^2 \\equiv y^2 \\equiv 0 \\pmod 3$ because $1 + 1 = 2 \\not\\equiv 0$.',
+      explanation: 'Modulo $3$, $x^2 + y^2 \\equiv 0$ forces $x^2 \\equiv y^2 \\equiv 0 \\pmod{3}$ because $1 + 1 = 2 \\not\\equiv 0$.',
     },
   },
   '11/thm-11.10': {
     whyItWorks:
-      'Because $p \\equiv 3 \\pmod 4$, $-1$ is a quadratic nonresidue modulo $p$, so $x^2 + y^2 \\equiv 0 \\pmod p$ has only the trivial solution $x \\equiv y \\equiv 0 \\pmod p$. Substituting $x = p x_1, y = p y_1$ yields a factor of $p^2$ on the left and forces $p \\mid z$, giving infinite $p$-adic descent unless $x = y = z = 0$.',
+      'Because $p \\equiv 3 \\pmod{4}$, $-1$ is a quadratic nonresidue modulo $p$, so $x^2 + y^2 \\equiv 0 \\pmod{p}$ has only the trivial solution $x \\equiv y \\equiv 0 \\pmod{p}$. Substituting $x = p x_1, y = p y_1$ yields a factor of $p^2$ on the left and forces $p \\mid z$, giving infinite $p$-adic descent unless $x = y = z = 0$.',
     toyExample: {
       title: 'One Descent Step for p = 3',
       setup: 'Divide $x^2 + y^2 = 3z^2$ repeatedly by powers of $3$:',
@@ -342,15 +342,15 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       result: 'Infinite divisibility by $3$ forces $(x, y, z) = (0, 0, 0)$.',
     },
     quickCheck: {
-      question: 'Why does Theorem 11.10 fail when $p = 5$ instead of $p \\equiv 3 \\pmod 4$?',
+      question: 'Why does Theorem 11.10 fail when $p = 5$ instead of $p \\equiv 3 \\pmod{4}$?',
       options: [
         '$5$ is too large',
-        'For $p = 5 \\equiv 1 \\pmod 4$, $1^2 + 2^2 = 5 \\cdot 1^2$ is already a nonzero solution because $-1$ is a square mod $5$',
+        'For $p = 5 \\equiv 1 \\pmod{4}$, $1^2 + 2^2 = 5 \\cdot 1^2$ is already a nonzero solution because $-1$ is a square mod $5$',
         '$5$ is not prime',
         'Modulo $4$ forbids $p = 5$',
       ],
       answerIndex: 1,
-      explanation: 'When $p \\equiv 1 \\pmod 4$, $p$ itself is a sum of two nonzero squares $a^2 + b^2 = p \\cdot 1^2$, so $x^2 + y^2 \\equiv 0 \\pmod p$ has nontrivial solutions.',
+      explanation: 'When $p \\equiv 1 \\pmod{4}$, $p$ itself is a sum of two nonzero squares $a^2 + b^2 = p \\cdot 1^2$, so $x^2 + y^2 \\equiv 0 \\pmod{p}$ has nontrivial solutions.',
     },
   },
   '11/def-11.12': {
@@ -455,7 +455,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       setup: 'Compare an accepted divisor $u = 2$ against a rejected divisor $u = 1$ of $92$:',
       math: [
         'u = 2 \\equiv 2 \\pmod{3},\\; v = 46 \\equiv 1 \\pmod{3} \\implies 3x - 7 = 2,\\; 3y - 5 = 46 \\implies (x, y) = (3, 17)\\; (\\checkmark)',
-        'u = 1 \\not\\equiv -7 \\equiv 2 \\pmod{3} \\implies 3x = 8 \\notin 3\\mathbb{Z} \\;(\\text{rejected!})',
+        'u = 1 \\not\\equiv -7 \\equiv 2 \\pmod{3} \\implies 3x = 8 \\notin 3\\mathbb{Z} \\;(\\text{rejected})',
       ],
       result: 'Scaling by $a = 3$ keeps the factorization in $\\mathbb{Z}$, and filtering divisors by $u \\equiv 2 \\pmod{3}$ leaves exactly $6$ integer pairs $(x, y)$.',
     },
@@ -488,7 +488,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Because $0$ is not a perfect square',
       ],
       answerIndex: 0,
-      explanation: 'Zero IS a perfect square ($0 = 0^2$), so $y = 0$ turns $x^2 + 3y$ into $x^2$ itself (breaking $x^2 < x^2 + 3y$) and yields infinitely many valid pairs $(3k^2, 0)$ and $(0, 3k^2)$.',
+      explanation: 'Zero is a perfect square ($0 = 0^2$), so $y = 0$ turns $x^2 + 3y$ into $x^2$ itself (breaking $x^2 < x^2 + 3y$) and yields infinitely many valid pairs $(3k^2, 0)$ and $(0, 3k^2)$.',
     },
   },
   '11/we-11.18': {
@@ -543,7 +543,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       question: 'Geometrically, saying that $x^2 + y^2 = z^2$ and $x^2 - y^2 = w^2$ has no positive integer solution is equivalent to which classical statement?',
       options: [
         'No three distinct integer squares can form an arithmetic progression',
-        'There is no three-term arithmetic progression of positive squares $w^2 < x^2 < z^2$ whose common difference $y^2$ is ALSO a square (i.e., $1$ is not a congruent number)',
+        'There is no three-term arithmetic progression of positive squares $w^2 < x^2 < z^2$ whose common difference $y^2$ is also a square (i.e., $1$ is not a congruent number)',
         'No right triangle has integer area',
       ],
       answerIndex: 1,
@@ -582,7 +582,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       result: 'Every solution to $X^2 - 8Y^2 = 1$ automatically has $X$ odd, so $n = (X - 1)/2$ is always a positive integer.',
     },
     quickCheck: {
-      question: 'After converting $n(n + 1) = 2m^2$ into $X^2 - 8Y^2 = 1$ with $X = 2n + 1$, why is $n = (X - 1)/2$ guaranteed to be an INTEGER for every positive solution $(X, Y)$ of $X^2 - 8Y^2 = 1$?',
+      question: 'After converting $n(n + 1) = 2m^2$ into $X^2 - 8Y^2 = 1$ with $X = 2n + 1$, why is $n = (X - 1)/2$ guaranteed to be an integer for every positive solution $(X, Y)$ of $X^2 - 8Y^2 = 1$?',
       options: [
         'Because $X^2 = 8Y^2 + 1$ is always odd, forcing $X$ to be odd so $X - 1$ is always divisible by $2$',
         'Because $8Y^2$ is divisible by $16$',
@@ -605,7 +605,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     quickCheck: {
       question: 'Why does the minimal positive $11$-tuple of consecutive squares reject $(n, k) = (1, 1)$ even though $1^2 - 11(1^2) = -10$ satisfies the generalized Pell equation?',
       options: [
-        'Because $n = 1$ centers the $11$ terms at $\\{-4, -3, \\dots, 6\\}$, violating the requirement that all $11$ integers be POSITIVE ($n - 5 \\ge 1 \\iff n \\ge 6$)',
+        'Because $n = 1$ centers the $11$ terms at $\\{-4, -3, \\dots, 6\\}$, violating the requirement that all $11$ integers be positive ($n - 5 \\ge 1 \\iff n \\ge 6$)',
         'Because $11(1^2 + 10) = 121$ is not a square',
         'Because $n = 1$ is odd',
       ],

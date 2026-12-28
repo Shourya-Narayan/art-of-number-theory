@@ -22,7 +22,7 @@ export function createOfflinePackCatalog(bundle: Rolldown.OutputBundle): Offline
     let chapterRoot = false;
     for (const id of ids) {
       const match = id.match(
-        /\/src\/(data(?:\/aids|\/bridges)?|proofs)\/ch(0[1-9]|1[0-2])(?:_(theory|examples|problems(?:_part[AB])?))?\.ts$/
+        /\/src\/(data(?:\/aids|\/bridges|\/boards)?|proofs)\/ch(0[1-9]|1[0-2])(?:_(theory|examples|problems(?:_part[AB])?)|Boards)?\.ts$/
       );
       if (!match) continue;
       chapterRoots[Number(match[2]) - 1].add(chunk.fileName);
@@ -70,6 +70,7 @@ export function createOfflinePackCatalog(bundle: Rolldown.OutputBundle): Offline
               'proofs',
               'data/aids',
               'data/bridges',
+              'data/boards',
             ]
           : [
               'data:theory',
@@ -78,6 +79,7 @@ export function createOfflinePackCatalog(bundle: Rolldown.OutputBundle): Offline
               'proofs',
               'data/aids',
               'data/bridges',
+              'data/boards',
             ];
     for (const group of groups) {
       if (!found.has(group + '/' + ch)) throw new Error(`Missing offline root for ${group}, Ch. ${ch}`);

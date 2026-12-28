@@ -7,6 +7,7 @@ import { AtlasDrawer } from '../src/components/AtlasDrawer.tsx';
 import { ProofDependencyGraph } from '../src/components/ProofDependencyGraph.tsx';
 import { StoryDock } from '../src/components/StoryDock.tsx';
 import { StudyInsightsTab } from '../src/components/StudyInsightsTab.tsx';
+import { CONCEPT_BOARDS } from '../src/data/boards/index.ts';
 import { ALL_PROOF_ITEMS, findProofItemByContentId } from '../src/data/catalogIndex.ts';
 import { getContentId, type ContentId } from '../src/data/contentIdentity.ts';
 import { loadProof } from '../src/data/loadProof.ts';
@@ -1796,5 +1797,51 @@ test('Bridge 1.1 renders interactive Induction/WOP/Infinite Descent flowchart wh
       const def21Body = htmlBoard.slice(0, htmlBoard.indexOf('data-outline-section="wb-sec-map"'));
       assert.doesNotMatch(def21Body, /Lem 2\.6|Lemma 2\.6/);
     }
+  }
+});
+
+test('all 144 Chapter 1-11 concept-whiteboard pages are registered and Chapters 3-11 render cleanly via SSR', async () => {
+  const { AlgebraicWhiteboard } = await loadAlgebraicWhiteboard();
+  const allBoardIds = Object.keys(CONCEPT_BOARDS) as ContentId[];
+  assert.equal(allBoardIds.length, 144, 'Expected 144 Concept Boards across Chapters 1-11');
+
+  const ch3To11BoardIds = allBoardIds.filter((cid) => {
+    const ch = Number(cid.split('/')[0]);
+    return ch >= 3 && ch <= 11;
+  });
+  assert.equal(ch3To11BoardIds.length, 120, 'Expected 120 Concept Boards across Chapters 3-11');
+
+  for (const cid of ch3To11BoardIds) {
+    const { item: boardItem } = await loadProof(lookup(cid), { view: 'algebraic' });
+    assert.equal(boardItem.interactiveBridge, 'concept-whiteboard', cid);
+    const htmlBoard = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+      item: boardItem,
+      steps: boardItem.steps,
+      altSolIdx: 0,
+      practiceMode: false,
+      solutionRevealed: true,
+      revealAllSteps: true,
+      activeStepIdx: 0,
+      keyIdeaVisible: true,
+      hoverTag: null,
+      splitMode: false,
+      onSelectStep: noOp,
+      onSelectAltSol: noOp,
+      onTogglePracticeMode: noOp,
+      onShowKeyIdea: noOp,
+      onStartStepping: noOp,
+      onRevealAll: noOp,
+      onNavigateRef: noOp,
+    }));
+    assert.match(htmlBoard, /data-testid="concept-whiteboard-board"/, cid);
+    assert.match(htmlBoard, /data-testid="concept-interactive-check"/, cid);
+    assert.doesNotMatch(htmlBoard, /id="attemptCheckinStrip"/, cid);
+    assert.doesNotMatch(htmlBoard, /katex-error/, cid);
+    const visibleBoard = htmlBoard.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, '');
+    assert.doesNotMatch(
+      visibleBoard,
+      /\\gcd|\\implies|\\subseteq|\\mathbb|\\operatorname|\\lfloor|\\equiv|\\pmod|\\binom|\\varphi|\$/,
+      cid
+    );
   }
 });

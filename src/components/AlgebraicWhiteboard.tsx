@@ -68,7 +68,8 @@ import {
   hasProofNeighborhoodContent,
   MASTERY_BADGE_TONE_CLASSES,
 } from './proofNeighborhoodDisplay';
-import { getConceptBoardSpec } from '../data/boards';
+import { getLoadedConceptBoardSpec, loadChapterConceptBoards } from '../data/boards/loader';
+import type { ConceptBoardSpec } from '../data/boards/types';
 import { StatementDiagram } from './StatementDiagram';
 import { StructuredMathText } from './StructuredMathText';
 import { ConceptWhiteboardBoard } from './bridges/ConceptWhiteboardBoard';
@@ -680,8 +681,31 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
       hasSessionPhasePill ||
       item.bookFigure
   );
+  const cachedConceptBoardSpec =
+    item.interactiveBridge === 'concept-whiteboard'
+      ? getLoadedConceptBoardSpec(contentId)
+      : null;
+  const [lazyConceptBoardSpec, setLazyConceptBoardSpec] = useState<{
+    id: ContentId;
+    spec: ConceptBoardSpec | null;
+  } | null>(null);
+  useEffect(() => {
+    if (item.interactiveBridge !== 'concept-whiteboard' || cachedConceptBoardSpec) return;
+    let cancelled = false;
+    void loadChapterConceptBoards(item.chapter)
+      .then((boards) => {
+        if (!cancelled) {
+          setLazyConceptBoardSpec({ id: contentId, spec: boards[contentId] ?? null });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [item.interactiveBridge, item.chapter, contentId, cachedConceptBoardSpec]);
   const conceptBoardSpec =
-    item.interactiveBridge === 'concept-whiteboard' ? getConceptBoardSpec(contentId) : null;
+    cachedConceptBoardSpec ??
+    (lazyConceptBoardSpec?.id === contentId ? lazyConceptBoardSpec.spec : null);
   const hasInteractiveBridge =
     !splitMode &&
     !practiceMode &&

@@ -5,6 +5,7 @@ import { clamp } from '../engine/math/core';
 import { parseHash } from '../engine/math/routing';
 import { DEFAULT_INITIAL_ITEM, resolveProofItem } from './catalogIndex';
 import { getContentId, type ContentId } from './contentIdentity';
+import { getLoadedConceptBoardSpec, loadChapterConceptBoards } from './boards/loader';
 
 export type ChapterSection =
   | 'bridges'
@@ -260,14 +261,31 @@ export interface ProofPosition {
 
 export type LoadedProofResult = Awaited<ReturnType<typeof loadProof>>;
 
+function needsConceptBoards(entry: ProofSummary): boolean {
+  return (
+    entry.chapter >= 1 &&
+    entry.chapter <= 11 &&
+    entry.mode !== 'live' &&
+    (entry.kind === 'Def' || entry.kind === 'Thm' || entry.kind === 'Lem')
+  );
+}
+
 export async function loadProof(entry: ProofSummary, position: ProofPosition = {}) {
   const [rawItem, renderer, learningAids] = await Promise.all([
     loadRawProofItem(entry),
     loadRenderer(entry),
     loadChapterLearningAids(entry.chapter),
+    needsConceptBoards(entry) ? loadChapterConceptBoards(entry.chapter) : Promise.resolve(null),
   ]);
   if (!rawItem) throw new Error(`Unable to find ${entry.badge}.`);
-  const aid = learningAids[getContentId(rawItem)];
+  const contentId = getContentId(rawItem);
+  if (
+    rawItem.interactiveBridge === 'concept-whiteboard' &&
+    !getLoadedConceptBoardSpec(contentId)
+  ) {
+    await loadChapterConceptBoards(rawItem.chapter);
+  }
+  const aid = learningAids[contentId];
   const item: ProofItemData = aid
     ? {
         ...rawItem,
@@ -295,6 +313,9 @@ export function prefetchProof(entry: ProofSummary): void {
     void loadChapterSectionMap(entry.chapter, primarySection).catch(() => {});
   }
   void loadChapterLearningAids(entry.chapter).catch(() => {});
+  if (needsConceptBoards(entry)) {
+    void loadChapterConceptBoards(entry.chapter).catch(() => {});
+  }
   if (entry.mode === 'live' && entry.liveModuleId) {
     void loadRenderer(entry).catch(() => {});
   }
@@ -302,15 +323,16 @@ export function prefetchProof(entry: ProofSummary): void {
 
 /**
  * Fetches and caches all runtime ES chunks required to browse, view canvases,
- * and read algebraic derivations/aids/bridges for a single chapter offline.
+ * and read algebraic derivations/aids/bridges/boards for a single chapter offline.
  */
 export async function loadChapterBundleModules(
   chapter: number
 ): Promise<{ chapter: number; itemCount: number; liveCount: number }> {
   const rendererLoader = rendererLoaders[chapter];
-  const [items, , rendererModules] = await Promise.all([
+  const [items, , , rendererModules] = await Promise.all([
     loadChapterData(chapter),
     loadChapterLearningAids(chapter),
+    loadChapterConceptBoards(chapter),
     rendererLoader ? rendererLoader() : Promise.resolve({} as Record<string, ProofModule>),
   ]);
   if (rendererModules && Object.keys(rendererModules).length > 0 && !rendererMapCache.has(chapter)) {

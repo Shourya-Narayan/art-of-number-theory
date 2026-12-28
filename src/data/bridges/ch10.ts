@@ -20,6 +20,18 @@ export const CH10_BRIDGES: ProofItemData[] = [
     steps: [
       {
         label: '1. Ruling out values via (a − b) | (P(a) − P(b))',
+        whyMove: 'Subtract the two given evaluations before assuming anything about the degree or coefficients of $P$, because integer coefficients force the input gap $a - b$ to divide the output gap $P(a) - P(b)$.',
+        lines: [
+          {
+            math: 'P(X) = \\sum_{k=0}^d c_k X^k \\in \\mathbb{Z}[X] \\implies P(4) - P(1) = \\sum_{k=1}^d c_k (4^k - 1^k) = (4 - 1)\\sum_{k=1}^d c_k \\sum_{j=0}^{k-1} 4^j',
+            reason: 'Every power difference $4^k - 1^k$ carries an explicit factor of $4 - 1 = 3$ with an integer cofactor, regardless of $d$.',
+          },
+          {
+            math: 'P(1) = 5,\\; P(4) = 9 \\implies (4 - 1) \\mid (9 - 5) \\implies 3 \\mid 4 \\quad (\\bot \\text{ : no such } P \\in \\mathbb{Z}[X])',
+            reason: 'Since $3$ does not divide $4$, no integer polynomial of any degree can pass through both $(1, 5)$ and $(4, 9)$.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(1) = 5,\\; P(4) = 9 \\implies (4 - 1) \\mid (9 - 5) \\implies 3 \\mid 4 \\; (\\text{contradiction: no such } P \\in \\mathbb{Z}[X])',
         ],
@@ -30,6 +42,22 @@ export const CH10_BRIDGES: ProofItemData[] = [
       },
       {
         label: '2. Factoring off repeated values: P(X) = (X − a₁)⋯(X − aₖ)Q(X) + c',
+        whyMove: 'Subtract the shared output $c$ from $P(X)$ to turn repeated values into roots of $P(X) - c$, letting the Factor Theorem in $\\mathbb{Z}[X]$ peel off all $k$ monic linear factors.',
+        lines: [
+          {
+            math: 'P(a_1) = P(a_2) = \\dots = P(a_k) = c \\implies (X - a_i) \\mid \\bigl(P(X) - c\\bigr) \\quad (1 \\le i \\le k)',
+            reason: 'Each distinct integer $a_i$ becomes a root of $P(X) - c \\in \\mathbb{Z}[X]$, and monic division keeps every quotient inside $\\mathbb{Z}[X]$.',
+          },
+          {
+            math: 'P(X) - c = (X - a_1)(X - a_2)\\cdots(X - a_k)Q(X) \\quad \\bigl(Q \\in \\mathbb{Z}[X]\\bigr)',
+            reason: 'Peeling off all $k$ distinct roots inductively factors $P(X) - c$ over $\\mathbb{Z}[X]$ with an integer cofactor polynomial $Q$.',
+            highlight: true,
+          },
+          {
+            math: 'n \\in \\mathbb{Z} \\setminus \\{a_1, \\dots, a_k\\} \\implies P(n) - c = (n - a_1)(n - a_2)\\cdots(n - a_k)Q(n)',
+            reason: 'Evaluating at any other integer $n$ expresses $P(n) - c$ as a multiple of $k$ pairwise distinct nonzero integers $n - a_i$.',
+          },
+        ],
         math: [
           'P(a_1) = P(a_2) = \\dots = P(a_k) = c \\implies P(X) - c = (X - a_1)(X - a_2)\\cdots(X - a_k)Q(X) \\quad \\bigl(Q \\in \\mathbb{Z}[X]\\bigr)',
         ],
@@ -40,6 +68,18 @@ export const CH10_BRIDGES: ProofItemData[] = [
       },
       {
         label: '3. Integer-valued polynomials need not lie in ℤ[X]',
+        whyMove: 'Test the converse assumption on the simplest counterexample $\\frac{X(X - 1)}{2}$, where fractional coefficients still output integers on every $n \\in \\mathbb{Z}$ because consecutive integers include an even factor.',
+        lines: [
+          {
+            math: 'P(X) = \\binom{X}{2} = \\frac{1}{2}X^2 - \\frac{1}{2}X \\notin \\mathbb{Z}[X], \\qquad 2 \\mid n(n - 1) \\implies P(n) \\in \\mathbb{Z} \\; (\\forall\\, n \\in \\mathbb{Z})',
+            reason: 'Of any two consecutive integers $n$ and $n - 1$, one is even, so $\\binom{n}{2}$ is integer-valued despite having denominator $2$.',
+          },
+          {
+            math: 'P(2) - P(0) = 1,\\; 2 \\nmid 1; \\qquad \\text{Pólya (Thm 10.11): } P(X) = \\sum_{k=0}^d c_k \\binom{X}{k} \\implies d!\\, P(X) \\in \\mathbb{Z}[X]',
+            reason: 'Integer-valued polynomials can break $(a - b) \\mid (P(a) - P(b))$, yet multiplying by $d!$ restores $\\mathbb{Z}[X]$ via the binomial basis.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(X) = \\frac{X(X - 1)}{2} = \\binom{X}{2} \\notin \\mathbb{Z}[X], \\quad \\text{yet } P(n) \\in \\mathbb{Z} \\; (\\forall n \\in \\mathbb{Z})',
         ],
@@ -49,6 +89,18 @@ export const CH10_BRIDGES: ProofItemData[] = [
       },
       {
         label: '4. Shifting P(X + c) to apply Eisenstein’s Criterion',
+        whyMove: 'When no prime divides all non-leading coefficients of $P(X)$, substitute $X = Y + c$ (starting with $c = \\pm 1$) to preserve irreducibility over $\\mathbb{Q}$ while exposing binomial prime divisibility.',
+        lines: [
+          {
+            math: 'P(X) = G(X)H(X) \\text{ in } \\mathbb{Q}[X] \\iff P(Y + c) = G(Y + c)H(Y + c) \\text{ in } \\mathbb{Q}[Y] \\quad (\\forall\\, c \\in \\mathbb{Z})',
+            reason: 'Translation $X \\mapsto Y + c$ is a degree-preserving ring automorphism of $\\mathbb{Q}[X]$, so it never creates or destroys factorizations.',
+          },
+          {
+            math: 'P(X) = X^4 + X^3 + X^2 + X + 1 \\implies P(Y + 1) = \\frac{(Y + 1)^5 - 1}{Y} = Y^4 + 5Y^3 + 10Y^2 + 10Y + 5',
+            reason: 'Shifting by $+1$ makes $p = 5$ divide every non-leading coefficient while $5^2 \\nmid 5$, satisfying Eisenstein (Thm 10.15).',
+            highlight: true,
+          },
+        ],
         math: [
           'P(X) \\text{ irreducible over } \\mathbb{Q} \\iff P(X + c) \\text{ irreducible over } \\mathbb{Q} \\quad (\\forall c \\in \\mathbb{Z})',
         ],
@@ -87,6 +139,18 @@ export const CH10_BRIDGES: ProofItemData[] = [
     steps: [
       {
         label: '1. Vieta’s formulas for sum and product of roots',
+        whyMove: 'Match coefficients between the expanded polynomial and the factored product $a_n \\prod (X - r_i)$ so symmetric root expressions turn into divisibility constraints on $a_0$ and $a_n$.',
+        lines: [
+          {
+            math: 'a_n X^n + a_{n-1} X^{n-1} + \\dots + a_0 = a_n \\prod_{i=1}^n (X - r_i) = a_n\\bigl(X^n - e_1 X^{n-1} + e_2 X^{n-2} - \\dots + (-1)^n e_n\\bigr)',
+            reason: 'Expanding the product expresses the $k$-th elementary symmetric sum $e_k$ of the roots as $(-1)^k a_{n-k} / a_n$.',
+          },
+          {
+            math: '\\sum_{i=1}^n r_i = -\\frac{a_{n-1}}{a_n}, \\qquad \\prod_{i=1}^n r_i = (-1)^n \\frac{a_0}{a_n} \\qquad \\bigl(a_n = 1,\\; r_i \\in \\mathbb{Z} \\implies r_i \\mid a_0\\bigr)',
+            reason: 'When $P$ is monic with integer roots and $a_0 \\neq 0$, every root divides $a_0$ and their product equals $(-1)^n a_0$, leaving finitely many cases.',
+            highlight: true,
+          },
+        ],
         math: [
           'a_n X^n + a_{n-1} X^{n-1} + \\dots + a_0 = a_n \\prod_{i=1}^n (X - r_i) \\implies \\sum r_i = -\\frac{a_{n-1}}{a_n}, \\qquad \\prod r_i = (-1)^n \\frac{a_0}{a_n}',
         ],
@@ -97,6 +161,18 @@ export const CH10_BRIDGES: ProofItemData[] = [
       },
       {
         label: '2. Evaluating at X = 1 and X = −1 for shifted products',
+        whyMove: 'Evaluate the factored form $a_n \\prod (X - r_i)$ directly at $X = 1$, $X = -1$, or via $e_{n-1}/e_n$ whenever a target asks for shifted products $\\prod(1 \\pm r_i)$ or reciprocal sums $\\sum 1/r_i$.',
+        lines: [
+          {
+            math: 'P(1) = a_n \\prod_{i=1}^n (1 - r_i), \\qquad P(-1) = a_n \\prod_{i=1}^n (-1 - r_i) = (-1)^n a_n \\prod_{i=1}^n (1 + r_i)',
+            reason: 'Substituting $X = \\pm 1$ evaluates shifted root products from the coefficients alone, without finding individual roots.',
+            highlight: true,
+          },
+          {
+            math: 'a_0 \\neq 0 \\implies \\sum_{i=1}^n \\frac{1}{r_i} = \\frac{e_{n-1}}{e_n} = \\frac{(-1)^{n-1} a_1 / a_n}{(-1)^n a_0 / a_n} = -\\frac{a_1}{a_0}',
+            reason: 'Dividing the $(n - 1)$-st symmetric sum by the full root product reads the sum of reciprocal roots off directly as $-a_1 / a_0$.',
+          },
+        ],
         math: [
           'P(1) = a_n \\prod_{i=1}^n (1 - r_i), \\qquad P(-1) = a_n (-1)^n \\prod_{i=1}^n (1 + r_i)',
         ],
@@ -107,6 +183,18 @@ export const CH10_BRIDGES: ProofItemData[] = [
       },
       {
         label: '3. Parity test: why P(0) and P(1) both odd rules out integer roots',
+        whyMove: 'Reduce the root equation $P(n) = 0$ modulo $2$ first: because every integer shares parity with either $0$ or $1$, checking only $P(0)$ and $P(1)$ can eliminate all integer roots at once.',
+        lines: [
+          {
+            math: 'n \\in \\mathbb{Z} \\implies n \\equiv 0 \\text{ or } 1 \\pmod{2} \\xRightarrow{\\text{Thm 10.4}} P(n) \\equiv P(0) \\text{ or } P(1) \\pmod{2}',
+            reason: 'For $P \\in \\mathbb{Z}[X]$, congruence of inputs modulo $2$ forces congruence of outputs modulo $2$.',
+          },
+          {
+            math: 'P(0) \\equiv P(1) \\equiv 1 \\pmod{2} \\implies \\forall\\, n \\in \\mathbb{Z},\\; P(n) \\equiv 1 \\not\\equiv 0 \\pmod{2} \\implies P(n) \\neq 0',
+            reason: 'An odd integer can never equal $0$, so checking two small values rules out integer roots across all of $\\mathbb{Z}$.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(0) \\equiv 1 \\pmod{2} \\;\\land\\; P(1) \\equiv 1 \\pmod{2} \\implies \\forall n \\in \\mathbb{Z},\\; P(n) \\equiv P(n \\bmod 2) \\equiv 1 \\not\\equiv 0 \\pmod{2}',
         ],
@@ -116,6 +204,18 @@ export const CH10_BRIDGES: ProofItemData[] = [
       },
       {
         label: '4. Filtering rational root candidates with P(1) and P(−1)',
+        whyMove: 'Before testing a long list of Rational Root candidates $u/v$, combine $u \\mid a_0$ and $v \\mid a_n$ with $(vm - u) \\mid P(m)$ at $m = \\pm 1$ to prune false candidates rapidly.',
+        lines: [
+          {
+            math: 'P(u/v) = 0 \\; \\bigl(\\gcd(u, v) = 1,\\; v \\ge 1\\bigr) \\xRightarrow{\\text{Thm 10.6(a)}} u \\mid a_0 \\quad\\text{and}\\quad v \\mid a_n',
+            reason: 'The standard Rational Root Theorem narrows the search to finite divisor pairs $(u, v)$ of the constant and leading terms.',
+          },
+          {
+            math: 'v^n P(m) = v^n\\bigl(P(m) - P(u/v)\\bigr) \\implies (vm - u) \\mid P(m) \\; (\\forall\\, m \\in \\mathbb{Z}) \\implies (v - u) \\mid P(1) \\;\\land\\; (v + u) \\mid P(-1)',
+            reason: 'Since $\\gcd(vm - u, v) = 1$, Theorem 10.6(b) drops $v^n$ and filters candidates with two quick divisibility checks at $m = \\pm 1$.',
+            highlight: true,
+          },
+        ],
         math: [
           'P(u/v) = 0 \\; (\\gcd(u, v) = 1) \\implies u \\mid a_0,\\; v \\mid a_n,\\; (v - u) \\mid P(1),\\; (v + u) \\mid P(-1)',
         ],

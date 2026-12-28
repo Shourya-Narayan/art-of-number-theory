@@ -7,6 +7,9 @@ import { CH05_CONCEPT_BOARDS } from './ch05Boards';
 import { CH06_CONCEPT_BOARDS } from './ch06Boards';
 import { CH07_CONCEPT_BOARDS } from './ch07Boards';
 import { CH08_CONCEPT_BOARDS } from './ch08Boards';
+import { CH09_CONCEPT_BOARDS } from './ch09Boards';
+import { CH10_CONCEPT_BOARDS } from './ch10Boards';
+import { CH11_CONCEPT_BOARDS } from './ch11Boards';
 import type { ConceptBoardSpec } from './types';
 
 export const CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> = {
@@ -18,6 +21,9 @@ export const CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> = {
   ...CH06_CONCEPT_BOARDS,
   ...CH07_CONCEPT_BOARDS,
   ...CH08_CONCEPT_BOARDS,
+  ...CH09_CONCEPT_BOARDS,
+  ...CH10_CONCEPT_BOARDS,
+  ...CH11_CONCEPT_BOARDS,
 };
 
 export function getConceptBoardSpec(contentId: ContentId): ConceptBoardSpec | null {
