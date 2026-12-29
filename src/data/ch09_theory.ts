@@ -23,7 +23,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Well-definedness via Euler’s Theorem and Well-Ordering',
-        math: ['\\gcd(a, n) = 1 \\implies a^{\\varphi(n)} \\equiv 1 \\pmod{n} \\implies S := \\{m \\ge 1 : a^m \\equiv 1 \\pmod{n}\\} \\neq \\emptyset'],
+        math: ['S := \\{m \\ge 1 : a^m \\equiv 1 \\pmod{n}\\}, \\qquad \\gcd(a, n) = 1 \\xRightarrow{\\text{Thm 5.10}} a^{\\varphi(n)} \\equiv 1 \\pmod{n} \\implies S \\neq \\emptyset'],
         note: 'Because $\\varphi(n) \\in S$, the Well-Ordering Principle guarantees a unique least element $k = \\operatorname{ord}_n(a) \\in [1, \\varphi(n)]$.',
         tag: 'ord-def',
         chips: [{ text: '$1 \\le \\operatorname{ord}_n(a) \\le \\varphi(n)$', tone: 'blue', tag: 'ord-def' }],
@@ -67,8 +67,11 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Divisibility Criterion via Division Algorithm m = qk + r',
-        math: ['m = k\\left\\lfloor \\frac{m}{k} \\right\\rfloor + (m \\bmod k) \\implies 1 \\equiv a^m = (a^k)^{\\lfloor m/k \\rfloor} a^{m \\bmod k} \\equiv a^{m \\bmod k} \\pmod{n} \\implies (m \\bmod k) = 0 \\implies k \\mid m'],
-        note: 'Conversely, $k \\mid m$ gives $a^m = (a^k)^{m/k} \\equiv 1 \\pmod{n}$. Applying this to $m = \\varphi(n)$ immediately yields $k \\mid \\varphi(n)$.\n\nFor $m < 0$, write $a^{-|m|} := (a^{-1})^{|m|}$ and multiply by $a^{|m|}$ to get $(a^{-1})^{|m|} \\equiv 1 \\iff a^{|m|} \\equiv 1 \\pmod{n}$. This proves $\\operatorname{ord}_n(a^{-1}) = \\operatorname{ord}_n(a)$ and extends $a^m \\equiv 1 \\iff k \\mid m$ to all $m \\in \\mathbb{Z}$.',
+        math: [
+          'm = qk + r \\; (0 \\le r < k) \\implies a^m = (a^k)^q a^r \\equiv a^r \\pmod{n}',
+          'a^m \\equiv 1 \\pmod{n} \\iff a^r \\equiv 1 \\pmod{n} \\iff r = 0 \\iff k \\mid m',
+        ],
+        note: 'Write $m = qk + r$ with $0 \\le r < k$: minimality of $k$ forces $r = 0$, while conversely $k \\mid m$ gives $a^m = (a^k)^{m/k} \\equiv 1 \\pmod{n}$. Applying this to $m = \\varphi(n)$ yields $k \\mid \\varphi(n)$.\n\nFor $m < 0$, write $a^{-|m|} := (a^{-1})^{|m|}$ and multiply by $a^{|m|}$ to get $(a^{-1})^{|m|} \\equiv 1 \\iff a^{|m|} \\equiv 1 \\pmod{n}$. This proves $\\operatorname{ord}_n(a^{-1}) = \\operatorname{ord}_n(a)$ and extends $a^m \\equiv 1 \\iff k \\mid m$ to all $m \\in \\mathbb{Z}$.',
         isKeyManipulation: true,
         tag: 'div-crit',
         chips: [{ text: '$a^m \\equiv 1 \\iff k \\mid m$', tone: 'blue', tag: 'div-crit' }],
@@ -82,16 +85,23 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Order of a Power: ordₙ(aᵐ) = k / gcd(m, k)',
-        math: ['(a^m)^{k/\\gcd(m, k)} = (a^k)^{m/\\gcd(m, k)} \\equiv 1 \\pmod{n} \\implies \\operatorname{ord}_n(a^m) \\mid \\frac{k}{\\gcd(m, k)}', 'a^{m\\operatorname{ord}_n(a^m)} = (a^m)^{\\operatorname{ord}_n(a^m)} \\equiv 1 \\pmod{n} \\implies k \\mid m\\operatorname{ord}_n(a^m) \\implies \\frac{k}{\\gcd(m, k)} \\mid \\frac{m}{\\gcd(m, k)}\\operatorname{ord}_n(a^m) \\implies \\frac{k}{\\gcd(m, k)} \\mid \\operatorname{ord}_n(a^m)'],
-        note: 'Since $\\gcd(k/\\gcd(m, k), m/\\gcd(m, k)) = 1$, Euclid’s Lemma (Thm 1.8) forces $(k/\\gcd(m, k)) \\mid \\operatorname{ord}_n(a^m)$, so $\\operatorname{ord}_n(a^m) = k/\\gcd(m, k)$.',
+        math: [
+          'g := \\gcd(m, k),\\; d := \\operatorname{ord}_n(a^m): \\qquad (a^m)^{k/g} = (a^k)^{m/g} \\equiv 1 \\pmod{n} \\implies d \\mid \\frac{k}{g}',
+          'a^{md} = (a^m)^d \\equiv 1 \\pmod{n} \\implies k \\mid md \\implies \\frac{k}{g} \\mid \\frac{m}{g}\\,d \\xRightarrow{\\text{Thm 1.8(d)}} \\frac{k}{g} \\mid d',
+        ],
+        note: 'Set $g = \\gcd(m, k)$ and $d = \\operatorname{ord}_n(a^m)$. Both $k/g$ and $m/g$ are integers with $\\gcd(k/g, m/g) = 1$ (Thm 1.8(b)), so Euclid’s Lemma (Thm 1.8(d)) forces $(k/g) \\mid d$, and mutual divisibility pins $d = k/g$.',
         isKeyManipulation: true,
         tag: 'pow-ord',
         chips: [{ text: '$\\operatorname{ord}_n(a^m) = \\frac{k}{\\gcd(m,k)}$', tone: 'gold', tag: 'pow-ord' }],
       },
       {
         label: '4. Coprime-Order Multiplication: gcd(k, ℓ) = 1 ⇒ ordₙ(ab) = kℓ',
-        math: ['(ab)^{k\\ell} = (a^k)^\\ell (b^\\ell)^k \\equiv 1 \\pmod{n} \\implies \\operatorname{ord}_n(ab) \\mid k\\ell', '1 \\equiv \\bigl((ab)^{\\operatorname{ord}_n(ab)}\\bigr)^\\ell = a^{\\ell\\operatorname{ord}_n(ab)}(b^\\ell)^{\\operatorname{ord}_n(ab)} \\equiv a^{\\ell\\operatorname{ord}_n(ab)} \\pmod{n} \\implies k \\mid \\ell\\operatorname{ord}_n(ab) \\implies k \\mid \\operatorname{ord}_n(ab),\\; \\text{symmetrically } \\ell \\mid \\operatorname{ord}_n(ab) \\implies k\\ell \\mid \\operatorname{ord}_n(ab)'],
-        note: 'With $\\gcd(k, \\ell) = 1$, Euclid’s Lemma gives $k \\mid \\operatorname{ord}_n(ab)$ and $\\ell \\mid \\operatorname{ord}_n(ab)$, forcing $\\operatorname{ord}_n(ab) = k\\ell$. Coprimality is vital: $\\operatorname{ord}_{15}(4) = \\operatorname{ord}_{15}(11) = 2$, yet $\\operatorname{ord}_{15}(44) = 2 \\neq 4$.',
+        math: [
+          'h := \\operatorname{ord}_n(ab): \\qquad (ab)^{k\\ell} = (a^k)^\\ell (b^\\ell)^k \\equiv 1 \\pmod{n} \\implies h \\mid k\\ell',
+          '1 \\equiv \\bigl((ab)^h\\bigr)^\\ell = a^{\\ell h}(b^\\ell)^h \\equiv a^{\\ell h} \\pmod{n} \\implies k \\mid \\ell h \\xRightarrow{\\text{Thm 1.8(d)}} k \\mid h',
+          '\\text{Symmetrically } \\ell \\mid h; \\qquad \\gcd(k, \\ell) = 1 \\xRightarrow{\\text{Thm 1.8(c)}} k\\ell \\mid h \\implies h = k\\ell',
+        ],
+        note: 'Let $h = \\operatorname{ord}_n(ab)$. With $\\gcd(k, \\ell) = 1$, Euclid’s Lemma (Thm 1.8(d)) gives $k \\mid h$ and symmetrically $\\ell \\mid h$, so Theorem 1.8(c) forces $k\\ell \\mid h$ and hence $h = k\\ell$. Coprimality is vital: $\\operatorname{ord}_{15}(4) = \\operatorname{ord}_{15}(11) = 2$, yet $\\operatorname{ord}_{15}(44) = 2 \\neq 4$.',
         tag: 'coprime-prod',
         chips: [{ text: '$\\gcd(k, \\ell) = 1 \\implies \\operatorname{ord}_n(ab) = k\\ell$', tone: 'violet', tag: 'coprime-prod' }],
       },
@@ -129,7 +139,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Integrality Φₙ(X) ∈ ℤ[X] and Möbius inversion formula',
         math: ['\\Phi_n(X) = \\frac{X^n - 1}{\\prod_{d \\mid n,\\; d < n} \\Phi_d(X)} \\in \\mathbb{Z}[X], \\qquad \\Phi_n(X) = \\prod_{d \\mid n} (X^d - 1)^{\\mu(n/d)}'],
-        note: 'By induction, $\\prod_{d \\mid n,\\; d < n} \\Phi_d(X) \\in \\mathbb{Z}[X]$ is monic; dividing $X^n - 1$ by this monic product in $\\mathbb{Z}[X]$ (Thm 10.2) matches the exact quotient in $\\mathbb{C}[X]$, forcing $\\Phi_n(X) \\in \\mathbb{Z}[X]$ with $\\deg \\Phi_n = \\varphi(n)$, while Möbius inversion (Thm 6.15) yields the closed product.',
+        note: 'By induction, $\\prod_{d \\mid n,\\; d < n} \\Phi_d(X) \\in \\mathbb{Z}[X]$ is monic; dividing $X^n - 1$ by this monic product in $\\mathbb{Z}[X]$ (formalized later in Thm 10.2) matches the exact quotient in $\\mathbb{C}[X]$, forcing $\\Phi_n(X) \\in \\mathbb{Z}[X]$ with $\\deg \\Phi_n = \\varphi(n)$, while Möbius inversion (Thm 6.15) yields the closed product.',
         isKeyManipulation: true,
         tag: 'cyclo-int',
         chips: [{ text: '$\\Phi_n(X) \\in \\mathbb{Z}[X],\\; \\deg = \\varphi(n)$', tone: 'green', tag: 'cyclo-int' }],
@@ -165,22 +175,25 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     statement:
       '(1) Let $p$ be a prime and let $a \\in \\mathbb{Z} \\setminus \\{1\\}$. If $q$ is any prime dividing $\\frac{a^p - 1}{a - 1} = a^{p-1} + a^{p-2} + \\dots + a + 1$, then either $q \\equiv 1 \\pmod{p}$ or $q = p$. (2) More generally, let $n \\ge 1$ and $a \\in \\mathbb{Z}$. If $q$ is any prime dividing $\\Phi_n(a)$, write $n = q^r m$ where $r = v_q(n) \\ge 0$ (Def 2.12) and $q \\nmid m$. Then $\\operatorname{ord}_q(a) = m$ and $q \\equiv 1 \\pmod{m}$. In particular, if $q \\nmid n$, then $\\operatorname{ord}_q(a) = n$ and $q \\equiv 1 \\pmod{n}$; consequently every prime divisor $q$ of $\\Phi_n(a)$ satisfies either $q \\equiv 1 \\pmod{n}$ or $q \\mid n$.',
     keyIdea:
-      'When $q \\nmid n$, evaluating $(X^n - 1)/(X^{\\operatorname{ord}_q(a)} - 1)$ at $X = a$ forces $q \\mid (n/\\operatorname{ord}_q(a)) \\mid n$ if $\\operatorname{ord}_q(a) < n$, which fixes $\\operatorname{ord}_q(a) = n$; when $n = q^r m$ with $r \\ge 1$, Frobenius modulo $q$ reduces $\\Phi_n(X) \\equiv \\Phi_m(X)^{\\varphi(q^r)} \\pmod{q}$ back to the $r = 0$ case.',
+      'Set $d = \\operatorname{ord}_q(a)$. When $q \\nmid n$, evaluating $(X^n - 1)/(X^d - 1)$ at $X = a$ forces $q \\mid (n/d) \\mid n$ if $d < n$, pinning $d = n$; when $n = q^r m$ with $r \\ge 1$, Frobenius modulo $q$ reduces $\\Phi_n(X) \\equiv \\Phi_m(X)^{\\varphi(q^r)} \\pmod{q}$ back to the $r = 0$ case.',
     steps: [
       {
         label: '1. Prime case Φₚ(a) = (aᵖ − 1)/(a − 1): d ∈ {1, p}',
-        math: ['q \\mid \\frac{a^p - 1}{a - 1} \\implies \\gcd(a, q) = 1,\\; a^p \\equiv 1 \\pmod{q} \\implies \\operatorname{ord}_q(a) \\in \\{1, p\\}'],
-        note: 'If $\\operatorname{ord}_q(a) = p$, Fermat gives $p \\mid (q - 1)$, i.e., $q \\equiv 1 \\pmod{p}$. If $\\operatorname{ord}_q(a) = 1$, $a \\equiv 1 \\pmod{q}$ gives $0 \\equiv a^{p-1} + \\dots + a + 1 \\equiv p \\pmod{q}$, forcing $q = p$.',
+        math: [
+          'q \\mid \\frac{a^p - 1}{a - 1} \\implies \\gcd(a, q) = 1,\\; a^p \\equiv 1 \\pmod{q}',
+          'd := \\operatorname{ord}_q(a) \\mid p \\implies d \\in \\{1, p\\}',
+        ],
+        note: 'Set $d = \\operatorname{ord}_q(a)$. If $d = p$, Fermat gives $p \\mid (q - 1)$, i.e., $q \\equiv 1 \\pmod{p}$. If $d = 1$, $a \\equiv 1 \\pmod{q}$ gives $0 \\equiv a^{p-1} + \\dots + a + 1 \\equiv p \\pmod{q}$, forcing $q = p$.',
         tag: 'prime-cyclo',
         chips: [{ text: '$q \\equiv 1 \\pmod{p}$ or $q = p$', tone: 'blue', tag: 'prime-cyclo' }],
       },
       {
-        label: '2. General case r = 0 (q ∤ n): quotient polynomial fixes order of a mod q to n',
+        label: '2. General case r = 0 (q ∤ n): quotient polynomial locks d = n',
         math: [
           'q \\mid \\Phi_n(a) \\mid (a^n - 1) \\implies \\gcd(a, q) = 1,\\; \\operatorname{ord}_q(a) \\mid n',
-          '\\operatorname{ord}_q(a) < n \\implies \\Phi_n(X) \\mid \\frac{X^n - 1}{X^{\\operatorname{ord}_q(a)} - 1} = 1 + X^{\\operatorname{ord}_q(a)} + \\dots + X^{n - \\operatorname{ord}_q(a)} \\implies 0 \\equiv \\frac{n}{\\operatorname{ord}_q(a)} \\pmod{q} \\; (\\bot)',
+          'd := \\operatorname{ord}_q(a) < n \\implies \\Phi_n(X) \\mid \\frac{X^n - 1}{X^d - 1} = 1 + X^d + \\dots + X^{n - d} \\implies 0 \\equiv \\frac{n}{d} \\pmod{q} \\; (\\bot)',
         ],
-        note: 'Since $\\Phi_n(0) = \\pm 1$, $q \\mid \\Phi_n(a)$ forces $\\gcd(a, q) = 1$, and $\\Phi_n(a) \\mid (a^n - 1)$ gives $\\operatorname{ord}_q(a) \\mid n$. Suppose $\\operatorname{ord}_q(a) < n$.\n\nEvery cyclotomic factor of $X^{\\operatorname{ord}_q(a)} - 1$ has index strictly below $n$, so $\\Phi_n(X)$ divides $(X^n - 1)/(X^{\\operatorname{ord}_q(a)} - 1)$ in $\\mathbb{Z}[X]$, forcing $q \\mid (n/\\operatorname{ord}_q(a)) \\mid n$ against $q \\nmid n$. Thus $\\operatorname{ord}_q(a) = n \\mid (q - 1)$, giving $q \\equiv 1 \\pmod{n}$.',
+        note: 'Since $\\Phi_n(0) = \\pm 1$, $q \\mid \\Phi_n(a)$ forces $\\gcd(a, q) = 1$, and $\\Phi_n(a) \\mid (a^n - 1)$ gives $d := \\operatorname{ord}_q(a) \\mid n$. Suppose $d < n$.\n\nEvery cyclotomic factor of $X^d - 1$ has index strictly below $n$, so $\\Phi_n(X)$ divides $(X^n - 1)/(X^d - 1)$ in $\\mathbb{Z}[X]$, forcing $q \\mid (n/d) \\mid n$ against $q \\nmid n$. Thus $d = n \\mid (q - 1)$, giving $q \\equiv 1 \\pmod{n}$.',
         isKeyManipulation: true,
         tag: 'coprime-n',
         chips: [{ text: '$q \\nmid n \\implies \\operatorname{ord}_q(a) = n$', tone: 'green', tag: 'coprime-n' }],
@@ -226,22 +239,22 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Set M = aⁿ − 1 and verify gcd(a, M) = 1',
-        math: ['a^n - 1 \\ge 1, \\qquad a \\cdot a^{n-1} - (a^n - 1) = 1 \\implies \\gcd(a, a^n - 1) = 1'],
-        note: 'Because $a$ and $a^n - 1$ are coprime, $\\operatorname{ord}_{a^n - 1}(a)$ is well defined and satisfies $a^n \\equiv 1 \\pmod{a^n - 1}$.',
+        math: ['M := a^n - 1 \\ge 1, \\qquad a \\cdot a^{n-1} - M = 1 \\implies \\gcd(a, M) = 1'],
+        note: 'Setting $M = a^n - 1 \\ge 1$, the identity $a \\cdot a^{n-1} - M = 1$ proves $\\gcd(a, M) = 1$, so $\\operatorname{ord}_M(a)$ is well defined and satisfies $a^n \\equiv 1 \\pmod{M}$.',
         tag: 'set-m',
-        chips: [{ text: '$\\gcd(a, a^n - 1) = 1$', tone: 'blue', tag: 'set-m' }],
+        chips: [{ text: '$\\gcd(a, M) = 1$', tone: 'blue', tag: 'set-m' }],
       },
       {
         label: '2. Size inequality forces exact order ordₘ(a) = n',
-        math: ['a \\ge 2,\\; 1 \\le k < n \\implies 0 < a^k - 1 < a^n - 1 \\implies (a^n - 1) \\nmid (a^k - 1) \\implies \\operatorname{ord}_{a^n - 1}(a) = n'],
-        note: 'No smaller positive exponent $k < n$ can make $a^k - 1$ a multiple of $a^n - 1$, so the minimal period is strictly $n$.',
+        math: ['a \\ge 2,\\; 1 \\le k < n \\implies 0 < a^k - 1 < M \\implies M \\nmid (a^k - 1) \\implies \\operatorname{ord}_M(a) = n'],
+        note: 'For $n = 1$, $a^1 \\equiv 1 \\pmod{a - 1}$ gives $\\operatorname{ord}_M(a) = 1$; for $n \\ge 2$, no smaller positive exponent $k < n$ can make $a^k - 1$ a multiple of $M = a^n - 1$, locking $\\operatorname{ord}_M(a) = n$.',
         isKeyManipulation: true,
         tag: 'size-lock',
-        chips: [{ text: '$\\operatorname{ord}_{a^n - 1}(a) = n$', tone: 'green', tag: 'size-lock' }],
+        chips: [{ text: '$\\operatorname{ord}_M(a) = n$', tone: 'green', tag: 'size-lock' }],
       },
       {
         label: '3. Apply Theorem 9.2(1) to conclude n | φ(aⁿ − 1)',
-        math: ['n = \\operatorname{ord}_{a^n - 1}(a) \\mid \\varphi(a^n - 1)'],
+        math: ['n = \\operatorname{ord}_M(a) \\mid \\varphi(M) = \\varphi(a^n - 1)'],
         note: 'For example, $3^4 - 1 = 80$ has $\\varphi(80) = 32$, and indeed $4 \\mid 32$; the proof holds uniformly without factoring $a^n - 1$.',
         tag: 'div-phi',
         chips: [{ text: '$n \\mid \\varphi(a^n - 1)$', tone: 'gold', tag: 'div-phi' }],
@@ -328,7 +341,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$d = 0 \\implies 0$ roots', tone: 'blue', tag: 'base-d0' }],
       },
       {
-        label: '2. Factor out a root r via monic division in ℤ[X]',
+        label: '2. Factor out a root x₀ via monic division in ℤ[X]',
         math: ['f(x_0) \\equiv 0 \\pmod{p} \\implies f(X) = (X - x_0)f_1(X) + f(x_0), \\qquad \\deg f_1 = d - 1,\\; \\operatorname{lc}(f_1) = c_d'],
         note: 'Dividing by the monic polynomial $(X - x_0)$ stays strictly in $\\mathbb{Z}[X]$ and preserves the leading coefficient $c_d$ (so $p \\nmid c_d$).',
         isKeyManipulation: true,
@@ -489,12 +502,12 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Base cases n = 1, 2, 4 and failure for n = 2ᵏ (k ≥ 3)',
         math: ['k = 3:\\; a \\text{ odd} \\implies a^2 \\equiv 1 \\pmod{8}; \\qquad a^{2^{k-2}} = 1 + 2^k t \\implies a^{2^{k-1}} = 1 + 2^{k+1}t + 2^{2k}t^2 \\equiv 1 \\pmod{2^{k+1}}'],
-        note: 'Modulo $1, 2, 4$, generators are $1, 1, 3$. For $k \\ge 3$, induction gives $\\operatorname{ord}_{2^k}(a) \\le 2^{k-2} < 2^{k-1} = \\varphi(2^k)$, ruling out all $2^k$ ($k \\ge 3$).',
+        note: 'For $n \\in \\{1, 2, 4\\}$, generators are $1, 1, 3$. For $n = 2^k$ with $k \\ge 3$, induction gives $\\operatorname{ord}_n(a) \\le 2^{k-2} < 2^{k-1} = \\varphi(n)$, ruling out all $2^k$ ($k \\ge 3$).',
         tag: 'pow2-fail',
         chips: [{ text: '$a^{2^{k-2}} \\equiv 1 \\pmod{2^k}$', tone: 'blue', tag: 'pow2-fail' }],
       },
       {
-        label: '2. Failure for coprime n = uv (u, v ≥ 3) via CRT exponent cap',
+        label: '2. Failure for coprime n = n₁n₂ (n₁, n₂ ≥ 3) via CRT exponent cap',
         math: ['2 \\mid \\gcd(\\varphi(n_1), \\varphi(n_2)) \\implies \\operatorname{lcm}(\\varphi(n_1), \\varphi(n_2)) \\le \\frac{\\varphi(n)}{2} < \\varphi(n) \\implies a^{\\operatorname{lcm}(\\varphi(n_1), \\varphi(n_2))} \\equiv 1 \\pmod{n}'],
         note: 'Any $n \\notin \\{1, 2, 4, p^k, 2p^k\\}$ is either $2^k$ with $k \\ge 3$, already ruled out in Step 1, or factors as $n = n_1 n_2$ with $\\gcd(n_1, n_2) = 1$ and $n_1, n_2 \\ge 3$ by splitting off a power of $2$ (at least $4$) or one odd prime power.\n\nBecause Euler’s totient is even for every integer $\\ge 3$, the Chinese Remainder Theorem (Thm 4.7) caps $\\operatorname{ord}_n(a)$ at $\\operatorname{lcm}(\\varphi(n_1), \\varphi(n_2)) \\le \\varphi(n)/2$ for every unit $a$, eliminating every remaining composite modulus.',
         isKeyManipulation: true,
@@ -567,7 +580,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
           '2^0\\!=\\!1,\\; 2^1\\!=\\!2,\\; 2^2\\!=\\!4,\\; 2^3\\!=\\!8,\\; 2^4\\!\\equiv\\!3,\\; 2^5\\!\\equiv\\!6,\\; 2^6\\!\\equiv\\!12,\\; 2^7\\!\\equiv\\!11,\\; 2^8\\!\\equiv\\!9,\\; 2^9\\!\\equiv\\!5,\\; 2^{10}\\!\\equiv\\!10,\\; 2^{11}\\!\\equiv\\!7',
           'x^4 \\equiv 3 \\pmod{13} \\iff 4\\operatorname{ind}_2 x \\equiv 4 \\pmod{12} \\iff \\operatorname{ind}_2 x \\in \\{1, 4, 7, 10\\} \\iff x \\equiv 2, 3, 11, 10 \\pmod{13}',
         ],
-        note: 'From the base-$2$ table modulo $13$, $\\operatorname{ind}_2 3 = 4$ and $\\operatorname{ind}_2 5 = 9$ verify multiplication directly: $4 + 9 = 13 \\equiv 1 = \\operatorname{ind}_2 2 \\pmod{12}$, matching $3 \\cdot 5 = 15 \\equiv 2$.\n\nSimilarly, $x^4 \\equiv 3 \\pmod{13}$ linearizes to $4\\operatorname{ind}_2 x \\equiv 4 \\pmod{12}$. Theorem 9.22 proves the general $k$-th power residue criterion.',
+        note: 'From the base-$g$ table for $g = 2$ modulo $13$, $\\operatorname{ind}_2 3 = 4$ and $\\operatorname{ind}_2 5 = 9$ verify multiplication directly: $4 + 9 = 13 \\equiv 1 = \\operatorname{ind}_2 2 \\pmod{12}$, matching $3 \\cdot 5 = 15 \\equiv 2$.\n\nSimilarly, $x^4 \\equiv 3 \\pmod{13}$ linearizes to $4\\operatorname{ind}_2 x \\equiv 4 \\pmod{12}$, which previews the general $k$-th power residue criterion proved later in Theorem 9.22.',
         tag: 'mod13-ex',
         chips: [{ text: 'Index table linearizes $x^k \\equiv a \\pmod{n}$', tone: 'gold', tag: 'mod13-ex' }],
       },
@@ -601,7 +614,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       'Because a primitive root $g$ identifies the multiplicative group $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ with the additive group $\\mathbb{Z}/\\varphi(n)\\mathbb{Z}$, raising $x \\equiv g^{\\operatorname{ind}_g x}$ to the $k$-th power simply multiplies its index by $k$ modulo $\\varphi(n)$.\n\nTesting whether $a$ is a $k$-th power therefore reduces immediately to checking divisibility by $d = \\gcd(k, \\varphi(n))$.',
     steps: [
       {
-        label: '1. Linearize xᵏ ≡ a (mod n) Into ky ≡ b (mod φ(n)) via a Primitive Root',
+        label: '1. Linearize xᵏ ≡ a (mod n) via a Primitive Root',
         math: [
           'x \\equiv g^{\\operatorname{ind}_g x},\\; a \\equiv g^{\\operatorname{ind}_g a} \\pmod{n} \\quad \\bigl(\\operatorname{ind}_g x,\\; \\operatorname{ind}_g a \\in \\{0, \\dots, \\varphi(n) - 1\\}\\bigr)',
           'x^k \\equiv a \\pmod{n} \\iff g^{k\\operatorname{ind}_g x} \\equiv g^{\\operatorname{ind}_g a} \\pmod{n} \\iff k\\operatorname{ind}_g x \\equiv \\operatorname{ind}_g a \\pmod{\\varphi(n)}',
@@ -1035,24 +1048,24 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         whyMove: 'Convert Gauss’s overshoot count $n$ for $q \\bmod p$ into the parity of the floor sum $S(q, p) = \\sum_{x=1}^{(p-1)/2} \\lfloor qx/p \\rfloor$, turning the Legendre symbol $\\left(\\frac{q}{p}\\right)$ into a lattice-point count.',
         lines: [
           {
-            math: 'qx = p\\left\\lfloor \\frac{qx}{p} \\right\\rfloor + (qx \\bmod p) \\implies q\\sum_{x=1}^{(p-1)/2} x = p\\,S(q, p) + \\sum_{(qx \\bmod p) < p/2} (qx \\bmod p) + \\sum_{(qx \\bmod p) > p/2} (qx \\bmod p)',
-            reason: 'Summing the Division Algorithm across $1 \\le x \\le (p - 1)/2$ splits the least positive remainders $qx \\bmod p$ into the lower half ($< p/2$) and the $n$ overshoots ($> p/2$).',
+            math: 'qx = p\\left\\lfloor \\frac{qx}{p} \\right\\rfloor + r_x \\implies q\\sum_{x=1}^{(p-1)/2} x = p\\,S(q, p) + \\sum_{r_x < p/2} r_x + \\sum_{r_x > p/2} r_x',
+            reason: 'For $1 \\le x \\le (p - 1)/2$, let $r_x \\in \\{1, \\dots, p - 1\\}$ be the least positive remainder of $qx$ modulo $p$, so $qx = p\\lfloor qx/p \\rfloor + r_x$, and split the remainders across $p/2$.',
           },
           {
-            math: '\\sum_{x=1}^{(p-1)/2} x = \\sum_{(qx \\bmod p) < p/2} (qx \\bmod p) + \\sum_{(qx \\bmod p) > p/2} \\bigl(p - (qx \\bmod p)\\bigr) = np + \\sum_{(qx \\bmod p) < p/2} (qx \\bmod p) - \\sum_{(qx \\bmod p) > p/2} (qx \\bmod p)',
-            reason: 'By Gauss’s Lemma (Lem 9.13), folding the $n$ overshoots across $p/2$ permutes $\\{1, \\dots, (p - 1)/2\\}$, so their sum equals $\\sum_{x=1}^{(p-1)/2} x$ identically.',
+            math: '\\sum_{x=1}^{(p-1)/2} x = \\sum_{r_x < p/2} r_x + \\sum_{r_x > p/2} (p - r_x) = np + \\sum_{r_x < p/2} r_x - \\sum_{r_x > p/2} r_x',
+            reason: 'By Gauss’s Lemma (Lem 9.13), folding the $n$ overshoots $r_x > p/2$ via $p - r_x$ permutes $\\{1, \\dots, (p - 1)/2\\}$, so their sum equals $\\sum_{x=1}^{(p-1)/2} x$.',
           },
           {
-            math: '(q - 1)\\sum_{x=1}^{(p-1)/2} x = p\\,S(q, p) - np + 2\\sum_{(qx \\bmod p) > p/2} (qx \\bmod p) \\implies n \\equiv S(q, p) = \\sum_{x=1}^{(p-1)/2} \\left\\lfloor \\frac{qx}{p} \\right\\rfloor \\pmod{2}',
+            math: '(q - 1)\\sum_{x=1}^{(p-1)/2} x = p\\,S(q, p) - np + 2\\sum_{r_x > p/2} r_x \\implies n \\equiv S(q, p) = \\sum_{x=1}^{(p-1)/2} \\left\\lfloor \\frac{qx}{p} \\right\\rfloor \\pmod{2}',
             reason: 'Subtracting cancels the lower-half sum; since $p$ and $q$ are odd, $2 \\mid (q - 1)$ and $p \\equiv 1 \\pmod{2}$, yielding Eisenstein’s Parity Lemma.',
             highlight: true,
           },
         ],
         math: [
           'R := \\left\\{1, \\dots, \\frac{p-1}{2}\\right\\} \\times \\left\\{1, \\dots, \\frac{q-1}{2}\\right\\}, \\qquad S(q, p) := \\sum_{x=1}^{(p-1)/2} \\left\\lfloor \\frac{qx}{p} \\right\\rfloor',
-          '(q - 1)\\sum_{x=1}^{(p-1)/2} x = p\\,S(q, p) - np + 2\\sum_{(qx \\bmod p) > p/2} (qx \\bmod p) \\implies n \\equiv S(q, p) \\pmod{2}',
+          '(q - 1)\\sum_{x=1}^{(p-1)/2} x = p\\,S(q, p) - np + 2\\sum_{r_x > p/2} r_x \\implies n \\equiv S(q, p) \\pmod{2}',
         ],
-        note: 'Write $qx = p\\lfloor qx/p \\rfloor + (qx \\bmod p)$ for $1 \\le x \\le (p - 1)/2$ and split the remainders across $p/2$, with $n$ overshoots exceeding $p/2$ as in Lemma 9.13.\n\nSubtracting the folded-permutation sum cancels the lower-half remainders, and oddness of $p$ and $q$ forces $n \\equiv S(q, p) \\pmod{2}$. We now count the $|R| = \\frac{p-1}{2}\\cdot\\frac{q-1}{2}$ lattice points in $R$.',
+        note: 'Write $qx = p\\lfloor qx/p \\rfloor + r_x$ with $1 \\le r_x \\le p - 1$ for $1 \\le x \\le (p - 1)/2$ and split the remainders across $p/2$, with $n$ overshoots $r_x > p/2$ as in Lemma 9.13.\n\nSubtracting the folded-permutation sum cancels the lower-half remainders, and oddness of $p$ and $q$ forces $n \\equiv S(q, p) \\pmod{2}$. We now count the $|R| = \\frac{p-1}{2}\\cdot\\frac{q-1}{2}$ lattice points in $R$.',
         isKeyManipulation: true,
         tag: 'box',
         chips: [{ text: '$|R| = \\frac{p-1}{2}\\cdot\\frac{q-1}{2}$ and $n \\equiv S(q, p) \\pmod{2}$', tone: 'blue', tag: 'box' }],
@@ -1166,8 +1179,8 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
             whyMove: 'Record the exact $2$-variable circle counts $N_2(c)$ and $N_2(0)$ over $\\mathbb{F}_p$ so we can step the sphere dimension up by $2$ at a time via convolution.',
             lines: [
               {
-                math: '\\varepsilon := \\left(\\frac{-1}{p}\\right) = (-1)^{(p-1)/2}, \\qquad N_2(c) \\stackrel{\\text{Thm 9.23}}{=} p - \\varepsilon \\quad (c \\in \\mathbb{F}_p^\\times)',
-                reason: 'Theorem 9.23 fixes the circle point count $x^2 + y^2 \\equiv c \\pmod{p}$ at $p - \\varepsilon$ uniformly for every nonzero $c$.',
+                math: '\\varepsilon := \\left(\\frac{-1}{p}\\right) = (-1)^{(p-1)/2}, \\qquad N_2(c) = p - \\varepsilon \\quad (c \\in \\mathbb{F}_p^\\times)',
+                reason: 'Set $\\varepsilon = \\left(\\frac{-1}{p}\\right)$. By the circle point-count formula proved independently later in Thm 9.23 (from Thm 9.12 and Thm 9.14 alone), every nonzero $c \\in \\mathbb{F}_p^\\times$ gives $N_2(c) = p - \\varepsilon$ solutions to $x^2 + y^2 \\equiv c \\pmod{p}$.',
               },
               {
                 math: 'N_2(0) = p^2 - (p - 1)(p - \\varepsilon) = p + (p - 1)\\varepsilon = (p - \\varepsilon) + p\\varepsilon',
@@ -1179,7 +1192,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
               'N_n(a) := \\#\\{(x_1, \\dots, x_n) \\in \\mathbb{F}_p^n : x_1^2 + \\dots + x_n^2 \\equiv a \\pmod{p}\\}, \\qquad \\varepsilon := \\left(\\frac{-1}{p}\\right) = (-1)^{(p-1)/2}',
               'N_2(c) = p - \\varepsilon \\; (p \\nmid c), \\qquad N_2(0) = p^2 - (p - 1)(p - \\varepsilon) = p + (p - 1)\\varepsilon',
             ],
-            note: 'From Legendre character sums (Thm 9.23), every nonzero radius $c \\in \\mathbb{F}_p^\\times$ gives $N_2(c) = p - \\varepsilon$ circle points, and subtracting $(p - 1)(p - \\varepsilon)$ from all $p^2$ pairs yields $N_2(0) = p + (p - 1)\\varepsilon = (p - \\varepsilon) + p\\varepsilon$.',
+            note: 'By the circle point count proved independently later in Thm 9.23 (using only Thm 9.12 and Thm 9.14), every nonzero radius $c \\in \\mathbb{F}_p^\\times$ gives $N_2(c) = p - \\varepsilon$ circle points, and subtracting $(p - 1)(p - \\varepsilon)$ from all $p^2$ pairs yields $N_2(0) = p + (p - 1)\\varepsilon = (p - \\varepsilon) + p\\varepsilon$.',
             tag: 'leb-circle',
             chips: [{ text: '$N_2(c) = p - \\varepsilon$ ($c \\neq 0$)', tone: 'green', tag: 'leb-circle' }],
           },
@@ -1477,7 +1490,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\sum_{x=0}^{p-1} (\\frac{ax+b}{p}) = 0$ ($p \\nmid a$)', tone: 'blue', tag: 'char-lin' }],
       },
       {
-        label: '2. Quadratic Sum ∑ (x² + c / p) = −1 via Hyperbola Bijection uv ≡ c',
+        label: '2. Quadratic Sum ∑ (x² + c / p) = −1 via Hyperbola Bijection x₁y₁ ≡ c',
         math: [
           '\\#\\{(x, y) \\in \\mathbb{F}_p^2 : y^2 - x^2 \\equiv c \\pmod{p}\\} = \\sum_{x=0}^{p-1} \\left(1 + \\left(\\frac{x^2 + c}{p}\\right)\\right) = p + \\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right)',
           'x_1 := y - x,\\; y_1 := y + x \\; (p \\text{ odd}) \\implies x_1 y_1 \\equiv c \\pmod{p} \\implies p - 1 \\text{ points} \\implies \\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1',
@@ -1630,8 +1643,12 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Both coordinates lie in $[0, k]$, so their differences stay bounded in absolute value by $k < \\sqrt{p} < p$.',
           },
           {
-            math: 'x_1 = x_2 \\implies p \\mid (y_1 - y_2) \\implies y_1 = y_2 \\; (\\bot); \\qquad y_1 = y_2 \\implies p \\mid a(x_1 - x_2) \\implies x_1 = x_2 \\; (\\bot)',
-            reason: 'Since $p \\nmid a$ and $|x_1 - x_2|, |y_1 - y_2| < p$, zero difference in either slot forces $(x_1, y_1) = (x_2, y_2)$, impossible.',
+            math: 'x_1 = x_2 \\implies p \\mid (y_1 - y_2) \\implies y_1 = y_2 \\; (\\bot)',
+            reason: 'If $x_1 = x_2$, then $p \\mid (y_1 - y_2)$ with $|y_1 - y_2| < p$ forces $y_1 = y_2$, contradicting $(x_1, y_1) \\neq (x_2, y_2)$.',
+          },
+          {
+            math: 'y_1 = y_2 \\implies p \\mid a(x_1 - x_2) \\xRightarrow{p \\nmid a} p \\mid (x_1 - x_2) \\implies x_1 = x_2 \\; (\\bot)',
+            reason: 'Similarly, if $y_1 = y_2$, then $p \\nmid a$ and $|x_1 - x_2| < p$ force $x_1 = x_2$, again contradicting distinctness.',
           },
           {
             math: 'x_0 := x_1 - x_2,\\; y_0 := y_1 - y_2 \\; (x_1 > x_2 \\text{ WLOG}) \\implies 1 \\le x_0 < \\sqrt{p},\\; 1 \\le |y_0| < \\sqrt{p},\\; ax_0 \\equiv y_0 \\pmod{p}',
@@ -1641,7 +1658,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         ],
         math: [
           'ax_1 - y_1 \\equiv ax_2 - y_2 \\pmod{p} \\implies a(x_1 - x_2) \\equiv y_1 - y_2 \\pmod{p}',
-          'x_1 = x_2 \\implies p \\mid (y_1 - y_2) \\implies y_1 = y_2 \\; (\\bot); \\qquad x_0 := x_1 - x_2 \\in [1, k],\\; |y_0| := |y_1 - y_2| \\in [1, k]',
+          'x_0 := x_1 - x_2,\\; y_0 := y_1 - y_2 \\; (x_1 > x_2 \\text{ WLOG}) \\implies 1 \\le x_0 < \\sqrt{p},\\; 1 \\le |y_0| < \\sqrt{p},\\; ax_0 \\equiv y_0 \\pmod{p}',
         ],
         note: 'Since $|x_1 - x_2|, |y_1 - y_2| \\le k < \\sqrt{p} < p$ and $p \\nmid a$, neither $x_1 = x_2$ nor $y_1 = y_2$ can occur without forcing both pairs equal; swapping pairs if needed gives $1 \\le x_0 < \\sqrt{p}$, $1 \\le |y_0| < \\sqrt{p}$, and $ax_0 \\equiv y_0 \\pmod{p}$.',
         isKeyManipulation: true,
@@ -1759,8 +1776,12 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
                 reason: 'Primality of $p$ forbids $x = y - z$ ($p = (y + z)^2$) and $x = 2y$ ($p = 4y(y + z)$), so the three strict regions partition $S$ with $f \\circ f = \\operatorname{id}_S$.',
               },
               {
-                math: 'f(x, y, z) = (x, y, z) \\iff x = 2y - x \\iff x = y \\implies x(x + 4z) = p \\implies (x, y, z) = (1, 1, k) \\implies |S| \\equiv 1 \\pmod{2}',
-                reason: 'Only the middle branch can fix a triple, and primality of $p$ leaves $(1, 1, k)$ as the sole fixed point, proving $|S|$ is odd.',
+                math: 'f(x, y, z) = (x, y, z) \\iff x = 2y - x \\iff x = y \\implies x(x + 4z) = p',
+                reason: 'Only the middle branch can fix a triple, where $x = 2y - x$ forces $x = y$ and factors $p = x(x + 4z)$.',
+              },
+              {
+                math: 'x = 1,\\; x + 4z = p \\implies (x, y, z) = (1, 1, k) \\implies |S| \\equiv 1 \\pmod{2}',
+                reason: 'Because $p = 4k + 1$ is prime and $x + 4z > x \\ge 1$, the sole fixed point is $(1, 1, k)$; pairing all remaining triples shows $|S|$ is odd.',
                 highlight: true,
               },
             ],
@@ -1804,8 +1825,12 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
                 reason: 'Picking the smaller square root of $-1 \\pmod{p}$ keeps $x_0 \\le (p - 1)/2$ and guarantees $p \\mid (x_0^2 + 1^2)$.',
               },
               {
-                math: '0 < m_0 p = x_0^2 + 1 < \\frac{p^2}{4} + 1 < p^2 \\implies 1 \\le m_0 < p; \\qquad m := \\min\\{t \\ge 1 : tp = x^2 + y^2\\}',
-                reason: 'The set of positive multiples of $p$ representable as $x^2 + y^2$ is nonempty, so Well-Ordering picks a minimal $m \\in [1, p - 1]$.',
+                math: '0 < m_0 p = x_0^2 + 1 < \\frac{p^2}{4} + 1 < p^2 \\implies 1 \\le m_0 < p',
+                reason: 'Since $x_0 \\le (p - 1)/2$, the multiple $m_0 p = x_0^2 + 1$ lies strictly below $p^2$, giving $1 \\le m_0 < p$.',
+              },
+              {
+                math: 'm := \\min\\bigl\\{t \\ge 1 : \\exists\\, x, y \\in \\mathbb{Z},\\; tp = x^2 + y^2\\bigr\\} \\in [1, p - 1]',
+                reason: 'Because the set of positive multiples of $p$ representable as $x^2 + y^2$ is nonempty, Well-Ordering picks a minimal $m \\in [1, p - 1]$.',
                 highlight: true,
               },
             ],
@@ -1825,8 +1850,12 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
                 reason: 'Centering the remainders modulo $m$ preserves divisibility by $m$ while capping both squares at $m^2/4$.',
               },
               {
-                math: 'm\' = 0 \\implies m \\mid x, y \\implies m^2 \\mid mp \\implies m \\mid p \\; (\\bot); \\qquad 0 < m m\' \\le \\frac{m^2}{2} \\implies 1 \\le m\' \\le \\frac{m}{2} < m',
-                reason: 'Since $1 < m < p$ and $p$ is prime, $m$ cannot divide $p$, forcing $m\'$ to be a strictly positive integer smaller than $m$.',
+                math: 'm\' = 0 \\implies m \\mid x,\\; m \\mid y \\implies m^2 \\mid mp \\implies m \\mid p \\; (\\bot)',
+                reason: 'Since $1 < m < p$ and $p$ is prime, $m$ cannot divide $p$, ruling out $m\' = 0$.',
+              },
+              {
+                math: '0 < m m\' = u^2 + v^2 \\le \\frac{m^2}{4} + \\frac{m^2}{4} = \\frac{m^2}{2} \\implies 1 \\le m\' \\le \\frac{m}{2} < m',
+                reason: 'The half-modulus bounds $|u|, |v| \\le m/2$ therefore trap $m\'$ as a strictly smaller positive integer below $m$.',
                 highlight: true,
               },
             ],
@@ -1848,12 +1877,16 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
                 reason: 'Brahmagupta–Fibonacci expresses $m^2 m\' p$ as a sum of two integer squares built linearly from $(x, y)$ and $(u, v)$.',
               },
               {
-                math: 'xu + yv \\equiv x^2 + y^2 \\equiv 0,\\; xv - yu \\equiv xy - yx = 0 \\pmod{m} \\implies X := \\frac{xu + yv}{m},\\; Y := \\frac{xv - yu}{m} \\in \\mathbb{Z}',
-                reason: 'Because $u \\equiv x$ and $v \\equiv y \\pmod{m}$, both terms are divisible by $m$, so dividing by $m^2$ keeps $X, Y$ integral.',
+                math: 'xu + yv \\equiv x^2 + y^2 = mp \\equiv 0 \\pmod{m}, \\qquad xv - yu \\equiv xy - yx = 0 \\pmod{m}',
+                reason: 'Because $u \\equiv x$ and $v \\equiv y \\pmod{m}$, both $xu + yv$ and $xv - yu$ are divisible by $m$.',
               },
               {
-                math: 'X^2 + Y^2 = m\' p \\quad (1 \\le m\' < m) \\;\\; (\\bot) \\implies m = 1 \\implies p = x^2 + y^2',
-                reason: 'Finding a smaller positive multiple $m\' < m$ contradicts Well-Ordering, forcing $m = 1$ and completing Euler’s descent.',
+                math: 'X := \\frac{xu + yv}{m},\\; Y := \\frac{xv - yu}{m} \\in \\mathbb{Z} \\implies X^2 + Y^2 = m\' p',
+                reason: 'Dividing the Brahmagupta–Fibonacci identity by $m^2$ yields integer coordinates $(X, Y)$ representing $m\' p$.',
+              },
+              {
+                math: '1 \\le m\' < m \\text{ contradicts minimality of } m \\implies m = 1 \\implies p = x^2 + y^2',
+                reason: 'A smaller positive multiple $m\' < m$ contradicts Well-Ordering, forcing $m = 1$ and completing Euler’s descent.',
                 highlight: true,
               },
             ],

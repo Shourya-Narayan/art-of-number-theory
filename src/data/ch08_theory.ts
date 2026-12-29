@@ -231,7 +231,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
           },
         ],
         math: ['v_p(a_{i_0}) < 0 \\implies v_p\\!\\left(\\sum_{i=1}^m a_i\\right) < 0 \\implies \\sum_{i=1}^m a_i \\notin \\mathbb{Z}_{(p)} \\supseteq \\mathbb{Z}'],
-        note: 'Every integer satisfies $v_p \\ge 0$, so a single negative unique minimum rules out integrality immediately (used in WE 8.13, Lem 8.8, L1.5, L2.3, and L3.1).',
+        note: 'Every integer satisfies $v_p \\ge 0$, so a negative unique minimum rules out integrality immediately (used in WE 8.13 and L3.1, while the exact valuation lock is used later in Lem 8.8, L1.5, and L2.3).',
         tag: 'nonint',
         chips: [{ text: 'Unique $v_p < 0 \\implies \\text{sum} \\notin \\mathbb{Z}$', tone: 'gold', tag: 'nonint' }],
       },
@@ -740,7 +740,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Sum form via y ↦ −y (odd n only) & precondition fallback',
-        whyMove: 'Map $y \\mapsto -y$ for odd $n$ to convert $x^n + y^n$ into a difference, and handle $p \\nmid (x - y)$ by grouping powers into blocks of multiplicative order $d = \\operatorname{ord}_p(xy^{-1})$.',
+        whyMove: 'Map $y \\mapsto -y$ for odd $n$ to convert $x^n + y^n$ into a difference, and handle $p \\nmid (x - y)$ by grouping powers into blocks of the least positive exponent $d$ with $x^d \\equiv y^d \\pmod{p}$.',
         lines: [
           {
             math: 'n \\text{ odd},\\; p \\mid (x + y) \\implies v_p(x^n + y^n) = v_p\\bigl(x^n - (-y)^n\\bigr) = v_p(x + y) + v_p(n)',
@@ -748,15 +748,15 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
             highlight: true,
           },
           {
-            math: 'p \\nmid (x - y),\\; d := \\operatorname{ord}_p(xy^{-1}): \\quad d \\nmid n \\Rightarrow v_p = 0, \\quad d \\mid n \\Rightarrow v_p(x^n - y^n) = v_p(x^d - y^d) + v_p(n/d)',
-            reason: 'Grouping $(x^d)^{n/d} - (y^d)^{n/d}$ restores $p \\mid (x^d - y^d)$ whenever $d \\mid n$, while $d \\nmid n$ rules out divisibility by $p$.',
+            math: 'p \\nmid (x - y),\\; d := \\min\\{k \\ge 1 : x^k \\equiv y^k \\pmod{p}\\}: \\quad d \\nmid n \\Rightarrow v_p = 0, \\quad d \\mid n \\Rightarrow v_p(x^n - y^n) = v_p(x^d - y^d) + v_p(n/d)',
+            reason: 'Fermat’s Little Theorem (Thm 5.1) and Well-Ordering (Def 1.1) yield such a least $d$; dividing $n = qd + r$ shows $p \\mid (x^n - y^n) \\iff d \\mid n$, where $(x^d)^{n/d} - (y^d)^{n/d}$ restores LTE.',
           },
         ],
         math: [
           'n \\text{ odd},\\; p \\mid x + y \\implies v_p(x^n + y^n) = v_p\\bigl(x^n - (-y)^n\\bigr) = v_p(x + y) + v_p(n)',
-          '\\text{Fallback when } p \\nmid x - y: \\; d = \\operatorname{ord}_p(xy^{-1}); \\; d \\nmid n \\Rightarrow v_p = 0, \\text{ else lift } (x^d)^{n/d} - (y^d)^{n/d}',
+          '\\text{Fallback when } p \\nmid x - y: \\; d := \\min\\{k \\ge 1 : x^k \\equiv y^k \\pmod{p}\\}; \\; d \\nmid n \\Rightarrow v_p = 0, \\text{ else lift } (x^d)^{n/d} - (y^d)^{n/d}',
         ],
-        note: 'When $p \\nmid (x - y)$, let $y^{-1}$ be the modular inverse of $y \\pmod{p}$ (Thm 4.5) and set $d = \\operatorname{ord}_p(xy^{-1})$ (Ch. 9 Def 9.1). If $d \\nmid n$, then $p \\nmid (x^n - y^n)$; if $d \\mid n$, then $p \\mid (x^d - y^d)$ restores LTE.\n\nQuick checks: $v_3(10^{27} - 1) = 2 + 3 = 5$, $v_5(3^{100} + 2^{100}) = 0$ because $100$ is even, and $v_5(3^{12} - 1) = v_5(81^3 - 1) = v_5(80) + v_5(3) = 1$.',
+        note: 'When $p \\nmid (x - y)$, $x^{p-1} \\equiv 1 \\equiv y^{p-1} \\pmod{p}$ (Thm 5.1) and Well-Ordering (Def 1.1) yield a least positive exponent $d$ with $x^d \\equiv y^d \\pmod{p}$ (the order $\\operatorname{ord}_p(xy^{-1})$, formalized later in Ch. 9, Def 9.1). Writing $n = qd + r$ gives $p \\mid (x^n - y^n) \\iff d \\mid n$, where $p \\mid (x^d - y^d)$ restores LTE.\n\nQuick checks: $v_3(10^{27} - 1) = 2 + 3 = 5$, $v_5(3^{100} + 2^{100}) = 0$ because $100$ is even, and $v_5(3^{12} - 1) = v_5(81^3 - 1) = v_5(80) + v_5(3) = 1$.',
         isKeyManipulation: true,
         tag: 'result',
         chips: [{ text: 'Sum LTE requires odd $n$', tone: 'gold', tag: 'result' }],
@@ -776,7 +776,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
                 reason: 'Because $p \\nmid m$ and $p \\nmid y$, the geometric cofactor has valuation $0$, reducing to $v_p(x^{p^e} - y^{p^e})$.',
               },
               {
-                math: 'x \\neq y \\implies x = y + k p^\\alpha \\qquad \\bigl(\\alpha := v_p(x - y) \\ge 1,\\; p \\nmid k\\bigr)',
+                math: 'x \\neq y \\implies x = y + k p^\\alpha \\qquad \\bigl(\\alpha = v_p(x - y) \\ge 1,\\; p \\nmid k\\bigr)',
                 reason: 'Isolating the unit $k$ and exact exponent $\\alpha$ tracks every power of $p$ inside $(y + k p^\\alpha)^p - y^p$.',
                 highlight: true,
               },
@@ -874,7 +874,10 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Strong condition 4 | x − y restores exact +1 squaring lift',
-        math: ['4 \\mid x - y \\implies x + y \\equiv 2y \\equiv 2 \\pmod{4} \\implies v_2(x + y) = 1 \\implies v_2(x^2 - y^2) = v_2(x - y) + 1 \\implies v_2(x^n - y^n) = v_2(x - y) + v_2(n)'],
+        math: [
+          '4 \\mid (x - y) \\implies x + y \\equiv 2y \\equiv 2 \\pmod{4} \\implies v_2(x + y) = 1',
+          'v_2(x^2 - y^2) = v_2(x - y) + v_2(x + y) = v_2(x - y) + 1 \\implies v_2(x^n - y^n) = v_2(x - y) + v_2(n)',
+        ],
         note: 'Since $4 \\mid (x - y)$ implies $4 \\mid (x^2 - y^2)$, induction on $e = v_2(n)$ gives $v_2(x^{2^e} - y^{2^e}) = v_2(x - y) + e$, and stripping the odd factor $m = n/2^e$ via Step 1 completes Part (1).',
         isKeyManipulation: true,
         tag: 'p2-strong',
@@ -956,14 +959,19 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Squaring gives $(ab^{-1})^{2n} \\equiv 1$, while odd $p$ keeps $-1 \\not\\equiv 1 \\pmod{p}$, forcing $d$ to be even.',
           },
           {
-            math: '\\bigl((ab^{-1})^k\\bigr)^2 \\equiv 1,\\; (ab^{-1})^k \\not\\equiv 1 \\implies (ab^{-1})^k \\equiv -1 \\implies p \\mid (a^k + b^k) \\implies k = n \\implies p \\equiv 1 \\pmod{2n}',
-            reason: 'Primitivity forces $k = n$, locking $\\operatorname{ord}_p(ab^{-1}) = 2n \\mid (p - 1)$.',
+            math: '\\bigl((ab^{-1})^k\\bigr)^2 \\equiv 1,\\; (ab^{-1})^k \\not\\equiv 1 \\implies (ab^{-1})^k \\equiv -1 \\pmod{p} \\implies p \\mid (a^k + b^k)',
+            reason: 'Because $p$ is prime, the only non-$1$ square root of $1$ modulo $p$ is $-1$, so multiplying by $b^k$ gives $p \\mid (a^k + b^k)$.',
+          },
+          {
+            math: 'p \\mid (a^k + b^k) \\; (k \\le n) \\implies k = n,\\; \\operatorname{ord}_p(ab^{-1}) = 2n \\implies p \\equiv 1 \\pmod{2n}',
+            reason: 'Primitivity rules out $k < n$, locking $\\operatorname{ord}_p(ab^{-1}) = 2n$ and hence $p \\equiv 1 \\pmod{2n}$ by Fermat’s Little Theorem.',
             highlight: true,
           },
         ],
         math: [
           'p \\mid (a^n + b^n) \\text{ primitive } (n \\ge 2) \\implies p \\text{ odd},\\; (ab^{-1})^n \\equiv -1 \\pmod{p},\\; (ab^{-1})^{2n} \\equiv 1 \\pmod{p}',
-          'd := \\operatorname{ord}_p(ab^{-1}) \\mid 2n,\\; d \\nmid n \\implies v_2(d) = v_2(2n) \\ge 1 \\implies d = 2k,\\; (ab^{-1})^k \\equiv -1 \\implies k = n \\implies p \\equiv 1 \\pmod{2n}',
+          'd := \\operatorname{ord}_p(ab^{-1}) \\mid 2n,\\; d \\nmid n \\implies v_2(d) = v_2(2n) \\ge 1 \\implies d = 2k \\; (k \\mid n)',
+          '(ab^{-1})^k \\equiv -1 \\pmod{p} \\implies p \\mid (a^k + b^k) \\implies k = n,\\; d = 2n \\implies p \\equiv 1 \\pmod{2n}',
         ],
         note: 'First, $p \\nmid b$ by $\\gcd(a, b) = 1$. Also $p = 2$ cannot be primitive for $n \\ge 2$: if $2 \\mid (a^n + b^n)$, then $a$ and $b$ are both odd, so $2 \\mid (a + b)$ already at $k = 1$.\n\nSince $p$ is odd, $-1 \\not\\equiv 1 \\pmod{p}$, so $d := \\operatorname{ord}_p(ab^{-1})$ divides $2n$ without dividing $n$, forcing $v_2(d) = v_2(2n) \\ge 1$.\n\nWrite $d = 2k$ with $k \\mid n$. Then $((ab^{-1})^k)^2 \\equiv 1$ while $(ab^{-1})^k \\not\\equiv 1$, so $(ab^{-1})^k \\equiv -1 \\pmod{p}$ and $p \\mid (a^k + b^k)$. Primitivity forces $k = n$, giving $d = 2n \\mid (p - 1)$.',
         tag: 'ord-sum',
@@ -1054,7 +1062,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
           '\\frac{4^n}{2n} \\le \\binom{2n}{n} = \\prod_{p \\le \\sqrt{2n}} p^{v_p} \\cdot \\prod_{\\sqrt{2n} < p \\le \\frac{2}{3}n} p^{v_p} < (2n)^{\\pi(\\sqrt{2n})} \\cdot \\prod_{p \\le \\lfloor 2n/3 \\rfloor} p < (2n)^{\\sqrt{2n}} \\cdot 4^{2n/3}',
           '4^{n/3} < (2n)^{\\sqrt{2n} + 1} \\iff \\frac{2n}{3} < (\\sqrt{2n} + 1)\\log_2(2n) \\quad (\\text{impossible for } n \\ge 468)',
         ],
-        note: 'Because $1$ is not prime, $\\pi(\\sqrt{2n}) < \\sqrt{2n}$, while Chebyshev’s bound (Ch. 2 L3.4) gives $\\prod_{p \\le \\lfloor 2n/3 \\rfloor} p < 4^{\\lfloor 2n/3 \\rfloor} \\le 4^{2n/3}$. Taking $\\log_2$ reduces the contradiction bound to $\\frac{2n}{3} < (\\sqrt{2n} + 1)\\log_2(2n)$.\n\nAt $n = 468$, $\\frac{2n}{3} = 312 > 311.84 \\approx (\\sqrt{936} + 1)\\log_2(936)$. For $n \\ge 468$, setting $k := \\lfloor \\sqrt{2n}/2 \\rfloor \\ge 15$ gives $2n + 2 \\le 4(k + 1)^2 + 1 < 2^k \\le 2^{\\sqrt{2n}/2}$, so each step $n \\to n + 1$ increases the right side by less than $\\frac{1}{2} + \\frac{1}{6} = \\frac{2}{3}$, sealing the contradiction.',
+        note: 'Because $1$ is not prime, $\\pi(\\sqrt{2n}) < \\sqrt{2n}$, while Chebyshev’s bound (Ch. 2 L3.4) gives $\\prod_{p \\le \\lfloor 2n/3 \\rfloor} p < 4^{\\lfloor 2n/3 \\rfloor} \\le 4^{2n/3}$. Taking $\\log_2$ reduces the contradiction bound to $\\frac{2n}{3} < (\\sqrt{2n} + 1)\\log_2(2n)$.\n\nAt $n = 468$, $\\frac{2n}{3} = 312 > 311.85 \\approx (\\sqrt{936} + 1)\\log_2(936)$. For $n \\ge 468$, setting $k := \\lfloor \\sqrt{2n}/2 \\rfloor \\ge 15$ gives $2n + 2 \\le 4(k + 1)^2 < 2^k \\le 2^{\\sqrt{2n}/2}$, so each step $n \\to n + 1$ increases the right side by less than $\\frac{1}{2} + \\frac{1}{6} = \\frac{2}{3}$, sealing the contradiction.',
         isKeyManipulation: true,
         tag: 'asymptotic',
         chips: [{ text: '$4^{n/3} > (2n)^{\\sqrt{2n}+1}$ for $n \\ge 468$', tone: 'violet', tag: 'asymptotic' }],

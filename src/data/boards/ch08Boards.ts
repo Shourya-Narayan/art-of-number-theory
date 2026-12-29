@@ -24,7 +24,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: 'n \\in \\mathbb{Z} \\setminus \\{0\\}', tone: 'blue' },
             { type: 'connector', text: '→', tone: 'accent' },
-            { type: 'pill', math: 'v_p(n) = k \\iff p^k \\parallel n \\iff p^k \\mid n \\;\\land\\; p^{k+1} \\nmid n', tone: 'green' },
+            { type: 'pill', math: '\\exists!\\, k \\in \\mathbb{Z}_{\\ge 0}:\\; v_p(n) = k \\iff p^k \\parallel n \\iff p^k \\mid n \\;\\land\\; p^{k+1} \\nmid n', tone: 'green' },
           ],
         },
         {
@@ -32,7 +32,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           title: 'Rational Extension',
           highlight: true,
           parts: [
-            { type: 'pill', math: 'r = \\frac{a}{b} \\in \\mathbb{Q}^\\times', tone: 'blue' },
+            { type: 'pill', math: 'r = \\frac{a}{b} \\in \\mathbb{Q}^\\times \\; (a, b \\in \\mathbb{Z} \\setminus \\{0\\})', tone: 'blue' },
             { type: 'connector', text: '→', tone: 'accent' },
             { type: 'pill', math: 'v_p\\!\\left(\\frac{a}{b}\\right) := v_p(a) - v_p(b) \\in \\mathbb{Z}', tone: 'gold' },
           ],
@@ -134,7 +134,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'v_p(r) \\ge 0 \\iff v_p(a) \\ge v_p(b) \\iff k = v_p(b) \\iff p \\nmid \\frac{b}{p^k}',
-              reason: 'Therefore $r \\in \\mathbb{Z}_{(p)}$ if and only if $r$ admits a fraction representation whose denominator is coprime to $p$.',
+              reason: 'Thus $v_p(r) \\ge 0$ produces a fraction with denominator coprime to $p$; conversely, any fraction $c/d$ with $p \\nmid d$ has $v_p(r) = v_p(c) - 0 \\ge 0$.',
               highlight: true,
             },
           ],
@@ -144,8 +144,8 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Write any nonzero rational $r$ in lowest terms $a/b$ ($b > 0$, $\\gcd(a, b) = 1$) so any prime factor $p \\mid b$ cannot cancel with $a$ and forces $v_p(r) < 0$.',
           lines: [
             {
-              math: 'r \\in \\mathbb{Z} \\implies r = \\frac{r}{1} \\implies v_p(r) = v_p(r) - 0 \\ge 0 \\; (\\forall\\, p) \\implies \\mathbb{Z} \\subseteq \\bigcap_{p \\text{ prime}} \\mathbb{Z}_{(p)}',
-              reason: 'Every integer already has denominator $1$, which is divisible by no prime $p$.',
+              math: 'r \\in \\mathbb{Z} \\implies r = \\frac{r}{1} \\implies v_p(r) \\ge 0 \\; (\\forall\\, p) \\implies \\mathbb{Z} \\subseteq \\bigcap_{p \\text{ prime}} \\mathbb{Z}_{(p)}',
+              reason: 'Every integer (including $0$, where $v_p(0) = +\\infty \\ge 0$) already has denominator $1$, which is divisible by no prime $p$.',
             },
             {
               math: 'r = \\frac{a}{b} \\; (b > 0,\\; \\gcd(a, b) = 1),\\; b > 1 \\implies \\exists\\, p \\mid b \\implies p \\nmid a \\implies v_p(r) = 0 - v_p(b) < 0',
@@ -188,7 +188,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             { type: 'connector', text: '·' },
             { type: 'pill', math: 'v_p(-a) = v_p(a)', tone: 'violet' },
             { type: 'connector', text: '·' },
-            { type: 'pill', math: 'v_p(a/b) = v_p(a) - v_p(b),\\; v_p(a^k) = k\\,v_p(a)', tone: 'green' },
+            { type: 'pill', math: 'a, b \\in \\mathbb{Q}^\\times:\\; v_p(a/b) = v_p(a) - v_p(b),\\; v_p(a^k) = k\\,v_p(a)', tone: 'green' },
           ],
         },
         {
@@ -196,9 +196,9 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           title: 'Divisibility & Rational $k$-th Powers',
           highlight: true,
           parts: [
-            { type: 'pill', math: '\\frac{b}{a} \\in \\mathbb{Z} \\iff \\forall p,\\; v_p(a) \\le v_p(b)', tone: 'gold' },
+            { type: 'pill', math: 'a, b \\in \\mathbb{Q}^\\times:\\; \\frac{b}{a} \\in \\mathbb{Z} \\iff \\forall p,\\; v_p(a) \\le v_p(b)', tone: 'gold' },
             { type: 'connector', text: '&' },
-            { type: 'pill', math: 'a \\text{ is a } k\\text{-th power in } \\mathbb{Q} \\; (a > 0 \\text{ if } 2 \\mid k) \\iff \\forall p,\\; k \\mid v_p(a)', tone: 'blue' },
+            { type: 'pill', math: 'a \\in \\mathbb{Q}^\\times \\text{ is a } k\\text{-th power } (k \\ge 1) \\iff (2 \\mid k \\Rightarrow a > 0) \\;\\land\\; \\forall p,\\; k \\mid v_p(a)', tone: 'blue' },
           ],
         },
         {
@@ -318,7 +318,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Since $(-1)^2 = 1$ has valuation $0$, negation leaves every valuation invariant.',
             },
             {
-              math: 'v_p(b^{-1}) = -v_p(b) \\implies v_p(a/b) = v_p(a) - v_p(b); \\qquad v_p(a^k) = k\\,v_p(a) \\; (\\forall\\, k \\in \\mathbb{Z})',
+              math: 'a, b \\in \\mathbb{Q}^\\times:\\; v_p(b^{-1}) = -v_p(b) \\implies v_p(a/b) = v_p(a) - v_p(b); \\qquad v_p(a^k) = k\\,v_p(a) \\; (\\forall\\, k \\in \\mathbb{Z})',
               reason: 'Setting $k = 0$ gives $v_p(1) = 0$, induction handles $k > 0$, and $a^{-k} = (a^k)^{-1}$ handles $k < 0$.',
               highlight: true,
             },
@@ -329,7 +329,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Invoke Def 8.1(d) to turn $b/a \\in \\mathbb{Z}$ into $v_p(b/a) \\ge 0$ for all primes $p$, and rebuild a rational $k$-th root $a_0$ directly from its finite prime-exponent vector.',
           lines: [
             {
-              math: '\\frac{b}{a} \\in \\mathbb{Z} \\iff \\forall p,\\; v_p\\!\\left(\\frac{b}{a}\\right) \\ge 0 \\iff \\forall p,\\; v_p(a) \\le v_p(b)',
+              math: 'a, b \\in \\mathbb{Q}^\\times:\\; \\frac{b}{a} \\in \\mathbb{Z} \\iff \\forall p,\\; v_p\\!\\left(\\frac{b}{a}\\right) \\ge 0 \\iff \\forall p,\\; v_p(a) \\le v_p(b)',
               reason: 'Def 8.1(d) equates integrality with having nonnegative valuation at every prime $p$.',
             },
             {
@@ -337,7 +337,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Necessity follows immediately from Part (1), with $a = a_0^k > 0$ automatically when $k$ is even.',
             },
             {
-              math: '\\bigl(\\forall p,\\; k \\mid v_p(a)\\bigr) \\implies a_0 := \\operatorname{sgn}(a)\\prod_{p} p^{v_p(a)/k} \\in \\mathbb{Q}^\\times \\implies a_0^k = a',
+              math: 'a_0 := \\operatorname{sgn}(a)\\prod_{p} p^{v_p(a)/k}; \\qquad (2 \\mid k \\Rightarrow a > 0) \\;\\land\\; \\bigl(\\forall p,\\; k \\mid v_p(a)\\bigr) \\implies a_0 \\in \\mathbb{Q}^\\times,\\; a_0^k = a',
               reason: 'Only finitely many primes have $v_p(a) \\neq 0$, so $a_0$ is a finite product; $a > 0$ ensures $\\operatorname{sgn}(a)^k = \\operatorname{sgn}(a)$ when $k$ is even.',
               highlight: true,
             },
@@ -459,10 +459,10 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'a = 0 \\implies v_p(0 + b) = v_p(b) = \\min(+\\infty, v_p(b))',
-              reason: 'If $a = 0$ (or symmetrically $b = 0$), both the inequality and strict equality hold by $v_p(0) = +\\infty$.',
+              reason: 'If $a = 0$ (or symmetrically $b = 0$), both the inequality and strict equality hold directly on all of $\\mathbb{Q}$ via $v_p(0) = +\\infty$.',
             },
             {
-              math: 'a = p^\\alpha a_0,\\; b = p^\\beta b_0 \\in \\mathbb{Z} \\setminus \\{0\\} \\; (\\alpha \\le \\beta,\\; p \\nmid a_0, b_0) \\implies a + b = p^\\alpha\\bigl(a_0 + p^{\\beta - \\alpha} b_0\\bigr)',
+              math: 'a = p^\\alpha a_0,\\; b = p^\\beta b_0 \\in \\mathbb{Z} \\setminus \\{0\\} \\; (\\text{WLOG } \\alpha \\le \\beta,\\; p \\nmid a_0, b_0) \\implies a + b = p^\\alpha\\bigl(a_0 + p^{\\beta - \\alpha} b_0\\bigr)',
               reason: 'Since $\\beta - \\alpha \\ge 0$, the bracketed cofactor is an integer, so $p^\\alpha \\mid (a + b)$ and $v_p(a + b) \\ge \\alpha$ (even if $a + b = 0$).',
               highlight: true,
             },
@@ -489,7 +489,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'd \\in \\mathbb{Z}_{>0},\\; da, db \\in \\mathbb{Z} \\implies v_p(a + b) = v_p(da + db) - v_p(d) \\ge \\min\\bigl(v_p(da), v_p(db)\\bigr) - v_p(d)',
-              reason: 'By Def 8.1(b) and Step 1, clearing the denominator $d$ transfers the integer inequality directly to $\\mathbb{Q}$.',
+              reason: 'By Thm 8.2(1) and Step 1, clearing the denominator $d$ transfers the integer inequality to $\\mathbb{Q}$ (including $a + b = 0$, where both sides are $+\\infty$).',
             },
             {
               math: '\\min\\bigl(v_p(da), v_p(db)\\bigr) - v_p(d) = \\min\\bigl(v_p(a), v_p(b)\\bigr); \\qquad v_p(a) \\neq v_p(b) \\iff v_p(da) \\neq v_p(db)',
@@ -610,7 +610,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Deduce cofactor valuation $0$ from $p \\nmid n$ and $p \\nmid x$',
-          whyMove: 'Use Euclid’s Lemma (Thm 1.8(d)) on the product $n x^{n-1}$ so neither factor can supply $p$, pinning $p \\nmid \\sum_{j=0}^{n-1} x^{n-1-j} y^j$ for every prime $p$ including $p = 2$.',
+          whyMove: 'Use Euclid’s Lemma for primes (Lem 2.6) on the product $n x^{n-1}$ so neither factor can supply $p$, pinning $p \\nmid \\sum_{j=0}^{n-1} x^{n-1-j} y^j$ for every prime $p$ including $p = 2$.',
           lines: [
             {
               math: 'p \\nmid n \\;\\land\\; p \\nmid x \\implies p \\nmid n x^{n-1} \\implies \\sum_{j=0}^{n-1} x^{n-1-j} y^j \\not\\equiv 0 \\pmod{p}',
@@ -849,6 +849,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
+      caption: 'For odd $x, y$, both $2 \\mid (x - y)$ and $2 \\mid (x + y)$ hold automatically, with one divisible by $4$ and the other congruent to $2 \\pmod{4}$.',
     },
     visualLab: {
       kind: 'property-grid',
@@ -1057,7 +1058,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         { cells: ['Middle gap: $(12, 18]$', '$13, 17$', '$v_{13} = 0,\\; v_{17} = 0$', '$1$', '$\\lfloor 36/p \\rfloor - 2\\lfloor 18/p \\rfloor = 2 - 2 = 0$'], highlight: true },
         { cells: ['Bertrand: $(18, 36]$', '$19, 23, 29, 31$', '$v_p = 1$ for each', '$392863$', 'Must be nonempty once $n \\ge 468$'], highlight: true },
       ],
-      footer: 'Multiplying the four zones gives $300 \\cdot 77 \\cdot 1 \\cdot 392863 = 9075135300 = \\binom{36}{18}$, with over $99.9\\%$ of the factor weight carried by the Bertrand primes.',
+      footer: 'Multiplying the four zones gives $300 \\cdot 77 \\cdot 1 \\cdot 392863 = 9075135300 = \\binom{36}{18}$, with the Bertrand primes $19, 23, 29, 31$ contributing $392863$, over $17$ times the product $300 \\cdot 77 = 23100$ of all smaller prime powers combined.',
     },
     example: {
       heading: 'Verify middle-gap cancellation at $n = 18$ and test Landau’s chain at $n = 200$:',
@@ -1134,12 +1135,12 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               highlight: true,
             },
             {
-              math: '4^{n/3} < (2n)^{\\sqrt{2n} + 1} \\iff \\frac{2n}{3} < (\\sqrt{2n} + 1)\\log_2(2n); \\qquad n = 468:\\; 312 > 311.84 \\approx (\\sqrt{936} + 1)\\log_2(936)',
+              math: '4^{n/3} < (2n)^{\\sqrt{2n} + 1} \\iff \\frac{2n}{3} < (\\sqrt{2n} + 1)\\log_2(2n); \\qquad n = 468:\\; 312 > 311.85 \\approx (\\sqrt{936} + 1)\\log_2(936)',
               reason: 'Taking $\\log_2$ turns the contradiction bound into $\\frac{2n}{3} < (\\sqrt{2n} + 1)\\log_2(2n)$, which already fails at $n = 468$.',
             },
             {
               math: 'n \\ge 468:\\; (\\sqrt{2n+2} - \\sqrt{2n})\\log_2(2n+2) + (\\sqrt{2n}+1)\\log_2\\!\\left(1 + \\frac{1}{n}\\right) < \\frac{1}{2} + \\frac{1}{6} = \\frac{2}{3} \\; (\\bot)',
-              reason: 'With $k := \\lfloor \\sqrt{2n}/2 \\rfloor \\ge 15$, $2n + 2 \\le 4(k + 1)^2 + 1 < 2^k \\le 2^{\\sqrt{2n}/2}$ bounds the first increment below $\\frac{1}{2}$; $(1 + 1/n)^n < 4$ and $12(\\sqrt{2n} + 1) < n$ bound the second below $\\frac{1}{6}$, so $\\frac{2n}{3}$ stays strictly larger for all $n \\ge 468$.',
+              reason: 'With $k := \\lfloor \\sqrt{2n}/2 \\rfloor \\ge 15$, $2n + 2 \\le 4(k + 1)^2 < 2^k \\le 2^{\\sqrt{2n}/2}$ bounds the first increment below $\\frac{1}{2}$; $(1 + 1/n)^n < 4$ and $12(\\sqrt{2n} + 1) < n$ bound the second below $\\frac{1}{6}$, so $\\frac{2n}{3}$ stays strictly larger for all $n \\ge 468$.',
               highlight: true,
             },
           ],

@@ -9,6 +9,8 @@ import {
 
 test('resolveNumberedReference resolves Theorems, Lemmas, Definitions, Worked Examples, and Bridges', () => {
   assert.equal(resolveNumberedReference('Theorem', '5.1')?.id, 'thm-5.1');
+  assert.equal(resolveNumberedReference('Theorem', '1.2a')?.id, 'thm-1.2a');
+  assert.equal(resolveNumberedReference('Thm', '1.2b')?.id, 'thm-1.2b');
   assert.equal(resolveNumberedReference('Thm.', '9.15')?.id, 'thm-9.15');
   assert.equal(resolveNumberedReference('Lemma', '2.6')?.id, 'lem-2.6');
   assert.equal(resolveNumberedReference('Lem', '4.9')?.id, 'lem-4.9');
@@ -22,6 +24,21 @@ test('resolveNumberedReference resolves Theorems, Lemmas, Definitions, Worked Ex
   // Unknown numbers (both valid chapter and out-of-range chapter) return undefined
   assert.equal(resolveNumberedReference('Theorem', '2.99'), undefined);
   assert.equal(resolveNumberedReference('Theorem', '99.9'), undefined);
+});
+
+test('tokenizeTheoremLinks links alphanumeric IDs accurately and ignores external textbook numbers', () => {
+  const input =
+    'Apply Thm 1.2a and Thm 1.2b (not Burton Thm 2.4, Burton Thm 14.5, MONT Lem 7.4.1, or MONT §8.7 Thm 8.7.1).';
+  const segs = tokenizeTheoremLinks(input);
+  assert.equal(segs.map((s) => s.text).join(''), input);
+  const links = segs.filter((s) => s.type === 'link');
+  assert.deepEqual(
+    links.map((l) => [l.text, `${l.item.chapter}/${l.item.id}`]),
+    [
+      ['Thm 1.2a', '1/thm-1.2a'],
+      ['Thm 1.2b', '1/thm-1.2b'],
+    ]
+  );
 });
 
 test('numbered links preserve every exact prefix and never guess among shared numbers', () => {

@@ -17,9 +17,9 @@ export function getTheoremItemKey(item: Pick<ProofSummary, 'chapter' | 'id'>): C
 
 const UNIQUE_ITEM_BY_NUMBER = new Map<string, ProofSummary | undefined>();
 for (const item of ALL_PROOF_ITEMS) {
-  const dottedMatch = item.id.match(/^(?:thm|lem|def|we|bridge)-(\d+\.\d+)$/i);
+  const dottedMatch = item.id.match(/^(?:thm|lem|def|we|bridge)-(\d+\.\d+[a-z]?)$/i);
   if (!dottedMatch) continue;
-  const number = dottedMatch[1];
+  const number = dottedMatch[1].toLowerCase();
   UNIQUE_ITEM_BY_NUMBER.set(number, UNIQUE_ITEM_BY_NUMBER.has(number) ? undefined : item);
 }
 
@@ -44,17 +44,18 @@ export function resolveNumberedReference(
   prefixWord: string,
   numStr: string
 ): ProofSummary | undefined {
-  const dot = numStr.indexOf('.');
+  const normNum = numStr.trim().toLowerCase();
+  const dot = normNum.indexOf('.');
   if (dot <= 0) return undefined;
-  const ch = Number(numStr.slice(0, dot));
+  const ch = Number(normNum.slice(0, dot));
   if (!Number.isInteger(ch) || ch < 1 || ch > 12) return undefined;
 
   const prefix = prefixFromWord(prefixWord);
-  const direct = getExactItem(ch, `${prefix}-${numStr}`);
+  const direct = getExactItem(ch, `${prefix}-${normNum}`);
   if (direct) return direct;
 
   // Fallback if prose wrote e.g. "Theorem 2.6" for "lem-2.6"
-  const uniqueItem = UNIQUE_ITEM_BY_NUMBER.get(numStr);
+  const uniqueItem = UNIQUE_ITEM_BY_NUMBER.get(normNum);
   return uniqueItem?.chapter === ch ? uniqueItem : undefined;
 }
 
@@ -290,10 +291,12 @@ function buildPrefixFactoredPattern(phrases: string[]): string {
 const COMBINED_NAMED_CI_RE = new RegExp(buildPrefixFactoredPattern(ciBranches), 'gi');
 const COMBINED_ACRONYM_RE = new RegExp(`\\b(?:${csBranches.join('|')})\\b`, 'g');
 
-// Explicit numbered reference pattern (supports singular, plural, abbreviations, and compound lists)
+// Explicit numbered reference pattern (supports singular, plural, abbreviations, alphanumeric IDs like 1.2a, and compound lists)
 const NUMBERED_REF_RE =
-  /\b(Theorems?|Thms?\.?|Lemmas?|Lems?\.?|Definitions?|Defs?\.?|Worked Examples?|WE|Foundation Bridges?|Bridges?)\s+(\d+\.\d+(?:\s*(?:,|&|and)\s*\d+\.\d+)*)\b/gi;
-const NUM_LIST_RE = /\d+\.\d+/g;
+  /\b(Theorems?|Thms?\.?|Lemmas?|Lems?\.?|Definitions?|Defs?\.?|Worked Examples?|WE|Foundation Bridges?|Bridges?)\s+(\d+\.\d+[a-z]?(?:\s*(?:,|&|and)\s*\d+\.\d+[a-z]?)*)\b/gi;
+const NUM_LIST_RE = /\d+\.\d+[a-z]?/gi;
+const EXTERNAL_BOOK_PREFIX_RE =
+  /\b(?:Burton|MONT|Niven|Apostol|Hardy|Ireland|Rosen|Cox|Davenport)\s*(?:§\s*\d+(?:\.\d+)*\s*)?$/i;
 const DIGIT_CHECK_RE = /\d/;
 const UPPER_ACRONYM_HINT_RE = /\b(?:FTA|CRT|FLT|LTE)\b/;
 
@@ -355,6 +358,10 @@ export function tokenizeTheoremLinks(
     let m: RegExpExecArray | null;
     while ((m = NUMBERED_REF_RE.exec(text)) !== null) {
       const fullStart = m.index;
+      // Do not hijack external textbook references like "Burton Thm 14.5" or "MONT §8.7 Thm 8.7.1"
+      const beforeMatch = text.slice(Math.max(0, fullStart - 40), fullStart);
+      if (EXTERNAL_BOOK_PREFIX_RE.test(beforeMatch)) continue;
+
       const prefixWord = m[1];
       const listStr = m[2];
       const listOffset = fullStart + m[0].indexOf(listStr);
@@ -363,10 +370,15 @@ export function tokenizeTheoremLinks(
       let nm: RegExpExecArray | null;
       let idxInList = 0;
       while ((nm = NUM_LIST_RE.exec(listStr)) !== null) {
+        const spanEnd = listOffset + nm.index + nm[0].length;
+        // Skip 3-part textbook numbers like "7.4.1" or "8.7.1"
+        if (text[spanEnd] === '.' && /\d/.test(text[spanEnd + 1] ?? '')) {
+          idxInList++;
+          continue;
+        }
         const target = resolveNumberedReference(prefixWord, nm[0]);
         if (target) {
           const spanStart = idxInList === 0 ? fullStart : listOffset + nm.index;
-          const spanEnd = listOffset + nm.index + nm[0].length;
           const sp: MatchSpan = {
             start: spanStart,
             end: spanEnd,

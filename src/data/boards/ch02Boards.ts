@@ -78,7 +78,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         {
           pillMath: 'n - 2 = 1 \\implies n = 3',
           pillTone: 'green',
-          label: 'gives $(1)(5) = 5$, which is prime',
+          label: 'gives $(1)(5) = 5$, which is prime ($n = 1, 2$ give $-3, 0$, not prime)',
         },
         {
           pillMath: 'n \\ge 4 \\implies 1 < n - 2 < n + 2',
@@ -356,7 +356,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           note: 'Composite $6 = 2 \\cdot 3$ splits across both factors.',
         },
       ],
-      takeawayMath: 'p \\nmid a \\implies \\gcd(p, a) = 1 \\implies px + ay = 1 \\xrightarrow{\\times b} p(bx) + (ab)y = b \\implies p \\mid b',
+      takeawayMath: 'p \\mid ab,\\; p \\nmid a \\implies \\gcd(p, a) = 1 \\implies \\exists\\, x, y:\\; p(bx) + (ab)y = b \\implies p \\mid b',
       takeawayNote: 'Bézout’s Identity (Thm 1.7) is the exact algebraic link turning "indivisible" (Def 2.1) into "cannot split across products".',
     },
     example: {
@@ -458,6 +458,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Statement:',
+      caption: 'Every integer $n > 1$ admits a prime factorization, unique up to the ordering of its prime factors.',
       rows: [
         {
           badge: 'Existence',
@@ -465,17 +466,19 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: 'n \\in \\mathbb{Z},\\; n > 1', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
-            { type: 'pill', math: 'n = p_1 p_2 \\cdots p_r \\; (p_i \\text{ prime})', tone: 'green' },
+            { type: 'pill', math: 'n = p_1 p_2 \\cdots p_r \\; (r \\ge 1,\\; p_i \\text{ prime})', tone: 'green' },
           ],
         },
         {
           badge: 'Uniqueness',
-          title: 'Same Multiset of Primes',
+          title: 'Unique Up to Order',
           highlight: true,
           parts: [
-            { type: 'pill', math: 'p_1 \\cdots p_r = q_1 \\cdots q_s', tone: 'gold' },
+            { type: 'pill', math: 'p_1 \\cdots p_r = q_1 \\cdots q_s \\; (p_i, q_j \\text{ prime})', tone: 'gold' },
             { type: 'connector', text: 'implies', tone: 'accent' },
-            { type: 'pill', math: 'r = s \\;\\text{ and }\\; (p_1, \\dots, p_r) \\text{ is a permutation of } (q_1, \\dots, q_s)', tone: 'green' },
+            { type: 'pill', math: 'r = s', tone: 'green' },
+            { type: 'connector', text: '&' },
+            { type: 'pill', math: '(p_1, \\dots, p_r) \\text{ permutes } (q_1, \\dots, q_s)', tone: 'green' },
           ],
         },
       ],
@@ -530,16 +533,16 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Any composite $n$ splits into strictly smaller pieces $d$ and $n/d$ in $(1, n)$ that already factor into primes.',
           lines: [
             {
-              math: '\\text{Let } n > 1 \\text{ be the least integer that is not a product of primes}',
+              math: 'C := \\{m > 1 : m \\text{ not a prime product}\\}, \\qquad n := \\min C',
               reason: 'Assume for contradiction that a counterexample exists, and pick the least one by Well-Ordering (Def 1.1).',
             },
             {
-              math: 'n \\text{ cannot be prime (1-factor product)} \\implies \\exists\\, d \\mid n \\text{ with } 1 < d < n',
+              math: 'n \\text{ not prime (1-factor product)} \\implies \\exists\\, d \\mid n \\; (1 < d < n)',
               reason: 'By Def 2.1, $n$ is composite and has a proper divisor $d$, so $1 < d < n$ and $1 < n/d < n$.',
             },
             {
-              math: 'd,\\; \\frac{n}{d} < n \\implies \\text{both are products of primes} \\implies n = d \\cdot \\frac{n}{d} \\text{ is a product of primes } (\\bot)',
-              reason: 'Multiplying their prime factorizations factors $n$ into primes, so no counterexample exists.',
+              math: 'd,\\; \\frac{n}{d} \\notin C \\implies n = d \\cdot \\frac{n}{d} \\text{ is a prime product } (\\bot)',
+              reason: 'By minimality of $n$, both $d$ and $n/d$ factor into primes; multiplying their factorizations factors $n$, contradiction.',
               highlight: true,
             },
           ],
@@ -549,7 +552,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Match one prime across both sides with Lemma 2.6, divide it out, and contradict minimality of $n$.',
           lines: [
             {
-              math: '\\text{Let } n > 1 \\text{ be minimal with two distinct factorizations } n = p_1 p_2 \\cdots p_r = q_1 q_2 \\cdots q_s',
+              math: 'U := \\{m > 1 : m \\text{ has } \\ge 2 \\text{ prime factorizations}\\}, \\qquad n := \\min U = p_1 \\cdots p_r = q_1 \\cdots q_s',
               reason: 'Assume for contradiction that an ambiguous integer $> 1$ exists, and pick the least one (Def 1.1).',
             },
             {
@@ -595,14 +598,15 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Canonical Form:',
+      subtitle: 'for every integer $n > 1$, there is a unique representation:',
       rows: [
         {
           badge: '$n > 1$',
-          title: 'Strict Ascending Form',
+          title: 'Unique Ascending Form',
           highlight: true,
           parts: [
             { type: 'pill', math: 'n = p_1^{a_1} p_2^{a_2} \\cdots p_k^{a_k}', tone: 'green' },
-            { type: 'connector', text: 'with' },
+            { type: 'connector', text: 'with primes' },
             { type: 'pill', math: 'p_1 < p_2 < \\cdots < p_k', tone: 'blue' },
             { type: 'connector', text: '&' },
             { type: 'pill', math: 'a_1, \\dots, a_k \\in \\mathbb{Z}_{>0}', tone: 'gold' },
@@ -612,8 +616,8 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           badge: '$n = 1$',
           title: 'Empty Product',
           parts: [
-            { type: 'pill', math: '1 \\text{ has } k = 0 \\text{ prime factors}', tone: 'violet' },
-            { type: 'connector', text: '(empty product)', tone: 'accent' },
+            { type: 'pill', math: '1 = \\prod_{i \\in \\varnothing} p_i^{a_i} \\quad (k = 0)', tone: 'violet' },
+            { type: 'connector', text: '(unique empty product)', tone: 'accent' },
           ],
         },
       ],
@@ -675,11 +679,21 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     proof: {
       eyebrow: 'From FTA (Thm 2.7)',
-      title: 'Why Every Positive Divisor Lives in the Exponent Box',
+      title: 'Uniqueness of Canonical Form and the Divisor Exponent Box',
       tone: 'green',
       steps: [
         {
-          heading: '1. Every $d = \\prod p_i^{b_i}$ with $0 \\le b_i \\le a_i$ divides $n$',
+          heading: '1. Existence and uniqueness of canonical form',
+          lines: [
+            {
+              math: 'n > 1 \\xrightarrow{\\text{Thm 2.7}} n = p_1^{a_1} \\cdots p_k^{a_k} \\quad (p_1 < \\cdots < p_k,\\; a_i \\in \\mathbb{Z}_{>0})',
+              reason: 'Group equal primes from Thm 2.7 into positive powers and sort the distinct prime bases in strict ascending order; strict order and $a_i > 0$ eliminate all permutation and zero-exponent ambiguity (and $n = 1$ is the unique empty product $k = 0$).',
+              highlight: true,
+            },
+          ],
+        },
+        {
+          heading: '2. Every $d = \\prod p_i^{b_i}$ with $0 \\le b_i \\le a_i$ divides $n$',
           lines: [
             {
               math: '\\prod_{i=1}^k p_i^{a_i - b_i} \\in \\mathbb{Z}_{>0} \\implies d \\cdot \\prod_{i=1}^k p_i^{a_i - b_i} = \\prod_{i=1}^k p_i^{b_i + (a_i - b_i)} = n',
@@ -688,7 +702,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '2. Conversely, any positive divisor $d \\mid n$ has only primes $p_i$ with $b_i \\le a_i$',
+          heading: '3. Conversely, any positive divisor $d \\mid n$ has only primes $p_i$ with $b_i \\le a_i$',
           whyMove: 'Prime-factor both $d$ and its integer cofactor $n/d$, then compare multiplicities against $n = \\prod p_i^{a_i}$ using uniqueness in Thm 2.7.',
           lines: [
             {
@@ -808,8 +822,8 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               highlight: true,
             },
             {
-              math: '\\text{By induction (Thm 1.2): any finite product of } (dk + 1)\\text{-form integers stays of form } dk\' + 1',
-              reason: 'Repeatedly multiplying $(dk + 1)$-form factors never changes remainder $1$ upon division by $d$.',
+              math: '\\prod_{i=1}^{r} (dk_i + 1) = dK + 1 \\quad (K \\in \\mathbb{Z})',
+              reason: 'By induction (Thm 1.2), any finite product of $(dk + 1)$-form integers keeps remainder $1$ upon division by $d$.',
             },
           ],
         },
@@ -970,7 +984,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '2. Verify $k$ is a proper divisor and count the block length',
           lines: [
             {
-              math: 'n \\ge 2 \\implies n! \\ge 2 > 0 \\implies 1 < k < n! + k',
+              math: 'n \\ge 2,\\; 2 \\le k \\le n \\implies n! \\ge 2 > 0 \\implies 1 < k < n! + k',
               reason: 'Because $k$ lies strictly between $1$ and $n! + k$, $n! + k$ is composite (Def 2.1).',
               highlight: true,
             },
@@ -1003,13 +1017,15 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Definition:',
+      subtitle: 'for a prime $p$ and $n \\in \\mathbb{Z}_{>0}$: the unique integer $e \\ge 0$ with $p^e \\parallel n$',
+      caption: 'For $n = 1$, $p^0 \\mid 1$ and $p^1 \\nmid 1$, so $v_p(1) = 0$ for every prime $p$.',
       rows: [
         {
           badge: 'Exact Power',
-          title: '$p^e \\parallel n$',
+          title: 'Unique $e \\ge 0$ ($p^e \\parallel n$)',
           highlight: true,
           parts: [
-            { type: 'pill', math: 'v_p(n) = e', tone: 'green' },
+            { type: 'pill', math: 'v_p(n) = e \\; (\\exists!\\, e \\in \\mathbb{Z}_{\\ge 0})', tone: 'green' },
             { type: 'connector', text: '⇔', tone: 'accent' },
             { type: 'pill', math: 'p^e \\mid n', tone: 'blue' },
             { type: 'connector', text: '&' },
@@ -1020,10 +1036,9 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           badge: 'Split Form',
           title: 'Peeling off $p$',
           parts: [
-            { type: 'pill', math: '\\frac{n}{p^e} \\in \\mathbb{Z}_{>0}', tone: 'blue' },
+            { type: 'pill', math: 'n = p^e m \\; (m \\in \\mathbb{Z}_{>0})', tone: 'blue' },
             { type: 'connector', text: '&' },
-            { type: 'pill', math: 'p \\nmid \\frac{n}{p^e}', tone: 'violet' },
-            { type: 'connector', text: '($\\gcd(p, n/p^e) = 1$)', tone: 'accent' },
+            { type: 'pill', math: 'p \\nmid m \\; (\\gcd(p, m) = 1)', tone: 'violet' },
           ],
         },
       ],
@@ -1072,24 +1087,45 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     proof: {
       eyebrow: 'Well-Definedness of $v_p(n)$',
-      title: 'Why $v_p(n)$ Exists and Is Unique',
+      title: 'Existence, Uniqueness, and Exact-Power Equivalence',
       tone: 'blue',
       steps: [
         {
-          heading: '1. Existence and uniqueness of $e = v_p(n)$',
+          heading: '1. Existence of the maximal exponent $e$',
+          whyMove: 'Show the set of valid exponents $k$ with $p^k \\mid n$ is nonempty and bounded above, so it admits a maximum.',
           lines: [
             {
-              math: 'p^0 = 1 \\mid n, \\qquad p^e \\mid n \\xrightarrow{\\text{Thm 1.5(f)}} 2^e \\le p^e \\le n \\implies e < n',
-              reason: 'Since $p \\ge 2$ and $n > 0$, only finitely many nonnegative integers $e$ satisfy $p^e \\mid n$ (and $e = 0$ always does).',
+              math: 'S := \\{k \\in \\mathbb{Z}_{\\ge 0} : p^k \\mid n\\}, \\qquad p^0 = 1 \\mid n \\implies 0 \\in S',
+              reason: 'The set $S$ is nonempty because $1$ divides every integer $n > 0$.',
             },
             {
-              math: 'e := \\max\\{e \\ge 0 : p^e \\mid n\\} \\implies p^e \\mid n \\;\\land\\; p^{e+1} \\nmid n \\iff p^e \\parallel n',
-              reason: 'Taking the largest such exponent gives existence; equivalently, in Def 2.8, $e$ is the exponent of $p$ (or $0$ if $p \\nmid n$).',
+              math: 'p^k \\mid n \\xrightarrow{\\text{Thm 1.5(f)}} k < 2^k \\le p^k \\le n \\implies S \\subseteq \\{0, 1, \\dots, n - 1\\}',
+              reason: 'Since $p \\ge 2$ and $k < 2^k$ for all $k \\ge 0$, $S$ is finite; setting $e := \\max S$ yields $p^e \\mid n$ and $p^{e+1} \\nmid n$ ($p^e \\parallel n$).',
               highlight: true,
             },
+          ],
+        },
+        {
+          heading: '2. Uniqueness of $e$ satisfying $p^e \\parallel n$',
+          lines: [
             {
-              math: '\\text{If } p^{e\'} \\parallel n \\text{ with } e\' < e:\\; e\' + 1 \\le e \\implies p^{e\'+1} \\mid p^e \\mid n \\; (\\bot) \\implies e\' = e',
-              reason: 'By symmetry $e < e\'$ is also impossible, so $v_p(n) = e$ is unique.',
+              math: 'p^{e\'} \\parallel n \\;\\land\\; e\' < e \\implies e\' + 1 \\le e \\implies p^{e\'+1} \\mid p^e \\mid n \\; (\\bot)',
+              reason: 'Contradicts $p^{e\'+1} \\nmid n$; symmetrically $e < e\'$ is impossible, so $e\' = e$ is unique.',
+              highlight: true,
+            },
+          ],
+        },
+        {
+          heading: '3. Equivalence with $n = p^e m$ ($p \\nmid m$) and canonical form',
+          lines: [
+            {
+              math: 'm = \\frac{n}{p^e} \\in \\mathbb{Z}_{>0}: \\qquad p^{e+1} \\nmid n \\iff p \\nmid m \\iff \\gcd(p, m) = 1',
+              reason: 'Writing $n = p^e m$ for $m = n / p^e \\in \\mathbb{Z}_{>0}$, primality of $p$ makes $p \\nmid m$ equivalent to $\\gcd(p, m) = 1$ (Def 2.1).',
+            },
+            {
+              math: 'n = p^e m \\; (p \\nmid m) \\xrightarrow{\\text{Def 2.8}} e \\text{ is the canonical exponent of } p \\text{ in } n \\; (v_p(1) = 0)',
+              reason: 'Multiplying $p^e$ by the canonical factorization of $m$ places $p$ with exact multiplicity $e$ (and $0$ when $p \\nmid n$, including $n = 1$).',
+              highlight: true,
             },
           ],
         },
@@ -1104,8 +1140,8 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     ],
     thinkPrompt: {
-      question: 'Think: why can we not define an additive valuation "$v_6(n)$" for the composite base $6$?',
-      answer: 'Try $a = 2$ and $b = 3$: $6$ divides neither $2$ nor $3$, so "$v_6(2) = 0$" and "$v_6(3) = 0$", yet $6 \\mid (2 \\cdot 3) = 6$ would give "$v_6(6) = 1 \\neq 0 + 0$". Additivity $v_p(ab) = v_p(a) + v_p(b)$ needs Lemma 2.6, which holds only when $p$ is prime.',
+      question: 'Think: why can we not define an additive base-$6$ exponent (highest power of $6$ dividing $n$) for the composite base $6$?',
+      answer: 'Try $a = 2$ and $b = 3$: the highest power of $6$ dividing $2$ is $6^0$ (base-$6$ exponent $0$) and the highest power of $6$ dividing $3$ is $6^0$ (base-$6$ exponent $0$), yet $6^1 \\parallel (2 \\cdot 3) = 6$ has base-$6$ exponent $1 \\neq 0 + 0$. Additivity on products needs Lemma 2.6, which holds only when the base is prime.',
     },
   },
 
@@ -1260,10 +1296,11 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Three Core Factorizations:',
+      subtitle: 'for all integers (and more generally in any integral domain, where nonzero $c$ cancels cleanly)',
       rows: [
         {
           badge: '(1)',
-          title: 'SFFT (Monic & Non-Monic)',
+          title: 'SFFT (Monic $c = 1$ & Non-Monic)',
           highlight: true,
           parts: [
             { type: 'pill', math: 'cxy + ax + by = k \\; (c \\neq 0)', tone: 'blue' },
@@ -1273,7 +1310,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(2)',
-          title: 'Power Telescoping',
+          title: 'Power Telescoping ($n \\in \\mathbb{Z}_{>0}$)',
           parts: [
             { type: 'pill', math: 'a^n - b^n = (a - b)\\sum_{j=0}^{n-1} a^{n-1-j} b^j', tone: 'gold' },
             { type: 'connector', text: '; odd $n$:' },
@@ -1359,7 +1396,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'c \\neq 0:\\; cxy + ax + by = k \\iff c(cxy + ax + by) + ab = ck + ab \\iff (cx + b)(cy + a) = ck + ab',
-              reason: 'Since $c \\neq 0$, multiplying by $c$ and adding $ab$ is a reversible equivalence in $\\mathbb{Z}$.',
+              reason: 'In $\\mathbb{Z}$ (or any integral domain, which has no zero divisors), canceling $c \\neq 0$ makes multiplying by $c$ and adding $ab$ a full equivalence.',
             },
           ],
         },
@@ -1372,7 +1409,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '= \\left(a^n + \\sum_{j=1}^{n-1} a^{n-j} b^j\\right) - \\left(\\sum_{j=1}^{n-1} a^{n-j} b^j + b^n\\right) = a^n - b^n',
-              reason: 'Shift $j \\mapsto j - 1$ in the second sum (so $j$ runs from $1$ to $n - 1$); every middle term cancels identically.',
+              reason: 'Set $i = j + 1$ in the second sum ($i = 1, \\dots, n$) and separate $j = 0$ ($a^n$) and $i = n$ ($b^n$); every middle term $1 \\le j \\le n - 1$ cancels (empty sum for $n = 1$).',
               highlight: true,
             },
             {
@@ -1441,7 +1478,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             { type: 'connector', text: '⇔', tone: 'accent' },
             { type: 'pill', math: '\\exists\\, r, s \\in \\mathbb{Z}_{>0}:\\; a^r = b^s', tone: 'gold' },
             { type: 'connector', text: '⇔', tone: 'accent' },
-            { type: 'pill', math: 'a = c^s,\\; b = c^r \\; (c \\ge 2,\\; \\gcd(r, s) = 1)', tone: 'green' },
+            { type: 'pill', math: '\\exists\\, c \\ge 2,\\; u, v \\in \\mathbb{Z}_{>0}:\\; a = c^u,\\; b = c^v', tone: 'green' },
           ],
         },
         {
@@ -1450,9 +1487,9 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: 'a \\in \\mathbb{R} \\setminus \\mathbb{Q}', tone: 'violet' },
             { type: 'connector', text: '&' },
-            { type: 'pill', math: 'a + b,\\; ab \\in \\mathbb{Q}', tone: 'gold' },
+            { type: 'pill', math: '\\exists\\, b \\in \\mathbb{R}:\\; a + b,\\; ab \\in \\mathbb{Q}', tone: 'gold' },
             { type: 'connector', text: 'imply', tone: 'accent' },
-            { type: 'pill', math: 'a = r \\pm \\sqrt{s} \\; (r, s \\in \\mathbb{Q},\\; \\sqrt{s} \\notin \\mathbb{Q})', tone: 'green' },
+            { type: 'pill', math: 'a = r \\pm \\sqrt{s} \\; (r, s \\in \\mathbb{Q},\\; s > 0,\\; \\sqrt{s} \\notin \\mathbb{Q})', tone: 'green' },
           ],
         },
       ],
@@ -1588,12 +1625,12 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     visualLab: {
       kind: 'parallel-table',
       heading: 'How far elementary Euclid constructions reach vs. full Dirichlet',
-      caption: 'Note: Steps 2–4 below preview congruence notation $x \\equiv y \\pmod{q}$ (meaning $q \\mid (x - y)$, covered formally in Chapter 3) and Theorems 4.7, 5.1, and 9.15.',
+      caption: 'Note: Steps 2–4 below preview congruence notation $x \\equiv y \\pmod{q}$ (meaning $q \\mid (x - y)$, covered formally in Chapter 3) and Theorems 4.7, 5.1, and 9.14(2).',
       headers: ['Target primes', 'Euclid witness $N$', 'Mechanism & Chapter'],
       rows: [
         { cells: ['$4k + 3$ and $6k + 5$', '$4P - 1$, $6P - 1$', 'Pure Ch. 2 closure of $dm + 1$ (Thm 2.10)'] },
         { cells: ['$4k + 1$', '$(2P)^2 + 1$', 'Quadratic witness + FLT (Preview: Ch. 5, Thm 5.1)'], highlight: true },
-        { cells: ['$8k - 1$', '$8P^2 - 1$', 'Quadratic witness + QR of $2$ (Preview: Ch. 9, Thm 9.15)'] },
+        { cells: ['$8k - 1$', '$8P^2 - 1$', 'Quadratic witness + 2nd Supp. (Preview: Ch. 9, Thm 9.14(2))'] },
         { cells: ['Any $a + kd$ ($\\gcd(a,d)=1$)', 'Analytic $L(1, \\chi) \\neq 0$', 'Dirichlet (1837): cite directly on ISI/CMI exams'] },
       ],
     },
@@ -1642,26 +1679,26 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'By Lem 2.6, $q$ divides neither $2$ nor $P$, so $q$ is missing from $P$.',
             },
             {
-              math: '(2P)^2 \\equiv -1 \\pmod{q} \\xrightarrow{\\text{Thm 5.1 (FLT)}} (-1)^{(q-1)/2} \\equiv (2P)^{q-1} \\equiv 1 \\pmod{q}',
-              reason: 'Raising to $(q - 1)/2$ (integer since $q$ is odd) uses Fermat’s Little Theorem ($q \\mid ((2P)^{q-1} - 1)$).',
+              math: '(2P)^2 \\equiv -1 \\pmod{q} \\xrightarrow{\\text{Preview: Ch. 5 Thm 5.1}} (-1)^{(q-1)/2} \\equiv (2P)^{q-1} \\equiv 1 \\pmod{q}',
+              reason: 'Preview of Ch. 5 (Thm 5.1, Fermat’s Little Theorem): raising to $(q - 1)/2$ (integer since $q$ is odd) uses $q \\mid ((2P)^{q-1} - 1)$.',
               highlight: true,
             },
             {
-              math: 'q \\text{ odd} \\implies q \\nmid 2 \\implies (-1) \\not\\equiv 1 \\pmod{q} \\implies \\frac{q - 1}{2} \\text{ even} \\implies 4 \\mid (q - 1)',
-              reason: 'Thus $q = 4k + 1$ is a new $4k + 1$ prime missing from $P$, contradiction.',
+              math: '-1 \\not\\equiv 1 \\pmod{q} \\implies \\frac{q - 1}{2} \\text{ is even} \\implies 4 \\mid (q - 1)',
+              reason: 'Because $q$ is odd, $q \\nmid 2$, so $(-1)^{(q-1)/2} \\equiv 1 \\pmod{q}$ forces $(q - 1)/2$ to be even, making $q = 4k + 1$ a new prime missing from $P$.',
             },
           ],
         },
         {
-          heading: '3. Preview (Ch. 9, Thm 9.15): infinitely many primes of the form $8k - 1$',
+          heading: '3. Preview (Ch. 9, Thm 9.14(2)): infinitely many primes of the form $8k - 1$',
           lines: [
             {
               math: '\\text{Suppose finitely many } 8k - 1 \\text{ primes exist; let } P \\ge 7 \\text{ be their product}',
               reason: 'Nonempty since $7 = 8(1) - 1$ is prime, so $8P^2 - 1 \\ge 391 > 1$. Every prime $q \\mid (8P^2 - 1)$ is odd and $q \\nmid P$ (else $q \\mid 1$).',
             },
             {
-              math: 'q \\mid (8P^2 - 1) \\implies q \\mid \\bigl((4P)^2 - 2\\bigr) \\implies (4P)^2 \\equiv 2 \\pmod{q} \\xrightarrow{\\text{Thm 9.15}} q \\equiv \\pm 1 \\pmod{8}',
-              reason: 'In Ch. 9, Thm 9.15 shows $2$ is a square mod $q$ only when $8 \\mid (q - 1)$ or $8 \\mid (q + 1)$.',
+              math: 'q \\mid (8P^2 - 1) \\implies q \\mid \\bigl((4P)^2 - 2\\bigr) \\implies (4P)^2 \\equiv 2 \\pmod{q} \\xrightarrow{\\text{Preview: Ch. 9 Thm 9.14(2)}} q \\equiv \\pm 1 \\pmod{8}',
+              reason: 'Preview of Ch. 9 (Thm 9.14(2), Second Supplement to Quadratic Reciprocity): for odd prime $q$, $2$ is a square mod $q$ iff $8 \\mid (q - 1)$ or $8 \\mid (q + 1)$.',
             },
             {
               math: '8P^2 - 1 = 8(P^2 - 1) + 7 \\implies \\exists\\text{ prime } q \\mid (8P^2 - 1) \\text{ with } q = 8k - 1',
@@ -1674,8 +1711,8 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '4. Preview (Ch. 4, Thm 4.7): full analytic scope + CRT pairing',
           lines: [
             {
-              math: 'q \\equiv 2 \\pmod{3} \\;\\land\\; q \\equiv 3 \\pmod{5} \\xrightarrow{\\text{CRT (Thm 4.7)}} q = 15k + 8 \\qquad (\\gcd(8, 15) = 1)',
-              reason: 'Full Dirichlet proof uses analytic Dirichlet series beyond Chapter 2; combining with CRT yields infinitely many primes $23, 53, 83, 113, \\dots$.',
+              math: 'q \\equiv 2 \\pmod{3} \\;\\land\\; q \\equiv 3 \\pmod{5} \\xrightarrow{\\text{Preview: Ch. 4 Thm 4.7}} q = 15k + 8 \\qquad (\\gcd(8, 15) = 1)',
+              reason: 'Preview of Ch. 4 (Thm 4.7, CRT): Dirichlet’s full proof uses analytic Dirichlet series beyond Chapter 2, and pairing it with CRT yields infinitely many primes $23, 53, 83, 113, \\dots$.',
             },
           ],
         },
@@ -1702,6 +1739,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Statement:',
+      subtitle: 'for any starting threshold $m \\in \\mathbb{Z}$',
       parts: [
         { type: 'pill', math: 'P(X) \\in \\mathbb{Z}[X],\\; \\deg P \\ge 1', tone: 'blue' },
         { type: 'connector', text: 'implies', tone: 'accent' },

@@ -156,7 +156,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Split x² ≡ 1 (mod 24) via CRT',
         whyMove:
-          'Checking all $24$ residues by hand hides why composite moduli multiply root counts; factor $24 = 8 \\cdot 3$ into coprime prime powers and solve $x^2 \\equiv 1$ modulo $8$ and modulo $3$ separately via CRT.',
+          'Factoring $24 = 8 \\cdot 3$ into coprime prime powers lets CRT decompose $x^2 \\equiv 1 \\pmod{24}$ into independent congruences modulo $8$ and modulo $3$, revealing how composite moduli multiply root counts.',
         lines: [
           {
             math: '24 = 8 \\cdot 3,\\; \\gcd(8, 3) = 1 \\xLeftrightarrow{\\text{Thm 4.7}} \\bigl(x^2 \\equiv 1 \\pmod{8} \\text{ and } x^2 \\equiv 1 \\pmod{3}\\bigr)',
@@ -261,7 +261,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Find Rational Roots of 6X³ − 11X² − 4X + 4',
         whyMove:
-          'Before testing every fraction $u/v$ allowed by the Rational Root Theorem, test small integer divisors of $4$ first so a single root drops the cubic to a factorable quadratic.',
+          'The Rational Root Theorem limits rational roots of $6X^3 - 11X^2 - 4X + 4$ to fractions $u/v$ with $u \\mid 4$ and $v \\mid 6$; spotting a single integer root immediately drops the cubic to a factorable quadratic.',
         lines: [
           {
             math: 'P(X) = 6X^3 - 11X^2 - 4X + 4 \\xRightarrow{\\text{Thm 10.6(a)}} \\text{rational roots } \\tfrac{u}{v} \\text{ satisfy } u \\mid 4,\\; v \\mid 6',
@@ -373,7 +373,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Construct the Forward Difference Triangle',
         whyMove:
-          'Because $P$ is specified at the four consecutive integers $0, 1, 2, 3$, avoid a $4 \\times 4$ linear system: compute successive forward differences so the left diagonal supplies the Newton binomial coefficients.',
+          'Because $P$ is specified at the four consecutive integers $0, 1, 2, 3$, successive forward differences form a triangle whose left diagonal reads off the exact Newton binomial coefficients directly.',
         lines: [
           {
             math: '\\Delta^0 P:\\; 1,\\; 4,\\; 11,\\; 26 \\qquad \\Delta^1 P:\\; 3,\\; 7,\\; 15',
@@ -428,7 +428,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Integer-Valuedness & Rapid Evaluation at X = 10',
         whyMove:
-          'Keep $P(X)$ in its Newton binomial form rather than the expanded fractional form: Pólya’s Theorem (Thm 10.11) certifies integer-valuedness directly, and evaluating at $X = 10$ avoids fractional arithmetic.',
+          'The Newton binomial form has purely integer coefficients, so Pólya’s Theorem (Thm 10.11) certifies integer-valuedness directly and evaluates $P(10)$ using integer arithmetic alone.',
         lines: [
           {
             math: 'c_0, c_1, c_2, c_3 \\in \\mathbb{Z} \\xRightarrow{\\text{Thm 10.11}} P(n) = 1 + 3\\binom{n}{1} + 4\\binom{n}{2} + 4\\binom{n}{3} \\in \\mathbb{Z} \\quad (\\forall n \\in \\mathbb{Z})',
@@ -484,7 +484,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Direct Eisenstein on P(X) at p = 5',
         whyMove:
-          'Before testing roots or reductions modulo small primes, scan the non-leading coefficients of $P(X)$ for a single shared prime divisor; $p = 5$ divides every non-leading coefficient (including $0$ for the missing $X^4$ term).',
+          'Every non-leading coefficient of $P(X)$ is a visible multiple of $5$ (including $0$ for the missing $X^4$ term), while $5 \\nmid 3$ and $25 \\nmid 5$, matching Eisenstein’s Criterion at $p = 5$ immediately.',
         lines: [
           {
             math: 'P(X) = 3X^5 + 0X^4 - 10X^3 + 20X^2 - 15X + 5 \\in \\mathbb{Z}[X]',
@@ -780,7 +780,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
         math: [
           'P(X) := X^{2014} - X^{2004} - m \\in \\mathbb{Z}[X] \\text{ monic}, \\qquad P(x) = 0 \\implies x \\in \\mathbb{Z}',
         ],
-        note: 'Now $x \\in \\mathbb{Q}$ is a root of the monic integer polynomial $P(X) = X^{2014} - X^{2004} - m$. By Theorem 10.6(c), every rational root of a monic polynomial in $\\mathbb{Z}[X]$ is an integer, so $x \\in \\mathbb{Z}$.',
+        note: 'Because the leading coefficient is $1$, clearing a reduced denominator $v \\ge 1$ in $x = u/v$ forces $v \\mid 1$, eliminating non-integer fractions and forcing $x \\in \\mathbb{Z}$ (the same argument also works on $X^{2009} - X^{2004} - n$).',
         isKeyManipulation: true,
         tag: 'l2.2-int',
         chips: [{ text: 'Monic RRT ⇒ x ∈ ℤ', tone: 'green', tag: 'l2.2-int' }],
@@ -941,7 +941,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Isolate i and Square to Eliminate It',
         whyMove:
-          'Squaring $\\alpha = i + \\omega$ directly leaves an awkward cross-term $2i\\omega$; isolate $i = \\alpha - \\omega$ first so a single squaring eliminates $i$ via $i^2 = -1$.',
+          'Because $i$ satisfies the pure quadratic $i^2 = -1$, isolating $i = \\alpha - \\omega$ and squaring once eliminates $i$ cleanly, leaving an algebraic relation in $\\alpha$ and $\\omega$ alone.',
         lines: [
           {
             math: '\\alpha := i + \\omega \\implies i = \\alpha - \\omega',
@@ -1188,7 +1188,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Trap r Strictly Between 1 and 2',
         whyMove:
-          'Rather than listing and testing all divisors of $-10$, evaluate $g$ at two adjacent integers where the sign flips so strict monotonicity traps $r$ inside $(1, 2)$ and rules out integrality in one line.',
+          'Because $g$ is strictly increasing, a sign change between two consecutive integers traps the unique real root $r$ strictly between them, ruling out integrality in one step.',
         lines: [
           {
             math: 'g(1) = 1^5 + 1 - 10 = -8 < 0, \\qquad g(2) = 2^5 + 2 - 10 = 24 > 0',
@@ -1365,7 +1365,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Set y = 0 to Determine f(0)',
         whyMove:
-          'To turn the functional equation into a recurrence starting from $f(1) = 3$, find $f(0)$ first; plug in $(x, y) = (1, 0)$ rather than $(0, 0)$ so the known nonzero value $f(1) = 3$ eliminates the extraneous branch $f(0) = 0$.',
+          'To turn the functional equation into a recurrence starting from $f(1) = 3$, find $f(0)$ first; substituting $(x, y) = (1, 0)$ multiplies $f(0)$ by the known nonzero value $f(1) = 3$, pinning down $f(0) = 2$ uniquely without introducing an extraneous $f(0) = 0$ branch.',
         lines: [
           {
             math: 'f(x)f(y) = f(x + y) + f(x - y) \\xrightarrow{x = 1,\\; y = 0} f(1)f(0) = f(1) + f(1) = 2f(1)',
@@ -1470,7 +1470,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Collapse Every Solution to P(P(t)) = t via Thm 10.5',
         whyMove:
-          'Directly bounding roots of $P^{(k)}(X) - X$ gives only the huge degree bound $n^k$; invoke WE 10.26 (from Thm 10.5) first so every integer periodic point collapses to a $1$-cycle or $2$-cycle satisfying $P(P(t)) = t$ regardless of $k$.',
+          'The polynomial $P^{(k)}(X) - X$ has degree $n^k$, far above $n$, so we exploit integer arithmetic first: WE 10.26 (from Thm 10.5) collapses every integer periodic point to a $1$-cycle or $2$-cycle satisfying $P(P(t)) = t$ regardless of $k$.',
         lines: [
           {
             math: 'S := \\{t \\in \\mathbb{Z} : P^{(k)}(t) = t\\}',
@@ -1606,7 +1606,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Harvest km Distinct Prime Divisors via Schur’s Theorem',
         whyMove:
-          'Unlike WE 10.31, we cannot choose arbitrary primes because each prime must actually divide some value of $P$; invoke Schur’s Theorem (Thm 10.12) to harvest $km$ distinct primes from $\\mathcal{P}(P)$ paired with modular root witnesses $n_{i,j}$.',
+          'Every prime assigned to $P(n + i)$ must actually divide some value of $P$; Schur’s Theorem (Thm 10.12) guarantees that $\\mathcal{P}(P)$ is infinite, supplying $km$ distinct primes paired with modular root witnesses $n_{i,j}$.',
         lines: [
           {
             math: 'P \\in \\mathbb{Z}[X] \\text{ non-constant} \\xRightarrow{\\text{Thm 10.12}} \\mathcal{P}(P) = \\{p \\text{ prime} : \\exists\\, n \\in \\mathbb{Z},\\; p \\mid P(n)\\} \\text{ is infinite}',
@@ -1812,11 +1812,11 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Express 2 cos(rπ) Using a Root of Unity ζ',
         whyMove:
-          'Trying to place $\\cos(r\\pi)$ directly in $\\overline{\\mathbb{Z}}$ fails because $\\cos(\\pi/3) = \\tfrac{1}{2} \\notin \\overline{\\mathbb{Z}}$; double it to $2\\cos(r\\pi) = \\zeta + \\zeta^{-1}$ so ring closure of $\\overline{\\mathbb{Z}}$ applies to two roots of unity.',
+          'Euler’s identity writes $2\\cos(r\\pi) = \\zeta + \\zeta^{-1}$ as a sum of two roots of unity (keeping the factor of $2$, since $\\cos(\\pi/3) = \\tfrac{1}{2}$ itself is not an algebraic integer), bringing ring closure of $\\overline{\\mathbb{Z}}$ directly into play.',
         lines: [
           {
-            math: 'r \\in \\mathbb{Q} \\implies \\exists\\, b \\in \\mathbb{Z}_{\\ge 1} \\text{ with } br \\in \\mathbb{Z}, \\qquad \\zeta := e^{i\\pi r}',
-            reason: 'Choose a positive integer denominator $b$ clearing $r$ and introduce the root of unity $\\zeta$.',
+            math: 'r = \\frac{a}{b} \\; (a \\in \\mathbb{Z},\\; b \\in \\mathbb{Z}_{\\ge 1}), \\qquad \\zeta := e^{i\\pi r}',
+            reason: 'Write the rational number $r$ with a positive integer denominator $b$ (so $br = a \\in \\mathbb{Z}$) and introduce the root of unity $\\zeta$.',
           },
           {
             math: '\\zeta^{2b} = e^{2\\pi i(br)} = 1, \\quad (\\zeta^{-1})^{2b} = 1 \\implies \\zeta, \\zeta^{-1} \\in \\overline{\\mathbb{Z}}',
@@ -1879,8 +1879,12 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Apply part (b) to the rational multiple $2r$ via the tangent double-angle formula (for $r \\notin \\mathbb{Z} + \\tfrac{1}{2}$).',
           },
           {
-            math: '\\cos(2r\\pi) = 1 \\Rightarrow \\tan(r\\pi) = 0;\\quad 0 \\Rightarrow \\pm 1;\\quad -1 \\Rightarrow \\text{none};\\quad \\pm\\tfrac{1}{2} \\Rightarrow \\tan^2(r\\pi) \\in \\{\\tfrac{1}{3}, 3\\} \\; (\\notin \\mathbb{Q}^2)',
-            reason: 'Check all five cases; $\\sqrt{3} \\notin \\mathbb{Q}$ eliminates $\\pm\\tfrac{1}{2}$, and $1 - \\tan^2(r\\pi) = -(1 + \\tan^2(r\\pi))$ yields $1 = -1$.',
+            math: '\\cos(2r\\pi) = 1 \\implies \\tan(r\\pi) = 0; \\qquad \\cos(2r\\pi) = 0 \\implies \\tan(r\\pi) = \\pm 1; \\qquad \\cos(2r\\pi) = -1 \\implies 1 = -1 \\; (\\bot)',
+            reason: 'Solve $\\frac{1 - t^2}{1 + t^2} = \\cos(2r\\pi)$ for $t = \\tan(r\\pi)$ across the three integer candidates $1, 0, -1$.',
+          },
+          {
+            math: '\\cos(2r\\pi) = \\pm\\tfrac{1}{2} \\implies \\tan^2(r\\pi) \\in \\left\\{\\tfrac{1}{3},\\, 3\\right\\} \\implies \\tan(r\\pi) \\notin \\mathbb{Q}',
+            reason: 'At $\\cos(2r\\pi) = \\pm\\tfrac{1}{2}$, irrationality of $\\sqrt{3}$ rules out both rational-square candidates $\\tfrac{1}{3}$ and $3$.',
           },
           {
             math: '\\sin(r\\pi) \\in \\left\\{0, \\pm\\tfrac{1}{2}, \\pm 1\\right\\}, \\qquad \\tan(r\\pi) \\in \\{0, \\pm 1\\}',
@@ -1931,7 +1935,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Parametrize M Over the Primes ≤ n',
         whyMove:
-          'Ordinary CRT on the values $iM$ clashes because $1, 2, \\dots, n$ share small prime factors; instead, build $M$ purely from the primes $p \\le n$ (handling $n = 1$ with $M = 4$) so every prime factor of every $iM$ stays inside one closed finite set of exponents.',
+          'Every prime factor of the multipliers $1, 2, \\dots, n$ is at most $n$; building $M$ purely from those same primes $p \\le n$ (handling $n = 1$ with $M = 4$) keeps the prime support of every term $iM$ inside one closed finite set of exponents.',
         lines: [
           {
             math: 'M := \\prod_{p \\le n} p^{e_p} \\qquad (n \\ge 2,\\; p \\text{ prime},\\; e_p \\in \\mathbb{Z}_{\\ge 1})',
@@ -2010,7 +2014,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Reconstruct each integer base $m_i$ directly from its prime factorization.',
           },
           {
-            math: 'n = 1 \\Rightarrow M = 2^2 = 4; \\qquad n \\ge 2 \\Rightarrow e_2 \\ge 1 \\Rightarrow iM \\ge M \\ge 2 \\implies m_i \\ge 2,\\; q_i \\ge 2',
+            math: 'n = 1:\\; M = 2^2 = 4; \\qquad n \\ge 2:\\; e_2 \\ge 1 \\implies iM \\ge M \\ge 2 \\implies m_i \\ge 2,\\; q_i \\ge 2',
             reason: 'Confirm $m_i \\ge 2$ and $q_i \\ge 2$ for every term, so $M < 2M < \\dots < nM$ is an $n$-term arithmetic progression of proper perfect powers.',
             highlight: true,
           },

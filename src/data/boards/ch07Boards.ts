@@ -15,11 +15,11 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Three Functions:',
-      subtitle: 'for any real number $x \\in \\mathbb{R}$',
+      subtitle: 'for any real number $x \\in \\mathbb{R}$, each uniquely determined',
       rows: [
         {
           badge: '(1)',
-          title: 'Floor $\\lfloor x \\rfloor$',
+          title: 'Floor $\\lfloor x \\rfloor$ (unique $n \\in \\mathbb{Z}$)',
           highlight: true,
           parts: [
             { type: 'pill', math: 'n = \\lfloor x \\rfloor \\in \\mathbb{Z}', tone: 'blue' },
@@ -29,7 +29,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(2)',
-          title: 'Ceiling $\\lceil x \\rceil$',
+          title: 'Ceiling $\\lceil x \\rceil$ (unique $m \\in \\mathbb{Z}$)',
           parts: [
             { type: 'pill', math: 'm = \\lceil x \\rceil \\in \\mathbb{Z}', tone: 'gold' },
             { type: 'connector', text: '⇔', tone: 'accent' },
@@ -38,7 +38,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(3)',
-          title: 'Fractional Part $\\{x\\}$',
+          title: 'Fractional Part $\\{x\\}$ (unique split)',
           parts: [
             { type: 'pill', math: '\\{x\\} := x - \\lfloor x \\rfloor \\in [0, 1)', tone: 'blue' },
             { type: 'connector', text: 'so', tone: 'accent' },
@@ -46,7 +46,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
-      caption: 'Integers satisfy $\\lfloor x \\rfloor = \\lceil x \\rceil = x$ and $\\{x\\} = 0$; non-integers always satisfy $\\lceil x \\rceil = \\lfloor x \\rfloor + 1$ and $0 < \\{x\\} < 1$.',
+      caption: 'For every $x \\in \\mathbb{R}$, $\\lfloor x \\rfloor$, $\\lceil x \\rceil$, and the split $x = \\lfloor x \\rfloor + \\{x\\}$ with $\\{x\\} \\in [0, 1)$ are unique; integers satisfy $\\lfloor x \\rfloor = \\lceil x \\rceil = x$ and $\\{x\\} = 0$, while non-integers satisfy $\\lceil x \\rceil = \\lfloor x \\rfloor + 1$ and $0 < \\{x\\} < 1$.',
     },
     visualLab: {
       kind: 'parallel-table',
@@ -98,8 +98,16 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Show $\\mathbb{R}$ partitions into disjoint unit intervals $[n, n + 1)$',
-          whyMove: 'Express the floor definition as membership in a half-open unit interval $[n, n + 1)$ so existence and uniqueness of $n = \\lfloor x \\rfloor$ and $\\{x\\} = x - n$ drop out immediately.',
+          whyMove: 'Prove existence via the Archimedean property and Well-Ordering, then deduce uniqueness of $n = \\lfloor x \\rfloor$ and $\\{x\\} = x - n$ from the length-$1$ interval $(x - 1, x]$.',
           lines: [
+            {
+              math: 'K \\in \\mathbb{Z}_{>0},\\; K > |x| \\implies -K < x < K = -K + 2K',
+              reason: 'The Archimedean property gives $K > |x|$, so the set $\\{j \\in \\mathbb{Z}_{>0} : -K + j > x\\}$ contains $j = 2K$ and is nonempty.',
+            },
+            {
+              math: 'j_0 := \\min\\{j \\in \\mathbb{Z}_{>0} : -K + j > x\\},\\quad n := -K + j_0 - 1 \\implies n \\le x < n + 1',
+              reason: 'By Well-Ordering (Def 1.1), the least element $j_0$ satisfies $-K + j_0 - 1 \\le x < -K + j_0$, proving existence of $n \\in \\mathbb{Z}$ with $0 \\le x - n < 1$.',
+            },
             {
               math: '0 \\le x - n < 1 \\iff n \\le x < n + 1 \\iff x - 1 < n \\le x',
               reason: 'Adding $n$ to $0 \\le x - n < 1$ converts $x - n \\in [0, 1)$ directly into the floor interval $n \\le x < n + 1$.',
@@ -117,11 +125,11 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'x \\in \\mathbb{Z} \\implies x - 1 < x \\le x \\implies \\lfloor x \\rfloor = \\lceil x \\rceil = x,\\; \\{x\\} = 0',
-              reason: 'Every integer $x$ satisfies both defining double inequalities at $n = m = x$.',
+              reason: 'Every integer $x$ satisfies both defining double inequalities at $n = m = x$, and $[x, x + 1)$ has length $1$, so $m$ is unique.',
             },
             {
               math: 'x \\notin \\mathbb{Z} \\implies \\lfloor x \\rfloor < x < \\lfloor x \\rfloor + 1 \\implies (\\lfloor x \\rfloor + 1) - 1 < x \\le \\lfloor x \\rfloor + 1',
-              reason: 'The integer $m = \\lfloor x \\rfloor + 1$ satisfies $m - 1 < x \\le m$, locking $\\lceil x \\rceil = \\lfloor x \\rfloor + 1$.',
+              reason: 'The integer $m = \\lfloor x \\rfloor + 1$ lies in $[x, x + 1)$, which has length $1$ and therefore holds at most one integer, locking $\\lceil x \\rceil = \\lfloor x \\rfloor + 1$.',
               highlight: true,
             },
           ],
@@ -136,7 +144,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\lfloor x \\rfloor = -\\lfloor -x \\rfloor - 1, \\qquad \\lceil x \\rceil = -\\lfloor -x \\rfloor, \\qquad \\{x\\} = 1 - \\{-x\\} \\in (0, 1)',
-              reason: 'By uniqueness from Step 1, $-\\lfloor -x \\rfloor - 1$ is the floor (one step left of $-\\lfloor -x \\rfloor$) and $1 - \\{-x\\}$ is the fractional part.',
+              reason: 'Uniqueness from Step 1 fixes $\\lfloor x \\rfloor = -\\lfloor -x \\rfloor - 1$ and $\\{x\\} = 1 - \\{-x\\}$, and Step 2 then gives $\\lceil x \\rceil = \\lfloor x \\rfloor + 1 = -\\lfloor -x \\rfloor$.',
               highlight: true,
             },
           ],
@@ -215,6 +223,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
+      caption: 'Likewise $\\{x\\} + \\{-x\\} = 0$ for $x \\in \\mathbb{Z}$ and $1$ for $x \\notin \\mathbb{Z}$, while ceiling is subadditive: $\\lceil x \\rceil + \\lceil y \\rceil - 1 \\le \\lceil x + y \\rceil \\le \\lceil x \\rceil + \\lceil y \\rceil$.',
     },
     visualLab: {
       kind: 'property-grid',
@@ -296,7 +305,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\lceil x \\rceil - 1 < x \\le \\lceil x \\rceil \\iff -\\lceil x \\rceil \\le -x < -\\lceil x \\rceil + 1 \\iff \\lfloor -x \\rfloor = -\\lceil x \\rceil',
-              reason: 'Multiplying the ceiling inequality by $-1$ reverses the signs into the floor inequality for $-x$, proving $\\lceil x \\rceil = -\\lfloor -x \\rfloor$.',
+              reason: 'Multiplying the ceiling inequality by $-1$ proves $\\lceil x \\rceil = -\\lfloor -x \\rfloor$, which also gives $\\lceil x + n \\rceil = -\\lfloor -x - n \\rfloor = \\lceil x \\rceil + n$.',
               highlight: true,
             },
             {
@@ -394,8 +403,8 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       rows: [
         { cells: ['Floor nesting ($x > 0$)', '$x = 37.8,\\; n = 6$', '$\\lfloor \\lfloor 37.8 \\rfloor / 6 \\rfloor = \\lfloor 37/6 \\rfloor = 6$', '$\\lfloor 37.8/6 \\rfloor = \\lfloor 6.3 \\rfloor = 6$', 'Both sit in $[36, 42)$'] },
         { cells: ['Floor nesting ($x < 0$)', '$x = -17.3,\\; n = 4$', '$\\lfloor \\lfloor -17.3 \\rfloor / 4 \\rfloor = \\lfloor -18/4 \\rfloor = -5$', '$\\lfloor -17.3/4 \\rfloor = \\lfloor -4.325 \\rfloor = -5$', 'Both sit in $[-20, -16)$'], highlight: true },
-        { cells: ['Ceiling nesting', '$x = 41.2,\\; n = 6$', '$\\lceil \\lceil 41.2 \\rceil / 6 \\rceil = \\lceil 42/6 \\rceil = 7$', '$\\lceil 41.2/6 \\rceil = \\lceil 6.867 \\rceil = 7$', 'Both sit in $(36, 42]$'] },
-        { cells: ['Square-root nesting', '$x = 29.8$', '$\\lfloor \\sqrt{\\lfloor 29.8 \\rfloor} \\rfloor = \\lfloor \\sqrt{29} \\rfloor = 5$', '$\\lfloor \\sqrt{29.8} \\rfloor = \\lfloor 5.459 \\rfloor = 5$', 'Both sit in $[25, 36)$'] },
+        { cells: ['Ceiling nesting', '$x = 41.2,\\; n = 6$', '$\\lceil \\lceil 41.2 \\rceil / 6 \\rceil = \\lceil 42/6 \\rceil = 7$', '$\\lceil 41.2/6 \\rceil = \\lceil 6.86\\dots \\rceil = 7$', 'Both sit in $(36, 42]$'] },
+        { cells: ['Square-root nesting', '$x = 29.8$', '$\\lfloor \\sqrt{\\lfloor 29.8 \\rfloor} \\rfloor = \\lfloor \\sqrt{29} \\rfloor = 5$', '$5 < \\sqrt{29.8} < 6 \\implies \\lfloor \\sqrt{29.8} \\rfloor = 5$', 'Both sit in $[25, 36)$'] },
         { cells: ['Multiples in $[a, b]$', 'Multiples of $9$ in $\\{72, \\dots, 310\\}$', '$\\lfloor 310/9 \\rfloor - \\lfloor 71/9 \\rfloor = 34 - 7 = 27$', '$8 \\cdot 9, 9 \\cdot 9, \\dots, 34 \\cdot 9$ ($27$ hits)', 'Using $a - 1 = 71$ retains $72$'], highlight: true },
       ],
       footer: 'Observe the negative check: $\\lfloor -17.3 \\rfloor = -18$ still satisfies $-20 \\le -18 < -16$, so nesting collapse requires no positivity assumption on $x$.',
@@ -443,8 +452,12 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Multiplying by $n > 0$ clears the denominator while preserving both inequality directions.',
             },
             {
-              math: 'kn \\in \\mathbb{Z} \\implies (kn \\le x \\iff kn \\le \\lfloor x \\rfloor), \\qquad (k + 1)n \\in \\mathbb{Z} \\implies (x < (k + 1)n \\iff \\lfloor x \\rfloor < (k + 1)n)',
-              reason: 'An integer $\\le x$ lies $\\le \\lfloor x \\rfloor$; conversely $\\lfloor x \\rfloor < (k + 1)n$ gives $\\lfloor x \\rfloor \\le (k + 1)n - 1$, so $x < \\lfloor x \\rfloor + 1 \\le (k + 1)n$.',
+              math: 'kn \\in \\mathbb{Z} \\implies (kn \\le x \\iff kn \\le \\lfloor x \\rfloor)',
+              reason: 'Any integer at most $x$ is at most the greatest integer $\\lfloor x \\rfloor$ (and conversely $\\lfloor x \\rfloor \\le x$).',
+            },
+            {
+              math: '(k + 1)n \\in \\mathbb{Z} \\implies (x < (k + 1)n \\iff \\lfloor x \\rfloor < (k + 1)n)',
+              reason: 'If $\\lfloor x \\rfloor < (k + 1)n$, then $\\lfloor x \\rfloor \\le (k + 1)n - 1$, so $x < \\lfloor x \\rfloor + 1 \\le (k + 1)n$.',
               highlight: true,
             },
             {
@@ -500,7 +513,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     ],
     thinkPrompt: {
       question: 'Think: why must the divisor $n$ be a positive integer in $\\lfloor \\lfloor x \\rfloor / n \\rfloor = \\lfloor x / n \\rfloor$? Test $x = 4.6$ and $r = 1.5$.',
-      answer: 'At $x = 4.6$ and $r = 1.5$, we get $\\lfloor \\lfloor 4.6 \\rfloor / 1.5 \\rfloor = \\lfloor 4 / 1.5 \\rfloor = 2$, whereas $\\lfloor 4.6 / 1.5 \\rfloor = \\lfloor 3.067 \\rfloor = 3$. Because $3 \\cdot 1.5 = 4.5$ is not an integer, discarding $\\{4.6\\} = 0.6$ crosses the non-integer threshold $4.5$.',
+      answer: 'At $x = 4.6$ and $r = 1.5$, we get $\\lfloor \\lfloor 4.6 \\rfloor / 1.5 \\rfloor = \\lfloor 4 / 1.5 \\rfloor = 2$, whereas $\\lfloor 4.6 / 1.5 \\rfloor = \\lfloor 3.06\\dots \\rfloor = 3$. Because $3 \\cdot 1.5 = 4.5$ is not an integer, discarding $\\{4.6\\} = 0.6$ crosses the non-integer threshold $4.5$.',
     },
   },
 
@@ -528,7 +541,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: 'm_0 = n', tone: 'blue' },
             { type: 'connector', text: '→' },
-            { type: 'pill', math: 'm_k = \\left\\lfloor \\frac{m_{k-1}}{p} \\right\\rfloor = \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor', tone: 'gold' },
+            { type: 'pill', math: 'm_k = \\left\\lfloor \\frac{m_{k-1}}{p} \\right\\rfloor = \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor \\; (k \\ge 1)', tone: 'gold' },
             { type: 'connector', text: 'gives', tone: 'accent' },
             { type: 'pill', math: 'v_p(n!) = \\sum_{k \\ge 1} m_k', tone: 'violet' },
           ],
@@ -581,7 +594,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     },
     proof: {
-      eyebrow: 'Valuation Additivity (Thm 2.13) + Double-Sum Swap + Nesting (Lem 7.3)',
+      eyebrow: 'Valuation Additivity (Thm 2.13(1)) + Double-Sum Swap + Nesting (Lem 7.3)',
       title: 'Floor-Nesting Proof of Legendre’s Factorial Formula',
       tone: 'green',
       steps: [
@@ -591,7 +604,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'v_p(n!) = v_p\\!\\left(\\prod_{j=1}^{n} j\\right) = \\sum_{j=1}^{n} v_p(j)',
-              reason: 'Because $p$ is prime, $v_p$ converts multiplication into addition (Thm 2.13).',
+              reason: 'Because $p$ is prime, $v_p$ converts multiplication into addition (Thm 2.13(1)).',
             },
             {
               math: 'v_p(j) = \\#\\{k \\ge 1 : p^k \\mid j\\} = \\sum_{\\substack{k \\ge 1 \\\\ p^k \\mid j}} 1 \\implies v_p(n!) = \\sum_{j=1}^{n} \\sum_{\\substack{k \\ge 1 \\\\ p^k \\mid j}} 1',
@@ -617,7 +630,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'm_0 = n = \\left\\lfloor \\frac{n}{p^0} \\right\\rfloor, \\qquad m_k := \\left\\lfloor \\frac{m_{k-1}}{p} \\right\\rfloor = \\left\\lfloor \\frac{\\lfloor n / p^{k-1} \\rfloor}{p} \\right\\rfloor',
-              reason: 'The base case $k = 0$ holds trivially, and the inductive hypothesis substitutes $m_{k-1} = \\lfloor n / p^{k-1} \\rfloor$.',
+              reason: 'At $k = 0$, $p^0 = 1$ gives $\\lfloor n / p^0 \\rfloor = \\lfloor n \\rfloor = n = m_0$; for $k \\ge 1$, the inductive hypothesis substitutes $m_{k-1} = \\lfloor n / p^{k-1} \\rfloor$.',
             },
             {
               math: '\\left\\lfloor \\frac{\\lfloor n / p^{k-1} \\rfloor}{p} \\right\\rfloor \\xrightarrow{\\text{Lem 7.3(1)}} \\left\\lfloor \\frac{n / p^{k-1}}{p} \\right\\rfloor = \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor',
@@ -781,7 +794,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Floor–Divisor Bridge:',
-      subtitle: 'for any arithmetic function $f : \\mathbb{Z}_{>0} \\to \\mathbb{R}$, $F(k) = \\sum_{d \\mid k} f(d)$, and $n \\ge 1$',
+      subtitle: 'for any arithmetic function $f : \\mathbb{Z}_{>0} \\to \\mathbb{R}$, $F(k) = \\sum_{d \\mid k} f(d)$, and $n \\in \\mathbb{Z}_{>0}$',
       rows: [
         {
           badge: 'Bridge',
@@ -901,7 +914,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'These yield $\\sum_{k=1}^n \\tau(k) = \\sum_{d=1}^n \\lfloor n/d \\rfloor$ and $\\sum_{k=1}^n \\sigma(k) = \\sum_{d=1}^n d\\lfloor n/d \\rfloor$.',
             },
             {
-              math: 'f = \\varphi \\xrightarrow{\\text{Thm 5.9}} F(k) = k \\implies \\sum_{d=1}^{n} \\varphi(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor = \\frac{n(n + 1)}{2}; \\qquad f = \\mu \\xrightarrow{\\text{Thm 6.7}} F(k) = \\varepsilon(k) \\implies \\sum_{d=1}^{n} \\mu(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor = 1',
+              math: 'f = \\varphi \\xrightarrow{\\text{Thm 5.9}} F(k) = k \\implies \\sum_{d=1}^{n} \\varphi(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor = \\frac{n(n + 1)}{2}; \\qquad f = \\mu \\xrightarrow{\\text{Lem 6.14}} F(k) = \\varepsilon(k) \\implies \\sum_{d=1}^{n} \\mu(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor = 1',
               reason: 'Gauss’s totient sum and Möbius’s unit identity evaluate the left-hand sums in closed form.',
               highlight: true,
             },
@@ -914,7 +927,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-thm78-mobius',
         label: 'Check the Möbius identity:',
         prompt: 'Why does $\\sum_{d=1}^n \\mu(d)\\lfloor n/d \\rfloor$ collapse to $1$ for every positive integer $n \\ge 1$, regardless of how large $n$ is?',
-        answer: 'Setting $f = \\mu$ gives $F(k) = \\sum_{d \\mid k} \\mu(d)$, which equals $1$ at $k = 1$ and $0$ for every $k \\ge 2$ (Thm 6.7). Therefore $\\sum_{k=1}^n F(k) = 1 + 0 + \\dots + 0 = 1$ for every $n \\ge 1$.',
+        answer: 'Setting $f = \\mu$ gives $F(k) = \\sum_{d \\mid k} \\mu(d)$, which equals $1$ at $k = 1$ and $0$ for every $k \\ge 2$ (Lem 6.14). Therefore $\\sum_{k=1}^n F(k) = 1 + 0 + \\dots + 0 = 1$ for every $n \\ge 1$.',
       },
     ],
     thinkPrompt: {
@@ -947,7 +960,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           title: 'Positive Tiny Conjugate $0 < \\beta < 1$',
           highlight: true,
           parts: [
-            { type: 'pill', math: '0 < \\beta^n < 1', tone: 'green' },
+            { type: 'pill', math: '0 < \\beta^n < 1 \\; (n \\ge 1)', tone: 'green' },
             { type: 'connector', text: 'implies', tone: 'accent' },
             { type: 'pill', math: '\\lfloor \\alpha^n \\rfloor = S_n - 1, \\quad \\{\\alpha^n\\} = 1 - \\beta^n \\to 1', tone: 'green' },
           ],
@@ -956,12 +969,13 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           badge: 'Case 2',
           title: 'Negative Tiny Conjugate $-1 < \\beta < 0$',
           parts: [
-            { type: 'pill', math: '\\beta^n \\text{ alternates sign}', tone: 'gold' },
+            { type: 'pill', math: 'n \\ge 1:\\; \\beta^n \\text{ alternates sign}', tone: 'gold' },
             { type: 'connector', text: 'implies', tone: 'accent' },
             { type: 'pill', math: '\\lfloor \\alpha^n \\rfloor = \\begin{cases} S_n - 1 & n \\text{ even} \\\\ S_n & n \\text{ odd} \\end{cases}', tone: 'red' },
           ],
         },
       ],
+      caption: 'Both cases apply to every positive integer $n \\ge 1$; in Case 2, $\\{\\alpha^n\\} = 1 - \\beta^n \\to 1$ along even $n$ and $\\{\\alpha^n\\} = -\\beta^n \\to 0$ along odd $n$.',
     },
     visualLab: {
       kind: 'parallel-table',
@@ -1082,7 +1096,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Dirichlet’s Approximation:',
-      subtitle: 'for any real $\\alpha \\in \\mathbb{R}$ and integer $N \\ge 1$',
+      subtitle: 'for any real $\\alpha \\in \\mathbb{R}$ and positive integer $N \\in \\mathbb{Z}_{>0}$',
       rows: [
         {
           badge: 'Linear',
@@ -1099,7 +1113,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           title: 'Quadratic Denominator Bound',
           parts: [
             { type: 'pill', math: '\\left|\\alpha - \\frac{p}{q}\\right| < \\frac{1}{qN} \\le \\frac{1}{q^2}', tone: 'gold' },
-            { type: 'connector', text: 'beats trivial rounding $\\frac{1}{2q}$ by a full factor of $q$', tone: 'accent' },
+            { type: 'connector', text: 'tightens fixed-$q$ rounding $\\frac{1}{2q}$ to quadratic order $1/q^2$', tone: 'accent' },
           ],
         },
       ],
@@ -1161,8 +1175,8 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'The $N$ half-open subintervals are pairwise disjoint and cover $[0, 1)$ completely.',
             },
             {
-              math: '\\text{Each bin has width } \\frac{1}{N} \\text{ with right endpoint excluded} \\implies \\text{any two points inside differ by } < \\frac{1}{N}',
-              reason: 'Because the right endpoint of every bin is excluded, the distance between two points in the same bin stays strictly below $1/N$.',
+              math: '\\frac{r}{N} \\le u, v < \\frac{r + 1}{N} \\implies |u - v| < \\frac{1}{N} \\qquad (0 \\le r \\le N - 1)',
+              reason: 'Because the right endpoint $(r + 1)/N$ of every bin is excluded, the distance between two points in the same bin stays strictly below $1/N$.',
               highlight: true,
             },
           ],
@@ -1209,12 +1223,12 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-thm712-inf',
         label: 'From one fraction to infinitely many:',
         prompt: 'When $\\alpha$ is irrational, how do you iterate Dirichlet’s Theorem to prove there are infinitely many reduced fractions $p/q$ with $|\\alpha - p/q| < 1/q^2$?',
-        answer: 'Given any finite list of approximations $p_1/q_1, \\dots, p_m/q_m$, irrationality makes $\\delta := \\min_i |\\alpha - p_i/q_i| > 0$. Choose an integer $N > 1/\\delta$; Dirichlet’s Theorem then produces $(p, q)$ with $|\\alpha - p/q| < 1/(qN) \\le 1/N < \\delta$, forcing $p/q$ (reduced to lowest terms, which only strengthens $1/q^2$) to be brand new.',
+        answer: 'Given any finite list of approximations $p_1/q_1, \\dots, p_m/q_m$, irrationality makes $\\delta := \\min_i |\\alpha - p_i/q_i| > 0$. Choose an integer $N > 1/\\delta$; Dirichlet’s Theorem then produces $(p, q)$ with $|\\alpha - p/q| < 1/(qN) \\le 1/N < \\delta$, forcing $p/q$ (reducing to lowest terms $p\'/q\'$ with $q\' \\le q$ preserves $|\\alpha - p\'/q\'| < 1/q^2 \\le 1/(q\')^2$) to be brand new.',
       },
     ],
     thinkPrompt: {
       question: 'Think: why must $0\\alpha$ be included in $\\{0\\alpha, 1\\alpha, \\dots, N\\alpha\\}$, and what happens if you only take $1\\alpha, \\dots, N\\alpha$?',
-      answer: 'With only $N$ points in $N$ subintervals, Pigeonhole does not guarantee a collision: one point could land in each bin. You would then have to check separately whether a point fell in $[0, 1/N)$ (giving $q\\alpha - \\lfloor q\\alpha \\rfloor < 1/N$) or in $[(N - 1)/N, 1)$ (giving $\\lceil q\\alpha \\rceil - q\\alpha \\le 1/N$). Including $0\\alpha$ avoids that split cleanly.',
+      answer: 'With only $N$ points in $N$ subintervals, Pigeonhole alone does not guarantee a collision: one point could land in each bin. You would then need a separate case noting that the point landing in $[0, 1/N)$ already satisfies $|q\\alpha - \\lfloor q\\alpha \\rfloor| = \\{q\\alpha\\} < 1/N$ (whereas a point at the left edge of $[(N - 1)/N, 1)$ only gives $\\lceil q\\alpha \\rceil - q\\alpha = 1/N$). Including $0\\alpha$ avoids that case split cleanly.',
     },
   },
 };

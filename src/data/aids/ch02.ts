@@ -347,7 +347,7 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '2/l2.9': {
     whyItWorks:
-      'Every integer from $n + 6$ to $n + 35$ is at least $7 > 5$, so no prime in the block can be divisible by $2, 3,$ or $5$. Any $30$ consecutive integers hit every remainder upon division by $30$ once, so sieving out multiples of $2, 3,$ and $5$ leaves $30 - 15 - 5 - 2 = 8$ candidates (later denoted $\\varphi(30) = 8$ in Chapter 6), and $n = 1$ achieves all $8$.',
+      'Every integer from $n + 6$ to $n + 35$ is at least $7 > 5$, so no prime in the block can be divisible by $2, 3,$ or $5$. Any $30$ consecutive integers hit every remainder upon division by $30$ once, so sieving out multiples of $2, 3,$ and $5$ leaves $30 - 15 - 5 - 2 = 8$ candidates (later denoted $\\varphi(30) = 8$, introduced in Chapter 5, Def 5.6), and $n = 1$ achieves all $8$.',
     toyExample: {
       title: 'Why n = 15 achieves fewer than 8 primes (49 = 7²)',
       setup: 'At $n = 15$, the block $S_{15} = \\{21, 22, \\dots, 50\\}$ still contains $8$ integers coprime to $30$:',

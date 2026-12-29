@@ -373,8 +373,8 @@ export const CH07_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'Watching aₙ = n + ⌊√n + 1/2⌋ Jump Cleanly Over Perfect Squares',
       setup: 'Test the formula right across the jump from $n = 6$ to $n = 7$ (straddling the square $9 = 3^2$):',
       math: [
-        'n = 6:\\; a_6 = 6 + \\lfloor \\sqrt{6} + 0.5 \\rfloor = 6 + \\lfloor 2.949 \\rfloor = 8 \\quad (\\text{skips } 1, 4)',
-        'n = 7:\\; a_7 = 7 + \\lfloor \\sqrt{7} + 0.5 \\rfloor = 7 + \\lfloor 3.145 \\rfloor = 10 \\quad (\\text{skips } 1, 4, 9)',
+        'n = 6:\\; a_6 = 6 + \\lfloor \\sqrt{6} + 0.5 \\rfloor = 6 + \\lfloor 2.949\\dots \\rfloor = 8 \\quad (\\text{skips } 1, 4)',
+        'n = 7:\\; a_7 = 7 + \\lfloor \\sqrt{7} + 0.5 \\rfloor = 7 + \\lfloor 3.145\\dots \\rfloor = 10 \\quad (\\text{skips } 1, 4, 9)',
       ],
       result: 'Because $\\sqrt{6} < 2.5 < \\sqrt{7}$, the half-integer shift increments $m$ from $2$ to $3$ at the exact step needed to leap over $9$.',
     },
@@ -411,7 +411,7 @@ export const CH07_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'Verifying 2ⁿ | (⌊(3 + √5)ⁿ⌋ + 1) for n = 1, 2, 3',
       setup: 'Track $S_n = (3 + \\sqrt{5})^n + (3 - \\sqrt{5})^n$ using $S_{n+2} = 6S_{n+1} - 4S_n$:',
       math: [
-        'S_1 = 6 = \\lfloor 5.236 \\rfloor + 1 \\;(2^1 \\mid 6), \\qquad S_2 = 28 = \\lfloor 27.416 \\rfloor + 1 \\;(2^2 \\mid 28)',
+        'S_1 = 6 = \\lfloor 5.236\\dots \\rfloor + 1 \\;(2^1 \\mid 6), \\qquad S_2 = 28 = \\lfloor 27.416\\dots \\rfloor + 1 \\;(2^2 \\mid 28)',
         'S_3 = 6(28) - 4(6) = 144 = 2^4 \\cdot 9 \\;(2^3 \\mid 144)',
       ],
       result: 'Since $0 < (3 - \\sqrt{5})^n < 1$, rounding $(3 + \\sqrt{5})^n$ up hits the exact integer $S_n$, and the recurrence $6S_{n+1} - 4S_n$ adds at least one factor of $2$ at every step.',

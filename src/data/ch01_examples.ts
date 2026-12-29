@@ -172,7 +172,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Bounding d using k = 1 and k = 2',
-        whyMove: 'Any common divisor $d$ of the entire sequence must divide $2002 + 2$ and $2002^2 + 2$. Treat $2002$ as a variable $x$ and split $x^2 + 2$ by $x + 2$ to isolate a small constant.',
+        whyMove: 'Any common divisor $d$ of the entire sequence must divide its $k = 1$ term ($2002 + 2$) and its $k = 2$ term ($2002^2 + 2$). Treat $2002$ as a variable $x$ and split $x^2 + 2$ by $x + 2$ to isolate a small constant.',
         lines: [
           {
             math: 'x^2 + 2 = (x^2 - 4) + 6 = (x - 2)(x + 2) + 6',
@@ -192,7 +192,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           'd \\mid (2002 + 2) = 2004 \\;\\text{ and }\\; d \\mid (2002^2 + 2)',
           '2002^2 + 2 = (2002 - 2)(2002 + 2) + 6 \\implies d \\mid 6',
         ],
-        note: 'Using only the first two terms narrows the infinite $\\gcd$ down to a positive divisor of $6$, namely $1, 2, 3,$ or $6$.',
+        note: 'Using only the first two terms ($k = 1$ and $k = 2$) narrows the infinite $\\gcd$ down to a positive divisor of $6$, namely $1, 2, 3,$ or $6$.',
         isKeyManipulation: true,
         tag: 'hmmt-bound',
         chips: [{ text: '$x^2+2 = (x-2)(x+2)+6 \\Rightarrow d \\mid 6$', tone: 'gold', tag: 'hmmt-bound' }],
@@ -231,17 +231,17 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
         label: '3. Concluding d = 6',
         lines: [
           {
-            math: 'd \\mid 6 \\quad (\\text{Step 1}) \\qquad \\text{and} \\qquad 6 \\mid d \\quad (\\text{Step 2})',
-            reason: 'Step 2 shows $6$ is a common divisor of every term, so $6$ divides the greatest common divisor $d$ (Thm 1.8(e)).',
+            math: 'd \\mid 6 \\; (\\text{Step 1}) \\implies d \\le 6; \\qquad 6 \\mid (2002^k + 2) \\; (\\forall\\, k \\ge 1) \\implies d \\ge 6',
+            reason: 'Step 1 bounds $d \\le 6$ by Thm 1.5(f), while Step 2 shows $6$ is a common divisor of every term so the greatest common divisor satisfies $d \\ge 6$.',
           },
           {
-            math: 'd > 0 \\;\\land\\; d \\mid 6 \\;\\land\\; 6 \\mid d \\xrightarrow{\\text{Thm 1.5(e)}} d = 6',
-            reason: 'Mutual divisibility between positive integers forces exact equality.',
+            math: '6 \\le d \\le 6 \\implies d = 6',
+            reason: 'Combining the lower and upper bounds forces $d = 6$.',
             highlight: true,
           },
         ],
-        math: ['6 \\mid d \\;\\text{ and }\\; d \\mid 6 \\implies d = 6'],
-        note: 'Combining the upper bound $d \\mid 6$ with the universal divisibility $6 \\mid (2002^k + 2)$ pins the greatest common divisor of the entire infinite sequence at $d = 6$.',
+        math: ['d \\mid 6 \\implies d \\le 6, \\qquad 6 \\mid (2002^k + 2) \\;(\\forall\\, k \\ge 1) \\implies d \\ge 6 \\implies d = 6'],
+        note: 'Combining the upper bound $d \\le 6$ with the universal divisibility $6 \\mid (2002^k + 2)$ pins the greatest common divisor of the entire infinite sequence at $d = 6$.',
         tag: 'hmmt-ans',
         chips: [{ text: '$d = 6$', tone: 'green', tag: 'hmmt-ans' }],
       },
@@ -312,7 +312,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
             math: [
               "2 \\mid (2002^k + 2) \\;\\land\\; 3 \\mid (2002^k + 2) \\implies 6 \\mid (2002^k + 2) \\implies d = 6"
             ],
-            note: "Since both $2$ and $3$ divide $2002^k + 2$ for every $k \\ge 1$, Thm 1.8(c) gives $6 \\mid d$, and with $d \\mid 6$ we conclude $d = 6$.",
+            note: "Since both $2$ and $3$ divide $2002^k + 2$ for every $k \\ge 1$, Thm 1.8(c) shows $6$ divides every term (so $d \\ge 6$), and with $d \\mid 6$ (so $d \\le 6$) we conclude $d = 6$.",
             tag: "we-1.21-alt-3",
             chips: [
               {
@@ -687,13 +687,13 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
                 reason: 'Shift any Bézout pair $(x_0, y_0)$ by $(nt, mt)$ via Thm 1.12 until both $x, y > 0$.',
               },
               {
-                math: 'd \\mid (5^m + 7^m) \\implies d \\mid \\bigl(5^{mx} - (-1)^x 7^{mx}\\bigr), \\qquad d \\mid \\bigl(5^{ny} - (-1)^y 7^{ny}\\bigr)',
-                reason: 'Since $(u - v) \\mid (u^k - v^k)$ with $u = 5^m, v = -7^m$, raising to $x$ and $y$ keeps divisibility by $d$.',
+                math: 'd \\mid (5^m + 7^m) \\implies d \\mid \\bigl(5^{mx} - (-1)^x 7^{mx}\\bigr), \\qquad d \\mid (7^n + 5^n) \\implies d \\mid \\bigl(7^{ny} - (-1)^y 5^{ny}\\bigr)',
+                reason: 'Apply $(u - v) \\mid (u^k - v^k)$ with $(u, v) = (5^m, -7^m)$ for exponent $x$ and $(7^n, -5^n)$ for exponent $y$.',
               },
             ],
             math: [
               '\\gcd(m, n) = 1 \\implies \\exists\\, x, y \\in \\mathbb{Z}_{>0}:\\; mx - ny = 1',
-              'd \\mid \\bigl(5^{mx} - (-1)^x 7^{mx}\\bigr), \\qquad d \\mid \\bigl(5^{ny} - (-1)^y 7^{ny}\\bigr)',
+              'd \\mid \\bigl(5^{mx} - (-1)^x 7^{mx}\\bigr), \\qquad d \\mid \\bigl(7^{ny} - (-1)^y 5^{ny}\\bigr)',
             ],
             note: 'Notice $\\gcd(d, 5) = \\gcd(d, 7) = 1$ because any common divisor of $5$ and $5^m + 7^m$ would divide $7^m$, contradicting $\\gcd(5, 7) = 1$ (Lem 1.16(a)).',
           },
@@ -839,8 +839,13 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
             highlight: true,
           },
           {
-            math: 'a \\text{ even} \\implies A^u + 1 \\text{ odd} \\implies d = 1; \\qquad a \\text{ odd} \\implies A^u + 1,\\; A^v + 1 \\text{ even} \\implies d = 2',
-            reason: 'Since $A = a^g$ has the same parity as $a$, parity picks $1$ or $2$.',
+            math: 'a \\text{ even} \\implies A = a^g \\text{ even} \\implies A^u + 1 \\text{ odd} \\implies d = 1',
+            reason: 'When $a$ is even, $A = a^g$ is even, so $A^u + 1$ is odd and cannot share a factor of $2$.',
+            highlight: true,
+          },
+          {
+            math: 'a \\text{ odd} \\implies A = a^g \\text{ odd} \\implies A^u + 1,\\; A^v + 1 \\text{ even} \\implies d = 2',
+            reason: 'When $a$ is odd, both $A^u + 1$ and $A^v + 1$ are even, so $2$ divides their $\\gcd$ and forces $d = 2$.',
             highlight: true,
           },
         ],
@@ -873,7 +878,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
             math: [
               "g = \\gcd(m, n),\\; u = \\frac{m}{g},\\; v = \\frac{n}{g} \\implies \\exists\\, x, y \\in \\mathbb{Z}_{>0}:\\; ux - vy = 1"
             ],
-            note: "Let $d = \\gcd(A^u + 1, A^v + 1)$ where $A = a^g$. Having $ux = vy + 1$ with $x, y > 0$ lets us relate $A^{ux}$ directly to $A^{vy} \\cdot A$.",
+            note: "Handle $a = 1$ directly ($d = \\gcd(2, 2) = 2$), so assume $a \\ge 2$ and let $A = a^g \\ge 2$, $d = \\gcd(A^u + 1, A^v + 1)$. Having $ux = vy + 1$ with $x, y > 0$ lets us relate $A^{ux}$ directly to $A^{vy} \\cdot A$.",
             tag: "we-1.25-alt-1",
             chips: [
               {
@@ -918,8 +923,8 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
                 reason: "Because $u, v$ are odd, $A + 1$ also divides both $A^u + 1$ and $A^v + 1$.",
               },
               {
-                math: "u \\text{ even, } v \\text{ odd} \\implies d \\mid (A \\pm 1) \\mid (A^u - 1) \\;\\land\\; d \\mid (A^u + 1) \\implies d \\mid 2",
-                reason: "Since $u$ is even, both $A - 1$ and $A + 1$ divide $A^u - 1$; subtracting from $A^u + 1$ forces $d \\mid 2$.",
+                math: "\\text{WLOG } u \\text{ even, } v \\text{ odd} \\implies d \\mid (A \\pm 1) \\mid (A^u - 1) \\;\\land\\; d \\mid (A^u + 1) \\implies d \\mid 2",
+                reason: "Since $u$ is even and $A \\ge 2$, both $A - 1$ and $A + 1$ divide $A^u - 1$; subtracting from $A^u + 1$ forces $d \\mid 2$.",
                 highlight: true,
               },
             ],
@@ -1182,7 +1187,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Existence by shifting the standard remainder',
-        whyMove: 'Do not re-run Well-Ordering from scratch: start with the ordinary Division Algorithm (Thm 1.3), and if the remainder $r_0$ is too big ($r_0 > |b|/2$), subtract $|b|$ from $r_0$ and add $|b|$ back into $bq_0$.',
+        whyMove: 'Start with the ordinary Division Algorithm (Thm 1.3), which places $r_0$ inside $[0, |b|)$. Whenever $r_0$ sits in the upper half $(|b|/2, |b|)$, sliding it down by $|b|$ lands inside $(-|b|/2, 0)$ while an offsetting step of $\\pm 1$ on $q_0$ keeps $bq + r = a$ intact.',
         lines: [
           {
             math: 'a = bq_0 + r_0 \\qquad (0 \\le r_0 < |b|)',
@@ -1554,7 +1559,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
         ],
         math: [
           'd_1 = \\gcd(a, b), \\quad d = \\gcd(d_1, c)',
-          'x \\mid a, b, c \\iff (x \\mid a,\\, x \\mid b) \\land x \\mid c \\stackrel{\\text{Thm 1.8e}}{\\iff} x \\mid d_1 \\land x \\mid c \\iff x \\mid d',
+          'x \\mid a, b, c \\iff (x \\mid a,\\, x \\mid b) \\land x \\mid c \\stackrel{\\text{Thm 1.8(e)}}{\\iff} x \\mid d_1 \\land x \\mid c \\iff x \\mid d',
         ],
         note: 'Because $(a, b, c)$ and $(\\gcd(a, b), c)$ share the exact same common divisors, any multi-argument $\\gcd$ can be computed two numbers at a time in any grouping.',
         tag: 'gcd-assoc',
@@ -1653,12 +1658,12 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
         whyMove: 'Pick the nearest multiple of $57$ to $158$ ($3 \\cdot 57 = 171$, so $158 = 3 \\cdot 57 - 13$) to cut the coefficients from $(158, 57)$ down to $(57, 13)$ and then $(13, 5)$ in two lines.',
         lines: [
           {
-            math: '158 = 3 \\cdot 57 - 13 \\implies 57(3x - y) - 13x = 7 \\xrightarrow{u := 3x - y} 57u - 13x = 7',
-            reason: 'Rename the integer $u = 3x - y$ so the smaller coefficient drops from $57$ to $13$.',
+            math: '158 = 3 \\cdot 57 - 13 \\implies 57(3x - y) - 13x = 7; \\qquad u = 3x - y \\implies 57u - 13x = 7',
+            reason: 'Write $158 = 3 \\cdot 57 - 13$ and set $u = 3x - y$, dropping the smaller coefficient from $57$ to $13$.',
           },
           {
-            math: '57 = 4 \\cdot 13 + 5 \\implies 13(4u - x) + 5u = 7 \\xrightarrow{v := 4u - x} 13v + 5u = 7',
-            reason: 'Rename $v = 4u - x$; now the coefficients are small enough to solve by sight.',
+            math: '57 = 4 \\cdot 13 + 5 \\implies 13(4u - x) + 5u = 7; \\qquad v = 4u - x \\implies 13v + 5u = 7',
+            reason: 'Write $57 = 4 \\cdot 13 + 5$ and set $v = 4u - x$; now the coefficients are small enough to solve by sight.',
             highlight: true,
           },
           {

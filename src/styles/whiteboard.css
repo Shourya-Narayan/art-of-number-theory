@@ -99,6 +99,33 @@
   color: inherit;
 }
 
+/* Top fade scrim under the floating toolbar so scrolled reading copy never bleeds behind chrome */
+.algebraic-top-scrim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--toolbar-bottom) + 18px);
+  z-index: 16;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--bg) 0%,
+    color-mix(in srgb, var(--bg) 94%, transparent) 66%,
+    transparent 100%
+  );
+}
+
+.algebraic-top-scrim.has-mode-toggle {
+  height: calc(var(--toolbar-bottom) + 58px);
+  background: linear-gradient(
+    to bottom,
+    var(--bg) 0%,
+    color-mix(in srgb, var(--bg) 94%, transparent) 78%,
+    transparent 100%
+  );
+}
+
 /* Algebraic Proof Whiteboard (full-canvas scroll so content freely grows/shrinks on zoom) */
 .algebraic-viewport {
   position: fixed;
@@ -106,8 +133,8 @@
   z-index: 12;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: calc(var(--toolbar-bottom) + 12px) 24px 184px;
-  scroll-padding-top: calc(var(--toolbar-bottom) + 16px);
+  padding: calc(var(--toolbar-bottom) + 14px) 24px 184px;
+  scroll-padding-top: calc(var(--toolbar-bottom) + 18px);
   scroll-padding-bottom: 184px;
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) transparent;
@@ -119,17 +146,17 @@
 
 .algebraic-viewport > div {
   width: 100%;
-  max-width: 1240px;
+  max-width: 840px;
   margin-inline: auto;
   zoom: calc(var(--content-zoom, 1) * var(--reading-scale, 1));
 }
 
-/* Wide desktop reading measure so proofs and display math use the full non-rail canvas */
-#algebraicWhiteboard.algebraic-viewport:not(.split-pane) > div {
-  max-width: 1240px;
+/* Calm editorial reading measure (~70-75ch) for proofs & solutions so eyes never fatigue */
+#algebraicWhiteboard.algebraic-viewport:not(.split-pane):not(.has-interactive-bridge) > div {
+  max-width: 840px;
 }
 
-/* Reserve only the right ProofOutlineRail lane on xl desktops so the left margin is not wasted */
+/* Reserve the right ProofOutlineRail lane on xl desktops while keeping the editorial column centered */
 @media (min-width: 1280px) {
   .whiteboard-stage:not(.notes-open):not(.is-focus-mode) #algebraicWhiteboard.algebraic-viewport:not(.split-pane):not(.has-interactive-bridge) {
     padding-left: 36px;
@@ -137,9 +164,9 @@
   }
 }
 
-/* Interactive flowchart Bridges use a wide canvas measure so diagrams never crowd */
+/* Interactive Concept Boards and flowchart Bridges use a wider canvas measure so diagrams never crowd */
 #algebraicWhiteboard.algebraic-viewport.has-interactive-bridge:not(.split-pane) > div {
-  max-width: 1240px;
+  max-width: 1160px;
 }
 
 .algebraic-viewport.has-mode-toggle {

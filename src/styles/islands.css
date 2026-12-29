@@ -21,7 +21,7 @@
 
 .sketch-step-card {
   background: var(--prose-card-bg, var(--island-bg));
-  border: 1px solid var(--chip-border);
+  border: 1px solid color-mix(in srgb, var(--island-border) 88%, transparent);
   border-radius: 14px;
   content-visibility: auto;
   contain-intrinsic-size: auto 150px;
@@ -30,17 +30,21 @@
 }
 
 .sketch-step-card:hover:not(.is-active) {
-  border-color: color-mix(in srgb, var(--accent) 42%, var(--chip-border));
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--island-border));
 }
 
 .sketch-step-card.is-active {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent-soft), var(--island-shadow);
+  border-color: color-mix(in srgb, var(--accent) 68%, var(--island-border));
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06), 0 0 0 1px var(--accent-soft);
+}
+
+[data-theme="dark"] .sketch-step-card.is-active {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.34), 0 0 0 1px var(--accent-soft);
 }
 
 .sketch-step-card.is-key {
-  border-left: 4px solid var(--gold);
-  background: color-mix(in srgb, var(--gold-soft) 34%, var(--prose-card-bg, var(--island-bg)));
+  border-left: 3.5px solid var(--gold);
+  background: color-mix(in srgb, var(--gold-soft) 14%, var(--prose-card-bg, var(--island-bg)));
 }
 
 .sketch-step-card.is-spotlight {

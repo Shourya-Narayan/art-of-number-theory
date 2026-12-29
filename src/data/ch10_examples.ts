@@ -93,7 +93,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '4. General Forbidden Band 2, 3, 4, 6, 7, 8',
         whyMove:
-          'Rather than checking $2, 3, 4, 6, 7$ one by one via divisor lists, minimize $|(n - a)(n - b)(n - c)(n - d)|$ over all quadruples of distinct nonzero integers to rule out the entire band $|P(n) - 5| \\in \\{1, 2, 3\\}$ at once.',
+          'The same four-factor identity controls every output $P(n) \\neq 5$ at once: finding the minimum possible magnitude of a product of four distinct nonzero integers carves out the entire forbidden band $|P(n) - 5| \\in \\{1, 2, 3\\}$ together.',
         lines: [
           {
             math: 'P(n) \\neq 5 \\implies n \\notin \\{a, b, c, d\\} \\text{ and } Q(n) \\neq 0 \\implies n - a, n - b, n - c, n - d \\in \\mathbb{Z} \\setminus \\{0\\} \\text{ distinct},\\; |Q(n)| \\ge 1',
@@ -159,11 +159,15 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: 'g := \\gcd(d, p - 1) = ud + v(p - 1)\\; (u, v \\in \\mathbb{Z}) \\implies x^g \\equiv (x^d)^u (x^{p-1})^v \\equiv 1^u \\cdot 1^v = 1 \\pmod{p}',
-            reason: 'Express $g$ by Bézout’s identity (Thm 2.4) and combine the two unit congruences inside $\\mathbb{F}_p^\\times$.',
+            reason: 'Express $g$ by Bézout’s identity (Thm 1.7) and combine the two unit congruences inside $\\mathbb{F}_p^\\times$.',
           },
           {
-            math: 'g \\mid d \\implies \\bigl(x^g \\equiv 1 \\implies x^d = (x^g)^{d/g} \\equiv 1 \\pmod{p}\\bigr) \\implies \\bigl(x^d \\equiv 1 \\iff x^g \\equiv 1 \\pmod{p}\\bigr)',
-            reason: 'Verify the reverse implication from $g \\mid d$ so both congruences share the same solution set modulo $p$.',
+            math: 'g \\mid d \\text{ and } x^g \\equiv 1 \\pmod{p} \\implies x^d = (x^g)^{d/g} \\equiv 1 \\pmod{p}',
+            reason: 'Verify the converse from $g \\mid d$, showing that both congruences share the exact same solution set modulo $p$.',
+          },
+          {
+            math: 'x^d \\equiv 1 \\pmod{p} \\iff x^g \\equiv 1 \\pmod{p}',
+            reason: 'Combine both directions to reduce the exponent from $d$ down to the divisor $g$ of $p - 1$.',
             highlight: true,
           },
         ],
@@ -192,7 +196,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'g \\mid (p - 1) \\implies X^{p-1} - 1 = (X^g - 1)H(X), \\qquad H(X) := 1 + X^g + X^{2g} + \\dots + X^{p - 1 - g}',
+          'H(X) := 1 + X^g + X^{2g} + \\dots + X^{p - 1 - g}, \\qquad g \\mid (p - 1) \\implies X^{p-1} - 1 = (X^g - 1)H(X)',
         ],
         note: 'Because $g \\mid (p - 1)$, the polynomial $X^{p-1} - 1$ splits as $(X^g - 1)H(X)$ in $\\mathbb{F}_p[X]$, where $X^g - 1$ has degree $g$ and the cofactor $H(X)$ is monic of degree $p - 1 - g$.',
         tag: 'we-10.25-fac',
@@ -237,7 +241,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           {
             label: "1. Parametrize every nonzero residue by a primitive root r",
             whyMove:
-              "Instead of factoring polynomials in $\\mathbb{F}_p[X]$, pass to discrete logarithms via a primitive root $r$ (Thm 9.8) so multiplicative powers become linear multiples of an exponent $k$.",
+              "Because $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ is cyclic by Theorem 9.8, writing every unit as a power $r^k$ of a primitive root $r$ turns the multiplicative condition $x^d \\equiv 1$ into a linear divisibility condition on the exponent $k$.",
             lines: [
               {
                 math: "x^d \\equiv 1 \\pmod{p}\\; (d \\ge 1) \\implies x \\not\\equiv 0 \\pmod{p} \\implies x \\in (\\mathbb{Z}/p\\mathbb{Z})^\\times",
@@ -357,8 +361,8 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Name the forward orbit starting at $x_0 = x$ so the iterate condition $P^{(k)}(x) = x$ reads $x_k = x_0$.',
           },
           {
-            math: '\\{j \\in \\mathbb{Z}_{\\ge 1} : x_j = x_0\\} \\neq \\emptyset \\implies m := \\min\\{j \\in \\mathbb{Z}_{\\ge 1} : x_j = x_0\\} \\in \\{1, \\dots, k\\}',
-            reason: 'Since $k$ lies in the set of positive return times, the Well-Ordering Principle guarantees a minimal positive return time $m \\le k$ with $x_m = x_0$.',
+            math: 'S := \\{j \\in \\mathbb{Z}_{\\ge 1} : x_j = x_0\\} \\neq \\emptyset, \\qquad m := \\min S \\in \\{1, \\dots, k\\}',
+            reason: 'Since $k$ lies in the set $S$ of positive return times, the Well-Ordering Principle guarantees a minimal positive return time $m \\le k$ with $x_m = x_0$.',
             highlight: true,
           },
         ],
@@ -383,16 +387,16 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Apply $P^{(j)}$ to $x_m = x_0$ to establish pure periodicity of the orbit with period $m$.',
           },
           {
-            math: 'k = m\\left\\lfloor \\frac{k}{m} \\right\\rfloor + (k \\bmod m) \\implies x_{k \\bmod m} = x_k = x_0 \\implies (k \\bmod m) = 0 \\implies m \\mid k',
-            reason: 'Divide $k$ by $m$ with $0 \\le (k \\bmod m) < m$; a positive remainder would violate minimality of $m$, forcing $(k \\bmod m) = 0$ and $m \\mid k$.',
+            math: 'k = qm + r \\; (0 \\le r < m) \\implies x_r = x_{qm + r} = x_k = x_0 \\implies r = 0 \\implies m \\mid k',
+            reason: 'Divide $k$ by $m$ via the Division Algorithm ($k = qm + r$, $0 \\le r < m$) and apply periodicity; a positive remainder $r$ would violate minimality of $m$, forcing $r = 0$ and $m \\mid k$.',
             highlight: true,
           },
         ],
         math: [
           '0 \\le i < j < m,\\; x_i = x_j \\implies x_{m - (j - i)} = P^{(m - j)}(x_i) = P^{(m - j)}(x_j) = x_m = x_0 \\quad (\\bot)',
-          'k = m\\left\\lfloor \\frac{k}{m} \\right\\rfloor + (k \\bmod m) \\implies x_{k \\bmod m} = x_k = x_0 \\implies (k \\bmod m) = 0 \\implies m \\mid k',
+          'k = qm + r \\; (0 \\le r < m) \\implies x_r = x_k = x_0 \\implies r = 0 \\implies m \\mid k',
         ],
-        note: 'Since $x_m = x_0$ makes the sequence periodic with period $m$, dividing $k$ by $m$ gives $x_{k \\bmod m} = x_k = x_0$ with $0 \\le (k \\bmod m) < m$, forcing $(k \\bmod m) = 0$ and hence $m \\mid k$. Likewise, if $x_i = x_j$ for some $0 \\le i < j < m$, then $x_{m - (j - i)} = x_m = x_0$, contradicting the minimality of $m$.',
+        note: 'Since $x_m = x_0$ makes the sequence periodic with period $m$, writing $k = qm + r$ with $0 \\le r < m$ gives $x_r = x_k = x_0$, forcing $r = 0$ and hence $m \\mid k$. Likewise, if $x_i = x_j$ for some $0 \\le i < j < m$, then $x_{m - (j - i)} = x_m = x_0$, contradicting the minimality of $m$.',
         isKeyManipulation: true,
         tag: 'we-10.26-dist',
         chips: [
@@ -420,7 +424,8 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'm \\le 2 \\implies \\begin{cases} k \\text{ odd} \\implies m = 1 \\implies P(x) = x, \\\\ k \\text{ even} \\implies m \\in \\{1, 2\\} \\implies P(P(x)) = x. \\end{cases}',
+          'm \\in \\{1, 2\\},\\; m \\mid k,\\; k \\text{ odd} \\implies m = 1 \\implies P(x) = x',
+          'm \\in \\{1, 2\\},\\; k \\text{ even} \\implies P(P(x)) = x',
         ],
         note: 'Since $x_0, x_1, \\dots, x_{m-1}$ are pairwise distinct integers forming a cycle under $P \\in \\mathbb{Z}[X]$, Theorem 10.5 forces $m \\in \\{1, 2\\}$. Together with $m \\mid k$, an odd $k$ forces $m = 1$ ($P(x) = x$), while an even $k$ gives $P(P(x)) = x$.',
         isKeyManipulation: true,
@@ -534,7 +539,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           {
             label: "1. Expand P(X) in the integer binomial basis and pin the top coefficient",
             whyMove:
-              "Instead of computing $\\Delta^d$ directly, expand $P(X)$ in Pólya’s integer binomial basis (Thm 10.11) so monicity fixes the top coefficient $c_d = d!$ immediately.",
+              "Pólya’s Theorem (Thm 10.11) writes every integer-valued polynomial directly as an integer linear combination of $\\binom{X}{k}$, where monicity pins the top coefficient to $c_d = d!$ at once.",
             lines: [
               {
                 math: "P(\\mathbb{Z}) \\subseteq \\mathbb{Z} \\xRightarrow{\\text{Thm 10.11}} P(X) = \\sum_{k=0}^{d} c_k \\binom{X}{k} \\quad (c_0, \\dots, c_d \\in \\mathbb{Z})",
@@ -686,7 +691,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: 'X^4 + 1 = (X + 1)^4 \\text{ in } \\mathbb{F}_2[X] \\implies \\text{reducible modulo } 2',
-            reason: 'Thus $X^4 + 1$ splits completely into four linear factors over $\\mathbb{F}_2$.',
+            reason: 'Over $\\mathbb{F}_2$, this congruence splits $X^4 + 1$ completely into four linear factors, certifying reducibility modulo $2$.',
             highlight: true,
           },
         ],
@@ -700,7 +705,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '3. Three Quadratic Identities for Odd Primes p',
         whyMove:
-          'To factor $X^4 + 1$ modulo an arbitrary odd prime $p$ without solving quartics, complete the square in three different ways so each identity splits into two quadratics once $-1$, $2$, or $-2$ is a square modulo $p$.',
+          'Completing the square on $X^4 + 1$ in three different ways produces three candidate quadratic factorizations in $\\mathbb{F}_p[X]$, governed by whether $-1$, $2$, or $-2$ is a square modulo $p$.',
         lines: [
           {
             math: '-1 \\equiv a^2 \\pmod{p} \\implies X^4 + 1 = (X^2)^2 - (-1) \\equiv (X^2 - a)(X^2 + a) \\pmod{p}',
@@ -731,7 +736,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'p \\text{ odd prime} \\implies \\left(\\frac{-1}{p}\\right)\\left(\\frac{2}{p}\\right) = \\left(\\frac{-2}{p}\\right) \\in \\{+1, -1\\}',
-            reason: 'Apply complete multiplicativity of the Legendre symbol (Thm 9.12(2)) since $p \\nmid 2$.',
+            reason: 'Apply complete multiplicativity of the Legendre symbol (Thm 9.12(4)) since $p \\nmid 2$.',
           },
           {
             math: '\\left(\\frac{-1}{p}\\right) = \\left(\\frac{2}{p}\\right) = -1 \\implies \\left(\\frac{-2}{p}\\right) = (-1)(-1) = +1',
@@ -832,7 +837,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '3. Rule Out Quadratic Factors via Conjugate Pairings',
         whyMove:
-          'Rather than expanding indeterminate monic quadratic factors, use unique factorization in $\\mathbb{C}[X]$: any monic quadratic factor in $\\mathbb{Q}[X]$ vanishing at $r_1 = \\sqrt{2} + \\sqrt{3}$ must pair $r_1$ with one of $r_2, r_3, r_4$.',
+          'Because all four complex roots $r_1, r_2, r_3, r_4$ are known explicitly, unique factorization in $\\mathbb{C}[X]$ forces any monic quadratic factor in $\\mathbb{Q}[X]$ vanishing at $r_1 = \\sqrt{2} + \\sqrt{3}$ to pair $r_1$ with one of the three remaining conjugates.',
         lines: [
           {
             math: '(X - r_1)(X - r_2) = X^2 - 2\\sqrt{2}\\,X - 1 \\notin \\mathbb{Q}[X] \\qquad (r_2 = \\sqrt{2} - \\sqrt{3})',
@@ -900,7 +905,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           {
             label: "1. Show ℚ(α) contains both √2 and √3 individually",
             whyMove:
-              "To bypass checking polynomial factorizations altogether, prove $\\mathbb{Q}(\\alpha) = \\mathbb{Q}(\\sqrt{2}, \\sqrt{3})$ so the Tower Law gives $\\deg m_\\alpha = [\\mathbb{Q}(\\alpha) : \\mathbb{Q}] = 4$; rationalizing $1/\\alpha$ isolates $\\sqrt{3} - \\sqrt{2}$ cleanly.",
+              "Because $\\deg m_\\alpha = [\\mathbb{Q}(\\alpha) : \\mathbb{Q}]$, proving $\\mathbb{Q}(\\alpha) = \\mathbb{Q}(\\sqrt{2}, \\sqrt{3})$ lets the Tower Law determine the degree directly; rationalizing $1/\\alpha$ isolates $\\sqrt{3} - \\sqrt{2}$ in one step.",
             lines: [
               {
                 math: "\\alpha = \\sqrt{2} + \\sqrt{3} \\implies \\alpha^{-1} = \\frac{1}{\\sqrt{3} + \\sqrt{2}} = \\sqrt{3} - \\sqrt{2} \\in \\mathbb{Q}(\\alpha)",
@@ -1060,7 +1065,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'x \\equiv -j \\pmod{q_j^2} \\quad (j = \\pm 1, \\dots, \\pm k) \\implies x \\equiv a \\pmod{M}, \\qquad M := \\prod_{j} q_j^2',
+          'M := \\prod_{1 \\le |j| \\le k} q_j^2, \\qquad x \\equiv -j \\pmod{q_j^2} \\; (j = \\pm 1, \\dots, \\pm k) \\implies x \\equiv a \\pmod{M}',
         ],
         note: 'Because the $2k$ moduli $q_j^2$ are powers of distinct primes and hence pairwise coprime, CRT yields a unique residue class $a \\bmod M$ satisfying $q_j^2 \\mid (x + j)$ for all $2k$ offsets.',
         tag: 'we-10.30-crt',
@@ -1080,8 +1085,8 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Because no prime divisor $q_j$ of $M$ divides $a$, $a$ and $M$ share no common prime factor.',
           },
           {
-            math: '\\gcd(a, M) = 1 \\xRightarrow{\\text{Dirichlet}} \\exists \\text{ infinitely many primes } p \\equiv a \\pmod{M}',
-            reason: 'Dirichlet’s Theorem on primes in arithmetic progressions supplies infinitely many primes in the CRT class $a \\bmod M$.',
+            math: '\\gcd(a, M) = 1 \\xRightarrow{\\text{Thm 2.17}} \\exists \\text{ infinitely many primes } p \\equiv a \\pmod{M}',
+            reason: 'Dirichlet’s Theorem on primes in arithmetic progressions (Thm 2.17) supplies infinitely many primes in the CRT class $a \\bmod M$.',
             highlight: true,
           },
         ],

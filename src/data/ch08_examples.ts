@@ -65,14 +65,14 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['u \\ge 3,\\; u \\text{ odd},\\; 3 \\nmid u \\implies u \\ge 5 \\implies 3^{M+1} = 3 \\cdot 3^M < 5 \\cdot 3^M \\le 3^M u = 2k_0 - 1 \\le 2n - 1 \\; (\\bot)'],
+        math: ['u > 1,\\; u \\text{ odd},\\; 3 \\nmid u \\implies u \\ge 5 \\implies 3^{M+1} = 3 \\cdot 3^M < 5 \\cdot 3^M \\le 3^M u = 2k_0 - 1 \\le 2n - 1 \\; (\\bot)'],
         note: 'Since $3^{M+1}$ is itself an odd positive integer $\\le 2n - 1$, it would appear as a denominator in $O_n$ with $v_3(3^{M+1}) = M + 1 > M$, contradicting the maximality of $M$.',
         isKeyManipulation: true,
         tag: 'unique-3m',
         chips: [{ text: '$u \\ge 5 \\implies 3^{M+1} \\le 2n - 1$ (contradiction)', tone: 'red', tag: 'unique-3m' }],
       },
       {
-        label: '3. Apply the Unique Minimum Principle (Lem 8.4) at p = 3',
+        label: '3. Apply the Unique Minimum Principle (Lem 8.4) at the prime 3',
         whyMove:
           'Passing to reciprocals flips the sign of $v_3$ by Thm 8.2(1): the unique maximum $v_3(3^M) = M$ becomes the unique minimum $v_3(1/3^M) = -M < 0$, which settles non-integrality by Lem 8.4.',
         lines: [
@@ -420,7 +420,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
           'By Kummer’s Theorem (Thm 8.6), $v_p\\!\\binom{p^k}{j}$ counts base-$p$ carries in $j + (p^k - j) = p^k$. Write $j$ in base $p$ with digits $j_i$ so its trailing zeros expose $e = v_p(j)$ and locate the exact column where the first carry begins.',
         lines: [
           {
-            math: '1 \\le j \\le p^k - 1 \\implies e := v_p(j) \\in \\{0, 1, \\dots, k - 1\\}',
+            math: 'e := v_p(j); \\qquad 1 \\le j \\le p^k - 1 \\implies e \\in \\{0, 1, \\dots, k - 1\\}',
             reason: 'Since $j$ is positive and strictly less than $p^k$, its $p$-adic valuation cannot reach $k$.',
           },
           {
@@ -611,7 +611,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '1. Part (a): Force n odd via mod 3, then apply odd-prime sum LTE',
         whyMove:
-          'Never invoke odd-prime sum LTE on $2^n + 1$ until you prove $n$ is odd. Check $2^n + 1 \\pmod{3}$ first to rule out even $n \\ge 2$, then verify every hypothesis of Thm 8.9(2) to convert the divisibility into an inequality in $v_3(n)$.',
+          'Before applying sum LTE to $2^n + 1$, check $2^n + 1 \\pmod{3}$ to see why $n$ must be odd; once $n$ is odd, every hypothesis of Thm 8.9(2) holds and converts divisibility into an inequality on $v_3(n)$.',
         lines: [
           {
             math: 'n \\ge 2 \\text{ even} \\implies 3 \\mid 3^{n-1} \\mid (2^n + 1), \\quad \\text{yet } 2^n + 1 \\equiv (-1)^n + 1 = 2 \\not\\equiv 0 \\pmod{3} \\; (\\bot)',
@@ -1066,7 +1066,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
             tag: 'alt-v2',
           },
           {
-            label: '2. Regroup 3⁴ᵐ − 1 = 81ᵐ − 1 and apply odd-prime LTE at p = 5',
+            label: '2. Regroup 3⁴ᵐ − 1 = 81ᵐ − 1 and apply odd-prime LTE at the prime 5',
             whyMove:
               'Because $5 \\nmid (3 - 1) = 2$, odd-prime LTE cannot touch $3^x - 1$ directly; bundle $3^4 = 81$ so $5 \\mid (81 - 1) = 80$, which satisfies every hypothesis of Thm 8.9(1).',
             lines: [

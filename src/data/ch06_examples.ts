@@ -553,7 +553,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '3. Part (b): One-line Dirichlet convolution proof',
         whyMove:
-          'Instead of expanding nested divisor sums on general $n$, translate both sides of part (b) into the Dirichlet ring $(\\mathcal{A}, +, *)$ so associativity completes the proof in one chain.',
+          'Translate both sides of part (b) into the Dirichlet ring $(\\mathcal{A}, +, *)$ using $\\sigma = \\operatorname{id} * \\mathbf{1}$ and $\\tau = \\mathbf{1} * \\mathbf{1}$, where associativity and commutativity of $*$ make the identity transparent in one algebraic chain.',
         lines: [
           {
             math: '\\sum_{d \\mid n} \\sigma(d) = (\\sigma * \\mathbf{1})(n), \\qquad \\sigma = \\operatorname{id} * \\mathbf{1}, \\qquad \\tau = \\mathbf{1} * \\mathbf{1}',
@@ -1084,12 +1084,20 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'To minimize $n$ for a prescribed $\\tau(n) = 12$, enumerate every unordered factorization of $12$ into integers $\\ge 2$ and pair the largest exponents with the smallest primes $2, 3, 5$.',
         lines: [
           {
-            math: '12 = 12 \\implies e_1 = 11 \\implies 2^{11} = 2048; \\qquad 12 = 6 \\cdot 2 \\implies (e_1, e_2) = (5, 1) \\implies 2^5 \\cdot 3 = 96',
-            reason: 'Invert Theorem 6.2(1) on the one-factor and $(6, 2)$ factorizations using primes $2$ and $3$.',
+            math: '12 = 12 \\implies e_1 = 11 \\implies n = 2^{11} = 2048',
+            reason: 'One prime power with $e_1 + 1 = 12$ minimizes at base $2$.',
           },
           {
-            math: '12 = 4 \\cdot 3 \\implies (e_1, e_2) = (3, 2) \\implies 2^3 \\cdot 3^2 = 72; \\qquad 12 = 3 \\cdot 2 \\cdot 2 \\implies (e_1, e_2, e_3) = (2, 1, 1) \\implies 2^2 \\cdot 3 \\cdot 5 = 60',
-            reason: 'Evaluate the remaining factorizations $4 \\cdot 3$ and $3 \\cdot 2 \\cdot 2$ with decreasing exponents on $2, 3, 5$.',
+            math: '12 = 6 \\cdot 2 \\implies (e_1, e_2) = (5, 1) \\implies n = 2^5 \\cdot 3 = 96',
+            reason: 'Assign the larger exponent $5$ to $2$ and $1$ to $3$ for the $(6, 2)$ factorization.',
+          },
+          {
+            math: '12 = 4 \\cdot 3 \\implies (e_1, e_2) = (3, 2) \\implies n = 2^3 \\cdot 3^2 = 72',
+            reason: 'Pair exponents $(3, 2)$ with $(2, 3)$ for the $(4, 3)$ factorization.',
+          },
+          {
+            math: '12 = 3 \\cdot 2 \\cdot 2 \\implies (e_1, e_2, e_3) = (2, 1, 1) \\implies n = 2^2 \\cdot 3 \\cdot 5 = 60',
+            reason: 'Assign $(2, 1, 1)$ to the three smallest primes $2, 3, 5$ for the $(3, 2, 2)$ factorization.',
           },
           {
             math: '\\min\\{2048,\\; 96,\\; 72,\\; 60\\} = 60 \\implies n_{\\min} = 60',
@@ -1304,20 +1312,20 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '2. Case p = 4k + 1: last digit is 6',
         whyMove:
-          'Write $2^{4k} = 16^k$ because $6$ is idempotent modulo $10$ ($6^k \\equiv 6 \\pmod{10}$ for all $k \\ge 1$), collapsing both factors of $n$ to constant residues mod $10$.',
+          'Write $2^{p-1} = 2^{4k} = 16^k$ because $6$ is idempotent modulo $10$ ($6^k \\equiv 6 \\pmod{10}$ for all $k \\ge 1$), collapsing both factors of $n$ to constant residues mod $10$.',
         lines: [
           {
-            math: 'k \\ge 1 \\implies 2^{4k} = 16^k \\equiv 6^k \\equiv 6 \\pmod{10}',
+            math: 'p = 4k + 1 \\; (k \\ge 1) \\implies 2^{p-1} = 2^{4k} = 16^k \\equiv 6^k \\equiv 6 \\pmod{10}',
             reason: 'Since $6 \\cdot 6 = 36 \\equiv 6 \\pmod{10}$, every positive power of $16$ ends in $6$.',
           },
           {
-            math: 'n = 2^{4k}(2 \\cdot 2^{4k} - 1) \\equiv 6(2 \\cdot 6 - 1) = 6 \\cdot 11 = 66 \\equiv 6 \\pmod{10}',
+            math: 'n = 2^{p-1}(2^p - 1) = 2^{4k}(2 \\cdot 2^{4k} - 1) \\equiv 6(2 \\cdot 6 - 1) = 6 \\cdot 11 = 66 \\equiv 6 \\pmod{10}',
             reason: 'Substitute $2^{4k} \\equiv 6 \\pmod{10}$ into both factors to prove $n$ ends in the digit $6$.',
             highlight: true,
           },
         ],
-        math: ['2^{4k} = 16^k \\equiv 6 \\pmod{10} \\; (k \\ge 1) \\implies n = 2^{4k}(2 \\cdot 2^{4k} - 1) \\equiv 6(2 \\cdot 6 - 1) = 66 \\equiv 6 \\pmod{10}'],
-        note: 'Since $16^1 = 16$ and $6 \\cdot 6 = 36 \\equiv 6 \\pmod{10}$, every positive power of $16$ ends in $6$, making $2^{4k}(2^{4k+1} - 1) \\equiv 6 \\cdot 1 = 6 \\pmod{10}$.',
+        math: ['p = 4k + 1 \\; (k \\ge 1) \\implies 2^{p-1} = 16^k \\equiv 6 \\pmod{10} \\implies n = 2^{p-1}(2^p - 1) \\equiv 6(2 \\cdot 6 - 1) = 66 \\equiv 6 \\pmod{10}'],
+        note: 'For $p = 4k + 1$ ($k \\ge 1$), since $16^1 = 16$ and $6 \\cdot 6 = 36 \\equiv 6 \\pmod{10}$, every positive power $2^{p-1} = 16^k$ ends in $6$, making $n = 2^{4k}(2^{4k+1} - 1) \\equiv 6 \\cdot 1 = 6 \\pmod{10}$.',
         isKeyManipulation: true,
         tag: 'case-4k1',
         chips: [{ text: '$p = 4k+1 \\implies n \\equiv 6 \\pmod{10}$', tone: 'green', tag: 'case-4k1' }],

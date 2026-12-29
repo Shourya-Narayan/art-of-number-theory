@@ -23,7 +23,7 @@ export const CH08_BRIDGES: ProofItemData[] = [
         whyMove: 'Read $v_p(n)$ as the count of trailing base-$p$ zeros and extend it to fractions by subtraction so integrality reduces to checking $v_p(x/y) \\ge 0$ one prime at a time.',
         lines: [
           {
-            math: '72 = 2^3 \\cdot 3^2 \\implies v_2(72) = 3,\\; v_3(72) = 2,\\; v_5(72) = 0; \\qquad v_p(0) := +\\infty',
+            math: '72 = 2^3 \\cdot 3^2 \\implies v_2(72) = 3,\\; v_3(72) = 2,\\; v_5(72) = 0, \\qquad v_p(0) = +\\infty',
             reason: 'Factoring $72$ isolates the exact exponent of each prime $p$, and $v_p(0) = +\\infty$ keeps $v_p(0 \\cdot y) = +\\infty$ consistent.',
           },
           {

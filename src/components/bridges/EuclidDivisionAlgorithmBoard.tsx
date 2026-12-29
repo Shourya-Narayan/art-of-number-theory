@@ -85,7 +85,7 @@ export const EuclidDivisionAlgorithmBoard = memo(function EuclidDivisionAlgorith
         <Lightbulb size={17} className="text-[var(--gold)] shrink-0 mt-1" />
         <div>
           <strong className="text-[var(--gold)]">Key tip: </strong>
-          <span>Think of the gcd in terms of common prime factors!</span>
+          <span>Factor out the greatest common divisor first; the remaining cofactors are coprime.</span>
         </div>
       </div>
 
@@ -94,9 +94,8 @@ export const EuclidDivisionAlgorithmBoard = memo(function EuclidDivisionAlgorith
         <p className="m-0">
           <MathText
             text={
-              'Suppose $m = p^2 q$ and $n = p q^2 r$. Clearly $\\gcd(m, n) = pq$. Now, $m + n = p^2 q + p q^2 r = pq(p + qr) = \\gcd(m, n)(p + qr)$. In general, the thing we can take common outside in $m + n$ is $\\gcd(m, n)$. And the $2$ things inside would have no common factor '
+              'For intuition (formalized via unique prime factorization in Ch. 2), suppose $p, q, r$ are distinct primes with $m = p^2 q$ and $n = p q^2 r$. Their shared prime powers give $\\gcd(m, n) = pq$, so $m + n = p^2 q + p q^2 r = pq(p + qr) = \\gcd(m, n)(p + qr)$. In general, the largest integer factor common to both terms of $m + n$ is $d = \\gcd(m, n)$, and the two cofactors left inside share no common factor $> 1$ '
             }
-            disableLinks
           />
           <button
             type="button"

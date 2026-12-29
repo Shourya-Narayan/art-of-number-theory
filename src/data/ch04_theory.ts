@@ -71,7 +71,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     priority: 'both',
     page: 140,
     statement:
-      'Let $m \\ge 1$ and $a, b, c, d \\in \\mathbb{Z}$. (1) Equivalence Relation: Congruence modulo $m$ is reflexive ($a \\equiv a$), symmetric ($a \\equiv b \\implies b \\equiv a$), and transitive ($a \\equiv b, b \\equiv c \\implies a \\equiv c$), partitioning $\\mathbb{Z}$ into $m$ disjoint residue classes $\\overline{0}, \\overline{1}, \\dots, \\overline{m-1}$ forming $\\mathbb{Z}/m\\mathbb{Z}$. (2) Arithmetic Compatibility: If $a \\equiv b \\pmod{m}$ and $c \\equiv d \\pmod{m}$, then $a \\pm c \\equiv b \\pm d \\pmod{m}$, $ac \\equiv bd \\pmod{m}$, $ka \\equiv kb \\pmod{m}$ ($\\forall k \\in \\mathbb{Z}$), and $a^n \\equiv b^n \\pmod{m}$ for every integer $n \\ge 0$; moreover, if $n \\mid m$ ($n \\ge 1$) and $a \\equiv b \\pmod{m}$, then $a \\equiv b \\pmod{n}$. (3) Polynomial Congruence Invariance: For any $P(X) = c_0 + c_1 X + \\dots + c_n X^n \\in \\mathbb{Z}[X]$, $a \\equiv b \\pmod{m} \\implies P(a) \\equiv P(b) \\pmod{m}$.',
+      'Let $m \\ge 1$ and $a, b, c, d \\in \\mathbb{Z}$. (1) Equivalence Relation: Congruence modulo $m$ is reflexive ($a \\equiv a$), symmetric ($a \\equiv b \\implies b \\equiv a$), and transitive ($a \\equiv b, b \\equiv c \\implies a \\equiv c$), partitioning $\\mathbb{Z}$ into $m$ disjoint residue classes $\\overline{0}, \\overline{1}, \\dots, \\overline{m-1}$ forming $\\mathbb{Z}/m\\mathbb{Z}$. (2) Arithmetic Compatibility: If $a \\equiv b \\pmod{m}$ and $c \\equiv d \\pmod{m}$, then $a \\pm c \\equiv b \\pm d \\pmod{m}$, $ac \\equiv bd \\pmod{m}$, $ta \\equiv tb \\pmod{m}$ ($\\forall t \\in \\mathbb{Z}$), and $a^k \\equiv b^k \\pmod{m}$ for every integer $k \\ge 0$; moreover, if $s \\mid m$ ($s \\ge 1$) and $a \\equiv b \\pmod{m}$, then $a \\equiv b \\pmod{s}$. (3) Polynomial Congruence Invariance: For any $P(X) = c_0 + c_1 X + \\dots + c_n X^n \\in \\mathbb{Z}[X]$, $a \\equiv b \\pmod{m} \\implies P(a) \\equiv P(b) \\pmod{m}$.',
     keyIdea:
       'Rewrite $(a \\pm c) - (b \\pm d)$ and $ac - bd = a(c - d) + d(a - b)$ directly in terms of $(a - b)$ and $(c - d)$ via Theorem 1.5(g), then extend by induction to powers and arbitrary polynomials in $\\mathbb{Z}[X]$.',
     steps: [
@@ -90,17 +90,17 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '(a \\pm c) - (b \\pm d) = (a - b) \\pm (c - d), \\qquad ac - bd = a(c - d) + d(a - b)',
         ],
-        note: 'Both differences are linear combinations of $a - b$ and $c - d$, hence divisible by $m$ by Theorem 1.5(g). Induction on $n \\ge 0$ (starting from $a^0 = 1 = b^0$) gives $a^n \\equiv b^n \\pmod{m}$, and $n \\mid m \\mid (a - b)$ yields $a \\equiv b \\pmod{n}$.',
+        note: 'Both differences are linear combinations of $a - b$ and $c - d$, hence divisible by $m$ by Theorem 1.5(g) (setting $c = d = t$ gives $ta \\equiv tb \\pmod{m}$). Induction on $k \\ge 0$ (starting from $a^0 = 1 = b^0$) gives $a^k \\equiv b^k \\pmod{m}$, and $s \\mid m \\mid (a - b)$ yields $a \\equiv b \\pmod{s}$ by Theorem 1.5(d).',
         tag: 'ring',
         chips: [
           { text: '$ac \\equiv bd \\pmod{m}$', tone: 'green', tag: 'ring' },
-          { text: '$a^n \\equiv b^n \\pmod{m}$', tone: 'gold', tag: 'ring' },
+          { text: '$a^k \\equiv b^k \\pmod{m}$', tone: 'gold', tag: 'ring' },
         ],
       },
       {
         label: '3. Polynomial Congruence Invariance',
         math: ['P(a) = c_0 + c_1 a + \\dots + c_n a^n \\equiv c_0 + c_1 b + \\dots + c_n b^n = P(b) \\pmod{m}'],
-        note: 'Applying $a^n \\equiv b^n \\pmod{m}$, multiplying termwise by integer coefficients $c_0, c_1, \\dots, c_n \\in \\mathbb{Z}$, and summing gives $P(a) \\equiv P(b) \\pmod{m}$ for every $P \\in \\mathbb{Z}[X]$. Setting $m = |a - b|$ when $a \\neq b$ yields the divisibility identity $(a - b) \\mid (P(a) - P(b))$.',
+        note: 'Applying $a^j \\equiv b^j \\pmod{m}$ for $0 \\le j \\le n$, multiplying termwise by integer coefficients $c_0, c_1, \\dots, c_n \\in \\mathbb{Z}$, and summing gives $P(a) \\equiv P(b) \\pmod{m}$ for every $P \\in \\mathbb{Z}[X]$. Setting $m = |a - b|$ when $a \\neq b$ yields the divisibility identity $(a - b) \\mid (P(a) - P(b))$.',
         isKeyManipulation: true,
         tag: 'poly',
         chips: [
@@ -110,9 +110,9 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Polynomial invariance $(a - b) \\mid (P(a) - P(b))$ unifies decimal divisibility tests, periodicity of $P(n) \\bmod m$, and Euler’s proof that no non-constant polynomial in $\\mathbb{Z}[X]$ takes only prime values.',
+      'Polynomial invariance $(a - b) \\mid (P(a) - P(b))$ unifies decimal divisibility tests, periodicity of $P(x) \\bmod m$, and Euler’s proof that no non-constant polynomial in $\\mathbb{Z}[X]$ takes only prime values.',
     pitfall:
-      'Reducing exponents modulo $m$ ($1 \\equiv 4 \\pmod{3}$, yet $2^1 = 2 \\not\\equiv 16 \\equiv 1 \\pmod{3}$; exponents reduce modulo $\\varphi(m)$ or $\\operatorname{ord}_m(a)$ in Chapter 5, not $m$), or lifting a congruence upward from a divisor $n \\mid m$ to $m$.',
+      'Reducing exponents modulo $m$ ($1 \\equiv 4 \\pmod{3}$, yet $2^1 = 2 \\not\\equiv 16 \\equiv 1 \\pmod{3}$; exponents reduce modulo $\\varphi(m)$ or $\\operatorname{ord}_m(a)$ in Chapter 5, not $m$), or lifting a congruence upward from a divisor $s \\mid m$ to $m$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.5' },
       { kind: 'requires', target: '4/def-4.1' },
@@ -271,8 +271,8 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Dividing the integer divisibility by $d > 0$ yields an equivalent congruence with $\\gcd(a/d, m/d) = 1$ (Thm 1.8(b)).',
           },
           {
-            math: '\\frac{a}{d} x_1 + \\frac{m}{d} y_1 = 1 \\implies \\frac{a}{d} x_1 \\equiv 1 \\pmod{\\frac{m}{d}} \\implies x_0 := \\frac{b}{d} x_1',
-            reason: 'Bézout’s Identity (Thm 1.7) supplies $x_1$ inverting $a/d$ modulo $m/d$, giving one solution $x_0 = (b/d)x_1$.',
+            math: '\\frac{a}{d} x_1 + \\frac{m}{d} y_1 = 1 \\implies \\frac{a}{d} x_1 \\equiv 1 \\pmod{\\frac{m}{d}}; \\qquad x_0 = \\frac{b}{d} x_1 \\implies \\frac{a}{d} x_0 \\equiv \\frac{b}{d} \\pmod{\\frac{m}{d}}',
+            reason: 'Bézout’s Identity (Thm 1.7) supplies $x_1$ inverting $a/d$ modulo $m/d$; scaling by $b/d$ yields a solution $x_0 = (b/d)x_1$.',
           },
           {
             math: '\\frac{a}{d} x \\equiv \\frac{a}{d} x_0 \\pmod{\\frac{m}{d}} \\xrightarrow{\\text{Thm 4.3}} x \\equiv x_0 \\pmod{\\frac{m}{d}}',
@@ -476,7 +476,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'M_i = \\frac{M}{m_i}, \\quad \\gcd(m_i, M_i) = 1 \\implies \\exists\\, y_i:\\; M_i y_i \\equiv 1 \\pmod{m_i}, \\qquad e_i := M_i y_i',
+          'M_i = \\frac{M}{m_i}, \\quad \\gcd(m_i, M_i) = 1 \\implies \\exists\\, y_i:\\; M_i y_i \\equiv 1 \\pmod{m_i}; \\qquad e_i = M_i y_i',
           'e_i \\equiv \\begin{cases} 1 \\pmod{m_i}, \\\\ 0 \\pmod{m_j} & (j \\ne i), \\end{cases} \\qquad e_i^2 \\equiv e_i,\\; e_i e_j \\equiv 0 \\pmod{M} \\; (i \\ne j)',
         ],
         note: 'Pairwise coprimality and Lemma 1.16(a) give $\\gcd(m_i, M_i) = 1$, so Theorem 4.5 supplies $y_i$ with $e_i = M_i y_i \\equiv 1 \\pmod{m_i}$, while $m_j \\mid M_i$ forces $e_i \\equiv 0 \\pmod{m_j}$ for all $j \\neq i$.\n\nFor $(m_1, m_2) = (5, 3)$, this yields $e_5 = 6 \\leftrightarrow (1, 0)$ and $e_3 = 10 \\leftrightarrow (0, 1)$, with $6 + 10 = 16 \\equiv 1 \\pmod{15}$.',
@@ -551,16 +551,16 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
                 reason: 'Equal tuples mean $x$ and $y$ agree modulo every $m_i$.',
               },
               {
-                math: '\\gcd(m_i, m_j) = 1 \\; (i \\neq j) \\xrightarrow{\\text{Thm 1.8(c)}} M = \\prod_{i=1}^{r} m_i \\mid (x - y) \\iff x \\equiv y \\pmod{M}',
+                math: '\\gcd(m_i, m_j) = 1 \\; (i \\neq j) \\xrightarrow{\\text{Thm 1.8(c), Lem 1.16(a)}} M = \\prod_{i=1}^{r} m_i \\mid (x - y) \\iff x \\equiv y \\pmod{M}',
                 reason: 'Proves $\\Phi$ is injective (two distinct classes modulo $M$ never land on the same tuple).',
                 highlight: true,
               },
             ],
             math: [
               '\\Phi(x \\bmod M) = \\Phi(y \\bmod M) \\iff m_i \\mid (x - y) \\quad (\\forall\\, 1 \\le i \\le r)',
-              '\\gcd(m_i, m_j) = 1 \\; (i \\neq j) \\xrightarrow{\\text{Thm 1.8(c)}} M = \\prod_{i=1}^{r} m_i \\mid (x - y) \\iff x \\equiv y \\pmod{M}',
+              '\\gcd(m_i, m_j) = 1 \\; (i \\neq j) \\xrightarrow{\\text{Thm 1.8(c), Lem 1.16(a)}} M = \\prod_{i=1}^{r} m_i \\mid (x - y) \\iff x \\equiv y \\pmod{M}',
             ],
-            note: 'If two classes modulo $M$ have the same image under $\\Phi$, then every $m_i$ divides $x - y$. Pairwise coprimality upgrades this to $M \\mid (x - y)$ by Theorem 1.8(c), proving injectivity and uniqueness.',
+            note: 'If two classes modulo $M$ have the same image under $\\Phi$, then every $m_i$ divides $x - y$. Pairwise coprimality upgrades this inductively to $M \\mid (x - y)$ by Theorem 1.8(c) and Lemma 1.16(a), proving injectivity and uniqueness.',
             isKeyManipulation: true,
             tag: 'crt-alt-inj',
             chips: [{ text: '$m_i \\mid (x-y) \\Rightarrow M \\mid (x-y)$', tone: 'gold', tag: 'crt-alt-inj' }],
@@ -657,12 +657,12 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     ],
     altSolutions: [
       {
-        title: 'Proof 2 · Factor-Free Inductive Merge via Bézout & Distributivity',
-        summary: 'Merge congruences two at a time using Linear Congruences (Thm 4.5) and gcd-lcm distributivity (Thm 2.14), without ever factoring any modulus.',
+        title: 'Proof 2 · Inductive Two-at-a-Time Merge via Bézout & Distributivity',
+        summary: 'Merge congruences two at a time using Linear Congruences (Thm 4.5) and gcd-lcm distributivity (Thm 2.14), avoiding explicit prime factorization of the moduli.',
         steps: [
           {
-            label: '1. Base case r = 2 via Linear Congruence (Thm 4.5)',
-            whyMove: 'Avoid prime factoring altogether: parametrize the first congruence as $x = a_1 + m_1 t$ and solve the resulting linear congruence in $t$ by Theorem 4.5.',
+            label: '1. Two-Congruence Base Case via Linear Congruence (Thm 4.5)',
+            whyMove: 'Parametrize the first congruence as $x = a_1 + m_1 t$ and substitute into the second; this collapses the pair into a single linear congruence in $t$ solved by Theorem 4.5.',
             lines: [
               {
                 math: 'x \\equiv a_1 \\pmod{m_1} \\iff x = a_1 + m_1 t \\implies m_1 t \\equiv a_2 - a_1 \\pmod{m_2}',
@@ -678,7 +678,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
               'x = a_1 + m_1 t \\equiv a_2 \\pmod{m_2} \\iff m_1 t \\equiv a_2 - a_1 \\pmod{m_2}',
               'd = \\gcd(m_1, m_2) \\mid (a_2 - a_1) \\implies \\exists!\\, t \\pmod{\\frac{m_2}{d}} \\implies \\exists!\\, x \\pmod{\\operatorname{lcm}(m_1, m_2)}',
             ],
-            note: 'Parametrizing the first congruence as $x = a_1 + m_1 t$ converts the second into $m_1 t \\equiv a_2 - a_1 \\pmod{m_2}$.\n\nBy Theorem 4.5, this is solvable if and only if $d = \\gcd(m_1, m_2)$ divides $a_2 - a_1$. When it does, $t$ is unique modulo $m_2/d$, so $x$ is unique modulo $m_1 m_2 / d = \\operatorname{lcm}(m_1, m_2)$.',
+            note: 'For one congruence, $x \\equiv a_1 \\pmod{m_1}$ is already unique modulo $m_1$. For two congruences, parametrizing the first as $x = a_1 + m_1 t$ converts the second into $m_1 t \\equiv a_2 - a_1 \\pmod{m_2}$.\n\nBy Theorem 4.5, this is solvable if and only if $d = \\gcd(m_1, m_2)$ divides $a_2 - a_1$. When it does, $t$ is unique modulo $m_2/d$, so $x$ is unique modulo $m_1 m_2 / d = \\operatorname{lcm}(m_1, m_2)$.',
             isKeyManipulation: true,
             tag: 'gcrt-alt-r2',
             chips: [{ text: '$m_1 t \\equiv a_2 - a_1 \\pmod{m_2}$', tone: 'blue', tag: 'gcrt-alt-r2' }],
@@ -727,7 +727,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
               'd = \\gcd\\bigl(\\operatorname{lcm}(m_1, \\dots, m_r),\\; m_{r+1}\\bigr) = \\operatorname{lcm}\\bigl(\\gcd(m_1, m_{r+1}),\\; \\dots,\\; \\gcd(m_r, m_{r+1})\\bigr)',
               '\\forall i \\le r:\\; \\gcd(m_i, m_{r+1}) \\mid (A - a_i) + (a_i - a_{r+1}) = A - a_{r+1} \\implies d \\mid (A - a_{r+1})',
             ],
-            note: 'For each $1 \\le i \\le r$, $\\gcd(m_i, m_{r+1})$ divides $A - a_i$ because $A \\equiv a_i \\pmod{m_i}$, and it divides $a_i - a_{r+1}$ by pairwise compatibility. Hence it divides their sum $A - a_{r+1}$.\n\nApplying the distributive lattice law of Theorem 2.14(4) inductively shows that $d$ is the least common multiple of these $\\gcd(m_i, m_{r+1})$. Thus $d \\mid (A - a_{r+1})$, closing the induction without factoring.',
+            note: 'For each $1 \\le i \\le r$, $\\gcd(m_i, m_{r+1})$ divides $A - a_i$ because $A \\equiv a_i \\pmod{m_i}$, and it divides $a_i - a_{r+1}$ by pairwise compatibility. Hence it divides their sum $A - a_{r+1}$.\n\nApplying the distributive lattice law of Theorem 2.14(4) inductively shows that $d$ is the least common multiple of these $\\gcd(m_i, m_{r+1})$. Thus $d \\mid (A - a_{r+1})$, closing the induction without factoring the moduli explicitly.',
             isKeyManipulation: true,
             tag: 'gcrt-alt-dist',
             chips: [{ text: 'Distributive law closes induction', tone: 'green', tag: 'gcrt-alt-dist' }],

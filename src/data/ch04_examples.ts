@@ -455,7 +455,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'To prove every odd $m \\ge 1$ works, pick the simplest pairing $a_i = b_i = i$ so the sum becomes scaling by $2$, which is a bijection whenever $\\gcd(2, m) = 1$.',
         lines: [
           {
-            math: 'm \\text{ odd} \\implies \\gcd(2, m) = 1; \\qquad a_i := i,\\; b_i := i \\quad (1 \\le i \\le m)',
+            math: 'm \\text{ odd} \\implies \\gcd(2, m) = 1; \\qquad a_i = b_i = i \\quad (1 \\le i \\le m)',
             reason: 'Both $\\{1, \\dots, m\\}$ and $\\{1, \\dots, m\\}$ are complete residue systems modulo $m$.',
           },
           {
@@ -501,7 +501,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '1. Pair Symmetric Terms to Factor Out p',
         whyMove:
-          'Do not reduce modulo $p$ yet or you lose mod-$p^2$ information; pair opposite fractions $\\frac{1}{k} + \\frac{1}{p - k}$ in $\\mathbb{Q}$ first to extract one exact factor of $p$.',
+          'Pair opposite fractions $\\frac{1}{k} + \\frac{1}{p - k}$ in $\\mathbb{Q}$ before reducing modulo $p^2$, so the numerator exposes an explicit factor of $p$ and drops the remaining target to modulo $p$.',
         lines: [
           {
             math: 'H_{p-1} = \\sum_{k=1}^{(p-1)/2} \\left(\\frac{1}{k} + \\frac{1}{p - k}\\right) = p \\sum_{k=1}^{(p-1)/2} \\frac{1}{k(p - k)} =: pA',
@@ -861,7 +861,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Iterated Lem 1.16(a) keeps every power $10^i$ coprime to $n$.',
           },
           {
-            math: 'n \\mid R_{j-i} \\cdot 10^i \\xrightarrow{\\text{Thm 4.3}} n \\mid R_m, \\qquad m := j - i \\in \\{1, 2, \\dots, n\\}',
+            math: 'm = j - i \\in \\{1, 2, \\dots, n\\}:\\qquad n \\mid R_m \\cdot 10^i \\xrightarrow{\\text{Thm 4.3}} n \\mid R_m',
             reason: 'Canceling $10^i$ leaves $n \\mid R_m$, and $1 \\le i < j \\le n + 1$ guarantees $1 \\le m \\le n$.',
             highlight: true,
           },
@@ -890,14 +890,14 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
               },
               {
                 math: "10^{\\varphi(9n)} \\equiv 1 \\pmod{9n} \\implies 9n \\mid (10^{\\varphi(9n)} - 1) \\implies n \\mid \\frac{10^{\\varphi(9n)} - 1}{9} = R_{\\varphi(9n)}",
-                reason: "Euler’s Theorem (Ch. 5) exhibits the concrete repunit $R_{\\varphi(9n)}$ divisible by $n$.",
+                reason: "Euler’s Theorem (proved later in Ch. 5) exhibits the concrete repunit $R_{\\varphi(9n)}$ divisible by $n$.",
                 highlight: true
               }
             ],
             math: [
               "\\gcd(n, 10) = 1 \\implies \\gcd(9n, 10) = 1 \\implies 10^{\\varphi(9n)} \\equiv 1 \\pmod{9n} \\implies n \\mid \\frac{10^{\\varphi(9n)} - 1}{9} = R_{\\varphi(9n)}"
             ],
-            note: "Because $10$ is coprime to $9$ and to $n$, Euler’s Theorem gives $9n \\mid (10^{\\varphi(9n)} - 1)$. Dividing both sides by $9$ exhibits the concrete repunit $R_{\\varphi(9n)}$ divisible by $n$.",
+            note: "Because $10$ is coprime to $9$ and to $n$, Euler’s Theorem (proved later in Ch. 5) gives $9n \\mid (10^{\\varphi(9n)} - 1)$. Dividing both sides by $9$ exhibits the concrete repunit $R_{\\varphi(9n)}$ divisible by $n$.",
             isKeyManipulation: true,
             tag: "we-4.22-alt-1",
             chips: [
@@ -1155,7 +1155,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '3. Evaluate x² + x (mod 693) via Modular Fractions',
         whyMove:
-          'Avoid squaring $346$: treat $x \\equiv -1/2 \\pmod{693}$ as a modular fraction (Def 4.11, Lem 4.12) so $x^2 + x$ shrinks to $-1/4$, needing only one division by $4$.',
+          'Since $2x \\equiv -1 \\pmod{693}$, treating $x \\equiv -1/2 \\pmod{693}$ as a modular fraction (Def 4.11, Lem 4.12) shrinks $x^2 + x$ to $-1/4$ and leaves a single division by $4$.',
         lines: [
           {
             math: '\\gcd(2, 693) = 1 \\implies x \\equiv -\\frac{1}{2} \\pmod{693}',
@@ -1506,7 +1506,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '1. Part (a): Reduce the Exponent via 2³ ≡ 1 (mod 7)',
         whyMove:
-          'Never reduce the exponent $100$ modulo $7$; instead locate the smallest positive power of $2$ hitting $1 \\pmod{7}$ and divide the exponent by that period ($3$).',
+          'Find the multiplicative period of $2$ modulo $7$ first: since $2^3 \\equiv 1 \\pmod{7}$, the exponent $100$ reduces modulo the period $3$ rather than modulo $7$.',
         lines: [
           {
             math: '2^3 = 8 \\equiv 1 \\pmod{7}, \\qquad 100 = 3 \\cdot 33 + 1',
@@ -1571,8 +1571,9 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'x \\equiv 4 \\pmod{5} \\implies x = 5t + 4 \\equiv 2 \\pmod{3} \\implies 2t + 1 \\equiv 2 \\implies 2t \\equiv 1 \\equiv 4 \\implies t \\equiv 2 \\pmod{3}',
-          'x = 5(2) + 4 = 14 \\qquad (\\text{equivalently, } x \\equiv -1 \\pmod{3} \\text{ and } x \\equiv -1 \\pmod{5} \\implies x \\equiv -1 \\equiv 14 \\pmod{15})',
+          'x \\equiv 4 \\pmod{5} \\implies x = 5t + 4 \\equiv 2 \\pmod{3} \\implies 2t + 1 \\equiv 2 \\pmod{3}',
+          '2t \\equiv 1 \\equiv 4 \\pmod{3} \\implies t \\equiv 2 \\pmod{3} \\implies x = 5(2) + 4 = 14',
+          'x \\equiv -1 \\pmod{3} \\text{ and } x \\equiv -1 \\pmod{5} \\implies x \\equiv -1 \\equiv 14 \\pmod{15}',
         ],
         note: 'Substituting $x = 5t + 4$ into $x \\equiv 2 \\pmod{3}$ yields $t \\equiv 2 \\pmod{3}$ and $x = 14$. Recognizing that both remainders sit $1$ below their moduli gives $x \\equiv -1 \\equiv 14 \\pmod{15}$ directly.',
         tag: 'w46-c',

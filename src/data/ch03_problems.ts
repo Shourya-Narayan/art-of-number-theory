@@ -16,9 +16,9 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Prove that every positive rational number can be expressed uniquely as a finite sum of the form $a_1 + \\frac{a_2}{2!} + \\frac{a_3}{3!} + \\dots + \\frac{a_n}{n!}$, where $a_n$ are integers such that $0 \\le a_n \\le n - 1$ for all $n > 1$.',
     hint:
-      'Extract digits greedily by setting $a_k = \\lfloor k r_{k-1} \\rfloor$ and $r_k = k r_{k-1} - a_k$, and track $d! \\cdot r_d$ for a denominator $d$ of $q$ to prove termination. For uniqueness, telescope the maximum possible tail beyond index $k_0$.',
+      'Extract digits greedily by setting $a_k = \\lfloor k r_{k-1} \\rfloor$ and $r_k = k r_{k-1} - a_k$, and track $d! \\cdot r_d$ for a denominator $d$ of $q$ to prove termination. For uniqueness, telescope the maximum possible tail beyond index $j$.',
     keyIdea:
-      'Just as base-$b$ digits come from repeatedly multiplying remainders by $b$ and taking the floor, here the weights are $1/k!$. Multiplying by $k$ at stage $k$ gives $a_k = \\lfloor k r_{k-1} \\rfloor$, and choosing $d$ with $d q \\in \\mathbb{Z}$ clears the denominator by step $d$.\n\nFor uniqueness (Theorem 3.14), the telescoping identity $\\frac{k - 1}{k!} = \\frac{1}{(k - 1)!} - \\frac{1}{k!}$ bounds every tail strictly below $1/(k_0 - 1)!$.',
+      'Just as base-$b$ digits come from repeatedly multiplying remainders by $b$ and taking the floor, here the weights are $1/k!$. Multiplying by $k$ at stage $k$ gives $a_k = \\lfloor k r_{k-1} \\rfloor$, and choosing $d$ with $d q \\in \\mathbb{Z}$ clears the denominator by step $d$.\n\nFor uniqueness (Theorem 3.14), the telescoping identity $\\frac{k - 1}{k!} = \\frac{1}{(k - 1)!} - \\frac{1}{k!}$ bounds every tail strictly below $1/(j - 1)!$.',
     steps: [
       {
         label: '1. Canonical form convention and bounded fractional tail',
@@ -78,34 +78,34 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Uniqueness via telescoping tail bound and floor extraction',
         whyMove:
-          'Pad two expansions $a_k$ and $a\'_k$ to a common length $n$ and cancel matched prefixes: multiplying the remaining equality by $k_0!$ traps both tails strictly inside $[0, 1)$ via the telescoping bound, so taking floors locks $a_{k_0} = a\'_{k_0}$.',
+          'Pad two expansions $(a_k)$ and $(c_k)$ to a common length $n$ and cancel matched prefixes: multiplying the remaining equality by $j!$ traps both tails strictly inside $[0, 1)$ via the telescoping bound, so taking floors locks $a_j = c_j$.',
         lines: [
           {
-            math: '0 \\le \\sum_{k=k_0}^{n} \\frac{a_k}{k!} \\le \\sum_{k=k_0}^{n} \\left(\\frac{1}{(k - 1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(k_0 - 1)!} - \\frac{1}{n!} < \\frac{1}{(k_0 - 1)!}',
-            reason: 'Bound any fractional tail starting at $k_0 \\ge 2$ strictly below $1/(k_0 - 1)!$.',
+            math: '0 \\le \\sum_{k=j}^{n} \\frac{a_k}{k!} \\le \\sum_{k=j}^{n} \\left(\\frac{1}{(k - 1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(j - 1)!} - \\frac{1}{n!} < \\frac{1}{(j - 1)!}',
+            reason: 'Bound any fractional tail starting at $j \\ge 2$ strictly below $1/(j - 1)!$.',
           },
           {
-            math: 'a_{k_0} + k_0! \\sum_{k=k_0+1}^{n} \\frac{a_k}{k!} = a\'_{k_0} + k_0! \\sum_{k=k_0+1}^{n} \\frac{a\'_k}{k!}, \\qquad 0 \\le k_0! \\sum_{k=k_0+1}^{n} \\frac{a_k}{k!},\\; k_0! \\sum_{k=k_0+1}^{n} \\frac{a\'_k}{k!} < 1',
-            reason: 'After canceling equal terms up to $k_0 - 1$ and multiplying by $k_0!$, both scaled tails lie in $[0, 1)$.',
+            math: 'a_j + j! \\sum_{k=j+1}^{n} \\frac{a_k}{k!} = c_j + j! \\sum_{k=j+1}^{n} \\frac{c_k}{k!}, \\qquad 0 \\le j! \\sum_{k=j+1}^{n} \\frac{a_k}{k!},\\; j! \\sum_{k=j+1}^{n} \\frac{c_k}{k!} < 1',
+            reason: 'After canceling equal terms up to $j - 1$ and multiplying by $j!$, both scaled tails lie in $[0, 1)$.',
           },
           {
-            math: '\\text{Take floors of both sides} \\implies a_{k_0} = a\'_{k_0} \\quad (\\forall\\, 1 \\le k_0 \\le n)',
+            math: '\\text{Take floors of both sides} \\implies a_j = c_j \\quad (\\forall\\, 1 \\le j \\le n)',
             reason: 'Induction matches every coefficient, and banning trailing zeros forces equal terminal lengths.',
             highlight: true,
           },
         ],
         math: [
-          '0 \\le \\sum_{k=k_0}^{n} \\frac{a_k}{k!} \\le \\sum_{k=k_0}^{n} \\left(\\frac{1}{(k-1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(k_0-1)!} - \\frac{1}{n!} < \\frac{1}{(k_0-1)!}',
-          'a_{k_0} + k_0! \\sum_{k=k_0+1}^{n} \\frac{a_k}{k!} = a\'_{k_0} + k_0! \\sum_{k=k_0+1}^{n} \\frac{a\'_k}{k!} \\implies a_{k_0} = a\'_{k_0}',
+          '0 \\le \\sum_{k=j}^{n} \\frac{a_k}{k!} \\le \\sum_{k=j}^{n} \\left(\\frac{1}{(k-1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(j-1)!} - \\frac{1}{n!} < \\frac{1}{(j-1)!}',
+          'a_j + j! \\sum_{k=j+1}^{n} \\frac{a_k}{k!} = c_j + j! \\sum_{k=j+1}^{n} \\frac{c_k}{k!} \\implies a_j = c_j',
         ],
-        note: 'Pad two expansions $a_k$ and $a\'_k$ with trailing zeros to a common length $n$; taking floors at $k_0 = 2$ gives $a_1 = \\lfloor q \\rfloor = a\'_1$. Inductively canceling matched prefixes and multiplying by $k_0!$ confines both tails to $[0, 1)$, so taking floors forces $a_{k_0} = a\'_{k_0}$ for every $k_0$.',
+        note: 'Pad two expansions $(a_k)$ and $(c_k)$ with trailing zeros to a common length $n$; taking floors at $j = 2$ gives $a_1 = \\lfloor q \\rfloor = c_1$. Inductively canceling matched prefixes and multiplying by $j!$ confines both tails to $[0, 1)$, so taking floors forces $a_j = c_j$ for every $j$.',
         isKeyManipulation: true,
         tag: 'ugb21-uniq',
-        chips: [{ text: '$k_0! \\sum_{k=k_0+1}^n \\frac{a_k}{k!} \\in [0, 1)$', tone: 'green', tag: 'ugb21-uniq' }],
+        chips: [{ text: '$j! \\sum_{k=j+1}^n \\frac{a_k}{k!} \\in [0, 1)$', tone: 'green', tag: 'ugb21-uniq' }],
       },
     ],
     takeaway:
-      'Greedy extraction $a_k = \\lfloor k r_{k-1} \\rfloor$ terminates because $d! q \\in \\mathbb{Z}$ forces $r_d = 0$, and uniqueness follows by multiplying the remaining tail by $k_0!$ and applying $\\sum_{k=k_0+1}^n \\frac{k - 1}{k!} < \\frac{1}{k_0!}$.',
+      'Greedy extraction $a_k = \\lfloor k r_{k-1} \\rfloor$ terminates because $d! q \\in \\mathbb{Z}$ forces $r_d = 0$, and uniqueness follows by multiplying the remaining tail by $j!$ and applying $\\sum_{k=j+1}^n \\frac{k - 1}{k!} < \\frac{1}{j!}$.',
     pitfall:
       'State the no-trailing-zeros rule ($n = 1$ for $q \\in \\mathbb{Z}_{>0}$, and $a_n \\neq 0$ otherwise) explicitly, and note that $a_1 = \\lfloor q \\rfloor$ has no upper bound unlike $0 \\le a_k \\le k - 1$ for $k \\ge 2$.',
     relations: [
@@ -141,17 +141,17 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Apply the base-$10$ digit-count formula $D_{10}(n^k) = \\lfloor \\log_{10}(n^k) \\rfloor + 1$ (Thm 3.3(a)).',
           },
           {
-            math: '\\text{Case 1: } n = 10^m \\; (m \\ge 1) \\implies D_{10}(n^k) = mk + 1 \\;\\xrightarrow{k = 1}\\; 2 \\mid m \\iff n = 100^{m\'} \\; (m\' \\in \\mathbb{Z}_{>0})',
-            reason: 'At $k = 1$, $m + 1$ must be odd, so $m = 2m\'$ is even; conversely, $n = 100^{m\'}$ gives $2m\'k + 1$, odd for all $k \\ge 0$.',
+            math: '\\text{Case 1: } n = 10^m \\; (m \\ge 1) \\implies D_{10}(n^k) = mk + 1 \\;\\xrightarrow{k = 1}\\; 2 \\mid m \\iff n = 100^r \\; (r \\in \\mathbb{Z}_{>0})',
+            reason: 'At $k = 1$, $m + 1$ must be odd, so $m = 2r$ is even; conversely, $n = 100^r$ gives $2rk + 1$, odd for all $k \\ge 0$.',
             highlight: true,
           },
         ],
         math: [
           '\\alpha := \\log_{10} n > 0, \\qquad D_{10}(n^k) := \\lfloor k \\alpha \\rfloor + 1 \\;(\\text{decimal digits of } n^k) \\text{ odd} \\iff \\lfloor k \\alpha \\rfloor \\text{ even } (\\forall k \\ge 1)',
         ],
-        note: 'In Case 1 ($n = 10^m, m \\ge 1$), the digit count is $D_{10}(n^k) = mk + 1$. Setting $k = 1$ forces $m = 2m\'$ to be even ($m\' \\in \\mathbb{Z}_{>0}$), and conversely $n = 100^{m\'}$ gives $D_{10}(n^k) = 2m\'k + 1$, which is odd for all $k \\ge 0$.',
+        note: 'In Case 1 ($n = 10^m, m \\ge 1$), the digit count is $D_{10}(n^k) = mk + 1$. Setting $k = 1$ forces $m = 2r$ to be even ($r \\in \\mathbb{Z}_{>0}$), and conversely $n = 100^r$ gives $D_{10}(n^k) = 2rk + 1$, which is odd for all $k \\ge 0$.',
         tag: 'ugb23-c1',
-        chips: [{ text: '$n = 100^{m\'}$ works', tone: 'blue', tag: 'ugb23-c1' }],
+        chips: [{ text: '$n = 100^r$ works', tone: 'blue', tag: 'ugb23-c1' }],
       },
       {
         label: '2. Case 2: irrationality of (1/2) log₁₀ n',
@@ -163,8 +163,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'By unique prime factorization (Thm 2.7 / Thm 2.16(2)), $n$ uses only primes $2$ and $5$, both with exponent $p/q$, so $n$ is a power of $10$.',
           },
           {
-            math: 'n \\neq 10^m \\implies \\beta := \\frac{\\alpha}{2} \\notin \\mathbb{Q} \\implies \\{k\\beta\\} \\in (0, 1) \\text{ and } \\{\\beta\\} \\neq \\frac{1}{2} \\quad (\\forall\\, k \\ge 1)',
-            reason: 'Because $\\beta$ is irrational, no nonzero integer multiple $k\\beta$ is an integer or half-integer.',
+            math: 'n \\neq 10^m \\implies \\beta = \\frac{\\alpha}{2} \\notin \\mathbb{Q} \\implies \\{k\\beta\\} \\in (0, 1) \\text{ and } \\{\\beta\\} \\neq \\frac{1}{2} \\quad (\\forall\\, k \\ge 1)',
+            reason: 'With $\\beta = \\alpha / 2$, irrationality of $\\alpha$ makes $\\beta$ irrational, so no positive integer multiple $k\\beta$ is an integer or half-integer.',
           },
           {
             math: '\\lfloor k\\alpha \\rfloor = \\lfloor 2k\\beta \\rfloor = 2\\lfloor k\\beta \\rfloor + \\lfloor 2\\{k\\beta\\} \\rfloor \\text{ odd} \\iff \\{k\\beta\\} \\in (1/2, 1)',
@@ -196,8 +196,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Multiply the floor bounds by $\\delta > 0$ and use $\\delta < 1/2$ to keep $k\\delta$ strictly below $1$.',
           },
           {
-            math: 'k\\beta = k\\lfloor \\beta \\rfloor + k\\delta \\implies \\{k\\beta\\} = k\\delta \\in (1/2, 1) \\implies D_{10}(n^k) \\text{ even} \\implies n = 100^{m\'}',
-            reason: 'Every non-power of $10$ fails at this $k$, leaving positive powers of $100$ ($n = 100^{m\'}$, $m\' \\in \\mathbb{Z}_{>0}$) as all solutions.',
+            math: 'k\\beta = k\\lfloor \\beta \\rfloor + k\\delta \\implies \\{k\\beta\\} = k\\delta \\in (1/2, 1) \\implies D_{10}(n^k) \\text{ even} \\implies n = 100^r',
+            reason: 'Every non-power of $10$ fails at this $k$, leaving positive powers of $100$ ($n = 100^r$, $r \\in \\mathbb{Z}_{>0}$) as all solutions.',
             highlight: true,
           },
         ],
@@ -206,7 +206,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           '\\frac{1}{2\\delta} < k \\le \\frac{1}{2\\delta} + 1 \\implies \\frac{1}{2} < k\\delta \\le \\frac{1}{2} + \\delta < 1',
           'k\\beta = k\\lfloor \\beta \\rfloor + k\\delta \\implies \\{k\\beta\\} = k\\delta \\in (1/2, 1) \\implies D_{10}(n^k) \\text{ is even}',
         ],
-        note: 'Since $k\\lfloor \\beta \\rfloor \\in \\mathbb{Z}$ and $k\\delta \\in (1/2, 1) \\subset (0, 1)$, we have $\\{k\\beta\\} = k\\delta \\in (1/2, 1)$, making $D_{10}(n^k)$ even. Hence every non-power of $10$ fails, leaving only $n = 100^{m\'}$ ($m\' \\in \\mathbb{Z}_{>0}$).',
+        note: 'Since $k\\lfloor \\beta \\rfloor \\in \\mathbb{Z}$ and $k\\delta \\in (1/2, 1) \\subset (0, 1)$, we have $\\{k\\beta\\} = k\\delta \\in (1/2, 1)$, making $D_{10}(n^k)$ even. Hence every non-power of $10$ fails, leaving only $n = 100^r$ ($r \\in \\mathbb{Z}_{>0}$).',
         isKeyManipulation: true,
         tag: 'ugb23-step',
         chips: [{ text: '$k = \\lfloor 1/(2\\delta) \\rfloor + 1$', tone: 'green', tag: 'ugb23-step' }],
@@ -536,14 +536,19 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Both $M$ and $N$ are $4$-digit integers, so neither leading digit $a$ nor $d$ can be $0$ (Def 3.2).',
           },
           {
-            math: '4M = N < 10000 \\implies M < 2500 \\implies a \\in \\{1, 2\\}, \\qquad 2 \\mid 4M = N \\implies 2 \\mid a \\implies a = 2',
-            reason: 'The only even digit in $\\{1, 2\\}$ is $a = 2$.',
+            math: '4M = N < 10000 \\implies M < 2500 \\implies a \\in \\{1, 2\\}',
+            reason: 'Keeping $N = 4M$ under $10000$ forces $M < 2500$, narrowing the leading digit to $1$ or $2$.',
+          },
+          {
+            math: '2 \\mid 4M = N \\implies 2 \\mid a \\implies a = 2',
+            reason: 'Because $4M$ is a multiple of $2$, the last digit $a$ of $N$ is even, selecting $a = 2$ from $\\{1, 2\\}$.',
             highlight: true,
           },
         ],
         math: [
           'M = \\overline{abcd},\\; N = \\overline{dcba} \\quad (a, d \\in \\{1, \\dots, 9\\},\\; b, c \\in \\{0, \\dots, 9\\})',
-          '4M = N < 10000 \\implies M < 2500 \\implies a \\in \\{1, 2\\}, \\qquad 2 \\mid N \\implies 2 \\mid a \\implies a = 2',
+          '4M = N < 10000 \\implies M < 2500 \\implies a \\in \\{1, 2\\}',
+          '2 \\mid N \\implies 2 \\mid a \\implies a = 2',
         ],
         note: 'If $a \\ge 3$, then $4M \\ge 12000$ has five digits, so $a \\in \\{1, 2\\}$. Because $N = 4M$ is even, its units digit $a$ must also be even, forcing $a = 2$.',
         tag: 'rev4-a',
@@ -709,7 +714,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           {
             label: '1. Reduce R₅₀ and 10²⁵ modulo period 6',
             whyMove:
-              'Avoid block indexing altogether by separating the single altered digit from the repunit $R_{50}$ and reducing exponents modulo $\\operatorname{ord}_{13}(10) = 6$.',
+              'Separate the single altered digit from the repunit $R_{50}$ so only one power of $10$ remains, then reduce both exponents modulo the period $\\operatorname{ord}_{13}(10) = 6$.',
             lines: [
               {
                 math: 'N = R_{50} + (d - 1) \\cdot 10^{25}',
@@ -813,7 +818,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Bound E − O and filter by parity modulo 11',
         whyMove:
-          'Instead of brute-forcing subsets for the $11$-test, combine the fixed total $E + O = 29$ with min/max bounds on $E - O$ and parity ($E - O \\equiv E + O \\pmod{2}$) to pinpoint $(E, O)$ cleanly.',
+          'Combining the fixed digit total $E + O = 29$ with the min/max range of $E - O$ and parity ($E - O \\equiv E + O \\pmod{2}$) pinpoints $(E, O)$ directly for the $11$-divisibility test.',
         lines: [
           {
             math: 'E := d_0 + d_2 + d_4, \\quad O := d_1 + d_3 + d_5, \\qquad E + O = 2 + 3 + 4 + 5 + 7 + 8 = 29 \\text{ (odd)}',
@@ -1637,8 +1642,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           'Satisfy divisibility by $p^k$ on the rightmost $k$ digits via prefix induction (Worked Example 3.20): whatever zero-free digits we later prepend on the left will automatically preserve $p^k \\mid N$.',
         lines: [
           {
-            math: 'k = 0:\\; N_0 = 0 \\text{ (empty block)}; \\qquad p = 5:\\; \\text{WE 3.20 yields } k\\text{-digit odd-digit } N_0 \\text{ with } 5^k \\mid N_0',
-            reason: 'Handle $k = 0$ trivially and reuse WE 3.20 directly when $p = 5$ (all odd digits are nonzero).',
+            math: 'k = 0:\\; N_0 = 0 \\text{ (empty block)}; \\qquad p = 5,\\; k \\ge 1:\\; \\text{WE 3.20 gives } k\\text{-digit odd-digit } N_0 \\text{ with } 5^k \\mid N_0',
+            reason: 'At $k = 0$, $p^0 = 1$ divides $1$ (an odd digit) and imposes no trailing-digit condition, so $N_0 = 0$ serves as an empty $0$-digit suffix; for $p = 5$ and $k \\ge 1$, WE 3.20 applies directly (all odd digits are nonzero).',
           },
           {
             math: 'p = 2:\\; 2 \\text{ (base } k = 1\\text{)}, \\qquad 1 \\cdot 10^k + N_0 = 2^k(5^k + N_0/2^k),\\; 2 \\cdot 10^k + N_0 = 2^k(2\\cdot 5^k + N_0/2^k)',
@@ -1647,7 +1652,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'p = 5:\\; \\text{WE 3.20 gives } k\\text{-digit odd-digit } N_0 \\text{ with } 5^k \\mid N_0',
+          'p = 5,\\; k \\ge 1:\\; \\text{WE 3.20 gives } k\\text{-digit odd-digit } N_0 \\text{ with } 5^k \\mid N_0',
           'p = 2:\\; \\text{prepending } 1 \\text{ or } 2 \\text{ to } N_0 \\text{ yields } 2^k(5^k + N_0/2^k) \\text{ or } 2^k(2\\cdot 5^k + N_0/2^k)',
         ],
         note: 'Take $N_0 = 0$ (empty block) if $k = 0$. For $p = 5$, Worked Example 3.20 supplies a $k$-digit odd-digit multiple $N_0$ of $5^k$; for $p = 2$, inducting from $2$ by prepending $1$ or $2$ shifts the quotient by the odd integer $5^k$, so one choice makes the bracket even and lifts divisibility from $2^k$ to $2^{k+1}$.',
@@ -1990,12 +1995,12 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           'To minimize a valid $38$-block $[x, x + 37]$, check $x \\bmod 10$ first: every residue except $1 \\pmod{10}$ still traps three full decades inside $[x, x + 37]$, forcing $x = 10A - 9$ and $A \\ge 99999$.',
         lines: [
           {
-            math: 'x \\equiv 0 \\pmod{10} \\implies [x, x + 29] \\subset [x, x + 37] \\; (\\text{3 full decades, fails by part (a)})',
-            reason: 'Starting at a multiple of $10$ encloses three consecutive decades immediately.',
+            math: 'x \\equiv 0 \\pmod{10} \\implies [x, x + 29] \\subset [x, x + 37]',
+            reason: 'Starting at a multiple of $10$ encloses three full consecutive decades immediately, which fails by part (a).',
           },
           {
-            math: 'x \\equiv 2, \\dots, 9 \\pmod{10} \\implies \\text{next } 10A \\le x + 8 \\implies 10A + 29 \\le x + 37 \\; (\\text{3 full decades, fails})',
-            reason: 'Any units digit from $2$ through $9$ still leaves enough room for three full consecutive decades.',
+            math: 'x \\equiv 2, \\dots, 9 \\pmod{10} \\implies \\exists\\, 10A \\in [x + 1, x + 8] \\implies [10A, 10A + 29] \\subset [x, x + 37]',
+            reason: 'Any units digit from $2$ through $9$ still leaves enough room for three full consecutive decades, failing by part (a).',
           },
           {
             math: 'x \\equiv 1 \\pmod{10} \\implies x = 10A - 9,\\; [10A, 10A + 19] \\subset [x, x + 37] \\implies t \\ge 5 \\implies A \\ge 99999',
@@ -2004,7 +2009,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'x \\not\\equiv 1 \\pmod{10} \\implies [x, x + 37] \\text{ contains 3 full consecutive decades (fails by part (a))}',
+          'x \\not\\equiv 1 \\pmod{10} \\implies \\exists\\, 10A \\in [x, x + 8] \\implies [10A, 10A + 29] \\subset [x, x + 37]',
           'x = 10A - 9 \\implies [10A, 10A + 19] \\subset [10A - 9, 10A + 28] \\implies t \\ge 5 \\implies A \\ge 99999',
         ],
         note: 'Whenever $x \\not\\equiv 1 \\pmod{10}$, the $38$-block $[x, x + 37]$ still encloses three full consecutive decades, which fails by part (a). Hence $x = 10A - 9$, the block encloses two full decades starting at $10A$ and $10(A + 1)$, and $t \\ge 5$ forces $A \\ge 99999$.',
@@ -2136,24 +2141,24 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           'To rule out $2$ weighings even for adaptive strategies, apply Pigeonhole sequentially to the $3$-way pan partition of each weighing: some triple of objects must share the exact same two-weighing history.',
         lines: [
           {
-            math: '\\text{Weighing 1 splits 27 objects into 3 pans (Left, Aside, Right)} \\implies \\text{some pan holds } \\ge \\lceil 27/3 \\rceil = 9 \\text{ objects}',
-            reason: 'By Pigeonhole, one of the three pan groups in weighing $1$ contains at least $9$ objects.',
+            math: '\\{1, \\dots, 27\\} = P_{-1} \\sqcup P_0 \\sqcup P_{+1} \\implies \\exists\\, G_1 \\in \\{P_{-1}, P_0, P_{+1}\\},\\; |G_1| \\ge \\lceil 27/3 \\rceil = 9',
+            reason: 'Weighing $1$ partitions the $27$ objects into three pan groups (Right, Aside, Left); by Pigeonhole, some group $G_1$ holds at least $9$ objects.',
           },
           {
-            math: '\\text{Weighing 2 splits those } \\ge 9 \\text{ objects into 3 pans} \\implies \\text{some } \\ge \\lceil 9/3 \\rceil = 3 \\text{ objects share both pans}',
-            reason: 'Even after adapting to $W_1$, at least $3$ objects share identical pan placements in both weighings.',
+            math: 'G_1 = Q_{-1} \\sqcup Q_0 \\sqcup Q_{+1} \\implies \\exists\\, G_2 \\subseteq G_1,\\; |G_2| \\ge \\lceil |G_1|/3 \\rceil \\ge 3',
+            reason: 'Even after adapting to $W_1$, weighing $2$ splits $G_1$ into three pan groups, leaving a subset $G_2$ of at least $3$ objects with identical placements in both weighings.',
           },
           {
-            math: '\\text{Permuting weights among those } \\ge 3 \\text{ objects preserves } (W_1, W_2) \\implies \\text{minimum is } 3 \\text{ weighings}',
-            reason: 'Since $(W_1, W_2)$ cannot distinguish those $3$ objects, $2$ weighings fail and $3$ is optimal.',
+            math: '|G_2| \\ge 3 \\implies \\text{permuting weights in } G_2 \\text{ fixes } (W_1, W_2) \\implies k_{\\min} = 3',
+            reason: 'Swapping the weights of any two objects in $G_2$ leaves $W_1$ (hence the adaptive choice of weighing $2$) and $W_2$ unchanged, so $2$ weighings fail and $3$ is optimal.',
             highlight: true,
           },
         ],
         math: [
-          '\\text{Weighing 1 splits } 27 \\text{ objects into 3 pans} \\implies \\text{one pan holds } \\ge \\lceil 27/3 \\rceil = 9 \\text{ objects}',
-          '\\text{Weighing 2 splits those } \\ge 9 \\text{ objects into 3 pans} \\implies \\ge \\lceil 9/3 \\rceil = 3 \\text{ share identical history}',
+          '\\{1, \\dots, 27\\} = P_{-1} \\sqcup P_0 \\sqcup P_{+1} \\implies \\exists\\, G_1,\\; |G_1| \\ge \\lceil 27/3 \\rceil = 9',
+          'G_1 = Q_{-1} \\sqcup Q_0 \\sqcup Q_{+1} \\implies \\exists\\, G_2 \\subseteq G_1,\\; |G_2| \\ge \\lceil 9/3 \\rceil = 3',
         ],
-        note: 'Because $W_1$ reveals only the unordered set of weights inside each pan, even an adaptive second weighing leaves at least $3$ objects with identical two-weighing pan histories; permuting weights among them leaves $(W_1, W_2)$ unchanged. Hence the minimum is $3$.',
+        note: 'Because $W_1$ depends only on the unordered set of weights inside each pan, even an adaptive second weighing leaves a group $G_2$ of at least $3$ objects sharing identical pan placements in both weighings. Permuting weights inside $G_2$ leaves $W_1$ (hence the adaptive choice of weighing $2$) and $W_2$ unchanged, so the minimum is $3$.',
         tag: 'bt-low',
         chips: [{ text: 'Answer: $3$ weighings', tone: 'violet', tag: 'bt-low' }],
       },
@@ -2243,8 +2248,8 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           'Given $y \\notin S$, look at all base-$p$ columns holding the forbidden digit $p - 1$: subtracting $1$ from every $(p - 1)$-digit in lockstep builds a borrow-free $p$-term AP in $S$ ending right at $y$.',
         lines: [
           {
-            math: 'y = \\sum_{i \\ge 0} y_i p^i \\notin S \\implies I := \\{i : y_i = p - 1\\} \\neq \\varnothing, \\qquad d := \\sum_{i \\in I} p^i \\ge 1',
-            reason: 'By definition of $S$, at least one base-$p$ digit of $y$ equals $p - 1$; collect those place values into $d$.',
+            math: 'I = \\{i : y_i = p - 1\\} \\neq \\varnothing, \\qquad d = \\sum_{i \\in I} p^i \\ge 1',
+            reason: 'Writing $y = \\sum_{i \\ge 0} y_i p^i \\notin S$, at least one base-$p$ digit of $y$ equals $p - 1$; collect those indices in $I$ and their place values in $d$.',
           },
           {
             math: 'y - i d \\in S \\quad (1 \\le i \\le p - 1)',
@@ -2257,7 +2262,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'y = \\sum_{i \\ge 0} y_i p^i \\notin S \\implies I := \\{i : y_i = p - 1\\} \\neq \\varnothing, \\qquad d := \\sum_{i \\in I} p^i \\ge 1',
+          'y = \\sum_{i \\ge 0} y_i p^i \\notin S:\\quad I = \\{i : y_i = p - 1\\} \\neq \\varnothing, \\qquad d = \\sum_{i \\in I} p^i \\ge 1',
           'y - (p - 1)d < y - (p - 2)d < \\dots < y - d < y \\qquad (y - i d \\in S \\text{ for } 1 \\le i \\le p - 1)',
         ],
         note: 'Subtracting $i d$ ($1 \\le i \\le p - 1$) replaces every $(p - 1)$-digit of $y$ simultaneously by $p - 1 - i \\in \\{0, \\dots, p - 2\\}$ without borrows, constructing $p - 1$ strictly smaller elements in $S$ that form a $p$-term arithmetic progression ending at $y$.',

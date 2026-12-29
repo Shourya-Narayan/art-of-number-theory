@@ -12,7 +12,7 @@ export const CH02_BRIDGES: ProofItemData[] = [
     priority: 'essential',
     source: 'Foundation Bridge · Before Thm 2.7 & Def 2.12',
     statement:
-      'Every positive integer $n \\ge 1$ is completely captured by its infinite **prime-exponent vector** $\\bigl(v_2(n),\\, v_3(n),\\, v_5(n),\\, v_7(n),\\, \\dots\\bigr)$, where $v_p(n)$ counts how many times prime $p$ divides $n$. Viewed as vectors, multiplication, divisibility, $\\gcd$, $\\operatorname{lcm}$, and perfect powers become direct coordinate-by-coordinate arithmetic.',
+      'Every positive integer $n \\ge 1$ is completely captured by its infinite **prime-exponent vector** $\\bigl(v_2(n),\\, v_3(n),\\, v_5(n),\\, v_7(n),\\, \\dots\\bigr)$, where $v_p(n)$ counts how many times prime $p$ divides $n$ (with only finitely many nonzero entries). Viewed as vectors, multiplication, divisibility, $\\gcd$, $\\operatorname{lcm}$, and perfect powers become direct coordinate-by-coordinate arithmetic.',
     keyIdea:
       'Write each positive integer $n$ by its sequence of prime exponents $(v_p(n))_p$. Under this correspondence, multiplication becomes addition, divisibility becomes $\\le$, $\\gcd$ becomes $\\min$, and $\\operatorname{lcm}$ becomes $\\max$, all computed independently at each prime $p$.',
     whyItWorks:
@@ -88,7 +88,7 @@ export const CH02_BRIDGES: ProofItemData[] = [
         whyMove: 'Check what $k$-th powers and coprimality look like at a single prime $p$: every exponent divisible by $k$, and disjoint nonzero slots.',
         lines: [
           {
-            math: 'n = m^k \\; (m \\in \\mathbb{Z}_{>0}) \\iff \\forall p,\\; k \\mid v_p(n)',
+            math: 'n = m^k \\; (m, k \\in \\mathbb{Z}_{>0}) \\iff \\forall p,\\; k \\mid v_p(n)',
             reason: 'Raising $m$ to the $k$-th power multiplies every coordinate $v_p(m)$ by $k$.',
           },
           {
@@ -198,7 +198,7 @@ export const CH02_BRIDGES: ProofItemData[] = [
           },
         ],
         math: [
-          '\\text{Cross multiples of } p \\text{ starting at } p^2,\\; p^2 + p,\\; p^2 + 2p, \\dots \\quad (\\text{every } kp < p^2 \\text{ has a prime factor } < p)',
+          '\\text{Cross multiples of } p \\text{ starting at } p^2,\\; p^2 + p,\\; p^2 + 2p, \\dots \\quad (\\text{every } kp \\text{ with } 2 \\le k < p \\text{ has a prime factor } < p)',
         ],
         note: 'For any prime $p$, every smaller multiple $kp$ ($2 \\le k < p$) already has a prime factor below $p$ and was crossed out earlier, so each sieve pass starts at $p^2$ and stops once $p^2 > N$.',
         isKeyManipulation: true,

@@ -155,7 +155,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'The equivalence $k \\le \\lfloor x \\rfloor \\iff k \\le x$ for $k \\in \\mathbb{Z}$ collapses $\\lfloor f(\\lfloor x \\rfloor) \\rfloor = \\lfloor f(x) \\rfloor$ whenever $f$ is continuous, strictly increasing, and satisfies $f^{-1}(\\mathbb{Z}) \\subseteq \\mathbb{Z}$.\n\nThis applies to $x/n$ on $\\mathbb{R}$ and $\\sqrt{x}$ on $[0, \\infty)$: by the Intermediate Value Theorem, any integer strictly between $f(\\lfloor x \\rfloor)$ and $f(x)$ would force $f$ to hit an integer at a non-integer.',
+      'The equivalence $k \\le \\lfloor x \\rfloor \\iff k \\le x$ for $k \\in \\mathbb{Z}$ collapses $\\lfloor f(\\lfloor x \\rfloor) \\rfloor = \\lfloor f(x) \\rfloor$ whenever $f$ is continuous, strictly increasing, and satisfies $f^{-1}(\\mathbb{Z}) \\subseteq \\mathbb{Z}$.\n\nThis applies to $x/n$ on $\\mathbb{R}$ and $\\sqrt{x}$ on $[0, \\infty)$: by the Intermediate Value Theorem, any integer in $(f(\\lfloor x \\rfloor), f(x)]$ would force $f$ to hit an integer at a non-integer in $(\\lfloor x \\rfloor, x]$.',
     pitfall:
       'Counting multiples of $n$ in the closed range $\\{a, \\dots, b\\}$ as $\\lfloor b/n \\rfloor - \\lfloor a/n \\rfloor$ drops $a$ whenever $n \\mid a$; use $\\lfloor b/n \\rfloor - \\lfloor (a - 1)/n \\rfloor$ instead.\n\nKeep in mind as well that nesting collapse $\\lfloor \\lfloor x \\rfloor / r \\rfloor = \\lfloor x / r \\rfloor$ requires $r \\in \\mathbb{Z}_{>0}$: for $x = 3.6$ and $r = 1.8$, $\\lfloor 3/1.8 \\rfloor = 1 \\neq 2 = \\lfloor 3.6/1.8 \\rfloor$.',
   },
@@ -178,7 +178,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Expand vₚ(n!) as a double sum of prime-power divisibility indicators',
         math: ['v_p(n!) = \\sum_{j=1}^n v_p(j) = \\sum_{j=1}^n \\sum_{\\substack{k \\ge 1 \\\\ p^k \\mid j}} 1'],
-        note: 'By additivity of $v_p$ (Thm 2.13), $v_p(n!) = \\sum_{j=1}^n v_p(j)$, and $v_p(j)$ is precisely the number of exponents $k \\ge 1$ such that $p^k \\mid j$.',
+        note: 'By additivity of $v_p$ (Thm 2.13(1)), $v_p(n!) = \\sum_{j=1}^n v_p(j)$, and $v_p(j)$ is precisely the number of exponents $k \\ge 1$ such that $p^k \\mid j$.',
         tag: 'vp-expand',
         chips: [{ text: '$v_p(j) = \\sum_{k \\ge 1 : p^k \\mid j} 1$', tone: 'blue', tag: 'vp-expand' }],
       },
@@ -575,7 +575,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
             lines: [
               {
                 math: '\\#\\left\\{y \\in \\mathbb{Z}_{>0} : y \\le \\frac{kp}{q}\\right\\} = \\left\\lfloor \\frac{kp}{q} \\right\\rfloor \\implies \\sum_{k=1}^{q-1} \\left\\lfloor \\frac{kp}{q} \\right\\rfloor = |\\text{lower open } \\triangle| + (d - 1)',
-                reason: 'Non-strict $y \\le kp/q$ captures every point strictly below the diagonal together with every point on it.',
+                reason: 'Since $k < q$ forces $kp/q < p$, every $y \\in \\mathbb{Z}_{>0}$ with $y \\le kp/q$ lies inside $(0, p)$, capturing both the strictly lower triangle and the $d - 1$ diagonal points.',
               },
               {
                 math: '\\sum_{k=1}^{q-1} \\left\\lfloor \\frac{kp}{q} \\right\\rfloor = \\frac{(p - 1)(q - 1) - (d - 1)}{2} + (d - 1) = \\frac{(p - 1)(q - 1) + d - 1}{2}',
@@ -804,7 +804,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\sum_{k=1}^{n} \\tau(k) \\equiv 0 - s^2 \\equiv s = \\lfloor \\sqrt{n} \\rfloor \\pmod{2}',
-            reason: 'Because $2\\sum \\lfloor n/d \\rfloor$ is even and $s^2 \\equiv s \\pmod{2}$, the parity equals the number of squares $\\le n$ (agreeing with Thm 6.3).',
+            reason: 'Because $2\\sum \\lfloor n/d \\rfloor$ is even and $s^2 \\equiv s \\pmod{2}$, the parity equals the number of squares $\\le n$ (agreeing with Thm 6.3(2)).',
             highlight: true,
           },
         ],
@@ -812,7 +812,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           '\\sum_{k=1}^n \\tau(k) = |A| + |B| - |A \\cap B| = 2\\sum_{d=1}^s \\left\\lfloor \\frac{n}{d} \\right\\rfloor - s^2',
           '\\sum_{k=1}^n \\tau(k) \\equiv -s^2 \\equiv s = \\lfloor \\sqrt{n} \\rfloor \\pmod{2}',
         ],
-        note: 'For $n = 20$ with $s = 4$, we get $\\sum_{d=1}^4 \\lfloor 20/d \\rfloor = 20 + 10 + 6 + 5 = 41$ and $2(41) - 16 = 66$, which is even and matches $s = 4$. This parity law also agrees with Thm 6.3, since there are $\\lfloor \\sqrt{n} \\rfloor$ squares in $\\{1, \\dots, n\\}$.',
+        note: 'For $n = 20$ with $s = 4$, we get $\\sum_{d=1}^4 \\lfloor 20/d \\rfloor = 20 + 10 + 6 + 5 = 41$ and $2(41) - 16 = 66$, which is even and matches $s = 4$. This parity law also agrees with Thm 6.3(2), since there are $\\lfloor \\sqrt{n} \\rfloor$ squares in $\\{1, \\dots, n\\}$.',
         isKeyManipulation: true,
         tag: 'overlap',
         chips: [

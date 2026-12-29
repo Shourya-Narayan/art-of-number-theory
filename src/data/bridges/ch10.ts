@@ -204,7 +204,7 @@ export const CH10_BRIDGES: ProofItemData[] = [
       },
       {
         label: '4. Filtering rational root candidates with P(1) and P(−1)',
-        whyMove: 'Before testing a long list of Rational Root candidates $u/v$, combine $u \\mid a_0$ and $v \\mid a_n$ with $(v - u) \\mid P(1)$ and $(v + u) \\mid P(-1)$ from Theorem 10.6(b) to prune false candidates rapidly.',
+        whyMove: 'Pairing $u \\mid a_0$ and $v \\mid a_n$ with the integer-step divisibility conditions $(v - u) \\mid P(1)$ and $(v + u) \\mid P(-1)$ from Theorem 10.6(b) prunes false rational root candidates rapidly.',
         lines: [
           {
             math: 'P(u/v) = 0 \\; \\bigl(\\gcd(u, v) = 1,\\; v \\ge 1\\bigr) \\xRightarrow{\\text{Thm 10.6(a)}} u \\mid a_0 \\quad\\text{and}\\quad v \\mid a_n',

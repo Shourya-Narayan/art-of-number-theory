@@ -238,6 +238,10 @@ runStep('Prose Voice & Non-AI Linter', process.execPath, [
   path.join(ROOT, 'node_modules', 'tsx', 'dist', 'cli.mjs'),
   path.join(ROOT, 'scripts', 'proseVoiceCheck.ts'),
 ]);
+runStep('Mathematical Coherence & Citation Gate', process.execPath, [
+  path.join(ROOT, 'node_modules', 'tsx', 'dist', 'cli.mjs'),
+  path.join(ROOT, 'scripts', 'coherenceCheck.ts'),
+]);
 const [testRunner, ...testArgs] = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')
 ).scripts.test.split(/\s+/);

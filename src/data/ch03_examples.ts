@@ -274,7 +274,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '2. Reduce gcd(6994, 5993) using 1001 = 7 · 11 · 13',
         whyMove:
-          'Instead of factoring $6994$ and $5993$ blindly, subtract them via Lemma 1.9: their difference is $1001 = 7 \\cdot 11 \\cdot 13$, leaving only three small primes to test.',
+          'Subtracting $5993$ from $6994$ via Lemma 1.9 exposes $6994 - 5993 = 1001 = 7 \\cdot 11 \\cdot 13$, leaving only three small primes to test for $\\gcd(6994, 5993)$.',
         lines: [
           {
             math: '\\gcd(6994, 5993) = \\gcd(5993,\\; 6994 - 5993) = \\gcd(5993, 1001)',
@@ -681,7 +681,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '1 \\le A \\le 159{,}984 \\implies B = S(A) \\le \\max\\bigl(S(99{,}999),\\, S(149{,}999)\\bigr) = \\max(45, 41) = 45',
-            reason: 'Check both $5$-digit numbers (max at $99{,}999$) and $6$-digit numbers $\\le 159{,}984$ (max at $149{,}999$).',
+            reason: 'Check both $5$-digit numbers (max $45$ at $99{,}999$) and $6$-digit numbers $\\le 159{,}984$ (max $41$, e.g., at $149{,}999$).',
           },
           {
             math: '1 \\le B \\le 45 \\implies 1 \\le S(B) \\le S(39) = 3 + 9 = 12',
@@ -804,7 +804,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             math: [
               "c = 1 \\implies S(9n) = 9 \\cdot 1 = 9"
             ],
-            note: "Counting borrows via Theorem 3.9 bypasses writing down any explicit digits of $9n$ and shows why the answer is $9$ times the number of downward jumps in the digit sequence.",
+            note: "Counting borrows via Theorem 3.9 bypasses writing down any explicit digits of $9n$ and shows why any positive integer $n$ satisfies $S(9n) = 9c$, where $c$ counts the carries in $n + 9n = 10n$ (equivalently, borrows in $10n - n$).",
             tag: "we-3.19-alt-3",
             chips: [
               {
@@ -854,14 +854,14 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Verify the base case $n = 1$ directly.',
           },
           {
-            math: 'N = \\overline{a_{n-1}\\dots a_0} = 5^n M \\implies N_d := d \\cdot 10^n + N = d \\cdot 5^n 2^n + 5^n M = 5^n(2^n d + M)',
-            reason: 'For any odd $d \\in \\{1, 3, 5, 7, 9\\}$, $N_d$ is an $(n + 1)$-digit odd-digit integer divisible by $5^n$.',
+            math: 'N_d = d \\cdot 10^n + N = d \\cdot 5^n 2^n + 5^n M = 5^n(2^n d + M)',
+            reason: 'Writing $N = \\overline{a_{n-1}\\dots a_0} = 5^n M$ and placing an odd leading digit $d \\in \\{1, 3, 5, 7, 9\\}$ in front factors out $5^n$ from $N_d$.',
             highlight: true,
           },
         ],
         math: [
           'N_1 = 5 \\quad (\\text{1-digit, odd, } 5^1 \\mid 5)',
-          'N = \\overline{a_{n-1}\\dots a_0} = 5^n M \\implies N_d := d \\cdot 10^n + N = d \\cdot 5^n 2^n + 5^n M = 5^n(2^n d + M)',
+          'N = \\overline{a_{n-1}\\dots a_0} = 5^n M:\\quad N_d = d \\cdot 10^n + N = 5^n(2^n d + M)',
         ],
         note: 'For $n = 1$, $N_1 = 5$ works. Given an $n$-digit odd-digit multiple $N = 5^n M$, prepending an odd digit $d \\in \\{1, 3, 5, 7, 9\\}$ forms an $(n + 1)$-digit odd-digit integer $N_d = 5^n(2^n d + M)$ that remains divisible by $5^n$.',
         tag: 'odd5-setup',
@@ -1358,7 +1358,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     statement:
       'Let $N$ be a positive decimal integer and $\\operatorname{rev}(N)$ be the integer formed by reversing its digits (allowing leading zeros to drop). Prove that: (a) $9 \\mid (N - \\operatorname{rev}(N))$; (b) every decimal palindrome with an even number of digits is divisible by $11$.',
     hint:
-      'Evaluate both $N$ and $\\operatorname{rev}(N)$ modulo $9$ via Theorem 3.8(1) for part (a). In part (b), pair each digit of an even-length palindrome with its mirror partner and inspect their sign parity modulo $11$.',
+      'Evaluate both $N$ and $\\operatorname{rev}(N)$ modulo $9$ via Theorem 3.8(a) for part (a). In part (b), pair each digit of an even-length palindrome with its mirror partner and inspect their sign parity modulo $11$.',
     keyIdea:
       'Both parts come directly from Theorem 3.8: reversing a number leaves its digit sum unchanged modulo $9$, and in an even-length palindrome every digit matches its mirror image at an index of opposite parity modulo $11$.',
     steps: [
@@ -1601,8 +1601,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         label: '3. Identifying k = (3ⁿ − 1)/2 and checking small n',
         lines: [
           {
-            math: '3^n \\ge 3 \\text{ odd} \\implies k := \\frac{3^n - 1}{2} \\in \\mathbb{Z}_{>0}, \\qquad \\frac{3^n + 1}{2} = k + 1',
-            reason: 'Check integrality and positivity explicitly: $3^n - 1 \\ge 2$ is even, and $(3^n + 1)/2$ exceeds $k$ by $1$.',
+            math: '3^n \\ge 3 \\text{ odd} \\implies k = \\frac{3^n - 1}{2} \\in \\mathbb{Z}_{>0}, \\qquad \\frac{3^n + 1}{2} = k + 1',
+            reason: 'Set $k = (3^n - 1)/2$ and check integrality and positivity explicitly: $3^n - 1 \\ge 2$ is even, and $(3^n + 1)/2$ exceeds $k$ by $1$.',
           },
           {
             math: 'R_n^{(9)} = \\frac{k(k + 1)}{2} \\qquad \\left(R_1^{(9)} = 1 = \\tfrac{1\\cdot 2}{2},\\; R_2^{(9)} = 10 = \\tfrac{4\\cdot 5}{2},\\; R_3^{(9)} = 91 = \\tfrac{13\\cdot 14}{2}\\right)',

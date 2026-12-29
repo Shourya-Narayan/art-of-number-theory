@@ -104,7 +104,7 @@ export const CH04_BRIDGES: ProofItemData[] = [
         math: [
           '2^{10} = 1024 \\equiv 4 \\pmod{10}, \\qquad 2^{10 \\bmod 10} = 2^0 = 1 \\not\\equiv 4 \\pmod{10}',
         ],
-        note: 'Congruences preserve bases rather than exponents: $a \\equiv b \\pmod{m}$ implies $a^k \\equiv b^k \\pmod{m}$ for every integer $k \\ge 0$.\n\nWhen $\\gcd(a, m) = 1$, exponents reduce modulo $\\varphi(m)$ (Chapter 5). When $\\gcd(a, m) > 1$, powers become periodic only after an initial tail (Lemma 5.15).',
+        note: 'Congruences preserve bases rather than exponents: $a \\equiv b \\pmod{m}$ implies $a^k \\equiv b^k \\pmod{m}$ for every integer $k \\ge 0$.\n\nWhen $\\gcd(a, m) = 1$, exponents reduce modulo $\\varphi(m)$ (proved later in Chapter 5). When $\\gcd(a, m) > 1$, powers become periodic only after an initial tail (proved later in Ch. 5, Lemma 5.15).',
         tag: 'b40-exp',
         chips: [{ text: 'Reduce bases mod $m$, not exponents', tone: 'green', tag: 'b40-exp' }],
       },

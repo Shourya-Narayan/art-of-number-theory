@@ -217,8 +217,8 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Absolute Pseudoprimes (Carmichael Numbers): n = 561',
-        math: ['561 = 3 \\cdot 11 \\cdot 17, \\qquad (3 - 1),\\; (11 - 1),\\; (17 - 1) \\mid 560'],
-        note: 'Because $2, 10,$ and $16$ all divide $560 = 561 - 1$, Fermat’s Little Theorem combined with CRT forces $a^{560} \\equiv 1 \\pmod{561}$ for every integer $a$ coprime to $561$.',
+        math: ['n = 561 = 3 \\cdot 11 \\cdot 17, \\qquad (3 - 1),\\; (11 - 1),\\; (17 - 1) \\mid (n - 1) = 560'],
+        note: 'Because $2, 10,$ and $16$ all divide $n - 1 = 560$, Fermat’s Little Theorem combined with CRT forces $a^{560} \\equiv 1 \\pmod{561}$ for every integer $a$ coprime to $n = 561$.',
         tag: 'carm',
         chips: [{ text: '$561 = 3 \\cdot 11 \\cdot 17$', tone: 'violet', tag: 'carm' }],
       },
@@ -306,7 +306,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         whyMove: 'Use square-freeness ($\\gcd(p, n/p) = 1$) to lift a primitive root $g \\bmod p$ to a global unit $a \\pmod{n}$ so $a^{n-1} \\equiv 1 \\pmod{n}$ forces $(p - 1) \\mid (n - 1)$.',
         lines: [
           {
-            math: '\\operatorname{ord}_p(g) = p - 1 \\; (\\text{Thm 9.8}); \\qquad \\text{CRT: } a \\equiv g \\pmod{p},\\; a \\equiv 1 \\pmod{n/p}',
+            math: '\\operatorname{ord}_p(g) = p - 1 \\; (\\text{Ch. 9 preview, Thm 9.8}); \\qquad \\text{CRT: } a \\equiv g \\pmod{p},\\; a \\equiv 1 \\pmod{n/p}',
             reason: 'Because $n$ is square-free, $\\gcd(p, n/p) = 1$, so Thm 4.7 builds $a$ with $\\gcd(a, n) = 1$ (Lem 1.16(a)).',
           },
           {
@@ -320,7 +320,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           },
         ],
         math: ['a \\equiv g \\pmod{p}, \\quad a \\equiv 1 \\pmod{n/p} \\implies \\gcd(a, n) = 1 \\implies g^{n-1} \\equiv 1 \\pmod{p}'],
-        note: 'Let $g$ have exact multiplicative order $p - 1$ modulo $p$, guaranteed by Theorem 9.8 in Chapter 9. Since $n$ is square-free, $\\gcd(p, n/p) = 1$, so Theorem 4.7 and Lemma 1.16(a) build an integer $a$ with $\\gcd(a, n) = 1$.\n\nReducing $n - 1$ modulo $p - 1$ yields a power of $g$ congruent to $1 \\pmod{p}$ with exponent below $p - 1$. By minimality of the order $p - 1$, that remainder must be $0$, so $(p - 1) \\mid (n - 1)$.',
+        note: 'Let $g$ have exact multiplicative order $p - 1$ modulo $p$ (proved independently later in Ch. 9, Thm 9.8). Since $n$ is square-free, $\\gcd(p, n/p) = 1$, so Theorem 4.7 and Lemma 1.16(a) build an integer $a$ with $\\gcd(a, n) = 1$.\n\nReducing $n - 1$ modulo $p - 1$ yields a power of $g$ congruent to $1 \\pmod{p}$ with exponent below $p - 1$. By minimality of the order $p - 1$, that remainder must be $0$, so $(p - 1) \\mid (n - 1)$.',
         tag: 'primroot',
         chips: [{ text: '$(p - 1) \\mid (n - 1)$', tone: 'violet', tag: 'primroot' }],
       },
@@ -562,7 +562,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
             math: [
               'F(X) := (X^{p-1} - 1) - \\prod_{a=1}^{p-1}(X - a) \\in \\mathbb{F}_p[X], \\qquad \\deg F \\le p - 2',
             ],
-            note: 'Both $X^{p-1} - 1$ and $\\prod_{a=1}^{p-1}(X - a)$ are monic polynomials of degree $p - 1$ over the field $\\mathbb{F}_p$, so their leading $X^{p-1}$ terms cancel and the difference $F(X)$ has degree at most $p - 2$.',
+            note: 'Over the field $\\mathbb{F}_p$, both $X^{p-1} - 1$ and $\\prod_{a=1}^{p-1}(X - a)$ have leading term $X^{p-1}$, so $F(X)$ sits in degree at most $p - 2$ and is ready for the root-count contradiction in Step 2.',
             tag: 'poly-diff',
             chips: [{ text: '$\\deg F \\le p - 2$', tone: 'blue', tag: 'poly-diff' }],
           },
@@ -671,7 +671,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Pin g^((p−1)/2) ≡ −1 Using a Primitive Root g mod p',
-            whyMove: 'Choose a generator $g$ of $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ (Thm 9.8) so its halfway power $g^{(p-1)/2}$ must square to $1$ without equaling $1$, pinning it to $-1$.',
+            whyMove: 'Choose a generator $g$ of $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ (proved independently later in Ch. 9, Thm 9.8) so its halfway power $g^{(p-1)/2}$ must square to $1$ without equaling $1$, pinning it to $-1$.',
             lines: [
               {
                 math: '\\operatorname{ord}_p(g) = p - 1 \\implies \\bigl(g^{(p-1)/2}\\bigr)^2 = g^{p-1} \\equiv 1 \\pmod{p}, \\qquad g^{(p-1)/2} \\not\\equiv 1 \\pmod{p}',
@@ -686,7 +686,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
             math: [
               '\\operatorname{ord}_p(g) = p - 1 \\implies \\bigl(g^{(p-1)/2}\\bigr)^2 = g^{p-1} \\equiv 1 \\pmod{p}, \\quad g^{(p-1)/2} \\not\\equiv 1 \\pmod{p} \\implies g^{(p-1)/2} \\equiv -1 \\pmod{p}',
             ],
-            note: 'Because $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ is cyclic of order $p - 1$ (Thm 9.8, proved in Chapter 9), pick a primitive root $g$ modulo $p$. The residue $y = g^{(p-1)/2}$ satisfies $y^2 \\equiv 1 \\pmod{p}$ without being $1$, and since $p$ is prime the only non-$1$ square root of $1$ is $-1$.',
+            note: 'Because $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ is cyclic of order $p - 1$ (proved independently later in Ch. 9, Thm 9.8), pick a primitive root $g$ modulo $p$. The residue $y = g^{(p-1)/2}$ satisfies $y^2 \\equiv 1 \\pmod{p}$ without being $1$, and since $p$ is prime the only non-$1$ square root of $1$ is $-1$.',
             tag: 'prim-neg1',
             chips: [{ text: '$g^{(p-1)/2} \\equiv -1 \\pmod{p}$', tone: 'blue', tag: 'prim-neg1' }],
           },
@@ -695,7 +695,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
             whyMove: 'Halve the exponent $(p - 1)/2$ once more when $4 \\mid (p - 1)$ to obtain an explicit square root of $-1$ inside the cyclic group.',
             lines: [
               {
-                math: 'p \\equiv 1 \\pmod{4} \\implies \\frac{p - 1}{4} \\in \\mathbb{Z}_{\\ge 1}, \\qquad x_0 := g^{(p-1)/4}',
+                math: 'p \\equiv 1 \\pmod{4} \\implies \\frac{p - 1}{4} \\in \\mathbb{Z}_{\\ge 1}; \\qquad \\text{set } x_0 = g^{(p-1)/4}',
                 reason: 'Divisibility by $4$ makes $(p - 1)/4$ an integer exponent.',
               },
               {
@@ -705,7 +705,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
               },
             ],
             math: [
-              'p \\equiv 1 \\pmod{4} \\implies \\frac{p - 1}{4} \\in \\mathbb{Z}, \\qquad x_0 := g^{(p-1)/4} \\implies x_0^2 = g^{(p-1)/2} \\equiv -1 \\pmod{p}',
+              'p \\equiv 1 \\pmod{4} \\implies \\frac{p - 1}{4} \\in \\mathbb{Z}; \\qquad x_0 = g^{(p-1)/4} \\implies x_0^2 = g^{(p-1)/2} \\equiv -1 \\pmod{p}',
             ],
             note: 'When $4 \\mid (p - 1)$, halving the exponent once more yields the integer power $x_0 = g^{(p-1)/4}$ whose square is immediately $g^{(p-1)/2} \\equiv -1 \\pmod{p}$. The only two solutions modulo $p$ are $\\pm x_0 \\equiv g^{(p-1)/4}, g^{3(p-1)/4} \\pmod{p}$.',
             isKeyManipulation: true,
@@ -718,7 +718,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
             lines: [
               {
                 math: 'x^2 \\equiv -1 \\not\\equiv 1 \\pmod{p}, \\qquad x^4 \\equiv (-1)^2 = 1 \\pmod{p} \\implies \\operatorname{ord}_p(x) = 4',
-                reason: 'Since $p$ is odd, $x, x^2, x^3$ are all incongruent to $1 \\pmod{p}$, while $x^4 \\equiv 1$.',
+                reason: 'Since $p$ is odd, $x^2 \\equiv -1 \\not\\equiv 1$ also rules out $x \\equiv 1$ and $x^3 \\equiv -x \\equiv 1$ (which would force $x^2 \\equiv 1$), pinning $\\operatorname{ord}_p(x) = 4$.',
               },
               {
                 math: 'p - 1 = 4q + r \\; (0 \\le r < 4) \\xrightarrow{\\text{Thm 5.1(a)}} 1 \\equiv x^{p-1} = (x^4)^q x^r \\equiv x^r \\pmod{p} \\implies r = 0 \\implies 4 \\mid (p - 1)',
@@ -959,7 +959,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
               },
               {
                 math: '\\gcd(ia + j, a) = \\gcd(j, a) \\implies \\text{column } j \\text{ is coprime to } a \\iff \\gcd(j, a) = 1',
-                reason: 'Subtracting $ia$ preserves GCD with $a$ (Thm 1.9), so $\\varphi(a)$ full columns survive.',
+                reason: 'Subtracting $ia$ preserves GCD with $a$ (Lem 1.9), so $\\varphi(a)$ full columns survive.',
                 highlight: true,
               },
             ],
@@ -1088,7 +1088,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
             math: [
               '\\gcd(m, n) = 1 \\implies F(mn) = \\sum_{d_1 \\mid m} \\sum_{d_2 \\mid n} \\varphi(d_1 d_2) = \\left(\\sum_{d_1 \\mid m} \\varphi(d_1)\\right)\\left(\\sum_{d_2 \\mid n} \\varphi(d_2)\\right) = F(m)F(n)',
             ],
-            note: 'When $\\gcd(m, n) = 1$, every positive divisor $d \\mid mn$ factors uniquely as $d = d_1 d_2$ with $d_1 \\mid m$, $d_2 \\mid n$, and $\\gcd(d_1, d_2) = 1$. Multiplicativity of $\\varphi$ (Thm 5.8) splits $\\varphi(d_1 d_2) = \\varphi(d_1)\\varphi(d_2)$, factoring $F(mn) = F(m)F(n)$ cleanly (foreshadowing Thm 6.9).',
+            note: 'When $\\gcd(m, n) = 1$, every positive divisor $d \\mid mn$ factors uniquely as $d = d_1 d_2$ with $d_1 \\mid m$, $d_2 \\mid n$, and $\\gcd(d_1, d_2) = 1$. Multiplicativity of $\\varphi$ (Thm 5.8) splits $\\varphi(d_1 d_2) = \\varphi(d_1)\\varphi(d_2)$, factoring $F(mn) = F(m)F(n)$ cleanly (previewing the general divisor-sum law proved later in Ch. 6, Thm 6.9).',
             tag: 'tele-mult',
             chips: [{ text: '$F(mn) = F(m)F(n)$', tone: 'blue', tag: 'tele-mult' }],
           },
@@ -1131,7 +1131,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
             math: [
               'n = \\prod_{i=1}^{r} p_i^{e_i} \\implies \\sum_{d \\mid n} \\varphi(d) = F(n) = \\prod_{i=1}^{r} F(p_i^{e_i}) = \\prod_{i=1}^{r} p_i^{e_i} = n',
             ],
-            note: 'Because $F(1) = \\varphi(1) = 1$ and pairwise coprime prime powers multiply via Step 1, multiplying $F(p_i^{e_i}) = p_i^{e_i}$ across the canonical prime factorization of $n$ recovers $\\sum_{d \\mid n} \\varphi(d) = n$ for every $n \\ge 1$.',
+            note: 'For $n = 1$, $F(1) = \\varphi(1) = 1$ directly; for $n > 1$, unique factorization splits $n$ into pairwise coprime prime powers, so combining Steps 1 and 2 yields $\\sum_{d \\mid n} \\varphi(d) = n$.',
             tag: 'tele-fin',
             chips: [{ text: '$F(n) = \\prod p_i^{e_i} = n$', tone: 'green', tag: 'tele-fin' }],
           },
@@ -1306,7 +1306,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '\\frac{1}{p}\\binom{p}{k} = \\frac{(p - 1)!}{k\\,(k - 1)!(p - k)!} = \\frac{1}{k}\\binom{p - 1}{k - 1} \\equiv \\frac{(-1)^{k-1}}{k} \\pmod{p} \\qquad (1 \\le k \\le p - 1)',
         ],
-        note: 'Cancelling $p$ once via the absorption identity rewrites $\\frac{1}{p}\\binom{p}{k}$ as $\\frac{1}{k}\\binom{p - 1}{k - 1}$, and Step 2 with index $k - 1$ yields $\\frac{(-1)^{k-1}}{k} \\pmod{p}$.\n\nThis congruence holds modulo $p$ rather than modulo $p^2$: lifting to $\\pmod{p^2}$ multiplies the right-hand side by $(1 - p H_{k-1})$, connecting directly to Wolstenholme’s Theorem (Theorem 5.12).',
+        note: 'Cancelling $p$ once via the absorption identity rewrites $\\frac{1}{p}\\binom{p}{k}$ as $\\frac{1}{k}\\binom{p - 1}{k - 1}$, and Step 2 with index $k - 1$ yields $\\frac{(-1)^{k-1}}{k} \\pmod{p}$.\n\nThis congruence holds modulo $p$ rather than modulo $p^2$: lifting to $\\pmod{p^2}$ multiplies the right-hand side by $(1 - p H_{k-1})$, which leads directly to Wolstenholme’s Theorem (Theorem 5.12).',
         isKeyManipulation: true,
         tag: 'part5',
         chips: [{ text: '$\\frac{1}{p}\\binom{p}{k} \\equiv \\frac{(-1)^{k-1}}{k} \\pmod{p}$', tone: 'gold', tag: 'part5' }],
@@ -1438,7 +1438,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           '\\sum_{m=0}^{n} \\binom{n}{m} X^m = \\prod_{i=0}^{r} \\bigl((1 + X)^{p^i}\\bigr)^{n_i}',
           '\\equiv \\prod_{i=0}^{r} \\left(\\sum_{j_i = 0}^{n_i} \\binom{n_i}{j_i} X^{j_i p^i}\\right) \\pmod{p}',
         ],
-        note: 'Substitute Step 1 into each digit block $(1 + X)^{n_i p^i} \\equiv (1 + X^{p^i})^{n_i} \\pmod{p}$ and expand each small factor by the binomial theorem, decoupling $(1+X)^n$ across independent base-$p$ digits.',
+        note: 'Expanding each small binomial factor $(1 + X^{p^i})^{n_i}$ ($0 \\le n_i \\le p - 1$) expresses the product modulo $p$ as a sum over all digit choices $(j_0, \\dots, j_r)$ with $0 \\le j_i \\le n_i$, isolating each base-$p$ place.',
         isKeyManipulation: true,
         tag: 'solid',
         chips: [{ text: '$\\prod_i (1 + X^{p^i})^{n_i}$', tone: 'gold', tag: 'solid' }],
@@ -1828,7 +1828,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           'a \\text{ odd}: \\quad a^2 \\equiv 1 \\pmod{8} \\xrightarrow{\\text{ind.}} a^{2^{k-2}} \\equiv 1 \\pmod{2^k} \\; (k \\ge 3), \\quad 5^{2^{k-3}} \\equiv 1 + 2^{k-1} \\not\\equiv 1 \\pmod{2^k}',
           'p \\text{ odd}: \\quad (\\mathbb{Z}/p^k\\mathbb{Z})^{\\times} \\text{ has an element of order } \\varphi(p^k) \\implies \\lambda(p^k) = p^{k-1}(p - 1)',
         ],
-        note: 'Squaring $a^{2^{k-2}} = 1 + 2^k t$ yields $a^{2^{k-1}} = 1 + 2^{k+1}t + 2^{2k}t^2 \\equiv 1 \\pmod{2^{k+1}}$, while $5 = 1 + 4$ maintains $v_2(5^{2^j} - 1) = j + 2$, so $5$ has exact order $2^{k-2}$ modulo $2^k$.\n\nFor an odd prime power $p^k$, Theorem 9.9 in Chapter 9 supplies a primitive root of order $\\varphi(p^k)$, giving $\\lambda(p^k) = \\varphi(p^k)$.',
+        note: 'Squaring $a^{2^{k-2}} = 1 + 2^k t$ yields $a^{2^{k-1}} = 1 + 2^{k+1}t + 2^{2k}t^2 \\equiv 1 \\pmod{2^{k+1}}$, while $5 = 1 + 4$ maintains $v_2(5^{2^j} - 1) = j + 2$, so $5$ has exact order $2^{k-2}$ modulo $2^k$.\n\nFor an odd prime power $p^k$, a primitive root of exact order $\\varphi(p^k)$ exists (proved independently later in Ch. 9, Thm 9.9), giving $\\lambda(p^k) = \\varphi(p^k)$.',
         isKeyManipulation: true,
         tag: 'ppow-exp',
         chips: [
@@ -1897,10 +1897,10 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Lucas’s Full Converse: Force Exact Order n − 1',
         math: [
-          'a^{n-1} \\equiv 1 \\pmod{n} \\implies d := \\operatorname{ord}_n(a) \\mid (n - 1), \\qquad \\forall q \\mid (n - 1):\\; d \\nmid \\frac{n - 1}{q} \\implies d = n - 1',
+          'd := \\operatorname{ord}_n(a); \\qquad a^{n-1} \\equiv 1 \\pmod{n} \\implies d \\mid (n - 1), \\qquad \\forall q \\mid (n - 1):\\; d \\nmid \\frac{n - 1}{q} \\implies d = n - 1',
           'n - 1 = d \\mid \\varphi(n) \\le n - 1 \\implies \\varphi(n) = n - 1 \\implies n \\text{ is prime}',
         ],
-        note: 'From $a^{n-1} \\equiv 1 \\pmod{n}$, we have $\\gcd(a, n) = 1$, so $d = \\operatorname{ord}_n(a)$ divides both $n - 1$ and $\\varphi(n)$ by Theorem 5.10.\n\nIf $d < n - 1$, then $(n - 1)/d > 1$ has a prime divisor $q \\mid (n - 1)$, forcing $d \\mid (n - 1)/q$ and $a^{(n-1)/q} \\equiv 1 \\pmod{n}$, a contradiction. Thus $d = n - 1 \\le \\varphi(n) \\le n - 1$, forcing $\\varphi(n) = n - 1$ and hence $n$ prime.',
+        note: 'From $a^{n-1} \\equiv 1 \\pmod{n}$, we have $\\gcd(a, n) = 1$. By the Well-Ordering Principle, let $d = \\operatorname{ord}_n(a)$ be the least positive exponent with $a^d \\equiv 1 \\pmod{n}$; dividing any exponent $m$ with $a^m \\equiv 1 \\pmod{n}$ by $d$ leaves remainder $0$, so $d \\mid (n - 1)$ and $d \\mid \\varphi(n)$ (Thm 5.10).\n\nIf $d < n - 1$, then $(n - 1)/d > 1$ has a prime divisor $q \\mid (n - 1)$, forcing $d \\mid (n - 1)/q$ and $a^{(n-1)/q} \\equiv 1 \\pmod{n}$, a contradiction. Thus $d = n - 1 \\le \\varphi(n) \\le n - 1$, forcing $\\varphi(n) = n - 1$ and hence $n$ prime.',
         isKeyManipulation: true,
         tag: 'lucas-conv',
         chips: [{ text: '$\\operatorname{ord}_n(a) = n - 1 \\implies n$ prime', tone: 'blue', tag: 'lucas-conv' }],
@@ -1928,7 +1928,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '4. Proth’s Test as the F = 2ᵐ Specialization of Pocklington',
         math: [
-          'n = k \\cdot 2^m + 1 \\; (0 < k < 2^m) \\implies F := 2^m > \\sqrt{n}, \\qquad a^{(n-1)/2} \\equiv -1 \\pmod{n}',
+          'F := 2^m; \\qquad n = k \\cdot 2^m + 1 \\; (0 < k < 2^m) \\implies F > \\sqrt{n}, \\qquad a^{(n-1)/2} \\equiv -1 \\pmod{n}',
           'a^{n-1} \\equiv (-1)^2 = 1 \\pmod{n}, \\qquad \\gcd\\!\\bigl(a^{(n-1)/2} - 1, n\\bigr) = \\gcd(-2, n) = 1 \\implies n \\text{ is prime}',
         ],
         note: 'Since $k \\le 2^m - 1$ and $m \\ge 1$, we have $(2^m)^2 \\ge (k + 1)2^m > k \\cdot 2^m + 1 = n$, so $F = 2^m > \\sqrt{n}$ has the single prime divisor $q = 2$.\n\nSquaring $a^{(n-1)/2} \\equiv -1 \\pmod{n}$ yields $a^{n-1} \\equiv 1 \\pmod{n}$, while $a^{(n-1)/2} - 1 \\equiv -2$ is coprime to the odd integer $n$, certifying primality in a single modular exponentiation.',

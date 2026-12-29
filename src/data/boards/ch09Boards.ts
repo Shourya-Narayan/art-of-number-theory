@@ -118,15 +118,15 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Verify the boundary case $n = 1$ and why $\\gcd(a, n) > 1$ has no order',
-          whyMove: 'Check why coprimality is not optional: a common divisor $\\gcd(a, n) > 1$ persists in every positive power $a^k$ and blocks $a^k - 1$ from being divisible by $n$.',
+          whyMove: 'Check why coprimality is not optional: a common divisor $d = \\gcd(a, n) > 1$ persists in every positive power $a^k$ and blocks $a^k - 1$ from being divisible by $n$.',
           lines: [
             {
               math: 'n = 1 \\implies 1 \\mid (a^1 - 1) \\implies a^1 \\equiv 1 \\pmod{1} \\implies \\operatorname{ord}_1(a) = 1',
               reason: 'Modulo $1$, every integer is congruent to $1$, so the minimal positive exponent is $1$ for all $a \\in \\mathbb{Z}$.',
             },
             {
-              math: '\\gcd(a, n) > 1,\\; k \\ge 1,\\; a^k \\equiv 1 \\pmod{n} \\implies \\gcd(a, n) \\mid a^k \\;\\land\\; \\gcd(a, n) \\mid (a^k - 1) \\implies \\gcd(a, n) \\mid 1 \\; (\\bot)',
-              reason: 'If $\\gcd(a, n) > 1$, then it divides both $a^k$ and $a^k - 1$, forcing the contradiction $\\gcd(a, n) \\mid 1$.',
+              math: 'd := \\gcd(a, n) > 1,\\; k \\ge 1,\\; a^k \\equiv 1 \\pmod{n} \\implies d \\mid a^k \\;\\land\\; d \\mid (a^k - 1) \\implies d \\mid 1 \\; (\\bot)',
+              reason: 'Let $d = \\gcd(a, n) > 1$. Then $d$ divides both $a^k$ and $a^k - 1$, forcing the contradiction $d \\mid 1$.',
               highlight: true,
             },
           ],
@@ -263,15 +263,15 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Prove the Divisibility Criterion $a^m \\equiv 1 \\pmod{n} \\iff k \\mid m$ for all $m \\in \\mathbb{Z}$',
-          whyMove: 'Divide $m$ by the minimal period $k$ with remainder $0 \\le (m \\bmod k) < k$; minimality of $k$ forces any returning remainder to collapse to $0$.',
+          whyMove: 'Divide $m$ by the minimal period $k$ as $m = qk + r$ ($0 \\le r < k$); minimality of $k$ forces any returning remainder $r$ to vanish.',
           lines: [
             {
-              math: 'm = k\\left\\lfloor \\frac{m}{k} \\right\\rfloor + (m \\bmod k) \\implies a^m = (a^k)^{\\lfloor m/k \\rfloor} a^{m \\bmod k} \\equiv 1^{\\lfloor m/k \\rfloor} \\cdot a^{m \\bmod k} = a^{m \\bmod k} \\pmod{n}',
-              reason: 'Write $m \\ge 0$ by the Division Algorithm (Thm 1.3) with $0 \\le (m \\bmod k) < k$ and substitute $a^k \\equiv 1 \\pmod{n}$.',
+              math: 'm = qk + r \\; (0 \\le r < k) \\implies a^m = (a^k)^q a^r \\equiv 1^q \\cdot a^r = a^r \\pmod{n}',
+              reason: 'Write $m \\ge 0$ by the Division Algorithm (Thm 1.3) as $m = qk + r$ with $0 \\le r < k$ and substitute $a^k \\equiv 1 \\pmod{n}$.',
             },
             {
-              math: 'a^m \\equiv 1 \\pmod{n} \\implies a^{m \\bmod k} \\equiv 1 \\pmod{n} \\; (0 \\le m \\bmod k < k) \\implies (m \\bmod k) = 0 \\implies k \\mid m',
-              reason: 'If $1 \\le (m \\bmod k) < k$, then $m \\bmod k$ would be a smaller positive exponent with $a^{m \\bmod k} \\equiv 1 \\pmod{n}$, contradicting $k = \\operatorname{ord}_n(a)$.',
+              math: 'a^m \\equiv 1 \\pmod{n} \\implies a^r \\equiv 1 \\pmod{n} \\; (0 \\le r < k) \\implies r = 0 \\implies k \\mid m',
+              reason: 'If $1 \\le r < k$, then $r$ would be a smaller positive exponent with $a^r \\equiv 1 \\pmod{n}$, contradicting $k = \\operatorname{ord}_n(a)$.',
               highlight: true,
             },
             {
@@ -300,34 +300,38 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '3. Prove $\\operatorname{ord}_n(a^m) = k / \\gcd(m, k)$ by mutual divisibility',
-          whyMove: 'Prove $\\operatorname{ord}_n(a^m) = k/\\gcd(m, k)$ by showing divisibility in both directions, using $\\gcd(k/\\gcd(m, k), m/\\gcd(m, k)) = 1$ to invoke Euclid’s Lemma.',
+          whyMove: 'Set $g = \\gcd(m, k)$ and $d = \\operatorname{ord}_n(a^m)$, then prove $d = k/g$ by showing divisibility in both directions using $\\gcd(k/g, m/g) = 1$ and Euclid’s Lemma.',
           lines: [
             {
-              math: '(a^m)^{k/\\gcd(m, k)} = (a^k)^{m/\\gcd(m, k)} \\equiv 1^{m/\\gcd(m, k)} = 1 \\pmod{n} \\implies \\operatorname{ord}_n(a^m) \\mid \\frac{k}{\\gcd(m, k)}',
-              reason: 'Both $k/\\gcd(m, k)$ and $m/\\gcd(m, k)$ are positive integers, so part (1) applied to base $a^m$ forces $\\operatorname{ord}_n(a^m) \\mid (k/\\gcd(m, k))$.',
+              math: 'g := \\gcd(m, k),\\; d := \\operatorname{ord}_n(a^m): \\qquad (a^m)^{k/g} = (a^k)^{m/g} \\equiv 1^{m/g} = 1 \\pmod{n} \\implies d \\mid \\frac{k}{g}',
+              reason: 'Set $g = \\gcd(m, k)$ and $d = \\operatorname{ord}_n(a^m)$. Both $k/g$ and $m/g$ are positive integers, so part (1) applied to $a^m$ forces $d \\mid (k/g)$.',
             },
             {
-              math: 'a^{m\\operatorname{ord}_n(a^m)} = (a^m)^{\\operatorname{ord}_n(a^m)} \\equiv 1 \\pmod{n} \\implies k \\mid m\\operatorname{ord}_n(a^m) \\implies \\frac{k}{\\gcd(m, k)} \\mid \\frac{m}{\\gcd(m, k)}\\operatorname{ord}_n(a^m) \\xRightarrow{\\text{Thm 1.8}} \\frac{k}{\\gcd(m, k)} \\mid \\operatorname{ord}_n(a^m)',
-              reason: 'Dividing $k \\mid m\\operatorname{ord}_n(a^m)$ by $\\gcd(m, k)$ makes the two quotients coprime, so Euclid’s Lemma forces $(k/\\gcd(m, k)) \\mid \\operatorname{ord}_n(a^m)$ and hence equality.',
+              math: 'a^{md} = (a^m)^d \\equiv 1 \\pmod{n} \\implies k \\mid md \\implies \\frac{k}{g} \\mid \\frac{m}{g}\\,d',
+              reason: 'Expanding $(a^m)^d \\equiv 1 \\pmod{n}$ gives $k \\mid md$, and dividing both sides by $g$ yields coprime quotients $k/g$ and $m/g$ (Thm 1.8(b)).',
+            },
+            {
+              math: '\\gcd\\!\\left(\\frac{k}{g},\\; \\frac{m}{g}\\right) = 1 \\xRightarrow{\\text{Thm 1.8(d)}} \\frac{k}{g} \\mid d \\implies d = \\frac{k}{g}',
+              reason: 'Euclid’s Lemma cancels $m/g$ to force $(k/g) \\mid d$, and mutual divisibility pins down $d = k/g$.',
               highlight: true,
             },
           ],
         },
         {
           heading: '4. Prove $\\operatorname{ord}_n(ab) = k\\ell$ when $\\gcd(k, \\ell) = 1$',
-          whyMove: 'Raise $(ab)^{\\operatorname{ord}_n(ab)} \\equiv 1$ to the $\\ell$-th power to annihilate $b^\\ell \\equiv 1$ and isolate $a^{\\ell\\operatorname{ord}_n(ab)} \\equiv 1$, then apply coprimality $\\gcd(k, \\ell) = 1$.',
+          whyMove: 'Let $h = \\operatorname{ord}_n(ab)$. Raise $(ab)^h \\equiv 1$ to the $\\ell$-th power to annihilate $b^\\ell \\equiv 1$ and isolate $a^{\\ell h} \\equiv 1$, then apply coprimality $\\gcd(k, \\ell) = 1$.',
           lines: [
             {
-              math: '(ab)^{k\\ell} = (a^k)^\\ell (b^\\ell)^k \\equiv 1^\\ell \\cdot 1^k = 1 \\pmod{n} \\implies \\operatorname{ord}_n(ab) \\mid k\\ell',
-              reason: 'Since $k\\ell$ annihilates both $a$ and $b$, part (1) gives the upper divisibility $\\operatorname{ord}_n(ab) \\mid k\\ell$.',
+              math: 'h := \\operatorname{ord}_n(ab): \\qquad (ab)^{k\\ell} = (a^k)^\\ell (b^\\ell)^k \\equiv 1^\\ell \\cdot 1^k = 1 \\pmod{n} \\implies h \\mid k\\ell',
+              reason: 'Set $h = \\operatorname{ord}_n(ab)$. Since $k\\ell$ annihilates both $a$ and $b$, part (1) gives the upper divisibility $h \\mid k\\ell$.',
             },
             {
-              math: '1 \\equiv \\bigl((ab)^{\\operatorname{ord}_n(ab)}\\bigr)^\\ell = a^{\\ell\\operatorname{ord}_n(ab)}(b^\\ell)^{\\operatorname{ord}_n(ab)} \\equiv a^{\\ell\\operatorname{ord}_n(ab)} \\pmod{n} \\implies k \\mid \\ell\\operatorname{ord}_n(ab) \\xRightarrow{\\gcd(k, \\ell) = 1} k \\mid \\operatorname{ord}_n(ab)',
-              reason: 'Raising $(ab)^{\\operatorname{ord}_n(ab)} \\equiv 1$ to the $\\ell$-th power removes $b$, and Euclid’s Lemma cancels $\\ell$ to give $k \\mid \\operatorname{ord}_n(ab)$.',
+              math: '1 \\equiv \\bigl((ab)^h\\bigr)^\\ell = a^{\\ell h}(b^\\ell)^h \\equiv a^{\\ell h} \\pmod{n} \\implies k \\mid \\ell h \\xRightarrow{\\text{Thm 1.8(d)}} k \\mid h',
+              reason: 'Raising $(ab)^h \\equiv 1$ to the $\\ell$-th power removes $b$, and Euclid’s Lemma cancels $\\ell$ using $\\gcd(k, \\ell) = 1$ to give $k \\mid h$.',
             },
             {
-              math: '\\text{Symmetrically } \\ell \\mid \\operatorname{ord}_n(ab); \\quad \\gcd(k, \\ell) = 1 \\implies k\\ell \\mid \\operatorname{ord}_n(ab) \\implies \\operatorname{ord}_n(ab) = k\\ell',
-              reason: 'Two coprime divisors of $\\operatorname{ord}_n(ab)$ divide it through their product $k\\ell$ (Cor 1.9), pinning down $\\operatorname{ord}_n(ab) = k\\ell$.',
+              math: '\\text{Symmetrically } \\ell \\mid h; \\qquad \\gcd(k, \\ell) = 1 \\xRightarrow{\\text{Thm 1.8(c)}} k\\ell \\mid h \\implies h = k\\ell',
+              reason: 'Two coprime divisors of $h$ divide it through their product $k\\ell$ (Thm 1.8(c)), pinning down $h = k\\ell$.',
               highlight: true,
             },
           ],
@@ -337,9 +341,9 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     postProofQuestions: [
       {
         id: 'q1-thm92-euclid',
-        label: 'Role of dividing by $\\gcd(m, k)$:',
-        prompt: 'In Step 3, we had $k \\mid m\\operatorname{ord}_n(a^m)$ and divided both sides by $\\gcd(m, k)$ before invoking Euclid’s Lemma. Why was dividing out $\\gcd(m, k)$ essential?',
-        answer: 'Euclid’s Lemma requires coprimality between the divisor and the factor being canceled. Before dividing by $\\gcd(m, k)$, $k$ and $m$ may share common factors, so $k \\mid m\\operatorname{ord}_n(a^m)$ does not imply $k \\mid \\operatorname{ord}_n(a^m)$; after dividing out $\\gcd(m, k)$, we have $\\gcd(k/\\gcd(m, k), m/\\gcd(m, k)) = 1$, allowing $m/\\gcd(m, k)$ to be canceled cleanly.',
+        label: 'Role of dividing by $g = \\gcd(m, k)$:',
+        prompt: 'In Step 3, we had $k \\mid md$ (where $d = \\operatorname{ord}_n(a^m)$) and divided both sides by $g = \\gcd(m, k)$ before invoking Euclid’s Lemma. Why was dividing out $g$ essential?',
+        answer: 'Euclid’s Lemma requires coprimality between the divisor and the factor being canceled. Before dividing by $g$, $k$ and $m$ may share common factors, so $k \\mid md$ does not imply $k \\mid d$; after dividing out $g$, we have $\\gcd(k/g, m/g) = 1$, allowing $m/g$ to be canceled cleanly.',
       },
     ],
     thinkPrompt: {
@@ -479,7 +483,7 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: '\\prod_{d \\mid n} (X^d - 1)^{\\mu(n/d)} = \\prod_{d \\mid n} \\prod_{j \\mid d} \\Phi_j(X)^{\\mu(n/d)} = \\prod_{j \\mid n} \\Phi_j(X)^{\\sum_{k \\mid (n/j)} \\mu(k)} = \\Phi_n(X)',
-              reason: 'Swapping the product order and writing $k = n/d$ puts $\\sum_{k \\mid (n/j)} \\mu(k)$ in the exponent, which equals $1$ iff $j = n$ (Thm 6.13) and leaves only $\\Phi_n(X)$.',
+              reason: 'Swapping the product order and writing $k = n/d$ puts $\\sum_{k \\mid (n/j)} \\mu(k)$ in the exponent, which equals $1$ iff $j = n$ (Lem 6.14) and leaves only $\\Phi_n(X)$.',
             },
             {
               math: 'n \\ge 2:\\quad -1 = 0^n - 1 = \\Phi_1(0) \\cdot \\Phi_n(0) \\prod_{\\substack{d \\mid n \\\\ 1 < d < n}} \\Phi_d(0) = (-1) \\cdot \\Phi_n(0) \\cdot (+1) \\implies \\Phi_n(0) = +1',
@@ -507,7 +511,7 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '9/thm-9.4': {
     intuition: {
       kind: 'key-tip',
-      text: 'When a prime $q$ divides $\\Phi_n(a)$, it also divides $a^n - 1$, so $\\operatorname{ord}_q(a)$ divides $n$. If $q \\nmid n$, no strictly smaller divisor of $n$ can occur without forcing $q$ to divide the quotient $n/\\operatorname{ord}_q(a)$ and hence $n$, which pins $\\operatorname{ord}_q(a) = n$ and forces $q \\equiv 1 \\pmod{n}$; if $q \\mid n$, stripping $q$-powers from $n = q^r m$ reduces the order cleanly to $m$.',
+      text: 'When a prime $q$ divides $\\Phi_n(a)$, it also divides $a^n - 1$, so $d = \\operatorname{ord}_q(a)$ divides $n$. If $q \\nmid n$, no strictly smaller divisor $d < n$ can occur without forcing $q$ to divide $n/d$ and hence $n$, which pins $d = n$ and forces $q \\equiv 1 \\pmod{n}$; if $q \\mid n$, stripping $q$-powers from $n = q^r m$ reduces the order cleanly to $m$.',
     },
     statementFlow: {
       label: 'Prime Divisors of $\\Phi_n(a)$:',
@@ -615,20 +619,20 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '2. General coprime case $r = 0$ ($q \\nmid n$): force $\\operatorname{ord}_q(a) = n$',
-          whyMove: 'Assume for contradiction that $\\operatorname{ord}_q(a) < n$; because $\\Phi_n(X)$ divides the geometric sum $(X^n - 1)/(X^{\\operatorname{ord}_q(a)} - 1)$ in $\\mathbb{Z}[X]$, evaluating at $X = a$ turns all $n/\\operatorname{ord}_q(a)$ terms into $1 \\pmod{q}$.',
+          heading: '2. General coprime case $r = 0$ ($q \\nmid n$): force $d = \\operatorname{ord}_q(a) = n$',
+          whyMove: 'Set $d = \\operatorname{ord}_q(a) \\mid n$ and assume for contradiction that $d < n$; because $\\Phi_n(X)$ divides the geometric sum $(X^n - 1)/(X^d - 1)$ in $\\mathbb{Z}[X]$, evaluating at $X = a$ turns all $n/d$ terms into $1 \\pmod{q}$.',
           lines: [
             {
               math: 'q \\mid \\Phi_n(a) \\mid (a^n - 1) \\;\\land\\; \\Phi_n(0) = \\pm 1 \\implies \\gcd(a, q) = 1 \\;\\land\\; \\operatorname{ord}_q(a) \\mid n',
               reason: 'Divisibility of $a^n - 1$ gives $\\operatorname{ord}_q(a) \\mid n$, while $\\Phi_n(0) = \\pm 1$ guarantees $q \\nmid a$.',
             },
             {
-              math: '\\operatorname{ord}_q(a) < n \\implies \\Phi_n(X) \\mid \\frac{X^n - 1}{X^{\\operatorname{ord}_q(a)} - 1} = 1 + X^{\\operatorname{ord}_q(a)} + X^{2\\operatorname{ord}_q(a)} + \\dots + X^{n - \\operatorname{ord}_q(a)} \\; \\text{in } \\mathbb{Z}[X]',
-              reason: 'Every cyclotomic factor of $X^{\\operatorname{ord}_q(a)} - 1$ has index dividing $\\operatorname{ord}_q(a) < n$, so $\\Phi_n(X)$ remains in the monic quotient polynomial in $\\mathbb{Z}[X]$.',
+              math: 'd := \\operatorname{ord}_q(a) < n \\implies \\Phi_n(X) \\mid \\frac{X^n - 1}{X^d - 1} = 1 + X^d + X^{2d} + \\dots + X^{n - d} \\; \\text{in } \\mathbb{Z}[X]',
+              reason: 'Set $d = \\operatorname{ord}_q(a)$ and suppose $d < n$. Every cyclotomic factor of $X^d - 1$ has index dividing $d < n$, so $\\Phi_n(X)$ remains in the monic quotient polynomial in $\\mathbb{Z}[X]$.',
             },
             {
-              math: 'a^{\\operatorname{ord}_q(a)} \\equiv 1 \\pmod{q} \\implies 0 \\equiv \\underbrace{1 + 1 + \\dots + 1}_{n/\\operatorname{ord}_q(a) \\text{ terms}} = \\frac{n}{\\operatorname{ord}_q(a)} \\pmod{q} \\implies q \\mid n \\; (\\bot)',
-              reason: 'This contradicts $q \\nmid n$; therefore $\\operatorname{ord}_q(a) = n$, and $n \\mid (q - 1)$ yields $q \\equiv 1 \\pmod{n}$.',
+              math: 'a^d \\equiv 1 \\pmod{q} \\implies 0 \\equiv \\underbrace{1 + 1 + \\dots + 1}_{n/d \\text{ terms}} = \\frac{n}{d} \\pmod{q} \\implies q \\mid n \\; (\\bot)',
+              reason: 'Evaluating at $X = a$ uses $a^d \\equiv 1 \\pmod{q}$ to collapse every term to $1$, contradicting $q \\nmid n$ and locking $d = n \\mid (q - 1)$, i.e., $q \\equiv 1 \\pmod{n}$.',
               highlight: true,
             },
           ],
@@ -658,8 +662,8 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       {
         id: 'q1-thm94-ramified',
         label: 'Where $q \\nmid n$ enters Step 2:',
-        prompt: 'In Step 2, assuming $\\operatorname{ord}_q(a) < n$ produced $q \\mid (n/\\operatorname{ord}_q(a))$. Why does that finish the proof when $q \\nmid n$, yet allow $\\operatorname{ord}_q(a) < n$ when $q \\mid n$?',
-        answer: 'When $q \\nmid n$, dividing $n/\\operatorname{ord}_q(a)$ contradicts $q \\nmid n$, so $\\operatorname{ord}_q(a) < n$ is ruled out completely. When $q \\mid n$, we can legitimately have $q \\mid (n/\\operatorname{ord}_q(a))$: indeed for $n = q^r m$, the exact order is $m$ and $n/m = q^r$ is divisible by $q$.',
+        prompt: 'In Step 2, assuming $d = \\operatorname{ord}_q(a) < n$ produced $q \\mid (n/d)$. Why does that finish the proof when $q \\nmid n$, yet allow $d < n$ when $q \\mid n$?',
+        answer: 'When $q \\nmid n$, dividing $n/d$ contradicts $q \\nmid n$, so $d < n$ is ruled out completely. When $q \\mid n$, we can legitimately have $q \\mid (n/d)$: indeed for $n = q^r m$, the exact order is $d = m$ and $n/m = q^r$ is divisible by $q$.',
       },
     ],
     thinkPrompt: {
@@ -884,14 +888,14 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Show $\\operatorname{ord}_n(g) = \\varphi(n)$ iff $\\{g^1, \\dots, g^{\\varphi(n)}\\}$ is a reduced residue system',
-          whyMove: 'Compare the size of the power set $\\{g^1, \\dots, g^{\\operatorname{ord}_n(g)}\\}$ against the exact size $\\varphi(n)$ of $(\\mathbb{Z}/n\\mathbb{Z})^\\times$.',
+          whyMove: 'Set $d = \\operatorname{ord}_n(g)$ and compare the size of the power set $\\{g^1, \\dots, g^d\\}$ against the exact size $\\varphi(n)$ of $(\\mathbb{Z}/n\\mathbb{Z})^\\times$.',
           lines: [
             {
-              math: '\\{g^1, g^2, \\dots, g^{\\operatorname{ord}_n(g)}\\} \\text{ consists of } \\operatorname{ord}_n(g) \\text{ distinct units mod } n',
-              reason: 'Every power of $g$ is coprime to $n$, and exact periodicity (Thm 9.2(2)) ensures the first $\\operatorname{ord}_n(g)$ powers are pairwise incongruent modulo $n$.',
+              math: 'd := \\operatorname{ord}_n(g): \\qquad \\{g^1, g^2, \\dots, g^d\\} \\subseteq (\\mathbb{Z}/n\\mathbb{Z})^\\times \\text{ has } d \\text{ distinct elements}',
+              reason: 'Let $d = \\operatorname{ord}_n(g)$. Every power of $g$ is coprime to $n$, and exact periodicity (Thm 9.2(2)) ensures the first $d$ powers are pairwise incongruent modulo $n$.',
             },
             {
-              math: '\\operatorname{ord}_n(g) = \\varphi(n) \\iff \\#\\{g^1, \\dots, g^{\\varphi(n)}\\} = \\varphi(n) = \\bigl|(\\mathbb{Z}/n\\mathbb{Z})^\\times\\bigr| \\iff \\langle g \\rangle = (\\mathbb{Z}/n\\mathbb{Z})^\\times',
+              math: 'd = \\varphi(n) \\iff \\#\\{g^1, \\dots, g^d\\} = \\varphi(n) = \\bigl|(\\mathbb{Z}/n\\mathbb{Z})^\\times\\bigr| \\iff \\langle g \\rangle = (\\mathbb{Z}/n\\mathbb{Z})^\\times',
               reason: 'A subset of a finite set of size $\\varphi(n)$ equals the whole set precisely when its cardinality is $\\varphi(n)$.',
               highlight: true,
             },
@@ -899,19 +903,19 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Prove the prime-quotient test $\\operatorname{ord}_n(g) = \\varphi(n) \\iff \\forall q \\mid \\varphi(n),\\; g^{\\varphi(n)/q} \\not\\equiv 1$',
-          whyMove: 'Any proper divisor $\\operatorname{ord}_n(g) < \\varphi(n)$ leaves a quotient $\\varphi(n)/\\operatorname{ord}_n(g) > 1$, which must have a prime factor $q$, placing $\\operatorname{ord}_n(g)$ inside $\\varphi(n)/q$.',
+          whyMove: 'With $d = \\operatorname{ord}_n(g)$, any proper divisor $d < \\varphi(n)$ leaves a quotient $\\varphi(n)/d > 1$, which must have a prime factor $q$, placing $d$ inside $\\varphi(n)/q$.',
           lines: [
             {
-              math: '\\operatorname{ord}_n(g) = \\varphi(n) \\implies \\forall\\text{ prime } q \\mid \\varphi(n),\\; 1 \\le \\frac{\\varphi(n)}{q} < \\varphi(n) \\implies g^{\\varphi(n)/q} \\not\\equiv 1 \\pmod{n}',
+              math: 'd = \\varphi(n) \\implies \\forall\\text{ prime } q \\mid \\varphi(n),\\; 1 \\le \\frac{\\varphi(n)}{q} < \\varphi(n) \\implies g^{\\varphi(n)/q} \\not\\equiv 1 \\pmod{n}',
               reason: 'By minimality of the order $\\varphi(n)$, no strictly smaller positive exponent can yield $1 \\pmod{n}$.',
             },
             {
-              math: '\\operatorname{ord}_n(g) < \\varphi(n) \\xRightarrow{\\text{Thm 9.2(1)}} \\operatorname{ord}_n(g) \\mid \\varphi(n) \\implies \\frac{\\varphi(n)}{\\operatorname{ord}_n(g)} > 1 \\implies \\exists\\text{ prime } q \\mid \\frac{\\varphi(n)}{\\operatorname{ord}_n(g)}',
-              reason: 'Every integer greater than $1$ has a prime divisor $q$ (Thm 2.1), so $q\\operatorname{ord}_n(g) \\mid \\varphi(n)$, i.e., $\\operatorname{ord}_n(g) \\mid \\frac{\\varphi(n)}{q}$.',
+              math: 'd < \\varphi(n) \\xRightarrow{\\text{Thm 9.2(1)}} d \\mid \\varphi(n) \\implies \\frac{\\varphi(n)}{d} > 1 \\xRightarrow{\\text{Thm 2.7}} \\exists\\text{ prime } q \\mid \\frac{\\varphi(n)}{d}',
+              reason: 'Every integer greater than $1$ has a prime divisor $q$ (Thm 2.7), so $qd \\mid \\varphi(n)$, i.e., $d \\mid \\frac{\\varphi(n)}{q}$.',
             },
             {
-              math: '\\operatorname{ord}_n(g) \\mid \\frac{\\varphi(n)}{q} \\xRightarrow{\\text{Thm 9.2(1)}} g^{\\varphi(n)/q} \\equiv 1 \\pmod{n}',
-              reason: 'Contrapositively, if $g^{\\varphi(n)/q} \\not\\equiv 1 \\pmod{n}$ for every prime $q \\mid \\varphi(n)$, then $\\operatorname{ord}_n(g) < \\varphi(n)$ is ruled out, forcing $\\operatorname{ord}_n(g) = \\varphi(n)$.',
+              math: 'd \\mid \\frac{\\varphi(n)}{q} \\xRightarrow{\\text{Thm 9.2(1)}} g^{\\varphi(n)/q} \\equiv 1 \\pmod{n}',
+              reason: 'Contrapositively, if $g^{\\varphi(n)/q} \\not\\equiv 1 \\pmod{n}$ for every prime $q \\mid \\varphi(n)$, then $d < \\varphi(n)$ is ruled out, forcing $d = \\varphi(n)$.',
               highlight: true,
             },
           ],
@@ -959,7 +963,7 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         { type: 'connector', text: 'implies', tone: 'accent' },
         { type: 'pill', math: '\\#\\{x \\in \\mathbb{F}_p : f(x) \\equiv 0 \\pmod{p}\\} \\le d', tone: 'green' },
       ],
-      caption: 'This lean root bound in $\\mathbb{F}_p[X]$ is the exact tool needed to prove primitive roots exist modulo $p$ (Thm 9.8); Chapter 10 develops the full polynomial theory in Thm 10.7 and Thm 10.24.',
+      caption: 'This lean root bound in $\\mathbb{F}_p[X]$ sets up Thm 9.8 (primitive roots mod $p$) and previews the full polynomial theory developed later in Ch. 10 (Thm 10.7 and Thm 10.24).',
     },
     visualLab: {
       kind: 'parallel-table',
@@ -1121,7 +1125,7 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       headers: ['Modulus $n$', 'Form', '$\\varphi(n)$', 'Max order', 'Cyclic? / Count & witness'],
       rows: [
         { cells: ['$16 = 2^4$', '$2^k$ ($k \\ge 3$)', '$8$', '$4$', 'No ($a^4 \\equiv 1 \\pmod{16}$ for all odd $a$)'] },
-        { cells: ['$20 = 4 \\cdot 5$', '$uv$ ($u, v \\ge 3$)', '$8$', '$\\operatorname{lcm}(2, 4) = 4$', 'No (CRT caps order at $4 < 8$)'] },
+        { cells: ['$20 = 4 \\cdot 5$', '$n_1 n_2$ ($n_1, n_2 \\ge 3$)', '$8$', '$\\operatorname{lcm}(2, 4) = 4$', 'No (CRT caps order at $4 < 8$)'] },
         { cells: ['$22 = 2 \\cdot 11$', '$2p$', '$10$', '$10$', 'Yes: $\\varphi(10) = 4$ roots (e.g., $g = 7$)'], highlight: true },
         { cells: ['$27 = 3^3$', '$p^3$', '$18$', '$18$', 'Yes: $\\varphi(18) = 6$ roots (e.g., $g = 2$)'], highlight: true },
         { cells: ['$49 = 7^2$', '$p^2$', '$42$', '$42$', 'Yes: $\\varphi(42) = 12$ roots ($g = 3$ lifts; $19$ fails)'] },
@@ -1139,7 +1143,7 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           label: 'shifting $r \\mapsto r + p$ fixes the $p^2$ lift: $26$ has exact order $42$ modulo $49$ (and lifts to all $7^k$)',
         },
         {
-          pillMath: '26 \\text{ is even} \\implies G := 26 + 49 = 75 \\text{ (odd)}: \\quad 75^{21} \\equiv 97,\\; 75^{14} \\equiv 67,\\; 75^6 \\equiv 29 \\pmod{98}',
+          pillMath: 'G := 26 + 49 = 75 \\text{ (odd)},\\; 75 \\equiv 26 \\pmod{49}: \\quad 75^{21} \\equiv 97,\\; 75^{14} \\equiv 67,\\; 75^6 \\equiv 29 \\pmod{98}',
           pillTone: 'gold',
           label: 'adding $p^2 = 49$ makes $G = 75$ odd while keeping $G \\equiv 26 \\pmod{49}$, generating $(\\mathbb{Z}/98\\mathbb{Z})^\\times$',
         },
@@ -1215,12 +1219,12 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               highlight: true,
             },
             {
-              math: '(p - 1) \\mid \\operatorname{ord}_{p^k}(g) \\mid p^{k-1}(p - 1) \\implies \\operatorname{ord}_{p^k}(g) = p^{k_0}(p - 1) \\quad (0 \\le k_0 \\le k - 1)',
-              reason: 'Since $g^{\\operatorname{ord}_{p^k}(g)} \\equiv 1 \\pmod{p}$ forces $(p - 1) \\mid \\operatorname{ord}_{p^k}(g)$ while $\\operatorname{ord}_{p^k}(g) \\mid \\varphi(p^k) = p^{k-1}(p - 1)$, only powers $p^{k_0}(p - 1)$ are possible.',
+              math: 'd := \\operatorname{ord}_{p^k}(g): \\qquad (p - 1) \\mid d \\mid p^{k-1}(p - 1) \\implies d = p^{k_0}(p - 1) \\quad (0 \\le k_0 \\le k - 1)',
+              reason: 'Set $d = \\operatorname{ord}_{p^k}(g)$. Since $g^d \\equiv 1 \\pmod{p}$ forces $(p - 1) \\mid d$ while $d \\mid \\varphi(p^k) = p^{k-1}(p - 1)$, only powers $p^{k_0}(p - 1)$ are possible.',
             },
             {
-              math: 'k \\ge 2:\\quad g^{p^{k-2}(p-1)} = 1 + p^{k-1} t_{k-1} \\not\\equiv 1 \\pmod{p^k} \\implies k_0 = k - 1 \\implies \\operatorname{ord}_{p^k}(g) = \\varphi(p^k)',
-              reason: 'Because $p \\nmid t_{k-1}$, the exponent $p^{k-2}(p - 1)$ fails to yield $1 \\pmod{p^k}$, ruling out every $k_0 \\le k - 2$ and proving $g$ is primitive modulo $p^k$.',
+              math: 'k \\ge 2:\\quad g^{p^{k-2}(p-1)} = 1 + p^{k-1} t_{k-1} \\not\\equiv 1 \\pmod{p^k} \\implies k_0 = k - 1 \\implies d = \\varphi(p^k)',
+              reason: 'Because $p \\nmid t_{k-1}$, the exponent $p^{k-2}(p - 1)$ fails to yield $1 \\pmod{p^k}$, ruling out every $k_0 \\le k - 2$ and proving $d = \\varphi(p^k)$.',
               highlight: true,
             },
           ],
@@ -1382,8 +1386,8 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Since $-1$ has exact order $2$ modulo $n \\ge 3$, its index $t$ satisfies $2t \\equiv 0 \\pmod{\\varphi(n)}$ with $t \\neq 0$, leaving a unique value in $\\{1, \\dots, \\varphi(n) - 1\\}$.',
           lines: [
             {
-              math: 'n \\ge 3 \\implies -1 \\not\\equiv 1 \\pmod{n} \\;\\land\\; (-1)^2 \\equiv 1 \\pmod{n} \\implies t := \\operatorname{ind}_g(-1) \\in \\{1, \\dots, \\varphi(n) - 1\\}',
-              reason: 'Because $n \\ge 3$, $-1$ is distinct from $1$, so its index $t$ cannot be $0$.',
+              math: 't := \\operatorname{ind}_g(-1): \\qquad n \\ge 3 \\implies -1 \\not\\equiv 1 \\pmod{n} \\implies t \\in \\{1, \\dots, \\varphi(n) - 1\\}',
+              reason: 'Set $t = \\operatorname{ind}_g(-1)$. Because $n \\ge 3$, $-1$ is distinct from $1$ modulo $n$, so $t \\neq 0$.',
             },
             {
               math: '2t \\equiv \\operatorname{ind}_g((-1)^2) = \\operatorname{ind}_g 1 = 0 \\pmod{\\varphi(n)} \\;\\land\\; 0 < 2t < 2\\varphi(n) \\implies 2t = \\varphi(n) \\implies t = \\frac{\\varphi(n)}{2}',
@@ -1446,7 +1450,7 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
-      caption: 'Setting $k = 2$ and $n = p$ (odd prime) gives $d = 2$ and recovers Euler’s Criterion $a^{(p-1)/2} \\equiv 1 \\pmod{p}$ (Thm 9.12).',
+      caption: 'Setting $k = 2$ and $n = p$ (odd prime) gives $d = 2$ and previews Euler’s Criterion (later in Thm 9.12): $a^{(p-1)/2} \\equiv 1 \\pmod{p}$.',
     },
     visualLab: {
       kind: 'parallel-table',
@@ -1984,7 +1988,7 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'n = \\prod_{i=1}^r p_i^{e_i} \\implies \\frac{n - 1}{2} \\equiv \\sum_{i=1}^r e_i \\frac{p_i - 1}{2} \\pmod{2}, \\qquad \\frac{n^2 - 1}{8} \\equiv \\sum_{i=1}^r e_i \\frac{p_i^2 - 1}{8} \\pmod{2}',
-              reason: 'Inducting on the total number of prime factors $\\sum e_i$ extends both additive congruences to any positive odd integer $n$ (holding trivially for $n = 1$).',
+              reason: 'Inducting on the total number of prime factors $\\sum e_i$ extends both additive congruences to any positive odd integer $n$ (at $n = 1$, the empty sum gives $0 \\equiv 0 \\pmod{2}$).',
               highlight: true,
             },
           ],
@@ -2339,7 +2343,7 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'x_1 y_1 \\equiv c \\pmod{p} \\; (p \\nmid c) \\iff x_1 \\in \\mathbb{F}_p^\\times,\\; y_1 \\equiv c x_1^{-1} \\pmod{p} \\implies p - 1 \\text{ points}',
-              reason: 'Here $x_1 = 0$ is impossible since $p \\nmid c$, while each of the $p - 1$ nonzero values of $x_1$ fixes a unique $y_1 \\in \\mathbb{F}_p$.',
+              reason: 'Because $p \\nmid c$, $x_1 = 0$ is impossible, while each of the $p - 1$ nonzero values of $x_1$ fixes a unique $y_1 \\in \\mathbb{F}_p$.',
             },
             {
               math: 'p + \\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = p - 1 \\implies \\sum_{x=0}^{p-1} \\left(\\frac{x^2 + c}{p}\\right) = -1',
@@ -2880,7 +2884,7 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Part (1) guarantees infinitely many primes with these prescribed characters, so we can choose $p$ strictly larger than every prime $q_i$ and every coefficient $|a_{q_1 n}|$.',
             },
             {
-              math: 's_i^2 \\equiv q_i \\pmod{p},\\; \\sigma \\in \\{\\pm 1\\}^{k-1} \\implies \\psi_\\sigma\\!\\left(\\sum_{n \\mid q_2 \\cdots q_k} a_n \\sqrt{n}\\right) := \\sum_{n \\mid q_2 \\cdots q_k} a_n \\prod_{q_i \\mid n} (\\sigma_i s_i) \\pmod{p}',
+              math: '\\text{For } s_i^2 \\equiv q_i \\pmod{p},\\; \\sigma \\in \\{\\pm 1\\}^{k-1}: \\quad \\psi_\\sigma\\!\\left(\\sum_{n \\mid q_2 \\cdots q_k} a_n \\sqrt{n}\\right) := \\sum_{n \\mid q_2 \\cdots q_k} a_n \\prod_{q_i \\mid n} (\\sigma_i s_i) \\pmod{p}',
               reason: 'By the induction hypothesis $\\{\\sqrt{n} : n \\mid q_2 \\cdots q_k\\}$ is $\\mathbb{Q}$-linearly independent, so each $\\psi_\\sigma : \\mathbb{Z}[\\sqrt{q_2}, \\dots, \\sqrt{q_k}] \\to \\mathbb{F}_p$ is a well-defined ring homomorphism satisfying $\\psi_\\sigma(\\alpha)^2 \\equiv q_1 \\psi_\\sigma(\\beta)^2 \\pmod{p}$.',
               highlight: true,
             },
@@ -2900,8 +2904,12 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               highlight: true,
             },
             {
-              math: 'p > 2,\\; p \\nmid s_i,\\; p > |a_{q_1 n_0}| \\implies p \\mid a_{q_1 n_0} \\implies a_{q_1 n_0} = 0 \\; (\\forall n_0) \\implies \\beta = 0 \\implies \\alpha = 0 \\implies a_n = 0',
-              reason: 'Euclid’s Lemma drops $2^{k-1}$ and each $s_i$, forcing $p \\mid a_{q_1 n_0}$ and hence $a_{q_1 n_0} = 0$; then $\\beta = 0$ gives $\\alpha = 0$, and the induction hypothesis forces every $a_n = 0$.',
+              math: 'p > 2,\\; p \\nmid s_i \\implies p \\mid a_{q_1 n_0}; \\qquad p > |a_{q_1 n_0}| \\implies a_{q_1 n_0} = 0 \\quad (\\forall\\, n_0 \\mid q_2 \\cdots q_k)',
+              reason: 'Because $p > 2$ and $p \\nmid s_i$, Euclid’s Lemma drops $2^{k-1}$ and each $s_i$ to force $p \\mid a_{q_1 n_0}$, and our choice $p > |a_{q_1 n_0}|$ leaves $a_{q_1 n_0} = 0$.',
+            },
+            {
+              math: '\\beta = 0 \\implies \\alpha = -\\beta\\sqrt{q_1} = 0 \\xRightarrow{\\text{IH}} a_n = 0 \\quad (\\forall\\, n \\mid q_2 \\cdots q_k)',
+              reason: 'Every coefficient in $\\beta$ vanishes, giving $\\beta = 0$ and $\\alpha = 0$, after which the induction hypothesis forces every $a_n = 0$.',
               highlight: true,
             },
           ],
@@ -2923,8 +2931,12 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Because $p \\mid \\binom{p+1}{k}$ for $2 \\le k \\le p - 1$ and $\\binom{p+1}{1} = \\binom{p+1}{p} = p + 1 \\equiv 1 \\pmod{p}$, only $k = 1$ and $k = p$ survive modulo $p$.',
             },
             {
-              math: '\\left(\\frac{5}{p}\\right) = -1 \\implies 2 F_{p+1} \\equiv 0 \\implies p \\mid F_{p+1}; \\qquad \\left(\\frac{5}{p}\\right) = +1 \\implies F_{p+1} \\equiv F_p \\equiv 1 \\implies p \\mid F_{p-1} = F_{p+1} - F_p',
-              reason: 'Canceling $2$ (invertible modulo odd $p$) finishes both cases, and $\\left(\\frac{5}{p}\\right) = \\left(\\frac{p}{5}\\right)$ matches $p \\equiv \\pm 1$ vs. $\\pm 2 \\pmod{5}$.',
+              math: '\\left(\\frac{5}{p}\\right) = -1 \\implies 2 F_{p+1} \\equiv 0 \\pmod{p} \\implies p \\mid F_{p+1}',
+              reason: 'When $\\left(\\frac{5}{p}\\right) = -1$ ($p \\equiv \\pm 2 \\pmod{5}$), canceling the invertible factor $2$ modulo odd $p$ yields $p \\mid F_{p+1}$.',
+            },
+            {
+              math: '\\left(\\frac{5}{p}\\right) = +1 \\implies F_{p+1} \\equiv F_p \\equiv 1 \\pmod{p} \\implies p \\mid F_{p-1} = F_{p+1} - F_p',
+              reason: 'When $\\left(\\frac{5}{p}\\right) = +1$ ($p \\equiv \\pm 1 \\pmod{5}$), canceling $2$ gives $F_{p+1} \\equiv 1 \\equiv F_p \\pmod{p}$, forcing $p \\mid F_{p-1}$.',
               highlight: true,
             },
           ],

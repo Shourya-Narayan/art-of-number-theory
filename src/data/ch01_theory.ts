@@ -34,7 +34,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. A concrete quadratic example',
         math: [
-          'S = \\{n^2 - 7n + 15 : n \\in \\mathbb{Z}_{\\ge 0}\\} = \\{15, 9, 5, 3, 3, 5, 9, \\dots\\}',
+          'S = \\{n^2 - 7n + 15 : n \\in \\mathbb{Z}_{\\ge 0}\\} = \\{3, 5, 9, 15, 23, \\dots\\}',
           '\\min S = 3 \\quad (\\text{attained at } n \\in \\{3, 4\\})',
         ],
         note: 'Completing the square gives $(n - 7/2)^2 + 11/4$. Since $n \\in \\mathbb{Z}$, we have $|n - 7/2| \\ge 1/2$, so $(n - 7/2)^2 + 11/4 \\ge 3$, and the minimum $3$ is attained at $n = 3$ and $n = 4$.',
@@ -158,7 +158,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'a \\ge 1 \\implies ba \\ge b \\; (n = b \\text{ already works}), \\qquad \\exists\\, q \\in \\mathbb{Z}:\\; a - qb \\ge 0',
         ],
-        note: 'Over $\\mathbb{Z}_{>0}$, choosing $n = b$ already gives $ba \\ge b$ because $a \\ge 1$. The Well-Ordering proof matters because it requires no division and guarantees that the nonnegative remainder set $\\{a - qb \\ge 0\\}$ in the Division Algorithm (Thm 1.3) is nonempty even when $a < 0$.',
+        note: 'Over $\\mathbb{Z}_{>0}$, choosing $n = b$ already gives $ba \\ge b$ since $a \\ge 1$. The Well-Ordering proof matters because it uses no division and sets up the Division Algorithm (Thm 1.3), where choosing $nb \\ge -a$ guarantees $\\{a - qb \\ge 0\\}$ is nonempty even when $a < 0$ and $b > 0$.',
         tag: 'arch-role',
         chips: [{ text: 'Feeds Division Algorithm (Thm 1.3)', tone: 'green', tag: 'arch-role' }],
       },
@@ -496,7 +496,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'ax + by = 1 \\implies \\forall c\\mid a,b:\\; c \\mid 1 \\implies \\gcd(a,b) = 1',
           'ax + by = d \\implies \\left(\\frac{a}{d}\\right)x + \\left(\\frac{b}{d}\\right)y = 1 \\implies \\gcd\\!\\left(\\frac{a}{d}, \\frac{b}{d}\\right) = 1',
         ],
-        note: 'For part (a), $\\gcd(a, b) = 1$ yields $ax + by = 1$ by Thm 1.7a. Conversely, if $ax + by = 1$, then any common divisor $c$ of $a$ and $b$ must divide $1$, forcing $c \\le |c| \\le 1$ and $\\gcd(a, b) = 1$.\n\nFor part (b), dividing $ax + by = d$ by $d$ produces $(a/d)x + (b/d)y = 1$. This justifies the standard coprime substitution $a = du, b = dv$ with $\\gcd(u, v) = 1$.',
+        note: 'For part (a), $\\gcd(a, b) = 1$ yields $ax + by = 1$ by Thm 1.7(a). Conversely, if $ax + by = 1$, then any common divisor $c$ of $a$ and $b$ must divide $1$, forcing $c \\le |c| \\le 1$ and $\\gcd(a, b) = 1$.\n\nFor part (b), dividing $ax + by = d$ by $d$ produces $(a/d)x + (b/d)y = 1$. This justifies the standard coprime substitution $a = du, b = dv$ with $\\gcd(u, v) = 1$.',
         isKeyManipulation: true,
         tag: 'norm-coprime',
         chips: [{ text: '$a=du,\\, b=dv,\\, \\gcd(u,v)=1$', tone: 'blue', tag: 'norm-coprime' }],
@@ -521,7 +521,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'a \\mid c \\implies \\frac{c}{a} \\in \\mathbb{Z},\\; b \\mid a\\!\\left(\\frac{c}{a}\\right),\\; \\gcd(a,b)=1 \\xrightarrow{\\text{Euclid}} b \\mid \\frac{c}{a} \\implies ab \\mid c',
           'c \\mid a,\\; c \\mid b \\implies c \\mid (ax + by) = d; \\qquad \\text{converse: } d > 0,\\; c \\mid d \\implies c \\le |c| \\le d',
         ],
-        note: 'For part (c), $a \\mid c$ means $c/a \\in \\mathbb{Z}$. Then $b \\mid a(c/a)$ with $\\gcd(a, b) = 1$ implies $b \\mid (c/a)$ by Euclid’s Lemma, so multiplying by $a$ gives $ab \\mid c$.\n\nFor part (e), if $d = \\gcd(a, b)$, then writing $d = ax + by$ via Thm 1.7a forces $c \\mid d$ for every common divisor $c$. Conversely, if $d > 0$ satisfies $d \\mid a, b$ and $c \\mid d$ for every common divisor $c$, then Thm 1.5f gives $c \\le |c| \\le d$, so $d = \\gcd(a, b)$.',
+        note: 'For part (c), since $a \\neq 0$ divides $c$, we have $c/a \\in \\mathbb{Z}$. Then $b \\mid a(c/a)$ with $\\gcd(a, b) = 1$ implies $b \\mid (c/a)$ by Euclid’s Lemma, so multiplying by $a$ gives $ab \\mid c$.\n\nFor part (e), if $d = \\gcd(a, b)$, then writing $d = ax + by$ via Thm 1.7(a) forces $c \\mid d$ for every common divisor $c$. Conversely, if $d > 0$ satisfies $d \\mid a, b$ and $c \\mid d$ for every common divisor $c$, then Thm 1.5(f) gives $c \\le |c| \\le d$, so $d = \\gcd(a, b)$.',
         tag: 'prod-div',
         chips: [{ text: '$a\\mid c, b\\mid c, \\gcd=1 \\Rightarrow ab\\mid c$', tone: 'violet', tag: 'prod-div' }],
       },
@@ -554,8 +554,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Factoring out gcd(m, n) from a sum',
-        math: ['m = p^2 q,\\; n = p q^2 r \\implies m + n = pq(p + qr) = \\gcd(m, n)(p + qr)'],
-        note: 'Writing $m = du$ and $n = dv$ with $d = \\gcd(m, n)$ pulls $d$ outside $m + n = d(u + v)$, leaving two coprime cofactors $\\gcd(u, v) = 1$.',
+        math: ['m = p^2 q,\\; n = p q^2 r \\; (p, q, r \\text{ distinct primes}) \\implies m + n = pq(p + qr) = \\gcd(m, n)(p + qr)'],
+        note: 'For distinct primes $p, q, r$, we have $\\gcd(m, n) = pq$ and $m + n = pq(p + qr)$. In general, writing $m = du$ and $n = dv$ with $d = \\gcd(m, n)$ pulls $d$ outside $m + n = d(u + v)$ with coprime cofactors $\\gcd(u, v) = 1$.',
         tag: 'prime-gcd',
       },
       {
@@ -568,7 +568,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Pictorial reduction on a = b × q + r',
         math: ['a = b \\times q + r \\implies \\gcd(a, b) = \\gcd(b, r)'],
-        note: 'Replacing the pair $(a, b)$ by the smaller pair $(b, r)$ at every division step is the core step behind Lemma 1.9 and Theorem 1.10.',
+        note: 'Replacing the pair $(a, b)$ by the smaller pair $(b, r)$ at every division step sets up Lemma 1.9 and feeds directly into Theorem 1.10.',
         tag: 'gcd-pic',
       },
     ],
@@ -603,7 +603,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Forward inclusion of common divisors',
         math: ['c \\mid a \\;\\text{ and }\\; c \\mid b \\implies c \\mid (a - qb) = r'],
-        note: 'Since $r = a - qb$ is an integer linear combination of $a$ and $b$, linearity (Thm 1.5g) implies that every common divisor of $a$ and $b$ also divides $r$, and hence is a common divisor of $b$ and $r$.',
+        note: 'Since $r = a - qb$ is an integer linear combination of $a$ and $b$, linearity (Thm 1.5(g)) implies that every common divisor of $a$ and $b$ also divides $r$, and hence is a common divisor of $b$ and $r$.',
         tag: 'fwd-inc',
         chips: [{ text: '$c\\mid a,b \\Rightarrow c\\mid b,r$', tone: 'blue', tag: 'fwd-inc' }],
       },
@@ -788,7 +788,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           'a \\mid M,\\; b \\mid M \\implies a\'\\!\\left(\\frac{M}{a}\\right) = b\'\\!\\left(\\frac{M}{b}\\right) \\implies b\' \\mid a\'\\!\\left(\\frac{M}{a}\\right)',
           '\\gcd(a\', b\') = 1 \\xrightarrow{\\text{Euclid}} b\' \\mid \\frac{M}{a} \\implies L = a b\' \\mid M \\implies \\operatorname{lcm}(a, b) = L = \\frac{ab}{d}',
         ],
-        note: 'If $M$ is any positive common multiple of $a$ and $b$, dividing $a(M/a) = b(M/b)$ by $d$ gives $a\'(M/a) = b\'(M/b)$. Since $\\gcd(a\', b\') = 1$, Euclid’s Lemma (Thm 1.8d) yields $b\' \\mid (M/a)$, so $L = a b\' \\mid M$ and hence $L \\le M$, proving $\\operatorname{lcm}(a, b) = L = ab/d$.',
+        note: 'If $M$ is any positive common multiple of $a$ and $b$, dividing $a(M/a) = b(M/b)$ by $d$ gives $a\'(M/a) = b\'(M/b)$. Since $\\gcd(a\', b\') = 1$, Euclid’s Lemma (Thm 1.8(d)) yields $b\' \\mid (M/a)$, so $L = a b\' \\mid M$ and hence $L \\le M$, proving $\\operatorname{lcm}(a, b) = L = ab/d$.',
         tag: 'lcm-fin',
         chips: [{ text: '$\\gcd(a,b)\\operatorname{lcm}(a,b) = ab$', tone: 'green', tag: 'lcm-fin' }],
       },
@@ -804,7 +804,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
             math: [
               'a = \\prod_{p} p^{\\alpha_p}, \\qquad b = \\prod_{p} p^{\\beta_p}, \\qquad |k| = \\prod_{p} p^{\\kappa_p} \\quad (\\alpha_p, \\beta_p, \\kappa_p \\in \\mathbb{Z}_{\\ge 0})',
             ],
-            note: 'Using the Fundamental Theorem of Arithmetic (developed formally in Chapter 2, Thm 2.7), represent positive integers $a$, $b$, and $|k|$ by their prime-exponent vectors $(\\alpha_p)$, $(\\beta_p)$, and $(\\kappa_p)$ over all primes $p$, with finitely many nonzero entries.',
+            note: 'Using the Fundamental Theorem of Arithmetic (developed formally in Chapter 2, Thm 2.7), represent positive integers $a$, $b$, and $|k|$ by their prime-exponent vectors $(\\alpha_p)$, $(\\beta_p)$, and $(\\kappa_p)$ (for Part (a), sign invariance replaces $a, b$ by $|a|, |b|$, and if $b = 0$ then $\\gcd(ka, 0) = |k||a|$ directly).',
             tag: 'lcm-alt-exp',
             chips: [{ text: '$a = \\prod p^{\\alpha_p},\\; b = \\prod p^{\\beta_p}$', tone: 'blue', tag: 'lcm-alt-exp' }],
           },
@@ -1108,7 +1108,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
               },
               {
                 math: '\\text{Lane of } ra:\\; \\{ra + kb : k \\ge 0\\} \\text{ are representable; } ra - b,\\; ra - 2b,\\; \\dots \\text{ are not}',
-                reason: 'Any $x \\ge b$ gives $ax + by \\ge ab > (b - 1)a$, so $ra$ is the smallest representable entry in its lane.',
+                reason: 'If $ax + by$ lies in lane $ra$ ($x, y \\ge 0$), then $b \\mid a(x - r) \\Rightarrow b \\mid (x - r)$: either $x = r$ (so $ax + by \\ge ra$) or $x \\ge b$ (so $ax + by \\ge ab > ra$).',
                 highlight: true,
               },
             ],
@@ -1116,7 +1116,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
               '\\{0,\\; a,\\; 2a,\\; \\dots,\\; (b - 1)a\\} \\text{ hits every remainder on division by } b \\text{ once } (\\gcd(a, b) = 1)',
               '\\min\\{\\text{representable } n \\text{ in the lane of } ra\\} = ra \\qquad (0 \\le r \\le b - 1)',
             ],
-            note: 'Every representable integer $ax + by$ has the same remainder upon division by $b$ as $ax$, and adding $b$ corresponds to increasing $y$ by $1$.\n\nBecause $\\gcd(a, b) = 1$, the multiples $0, a, 2a, \\dots, (b - 1)a$ cover all $b$ remainder lanes. Each $ra$ is the smallest representable integer in its lane, since any $x \\ge b$ gives $ax > ra$.',
+            note: 'Every representable integer $ax + by$ has the same remainder upon division by $b$ as $ax$, and adding $b$ corresponds to increasing $y$ by $1$.\n\nBecause $\\gcd(a, b) = 1$, the multiples $0, a, 2a, \\dots, (b - 1)a$ cover all $b$ remainder lanes. Any representable $ax + by$ in lane $ra$ satisfies $b \\mid (x - r)$, so either $x = r$ (giving $ax + by \\ge ra$) or $x \\ge b$ (giving $ax + by \\ge ab > ra$), making $ra$ the lane minimum.',
             isKeyManipulation: true,
             tag: 'lanes',
             chips: [{ text: 'Lane minimum $= ra$', tone: 'blue', tag: 'lanes' }],
@@ -1245,7 +1245,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         ],
         math: [
           'I = \\{0\\} \\implies I = 0\\mathbb{Z}; \\qquad I \\neq \\{0\\} \\implies I \\cap \\mathbb{Z}_{>0} \\neq \\varnothing \\implies d = \\min(I \\cap \\mathbb{Z}_{>0})',
-          'x \\in I \\implies x = qd + r,\\; 0 \\le r < d \\implies r = x - qd \\in I \\implies r = 0 \\implies I = d\\mathbb{Z}',
+          'x \\in I \\implies x = qd + r \\; (0 \\le r < d) \\implies r = x - qd \\in I',
+          'r \\in I \\text{ with } 0 \\le r < d = \\min(I \\cap \\mathbb{Z}_{>0}) \\implies r = 0 \\implies I = d\\mathbb{Z}',
         ],
         note: 'Well-Ordering forces every nonzero ideal $I$ to equal all multiples of its smallest positive element $d$, while the trivial ideal $\\{0\\}$ equals $0\\mathbb{Z}$.',
         isKeyManipulation: true,
@@ -1260,8 +1261,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Closed under subtraction and nonzero (not all $a_1, \\dots, a_k$ equal $0$), so Step 2 gives a unique generator $d > 0$.',
           },
           {
-            math: 'a_1, \\dots, a_k \\in d\\mathbb{Z} \\Rightarrow d \\mid a_1, \\dots, a_k; \\qquad \\text{any common divisor of } a_1, \\dots, a_k \\text{ divides } a_1 x_1 + \\dots + a_k x_k = d',
-            reason: 'So $d$ divides every $a_1, \\dots, a_k$ and every common divisor divides $d$, matching Thm 1.8(e): $d = \\gcd(a_1, \\dots, a_k)$.',
+            math: 'a_1, \\dots, a_k \\in d\\mathbb{Z} \\Rightarrow d \\mid a_1, \\dots, a_k; \\qquad c \\mid a_1, \\dots, c \\mid a_k \\implies c \\mid (a_1 x_1 + \\dots + a_k x_k) = d',
+            reason: 'Since $d > 0$ divides each $a_i$ and every common divisor $c$ divides $d$ (so $c \\le |c| \\le d$ by Thm 1.5(f)), $d = \\gcd(a_1, \\dots, a_k)$.',
             highlight: true,
           },
         ],
@@ -1336,7 +1337,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           '\\gcd(x, y) = 1 \\implies \\gcd(xz, y) = \\gcd(z, y) \\quad (y, z \\text{ not both } 0)',
           'd = \\gcd(a, b),\\; a\' = \\frac{a}{d},\\; b\' = \\frac{b}{d} \\implies \\gcd(a, bc) = d\\gcd(a\', b\'c) = d\\gcd(a\', c) = \\gcd(a, b)\\gcd(a, c)',
         ],
-        note: 'For part (d), suppose $d \\mid xz$ and $d \\mid y$ with $\\gcd(x, y) = 1$. Any common divisor of $d$ and $x$ divides $\\gcd(x, y) = 1$, so $\\gcd(d, x) = 1$. Euclid’s Lemma from Thm 1.8d then gives $d \\mid z$, matching the common divisors of $(z, y)$.\n\nFor part (b), set $d = \\gcd(a, b)$, $a\' = a/d$, and $b\' = b/d$ with $\\gcd(a\', b\') = 1$. Scaling by Thm 1.11a gives $\\gcd(a, bc) = d \\gcd(a\', b\'c)$, and coprime elimination strips $b\'$ to leave $d \\gcd(a\', c)$.\n\nFinally, since $d \\mid b$ and $\\gcd(b, c) = 1$, we have $\\gcd(d, c) = 1$. Restoring $d$ inside gives $d \\gcd(d a\', c) = \\gcd(a, b)\\gcd(a, c)$.',
+        note: 'For part (d), suppose $d \\mid xz$ and $d \\mid y$ with $\\gcd(x, y) = 1$. Any common divisor of $d$ and $x$ divides $\\gcd(x, y) = 1$, so $\\gcd(d, x) = 1$. Euclid’s Lemma from Thm 1.8(d) then gives $d \\mid z$, matching the common divisors of $(z, y)$.\n\nFor part (b), set $d = \\gcd(a, b)$, $a\' = a/d$, and $b\' = b/d$ with $\\gcd(a\', b\') = 1$. Scaling by Thm 1.11(a) gives $\\gcd(a, bc) = d \\gcd(a\', b\'c)$, and coprime elimination strips $b\'$ to leave $d \\gcd(a\', c)$.\n\nFinally, since $d \\mid b$ and $\\gcd(b, c) = 1$, we have $\\gcd(d, c) = 1$. Restoring $d$ inside gives $d \\gcd(d a\', c) = \\gcd(a, b)\\gcd(a, c)$.',
         isKeyManipulation: true,
         tag: 'cop-elim',
         chips: [{ text: '$\\gcd(xz, y) = \\gcd(z, y)$', tone: 'gold', tag: 'cop-elim' }],
@@ -1503,10 +1504,10 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Scaling and eliminating n for polynomials (b)(i)–(ii)',
         math: [
-          'a^m P(n) - a^m P\\!\\left(-\\frac{b}{a}\\right) = \\sum_{k=1}^m c_k a^{m-k}\\bigl((an)^k - (-b)^k\\bigr) \\quad \\text{is divisible by } an + b',
+          'a^m P(n) - a^m P\\!\\left(-\\frac{b}{a}\\right) = \\sum_{k=1}^m c_k a^{m-k}\\bigl((an)^k - (-b)^k\\bigr) = (an + b) Q \\quad (Q \\in \\mathbb{Z})',
           '\\gcd(a, b) = 1 \\implies \\gcd(a, an + b) = 1 \\implies \\gcd(P(n), an + b) = \\gcd\\!\\left(a^m P(-b/a),\\; an + b\\right)',
         ],
-        note: 'Since $an - (-b) = an + b$ divides $(an)^k - (-b)^k$ for every $k \\ge 1$, the integer $R = a^m P(-b/a)$ satisfies $(an + b) \\mid (a^m P(n) - R)$, which forces $\\gcd(P(n), an + b) \\mid R$.\n\nWhen $\\gcd(a, b) = 1$, we have $\\gcd(a, an + b) = 1$, so Lemma 1.16d strips every prime factor of $a$ from $R$. In the root case $R = 0$, $(an + b) \\mid a^m P(n)$ implies $(an + b) \\mid P(n)$ by Euclid’s Lemma (Thm 1.8d), making the $\\gcd$ equal $|an + b|$.',
+        note: 'Because $an - (-b) = an + b$ factors out of $(an)^k - (-b)^k$ for every $k \\ge 1$, the integer $R = a^m P(-b/a)$ satisfies $a^m P(n) - R = (an + b)Q$ for some $Q \\in \\mathbb{Z}$, forcing $\\gcd(P(n), an + b) \\mid R$ (even if $an + b = 0$).\n\nWhen $\\gcd(a, b) = 1$, we have $\\gcd(a, an + b) = 1$, so Lemma 1.16(d) strips every prime factor of $a$ from $R$. In the root case $R = 0$ (with $an + b \\neq 0$), $(an + b) \\mid a^m P(n)$ implies $(an + b) \\mid P(n)$ by Euclid’s Lemma (Thm 1.8(d)), making the $\\gcd$ equal $|an + b|$.',
         isKeyManipulation: true,
         tag: 'poly-sub',
         chips: [
@@ -1566,7 +1567,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'r_{k-1} \\ge r_k + r_{k+1} \\ge F_{n+1-k} + F_{n-k} = F_{n+2-k} \\quad (n \\ge 2,\\; k = n-2, \\dots, 0)',
         ],
-        note: 'Every earlier quotient is at least $1$, so backward induction gives $r_{k-1} \\ge r_k + r_{k+1} \\ge F_{n+1-k} + F_{n-k} = F_{n+2-k}$. Evaluating at $k = 1$ and $k = 0$ yields $b = r_0 \\ge F_{n+1}$ and $a = r_{-1} \\ge F_{n+2}$.',
+        note: 'Every earlier quotient is at least $1$, so backward induction gives $r_{k-1} \\ge r_k + r_{k+1} \\ge F_{n+1-k} + F_{n-k} = F_{n+2-k}$, establishing $r_j \\ge F_{n+1-j}$ for all $-1 \\le j \\le n - 1$ (so $b = r_0 \\ge F_{n+1}$ and $a = r_{-1} \\ge F_{n+2}$).',
         isKeyManipulation: true,
         tag: 'lame-ind',
         chips: [{ text: '$b \\ge F_{n+1},\\; a \\ge F_{n+2}$', tone: 'gold', tag: 'lame-ind' }],
@@ -1575,7 +1576,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         label: '3. Converting exponential growth into a digit bound',
         math: [
           '\\phi = \\frac{1 + \\sqrt{5}}{2} \\implies F_{n+1} \\ge \\phi^{n-1} \\; (\\text{strict for } n \\ge 2), \\qquad \\phi^{n-1} \\le b < 10^d',
-          '\\phi^5 > 10 \\implies \\log_{10}(\\phi) > \\frac{1}{5} \\implies \\frac{n - 1}{5} < d \\implies n - 1 < 5d \\implies n \\le 5d',
+          '\\phi^5 = 5\\phi + 3 \\approx 11.09 > 10 \\implies \\log_{10}(\\phi) > \\frac{1}{5}',
+          '\\frac{n - 1}{5} \\le (n - 1)\\log_{10}(\\phi) < d \\implies n - 1 < 5d \\implies n \\le 5d',
         ],
         note: 'Using $\\phi^2 = \\phi + 1$, induction shows $F_{n+1} \\ge \\phi^{n-1}$ (strict for $n \\ge 2$). Since $b < 10^d$ and $\\phi^5 = 5\\phi + 3 \\approx 11.09 > 10$, we get $\\phi^{n-1} < 10^d < \\phi^{5d}$, so $n - 1 < 5d$ and hence $n \\le 5d$.',
         tag: 'lame-digits',

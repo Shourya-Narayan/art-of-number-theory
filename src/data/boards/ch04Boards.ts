@@ -129,7 +129,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '0 \\le r_1 < r_2 \\le m - 1 \\implies 0 < r_2 - r_1 < m \\implies m \\nmid (r_2 - r_1) \\implies [r_1]_m \\cap [r_2]_m = \\varnothing',
-              reason: 'Distinct remainders cannot differ by a multiple of $m$, so the $m$ classes are pairwise disjoint.',
+              reason: 'If $x \\in [r_1]_m \\cap [r_2]_m$, then $r_1 \\equiv x \\equiv r_2 \\pmod{m}$ would force $r_1 = r_2$ by Step 1; hence the $m$ classes are pairwise disjoint.',
               highlight: true,
             },
           ],
@@ -176,9 +176,9 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: 'a \\equiv b,\\; c \\equiv d \\pmod{m}', tone: 'gold' },
             { type: 'connector', text: 'imply', tone: 'accent' },
-            { type: 'pill', math: 'a \\pm c \\equiv b \\pm d,\\; ac \\equiv bd,\\; a^n \\equiv b^n \\pmod{m}', tone: 'green' },
+            { type: 'pill', math: 'a \\pm c \\equiv b \\pm d,\\; ac \\equiv bd,\\; a^k \\equiv b^k \\pmod{m} \\; (k \\ge 0)', tone: 'green' },
             { type: 'connector', text: '&' },
-            { type: 'pill', math: 'n \\mid m \\Rightarrow a \\equiv b \\pmod{n}', tone: 'violet' },
+            { type: 'pill', math: 's \\mid m \\; (s \\ge 1) \\Rightarrow a \\equiv b \\pmod{s}', tone: 'violet' },
           ],
         },
         {
@@ -199,7 +199,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       cards: [
         {
           math: '(a - b) \\mid \\bigl(P(a) - P(b)\\bigr)',
-          label: 'Take $m = |a - b|$ in (3): for $P(X) = X^3 + 2X$, $10 - 3 = 7$ divides $1020 - 33 = 987 = 7 \\cdot 141$.',
+          label: 'Take $m = |a - b|$ ($a \\neq b$) in (3): for $P(X) = X^3 + 2X$, $10 - 3 = 7$ divides $1020 - 33 = 987 = 7 \\cdot 141$.',
           tone: 'blue',
         },
         {
@@ -259,11 +259,11 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'a - a = 0 = 0 \\cdot m \\implies m \\mid (a - a) \\implies a \\equiv a \\pmod{m}',
-              reason: 'Reflexivity holds because $m$ divides $0$ (Thm 1.5(a)).',
+              reason: 'Reflexivity holds because $0 = 0 \\cdot m$, so $m \\mid 0$ directly by the definition of divisibility.',
             },
             {
               math: 'm \\mid (a - b) \\implies m \\mid -(a - b) = b - a \\implies b \\equiv a \\pmod{m}',
-              reason: 'Symmetry holds because negating a multiple of $m$ stays a multiple of $m$ (Thm 1.5(b)).',
+              reason: 'Symmetry holds because multiplying by $-1$ preserves divisibility by $m$ (Thm 1.5(g)).',
             },
             {
               math: 'm \\mid (a - b) \\;\\land\\; m \\mid (b - c) \\xrightarrow{\\text{Thm 1.5(g)}} m \\mid \\bigl((a - b) + (b - c)\\bigr) = a - c',
@@ -282,16 +282,16 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'ac - bd = a(c - d) + d(a - b) \\xrightarrow{\\text{Thm 1.5(g)}} m \\mid (ac - bd) \\implies ac \\equiv bd \\pmod{m}',
-              reason: 'Adding and subtracting $ad$ writes $ac - bd$ as a combination of $(c - d)$ and $(a - b)$ (giving $ca \\equiv cb$ when $c = d$).',
+              reason: 'Adding and subtracting $ad$ writes $ac - bd$ as a combination of $(c - d)$ and $(a - b)$ (setting $c = d = t$ gives $ta \\equiv tb \\pmod{m}$).',
               highlight: true,
             },
             {
-              math: 'n = 0:\\; a^0 = 1 = b^0; \\qquad a^n \\equiv b^n \\;\\land\\; a \\equiv b \\implies a^{n+1} \\equiv b^{n+1} \\pmod{m}',
-              reason: 'Induction on $n \\ge 0$ multiplies the induction hypothesis by $a \\equiv b \\pmod{m}$.',
+              math: 'k = 0:\\; a^0 = 1 = b^0; \\qquad a^k \\equiv b^k \\;\\land\\; a \\equiv b \\implies a^{k+1} \\equiv b^{k+1} \\pmod{m}',
+              reason: 'Induction on $k \\ge 0$ multiplies the induction hypothesis by $a \\equiv b \\pmod{m}$.',
             },
             {
-              math: 'n \\mid m \\;\\land\\; m \\mid (a - b) \\xrightarrow{\\text{Thm 1.5(d)}} n \\mid (a - b) \\implies a \\equiv b \\pmod{n}',
-              reason: 'Transitivity of divisibility projects any congruence down to any positive divisor $n \\mid m$.',
+              math: 's \\mid m \\;\\land\\; m \\mid (a - b) \\xrightarrow{\\text{Thm 1.5(d)}} s \\mid (a - b) \\implies a \\equiv b \\pmod{s}',
+              reason: 'Transitivity of divisibility projects any congruence down to any positive divisor $s \\mid m$.',
             },
           ],
         },
@@ -300,8 +300,8 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Assemble $P(a)$ from powers of $a$, integer scalings by each coefficient $c_0, c_1, \\dots, c_n$, and finite sums using Step 2 at every operation.',
           lines: [
             {
-              math: 'a \\equiv b \\pmod{m} \\implies a^n \\equiv b^n \\pmod{m} \\implies c_n a^n \\equiv c_n b^n \\pmod{m} \\quad (\\forall\\, n \\ge 0)',
-              reason: 'Step 2 preserves every nonnegative power and multiplication by every integer coefficient.',
+              math: 'a \\equiv b \\pmod{m} \\implies a^j \\equiv b^j \\pmod{m} \\implies c_j a^j \\equiv c_j b^j \\pmod{m} \\quad (0 \\le j \\le n)',
+              reason: 'Step 2 preserves every nonnegative power $j$ and multiplication by each integer coefficient $c_j$.',
             },
             {
               math: 'P(a) = c_0 + c_1 a + \\dots + c_n a^n \\equiv c_0 + c_1 b + \\dots + c_n b^n = P(b) \\pmod{m}',
@@ -316,13 +316,13 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       {
         id: 'q1-thm42-int-coeff',
         label: 'Hypothesis check:',
-        prompt: 'Why must $P(X)$ have integer coefficients in $\\mathbb{Z}[X]$, even if $P(n)$ takes integer values for every $n \\in \\mathbb{Z}$?',
-        answer: 'Consider $P(X) = \\frac{1}{2} X^2 + \\frac{1}{2} X = \\frac{X(X+1)}{2}$. Although $P(n) \\in \\mathbb{Z}$ for every integer $n$, we have $1 \\equiv 3 \\pmod{2}$ while $P(1) = 1$ and $P(3) = 6$, so $P(1) \\not\\equiv P(3) \\pmod{2}$. The denominator $2$ cancels a factor of the modulus $m = 2$.',
+        prompt: 'Why must $P(X)$ have integer coefficients in $\\mathbb{Z}[X]$, even if $P(x)$ takes integer values for every $x \\in \\mathbb{Z}$?',
+        answer: 'Consider $P(X) = \\frac{1}{2} X^2 + \\frac{1}{2} X = \\frac{X(X+1)}{2}$. Although $P(x) \\in \\mathbb{Z}$ for every integer $x$, we have $1 \\equiv 3 \\pmod{2}$ while $P(1) = 1$ and $P(3) = 6$, so $P(1) \\not\\equiv P(3) \\pmod{2}$. The denominator $2$ cancels a factor of the modulus $m = 2$.',
       },
     ],
     thinkPrompt: {
-      question: 'Think: why does $a \\equiv b \\pmod{m}$ imply $a^n \\equiv b^n \\pmod{m}$, yet $u \\equiv v \\pmod{m}$ does not imply $a^u \\equiv a^v \\pmod{m}$?',
-      answer: 'Raising a base to a fixed exponent $n$ is repeated multiplication (which Step 2 preserves), whereas varying the exponent changes how many times you multiply. For example, $1 \\equiv 4 \\pmod{3}$, yet $2^1 = 2$ while $2^4 = 16 \\equiv 1 \\not\\equiv 2 \\pmod{3}$.',
+      question: 'Think: why does $a \\equiv b \\pmod{m}$ imply $a^k \\equiv b^k \\pmod{m}$, yet $u \\equiv v \\pmod{m}$ does not imply $a^u \\equiv a^v \\pmod{m}$?',
+      answer: 'Raising a base to a fixed exponent $k$ is repeated multiplication (which Step 2 preserves), whereas varying the exponent changes how many times you multiply. For example, $1 \\equiv 4 \\pmod{3}$, yet $2^1 = 2$ while $2^4 = 16 \\equiv 1 \\not\\equiv 2 \\pmod{3}$.',
     },
   },
 
@@ -438,7 +438,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'd := \\gcd(c, m) \\ge 1 \\implies \\left(m \\mid c(a - b) \\iff \\frac{m}{d} \\Bigm| \\frac{c}{d}(a - b)\\right)',
-              reason: 'Dividing both sides of a divisibility relation by $d > 0$ is an exact equivalence (Thm 1.5(e)).',
+              reason: 'Since $c(a - b) = qm \\iff \\frac{c}{d}(a - b) = q\\frac{m}{d}$ in $\\mathbb{Z}$, dividing both sides by $d \\ge 1$ is an exact equivalence.',
             },
             {
               math: '\\gcd\\!\\left(\\frac{c}{d},\\; \\frac{m}{d}\\right) = 1',
@@ -458,7 +458,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\frac{m}{d} \\Bigm| (a - b) \\implies \\left(d \\cdot \\frac{m}{d}\\right) \\Bigm| \\left(c \\cdot (a - b)\\right) \\implies m \\mid c(a - b)',
-              reason: 'Conversely, multiplying the divisor by $d$ and the multiple by $c = d(c/d)$ restores $ca \\equiv cb \\pmod{m}$.',
+              reason: 'Conversely, multiplying $d \\mid c$ and $(m/d) \\mid (a - b)$ by Thm 1.5(c) restores $m \\mid c(a - b)$, i.e., $ca \\equiv cb \\pmod{m}$.',
             },
             {
               math: '\\gcd(c, m) = 1 \\implies d = 1 \\implies \\frac{m}{d} = m',
@@ -702,7 +702,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Eliminate $y$ and $x$ using integer linear combinations',
-          whyMove: 'Avoid dividing by $a, b, c,$ or $d$ (which need not be invertible mod $m$); instead take integer combinations that isolate $\\Delta = ad - bc$.',
+          whyMove: 'Because $a, b, c,$ and $d$ need not be invertible modulo $m$, take integer linear combinations that cancel one variable and isolate $\\Delta = ad - bc$.',
           lines: [
             {
               math: 'd(ax + by) - b(cx + dy) \\equiv dr - bs \\implies (ad - bc)x \\equiv dr - bs \\pmod{m}',
@@ -880,7 +880,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\forall\\, \\text{prime } p \\mid L:\\quad p^{e_i} \\parallel m_i \\; (1 \\le i \\le r), \\qquad e := \\max_{1 \\le i \\le r} e_i \\implies p^e \\parallel L',
-              reason: 'Let $p^{e_i}$ be the highest power of $p$ dividing $m_i$; by Thm 2.13, the exponent of $p$ in $L$ is the maximum $e$.',
+              reason: 'Let $p^{e_i}$ be the highest power of $p$ dividing $m_i$; by Thm 2.13(3), the exponent of $p$ in $L$ is the maximum $e$.',
             },
             {
               math: 'x \\equiv a_i \\pmod{m_i} \\iff \\forall\\, \\text{prime } p \\mid L,\\; x \\equiv a_i \\pmod{p^{e_i}}',
@@ -933,14 +933,21 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       label: 'Wilson’s Criterion:',
       rows: [
         {
+          badge: 'Inverses',
+          title: 'Unique Inverse mod $p$',
+          parts: [
+            { type: 'pill', math: 'p \\text{ prime},\\; 1 \\le a \\le p - 1', tone: 'blue' },
+            { type: 'connector', text: 'implies', tone: 'accent' },
+            { type: 'pill', math: '\\exists!\\, a^{-1} \\in \\{1, \\dots, p - 1\\}:\\; a a^{-1} \\equiv 1 \\pmod{p}', tone: 'gold' },
+          ],
+        },
+        {
           badge: 'Prime $p$',
           title: 'Inverse Pairing',
           highlight: true,
           parts: [
-            { type: 'pill', math: 'p \\text{ prime}', tone: 'blue' },
+            { type: 'pill', math: 'a \\equiv a^{-1} \\pmod{p} \\iff a \\in \\{1, p - 1\\}', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
-            { type: 'pill', math: 'a \\equiv a^{-1} \\iff a \\in \\{1, p - 1\\}', tone: 'gold' },
-            { type: 'connector', text: '&' },
             { type: 'pill', math: '(p - 1)! \\equiv -1 \\pmod{p}', tone: 'green' },
           ],
         },
@@ -1185,8 +1192,8 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Verify that whenever $a$ divides $r + km$ in $\\mathbb{Z}$, the integer quotient automatically satisfies the defining congruence $ax \\equiv r \\pmod{m}$.',
           lines: [
             {
-              math: 'a \\mid (r + km) \\implies x := \\frac{r + km}{a} \\in \\mathbb{Z} \\implies ax = r + km \\equiv r \\pmod{m}',
-              reason: 'Uniqueness from Step 1 forces this integer $x$ to lie in the class $r/a \\pmod{m}$.',
+              math: 'a \\mid (r + km) \\implies x = \\frac{r + km}{a} \\in \\mathbb{Z} \\implies ax = r + km \\equiv r \\pmod{m}',
+              reason: 'Setting $x = (r + km)/a$ yields an integer solving $ax \\equiv r \\pmod{m}$, which uniqueness from Step 1 forces to equal $r/a \\pmod{m}$.',
               highlight: true,
             },
           ],
@@ -1223,7 +1230,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Fraction Calculus:',
-      subtitle: 'for $a, b, k \\neq 0$ all coprime to $m$',
+      subtitle: 'for nonzero $a, b, k, a_1, a_2$ coprime to $m$',
       rows: [
         {
           badge: '(1)',
@@ -1391,7 +1398,9 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: 'x_{n+k} \\equiv f(x_{n+k-1}, \\dots, x_n) \\pmod{m}', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
-            { type: 'pill', math: '\\text{period } \\le m^k \\;(\\text{pure if transition } \\tau \\text{ injective})', tone: 'gold' },
+            { type: 'pill', math: '\\text{period } \\le m^k', tone: 'gold' },
+            { type: 'connector', text: '·' },
+            { type: 'pill', math: '\\tau \\text{ injective (e.g. } \\gcd(c_0, m) = 1\\text{)} \\Rightarrow \\text{pure}', tone: 'violet' },
           ],
         },
         {
@@ -1644,7 +1653,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'a^m = (b + q m^k)^m = b^m + \\binom{m}{1} b^{m-1} (q m^k) + \\sum_{j=2}^{m} \\binom{m}{j} b^{m-j} q^j m^{jk}',
-              reason: 'Separate $j = 0$, $j = 1$, and $j \\ge 2$ (for $m = 1$, the $j \\ge 2$ sum is empty and $a^1 \\equiv b^1 \\pmod{1^{k+1}}$ is trivial).',
+              reason: 'Separate $j = 0$, $j = 1$, and $j \\ge 2$ (for $m = 1$, the $j \\ge 2$ sum is empty and $a^1 \\equiv b^1 \\pmod{1^{k+1}}$ holds automatically modulo $1$).',
               highlight: true,
             },
           ],
@@ -1691,13 +1700,14 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Prime vs. Composite Root Behavior:',
+      subtitle: 'for modulus $m \\ge 2$ and integer $n \\ge 1$, where $\\omega(n)$ counts the distinct prime divisors of $n$',
       rows: [
         {
           badge: 'Dichotomy',
           title: 'Zero-Product Law',
           highlight: true,
           parts: [
-            { type: 'pill', math: '\\bigl(ab \\equiv 0 \\Rightarrow a \\equiv 0 \\text{ or } b \\equiv 0 \\pmod{m}\\bigr)', tone: 'blue' },
+            { type: 'pill', math: 'm \\ge 2:\\; \\bigl(ab \\equiv 0 \\Rightarrow a \\equiv 0 \\text{ or } b \\equiv 0 \\pmod{m}\\bigr)', tone: 'blue' },
             { type: 'connector', text: '⇔', tone: 'accent' },
             { type: 'pill', math: 'm \\text{ is prime}', tone: 'green' },
           ],
@@ -1717,7 +1727,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: 'x^2 \\equiv x \\pmod{n}', tone: 'gold' },
             { type: 'connector', text: 'has', tone: 'accent' },
-            { type: 'pill', math: '2^{\\omega(n)} \\text{ roots mod } n', tone: 'violet' },
+            { type: 'pill', math: '2^{\\omega(n)} \\text{ incongruent roots mod } n', tone: 'violet' },
           ],
         },
       ],

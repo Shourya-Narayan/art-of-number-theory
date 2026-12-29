@@ -758,7 +758,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '2. Part (b): base-7 digitwise product',
         whyMove:
-          'Expand $1000$ and $400$ in base $7$ using $7^3 = 343$ and $7^2 = 49$: every digit of $400$ equals $1$, so Lucas’s Theorem reduces $\\binom{1000}{400} \\bmod 7$ to the product of the four digits of $1000$.',
+          'Convert $1000$ and $400$ to base $7$ using $7^3 = 343$ and $7^2 = 49$ so Theorem 5.13 splits $\\binom{1000}{400} \\bmod 7$ into four single-digit binomial factors.',
         lines: [
           {
             math: '1000 = 2 \\cdot 343 + 6 \\cdot 49 + 2 \\cdot 7 + 6 = (2626)_7, \\qquad 400 = 1 \\cdot 343 + 1 \\cdot 49 + 1 \\cdot 7 + 1 = (1111)_7',
@@ -778,7 +778,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           '1000 = 2\\cdot 343 + 6\\cdot 49 + 2\\cdot 7 + 6 = (2626)_7, \\qquad 400 = (1111)_7',
           '\\binom{1000}{400} \\equiv \\binom{2}{1}\\binom{6}{1}\\binom{2}{1}\\binom{6}{1} = 2 \\cdot 6 \\cdot 2 \\cdot 6 = 144 \\equiv 4 \\pmod{7}',
         ],
-        note: 'Every base-$7$ digit of $400$ is $1$, so Theorem 5.13 reduces $\\binom{1000}{400} \\bmod 7$ to the product of the base-$7$ digits of $1000$.',
+        note: 'Because $400 = (1111)_7$ consists entirely of $1$-digits, each factor simplifies to $\\binom{n_i}{1} = n_i$, and replacing $6$ by $-1 \\pmod{7}$ gives $(2)(-1)(2)(-1) = 4$ without computing $144$.',
         tag: 'partb',
         chips: [{ text: '$\\binom{1000}{400} \\equiv 4 \\pmod{7}$', tone: 'blue', tag: 'partb' }],
       },
@@ -842,7 +842,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'Pass to the smallest prime factor $p$ of $n$ rather than an arbitrary prime divisor: $p \\mid n$ pairs $2^n \\equiv 1 \\pmod{p}$ with Fermat’s $2^{p-1} \\equiv 1 \\pmod{p}$, while minimality of $p$ will force $\\gcd(n, p - 1) = 1$.',
         lines: [
           {
-            math: 'n \\mid (2^n - 1) \\implies n \\text{ is odd} \\implies p := \\min\\{q \\text{ prime} : q \\mid n\\} \\ge 3',
+            math: 'p := \\min\\{q \\text{ prime} : q \\mid n\\}; \\qquad n \\mid (2^n - 1) \\implies n \\text{ is odd} \\implies p \\ge 3',
             reason: 'Because $2^n - 1$ is odd for $n > 1$, every prime divisor of $n$ is odd, so its smallest prime divisor satisfies $p \\ge 3$.',
           },
           {
@@ -900,7 +900,10 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['q \\mid n \\implies q \\ge p > p - 1 \\implies q \\nmid (p - 1) \\implies d = 1 \\implies 2^1 \\equiv 1 \\pmod{p} \\; (\\text{contradiction})'],
+        math: [
+          'q \\text{ prime},\\; q \\mid n \\implies q \\ge p > p - 1 \\implies q \\nmid (p - 1)',
+          'd = \\gcd(n, p - 1) = 1 \\implies 2^1 \\equiv 1 \\pmod{p} \\implies p \\mid 1 \\; (\\text{contradiction})',
+        ],
         note: 'Every prime divisor $q$ of $n$ satisfies $q \\ge p > p - 1$, so $q \\nmid (p - 1)$. Hence $d = \\gcd(n, p - 1) = 1$, giving $2 \\equiv 1 \\pmod{p}$, which is impossible. Thus no $n > 1$ divides $2^n - 1$.',
         tag: 'contra',
         chips: [{ text: '$d = 1 \\implies p \\mid 1$ (contradiction)', tone: 'red', tag: 'contra' }],
@@ -927,7 +930,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
               }
             ],
             math: [
-              "p \\mid (2^n - 1) \\text{ and } p \\mid (2^{p-1} - 1) \\implies d := \\operatorname{ord}_p(2) \\mid n \\text{ and } d \\mid (p - 1)"
+              "d := \\operatorname{ord}_p(2); \\qquad p \\mid (2^n - 1) \\text{ and } p \\mid (2^{p-1} - 1) \\implies d \\mid n \\text{ and } d \\mid (p - 1)"
             ],
             note: "Let $p$ be the smallest prime factor of $n > 1$; since $2^n - 1$ is odd, $p$ is odd and $\\gcd(2, p) = 1$. The order $d = \\operatorname{ord}_p(2)$ divides every exponent $k$ with $2^k \\equiv 1 \\pmod{p}$, hence divides both $n$ and $p - 1$.",
             tag: "we-5.23-alt-1",
@@ -1038,7 +1041,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
         ],
         math: ['2^{12} \\equiv 1 \\pmod{13}, \\qquad 3^{12} \\equiv 1 \\pmod{13}, \\qquad 3^3 = 27 = 2 \\cdot 13 + 1 \\equiv 1 \\pmod{13}'],
-        note: 'Since $13$ is prime and coprime to both $2$ and $3$, Theorem 5.1(a) gives period $12$, while checking small powers gives the shorter cycle $3^3 \\equiv 1 \\pmod{13}$.',
+        note: 'While $2^6 = 64 \\equiv -1 \\pmod{13}$ keeps base $2$ at the full Fermat period $12$, spotting $3^3 = 27 \\equiv 1 \\pmod{13}$ immediately cuts the exponent modulus for $3^{1000}$ down from $12$ to $3$.',
         tag: 'periods',
         chips: [
           { text: '$2^{12} \\equiv 1 \\pmod{13}$', tone: 'blue', tag: 'periods' },
@@ -1273,7 +1276,8 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          '9 \\mid n \\implies \\varphi(9) = 6 \\implies \\varphi(2^a) = 2 \\implies a = 2 \\implies n = 36',
+          '9 \\mid n \\implies \\varphi(9) = 6 \\implies \\varphi(2^a) = 2',
+          '\\varphi(2^a) = 2 \\implies a = 2 \\implies n = 2^2 \\cdot 3^2 = 36',
           'n \\in \\{13,\\; 21,\\; 26,\\; 28,\\; 36,\\; 42\\}',
         ],
         note: 'If $3 \\parallel n$, then $\\varphi(2^a) = 6$, which is impossible since $\\varphi(2^a)$ is a power of $2$; if $3 \\nmid n$, $\\varphi(2^a) = 12$ fails for the same reason. Together the branches give $6$ solutions.',

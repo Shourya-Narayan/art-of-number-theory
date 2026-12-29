@@ -66,8 +66,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
           'Split the composite modulus $24$ into its coprime prime-power factors $3$ and $8$ so we only have to square small reduced residues modulo $3$ and modulo $8$.',
         lines: [
           {
-            math: 'p > 3 \\implies 3 \\nmid p \\implies p \\equiv \\pm 1 \\pmod{3} \\implies p^2 \\equiv 1 \\pmod{3} \\implies 3 \\mid (p^2 - 1)',
-            reason: 'Squaring either nonzero class modulo $3$ yields $1 \\pmod{3}$.',
+            math: '3 \\nmid p \\implies p \\equiv \\pm 1 \\pmod{3} \\implies p^2 \\equiv 1 \\pmod{3} \\implies 3 \\mid (p^2 - 1)',
+            reason: 'Since $p > 3$ is prime, $3 \\nmid p$, and squaring either nonzero class modulo $3$ yields $1 \\pmod{3}$.',
           },
           {
             math: 'p \\text{ odd} \\implies p \\equiv \\pm 1 \\text{ or } \\pm 3 \\pmod{8} \\implies p^2 \\equiv 1 \\pmod{8} \\implies 8 \\mid (p^2 - 1)',
@@ -484,7 +484,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
         ],
         math: [
           'x_i = 2^{a_i} 3^{b_i}, \\qquad x_i x_j x_k = 2^{a_i + a_j + a_k} 3^{b_i + b_j + b_k}',
-          'x_i x_j x_k \\text{ is a perfect cube} \\iff \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\equiv (0, 0) \\pmod{3}, \\quad \\mathbf{v}_i := (a_i \\bmod 3, b_i \\bmod 3)',
+          '\\mathbf{v}_i = (a_i \\bmod 3,\\; b_i \\bmod 3): \\quad x_i x_j x_k \\text{ is a cube} \\iff \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\equiv (0, 0) \\pmod{3}',
         ],
         note: 'Unique prime factorization (Theorem 2.7) ensures that distinct pairs $(a_i, b_i)$ produce $9$ distinct integers $x_i$, and Theorem 2.13(5) characterizes perfect cubes by divisibility of each prime exponent by $3$.',
         tag: 'trans',
@@ -610,7 +610,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
           'm = k + 1, \\quad f(m) = m(m + 1), \\quad m\' = n - 1 - m \\equiv -1 - m \\pmod{n}',
           'f(m\') = m\'(m\' + 1) \\equiv (-1 - m)(-m) = m(m + 1) = f(m) \\pmod{n}',
         ],
-        note: 'When $n \\ge 3$ is odd, $\\gcd(2, n) = 1$, so $x \\mapsto 2(x + 1)$ is a bijection on $\\mathbb{Z}/n\\mathbb{Z}$ by Lemma 4.9(1)–(2) and Lemma 4.12.\n\nThus $x_k$ visits all $n$ leaves if and only if $f(m) = m(m + 1)$ hits all $n$ residues modulo $n$, yet $f(n - 1 - m) \\equiv f(m) \\pmod{n}$ pairs inputs symmetrically.',
+        note: 'When $n \\ge 3$ is odd, $\\gcd(2, n) = 1$, so $x \\mapsto 2(x + 1)$ is a bijection on $\\mathbb{Z}/n\\mathbb{Z}$ by Lemma 4.9(1)–(2).\n\nThus $x_k$ visits all $n$ leaves if and only if $f(m) = m(m + 1)$ hits all $n$ residues modulo $n$, yet $f(n - 1 - m) \\equiv f(m) \\pmod{n}$ pairs inputs symmetrically.',
         isKeyManipulation: true,
         tag: 'mirror',
         chips: [
@@ -789,18 +789,18 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Evaluate at $0$ and $\\pm 1$: only $n \\equiv 1 \\pmod{7}$ is a root among these three.',
           },
           {
-            math: '2^3 \\equiv 1 \\implies P(2) \\equiv 4 + 1 + 3 - 1 = 7 \\equiv 0, \\qquad P(-2) \\equiv 3 + 8 - 3 - 1 = 7 \\equiv 0 \\pmod{7}',
-            reason: 'Using $2^3 \\equiv 1$ and $(-2)^3 \\equiv -1 \\pmod{7}$, both $n \\equiv 2$ and $n \\equiv -2 \\equiv 5 \\pmod{7}$ are roots.',
+            math: '2^3 \\equiv 1 \\implies P(2) \\equiv 4 + 8 + 3 - 1 = 14 \\equiv 0, \\qquad P(-2) \\equiv -4 + 8 - 3 - 1 = 0 \\pmod{7}',
+            reason: 'Using $2^3 \\equiv 1$ ($2^4 \\equiv 2, 2^5 \\equiv 4$) and $(-2)^3 \\equiv -1$, both $n \\equiv 2$ and $n \\equiv -2 \\equiv 5 \\pmod{7}$ are roots.',
           },
           {
-            math: '3^3 \\equiv -1 \\implies P(3) \\equiv 5 + 16 + 18 - 1 = 38 \\equiv 3, \\qquad P(-3) \\equiv 2 + 16 + 3 - 1 = 20 \\equiv 6 \\pmod{7}',
-            reason: 'Neither $3$ nor $-3$ vanishes mod $7$, leaving exact root classes $n \\equiv 1, 2, 5 \\pmod{7}$.',
+            math: '3^3 \\equiv -1 \\implies P(3) \\equiv -2 - 12 - 3 - 1 = -18 \\equiv 3, \\qquad P(-3) \\equiv 2 - 12 + 3 - 1 = -8 \\equiv 6 \\pmod{7}',
+            reason: 'Using $3^3 \\equiv -1$ ($3^4 \\equiv -3, 3^5 \\equiv -2$) and $(-3)^3 \\equiv 1$, neither $\\pm 3$ vanishes, leaving $n \\equiv 1, 2, 5 \\pmod{7}$.',
             highlight: true,
           },
         ],
         math: [
-          'P(0) \\equiv -1 \\equiv 6,\\quad P(1) \\equiv 7 \\equiv 0,\\quad P(2) \\equiv 119 \\equiv 0,\\quad P(3) \\equiv 5 + 16 + 18 - 1 = 38 \\equiv 3 \\pmod{7}',
-          'P(-3) \\equiv 2 + 16 + 3 - 1 = 20 \\equiv 6,\\quad P(-2) \\equiv 7 \\equiv 0,\\quad P(-1) \\equiv -1 \\equiv 6 \\pmod{7}',
+          'P(0) \\equiv -1 \\equiv 6,\\quad P(1) \\equiv 7 \\equiv 0,\\quad P(2) \\equiv 14 \\equiv 0,\\quad P(3) \\equiv -2 - 12 - 3 - 1 = -18 \\equiv 3 \\pmod{7}',
+          'P(-3) \\equiv 2 - 12 + 3 - 1 = -8 \\equiv 6,\\quad P(-2) \\equiv -4 + 8 - 3 - 1 = 0,\\quad P(-1) \\equiv -1 \\equiv 6 \\pmod{7}',
         ],
         note: 'Testing the least-absolute CRS $\\{0, \\pm 1, \\pm 2, \\pm 3\\}$ keeps powers small ($3^3 \\equiv -1$, $2^3 \\equiv 1 \\pmod{7}$) and identifies the exact root classes modulo $7$: $n \\equiv 1, 2,$ and $-2 \\equiv 5 \\pmod{7}$.',
         isKeyManipulation: true,
@@ -1789,7 +1789,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
           'Isolate the constant term $c = P(0)$ first: if $P(0) = 0$, then Theorem 4.2(3) forces $n \\mid P(n)$ for every integer $n$, so feeding $k$ arbitrary primes directly into $n$ avoids Schur’s substitution altogether.',
         lines: [
           {
-            math: 'P(0) = 0 \\implies \\forall\\, n \\in \\mathbb{Z},\\; n \\equiv 0 \\pmod{|n|} \\xrightarrow{\\text{Thm 4.2(3)}} P(n) \\equiv P(0) = 0 \\pmod{|n|} \\implies n \\mid P(n)',
+            math: 'P(0) = 0 \\implies \\forall\\, n \\in \\mathbb{Z} \\setminus \\{0\\},\\; n \\equiv 0 \\pmod{|n|} \\xrightarrow{\\text{Thm 4.2(3)}} P(n) \\equiv P(0) = 0 \\pmod{|n|} \\implies n \\mid P(n)',
             reason: 'When the constant term vanishes, every nonzero integer $n$ divides $P(n)$ automatically.',
           },
           {
@@ -1804,13 +1804,13 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$P(0) = 0 \\implies p_1 \\cdots p_k \\mid n \\mid P(n)$', tone: 'blue', tag: 'c0' }],
       },
       {
-        label: '2. Case 2 (c ≠ 0): Schur’s Substitution X = cQn',
+        label: '2. Case 2 (c ≠ 0): Schur’s Substitution P(cQn)',
         whyMove:
           'When $c = P(0) \\ne 0$, substituting $Qn$ would leave $P(Qn) \\equiv c \\pmod{Q}$, which could still share primes with $c$; multiplying by $c$ lets $c$ divide out via Theorem 4.2(3) and forces $R(n) = P(cQn)/c$ to hit $1 \\pmod{Q}$.',
         lines: [
           {
-            math: 'c := P(0) \\ne 0; \\qquad Q := \\text{product of all primes dividing some nonzero value of } P \\quad (Q = 1 \\text{ if none})',
-            reason: 'Assume for contradiction that only finitely many such primes exist, so their product $Q \\ge 1$ is well-defined.',
+            math: 'c = P(0) \\ne 0, \\qquad Q = \\prod_{p \\in \\mathcal{P}} p \\ge 1 \\quad (Q = 1 \\text{ if } \\mathcal{P} = \\varnothing)',
+            reason: 'Assume for contradiction that the set $\\mathcal{P}$ of primes dividing some nonzero value of $P$ is finite, and let $Q$ be their product.',
           },
           {
             math: '\\forall\\, n \\in \\mathbb{Z}:\\quad cQn \\equiv 0 \\pmod{|c|Q} \\xrightarrow{\\text{Thm 4.2(3)}} P(cQn) \\equiv P(0) = c \\pmod{|c|Q}',

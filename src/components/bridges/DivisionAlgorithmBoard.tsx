@@ -67,7 +67,6 @@ export const DivisionAlgorithmBoard = memo(function DivisionAlgorithmBoard() {
                 text={
                   'Set $x = -|a| \\cdot \\operatorname{sgn}(b)$. Since $|b| \\ge 1$, we get $a - bx = a + |a| \\cdot |b| \\ge a + |a| \\ge 0$, so $S$ is a nonempty subset of $\\mathbb{Z}_{\\ge 0}$. By the Well-Ordering Principle (Def 1.1), $S$ has a least element $r = \\min S = a - bq \\ge 0$ for some $q \\in \\mathbb{Z}$.'
                 }
-                disableLinks
               />
             </p>
           </div>

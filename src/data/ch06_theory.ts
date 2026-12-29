@@ -375,8 +375,8 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Consecutive integers are always coprime, so $2^k - 1$ shares no factor with $2^k$.',
           },
           {
-            math: '(2^k - 1) \\mid 2^k m,\\; \\gcd(2^k - 1,\\; 2^k) = 1 \\xrightarrow{\\text{Thm 1.8}} (2^k - 1) \\mid m \\implies m = (2^k - 1)q \\; (q \\in \\mathbb{N})',
-            reason: 'Euclid’s Lemma (Thm 1.8) forces $2^k - 1$ to divide $m$, introducing the integer quotient $q = m/(2^k - 1)$.',
+            math: '(2^k - 1) \\mid 2^k m,\\; \\gcd(2^k - 1,\\; 2^k) = 1 \\xrightarrow{\\text{Thm 1.8(d)}} (2^k - 1) \\mid m \\implies m = (2^k - 1)q \\; (q \\in \\mathbb{N})',
+            reason: 'Euclid’s Lemma (Thm 1.8(d)) forces $2^k - 1$ to divide $m$, introducing the integer quotient $q = m/(2^k - 1)$.',
           },
           {
             math: '(2^k - 1)\\,\\sigma(m) = 2^k(2^k - 1)q \\implies \\sigma(m) = 2^k q = (2^k - 1)q + q = m + q',
@@ -385,7 +385,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
         ],
         math: ['\\gcd(2^k - 1, 2^k) = 1 \\implies (2^k - 1) \\mid m \\implies m = (2^k - 1)q,\\quad \\sigma(m) = 2^k q = m + q'],
-        note: 'Since $2^k - (2^k - 1) = 1$, $\\gcd(2^k - 1, 2^k) = 1$, so Euclid’s Lemma (Thm 1.8) gives $(2^k - 1) \\mid m$. Writing $m = (2^k - 1)q$ ($q \\in \\mathbb{N}$) and canceling $2^k - 1$ in $(2^k - 1)\\sigma(m) = 2^k m$ gives $\\sigma(m) = 2^k q = (2^k - 1)q + q = m + q$.',
+        note: 'Since $2^k - (2^k - 1) = 1$, $\\gcd(2^k - 1, 2^k) = 1$, so Euclid’s Lemma (Thm 1.8(d)) gives $(2^k - 1) \\mid m$. Writing $m = (2^k - 1)q$ ($q \\in \\mathbb{N}$) and canceling $2^k - 1$ in $(2^k - 1)\\sigma(m) = 2^k m$ gives $\\sigma(m) = 2^k q = (2^k - 1)q + q = m + q$.',
         isKeyManipulation: true,
         tag: 'sigma-mq',
         chips: [{ text: '$\\sigma(m) = m + q$', tone: 'gold', tag: 'sigma-mq' }],
@@ -454,8 +454,8 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
                 reason: 'Cross-multiplying gives an integer divisibility relation where $2^k - 1$ is odd and coprime to $2^k$.',
               },
               {
-                math: '(2^k - 1) \\mid 2^k m \\xrightarrow{\\text{Thm 1.8}} (2^k - 1) \\mid m \\quad (2^k - 1 \\ge 3 > 1)',
-                reason: 'Euclid’s Lemma (Thm 1.8) guarantees that $2^k - 1$ is a genuine divisor of $m$ distinct from $1$.',
+                math: '(2^k - 1) \\mid 2^k m \\xrightarrow{\\text{Thm 1.8(d)}} (2^k - 1) \\mid m \\quad (2^k - 1 \\ge 3 > 1)',
+                reason: 'Euclid’s Lemma (Thm 1.8(d)) guarantees that $2^k - 1$ is a genuine divisor of $m$ distinct from $1$.',
                 highlight: true,
               },
             ],
@@ -589,7 +589,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For the Mersenne numbers $M_n = 2^n - 1$: (1) **Necessary primality condition**: if $M_n = 2^n - 1$ is prime, then $n$ must be prime (converse is false: $M_{11} = 2047 = 23 \\cdot 89$); (2) **GCD identity**: $\\gcd(M_a, M_b) = M_{\\gcd(a,b)}$ for all $a, b \\ge 1$, so distinct prime-indexed Mersenne numbers $M_p, M_q$ are coprime; (3) **Divisor residue form (Euler–Fermat)**: if $p$ is an odd prime and $q$ is any prime divisor of $M_p = 2^p - 1$, then $q \\equiv 1 \\pmod{2p}$ and $q \\equiv \\pm 1 \\pmod{8}$.',
     keyIdea:
-      'Composite exponents factor $2^{ab} - 1$ algebraically, Euclidean descent on exponents gives $\\gcd(M_a, M_b) = M_{\\gcd(a,b)}$, and multiplicative order $\\operatorname{ord}_q(2) = p$ forces $p \\mid (q-1)$ while $2^{(p+1)/2}$ makes $2$ a square mod $q$.',
+      'Composite exponents factor $2^{ab} - 1$ algebraically, Euclidean descent on exponents gives $\\gcd(M_a, M_b) = M_{\\gcd(a,b)}$, and Bézout’s Identity with Fermat’s Little Theorem on $2^p \\equiv 2^{q-1} \\equiv 1 \\pmod{q}$ forces $p \\mid (q-1)$ while $2^{(p+1)/2}$ makes $2$ a square mod $q$.',
     steps: [
       {
         label: '1. Composite exponent factors Mₙ',
@@ -606,17 +606,20 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\gcd(M_a, M_b) = M_{\\gcd(a,b)}$', tone: 'green', tag: 'mersenne-gcd' }],
       },
       {
-        label: '3. FLT and Part (2) pin q ≡ 1 (mod 2p)',
-        math: ['q \\mid \\gcd(2^p - 1,\\; 2^{q-1} - 1) = 2^{\\gcd(p,\\, q-1)} - 1,\\quad q \\nmid (2^1 - 1) \\implies p \\mid (q - 1)'],
-        note: 'Since $q \\mid (2^p - 1)$ is an odd prime, $2$ is coprime to $q$, so Fermat’s Little Theorem (Thm 5.1) gives $q \\mid (2^{q-1} - 1)$. Applying Part (2) at $a = p$ and $b = q - 1$ yields $q \\mid (2^{\\gcd(p, q - 1)} - 1)$.\n\nEquivalently, $\\operatorname{ord}_q(2) = p$ divides $q - 1$ by Thm 9.2. Because $q \\nmid (2^1 - 1)$ and $p$ is prime, $\\gcd(p, q - 1) = p$, so $p \\mid (q - 1)$. Since $q - 1$ is even and $p$ is odd, it follows that $2p \\mid (q - 1)$.',
+        label: '3. Bézout and FLT pin q ≡ 1 (mod 2p)',
+        math: [
+          'q \\mid (2^p - 1) \\implies 2^p \\equiv 1 \\pmod{q}, \\qquad 2^{q-1} \\equiv 1 \\pmod{q} \\;\\text{(Thm 5.1(a))}',
+          'p \\nmid (q - 1) \\implies \\gcd(p, q - 1) = 1 \\xrightarrow{\\text{Thm 1.7}} px + (q - 1)y = 1 \\implies 2 = (2^p)^x(2^{q-1})^y \\equiv 1 \\pmod{q}',
+        ],
+        note: 'Since $q \\mid (2^p - 1)$ is an odd prime ($q \\ge 3$), $2$ is invertible modulo $q$ (Def 4.11), and Fermat’s Little Theorem (Thm 5.1(a)) gives $2^{q-1} \\equiv 1 \\pmod{q}$ alongside $2^p \\equiv 1 \\pmod{q}$.\n\nIf $p \\nmid (q - 1)$, then $\\gcd(p, q - 1) = 1$, so Bézout’s Identity (Thm 1.7) gives $px + (q - 1)y = 1$ and $2 \\equiv (2^p)^x(2^{q-1})^y \\equiv 1 \\pmod{q}$, contradicting $q \\ge 3$ (equivalently, Part (2) forces $q \\mid 2^{\\gcd(p, q - 1)} - 1$). Thus $p \\mid (q - 1)$; since $q - 1$ is even and $p$ is odd, Thm 1.8(c) gives $2p \\mid (q - 1)$.',
         isKeyManipulation: true,
         tag: 'q-mod-2p',
         chips: [{ text: '$q \\equiv 1 \\pmod{2p}$', tone: 'gold', tag: 'q-mod-2p' }],
       },
       {
         label: '4. Quadratic residue 2 mod q gives q ≡ ±1 (mod 8)',
-        math: ['\\bigl(2^{(p+1)/2}\\bigr)^2 = 2^{p+1} = 2 \\cdot 2^p \\equiv 2 \\pmod{q} \\implies \\left(\\frac{2}{q}\\right) = 1 \\implies q \\equiv \\pm 1 \\pmod{8}'],
-        note: 'Because $p$ is odd, $(p+1)/2$ is an integer, exhibiting an explicit square root of $2 \\pmod{q}$. By the Second Supplement to Quadratic Reciprocity (Thm 9.14, proved in Chapter 9), $2$ is a quadratic residue modulo an odd prime $q$ if and only if $q \\equiv 1$ or $7 \\pmod{8}$.',
+        math: ['\\bigl(2^{(p+1)/2}\\bigr)^2 = 2^{p+1} = 2 \\cdot 2^p \\equiv 2 \\pmod{q} \\implies \\left(\\frac{2}{q}\\right) = 1 \\xrightarrow{\\text{proved independently in Ch. 9, Thm 9.14}} q \\equiv \\pm 1 \\pmod{8}'],
+        note: 'Because $p$ is odd, $(p+1)/2$ is a positive integer, exhibiting an explicit square root of $2 \\pmod{q}$. By the Second Supplement to Quadratic Reciprocity (proved independently in Ch. 9, Thm 9.14), $2$ is a quadratic residue modulo an odd prime $q$ if and only if $q \\equiv 1$ or $7 \\pmod{8}$.',
         tag: 'q-mod-8',
         chips: [{ text: '$q \\equiv \\pm 1 \\pmod{8}$', tone: 'violet', tag: 'q-mod-8' }],
       },
@@ -678,7 +681,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           'n \\ge 2:\\; a := 2^{2^{n-2}} \\implies \\bigl(a(a^2 - 1)\\bigr)^2 = a^2(a^4 - 2a^2 + 1) \\equiv a^2(-1 - 2a^2 + 1) = -2a^4 \\equiv 2 \\pmod{p}',
           '2^{(p-1)/2} \\equiv \\bigl(a(a^2 - 1)\\bigr)^{p-1} \\equiv 1 \\pmod{p} \\implies 2^{n+1} \\mid \\frac{p - 1}{2} \\implies 2^{n+2} \\mid (p - 1)',
         ],
-        note: 'When $n \\ge 2$, the exponent $2^{n-2} \\ge 1$ is an integer, so $a = 2^{2^{n-2}}$ satisfies $a^4 = 2^{2^n} \\equiv -1 \\pmod{p}$. Then $a(a^2 - 1)$ squares to $2 \\pmod{p}$, which in particular forces $p \\nmid a(a^2 - 1)$.\n\nFermat’s Little Theorem (Thm 5.1) then yields $2^{(p-1)/2} \\equiv 1 \\pmod{p}$ without Quadratic Reciprocity. Hence $\\operatorname{ord}_p(2) = 2^{n+1}$ divides $(p - 1)/2$, giving $p \\equiv 1 \\pmod{2^{n+2}}$, such as $641 = 5 \\cdot 2^7 + 1$ for $F_5$.',
+        note: 'When $n \\ge 2$, the exponent $2^{n-2} \\ge 1$ is an integer, so $a = 2^{2^{n-2}}$ satisfies $a^4 = 2^{2^n} \\equiv -1 \\pmod{p}$. Then $a(a^2 - 1)$ squares to $2 \\pmod{p}$, which in particular forces $p \\nmid a(a^2 - 1)$.\n\nFermat’s Little Theorem (Thm 5.1(a)) yields $2^{(p-1)/2} \\equiv 1 \\pmod{p}$ without Quadratic Reciprocity. Combining $2^{(p-1)/2} \\equiv 1$ and $2^{2^{n+1}} \\equiv 1 \\pmod{p}$ via Lemma 6.6(2) (and $2^{2^n} \\equiv -1$) forces $2^{n+1} \\mid (p - 1)/2$, giving $p \\equiv 1 \\pmod{2^{n+2}}$, such as $641 = 5 \\cdot 2^7 + 1$ for $F_5$.',
         tag: 'lucas-upgrade',
         chips: [{ text: '$p \\equiv 1 \\pmod{2^{n+2}}$', tone: 'violet', tag: 'lucas-upgrade' }],
       },
@@ -715,7 +718,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           'q \\mid M_p \\; (p \\text{ odd prime}) \\xrightarrow{\\text{Lem 6.6(3)}} q \\equiv 1 \\pmod{2p} \\text{ and } q \\equiv \\pm 1 \\pmod{8} \\quad (\\text{e.g. } M_{11} = 23 \\cdot 89)',
           'p \\mid F_n \\; (n \\ge 2) \\xrightarrow{\\text{Thm 6.7(3)}} p \\equiv 1 \\pmod{2^{n+2}} \\quad (\\text{for } F_5:\\; p = 128k + 1)',
         ],
-        note: 'Parts 1 and 2 follow from Lemma 6.6 and Theorem 6.7 by fixing $\\operatorname{ord}_q(2) = p$ or $\\operatorname{ord}_p(2) = 2^{n+1}$ and showing that $2$ is a square modulo the prime divisor.\n\nTogether these filters prune trial division sharply: for $M_{11} = 2047$, the very first candidate $q = 23 \\equiv 1 \\pmod{22}$ with $23 \\equiv -1 \\pmod{8}$ already divides $M_{11}$.',
+        note: 'Parts 1 and 2 follow from Lemma 6.6 and Theorem 6.7 by combining Fermat’s Little Theorem with Bézout’s Identity or Lemma 6.6(2) to pin $2p \\mid (q - 1)$ and $2^{n+1} \\mid (p - 1)$, then showing that $2$ is a square modulo the prime divisor.\n\nTogether these filters prune trial division sharply: for $M_{11} = 2047$, the very first candidate $q = 23 \\equiv 1 \\pmod{22}$ with $23 \\equiv -1 \\pmod{8}$ already divides $M_{11}$.',
         tag: 'mers-lock',
         chips: [{ text: '$q \\equiv 1 \\pmod{2p},\\; p \\equiv 1 \\pmod{2^{n+2}}$', tone: 'blue', tag: 'mers-lock' }],
       },
@@ -734,23 +737,23 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '3. Pepin’s Test Sufficiency (⇐): Order 2^(2^n) Forces Fₙ Prime',
+        label: '3. Pepin’s Test Sufficiency (⇐): Lucas’s Converse (Thm 5.19) Forces Fₙ Prime',
         math: [
-          '3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n},\\; p \\mid F_n \\implies p \\text{ odd},\\; p \\nmid 3,\\; 3^{2^{2^n - 1}} \\equiv -1 \\not\\equiv 1 \\pmod{p},\\; 3^{2^{2^n}} \\equiv 1 \\pmod{p}',
-          '\\implies \\operatorname{ord}_p(3) = 2^{2^n} = F_n - 1 \\mid (p - 1) \\implies p \\ge F_n \\implies F_n = p \\text{ is prime}',
+          '3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n} \\implies 3^{F_n - 1} \\equiv 1 \\pmod{F_n}, \\qquad 3^{(F_n - 1)/2} \\equiv -1 \\not\\equiv 1 \\pmod{F_n} \\; (F_n \\ge 5)',
+          'F_n - 1 = 2^{2^n} \\text{ has unique prime factor } q = 2 \\xrightarrow{\\text{Thm 5.19(1)}} F_n \\text{ is prime}',
         ],
-        note: 'Suppose $3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$ and let $p$ be any prime divisor of $F_n$. Since $F_n$ is odd, $p$ is odd and $-1 \\not\\equiv 1 \\pmod{p}$, while $3^{(F_n - 1)/2} \\equiv -1 \\not\\equiv 0 \\pmod{p}$ ensures $p \\nmid 3$.\n\nSquaring yields $3^{2^{2^n}} \\equiv 1 \\pmod{p}$. Every proper divisor of $2^{2^n}$ divides $2^{2^n - 1} = (F_n - 1)/2$, pinning $\\operatorname{ord}_p(3) = F_n - 1$. By Fermat’s Little Theorem (Thm 5.1), $(F_n - 1) \\mid (p - 1)$, so $p \\ge F_n$ and $F_n = p$ is prime.',
+        note: 'For $n \\ge 1$, $F_n = 2^{2^n} + 1 \\ge 5$, so $3^{(F_n - 1)/2} \\equiv -1 \\not\\equiv 1 \\pmod{F_n}$ while squaring yields $3^{F_n - 1} \\equiv 1 \\pmod{F_n}$. Because $q = 2$ is the sole prime dividing $F_n - 1 = 2^{2^n}$, Lucas’s Converse of Fermat’s Little Theorem (Thm 5.19(1)) certifies $F_n$ prime directly.\n\nEquivalently, for any prime $p \\mid F_n$, Thm 5.1(a) and Lem 1.17 give $p \\mid 3^{\\gcd(2^{2^n}, p - 1)} - 1$, forcing $2^{2^n} \\mid (p - 1)$ (since $3^{2^{2^n - 1}} \\equiv -1 \\not\\equiv 1 \\pmod{p}$) and hence $p \\ge F_n$.',
         isKeyManipulation: true,
         tag: 'pepin-suff',
-        chips: [{ text: '$\\operatorname{ord}_p(3) = F_n - 1 \\implies F_n$ prime', tone: 'violet', tag: 'pepin-suff' }],
+        chips: [{ text: '$F_n - 1 = 2^{2^n} \\xrightarrow{\\text{Thm 5.19(1)}} F_n$ prime', tone: 'violet', tag: 'pepin-suff' }],
       },
       {
         label: '4. Pepin’s Test Necessity (⇒): Quadratic Reciprocity Gives (3 / Fₙ) = −1',
         math: [
           'n \\ge 1 \\implies F_n = 2^{2^n} + 1 \\equiv 1 \\pmod{4}, \\qquad 2^{2^n} = 4^{2^{n-1}} \\equiv 1 \\pmod{3} \\implies F_n \\equiv 2 \\pmod{3}',
-          'F_n \\text{ prime} \\implies 3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) = \\left(\\frac{F_n}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1 \\pmod{F_n}',
+          'F_n \\text{ prime} \\xrightarrow{\\text{proved in Ch. 9, Thm 9.12, 9.15}} 3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) = \\left(\\frac{F_n}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1 \\pmod{F_n}',
         ],
-        note: 'Conversely, when $F_n$ is prime for $n \\ge 1$, divisibility $4 \\mid 2^{2^n}$ gives $F_n \\equiv 1 \\pmod{4}$, while $2^{2^n} = 4^{2^{n-1}} \\equiv 1 \\pmod{3}$ gives $F_n \\equiv 2 \\pmod{3}$, so $F_n \\neq 3$.\n\nEuler’s Criterion (Thm 9.12) and Quadratic Reciprocity (Thm 9.15, proved in Chapter 9) then yield $3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) = \\left(\\frac{F_n}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1 \\pmod{F_n}$.',
+        note: 'Conversely, when $F_n$ is prime for $n \\ge 1$, divisibility $4 \\mid 2^{2^n}$ gives $F_n \\equiv 1 \\pmod{4}$, while $2^{2^n} = 4^{2^{n-1}} \\equiv 1 \\pmod{3}$ gives $F_n \\equiv 2 \\pmod{3}$, so $F_n \\neq 3$.\n\nEuler’s Criterion and Quadratic Reciprocity (proved independently in Ch. 9, Thm 9.12, 9.15) then yield $3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) = \\left(\\frac{F_n}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1 \\pmod{F_n}$.',
         tag: 'pepin-nec',
         chips: [{ text: '$F_n$ prime $\\iff 3^{(F_n-1)/2} \\equiv -1 \\pmod{F_n}$', tone: 'green', tag: 'pepin-nec' }],
       },
@@ -777,7 +780,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     priority: 'essential',
     page: 214,
     statement:
-      'An arithmetic function $f : \\mathbb{N} \\to \\mathbb{C}$ (not identically zero) is: (1) **multiplicative** if $f(mn) = f(m)f(n)$ whenever $\\gcd(m, n) = 1$; (2) **completely multiplicative** if $f(mn) = f(m)f(n)$ for all $m, n \\in \\mathbb{N}$ (no coprimality condition). Every non-zero multiplicative function satisfies $f(1) = 1$ and is uniquely determined by its values on prime powers: $f(p_1^{e_1} \\cdots p_r^{e_r}) = \\prod_{i=1}^r f(p_i^{e_i})$. A completely multiplicative function satisfies $f(p^e) = f(p)^e$ and is determined solely by its values on primes.',
+      'An arithmetic function $f : \\mathbb{N} \\to \\mathbb{C}$ (not identically zero) is: (1) **multiplicative** if $f(mn) = f(m)f(n)$ whenever $\\gcd(m, n) = 1$; (2) **completely multiplicative** if $f(mn) = f(m)f(n)$ for all $m, n \\in \\mathbb{N}$ (no coprimality condition). Every non-zero multiplicative function satisfies $f(1) = 1$ and is uniquely determined by its values on prime powers: $f(p_1^{e_1} \\cdots p_r^{e_r}) = \\prod_{i=1}^r f(p_i^{e_i})$ for distinct primes $p_i$ and $e_i \\ge 1$. A completely multiplicative function satisfies $f(p^e) = f(p)^e$ and is determined solely by its values on primes.',
     keyIdea:
       'Multiplicativity is the main prime-power reduction tool of Chapter 6: to prove $f_1(n) = f_2(n)$ for all $n$ when both sides are multiplicative, it suffices to check $f_1(p^e) = f_2(p^e)$ on a single prime power.',
     steps: [
@@ -840,12 +843,12 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         whyMove: 'Use $\\gcd(m, n) = 1$ to decompose every divisor $d \\mid mn$ uniquely into a pair $(d_1, d_2)$ of divisors of $m$ and $n$, turning a 1D divisor list into a 2D product grid.',
         lines: [
           {
-            math: '\\gcd(m, n) = 1,\\; d \\mid mn \\implies d_1 := \\gcd(d, m) \\mid m, \\qquad d_2 := \\gcd(d, n) \\mid n',
+            math: 'd_1 := \\gcd(d, m),\\; d_2 := \\gcd(d, n); \\qquad \\gcd(m, n) = 1,\\; d \\mid mn \\implies d_1 \\mid m,\\; d_2 \\mid n',
             reason: 'Projecting $d$ onto $m$ and $n$ separates the prime powers dividing $m$ from those dividing $n$.',
           },
           {
             math: 'd = d_1 d_2 \\quad \\text{with} \\quad \\gcd(d_1, d_2) = 1',
-            reason: 'Because $m$ and $n$ share no prime factors, every prime power dividing $d$ enters either $d_1$ or $d_2$ exclusively (Thm 2.4).',
+            reason: 'Because $m$ and $n$ share no prime factors, every prime power dividing $d$ enters either $d_1$ or $d_2$ exclusively (Thm 2.7).',
           },
           {
             math: '\\Phi : \\{d : d \\mid mn\\} \\xrightarrow{\\;\\sim\\;} \\{(d_1, d_2) : d_1 \\mid m,\\; d_2 \\mid n\\}, \\qquad d \\longmapsto (d_1, d_2), \\quad \\Phi^{-1}(d_1, d_2) = d_1 d_2',
@@ -959,7 +962,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'k \\in S_g \\iff \\gcd(k, n) = g \\iff k = gm \\;\\text{ with }\\; 1 \\le m \\le \\frac{n}{g} \\;\\text{ and }\\; \\gcd\\!\\left(m,\\; \\frac{n}{g}\\right) = 1',
-            reason: 'Factoring out $g = \\gcd(k, n)$ scales the range $1 \\le k \\le n$ to $1 \\le m \\le n/g$ and drops the $\\gcd$ to $1$ (Lem 1.16).',
+            reason: 'Factoring out $g = \\gcd(k, n)$ scales the range $1 \\le k \\le n$ to $1 \\le m \\le n/g$ and drops the $\\gcd$ to $1$ (Thm 1.8(b)).',
           },
           {
             math: 'd := \\frac{n}{g}, \\qquad \\frac{k}{n} = \\frac{m}{d} \\text{ in lowest terms} \\implies |S_g| = \\#\\{1 \\le m \\le d : \\gcd(m, d) = 1\\} = \\varphi(d) = \\varphi\\!\\left(\\frac{n}{g}\\right)',
@@ -983,7 +986,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'g \\longleftrightarrow d = \\frac{n}{g} \\text{ permutes positive divisors of } n \\implies \\sum_{g \\mid n} \\varphi\\!\\left(\\frac{n}{g}\\right) = \\sum_{d \\mid n} \\varphi(d) = n',
-            reason: 'Reversing the divisor index via Thm 6.3(1) yields Gauss’s identity $\\sum_{d \\mid n} \\varphi(d) = n$ for all $n \\ge 1$.',
+            reason: 'Reversing the divisor index via the complementary divisor bijection $g \\leftrightarrow n/g$ (Thm 6.3) yields Gauss’s identity $\\sum_{d \\mid n} \\varphi(d) = n$ for all $n \\ge 1$.',
             highlight: true,
           },
         ],
@@ -1044,7 +1047,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
             lines: [
               {
                 math: 'n = 1:\\; F(1) = \\varphi(1) = 1; \\qquad n > 1:\\; n = \\prod_{i=1}^r p_i^{e_i} \\; (p_i \\text{ distinct primes})',
-                reason: 'The base case $n = 1$ holds directly, and every $n > 1$ splits into pairwise coprime prime powers (Thm 2.4).',
+                reason: 'The base case $n = 1$ holds directly, and every $n > 1$ splits into pairwise coprime prime powers (Thm 2.7).',
               },
               {
                 math: 'F(n) = \\prod_{i=1}^r F(p_i^{e_i}) = \\prod_{i=1}^r p_i^{e_i} = n',
@@ -1105,7 +1108,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Immediate convolution dictionary',
         math: ['\\tau = \\mathbf{1} * \\mathbf{1}, \\qquad \\sigma = \\operatorname{id} * \\mathbf{1}, \\qquad \\sigma_k = \\operatorname{id}_k * \\mathbf{1}, \\qquad \\varphi * \\mathbf{1} = \\operatorname{id}'],
-        note: 'Every classical divisor function is a one-step convolution of elementary completely multiplicative functions (and once $\\mu = \\mathbf{1}^{-1}$ is defined in Def 6.13, $\\varphi * \\mathbf{1} = \\operatorname{id}$ inverts to $\\varphi = \\operatorname{id} * \\mu$).',
+        note: 'Every classical divisor function is a one-step convolution of elementary completely multiplicative functions (as a preview, once $\\mu = \\mathbf{1}^{-1}$ is introduced in Def 6.13, $\\varphi * \\mathbf{1} = \\operatorname{id}$ inverts to $\\varphi = \\operatorname{id} * \\mu$).',
         tag: 'dict',
         chips: [{ text: '$\\tau=\\mathbf{1}*\\mathbf{1},\\;\\sigma=\\operatorname{id}*\\mathbf{1}$', tone: 'violet', tag: 'dict' }],
       },
@@ -1207,7 +1210,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         whyMove: 'Construct a candidate multiplicative function $h$ that agrees with $g = f^{-1}$ on prime powers, then use Step 3 and inverse uniqueness to force $g = h$.',
         lines: [
           {
-            math: 'g := f^{-1} \\implies g(1) = \\frac{1}{f(1)} = 1; \\qquad \\text{define multiplicative } h \\text{ by } h(p^e) := g(p^e) \\; (\\forall p^e)',
+            math: 'g := f^{-1} \\implies g(1) = \\frac{1}{f(1)} = 1; \\qquad \\text{define multiplicative } h \\text{ by } h(p^e) = g(p^e) \\; (\\forall p^e)',
             reason: 'By Def 6.8, prescribing $h(p^e) = g(p^e)$ on all prime powers defines a unique multiplicative function $h$.',
           },
           {
@@ -1227,7 +1230,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Associativity of $*$ lets you rewrite convolutions cleanly: e.g., $\\sigma * \\mathbf{1} = (\\operatorname{id} * \\mathbf{1}) * \\mathbf{1} = \\operatorname{id} * (\\mathbf{1} * \\mathbf{1}) = \\operatorname{id} * \\tau$ in one line (WE 6.20b).',
+      'Associativity of $*$ lets you rewrite convolutions cleanly: e.g., $\\sigma * \\mathbf{1} = (\\operatorname{id} * \\mathbf{1}) * \\mathbf{1} = \\operatorname{id} * (\\mathbf{1} * \\mathbf{1}) = \\operatorname{id} * \\tau$ in one line (WE 6.20(b)).',
     pitfall:
       'Not every nonzero arithmetic function has a Dirichlet inverse (for instance, $f(n) = n - 1$ has $f(1) = 0$ and is non-invertible in $(\\mathcal{A}, +, *)$), and the Dirichlet inverse $f^{-1}$ is distinct from the pointwise reciprocal $1/f$ (for example, $\\mathbf{1}^{-1} = \\mu$, not $\\mathbf{1}$).',
     relations: [
@@ -1275,7 +1278,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Whenever you see $\\sum_{d\\mid n} \\mu(d) g(d)$ with $g$ multiplicative, collapse it immediately to $\\prod_{p\\mid n}(1 - g(p))$; this single identity handles L1.5a, WE 6.20a, and Euler’s $\\varphi$-product directly.',
+      'Whenever you see $\\sum_{d\\mid n} \\mu(d) g(d)$ with $g$ multiplicative, collapse it immediately to $\\prod_{p\\mid n}(1 - g(p))$; this single identity handles L1.5(a), WE 6.20(a), and Euler’s $\\varphi$-product directly.',
     pitfall:
       'Writing $\\mu(n) = (-1)^{\\omega(n)}$ fails on non-square-free integers (for example, $\\mu(12) = 0$, not $(-1)^2 = +1$, because $2^2 \\mid 12$). Remember also that $\\mu(1) = +1$, since the empty product of zero primes gives $(-1)^0 = 1$.',
     relations: [
@@ -1481,7 +1484,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
                 highlight: true,
               },
             ],
-            math: ['\\bigcap_{i \\in S} A_i = \\left\\{c : c \\mid \\frac{n}{\\prod_{i \\in S} p_i}\\right\\} \\implies \\sum_{c \\in \\bigcap_{i \\in S} A_i} f(c) = F\\!\\left(\\frac{n}{k_S}\\right), \\quad k_S := \\prod_{i \\in S} p_i'],
+            math: ['k_S := \\prod_{i \\in S} p_i; \\qquad \\bigcap_{i \\in S} A_i = \\left\\{c : c \\mid \\frac{n}{k_S}\\right\\} \\implies \\sum_{c \\in \\bigcap_{i \\in S} A_i} f(c) = F\\!\\left(\\frac{n}{k_S}\\right)'],
             note: 'A subset $S \\subseteq \\{1, \\dots, r\\}$ of size $|S|$ corresponds bijectively to the square-free divisor $k_S$ with sign $(-1)^{|S|} = \\mu(k_S)$.',
             isKeyManipulation: true,
             tag: 'ie-inter',
@@ -1704,7 +1707,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           '|x + iy|^2 = x^2 + y^2 = n, \\qquad \\mathbb{Z}[i]^{\\times} = \\{\\pm 1, \\pm i\\} \\; (|\\mathbb{Z}[i]^{\\times}| = 4)',
           '2 = -i(1 + i)^2 \\; (1\\text{ choice}), \\quad p = \\pi\\bar{\\pi} \\; ((\\pi^e), \\dots, (\\bar{\\pi}^e):\\; e+1\\text{ choices}), \\quad p \\equiv 3 \\text{ inert} \\; (1 \\text{ if } 2 \\mid e,\\; 0 \\text{ else})',
         ],
-        note: 'Assuming unique factorization in $\\mathbb{Z}[i]$ and prime splitting (see Chapter 9, Thm 9.18), count norm-$n$ Gaussian integers modulo units $\\{\\pm 1, \\pm i\\}$. Every prime $p \\equiv 1 \\pmod{4}$ splits as $p = \\pi\\bar{\\pi}$, giving $e + 1$ choices $(\\pi^e), (\\pi^{e-1}\\bar{\\pi}), \\dots, (\\bar{\\pi}^e)$.\n\nHere $\\pi$ and $\\bar{\\pi}$ are non-associate: if $\\bar{\\pi}$ were a unit multiple of $\\pi$, then $p = |\\pi|^2$ would be a square or even.\n\nEach $p \\equiv 3 \\pmod{4}$ is inert since squares are $0, 1 \\pmod{4}$, giving $1$ choice if $2 \\mid e$ and $0$ otherwise, while $2 = -i(1 + i)^2$ gives $1$ choice. By UFD splitting across coprime prime powers, $r_2(n)/4$ is multiplicative and matches $\\chi_4 * \\mathbf{1}$ on all prime powers.',
+        note: 'Using unique factorization in $\\mathbb{Z}[i]$ (nearest-lattice Euclidean division gives norm remainder $\\le \\frac{1}{2}|\\beta|^2$) and prime splitting for $p \\equiv 1 \\pmod{4}$ (proved independently in Ch. 9, Thm 9.18), count norm-$n$ elements modulo $\\{\\pm 1, \\pm i\\}$. Each $p = \\pi\\bar{\\pi}$ gives $e + 1$ ideals $(\\pi^e), (\\pi^{e-1}\\bar{\\pi}), \\dots, (\\bar{\\pi}^e)$.\n\nHere $\\pi$ and $\\bar{\\pi}$ are non-associate: if $\\bar{\\pi}$ were a unit multiple of $\\pi$, then $p = |\\pi|^2$ would be a square or even.\n\nEach $p \\equiv 3 \\pmod{4}$ is inert since squares are $0, 1 \\pmod{4}$, giving $1$ choice if $2 \\mid e$ and $0$ otherwise, while $2 = -i(1 + i)^2$ gives $1$ choice. By UFD splitting across coprime prime powers, $r_2(n)/4$ is multiplicative and matches $\\chi_4 * \\mathbf{1}$ on all prime powers.',
         isKeyManipulation: true,
         tag: 'gaussian-ufd',
         chips: [{ text: '$r_2(n)/4 = (\\chi_4 * \\mathbf{1})(n)$ on all $p^e$', tone: 'violet', tag: 'gaussian-ufd' }],
@@ -1771,7 +1774,8 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Corollary: φ(n) Is Always Even for n ≥ 3',
         math: [
-          'k = n - k \\iff n = 2k \\implies \\gcd(k, 2k) = k > 1 \\; (n \\ge 3) \\implies \\text{no fixed points} \\implies 2 \\mid \\varphi(n)',
+          'k = n - k \\iff n = 2k \\implies \\gcd(k, n) = \\gcd(k, 2k) = k > 1 \\quad (n \\ge 3)',
+          '\\text{no fixed points} \\implies \\text{disjoint pairs} \\implies 2 \\mid \\varphi(n)',
         ],
         note: 'Because $k = n - k$ forces $n = 2k$ and $\\gcd(k, 2k) = k > 1$ for $n \\ge 3$, the involution $k \\mapsto n - k$ has no fixed points, partitioning the coprime residues into disjoint pairs and proving that $\\varphi(n)$ is even for all $n \\ge 3$ (whereas $n = 2$ has the lone fixed point $k = 1$, matching $\\varphi(2) = 1$).',
         tag: 'sym-even',

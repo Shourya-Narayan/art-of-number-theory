@@ -1042,7 +1042,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '2. Minimal polynomial gives recurrence Sₙ₊₂ = 6Sₙ₊₁ − 4Sₙ',
         whyMove:
-          'Rather than expanding binomial sums modulo $2^n$, form the quadratic minimal polynomial of $\\alpha$ and $\\beta$ to derive an order-$2$ linear integer recurrence for $S_n$.',
+          'Form the quadratic minimal polynomial of $\\alpha$ and $\\beta$ from Vieta’s relations $\\alpha + \\beta = 6$ and $\\alpha\\beta = 4$ to obtain an order-$2$ integer recurrence for $S_n$ whose coefficients supply powers of $2$.',
         lines: [
           {
             math: '\\alpha + \\beta = 6, \\qquad \\alpha\\beta = 9 - 5 = 4 \\implies t^2 - 6t + 4 = 0 \\text{ has roots } \\alpha, \\beta',
@@ -1162,7 +1162,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
             lines: [
               {
                 math: "\\phi + \\bar{\\phi} = 1 \\in \\mathbb{Z}, \\qquad \\phi\\bar{\\phi} = -1 \\in \\mathbb{Z} \\implies L_0 = 2,\\; L_1 = 1,\\; L_{m+2} = L_{m+1} + L_m",
-                reason: "Because $\\phi, \\bar{\\phi}$ are roots of $t^2 - t - 1 = 0$, their power sums $L_m = \\phi^m + \\bar{\\phi}^m$ are integers (Thm 7.11)."
+                reason: "Because $\\phi, \\bar{\\phi}$ solve $t^2 - t - 1 = 0$, the recurrence $L_{m+2} = L_{m+1} + L_m$ from $L_0 = 2, L_1 = 1$ keeps every $L_m = \\phi^m + \\bar{\\phi}^m$ an integer by induction (matching Thm 7.11’s general recurrence remark)."
               },
               {
                 math: "S_n = 2^n L_{2n} \\quad (L_{2n} \\in \\mathbb{Z}) \\implies 2^n \\mid S_n = \\left\\lfloor (3 + \\sqrt{5})^n \\right\\rfloor + 1",
@@ -1171,7 +1171,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
               }
             ],
             math: [
-              "\\phi + \\bar{\\phi} = 1 \\in \\mathbb{Z},\\; \\phi\\bar{\\phi} = -1 \\in \\mathbb{Z} \\implies L_{2n} := \\phi^{2n} + \\bar{\\phi}^{2n} \\in \\mathbb{Z} \\implies 2^n \\mid S_n"
+              "L_m := \\phi^m + \\bar{\\phi}^m; \\qquad \\phi + \\bar{\\phi} = 1,\\; \\phi\\bar{\\phi} = -1 \\implies L_{2n} \\in \\mathbb{Z} \\implies 2^n \\mid S_n"
             ],
             note: "Since $\\phi$ and $\\bar{\\phi}$ are roots of the monic integer polynomial $t^2 - t - 1$, Newton’s sums (Theorem 7.11) guarantee $L_{2n} = \\phi^{2n} + \\bar{\\phi}^{2n} \\in \\mathbb{Z}$, proving $2^n \\mid S_n$ immediately.",
             tag: "we-7.19-alt-3",

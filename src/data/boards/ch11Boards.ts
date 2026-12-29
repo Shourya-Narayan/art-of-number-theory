@@ -221,9 +221,9 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           label: 'if a nonzero solution existed, dividing by $g^3$ yields a primitive triple $(u, v, w)$',
         },
         {
-          pillMath: '2 \\mid u^3 \\implies u = 2u_1 \\implies 4u_1^3 + v^3 = 2w^3 \\implies v = 2v_1 \\implies 2u_1^3 + 4v_1^3 = w^3 \\implies 2 \\mid w',
+          pillMath: 'u = 2u_1 \\implies 4u_1^3 + v^3 = 2w^3; \\qquad v = 2v_1 \\implies 2u_1^3 + 4v_1^3 = w^3 \\implies 2 \\mid w',
           pillTone: 'red',
-          label: 'chasing divisibility by $2$ forces $2 \\mid u$, then $2 \\mid v$, and finally $2 \\mid w$, contradicting $\\gcd(u, v, w) = 1$',
+          label: 'reading modulo $2$ forces $2 \\mid u$, dividing by $2$ forces $2 \\mid v$, and dividing once more forces $2 \\mid w$, contradicting $\\gcd(u, v, w) = 1$',
         },
       ],
       conclusion: {
@@ -250,8 +250,8 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Exclude $(0, \\dots, 0)$ first so $g = \\gcd(x_1, \\dots, x_k)$ is strictly positive and invertible in $\\mathbb{Z}$-cancellation.',
           lines: [
             {
-              math: '(x_1, \\dots, x_k) \\in \\mathbb{Z}^k \\setminus \\{\\mathbf{0}\\} \\implies g := \\gcd(x_1, \\dots, x_k) \\ge 1,\\; u_i := \\frac{x_i}{g} \\in \\mathbb{Z}',
-              reason: 'Dividing each coordinate by their greatest common divisor produces integers with $\\gcd(u_1, \\dots, u_k) = 1$.',
+              math: '(x_1, \\dots, x_k) \\in \\mathbb{Z}^k \\setminus \\{\\mathbf{0}\\}; \\qquad g := \\gcd(x_1, \\dots, x_k) \\ge 1, \\qquad u_i := \\frac{x_i}{g} \\in \\mathbb{Z}',
+              reason: 'Because the solution is nonzero, its greatest common divisor $g$ is positive, and dividing each coordinate by $g$ produces integers with $\\gcd(u_1, \\dots, u_k) = 1$.',
             },
             {
               math: '0 = P(g u_1, \\dots, g u_k) = g^d P(u_1, \\dots, u_k) \\xrightarrow{g^d \\ge 1} P(u_1, \\dots, u_k) = 0',
@@ -482,9 +482,9 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           badge: 'Scale',
           title: 'Unique Primitive Core',
           parts: [
-            { type: 'pill', math: '\\gcd(x, y, z) \\ge 1', tone: 'violet' },
+            { type: 'pill', math: 'd := \\gcd(x, y, z) \\ge 1', tone: 'violet' },
             { type: 'connector', text: '⇒', tone: 'accent' },
-            { type: 'pill', math: '(x, y, z) = \\gcd(x, y, z)\\,(x_0, y_0, z_0),\\; \\gcd(x_0, y_0, z_0) = 1', tone: 'blue' },
+            { type: 'pill', math: '\\exists\\,\\text{unique primitive } (x_0, y_0, z_0):\\; (x, y, z) = d(x_0, y_0, z_0)', tone: 'blue' },
           ],
         },
         {
@@ -1173,8 +1173,12 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Step 1 forces both $x$ and $y$ to be multiples of $p$.',
             },
             {
-              math: 'p^2(x_1^2 + y_1^2) = p z^2 \\implies p(x_1^2 + y_1^2) = z^2 \\implies p \\mid z \\implies z = p z_1 \\implies x_1^2 + y_1^2 = p z_1^2',
-              reason: 'Canceling one $p$ forces $p \\mid z^2$, hence $p \\mid z$; canceling the second $p$ reproduces the original equation.',
+              math: 'p^2(x_1^2 + y_1^2) = p z^2 \\implies p(x_1^2 + y_1^2) = z^2 \\implies p \\mid z',
+              reason: 'Substituting $x = p x_1, y = p y_1$ and canceling one factor of $p$ forces $p \\mid z^2$, and primality of $p$ yields $p \\mid z$.',
+            },
+            {
+              math: 'z = p z_1 \\implies p(x_1^2 + y_1^2) = p^2 z_1^2 \\implies x_1^2 + y_1^2 = p z_1^2',
+              reason: 'Writing $z = p z_1$ and canceling the second factor of $p$ reproduces the original equation in $(x_1, y_1, z_1)$.',
             },
             {
               math: '(x_1, y_1, z_1) \\neq (0, 0, 0), \\qquad x_1^2 + y_1^2 + z_1^2 = \\frac{x^2 + y^2 + z^2}{p^2} < x^2 + y^2 + z^2 \\; (\\bot)',
@@ -1185,7 +1189,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '3. Record the one-line $p$-adic valuation parity version',
-          whyMove: 'Factor out $p^m$ with $m = \\min(v_p(x), v_p(y))$ once instead of stepping down one $p$ at a time so even vs. odd valuations collide directly.',
+          whyMove: 'Factoring out the full shared power $p^m$ with $m = \\min(v_p(x), v_p(y))$ in a single move leaves at least one coordinate coprime to $p$, exposing the even-versus-odd valuation clash directly.',
           lines: [
             {
               math: 'z \\neq 0 \\implies (x, y) \\neq (0, 0); \\qquad m := \\min\\bigl(v_p(x),\\, v_p(y)\\bigr) \\implies x = p^m x_0,\\; y = p^m y_0 \\; (p \\nmid x_0 \\text{ or } p \\nmid y_0)',
@@ -1666,7 +1670,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: '\\frac{a}{b} = [a_0; a_1, \\dots, a_k] = \\frac{p_k}{q_k} \\; (p_k = a,\\; q_k = b,\\; 0 \\le q_{k-1} \\le b), \\qquad x - \\frac{a}{b} = \\frac{(-1)^k \\theta}{b^2} \\;\\left(0 < \\theta < \\frac{1}{2}\\right)',
-              reason: 'If $x = a/b$, it is trivially a convergent; otherwise toggling $[a_0; \\dots, a_k] = [a_0; \\dots, a_k - 1, 1]$ picks the parity of $k$ so $\\theta > 0$.',
+              reason: 'If $x = a/b$, it is the terminal convergent of its own finite expansion; otherwise toggling $[a_0; \\dots, a_k] = [a_0; \\dots, a_k - 1, 1]$ selects the parity of $k$ so $\\theta > 0$.',
             },
             {
               math: 'x = \\frac{\\omega p_k + p_{k-1}}{\\omega q_k + q_{k-1}} \\implies \\frac{(-1)^k \\theta}{b^2} = \\frac{(-1)^k}{b(\\omega b + q_{k-1})} \\implies \\omega = \\frac{1}{\\theta} - \\frac{q_{k-1}}{b}',
@@ -1865,8 +1869,8 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     ],
     thinkPrompt: {
-      question: 'Think: why did we assume $d \\ge 2$ in Step 4, and what goes wrong if you try to apply the same Legendre-criterion proof to $x^2 - dy^2 = N$ with $|N| > 2\\sqrt{d}$?',
-      answer: 'For $|x^2 - dy^2| = |N|$, the distance is $|x/y - \\sqrt{d}| = |N| / (y^2(x/y + \\sqrt{d})) \\approx |N| / (2\\sqrt{d}\\, y^2)$. This stays below Legendre’s $1/(2y^2)$ threshold only when $|N| < \\sqrt{d}$. When $|N| > \\sqrt{d}$, solutions of $x^2 - dy^2 = N$ can fail to be convergents of $\\sqrt{d}$ (for instance $(5, 3)$ on $x^2 - 2y^2 = 7$: $5/3$ is not a convergent of $\\sqrt{2}$).',
+      question: 'Think: why did we assume $d \\ge 2$ in Step 4, and what goes wrong if you try to apply the same Legendre-criterion proof to $x^2 - dy^2 = N$ with $|N| > \\sqrt{d}$?',
+      answer: 'For $|x^2 - dy^2| = |N|$, the distance is $|x/y - \\sqrt{d}| = |N| / (y^2(x/y + \\sqrt{d})) \\approx |N| / (2\\sqrt{d}\\, y^2)$. This stays below Legendre’s $1/(2y^2)$ threshold only when $|N| < \\sqrt{d}$. When $|N| > \\sqrt{d}$, solutions of $x^2 - dy^2 = N$ can fail to be convergents of $\\sqrt{d}$ (for instance $(2, 1)$ on $x^2 - 2y^2 = 2$ and $(5, 3)$ on $x^2 - 2y^2 = 7$: neither $2/1$ nor $5/3$ is a convergent of $\\sqrt{2}$).',
     },
   },
 
@@ -2107,7 +2111,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: '(a_1^2 + a_2^2 + a_3^2 + a_4^2)(b_1^2 + b_2^2 + b_3^2 + b_4^2) = c_1^2 + c_2^2 + c_3^2 + c_4^2',
-              reason: 'Hold with $c_1 = a_1 b_1 + a_2 b_2 + a_3 b_3 + a_4 b_4$, $c_2 = a_2 b_1 - a_1 b_2 - a_3 b_4 + a_4 b_3$, $c_3 = a_3 b_1 - a_1 b_3 + a_2 b_4 - a_4 b_2$, and $c_4 = a_4 b_1 - a_1 b_4 - a_2 b_3 + a_3 b_2$ (every cross term cancels on expansion).',
+              reason: 'Define $c_1 = a_1 b_1 + a_2 b_2 + a_3 b_3 + a_4 b_4$, $c_2 = a_2 b_1 - a_1 b_2 - a_3 b_4 + a_4 b_3$, $c_3 = a_3 b_1 - a_1 b_3 + a_2 b_4 - a_4 b_2$, and $c_4 = a_4 b_1 - a_1 b_4 - a_2 b_3 + a_3 b_2$; expanding both sides cancels every cross term.',
             },
             {
               math: '0 = 0^2 + 0^2 + 0^2 + 0^2,\\quad 1 = 1^2 + 0^2 + 0^2 + 0^2,\\quad 2 = 1^2 + 1^2 + 0^2 + 0^2',
@@ -2159,8 +2163,12 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Summing squares mod $m$ gives $m \\mid (b_1^2 + b_2^2 + b_3^2 + b_4^2)$, and the strict remainder bounds force $m m_1 < 4(m/2)^2 = m^2$, hence $m_1 < m$.',
             },
             {
-              math: 'm_1 = 0 \\implies b_1 = b_2 = b_3 = b_4 = 0 \\implies m \\mid a_1, a_2, a_3, a_4 \\implies m^2 \\mid mp \\implies m \\mid p \\; (\\bot \\text{ since } 1 < m < p)',
-              reason: 'Because $m$ is strictly between $1$ and the prime $p$, $m$ cannot divide $p$, forcing $1 \\le m_1 < m$.',
+              math: 'm_1 = 0 \\implies b_1 = b_2 = b_3 = b_4 = 0 \\implies m \\mid a_1, a_2, a_3, a_4',
+              reason: 'If $m_1 = 0$, every balanced remainder vanishes, meaning $m$ divides all four coordinates $a_1, a_2, a_3, a_4$.',
+            },
+            {
+              math: 'm^2 \\mid (a_1^2 + a_2^2 + a_3^2 + a_4^2) = mp \\implies m \\mid p \\; (\\bot \\text{ since } 1 < m < p) \\implies 1 \\le m_1 < m',
+              reason: 'Because $m$ lies strictly between $1$ and the prime $p$, $m$ cannot divide $p$, forcing $1 \\le m_1 < m$.',
             },
             {
               math: 'c_1 \\equiv b_1^2 + b_2^2 + b_3^2 + b_4^2 = m m_1 \\equiv 0 \\pmod{m}, \\qquad c_2 \\equiv b_2 b_1 - b_1 b_2 - b_3 b_4 + b_4 b_3 = 0 \\pmod{m}',

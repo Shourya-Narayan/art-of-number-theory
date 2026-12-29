@@ -218,13 +218,22 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       subtitle: 'for integers $a, b$ not both $0$; here $d\\mathbb{Z}$ denotes all integer multiples of $d$',
       rows: [
         {
-          badge: '(a)–(b)',
-          title: 'Bézout Minimum',
+          badge: '(a)',
+          title: 'Bézout Combination',
           highlight: true,
           parts: [
             { type: 'pill', math: 'd = \\gcd(a, b)', tone: 'blue' },
+            { type: 'connector', text: 'implies', tone: 'accent' },
+            { type: 'pill', math: '\\exists\\, x, y \\in \\mathbb{Z}:\\; ax + by = d', tone: 'green' },
+          ],
+        },
+        {
+          badge: '(b)',
+          title: 'Least Positive Value',
+          parts: [
+            { type: 'pill', math: 'd', tone: 'blue' },
             { type: 'connector', text: '=' },
-            { type: 'pill', math: '\\min\\{ax + by > 0 : x, y \\in \\mathbb{Z}\\} = ax_0 + by_0', tone: 'green' },
+            { type: 'pill', math: '\\min\\{ax + by > 0 : x, y \\in \\mathbb{Z}\\}', tone: 'green' },
           ],
         },
         {
@@ -301,7 +310,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               highlight: true,
             },
             {
-              math: '0 < r < d \\implies r \\text{ is a positive combination strictly below } d \\; (\\bot)',
+              math: '0 < r < d \\implies r \\in \\{ax + by > 0\\} \\text{ with } r < d \\; (\\bot)',
               reason: 'Contradicts $d$ being the Well-Ordering minimum.',
             },
             {
@@ -314,17 +323,17 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '3. Prove $d = \\gcd(a, b)$ and $\\{ax + by\\} = d\\mathbb{Z}$',
           lines: [
             {
-              math: '\\text{Any common divisor of } a, b \\text{ divides } \\underbrace{(ax_0 + by_0)}_{\\text{LHS}} = \\underbrace{d}_{\\text{RHS}}',
-              reason: 'Every common divisor of $a$ and $b$ divides $ax_0 + by_0 = d$ by linearity (Thm 1.5(g)).',
+              math: 'c \\mid a,\\; c \\mid b \\implies c \\mid (ax_0 + by_0) = d',
+              reason: 'Every common divisor $c$ of $a$ and $b$ divides $ax_0 + by_0 = d$ by linearity (Thm 1.5(g)).',
             },
             {
-              math: '\\text{Every common divisor divides } d > 0 \\implies \\text{every common divisor is } \\le d \\implies d = \\gcd(a, b)',
+              math: 'c \\mid d \\; (d > 0) \\implies c \\le |c| \\le d \\implies d = \\gcd(a, b)',
               reason: 'Size bound Thm 1.5(f) matches Def 1.6, proving $d$ is the greatest common divisor.',
               highlight: true,
             },
             {
-              math: 'd \\mid a, b \\implies \\{ax + by\\} \\subseteq d\\mathbb{Z}; \\qquad \\text{scaling } ax_0 + by_0 = d \\text{ gives } d\\mathbb{Z} \\subseteq \\{ax + by\\}',
-              reason: 'Every combination is a multiple of $d$, and multiplying $ax_0 + by_0 = d$ by any integer hits every multiple in $d\\mathbb{Z}$, proving $\\{ax + by\\} = d\\mathbb{Z}$.',
+              math: 'd \\mid a, b \\implies \\{ax + by\\} \\subseteq d\\mathbb{Z}; \\qquad kd = a(kx_0) + b(ky_0) \\implies d\\mathbb{Z} \\subseteq \\{ax + by\\}',
+              reason: 'Every combination is a multiple of $d$, and scaling $ax_0 + by_0 = d$ by any $k \\in \\mathbb{Z}$ hits every multiple in $d\\mathbb{Z}$, proving $\\{ax + by\\} = d\\mathbb{Z}$.',
             },
           ],
         },
@@ -343,7 +352,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Statement:',
-      subtitle: 'for integers $a, b, c$ (nonzero divisors)',
+      subtitle: 'for integers $a, b$ not both zero and $c \\in \\mathbb{Z}$ (with nonzero divisors)',
       rows: [
         {
           badge: '(a)',
@@ -443,8 +452,8 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Forward direction of (a) is immediate from Bézout (Thm 1.7).',
             },
             {
-              math: 'ax + by = 1,\\; c \\mid a,\\; c \\mid b \\implies c \\mid \\text{LHS} \\implies c \\mid 1 \\implies c = 1',
-              reason: 'Converse of (a): any positive common divisor $c$ divides $1$ (Thm 1.5(g, b)), so $\\gcd(a, b) = 1$.',
+              math: 'ax + by = 1,\\; c > 0,\\; c \\mid a,\\; c \\mid b \\implies c \\mid (ax + by) = 1 \\implies c = 1',
+              reason: 'Converse of (a): any positive common divisor $c$ divides $1$ (Thm 1.5(g, b)), forcing $c = 1$ and $\\gcd(a, b) = 1$.',
               highlight: true,
             },
             {
@@ -476,8 +485,8 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '3. Product divisibility (c) and order-free criterion (e)',
           lines: [
             {
-              math: 'a \\mid c \\implies \\frac{c}{a} \\in \\mathbb{Z}; \\qquad b \\mid c = a\\!\\left(\\frac{c}{a}\\right)',
-              reason: 'For (c), rewrite $c$ using the integer quotient $c/a$ and substitute into $b \\mid c$.',
+              math: 'a \\neq 0,\\; a \\mid c \\implies \\frac{c}{a} \\in \\mathbb{Z}; \\qquad b \\mid c = a\\!\\left(\\frac{c}{a}\\right)',
+              reason: 'For (c), since $a \\neq 0$ divides $c$, the quotient $c/a$ is an integer; substitute $c = a(c/a)$ into $b \\mid c$.',
             },
             {
               math: 'b \\mid a\\!\\left(\\frac{c}{a}\\right),\\; \\gcd(a, b) = 1 \\xrightarrow{\\text{(d)}} b \\mid \\frac{c}{a} \\implies ab \\mid a\\!\\left(\\frac{c}{a}\\right) = c',
@@ -485,11 +494,11 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               highlight: true,
             },
             {
-              math: 'd = \\gcd(a, b) = ax + by:\\; c \\mid a, b \\implies c \\mid \\text{LHS} \\implies c \\mid d',
+              math: 'd = \\gcd(a, b) = ax + by:\\; c \\mid a, b \\implies c \\mid (ax + by) = d',
               reason: 'Forward direction of (e) via Bézout (Thm 1.7) and Thm 1.5(g).',
             },
             {
-              math: 'd > 0,\\; (c \\mid a, b \\Rightarrow c \\mid d) \\implies c \\le |c| \\le d \\implies d = \\gcd(a, b)',
+              math: 'd > 0,\\; d \\mid a, b,\\; (c \\mid a, b \\Rightarrow c \\mid d) \\implies c \\le |c| \\le d \\implies d = \\gcd(a, b)',
               reason: 'Converse of (e): Thm 1.5(f) turns $c \\mid d$ into $c \\le d$, matching Def 1.6.',
             },
           ],
@@ -831,7 +840,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             { type: 'connector', text: 'imply', tone: 'accent' },
             { type: 'pill', math: '\\gcd(ab, c) = 1', tone: 'green' },
             { type: 'connector', text: ';' },
-            { type: 'pill', math: '\\gcd(a, b) = 1 \\Rightarrow \\gcd(a^m, b^n) = 1', tone: 'green' },
+            { type: 'pill', math: '\\gcd(a, b) = 1 \\Rightarrow \\gcd(a^m, b^n) = 1 \\; (m, n \\ge 1)', tone: 'green' },
           ],
         },
         {
@@ -1094,7 +1103,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '(a^n)^q - (b^n)^q = (a^n - b^n)\\bigl((a^n)^{q-1} + (a^n)^{q-2} b^n + \\dots + (b^n)^{q-1}\\bigr)',
-              reason: 'For $q \\ge 1$, $(a^n - b^n)$ divides $a^{qn} - b^{qn}$ (for $q = 0$, $a^0 - b^0 = 0$ is trivially divisible).',
+              reason: 'For $q \\ge 1$, $(a^n - b^n)$ divides $a^{qn} - b^{qn}$ (for $q = 0$, $a^0 - b^0 = 0 = (a^n - b^n) \\cdot 0$).',
             },
           ],
         },
@@ -1244,12 +1253,16 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               highlight: true,
             },
             {
-              math: '\\gcd(F_m, F_n) = \\gcd(F_{m - n}, F_n) = \\dots = \\gcd(F_{\\gcd(m, n)},\\; F_0) = F_{\\gcd(m, n)}',
-              reason: 'Repeated subtraction on $(m, n)$ performs Euclid’s Algorithm down to $(\\gcd(m, n), 0)$, with $F_0 = 0$.',
+              math: 'm \\ge n:\\; \\gcd(F_m, F_n) = \\gcd(F_{m - n}, F_n) = \\dots = \\gcd(F_{\\gcd(m, n)},\\; F_0) = F_{\\gcd(m, n)}',
+              reason: 'Assuming WLOG $m \\ge n$ (by symmetry), repeated subtraction on $(m, n)$ runs Euclid’s Algorithm down to $(\\gcd(m, n), 0)$, with $F_0 = 0$.',
             },
             {
-              math: 'm \\ge 3:\\; F_m \\mid F_n \\iff \\gcd(F_m, F_n) = F_m \\iff F_{\\gcd(m, n)} = F_m \\iff \\gcd(m, n) = m \\iff m \\mid n',
-              reason: 'Because $F_k$ is strictly increasing for $k \\ge 2$ ($F_2 = 1 < F_3 = 2 < 3 < \\dots$), equal values force equal indices.',
+              math: 'F_m \\mid F_n \\iff \\gcd(F_m, F_n) = F_m \\iff F_{\\gcd(m, n)} = F_m',
+              reason: 'Rewrite divisibility as a greatest common divisor condition and substitute $\\gcd(F_m, F_n) = F_{\\gcd(m, n)}$.',
+            },
+            {
+              math: 'm \\ge 3:\\; F_{\\gcd(m, n)} = F_m \\iff \\gcd(m, n) = m \\iff m \\mid n',
+              reason: 'Because $F_k$ is strictly increasing for $k \\ge 2$ and $F_m \\ge 2 > F_1 = F_2 = 1$, equal values force equal indices.',
             },
           ],
         },
@@ -1276,7 +1289,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Statement:',
-      subtitle: 'for integers $a, b, c, d, n$ (with nonzero $\\gcd$ pairs) and $P(x) \\in \\mathbb{Z}[x]$ of degree $m \\ge 0$',
+      subtitle: 'for integers $a, b, c, d, n$ (each $\\gcd$ pair not both zero) and nonzero $P(x) \\in \\mathbb{Z}[x]$ of degree $m \\ge 0$',
       rows: [
         {
           badge: '(a)',
@@ -1394,12 +1407,12 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'The constant terms $c_0 a^m$ cancel.',
             },
             {
-              math: '(an + b) = an - (-b) \\implies (an + b) \\mid \\bigl(a^m P(n) - R\\bigr)',
-              reason: 'In every term, $an - (-b) = an + b$ divides the difference of equal powers of $an$ and $-b$.',
+              math: 'a^m P(n) - R = (an + b) \\cdot Q \\qquad (Q \\in \\mathbb{Z})',
+              reason: 'In every term $k \\ge 1$, $(an)^k - (-b)^k$ factors out $an - (-b) = an + b$ (so the identity holds even if $an + b = 0$).',
               highlight: true,
             },
             {
-              math: '\\gcd(P(n),\\; an + b) \\mid a^m P(n) \\;\\land\\; \\gcd(P(n),\\; an + b) \\mid \\bigl(a^m P(n) - R\\bigr) \\implies \\gcd(P(n),\\; an + b) \\mid R',
+              math: 'd = \\gcd(P(n),\\; an + b) \\implies d \\mid a^m P(n) \\;\\land\\; d \\mid (an + b)Q \\implies d \\mid R',
               reason: 'Subtracting via Thm 1.5(g) proves (b)(i).',
             },
             {
@@ -1531,8 +1544,8 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               highlight: true,
             },
             {
-              math: 'k = 1 \\implies b = r_0 \\ge F_{n+1}; \\qquad k = 0 \\implies a = r_{-1} \\ge F_{n+2}',
-              reason: 'Evaluate at the top two indices to finish the Fibonacci lower bound.',
+              math: 'r_j \\ge F_{n+1-j} \\; (-1 \\le j \\le n - 1) \\implies b = r_0 \\ge F_{n+1},\\quad a = r_{-1} \\ge F_{n+2}',
+              reason: 'The invariant holds for every index down to $j = 0$ and $j = -1$ (including $n = 2$, where $r_0 \\ge F_3$ already came from Step 1).',
             },
           ],
         },

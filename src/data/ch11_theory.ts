@@ -195,7 +195,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $P(n) \\in \\mathbb{Z}[n]$ be a polynomial of even degree $2d$ with positive leading coefficient. Suppose on an integer residue class $n \\equiv r \\pmod{m}$ there exists an integer-valued expression $Q(n)$ (meaning $Q(n) \\in \\mathbb{Z}$ for all $n \\equiv r \\pmod{m}$) and a threshold $N_0 \\in \\mathbb{Z}_{>0}$ such that\n$$Q(n)^2 < P(n) < \\bigl(Q(n) + 1\\bigr)^2 \\qquad \\text{for all } n \\ge N_0 \\text{ with } n \\equiv r \\pmod{m}.$$\nThen $P(n)$ cannot be a perfect square for any $n \\ge N_0$ in that residue class, reducing all nonnegative integer solutions in that class to the finite search $0 \\le n < N_0$ (for negative integers $n$, apply the same bound to $P(-n)$ for $n \\ge M_0$).',
     keyIdea:
-      'Rather than guessing the bracketing polynomial $Q(n)$, expand $\\sqrt{P(n)}$ formally around $n = \\infty$ via the binomial series to read off the leading terms of $\\sqrt{P(n)}$. If a fractional term such as $n/2$ appears, split $n$ by its residue modulo the denominator so $Q(n)$ remains an integer.',
+      'Expanding $\\sqrt{P(n)}$ formally around $n = \\infty$ via the binomial series exposes the exact leading polynomial terms of the bracketing expression $Q(n)$. Whenever a fractional term such as $n/2$ appears, splitting $n$ by its residue modulo the denominator keeps $Q(n)$ an integer.',
     steps: [
       {
         label: '1. No Integer Square Fits Between Consecutive Squares',
@@ -223,9 +223,9 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '2. How to Find Q(n) Without Guessing: Binomial Expansion',
+        label: '2. Finding Q(n) Systematically via Binomial Expansion',
         whyMove:
-          'Instead of guessing $Q(n)$ by trial, expand $\\sqrt{P(n)}$ formally around $n = \\infty$ via the binomial series $(1 + u)^{1/2} = 1 + \\frac{1}{2}u - \\frac{1}{8}u^2 + \\dots$ to read off the exact leading polynomial terms.',
+          'Expanding $\\sqrt{P(n)}$ formally around $n = \\infty$ via the binomial series $(1 + u)^{1/2} = 1 + \\frac{1}{2}u - \\frac{1}{8}u^2 + \\dots$ reads off the exact leading polynomial terms that bracket $\\sqrt{P(n)}$.',
         lines: [
           {
             math: '\\sqrt{n^6 + n^4 + 1} = n^3\\left(1 + \\frac{1}{n^2} + \\frac{1}{n^6}\\right)^{1/2} = n^3\\left(1 + \\frac{1}{2n^2} - \\frac{1}{8n^4} + \\dots\\right) = n^3 + \\frac{n}{2} - \\frac{1}{8n} + \\dots',
@@ -513,8 +513,12 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
                 reason: 'Clearing denominators by $s^2$ turns the stereographic formulas into integer ratios sharing denominator $s^2 + t^2$.',
               },
               {
-                math: 'd := \\gcd(s^2 - t^2,\\; s^2 + t^2) \\implies d \\mid 2s^2,\\; d \\mid 2t^2 \\xrightarrow{\\gcd(s, t) = 1} d \\mid 2 \\implies d = 1 \\iff s \\not\\equiv t \\pmod{2}',
-                reason: 'If $s$ and $t$ were both odd, canceling $d = 2$ would make $x = st$ odd and $y = (s^2 - t^2)/2$ even, violating $x$ even and $y$ odd.',
+                math: 'd := \\gcd(s^2 - t^2,\\; s^2 + t^2) \\implies d \\mid 2s^2,\\; d \\mid 2t^2 \\xrightarrow{\\gcd(s, t) = 1} d \\mid 2',
+                reason: 'Any common divisor $d$ of $s^2 - t^2$ and $s^2 + t^2$ divides both their sum $2s^2$ and difference $2t^2$, so $\\gcd(s, t) = 1$ forces $d \\mid 2$.',
+              },
+              {
+                math: 'd = 1 \\iff s \\not\\equiv t \\pmod{2}',
+                reason: 'If $s$ and $t$ were both odd, canceling $d = 2$ would make $x = st$ odd and $y = (s^2 - t^2)/2$ even, violating $x$ even and $y$ odd; hence $d = 1$ requires opposite parity.',
               },
               {
                 math: '(x, y, z) = (2st,\\; s^2 - t^2,\\; s^2 + t^2) \\qquad \\bigl(s > t \\ge 1,\\; \\gcd(s, t) = 1,\\; s \\not\\equiv t \\pmod{2}\\bigr)',
@@ -565,7 +569,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
                 reason: 'Adding and subtracting the conjugate factors isolates $2y$ and $2x$ as multiples of any common Gaussian prime $\\pi$.',
               },
               {
-                math: '\\exists\\, r, s \\in \\mathbb{Z} : rx + sy = 1 \\implies \\pi \\mid (2rx + 2sy) = 2 \\implies N(\\pi) \\mid N(2) = 4',
+                math: '\\exists\\, m, n \\in \\mathbb{Z} : mx + ny = 1 \\implies \\pi \\mid (2mx + 2ny) = 2 \\implies N(\\pi) \\mid N(2) = 4',
                 reason: 'Bézout’s identity for $\\gcd(x, y) = 1$ forces $\\pi \\mid 2$, so its integer norm $N(\\pi) > 1$ must be divisible by $2$.',
               },
               {
@@ -578,7 +582,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
               '\\pi \\mid (y + ix) \\text{ and } \\pi \\mid (y - ix) \\implies \\pi \\mid 2y,\\; \\pi \\mid 2ix \\xrightarrow{\\gcd(x, y) = 1} \\pi \\mid 2',
               'N(\\pi) \\mid N(2) = 4 \\implies 2 \\mid N(\\pi) \\mid N(y + ix) = z^2 \\; (\\bot \\text{ since } z \\text{ is odd})',
             ],
-            note: 'Any common Gaussian prime $\\pi$ of $y + ix$ and $y - ix$ divides $2y$ and $(-i)(2ix) = 2x$. Since $ax + by = 1$ for integers $a, b$, this gives $\\pi \\mid 2$, so $2 \\mid N(\\pi) \\mid z^2$, contradicting that $z$ is odd. Thus $y + ix$ and $y - ix$ are coprime in $\\mathbb{Z}[i]$.',
+            note: 'Any common Gaussian prime $\\pi$ of $y + ix$ and $y - ix$ divides $2y$ and $(-i)(2ix) = 2x$. Since $mx + ny = 1$ for integers $m, n$, this gives $\\pi \\mid 2$, so $2 \\mid N(\\pi) \\mid z^2$, contradicting that $z$ is odd. Thus $y + ix$ and $y - ix$ are coprime in $\\mathbb{Z}[i]$.',
             isKeyManipulation: true,
             tag: 'gauss-coprime',
             chips: [{ text: 'gcd(y + ix, y − ix) = 1 in ℤ[i]', tone: 'green', tag: 'gauss-coprime' }],
@@ -664,7 +668,8 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Divisibility by 5 and Combined Factor 60 | xyz',
         math: [
-          '5 \\nmid x_0, y_0 \\implies x_0^2, y_0^2 \\equiv 1 \\text{ or } 4 \\pmod{5} \\implies x_0^2 + y_0^2 \\equiv 0, 2, \\text{ or } 3 \\pmod{5} \\implies z_0^2 \\equiv 0 \\pmod{5} \\implies 5 \\mid z_0',
+          '5 \\nmid x_0, y_0 \\implies x_0^2, y_0^2 \\equiv 1 \\text{ or } 4 \\pmod{5} \\implies x_0^2 + y_0^2 \\equiv 0, 2, \\text{ or } 3 \\pmod{5}',
+          'z_0^2 \\bmod 5 \\in \\{0, 1, 4\\} \\implies z_0^2 \\equiv 0 \\pmod{5} \\implies 5 \\mid z_0',
           '\\gcd(3, 4, 5) = 1 \\implies 3 \\cdot 4 \\cdot 5 = 60 \\mid x_0 y_0 z_0 \\mid d^3 x_0 y_0 z_0 = xyz',
         ],
         note: 'Because $2$ and $3$ are non-squares modulo $5$, assuming $5 \\nmid x_0 y_0$ forces $x_0^2 + y_0^2 \\equiv 1 + 4 \\equiv 0 \\pmod{5}$, hence $5 \\mid z_0$. Combining $3, 4, 5$ yields $60 \\mid xyz$, sharp at $(3, 4, 5)$.',
@@ -715,17 +720,21 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
             reason: 'By the Well-Ordering Principle, any nonempty set of positive solutions contains one with smallest positive $z_0$.',
           },
           {
-            math: '\\gcd(x_0, y_0) > 1 \\implies \\gcd(x_0, y_0)^4 \\mid z_0^2 \\implies \\gcd(x_0, y_0)^2 \\mid z_0 \\implies \\left(\\frac{x_0}{\\gcd(x_0, y_0)}\\right)^4 + \\left(\\frac{y_0}{\\gcd(x_0, y_0)}\\right)^4 = \\left(\\frac{z_0}{\\gcd(x_0, y_0)^2}\\right)^2 \\; (\\bot)',
-            reason: 'Dividing out $\\gcd(x_0, y_0) > 1$ shrinks $z_0$ strictly, contradicting minimality and forcing $\\gcd(x_0, y_0) = 1$.',
+            math: 'd := \\gcd(x_0, y_0) > 1 \\implies d^4 \\mid z_0^2 \\implies d^2 \\mid z_0',
+            reason: 'If $d = \\gcd(x_0, y_0)$ exceeded $1$, then $d^4$ would divide $x_0^4 + y_0^4 = z_0^2$, forcing $d^2 \\mid z_0$.',
+          },
+          {
+            math: '\\left(\\frac{x_0}{d}\\right)^4 + \\left(\\frac{y_0}{d}\\right)^4 = \\left(\\frac{z_0}{d^2}\\right)^2, \\qquad \\frac{z_0}{d^2} < z_0 \\; (\\bot)',
+            reason: 'Dividing out $d^4$ yields a positive solution with strictly smaller $z$-coordinate, contradicting minimality and forcing $\\gcd(x_0, y_0) = 1$.',
             highlight: true,
           },
           {
-            math: '(x_0^2, y_0^2, z_0) \\text{ is a primitive Pythagorean triple; by symmetry assume } 2 \\mid x_0,\\; 2 \\nmid y_0,\\; 2 \\nmid z_0',
-            reason: 'Definition 11.5 rules out two odd legs modulo $4$, so one leg is even and symmetry lets us place the even leg on $x_0^2$.',
+            math: '(x_0^2, y_0^2, z_0) \\text{ primitive PPT}, \\qquad 2 \\mid x_0,\\; 2 \\nmid y_0,\\; 2 \\nmid z_0',
+            reason: 'Definition 11.5 rules out two odd legs modulo $4$, so one leg of the primitive Pythagorean triple $(x_0^2, y_0^2, z_0)$ is even; by symmetry take $2 \\mid x_0$.',
           },
         ],
         math: [
-          '\\gcd(x_0, y_0) > 1 \\implies \\gcd(x_0, y_0)^2 \\mid z_0 \\implies \\left(\\frac{x_0}{\\gcd(x_0, y_0)},\\; \\frac{y_0}{\\gcd(x_0, y_0)},\\; \\frac{z_0}{\\gcd(x_0, y_0)^2}\\right) \\text{ smaller } (\\bot)',
+          'd := \\gcd(x_0, y_0) > 1 \\implies d^2 \\mid z_0 \\implies \\left(\\frac{x_0}{d},\\; \\frac{y_0}{d},\\; \\frac{z_0}{d^2}\\right) \\text{ solves } x^4 + y^4 = z^2 \\text{ with } \\frac{z_0}{d^2} < z_0 \\; (\\bot)',
         ],
         note: 'By Well-Ordering, choose $(x_0, y_0, z_0) \\in (\\mathbb{Z}_{>0})^3$ minimizing $z_0$. Minimality forces $\\gcd(x_0, y_0) = 1$, so $(x_0^2, y_0^2, z_0)$ is a primitive Pythagorean triple. By symmetry between $x_0$ and $y_0$, assume $x_0$ is even.',
         tag: 'outer',
@@ -779,7 +788,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         math: [
           't^2 + y_0^2 = s^2 \\implies t = 2uv, \\qquad y_0 = u^2 - v^2, \\qquad s = u^2 + v^2 \\qquad (\\gcd(u, v) = 1)',
         ],
-        note: 'Since $\\gcd(t, s) = 1$ and $t$ is even, $(t, y_0, s)$ is again a primitive Pythagorean triple with $u > v \\ge 1$. Because $uv = t/2$ is a positive square with $\\gcd(u, v) = 1$, Lemma 11.6 forces $u = x_1^2$ and $v = y_1^2$ with $x_1, y_1 \\in \\mathbb{Z}_{>0}$.',
+        note: 'Rewriting $y_0^2 = s^2 - t^2$ as $t^2 + y_0^2 = s^2$ promotes the outer parameter $s$ into the hypotenuse of an inner primitive right triangle. Applying Euclid’s formula once more splits $t/2$ into the coprime product $uv$, locking $u = x_1^2$ and $v = y_1^2$ as positive integer squares.',
         isKeyManipulation: true,
         tag: 'ppt2',
         chips: [
@@ -824,13 +833,13 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         summary: 'Give an alternative descent proving no integer right triangle has square area (a⁴ − b⁴ = c²), which yields the FLT n = 4 corollary w⁴ + y⁴ = x⁴ (though not the stronger x⁴ + y⁴ = z²).',
         steps: [
           {
-            label: '1. Reduce a minimal square-area right triangle to x⁴ − y⁴ = z²',
+            label: '1. Reduce a minimal square-area right triangle to a⁴ − b⁴ = c²',
             whyMove:
-              'Start from an integer right triangle of square area minimizing hypotenuse $z$: dividing out $d = \\gcd(X, Y, Z)$ divides the area by $d^2$, so the minimal triangle is primitive and Lemma 11.6 converts $\\operatorname{Area} = st(s^2 - t^2) = w^2$ into $a^4 - b^4 = c^2$.',
+              'Start from an integer right triangle $(X, Y, Z)$ of square area minimizing hypotenuse $Z$: dividing out $d = \\gcd(X, Y, Z)$ divides the area by $d^2$, so the minimal triangle is primitive and Lemma 11.6 converts $\\operatorname{Area} = st(s^2 - t^2) = w^2$ into $a^4 - b^4 = c^2$.',
             lines: [
               {
                 math: '(X, Y, Z) = d(X_0, Y_0, Z_0),\\; \\frac{1}{2}XY = W^2 \\implies \\frac{1}{2}X_0 Y_0 = \\left(\\frac{W}{d}\\right)^2 \\implies d = 1',
-                reason: 'Scaling down by $d > 1$ produces a smaller square-area right triangle, so minimality of $z$ forces primitivity.',
+                reason: 'Scaling down by $d > 1$ produces a smaller square-area right triangle, so minimality of $Z$ forces primitivity.',
               },
               {
                 math: '(X, Y, Z) = (2st,\\; s^2 - t^2,\\; s^2 + t^2) \\implies \\operatorname{Area} = st(s^2 - t^2) = w^2 \\quad \\bigl(\\gcd(s, t) = 1,\\; s \\not\\equiv t \\pmod{2}\\bigr)',
@@ -846,7 +855,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
               '\\text{Primitive } (2st, s^2 - t^2, s^2 + t^2):\\; \\text{Area} = st(s^2 - t^2) = w^2 \\; (\\gcd(s,t)=1,\\; s \\not\\equiv t \\pmod{2})',
               '\\implies s = a^2,\\; t = b^2,\\; s^2 - t^2 = c^2 \\implies a^4 - b^4 = c^2 \\quad (\\gcd(a,b)=1,\\; a \\not\\equiv b \\pmod{2})',
             ],
-            note: 'Choose an integer right triangle of square area minimizing hypotenuse $z$: dividing out $d = \\gcd(X, Y, Z)$ divides the area by $d^2$, so the minimal triangle is primitive. Since $s, t, s^2 - t^2$ are pairwise coprime, Lemma 11.6 makes each a square, yielding $a^4 - b^4 = c^2$.',
+            note: 'Choose an integer right triangle $(X, Y, Z)$ of square area minimizing hypotenuse $Z$: dividing out $d = \\gcd(X, Y, Z)$ divides the area by $d^2$, so the minimal triangle is primitive. Since $s, t, s^2 - t^2$ are pairwise coprime, Lemma 11.6 makes each a square, yielding $a^4 - b^4 = c^2$.',
             isKeyManipulation: true,
             tag: 'area-link',
             chips: [{ text: 'Area = w² ⇒ a⁴ − b⁴ = c²', tone: 'blue', tag: 'area-link' }],
@@ -885,8 +894,8 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
                 reason: 'Since $u, v$ are odd with $v > u$ and $b$ is even, $(e, f, a)$ is an integer right triangle with square area $(b/2)^2$.',
               },
               {
-                math: '1 \\le a < a^4 + b^4 = s^2 + t^2 = z \\; (\\bot \\text{ to minimality of } z) \\implies \\text{no integer right } \\triangle \\text{ has square area}',
-                reason: 'The new hypotenuse $a$ is strictly smaller than $z = s^2 + t^2$, closing the infinite descent.',
+                math: '1 \\le a < a^4 + b^4 = s^2 + t^2 = Z \\; (\\bot \\text{ to minimality of } Z) \\implies \\text{no integer right } \\triangle \\text{ has square area}',
+                reason: 'The new hypotenuse $a$ is strictly smaller than $Z = s^2 + t^2$, closing the infinite descent.',
                 highlight: true,
               },
               {
@@ -896,9 +905,9 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
             ],
             math: [
               'e := \\frac{v + u}{2},\\; f := \\frac{v - u}{2} \\in \\mathbb{Z}_{>0} \\implies e^2 + f^2 = \\frac{v^2 + u^2}{2} = a^2,\\; \\frac{1}{2}ef = \\frac{v^2 - u^2}{8} = \\left(\\frac{b}{2}\\right)^2',
-              '1 \\le a < a^4 + b^4 = s^2 + t^2 \\le z \\; (\\bot); \\qquad w^4 + y^4 = x^4 \\implies \\triangle(x^4 - y^4,\\; 2x^2 y^2,\\; x^4 + y^4) \\text{ has area } (xyw^2)^2',
+              '1 \\le a < a^4 + b^4 = s^2 + t^2 = Z \\; (\\bot); \\qquad w^4 + y^4 = x^4 \\implies \\triangle(x^4 - y^4,\\; 2x^2 y^2,\\; x^4 + y^4) \\text{ has area } (xyw^2)^2',
             ],
-            note: 'Then $(e, f, a)$ is a smaller integer right triangle with square area $(b/2)^2$ and hypotenuse $a < s^2 + t^2 \\le z$, contradicting minimality. Hence no integer right triangle has square area, and any solution to $w^4 + y^4 = x^4$ would produce the square-area triangle $(x^4 - y^4, 2x^2 y^2, x^4 + y^4)$, proving FLT for $n = 4$.',
+            note: 'Then $(e, f, a)$ is a smaller integer right triangle with square area $(b/2)^2$ and hypotenuse $a < s^2 + t^2 = Z$, contradicting minimality. Hence no integer right triangle has square area, and any solution to $w^4 + y^4 = x^4$ would produce the square-area triangle $(x^4 - y^4, 2x^2 y^2, x^4 + y^4)$, proving FLT for $n = 4$.',
             tag: 'area-desc',
             chips: [{ text: 'No integer right △ has square area', tone: 'gold', tag: 'area-desc' }],
           },
@@ -1032,7 +1041,8 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Minimal-Norm Descent Shrinks x² + y² + z² by p²',
         math: [
-          'x = p x_1,\\; y = p y_1 \\implies p^2(x_1^2 + y_1^2) = p z^2 \\implies p \\mid z \\implies z = p z_1 \\implies x_1^2 + y_1^2 = p z_1^2',
+          'x = p x_1,\\; y = p y_1 \\implies p^2(x_1^2 + y_1^2) = p z^2 \\implies p \\mid z^2 \\implies p \\mid z',
+          'z = p z_1 \\implies p(x_1^2 + y_1^2) = p^2 z_1^2 \\implies x_1^2 + y_1^2 = p z_1^2',
         ],
         note: 'Taking a nonzero solution minimizing $x^2 + y^2 + z^2 > 0$ produces another nonzero solution $(x_1, y_1, z_1)$ with strictly smaller norm $(x^2 + y^2 + z^2)/p^2$, a contradiction.',
         isKeyManipulation: true,
@@ -1187,8 +1197,8 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'Assume for contradiction that $y \\ge 1$, hold $y$ fixed to treat $x$ as one root of a monic quadratic $f(t)$, and extract the companion root $z$ via Vieta’s sum (for integrality) and product (for magnitude control).',
         lines: [
           {
-            math: 'x^2 - (ky)x + (y^2 - k) = 0 \\implies f(t) := t^2 - (ky)\\,t + (y^2 - k) = (t - x)(t - z)',
-            reason: 'Because $f(t)$ is monic with integer coefficients and one integer root $x$, its companion root $z$ is uniquely defined.',
+            math: 'f(t) := t^2 - (ky)\\,t + (y^2 - k), \\qquad f(x) = 0 \\implies f(t) = (t - x)(t - z)',
+            reason: 'Holding $y$ fixed turns $x^2 + y^2 = k(xy + 1)$ into a monic integer quadratic $f(t)$ with root $x$, uniquely defining a companion root $z$.',
           },
           {
             math: 'z = ky - x \\in \\mathbb{Z}, \\qquad xz = y^2 - k \\implies z = \\frac{y^2 - k}{x}, \\qquad z^2 + y^2 = k(zy + 1)',
@@ -1269,7 +1279,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           {
             label: '1. Assume k is not a square and minimize x + y in positive integers',
             whyMove:
-              'Instead of adjoining the boundary $y = 0$, argue by contradiction inside the strictly positive domain $\\mathbb{Z}_{>0}^2$: assume $k$ is not a square and pick a positive solution $(x, y)$ minimizing $x + y$.',
+              'We can also stay strictly inside $\\mathbb{Z}_{>0}^2$ by assuming for contradiction that $k$ is not a square: that assumption blocks the boundary $z = 0$ directly when we minimize $x + y$ over positive pairs.',
             lines: [
               {
                 math: '\\text{Assume } k \\neq m^2 \\; (\\forall\\, m \\in \\mathbb{Z}), \\qquad \\mathcal{S}_k^+ := \\bigl\\{(x, y) \\in \\mathbb{Z}_{>0}^2 : x^2 + y^2 = k(xy + 1)\\bigr\\} \\neq \\varnothing',
@@ -1284,7 +1294,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
             math: [
               '\\text{Assume } k \\text{ is not a perfect square}, \\qquad (x, y) \\in \\mathbb{Z}_{>0}^2 \\text{ minimizes } x + y \\; (x \\ge y \\ge 1)',
             ],
-            note: 'Instead of adjoining the boundary $y = 0$, argue by contradiction inside $\\mathbb{Z}_{>0}^2$ itself. Since the given pair $(a, b)$ lies in $\\mathbb{Z}_{>0}^2$, the Well-Ordering Principle yields a positive solution $(x, y)$ minimizing $x + y$, and by symmetry we may assume $x \\ge y \\ge 1$.',
+            note: 'Arguing by contradiction directly inside $\\mathbb{Z}_{>0}^2$ avoids introducing the boundary $y = 0$. Since the given pair $(a, b)$ lies in $\\mathbb{Z}_{>0}^2$, the Well-Ordering Principle yields a positive solution $(x, y)$ minimizing $x + y$, and by symmetry we may assume $x \\ge y \\ge 1$.',
             tag: 'thm-11.11-alt1',
           },
           {
@@ -1451,7 +1461,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           '\\alpha := x_1 + y_1\\sqrt{d},\\; \\bar{\\alpha} := x_1 - y_1\\sqrt{d}: \\quad x_{n+1} + y_{n+1}\\sqrt{d} = (x_n + y_n\\sqrt{d})(x_1 + y_1\\sqrt{d}) \\implies \\begin{pmatrix} x_{n+1} \\\\ y_{n+1} \\end{pmatrix} = \\begin{pmatrix} x_1 & dy_1 \\\\ y_1 & x_1 \\end{pmatrix}\\begin{pmatrix} x_n \\\\ y_n \\end{pmatrix}',
           '\\alpha + \\bar{\\alpha} = 2x_1,\\; \\alpha\\bar{\\alpha} = 1 \\implies t^2 - 2x_1 t + 1 = 0 \\implies z_{n+1} = 2x_1 z_n - z_{n-1}',
         ],
-        note: 'Expanding $(x_n + y_n\\sqrt{d})(x_1 + y_1\\sqrt{d}) = (x_1 x_n + d y_1 y_n) + (y_1 x_n + x_1 y_n)\\sqrt{d}$ yields the matrix recurrence directly. Moreover, $x_n = (\\alpha^n + \\bar{\\alpha}^n)/2$ and $y_n = (\\alpha^n - \\bar{\\alpha}^n)/(2\\sqrt{d})$.\n\nBecause both sequences are linear combinations of $\\alpha^n$ and $\\bar{\\alpha}^n$, each obeys $z_{n+1} = 2x_1 z_n - z_{n-1}$. Existence of $(x_1, y_1)$ for every nonsquare $d > 1$ is proved constructively via continued fractions in Theorem 11.16.',
+        note: 'Expanding $(x_n + y_n\\sqrt{d})(x_1 + y_1\\sqrt{d}) = (x_1 x_n + d y_1 y_n) + (y_1 x_n + x_1 y_n)\\sqrt{d}$ yields the matrix recurrence directly. Moreover, $x_n = (\\alpha^n + \\bar{\\alpha}^n)/2$ and $y_n = (\\alpha^n - \\bar{\\alpha}^n)/(2\\sqrt{d})$.\n\nBecause both sequences are linear combinations of $\\alpha^n$ and $\\bar{\\alpha}^n$, each obeys $z_{n+1} = 2x_1 z_n - z_{n-1}$. Existence of $(x_1, y_1)$ for every nonsquare $d > 1$ is established constructively in Theorem 11.16 via continued fractions.',
         isKeyManipulation: true,
         tag: 'thm-11.14-rec',
         chips: [{ text: 'Matrix step & zₙ₊₁ = 2x₁ zₙ − zₙ₋₁', tone: 'gold' }],
@@ -1528,7 +1538,8 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          '1 < x + y\\sqrt{d} < \\alpha \\; (x^2 - d y^2 = +1) \\implies u_0 + v_0\\sqrt{d} := \\alpha(x - y\\sqrt{d}) \\text{ has } 1 < u_0 + v_0\\sqrt{d} < \\alpha,\\; u_0^2 - d v_0^2 = -1 \\; (\\bot)',
+          '\\text{Suppose } 1 < x + y\\sqrt{d} < \\alpha \\; (x^2 - d y^2 = +1); \\qquad u_0 + v_0\\sqrt{d} := \\alpha(x - y\\sqrt{d})',
+          '1 < u_0 + v_0\\sqrt{d} < \\alpha, \\qquad u_0^2 - d v_0^2 = -1 \\implies u_0, v_0 \\ge 1 \\; (\\bot)',
         ],
         note: 'Since $u_0 + v_0\\sqrt{d} > 1$ and $u_0^2 - d v_0^2 = -1$ force $-1 < u_0 - v_0\\sqrt{d} < 0$, adding and subtracting yields $u_0 > 0$ and $v_0 > 0$, contradicting minimality of $\\alpha$ among $-1$ solutions; thus $\\alpha$ precedes every $+1$ solution as well.',
         isKeyManipulation: true,
@@ -1544,8 +1555,12 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'Bracket any positive $\\pm 1$ solution $x + y\\sqrt{d}$ between consecutive powers $\\alpha^m$ and $\\alpha^{m+1}$, multiply by the integral inverse $\\alpha^{-m}$, and match the norm sign to the parity of $m$.',
         lines: [
           {
-            math: '\\alpha^m \\le x + y\\sqrt{d} < \\alpha^{m+1} \\implies u_0 + v_0\\sqrt{d} := (x + y\\sqrt{d})\\alpha^{-m} \\in \\mathbb{Z}[\\sqrt{d}], \\quad 1 \\le u_0 + v_0\\sqrt{d} < \\alpha,\\; u_0^2 - d v_0^2 = \\pm 1',
-            reason: 'Because $\\alpha^{-1} = -u_1 + v_1\\sqrt{d} \\in \\mathbb{Z}[\\sqrt{d}]$, dividing by $\\alpha^m$ lands an integral $\\pm 1$ unit inside $[1, \\alpha)$.',
+            math: '\\exists\\, m \\ge 1:\\; \\alpha^m \\le x + y\\sqrt{d} < \\alpha^{m+1}',
+            reason: 'Since $\\alpha > 1$, the strictly increasing powers $\\alpha^m$ partition $[\\alpha, \\infty)$ and bracket $x + y\\sqrt{d}$ between two consecutive powers.',
+          },
+          {
+            math: 'u_0 + v_0\\sqrt{d} := (x + y\\sqrt{d})\\alpha^{-m} \\in \\mathbb{Z}[\\sqrt{d}], \\qquad 1 \\le u_0 + v_0\\sqrt{d} < \\alpha, \\qquad u_0^2 - d v_0^2 = \\pm 1',
+            reason: 'Because $\\alpha^{-1} = -u_1 + v_1\\sqrt{d} \\in \\mathbb{Z}[\\sqrt{d}]$, multiplying by $\\alpha^{-m}$ lands an integral $\\pm 1$ unit inside $[1, \\alpha)$.',
           },
           {
             math: 'u_0 + v_0\\sqrt{d} > 1 \\implies u_0, v_0 \\ge 1 \\text{ with } u_0 + v_0\\sqrt{d} < \\alpha \\; (\\bot \\text{ to Step 2}) \\implies u_0 + v_0\\sqrt{d} = 1 \\implies x + y\\sqrt{d} = \\alpha^m',
@@ -1799,7 +1814,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           '\\frac{a}{b} = [a_0; a_1, \\dots, a_k] = \\frac{p_k}{q_k} \\;\\text{ with }\\; x - \\frac{a}{b} = \\frac{(-1)^k \\theta}{b^2} \\quad \\left(0 < \\theta < \\frac{1}{2}\\right)',
           'x = \\frac{\\omega p_k + p_{k-1}}{\\omega q_k + q_{k-1}} \\implies \\omega = \\frac{1}{\\theta} - \\frac{q_{k-1}}{b} > 2 - 1 = 1 \\implies x = [a_0; \\dots, a_k, \\omega]',
         ],
-        note: 'If $x = a/b$, then $a/b$ is trivially a convergent of $x$. Otherwise expand $a/b = [a_0; a_1, \\dots, a_k]$, adjusting the parity of $k$ via $[\\dots, a_k] = [\\dots, a_k - 1, 1]$ so $(-1)^k$ matches the sign of $x - a/b$, giving $0 < \\theta < 1/2$.\n\nHere $0 \\le q_{k-1} \\le q_k = b$, with equality only at $k = 1, b = 1$. Solving $x = (\\omega p_k + p_{k-1})/(\\omega q_k + q_{k-1})$ for $p_k/q_k = a/b$ yields $\\omega = 1/\\theta - q_{k-1}/b > 2 - 1 = 1$, so expanding $\\omega$ exhibits $a/b$ as a convergent of $x$.',
+        note: 'If $x = a/b$, then $a/b$ is the final convergent of its own finite continued fraction. Otherwise expand $a/b = [a_0; a_1, \\dots, a_k]$, adjusting the parity of $k$ via $[\\dots, a_k] = [\\dots, a_k - 1, 1]$ so $(-1)^k$ matches the sign of $x - a/b$, giving $0 < \\theta < 1/2$.\n\nHere $0 \\le q_{k-1} \\le q_k = b$, with equality only at $k = 1, b = 1$. Solving $x = (\\omega p_k + p_{k-1})/(\\omega q_k + q_{k-1})$ for $p_k/q_k = a/b$ yields $\\omega = 1/\\theta - q_{k-1}/b > 2 - 1 = 1$, so expanding $\\omega$ exhibits $a/b$ as a convergent of $x$.',
         isKeyManipulation: true,
         tag: 'thm-11.19-leg',
         chips: [{ text: '|x − a/b| < 1/(2b²) ⇒ convergent', tone: 'gold' }],
@@ -1848,7 +1863,8 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
         label: '2. Norm Identity pₖ² − d qₖ² = (−1)ᵏ⁺¹ Qₖ₊₁',
         math: [
           '\\sqrt{d} = \\frac{\\alpha_{k+1} p_k + p_{k-1}}{\\alpha_{k+1} q_k + q_{k-1}} \\implies p_k^2 - d q_k^2 = (-1)^{k+1} Q_{k+1}',
-          'k \\ge 1:\\; Q_k = 1 \\iff P_k = a_0,\\; a_k = 2a_0 \\iff \\alpha_{k+1} = \\alpha_1 \\iff L \\mid k \\implies p_{L-1}^2 - d q_{L-1}^2 = (-1)^L',
+          'k \\ge 1:\\; Q_k = 1 \\iff P_k = a_0,\\; a_k = 2a_0 \\iff \\alpha_{k+1} = \\alpha_1 \\iff L \\mid k',
+          'k = L \\implies Q_L = 1 \\implies p_{L-1}^2 - d q_{L-1}^2 = (-1)^L',
         ],
         note: 'Equating the rational and $\\sqrt{d}$-parts of $\\sqrt{d}(\\alpha_{k+1} q_k + q_{k-1}) = \\alpha_{k+1} p_k + p_{k-1}$ and substituting $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$ yields the norm identity $p_k^2 - d q_k^2 = (-1)^{k+1} Q_{k+1}$.\n\nFor $k \\ge 1$, $\\alpha_k = (\\sqrt{d} + P_k)/Q_k$ is reduced, meaning its conjugate $(-\\sqrt{d} + P_k)/Q_k$ lies in $(-1, 0)$. Hence $Q_k = 1 \\iff \\sqrt{d} - 1 < P_k < \\sqrt{d} \\iff P_k = a_0 \\iff a_k = 2a_0 \\iff \\alpha_{k+1} = 1/(\\sqrt{d} - a_0) = \\alpha_1 \\iff L \\mid k$.',
         isKeyManipulation: true,
@@ -1902,7 +1918,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
     source: 'Burton §13.3 Thm 13.5 (Sums of Three Squares)',
     priority: 'essential',
     statement:
-      'No positive integer of the form $n = 4^a(8b + 7)$ ($a, b \\in \\mathbb{Z}_{\\ge 0}$) can be written as a sum of three integer squares $x^2 + y^2 + z^2$. Conversely, by **Legendre’s Three-Square Theorem** (1798), every nonnegative integer $n$ not of the form $4^a(8b + 7)$ is a sum of three integer squares, explaining precisely why Lagrange’s Four-Square Theorem (Thm 11.17) requires four squares.',
+      'No positive integer of the form $n = 4^a(8b + 7)$ ($a, b \\in \\mathbb{Z}_{\\ge 0}$) can be written as a sum of three integer squares $x^2 + y^2 + z^2$. Conversely, by **Legendre’s Three-Square Theorem** (1798), every nonnegative integer $n$ not of the form $4^a(8b + 7)$ is a sum of three integer squares, explaining why Lagrange’s Four-Square Theorem (proved later in Thm 11.17) requires four squares.',
     keyIdea:
       'Modulo $8$, squares lie in $\\{0, 1, 4\\}$, so three squares can never sum to $7 \\pmod{8}$. Whenever $4 \\mid (x^2 + y^2 + z^2)$, reducing modulo $4$ forces $x, y, z$ all even, letting us divide by $4$ repeatedly until $a = 0$ leaves $8b + 7$.',
     whyItWorks:
@@ -1947,7 +1963,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           'n = x^2 + y^2 + z^2 \\iff n \\neq 4^a(8b + 7) \\quad (\\text{Legendre, 1798})',
           '4^a(8b + 7) = (2^a)^2(8b + 6) + (2^a)^2 = (2^a u)^2 + (2^a v)^2 + (2^a w)^2 + (2^a)^2',
         ],
-        note: 'Legendre proved via ternary quadratic forms that $4^a(8b + 7)$ is the only obstruction to three squares. Subtracting $(2^a)^2$ leaves $4^a(8b + 6)$, where $8b + 6 \\equiv 6 \\pmod{8}$ is a sum of three squares, recovering Lagrange’s Four-Square Theorem (Thm 11.17).',
+        note: 'Legendre proved via ternary quadratic forms that $4^a(8b + 7)$ is the only obstruction to three squares. Subtracting $(2^a)^2$ leaves $4^a(8b + 6)$, where $8b + 6 \\equiv 6 \\pmod{8}$ is a sum of three squares, which yields Lagrange’s Four-Square Theorem (proved independently in Thm 11.17).',
         tag: 'thm-11.18-leg',
         chips: [{ text: '4th square clears 4ᵃ(8b + 7)', tone: 'gold' }],
       },

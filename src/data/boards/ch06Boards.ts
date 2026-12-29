@@ -15,7 +15,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Core Functions:',
-      subtitle: 'defined on $\\mathbb{N} := \\mathbb{Z}_{>0}$ over positive divisors $d \\mid n$',
+      subtitle: 'defined on $\\mathbb{N} := \\mathbb{Z}_{>0}$ over positive divisors $d \\mid n$ (for any $k \\in \\mathbb{C}$)',
       rows: [
         {
           badge: '(1–3)',
@@ -41,7 +41,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
-      caption: 'Conventions: sums run strictly over positive divisors $d \\ge 1$, and at $n = 1$ the empty prime factorization fixes $\\omega(1) = \\Omega(1) = 0$ while $\\tau(1) = \\sigma_k(1) = 1$.',
+      caption: 'Conventions: $d \\ge 1$ runs over positive divisors, $p$ runs over distinct primes dividing $n$, and at $n = 1$ the empty prime factorization fixes $\\omega(1) = \\Omega(1) = 0$ while $\\tau(1) = \\sigma_k(1) = 1$.',
     },
     visualLab: {
       kind: 'parallel-table',
@@ -187,6 +187,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
+      caption: 'For $n = 1$, each empty product equals $1$ (matching $\\tau(1) = \\sigma_k(1) = 1$); in (3), any factor with $p_i^k = 1$ (such as $k = 0$) evaluates to $e_i + 1$ rather than $0/0$.',
     },
     visualLab: {
       kind: 'parallel-table',
@@ -577,7 +578,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: 'n \\text{ odd},\\; \\sigma(n) = 2n', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
-            { type: 'pill', math: 'n = p^\\alpha m^2 \\; (p \\nmid m)', tone: 'green' },
+            { type: 'pill', math: 'n = p^\\alpha m^2 \\; (p \\text{ prime},\\; p \\nmid m)', tone: 'green' },
           ],
         },
         {
@@ -708,7 +709,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '6/lem-6.6': {
     intuition: {
       kind: 'key-tip',
-      text: 'Mersenne numbers $M_n = 2^n - 1$ inherit algebraic divisibility straight from their exponents: composite $n$ factors $M_n$, $\\gcd$ pulls inside the exponent via Euclidean descent, and when $p$ is an odd prime, any prime divisor $q \\mid M_p$ sees $2$ with exact multiplicative order $p$ and as a square modulo $q$, severely pruning trial divisors.',
+      text: 'Mersenne numbers $M_n = 2^n - 1$ inherit algebraic divisibility straight from their exponents: composite $n$ factors $M_n$, $\\gcd$ pulls inside the exponent via Euclidean descent, and when $p$ is an odd prime, Bézout’s Identity and Fermat’s Little Theorem pin every prime divisor $q \\mid M_p$ to $q \\equiv 1 \\pmod{2p}$ while $2^{(p+1)/2}$ makes $2$ a square modulo $q$, severely pruning trial divisors.',
     },
     statementFlow: {
       label: 'Three Mersenne Laws:',
@@ -729,6 +730,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           title: 'Exponent GCD Law',
           parts: [
             { type: 'pill', math: '\\gcd(M_a, M_b) = M_{\\gcd(a, b)}', tone: 'gold' },
+            { type: 'connector', text: 'for all $a, b \\ge 1$' },
           ],
         },
         {
@@ -736,7 +738,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           title: 'Prime Divisor Form',
           highlight: true,
           parts: [
-            { type: 'pill', math: 'p \\text{ odd prime},\\; q \\mid M_p', tone: 'blue' },
+            { type: 'pill', math: 'p \\text{ odd prime},\\; q \\text{ prime},\\; q \\mid M_p', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
             { type: 'pill', math: 'q \\equiv 1 \\pmod{2p} \\;\\land\\; q \\equiv \\pm 1 \\pmod{8}', tone: 'violet' },
           ],
@@ -786,7 +788,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     },
     proof: {
-      eyebrow: 'Geometric Factorization + Lem 1.17 + FLT (Thm 5.1)',
+      eyebrow: 'Geometric Factorization + Lem 1.17 + Bézout (Thm 1.7) & FLT (Thm 5.1)',
       title: 'Proof of the Three Mersenne Constraints',
       tone: 'blue',
       steps: [
@@ -806,19 +808,19 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '2. Pin $q \\equiv 1 \\pmod{2p}$ using Fermat’s Little Theorem and Part (2)',
-          whyMove: 'Combine $q \\mid (2^p - 1)$ and $q \\mid (2^{q-1} - 1)$ via Part (2) so $q$ divides $2^{\\gcd(p, q - 1)} - 1$, forcing $p \\mid (q - 1)$.',
+          heading: '2. Pin $q \\equiv 1 \\pmod{2p}$ using Bézout’s Identity and Fermat’s Little Theorem',
+          whyMove: 'Combine $2^p \\equiv 1 \\pmod{q}$ with $2^{q-1} \\equiv 1 \\pmod{q}$ via Bézout’s Identity (Thm 1.7) so assuming $p \\nmid (q - 1)$ would force $2 \\equiv 1 \\pmod{q}$.',
           lines: [
             {
-              math: 'q \\mid (2^p - 1) \\implies q \\text{ odd prime},\\; q \\mid (2^p - 1),\\; \\text{and } q \\mid (2^{q-1} - 1)',
-              reason: 'Since $M_p$ is odd, $q \\ge 3$ is coprime to $2$, so Fermat’s Little Theorem (Thm 5.1(a)) gives $2^{q-1} \\equiv 1 \\pmod{q}$.',
+              math: 'q \\mid (2^p - 1) \\implies q \\ge 3 \\text{ odd prime},\\; 2^p \\equiv 1 \\pmod{q},\\; \\text{and } 2^{q-1} \\equiv 1 \\pmod{q}',
+              reason: 'Since $M_p$ is odd, $q \\ge 3$ is coprime to $2$ (so $2$ is invertible mod $q$, Def 4.11), and Fermat’s Little Theorem (Thm 5.1(a)) gives $2^{q-1} \\equiv 1 \\pmod{q}$.',
             },
             {
-              math: 'q \\mid \\gcd(2^p - 1,\\; 2^{q-1} - 1) = 2^{\\gcd(p, q - 1)} - 1',
-              reason: 'Applying the exponent GCD law from Part (2) at $a = p$ and $b = q - 1$ compresses both divisibilities into one.',
+              math: 'p \\nmid (q - 1) \\implies \\gcd(p, q - 1) = 1 \\xrightarrow{\\text{Thm 1.7}} px + (q - 1)y = 1 \\implies 2 = (2^p)^x (2^{q-1})^y \\equiv 1 \\pmod{q}',
+              reason: 'If $p \\nmid (q - 1)$, Bézout’s Identity yields $x, y \\in \\mathbb{Z}$ with $px + (q - 1)y = 1$, forcing $2 \\equiv 1 \\pmod{q}$ and contradicting $q \\ge 3$ (Part (2) gives the same contradiction via $q \\mid 2^{\\gcd(p, q - 1)} - 1$).',
             },
             {
-              math: 'q \\nmid (2^1 - 1) \\;\\land\\; \\gcd(p, q - 1) \\mid p \\implies \\gcd(p, q - 1) = p \\implies p \\mid (q - 1) \\;\\land\\; 2 \\mid (q - 1) \\implies 2p \\mid (q - 1)',
+              math: 'p \\mid (q - 1) \\;\\land\\; 2 \\mid (q - 1) \\;\\land\\; \\gcd(2, p) = 1 \\xrightarrow{\\text{Thm 1.8(c)}} 2p \\mid (q - 1) \\iff q \\equiv 1 \\pmod{2p}',
               reason: 'Since $p$ is an odd prime and $q - 1$ is even, $\\gcd(2, p) = 1$ merges $2 \\mid (q - 1)$ and $p \\mid (q - 1)$ into $q \\equiv 1 \\pmod{2p}$.',
               highlight: true,
             },
@@ -833,8 +835,8 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Thus $2$ is a square modulo $q$ with explicit square root $2^{(p + 1)/2}$.',
             },
             {
-              math: '\\left(\\frac{2}{q}\\right) = 1 \\xrightarrow{\\text{Thm 9.14 (Ch. 9)}} q \\equiv \\pm 1 \\pmod{8}',
-              reason: 'By the Second Supplement to Quadratic Reciprocity (proved in Chapter 9), $2$ is a square modulo odd prime $q$ precisely when $q \\equiv 1$ or $7 \\pmod{8}$.',
+              math: '\\left(\\frac{2}{q}\\right) = 1 \\xrightarrow{\\text{proved independently in Ch. 9, Thm 9.14}} q \\equiv \\pm 1 \\pmod{8}',
+              reason: 'By the Second Supplement to Quadratic Reciprocity (proved independently in Ch. 9, Thm 9.14), $2$ is a square modulo odd prime $q$ precisely when $q \\equiv 1$ or $7 \\pmod{8}$.',
               highlight: true,
             },
           ],
@@ -886,7 +888,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           badge: '(3)',
           title: 'Euler–Lucas Divisor Form',
           parts: [
-            { type: 'pill', math: 'n \\ge 2,\\; p \\mid F_n', tone: 'blue' },
+            { type: 'pill', math: 'n \\ge 2,\\; p \\text{ prime},\\; p \\mid F_n', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
             { type: 'pill', math: 'p \\equiv 1 \\pmod{2^{n+2}}', tone: 'violet' },
           ],
@@ -975,7 +977,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Set $a = 2^{2^{n-2}}$ (using $n \\ge 2$ so $a^4 = 2^{2^n} \\equiv -1$) and square $a(a^2 - 1)$ to obtain $2 \\pmod{p}$ without Quadratic Reciprocity.',
           lines: [
             {
-              math: 'n \\ge 2 \\implies a := 2^{2^{n-2}} \\in \\mathbb{N},\\; a^4 = 2^{2^n} \\equiv -1 \\pmod{p}',
+              math: 'a := 2^{2^{n-2}}; \\qquad n \\ge 2 \\implies a \\in \\mathbb{N},\\; a^4 = 2^{2^n} \\equiv -1 \\pmod{p}',
               reason: 'The hypothesis $n \\ge 2$ ensures $2^{n-2} \\ge 1$ is an integer, giving a fourth root of $-1$ modulo $p$.',
             },
             {
@@ -1018,7 +1020,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           badge: '(1)',
           title: 'Mersenne Screen',
           parts: [
-            { type: 'pill', math: 'p \\text{ odd prime},\\; q \\mid M_p', tone: 'blue' },
+            { type: 'pill', math: 'p \\text{ odd prime},\\; q \\text{ prime},\\; q \\mid M_p', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
             { type: 'pill', math: 'q \\equiv 1 \\pmod{2p} \\;\\land\\; q \\equiv \\pm 1 \\pmod{8}', tone: 'gold' },
           ],
@@ -1027,7 +1029,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           badge: '(2)',
           title: 'Fermat Screen',
           parts: [
-            { type: 'pill', math: 'n \\ge 2,\\; p \\mid F_n', tone: 'blue' },
+            { type: 'pill', math: 'n \\ge 2,\\; p \\text{ prime},\\; p \\mid F_n', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
             { type: 'pill', math: 'p \\equiv 1 \\pmod{2^{n+2}}', tone: 'violet' },
           ],
@@ -1088,7 +1090,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     },
     proof: {
-      eyebrow: 'Order Forcing (Thm 5.1) + Euler’s 641 Check + Quadratic Reciprocity (Ch. 9)',
+      eyebrow: 'Lucas’s Converse (Thm 5.19) + Euler’s 641 Check + Ch. 9 Reciprocity',
       title: 'Proof of Euler’s $641 \\mid F_5$ Factorization and Pepin’s Primality Test',
       tone: 'red',
       steps: [
@@ -1113,19 +1115,19 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Pepin’s Test Sufficiency ($\\Leftarrow$): $3^{(F_n - 1)/2} \\equiv -1 \\pmod{F_n}$ forces $F_n$ prime',
-          whyMove: 'Reduce Pepin’s congruence modulo an arbitrary prime divisor $p \\mid F_n$ so the exact multiplicative order of $3$ modulo $p$ reaches $F_n - 1 = 2^{2^n}$.',
+          whyMove: 'Because $F_n - 1 = 2^{2^n}$ has $2$ as its unique prime factor, Lucas’s Converse of FLT (Thm 5.19(1)) certifies $F_n$ prime immediately; reducing modulo any prime $p \\mid F_n$ confirms the same via Thm 5.1 and Lem 1.17.',
           lines: [
             {
-              math: 'p \\mid F_n \\implies p \\text{ odd},\\; p \\nmid 3,\\; 3^{2^{2^n - 1}} \\equiv -1 \\not\\equiv 1 \\pmod{p},\\; 3^{2^{2^n}} \\equiv 1 \\pmod{p}',
-              reason: 'Reducing modulo $p \\mid F_n$ keeps $3^{(F_n - 1)/2} \\equiv -1 \\not\\equiv 0, 1 \\pmod{p}$, and squaring reaches $1$.',
+              math: 'n \\ge 1 \\implies F_n \\ge 5; \\qquad 3^{(F_n - 1)/2} \\equiv -1 \\not\\equiv 1 \\pmod{F_n},\\quad 3^{F_n - 1} \\equiv (-1)^2 = 1 \\pmod{F_n}',
+              reason: 'Since $2$ is the sole prime dividing $F_n - 1 = 2^{2^n}$, both hypotheses of Lucas’s Converse of FLT (Thm 5.19(1)) hold, proving $F_n$ prime directly.',
             },
             {
-              math: 'p \\mid \\gcd(3^{2^{2^n}} - 1,\\; 3^{p - 1} - 1) \\xrightarrow{\\text{Thm 5.1, Lem 1.17}} 3^{\\gcd(2^{2^n},\\, p - 1)} \\equiv 1 \\pmod{p} \\implies 2^{2^n} = F_n - 1 \\mid (p - 1)',
-              reason: 'Every proper divisor of $2^{2^n}$ divides $2^{2^n - 1}$, where $3^{2^{2^n - 1}} \\equiv -1 \\pmod{p}$, forcing $\\gcd(2^{2^n}, p - 1) = 2^{2^n}$ and $(F_n - 1) \\mid (p - 1)$.',
+              math: 'p \\mid F_n \\implies p \\mid \\gcd(3^{2^{2^n}} - 1,\\; 3^{p - 1} - 1) \\xrightarrow{\\text{Thm 5.1(a), Lem 1.17}} 3^{\\gcd(2^{2^n},\\, p - 1)} \\equiv 1 \\pmod{p}',
+              reason: 'Direct check without invoking Thm 5.19: any prime divisor $p \\mid F_n$ satisfies $p \\nmid 3$ and $3^{2^{2^n - 1}} \\equiv -1 \\not\\equiv 1 \\pmod{p}$.',
             },
             {
-              math: '(F_n - 1) \\mid (p - 1) \\;\\land\\; p \\mid F_n \\implies F_n - 1 \\le p - 1 \\implies p = F_n \\text{ is prime}',
-              reason: 'A prime divisor $p$ of $F_n$ satisfying $p \\ge F_n$ must equal $F_n$ itself.',
+              math: '2^{2^n} = F_n - 1 \\mid (p - 1) \\;\\land\\; p \\mid F_n \\implies F_n - 1 \\le p - 1 \\implies p = F_n \\text{ is prime}',
+              reason: 'Every proper divisor of $2^{2^n}$ divides $2^{2^n - 1}$, forcing $(F_n - 1) \\mid (p - 1)$ and hence $p = F_n$.',
               highlight: true,
             },
           ],
@@ -1139,8 +1141,8 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'In particular $F_n \\equiv 5 \\pmod{12}$, so $F_n \\ne 3$ and $3 \\nmid F_n$.',
             },
             {
-              math: 'F_n \\text{ prime} \\xrightarrow{\\text{Ch. 9 (Thm 9.12, 9.15)}} 3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) = \\left(\\frac{F_n}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1 \\pmod{F_n}',
-              reason: 'Euler’s Criterion and Quadratic Reciprocity (proved in Chapter 9) flip $\\left(\\frac{3}{F_n}\\right)$ without sign change because $F_n \\equiv 1 \\pmod{4}$.',
+              math: 'F_n \\text{ prime} \\xrightarrow{\\text{proved in Ch. 9, Thm 9.12, 9.15}} 3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) = \\left(\\frac{F_n}{3}\\right) = \\left(\\frac{2}{3}\\right) = -1 \\pmod{F_n}',
+              reason: 'Euler’s Criterion and Quadratic Reciprocity (proved independently in Ch. 9, Thm 9.12, 9.15) flip $\\left(\\frac{3}{F_n}\\right)$ without sign change because $F_n \\equiv 1 \\pmod{4}$.',
               highlight: true,
             },
           ],
@@ -1178,8 +1180,8 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             { type: 'pill', math: '\\gcd(m, n) = 1', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
             { type: 'pill', math: 'f(mn) = f(m)f(n)', tone: 'green' },
-            { type: 'connector', text: 'determined by' },
-            { type: 'pill', math: 'f(p^e)', tone: 'gold' },
+            { type: 'connector', text: 'uniquely fixed by' },
+            { type: 'pill', math: 'f(p^e) \\; (e \\ge 1)', tone: 'gold' },
           ],
         },
         {
@@ -1189,12 +1191,12 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             { type: 'pill', math: '\\forall\\, m, n \\in \\mathbb{N}', tone: 'violet' },
             { type: 'connector', text: 'implies', tone: 'accent' },
             { type: 'pill', math: 'f(mn) = f(m)f(n)', tone: 'green' },
-            { type: 'connector', text: 'determined by' },
+            { type: 'connector', text: 'uniquely fixed by' },
             { type: 'pill', math: 'f(p)', tone: 'gold' },
           ],
         },
       ],
-      caption: 'Every nonzero multiplicative function automatically satisfies $f(1) = 1$; because $f(p_1^{e_1} \\cdots p_r^{e_r}) = \\prod_{i=1}^r f(p_i^{e_i})$, two multiplicative functions agree everywhere once they agree on every prime power $p^e$.',
+      caption: 'Every nonzero multiplicative function automatically satisfies $f(1) = 1$; because $f(p_1^{e_1} \\cdots p_r^{e_r}) = \\prod_{i=1}^r f(p_i^{e_i})$ for distinct primes $p_i$ and $e_i \\ge 1$, two multiplicative functions agree everywhere once they agree on every prime power $p^e$ ($e \\ge 1$).',
     },
     visualLab: {
       kind: 'property-grid',
@@ -1464,7 +1466,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Definition & Prime-Power Rule:',
-      subtitle: 'mapping $\\mu : \\mathbb{N} \\to \\{-1, 0, 1\\}$ via squarefree prime counts',
+      subtitle: 'mapping $\\mu : \\mathbb{N} \\to \\{-1, 0, 1\\}$ via squarefree distinct-prime counts',
       rows: [
         {
           badge: 'Def',
@@ -1473,14 +1475,14 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: '\\mu(1) = 1', tone: 'blue' },
             { type: 'connector', text: ',' },
-            { type: 'pill', math: '\\mu(p_1 \\cdots p_r) = (-1)^r', tone: 'green' },
+            { type: 'pill', math: '\\mu(p_1 \\cdots p_r) = (-1)^r \\; (p_i \\text{ distinct primes})', tone: 'green' },
             { type: 'connector', text: ',' },
             { type: 'pill', math: 'p^2 \\mid n \\Rightarrow \\mu(n) = 0', tone: 'red' },
           ],
         },
         {
           badge: 'Prime $p^e$',
-          title: 'Multiplicative Spec',
+          title: 'Unique Multiplicative Spec',
           parts: [
             { type: 'pill', math: '\\mu(p) = -1', tone: 'gold' },
             { type: 'connector', text: 'and' },
@@ -1493,10 +1495,11 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: '\\mu(n)^2 = 1', tone: 'violet' },
             { type: 'connector', text: '⇔', tone: 'accent' },
-            { type: 'pill', math: 'n \\text{ is squarefree } (p^2 \\nmid n \\; \\forall\\, p)', tone: 'blue' },
+            { type: 'pill', math: 'n \\text{ is squarefree } (p^2 \\nmid n \\; \\forall\\, \\text{prime } p)', tone: 'blue' },
           ],
         },
       ],
+      caption: 'Equivalently, $\\mu$ is the unique multiplicative function with $\\mu(p) = -1$ and $\\mu(p^e) = 0$ for every prime $p$ and integer $e \\ge 2$.',
     },
     visualLab: {
       kind: 'factor-overlap',
@@ -1936,7 +1939,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Jacobi’s Two-Square Theorem:',
-      subtitle: 'counting all ordered signed integer pairs $(x, y) \\in \\mathbb{Z}^2$ on $x^2 + y^2 = n$',
+      subtitle: 'for every positive integer $n \\ge 1$, counting ordered signed pairs $(x, y) \\in \\mathbb{Z}^2$ on $x^2 + y^2 = n$',
       rows: [
         {
           badge: 'Formula',
@@ -1963,6 +1966,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
+      caption: 'Requires $n \\ge 1$: at $n = 0$, $x^2 + y^2 = 0$ has $r_2(0) = 1$ solution $(0, 0)$, outside the domain $\\mathbb{N} = \\mathbb{Z}_{>0}$ of $d_1, d_3$.',
     },
     visualLab: {
       kind: 'parallel-table',
@@ -2008,7 +2012,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     },
     proof: {
-      eyebrow: 'Multiplicative Reduction (Thm 6.12) + Prime Splitting in $\\mathbb{Z}[i]$ (Ch. 9, Thm 9.18)',
+      eyebrow: 'Multiplicative Reduction (Thm 6.12) + Prime Splitting in $\\mathbb{Z}[i]$ (proved independently in Ch. 9, Thm 9.18)',
       title: 'Proof of Jacobi’s Two-Square Counting Formula $r_2(n) = 4(d_1(n) - d_3(n))$',
       tone: 'gold',
       steps: [
@@ -2033,7 +2037,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Count norm-$n$ Gaussian integers modulo the $4$ units $\\{\\pm 1, \\pm i\\}$',
-          whyMove: 'Represent each integer pair solving the two-square equation as a Gaussian integer $\\alpha \\in \\mathbb{Z}[i]$ of norm $|\\alpha|^2 = n$ (proved a UFD in Chapter 9, Thm 9.18) so coprime prime powers factor independently.',
+          whyMove: 'Represent each integer pair solving the two-square equation as a Gaussian integer $\\alpha = x + iy \\in \\mathbb{Z}[i]$ of norm $|\\alpha|^2 = n$: nearest-lattice Euclidean division makes $\\mathbb{Z}[i]$ a UFD, and prime splitting for $p \\equiv 1 \\pmod{4}$ (proved independently in Ch. 9, Thm 9.18) lets coprime prime powers factor independently.',
           lines: [
             {
               math: 'r_2(n) = \\#\\{\\alpha \\in \\mathbb{Z}[i] : |\\alpha|^2 = n\\}, \\qquad \\mathbb{Z}[i]^{\\times} = \\{\\pm 1, \\pm i\\} \\implies \\frac{r_2(n)}{4} = \\#\\{\\text{norm-}n\\text{ ideals}\\}',
@@ -2222,7 +2226,11 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'A fixed point of the involution $k \\mapsto n - k$ forces $n$ even and $k = n/2$.',
             },
             {
-              math: 'n \\ge 3 \\implies k = \\frac{n}{2} > 1 \\implies \\gcd(k, n) > 1 \\implies \\text{no fixed points} \\implies 2 \\mid \\varphi(n)',
+              math: 'n \\ge 3 \\implies k = \\frac{n}{2} > 1 \\implies \\gcd(k, n) = k > 1',
+              reason: 'For $n \\ge 3$, the only possible fixed point $k = n/2$ is never coprime to $n$.',
+            },
+            {
+              math: '\\text{no fixed points of } k \\mapsto n - k \\implies 2 \\mid \\varphi(n)',
               reason: 'With no fixed points among the coprime residues, the involution partitions them into $\\varphi(n)/2$ two-element pairs.',
               highlight: true,
             },

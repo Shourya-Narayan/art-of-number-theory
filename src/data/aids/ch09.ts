@@ -60,7 +60,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/thm-9.2': {
     whyItWorks:
-      'Dividing any exponent $m$ by the minimal period $k = \\operatorname{ord}_n(a)$ leaves a remainder $0 \\le (m \\bmod k) < k$. Since $a^{m \\bmod k} \\equiv 1 \\pmod{n}$ cannot occur for a strictly positive remainder below $k$, that remainder must be $0$.',
+      'Dividing any exponent $m$ by the minimal period $k = \\operatorname{ord}_n(a)$ as $m = qk + r$ leaves a remainder $0 \\le r < k$. Since $a^r \\equiv 1 \\pmod{n}$ cannot occur for a strictly positive remainder below $k$, that remainder must be $0$.',
     toyExample: {
       title: 'Order of a Power Formula on ord₁₃(2) = 12',
       setup: 'Given $\\operatorname{ord}_{13}(2) = 12$, find $\\operatorname{ord}_{13}(2^4)$ without computing powers:',

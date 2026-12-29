@@ -123,7 +123,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
               "n^2 + 2i = n^2 - (1 - i)^2 = (n - 1 + i)(n + 1 - i)",
               "n^4 + 4 = |n - 1 + i|^2 \\cdot |n + 1 - i|^2 = \\bigl((n - 1)^2 + 1\\bigr)\\bigl((n + 1)^2 + 1\\bigr)"
             ],
-            note: "Writing $-2i = (1 - i)^2$ splits $n^2 + 2i = (n - 1 + i)(n + 1 - i)$, and multiplying by the complex conjugate $n^2 - 2i$ pairs each Gaussian linear factor with its conjugate into positive integer norms.",
+            note: "Because $n$ is real, $n^2 - 2i$ is the complex conjugate of $n^2 + 2i$, so its roots are the conjugates of $n \\pm (1 - i)$. Re-pairing conjugate roots recovers Sophie Germain's two real quadratics without guessing the $+4n^2 - 4n^2$ completion, and replacing $1$ by $b$ generalizes directly to $a^4 + 4b^4$.",
             isKeyManipulation: true,
             tag: "we-2.17-alt-2",
             chips: [
@@ -233,7 +233,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Aurifeuillean difference of squares on x = 3t²',
-        whyMove: 'Do not trial-divide $89{,}701$ blindly up to $299$: notice $x = 300 = 3 \\cdot 10^2$ makes $3x = (30)^2$ a perfect square, so complete the square upward from $x^2 - x + 1$ to $(x + 1)^2 - 3x$.',
+        whyMove: 'Notice that $x = 300 = 3 \\cdot 10^2$ makes $3x = 30^2$ a perfect square, so completing the square upward turns $x^2 - x + 1$ into the difference of squares $(x + 1)^2 - 3x$.',
         lines: [
           {
             math: 'x^2 - x + 1 = (x^2 + 2x + 1) - 3x = (x + 1)^2 - 3x',
@@ -630,7 +630,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Count all divisors of n² on the exponent grid',
-        whyMove: 'Rather than comparing large powers of $2$ and $3$ against $n = 2^{31} \\cdot 3^{19}$ by logarithms, first count every divisor of $n^2$ and let exact symmetry do the halving.',
+        whyMove: 'Every divisor $d \\mid n^2$ pairs with $n^2 / d$ across the midpoint $d = n$, so starting with the total count $\\tau(n^2)$ lets symmetry split the divisors cleanly at $n$.',
         lines: [
           {
             math: 'n = 2^{31} \\cdot 3^{19} \\implies n^2 = 2^{62} \\cdot 3^{38}',
@@ -791,7 +791,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): rational k-th root must be an integer',
-        whyMove: 'Handle $k = 1$ trivially, then apply Theorem 2.16(1) for $k \\ge 2$ to force $k \\mid v_p(a)$ at every prime $p$.',
+        whyMove: 'Handle $k = 1$ directly, then apply Theorem 2.16(1) for $k \\ge 2$ to force $k \\mid v_p(a)$ at every prime $p$.',
         lines: [
           {
             math: 'k = 1 \\implies \\sqrt[1]{a} = a \\in \\mathbb{Z}',
@@ -915,8 +915,8 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         whyMove: 'With Theorem 2.13 in hand, find the unique denominator maximizing $v_2(k)$ inside $[m, m + n]$: an even multiple always slips strictly between two odd multiples of $2^r$.',
         lines: [
           {
-            math: 'n \\ge 1 \\implies |[m, m + n]| = n + 1 \\ge 2 \\implies r := \\max\\{v_2(k) : m \\le k \\le m + n\\} \\ge 1',
-            reason: 'Any two consecutive integers contain an even number, so the maximal $2$-adic exponent is at least $1$.',
+            math: '|[m, m + n]| = n + 1 \\ge 2; \\qquad r = \\max\\{v_2(k) : m \\le k \\le m + n\\} \\ge 1',
+            reason: 'Since $n \\ge 1$, the interval contains at least two consecutive integers, hence an even one, so the maximal $2$-adic exponent $r$ is at least $1$.',
           },
           {
             math: '2^r u < 2^r u\' \\in [m, m + n] \\; (u, u\' \\text{ odd}) \\implies u + 1 \\text{ even},\\; 2^r(u + 1) \\in (2^r u, 2^r u\')',
@@ -998,7 +998,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             math: [
               "S = \\frac{1}{2^e u} + \\sum_{\\substack{k = m \\\\ k \\neq 2^e u}}^{m + n} \\frac{1}{k} = \\frac{1}{2^e u} + \\frac{A}{2^{e-1} B} \\qquad (u, B \\text{ odd})"
             ],
-            note: "As before, a unique integer $2^e u \\in [m, m + n]$ achieves the maximum $e = \\max v_2(k) \\ge 1$ with $u$ odd. Every other denominator $k$ satisfies $v_2(k) \\le e - 1$, so summing all remaining fractions produces a rational number whose denominator is divisible by at most $2^{e-1}$.",
+            note: "As before, a unique integer $2^e u \\in [m, m + n]$ achieves the maximum $e = \\max v_2(k) \\ge 1$ with $u$ odd. Every other denominator $k$ satisfies $v_2(k) \\le e - 1$, so taking $B$ to be the product of the odd parts of all remaining denominators makes $k \\mid 2^{e-1} B$ for every $k \\neq 2^e u$, putting their sum over $2^{e-1} B$.",
             tag: "we-2.23-alt-1",
             chips: [
               {

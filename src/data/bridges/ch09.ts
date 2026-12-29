@@ -20,22 +20,22 @@ export const CH09_BRIDGES: ProofItemData[] = [
     steps: [
       {
         label: '1. Order divides every exponent that gives 1',
-        whyMove: 'Divide any exponent $n$ with $a^n \\equiv 1 \\pmod{m}$ by the minimal period $k = \\operatorname{ord}_m(a)$ so minimality forces the remainder $n \\bmod k$ to vanish.',
+        whyMove: 'Divide any exponent $n \\ge 0$ with $a^n \\equiv 1 \\pmod{m}$ by the minimal period $k = \\operatorname{ord}_m(a)$ as $n = qk + r$ ($0 \\le r < k$) so minimality forces the remainder $r$ to vanish.',
         lines: [
           {
-            math: 'n = k\\left\\lfloor \\frac{n}{k} \\right\\rfloor + (n \\bmod k), \\qquad a^k \\equiv 1 \\pmod{m} \\implies a^n = (a^k)^{\\lfloor n/k \\rfloor} a^{n \\bmod k} \\equiv a^{n \\bmod k} \\pmod{m}',
-            reason: 'The Division Algorithm reduces $a^n \\pmod{m}$ to a strictly smaller exponent $0 \\le (n \\bmod k) < k$ without changing the residue.',
+            math: 'n = qk + r \\; (0 \\le r < k), \\qquad a^k \\equiv 1 \\pmod{m} \\implies a^n = (a^k)^q a^r \\equiv a^r \\pmod{m}',
+            reason: 'The Division Algorithm reduces $a^n \\pmod{m}$ to a strictly smaller exponent $0 \\le r < k$ without changing the residue.',
           },
           {
-            math: 'a^n \\equiv 1 \\pmod{m} \\implies a^{n \\bmod k} \\equiv 1 \\pmod{m} \\implies (n \\bmod k) = 0 \\implies k \\mid n \\quad (\\text{in particular } k \\mid \\varphi(m))',
-            reason: 'Any $0 < (n \\bmod k) < k$ with $a^{n \\bmod k} \\equiv 1 \\pmod{m}$ contradicts minimality of $k$; plugging in Euler’s $n = \\varphi(m)$ yields $k \\mid \\varphi(m)$.',
+            math: 'a^n \\equiv 1 \\pmod{m} \\implies a^r \\equiv 1 \\pmod{m} \\implies r = 0 \\implies k \\mid n \\quad (\\text{in particular } k \\mid \\varphi(m))',
+            reason: 'Any remainder $0 < r < k$ with $a^r \\equiv 1 \\pmod{m}$ contradicts minimality of $k$; setting $n = \\varphi(m)$ yields $k \\mid \\varphi(m)$.',
             highlight: true,
           },
         ],
         math: [
           'k = \\operatorname{ord}_m(a): \\qquad a^n \\equiv 1 \\pmod{m} \\iff k \\mid n \\qquad (\\text{in particular } k \\mid \\varphi(m))',
         ],
-        note: 'Write $n = k\\lfloor n/k \\rfloor + (n \\bmod k)$ with $0 \\le (n \\bmod k) < k$. Then $1 \\equiv a^n = (a^k)^{\\lfloor n/k \\rfloor} a^{n \\bmod k} \\equiv a^{n \\bmod k} \\pmod{m}$. By minimality of $k$, we must have $(n \\bmod k) = 0$, so $k \\mid n$. Taking $n = \\varphi(m)$ gives $k \\mid \\varphi(m)$.',
+        note: 'Write $n = qk + r$ with $0 \\le r < k$. Then $1 \\equiv a^n = (a^k)^q a^r \\equiv a^r \\pmod{m}$. By minimality of $k$, we must have $r = 0$, so $k \\mid n$. Taking $n = \\varphi(m)$ gives $k \\mid \\varphi(m)$.',
         isKeyManipulation: true,
         tag: 'b90-div',
         chips: [{ text: '$a^n \\equiv 1 \\iff \\operatorname{ord}_m(a) \\mid n$', tone: 'blue', tag: 'b90-div' }],
@@ -49,8 +49,8 @@ export const CH09_BRIDGES: ProofItemData[] = [
             reason: 'Because $-1 \\not\\equiv 0 \\pmod{p}$, $a$ is coprime to $p$, and Step 1 gives $\\operatorname{ord}_p(a) \\mid 2^{k+1}$.',
           },
           {
-            math: '\\text{Every proper divisor of } 2^{k+1} \\text{ divides } 2^k, \\quad \\text{yet } a^{2^k} \\equiv -1 \\not\\equiv 1 \\pmod{p} \\implies \\operatorname{ord}_p(a) = 2^{k+1} \\mid (p - 1)',
-            reason: 'Oddness of $p$ ensures $-1 \\not\\equiv 1 \\pmod{p}$, ruling out every proper divisor and pinning $2^{k+1} \\mid (p - 1)$.',
+            math: 'd := \\operatorname{ord}_p(a): \\qquad d \\mid 2^{k+1},\\; d \\nmid 2^k \\implies d = 2^{k+1} \\mid (p - 1)',
+            reason: 'Let $d = \\operatorname{ord}_p(a)$. Every proper divisor of $2^{k+1}$ divides $2^k$, yet oddness of $p$ keeps $a^{2^k} \\equiv -1 \\not\\equiv 1 \\pmod{p}$, pinning $d = 2^{k+1} \\mid (p - 1)$.',
             highlight: true,
           },
         ],
@@ -88,19 +88,19 @@ export const CH09_BRIDGES: ProofItemData[] = [
         whyMove: 'Test only the maximal proper divisors $(p - 1)/q$ for primes $q \\mid (p - 1)$, because any order strictly smaller than $p - 1$ must divide at least one of those prime quotients.',
         lines: [
           {
-            math: '\\operatorname{ord}_p(g) \\mid (p - 1) \\quad\\text{and}\\quad \\operatorname{ord}_p(g) < p - 1 \\implies \\exists\\, q \\text{ prime with } q \\mid \\frac{p - 1}{\\operatorname{ord}_p(g)} \\implies \\operatorname{ord}_p(g) \\mid \\frac{p - 1}{q}',
-            reason: 'If $g$ fails to be primitive, the integer quotient $(p - 1)/\\operatorname{ord}_p(g) > 1$ has a prime factor $q$, placing $\\operatorname{ord}_p(g)$ inside $(p - 1)/q$.',
+            math: 'd := \\operatorname{ord}_p(g): \\qquad d \\mid (p - 1),\\; d < p - 1 \\implies \\exists\\, q \\text{ prime with } q \\mid \\frac{p - 1}{d} \\implies d \\mid \\frac{p - 1}{q}',
+            reason: 'Let $d = \\operatorname{ord}_p(g)$. If $d < p - 1$, then the integer quotient $(p - 1)/d > 1$ has a prime factor $q$, placing $d$ inside $(p - 1)/q$.',
           },
           {
             math: 'g \\text{ is a primitive root mod } p \\iff \\forall\\, q \\text{ prime dividing } (p - 1),\\; g^{(p - 1)/q} \\not\\equiv 1 \\pmod{p}',
-            reason: 'By Step 1, $g^{(p-1)/q} \\not\\equiv 1 \\pmod{p}$ eliminates every divisor of $(p - 1)/q$, certifying $\\operatorname{ord}_p(g) = p - 1$ in a handful of checks.',
+            reason: 'By Step 1, $g^{(p-1)/q} \\not\\equiv 1 \\pmod{p}$ eliminates every divisor of $(p - 1)/q$, certifying $d = p - 1$ in a handful of checks.',
             highlight: true,
           },
         ],
         math: [
           '\\text{For } p \\nmid g:\\quad g \\text{ is a primitive root mod } p \\iff g^{(p-1)/q} \\not\\equiv 1 \\pmod{p} \\text{ for every prime } q \\mid (p - 1)',
         ],
-        note: 'You do not need to test all $p - 1$ powers. If $\\operatorname{ord}_p(g) < p - 1$, then $\\operatorname{ord}_p(g)$ is a proper divisor of $p - 1$ and hence divides $(p - 1)/q$ for some prime $q \\mid (p - 1)$. Checking those prime quotients suffices.',
+        note: 'Set $d = \\operatorname{ord}_p(g)$. You do not need to test all $p - 1$ powers: if $d < p - 1$, then $d$ is a proper divisor of $p - 1$ and hence divides $(p - 1)/q$ for some prime $q \\mid (p - 1)$, so checking those prime quotients suffices.',
         tag: 'b90-test',
         chips: [{ text: 'Test $(p - 1)/q$ for each prime $q \\mid (p - 1)$', tone: 'green', tag: 'b90-test' }],
       },

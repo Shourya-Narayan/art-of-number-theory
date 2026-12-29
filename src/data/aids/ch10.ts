@@ -470,7 +470,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/lem-10.20': {
     whyItWorks:
-      'Evaluating the geometric identity $X^{b\\lfloor a/b \\rfloor} - 1 = (X^b - 1)(1 + X^b + \\dots + X^{(\\lfloor a/b \\rfloor - 1)b})$ isolates the leftover power $X^{a \\bmod b} - 1$ without ever introducing fractions.\n\nThis polynomial parallel to Lemma 1.17 shows why roots of unity shared by $X^a - 1$ and $X^b - 1$ are precisely the $\\gcd(a, b)$-th roots of unity.',
+      'Writing $a = qb + r$ ($0 \\le r < b$), the geometric identity $X^{qb} - 1 = (X^b - 1)\\sum_{j=0}^{q-1} X^{jb}$ isolates the leftover remainder $X^r - 1$ without introducing fractions.\n\nThis polynomial parallel to Lemma 1.17 shows why roots of unity shared by $X^a - 1$ and $X^b - 1$ are precisely the $\\gcd(a, b)$-th roots of unity.',
     toyExample: {
       title: 'Verifying Bézout for X⁶ − 1 and X⁴ − 1',
       setup: 'Compute $\\gcd(X^6 - 1, X^4 - 1)$ directly by exponent reduction:',

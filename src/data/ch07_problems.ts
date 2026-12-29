@@ -91,7 +91,10 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['m \\le \\frac{3m - 3}{2} < m + 1 \\iff 2m \\le 3m - 3 < 2m + 2 \\iff 3 \\le m < 5 \\implies m \\in \\{3, 4\\} \\implies x \\in \\left\\{1,\\; \\frac{3}{2}\\right\\}'],
+        math: [
+          'm \\le \\frac{3m - 3}{2} < m + 1 \\iff 2m \\le 3m - 3 < 2m + 2 \\iff 3 \\le m < 5',
+          'm \\in \\{3, 4\\} \\implies x = \\frac{m - 1}{2} \\in \\left\\{1,\\; \\frac{3}{2}\\right\\}',
+        ],
         note: 'Solving $m \\le (3m - 3)/2 < m + 1$ gives $3 \\le m < 5$, so $m \\in \\{3, 4\\}$ and $x \\in \\{1, 3/2\\}$. Substituting back confirms both solutions: $x = 1$ gives $\\lfloor 3 \\rfloor = 3 = 2(1) + 1$, and $x = 3/2$ gives $\\lfloor 4.5 \\rfloor = 4 = 2(3/2) + 1$.',
         isKeyManipulation: true,
         tag: 'solve-m34',
@@ -455,12 +458,12 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\sum_{k=1}^{50} \\tau(k) = 207$', tone: 'gold', tag: 'dir-207' }],
       },
       {
-        label: '3. Parity check via Thm 6.3 (squares have odd τ)',
+        label: '3. Parity check via Thm 6.3(2) (squares have odd τ)',
         whyMove:
-          'Cross-check the arithmetic with Theorem 6.3: only perfect squares have odd $\\tau(k)$, so the total sum must match the parity of the count of squares up to $50$.',
+          'Cross-check the arithmetic with Theorem 6.3(2): only perfect squares have odd $\\tau(k)$, so the total sum must match the parity of the count of squares up to $50$.',
         lines: [
           {
-            math: '\\tau(k) \\equiv 1 \\pmod{2} \\iff k \\text{ is a perfect square} \\quad (\\text{Thm 6.3})',
+            math: '\\tau(k) \\equiv 1 \\pmod{2} \\iff k \\text{ is a perfect square} \\quad (\\text{Thm 6.3(2)})',
             reason: 'Non-square integers pair distinct divisors $d \\neq k/d$, contributing $0 \\pmod{2}$.',
           },
           {
@@ -539,7 +542,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Zero offset means the iterate is already on a square, finishing immediately.',
           },
           {
-            math: '1 \\le r \\le k \\implies f(k^2 + r) = (k^2 + r) + k = k^2 + k + r \\quad (t := r \\in \\{1, \\dots, k\\})',
+            math: '1 \\le r \\le k \\implies f(k^2 + r) = (k^2 + r) + k = k^2 + k + r \\quad (t = r \\in \\{1, \\dots, k\\})',
             reason: 'Since $\\lfloor \\sqrt{k^2 + r} \\rfloor = k$, one application of $f$ enters the upper half with offset $t = r$.',
             highlight: true,
           },
@@ -844,7 +847,10 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['0 \\le 4 - n < 2 \\iff 2 < n \\le 4 \\implies n \\in \\{3, 4\\} \\implies (n, f) \\in \\{(3, 0.5),\\; (4, 0)\\} \\implies x \\in \\{3.5,\\; 4\\}'],
+        math: [
+          '0 \\le 4 - n < 2 \\iff 2 < n \\le 4 \\implies n \\in \\{3, 4\\}',
+          '(n, f) \\in \\{(3, 0.5),\\; (4, 0)\\} \\implies x = n + f \\in \\{3.5,\\; 4\\}',
+        ],
         note: 'Only $n = 3$ ($2f = 1 \\implies x = 3.5$) and $n = 4$ ($2f = 0 \\implies x = 4$) keep $2f = 4 - n$ inside $[0, 2)$, and plugging both back in confirms $|7 - 3| = 4$ and $|8 - 4| = 4$.',
         isKeyManipulation: true,
         tag: 'case-pos',
@@ -869,7 +875,10 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['0 \\le -4 - n < 2 \\iff -6 < n \\le -4 \\implies n \\in \\{-5, -4\\} \\implies (n, f) \\in \\{(-5, 0.5),\\; (-4, 0)\\} \\implies x \\in \\{-4.5,\\; -4\\}'],
+        math: [
+          '0 \\le -4 - n < 2 \\iff -6 < n \\le -4 \\implies n \\in \\{-5, -4\\}',
+          '(n, f) \\in \\{(-5, 0.5),\\; (-4, 0)\\} \\implies x = n + f \\in \\{-4.5,\\; -4\\}',
+        ],
         note: 'Check the negative floor carefully: $[-4.5] = -5$, so $|2(-4.5) - (-5)| = |-9 + 5| = 4$; $[-4] = -4$, so $|-8 + 4| = 4$. That gives $4$ solutions in total, Option (A).',
         isKeyManipulation: true,
         tag: 'case-neg',
@@ -1365,7 +1374,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
         ],
         math: [
           '\\frac{(k-1)k}{2} < n \\le \\frac{k(k+1)}{2} \\iff k^2 - k < 2n \\le k^2 + k',
-          '\\iff k^2 - k + \\frac{1}{4} < 2n < k^2 + k + \\frac{1}{4} \\iff \\left(k - \\frac{1}{2}\\right)^2 < 2n < \\left(k + \\frac{1}{2}\\right)^2 \\iff k - \\frac{1}{2} < \\sqrt{2n} < k + \\frac{1}{2} \\iff k = \\left\\lfloor \\sqrt{2n} + \\frac{1}{2} \\right\\rfloor',
+          'k^2 - k + \\frac{1}{4} < 2n < k^2 + k + \\frac{1}{4} \\iff \\left(k - \\frac{1}{2}\\right)^2 < 2n < \\left(k + \\frac{1}{2}\\right)^2',
+          'k - \\frac{1}{2} < \\sqrt{2n} < k + \\frac{1}{2} \\iff k \\le \\sqrt{2n} + \\frac{1}{2} < k + 1 \\iff k = \\left\\lfloor \\sqrt{2n} + \\frac{1}{2} \\right\\rfloor',
         ],
         note: 'Because $2n$ is an integer, $k^2 - k < 2n \\le k^2 + k$ is equivalent to $k^2 - k + \\frac{1}{4} < 2n < k^2 + k + \\frac{1}{4}$, and $\\sqrt{2n} = k - \\frac{1}{2}$ is impossible since $(k - \\frac{1}{2})^2 \\notin \\mathbb{Z}$. Substituting into $a_n = 2n - k$ completes the proof.',
         isKeyManipulation: true,
@@ -1610,8 +1620,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'On $[-3, -2)$ we get $\\lfloor -3x \\rfloor \\le 9$, capping the product at $81$ (and at $16$ on $[-2, -1]$).',
           },
           {
-            math: 'x < -3 \\implies \\lfloor x \\rfloor \\le -4 \\implies x\\lfloor x \\rfloor > 12 \\implies x\\bigl\\lfloor x\\lfloor x \\rfloor \\bigr\\rfloor < -36 \\implies \\text{LHS} > (-3)(-37) = 111',
-            reason: 'For $x < -3$, the outer floor is at most $-37$, pushing the product strictly above $111 > 88$.',
+            math: 'x < -3 \\implies \\lfloor x \\rfloor \\le -4,\\; \\bigl\\lfloor x\\lfloor x \\rfloor \\bigr\\rfloor \\ge 12 \\implies x\\bigl\\lfloor x\\lfloor x \\rfloor \\bigr\\rfloor < -36 \\implies \\text{LHS} > (-3)(-37) = 111',
+            reason: 'For $x < -3$, $x\\lfloor x \\rfloor > 12$ forces $\\lfloor x\\lfloor x \\rfloor \\rfloor \\ge 12$, so the outer floor is at most $-37$ and the product exceeds $111 > 88$.',
           },
           {
             math: '3 < x < 4 \\implies \\lfloor x \\rfloor = 3',
@@ -1621,7 +1631,8 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
         ],
         math: [
           '0 \\le x \\le 3 \\implies \\text{LHS} \\le 3 \\cdot 27 = 81 < 88; \\qquad x \\ge 4 \\implies \\text{LHS} \\ge 4 \\cdot 64 = 256 > 88',
-          '-1 < x < 0 \\implies \\text{LHS} = 0; \\quad -3 \\le x \\le -1 \\implies \\text{LHS} \\le 81; \\quad x < -3 \\implies \\lfloor x \\rfloor \\le -4 \\implies x\\lfloor x \\rfloor > 12 \\implies \\lfloor x\\lfloor x\\lfloor x \\rfloor \\rfloor \\rfloor \\le -37 \\implies \\text{LHS} > 111',
+          '-1 < x < 0 \\implies \\text{LHS} = 0; \\qquad -3 \\le x \\le -1 \\implies \\text{LHS} \\le 81 < 88',
+          'x < -3 \\implies \\lfloor x \\rfloor \\le -4,\\; \\bigl\\lfloor x\\lfloor x \\rfloor \\bigr\\rfloor \\ge 12 \\implies \\Bigl\\lfloor x\\bigl\\lfloor x\\lfloor x \\rfloor \\bigr\\rfloor \\Bigr\\rfloor \\le -37 \\implies \\text{LHS} > (-3)(-37) = 111',
         ],
         note: 'Now check negative intervals carefully. On $-3 \\le x < -2$, we have $\\lfloor x \\rfloor = -3$ and $6 < -3x \\le 9$, so $\\lfloor -3x \\rfloor \\in \\{6, 7, 8, 9\\}$.\n\nHence $\\lfloor x \\lfloor -3x \\rfloor \\rfloor \\ge \\lfloor (-3)(9) \\rfloor = -27$, making the left-hand side at most $(-3)(-27) = 81$, and similarly at most $16$ on $[-2, -1]$.\n\nFor $x < -3$, $\\lfloor x \\rfloor \\le -4$ gives $\\lfloor x\\lfloor x \\rfloor \\rfloor \\ge 12$ and $x\\lfloor x\\lfloor x \\rfloor \\rfloor < -36$. The outer floor is at most $-37$, so the left-hand side exceeds $(-3)(-37) = 111 > 88$, forcing $3 < x < 4$.',
         isKeyManipulation: true,
@@ -1634,7 +1645,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
           'Peel off the remaining two floor layers as integers $k = \\lfloor 3x \\rfloor$ and $m = \\lfloor kx \\rfloor$: then $x = 88/m$ turns the entire nested equation into one quadratic inequality in $(k, m)$.',
         lines: [
           {
-            math: '3 < x < 4 \\implies 9 < 3x < 12 \\implies k := \\lfloor 3x \\rfloor \\in \\{9,\\; 10,\\; 11\\}',
+            math: 'k := \\lfloor 3x \\rfloor; \\qquad 3 < x < 4 \\implies 9 < 3x < 12 \\implies k \\in \\{9,\\; 10,\\; 11\\}',
             reason: 'Only three integer values are possible for the middle floor $k = \\lfloor 3x \\rfloor$.',
           },
           {
@@ -1746,7 +1757,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\sum_{\\substack{k \\mid n \\\\ k < n}} k = \\sigma(n) - n \\implies r(n) - r(n - 1) = (n - 1) - \\bigl(\\sigma(n) - n\\bigr) = 2n - 1 - \\sigma(n)',
-            reason: 'By Def 6.1, removing the divisor $k = n$ from $\\sigma(n)$ converts $r(n) = r(n - 1)$ into $\\sigma(n) = 2n - 1$.',
+            reason: 'By Def 6.1(4), removing the divisor $k = n$ from $\\sigma(n)$ converts $r(n) = r(n - 1)$ into $\\sigma(n) = 2n - 1$.',
             highlight: true,
           },
         ],

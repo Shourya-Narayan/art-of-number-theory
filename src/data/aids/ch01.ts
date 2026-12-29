@@ -445,7 +445,7 @@ export const CH01_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   '1/we-1.20': {
     toyExample: {
       title: 'Checking the Quotient Substitution on 98c − 199d = 68',
-      setup: 'Set $k = c - 2d$ so $98k - 3d = 68$. Since $0 \\le c, d \\le 99$, test which $k \\in \\{1, 2, 3, 4\\}$ makes $98k - 68$ divisible by $3$:',
+      setup: 'Set $k = c - 2d$ so $98k - 3d = 68$. Since $0 \\le d \\le 99$, we have $68 \\le 98k \\le 365$, so test which $k \\in \\{1, 2, 3\\}$ makes $98k - 68$ divisible by $3$:',
       math: [
         'k = 1:\\; 3d = 98(1) - 68 = 30 \\implies d = 10,\\; c = 21 \\;(\\$10.21 \\text{ swapped to } \\$21.10)',
         '\\text{Check: } 21.10 - 0.68 = 20.42 = 2 \\times 10.21; \\qquad k = 4 \\implies d = 108 > 99',
@@ -456,7 +456,7 @@ export const CH01_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       question: 'In $98c - 199d = 68$ with $0 \\le c, d \\le 99$, why does substituting $k = c - 2d$ beat blind trial on $d$?',
       options: [
         'It guarantees $k$ must be even',
-        'It shrinks the coefficient of $d$ from $199$ down to $3$, leaving at most four values of $k$ to check for divisibility by $3$',
+        'It shrinks the coefficient of $d$ from $199$ down to $3$, leaving at most three values of $k$ to check for divisibility by $3$',
         'It eliminates the upper bound $c \\le 99$',
       ],
       answerIndex: 1,
@@ -498,7 +498,7 @@ export const CH01_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Because $d$ must divide $uv$',
       ],
       answerIndex: 1,
-      explanation: 'Any common divisor of $u$ and $u^2 + uv + v^2$ divides $v^2$ (so $\\gcd = 1$ by Lemma 1.16(b)), and any common divisor of $u + v$ and $(u + v)^2 - uv$ divides $uv$, so Euclid’s Lemma sends $u^2 + uv + v^2$ straight into $d$.',
+      explanation: 'Any common divisor of $u$ and $u^2 + uv + v^2$ divides $v^2$ (so $\\gcd = 1$ by Lemma 1.16(a)), and any common divisor of $u + v$ and $(u + v)^2 - uv$ divides $uv$, so Euclid’s Lemma sends $u^2 + uv + v^2$ straight into $d$.',
     },
   },
   '1/we-1.23': {

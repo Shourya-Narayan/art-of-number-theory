@@ -37,12 +37,12 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: 'Uniqueness',
-          title: 'Exact Match',
+          title: 'Two Valid Forms',
           highlight: true,
           parts: [
-            { type: 'pill', math: '\\sum_{i=0}^{k} a_i b^i = \\sum_{i=0}^{k\'} a\'_i b^i', tone: 'blue' },
+            { type: 'pill', math: '\\sum_{i=0}^{k} a_i b^i = \\sum_{i=0}^{m} c_i b^i \\; (0 \\le c_i < b,\\; c_m \\neq 0)', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
-            { type: 'pill', math: 'k = k\' \\;\\text{ and }\\; a_i = a\'_i \\; (\\forall i)', tone: 'green' },
+            { type: 'pill', math: 'm = k \\;\\text{ and }\\; a_i = c_i \\; (0 \\le i \\le k)', tone: 'green' },
           ],
         },
       ],
@@ -129,26 +129,26 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               highlight: true,
             },
             {
-              math: 'b^k \\le N < b^{k+1} \\;\\land\\; b^{k\'} \\le N < b^{k\'+1} \\implies k\' = k',
-              reason: 'If $k\' > k$, then $k\' \\ge k + 1$ forces $N \\ge b^{k\'} \\ge b^{k+1} > N$, a contradiction; symmetrically $k > k\'$ is impossible.',
+              math: 'b^k \\le N < b^{k+1} \\;\\land\\; b^m \\le N < b^{m+1} \\implies m = k',
+              reason: 'If $m > k$, then $m \\ge k + 1$ forces $N \\ge b^m \\ge b^{k+1} > N$, a contradiction; symmetrically $k > m$ is impossible.',
             },
           ],
         },
         {
           heading: '3. Uniqueness of every digit at the lowest mismatch',
-          whyMove: 'Cancel matching lower digits and divide by $b^{i_0}$ so the first differing digit pair must be divisible by $b$ while staying strictly narrower than $b$.',
+          whyMove: 'Cancel matching lower digits and divide by $b^r$ so the first differing digit pair must be divisible by $b$ while staying strictly narrower than $b$.',
           lines: [
             {
-              math: '\\sum_{i=0}^{k} a_i b^i = \\sum_{i=0}^{k} a\'_i b^i, \\qquad i_0 := \\min\\{i : a_i \\neq a\'_i\\}',
-              reason: 'Assume two representations differ and pick the smallest differing index $i_0$ (Def 1.1).',
+              math: '\\sum_{i=0}^{k} a_i b^i = \\sum_{i=0}^{k} c_i b^i, \\qquad r := \\min\\{i : a_i \\neq c_i\\}',
+              reason: 'Assume two valid representations differ and pick the smallest differing index $r$ (Def 1.1).',
             },
             {
-              math: '(a_{i_0} - a\'_{i_0}) b^{i_0} = \\sum_{i=i_0+1}^{k} (a\'_i - a_i) b^i \\implies a_{i_0} - a\'_{i_0} = b \\sum_{i=i_0+1}^{k} (a\'_i - a_i) b^{i - i_0 - 1}',
-              reason: 'Canceling matching terms $i < i_0$ and dividing both sides by $b^{i_0} > 0$ proves $b \\mid (a_{i_0} - a\'_{i_0})$.',
+              math: '(a_r - c_r) b^r = \\sum_{i=r+1}^{k} (c_i - a_i) b^i \\implies a_r - c_r = b \\sum_{i=r+1}^{k} (c_i - a_i) b^{i - r - 1}',
+              reason: 'Canceling matching terms $i < r$ and dividing both sides by $b^r > 0$ proves $b \\mid (a_r - c_r)$ (empty sum $0$ if $r = k$).',
             },
             {
-              math: '0 \\le a_{i_0}, a\'_{i_0} \\le b - 1 \\implies 0 < |a_{i_0} - a\'_{i_0}| \\le b - 1 < b \\quad (\\bot \\text{ to } b \\mid (a_{i_0} - a\'_{i_0}))',
-              reason: 'By Thm 1.5(f), a nonzero multiple of $b$ has magnitude at least $b$; hence no mismatch index $i_0$ exists.',
+              math: '0 \\le a_r, c_r \\le b - 1 \\implies 0 < |a_r - c_r| \\le b - 1 < b \\quad (\\bot \\text{ to } b \\mid (a_r - c_r))',
+              reason: 'By Thm 1.5(f), a nonzero multiple of $b$ has magnitude at least $b$; hence no mismatch index $r$ exists.',
               highlight: true,
             },
           ],
@@ -159,8 +159,8 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       {
         id: 'q1-thm31-top-down',
         label: 'Alternative uniqueness direction:',
-        prompt: 'Could Step 3 have chosen the largest differing index $i_0$ instead of the smallest one?',
-        answer: 'Yes. If $a_{i_0} > a\'_{i_0}$ at the largest differing index $i_0$, then $b^{i_0} \\le (a_{i_0} - a\'_{i_0}) b^{i_0} = \\sum_{i=0}^{i_0-1}(a\'_i - a_i) b^i \\le \\sum_{i=0}^{i_0-1}(b - 1)b^i = b^{i_0} - 1$, giving the contradiction $b^{i_0} \\le b^{i_0} - 1$. Both top-down and bottom-up uniqueness proofs rely on the same digit bound $0 \\le a_i \\le b - 1$.',
+        prompt: 'Could Step 3 have chosen the largest differing index $r$ instead of the smallest one?',
+        answer: 'Yes. If $a_r > c_r$ at the largest differing index $r$, then $b^r \\le (a_r - c_r) b^r = \\sum_{i=0}^{r-1}(c_i - a_i) b^i \\le \\sum_{i=0}^{r-1}(b - 1)b^i = b^r - 1$, giving the contradiction $b^r \\le b^r - 1$ (with empty sum $0$ if $r = 0$). Both top-down and bottom-up uniqueness proofs rely on the same digit bound $0 \\le a_i, c_i \\le b - 1$.',
       },
     ],
     thinkPrompt: {
@@ -176,6 +176,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Definition:',
+      subtitle: 'for integer base $b > 1$ and positive integer $N$ (with $0 = (0)_b$)',
       rows: [
         {
           badge: 'Place Value',
@@ -184,7 +185,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: 'N = (a_k a_{k-1} \\dots a_1 a_0)_b', tone: 'blue' },
             { type: 'connector', text: 'means', tone: 'accent' },
-            { type: 'pill', math: '\\sum_{i=0}^{k} a_i b^i \\quad (1 \\le a_k < b,\\; 0 \\le a_i < b)', tone: 'green' },
+            { type: 'pill', math: '\\sum_{i=0}^{k} a_i b^i \\quad (a_i \\in \\{0, \\dots, b - 1\\},\\; a_k \\neq 0)', tone: 'green' },
           ],
         },
         {
@@ -237,7 +238,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       setupMath: 'N = 415 \\quad (b = 6)',
       branches: [
         {
-          pillMath: '415 = 6(69)+1,\\; 69 = 6(11)+3,\\; 11 = 6(1)+5',
+          pillMath: '415 = 6(69)+1,\\; 69 = 6(11)+3,\\; 11 = 6(1)+5,\\; 1 = 6(0)+1',
           pillTone: 'blue',
           label: 'remainders read bottom-to-top give $1, 5, 3, 1$',
         },
@@ -290,7 +291,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\text{Uniqueness in Thm 3.1} \\implies \\text{unique nonempty finite subset } I \\subset \\mathbb{Z}_{\\ge 0} \\text{ with } N = \\sum_{i \\in I} 2^i',
-              reason: 'Two different subsets $I \\neq I\'$ correspond to different binary digit vectors and therefore different integers.',
+              reason: 'Two different subsets $I \\neq J$ correspond to different binary digit vectors and therefore different integers.',
               highlight: true,
             },
           ],
@@ -583,7 +584,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Three-Part Structure:',
-      subtitle: 'for integer base $b > 1$ and real $x > 0$ (with $\\{x\\} = p/q$ reduced, $q = q_0 q_1$)',
+      subtitle: 'for integer base $b > 1$ and real $x > 0$ (when $x \\in \\mathbb{Q} \\setminus \\mathbb{Z}$, write $\\{x\\} = p/q$ reduced, $q = q_0 q_1$ with $q_0$ $b$-smooth)',
       rows: [
         {
           badge: '(a)',
@@ -596,11 +597,11 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(b)',
-          title: 'Dual $b$-adic Ambiguity',
+          title: 'Uniqueness vs. $b$-adic Dual',
           parts: [
-            { type: 'pill', math: '\\text{Two expansions}', tone: 'red' },
+            { type: 'pill', math: '\\text{Two expansions (unique otherwise)}', tone: 'red' },
             { type: 'connector', text: '⇔', tone: 'accent' },
-            { type: 'pill', math: 'x = m / b^t \\; (m > 0,\\; t \\ge 0)', tone: 'gold' },
+            { type: 'pill', math: 'x = m / b^k \\; (m \\in \\mathbb{Z}_{>0},\\; k \\in \\mathbb{Z}_{\\ge 0})', tone: 'gold' },
           ],
         },
         {
@@ -610,9 +611,9 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: 'q = q_0 q_1 \\; (\\gcd(q_1, b) = 1)', tone: 'blue' },
             { type: 'connector', text: 'gives', tone: 'accent' },
-            { type: 'pill', math: 't = \\min\\{t : q_0 \\mid b^t\\}', tone: 'violet' },
+            { type: 'pill', math: 't = \\min\\{k \\ge 0 : q_0 \\mid b^k\\}', tone: 'violet' },
             { type: 'connector', text: '&' },
-            { type: 'pill', math: 'L = \\operatorname{ord}_{q_1}(b) \\; (q_1 > 1)', tone: 'green' },
+            { type: 'pill', math: 'q_1 = 1 \\text{ (term.)} \\;\\lor\\; L = \\operatorname{ord}_{q_1}(b)', tone: 'green' },
           ],
         },
       ],
@@ -681,30 +682,30 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Part (b): non-uniqueness forces tail saturation at a $b$-adic rational',
-          whyMove: 'Compare two distinct expansions $a_j$ and $a\'_j$ at their largest differing position $s$ and squeeze the difference against the maximal tail sum $1$.',
+          whyMove: 'Compare two distinct expansions $(a_j)$ and $(c_j)$ at their largest differing position $s$ and squeeze the difference against the maximal tail sum $1$.',
           lines: [
             {
-              math: 's := \\max\\{j : a_j \\neq a\'_j\\}, \\quad a_s > a\'_s \\implies 1 \\le a_s - a\'_s = \\sum_{j=1}^{\\infty} (a\'_{s-j} - a_{s-j}) b^{-j} \\le \\sum_{j=1}^{\\infty} (b - 1)b^{-j} = 1',
+              math: 's := \\max\\{j : a_j \\neq c_j\\}, \\quad a_s > c_s \\implies 1 \\le a_s - c_s = \\sum_{j=1}^{\\infty} (c_{s-j} - a_{s-j}) b^{-j} \\le \\sum_{j=1}^{\\infty} (b - 1)b^{-j} = 1',
               reason: 'Both inequalities must collapse to equality at every single term $j \\ge 1$.',
               highlight: true,
             },
             {
-              math: 'a_s - a\'_s = 1,\\; a\'_{s-j} = b - 1,\\; a_{s-j} = 0 \\; (\\forall j \\ge 1) \\implies x = \\frac{m}{b^{\\max(0, -s)}}',
-              reason: 'Hence $x$ is a positive $b$-adic rational with at most two expansions; conversely, every $m/b^t$ admits both via $\\sum_{j=1}^{\\infty}(b - 1)b^{-j} = 1$.',
+              math: 'a_s - c_s = 1,\\; c_{s-j} = b - 1,\\; a_{s-j} = 0 \\; (\\forall j \\ge 1) \\implies x = \\frac{m}{b^{\\max(0, -s)}}',
+              reason: 'Any two distinct expansions must be one terminating and one $(b - 1)$-tail, allowing at most two; every $m/b^k$ admits both via $\\sum_{j=1}^{\\infty}(b - 1)b^{-j} = 1$.',
             },
           ],
         },
         {
-          heading: '3. Part (c): periodicity $\\iff$ rationality and existence of $L = \\operatorname{ord}_{q_1}(b)$',
+          heading: '3. Part (c): periodicity $\\iff$ rationality, termination, and existence of $L = \\operatorname{ord}_{q_1}(b)$',
           whyMove: 'Convert periodic tails to rationals via geometric series, and in the converse track $p_j = q r_j \\equiv b^j p \\pmod q$ using Pigeonhole.',
           lines: [
             {
-              math: '\\text{Eventually periodic} \\implies \\{x\\} = \\frac{m_1}{b^t} + \\frac{m_2}{b^t(b^L - 1)} \\in \\mathbb{Q}',
-              reason: 'Summing the repeating $L$-digit block integer $m_2$ over $\\sum_{j=1}^{\\infty} b^{-jL} = 1/(b^L - 1)$ (with preperiod integer $m_1$) expresses $x$ as a rational.',
+              math: '\\text{Eventually periodic} \\implies x = I + \\frac{m_1}{b^t} + \\frac{m_2}{b^t(b^L - 1)} \\in \\mathbb{Q}',
+              reason: 'With integer part $I = \\sum_{i=0}^k a_i b^i$, summing the repeating $L$-digit block $m_2$ over $1/(b^L - 1)$ writes $x$ as a rational (even when $I = x - 1$ with a $(b - 1)$-tail).',
             },
             {
               math: '\\{x\\} = \\frac{p}{q} \\; (\\gcd(p, q) = 1),\\; q = q_0 q_1 \\; (\\gcd(q_1, b) = 1),\\; p_j := q r_j \\equiv b^j p \\pmod{q}',
-              reason: 'Induction on $r_j = b r_{j-1} - a_{-j}$ proves $p_j$ is the unique remainder of $b^j p$ in $\\{0, \\dots, q - 1\\}$.',
+              reason: 'If $\\{x\\} = 0$, $r_j = 0$ terminates immediately; otherwise $r_j = 0 \\iff q_0 q_1 \\mid b^j$, which holds for some $j$ iff $q_1 = 1$.',
             },
             {
               math: 'q_1 > 1 \\xrightarrow{\\text{Pigeonhole on } 1, b, \\dots, b^{q_1}} q_1 \\mid b^{j_1}(b^{j_2 - j_1} - 1) \\xrightarrow{\\text{Thm 1.8(d)}} q_1 \\mid (b^{j_2 - j_1} - 1)',
@@ -714,7 +715,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '4. Proving $t$ and $L$ are simultaneously minimal',
+          heading: '4. Proving $t$ and $L$ are simultaneously minimal for $q_1 > 1$',
           whyMove: 'Translate digit periodicity into remainder equality $r_{j+L_0} = r_j$ and split the divisibility cleanly across the coprime factors $q_0$ and $q_1$.',
           lines: [
             {
@@ -727,7 +728,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'q_0 q_1 \\mid b^j(b^{L_0} - 1)p \\xrightarrow{\\text{Thm 1.8(c)–(d)}} \\bigl(q_0 \\mid b^j \\;\\land\\; q_1 \\mid (b^{L_0} - 1)\\bigr) \\iff \\bigl(j \\ge t \\;\\land\\; L \\mid L_0\\bigr)',
-              reason: 'Splitting the divisibility forces $t_0 \\ge t$ and $L \\mid L_0$, proving both $t$ and $L$ minimal (and $q_1 = 1 \\iff$ termination).',
+              reason: 'Here $q_1 \\mid (b^{L_0} - 1) \\implies q_1 \\mid \\gcd(b^{L_0} - 1, b^L - 1) = b^{\\gcd(L_0, L)} - 1$ (Lem 1.17), so minimality of $L$ forces $L \\mid L_0$, proving $t$ and $L$ minimal.',
               highlight: true,
             },
           ],
@@ -755,7 +756,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Universal Rules:',
-      subtitle: 'for $P(x) = \\sum_{i=0}^{k} a_i x^i \\in \\mathbb{Z}[x]$ and $N = (a_k \\dots a_0)_b = P(b)$',
+      subtitle: 'for any $P(x) = \\sum_{i=0}^{k} a_i x^i \\in \\mathbb{Z}[x]$ in (a), specialized to $N = (a_k \\dots a_0)_b = P(b)$ in (b)–(d)',
       rows: [
         {
           badge: '(a)',
@@ -1340,8 +1341,12 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               highlight: true,
             },
             {
-              math: '\\gcd(k, 10) = 1 \\implies \\gcd(9k, 10) = 1 \\xrightarrow{\\text{Thm 3.5}} L := \\operatorname{ord}_{9k}(10) \\implies 9k \\mid (10^{mL} - 1) \\implies k \\mid R_{mL}',
-              reason: 'Dividing $9k \\mid (10^{mL} - 1) = 9 R_{mL}$ by $9$ proves $k \\mid R_{mL}$ for every $m \\ge 1$.',
+              math: '\\gcd(k, 10) = 1 \\implies \\gcd(9k, 10) = 1 \\xrightarrow{\\text{Thm 3.5}} \\operatorname{ord}_{9k}(10) \\text{ exists}',
+              reason: 'Since $9$ is coprime to $10$, $\\gcd(9k, 10) = 1$, so Theorem 3.5 guarantees the multiplicative order exists.',
+            },
+            {
+              math: 'L = \\operatorname{ord}_{9k}(10) \\implies 9k \\mid (10^{mL} - 1) = 9 R_{mL} \\implies k \\mid R_{mL} \\quad (\\forall\\, m \\ge 1)',
+              reason: 'Setting $L = \\operatorname{ord}_{9k}(10)$ puts $9$ into the modulus up front; dividing $9k \\mid 9 R_{mL}$ by $9$ gives $k \\mid R_{mL}$ for every $m \\ge 1$.',
             },
           ],
         },
@@ -1476,19 +1481,19 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '3. Uniqueness of top index $m$ and every digit $f_i$',
-          whyMove: 'Compare two expansions $f_i$ and $f\'_i$ at their largest differing slot $i_0$: one unit at slot $i_0$ outweighs the entire lower tail below $i_0$.',
+          whyMove: 'Compare two expansions $(f_i)$ and $(g_i)$ at their largest differing slot $k$: one unit at slot $k$ outweighs the entire lower tail below $k$.',
           lines: [
             {
               math: 'm! \\le f_m m! \\le N \\le \\sum_{i=1}^{m} i \\cdot i! = (m + 1)! - 1 < (m + 1)!',
               reason: 'Step 2 brackets $N$ in $[m!, (m + 1)!)$, locking the top index $m$ uniquely.',
             },
             {
-              math: 'i_0 := \\max\\{i : f_i \\neq f\'_i\\}, \\quad f_{i_0} > f\'_{i_0} \\implies (f_{i_0} - f\'_{i_0})\\, i_0! = \\sum_{i=1}^{i_0 - 1} (f\'_i - f_i)\\, i!',
-              reason: 'Cancel matching slots above $i_0$ and isolate the difference at index $i_0$.',
+              math: 'k := \\max\\{i : f_i \\neq g_i\\}, \\quad f_k > g_k \\implies (f_k - g_k)\\, k! = \\sum_{i=1}^{k - 1} (g_i - f_i)\\, i!',
+              reason: 'Cancel matching slots above $k$ and isolate the difference at index $k$.',
             },
             {
-              math: 'i_0! \\le (f_{i_0} - f\'_{i_0})\\, i_0! \\le \\sum_{i=1}^{i_0 - 1} i \\cdot i! = i_0! - 1 < i_0! \\quad (\\bot)',
-              reason: 'By Step 2 (with empty sum $0 = 1! - 1$ when $i_0 = 1$), the upper bound contradicts $i_0! \\le i_0! - 1$, proving $f_i = f\'_i$ for all $i$.',
+              math: 'k! \\le (f_k - g_k)\\, k! \\le \\sum_{i=1}^{k - 1} i \\cdot i! = k! - 1 < k! \\quad (\\bot)',
+              reason: 'By Step 2 (with empty sum $0 = 1! - 1$ when $k = 1$), the upper bound contradicts $k! \\le k! - 1$, proving $f_i = g_i$ for all $i$.',
               highlight: true,
             },
           ],
@@ -1592,8 +1597,8 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Pick a positive integer denominator $d$ with $d q \\in \\mathbb{Z}$ and multiply the partial expansion at step $d$ by $d!$ so the leftover remainder $r_d$ is forced to be an integer inside $[0, 1)$.',
           lines: [
             {
-              math: 'q \\notin \\mathbb{Z},\\; d q \\in \\mathbb{Z} \\; (d \\ge 2) \\implies a_1 := \\lfloor q \\rfloor,\\; r_1 := q - a_1 \\in (0, 1)',
-              reason: 'If $q \\in \\mathbb{Z}_{>0}$, then $n = 1, a_1 = q$ finishes existence immediately.',
+              math: 'a_1 = \\lfloor q \\rfloor, \\qquad r_1 = q - a_1 \\in (0, 1) \\qquad (q \\notin \\mathbb{Z},\\; d q \\in \\mathbb{Z},\\; d \\ge 2)',
+              reason: 'If $q \\in \\mathbb{Z}_{>0}$, then $n = 1, a_1 = q$ finishes existence; otherwise $q \\notin \\mathbb{Z}$ has fractional part $r_1 \\in (0, 1)$ and some integer denominator $d \\ge 2$.',
             },
             {
               math: 'a_k := \\lfloor k r_{k-1} \\rfloor \\in \\{0, \\dots, k - 1\\}, \\quad r_k := k r_{k-1} - a_k \\in [0, 1) \\quad (k = 2, \\dots, d)',
@@ -1615,27 +1620,27 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Exact rational analogue of the integer telescoping identity from Thm 3.13.',
             },
             {
-              math: '0 \\le \\sum_{k=k_0}^{n} \\frac{a_k}{k!} \\le \\sum_{k=k_0}^{n} \\left(\\frac{1}{(k - 1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(k_0 - 1)!} - \\frac{1}{n!} < \\frac{1}{(k_0 - 1)!}',
+              math: '0 \\le \\sum_{k=j}^{n} \\frac{a_k}{k!} \\le \\sum_{k=j}^{n} \\left(\\frac{1}{(k - 1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(j - 1)!} - \\frac{1}{n!} < \\frac{1}{(j - 1)!}',
               reason: 'Because $n$ is finite, $-1/n! < 0$ makes the inequality strict (no infinite $(k - 1)$-tail ambiguity can occur).',
               highlight: true,
             },
           ],
         },
         {
-          heading: '3. Inductively extract $a_{k_0} = a\'_{k_0}$ by multiplying by $k_0!$ and taking floors',
-          whyMove: 'After matching the first $k_0 - 1$ coefficients of two expansions $a_k$ and $a\'_k$, multiply by $k_0!$ so the remaining tail shrinks inside $[0, 1)$ and the floor isolates $a_{k_0} = a\'_{k_0}$.',
+          heading: '3. Inductively extract $a_j = c_j$ by multiplying by $j!$ and taking floors',
+          whyMove: 'After matching the first $j - 1$ coefficients of two expansions $(a_k)$ and $(c_k)$, multiply by $j!$ so the remaining tail shrinks inside $[0, 1)$ and the floor isolates $a_j = c_j$.',
           lines: [
             {
-              math: '\\text{Pad both finite sums to common length } n: \\qquad a_1 + \\sum_{k=2}^{n} \\frac{a_k}{k!} = a\'_1 + \\sum_{k=2}^{n} \\frac{a\'_k}{k!}',
-              reason: 'At $k_0 = 2$, Step 2 puts both fractional tails inside $[0, 1)$, so taking floors locks $a_1 = \\lfloor q \\rfloor = a\'_1$.',
+              math: '\\text{Pad both finite sums to common length } n: \\qquad a_1 + \\sum_{k=2}^{n} \\frac{a_k}{k!} = c_1 + \\sum_{k=2}^{n} \\frac{c_k}{k!}',
+              reason: 'At $j = 2$, Step 2 puts both fractional tails inside $[0, 1)$, so taking floors locks $a_1 = \\lfloor q \\rfloor = c_1$.',
             },
             {
-              math: 'a_{k_0} + k_0!\\sum_{k=k_0+1}^{n} \\frac{a_k}{k!} = a\'_{k_0} + k_0!\\sum_{k=k_0+1}^{n} \\frac{a\'_k}{k!}, \\qquad 0 \\le k_0!\\sum_{k=k_0+1}^{n} \\frac{a_k}{k!} < 1',
-              reason: 'After matching up to $k_0 - 1$, multiplying by $k_0!$ traps both tails strictly inside $[0, 1)$, forcing $a_{k_0} = a\'_{k_0}$.',
+              math: 'a_j + j!\\sum_{k=j+1}^{n} \\frac{a_k}{k!} = c_j + j!\\sum_{k=j+1}^{n} \\frac{c_k}{k!}, \\qquad 0 \\le j!\\sum_{k=j+1}^{n} \\frac{a_k}{k!} < 1',
+              reason: 'After matching up to $j - 1$, multiplying by $j!$ traps both tails strictly inside $[0, 1)$, forcing $a_j = c_j$.',
               highlight: true,
             },
             {
-              math: '\\forall k,\\; a_k = a\'_k \\;\\land\\; (n = 1 \\text{ or } a_n \\neq 0) \\implies \\text{identical lengths and coefficients}',
+              math: '\\forall k,\\; a_k = c_k \\;\\land\\; (n = 1 \\text{ or } a_n \\neq 0) \\implies \\text{identical lengths and coefficients}',
               reason: 'Disallowing trailing zeros makes the final index $n$ unique as well.',
             },
           ],
@@ -1652,7 +1657,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     ],
     thinkPrompt: {
       question: 'Think: why did Theorem 3.14 have zero dual-expansion ambiguity (unlike base $b$ where $0.5 = 0.4\\overline{9}$)?',
-      answer: 'Because Theorem 3.14 restricts to finite sums of length $n$. The telescoping tail bound $\\frac{1}{(k_0 - 1)!} - \\frac{1}{n!}$ stays strictly below $\\frac{1}{(k_0 - 1)!}$ for every finite $n$; only an infinite maximal tail $\\sum_{k=k_0}^{\\infty} \\frac{k - 1}{k!} = \\frac{1}{(k_0 - 1)!}$ can tie the upper bound.',
+      answer: 'Because Theorem 3.14 restricts to finite sums of length $n$. The telescoping tail bound $\\frac{1}{(j - 1)!} - \\frac{1}{n!}$ stays strictly below $\\frac{1}{(j - 1)!}$ for every finite $n$; only an infinite maximal tail $\\sum_{k=j}^{\\infty} \\frac{k - 1}{k!} = \\frac{1}{(j - 1)!}$ can tie the upper bound.',
     },
   },
 
@@ -1763,7 +1768,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'k \\ge 3 \\text{ odd}:\\quad F_3 + F_5 + \\dots + F_k = (F_4 - F_2) + (F_6 - F_4) + \\dots + (F_{k+1} - F_{k-1}) = F_{k+1} - 1',
-              reason: 'Odd indices telescope using $F_2 = 1$. Every non-consecutive sum with top index $\\le k$ is $\\le F_{k+1} - 1 < F_{k+1}$.',
+              reason: 'Odd indices telescope using $F_2 = 1$. Any non-consecutive sum up to $m_s \\le k$ has $m_{s-t} \\le k - 2t$, so monotonicity bounds it by $F_{k+1} - 1 < F_{k+1}$.',
               highlight: true,
             },
           ],
@@ -1773,16 +1778,16 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Strip away shared Fibonacci terms so the two reduced sums have disjoint indices; then the larger top index alone outweighs the entire other sum.',
           lines: [
             {
-              math: '\\text{Cancel common terms} \\implies N\' = \\sum_{j=1}^{r} F_{k_j} = \\sum_{j=1}^{r\'} F_{k\'_j} > 0',
-              reason: 'Neither side can be empty since every $F_n \\ge 1$, and disjoint index sets force distinct top indices $k_r \\neq k\'_{r\'}$.',
+              math: '\\text{Cancel common terms} \\implies N\' = \\sum_{j=1}^{r} F_{k_j} = \\sum_{j=1}^{s} F_{m_j} > 0',
+              reason: 'Neither side can be empty since every $F_n \\ge 1$, and disjoint index sets force distinct top indices $k_r \\neq m_s$.',
             },
             {
-              math: '\\text{Assume } k_r > k\'_{r\'} \\implies k_r \\ge k\'_{r\'} + 1 \\implies N\' \\ge F_{k_r} \\ge F_{k\'_{r\'} + 1}',
-              reason: 'The left sum is at least its single top term $F_{k_r} \\ge F_{k\'_{r\'} + 1}$.',
+              math: '\\text{Assume } k_r > m_s \\implies k_r \\ge m_s + 1 \\implies N\' \\ge F_{k_r} \\ge F_{m_s + 1}',
+              reason: 'The left sum is at least its single top term $F_{k_r} \\ge F_{m_s + 1}$.',
             },
             {
-              math: 'N\' = \\sum_{j=1}^{r\'} F_{k\'_j} \\le F_{k\'_{r\'} + 1} - 1 < F_{k\'_{r\'} + 1} \\le N\' \\quad (\\bot)',
-              reason: 'Step 2 bounds the right sum strictly below $F_{k\'_{r\'} + 1}$, contradicting $N\' \\ge F_{k\'_{r\'} + 1}$ and proving uniqueness.',
+              math: 'N\' = \\sum_{j=1}^{s} F_{m_j} \\le F_{m_s + 1} - 1 < F_{m_s + 1} \\le N\' \\quad (\\bot)',
+              reason: 'Step 2 bounds the right sum strictly below $F_{m_s + 1}$, contradicting $N\' \\ge F_{m_s + 1}$ and proving uniqueness.',
               highlight: true,
             },
           ],

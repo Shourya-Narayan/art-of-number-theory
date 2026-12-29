@@ -271,8 +271,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
             reason: 'Every nontrivial $d\\mathbb{Z}_{\\ge 0}$ contains infinitely many multiples of $d$.',
           },
           {
-            math: '\\text{(ii) } a, b \\in d\\mathbb{Z}_{\\ge 0} \\implies d \\mid a,\\; d \\mid b \\implies d \\mid \\gcd(a, b) \\implies \\gcd(a, b) \\in d\\mathbb{Z}_{\\ge 0} = S \\implies \\text{true}',
-            reason: 'By Thm 1.8(e), $d$ divides $\\gcd(a, b) > 0$, so $\\gcd(a, b)$ is a positive multiple of $d$ in $S$.',
+            math: '\\text{(ii) } d \\ge 2,\\; a, b \\in d\\mathbb{Z}_{\\ge 0} \\implies d \\mid \\gcd(a, b) \\implies \\gcd(a, b) \\in d\\mathbb{Z}_{\\ge 0} = S \\implies \\text{true}',
+            reason: 'For $d = 0$, $S = \\{0\\}$ satisfies (ii) vacuously; for $d \\ge 2$, both $a$ and $b$ are multiples of $d$, so Thm 1.8(e) gives $d \\mid \\gcd(a, b) > 0$ and places $\\gcd(a, b)$ in $S$.',
             highlight: true,
           },
         ],
@@ -288,13 +288,13 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         label: '3. Evaluating statements (iii) and (iv)',
         lines: [
           {
-            math: '\\text{(iii) Counterexample: } S = \\{0\\} \\text{ satisfies (1), (2), (3) yet contains no positive even integer} \\implies \\text{false}',
-            reason: 'Always test the trivial subgroup $S = \\{0\\}$ against any claim asserting a positive element exists.',
+            math: '\\text{(iii) } S = \\{0\\}:\\; 0 \\in S,\\; 1 \\notin S,\\; S \\cap 2\\mathbb{Z}_{>0} = \\varnothing \\implies \\text{false}',
+            reason: 'The trivial set $S = \\{0\\}$ satisfies axioms (1)–(3) yet contains no positive even integer.',
             highlight: true,
           },
           {
-            math: '\\text{(iv) } 2k - 1,\\; 2k + 1 \\in S \\xrightarrow{\\text{axiom (3)}} 2 \\in S; \\quad \\text{or by (ii): } \\gcd(2k - 1, 2k + 1) = 1 \\in S \\;(\\bot)',
-            reason: 'Consecutive odd integers are coprime ($\\gcd(2k - 1, 2k + 1) = \\gcd(2k - 1, 2) = 1$), contradicting $1 \\notin S$. Thus (iv) is true.',
+            math: '\\text{(iv) } 2k - 1,\\; 2k + 1 \\in S \\xrightarrow{\\text{(ii)}} \\gcd(2k - 1,\\; 2k + 1) = \\gcd(2k - 1,\\; 2) = 1 \\in S \\;(\\bot) \\implies \\text{true}',
+            reason: 'Consecutive odd integers are coprime, so (ii) would force $1 \\in S$, contradicting axiom (1).',
           },
         ],
         math: [
@@ -840,7 +840,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         ],
         math: [
           'g(0) = g(0)^2 \\implies g(0) = 1 \\implies f(0) = 0',
-          'g(1)g(-1) = 1 \\implies c := g(1) = g(-1) \\in \\{\\pm 1\\} \\implies g(x) = c^x,\\; f(x) = \\frac{1 - c^x}{2} \\in \\{0, 1\\}',
+          'c = g(1):\\quad g(1)g(-1) = 1 \\implies g(1) = g(-1) = c \\in \\{\\pm 1\\}',
+          'g(x) = c^x \\; (\\forall\\, x \\in \\mathbb{Z}) \\implies f(x) = \\frac{1 - c^x}{2} \\in \\{0, 1\\}',
         ],
         note: 'Thus $f(0) = 0$ and $f(\\mathbb{Z}) \\subseteq \\{0, 1\\}$, proving part (a) and leaving only two candidate functions corresponding to $c = 1$ and $c = -1$.',
         isKeyManipulation: true,
@@ -1750,8 +1751,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
             reason: 'By repeated halving (Strong Induction, Thm 1.2), every positive integer splits uniquely into $2^{v_2(j)}$ times an odd part.',
           },
           {
-            math: 'n \\ge 1 \\implies |[m, m + n]| = n + 1 \\ge 2 \\implies k := \\max\\{v_2(j) : m \\le j \\le m + n\\} \\ge 1',
-            reason: 'Any two consecutive integers include an even number, so the highest power of $2$ in the interval satisfies $k \\ge 1$.',
+            math: '|[m, m + n]| = n + 1 \\ge 2; \\qquad k = \\max\\{v_2(j) : m \\le j \\le m + n\\} \\ge 1',
+            reason: 'With $n \\ge 1$, the range holds $n + 1 \\ge 2$ consecutive terms, so at least one denominator is even and the peak valuation $k$ is at least $1$.',
             highlight: true,
           },
         ],
@@ -1860,7 +1861,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     priority: 'essential',
     page: 55,
     statement:
-      'Let $a, b$ be distinct integers with $\\gcd(a, b) = 1$ (or more generally any $a \\neq b$ with $\\gcd(a-b, b) = 1$), and let $n \\in \\mathbb{Z}_{>0}$. Prove that $\\gcd\\!\\left(\\frac{a^n - b^n}{a - b},\\; a - b\\right) = \\gcd(n,\\; a - b)$.',
+      'Let $a, b$ be distinct integers with $\\gcd(a, b) = 1$ (equivalently, $\\gcd(a - b, b) = 1$), and let $n \\in \\mathbb{Z}_{>0}$. Prove that $\\gcd\\!\\left(\\frac{a^n - b^n}{a - b},\\; a - b\\right) = \\gcd(n,\\; a - b)$.',
     hint:
       'Expand $\\frac{a^n - b^n}{a - b}$ as $n$ terms $a^{n-1-j}b^j$ and compare each term with $b^{n-1}$ by subtracting $b^{n-1}$. Once $(a - b)$ divides $Q - nb^{n-1}$, apply Lemma 1.9 and Lemma 1.16.',
     keyIdea:
@@ -1918,7 +1919,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
             reason: 'Handles $n = 1$ (including $b = 0, a = \\pm 1$) directly without using $b^0$.',
           },
           {
-            math: 'n \\ge 2:\\; \\gcd(a, b) = 1 \\xrightarrow{\\text{Lem 1.9}} \\gcd(a - b,\\; b) = 1 \\xrightarrow{\\text{Lem 1.16(b)}} \\gcd(a - b,\\; b^{n-1}) = 1',
+            math: 'n \\ge 2:\\; \\gcd(a, b) = 1 \\xrightarrow{\\text{Lem 1.9}} \\gcd(a - b,\\; b) = 1 \\xrightarrow{\\text{Lem 1.16(a)}} \\gcd(a - b,\\; b^{n-1}) = 1',
             reason: 'Raising $b$ to any positive power preserves coprimality with $a - b$.',
           },
           {
@@ -1932,7 +1933,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           'n \\ge 2: \\; \\gcd(a, b) = 1 \\implies \\gcd(a - b,\\; b) = 1 \\implies \\gcd(a - b,\\; b^{n-1}) = 1',
           '\\gcd(Q,\\; a - b) = \\gcd(n b^{n-1},\\; a - b) \\stackrel{\\text{Lem 1.16(d)}}{=} \\gcd(n,\\; a - b)',
         ],
-        note: 'Checking $n = 1$ separately avoids $0^0$ when $b = 0$; for $n \\ge 2$, Lemma 1.16(b) and 1.16(d) strip $b^{n-1}$ cleanly. This identity is the Chapter 1 core behind Lifting The Exponent (LTE) in Chapter 8.',
+        note: 'Checking $n = 1$ separately avoids $0^0$ when $b = 0$; for $n \\ge 2$, Lemma 1.16(a) and 1.16(d) strip $b^{n-1}$ cleanly. This identity is the Chapter 1 core behind Lifting The Exponent (LTE) in Chapter 8.',
         isKeyManipulation: true,
         tag: 'cyc-ans',
         chips: [{ text: '$\\gcd\\!\\left(\\frac{a^n-b^n}{a-b},\\, a-b\\right) = \\gcd(n, a-b)$', tone: 'green', tag: 'cyc-ans' }],

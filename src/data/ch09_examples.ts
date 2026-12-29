@@ -24,7 +24,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '1. Verify g = 2 lifts directly from modulo 5 to modulo 25',
         whyMove:
-          'Testing all $\\varphi(25) = 20$ units modulo $25$ by brute force is tedious; Theorem 9.9 lets us pick one primitive root modulo $5$ and check a single fourth-power test modulo $25$ to lift it straight to a generator.',
+          'Because $25 = 5^2$ is an odd prime square, Theorem 9.9 lifts any primitive root $g$ modulo $5$ directly to a generator modulo $25$ once the single fourth-power test $g^4 \\not\\equiv 1 \\pmod{25}$ passes.',
         lines: [
           {
             math: '2^1 = 2, \\qquad 2^2 = 4 \\not\\equiv 1 \\pmod{5} \\implies \\operatorname{ord}_5(2) = 4 = \\varphi(5)',
@@ -93,7 +93,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\operatorname{ord}_{50}(3) = \\operatorname{ord}_{25}(3) = 20 = \\varphi(50)',
-            reason: 'Thus $3$ (or $2 + 25 = 27$) is a primitive root modulo $50$ by Theorem 9.9 (Step 4).',
+            reason: 'Matching the orders modulo $50$ and $25$ confirms that $3$ (or $2 + 25 = 27$) is a primitive root modulo $50$ by Theorem 9.9 (Step 4).',
             highlight: true,
           },
         ],
@@ -143,12 +143,12 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Square $2^{2^n} \\equiv -1 \\pmod{q}$ to obtain a power of $2$ congruent to $1 \\pmod{q}$.',
           },
           {
-            math: '\\operatorname{ord}_q(2) \\mid 2^{n+1},\\; \\operatorname{ord}_q(2) \\nmid 2^n \\implies \\operatorname{ord}_q(2) = 2^{n+1} \\mid (q - 1)',
-            reason: 'Every proper divisor of $2^{n+1}$ divides $2^n$, pinning $\\operatorname{ord}_q(2) = 2^{n+1}$ and giving $2^{n+1} \\mid (q - 1)$ by Thm 9.2(1).',
+            math: 'd := \\operatorname{ord}_q(2): \\qquad d \\mid 2^{n+1},\\; d \\nmid 2^n \\implies d = 2^{n+1} \\mid (q - 1)',
+            reason: 'Set $d = \\operatorname{ord}_q(2)$. Every proper divisor of $2^{n+1}$ divides $2^n$, pinning $d = 2^{n+1}$ and giving $2^{n+1} \\mid (q - 1)$ by Thm 9.2(1).',
             highlight: true,
           },
         ],
-        math: ['2^{2^n} \\equiv -1 \\pmod{q} \\implies 2^{2^{n+1}} \\equiv 1 \\pmod{q}, \\qquad \\operatorname{ord}_q(2) \\mid 2^{n+1},\\; \\operatorname{ord}_q(2) \\nmid 2^n \\implies \\operatorname{ord}_q(2) = 2^{n+1}'],
+        math: ['2^{2^n} \\equiv -1 \\pmod{q} \\implies 2^{2^{n+1}} \\equiv 1 \\pmod{q}', 'd := \\operatorname{ord}_q(2): \\qquad d \\mid 2^{n+1},\\; d \\nmid 2^n \\implies d = 2^{n+1}'],
         note: 'Since $F_n$ is odd, $q$ is an odd prime, so $-1 \\not\\equiv 1 \\pmod{q}$. The only divisor of $2^{n+1}$ that does not divide $2^n$ is $2^{n+1}$ itself, which gives $2^{n+1} \\mid (q - 1)$ by Theorem 9.2(1).',
         isKeyManipulation: true,
         tag: 'ord-fermat',
@@ -160,8 +160,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
           'Order arithmetic stops one factor of $2$ short at $2^{n+1} \\mid (q - 1)$; to extract an extra factor of $2$ in the exponent via Fermat’s Little Theorem, build an explicit square root of $2$ modulo $q$ from $2^{2^n} \\equiv -1 \\pmod{q}$.',
         lines: [
           {
-            math: 'n \\ge 2 \\implies m := 2^{n-2} \\in \\mathbb{Z}_{\\ge 1}, \\qquad 4m = 2^n, \\qquad 2^{4m} \\equiv -1 \\pmod{q}',
-            reason: 'The hypothesis $n \\ge 2$ guarantees $m = 2^{n-2}$ is a positive integer, rewriting $2^{2^n} \\equiv -1$ as $2^{4m} \\equiv -1$.',
+            math: 'm := 2^{n-2} \\in \\mathbb{Z}_{\\ge 1} \\; (n \\ge 2): \\qquad 4m = 2^n \\implies 2^{4m} \\equiv -1 \\pmod{q}',
+            reason: 'Because $n \\ge 2$, setting $m = 2^{n-2}$ gives a positive integer with $4m = 2^n$, rewriting $2^{2^n} \\equiv -1$ as $2^{4m} \\equiv -1 \\pmod{q}$.',
           },
           {
             math: 'y := 2^{3m} - 2^m \\implies y^2 = 2^{6m} - 2 \\cdot 2^{4m} + 2^{2m} = 2^{2m}(2^{4m} + 1) - 2 \\cdot 2^{4m}',
@@ -212,7 +212,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
           {
             label: '1. Deduce q ≡ 1 (mod 8) from ordq(2) = 2ⁿ⁺¹ (n ≥ 2)',
             whyMove:
-              'Instead of constructing an explicit square root of $2$ modulo $q$, extract $q \\equiv 1 \\pmod{8}$ from $2^{n+1} \\mid (q - 1)$ whenever $n \\ge 2$ so the Second Supplement takes over.',
+              'Whenever $n \\ge 2$, the divisibility $2^{n+1} \\mid (q - 1)$ already forces $8 \\mid (q - 1)$, placing $q$ in $1 \\pmod{8}$ where the Second Supplement certifies $2$ as a quadratic residue directly.',
             lines: [
               {
                 math: '2^{n+1} = \\operatorname{ord}_q(2) \\mid (q - 1)',
@@ -323,41 +323,45 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
         label: '2. Pin down ordq(a) = 2ᵏ⁺¹ to prove q ≡ 1 (mod 2ᵏ⁺¹)',
         lines: [
           {
-            math: '\\operatorname{ord}_q(a) \\mid 2^{k+1} \\quad \\text{and} \\quad \\operatorname{ord}_q(a) \\nmid 2^k',
-            reason: 'Apply Theorem 9.2(1) to the pair of congruences $a^{2^{k+1}} \\equiv 1$ and $a^{2^k} \\not\\equiv 1 \\pmod{q}$.',
+            math: 'd := \\operatorname{ord}_q(a): \\qquad d \\mid 2^{k+1} \\quad \\text{and} \\quad d \\nmid 2^k',
+            reason: 'Set $d = \\operatorname{ord}_q(a)$ and apply Theorem 9.2(1) to the pair of congruences $a^{2^{k+1}} \\equiv 1$ and $a^{2^k} \\not\\equiv 1 \\pmod{q}$.',
           },
           {
-            math: '\\operatorname{ord}_q(a) = 2^{k+1} \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2^{k+1}}',
+            math: 'd = 2^{k+1} \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2^{k+1}}',
             reason: 'The sole divisor of $2^{k+1}$ not dividing $2^k$ is $2^{k+1}$, so Fermat’s Little Theorem and Thm 9.2(1) give $2^{k+1} \\mid (q - 1)$.',
             highlight: true,
           },
         ],
-        math: ['\\operatorname{ord}_q(a) \\mid 2^{k+1},\\; \\operatorname{ord}_q(a) \\nmid 2^k \\implies \\operatorname{ord}_q(a) = 2^{k+1} \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2^{k+1}}'],
-        note: 'Every proper divisor of $2^{k+1}$ divides $2^k$, so the conditions $\\operatorname{ord}_q(a) \\mid 2^{k+1}$ and $\\operatorname{ord}_q(a) \\nmid 2^k$ force $\\operatorname{ord}_q(a) = 2^{k+1}$, and Theorem 9.2(1) gives $2^{k+1} \\mid (q - 1)$. When $m = 1$ and $k \\ge 2$, WE 9.21 sharpens this to $2^{k+2} \\mid (q - 1)$.',
+        math: ['d := \\operatorname{ord}_q(a): \\qquad d \\mid 2^{k+1},\\; d \\nmid 2^k \\implies d = 2^{k+1} \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2^{k+1}}'],
+        note: 'Set $d = \\operatorname{ord}_q(a)$. Every proper divisor of $2^{k+1}$ divides $2^k$, so the conditions $d \\mid 2^{k+1}$ and $d \\nmid 2^k$ force $d = 2^{k+1}$, and Theorem 9.2(1) gives $2^{k+1} \\mid (q - 1)$. When $m = 1$ and $k \\ge 2$, WE 9.21 sharpens this to $2^{k+2} \\mid (q - 1)$.',
         tag: 'general-2k',
         chips: [{ text: '$q \\equiv 1 \\pmod{2^{k+1}}$', tone: 'green', tag: 'general-2k' }],
       },
       {
         label: '3. Odd prime n = p: restrict ordq(2) to {2, 2p}',
         whyMove:
-          'When $n = p$ is an odd prime, keep the base as $2$ instead of absorbing $p$ so the prime $p$ remains visible in the exponent $2p$, leaving only two divisors of $2p$ that fail to divide $p$: $2$ and $2p$.',
+          'When $n = p$ is an odd prime, tracking the base $2$ directly keeps the prime $p$ exposed in the exponent $2p$, whose only divisors not dividing $p$ are $2$ and $2p$.',
         lines: [
           {
             math: 'q \\mid (2^p + 1) \\implies 2^p \\equiv -1 \\not\\equiv 1 \\pmod{q}, \\qquad 2^{2p} \\equiv 1 \\pmod{q}',
-            reason: 'Since $2^p + 1$ is odd, $q$ is odd, so $\\operatorname{ord}_q(2)$ divides $2p$ without dividing $p$.',
+            reason: 'Since $2^p + 1$ is odd, $q$ is odd, so $2^p \\equiv -1 \\not\\equiv 1$ while squaring yields $2^{2p} \\equiv 1 \\pmod{q}$.',
           },
           {
-            math: '\\operatorname{ord}_q(2) \\in \\{1, 2, p, 2p\\} \\setminus \\{1, p\\} \\implies \\operatorname{ord}_q(2) \\in \\{2, 2p\\}',
-            reason: 'Because $p$ is an odd prime, the only divisors of $2p$ that do not divide $p$ are $2$ and $2p$.',
+            math: 'e := \\operatorname{ord}_q(2) \\in \\{1, 2, p, 2p\\} \\setminus \\{1, p\\} \\implies e \\in \\{2, 2p\\}',
+            reason: 'Let $e = \\operatorname{ord}_q(2)$. Because $p$ is an odd prime, the only divisors of $2p$ that do not divide $p$ are $2$ and $2p$.',
           },
           {
-            math: '\\operatorname{ord}_q(2) = 2 \\implies q \\mid (2^2 - 1) = 3 \\implies q = 3; \\qquad \\operatorname{ord}_q(2) = 2p \\implies 2p \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2p}',
-            reason: 'Order $2$ forces $q = 3$, while order $2p$ forces $q \\equiv 1 \\pmod{2p}$ by Theorem 9.2(1).',
+            math: 'e = 2 \\implies q \\mid (2^2 - 1) = 3 \\implies q = 3',
+            reason: 'When $e = 2$, $q$ divides $2^2 - 1 = 3$, forcing $q = 3$.',
+          },
+          {
+            math: 'e = 2p \\xRightarrow{\\text{Thm 9.2(1)}} 2p \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2p}',
+            reason: 'Otherwise $e = 2p$, so Theorem 9.2(1) forces $2p \\mid (q - 1)$, i.e., $q \\equiv 1 \\pmod{2p}$.',
             highlight: true,
           },
         ],
-        math: ['2^p \\equiv -1 \\pmod{q} \\implies \\operatorname{ord}_q(2) \\mid 2p,\\; \\operatorname{ord}_q(2) \\nmid p \\implies \\operatorname{ord}_q(2) \\in \\{2, 2p\\}'],
-        note: 'If $\\operatorname{ord}_q(2) = 2$, then $q \\mid (2^2 - 1) = 3$, forcing $q = 3$ (which indeed divides $2^p + 1$ for every odd $p$). If $\\operatorname{ord}_q(2) = 2p$, then Theorem 9.2(1) forces $2p \\mid (q - 1)$, i.e., $q \\equiv 1 \\pmod{2p}$.',
+        math: ['2^p \\equiv -1 \\pmod{q},\\; e := \\operatorname{ord}_q(2): \\qquad e \\mid 2p,\\; e \\nmid p \\implies e \\in \\{2, 2p\\}'],
+        note: 'Set $e = \\operatorname{ord}_q(2)$. If $e = 2$, then $q \\mid (2^2 - 1) = 3$, forcing $q = 3$ (which indeed divides $2^p + 1$ for every odd $p$). If $e = 2p$, then Theorem 9.2(1) forces $2p \\mid (q - 1)$, i.e., $q \\equiv 1 \\pmod{2p}$.',
         isKeyManipulation: true,
         tag: 'odd-p-case',
         chips: [{ text: '$q = 3$ or $q \\equiv 1 \\pmod{2p}$', tone: 'gold', tag: 'odd-p-case' }],
@@ -450,7 +454,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: 'N \\equiv 1 \\pmod{p_i} \\implies q \\notin \\{p_1, \\dots, p_k\\} \\; (\\bot)',
-            reason: 'Thus $q$ is a new prime congruent to $1 \\pmod{4}$, contradicting completeness of the finite list.',
+            reason: 'Because $N \\equiv 1 \\pmod{p_i}$ for each $i$, the divisor $q$ misses every listed prime and contradicts completeness of the finite list.',
             highlight: true,
           },
         ],
@@ -468,7 +472,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
           {
             label: "1. Lock ordₚ(n) = 4 directly from n² ≡ −1 (mod p)",
             whyMove:
-              "Instead of invoking Legendre symbols and the First Supplement, determine the exact multiplicative order of $n$ modulo $p$ straight from $n^2 \\equiv -1 \\pmod{p}$, a method that scales to higher $2$-powers.",
+              "Determining the exact multiplicative order of $n$ modulo $p$ straight from $n^2 \\equiv -1 \\pmod{p}$ reaches $4 \\mid (p - 1)$ from Theorem 9.2 alone and extends directly to higher powers of $2$.",
             lines: [
               {
                 math: "p \\mid (n^2 + 1) \\; (p \\text{ odd prime}) \\implies n^2 \\equiv -1 \\not\\equiv 1 \\pmod{p}",
@@ -479,8 +483,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
                 reason: "Squaring $n^2 \\equiv -1 \\pmod{p}$ yields $n^4 \\equiv 1 \\pmod{p}$."
               },
               {
-                math: "\\operatorname{ord}_p(n) \\mid 4 \\quad \\text{and} \\quad \\operatorname{ord}_p(n) \\nmid 2 \\implies \\operatorname{ord}_p(n) = 4",
-                reason: "Among the divisors $\\{1, 2, 4\\}$ of $4$, only $4$ does not divide $2$, pinning $\\operatorname{ord}_p(n) = 4$.",
+                math: "d := \\operatorname{ord}_p(n): \\qquad d \\mid 4 \\quad \\text{and} \\quad d \\nmid 2 \\implies d = 4",
+                reason: "Set $d = \\operatorname{ord}_p(n)$. Among the divisors $\\{1, 2, 4\\}$ of $4$, only $4$ does not divide $2$, pinning $d = 4$.",
                 highlight: true
               }
             ],
@@ -592,12 +596,12 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Squaring $n^4 \\equiv -1 \\pmod{p}$ gives $n^8 \\equiv 1 \\pmod{p}$.',
           },
           {
-            math: '\\operatorname{ord}_p(n) \\mid 8,\\; \\operatorname{ord}_p(n) \\nmid 4 \\implies \\operatorname{ord}_p(n) = 8 \\mid (p - 1) \\implies p \\equiv 1 \\pmod{8}',
-            reason: 'The sole divisor of $8$ not dividing $4$ is $8$, so Theorem 9.2(1) forces $8 \\mid (p - 1)$.',
+            math: 'd := \\operatorname{ord}_p(n): \\qquad d \\mid 8,\\; d \\nmid 4 \\implies d = 8 \\mid (p - 1) \\implies p \\equiv 1 \\pmod{8}',
+            reason: 'Set $d = \\operatorname{ord}_p(n)$. The sole divisor of $8$ not dividing $4$ is $8$, so Theorem 9.2(1) forces $8 \\mid (p - 1)$.',
             highlight: true,
           },
         ],
-        math: ['n^4 \\equiv -1 \\pmod{p} \\implies n^8 \\equiv 1 \\pmod{p}; \\qquad \\operatorname{ord}_p(n) \\mid 8,\\; \\operatorname{ord}_p(n) \\nmid 4 \\implies \\operatorname{ord}_p(n) = 8'],
+        math: ['n^4 \\equiv -1 \\pmod{p} \\implies n^8 \\equiv 1 \\pmod{p}', 'd := \\operatorname{ord}_p(n): \\qquad d \\mid 8,\\; d \\nmid 4 \\implies d = 8'],
         note: 'Since $p$ is odd, $-1 \\not\\equiv 1 \\pmod{p}$, so $8$ is the unique divisor of $8$ not dividing $4$, giving $8 \\mid (p - 1)$ by Theorem 9.2(1). This also follows directly from $n^4 + 1 = \\Phi_8(n)$ via Theorem 9.4(2).',
         isKeyManipulation: true,
         tag: 'ord-8',
@@ -618,7 +622,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: 'N \\equiv 1 \\pmod{2} \\quad \\text{and} \\quad N \\equiv 1 \\pmod{p_i} \\qquad (1 \\le i \\le k)',
-            reason: 'Hence $N$ is odd and coprime to every prime in the assumed finite list.',
+            reason: 'Because $2$ and every $p_i$ divide $2p_1 \\cdots p_k$, adding $1$ keeps $N$ odd and coprime to every prime in the assumed finite list.',
             highlight: true,
           },
         ],
@@ -640,7 +644,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: 'N \\equiv 1 \\pmod{p_i} \\implies q \\notin \\{p_1, \\dots, p_k\\} \\; (\\bot)',
-            reason: 'This fresh prime $q \\equiv 1 \\pmod{8}$ contradicts completeness of $\\{p_1, \\dots, p_k\\}$.',
+            reason: 'Because $N \\equiv 1 \\pmod{p_i}$, the new prime $q \\equiv 1 \\pmod{8}$ misses every listed prime and contradicts completeness of $\\{p_1, \\dots, p_k\\}$.',
             highlight: true,
           },
         ],
@@ -678,7 +682,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '1. Test solvability via Quadratic Reciprocity and Second Supplement',
         whyMove:
-          'Confirm solvability before hunting for a modular square root: evaluate $\\left(\\frac{29}{53}\\right)$ via Quadratic Reciprocity first to verify in a few lines that roots exist.',
+          'Before computing a modular square root, check whether one exists at all: Quadratic Reciprocity evaluates $\\left(\\frac{29}{53}\\right)$ in three quick reductions.',
         lines: [
           {
             math: '\\left(\\frac{29}{53}\\right) = \\left(\\frac{53}{29}\\right) = \\left(\\frac{24}{29}\\right)',
@@ -781,7 +785,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
             ],
             math: [
               "53 = 7^2 + 2^2 \\implies 7^2 \\equiv -2^2 \\pmod{53} \\implies (7 \\cdot 2^{-1})^2 \\equiv -1 \\pmod{53}",
-              "2^{-1} \\equiv 27 \\pmod{53} \\implies i_0 := 7 \\cdot 27 = 189 \\equiv 30 \\pmod{53} \\quad (30^2 = 900 \\equiv -1)"
+              "2^{-1} \\equiv 27 \\pmod{53}, \\qquad i_0 := 7 \\cdot 27 = 189 \\equiv 30 \\pmod{53} \\quad (30^2 = 900 \\equiv -1)"
             ],
             note: "Because $53 \\equiv 1 \\pmod{4}$, writing $53 = 7^2 + 2^2$ gives a square root of $-1$ modulo $53$ immediately without searching for a quadratic non-residue or evaluating $2^{13} \\bmod 53$.",
             isKeyManipulation: true,
@@ -884,7 +888,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '1. Expand indicator sum and cancel both linear Legendre sums',
         whyMove:
-          'Counting solutions to $x^2 + y^2 \\equiv c$ by listing squares is irregular, so write the number of roots of $x^2 \\equiv u$ uniformly as $1 + \\left(\\frac{u}{p}\\right)$ and expand so both linear Legendre sums cancel identically.',
+          'Writing the number of roots of $x^2 \\equiv u \\pmod{p}$ uniformly as $1 + \\left(\\frac{u}{p}\\right)$ replaces an irregular list of squares with an algebraic sum whose linear terms cancel identically.',
         lines: [
           {
             math: '\\#\\{x \\in \\mathbb{F}_p : x^2 \\equiv u \\pmod{p}\\} = 1 + \\left(\\frac{u}{p}\\right) \\qquad (\\forall\\, u \\in \\mathbb{F}_p)',
@@ -913,7 +917,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'c \\equiv 0:\\quad \\sum_{a \\in \\mathbb{F}_p} \\left(\\frac{-a^2}{p}\\right) = 0 + \\sum_{a \\in \\mathbb{F}_p^\\times} \\left(\\frac{-1}{p}\\right)\\left(\\frac{a}{p}\\right)^2 = (p - 1)\\left(\\frac{-1}{p}\\right)',
-            reason: 'The $a = 0$ term vanishes, and complete multiplicativity (Thm 9.12(2)) gives $\\left(\\frac{-a^2}{p}\\right) = \\left(\\frac{-1}{p}\\right)$ for all $p - 1$ nonzero $a$.',
+            reason: 'The $a = 0$ term vanishes, and complete multiplicativity (Thm 9.12(4)) gives $\\left(\\frac{-a^2}{p}\\right) = \\left(\\frac{-1}{p}\\right)$ for all $p - 1$ nonzero $a$.',
           },
           {
             math: 'N_p(0) = p + (p - 1)\\left(\\frac{-1}{p}\\right) = \\begin{cases} 2p - 1 & p \\equiv 1 \\pmod{4}, \\\\ 1 & p \\equiv 3 \\pmod{4} \\end{cases}',
@@ -927,7 +931,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
         chips: [{ text: '$N_p(0) = p + (p - 1)\\left(\\frac{-1}{p}\\right)$', tone: 'green', tag: 'case-c0' }],
       },
       {
-        label: '3. Case c ≢ 0: pull out a² via b = a⁻¹ to get Nₚ(c) = p − (−1/p)',
+        label: '3. Case c ≢ 0: pull out a² via u = ca⁻¹ − 1 to get Nₚ(c) = p − (−1/p)',
         whyMove:
           'To convert the quadratic argument $a(c - a)$ into a linear variable whose Legendre sum we know, drop the zero term $a = 0$ and pull out the square $a^2$ via the change of variable $u = ca^{-1} - 1$ on $\\mathbb{F}_p^\\times$.',
         lines: [

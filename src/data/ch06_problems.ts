@@ -288,7 +288,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Invoke the divisor-product formula from Thm 6.3(1)',
         whyMove:
-          'Instead of guessing prime factorizations for $\\tau(n) = 27$, invoke Theorem 6.3(1) directly: pairing $d$ with $n/d$ expresses the entire divisor product purely in terms of $n$ and $\\tau(n)$.',
+          'Invoke Theorem 6.3(1) directly: pairing every divisor $d$ with its complementary divisor $n/d$ expresses the entire divisor product purely in terms of $n$ and $\\tau(n) = 27$.',
         lines: [
           {
             math: 'P := \\prod_{d \\mid n} d \\implies P^2 = \\left(\\prod_{d \\mid n} d\\right)\\left(\\prod_{d \\mid n} \\frac{n}{d}\\right) = \\prod_{d \\mid n} n = n^{\\tau(n)}',
@@ -301,7 +301,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: ['P = \\prod_{d \\mid n} d = n^{\\tau(n)/2} = n^{27/2}'],
-        note: 'Instead of guessing what the $27$ divisors look like, pair each $d$ with its partner $n/d$: every pair multiplies to $n$, giving $P^2 = n^{27}$ and hence $P = n^{27/2}$ in one line.',
+        note: 'Pairing each divisor $d$ with its complementary partner $n/d$ makes every matched pair multiply to $n$, giving $P^2 = n^{27}$ and hence $P = n^{27/2}$ directly without factoring $n$.',
         isKeyManipulation: true,
         tag: 'prod-27',
         chips: [{ text: '$P = n^{27/2}$', tone: 'blue', tag: 'prod-27' }],
@@ -689,7 +689,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Prove S(n) is multiplicative',
         whyMove:
-          'Enumerating coprime pairs $(a, b)$ dividing $27000$ directly is tedious; checking multiplicativity of $S(n)$ first breaks the calculation into three small prime powers $2^3, 3^3, 5^3$.',
+          'Check multiplicativity of $S(n)$ first so unique factorization splits $27000 = 2^3 \\cdot 3^3 \\cdot 5^3$ into three small prime-power evaluations $S(2^3)$, $S(3^3)$, and $S(5^3)$.',
         lines: [
           {
             math: 'S(1) = \\frac{1}{1} = 1; \\qquad \\gcd(n_1, n_2) = 1,\\; ab \\mid n_1 n_2,\\; \\gcd(a, b) = 1',
@@ -909,16 +909,16 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Squaring reaches $1 \\pmod{p}$, while $p$ odd guarantees $-1 \\not\\equiv 1 \\pmod{p}$.',
           },
           {
-            math: '\\operatorname{ord}_p(a) \\mid 2^{n+1} \\text{ and } \\operatorname{ord}_p(a) \\nmid 2^n \\implies \\operatorname{ord}_p(a) = 2^{n+1}',
-            reason: 'Every proper divisor of $2^{n+1}$ divides $2^n$, so the exact multiplicative order must be $2^{n+1}$.',
+            math: 'd := \\operatorname{ord}_p(a) \\implies d \\mid 2^{n+1} \\text{ and } d \\nmid 2^n \\implies d = 2^{n+1}',
+            reason: 'Writing any $m$ with $a^m \\equiv 1 \\pmod{p}$ as $m = qd + r$ ($0 \\le r < d$, Thm 1.3) forces $a^r \\equiv 1 \\pmod{p}$ and hence $r = 0$, so $d \\mid m$; every proper divisor of $2^{n+1}$ divides $2^n$, pinning $d = 2^{n+1}$.',
             highlight: true,
           },
         ],
         math: [
           'p \\mid (a^{2^n} + 1) \\implies a^{2^n} \\equiv -1 \\pmod{p} \\implies a^{2^{n+1}} \\equiv 1 \\pmod{p}',
-          '\\operatorname{ord}_p(a) \\mid 2^{n+1}, \\quad \\operatorname{ord}_p(a) \\nmid 2^n \\;(\\text{since } -1 \\not\\equiv 1 \\pmod{p}) \\implies \\operatorname{ord}_p(a) = 2^{n+1}',
+          'd := \\operatorname{ord}_p(a) \\implies d \\mid 2^{n+1}, \\quad d \\nmid 2^n \\;(\\text{since } -1 \\not\\equiv 1 \\pmod{p}) \\implies d = 2^{n+1}',
         ],
-        note: 'Because $p$ is odd, $-1 \\not\\equiv 1 \\pmod{p}$, and $\\gcd(a, p) = 1$ since $p \\mid (a^{2^n} + 1)$. The only positive divisor of $2^{n+1}$ that does not divide $2^n$ is $2^{n+1}$ itself.',
+        note: 'Because $p$ is odd, $-1 \\not\\equiv 1 \\pmod{p}$, and $\\gcd(a, p) = 1$ since $p \\mid (a^{2^n} + 1)$. Let $d := \\operatorname{ord}_p(a)$ be the smallest positive exponent with $a^d \\equiv 1 \\pmod{p}$; by the Division Algorithm (Thm 1.3), $a^m \\equiv 1 \\pmod{p} \\iff d \\mid m$, so $d \\mid 2^{n+1}$ and $d \\nmid 2^n$ force $d = 2^{n+1}$.',
         isKeyManipulation: true,
         tag: 'ord-exact',
         chips: [{ text: '$\\operatorname{ord}_p(a) = 2^{n+1}$', tone: 'blue', tag: 'ord-exact' }],
@@ -926,20 +926,20 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Apply Fermat’s Little Theorem to get p ≡ 1 (mod 2^(n+1))',
         whyMove:
-          'Compare the exact order $\\operatorname{ord}_p(a) = 2^{n+1}$ against Fermat’s Little Theorem $a^{p-1} \\equiv 1 \\pmod{p}$: divisibility of exponents turns the order straight into a congruence on $p$.',
+          'Compare the exact order $d = \\operatorname{ord}_p(a) = 2^{n+1}$ against Fermat’s Little Theorem $a^{p-1} \\equiv 1 \\pmod{p}$: divisibility of exponents turns the order straight into a congruence on $p$.',
         lines: [
           {
-            math: '\\gcd(a, p) = 1 \\xrightarrow{\\text{Thm 5.1}} a^{p-1} \\equiv 1 \\pmod{p} \\implies \\operatorname{ord}_p(a) \\mid (p - 1)',
-            reason: 'By Fermat’s Little Theorem and the divisibility property of multiplicative order, $\\operatorname{ord}_p(a)$ divides $p - 1$.',
+            math: '\\gcd(a, p) = 1 \\xrightarrow{\\text{Thm 5.1(a)}} a^{p-1} \\equiv 1 \\pmod{p} \\implies d \\mid (p - 1)',
+            reason: 'By Fermat’s Little Theorem (Thm 5.1(a)) and the Division Algorithm property of $d = \\operatorname{ord}_p(a)$ from Step 1, $d$ divides $p - 1$.',
           },
           {
-            math: '2^{n+1} \\mid (p - 1) \\implies p \\equiv 1 \\pmod{2^{n+1}}',
-            reason: 'Substitute $\\operatorname{ord}_p(a) = 2^{n+1}$ from Step 1 to finish part (a).',
+            math: 'd = 2^{n+1} \\implies 2^{n+1} \\mid (p - 1) \\implies p \\equiv 1 \\pmod{2^{n+1}}',
+            reason: 'Substitute $d = 2^{n+1}$ from Step 1 to finish part (a).',
             highlight: true,
           },
         ],
-        math: ['a^{p-1} \\equiv 1 \\pmod{p} \\implies \\operatorname{ord}_p(a) \\mid (p - 1) \\implies 2^{n+1} \\mid (p - 1) \\implies p \\equiv 1 \\pmod{2^{n+1}}'],
-        note: 'Remark: when $a = 2$ and $n \\ge 2$, $8 \\mid (p-1)$ further upgrades this to $p \\equiv 1 \\pmod{2^{n+2}}$ via $\\left(\\frac{2}{p}\\right) = 1$ (Thm 6.7).',
+        math: ['a^{p-1} \\equiv 1 \\pmod{p} \\implies d \\mid (p - 1) \\implies 2^{n+1} \\mid (p - 1) \\implies p \\equiv 1 \\pmod{2^{n+1}}'],
+        note: 'Remark: when $a = 2$ and $n \\ge 2$, the explicit square root of $2$ modulo $p$ in Thm 6.7(3) yields $2^{(p-1)/2} \\equiv 1 \\pmod{p}$, forcing $2^{n+1} \\mid (p - 1)/2$ and upgrading the congruence to $p \\equiv 1 \\pmod{2^{n+2}}$.',
         isKeyManipulation: true,
         tag: 'fermat-mod',
         chips: [{ text: '$p \\equiv 1 \\pmod{2^{n+1}}$', tone: 'green', tag: 'fermat-mod' }],
@@ -1344,17 +1344,17 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           'n = 1:\\; p_1 \\ge 5 \\implies v_3(2^{p_1} + 1) = v_3(3) + v_3(p_1) = 1,\\; \\frac{2^{p_1}+1}{3} \\ge 11 > 1 \\implies \\tau(2^{p_1}+1) \\ge 4',
           '\\text{Claim 1 (odd } P_1, P_2\\text{): } \\gcd(2^{P_1}+1, 2^{P_2}+1) = 2^{\\gcd(P_1, P_2)}+1; \\qquad \\text{Claim 2 (LTE): } q \\mid (2^{P_1}+1) \\implies v_q(2^{P_1 P_2}+1) = v_q(2^{P_1}+1)+v_q(P_2)',
         ],
-        note: 'For $n = 1$, $3 \\parallel (2^{p_1} + 1)$ and the cofactor $(2^{p_1}+1)/3 \\ge 11$ supplies a second prime factor $q \\ne 3$, so $\\tau(2^{p_1} + 1) \\ge 2 \\cdot 2 = 4$. Claim 1 follows from Chapter 1’s WE 1.25 / index descent, and Claim 2 is odd-prime LTE applied to $(2^{P_1})^{P_2} + 1^{P_2}$.',
+        note: 'For $n = 1$, $3 \\parallel (2^{p_1} + 1)$ and the cofactor $(2^{p_1}+1)/3 \\ge 11$ supplies a second prime factor $q \\ne 3$, so $\\tau(2^{p_1} + 1) \\ge 2 \\cdot 2 = 4$. Claim 1 follows from Chapter 1’s WE 1.25 / index descent, and Claim 2 is odd-prime LTE (proved independently in Ch. 8, Thm 8.9) applied to $(2^{P_1})^{P_2} + 1^{P_2}$.',
         tag: 'base-claims',
         chips: [{ text: '$\\gcd(2^{P_1}+1, 2^{P_2}+1) = 2^{\\gcd(P_1, P_2)}+1$', tone: 'blue', tag: 'base-claims' }],
       },
       {
         label: '2. Inductive step: factor 2^(Pp) + 1 = (2^P + 1)B and strip shared gcd',
         whyMove:
-          'To multiply the divisor count by at least $4$ when appending $p = p_n$, factor out $2^P + 1$ and divide out any shared factor $\\gcd(2^P + 1, B) \\in \\{1, p\\}$ so the cofactor $B\'$ is coprime to $2^P + 1$.',
+          'To multiply the divisor count by at least $4$ when appending $p = p_n$ ($n \\ge 2$), factor out $2^P + 1$ and divide out any shared factor $\\gcd(2^P + 1, B) \\in \\{1, p\\}$ so the cofactor $B\'$ is coprime to $2^P + 1$.',
         lines: [
           {
-            math: 'P := p_1 \\cdots p_{n-1},\\; p := p_n \\implies 2^{Pp} + 1 = (2^P + 1)B, \\quad B = (2^P)^{p-1} - (2^P)^{p-2} + \\cdots - 2^P + 1',
+            math: 'n \\ge 2:\\; P := p_1 \\cdots p_{n-1},\\; p := p_n \\implies 2^{Pp} + 1 = (2^P + 1)B, \\quad B = (2^P)^{p-1} - (2^P)^{p-2} + \\cdots - 2^P + 1',
             reason: 'Factor $(2^P)^p + 1$ using the odd prime $p$ so the inductive term $2^P + 1$ separates out.',
           },
           {
@@ -1401,7 +1401,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         ],
         math: [
           '\\frac{2^p + 1}{3} \\ge 11, \\quad \\gcd(2^P + 1, 2^p + 1) = 2^{\\gcd(P, p)} + 1 = 3 \\implies \\gcd\\!\\left(2^P + 1,\\; \\frac{2^p + 1}{3}\\right) = 1 \\implies \\frac{2^p + 1}{3} \\mid B\'',
-          'q \\mid \\frac{2^p + 1}{3} \\implies v_q(B\') = v_q(2^{Pp}+1) = v_q(2^p+1) + v_q(P) \\implies R := \\prod_{q \\mid (2^p + 1)/3} q^{v_q(B\')} \\le \\frac{2^p + 1}{3}\\, P',
+          'q \\mid \\frac{2^p + 1}{3} \\implies v_q(B\') = v_q(2^{Pp} + 1) = v_q(2^p + 1) + v_q(P)',
+          'R := \\prod_{q \\mid (2^p + 1)/3} q^{v_q(B\')} = \\frac{2^p + 1}{3} \\prod_{q \\mid (2^p + 1)/3} q^{v_q(P)} \\le \\frac{2^p + 1}{3}\\, P',
         ],
         note: 'Since $p > 3$ is odd, $v_3(2^p + 1) = v_3(3) + v_3(p) = 1$ gives $3 \\nmid (2^p + 1)/3$, so $\\gcd(2^P + 1, 2^p + 1) = 3$ forces $\\gcd(2^P + 1, (2^p + 1)/3) = 1$. Also $p \\nmid (2^p + 1)/3$ because $2^p + 1 \\equiv 3 \\not\\equiv 0 \\pmod{p}$, confirming $(2^p + 1)/3 \\mid B\'$.\n\nThe product $R$ collects every prime power in $B\'$ whose prime divides $(2^p + 1)/3$, and LTE bounds $R \\le \\frac{2^p + 1}{3}\\, P < 2^p \\cdot 2^P = 2^{P+p}$.',
         isKeyManipulation: true,

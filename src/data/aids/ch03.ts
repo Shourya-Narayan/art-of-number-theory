@@ -446,13 +446,13 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '3/we-3.18': {
     toyExample: {
-      title: 'Telescoping a Single Factorial Difference 5! − 3!',
-      setup: 'Rewrite $5! - 3! = 114$ directly as maximal factorial-base digits:',
+      title: 'Telescoping a Single Factorial Difference 6! − 4!',
+      setup: 'Rewrite $6! - 4! = 696$ directly as maximal factorial-base digits:',
       math: [
-        '5! - 3! = (5! - 4!) + (4! - 3!) = 4 \\cdot 4! + 3 \\cdot 3! = 96 + 18 = 114',
-        '\\text{Alternating digit sum on } [3, 4]:\\; (+f_3 - f_4) = 3 - 4 = -1',
+        '6! - 4! = (6! - 5!) + (5! - 4!) = 5 \\cdot 5! + 4 \\cdot 4! = 600 + 96 = 696',
+        '\\text{Alternating digit sum on } [4, 5]:\\; (-f_4 + f_5) = -4 + 5 = +1',
       ],
-      result: 'Every even-length block $(2b)! - (2a)!$ expands into consecutive maximal digits whose alternating sum collapses to $-1$ per pair.',
+      result: 'Every even-endpoint block $(2b)! - (2a)!$ expands into consecutive maximal digits on $[2a, 2b - 1]$ whose alternating sum $\\sum (-1)^{i-1} f_i$ collapses to $+1$ per pair.',
     },
     quickCheck: {
       question: 'In factorial base, what are the digits $(f_1, f_2, f_3, f_4)$ of $4! - 2! = 22$?',
@@ -463,12 +463,12 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '3/we-3.19': {
     toyExample: {
-      title: 'Borrowless Column Subtraction for 9n = 10n − n',
+      title: 'Single-Borrow Column Subtraction for 9n = 10n − n',
       setup: 'Take $n = 1479$ (digits strictly increasing left to right) and compute $10n - n = 14790 - 1479$:',
       math: [
         '14790 - 1479 = 13311 \\implies S(9 \\cdot 1479) = 1 + 3 + 3 + 1 + 1 = 9',
       ],
-      result: 'Because every borrow propagates cleanly across strictly increasing digits, the interior digits telescope and $S(9n) = 9$ universally.',
+      result: 'Only the units column borrows ($0 - 9$); strictly increasing digits stop the borrow immediately at the tens column ($8 - 7 = 1$), so all higher columns subtract without borrowing and the digits telescope to $S(9n) = 9$.',
     },
     quickCheck: {
       question: 'In IMO 1976 ($A = S(4444^{4444})$, $B = S(A)$), why is $S(B) \\le 12$ enough together with $S(B) \\equiv 7 \\pmod{9}$ to lock $S(B) = 7$?',

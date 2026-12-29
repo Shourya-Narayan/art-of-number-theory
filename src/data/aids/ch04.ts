@@ -173,9 +173,9 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     },
     quickCheck: {
       question: 'If $a \\equiv b \\pmod{12}$, which smaller modulus must also satisfy $a \\equiv b$?',
-      options: ['$12 \\cdot 2 = 24$', 'Every divisor $n \\mid 12$ (such as $3, 4, 6$)', 'Only primes larger than $12$'],
+      options: ['$12 \\cdot 2 = 24$', 'Every divisor $s \\mid 12$ (such as $3, 4, 6$)', 'Only primes larger than $12$'],
       answerIndex: 1,
-      explanation: 'If $12 \\mid (a - b)$ and $n \\mid 12$, transitivity of divisibility yields $n \\mid (a - b)$, so congruences project downward to every divisor of $m$.',
+      explanation: 'If $12 \\mid (a - b)$ and $s \\mid 12$, transitivity of divisibility yields $s \\mid (a - b)$, so congruences project downward to every positive divisor $s$ of $m$.',
     },
   },
   '4/def-4.4': {

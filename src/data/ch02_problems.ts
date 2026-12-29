@@ -777,7 +777,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     hint:
       'Every entry in the $30$-term block is at least $7$, so any prime inside it must avoid multiples of $2, 3,$ and $5$. Count how many remainders upon division by $30$ are coprime to $30$, then check the earliest block $n = 1$.',
     keyIdea:
-      'Two details stand out right away: the block has length $30 = 2 \\cdot 3 \\cdot 5$, and its smallest possible entry is $n + 6 \\ge 7 > 5$.\n\nNo prime in the block can be divisible by $2, 3,$ or $5$, so sieving out their multiples caps the count at $8$ coprime remainders (later denoted $\\varphi(30) = 8$ in Chapter 6), after which we test $n = 1$ to see if $8$ is achieved.',
+      'Two details stand out right away: the block has length $30 = 2 \\cdot 3 \\cdot 5$, and its smallest possible entry is $n + 6 \\ge 7 > 5$.\n\nNo prime in the block can be divisible by $2, 3,$ or $5$, so sieving out their multiples caps the count at $8$ coprime remainders (later denoted $\\varphi(30) = 8$, introduced in Chapter 5, Def 5.6), after which we test $n = 1$ to see if $8$ is achieved.',
     steps: [
       {
         label: '1. Force coprimality to 30 = 2 · 3 · 5',
@@ -836,7 +836,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\#\\{x \\in S_n : \\gcd(x, 30) = 1\\} = 10 - 2 = 8 \\quad (\\text{remainders } \\{1, 7, 11, 13, 17, 19, 23, 29\\} \\text{ on division by } 30)',
-            reason: 'Removing those $2$ multiples of $5$ leaves exactly $8$ candidates in every $30$-term window (a count later denoted $\\varphi(30) = 8$ in Chapter 6).',
+            reason: 'Removing those $2$ multiples of $5$ leaves exactly $8$ candidates in every $30$-term window (a count later denoted $\\varphi(30) = 8$, introduced in Chapter 5, Def 5.6).',
             highlight: true,
           },
         ],
@@ -1209,7 +1209,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Force both rational coefficients to zero',
-        whyMove: 'Avoid dividing by $c$ or $d$ (either could be $0$): substitute $a = qc$ and $b = qd$ directly into $ad$ and $bc$.',
+        whyMove: 'Because $c$ or $d$ could be $0$, stay purely multiplicative: substitute $a = qc$ and $b = qd$ directly into $ad$ and $bc$.',
         lines: [
           {
             math: 'a - qc \\neq 0 \\implies x = \\frac{qd - b}{a - qc} \\in \\mathbb{Q} \\quad (\\bot \\text{ to } x \\notin \\mathbb{Q})',
@@ -1478,7 +1478,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'For an interior $x \\times y \\times z$ core of fixed volume $xyz$, wrapping the $1$-unit outer layer gives total volume $(x + 2)(y + 2)(z + 2)$, which is minimized by minimizing $x + y + z$ and $xy + yz + zx$ via the most balanced factorization.',
     pitfall:
-      'Subtracting $1$ instead of $2$ from each dimension forgets that every axis has two opposite exterior faces, yielding $(2 + 1)(3 + 1)(5 + 1) = 72$ (or $84$ from $(1, 3, 10)$) instead of $4 \\cdot 5 \\cdot 7 = 140$.',
+      'Subtracting $1$ instead of $2$ from each dimension forgets that every axis has two opposite exterior faces, yielding $(2 + 1)(3 + 1)(5 + 1) = 72$ (or $84$ from $(1, 5, 6)$) instead of $4 \\cdot 5 \\cdot 7 = 140$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.4' },
       { kind: 'requires', target: '2/thm-2.7' },
@@ -1556,7 +1556,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '12 \\mid (p^2 + 11) \\implies \\{1, 2, 3, 4, 6, 12\\} \\subseteq \\{\\text{positive divisors of } p^2 + 11\\}',
-            reason: 'By transitivity of divisibility (Thm 1.5(a)), all $\\tau(12) = 6$ divisors of $12$ divide $p^2 + 11$.',
+            reason: 'By transitivity of divisibility (Thm 1.5(d)), all $\\tau(12) = 6$ divisors of $12$ divide $p^2 + 11$.',
           },
           {
             math: 'p \\ge 5 \\implies p^2 + 11 \\ge 36 > 12 \\implies \\tau(p^2 + 11) \\ge 6 + 1 = 7 > 6',
@@ -1605,7 +1605,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Since $2 \\mid p_1 \\cdots p_n$ and $5 \\mid p_1 \\cdots p_n$ with all $p_i$ prime, at least one factor equals $2$ and another equals $5$.',
           },
           {
-            math: 'n = 2:\\; 2 \\cdot 5 = 10 \\neq 10(2 + 5) = 70 \\implies n \\ge 3 \\; (k := n - 2 \\ge 1)',
+            math: 'n = 2:\\; 2 \\cdot 5 = 10 \\neq 10(2 + 5) = 70 \\implies n \\ge 3; \\qquad k = n - 2 \\ge 1',
             reason: 'There must be at least one remaining prime after stripping one $2$ and one $5$.',
           },
           {
@@ -1771,13 +1771,13 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
           {
-            math: 'M, m \\text{ opposite parity} \\implies M - m + 1 \\text{ even and } \\ge 2 \\implies a := \\frac{M - m + 1}{2} \\in \\mathbb{Z}_{>0}',
-            reason: 'Then $2a + m - 1 = M$, so $a + (a + 1) + \\cdots + (a + m - 1) = mM/2 = n$ (e.g., $n = 12, d = 3 \\mapsto m = 3, M = 8, a = 3 \\mapsto 3 + 4 + 5$).',
+            math: 'M - m + 1 \\text{ is even and } \\ge 2; \\qquad a = \\frac{M - m + 1}{2} \\in \\mathbb{Z}_{>0}',
+            reason: 'Since $m$ and $M$ have different parity, $M - m + 1$ is a positive even integer, so halving it defines $a \\in \\mathbb{Z}_{>0}$ with $2a + m - 1 = M$ and sum $mM/2 = n$ (e.g., $n = 12, d = 3 \\mapsto 3 + 4 + 5$).',
           },
         ],
         math: [
-          'd \\mid n \\; (d \\ge 3 \\text{ odd}) \\implies m := \\min(d, 2n/d) \\ge 2,\\; M := \\max(d, 2n/d) \\ge m + 1',
-          'a := \\frac{M - m + 1}{2} \\in \\mathbb{Z}_{>0} \\implies 2a + m - 1 = M \\implies a + (a + 1) + \\cdots + (a + m - 1) = \\frac{mM}{2} = n',
+          'm = \\min\\!\\left(d,\\; \\frac{2n}{d}\\right) \\ge 2, \\qquad M = \\max\\!\\left(d,\\; \\frac{2n}{d}\\right) \\ge m + 1 \\quad (d \\mid n,\\; d \\ge 3 \\text{ odd})',
+          'a = \\frac{M - m + 1}{2} \\in \\mathbb{Z}_{>0} \\implies 2a + m - 1 = M \\implies a + (a + 1) + \\cdots + (a + m - 1) = \\frac{mM}{2} = n',
         ],
         note: 'Conversely, if $n$ has an odd divisor $d \\ge 3$, set $m = \\min(d, 2n/d) \\ge 2$ and $M = \\max(d, 2n/d) \\ge m + 1$. Opposite parity makes $M - m + 1$ even and at least $2$, so $a = (M - m + 1)/2 \\in \\mathbb{Z}_{>0}$ produces $m$ consecutive positive integers summing to $mM/2 = n$ (such as $12 = 3 + 4 + 5$).',
         tag: 'l31-const',
@@ -1815,8 +1815,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
         whyMove: 'Separate $S$ into primes and composites: by Theorem 2.4, every composite in $[105, 210]$ must be hit by one of the primes up to $\\lfloor\\sqrt{210}\\rfloor = 14$.',
         lines: [
           {
-            math: '\\lfloor\\sqrt{210}\\rfloor = 14 \\implies P_{\\le 14} := \\{2, 3, 5, 7, 11, 13\\} \\qquad (|P_{\\le 14}| = 6)',
-            reason: 'Since $14^2 = 196 \\le 210 < 225 = 15^2$, every composite $x \\in S$ is divisible by at least one prime in $P_{\\le 14}$.',
+            math: '\\lfloor\\sqrt{210}\\rfloor = 14; \\qquad P_{\\le 14} = \\{2, 3, 5, 7, 11, 13\\}, \\quad |P_{\\le 14}| = 6',
+            reason: 'Since $14^2 = 196 \\le 210 < 225 = 15^2$, Theorem 2.4 ensures every composite $x \\in S$ is divisible by at least one prime in $P_{\\le 14}$.',
           },
           {
             math: 'P_S := \\{107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199\\}',
@@ -2189,8 +2189,13 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Solve $(2^m a + 1)/(a + 1) = k/u = (2^m u - 1)/u$ directly to discover this exact choice of $a$.',
           },
           {
-            math: 'm = 1 \\implies 2u = k + 1 \\ge 4 \\xrightarrow{u \\text{ odd}} u \\ge 3 \\implies a = u - 1 \\ge 2; \\qquad m \\ge 2 \\implies 2^m - 1 \\ge 3 \\implies a \\ge 3(1) - 1 = 2',
-            reason: 'Both cases guarantee $a \\ge 2 > 0$, so all exponents $a, 2a, \\dots, 2^{m-1}a$ are positive integers.',
+            math: 'm = 1 \\implies 2u = k + 1 \\ge 4 \\xrightarrow{u \\text{ odd}} u \\ge 3 \\implies a = u - 1 \\ge 2',
+            reason: 'When $m = 1$, $k \\ge 3$ forces $u \\ge 2$; because $u$ is odd, $u \\ge 3$ and hence $a \\ge 2$.',
+            highlight: true,
+          },
+          {
+            math: 'm \\ge 2 \\implies 2^m - 1 \\ge 3 \\implies a = (2^m - 1)u - 1 \\ge 3(1) - 1 = 2',
+            reason: 'When $m \\ge 2$, even $u = 1$ gives $a \\ge 2$, so every exponent $a, 2a, \\dots, 2^{m-1}a$ is positive.',
             highlight: true,
           },
           {

@@ -698,7 +698,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'j = 1: \\quad \\binom{p}{1} b^{p-1}(kp) = p \\cdot b^{p-1} \\cdot kp = k b^{p-1} p^2 \\equiv 0 \\pmod{p^2}',
-            reason: 'The binomial factor $\\binom{p}{1} = p$ (Lem 5.11(1)) multiplies $kp$ to produce $p^2$.',
+            reason: 'The binomial coefficient $\\binom{p}{1} = p$ (the $j = 1$ case of Lem 5.11(1)) multiplies $kp$ to produce $p^2$.',
           },
           {
             math: 'j \\ge 2: \\quad (kp)^j = k^j p^j \\equiv 0 \\pmod{p^2}',
@@ -1316,11 +1316,11 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\frac{1}{p}\\binom{p}{k} = \\frac{1}{k}\\binom{p - 1}{k - 1} \\equiv \\frac{(-1)^{k-1}}{k} \\pmod{p} \\qquad (1 \\le k \\le p - 1)',
-            reason: 'Apply the absorption identity and Lem 5.11(2) ($\\binom{p - 1}{k - 1} \\equiv (-1)^{k-1} \\pmod{p}$).',
+            reason: 'Apply Lem 5.11(5) (proved from the absorption identity and Lem 5.11(2)).',
           },
           {
             math: '[X^p]\\bigl(f(X)^2\\bigr) \\equiv \\sum_{k=1}^{p-1} \\frac{1}{k^2} \\equiv \\sum_{k=1}^{p-1} k^2 = \\frac{(p - 1)p(2p - 1)}{6} \\equiv 0 \\pmod{p}',
-            reason: 'Reindex via $k \\mapsto k^{-1}$ on $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ and use $\\gcd(6, p) = 1$ since $p \\ge 5$ (Lem 5.11(5)).',
+            reason: 'Square Lem 5.11(5), reindex via $k \\mapsto k^{-1}$ on $(\\mathbb{Z}/p\\mathbb{Z})^\\times$, and use $\\gcd(6, p) = 1$ since $p \\ge 5$.',
           },
           {
             math: '\\binom{a}{2} p^2 \\binom{a - 2}{b - 1} [X^p]\\bigl(f(X)^2\\bigr) \\equiv 0 \\pmod{p^3} \\implies \\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p^3}',
@@ -1369,7 +1369,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
           'Introduce the integer Fermat quotients $q_p(k) = (k^{p-1} - 1)/p$: modulo $p$ both sides already agree, so writing $k^{p-1} = 1 + p\\,q_p(k)$ isolates the mod-$p^2$ remainder linearly in $\\sum q_p(k)$.',
         lines: [
           {
-            math: 'p \\mid (k^{p-1} - 1) \\implies q_p(k) := \\frac{k^{p-1} - 1}{p} \\in \\mathbb{Z} \\qquad (1 \\le k \\le p - 1)',
+            math: 'q_p(k) := \\frac{k^{p-1} - 1}{p}; \\qquad p \\mid (k^{p-1} - 1) \\implies q_p(k) \\in \\mathbb{Z} \\qquad (1 \\le k \\le p - 1)',
             reason: 'Fermat’s Little Theorem (Thm 5.1(a)) guarantees that every Fermat quotient $q_p(k)$ is an integer.',
           },
           {

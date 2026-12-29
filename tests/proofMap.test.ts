@@ -1669,7 +1669,8 @@ test('Bridge 1.1 renders interactive Induction/WOP/Infinite Descent flowchart wh
   assert.match(htmlEuclidIntro, /data-testid="euclid-pictorial-diagram"/);
   assert.match(htmlEuclidIntro, /Question 1\./);
   assert.match(htmlEuclidIntro, /Question 2\./);
-  assert.match(htmlEuclidIntro, /Think of the gcd in terms of common prime factors!/);
+  assert.match(htmlEuclidIntro, /Factor out the greatest common divisor first; the remaining cofactors are coprime\./);
+  assert.match(htmlEuclidIntro, /distinct primes/);
   assert.doesNotMatch(htmlEuclidIntro, /katex-error/);
   const visibleEuclidIntro = htmlEuclidIntro.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, '');
   assert.doesNotMatch(visibleEuclidIntro, /\\gcd|\\times|\\le/);
@@ -1737,6 +1738,7 @@ test('Bridge 1.1 renders interactive Induction/WOP/Infinite Descent flowchart wh
       onNavigateRef: noOp,
     }));
     assert.match(htmlBoard, /data-testid="concept-whiteboard-board"/, cid);
+    assert.match(htmlBoard, /data-testid="concept-formal-statement-toggle"/, cid);
     assert.match(htmlBoard, /data-testid="concept-interactive-check"/, cid);
     assert.doesNotMatch(htmlBoard, /id="attemptCheckinStrip"/, cid);
     assert.doesNotMatch(htmlBoard, /katex-error/, cid);
@@ -1789,6 +1791,7 @@ test('Bridge 1.1 renders interactive Induction/WOP/Infinite Descent flowchart wh
       onNavigateRef: noOp,
     }));
     assert.match(htmlBoard, /data-testid="concept-whiteboard-board"/, cid);
+    assert.match(htmlBoard, /data-testid="concept-formal-statement-toggle"/, cid);
     assert.match(htmlBoard, /data-testid="concept-interactive-check"/, cid);
     assert.doesNotMatch(htmlBoard, /id="attemptCheckinStrip"/, cid);
     assert.doesNotMatch(htmlBoard, /katex-error/, cid);
@@ -1835,6 +1838,7 @@ test('all 144 Chapter 1-11 concept-whiteboard pages are registered and Chapters 
       onNavigateRef: noOp,
     }));
     assert.match(htmlBoard, /data-testid="concept-whiteboard-board"/, cid);
+    assert.match(htmlBoard, /data-testid="concept-formal-statement-toggle"/, cid);
     assert.match(htmlBoard, /data-testid="concept-interactive-check"/, cid);
     assert.doesNotMatch(htmlBoard, /id="attemptCheckinStrip"/, cid);
     assert.doesNotMatch(htmlBoard, /katex-error/, cid);
@@ -2022,4 +2026,68 @@ test('cognitive-overhead reductions: deduplicated prereqs, calm reading header, 
   assert.match(focusToolbar, /Exit Focus/);
   assert.doesNotMatch(focusToolbar, /id="studioIsland"/);
   assert.doesNotMatch(focusToolbar, /id="toolsIsland"/);
+});
+
+test('AlgebraicWhiteboard renders flowing reason-first narrative, editorial strategy lead outside Practice Mode, and suppresses echoing notes', async () => {
+  const { AlgebraicWhiteboard } = await loadAlgebraicWhiteboard();
+  const { item } = await loadProof(lookup('1/l2.2'), { view: 'algebraic' });
+
+  const readingHtml = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item,
+    steps: item.steps,
+    altSolIdx: 0,
+    practiceMode: false,
+    solutionRevealed: true,
+    revealAllSteps: true,
+    activeStepIdx: 0,
+    keyIdeaVisible: false,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+
+  // Calm editorial strategy lead & top scrim appear in normal reading mode
+  assert.match(readingHtml, /data-testid="editorial-strategy-lead"/);
+  assert.match(readingHtml, /class="algebraic-top-scrim /);
+  // Reason-first narrative replaces the old backward 2-column arrow table and robotic "Idea:" prefix
+  assert.doesNotMatch(readingHtml, /←/);
+  assert.doesNotMatch(readingHtml, />Idea: </);
+  // Step 1 reason appears BEFORE its math equation
+  const reasonPos = readingHtml.indexOf('terms cancel cleanly');
+  const mathPos = readingHtml.indexOf('-16n - 2');
+  assert.ok(reasonPos > 0 && mathPos > 0 && reasonPos < mathPos, 'expected reason prose to precede its display equation');
+  // Redundant Step 2 echo note is suppressed while genuinely novel Step 3 generalization is preserved
+  assert.doesNotMatch(readingHtml, /tightening the ceiling from/);
+  assert.match(readingHtml, /More generally, every positive integer/);
+  // Double step numbering ("1  1. Eliminating...") is stripped
+  assert.doesNotMatch(readingHtml, /<span>1\. Eliminating/);
+  assert.match(readingHtml, /<span>Eliminating the n² term<\/span>/);
+
+  // Practice Mode keeps the editorial strategy lead strictly hidden (zero spoilers)
+  const practiceHtml = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item,
+    steps: item.steps,
+    altSolIdx: 0,
+    practiceMode: true,
+    solutionRevealed: false,
+    revealAllSteps: false,
+    activeStepIdx: 0,
+    keyIdeaVisible: false,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+  assert.doesNotMatch(practiceHtml, /data-testid="editorial-strategy-lead"/);
 });

@@ -396,7 +396,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
       {
         label: '2. Write the Second-Order Trace Recurrences',
         whyMove:
-          'Rather than expanding high binomial powers $(8 + 3\\sqrt{7})^n$, exploit the quadratic minimal polynomial of $\\varepsilon = 8 + 3\\sqrt{7}$ (trace $2x_1 = 16$, norm $1$) to write a fast two-term linear recurrence.',
+          'Because the fundamental unit $\\varepsilon = 8 + 3\\sqrt{7}$ and its conjugate satisfy the quadratic relation $t^2 - 16t + 1 = 0$ (trace $2x_1 = 16$, norm $1$), multiplying by $\\varepsilon^{n-1}$ gives a direct two-term linear recurrence for both coordinates.',
         lines: [
           {
             math: '\\varepsilon := 8 + 3\\sqrt{7}, \\qquad \\bar{\\varepsilon} := 8 - 3\\sqrt{7} \\implies \\varepsilon + \\bar{\\varepsilon} = 16, \\quad \\varepsilon\\bar{\\varepsilon} = 1',
@@ -1423,7 +1423,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
           },
         ],
         math: [
-          'n = 2^l m \\; (m \\ge 3 \\text{ odd}) \\implies u := \\min(2^{l+1}, m) \\ge 2, \\quad v := \\max(2^{l+1}, m) > u',
+          'n = 2^l m \\; (m \\ge 3 \\text{ odd}); \\qquad u := \\min(2^{l+1}, m) \\ge 2, \\quad v := \\max(2^{l+1}, m) > u',
           'r := u \\ge 2, \\qquad a := \\frac{v - u - 1}{2} \\ge 0 \\implies (a + 1) + \\dots + (a + r) = n',
         ],
         note: 'If $n$ is not a power of $2$, write $n = 2^l m$ with $m \\ge 3$ odd. Then $2^{l+1}$ and $m$ are distinct integers $\\ge 2$ of opposite parity, so setting $r = u$ and $a = (v - u - 1)/2$ gives an explicit valid sum.',
@@ -1683,7 +1683,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
       {
         label: '2. Rescale by 3 and Re-Apply Lemma 11.8(a)',
         whyMove:
-          'Do not stop at $3^3 \\mid abc$: dividing all three sides by $3$ preserves the homogeneous Pythagorean equation, so Lemma 11.8(a) supplies one additional guaranteed factor of $3$.',
+          'Because $a^2 + b^2 = c^2$ is homogeneous, dividing all three sides by $3$ produces a smaller Pythagorean triple $(a\', b\', c\')$, to which Lemma 11.8(a) applies a second time to supply one additional guaranteed factor of $3$.',
         lines: [
           {
             math: 'a = 3a\',\\quad b = 3b\',\\quad c = 3c\' \\implies (a\')^2 + (b\')^2 = (c\')^2',

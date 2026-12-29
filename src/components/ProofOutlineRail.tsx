@@ -41,7 +41,7 @@ export const ProofOutlineRail = memo(function ProofOutlineRail({
     <nav
       aria-label="On this proof"
       data-testid="proof-outline-rail"
-      className="hidden xl:flex [.notes-open_&]:hidden flex-col fixed right-5 top-[calc(var(--toolbar-bottom)+24px)] z-[20] w-[176px] max-h-[calc(100dvh-var(--toolbar-bottom)-196px)] opacity-45 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150 select-none"
+      className="hidden xl:flex [.notes-open_&]:hidden flex-col fixed right-5 top-[calc(var(--toolbar-bottom)+24px)] z-[20] w-[184px] max-h-[calc(100dvh-var(--toolbar-bottom)-196px)] opacity-70 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150 select-none"
     >
       <div className="mb-2 space-y-1.5">
         <div className="flex items-center justify-between gap-2">

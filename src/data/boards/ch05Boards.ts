@@ -250,7 +250,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Verify directly that $561 = 3 \\cdot 11 \\cdot 17$ is a Carmichael number',
-          whyMove: 'Avoid assuming any later criterion; prove $a^{560} \\equiv 1 \\pmod{561}$ directly from Fermat’s Little Theorem and CRT.',
+          whyMove: 'Factor $561 = 3 \\cdot 11 \\cdot 17$ into three distinct primes so Fermat’s Little Theorem and CRT verify $a^{560} \\equiv 1 \\pmod{561}$ directly from first principles.',
           lines: [
             {
               math: '\\gcd(a, 561) = 1 \\implies 3 \\nmid a,\\; 11 \\nmid a,\\; 17 \\nmid a',
@@ -290,7 +290,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Strong Fermat Test:',
-      subtitle: 'for odd $n > 1$ written as $n - 1 = 2^h m$ ($h \\ge 1$, $m$ odd) and $1 \\le a \\le n - 1$',
+      subtitle: 'for odd $n > 1$ with $n - 1 = 2^h m$ ($h \\ge 1$, $m$ odd) and $1 \\le a \\le n - 1$ ($\\gcd(a, n) = 1$ for a strong pseudoprime; $n \\nmid a$ for prime $n$)',
       rows: [
         {
           badge: 'Prime $n$',
@@ -683,7 +683,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'q \\in \\{p_1, \\dots, p_r\\} \\implies q \\mid 2P \\;\\land\\; q \\mid \\bigl((2P)^2 + 1\\bigr) \\implies q \\mid 1',
-              reason: 'No prime $q \\ge 5$ can divide $1$ (Thm 1.5(e)), so $q \\notin \\{p_1, \\dots, p_r\\}$.',
+              reason: 'Linearity (Thm 1.5(g)) gives $q \\mid ((2P)^2 + 1) - (2P)^2 = 1$, impossible for any prime $q \\ge 5$ (Thm 1.5(b)), so $q \\notin \\{p_1, \\dots, p_r\\}$.',
             },
             {
               math: 'q \\equiv 1 \\pmod{4} \\;\\land\\; q \\notin \\{p_1, \\dots, p_r\\} \\implies \\text{contradiction}',
@@ -792,7 +792,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'r_1 \\equiv r_2 \\pmod{n} \\implies r_1 = r_2 + kn \\implies \\gcd(r_1, n) = \\gcd(r_2, n)',
-              reason: 'Adding a multiple of $n$ preserves the GCD with $n$ (Thm 1.9), so coprimality is a class property.',
+              reason: 'Adding a multiple of $n$ preserves the GCD with $n$ (Lem 1.9), so coprimality is a class property.',
             },
             {
               math: '\\gcd(r, n) = 1 \\xrightarrow{\\text{Thm 4.5}} \\exists!\\, r\' \\bmod n:\\; r r\' \\equiv 1 \\pmod{n}',
@@ -1483,7 +1483,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'k!\\binom{p}{k} = p(p - 1)\\cdots(p - k + 1), \\qquad \\gcd(k!, p) = 1 \\xrightarrow{\\text{Lem 2.6}} p \\mid \\binom{p}{k}',
-              reason: 'For $1 \\le k \\le p - 1$, $p$ divides the right side while $\\gcd(k!, p) = 1$, proving (1).',
+              reason: 'For $1 \\le k \\le p - 1$, every factor of $k!$ is strictly less than prime $p$, so $\\gcd(k!, p) = 1$ and Lem 2.6 forces $p \\mid \\binom{p}{k}$, proving (1).',
             },
             {
               math: 'k!\\binom{p - 1}{k} = (p - 1)(p - 2)\\cdots(p - k) \\equiv (-1)(-2)\\cdots(-k) = (-1)^k k! \\pmod{p}',
@@ -1517,7 +1517,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: '\\frac{1}{p}\\binom{p}{k} = \\frac{1}{p} \\cdot \\frac{p!}{k!(p - k)!} = \\frac{1}{k} \\cdot \\frac{(p - 1)!}{(k - 1)!(p - k)!} = \\frac{1}{k}\\binom{p - 1}{k - 1}',
-              reason: 'Dividing out $p$ from $p!$ and $k$ from $k!$ turns the integer quotient into $\\frac{1}{k}\\binom{p - 1}{k - 1}$.',
+              reason: 'Part (1) guarantees $\\frac{1}{p}\\binom{p}{k} \\in \\mathbb{Z}$; cancelling $p$ from $p!$ and $k$ from $k!$ rewrites it as $\\frac{1}{k}\\binom{p - 1}{k - 1}$.',
             },
             {
               math: 'k \\cdot \\left(\\frac{1}{p}\\binom{p}{k}\\right) = \\binom{p - 1}{k - 1} \\equiv (-1)^{k-1} \\pmod{p} \\implies \\frac{1}{p}\\binom{p}{k} \\equiv \\frac{(-1)^{k-1}}{k} \\pmod{p}',
@@ -1806,7 +1806,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '3. Prove $S_k \\equiv 0 \\pmod{p}$ when $(p - 1) \\nmid k$ via the scaling trick',
-          whyMove: 'Avoid assuming primitive roots: use Lemma 4.15 on $X^r - 1$ to exhibit a unit $c$ with $c^k \\not\\equiv 1 \\pmod{p}$, then permute the sum by $c$.',
+          whyMove: 'Apply Lemma 4.15 to $X^r - 1$ to guarantee a unit $c \\in \\mathbb{F}_p^\\times$ with $c^k \\not\\equiv 1 \\pmod{p}$, then scale the sum $S_k$ by $c^k$ to permute its terms.',
           lines: [
             {
               math: 'r := k \\bmod (p - 1) \\in \\{1, \\dots, p - 2\\} \\implies X^r - 1 \\text{ has } \\le r < p - 1 \\text{ roots in } \\mathbb{F}_p^\\times',
@@ -2086,7 +2086,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '5^{2^0} = 1 + 2^2,\\quad 5^{2^{k-3}} = 1 + 2^{k-1} t \\; (t \\text{ odd}) \\implies 5^{2^{k-2}} = 1 + 2^k t(1 + 2^{k-2} t)',
-              reason: 'By induction on $k \\ge 3$, $5^{2^{k-3}} \\equiv 1 + 2^{k-1} \\not\\equiv 1 \\pmod{2^k}$, so $\\operatorname{ord}_{2^k}(5) = 2^{k-2}$ forces $\\lambda(2^k) = 2^{k-2}$.',
+              reason: 'Since $1 + 2^{k-2}t$ is odd for $k \\ge 3$, induction gives $5^{2^{k-3}} \\equiv 1 + 2^{k-1} \\not\\equiv 1 \\pmod{2^k}$, so the least positive period of $5$ mod $2^k$ is $2^{k-2}$, forcing $\\lambda(2^k) = 2^{k-2}$.',
               highlight: true,
             },
           ],
@@ -2101,7 +2101,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\forall\\, p^k \\parallel n,\\; \\lambda(p^k) \\mid m \\iff \\operatorname{lcm}_{p^k \\parallel n} \\lambda(p^k) \\mid m',
-              reason: 'For odd $p^k$, Thm 9.9 (Ch. 9) supplies an element of exact order $\\varphi(p^k)$, so $\\lambda(p^k) = \\varphi(p^k)$ and $\\operatorname{lcm}_{p^k \\parallel n} \\lambda(p^k)$ is the exact minimum.',
+              reason: 'For odd $p^k$, a witness of exact order $\\varphi(p^k)$ exists (proved independently later in Ch. 9, Thm 9.9), so $\\lambda(p^k) = \\varphi(p^k)$, and maximal-order witnesses force $\\operatorname{lcm}_{p^k \\parallel n} \\lambda(p^k)$ as the exact minimum.',
               highlight: true,
             },
           ],
@@ -2240,19 +2240,23 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'green',
       steps: [
         {
-          heading: '1. Lucas’s Converse: force $\\operatorname{ord}_n(a) = n - 1$, hence $\\varphi(n) = n - 1$',
-          whyMove: 'If $\\operatorname{ord}_n(a)$ were strictly smaller than $n - 1$, some prime divisor $q$ of $(n - 1)/\\operatorname{ord}_n(a)$ would let $\\operatorname{ord}_n(a)$ divide $(n - 1)/q$, contradicting the hypothesis.',
+          heading: '1. Lucas’s Converse: force the minimal period $d := \\operatorname{ord}_n(a)$ to equal $n - 1$',
+          whyMove: 'By the Well-Ordering Principle, let $d$ be the least positive exponent with $a^d \\equiv 1 \\pmod{n}$. If $d < n - 1$, some prime divisor $q$ of $(n - 1)/d$ forces $d \\mid (n - 1)/q$, contradicting the hypothesis.',
           lines: [
             {
-              math: 'a^{n-1} \\equiv 1 \\pmod{n} \\implies \\gcd(a, n) = 1 \\;\\land\\; \\operatorname{ord}_n(a) \\mid (n - 1),\\; \\operatorname{ord}_n(a) \\mid \\varphi(n)',
-              reason: 'Dividing $n - 1$ and $\\varphi(n)$ (Thm 5.10) by the minimal positive period $\\operatorname{ord}_n(a)$ leaves remainder $0$.',
+              math: 'a^{n-1} \\equiv 1 \\pmod{n} \\implies \\gcd(a, n) = 1',
+              reason: 'Any common factor of $a$ and $n$ would divide $a^{n-1}$ and $n$, hence $1$, so $a$ is a unit modulo $n$.',
             },
             {
-              math: '\\operatorname{ord}_n(a) < n - 1 \\implies \\exists\\, q \\text{ prime}:\\; q \\mid \\frac{n - 1}{\\operatorname{ord}_n(a)} \\implies \\operatorname{ord}_n(a) \\mid \\frac{n - 1}{q} \\implies a^{(n-1)/q} \\equiv 1 \\pmod{n}',
-              reason: 'This contradicts the hypothesis $a^{(n-1)/q} \\not\\equiv 1 \\pmod{n}$, forcing $\\operatorname{ord}_n(a) = n - 1$.',
+              math: 'd := \\min\\{m \\ge 1 : a^m \\equiv 1 \\pmod{n}\\} \\implies d \\mid (n - 1),\\; d \\mid \\varphi(n)',
+              reason: 'Dividing $n - 1$ and $\\varphi(n)$ (Thm 5.10) by the minimal positive exponent $d = \\operatorname{ord}_n(a)$ leaves remainder $0$ (otherwise a smaller positive exponent would give $1$).',
             },
             {
-              math: 'n - 1 = \\operatorname{ord}_n(a) \\le \\varphi(n) \\le n - 1 \\implies \\varphi(n) = n - 1 \\implies n \\text{ is prime}',
+              math: 'd < n - 1 \\implies \\exists\\, q \\text{ prime}:\\; q \\mid \\frac{n - 1}{d} \\implies d \\mid \\frac{n - 1}{q} \\implies a^{(n-1)/q} \\equiv 1 \\pmod{n}',
+              reason: 'This contradicts the hypothesis $a^{(n-1)/q} \\not\\equiv 1 \\pmod{n}$, forcing $d = n - 1$.',
+            },
+            {
+              math: 'n - 1 = d \\le \\varphi(n) \\le n - 1 \\implies \\varphi(n) = n - 1 \\implies n \\text{ is prime}',
               reason: 'Every composite $n > 1$ has a prime divisor $p < n$ with $\\gcd(p, n) > 1$, forcing $\\varphi(n) \\le n - 2$.',
               highlight: true,
             },
@@ -2260,18 +2264,18 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Pocklington’s Theorem: force $F \\mid (p - 1)$ for every prime factor $p \\mid n$',
-          whyMove: 'Work modulo an arbitrary prime divisor $p \\mid n$; the $\\gcd$ condition keeps $a^{(n-1)/q} \\not\\equiv 1 \\pmod{p}$, forcing $\\operatorname{ord}_p(a)$ to absorb the full $q$-power part of $F$.',
+          whyMove: 'Work modulo an arbitrary prime divisor $p \\mid n$ and let $d_p = \\operatorname{ord}_p(a)$ be the least positive period of $a$ mod $p$; the $\\gcd$ condition keeps $a^{(n-1)/q} \\not\\equiv 1 \\pmod{p}$, forcing $d_p$ to absorb the full $q$-power part of $F$.',
           lines: [
             {
-              math: 'p \\mid n \\;\\land\\; a^{n-1} \\equiv 1 \\pmod{n} \\implies p \\nmid a \\;\\land\\; \\operatorname{ord}_p(a) \\mid (n - 1),\\; \\operatorname{ord}_p(a) \\mid (p - 1)',
-              reason: 'Modulo prime $p$, $a^{n-1} \\equiv 1$ and Thm 5.1(a) ($a^{p-1} \\equiv 1$) both make $\\operatorname{ord}_p(a)$ divide their exponents.',
+              math: 'd_p := \\operatorname{ord}_p(a); \\qquad p \\mid n \\;\\land\\; a^{n-1} \\equiv 1 \\pmod{n} \\implies p \\nmid a,\\; d_p \\mid (n - 1),\\; d_p \\mid (p - 1)',
+              reason: 'Modulo prime $p$, $a^{n-1} \\equiv 1$ gives $p \\nmid a$, and combining it with Thm 5.1(a) ($a^{p-1} \\equiv 1$) forces the minimal positive exponent $d_p$ to divide both $n - 1$ and $p - 1$.',
             },
             {
-              math: '\\forall q \\mid F:\\; \\gcd\\!\\bigl(a^{(n-1)/q} - 1, n\\bigr) = 1 \\implies p \\nmid \\bigl(a^{(n-1)/q} - 1\\bigr) \\implies \\operatorname{ord}_p(a) \\nmid \\frac{n - 1}{q}',
-              reason: 'Because $\\operatorname{ord}_p(a) \\mid (n - 1)$ yet $\\operatorname{ord}_p(a) \\nmid (n - 1)/q$, $\\operatorname{ord}_p(a)$ carries the full $q$-part of $n - 1$ (and hence of $F$).',
+              math: '\\forall q \\mid F:\\; \\gcd\\!\\bigl(a^{(n-1)/q} - 1, n\\bigr) = 1 \\implies p \\nmid \\bigl(a^{(n-1)/q} - 1\\bigr) \\implies d_p \\nmid \\frac{n - 1}{q}',
+              reason: 'Since $d_p \\mid (n - 1)$ yet $d_p \\nmid (n - 1)/q$, we get $v_q(d_p) = v_q(n - 1) \\ge v_q(F)$ for every prime $q \\mid F$.',
             },
             {
-              math: 'F \\mid \\operatorname{ord}_p(a) \\mid (p - 1) \\implies p \\ge F + 1 > \\sqrt{n} \\quad (\\forall\\, p \\mid n) \\implies n \\text{ is prime}',
+              math: 'F \\mid d_p \\mid (p - 1) \\implies p \\ge F + 1 > \\sqrt{n} \\quad (\\forall\\, p \\mid n) \\implies n \\text{ is prime}',
               reason: 'By Thm 2.4, any composite $n$ has a prime divisor $p \\le \\sqrt{n}$, which is impossible here.',
               highlight: true,
             },

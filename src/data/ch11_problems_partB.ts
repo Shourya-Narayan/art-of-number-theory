@@ -256,7 +256,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       {
         label: '2. Enumerate Both Positive Factor Pairs of 3',
         whyMove:
-          'Since $a - 8$ can be either positive or negative, do not force the smaller factor to come first; test both ordered positive factorizations $(1, 3)$ and $(3, 1)$ of the prime $3$ so no natural solution is dropped.',
+          'Because $a - 8$ can be positive or negative, either factor $k - (a - 8)$ or $k + (a - 8)$ can be the larger one, so both ordered positive factorizations $(1, 3)$ and $(3, 1)$ of the prime $3$ yield valid solutions.',
         lines: [
           {
             math: '\\bigl(k + (a - 8)\\bigr) - \\bigl(k - (a - 8)\\bigr) = 2(a - 8)',
@@ -284,8 +284,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
         label: '3. Sum the Valid Natural Numbers: Option (C)',
         lines: [
           {
-            math: '7, 9 \\in \\mathbb{Z}_{>0} \\implies \\text{both integer solutions are valid natural numbers}',
-            reason: 'Verify that neither candidate falls at or below $0$ before computing the requested sum.',
+            math: '7,\\; 9 \\in \\mathbb{Z}_{>0} \\implies \\text{both solutions belong to } \\mathbb{N}',
+            reason: 'Verify that neither integer candidate falls at or below $0$ before computing the requested sum.',
           },
           {
             math: '7 + 9 = 16 \\implies \\text{Option (C)}',
@@ -544,7 +544,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       {
         label: '1. Factor Out the Squared Overlap R²',
         whyMove:
-          'Expanding two degree-$10$ polynomials would produce a hopeless degree-$20$ equation; instead, notice that $\\binom{n}{10}$ and $\\binom{n+1}{10}$ share nine numerator factors and the full denominator $10!$, so pull out their shared rational square $R^2$.',
+          'Consecutive binomial coefficients $\\binom{n}{10}$ and $\\binom{n+1}{10}$ share nine of their ten numerator factors and the full denominator $10!$, so factoring out their shared rational square $R^2$ immediately collapses a degree-$20$ product into a quadratic.',
         lines: [
           {
             math: '\\binom{n}{10}\\binom{n+1}{10} = \\frac{n(n-1)\\cdots(n-9)}{10!} \\cdot \\frac{(n+1)n\\cdots(n-8)}{10!}',
@@ -697,7 +697,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       {
         label: '3. Evaluate Each Term Pointwise in {0, 4} to Force 4 | n',
         whyMove:
-          'Evaluate the same sum pointwise instead of expanding it: because every entry lies in $\\{-1, 1\\}$, each factor $1 + a_{kj}$ belongs to $\\{0, 2\\}$, forcing every single summand to be a multiple of $4$.',
+          'Now evaluate the same sum row by row: because every matrix entry lies in $\\{-1, 1\\}$, each factor $1 + a_{kj}$ belongs to $\\{0, 2\\}$, forcing every individual summand $(1 + a_{k2})(1 + a_{k3})$ to lie in $\\{0, 4\\}$.',
         lines: [
           {
             math: 'a_{k2}, a_{k3} \\in \\{-1, 1\\} \\implies 1 + a_{k2} \\in \\{0, 2\\}, \\qquad 1 + a_{k3} \\in \\{0, 2\\}',
@@ -748,7 +748,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       {
         label: '1. Derive the Center-Entry Law S = 3e',
         whyMove:
-          'With six cells missing, solving a full $9$-variable system is slow; first link the unknown magic sum $S$ directly to the center entry $e$ by summing all four lines that pass through the center.',
+          'The four lines passing through the center cell $e$ cover the eight outer cells once each while hitting $e$ four times, so adding those four lines immediately links the magic sum $S$ to $3e$.',
         lines: [
           {
             math: '\\text{Sum of all } 9 \\text{ grid entries} = (\\text{Row } 1) + (\\text{Row } 2) + (\\text{Row } 3) = 3S',
@@ -852,7 +852,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       {
         label: '1. Handle Fixed Points n = 0 and n = 1 Without Double-Counting',
         whyMove:
-          'The prompt asks for distinct points $(n, n^k)$ rather than pairs $(n, k)$; separate $n = 0$ and $n = 1$ first because for these two bases every exponent $k \\ge 1$ collapses onto the exact same geometric point.',
+          'Since the problem counts distinct geometric points $(n, n^k)$ in the plane, separate the fixed-power bases $n = 0$ and $n = 1$ first: for each of them, all exponents $k \\ge 1$ collapse onto a single point.',
         lines: [
           {
             math: 'x^2 + y^2 < 10^2 \\iff n^2 + n^{2k} < 100 \\qquad (n \\in \\mathbb{Z}_{\\ge 0},\\; k \\in \\mathbb{Z}_{\\ge 1})',
@@ -957,15 +957,15 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       {
         label: '1. Find the Exact Image of f(x) = 3^(21 − x²) over ℝ',
         whyMove:
-          'Read the domain quantifier before doing any arithmetic: $x$ ranges over all real numbers $\\mathbb{R}$, not integers, so find the full continuous image of $f(x) = 3^{21 - x^2}$ on $\\mathbb{R}$ rather than requiring $21 - x^2$ to be an integer.',
+          'Because $x$ ranges over all real numbers $\\mathbb{R}$, the continuous function $f(x) = 3^{21 - x^2}$ attains every value in its interval image $(0, 3^{21}]$, so every integer in that interval contributes real preimages.',
         lines: [
           {
             math: 'x \\in \\mathbb{R} \\implies x^2 \\ge 0 \\implies 21 - x^2 \\in (-\\infty, 21]',
             reason: 'As $x$ varies over $\\mathbb{R}$, the exponent $21 - x^2$ attains every real value up to its peak $21$.',
           },
           {
-            math: 'f(x) = 3^{21 - x^2} \\text{ is continuous, even, and strictly decreasing on } [0, \\infty),\\; \\lim_{|x| \\to \\infty} f(x) = 0^+',
-            reason: 'Because $t \\mapsto 3^t$ is continuous and strictly increasing, $f$ decreases strictly from $3^{21}$ toward $0$ on $[0, \\infty)$.',
+            math: 'f(-x) = f(x), \\qquad f(x) = 3^{21 - x^2} \\downarrow 0^+ \\text{ strictly on } [0, \\infty)',
+            reason: 'Because $t \\mapsto 3^t$ is continuous and strictly increasing, $f(x) = 3^{21 - x^2}$ is continuous, even, and strictly decreasing from $3^{21}$ toward $0^+$ on $[0, \\infty)$.',
           },
           {
             math: 'f(\\mathbb{R}) = (0, 3^{21}] \\implies \\text{integer outputs of } f \\text{ are } m \\in \\{1, 2, \\dots, 3^{21}\\}',
@@ -1159,7 +1159,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       {
         label: '1. Count All 4-Digit Permutations and Per-Column Frequency',
         whyMove:
-          'Adding $120$ four-digit numbers individually is impractical; because $0$ is absent from $\\{1, 2, 3, 4, 5\\}$, all five digits play completely symmetric roles in every decimal column, so count how often each digit appears in a fixed place.',
+          'Because $0$ is absent from $\\{1, 2, 3, 4, 5\\}$, all five digits play completely symmetric roles in every decimal column, so summing place by place reduces all $120$ four-digit numbers to one uniform per-place count.',
         lines: [
           {
             math: 'P(5, 4) = 5 \\times 4 \\times 3 \\times 2 = 120',
@@ -1246,7 +1246,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       {
         label: '1. Encode Every Integer in [0, 10⁸ − 1] as an 8-Digit String',
         whyMove:
-          'Counting $1$-digit through $8$-digit numbers in eight separate cases wastes effort; pad every integer in $[0, 10^8 - 1]$ with leading zeros into a fixed-length $8$-tuple so all cases merge into a single linear equation.',
+          'Padding every integer in $[0, 10^8 - 1]$ with leading zeros into an $8$-digit tuple preserves its digit sum while unifying all $1$- through $8$-digit numbers into a single linear equation $d_0 + \\dots + d_7 = 7$.',
         lines: [
           {
             math: 'n = \\sum_{i=0}^{7} d_i 10^i \\longleftrightarrow (d_7, d_6, \\dots, d_0) \\in \\{0, 1, \\dots, 9\\}^8',
@@ -1335,7 +1335,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       {
         label: '1. Parametrize Cell (i, j) Linearly in Row and Column Indices',
         whyMove:
-          'Testing sample placements only confirms the value $260$ experimentally; to prove invariance across all $8! = 40{,}320$ rook placements, write the entry in row $i$, column $j$ as an explicit linear formula separating $i$ and $j$.',
+          'Row-wise numbering puts $8(i - 1) + j$ in row $i$, column $j$, splitting every entry additively into a pure row term and a pure column term so any rook placement sum can be evaluated for all permutations $\\sigma \\in S_8$ at once.',
         lines: [
           {
             math: 'a_{ij} = 8(i - 1) + j \\qquad (1 \\le i, j \\le 8)',
@@ -1424,7 +1424,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       {
         label: '1. Express Row Membership via Consecutive Triangular Numbers',
         whyMove:
-          'Rather than scanning rows one by one up to $20096$, find the cumulative count of entries at the end of row $r$; because row $k$ has $k$ entries, row endpoints are simply the triangular numbers $T_r = r(r + 1)/2$.',
+          'Because row $k$ holds exactly $k$ consecutive integers, row $r$ finishes at the $r$-th triangular number $T_r = r(r + 1)/2$, reducing row lookup to bracketing $20096$ between consecutive triangular numbers.',
         lines: [
           {
             math: 'T_r = 1 + 2 + \\dots + r = \\frac{r(r + 1)}{2}',
@@ -1444,7 +1444,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       {
         label: '2. Bracket 20096 Around r ≈ √(2 · 20096) ≈ 200',
         whyMove:
-          'Since $T_r \\approx r^2 / 2$, estimate $r \\approx \\sqrt{2N}$ first so you land directly beside the exact row index without solving a messy quadratic radical.',
+          'Because $T_r = r(r + 1)/2 \\approx r^2/2$, estimating $r \\approx \\sqrt{2N}$ points immediately to the exact row index $r = 200$, which we certify by evaluating $T_{199}$ and $T_{200}$.',
         lines: [
           {
             math: 'r(r + 1) \\approx 2 \\cdot 20096 = 40192 \\implies r \\approx \\sqrt{40192} \\approx 200.48',
@@ -1570,7 +1570,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       {
         label: '3. Sign-Check f(0) > 0 > f(y) to Trap 1 ≤ x′ < y',
         whyMove:
-          'Rather than bounding $x\' = (y^2 + k)/x$ directly, evaluate the upward-opening quadratic $f(t)$ at $t = 0$ and $t = y$: opposite signs $f(0) > 0 > f(y)$ simultaneously force $x\'$ to be positive, strictly below $y$, and strictly distinct from $x$.',
+          'Evaluating the upward-opening quadratic $f(t)$ at the two landmarks $t = 0$ and $t = y$ exposes opposite signs $f(0) > 0 > f(y)$, which simultaneously forces the companion root $x\'$ to be positive, strictly below $y$, and strictly distinct from $x$.',
         lines: [
           {
             math: 'xx\' = f(0) = y^2 + k > 0 \\text{ and } x > 0 \\implies x\' \\in \\mathbb{Z}_{>0}',
@@ -1772,8 +1772,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
           'Because both equations are homogeneous of degree $2$, divide out $\\gcd(x, y)$ first to obtain a primitive base triple; then check $w^2 = x^2 + z^2$ modulo $4$ to pin down which leg of $(x, y, z)$ must be even.',
         lines: [
           {
-            math: '\\gcd(x, y) \\mid z,\\; \\gcd(x, y) \\mid w \\implies \\text{divide by } \\gcd(x, y) \\text{ to assume } \\gcd(x, y) = 1',
-            reason: 'Homogeneity lets us strip $\\gcd(x, y)$, making $(x, y, z)$ a primitive Pythagorean triple with $z$ odd.',
+            math: 'd := \\gcd(x, y) \\implies d \\mid z,\\; d \\mid w; \\qquad \\text{dividing } (x, y, z, w) \\text{ by } d \\text{ lets us assume } \\gcd(x, y) = 1',
+            reason: 'Homogeneity lets us strip $d = \\gcd(x, y)$, making $(x, y, z)$ a primitive Pythagorean triple with $z$ odd.',
           },
           {
             math: 'x \\text{ odd} \\implies w^2 = x^2 + z^2 \\equiv 1 + 1 = 2 \\pmod{4} \\; (\\bot) \\implies 2 \\mid x,\\; y, z, w \\text{ odd}',
@@ -1796,7 +1796,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       {
         label: '2. Use Midpoint Halves (w ± y)/2 to Build a Primitive Triple',
         whyMove:
-          'Eliminating $x$ by adding and subtracting $w^2 - x^2 = z^2$ and $z^2 - x^2 = y^2$ gives $w^2 + y^2 = 2z^2$ and $w^2 - y^2 = 2x^2$; since $w$ and $y$ are both odd, switch to their integer half-sum and half-difference to build a fresh primitive triple with product $2(x/2)^2$.',
+          'Adding and subtracting $w^2 - z^2 = x^2$ and $z^2 - y^2 = x^2$ yields $w^2 - y^2 = 2x^2$ and $w^2 + y^2 = 2z^2$; because $w$ and $y$ are both odd, switching to their integer half-sum and half-difference builds a fresh primitive triple with leg product $2(x/2)^2$.',
         lines: [
           {
             math: 'w^2 + y^2 = 2z^2, \\qquad w^2 - y^2 = 2x^2 = 8\\left(\\frac{x}{2}\\right)^2',

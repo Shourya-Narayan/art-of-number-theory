@@ -164,8 +164,12 @@ export const CH11_BRIDGES: ProofItemData[] = [
             reason: 'By the Well-Ordering Principle, any nonempty set of nonnegative integer solutions contains a pair with minimal coordinate sum $x + y$.',
           },
           {
-            math: 'x^2 + y^2 = k(xy + 1) \\iff x^2 - (ky)x + (y^2 - k) = 0 \\implies f(t) := t^2 - (ky)\\,t + (y^2 - k)',
-            reason: 'Holding the smaller coordinate $y$ fixed makes $x$ one root of a monic quadratic $f(t)$ with integer coefficients, defining a companion root $z$.',
+            math: 'x^2 + y^2 = k(xy + 1) \\iff x^2 - (ky)x + (y^2 - k) = 0',
+            reason: 'Holding the smaller coordinate $y$ fixed turns the equation into a monic quadratic in $x$.',
+          },
+          {
+            math: 'f(t) := t^2 - (ky)\\,t + (y^2 - k) = (t - x)(t - z)',
+            reason: 'Define the corresponding monic integer quadratic $f(t)$; since $x$ is one root, it uniquely determines a companion root $z$.',
             highlight: true,
           },
         ],
@@ -180,7 +184,7 @@ export const CH11_BRIDGES: ProofItemData[] = [
       {
         label: '2. Vieta’s sum gives integrality: z ∈ ℤ',
         whyMove:
-          'Extract the companion root $z$ from Vieta’s sum formula rather than the quadratic formula: because $f(t)$ is monic with integer linear coefficient $-ky$, integrality of $z$ costs a single subtraction.',
+          'Because $f(t)$ is monic with integer linear coefficient $-ky$ and one known integer root $x$, Vieta’s sum relation $x + z = ky$ gives integrality of the companion root $z$ in a single subtraction.',
         lines: [
           {
             math: 'f(t) = (t - x)(t - z) = t^2 - (x + z)t + xz = t^2 - (ky)t + (y^2 - k)',
@@ -242,7 +246,8 @@ export const CH11_BRIDGES: ProofItemData[] = [
           },
         ],
         math: [
-          'y \\ge 1:\\; z = \\frac{y^2 - k}{x} < \\frac{y^2}{x} \\le \\frac{x^2}{x} = x \\implies z + y < x + y \\; (\\text{contradicts minimality}) \\implies y = 0 \\implies x^2 = k',
+          'y \\ge 1:\\; z = \\frac{y^2 - k}{x} < \\frac{y^2}{x} \\le \\frac{x^2}{x} = x \\implies z + y < x + y \\; (\\bot)',
+          '\\text{Minimality forces } y = 0 \\implies x^2 = k',
         ],
         note: 'Whenever $y \\ge 1$, Step 3 keeps $(z, y) \\in \\mathbb{Z}_{\\ge 0}^2 \\setminus \\{(0, 0)\\}$ while Vieta’s product forces $z < x$, giving a strictly smaller sum $z + y < x + y$ and contradicting minimality of $(x, y)$. Hence $y = 0$ (where $z = -x < 0$ leaves the domain), reducing the equation directly to $x^2 = k$.',
         tag: 'b111-desc',

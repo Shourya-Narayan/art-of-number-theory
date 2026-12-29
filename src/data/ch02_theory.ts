@@ -44,7 +44,7 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
           'p \\text{ even and prime} \\implies 2 \\mid p \\implies p = 2',
           'p = ab \\; (a, b \\in \\mathbb{Z}_{>0}) \\text{ prime} \\iff \\min(a, b) = 1 \\;\\text{ and }\\; \\max(a, b) = p',
         ],
-        note: 'Any even integer greater than $2$ has $2$ as a proper divisor, so $2$ is the unique even prime.\n\nLikewise, whenever a prime factors into two positive integers $p = ab$, Definition 2.1 forces the smaller factor to equal $1$ and the larger to equal $p$. For example, $n^4 + 4 = ((n-1)^2+1)((n+1)^2+1)$ is prime only when $(n-1)^2 + 1 = 1$, giving $n = 1$.',
+        note: 'Any even integer greater than $2$ has $2$ as a proper divisor, so $2$ is the unique even prime.\n\nLikewise, whenever a prime factors into two positive integers $p = ab$, Definition 2.1 forces the smaller factor to equal $1$ and the larger to equal $p$. For positive integers $n$, $n^4 + 4 = ((n-1)^2+1)((n+1)^2+1)$ is prime only when $(n-1)^2 + 1 = 1$, giving $n = 1$.',
         tag: 'unit-role',
         chips: [{ text: '$2$ is the unique even prime', tone: 'green', tag: 'unit-role' }],
       },
@@ -88,7 +88,10 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Bound p ≤ √n and deduce the sieve cutoff',
-        math: ['1 < p < n \\implies \\frac{n}{p} > 1,\\; \\frac{n}{p} \\in S \\implies p \\le \\frac{n}{p} \\implies p^2 \\le n \\implies p \\le \\sqrt{n}'],
+        math: [
+          '1 < p < n \\implies \\frac{n}{p} > 1 \\text{ and } \\frac{n}{p} \\in S',
+          'p = \\min S \\implies p \\le \\frac{n}{p} \\implies p^2 \\le n \\implies p \\le \\sqrt{n}',
+        ],
         note: 'Because $p < n$ and $p \\mid n$, the complementary divisor $n/p$ satisfies $n/p > 1$ and $n/p \\in S$. Minimality of $p$ forces $p \\le n/p$, giving $p^2 \\le n$ and hence $p \\le \\sqrt{n}$; in the Sieve of Eratosthenes up to $N$, crossing multiples of primes $p \\le \\sqrt{N}$ starting at $p^2$ removes every composite.',
         isKeyManipulation: true,
         tag: 'sqrt-bound',
@@ -284,8 +287,8 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Existence via minimal counterexample',
         math: [
-          'n > 1 \\text{ least integer not a product of primes}',
-          'n \\text{ composite} \\implies \\exists\\, d \\mid n \\; (1 < d < n) \\implies d,\\; \\frac{n}{d} \\text{ are products of primes}',
+          'C := \\{m > 1 : m \\text{ not a prime product}\\}, \\qquad n := \\min C',
+          'n \\text{ composite} \\implies \\exists\\, d \\mid n \\; (1 < d < n) \\implies d,\\; \\frac{n}{d} \\notin C',
         ],
         note: 'Assume counterexamples exist and let $n > 1$ be the least integer that is not a product of primes. Then $n$ cannot be prime (a one-factor product of primes), so $n$ has a proper divisor $d$ with $1 < d < n$. By minimality of $n$, both $d$ and $n/d$ factor into primes, so multiplying their factorizations factors $n = d \\cdot (n/d)$, a contradiction.',
         tag: 'fta-exist',
@@ -294,7 +297,7 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Uniqueness setup: minimal ambiguous integer n',
         math: [
-          'n > 1 \\text{ least integer with two distinct prime factorizations}',
+          'U := \\{m > 1 : m \\text{ has } \\ge 2 \\text{ prime factorizations}\\}, \\qquad n := \\min U',
           'n = p_1 p_2 \\cdots p_r = q_1 q_2 \\cdots q_s \\qquad (r, s \\ge 2)',
         ],
         note: 'Assume ambiguous integers exist and let $n > 1$ be minimal with two distinct prime factorizations $p_1 \\cdots p_r = q_1 \\cdots q_s$. If $r = 1$, then $p_1 = q_1 \\cdots q_s$ forces $s = 1$ and $p_1 = q_1$ by definition of a prime, contradicting distinctness; hence $r, s \\ge 2$.',
@@ -1046,7 +1049,7 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     source: 'Titu 104 / ISI–CMI Core',
     page: 68,
     statement:
-      'For all integers (more generally, in any integral domain): (1) **Simon\'s Favorite Factoring Trick (SFFT)**: $xy + ax + by = k \\iff (x+b)(y+a) = k + ab$, and for any $c \\in \\mathbb{Z}\\setminus\\{0\\}$, $cxy + ax + by = k \\iff (cx+b)(cy+a) = ck + ab$. (2) **Difference and Odd Sum of $n$-th Powers**: for every $n \\in \\mathbb{Z}_{>0}$, $a^n - b^n = (a-b)\\sum_{j=0}^{n-1} a^{n-1-j} b^j$, and whenever $n \\in \\mathbb{Z}_{>0}$ is odd, $a^n + b^n = (a+b)\\sum_{j=0}^{n-1} (-1)^j a^{n-1-j} b^j$. (3) **Sophie Germain\'s Identity**: $a^4 + 4b^4 = (a^2 + 2b^2)^2 - (2ab)^2 = (a^2 - 2ab + 2b^2)(a^2 + 2ab + 2b^2)$.',
+      'For all integers (more generally, in any integral domain): (1) **Simon\'s Favorite Factoring Trick (SFFT)**: $xy + ax + by = k \\iff (x+b)(y+a) = k + ab$, and for any nonzero $c$, $cxy + ax + by = k \\iff (cx+b)(cy+a) = ck + ab$. (2) **Difference and Odd Sum of $n$-th Powers**: for every $n \\in \\mathbb{Z}_{>0}$, $a^n - b^n = (a-b)\\sum_{j=0}^{n-1} a^{n-1-j} b^j$, and whenever $n \\in \\mathbb{Z}_{>0}$ is odd, $a^n + b^n = (a+b)\\sum_{j=0}^{n-1} (-1)^j a^{n-1-j} b^j$. (3) **Sophie Germain\'s Identity**: $a^4 + 4b^4 = (a^2 + 2b^2)^2 - (2ab)^2 = (a^2 - 2ab + 2b^2)(a^2 + 2ab + 2b^2)$.',
     keyIdea:
       'Each identity turns a sum into a product so prime divisibility or finite divisor enumeration can apply: multiply by $c$ and add $ab$ for SFFT, telescope $a^n \\mp b^n$, and add and subtract $4a^2 b^2$ for Sophie Germain.',
     steps: [
@@ -1056,7 +1059,7 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
           '(cx + b)(cy + a) = c^2 xy + cax + cby + ab = c(cxy + ax + by) + ab',
           'cxy + ax + by = k \\iff (cx + b)(cy + a) = ck + ab \\quad (c \\neq 0)',
         ],
-        note: 'Expanding $(cx + b)(cy + a) = c(cxy + ax + by) + ab$ shows that multiplying $cxy + ax + by = k$ by $c \\neq 0$ and adding $ab$ is an equivalence in $\\mathbb{Z}$. For instance, $3xy + 2x - 5y = 7$ becomes $(3x - 5)(3y + 2) = 11$, and $c = 1$ recovers the monic form.',
+        note: 'Expanding $(cx + b)(cy + a) = c(cxy + ax + by) + ab$ shows that multiplying $cxy + ax + by = k$ by $c \\neq 0$ and adding $ab$ is an equivalence in $\\mathbb{Z}$ (and in any integral domain, where nonzero $c$ cancels cleanly). For instance, $3xy + 2x - 5y = 7$ becomes $(3x - 5)(3y + 2) = 11$, and $c = 1$ recovers the monic form.',
         isKeyManipulation: true,
         tag: 'fact-sfft',
         chips: [{ text: '$(cx+b)(cy+a) = ck+ab$', tone: 'gold', tag: 'fact-sfft' }],
@@ -1120,7 +1123,8 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
         label: '2. Part (2): logarithmic ratios and common bases',
         math: [
           'a, b \\ge 2 \\implies \\frac{\\ln a}{\\ln b} > 0; \\qquad \\frac{\\ln a}{\\ln b} = \\frac{s}{r} \\; (r, s \\in \\mathbb{Z}_{>0},\\; \\gcd(r, s) = 1) \\iff a^r = b^s',
-          'r\\,v_p(a) = s\\,v_p(b) \\xrightarrow{\\gcd(r, s) = 1} s \\mid v_p(a) \\implies c := \\prod_p p^{v_p(a)/s},\\; a = c^s,\\; b = c^r',
+          'r\\,v_p(a) = s\\,v_p(b) \\xrightarrow{\\gcd(r, s) = 1} s \\mid v_p(a) \\text{ and } \\frac{v_p(a)}{s} = \\frac{v_p(b)}{r} \\quad (\\forall\\, p)',
+          'c = \\prod_p p^{v_p(a)/s} \\ge 2 \\implies a = c^s,\\; b = c^r',
         ],
         note: 'Because $a, b \\ge 2$, both $\\ln a$ and $\\ln b$ are positive. Any rational ratio therefore writes in lowest terms as $\\ln a / \\ln b = s/r$ with positive integers $r, s$ and $\\gcd(r, s) = 1$, which is equivalent to $a^r = b^s$.\n\nTaking $v_p$ gives $r\\,v_p(a) = s\\,v_p(b)$ at every prime $p$. Since $\\gcd(r, s) = 1$, Theorem 1.8(d) forces $s \\mid v_p(a)$ with $v_p(a)/s = v_p(b)/r$ for every prime $p$.\n\nBecause $a \\ge 2$ has at least one prime with $v_p(a) \\ge 1$, setting $c = \\prod_p p^{v_p(a)/s}$ gives $c \\ge 2$ with $a = c^s$ and $b = c^r$. Conversely, $a = c^s$ and $b = c^r$ give $\\ln a / \\ln b = s/r \\in \\mathbb{Q}$.',
         isKeyManipulation: true,
@@ -1165,44 +1169,44 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
       'Every prime $p \\nmid d$ falls into one of the $\\varphi(d)$ residue classes coprime to $d$. Whenever $a^2 \\equiv 1 \\pmod{d}$, as in $4k + 3$, $4k + 1$, or $8k - 1$, a polynomial Euclid shift forces a new prime into the target class.\n\nDirichlet’s analytic theorem proves that every coprime residue class contains infinitely many primes, asymptotically sharing them equally among all $\\varphi(d)$ classes.',
     steps: [
       {
-        label: '1. Necessity of gcd(a, d) = 1',
+        label: '1. Necessity of gcd(a, d) = 1 (pure Chapter 1–2)',
         math: [
           'g = \\gcd(a, d) > 1 \\implies g \\mid (a + kd) \\quad (\\forall\\, k \\ge 0)',
           'k \\ge 1 \\implies a + kd > g > 1 \\;(\\text{composite}) \\implies \\text{at most one prime } (k = 0,\\; a = g)',
         ],
-        note: 'If $g = \\gcd(a, d) > 1$, then $g$ divides both $a$ and $d$ and hence divides every term $a + kd$ ($k \\ge 0$). Every term with $k \\ge 1$ satisfies $a + kd \\ge g + g > g > 1$ and is composite, leaving at most the single term $k = 0$ (when $a = g$ is prime).',
+        note: 'If $g = \\gcd(a, d) > 1$, then $g$ divides both $a$ and $d$ and hence divides every term $a + kd$ ($k \\ge 0$). Every term with $k \\ge 1$ satisfies $a + kd \\ge g + g > g > 1$ and is composite, leaving at most the single term $k = 0$ (when $a = g$ is prime). Pure Chapter 2 tools already prove $4k + 3$ and $6k + 5$ in Thm 2.10; Steps 2–4 preview congruence tools from Chapters 3–9.',
         tag: 'dir-nec',
         chips: [{ text: '$\\gcd(a, d) = 1$ necessary', tone: 'blue', tag: 'dir-nec' }],
       },
       {
-        label: '2. Elementary quadratic Euclid proof for 4k + 1',
+        label: '2. Preview (Ch. 5): quadratic Euclid proof for 4k + 1',
         math: [
           'P := \\text{product of all } 4k + 1 \\text{ primes } (P \\ge 5), \\qquad (2P)^2 + 1 \\ge 101 > 1',
-          'q \\mid \\bigl((2P)^2 + 1\\bigr) \\implies (2P)^2 \\equiv -1 \\pmod{q} \\xrightarrow{\\text{FLT (Thm 5.1)}} (-1)^{(q-1)/2} \\equiv (2P)^{q-1} \\equiv 1 \\pmod{q} \\implies q \\equiv 1 \\pmod{4}',
+          'q \\mid \\bigl((2P)^2 + 1\\bigr) \\implies (2P)^2 \\equiv -1 \\pmod{q} \\xrightarrow{\\text{Preview: Ch. 5 Thm 5.1}} (-1)^{(q-1)/2} \\equiv (2P)^{q-1} \\equiv 1 \\pmod{q} \\implies q \\equiv 1 \\pmod{4}',
         ],
-        note: 'The list of $4k + 1$ primes is nonempty since $5$ is one. Suppose only finitely many exist, let $P \\ge 5$ be their product, and form $(2P)^2 + 1 > 1$.\n\nAny prime $q \\mid ((2P)^2 + 1)$ is odd, so $q \\nmid 2$, and satisfies $q \\nmid P$, since $q \\mid P$ would force $q \\mid (((2P)^2 + 1) - 4P^2) = 1$. By Lemma 2.6, $q \\nmid 2P$, and $(2P)^2 \\equiv -1 \\pmod{q}$.\n\nRaising to $(q - 1)/2$ via Fermat’s Little Theorem (Thm 5.1 and Thm 5.5) gives $(-1)^{(q-1)/2} \\equiv (2P)^{q-1} \\equiv 1 \\pmod{q}$. Since $q$ is odd, $-1 \\not\\equiv 1 \\pmod{q}$, forcing $(q - 1)/2$ even and $q \\equiv 1 \\pmod{4}$, a new $4k + 1$ prime missing from $P$.',
+        note: 'The list of $4k + 1$ primes is nonempty since $5$ is one. Suppose only finitely many exist, let $P \\ge 5$ be their product, and form $(2P)^2 + 1 > 1$.\n\nAny prime $q \\mid ((2P)^2 + 1)$ is odd, so $q \\nmid 2$, and satisfies $q \\nmid P$, since $q \\mid P$ would force $q \\mid (((2P)^2 + 1) - 4P^2) = 1$. By Lemma 2.6, $q \\nmid 2P$, and $(2P)^2 \\equiv -1 \\pmod{q}$ (congruence notation from Ch. 3).\n\nAs a preview of Ch. 5 (proved in Thm 5.1 and Thm 5.5), raising to $(q - 1)/2$ gives $(-1)^{(q-1)/2} \\equiv (2P)^{q-1} \\equiv 1 \\pmod{q}$. Since $q$ is odd, $-1 \\not\\equiv 1 \\pmod{q}$, forcing $(q - 1)/2$ even and $q \\equiv 1 \\pmod{4}$, a new $4k + 1$ prime missing from $P$.',
         isKeyManipulation: true,
         tag: 'dir-4k1',
         chips: [{ text: '$(2P)^2 + 1 \\Rightarrow q \\equiv 1 \\pmod{4}$', tone: 'gold', tag: 'dir-4k1' }],
       },
       {
-        label: '3. Elementary quadratic Euclid proof for 8k − 1',
+        label: '3. Preview (Ch. 9): quadratic Euclid proof for 8k − 1',
         math: [
           'P := \\text{product of all } 8k - 1 \\text{ primes } (P \\ge 7), \\qquad 8P^2 - 1 \\equiv -1 \\pmod{8} \\quad (8P^2 - 1 \\ge 391 > 1)',
-          'q \\mid (8P^2 - 1) \\implies q \\mid \\bigl((4P)^2 - 2\\bigr) \\implies (4P)^2 \\equiv 2 \\pmod{q} \\xrightarrow{\\text{Thm 9.15}} q \\equiv \\pm 1 \\pmod{8}',
+          'q \\mid (8P^2 - 1) \\implies q \\mid \\bigl((4P)^2 - 2\\bigr) \\implies (4P)^2 \\equiv 2 \\pmod{q} \\xrightarrow{\\text{Preview: Ch. 9 Thm 9.14(2)}} q \\equiv \\pm 1 \\pmod{8}',
         ],
-        note: 'Since $7$ is an $8k - 1$ prime, suppose only finitely many exist, let $P \\ge 7$ be their product, and form $8P^2 - 1 > 1$.\n\nAny prime $q \\mid (8P^2 - 1)$ is odd and satisfies $q \\nmid P$, since $q \\mid P$ would force $q \\mid 1$. From $2(8P^2 - 1) = (4P)^2 - 2$, we get $(4P)^2 \\equiv 2 \\pmod{q}$, which forces $q \\equiv \\pm 1 \\pmod{8}$ (Thm 9.15).\n\nBecause products of $1 \\pmod{8}$ primes remain $1 \\pmod{8}$ while $8P^2 - 1 \\equiv -1 \\pmod{8}$, some prime divisor $q \\mid (8P^2 - 1)$ satisfies $q \\equiv -1 \\pmod{8}$ with $q \\nmid P$, contradicting finiteness.',
+        note: 'Since $7$ is an $8k - 1$ prime, suppose only finitely many exist, let $P \\ge 7$ be their product, and form $8P^2 - 1 > 1$.\n\nAny prime $q \\mid (8P^2 - 1)$ is odd and satisfies $q \\nmid P$, since $q \\mid P$ would force $q \\mid 1$. From $2(8P^2 - 1) = (4P)^2 - 2$, we get $(4P)^2 \\equiv 2 \\pmod{q}$, which forces $q \\equiv \\pm 1 \\pmod{8}$ as a preview of the Second Supplement to Quadratic Reciprocity (proved in Ch. 9, Thm 9.14(2)).\n\nBecause products of $1 \\pmod{8}$ primes remain $1 \\pmod{8}$ while $8P^2 - 1 \\equiv -1 \\pmod{8}$, some prime divisor $q \\mid (8P^2 - 1)$ satisfies $q \\equiv -1 \\pmod{8}$ with $q \\nmid P$, contradicting finiteness.',
         isKeyManipulation: true,
         tag: 'dir-8k7',
         chips: [{ text: '$8P^2 - 1 \\Rightarrow q \\equiv -1 \\pmod{8}$', tone: 'violet', tag: 'dir-8k7' }],
       },
       {
-        label: '4. Full analytic scope and a worked CRT + Dirichlet example',
+        label: '4. Full analytic scope and a CRT preview (Ch. 4)',
         math: [
-          '\\text{Target: } q \\equiv 2 \\pmod{3} \\;\\text{ and }\\; q \\equiv 3 \\pmod{5} \\xrightarrow{\\text{CRT (Thm 4.7)}} q \\equiv 8 \\pmod{15}',
+          '\\text{Target: } q \\equiv 2 \\pmod{3} \\;\\text{ and }\\; q \\equiv 3 \\pmod{5} \\xrightarrow{\\text{Preview: Ch. 4 Thm 4.7}} q \\equiv 8 \\pmod{15}',
           '\\gcd(8, 15) = 1 \\xrightarrow{\\text{Dirichlet}} \\text{infinitely many primes } q = 8 + 15k \\; (23, 53, 83, 113, \\dots)',
         ],
-        note: 'Polynomial Euclid proofs only reach classes with $a^2 \\equiv 1 \\pmod{d}$. Dirichlet’s full proof for arbitrary coprime $(a, d)$ requires analytic Dirichlet series and may be cited directly on Olympiad exams.\n\nPaired with CRT (Thm 4.7), it yields primes in any compatible system. For instance, $q \\equiv 2 \\pmod{3}$ and $q \\equiv 3 \\pmod{5}$ merge into $q \\equiv 8 \\pmod{15}$ with $\\gcd(8, 15) = 1$, giving infinitely many primes $23, 53, 83, 113, \\dots$.',
+        note: 'Polynomial Euclid proofs only reach classes with $a^2 \\equiv 1 \\pmod{d}$. Dirichlet’s full proof for arbitrary coprime $(a, d)$ requires analytic Dirichlet series and may be cited directly on Olympiad exams.\n\nAs a preview of the Chinese Remainder Theorem (proved in Ch. 4, Thm 4.7), pairing Dirichlet with CRT yields primes in any compatible system: $q \\equiv 2 \\pmod{3}$ and $q \\equiv 3 \\pmod{5}$ merge into $q \\equiv 8 \\pmod{15}$ with $\\gcd(8, 15) = 1$, giving infinitely many primes $23, 53, 83, 113, \\dots$.',
         tag: 'dir-crt',
         chips: [{ text: 'Full proof analytic; cite after $\\gcd(a, d) = 1$', tone: 'green', tag: 'dir-crt' }],
       },

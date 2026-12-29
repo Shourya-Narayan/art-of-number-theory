@@ -16,7 +16,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $b > 1$ be an integer. For every positive integer $N$, there exist a unique integer $k \\ge 0$ and unique integers $a_0, a_1, \\dots, a_k$ such that $N = a_k b^k + a_{k-1} b^{k-1} + \\dots + a_1 b + a_0$, where $0 \\le a_i \\le b - 1$ for all $0 \\le i \\le k$, and $a_k \\neq 0$.',
     keyIdea:
-      'Existence follows from repeated Euclidean division by $b$ ($q_i = q_{i+1} b + a_i$) and telescoping; uniqueness bounds $b^k \\le N < b^{k+1}$ to force equal lengths, then cancels the lowest matching digits so $b \\mid (a_{i_0} - a\'_{i_0})$ with $|a_{i_0} - a\'_{i_0}| < b$.',
+      'Existence follows from repeated Euclidean division by $b$ ($q_i = q_{i+1} b + a_i$) and telescoping; uniqueness bounds $b^k \\le N < b^{k+1}$ to force equal lengths $m = k$, then cancels matching lower digits up to the least differing index $r$ so $b \\mid (a_r - c_r)$ with $|a_r - c_r| < b$.',
     steps: [
       {
         label: '1. Existence via repeated Euclidean division',
@@ -42,7 +42,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'b^k \\le a_k b^k \\le N \\le (b - 1)\\sum_{i=0}^{k} b^i = b^{k+1} - 1 < b^{k+1}',
         ],
-        note: 'If $N = \\sum_{i=0}^k a_i b^i = \\sum_{i=0}^{k\'} a\'_i b^i$ with $a_k, a\'_{k\'} \\neq 0$, then $b^{k\'} \\le N < b^{k\'+1}$ as well. If $k\' > k$, then $k\' \\ge k + 1$ forces $N \\ge b^{k\'} \\ge b^{k+1} > N$, a contradiction; symmetrically $k > k\'$ is impossible, so $k\' = k$.',
+        note: 'If $N = \\sum_{i=0}^k a_i b^i = \\sum_{i=0}^m c_i b^i$ with $0 \\le a_i, c_i \\le b - 1$ and $a_k, c_m \\neq 0$, then $b^m \\le N < b^{m+1}$ as well. If $m > k$, then $m \\ge k + 1$ forces $N \\ge b^m \\ge b^{k+1} > N$, a contradiction; symmetrically $k > m$ is impossible, so $m = k$.',
         isKeyManipulation: true,
         tag: 'base-len',
         chips: [{ text: '$b^k \\le N < b^{k+1}$', tone: 'gold', tag: 'base-len' }],
@@ -50,13 +50,13 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '4. Uniqueness of digits at the lowest differing position',
         math: [
-          'a_{i_0} - a\'_{i_0} = b \\sum_{i=i_0+1}^{k} (a\'_i - a_i) b^{i - i_0 - 1} \\implies b \\mid (a_{i_0} - a\'_{i_0})',
-          '0 \\le a_{i_0}, a\'_{i_0} \\le b - 1 \\implies |a_{i_0} - a\'_{i_0}| \\le b - 1 < b \\implies a_{i_0} = a\'_{i_0}',
+          'a_r - c_r = b \\sum_{i=r+1}^{k} (c_i - a_i) b^{i - r - 1} \\implies b \\mid (a_r - c_r)',
+          '0 \\le a_r, c_r \\le b - 1 \\implies |a_r - c_r| \\le b - 1 < b \\implies a_r = c_r',
         ],
-        note: 'Suppose two expansions differ and let $i_0$ be the smallest index with $a_{i_0} \\neq a\'_{i_0}$. Canceling the matched terms $i < i_0$ and dividing by $b^{i_0}$ yields $b \\mid (a_{i_0} - a\'_{i_0})$, contradicting $0 < |a_{i_0} - a\'_{i_0}| < b$; hence $a_i = a\'_i$ for all $0 \\le i \\le k$.',
+        note: 'Suppose the two expansions differ and let $r$ be the smallest index with $a_r \\neq c_r$. Canceling matched terms $i < r$ and dividing by $b^r$ yields $b \\mid (a_r - c_r)$ (with empty sum $0$ if $r = k$), contradicting $0 < |a_r - c_r| < b$; hence $a_i = c_i$ for all $0 \\le i \\le k$.',
         isKeyManipulation: true,
         tag: 'base-uniq',
-        chips: [{ text: '$b \\mid (a_{i_0} - a\'_{i_0}),\\; |a_{i_0} - a\'_{i_0}| < b$', tone: 'violet', tag: 'base-uniq' }],
+        chips: [{ text: '$b \\mid (a_r - c_r),\\; |a_r - c_r| < b$', tone: 'violet', tag: 'base-uniq' }],
       },
     ],
     takeaway:
@@ -190,7 +190,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     source: 'Real Analysis & Base Systems',
     page: 101,
     statement:
-      'Let $b > 1$ be an integer and $x > 0$ be a real number. A **base-$b$ radix expansion** of $x$ is a series $x = \\sum_{i=-\\infty}^{k} a_i b^i = (a_k a_{k-1} \\dots a_0 . a_{-1} a_{-2} a_{-3} \\dots)_b$, where $\\sum_{i=0}^k a_i b^i$ is a nonnegative base-$b$ integer (including $0 = (0)_b$ when $0 < x < 1$) and $a_{-j} \\in \\{0, 1, \\dots, b - 1\\}$ ($j \\ge 1$). The expansion is **terminating** if $a_{-j} = 0$ for all sufficiently large $j$, and **eventually periodic** (with preperiod $t \\ge 0$ and period $L \\ge 1$) if $a_{-(j+L)} = a_{-j}$ for all $j > t$.',
+      'Let $b > 1$ be an integer and $x > 0$ be a real number. A **base-$b$ radix expansion** of $x$ is a series $x = \\sum_{i=-\\infty}^{k} a_i b^i = (a_k a_{k-1} \\dots a_0 . a_{-1} a_{-2} a_{-3} \\dots)_b$, where $\\sum_{i=0}^k a_i b^i$ is a nonnegative base-$b$ integer (including $0 = (0)_b$, e.g., when $0 < x < 1$ or in $1 = (0.\\overline{b - 1})_b$) and $a_{-j} \\in \\{0, 1, \\dots, b - 1\\}$ ($j \\ge 1$). The expansion is **terminating** if $a_{-j} = 0$ for all sufficiently large $j$, and **eventually periodic** (with preperiod $t \\ge 0$ and period $L \\ge 1$) if $a_{-(j+L)} = a_{-j}$ for all $j > t$.',
     keyIdea:
       'Allowing negative powers $b^{-j}$ writes any positive real number as an integer part plus a convergent fractional series in $[0, 1]$, classifying tails by whether they end in zeros or repeat after a finite preperiod.',
     steps: [
@@ -242,7 +242,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     priority: 'both',
     page: 101,
     statement:
-      'Let $b > 1$ be an integer and $x > 0$ be a real number. (a) **Existence**: Every $x > 0$ possesses a base-$b$ radix expansion with integer part $\\lfloor x \\rfloor$ and fractional digits generated from $r_0 = \\{x\\}$ by $a_{-j} = \\lfloor b r_{j-1} \\rfloor$, $r_j = \\{b r_{j-1}\\} = b r_{j-1} - a_{-j} \\in [0, 1)$ ($j = 1, 2, \\dots$). (b) **Uniqueness vs. $b$-adic Ambiguity**: The expansion of $x$ is unique unless $x = m / b^t$ for some $t \\in \\mathbb{Z}_{\\ge 0}$ and $m \\in \\mathbb{Z}_{>0}$, in which case $x$ has exactly two expansions: terminating at a last nonzero digit $a_s > 0$ followed by $0, 0, \\dots$, and non-terminating replacing $a_s$ by $a_s - 1$ followed by an infinite tail of $(b - 1)$\'s. (c) **Rationality and Exact Period Lengths**: $x > 0$ has an eventually periodic base-$b$ expansion iff $x \\in \\mathbb{Q}$. If $\\{x\\} = 0$ ($x \\in \\mathbb{Z}_{>0}$), the fractional part terminates immediately with $q = 1$; otherwise write $\\{x\\} = p/q$ in lowest terms ($\\gcd(p, q) = 1$, $0 < p < q$) and factor $q = q_0 q_1$ where every prime divisor of $q_0$ divides $b$ and $\\gcd(q_1, b) = 1$: the greedy expansion from (a) terminates iff $q_1 = 1$; if $q_1 > 1$, the minimal preperiod is the least $t \\ge 0$ with $q_0 \\mid b^t$, and the minimal period length is $L = \\operatorname{ord}_{q_1}(b)$, the least positive integer $L$ such that $q_1 \\mid (b^L - 1)$.',
+      'Let $b > 1$ be an integer and $x > 0$ be a real number. (a) **Existence**: Every $x > 0$ possesses a base-$b$ radix expansion with integer part $\\lfloor x \\rfloor$ and fractional digits generated from $r_0 = \\{x\\}$ by $a_{-j} = \\lfloor b r_{j-1} \\rfloor$, $r_j = \\{b r_{j-1}\\} = b r_{j-1} - a_{-j} \\in [0, 1)$ ($j = 1, 2, \\dots$). (b) **Uniqueness vs. $b$-adic Ambiguity**: The expansion of $x$ is unique unless $x = m / b^t$ for some $t \\in \\mathbb{Z}_{\\ge 0}$ and $m \\in \\mathbb{Z}_{>0}$, in which case $x$ has exactly two expansions: terminating at a last nonzero digit $a_s > 0$ followed by $0, 0, \\dots$, and non-terminating replacing $a_s$ by $a_s - 1$ (dropping a leading zero if $s = k > 0$ and $a_s = 1$) followed by an infinite tail of $(b - 1)$\'s. (c) **Rationality and Exact Period Lengths**: $x > 0$ has an eventually periodic base-$b$ expansion iff $x \\in \\mathbb{Q}$. If $\\{x\\} = 0$ ($x \\in \\mathbb{Z}_{>0}$), the fractional part terminates immediately with $q = 1$; otherwise write $\\{x\\} = p/q$ in lowest terms ($\\gcd(p, q) = 1$, $0 < p < q$) and factor $q = q_0 q_1$ where every prime divisor of $q_0$ divides $b$ and $\\gcd(q_1, b) = 1$: the greedy expansion from (a) terminates iff $q_1 = 1$; if $q_1 > 1$, the minimal preperiod is the least $t \\ge 0$ with $q_0 \\mid b^t$, and the minimal period length is $L = \\operatorname{ord}_{q_1}(b)$, the least positive integer $L$ such that $q_1 \\mid (b^L - 1)$.',
     keyIdea:
       'Greedy extraction $r_j = \\{b r_{j-1}\\}$ avoids an infinite tail of $(b - 1)$s, and non-uniqueness arises only when the tail bound $\\sum (b - 1)b^{-j} \\le 1$ is tight at every term.\n\nFor a rational $p/q$, tracking the remainders $b^j p \\bmod q$ determines the exact preperiod $t$ and period $\\operatorname{ord}_{q_1}(b)$.',
     whyItWorks:
@@ -261,21 +261,21 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Tail saturation forces dual b-adic expansions',
         math: [
-          '1 \\le a_s - a\'_s = \\sum_{j=1}^{\\infty} (a\'_{s-j} - a_{s-j}) b^{-j} \\le \\sum_{j=1}^{\\infty} (b - 1) b^{-j} = 1',
+          '1 \\le a_s - c_s = \\sum_{j=1}^{\\infty} (c_{s-j} - a_{s-j}) b^{-j} \\le \\sum_{j=1}^{\\infty} (b - 1) b^{-j} = 1',
         ],
-        note: 'Pad the shorter integer part with leading zeros and let $s$ be the largest differing index between two expansions $a_j$ and $a\'_j$, with $a_s > a\'_s$. Equality must hold at every term, forcing $a_s - a\'_s = 1$, $a\'_{s-j} = b - 1$, and $a_{s-j} = 0$ for all $j \\ge 1$.\n\nThus $x = m / b^{\\max(0, -s)}$ is a positive $b$-adic rational, allowing at most one terminating expansion and one $(b - 1)$-tail expansion. Conversely, every $m/b^t$ admits both expansions via $\\sum_{j=1}^\\infty (b - 1)b^{-j} = 1$.',
+        note: 'Pad the shorter integer part with leading zeros and let $s$ be the largest differing index between two expansions $(a_j)$ and $(c_j)$, with $a_s > c_s$. Equality must hold at every term, forcing $a_s - c_s = 1$, $c_{s-j} = b - 1$, and $a_{s-j} = 0$ for all $j \\ge 1$.\n\nThus $x = m / b^{\\max(0, -s)}$ is a positive $b$-adic rational, and since any two distinct expansions must consist of one terminating expansion and one $(b - 1)$-tail expansion, $x$ has at most two. Conversely, every $m/b^t$ admits both via $\\sum_{j=1}^\\infty (b - 1)b^{-j} = 1$.',
         isKeyManipulation: true,
         tag: 'rad-dual',
-        chips: [{ text: '$a_s - a\'_s = 1$, tail of $(b-1)$\'s', tone: 'gold', tag: 'rad-dual' }],
+        chips: [{ text: '$a_s - c_s = 1$, tail of $(b-1)$\'s', tone: 'gold', tag: 'rad-dual' }],
       },
       {
         label: '3. Eventual periodicity implies rationality',
         math: [
-          '\\{x\\} = \\frac{m_1}{b^t} + \\frac{m_2}{b^t (b^L - 1)} \\in \\mathbb{Q}, \\qquad m_1 = \\sum_{j=1}^{t} a_{-j} b^{t-j}, \\quad m_2 = \\sum_{j=1}^{L} a_{-(t+j)} b^{L-j}',
+          'x = I + \\frac{m_1}{b^t} + \\frac{m_2}{b^t (b^L - 1)} \\in \\mathbb{Q}, \\qquad I = \\sum_{i=0}^{k} a_i b^i,\\quad m_1 = \\sum_{j=1}^{t} a_{-j} b^{t-j}, \\quad m_2 = \\sum_{j=1}^{L} a_{-(t+j)} b^{L-j}',
         ],
-        note: 'Summing the repeating tail as a geometric series writes $\\{x\\}$ explicitly as a quotient of integers, so $x = \\lfloor x \\rfloor + \\{x\\}$ is rational.',
+        note: 'Summing the repeating tail as a geometric series writes $x$ directly as a rational number (even when $x \\in \\mathbb{Z}_{>0}$ is represented with a tail of $(b - 1)$s, where $I = x - 1$ and the tail sums to $1$).',
         tag: 'rad-geom',
-        chips: [{ text: '$\\{x\\} = \\frac{m_1}{b^t} + \\frac{m_2}{b^t(b^L - 1)}$', tone: 'green', tag: 'rad-geom' }],
+        chips: [{ text: '$x = I + \\frac{m_1}{b^t} + \\frac{m_2}{b^t(b^L - 1)}$', tone: 'green', tag: 'rad-geom' }],
       },
       {
         label: '4. Splitting q = q₀q₁ and multiplicative order modulo q₁',
@@ -283,7 +283,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           'q = q_0 q_1 \\quad (\\gcd(q_1, b) = 1,\\text{ every prime dividing } q_0 \\text{ divides } b), \\qquad p_j := q r_j \\in \\{0, \\dots, q - 1\\},\\; p_j \\equiv b^j p \\pmod{q}',
           'q_1 \\mid (b^{j_2} - b^{j_1}) = b^{j_1}(b^{j_2 - j_1} - 1) \\xrightarrow{\\text{Thm 1.8(d)}} q_1 \\mid (b^{j_2 - j_1} - 1) \\implies L = \\operatorname{ord}_{q_1}(b) \\text{ exists}',
         ],
-        note: 'Inductively, $p_j = q r_j$ is the unique remainder of $b^j p$ modulo $q$. When $q_1 = 1$, every prime dividing $q = q_0$ divides $b$, so $q_0 \\mid b^t$ for a least $t \\ge 0$, giving $r_t = 0$.\n\nWhen $q_1 > 1$, Pigeonhole on $1, b, \\dots, b^{q_1}$ modulo $q_1$ gives $0 \\le j_1 < j_2 \\le q_1$ with $q_1 \\mid b^{j_1}(b^{j_2 - j_1} - 1)$. Since $\\gcd(q_1, b^{j_1}) = 1$, Theorem 1.8(d) gives $q_1 \\mid (b^{j_2 - j_1} - 1)$, so a least positive $L = \\operatorname{ord}_{q_1}(b)$ exists.',
+        note: 'If $\\{x\\} = 0$, then $r_j = 0$ for all $j \\ge 0$ and the tail terminates immediately. Otherwise write $\\{x\\} = p/q$ in lowest terms ($0 < p < q$): inductively $p_j = q r_j$ is the remainder of $b^j p$ modulo $q$, so $r_j = 0 \\iff q_0 q_1 \\mid b^j p \\iff q_0 q_1 \\mid b^j$.\n\nSince $\\gcd(q_1, b^j) = 1$, $r_j = 0$ occurs for some $j$ iff $q_1 = 1$ (at the least $t \\ge 0$ with $q_0 \\mid b^t$). When $q_1 > 1$, Pigeonhole on $1, b, \\dots, b^{q_1} \\pmod{q_1}$ and Theorem 1.8(d) yield $q_1 \\mid (b^{j_2 - j_1} - 1)$, so a least positive $L = \\operatorname{ord}_{q_1}(b)$ exists.',
         isKeyManipulation: true,
         tag: 'rad-ord',
         chips: [{ text: '$L = \\operatorname{ord}_{q_1}(b)$', tone: 'violet', tag: 'rad-ord' }],
@@ -294,13 +294,13 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           'a_{-(j+L_0)} = a_{-j} \\;(\\forall j > t_0) \\iff r_{j+L_0} = (0.a_{-(j+L_0+1)} a_{-(j+L_0+2)}\\dots)_b = r_j \\;(\\forall j \\ge t_0)',
           'r_{j+L_0} = r_j \\iff q_0 q_1 \\mid b^j (b^{L_0} - 1) p \\iff \\bigl(q_0 \\mid b^j \\;\\text{ and }\\; q_1 \\mid (b^{L_0} - 1)\\bigr) \\iff \\bigl(j \\ge t \\;\\text{ and }\\; L \\mid L_0\\bigr)',
         ],
-        note: 'Equality $r_{j+L_0} = r_j$ forces the digits $a_{-(j+1)} = \\lfloor b r_j \\rfloor$ to repeat, and conversely periodic digits force equal tails $r_{j+L_0} = r_j$ for all $j \\ge t_0$. This remainder match is equivalent to $q_0 q_1 \\mid b^j(b^{L_0} - 1)p$.\n\nEvery prime dividing $q_0$ divides $b$ and therefore cannot divide $b^{L_0} - 1$, so $\\gcd(q_0, b^{L_0} - 1) = 1$, alongside $\\gcd(p, q_0 q_1) = \\gcd(q_0, q_1) = \\gcd(q_1, b^j) = 1$.\n\nBy Theorem 1.8(c)–(d), the divisibility splits cleanly into $q_0 \\mid b^j$, which means $j \\ge t$, and $q_1 \\mid (b^{L_0} - 1)$, which means $L \\mid L_0$. This proves simultaneously that $t$ and $L$ are minimal.',
+        note: 'For $q_1 > 1$, equality $r_{j+L_0} = r_j$ forces the greedy digits $a_{-(j+1)} = \\lfloor b r_j \\rfloor$ to repeat, and conversely periodic digits force equal tails $r_{j+L_0} = r_j$ for all $j \\ge t_0$. This remainder match is equivalent to $q_0 q_1 \\mid b^j(b^{L_0} - 1)p$.\n\nEvery prime dividing $q_0$ divides $b$ and cannot divide $b^{L_0} - 1$, so $\\gcd(q_0, b^{L_0} - 1) = 1$, alongside $\\gcd(p, q_0 q_1) = \\gcd(q_0, q_1) = \\gcd(q_1, b^j) = 1$. By Theorem 1.8(c)–(d), this splits into $q_0 \\mid b^j$ (i.e., $j \\ge t$) and $q_1 \\mid (b^{L_0} - 1)$.\n\nIf $q_1 \\mid (b^{L_0} - 1)$, then $q_1 \\mid \\gcd(b^{L_0} - 1, b^L - 1) = b^{\\gcd(L_0, L)} - 1$ by Lemma 1.17, so minimality of $L$ forces $L \\mid L_0$ (and conversely $L \\mid L_0 \\implies (b^L - 1) \\mid (b^{L_0} - 1)$). Hence $t$ and $L$ are minimal.',
         tag: 'rad-min',
         chips: [{ text: '$q_0 \\mid b^t,\\; q_1 \\mid (b^L - 1)$', tone: 'gold', tag: 'rad-min' }],
       },
     ],
     takeaway:
-      'Factoring a reduced denominator into its $b$-smooth part $q_0$ and $b$-coprime part $q_1$ determines the entire digit structure: termination occurs if and only if $q_1 = 1$, with preperiod $t = \\min\\{t : q_0 \\mid b^t\\}$ and period $L = \\operatorname{ord}_{q_1}(b)$.',
+      'Factoring a reduced denominator into its $b$-smooth part $q_0$ and $b$-coprime part $q_1$ determines the entire digit structure: termination occurs if and only if $q_1 = 1$, with preperiod $t = \\min\\{k \\ge 0 : q_0 \\mid b^k\\}$ and period $L = \\operatorname{ord}_{q_1}(b)$ when $q_1 > 1$.',
     pitfall:
       'A $b$-adic rational $m/b^t$ admits two valid expansions: one terminating and one ending in repeated $(b - 1)$s (for instance, $0.5 = 0.4\\overline{9}$). In problems about specific digits (such as Problem L2.9), check whether the dual expansion affects the answer.',
     relations: [
@@ -605,7 +605,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     takeaway:
       'Keep $1001 = 7 \\cdot 11 \\cdot 13$ and $999 = 27 \\cdot 37$ close at hand: converting to $3$-digit blocks reduces large decimal numbers modulo all five primes in one line.',
     pitfall:
-      'In the $11$ and $1001$ rules, the rightmost digit or block $B_0$ must carry $+1$; flipping the signs negates the remainder. Also match the tail length to the exponent: $4 \\mid 16$ does not imply $8 \\mid 116$, since $8 = 2^3$ depends on the last three digits.',
+      'In the $11$ and $1001$ rules, the rightmost digit or block $B_0$ must carry $+1$; flipping the signs negates the remainder. Also match the tail length to the exponent: $8 \\mid 16$ does not imply $8 \\mid 116$, since $8 = 2^3$ depends on the last three digits.',
     relations: [
       { kind: 'requires', target: '3/thm-3.7' },
     ],
@@ -698,19 +698,23 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Legendre prime-base valuation identity',
-        whyMove: 'Expand $n = \\sum_{i \\ge 0} n_i p^i$ inside Legendre’s sum $\\sum_{k \\ge 1} \\lfloor n/p^k \\rfloor$ so the floor trims the lower digits cleanly, then swap the order of summation.',
+        whyMove: 'Count factors of $p$ in $n!$ directly by tallying multiples of $p^k$ up to $n$, expand $n = \\sum_{i \\ge 0} n_i p^i$ so the floor trims lower digits cleanly, and swap the order of summation.',
         lines: [
           {
+            math: 'v_p(n!) = \\sum_{m=1}^{n} v_p(m) = \\sum_{k \\ge 1} \\#\\{1 \\le m \\le n : p^k \\mid m\\} = \\sum_{k \\ge 1} \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor',
+            reason: 'By additivity of $v_p$ (Thm 2.13(1)), each $m \\in \\{1, \\dots, n\\}$ contributes $1$ at every level $1 \\le k \\le v_p(m)$, and $\\lfloor n/p^k \\rfloor$ counts multiples of $p^k$ up to $n$ (generalized via layer-cake double counting later in Ch. 8, Thm 8.5).',
+          },
+          {
             math: '\\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\sum_{i \\ge k} n_i p^{i-k} \\qquad \\left(\\text{since } 0 \\le \\sum_{i=0}^{k-1} n_i p^{i-k} \\le 1 - p^{-k} < 1\\right)',
-            reason: 'Dividing $n$ by $p^k$ puts digits $i < k$ strictly inside $[0, 1)$, so taking the floor drops them cleanly.',
+            reason: 'Writing $n = \\sum_{i \\ge 0} n_i p^i$ puts digits $i < k$ strictly inside $[0, 1)$ after dividing by $p^k$, so the floor drops them cleanly.',
           },
           {
-            math: 'v_p(n!) = \\sum_{k \\ge 1} \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\sum_{k \\ge 1} \\sum_{i \\ge k} n_i p^{i-k} = \\sum_{i \\ge 1} n_i \\sum_{k=1}^{i} p^{i-k}',
-            reason: 'Each integer in $\\{1, \\dots, n\\}$ contributes $1$ to $\\lfloor n/p^k \\rfloor$ for every power $p^k$ dividing it (Thm 8.5); swapping $1 \\le k \\le i$ isolates a geometric sum.',
+            math: 'v_p(n!) = \\sum_{k \\ge 1} \\sum_{i \\ge k} n_i p^{i-k} = \\sum_{i \\ge 1} n_i \\sum_{k=1}^{i} p^{i-k} = \\sum_{i \\ge 0} n_i \\frac{p^i - 1}{p - 1}',
+            reason: 'Swapping the finite double sum over $1 \\le k \\le i$ evaluates the geometric sum $(p^i - 1)/(p - 1)$ (both sides vanish at $i = 0$).',
           },
           {
-            math: 'v_p(n!) = \\sum_{i \\ge 0} n_i \\frac{p^i - 1}{p - 1} = \\frac{1}{p - 1}\\left(\\sum_{i \\ge 0} n_i p^i - \\sum_{i \\ge 0} n_i\\right) = \\frac{n - S_p(n)}{p - 1}',
-            reason: 'Summing $\\sum_{k=1}^i p^{i-k} = (p^i - 1)/(p - 1)$ (including $i = 0$ where both sides are $0$) proves part (d).',
+            math: 'v_p(n!) = \\frac{1}{p - 1}\\left(\\sum_{i \\ge 0} n_i p^i - \\sum_{i \\ge 0} n_i\\right) = \\frac{n - S_p(n)}{p - 1}',
+            reason: 'Splitting the sum recovers $n$ and $S_p(n)$, proving part (d) (with $v_p(0!) = 0 = (0 - 0)/(p - 1)$ at $n = 0$).',
             highlight: true,
           },
         ],
@@ -718,7 +722,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           'v_p(n!) = \\sum_{k \\ge 1} \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\sum_{k \\ge 1} \\sum_{i \\ge k} n_i p^{i-k} = \\sum_{i \\ge 1} n_i \\sum_{k=1}^{i} p^{i-k}',
           'v_p(n!) = \\sum_{i \\ge 0} n_i \\frac{p^i - 1}{p - 1} = \\frac{n - S_p(n)}{p - 1}',
         ],
-        note: 'For $n = 0$, both sides equal $0$ since $0! = 1$. For $n \\ge 1$, counting multiples of each power $p^k$ up to $n$ yields Legendre\'s formula $v_p(n!) = \\sum_{k \\ge 1} \\lfloor n/p^k \\rfloor$ (proved formally in Thm 8.5).\n\nWriting $n = \\sum_{i \\ge 0} n_i p^i$, the lower tail satisfies $\\sum_{i=0}^{k-1} n_i p^{i-k} \\le \\sum_{i=0}^{k-1}(p-1)p^{i-k} = 1 - p^{-k} < 1$. Taking the floor drops this tail, and swapping sums evaluates $\\sum_{k=1}^i p^{i-k} = (p^i - 1)/(p - 1)$.',
+        note: 'For $n = 0$, both sides equal $0$ since $0! = 1$. For $n \\ge 1$, among $1, \\dots, n$, exactly $\\lfloor n/p^k \\rfloor$ integers are divisible by $p^k$, contributing one factor of $p$ at each level $k \\ge 1$, which gives $v_p(n!) = \\sum_{k \\ge 1} \\lfloor n/p^k \\rfloor$ (generalized via layer-cake double counting later in Ch. 8, Thm 8.5).\n\nExpanding $n = \\sum_{i \\ge 0} n_i p^i$, the lower tail satisfies $\\sum_{i=0}^{k-1} n_i p^{i-k} \\le \\sum_{i=0}^{k-1}(p-1)p^{i-k} = 1 - p^{-k} < 1$, so the floor drops it cleanly and swapping sums yields $(n - S_p(n))/(p - 1)$.',
         isKeyManipulation: true,
         tag: 'ds-leg',
         chips: [{ text: '$v_p(n!) = \\frac{n - S_p(n)}{p - 1}$', tone: 'violet', tag: 'ds-leg' }],
@@ -963,7 +967,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '4. Order criterion for primes p ∉ {2, 3, 5} and coprime k',
         math: [
-          '\\gcd(p, 9) = 1 \\implies p \\mid R_n \\iff p \\mid (10^n - 1); \\qquad L := \\operatorname{ord}_p(10)',
+          '\\gcd(p, 9) = 1 \\implies \\bigl(p \\mid R_n \\iff p \\mid (10^n - 1)\\bigr), \\qquad L = \\operatorname{ord}_p(10)',
           'p \\mid R_n \\;\\land\\; p \\mid R_L \\implies p \\mid \\gcd(R_n, R_L) = R_{\\gcd(n, L)} \\implies \\gcd(n, L) = L \\iff L \\mid n',
           '\\gcd(9k, 10) = 1 \\xrightarrow{\\text{Thm 3.5}} L = \\operatorname{ord}_{9k}(10) \\implies 9k \\mid (10^L - 1) \\mid (10^{mL} - 1) \\implies k \\mid R_{mL}',
         ],
@@ -1023,13 +1027,13 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Uniqueness of length and coefficients',
         math: [
-          'm! \\le N < (m + 1)! \\; \\text{and} \\; (m\')! \\le N < (m\' + 1)! \\implies m = m\'',
-          'i_0! \\le (f_{i_0} - f\'_{i_0})\\, i_0! = \\sum_{i=1}^{i_0 - 1} (f\'_i - f_i)\\, i! \\le \\sum_{i=1}^{i_0 - 1} i \\cdot i! = i_0! - 1 < i_0!',
+          'm! \\le N < (m + 1)! \\; \\text{and} \\; r! \\le N < (r + 1)! \\implies r = m',
+          'k! \\le (f_k - g_k)\\, k! = \\sum_{i=1}^{k - 1} (g_i - f_i)\\, i! \\le \\sum_{i=1}^{k - 1} i \\cdot i! = k! - 1 < k!',
         ],
-        note: 'The bound $m! \\le N < (m + 1)!$ fixes the top index $m$. Suppose two expansions $f_i$ and $f\'_i$ differed, and cancel all terms above their largest differing index $i_0$, where $f_{i_0} > f\'_{i_0}$ by symmetry.\n\nThis gives $i_0! \\le (f_{i_0} - f\'_{i_0})\\, i_0! \\le i_0! - 1$, where the right-hand sum is empty and equals $0$ when $i_0 = 1$, a contradiction. For example, $15 = 2 \\cdot 3! + 1 \\cdot 2! + 1 \\cdot 1!$.',
+        note: 'The bound $m! \\le N < (m + 1)!$ fixes the top index $m$ uniquely. Suppose two expansions $\\sum_{i=1}^m f_i \\cdot i!$ and $\\sum_{i=1}^m g_i \\cdot i!$ differed, and cancel all terms above their largest differing index $k$, with $f_k > g_k$ by symmetry.\n\nThis gives $k! \\le (f_k - g_k)\\, k! \\le k! - 1$ (where the right-hand sum is empty and equals $0$ when $k = 1$), a contradiction. For example, $15 = 2 \\cdot 3! + 1 \\cdot 2! + 1 \\cdot 1!$.',
         isKeyManipulation: true,
         tag: 'fact-uniq',
-        chips: [{ text: '$i_0! \\le i_0! - 1$ (Contradiction)', tone: 'violet', tag: 'fact-uniq' }],
+        chips: [{ text: '$k! \\le k! - 1$ (Contradiction)', tone: 'violet', tag: 'fact-uniq' }],
       },
     ],
     takeaway:
@@ -1056,7 +1060,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Every positive rational number $q \\in \\mathbb{Q}_{>0}$ can be expressed uniquely as a finite sum $q = a_1 + \\frac{a_2}{2!} + \\frac{a_3}{3!} + \\dots + \\frac{a_n}{n!}$, where $a_1 \\in \\mathbb{Z}_{\\ge 0}$, $a_k \\in \\mathbb{Z}$ satisfies $0 \\le a_k \\le k - 1$ for every $2 \\le k \\le n$, and either $n = 1$ (if $q \\in \\mathbb{Z}_{>0}$) or $a_n \\neq 0$ (if $q \\notin \\mathbb{Z}_{>0}$).',
     keyIdea:
-      'Greedy extraction $a_k = \\lfloor k r_{k-1} \\rfloor$ terminates by step $d$ (where $d q \\in \\mathbb{Z}$) because clearing denominators with $d!$ forces $r_d \\in \\mathbb{Z} \\cap [0, 1) = \\{0\\}$. Uniqueness follows from the telescoping tail bound $\\sum_{k=k_0}^n \\frac{k-1}{k!} = \\frac{1}{(k_0-1)!} - \\frac{1}{n!} < \\frac{1}{(k_0-1)!}$.',
+      'Greedy extraction $a_k = \\lfloor k r_{k-1} \\rfloor$ terminates by step $d$ (where $d q \\in \\mathbb{Z}$) because clearing denominators with $d!$ forces $r_d \\in \\mathbb{Z} \\cap [0, 1) = \\{0\\}$. Uniqueness follows from the telescoping tail bound $\\sum_{k=j}^n \\frac{k-1}{k!} = \\frac{1}{(j-1)!} - \\frac{1}{n!} < \\frac{1}{(j-1)!}$.',
     steps: [
       {
         label: '1. Greedy recursion for positive rational q',
@@ -1081,22 +1085,22 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Telescoping upper bound on fractional tails',
         math: [
-          '0 \\le \\sum_{k=k_0}^{n} \\frac{a_k}{k!} \\le \\sum_{k=k_0}^{n} \\frac{k - 1}{k!} = \\sum_{k=k_0}^{n} \\left(\\frac{1}{(k - 1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(k_0 - 1)!} - \\frac{1}{n!} < \\frac{1}{(k_0 - 1)!}',
+          '0 \\le \\sum_{k=j}^{n} \\frac{a_k}{k!} \\le \\sum_{k=j}^{n} \\frac{k - 1}{k!} = \\sum_{k=j}^{n} \\left(\\frac{1}{(k - 1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(j - 1)!} - \\frac{1}{n!} < \\frac{1}{(j - 1)!}',
         ],
-        note: 'Pad two putative expansions $a_k$ and $a\'_k$ with trailing zeros to a common length $n \\ge 1$. Using $\\frac{k - 1}{k!} = \\frac{1}{(k - 1)!} - \\frac{1}{k!}$, every tail starting at index $k_0 \\ge 2$ is bounded strictly below $1/(k_0 - 1)!$.',
+        note: 'Pad two putative expansions $(a_k)$ and $(c_k)$ with trailing zeros to a common length $n \\ge 1$. Using $\\frac{k - 1}{k!} = \\frac{1}{(k - 1)!} - \\frac{1}{k!}$, every tail starting at index $j \\ge 2$ is bounded strictly below $1/(j - 1)!$.',
         isKeyManipulation: true,
         tag: 'qfact-tail',
-        chips: [{ text: '$\\sum_{k=k_0}^n \\frac{k-1}{k!} < \\frac{1}{(k_0-1)!}$', tone: 'violet', tag: 'qfact-tail' }],
+        chips: [{ text: '$\\sum_{k=j}^n \\frac{k-1}{k!} < \\frac{1}{(j-1)!}$', tone: 'violet', tag: 'qfact-tail' }],
       },
       {
         label: '4. Term-by-term uniqueness by floor extraction',
         math: [
-          'a_{k_0} + k_0! \\sum_{k=k_0+1}^{n} \\frac{a_k}{k!} = a\'_{k_0} + k_0! \\sum_{k=k_0+1}^{n} \\frac{a\'_k}{k!}',
-          '0 \\le k_0! \\sum_{k=k_0+1}^{n} \\frac{a_k}{k!} < 1 \\implies a_{k_0} = a\'_{k_0} \\quad (\\forall k_0 \\ge 1)',
+          'a_j + j! \\sum_{k=j+1}^{n} \\frac{a_k}{k!} = c_j + j! \\sum_{k=j+1}^{n} \\frac{c_k}{k!}',
+          '0 \\le j! \\sum_{k=j+1}^{n} \\frac{a_k}{k!} < 1 \\implies a_j = c_j \\quad (\\forall\\, 1 \\le j \\le n)',
         ],
-        note: 'Setting $k_0 = 2$ in Step 3 puts both fractional tails in $[0, 1)$, forcing $a_1 = \\lfloor q \\rfloor = a\'_1$. Inductively canceling matched prefixes and multiplying by $k_0!$ traps both remaining sums in $[0, 1)$, so taking floors forces $a_{k_0} = a\'_{k_0}$ for all $k_0$, and banning trailing zeros fixes $n$.',
+        note: 'Setting $j = 2$ in Step 3 puts both fractional tails in $[0, 1)$, forcing $a_1 = \\lfloor q \\rfloor = c_1$. Inductively canceling matched prefixes and multiplying by $j!$ traps both remaining sums in $[0, 1)$, so taking floors forces $a_j = c_j$ for all $j$, and banning trailing zeros fixes $n$.',
         tag: 'qfact-uniq',
-        chips: [{ text: 'Multiply by $k_0!$ and take floors', tone: 'green', tag: 'qfact-uniq' }],
+        chips: [{ text: 'Multiply by $j!$ and take floors', tone: 'green', tag: 'qfact-uniq' }],
       },
     ],
     takeaway:
@@ -1138,7 +1142,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           '\\text{Even top } k \\ge 2:\\quad F_2 + F_4 + \\dots + F_k = (F_3 - F_1) + (F_5 - F_3) + \\dots + (F_{k+1} - F_{k-1}) = F_{k+1} - 1 < F_{k+1}',
           '\\text{Odd top } k \\ge 3:\\quad F_3 + F_5 + \\dots + F_k = (F_4 - F_2) + (F_6 - F_4) + \\dots + (F_{k+1} - F_{k-1}) = F_{k+1} - 1 < F_{k+1}',
         ],
-        note: 'Rewriting $F_n = F_{n+1} - F_{n-1}$ telescopes both $F_2 + F_4 + \\dots + F_k$ (even $k$) and $F_3 + F_5 + \\dots + F_k$ (odd $k$) to $F_{k+1} - 1$ (using $F_1 = F_2 = 1$). Therefore any sum of distinct non-consecutive Fibonacci numbers with top index at most $k$ is strictly less than $F_{k+1}$.',
+        note: 'Rewriting $F_n = F_{n+1} - F_{n-1}$ telescopes both $F_2 + F_4 + \\dots + F_k$ (even $k$) and $F_3 + F_5 + \\dots + F_k$ (odd $k$) to $F_{k+1} - 1$ (using $F_1 = F_2 = 1$). Any non-consecutive sum $F_{m_1} + \\dots + F_{m_s}$ with $m_s \\le k$ satisfies $m_{s-t} \\le k - 2t$, so monotonicity of $(F_n)_{n \\ge 2}$ bounds it strictly below $F_{k+1}$.',
         isKeyManipulation: true,
         tag: 'zeck-bound',
         chips: [{ text: '$\\sum F_{k-2j} \\le F_{k+1} - 1 < F_{k+1}$', tone: 'blue', tag: 'zeck-bound' }],
@@ -1146,12 +1150,12 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Uniqueness by canceling common terms',
         math: [
-          '\\text{Cancel common terms} \\implies N\' = \\sum_{j=1}^{r} F_{k_j} = \\sum_{j=1}^{r\'} F_{k\'_j} > 0 \\quad (k_r > k\'_{r\'})',
-          'N\' \\ge F_{k_r} \\ge F_{k\'_{r\'} + 1} > \\sum_{j=1}^{r\'} F_{k\'_j} = N\' \\quad (\\text{contradiction})',
+          '\\text{Cancel common terms} \\implies N\' = \\sum_{j=1}^{r} F_{k_j} = \\sum_{j=1}^{s} F_{m_j} > 0 \\quad (k_r > m_s)',
+          'N\' \\ge F_{k_r} \\ge F_{m_s + 1} > \\sum_{j=1}^{s} F_{m_j} = N\' \\quad (\\text{contradiction})',
         ],
-        note: 'Suppose $N$ has two distinct Zeckendorf expansions and cancel all Fibonacci terms common to both sides. Because every $F_k \\ge 1$, neither reduced sum can be empty, so both equal a positive integer $N\'$ with disjoint index sets.\n\nLet $F_{k_r}$ and $F_{k\'_{r\'}}$ be their largest remaining terms, with $k_r > k\'_{r\'}$ by symmetry. Then $N\' \\ge F_{k_r} \\ge F_{k\'_{r\'}+1}$, whereas Step 2 bounds the other sum strictly below $F_{k\'_{r\'}+1}$, giving a contradiction.',
+        note: 'Suppose $N$ has two distinct Zeckendorf expansions and cancel all Fibonacci terms common to both sides. Because every $F_k \\ge 1$, neither reduced sum can be empty, so both equal a positive integer $N\'$ with disjoint index sets.\n\nLet $F_{k_r}$ and $F_{m_s}$ be their largest remaining terms, with $k_r > m_s$ by symmetry. Then $N\' \\ge F_{k_r} \\ge F_{m_s + 1}$, whereas Step 2 bounds $\\sum_{j=1}^s F_{m_j}$ strictly below $F_{m_s + 1}$, giving a contradiction.',
         tag: 'zeck-uniq',
-        chips: [{ text: '$F_{k_r} \\ge F_{k\'_{r\'}+1} > \\text{other sum}$', tone: 'violet', tag: 'zeck-uniq' }],
+        chips: [{ text: '$F_{k_r} \\ge F_{m_s+1} > \\text{other sum}$', tone: 'violet', tag: 'zeck-uniq' }],
       },
       {
         label: '4. Example: Zeckendorf expansion of 100',

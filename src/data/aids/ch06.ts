@@ -219,7 +219,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '$q$ must equal $7$',
       ],
       answerIndex: 0,
-      explanation: 'Since $2^7 \\equiv 1 \\pmod{q}$ and $2 \\not\\equiv 1 \\pmod{q}$, the order $\\operatorname{ord}_q(2)$ divides the prime $7$ and therefore equals $7$. By Fermat’s Little Theorem $7 \\mid (q - 1)$, and since $q$ is odd, $14 \\mid (q - 1)$.',
+      explanation: 'Since $2^7 \\equiv 1 \\pmod{q}$ and $2 \\not\\equiv 1 \\pmod{q}$ (as $q \\ge 3$ is odd), Fermat’s Little Theorem and Bézout’s Identity (or Lemma 6.6(2)) force $7 \\mid (q - 1)$, matching $\\operatorname{ord}_q(2) = 7$; since $q$ is odd, $14 \\mid (q - 1)$.',
     },
   },
   '6/thm-6.7': {

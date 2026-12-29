@@ -104,7 +104,7 @@ export const CH06_BRIDGES: ProofItemData[] = [
         math: [
           '\\text{Step A: Confirm both } f \\text{ and } g \\text{ are multiplicative} \\quad\\longrightarrow\\quad \\text{Step B: Check } f(p^k) = g(p^k)',
         ],
-        note: 'This two-step template proves Gauss’s identity $\\sum_{d \\mid n} \\varphi(d) = n$, Liouville’s cube identity, and Jacobi’s normalized two-square count by checking $p^k$ for every prime $p$ and $k \\ge 1$.\n\nNotice the normalization $f(1) = g(1) = 1$: any unnormalized count (such as the raw two-square count, which equals $4$ at $n = 1$) must be divided by its value at $1$ before multiplicativity applies.',
+        note: 'This two-step template proves Gauss’s identity $\\sum_{d \\mid n} \\varphi(d) = n$, Liouville’s cube identity $\\sum_{d \\mid n} \\tau(d)^3 = \\bigl(\\sum_{d \\mid n} \\tau(d)\\bigr)^2$, and Jacobi’s normalized two-square count by checking $p^k$ for every prime $p$ and $k \\ge 1$.\n\nNotice the normalization $f(1) = g(1) = 1$: any unnormalized count (such as the raw two-square count, which equals $4$ at $n = 1$) must be divided by its value at $1$ before multiplicativity applies.',
         tag: 'b60-rec',
         chips: [{ text: 'Check multiplicative, then test $p^k$', tone: 'green', tag: 'b60-rec' }],
       },
@@ -208,7 +208,7 @@ export const CH06_BRIDGES: ProofItemData[] = [
         whyMove: 'Write $F(n) = \\sum_{d \\mid n} f(d)$ as the Dirichlet product $F = f * \\mathbf{1}$ so convolving both sides with $\\mu = \\mathbf{1}^{-1}$ isolates $f$ in one step.',
         lines: [
           {
-            math: 'F(n) = \\sum_{d \\mid n} f(d) \\; (\\forall\\, n) \\iff F = f * \\mathbf{1}',
+            math: 'F(n) = \\sum_{d \\mid n} f(d) \\; (\\forall\\, n \\in \\mathbb{N}) \\iff F = f * \\mathbf{1}',
             reason: 'Summing $f$ across all positive divisors of $n$ is Dirichlet convolution with the constant function $\\mathbf{1}$.',
           },
           {
@@ -218,7 +218,7 @@ export const CH06_BRIDGES: ProofItemData[] = [
           },
         ],
         math: [
-          'F(n) = \\sum_{d \\mid n} f(d) \\quad (\\forall n) \\iff f(n) = \\sum_{d \\mid n} \\mu(d)\\, F\\!\\left(\\frac{n}{d}\\right) \\quad (\\forall n)',
+          'F(n) = \\sum_{d \\mid n} f(d) \\quad (\\forall\\, n \\in \\mathbb{N}) \\iff f(n) = \\sum_{d \\mid n} \\mu(d)\\, F\\!\\left(\\frac{n}{d}\\right) \\quad (\\forall\\, n \\in \\mathbb{N})',
         ],
         note: 'In convolution notation, $F = f * \\mathbf{1}$ sums $f$ over all divisors, and convolving with $\\mu$ inverts this step because $F * \\mu = f * (\\mathbf{1} * \\mu) = f * \\varepsilon = f$.\n\nWhenever $F(n)$ is easy to count, such as the $2^n$ binary strings of length $n$ whose period divides $n$, Möbius inversion recovers the primitive count $f(n)$ of minimal period $n$.',
         tag: 'b61-inv',

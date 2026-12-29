@@ -75,7 +75,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Compute trailing zeros in base 12 = 2² · 3¹ (check both primes)',
         whyMove:
-          'Never assume the largest prime factor of a composite base is the bottleneck: since $12 = 2^2 \\cdot 3$ consumes two factors of $2$ per trailing zero, compare $\\lfloor v_2(100!)/2 \\rfloor$ against $v_3(100!)$ explicitly.',
+          'Because $12 = 2^2 \\cdot 3$ consumes two factors of $2$ for every factor of $3$, compare $\\lfloor v_2(100!)/2 \\rfloor$ against $v_3(100!)$ explicitly to find the true bottleneck.',
         lines: [
           {
             math: '12^k = 2^{2k} \\cdot 3^k \\mid 100! \\iff 2k \\le v_2(100!) = 97 \\text{ and } k \\le v_3(100!) = 48',
@@ -467,7 +467,10 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['a = b \\implies 2 \\cdot 3^{b-3} = 90 \\implies 3^{b-3} = 45 \\; (\\times); \\qquad a > b \\implies b - 3 = v_3(90) = 2 \\implies b = 5,\\; 3^{a-5} = 9 \\implies a = 7'],
+        math: [
+          'a = b \\implies 2 \\cdot 3^{b-3} = 90 \\implies 3^{b-3} = 45 \\; (\\bot) \\implies a > b',
+          'a > b \\implies b - 3 = v_3(90) = 2 \\implies b = 5, \\qquad 3^{a-3} = 90 - 9 = 81 \\implies a = 7',
+        ],
         note: 'Because $45$ is not a power of $3$, we cannot have $a = b$, so $a > b$. The Unique Minimum Principle then fixes $b - 3 = v_3(90) = 2$, giving $b = 5$, and $3^{a-5} = 9$, giving $a = 7$. Checking directly confirms $2187 + 243 + 27 = 2457$.',
         isKeyManipulation: true,
         tag: 'sol-753',
@@ -621,7 +624,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Stratify {1, …, 100} top-down by exact 2-adic valuation',
         whyMove:
-          'Do not list only pure powers of $2$: every odd multiple $(2t + 1)2^k \\le 100$ has exact valuation $v_2 = k$. Enumerate the tiers $k = 6, 5, 4$ completely from the top down until you collect at least five numbers.',
+          'Every odd multiple $(2t + 1)2^k \\le 100$ has exact valuation $v_2 = k$, so enumerate the top tiers $k = 6, 5, 4$ completely until at least five elements appear.',
         lines: [
           {
             math: 'v_2(x) = 6: \\quad x = 64(2t + 1) \\le 100 \\implies \\{64\\} \\quad (1 \\text{ integer})',
@@ -738,7 +741,10 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['2^{a-4} + 2^{b-4} - 1 = 9 \\iff 2^{a-4} + 2^{b-4} = 10 = 2^1 \\cdot 5; \\qquad a = b \\implies 2^{a-3} = 10 \\; (\\times) \\implies b - 4 = v_2(10) = 1 \\implies b = 5'],
+        math: [
+          '2^{a-4} + 2^{b-4} - 1 = 9 \\iff 2^{a-4} + 2^{b-4} = 10 = 2^1 \\cdot 5',
+          'a = b \\implies 2^{a-3} = 10 \\; (\\bot), \\qquad a > b \\implies b - 4 = v_2(10) = 1 \\implies b = 5',
+        ],
         note: 'Dividing through by $16$ reduces the equation to $2^{a-4} + 2^{b-4} = 10$; since $a = b$ cannot produce $10$, applying Lemma 8.4 a second time fixes $b - 4 = v_2(10) = 1$, giving $b = 5$.',
         isKeyManipulation: true,
         tag: 'peel-b5',
@@ -822,7 +828,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '15 = 3 \\cdot 5 \\mid (2^a - 1) = 5^b 7^c \\implies 3 \\mid 5^b 7^c \\; (\\bot)',
-            reason: 'By Euclid’s Lemma (Thm 2.5), the prime $3$ cannot divide a product composed solely of $5$ and $7$.',
+            reason: 'By Euclid’s Lemma (Lem 2.6), the prime $3$ cannot divide a product composed solely of $5$ and $7$.',
             highlight: true,
           },
         ],
@@ -1089,7 +1095,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Suppose two distinct elements of $I$ attain the maximum valuation $k$, so their $2$-free cofactors $u_1, u_2$ are odd.',
           },
           {
-            math: 'u_1 < u_2 \\text{ odd} \\implies u_1 < u_1 + 1 < u_2 \\implies j_{\\text{mid}} := 2^k(u_1 + 1) \\in (j_1, j_2) \\subset I',
+            math: 'j_{\\text{mid}} := 2^k(u_1 + 1); \\qquad u_1 < u_2 \\text{ odd} \\implies u_1 < u_1 + 1 < u_2 \\implies j_{\\text{mid}} \\in (j_1, j_2) \\subset I',
             reason: 'Because $I$ is an interval of consecutive integers, the midpoint $j_{\\text{mid}}$ lies inside $I$.',
           },
           {
@@ -1098,14 +1104,17 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['j_1 = 2^k u_1 < 2^k u_2 = j_2 \\; (u_1, u_2 \\text{ odd}) \\implies u_2 \\ge u_1 + 2 \\implies j_{\\text{mid}} := 2^k(u_1 + 1) \\in I,\\; v_2(j_{\\text{mid}}) \\ge k + 1 \\; (\\bot)'],
+        math: [
+          'j_1 = 2^k u_1 < 2^k u_2 = j_2 \\; (u_1, u_2 \\text{ odd}) \\implies u_2 \\ge u_1 + 2',
+          'j_{\\text{mid}} := 2^k(u_1 + 1) \\implies j_{\\text{mid}} \\in (j_1, j_2) \\subset I \\;\\land\\; v_2(j_{\\text{mid}}) \\ge k + 1 \\; (\\bot)',
+        ],
         note: 'Because $u_1 + 1$ is even and sits strictly between $u_1$ and $u_2$, the midpoint $j_{\\text{mid}}$ lies inside the contiguous interval $I$ with strictly higher $2$-adic valuation, contradicting the maximality of $k$.',
         isKeyManipulation: true,
         tag: 'unique-jstar',
         chips: [{ text: 'Midpoint $2^k(u_1+1) \\in I$ has $v_2 \\ge k+1$', tone: 'red', tag: 'unique-jstar' }],
       },
       {
-        label: '3. Apply the Unique Minimum Principle (Lem 8.4) at p = 2',
+        label: '3. Apply the Unique Minimum Principle (Lem 8.4) at the prime 2',
         whyMove:
           'Pass to reciprocals via $v_2(1/j) = -v_2(j)$: the unique maximizer $j^*$ becomes the unique minimizer with negative $2$-adic valuation $-k$, so Lem 8.4 proves $S(m, n) \\notin \\mathbb{Z}$ immediately.',
         lines: [
@@ -1221,7 +1230,11 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Apply WE 8.16(b) ($v_2\\!\\binom{2n}{n} = S_2(n)$) to read off the exact $2$-adic valuation of every Catalan number.',
           },
           {
-            math: 'C_n \\text{ odd} \\iff v_2(C_n) = 0 \\iff S_2(n + 1) = 1 \\iff n + 1 = 2^e \\iff n = 2^e - 1 \\quad (e \\in \\mathbb{Z}_{\\ge 0})',
+            math: 'C_n \\text{ odd} \\iff v_2(C_n) = 0 \\iff S_2(n + 1) = 1',
+            reason: 'By the exact valuation $v_2(C_n) = S_2(n + 1) - 1$, $C_n$ is odd precisely when $n + 1$ has binary digit sum $1$.',
+          },
+          {
+            math: 'S_2(n + 1) = 1 \\iff n + 1 = 2^e \\iff n = 2^e - 1 \\qquad (e \\in \\mathbb{Z}_{\\ge 0})',
             reason: 'A positive integer has a single $1$-bit in binary if and only if it is a power of $2$, giving $n \\in \\{0, 1, 3, 7, 15, \\dots\\}$.',
             highlight: true,
           },
@@ -1280,16 +1293,17 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Every prime factor of $p - 1$ is strictly smaller than $p$ and hence cannot divide $n$, while $p - 1$ is even.',
           },
           {
-            math: '\\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2,\\; \\operatorname{ord}_p(2) \\nmid n \\implies \\operatorname{ord}_p(2) = 2 \\implies p \\mid (2^2 - 1) = 3 \\implies p = 3',
-            reason: 'Since $2^n \\equiv -1 \\not\\equiv 1 \\pmod{p}$ (as $p$ is odd), $\\operatorname{ord}_p(2) \\neq 1$, forcing $\\operatorname{ord}_p(2) = 2$ and $p = 3$.',
+            math: 'd := \\operatorname{ord}_p(2): \\quad d \\mid \\gcd(2n, p - 1) = 2,\\; d \\nmid n \\implies d = 2 \\implies p \\mid (2^2 - 1) = 3 \\implies p = 3',
+            reason: 'Since $2^n \\equiv -1 \\not\\equiv 1 \\pmod{p}$ (as $p$ is odd), $d \\nmid n$ rules out $d = 1$, forcing $d = 2$ and $p = 3$.',
             highlight: true,
           },
         ],
         math: [
           'n \\ge 2 \\text{ odd},\\; p \\text{ smallest prime } \\mid n \\implies 2^n \\equiv -1 \\pmod{p},\\; 2^{2n} \\equiv 1 \\pmod{p},\\; \\gcd(n, p - 1) = 1 \\implies \\gcd(2n, p - 1) = 2',
-          '\\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2,\\; \\operatorname{ord}_p(2) \\nmid n \\implies \\operatorname{ord}_p(2) = 2 \\implies p \\mid (2^2 - 1) = 3 \\implies p = 3',
+          'd := \\operatorname{ord}_p(2): \\quad d \\mid \\gcd(2n, p - 1) = 2,\\; d \\nmid n \\implies d = 2',
+          '\\operatorname{ord}_p(2) = 2 \\implies p \\mid (2^2 - 1) = 3 \\implies p = 3',
         ],
-        note: 'For $n = 1$, $1^2 \\mid 3$ works immediately. For $n \\ge 2$, $2^n + 1$ is odd so $n$ is odd. Let $p$ be the smallest prime divisor of $n$; then $2^n \\equiv -1 \\not\\equiv 1 \\pmod{p}$ and $2^{2n} \\equiv 1 \\pmod{p}$.\n\nBy minimality of $p$, we have $\\gcd(n, p - 1) = 1$, and because $p - 1$ is even, $\\gcd(2n, p - 1) = 2$. Thus $\\operatorname{ord}_p(2)$ divides $2$ without dividing $n$, forcing $\\operatorname{ord}_p(2) = 2$ and $p = 3$.',
+        note: 'For $n = 1$, $1^2 \\mid 3$ works immediately. For $n \\ge 2$, $2^n + 1$ is odd so $n$ is odd. Let $p$ be the smallest prime divisor of $n$; then $2^n \\equiv -1 \\not\\equiv 1 \\pmod{p}$ and $2^{2n} \\equiv 1 \\pmod{p}$.\n\nBy minimality of $p$, we have $\\gcd(n, p - 1) = 1$, and because $p - 1$ is even, $\\gcd(2n, p - 1) = 2$. Setting $d := \\operatorname{ord}_p(2)$, we get $d \\mid 2$ and $d \\nmid n$, forcing $d = 2$ and $p = 3$.',
         isKeyManipulation: true,
         tag: 'min-p3',
         chips: [{ text: '$\\gcd(n, p-1) = 1 \\implies p = 3$', tone: 'blue', tag: 'min-p3' }],
@@ -1338,7 +1352,10 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['n/3 > 1,\\; q \\text{ smallest prime } \\mid (n/3) \\implies 2^{6(n/3)} = 2^{2n} \\equiv 1 \\pmod{q},\\; \\gcd(n/3, q - 1) = 1 \\implies \\operatorname{ord}_q(2) \\mid 6 \\implies q \\mid 63 \\implies q = 7'],
+        math: [
+          'n/3 > 1,\\; q \\text{ smallest prime } \\mid (n/3) \\implies 2^{6(n/3)} = 2^{2n} \\equiv 1 \\pmod{q},\\; \\gcd(n/3, q - 1) = 1',
+          '\\operatorname{ord}_q(2) \\mid \\gcd\\bigl(6(n/3), q - 1\\bigr) \\mid 6 \\implies q \\mid (2^6 - 1) = 63 \\implies q = 7',
+        ],
         note: 'For $n/3 = 1$, $n = 3$ satisfies $3^2 = 9 \\mid 2^3 + 1 = 9$. For $n/3 > 1$, let $q \\ge 5$ be the smallest prime divisor of $n/3$.\n\nSince $q \\mid (2^n + 1)$ implies $2^{2n} = 2^{6(n/3)} \\equiv 1 \\pmod{q}$ and minimality of $q$ gives $\\gcd(n/3, q - 1) = 1$, we obtain $\\operatorname{ord}_q(2) \\mid \\gcd(6(n/3), q - 1) \\mid 6$. Thus $q \\mid (2^6 - 1) = 3^2 \\cdot 7$, and $q \\ge 5$ forces $q = 7$.',
         isKeyManipulation: true,
         tag: 'force-q7',
@@ -1548,7 +1565,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\gcd(M,\\; 2^{n_k} + 1) = \\gcd\\bigl((2^{n_k} + 1)^2 - 3(2^{n_k} + 1) + 3,\\; 2^{n_k} + 1\\bigr) = \\gcd(3,\\; 2^{n_k} + 1) = 3',
-            reason: 'Reduce modulo $2^{n_k} + 1$ via Thm 1.7 and use $3 \\mid (2^{n_k} + 1)$ (since $n_k$ is odd).',
+            reason: 'Reduce modulo $2^{n_k} + 1$ via Lem 1.9 and use $3 \\mid (2^{n_k} + 1)$ (since $n_k$ is odd).',
           },
           {
             math: 'p > 3,\\; p \\mid M \\implies p \\nmid (2^{n_k} + 1); \\qquad n_k \\mid (2^{n_k} + 1) \\implies p \\nmid n_k',

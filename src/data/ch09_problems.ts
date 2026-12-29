@@ -26,19 +26,19 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Part (a): Apply the Order of a Power Formula (Thm 9.2(3))',
         whyMove:
-          'Rather than testing powers of $a^h$ from scratch, apply the power-order formula in Theorem 9.2(3) directly, since $h$ divides $\\operatorname{ord}_n(a) = hk$.',
+          'Because the exponent $h$ already divides the known order $m = \\operatorname{ord}_n(a) = hk$, Theorem 9.2(3) divides the period directly by $\\gcd(h, hk) = h$.',
         lines: [
           {
-            math: '\\operatorname{ord}_n(a^h) = \\frac{\\operatorname{ord}_n(a)}{\\gcd\\bigl(h,\\; \\operatorname{ord}_n(a)\\bigr)}',
-            reason: 'Invoke the Order of a Power Formula (Thm 9.2(3)), valid for any $a$ coprime to $n$ and $h \\ge 1$.',
+            math: 'm := \\operatorname{ord}_n(a) = hk \\implies \\operatorname{ord}_n(a^h) = \\frac{m}{\\gcd(h, m)}',
+            reason: 'Set $m = \\operatorname{ord}_n(a) = hk$ and invoke the Order of a Power Formula (Thm 9.2(3)), valid for $\\gcd(a, n) = 1$ and $h \\ge 1$.',
           },
           {
-            math: '\\operatorname{ord}_n(a) = hk \\implies \\gcd(h, hk) = h \\implies \\operatorname{ord}_n(a^h) = \\frac{hk}{h} = k',
-            reason: 'Because $h \\mid hk$, the greatest common divisor simplifies to $h$ and leaves $\\operatorname{ord}_n(a^h) = k$.',
+            math: '\\gcd(h, hk) = h \\implies \\operatorname{ord}_n(a^h) = \\frac{hk}{h} = k',
+            reason: 'Because $h \\mid hk$, the greatest common divisor equals $h$ and leaves $\\operatorname{ord}_n(a^h) = k$.',
             highlight: true,
           },
         ],
-        math: ['\\operatorname{ord}_n(a^h) = \\frac{\\operatorname{ord}_n(a)}{\\gcd(h, \\operatorname{ord}_n(a))} = \\frac{hk}{\\gcd(h, hk)} = \\frac{hk}{h} = k'],
+        math: ['m := \\operatorname{ord}_n(a) = hk \\implies \\operatorname{ord}_n(a^h) = \\frac{m}{\\gcd(h, m)} = \\frac{hk}{\\gcd(h, hk)} = k'],
         note: 'Because $h$ divides $\\operatorname{ord}_n(a) = hk$, we have $\\gcd(h, hk) = h$. By Theorem 9.2(3), raising $a$ to the $h$-th power divides the multiplicative order cleanly by $h$, yielding $\\operatorname{ord}_n(a^h) = k$.',
         tag: 'part-a',
         chips: [{ text: '$\\operatorname{ord}_n(a^h) = k$', tone: 'blue', tag: 'part-a' }],
@@ -125,7 +125,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\operatorname{ord}_p(g^{-1}) = \\operatorname{ord}_p(g) = p - 1',
-            reason: 'Hence $g \\mapsto g^{-1}$ maps the $\\varphi(p - 1)$ primitive roots modulo $p$ bijectively onto themselves.',
+            reason: 'Matching unit congruences forces equal minimal orders, so $g \\mapsto g^{-1}$ maps the $\\varphi(p - 1)$ primitive roots modulo $p$ bijectively onto themselves.',
             highlight: true,
           },
         ],
@@ -211,7 +211,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\left(\\frac{-42}{61}\\right) = \\left(\\frac{-1}{61}\\right)\\left(\\frac{2}{61}\\right)\\left(\\frac{3}{61}\\right)\\left(\\frac{7}{61}\\right)',
-            reason: 'Split the composite negative numerator using complete multiplicativity of the Legendre symbol (Thm 9.12(2)).',
+            reason: 'Split the composite negative numerator using complete multiplicativity of the Legendre symbol (Thm 9.12(4)).',
           },
           {
             math: '61 \\equiv 5 \\pmod{8} \\implies \\left(\\frac{-1}{61}\\right) = +1, \\qquad \\left(\\frac{2}{61}\\right) = -1',
@@ -317,7 +317,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. n = 2025 = 3⁴ · 5²: strip 3 twice via Thm 9.16 → u² + v² = 25',
         whyMove:
-          'Rather than testing every square up to $\\sqrt{2025} = 45$, factor $2025 = 3^4 \\cdot 5^2$ and apply Theorem 9.16 to peel off every factor of the $3 \\pmod{4}$ prime $3$ from both $x$ and $y$ at once.',
+          'Factoring $2025 = 3^4 \\cdot 5^2$ exposes the prime $3 \\equiv 3 \\pmod{4}$, allowing Theorem 9.16 to peel factors of $3$ from both $x$ and $y$ twice and collapse the search to $u^2 + v^2 = 25$.',
         lines: [
           {
             math: 'x^2 + y^2 = 2025 = 3^4 \\cdot 5^2, \\qquad 3 \\equiv 3 \\pmod{4}',
@@ -366,7 +366,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['x \\equiv y \\pmod{2} \\implies a := \\frac{y + x}{2},\\; b := \\frac{y - x}{2} \\in \\mathbb{Z}, \\qquad a^2 + b^2 = \\frac{x^2 + y^2}{2} = 1013 = 22^2 + 23^2 \\implies (x, y) = (1, 45)'],
+        math: ['x \\equiv y \\pmod{2}: \\quad a := \\frac{y + x}{2},\\; b := \\frac{y - x}{2} \\in \\mathbb{Z}, \\qquad a^2 + b^2 = \\frac{x^2 + y^2}{2} = 1013 = 22^2 + 23^2 \\implies (x, y) = (1, 45)'],
         note: 'Because $x^2 + y^2 = 2026$ is even, $x$ and $y$ have the same parity, so $a = (y + x)/2$ and $b = (y - x)/2$ are nonnegative integers with $a \\ge b \\ge 0$ and $a^2 + b^2 = 1013$.\n\nTrial division up to $31 < \\sqrt{1013}$ confirms that $1013 \\equiv 1 \\pmod{4}$ is prime. By uniqueness in Theorem 9.18(1), $(a, b) = (23, 22)$ is forced, giving $(x, y) = (1, 45)$.',
         isKeyManipulation: true,
         tag: 'sq-2026',
@@ -424,7 +424,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Trace Powers of 3 to Confirm 3 Is a Primitive Root mod 7',
         whyMove:
-          'Instead of building separate power tables for all six nonzero residues modulo $7$, find one generator $g$ of order $6$ first; checking only the prime quotients $6/3 = 2$ and $6/2 = 3$ certifies $g = 3$.',
+          'Finding a single generator $g$ of order $6$ modulo $7$ lets its powers enumerate every nonzero residue at once, and checking just the two prime quotients $6/3 = 2$ and $6/2 = 3$ certifies $g = 3$.',
         lines: [
           {
             math: '\\varphi(7) = 6 = 2 \\cdot 3 \\implies \\text{maximal proper divisors of } 6 \\text{ are } 2 \\text{ and } 3',
@@ -530,7 +530,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Count all solutions to f⁽ⁿ⁾(z) = z on S¹ as (2ⁿ − 1)-th roots of unity',
         whyMove:
-          'Counting points of exact minimal period $2025$ directly is awkward, so count all fixed points of the $n$-th iterate $f^{(n)}(z) = z$ first, which collapses to a roots-of-unity equation on $S^1$.',
+          'Fixed points of the $n$-th iterate $f^{(n)}(z) = z$ form a clean roots-of-unity equation on $S^1$, giving exact divisor sums from which Inclusion–Exclusion isolates minimal period $2025$.',
         lines: [
           {
             math: 'f^{(1)}(z) = z^2,\\quad f^{(2)}(z) = z^4,\\quad \\dots,\\quad f^{(n)}(z) = z^{2^n}',
@@ -557,12 +557,12 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
           'Connect the total fixed-point count $2^m - 1$ to the unknown exact-period counts $N(d)$ by proving the period-divisibility equivalence: $f^{(m)}(z) = z$ holds if and only if $\\operatorname{per}(z) \\mid m$.',
         lines: [
           {
-            math: 'd := \\operatorname{per}(z), \\qquad m = d\\left\\lfloor \\frac{m}{d} \\right\\rfloor + (m \\bmod d) \\qquad \\bigl(0 \\le (m \\bmod d) < d\\bigr)',
-            reason: 'Divide any $m$ satisfying $f^{(m)}(z) = z$ by the minimal period $d$ using the Division Algorithm.',
+            math: 'd := \\operatorname{per}(z), \\qquad m = qd + r \\qquad (q, r \\in \\mathbb{Z},\\; 0 \\le r < d)',
+            reason: 'Set $d = \\operatorname{per}(z)$ and divide any $m$ satisfying $f^{(m)}(z) = z$ by $d$ using the Division Algorithm (Thm 1.3).',
           },
           {
-            math: 'z = f^{(m)}(z) = f^{(m \\bmod d)}\\bigl(f^{(d\\lfloor m/d \\rfloor)}(z)\\bigr) = f^{(m \\bmod d)}(z) \\implies (m \\bmod d) = 0 \\implies d \\mid m',
-            reason: 'Minimality of $d > 0$ forbids $0 < (m \\bmod d) < d$ with $f^{(m \\bmod d)}(z) = z$, forcing $(m \\bmod d) = 0$ and hence $d \\mid m$.',
+            math: 'z = f^{(m)}(z) = f^{(r)}\\bigl(f^{(qd)}(z)\\bigr) = f^{(r)}(z) \\implies r = 0 \\implies d \\mid m',
+            reason: 'Because $f^{(d)}(z) = z$ repeats $q$ times without moving $z$, we obtain $f^{(r)}(z) = z$; minimality of $d > 0$ forbids $0 < r < d$, forcing $r = 0$ and $d \\mid m$.',
           },
           {
             math: '\\sum_{d \\mid m} N(d) = 2^m - 1 \\qquad (\\forall\\, m \\ge 1)',
@@ -570,8 +570,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['f^{(m)}(z) = z \\iff d := \\operatorname{per}(z) \\mid m \\implies \\sum_{d \\mid m} N(d) = 2^m - 1'],
-        note: 'Let $N(d)$ denote the number of points in $S^1$ of exact period $d$. Dividing $m$ by $d$ gives $z = f^{(m)}(z) = f^{(m \\bmod d)}(f^{(d\\lfloor m/d \\rfloor)}(z)) = f^{(m \\bmod d)}(z)$, so minimality of $d$ forces $(m \\bmod d) = 0$, i.e., $d \\mid m$.',
+        math: ['d := \\operatorname{per}(z): \\qquad f^{(m)}(z) = z \\iff d \\mid m \\implies \\sum_{d \\mid m} N(d) = 2^m - 1'],
+        note: 'Let $N(d)$ denote the number of points in $S^1$ of exact period $d$. Dividing $m = qd + r$ ($0 \\le r < d$) gives $z = f^{(m)}(z) = f^{(r)}(f^{(qd)}(z)) = f^{(r)}(z)$, so minimality of $d$ forces $r = 0$, i.e., $d \\mid m$.',
         isKeyManipulation: true,
         tag: 'period-sum',
         chips: [{ text: '$\\sum_{d \\mid m} N(d) = 2^m - 1$', tone: 'green', tag: 'period-sum' }],
@@ -638,8 +638,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
           'Translate the algebraic condition of having a rational root into an integer squareness test on the discriminant $\\Delta = b^2 - 4ac$ so modular arithmetic can rule it out.',
         lines: [
           {
-            math: 'x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a} \\in \\mathbb{Q} \\iff \\sqrt{\\Delta} \\in \\mathbb{Q} \\qquad (\\Delta := b^2 - 4ac \\in \\mathbb{Z})',
-            reason: 'By the quadratic formula with integers $a, b, c$, rational roots exist precisely when $\\Delta$ is a rational square.',
+            math: '\\Delta := b^2 - 4ac \\in \\mathbb{Z}: \\qquad x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a} \\in \\mathbb{Q} \\iff \\sqrt{\\Delta} \\in \\mathbb{Q}',
+            reason: 'Set $\\Delta = b^2 - 4ac \\in \\mathbb{Z}$. By the quadratic formula with integers $a, b, c$, rational roots exist precisely when $\\Delta$ is a rational square.',
           },
           {
             math: '\\Delta = \\left(\\frac{u}{v}\\right)^2 \\; (\\gcd(u, v) = 1) \\implies \\Delta v^2 = u^2 \\implies v^2 \\mid u^2 \\implies v = 1',
@@ -997,16 +997,16 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
           'Whenever $n$ divides $2^n \\pm 1$, choosing an arbitrary prime $p \\mid n$ leaves $\\gcd(n, p - 1)$ uncontrolled; picking the smallest prime divisor $p = P^-(n)$ forces $\\gcd(n, p - 1) = 1$ and collapses $\\operatorname{ord}_p(2)$.',
         lines: [
           {
-            math: 'n > 1,\\; n \\mid (2^n - 1) \\implies n \\text{ odd} \\implies p := P^-(n) \\ge 3',
-            reason: 'Because $2^n - 1$ is odd, any divisor $n > 1$ is odd, so its smallest prime divisor $p$ is an odd prime.',
+            math: 'p := P^-(n): \\qquad n > 1,\\; n \\mid (2^n - 1) \\implies n \\text{ odd} \\implies p \\ge 3',
+            reason: 'Let $p = P^-(n)$ be the smallest prime divisor of $n > 1$; because $2^n - 1$ is odd, $n$ is odd and $p \\ge 3$.',
           },
           {
             math: '\\forall\\, q \\mid (p - 1):\\; q < p = P^-(n) \\implies q \\nmid n \\implies \\gcd(n, p - 1) = 1',
             reason: 'Every prime factor of $p - 1$ is strictly smaller than the smallest prime factor of $n$, forcing coprimality.',
           },
           {
-            math: '2^n \\equiv 1,\\; 2^{p-1} \\equiv 1 \\pmod{p} \\implies d := \\operatorname{ord}_p(2) \\mid \\gcd(n, p - 1) = 1',
-            reason: 'By Theorem 9.2(1) and Fermat’s Little Theorem, $d = \\operatorname{ord}_p(2)$ divides both $n$ and $p - 1$, forcing $d = 1$.',
+            math: 'd := \\operatorname{ord}_p(2): \\qquad 2^n \\equiv 1,\\; 2^{p-1} \\equiv 1 \\pmod{p} \\implies d \\mid \\gcd(n, p - 1) = 1',
+            reason: 'Set $d = \\operatorname{ord}_p(2)$. By Theorem 9.2(1) and Fermat’s Little Theorem, $d$ divides both $n$ and $p - 1$, forcing $d = 1$.',
           },
           {
             math: 'd = 1 \\implies 2^1 \\equiv 1 \\pmod{p} \\implies p \\mid 1 \\; (\\bot) \\implies n = 1',
@@ -1014,7 +1014,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['n > 1 \\text{ odd},\\; p := P^-(n) \\ge 3 \\implies \\gcd(n, p - 1) = 1; \\qquad d := \\operatorname{ord}_p(2) \\mid \\gcd(n, p - 1) = 1 \\implies p \\mid (2^1 - 1) = 1 \\; (\\bot)'],
+        math: ['p := P^-(n) \\ge 3 \\implies \\gcd(n, p - 1) = 1', 'd := \\operatorname{ord}_p(2): \\qquad d \\mid \\gcd(n, p - 1) = 1 \\implies p \\mid (2^1 - 1) = 1 \\; (\\bot)'],
         note: 'Since $2^n - 1$ is odd, any $n > 1$ dividing it is odd, so its smallest prime divisor $p$ satisfies $p \\ge 3$. No prime factor of $n$ can divide $p - 1$, hence $\\gcd(n, p - 1) = 1$, forcing $d = 1$ and $p \\mid 1$, a contradiction.',
         isKeyManipulation: true,
         tag: 'min-p-minus',
@@ -1026,20 +1026,20 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
           'Apply the same minimal-prime move $p = P^-(n)$ to $n \\mid (2^n + 1)$, squaring $2^n \\equiv -1 \\pmod{p}$ to $2^{2n} \\equiv 1 \\pmod{p}$ so $\\gcd(2n, p - 1)$ collapses all the way down to $2$.',
         lines: [
           {
-            math: 'n > 1,\\; n \\mid (2^n + 1) \\implies n \\text{ odd},\\; p := P^-(n) \\ge 3, \\qquad \\gcd(n, p - 1) = 1',
-            reason: 'Again $2^n + 1$ is odd, so $p = P^-(n) \\ge 3$ and $\\gcd(n, p - 1) = 1$ by the same minimality argument as Step 1.',
+            math: 'p := P^-(n): \\qquad n > 1,\\; n \\mid (2^n + 1) \\implies n \\text{ odd},\\; p \\ge 3,\\; \\gcd(n, p - 1) = 1',
+            reason: 'Let $p = P^-(n)$ be the smallest prime factor of $n$; because $2^n + 1$ is odd, $p \\ge 3$ and $\\gcd(n, p - 1) = 1$ as in Step 1.',
           },
           {
             math: 'p \\mid n \\mid (2^n + 1) \\implies 2^n \\equiv -1 \\pmod{p} \\implies 2^{2n} \\equiv 1 \\pmod{p}',
             reason: 'Square $2^n \\equiv -1 \\pmod{p}$ to obtain the unit congruence $2^{2n} \\equiv 1 \\pmod{p}$.',
           },
           {
-            math: 'd := \\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2',
-            reason: 'Because $\\gcd(n, p - 1) = 1$ and $p - 1$ is even, $\\gcd(2n, p - 1) = 2$, trapping $d \\in \\{1, 2\\}$ by Thm 9.2(1).',
+            math: 'd := \\operatorname{ord}_p(2): \\qquad 2^{2n} \\equiv 1,\\; 2^{p-1} \\equiv 1 \\pmod{p} \\implies d \\mid \\gcd(2n, p - 1) = 2',
+            reason: 'Set $d = \\operatorname{ord}_p(2)$. Since $\\gcd(n, p - 1) = 1$ and $p - 1$ is even, $\\gcd(2n, p - 1) = 2$, trapping $d \\in \\{1, 2\\}$ by Thm 9.2(1).',
             highlight: true,
           },
         ],
-        math: ['n > 1 \\text{ odd},\\; p := P^-(n) \\ge 3: \\quad 2^n \\equiv -1 \\implies 2^{2n} \\equiv 1 \\pmod{p} \\implies d := \\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2'],
+        math: ['p := P^-(n) \\ge 3: \\qquad 2^n \\equiv -1 \\pmod{p} \\implies 2^{2n} \\equiv 1 \\pmod{p}', 'd := \\operatorname{ord}_p(2): \\qquad d \\mid \\gcd(2n, p - 1) = 2'],
         note: 'Again $2^n + 1$ is odd, so the smallest prime divisor $p$ of $n > 1$ is odd and satisfies $\\gcd(n, p - 1) = 1$. Since $p - 1$ is even, $\\gcd(2n, p - 1) = 2$, restricting $d = \\operatorname{ord}_p(2)$ to $\\{1, 2\\}$.',
         isKeyManipulation: true,
         tag: 'min-p-plus',
@@ -1058,7 +1058,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['p \\ge 3 \\implies 2^1 \\not\\equiv 1 \\pmod{p} \\implies d = 2 \\implies p \\mid (2^2 - 1) = 3 \\implies p = 3 \\mid n'],
+        math: ['p \\ge 3 \\implies 2^1 \\not\\equiv 1 \\pmod{p} \\implies d = 2', '2^2 \\equiv 1 \\pmod{p} \\implies p \\mid (2^2 - 1) = 3 \\implies p = 3 \\mid n'],
         note: 'Since $p \\ge 3$, $2^1 \\not\\equiv 1 \\pmod{p}$ eliminates $d = 1$ and leaves $d = 2$. Hence $p \\mid (2^2 - 1) = 3$, forcing the smallest prime divisor of $n$ to be $p = 3$, so $3 \\mid n$.',
         tag: 'force-3',
         chips: [{ text: '$p = 3 \\implies 3 \\mid n$', tone: 'gold', tag: 'force-3' }],
@@ -1103,12 +1103,12 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Square $a^{2^k} \\equiv -1 \\pmod{p}$ to reach $1 \\pmod{p}$ at exponent $2^{k+1}$.',
           },
           {
-            math: '\\operatorname{ord}_p(a) \\mid 2^{k+1},\\; \\operatorname{ord}_p(a) \\nmid 2^k \\implies \\operatorname{ord}_p(a) = 2^{k+1} \\mid (p - 1)',
-            reason: 'Every proper divisor of $2^{k+1}$ divides $2^k$, forcing $\\operatorname{ord}_p(a) = 2^{k+1}$ and $2^{k+1} \\mid (p - 1)$ by Thm 9.2(1).',
+            math: 'd := \\operatorname{ord}_p(a): \\qquad d \\mid 2^{k+1},\\; d \\nmid 2^k \\implies d = 2^{k+1} \\mid (p - 1)',
+            reason: 'Set $d = \\operatorname{ord}_p(a)$. Every proper divisor of $2^{k+1}$ divides $2^k$, forcing $d = 2^{k+1}$ and $2^{k+1} \\mid (p - 1)$ by Thm 9.2(1).',
             highlight: true,
           },
         ],
-        math: ['a^{2^k} \\equiv -1 \\pmod{p} \\implies a^{2^{k+1}} \\equiv 1 \\pmod{p}; \\qquad \\operatorname{ord}_p(a) \\mid 2^{k+1},\\; \\operatorname{ord}_p(a) \\nmid 2^k \\implies \\operatorname{ord}_p(a) = 2^{k+1}'],
+        math: ['a^{2^k} \\equiv -1 \\pmod{p} \\implies a^{2^{k+1}} \\equiv 1 \\pmod{p}', 'd := \\operatorname{ord}_p(a): \\qquad d \\mid 2^{k+1},\\; d \\nmid 2^k \\implies d = 2^{k+1}'],
         note: 'Because $p$ is odd, $p \\nmid a$ and $-1 \\not\\equiv 1 \\pmod{p}$. The only divisor of $2^{k+1}$ that does not divide $2^k$ is $2^{k+1}$ itself, so Theorem 9.2(1) gives $2^{k+1} \\mid (p - 1)$.',
         isKeyManipulation: true,
         tag: 'ord-2k1',
@@ -1151,7 +1151,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'N \\equiv 1 \\pmod{p_i} \\implies q \\notin \\{p_1, \\dots, p_m\\} \\; (\\bot)',
-            reason: 'This fresh prime $q$ contradicts finiteness, proving infinitely many primes $q \\equiv 1 \\pmod{2^{k+1}}$.',
+            reason: 'Because $N \\equiv 1 \\pmod{p_i}$, the divisor $q$ misses every prime on the finite list and yields a contradiction.',
             highlight: true,
           },
         ],
@@ -1300,7 +1300,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\left(\\frac{a(a + 1)}{p}\\right) = \\left(\\frac{a^2(1 + a^{-1})}{p}\\right) = \\left(\\frac{1 + a^{-1}}{p}\\right) \\qquad (a \\in \\mathbb{F}_p^\\times)',
-            reason: 'Apply complete multiplicativity (Thm 9.12(2)) and $\\left(\\frac{a^2}{p}\\right) = +1$ to strip $a^2$ for every nonzero $a$.',
+            reason: 'Apply complete multiplicativity (Thm 9.12(4)) and $\\left(\\frac{a^2}{p}\\right) = +1$ (Thm 9.12(3)) to strip $a^2$ for every nonzero $a$.',
           },
           {
             math: 'u := 1 + a^{-1} \\text{ bijects } \\mathbb{F}_p^\\times \\longrightarrow \\mathbb{F}_p \\setminus \\{1\\}',

@@ -68,7 +68,7 @@ export const CH01_BRIDGES: ProofItemData[] = [
         math: [
           'd \\mid a \\;\\text{ and }\\; d \\mid b \\implies a = d k_1,\\; b = d k_2 \\implies ax + by = d(k_1 x + k_2 y) \\implies d \\mid (ax + by)',
         ],
-        note: 'Because $d$ divides $\\text{LHS} = 5(2n + 3) - 2(5n + 7)$, it must divide $\\text{RHS} = 1$, forcing $d = 1$ for every integer $n$ without testing particular values.',
+        note: 'Because $d$ divides $\\text{LHS} = 5(2n + 3) - 2(5n + 7)$, it must divide $\\text{RHS} = 1$, forcing $d = \\pm 1$ (so the only positive common divisor is $1$) for every integer $n$ without testing particular values.',
         isKeyManipulation: true,
         tag: 'b10-lin',
         chips: [{ text: '$d \\mid a, b \\implies d \\mid (ax + by)$', tone: 'gold', tag: 'b10-lin' }],
@@ -101,8 +101,8 @@ export const CH01_BRIDGES: ProofItemData[] = [
             reason: 'Replace the bar with an integer equation.',
           },
           {
-            math: '\\text{2. Substitute into the target expression and factor out } a: \\; a(\\cdots)',
-            reason: 'Verify that every term inside the parentheses is an integer.',
+            math: '\\text{2. Substitute } b = ak \\text{ and factor out } a \\text{ as } a(\\cdots)',
+            reason: 'Combine the integer equations, pull out $a$, and verify that the cofactor inside the parentheses is an integer.',
           },
           {
             math: '\\text{3. Read off that } a \\text{ divides the target}',
@@ -163,7 +163,7 @@ export const CH01_BRIDGES: ProofItemData[] = [
         math: [
           '\\text{Weak: } P(n - 1) \\implies P(n) \\qquad\\text{vs.}\\qquad \\text{Strong: } (\\forall k < n,\\; P(k)) \\implies P(n)',
         ],
-        note: 'Weak Induction shines on $+1$ steps such as the binomial induction step in Fermat Little Theorem (Thm 5.1), whereas Strong Induction handles multiplicative splits $n = ab$ with $2 \\le a, b < n$ in the Fundamental Theorem of Arithmetic (Thm 2.7).',
+        note: 'Weak Induction fits $+1$ steps, as in Fermat Little Theorem (proved later in Ch. 5, Thm 5.1), whereas Strong Induction handles multiplicative splits $n = ab$ with $2 \\le a, b < n$, as in the Fundamental Theorem of Arithmetic (proved later in Ch. 2, Thm 2.7).',
         isKeyManipulation: true,
         tag: 'b11-strong',
         chips: [{ text: 'Weak (+1) vs. Strong (n = ab)', tone: 'violet', tag: 'b11-strong' }],
@@ -182,7 +182,7 @@ export const CH01_BRIDGES: ProofItemData[] = [
         math: [
           '\\text{Minimal } x_0 \\in \\mathbb{Z}_{>0} \\quad\\longrightarrow\\quad 0 < x_1 < x_0 \\quad\\longrightarrow\\quad \\bot',
         ],
-        note: 'Infinite Descent assumes a smallest positive counterexample and constructs a strictly smaller positive one, proving $\\sqrt{2} \\notin \\mathbb{Q}$, Fermat Last Theorem for $n = 4$ (Thm 11.9), and Vieta Jumping (Thm 11.11). Always verify $x_1 > 0$.',
+        note: 'Infinite Descent assumes a least positive counterexample and builds a strictly smaller positive one, as in $\\sqrt{2} \\notin \\mathbb{Q}$, Fermat Last Theorem for $n = 4$ (proved later in Ch. 11, Thm 11.9), and Vieta Jumping (proved later in Ch. 11, Thm 11.11). Always verify $x_1 > 0$.',
         tag: 'b11-desc',
         chips: [{ text: '$0 < x_1 < x_0 \\implies \\bot$', tone: 'green', tag: 'b11-desc' }],
       },

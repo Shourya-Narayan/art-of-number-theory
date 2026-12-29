@@ -2,10 +2,10 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Compass,
   HelpCircle,
   Lightbulb,
   PencilLine,
@@ -13,7 +13,9 @@ import {
 } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import type { BoardAccent, ConceptBoardSpec, VisualLabSpec } from '../../data/boards/types';
+import { shouldShowStepNote } from '../../engine/stepNarrative';
 import { MathBlock, MathText } from '../MathText';
+import { StructuredMathText } from '../StructuredMathText';
 
 const FOCUS_RING_CLASS =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
@@ -142,7 +144,7 @@ function VisualLabBlock({ lab }: { lab: VisualLabSpec }) {
           </div>
           {lab.caption && (
             <p className="m-0 text-[14px] leading-[1.65] text-[var(--muted)]">
-              <MathText text={lab.caption} disableLinks />
+              <MathText text={lab.caption} />
             </p>
           )}
         </div>
@@ -184,7 +186,7 @@ function VisualLabBlock({ lab }: { lab: VisualLabSpec }) {
           </div>
           {lab.footer && (
             <p className="m-0 pt-2 border-t border-[var(--island-border)]/70 text-[14px] leading-[1.65] text-[var(--ink)]/90">
-              <MathText text={lab.footer} disableLinks />
+              <MathText text={lab.footer} />
             </p>
           )}
         </div>
@@ -201,7 +203,7 @@ function VisualLabBlock({ lab }: { lab: VisualLabSpec }) {
           </div>
           {lab.caption && (
             <p className="m-0 text-[14px] leading-[1.65] text-[var(--muted)]">
-              <MathText text={lab.caption} disableLinks />
+              <MathText text={lab.caption} />
             </p>
           )}
         </div>
@@ -255,7 +257,7 @@ function VisualLabBlock({ lab }: { lab: VisualLabSpec }) {
               )}
               {lab.takeawayNote && (
                 <p className="m-0 text-[14px] leading-[1.66] text-[var(--ink)]/92">
-                  <MathText text={lab.takeawayNote} disableLinks />
+                  <MathText text={lab.takeawayNote} />
                 </p>
               )}
             </div>
@@ -274,7 +276,7 @@ function VisualLabBlock({ lab }: { lab: VisualLabSpec }) {
           </div>
           {lab.caption && (
             <p className="m-0 text-[14px] leading-[1.65] text-[var(--muted)]">
-              <MathText text={lab.caption} disableLinks />
+              <MathText text={lab.caption} />
             </p>
           )}
         </div>
@@ -311,7 +313,7 @@ function VisualLabBlock({ lab }: { lab: VisualLabSpec }) {
           </table>
           {lab.footer && (
             <div className="px-4 py-2.5 border-t border-[var(--island-border)]/70 text-[13.5px] leading-[1.65] text-[var(--muted)]">
-              <MathText text={lab.footer} disableLinks />
+              <MathText text={lab.footer} />
             </div>
           )}
         </div>
@@ -337,7 +339,7 @@ function VisualLabBlock({ lab }: { lab: VisualLabSpec }) {
               <MathText text={`$${card.math}$`} disableLinks />
             </div>
             <div className="text-[13.5px] leading-[1.58] text-[var(--muted)]">
-              <MathText text={card.label} disableLinks />
+              <MathText text={card.label} />
             </div>
           </div>
         ))}
@@ -349,29 +351,32 @@ function VisualLabBlock({ lab }: { lab: VisualLabSpec }) {
 export interface ConceptWhiteboardBoardProps {
   boardId: string;
   spec: ConceptBoardSpec;
+  formalStatement?: string;
 }
 
 /**
  * Reusable interactive whiteboard board implementing the WOP / Sec 1.9 / Induction visual style:
  * - Basic Intuition or Key tip
- * - Decomposed visual statement pills (hypotheses -> conclusion)
+ * - Decomposed visual statement pills (hypotheses -> conclusion) + one-click exact formal statement
  * - Optional top-only 2-column conceptual comparison with live-measured SVG arrows
  * - Optional Socratic stepping-stone questions
  * - Concrete example with optional live-measured V-arrows checking hypotheses + interactive input
  * - Optional pictorial reduction diagram
- * - Clean sequential full-width proof card
+ * - Clean sequential full-width proof card with clickable theorem references
  * - Bottom "Think: why does this fail when ...?" boundary reflection
  * - Optional sequential solution-free practice problems
  */
 export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
   boardId,
   spec,
+  formalStatement,
 }: ConceptWhiteboardBoardProps) {
   const [openHints, setOpenHints] = useState<Record<string, boolean>>({});
   const [openQuestions, setOpenQuestions] = useState<Record<string, boolean>>({});
   const [answerInput, setAnswerInput] = useState('');
   const [answerStatus, setAnswerStatus] = useState<'idle' | 'correct' | 'wrong' | 'revealed'>('idle');
   const [showThinkAnswer, setShowThinkAnswer] = useState(false);
+  const [showFormalStatement, setShowFormalStatement] = useState(false);
   const [proofStepMode, setProofStepMode] = useState<'all' | 'step'>('all');
   const [proofStepIdx, setProofStepIdx] = useState(0);
 
@@ -382,6 +387,7 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
     setAnswerInput('');
     setAnswerStatus('idle');
     setShowThinkAnswer(false);
+    setShowFormalStatement(false);
     setProofStepIdx(0);
   }, [boardId]);
 
@@ -436,7 +442,7 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
               <Lightbulb size={17} className="text-[var(--gold)] shrink-0 mt-1" />
               <div>
                 <strong className="text-[var(--gold)]">Key tip: </strong>
-                <MathText text={spec.intuition.text} disableLinks />
+                <MathText text={spec.intuition.text} />
               </div>
             </div>
           ) : (
@@ -445,7 +451,7 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
                 Basic Intuition
               </div>
               <div className="flex-1 rounded-xl border border-[var(--island-border)]/70 bg-[var(--bg)]/75 px-4 py-3 text-[15px] leading-[1.68] text-[var(--ink)]">
-                <MathText text={spec.intuition.text} disableLinks />
+                <MathText text={spec.intuition.text} />
               </div>
             </div>
           ))}
@@ -555,8 +561,41 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
                   spec.statementFlow.parts && !spec.statementFlow.rows ? 'sm:pl-[172px]' : ''
                 }`}
               >
-                <MathText text={spec.statementFlow.caption} disableLinks />
+                <MathText text={spec.statementFlow.caption} />
               </p>
+            )}
+
+            {formalStatement && (
+              <div
+                className={
+                  spec.statementFlow.parts && !spec.statementFlow.rows ? 'sm:pl-[172px]' : ''
+                }
+              >
+                <button
+                  type="button"
+                  data-testid="concept-formal-statement-toggle"
+                  aria-expanded={showFormalStatement}
+                  onClick={() => setShowFormalStatement((prev) => !prev)}
+                  className={`inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer ${FOCUS_RING_CLASS}`}
+                >
+                  <BookOpen size={13} className="text-[var(--accent)]" />
+                  <span>{showFormalStatement ? 'Hide exact statement' : 'Exact formal statement'}</span>
+                  {showFormalStatement ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                </button>
+                {showFormalStatement && (
+                  <div
+                    data-testid="concept-formal-statement-box"
+                    className="mt-2 rounded-xl border border-[var(--accent-border)]/65 bg-[var(--bg)]/90 px-4 py-3"
+                  >
+                    <StructuredMathText
+                      text={formalStatement}
+                      className="text-[14.5px] leading-[1.74] text-[var(--ink)]"
+                      variant="statement"
+                      tone="accent"
+                    />
+                  </div>
+                )}
+              </div>
             )}
           </div>
         )}
@@ -637,7 +676,7 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
                     <MathText text={data.title} disableLinks />
                   </div>
                   <p className="m-0 text-[14.5px] sm:text-[15px] leading-[1.7] text-[var(--ink)]">
-                    <MathText text={data.body} disableLinks />
+                    <MathText text={data.body} />
                   </p>
                   {data.math && (
                     <div
@@ -690,7 +729,7 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
                   </div>
                   {isOpen && (
                     <div className="pt-2 border-t border-[var(--island-border)] text-[14px] leading-[1.68] text-[var(--ink)]/92">
-                      <MathText text={q.answer} disableLinks />
+                      <MathText text={q.answer} />
                     </div>
                   )}
                 </div>
@@ -1071,82 +1110,81 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
               </div>
             )}
 
-            <div className="px-4 sm:px-6 pb-5 pt-3.5 border-t border-[var(--island-border)]/75 space-y-5 text-[14.5px] sm:text-[15px] leading-[1.74] text-[var(--ink)]/92">
-              {displayedSteps.map(({ step, idx: sIdx }) => (
-                <div key={sIdx} className="space-y-2.5">
+            <div className="px-4 sm:px-6 pb-6 pt-4 border-t border-[var(--island-border)]/75 space-y-6 text-[14.5px] sm:text-[15px] leading-[1.74] text-[var(--ink)]/92">
+              {displayedSteps.map(({ step, idx: sIdx }) => {
+                const hasLines = Boolean(step.lines && step.lines.length > 0);
+                const showClosingBody = shouldShowStepNote({
+                  note: step.body,
+                  whyMove: step.whyMove,
+                  lines: step.lines,
+                  label: step.heading,
+                });
+
+                return (
                   <div
-                    className="font-bold text-[14px] tracking-wide"
-                    style={{ color: ACCENT_VAR[spec.proof!.tone] }}
+                    key={sIdx}
+                    className={`space-y-3 ${
+                      sIdx > 0 && !isStepFocus ? 'pt-5 border-t border-[var(--island-border)]/50' : ''
+                    }`}
                   >
-                    <MathText text={step.heading} disableLinks />
-                  </div>
-
-                  {step.whyMove && (
-                    <div className="pl-3 py-0.5 border-l-2 border-[var(--blue)]/55 flex items-start gap-2 text-[13.5px] leading-[1.6] text-[var(--ink)]/82">
-                      <Compass size={13} className="text-[var(--blue)]/80 shrink-0 mt-1" />
-                      <div>
-                        <span className="font-semibold text-[var(--blue)]">Why this move: </span>
-                        <MathText text={step.whyMove} disableLinks />
-                      </div>
+                    <div
+                      className="font-bold text-[15px] tracking-[-0.01em]"
+                      style={{ color: ACCENT_VAR[spec.proof!.tone] }}
+                    >
+                      <MathText text={step.heading} disableLinks />
                     </div>
-                  )}
 
-                  {step.lines && step.lines.length > 0 ? (
-                    <div className="rounded-xl border border-[var(--island-border)]/75 bg-[var(--bg)]/85 divide-y divide-[var(--island-border)]/45 overflow-hidden">
-                      {step.lines.map((line, lIdx) => (
-                        <div
-                          key={lIdx}
-                          className={`grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-2 lg:gap-4 items-center px-3.5 sm:px-4 py-2.5 ${
-                            line.highlight
-                              ? 'bg-[var(--accent-soft)]/22 border-l-[3px] border-l-[var(--accent)]'
-                              : ''
-                          }`}
-                        >
-                          <div className="math-scroll-box overflow-x-auto">
-                            <MathBlock latex={line.math} />
+                    {step.whyMove && (
+                      <p className="m-0 text-[15px] leading-[1.74] text-[var(--ink)]/92">
+                        <MathText text={step.whyMove} />
+                      </p>
+                    )}
+
+                    {hasLines ? (
+                      <div className="space-y-3.5 pt-0.5">
+                        {step.lines!.map((line, lIdx) => (
+                          <div
+                            key={lIdx}
+                            className={`space-y-1.5 ${
+                              line.highlight
+                                ? 'pl-3.5 sm:pl-4 py-2 border-l-[3px] border-l-[var(--accent)] bg-[var(--accent-soft)]/14 rounded-r-xl'
+                                : ''
+                            }`}
+                          >
+                            <p className="m-0 text-[14.5px] sm:text-[15px] leading-[1.68] text-[var(--ink)]/82">
+                              <MathText text={line.reason} />
+                            </p>
+                            <div className="math-scroll-box overflow-x-auto py-0.5">
+                              <MathBlock latex={line.math} />
+                            </div>
                           </div>
-                          <div className="flex items-start gap-2 text-[13.5px] sm:text-[14px] leading-[1.6] text-[var(--ink)]/82 lg:border-l lg:border-[var(--island-border)]/45 lg:pl-3.5">
-                            <span
-                              aria-hidden="true"
-                              className={`shrink-0 ${
-                                line.highlight
-                                  ? 'text-[var(--accent)] font-bold'
-                                  : 'text-[var(--muted)]/65 font-medium'
-                              }`}
-                            >
-                              ←
-                            </span>
-                            <span>
-                              <MathText text={line.reason} disableLinks />
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    step.math &&
-                    step.math.length > 0 && (
-                      <div className="math-scroll-box px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--island-border)]/75 space-y-1.5 overflow-x-auto">
-                        {step.math.map((latex, mIdx) => (
-                          <MathBlock key={mIdx} latex={latex} />
                         ))}
                       </div>
-                    )
-                  )}
+                    ) : (
+                      step.math &&
+                      step.math.length > 0 && (
+                        <div className="math-scroll-box px-3.5 py-2.5 rounded-xl bg-[var(--bg)]/80 border border-[var(--island-border)]/65 space-y-1.5 overflow-x-auto">
+                          {step.math.map((latex, mIdx) => (
+                            <MathBlock key={mIdx} latex={latex} />
+                          ))}
+                        </div>
+                      )
+                    )}
 
-                  {step.body && (
-                    <p
-                      className={
-                        step.lines && step.lines.length > 0
-                          ? 'm-0 text-[13.5px] leading-[1.65] text-[var(--muted)]'
-                          : 'm-0'
-                      }
-                    >
-                      <MathText text={step.body} disableLinks />
-                    </p>
-                  )}
-                </div>
-              ))}
+                    {showClosingBody && step.body && (
+                      <p
+                        className={
+                          hasLines
+                            ? 'm-0 pt-2.5 border-t border-[var(--island-border)]/40 text-[14.5px] leading-[1.7] text-[var(--ink)]/84'
+                            : 'm-0'
+                        }
+                      >
+                        <MathText text={step.body} />
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
 
               {isStepFocus && (
                 <div className="pt-2 border-t border-[var(--island-border)]/65 flex items-center justify-between gap-2 flex-wrap">
@@ -1192,7 +1230,7 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
                     <strong className="text-[var(--red)]">
                       <MathText text={spec.proof.caution.title} disableLinks />:{' '}
                     </strong>
-                    <MathText text={spec.proof.caution.text} disableLinks />
+                    <MathText text={spec.proof.caution.text} />
                   </div>
                 </div>
               )}
@@ -1235,7 +1273,7 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
                     </button>
                     {isOpen && (
                       <div className="pt-2 border-t border-[var(--island-border)]/70 text-[14px] sm:text-[14.5px] leading-[1.7] text-[var(--ink)]/92">
-                        <MathText text={q.answer} disableLinks />
+                        <MathText text={q.answer} />
                       </div>
                     )}
                   </div>
@@ -1268,7 +1306,7 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
               </div>
               {showThinkAnswer && (
                 <div className="rounded-xl border border-[var(--red)]/35 bg-[var(--red)]/8 px-3.5 py-3 text-[14px] leading-[1.68] text-[var(--ink)]">
-                  <MathText text={spec.thinkPrompt.answer} disableLinks />
+                  <MathText text={spec.thinkPrompt.answer} />
                 </div>
               )}
             </div>

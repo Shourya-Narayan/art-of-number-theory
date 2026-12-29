@@ -118,7 +118,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
           {
             label: "1. Isolate y as a rational function of x",
             whyMove:
-              "When an equation is linear in $y$, solving directly for $y$ converts the Diophantine problem into an integrality test on a rational function of $x$ without remembering the SFFT scaling formula.",
+              "Because $y$ appears only linearly in $3xy - 5x - 7y = 19$, solving directly for $y$ converts the equation into an integrality test on a rational function of $x$ with linear denominator $3x - 7$.",
             lines: [
               {
                 math: "3xy - 7y = 5x + 19 \\iff (3x - 7)y = 5x + 19",
@@ -346,7 +346,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
           {
             label: "1. Substitute 2x = 3y − 1 into y² + 3x = b² and clear fractions",
             whyMove:
-              "Instead of running a second square squeeze on $y^2 + 3x$, eliminate $x$ right after the first squeeze to turn $y^2 + 3x = b^2$ into a single-variable quadratic square problem.",
+              "Once the first square squeeze locks $2x = 3y - 1$, substituting $x$ straight into $y^2 + 3x = b^2$ collapses the system into a single-variable quadratic square equation ready for difference-of-squares factoring.",
             lines: [
               {
                 math: "x \\ge y \\ge 1 \\implies 3y = 2x + 1 \\implies x = \\frac{3y - 1}{2}",
@@ -382,7 +382,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
               },
               {
                 math: "(4y + 9)^2 - (4b)^2 = 105 \\iff (4y + 9 - 4b)(4y + 9 + 4b) = 105",
-                reason: "Factor the difference of squares; since $y, b \\ge 1$, both factors are positive divisors of $105 = 3 \\cdot 5 \\cdot 7$.",
+                reason: "Factor the difference of squares; taking $b > 0$ makes $4y + 9 + 4b > 0$, so positivity of $105$ forces both factors to be positive divisors of $105 = 3 \\cdot 5 \\cdot 7$.",
                 highlight: true,
               },
             ],
@@ -768,8 +768,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
           'To run Fermat infinite descent (Play 4B), assume a positive solution with least $x > 0$; homogeneity immediately forces $\\gcd(x, y) = 1$, and checking modulo $4$ fixes the parities needed to halve $z \\pm w$.',
         lines: [
           {
-            math: '\\gcd(x, y) > 1 \\implies \\frac{(x, y, z, w)}{\\gcd(x, y)} \\text{ solves the system with } \\frac{x}{\\gcd(x, y)} < x \\; (\\bot)',
-            reason: 'Minimality of $x$ eliminates any shared prime factor of $x$ and $y$, forcing $\\gcd(x, y) = 1$.',
+            math: 'd := \\gcd(x, y) > 1 \\implies \\left(\\frac{x}{d},\\; \\frac{y}{d},\\; \\frac{z}{d},\\; \\frac{w}{d}\\right) \\text{ solves the system with } \\frac{x}{d} < x \\; (\\bot)',
+            reason: 'If $d = \\gcd(x, y)$ exceeded $1$, dividing all four coordinates by $d$ would yield a strictly smaller positive solution, contradicting minimality of $x$ and forcing $\\gcd(x, y) = 1$.',
           },
           {
             math: 'x, y \\text{ both odd} \\implies z^2 \\equiv 2 \\pmod{4} \\; (\\bot); \\qquad x \\text{ even},\\; y \\text{ odd} \\implies w^2 \\equiv 3 \\pmod{4} \\; (\\bot)',
@@ -922,7 +922,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
         ],
         math: [
           'x^2 + y^2 + 1 = kxy, \\qquad x \\ge y \\ge 1 \\text{ minimizes } x + y',
-          'x = y \\implies 2x^2 + 1 = kx^2 \\implies x^2 \\mid 1 \\implies x = y = 1 \\implies k = \\frac{1 + 1 + 1}{1} = 3',
+          'x = y \\implies (k - 2)x^2 = 1 \\implies x = y = 1 \\implies k = \\frac{1 + 1 + 1}{1} = 3',
         ],
         note: 'Because $ab$ appears in the denominator, neither coordinate can vanish. Checking the boundary of the ordering $x \\ge y$, namely the diagonal $x = y$, forces $x^2 \\mid 1$ and hence $x = y = 1$ with $k = 3$.',
         isKeyManipulation: true,
@@ -1130,7 +1130,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
           {
             label: "2. Generate infinitely many pairs via the elementary sign-flip identity",
             whyMove:
-              "Rather than invoking full Pell theory, verify an explicit linear map $(a, b) \\mapsto (a + 2b, a + b)$ that strictly grows both coordinates while simply negating $a^2 - 2b^2$.",
+              "The explicit linear map $(a, b) \\mapsto (a + 2b, a + b)$ (multiplication by $1 + \\sqrt{2}$ in $\\mathbb{Z}[\\sqrt{2}]$) strictly enlarges both coordinates while negating $a^2 - 2b^2$, generating infinitely many solutions directly.",
             lines: [
               {
                 math: "(a + 2b)^2 - 2(a + b)^2 = (a^2 + 4ab + 4b^2) - (2a^2 + 4ab + 2b^2) = -(a^2 - 2b^2)",
@@ -1244,7 +1244,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '2. Sieve Modulo 11 to Find the Minimal n ≥ 6',
         whyMove:
-          'Rather than testing every integer $n \\ge 6$ one by one, reducing $n^2 + 10 = 11k^2$ modulo $11$ cuts the search space by a factor of $5.5$ to just $n \\equiv \\pm 1 \\pmod{11}$.',
+          'Reducing $n^2 + 10 = 11k^2$ modulo the prime $11$ collapses $n^2 \\equiv 1 \\pmod{11}$, narrowing every candidate $n \\ge 6$ to the two residue classes $n \\equiv \\pm 1 \\pmod{11}$.',
         lines: [
           {
             math: 'n^2 \\equiv -10 \\equiv 1 \\pmod{11} \\implies n \\equiv \\pm 1 \\pmod{11}',
@@ -1289,7 +1289,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          '10^2 - 11 \\cdot 3^2 = 1 \\implies n_m + k_m\\sqrt{11} := (23 + 7\\sqrt{11})(10 + 3\\sqrt{11})^m \\quad (m \\ge 0)',
+          '10^2 - 11 \\cdot 3^2 = 1; \\qquad n_m + k_m\\sqrt{11} := (23 + 7\\sqrt{11})(10 + 3\\sqrt{11})^m \\quad (m \\ge 0)',
           'n_m^2 - 11 k_m^2 = (23^2 - 11 \\cdot 7^2)(10^2 - 11 \\cdot 3^2)^m = (-10) \\cdot 1^m = -10',
         ],
         note: 'Multiplying $(n_m + k_m\\sqrt{11})$ by its conjugate preserves the norm value $-10$. Since $(n_m)$ strictly increases from $n_0 = 23 \\ge 6$, every $m \\ge 0$ yields a distinct valid $11$-tuple.',

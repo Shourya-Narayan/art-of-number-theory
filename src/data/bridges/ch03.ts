@@ -139,8 +139,8 @@ export const CH03_BRIDGES: ProofItemData[] = [
         whyMove: 'Sum the geometric progression $1 + b + \\dots + b^{n-1}$ to collapse an $n$-digit string of identical digits into a single power $b^n$.',
         lines: [
           {
-            math: '(b - 1)(1 + b + b^2 + \\dots + b^{n-1}) = b^n - 1 \\implies R_n^{(b)} := (\\underbrace{11\\dots 1}_{n})_b = \\frac{b^n - 1}{b - 1}',
-            reason: 'Multiplying by $b - 1$ telescopes all intermediate powers of $b$, leaving $b^n - 1$.',
+            math: '(b - 1)(1 + b + b^2 + \\dots + b^{n-1}) = b^n - 1 \\implies R_n^{(b)} = (\\underbrace{11\\dots 1}_{n})_b = \\frac{b^n - 1}{b - 1}',
+            reason: 'Multiplying the base-$b$ repunit $R_n^{(b)} = 1 + b + \\dots + b^{n-1}$ by $b - 1$ telescopes all intermediate powers of $b$, leaving $b^n - 1$.',
           },
           {
             math: 'R_n = \\frac{10^n - 1}{9}, \\qquad \\underbrace{dd\\dots d}_{n} = d \\cdot \\frac{10^n - 1}{9}',
