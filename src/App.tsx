@@ -220,6 +220,8 @@ function WhiteboardApp({
     setCommandPaletteOpen,
     shortcutsOpen,
     setShortcutsOpen,
+    focusMode,
+    setFocusMode,
     dockCollapsed,
     setDockCollapsed,
     searchQuery,
@@ -770,6 +772,21 @@ function WhiteboardApp({
     [guidedSession.startCustomSession, setNotesOpen]
   );
 
+  const handleToggleFocusMode = useCallback(() => {
+    setFocusMode((prev) => {
+      const next = !prev;
+      if (next) {
+        setNotesOpen(false);
+        setDrawerOpen(false);
+        setDepsPopoverOpen(false);
+        showToast('Focus mode on (press Z or Esc to exit)');
+      } else {
+        showToast('Focus mode off');
+      }
+      return next;
+    });
+  }, [setFocusMode, setNotesOpen, setDrawerOpen, setDepsPopoverOpen, showToast]);
+
   useWorkspaceShortcuts({
     settingsOpen,
     setSettingsOpen,
@@ -783,6 +800,9 @@ function WhiteboardApp({
     setNotesOpen,
     depsPopoverOpen,
     setDepsPopoverOpen,
+    focusMode,
+    setFocusMode,
+    onToggleFocusMode: handleToggleFocusMode,
     isLiveItem: nav.isLiveItem,
     liveViewMode: nav.liveViewMode,
     onUndoScribble: handleUndoScribble,
@@ -811,11 +831,21 @@ function WhiteboardApp({
 
   const lastCanvasStep = Math.max(0, (nav.liveModule?.steps.length ?? 1) - 1);
   const hasPanOffset = Math.abs(pan.x) > 0.5 || Math.abs(pan.y) > 0.5;
+  const isSelfContainedBoard =
+    !nav.showGeometryCanvas &&
+    !playback.practiceMode &&
+    !dockGuidedSession &&
+    Boolean(
+      nav.isCommandCenter ||
+        (nav.activeItem.interactiveBridge &&
+          nav.activeItem.interactiveBridge !== 'wop-induction-descent-flowchart')
+    );
+  const hideStoryDock = isSelfContainedBoard || (focusMode && !nav.showGeometryCanvas);
 
   return (
     <TheoremLinkProvider currentItem={nav.activeItem} onNavigate={handleNavigateInlineTheorem}>
       <main
-        className={`whiteboard-stage ${showGrid ? `show-grid grid-${personalization.gridPattern}` : ''} ${notesOpen ? 'notes-open' : ''} ${dockCollapsed ? 'dock-collapsed' : !nav.showGeometryCanvas ? 'dock-algebraic-compact' : ''}`}
+        className={`whiteboard-stage ${showGrid && !focusMode ? `show-grid grid-${personalization.gridPattern}` : ''} ${!nav.showGeometryCanvas ? 'is-reading-mode' : ''} ${focusMode ? 'is-focus-mode' : ''} ${notesOpen ? 'notes-open' : ''} ${hideStoryDock ? 'dock-hidden' : dockCollapsed ? 'dock-collapsed' : !nav.showGeometryCanvas ? 'dock-algebraic-compact' : ''}`}
       >
         {/* Dual Canvas Layers: #geometryCanvas + #scribbleCanvas */}
         <WhiteboardCanvas
@@ -920,6 +950,7 @@ function WhiteboardApp({
                 splitMode={nav.isSplitMode}
                 splitWidthRatio={splitRatio}
                 notesOpen={notesOpen}
+                focusMode={focusMode}
                 hasModeToggle={nav.isLiveItem && !drawerOpen}
                 studyOrderMode={personalization.studyOrderMode}
                 onSelectStep={playback.jumpToStep}
@@ -1003,6 +1034,8 @@ function WhiteboardApp({
           onCopyLink={handleCopyLink}
           tool={tool}
           isReadingOnly={!nav.showGeometryCanvas}
+          focusMode={focusMode}
+          onToggleFocusMode={handleToggleFocusMode}
           onSelectTool={setTool}
           inkColor={inkColor}
           onSelectInk={setInkColor}
@@ -1043,50 +1076,53 @@ function WhiteboardApp({
           />
         )}
 
-        {/* Bottom Floating Story Dock */}
-        <StoryDock
-          badge={nav.activeItem.badge}
-          title={nav.activeItem.title}
-          hint={
-            playback.useCanvasSteps && nav.liveModule?.hint
-              ? nav.liveModule.hint
-              : nav.isLiveItem
-                ? 'Press A to toggle Visual / Split / Algebraic'
-                : playback.practiceMode
-                  ? 'Press H to toggle Practice Mode'
-                  : undefined
-          }
-          steps={playback.dockSteps}
-          stepIdx={playback.clampedStepIdx}
-          isPlaying={playback.isPlaying}
-          progressBarRef={progressBarRef}
-          speed={speed}
-          hoverTagStore={hoverTagStore}
-          hasVisualCanvas={nav.showGeometryCanvas}
-          collapsed={dockCollapsed}
-          practiceMode={playback.practiceMode && !playback.useCanvasSteps}
-          solutionRevealed={playback.solutionRevealed}
-          revealAllSteps={playback.revealAllSteps}
-          sessionView={sessionView}
-          guidedSession={dockGuidedSession}
-          islandController={islandController}
-          onToggleCollapse={handleToggleDockCollapse}
-          onSelectStep={playback.jumpToStep}
-          onPrevStep={playback.handlePrevStep}
-          onNextStep={playback.handleNextStep}
-          onPrevProof={nav.handlePrevProof}
-          onNextProof={nav.handleNextProof}
-          onTogglePlay={playback.handleTogglePlay}
-          onReplay={playback.handleReplay}
-          onCycleSpeed={playback.handleCycleSpeed}
-          onChangeSpeed={setSpeed}
-        />
+        {/* Bottom Floating Story Dock (omitted on self-contained boards and reading Focus Mode so nothing overlaps the proof) */}
+        {!hideStoryDock && (
+          <StoryDock
+            badge={nav.activeItem.badge}
+            title={nav.activeItem.title}
+            hint={
+              playback.useCanvasSteps && nav.liveModule?.hint
+                ? nav.liveModule.hint
+                : nav.isLiveItem
+                  ? 'Press A to toggle Visual / Split / Algebraic'
+                  : playback.practiceMode
+                    ? 'Press H to toggle Practice Mode'
+                    : undefined
+            }
+            steps={playback.dockSteps}
+            stepIdx={playback.clampedStepIdx}
+            isPlaying={playback.isPlaying}
+            progressBarRef={progressBarRef}
+            speed={speed}
+            hoverTagStore={hoverTagStore}
+            hasVisualCanvas={nav.showGeometryCanvas}
+            collapsed={dockCollapsed}
+            practiceMode={playback.practiceMode && !playback.useCanvasSteps}
+            solutionRevealed={playback.solutionRevealed}
+            revealAllSteps={playback.revealAllSteps}
+            sessionView={sessionView}
+            guidedSession={dockGuidedSession}
+            islandController={islandController}
+            onToggleCollapse={handleToggleDockCollapse}
+            onSelectStep={playback.jumpToStep}
+            onPrevStep={playback.handlePrevStep}
+            onNextStep={playback.handleNextStep}
+            onPrevProof={nav.handlePrevProof}
+            onNextProof={nav.handleNextProof}
+            onTogglePlay={playback.handleTogglePlay}
+            onReplay={playback.handleReplay}
+            onCycleSpeed={playback.handleCycleSpeed}
+            onChangeSpeed={setSpeed}
+          />
+        )}
 
-        {/* Floating Workspace Zoom Control */}
-        {!drawerOpen && (
+        {/* Floating Workspace Zoom Control (hidden in Focus Mode; whisper-quiet at 100% during reading) */}
+        {!drawerOpen && !focusMode && (
           <ZoomIsland
             zoom={zoom}
             hasPanOffset={hasPanOffset}
+            isReadingOnly={!nav.showGeometryCanvas}
             islandController={islandController}
             onZoomOut={handleZoomOut}
             onZoomIn={handleZoomIn}

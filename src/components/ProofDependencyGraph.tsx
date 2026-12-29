@@ -73,6 +73,7 @@ interface GraphViewState {
   showAllUses: boolean;
   showAllIndirect: boolean;
   showAllDiscovery: boolean;
+  collapsed: boolean;
 }
 
 const DEFAULT_VISIBLE_LIMIT = 6;
@@ -84,6 +85,7 @@ const DEFAULT_VIEW_STATE: Omit<GraphViewState, 'itemKey'> = {
   showAllUses: false,
   showAllIndirect: false,
   showAllDiscovery: false,
+  collapsed: false,
 };
 
 const FOCUS_RING_CLASS =
@@ -529,7 +531,11 @@ export const ProofDependencyGraph = memo(function ProofDependencyGraph({
       }
     >
       {/* Header & Interactive Filter Controls */}
-      <div className="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-[var(--island-border)]">
+      <div
+        className={`flex flex-wrap items-start justify-between gap-2 ${
+          activeViewState.collapsed && !onClose ? '' : 'pb-2.5 border-b border-[var(--island-border)]'
+        }`}
+      >
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             {hasDeps ? (
@@ -597,7 +603,9 @@ export const ProofDependencyGraph = memo(function ProofDependencyGraph({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 min-w-0 shrink-0">
-          {hasDeps && (neighborhood.usedBy.length > 0 || neighborhood.indirectPyqs.length > 0) && (
+          {!activeViewState.collapsed &&
+            hasDeps &&
+            (neighborhood.usedBy.length > 0 || neighborhood.indirectPyqs.length > 0) && (
             <div
               className="inline-flex flex-wrap items-center gap-0.5 p-0.5 rounded-lg bg-[var(--chip-bg)] border border-[var(--island-border)] max-w-full"
               role="group"
@@ -646,7 +654,7 @@ export const ProofDependencyGraph = memo(function ProofDependencyGraph({
             </div>
           )}
 
-          {onClose && (
+          {onClose ? (
             <button
               type="button"
               onClick={onClose}
@@ -656,9 +664,24 @@ export const ProofDependencyGraph = memo(function ProofDependencyGraph({
             >
               <X size={15} />
             </button>
+          ) : (
+            <button
+              type="button"
+              data-testid="toggle-dependency-map-btn"
+              onClick={() => updateViewState({ collapsed: !activeViewState.collapsed })}
+              aria-expanded={!activeViewState.collapsed}
+              aria-label={activeViewState.collapsed ? 'Show dependency map' : 'Hide dependency map'}
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--chip-border)] bg-[var(--chip-bg)]/70 text-[11px] font-semibold text-[var(--muted)] hover:text-[var(--ink)] hover:border-[var(--accent-border)] transition-colors cursor-pointer ${FOCUS_RING_CLASS}`}
+            >
+              <span>{activeViewState.collapsed ? 'Show' : 'Hide'}</span>
+              {activeViewState.collapsed ? <ChevronDown size={13} /> : <ChevronUp size={13} />}
+            </button>
           )}
         </div>
       </div>
+
+      {!activeViewState.collapsed && (
+        <>
 
       {/* Weakest Prerequisite Suggestion Strip */}
       {weakestPrereq && (
@@ -1008,6 +1031,8 @@ export const ProofDependencyGraph = memo(function ProofDependencyGraph({
             </button>
           )}
         </div>
+      )}
+        </>
       )}
     </section>
   );

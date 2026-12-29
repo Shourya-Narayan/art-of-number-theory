@@ -15,6 +15,9 @@ export interface UseWorkspaceShortcutsOptions {
   setNotesOpen: (open: boolean) => void;
   depsPopoverOpen: boolean;
   setDepsPopoverOpen: (open: boolean) => void;
+  focusMode?: boolean;
+  setFocusMode?: (open: boolean) => void;
+  onToggleFocusMode?: () => void;
   isLiveItem: boolean;
   liveViewMode: LiveViewMode;
   onUndoScribble: () => void;
@@ -64,6 +67,9 @@ export function useWorkspaceShortcuts(options: UseWorkspaceShortcutsOptions) {
         setNotesOpen,
         depsPopoverOpen,
         setDepsPopoverOpen,
+        focusMode = false,
+        setFocusMode,
+        onToggleFocusMode,
         isLiveItem,
         liveViewMode,
         onUndoScribble,
@@ -139,6 +145,11 @@ export function useWorkspaceShortcuts(options: UseWorkspaceShortcutsOptions) {
         if (drawerOpen) {
           ev.preventDefault();
           setDrawerOpen(false);
+          return;
+        }
+        if (focusMode && setFocusMode) {
+          ev.preventDefault();
+          setFocusMode(false);
         }
         return;
       }
@@ -293,6 +304,13 @@ export function useWorkspaceShortcuts(options: UseWorkspaceShortcutsOptions) {
         case 'G':
           ev.preventDefault();
           onToggleGrid();
+          break;
+        case 'z':
+        case 'Z':
+          if (onToggleFocusMode) {
+            ev.preventDefault();
+            onToggleFocusMode();
+          }
           break;
         case 'r':
         case 'R':

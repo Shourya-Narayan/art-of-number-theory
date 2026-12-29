@@ -11,6 +11,7 @@ import { useFloatingIsland, type FloatingIslandController } from '../hooks/useFl
 interface ZoomIslandProps {
   zoom: number;
   hasPanOffset?: boolean;
+  isReadingOnly?: boolean;
   islandController: FloatingIslandController;
   onZoomOut: () => void;
   onZoomIn: () => void;
@@ -20,6 +21,7 @@ interface ZoomIslandProps {
 export const ZoomIsland = memo(function ZoomIsland({
   zoom,
   hasPanOffset = false,
+  isReadingOnly = false,
   islandController,
   onZoomOut,
   onZoomIn,
@@ -33,7 +35,7 @@ export const ZoomIsland = memo(function ZoomIsland({
     <div
       id="zoomIsland"
       {...zoomIsland.props}
-      className={`island zoom-island ${zoomIsland.className}`}
+      className={`island zoom-island ${isReadingOnly && isDefault ? 'is-reading-quiet' : ''} ${zoomIsland.className}`}
       role="group"
       aria-label="Workspace zoom"
     >

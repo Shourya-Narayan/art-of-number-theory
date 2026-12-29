@@ -132,6 +132,20 @@
   padding: 5px 14px;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .zoom-island.is-reading-quiet:not(:hover):not(:focus-within):not(.island-dragging):not(.island-style-preview) {
+    opacity: calc(0.46 * var(--island-opacity, var(--toolbar-opacity, 1)));
+  }
+
+  .whiteboard-stage.is-reading-mode .top-toolbar .island:not(:hover):not(:focus-within):not(.island-dragging):not(.island-style-preview) {
+    opacity: calc(0.76 * var(--island-opacity, var(--toolbar-opacity, 1)));
+  }
+
+  .whiteboard-stage.is-focus-mode .top-toolbar .island:not(:hover):not(:focus-within) {
+    opacity: 0.56;
+  }
+}
+
 .zoom-readout {
   min-width: 48px;
   padding: 0 6px;

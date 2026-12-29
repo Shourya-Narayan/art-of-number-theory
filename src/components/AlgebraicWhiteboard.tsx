@@ -354,6 +354,7 @@ export interface AlgebraicWhiteboardProps {
   splitMode?: boolean;
   splitWidthRatio?: number;
   notesOpen?: boolean;
+  focusMode?: boolean;
   hasModeToggle?: boolean;
   studyOrderMode?: StudyOrderMode;
   itemLearningSummary?: ItemLearningSummary | null;
@@ -413,6 +414,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   splitMode = false,
   splitWidthRatio,
   notesOpen = false,
+  focusMode = false,
   hasModeToggle = false,
   studyOrderMode = 'arcs',
   itemLearningSummary = null,
@@ -672,7 +674,15 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
       currentMasteryDisplay &&
       (currentMastery.tier !== 'unseen' || currentMastery.needsReview)
   );
-  const hasSessionPhasePill = Boolean(sessionView && sessionView.supportsPracticeMode);
+  const hasSessionPhasePill = Boolean(
+    practiceMode && sessionView && sessionView.supportsPracticeMode
+  );
+  const showPrereqAlertBanner = Boolean(
+    (!practiceMode || showTakeaway) &&
+      readiness &&
+      readiness.status !== 'ready' &&
+      readiness.weakestFirst.length > 0
+  );
   const hasHeaderStatusRow = Boolean(
     item.isPyq ||
       showEssential ||
@@ -971,8 +981,8 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
         )}
 
         {/* Header Strip */}
-        <div className="sketch-card px-4 sm:px-5 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-          <div className="min-w-0 flex-1 space-y-1.5">
+        <div className="sketch-card px-4 sm:px-5 py-3 sm:py-3.5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
+          <div className="min-w-0 flex-1 space-y-1">
             <div className="flex items-center gap-x-2 gap-y-1 flex-wrap">
               <span className="proof-badge">{item.badge}</span>
               <span className="text-[12px] font-medium text-[var(--muted)] leading-snug">
@@ -981,26 +991,26 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
               </span>
             </div>
 
-            <h2 className="hand-heading text-[26px] sm:text-[31px] font-bold text-[var(--ink)] leading-snug sm:leading-tight m-0">
+            <h2 className="hand-heading text-[26px] sm:text-[30px] font-bold text-[var(--ink)] leading-snug sm:leading-tight m-0">
               {item.title}
             </h2>
 
             {hasHeaderStatusRow && (
               <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
                 {item.isPyq && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold leading-none bg-[var(--red)]/12 text-[var(--red)] border border-[var(--red)]/35">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold leading-none bg-[var(--red)]/10 text-[var(--red)] border border-[var(--red)]/30">
                     <Award size={11} />
                     PYQ
                   </span>
                 )}
                 {showEssential && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold leading-none bg-[var(--gold-soft)] text-[var(--gold)] border border-[var(--gold)]/35">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-semibold leading-none bg-[var(--gold-soft)]/75 text-[var(--gold)] border border-[var(--gold)]/28">
                     <Star size={10} fill="currentColor" />
                     Essential
                   </span>
                 )}
                 {showLowProb && (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10.5px] font-semibold leading-none bg-[var(--violet)]/10 text-[var(--violet)] border border-[var(--violet)]/28">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10.5px] font-semibold leading-none bg-[var(--violet)]/10 text-[var(--violet)] border border-[var(--violet)]/25">
                     Bonus Deep Proof
                   </span>
                 )}
@@ -1022,7 +1032,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                   </span>
                 )}
                 {item.bookFigure && (
-                  <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--accent)] pl-0.5">
+                  <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[var(--muted)] pl-0.5">
                     <BookOpen size={12} />
                     <span>{item.bookFigure}</span>
                   </span>
@@ -1039,7 +1049,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                 onClick={() =>
                   depGraphWrapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 }
-                className="tool-btn shrink-0 border border-[var(--island-border)] tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
+                className="tool-btn shrink-0 border border-[var(--island-border)] tabular-nums text-[var(--muted)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
                 title={mapJumpButton.title}
               >
                 <GitBranch size={13} className="text-[var(--accent)]" />
@@ -1052,12 +1062,12 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
               type="button"
               id="practiceToggleBtn"
               onClick={onTogglePracticeMode}
-              className={`tool-btn shrink-0 ${FOCUS_RING_CLASS} ${practiceMode ? 'active' : ''}`}
+              className={`tool-btn shrink-0 border border-[var(--island-border)] ${FOCUS_RING_CLASS} ${practiceMode ? 'active' : 'text-[var(--muted)] hover:text-[var(--ink)]'}`}
               title="Toggle Practice Mode: hides solution until revealed (H)"
               aria-pressed={practiceMode}
             >
               {practiceMode ? <EyeOff size={14} /> : <Eye size={14} />}
-              <span>{practiceMode ? 'Practice: ON' : 'Practice: OFF'}</span>
+              <span>{practiceMode ? 'Practicing' : 'Practice'}</span>
             </button>
           </div>
         </div>
@@ -1193,105 +1203,81 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           );
         })()}
 
-        {/* Inline Learn-First Prerequisite Strip (hidden during unrevealed Practice Mode) */}
-        {isConceptItem && neighborhood.dependsOn.length > 0 && (!practiceMode || showTakeaway) && (
-          <div
-            id="learnFirstStrip"
-            className="px-1 flex items-center gap-x-2 gap-y-1 flex-wrap text-[12px] text-[var(--muted)]"
-          >
-            <span className="font-bold uppercase tracking-wide text-[10.5px] text-[var(--muted)]">
-              Learn First:
-            </span>
-            {neighborhood.dependsOn.slice(0, 4).map((dep, idx) => {
-              const depMastery = masteryById?.get(dep.key);
-              const depMeta = depMastery ? getMasteryDisplayMeta(depMastery) : null;
-              return (
+        {/* Single Compact Prerequisite Row (deduplicated: shows readiness strip when prereqs need review, otherwise quiet Builds On links) */}
+        {!showPrereqAlertBanner &&
+          isConceptItem &&
+          neighborhood.dependsOn.length > 0 &&
+          (!practiceMode || showTakeaway) && (
+            <div
+              id="learnFirstStrip"
+              className="px-1 flex items-center gap-x-2 gap-y-1 flex-wrap text-[12px] text-[var(--muted)]"
+            >
+              <span className="font-semibold uppercase tracking-wide text-[10.5px] text-[var(--muted)]">
+                Builds on:
+              </span>
+              {neighborhood.dependsOn.slice(0, 4).map((dep, idx) => (
                 <span key={dep.key} className="inline-flex items-center gap-1.5">
                   {idx > 0 && <span aria-hidden="true">·</span>}
                   <button
                     type="button"
                     onClick={() => onNavigateRef(dep.item)}
-                    className={`font-semibold text-[var(--ink)] underline decoration-[var(--accent)]/45 underline-offset-2 hover:text-[var(--accent)] transition cursor-pointer text-left ${FOCUS_RING_CLASS}`}
+                    className={`font-medium text-[var(--ink)]/85 underline decoration-[var(--island-border)] underline-offset-2 hover:text-[var(--accent)] hover:decoration-[var(--accent)] transition cursor-pointer text-left ${FOCUS_RING_CLASS}`}
                     title={`${dep.item.badge}: ${dep.item.title}`}
                   >
-                    {dep.item.badge} (
-                    {dep.item.title.length > 34
-                      ? `${dep.item.title.slice(0, 32)}…`
-                      : dep.item.title}
-                    )
+                    {dep.item.badge}
                   </button>
-                  {depMeta && depMastery && (depMastery.tier !== 'unseen' || depMastery.needsReview) && (
-                    <span
-                      className={`inline-flex items-center px-1.5 py-0.5 rounded border text-[9.5px] leading-none ${MASTERY_BADGE_TONE_CLASSES[depMeta.tone]}`}
-                    >
-                      {depMeta.label}
-                    </span>
-                  )}
                 </span>
-              );
-            })}
-            {neighborhood.dependsOn.length > 4 && (
-              <button
-                type="button"
-                onClick={() =>
-                  depGraphWrapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                }
-                className={`text-[11.5px] font-semibold text-[var(--accent)] hover:underline cursor-pointer ${FOCUS_RING_CLASS}`}
-              >
-                +{neighborhood.dependsOn.length - 4} more
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* Prerequisite Readiness Alert (spoiler-safe: hidden before Practice Mode reveal) */}
-        {(!practiceMode || showTakeaway) &&
-          readiness &&
-          readiness.status !== 'ready' &&
-          readiness.weakestFirst.length > 0 && (
-            <div
-              id="prereqAlertBanner"
-              data-testid="prereq-readiness-banner"
-              className="sketch-card px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-[var(--gold)]/45 bg-[var(--gold-soft)]/30"
-            >
-              <div className="min-w-0 space-y-0.5">
-                <div className="flex items-center gap-1.5 flex-wrap text-[11px] font-bold">
-                  {readinessDisplay && (
-                    <span
-                      className={`inline-flex items-center px-1.5 py-0.5 rounded border text-[10px] leading-none tabular-nums ${MASTERY_BADGE_TONE_CLASSES[readinessDisplay.tone]}`}
-                    >
-                      {readinessDisplay.label}
-                    </span>
-                  )}
-                  <span className="text-[var(--ink)]">Review prerequisites first</span>
-                </div>
-                <div className="text-[11.5px] text-[var(--muted)] leading-snug">
-                  Start with Ch.{readiness.weakestFirst[0].item.chapter}{' '}
-                  {readiness.weakestFirst[0].item.badge} (
-                  {readiness.weakestFirst[0].blockingReason.toLowerCase()}).
-                </div>
-              </div>
-              <div className="flex items-center gap-1.5 flex-wrap shrink-0">
-                {readiness.weakestFirst.slice(0, 3).map((diag, idx) => (
-                  <button
-                    key={diag.contentId}
-                    type="button"
-                    onClick={() => onNavigateRef(diag.item)}
-                    title={`${diag.item.badge}: ${diag.item.title} (${diag.blockingReason})`}
-                    className={`tool-btn text-[11px] border ${
-                      idx === 0
-                        ? 'border-[var(--gold)]/60 font-bold text-[var(--ink)]'
-                        : 'border-[var(--chip-border)]'
-                    } ${FOCUS_RING_CLASS}`}
-                  >
-                    <span>
-                      Ch.{diag.item.chapter} · {diag.item.badge}
-                    </span>
-                  </button>
-                ))}
-              </div>
+              ))}
+              {neighborhood.dependsOn.length > 4 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    depGraphWrapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  className={`text-[11.5px] font-medium text-[var(--accent)] hover:underline cursor-pointer ${FOCUS_RING_CLASS}`}
+                >
+                  +{neighborhood.dependsOn.length - 4} more
+                </button>
+              )}
             </div>
           )}
+
+        {/* Prerequisite Readiness Strip (compact single-row, spoiler-safe: hidden before Practice Mode reveal) */}
+        {showPrereqAlertBanner && readiness && (
+          <div
+            id="prereqAlertBanner"
+            data-testid="prereq-readiness-banner"
+            className="px-3.5 py-2 rounded-xl border border-[var(--gold)]/32 bg-[var(--gold-soft)]/22 flex items-center justify-between gap-2 flex-wrap text-[12px]"
+          >
+            <div className="flex items-center gap-2 flex-wrap min-w-0">
+              {readinessDisplay && (
+                <span
+                  className={`inline-flex items-center px-1.5 py-0.5 rounded border text-[10px] leading-none tabular-nums ${MASTERY_BADGE_TONE_CLASSES[readinessDisplay.tone]}`}
+                >
+                  {readinessDisplay.label}
+                </span>
+              )}
+              <span className="text-[var(--muted)]">Review first:</span>
+            </div>
+            <div className="flex items-center gap-1.5 flex-wrap shrink-0">
+              {readiness.weakestFirst.slice(0, 3).map((diag, idx) => (
+                <button
+                  key={diag.contentId}
+                  type="button"
+                  onClick={() => onNavigateRef(diag.item)}
+                  title={`${diag.item.badge}: ${diag.item.title} (${diag.blockingReason})`}
+                  className={`px-2 py-0.5 rounded-lg text-[11.5px] border bg-[var(--bg)]/80 hover:border-[var(--accent)] transition cursor-pointer tabular-nums ${
+                    idx === 0
+                      ? 'border-[var(--gold)]/55 font-semibold text-[var(--ink)]'
+                      : 'border-[var(--chip-border)] text-[var(--muted)] hover:text-[var(--ink)]'
+                  } ${FOCUS_RING_CLASS}`}
+                >
+                  Ch.{diag.item.chapter} · {diag.item.badge}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Interactive Bridge / Principle Board (replaces the standard prose wall) */}
         {hasInteractiveBridge ? (
@@ -1633,35 +1619,37 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                       </div>
 
                       {step.whyMove && (
-                        <div className="my-2.5 rounded-xl border border-[var(--blue)]/30 bg-[var(--blue-soft)]/25 px-3.5 py-2 flex items-start gap-2 text-[13.5px] sm:text-[14px] leading-[1.64] text-[var(--ink)]/92">
-                          <Compass size={14} className="text-[var(--blue)] shrink-0 mt-1" />
+                        <div className="my-2 pl-3 py-0.5 border-l-2 border-[var(--blue)]/55 flex items-start gap-2 text-[13.5px] leading-[1.6] text-[var(--ink)]/82">
+                          <Compass size={13} className="text-[var(--blue)]/80 shrink-0 mt-1" />
                           <div>
-                            <span className="font-semibold text-[var(--blue)]">
-                              How to think of this move:{' '}
-                            </span>
+                            <span className="font-semibold text-[var(--blue)]">Idea: </span>
                             <MathText text={step.whyMove} />
                           </div>
                         </div>
                       )}
 
                       {step.lines && step.lines.length > 0 ? (
-                        <div className="my-3 rounded-xl border border-[var(--island-border)] bg-[var(--bg)] divide-y divide-[var(--island-border)]/70 overflow-hidden">
+                        <div className="my-2.5 rounded-xl border border-[var(--island-border)]/75 bg-[var(--bg)]/85 divide-y divide-[var(--island-border)]/45 overflow-hidden">
                           {step.lines.map((line, lIdx) => (
                             <div
                               key={lIdx}
                               className={`grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-2 lg:gap-4 items-center px-3.5 sm:px-4 py-2.5 ${
                                 line.highlight
-                                  ? 'bg-[var(--accent-soft)]/20 border-l-[3px] border-l-[var(--accent)]'
+                                  ? 'bg-[var(--accent-soft)]/22 border-l-[3px] border-l-[var(--accent)]'
                                   : ''
                               }`}
                             >
                               <div className="math-scroll-box overflow-x-auto">
                                 <MathBlock latex={line.math} />
                               </div>
-                              <div className="flex items-start gap-2 text-[13.5px] sm:text-[14px] leading-[1.6] text-[var(--ink)]/86 lg:border-l lg:border-[var(--island-border)]/70 lg:pl-3.5">
+                              <div className="flex items-start gap-2 text-[13.5px] sm:text-[14px] leading-[1.6] text-[var(--ink)]/82 lg:border-l lg:border-[var(--island-border)]/45 lg:pl-3.5">
                                 <span
                                   aria-hidden="true"
-                                  className="text-[var(--accent)] font-bold shrink-0"
+                                  className={`shrink-0 ${
+                                    line.highlight
+                                      ? 'text-[var(--accent)] font-bold'
+                                      : 'text-[var(--muted)]/65 font-medium'
+                                  }`}
                                 >
                                   ←
                                 </span>
@@ -1675,7 +1663,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                       ) : (
                         step.math &&
                         step.math.length > 0 && (
-                          <div className="math-scroll-box my-3 px-3.5 sm:px-4 py-3 rounded-xl bg-[var(--bg)] border border-[var(--island-border)] space-y-2 overflow-x-auto">
+                          <div className="math-scroll-box my-3 px-3.5 sm:px-4 py-3 rounded-xl bg-[var(--bg)] border border-[var(--island-border)]/75 space-y-2 overflow-x-auto">
                             {step.math.map((latex, mIdx) => (
                               <MathBlock key={mIdx} latex={latex} />
                             ))}
@@ -1685,7 +1673,11 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
 
                       <StructuredMathText
                         text={step.note}
-                        className="text-[15px] sm:text-[15.5px] leading-[1.78] text-[var(--ink)]/92"
+                        className={
+                          step.lines && step.lines.length > 0
+                            ? 'mt-2.5 pt-2 border-t border-[var(--island-border)]/35 text-[13.5px] leading-[1.66] text-[var(--muted)]'
+                            : 'text-[15px] sm:text-[15.5px] leading-[1.78] text-[var(--ink)]/92'
+                        }
                         variant="compact"
                         tone="accent"
                         parseOptions={CALLOUT_PARSE_OPTIONS}
@@ -2077,7 +2069,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
       </div>
     </section>
 
-    {!splitMode && !notesOpen && !hasInteractiveBridge && outlineSections.length > 0 && (
+    {!splitMode && !notesOpen && !focusMode && !hasInteractiveBridge && outlineSections.length > 0 && (
       <OutlineRailSync
         containerRef={containerRef}
         sectionRefs={sectionRefs}

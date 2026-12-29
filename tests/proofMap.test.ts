@@ -7,6 +7,7 @@ import { AtlasDrawer } from '../src/components/AtlasDrawer.tsx';
 import { ProofDependencyGraph } from '../src/components/ProofDependencyGraph.tsx';
 import { StoryDock } from '../src/components/StoryDock.tsx';
 import { StudyInsightsTab } from '../src/components/StudyInsightsTab.tsx';
+import { TopToolbar } from '../src/components/TopToolbar.tsx';
 import { CONCEPT_BOARDS } from '../src/data/boards/index.ts';
 import { ALL_PROOF_ITEMS, findProofItemByContentId } from '../src/data/catalogIndex.ts';
 import { getContentId, type ContentId } from '../src/data/contentIdentity.ts';
@@ -1844,4 +1845,181 @@ test('all 144 Chapter 1-11 concept-whiteboard pages are registered and Chapters 
       cid
     );
   }
+});
+
+test('cognitive-overhead reductions: deduplicated prereqs, calm reading header, step-by-step Concept proof toggle, collapsible map, and Focus Mode toolbar', async () => {
+  const { AlgebraicWhiteboard } = await loadAlgebraicWhiteboard();
+  const { item: bezout } = await loadProof(lookup('1/thm-1.7'), { view: 'algebraic' });
+
+  const readingSessionView = deriveUnifiedSessionView({
+    kind: bezout.kind,
+    chapter: bezout.chapter,
+    viewMode: 'algebraic',
+    isLiveItem: false,
+    useCanvasSteps: false,
+    practiceMode: false,
+    solutionRevealed: true,
+    keyIdeaVisible: false,
+    revealAllSteps: true,
+    stepIdx: 0,
+    totalSteps: bezout.steps.length,
+  });
+
+  // 1. With unseen prereqs (mastery data provided): prereqAlertBanner replaces learnFirstStrip (zero duplication),
+  //    and reading-mode header omits noisy session-phase telemetry.
+  const htmlWithAlert = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item: bezout,
+    steps: bezout.steps,
+    altSolIdx: 0,
+    practiceMode: false,
+    solutionRevealed: true,
+    revealAllSteps: true,
+    activeStepIdx: 0,
+    keyIdeaVisible: false,
+    hoverTag: null,
+    splitMode: false,
+    learningSummaries: {},
+    progressMap: {},
+    sessionView: readingSessionView,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+  assert.match(htmlWithAlert, /id="prereqAlertBanner"/);
+  assert.doesNotMatch(htmlWithAlert, /id="learnFirstStrip"/);
+  assert.doesNotMatch(htmlWithAlert, /data-testid="whiteboard-session-phase"/);
+  assert.match(htmlWithAlert, /data-testid="concept-proof-mode-toggle"/);
+  assert.match(htmlWithAlert, /1 step at a time/);
+  assert.match(htmlWithAlert, /data-testid="toggle-dependency-map-btn"/);
+
+  // 2. Without mastery readiness alert: clean single-line Builds on strip appears
+  const htmlClean = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item: bezout,
+    steps: bezout.steps,
+    altSolIdx: 0,
+    practiceMode: false,
+    solutionRevealed: true,
+    revealAllSteps: true,
+    activeStepIdx: 0,
+    keyIdeaVisible: false,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+  assert.match(htmlClean, /id="learnFirstStrip"/);
+  assert.match(htmlClean, /Builds on:/);
+  assert.doesNotMatch(htmlClean, /id="prereqAlertBanner"/);
+
+  // 3. Reading-mode TopToolbar keeps center slot empty (Annotate lives in controlsIsland) and Focus Mode hides secondary islands
+  const islandController: FloatingIslandController = {
+    movableToolbar: false,
+    globalOpacity: 1,
+    islands: {},
+    previewIslandId: null,
+    onAutoActivateMovable: noOp,
+    onCommitPosition: noOp,
+    onOpenContextMenu: noOp,
+    onSnapSideChange: noOp,
+  };
+  const readingToolbar = renderToStaticMarkup(createElement(TopToolbar, {
+    proof: { chapter: bezout.chapter, badge: bezout.badge, title: bezout.title },
+    drawerOpen: false,
+    onToggleDrawer: noOp,
+    onPrevProof: noOp,
+    onNextProof: noOp,
+    historyEntries: [],
+    historyIndex: 0,
+    canHistoryBack: false,
+    canHistoryForward: false,
+    onHistoryBack: noOp,
+    onHistoryForward: noOp,
+    onHistoryJump: noOp,
+    onCopyLink: noOp,
+    tool: 'drag',
+    onSelectTool: noOp,
+    inkColor: 'blue',
+    onSelectInk: noOp,
+    canUndo: false,
+    onUndo: noOp,
+    onErase: noOp,
+    onReset: noOp,
+    zoom: 1,
+    onZoomOut: noOp,
+    onZoomIn: noOp,
+    onResetZoom: noOp,
+    showGrid: true,
+    onToggleGrid: noOp,
+    theme: 'dark',
+    onToggleTheme: noOp,
+    notesOpen: false,
+    onToggleNotes: noOp,
+    userDisplayName: null,
+    incognito: false,
+    onAccountClick: noOp,
+    settingsOpen: false,
+    onOpenSettings: noOp,
+    islandController,
+    isReadingOnly: true,
+    focusMode: false,
+    onToggleFocusMode: noOp,
+  }));
+  assert.doesNotMatch(readingToolbar, /id="toolsIsland"/);
+  assert.match(readingToolbar, /id="annotateToggleBtn"/);
+  assert.match(readingToolbar, /id="focusModeToggleBtn"/);
+
+  const focusToolbar = renderToStaticMarkup(createElement(TopToolbar, {
+    proof: { chapter: bezout.chapter, badge: bezout.badge, title: bezout.title },
+    drawerOpen: false,
+    onToggleDrawer: noOp,
+    onPrevProof: noOp,
+    onNextProof: noOp,
+    historyEntries: [],
+    historyIndex: 0,
+    canHistoryBack: false,
+    canHistoryForward: false,
+    onHistoryBack: noOp,
+    onHistoryForward: noOp,
+    onHistoryJump: noOp,
+    onCopyLink: noOp,
+    tool: 'drag',
+    onSelectTool: noOp,
+    inkColor: 'blue',
+    onSelectInk: noOp,
+    canUndo: false,
+    onUndo: noOp,
+    onErase: noOp,
+    onReset: noOp,
+    zoom: 1,
+    onZoomOut: noOp,
+    onZoomIn: noOp,
+    onResetZoom: noOp,
+    showGrid: true,
+    onToggleGrid: noOp,
+    theme: 'dark',
+    onToggleTheme: noOp,
+    notesOpen: false,
+    onToggleNotes: noOp,
+    userDisplayName: null,
+    incognito: false,
+    onAccountClick: noOp,
+    settingsOpen: false,
+    onOpenSettings: noOp,
+    islandController,
+    isReadingOnly: true,
+    focusMode: true,
+    onToggleFocusMode: noOp,
+  }));
+  assert.match(focusToolbar, /Exit Focus/);
+  assert.doesNotMatch(focusToolbar, /id="studioIsland"/);
+  assert.doesNotMatch(focusToolbar, /id="toolsIsland"/);
 });

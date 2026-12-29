@@ -128,6 +128,11 @@ const BOARD_GROUP: ShortcutGroupDef = {
       tokens: [k('G')],
     },
     {
+      id: 'toggle-focus',
+      description: 'Focus reading mode',
+      tokens: [k('Z')],
+    },
+    {
       id: 'zoom',
       description: 'Zoom',
       tokens: [k('Ctrl/Cmd'), sep('+'), k('-'), sep('/'), k('+'), sep('/'), k('0')],

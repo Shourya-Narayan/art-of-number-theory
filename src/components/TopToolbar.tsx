@@ -13,6 +13,8 @@ import {
   History,
   Keyboard,
   Link2,
+  Maximize2,
+  Minimize2,
   Moon,
   PenTool,
   RotateCcw,
@@ -72,6 +74,8 @@ export interface TopToolbarProps {
   onOpenSettings: (tab?: SettingsTabId) => void;
   islandController: FloatingIslandController;
   isReadingOnly?: boolean;
+  focusMode?: boolean;
+  onToggleFocusMode?: () => void;
   onOpenCommandPalette?: () => void;
   onOpenShortcuts?: () => void;
 }
@@ -115,6 +119,8 @@ export const TopToolbar = memo(function TopToolbar({
   onOpenSettings,
   islandController,
   isReadingOnly = false,
+  focusMode = false,
+  onToggleFocusMode,
   onOpenCommandPalette,
   onOpenShortcuts,
 }: TopToolbarProps) {
@@ -176,6 +182,89 @@ export const TopToolbar = memo(function TopToolbar({
   const zoomModified = Math.abs(zoom - 1) > 0.005;
   const mobileToolsActive = mobileToolsOpen || tool !== 'drag' || zoomModified;
   const showFullTools = !isReadingOnly || annotateExpanded || tool !== 'drag';
+
+  if (focusMode) {
+    return (
+      <header
+        className="top-toolbar is-focus-toolbar"
+        role="toolbar"
+        aria-label="Focus reading controls"
+      >
+        <div className="top-toolbar-slot top-toolbar-left">
+          <div id="navIsland" className="island left-island is-reading-calm">
+            <button
+              type="button"
+              id="atlasToggleBtn"
+              className={`tool-btn ${drawerOpen ? 'active' : ''}`}
+              onClick={onToggleDrawer}
+              title="Open Chapter Atlas (/ to search)"
+              aria-expanded={drawerOpen}
+            >
+              <BookOpen size={15} />
+              <span>Ch. {proof.chapter}</span>
+            </button>
+
+            <button
+              type="button"
+              className="tool-btn icon-only hide-phone"
+              onClick={onPrevProof}
+              title="Previous syllabus item ([)"
+              aria-label="Previous item"
+            >
+              <ChevronLeft size={16} />
+            </button>
+
+            <button
+              type="button"
+              className="tool-btn nav-proof-title-btn"
+              onClick={onToggleDrawer}
+              title={`${proof.badge} · ${proof.title} (click to open Atlas)`}
+            >
+              <span className="shrink-0 font-bold truncate">{proof.badge}</span>
+            </button>
+
+            <button
+              type="button"
+              className="tool-btn icon-only hide-phone"
+              onClick={onNextProof}
+              title="Next syllabus item (])"
+              aria-label="Next item"
+            >
+              <ChevronRight size={16} />
+            </button>
+          </div>
+        </div>
+
+        <div className="top-toolbar-slot top-toolbar-right">
+          <div className="island controls-island is-reading-calm">
+            <button
+              type="button"
+              id="themeToggleBtn"
+              className="tool-btn icon-only"
+              onClick={onToggleTheme}
+              title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} mode (D)`}
+              aria-label="Toggle Light/Dark theme"
+            >
+              {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
+            </button>
+            {onToggleFocusMode && (
+              <button
+                type="button"
+                id="focusModeToggleBtn"
+                className="tool-btn active"
+                onClick={onToggleFocusMode}
+                title="Exit Focus Mode (Z or Esc)"
+                aria-pressed={true}
+              >
+                <Minimize2 size={14} />
+                <span>Exit Focus</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </header>
+    );
+  }
 
   return (
     <>
@@ -392,142 +481,122 @@ export const TopToolbar = memo(function TopToolbar({
         </div>
       </div>
 
-      {/* Slot 2: Center: Drawing Tools Island (hidden on phones; accessible via Tools sheet) */}
+      {/* Slot 2: Center: Drawing Tools Island (only shown in Visual mode or when Annotate is actively opened, so it never floats over reading text) */}
       <div className="top-toolbar-slot top-toolbar-center">
-        <div
-          id="toolsIsland"
-          {...toolsIsland.props}
-          className={`island center-island ${isReadingOnly && !showFullTools ? 'is-annotate-collapsed' : ''} ${toolsIsland.className}`}
-        >
-          {isReadingOnly && !showFullTools ? (
+        {showFullTools && (
+          <div
+            id="toolsIsland"
+            {...toolsIsland.props}
+            className={`island center-island ${toolsIsland.className}`}
+          >
             <button
               type="button"
-              id="annotateToggleBtn"
-              className="tool-btn annotate-toggle-btn"
-              onClick={() => setAnnotateExpanded(true)}
-              title="Open drawing & highlight tools (2 Highlight, 3 Pen)"
-              aria-expanded={false}
+              className={`tool-btn ${tool === 'drag' ? 'active' : ''}`}
+              onClick={() => onSelectTool('drag')}
+              title="Drag handles & click nodes (1)"
+              aria-label="Drag"
             >
-              <PenTool size={14} />
-              <span>Annotate</span>
-              {canUndo && (
-                <span
-                  className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"
-                  aria-label="Proof has ink annotations"
-                />
-              )}
+              <Hand size={15} />
+              <span className="btn-text">Drag</span>
             </button>
-          ) : (
-            <>
-              <button
-                type="button"
-                className={`tool-btn ${tool === 'drag' ? 'active' : ''}`}
-                onClick={() => onSelectTool('drag')}
-                title="Drag handles & click nodes (1)"
-                aria-label="Drag"
-              >
-                <Hand size={15} />
-                <span className="btn-text">Drag</span>
-              </button>
 
-              <button
-                type="button"
-                className={`tool-btn ${tool === 'highlight' ? 'active' : ''}`}
-                onClick={() => onSelectTool('highlight')}
-                title="Highlighter chisel (2)"
-                aria-label="Highlight"
-              >
-                <Highlighter size={15} />
-                <span className="btn-text">Highlight</span>
-              </button>
+            <button
+              type="button"
+              className={`tool-btn ${tool === 'highlight' ? 'active' : ''}`}
+              onClick={() => onSelectTool('highlight')}
+              title="Highlighter chisel (2)"
+              aria-label="Highlight"
+            >
+              <Highlighter size={15} />
+              <span className="btn-text">Highlight</span>
+            </button>
 
-              <button
-                type="button"
-                className={`tool-btn ${tool === 'pen' ? 'active' : ''}`}
-                onClick={() => onSelectTool('pen')}
-                title="Marker pen (3)"
-                aria-label="Pen"
-              >
-                <PenTool size={15} />
-                <span className="btn-text">Pen</span>
-              </button>
+            <button
+              type="button"
+              className={`tool-btn ${tool === 'pen' ? 'active' : ''}`}
+              onClick={() => onSelectTool('pen')}
+              title="Marker pen (3)"
+              aria-label="Pen"
+            >
+              <PenTool size={15} />
+              <span className="btn-text">Pen</span>
+            </button>
 
-              <div className="tool-divider" />
+            <div className="tool-divider" />
 
-              <div className="ink-swatch-group flex items-center gap-1.5 px-1" role="radiogroup" aria-label="Ink color">
-                {INK_SWATCHES.map((sw) => (
-                  <button
-                    key={sw.id}
-                    type="button"
-                    className={`ink-swatch ${inkColor === sw.id ? 'active' : ''}`}
-                    style={{ backgroundColor: theme === 'dark' ? sw.dark : sw.light }}
-                    onClick={() => onSelectInk(sw.id)}
-                    title={sw.label}
-                    aria-label={sw.label}
-                    aria-checked={inkColor === sw.id}
-                    role="radio"
-                  />
-                ))}
-              </div>
+            <div className="ink-swatch-group flex items-center gap-1.5 px-1" role="radiogroup" aria-label="Ink color">
+              {INK_SWATCHES.map((sw) => (
+                <button
+                  key={sw.id}
+                  type="button"
+                  className={`ink-swatch ${inkColor === sw.id ? 'active' : ''}`}
+                  style={{ backgroundColor: theme === 'dark' ? sw.dark : sw.light }}
+                  onClick={() => onSelectInk(sw.id)}
+                  title={sw.label}
+                  aria-label={sw.label}
+                  aria-checked={inkColor === sw.id}
+                  role="radio"
+                />
+              ))}
+            </div>
 
-              <div className="tool-divider" />
+            <div className="tool-divider" />
 
-              <button
-                type="button"
-                className="tool-btn"
-                onClick={onUndo}
-                disabled={!canUndo}
-                title="Undo scribble (Ctrl+Z)"
-                aria-label="Undo scribble"
-              >
-                <Undo2 size={15} />
-                <span className="btn-text">Undo</span>
-              </button>
+            <button
+              type="button"
+              className="tool-btn"
+              onClick={onUndo}
+              disabled={!canUndo}
+              title="Undo scribble (Ctrl+Z)"
+              aria-label="Undo scribble"
+            >
+              <Undo2 size={15} />
+              <span className="btn-text">Undo</span>
+            </button>
 
-              <button
-                type="button"
-                className="tool-btn"
-                onClick={onErase}
-                disabled={!canUndo}
-                title="Clear scribbles"
-                aria-label="Erase scribbles"
-              >
-                <Eraser size={15} />
-                <span className="btn-text">Erase</span>
-              </button>
+            <button
+              type="button"
+              className="tool-btn"
+              onClick={onErase}
+              disabled={!canUndo}
+              title="Clear scribbles"
+              aria-label="Erase scribbles"
+            >
+              <Eraser size={15} />
+              <span className="btn-text">Erase</span>
+            </button>
 
-              <button
-                type="button"
-                className="tool-btn"
-                onClick={onReset}
-                title="Reset proof & clear ink (R)"
-                aria-label="Reset proof"
-              >
-                <RotateCcw size={15} />
-                <span className="btn-text">Reset</span>
-              </button>
+            <button
+              type="button"
+              className="tool-btn"
+              onClick={onReset}
+              title="Reset proof & clear ink (R)"
+              aria-label="Reset proof"
+            >
+              <RotateCcw size={15} />
+              <span className="btn-text">Reset</span>
+            </button>
 
-              {isReadingOnly && (
-                <>
-                  <div className="tool-divider" />
-                  <button
-                    type="button"
-                    id="annotateCloseBtn"
-                    className="tool-btn icon-only annotate-close-btn"
-                    onClick={() => {
-                      onSelectTool('drag');
-                      setAnnotateExpanded(false);
-                    }}
-                    title="Hide drawing tools"
-                    aria-label="Hide drawing tools"
-                  >
-                    <X size={14} />
-                  </button>
-                </>
-              )}
-            </>
-          )}
-        </div>
+            {isReadingOnly && (
+              <>
+                <div className="tool-divider" />
+                <button
+                  type="button"
+                  id="annotateCloseBtn"
+                  className="tool-btn icon-only annotate-close-btn"
+                  onClick={() => {
+                    onSelectTool('drag');
+                    setAnnotateExpanded(false);
+                  }}
+                  title="Hide drawing tools"
+                  aria-label="Hide drawing tools"
+                >
+                  <X size={14} />
+                </button>
+              </>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Slot 3: Right: Split into two independent floating islands: Notes & Account + Display Controls */}
@@ -606,12 +675,46 @@ export const TopToolbar = memo(function TopToolbar({
           </div>
         </div>
 
-        {/* Island 3b: Display & Settings Controls (Grid, Theme, Settings) */}
+        {/* Island 3b: Display & Settings Controls (Annotate in reading mode, Focus, Grid, Theme, Shortcuts, Settings) */}
         <div
           id="controlsIsland"
           {...controlsIsland.props}
           className={`island controls-island ${controlsIsland.className}`}
         >
+          {isReadingOnly && !showFullTools && (
+            <button
+              type="button"
+              id="annotateToggleBtn"
+              className="tool-btn icon-only hide-phone relative"
+              onClick={() => setAnnotateExpanded(true)}
+              title="Open drawing & highlight tools (2 Highlight, 3 Pen)"
+              aria-label="Open drawing tools"
+              aria-expanded={false}
+            >
+              <PenTool size={15} />
+              {canUndo && (
+                <span
+                  className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[var(--accent)]"
+                  aria-label="Proof has ink annotations"
+                />
+              )}
+            </button>
+          )}
+
+          {onToggleFocusMode && (
+            <button
+              type="button"
+              id="focusModeToggleBtn"
+              className="tool-btn icon-only hide-phone"
+              onClick={onToggleFocusMode}
+              title="Focus reading mode: hide peripheral chrome (Z)"
+              aria-label="Enter Focus reading mode"
+              aria-pressed={false}
+            >
+              <Maximize2 size={15} />
+            </button>
+          )}
+
           <button
             type="button"
             id="gridToggleBtn"

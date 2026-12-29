@@ -238,6 +238,26 @@ body,
   transition: background-color 0.2s ease;
 }
 
+/* Soften background grid noise when reading algebraic proofs so the math remains figure-ground primary */
+.whiteboard-stage.is-reading-mode {
+  --dot-reading: color-mix(in srgb, var(--dot) 50%, transparent);
+}
+
+.whiteboard-stage.is-reading-mode.show-grid,
+.whiteboard-stage.is-reading-mode.show-grid.grid-dots {
+  background-image: radial-gradient(circle, var(--dot-reading) 1.25px, transparent 1.25px);
+}
+
+.whiteboard-stage.is-reading-mode.show-grid.grid-graph {
+  background-image:
+    linear-gradient(to right, var(--dot-reading) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--dot-reading) 1px, transparent 1px);
+}
+
+.whiteboard-stage.is-reading-mode.show-grid.grid-ruled {
+  background-image: linear-gradient(to bottom, var(--dot-reading) 1px, transparent 1px);
+}
+
 .whiteboard-stage.show-grid,
 .whiteboard-stage.show-grid.grid-dots {
   background-image: radial-gradient(circle, var(--dot) 1.35px, transparent 1.35px);

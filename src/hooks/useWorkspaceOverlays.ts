@@ -11,6 +11,7 @@ export function useWorkspaceOverlays(learnerKey?: string) {
   const [settingsTab, setSettingsTab] = useState<SettingsTabId>('appearance');
   const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
   const [shortcutsOpen, setShortcutsOpen] = useState<boolean>(false);
+  const [focusMode, setFocusMode] = useState<boolean>(false);
   const [dockCollapsed, setDockCollapsed] = useState<boolean>(
     () => typeof window !== 'undefined' && window.innerWidth < 768
   );
@@ -25,6 +26,7 @@ export function useWorkspaceOverlays(learnerKey?: string) {
     setDepsPopoverOpen(false);
     setCommandPaletteOpen(false);
     setShortcutsOpen(false);
+    setFocusMode(false);
     setSearchQuery('');
     setFilterTag('All');
     setToastMsg(null);
@@ -126,6 +128,8 @@ export function useWorkspaceOverlays(learnerKey?: string) {
     setCommandPaletteOpen,
     shortcutsOpen,
     setShortcutsOpen,
+    focusMode,
+    setFocusMode,
     dockCollapsed,
     setDockCollapsed,
     searchQuery,

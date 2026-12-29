@@ -1,5 +1,6 @@
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   ChevronDown,
@@ -371,6 +372,8 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
   const [answerInput, setAnswerInput] = useState('');
   const [answerStatus, setAnswerStatus] = useState<'idle' | 'correct' | 'wrong' | 'revealed'>('idle');
   const [showThinkAnswer, setShowThinkAnswer] = useState(false);
+  const [proofStepMode, setProofStepMode] = useState<'all' | 'step'>('all');
+  const [proofStepIdx, setProofStepIdx] = useState(0);
 
   // Reset interactive local state when switching between concept boards
   useEffect(() => {
@@ -379,6 +382,7 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
     setAnswerInput('');
     setAnswerStatus('idle');
     setShowThinkAnswer(false);
+    setProofStepIdx(0);
   }, [boardId]);
 
   const compContainerRef = useRef<HTMLDivElement | null>(null);
@@ -428,7 +432,7 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
         {/* 1. Basic Intuition or Key Tip */}
         {spec.intuition &&
           (spec.intuition.kind === 'key-tip' ? (
-            <div className="rounded-xl border border-[var(--gold)]/45 bg-[var(--gold-soft)]/35 px-4 py-3 flex items-start gap-2.5 text-[15px] leading-[1.68] text-[var(--ink)]">
+            <div className="rounded-xl border border-[var(--gold)]/32 bg-[var(--gold-soft)]/24 px-4 py-3 flex items-start gap-2.5 text-[15px] leading-[1.68] text-[var(--ink)]">
               <Lightbulb size={17} className="text-[var(--gold)] shrink-0 mt-1" />
               <div>
                 <strong className="text-[var(--gold)]">Key tip: </strong>
@@ -436,11 +440,11 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
               </div>
             </div>
           ) : (
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
-              <div className="hand-heading text-[22px] sm:text-[24px] font-bold text-[var(--ink)] shrink-0 sm:w-[156px]">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+              <div className="hand-heading text-[21px] sm:text-[23px] font-bold text-[var(--ink)] shrink-0 sm:w-[152px]">
                 Basic Intuition
               </div>
-              <div className="flex-1 rounded-xl border border-[var(--island-border)] bg-[var(--bg)] px-4 py-3 text-[15px] leading-[1.68] text-[var(--ink)]">
+              <div className="flex-1 rounded-xl border border-[var(--island-border)]/70 bg-[var(--bg)]/75 px-4 py-3 text-[15px] leading-[1.68] text-[var(--ink)]">
                 <MathText text={spec.intuition.text} disableLinks />
               </div>
             </div>
@@ -977,105 +981,225 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
         )}
       </div>
 
-      {/* 7. Clean Full-Width Sequential Proof Card (Line-by-Line Annotated Whiteboard) */}
-      {spec.proof && (
-        <div
-          data-testid="concept-proof-card"
-          className="sketch-card overflow-hidden"
-          style={{
-            borderColor: `color-mix(in srgb, ${ACCENT_VAR[spec.proof.tone]} 45%, var(--island-border))`,
-          }}
-        >
-          <div className="px-4 sm:px-6 py-4 space-y-0.5">
-            <div
-              className="text-[11px] font-bold uppercase tracking-wider"
-              style={{ color: ACCENT_VAR[spec.proof.tone] }}
-            >
-              <MathText text={spec.proof.eyebrow} disableLinks />
-            </div>
-            <h3 className="hand-heading text-[23px] sm:text-[25px] font-bold text-[var(--ink)] m-0 leading-tight">
-              <MathText text={spec.proof.title} disableLinks />
-            </h3>
-          </div>
+      {/* 7. Clean Full-Width Sequential Proof Card (with optional 1-step-at-a-time focus mode) */}
+      {spec.proof && (() => {
+        const totalProofSteps = spec.proof.steps.length;
+        const clampedProofStepIdx = Math.min(Math.max(0, proofStepIdx), Math.max(0, totalProofSteps - 1));
+        const isStepFocus = proofStepMode === 'step' && totalProofSteps > 1;
+        const displayedSteps = isStepFocus
+          ? [{ step: spec.proof.steps[clampedProofStepIdx], idx: clampedProofStepIdx }]
+          : spec.proof.steps.map((step, idx) => ({ step, idx }));
 
-          <div className="px-4 sm:px-6 pb-5 pt-3.5 border-t border-[var(--island-border)] space-y-5 text-[14.5px] sm:text-[15px] leading-[1.74] text-[var(--ink)]/92">
-            {spec.proof.steps.map((step, sIdx) => (
-              <div key={sIdx} className="space-y-2.5">
+        return (
+          <div
+            data-testid="concept-proof-card"
+            className="sketch-card overflow-hidden"
+            style={{
+              borderColor: `color-mix(in srgb, ${ACCENT_VAR[spec.proof.tone]} 34%, var(--island-border))`,
+            }}
+          >
+            <div className="px-4 sm:px-6 py-4 flex flex-wrap items-start justify-between gap-3">
+              <div className="space-y-0.5 min-w-0">
                 <div
-                  className="font-bold text-[14px] tracking-wide"
-                  style={{ color: ACCENT_VAR[spec.proof!.tone] }}
+                  className="text-[11px] font-bold uppercase tracking-wider"
+                  style={{ color: ACCENT_VAR[spec.proof.tone] }}
                 >
-                  <MathText text={step.heading} disableLinks />
+                  <MathText text={spec.proof.eyebrow} disableLinks />
                 </div>
-
-                {step.whyMove && (
-                  <div className="rounded-xl border border-[var(--blue)]/30 bg-[var(--blue-soft)]/25 px-3.5 py-2 flex items-start gap-2 text-[13.5px] leading-[1.62] text-[var(--ink)]/92">
-                    <Compass size={14} className="text-[var(--blue)] shrink-0 mt-1" />
-                    <div>
-                      <span className="font-semibold text-[var(--blue)]">Why this move: </span>
-                      <MathText text={step.whyMove} disableLinks />
-                    </div>
-                  </div>
-                )}
-
-                {step.lines && step.lines.length > 0 ? (
-                  <div className="rounded-xl border border-[var(--island-border)] bg-[var(--bg)] divide-y divide-[var(--island-border)]/70 overflow-hidden">
-                    {step.lines.map((line, lIdx) => (
-                      <div
-                        key={lIdx}
-                        className={`grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-2 lg:gap-4 items-center px-3.5 sm:px-4 py-2.5 ${
-                          line.highlight
-                            ? 'bg-[var(--accent-soft)]/20 border-l-[3px] border-l-[var(--accent)]'
-                            : ''
-                        }`}
-                      >
-                        <div className="math-scroll-box overflow-x-auto">
-                          <MathBlock latex={line.math} />
-                        </div>
-                        <div className="flex items-start gap-2 text-[13.5px] sm:text-[14px] leading-[1.6] text-[var(--ink)]/86 lg:border-l lg:border-[var(--island-border)]/70 lg:pl-3.5">
-                          <span aria-hidden="true" className="text-[var(--accent)] font-bold shrink-0">
-                            ←
-                          </span>
-                          <span>
-                            <MathText text={line.reason} disableLinks />
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  step.math &&
-                  step.math.length > 0 && (
-                    <div className="math-scroll-box px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--island-border)] space-y-1.5 overflow-x-auto">
-                      {step.math.map((latex, mIdx) => (
-                        <MathBlock key={mIdx} latex={latex} />
-                      ))}
-                    </div>
-                  )
-                )}
-
-                {step.body && (
-                  <p className="m-0">
-                    <MathText text={step.body} disableLinks />
-                  </p>
-                )}
+                <h3 className="hand-heading text-[23px] sm:text-[25px] font-bold text-[var(--ink)] m-0 leading-tight">
+                  <MathText text={spec.proof.title} disableLinks />
+                </h3>
               </div>
-            ))}
 
-            {spec.proof.caution && (
-              <div className="marker-wash-red px-3.5 py-2.5 flex items-start gap-2 text-[13.5px] leading-[1.65] text-[var(--ink)]/92">
-                <AlertTriangle size={15} className="text-[var(--red)] shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-[var(--red)]">
-                    <MathText text={spec.proof.caution.title} disableLinks />:{' '}
-                  </strong>
-                  <MathText text={spec.proof.caution.text} disableLinks />
+              {totalProofSteps > 1 && (
+                <div
+                  role="group"
+                  aria-label="Proof reading density"
+                  data-testid="concept-proof-mode-toggle"
+                  className="inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-[var(--chip-bg)] border border-[var(--island-border)] shrink-0"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={!isStepFocus}
+                    onClick={() => setProofStepMode('all')}
+                    className={`px-2.5 py-1 rounded-md text-[11.5px] font-semibold transition-colors cursor-pointer ${FOCUS_RING_CLASS} ${
+                      !isStepFocus
+                        ? 'bg-[var(--bg)] text-[var(--ink)] border border-[var(--island-border)] shadow-2xs'
+                        : 'text-[var(--muted)] hover:text-[var(--ink)] border border-transparent'
+                    }`}
+                  >
+                    All steps
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={isStepFocus}
+                    onClick={() => {
+                      setProofStepMode('step');
+                      setProofStepIdx((curr) => Math.min(curr, totalProofSteps - 1));
+                    }}
+                    className={`px-2.5 py-1 rounded-md text-[11.5px] font-semibold transition-colors cursor-pointer ${FOCUS_RING_CLASS} ${
+                      isStepFocus
+                        ? 'bg-[var(--bg)] text-[var(--accent)] border border-[var(--island-border)] shadow-2xs'
+                        : 'text-[var(--muted)] hover:text-[var(--ink)] border border-transparent'
+                    }`}
+                  >
+                    1 step at a time
+                  </button>
                 </div>
+              )}
+            </div>
+
+            {isStepFocus && (
+              <div className="px-4 sm:px-6 pb-3 flex items-center gap-1.5 flex-wrap">
+                {spec.proof.steps.map((s, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    aria-current={idx === clampedProofStepIdx ? 'step' : undefined}
+                    onClick={() => setProofStepIdx(idx)}
+                    className={`px-2.5 py-1 rounded-lg border text-[11.5px] font-semibold transition-colors cursor-pointer tabular-nums ${FOCUS_RING_CLASS} ${
+                      idx === clampedProofStepIdx
+                        ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)]'
+                        : idx < clampedProofStepIdx
+                          ? 'bg-[var(--bg)] border-[var(--island-border)] text-[var(--ink)]/80 hover:border-[var(--accent-border)]'
+                          : 'bg-[var(--chip-bg)] border-[var(--chip-border)] text-[var(--muted)] hover:text-[var(--ink)]'
+                    }`}
+                  >
+                    {idx + 1}. {s.heading.replace(/^\d+\.\s*/, '').slice(0, 34)}
+                  </button>
+                ))}
               </div>
             )}
+
+            <div className="px-4 sm:px-6 pb-5 pt-3.5 border-t border-[var(--island-border)]/75 space-y-5 text-[14.5px] sm:text-[15px] leading-[1.74] text-[var(--ink)]/92">
+              {displayedSteps.map(({ step, idx: sIdx }) => (
+                <div key={sIdx} className="space-y-2.5">
+                  <div
+                    className="font-bold text-[14px] tracking-wide"
+                    style={{ color: ACCENT_VAR[spec.proof!.tone] }}
+                  >
+                    <MathText text={step.heading} disableLinks />
+                  </div>
+
+                  {step.whyMove && (
+                    <div className="pl-3 py-0.5 border-l-2 border-[var(--blue)]/55 flex items-start gap-2 text-[13.5px] leading-[1.6] text-[var(--ink)]/82">
+                      <Compass size={13} className="text-[var(--blue)]/80 shrink-0 mt-1" />
+                      <div>
+                        <span className="font-semibold text-[var(--blue)]">Why this move: </span>
+                        <MathText text={step.whyMove} disableLinks />
+                      </div>
+                    </div>
+                  )}
+
+                  {step.lines && step.lines.length > 0 ? (
+                    <div className="rounded-xl border border-[var(--island-border)]/75 bg-[var(--bg)]/85 divide-y divide-[var(--island-border)]/45 overflow-hidden">
+                      {step.lines.map((line, lIdx) => (
+                        <div
+                          key={lIdx}
+                          className={`grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-2 lg:gap-4 items-center px-3.5 sm:px-4 py-2.5 ${
+                            line.highlight
+                              ? 'bg-[var(--accent-soft)]/22 border-l-[3px] border-l-[var(--accent)]'
+                              : ''
+                          }`}
+                        >
+                          <div className="math-scroll-box overflow-x-auto">
+                            <MathBlock latex={line.math} />
+                          </div>
+                          <div className="flex items-start gap-2 text-[13.5px] sm:text-[14px] leading-[1.6] text-[var(--ink)]/82 lg:border-l lg:border-[var(--island-border)]/45 lg:pl-3.5">
+                            <span
+                              aria-hidden="true"
+                              className={`shrink-0 ${
+                                line.highlight
+                                  ? 'text-[var(--accent)] font-bold'
+                                  : 'text-[var(--muted)]/65 font-medium'
+                              }`}
+                            >
+                              ←
+                            </span>
+                            <span>
+                              <MathText text={line.reason} disableLinks />
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    step.math &&
+                    step.math.length > 0 && (
+                      <div className="math-scroll-box px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--island-border)]/75 space-y-1.5 overflow-x-auto">
+                        {step.math.map((latex, mIdx) => (
+                          <MathBlock key={mIdx} latex={latex} />
+                        ))}
+                      </div>
+                    )
+                  )}
+
+                  {step.body && (
+                    <p
+                      className={
+                        step.lines && step.lines.length > 0
+                          ? 'm-0 text-[13.5px] leading-[1.65] text-[var(--muted)]'
+                          : 'm-0'
+                      }
+                    >
+                      <MathText text={step.body} disableLinks />
+                    </p>
+                  )}
+                </div>
+              ))}
+
+              {isStepFocus && (
+                <div className="pt-2 border-t border-[var(--island-border)]/65 flex items-center justify-between gap-2 flex-wrap">
+                  <button
+                    type="button"
+                    disabled={clampedProofStepIdx <= 0}
+                    onClick={() => setProofStepIdx((curr) => Math.max(0, curr - 1))}
+                    className={`tool-btn border border-[var(--chip-border)] ${FOCUS_RING_CLASS}`}
+                  >
+                    <ArrowLeft size={13} />
+                    <span>Previous step</span>
+                  </button>
+                  <span className="text-[12px] font-semibold text-[var(--muted)] tabular-nums">
+                    Step {clampedProofStepIdx + 1} of {totalProofSteps}
+                  </span>
+                  {clampedProofStepIdx < totalProofSteps - 1 ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setProofStepIdx((curr) => Math.min(totalProofSteps - 1, curr + 1))
+                      }
+                      className={`tool-btn active ${FOCUS_RING_CLASS}`}
+                    >
+                      <span>Next step</span>
+                      <ArrowRight size={13} />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setProofStepMode('all')}
+                      className={`tool-btn border border-[var(--chip-border)] ${FOCUS_RING_CLASS}`}
+                    >
+                      <span>View full proof</span>
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {spec.proof.caution && (!isStepFocus || clampedProofStepIdx === totalProofSteps - 1) && (
+                <div className="marker-wash-red px-3.5 py-2.5 flex items-start gap-2 text-[13.5px] leading-[1.65] text-[var(--ink)]/92">
+                  <AlertTriangle size={15} className="text-[var(--red)] shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="text-[var(--red)]">
+                      <MathText text={spec.proof.caution.title} disableLinks />:{' '}
+                    </strong>
+                    <MathText text={spec.proof.caution.text} disableLinks />
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* 8. Post-Proof Reflections & Edge-Case Check (Chronologically AFTER the Proof) */}
       {(spec.thinkPrompt || (spec.postProofQuestions && spec.postProofQuestions.length > 0)) && (
