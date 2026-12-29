@@ -1033,9 +1033,9 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $n \\ge 1$ and $m \\ge 1$ be positive integers such that $\\gcd(m, \\varphi(n)) = 1$. (a) Prove that for every integer $a$ with $\\gcd(a, n) = 1$, the congruence $x^m \\equiv a \\pmod{n}$ has a unique solution modulo $n$. (b) Suppose in addition that $n$ is square-free. Prove that $x^m \\equiv a \\pmod{n}$ has a unique solution modulo $n$ for every integer $a \\in \\mathbb{Z}$ (even if $\\gcd(a, n) > 1$).',
     hint:
-      'Since $\\gcd(m, \\varphi(n)) = 1$, find $d > 0$ with $md \\equiv 1 \\pmod{\\varphi(n)}$ and test $x \\equiv a^d \\pmod{n}$. For part (b), verify $y^{md} \\equiv y \\pmod{p}$ for every prime $p \\mid n$ (including $p \\mid y$) and combine via CRT.',
+      'Since $\\gcd(m, \\varphi(n)) = 1$, find $d > 0$ with $md \\equiv 1 \\pmod{\\varphi(n)}$ and test $x \\equiv a^d \\pmod{n}$. For part (b), verify $x^{md} \\equiv x \\pmod{p}$ for every prime $p \\mid n$ (including $p \\mid x$) and combine via CRT.',
     keyIdea:
-      'Because $\\gcd(m, \\varphi(n)) = 1$, Bézout’s identity supplies a positive integer $d$ with $md \\equiv 1 \\pmod{\\varphi(n)}$, making $x \\mapsto x^d$ the natural inverse of $x \\mapsto x^m$. When $n$ is square-free, checking $y^{md} \\equiv y \\pmod{p}$ at each prime $p \\mid n$ extends the identity even to non-units.',
+      'Because $\\gcd(m, \\varphi(n)) = 1$, Bézout’s identity supplies a positive integer $d$ with $md \\equiv 1 \\pmod{\\varphi(n)}$, making $x \\mapsto x^d$ the natural inverse of $x \\mapsto x^m$. When $n$ is square-free, checking $x^{md} \\equiv x \\pmod{p}$ at each prime $p \\mid n$ extends the identity even to non-units.',
     steps: [
       {
         label: '1. Construct the Modular Inverse Exponent d via Bézout',
@@ -1043,24 +1043,20 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
           'Invert the exponent $m$ modulo $\\varphi(n)$ via Bézout’s Identity and shift it to a positive integer $d$: obtaining $md = 1 + k\\varphi(n)$ with $d \\ge 1, k \\ge 0$ avoids negative powers and turns Euler’s Theorem into an explicit inverse map.',
         lines: [
           {
-            math: '\\gcd(m, \\varphi(n)) = 1 \\implies \\exists\\, x_0, y_0 \\in \\mathbb{Z}:\\; mx_0 + \\varphi(n)y_0 = 1',
-            reason: 'Apply Bézout’s Identity (Thm 1.7) to the coprime integers $m$ and $\\varphi(n)$.',
-          },
-          {
-            math: 'd := x_0 + t\\varphi(n) \\ge 1, \\quad k := -y_0 + tm \\ge 0 \\implies md = 1 + k\\varphi(n)',
-            reason: 'Choose $t$ large enough so both $d \\ge 1$ and $k \\ge 0$ are nonnegative integers.',
+            math: '\\gcd(m, \\varphi(n)) = 1 \\implies \\exists\\, d \\ge 1,\\; k \\ge 0:\\; md = 1 + k\\varphi(n)',
+            reason: 'Apply Bézout’s Identity (Thm 1.7) to $m$ and $\\varphi(n)$, shifting by a large enough multiple of $(\\varphi(n), m)$ so $d \\ge 1$ and $k \\ge 0$.',
             highlight: true,
           },
         ],
         math: ['\\gcd(m, \\varphi(n)) = 1 \\implies \\exists\\, d \\ge 1,\\; k \\ge 0:\\; md = 1 + k\\varphi(n)'],
-        note: 'Take $mx_0 + \\varphi(n)y_0 = 1$ (Theorem 1.7) and shift $d = x_0 + t\\varphi(n) \\ge 1$ for sufficiently large $t$.',
+        note: 'Bézout’s Identity (Theorem 1.7) solves $md - k\\varphi(n) = 1$, and shifting $(d, k)$ by a sufficiently large multiple of $(\\varphi(n), m)$ guarantees $d \\ge 1$ and $k \\ge 0$.',
         tag: 'bezout',
         chips: [{ text: '$md = 1 + k\\varphi(n)$', tone: 'blue', tag: 'bezout' }],
       },
       {
         label: '2. Part (a): Existence & Uniqueness on Units (ℤ/nℤ)×',
         whyMove:
-          'Verify existence directly with $x_1 = a^d$, and for uniqueness first deduce $\\gcd(x, n) = 1$ from $x^m \\equiv a \\pmod{n}$: only after confirming coprimality can we apply Euler’s Theorem to $x$.',
+          'Verify existence directly with $x = a^d$, and for uniqueness first deduce $\\gcd(x, n) = 1$ from $x^m \\equiv a \\pmod{n}$: only after confirming coprimality can we apply Euler’s Theorem to $x$.',
         lines: [
           {
             math: 'x_1 := a^d \\implies x_1^m = a^{md} = a \\cdot \\bigl(a^{\\varphi(n)}\\bigr)^k \\equiv a \\cdot 1^k = a \\pmod{n}',
@@ -1085,21 +1081,21 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Unique unit root $x \\equiv a^d$', tone: 'gold', tag: 'parta' }],
       },
       {
-        label: '3. Part (b): Universal Identity y^(md) ≡ y (mod n) for Square-Free n',
+        label: '3. Part (b): Universal Identity x^(md) ≡ x (mod n) for Square-Free n',
         whyMove:
-          'When $n$ is square-free, test $y^{md} \\equiv y \\pmod{p}$ at each prime factor $p \\mid n$ individually: because $(p - 1) \\mid \\varphi(n)$ and both $p \\mid y$ and $p \\nmid y$ hold, CRT extends the identity to every integer $y$, unit or not.',
+          'When $n$ is square-free, test $x^{md} \\equiv x \\pmod{p}$ at each prime factor $p \\mid n$ individually: because $(p - 1) \\mid \\varphi(n)$ and both $p \\mid x$ and $p \\nmid x$ hold, CRT extends the identity to every integer $x$, unit or not.',
         lines: [
           {
-            math: 'p \\mid n \\implies (p - 1) \\mid \\varphi(n); \\qquad p \\mid y \\implies y^{md} \\equiv 0 \\equiv y \\pmod{p}',
+            math: 'p \\mid n \\implies (p - 1) \\mid \\varphi(n); \\qquad p \\mid x \\implies x^{md} \\equiv 0 \\equiv x \\pmod{p}',
             reason: 'By Thm 5.8, $(p - 1) \\mid \\varphi(n)$, and $md \\ge 1$ settles every multiple of $p$.',
           },
           {
-            math: 'p \\nmid y \\implies y^{md} = y \\cdot \\bigl(y^{p-1}\\bigr)^{k\\varphi(n)/(p-1)} \\equiv y \\cdot 1 = y \\pmod{p}',
-            reason: 'For $p \\nmid y$, Fermat’s Little Theorem (Thm 5.1(a)) collapses the $\\varphi(n)$-power to $1 \\pmod{p}$.',
+            math: 'p \\nmid x \\implies x^{md} = x \\cdot \\bigl(x^{p-1}\\bigr)^{k\\varphi(n)/(p-1)} \\equiv x \\cdot 1 = x \\pmod{p}',
+            reason: 'For $p \\nmid x$, Fermat’s Little Theorem (Thm 5.1(a)) collapses the $\\varphi(n)$-power to $1 \\pmod{p}$.',
           },
           {
-            math: 'n = p_1 \\cdots p_r \\text{ (distinct primes)} \\xrightarrow{\\text{CRT}} y^{md} \\equiv y \\pmod{n} \\quad (\\forall\\, y \\in \\mathbb{Z})',
-            reason: 'Since $n$ is square-free, CRT (Thm 4.7) merges the prime congruences into a universal mod-$n$ identity.',
+            math: 'n \\text{ square-free} \\xrightarrow{\\text{CRT}} x^{md} \\equiv x \\pmod{n} \\quad (\\forall\\, x \\in \\mathbb{Z})',
+            reason: 'Since $n$ is a product of distinct primes, CRT (Thm 4.7) merges the prime congruences into a universal mod-$n$ identity.',
           },
           {
             math: '(a^d)^m = a^{md} \\equiv a \\pmod{n}; \\qquad x^m \\equiv a \\implies x \\equiv x^{md} = (x^m)^d \\equiv a^d \\pmod{n}',
@@ -1108,19 +1104,19 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'p \\mid n \\implies (p - 1) \\mid \\varphi(n): \\quad p \\mid y \\implies y^{md} \\equiv 0 \\equiv y; \\quad p \\nmid y \\implies y^{md} = y(y^{\\varphi(n)})^k \\equiv y \\pmod{p}',
-          'n \\text{ square-free} \\xrightarrow{\\text{CRT}} y^{md} \\equiv y \\pmod{n} \\quad (\\forall\\, y \\in \\mathbb{Z})',
+          'p \\mid n \\implies (p - 1) \\mid \\varphi(n): \\quad p \\mid x \\implies x^{md} \\equiv 0 \\equiv x; \\quad p \\nmid x \\implies x^{md} = x(x^{\\varphi(n)})^k \\equiv x \\pmod{p}',
+          'n \\text{ square-free} \\xrightarrow{\\text{CRT}} x^{md} \\equiv x \\pmod{n} \\quad (\\forall\\, x \\in \\mathbb{Z})',
         ],
-        note: 'By Theorem 5.8 and Theorem 5.1(a), $y^{md} \\equiv y \\pmod{p}$ holds for every integer $y$ and every prime $p \\mid n$. Because $n$ is square-free, CRT (Theorem 4.7) merges these into $y^{md} \\equiv y \\pmod{n}$ for all $y \\in \\mathbb{Z}$.\n\nFor every $a \\in \\mathbb{Z}$, this gives both existence via $(a^d)^m \\equiv a \\pmod{n}$ and uniqueness via $x \\equiv x^{md} = (x^m)^d \\equiv a^d \\pmod{n}$.',
+        note: 'By Theorem 5.8 and Theorem 5.1(a), $x^{md} \\equiv x \\pmod{p}$ holds for every integer $x$ and every prime $p \\mid n$. Because $n$ is square-free, CRT (Theorem 4.7) merges these into $x^{md} \\equiv x \\pmod{n}$ for all $x \\in \\mathbb{Z}$.\n\nFor every $a \\in \\mathbb{Z}$, this gives both existence via $(a^d)^m \\equiv a \\pmod{n}$ and uniqueness via $x \\equiv x^{md} = (x^m)^d \\equiv a^d \\pmod{n}$.',
         isKeyManipulation: true,
         tag: 'partb',
-        chips: [{ text: '$y^{md} \\equiv y \\pmod{n}$ for all $y$', tone: 'green', tag: 'partb' }],
+        chips: [{ text: '$x^{md} \\equiv x \\pmod{n}$ for all $x$', tone: 'green', tag: 'partb' }],
       },
     ],
     takeaway:
-      'This is the algebraic core of RSA: solving $md \\equiv 1 \\pmod{\\varphi(n)}$ makes $x \\mapsto x^m \\bmod n$ and $y \\mapsto y^d \\bmod n$ mutual inverses on $(\\mathbb{Z}/n\\mathbb{Z})^\\times$, and for square-free $n$ the identity $y^{md} \\equiv y \\pmod{n}$ extends to all of $\\mathbb{Z}/n\\mathbb{Z}$.',
+      'This is the algebraic core of RSA: solving $md \\equiv 1 \\pmod{\\varphi(n)}$ makes $x \\mapsto x^m \\bmod n$ and $x \\mapsto x^d \\bmod n$ mutual inverses on $(\\mathbb{Z}/n\\mathbb{Z})^\\times$, and for square-free $n$ the identity $x^{md} \\equiv x \\pmod{n}$ extends to all of $\\mathbb{Z}/n\\mathbb{Z}$.',
     pitfall:
-      'Do not assume part (b) holds when $n$ is not square-free. At $n = 4$ and $m = 3$, $\\gcd(3, \\varphi(4)) = 1$, yet $x^3 \\equiv 0 \\pmod{4}$ has two solutions $0, 2$ and $x^3 \\equiv 2 \\pmod{4}$ has none, because nilpotent non-units fail $y^{md} \\equiv y \\pmod{p^2}$.\n\nIn part (a), remember to deduce $\\gcd(x, n) = 1$ from $x^m \\equiv a \\pmod{n}$ before invoking Euler’s Theorem on $x$.',
+      'Do not assume part (b) holds when $n$ is not square-free. At $n = 4$ and $m = 3$, $\\gcd(3, \\varphi(4)) = 1$, yet $x^3 \\equiv 0 \\pmod{4}$ has two solutions $0, 2$ and $x^3 \\equiv 2 \\pmod{4}$ has none, because nilpotent non-units fail $x^{md} \\equiv x \\pmod{p^2}$.\n\nIn part (a), remember to deduce $\\gcd(x, n) = 1$ from $x^m \\equiv a \\pmod{n}$ before invoking Euler’s Theorem on $x$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.7' },
       { kind: 'requires', target: '4/thm-4.7' },

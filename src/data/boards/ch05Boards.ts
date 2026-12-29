@@ -40,9 +40,9 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     visualLab: {
       kind: 'parallel-table',
-      heading: 'Scaling $R = \\{1, 2, 3, 4, 5, 6\\}$ by $a = 3$ modulo $p = 7$',
+      heading: 'Scaling $\\{1, 2, 3, 4, 5, 6\\}$ by $a = 3$ modulo $p = 7$',
       caption: 'Every nonzero residue appears once in the bottom column, so the two columns have the same product modulo $7$.',
-      headers: ['Original $k \\in R$', 'Scaled $3k$', 'Least residue $3k \\bmod 7$', 'Effect on product'],
+      headers: ['Original $k$', 'Scaled $3k$', 'Least residue $3k \\bmod 7$', 'Effect on product'],
       rows: [
         { cells: ['$1$', '$3$', '$3$', 'pulls out factor $3$'] },
         { cells: ['$2$', '$6$', '$6$', 'pulls out factor $3$'] },
@@ -89,20 +89,20 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'blue',
       steps: [
         {
-          heading: '1. Scale the nonzero residues $R = \\{1, 2, \\dots, p - 1\\}$ by $a$ when $p \\nmid a$',
-          whyMove: 'Form the scaled list $S = aR$ and show it has neither zeros nor repeated classes modulo $p$, forcing it to be a permutation of $R$.',
+          heading: '1. Scale the nonzero residues $1, 2, \\dots, p - 1$ by $a$ when $p \\nmid a$',
+          whyMove: 'Show that the $p - 1$ multiples $a, 2a, \\dots, (p - 1)a$ include no zero and no repeated residue modulo $p$, forcing them to permute $1, 2, \\dots, p - 1$.',
           lines: [
             {
-              math: 'S := \\{a, 2a, \\dots, (p - 1)a\\}; \\qquad 1 \\le k \\le p - 1 \\;\\land\\; p \\nmid a \\xrightarrow{\\text{Lem 2.6}} p \\nmid ka',
+              math: '1 \\le k \\le p - 1 \\;\\land\\; p \\nmid a \\xrightarrow{\\text{Lem 2.6}} p \\nmid ka',
               reason: 'By Euclid’s Lemma for primes, no multiple $ka$ ($1 \\le k < p$) is divisible by $p$.',
             },
             {
-              math: 'ja \\equiv ka \\pmod{p} \\implies p \\mid (k - j)a \\xrightarrow{\\text{Lem 2.6}} p \\mid (k - j) \\implies j = k',
-              reason: 'Because $|k - j| < p$, the $p - 1$ elements of $S$ are pairwise incongruent modulo $p$.',
+              math: 'k_1 a \\equiv k_2 a \\pmod{p} \\implies p \\mid (k_1 - k_2)a \\xrightarrow{\\text{Lem 2.6}} p \\mid (k_1 - k_2) \\implies k_1 = k_2',
+              reason: 'Because $|k_1 - k_2| < p$, the $p - 1$ multiples $a, 2a, \\dots, (p - 1)a$ are pairwise incongruent modulo $p$.',
             },
             {
-              math: '\\{x \\bmod p : x \\in S\\} = \\{1, 2, \\dots, p - 1\\} = R',
-              reason: 'Any $p - 1$ pairwise incongruent nonzero residues modulo $p$ permute $R$ (Lem 4.9(2)).',
+              math: '\\{ka \\bmod p : 1 \\le k \\le p - 1\\} = \\{1, 2, \\dots, p - 1\\}',
+              reason: 'Any $p - 1$ pairwise incongruent nonzero residues modulo $p$ permute $1, 2, \\dots, p - 1$ (Lem 4.9(2)).',
               highlight: true,
             },
           ],
@@ -142,8 +142,8 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       {
         id: 'q1-thm51-cancel',
         label: 'Check the cancellation:',
-        prompt: 'Why would the same multiplication argument fail if we tried it with $R = \\{1, 2, 3, 4, 5\\}$ modulo the composite number $m = 6$ and $a = 5$?',
-        answer: 'Here $5! = 120$ is divisible by $6$, so $\\gcd(5!, 6) = 6 > 1$ blocks cancellation of $5!$ modulo $6$. To run the scaling proof modulo a composite $m$, you must restrict $R$ to the integers coprime to $m$ (which leads to Euler’s Theorem later in this chapter).',
+        prompt: 'Why would the same multiplication argument fail if we tried it with $\\{1, 2, 3, 4, 5\\}$ modulo the composite number $n = 6$ and $a = 5$?',
+        answer: 'Here $5! = 120$ is divisible by $6$, so $\\gcd(5!, 6) = 6 > 1$ blocks cancellation of $5!$ modulo $6$. To run the scaling proof modulo a composite $n$, you must restrict to the integers coprime to $n$ (which leads to Euler’s Theorem later in this chapter).',
       },
     ],
     thinkPrompt: {
@@ -230,20 +230,20 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'violet',
       steps: [
         {
-          heading: '1. Construct a larger odd base-$2$ pseudoprime $M_n = 2^n - 1$ from any odd base-$2$ pseudoprime $n$',
-          whyMove: 'Use the seed $n = 341 = 11 \\cdot 31$ ($2^{10} = 1024 = 3 \\cdot 341 + 1 \\implies 2^{340} \\equiv 1 \\pmod{341}$) and lift it via $M_n = 2^n - 1$ so the process repeats forever.',
+          heading: '1. Construct a larger odd base-$2$ pseudoprime $2^n - 1$ from any odd base-$2$ pseudoprime $n$',
+          whyMove: 'Use the seed $n = 341 = 11 \\cdot 31$ ($2^{10} = 1024 = 3 \\cdot 341 + 1 \\implies 2^{340} \\equiv 1 \\pmod{341}$) and lift it via $2^n - 1$ so the process repeats forever.',
           lines: [
             {
               math: '1 < d < n,\\; d \\mid n \\implies (2^d - 1) \\mid (2^n - 1) \\;\\land\\; 1 < 2^d - 1 < 2^n - 1',
-              reason: 'Writing $n = dq$ gives $2^{dq} - 1 = (2^d - 1)(1 + 2^d + \\dots + 2^{d(q-1)})$, so $M_n$ is odd and composite.',
+              reason: 'Factoring $2^n - 1 = (2^d - 1)(1 + 2^d + \\dots + 2^{n - d})$ shows that $2^n - 1$ is odd and composite.',
             },
             {
-              math: '2^{n-1} \\equiv 1 \\pmod{n} \\implies n \\mid (2^n - 2) = M_n - 1 \\implies M_n - 1 = kn \\; (k \\ge 1)',
-              reason: 'Because $n$ is an odd base-$2$ pseudoprime, $n$ divides $2(2^{n-1} - 1) = M_n - 1$.',
+              math: '2^{n-1} \\equiv 1 \\pmod{n} \\implies n \\mid (2^n - 2) \\implies (2^n - 1) - 1 = kn \\; (k \\ge 1)',
+              reason: 'Because $n$ is an odd base-$2$ pseudoprime, $n$ divides $2(2^{n-1} - 1) = (2^n - 1) - 1$.',
             },
             {
-              math: '2^n = M_n + 1 \\equiv 1 \\pmod{M_n} \\implies 2^{M_n - 1} = (2^n)^k \\equiv 1^k = 1 \\pmod{M_n}',
-              reason: 'Hence $M_n > n$ is again an odd base-$2$ pseudoprime, producing an infinite chain from $341$.',
+              math: '2^n \\equiv 1 \\pmod{2^n - 1} \\implies 2^{(2^n - 1) - 1} = (2^n)^k \\equiv 1^k = 1 \\pmod{2^n - 1}',
+              reason: 'Hence $2^n - 1 > n$ is again an odd base-$2$ pseudoprime, producing an infinite chain from $341$.',
               highlight: true,
             },
           ],
@@ -273,8 +273,8 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       {
         id: 'q1-def52-base2',
         label: 'Check the Mersenne lift:',
-        prompt: 'Why did the Mersenne construction $M_n = 2^n - 1$ require $n$ to be odd, and does $M_{341}$ need to be a Carmichael number?',
-        answer: 'Oddness of $n$ guarantees $\\gcd(2, n) = 1$, so $2^{n-1} \\equiv 1 \\pmod{n}$ is equivalent to $n \\mid (2^n - 2)$. The lift $M_{341} = 2^{341} - 1$ is only proved to be a base-$2$ pseudoprime, not a Carmichael number.',
+        prompt: 'Why did the Mersenne construction $2^n - 1$ require $n$ to be odd, and does $2^{341} - 1$ need to be a Carmichael number?',
+        answer: 'Oddness of $n$ guarantees $\\gcd(2, n) = 1$, so $2^{n-1} \\equiv 1 \\pmod{n}$ is equivalent to $n \\mid (2^n - 2)$. The lift $2^{341} - 1$ is only proved to be a base-$2$ pseudoprime, not a Carmichael number.',
       },
     ],
     thinkPrompt: {
@@ -293,7 +293,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       subtitle: 'for odd $n > 1$ written as $n - 1 = 2^h m$ ($h \\ge 1$, $m$ odd) and $1 \\le a \\le n - 1$',
       rows: [
         {
-          badge: 'Prime $p$',
+          badge: 'Prime $n$',
           title: 'Necessary Chain Rule',
           highlight: true,
           parts: [
@@ -374,30 +374,30 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Factor out all powers of $2$ from $n - 1$ so squaring $h$ times walks step-by-step from $a^m$ up to $a^{n-1}$.',
           lines: [
             {
-              math: 'n - 1 = 2^h m \\quad (h \\ge 1,\\; m \\text{ odd}), \\qquad x_j := a^{2^j m} \\bmod n \\quad (0 \\le j \\le h)',
+              math: 'n - 1 = 2^h m \\quad (h \\ge 1,\\; m \\text{ odd}), \\qquad a^m,\\; a^{2m},\\; \\dots,\\; a^{2^h m} = a^{n-1} \\pmod{n}',
               reason: 'Because $n > 1$ is odd, $n - 1$ is even and factors uniquely as $2^h m$ with $h \\ge 1$ and $m$ odd.',
             },
             {
-              math: 'x_{j+1} \\equiv x_j^2 \\pmod{n} \\quad (0 \\le j \\le h - 1), \\qquad x_h \\equiv a^{n-1} \\pmod{n}',
+              math: '\\bigl(a^{2^j m}\\bigr)^2 = a^{2^{j+1} m} \\quad (0 \\le j \\le h - 1), \\qquad a^{2^h m} = a^{n-1}',
               reason: 'Each entry in the chain is the square of its predecessor, ending at the Fermat residue $a^{n-1}$.',
             },
           ],
         },
         {
-          heading: '2. Prove the strong Fermat necessary condition for prime $n = p$',
-          whyMove: 'If the chain does not begin at $1$, locate the last non-$1$ term before $x_h \\equiv 1$; over the field $\\mathbb{F}_p$, that square root of $1$ must be $-1$.',
+          heading: '2. Prove the strong Fermat necessary condition when $n$ is prime',
+          whyMove: 'If the chain does not begin at $1$, locate the last non-$1$ term before $a^{n-1} \\equiv 1$; modulo prime $n$, that square root of $1$ must be $-1$.',
           lines: [
             {
-              math: 'p \\nmid a \\xrightarrow{\\text{Thm 5.1(a)}} x_h = a^{p-1} \\equiv 1 \\pmod{p}',
-              reason: 'Fermat’s Little Theorem guarantees the chain terminates at $1 \\pmod{p}$.',
+              math: 'n \\text{ prime},\\; n \\nmid a \\xrightarrow{\\text{Thm 5.1(a)}} a^{2^h m} = a^{n-1} \\equiv 1 \\pmod{n}',
+              reason: 'Fermat’s Little Theorem guarantees the chain terminates at $1 \\pmod{n}$.',
             },
             {
-              math: 'x_0 \\not\\equiv 1 \\pmod{p} \\implies \\text{let } j := \\max\\{0 \\le i \\le h - 1 : x_i \\not\\equiv 1 \\pmod{p}\\}',
-              reason: 'The set is nonempty (contains $0$) and bounded by $h - 1$, so the maximality of $j$ gives $x_{j+1} \\equiv 1 \\pmod{p}$.',
+              math: 'a^m \\not\\equiv 1 \\pmod{n} \\implies \\text{take the largest } 0 \\le j \\le h - 1 \\text{ with } a^{2^j m} \\not\\equiv 1 \\pmod{n}',
+              reason: 'The condition holds at $j = 0$ and fails at $h$, so maximality of $j$ gives $a^{2^{j+1} m} \\equiv 1 \\pmod{n}$.',
             },
             {
-              math: 'x_j^2 \\equiv x_{j+1} \\equiv 1 \\pmod{p} \\implies p \\mid (x_j - 1)(x_j + 1) \\xrightarrow{\\text{Lem 4.15}} x_j \\equiv -1 \\pmod{p}',
-              reason: 'Since $p \\nmid (x_j - 1)$ and $\\mathbb{F}_p$ has no zero divisors, $p$ must divide $x_j + 1$.',
+              math: '\\bigl(a^{2^j m}\\bigr)^2 \\equiv 1 \\pmod{n} \\implies n \\mid \\bigl(a^{2^j m} - 1\\bigr)\\bigl(a^{2^j m} + 1\\bigr) \\xrightarrow{\\text{Lem 4.15}} a^{2^j m} \\equiv -1 \\pmod{n}',
+              reason: 'Since $n$ is prime and $n \\nmid (a^{2^j m} - 1)$, Lemma 4.15 forces $n$ to divide $a^{2^j m} + 1$.',
               highlight: true,
             },
           ],
@@ -424,7 +424,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-thm520-index',
         label: 'Check the upper bound on $j$:',
         prompt: 'Why does the strong Fermat condition require $a^{2^j m} \\equiv -1 \\pmod{n}$ for some $0 \\le j \\le h - 1$, excluding $j = h$?',
-        answer: 'At $j = h$, we have $2^h m = n - 1$, so $a^{2^h m} = a^{n-1} \\equiv -1 \\pmod{n}$ already contradicts Fermat’s Little Theorem $a^{n-1} \\equiv 1 \\pmod{p}$ for every odd prime $p$. The $-1$ must appear strictly before the final exponent $n - 1$ so its square reaches $+1$ by step $h$.',
+        answer: 'At $j = h$, we have $2^h m = n - 1$, so $a^{2^h m} = a^{n-1} \\equiv -1 \\pmod{n}$ already contradicts Fermat’s Little Theorem $a^{n-1} \\equiv 1 \\pmod{n}$ for every odd prime $n$. The $-1$ must appear strictly before the final exponent $n - 1$ so its square reaches $+1$ by step $h$.',
       },
     ],
     thinkPrompt: {
@@ -436,7 +436,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '5/thm-5.5': {
     intuition: {
       kind: 'basic',
-      text: 'Raising a root of $x^2 \\equiv -1 \\pmod{p}$ to the $(p - 1)/2$-th power uses Fermat’s Little Theorem to force $(-1)^{(p-1)/2} \\equiv 1 \\pmod{p}$, blocking all $p \\equiv 3 \\pmod{4}$. Conversely, when $p \\equiv 1 \\pmod{4}$, folding Wilson’s factorial $(p - 1)!$ in half via $p - j \\equiv -j$ hands us the explicit root $x_0 = ((p - 1)/2)!$.',
+      text: 'Raising a root of $x^2 \\equiv -1 \\pmod{p}$ to the $(p - 1)/2$-th power uses Fermat’s Little Theorem to force $(-1)^{(p-1)/2} \\equiv 1 \\pmod{p}$, blocking all $p \\equiv 3 \\pmod{4}$. Conversely, when $p \\equiv 1 \\pmod{4}$, folding Wilson’s factorial $(p - 1)!$ in half by pairing each factor below the midpoint with its negated reflection hands us the explicit root $x = ((p - 1)/2)!$.',
     },
     statementFlow: {
       label: 'Quadratic Character of $-1$:',
@@ -530,11 +530,11 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Sufficiency ($\\Leftarrow$): fold $(p - 1)!$ at the midpoint and invoke Wilson’s Theorem',
-          whyMove: 'Pair each lower factor $j$ with its reflection $p - j \\equiv -j \\pmod{p}$ so $(p - 1)!$ becomes a signed square.',
+          whyMove: 'Pair each lower factor $k$ with its reflection $p - k \\equiv -k \\pmod{p}$ so $(p - 1)!$ becomes a signed square.',
           lines: [
             {
-              math: '(p - 1)! = \\prod_{j=1}^{(p-1)/2} j(p - j) \\equiv \\prod_{j=1}^{(p-1)/2} j(-j) = (-1)^{(p-1)/2} \\left(\\left(\\frac{p - 1}{2}\\right)!\\right)^2 \\pmod{p}',
-              reason: 'Replacing each upper factor $p - j$ by $-j$ extracts $(p - 1)/2$ minus signs and squares $((p - 1)/2)!$.',
+              math: '(p - 1)! = \\prod_{k=1}^{(p-1)/2} k(p - k) \\equiv \\prod_{k=1}^{(p-1)/2} k(-k) = (-1)^{(p-1)/2} \\left(\\left(\\frac{p - 1}{2}\\right)!\\right)^2 \\pmod{p}',
+              reason: 'Replacing each upper factor $p - k$ by $-k$ extracts $(p - 1)/2$ minus signs and squares $((p - 1)/2)!$.',
             },
             {
               math: 'p \\equiv 1 \\pmod{4} \\implies (-1)^{(p-1)/2} = +1 \\xrightarrow{\\text{Thm 5.4}} \\left(\\left(\\frac{p - 1}{2}\\right)!\\right)^2 \\equiv (p - 1)! \\equiv -1 \\pmod{p}',
@@ -576,29 +576,27 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '5/thm-5.18': {
     intuition: {
       kind: 'basic',
-      text: 'Euclid’s linear product $4P + 1$ can fail to produce a $4k + 1$ prime because two primes congruent to $3 \\pmod{4}$ multiply to $1 \\pmod{4}$. Replacing $4P + 1$ with the quadratic $M = (2P)^2 + 1$ forces $-1$ to be a square modulo every prime factor $q \\mid M$, so Theorem 5.5 locks every single prime divisor of $M$ into $1 \\pmod{4}$.',
+      text: 'Euclid’s linear product (four times the product of known primes, plus $1$) can fail to produce a prime $p \\equiv 1 \\pmod{4}$ because two primes congruent to $3 \\pmod{4}$ multiply to $1 \\pmod{4}$. Squaring twice that product and adding $1$ instead forces $-1$ to be a square modulo every prime factor $p$ of the resulting odd integer, so Theorem 5.5 locks every single prime divisor into $p \\equiv 1 \\pmod{4}$.',
     },
     statementFlow: {
       label: 'Quadratic Euclid Construction:',
-      subtitle: 'given any finite list $p_1, \\dots, p_r \\equiv 1 \\pmod{4}$ with $P = p_1 \\cdots p_r$',
+      subtitle: 'infinitely many primes $p \\equiv 1 \\pmod{4}$ via Theorem 5.5',
       rows: [
         {
-          badge: 'Build',
-          title: 'Odd Square Plus One',
+          badge: 'Claim',
+          title: 'Infinitude in $1 \\pmod{4}$',
           parts: [
-            { type: 'pill', math: 'M := (2P)^2 + 1 > 1', tone: 'blue' },
-            { type: 'connector', text: 'is odd and' },
-            { type: 'pill', math: '\\gcd(M, p_i) = 1', tone: 'gold' },
+            { type: 'pill', math: '\\#\\{p \\text{ prime} : p \\equiv 1 \\pmod{4}\\} = \\infty', tone: 'blue' },
           ],
         },
         {
           badge: 'Filter',
-          title: 'Every Prime Factor $q \\mid M$',
+          title: 'Quadratic Prime-Divisor Trap',
           highlight: true,
           parts: [
-            { type: 'pill', math: '(2P)^2 \\equiv -1 \\pmod{q}', tone: 'violet' },
+            { type: 'pill', math: 'p \\text{ odd prime divides } (\\text{even})^2 + 1', tone: 'violet' },
             { type: 'connector', text: 'via Thm 5.5', tone: 'accent' },
-            { type: 'pill', math: 'q \\equiv 1 \\pmod{4},\\; q \\notin \\{p_1, \\dots, p_r\\}', tone: 'green' },
+            { type: 'pill', math: 'p \\equiv 1 \\pmod{4}', tone: 'green' },
           ],
         },
       ],
@@ -651,31 +649,31 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'blue',
       steps: [
         {
-          heading: '1. Assume finitely many $4k + 1$ primes and form $M = (2P)^2 + 1$',
-          whyMove: 'Include the factor $2$ inside $(2P)^2 + 1$ so $M$ is guaranteed odd, preventing $q = 2$ from appearing as a prime divisor of $M$.',
+          heading: '1. Assume finitely many $1 \\pmod{4}$ primes and form $(2P)^2 + 1$',
+          whyMove: 'Include the factor $2$ inside $(2P)^2 + 1$ so it is guaranteed odd, preventing $q = 2$ from appearing as a prime divisor.',
           lines: [
             {
               math: '\\text{Suppose } p_1, \\dots, p_r \\; (r \\ge 1) \\text{ exhaust all primes } \\equiv 1 \\pmod{4}; \\qquad P := p_1 \\cdots p_r',
               reason: 'The list is nonempty because $5 \\equiv 1 \\pmod{4}$ is prime.',
             },
             {
-              math: 'M := (2P)^2 + 1 = 4P^2 + 1 > 1, \\qquad M \\equiv 1 \\pmod{2}',
-              reason: 'Since $2P$ is even, $M$ is odd and strictly exceeds $1$, so it has at least one prime divisor $q$ (Thm 2.7).',
+              math: '(2P)^2 + 1 = 4P^2 + 1 > 1, \\qquad (2P)^2 + 1 \\equiv 1 \\pmod{2}',
+              reason: 'Since $2P$ is even, $(2P)^2 + 1$ is odd and exceeds $1$, so it has at least one prime divisor $q$ (Thm 2.7).',
               highlight: true,
             },
           ],
         },
         {
-          heading: '2. Force every prime divisor $q \\mid M$ into $q \\equiv 1 \\pmod{4}$',
-          whyMove: 'Turn $q \\mid (2P)^2 + 1$ straight into the quadratic congruence $x^2 \\equiv -1 \\pmod{q}$ so Theorem 5.5 classifies $q \\bmod 4$.',
+          heading: '2. Force every prime divisor $q \\mid ((2P)^2 + 1)$ into $q \\equiv 1 \\pmod{4}$',
+          whyMove: 'Turn $q \\mid ((2P)^2 + 1)$ straight into a square congruent to $-1 \\pmod{q}$ so Theorem 5.5 classifies $q \\bmod 4$.',
           lines: [
             {
-              math: 'q \\mid M \\;\\land\\; 2 \\nmid M \\implies q \\text{ is an odd prime}',
-              reason: 'An odd integer $M$ cannot have $2$ as a prime factor.',
+              math: 'q \\mid \\bigl((2P)^2 + 1\\bigr) \\;\\land\\; 2 \\nmid \\bigl((2P)^2 + 1\\bigr) \\implies q \\text{ is an odd prime}',
+              reason: 'An odd integer cannot have $2$ as a prime factor.',
             },
             {
               math: 'q \\mid \\bigl((2P)^2 + 1\\bigr) \\implies (2P)^2 \\equiv -1 \\pmod{q} \\xrightarrow{\\text{Thm 5.5}} q \\equiv 1 \\pmod{4}',
-              reason: 'By Theorem 5.5, an odd prime $q$ admitting a solution to $x^2 \\equiv -1 \\pmod{q}$ must satisfy $q \\equiv 1 \\pmod{4}$.',
+              reason: 'By Theorem 5.5, an odd prime $q$ modulo which $-1$ is a square must satisfy $q \\equiv 1 \\pmod{4}$.',
               highlight: true,
             },
           ],
@@ -684,8 +682,8 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '3. Show $q$ is absent from $\\{p_1, \\dots, p_r\\}$ to reach contradiction',
           lines: [
             {
-              math: 'q = p_i \\implies p_i \\mid 2P \\;\\land\\; p_i \\mid M \\implies p_i \\mid \\bigl(M - (2P)^2\\bigr) = 1',
-              reason: 'No prime $p_i \\ge 5$ can divide $1$ (Thm 1.5(e)), so $q \\notin \\{p_1, \\dots, p_r\\}$.',
+              math: 'q \\in \\{p_1, \\dots, p_r\\} \\implies q \\mid 2P \\;\\land\\; q \\mid \\bigl((2P)^2 + 1\\bigr) \\implies q \\mid 1',
+              reason: 'No prime $q \\ge 5$ can divide $1$ (Thm 1.5(e)), so $q \\notin \\{p_1, \\dots, p_r\\}$.',
             },
             {
               math: 'q \\equiv 1 \\pmod{4} \\;\\land\\; q \\notin \\{p_1, \\dots, p_r\\} \\implies \\text{contradiction}',
@@ -735,7 +733,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: 'R = \\{r_1, \\dots, r_{\\varphi(n)}\\}', tone: 'gold' },
             { type: 'connector', text: 'with' },
-            { type: 'pill', math: '\\gcd(r_i, n) = 1 \\;\\land\\; r_i \\not\\equiv r_j \\pmod{n}', tone: 'violet' },
+            { type: 'pill', math: '\\gcd(r_i, n) = 1 \\text{ and pairwise incongruent mod } n', tone: 'violet' },
           ],
         },
       ],
@@ -793,7 +791,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Use Theorem 4.5 to show that $\\gcd(r, n) = 1$ depends only on the residue class of $r \\bmod n$ and matches multiplicative invertibility.',
           lines: [
             {
-              math: 'r_1 \\equiv r_2 \\pmod{n} \\implies r_1 = r_2 + qn \\implies \\gcd(r_1, n) = \\gcd(r_2, n)',
+              math: 'r_1 \\equiv r_2 \\pmod{n} \\implies r_1 = r_2 + kn \\implies \\gcd(r_1, n) = \\gcd(r_2, n)',
               reason: 'Adding a multiple of $n$ preserves the GCD with $n$ (Thm 1.9), so coprimality is a class property.',
             },
             {
@@ -825,7 +823,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Products of integers coprime to $n$ remain coprime to $n$.',
             },
             {
-              math: 'ar_i \\equiv ar_j \\pmod{n} \\xrightarrow{\\text{Thm 4.3}} r_i \\equiv r_j \\pmod{n} \\implies i = j',
+              math: 'ar_{i_1} \\equiv ar_{i_2} \\pmod{n} \\xrightarrow{\\text{Thm 4.3}} r_{i_1} \\equiv r_{i_2} \\pmod{n} \\implies i_1 = i_2',
               reason: 'Modular cancellation keeps all $\\varphi(n)$ scaled residues distinct modulo $n$, so $aR$ is an RRS (Lem 4.9(2)).',
               highlight: true,
             },
@@ -987,7 +985,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '5/thm-5.8': {
     intuition: {
       kind: 'key-tip',
-      text: 'When $\\gcd(m, n) = 1$, the Chinese Remainder Theorem pairs every residue modulo $mn$ with its projections $(x \\bmod m, x \\bmod n)$, and coprimality splits cleanly across the two coordinates. Thus the unit group modulo $mn$ is the Cartesian product of the unit groups modulo $m$ and modulo $n$, multiplying their sizes.',
+      text: 'When $\\gcd(m, n) = 1$, the Chinese Remainder Theorem pairs every residue modulo $mn$ with its projections modulo $m$ and modulo $n$, and coprimality splits cleanly across the two coordinates. Thus the unit group modulo $mn$ is the Cartesian product of the unit groups modulo $m$ and modulo $n$, multiplying their sizes.',
     },
     statementFlow: {
       label: 'Multiplicativity & Product Formula:',
@@ -1108,8 +1106,8 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Any odd prime factor $p \\mid n$ contributes the even factor $p - 1$ to $\\varphi(n)$.',
             },
             {
-              math: 'n = 2^k \\; (k \\ge 2) \\implies \\varphi(2^k) = 2^{k-1} \\text{ is even}',
-              reason: 'Every integer $n \\ge 3$ either has an odd prime factor or is a power $2^k$ with $k \\ge 2$.',
+              math: 'n = 2^e \\; (e \\ge 2) \\implies \\varphi(2^e) = 2^{e-1} \\text{ is even}',
+              reason: 'Every integer $n \\ge 3$ either has an odd prime factor or is a power $2^e$ with $e \\ge 2$.',
               highlight: true,
             },
           ],
@@ -1133,7 +1131,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '5/thm-5.9': {
     intuition: {
       kind: 'basic',
-      text: 'Group the $n$ fractions $1/n, 2/n, \\dots, n/n$ by their reduced denominators $d \\mid n$. Each divisor $d$ owns $\\varphi(d)$ reduced fractions $a/d$ with $\\gcd(a, d) = 1$, and because every fraction reduces uniquely, the counts $\\varphi(d)$ sum back to $n$.',
+      text: 'Group the $n$ fractions $1/n, 2/n, \\dots, n/n$ by their reduced denominators $d \\mid n$. Each divisor $d$ owns $\\varphi(d)$ reduced fractions with denominator $d$, and because every fraction reduces uniquely, those counts $\\varphi(d)$ sum back to $n$.',
     },
     statementFlow: {
       label: 'Gauss’s Divisor Identity:',
@@ -1208,15 +1206,15 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '2. Biject each fiber $S_d$ with units modulo $n/d$ via $k = dm$',
+          heading: '2. Biject each fiber $S_d$ with units modulo $n/d$ via dividing by $d$',
           whyMove: 'Factor $d$ out of both $k$ and $n$ using Theorem 1.11 so the condition $\\gcd(k, n) = d$ turns into coprimality with $n/d$.',
           lines: [
             {
-              math: 'k \\in S_d \\implies d \\mid k \\implies k = dm \\quad \\text{with } 1 \\le m \\le \\frac{n}{d}',
-              reason: 'Dividing $1 \\le dm \\le n$ by $d > 0$ puts the quotient $m$ in $\\{1, \\dots, n/d\\}$.',
+              math: 'k \\in S_d \\implies d \\mid k \\;\\land\\; 1 \\le \\frac{k}{d} \\le \\frac{n}{d}',
+              reason: 'Dividing $1 \\le k \\le n$ by $d > 0$ places the integer quotient $k/d$ in $\\{1, \\dots, n/d\\}$.',
             },
             {
-              math: '\\gcd(dm, n) = d \\cdot \\gcd\\!\\left(m, \\frac{n}{d}\\right) = d \\iff \\gcd\\!\\left(m, \\frac{n}{d}\\right) = 1',
+              math: '\\gcd(k, n) = d \\cdot \\gcd\\!\\left(\\frac{k}{d}, \\frac{n}{d}\\right) = d \\iff \\gcd\\!\\left(\\frac{k}{d}, \\frac{n}{d}\\right) = 1',
               reason: 'By Theorem 1.11, pulling out $d$ identifies $S_d$ bijectively with integers in $[1, n/d]$ coprime to $n/d$.',
             },
             {
@@ -1255,7 +1253,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '5/thm-5.10': {
     intuition: {
       kind: 'basic',
-      text: 'Euler’s Theorem generalizes Fermat’s Little Theorem to any modulus $n \\ge 1$ by replacing $\\{1, \\dots, p - 1\\}$ with a reduced residue system $R$ of size $\\varphi(n)$. Multiplying $R$ by a coprime base $a$ permutes $R$, so taking products and cancelling $\\prod r_i$ leaves $a^{\\varphi(n)} \\equiv 1 \\pmod{n}$.',
+      text: 'Euler’s Theorem generalizes Fermat’s Little Theorem to any modulus $n \\ge 1$ by restricting attention to the $\\varphi(n)$ residue classes coprime to $n$. Multiplying those unit classes by a coprime base $a$ permutes them without collisions, so taking the product of all units before and after scaling pulls out $a^{\\varphi(n)}$ and cancels the common unit product, leaving $a^{\\varphi(n)} \\equiv 1 \\pmod{n}$.',
     },
     statementFlow: {
       label: 'Euler’s Theorem:',
@@ -1265,7 +1263,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         { type: 'connector', text: 'implies', tone: 'accent' },
         { type: 'pill', math: 'a^{\\varphi(n)} \\equiv 1 \\pmod{n}', tone: 'green' },
       ],
-      caption: 'Setting $n = p$ prime recovers $\\varphi(p) = p - 1$ and Fermat’s Little Theorem (Thm 5.1(a)).',
+      caption: 'When $n$ is prime, $\\varphi(n) = n - 1$ and this reduces directly to Fermat’s Little Theorem (Thm 5.1(a)).',
     },
     visualLab: {
       kind: 'parallel-table',
@@ -1279,7 +1277,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         { cells: ['$5$', '$10$', '$1$', 'factor of $2$'] },
         { cells: ['$7$', '$14$', '$5$', 'factor of $2$'] },
         { cells: ['$8$', '$16$', '$7$', 'factor of $2$'] },
-        { cells: ['Product $P = 2240 \\equiv 8$', '$2^6 \\cdot P$', 'Same $6$ units $\\Rightarrow P$', 'Cancel $P$ ($\\gcd(8, 9) = 1$) $\\Rightarrow 2^6 \\equiv 1 \\pmod{9}$'], highlight: true },
+        { cells: ['Product $= 2240 \\equiv 8$', '$2^6 \\cdot 2240$', 'Same $6$ units $\\Rightarrow 8$', 'Cancel $8$ ($\\gcd(8, 9) = 1$) $\\Rightarrow 2^6 \\equiv 1 \\pmod{9}$'], highlight: true },
       ],
       footer: 'Notice why non-units $\\{3, 6, 9\\}$ had to be excluded: including $3$ would make the product divisible by $9$ and block cancellation.',
     },
@@ -1330,27 +1328,27 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Every scaled element $ar_i$ remains coprime to $n$.',
             },
             {
-              math: 'ar_i \\equiv ar_j \\pmod{n} \\xrightarrow{\\text{Thm 4.3}} r_i \\equiv r_j \\pmod{n} \\implies i = j',
+              math: 'ar_{i_1} \\equiv ar_{i_2} \\pmod{n} \\xrightarrow{\\text{Thm 4.3}} r_{i_1} \\equiv r_{i_2} \\pmod{n} \\implies i_1 = i_2',
               reason: 'Coprime cancellation keeps all $\\varphi(n)$ elements pairwise incongruent, so $aR$ permutes $R$ modulo $n$ (Lem 4.9(2)).',
               highlight: true,
             },
           ],
         },
         {
-          heading: '2. Multiply both systems and cancel $P = \\prod r_i$',
+          heading: '2. Multiply both systems and cancel $\\prod_{i=1}^{\\varphi(n)} r_i$',
           whyMove: 'Multiplying the entire permuted set collapses the permutation into the single scalar factor $a^{\\varphi(n)}$.',
           lines: [
             {
-              math: 'P := \\prod_{i=1}^{\\varphi(n)} r_i, \\qquad a^{\\varphi(n)} P = \\prod_{i=1}^{\\varphi(n)} (ar_i) \\equiv \\prod_{i=1}^{\\varphi(n)} r_i = P \\pmod{n}',
+              math: 'a^{\\varphi(n)} \\prod_{i=1}^{\\varphi(n)} r_i = \\prod_{i=1}^{\\varphi(n)} (ar_i) \\equiv \\prod_{i=1}^{\\varphi(n)} r_i \\pmod{n}',
               reason: 'Because $aR$ matches $R$ modulo $n$ up to order, their products are congruent modulo $n$.',
             },
             {
-              math: '\\forall i,\\; \\gcd(r_i, n) = 1 \\xrightarrow{\\text{Lem 1.16(a)}} \\gcd(P, n) = 1',
+              math: '\\forall i,\\; \\gcd(r_i, n) = 1 \\xrightarrow{\\text{Lem 1.16(a)}} \\gcd\\!\\left(\\prod_{i=1}^{\\varphi(n)} r_i,\\; n\\right) = 1',
               reason: 'A finite product of integers coprime to $n$ is itself coprime to $n$.',
             },
             {
-              math: 'a^{\\varphi(n)} P \\equiv 1 \\cdot P \\pmod{n} \\xrightarrow{\\text{Thm 4.3}} a^{\\varphi(n)} \\equiv 1 \\pmod{n}',
-              reason: 'Modular cancellation removes $P$ cleanly without changing the modulus $n$.',
+              math: 'a^{\\varphi(n)} \\prod_{i=1}^{\\varphi(n)} r_i \\equiv 1 \\cdot \\prod_{i=1}^{\\varphi(n)} r_i \\pmod{n} \\xrightarrow{\\text{Thm 4.3}} a^{\\varphi(n)} \\equiv 1 \\pmod{n}',
+              reason: 'Modular cancellation removes the common product cleanly without changing the modulus $n$.',
               highlight: true,
             },
           ],
@@ -1374,7 +1372,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '5/lem-5.11': {
     intuition: {
       kind: 'key-tip',
-      text: 'Over $\\mathbb{F}_p$, factorial cancellation pins down row $p$ and row $p - 1$ of Pascal’s triangle, while the polynomial identity $(1 + X)^p \\equiv 1 + X^p \\pmod{p}$ compresses binomial coefficients with multiples of $p$ directly by comparing coefficients of $X^m$.',
+      text: 'Modulo a prime $p$, cancelling $k!$ pins down row $p$ and row $p - 1$ of Pascal’s triangle, while the absorption identity extracts $\\frac{1}{p}\\binom{p}{k}$. Because every interior coefficient in row $p$ vanishes modulo $p$, polynomial coefficient matching collapses $\\binom{ap}{bp}$ to $\\binom{a}{b}$ and $\\binom{k}{p}$ to $\\lfloor k/p \\rfloor$.',
     },
     statementFlow: {
       label: 'Five Binomial Laws mod $p$:',
@@ -1489,7 +1487,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'k!\\binom{p - 1}{k} = (p - 1)(p - 2)\\cdots(p - k) \\equiv (-1)(-2)\\cdots(-k) = (-1)^k k! \\pmod{p}',
-              reason: 'Replacing each $p - j$ by $-j \\pmod{p}$ pulls out $(-1)^k$; cancelling $k!$ (Thm 4.3) proves (2) (and $k = 0$ is $1 = 1$).',
+              reason: 'Replacing $p - 1, p - 2, \\dots, p - k$ by $-1, -2, \\dots, -k \\pmod{p}$ pulls out $(-1)^k$; cancelling $k!$ (Thm 4.3) proves (2) (and $k = 0$ is $1 = 1$).',
               highlight: true,
             },
           ],
@@ -1499,16 +1497,16 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Part (1) eliminates every middle coefficient of $(1 + X)^p$ modulo $p$, turning binomial identities into one-line coefficient matches.',
           lines: [
             {
-              math: '(1 + X)^p = 1 + \\sum_{j=1}^{p-1} \\binom{p}{j} X^j + X^p \\equiv 1 + X^p \\pmod{p}',
+              math: '(1 + X)^p = 1 + \\sum_{k=1}^{p-1} \\binom{p}{k} X^k + X^p \\equiv 1 + X^p \\pmod{p}',
               reason: 'Every interior coefficient is divisible by $p$ by Part (1).',
             },
             {
-              math: '(1 + X)^{ap} = \\bigl((1 + X)^p\\bigr)^a \\equiv (1 + X^p)^a = \\sum_{j=0}^{a} \\binom{a}{j} X^{jp} \\pmod{p} \\implies \\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p}',
-              reason: 'Equating the coefficient of $X^{bp}$ on both sides proves (3).',
+              math: '(1 + X)^{ap} = \\bigl((1 + X)^p\\bigr)^a \\equiv (1 + X^p)^a \\pmod{p} \\implies \\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p}',
+              reason: 'Equating the coefficient of $X^{bp}$ on both sides gives $\\binom{ap}{bp}$ on the left and $\\binom{a}{b}$ on the right, proving (3).',
             },
             {
-              math: 'k = qp + r \\; (0 \\le r < p) \\implies (1 + X)^k \\equiv (1 + X^p)^q (1 + X)^r \\pmod{p} \\implies \\binom{k}{p} \\equiv \\binom{q}{1}\\binom{r}{0} = q \\pmod{p}',
-              reason: 'Because $\\deg (1 + X)^r = r < p$, the only term of degree $p$ comes from $X^p$ in $(1 + X^p)^q$ times $1$ in $(1 + X)^r$, proving (4).',
+              math: 'k = ap + r \\; (a = \\lfloor k/p \\rfloor,\\; 0 \\le r < p) \\implies (1 + X)^k \\equiv (1 + X^p)^a (1 + X)^r \\pmod{p} \\implies \\binom{k}{p} \\equiv \\binom{a}{1}\\binom{r}{0} = a \\pmod{p}',
+              reason: 'Because $\\deg (1 + X)^r = r < p$, the only term of degree $p$ comes from $X^p$ in $(1 + X^p)^a$ times $1$ in $(1 + X)^r$, proving (4).',
               highlight: true,
             },
           ],
@@ -1535,7 +1533,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-lem511-part4',
         label: 'Edge case of Part (4):',
         prompt: 'Does $\\binom{k}{p} \\equiv \\lfloor k/p \\rfloor \\pmod{p}$ still hold when $0 \\le k < p$?',
-        answer: 'Yes. When $0 \\le k < p$, we have $q = \\lfloor k/p \\rfloor = 0$ and $\\binom{k}{p} = 0$ (since $k < p$), so both sides equal $0 \\pmod{p}$.',
+        answer: 'Yes. When $0 \\le k < p$, we have $\\lfloor k/p \\rfloor = 0$ and $\\binom{k}{p} = 0$ (since $k < p$), so both sides equal $0 \\pmod{p}$.',
       },
     ],
     thinkPrompt: {
@@ -1697,7 +1695,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '5/lem-5.14': {
     intuition: {
       kind: 'basic',
-      text: 'Over the field $\\mathbb{F}_p$, Fermat’s Little Theorem gives $X^{p-1} - 1$ all $p - 1$ nonzero roots, so it splits completely into $\\prod_{a=1}^{p-1}(X - a)$. For any exponent $k$ not divisible by $p - 1$, picking a unit $c$ with $c^k \\not\\equiv 1 \\pmod{p}$ and scaling the sum $S_k$ by $c^k$ forces $(c^k - 1)S_k \\equiv 0 \\pmod{p}$ without needing primitive roots.',
+      text: 'Over the field $\\mathbb{F}_p$, Fermat’s Little Theorem gives $X^{p-1} - 1$ all $p - 1$ nonzero roots, so it splits completely into $\\prod_{a=1}^{p-1}(X - a)$. For any exponent $k$ not divisible by $p - 1$, scaling every term of $S_k$ by a unit whose $k$-th power is not $1 \\pmod{p}$ permutes the sum unchanged and forces $S_k \\equiv 0 \\pmod{p}$ without needing primitive roots.',
     },
     statementFlow: {
       label: 'Splitting & Power Sums over $\\mathbb{F}_p$:',
@@ -1778,15 +1776,15 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Subtract two monic degree-$(p - 1)$ polynomials that share all $p - 1$ nonzero roots so the degree drops below the root count, forcing the difference to vanish identically.',
           lines: [
             {
-              math: 'F(X) := (X^{p-1} - 1) - \\prod_{a=1}^{p-1}(X - a) \\in \\mathbb{Z}[X], \\qquad \\deg(F \\bmod p) \\le p - 2',
-              reason: 'Both polynomials are monic of degree $p - 1$, so their $X^{p-1}$ terms cancel.',
+              math: '\\deg\\!\\left((X^{p-1} - 1) - \\prod_{a=1}^{p-1}(X - a)\\right) \\le p - 2 \\quad \\text{in } \\mathbb{F}_p[X]',
+              reason: 'Both polynomials are monic of degree $p - 1$, so their leading $X^{p-1}$ terms cancel.',
             },
             {
-              math: '\\forall\\, a \\in \\{1, \\dots, p - 1\\}:\\; F(a) \\equiv (a^{p-1} - 1) - 0 \\equiv 0 \\pmod{p}',
-              reason: 'Thm 5.1(a) makes every $a \\in \\{1, \\dots, p - 1\\}$ a root of both terms.',
+              math: '\\forall\\, a \\in \\{1, \\dots, p - 1\\}:\\; (a^{p-1} - 1) - \\prod_{a\'=1}^{p-1}(a - a\') \\equiv 0 - 0 = 0 \\pmod{p}',
+              reason: 'Thm 5.1(a) makes every $a \\in \\{1, \\dots, p - 1\\}$ a root of both $X^{p-1} - 1$ and the product.',
             },
             {
-              math: 'p - 1 > p - 2 \\xrightarrow{\\text{Lem 4.15}} F(X) \\equiv 0 \\pmod{p} \\implies X^{p-1} - 1 \\equiv \\prod_{a=1}^{p-1}(X - a) \\pmod{p}',
+              math: 'p - 1 > p - 2 \\xrightarrow{\\text{Lem 4.15}} X^{p-1} - 1 \\equiv \\prod_{a=1}^{p-1}(X - a) \\pmod{p}',
               reason: 'Any nonzero polynomial of degree $\\le p - 2$ mod $p$ has at most $p - 2$ roots (Lem 4.15); multiplying by $X$ gives $X^p - X$.',
               highlight: true,
             },
@@ -1796,7 +1794,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '2. Evaluate $S_k = \\sum_{a=1}^{p-1} a^k \\pmod{p}$ when $(p - 1) \\mid k$',
           lines: [
             {
-              math: 'k = q(p - 1) \\; (q \\ge 1) \\implies \\forall\\, 1 \\le a \\le p - 1,\\; a^k = (a^{p-1})^q \\equiv 1^q = 1 \\pmod{p}',
+              math: '(p - 1) \\mid k \\implies \\forall\\, 1 \\le a \\le p - 1,\\; a^k = \\bigl(a^{p-1}\\bigr)^{k/(p-1)} \\equiv 1 \\pmod{p}',
               reason: 'Fermat’s Little Theorem sends every nonzero base to $1$ modulo $p$.',
             },
             {
@@ -1811,11 +1809,11 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Avoid assuming primitive roots: use Lemma 4.15 on $X^r - 1$ to exhibit a unit $c$ with $c^k \\not\\equiv 1 \\pmod{p}$, then permute the sum by $c$.',
           lines: [
             {
-              math: 'k = q(p - 1) + r \\; (1 \\le r \\le p - 2) \\implies X^r - 1 \\text{ has } \\le r < p - 1 \\text{ roots in } \\mathbb{F}_p^\\times',
+              math: 'r := k \\bmod (p - 1) \\in \\{1, \\dots, p - 2\\} \\implies X^r - 1 \\text{ has } \\le r < p - 1 \\text{ roots in } \\mathbb{F}_p^\\times',
               reason: 'By Lemma 4.15, at least one unit $c \\in \\{1, \\dots, p - 1\\}$ satisfies $c^k \\equiv c^r \\not\\equiv 1 \\pmod{p}$.',
             },
             {
-              math: 'c^k S_k = \\sum_{a=1}^{p-1} (ca)^k \\equiv \\sum_{b=1}^{p-1} b^k = S_k \\pmod{p}',
+              math: 'c^k S_k = \\sum_{a=1}^{p-1} (ca)^k \\equiv \\sum_{a=1}^{p-1} a^k = S_k \\pmod{p}',
               reason: 'Since $p \\nmid c$, multiplication by $c$ permutes $\\{1, \\dots, p - 1\\}$ modulo $p$ (Lem 4.9(2)).',
             },
             {
@@ -1844,7 +1842,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '5/lem-5.16': {
     intuition: {
       kind: 'basic',
-      text: 'Just as in Wilson’s Theorem, pairing every unit with its inverse cancels all elements of order greater than $2$ from $P_n$, leaving only the product of the self-inverse solutions $S_n = \\{x : x^2 \\equiv 1 \\pmod{n}\\}$. Whenever $|S_n| = 2$, the single pair $\\{1, -1\\}$ multiplies to $-1$; as soon as $|S_n| \\ge 4$, the pairs $\\{x, -x\\}$ multiply to $(-1)^{\\text{even}} = +1$.',
+      text: 'Just as in Wilson’s Theorem, pairing every unit $a$ with its modular inverse cancels all elements of order greater than $2$ from $P_n$, leaving only the product of the self-inverse roots of $a^2 \\equiv 1 \\pmod{n}$. Whenever only the two roots $\\pm 1$ exist, their product is $-1$; as soon as four or more self-inverse roots exist, pairing each root with its negative multiplies out to $(-1)^{\\text{even}} = +1$.',
     },
     statementFlow: {
       label: 'Gauss–Wilson Classification:',
@@ -1864,7 +1862,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           badge: '$+1$',
           title: 'All Other Moduli $n \\ge 2$',
           parts: [
-            { type: 'pill', math: 'n \\notin \\{2, 4, p^k, 2p^k\\} \\quad (|S_n| \\ge 4)', tone: 'gold' },
+            { type: 'pill', math: 'n \\notin \\{2, 4, p^k, 2p^k\\}', tone: 'gold' },
             { type: 'connector', text: '⇔', tone: 'accent' },
             { type: 'pill', math: 'P_n \\equiv +1 \\pmod{n}', tone: 'violet' },
           ],
@@ -1873,8 +1871,8 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     visualLab: {
       kind: 'parallel-table',
-      heading: 'How the $2$-torsion subgroup $S_n = \\{x : x^2 \\equiv 1 \\pmod{n}\\}$ determines $P_n \\bmod n$',
-      caption: 'Every pair $\\{x, -x\\} \\subset S_n$ multiplies to $-x^2 \\equiv -1$, so $P_n \\equiv (-1)^{|S_n|/2} \\pmod{n}$ for $n \\ge 3$.',
+      heading: 'How the $2$-torsion subgroup $S_n = \\{a : a^2 \\equiv 1 \\pmod{n}\\}$ determines $P_n \\bmod n$',
+      caption: 'Every pair $\\{a, -a\\} \\subset S_n$ multiplies to $-a^2 \\equiv -1$, so $P_n \\equiv (-1)^{|S_n|/2} \\pmod{n}$ for $n \\ge 3$.',
       headers: ['Modulus $n$', 'Factorization', 'Self-inverses $S_n$', '$|S_n|$', 'Unit product $P_n \\bmod n$'],
       rows: [
         { cells: ['$4$', '$2^2$', '$\\{1, 3\\}$', '$2$', '$1 \\cdot 3 = 3 \\equiv -1$'] },
@@ -1921,26 +1919,26 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'violet',
       steps: [
         {
-          heading: '1. Cancel non-self-inverse pairs so $P_n \\equiv \\prod_{x \\in S_n} x \\pmod{n}$',
-          whyMove: 'Pair each unit $x$ with $x^{-1}$ (Thm 4.5); every pair with $x \\not\\equiv x^{-1}$ multiplies to $1$, isolating the $2$-torsion subgroup $S_n$.',
+          heading: '1. Cancel non-self-inverse pairs so $P_n \\equiv \\prod_{a \\in S_n} a \\pmod{n}$',
+          whyMove: 'Pair each unit $a$ with $a^{-1}$ (Thm 4.5); every pair with $a \\not\\equiv a^{-1}$ multiplies to $1$, isolating the $2$-torsion subgroup $S_n$.',
           lines: [
             {
-              math: 'S_n := \\{x \\in (\\mathbb{Z}/n\\mathbb{Z})^\\times : x^2 \\equiv 1 \\pmod{n}\\}',
+              math: 'S_n := \\{a \\in (\\mathbb{Z}/n\\mathbb{Z})^\\times : a^2 \\equiv 1 \\pmod{n}\\}',
               reason: 'These are the units equal to their own multiplicative inverse modulo $n$.',
             },
             {
-              math: 'P_n = \\prod_{x \\in S_n} x \\cdot \\prod_{\\{a, a^{-1}\\},\\; a \\not\\equiv a^{-1}} (a a^{-1}) \\equiv \\prod_{x \\in S_n} x \\pmod{n}',
+              math: 'P_n = \\prod_{a \\in S_n} a \\cdot \\prod_{\\{a, a^{-1}\\},\\; a \\not\\equiv a^{-1}} (a a^{-1}) \\equiv \\prod_{a \\in S_n} a \\pmod{n}',
               reason: 'Every non-self-inverse pair contributes $1 \\pmod{n}$ to the product.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '2. Classify $S_{q^e}$ and $P_{q^e}$ on prime powers $q^e$',
-          whyMove: 'Separate odd prime powers (where $x - 1$ and $x + 1$ cannot both be divisible by $p$) from powers of $2$ (where $2$ divides both).',
+          heading: '2. Classify $S_{p^k}$ and $P_{p^k}$ on prime powers $p^k$',
+          whyMove: 'Separate odd prime powers (where $a - 1$ and $a + 1$ cannot both be divisible by $p$) from powers of $2$ (where $2$ divides both).',
           lines: [
             {
-              math: 'p \\text{ odd}:\\; p^k \\mid (x - 1)(x + 1),\\; \\gcd(x - 1, x + 1) \\mid 2 \\implies p^k \\mid (x - 1) \\text{ or } p^k \\mid (x + 1)',
+              math: 'p \\text{ odd}:\\; p^k \\mid (a - 1)(a + 1),\\; \\gcd(a - 1, a + 1) \\mid 2 \\implies p^k \\mid (a - 1) \\text{ or } p^k \\mid (a + 1)',
               reason: 'Since $p$ is odd, $p$ cannot divide both factors, so $S_{p^k} = \\{1, -1\\}$ and $P_{p^k} \\equiv -1 \\pmod{p^k}$.',
             },
             {
@@ -1948,7 +1946,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Check $2^1$ and $2^2$ directly.',
             },
             {
-              math: 'k \\ge 3,\\; x \\text{ odd}:\\; \\gcd(x - 1, x + 1) = 2 \\implies 2^{k-1} \\mid (x \\pm 1) \\implies S_{2^k} = \\{\\pm 1,\\; 2^{k-1} \\pm 1\\}',
+              math: 'k \\ge 3,\\; a \\text{ odd}:\\; \\gcd(a - 1, a + 1) = 2 \\implies 2^{k-1} \\mid (a \\pm 1) \\implies S_{2^k} = \\{\\pm 1,\\; 2^{k-1} \\pm 1\\}',
               reason: 'Four distinct roots multiply to $(-1)\\bigl(2^{2k-2} - 1\\bigr) \\equiv +1 \\pmod{2^k}$ because $2k - 2 \\ge k$.',
               highlight: true,
             },
@@ -1956,19 +1954,19 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '3. Combine prime powers via CRT (Theorem 4.7)',
-          whyMove: 'Factor $S_n \\cong S_{q_i^{e_i}} \\times S_{n/q_i^{e_i}}$ so each prime-power component contributes its product raised to the size of the complementary $2$-torsion group.',
+          whyMove: 'Factor $S_n \\cong S_{p^k} \\times S_{n/p^k}$ for each prime power $p^k \\parallel n$ so each component contributes its product raised to the size of the complementary $2$-torsion group.',
           lines: [
             {
               math: 'n = 2p^k:\\; S_{2p^k} \\cong S_2 \\times S_{p^k} \\implies |S_{2p^k}| = 1 \\cdot 2 = 2 \\implies S_{2p^k} = \\{1, -1\\} \\implies P_{2p^k} \\equiv -1 \\pmod{2p^k}',
               reason: 'Because $S_2 = \\{1\\}$ has size $1$, adding a single factor of $2$ creates no new square roots of $1$.',
             },
             {
-              math: 'P_n \\equiv \\bigl(P_{q_i^{e_i}}\\bigr)^{|S_{n/q_i^{e_i}}|} \\pmod{q_i^{e_i}}',
-              reason: 'By CRT, each element of $S_{q_i^{e_i}}$ pairs with every element of $S_{n/q_i^{e_i}}$, appearing $|S_{n/q_i^{e_i}}|$ times.',
+              math: 'p^k \\parallel n:\\; P_n \\equiv \\bigl(P_{p^k}\\bigr)^{|S_{n/p^k}|} \\pmod{p^k}',
+              reason: 'By CRT, each element of $S_{p^k}$ pairs with every element of $S_{n/p^k}$, appearing $|S_{n/p^k}|$ times modulo $p^k$.',
             },
             {
-              math: 'n \\notin \\{2, 4, p^k, 2p^k\\} \\implies \\text{either } n = 2^k \\; (k \\ge 3) \\text{ or } \\forall i,\\; 2 \\mid |S_{n/q_i^{e_i}}| \\implies P_n \\equiv +1 \\pmod{n}',
-              reason: 'Whenever $n$ has at least two prime powers $\\ge 3$, every complementary group $S_{n/q_i^{e_i}}$ has even order $\\ge 2$, forcing $(\\pm 1)^{\\text{even}} = +1$ at every prime power and hence modulo $n$.',
+              math: 'n \\notin \\{2, 4, p^k, 2p^k\\} \\implies \\text{either } n = 2^k \\; (k \\ge 3) \\text{ or } \\forall\\, p^k \\parallel n,\\; 2 \\mid |S_{n/p^k}| \\implies P_n \\equiv +1 \\pmod{n}',
+              reason: 'Whenever $n$ has at least two prime powers $\\ge 3$, every complementary group $S_{n/p^k}$ has even order $\\ge 2$, forcing $(\\pm 1)^{\\text{even}} = +1$ at every prime power $p^k \\parallel n$ and hence modulo $n$.',
               highlight: true,
             },
           ],
@@ -2076,34 +2074,34 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Prove $\\lambda(2^k) = 2^{k-2}$ for $k \\ge 3$ by induction and the witness $5$',
-          whyMove: 'First show every odd square is $1 \\pmod{8}$ and double the exponent by squaring; then track $v_2(5^{2^j} - 1) = j + 2$ to prove no smaller exponent works.',
+          whyMove: 'First show every odd square is $1 \\pmod{8}$ and double the exponent by squaring; then track the exact power of $2$ dividing $5^{2^{k-3}} - 1$ to prove no smaller exponent works.',
           lines: [
             {
-              math: 'a = 2q + 1 \\implies a^2 - 1 = 4q(q + 1) \\equiv 0 \\pmod{8} \\implies a^{2^{3-2}} \\equiv 1 \\pmod{2^3}',
-              reason: 'Among consecutive integers $q, q + 1$, one is even, giving the base case $k = 3$.',
+              math: 'a \\text{ odd} \\implies a \\equiv \\pm 1, \\pm 3 \\pmod{8} \\implies a^2 \\equiv 1 \\pmod{8}',
+              reason: 'Squaring the four odd residue classes modulo $8$ gives $1$ and $9 \\equiv 1$, establishing the base case $k = 3$.',
             },
             {
               math: 'a^{2^{k-2}} = 1 + 2^k t \\implies a^{2^{k-1}} = 1 + 2^{k+1} t + 2^{2k} t^2 \\equiv 1 \\pmod{2^{k+1}}',
               reason: 'For $k \\ge 3$, $2k \\ge k + 3 > k + 1$, closing the upper-bound induction.',
             },
             {
-              math: '5^{2^0} = 1 + 2^2,\\quad 5^{2^j} = 1 + 2^{j+2} u_j \\; (u_j \\text{ odd}) \\implies 5^{2^{j+1}} = 1 + 2^{j+3} u_j(1 + 2^{j+1} u_j)',
-              reason: 'At $j = k - 3$, $5^{2^{k-3}} \\equiv 1 + 2^{k-1} \\not\\equiv 1 \\pmod{2^k}$, so $\\operatorname{ord}_{2^k}(5) = 2^{k-2}$ forces $\\lambda(2^k) = 2^{k-2}$.',
+              math: '5^{2^0} = 1 + 2^2,\\quad 5^{2^{k-3}} = 1 + 2^{k-1} t \\; (t \\text{ odd}) \\implies 5^{2^{k-2}} = 1 + 2^k t(1 + 2^{k-2} t)',
+              reason: 'By induction on $k \\ge 3$, $5^{2^{k-3}} \\equiv 1 + 2^{k-1} \\not\\equiv 1 \\pmod{2^k}$, so $\\operatorname{ord}_{2^k}(5) = 2^{k-2}$ forces $\\lambda(2^k) = 2^{k-2}$.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '2. Combine prime powers via CRT into $\\lambda(n) = \\operatorname{lcm}_i \\lambda(p_i^{e_i})$',
+          heading: '2. Combine prime powers via CRT into $\\lambda(n) = \\operatorname{lcm}_{p^k \\parallel n} \\lambda(p^k)$',
           whyMove: 'By CRT, a universal exponent modulo $n$ is a common multiple of the prime-power universal exponents; gluing maximal-order witnesses via CRT proves the least common multiple is minimal.',
           lines: [
             {
-              math: 'a^m \\equiv 1 \\pmod{n} \\; (\\forall\\, \\gcd(a, n) = 1) \\iff \\forall i,\\; a_i^m \\equiv 1 \\pmod{p_i^{e_i}} \\; (\\forall\\, \\gcd(a_i, p_i) = 1)',
-              reason: 'Theorem 4.7 identifies units mod $n$ bijectively with tuples of units mod $p_i^{e_i}$.',
+              math: '\\bigl(\\forall\\, \\gcd(a, n) = 1:\\; a^m \\equiv 1 \\pmod{n}\\bigr) \\iff \\forall\\, p^k \\parallel n,\\; \\bigl(\\forall\\, p \\nmid a:\\; a^m \\equiv 1 \\pmod{p^k}\\bigr)',
+              reason: 'Theorem 4.7 identifies units modulo $n$ bijectively with tuples of units modulo each prime power $p^k \\parallel n$.',
             },
             {
-              math: '\\forall i,\\; \\lambda(p_i^{e_i}) \\mid m \\iff \\operatorname{lcm}_{1 \\le i \\le r} \\lambda(p_i^{e_i}) \\mid m',
-              reason: 'For odd $p^k$, Thm 9.9 (Ch. 9) supplies an element of exact order $\\varphi(p^k)$, so $\\lambda(p^k) = \\varphi(p^k)$ and $L = \\operatorname{lcm}_i \\lambda(p_i^{e_i})$ is the exact minimum.',
+              math: '\\forall\\, p^k \\parallel n,\\; \\lambda(p^k) \\mid m \\iff \\operatorname{lcm}_{p^k \\parallel n} \\lambda(p^k) \\mid m',
+              reason: 'For odd $p^k$, Thm 9.9 (Ch. 9) supplies an element of exact order $\\varphi(p^k)$, so $\\lambda(p^k) = \\varphi(p^k)$ and $\\operatorname{lcm}_{p^k \\parallel n} \\lambda(p^k)$ is the exact minimum.',
               highlight: true,
             },
           ],
@@ -2112,11 +2110,11 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '3. Establish $\\lambda(n) \\mid \\varphi(n)$ and classify when $\\lambda(n) = \\varphi(n)$',
           lines: [
             {
-              math: '\\forall i,\\; \\lambda(p_i^{e_i}) \\mid \\varphi(p_i^{e_i}) \\mid \\varphi(n) \\implies \\lambda(n) = \\operatorname{lcm}_i \\lambda(p_i^{e_i}) \\mid \\varphi(n)',
-              reason: 'Since $\\varphi(n) = \\prod \\varphi(p_i^{e_i})$ is a common multiple of every $\\lambda(p_i^{e_i})$, it is a multiple of their $\\operatorname{lcm}$.',
+              math: '\\forall\\, p^k \\parallel n:\\; \\lambda(p^k) \\mid \\varphi(p^k) \\mid \\varphi(n) \\implies \\lambda(n) = \\operatorname{lcm}_{p^k \\parallel n} \\lambda(p^k) \\mid \\varphi(n)',
+              reason: 'Since $\\varphi(n) = \\prod_{p^k \\parallel n} \\varphi(p^k)$ is a common multiple of every $\\lambda(p^k)$, it is a multiple of their $\\operatorname{lcm}$.',
             },
             {
-              math: '8 \\mid n \\implies \\lambda(2^k) = \\frac{1}{2}\\varphi(2^k); \\qquad p_1^{e_1}, p_2^{e_2} \\ge 3 \\implies 2 \\mid \\gcd\\!\\bigl(\\lambda(p_1^{e_1}), \\lambda(p_2^{e_2})\\bigr)',
+              math: '8 \\mid n \\implies \\lambda(2^k) = \\frac{1}{2}\\varphi(2^k); \\qquad p_1^{k_1}, p_2^{k_2} \\ge 3 \\implies 2 \\mid \\gcd\\!\\bigl(\\lambda(p_1^{k_1}), \\lambda(p_2^{k_2})\\bigr)',
               reason: 'Either $8 \\mid n$ or two prime powers $\\ge 3$ forces $\\lambda(n) < \\varphi(n)$, leaving $\\lambda(n) = \\varphi(n) \\iff n \\in \\{1, 2, 4, p^k, 2p^k\\}$.',
               highlight: true,
             },
@@ -2243,37 +2241,37 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Lucas’s Converse: force $\\operatorname{ord}_n(a) = n - 1$, hence $\\varphi(n) = n - 1$',
-          whyMove: 'If the order $d$ of $a$ modulo $n$ were strictly smaller than $n - 1$, some prime divisor $q$ of $(n - 1)/d$ would let $d$ divide $(n - 1)/q$, contradicting the hypothesis.',
+          whyMove: 'If $\\operatorname{ord}_n(a)$ were strictly smaller than $n - 1$, some prime divisor $q$ of $(n - 1)/\\operatorname{ord}_n(a)$ would let $\\operatorname{ord}_n(a)$ divide $(n - 1)/q$, contradicting the hypothesis.',
           lines: [
             {
-              math: 'a^{n-1} \\equiv 1 \\pmod{n} \\implies \\gcd(a, n) = 1 \\;\\land\\; d := \\operatorname{ord}_n(a) \\mid (n - 1),\\; d \\mid \\varphi(n)',
-              reason: 'Dividing $n - 1$ and $\\varphi(n)$ (Thm 5.10) by the minimal positive period $d$ leaves remainder $0$.',
+              math: 'a^{n-1} \\equiv 1 \\pmod{n} \\implies \\gcd(a, n) = 1 \\;\\land\\; \\operatorname{ord}_n(a) \\mid (n - 1),\\; \\operatorname{ord}_n(a) \\mid \\varphi(n)',
+              reason: 'Dividing $n - 1$ and $\\varphi(n)$ (Thm 5.10) by the minimal positive period $\\operatorname{ord}_n(a)$ leaves remainder $0$.',
             },
             {
-              math: 'd < n - 1 \\implies \\exists\\, q \\text{ prime}:\\; q \\mid \\frac{n - 1}{d} \\implies d \\mid \\frac{n - 1}{q} \\implies a^{(n-1)/q} \\equiv 1 \\pmod{n}',
-              reason: 'This contradicts the hypothesis $a^{(n-1)/q} \\not\\equiv 1 \\pmod{n}$, forcing $d = n - 1$.',
+              math: '\\operatorname{ord}_n(a) < n - 1 \\implies \\exists\\, q \\text{ prime}:\\; q \\mid \\frac{n - 1}{\\operatorname{ord}_n(a)} \\implies \\operatorname{ord}_n(a) \\mid \\frac{n - 1}{q} \\implies a^{(n-1)/q} \\equiv 1 \\pmod{n}',
+              reason: 'This contradicts the hypothesis $a^{(n-1)/q} \\not\\equiv 1 \\pmod{n}$, forcing $\\operatorname{ord}_n(a) = n - 1$.',
             },
             {
-              math: 'n - 1 = d \\le \\varphi(n) \\le n - 1 \\implies \\varphi(n) = n - 1 \\implies n \\text{ is prime}',
-              reason: 'Every composite $n > 1$ has a proper divisor $1 < c < n$, forcing $\\varphi(n) \\le n - 2$.',
+              math: 'n - 1 = \\operatorname{ord}_n(a) \\le \\varphi(n) \\le n - 1 \\implies \\varphi(n) = n - 1 \\implies n \\text{ is prime}',
+              reason: 'Every composite $n > 1$ has a prime divisor $p < n$ with $\\gcd(p, n) > 1$, forcing $\\varphi(n) \\le n - 2$.',
               highlight: true,
             },
           ],
         },
         {
           heading: '2. Pocklington’s Theorem: force $F \\mid (p - 1)$ for every prime factor $p \\mid n$',
-          whyMove: 'Work modulo an arbitrary prime divisor $p \\mid n$; the $\\gcd$ condition keeps $a^{(n-1)/q} \\not\\equiv 1 \\pmod{p}$, locking the $q$-adic valuation of $\\operatorname{ord}_p(a)$ to at least $v_q(F)$.',
+          whyMove: 'Work modulo an arbitrary prime divisor $p \\mid n$; the $\\gcd$ condition keeps $a^{(n-1)/q} \\not\\equiv 1 \\pmod{p}$, forcing $\\operatorname{ord}_p(a)$ to absorb the full $q$-power part of $F$.',
           lines: [
             {
-              math: 'p \\mid n \\;\\land\\; a^{n-1} \\equiv 1 \\pmod{n} \\implies p \\nmid a \\;\\land\\; d_p := \\operatorname{ord}_p(a) \\mid (n - 1),\\; d_p \\mid (p - 1)',
-              reason: 'Modulo prime $p$, $a^{n-1} \\equiv 1$ and Thm 5.1(a) ($a^{p-1} \\equiv 1$) both make $d_p$ divide their exponents.',
+              math: 'p \\mid n \\;\\land\\; a^{n-1} \\equiv 1 \\pmod{n} \\implies p \\nmid a \\;\\land\\; \\operatorname{ord}_p(a) \\mid (n - 1),\\; \\operatorname{ord}_p(a) \\mid (p - 1)',
+              reason: 'Modulo prime $p$, $a^{n-1} \\equiv 1$ and Thm 5.1(a) ($a^{p-1} \\equiv 1$) both make $\\operatorname{ord}_p(a)$ divide their exponents.',
             },
             {
-              math: '\\forall q \\mid F:\\; \\gcd\\!\\bigl(a^{(n-1)/q} - 1, n\\bigr) = 1 \\implies p \\nmid \\bigl(a^{(n-1)/q} - 1\\bigr) \\implies d_p \\nmid \\frac{n - 1}{q}',
-              reason: 'Because $d_p \\mid (n - 1)$ yet $d_p \\nmid (n - 1)/q$, we must have $v_q(d_p) = v_q(n - 1) \\ge v_q(F)$.',
+              math: '\\forall q \\mid F:\\; \\gcd\\!\\bigl(a^{(n-1)/q} - 1, n\\bigr) = 1 \\implies p \\nmid \\bigl(a^{(n-1)/q} - 1\\bigr) \\implies \\operatorname{ord}_p(a) \\nmid \\frac{n - 1}{q}',
+              reason: 'Because $\\operatorname{ord}_p(a) \\mid (n - 1)$ yet $\\operatorname{ord}_p(a) \\nmid (n - 1)/q$, $\\operatorname{ord}_p(a)$ carries the full $q$-part of $n - 1$ (and hence of $F$).',
             },
             {
-              math: 'F \\mid d_p \\mid (p - 1) \\implies p \\ge F + 1 > \\sqrt{n} \\quad (\\forall\\, p \\mid n) \\implies n \\text{ is prime}',
+              math: 'F \\mid \\operatorname{ord}_p(a) \\mid (p - 1) \\implies p \\ge F + 1 > \\sqrt{n} \\quad (\\forall\\, p \\mid n) \\implies n \\text{ is prime}',
               reason: 'By Thm 2.4, any composite $n$ has a prime divisor $p \\le \\sqrt{n}$, which is impossible here.',
               highlight: true,
             },

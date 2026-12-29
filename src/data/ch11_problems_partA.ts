@@ -995,37 +995,37 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
     statement:
       'Let $n \\ge 2$ and let $a_1 \\le a_2 \\le \\dots \\le a_n$ be positive integers such that $\\sum_{i=1}^n a_i = \\prod_{i=1}^n a_i$. Prove that $\\sum_{i=1}^n a_i \\le 2n$ and determine when equality holds.',
     hint:
-      'Separate the entries $b_1, \\dots, b_k \\ge 2$ from the $n - k$ ones, and use $\\sum a_i = \\prod a_i$ to express $n - k = \\prod b_j - \\sum b_j$. Substitute into $2n - \\sum a_i$ and analyze $k = 2$ (via SFFT) and $k \\ge 3$ separately.',
+      'Separate the entries $b_1, \\dots, b_k \\ge 2$ from the $n - k$ ones, and use $\\sum a_i = \\prod a_i$ to express $n - k = \\prod b_i - \\sum b_i$. Substitute into $2n - \\sum a_i$ and analyze $k = 2$ (via SFFT) and $k \\ge 3$ separately.',
     keyIdea:
-      'In a sum-equals-product equation, entries equal to $1$ increase the sum without changing the product. Separating out the $k$ entries $b_j \\ge 2$ lets us eliminate $n$ through $n - k = \\prod b_j - \\sum b_j$.\n\nSubstituting this into $2n - S$ yields $\\prod b_j - 2\\sum b_j + 2k$, which factors cleanly via SFFT when $k = 2$ and remains strictly positive for every $k \\ge 3$.',
+      'In a sum-equals-product equation, entries equal to $1$ increase the sum without changing the product. Separating out the $k$ entries $b_i \\ge 2$ lets us eliminate $n$ through $n - k = \\prod b_i - \\sum b_i$.\n\nSubstituting this into $2n - S$ yields $\\prod b_i - 2\\sum b_i + 2k$, which factors cleanly via SFFT when $k = 2$ and remains strictly positive for every $k \\ge 3$.',
     steps: [
       {
         label: '1. Compress All 1’s and Eliminate n from 2n − S',
         whyMove:
-          'Because $1$’s leave the product unchanged while padding the sum, separating the $k$ entries $b_j \\ge 2$ lets the equation $\\sum a_i = \\prod a_i$ express $n$ entirely in terms of $(b_1, \\dots, b_k)$.',
+          'Because $1$’s leave the product unchanged while padding the sum, separating the $k$ entries $b_i \\ge 2$ lets the equation $\\sum a_i = \\prod a_i$ express $n$ entirely in terms of $(b_1, \\dots, b_k)$.',
         lines: [
           {
-            math: 'a_1 = \\dots = a_{n-k} = 1, \\quad 2 \\le b_1 \\le \\dots \\le b_k; \\qquad (n - k) + \\sum_{j=1}^k b_j = \\prod_{j=1}^k b_j = S',
+            math: 'a_1 = \\dots = a_{n-k} = 1, \\quad 2 \\le b_1 \\le \\dots \\le b_k; \\qquad (n - k) + \\sum_{i=1}^k b_i = \\prod_{i=1}^k b_i = S',
             reason: 'Separate the $n - k$ ones from the $k$ entries $\\ge 2$; checking $k = 0$ and $k = 1$ forces $n = 1 < 2$, so $k \\ge 2$.',
           },
           {
-            math: 'n = k + \\prod_{j=1}^k b_j - \\sum_{j=1}^k b_j',
+            math: 'n = k + \\prod_{i=1}^k b_i - \\sum_{i=1}^k b_i',
             reason: 'Solve the compressed sum-equals-product identity directly for $n$.',
           },
           {
-            math: '2n - S = 2\\Bigl(k + \\prod_{j=1}^k b_j - \\sum_{j=1}^k b_j\\Bigr) - \\prod_{j=1}^k b_j = \\prod_{j=1}^k b_j - 2\\sum_{j=1}^k b_j + 2k',
-            reason: 'Eliminate $n$ from the target gap $2n - S$, reducing the inequality to showing $F(b_1, \\dots, b_k) \\ge 0$.',
+            math: '2n - S = 2\\Bigl(k + \\prod_{i=1}^k b_i - \\sum_{i=1}^k b_i\\Bigr) - \\prod_{i=1}^k b_i = \\prod_{i=1}^k b_i - 2\\sum_{i=1}^k b_i + 2k',
+            reason: 'Eliminate $n$ from the target gap $2n - S$, reducing the inequality to showing $\\prod_{i=1}^k b_i - 2\\sum_{i=1}^k b_i + 2k \\ge 0$.',
             highlight: true,
           },
         ],
         math: [
-          '2 \\le b_1 \\le \\dots \\le b_k \\; (k \\ge 2), \\qquad (n - k) + \\sum_{j=1}^k b_j = \\prod_{j=1}^k b_j = S',
-          '2n - S = 2\\Bigl(k + \\prod b_j - \\sum b_j\\Bigr) - \\prod b_j = \\prod_{j=1}^k b_j - 2\\sum_{j=1}^k b_j + 2k',
+          '2 \\le b_1 \\le \\dots \\le b_k \\; (k \\ge 2), \\qquad (n - k) + \\sum_{i=1}^k b_i = \\prod_{i=1}^k b_i = S',
+          '2n - S = 2\\Bigl(k + \\prod_{i=1}^k b_i - \\sum_{i=1}^k b_i\\Bigr) - \\prod_{i=1}^k b_i = \\prod_{i=1}^k b_i - 2\\sum_{i=1}^k b_i + 2k',
         ],
         note: 'Here $k = 0$ gives $n = 1$ and $k = 1$ gives $(n - 1) + b_1 = b_1 \\implies n = 1$, both violating $n \\ge 2$. Thus $k \\ge 2$, and eliminating $n$ removes all $1$’s from $2n - S$.',
         isKeyManipulation: true,
         tag: 'l2.5-comp',
-        chips: [{ text: '2n − S = ∏bⱼ − 2∑bⱼ + 2k', tone: 'blue' }],
+        chips: [{ text: '2n − S = ∏bᵢ − 2∑bᵢ + 2k', tone: 'blue' }],
       },
       {
         label: '2. Case k = 2 Collapses via SFFT to (b₁ − 2)(b₂ − 2) ≥ 0',
@@ -1060,34 +1060,34 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
       {
         label: '3. Case k ≥ 3 Is Strictly Positive (Monotonicity from All 2’s)',
         whyMove:
-          'For $k \\ge 3$, check the discrete increment of $F$ in each coordinate: because the product grows faster than twice the sum, $F$ is minimized at $(2, \\dots, 2)$ where $2^k - 2k > 0$.',
+          'For $k \\ge 3$, check the discrete increment of $\\prod_{i=1}^k b_i - 2\\sum_{i=1}^k b_i + 2k$ in each coordinate: because the product grows faster than twice the sum, the minimum occurs at $(2, \\dots, 2)$ where $2^k - 2k > 0$.',
         lines: [
           {
-            math: 'F(b_1, \\dots, b_k) := \\prod_{j=1}^k b_j - 2\\sum_{j=1}^k b_j + 2k',
-            reason: 'Define $F$ on integers $b_j \\ge 2$ to measure $2n - S$ uniformly for $k \\ge 3$.',
+            math: '\\text{Increasing } b_1 \\text{ by } 1 \\text{ changes } \\prod_{i=1}^k b_i - 2\\sum_{i=1}^k b_i + 2k \\text{ by } \\Bigl(\\prod_{i=2}^k b_i\\Bigr) - 2 \\ge 2^{k-1} - 2 \\ge 2 > 0',
+            reason: 'Since $k \\ge 3$ and every $b_i \\ge 2$, incrementing any coordinate (by symmetry, say $b_1$) strictly increases the gap.',
           },
           {
-            math: 'F(\\dots, b_r + 1, \\dots) - F(\\dots, b_r, \\dots) = \\Bigl(\\prod_{j \\neq r} b_j\\Bigr) - 2 \\ge 2^{k-1} - 2 \\ge 2 > 0',
-            reason: 'Since $k \\ge 3$ and every $b_j \\ge 2$, incrementing any coordinate strictly increases $F$.',
+            math: '2n - S = \\prod_{i=1}^k b_i - 2\\sum_{i=1}^k b_i + 2k \\ge 2^k - 2(2k) + 2k = 2^k - 2k',
+            reason: 'Stepping every coordinate down to $2$ yields the lower bound $2^k - 2k$ attained only at $(b_1, \\dots, b_k) = (2, \\dots, 2)$.',
           },
           {
-            math: '2n - S = F(b_1, \\dots, b_k) \\ge F(2, \\dots, 2) = 2^k - 4k + 2k = 2^k - 2k > 0 \\quad (\\forall\\, k \\ge 3)',
+            math: 'k \\ge 3 \\implies 2^k - 2k > 0 \\implies S < 2n \\quad (\\text{strict inequality, no equality for } k \\ge 3)',
             reason: 'By induction $2^k > 2k$ for all $k \\ge 3$ ($8 > 6$), proving strict inequality $S < 2n$ with no equality cases for $k \\ge 3$.',
             highlight: true,
           },
         ],
         math: [
-          'F(b_1, \\dots, b_k) := \\prod_{j=1}^k b_j - 2\\sum_{j=1}^k b_j + 2k \\implies \\Delta_{b_r} F = \\Bigl(\\prod_{j \\neq r} b_j\\Bigr) - 2 \\ge 2^{k-1} - 2 \\ge 2 > 0',
-          '2n - S = F(b_1, \\dots, b_k) \\ge F(2, 2, \\dots, 2) = 2^k - 4k + 2k = 2^k - 2k > 0 \\quad (\\forall\\, k \\ge 3)',
+          '\\text{Increment in } b_1:\\; \\Bigl(\\prod_{i=2}^k b_i\\Bigr) - 2 \\ge 2^{k-1} - 2 \\ge 2 > 0',
+          '2n - S = \\prod_{i=1}^k b_i - 2\\sum_{i=1}^k b_i + 2k \\ge 2^k - 4k + 2k = 2^k - 2k > 0 \\quad (\\forall\\, k \\ge 3)',
         ],
-        note: 'Incrementing any $b_r$ by $1$ increases $F$ by at least $2^{k-1} - 2 > 0$. Evaluating at the minimum point $(2, \\dots, 2)$ gives $2^k - 2k > 0$ for every $k \\ge 3$ (since $2^3 = 8 > 6$), so $S < 2n$ strictly.',
+        note: 'By symmetry, incrementing any coordinate $b_i$ by $1$ increases $\\prod_{i=1}^k b_i - 2\\sum_{i=1}^k b_i + 2k$ by at least $2^{k-1} - 2 > 0$. Evaluating at the minimum point $(2, \\dots, 2)$ gives $2^k - 2k > 0$ for every $k \\ge 3$ (since $2^3 = 8 > 6$), so $S < 2n$ strictly.',
         isKeyManipulation: true,
         tag: 'l2.5-k3',
         chips: [{ text: 'k ≥ 3 ⇒ 2n − S ≥ 2ᵏ − 2k > 0', tone: 'violet' }],
       },
     ],
     takeaway:
-      'In $\\sum a_i = \\prod a_i$ problems, isolate the entries $b_j \\ge 2$ and eliminate $n$ via $n - k = \\prod b_j - \\sum b_j$; the boundary case $k = 2$ reduces immediately to SFFT.',
+      'In $\\sum a_i = \\prod a_i$ problems, isolate the entries $b_i \\ge 2$ and eliminate $n$ via $n - k = \\prod b_i - \\sum b_i$; the boundary case $k = 2$ reduces immediately to SFFT.',
     pitfall:
       'Forgetting to rule out $k = 0$ and $k = 1$ (where every entry, or all but one, equals $1$) leaves a gap in $k \\ge 2$; and in the equality characterization, remember that $b_1 = 2$ forces $b_2 = n$ for any $n \\ge 2$, giving $(1, \\dots, 1, 2, n)$ (including $(2, 2)$ at $n = 2$, not only $n \\ge 3$).',
     relations: [
@@ -1116,7 +1116,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
       {
         label: '1. Express b and c Directly via a = dk',
         whyMove:
-          'Because the problem directly highlights $d = c - b$, factoring $a^2 = (c - b)(c + b)$ and substituting $a = dk$ solves for $2b$ and $2c$ in two lines without introducing $s, t$ parameters.',
+          'Because the problem directly highlights $d = c - b$, factoring $a^2 = (c - b)(c + b)$ and substituting $a = dk$ solves for $2b$ and $2c$ in two lines without introducing auxiliary Pythagorean parameters.',
         lines: [
           {
             math: 'a^2 = c^2 - b^2 = (c - b)(c + b) = d(c + b), \\qquad a = dk \\; (k \\in \\mathbb{Z}_{>0})',
@@ -1156,7 +1156,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
           },
           {
             math: 'd \\text{ has no odd prime factor and } 4 \\nmid d \\implies d \\in \\{1, 2\\} \\implies d \\le 2',
-            reason: 'Every positive integer with no odd prime factor and $v_2(d) \\le 1$ equals $1$ or $2$, proving part (a).',
+            reason: 'Every positive integer with no odd prime factor and $4 \\nmid d$ equals $1$ or $2$, proving part (a).',
             highlight: true,
           },
         ],
@@ -1177,12 +1177,12 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
             reason: 'Integrality of $b$ forces $k$ odd, and $b > 0$ requires $k \\ge 3$, so write $k = 2m + 1$ with $m \\ge 1$.',
           },
           {
-            math: '(a, b, c) = (2m + 1,\\; 2m^2 + 2m,\\; 2m^2 + 2m + 1) \\implies P = a + b + c = 4m^2 + 6m + 2',
+            math: '(a, b, c) = (2m + 1,\\; 2m^2 + 2m,\\; 2m^2 + 2m + 1) \\implies a + b + c = 4m^2 + 6m + 2',
             reason: 'Evaluate the triple and its perimeter; note $a < b < c$ and pairwise coprimality hold for all $m \\ge 1$.',
           },
           {
             math: '4m^2 + 6m + 2 < 100 \\iff m \\in \\{1, 2, 3, 4\\} \\implies (3, 4, 5),\\; (5, 12, 13),\\; (7, 24, 25),\\; (9, 40, 41)',
-            reason: 'Check $m = 4 \\mapsto P = 90 < 100$ and $m = 5 \\mapsto P = 132 \\ge 100$, yielding $4$ valid triangles.',
+            reason: 'Check $m = 4$ (perimeter $90 < 100$) and $m = 5$ (perimeter $132 \\ge 100$), yielding $4$ valid triangles.',
             highlight: true,
           },
         ],
@@ -1204,7 +1204,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
             reason: 'Rule out odd $k$ by pairwise coprimality so $k = 2m$, giving $(4m, 4m^2 - 1, 4m^2 + 1)$ with $\\gcd = 1$.',
           },
           {
-            math: 'a < b \\iff 4m < 4m^2 - 1 \\iff m \\ge 2; \\qquad P = 8m^2 + 4m < 100 \\iff m \\le 3',
+            math: 'a < b \\iff 4m < 4m^2 - 1 \\iff m \\ge 2; \\qquad a + b + c = 8m^2 + 4m < 100 \\iff m \\le 3',
             reason: 'Enforce both the strict ordering $a < b$ (dropping $m = 1$, i.e. $(4, 3, 5)$) and the perimeter bound ($m = 4 \\mapsto 144$).',
           },
           {
@@ -1570,7 +1570,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
           'Writing the sum of $12$ consecutive integers in closed form immediately exposes its constant $2$-adic factor $2 \\cdot 3 = 6$ multiplying an unconditionally odd integer.',
         lines: [
           {
-            math: 'S_{12} = \\sum_{j=0}^{11} (n + j) = 12n + \\frac{11 \\cdot 12}{2} = 12n + 66',
+            math: 'S_{12} = n + (n + 1) + \\dots + (n + 11) = 12n + \\frac{11 \\cdot 12}{2} = 12n + 66',
             reason: 'Evaluate the arithmetic series starting at any integer $n \\in \\mathbb{Z}$.',
           },
           {
@@ -1580,7 +1580,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
           },
         ],
         math: [
-          'S_{12} = \\sum_{j=0}^{11} (n + j) = 12n + \\frac{11 \\cdot 12}{2} = 12n + 66 = 6(2n + 11)',
+          'S_{12} = n + (n + 1) + \\dots + (n + 11) = 12n + 66 = 6(2n + 11)',
         ],
         note: 'Factoring $S_{12} = 6(2n + 11)$ isolates the factor of $2$: because $2n + 11$ is odd for every integer $n$, we have $v_2(S_{12}) = v_2(6) = 1$.',
         tag: 'l2.10-s12',
@@ -1612,20 +1612,20 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
       {
         label: '3. Construct 11 Consecutive Integers Summing to 11²',
         whyMove:
-          'An odd block of $11$ consecutive integers centered symmetrically at $n$ cancels all offsets $\\pm j$ to sum simply to $11n$, so setting $n = 11$ yields $11^2$ immediately.',
+          'An odd block of $11$ consecutive integers centered symmetrically at $n$ cancels all symmetric offsets to sum simply to $11n$, so setting $n = 11$ yields $11^2$ immediately.',
         lines: [
           {
-            math: '\\sum_{j=-5}^{5} (n + j) = 11n + \\sum_{j=-5}^{5} j = 11n',
-            reason: 'Symmetry around the midpoint $n$ cancels every $+j$ against $-j$, leaving $11n$.',
+            math: '(n - 5) + (n - 4) + \\dots + n + \\dots + (n + 5) = 11n',
+            reason: 'Symmetry around the midpoint $n$ cancels opposite offsets in pairs, leaving $11n$.',
           },
           {
             math: 'n = 11 \\implies 6 + 7 + 8 + 9 + 10 + 11 + 12 + 13 + 14 + 15 + 16 = 11 \\cdot 11 = 121 = 11^2',
-            reason: 'Choose $n = 11$ (or any $11t^2$) to exhibit $11$ consecutive positive integers summing to $121 = 11^2$.',
+            reason: 'Choose $n = 11$ (or any $11$ times a square) to exhibit $11$ consecutive positive integers summing to $121 = 11^2$.',
             highlight: true,
           },
         ],
         math: [
-          '\\sum_{j=-5}^{5} (n + j) = 11n \\xrightarrow{n = 11} 6 + 7 + 8 + \\dots + 16 = 11 \\cdot 11 = 121 = 11^2',
+          '(n - 5) + \\dots + (n + 5) = 11n \\xrightarrow{n = 11} 6 + 7 + 8 + \\dots + 16 = 11 \\cdot 11 = 121 = 11^2',
         ],
         note: 'Indexing $11$ consecutive integers symmetrically around $n$ gives sum $11n$. Taking $n = 11$ yields $6 + 7 + \\dots + 16 = 121 = 11^2$.',
         isKeyManipulation: true,

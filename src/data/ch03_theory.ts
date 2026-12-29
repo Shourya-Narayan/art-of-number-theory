@@ -16,7 +16,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $b > 1$ be an integer. For every positive integer $N$, there exist a unique integer $k \\ge 0$ and unique integers $a_0, a_1, \\dots, a_k$ such that $N = a_k b^k + a_{k-1} b^{k-1} + \\dots + a_1 b + a_0$, where $0 \\le a_i \\le b - 1$ for all $0 \\le i \\le k$, and $a_k \\neq 0$.',
     keyIdea:
-      'Existence follows from repeated Euclidean division by $b$ ($q_i = q_{i+1} b + a_i$) and telescoping; uniqueness bounds $b^k \\le N < b^{k+1}$ to force equal lengths, then cancels the lowest matching digits so $b \\mid (a_r - c_r)$ with $|a_r - c_r| < b$.',
+      'Existence follows from repeated Euclidean division by $b$ ($q_i = q_{i+1} b + a_i$) and telescoping; uniqueness bounds $b^k \\le N < b^{k+1}$ to force equal lengths, then cancels the lowest matching digits so $b \\mid (a_{i_0} - a\'_{i_0})$ with $|a_{i_0} - a\'_{i_0}| < b$.',
     steps: [
       {
         label: '1. Existence via repeated Euclidean division',
@@ -42,7 +42,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'b^k \\le a_k b^k \\le N \\le (b - 1)\\sum_{i=0}^{k} b^i = b^{k+1} - 1 < b^{k+1}',
         ],
-        note: 'If $N = \\sum_{i=0}^k a_i b^i = \\sum_{j=0}^h c_j b^j$ with $a_k, c_h \\neq 0$, then $b^h \\le N < b^{h+1}$ as well. If $h > k$, then $h \\ge k + 1$ forces $N \\ge b^h \\ge b^{k+1} > N$, a contradiction; symmetrically $k > h$ is impossible, so $h = k$.',
+        note: 'If $N = \\sum_{i=0}^k a_i b^i = \\sum_{i=0}^{k\'} a\'_i b^i$ with $a_k, a\'_{k\'} \\neq 0$, then $b^{k\'} \\le N < b^{k\'+1}$ as well. If $k\' > k$, then $k\' \\ge k + 1$ forces $N \\ge b^{k\'} \\ge b^{k+1} > N$, a contradiction; symmetrically $k > k\'$ is impossible, so $k\' = k$.',
         isKeyManipulation: true,
         tag: 'base-len',
         chips: [{ text: '$b^k \\le N < b^{k+1}$', tone: 'gold', tag: 'base-len' }],
@@ -50,13 +50,13 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '4. Uniqueness of digits at the lowest differing position',
         math: [
-          'a_r - c_r = b \\sum_{i=r+1}^{k} (c_i - a_i) b^{i - r - 1} \\implies b \\mid (a_r - c_r)',
-          '0 \\le a_r, c_r \\le b - 1 \\implies |a_r - c_r| \\le b - 1 < b \\implies a_r = c_r',
+          'a_{i_0} - a\'_{i_0} = b \\sum_{i=i_0+1}^{k} (a\'_i - a_i) b^{i - i_0 - 1} \\implies b \\mid (a_{i_0} - a\'_{i_0})',
+          '0 \\le a_{i_0}, a\'_{i_0} \\le b - 1 \\implies |a_{i_0} - a\'_{i_0}| \\le b - 1 < b \\implies a_{i_0} = a\'_{i_0}',
         ],
-        note: 'Suppose two expansions differ and let $r$ be the smallest index with $a_r \\neq c_r$. Canceling the matched terms $i < r$ and dividing by $b^r$ yields $b \\mid (a_r - c_r)$, contradicting $0 < |a_r - c_r| < b$; hence $a_i = c_i$ for all $0 \\le i \\le k$.',
+        note: 'Suppose two expansions differ and let $i_0$ be the smallest index with $a_{i_0} \\neq a\'_{i_0}$. Canceling the matched terms $i < i_0$ and dividing by $b^{i_0}$ yields $b \\mid (a_{i_0} - a\'_{i_0})$, contradicting $0 < |a_{i_0} - a\'_{i_0}| < b$; hence $a_i = a\'_i$ for all $0 \\le i \\le k$.',
         isKeyManipulation: true,
         tag: 'base-uniq',
-        chips: [{ text: '$b \\mid (a_r - c_r),\\; |a_r - c_r| < b$', tone: 'violet', tag: 'base-uniq' }],
+        chips: [{ text: '$b \\mid (a_{i_0} - a\'_{i_0}),\\; |a_{i_0} - a\'_{i_0}| < b$', tone: 'violet', tag: 'base-uniq' }],
       },
     ],
     takeaway:
@@ -136,15 +136,15 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For any integer base $b > 1$ and any positive integer $N$, let $D_b(N)$ denote the number of digits in the base-$b$ expansion of $N$. Then: (a) $D_b(N) = \\lfloor \\log_b N \\rfloor + 1$; (b) for any fixed integer $a \\ge 2$, $\\lim_{n \\to \\infty} \\frac{D_b(a^n)}{n} = \\log_b a$.',
     keyIdea:
-      'Applying $\\log_b$ to the bracket $b^k \\le N < b^{k+1}$ from Theorem 3.1 identifies $k = \\lfloor \\log_b N \\rfloor$; for part (b), sandwiching $\\lfloor n \\log_b a \\rfloor + 1$ between $n \\log_b a$ and $n \\log_b a + 1$ yields the limit by the Squeeze Theorem.',
+      'Applying $\\log_b$ to the bracket $b^{D-1} \\le N < b^D$ from Theorem 3.1 identifies $D - 1 = \\lfloor \\log_b N \\rfloor$; for part (b), sandwiching $\\lfloor n \\log_b a \\rfloor + 1$ between $n \\log_b a$ and $n \\log_b a + 1$ yields the limit by the Squeeze Theorem.',
     steps: [
       {
         label: '1. Translating the power-of-b bracket via logarithms',
         math: [
-          'D_b(N) = k + 1 \\iff b^k \\le N < b^{k+1} \\iff k \\le \\log_b N < k + 1',
-          'k = \\lfloor \\log_b N \\rfloor \\implies D_b(N) = \\lfloor \\log_b N \\rfloor + 1',
+          'D := D_b(N) \\iff b^{D-1} \\le N < b^D \\iff D - 1 \\le \\log_b N < D',
+          'D - 1 = \\lfloor \\log_b N \\rfloor \\implies D_b(N) = \\lfloor \\log_b N \\rfloor + 1',
         ],
-        note: 'Since $x \\mapsto \\log_b x$ is strictly increasing for $b > 1$, the exact bracket $b^k \\le N < b^{k+1}$ is equivalent to $k \\le \\log_b N < k + 1$, which is the defining property of $k = \\lfloor \\log_b N \\rfloor$.',
+        note: 'Since $\\log_b$ is strictly increasing for $b > 1$, the exact bracket $b^{D-1} \\le N < b^D$ is equivalent to $D - 1 \\le \\log_b N < D$, which is the defining property of $D - 1 = \\lfloor \\log_b N \\rfloor$.',
         isKeyManipulation: true,
         tag: 'dc-floor',
         chips: [{ text: '$D_b(N) = \\lfloor \\log_b N \\rfloor + 1$', tone: 'gold', tag: 'dc-floor' }],
@@ -153,9 +153,9 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         label: '2. Bounding the digit count of aⁿ within width 1',
         math: [
           'D_b(a^n) = \\lfloor n \\log_b a \\rfloor + 1',
-          'x - 1 < \\lfloor x \\rfloor \\le x \\implies n \\log_b a < D_b(a^n) \\le n \\log_b a + 1',
+          'n \\log_b a - 1 < \\lfloor n \\log_b a \\rfloor \\le n \\log_b a \\implies n \\log_b a < D_b(a^n) \\le n \\log_b a + 1',
         ],
-        note: 'Applying the standard floor bounds $x - 1 < \\lfloor x \\rfloor \\le x$ to $x = n \\log_b a$ confines $D_b(a^n) = \\lfloor n \\log_b a \\rfloor + 1$ to the unit-length interval $(n \\log_b a,\\, n \\log_b a + 1]$.',
+        note: 'Applying the standard unit-width floor bounds to $n \\log_b a$ confines $D_b(a^n) = \\lfloor n \\log_b a \\rfloor + 1$ to the half-open interval $(n \\log_b a,\\, n \\log_b a + 1]$.',
         tag: 'dc-sand',
         chips: [{ text: '$n\\log_b a < D_b(a^n) \\le n\\log_b a + 1$', tone: 'blue', tag: 'dc-sand' }],
       },
@@ -206,7 +206,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Terminating and eventually periodic tails',
         math: [
-          '\\text{Terminating: } \\exists\\, N,\\; a_{-j} = 0 \\; (\\forall j > N)',
+          '\\text{Terminating: } \\exists\\, t \\ge 0,\\; a_{-j} = 0 \\; (\\forall j > t)',
           '\\text{Eventually periodic: } \\exists\\, t \\ge 0,\\; L \\ge 1,\\; a_{-(j+L)} = a_{-j} \\; (\\forall j > t)',
         ],
         note: 'Every terminating expansion is already eventually periodic with period $L = 1$ (repeating the digit $0$), whereas $t = 0$ corresponds to a purely periodic expansion with no leading non-repeating block.',
@@ -252,7 +252,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         label: '1. Greedy digit extraction and convergence',
         math: [
           'r_0 = \\frac{a_{-1} + r_1}{b} = \\frac{a_{-1}}{b} + \\frac{a_{-2}}{b^2} + \\dots + \\frac{a_{-j}}{b^j} + \\frac{r_j}{b^j}',
-          '0 \\le r_0 - \\sum_{i=1}^{j} a_{-i} b^{-i} = r_j b^{-j} < b^{-j} \\to 0 \\quad (j \\to \\infty)',
+          '0 \\le r_0 - \\left(\\frac{a_{-1}}{b} + \\dots + \\frac{a_{-j}}{b^j}\\right) = r_j b^{-j} < b^{-j} \\to 0 \\quad (j \\to \\infty)',
         ],
         note: 'Because $0 \\le r_{j-1} < 1$, each extracted digit satisfies $0 \\le a_{-j} \\le b - 1$. The greedy algorithm can never produce an infinite tail of $(b - 1)$s, since that would force $r_t = \\sum_{j=1}^{\\infty} (b - 1)b^{-j} = 1$, contradicting $r_t < 1$.',
         tag: 'rad-exist',
@@ -261,29 +261,29 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Tail saturation forces dual b-adic expansions',
         math: [
-          '1 \\le a_s - c_s = \\sum_{j=1}^{\\infty} (c_{s-j} - a_{s-j}) b^{-j} \\le \\sum_{j=1}^{\\infty} (b - 1) b^{-j} = 1',
+          '1 \\le a_s - a\'_s = \\sum_{j=1}^{\\infty} (a\'_{s-j} - a_{s-j}) b^{-j} \\le \\sum_{j=1}^{\\infty} (b - 1) b^{-j} = 1',
         ],
-        note: 'Pad the shorter integer part with leading zeros and let $s$ be the largest differing index, with $a_s > c_s$. Because equality must hold at every term of the bound, we get $a_s - c_s = 1$, $c_{s-j} = b - 1$, and $a_{s-j} = 0$ for all $j \\ge 1$.\n\nThus $x = m / b^{\\max(0, -s)}$ is a positive $b$-adic rational, allowing at most one terminating expansion and one $(b - 1)$-tail expansion. Conversely, every $m/b^t$ admits both expansions via $\\sum_{j=1}^\\infty (b - 1)b^{-j} = 1$.',
+        note: 'Pad the shorter integer part with leading zeros and let $s$ be the largest differing index between two expansions $a_j$ and $a\'_j$, with $a_s > a\'_s$. Equality must hold at every term, forcing $a_s - a\'_s = 1$, $a\'_{s-j} = b - 1$, and $a_{s-j} = 0$ for all $j \\ge 1$.\n\nThus $x = m / b^{\\max(0, -s)}$ is a positive $b$-adic rational, allowing at most one terminating expansion and one $(b - 1)$-tail expansion. Conversely, every $m/b^t$ admits both expansions via $\\sum_{j=1}^\\infty (b - 1)b^{-j} = 1$.',
         isKeyManipulation: true,
         tag: 'rad-dual',
-        chips: [{ text: '$a_s - c_s = 1$, tail of $(b-1)$\'s', tone: 'gold', tag: 'rad-dual' }],
+        chips: [{ text: '$a_s - a\'_s = 1$, tail of $(b-1)$\'s', tone: 'gold', tag: 'rad-dual' }],
       },
       {
         label: '3. Eventual periodicity implies rationality',
         math: [
-          '\\{x\\} = \\frac{A}{b^t} + \\frac{B}{b^t (b^L - 1)} \\in \\mathbb{Q}, \\qquad A = \\sum_{j=1}^{t} a_{-j} b^{t-j}, \\quad B = \\sum_{j=1}^{L} a_{-(t+j)} b^{L-j}',
+          '\\{x\\} = \\frac{m_1}{b^t} + \\frac{m_2}{b^t (b^L - 1)} \\in \\mathbb{Q}, \\qquad m_1 = \\sum_{j=1}^{t} a_{-j} b^{t-j}, \\quad m_2 = \\sum_{j=1}^{L} a_{-(t+j)} b^{L-j}',
         ],
         note: 'Summing the repeating tail as a geometric series writes $\\{x\\}$ explicitly as a quotient of integers, so $x = \\lfloor x \\rfloor + \\{x\\}$ is rational.',
         tag: 'rad-geom',
-        chips: [{ text: '$\\{x\\} = \\frac{A}{b^t} + \\frac{B}{b^t(b^L - 1)}$', tone: 'green', tag: 'rad-geom' }],
+        chips: [{ text: '$\\{x\\} = \\frac{m_1}{b^t} + \\frac{m_2}{b^t(b^L - 1)}$', tone: 'green', tag: 'rad-geom' }],
       },
       {
         label: '4. Splitting q = q₀q₁ and multiplicative order modulo q₁',
         math: [
-          'q = q_0 q_1 \\quad (u \\text{ prime},\\; u \\mid q_0 \\Rightarrow u \\mid b,\\; \\gcd(q_1, b) = 1), \\qquad p_j := q r_j \\in \\{0, \\dots, q - 1\\},\\; p_j \\equiv b^j p \\pmod{q}',
-          'q_1 \\mid (b^v - b^u) = b^u(b^{v-u} - 1) \\xrightarrow{\\text{Thm 1.8(d)}} q_1 \\mid (b^{v-u} - 1) \\implies L = \\operatorname{ord}_{q_1}(b) \\text{ exists}',
+          'q = q_0 q_1 \\quad (\\gcd(q_1, b) = 1,\\text{ every prime dividing } q_0 \\text{ divides } b), \\qquad p_j := q r_j \\in \\{0, \\dots, q - 1\\},\\; p_j \\equiv b^j p \\pmod{q}',
+          'q_1 \\mid (b^{j_2} - b^{j_1}) = b^{j_1}(b^{j_2 - j_1} - 1) \\xrightarrow{\\text{Thm 1.8(d)}} q_1 \\mid (b^{j_2 - j_1} - 1) \\implies L = \\operatorname{ord}_{q_1}(b) \\text{ exists}',
         ],
-        note: 'Inductively, $p_j = q r_j$ is the unique remainder of $b^j p$ modulo $q$. When $q_1 = 1$, we have $q = q_0 \\mid b^t$ for $t = \\max_{u \\text{ prime},\\; u \\mid q_0} \\lceil v_u(q_0)/v_u(b) \\rceil$ (or $t = 0$ if $q_0 = 1$), giving $r_t = 0$.\n\nWhen $q_1 > 1$, Pigeonhole on $1, b, \\dots, b^{q_1}$ modulo $q_1$ gives $0 \\le u < v \\le q_1$ with $q_1 \\mid b^u(b^{v-u} - 1)$. Since $\\gcd(q_1, b^u) = 1$, Theorem 1.8(d) gives $q_1 \\mid (b^{v-u} - 1)$, so a least positive $L = \\operatorname{ord}_{q_1}(b)$ exists.',
+        note: 'Inductively, $p_j = q r_j$ is the unique remainder of $b^j p$ modulo $q$. When $q_1 = 1$, every prime dividing $q = q_0$ divides $b$, so $q_0 \\mid b^t$ for a least $t \\ge 0$, giving $r_t = 0$.\n\nWhen $q_1 > 1$, Pigeonhole on $1, b, \\dots, b^{q_1}$ modulo $q_1$ gives $0 \\le j_1 < j_2 \\le q_1$ with $q_1 \\mid b^{j_1}(b^{j_2 - j_1} - 1)$. Since $\\gcd(q_1, b^{j_1}) = 1$, Theorem 1.8(d) gives $q_1 \\mid (b^{j_2 - j_1} - 1)$, so a least positive $L = \\operatorname{ord}_{q_1}(b)$ exists.',
         isKeyManipulation: true,
         tag: 'rad-ord',
         chips: [{ text: '$L = \\operatorname{ord}_{q_1}(b)$', tone: 'violet', tag: 'rad-ord' }],
@@ -291,7 +291,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '5. Proving minimality of the preperiod t and period L',
         math: [
-          'a_{-(j+L_0)} = a_{-j} \\;(\\forall j > t_0) \\iff r_{j+L_0} = \\sum_{i=1}^\\infty a_{-(j+L_0+i)} b^{-i} = r_j \\;(\\forall j \\ge t_0)',
+          'a_{-(j+L_0)} = a_{-j} \\;(\\forall j > t_0) \\iff r_{j+L_0} = (0.a_{-(j+L_0+1)} a_{-(j+L_0+2)}\\dots)_b = r_j \\;(\\forall j \\ge t_0)',
           'r_{j+L_0} = r_j \\iff q_0 q_1 \\mid b^j (b^{L_0} - 1) p \\iff \\bigl(q_0 \\mid b^j \\;\\text{ and }\\; q_1 \\mid (b^{L_0} - 1)\\bigr) \\iff \\bigl(j \\ge t \\;\\text{ and }\\; L \\mid L_0\\bigr)',
         ],
         note: 'Equality $r_{j+L_0} = r_j$ forces the digits $a_{-(j+1)} = \\lfloor b r_j \\rfloor$ to repeat, and conversely periodic digits force equal tails $r_{j+L_0} = r_j$ for all $j \\ge t_0$. This remainder match is equivalent to $q_0 q_1 \\mid b^j(b^{L_0} - 1)p$.\n\nEvery prime dividing $q_0$ divides $b$ and therefore cannot divide $b^{L_0} - 1$, so $\\gcd(q_0, b^{L_0} - 1) = 1$, alongside $\\gcd(p, q_0 q_1) = \\gcd(q_0, q_1) = \\gcd(q_1, b^j) = 1$.\n\nBy Theorem 1.8(c)–(d), the divisibility splits cleanly into $q_0 \\mid b^j$, which means $j \\ge t$, and $q_1 \\mid (b^{L_0} - 1)$, which means $L \\mid L_0$. This proves simultaneously that $t$ and $L$ are minimal.',
@@ -436,19 +436,19 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     source: 'Burton §4.3',
     page: 103,
     statement:
-      '(a) **Polynomial Reduction Law**: For any integer polynomial $P(x) = \\sum_{i=0}^k c_i x^i \\in \\mathbb{Z}[x]$ and any modulus $m \\ge 1$, if $m \\mid (u - v)$ (i.e., $u \\equiv v \\pmod{m}$), then $m \\mid (P(u) - P(v))$. Now let $b \\ge 2$ be an integer base, let $N = (a_k a_{k-1} \\dots a_0)_b$ be a positive integer, and let $d \\ge 1$ be an integer: (b) **Divisors of $b - 1$**: If $d \\mid (b - 1)$, then $N \\equiv \\sum_{i=0}^k a_i \\pmod{d}$. (c) **Divisors of $b + 1$**: If $d \\mid (b + 1)$, then $N \\equiv \\sum_{i=0}^k (-1)^i a_i \\pmod{d}$. (d) **Divisors of $b^r$**: If $d \\mid b^r$ for some $r \\ge 1$, then $N \\equiv \\sum_{i=0}^{\\min(k, r-1)} a_i b^i \\pmod{d}$; that is, $d \\mid N$ iff $d$ divides the integer formed by the last $r$ base-$b$ digits of $N$.',
+      '(a) **Polynomial Reduction Law**: For any integer polynomial $P(x) = \\sum_{i=0}^k a_i x^i \\in \\mathbb{Z}[x]$ and any modulus $d \\ge 1$, if $d \\mid (u - v)$ (i.e., $u \\equiv v \\pmod{d}$), then $d \\mid (P(u) - P(v))$. Now let $b \\ge 2$ be an integer base, let $N = (a_k a_{k-1} \\dots a_0)_b$ be a positive integer, and let $d \\ge 1$ be an integer: (b) **Divisors of $b - 1$**: If $d \\mid (b - 1)$, then $N \\equiv \\sum_{i=0}^k a_i \\pmod{d}$. (c) **Divisors of $b + 1$**: If $d \\mid (b + 1)$, then $N \\equiv \\sum_{i=0}^k (-1)^i a_i \\pmod{d}$. (d) **Divisors of $b^r$**: If $d \\mid b^r$ for some $r \\ge 1$, then $N \\equiv \\sum_{i=0}^{\\min(k, r-1)} a_i b^i \\pmod{d}$; that is, $d \\mid N$ iff $d$ divides the integer formed by the last $r$ base-$b$ digits of $N$.',
     keyIdea:
       'Writing $N = P(b)$ for the digit polynomial $P(x) = \\sum_{i=0}^k a_i x^i \\in \\mathbb{Z}[x]$ reduces every positional divisibility criterion to the factor identity $(u - v) \\mid (P(u) - P(v))$ applied at $v = 1$, $v = -1$, or $b^r \\equiv 0$.',
     steps: [
       {
-        label: '1. Polynomial congruence from u ≡ v (mod m)',
+        label: '1. Polynomial congruence from u ≡ v (mod d)',
         math: [
-          '(u - v) \\mid (u^i - v^i) \\quad (\\forall i \\ge 0) \\implies m \\mid \\sum_{i=0}^{k} c_i (u^i - v^i) = P(u) - P(v)',
+          '(u - v) \\mid (u^i - v^i) \\quad (\\forall i \\ge 0) \\implies d \\mid \\sum_{i=0}^{k} a_i (u^i - v^i) = P(u) - P(v)',
         ],
-        note: 'By Theorem 2.15(2), $u - v$ divides $u^i - v^i$ for every integer $i \\ge 0$. Since $m \\mid (u - v)$, applying Theorem 1.5(g) to the integer linear combination with coefficients $c_i \\in \\mathbb{Z}$ gives $m \\mid (P(u) - P(v))$.',
+        note: 'By Theorem 2.15(2), $u - v$ divides $u^i - v^i$ for every integer $i \\ge 0$. Since $d \\mid (u - v)$, applying Theorem 1.5(g) to the integer linear combination with coefficients $a_i \\in \\mathbb{Z}$ gives $d \\mid (P(u) - P(v))$.',
         isKeyManipulation: true,
         tag: 'poly-law',
-        chips: [{ text: '$m \\mid (u - v) \\Rightarrow m \\mid (P(u) - P(v))$', tone: 'gold', tag: 'poly-law' }],
+        chips: [{ text: '$d \\mid (u - v) \\Rightarrow d \\mid (P(u) - P(v))$', tone: 'gold', tag: 'poly-law' }],
       },
       {
         label: '2. Evaluating at v = 1 and v = −1',
@@ -500,15 +500,15 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Base-10 criteria for 9, 3, 11, and powers of 2 and 5',
-        whyMove: 'Apply Theorem 3.7 directly in base $b = 10$ so $b - 1 = 9$, $b + 1 = 11$, and $b^k = 10^k = 2^k 5^k$ produce all single-digit and tail rules at once.',
+        whyMove: 'Apply Theorem 3.7 directly in base $10$ so $10 - 1 = 9$, $10 + 1 = 11$, and $10^k = 2^k 5^k$ produce all single-digit and tail rules at once.',
         lines: [
           {
             math: '10 \\equiv 1 \\pmod{9} \\;\\text{ and }\\; \\pmod{3} \\implies N \\equiv S(N) \\pmod{9} \\;\\text{ and }\\; \\pmod{3}',
-            reason: 'Theorem 3.7(b) with $d \\in \\{3, 9\\}$ replaces every power $10^i$ by $1$.',
+            reason: 'Theorem 3.7(b) for divisors $3$ and $9$ replaces every power $10^i$ by $1$.',
           },
           {
-            math: '10 \\equiv -1 \\pmod{11} \\implies N \\equiv S_{\\text{alt}}(N) = \\sum_{i=0}^{h} (-1)^i a_i \\pmod{11}',
-            reason: 'Theorem 3.7(c) with $d = 11$ replaces $10^i$ by $(-1)^i$, starting with $+a_0$ at the right.',
+            math: '10 \\equiv -1 \\pmod{11} \\implies N \\equiv S_{\\text{alt}}(N) \\pmod{11}',
+            reason: 'Theorem 3.7(c) for $11$ replaces $10^i$ by $(-1)^i$, starting with $+a_0$ at the right.',
           },
           {
             math: 'm \\in \\{2^k, 5^k\\} \\implies m \\mid 10^k \\xrightarrow{\\text{Thm 3.7(d)}} \\bigl(m \\mid N \\iff m \\mid \\overline{a_{k-1}\\dots a_0}\\bigr)',
@@ -520,7 +520,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           'N \\equiv S(N) \\pmod{9} \\text{ and } \\pmod{3}, \\qquad N \\equiv S_{\\text{alt}}(N) \\pmod{11}',
           '2^k \\mid 10^k,\\; 5^k \\mid 10^k \\implies m \\mid N \\iff m \\mid \\overline{a_{k-1}\\dots a_0} \\quad (m \\in \\{2^k, 5^k\\})',
         ],
-        note: 'Applying Theorem 3.7 with $b = 10$ gives $10^i \\equiv 1 \\pmod 9$ (and $\\pmod 3$) for the digit sum, $10^i \\equiv (-1)^i \\pmod{11}$ for the alternating sum, and $2^k, 5^k \\mid 10^k$ for the last-$k$-digits test.',
+        note: 'Applying Theorem 3.7 in base $10$ gives $10^i \\equiv 1 \\pmod 9$ (and $\\pmod 3$) for the digit sum, $10^i \\equiv (-1)^i \\pmod{11}$ for the alternating sum, and $2^k, 5^k \\mid 10^k$ for the last-$k$-digits test.',
         tag: 'wheel',
         chips: [
           { text: '$10 \\equiv 1 \\pmod 9,\\; 10 \\equiv -1 \\pmod{11}$', tone: 'blue', tag: 'wheel' },
@@ -529,23 +529,23 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Base-1000 criteria via 1001 = 7·11·13 and 999 = 27·37',
-        whyMove: 'Regroup the decimal digits into $3$-digit blocks $B_j$ to switch into base $b = 1000$, where $b + 1 = 1001 = 7 \\cdot 11 \\cdot 13$ and $b - 1 = 999 = 27 \\cdot 37$.',
+        whyMove: 'Regroup the decimal digits into $3$-digit blocks $B_i$ to switch into base $1000$, where $1000 + 1 = 1001 = 7 \\cdot 11 \\cdot 13$ and $1000 - 1 = 999 = 27 \\cdot 37$.',
         lines: [
           {
-            math: '1000 \\equiv -1 \\pmod{1001 = 7\\cdot 11\\cdot 13} \\implies N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001}',
-            reason: 'Theorem 3.7(c) at $b = 1000$ matches the antipode $10^3 \\equiv -1$ on the $13$-clock and tests $7, 11, 13$ simultaneously.',
+            math: '1000 \\equiv -1 \\pmod{1001 = 7\\cdot 11\\cdot 13} \\implies N = \\sum_{i \\ge 0} B_i (1000)^i \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001}',
+            reason: 'Theorem 3.7(c) in base $1000$ matches the antipode $10^3 \\equiv -1$ on the $13$-clock and tests $7, 11, 13$ simultaneously.',
             highlight: true,
           },
           {
-            math: '1000 \\equiv 1 \\pmod{999 = 27\\cdot 37} \\implies N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 + B_1 + B_2 + \\dots \\pmod{999}',
-            reason: 'Theorem 3.7(b) at $b = 1000$ reduces $N$ modulo $999$, $27$, and $37$ to the plain sum of $3$-digit blocks.',
+            math: '1000 \\equiv 1 \\pmod{999 = 27\\cdot 37} \\implies N = \\sum_{i \\ge 0} B_i (1000)^i \\equiv B_0 + B_1 + B_2 + \\dots \\pmod{999}',
+            reason: 'Theorem 3.7(b) in base $1000$ reduces $N$ modulo $999$, $27$, and $37$ to the plain sum of $3$-digit blocks.',
           },
         ],
         math: [
-          'N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001 = 7 \\cdot 11 \\cdot 13}',
-          'N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 + B_1 + B_2 + \\dots \\pmod{999 = 27 \\cdot 37}',
+          'N = \\sum_{i \\ge 0} B_i (1000)^i \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001 = 7 \\cdot 11 \\cdot 13}',
+          'N = \\sum_{i \\ge 0} B_i (1000)^i \\equiv B_0 + B_1 + B_2 + \\dots \\pmod{999 = 27 \\cdot 37}',
         ],
-        note: 'Grouping digits into $3$-digit blocks writes $N$ in base $b = 1000$. Theorem 3.7(c) at $b + 1 = 1001 = 7 \\cdot 11 \\cdot 13$ gives the alternating block sum, matching the antipode $10^3 \\equiv -1$ on the $13$-clock.\n\nMeanwhile, Theorem 3.7(b) at $b - 1 = 999 = 27 \\cdot 37$ yields the plain block sum.',
+        note: 'Grouping digits into $3$-digit blocks writes $N$ in base $1000$. Theorem 3.7(c) for $1001 = 7 \\cdot 11 \\cdot 13$ gives the alternating block sum, matching the antipode $10^3 \\equiv -1$ on the $13$-clock.\n\nMeanwhile, Theorem 3.7(b) for $999 = 27 \\cdot 37$ yields the plain block sum.',
         isKeyManipulation: true,
         tag: 'anti',
         chips: [
@@ -555,23 +555,23 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Base-100 criteria for 101 and 99',
-        whyMove: 'Regroup digits in pairs to work in base $b = 100$, where $b + 1 = 101$ and $b - 1 = 99$.',
+        whyMove: 'Regroup digits in pairs to work in base $100$, where $100 + 1 = 101$ and $100 - 1 = 99$.',
         lines: [
           {
-            math: '100 \\equiv -1 \\pmod{101} \\implies N = \\sum_{j \\ge 0} C_j (100)^j \\equiv C_0 - C_1 + C_2 - \\dots \\pmod{101}',
-            reason: 'Theorem 3.7(c) with $b = 100$ alternates signs on $2$-digit blocks from right to left.',
+            math: '100 \\equiv -1 \\pmod{101} \\implies N = \\sum_{i \\ge 0} C_i (100)^i \\equiv C_0 - C_1 + C_2 - \\dots \\pmod{101}',
+            reason: 'Theorem 3.7(c) in base $100$ alternates signs on $2$-digit blocks from right to left.',
           },
           {
-            math: '100 \\equiv 1 \\pmod{99} \\implies N = \\sum_{j \\ge 0} C_j (100)^j \\equiv C_0 + C_1 + C_2 + \\dots \\pmod{99}',
-            reason: 'Theorem 3.7(b) with $b = 100$ sums the $2$-digit blocks directly (covering $9, 11,$ and $99$ at once).',
+            math: '100 \\equiv 1 \\pmod{99} \\implies N = \\sum_{i \\ge 0} C_i (100)^i \\equiv C_0 + C_1 + C_2 + \\dots \\pmod{99}',
+            reason: 'Theorem 3.7(b) in base $100$ sums the $2$-digit blocks directly (covering $9, 11,$ and $99$ at once).',
             highlight: true,
           },
         ],
         math: [
-          'N = \\sum_{j \\ge 0} C_j (100)^j \\equiv C_0 - C_1 + C_2 - \\dots \\pmod{101}',
-          'N = \\sum_{j \\ge 0} C_j (100)^j \\equiv C_0 + C_1 + C_2 + \\dots \\pmod{99}',
+          'N = \\sum_{i \\ge 0} C_i (100)^i \\equiv C_0 - C_1 + C_2 - \\dots \\pmod{101}',
+          'N = \\sum_{i \\ge 0} C_i (100)^i \\equiv C_0 + C_1 + C_2 + \\dots \\pmod{99}',
         ],
-        note: 'Grouping digits into $2$-digit blocks writes $N$ in base $b = 100$, where $b + 1 = 101$ gives the alternating $2$-digit block sum and $b - 1 = 99$ gives the plain $2$-digit block sum.',
+        note: 'Grouping digits into $2$-digit blocks writes $N$ in base $100$, where $101 = 100 + 1$ gives the alternating $2$-digit block sum and $99 = 100 - 1$ gives the plain $2$-digit block sum.',
         tag: 'orbit',
         chips: [{ text: '$100 \\equiv -1 \\pmod{101}$', tone: 'blue', tag: 'orbit' }],
       },
@@ -632,24 +632,24 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         whyMove: 'Write the exact base-$b$ carry equation in every column $i$ and sum over all columns so the carries collapse into a single net loss of $(b - 1)$ per carry.',
         lines: [
           {
-            math: 'm = \\sum_{i=0}^{k} x_i b^i,\\quad n = \\sum_{i=0}^{k} y_i b^i,\\quad m + n = \\sum_{i=0}^{k+1} z_i b^i \\qquad (x_{k+1} = y_{k+1} = 0)',
-            reason: 'Zero-pad $m$ and $n$ to equal length $k + 1$ so every column aligns.',
+            math: 'm = \\sum_{i \\ge 0} m_i b^i,\\quad n = \\sum_{i \\ge 0} n_i b^i,\\quad m + n = \\sum_{i \\ge 0} d_i b^i',
+            reason: 'Write the base-$b$ digits of $m$, $n$, and $m + n$ as finite sums (zero beyond the top digit).',
           },
           {
-            math: 'x_i + y_i + \\varepsilon_{i-1} = z_i + b \\varepsilon_i \\quad (\\varepsilon_{-1} = \\varepsilon_{k+1} = 0,\\; \\varepsilon_i \\in \\{0, 1\\})',
-            reason: 'Since $x_i + y_i + \\varepsilon_{i-1} \\le 2(b - 1) + 1 = 2b - 1 < 2b$, each outgoing carry $\\varepsilon_i$ is $0$ or $1$.',
+            math: 'm_i + n_i + \\varepsilon_{i-1} = d_i + b \\varepsilon_i \\quad (\\varepsilon_{-1} = 0,\\; \\varepsilon_i \\in \\{0, 1\\})',
+            reason: 'Since $m_i + n_i + \\varepsilon_{i-1} \\le 2(b - 1) + 1 = 2b - 1 < 2b$, each outgoing carry $\\varepsilon_i$ is $0$ or $1$.',
           },
           {
-            math: '\\sum_{i=0}^{k+1} (x_i + y_i) + \\sum_{i=0}^{k} \\varepsilon_i = \\sum_{i=0}^{k+1} z_i + b\\sum_{i=0}^{k} \\varepsilon_i \\implies S_b(m + n) = S_b(m) + S_b(n) - (b - 1)c_b(m, n)',
-            reason: 'Moving $\\sum \\varepsilon_i$ to the right subtracts $b - 1$ for every carry, proving part (b) with $c_b(m, n) = \\sum_{i=0}^k \\varepsilon_i$.',
+            math: '\\sum_{i \\ge 0} (m_i + n_i) + \\sum_{i \\ge 0} \\varepsilon_i = \\sum_{i \\ge 0} d_i + b\\sum_{i \\ge 0} \\varepsilon_i \\implies S_b(m + n) = S_b(m) + S_b(n) - (b - 1)c_b(m, n)',
+            reason: 'Moving $\\sum \\varepsilon_i$ to the right subtracts $b - 1$ for every carry, proving part (b) with $c_b(m, n) = \\sum_{i \\ge 0} \\varepsilon_i$.',
             highlight: true,
           },
         ],
         math: [
-          'm = \\sum_{i=0}^{k} x_i b^i,\\; n = \\sum_{i=0}^{k} y_i b^i,\\; m + n = \\sum_{i=0}^{k+1} z_i b^i \\quad (x_{k+1} = y_{k+1} = 0)',
-          'x_i + y_i + \\varepsilon_{i-1} = z_i + b \\varepsilon_i \\; (\\varepsilon_{-1} = \\varepsilon_{k+1} = 0) \\implies S_b(m + n) = S_b(m) + S_b(n) - (b - 1)\\sum_{i=0}^{k} \\varepsilon_i',
+          'm = \\sum_{i \\ge 0} m_i b^i,\\; n = \\sum_{i \\ge 0} n_i b^i,\\; m + n = \\sum_{i \\ge 0} d_i b^i',
+          'm_i + n_i + \\varepsilon_{i-1} = d_i + b \\varepsilon_i \\; (\\varepsilon_{-1} = 0) \\implies S_b(m + n) = S_b(m) + S_b(n) - (b - 1)\\sum_{i \\ge 0} \\varepsilon_i',
         ],
-        note: 'Zero-pad $m = \\sum_{i=0}^k x_i b^i$ and $n = \\sum_{i=0}^k y_i b^i$ with $x_{k+1} = y_{k+1} = 0$, and write $m + n = \\sum_{i=0}^{k+1} z_i b^i$, where $z_{k+1} = \\varepsilon_k$ and $\\varepsilon_{k+1} = 0$.\n\nIn each column, $x_i + y_i + \\varepsilon_{i-1} \\le 2(b - 1) + 1 < 2b$, so every carry satisfies $\\varepsilon_i \\in \\{0, 1\\}$. Summing over $0 \\le i \\le k + 1$ with $c_b(m, n) = \\sum_{i=0}^k \\varepsilon_i$ proves part (b).',
+        note: 'Write $m = \\sum_{i \\ge 0} m_i b^i$, $n = \\sum_{i \\ge 0} n_i b^i$, and $m + n = \\sum_{i \\ge 0} d_i b^i$ as finite sums padded with zeros above their top digits.\n\nIn each column, $m_i + n_i + \\varepsilon_{i-1} \\le 2(b - 1) + 1 < 2b$, so every carry satisfies $\\varepsilon_i \\in \\{0, 1\\}$ and eventually vanishes. Summing over all $i \\ge 0$ with $c_b(m, n) = \\sum_{i \\ge 0} \\varepsilon_i$ proves part (b).',
         isKeyManipulation: true,
         tag: 'ds-carry',
         chips: [{ text: '$S_b(m+n) = S_b(m)+S_b(n)-(b-1)c_b(m,n)$', tone: 'gold', tag: 'ds-carry' }],
@@ -659,7 +659,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'n \\equiv S_b(n) \\pmod{b - 1} \\qquad (\\forall\\, n \\in \\mathbb{Z}_{\\ge 0})',
-            reason: 'Direct specialization of Thm 3.7(b) with $d = b - 1$ (and $0 \\equiv S_b(0) = 0$ covers $n = 0$).',
+            reason: 'Direct specialization of Thm 3.7(b) for the divisor $b - 1$ (and $0 \\equiv S_b(0) = 0$ covers $n = 0$).',
           },
           {
             math: 'c_b(m, n) \\ge 0,\\; b - 1 > 0 \\implies S_b(m + n) \\le S_b(m) + S_b(n) \\quad (\\text{eq.} \\iff c_b(m, n) = 0)',
@@ -670,55 +670,55 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'n \\equiv S_b(n) \\pmod{b - 1}, \\qquad c_b(m, n) \\ge 0 \\implies S_b(m + n) \\le S_b(m) + S_b(n) \\;(\\text{eq.} \\iff \\forall i,\\; \\varepsilon_i = 0)',
         ],
-        note: 'Part (a) follows directly from Theorem 3.7(b) with $d = b - 1$, and $0 \\equiv S_b(0) = 0$ covers $n = 0$. Since $c_b(m, n) \\ge 0$ and $b - 1 > 0$, Step 1 gives $S_b(m + n) \\le S_b(m) + S_b(n)$, with equality if and only if every carry $\\varepsilon_i$ is zero.',
+        note: 'Part (a) follows directly from Theorem 3.7(b) for divisor $b - 1$, and $0 \\equiv S_b(0) = 0$ covers $n = 0$. Since $c_b(m, n) \\ge 0$ and $b - 1 > 0$, Step 1 gives $S_b(m + n) \\le S_b(m) + S_b(n)$, with equality if and only if every carry $\\varepsilon_i$ is zero.',
         tag: 'ds-subadd',
         chips: [{ text: '$S_b(m+n) \\le S_b(m) + S_b(n)$', tone: 'blue', tag: 'ds-subadd' }],
       },
       {
         label: '3. Submultiplicativity bounds via repeated addition',
-        whyMove: 'Combine subadditivity with shift invariance $S_b(x b^i) = S_b(x)$ to bound $S_b(mn)$ through the base-$b$ digits of $n$.',
+        whyMove: 'Combine subadditivity with shift invariance $S_b(m b^i) = S_b(m)$ to bound $S_b(mn)$ through the base-$b$ digits of $n$.',
         lines: [
           {
             math: 'S_b(mn) = S_b(\\underbrace{n + \\dots + n}_{m}) \\le m S_b(n), \\qquad S_b(mn) \\le n S_b(m)',
             reason: 'Iterating subadditivity $m$ times (and symmetrically $n$ times) gives $S_b(mn) \\le \\min(m S_b(n), n S_b(m))$.',
           },
           {
-            math: 'n = \\sum_{i=0}^{h} y_i b^i \\implies S_b(mn) = S_b\\!\\left(\\sum_{i=0}^{h} m y_i b^i\\right) \\le \\sum_{i=0}^{h} S_b(m y_i) \\le \\sum_{i=0}^{h} y_i S_b(m) = S_b(m) S_b(n)',
-            reason: 'Appending $i$ trailing zeros leaves $S_b(m y_i b^i) = S_b(m y_i)$, and applying $S_b(m y_i) \\le y_i S_b(m)$ term by term finishes part (c).',
+            math: 'n = \\sum_{i \\ge 0} n_i b^i \\implies S_b(mn) = S_b\\!\\left(\\sum_{i \\ge 0} m n_i b^i\\right) \\le \\sum_{i \\ge 0} S_b(m n_i) \\le \\sum_{i \\ge 0} n_i S_b(m) = S_b(m) S_b(n)',
+            reason: 'Appending $i$ trailing zeros leaves $S_b(m n_i b^i) = S_b(m n_i)$, and applying $S_b(m n_i) \\le n_i S_b(m)$ term by term finishes part (c).',
             highlight: true,
           },
         ],
         math: [
           'S_b(mn) = S_b(\\underbrace{n + \\dots + n}_{m}) \\le m S_b(n), \\qquad S_b(mn) \\le n S_b(m)',
-          'S_b(mn) = S_b\\!\\left(\\sum_{i=0}^{h} m y_i b^i\\right) \\le \\sum_{i=0}^{h} S_b(m y_i) \\le \\sum_{i=0}^{h} y_i S_b(m) = S_b(m) S_b(n)',
+          'S_b(mn) = S_b\\!\\left(\\sum_{i \\ge 0} m n_i b^i\\right) \\le \\sum_{i \\ge 0} S_b(m n_i) \\le \\sum_{i \\ge 0} n_i S_b(m) = S_b(m) S_b(n)',
         ],
-        note: 'Writing $mn$ as $m$ copies of $n$ gives $S_b(mn) \\le m S_b(n)$, and symmetrically $S_b(mn) \\le n S_b(m)$. Expanding $n = \\sum y_i b^i$ and using $S_b(m y_i b^i) = S_b(m y_i)$ with subadditivity then yields $S_b(mn) \\le S_b(m) S_b(n)$.',
+        note: 'Writing $mn$ as $m$ copies of $n$ gives $S_b(mn) \\le m S_b(n)$, and symmetrically $S_b(mn) \\le n S_b(m)$. Expanding $n = \\sum_{i \\ge 0} n_i b^i$ and using $S_b(m n_i b^i) = S_b(m n_i)$ with subadditivity then yields $S_b(mn) \\le S_b(m) S_b(n)$.',
         tag: 'ds-submul',
         chips: [{ text: '$S_b(mn) \\le S_b(m) S_b(n)$', tone: 'green', tag: 'ds-submul' }],
       },
       {
         label: '4. Legendre prime-base valuation identity',
-        whyMove: 'Expand $n = \\sum_{i=0}^k a_i p^i$ inside Legendre’s sum $\\sum_{r \\ge 1} \\lfloor n/p^r \\rfloor$ so the floor trims the lower digits cleanly, then swap the order of summation.',
+        whyMove: 'Expand $n = \\sum_{i \\ge 0} n_i p^i$ inside Legendre’s sum $\\sum_{k \\ge 1} \\lfloor n/p^k \\rfloor$ so the floor trims the lower digits cleanly, then swap the order of summation.',
         lines: [
           {
-            math: '\\left\\lfloor \\frac{n}{p^r} \\right\\rfloor = \\sum_{i=r}^{k} a_i p^{i-r} \\qquad \\left(\\text{since } 0 \\le \\sum_{i=0}^{r-1} a_i p^{i-r} \\le 1 - p^{-r} < 1\\right)',
-            reason: 'Dividing $n$ by $p^r$ puts digits $i < r$ strictly inside $[0, 1)$, so taking the floor drops them cleanly.',
+            math: '\\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\sum_{i \\ge k} n_i p^{i-k} \\qquad \\left(\\text{since } 0 \\le \\sum_{i=0}^{k-1} n_i p^{i-k} \\le 1 - p^{-k} < 1\\right)',
+            reason: 'Dividing $n$ by $p^k$ puts digits $i < k$ strictly inside $[0, 1)$, so taking the floor drops them cleanly.',
           },
           {
-            math: 'v_p(n!) = \\sum_{r=1}^{k} \\left\\lfloor \\frac{n}{p^r} \\right\\rfloor = \\sum_{r=1}^{k} \\sum_{i=r}^{k} a_i p^{i-r} = \\sum_{i=1}^{k} a_i \\sum_{r=1}^{i} p^{i-r}',
-            reason: 'Each $j \\le n$ contributes $1$ for each $1 \\le r \\le v_p(j)$ (Thm 8.5); swapping $1 \\le r \\le i \\le k$ isolates a geometric sum.',
+            math: 'v_p(n!) = \\sum_{k \\ge 1} \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\sum_{k \\ge 1} \\sum_{i \\ge k} n_i p^{i-k} = \\sum_{i \\ge 1} n_i \\sum_{k=1}^{i} p^{i-k}',
+            reason: 'Each integer in $\\{1, \\dots, n\\}$ contributes $1$ to $\\lfloor n/p^k \\rfloor$ for every power $p^k$ dividing it (Thm 8.5); swapping $1 \\le k \\le i$ isolates a geometric sum.',
           },
           {
-            math: 'v_p(n!) = \\sum_{i=0}^{k} a_i \\frac{p^i - 1}{p - 1} = \\frac{1}{p - 1}\\left(\\sum_{i=0}^{k} a_i p^i - \\sum_{i=0}^{k} a_i\\right) = \\frac{n - S_p(n)}{p - 1}',
-            reason: 'Summing $\\sum_{r=1}^i p^{i-r} = (p^i - 1)/(p - 1)$ (including $i = 0$ where both sides are $0$) proves part (d).',
+            math: 'v_p(n!) = \\sum_{i \\ge 0} n_i \\frac{p^i - 1}{p - 1} = \\frac{1}{p - 1}\\left(\\sum_{i \\ge 0} n_i p^i - \\sum_{i \\ge 0} n_i\\right) = \\frac{n - S_p(n)}{p - 1}',
+            reason: 'Summing $\\sum_{k=1}^i p^{i-k} = (p^i - 1)/(p - 1)$ (including $i = 0$ where both sides are $0$) proves part (d).',
             highlight: true,
           },
         ],
         math: [
-          'v_p(n!) = \\sum_{r=1}^{k} \\left\\lfloor \\frac{n}{p^r} \\right\\rfloor = \\sum_{r=1}^{k} \\sum_{i=r}^{k} a_i p^{i-r} = \\sum_{i=1}^{k} a_i \\sum_{r=1}^{i} p^{i-r}',
-          'v_p(n!) = \\sum_{i=0}^{k} a_i \\frac{p^i - 1}{p - 1} = \\frac{n - S_p(n)}{p - 1}',
+          'v_p(n!) = \\sum_{k \\ge 1} \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor = \\sum_{k \\ge 1} \\sum_{i \\ge k} n_i p^{i-k} = \\sum_{i \\ge 1} n_i \\sum_{k=1}^{i} p^{i-k}',
+          'v_p(n!) = \\sum_{i \\ge 0} n_i \\frac{p^i - 1}{p - 1} = \\frac{n - S_p(n)}{p - 1}',
         ],
-        note: 'For $n = 0$, both sides equal $0$ since $0! = 1$. For $n \\ge 1$, each integer $j \\le n$ contributes $1$ to $\\lfloor n/p^r \\rfloor$ for every $1 \\le r \\le v_p(j)$, yielding Legendre\'s formula $v_p(n!) = \\sum_{r \\ge 1} \\lfloor n/p^r \\rfloor$ (proved formally in Thm 8.5).\n\nWriting $n = \\sum_{i=0}^k a_i p^i$, the lower tail satisfies $\\sum_{i=0}^{r-1} a_i p^{i-r} \\le \\sum_{i=0}^{r-1}(p-1)p^{i-r} = 1 - p^{-r} < 1$. Taking the floor drops this tail, and swapping sums evaluates $\\sum_{r=1}^i p^{i-r} = (p^i - 1)/(p - 1)$.',
+        note: 'For $n = 0$, both sides equal $0$ since $0! = 1$. For $n \\ge 1$, counting multiples of each power $p^k$ up to $n$ yields Legendre\'s formula $v_p(n!) = \\sum_{k \\ge 1} \\lfloor n/p^k \\rfloor$ (proved formally in Thm 8.5).\n\nWriting $n = \\sum_{i \\ge 0} n_i p^i$, the lower tail satisfies $\\sum_{i=0}^{k-1} n_i p^{i-k} \\le \\sum_{i=0}^{k-1}(p-1)p^{i-k} = 1 - p^{-k} < 1$. Taking the floor drops this tail, and swapping sums evaluates $\\sum_{k=1}^i p^{i-k} = (p^i - 1)/(p - 1)$.',
         isKeyManipulation: true,
         tag: 'ds-leg',
         chips: [{ text: '$v_p(n!) = \\frac{n - S_p(n)}{p - 1}$', tone: 'violet', tag: 'ds-leg' }],
@@ -778,19 +778,19 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
             label: '3. Sum over all digits of n to prove subadditivity',
             lines: [
               {
-                math: 'n = \\sum_{i=0}^{h} y_i b^i = \\sum_{i=0}^{h} \\underbrace{(b^i + \\dots + b^i)}_{y_i\\text{ times}} \\qquad \\left(\\text{total } \\sum_{i=0}^{h} y_i = S_b(n) \\text{ unit steps}\\right)',
+                math: 'n = \\sum_{i \\ge 0} n_i b^i = \\sum_{i \\ge 0} \\underbrace{(b^i + \\dots + b^i)}_{n_i\\text{ times}} \\qquad \\left(\\text{total } \\sum_{i \\ge 0} n_i = S_b(n) \\text{ unit steps}\\right)',
                 reason: 'Decompose adding $n$ to $m$ into $S_b(n)$ single-column additions of powers $b^i$.',
               },
               {
-                math: 'S_b(m + n) \\le S_b(m) + \\sum_{i=0}^{h} y_i = S_b(m) + S_b(n)',
+                math: 'S_b(m + n) \\le S_b(m) + \\sum_{i \\ge 0} n_i = S_b(m) + S_b(n)',
                 reason: 'Each of the $S_b(n)$ additions raises $S_b$ by at most $1$ (Step 2), proving subadditivity by induction.',
                 highlight: true,
               },
             ],
             math: [
-              'n = \\sum_{i=0}^{h} y_i b^i \\implies S_b(m + n) \\le S_b(m) + \\sum_{i=0}^{h} y_i = S_b(m) + S_b(n)',
+              'n = \\sum_{i \\ge 0} n_i b^i \\implies S_b(m + n) \\le S_b(m) + \\sum_{i \\ge 0} n_i = S_b(m) + S_b(n)',
             ],
-            note: 'Build $m + n$ from $m$ by adding $b^i$ exactly $y_i$ times for each digit $y_i$ of $n$. Because there are $S_b(n) = \\sum y_i$ individual unit additions and each increases the digit sum by at most $1$ (losing $(b - 1)$ per carry), we obtain $S_b(m + n) \\le S_b(m) + S_b(n)$ directly.',
+            note: 'Build $m + n$ from $m$ by adding $b^i$ exactly $n_i$ times for each digit $n_i$ of $n$. Because there are $S_b(n) = \\sum n_i$ individual unit additions and each increases the digit sum by at most $1$ (losing $(b - 1)$ per carry), we obtain $S_b(m + n) \\le S_b(m) + S_b(n)$ directly.',
             tag: 'ds-alt-sum',
             chips: [{ text: '$S_b(m + n) \\le S_b(m) + S_b(n)$', tone: 'green', tag: 'ds-alt-sum' }],
           },
@@ -871,14 +871,14 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $b \\ge 2$ be an integer and let $m, n \\in \\mathbb{Z}_{>0}$. Then: (a) $R_m^{(b)} \\mid R_n^{(b)}$ if and only if $m \\mid n$; (b) $\\gcd\\!\\left(R_m^{(b)}, R_n^{(b)}\\right) = R_{\\gcd(m, n)}^{(b)}$. In particular, for decimal repunits, $\\gcd(R_m, R_n) = R_{\\gcd(m, n)}$.',
     keyIdea:
-      'Multiply by $b - 1$ to reduce $\\gcd(R_m^{(b)}, R_n^{(b)})$ to $\\gcd(b^m - 1, b^n - 1) = b^{\\gcd(m, n)} - 1$ (Lemma 1.17), then deduce $R_m^{(b)} \\mid R_n^{(b)} \\iff m \\mid n$ from strict monotonicity of $t \\mapsto R_t^{(b)}$.',
+      'Multiply by $b - 1$ to reduce $\\gcd(R_m^{(b)}, R_n^{(b)})$ to $\\gcd(b^m - 1, b^n - 1) = b^{\\gcd(m, n)} - 1$ (Lemma 1.17), then deduce $R_m^{(b)} \\mid R_n^{(b)} \\iff m \\mid n$ from strict monotonicity of $n \\mapsto R_n^{(b)}$.',
     steps: [
       {
         label: '1. Scaling by b − 1 and applying Lemma 1.17',
         math: [
           '(b - 1)\\gcd\\!\\left(R_m^{(b)}, R_n^{(b)}\\right) = \\gcd(b^m - 1,\\; b^n - 1) = b^{\\gcd(m, n)} - 1 = (b - 1) R_{\\gcd(m, n)}^{(b)}',
         ],
-        note: 'By the GCD scaling property (Theorem 1.11) with $k = b - 1 \\ge 1$, clearing the denominator reduces the problem to $\\gcd(b^m - 1, b^n - 1) = b^{\\gcd(m, n)} - 1$ from Lemma 1.17.',
+        note: 'By the GCD scaling property (Theorem 1.11) with factor $b - 1 \\ge 1$, clearing the denominator reduces the problem to $\\gcd(b^m - 1, b^n - 1) = b^{\\gcd(m, n)} - 1$ from Lemma 1.17.',
         isKeyManipulation: true,
         tag: 'rgcd-scale',
         chips: [{ text: '$\\gcd(b^m - 1, b^n - 1) = b^{\\gcd(m,n)} - 1$', tone: 'gold', tag: 'rgcd-scale' }],
@@ -895,10 +895,10 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Deducing the divisibility equivalence (a)',
         math: [
-          'n = km \\implies R_n^{(b)} = R_m^{(b)} \\sum_{j=0}^{k-1} b^{jm} \\implies R_m^{(b)} \\mid R_n^{(b)}',
-          'R_m^{(b)} \\mid R_n^{(b)} \\implies R_{\\gcd(m, n)}^{(b)} = \\gcd\\!\\left(R_m^{(b)}, R_n^{(b)}\\right) = R_m^{(b)} \\implies \\gcd(m, n) = m \\iff m \\mid n',
+          'R_m^{(b)} \\mid R_n^{(b)} \\iff \\gcd\\!\\left(R_m^{(b)}, R_n^{(b)}\\right) = R_m^{(b)} \\iff R_{\\gcd(m, n)}^{(b)} = R_m^{(b)}',
+          'R_{n+1}^{(b)} - R_n^{(b)} = b^n > 0 \\implies \\bigl(R_{\\gcd(m, n)}^{(b)} = R_m^{(b)} \\iff \\gcd(m, n) = m \\iff m \\mid n\\bigr)',
         ],
-        note: 'If $m \\mid n$, the block factorization from Definition 3.10 gives $R_m^{(b)} \\mid R_n^{(b)}$. Conversely, $R_m^{(b)} \\mid R_n^{(b)}$ implies $R_{\\gcd(m, n)}^{(b)} = R_m^{(b)}$; since $t \\mapsto R_t^{(b)}$ is strictly increasing on $\\mathbb{Z}_{>0}$, this forces $\\gcd(m, n) = m$, so $m \\mid n$.',
+        note: 'A positive integer divides another if and only if their GCD equals the first. By part (b), $R_m^{(b)} \\mid R_n^{(b)}$ is equivalent to $R_{\\gcd(m, n)}^{(b)} = R_m^{(b)}$; since $n \\mapsto R_n^{(b)}$ is strictly increasing on $\\mathbb{Z}_{>0}$, this holds if and only if $\\gcd(m, n) = m$, i.e., $m \\mid n$.',
         tag: 'rgcd-a',
         chips: [{ text: '$R_m^{(b)} \\mid R_n^{(b)} \\iff m \\mid n$', tone: 'blue', tag: 'rgcd-a' }],
       },
@@ -928,7 +928,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be a prime and $n \\in \\mathbb{Z}_{>0}$. (a) Neither $2$ nor $5$ divides any $R_n$. (b) For $p = 3$ and any $a \\ge 1$, $3^a \\mid R_n$ if and only if $3^a \\mid n$ (in fact $v_3(R_n) = v_3(n)$). (c) For any prime $p \\notin \\{2, 3, 5\\}$, $p \\mid R_n$ if and only if $\\operatorname{ord}_p(10) \\mid n$. More generally, every integer $k \\in \\mathbb{Z}_{>0}$ with $\\gcd(k, 10) = 1$ divides infinitely many decimal repunits, namely $k \\mid R_{mL}$ for every $m \\ge 1$ where $L = \\operatorname{ord}_{9k}(10)$.',
     keyIdea:
-      'Because $R_n = (10^n - 1)/9$, primes $p \\notin \\{2, 3, 5\\}$ divide $R_n$ if and only if $\\operatorname{ord}_p(10) \\mid n$. The exceptional prime $p = 3$ interacts with the denominator $9$, where induction on $R_{3^{a+1}}/R_{3^a} = x^2 + x + 1$ proves $v_3(R_n) = v_3(n)$.',
+      'Because $R_n = (10^n - 1)/9$, primes $p \\notin \\{2, 3, 5\\}$ divide $R_n$ if and only if $\\operatorname{ord}_p(10) \\mid n$. The exceptional prime $p = 3$ interacts with the denominator $9$, where reducing $R_{3^{a+1}}/R_{3^a} = 10^{2\\cdot 3^a} + 10^{3^a} + 1 \\equiv 3 \\pmod 9$ proves $v_3(R_n) = v_3(n)$.',
     steps: [
       {
         label: '1. Excluding the prime factors 2 and 5',
@@ -942,32 +942,32 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Computing the 3-adic valuation on 3-power indices',
         math: [
-          'R_1 = 1 \\implies v_3(R_{3^0}) = 0; \\qquad R_3 = 111 = 3 \\cdot 37 \\implies v_3(R_3) = 1',
-          'x = 10^{3^a} = 1 + 9t \\implies \\frac{R_{3^{a+1}}}{R_{3^a}} = x^2 + x + 1 = 3(1 + 9t + 27t^2) \\implies v_3(x^2 + x + 1) = 1',
+          'R_1 = 1 \\implies v_3(R_{3^0}) = 0; \\qquad 10^{3^a} \\equiv 1 \\pmod{9}',
+          '\\frac{R_{3^{a+1}}}{R_{3^a}} = 10^{2\\cdot 3^a} + 10^{3^a} + 1 \\equiv 1 + 1 + 1 = 3 \\pmod{9} \\implies v_3\\!\\left(\\frac{R_{3^{a+1}}}{R_{3^a}}\\right) = 1',
         ],
-        note: 'The base case $a = 0$ has $R_1 = 1$, giving $v_3(R_1) = 0$. For every $a \\ge 0$, since $10 \\equiv 1 \\pmod 9$, we may write $x = 10^{3^a} = 1 + 9t$ for some positive integer $t$.\n\nThen $R_{3^{a+1}}/R_{3^a} = x^2 + x + 1 = 3(1 + 9t + 27t^2)$, whose second factor is congruent to $1 \\pmod 3$. Tripling the index therefore raises $v_3$ by exactly $1$, proving $v_3(R_{3^a}) = a$ by induction.',
+        note: 'The base case $a = 0$ has $R_1 = 1$, giving $v_3(R_1) = 0$. For every $a \\ge 0$, since $10 \\equiv 1 \\pmod 9$, we have $10^{3^a} \\equiv 1 \\pmod 9$.\n\nThen $R_{3^{a+1}}/R_{3^a} = 10^{2\\cdot 3^a} + 10^{3^a} + 1 \\equiv 3 \\pmod 9$, so it is divisible by $3$ but not by $9$. Tripling the index therefore raises $v_3$ by exactly $1$, proving $v_3(R_{3^a}) = a$ by induction.',
         isKeyManipulation: true,
         tag: 'rpr-v3ind',
-        chips: [{ text: '$x^2 + x + 1 = 3(1 + 9t + 27t^2)$', tone: 'gold', tag: 'rpr-v3ind' }],
+        chips: [{ text: '$10^{2\\cdot 3^a} + 10^{3^a} + 1 \\equiv 3 \\pmod 9$', tone: 'gold', tag: 'rpr-v3ind' }],
       },
       {
-        label: '3. Extending to general indices n = 3ᶜu',
+        label: '3. Extending to general indices n = 3ᵃ m',
         math: [
-          'n = 3^c u \\; (3 \\nmid u), \\quad y = 10^{3^c} \\equiv 1 \\pmod 3 \\implies R_n = R_{3^c} \\sum_{j=0}^{u-1} y^j',
-          '\\sum_{j=0}^{u-1} y^j \\equiv u \\not\\equiv 0 \\pmod 3 \\implies v_3(R_n) = v_3(R_{3^c}) = c = v_3(n)',
+          'n = 3^a m \\; (3 \\nmid m) \\implies R_n = R_{3^a}\\bigl(1 + 10^{3^a} + \\dots + 10^{(m-1)3^a}\\bigr)',
+          '1 + 10^{3^a} + \\dots + 10^{(m-1)3^a} \\equiv m \\not\\equiv 0 \\pmod 3 \\implies v_3(R_n) = v_3(R_{3^a}) = a = v_3(n)',
         ],
-        note: 'Writing $n = 3^c u$ with $3 \\nmid u$, the quotient $R_n / R_{3^c} = \\sum_{j=0}^{u-1} (10^{3^c})^j$ is congruent to $u \\not\\equiv 0 \\pmod 3$, so it contributes no factors of $3$. Hence $v_3(R_n) = c = v_3(n)$, previewing Lifting the Exponent in Chapter 8.',
+        note: 'Writing $n = 3^a m$ with $3 \\nmid m$, the $m$-term block cofactor $R_n / R_{3^a}$ is congruent to $m \\not\\equiv 0 \\pmod 3$, so it contributes no factors of $3$. Hence $v_3(R_n) = a = v_3(n)$, previewing Lifting the Exponent in Chapter 8.',
         tag: 'rpr-v3all',
         chips: [{ text: '$v_3(R_n) = v_3(n)$', tone: 'green', tag: 'rpr-v3all' }],
       },
       {
         label: '4. Order criterion for primes p ∉ {2, 3, 5} and coprime k',
         math: [
-          '\\gcd(p, 9) = 1 \\implies p \\mid R_n \\iff p \\mid (10^n - 1), \\qquad n = qL + r \\; (0 \\le r < L = \\operatorname{ord}_p(10))',
-          '10^n - 1 = 10^r(10^{qL} - 1) + (10^r - 1) \\implies p \\mid (10^r - 1) \\iff r = 0 \\iff L \\mid n',
+          '\\gcd(p, 9) = 1 \\implies p \\mid R_n \\iff p \\mid (10^n - 1); \\qquad L := \\operatorname{ord}_p(10)',
+          'p \\mid R_n \\;\\land\\; p \\mid R_L \\implies p \\mid \\gcd(R_n, R_L) = R_{\\gcd(n, L)} \\implies \\gcd(n, L) = L \\iff L \\mid n',
           '\\gcd(9k, 10) = 1 \\xrightarrow{\\text{Thm 3.5}} L = \\operatorname{ord}_{9k}(10) \\implies 9k \\mid (10^L - 1) \\mid (10^{mL} - 1) \\implies k \\mid R_{mL}',
         ],
-        note: 'For $p \\notin \\{2, 3, 5\\}$, we have $\\gcd(p, 9) = 1$, so $p \\mid R_n$ is equivalent to $p \\mid (10^n - 1)$. Dividing $n = qL + r$ by $L = \\operatorname{ord}_p(10)$ forces $r = 0$ by minimality of $L$.\n\nFor any $k$ with $\\gcd(k, 10) = 1$, we also have $\\gcd(9k, 10) = 1$, so Theorem 3.5 ensures $L = \\operatorname{ord}_{9k}(10)$ exists. Thus $9k \\mid (10^L - 1) \\mid (10^{mL} - 1)$, and dividing by $9$ gives $k \\mid R_{mL}$ for every $m \\ge 1$.',
+        note: 'For $p \\notin \\{2, 3, 5\\}$, we have $\\gcd(p, 9) = 1$, so $p \\mid R_n$ is equivalent to $p \\mid (10^n - 1)$, and $L = \\operatorname{ord}_p(10)$ is the least positive index with $p \\mid R_L$. Lemma 3.11 gives $L \\mid n \\implies R_L \\mid R_n$ and $p \\mid R_n \\implies p \\mid R_{\\gcd(n, L)}$, forcing $L \\mid n$ by minimality of $L$.\n\nFor any $k$ with $\\gcd(k, 10) = 1$, we also have $\\gcd(9k, 10) = 1$, so Theorem 3.5 ensures $L = \\operatorname{ord}_{9k}(10)$ exists. Thus $9k \\mid (10^L - 1) \\mid (10^{mL} - 1)$, and dividing by $9$ gives $k \\mid R_{mL}$ for every $m \\ge 1$.',
         isKeyManipulation: true,
         tag: 'rpr-ord',
         chips: [{ text: '$p \\mid R_n \\iff \\operatorname{ord}_p(10) \\mid n$', tone: 'violet', tag: 'rpr-ord' }],
@@ -999,41 +999,41 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Every positive integer $N$ has a unique **factorial base expansion** $N = \\sum_{i=1}^{m} f_i \\cdot i! = f_1 \\cdot 1! + f_2 \\cdot 2! + \\dots + f_m \\cdot m!$, where each $f_i \\in \\mathbb{Z}$ satisfies $0 \\le f_i \\le i$ for $1 \\le i \\le m$, and $f_m > 0$.',
     keyIdea:
-      'Greedy division by the largest $m! \\le N$ (or successive division by $2, 3, 4, \\dots$) proves existence; uniqueness comes from the telescoping upper bound $\\sum_{i=1}^t i \\cdot i! = (t + 1)! - 1 < (t + 1)!$, which prevents lower digits from matching a higher factorial.',
+      'Greedy division by the largest $m! \\le N$ (or successive division by $2, 3, 4, \\dots$) proves existence; uniqueness comes from the telescoping upper bound $\\sum_{i=1}^m i \\cdot i! = (m + 1)! - 1 < (m + 1)!$, which prevents lower digits from matching a higher factorial.',
     steps: [
       {
         label: '1. Existence by greedy strong induction',
         math: [
-          'm! \\le N < (m + 1)!, \\qquad N = f_m \\cdot m! + r_m \\quad (0 \\le r_m < m!,\\; 1 \\le f_m \\le m)',
+          'm! \\le N < (m + 1)!, \\qquad N = f_m \\cdot m! + N\' \\quad (0 \\le N\' < m!,\\; 1 \\le f_m \\le m)',
         ],
-        note: 'Induct strongly on $N \\ge 1$, with base case $N = 1 = 1 \\cdot 1!$. For $N > 1$, choose $m$ with $m! \\le N < (m + 1)!$ and divide $N$ by $m!$ to obtain $1 \\le f_m \\le m$ and $0 \\le r_m < m!$. If $r_m = 0$, set $f_1 = \\dots = f_{m-1} = 0$; otherwise $1 \\le r_m < N$, so the induction hypothesis expands $r_m$ in indices at most $m - 1$.',
+        note: 'Induct strongly on $N \\ge 1$, with base case $N = 1 = 1 \\cdot 1!$. For $N > 1$, choose $m$ with $m! \\le N < (m + 1)!$ and divide $N$ by $m!$ to obtain $1 \\le f_m \\le m$ and $0 \\le N\' < m!$. If $N\' = 0$, set $f_1 = \\dots = f_{m-1} = 0$; otherwise $1 \\le N\' < N$, so the induction hypothesis expands $N\'$ in indices at most $m - 1$.',
         tag: 'fact-exist',
         chips: [{ text: '$m! \\le N < (m+1)!$', tone: 'blue', tag: 'fact-exist' }],
       },
       {
         label: '2. Telescoping bound on lower factorial digits',
         math: [
-          '\\sum_{i=1}^{t} i \\cdot i! = \\sum_{i=1}^{t} \\bigl((i + 1)! - i!\\bigr) = (t + 1)! - 1 < (t + 1)!',
+          '\\sum_{i=1}^{m} i \\cdot i! = \\sum_{i=1}^{m} \\bigl((i + 1)! - i!\\bigr) = (m + 1)! - 1 < (m + 1)!',
         ],
-        note: 'Writing $i \\cdot i! = (i + 1)! - i!$ telescopes $\\sum_{i=1}^t i \\cdot i!$ to $(t + 1)! - 1$. Thus the largest sum achievable using only indices $1, \\dots, t$ stays strictly below $(t + 1)!$.',
+        note: 'Writing $i \\cdot i! = (i + 1)! - i!$ telescopes $\\sum_{i=1}^m i \\cdot i!$ to $(m + 1)! - 1$. Thus the largest sum achievable using only indices $1, \\dots, m$ stays strictly below $(m + 1)!$.',
         isKeyManipulation: true,
         tag: 'fact-tele',
-        chips: [{ text: '$\\sum_{i=1}^t i \\cdot i! = (t+1)! - 1$', tone: 'gold', tag: 'fact-tele' }],
+        chips: [{ text: '$\\sum_{i=1}^m i \\cdot i! = (m+1)! - 1$', tone: 'gold', tag: 'fact-tele' }],
       },
       {
         label: '3. Uniqueness of length and coefficients',
         math: [
-          'm! \\le N < (m + 1)! \\; \\text{and} \\; h! \\le N < (h + 1)! \\implies m = h',
-          'r! \\le (f_r - g_r) r! = \\sum_{i=1}^{r-1} (g_i - f_i) i! \\le \\sum_{i=1}^{r-1} i \\cdot i! = r! - 1 < r!',
+          'm! \\le N < (m + 1)! \\; \\text{and} \\; (m\')! \\le N < (m\' + 1)! \\implies m = m\'',
+          'i_0! \\le (f_{i_0} - f\'_{i_0})\\, i_0! = \\sum_{i=1}^{i_0 - 1} (f\'_i - f_i)\\, i! \\le \\sum_{i=1}^{i_0 - 1} i \\cdot i! = i_0! - 1 < i_0!',
         ],
-        note: 'The bound $m! \\le N < (m + 1)!$ fixes the top index $m$. Suppose two expansions differed, and cancel all terms above their largest differing index $r$, where $f_r > g_r$ by symmetry.\n\nThis gives $r! \\le (f_r - g_r) r! \\le r! - 1$, where the right-hand sum is empty and equals $0$ when $r = 1$, a contradiction. For example, $15 = 2 \\cdot 3! + 1 \\cdot 2! + 1 \\cdot 1!$.',
+        note: 'The bound $m! \\le N < (m + 1)!$ fixes the top index $m$. Suppose two expansions $f_i$ and $f\'_i$ differed, and cancel all terms above their largest differing index $i_0$, where $f_{i_0} > f\'_{i_0}$ by symmetry.\n\nThis gives $i_0! \\le (f_{i_0} - f\'_{i_0})\\, i_0! \\le i_0! - 1$, where the right-hand sum is empty and equals $0$ when $i_0 = 1$, a contradiction. For example, $15 = 2 \\cdot 3! + 1 \\cdot 2! + 1 \\cdot 1!$.',
         isKeyManipulation: true,
         tag: 'fact-uniq',
-        chips: [{ text: '$r! \\le r! - 1$ (Contradiction)', tone: 'violet', tag: 'fact-uniq' }],
+        chips: [{ text: '$i_0! \\le i_0! - 1$ (Contradiction)', tone: 'violet', tag: 'fact-uniq' }],
       },
     ],
     takeaway:
-      'The identity $\\sum_{i=1}^t i \\cdot i! = (t + 1)! - 1$ is both the uniqueness proof for factorial base and the telescoping tool behind factorial-sum problems such as Worked Example 3.18.',
+      'The identity $\\sum_{i=1}^m i \\cdot i! = (m + 1)! - 1$ is both the uniqueness proof for factorial base and the telescoping tool behind factorial-sum problems such as Worked Example 3.18.',
     pitfall:
       'Two conventions are required for uniqueness: each coefficient must satisfy $f_i \\le i$ (since $(i + 1) \\cdot i! = (i + 1)!$ spills into the next slot), and the sum starts at $1!$ rather than $0!$ (because $0! = 1! = 1$ would create two slots of weight $1$).',
     relations: [
@@ -1056,47 +1056,47 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Every positive rational number $q \\in \\mathbb{Q}_{>0}$ can be expressed uniquely as a finite sum $q = a_1 + \\frac{a_2}{2!} + \\frac{a_3}{3!} + \\dots + \\frac{a_n}{n!}$, where $a_1 \\in \\mathbb{Z}_{\\ge 0}$, $a_k \\in \\mathbb{Z}$ satisfies $0 \\le a_k \\le k - 1$ for every $2 \\le k \\le n$, and either $n = 1$ (if $q \\in \\mathbb{Z}_{>0}$) or $a_n \\neq 0$ (if $q \\notin \\mathbb{Z}_{>0}$).',
     keyIdea:
-      'Greedy extraction $a_k = \\lfloor k r_{k-1} \\rfloor$ terminates by step $v$ (for $q = u/v$) because clearing denominators with $v!$ forces $r_v \\in \\mathbb{Z} \\cap [0, 1) = \\{0\\}$. Uniqueness follows from the telescoping tail bound $\\sum_{k=j}^N \\frac{k-1}{k!} = \\frac{1}{(j-1)!} - \\frac{1}{N!} < \\frac{1}{(j-1)!}$.',
+      'Greedy extraction $a_k = \\lfloor k r_{k-1} \\rfloor$ terminates by step $d$ (where $d q \\in \\mathbb{Z}$) because clearing denominators with $d!$ forces $r_d \\in \\mathbb{Z} \\cap [0, 1) = \\{0\\}$. Uniqueness follows from the telescoping tail bound $\\sum_{k=k_0}^n \\frac{k-1}{k!} = \\frac{1}{(k_0-1)!} - \\frac{1}{n!} < \\frac{1}{(k_0-1)!}$.',
     steps: [
       {
-        label: '1. Greedy recursion for q = u/v',
+        label: '1. Greedy recursion for positive rational q',
         math: [
-          'a_1 = \\lfloor q \\rfloor \\in \\mathbb{Z}_{\\ge 0}, \\qquad r_1 = q - a_1 \\in (0, 1)',
-          'a_k = \\lfloor k r_{k-1} \\rfloor \\in \\{0, 1, \\dots, k - 1\\}, \\qquad r_k = k r_{k-1} - a_k \\in [0, 1) \\quad (k = 2, \\dots, v)',
+          'd q \\in \\mathbb{Z} \\; (d \\ge 2), \\qquad a_1 = \\lfloor q \\rfloor \\in \\mathbb{Z}_{\\ge 0}, \\qquad r_1 = q - a_1 \\in (0, 1)',
+          'a_k = \\lfloor k r_{k-1} \\rfloor \\in \\{0, 1, \\dots, k - 1\\}, \\qquad r_k = k r_{k-1} - a_k \\in [0, 1) \\quad (k = 2, \\dots, d)',
         ],
-        note: 'If $q \\in \\mathbb{Z}_{>0}$, take $n = 1$ and $a_1 = q$. Otherwise $r_1 = q - \\lfloor q \\rfloor \\in (0, 1)$, and iterating $r_{k-1} = (a_k + r_k)/k$ for $k = 2, \\dots, v$ telescopes to $q = a_1 + \\sum_{k=2}^v \\frac{a_k}{k!} + \\frac{r_v}{v!}$.',
+        note: 'If $q \\in \\mathbb{Z}_{>0}$, take $n = 1$ and $a_1 = q$. Otherwise choose a denominator $d \\ge 2$ with $d q \\in \\mathbb{Z}$; then $r_1 = q - \\lfloor q \\rfloor \\in (0, 1)$, and iterating $r_{k-1} = (a_k + r_k)/k$ for $k = 2, \\dots, d$ telescopes to $q = a_1 + \\sum_{k=2}^d \\frac{a_k}{k!} + \\frac{r_d}{d!}$.',
         tag: 'qfact-rec',
         chips: [{ text: '$a_k = \\lfloor k r_{k-1} \\rfloor$', tone: 'blue', tag: 'qfact-rec' }],
       },
       {
-        label: '2. Clearing denominators to force rᵥ = 0',
+        label: '2. Clearing denominators to force zero remainder',
         math: [
-          'v! q = (v - 1)! u \\in \\mathbb{Z}, \\qquad v!\\left(a_1 + \\sum_{k=2}^{v} \\frac{a_k}{k!}\\right) \\in \\mathbb{Z} \\implies r_v \\in \\mathbb{Z} \\cap [0, 1) \\implies r_v = 0',
+          'd! q = (d - 1)! (d q) \\in \\mathbb{Z}, \\qquad d!\\left(a_1 + \\sum_{k=2}^{d} \\frac{a_k}{k!}\\right) \\in \\mathbb{Z} \\implies r_d \\in \\mathbb{Z} \\cap [0, 1) \\implies r_d = 0',
         ],
-        note: 'Since $v \\mid v!$, both $v! q = (v - 1)! u$ and $v!\\bigl(a_1 + \\sum_{k=2}^v a_k/k!\\bigr)$ are integers, forcing $r_v \\in \\mathbb{Z} \\cap [0, 1)$ and hence $r_v = 0$. Trimming trailing zeros gives the finite expansion (e.g., $\\frac{17}{24} = 0 + \\frac{1}{2!} + \\frac{1}{3!} + \\frac{1}{4!}$).',
+        note: 'Since $d q \\in \\mathbb{Z}$ and $k! \\mid d!$ for $k \\le d$, both $d! q$ and $d!\\bigl(a_1 + \\sum_{k=2}^d a_k/k!\\bigr)$ are integers, forcing $r_d \\in \\mathbb{Z} \\cap [0, 1)$ and hence $r_d = 0$. Trimming trailing zeros gives the finite expansion (e.g., $\\frac{17}{24} = 0 + \\frac{1}{2!} + \\frac{1}{3!} + \\frac{1}{4!}$).',
         isKeyManipulation: true,
         tag: 'qfact-term',
-        chips: [{ text: '$r_v \\in \\mathbb{Z} \\cap [0, 1) \\Rightarrow r_v = 0$', tone: 'gold', tag: 'qfact-term' }],
+        chips: [{ text: '$r_d \\in \\mathbb{Z} \\cap [0, 1) \\Rightarrow r_d = 0$', tone: 'gold', tag: 'qfact-term' }],
       },
       {
         label: '3. Telescoping upper bound on fractional tails',
         math: [
-          '0 \\le \\sum_{k=j}^{N} \\frac{a_k}{k!} \\le \\sum_{k=j}^{N} \\frac{k - 1}{k!} = \\sum_{k=j}^{N} \\left(\\frac{1}{(k - 1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(j - 1)!} - \\frac{1}{N!} < \\frac{1}{(j - 1)!}',
+          '0 \\le \\sum_{k=k_0}^{n} \\frac{a_k}{k!} \\le \\sum_{k=k_0}^{n} \\frac{k - 1}{k!} = \\sum_{k=k_0}^{n} \\left(\\frac{1}{(k - 1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(k_0 - 1)!} - \\frac{1}{n!} < \\frac{1}{(k_0 - 1)!}',
         ],
-        note: 'Pad two putative expansions with trailing zeros to a common length $N \\ge 1$. Using $\\frac{k - 1}{k!} = \\frac{1}{(k - 1)!} - \\frac{1}{k!}$, every tail starting at index $j \\ge 2$ is bounded strictly below $1/(j - 1)!$.',
+        note: 'Pad two putative expansions $a_k$ and $a\'_k$ with trailing zeros to a common length $n \\ge 1$. Using $\\frac{k - 1}{k!} = \\frac{1}{(k - 1)!} - \\frac{1}{k!}$, every tail starting at index $k_0 \\ge 2$ is bounded strictly below $1/(k_0 - 1)!$.',
         isKeyManipulation: true,
         tag: 'qfact-tail',
-        chips: [{ text: '$\\sum_{k=j}^N \\frac{k-1}{k!} < \\frac{1}{(j-1)!}$', tone: 'violet', tag: 'qfact-tail' }],
+        chips: [{ text: '$\\sum_{k=k_0}^n \\frac{k-1}{k!} < \\frac{1}{(k_0-1)!}$', tone: 'violet', tag: 'qfact-tail' }],
       },
       {
         label: '4. Term-by-term uniqueness by floor extraction',
         math: [
-          'a_j + j! \\sum_{k=j+1}^{N} \\frac{a_k}{k!} = b_j + j! \\sum_{k=j+1}^{N} \\frac{b_k}{k!}',
-          '0 \\le j! \\sum_{k=j+1}^{N} \\frac{a_k}{k!} < 1 \\implies a_j = b_j \\quad (\\forall j \\ge 1)',
+          'a_{k_0} + k_0! \\sum_{k=k_0+1}^{n} \\frac{a_k}{k!} = a\'_{k_0} + k_0! \\sum_{k=k_0+1}^{n} \\frac{a\'_k}{k!}',
+          '0 \\le k_0! \\sum_{k=k_0+1}^{n} \\frac{a_k}{k!} < 1 \\implies a_{k_0} = a\'_{k_0} \\quad (\\forall k_0 \\ge 1)',
         ],
-        note: 'Setting $j = 2$ in Step 3 puts both fractional tails in $[0, 1)$, forcing $a_1 = \\lfloor q \\rfloor = b_1$. Inductively canceling matched prefixes and multiplying by $j!$ traps both remaining sums in $[0, 1)$, so taking floors forces $a_j = b_j$ for all $j$, and banning trailing zeros fixes $n$.',
+        note: 'Setting $k_0 = 2$ in Step 3 puts both fractional tails in $[0, 1)$, forcing $a_1 = \\lfloor q \\rfloor = a\'_1$. Inductively canceling matched prefixes and multiplying by $k_0!$ traps both remaining sums in $[0, 1)$, so taking floors forces $a_{k_0} = a\'_{k_0}$ for all $k_0$, and banning trailing zeros fixes $n$.',
         tag: 'qfact-uniq',
-        chips: [{ text: '$\\text{Multiply by } j! \\text{ and take floors}$', tone: 'green', tag: 'qfact-uniq' }],
+        chips: [{ text: 'Multiply by $k_0!$ and take floors', tone: 'green', tag: 'qfact-uniq' }],
       },
     ],
     takeaway:
@@ -1135,10 +1135,10 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Telescoping upper bound on non-consecutive sums',
         math: [
-          '\\text{Even top } k = 2m:\\quad F_2 + F_4 + \\dots + F_{2m} = \\sum_{j=1}^{m} (F_{2j+1} - F_{2j-1}) = F_{2m+1} - 1 < F_{2m+1}',
-          '\\text{Odd top } k = 2m+1:\\quad F_3 + F_5 + \\dots + F_{2m+1} = \\sum_{j=1}^{m} (F_{2j+2} - F_{2j}) = F_{2m+2} - 1 < F_{2m+2}',
+          '\\text{Even top } k \\ge 2:\\quad F_2 + F_4 + \\dots + F_k = (F_3 - F_1) + (F_5 - F_3) + \\dots + (F_{k+1} - F_{k-1}) = F_{k+1} - 1 < F_{k+1}',
+          '\\text{Odd top } k \\ge 3:\\quad F_3 + F_5 + \\dots + F_k = (F_4 - F_2) + (F_6 - F_4) + \\dots + (F_{k+1} - F_{k-1}) = F_{k+1} - 1 < F_{k+1}',
         ],
-        note: 'Rewriting $F_n = F_{n+1} - F_{n-1}$ telescopes both $F_2 + F_4 + \\dots + F_{2m}$ and $F_3 + F_5 + \\dots + F_{2m+1}$ to $F_{k+1} - 1$ (using $F_1 = F_2 = 1$). Therefore any sum of distinct non-consecutive Fibonacci numbers with top index at most $k$ is strictly less than $F_{k+1}$.',
+        note: 'Rewriting $F_n = F_{n+1} - F_{n-1}$ telescopes both $F_2 + F_4 + \\dots + F_k$ (even $k$) and $F_3 + F_5 + \\dots + F_k$ (odd $k$) to $F_{k+1} - 1$ (using $F_1 = F_2 = 1$). Therefore any sum of distinct non-consecutive Fibonacci numbers with top index at most $k$ is strictly less than $F_{k+1}$.',
         isKeyManipulation: true,
         tag: 'zeck-bound',
         chips: [{ text: '$\\sum F_{k-2j} \\le F_{k+1} - 1 < F_{k+1}$', tone: 'blue', tag: 'zeck-bound' }],
@@ -1146,12 +1146,12 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Uniqueness by canceling common terms',
         math: [
-          '\\text{Cancel common terms} \\implies M = F_{a_1} + \\dots + F_{a_p} = F_{b_1} + \\dots + F_{b_q} > 0 \\quad (u := a_p > b_q =: v)',
-          'M \\ge F_u \\ge F_{v + 1} > \\sum_{j=1}^{q} F_{b_j} = M \\quad (\\text{contradiction})',
+          '\\text{Cancel common terms} \\implies N\' = \\sum_{j=1}^{r} F_{k_j} = \\sum_{j=1}^{r\'} F_{k\'_j} > 0 \\quad (k_r > k\'_{r\'})',
+          'N\' \\ge F_{k_r} \\ge F_{k\'_{r\'} + 1} > \\sum_{j=1}^{r\'} F_{k\'_j} = N\' \\quad (\\text{contradiction})',
         ],
-        note: 'Suppose $N$ has two distinct Zeckendorf expansions and cancel all Fibonacci terms common to both sides. Because every $F_k \\ge 1$, neither reduced sum can be empty, so both equal a positive integer $M$ with disjoint index sets.\n\nLet $F_u$ and $F_v$ be their largest remaining terms, with $u > v$ by symmetry. Then $M \\ge F_u \\ge F_{v+1}$, whereas Step 2 bounds the other sum strictly below $F_{v+1}$, giving a contradiction.',
+        note: 'Suppose $N$ has two distinct Zeckendorf expansions and cancel all Fibonacci terms common to both sides. Because every $F_k \\ge 1$, neither reduced sum can be empty, so both equal a positive integer $N\'$ with disjoint index sets.\n\nLet $F_{k_r}$ and $F_{k\'_{r\'}}$ be their largest remaining terms, with $k_r > k\'_{r\'}$ by symmetry. Then $N\' \\ge F_{k_r} \\ge F_{k\'_{r\'}+1}$, whereas Step 2 bounds the other sum strictly below $F_{k\'_{r\'}+1}$, giving a contradiction.',
         tag: 'zeck-uniq',
-        chips: [{ text: '$F_u \\ge F_{v+1} > \\text{other sum}$', tone: 'violet', tag: 'zeck-uniq' }],
+        chips: [{ text: '$F_{k_r} \\ge F_{k\'_{r\'}+1} > \\text{other sum}$', tone: 'violet', tag: 'zeck-uniq' }],
       },
       {
         label: '4. Example: Zeckendorf expansion of 100',

@@ -76,7 +76,7 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'It becomes undefined because $3$ divides $1 + 2$',
       ],
       answerIndex: 1,
-      explanation: 'Guaranteed equality $v_p(x + y) = \\min(v_p(x), v_p(y))$ holds only when $v_p(x) \\neq v_p(y)$. Equal valuations ($v_3(1) = v_3(2) = 0$) allow the $3$-free parts to sum to a multiple of $3$, pushing $v_3(1 + 2) = 1 > 0$.',
+      explanation: 'Guaranteed equality $v_p(a + b) = \\min(v_p(a), v_p(b))$ holds only when $v_p(a) \\neq v_p(b)$. Equal valuations ($v_3(1) = v_3(2) = 0$) allow the $3$-free parts to sum to a multiple of $3$, pushing $v_3(1 + 2) = 1 > 0$.',
     },
   },
   '8/lem-8.4': {
@@ -204,7 +204,7 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Because every prime in $(\\frac{2}{3}n, n]$ cancels with $2^n$',
       ],
       answerIndex: 1,
-      explanation: 'For $p \\in (\\frac{2}{3}n, n]$ and $n \\ge 3$, we have $p^2 > 2n$ (so no $j \\ge 2$ terms appear) and $2p \\le 2n < 3p$, so $p$ divides $(2n)!$ twice and $(n!)^2$ twice, giving $v_p\\binom{2n}{n} = 2 - 2 = 0$.',
+      explanation: 'For $p \\in (\\frac{2}{3}n, n]$ and $n \\ge 3$, we have $p^2 > 2n$ (so no $k \\ge 2$ terms appear) and $2p \\le 2n < 3p$, so $p$ divides $(2n)!$ twice and $(n!)^2$ twice, giving $v_p\\binom{2n}{n} = 2 - 2 = 0$.',
     },
   },
   '8/thm-8.2': {
@@ -214,17 +214,17 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'Checking vₚ(gcd) = min and vₚ(lcm) = max at p = 2',
       setup: 'Take $a = 24 = 2^3 \\cdot 3$ and $b = 36 = 2^2 \\cdot 3^2$, and compare their $2$-adic exponents:',
       math: ['v_2(\\gcd(24, 36)) = v_2(12) = 2 = \\min(3, 2), \\qquad v_2(\\operatorname{lcm}(24, 36)) = v_2(72) = 3 = \\max(3, 2)'],
-      result: 'Because $\\min(x, y) + \\max(x, y) = x + y$, the identity $\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$ holds one prime at a time.',
+      result: 'Because $\\min(v_p(a), v_p(b)) + \\max(v_p(a), v_p(b)) = v_p(a) + v_p(b)$, the identity $\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$ holds one prime at a time.',
     },
     quickCheck: {
-      question: 'When is a positive integer $n$ a perfect cube ($n = m^3$)?',
+      question: 'When is a positive integer $a$ a perfect cube ($a = a_0^3$)?',
       options: [
-        'When $n \\equiv 1 \\pmod{3}$',
-        'When $3 \\mid v_p(n)$ for every prime $p$',
-        'When $\\sum_{p} v_p(n)$ is divisible by $3$',
+        'When $a \\equiv 1 \\pmod{3}$',
+        'When $3 \\mid v_p(a)$ for every prime $p$',
+        'When $\\sum_{p} v_p(a)$ is divisible by $3$',
       ],
       answerIndex: 1,
-      explanation: 'By unique factorization, $n = m^3$ holds if and only if every prime exponent $v_p(n) = 3v_p(m)$ is divisible by $3$.',
+      explanation: 'By unique factorization, $a = a_0^3$ holds if and only if every prime exponent $v_p(a) = 3v_p(a_0)$ is divisible by $3$.',
     },
   },
   '8/lem-8.7': {
@@ -245,22 +245,22 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '8/lem-8.8': {
     whyItWorks:
-      'Expanding $(y + d)^p - y^p$ by the Binomial Theorem gives a $k = 1$ term of valuation $v_p(d) + 1$, while every $k \\ge 2$ term has strictly higher valuation (for $p \\ge 3$, even the final term $d^p$ has $p\\,v_p(d) \\ge v_p(d) + 2$). By the Unique Minimum Principle, the valuation equals $v_p(d) + 1$.',
+      'Expanding $(y + (x - y))^p - y^p$ by the Binomial Theorem gives a single lowest-order term of valuation $v_p(x - y) + 1$, while every middle term picks up a prime factor from its binomial coefficient and $(x - y)^p$ stays strictly above $v_p(x - y) + 1$ for odd $p$. By Lemma 8.4, no cancellation can occur.',
     toyExample: {
       title: 'Why Every Higher Binomial Term Sits Strictly Above v₃(x − y) + 1',
-      setup: 'Evaluate $v_3(4^3 - 1^3)$ via $4 = 1 + 3$ ($d = 3, v_3(d) = 1$):',
+      setup: 'Evaluate $v_3(4^3 - 1^3)$ via $4 = 1 + 3$ ($4 - 1 = 3, v_3(3) = 1$):',
       math: ['4^3 - 1^3 = \\binom{3}{1}3 + \\binom{3}{2}3^2 + 3^3 = 9 + 27 + 27 = 63 \\implies v_3 = \\min(2, 3, 3) = 2'],
-      result: 'Only when $p = 2$ and $v_2(d) = 1$ do the $k = 1$ and $k = 2$ terms tie at $v_2 = 2$ and allow extra cancellation.',
+      result: 'Only when $p = 2$ and $v_2(x - y) = 1$ do the linear and quadratic terms tie at $v_2 = 2$ and allow extra cancellation.',
     },
     quickCheck: {
       question: 'Why does Lemma 8.8 require $p$ to be an odd prime ($p \\ge 3$) for $v_p(x^p - y^p) = v_p(x - y) + 1$?',
       options: [
         'Because even numbers have no binomial coefficients',
-        'Because for $p = 2$ and $v_2(x - y) = 1$, the two terms $2yd$ and $d^2$ tie at valuation $2$, allowing higher cancellation ($3^2 - 1^2 = 8$ jumps to $v_2 = 3$)',
+        'Because for $p = 2$ and $v_2(x - y) = 1$, the two terms $2y(x - y)$ and $(x - y)^2$ tie at valuation $2$, allowing higher cancellation ($3^2 - 1^2 = 8$ jumps to $v_2 = 3$)',
         'Because $x^2 - y^2$ never factors modulo $2$',
       ],
       answerIndex: 1,
-      explanation: 'For $p \\ge 3$, $v_p(d^p) = p\\,v_p(d) \\ge v_p(d) + 2 > v_p(d) + 1$ always holds, preventing any tie with the $k = 1$ term.',
+      explanation: 'For $p \\ge 3$, $v_p((x - y)^p) = p\\,v_p(x - y) \\ge v_p(x - y) + 2 > v_p(x - y) + 1$ always holds, preventing any tie with the linear term.',
     },
   },
   '8/we-8.13': {
@@ -323,7 +323,7 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Because $p^s$ divides $n$',
       ],
       answerIndex: 0,
-      explanation: 'Writing $n = q p^s + r$ with $1 \\le q < p$ means adding $p^s$ to $(q - 1)p^s + r$ produces zero base-$p$ carries (and at $q = 1$, $r < p^s$ also produces zero carries), so $p \\nmid \\binom{n}{p^s}$.',
+      explanation: 'Since $p^s < n < p^{s+1}$, the leading base-$p$ digit of $n$ at position $s$ is at least $1$, so adding $p^s + (n - p^s) = n$ in base $p$ only increments digit $s$ without overflowing any column, giving $0$ carries and $p \\nmid \\binom{n}{p^s}$.',
     },
   },
   '8/we-8.16': {
@@ -334,7 +334,7 @@ export const CH08_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'p = 3,\\; k = 3,\\; j = 6 = (020)_3:\\; (020)_3 + (210)_3 = (1000)_3 \\implies 2 \\text{ carries} = 3 - v_3(6)',
         'n = 6 = (110)_2:\\; v_2\\!\\binom{12}{6} = v_2(924) = 2 = S_2(6)',
       ],
-      result: 'Trailing zeros of $j$ produce no carries, while every position from $a = v_p(j)$ up to $k - 1$ carries $1$ into the next column.',
+      result: 'Trailing zeros of $j$ produce no carries, while every position from $e = v_p(j)$ up to $k - 1$ carries $1$ into the next column.',
     },
     quickCheck: {
       question: 'What is $v_5\\!\\binom{125}{50}$?',

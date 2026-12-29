@@ -16,7 +16,7 @@ export const CH06_BRIDGES: ProofItemData[] = [
     keyIdea:
       'Rather than working with arbitrary composite numbers, verify that both sides of an identity are multiplicative and then check the single prime-power case $n = p^k$, whose divisors are simply $1, p, p^2, \\dots, p^k$.',
     whyItWorks:
-      'Every divisor of $p^a q^b$ factors uniquely as $d_1 d_2$ with $d_1 \\mid p^a$ and $d_2 \\mid q^b$. This product decomposition makes Dirichlet convolutions $(f * g)(n) = \\sum_{d \\mid n} f(d)g(n/d)$ multiplicative whenever $f$ and $g$ are, turning multi-prime divisor sums into finite sums over exponents $0 \\le j \\le k$.',
+      'Every positive divisor of a coprime product $mn$ factors uniquely as $d_1 d_2$ with $d_1 \\mid m$ and $d_2 \\mid n$. This product decomposition makes Dirichlet convolutions $(f * g)(n) = \\sum_{d \\mid n} f(d)g(n/d)$ multiplicative whenever $f$ and $g$ are, turning multi-prime divisor sums into finite sums over exponents $0 \\le i \\le k$.',
     steps: [
       {
         label: '1. Multiplicative vs. completely multiplicative',
@@ -41,7 +41,7 @@ export const CH06_BRIDGES: ProofItemData[] = [
       },
       {
         label: '2. Prime-power values of τ, σ, φ, and μ',
-        whyMove: 'Evaluate each classical function on a single prime power $p^k$ first, then multiply across the canonical factorization $n = \\prod p_i^{e_i}$.',
+        whyMove: 'Evaluate each classical function on a single prime power $p^k$ first, then multiply across the exact prime-power factors $p^k \\parallel n$.',
         lines: [
           {
             math: '\\tau(p^k) = k + 1, \\qquad \\sigma(p^k) = 1 + p + \\cdots + p^k = \\frac{p^{k+1} - 1}{p - 1}',
@@ -67,44 +67,44 @@ export const CH06_BRIDGES: ProofItemData[] = [
       },
       {
         label: '3. Dirichlet convolution on a prime power',
-        whyMove: 'Restrict $(f * g)(n)$ to a single prime power $n = p^k$ so the divisor sum becomes a one-index sum over $0 \\le j \\le k$.',
+        whyMove: 'Restrict $(f * g)(n)$ to a single prime power $n = p^k$ so the divisor sum becomes a one-index sum over $0 \\le i \\le k$.',
         lines: [
           {
-            math: '(f * g)(n) = \\sum_{d \\mid n} f(d)\\, g\\!\\left(\\frac{n}{d}\\right) = \\sum_{ab = n} f(a)\\, g(b)',
-            reason: 'Dirichlet convolution pairs every divisor $d$ with its complementary divisor $n/d$.',
+            math: '(f * g)(n) = \\sum_{d \\mid n} f(d)\\, g\\!\\left(\\frac{n}{d}\\right)',
+            reason: 'Dirichlet convolution pairs every positive divisor $d \\mid n$ with its complementary divisor $n/d$.',
           },
           {
-            math: 'n = p^k \\implies D(p^k) = \\{1, p, p^2, \\dots, p^k\\} \\implies (f * g)(p^k) = \\sum_{j = 0}^k f(p^j)\\, g(p^{k - j})',
-            reason: 'On a single prime power, the convolution turns into a finite sum over exponent $j$ that often telescopes.',
+            math: 'n = p^k \\implies (f * g)(p^k) = \\sum_{i = 0}^k f(p^i)\\, g(p^{k - i})',
+            reason: 'Because the positive divisors of $p^k$ are $1, p, p^2, \\dots, p^k$, the convolution becomes a finite sum over $i$ that often telescopes.',
             highlight: true,
           },
         ],
         math: [
-          '(f * g)(n) = \\sum_{d \\mid n} f(d)\\, g\\!\\left(\\frac{n}{d}\\right) \\implies (f * g)(p^k) = \\sum_{j=0}^k f(p^j)\\, g(p^{k-j})',
+          '(f * g)(n) = \\sum_{d \\mid n} f(d)\\, g\\!\\left(\\frac{n}{d}\\right) \\implies (f * g)(p^k) = \\sum_{i=0}^k f(p^i)\\, g(p^{k-i})',
         ],
-        note: 'The convolution $(f * g)(n)$ pairs each divisor $d$ with its complementary divisor $n/d$ and sums $f(d)g(n/d)$. On $n = p^k$, this becomes an ordinary sum over $0 \\le j \\le k$, which often telescopes directly.',
+        note: 'The convolution $(f * g)(n)$ pairs each divisor $d$ with its complementary divisor $n/d$ and sums $f(d)g(n/d)$. On $n = p^k$, this becomes an ordinary sum over $0 \\le i \\le k$, which often telescopes directly.',
         isKeyManipulation: true,
         tag: 'b60-conv',
-        chips: [{ text: 'On $p^k$, convolution is $\\sum_{j=0}^k$', tone: 'violet', tag: 'b60-conv' }],
+        chips: [{ text: 'On $p^k$, convolution is $\\sum_{i=0}^k$', tone: 'violet', tag: 'b60-conv' }],
       },
       {
         label: '4. Two-step verification for multiplicative identities',
         whyMove: 'Confirm multiplicativity on both sides first (including normalization at $n = 1$), and only then verify equality on $n = p^k$.',
         lines: [
           {
-            math: '\\text{Step A: } F, G \\text{ multiplicative } \\bigl(F(1) = G(1) = 1\\bigr) \\quad\\land\\quad \\text{Step B: } F(p^k) = G(p^k) \\; (\\forall\\, p,\\; k \\ge 1)',
-            reason: 'Because $n = \\prod p_i^{e_i}$ splits into pairwise coprime prime powers, Steps A and B force $F(n) = G(n)$ for all $n$.',
+            math: '\\text{Step A: } f, g \\text{ multiplicative } \\bigl(f(1) = g(1) = 1\\bigr) \\quad\\land\\quad \\text{Step B: } f(p^k) = g(p^k) \\; (\\forall\\, p,\\; k \\ge 1)',
+            reason: 'Because $n$ splits into pairwise coprime prime powers $p^k \\parallel n$, Steps A and B force $f(n) = g(n)$ for all $n$.',
             highlight: true,
           },
           {
-            math: 'r_2(1) = 4 \\neq 1 \\implies \\frac{r_2(n)}{4} = d_1(n) - d_3(n) \\text{ is multiplicative (not } r_2 \\text{ itself)}',
-            reason: 'Checking $n = 1$ prevents misapplying multiplicativity to unnormalized counts like $r_2(n)$.',
+            math: '\\bigl(\\tau + \\sigma\\bigr)(1) = 1 + 1 = 2 \\neq 1 \\implies \\tau + \\sigma \\text{ is not multiplicative}',
+            reason: 'Checking $n = 1$ prevents misapplying multiplicativity to unnormalized functions whose value at $1$ is not $1$.',
           },
         ],
         math: [
-          '\\text{Step A: Confirm both LHS and RHS are multiplicative} \\quad\\longrightarrow\\quad \\text{Step B: Check } \\text{LHS}(p^k) = \\text{RHS}(p^k)',
+          '\\text{Step A: Confirm both } f \\text{ and } g \\text{ are multiplicative} \\quad\\longrightarrow\\quad \\text{Step B: Check } f(p^k) = g(p^k)',
         ],
-        note: 'This two-step template proves Gauss’s identity $\\sum_{d \\mid n} \\varphi(d) = n$, Liouville’s cube identity, and Jacobi’s normalized two-square count $r_2(n)/4 = d_1(n) - d_3(n)$ by checking $p^k$ for every prime $p$ and $k \\ge 1$.\n\nNotice the normalization: both sides equal $1$ at $n = 1$, which is why $r_2(n)/4$ is multiplicative whereas $r_2(n)$ itself has $r_2(1) = 4 \\neq 1$.',
+        note: 'This two-step template proves Gauss’s identity $\\sum_{d \\mid n} \\varphi(d) = n$, Liouville’s cube identity, and Jacobi’s normalized two-square count by checking $p^k$ for every prime $p$ and $k \\ge 1$.\n\nNotice the normalization $f(1) = g(1) = 1$: any unnormalized count (such as the raw two-square count, which equals $4$ at $n = 1$) must be divided by its value at $1$ before multiplicativity applies.',
         tag: 'b60-rec',
         chips: [{ text: 'Check multiplicative, then test $p^k$', tone: 'green', tag: 'b60-rec' }],
       },
@@ -136,7 +136,7 @@ export const CH06_BRIDGES: ProofItemData[] = [
     keyIdea:
       'Reading $\\mu(d)$ as an Inclusion-Exclusion sign ($\\mu(1) = 1$, $\\mu(p) = -1$, $\\mu(pq) = +1$, $\\mu(p^2) = 0$) immediately explains why $\\sum_{d \\mid n} \\mu(d)$ equals $1$ when $n = 1$ and $0$ for every $n > 1$.',
     whyItWorks:
-      'If $n$ has $k \\ge 1$ distinct prime factors, any divisor containing a squared prime contributes $0$, so $\\sum_{d \\mid n} \\mu(d)$ sums $(-1)^{|S|}$ over all subsets $S$ of those $k$ primes, which equals $(1 - 1)^k = 0$ by the Binomial Theorem.',
+      'For any $n > 1$ with $\\omega(n) \\ge 1$ distinct prime factors, any divisor containing a squared prime contributes $0$, so $\\sum_{d \\mid n} \\mu(d)$ sums alternating signs over all subsets of those $\\omega(n)$ primes, which equals $(1 - 1)^{\\omega(n)} = 0$ by the Binomial Theorem.',
     steps: [
       {
         label: '1. Reading μ(d) as Inclusion-Exclusion signs',
@@ -162,29 +162,29 @@ export const CH06_BRIDGES: ProofItemData[] = [
       },
       {
         label: '2. Why ∑ μ(d) vanishes for every n > 1',
-        whyMove: 'Drop all non-squarefree divisors (where $\\mu(d) = 0$) and group the surviving $2^k$ squarefree divisors by their number of prime factors $j$ so the Binomial Theorem collapses the sum.',
+        whyMove: 'Drop all non-squarefree divisors (where $\\mu(d) = 0$) and group the surviving $2^{\\omega(n)}$ squarefree divisors by their number of prime factors $k$ so the Binomial Theorem collapses the sum.',
         lines: [
           {
-            math: 'n = p_1^{e_1} \\cdots p_k^{e_k} \\; (k \\ge 1) \\implies \\sum_{d \\mid n} \\mu(d) = \\sum_{d \\mid p_1 \\cdots p_k} \\mu(d)',
-            reason: 'Every divisor containing $p_i^2$ carries $\\mu(d) = 0$, leaving only subsets of the $k$ distinct prime factors.',
+            math: 'n > 1 \\implies \\omega(n) \\ge 1 \\quad \\text{and} \\quad \\sum_{d \\mid n} \\mu(d) = \\sum_{\\substack{d \\mid n \\\\ d \\text{ squarefree}}} \\mu(d)',
+            reason: 'Every divisor containing $p^2$ for some prime $p \\mid n$ carries $\\mu(d) = 0$, leaving only subsets of the $\\omega(n)$ distinct prime factors.',
           },
           {
-            math: '\\sum_{d \\mid p_1 \\cdots p_k} \\mu(d) = \\sum_{j = 0}^k \\binom{k}{j} (-1)^j = (1 - 1)^k = 0 \\; (k \\ge 1), \\qquad \\sum_{d \\mid 1} \\mu(d) = 1',
-            reason: 'Choosing $j$ of the $k$ primes gives sign $(-1)^j$, summing to $(1 - 1)^k = 0$ for $n > 1$ while keeping $1$ at $n = 1$.',
+            math: '\\sum_{\\substack{d \\mid n \\\\ d \\text{ squarefree}}} \\mu(d) = \\sum_{k = 0}^{\\omega(n)} \\binom{\\omega(n)}{k} (-1)^k = (1 - 1)^{\\omega(n)} = 0 \\; (n > 1), \\qquad \\sum_{d \\mid 1} \\mu(d) = 1',
+            reason: 'Choosing $k$ of the $\\omega(n)$ primes gives sign $(-1)^k$, summing to $(1 - 1)^{\\omega(n)} = 0$ for $n > 1$ while keeping $1$ at $n = 1$.',
             highlight: true,
           },
         ],
         math: [
-          'n = p_1^{e_1} \\cdots p_k^{e_k} \\; (k \\ge 1) \\implies \\sum_{d \\mid n} \\mu(d) = \\sum_{j=0}^{k} \\binom{k}{j} (-1)^j = (1 - 1)^k = 0',
+          'n > 1 \\implies \\sum_{d \\mid n} \\mu(d) = \\sum_{k=0}^{\\omega(n)} \\binom{\\omega(n)}{k} (-1)^k = (1 - 1)^{\\omega(n)} = 0',
         ],
-        note: 'Because $\\mu(d) = 0$ on every divisor divisible by $p_i^2$, only the $2^k$ squarefree divisors contribute. Choosing $j$ of the $k$ primes gives sign $(-1)^j$, so the sum is $(1 - 1)^k = 0$ for $k \\ge 1$, and $1$ when $k = 0$ ($n = 1$).',
+        note: 'Because $\\mu(d) = 0$ on every divisor divisible by $p^2$, only the $2^{\\omega(n)}$ squarefree divisors contribute. Choosing $k$ of the $\\omega(n)$ distinct primes gives sign $(-1)^k$, so the sum is $(1 - 1)^{\\omega(n)} = 0$ for $n > 1$, and $1$ when $n = 1$ ($\\omega(1) = 0$).',
         isKeyManipulation: true,
         tag: 'b61-binom',
-        chips: [{ text: '$\\sum_{d \\mid n} \\mu(d) = (1 - 1)^k = 0$', tone: 'gold', tag: 'b61-binom' }],
+        chips: [{ text: '$\\sum_{d \\mid n} \\mu(d) = (1 - 1)^{\\omega(n)} = 0$', tone: 'gold', tag: 'b61-binom' }],
       },
       {
         label: '3. Detecting coprimality via ∑ μ(d)',
-        whyMove: 'Evaluate Step 2 at $m = \\gcd(a, b)$ so the nonlinear coprimality condition $\\gcd(a, b) = 1$ turns into a linear sum over common divisors $d$.',
+        whyMove: 'Evaluate Step 2 at $\\gcd(a, b)$ so the nonlinear coprimality condition $\\gcd(a, b) = 1$ turns into a linear sum over common divisors $d$.',
         lines: [
           {
             math: '\\mathbf{1}_{\\gcd(a, b) = 1} := \\begin{cases} 1 & \\gcd(a, b) = 1, \\\\ 0 & \\gcd(a, b) > 1 \\end{cases} = \\sum_{d \\mid \\gcd(a, b)} \\mu(d)',

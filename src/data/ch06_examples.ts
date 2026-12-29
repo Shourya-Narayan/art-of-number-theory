@@ -22,26 +22,22 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '1. Establish multiplicativity of both sides',
         whyMove:
-          'Proving a divisor-sum identity for general $n = \\prod p_i^{e_i}$ is cumbersome; verifying multiplicativity of both sides first lets Theorem 6.9 collapse the entire identity to a single prime power $n = p^k$.',
+          'Proving a divisor-sum identity for general composite $n$ directly is cumbersome; verifying multiplicativity of both sides first lets Theorem 6.9 collapse the entire identity to a single prime power $n = p^k$.',
         lines: [
           {
-            math: 'f(n) := \\sum_{d \\mid n} \\tau(d)^3, \\qquad g(n) := \\sum_{d \\mid n} \\tau(d), \\qquad h(n) := g(n)^2',
-            reason: 'Name the left-hand side $f(n)$ and right-hand side $h(n) = g(n)^2$ as arithmetic functions of $n$.',
-          },
-          {
-            math: '\\tau \\text{ multiplicative} \\implies \\tau^3 \\text{ multiplicative} \\xrightarrow{\\text{Thm 6.9}} f = \\tau^3 * \\mathbf{1},\\; g = \\tau * \\mathbf{1} \\text{ multiplicative}',
+            math: '\\tau \\text{ multiplicative} \\implies \\tau^3 \\text{ multiplicative} \\xrightarrow{\\text{Thm 6.9}} \\sum_{d \\mid n} \\tau(d)^3 \\text{ and } \\sum_{d \\mid n} \\tau(d) \\text{ are multiplicative}',
             reason: 'Pointwise powers preserve multiplicativity, and Theorem 6.9 transfers multiplicativity to divisor sums.',
           },
           {
-            math: '\\gcd(m, n) = 1 \\implies h(mn) = g(mn)^2 = g(m)^2 g(n)^2 = h(m)h(n)',
-            reason: 'Squaring a multiplicative function preserves multiplicativity, so both $f$ and $h$ are multiplicative.',
+            math: '\\gcd(n_1, n_2) = 1 \\implies \\left(\\sum_{d \\mid n_1 n_2} \\tau(d)\\right)^2 = \\left(\\sum_{d \\mid n_1} \\tau(d)\\right)^2 \\left(\\sum_{d \\mid n_2} \\tau(d)\\right)^2',
+            reason: 'Squaring a multiplicative function preserves multiplicativity, so both sides of the target identity are multiplicative in $n$.',
             highlight: true,
           },
         ],
-        math: ['f(n) := \\sum_{d \\mid n} \\tau(d)^3, \\qquad g(n) := \\sum_{d \\mid n} \\tau(d), \\qquad h(n) := g(n)^2'],
-        note: 'Since $\\tau$ is multiplicative, so is $\\tau^3$. By Thm 6.9, both $f = \\tau^3 * \\mathbf{1}$ and $g = \\tau * \\mathbf{1}$ are multiplicative, and the pointwise square $h = g^2$ of a multiplicative function is also multiplicative.',
+        math: ['\\tau^3 * \\mathbf{1} \\text{ and } (\\tau * \\mathbf{1})^2 \\text{ are both multiplicative functions of } n'],
+        note: 'Since $\\tau$ is multiplicative, so is $\\tau^3$. By Thm 6.9, both $\\tau^3 * \\mathbf{1}$ and $\\tau * \\mathbf{1}$ are multiplicative, and the pointwise square $(\\tau * \\mathbf{1})^2$ of a multiplicative function is also multiplicative.',
         tag: 'both-mult',
-        chips: [{ text: '$f, h \\text{ multiplicative}$', tone: 'blue', tag: 'both-mult' }],
+        chips: [{ text: 'Both sides multiplicative', tone: 'blue', tag: 'both-mult' }],
       },
       {
         label: '2. Reduce to a single prime power n = p^k',
@@ -49,48 +45,40 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'Because two multiplicative functions agree on all positive integers once they match on every prime power $p^k$ (Def 6.8), specialize to $n = p^k$ so the divisor set becomes a single chain.',
         lines: [
           {
-            math: 'd \\mid p^k \\iff d = p^i \\quad (0 \\le i \\le k)',
-            reason: 'By unique prime factorization, the positive divisors of $p^k$ form the linear chain $1, p, \\dots, p^k$.',
-          },
-          {
-            math: '\\tau(p^i) = i + 1 \\quad (0 \\le i \\le k)',
-            reason: 'Evaluate $\\tau$ on each prime power via Theorem 6.2(1); the values run consecutively from $1$ to $k + 1$.',
+            math: 'd \\mid p^k \\iff d \\in \\{1, p, p^2, \\dots, p^k\\}, \\qquad \\tau(p^{j-1}) = j \\quad (1 \\le j \\le k + 1)',
+            reason: 'By unique prime factorization and Theorem 6.2(1), the values $\\tau(d)$ for $d \\mid p^k$ run consecutively from $1$ to $k + 1$.',
             highlight: true,
           },
           {
-            math: 'f(p^k) = \\sum_{i=0}^k (i + 1)^3, \\qquad h(p^k) = \\left(\\sum_{i=0}^k (i + 1)\\right)^2',
-            reason: 'Substitute $\\tau(p^i) = i + 1$ into both divisor sums to reduce the identity to an elementary sum in $k$.',
+            math: '\\sum_{d \\mid p^k} \\tau(d)^3 = \\sum_{j=1}^{k+1} j^3, \\qquad \\left(\\sum_{d \\mid p^k} \\tau(d)\\right)^2 = \\left(\\sum_{j=1}^{k+1} j\\right)^2',
+            reason: 'Substitute $\\tau(p^{j-1}) = j$ into both divisor sums to reduce the identity to an elementary sum in $k$.',
           },
         ],
-        math: ['d \\mid p^k \\iff d = p^i \\; (0 \\le i \\le k), \\qquad \\tau(p^i) = i + 1'],
-        note: 'Because $f$ and $h$ are multiplicative, proving $f(n) = h(n)$ for all $n$ reduces completely to checking $f(p^k) = h(p^k)$ for every prime $p$ and exponent $k \\ge 0$.',
+        math: ['d \\mid p^k \\iff d = p^{j-1} \\; (1 \\le j \\le k + 1), \\qquad \\tau(p^{j-1}) = j'],
+        note: 'Because both sides are multiplicative in $n$, proving equality for every positive integer $n$ reduces completely to checking $n = p^k$ for every prime $p$ and exponent $k \\ge 0$.',
         isKeyManipulation: true,
         tag: 'pk-reduce',
-        chips: [{ text: '$\\tau(p^i) = i + 1$', tone: 'green', tag: 'pk-reduce' }],
+        chips: [{ text: '$\\tau(p^{j-1}) = j$', tone: 'green', tag: 'pk-reduce' }],
       },
       {
         label: '3. Apply Nicomachus’s sum-of-cubes identity',
         whyMove:
-          'Re-index $j = i + 1$ so both prime-power sums begin at $1$; the sum of cubes and the squared triangular sum then match by Nicomachus’s identity.',
+          'Evaluate the sum of cubes and the squared triangular sum from $1$ to $k + 1$ using Nicomachus’s identity, then multiply across all exact prime powers dividing $n$.',
         lines: [
           {
-            math: 'j := i + 1 \\implies f(p^k) = \\sum_{j=1}^{k+1} j^3, \\qquad g(p^k) = \\sum_{j=1}^{k+1} j = \\frac{(k+1)(k+2)}{2}',
-            reason: 'Shift the summation index by $1$ and evaluate $g(p^k)$ with the triangular-number formula.',
-          },
-          {
-            math: '\\sum_{j=1}^{k+1} j^3 = \\left(\\frac{(k+1)(k+2)}{2}\\right)^2 = \\left(\\sum_{j=1}^{k+1} j\\right)^2 \\implies f(p^k) = h(p^k)',
-            reason: 'Apply Nicomachus’s sum-of-cubes identity to match $f(p^k)$ and $h(p^k)$ for every prime $p$ and $k \\ge 0$.',
+            math: '\\sum_{j=1}^{k+1} j^3 = \\left(\\frac{(k+1)(k+2)}{2}\\right)^2 = \\left(\\sum_{j=1}^{k+1} j\\right)^2',
+            reason: 'Nicomachus’s sum-of-cubes identity matches both prime-power evaluations for every prime $p$ and $k \\ge 0$.',
             highlight: true,
           },
           {
-            math: 'n = \\prod_{t=1}^r p_t^{e_t} \\implies f(n) = \\prod_{t=1}^r f(p_t^{e_t}) = \\prod_{t=1}^r h(p_t^{e_t}) = h(n)',
-            reason: 'Multiply across all exact prime powers $p_t^{e_t} \\parallel n$ using multiplicativity of $f$ and $h$.',
+            math: '\\sum_{d \\mid n} \\tau(d)^3 = \\prod_{p^k \\parallel n} \\sum_{d \\mid p^k} \\tau(d)^3 = \\prod_{p^k \\parallel n} \\left(\\sum_{d \\mid p^k} \\tau(d)\\right)^2 = \\left(\\sum_{d \\mid n} \\tau(d)\\right)^2',
+            reason: 'Multiply across all exact prime powers $p^k \\parallel n$ using multiplicativity of both sides.',
           },
         ],
         math: [
-          'f(p^k) = \\sum_{i=0}^k (i+1)^3 = \\sum_{j=1}^{k+1} j^3 = \\left(\\frac{(k+1)(k+2)}{2}\\right)^2 = \\left(\\sum_{j=1}^{k+1} j\\right)^2 = g(p^k)^2 = h(p^k)',
+          '\\sum_{d \\mid p^k} \\tau(d)^3 = \\sum_{j=1}^{k+1} j^3 = \\left(\\frac{(k+1)(k+2)}{2}\\right)^2 = \\left(\\sum_{j=1}^{k+1} j\\right)^2 = \\left(\\sum_{d \\mid p^k} \\tau(d)\\right)^2',
         ],
-        note: 'Setting $j = i + 1$ turns the prime-power sum into $\\sum_{j=1}^{k+1} j^3 = (\\sum_{j=1}^{k+1} j)^2$. Multiplying across all prime powers $p_i^{e_i} \\parallel n$ finishes the proof.',
+        note: 'Nicomachus’s identity turns the prime-power check into $\\sum_{j=1}^{k+1} j^3 = (\\sum_{j=1}^{k+1} j)^2$. Multiplying across all exact prime powers $p^k \\parallel n$ finishes the proof.',
         isKeyManipulation: true,
         tag: 'nicomachus',
         chips: [{ text: '$\\sum_{j=1}^{k+1} j^3 = (\\sum j)^2$', tone: 'gold', tag: 'nicomachus' }],
@@ -237,7 +225,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Coprime integers share no prime factors, so $\\omega$ is additive on coprime inputs and $2^{\\omega}$ is multiplicative.',
           },
           {
-            math: 'L(n) := \\sum_{d \\mid n} \\lambda(d) \\text{ and } W(n) := \\sum_{d \\mid n} 2^{\\omega(d)} \\text{ are multiplicative}',
+            math: '\\sum_{d \\mid n} \\lambda(d) \\text{ and } \\sum_{d \\mid n} 2^{\\omega(d)} \\text{ are multiplicative in } n',
             reason: 'By Theorem 6.9, summing any multiplicative function over divisors produces a multiplicative function.',
             highlight: true,
           },
@@ -246,38 +234,38 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           '\\Omega(mn) = \\Omega(m) + \\Omega(n) \\implies \\lambda(mn) = \\lambda(m)\\lambda(n) \\;\\text{(completely mult.)}',
           '\\gcd(m, n) = 1 \\implies \\omega(mn) = \\omega(m) + \\omega(n) \\implies 2^{\\omega(mn)} = 2^{\\omega(m)} 2^{\\omega(n)}',
         ],
-        note: 'By Thm 6.9, both $L(n) = \\sum_{d \\mid n} \\lambda(d)$ and $W(n) = \\sum_{d \\mid n} 2^{\\omega(d)}$ are multiplicative functions of $n$.',
+        note: 'By Thm 6.9, both divisor sums $\\sum_{d \\mid n} \\lambda(d)$ and $\\sum_{d \\mid n} 2^{\\omega(d)}$ are multiplicative functions of $n$, reducing both parts to a single prime power $n = p^k$.',
         tag: 'mult-check',
         chips: [{ text: '$\\lambda, 2^{\\omega}$ multiplicative', tone: 'blue', tag: 'mult-check' }],
       },
       {
-        label: '2. Part (a): Evaluate L(p^k) to detect squares',
+        label: '2. Part (a): Evaluate ∑ λ(d) on p^k to detect squares',
         whyMove:
-          'Evaluate $L(p^k)$ as an alternating geometric sum: any single odd exponent $k$ zeroes out $L(p^k)$ and collapses the full product $L(n)$ to $0$.',
+          'Evaluate $\\sum_{d \\mid p^k} \\lambda(d)$ as an alternating geometric sum: any single odd exponent $k$ zeroes out the prime-power factor and collapses the full product to $0$.',
         lines: [
           {
             math: '\\lambda(p^i) = (-1)^{\\Omega(p^i)} = (-1)^i \\qquad (0 \\le i \\le k)',
             reason: 'A prime power $p^i$ has $\\Omega(p^i) = i$ prime factors counted with multiplicity.',
           },
           {
-            math: 'L(p^k) = \\sum_{i=0}^k (-1)^i = \\begin{cases} 1 & \\text{if } k \\text{ is even,} \\\\ 0 & \\text{if } k \\text{ is odd} \\end{cases}',
+            math: '\\sum_{d \\mid p^k} \\lambda(d) = \\sum_{i=0}^k (-1)^i = \\begin{cases} 1 & \\text{if } k \\text{ is even,} \\\\ 0 & \\text{if } k \\text{ is odd} \\end{cases}',
             reason: 'Consecutive signs cancel in pairs, leaving $1$ for an odd count $k + 1$ of terms and $0$ for an even count.',
             highlight: true,
           },
           {
-            math: 'L\\!\\left(\\prod_{t=1}^r p_t^{e_t}\\right) = \\prod_{t=1}^r L(p_t^{e_t}) = \\begin{cases} 1 & \\text{if every } e_t \\text{ is even (} n \\text{ is a square),} \\\\ 0 & \\text{otherwise} \\end{cases}',
-            reason: 'The product of $0$s and $1$s equals $1$ precisely when every prime exponent $e_t$ is even.',
+            math: '\\sum_{d \\mid n} \\lambda(d) = \\prod_{p^k \\parallel n} \\left(\\sum_{d \\mid p^k} \\lambda(d)\\right) = \\begin{cases} 1 & \\text{if every } k \\text{ is even (} n \\text{ is a square),} \\\\ 0 & \\text{otherwise} \\end{cases}',
+            reason: 'The product of $0$s and $1$s equals $1$ precisely when every exact prime exponent $k$ is even.',
             highlight: true,
           },
         ],
-        math: ['L(p^k) = \\sum_{i=0}^k (-1)^i = \\begin{cases} 1 & \\text{if } k \\text{ is even,} \\\\ 0 & \\text{if } k \\text{ is odd} \\end{cases}'],
-        note: 'Multiplying over $n = \\prod p_i^{e_i}$, the product $\\prod L(p_i^{e_i})$ equals $1$ if and only if every exponent $e_i$ is even (that is, $n$ is a perfect square), and $0$ otherwise.',
+        math: ['\\sum_{d \\mid p^k} \\lambda(d) = \\sum_{i=0}^k (-1)^i = \\begin{cases} 1 & \\text{if } k \\text{ is even,} \\\\ 0 & \\text{if } k \\text{ is odd} \\end{cases}'],
+        note: 'Multiplying across all exact prime powers $p^k \\parallel n$, the product equals $1$ if and only if every exponent $k$ is even (that is, $n$ is a perfect square), and $0$ otherwise.',
         isKeyManipulation: true,
         tag: 'liouville-sq',
         chips: [{ text: '$\\sum_{d \\mid n} \\lambda(d) = 1$ iff $n$ is a square', tone: 'green', tag: 'liouville-sq' }],
       },
       {
-        label: '3. Part (b): Evaluate W(p^k) = 1 + 2k = τ(p^(2k))',
+        label: '3. Part (b): Evaluate ∑ 2^ω(d) on p^k to obtain τ(p^(2k))',
         whyMove:
           'Split off the $i = 0$ divisor $d = 1$ before summing $2^{\\omega(p^i)}$, because $\\omega(1) = 0$ whereas every higher power $p^i$ ($i \\ge 1$) still has only $\\omega(p^i) = 1$ distinct prime.',
         lines: [
@@ -286,17 +274,17 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Distinguish the empty prime set at $i = 0$ from the single distinct prime $\\{p\\}$ for all $i \\ge 1$.',
           },
           {
-            math: 'W(p^k) = 2^{\\omega(1)} + \\sum_{i=1}^k 2^{\\omega(p^i)} = 1 + \\sum_{i=1}^k 2 = 2k + 1 = \\tau(p^{2k})',
+            math: '\\sum_{d \\mid p^k} 2^{\\omega(d)} = 2^{\\omega(1)} + \\sum_{i=1}^k 2^{\\omega(p^i)} = 1 + \\sum_{i=1}^k 2 = 2k + 1 = \\tau(p^{2k})',
             reason: 'Add the $k$ copies of $2$ to the leading $1$ and match $2k + 1$ with $\\tau(p^{2k})$ by Theorem 6.2(1).',
             highlight: true,
           },
           {
-            math: '\\gcd(m, n) = 1 \\implies \\tau((mn)^2) = \\tau(m^2)\\tau(n^2) \\implies W(n) = \\tau(n^2) \\;\\forall n \\in \\mathbb{N}',
-            reason: 'Both $W(n)$ and $n \\mapsto \\tau(n^2)$ are multiplicative and agree on all prime powers $p^k$, so they agree everywhere.',
+            math: '\\gcd(m, n) = 1 \\implies \\tau((mn)^2) = \\tau(m^2)\\tau(n^2) \\implies \\sum_{d \\mid n} 2^{\\omega(d)} = \\tau(n^2) \\;\\forall n \\in \\mathbb{N}',
+            reason: 'Both $\\sum_{d \\mid n} 2^{\\omega(d)}$ and $n \\mapsto \\tau(n^2)$ are multiplicative and agree on all prime powers $p^k$, so they agree everywhere.',
           },
         ],
-        math: ['W(p^k) = 2^{\\omega(1)} + \\sum_{i=1}^k 2^{\\omega(p^i)} = 1 + \\sum_{i=1}^k 2^1 = 2k + 1 = \\tau(p^{2k})'],
-        note: 'Every prime power $p^i$ with $i \\ge 1$ has exactly $\\omega(p^i) = 1$ distinct prime factor, whereas $\\omega(1) = 0$. Since $n \\mapsto \\tau(n^2)$ is also multiplicative ($\\tau((mn)^2) = \\tau(m^2)\\tau(n^2)$ for coprime $m, n$), $W(n) = \\tau(n^2)$ for all $n$.',
+        math: ['\\sum_{d \\mid p^k} 2^{\\omega(d)} = 2^{\\omega(1)} + \\sum_{i=1}^k 2^{\\omega(p^i)} = 1 + \\sum_{i=1}^k 2^1 = 2k + 1 = \\tau(p^{2k})'],
+        note: 'Every prime power $p^i$ with $i \\ge 1$ has exactly $\\omega(p^i) = 1$ distinct prime factor, whereas $\\omega(1) = 0$. Since $n \\mapsto \\tau(n^2)$ is also multiplicative ($\\tau((mn)^2) = \\tau(m^2)\\tau(n^2)$ for coprime $m, n$), $\\sum_{d \\mid n} 2^{\\omega(d)} = \\tau(n^2)$ for all $n$.',
         isKeyManipulation: true,
         tag: 'two-omega',
         chips: [{ text: '$\\sum_{d \\mid n} 2^{\\omega(d)} = \\tau(n^2)$', tone: 'gold', tag: 'two-omega' }],
@@ -432,7 +420,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: 'n = 1:\\quad \\prod_{d \\mid 1} d = 1 = 1^2 \\;\\checkmark \\qquad (\\text{check } n = 1 \\text{ before comparing exponents})',
-            reason: 'Base $1$ satisfies $1^A = 1^B$ regardless of exponents, so test $n = 1$ separately first.',
+            reason: 'Base $1$ satisfies $1^{\\tau(1)/2} = 1 = 1^2$ even when the exponents differ, so test $n = 1$ separately first.',
           },
         ],
         math: ['\\prod_{d \\mid n} d = n^2 \\iff n^{\\tau(n)/2} = n^2'],
@@ -443,20 +431,20 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '2. Equate exponents for n > 1 to obtain τ(n) = 4',
         whyMove:
-          'Restrict to $n > 1$ so the exponential map $x \\mapsto n^x$ is strictly increasing; equating exponents then reduces the entire problem to classifying numbers with $\\tau(n) = 4$.',
+          'Restrict to $n > 1$ so powers of $n$ are strictly increasing with the exponent; equating exponents then reduces the entire problem to classifying numbers with $\\tau(n) = 4$.',
         lines: [
           {
             math: 'n > 1 \\implies \\left(n^{\\tau(n)/2} = n^2 \\iff \\frac{\\tau(n)}{2} = 2 \\iff \\tau(n) = 4\\right)',
-            reason: 'Injectivity of $x \\mapsto n^x$ for $n > 1$ lets us equate the exponents $\\tau(n)/2$ and $2$.',
+            reason: 'For $n > 1$, equal powers of $n$ must carry equal exponents, letting us equate $\\tau(n)/2$ and $2$.',
             highlight: true,
           },
           {
-            math: 'n = \\prod_{i=1}^r p_i^{e_i} \\implies \\prod_{i=1}^r (e_i + 1) = 4 \\qquad (e_i + 1 \\ge 2)',
+            math: 'n = \\prod_{p^e \\parallel n} p^e \\implies \\prod_{p^e \\parallel n} (e + 1) = 4 \\qquad (e + 1 \\ge 2)',
             reason: 'Substitute the prime-power formula for $\\tau(n)$ (Thm 6.2(1)) with every factor at least $2$.',
           },
         ],
-        math: ['n > 1:\\quad \\frac{\\tau(n)}{2} = 2 \\iff \\tau(n) = 4 = \\prod_{i=1}^r (e_i + 1)'],
-        note: 'Because $n > 1$, the exponential map $x \\mapsto n^x$ is strictly increasing, so exponents must match: $\\tau(n) = 4$.',
+        math: ['n > 1:\\quad \\frac{\\tau(n)}{2} = 2 \\iff \\tau(n) = 4 = \\prod_{p^e \\parallel n} (e + 1)'],
+        note: 'Because $n > 1$, powers of $n$ grow strictly with the exponent, so exponents must match: $\\tau(n) = 4$.',
         isKeyManipulation: true,
         tag: 'tau-4',
         chips: [{ text: '$\\tau(n) = 4$', tone: 'green', tag: 'tau-4' }],
@@ -467,11 +455,11 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'Factor $4$ into integers $\\ge 2$ in every possible way ($4$ and $2 \\cdot 2$); subtracting $1$ from each factor yields every admissible prime-exponent signature.',
         lines: [
           {
-            math: '4 = 4 \\implies r = 1,\\; e_1 + 1 = 4 \\implies e_1 = 3 \\implies n = p^3 \\quad (p \\text{ prime})',
+            math: '4 = 4 \\implies \\text{one prime with } e + 1 = 4 \\implies e = 3 \\implies n = p^3 \\quad (p \\text{ prime})',
             reason: 'A single factor of $4$ corresponds to one prime raised to the third power.',
           },
           {
-            math: '4 = 2 \\cdot 2 \\implies r = 2,\\; e_1 + 1 = e_2 + 1 = 2 \\implies e_1 = e_2 = 1 \\implies n = pq \\quad (p < q \\text{ primes})',
+            math: '4 = 2 \\cdot 2 \\implies \\text{two distinct primes with } e + 1 = 2 \\implies e = 1 \\implies n = pq \\quad (p < q \\text{ primes})',
             reason: 'Splitting $4 = 2 \\cdot 2$ gives two distinct primes each appearing to the first power.',
           },
           {
@@ -481,8 +469,8 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          '4 = 4 \\implies e_1 = 3 \\implies n = p^3 \\; (p \\text{ prime})',
-          '4 = 2 \\cdot 2 \\implies e_1 = e_2 = 1 \\implies n = pq \\; (p < q \\text{ distinct primes})',
+          '4 = 4 \\implies e = 3 \\implies n = p^3 \\; (p \\text{ prime})',
+          '4 = 2 \\cdot 2 \\implies \\text{both exponents equal } 1 \\implies n = pq \\; (p < q \\text{ distinct primes})',
         ],
         note: 'Thus the complete list of solutions to $\\prod_{d \\mid n} d = n^2$ is $n = 1$, every cube of a prime $p^3$ ($8, 27, 125, \\dots$), and every product of two distinct primes $pq$ ($6, 10, 14, 15, \\dots$).',
         isKeyManipulation: true,
@@ -731,7 +719,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '1. Count divisors of n² strictly below n via involution',
         whyMove:
-          'Avoid solving exponent inequalities $2^x 3^y < 2^{31} 3^{19}$ directly: the involution $d \\leftrightarrow n^2/d$ pairs every divisor of $n^2$ below $n$ with a partner above $n$, giving the exact count in one line.',
+          'Avoid testing individual exponent pairs directly: the involution $d \\leftrightarrow n^2/d$ pairs every divisor of $n^2$ below $n$ with a partner above $n$, giving the exact count in one line.',
         lines: [
           {
             math: 'd \\mid n^2,\\; d \\ne n \\implies d \\leftrightarrow \\frac{n^2}{d} \\quad (\\text{one } < n,\\; \\text{one } > n)',
@@ -759,16 +747,16 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Every proper divisor of $n$ divides $n^2$; only $d = n$ is excluded from the $\\tau(n)$ divisors of $n$.',
           },
           {
-            math: 'N = \\frac{\\tau(n^2) - 1}{2} - \\bigl(\\tau(n) - 1\\bigr) = \\frac{\\tau(n^2) + 1}{2} - \\tau(n)',
+            math: '\\bigl|\\{d \\mid n^2 : d < n,\\; d \\nmid n\\}\\bigr| = \\frac{\\tau(n^2) - 1}{2} - \\bigl(\\tau(n) - 1\\bigr) = \\frac{\\tau(n^2) + 1}{2} - \\tau(n)',
             reason: 'Subtract the proper divisors of $n$ from the divisors of $n^2$ strictly below $n$.',
             highlight: true,
           },
         ],
-        math: ['\\{d \\mid n : d < n\\} \\subseteq \\{d \\mid n^2 : d < n\\} \\implies N = \\frac{\\tau(n^2) - 1}{2} - \\bigl(\\tau(n) - 1\\bigr)'],
+        math: ['\\{d \\mid n : d < n\\} \\subseteq \\{d \\mid n^2 : d < n\\} \\implies \\bigl|\\{d \\mid n^2 : d < n,\\; d \\nmid n\\}\\bigr| = \\frac{\\tau(n^2) - 1}{2} - \\bigl(\\tau(n) - 1\\bigr)'],
         note: 'Every divisor of $n$ automatically divides $n^2$; excluding $d = n$ leaves exactly $\\tau(n) - 1$ divisors of $n$ that are strictly less than $n$.',
         isKeyManipulation: true,
         tag: 'subtract-n',
-        chips: [{ text: '$N = \\frac{\\tau(n^2)-1}{2} - (\\tau(n)-1)$', tone: 'green', tag: 'subtract-n' }],
+        chips: [{ text: 'Count $= \\frac{\\tau(n^2)-1}{2} - (\\tau(n)-1)$', tone: 'green', tag: 'subtract-n' }],
       },
       {
         label: '3. Compute τ(n) and τ(n²) for n = 2³¹ · 3¹⁹',
@@ -798,7 +786,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         label: '4. Final subtraction',
         lines: [
           {
-            math: 'N = \\frac{2457 - 1}{2} - (640 - 1) = 1228 - 639 = 589',
+            math: '\\bigl|\\{d \\mid n^2 : d < n,\\; d \\nmid n\\}\\bigr| = \\frac{2457 - 1}{2} - (640 - 1) = 1228 - 639 = 589',
             reason: 'Substitute $\\tau(n^2) = 2457$ and $\\tau(n) = 640$ into the formula from Step 2.',
             highlight: true,
           },
@@ -807,10 +795,10 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Confirm algebraically that the two-prime count collapses to $ab = 31 \\cdot 19 = 589$.',
           },
         ],
-        math: ['N = \\frac{2457 - 1}{2} - (640 - 1) = 1228 - 639 = 589'],
-        note: 'More generally, for $n = p^a q^b$ the expression simplifies to $N = \\frac{(2a+1)(2b+1)-1}{2} - ((a+1)(b+1)-1) = ab$, which matches $31 \\cdot 19 = 589$.',
+        math: ['\\bigl|\\{d \\mid n^2 : d < n,\\; d \\nmid n\\}\\bigr| = \\frac{2457 - 1}{2} - (640 - 1) = 1228 - 639 = 589'],
+        note: 'More generally, for $n = p^a q^b$ the count simplifies to $\\frac{(2a+1)(2b+1)-1}{2} - ((a+1)(b+1)-1) = ab$, which matches $31 \\cdot 19 = 589$.',
         tag: 'ans-589',
-        chips: [{ text: '$N = 589 = 31 \\cdot 19$', tone: 'red', tag: 'ans-589' }],
+        chips: [{ text: 'Count $= 589 = 31 \\cdot 19$', tone: 'red', tag: 'ans-589' }],
       },
     ],
     takeaway:
@@ -876,7 +864,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
         ],
         math: ['\\sum_{d=1}^n d \\left\\lfloor \\frac{n}{d} \\right\\rfloor \\le \\sum_{d=1}^n d \\cdot \\frac{n}{d} = \\sum_{d=1}^n n = n^2'],
-        note: 'Using the trivial bound $\\lfloor x \\rfloor \\le x$, every summand cancels $d$ cleanly to $n$, summing to $n^2$. Equality holds if and only if $n \\in \\{1, 2\\}$, and asymptotically the sum behaves like $\\frac{\\pi^2}{12}n^2 \\approx 0.822n^2$.',
+        note: 'Using the trivial bound $\\lfloor n/d \\rfloor \\le n/d$, every summand cancels $d$ cleanly to $n$, summing to $n^2$. Equality holds if and only if $n \\in \\{1, 2\\}$, and asymptotically the sum behaves like $\\frac{\\pi^2}{12}n^2 \\approx 0.822n^2$.',
         isKeyManipulation: true,
         tag: 'bound-n2',
         chips: [{ text: '$\\sum_{k=1}^n \\sigma(k) \\le n^2$', tone: 'green', tag: 'bound-n2' }],
@@ -1128,7 +1116,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Eliminate $n = 1$ first since its only positive divisor is $1$.',
           },
           {
-            math: 'n > 1 \\implies \\{1, n\\} \\subseteq D(n) \\implies 10 = \\sigma(n) \\ge n + 1 \\implies 2 \\le n \\le 9',
+            math: 'n > 1 \\implies 1 \\text{ and } n \\text{ are distinct divisors of } n \\implies 10 = \\sigma(n) \\ge n + 1 \\implies 2 \\le n \\le 9',
             reason: 'Every integer $n > 1$ has at least two distinct divisors $1$ and $n$, capping $n$ at $\\sigma(n) - 1 = 9$.',
             highlight: true,
           },
@@ -1194,16 +1182,16 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'Separate the prime $2$ from all odd primes in the factorization of $n$: because $\\sigma$ is multiplicative, testing whether $\\sigma(n)$ is odd reduces to testing the parity of each prime-power factor independently.',
         lines: [
           {
-            math: 'n = 2^a \\prod_{i=1}^r p_i^{e_i} \\qquad (a \\ge 0,\\; p_i \\text{ distinct odd primes},\\; e_i \\ge 1)',
-            reason: 'Write the canonical prime factorization of $n$ separating $2^a$ from the odd prime powers.',
+            math: 'n = 2^a \\prod_{\\substack{p^e \\parallel n \\\\ p \\text{ odd}}} p^e \\qquad (a \\ge 0,\\; e \\ge 1)',
+            reason: 'Write the canonical prime factorization of $n$ separating $2^a$ from the exact odd prime powers $p^e \\parallel n$.',
           },
           {
-            math: '\\sigma(n) = \\sigma(2^a) \\prod_{i=1}^r \\sigma(p_i^{e_i}) \\implies \\Bigl(\\sigma(n) \\text{ odd} \\iff \\sigma(2^a) \\text{ odd and every } \\sigma(p_i^{e_i}) \\text{ odd}\\Bigr)',
+            math: '\\sigma(n) = \\sigma(2^a) \\prod_{\\substack{p^e \\parallel n \\\\ p \\text{ odd}}} \\sigma(p^e) \\implies \\Bigl(\\sigma(n) \\text{ odd} \\iff \\sigma(2^a) \\text{ odd and every } \\sigma(p^e) \\text{ odd}\\Bigr)',
             reason: 'By Theorem 6.2(2), $\\sigma$ factors across prime powers, and a product of integers is odd iff every factor is odd.',
             highlight: true,
           },
         ],
-        math: ['n = 2^a \\prod_{i=1}^r p_i^{e_i} \\; (p_i \\text{ odd}) \\implies \\sigma(n) = \\sigma(2^a) \\prod_{i=1}^r \\sigma(p_i^{e_i})'],
+        math: ['n = 2^a \\prod_{\\substack{p^e \\parallel n \\\\ p \\text{ odd}}} p^e \\implies \\sigma(n) = \\sigma(2^a) \\prod_{\\substack{p^e \\parallel n \\\\ p \\text{ odd}}} \\sigma(p^e)'],
         note: 'Because $\\sigma$ is multiplicative, it factors across prime powers, and a product of integers is odd if and only if every factor is odd. This lets us test parity one prime power at a time.',
         tag: 'split-2',
         chips: [{ text: '$\\sigma(n) \\text{ odd} \\iff \\text{all factors odd}$', tone: 'blue', tag: 'split-2' }],
@@ -1211,19 +1199,19 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '2. Check parity of σ(2^a) and σ(p^e) for odd primes p',
         whyMove:
-          'Reduce each prime-power sum $\\sigma(p^e)$ modulo $2$: the even prime $2$ behaves differently from odd primes because $2^j \\equiv 0 \\pmod{2}$ for $j \\ge 1$, whereas $p^j \\equiv 1 \\pmod{2}$ for odd $p$.',
+          'Reduce each prime-power sum $\\sigma(p^e)$ modulo $2$: the even prime $2$ behaves differently from odd primes because every positive power of $2$ is even, whereas every power of an odd prime $p$ is odd.',
         lines: [
           {
             math: '\\sigma(2^a) = 1 + 2 + 4 + \\cdots + 2^a = 2^{a+1} - 1 \\equiv 1 \\pmod{2} \\qquad (\\forall a \\ge 0)',
             reason: 'For $p = 2$, $\\sigma(2^a) = 2^{a+1} - 1$ is odd for every exponent $a \\ge 0$, leaving $a$ unrestricted.',
           },
           {
-            math: 'p \\text{ odd} \\implies \\sigma(p^e) = \\sum_{j=0}^e p^j \\equiv \\sum_{j=0}^e 1 = e + 1 \\pmod{2}',
-            reason: 'Each power $p^j$ of an odd prime is odd, so the parity of $\\sigma(p^e)$ matches the parity of its term count $e + 1$.',
+            math: 'p \\text{ odd} \\implies \\sigma(p^e) = 1 + p + p^2 + \\cdots + p^e \\equiv 1 + 1 + \\cdots + 1 = e + 1 \\pmod{2}',
+            reason: 'Each power of an odd prime $p$ is odd, so the parity of $\\sigma(p^e)$ matches the parity of its term count $e + 1$.',
           },
           {
-            math: '\\sigma(p_i^{e_i}) \\text{ odd} \\iff e_i + 1 \\equiv 1 \\pmod{2} \\iff 2 \\mid e_i \\quad (\\forall i)',
-            reason: 'Hence $\\sigma(n)$ is odd if and only if every odd prime exponent $e_i$ is even while $a$ is arbitrary.',
+            math: '\\sigma(p^e) \\text{ odd} \\iff e + 1 \\equiv 1 \\pmod{2} \\iff 2 \\mid e \\quad (\\text{for every odd } p^e \\parallel n)',
+            reason: 'Hence $\\sigma(n)$ is odd if and only if every odd prime exponent $e$ is even while $a$ is arbitrary.',
             highlight: true,
           },
         ],
@@ -1231,23 +1219,23 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           '\\sigma(2^a) = 2^{a+1} - 1 \\equiv 1 \\pmod{2} \\quad (\\text{always odd for every } a \\ge 0)',
           '\\sigma(p^e) = 1 + p + p^2 + \\cdots + p^e \\equiv e + 1 \\pmod{2} \\quad (p \\text{ odd})',
         ],
-        note: 'Thus $a = v_2(n)$ is completely unrestricted, whereas every odd prime $p_i \\mid n$ must have an even exponent $e_i = 2b_i$.',
+        note: 'Thus the exponent $a$ of $2$ in $n$ is completely unrestricted, whereas every odd prime power $p^e \\parallel n$ must carry an even exponent $e$.',
         isKeyManipulation: true,
         tag: 'parity-crit',
-        chips: [{ text: '$a \\text{ free},\\; e_i \\text{ even}$', tone: 'green', tag: 'parity-crit' }],
+        chips: [{ text: '$a \\text{ free},\\; 2 \\mid e$', tone: 'green', tag: 'parity-crit' }],
       },
       {
         label: '3. Recombine according to parity of a',
         whyMove:
-          'Group the even odd-prime exponents into a square and split the free exponent $a$ into $2c$ and $2c + 1$ to recover the two exact families $m^2$ and $2m^2$.',
+          'Group the even odd-prime exponents $e$ into a square and split the free exponent $a$ into even and odd cases to recover the two exact families $m^2$ and $2m^2$.',
         lines: [
           {
-            math: 'e_i = 2b_i \\; (\\forall i): \\qquad a = 2c \\implies n = \\left(2^c \\prod_{i=1}^r p_i^{b_i}\\right)^2 = m^2',
-            reason: 'When $a = 2c$ is even, every prime exponent of $n$ is even, making $n$ a perfect square $m^2$.',
+            math: '2 \\mid a \\implies n = \\left(2^{a/2} \\prod_{\\substack{p^e \\parallel n \\\\ p \\text{ odd}}} p^{e/2}\\right)^2 = m^2',
+            reason: 'When $a$ is even, every prime exponent of $n$ is even, making $n$ a perfect square $m^2$.',
           },
           {
-            math: 'a = 2c + 1 \\implies n = 2\\left(2^c \\prod_{i=1}^r p_i^{b_i}\\right)^2 = 2m^2',
-            reason: 'When $a = 2c + 1$ is odd, factoring out a single $2$ leaves a perfect square $m^2$.',
+            math: '2 \\nmid a \\implies n = 2\\left(2^{(a-1)/2} \\prod_{\\substack{p^e \\parallel n \\\\ p \\text{ odd}}} p^{e/2}\\right)^2 = 2m^2',
+            reason: 'When $a$ is odd, factoring out a single $2$ leaves even exponents on every prime, giving $2m^2$.',
           },
           {
             math: '\\sigma(n) \\text{ is odd} \\iff n = m^2 \\text{ or } n = 2m^2 \\text{ for some } m \\in \\mathbb{N}',
@@ -1256,7 +1244,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'a = 2c \\implies n = \\left(2^c \\prod p_i^{b_i}\\right)^2 = m^2, \\qquad a = 2c + 1 \\implies n = 2\\left(2^c \\prod p_i^{b_i}\\right)^2 = 2m^2',
+          '2 \\mid a \\implies n = \\left(2^{a/2} \\prod_{\\substack{p^e \\parallel n \\\\ p \\text{ odd}}} p^{e/2}\\right)^2 = m^2, \\qquad 2 \\nmid a \\implies n = 2\\left(2^{(a-1)/2} \\prod_{\\substack{p^e \\parallel n \\\\ p \\text{ odd}}} p^{e/2}\\right)^2 = 2m^2',
         ],
         note: 'Conversely, if $n = m^2$ or $2m^2$, every odd prime enters with an even exponent, so $\\sigma(n)$ is a product of odd numbers and hence odd.',
         isKeyManipulation: true,
@@ -1365,19 +1353,19 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '4. Part (b): Digital root n ≡ 1 (mod 9) for n > 6',
         whyMove:
-          'Because $2^6 = 64 \\equiv 1 \\pmod{9}$ has period $6$, split odd primes $p > 2$ into $p = 3$ and $p = 6q \\pm 1$ so all powers $2^{6q}$ drop out modulo $9$.',
+          'Because $2^6 = 64 \\equiv 1 \\pmod{9}$ has period $6$, split odd primes $p > 2$ into $p = 3$ and $p = 6k \\pm 1$ so all powers $2^{6k}$ drop out modulo $9$.',
         lines: [
           {
-            math: 'p = 3 \\implies n = 28 \\equiv 1 \\pmod{9}; \\qquad 2^{6q} = 64^q \\equiv 1^q = 1 \\pmod{9}',
+            math: 'p = 3 \\implies n = 28 \\equiv 1 \\pmod{9}; \\qquad 2^{6k} = 64^k \\equiv 1^k = 1 \\pmod{9}',
             reason: 'Check $p = 3$ directly and use $2^6 = 64 = 7 \\cdot 9 + 1 \\equiv 1 \\pmod{9}$ for primes $p \\ge 5$.',
           },
           {
-            math: 'p = 6q + 1 \\implies n = 2^{6q}(2 \\cdot 2^{6q} - 1) \\equiv 1(2 - 1) = 1 \\pmod{9}',
-            reason: 'Substitute $2^{6q} \\equiv 1 \\pmod{9}$ into both factors for primes $p \\equiv 1 \\pmod{6}$.',
+            math: 'p = 6k + 1 \\implies n = 2^{6k}(2 \\cdot 2^{6k} - 1) \\equiv 1(2 - 1) = 1 \\pmod{9}',
+            reason: 'Substitute $2^{6k} \\equiv 1 \\pmod{9}$ into both factors for primes $p \\equiv 1 \\pmod{6}$.',
           },
           {
-            math: 'p = 6q - 1 \\implies 2^{p-1} = 2^{6(q-1) + 4} \\equiv 16 \\equiv 7 \\pmod{9},\\; 2^p - 1 \\equiv 14 - 1 \\equiv 4 \\pmod{9}',
-            reason: 'Reduce $2^{6q-2} \\equiv 2^4 \\equiv 7$ and $2^{6q-1} - 1 \\equiv 2 \\cdot 7 - 1 \\equiv 4 \\pmod{9}$ for $p \\equiv 5 \\pmod{6}$.',
+            math: 'p = 6k - 1 \\implies 2^{p-1} = 2^{6(k-1) + 4} \\equiv 16 \\equiv 7 \\pmod{9},\\; 2^p - 1 \\equiv 14 - 1 \\equiv 4 \\pmod{9}',
+            reason: 'Reduce $2^{6k-2} \\equiv 2^4 \\equiv 7$ and $2^{6k-1} - 1 \\equiv 2 \\cdot 7 - 1 \\equiv 4 \\pmod{9}$ for $p \\equiv 5 \\pmod{6}$.',
           },
           {
             math: 'n \\equiv 7 \\cdot 4 = 28 \\equiv 1 \\pmod{9} \\implies \\text{digital root}(n) = 1 \\quad (\\forall \\text{ even perfect } n > 6)',
@@ -1386,10 +1374,10 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'p > 2 \\text{ prime} \\implies p = 3 \\text{ or } p = 6q \\pm 1, \\qquad 2^{6q} = 64^q \\equiv 1 \\pmod{9}',
-          'p = 6q+1: n \\equiv 1(2-1) = 1 \\pmod{9}; \\qquad p = 6q-1: n \\equiv 7(5-1) = 28 \\equiv 1 \\pmod{9}',
+          'p > 2 \\text{ prime} \\implies p = 3 \\text{ or } p = 6k \\pm 1, \\qquad 2^{6k} = 64^k \\equiv 1 \\pmod{9}',
+          'p = 6k+1: n \\equiv 1(2-1) = 1 \\pmod{9}; \\qquad p = 6k-1: n \\equiv 7(5-1) = 28 \\equiv 1 \\pmod{9}',
         ],
-        note: 'For $p = 3$, we have $n = 28 \\equiv 1 \\pmod{9}$. For $p = 6q + 1$, $2^{p-1} = 2^{6q} \\equiv 1 \\pmod{9}$ and $2^p - 1 \\equiv 1 \\pmod{9}$, so $n \\equiv 1 \\pmod{9}$.\n\nFor $p = 6q - 1$, $2^{p-1} = 2^{6q-2} \\equiv 2^4 = 16 \\equiv 7 \\pmod{9}$ and $2^p - 1 \\equiv 14 - 1 \\equiv 4 \\pmod{9}$, giving $n \\equiv 7 \\cdot 4 = 28 \\equiv 1 \\pmod{9}$. Thus every even perfect number $n > 6$ has digital root $1$.',
+        note: 'For $p = 3$, we have $n = 28 \\equiv 1 \\pmod{9}$. For $p = 6k + 1$, $2^{p-1} = 2^{6k} \\equiv 1 \\pmod{9}$ and $2^p - 1 \\equiv 1 \\pmod{9}$, so $n \\equiv 1 \\pmod{9}$.\n\nFor $p = 6k - 1$, $2^{p-1} = 2^{6k-2} \\equiv 2^4 = 16 \\equiv 7 \\pmod{9}$ and $2^p - 1 \\equiv 14 - 1 \\equiv 4 \\pmod{9}$, giving $n \\equiv 7 \\cdot 4 = 28 \\equiv 1 \\pmod{9}$. Thus every even perfect number $n > 6$ has digital root $1$.',
         isKeyManipulation: true,
         tag: 'mod-9',
         chips: [{ text: '$n > 6 \\implies n \\equiv 1 \\pmod{9}$', tone: 'violet', tag: 'mod-9' }],
@@ -1544,10 +1532,10 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'p \\ge 5 \\implies p^2 + 11 \\ge 25 + 11 = 36 > 12',
-            reason: 'Confirm that $p^2 + 11$ is strictly larger than $12$, so it is a fresh divisor outside $D(12)$.',
+            reason: 'Confirm that $p^2 + 11$ is strictly larger than $12$, so it is a fresh divisor outside the six divisors of $12$.',
           },
           {
-            math: '12 \\mid (p^2 + 11) \\implies \\{1, 2, 3, 4, 6, 12, p^2 + 11\\} \\subseteq D(p^2 + 11) \\implies \\tau(p^2 + 11) \\ge \\tau(12) + 1 = 7 > 6',
+            math: '12 \\mid (p^2 + 11) \\implies 1, 2, 3, 4, 6, 12, p^2 + 11 \\text{ all divide } p^2 + 11 \\implies \\tau(p^2 + 11) \\ge \\tau(12) + 1 = 7 > 6',
             reason: 'All $6$ divisors of $12$ plus $p^2 + 11$ itself yield at least $7$ distinct divisors, contradicting $\\tau = 6$.',
           },
           {
@@ -1602,7 +1590,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Higher powers $p^i$ ($i \\ge 2$) vanish since $\\mu(p^i) = 0$, while $\\mu(p) = -1$ and $\\varphi(p) = p - 1$.',
           },
           {
-            math: 'F(n) = \\prod_{p \\mid n} F(p^{v_p(n)}) = \\prod_{p \\mid n} (2 - p) \\qquad (\\text{with } F(1) = 1)',
+            math: 'F(n) = \\prod_{p^e \\parallel n} F(p^e) = \\prod_{p \\mid n} (2 - p) \\qquad (\\text{with } F(1) = 1)',
             reason: 'Multiply the prime-power factors across all distinct primes dividing $n$ (empty product $= 1$ at $n = 1$).',
             highlight: true,
           },

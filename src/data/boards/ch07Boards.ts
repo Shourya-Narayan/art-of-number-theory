@@ -63,18 +63,18 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       footer: 'Notice $x = -3.75$: stepping leftward lands at $-4$ (not $-3$), leaving rightward offset $-3.75 - (-4) = +0.25 \\in [0, 1)$.',
     },
     example: {
-      heading: 'Solve a negative floor-fractional equation by writing $x = n + f$:',
-      setupMath: '2\\lfloor x \\rfloor + 3\\{x\\} = -4.2 \\qquad (n := \\lfloor x \\rfloor \\in \\mathbb{Z},\\; f := \\{x\\} \\in [0, 1))',
+      heading: 'Solve a negative floor-fractional equation by bounding $\\{x\\} \\in [0, 1)$:',
+      setupMath: '2\\lfloor x \\rfloor + 3\\{x\\} = -4.2 \\qquad (\\lfloor x \\rfloor \\in \\mathbb{Z},\\; \\{x\\} \\in [0, 1))',
       branches: [
         {
-          pillMath: '0 \\le 3f < 3 \\implies -7.2 < 2n = -4.2 - 3f \\le -4.2 \\implies -3.6 < n \\le -2.1',
+          pillMath: '0 \\le 3\\{x\\} < 3 \\implies -7.2 < 2\\lfloor x \\rfloor = -4.2 - 3\\{x\\} \\le -4.2 \\implies -3.6 < \\lfloor x \\rfloor \\le -2.1',
           pillTone: 'blue',
-          label: 'bound $3f \\in [0, 3)$ to trap the integer $n$ inside $(-3.6, -2.1]$, leaving only $n = -3$',
+          label: 'bound $3\\{x\\} \\in [0, 3)$ to trap the integer $\\lfloor x \\rfloor$ inside $(-3.6, -2.1]$, leaving only $\\lfloor x \\rfloor = -3$',
         },
         {
-          pillMath: 'n = -3 \\implies 3f = -4.2 - 2(-3) = 1.8 \\implies f = 0.6 \\in [0, 1)',
+          pillMath: '\\lfloor x \\rfloor = -3 \\implies 3\\{x\\} = -4.2 - 2(-3) = 1.8 \\implies \\{x\\} = 0.6 \\in [0, 1)',
           pillTone: 'gold',
-          label: 'recover $f = 0.6$ and verify $x = -3 + 0.6 = -2.4$ satisfies $\\lfloor -2.4 \\rfloor = -3$ and $\\{-2.4\\} = 0.6$',
+          label: 'recover $\\{x\\} = 0.6$ and verify $x = -3 + 0.6 = -2.4$ satisfies $\\lfloor -2.4 \\rfloor = -3$ and $\\{-2.4\\} = 0.6$',
         },
       ],
       conclusion: {
@@ -98,15 +98,15 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Show $\\mathbb{R}$ partitions into disjoint unit intervals $[n, n + 1)$',
-          whyMove: 'Express the floor definition as membership in a half-open unit interval $[n, n + 1)$ so existence and uniqueness of $n$ and $f = x - n$ drop out immediately.',
+          whyMove: 'Express the floor definition as membership in a half-open unit interval $[n, n + 1)$ so existence and uniqueness of $n = \\lfloor x \\rfloor$ and $\\{x\\} = x - n$ drop out immediately.',
           lines: [
             {
-              math: 'n \\le x < n + 1 \\iff x - 1 < n \\le x \\iff x = n + f \\;\\text{ with }\\; f := x - n \\in [0, 1)',
-              reason: 'Subtracting $n$ from $n \\le x < n + 1$ converts the double inequality into $0 \\le x - n < 1$.',
+              math: '0 \\le x - n < 1 \\iff n \\le x < n + 1 \\iff x - 1 < n \\le x',
+              reason: 'Adding $n$ to $0 \\le x - n < 1$ converts $x - n \\in [0, 1)$ directly into the floor interval $n \\le x < n + 1$.',
             },
             {
-              math: 'n_1 + f_1 = n_2 + f_2 \\implies n_1 - n_2 = f_2 - f_1 \\in (-1, 1) \\cap \\mathbb{Z} = \\{0\\}',
-              reason: 'Since $f_1, f_2 \\in [0, 1)$, their difference stays strictly inside $(-1, 1)$, forcing the integer $n_1 - n_2$ to be $0$ and $f_1 = f_2$.',
+              math: 'x - 1 < n_1 < n_2 \\le x \\implies 1 \\le n_2 - n_1 < x - (x - 1) = 1 \\quad (\\text{contradiction})',
+              reason: 'Any two distinct integers in $(x - 1, x]$ differ by at least $1$, yet the half-open interval has length $1$, locking both $n = \\lfloor x \\rfloor$ and $\\{x\\} = x - n$ uniquely.',
               highlight: true,
             },
           ],
@@ -128,15 +128,15 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '3. Verify leftward rounding on negative non-integers',
-          whyMove: 'Write a negative non-integer as $-k - r$ ($k \\in \\mathbb{Z}_{\\ge 0}$, $0 < r < 1$) and shift $-r$ into $[0, 1)$ by borrowing $1$ from $-k$.',
+          whyMove: 'For a negative non-integer $x < 0$, write $-x = \\lfloor -x \\rfloor + \\{-x\\}$ (the integer and decimal parts of $|x|$), negate it, and borrow $1$ so the residual lands in $(0, 1)$.',
           lines: [
             {
-              math: 'x = -k - r \\; (0 < r < 1) \\implies x = (-k - 1) + (1 - r) \\;\\text{ with }\\; 0 < 1 - r < 1',
-              reason: 'Borrowing $1$ turns $-r \\in (-1, 0)$ into the valid fractional part $1 - r \\in (0, 1)$.',
+              math: 'x < 0,\\; x \\notin \\mathbb{Z} \\implies x = -\\lfloor -x \\rfloor - \\{-x\\} = (-\\lfloor -x \\rfloor - 1) + (1 - \\{-x\\})',
+              reason: 'Since $0 < \\{-x\\} < 1$, borrowing $1$ turns $-\\{-x\\} \\in (-1, 0)$ into the valid fractional part $1 - \\{-x\\} \\in (0, 1)$.',
             },
             {
-              math: '\\lfloor x \\rfloor = -k - 1, \\qquad \\lceil x \\rceil = -k, \\qquad \\{x\\} = 1 - r \\in (0, 1)',
-              reason: 'By uniqueness from Step 1, $-k - 1$ is the floor and $1 - r$ is the fractional part.',
+              math: '\\lfloor x \\rfloor = -\\lfloor -x \\rfloor - 1, \\qquad \\lceil x \\rceil = -\\lfloor -x \\rfloor, \\qquad \\{x\\} = 1 - \\{-x\\} \\in (0, 1)',
+              reason: 'By uniqueness from Step 1, $-\\lfloor -x \\rfloor - 1$ is the floor (one step left of $-\\lfloor -x \\rfloor$) and $1 - \\{-x\\}$ is the fractional part.',
               highlight: true,
             },
           ],
@@ -147,8 +147,8 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       {
         id: 'q1-def71-unique',
         label: 'Why uniqueness works in equations:',
-        prompt: 'Suppose an equation simplifies to $m + \\{y\\} = 7.35$ where $m \\in \\mathbb{Z}$ and $y \\in \\mathbb{R}$. Why can you read off $m = 7$ and $\\{y\\} = 0.35$ without solving further?',
-        answer: 'Because $m \\in \\mathbb{Z}$ and $0 \\le \\{y\\} < 1$, Step 1 guarantees that $7.35 = 7 + 0.35$ is the sole representation of $7.35$ as an integer plus a number in $[0, 1)$. Hence $m = \\lfloor 7.35 \\rfloor = 7$ and $\\{y\\} = \\{7.35\\} = 0.35$.',
+        prompt: 'Suppose an equation simplifies to $n + \\{x\\} = 7.35$ where $n \\in \\mathbb{Z}$ and $x \\in \\mathbb{R}$. Why can you read off $n = 7$ and $\\{x\\} = 0.35$ without solving further?',
+        answer: 'Because $n \\in \\mathbb{Z}$ and $0 \\le \\{x\\} < 1$, Step 1 guarantees that $7.35 = 7 + 0.35$ is the sole representation of $7.35$ as an integer plus a number in $[0, 1)$. Hence $n = \\lfloor 7.35 \\rfloor = 7$ and $\\{x\\} = \\{7.35\\} = 0.35$.',
       },
     ],
     thinkPrompt: {
@@ -381,7 +381,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: '\\bigl|\\mathbb{Z} \\cap (u, v]\\bigr| = \\lfloor v \\rfloor - \\lfloor u \\rfloor', tone: 'gold' },
             { type: 'connector', text: 'gives', tone: 'accent' },
-            { type: 'pill', math: '\\#\\{k \\in [a, b] : n \\mid k\\} = \\left\\lfloor \\frac{b}{n} \\right\\rfloor - \\left\\lfloor \\frac{a - 1}{n} \\right\\rfloor', tone: 'violet' },
+            { type: 'pill', math: '\\bigl|n\\mathbb{Z} \\cap [a, b]\\bigr| = \\left\\lfloor \\frac{b}{n} \\right\\rfloor - \\left\\lfloor \\frac{a - 1}{n} \\right\\rfloor', tone: 'violet' },
           ],
         },
       ],
@@ -396,7 +396,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         { cells: ['Floor nesting ($x < 0$)', '$x = -17.3,\\; n = 4$', '$\\lfloor \\lfloor -17.3 \\rfloor / 4 \\rfloor = \\lfloor -18/4 \\rfloor = -5$', '$\\lfloor -17.3/4 \\rfloor = \\lfloor -4.325 \\rfloor = -5$', 'Both sit in $[-20, -16)$'], highlight: true },
         { cells: ['Ceiling nesting', '$x = 41.2,\\; n = 6$', '$\\lceil \\lceil 41.2 \\rceil / 6 \\rceil = \\lceil 42/6 \\rceil = 7$', '$\\lceil 41.2/6 \\rceil = \\lceil 6.867 \\rceil = 7$', 'Both sit in $(36, 42]$'] },
         { cells: ['Square-root nesting', '$x = 29.8$', '$\\lfloor \\sqrt{\\lfloor 29.8 \\rfloor} \\rfloor = \\lfloor \\sqrt{29} \\rfloor = 5$', '$\\lfloor \\sqrt{29.8} \\rfloor = \\lfloor 5.459 \\rfloor = 5$', 'Both sit in $[25, 36)$'] },
-        { cells: ['Multiples in $[a, b]$', '$9 \\mid k$ in $\\{72, \\dots, 310\\}$', '$\\lfloor 310/9 \\rfloor - \\lfloor 71/9 \\rfloor = 34 - 7 = 27$', '$8 \\cdot 9, 9 \\cdot 9, \\dots, 34 \\cdot 9$ ($27$ hits)', 'Using $a - 1 = 71$ retains $72$'], highlight: true },
+        { cells: ['Multiples in $[a, b]$', 'Multiples of $9$ in $\\{72, \\dots, 310\\}$', '$\\lfloor 310/9 \\rfloor - \\lfloor 71/9 \\rfloor = 34 - 7 = 27$', '$8 \\cdot 9, 9 \\cdot 9, \\dots, 34 \\cdot 9$ ($27$ hits)', 'Using $a - 1 = 71$ retains $72$'], highlight: true },
       ],
       footer: 'Observe the negative check: $\\lfloor -17.3 \\rfloor = -18$ still satisfies $-20 \\le -18 < -16$, so nesting collapse requires no positivity assumption on $x$.',
     },
@@ -455,7 +455,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Deduce ceiling nesting collapse by reflection duality',
-          whyMove: 'Rewrite both ceilings using $\\lceil y \\rceil = -\\lfloor -y \\rfloor$ (Thm 7.2(2)) so the floor result applies directly to $-x$.',
+          whyMove: 'Rewrite both ceilings using $\\lceil x \\rceil = -\\lfloor -x \\rfloor$ (Thm 7.2(2)) so the floor result applies directly to $-x$.',
           lines: [
             {
               math: '\\left\\lceil \\frac{\\lceil x \\rceil}{n} \\right\\rceil = -\\left\\lfloor \\frac{-\\lceil x \\rceil}{n} \\right\\rfloor = -\\left\\lfloor \\frac{\\lfloor -x \\rfloor}{n} \\right\\rfloor',
@@ -470,10 +470,10 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '3. Count integers in $(u, v]$ and multiples of $n$ in $\\{a, \\dots, b\\}$',
-          whyMove: 'Convert the strict left bound $u < m$ into an integer lower bound $\\lfloor u \\rfloor + 1 \\le m$ so the list of integers becomes a consecutive block.',
+          whyMove: 'Convert the strict left bound $u < k$ for an integer $k \\in (u, v]$ into $\\lfloor u \\rfloor + 1 \\le k$ so the integers form a consecutive block.',
           lines: [
             {
-              math: 'm \\in \\mathbb{Z} \\cap (u, v] \\iff u < m \\le v \\iff \\lfloor u \\rfloor + 1 \\le m \\le \\lfloor v \\rfloor',
+              math: 'k \\in \\mathbb{Z} \\cap (u, v] \\iff u < k \\le v \\iff \\lfloor u \\rfloor + 1 \\le k \\le \\lfloor v \\rfloor',
               reason: 'An integer exceeds $u$ iff it is at least $\\lfloor u \\rfloor + 1$, and lies at most $v$ iff it is at most $\\lfloor v \\rfloor$.',
             },
             {
@@ -587,7 +587,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Rewrite $v_p(n!)$ as a double sum of divisibility indicators',
-          whyMove: 'Break each valuation $v_p(j)$ into a sum of $1$s over all prime powers $p^k \\mid j$ so the order of summation can be inverted.',
+          whyMove: 'Break each factor’s valuation $v_p(j)$ ($1 \\le j \\le n$) into a sum of $1$s over all prime powers $p^k \\mid j$ so the order of summation can be inverted.',
           lines: [
             {
               math: 'v_p(n!) = v_p\\!\\left(\\prod_{j=1}^{n} j\\right) = \\sum_{j=1}^{n} v_p(j)',
@@ -595,7 +595,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'v_p(j) = \\#\\{k \\ge 1 : p^k \\mid j\\} = \\sum_{\\substack{k \\ge 1 \\\\ p^k \\mid j}} 1 \\implies v_p(n!) = \\sum_{j=1}^{n} \\sum_{\\substack{k \\ge 1 \\\\ p^k \\mid j}} 1',
-              reason: 'If $p^e \\parallel j$, then $p^k \\mid j$ holds for $k = 1, 2, \\dots, e$, contributing $e = v_p(j)$ ones.',
+              reason: 'The condition $p^k \\mid j$ holds precisely for $k = 1, 2, \\dots, v_p(j)$, contributing $v_p(j)$ ones.',
               highlight: true,
             },
           ],
@@ -645,7 +645,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '7/lem-7.6': {
     intuition: {
       kind: 'basic',
-      text: 'Pairing $kp/q$ with its mirror image $(q - k)p/q = p - kp/q$ pulls the integer $p$ outside the floor and leaves the reflection pair $\\lfloor u \\rfloor + \\lfloor -u \\rfloor$. Whenever $kp/q$ is not an integer, the two fractional parts sum to $1$ and lower the pair to $p - 1$; whenever $q \\mid kp$, no fractional part is lost and the pair hits $p$.',
+      text: 'Pairing $kp/q$ with its mirror image $(q - k)p/q = p - kp/q$ pulls the integer $p$ outside the floor and leaves the reflection pair $\\lfloor kp/q \\rfloor + \\lfloor -kp/q \\rfloor$. Whenever $kp/q$ is not an integer, the two fractional parts sum to $1$ and lower the pair to $p - 1$; whenever $q \\mid kp$, no fractional part is lost and the pair hits $p$.',
     },
     statementFlow: {
       label: 'Rational Reflection Pair:',
@@ -719,7 +719,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'blue',
       steps: [
         {
-          heading: '1. Pull $1$ out of $(p - x)/p$ to expose $\\lfloor u \\rfloor + \\lfloor -u \\rfloor$',
+          heading: '1. Pull $1$ out of $(p - x)/p$ to expose $\\lfloor x/p \\rfloor + \\lfloor -x/p \\rfloor$',
           whyMove: 'Separate the constant integer $1$ from $-x/p$ so Theorem 7.2’s reflection identity evaluates the sum in one move.',
           lines: [
             {
@@ -728,14 +728,14 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\left\\lfloor \\frac{x}{p} \\right\\rfloor + \\left\\lfloor \\frac{p - x}{p} \\right\\rfloor = 1 + \\left\\lfloor \\frac{x}{p} \\right\\rfloor + \\left\\lfloor -\\frac{x}{p} \\right\\rfloor = \\begin{cases} 1 + 0 = 1 & x/p \\in \\mathbb{Z}, \\\\ 1 + (-1) = 0 & x/p \\notin \\mathbb{Z} \\end{cases}',
-              reason: 'Applying Thm 7.2(2) to $u = x/p$ separates integers ($0$) from non-integers ($-1$).',
+              reason: 'Applying Thm 7.2(2) directly to $x/p$ separates integers ($0$) from non-integers ($-1$).',
               highlight: true,
             },
           ],
         },
         {
           heading: '2. Pull $p$ out of $(q - k)p/q$ for positive integers $p, q$',
-          whyMove: 'Split $(q - k)p/q$ into the integer $p$ minus $kp/q$ so the same reflection identity acts on $u = kp/q$.',
+          whyMove: 'Split $(q - k)p/q$ into the integer $p$ minus $kp/q$ so the same reflection identity acts directly on $kp/q$.',
           lines: [
             {
               math: '\\frac{(q - k)p}{q} = p - \\frac{kp}{q} \\xrightarrow{\\text{Thm 7.2(1)}} \\left\\lfloor \\frac{(q - k)p}{q} \\right\\rfloor = p + \\left\\lfloor -\\frac{kp}{q} \\right\\rfloor',
@@ -743,13 +743,13 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\left\\lfloor \\frac{kp}{q} \\right\\rfloor + \\left\\lfloor \\frac{(q - k)p}{q} \\right\\rfloor = p + \\left\\lfloor \\frac{kp}{q} \\right\\rfloor + \\left\\lfloor -\\frac{kp}{q} \\right\\rfloor',
-              reason: 'The pair now equals $p$ plus the pure reflection sum of $u = kp/q$.',
+              reason: 'The pair now equals $p$ plus the pure reflection sum of $kp/q$.',
             },
           ],
         },
         {
           heading: '3. Translate $kp/q \\in \\mathbb{Z}$ into divisibility $q \\mid kp$',
-          whyMove: 'Interpret the integrality threshold in arithmetic terms so the number of jumps is controlled directly by $d = \\gcd(p, q)$.',
+          whyMove: 'Interpret the integrality threshold $kp/q \\in \\mathbb{Z}$ in arithmetic terms so the number of jumps is controlled directly by $\\gcd(p, q)$.',
           lines: [
             {
               math: '\\frac{kp}{q} \\in \\mathbb{Z} \\iff q \\mid kp \\implies \\left\\lfloor \\frac{kp}{q} \\right\\rfloor + \\left\\lfloor \\frac{(q - k)p}{q} \\right\\rfloor = \\begin{cases} p & q \\mid kp, \\\\ p - 1 & q \\nmid kp \\end{cases}',
@@ -864,15 +864,15 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Expand $F(k)$ and interchange the order of summation',
-          whyMove: 'Represent the double sum over the finite index set $S_n = \\{(d, k) \\in \\mathbb{Z}_{>0}^2 : 1 \\le k \\le n,\\; d \\mid k\\}$ so grouping by $d$ instead of $k$ preserves the exact same terms.',
+          whyMove: 'View the double sum over all divisor pairs $(d, k) \\in \\mathbb{Z}_{>0}^2$ with $1 \\le d \\le k \\le n$ and $d \\mid k$ so grouping by $d$ instead of $k$ preserves the exact same terms.',
           lines: [
             {
               math: '\\sum_{k=1}^{n} F(k) = \\sum_{k=1}^{n} \\sum_{d \\mid k} f(d) = \\sum_{\\substack{1 \\le d \\le k \\le n \\\\ d \\mid k}} f(d)',
-              reason: 'Every positive divisor $d$ of $k \\le n$ satisfies $1 \\le d \\le k \\le n$, so both sums traverse the finite set $S_n$.',
+              reason: 'Every positive divisor $d$ of $k \\le n$ satisfies $1 \\le d \\le k \\le n$, so both sums traverse the exact same finite set of pairs $(d, k)$.',
             },
             {
               math: '\\sum_{\\substack{1 \\le d \\le k \\le n \\\\ d \\mid k}} f(d) = \\sum_{d=1}^{n} f(d) \\sum_{\\substack{1 \\le k \\le n \\\\ d \\mid k}} 1',
-              reason: 'Grouping $S_n$ by fixed $d \\in \\{1, \\dots, n\\}$ pulls $f(d)$ outside the inner count of multiples $k \\le n$.',
+              reason: 'Grouping the pairs by fixed $d \\in \\{1, \\dots, n\\}$ pulls $f(d)$ outside the inner count of multiples $k \\le n$.',
               highlight: true,
             },
           ],
@@ -882,7 +882,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Invoke Lemma 7.3(2) so the inner divisibility count becomes the closed floor expression $\\lfloor n/d \\rfloor$.',
           lines: [
             {
-              math: '\\sum_{\\substack{1 \\le k \\le n \\\\ d \\mid k}} 1 = \\#\\{m \\in \\mathbb{Z}_{>0} : md \\le n\\} = \\left\\lfloor \\frac{n}{d} \\right\\rfloor',
+              math: '\\sum_{\\substack{1 \\le k \\le n \\\\ d \\mid k}} 1 = \\#\\{k \\in \\{1, \\dots, n\\} : d \\mid k\\} = \\left\\lfloor \\frac{n}{d} \\right\\rfloor',
               reason: 'By Lem 7.3(2), there are $\\lfloor n/d \\rfloor$ positive multiples of $d$ not exceeding $n$.',
             },
             {
@@ -1012,20 +1012,20 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Cancel odd powers of $\\sqrt{b}$ to prove $S_n \\in 2\\mathbb{Z}$',
-          whyMove: 'Add $(a + \\sqrt{b})^n$ and $(a - \\sqrt{b})^n$ via the Binomial Theorem so every odd index carries $1 + (-1)^k = 0$ and every surviving even index carries factor $2$.',
+          whyMove: 'Add $(a + \\sqrt{b})^n$ and $(a - \\sqrt{b})^n$ via the Binomial Theorem so every odd power of $\\sqrt{b}$ cancels and every surviving even term carries factor $2$.',
           lines: [
             {
               math: 'S_n = (a + \\sqrt{b})^n + (a - \\sqrt{b})^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} (\\sqrt{b})^k \\bigl(1 + (-1)^k\\bigr)',
               reason: 'Expanding both binomials and pairing equal indices cancels all odd powers of $\\sqrt{b}$.',
             },
             {
-              math: 'S_n = 2\\sum_{j=0}^{\\lfloor n/2 \\rfloor} \\binom{n}{2j} a^{n-2j} b^j \\in 2\\mathbb{Z}',
-              reason: 'Every surviving term has integer $b^j$ and coefficient $2$, making $S_n$ an even integer for every $n \\ge 0$.',
+              math: 'S_n = 2\\sum_{\\substack{0 \\le k \\le n \\\\ k \\text{ even}}} \\binom{n}{k} a^{n-k} b^{k/2} \\in 2\\mathbb{Z}',
+              reason: 'Every surviving even index $k$ turns $(\\sqrt{b})^k$ into the integer $b^{k/2}$ with coefficient $2$, making $S_n$ an even integer for every $n \\ge 0$.',
               highlight: true,
             },
             {
               math: '\\alpha + \\beta = 2a,\\; \\alpha\\beta = a^2 - b \\implies S_{n+2} = 2a S_{n+1} - (a^2 - b)S_n',
-              reason: 'Since $\\alpha, \\beta$ solve $t^2 - 2at + (a^2 - b) = 0$, multiplying by $\\alpha^n, \\beta^n$ and adding supplies a fast integer recurrence.',
+              reason: 'Expanding $(\\alpha + \\beta)(\\alpha^{n+1} + \\beta^{n+1}) = (\\alpha^{n+2} + \\beta^{n+2}) + \\alpha\\beta(\\alpha^n + \\beta^n)$ rearranges directly into a fast integer recurrence.',
             },
           ],
         },
@@ -1154,15 +1154,15 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Partition $[0, 1)$ into $N$ half-open subintervals of width $1/N$',
-          whyMove: 'Choose half-open intervals $[r/N, (r + 1)/N)$ so any two points in the same bin differ by strictly less than $1/N$.',
+          whyMove: 'Choose half-open bins of width $1/N$ with right endpoints excluded so any two points in the same bin differ by strictly less than $1/N$.',
           lines: [
             {
-              math: '[0, 1) = \\bigsqcup_{r=0}^{N-1} I_r, \\qquad I_r := \\left[\\frac{r}{N},\\; \\frac{r + 1}{N}\\right)',
-              reason: 'The $N$ subintervals are pairwise disjoint and cover $[0, 1)$ completely.',
+              math: '[0, 1) = \\left[0, \\frac{1}{N}\\right) \\sqcup \\left[\\frac{1}{N}, \\frac{2}{N}\\right) \\sqcup \\cdots \\sqcup \\left[\\frac{N - 1}{N}, 1\\right)',
+              reason: 'The $N$ half-open subintervals are pairwise disjoint and cover $[0, 1)$ completely.',
             },
             {
-              math: 'u, v \\in I_r \\implies \\frac{r}{N} \\le u, v < \\frac{r + 1}{N} \\implies |u - v| < \\frac{1}{N}',
-              reason: 'Because the right endpoint $(r + 1)/N$ is excluded, the distance between two points in $I_r$ is strictly smaller than $1/N$.',
+              math: '\\text{Each bin has width } \\frac{1}{N} \\text{ with right endpoint excluded} \\implies \\text{any two points inside differ by } < \\frac{1}{N}',
+              reason: 'Because the right endpoint of every bin is excluded, the distance between two points in the same bin stays strictly below $1/N$.',
               highlight: true,
             },
           ],
@@ -1173,11 +1173,11 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: '\\{0\\alpha\\},\\; \\{1\\alpha\\},\\; \\{2\\alpha\\},\\; \\dots,\\; \\{N\\alpha\\} \\in [0, 1) \\qquad (N + 1 \\text{ points})',
-              reason: 'By Def 7.1, every fractional part lies in $[0, 1)$, so each of the $N + 1$ indices falls in some $I_r$.',
+              reason: 'By Def 7.1, every fractional part lies in $[0, 1)$, so each of the $N + 1$ points falls in one of the $N$ bins.',
             },
             {
-              math: 'N + 1 > N \\xrightarrow{\\text{Pigeonhole}} \\exists\\, 0 \\le j < k \\le N,\\; \\exists\\, r:\\; \\{j\\alpha\\}, \\{k\\alpha\\} \\in I_r \\implies \\bigl|\\{k\\alpha\\} - \\{j\\alpha\\}\\bigr| < \\frac{1}{N}',
-              reason: 'Two distinct indices share a subinterval $I_r$, so Step 1 bounds the gap between their fractional parts below $1/N$.',
+              math: 'N + 1 > N \\xrightarrow{\\text{Pigeonhole}} \\exists\\, 0 \\le j < k \\le N \\text{ in the same bin} \\implies \\bigl|\\{k\\alpha\\} - \\{j\\alpha\\}\\bigr| < \\frac{1}{N}',
+              reason: 'Two distinct indices share a bin, so Step 1 bounds the gap between their fractional parts strictly below $1/N$.',
               highlight: true,
             },
           ],

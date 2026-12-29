@@ -40,9 +40,9 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           title: 'Exact Match',
           highlight: true,
           parts: [
-            { type: 'pill', math: '\\sum_{i=0}^{k} a_i b^i = \\sum_{j=0}^{h} c_j b^j', tone: 'blue' },
+            { type: 'pill', math: '\\sum_{i=0}^{k} a_i b^i = \\sum_{i=0}^{k\'} a\'_i b^i', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
-            { type: 'pill', math: 'k = h \\;\\text{ and }\\; a_i = c_i \\; (\\forall i)', tone: 'green' },
+            { type: 'pill', math: 'k = k\' \\;\\text{ and }\\; a_i = a\'_i \\; (\\forall i)', tone: 'green' },
           ],
         },
       ],
@@ -129,26 +129,26 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               highlight: true,
             },
             {
-              math: 'b^k \\le N < b^{k+1} \\;\\land\\; b^h \\le N < b^{h+1} \\implies h = k',
-              reason: 'If $h > k$, then $h \\ge k + 1$ forces $N \\ge b^h \\ge b^{k+1} > N$, a contradiction; symmetrically $k > h$ is impossible.',
+              math: 'b^k \\le N < b^{k+1} \\;\\land\\; b^{k\'} \\le N < b^{k\'+1} \\implies k\' = k',
+              reason: 'If $k\' > k$, then $k\' \\ge k + 1$ forces $N \\ge b^{k\'} \\ge b^{k+1} > N$, a contradiction; symmetrically $k > k\'$ is impossible.',
             },
           ],
         },
         {
           heading: '3. Uniqueness of every digit at the lowest mismatch',
-          whyMove: 'Cancel matching lower digits and divide by $b^r$ so the first differing digit pair must be divisible by $b$ while staying strictly narrower than $b$.',
+          whyMove: 'Cancel matching lower digits and divide by $b^{i_0}$ so the first differing digit pair must be divisible by $b$ while staying strictly narrower than $b$.',
           lines: [
             {
-              math: '\\sum_{i=0}^{k} a_i b^i = \\sum_{i=0}^{k} c_i b^i, \\qquad r := \\min\\{i : a_i \\neq c_i\\}',
-              reason: 'Assume two representations differ and pick the smallest differing index $r$ (Def 1.1).',
+              math: '\\sum_{i=0}^{k} a_i b^i = \\sum_{i=0}^{k} a\'_i b^i, \\qquad i_0 := \\min\\{i : a_i \\neq a\'_i\\}',
+              reason: 'Assume two representations differ and pick the smallest differing index $i_0$ (Def 1.1).',
             },
             {
-              math: '(a_r - c_r) b^r = \\sum_{i=r+1}^{k} (c_i - a_i) b^i \\implies a_r - c_r = b \\sum_{i=r+1}^{k} (c_i - a_i) b^{i - r - 1}',
-              reason: 'Canceling matching terms $i < r$ and dividing both sides by $b^r > 0$ proves $b \\mid (a_r - c_r)$.',
+              math: '(a_{i_0} - a\'_{i_0}) b^{i_0} = \\sum_{i=i_0+1}^{k} (a\'_i - a_i) b^i \\implies a_{i_0} - a\'_{i_0} = b \\sum_{i=i_0+1}^{k} (a\'_i - a_i) b^{i - i_0 - 1}',
+              reason: 'Canceling matching terms $i < i_0$ and dividing both sides by $b^{i_0} > 0$ proves $b \\mid (a_{i_0} - a\'_{i_0})$.',
             },
             {
-              math: '0 \\le a_r, c_r \\le b - 1 \\implies 0 < |a_r - c_r| \\le b - 1 < b \\quad (\\bot \\text{ to } b \\mid (a_r - c_r))',
-              reason: 'By Thm 1.5(f), a nonzero multiple of $b$ has magnitude at least $b$; hence no mismatch index $r$ exists.',
+              math: '0 \\le a_{i_0}, a\'_{i_0} \\le b - 1 \\implies 0 < |a_{i_0} - a\'_{i_0}| \\le b - 1 < b \\quad (\\bot \\text{ to } b \\mid (a_{i_0} - a\'_{i_0}))',
+              reason: 'By Thm 1.5(f), a nonzero multiple of $b$ has magnitude at least $b$; hence no mismatch index $i_0$ exists.',
               highlight: true,
             },
           ],
@@ -159,8 +159,8 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       {
         id: 'q1-thm31-top-down',
         label: 'Alternative uniqueness direction:',
-        prompt: 'Could Step 3 have chosen the largest differing index $s$ instead of the smallest index $r$?',
-        answer: 'Yes. If $a_s > c_s$ at the largest differing index $s$, then $b^s \\le (a_s - c_s) b^s = \\sum_{i=0}^{s-1}(c_i - a_i) b^i \\le \\sum_{i=0}^{s-1}(b - 1)b^i = b^s - 1$, giving the contradiction $b^s \\le b^s - 1$. Both top-down and bottom-up uniqueness proofs rely on the same digit bound $0 \\le a_i \\le b - 1$.',
+        prompt: 'Could Step 3 have chosen the largest differing index $i_0$ instead of the smallest one?',
+        answer: 'Yes. If $a_{i_0} > a\'_{i_0}$ at the largest differing index $i_0$, then $b^{i_0} \\le (a_{i_0} - a\'_{i_0}) b^{i_0} = \\sum_{i=0}^{i_0-1}(a\'_i - a_i) b^i \\le \\sum_{i=0}^{i_0-1}(b - 1)b^i = b^{i_0} - 1$, giving the contradiction $b^{i_0} \\le b^{i_0} - 1$. Both top-down and bottom-up uniqueness proofs rely on the same digit bound $0 \\le a_i \\le b - 1$.',
       },
     ],
     thinkPrompt: {
@@ -201,7 +201,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: '0 = (0)_b', tone: 'violet' },
             { type: 'connector', text: '&' },
-            { type: 'pill', math: 'A = 10,\\; B = 11,\\; \\dots,\\; F = 15', tone: 'blue' },
+            { type: 'pill', math: 'A = 10,\\; B = 11,\\; \\dots', tone: 'blue' },
           ],
         },
       ],
@@ -290,7 +290,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\text{Uniqueness in Thm 3.1} \\implies \\text{unique nonempty finite subset } I \\subset \\mathbb{Z}_{\\ge 0} \\text{ with } N = \\sum_{i \\in I} 2^i',
-              reason: 'Two different subsets $I \\neq J$ correspond to different binary digit vectors and therefore different integers.',
+              reason: 'Two different subsets $I \\neq I\'$ correspond to different binary digit vectors and therefore different integers.',
               highlight: true,
             },
           ],
@@ -306,15 +306,15 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     ],
     thinkPrompt: {
-      question: 'Think: why must we write an overbar in $\\overline{ab}$ when $a$ and $b$ are decimal digits, rather than writing $ab$?',
-      answer: 'In standard algebra, $ab$ means the product $a \\cdot b$, whereas $\\overline{ab}$ denotes the place-value integer $10a + b$. For $a = 3, b = 4$, we have $ab = 12$ while $\\overline{ab} = 34$.',
+      question: 'Think: why must we write an overbar in $\\overline{a_1 a_0}$ when $a_1$ and $a_0$ are decimal digits, rather than writing $a_1 a_0$?',
+      answer: 'In standard algebra, $a_1 a_0$ means the product $a_1 \\cdot a_0$, whereas $\\overline{a_1 a_0}$ denotes the place-value integer $10a_1 + a_0$. For $a_1 = 3, a_0 = 4$, we have $a_1 a_0 = 12$ while $\\overline{a_1 a_0} = 34$.',
     },
   },
 
   '3/thm-3.3': {
     intuition: {
       kind: 'basic',
-      text: 'Having $d$ digits in base $b$ means sitting inside the half-open interval $[b^{d-1}, b^d)$. Taking $\\log_b$ turns powers into exponents and translates that bracket into $d - 1 \\le \\log_b N < d$, which identifies $d - 1$ as $\\lfloor \\log_b N \\rfloor$ and pins $D_b(a^n)/n$ within $1/n$ of $\\log_b a$.',
+      text: 'Having $D = D_b(N)$ digits in base $b$ means sitting inside the half-open interval $[b^{D-1}, b^D)$. Taking $\\log_b$ turns powers into exponents and translates that bracket into $D - 1 \\le \\log_b N < D$, which identifies $D - 1$ as $\\lfloor \\log_b N \\rfloor$ and pins $D_b(a^n)/n$ within $1/n$ of $\\log_b a$.',
     },
     statementFlow: {
       label: 'Statement:',
@@ -390,18 +390,18 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Part (a): translate the base-$b$ power bracket using $\\log_b$',
-          whyMove: 'Theorem 3.1 already brackets every $(k+1)$-digit number between $b^k$ and $b^{k+1}$; taking $\\log_b$ isolates $k$ directly.',
+          whyMove: 'Theorem 3.1 already brackets every $D$-digit number between $b^{D-1}$ and $b^D$; taking $\\log_b$ isolates $D - 1$ directly.',
           lines: [
             {
-              math: 'D_b(N) = k + 1 \\iff b^k \\le N < b^{k+1}',
-              reason: 'A $(k+1)$-digit base-$b$ integer has leading term $a_k b^k$ ($a_k \\ge 1$) and maximal value $b^{k+1} - 1$ (Thm 3.1).',
+              math: 'D := D_b(N) \\iff b^{D-1} \\le N < b^D',
+              reason: 'A $D$-digit base-$b$ integer has leading digit at least $1$ and maximal value $b^D - 1$ (Thm 3.1).',
             },
             {
-              math: 'b > 1 \\implies \\log_b \\text{ is strictly increasing} \\implies k \\le \\log_b N < k + 1',
+              math: 'b > 1 \\implies \\log_b \\text{ is strictly increasing} \\implies D - 1 \\le \\log_b N < D',
               reason: 'Applying $\\log_b$ preserves both the weak left inequality and the strict right inequality.',
             },
             {
-              math: 'k \\in \\mathbb{Z},\\; k \\le \\log_b N < k + 1 \\iff k = \\lfloor \\log_b N \\rfloor \\implies D_b(N) = \\lfloor \\log_b N \\rfloor + 1',
+              math: 'D - 1 \\in \\mathbb{Z},\\; D - 1 \\le \\log_b N < D \\iff D - 1 = \\lfloor \\log_b N \\rfloor \\implies D_b(N) = \\lfloor \\log_b N \\rfloor + 1',
               reason: 'This half-open interval is the defining characterization of the floor function.',
               highlight: true,
             },
@@ -409,15 +409,15 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Part (b): trap $D_b(a^n)$ within width $1$ and squeeze',
-          whyMove: 'Replace the nonlinear floor $\\lfloor n \\log_b a \\rfloor$ by the universal linear sandwich $x - 1 < \\lfloor x \\rfloor \\le x$.',
+          whyMove: 'Replace the nonlinear floor $\\lfloor n \\log_b a \\rfloor$ by the universal unit-width floor bounds.',
           lines: [
             {
               math: 'D_b(a^n) = \\lfloor \\log_b(a^n) \\rfloor + 1 = \\lfloor n \\log_b a \\rfloor + 1',
               reason: 'Apply part (a) to $N = a^n$ and pull down the exponent $n$ via $\\log_b(a^n) = n \\log_b a$.',
             },
             {
-              math: 'x - 1 < \\lfloor x \\rfloor \\le x \\implies n \\log_b a < D_b(a^n) \\le n \\log_b a + 1',
-              reason: 'Set $x = n \\log_b a$ and add $1$ across all three sides of the floor inequality.',
+              math: 'n \\log_b a - 1 < \\lfloor n \\log_b a \\rfloor \\le n \\log_b a \\implies n \\log_b a < D_b(a^n) \\le n \\log_b a + 1',
+              reason: 'Add $1$ across all three sides of the standard floor inequality.',
             },
             {
               math: '\\log_b a < \\frac{D_b(a^n)}{n} \\le \\log_b a + \\frac{1}{n} \\xrightarrow{n \\to \\infty} \\lim_{n \\to \\infty} \\frac{D_b(a^n)}{n} = \\log_b a',
@@ -465,7 +465,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           badge: 'Terminating',
           title: 'Zero Tail',
           parts: [
-            { type: 'pill', math: '\\exists\\, N:\\; a_{-j} = 0 \\; (\\forall j > N)', tone: 'gold' },
+            { type: 'pill', math: '\\exists\\, t \\ge 0:\\; a_{-j} = 0 \\; (\\forall j > t)', tone: 'gold' },
             { type: 'connector', text: 'finite fractional string', tone: 'accent' },
           ],
         },
@@ -536,8 +536,8 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Every fractional digit satisfies $0 \\le a_{-j} \\le b - 1$ and $b^{-j} > 0$.',
             },
             {
-              math: '\\sum_{j=1}^{M} (b - 1) b^{-j} = (b - 1) \\cdot \\frac{b^{-1}(1 - b^{-M})}{1 - b^{-1}} = 1 - b^{-M} \\xrightarrow{M \\to \\infty} 1',
-              reason: 'The finite geometric sum telescopes cleanly, and $b^{-M} \\to 0$ since $b \\ge 2$.',
+              math: '\\sum_{j=1}^{k} (b - 1) b^{-j} = (b - 1) \\cdot \\frac{b^{-1}(1 - b^{-k})}{1 - b^{-1}} = 1 - b^{-k} \\xrightarrow{k \\to \\infty} 1',
+              reason: 'The finite geometric sum telescopes cleanly, and $b^{-k} \\to 0$ since $b \\ge 2$.',
               highlight: true,
             },
             {
@@ -555,7 +555,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '(0.\\overline{0110})_2 = \\frac{0\\cdot 8 + 1\\cdot 4 + 1\\cdot 2 + 0}{2^4 - 1} = \\frac{6}{15} = \\frac{2}{5} \\qquad (t = 0,\\; L = 4)',
-              reason: 'A purely periodic block of $L$ digits sums via $\\sum_{m=1}^{\\infty} b^{-mL} = 1/(b^L - 1)$.',
+              reason: 'A purely periodic block of $L$ digits sums via $\\sum_{j=1}^{\\infty} b^{-jL} = 1/(b^L - 1)$.',
               highlight: true,
             },
           ],
@@ -567,7 +567,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-def34-term-per',
         label: 'Inclusion check:',
         prompt: 'Is every terminating radix expansion also eventually periodic under Definition 3.4?',
-        answer: 'Yes. If $a_{-j} = 0$ for all $j > N$, then $a_{-(j+1)} = a_{-j} = 0$ for all $j > N$, so it satisfies the eventually periodic condition with preperiod $t = N$ and period $L = 1$ (repeating the digit $0$).',
+        answer: 'Yes. If $a_{-j} = 0$ for all $j > t$, then $a_{-(j+1)} = a_{-j} = 0$ for all $j > t$, so it satisfies the eventually periodic condition with preperiod $t$ and period $L = 1$ (repeating the digit $0$).',
       },
     ],
     thinkPrompt: {
@@ -673,23 +673,23 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Because $0 \\le b r_{j-1} < b$, its integer part is a legal base-$b$ digit and its remainder stays in $[0, 1)$.',
             },
             {
-              math: '0 \\le r_0 - \\sum_{i=1}^{j} a_{-i} b^{-i} = \\frac{r_j}{b^j} < b^{-j} \\xrightarrow{j \\to \\infty} 0',
-              reason: 'Iterating $r_{i-1} = a_{-i}/b + r_i/b$ shows the series converges to $\\{x\\}$ (and never ends in all $(b - 1)$s, else $r_t = 1$, contradicting $r_t < 1$).',
+              math: '0 \\le r_0 - \\left(\\frac{a_{-1}}{b} + \\frac{a_{-2}}{b^2} + \\dots + \\frac{a_{-j}}{b^j}\\right) = \\frac{r_j}{b^j} < b^{-j} \\xrightarrow{j \\to \\infty} 0',
+              reason: 'Iterating $r_{j-1} = (a_{-j} + r_j)/b$ shows the series converges to $\\{x\\}$ (and never ends in all $(b - 1)$s, else $r_t = 1$, contradicting $r_t < 1$).',
               highlight: true,
             },
           ],
         },
         {
           heading: '2. Part (b): non-uniqueness forces tail saturation at a $b$-adic rational',
-          whyMove: 'Compare two distinct expansions at their largest differing position $s$ and squeeze the difference against the maximal tail sum $1$.',
+          whyMove: 'Compare two distinct expansions $a_j$ and $a\'_j$ at their largest differing position $s$ and squeeze the difference against the maximal tail sum $1$.',
           lines: [
             {
-              math: 's := \\max\\{i : a_i \\neq c_i\\}, \\quad a_s > c_s \\implies 1 \\le a_s - c_s = \\sum_{j=1}^{\\infty} (c_{s-j} - a_{s-j}) b^{-j} \\le \\sum_{j=1}^{\\infty} (b - 1)b^{-j} = 1',
+              math: 's := \\max\\{j : a_j \\neq a\'_j\\}, \\quad a_s > a\'_s \\implies 1 \\le a_s - a\'_s = \\sum_{j=1}^{\\infty} (a\'_{s-j} - a_{s-j}) b^{-j} \\le \\sum_{j=1}^{\\infty} (b - 1)b^{-j} = 1',
               reason: 'Both inequalities must collapse to equality at every single term $j \\ge 1$.',
               highlight: true,
             },
             {
-              math: 'a_s - c_s = 1,\\; c_{s-j} = b - 1,\\; a_{s-j} = 0 \\; (\\forall j \\ge 1) \\implies x = \\frac{m}{b^{\\max(0, -s)}}',
+              math: 'a_s - a\'_s = 1,\\; a\'_{s-j} = b - 1,\\; a_{s-j} = 0 \\; (\\forall j \\ge 1) \\implies x = \\frac{m}{b^{\\max(0, -s)}}',
               reason: 'Hence $x$ is a positive $b$-adic rational with at most two expansions; conversely, every $m/b^t$ admits both via $\\sum_{j=1}^{\\infty}(b - 1)b^{-j} = 1$.',
             },
           ],
@@ -699,16 +699,16 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Convert periodic tails to rationals via geometric series, and in the converse track $p_j = q r_j \\equiv b^j p \\pmod q$ using Pigeonhole.',
           lines: [
             {
-              math: '\\text{Eventually periodic} \\implies \\{x\\} = \\frac{A}{b^t} + \\frac{B}{b^t(b^L - 1)} \\in \\mathbb{Q}',
-              reason: 'Summing the repeating $L$-digit block $B$ over $\\sum_{m=1}^{\\infty} b^{-mL} = 1/(b^L - 1)$ expresses $x$ as a rational number.',
+              math: '\\text{Eventually periodic} \\implies \\{x\\} = \\frac{m_1}{b^t} + \\frac{m_2}{b^t(b^L - 1)} \\in \\mathbb{Q}',
+              reason: 'Summing the repeating $L$-digit block integer $m_2$ over $\\sum_{j=1}^{\\infty} b^{-jL} = 1/(b^L - 1)$ (with preperiod integer $m_1$) expresses $x$ as a rational.',
             },
             {
               math: '\\{x\\} = \\frac{p}{q} \\; (\\gcd(p, q) = 1),\\; q = q_0 q_1 \\; (\\gcd(q_1, b) = 1),\\; p_j := q r_j \\equiv b^j p \\pmod{q}',
               reason: 'Induction on $r_j = b r_{j-1} - a_{-j}$ proves $p_j$ is the unique remainder of $b^j p$ in $\\{0, \\dots, q - 1\\}$.',
             },
             {
-              math: 'q_1 > 1 \\xrightarrow{\\text{Pigeonhole on } 1, b, \\dots, b^{q_1}} q_1 \\mid b^u(b^{v-u} - 1) \\xrightarrow{\\text{Thm 1.8(d)}} q_1 \\mid (b^{v-u} - 1)',
-              reason: 'Since $\\gcd(q_1, b^u) = 1$, Euclid’s Lemma cancels $b^u$, so a least positive $L = \\operatorname{ord}_{q_1}(b)$ exists.',
+              math: 'q_1 > 1 \\xrightarrow{\\text{Pigeonhole on } 1, b, \\dots, b^{q_1}} q_1 \\mid b^{j_1}(b^{j_2 - j_1} - 1) \\xrightarrow{\\text{Thm 1.8(d)}} q_1 \\mid (b^{j_2 - j_1} - 1)',
+              reason: 'Two powers $0 \\le j_1 < j_2 \\le q_1$ match modulo $q_1$; since $\\gcd(q_1, b^{j_1}) = 1$, Euclid’s Lemma cancels $b^{j_1}$, so a least positive $L = \\operatorname{ord}_{q_1}(b)$ exists.',
               highlight: true,
             },
           ],
@@ -719,7 +719,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'a_{-(j+L_0)} = a_{-j} \\; (\\forall j > t_0) \\iff r_{j+L_0} = r_j \\; (\\forall j \\ge t_0) \\iff q_0 q_1 \\mid b^j(b^{L_0} - 1)p',
-              reason: 'Equal remainders produce identical greedy digits, and identical tails yield equal remainders $r_j = \\sum_{i=1}^{\\infty} a_{-(j+i)} b^{-i}$.',
+              reason: 'Equal remainders produce identical greedy digits, and identical tails yield equal remainders $r_j = (0.a_{-(j+1)} a_{-(j+2)}\\dots)_b$.',
             },
             {
               math: '\\gcd(p, q_0 q_1) = \\gcd(q_0, q_1) = \\gcd(q_0, b^{L_0} - 1) = \\gcd(q_1, b^j) = 1',
@@ -762,9 +762,9 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           title: 'Polynomial Law',
           highlight: true,
           parts: [
-            { type: 'pill', math: 'u \\equiv v \\pmod{m}', tone: 'blue' },
+            { type: 'pill', math: 'u \\equiv v \\pmod{d}', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
-            { type: 'pill', math: 'P(u) \\equiv P(v) \\pmod{m}', tone: 'green' },
+            { type: 'pill', math: 'P(u) \\equiv P(v) \\pmod{d}', tone: 'green' },
           ],
         },
         {
@@ -843,21 +843,21 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'blue',
       steps: [
         {
-          heading: '1. Part (a): prove $m \\mid (u - v) \\implies m \\mid (P(u) - P(v))$',
+          heading: '1. Part (a): prove $d \\mid (u - v) \\implies d \\mid (P(u) - P(v))$',
           whyMove: 'Factor $u - v$ out of each monomial difference $u^i - v^i$ using Theorem 2.15(2), then combine linearly.',
           lines: [
             {
-              math: 'P(u) - P(v) = \\sum_{i=0}^{k} c_i (u^i - v^i) = \\sum_{i=1}^{k} c_i (u^i - v^i)',
-              reason: 'The constant terms $c_0 - c_0 = 0$ cancel cleanly.',
+              math: 'P(u) - P(v) = \\sum_{i=0}^{k} a_i (u^i - v^i) = \\sum_{i=1}^{k} a_i (u^i - v^i)',
+              reason: 'The constant terms $a_0 - a_0 = 0$ cancel cleanly.',
             },
             {
-              math: 'i \\ge 1 \\implies u^i - v^i = (u - v)\\sum_{j=0}^{i-1} u^{i-1-j} v^j \\xrightarrow{m \\mid (u - v)} m \\mid (u^i - v^i)',
-              reason: 'By Thm 2.15(2) and transitivity (Thm 1.5(d)), $m$ divides every monomial difference $u^i - v^i$.',
+              math: 'i \\ge 1 \\implies u^i - v^i = (u - v)(u^{i-1} + u^{i-2}v + \\dots + v^{i-1}) \\xrightarrow{d \\mid (u - v)} d \\mid (u^i - v^i)',
+              reason: 'By Thm 2.15(2) and transitivity (Thm 1.5(d)), $d$ divides every monomial difference $u^i - v^i$.',
               highlight: true,
             },
             {
-              math: 'c_i \\in \\mathbb{Z} \\xrightarrow{\\text{Thm 1.5(g)}} m \\mid \\sum_{i=1}^{k} c_i (u^i - v^i) = P(u) - P(v)',
-              reason: 'Any integer linear combination of multiples of $m$ is divisible by $m$.',
+              math: 'a_i \\in \\mathbb{Z} \\xrightarrow{\\text{Thm 1.5(g)}} d \\mid \\sum_{i=1}^{k} a_i (u^i - v^i) = P(u) - P(v)',
+              reason: 'Any integer linear combination of multiples of $d$ is divisible by $d$.',
             },
           ],
         },
@@ -866,11 +866,11 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'd \\mid (b - 1) \\implies N = P(b) \\equiv P(1) = \\sum_{i=0}^{k} a_i \\pmod{d}',
-              reason: 'Apply part (a) with $u = b$, $v = 1$, and $m = d$.',
+              reason: 'Apply part (a) with $u = b$ and $v = 1$.',
             },
             {
               math: 'd \\mid (b + 1) = b - (-1) \\implies N = P(b) \\equiv P(-1) = \\sum_{i=0}^{k} (-1)^i a_i \\pmod{d}',
-              reason: 'Apply part (a) with $u = b$, $v = -1$, and $m = d$ (units digit $a_0$ gets $(-1)^0 = +1$).',
+              reason: 'Apply part (a) with $u = b$ and $v = -1$ (units digit $a_0$ gets $(-1)^0 = +1$).',
               highlight: true,
             },
           ],
@@ -896,7 +896,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-thm37-nonint',
         label: 'Check the coefficient hypothesis:',
         prompt: 'Does Theorem 3.7(a) still hold if $P(x)$ has rational (non-integer) coefficients, such as $P(x) = \\frac{1}{2}x(x + 1)$?',
-        answer: 'Not blindly modulo every $m$: for $P(x) = \\frac{1}{2}x(x + 1)$ and $m = 2$, we have $0 \\equiv 2 \\pmod{2}$, yet $P(0) = 0$ while $P(2) = 3 \\equiv 1 \\pmod{2}$. Denominators sharing factors with $m$ break part (a).',
+        answer: 'Not blindly modulo every $d$: for $P(x) = \\frac{1}{2}x(x + 1)$ and $d = 2$, we have $0 \\equiv 2 \\pmod{2}$, yet $P(0) = 0$ while $P(2) = 3 \\equiv 1 \\pmod{2}$. Denominators sharing factors with $d$ break part (a).',
       },
     ],
     thinkPrompt: {
@@ -930,7 +930,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: 'R_n = \\dfrac{10^n - 1}{9}', tone: 'gold' },
             { type: 'connector', text: '&' },
-            { type: 'pill', math: '\\overline{\\underbrace{dd\\dots d}_{n}} = d \\cdot R_n', tone: 'violet' },
+            { type: 'pill', math: 'R_1 = 1,\\; R_2 = 11,\\; R_3 = 111,\\; \\dots', tone: 'violet' },
           ],
         },
         {
@@ -1009,7 +1009,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: '(b - 1) R_n^{(b)} = (b - 1)\\sum_{j=0}^{n-1} b^j = \\sum_{j=0}^{n-1} (b^{j+1} - b^j) = b^n - 1',
-              reason: 'All intermediate terms $b, b^2, \\dots, b^{n-1}$ cancel in pairs (Thm 2.15(2) with $a = b, b = 1$).',
+              reason: 'All intermediate terms $b, b^2, \\dots, b^{n-1}$ cancel in pairs (Thm 2.15(2)).',
               highlight: true,
             },
             {
@@ -1020,11 +1020,11 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Block factorization $R_{km}^{(b)} = R_m^{(b)} \\cdot R_k^{(b^m)}$',
-          whyMove: 'Group the $km$ powers of $b$ into $k$ consecutive chunks of length $m$ and factor out $R_m^{(b)}$ from every chunk.',
+          whyMove: 'Group the $km$ powers of $b$ into $k$ consecutive chunks of length $m$ and factor $R_m^{(b)}$ out of the closed form.',
           lines: [
             {
-              math: 'R_{km}^{(b)} = \\sum_{r=0}^{k-1} \\sum_{i=0}^{m-1} b^{rm + i} = \\left(\\sum_{i=0}^{m-1} b^i\\right)\\left(\\sum_{r=0}^{k-1} (b^m)^r\\right) = R_m^{(b)} \\cdot R_k^{(b^m)}',
-              reason: 'Re-indexing each position $j = rm + i$ ($0 \\le r < k, 0 \\le i < m$) separates the sum cleanly into two repunits.',
+              math: 'R_{km}^{(b)} = \\frac{(b^m)^k - 1}{b - 1} = \\frac{b^m - 1}{b - 1} \\sum_{j=0}^{k-1} (b^m)^j = R_m^{(b)} \\cdot R_k^{(b^m)}',
+              reason: 'Factoring $b^m - 1$ from $(b^m)^k - 1$ separates the repunit into $k$ blocks of length $m$.',
               highlight: true,
             },
             {
@@ -1152,11 +1152,11 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: '(b - 1)\\gcd\\!\\left(R_m^{(b)},\\; R_n^{(b)}\\right) = \\gcd\\!\\left((b - 1)R_m^{(b)},\\; (b - 1)R_n^{(b)}\\right) = \\gcd(b^m - 1,\\; b^n - 1)',
-              reason: 'By Thm 1.11 (with $k = b - 1 \\ge 1$) and Def 3.10 ($(b - 1)R_t^{(b)} = b^t - 1$).',
+              reason: 'By Thm 1.11 (scaling by $b - 1 \\ge 1$) and Def 3.10 ($(b - 1)R_n^{(b)} = b^n - 1$).',
             },
             {
               math: '\\gcd(b^m - 1,\\; b^n - 1) = b^{\\gcd(m, n)} - 1 = (b - 1) R_{\\gcd(m, n)}^{(b)}',
-              reason: 'Apply Lem 1.17 with $a = b$ and second base $1$ (since $b > 1$ and $\\gcd(b, 1) = 1$).',
+              reason: 'Apply Lem 1.17 directly to $b^m - 1$ and $b^n - 1$ (since $b > 1$ and $\\gcd(b, 1) = 1$).',
               highlight: true,
             },
             {
@@ -1167,19 +1167,19 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Deduce part (a): $R_m^{(b)} \\mid R_n^{(b)} \\iff m \\mid n$',
-          whyMove: 'Combine the block factorization (Def 3.10) for the backward direction with strict monotonicity of $t \\mapsto R_t^{(b)}$ for the forward direction.',
+          whyMove: 'Combine part (b) with strict monotonicity of $n \\mapsto R_n^{(b)}$ to prove both directions in one equivalence.',
           lines: [
             {
-              math: 'm \\mid n \\implies n = km \\xrightarrow{\\text{Def 3.10}} R_n^{(b)} = R_m^{(b)} \\sum_{r=0}^{k-1} b^{rm} \\implies R_m^{(b)} \\mid R_n^{(b)}',
-              reason: 'Grouping $km$ ones into $k$ blocks of $m$ ones exhibits the integer cofactor explicitly.',
+              math: 'R_m^{(b)} \\mid R_n^{(b)} \\iff \\gcd\\!\\left(R_m^{(b)},\\; R_n^{(b)}\\right) = R_m^{(b)} \\iff R_{\\gcd(m, n)}^{(b)} = R_m^{(b)}',
+              reason: 'A positive integer divides another iff their GCD equals the first; then substitute part (b).',
             },
             {
-              math: 'R_m^{(b)} \\mid R_n^{(b)} \\implies R_{\\gcd(m, n)}^{(b)} = \\gcd\\!\\left(R_m^{(b)},\\; R_n^{(b)}\\right) = R_m^{(b)}',
-              reason: 'By part (b) and the fact that $u \\mid v \\implies \\gcd(u, v) = u$ for positive integers.',
+              math: 'R_{n+1}^{(b)} - R_n^{(b)} = b^n > 0 \\implies R_1^{(b)} < R_2^{(b)} < R_3^{(b)} < \\dots',
+              reason: 'Because $n \\mapsto R_n^{(b)}$ is strictly increasing on $\\mathbb{Z}_{>0}$, equal outputs force equal indices.',
             },
             {
-              math: 'R_1^{(b)} < R_2^{(b)} < R_3^{(b)} < \\dots \\implies \\gcd(m, n) = m \\iff m \\mid n',
-              reason: 'Because $t \\mapsto R_t^{(b)} = \\sum_{j=0}^{t-1} b^j$ is strictly increasing on $\\mathbb{Z}_{>0}$, equal values force equal indices.',
+              math: 'R_{\\gcd(m, n)}^{(b)} = R_m^{(b)} \\iff \\gcd(m, n) = m \\iff m \\mid n',
+              reason: 'Matching the indices establishes $R_m^{(b)} \\mid R_n^{(b)} \\iff m \\mid n$ in both directions at once.',
               highlight: true,
             },
           ],
@@ -1196,7 +1196,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     ],
     thinkPrompt: {
       question: 'Think: why did we need strict monotonicity $R_1^{(b)} < R_2^{(b)} < \\dots$ in the final line of Step 2?',
-      answer: 'Knowing $R_{\\gcd(m, n)}^{(b)} = R_m^{(b)}$ equates two outputs of the function $t \\mapsto R_t^{(b)}$. To conclude that the inputs match ($\\gcd(m, n) = m$), the function must be injective, which follows immediately from $R_{t+1}^{(b)} - R_t^{(b)} = b^t > 0$.',
+      answer: 'Knowing $R_{\\gcd(m, n)}^{(b)} = R_m^{(b)}$ equates two outputs of the function $n \\mapsto R_n^{(b)}$. To conclude that the inputs match ($\\gcd(m, n) = m$), the function must be injective, which follows immediately from $R_{n+1}^{(b)} - R_n^{(b)} = b^n > 0$.',
     },
   },
 
@@ -1299,16 +1299,16 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '2. Part (b): prove $v_3(R_{3^a}) = a$ by induction, then extend to $n = 3^c u$',
-          whyMove: 'Factor $R_{3^{a+1}}/R_{3^a} = x^2 + x + 1$ with $x = 10^{3^a} = 1 + 9t$ so each tripling of the index adds one exact factor of $3$.',
+          heading: '2. Part (b): prove $v_3(R_{3^a}) = a$ by induction, then extend to $n = 3^a m$',
+          whyMove: 'Reduce $R_{3^{a+1}}/R_{3^a} = 10^{2\\cdot 3^a} + 10^{3^a} + 1$ modulo $9$ so each tripling of the index adds one exact factor of $3$.',
           lines: [
             {
-              math: 'a = 0:\\; R_1 = 1 \\implies v_3(R_1) = 0; \\qquad x := 10^{3^a} \\equiv 1 \\pmod{9} \\implies x = 1 + 9t \\; (t \\in \\mathbb{Z}_{>0})',
-              reason: 'Since $10 \\equiv 1 \\pmod 9$, raising $10$ to $3^a$ keeps $x \\equiv 1 \\pmod 9$.',
+              math: 'a = 0:\\; R_1 = 1 \\implies v_3(R_1) = 0; \\qquad 10 \\equiv 1 \\pmod{9} \\implies 10^{3^a} \\equiv 1 \\pmod{9}',
+              reason: 'Raising $10 \\equiv 1 \\pmod 9$ to any power $3^a$ keeps the residue equal to $1$ modulo $9$.',
             },
             {
-              math: '\\frac{R_{3^{a+1}}}{R_{3^a}} = x^2 + x + 1 = (1 + 9t)^2 + (1 + 9t) + 1 = 3(1 + 9t + 27t^2)',
-              reason: 'The cofactor $1 + 9t + 27t^2 \\equiv 1 \\pmod 3$ is not divisible by $3$, so $v_3(x^2 + x + 1) = 1$.',
+              math: '\\frac{R_{3^{a+1}}}{R_{3^a}} = 10^{2\\cdot 3^a} + 10^{3^a} + 1 \\equiv 1 + 1 + 1 = 3 \\pmod{9} \\implies v_3\\!\\left(\\frac{R_{3^{a+1}}}{R_{3^a}}\\right) = 1',
+              reason: 'An integer congruent to $3 \\pmod 9$ is divisible by $3$ but not by $9$, so its $3$-adic valuation equals $1$.',
               highlight: true,
             },
             {
@@ -1316,27 +1316,27 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'By induction (Thm 1.2) and additivity of $v_3$ (Thm 2.13(1)), $v_3(R_{3^a}) = a$.',
             },
             {
-              math: 'n = 3^c u \\; (3 \\nmid u),\\; y := 10^{3^c} \\equiv 1 \\pmod{3} \\implies \\frac{R_n}{R_{3^c}} = \\sum_{j=0}^{u-1} y^j \\equiv u \\not\\equiv 0 \\pmod{3}',
-              reason: 'The remaining cofactor adds zero copies of $3$, yielding $v_3(R_n) = v_3(R_{3^c}) = c = v_3(n)$.',
+              math: 'n = 3^a m \\; (3 \\nmid m) \\implies \\frac{R_n}{R_{3^a}} = 1 + 10^{3^a} + \\dots + 10^{(m-1)3^a} \\equiv m \\not\\equiv 0 \\pmod{3}',
+              reason: 'Since $10^{3^a} \\equiv 1 \\pmod 3$, the $m$-term block cofactor adds zero factors of $3$, yielding $v_3(R_n) = v_3(R_{3^a}) = a = v_3(n)$.',
               highlight: true,
             },
           ],
         },
         {
           heading: '3. Part (c): order criterion for $p \\notin \\{2, 3, 5\\}$ and general coprime $k$',
-          whyMove: 'Use Euclidean division $n = qL + r$ against $L = \\operatorname{ord}_p(10)$ to force $r = 0$, and apply Thm 3.5 to guarantee $\\operatorname{ord}_{9k}(10)$ exists.',
+          whyMove: 'Remove the denominator $9$ via $\\gcd(p, 9) = 1$, then apply Lemma 3.11 to $\\gcd(R_n, R_L)$ where $L = \\operatorname{ord}_p(10)$.',
           lines: [
             {
               math: 'p \\notin \\{2, 3, 5\\} \\implies \\gcd(p, 9) = 1 \\xrightarrow{\\text{Thm 1.8(d)}} \\bigl(p \\mid R_n \\iff p \\mid (10^n - 1)\\bigr)',
               reason: 'Since $9 R_n = 10^n - 1$ and $p$ is coprime to $9$, Euclid’s Lemma removes the denominator $9$.',
             },
             {
-              math: 'L := \\operatorname{ord}_p(10),\\; n = qL + r \\; (0 \\le r < L) \\implies 10^n - 1 = 10^r(10^{qL} - 1) + (10^r - 1)',
-              reason: 'Since $p \\mid (10^L - 1) \\mid (10^{qL} - 1)$, we have $p \\mid (10^n - 1) \\iff p \\mid (10^r - 1)$.',
+              math: 'L := \\operatorname{ord}_p(10) \\text{ is the least positive index with } p \\mid R_L; \\qquad L \\mid n \\xrightarrow{\\text{Lem 3.11(a)}} R_L \\mid R_n \\implies p \\mid R_n',
+              reason: 'For $p \\notin \\{2, 3, 5\\}$, $p \\mid R_L$ is equivalent to $p \\mid (10^L - 1)$, giving the backward direction immediately.',
             },
             {
-              math: '0 \\le r < L \\;\\land\\; p \\mid (10^r - 1) \\iff r = 0 \\iff L \\mid n',
-              reason: 'Any $0 < r < L$ with $p \\mid (10^r - 1)$ would contradict minimality of $L = \\operatorname{ord}_p(10)$.',
+              math: 'p \\mid R_n \\;\\land\\; p \\mid R_L \\implies p \\mid \\gcd(R_n, R_L) = R_{\\gcd(n, L)} \\implies \\gcd(n, L) = L \\iff L \\mid n',
+              reason: 'By Lem 3.11(b) and $1 \\le \\gcd(n, L) \\le L$, minimality of $L$ forces $\\gcd(n, L) = L$, i.e., $L \\mid n$.',
               highlight: true,
             },
             {
@@ -1356,15 +1356,15 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     ],
     thinkPrompt: {
-      question: 'Think: why did we check $x = 1 + 9t$ (modulo $9$) rather than $x = 1 + 3t$ (modulo $3$) in Step 2?',
-      answer: 'With only $x = 1 + 3t$, we get $x^2 + x + 1 = 3(1 + 3t + 3t^2)$, which already gives $v_3 = 1$. Using $x = 1 + 9t$ is even sharper and confirms immediately that $x^2 + x + 1 \\equiv 3 \\pmod{27}$, ruling out any extra factor of $3$.',
+      question: 'Think: why did we reduce $10^{2\\cdot 3^a} + 10^{3^a} + 1$ modulo $9$ rather than modulo $3$ in Step 2?',
+      answer: 'Reducing modulo $3$ gives $1 + 1 + 1 \\equiv 0 \\pmod{3}$, which only proves $v_3 \\ge 1$. Reducing modulo $9$ gives $1 + 1 + 1 \\equiv 3 \\pmod{9}$, which shows both $3 \\mid$ and $9 \\nmid$ at once, locking $v_3 = 1$ exactly.',
     },
   },
 
   '3/thm-3.13': {
     intuition: {
       kind: 'basic',
-      text: 'Instead of fixed column multipliers $1, b, b^2, b^3, \\dots$, factorial base uses growing weights $1!, 2!, 3!, 4!, \\dots$ with digit cap $0 \\le f_i \\le i$ in slot $i$. Just as $(b - 1)\\sum b^i = b^{t+1} - 1 < b^{t+1}$ secures uniqueness in base $b$, the telescoping sum $\\sum_{i=1}^t i \\cdot i! = (t + 1)! - 1 < (t + 1)!$ prevents carry collisions here.',
+      text: 'Instead of fixed decimal column weights $1, 10, 100, \\dots$, factorial base uses growing weights $1!, 2!, 3!, 4!, \\dots$ with digit cap $0 \\le f_i \\le i$ in slot $i$. Just as $99\\dots 9 = 10^m - 1 < 10^m$ secures uniqueness in base $10$, the telescoping sum $\\sum_{i=1}^m i \\cdot i! = (m + 1)! - 1 < (m + 1)!$ prevents carry collisions here.',
     },
     statementFlow: {
       label: 'Statement:',
@@ -1386,9 +1386,9 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           badge: 'Key Bound',
           title: 'Max Lower Tail',
           parts: [
-            { type: 'pill', math: '\\sum_{i=1}^{t} i \\cdot i! = (t + 1)! - 1', tone: 'violet' },
+            { type: 'pill', math: '\\sum_{i=1}^{m} i \\cdot i! = (m + 1)! - 1', tone: 'violet' },
             { type: 'connector', text: '$<$', tone: 'accent' },
-            { type: 'pill', math: '(t + 1)!', tone: 'blue' },
+            { type: 'pill', math: '(m + 1)!', tone: 'blue' },
           ],
         },
       ],
@@ -1396,15 +1396,15 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     visualLab: {
       kind: 'parallel-table',
       heading: 'Why lower factorial digits can never reach the next factorial weight',
-      caption: 'Maxing out every digit $f_i = i$ in slots $1$ through $t$ lands $1$ unit shy of $(t + 1)!$.',
-      headers: ['Slots $1, \\dots, t$', 'Maximal sum $\\sum_{i=1}^t i \\cdot i!$', 'Exact value', 'Next weight $(t + 1)!$'],
+      caption: 'Maxing out every digit $f_i = i$ in slots $1$ through $m$ lands $1$ unit shy of $(m + 1)!$.',
+      headers: ['Slots $1, \\dots, m$', 'Maximal sum $\\sum_{i=1}^m i \\cdot i!$', 'Exact value', 'Next weight $(m + 1)!$'],
       rows: [
-        { cells: ['$t = 1$', '$1 \\cdot 1!$', '$1$', '$2! = 2$'] },
-        { cells: ['$t = 2$', '$1 \\cdot 1! + 2 \\cdot 2!$', '$5$', '$3! = 6$'] },
-        { cells: ['$t = 3$', '$1 \\cdot 1! + 2 \\cdot 2! + 3 \\cdot 3!$', '$23$', '$4! = 24$'] },
-        { cells: ['$t = 4$', '$1 \\cdot 1! + 2 \\cdot 2! + 3 \\cdot 3! + 4 \\cdot 4!$', '$119$', '$5! = 120$'], highlight: true },
+        { cells: ['$m = 1$', '$1 \\cdot 1!$', '$1$', '$2! = 2$'] },
+        { cells: ['$m = 2$', '$1 \\cdot 1! + 2 \\cdot 2!$', '$5$', '$3! = 6$'] },
+        { cells: ['$m = 3$', '$1 \\cdot 1! + 2 \\cdot 2! + 3 \\cdot 3!$', '$23$', '$4! = 24$'] },
+        { cells: ['$m = 4$', '$1 \\cdot 1! + 2 \\cdot 2! + 3 \\cdot 3! + 4 \\cdot 4!$', '$119$', '$5! = 120$'], highlight: true },
       ],
-      footer: 'Every row satisfies $\\text{max lower sum} = (t + 1)! - 1 < (t + 1)!$, mirroring $99\\dots 9 = 10^t - 1 < 10^t$ in decimal.',
+      footer: 'Every row satisfies $\\text{max lower sum} = (m + 1)! - 1 < (m + 1)!$, mirroring $99\\dots 9 = 10^m - 1 < 10^m$ in decimal.',
     },
     example: {
       heading: 'Expand $N = 85$ in factorial base by greedy division:',
@@ -1446,15 +1446,15 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'N = 1:\\; 1 = 1 \\cdot 1!; \\qquad N > 1:\\; \\exists\\, m \\ge 1 \\text{ with } m! \\le N < (m + 1)!',
-              reason: 'Because $k! \\to \\infty$ strictly for $k \\ge 1$, a unique factorial interval contains $N$.',
+              reason: 'Because $m! \\to \\infty$ strictly for $m \\ge 1$, a unique factorial interval contains $N$.',
             },
             {
-              math: 'N = f_m \\cdot m! + r_m \\qquad (0 \\le r_m < m!)',
+              math: 'N = f_m \\cdot m! + N\' \\qquad (0 \\le N\' < m!)',
               reason: 'Apply the Division Algorithm (Thm 1.3) to divide $N$ by $m!$.',
             },
             {
-              math: 'm! \\le N < (m + 1)m! \\implies 1 \\le f_m \\le m; \\qquad r_m < m! \\le N',
-              reason: 'If $r_m = 0$, set $f_1 = \\dots = f_{m-1} = 0$; otherwise strong induction (Thm 1.2) expands $r_m$ in indices $\\le m - 1$.',
+              math: 'm! \\le N < (m + 1)m! \\implies 1 \\le f_m \\le m; \\qquad N\' < m! \\le N',
+              reason: 'If $N\' = 0$, set $f_1 = \\dots = f_{m-1} = 0$; otherwise strong induction (Thm 1.2) expands $N\'$ in indices $\\le m - 1$.',
               highlight: true,
             },
           ],
@@ -1468,27 +1468,27 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Elementary factorial identity valid for every $i \\ge 1$.',
             },
             {
-              math: '\\sum_{i=1}^{t} i \\cdot i! = \\sum_{i=1}^{t} \\bigl((i + 1)! - i!\\bigr) = (t + 1)! - 1! = (t + 1)! - 1 < (t + 1)!',
-              reason: 'All intermediate factorials $2!, 3!, \\dots, t!$ cancel in pairs.',
+              math: '\\sum_{i=1}^{m} i \\cdot i! = \\sum_{i=1}^{m} \\bigl((i + 1)! - i!\\bigr) = (m + 1)! - 1! = (m + 1)! - 1 < (m + 1)!',
+              reason: 'All intermediate factorials $2!, 3!, \\dots, m!$ cancel in pairs.',
               highlight: true,
             },
           ],
         },
         {
           heading: '3. Uniqueness of top index $m$ and every digit $f_i$',
-          whyMove: 'Compare two expansions at their largest differing slot $r$: one unit at slot $r$ outweighs the entire lower tail below $r$.',
+          whyMove: 'Compare two expansions $f_i$ and $f\'_i$ at their largest differing slot $i_0$: one unit at slot $i_0$ outweighs the entire lower tail below $i_0$.',
           lines: [
             {
               math: 'm! \\le f_m m! \\le N \\le \\sum_{i=1}^{m} i \\cdot i! = (m + 1)! - 1 < (m + 1)!',
               reason: 'Step 2 brackets $N$ in $[m!, (m + 1)!)$, locking the top index $m$ uniquely.',
             },
             {
-              math: 'r := \\max\\{i : f_i \\neq g_i\\}, \\quad f_r > g_r \\implies (f_r - g_r) r! = \\sum_{i=1}^{r-1} (g_i - f_i) i!',
-              reason: 'Cancel matching slots above $r$ and isolate the difference at index $r$.',
+              math: 'i_0 := \\max\\{i : f_i \\neq f\'_i\\}, \\quad f_{i_0} > f\'_{i_0} \\implies (f_{i_0} - f\'_{i_0})\\, i_0! = \\sum_{i=1}^{i_0 - 1} (f\'_i - f_i)\\, i!',
+              reason: 'Cancel matching slots above $i_0$ and isolate the difference at index $i_0$.',
             },
             {
-              math: 'r! \\le (f_r - g_r) r! \\le \\sum_{i=1}^{r-1} i \\cdot i! = r! - 1 < r! \\quad (\\bot)',
-              reason: 'By Step 2 (with empty sum $0 = 1! - 1$ when $r = 1$), the upper bound contradicts $r! \\le r! - 1$, proving $f_i = g_i$ for all $i$.',
+              math: 'i_0! \\le (f_{i_0} - f\'_{i_0})\\, i_0! \\le \\sum_{i=1}^{i_0 - 1} i \\cdot i! = i_0! - 1 < i_0! \\quad (\\bot)',
+              reason: 'By Step 2 (with empty sum $0 = 1! - 1$ when $i_0 = 1$), the upper bound contradicts $i_0! \\le i_0! - 1$, proving $f_i = f\'_i$ for all $i$.',
               highlight: true,
             },
           ],
@@ -1512,7 +1512,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '3/thm-3.14': {
     intuition: {
       kind: 'key-tip',
-      text: 'In a fixed base like $10$, fractions such as $1/3$ or $1/7$ repeat forever because $10^k$ is never divisible by $3$ or $7$. Factorial denominators $n!$ eventually absorb every positive denominator $v$ (since $v \\mid v!$), forcing the greedy expansion of every positive rational $u/v$ to terminate in finitely many terms.',
+      text: 'In a fixed base like $10$, fractions such as $1/3$ or $1/7$ repeat forever because $10^k$ is never divisible by $3$ or $7$. Factorial denominators $n!$ eventually absorb the denominator of any positive rational $q$, forcing its greedy expansion to terminate in finitely many terms.',
     },
     statementFlow: {
       label: 'Statement:',
@@ -1570,7 +1570,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       ],
       conclusion: {
         connector: 'confirm',
-        pillMath: 'v \\mid n! \\text{ governs termination length } n \\le v',
+        pillMath: '10 \\mid 5! \\text{ and } 7 \\mid 7! \\text{ govern where } q \\text{ terminates}',
         pillTone: 'green',
       },
       interactiveCheck: {
@@ -1588,20 +1588,20 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'green',
       steps: [
         {
-          heading: '1. Greedy recursion and clearing the denominator with $v!$',
-          whyMove: 'Write $q = u/v$ and multiply the partial expansion at step $v$ by $v!$ so the leftover remainder $r_v$ is forced to be an integer inside $[0, 1)$.',
+          heading: '1. Greedy recursion and clearing the denominator with $d!$',
+          whyMove: 'Pick a positive integer denominator $d$ with $d q \\in \\mathbb{Z}$ and multiply the partial expansion at step $d$ by $d!$ so the leftover remainder $r_d$ is forced to be an integer inside $[0, 1)$.',
           lines: [
             {
-              math: 'q = \\frac{u}{v} \\notin \\mathbb{Z} \\implies a_1 := \\lfloor q \\rfloor,\\; r_1 := q - a_1 \\in (0, 1)',
+              math: 'q \\notin \\mathbb{Z},\\; d q \\in \\mathbb{Z} \\; (d \\ge 2) \\implies a_1 := \\lfloor q \\rfloor,\\; r_1 := q - a_1 \\in (0, 1)',
               reason: 'If $q \\in \\mathbb{Z}_{>0}$, then $n = 1, a_1 = q$ finishes existence immediately.',
             },
             {
-              math: 'a_k := \\lfloor k r_{k-1} \\rfloor \\in \\{0, \\dots, k - 1\\}, \\quad r_k := k r_{k-1} - a_k \\in [0, 1) \\quad (k = 2, \\dots, v)',
-              reason: 'Unrolling $r_{k-1} = (a_k + r_k)/k$ gives $q = a_1 + \\sum_{k=2}^{v} \\frac{a_k}{k!} + \\frac{r_v}{v!}$.',
+              math: 'a_k := \\lfloor k r_{k-1} \\rfloor \\in \\{0, \\dots, k - 1\\}, \\quad r_k := k r_{k-1} - a_k \\in [0, 1) \\quad (k = 2, \\dots, d)',
+              reason: 'Unrolling $r_{k-1} = (a_k + r_k)/k$ gives $q = a_1 + \\sum_{k=2}^{d} \\frac{a_k}{k!} + \\frac{r_d}{d!}$.',
             },
             {
-              math: 'r_v = v! q - v!\\left(a_1 + \\sum_{k=2}^{v} \\frac{a_k}{k!}\\right) = (v - 1)! u - \\text{integer} \\in \\mathbb{Z} \\cap [0, 1) \\implies r_v = 0',
-              reason: 'Since $v \\mid v!$ and $k! \\mid v!$ for all $k \\le v$, every term becomes an integer, forcing $r_v = 0$. Trim trailing zeros.',
+              math: 'r_d = d! q - d!\\left(a_1 + \\sum_{k=2}^{d} \\frac{a_k}{k!}\\right) = (d - 1)!(d q) - \\text{integer} \\in \\mathbb{Z} \\cap [0, 1) \\implies r_d = 0',
+              reason: 'Since $d q \\in \\mathbb{Z}$ and $k! \\mid d!$ for all $k \\le d$, every term becomes an integer, forcing $r_d = 0$. Trim trailing zeros.',
               highlight: true,
             },
           ],
@@ -1612,30 +1612,30 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: '\\frac{k - 1}{k!} = \\frac{k}{k!} - \\frac{1}{k!} = \\frac{1}{(k - 1)!} - \\frac{1}{k!}',
-              reason: 'Exact rational analogue of the integer identity $i \\cdot i! = (i + 1)! - i!$ from Thm 3.13.',
+              reason: 'Exact rational analogue of the integer telescoping identity from Thm 3.13.',
             },
             {
-              math: '0 \\le \\sum_{k=j}^{N} \\frac{a_k}{k!} \\le \\sum_{k=j}^{N} \\left(\\frac{1}{(k - 1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(j - 1)!} - \\frac{1}{N!} < \\frac{1}{(j - 1)!}',
-              reason: 'Because $N$ is finite, $-1/N! < 0$ makes the inequality strict (no infinite $(k - 1)$-tail ambiguity can occur).',
+              math: '0 \\le \\sum_{k=k_0}^{n} \\frac{a_k}{k!} \\le \\sum_{k=k_0}^{n} \\left(\\frac{1}{(k - 1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(k_0 - 1)!} - \\frac{1}{n!} < \\frac{1}{(k_0 - 1)!}',
+              reason: 'Because $n$ is finite, $-1/n! < 0$ makes the inequality strict (no infinite $(k - 1)$-tail ambiguity can occur).',
               highlight: true,
             },
           ],
         },
         {
-          heading: '3. Inductively extract $a_j = b_j$ by multiplying by $j!$ and taking floors',
-          whyMove: 'After matching the first $j - 1$ coefficients, multiply by $j!$ so the entire remaining tail shrinks inside $[0, 1)$ and the floor isolates $a_j = b_j$.',
+          heading: '3. Inductively extract $a_{k_0} = a\'_{k_0}$ by multiplying by $k_0!$ and taking floors',
+          whyMove: 'After matching the first $k_0 - 1$ coefficients of two expansions $a_k$ and $a\'_k$, multiply by $k_0!$ so the remaining tail shrinks inside $[0, 1)$ and the floor isolates $a_{k_0} = a\'_{k_0}$.',
           lines: [
             {
-              math: '\\text{Pad both finite sums to length } N: \\qquad a_1 + \\sum_{k=2}^{N} \\frac{a_k}{k!} = b_1 + \\sum_{k=2}^{N} \\frac{b_k}{k!}',
-              reason: 'At $j = 2$, Step 2 puts both fractional tails inside $[0, 1)$, so taking floors locks $a_1 = \\lfloor q \\rfloor = b_1$.',
+              math: '\\text{Pad both finite sums to common length } n: \\qquad a_1 + \\sum_{k=2}^{n} \\frac{a_k}{k!} = a\'_1 + \\sum_{k=2}^{n} \\frac{a\'_k}{k!}',
+              reason: 'At $k_0 = 2$, Step 2 puts both fractional tails inside $[0, 1)$, so taking floors locks $a_1 = \\lfloor q \\rfloor = a\'_1$.',
             },
             {
-              math: 'a_j + j!\\sum_{k=j+1}^{N} \\frac{a_k}{k!} = b_j + j!\\sum_{k=j+1}^{N} \\frac{b_k}{k!}, \\qquad 0 \\le j!\\sum_{k=j+1}^{N} \\frac{a_k}{k!} < 1',
-              reason: 'After matching $a_1 = b_1, \\dots, a_{j-1} = b_{j-1}$, multiplying by $j!$ traps both tails strictly inside $[0, 1)$, forcing $a_j = b_j$.',
+              math: 'a_{k_0} + k_0!\\sum_{k=k_0+1}^{n} \\frac{a_k}{k!} = a\'_{k_0} + k_0!\\sum_{k=k_0+1}^{n} \\frac{a\'_k}{k!}, \\qquad 0 \\le k_0!\\sum_{k=k_0+1}^{n} \\frac{a_k}{k!} < 1',
+              reason: 'After matching up to $k_0 - 1$, multiplying by $k_0!$ traps both tails strictly inside $[0, 1)$, forcing $a_{k_0} = a\'_{k_0}$.',
               highlight: true,
             },
             {
-              math: '\\forall j,\\; a_j = b_j \\;\\land\\; (n = 1 \\text{ or } a_n \\neq 0) \\implies \\text{identical lengths and coefficients}',
+              math: '\\forall k,\\; a_k = a\'_k \\;\\land\\; (n = 1 \\text{ or } a_n \\neq 0) \\implies \\text{identical lengths and coefficients}',
               reason: 'Disallowing trailing zeros makes the final index $n$ unique as well.',
             },
           ],
@@ -1647,12 +1647,12 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-thm314-irrational',
         label: 'Connection to irrationality:',
         prompt: 'Why does Theorem 3.14 immediately give a classic proof that $e = \\sum_{k=0}^{\\infty} \\frac{1}{k!}$ is irrational?',
-        answer: 'For $e - 1 = 1 + \\frac{1}{2!} + \\frac{1}{3!} + \\dots$, every coefficient satisfies $a_k = 1 \\le k - 1$ for $k \\ge 2$ and never terminates. If $e = u/v$ were rational, multiplying by $v!$ would force the positive tail $v!\\sum_{k=v+1}^{\\infty} 1/k! \\in (0, 1)$ to be an integer, contradiction.',
+        answer: 'For $e - 1 = 1 + \\frac{1}{2!} + \\frac{1}{3!} + \\dots$, every coefficient satisfies $a_k = 1 \\le k - 1$ for $k \\ge 2$ and never terminates. If $e$ were rational with denominator $d$, multiplying by $d!$ would force the positive tail $d!\\sum_{k=d+1}^{\\infty} 1/k! \\in (0, 1)$ to be an integer, contradiction.',
       },
     ],
     thinkPrompt: {
       question: 'Think: why did Theorem 3.14 have zero dual-expansion ambiguity (unlike base $b$ where $0.5 = 0.4\\overline{9}$)?',
-      answer: 'Because Theorem 3.14 restricts to finite sums of length $N$. The telescoping tail bound $\\frac{1}{(j - 1)!} - \\frac{1}{N!}$ stays strictly below $\\frac{1}{(j - 1)!}$ for every finite $N$; only an infinite maximal tail $\\sum_{k=j}^{\\infty} \\frac{k - 1}{k!} = \\frac{1}{(j - 1)!}$ can tie the upper bound.',
+      answer: 'Because Theorem 3.14 restricts to finite sums of length $n$. The telescoping tail bound $\\frac{1}{(k_0 - 1)!} - \\frac{1}{n!}$ stays strictly below $\\frac{1}{(k_0 - 1)!}$ for every finite $n$; only an infinite maximal tail $\\sum_{k=k_0}^{\\infty} \\frac{k - 1}{k!} = \\frac{1}{(k_0 - 1)!}$ can tie the upper bound.',
     },
   },
 
@@ -1758,11 +1758,11 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Rewrite $F_n = F_{n+1} - F_{n-1}$ so the alternating-index sum $F_k + F_{k-2} + \\dots$ telescopes directly to $F_{k+1} - 1$.',
           lines: [
             {
-              math: 'k = 2m:\\quad F_2 + F_4 + \\dots + F_{2m} = \\sum_{j=1}^{m} (F_{2j+1} - F_{2j-1}) = F_{2m+1} - F_1 = F_{k+1} - 1',
-              reason: 'Even indices telescope using $F_1 = 1$.',
+              math: 'k \\ge 2 \\text{ even}:\\quad F_2 + F_4 + \\dots + F_k = (F_3 - F_1) + (F_5 - F_3) + \\dots + (F_{k+1} - F_{k-1}) = F_{k+1} - 1',
+              reason: 'Even indices telescope in adjacent pairs using $F_1 = 1$.',
             },
             {
-              math: 'k = 2m + 1:\\quad F_3 + F_5 + \\dots + F_{2m+1} = \\sum_{j=1}^{m} (F_{2j+2} - F_{2j}) = F_{2m+2} - F_2 = F_{k+1} - 1',
+              math: 'k \\ge 3 \\text{ odd}:\\quad F_3 + F_5 + \\dots + F_k = (F_4 - F_2) + (F_6 - F_4) + \\dots + (F_{k+1} - F_{k-1}) = F_{k+1} - 1',
               reason: 'Odd indices telescope using $F_2 = 1$. Every non-consecutive sum with top index $\\le k$ is $\\le F_{k+1} - 1 < F_{k+1}$.',
               highlight: true,
             },
@@ -1773,16 +1773,16 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Strip away shared Fibonacci terms so the two reduced sums have disjoint indices; then the larger top index alone outweighs the entire other sum.',
           lines: [
             {
-              math: '\\text{Cancel common terms} \\implies M = F_{a_1} + \\dots + F_{a_p} = F_{b_1} + \\dots + F_{b_q} > 0',
-              reason: 'Neither side can be empty since every $F_n \\ge 1$, and their largest indices $u := a_p$ and $v := b_q$ must differ.',
+              math: '\\text{Cancel common terms} \\implies N\' = \\sum_{j=1}^{r} F_{k_j} = \\sum_{j=1}^{r\'} F_{k\'_j} > 0',
+              reason: 'Neither side can be empty since every $F_n \\ge 1$, and disjoint index sets force distinct top indices $k_r \\neq k\'_{r\'}$.',
             },
             {
-              math: '\\text{Assume } u > v \\implies u \\ge v + 1 \\implies M \\ge F_u \\ge F_{v+1}',
-              reason: 'The left sum is at least its single top term $F_u \\ge F_{v+1}$.',
+              math: '\\text{Assume } k_r > k\'_{r\'} \\implies k_r \\ge k\'_{r\'} + 1 \\implies N\' \\ge F_{k_r} \\ge F_{k\'_{r\'} + 1}',
+              reason: 'The left sum is at least its single top term $F_{k_r} \\ge F_{k\'_{r\'} + 1}$.',
             },
             {
-              math: 'M = \\sum_{j=1}^{q} F_{b_j} \\le F_{v+1} - 1 < F_{v+1} \\le M \\quad (\\bot)',
-              reason: 'Step 2 bounds the right sum strictly below $F_{v+1}$, contradicting $M \\ge F_{v+1}$ and proving uniqueness.',
+              math: 'N\' = \\sum_{j=1}^{r\'} F_{k\'_j} \\le F_{k\'_{r\'} + 1} - 1 < F_{k\'_{r\'} + 1} \\le N\' \\quad (\\bot)',
+              reason: 'Step 2 bounds the right sum strictly below $F_{k\'_{r\'} + 1}$, contradicting $N\' \\ge F_{k\'_{r\'} + 1}$ and proving uniqueness.',
               highlight: true,
             },
           ],
@@ -1794,7 +1794,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-thm315-family',
         label: 'Unified Chapter 3 principle:',
         prompt: 'What single inequality links the uniqueness proofs of Base $b$ (Thm 3.1), Factorial Base (Thm 3.13), and Zeckendorf (Thm 3.15)?',
-        answer: 'In all three systems, the maximal legal tail using smaller basis weights equals the next basis weight minus $1$: $(b - 1)\\sum_{i=0}^{k-1} b^i = b^k - 1$, $\\sum_{i=1}^{t} i \\cdot i! = (t + 1)! - 1$, and $\\sum F_{k - 2j} = F_{k+1} - 1$. Staying strictly below the next weight blocks every carry ambiguity.',
+        answer: 'In all three systems, the maximal legal tail using smaller basis weights equals the next basis weight minus $1$: $(b - 1)\\sum_{i=0}^{k-1} b^i = b^k - 1$, $\\sum_{i=1}^{m} i \\cdot i! = (m + 1)! - 1$, and $\\sum F_{k - 2j} = F_{k+1} - 1$. Staying strictly below the next weight blocks every carry ambiguity.',
       },
     ],
     thinkPrompt: {

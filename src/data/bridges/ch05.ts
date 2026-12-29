@@ -35,13 +35,13 @@ export const CH05_BRIDGES: ProofItemData[] = [
         math: [
           'p \\nmid a \\implies a^{p-1} \\equiv 1 \\pmod{p}, \\qquad \\text{and for every } a \\in \\mathbb{Z}:\\; a^p \\equiv a \\pmod{p}',
         ],
-        note: 'To evaluate $a^E \\bmod p$ when $p \\nmid a$, reduce the exponent $E$ modulo $p - 1$. In practice, also watch for a smaller exponent $k$ with $a^k \\equiv \\pm 1 \\pmod{p}$, which shortens the arithmetic further.',
+        note: 'To evaluate $a^k \\bmod p$ when $p \\nmid a$, reduce the exponent $k$ modulo $p - 1$. In practice, also watch for a smaller divisor of $p - 1$ where the power already hits $\\pm 1 \\pmod{p}$, which shortens the arithmetic further.',
         tag: 'b50-flt',
-        chips: [{ text: 'Prime $p \\nmid a$: reduce $E \\bmod (p - 1)$', tone: 'blue', tag: 'b50-flt' }],
+        chips: [{ text: 'Prime $p \\nmid a$: reduce $k \\bmod (p - 1)$', tone: 'blue', tag: 'b50-flt' }],
       },
       {
         label: '2. Composite modulus n with gcd(a, n) = 1: Euler and Carmichael',
-        whyMove: 'When $n$ is composite and $\\gcd(a, n) = 1$, replace $p - 1$ with $\\varphi(n)$, or tighten it further to Carmichael’s $\\lambda(n) = \\operatorname{lcm}_i \\lambda(p_i^{e_i})$.',
+        whyMove: 'When $n$ is composite and $\\gcd(a, n) = 1$, replace $p - 1$ with $\\varphi(n)$, or tighten it further to Carmichael’s $\\lambda(n) = \\operatorname{lcm}_{p^k \\parallel n} \\lambda(p^k)$.',
         lines: [
           {
             math: '\\gcd(a, n) = 1 \\implies a^{\\varphi(n)} \\equiv 1 \\pmod{n} \\quad \\text{and sharper:} \\quad a^{\\lambda(n)} \\equiv 1 \\pmod{n}',
@@ -74,7 +74,7 @@ export const CH05_BRIDGES: ProofItemData[] = [
             reason: 'Euler’s Theorem applies safely to the coprime factor $25$.',
           },
           {
-            math: 'x \\equiv 0 \\pmod{4},\\; x \\equiv 1 \\pmod{25} \\xrightarrow{\\text{CRT}} 2^{100} \\equiv 76 \\pmod{100}',
+            math: '2^{100} \\equiv 0 \\pmod{4},\\; 2^{100} \\equiv 1 \\pmod{25} \\xrightarrow{\\text{CRT}} 2^{100} \\equiv 76 \\pmod{100}',
             reason: 'Checking multiples of $25$ plus $1$ ($1, 26, 51, 76$) lands on $76 = 4 \\cdot 19$; Lem 5.15 also yields $2^{40 + (100 \\bmod 40)} = 2^{60} \\equiv 76$.',
             highlight: true,
           },

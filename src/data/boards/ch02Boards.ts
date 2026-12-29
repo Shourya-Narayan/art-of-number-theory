@@ -23,7 +23,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: 'p \\in \\mathbb{Z},\\; p > 1', tone: 'blue' },
             { type: 'connector', text: '&' },
-            { type: 'pill', math: 'd > 0,\\; d \\mid p \\implies d \\in \\{1, p\\}', tone: 'green' },
+            { type: 'pill', math: 'a > 0,\\; a \\mid p \\implies a \\in \\{1, p\\}', tone: 'green' },
           ],
         },
         {
@@ -55,7 +55,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           tone: 'blue',
         },
         {
-          math: 'p = AB \\; (A, B > 0) \\implies \\min(A, B) = 1',
+          math: 'p = ab \\; (a, b > 0) \\implies \\min(a, b) = 1',
           label: 'If a factored expression is prime, its smaller positive factor must collapse to $1$.',
           tone: 'green',
         },
@@ -120,15 +120,15 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '2. Why $2$ is the unique even prime and how $p = AB$ forces $\\min(A, B) = 1$',
+          heading: '2. Why $2$ is the unique even prime and how $p = ab$ forces $\\min(a, b) = 1$',
           lines: [
             {
               math: 'p > 2 \\text{ even} \\implies p = 2 \\cdot \\frac{p}{2} \\quad \\left(1 < 2 < p \\;\\land\\; \\frac{p}{2} > 1\\right)',
               reason: 'So every even integer $> 2$ splits nontrivially and is composite.',
             },
             {
-              math: 'p = AB \\; (A, B \\in \\mathbb{Z}_{>0}) \\;\\land\\; p \\text{ prime} \\implies A \\in \\{1, p\\}',
-              reason: 'Since $A \\mid p$ and $A > 0$, Def 2.1 forces either $(A, B) = (1, p)$ or $(A, B) = (p, 1)$, so $\\min(A, B) = 1$.',
+              math: 'p = ab \\; (a, b \\in \\mathbb{Z}_{>0}) \\;\\land\\; p \\text{ prime} \\implies a \\in \\{1, p\\}',
+              reason: 'Since $a \\mid p$ and $a > 0$, Def 2.1 forces either $(a, b) = (1, p)$ or $(a, b) = (p, 1)$, so $\\min(a, b) = 1$.',
               highlight: true,
             },
           ],
@@ -152,7 +152,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '2/thm-2.4': {
     intuition: {
       kind: 'basic',
-      text: 'Divisors of $n$ come in complementary pairs $(d, n/d)$ straddling $\\sqrt{n}$. Both members of a pair cannot exceed $\\sqrt{n}$ at once, so any composite $n$ must have a factor $\\le \\sqrt{n}$, and the very smallest divisor $> 1$ is automatically prime.',
+      text: 'Every nontrivial divisor of a composite integer $n$ pairs with its complementary factor across $\\sqrt{n}$. Both members of a pair cannot strictly exceed $\\sqrt{n}$ at once, so $n$ must have a divisor $> 1$ at most $\\sqrt{n}$, and the smallest such divisor is automatically prime.',
     },
     statementFlow: {
       label: 'Statement:',
@@ -182,17 +182,17 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     visualLab: {
       kind: 'parallel-table',
-      heading: 'Divisor pairs of $n = 36$ mirror across $\\sqrt{36} = 6$',
-      caption: 'As the first factor climbs past $6$, the second factor drops below $6$ and simply repeats pairs already seen.',
-      headers: ['Factor $a$', 'Partner $b = 36/a$', 'Comparison with $\\sqrt{36} = 6$'],
+      heading: 'Divisor pairs $(d, n/d)$ of $n = 36$ mirror across $\\sqrt{36} = 6$',
+      caption: 'As $d$ climbs past $6$, its partner $36/d$ drops below $6$ and repeats pairs already seen.',
+      headers: ['Divisor $d$', 'Partner $36/d$', 'Comparison with $\\sqrt{36} = 6$'],
       rows: [
-        { cells: ['$2$', '$18$', '$2 < 6 < 18$ (smaller factor $\\le 6$, and $2$ is prime)'] },
-        { cells: ['$3$', '$12$', '$3 < 6 < 12$ (smaller factor $\\le 6$)'] },
-        { cells: ['$4$', '$9$', '$4 < 6 < 9$ (smaller factor $\\le 6$)'] },
+        { cells: ['$2$', '$18$', '$2 < 6 < 18$ (smaller divisor $\\le 6$, and $2$ is prime)'] },
+        { cells: ['$3$', '$12$', '$3 < 6 < 12$ (smaller divisor $\\le 6$)'] },
+        { cells: ['$4$', '$9$', '$4 < 6 < 9$ (smaller divisor $\\le 6$)'] },
         { cells: ['$6$', '$6$', '$6 = \\sqrt{36}$ (midpoint: notice why $\\le$ cannot be strict $<$)'], highlight: true },
-        { cells: ['$9, 12, 18$', '$4, 3, 2$', 'Already found above with $a$ and $b$ swapped'] },
+        { cells: ['$9, 12, 18$', '$4, 3, 2$', 'Already found above with $d$ and $36/d$ swapped'] },
       ],
-      footer: 'Because every nontrivial pair $(a, b)$ has $\\min(a, b) \\le \\sqrt{n}$, checking primes up to $\\lfloor\\sqrt{n}\\rfloor$ catches every composite number.',
+      footer: 'Because every nontrivial pair $(d, n/d)$ has $\\min(d, n/d) \\le \\sqrt{n}$, checking primes up to $\\lfloor\\sqrt{n}\\rfloor$ catches every composite number.',
     },
     example: {
       heading: 'Certify primality of',
@@ -237,12 +237,12 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Collect all divisors of $n$ strictly greater than $1$.',
             },
             {
-              math: 'n \\text{ composite} \\implies \\exists\\, a \\mid n \\text{ with } 1 < a < n \\implies a \\in S \\implies S \\neq \\varnothing',
-              reason: 'Def 2.1 supplies a proper divisor $a \\in S$.',
+              math: 'n \\text{ composite} \\implies \\exists\\, d \\mid n \\text{ with } 1 < d < n \\implies d \\in S \\implies S \\neq \\varnothing',
+              reason: 'Def 2.1 supplies a proper divisor $d \\in S$.',
             },
             {
-              math: 'p := \\min S \\implies 1 < p \\le a < n',
-              reason: 'Well-Ordering (Def 1.1) selects a least element $p \\in S$, and $p \\le a < n$.',
+              math: 'p := \\min S \\implies 1 < p \\le d < n',
+              reason: 'Well-Ordering (Def 1.1) selects a least element $p \\in S$, and $p \\le d < n$.',
               highlight: true,
             },
           ],
@@ -251,26 +251,26 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '2. Prove $p$ must be prime',
           lines: [
             {
-              math: '\\text{Suppose } p = uv \\text{ with } 1 < u < p',
-              reason: 'Assume for contradiction that $p$ is composite.',
+              math: '\\text{Suppose } p \\text{ has a proper divisor } d \\text{ with } 1 < d < p',
+              reason: 'Assume for contradiction that $p$ is composite (Def 2.1).',
             },
             {
-              math: 'u \\mid p \\;\\land\\; p \\mid n \\xrightarrow{\\text{Thm 1.5(d)}} u \\mid n \\implies u \\in S \\text{ with } u < p \\; (\\bot)',
+              math: 'd \\mid p \\;\\land\\; p \\mid n \\xrightarrow{\\text{Thm 1.5(d)}} d \\mid n \\implies d \\in S \\text{ with } d < p \\; (\\bot)',
               reason: 'Contradicts $p = \\min S$, so $p$ is prime.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '3. Compare $p$ with its cofactor $q = n/p$',
+          heading: '3. Compare $p$ with its cofactor $n/p$',
           lines: [
             {
-              math: 'n = pq; \\qquad p < n \\implies q = \\frac{n}{p} > 1 \\implies q \\in S',
-              reason: 'Because $p < n$ and $q \\mid n$, the cofactor $q$ also belongs to $S$.',
+              math: 'p \\mid n \\;\\land\\; 1 < p < n \\implies \\frac{n}{p} \\in \\mathbb{Z}_{>0},\\; \\frac{n}{p} > 1,\\; \\frac{n}{p} \\mid n \\implies \\frac{n}{p} \\in S',
+              reason: 'Because $p < n$, the complementary divisor $n/p$ also belongs to $S$.',
             },
             {
-              math: 'p = \\min S \\implies p \\le q \\implies p^2 \\le pq = n \\implies p \\le \\sqrt{n}',
-              reason: 'Multiplying $p \\le q$ by $p > 0$ gives $p^2 \\le n$, hence $p \\le \\sqrt{n}$.',
+              math: 'p = \\min S \\implies p \\le \\frac{n}{p} \\implies p^2 \\le n \\implies p \\le \\sqrt{n}',
+              reason: 'Multiplying $p \\le n/p$ by $p > 0$ gives $p^2 \\le n$, hence $p \\le \\sqrt{n}$.',
               highlight: true,
             },
           ],
@@ -287,7 +287,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     ],
     thinkPrompt: {
       question: 'Think: why must trial division test $p \\le \\sqrt{n}$ (inclusive) rather than $p < \\sqrt{n}$ (strict)?',
-      answer: 'For any prime square $n = q^2$ (such as $289 = 17^2$), the unique prime divisor is $q = \\sqrt{n}$ itself. Stopping strictly below $\\sqrt{n}$ misses $q$ and falsely calls $q^2$ prime.',
+      answer: 'For any prime square $n = p^2$ (such as $289 = 17^2$), the unique prime divisor is $p = \\sqrt{n}$ itself. Stopping strictly below $\\sqrt{n}$ misses $p$ and falsely calls $p^2$ prime.',
     },
   },
 
@@ -325,9 +325,9 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           badge: 'All Prime',
           title: 'Exact Match',
           parts: [
-            { type: 'pill', math: 'p \\mid q_1 \\cdots q_k \\; (q_i \\text{ prime})', tone: 'violet' },
+            { type: 'pill', math: 'p \\mid a_1 \\cdots a_k \\; (a_i \\text{ prime})', tone: 'violet' },
             { type: 'connector', text: 'implies', tone: 'accent' },
-            { type: 'pill', math: '\\exists\\, i:\\; p = q_i', tone: 'green' },
+            { type: 'pill', math: '\\exists\\, i:\\; p = a_i', tone: 'green' },
           ],
         },
       ],
@@ -364,14 +364,14 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       setupMath: 'p \\mid (3 \\cdot 5 \\cdot 11 \\cdot 13) \\qquad (p \\text{ prime})',
       branches: [
         {
-          pillMath: '\\exists\\, i:\\; p \\mid q_i \\in \\{3, 5, 11, 13\\}',
+          pillMath: '\\exists\\, i:\\; p \\mid a_i \\in \\{3, 5, 11, 13\\}',
           pillTone: 'blue',
           label: 'by the $k$-factor induction',
         },
         {
-          pillMath: 'p > 1 \\;\\land\\; q_i \\text{ prime} \\implies p = q_i',
+          pillMath: 'p > 1 \\;\\land\\; a_i \\text{ prime} \\implies p = a_i',
           pillTone: 'gold',
-          label: 'since the only positive divisors of $q_i$ are $1$ and $q_i$',
+          label: 'since the only positive divisors of $a_i$ are $1$ and $a_i$',
         },
       ],
       conclusion: {
@@ -402,17 +402,17 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'We only need to handle the remaining case $p \\nmid a$.',
             },
             {
-              math: 'd = \\gcd(p, a) > 0 \\implies d \\mid p \\implies d \\in \\{1, p\\}',
+              math: '\\gcd(p, a) > 0 \\;\\land\\; \\gcd(p, a) \\mid p \\implies \\gcd(p, a) \\in \\{1, p\\}',
               reason: 'Def 2.1 lists all positive divisors of the prime $p$.',
             },
             {
-              math: 'p \\nmid a \\implies d \\neq p \\implies \\gcd(p, a) = 1',
-              reason: 'Eliminating $d = p$ leaves $\\gcd(p, a) = 1$.',
+              math: 'p \\nmid a \\implies \\gcd(p, a) \\neq p \\implies \\gcd(p, a) = 1',
+              reason: 'Eliminating $p$ as a common divisor leaves $\\gcd(p, a) = 1$.',
               highlight: true,
             },
             {
               math: 'p \\mid ab \\;\\land\\; \\gcd(p, a) = 1 \\xrightarrow{\\text{Thm 1.8(d)}} p \\mid b',
-              reason: 'Explicitly: $px + ay = 1 \\implies p(bx) + (ab)y = b$, so $p \\mid \\text{LHS} \\implies p \\mid b$.',
+              reason: 'Chapter 1’s Euclid’s Lemma (proved directly from Bézout’s Identity, Thm 1.7) forces $p \\mid b$.',
               highlight: true,
             },
           ],
@@ -422,7 +422,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'k = 1:\\; p \\mid a_1 \\implies p \\mid a_1; \\qquad k \\to k + 1:\\; p \\mid a_1(a_2 \\cdots a_{k+1})',
-              reason: 'Group the last $k$ factors as one integer $B = a_2 \\cdots a_{k+1}$.',
+              reason: 'Group the last $k$ factors as a single integer product $a_2 \\cdots a_{k+1}$.',
             },
             {
               math: 'p \\mid a_1 \\;\\text{ or }\\; p \\mid (a_2 \\cdots a_{k+1}) \\xrightarrow{\\text{IH}} \\exists\\, i \\in \\{1, \\dots, k + 1\\}:\\; p \\mid a_i',
@@ -454,7 +454,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '2/thm-2.7': {
     intuition: {
       kind: 'basic',
-      text: 'Splitting any composite number $n = ab$ shrinks both factors strictly inside $\\mathbb{Z}_{>1}$, so the factor tree must stop at primes (existence). To prove two factor trees for $n$ produce the exact same primes, Lemma 2.6 matches the first prime on the left to a prime on the right so we can cancel it and shrink $n$.',
+      text: 'Splitting any composite number $n$ into two smaller factors strictly inside $\\mathbb{Z}_{>1}$ ensures the factor tree must stop at primes (existence). To prove two factor trees for $n$ produce the exact same primes, Lemma 2.6 matches the first prime on the left to a prime on the right so we can cancel it and shrink $n$.',
     },
     statementFlow: {
       label: 'Statement:',
@@ -503,7 +503,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         {
           pillMath: '\\text{cancel } 2 \\implies 2 \\cdot 3 \\cdot 5 = 5 \\cdot 3 \\cdot 2 \\; (= 30 < 60)',
           pillTone: 'gold',
-          label: 'dividing by $2$ drops to a strictly smaller integer $k = 30$',
+          label: 'dividing by $2$ drops to a strictly smaller integer $60/2 = 30$',
         },
       ],
       conclusion: {
@@ -526,31 +526,31 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'blue',
       steps: [
         {
-          heading: '1. Existence: assume a least counterexample $m > 1$',
-          whyMove: 'Any composite $m = ab$ breaks into strictly smaller pieces $1 < a, b < m$ that must already have prime factorizations.',
+          heading: '1. Existence: assume a least counterexample $n > 1$',
+          whyMove: 'Any composite $n$ splits into strictly smaller pieces $d$ and $n/d$ in $(1, n)$ that already factor into primes.',
           lines: [
             {
-              math: 'C := \\{n \\in \\mathbb{Z} : n > 1 \\text{ and } n \\text{ is not a product of primes}\\}',
-              reason: 'Assume $C \\neq \\varnothing$ and let $m = \\min C$ by Well-Ordering (Def 1.1).',
+              math: '\\text{Let } n > 1 \\text{ be the least integer that is not a product of primes}',
+              reason: 'Assume for contradiction that a counterexample exists, and pick the least one by Well-Ordering (Def 1.1).',
             },
             {
-              math: 'm \\text{ cannot be prime (1-factor product)} \\implies m = ab \\quad (1 < a, b < m)',
-              reason: 'By Def 2.1, $m$ must split into two integers strictly between $1$ and $m$.',
+              math: 'n \\text{ cannot be prime (1-factor product)} \\implies \\exists\\, d \\mid n \\text{ with } 1 < d < n',
+              reason: 'By Def 2.1, $n$ is composite and has a proper divisor $d$, so $1 < d < n$ and $1 < n/d < n$.',
             },
             {
-              math: 'a, b \\notin C \\implies a = p_1 \\cdots p_u,\\; b = q_1 \\cdots q_v \\implies m = p_1 \\cdots p_u q_1 \\cdots q_v \\; (\\bot)',
-              reason: 'Multiplying the prime factorizations of $a$ and $b$ factors $m$ into primes, so $C = \\varnothing$.',
+              math: 'd,\\; \\frac{n}{d} < n \\implies \\text{both are products of primes} \\implies n = d \\cdot \\frac{n}{d} \\text{ is a product of primes } (\\bot)',
+              reason: 'Multiplying their prime factorizations factors $n$ into primes, so no counterexample exists.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '2. Uniqueness: take the least integer $m > 1$ with two distinct factorizations',
-          whyMove: 'Match one prime across both sides with Lemma 2.6, divide it out, and contradict minimality of $m$.',
+          heading: '2. Uniqueness: take the least integer $n > 1$ with two distinct factorizations',
+          whyMove: 'Match one prime across both sides with Lemma 2.6, divide it out, and contradict minimality of $n$.',
           lines: [
             {
-              math: 'U := \\{n > 1 : n \\text{ has two distinct prime factorizations}\\}, \\qquad m = \\min U',
-              reason: 'Assume $U \\neq \\varnothing$ and write $m = p_1 p_2 \\cdots p_r = q_1 q_2 \\cdots q_s$.',
+              math: '\\text{Let } n > 1 \\text{ be minimal with two distinct factorizations } n = p_1 p_2 \\cdots p_r = q_1 q_2 \\cdots q_s',
+              reason: 'Assume for contradiction that an ambiguous integer $> 1$ exists, and pick the least one (Def 1.1).',
             },
             {
               math: 'r = 1 \\implies p_1 = q_1 \\cdots q_s \\implies s = 1 \\;\\land\\; p_1 = q_1 \\; (\\bot) \\implies r, s \\ge 2',
@@ -562,12 +562,12 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               highlight: true,
             },
             {
-              math: 'k := \\frac{m}{p_1} = p_2 \\cdots p_r = q_1 \\cdots \\widehat{q_j} \\cdots q_s \\qquad (1 < k < m)',
-              reason: 'Because $r \\ge 2$, $k \\ge p_2 > 1$ and $k < m$, so $k \\notin U$: the two factorizations of $k$ agree up to order.',
+              math: '\\frac{n}{p_1} = p_2 \\cdots p_r = q_1 \\cdots \\widehat{q_j} \\cdots q_s \\qquad \\left(1 < \\frac{n}{p_1} < n\\right)',
+              reason: 'Because $r \\ge 2$, we have $n/p_1 \\ge p_2 > 1$ and $n/p_1 < n$; by minimality of $n$, both factorizations of $n/p_1$ agree up to order.',
             },
             {
-              math: '\\text{Re-inserting } p_1 = q_j \\text{ matches both factorizations of } m \\; (\\bot) \\implies U = \\varnothing',
-              reason: 'Contradicts $m \\in U$, proving unique prime factorization for every $n > 1$.',
+              math: '\\text{Re-inserting } p_1 = q_j \\text{ matches both factorizations of } n \\; (\\bot)',
+              reason: 'Contradicts distinctness at $n$, proving unique prime factorization for every integer $> 1$.',
               highlight: true,
             },
           ],
@@ -578,8 +578,8 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       {
         id: 'q1-fta-why-r2',
         label: 'Check on Step 2:',
-        prompt: 'Why did we check $r, s \\ge 2$ before dividing by $p_1$ to get $k = m/p_1$?',
-        answer: 'To apply minimality of $m$ inside $U \\subseteq \\{n > 1\\}$, we needed $k > 1$. If $r = 1$, then $k = 1$ would fall outside the domain $n > 1$. Checking $r, s \\ge 2$ first guarantees $k = p_2 \\cdots p_r \\ge 2$.',
+        prompt: 'Why did we check $r, s \\ge 2$ before dividing by $p_1$ to inspect $n/p_1$?',
+        answer: 'To apply minimality of $n$ among integers $> 1$, we needed $n/p_1 > 1$. If $r = 1$, then $n/p_1 = 1$ would fall outside the domain $> 1$. Checking $r, s \\ge 2$ first guarantees $n/p_1 = p_2 \\cdots p_r \\ge 2$.',
       },
     ],
     thinkPrompt: {
@@ -605,15 +605,15 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             { type: 'connector', text: 'with' },
             { type: 'pill', math: 'p_1 < p_2 < \\cdots < p_k', tone: 'blue' },
             { type: 'connector', text: '&' },
-            { type: 'pill', math: 'a_i \\in \\mathbb{Z}_{>0}', tone: 'gold' },
+            { type: 'pill', math: 'a_1, \\dots, a_k \\in \\mathbb{Z}_{>0}', tone: 'gold' },
           ],
         },
         {
           badge: '$n = 1$',
           title: 'Empty Product',
           parts: [
-            { type: 'pill', math: '1 = \\prod_{i \\in \\varnothing} p_i^{a_i}', tone: 'violet' },
-            { type: 'connector', text: '($k = 0$ prime factors)', tone: 'accent' },
+            { type: 'pill', math: '1 \\text{ has } k = 0 \\text{ prime factors}', tone: 'violet' },
+            { type: 'connector', text: '(empty product)', tone: 'accent' },
           ],
         },
       ],
@@ -682,27 +682,27 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '1. Every $d = \\prod p_i^{b_i}$ with $0 \\le b_i \\le a_i$ divides $n$',
           lines: [
             {
-              math: 'q := \\prod_{i=1}^k p_i^{a_i - b_i} \\in \\mathbb{Z}_{>0} \\implies d \\cdot q = \\prod_{i=1}^k p_i^{b_i + (a_i - b_i)} = n',
-              reason: 'Since $a_i - b_i \\ge 0$ for each $i$, $q$ is a positive integer with $n = dq$, so $d \\mid n$.',
+              math: '\\prod_{i=1}^k p_i^{a_i - b_i} \\in \\mathbb{Z}_{>0} \\implies d \\cdot \\prod_{i=1}^k p_i^{a_i - b_i} = \\prod_{i=1}^k p_i^{b_i + (a_i - b_i)} = n',
+              reason: 'Since $a_i - b_i \\ge 0$ for each $i$, the complementary product is a positive integer multiplying $d$ to $n$, so $d \\mid n$.',
             },
           ],
         },
         {
           heading: '2. Conversely, any positive divisor $d \\mid n$ has only primes $p_i$ with $b_i \\le a_i$',
-          whyMove: 'Write $n = dq$, prime-factor both $d$ and $q$, and compare with $n = \\prod p_i^{a_i}$ using uniqueness in Thm 2.7.',
+          whyMove: 'Prime-factor both $d$ and its integer cofactor $n/d$, then compare multiplicities against $n = \\prod p_i^{a_i}$ using uniqueness in Thm 2.7.',
           lines: [
             {
-              math: 'd \\mid n \\implies n = dq \\quad (q \\in \\mathbb{Z}_{>0})',
+              math: 'd \\mid n \\implies \\frac{n}{d} \\in \\mathbb{Z}_{>0} \\;\\land\\; d \\cdot \\frac{n}{d} = n',
               reason: 'Definition of divisibility.',
             },
             {
-              math: '\\text{Prime factor } d \\text{ and } q \\implies \\text{multiplying gives a prime factorization of } n',
-              reason: 'By Thm 2.7, the total count of each prime in $d$ plus its count in $q$ must equal its count in $n$.',
+              math: '\\text{Prime-factor } d \\text{ and } \\frac{n}{d} \\xrightarrow{\\text{Thm 2.7}} \\text{every prime factor of } d \\text{ lies in } \\{p_1, \\dots, p_k\\}',
+              reason: 'Multiplying the prime factorizations of $d$ and $n/d$ yields a prime factorization of $n$, which by Thm 2.7 uses only $p_1, \\dots, p_k$.',
               highlight: true,
             },
             {
-              math: '\\text{For } p \\notin \\{p_1, \\dots, p_k\\}:\\; b + c = 0 \\Rightarrow b = 0; \\qquad \\text{for } p_i:\\; b_i + c_i = a_i \\Rightarrow 0 \\le b_i \\le a_i',
-              reason: 'Nonnegative counts $c_i \\ge 0$ force $d = \\prod_{i=1}^k p_i^{b_i}$ with $0 \\le b_i \\le a_i$.',
+              math: 'd = \\prod_{i=1}^k p_i^{b_i}, \\qquad b_i + (\\text{exponent of } p_i \\text{ in } n/d) = a_i \\implies 0 \\le b_i \\le a_i',
+              reason: 'Because $n/d$ has a nonnegative exponent at every $p_i$, each $b_i$ satisfies $0 \\le b_i \\le a_i$.',
               highlight: true,
             },
           ],
@@ -726,7 +726,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '2/thm-2.10': {
     intuition: {
       kind: 'key-tip',
-      text: 'Multiplying any number of integers of the form $4a + 1$ always stays of the form $4m + 1$. So if you build an odd number $N = 4Q - 1 = 4(Q - 1) + 3$, its prime factors cannot all be $4a + 1$: at least one prime factor must have the form $4k + 3$, and subtracting $4Q$ proves it cannot be on your finite list.',
+      text: 'Multiplying any integers that leave remainder $1$ upon division by $4$ always keeps remainder $1$ (and likewise for division by $6$). So multiplying any finite list of $4k + 3$ primes by $4$ and subtracting $1$ builds an odd integer of the form $4k + 3$ that cannot factor solely into $4k + 1$ primes, forcing a new $4k + 3$ prime outside the list.',
     },
     statementFlow: {
       label: 'Statement:',
@@ -754,24 +754,24 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     visualLab: {
       kind: 'parallel-table',
-      heading: 'Why $4Q - 1$ works while $4Q + 1$ fails: multiplication of odd remainders by $4$',
-      caption: 'Every odd integer has the form $4a + 1$ or $4a + 3$. Watch what happens when you multiply two of them.',
+      heading: 'Why $4P - 1$ works while $4P + 1$ fails: multiplication of odd remainders by $4$',
+      caption: 'Every odd integer has the form $4k + 1$ or $4k + 3$. Notice what happens when you multiply two of them.',
       headers: ['Product', 'Expanded algebra', 'Remainder upon division by $4$'],
       rows: [
-        { cells: ['$(4a + 1)(4b + 1)$', '$4(4ab + a + b) + 1$', 'Stays $4m + 1$ (closed under multiplication)'], highlight: true },
-        { cells: ['$(4a + 1)(4b + 3)$', '$4(4ab + 3a + b) + 3$', 'Gives $4m + 3$'] },
-        { cells: ['$(4a + 3)(4b + 3)$', '$4(4ab + 3a + 3b + 2) + 1$', 'Flips back to $4m + 1$ ($3 \\cdot 7 = 21 = 4(5) + 1$)'] },
+        { cells: ['$(4k + 1)(4k\' + 1)$', '$4(4kk\' + k + k\') + 1$', 'Stays $4k + 1$ form (closed under multiplication)'], highlight: true },
+        { cells: ['$(4k + 1)(4k\' + 3)$', '$4(4kk\' + 3k + k\') + 3$', 'Gives $4k + 3$ form'] },
+        { cells: ['$(4k + 3)(4k\' + 3)$', '$4(4kk\' + 3k + 3k\' + 2) + 1$', 'Flips back to $4k + 1$ form ($3 \\cdot 7 = 21 = 4(5) + 1$)'] },
       ],
-      footer: 'Because $4a + 1$ is closed under multiplication, a number of the form $4m + 3$ can never factor solely into $4a + 1$ primes. By contrast, a number of the form $4m + 1$ can factor purely into $4a + 3$ primes (like $21 = 3 \\cdot 7$).',
+      footer: 'Because the $4k + 1$ class is closed under multiplication, an integer of the form $4k + 3$ can never factor solely into $4k + 1$ primes. By contrast, a $4k + 1$ integer can factor purely into $4k + 3$ primes (like $21 = 3 \\cdot 7$).',
     },
     example: {
-      heading: 'Watch the $6k + 5$ construction generate a fresh prime from $\\{5, 11\\}$:',
-      setupMath: 'Q = 5 \\cdot 11 = 55 \\implies M = 6Q - 1 = 329 = 7 \\cdot 47',
+      heading: 'Check the $6k + 5$ construction generating a fresh prime from $\\{5, 11\\}$:',
+      setupMath: 'P = 5 \\cdot 11 = 55 \\implies 6P - 1 = 329 = 7 \\cdot 47',
       branches: [
         {
-          pillMath: '7 = 6(1) + 1 \\; (\\text{form } 6a + 1)',
+          pillMath: '7 = 6(1) + 1 \\; (\\text{form } 6k + 1)',
           pillTone: 'blue',
-          label: 'one factor has form $6a + 1$, so the other cannot also be $6a + 1$',
+          label: 'one factor has form $6k + 1$, so the other cannot also be $6k + 1$',
         },
         {
           pillMath: '47 = 6(7) + 5 \\; (\\text{form } 6k + 5)',
@@ -785,54 +785,54 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         pillTone: 'green',
       },
       interactiveCheck: {
-        promptText: 'Try the $4k + 3$ construction on the finite set $\\{3, 7\\}$ ($Q = 21$). What integer $N = 4Q - 1$ does it build?',
-        inputPrefix: '$N =$',
+        promptText: 'Try the $4k + 3$ construction on the finite set $\\{3, 7\\}$ ($P = 21$). What integer $4P - 1$ does it build?',
+        inputPrefix: '$4P - 1 =$',
         acceptedAnswers: ['83'],
-        correctFeedback: 'Correct: $N = 4(21) - 1 = 83$, which is itself a new prime of the form $4(20) + 3$ outside $\\{3, 7\\}$.',
+        correctFeedback: 'Correct: $4(21) - 1 = 83$, which is itself a new prime of the form $4(20) + 3$ outside $\\{3, 7\\}$.',
         wrongFeedback: 'Compute $4 \\cdot (3 \\cdot 7) - 1 = 4 \\cdot 21 - 1$.',
-        revealAnswer: 'Answer: $N = 83 = 4(21) - 1$, a new prime of the form $4k + 3$ not in $\\{3, 7\\}$.',
+        revealAnswer: 'Answer: $83 = 4(21) - 1$, a new prime of the form $4k + 3$ not in $\\{3, 7\\}$.',
       },
     },
     proof: {
-      eyebrow: 'Closure of $dm + 1$ + Euclid Descent',
+      eyebrow: 'Closure of $dk + 1$ + Euclid Descent',
       title: 'Proof for Both $4k + 3$ and $6k + 5$',
       tone: 'blue',
       steps: [
         {
-          heading: '1. Multiplicative closure of integers of the form $dm + 1$',
-          whyMove: 'Prove once for any divisor $d > 0$ so we can apply the exact same lemma to both $d = 4$ and $d = 6$.',
+          heading: '1. Multiplicative closure of integers leaving remainder $1$ upon division by $d$',
+          whyMove: 'Prove once for any divisor $d > 0$ so the exact same closure rule handles both $d = 4$ and $d = 6$.',
           lines: [
             {
-              math: '(da + 1)(db + 1) = d(dab + a + b) + 1',
+              math: '(dk + 1)(dk\' + 1) = d(dkk\' + k + k\') + 1',
               reason: 'Product of two integers leaving remainder $1$ upon division by $d$ still leaves remainder $1$.',
               highlight: true,
             },
             {
-              math: '\\text{By induction (Thm 1.2): } \\prod_{j=1}^t (d a_j + 1) = dM + 1 \\quad (M \\in \\mathbb{Z})',
-              reason: 'Any finite product of $da + 1$ integers remains of the form $dM + 1$.',
+              math: '\\text{By induction (Thm 1.2): any finite product of } (dk + 1)\\text{-form integers stays of form } dk\' + 1',
+              reason: 'Repeatedly multiplying $(dk + 1)$-form factors never changes remainder $1$ upon division by $d$.',
             },
           ],
         },
         {
           heading: '2. Part (a): Infinitely many primes of the form $4k + 3$',
-          whyMove: 'Use $4Q - 1 = 4(Q - 1) + 3$ instead of $4Q + 3$ so that $Q$ can include $3$ without making $N$ divisible by $3$.',
+          whyMove: 'Use $4P - 1 = 4(P - 1) + 3$ instead of $4P + 3$ so that $P$ can include $3$ without making the witness divisible by $3$.',
           lines: [
             {
-              math: '\\text{Suppose } q_1, \\dots, q_r \\; (r \\ge 1,\\; \\text{e.g. } 3) \\text{ are all } 4k + 3 \\text{ primes; set } Q := q_1 \\cdots q_r \\ge 3',
-              reason: 'List is nonempty because $3 = 4(0) + 3$ is prime.',
+              math: '\\text{Suppose finitely many } 4k + 3 \\text{ primes exist; let } P \\ge 3 \\text{ be their product}',
+              reason: 'At least one exists since $3 = 4(0) + 3$ is prime; then $4P - 1 = 4(P - 1) + 3 \\ge 11$ is odd.',
             },
             {
-              math: 'N := 4Q - 1 = 4(Q - 1) + 3 \\ge 11 \\implies N \\text{ is odd and } N = p_1 p_2 \\cdots p_t \\; (\\text{Thm 2.7})',
-              reason: 'Since $N$ is odd, every prime factor $p_j$ is odd, hence has form $4a + 1$ or $4a + 3$ (Thm 1.3).',
+              math: '\\text{Every prime } q \\mid (4P - 1) \\text{ is odd} \\xrightarrow{\\text{Thm 1.3}} q \\text{ has form } 4k + 1 \\text{ or } 4k + 3',
+              reason: 'By Thm 2.7, $4P - 1$ factors into odd primes.',
             },
             {
-              math: '\\text{If every } p_j = 4a_j + 1 \\xrightarrow{\\text{Step 1}} N = 4M + 1 \\; (\\bot \\text{ to } N = 4(Q-1)+3)',
-              reason: 'Uniqueness of remainder in Thm 1.3 forbids $N$ from leaving both remainder $1$ and remainder $3$.',
+              math: '\\text{If every prime } q \\mid (4P - 1) \\text{ had form } 4k + 1 \\xrightarrow{\\text{Step 1}} 4P - 1 \\text{ has form } 4k\' + 1 \\; (\\bot)',
+              reason: 'Uniqueness of remainder (Thm 1.3) forbids $4P - 1$ from leaving both remainder $1$ and remainder $3$.',
               highlight: true,
             },
             {
-              math: '\\exists\\, q = 4k + 3 \\text{ prime with } q \\mid N; \\qquad q = q_i \\implies q \\mid (4Q - N) = 1 \\; (\\bot)',
-              reason: 'So $q$ is a $4k + 3$ prime outside $\\{q_1, \\dots, q_r\\}$, contradiction.',
+              math: '\\exists\\text{ prime } q \\mid (4P - 1) \\text{ of form } 4k + 3; \\qquad q \\mid P \\implies q \\mid \\bigl(4P - (4P - 1)\\bigr) = 1 \\; (\\bot)',
+              reason: 'So $q$ is a $4k + 3$ prime missing from $P$, contradiction.',
               highlight: true,
             },
           ],
@@ -841,16 +841,16 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '3. Part (b): Infinitely many primes of the form $6k + 5$',
           lines: [
             {
-              math: '\\text{Suppose } q_1, \\dots, q_r \\; (r \\ge 1,\\; \\text{e.g. } 5) \\text{ are all } 6k + 5 \\text{ primes; set } M := 6(q_1 \\cdots q_r) - 1 \\ge 29',
-              reason: 'Because $M = 2(3Q - 1) + 1 = 3(2Q - 1) + 2$, neither $2$ nor $3$ divides $M$.',
+              math: '\\text{Suppose finitely many } 6k + 5 \\text{ primes exist; let } P \\ge 5 \\text{ be their product}',
+              reason: 'Nonempty since $5$ is prime; $6P - 1 = 6(P - 1) + 5 \\ge 29$ leaves remainder $1$ by $2$ and $2$ by $3$, so $2, 3 \\nmid (6P - 1)$.',
             },
             {
-              math: 'p \\mid M \\implies p > 3 \\xrightarrow{\\text{Bridge 2.1}} p = 6a + 1 \\text{ or } 6a + 5',
+              math: '\\text{Every prime } q \\mid (6P - 1) \\text{ satisfies } q > 3 \\xrightarrow{\\text{Bridge 2.1}} q \\text{ has form } 6k + 1 \\text{ or } 6k + 5',
               reason: 'Every prime $> 3$ leaves remainder $1$ or $5$ upon division by $6$ (Thm 1.3).',
             },
             {
-              math: '\\text{Step 1 rules out all } p = 6a + 1 \\implies \\exists\\, q = 6k + 5 \\mid M; \\quad q = q_i \\implies q \\mid (6Q - M) = 1 \\; (\\bot)',
-              reason: 'Produces a $6k + 5$ prime outside $\\{q_1, \\dots, q_r\\}$, contradiction.',
+              math: '\\text{Step 1 rules out all } 6k + 1 \\implies \\exists\\text{ prime } q \\mid (6P - 1) \\text{ of form } 6k + 5; \\quad q \\mid P \\implies q \\mid 1 \\; (\\bot)',
+              reason: 'Produces a $6k + 5$ prime missing from $P$, contradiction.',
               highlight: true,
             },
           ],
@@ -860,21 +860,21 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     postProofQuestions: [
       {
         id: 'q1-thm210-plus3',
-        label: 'Why $4Q - 1$ instead of $4Q + 3$?',
-        prompt: 'What goes wrong if you include $3$ in $Q = q_1 \\cdots q_r$ and form $N = 4Q + 3$ instead of $4Q - 1$?',
-        answer: 'Since $3 \\mid Q$, the number $4Q + 3$ is divisible by $3$ (already on your list). Using $4Q - 1 = 4(Q - 1) + 3$ keeps the remainder $3$ while forcing $N$ to be coprime to every $q_i$ (including $3$) because $4Q - N = 1$.',
+        label: 'Why $4P - 1$ instead of $4P + 3$?',
+        prompt: 'What goes wrong if you include $3$ in the product $P$ and form $4P + 3$ instead of $4P - 1$?',
+        answer: 'Since $3 \\mid P$, the number $4P + 3$ is divisible by $3$ (already in $P$). Using $4P - 1 = 4(P - 1) + 3$ keeps the remainder $3$ while forcing $4P - 1$ to be coprime to every prime dividing $P$ (including $3$) because $4P - (4P - 1) = 1$.',
       },
     ],
     thinkPrompt: {
-      question: 'Think: why does replacing $4Q - 1$ by $4Q + 1$ fail to prove there are infinitely many primes of the form $4k + 1$?',
-      answer: 'Take $Q = 5$: $4(5) + 1 = 21 = 3 \\cdot 7$. Both prime factors $3$ and $7$ have the form $4k + 3$, because $(4a + 3)(4b + 3)$ lands back in $4m + 1$. The $4k + 1$ case needs the quadratic shift $(2P)^2 + 1$ (previewed in Thm 2.17).',
+      question: 'Think: why does replacing $4P - 1$ by $4P + 1$ fail to prove there are infinitely many primes of the form $4k + 1$?',
+      answer: 'Take $P = 5$: $4(5) + 1 = 21 = 3 \\cdot 7$. Both prime factors $3$ and $7$ have the form $4k + 3$, because $(4k + 3)(4k\' + 3)$ lands back in the $4k + 1$ class. The $4k + 1$ case needs the quadratic shift $(2P)^2 + 1$ (previewed in Thm 2.17).',
     },
   },
 
   '2/thm-2.11': {
     intuition: {
       kind: 'basic',
-      text: 'The factorial $m! = 1 \\cdot 2 \\cdot 3 \\cdots m$ is simultaneously divisible by every integer $k$ from $2$ up to $m$. Adding $k$ to $m!$ keeps $k$ as a shared divisor of both terms, guaranteeing $m - 1$ consecutive composites in a row.',
+      text: 'The factorial $n! = 1 \\cdot 2 \\cdot 3 \\cdots n$ is simultaneously divisible by every integer from $2$ up to $n$. Adding any such offset to $n!$ keeps that offset as a shared divisor of both terms, guaranteeing $n - 1$ consecutive composites in a row (and $n$ in a row using $(n + 1)!$).',
     },
     statementFlow: {
       label: 'Statement:',
@@ -1020,10 +1020,10 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           badge: 'Split Form',
           title: 'Peeling off $p$',
           parts: [
-            { type: 'pill', math: 'n = p^e m', tone: 'blue' },
-            { type: 'connector', text: 'with' },
-            { type: 'pill', math: 'e \\ge 0,\\; p \\nmid m', tone: 'violet' },
-            { type: 'connector', text: '($\\gcd(p, m) = 1$)', tone: 'accent' },
+            { type: 'pill', math: '\\frac{n}{p^e} \\in \\mathbb{Z}_{>0}', tone: 'blue' },
+            { type: 'connector', text: '&' },
+            { type: 'pill', math: 'p \\nmid \\frac{n}{p^e}', tone: 'violet' },
+            { type: 'connector', text: '($\\gcd(p, n/p^e) = 1$)', tone: 'accent' },
           ],
         },
       ],
@@ -1071,7 +1071,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     },
     proof: {
-      eyebrow: 'Well-Definedness from FTA',
+      eyebrow: 'Well-Definedness of $v_p(n)$',
       title: 'Why $v_p(n)$ Exists and Is Unique',
       tone: 'blue',
       steps: [
@@ -1079,17 +1079,17 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '1. Existence and uniqueness of $e = v_p(n)$',
           lines: [
             {
-              math: 'n = \\prod_{i=1}^k p_i^{a_i} \\quad (\\text{Def 2.8, unique by Thm 2.7})',
-              reason: 'Take the unique canonical factorization of $n \\in \\mathbb{Z}_{>0}$.',
+              math: 'p^0 = 1 \\mid n, \\qquad p^e \\mid n \\xrightarrow{\\text{Thm 1.5(f)}} 2^e \\le p^e \\le n \\implies e < n',
+              reason: 'Since $p \\ge 2$ and $n > 0$, only finitely many nonnegative integers $e$ satisfy $p^e \\mid n$ (and $e = 0$ always does).',
             },
             {
-              math: 'p = p_j \\implies n = p^{a_j} m \\; (p \\nmid m) \\implies p^{a_j} \\parallel n',
-              reason: 'If $p \\mid m$, Lemma 2.6 would force $p$ to equal some other $p_i$ ($i \\neq j$), impossible.',
+              math: 'e := \\max\\{e \\ge 0 : p^e \\mid n\\} \\implies p^e \\mid n \\;\\land\\; p^{e+1} \\nmid n \\iff p^e \\parallel n',
+              reason: 'Taking the largest such exponent gives existence; equivalently, in Def 2.8, $e$ is the exponent of $p$ (or $0$ if $p \\nmid n$).',
               highlight: true,
             },
             {
-              math: 'p \\notin \\{p_1, \\dots, p_k\\} \\implies p \\nmid n \\implies p^0 \\parallel n \\implies v_p(n) = 0',
-              reason: 'Again by Lemma 2.6, $p$ divides none of the factors $p_i$, so $e = 0$ is unique.',
+              math: '\\text{If } p^{e\'} \\parallel n \\text{ with } e\' < e:\\; e\' + 1 \\le e \\implies p^{e\'+1} \\mid p^e \\mid n \\; (\\bot) \\implies e\' = e',
+              reason: 'By symmetry $e < e\'$ is also impossible, so $v_p(n) = e$ is unique.',
             },
           ],
         },
@@ -1112,7 +1112,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '2/thm-2.14': {
     intuition: {
       kind: 'key-tip',
-      text: 'Any identity built solely from multiplication, $\\gcd$, and $\\operatorname{lcm}$ splits prime by prime (Thm 2.13). Fix one prime $p$, name the three exponents $\\alpha, \\beta, \\gamma$, sort $\\alpha \\le \\beta \\le \\gamma$, and every $\\min$ and $\\max$ collapses to a plain sum.',
+      text: 'Any identity built solely from multiplication, $\\gcd$, and $\\operatorname{lcm}$ on $a, b, c$ splits independently at each prime (Thm 2.13). At any fixed prime, sorting the three prime exponents from smallest to largest turns every $\\min$ and $\\max$ into plain addition.',
     },
     statementFlow: {
       label: 'Statement:',
@@ -1371,8 +1371,8 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Distribute $a$ and $-b$ across the geometric sum.',
             },
             {
-              math: '= \\left(a^n + \\sum_{i=1}^{n-1} a^{n-i} b^i\\right) - \\left(\\sum_{i=1}^{n-1} a^{n-i} b^i + b^n\\right) = a^n - b^n',
-              reason: 'Re-index $i = j + 1$ in the second sum; every middle term cancels identically.',
+              math: '= \\left(a^n + \\sum_{j=1}^{n-1} a^{n-j} b^j\\right) - \\left(\\sum_{j=1}^{n-1} a^{n-j} b^j + b^n\\right) = a^n - b^n',
+              reason: 'Shift $j \\mapsto j - 1$ in the second sum (so $j$ runs from $1$ to $n - 1$); every middle term cancels identically.',
               highlight: true,
             },
             {
@@ -1392,7 +1392,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '= (a^2 - 2ab + 2b^2)(a^2 + 2ab + 2b^2) = \\bigl((a - b)^2 + b^2\\bigr)\\bigl((a + b)^2 + b^2\\bigr)',
-              reason: 'Apply $X^2 - Y^2 = (X - Y)(X + Y)$ and complete the square in each factor to see positivity.',
+              reason: 'Apply the difference-of-squares factorization and complete the square in each factor to see positivity.',
               highlight: true,
             },
           ],
@@ -1416,7 +1416,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '2/thm-2.16': {
     intuition: {
       kind: 'basic',
-      text: 'Clearing a radical or a logarithm converts it into an equation of integer powers ($nv^k = u^k$ or $a^r = b^s$). By Theorem 2.13, those integer powers must match prime exponent by prime exponent, turning irrationality into a single line of $v_p$ arithmetic.',
+      text: 'Clearing a $k$-th root or a logarithm converts it into an equation of integer powers (such as $n b^k = a^k$ or $a^r = b^s$). By Theorem 2.13, those integer powers must match prime exponent by prime exponent, turning irrationality into a single line of $v_p$ arithmetic.',
     },
     statementFlow: {
       label: 'Three Criteria:',
@@ -1441,7 +1441,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             { type: 'connector', text: '⇔', tone: 'accent' },
             { type: 'pill', math: '\\exists\\, r, s \\in \\mathbb{Z}_{>0}:\\; a^r = b^s', tone: 'gold' },
             { type: 'connector', text: '⇔', tone: 'accent' },
-            { type: 'pill', math: 'a = c^v,\\; b = c^u \\; (c \\ge 2)', tone: 'green' },
+            { type: 'pill', math: 'a = c^s,\\; b = c^r \\; (c \\ge 2,\\; \\gcd(r, s) = 1)', tone: 'green' },
           ],
         },
         {
@@ -1488,14 +1488,14 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Part (1): $k$-th root irrationality',
-          whyMove: 'Clear the fraction $\\sqrt[k]{n} = u/v$ to $nv^k = u^k$ and apply $v_p$ at every prime $p$ (no need even to assume $\\gcd(u, v) = 1$).',
+          whyMove: 'Clear the fraction $\\sqrt[k]{n} = a/b$ to $n b^k = a^k$ and apply $v_p$ at every prime $p$ (no need even to assume $\\gcd(a, b) = 1$).',
           lines: [
             {
-              math: '\\sqrt[k]{n} = \\frac{u}{v} \\; (u, v \\in \\mathbb{Z}_{>0}) \\implies n v^k = u^k',
-              reason: 'Because $\\sqrt[k]{n} > 0$, any rational value writes as $u/v$ with positive integers $u, v$.',
+              math: '\\sqrt[k]{n} = \\frac{a}{b} \\; (a, b \\in \\mathbb{Z}_{>0}) \\implies n b^k = a^k',
+              reason: 'Because $\\sqrt[k]{n} > 0$, any rational value writes as $a/b$ with positive integers $a, b$.',
             },
             {
-              math: 'v_p(n) + k\\,v_p(v) = k\\,v_p(u) \\implies v_p(n) = k\\bigl(v_p(u) - v_p(v)\\bigr)',
+              math: 'v_p(n) + k\\,v_p(b) = k\\,v_p(a) \\implies v_p(n) = k\\bigl(v_p(a) - v_p(b)\\bigr)',
               reason: 'By Thm 2.13(1), $k \\mid v_p(n)$ for every prime $p$.',
               highlight: true,
             },
@@ -1507,24 +1507,20 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Part (2): logarithmic ratio irrationality',
-          whyMove: 'Divide out $d = \\gcd(r, s)$ from $a^r = b^s$ so Euclid’s Lemma (Thm 1.8(d)) constructs the common integer base $c$.',
+          whyMove: 'Write the positive rational ratio $\\ln a / \\ln b = s/r$ in lowest terms ($\\gcd(r, s) = 1$) so Euclid’s Lemma (Thm 1.8(d)) constructs the common integer base $c$ directly.',
           lines: [
             {
-              math: 'a, b \\ge 2 \\implies \\frac{\\ln a}{\\ln b} > 0; \\qquad \\frac{\\ln a}{\\ln b} = \\frac{s}{r} \\; (r, s \\in \\mathbb{Z}_{>0}) \\iff a^r = b^s',
+              math: 'a, b \\ge 2 \\implies \\frac{\\ln a}{\\ln b} > 0; \\qquad \\frac{\\ln a}{\\ln b} = \\frac{s}{r} \\; (r, s \\in \\mathbb{Z}_{>0},\\; \\gcd(r, s) = 1) \\iff a^r = b^s',
               reason: 'Clearing denominators gives $r \\ln a = s \\ln b \\iff \\ln(a^r) = \\ln(b^s) \\iff a^r = b^s$.',
             },
             {
-              math: 'u := \\frac{r}{\\gcd(r,s)},\\; v := \\frac{s}{\\gcd(r,s)} \\; (\\gcd(u, v) = 1) \\implies u\\,v_p(a) = v\\,v_p(b)',
-              reason: 'Compare $v_p(a^r) = v_p(b^s)$ via Thm 2.13(1) and divide both sides by $\\gcd(r, s) > 0$.',
-            },
-            {
-              math: '\\gcd(u, v) = 1 \\xrightarrow{\\text{Thm 1.8(d)}} v \\mid v_p(a) \\;\\land\\; e_p := \\frac{v_p(a)}{v} = \\frac{v_p(b)}{u} \\in \\mathbb{Z}_{\\ge 0}',
-              reason: 'Euclid’s Lemma makes $e_p$ a nonnegative integer at every prime $p$.',
+              math: 'r\\,v_p(a) = s\\,v_p(b) \\;\\land\\; \\gcd(r, s) = 1 \\xrightarrow{\\text{Thm 1.8(d)}} s \\mid v_p(a) \\;\\land\\; \\frac{v_p(a)}{s} = \\frac{v_p(b)}{r} \\in \\mathbb{Z}_{\\ge 0}',
+              reason: 'Comparing $v_p(a^r) = v_p(b^s)$ via Thm 2.13(1) and applying Euclid’s Lemma makes $v_p(a)/s$ a nonnegative integer at every prime $p$.',
               highlight: true,
             },
             {
-              math: 'c := \\prod_p p^{e_p} \\ge 2 \\implies a = c^v,\\; b = c^u',
-              reason: 'Since $a \\ge 2$, some $v_p(a) \\ge 1$ so $e_p \\ge 1$ and $c \\ge 2$. Conversely, $a = c^v, b = c^u \\implies \\ln a / \\ln b = v/u \\in \\mathbb{Q}$.',
+              math: 'c := \\prod_p p^{v_p(a)/s} \\ge 2 \\implies a = c^s,\\; b = c^r',
+              reason: 'Since $a \\ge 2$, some $v_p(a) \\ge 1$, so $v_p(a)/s \\ge 1$ and $c \\ge 2$. Conversely, $a = c^s, b = c^r \\implies \\ln a / \\ln b = s/r \\in \\mathbb{Q}$.',
               highlight: true,
             },
           ],
@@ -1533,11 +1529,11 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '3. Part (3): quadratic surds',
           lines: [
             {
-              math: 'u := a + b \\in \\mathbb{Q},\\; v := ab \\in \\mathbb{Q} \\implies (x - a)(x - b) = x^2 - ux + v',
-              reason: '$a$ is a real root of the rational quadratic $a^2 - ua + v = 0$.',
+              math: 'a^2 - (a + b)a + ab = 0 \\implies \\left(a - \\frac{a + b}{2}\\right)^2 = \\frac{(a + b)^2 - 4ab}{4}',
+              reason: 'Complete the square directly using only the two rational combinations $a + b$ and $ab$.',
             },
             {
-              math: '\\left(a - \\frac{u}{2}\\right)^2 = \\frac{u^2 - 4v}{4} \\implies a = r \\pm \\sqrt{s} \\quad \\left(r := \\frac{u}{2},\\; s := \\frac{u^2 - 4v}{4} \\in \\mathbb{Q}\\right)',
+              math: 'r := \\frac{a + b}{2} \\in \\mathbb{Q}, \\quad s := \\frac{(a + b)^2 - 4ab}{4} \\in \\mathbb{Q} \\implies a = r \\pm \\sqrt{s}',
               reason: 'Since $a \\in \\mathbb{R} \\setminus \\mathbb{Q}$ and $r \\in \\mathbb{Q}$, $\\pm\\sqrt{s} = a - r$ is real and irrational, forcing $s > 0$ and $\\sqrt{s} \\notin \\mathbb{Q}$.',
               highlight: true,
             },
@@ -1554,8 +1550,8 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     ],
     thinkPrompt: {
-      question: 'Think: why did Step 1 never need to write $\\sqrt[k]{n} = u/v$ in lowest terms ($\\gcd(u, v) = 1$)?',
-      answer: 'Any common factor $g$ of $u$ and $v$ adds $k v_p(g)$ to both sides of $v_p(n) + k v_p(v) = k v_p(u)$ and cancels cleanly in $v_p(u) - v_p(v)$. Using $v_p$ bypasses lowest-terms reduction automatically.',
+      question: 'Think: why did Step 1 never need to write $\\sqrt[k]{n} = a/b$ in lowest terms ($\\gcd(a, b) = 1$)?',
+      answer: 'Any common factor $g$ of $a$ and $b$ adds $k\\,v_p(g)$ to both sides of $v_p(n) + k\\,v_p(b) = k\\,v_p(a)$ and cancels cleanly in $v_p(a) - v_p(b)$. Using $v_p$ bypasses lowest-terms reduction automatically.',
     },
   },
 
@@ -1635,15 +1631,15 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Preview (Ch. 5, Thm 5.1): infinitely many primes of the form $4k + 1$',
-          whyMove: 'To force every prime divisor $q \\mid N$ to satisfy $4 \\mid (q - 1)$, build $N = (2P)^2 + 1$ so $(2P)^2$ leaves remainder $-1$ on division by $q$.',
+          whyMove: 'To force every prime divisor $q$ to satisfy $4 \\mid (q - 1)$, build $(2P)^2 + 1$ so $(2P)^2$ leaves remainder $-1$ on division by $q$.',
           lines: [
             {
-              math: 'P := p_1 \\cdots p_r \\ge 5, \\qquad N := (2P)^2 + 1 \\ge 101 > 1',
-              reason: 'Suppose $p_1, \\dots, p_r$ are all $4k + 1$ primes (nonempty since $5$ is one). Pick any prime $q \\mid N$.',
+              math: '\\text{Suppose finitely many } 4k + 1 \\text{ primes exist; let } P \\ge 5 \\text{ be their product}',
+              reason: 'At least $5$ exists, so $(2P)^2 + 1 \\ge 101 > 1$. Pick any prime $q \\mid ((2P)^2 + 1)$.',
             },
             {
-              math: 'N \\text{ odd} \\implies q \\text{ odd } (q \\nmid 2); \\qquad q \\mid P \\implies q \\mid (N - 4P^2) = 1 \\; (\\bot) \\implies q \\nmid 2P',
-              reason: 'By Lem 2.6, $q$ divides neither $2$ nor $P$, and $q \\notin \\{p_1, \\dots, p_r\\}$.',
+              math: '(2P)^2 + 1 \\text{ odd} \\implies q \\text{ odd}; \\qquad q \\mid P \\implies q \\mid \\bigl(((2P)^2 + 1) - 4P^2\\bigr) = 1 \\; (\\bot) \\implies q \\nmid 2P',
+              reason: 'By Lem 2.6, $q$ divides neither $2$ nor $P$, so $q$ is missing from $P$.',
             },
             {
               math: '(2P)^2 \\equiv -1 \\pmod{q} \\xrightarrow{\\text{Thm 5.1 (FLT)}} (-1)^{(q-1)/2} \\equiv (2P)^{q-1} \\equiv 1 \\pmod{q}',
@@ -1652,7 +1648,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'q \\text{ odd} \\implies q \\nmid 2 \\implies (-1) \\not\\equiv 1 \\pmod{q} \\implies \\frac{q - 1}{2} \\text{ even} \\implies 4 \\mid (q - 1)',
-              reason: 'Thus $q = 4k + 1$ is a new $4k + 1$ prime outside $\\{p_1, \\dots, p_r\\}$.',
+              reason: 'Thus $q = 4k + 1$ is a new $4k + 1$ prime missing from $P$, contradiction.',
             },
           ],
         },
@@ -1660,16 +1656,16 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '3. Preview (Ch. 9, Thm 9.15): infinitely many primes of the form $8k - 1$',
           lines: [
             {
-              math: 'P := p_1 \\cdots p_r \\ge 7, \\qquad N := 8P^2 - 1 \\ge 391 > 1',
-              reason: 'Nonempty since $7 = 8(1) - 1$ is prime. Every prime $q \\mid N$ is odd and $q \\nmid P$ (else $q \\mid 1$).',
+              math: '\\text{Suppose finitely many } 8k - 1 \\text{ primes exist; let } P \\ge 7 \\text{ be their product}',
+              reason: 'Nonempty since $7 = 8(1) - 1$ is prime, so $8P^2 - 1 \\ge 391 > 1$. Every prime $q \\mid (8P^2 - 1)$ is odd and $q \\nmid P$ (else $q \\mid 1$).',
             },
             {
-              math: 'q \\mid N \\implies q \\mid 2N = (4P)^2 - 2 \\implies (4P)^2 \\equiv 2 \\pmod{q} \\xrightarrow{\\text{Thm 9.15}} q \\equiv \\pm 1 \\pmod{8}',
+              math: 'q \\mid (8P^2 - 1) \\implies q \\mid \\bigl((4P)^2 - 2\\bigr) \\implies (4P)^2 \\equiv 2 \\pmod{q} \\xrightarrow{\\text{Thm 9.15}} q \\equiv \\pm 1 \\pmod{8}',
               reason: 'In Ch. 9, Thm 9.15 shows $2$ is a square mod $q$ only when $8 \\mid (q - 1)$ or $8 \\mid (q + 1)$.',
             },
             {
-              math: 'N = 8(P^2 - 1) + 7 \\;\\land\\; \\text{closure of } 8m + 1 \\implies \\exists\\, q \\mid N \\text{ with } q = 8k - 1',
-              reason: 'Because products of $8m + 1$ primes stay $8m + 1$ while $N = 8(P^2 - 1) + 7$, some $q \\mid N$ is $8k - 1$, contradicting finiteness.',
+              math: '8P^2 - 1 = 8(P^2 - 1) + 7 \\implies \\exists\\text{ prime } q \\mid (8P^2 - 1) \\text{ with } q = 8k - 1',
+              reason: 'Because products of $8k + 1$ primes stay of form $8k + 1$ while $8P^2 - 1$ leaves remainder $7$, some prime divisor $q$ has form $8k - 1$ with $q \\nmid P$, contradicting finiteness.',
               highlight: true,
             },
           ],
@@ -1678,8 +1674,8 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '4. Preview (Ch. 4, Thm 4.7): full analytic scope + CRT pairing',
           lines: [
             {
-              math: 'p = 3u + 2 \\;\\land\\; p = 5v + 3 \\xrightarrow{\\text{CRT (Thm 4.7)}} p = 15k + 8 \\qquad (\\gcd(8, 15) = 1)',
-              reason: 'Full Dirichlet proof uses analytic $L$-functions ($L(1, \\chi) \\neq 0$); combining with CRT yields infinitely many primes $23, 53, 83, 113, \\dots$.',
+              math: 'q \\equiv 2 \\pmod{3} \\;\\land\\; q \\equiv 3 \\pmod{5} \\xrightarrow{\\text{CRT (Thm 4.7)}} q = 15k + 8 \\qquad (\\gcd(8, 15) = 1)',
+              reason: 'Full Dirichlet proof uses analytic Dirichlet series beyond Chapter 2; combining with CRT yields infinitely many primes $23, 53, 83, 113, \\dots$.',
             },
           ],
         },
@@ -1690,7 +1686,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-thm217-2p2',
         label: 'Why $8P^2 - 1$ instead of $2P^2 - 1$?',
         prompt: 'In Step 3, why does $2P^2 - 1$ (with odd $P$) fail to force an $8k - 1$ prime divisor?',
-        answer: 'For any odd $P = 2t + 1$, $P^2 = 4t(t + 1) + 1$ leaves remainder $1$ upon division by $8$, so $2P^2 - 1$ leaves remainder $2(1) - 1 = 1$ (not $7$) upon division by $8$. That allows all prime factors of $2P^2 - 1$ to have the form $8m + 1$ (for instance, $2(3)^2 - 1 = 17 = 8(2) + 1$).',
+        answer: 'For any odd $P = 2k + 1$, $P^2 = 4k(k + 1) + 1$ leaves remainder $1$ upon division by $8$, so $2P^2 - 1$ leaves remainder $2(1) - 1 = 1$ (not $7$) upon division by $8$. That allows all prime factors of $2P^2 - 1$ to have the form $8k + 1$ (for instance, $2(3)^2 - 1 = 17 = 8(2) + 1$).',
       },
     ],
     thinkPrompt: {
@@ -1702,7 +1698,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '2/thm-2.18': {
     intuition: {
       kind: 'basic',
-      text: 'Once a prime $p$ divides a single value $P(n_0)$, stepping the input by any multiple $kp$ keeps $p$ dividing $P(n_0 + kp)$ forever. Because a non-constant polynomial must grow past $p$ in magnitude, those infinitely many shifted outputs cannot stay equal to $\\pm p$ and must turn composite.',
+      text: 'Once some prime divides a single polynomial value $P(n)$, stepping the input $n$ by any multiple of that prime keeps the prime dividing the output forever. Because a non-constant polynomial must grow without bound in magnitude, those infinitely many shifted outputs cannot stay equal to the prime itself and must turn composite.',
     },
     statementFlow: {
       label: 'Statement:',
@@ -1765,12 +1761,8 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'We cannot pick a prime factor if $|P(n_0)| \\in \\{0, 1\\}$, so use $\\deg P \\ge 1$ to step out until $|P(n_0)| \\ge 2$.',
           lines: [
             {
-              math: 'P(X) = c_d X^d + \\dots + c_1 X + c_0 \\in \\mathbb{Z}[X] \\qquad (d \\ge 1,\\; c_d \\neq 0)',
-              reason: 'Write out the non-constant integer polynomial with nonzero leading coefficient $c_d$.',
-            },
-            {
-              math: '\\lim_{n \\to \\infty} |P(n)| = \\infty \\implies \\exists\\, n_0 \\ge m:\\; |P(n_0)| \\ge 2',
-              reason: 'As $n \\to \\infty$, the leading term $c_d n^d$ dominates all lower-degree terms.',
+              math: 'P(X) \\in \\mathbb{Z}[X],\\; \\deg P \\ge 1 \\implies \\lim_{n \\to \\infty} |P(n)| = \\infty \\implies \\exists\\, n_0 \\ge m:\\; |P(n_0)| \\ge 2',
+              reason: 'As $n \\to \\infty$, the non-constant leading term of $P(n)$ dominates all lower-degree terms.',
             },
             {
               math: '|P(n_0)| \\ge 2 \\xrightarrow{\\text{Thm 2.4 / Thm 2.7}} \\exists\\text{ prime } p \\mid P(n_0)',
@@ -1781,15 +1773,15 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Prove $p \\mid P(n_0 + kp)$ for every integer $k$',
-          whyMove: 'Apply Chapter 2’s power-difference factorization (Thm 2.15(2)) term by term to $P(n_0 + kp) - P(n_0)$.',
+          whyMove: 'Apply Chapter 2’s power-difference factorization (Thm 2.15(2)) to every power in $P(n_0 + kp) - P(n_0)$.',
           lines: [
             {
-              math: 'a^j - b^j = (a - b)\\sum_{i=0}^{j-1} a^{j-1-i} b^i \\xrightarrow{a=n_0+kp,\\; b=n_0} kp \\mid \\bigl((n_0 + kp)^j - n_0^j\\bigr)',
-              reason: 'Holds for every degree $j \\ge 1$ (and for $j = 0$, $c_0 - c_0 = 0$).',
+              math: '\\forall\\, e \\ge 1:\\; kp = (n_0 + kp) - n_0 \\xrightarrow{\\text{Thm 2.15(2)}} p \\mid \\bigl((n_0 + kp)^e - n_0^e\\bigr)',
+              reason: 'The difference of inputs $kp$ divides every positive power difference (and the constant term cancels to $0$).',
             },
             {
-              math: 'P(n_0 + kp) - P(n_0) = \\sum_{j=1}^d c_j\\bigl((n_0 + kp)^j - n_0^j\\bigr) \\implies p \\mid \\bigl(P(n_0 + kp) - P(n_0)\\bigr)',
-              reason: 'Sum of multiples of $p$ is a multiple of $p$ (Thm 1.5(g)).',
+              math: 'P(X) \\in \\mathbb{Z}[X] \\xrightarrow{\\text{Thm 1.5(g)}} p \\mid \\bigl(P(n_0 + kp) - P(n_0)\\bigr)',
+              reason: 'Multiplying each power difference by its integer coefficient in $P(X)$ and summing preserves divisibility by $p$.',
             },
             {
               math: 'p \\mid P(n_0) \\;\\land\\; p \\mid \\bigl(P(n_0 + kp) - P(n_0)\\bigr) \\implies p \\mid P(n_0 + kp) \\qquad (\\forall\\, k \\in \\mathbb{Z})',
@@ -1802,12 +1794,12 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '3. Growth forces $|P(n_0 + kp)| > p$, hence infinitely many composites',
           lines: [
             {
-              math: 'd \\ge 1 \\implies \\lim_{k \\to \\infty} |P(n_0 + kp)| = \\infty \\implies \\exists\\, K \\ge 0:\\; \\forall k \\ge K,\\; |P(n_0 + kp)| > p',
-              reason: 'Equivalently, $P(X) = p$ and $P(X) = -p$ together have at most $2d$ roots.',
+              math: '\\deg P \\ge 1 \\implies \\lim_{k \\to \\infty} |P(n_0 + kp)| = \\infty \\implies |P(n_0 + kp)| > p \\text{ for all sufficiently large } k \\ge 1',
+              reason: 'Equivalently, $P(X) = p$ and $P(X) = -p$ together have only finitely many roots.',
             },
             {
-              math: '\\forall k \\ge K:\\; p \\mid |P(n_0 + kp)| \\;\\land\\; 1 < p < |P(n_0 + kp)| \\implies |P(n_0 + kp)| \\text{ is composite}',
-              reason: 'Every $n = n_0 + kp \\ge m$ with $k \\ge K$ has $p$ as a proper divisor (Def 2.1).',
+              math: 'p \\mid |P(n_0 + kp)| \\;\\land\\; 1 < p < |P(n_0 + kp)| \\implies |P(n_0 + kp)| \\text{ is composite}',
+              reason: 'Every sufficiently large $n = n_0 + kp \\ge m$ has $p$ as a proper divisor (Def 2.1), yielding infinitely many composites.',
               highlight: true,
             },
           ],

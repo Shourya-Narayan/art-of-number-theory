@@ -108,7 +108,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.2': {
     whyItWorks:
-      'Polynomial long division subtracts $(a_n / b_m) X^{n-m} B(X)$ at each step, using either field inverses in $F$ or the unit condition $b_m = \\pm 1$ in $\\mathbb{Z}[X]$. Each step strictly lowers the degree until $\\deg R < \\deg B$, and comparing degrees proves uniqueness.',
+      'Polynomial long division subtracts $(\\operatorname{lc}(A) / \\operatorname{lc}(B)) X^{\\deg A - \\deg B} B(X)$ at each step, using either field inverses in $F$ or the unit condition $\\operatorname{lc}(B) = \\pm 1$ in $\\mathbb{Z}[X]$. Each step strictly lowers the degree until $\\deg R < \\deg B$, and comparing degrees proves uniqueness.',
     toyExample: {
       title: 'Monic Integer Polynomial Division',
       setup: 'Divide $A(X) = X^3 + 2X + 5$ by the monic divisor $B(X) = X^2 - 1$ inside $\\mathbb{Z}[X]$:',
@@ -116,7 +116,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '(X^3 + 2X + 5) - X(X^2 - 1) = 3X + 5',
         'A(X) = X(X^2 - 1) + (3X + 5), \\qquad \\deg(3X + 5) = 1 < 2',
       ],
-      result: 'Both the quotient $X$ and the remainder $3X + 5$ remain in $\\mathbb{Z}[X]$ because $b_2 = 1$.',
+      result: 'Both the quotient $X$ and the remainder $3X + 5$ remain in $\\mathbb{Z}[X]$ because $\\operatorname{lc}(B) = 1$.',
     },
     quickCheck: {
       question: 'Why does Euclidean polynomial division always work in $\\mathbb{Z}[X]$ when the divisor $B(X)$ is monic?',
@@ -127,12 +127,12 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Because the remainder is always $0$',
       ],
       answerIndex: 1,
-      explanation: 'Over $\\mathbb{Z}$, dividing an arbitrary integer coefficient $a_n$ by $b_m$ stays in $\\mathbb{Z}$ without restriction precisely when $b_m = \\pm 1$.',
+      explanation: 'Over $\\mathbb{Z}$, dividing an arbitrary integer leading coefficient $\\operatorname{lc}(A)$ by $\\operatorname{lc}(B)$ stays in $\\mathbb{Z}$ without restriction precisely when $\\operatorname{lc}(B) = \\pm 1$.',
     },
   },
   '10/thm-10.3': {
     whyItWorks:
-      'Since $X - r$ is monic of degree $1$, dividing $P(X)$ by $X - r$ leaves a constant remainder $c$, and evaluating at $X = r$ cancels $(r - r)Q(r)$ to give $c = P(r)$. Over an integral domain, distinct roots pull out independent linear factors because nonzero factors cannot multiply to zero.',
+      'Since $X - r$ is monic of degree $1$, dividing $P(X)$ by $X - r$ leaves a constant remainder $P_0$, and evaluating at $X = r$ cancels $(r - r)Q(r)$ to give $P_0 = P(r)$. Over an integral domain, distinct roots pull out independent linear factors because nonzero factors cannot multiply to zero.',
     toyExample: {
       title: 'Remainder Modulo X − 2',
       setup: 'Find the remainder of $P(X) = X^4 - 3X^2 + 5X - 1$ modulo $X - 2$ without long division:',
@@ -204,7 +204,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.7': {
     whyItWorks:
-      'Because $\\mathbb{F}_p$ is a field ($p$ prime), there are no zero divisors, so dividing by $(X - r)$ reduces the degree by $1$ for each distinct root without altering the leading coefficient. Modulo a composite number such as $8$, zero divisors allow $X^2 - 1$ to have $4$ roots ($1, 3, 5, 7$).',
+      'Because $\\mathbb{F}_p$ is a field ($p$ prime), there are no zero divisors, so dividing by $(X - x_1)$ reduces the degree by $1$ for each distinct root $x_1$ without altering the leading coefficient. Modulo a composite number such as $8$, zero divisors allow $X^2 - 1$ to have $4$ roots ($1, 3, 5, 7$).',
     toyExample: {
       title: 'Prime vs. Composite Root Count',
       setup: 'Compare the solutions of $X^2 - 1 \\equiv 0$ modulo $7$ against modulo $8$:',
@@ -302,13 +302,13 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.12': {
     whyItWorks:
-      'When $a_0 = P(0) \\neq 0$, substituting $X = a_0 k t$ and dividing out $a_0$ yields $Q(t) = 1 + kt \\cdot (\\text{integer})$.\n\nTaking $k = \\prod_{q \\in S} q$ for any finite set of primes $S$ and choosing $t$ large gives $|Q(t)| > 1$ with $Q(t) \\equiv 1 \\pmod{k}$, so every prime divisor of $Q(t)$ lies outside $S$.',
+      'When $P(0) \\neq 0$, substituting $X = n P(0) M$ and dividing out $P(0)$ yields $1 + n M\\, Q(n P(0) M)$.\n\nTaking $M = p_1 \\cdots p_r$ for any finite list of primes and choosing $n$ large forces $|P(n P(0) M)/P(0)| > 1$ while remaining congruent to $1 \\pmod{M}$, so every prime divisor of that cofactor lies outside $\\{p_1, \\dots, p_r\\}$.',
     toyExample: {
-      title: 'Forcing a Prime Outside S = {2, 3, 5}',
-      setup: 'Apply Schur’s construction to $P(X) = X^2 + 6$ with $k = 2 \\cdot 3 \\cdot 5 = 30$:',
+      title: 'Forcing a Prime Outside {2, 3, 5}',
+      setup: 'Apply Schur’s construction to $P(X) = X^2 + 6$ with $M = 2 \\cdot 3 \\cdot 5 = 30$:',
       math: [
-        'P(6 \\cdot 30 \\cdot t) = P(180t) = 6(5400t^2 + 1)',
-        't = 1:\\; 5401 \\equiv 1 \\pmod{30},\\qquad 5401 = 11 \\cdot 491',
+        'P(6 \\cdot 30 \\cdot n) = P(180n) = 6(5400n^2 + 1)',
+        'n = 1:\\; 5401 \\equiv 1 \\pmod{30},\\qquad 5401 = 11 \\cdot 491',
       ],
       result: 'Both $11$ and $491$ divide values of $P$ while avoiding every prime in $\\{2, 3, 5\\}$.',
     },
@@ -321,7 +321,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Constant polynomials violate Gauss’s Lemma',
       ],
       answerIndex: 1,
-      explanation: 'If $P(X) = 6$, its values only have prime divisors $\\{2, 3\\}$. Non-constancy is required so that $|Q(t)| \\to \\infty$ as $t \\to \\infty$.',
+      explanation: 'If $P(X) = 6$, its values only have prime divisors $\\{2, 3\\}$. Non-constancy is required so that $|P(n P(0) M)/P(0)| \\to \\infty$ as $n \\to \\infty$.',
     },
   },
   '10/def-10.13': {
@@ -374,18 +374,18 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.16': {
     whyItWorks:
-      'Substituting $X = T + 1$ transforms $(X^p - 1)/(X - 1)$ into $((T + 1)^p - 1)/T = T^{p-1} + \\binom{p}{p-1}T^{p-2} + \\dots + p$. Every non-leading coefficient is a binomial coefficient $\\binom{p}{k}$ divisible by $p$, while the constant term is $p$, which is not divisible by $p^2$, satisfying Eisenstein’s Criterion.',
+      'Shifting $X \\mapsto X + 1$ transforms $(X^p - 1)/(X - 1)$ into $((X + 1)^p - 1)/X = X^{p-1} + \\binom{p}{p-1}X^{p-2} + \\dots + p$. Every non-leading coefficient is a binomial coefficient $\\binom{p}{k}$ divisible by $p$, while the constant term is $p$, which is not divisible by $p^2$, satisfying Eisenstein’s Criterion.',
     toyExample: {
-      title: 'Applying the Shift X = T + 1 for p = 5',
-      setup: 'Shift $\\Phi_5(X) = X^4 + X^3 + X^2 + X + 1$ by setting $X = T + 1$:',
+      title: 'Applying the Shift X ↦ X + 1 for p = 5',
+      setup: 'Shift $\\Phi_5(X) = X^4 + X^3 + X^2 + X + 1$ by replacing $X$ with $X + 1$:',
       math: [
-        '(T + 1)^5 - 1 = T^5 + 5T^4 + 10T^3 + 10T^2 + 5T',
-        '\\Phi_5(T + 1) = \\frac{(T + 1)^5 - 1}{T} = T^4 + 5T^3 + 10T^2 + 10T + 5',
+        '(X + 1)^5 - 1 = X^5 + 5X^4 + 10X^3 + 10X^2 + 5X',
+        '\\Phi_5(X + 1) = \\frac{(X + 1)^5 - 1}{X} = X^4 + 5X^3 + 10X^2 + 10X + 5',
       ],
       result: 'Now $5$ divides $5, 10, 10, 5$ while $5 \\nmid 1$ and $5^2 \\nmid 5$, so Eisenstein proves $\\Phi_5$ irreducible.',
     },
     quickCheck: {
-      question: 'Why do we substitute $X = T + 1$ before applying Eisenstein to $\\Phi_p(X) = X^{p-1} + \\dots + X + 1$?',
+      question: 'Why do we shift $X \\mapsto X + 1$ before applying Eisenstein to $\\Phi_p(X) = X^{p-1} + \\dots + X + 1$?',
       options: [
         'To double the degree of $\\Phi_p$',
         'Because shifting turns all $1$ coefficients into binomial coefficients $\\binom{p}{k}$ divisible by $p$, with constant term $p$',
@@ -393,7 +393,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'Only to make the polynomial even',
       ],
       answerIndex: 1,
-      explanation: 'All coefficients of $\\Phi_p(X)$ equal $1$, so no prime divides them; shifting by $1$ introduces $p \\mid \\binom{p}{k}$ for every term below $T^{p-1}$ and leaves constant term $p$.',
+      explanation: 'All coefficients of $\\Phi_p(X)$ equal $1$, so no prime divides them; shifting by $+1$ introduces $p \\mid \\binom{p}{k}$ for every term below $X^{p-1}$ and leaves constant term $p$.',
     },
   },
   '10/def-10.17': {
@@ -470,7 +470,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/lem-10.20': {
     whyItWorks:
-      'Evaluating the geometric identity $X^{qb} - 1 = (X^b - 1)(1 + X^b + \\dots + X^{(q-1)b})$ isolates the leftover power $X^r - 1$ without ever introducing fractions.\n\nThis polynomial parallel to Lemma 1.17 shows why roots of unity shared by $X^a - 1$ and $X^b - 1$ are precisely the $\\gcd(a, b)$-th roots of unity.',
+      'Evaluating the geometric identity $X^{b\\lfloor a/b \\rfloor} - 1 = (X^b - 1)(1 + X^b + \\dots + X^{(\\lfloor a/b \\rfloor - 1)b})$ isolates the leftover power $X^{a \\bmod b} - 1$ without ever introducing fractions.\n\nThis polynomial parallel to Lemma 1.17 shows why roots of unity shared by $X^a - 1$ and $X^b - 1$ are precisely the $\\gcd(a, b)$-th roots of unity.',
     toyExample: {
       title: 'Verifying Bézout for X⁶ − 1 and X⁴ − 1',
       setup: 'Compute $\\gcd(X^6 - 1, X^4 - 1)$ directly by exponent reduction:',
@@ -494,7 +494,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '10/thm-10.22': {
     whyItWorks:
-      'Whereas the factorial block $n! + 2, \\dots, n! + n$ only ensures compositeness, choosing $n$ distinct primes $p_1, \\dots, p_n$ lets CRT impose $x \\equiv -j \\pmod{p_j^k}$ simultaneously for $j = 1, \\dots, n$. Pairwise coprimality of $p_1^k, \\dots, p_n^k$ guarantees infinitely many positive solutions $x$.',
+      'Whereas the factorial block $n! + 2, \\dots, n! + n$ only ensures compositeness, choosing $n$ distinct primes $p_1, \\dots, p_n$ lets CRT impose $x \\equiv -i \\pmod{p_i^k}$ simultaneously for $i = 1, \\dots, n$. Pairwise coprimality of $p_1^k, \\dots, p_n^k$ guarantees infinitely many positive solutions $x$.',
     toyExample: {
       title: 'Building 3 Consecutive Integers Divisible by Prime Squares',
       setup: 'Solve the CRT system for $(n, k) = (3, 2)$ using primes $2, 3, 5$:',
@@ -505,7 +505,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       result: 'CRT produces infinitely many runs of $n$ consecutive integers each divisible by a prime $k$-th power.',
     },
     quickCheck: {
-      question: 'Why does Theorem 10.22 choose $n$ distinct primes $p_1, \\dots, p_n$ and impose $x \\equiv -j \\pmod{p_j^k}$?',
+      question: 'Why does Theorem 10.22 choose $n$ distinct primes $p_1, \\dots, p_n$ and impose $x \\equiv -i \\pmod{p_i^k}$?',
       options: [
         'So the moduli $p_1^k, \\dots, p_n^k$ are pairwise coprime, guaranteeing a CRT solution',
         'So $p_1 + \\dots + p_n$ is prime',
@@ -736,7 +736,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     quickCheck: {
       question: 'In WE 10.31, why must the positive CRT solution $x$ be lifted to satisfy $x > \\max_i M_i$ (especially when $m = 1$)?',
       options: [
-        'Because when $m = 1$, each bucket $M_i = p_i$ is a single prime, so $x + i = M_i$ would leave $x + i$ prime instead of composite',
+        'Because when $m = 1$, each bucket $M_i = q_{i,1}$ is a single prime, so $x + i = M_i$ would leave $x + i$ prime instead of composite',
         'Because CRT only yields negative numbers',
         'Because $M_1, \\dots, M_k$ are not coprime for small $x$',
       ],

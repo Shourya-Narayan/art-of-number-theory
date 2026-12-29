@@ -17,9 +17,9 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       'Find all primitive roots modulo $25$ and exhibit one primitive root modulo $50$.',
     hint:
-      'Find a primitive root $r$ modulo $5$ first, then test whether $r^4 \\not\\equiv 1 \\pmod{25}$ to lift it to a generator $g$ modulo $25$. Take powers $g^i$ with $\\gcd(i, 20) = 1$ for all primitive roots mod $25$, and pick an odd one for mod $50$.',
+      'Find a primitive root $g$ modulo $5$ first, then test whether $g^4 \\not\\equiv 1 \\pmod{25}$ to lift it modulo $25$. Take powers $g^i$ with $\\gcd(i, 20) = 1$ for all primitive roots mod $25$, and pick an odd one for mod $50$.',
     keyIdea:
-      'Both $25 = 5^2$ and $50 = 2 \\cdot 5^2$ belong to the cyclic list in Theorem 9.9, so we never need to test all $20$ units modulo $25$ by hand.\n\nStart with a primitive root $r$ modulo $5$ and verify $r^{p-1} \\not\\equiv 1 \\pmod{p^2}$ to lift it to a generator $g$ modulo $25$. The remaining $\\varphi(20) = 8$ roots come from $g^i$ with $\\gcd(i, 20) = 1$, and any odd one generates modulo $50$.',
+      'Both $25 = 5^2$ and $50 = 2 \\cdot 5^2$ belong to the cyclic list in Theorem 9.9, so we never need to test all $20$ units modulo $25$ by hand.\n\nStart with a primitive root $g$ modulo $5$ and verify $g^{p-1} \\not\\equiv 1 \\pmod{p^2}$ to lift it to a generator modulo $25$. The remaining $\\varphi(20) = 8$ roots come from $g^i$ with $\\gcd(i, 20) = 1$, and any odd one generates modulo $50$.',
     steps: [
       {
         label: '1. Verify g = 2 lifts directly from modulo 5 to modulo 25',
@@ -32,7 +32,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: '2^{5-1} = 2^4 = 16 \\not\\equiv 1 \\pmod{25}',
-            reason: 'Check the lifting criterion $r^{p-1} \\not\\equiv 1 \\pmod{p^2}$ from Theorem 9.9 (Step 3) at $p = 5$ and $r = 2$.',
+            reason: 'Check the lifting criterion $g^{p-1} \\not\\equiv 1 \\pmod{p^2}$ from Theorem 9.9 (Step 3) at $p = 5$ and $g = 2$.',
           },
           {
             math: '\\operatorname{ord}_{25}(2) = 20 = \\varphi(25) \\qquad \\bigl(2^{10} = 1024 \\equiv -1 \\pmod{25}\\bigr)',
@@ -88,8 +88,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'By multiplicativity of Euler’s totient, doubling an odd prime power leaves the unit-group size unchanged.',
           },
           {
-            math: '\\gcd(3, 50) = 1 \\quad \\text{and} \\quad \\bigl(3^k \\equiv 1 \\pmod{50} \\iff 3^k \\equiv 1 \\pmod{25}\\bigr)',
-            reason: 'Since $3$ is odd, $3^k \\equiv 1 \\pmod{2}$ holds for every $k$, so CRT equates the congruences modulo $50$ and modulo $25$.',
+            math: '\\gcd(3, 50) = 1 \\quad \\text{and} \\quad \\bigl(3^m \\equiv 1 \\pmod{50} \\iff 3^m \\equiv 1 \\pmod{25}\\bigr)',
+            reason: 'Since $3$ is odd, $3^m \\equiv 1 \\pmod{2}$ holds for every $m$, so CRT equates the congruences modulo $50$ and modulo $25$.',
           },
           {
             math: '\\operatorname{ord}_{50}(3) = \\operatorname{ord}_{25}(3) = 20 = \\varphi(50)',
@@ -104,9 +104,9 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'A primitive root $r$ modulo $p$ lifts to every $p^k$ ($k \\ge 2$) whenever $r^{p-1} \\not\\equiv 1 \\pmod{p^2}$ (if that fails, $r + p$ always succeeds), and any odd primitive root modulo $p^k$ automatically generates modulo $2p^k$.',
+      'A primitive root $g$ modulo $p$ lifts to every $p^k$ ($k \\ge 2$) whenever $g^{p-1} \\not\\equiv 1 \\pmod{p^2}$ (if that fails, $g + p$ always succeeds), and any odd primitive root modulo $p^k$ automatically generates modulo $2p^k$.',
     pitfall:
-      'Assuming every primitive root $r$ modulo $p$ automatically lifts to $p^2$ fails at $p = 5$: $7$ is primitive modulo $5$, yet $7^4 = 2401 \\equiv 1 \\pmod{25}$, giving order $4 < 20$.\n\nReusing an even generator modulo $p^2$ (such as $g = 2$) for $2p^2$ also breaks because $\\gcd(2, 50) = 2 > 1$ is not a unit modulo $50$; add $p^k$ to make an even generator odd.',
+      'Assuming every primitive root $g$ modulo $p$ automatically lifts to $p^2$ fails at $p = 5$: $7$ is primitive modulo $5$, yet $7^4 = 2401 \\equiv 1 \\pmod{25}$, giving order $4 < 20$.\n\nReusing an even generator modulo $p^2$ (such as $g = 2$) for $2p^2$ also breaks because $\\gcd(2, 50) = 2 > 1$ is not a unit modulo $50$; add $p^k$ to make an even generator odd.',
     relations: [
       { kind: 'requires', target: '9/def-9.6' },
       { kind: 'requires', target: '9/thm-9.2' },
@@ -323,17 +323,17 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
         label: '2. Pin down ordq(a) = 2ᵏ⁺¹ to prove q ≡ 1 (mod 2ᵏ⁺¹)',
         lines: [
           {
-            math: 'd := \\operatorname{ord}_q(a) \\implies d \\mid 2^{k+1} \\quad \\text{and} \\quad d \\nmid 2^k',
+            math: '\\operatorname{ord}_q(a) \\mid 2^{k+1} \\quad \\text{and} \\quad \\operatorname{ord}_q(a) \\nmid 2^k',
             reason: 'Apply Theorem 9.2(1) to the pair of congruences $a^{2^{k+1}} \\equiv 1$ and $a^{2^k} \\not\\equiv 1 \\pmod{q}$.',
           },
           {
-            math: 'd = 2^{k+1} \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2^{k+1}}',
+            math: '\\operatorname{ord}_q(a) = 2^{k+1} \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2^{k+1}}',
             reason: 'The sole divisor of $2^{k+1}$ not dividing $2^k$ is $2^{k+1}$, so Fermat’s Little Theorem and Thm 9.2(1) give $2^{k+1} \\mid (q - 1)$.',
             highlight: true,
           },
         ],
-        math: ['d := \\operatorname{ord}_q(a) \\mid 2^{k+1},\\; d \\nmid 2^k \\implies d = 2^{k+1} \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2^{k+1}}'],
-        note: 'Every proper divisor of $2^{k+1}$ divides $2^k$, so the conditions $d \\mid 2^{k+1}$ and $d \\nmid 2^k$ force $d = 2^{k+1}$, and Theorem 9.2(1) gives $2^{k+1} \\mid (q - 1)$. When $m = 1$ and $k \\ge 2$, WE 9.21 sharpens this to $2^{k+2} \\mid (q - 1)$.',
+        math: ['\\operatorname{ord}_q(a) \\mid 2^{k+1},\\; \\operatorname{ord}_q(a) \\nmid 2^k \\implies \\operatorname{ord}_q(a) = 2^{k+1} \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2^{k+1}}'],
+        note: 'Every proper divisor of $2^{k+1}$ divides $2^k$, so the conditions $\\operatorname{ord}_q(a) \\mid 2^{k+1}$ and $\\operatorname{ord}_q(a) \\nmid 2^k$ force $\\operatorname{ord}_q(a) = 2^{k+1}$, and Theorem 9.2(1) gives $2^{k+1} \\mid (q - 1)$. When $m = 1$ and $k \\ge 2$, WE 9.21 sharpens this to $2^{k+2} \\mid (q - 1)$.',
         tag: 'general-2k',
         chips: [{ text: '$q \\equiv 1 \\pmod{2^{k+1}}$', tone: 'green', tag: 'general-2k' }],
       },
@@ -344,20 +344,20 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'q \\mid (2^p + 1) \\implies 2^p \\equiv -1 \\not\\equiv 1 \\pmod{q}, \\qquad 2^{2p} \\equiv 1 \\pmod{q}',
-            reason: 'Since $2^p + 1$ is odd, $q$ is odd, so $e := \\operatorname{ord}_q(2)$ divides $2p$ without dividing $p$.',
+            reason: 'Since $2^p + 1$ is odd, $q$ is odd, so $\\operatorname{ord}_q(2)$ divides $2p$ without dividing $p$.',
           },
           {
-            math: 'e \\in \\{1, 2, p, 2p\\} \\setminus \\{1, p\\} \\implies e \\in \\{2, 2p\\}',
+            math: '\\operatorname{ord}_q(2) \\in \\{1, 2, p, 2p\\} \\setminus \\{1, p\\} \\implies \\operatorname{ord}_q(2) \\in \\{2, 2p\\}',
             reason: 'Because $p$ is an odd prime, the only divisors of $2p$ that do not divide $p$ are $2$ and $2p$.',
           },
           {
-            math: 'e = 2 \\implies q \\mid (2^2 - 1) = 3 \\implies q = 3; \\qquad e = 2p \\implies 2p \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2p}',
+            math: '\\operatorname{ord}_q(2) = 2 \\implies q \\mid (2^2 - 1) = 3 \\implies q = 3; \\qquad \\operatorname{ord}_q(2) = 2p \\implies 2p \\mid (q - 1) \\implies q \\equiv 1 \\pmod{2p}',
             reason: 'Order $2$ forces $q = 3$, while order $2p$ forces $q \\equiv 1 \\pmod{2p}$ by Theorem 9.2(1).',
             highlight: true,
           },
         ],
-        math: ['2^p \\equiv -1 \\pmod{q} \\implies e := \\operatorname{ord}_q(2) \\mid 2p,\\; e \\nmid p \\implies e \\in \\{2, 2p\\}'],
-        note: 'If $e = 2$, then $q \\mid (2^2 - 1) = 3$, forcing $q = 3$ (which indeed divides $2^p + 1$ for every odd $p$). If $e = 2p$, then Theorem 9.2(1) forces $2p \\mid (q - 1)$, i.e., $q \\equiv 1 \\pmod{2p}$.',
+        math: ['2^p \\equiv -1 \\pmod{q} \\implies \\operatorname{ord}_q(2) \\mid 2p,\\; \\operatorname{ord}_q(2) \\nmid p \\implies \\operatorname{ord}_q(2) \\in \\{2, 2p\\}'],
+        note: 'If $\\operatorname{ord}_q(2) = 2$, then $q \\mid (2^2 - 1) = 3$, forcing $q = 3$ (which indeed divides $2^p + 1$ for every odd $p$). If $\\operatorname{ord}_q(2) = 2p$, then Theorem 9.2(1) forces $2p \\mid (q - 1)$, i.e., $q \\equiv 1 \\pmod{2p}$.',
         isKeyManipulation: true,
         tag: 'odd-p-case',
         chips: [{ text: '$q = 3$ or $q \\equiv 1 \\pmod{2p}$', tone: 'gold', tag: 'odd-p-case' }],
@@ -391,7 +391,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '1. Classify odd prime factors of n² + 1 via (−1/p) = +1',
         whyMove:
-          'Unlike primes congruent to $3 \\pmod{4}$ (which a linear Euclid product $4P - 1$ captures), forcing primes into $1 \\pmod{4}$ requires a quadratic polynomial $n^2 + 1$ whose roots make $-1$ a square modulo $p$.',
+          'Unlike primes congruent to $3 \\pmod{4}$ (which a linear Euclid product captures), forcing primes into $1 \\pmod{4}$ requires a quadratic polynomial $n^2 + 1$ whose roots make $-1$ a square modulo $p$.',
         lines: [
           {
             math: 'p \\mid (n^2 + 1) \\; (p \\text{ odd prime}) \\implies n^2 \\equiv -1 \\pmod{p}',
@@ -399,7 +399,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\left(\\frac{-1}{p}\\right) = +1',
-            reason: 'The root $x = n$ of $x^2 \\equiv -1 \\pmod{p}$ certifies that $-1$ is a quadratic residue modulo $p$ (Def 9.11).',
+            reason: 'The congruence $n^2 \\equiv -1 \\pmod{p}$ certifies that $-1$ is a quadratic residue modulo $p$ (Def 9.11).',
           },
           {
             math: '\\left(\\frac{-1}{p}\\right) = (-1)^{(p-1)/2} = +1 \\xRightarrow{\\text{Thm 9.14(1)}} p \\equiv 1 \\pmod{4}',
@@ -554,7 +554,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
       }
     ],
     takeaway:
-      'Whereas the linear expression $4P - 1$ suffices to produce primes congruent to $3 \\pmod{4}$ (Thm 2.10), forcing primes into $1 \\pmod{4}$ requires a quadratic polynomial: $(2P)^2 + 1$ guarantees that every prime factor makes $-1$ a quadratic residue.',
+      'Whereas the linear expression $4p_1 \\cdots p_k - 1$ suffices to produce primes congruent to $3 \\pmod{4}$ (Thm 2.10), forcing primes into $1 \\pmod{4}$ requires a quadratic polynomial: $(2p_1 \\cdots p_k)^2 + 1$ guarantees that every prime factor makes $-1$ a quadratic residue.',
     pitfall:
       'Omitting the factor of $2$ in Euclid’s construction via $N = (p_1 p_2 \\cdots p_k)^2 + 1$ makes $N \\equiv 2 \\pmod{4}$ because every $p_i \\equiv 1 \\pmod{4}$ is odd.\n\nThat lets the even prime $q = 2 \\not\\equiv 1 \\pmod{4}$ enter as a divisor; placing $2$ inside the square keeps $N$ odd, or you must divide out the single factor of $2$ first.',
     relations: [
@@ -592,13 +592,13 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Squaring $n^4 \\equiv -1 \\pmod{p}$ gives $n^8 \\equiv 1 \\pmod{p}$.',
           },
           {
-            math: 'd := \\operatorname{ord}_p(n) \\mid 8,\\; d \\nmid 4 \\implies d = 8 \\mid (p - 1) \\implies p \\equiv 1 \\pmod{8}',
+            math: '\\operatorname{ord}_p(n) \\mid 8,\\; \\operatorname{ord}_p(n) \\nmid 4 \\implies \\operatorname{ord}_p(n) = 8 \\mid (p - 1) \\implies p \\equiv 1 \\pmod{8}',
             reason: 'The sole divisor of $8$ not dividing $4$ is $8$, so Theorem 9.2(1) forces $8 \\mid (p - 1)$.',
             highlight: true,
           },
         ],
-        math: ['n^4 \\equiv -1 \\pmod{p} \\implies n^8 \\equiv 1 \\pmod{p}; \\qquad d := \\operatorname{ord}_p(n) \\mid 8,\\; d \\nmid 4 \\implies d = 8'],
-        note: 'Since $p$ is odd, $-1 \\not\\equiv 1 \\pmod{p}$, so $d = 8$ is the unique divisor of $8$ not dividing $4$, giving $8 \\mid (p - 1)$ by Theorem 9.2(1). This also follows directly from $n^4 + 1 = \\Phi_8(n)$ via Theorem 9.4(2).',
+        math: ['n^4 \\equiv -1 \\pmod{p} \\implies n^8 \\equiv 1 \\pmod{p}; \\qquad \\operatorname{ord}_p(n) \\mid 8,\\; \\operatorname{ord}_p(n) \\nmid 4 \\implies \\operatorname{ord}_p(n) = 8'],
+        note: 'Since $p$ is odd, $-1 \\not\\equiv 1 \\pmod{p}$, so $8$ is the unique divisor of $8$ not dividing $4$, giving $8 \\mid (p - 1)$ by Theorem 9.2(1). This also follows directly from $n^4 + 1 = \\Phi_8(n)$ via Theorem 9.4(2).',
         isKeyManipulation: true,
         tag: 'ord-8',
         chips: [{ text: '$\\operatorname{ord}_p(n) = 8 \\implies p \\equiv 1 \\pmod{8}$', tone: 'blue', tag: 'ord-8' }],
@@ -877,9 +877,9 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be an odd prime and $c \\in \\mathbb{F}_p$. Using Legendre character sums, compute the exact number $N_p(c)$ of solutions $(x, y) \\in \\mathbb{F}_p^2$ to $x^2 + y^2 \\equiv c \\pmod{p}$ for both $c \\equiv 0$ and $c \\not\\equiv 0 \\pmod{p}$, and deduce that every residue modulo $p$ is a sum of two squares in $\\mathbb{F}_p$.',
     hint:
-      'Separate $c \\equiv 0$ from $c \\not\\equiv 0 \\pmod{p}$, and write the number of solutions for a fixed $a = x^2$ as $(1 + (\\frac{a}{p}))(1 + (\\frac{c - a}{p}))$. Expand over $a \\in \\mathbb{F}_p$, drop the vanishing linear sums, and substitute $b = a^{-1}$ in the product sum.',
+      'Separate $c \\equiv 0$ from $c \\not\\equiv 0 \\pmod{p}$, and write the number of solutions for a fixed $a = x^2$ as $(1 + (\\frac{a}{p}))(1 + (\\frac{c - a}{p}))$. Expand over $a \\in \\mathbb{F}_p$, drop the vanishing linear sums, and substitute $u = ca^{-1} - 1$ in the product sum.',
     keyIdea:
-      'Pairing squares $x^2$ and $y^2$ directly is awkward because quadratic residues sit irregularly inside $\\mathbb{F}_p$. Instead, count roots of $x^2 \\equiv a$ and $y^2 \\equiv c - a$ algebraically using the indicator $1 + \\left(\\frac{u}{p}\\right)$.\n\nBoth linear Legendre sums vanish by Theorem 9.12(2), leaving only the quadratic sum $\\sum_a \\left(\\frac{a(c - a)}{p}\\right)$. Factoring out $a^2$ and setting $b = a^{-1}$ evaluates it cleanly.',
+      'Pairing squares $x^2$ and $y^2$ directly is awkward because quadratic residues sit irregularly inside $\\mathbb{F}_p$. Instead, count roots of $x^2 \\equiv a$ and $y^2 \\equiv c - a$ algebraically using the indicator $1 + \\left(\\frac{u}{p}\\right)$.\n\nBoth linear Legendre sums vanish by Theorem 9.12(2), leaving only the quadratic sum $\\sum_a \\left(\\frac{a(c - a)}{p}\\right)$. Factoring out $a^2$ and setting $u = ca^{-1} - 1$ evaluates it cleanly.',
     steps: [
       {
         label: '1. Expand indicator sum and cancel both linear Legendre sums',
@@ -929,15 +929,15 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '3. Case c ≢ 0: pull out a² via b = a⁻¹ to get Nₚ(c) = p − (−1/p)',
         whyMove:
-          'To convert the quadratic argument $a(c - a)$ into a linear variable whose Legendre sum we know, drop the zero term $a = 0$ and pull out the square $a^2$ via the change of variable $b = a^{-1} \\in \\mathbb{F}_p^\\times$.',
+          'To convert the quadratic argument $a(c - a)$ into a linear variable whose Legendre sum we know, drop the zero term $a = 0$ and pull out the square $a^2$ via the change of variable $u = ca^{-1} - 1$ on $\\mathbb{F}_p^\\times$.',
         lines: [
           {
-            math: 'a \\in \\mathbb{F}_p^\\times,\\; b := a^{-1} \\implies \\left(\\frac{a(c - a)}{p}\\right) = \\left(\\frac{a^2(cb - 1)}{p}\\right) = \\left(\\frac{cb - 1}{p}\\right)',
+            math: 'a \\in \\mathbb{F}_p^\\times \\implies \\left(\\frac{a(c - a)}{p}\\right) = \\left(\\frac{a^2(ca^{-1} - 1)}{p}\\right) = \\left(\\frac{ca^{-1} - 1}{p}\\right)',
             reason: 'Drop the zero summand $a = 0$ and cancel $\\left(\\frac{a^2}{p}\\right) = +1$ using multiplicativity.',
           },
           {
-            math: 'u := cb - 1 \\text{ bijects } \\mathbb{F}_p^\\times \\longrightarrow \\mathbb{F}_p \\setminus \\{-1\\} \\qquad (c \\not\\equiv 0 \\pmod{p})',
-            reason: 'Because $c \\not\\equiv 0 \\pmod{p}$, $b \\mapsto cb - 1$ hits every residue in $\\mathbb{F}_p$ except $c \\cdot 0 - 1 = -1$.',
+            math: 'u := ca^{-1} - 1 \\text{ bijects } \\mathbb{F}_p^\\times \\longrightarrow \\mathbb{F}_p \\setminus \\{-1\\} \\qquad (c \\not\\equiv 0 \\pmod{p})',
+            reason: 'Because $c \\not\\equiv 0 \\pmod{p}$ and $a \\mapsto a^{-1}$ permutes $\\mathbb{F}_p^\\times$, $u$ hits every residue in $\\mathbb{F}_p$ except $c \\cdot 0 - 1 = -1$.',
           },
           {
             math: '\\sum_{u \\in \\mathbb{F}_p \\setminus \\{-1\\}} \\left(\\frac{u}{p}\\right) = \\sum_{u \\in \\mathbb{F}_p} \\left(\\frac{u}{p}\\right) - \\left(\\frac{-1}{p}\\right) = -\\left(\\frac{-1}{p}\\right)',
@@ -950,7 +950,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          '\\left(\\frac{a(c - a)}{p}\\right) = \\left(\\frac{a^2(cb - 1)}{p}\\right) = \\left(\\frac{cb - 1}{p}\\right) \\qquad (b = a^{-1} \\in \\mathbb{F}_p^\\times)',
+          '\\left(\\frac{a(c - a)}{p}\\right) = \\left(\\frac{a^2(ca^{-1} - 1)}{p}\\right) = \\left(\\frac{ca^{-1} - 1}{p}\\right) \\qquad (a \\in \\mathbb{F}_p^\\times)',
           '\\sum_{u \\in \\mathbb{F}_p \\setminus \\{-1\\}} \\left(\\frac{u}{p}\\right) = -\\left(\\frac{-1}{p}\\right) \\implies N_p(c) = p - \\left(\\frac{-1}{p}\\right) \\ge p - 1 \\ge 2 > 0',
         ],
         note: 'As $a$ runs over $\\mathbb{F}_p^\\times$, $u := ca^{-1} - 1$ takes every value in $\\mathbb{F}_p$ except $-1$. Subtracting that single missing term from $\\sum_{u \\in \\mathbb{F}_p} \\left(\\frac{u}{p}\\right) = 0$ yields $N_p(c) = p - \\left(\\frac{-1}{p}\\right) \\ge 2$, proving that every residue in $\\mathbb{F}_p$ is a sum of two squares.',

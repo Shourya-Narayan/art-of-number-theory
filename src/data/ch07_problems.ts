@@ -131,7 +131,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
           'Convert every simultaneous divisibility condition into a single divisor via least common multiples so each set becomes a pure multiple set $A_d$ ready for floor counting.',
         lines: [
           {
-            math: 'A_d := \\bigl\\{m \\in \\{1, \\dots, 1000\\} : d \\mid m\\bigr\\}',
+            math: 'A_d := \\bigl\\{k \\in \\{1, \\dots, 1000\\} : d \\mid k\\bigr\\}',
             reason: 'Define the set of multiples of $d$ inside $\\{1, \\dots, 1000\\}$.',
           },
           {
@@ -144,7 +144,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['A_4 = \\{4k\\}, \\quad A_4 \\cap A_6 = A_{12}, \\quad A_4 \\cap A_{10} = A_{20}, \\quad A_4 \\cap A_6 \\cap A_{10} = A_{60}'],
+        math: ['A_d := \\{k \\in \\{1, \\dots, 1000\\} : d \\mid k\\}, \\quad A_4 \\cap A_6 = A_{12}, \\quad A_4 \\cap A_{10} = A_{20}, \\quad A_4 \\cap A_6 \\cap A_{10} = A_{60}'],
         note: 'Being divisible by both $4$ and $6$ means being divisible by $\\operatorname{lcm}(4, 6) = 12$, not $24$; similarly $\\operatorname{lcm}(4, 10) = 20$ and $\\operatorname{lcm}(12, 20) = 60$.',
         isKeyManipulation: true,
         tag: 'lcm-sets',
@@ -440,7 +440,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\sum_{k=1}^{50} \\tau(k) = 2\\sum_{d=1}^{7} \\left\\lfloor \\frac{50}{d} \\right\\rfloor - 7^2',
-            reason: 'Apply Dirichlet’s Hyperbola Method (Thm 7.9) with $n = 50$ and $s = 7$.',
+            reason: 'Apply Dirichlet’s Hyperbola Method (Thm 7.9) at $50$ with $s = 7$.',
           },
           {
             math: '\\sum_{k=1}^{50} \\tau(k) = 2(128) - 49 = 256 - 49 = 207',
@@ -449,7 +449,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: ['\\sum_{k=1}^{50} \\tau(k) = 2 \\sum_{d=1}^7 \\left\\lfloor \\frac{50}{d} \\right\\rfloor - 7^2 = 2(128) - 49 = 256 - 49 = 207'],
-        note: 'By Thm 7.9, the two symmetric wings $ab \\le 50$ ($a \\le 7$ and $b \\le 7$) overlap on the square $[1, 7]^2$ of size $49$, yielding $207$.',
+        note: 'By Thm 7.9, the two symmetric wings of $dq \\le 50$ ($d \\le 7$ and $q \\le 7$) overlap on the square $\\{1, \\dots, 7\\}^2$ of size $49$, yielding $207$.',
         isKeyManipulation: true,
         tag: 'dir-207',
         chips: [{ text: '$\\sum_{k=1}^{50} \\tau(k) = 207$', tone: 'gold', tag: 'dir-207' }],
@@ -470,7 +470,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: ['\\sum_{k=1}^{50} \\tau(k) \\equiv \\#\\{\\text{squares } \\le 50\\} = \\lfloor \\sqrt{50} \\rfloor = 7 \\equiv 1 \\pmod{2}, \\qquad 207 \\equiv 1 \\pmod{2} \\; \\checkmark'],
-        note: 'Because $\\tau(k)$ is odd if and only if $k$ is a perfect square, the sum shares parity with $s = \\lfloor \\sqrt{n} \\rfloor$, matching $2\\sum - s^2 \\equiv s^2 \\equiv s \\pmod{2}$.',
+        note: 'Because $\\tau(k)$ is odd if and only if $k$ is a perfect square, the sum shares parity with $s = \\lfloor \\sqrt{50} \\rfloor = 7$, matching $2\\sum - s^2 \\equiv s^2 \\equiv s \\pmod{2}$.',
         tag: 'parity-check',
         chips: [{ text: '$207 \\equiv 7 \\equiv 1 \\pmod 2$ ✓', tone: 'green', tag: 'parity-check' }],
       },
@@ -478,7 +478,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Dirichlet’s identity $\\sum_{k=1}^n \\tau(k) = 2\\sum_{d=1}^s \\lfloor n/d \\rfloor - s^2$ includes a built-in parity check: the total must have the same parity as $s = \\lfloor \\sqrt{n} \\rfloor$.',
     pitfall:
-      'Forgetting to subtract the $7 \\times 7$ overlap square gives $256$, which is even and immediately fails the parity check $\\lfloor \\sqrt{50} \\rfloor = 7 \\equiv 1 \\pmod{2}$.\n\nLikewise, summing up to $\\lceil \\sqrt{50} \\rceil = 8$ instead of $\\lfloor \\sqrt{50} \\rfloor = 7$ yields $2(128 + 6) - 64 = 204$, because the $8 \\times 8$ square over-subtracts pairs with $ab > 50$.',
+      'Forgetting to subtract the $7 \\times 7$ overlap square gives $256$, which is even and immediately fails the parity check $\\lfloor \\sqrt{50} \\rfloor = 7 \\equiv 1 \\pmod{2}$.\n\nLikewise, summing up to $\\lceil \\sqrt{50} \\rceil = 8$ instead of $\\lfloor \\sqrt{50} \\rfloor = 7$ yields $2(128 + 6) - 64 = 204$, because the $8 \\times 8$ square over-subtracts pairs with $dq > 50$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.3' },
       { kind: 'requires', target: '7/thm-7.9' },
@@ -1000,7 +1000,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Combine 9 | j and 15 | j via lcm(9, 15) = 45',
         whyMove:
-          'Merge the two simultaneous divisibility conditions into a single divisor via $\\operatorname{lcm}(9, 15)$ so the count reduces to one floor $\\lfloor 2024/d \\rfloor$.',
+          'Merge the two simultaneous divisibility conditions into a single divisor via $\\operatorname{lcm}(9, 15)$ so the count reduces to one floor $\\lfloor 2024/45 \\rfloor$.',
         lines: [
           {
             math: '9 = 3^2, \\quad 15 = 3 \\cdot 5 \\implies \\operatorname{lcm}(9, 15) = 3^2 \\cdot 5 = 45',
@@ -1222,7 +1222,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\text{Jump points in } \\left[0, \\frac{1}{2}\\right): \\quad 0 < \\frac{1}{8} < \\frac{1}{6} < \\frac{1}{4} = \\frac{2}{8} < \\frac{1}{3} = \\frac{2}{6} < \\frac{3}{8}',
-            reason: 'A term $\\lfloor cx \\rfloor$ jumps by $+1$ whenever $cx \\in \\mathbb{Z}$; note $1/4$ triggers both $\\lfloor 4x \\rfloor$ and $\\lfloor 8x \\rfloor$.',
+            reason: 'Each floor term jumps by $+1$ whenever its argument hits an integer; note $1/4$ triggers both $\\lfloor 4x \\rfloor$ and $\\lfloor 8x \\rfloor$.',
           },
           {
             math: 'g(0) = 0 \\xrightarrow{1/8} 1 \\xrightarrow{1/6} 2 \\xrightarrow{1/4\\;(+2)} 4 \\xrightarrow{1/3} 5 \\xrightarrow{3/8} 6 \\xrightarrow{1/2\\;(+4)} 10',
@@ -1355,7 +1355,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '2n \\in \\mathbb{Z} \\implies \\left(k^2 - k < 2n \\le k^2 + k \\iff k^2 - k + \\frac{1}{4} < 2n < k^2 + k + \\frac{1}{4}\\right)',
-            reason: 'Adding $1/4$ preserves equivalence for the integer $2n$ because no integer lies in $(L, L + 1/4]$.',
+            reason: 'Since $k^2 \\pm k$ and $2n$ are integers, adding $1/4$ crosses no integer values and preserves equivalence.',
           },
           {
             math: '\\left(k - \\frac{1}{2}\\right)^2 < 2n < \\left(k + \\frac{1}{2}\\right)^2 \\iff k - \\frac{1}{2} < \\sqrt{2n} < k + \\frac{1}{2} \\iff k = \\left\\lfloor \\sqrt{2n} + \\frac{1}{2} \\right\\rfloor',
@@ -1498,7 +1498,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Pair superadditivity yᵢ + yₖ₋ᵢ ≤ yₖ to bound 2Tₖ₋₁',
         whyMove:
-          'Termwise comparison $\\lfloor kx \\rfloor / k \\le \\lfloor nx \\rfloor / n$ fails, so sum symmetric pairs $y_i + y_{k-i} \\le y_k$ via superadditivity to extract an upper bound on partial sums $T_{k-1}$.',
+          'Termwise comparison $\\lfloor kx \\rfloor / k \\le \\lfloor nx \\rfloor / n$ fails, so set $y_k = \\lfloor kx \\rfloor$ and $T_k = \\sum_{i=1}^k y_i$, then sum symmetric pairs $y_i + y_{k-i} \\le y_k$ via superadditivity to bound $T_{k-1}$.',
         lines: [
           {
             math: 'y_k := \\lfloor kx \\rfloor, \\qquad T_k := \\sum_{i=1}^{k} y_i \\quad (T_0 := 0)',
@@ -1523,36 +1523,36 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Prove monotonicity of the normalized ratio Tₖ / [k(k + 1)]',
         whyMove:
-          'Substitute $y_k = T_k - T_{k-1}$ into $2T_{k-1} \\le (k - 1)y_k$ to uncover monotonicity of the exact Abel-summation weights $u_k = T_k / [k(k + 1)]$.',
+          'Substitute $y_k = T_k - T_{k-1}$ into $2T_{k-1} \\le (k - 1)y_k$ to uncover monotonicity of the exact Abel-summation weights $T_k / [k(k + 1)]$.',
         lines: [
           {
             math: '2T_{k-1} \\le (k - 1)(T_k - T_{k-1}) \\iff (k + 1)T_{k-1} \\le (k - 1)T_k \\qquad (k \\ge 2)',
             reason: 'Replace $y_k$ by $T_k - T_{k-1}$ and collect the $T_{k-1}$ terms on the left.',
           },
           {
-            math: 'u_k := \\frac{T_k}{k(k + 1)} \\implies u_{k-1} = \\frac{T_{k-1}}{(k - 1)k} \\le \\frac{T_k}{k(k + 1)} = u_k \\qquad (k \\ge 2)',
-            reason: 'Divide by $(k - 1)k(k + 1) > 0$ to establish $u_1 \\le u_2 \\le \\dots \\le u_{n-1}$.',
+            math: '\\frac{T_{k-1}}{(k - 1)k} \\le \\frac{T_k}{k(k + 1)} \\qquad (k \\ge 2)',
+            reason: 'Divide by $(k - 1)k(k + 1) > 0$ to show $T_k / [k(k + 1)]$ is non-decreasing for $k = 1, \\dots, n - 1$.',
             highlight: true,
           },
         ],
         math: ['2T_{k-1} \\le (k - 1)(T_k - T_{k-1}) \\iff (k + 1)T_{k-1} \\le (k - 1)T_k \\iff \\frac{T_{k-1}}{(k - 1)k} \\le \\frac{T_k}{k(k + 1)} \\quad (k \\ge 2)'],
-        note: 'Rewriting $y_k = T_k - T_{k-1}$ and dividing by $(k-1)k(k+1) > 0$ shows that the sequence $u_k = \\frac{T_k}{k(k+1)}$ is non-decreasing for $k = 1, 2, \\dots, n - 1$.',
+        note: 'Rewriting $y_k = T_k - T_{k-1}$ and dividing by $(k-1)k(k+1) > 0$ shows that the ratio $\\frac{T_k}{k(k+1)}$ is non-decreasing for $k = 1, 2, \\dots, n - 1$.',
         isKeyManipulation: true,
         tag: 'mono-ratio',
         chips: [{ text: '$\\frac{T_{k-1}}{(k-1)k} \\le \\frac{T_k}{k(k+1)}$', tone: 'green', tag: 'mono-ratio' }],
       },
       {
-        label: '3. Apply Abel summation and replace every uₖ by its maximum uₙ₋₁',
+        label: '3. Apply Abel summation and replace every ratio by its maximum',
         whyMove:
-          'Rewrite $\\sum y_k / k$ by Abel summation so the telescoping differences $1/k - 1/(k + 1) = 1/[k(k + 1)]$ generate $\\sum u_k$, then bound every $u_k$ by its maximum $u_{n-1}$.',
+          'Rewrite $\\sum y_k / k$ by Abel summation so the telescoping differences $1/k - 1/(k + 1) = 1/[k(k + 1)]$ produce $\\sum T_k / [k(k + 1)]$, then bound every ratio by its maximum at $k = n - 1$.',
         lines: [
           {
             math: '\\sum_{k=1}^{n} \\frac{y_k}{k} = \\sum_{k=1}^{n} \\frac{T_k - T_{k-1}}{k} = \\frac{T_n}{n} + \\sum_{k=1}^{n-1} T_k\\left(\\frac{1}{k} - \\frac{1}{k + 1}\\right) = \\frac{T_n}{n} + \\sum_{k=1}^{n-1} \\frac{T_k}{k(k + 1)}',
-            reason: 'Abel summation (summation by parts) converts the sum into $T_n/n + \\sum_{k=1}^{n-1} u_k$ (at $n = 1$, LHS $= y_1$).',
+            reason: 'Abel summation (summation by parts) converts the sum into $T_n/n + \\sum_{k=1}^{n-1} T_k/[k(k + 1)]$ (at $n = 1$, LHS $= y_1$).',
           },
           {
-            math: 'n \\ge 2:\\; \\sum_{k=1}^{n} \\frac{y_k}{k} \\le \\frac{T_n}{n} + (n - 1)u_{n-1} = \\frac{T_n}{n} + (n - 1)\\frac{T_{n-1}}{(n - 1)n} = \\frac{T_n + T_{n-1}}{n}',
-            reason: 'By Step 2, $u_k \\le u_{n-1}$ for all $1 \\le k \\le n - 1$, and the factor $(n - 1)$ cancels cleanly.',
+            math: 'n \\ge 2:\\; \\sum_{k=1}^{n} \\frac{y_k}{k} \\le \\frac{T_n}{n} + (n - 1)\\cdot\\frac{T_{n-1}}{(n - 1)n} = \\frac{T_n + T_{n-1}}{n}',
+            reason: 'By Step 2, $T_k/[k(k + 1)] \\le T_{n-1}/[(n - 1)n]$ for all $1 \\le k \\le n - 1$, and $(n - 1)$ cancels cleanly.',
           },
           {
             math: '\\frac{T_n + T_{n-1}}{n} = \\frac{y_n + 2T_{n-1}}{n} \\le \\frac{y_n + (n - 1)y_n}{n} = y_n = \\lfloor nx \\rfloor',
@@ -1564,7 +1564,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
           '\\sum_{k=1}^n \\frac{y_k}{k} = \\sum_{k=1}^n \\frac{T_k - T_{k-1}}{k} = \\frac{T_n}{n} + \\sum_{k=1}^{n-1} \\frac{T_k}{k(k + 1)}',
           'n = 1:\\; \\frac{y_1}{1} = y_1; \\qquad n \\ge 2:\\; \\text{LHS} \\le \\frac{T_n}{n} + (n - 1)\\cdot \\frac{T_{n-1}}{(n - 1)n} = \\frac{T_n + T_{n-1}}{n} = \\frac{y_n + 2T_{n-1}}{n} \\le \\frac{y_n + (n - 1)y_n}{n} = y_n = \\lfloor nx \\rfloor',
         ],
-        note: 'For $n = 1$, both sides equal $\\lfloor x \\rfloor$. For $n \\ge 2$, bounding $u_k \\le u_{n-1}$ for all $1 \\le k \\le n - 1$ cancels $(n - 1)$, leaving $\\frac{y_n + 2T_{n-1}}{n} \\le y_n$ by Step 1 at $k = n$.',
+        note: 'For $n = 1$, both sides equal $\\lfloor x \\rfloor$. For $n \\ge 2$, bounding $\\frac{T_k}{k(k+1)} \\le \\frac{T_{n-1}}{(n-1)n}$ for all $1 \\le k \\le n - 1$ cancels $(n - 1)$, leaving $\\frac{y_n + 2T_{n-1}}{n} \\le y_n$ by Step 1 at $k = n$.',
         isKeyManipulation: true,
         tag: 'abel-finish',
         chips: [{ text: '$\\sum y_k/k \\le (y_n + 2T_{n-1})/n \\le y_n$', tone: 'gold', tag: 'abel-finish' }],
@@ -1759,7 +1759,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Every power of two n = 2ᵐ solves σ(n) = 2n − 1',
         whyMove:
-          'To exhibit infinitely many solutions of $\\sigma(n) = 2n - 1$, test powers of $2$ whose geometric divisor sum evaluates immediately to $2^{m+1} - 1$.',
+          'To exhibit infinitely many solutions of $\\sigma(n) = 2n - 1$, test powers of two $n = 2^m$ ($m \\ge 1$), whose geometric divisor sum evaluates immediately to $2^{m+1} - 1$.',
         lines: [
           {
             math: 'r(n) = r(n - 1) \\iff 2n - 1 - \\sigma(n) = 0 \\iff \\sigma(n) = 2n - 1',

@@ -26,7 +26,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '1. Part (a): Apply the Order of a Power Formula (Thm 9.2(3))',
         whyMove:
-          'Rather than testing powers $(a^h)^m \\equiv 1$ from scratch, apply the power-order formula in Theorem 9.2(3) directly, since $h$ divides $\\operatorname{ord}_n(a) = hk$.',
+          'Rather than testing powers of $a^h$ from scratch, apply the power-order formula in Theorem 9.2(3) directly, since $h$ divides $\\operatorname{ord}_n(a) = hk$.',
         lines: [
           {
             math: '\\operatorname{ord}_n(a^h) = \\frac{\\operatorname{ord}_n(a)}{\\gcd\\bigl(h,\\; \\operatorname{ord}_n(a)\\bigr)}',
@@ -346,7 +346,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. n = 2026 = 2 · 1013: unique split of prime 1013 = 22² + 23²',
         whyMove:
-          'When $n = 2m$ is twice an odd integer, $x$ and $y$ share parity, so switching to $(a, b) = ((y + x)/2, (y - x)/2)$ divides the sum by $2$ and reduces $2026$ to the prime $1013$.',
+          'When $n$ is twice an odd integer, $x$ and $y$ share parity, so switching to $(a, b) = ((y + x)/2, (y - x)/2)$ divides the sum by $2$ and reduces $2026$ to the prime $1013$.',
         lines: [
           {
             math: 'x^2 + y^2 = 2026 = 2 \\cdot 1013 \\implies x \\equiv y \\pmod{2}',
@@ -542,7 +542,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\#\\{z \\in S^1 : f^{(n)}(z) = z\\} = 2^n - 1',
-            reason: 'The equation $z^{2^n - 1} = 1$ has $2^n - 1$ distinct complex roots $e^{2\\pi i k / (2^n - 1)}$, all on $S^1$.',
+            reason: 'The equation $z^{2^n - 1} = 1$ has $2^n - 1$ distinct complex roots, all satisfying $|z| = 1$ and hence lying on $S^1$.',
             highlight: true,
           },
         ],
@@ -557,12 +557,12 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
           'Connect the total fixed-point count $2^m - 1$ to the unknown exact-period counts $N(d)$ by proving the period-divisibility equivalence: $f^{(m)}(z) = z$ holds if and only if $\\operatorname{per}(z) \\mid m$.',
         lines: [
           {
-            math: 'd := \\operatorname{per}(z), \\qquad m = qd + r \\qquad (0 \\le r < d)',
+            math: 'd := \\operatorname{per}(z), \\qquad m = d\\left\\lfloor \\frac{m}{d} \\right\\rfloor + (m \\bmod d) \\qquad \\bigl(0 \\le (m \\bmod d) < d\\bigr)',
             reason: 'Divide any $m$ satisfying $f^{(m)}(z) = z$ by the minimal period $d$ using the Division Algorithm.',
           },
           {
-            math: 'z = f^{(m)}(z) = f^{(r)}\\bigl(f^{(qd)}(z)\\bigr) = f^{(r)}(z) \\implies r = 0 \\implies d \\mid m',
-            reason: 'Minimality of $d > 0$ forbids $0 < r < d$ with $f^{(r)}(z) = z$, forcing $r = 0$ and hence $d \\mid m$.',
+            math: 'z = f^{(m)}(z) = f^{(m \\bmod d)}\\bigl(f^{(d\\lfloor m/d \\rfloor)}(z)\\bigr) = f^{(m \\bmod d)}(z) \\implies (m \\bmod d) = 0 \\implies d \\mid m',
+            reason: 'Minimality of $d > 0$ forbids $0 < (m \\bmod d) < d$ with $f^{(m \\bmod d)}(z) = z$, forcing $(m \\bmod d) = 0$ and hence $d \\mid m$.',
           },
           {
             math: '\\sum_{d \\mid m} N(d) = 2^m - 1 \\qquad (\\forall\\, m \\ge 1)',
@@ -571,7 +571,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: ['f^{(m)}(z) = z \\iff d := \\operatorname{per}(z) \\mid m \\implies \\sum_{d \\mid m} N(d) = 2^m - 1'],
-        note: 'Let $N(d)$ denote the number of points in $S^1$ of exact period $d$. Writing $m = qd + r$ ($0 \\le r < d$) gives $z = f^{(m)}(z) = f^{(r)}(f^{(qd)}(z)) = f^{(r)}(z)$, so minimality of $d$ forces $r = 0$, i.e., $d \\mid m$.',
+        note: 'Let $N(d)$ denote the number of points in $S^1$ of exact period $d$. Dividing $m$ by $d$ gives $z = f^{(m)}(z) = f^{(m \\bmod d)}(f^{(d\\lfloor m/d \\rfloor)}(z)) = f^{(m \\bmod d)}(z)$, so minimality of $d$ forces $(m \\bmod d) = 0$, i.e., $d \\mid m$.',
         isKeyManipulation: true,
         tag: 'period-sum',
         chips: [{ text: '$\\sum_{d \\mid m} N(d) = 2^m - 1$', tone: 'green', tag: 'period-sum' }],
@@ -662,8 +662,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
           'Modulo $4$ leaves $\\Delta \\equiv 1 \\pmod{4}$, which is a valid square, so step up to modulo $8$, where every odd square collapses to $1 \\pmod{8}$ and $4ac$ becomes $4 \\pmod{8}$.',
         lines: [
           {
-            math: 'b \\text{ odd} \\implies b = 2m + 1 \\implies b^2 = 4m(m + 1) + 1 \\equiv 1 \\pmod{8}',
-            reason: 'Since $m(m + 1)$ is even, every odd integer satisfies $b^2 \\equiv 1 \\pmod{8}$.',
+            math: 'b \\text{ odd} \\implies b \\equiv 1, 3, 5, 7 \\pmod{8} \\implies b^2 \\equiv 1 \\pmod{8}',
+            reason: 'Checking all four odd residue classes modulo $8$ shows every odd integer satisfies $b^2 \\equiv 1 \\pmod{8}$.',
           },
           {
             math: 'a, c \\text{ odd} \\implies ac \\equiv 1 \\pmod{2} \\implies 4ac \\equiv 4 \\pmod{8}',
@@ -1103,12 +1103,12 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Square $a^{2^k} \\equiv -1 \\pmod{p}$ to reach $1 \\pmod{p}$ at exponent $2^{k+1}$.',
           },
           {
-            math: 'd := \\operatorname{ord}_p(a) \\mid 2^{k+1},\\; d \\nmid 2^k \\implies d = 2^{k+1} \\mid (p - 1)',
-            reason: 'Every proper divisor of $2^{k+1}$ divides $2^k$, forcing $d = 2^{k+1}$ and $2^{k+1} \\mid (p - 1)$ by Thm 9.2(1).',
+            math: '\\operatorname{ord}_p(a) \\mid 2^{k+1},\\; \\operatorname{ord}_p(a) \\nmid 2^k \\implies \\operatorname{ord}_p(a) = 2^{k+1} \\mid (p - 1)',
+            reason: 'Every proper divisor of $2^{k+1}$ divides $2^k$, forcing $\\operatorname{ord}_p(a) = 2^{k+1}$ and $2^{k+1} \\mid (p - 1)$ by Thm 9.2(1).',
             highlight: true,
           },
         ],
-        math: ['a^{2^k} \\equiv -1 \\pmod{p} \\implies a^{2^{k+1}} \\equiv 1 \\pmod{p}; \\qquad d := \\operatorname{ord}_p(a) \\mid 2^{k+1},\\; d \\nmid 2^k \\implies d = 2^{k+1}'],
+        math: ['a^{2^k} \\equiv -1 \\pmod{p} \\implies a^{2^{k+1}} \\equiv 1 \\pmod{p}; \\qquad \\operatorname{ord}_p(a) \\mid 2^{k+1},\\; \\operatorname{ord}_p(a) \\nmid 2^k \\implies \\operatorname{ord}_p(a) = 2^{k+1}'],
         note: 'Because $p$ is odd, $p \\nmid a$ and $-1 \\not\\equiv 1 \\pmod{p}$. The only divisor of $2^{k+1}$ that does not divide $2^k$ is $2^{k+1}$ itself, so Theorem 9.2(1) gives $2^{k+1} \\mid (p - 1)$.',
         isKeyManipulation: true,
         tag: 'ord-2k1',
@@ -1285,7 +1285,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $p \\ge 5$ be a prime. Evaluate the character sum $S = \\sum_{a=1}^{p-2} \\left(\\frac{a(a + 1)}{p}\\right)$, and deduce the exact number of integers $a \\in \\{1, 2, \\dots, p - 2\\}$ such that both $a$ and $a + 1$ are quadratic residues modulo $p$.',
     hint:
-      'Express the indicator for "$a$ and $a + 1$ are both quadratic residues" as $\\frac{1}{4}\\bigl(1 + (\\frac{a}{p})\\bigr)\\bigl(1 + (\\frac{a+1}{p})\\bigr)$ and sum over $a = 1, \\dots, p - 2$. To evaluate $S$, factor out $a^2$ and substitute $b = a^{-1}$.',
+      'Express the indicator for "$a$ and $a + 1$ are both quadratic residues" as $\\frac{1}{4}\\bigl(1 + (\\frac{a}{p})\\bigr)\\bigl(1 + (\\frac{a+1}{p})\\bigr)$ and sum over $a = 1, \\dots, p - 2$. To evaluate $S$, factor out $a^2$ and substitute $u = 1 + a^{-1}$.',
     keyIdea:
       'To count consecutive quadratic residues $(a, a + 1)$ algebraically, encode each residue condition with the indicator $\\frac{1}{2}\\bigl(1 + (\\frac{a}{p})\\bigr)$.\n\nMultiplying two consecutive indicators produces linear Legendre sums, each missing one boundary term, alongside $S = \\sum_{a=1}^{p-2} \\left(\\frac{a(a + 1)}{p}\\right)$. Adjoining the zero term $a = p - 1$ and pulling out $a^2$ evaluates $S$ directly.',
     steps: [
@@ -1354,8 +1354,8 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'The first truncated linear sum omits only the endpoint $a = p - 1 \\equiv -1 \\pmod{p}$ from the vanishing complete sum.',
           },
           {
-            math: '\\sum_{a=1}^{p-2} \\left(\\frac{a + 1}{p}\\right) = \\sum_{b=2}^{p-1} \\left(\\frac{b}{p}\\right) = -\\left(\\frac{1}{p}\\right) = -1',
-            reason: 'Re-indexing $b = a + 1$ shows the second sum omits only $b = 1$, leaving $-\\left(\\frac{1}{p}\\right) = -1$.',
+            math: '\\sum_{a=1}^{p-2} \\left(\\frac{a + 1}{p}\\right) = \\sum_{a=2}^{p-1} \\left(\\frac{a}{p}\\right) = -\\left(\\frac{1}{p}\\right) = -1',
+            reason: 'Shifting the summation index by $1$ shows the second sum omits only $1$ from $\\{1, \\dots, p - 1\\}$, leaving $-\\left(\\frac{1}{p}\\right) = -1$.',
           },
           {
             math: '4 N_{\\mathrm{RR}} = (p - 2) - \\left(\\frac{-1}{p}\\right) - 1 + (-1) = p - 4 - \\left(\\frac{-1}{p}\\right)',

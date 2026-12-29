@@ -138,14 +138,14 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Dual ceiling collapse via reflection',
         math: ['\\left\\lceil \\frac{\\lceil x \\rceil}{n} \\right\\rceil = -\\left\\lfloor \\frac{-\\lceil x \\rceil}{n} \\right\\rfloor = -\\left\\lfloor \\frac{\\lfloor -x \\rfloor}{n} \\right\\rfloor = -\\left\\lfloor \\frac{-x}{n} \\right\\rfloor = \\left\\lceil \\frac{x}{n} \\right\\rceil'],
-        note: 'Applying $\\lceil y \\rceil = -\\lfloor -y \\rfloor$ (Thm 7.2(2)) converts ceiling nesting directly into floor nesting. The same universal equivalence also proves $\\lfloor \\sqrt{\\lfloor x \\rfloor} \\rfloor = \\lfloor \\sqrt{x} \\rfloor$ for all $x \\ge 0$.',
+        note: 'Applying $\\lceil x \\rceil = -\\lfloor -x \\rfloor$ (Thm 7.2(2)) converts ceiling nesting directly into floor nesting. The same universal equivalence also proves $\\lfloor \\sqrt{\\lfloor x \\rfloor} \\rfloor = \\lfloor \\sqrt{x} \\rfloor$ for all $x \\ge 0$.',
         tag: 'nest-ceil',
         chips: [{ text: '$\\lceil \\lceil x \\rceil / n \\rceil = \\lceil x / n \\rceil$', tone: 'green', tag: 'nest-ceil' }],
       },
       {
         label: '3. Counting integers in (u, v] and multiples in {a, …, b}',
         math: [
-          'm \\in \\mathbb{Z} \\cap (u, v] \\iff \\lfloor u \\rfloor + 1 \\le m \\le \\lfloor v \\rfloor \\implies |\\mathbb{Z} \\cap (u, v]| = \\lfloor v \\rfloor - \\lfloor u \\rfloor',
+          'k \\in \\mathbb{Z} \\cap (u, v] \\iff \\lfloor u \\rfloor + 1 \\le k \\le \\lfloor v \\rfloor \\implies |\\mathbb{Z} \\cap (u, v]| = \\lfloor v \\rfloor - \\lfloor u \\rfloor',
           'a \\le kn \\le b \\iff \\frac{a-1}{n} < k \\le \\frac{b}{n} \\implies \\#\\{\\text{multiples}\\} = \\left\\lfloor \\frac{b}{n} \\right\\rfloor - \\left\\lfloor \\frac{a-1}{n} \\right\\rfloor',
         ],
         note: 'Because $a$ and $kn$ are integers, $a \\le kn \\iff a - 1 < kn$ holds for all integers $a \\le b$ (whether $n \\mid a$ or $a \\le 0$). Applying the $(u, v]$ formula to $((a - 1)/n, b/n]$ counts the multiples; for example, the multiples of $7$ in $\\{100, \\dots, 500\\}$ number $\\lfloor 500/7 \\rfloor - \\lfloor 99/7 \\rfloor = 71 - 14 = 57$.',
@@ -412,7 +412,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Pull out p from (q − k)p / q',
         math: ['\\left\\lfloor \\frac{kp}{q} \\right\\rfloor + \\left\\lfloor \\frac{(q - k)p}{q} \\right\\rfloor = p + \\left\\lfloor \\frac{kp}{q} \\right\\rfloor + \\left\\lfloor -\\frac{kp}{q} \\right\\rfloor'],
-        note: 'Rewriting $\\frac{(q - k)p}{q} = p - \\frac{kp}{q}$ pulls the integer $p$ outside the floor, leaving a pure reflection pair $\\lfloor u \\rfloor + \\lfloor -u \\rfloor$.',
+        note: 'Rewriting $\\frac{(q - k)p}{q} = p - \\frac{kp}{q}$ pulls the integer $p$ outside the floor, leaving a pure reflection pair $\\lfloor kp/q \\rfloor + \\lfloor -kp/q \\rfloor$.',
         isKeyManipulation: true,
         tag: 'pull-p',
         chips: [{ text: '$\\frac{(q-k)p}{q} = p - \\frac{kp}{q}$', tone: 'green', tag: 'pull-p' }],
@@ -746,7 +746,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Rewrite ∑ τ(k) as lattice points under the hyperbola dq ≤ n',
-        whyMove: 'Identify $\\sum_{k=1}^n \\tau(k)$ with the symmetric first-quadrant lattice region $H_n$ so swapping coordinates $(d, q) \\leftrightarrow (q, d)$ becomes an exact symmetry.',
+        whyMove: 'Identify $\\sum_{k=1}^n \\tau(k)$ with the symmetric first-quadrant lattice region $H_n = \\{(d, q) \\in \\mathbb{Z}_{>0}^2 : dq \\le n\\}$ so swapping coordinates $(d, q) \\leftrightarrow (q, d)$ becomes an exact symmetry.',
         lines: [
           {
             math: 'H_n := \\bigl\\{(d, q) \\in \\mathbb{Z}_{>0}^2 : dq \\le n\\bigr\\}',
@@ -872,7 +872,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Count combined terms C(N) in {1, …, N} via Universal Equivalence',
-        whyMove: 'Count all terms from $A$ and $B$ up to $N$ together so irrationality turns the strict upper bound $n < (N + 1)/\\alpha$ directly into a floor.',
+        whyMove: 'Count all terms from $A$ and $B$ in $\\{1, \\dots, N\\}$ together as $C(N)$ so irrationality turns the strict upper bound $n < (N + 1)/\\alpha$ directly into a floor.',
         lines: [
           {
             math: 'C(N) := \\bigl|A \\cap \\{1, \\dots, N\\}\\bigr| + \\bigl|B \\cap \\{1, \\dots, N\\}\\bigr| \\qquad (C(0) = 0)',
@@ -906,12 +906,12 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         whyMove: 'Use $1/\\alpha + 1/\\beta = 1$ to show the two floor arguments sum to the integer $N + 1$, so Theorem 7.2’s reflection identity collapses $C(N)$ to $N$.',
         lines: [
           {
-            math: '\\frac{N + 1}{\\alpha} + \\frac{N + 1}{\\beta} = (N + 1)\\left(\\frac{1}{\\alpha} + \\frac{1}{\\beta}\\right) = N + 1 \\in \\mathbb{Z}',
-            reason: 'The two non-integer arguments are complementary around the integer $M = N + 1$.',
+            math: '\\frac{N + 1}{\\alpha} + \\frac{N + 1}{\\beta} = (N + 1)\\left(\\frac{1}{\\alpha} + \\frac{1}{\\beta}\\right) = N + 1 \\implies \\frac{N + 1}{\\beta} = (N + 1) - \\frac{N + 1}{\\alpha}',
+            reason: 'The two irrational arguments sum to the integer $N + 1$, so the second equals $(N + 1)$ minus the first.',
           },
           {
-            math: 'u := \\frac{N + 1}{\\alpha} \\notin \\mathbb{Z} \\implies C(N) = \\lfloor u \\rfloor + \\lfloor (N + 1) - u \\rfloor = (N + 1) + \\lfloor u \\rfloor + \\lfloor -u \\rfloor = N',
-            reason: 'By Thm 7.2(1)–(2), integer shift extracts $N + 1$ and non-integer reflection supplies $-1$, giving $C(N) = N$ for all $N \\ge 0$.',
+            math: 'C(N) = \\left\\lfloor \\frac{N + 1}{\\alpha} \\right\\rfloor + \\left\\lfloor (N + 1) - \\frac{N + 1}{\\alpha} \\right\\rfloor = (N + 1) + \\left\\lfloor \\frac{N + 1}{\\alpha} \\right\\rfloor + \\left\\lfloor -\\frac{N + 1}{\\alpha} \\right\\rfloor = N',
+            reason: 'By Thm 7.2(1)–(2), integer shift extracts $N + 1$ and reflection of the non-integer $(N + 1)/\\alpha$ supplies $-1$, giving $C(N) = N$ for all $N \\ge 0$.',
             highlight: true,
           },
           {
@@ -924,34 +924,34 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           '\\frac{N+1}{\\alpha} + \\frac{N+1}{\\beta} = (N+1)\\left(\\frac{1}{\\alpha} + \\frac{1}{\\beta}\\right) = N + 1 \\in \\mathbb{Z}',
           'C(N) = (N + 1) - 1 = N \\implies C(N) - C(N - 1) = 1 \\quad (\\forall N \\ge 1)',
         ],
-        note: 'By Thm 7.2, we have $\\lfloor u \\rfloor + \\lfloor M - u \\rfloor = M - 1$ whenever $M \\in \\mathbb{Z}$ and $u \\notin \\mathbb{Z}$, forcing $C(N) = N$ for all $N \\ge 0$.\n\nThus $\\mathbf{1}_{N \\in A} + \\mathbf{1}_{N \\in B} = C(N) - C(N - 1) = 1$ for every $N \\ge 1$, proving $A \\cap B = \\emptyset$ and $A \\cup B = \\mathbb{Z}_{>0}$.',
+        note: 'By Thm 7.2(1)–(2), integer shift pulls $N + 1$ outside and reflection of the non-integer $(N + 1)/\\alpha$ adds $-1$, forcing $C(N) = N$ for all $N \\ge 0$.\n\nThus $\\mathbf{1}_{N \\in A} + \\mathbf{1}_{N \\in B} = C(N) - C(N - 1) = 1$ for every $N \\ge 1$, proving $A \\cap B = \\emptyset$ and $A \\cup B = \\mathbb{Z}_{>0}$.',
         isKeyManipulation: true,
         tag: 'exact',
         chips: [{ text: '$C(N) - C(N-1) = 1 \\implies A \\sqcup B = \\mathbb{Z}_{>0}$', tone: 'green', tag: 'exact' }],
       },
       {
         label: '4. Rational counterexample (3/2, 3): collisions and gaps',
-        whyMove: 'Test rational $\\alpha = 3/2, \\beta = 3$ to pinpoint how losing irrationality causes $(N + 1)/\\alpha$ and $(N + 1)/\\beta$ to hit integers simultaneously, creating paired gaps and collisions.',
+        whyMove: 'Test rational $\\alpha = 3/2, \\beta = 3$ to pinpoint how losing irrationality causes $N/\\alpha$ and $N/\\beta$ to hit integers simultaneously, creating paired gaps and collisions.',
         lines: [
           {
             math: '\\alpha = \\frac{3}{2},\\; \\beta = 3 \\implies \\frac{1}{\\alpha} + \\frac{1}{\\beta} = \\frac{2}{3} + \\frac{1}{3} = 1; \\quad A = \\{1, 3, 4, 6, 7, 9, \\dots\\},\\; B = \\{3, 6, 9, \\dots\\}',
             reason: 'Both sequences hit every positive multiple of $3$ while omitting every integer congruent to $2 \\pmod{3}$.',
           },
           {
-            math: 'M = 3m \\implies C(M - 1) = (2m - 1) + (m - 1) = M - 2 \\implies C(M - 1) - C(M - 2) = 0,\\; C(M) - C(M - 1) = 2',
-            reason: 'At every integer hit $M = m\\alpha = r\\beta$, the strict count drops by $1$ at $M - 1$ (gap) and jumps by $2$ at $M$ (collision).',
+            math: '\\frac{N}{\\alpha}, \\frac{N}{\\beta} \\in \\mathbb{Z}_{>0} \\implies C(N - 1) = \\left(\\frac{N}{\\alpha} - 1\\right) + \\left(\\frac{N}{\\beta} - 1\\right) = N - 2,\\; C(N) = \\frac{N}{\\alpha} + \\frac{N}{\\beta} = N',
+            reason: 'At every common multiple $N$ (here $3 \\mid N$), both strict counts drop by $1$ below $N$, leaving a gap at $N - 1$ ($C(N - 1) = C(N - 2)$) and a double hit at $N$ ($C(N) - C(N - 1) = 2$).',
             highlight: true,
           },
         ],
         math: [
           '\\alpha = \\frac{3}{2},\\; \\beta = 3 \\implies \\frac{1}{\\alpha} + \\frac{1}{\\beta} = 1, \\quad \\text{yet } A = \\{1, 3, 4, 6, 7, 9, \\dots\\},\\; B = \\{3, 6, 9, \\dots\\}',
-          'A \\cap B = 3\\mathbb{Z}_{>0} \\ne \\emptyset, \\qquad (A \\cup B)^c = \\{2, 5, 8, 11, \\dots\\} \\ne \\emptyset',
+          'A \\cap B = 3\\mathbb{Z}_{>0} \\ne \\emptyset, \\qquad \\mathbb{Z}_{>0} \\setminus (A \\cup B) = \\{2, 5, 8, 11, \\dots\\} \\ne \\emptyset',
         ],
-        note: 'Whenever $\\alpha, \\beta$ are rational with $1/\\alpha + 1/\\beta = 1$, there exist positive integers $M$ for which $M/\\alpha$ and $M/\\beta$ are both integers simultaneously.\n\nAt every such $M$, the strict bound $n < M/\\alpha$ leaves a gap at $M - 1$, where $C(M - 1) - C(M - 2) = 0$, followed at once by a collision $M \\in A \\cap B$, where $C(M) - C(M - 1) = 2$.',
+        note: 'Whenever $\\alpha, \\beta$ are rational with $1/\\alpha + 1/\\beta = 1$, there exist positive integers $N$ for which $N/\\alpha$ and $N/\\beta$ are both integers simultaneously.\n\nAt every such $N$, the strict bound $n < N/\\alpha$ leaves a gap at $N - 1$, where $C(N - 1) - C(N - 2) = 0$, followed at once by a collision $N \\in A \\cap B$, where $C(N) - C(N - 1) = 2$.',
         tag: 'coll',
         chips: [
           { text: 'Collisions $A \\cap B = 3\\mathbb{Z}_{>0}$', tone: 'red', tag: 'coll' },
-          { text: 'Gaps $(A \\cup B)^c = \\{2, 5, 8, \\dots\\}$', tone: 'violet', tag: 'gap' },
+          { text: 'Gaps $\\mathbb{Z}_{>0} \\setminus (A \\cup B) = \\{2, 5, 8, \\dots\\}$', tone: 'violet', tag: 'gap' },
         ],
       },
     ],

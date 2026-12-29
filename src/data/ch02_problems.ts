@@ -298,14 +298,14 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'The irrational decoy $\\beta$ vanishes completely, leaving $c\\pi$.',
           },
           {
-            math: 'q := c\\pi \\in \\mathbb{Q} \\;\\land\\; c \\in (0, 1) \\cap \\mathbb{Q} \\;(c \\neq 0) \\implies \\pi = \\frac{q}{c} \\in \\mathbb{Q} \\; (\\bot) \\implies \\text{(c) is true}',
+            math: 'r := c\\pi \\in \\mathbb{Q} \\;\\land\\; c \\in (0, 1) \\cap \\mathbb{Q} \\;(c \\neq 0) \\implies \\pi = \\frac{r}{c} \\in \\mathbb{Q} \\; (\\bot) \\implies \\text{(c) is true}',
             reason: 'Dividing by the nonzero rational $c$ contradicts irrationality of $\\pi$, so only (b) and (c) hold.',
             highlight: true,
           },
         ],
         math: [
           '\\int_0^{\\pi} (\\beta \\cos x + c)\\,dx = \\bigl[\\beta \\sin x + cx\\bigr]_0^{\\pi} = \\beta(\\sin \\pi - \\sin 0) + c\\pi = c\\pi',
-          'q := c\\pi \\in \\mathbb{Q} \\; (c \\in (0,1) \\cap \\mathbb{Q}) \\implies \\pi = \\frac{q}{c} \\in \\mathbb{Q} \\quad (\\text{contradiction})',
+          'r := c\\pi \\in \\mathbb{Q} \\; (c \\in (0,1) \\cap \\mathbb{Q}) \\implies \\pi = \\frac{r}{c} \\in \\mathbb{Q} \\quad (\\text{contradiction})',
         ],
         note: 'Integrating over $[0, \\pi]$ eliminates $\\beta$ and leaves $c\\pi$, which is irrational because $c \\in (0, 1) \\cap \\mathbb{Q}$ is nonzero and $\\pi \\notin \\mathbb{Q}$; hence only (b) and (c) must hold.',
         tag: 'c14-c',
@@ -909,8 +909,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'There are $10000 - 9901 + 1 = 100$ consecutive integers in the product.',
           },
           {
-            math: '\\forall\\text{ prime } p \\le 100:\\; 9901 = pq + r \\; (0 \\le r < p)',
-            reason: 'Apply Thm 1.3 to the first term $9901$ and $p$.',
+            math: '\\forall\\text{ prime } p \\le 100:\\; 9901 \\text{ leaves remainder } r \\in \\{0, 1, \\dots, p - 1\\} \\text{ on division by } p',
+            reason: 'Apply the Division Algorithm (Thm 1.3) to $9901$ and $p$.',
           },
           {
             math: 'r = 0 \\implies p \\mid 9901; \\qquad r \\ge 1 \\implies p \\mid \\bigl(9901 + (p - r)\\bigr) \\le 9900 + p \\le 10000 \\implies p \\mid M',
@@ -1085,15 +1085,15 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Part (a): form the quadratic and complete the square',
-        whyMove: 'Given the sum $u = a + b$ and product $v = ab$, Vieta tells you $a$ and $b$ are the roots of $x^2 - ux + v = 0$.',
+        whyMove: 'Write the identity $a^2 - (a + b)a + ab = 0$ and complete the square so only the two rational quantities $a + b$ and $ab$ appear.',
         lines: [
           {
-            math: 'u := a + b \\in \\mathbb{Q}, \\quad v := ab \\in \\mathbb{Q} \\implies (x - a)(x - b) = x^2 - ux + v \\implies a^2 - ua + v = 0',
-            reason: 'Substituting $x = a$ gives a quadratic equation for $a$ with rational coefficients.',
+            math: 'a^2 - (a + b)a + ab = 0 \\implies \\left(a - \\frac{a + b}{2}\\right)^2 = \\frac{(a + b)^2 - 4ab}{4}',
+            reason: 'Expanding $a^2 - (a + b)a + ab$ gives $0$ identically, and completing the square isolates $a$.',
           },
           {
-            math: '\\left(a - \\frac{u}{2}\\right)^2 = \\frac{u^2 - 4v}{4} \\implies a = r \\pm \\sqrt{s}, \\quad r := \\frac{u}{2} \\in \\mathbb{Q},\\; s := \\frac{u^2 - 4v}{4} \\in \\mathbb{Q}',
-            reason: 'Complete the square directly.',
+            math: 'r := \\frac{a + b}{2} \\in \\mathbb{Q}, \\quad s := \\frac{(a + b)^2 - 4ab}{4} \\in \\mathbb{Q} \\implies a = r \\pm \\sqrt{s}',
+            reason: 'Both $r$ and $s$ are rational because $a + b \\in \\mathbb{Q}$ and $ab \\in \\mathbb{Q}$.',
             highlight: true,
           },
           {
@@ -1102,10 +1102,10 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'u = a + b \\in \\mathbb{Q},\\; v = ab \\in \\mathbb{Q} \\implies a^2 - ua + v = 0',
-          'a = r \\pm \\sqrt{s}, \\qquad r := \\frac{u}{2} \\in \\mathbb{Q}, \\qquad s := \\frac{u^2 - 4v}{4} \\in \\mathbb{Q}',
+          'a^2 - (a + b)a + ab = 0 \\implies \\left(a - \\frac{a + b}{2}\\right)^2 = \\frac{(a + b)^2 - 4ab}{4}',
+          'a = r \\pm \\sqrt{s}, \\qquad r := \\frac{a + b}{2} \\in \\mathbb{Q}, \\qquad s := \\frac{(a + b)^2 - 4ab}{4} \\in \\mathbb{Q}',
         ],
-        note: 'Naming $u = a + b$ and $v = ab$ in $\\mathbb{Q}$ gives $a^2 - ua + v = 0$, so completing the square yields $a = r \\pm \\sqrt{s}$ with $r, s \\in \\mathbb{Q}$; irrationality of $a - r$ then forces $s > 0$ and $\\sqrt{s} \\notin \\mathbb{Q}$.',
+        note: 'Completing the square in $a^2 - (a + b)a + ab = 0$ yields $a = r \\pm \\sqrt{s}$ with $r, s \\in \\mathbb{Q}$; irrationality of $a - r$ then forces $s > 0$ and $\\sqrt{s} \\notin \\mathbb{Q}$.',
         tag: 'i16u33-a',
         chips: [{ text: '$a = r \\pm \\sqrt{s}$', tone: 'blue', tag: 'i16u33-a' }],
       },
@@ -1138,7 +1138,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'a \\notin \\mathbb{Q} \\implies a \\neq 0 \\;\\land\\; \\frac{1}{a} \\notin \\mathbb{Q}',
-            reason: 'Zero is rational, and if $1/a = p/q \\in \\mathbb{Q}$ then $a = q/p \\in \\mathbb{Q}$.',
+            reason: 'Zero is rational, and the reciprocal of a nonzero rational is rational (so $1/a \\in \\mathbb{Q}$ would force $a \\in \\mathbb{Q}$).',
           },
           {
             math: '\\text{Case 1 } (a + \\tfrac{1}{a} \\notin \\mathbb{Q}): \\quad b_2 = \\frac{1}{a} \\implies ab_2 = 1 \\in \\mathbb{Q}, \\quad a + b_2 = a + \\frac{1}{a} \\notin \\mathbb{Q}',
@@ -1366,28 +1366,28 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       '$n$ unit cubes are glued together into a rectangular solid block. If $30$ unit cubes are completely invisible, what is the minimum possible value of $n$? (A) $204$  (B) $180$  (C) $140$  (D) $84$.',
     hint:
-      'Peeling the $1$-cube outer surface off an $a \\times b \\times c$ box leaves an interior box of volume $(a - 2)(b - 2)(c - 2) = 30$. List all unordered triples $(x, y, z)$ with $xyz = 30$ and compare $(x + 2)(y + 2)(z + 2)$.',
+      'Let the invisible interior core have dimensions $x \\le y \\le z$ with volume $xyz = 30$. Wrapping a $1$-cube visible shell on all six faces gives outer side lengths $x + 2, y + 2, z + 2$; list all five triples to minimize $n$.',
     keyIdea:
-      'Removing the $1$-cube-thick outer shell from an $a \\times b \\times c$ block leaves an interior $(a - 2) \\times (b - 2) \\times (c - 2)$ box of invisible cubes.\n\nThat reduces the problem to minimizing $(x + 2)(y + 2)(z + 2)$ over positive integer factorizations $xyz = 30$, leaving only five unordered triples to compare.',
+      'Every completely invisible cube sits at least $1$ unit inside all six exterior faces, forming an interior $x \\times y \\times z$ core of volume $xyz = 30$.\n\nWrapping the outer shell back on makes $n = (x + 2)(y + 2)(z + 2)$, leaving only five unordered positive integer factorizations of $30$ to compare.',
     steps: [
       {
         label: '1. Model the interior invisible core',
-        whyMove: 'Each axis has two exterior faces (left/right, front/back, top/bottom), so peeling the visible outer shell subtracts $2$ from every side length.',
+        whyMove: 'Name the hidden core dimensions $x \\le y \\le z$ directly: each axis adds two exterior faces (left/right, front/back, top/bottom), giving outer side lengths $x + 2, y + 2, z + 2$.',
         lines: [
           {
-            math: '\\text{Outer dimensions } a \\le b \\le c \\quad (a, b, c \\ge 3), \\qquad n = abc',
-            reason: 'Order the dimensions to count unordered cuboids once; any dimension $\\le 2$ would expose every cube.',
+            math: '\\text{Interior core dimensions } 1 \\le x \\le y \\le z \\quad \\text{with } xyz = 30',
+            reason: 'Order the hidden core dimensions so each cuboid is counted once; every completely invisible cube lies strictly inside the outer $1$-cube shell.',
           },
           {
-            math: 'x := a - 2,\\; y := b - 2,\\; z := c - 2 \\implies 1 \\le x \\le y \\le z \\;\\land\\; xyz = 30',
-            reason: 'The completely invisible cubes form an interior $x \\times y \\times z$ rectangular core of volume $30$.',
+            math: '\\text{Outer dimensions } (x + 2) \\times (y + 2) \\times (z + 2) \\implies n = (x + 2)(y + 2)(z + 2)',
+            reason: 'Each of the three axes carries two visible boundary layers ($+2$ per axis).',
             highlight: true,
           },
         ],
-        math: ['n = abc \\; (3 \\le a \\le b \\le c), \\qquad (a - 2)(b - 2)(c - 2) = 30'],
-        note: 'Letting $a \\le b \\le c$ be the outer dimensions, removing the $1$-cube surface layer on all six faces leaves an interior core with sides $x = a - 2 \\le y = b - 2 \\le z = c - 2$ satisfying $xyz = 30$.',
+        math: ['1 \\le x \\le y \\le z,\\quad xyz = 30, \\qquad n = (x + 2)(y + 2)(z + 2)'],
+        note: 'Letting $1 \\le x \\le y \\le z$ be the dimensions of the invisible interior core ($xyz = 30$), restoring the $1$-cube outer shell on all six faces yields outer dimensions $x + 2, y + 2, z + 2$ and total count $n = (x + 2)(y + 2)(z + 2)$.',
         tag: 'i18q30-core',
-        chips: [{ text: '$(a-2)(b-2)(c-2) = 30$', tone: 'blue', tag: 'i18q30-core' }],
+        chips: [{ text: '$xyz = 30,\\; n = (x+2)(y+2)(z+2)$', tone: 'blue', tag: 'i18q30-core' }],
       },
       {
         label: '2. List all five unordered factorizations of 30',
@@ -1476,7 +1476,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Peeling a $1$-unit outer layer off an $a \\times b \\times c$ cuboid leaves an $(a - 2) \\times (b - 2) \\times (c - 2)$ core. For a fixed product $xyz$, minimizing $(x + 2)(y + 2)(z + 2)$ means minimizing $x + y + z$ and $xy + yz + zx$, which favors the most balanced factorization.',
+      'For an interior $x \\times y \\times z$ core of fixed volume $xyz$, wrapping the $1$-unit outer layer gives total volume $(x + 2)(y + 2)(z + 2)$, which is minimized by minimizing $x + y + z$ and $xy + yz + zx$ via the most balanced factorization.',
     pitfall:
       'Subtracting $1$ instead of $2$ from each dimension forgets that every axis has two opposite exterior faces, yielding $(2 + 1)(3 + 1)(5 + 1) = 72$ (or $84$ from $(1, 3, 10)$) instead of $4 \\cdot 5 \\cdot 7 = 140$.',
     relations: [
@@ -1707,87 +1707,87 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Prove that a positive integer $n$ cannot be written as a sum of two or more consecutive positive integers if and only if $n$ is a power of $2$ (i.e., $n = 2^k$ for some $k \\ge 0$).',
     hint:
-      'Write a sum of $k \\ge 2$ consecutive positive integers starting at $a$ as $2n = k(2a + k - 1)$. Check the parities of the two factors $k$ and $2a + k - 1$ to link representations directly to odd divisors $d \\ge 3$ of $n$.',
+      'Write a sum of $m \\ge 2$ consecutive positive integers starting at $a$ as $2n = m(2a + m - 1)$. Check the parities of the two factors $m$ and $2a + m - 1$ to link representations directly to odd divisors $d \\ge 3$ of $n$.',
     keyIdea:
-      'Whenever a problem asks about sums of consecutive integers, write out the arithmetic series $n = k(2a + k - 1)/2$ and clear the denominator to get $2n = k(2a + k - 1)$.\n\nChecking parity shows that $k$ and $2a + k - 1$ always have opposite parity. That immediately separates powers of $2$ from integers admitting an odd divisor $d \\ge 3$.',
+      'Whenever a problem asks about sums of consecutive integers, write out the arithmetic series $n = m(2a + m - 1)/2$ and clear the denominator to get $2n = m(2a + m - 1)$.\n\nChecking parity shows that $m$ and $2a + m - 1$ always have opposite parity. That immediately separates powers of $2$ from integers admitting an odd divisor $d \\ge 3$.',
     steps: [
       {
         label: '1. Rewrite the consecutive-sum condition as a factorization of 2n',
-        whyMove: 'Sum the arithmetic progression of $k$ consecutive integers starting at $a$ and clear the factor of $2$ so divisibility and parity replace summation.',
+        whyMove: 'Sum the arithmetic progression of $m \\ge 2$ consecutive integers starting at $a$ and clear the factor of $2$ so divisibility and parity replace summation.',
         lines: [
           {
-            math: 'n = a + (a + 1) + \\cdots + (a + k - 1) = \\frac{k(2a + k - 1)}{2} \\iff 2n = k(2a + k - 1)',
-            reason: 'Required domain: $a \\in \\mathbb{Z}_{>0}$ and $k \\ge 2$.',
+            math: 'n = a + (a + 1) + \\cdots + (a + m - 1) = \\frac{m(2a + m - 1)}{2} \\iff 2n = m(2a + m - 1)',
+            reason: 'Required domain: $a \\in \\mathbb{Z}_{>0}$ and $m \\ge 2$.',
           },
           {
-            math: 'a \\ge 1 \\;\\land\\; k \\ge 2 \\implies 2a + k - 1 \\ge k + 1 > k \\ge 2',
-            reason: 'Both factors are strictly greater than $1$, and $k$ is strictly the smaller factor.',
+            math: 'a \\ge 1 \\;\\land\\; m \\ge 2 \\implies 2a + m - 1 \\ge m + 1 > m \\ge 2',
+            reason: 'Both factors are strictly greater than $1$, and $m$ is strictly the smaller factor.',
           },
           {
-            math: 'k + (2a + k - 1) = 2(a + k) - 1 \\quad (\\text{odd})',
+            math: 'm + (2a + m - 1) = 2(a + m) - 1 \\quad (\\text{odd})',
             reason: 'Because their sum is odd, one factor is odd and the other is even.',
             highlight: true,
           },
         ],
         math: [
-          'n = a + (a+1) + \\cdots + (a+k-1) = \\frac{k(2a + k - 1)}{2} \\iff 2n = k(2a + k - 1)',
-          'k \\ge 2, \\quad 2a + k - 1 \\ge k + 1 > k, \\quad k + (2a + k - 1) = 2(a + k) - 1 \\;(\\text{odd})',
+          'n = a + (a+1) + \\cdots + (a+m-1) = \\frac{m(2a + m - 1)}{2} \\iff 2n = m(2a + m - 1)',
+          'm \\ge 2, \\quad 2a + m - 1 \\ge m + 1 > m, \\quad m + (2a + m - 1) = 2(a + m) - 1 \\;(\\text{odd})',
         ],
-        note: 'Summing $k \\ge 2$ consecutive positive integers starting at $a \\ge 1$ is equivalent to $2n = k(2a + k - 1)$, where $2a + k - 1 > k \\ge 2$ and the two factors have opposite parity because their sum $2(a + k) - 1$ is odd.',
+        note: 'Summing $m \\ge 2$ consecutive positive integers starting at $a \\ge 1$ is equivalent to $2n = m(2a + m - 1)$, where $2a + m - 1 > m \\ge 2$ and the two factors have opposite parity because their sum $2(a + m) - 1$ is odd.',
         isKeyManipulation: true,
         tag: 'l31-fact',
-        chips: [{ text: '$2n = k(2a + k - 1)$ (opposite parity)', tone: 'gold', tag: 'l31-fact' }],
+        chips: [{ text: '$2n = m(2a + m - 1)$ (opposite parity)', tone: 'gold', tag: 'l31-fact' }],
       },
       {
         label: '2. Show powers of 2 admit no opposite-parity split',
-        whyMove: 'Test the opposite-parity requirement when $n = 2^r$: unique prime factorization (Thm 2.7) leaves no odd divisor greater than $1$.',
+        whyMove: 'Test the opposite-parity requirement when $n = 2^k$: unique prime factorization (Thm 2.7) leaves no odd divisor greater than $1$.',
         lines: [
           {
-            math: 'n = 2^r \\; (r \\ge 0) \\implies 2n = 2^{r+1}',
-            reason: 'By Thm 2.7, the positive divisors of $2^{r+1}$ are $1, 2, 4, \\dots, 2^{r+1}$.',
+            math: 'n = 2^k \\; (k \\ge 0) \\implies 2n = 2^{k+1}',
+            reason: 'By Thm 2.7, the positive divisors of $2^{k+1}$ are $1, 2, 4, \\dots, 2^{k+1}$.',
           },
           {
-            math: '\\text{Every divisor of } 2^{r+1} \\text{ greater than } 1 \\text{ is even} \\implies \\text{no opposite-parity factorization with } k, M > 1',
+            math: '\\text{Every divisor of } 2^{k+1} \\text{ greater than } 1 \\text{ is even} \\implies \\text{no opposite-parity factorization with } m, M > 1',
             reason: 'Hence no power of $2$ can be written as a sum of two or more consecutive positive integers.',
             highlight: true,
           },
         ],
-        math: ['n = 2^r \\implies 2n = 2^{r+1} \\implies \\text{every divisor } > 1 \\text{ is even}'],
-        note: 'When $n = 2^r$, Theorem 2.7 makes every divisor of $2n = 2^{r+1}$ greater than $1$ even, so $2n$ cannot split into two factors exceeding $1$ of opposite parity, ruling out any consecutive-sum representation.',
+        math: ['n = 2^k \\implies 2n = 2^{k+1} \\implies \\text{every divisor } > 1 \\text{ is even}'],
+        note: 'When $n = 2^k$, Theorem 2.7 makes every divisor of $2n = 2^{k+1}$ greater than $1$ even, so $2n$ cannot split into two factors exceeding $1$ of opposite parity, ruling out any consecutive-sum representation.',
         tag: 'l31-pow2',
-        chips: [{ text: '$2^{r+1}$: all divisors $> 1$ even', tone: 'blue', tag: 'l31-pow2' }],
+        chips: [{ text: '$2^{k+1}$: all divisors $> 1$ even', tone: 'blue', tag: 'l31-pow2' }],
       },
       {
         label: '3. Construct an explicit sum from any odd divisor d ≥ 3',
-        whyMove: 'Given an odd divisor $d \\ge 3$ of $n$, we already have an opposite-parity factorization $2n = d \\cdot (2m)$; assign the smaller factor to $k$ so the starting term $a$ stays positive.',
+        whyMove: 'Given an odd divisor $d \\ge 3$ of $n$, we already have an opposite-parity factorization $2n = d \\cdot (2n/d)$; assign the smaller factor to $m$ so the starting term $a$ stays positive.',
         lines: [
           {
-            math: 'n = dm \\; (d \\ge 3 \\text{ odd},\\; m \\ge 1) \\implies 2n = d \\cdot (2m)',
-            reason: 'Here $d \\ge 3$ is odd and $2m \\ge 2$ is even, so $d \\neq 2m$ and both factors are at least $2$.',
+            math: 'd \\mid n \\; (d \\ge 3 \\text{ odd}) \\implies 2n = d \\cdot \\frac{2n}{d} \\qquad \\left(d \\ge 3 \\text{ odd},\\; \\frac{2n}{d} \\ge 2 \\text{ even}\\right)',
+            reason: 'Here $d$ is odd and $2n/d$ is even, so $d \\neq 2n/d$ and both factors are at least $2$.',
           },
           {
-            math: 'k := \\min(d, 2m) \\ge 2, \\qquad M := \\max(d, 2m) \\ge k + 1',
-            reason: 'Putting the smaller factor in $k$ (not $\\max$) guarantees $M - k \\ge 1$, so $M - k + 1 \\ge 2$.',
+            math: 'm := \\min\\!\\left(d,\\; \\frac{2n}{d}\\right) \\ge 2, \\qquad M := \\max\\!\\left(d,\\; \\frac{2n}{d}\\right) \\ge m + 1',
+            reason: 'Putting the smaller factor in $m$ (not $\\max$) guarantees $M - m \\ge 1$, so $M - m + 1 \\ge 2$.',
             highlight: true,
           },
           {
-            math: 'M, k \\text{ opposite parity} \\implies M - k + 1 \\text{ even and } \\ge 2 \\implies a := \\frac{M - k + 1}{2} \\in \\mathbb{Z}_{>0}',
-            reason: 'Then $2a + k - 1 = M$, so $\\sum_{j=0}^{k-1}(a + j) = kM/2 = n$ (e.g., $n = 12 = 3 \\cdot 4 \\mapsto k = 3, M = 8, a = 3 \\mapsto 3 + 4 + 5$).',
+            math: 'M, m \\text{ opposite parity} \\implies M - m + 1 \\text{ even and } \\ge 2 \\implies a := \\frac{M - m + 1}{2} \\in \\mathbb{Z}_{>0}',
+            reason: 'Then $2a + m - 1 = M$, so $a + (a + 1) + \\cdots + (a + m - 1) = mM/2 = n$ (e.g., $n = 12, d = 3 \\mapsto m = 3, M = 8, a = 3 \\mapsto 3 + 4 + 5$).',
           },
         ],
         math: [
-          'n = dm \\; (d \\ge 3 \\text{ odd}) \\implies 2n = d \\cdot (2m), \\quad k := \\min(d, 2m) \\ge 2,\\; M := \\max(d, 2m) \\ge k + 1',
-          'a := \\frac{M - k + 1}{2} \\in \\mathbb{Z}_{>0} \\implies 2a + k - 1 = M \\implies \\sum_{j=0}^{k-1}(a + j) = \\frac{kM}{2} = n',
+          'd \\mid n \\; (d \\ge 3 \\text{ odd}) \\implies m := \\min(d, 2n/d) \\ge 2,\\; M := \\max(d, 2n/d) \\ge m + 1',
+          'a := \\frac{M - m + 1}{2} \\in \\mathbb{Z}_{>0} \\implies 2a + m - 1 = M \\implies a + (a + 1) + \\cdots + (a + m - 1) = \\frac{mM}{2} = n',
         ],
-        note: 'Conversely, if $n = dm$ with odd $d \\ge 3$, set $k = \\min(d, 2m) \\ge 2$ and $M = \\max(d, 2m) \\ge k + 1$. Opposite parity makes $M - k + 1$ even and at least $2$, so $a = (M - k + 1)/2 \\in \\mathbb{Z}_{>0}$ produces $k$ consecutive positive integers summing to $kM/2 = n$ (such as $12 = 3 + 4 + 5$).',
+        note: 'Conversely, if $n$ has an odd divisor $d \\ge 3$, set $m = \\min(d, 2n/d) \\ge 2$ and $M = \\max(d, 2n/d) \\ge m + 1$. Opposite parity makes $M - m + 1$ even and at least $2$, so $a = (M - m + 1)/2 \\in \\mathbb{Z}_{>0}$ produces $m$ consecutive positive integers summing to $mM/2 = n$ (such as $12 = 3 + 4 + 5$).',
         tag: 'l31-const',
-        chips: [{ text: '$a = (M - k + 1)/2$', tone: 'green', tag: 'l31-const' }],
+        chips: [{ text: '$a = (M - m + 1)/2$', tone: 'green', tag: 'l31-const' }],
       },
     ],
     takeaway:
       'The same correspondence shows more generally that the number of ways to write $n$ as a sum of one or more consecutive positive integers equals the number of odd divisors of $n$, with representations of length at least $2$ matching odd divisors $d \\ge 3$.',
     pitfall:
-      'Choosing $k = \\max(d, 2m)$ instead of $k = \\min(d, 2m)$ makes $M - k + 1 \\le 0$, producing non-positive starting terms $a \\le 0$ rather than a sum of positive integers.',
+      'Choosing $m = \\max(d, 2n/d)$ instead of $m = \\min(d, 2n/d)$ makes $M - m + 1 \\le 0$, producing non-positive starting terms $a \\le 0$ rather than a sum of positive integers.',
     relations: [
       { kind: 'requires', target: '2/thm-2.7' },
     ],
@@ -1816,7 +1816,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\lfloor\\sqrt{210}\\rfloor = 14 \\implies P_{\\le 14} := \\{2, 3, 5, 7, 11, 13\\} \\qquad (|P_{\\le 14}| = 6)',
-            reason: 'Since $14^2 = 196 \\le 210 < 225 = 15^2$, every composite $c \\in S$ is divisible by at least one prime in $P_{\\le 14}$.',
+            reason: 'Since $14^2 = 196 \\le 210 < 225 = 15^2$, every composite $x \\in S$ is divisible by at least one prime in $P_{\\le 14}$.',
           },
           {
             math: 'P_S := \\{107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199\\}',
@@ -1838,23 +1838,23 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
         whyMove: 'Assign each composite in a pairwise coprime subset $A \\subseteq S$ to one of its prime divisors in $P_{\\le 14}$; coprimality forbids two composites from landing on the same prime.',
         lines: [
           {
-            math: 'C := \\{x \\in S : x \\text{ composite}\\}, \\qquad f: A \\cap C \\to P_{\\le 14} \\text{ picking a prime } p \\mid x',
-            reason: 'Well-defined by Thm 2.4 since every $x \\in C$ has a prime divisor $\\le 14$.',
+            math: 'A \\subseteq S \\text{ pairwise coprime} \\implies \\text{each composite } x \\in A \\setminus P_S \\text{ has a prime } p \\in P_{\\le 14} \\text{ with } p \\mid x',
+            reason: 'Well-defined by Thm 2.4; assign each composite in $A$ to one of its prime divisors in $P_{\\le 14}$.',
           },
           {
-            math: 'A \\text{ pairwise coprime} \\implies f \\text{ is injective} \\implies |A \\cap C| \\le |P_{\\le 14}| = 6',
-            reason: 'If $f(x) = f(y) = p$ with $x \\neq y$, then $p \\mid \\gcd(x, y) > 1$, impossible.',
+            math: '\\text{No two distinct } x, x\' \\in A \\setminus P_S \\text{ share a prime } p \\in P_{\\le 14} \\implies |A \\setminus P_S| \\le |P_{\\le 14}| = 6',
+            reason: 'Otherwise $p \\mid \\gcd(x, x\') > 1$, contradicting pairwise coprimality of $A$.',
           },
           {
-            math: '|A| = |A \\cap C| + |A \\cap P_S| \\le 6 + 19 = 25 \\implies m \\le 26',
+            math: '|A| = |A \\setminus P_S| + |A \\cap P_S| \\le 6 + 19 = 25 \\implies m \\le 26',
             reason: 'Every $26$-element subset of $S$ must therefore contain at least two elements sharing a prime factor.',
             highlight: true,
           },
         ],
         math: [
-          'C := \\{x \\in S : x \\text{ is composite}\\}, \\qquad A \\subseteq S \\text{ pairwise coprime} \\implies |A \\cap C| \\le |P_{\\le 14}| = 6 \\implies |A| \\le 6 + 19 = 25',
+          'A \\subseteq S \\text{ pairwise coprime} \\implies |A \\setminus P_S| \\le |P_{\\le 14}| = 6 \\implies |A| \\le 6 + 19 = 25',
         ],
-        note: 'Mapping each composite in a pairwise coprime subset $A \\subseteq S$ to one of its prime divisors in $P_{\\le 14}$ is injective, forcing $|A \\cap C| \\le 6$ and hence $|A| \\le 6 + 19 = 25$, which proves $m \\le 26$.',
+        note: 'Mapping each composite in a pairwise coprime subset $A \\subseteq S$ to one of its prime divisors in $P_{\\le 14}$ is injective, forcing $|A \\setminus P_S| \\le 6$ and hence $|A| \\le 6 + 19 = 25$, which proves $m \\le 26$.',
         tag: 'l32-ub',
         chips: [{ text: '$|A| \\le 25 \\implies m \\le 26$', tone: 'blue', tag: 'l32-ub' }],
       },
@@ -1867,7 +1867,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Prime supports are $\\{2\\}, \\{3, 37\\}, \\{5\\}, \\{7, 17\\}, \\{11\\}, \\{13\\}$: pairwise disjoint and all strictly below $105$.',
           },
           {
-            math: '\\forall p \\in P_S:\\; p \\ge 107 \\implies 2p \\ge 214 > 210 \\implies p \\nmid y \\; (\\forall y \\in S \\setminus \\{p\\})',
+            math: '\\forall p \\in P_S:\\; p \\ge 107 \\implies 2p \\ge 214 > 210 \\implies p \\nmid x \\; (\\forall x \\in S \\setminus \\{p\\})',
             reason: 'No prime in $S$ has a proper multiple inside $[105, 210]$, so every $p \\in P_S$ is coprime to every other element of $S$.',
           },
           {
@@ -1909,7 +1909,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     hint:
       'Check parities first to eliminate $a = 2$ and size to eliminate $a = 3$, then sort $a, b, c$ by their remainders ($1$ or $2$) upon division by $3$. Show that at least one of the seven prime combinations must be divisible by $3$, pinning down the smallest prime.',
     keyIdea:
-      'Whenever several linear combinations of primes must all be prime, check divisibility by $2$ and $3$ right away. Parity rules out $a = 2$ and size rules out $a = 3$, leaving each of $a, b, c$ of the form $3q + 1$ or $3q + 2$.\n\nBy pigeonhole, either $a + b + c$ or one of the signed combinations $x + y - z$ is divisible by $3$, forcing the smallest prime $a + b - c$ to equal $3$.',
+      'Whenever several linear combinations of primes must all be prime, check divisibility by $2$ and $3$ right away. Parity rules out $a = 2$ and size rules out $a = 3$, leaving each of $a, b, c$ of the form $3k + 1$ or $3k + 2$.\n\nBy pigeonhole, either $a + b + c$ or one of $a + b - c, a + c - b, b + c - a$ is divisible by $3$, forcing the smallest prime $a + b - c$ to equal $3$.',
     steps: [
       {
         label: '1. Rule out a = 2 by parity and a = 3 by size',
@@ -1939,15 +1939,15 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Use remainders upon division by 3 to force a + b - c = 3',
-        whyMove: 'Each of $a, b, c$ has the form $3q + 1$ or $3q + 2$ (two bins for three primes). Either all three share one form (making $3 \\mid (a + b + c)$) or two share one form and the third takes the other (making $3 \\mid (x + y - z)$).',
+        whyMove: 'Each of $a, b, c$ has the form $3k + 1$ or $3k + 2$ (two bins for three primes). Either all three share one remainder (making $3 \\mid (a + b + c)$) or two share one remainder and the third takes the other (making $3$ divide one of $a + b - c, a + c - b, b + c - a$).',
         lines: [
           {
-            math: '\\text{All three } 3q + 1 \\text{ or all three } 3q + 2 \\implies 3 \\mid (a + b + c) \\ge 5 + 7 + 11 = 23 \\;(\\text{composite})',
-            reason: 'Because $(3u + 1) + (3v + 1) + (3w + 1) = 3(u + v + w + 1)$ and $(3u + 2) + (3v + 2) + (3w + 2) = 3(u + v + w + 2)$, both fail primality.',
+            math: '\\text{All three } 3k + 1 \\text{ or all three } 3k + 2 \\implies 3 \\mid (a + b + c) \\ge 5 + 7 + 11 = 23 \\;(\\text{composite})',
+            reason: 'Summing three remainders of $1$ gives $3$, and summing three remainders of $2$ gives $6$; both make $a + b + c$ a multiple of $3$ exceeding $3$.',
           },
           {
-            math: '\\text{Two } (x, y) \\text{ in one class, third } z \\text{ in the other} \\implies 3 \\mid (x + y - z) \\implies x + y - z = 3',
-            reason: 'Check both splits: $(3u + 1) + (3v + 1) - (3w + 2) = 3(u + v - w)$ and $(3u + 2) + (3v + 2) - (3w + 1) = 3(u + v - w + 1)$. Since $x + y - z$ is prime, it must equal $3$.',
+            math: '\\text{2-vs-1 split of } 3k + 1,\\; 3k + 2 \\implies 3 \\text{ divides one of } a + b - c,\\; a + c - b,\\; b + c - a',
+            reason: 'Adding the matching pair and subtracting the lone class gives remainder $1 + 1 - 2 = 0$ or $2 + 2 - 1 = 3$; since that prime is divisible by $3$, it must equal $3$.',
           },
           {
             math: 'a + b - c < a < b < c, \\quad a + b - c < a < a + c - b < b + c - a < a + b + c',
@@ -1961,10 +1961,10 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
         ],
         math: [
           '\\text{Same remainder on division by } 3 \\implies 3 \\mid (a+b+c) \\ge 23 \\;(\\text{composite})',
-          '\\text{2-vs-1 split of } 3q + 1,\\; 3q + 2 \\implies 3 \\mid (x + y - z) \\implies x + y - z = 3',
+          '\\text{2-vs-1 split of } 3k + 1,\\; 3k + 2 \\implies 3 \\text{ divides one of } a + b - c,\\; a + c - b,\\; b + c - a',
           'a + b - c < a < b < c \\;\\land\\; a + b - c < a < a + c - b < b + c - a < a + b + c \\implies a + b - c = 3',
         ],
-        note: 'If $a, b, c$ all had form $3q + 1$ or all $3q + 2$, then $3 \\mid (a + b + c) \\ge 23$ would be composite. Thus two lie in one class and the third in the other, making one of $a+b-c, a+c-b, b+c-a$ divisible by $3$ and hence equal to $3$. Because $a + b - c$ is odd and strictly the least of all seven primes, $a + b - c = 3$.',
+        note: 'If $a, b, c$ all had form $3k + 1$ or all $3k + 2$, then $3 \\mid (a + b + c) \\ge 23$ would be composite. Thus two lie in one class and the third in the other, making one of $a+b-c, a+c-b, b+c-a$ divisible by $3$ and hence equal to $3$. Because $a + b - c$ is odd and strictly the least of all seven primes, $a + b - c = 3$.',
         isKeyManipulation: true,
         tag: 'l33-mod3',
         chips: [{ text: '$a + b - c = 3$', tone: 'gold', tag: 'l33-mod3' }],
@@ -2156,8 +2156,8 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
         whyMove: 'First filter out impossible values of $k$ using parity of $\\tau(n^2)$ (Thm 2.13(5)), then set up strong induction on odd $k$ by stripping all factors of $2$ from the even integer $k + 1$.',
         lines: [
           {
-            math: 'n = \\prod_{i=1}^r p_i^{a_i} \\xrightarrow{\\text{Thm 2.13(5)}} \\tau(n^2) = \\prod_{i=1}^r (2a_i + 1) \\;(\\text{odd})',
-            reason: 'Every factor $2a_i + 1$ is odd, so $\\tau(n^2) = k\\,\\tau(n)$ is odd, forcing $k$ to be odd.',
+            math: '\\tau(n^2) = \\prod_p \\bigl(2\\,v_p(n) + 1\\bigr) \\;(\\text{odd}) \\implies k \\mid \\tau(n^2) \\implies k \\text{ is odd}',
+            reason: 'Every factor $2\\,v_p(n) + 1$ is odd (Thm 2.13(5)), so $\\tau(n^2) = k\\,\\tau(n)$ is odd, forcing $k$ to be odd.',
           },
           {
             math: '\\text{Base } k = 1:\\; n = 1 \\implies \\frac{\\tau(1^2)}{\\tau(1)} = \\frac{1}{1} = 1',
@@ -2170,10 +2170,10 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'n = \\prod_{i=1}^r p_i^{a_i} \\implies \\tau(n^2) = \\prod_{i=1}^r (2a_i + 1) \\;(\\text{odd}) \\implies k \\mid \\tau(n^2) \\implies k \\text{ is odd}',
+          '\\tau(n^2) = \\prod_p \\bigl(2\\,v_p(n) + 1\\bigr) \\;(\\text{odd}) \\implies k \\mid \\tau(n^2) \\implies k \\text{ is odd}',
           'k = 1:\\; n = 1; \\qquad k \\ge 3 \\text{ odd} \\implies k + 1 = 2^m u \\quad (m = v_2(k + 1) \\ge 1,\\; 1 \\le u < k \\text{ odd})',
         ],
-        note: 'Theorem 2.13(5) makes $\\tau(n^2) = \\prod (2a_i + 1)$ odd, so any ratio $k \\mid \\tau(n^2)$ must be odd. For sufficiency by strong induction on odd $k$ (base $k = 1$ at $n = 1$), writing $k + 1 = 2^m u$ gives $m \\ge 1$ and an odd part $1 \\le u < k$.',
+        note: 'Theorem 2.13(5) makes $\\tau(n^2) = \\prod_p (2\\,v_p(n) + 1)$ odd, so any ratio $k \\mid \\tau(n^2)$ must be odd. For sufficiency by strong induction on odd $k$ (base $k = 1$ at $n = 1$), writing $k + 1 = 2^m u$ gives $m \\ge 1$ and an odd part $1 \\le u < k$.',
         tag: 'split',
         chips: [
           { text: '$k \\mid \\tau(n^2) \\implies k$ odd', tone: 'blue', tag: 'split' },
@@ -2190,29 +2190,29 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'm = 1 \\implies 2u = k + 1 \\ge 4 \\xrightarrow{u \\text{ odd}} u \\ge 3 \\implies a = u - 1 \\ge 2; \\qquad m \\ge 2 \\implies 2^m - 1 \\ge 3 \\implies a \\ge 3(1) - 1 = 2',
-            reason: 'Both cases guarantee $a \\ge 2 > 0$, so all exponents $2^j a$ are positive integers.',
+            reason: 'Both cases guarantee $a \\ge 2 > 0$, so all exponents $a, 2a, \\dots, 2^{m-1}a$ are positive integers.',
             highlight: true,
           },
           {
-            math: 'N := q_0^a \\, q_1^{2a} \\, q_2^{4a} \\cdots q_{m-1}^{2^{m-1}a} \\qquad (q_0, \\dots, q_{m-1} \\text{ distinct primes})',
+            math: 'N := p_0^a \\, p_1^{2a} \\, p_2^{4a} \\cdots p_{m-1}^{2^{m-1}a} \\qquad (p_0, \\dots, p_{m-1} \\text{ distinct primes})',
             reason: 'Build a block of $m$ distinct primes whose exponents double at every step.',
           },
         ],
         math: [
           'a := (2^m - 1)u - 1 \\ge 2 \\qquad (m = 1 \\Rightarrow u \\ge 3;\\; m \\ge 2 \\Rightarrow 2^m - 1 \\ge 3)',
-          'N := q_0^a q_1^{2a} \\cdots q_{m-1}^{2^{m-1}a} \\qquad (q_0, \\dots, q_{m-1} \\text{ distinct primes})',
+          'N := p_0^a p_1^{2a} \\cdots p_{m-1}^{2^{m-1}a} \\qquad (p_0, \\dots, p_{m-1} \\text{ distinct primes})',
         ],
-        note: 'Set $a = (2^m - 1)u - 1$: when $m = 1$, odd $u = (k+1)/2 \\ge 2$ forces $u \\ge 3$ and $a \\ge 2$; when $m \\ge 2$, $2^m - 1 \\ge 3$ again forces $a \\ge 2$. Pick $m$ distinct primes $q_0, \\dots, q_{m-1}$ and form $N = q_0^a q_1^{2a} \\cdots q_{m-1}^{2^{m-1}a}$.',
+        note: 'Set $a = (2^m - 1)u - 1$: when $m = 1$, odd $u = (k+1)/2 \\ge 2$ forces $u \\ge 3$ and $a \\ge 2$; when $m \\ge 2$, $2^m - 1 \\ge 3$ again forces $a \\ge 2$. Pick $m$ distinct primes $p_0, \\dots, p_{m-1}$ and form $N = p_0^a p_1^{2a} \\cdots p_{m-1}^{2^{m-1}a}$.',
         isKeyManipulation: true,
         tag: 'tele',
         chips: [{ text: '$a = (2^m - 1)u - 1 \\ge 2$', tone: 'gold', tag: 'tele' }],
       },
       {
         label: '3. Telescope τ(N²)/τ(N) diagonally to k / u',
-        whyMove: 'Write out the product $\\prod_{j=0}^{m-1} \\frac{2(2^j a) + 1}{2^j a + 1}$: every numerator matches the very next denominator, leaving only the last numerator over the first denominator.',
+        whyMove: 'Write out the $m$ prime-power ratios: every numerator matches the very next denominator, leaving only the last numerator over the first denominator.',
         lines: [
           {
-            math: '\\frac{\\tau(N^2)}{\\tau(N)} = \\prod_{j=0}^{m-1} \\frac{2(2^j a) + 1}{2^j a + 1} = \\frac{2a + 1}{a + 1} \\cdot \\frac{4a + 1}{2a + 1} \\cdot \\frac{8a + 1}{4a + 1} \\cdots \\frac{2^m a + 1}{2^{m-1} a + 1} = \\frac{2^m a + 1}{a + 1}',
+            math: '\\frac{\\tau(N^2)}{\\tau(N)} = \\frac{2a + 1}{a + 1} \\cdot \\frac{4a + 1}{2a + 1} \\cdot \\frac{8a + 1}{4a + 1} \\cdots \\frac{2^m a + 1}{2^{m-1} a + 1} = \\frac{2^m a + 1}{a + 1}',
             reason: 'Every interior factor $2a + 1, 4a + 1, \\dots, 2^{m-1}a + 1$ cancels diagonally.',
           },
           {
@@ -2226,7 +2226,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          '\\frac{\\tau(N^2)}{\\tau(N)} = \\prod_{j=0}^{m-1} \\frac{2(2^j a) + 1}{2^j a + 1} = \\frac{2a+1}{a+1} \\cdot \\frac{4a+1}{2a+1} \\cdots \\frac{2^m a + 1}{2^{m-1}a + 1} = \\frac{2^m a + 1}{a + 1}',
+          '\\frac{\\tau(N^2)}{\\tau(N)} = \\frac{2a+1}{a+1} \\cdot \\frac{4a+1}{2a+1} \\cdots \\frac{2^m a + 1}{2^{m-1}a + 1} = \\frac{2^m a + 1}{a + 1}',
           '\\frac{2^m\\bigl((2^m - 1)u - 1\\bigr) + 1}{(2^m - 1)u} = \\frac{(2^m - 1)(2^m u - 1)}{(2^m - 1)u} = \\frac{k}{u}',
         ],
         note: 'Doubling exponents cancels every interior factor diagonally, collapsing $\\tau(N^2)/\\tau(N)$ to $(2^m a + 1)/(a + 1)$. Plugging in $a = (2^m - 1)u - 1$ factors out $2^m - 1$ and simplifies directly to $k / u$.',
@@ -2236,14 +2236,14 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Multiply by fresh primes via Euclid and check k = 5',
-        whyMove: 'To multiply the strong-induction ratio $u$ (from $n_0$) by our new ratio $k/u$ (from $N$), pick the $m$ primes $q_0, \\dots, q_{m-1}$ outside the prime divisors of $n_0$ using Theorem 2.9.',
+        whyMove: 'To multiply the strong-induction ratio $u$ (from $n_0$) by our new ratio $k/u$ (from $N$), pick the $m$ primes $p_0, \\dots, p_{m-1}$ outside the prime divisors of $n_0$ using Theorem 2.9.',
         lines: [
           {
             math: '1 \\le u < k \\text{ odd} \\xrightarrow{\\text{strong IH}} \\exists n_0 \\in \\mathbb{Z}_{>0}:\\; \\frac{\\tau(n_0^2)}{\\tau(n_0)} = u',
             reason: 'Strong induction supplies a witness $n_0$ for the smaller odd integer $u$.',
           },
           {
-            math: '\\text{Pick } q_0, \\dots, q_{m-1} \\nmid n_0 \\;(\\text{Thm 2.9}) \\implies \\gcd(n_0, N) = 1 \\implies \\frac{\\tau((n_0 N)^2)}{\\tau(n_0 N)} = \\frac{\\tau(n_0^2)}{\\tau(n_0)} \\cdot \\frac{\\tau(N^2)}{\\tau(N)} = u \\cdot \\frac{k}{u} = k',
+            math: '\\text{Pick } p_0, \\dots, p_{m-1} \\nmid n_0 \\;(\\text{Thm 2.9}) \\implies \\gcd(n_0, N) = 1 \\implies \\frac{\\tau((n_0 N)^2)}{\\tau(n_0 N)} = \\frac{\\tau(n_0^2)}{\\tau(n_0)} \\cdot \\frac{\\tau(N^2)}{\\tau(N)} = u \\cdot \\frac{k}{u} = k',
             reason: 'Disjoint prime supports let $\\tau$ factor multiplicatively across $n_0$ and $N$ (Thm 2.13(5)).',
             highlight: true,
           },
@@ -2256,7 +2256,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           '\\gcd(n_0, N) = 1 \\implies \\frac{\\tau((n_0 N)^2)}{\\tau(n_0 N)} = \\frac{\\tau(n_0^2)}{\\tau(n_0)} \\cdot \\frac{\\tau(N^2)}{\\tau(N)} = u \\cdot \\frac{k}{u} = k',
           '\\text{Check } k = 5:\\; n = 2^2 \\cdot 3^4 \\cdot 5^2 \\implies \\frac{\\tau(n^2)}{\\tau(n)} = \\frac{5\\cdot 9\\cdot 5}{3\\cdot 5\\cdot 3} = 5',
         ],
-        note: 'Strong induction gives $n_0$ with ratio $u < k$, and Euclid’s Theorem (Thm 2.9) lets us pick $q_0, \\dots, q_{m-1} \\nmid n_0$ so $\\gcd(n_0, N) = 1$. Multiplicativity of $\\tau$ then gives ratio $u \\cdot (k/u) = k$, proving all odd $k \\ge 1$ work (as checked at $k = 5$).',
+        note: 'Strong induction gives $n_0$ with ratio $u < k$, and Euclid’s Theorem (Thm 2.9) lets us pick $p_0, \\dots, p_{m-1} \\nmid n_0$ so $\\gcd(n_0, N) = 1$. Multiplicativity of $\\tau$ then gives ratio $u \\cdot (k/u) = k$, proving all odd $k \\ge 1$ work (as checked at $k = 5$).',
         tag: 'done',
         chips: [{ text: 'All odd $k \\in \\mathbb{Z}_{>0}$', tone: 'green', tag: 'done' }],
       },

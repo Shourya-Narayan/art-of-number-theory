@@ -751,22 +751,22 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
           'With six cells missing, solving a full $9$-variable system is slow; first link the unknown magic sum $S$ directly to the center entry $e$ by summing all four lines that pass through the center.',
         lines: [
           {
-            math: 'M = \\begin{pmatrix} 27 & 36 & c \\\\ d & e & f \\\\ 31 & h & i \\end{pmatrix}, \\qquad \\text{sum of all } 9 \\text{ entries} = 3S',
-            reason: 'Label the six unknown entries and note that adding the three rows gives a grid total of $3S$.',
+            math: '\\text{Sum of all } 9 \\text{ grid entries} = (\\text{Row } 1) + (\\text{Row } 2) + (\\text{Row } 3) = 3S',
+            reason: 'Name only the center entry $e$ and top-right corner $c$; adding the three rows gives a grid total of $3S$.',
           },
           {
-            math: '4S = (d + e + f) + (36 + e + h) + (27 + e + i) + (c + e + 31)',
-            reason: 'Sum the middle row, middle column, main diagonal, and anti-diagonal, each equal to $S$.',
+            math: '(\\text{Row } 2) + (\\text{Col } 2) + (\\text{Main diag}) + (\\text{Anti-diag}) = 4S',
+            reason: 'Sum the four lines passing through the center cell $e$, each equal to the magic sum $S$.',
           },
           {
-            math: '4S = (27 + 36 + c + d + e + f + 31 + h + i) + 3e = 3S + 3e \\implies S = 3e',
+            math: '4S = (\\text{sum of all } 9 \\text{ entries}) + 3e = 3S + 3e \\implies S = 3e',
             reason: 'Every outer cell appears once while $e$ appears four times, cancelling $3S$ to give $S = 3e$.',
             highlight: true,
           },
         ],
         math: [
-          '\\begin{pmatrix} 27 & 36 & c \\\\ d & e & f \\\\ 31 & h & i \\end{pmatrix}',
-          '4S = (d + e + f) + (36 + e + h) + (27 + e + i) + (c + e + 31) = 3S + 3e \\implies S = 3e',
+          '\\begin{pmatrix} 27 & 36 & c \\\\ \\cdot & e & \\cdot \\\\ 31 & \\cdot & \\cdot \\end{pmatrix}',
+          '4S = (\\text{Row } 2) + (\\text{Col } 2) + (\\text{Main diag}) + (\\text{Anti-diag}) = 3S + 3e \\implies S = 3e',
         ],
         note: 'The sum of all $9$ entries equals $3S$ (summing the three rows), while summing the four lines passing through the center covers the other $8$ cells once and $e$ four times, giving $4S = 3S + 3e$.',
         isKeyManipulation: true,
@@ -805,7 +805,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
             reason: 'Equate the two formulas for $c$ to find $e = 32$, then multiply by $3$ to obtain the magic sum $S = 96$.',
           },
           {
-            math: 'c = 33,\\; i = 37,\\; d = 38,\\; f = 26,\\; h = 28 \\implies \\begin{pmatrix} 27 & 36 & 33 \\\\ 38 & 32 & 26 \\\\ 31 & 28 & 37 \\end{pmatrix}',
+            math: 'c = 33 \\implies \\begin{pmatrix} 27 & 36 & 33 \\\\ 38 & 32 & 26 \\\\ 31 & 28 & 37 \\end{pmatrix}',
             reason: 'Complete the remaining cells from $S = 96$ to verify every entry is a positive integer.',
           },
           {
@@ -1764,126 +1764,126 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     hint:
       'Divide out $\\gcd(x, y)$ so $\\gcd(x, y) = 1$, check $w^2 = x^2 + z^2$ modulo $4$ to determine which of $x, y$ is even, then add and subtract $w^2 - x^2 = z^2$ and $z^2 - x^2 = y^2$ to set up a primitive triple leading back to WE 11.20.',
     keyIdea:
-      'Rewriting the system as $w^2 + y^2 = 2z^2$ and $w^2 - y^2 = 2x^2$ mirrors Worked Example 11.20. Dividing out $\\gcd(x, y)$ forces $x = 2m$ to be even while $y, z,$ and $w$ are odd.\n\nSetting $a = (w + y)/2$ and $b = (w - y)/2$ then builds a primitive triple $(a, b, z)$ with $ab = 2m^2$, which reduces straight to $p^2 + q^2$ and $p^2 - q^2$ both being squares.',
+      'Rewriting the system as $w^2 + y^2 = 2z^2$ and $w^2 - y^2 = 2x^2$ mirrors Worked Example 11.20. Dividing out $\\gcd(x, y)$ forces $x$ to be even while $y, z,$ and $w$ are odd.\n\nTaking $(w + y)/2$ and $(w - y)/2$ then builds a primitive triple with hypotenuse $z$ and leg product $2(x/2)^2$, which reduces straight to $x_1^2 + y_1^2$ and $x_1^2 - y_1^2$ both being squares.',
     steps: [
       {
-        label: '1. Strip gcd(x, y) and Lock Parity: x = 2m Even, y, z, w Odd',
+        label: '1. Strip gcd(x, y) and Lock Parity: x Even, y, z, w Odd',
         whyMove:
-          'Because both equations are homogeneous of degree $2$, divide out $d = \\gcd(x, y)$ first to obtain a primitive base triple; then check $w^2 = x^2 + z^2$ modulo $4$ to pin down which leg of $(x, y, z)$ must be even.',
+          'Because both equations are homogeneous of degree $2$, divide out $\\gcd(x, y)$ first to obtain a primitive base triple; then check $w^2 = x^2 + z^2$ modulo $4$ to pin down which leg of $(x, y, z)$ must be even.',
         lines: [
           {
-            math: 'd = \\gcd(x, y) \\implies d \\mid z,\\; d \\mid w \\implies \\text{divide by } d \\text{ to assume } \\gcd(x, y) = 1',
-            reason: 'Homogeneity lets us strip $d$, making $(x, y, z)$ a primitive Pythagorean triple with $z$ odd.',
+            math: '\\gcd(x, y) \\mid z,\\; \\gcd(x, y) \\mid w \\implies \\text{divide by } \\gcd(x, y) \\text{ to assume } \\gcd(x, y) = 1',
+            reason: 'Homogeneity lets us strip $\\gcd(x, y)$, making $(x, y, z)$ a primitive Pythagorean triple with $z$ odd.',
           },
           {
-            math: 'x \\text{ odd} \\implies w^2 = x^2 + z^2 \\equiv 1 + 1 = 2 \\pmod{4} \\; (\\bot) \\implies x = 2m \\text{ even},\\; y, z, w \\text{ odd}',
-            reason: 'Squares are $0$ or $1 \\pmod{4}$, so $x$ cannot share odd parity with $z$; hence $x = 2m$ is even and $y, z, w$ are odd.',
+            math: 'x \\text{ odd} \\implies w^2 = x^2 + z^2 \\equiv 1 + 1 = 2 \\pmod{4} \\; (\\bot) \\implies 2 \\mid x,\\; y, z, w \\text{ odd}',
+            reason: 'Squares are $0$ or $1 \\pmod{4}$, so $x$ cannot share odd parity with $z$; hence $x$ is even and $y, z, w$ are odd.',
           },
           {
-            math: 'p \\mid \\gcd(w, y) \\implies p \\text{ odd and } p \\mid (w^2 + y^2) = 2z^2,\\; p \\mid (w^2 - y^2) = 2x^2 \\implies p \\mid \\gcd(x, z) = 1',
-            reason: 'Combine $w^2 \\pm y^2$ from the two equations to certify that $\\gcd(w, y) = 1$.',
+            math: '\\gcd(w, y) \\text{ odd and } \\gcd(w, y)^2 \\mid (w^2 \\pm y^2) \\in \\{2z^2, 2x^2\\} \\implies \\gcd(w, y) \\mid \\gcd(x, z) = 1',
+            reason: 'Any common prime divisor of $w$ and $y$ is odd and divides $2z^2$ and $2x^2$, certifying $\\gcd(w, y) = 1$.',
             highlight: true,
           },
         ],
         math: [
           '\\gcd(x, y) = 1 \\implies \\text{one of } x, y \\text{ even, } z \\text{ odd}',
-          'x \\text{ odd} \\implies w^2 = x^2 + z^2 \\equiv 2 \\pmod{4} \\; (\\bot) \\implies x = 2m,\\; y, z, w \\text{ odd}',
+          'x \\text{ odd} \\implies w^2 = x^2 + z^2 \\equiv 2 \\pmod{4} \\; (\\bot) \\implies x \\text{ even},\\; y, z, w \\text{ odd}',
         ],
-        note: 'Dividing all four variables by $d = \\gcd(x, y)$ gives $\\gcd(x, y) = 1$, and checking modulo $4$ forces $x = 2m$ even. Any common prime divisor of $w$ and $y$ is odd and divides $w^2 \\pm y^2 \\in \\{2z^2, 2x^2\\}$, so $\\gcd(w, y) = 1$.',
+        note: 'Dividing all four variables by $\\gcd(x, y)$ gives $\\gcd(x, y) = 1$, and checking modulo $4$ forces $x$ even. Any common prime divisor of $w$ and $y$ is odd and divides $w^2 \\pm y^2 \\in \\{2z^2, 2x^2\\}$, so $\\gcd(w, y) = 1$.',
         tag: 'l3.3-parity',
-        chips: [{ text: 'x = 2m even; gcd(w, y) = 1', tone: 'blue', tag: 'l3.3-parity' }],
+        chips: [{ text: 'x even; gcd(w, y) = 1', tone: 'blue', tag: 'l3.3-parity' }],
       },
       {
-        label: '2. Introduce Midpoint Variables a = (w + y)/2 and b = (w − y)/2',
+        label: '2. Use Midpoint Halves (w ± y)/2 to Build a Primitive Triple',
         whyMove:
-          'Eliminating $x$ by adding and subtracting $w^2 - x^2 = z^2$ and $z^2 - x^2 = y^2$ gives $w^2 + y^2 = 2z^2$ and $w^2 - y^2 = 2x^2$; since $w$ and $y$ are both odd, switch to their integer average and half-difference $a, b$ to build a fresh primitive triple with product $2m^2$.',
+          'Eliminating $x$ by adding and subtracting $w^2 - x^2 = z^2$ and $z^2 - x^2 = y^2$ gives $w^2 + y^2 = 2z^2$ and $w^2 - y^2 = 2x^2$; since $w$ and $y$ are both odd, switch to their integer half-sum and half-difference to build a fresh primitive triple with product $2(x/2)^2$.',
         lines: [
           {
-            math: 'w^2 + y^2 = 2z^2, \\qquad w^2 - y^2 = 2x^2 = 8m^2',
-            reason: 'Add and subtract $w^2 - z^2 = x^2$ and $z^2 - y^2 = x^2$, substituting $x = 2m$.',
+            math: 'w^2 + y^2 = 2z^2, \\qquad w^2 - y^2 = 2x^2 = 8\\left(\\frac{x}{2}\\right)^2',
+            reason: 'Add and subtract $w^2 - z^2 = x^2$ and $z^2 - y^2 = x^2$, using $2 \\mid x$.',
           },
           {
-            math: 'a := \\frac{w + y}{2}, \\quad b := \\frac{w - y}{2} \\in \\mathbb{Z}_{>0}, \\qquad \\gcd(a, b) \\mid \\gcd(a + b, a - b) = \\gcd(w, y) = 1',
-            reason: 'Because $w > y$ are odd, $a$ and $b$ are positive coprime integers.',
+            math: '\\frac{w + y}{2},\\; \\frac{w - y}{2} \\in \\mathbb{Z}_{>0}, \\qquad \\gcd\\!\\left(\\frac{w + y}{2},\\; \\frac{w - y}{2}\\right) \\mid \\gcd(w, y) = 1',
+            reason: 'Because $w > y$ are odd and coprime, both halves are positive coprime integers.',
           },
           {
-            math: 'a^2 + b^2 = \\frac{w^2 + y^2}{2} = z^2, \\qquad ab = \\frac{w^2 - y^2}{4} = 2m^2',
-            reason: 'Apply the parallelogram identity to rewrite $w^2 + y^2 = 2z^2$ and $w^2 - y^2 = 8m^2$ in terms of $a$ and $b$.',
+            math: '\\left(\\frac{w + y}{2}\\right)^2 + \\left(\\frac{w - y}{2}\\right)^2 = \\frac{w^2 + y^2}{2} = z^2, \\qquad \\left(\\frac{w + y}{2}\\right)\\left(\\frac{w - y}{2}\\right) = \\frac{w^2 - y^2}{4} = 2\\left(\\frac{x}{2}\\right)^2',
+            reason: 'Apply the parallelogram identity to rewrite $w^2 + y^2 = 2z^2$ and $w^2 - y^2 = 2x^2$ in terms of $(w \\pm y)/2$.',
           },
           {
-            math: '\\gcd(a, b) = 1,\\; ab = 2m^2 \\xRightarrow{\\text{Lem 11.6}} \\{a, b\\} = \\{u^2,\\, 2v^2\\} \\qquad (\\gcd(u, 2v) = 1)',
-            reason: 'By the Coprime Power Lemma (Lem 11.6), the even member of $\\{a, b\\}$ is $2v^2$ and the odd member is $u^2$.',
+            math: '\\left\\{\\frac{w + y}{2},\\; \\frac{w - y}{2}\\right\\} \\xRightarrow{\\text{Lem 11.6}} \\{u^2,\\, 2v^2\\} \\qquad (\\gcd(u, 2v) = 1)',
+            reason: 'By the Coprime Power Lemma (Lem 11.6), the even half is $2v^2$ and the odd half is $u^2$.',
             highlight: true,
           },
         ],
         math: [
-          'a = \\frac{w + y}{2},\\; b = \\frac{w - y}{2} \\in \\mathbb{Z}_{>0}, \\qquad \\gcd(a, b) = 1',
-          'a^2 + b^2 = \\frac{w^2 + y^2}{2} = z^2, \\qquad ab = \\frac{w^2 - y^2}{4} = \\frac{2x^2}{4} = 2m^2',
+          '\\frac{w + y}{2},\\; \\frac{w - y}{2} \\in \\mathbb{Z}_{>0}, \\qquad \\gcd\\!\\left(\\frac{w + y}{2},\\; \\frac{w - y}{2}\\right) = 1',
+          '\\left(\\frac{w + y}{2}\\right)^2 + \\left(\\frac{w - y}{2}\\right)^2 = z^2, \\qquad \\left(\\frac{w + y}{2}\\right)\\left(\\frac{w - y}{2}\\right) = 2\\left(\\frac{x}{2}\\right)^2',
         ],
-        note: 'Since $\\gcd(a, b)$ divides $a + b = w$ and $a - b = y$, we have $\\gcd(a, b) = 1$. Applying Lemma 11.6 to $ab = 2m^2$ forces one of $a, b$ to be $e = 2v^2$ and the other to be $o = u^2$.',
+        note: 'Since any common divisor of $(w + y)/2$ and $(w - y)/2$ divides both $w$ and $y$, the two halves are coprime. Applying Lemma 11.6 to their product $2(x/2)^2$ forces one half to be $2v^2$ and the other to be $u^2$.',
         isKeyManipulation: true,
         tag: 'l3.3-ab',
-        chips: [{ text: '{a, b} = {u², 2v²} via Lem 11.6', tone: 'violet', tag: 'l3.3-ab' }],
+        chips: [{ text: '{(w±y)/2} = {u², 2v²} via Lem 11.6', tone: 'violet', tag: 'l3.3-ab' }],
       },
       {
-        label: '3. Parametrize Primitive Triple (e, o, z) and Extract Fourth Powers',
+        label: '3. Parametrize Primitive Triple (2v², u², z) and Extract Fourth Powers',
         whyMove:
-          'Now $(2v^2, u^2, z)$ is a primitive Pythagorean triple whose legs are a double square and a square; parametrize it via Theorem 11.7 so $2v^2 = 2st$ forces both parameters $s$ and $t$ to be squares, exposing $u^2 = p^4 - q^4$.',
+          'Now $(2v^2, u^2, z)$ is a primitive Pythagorean triple whose legs are a double square and a square; parametrize it via Theorem 11.7 so $2v^2 = 2st$ forces both parameters $s$ and $t$ to be squares, exposing $u^2 = x_1^4 - y_1^4$.',
         lines: [
           {
             math: '2v^2 = 2st, \\quad u^2 = s^2 - t^2, \\quad z = s^2 + t^2 \\qquad (s > t \\ge 1,\\; \\gcd(s, t) = 1,\\; s \\not\\equiv t \\pmod{2})',
             reason: 'Apply the Primitive Pythagorean Triple Parametrization (Thm 11.7) to $(2v^2, u^2, z)$.',
           },
           {
-            math: 'st = v^2,\\; \\gcd(s, t) = 1 \\xRightarrow{\\text{Lem 11.6}} s = p^2,\\; t = q^2 \\qquad (p > q \\ge 1,\\; \\gcd(p, q) = 1,\\; p \\not\\equiv q \\pmod{2})',
-            reason: 'Apply Lemma 11.6 to $st = v^2$; coprimality and opposite parity pass from $s, t$ down to $p, q$.',
+            math: 'st = v^2,\\; \\gcd(s, t) = 1 \\xRightarrow{\\text{Lem 11.6}} s = x_1^2,\\; t = y_1^2 \\qquad (x_1 > y_1 \\ge 1,\\; \\gcd(x_1, y_1) = 1,\\; x_1 \\not\\equiv y_1 \\pmod{2})',
+            reason: 'Apply Lemma 11.6 to $st = v^2$; coprimality and opposite parity pass from $s, t$ down to $x_1, y_1$.',
           },
           {
-            math: 'u^2 = s^2 - t^2 = p^4 - q^4 = (p^2 + q^2)(p^2 - q^2)',
-            reason: 'Substitute $s = p^2$ and $t = q^2$ into $u^2 = s^2 - t^2$ and factor as a difference of squares.',
+            math: 'u^2 = s^2 - t^2 = x_1^4 - y_1^4 = (x_1^2 + y_1^2)(x_1^2 - y_1^2)',
+            reason: 'Substitute $s = x_1^2$ and $t = y_1^2$ into $u^2 = s^2 - t^2$ and factor as a difference of squares.',
             highlight: true,
           },
         ],
         math: [
-          'e = 2st,\\; o = s^2 - t^2,\\; z = s^2 + t^2 \\qquad (\\gcd(s, t) = 1,\\; s > t \\ge 1)',
-          '2v^2 = 2st \\implies st = v^2 \\implies s = p^2,\\; t = q^2 \\implies u^2 = p^4 - q^4 = (p^2 + q^2)(p^2 - q^2)',
+          '2v^2 = 2st,\\; u^2 = s^2 - t^2,\\; z = s^2 + t^2 \\qquad (\\gcd(s, t) = 1,\\; s > t \\ge 1)',
+          'st = v^2 \\implies s = x_1^2,\\; t = y_1^2 \\implies u^2 = x_1^4 - y_1^4 = (x_1^2 + y_1^2)(x_1^2 - y_1^2)',
         ],
-        note: 'Theorem 11.7 parametrizes the primitive triple $(2v^2, u^2, z)$, and Lemma 11.6 applied to $st = v^2$ yields coprime opposite-parity integers $p > q \\ge 1$ with $s = p^2$ and $t = q^2$.',
+        note: 'Theorem 11.7 parametrizes the primitive triple $(2v^2, u^2, z)$, and Lemma 11.6 applied to $st = v^2$ yields coprime opposite-parity integers $x_1 > y_1 \\ge 1$ with $s = x_1^2$ and $t = y_1^2$.',
         isKeyManipulation: true,
         tag: 'l3.3-p4q4',
-        chips: [{ text: 'u² = (p² + q²)(p² − q²)', tone: 'gold', tag: 'l3.3-p4q4' }],
+        chips: [{ text: 'u² = (x₁² + y₁²)(x₁² − y₁²)', tone: 'gold', tag: 'l3.3-p4q4' }],
       },
       {
         label: '4. Collapse Directly into Worked Example 11.20 for Contradiction',
         whyMove:
-          'Check coprimality of the two factors $p^2 + q^2$ and $p^2 - q^2$ inside $u^2 = (p^2 + q^2)(p^2 - q^2)$ so Lemma 11.6 turns both into squares, landing directly on the impossible system of Worked Example 11.20.',
+          'Check coprimality of the two factors $x_1^2 + y_1^2$ and $x_1^2 - y_1^2$ inside $u^2 = (x_1^2 + y_1^2)(x_1^2 - y_1^2)$ so Lemma 11.6 turns both into squares, landing directly on the impossible system of Worked Example 11.20.',
         lines: [
           {
-            math: 'p \\not\\equiv q \\pmod{2} \\implies p^2 \\pm q^2 \\text{ are both odd}',
-            reason: 'Opposite parity of $p$ and $q$ ensures neither $p^2 + q^2$ nor $p^2 - q^2$ is divisible by $2$.',
+            math: 'x_1 \\not\\equiv y_1 \\pmod{2} \\implies x_1^2 \\pm y_1^2 \\text{ are both odd}',
+            reason: 'Opposite parity of $x_1$ and $y_1$ ensures neither $x_1^2 + y_1^2$ nor $x_1^2 - y_1^2$ is divisible by $2$.',
           },
           {
-            math: '\\gcd(p^2 + q^2,\\, p^2 - q^2) \\mid \\gcd(2p^2, 2q^2) = 2 \\implies \\gcd(p^2 + q^2,\\, p^2 - q^2) = 1',
-            reason: 'Any common divisor divides both $2p^2$ and $2q^2$ while being odd, forcing the two factors to be coprime.',
+            math: '\\gcd(x_1^2 + y_1^2,\\, x_1^2 - y_1^2) \\mid \\gcd(2x_1^2, 2y_1^2) = 2 \\implies \\gcd(x_1^2 + y_1^2,\\, x_1^2 - y_1^2) = 1',
+            reason: 'Any common divisor divides both $2x_1^2$ and $2y_1^2$ while being odd, forcing the two factors to be coprime.',
           },
           {
-            math: '(p^2 + q^2)(p^2 - q^2) = u^2 \\xRightarrow{\\text{Lem 11.6}} p^2 + q^2 = z_1^2,\\; p^2 - q^2 = w_1^2 \\implies \\bot \\text{ (WE 11.20)}',
+            math: '(x_1^2 + y_1^2)(x_1^2 - y_1^2) = u^2 \\xRightarrow{\\text{Lem 11.6}} x_1^2 + y_1^2 = z_1^2,\\; x_1^2 - y_1^2 = w_1^2 \\implies \\bot \\text{ (WE 11.20)}',
             reason: 'By Lemma 11.6 both factors are squares, contradicting Worked Example 11.20 (no positive solution exists).',
             highlight: true,
           },
         ],
         math: [
-          '\\gcd(p^2 + q^2, p^2 - q^2) = 1 \\implies p^2 + q^2 = z_1^2 \\;\\text{ and }\\; p^2 - q^2 = w_1^2',
+          '\\gcd(x_1^2 + y_1^2, x_1^2 - y_1^2) = 1 \\implies x_1^2 + y_1^2 = z_1^2 \\;\\text{ and }\\; x_1^2 - y_1^2 = w_1^2',
         ],
-        note: 'Since $p, q$ are coprime of opposite parity, $p^2 \\pm q^2$ are odd and coprime, so Lemma 11.6 makes both squares. By Worked Example 11.20, $p^2 + q^2 = z_1^2$ and $p^2 - q^2 = w_1^2$ admit no positive solutions, giving a contradiction.',
+        note: 'Since $x_1, y_1$ are coprime of opposite parity, $x_1^2 \\pm y_1^2$ are odd and coprime, so Lemma 11.6 makes both squares. By Worked Example 11.20, $x_1^2 + y_1^2 = z_1^2$ and $x_1^2 - y_1^2 = w_1^2$ admit no positive solutions, giving a contradiction.',
         tag: 'l3.3-contra',
-        chips: [{ text: 'Contradicts WE 11.20 (both p² ± q² squares)', tone: 'red', tag: 'l3.3-contra' }],
+        chips: [{ text: 'Contradicts WE 11.20 (both x₁² ± y₁² squares)', tone: 'red', tag: 'l3.3-contra' }],
       },
     ],
     takeaway:
-      'One descent step links the nested Pythagorean system ($x^2 + y^2 = z^2, x^2 + z^2 = w^2$) directly to Worked Example 11.20 ($p^2 + q^2 = z_1^2, p^2 - q^2 = w_1^2$), showing both systems are equivalent faces of Fermat’s congruent-number obstruction.',
+      'One descent step links the nested Pythagorean system ($x^2 + y^2 = z^2, x^2 + z^2 = w^2$) directly to Worked Example 11.20 ($x_1^2 + y_1^2 = z_1^2, x_1^2 - y_1^2 = w_1^2$), showing both systems are equivalent faces of Fermat’s congruent-number obstruction.',
     pitfall:
-      'Do not leave $x$ and $y$ symmetric after assuming $\\gcd(x, y) = 1$: $x$ appears in both equations, so you must explicitly use $w^2 = x^2 + z^2$ modulo $4$ to force $x$ even and $y$ odd; otherwise $w^2 - y^2 = 2x^2$ would not yield $ab = 2m^2$ with $\\gcd(a, b) = 1$.',
+      'Do not leave $x$ and $y$ symmetric after assuming $\\gcd(x, y) = 1$: $x$ appears in both equations, so you must explicitly use $w^2 = x^2 + z^2$ modulo $4$ to force $x$ even and $y$ odd; otherwise $w^2 - y^2 = 2x^2$ would not yield coprime halves multiplying to $2(x/2)^2$.',
     relations: [
       { kind: 'requires', target: '11/lem-11.6' },
       { kind: 'requires', target: '11/thm-11.7' },
@@ -1906,7 +1906,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     hint:
       'Assume $2d - 1 = x^2$, $5d - 1 = y^2$, and $13d - 1 = z^2$ all hold. Use the first equation modulo $4$ to fix the parity of $d$ (and hence of $y$ and $z$), then subtract $5d - 1$ from $13d - 1$ and divide by $4$ to inspect modulo $4$.',
     keyIdea:
-      'Assuming all three products with $d$ are squares gives $2d - 1 = x^2$, $5d - 1 = y^2$, and $13d - 1 = z^2$. The first equation modulo $4$ forces $d$ to be odd, which makes both $y$ and $z$ even.\n\nBecause the coefficients $13$ and $5$ differ by $8$, subtracting $(13d - 1) - (5d - 1) = 8d$ and dividing by $4$ exposes the impossible difference of squares $v^2 - u^2 = 2d \\equiv 2 \\pmod{4}$.',
+      'Assuming all three products with $d$ are squares gives $2d - 1 = x^2$, $5d - 1 = y^2$, and $13d - 1 = z^2$. The first equation modulo $4$ forces $d$ to be odd, which makes both $y$ and $z$ even.\n\nBecause the coefficients $13$ and $5$ differ by $8$, subtracting $(13d - 1) - (5d - 1) = 8d$ and dividing by $4$ exposes the impossible difference of integer squares $(z/2)^2 - (y/2)^2 = 2d \\equiv 2 \\pmod{4}$.',
     steps: [
       {
         label: '1. Assume All Three Pairs with d Produce Perfect Squares',
@@ -1942,8 +1942,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
             reason: 'Divide $2d \\equiv 2 \\pmod{4}$ by $2$ to deduce that $d$ must be odd.',
           },
           {
-            math: 'd \\text{ odd} \\implies 5d - 1,\\; 13d - 1 \\text{ both even} \\implies y = 2u,\\; z = 2v \\qquad (u, v \\in \\mathbb{Z}_{>0})',
-            reason: 'An even square has an even root, letting us pull a factor of $2$ out of both $y$ and $z$.',
+            math: 'd \\text{ odd} \\implies 5d - 1,\\; 13d - 1 \\text{ both even} \\implies 2 \\mid y,\\; 2 \\mid z \\implies \\frac{y}{2},\\; \\frac{z}{2} \\in \\mathbb{Z}_{>0}',
+            reason: 'An even square has an even root, ensuring both $y/2$ and $z/2$ are positive integers.',
             highlight: true,
           },
         ],
@@ -1951,42 +1951,42 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
           '2d - 1 \\text{ odd} \\implies x \\text{ odd} \\implies x^2 \\equiv 1 \\pmod{4}',
           '2d = x^2 + 1 \\equiv 2 \\pmod{4} \\implies d \\text{ is odd}',
         ],
-        note: 'Because $d$ is odd, both $5d - 1$ and $13d - 1$ are even, so $y = 2u$ and $z = 2v$ for some positive integers $u, v$.',
+        note: 'Because $d$ is odd, both $5d - 1$ and $13d - 1$ are even, so $y$ and $z$ are even and $y/2, z/2 \\in \\mathbb{Z}_{>0}$.',
         isKeyManipulation: true,
         tag: 'l3.4-odd',
-        chips: [{ text: 'd odd ⇒ y = 2u, z = 2v even', tone: 'violet', tag: 'l3.4-odd' }],
+        chips: [{ text: 'd odd ⇒ y, z both even', tone: 'violet', tag: 'l3.4-odd' }],
       },
       {
         label: '3. Subtract 5d − 1 from 13d − 1 and Divide by 4',
         whyMove:
-          'Notice that the coefficients $13$ and $5$ differ by $8 = 4 \\cdot 2$: subtracting $5d - 1 = 4u^2$ from $13d - 1 = 4v^2$ cancels the $-1$ and leaves $4(v^2 - u^2) = 8d$, so dividing by $4$ exposes the forbidden singly even difference of squares $v^2 - u^2 = 2d$.',
+          'Notice that the coefficients $13$ and $5$ differ by $8 = 4 \\cdot 2$: subtracting $5d - 1 = y^2$ from $13d - 1 = z^2$ cancels the $-1$ and leaves $z^2 - y^2 = 8d$, so dividing by $4$ exposes the forbidden singly even difference of integer squares $(z/2)^2 - (y/2)^2 = 2d$.',
         lines: [
           {
-            math: '4v^2 - 4u^2 = z^2 - y^2 = (13d - 1) - (5d - 1) = 8d',
+            math: 'z^2 - y^2 = (13d - 1) - (5d - 1) = 8d',
             reason: 'Subtract the second square equation from the third to cancel the $-1$ constants.',
           },
           {
-            math: 'v^2 - u^2 = 2d, \\qquad d \\text{ odd} \\implies 2d \\equiv 2 \\pmod{4}',
+            math: '\\left(\\frac{z}{2}\\right)^2 - \\left(\\frac{y}{2}\\right)^2 = 2d, \\qquad d \\text{ odd} \\implies 2d \\equiv 2 \\pmod{4}',
             reason: 'Divide both sides by $4$ and apply the oddness of $d$ from Step 2 to evaluate the right-hand side modulo $4$.',
           },
           {
-            math: 'v^2 - u^2 \\equiv 2 \\pmod{4} \\implies \\bot \\text{ by Theorem 11.1(a)} \\implies \\exists\\, a, b \\in \\{2, 5, 13, d\\}:\\; ab - 1 \\neq k^2',
+            math: '\\left(\\frac{z}{2}\\right)^2 - \\left(\\frac{y}{2}\\right)^2 \\equiv 2 \\pmod{4} \\implies \\bot \\text{ by Theorem 11.1(a)} \\implies \\exists\\, a, b \\in \\{2, 5, 13, d\\}:\\; ab - 1 \\text{ not a square}',
             reason: 'Theorem 11.1(a) forbids any difference of integer squares from being $2 \\pmod{4}$, completing the contradiction.',
             highlight: true,
           },
         ],
         math: [
-          '4v^2 - 4u^2 = (13d - 1) - (5d - 1) = 8d \\implies v^2 - u^2 = 2d',
+          'z^2 - y^2 = (13d - 1) - (5d - 1) = 8d \\implies \\left(\\frac{z}{2}\\right)^2 - \\left(\\frac{y}{2}\\right)^2 = 2d',
           'd \\text{ odd} \\implies 2d \\equiv 2 \\pmod{4} \\implies \\text{contradiction by Theorem 11.1(a)}',
         ],
-        note: 'By Theorem 11.1(a), no integers $v, u$ satisfy $v^2 - u^2 = 2d \\equiv 2 \\pmod{4}$. Therefore at least one pair $\\{a, b\\} \\subset \\{2, 5, 13, d\\}$ fails to make $ab - 1$ a perfect square.',
+        note: 'By Theorem 11.1(a), no integers $z/2, y/2$ satisfy $(z/2)^2 - (y/2)^2 = 2d \\equiv 2 \\pmod{4}$. Therefore at least one pair $\\{a, b\\} \\subset \\{2, 5, 13, d\\}$ fails to make $ab - 1$ a perfect square.',
         isKeyManipulation: true,
         tag: 'l3.4-contra',
-        chips: [{ text: 'v² − u² = 2d ≡ 2 (mod 4) ⇒ ⊥', tone: 'red', tag: 'l3.4-contra' }],
+        chips: [{ text: '(z/2)² − (y/2)² = 2d ≡ 2 (mod 4) ⇒ ⊥', tone: 'red', tag: 'l3.4-contra' }],
       },
     ],
     takeaway:
-      'In a system of linear-in-$d$ square conditions $ad - 1 = k^2$, look for two coefficients whose difference is $8$ ($13 - 5 = 8$): once parity makes both roots even, dividing their difference by $4$ exposes $v^2 - u^2 = 2d \\equiv 2 \\pmod{4}$.',
+      'In a system of linear-in-$d$ square conditions $ad - 1 = x^2$, look for two coefficients whose difference is $8$ ($13 - 5 = 8$): once parity makes both roots even, dividing their difference by $4$ exposes $(z/2)^2 - (y/2)^2 = 2d \\equiv 2 \\pmod{4}$.',
     pitfall:
       'Trying to eliminate $d$ from $2d - 1 = x^2$ and $5d - 1 = y^2$ leads to the generalized Pell equation $2y^2 - 5x^2 = 3$, which actually has infinitely many integer solutions and produces no contradiction by itself; the winning move is pairing $5d - 1$ with $13d - 1$ after using $2d - 1 = x^2$ solely to force $d$ odd.',
     relations: [

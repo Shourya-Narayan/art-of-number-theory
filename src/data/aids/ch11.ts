@@ -15,7 +15,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       question: 'What is the cheapest first test to run on $x^3 + y^3 + z^3 = 9k + 4$?',
       options: [
         'Vieta Jumping',
-        'Check cubes modulo $9$ ($t^3 \\bmod 9 \\in \\{-1, 0, 1\\}$)',
+        'Check cubes modulo $9$ ($x^3 \\bmod 9 \\in \\{-1, 0, 1\\}$)',
         'Pell’s equation recurrence',
       ],
       answerIndex: 1,
@@ -53,7 +53,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       question: 'Which positive integer cannot be written as $a^2 - b^2$ with positive integers $a, b \\in \\mathbb{Z}_{>0}$?',
       options: ['$9$', '$4$', '$12$'],
       answerIndex: 1,
-      explanation: '$9 = 5^2 - 4^2$ and $12 = 4^2 - 2^2$ work with positive integers, whereas $4 = 2^2 - 0^2$ has no representation with $a > b \\ge 1$ because any two distinct even factors satisfy $uv \\ge 2 \\cdot 4 = 8$.',
+      explanation: '$9 = 5^2 - 4^2$ and $12 = 4^2 - 2^2$ work with positive integers, whereas $4 = 2^2 - 0^2$ has no representation with $a > b \\ge 1$ because any two distinct even factors satisfy $(a - b)(a + b) \\ge 2 \\cdot 4 = 8$.',
     },
   },
   '11/thm-11.7': {
@@ -126,25 +126,25 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '11/thm-11.15': {
     whyItWorks:
-      'Squaring any solution to $x^2 - dy^2 = -1$ produces a $+1$ solution $(u + v\\sqrt{d})^2 = (u^2 + dv^2) + (2uv)\\sqrt{d}$, while reducing modulo odd prime divisors $q \\mid d$ shows $-1$ must be a quadratic residue mod $q$, ruling out $q \\equiv 3 \\pmod{4}$ as well as $4 \\mid d$.',
+      'Squaring any solution to $x^2 - d y^2 = -1$ produces a $+1$ solution $(u + v\\sqrt{d})^2 = (u^2 + d v^2) + (2 u v)\\sqrt{d}$, while reducing modulo odd prime divisors $p \\mid d$ shows $-1$ must be a quadratic residue mod $p$, ruling out $p \\equiv 3 \\pmod{4}$ as well as $4 \\mid d$.',
     toyExample: {
       title: 'Negative Pell x² − 5y² = −1 vs. x² − 3y² = −1',
       setup: 'Check $(2, 1)$ for $d = 5$ and reduce mod $3$ for $d = 3$:',
       math: ['2^2 - 5(1^2) = -1 \\;(\\text{solvable}), \\qquad x^2 - 3y^2 = -1 \\implies x^2 \\equiv -1 \\pmod{3} \\;(\\text{impossible})'],
-      result: 'Any prime $q \\equiv 3 \\pmod{4}$ dividing $d$ rules out $x^2 - dy^2 = -1$ immediately.',
+      result: 'Any prime $p \\equiv 3 \\pmod{4}$ dividing $d$ rules out $x^2 - d y^2 = -1$ immediately.',
     },
     quickCheck: {
       question:
-        'Since $d = 34 = 2 \\cdot 17$ satisfies $4 \\nmid d$ and has no prime factor $q \\equiv 3 \\pmod{4}$, does $x^2 - 34y^2 = -1$ have an integer solution?',
+        'Since $d = 34 = 2 \\cdot 17$ satisfies $4 \\nmid d$ and has no prime factor $p \\equiv 3 \\pmod{4}$, does $x^2 - 34y^2 = -1$ have an integer solution?',
       options: [
         'Yes, because passing all local congruence tests guarantees solvability',
-        'No: $4 \\nmid d$ and no $q \\equiv 3 \\pmod{4}$ are necessary but not sufficient, and $x^2 - 34y^2 = -1$ has no integer solution',
+        'No: $4 \\nmid d$ and no $p \\equiv 3 \\pmod{4}$ are necessary but not sufficient, and $x^2 - 34y^2 = -1$ has no integer solution',
         'Yes, with fundamental solution $(35, 6)$',
         'Only if $x$ and $y$ are both even',
       ],
       answerIndex: 1,
       explanation:
-        'Passing the mod-$4$ and mod-$q$ checks is necessary, not sufficient. For $d = 34$, the fundamental $+1$ solution is $(35, 6)$ and $\\sqrt{34} = [5; \\overline{1, 4, 1, 10}]$ has even period $L = 4$, proving $x^2 - 34y^2 = -1$ has no integer solutions.',
+        'Passing the mod-$4$ and mod-$p$ checks is necessary, not sufficient. For $d = 34$, the fundamental $+1$ solution is $(35, 6)$ and $\\sqrt{34} = [5; \\overline{1, 4, 1, 10}]$ has even period $L = 4$, proving $x^2 - 34y^2 = -1$ has no integer solutions.',
     },
   },
   '11/thm-11.16': {
@@ -237,7 +237,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     whyItWorks:
       'There are no perfect squares strictly between $Q(n)^2$ and $(Q(n) + 1)^2$. Expanding $(Q(n) + c)^2$ matches the leading terms of $P(n)$ until only lower-degree remainder terms remain, trapping $P(n)$ between consecutive squares for all large $n$.',
     toyExample: {
-      title: 'Solving n⁴ + 2n³ + 2n² + 2n + 1 = m²',
+      title: 'Solving n⁴ + 2n³ + 2n² + 2n + 1 = k²',
       setup: 'Compare $P(n) = n^4 + 2n^3 + 2n^2 + 2n + 1$ with $Q(n) = n^2 + n$:',
       math: [
         'Q(n)^2 = n^4 + 2n^3 + n^2 < P(n) < n^4 + 2n^3 + 3n^2 + 2n + 1 = (Q(n) + 1)^2 \\quad (n \\ge 1)',
@@ -422,7 +422,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       ],
       answerIndex: 1,
       explanation:
-        'Legendre’s proof needs $\\theta < 1/2$ so that $\\omega = 1/\\theta - s_{m-1}/b > 2 - 1 = 1$. At $4/3$ for $\\sqrt{2}$, $|\\sqrt{2} - 4/3| \\approx 0.0809 < 1/9$ yet $> 1/18$, and the convergents of $\\sqrt{2}$ are $1/1, 3/2, 7/5, 17/12, \\dots$, skipping $4/3$.',
+        'Legendre’s proof needs $\\theta < 1/2$ so that $\\omega = 1/\\theta - q_{k-1}/b > 2 - 1 = 1$. At $4/3$ for $\\sqrt{2}$, $|\\sqrt{2} - 4/3| \\approx 0.0809 < 1/9$ yet $> 1/18$, and the convergents of $\\sqrt{2}$ are $1/1, 3/2, 7/5, 17/12, \\dots$, skipping $4/3$.',
     },
   },
   '11/thm-11.20': {
@@ -452,22 +452,22 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   '11/we-11.16': {
     toyExample: {
       title: 'Residue Filtering Mod 3 on (3x − 7)(3y − 5) = 92',
-      setup: 'Compare an accepted divisor $u = 2$ against a rejected divisor $u = 1$ of $92$:',
+      setup: 'Compare an accepted divisor $d = 2$ against a rejected divisor $d = 1$ of $92$:',
       math: [
-        'u = 2 \\equiv 2 \\pmod{3},\\; v = 46 \\equiv 1 \\pmod{3} \\implies 3x - 7 = 2,\\; 3y - 5 = 46 \\implies (x, y) = (3, 17)\\; (\\checkmark)',
-        'u = 1 \\not\\equiv -7 \\equiv 2 \\pmod{3} \\implies 3x = 8 \\notin 3\\mathbb{Z} \\;(\\text{rejected})',
+        'd = 2 \\equiv 2 \\pmod{3},\\; \\frac{92}{d} = 46 \\equiv 1 \\pmod{3} \\implies 3x - 7 = 2,\\; 3y - 5 = 46 \\implies (x, y) = (3, 17)\\; (\\checkmark)',
+        'd = 1 \\not\\equiv -7 \\equiv 2 \\pmod{3} \\implies 3x = 8 \\notin 3\\mathbb{Z} \\;(\\text{rejected})',
       ],
-      result: 'Scaling by $a = 3$ keeps the factorization in $\\mathbb{Z}$, and filtering divisors by $u \\equiv 2 \\pmod{3}$ leaves exactly $6$ integer pairs $(x, y)$.',
+      result: 'Scaling by $3$ keeps the factorization in $\\mathbb{Z}$, and filtering divisors by $d \\equiv 2 \\pmod{3}$ leaves exactly $6$ integer pairs $(x, y)$.',
     },
     quickCheck: {
-      question: 'After multiplying $3xy - 5x - 7y = 19$ by $3$ to get $(3x - 7)(3y - 5) = 92$, why do you only need to check $u \\equiv 2 \\pmod{3}$ (without separately testing $v = 92/u \\equiv 1 \\pmod{3}$)?',
+      question: 'After multiplying $3xy - 5x - 7y = 19$ by $3$ to get $(3x - 7)(3y - 5) = 92$, why do you only need to check $d \\equiv 2 \\pmod{3}$ (without separately testing $92/d \\equiv 1 \\pmod{3}$)?',
       options: [
-        'Because $92 \\equiv 2 \\pmod{3}$, so whenever $u \\equiv 2 \\pmod{3}$, the complementary divisor $v = 92/u$ automatically satisfies $2v \\equiv 2 \\implies v \\equiv 1 \\pmod{3}$',
+        'Because $92 \\equiv 2 \\pmod{3}$, so whenever $d \\equiv 2 \\pmod{3}$, the complementary divisor $92/d$ automatically satisfies $2(92/d) \\equiv 2 \\implies 92/d \\equiv 1 \\pmod{3}$',
         'Because $92$ is divisible by $3$',
-        'Because $y$ is always an integer for any $u$',
+        'Because $y$ is always an integer for any $d$',
       ],
       answerIndex: 0,
-      explanation: 'Since $uv = 92 \\equiv 2 \\pmod{3}$ and $2 \\cdot 1 \\equiv 2 \\pmod{3}$, passing the congruence check on $u$ automatically forces the matching residue $v \\equiv 1 \\equiv -5 \\pmod{3}$.',
+      explanation: 'Since $d(92/d) = 92 \\equiv 2 \\pmod{3}$ and $2 \\cdot 1 \\equiv 2 \\pmod{3}$, passing the congruence check on $d$ automatically forces the matching residue $92/d \\equiv 1 \\equiv -5 \\pmod{3}$.',
     },
   },
   '11/we-11.17': {
@@ -496,7 +496,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'Checking the Mod-19 Ninth-Power Clash Directly',
       setup: 'Adding both equations yields $(x^3 + y + 1)^2 + z^9 = 147^{157} + 157^{147} + 1$. Reduce modulo $19$:',
       math: [
-        '147 \\equiv -5,\\; 157 \\equiv 5,\\; 5^9 \\equiv -1 \\pmod{19} \\implies \\text{RHS} \\equiv 2 + 11 + 1 = 14 \\pmod{19}',
+        '147 \\equiv -5,\\; 157 \\equiv 5,\\; 5^9 \\equiv 1 \\pmod{19} \\implies \\text{RHS} \\equiv 2 + (-8) + 1 = -5 \\equiv 14 \\pmod{19}',
         'z^9 \\equiv 0, 1, \\text{ or } -1 \\pmod{19} \\implies u^2 \\equiv 13, 14, \\text{ or } 15 \\pmod{19} \\;(\\text{none a QR mod } 19)',
       ],
       result: 'Choosing prime $p = 2k + 1 = 19$ collapses $z^9$ to three values $\\{0, \\pm 1\\}$, leaving only three quadratic-residue tests.',
@@ -537,7 +537,7 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '(4, 3, 5):\\; 4^2 + 3^2 = 5^2,\\; \\text{yet } 4^2 - 3^2 = 7 \\neq w^2',
         '(12, 5, 13):\\; 12^2 + 5^2 = 13^2,\\; \\text{yet } 12^2 - 5^2 = 119 = 7 \\cdot 17 \\neq w^2',
       ],
-      result: 'Infinite descent proves this obstruction is universal: any positive solution generates a strictly smaller positive solution with $p < x$, contradicting Well-Ordering.',
+      result: 'Infinite descent proves this obstruction is universal: any positive solution generates a strictly smaller positive solution with $x_1 < x$, contradicting Well-Ordering.',
     },
     quickCheck: {
       question: 'Geometrically, saying that $x^2 + y^2 = z^2$ and $x^2 - y^2 = w^2$ has no positive integer solution is equivalent to which classical statement?',
@@ -574,22 +574,22 @@ export const CH11_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   '11/we-11.22': {
     toyExample: {
       title: 'Generating the First Four Square Triangular Numbers from Pell (3, 1)',
-      setup: 'Iterate $X_{k+1} = 6X_k - X_{k-1}$ on $X^2 - 8Y^2 = 1$ and recover $n = (X - 1)/2$, $T_n = Y^2$:',
+      setup: 'Iterate $x_{k+1} = 6x_k - x_{k-1}$ on $x^2 - 8y^2 = 1$ and recover $n = (x - 1)/2$, $T_n = y^2$:',
       math: [
-        '(X_1, Y_1) = (3, 1) \\mapsto T_1 = 1 = 1^2; \\qquad (X_2, Y_2) = (17, 6) \\mapsto T_8 = 36 = 6^2',
-        '(X_3, Y_3) = (99, 35) \\mapsto T_{49} = 1225 = 35^2; \\qquad (X_4, Y_4) = (577, 204) \\mapsto T_{288} = 41616 = 204^2',
+        '(x_1, y_1) = (3, 1) \\mapsto T_1 = 1 = 1^2; \\qquad (x_2, y_2) = (17, 6) \\mapsto T_8 = 36 = 6^2',
+        '(x_3, y_3) = (99, 35) \\mapsto T_{49} = 1225 = 35^2; \\qquad (x_4, y_4) = (577, 204) \\mapsto T_{288} = 41616 = 204^2',
       ],
-      result: 'Every solution to $X^2 - 8Y^2 = 1$ automatically has $X$ odd, so $n = (X - 1)/2$ is always a positive integer.',
+      result: 'Every solution to $x^2 - 8y^2 = 1$ automatically has $x$ odd, so $n = (x - 1)/2$ is always a positive integer.',
     },
     quickCheck: {
-      question: 'After converting $n(n + 1) = 2m^2$ into $X^2 - 8Y^2 = 1$ with $X = 2n + 1$, why is $n = (X - 1)/2$ guaranteed to be an integer for every positive solution $(X, Y)$ of $X^2 - 8Y^2 = 1$?',
+      question: 'After converting $n(n + 1) = 2m^2$ into $x^2 - 8y^2 = 1$ with $x = 2n + 1$, why is $n = (x - 1)/2$ guaranteed to be an integer for every positive solution $(x, y)$ of $x^2 - 8y^2 = 1$?',
       options: [
-        'Because $X^2 = 8Y^2 + 1$ is always odd, forcing $X$ to be odd so $X - 1$ is always divisible by $2$',
-        'Because $8Y^2$ is divisible by $16$',
-        'Because $X$ is always prime',
+        'Because $x^2 = 8y^2 + 1$ is always odd, forcing $x$ to be odd so $x - 1$ is always divisible by $2$',
+        'Because $8y^2$ is divisible by $16$',
+        'Because $x$ is always prime',
       ],
       answerIndex: 0,
-      explanation: 'Checking the recovery map is essential after completing the square: here $X^2 \\equiv 1 \\pmod{8}$ makes $X$ odd automatically, guaranteeing $n = (X - 1)/2 \\in \\mathbb{Z}_{>0}$.',
+      explanation: 'Checking the recovery map is essential after completing the square: here $x^2 \\equiv 1 \\pmod{8}$ makes $x$ odd automatically, guaranteeing $n = (x - 1)/2 \\in \\mathbb{Z}_{>0}$.',
     },
   },
   '11/we-11.23': {

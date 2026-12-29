@@ -21,16 +21,16 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     hint:
       'Multiply the entire equation by the $xy$-coefficient $3$ so that $9xy = (3x)(3y)$ factors cleanly in $\\mathbb{Z}$ as $(3x - 7)(3y - 5) = K$. Test all signed divisors of $K$ and keep those yielding integer $x$ and $y$.',
     keyIdea:
-      'A bilinear equation $axy + bx + cy = d$ with leading coefficient $a \\neq 1$ cannot be factored directly into $(x + \\cdot)(y + \\cdot)$ over $\\mathbb{Z}$ because of fractions. Scaling both sides by $a = 3$ absorbs the denominators into $(3x - 7)(3y - 5) = 92$, leaving a finite divisor check modulo $3$.',
+      'A bilinear equation $axy + bx + cy = k$ with leading coefficient $a \\neq 1$ cannot be factored directly into $(x + \\cdot)(y + \\cdot)$ over $\\mathbb{Z}$ because of fractions. Scaling both sides by $a = 3$ absorbs the denominators into $(3x - 7)(3y - 5) = 92$, leaving a finite divisor check modulo $3$.',
     steps: [
       {
-        label: '1. Scale by a = 3 and Complete the SFFT Rectangle',
+        label: '1. Scale by 3 and Complete the SFFT Rectangle',
         whyMove:
-          'Trying to factor $3xy - 5x - 7y$ directly produces fractional shifts $(x - 7/3)(3y - 5)$; scaling the whole equation by the leading coefficient $a = 3$ turns $3xy$ into $(3x)(3y)$ so the SFFT rectangle completes purely in $\\mathbb{Z}$.',
+          'Trying to factor $3xy - 5x - 7y$ directly produces fractional shifts $(x - 7/3)(3y - 5)$; scaling the whole equation by the leading coefficient $3$ turns $3xy$ into $(3x)(3y)$ so the SFFT rectangle completes purely in $\\mathbb{Z}$.',
         lines: [
           {
             math: '3(3xy - 5x - 7y) = 3 \\cdot 19 \\iff 9xy - 15x - 21y = 57',
-            reason: 'Multiply through by $a = 3$ so the quadratic term becomes the symmetric product $(3x)(3y)$.',
+            reason: 'Multiply through by $3$ so the quadratic term becomes the symmetric product $(3x)(3y)$.',
           },
           {
             math: '(3x)(3y) - 5(3x) - 7(3y) + (-7)(-5) = 57 + 35',
@@ -45,7 +45,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
         math: [
           '3(3xy - 5x - 7y) = 57 \\iff 9xy - 15x - 21y + 35 = 57 + 35 \\iff (3x - 7)(3y - 5) = 92',
         ],
-        note: 'Multiplying by $a = 3$ avoids fractions and puts $axy + bx + cy = d$ into the standard factored form $(ax + c)(ay + b) = ad + bc$.',
+        note: 'Multiplying by $3$ avoids fractions and puts $3xy - 5x - 7y = 19$ directly into the factored form $(3x - 7)(3y - 5) = 92$.',
         isKeyManipulation: true,
         tag: 'we-11.16-sfft',
         chips: [{ text: '(3x − 7)(3y − 5) = 92', tone: 'blue' }],
@@ -109,7 +109,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
       },
     ],
     pitfall:
-      'When $a > 1$ in $axy + bx + cy = d$, do not answer $2\\tau(|ad + bc|)$ without checking divisibility by $a$. Scaling by $a$ introduces factor pairs that fail $u \\equiv c \\pmod{a}$; here only $6$ of the $12$ divisors of $92$ produce integer $(x, y)$.',
+      'When $a > 1$ in $axy + bx + cy = k$, do not answer $2\\tau(|ak + bc|)$ without checking divisibility by $a$. Scaling by $a$ introduces factor pairs that fail $d \\equiv c \\pmod{a}$; here only $6$ of the $12$ divisors of $92$ produce integer $(x, y)$.',
     altSolutions: [
       {
         title: "Alt: Solving for One Variable & Polynomial Long Division",
@@ -202,7 +202,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
       }
     ],
     takeaway:
-      'For a non-monic bilinear equation $axy + bx + cy = d$, scale by $a$ to obtain $(ax + c)(ay + b) = ad + bc$, then retain only the divisors $u \\mid (ad + bc)$ satisfying $u \\equiv c \\pmod{a}$ and $(ad + bc)/u \\equiv b \\pmod{a}$.',
+      'For a non-monic bilinear equation $axy + bx + cy = k$, scale by $a$ to obtain $(ax + c)(ay + b) = ak + bc$, then retain only the divisors $d \\mid (ak + bc)$ satisfying $d \\equiv c \\pmod{a}$ and $(ak + bc)/d \\equiv b \\pmod{a}$.',
     relations: [
       { kind: 'requires', target: '11/thm-11.1' },
       { kind: 'appliesTo', target: '11/l1.1' },
@@ -760,7 +760,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     hint:
       'Assume a positive solution with minimal $x$ (so $\\gcd(x, y) = 1$), verify parity to see $z$ and $w$ are odd, then add and subtract $z^2 = x^2 + y^2$ and $w^2 = x^2 - y^2$ to form a new Pythagorean equation with hypotenuse $x$.',
     keyIdea:
-      'Adding and subtracting $z^2 = x^2 + y^2$ and $w^2 = x^2 - y^2$ produces the new Pythagorean equation $\\bigl(\\frac{z+w}{2}\\bigr)^2 + \\bigl(\\frac{z-w}{2}\\bigr)^2 = x^2$ together with $\\frac{z+w}{2}\\cdot\\frac{z-w}{2} = 2(y/2)^2$.\n\nChoosing a positive solution with minimal $x$ lets us parametrize this derived primitive triple and descend to a strictly smaller positive solution with $p < x$.',
+      'Adding and subtracting $z^2 = x^2 + y^2$ and $w^2 = x^2 - y^2$ produces the new Pythagorean equation $\\bigl(\\frac{z+w}{2}\\bigr)^2 + \\bigl(\\frac{z-w}{2}\\bigr)^2 = x^2$ together with $\\frac{z+w}{2}\\cdot\\frac{z-w}{2} = 2(y/2)^2$.\n\nChoosing a positive solution with minimal $x$ lets us parametrize this derived primitive triple and descend to a strictly smaller positive solution with $x_1 < x$.',
     steps: [
       {
         label: '1. Minimize x > 0 to Lock Coprimality & Parities',
@@ -768,7 +768,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
           'To run Fermat infinite descent (Play 4B), assume a positive solution with least $x > 0$; homogeneity immediately forces $\\gcd(x, y) = 1$, and checking modulo $4$ fixes the parities needed to halve $z \\pm w$.',
         lines: [
           {
-            math: 'd = \\gcd(x, y) > 1 \\implies \\left(\\frac{x}{d}, \\frac{y}{d}, \\frac{z}{d}, \\frac{w}{d}\\right) \\text{ solves the system with } \\frac{x}{d} < x \\; (\\bot)',
+            math: '\\gcd(x, y) > 1 \\implies \\frac{(x, y, z, w)}{\\gcd(x, y)} \\text{ solves the system with } \\frac{x}{\\gcd(x, y)} < x \\; (\\bot)',
             reason: 'Minimality of $x$ eliminates any shared prime factor of $x$ and $y$, forcing $\\gcd(x, y) = 1$.',
           },
           {
@@ -776,108 +776,108 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Squares lie in $\\{0, 1\\}$ modulo $4$, eliminating every parity combination except $x$ odd and $y$ even.',
           },
           {
-            math: 'x \\text{ odd},\\quad y = 2m \\text{ even},\\quad z > w \\text{ odd},\\quad \\gcd(z, w) = 1',
+            math: 'x \\text{ odd},\\quad 2 \\mid y,\\quad z > w \\text{ odd},\\quad \\gcd(z, w) = 1',
             reason: 'Any odd prime dividing $\\gcd(z, w)$ would divide $z^2 \\pm w^2 = 2x^2, 2y^2$ and hence $\\gcd(x, y) = 1$.',
             highlight: true,
           },
         ],
         math: [
-          '\\gcd(x, y) = 1 \\implies x \\text{ odd},\\; y = 2m \\text{ even},\\; z > w \\text{ odd},\\; \\gcd(z, w) = 1',
+          '\\gcd(x, y) = 1 \\implies x \\text{ odd},\\; y \\text{ even},\\; z > w \\text{ odd},\\; \\gcd(z, w) = 1',
         ],
-        note: 'Minimality of $x$ gives $\\gcd(x, y) = 1$. Both odd fails $z^2 \\equiv 2 \\pmod{4}$, while $x$ even and $y$ odd fails $w^2 \\equiv 3 \\pmod{4}$, so $x$ is odd, $y = 2m$ is even, and any odd prime dividing $\\gcd(z, w)$ would divide $z^2 \\pm w^2 = 2x^2, 2y^2$.',
+        note: 'Minimality of $x$ gives $\\gcd(x, y) = 1$. Both odd fails $z^2 \\equiv 2 \\pmod{4}$, while $x$ even and $y$ odd fails $w^2 \\equiv 3 \\pmod{4}$, so $x$ is odd, $y$ is even, and any odd prime dividing $\\gcd(z, w)$ would divide $z^2 \\pm w^2 = 2x^2, 2y^2$.',
         tag: 'we-11.20-par',
-        chips: [{ text: 'x odd, y = 2m, gcd(z,w) = 1', tone: 'blue' }],
+        chips: [{ text: 'x odd, y even, gcd(z,w) = 1', tone: 'blue' }],
       },
       {
         label: '2. Average (z ± w)/2 to Build Primitive Triple with Hypotenuse x',
         whyMove:
-          'Because $z$ and $w$ are both odd, their half-sum and half-difference $a, b$ are positive integers whose sum of squares equals $x^2$ and whose product equals $2m^2$, exposing a primitive triple with hypotenuse $x$.',
+          'Because $z$ and $w$ are both odd, their half-sum $(z + w)/2$ and half-difference $(z - w)/2$ are positive integers whose sum of squares equals $x^2$ and whose product equals $2(y/2)^2$, exposing a primitive triple with hypotenuse $x$.',
         lines: [
           {
-            math: 'a := \\frac{z + w}{2},\\quad b := \\frac{z - w}{2} \\in \\mathbb{Z}_{>0} \\qquad (\\gcd(a, b) \\mid a \\pm b \\implies \\gcd(a, b) = 1)',
-            reason: 'Since $z > w$ are odd and coprime, $a, b$ are positive integers with $\\gcd(a, b) \\mid \\gcd(z, w) = 1$.',
+            math: '\\frac{z + w}{2},\\; \\frac{z - w}{2} \\in \\mathbb{Z}_{>0}, \\qquad \\gcd\\!\\left(\\frac{z + w}{2},\\; \\frac{z - w}{2}\\right) \\mid \\gcd(z, w) = 1',
+            reason: 'Since $z > w$ are odd and coprime, both halves are positive integers whose sum $z$ and difference $w$ are coprime.',
           },
           {
-            math: 'a^2 + b^2 = \\frac{z^2 + w^2}{2} = x^2, \\qquad ab = \\frac{z^2 - w^2}{4} = \\frac{2y^2}{4} = 2m^2',
-            reason: 'Use the parallelogram identity to produce a primitive Pythagorean triple with hypotenuse $x$ and product $ab = 2m^2$.',
+            math: '\\left(\\frac{z + w}{2}\\right)^2 + \\left(\\frac{z - w}{2}\\right)^2 = \\frac{z^2 + w^2}{2} = x^2, \\qquad \\left(\\frac{z + w}{2}\\right)\\left(\\frac{z - w}{2}\\right) = \\frac{z^2 - w^2}{4} = 2\\left(\\frac{y}{2}\\right)^2',
+            reason: 'Use the parallelogram identity to produce a primitive Pythagorean triple with hypotenuse $x$ and leg product $2(y/2)^2$.',
           },
           {
-            math: '\\gcd(a, b) = 1,\\; ab = 2m^2 \\xRightarrow{\\text{Lem 11.6}} \\{a, b\\} = \\{2v^2,\\; u^2\\} \\quad (\\gcd(u, v) = 1,\\; u \\text{ odd})',
-            reason: 'By Lemma 11.6, the factor $2$ sits wholly in the even leg, making one of $a, b$ twice a square and the other an odd square.',
+            math: '\\left\\{\\frac{z + w}{2},\\; \\frac{z - w}{2}\\right\\} \\xRightarrow{\\text{Lem 11.6}} \\{2v^2,\\; u^2\\} \\quad (\\gcd(u, v) = 1,\\; u \\text{ odd})',
+            reason: 'By Lemma 11.6, the factor $2$ sits wholly in the even leg, making one half twice a square $2v^2$ and the other an odd square $u^2$.',
             highlight: true,
           },
         ],
         math: [
-          'a := \\frac{z + w}{2},\\; b := \\frac{z - w}{2} \\implies a^2 + b^2 = \\frac{z^2 + w^2}{2} = x^2, \\qquad ab = \\frac{z^2 - w^2}{4} = 2m^2',
+          '\\left(\\frac{z + w}{2}\\right)^2 + \\left(\\frac{z - w}{2}\\right)^2 = x^2, \\qquad \\left(\\frac{z + w}{2}\\right)\\left(\\frac{z - w}{2}\\right) = 2\\left(\\frac{y}{2}\\right)^2 \\implies \\left\\{\\frac{z + w}{2},\\; \\frac{z - w}{2}\\right\\} = \\{2v^2,\\; u^2\\}',
         ],
-        note: 'Since $\\gcd(a, b)$ divides both $a + b = z$ and $a - b = w$, we have $\\gcd(a, b) = 1$. Applying Lemma 11.6 to $ab = 2m^2$ forces one of $a, b$ to be $2v^2$ and the other to be $u^2$ for coprime positive integers $u, v$.',
+        note: 'Since any common divisor of $(z + w)/2$ and $(z - w)/2$ divides both their sum $z$ and difference $w$, the two halves are coprime. Applying Lemma 11.6 to their product $2(y/2)^2$ forces one to be $2v^2$ and the other to be $u^2$ for coprime positive integers $u, v$.',
         isKeyManipulation: true,
         tag: 'we-11.20-avg',
         chips: [
-          { text: 'a² + b² = x²', tone: 'violet' },
-          { text: '{a, b} = {2v², u²}', tone: 'green' },
+          { text: '((z+w)/2)² + ((z−w)/2)² = x²', tone: 'violet' },
+          { text: '{(z±w)/2} = {2v², u²}', tone: 'green' },
         ],
       },
       {
-        label: '3. Parametrize (e, o, x) and Extract p⁴ − q⁴ = u²',
+        label: '3. Parametrize (2v², u², x) and Extract x₁⁴ − y₁⁴ = u²',
         whyMove:
-          'Parametrizing the primitive triple $(2v^2, u^2, x)$ turns the even leg into $2st = 2v^2$, forcing $s$ and $t$ themselves to be squares $p^2, q^2$ and converting the odd leg into $u^2 = (p^2 + q^2)(p^2 - q^2)$.',
+          'Parametrizing the primitive triple $(2v^2, u^2, x)$ turns the even leg into $2st = 2v^2$, forcing $s$ and $t$ themselves to be squares $x_1^2, y_1^2$ and converting the odd leg into $u^2 = (x_1^2 + y_1^2)(x_1^2 - y_1^2)$.',
         lines: [
           {
-            math: 'e := 2v^2 = 2st, \\qquad o := u^2 = s^2 - t^2, \\qquad x = s^2 + t^2 \\quad (\\gcd(s, t) = 1,\\; s \\not\\equiv t \\pmod{2})',
-            reason: 'Apply Theorem 11.7 to the primitive Pythagorean triple $(e, o, x)$ with even leg $2v^2$ and odd leg $u^2$.',
+            math: '2v^2 = 2st, \\qquad u^2 = s^2 - t^2, \\qquad x = s^2 + t^2 \\quad (\\gcd(s, t) = 1,\\; s \\not\\equiv t \\pmod{2})',
+            reason: 'Apply Theorem 11.7 to the primitive Pythagorean triple $(2v^2, u^2, x)$ with even leg $2v^2$ and odd leg $u^2$.',
           },
           {
-            math: 'st = v^2,\\; \\gcd(s, t) = 1 \\xRightarrow{\\text{Lem 11.6}} s = p^2,\\quad t = q^2 \\quad (p > q > 0,\\; \\gcd(p, q) = 1,\\; p \\not\\equiv q \\pmod{2})',
+            math: 'st = v^2,\\; \\gcd(s, t) = 1 \\xRightarrow{\\text{Lem 11.6}} s = x_1^2,\\quad t = y_1^2 \\quad (x_1 > y_1 > 0,\\; \\gcd(x_1, y_1) = 1,\\; x_1 \\not\\equiv y_1 \\pmod{2})',
             reason: 'Coprime factors whose product is $v^2$ must each be squares, inheriting coprimality and opposite parity from $s, t$.',
           },
           {
-            math: 'u^2 = s^2 - t^2 = p^4 - q^4 = (p^2 + q^2)(p^2 - q^2)',
-            reason: 'Substitute $s = p^2$ and $t = q^2$ into the odd leg to factor $u^2$ into two odd coprime factors.',
+            math: 'u^2 = s^2 - t^2 = x_1^4 - y_1^4 = (x_1^2 + y_1^2)(x_1^2 - y_1^2)',
+            reason: 'Substitute $s = x_1^2$ and $t = y_1^2$ into the odd leg to factor $u^2$ into two odd coprime factors.',
             highlight: true,
           },
         ],
         math: [
-          'e := 2v^2 \\; (\\text{even leg}),\\; o := u^2 \\; (\\text{odd leg}): \\qquad e = 2st = 2v^2, \\quad o = s^2 - t^2 = u^2, \\quad x = s^2 + t^2 \\quad (\\gcd(s, t) = 1)',
-          'st = v^2 \\implies s = p^2,\\; t = q^2 \\implies u^2 = p^4 - q^4 = (p^2 + q^2)(p^2 - q^2)',
+          '2v^2 = 2st, \\quad u^2 = s^2 - t^2, \\quad x = s^2 + t^2 \\quad (\\gcd(s, t) = 1)',
+          'st = v^2 \\implies s = x_1^2,\\; t = y_1^2 \\implies u^2 = x_1^4 - y_1^4 = (x_1^2 + y_1^2)(x_1^2 - y_1^2)',
         ],
-        note: 'Labeling the even leg $e := 2v^2$ and odd leg $o := u^2$ from $\\{a, b\\} = \\{2v^2, u^2\\}$, parametrizing the primitive triple $(e, o, x)$ forces $st = v^2$ with $\\gcd(s, t) = 1$, so $s = p^2$ and $t = q^2$. Since $p, q$ are coprime of opposite parity, $p^2 + q^2$ and $p^2 - q^2$ are both odd and coprime.',
+        note: 'Parametrizing the primitive triple $(2v^2, u^2, x)$ forces $st = v^2$ with $\\gcd(s, t) = 1$, so $s = x_1^2$ and $t = y_1^2$. Since $x_1, y_1$ are coprime of opposite parity, $x_1^2 + y_1^2$ and $x_1^2 - y_1^2$ are both odd and coprime.',
         isKeyManipulation: true,
         tag: 'we-11.20-p4',
-        chips: [{ text: '(p² + q²)(p² − q²) = u²', tone: 'blue' }],
+        chips: [{ text: '(x₁² + y₁²)(x₁² − y₁²) = u²', tone: 'blue' }],
       },
       {
-        label: '4. Apply Lem 11.6 for Strict Descent p < x',
+        label: '4. Apply Lem 11.6 for Strict Descent x₁ < x',
         whyMove:
-          'Splitting the coprime product $(p^2 + q^2)(p^2 - q^2) = u^2$ into individual squares reproduces the exact original system at $(p, q)$ with strictly smaller parameter $p < x$, closing the descent.',
+          'Splitting the coprime product $(x_1^2 + y_1^2)(x_1^2 - y_1^2) = u^2$ into individual squares reproduces the exact original system at $(x_1, y_1)$ with strictly smaller parameter $x_1 < x$, closing the descent.',
         lines: [
           {
-            math: '\\gcd(p^2 + q^2,\\; p^2 - q^2) \\mid 2p^2,\\; 2q^2 \\quad \\text{and both are odd} \\implies \\gcd(p^2 + q^2,\\; p^2 - q^2) = 1',
-            reason: 'Because $p \\not\\equiv q \\pmod{2}$, both $p^2 \\pm q^2$ are odd, so no common factor (not even $2$) survives.',
+            math: '\\gcd(x_1^2 + y_1^2,\\; x_1^2 - y_1^2) \\mid 2x_1^2,\\; 2y_1^2 \\quad \\text{and both are odd} \\implies \\gcd(x_1^2 + y_1^2,\\; x_1^2 - y_1^2) = 1',
+            reason: 'Because $x_1 \\not\\equiv y_1 \\pmod{2}$, both $x_1^2 \\pm y_1^2$ are odd, so no common factor (not even $2$) survives.',
           },
           {
-            math: '(p^2 + q^2)(p^2 - q^2) = u^2 \\xRightarrow{\\text{Lem 11.6}} p^2 + q^2 = z_1^2, \\quad p^2 - q^2 = w_1^2 \\quad (z_1, w_1 \\in \\mathbb{Z}_{>0})',
+            math: '(x_1^2 + y_1^2)(x_1^2 - y_1^2) = u^2 \\xRightarrow{\\text{Lem 11.6}} x_1^2 + y_1^2 = z_1^2, \\quad x_1^2 - y_1^2 = w_1^2 \\quad (z_1, w_1 \\in \\mathbb{Z}_{>0})',
             reason: 'Coprime factors multiplying to $u^2$ must each be positive squares, recreating the original simultaneous system.',
           },
           {
-            math: '0 < p \\le p^4 < p^4 + q^4 = s^2 + t^2 = x \\quad (\\bot)',
-            reason: 'The new positive solution $(p, q, z_1, w_1)$ satisfies $0 < p < x$, contradicting the minimality of $x$.',
+            math: '0 < x_1 \\le x_1^4 < x_1^4 + y_1^4 = s^2 + t^2 = x \\quad (\\bot)',
+            reason: 'The new positive solution $(x_1, y_1, z_1, w_1)$ satisfies $0 < x_1 < x$, contradicting the minimality of $x$.',
             highlight: true,
           },
         ],
         math: [
-          'p^2 + q^2 = z_1^2, \\qquad p^2 - q^2 = w_1^2, \\qquad x = s^2 + t^2 = p^4 + q^4 > p^4 \\ge p > 0 \\; (\\bot)',
+          'x_1^2 + y_1^2 = z_1^2, \\qquad x_1^2 - y_1^2 = w_1^2, \\qquad x = s^2 + t^2 = x_1^4 + y_1^4 > x_1^4 \\ge x_1 > 0 \\; (\\bot)',
         ],
-        note: 'Because $p^2 + q^2$ and $p^2 - q^2$ are coprime with product $u^2$, each is a square. This produces a positive solution $(p, q, z_1, w_1)$ with $p < x$, contradicting the minimality of $x$.',
+        note: 'Because $x_1^2 + y_1^2$ and $x_1^2 - y_1^2$ are coprime with product $u^2$, each is a square. This produces a positive solution $(x_1, y_1, z_1, w_1)$ with $x_1 < x$, contradicting the minimality of $x$.',
         isKeyManipulation: true,
         tag: 'we-11.20-desc',
-        chips: [{ text: '0 < p < x (⊥)', tone: 'red' }],
+        chips: [{ text: '0 < x₁ < x (⊥)', tone: 'red' }],
       },
     ],
     takeaway:
       'Equivalently, there is no non-constant three-term arithmetic progression of squares $w^2, x^2, z^2$ whose common difference $y^2$ is also a square; in number-theoretic terms, $1$ is not a congruent number.',
     pitfall:
-      'Do not assume $\\gcd(z, w) = 1$ or $\\gcd(a, b) = 1$ without proof: from $\\gcd(x, y) = 1$ alone, $z$ and $w$ could still share $2$ unless you first rule out $x$ even (which forces $w^2 = x^2 - y^2 \\equiv 3 \\pmod{4}$) so $z, w$ are odd and share no prime factor with $2x^2$ and $2y^2$.',
+      'Do not assume $\\gcd(z, w) = 1$ or $\\gcd((z + w)/2, (z - w)/2) = 1$ without proof: from $\\gcd(x, y) = 1$ alone, $z$ and $w$ could still share $2$ unless you first rule out $x$ even (which forces $w^2 = x^2 - y^2 \\equiv 3 \\pmod{4}$) so $z, w$ are odd and share no prime factor with $2x^2$ and $2y^2$.',
     relations: [
       { kind: 'requires', target: '11/lem-11.6' },
       { kind: 'requires', target: '11/thm-11.7' },
@@ -1007,7 +1007,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       'Prove that there exist infinitely many triangular numbers $T_n = \\frac{n(n + 1)}{2}$ ($n \\in \\mathbb{Z}_{>0}$) that are perfect squares, and find the first four such triangular numbers.',
     hint:
-      'Set $\\frac{n(n + 1)}{2} = m^2$, multiply by $8$, and add $1$ to complete the square in $n$: $(2n + 1)^2 - 8m^2 = 1$. Apply Theorem 11.14 to Pell’s equation $X^2 - 8Y^2 = 1$ and verify that every solution has $X$ odd.',
+      'Set $\\frac{n(n + 1)}{2} = m^2$, multiply by $8$, and add $1$ to complete the square in $n$: $(2n + 1)^2 - 8m^2 = 1$. Apply Theorem 11.14 to Pell’s equation $x^2 - 8y^2 = 1$ and verify that every solution has $x$ odd.',
     keyIdea:
       'Asking for infinitely many integer solutions to a quadratic equation $n(n + 1) = 2m^2$ points directly to Pell’s equation. Multiplying by $4$ and adding $1$ completes the square in $n$, turning the equation into $(2n + 1)^2 - 8m^2 = 1$ so every positive Pell solution recovers an integer $n$.',
     steps: [
@@ -1187,7 +1187,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
       }
     ],
     takeaway:
-      'To prove a quadratic relation such as $n(n + 1) = 2m^2$ has infinitely many solutions, complete the square to isolate $X^2 - dY^2 = 1$ and verify that the recovery map from $(X, Y)$ back to the original variables preserves integrality and sign.',
+      'To prove a quadratic relation such as $n(n + 1) = 2m^2$ has infinitely many solutions, complete the square to isolate $x^2 - d y^2 = 1$ and verify that the recovery map from $(x, y)$ back to the original variables preserves integrality and sign.',
     pitfall:
       'Forgetting to verify the converse recovery $n = (x - 1)/2 \\in \\mathbb{Z}_{>0}$ leaves a real gap in Pell reductions (here $x^2 = 8y^2 + 1$ guarantees $x$ is odd and $x \\ge 3$ for $y \\ge 1$, whereas $(x_0, y_0) = (1, 0)$ gives $n = 0$, which must be excluded when $n \\in \\mathbb{Z}_{>0}$).',
     relations: [
@@ -1216,27 +1216,27 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '1. Center Around n to Expose n² − 11k² = −10',
         whyMove:
-          'Indexing an odd block of $11$ consecutive integers symmetrically around its center $n$ cancels all linear terms $\\sum_{j=-5}^5 2nj = 0$ and reveals a clean generalized Pell equation.',
+          'Indexing an odd block of $11$ consecutive integers symmetrically around its center $n$ cancels all linear terms and reveals a clean generalized Pell equation.',
         lines: [
           {
             math: '\\text{Terms } n - 5,\\; \\dots,\\; n + 5 \\quad (n \\ge 6 \\text{ so } n - 5 \\ge 1)',
             reason: 'Enforce positivity of the smallest term $n - 5 \\ge 1$ upfront by locking the lower bound $n \\ge 6$.',
           },
           {
-            math: '\\sum_{j=-5}^{5} (n + j)^2 = 11n^2 + 2(1^2 + 2^2 + 3^2 + 4^2 + 5^2) = 11n^2 + 110 = 11(n^2 + 10) = y^2',
+            math: '(n - 5)^2 + (n - 4)^2 + \\dots + (n + 5)^2 = 11n^2 + 2(1^2 + 2^2 + 3^2 + 4^2 + 5^2) = 11n^2 + 110 = 11(n^2 + 10) = s^2',
             reason: 'Cancel symmetric linear terms and sum $2 \\cdot 55 = 110$ to expose the factor $11$ on the left.',
           },
           {
-            math: '11 \\mid y^2 \\implies y = 11k \\implies n^2 + 10 = 11k^2 \\iff n^2 - 11k^2 = -10',
-            reason: 'Since $11$ is prime, set $y = 11k$ and divide by $11$ to reach the generalized Pell equation $n^2 - 11k^2 = -10$.',
+            math: '11 \\mid s^2 \\implies s = 11k \\implies n^2 + 10 = 11k^2 \\iff n^2 - 11k^2 = -10',
+            reason: 'Since $11$ is prime, set $s = 11k$ and divide by $11$ to reach the generalized Pell equation $n^2 - 11k^2 = -10$.',
             highlight: true,
           },
         ],
         math: [
-          '\\sum_{j=-5}^{5} (n + j)^2 = 11n^2 + 2\\sum_{j=1}^{5} j^2 = 11n^2 + 110 = 11(n^2 + 10) = y^2',
-          '11 \\mid y \\implies y = 11k \\implies n^2 + 10 = 11k^2 \\iff n^2 - 11k^2 = -10',
+          '(n - 5)^2 + \\dots + (n + 5)^2 = 11n^2 + 2(1^2 + 2^2 + 3^2 + 4^2 + 5^2) = 11(n^2 + 10) = s^2',
+          '11 \\mid s \\implies s = 11k \\implies n^2 + 10 = 11k^2 \\iff n^2 - 11k^2 = -10',
         ],
-        note: 'Indexing the $11$ positive integers as $n - 5, \\dots, n + 5$ (with $n \\ge 6$) cancels the linear terms in $j$ and reveals $11 \\mid y^2$, reducing the condition to the generalized Pell equation $n^2 - 11k^2 = -10$.',
+        note: 'Indexing the $11$ positive integers as $n - 5, \\dots, n + 5$ (with $n \\ge 6$) cancels the linear cross-terms and reveals $11 \\mid s^2$, reducing the condition to the generalized Pell equation $n^2 - 11k^2 = -10$.',
         isKeyManipulation: true,
         tag: 'we-11.23-red',
         chips: [{ text: 'n² − 11k² = −10 (n ≥ 6)', tone: 'blue' }],
@@ -1256,7 +1256,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: 'n = 23:\\; \\frac{23^2 + 10}{11} = \\frac{539}{11} = 49 = 7^2 \\implies 18^2 + 19^2 + \\dots + 28^2 = 77^2 = 5929',
-            reason: 'Hit the minimal positive center $n = 23$ with $k = 7$ and $y = 11k = 77$, giving the least valid $11$-tuple.',
+            reason: 'Hit the minimal positive center $n = 23$ with $k = 7$ and $s = 11k = 77$, giving the least valid $11$-tuple.',
             highlight: true,
           },
         ],
@@ -1270,21 +1270,21 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Smallest: 18² + ⋯ + 28² = 77²', tone: 'green' }],
       },
       {
-        label: '3. Generate Infinitely Many Solutions via x² − 11y² = 1',
+        label: '3. Generate Infinitely Many Solutions via Pell Unit 10 + 3√11',
         whyMove:
-          'To prove infinitely many solutions of $n^2 - 11k^2 = -10$ exist, multiply the seed $23 + 7\\sqrt{11}$ by powers of the unit-norm Pell generator $10 + 3\\sqrt{11}$ so norm multiplicativity preserves $-10$.',
+          'To prove infinitely many solutions of $n^2 - 11k^2 = -10$ exist, multiply the seed $23 + 7\\sqrt{11}$ by powers of the unit-norm Pell generator $10 + 3\\sqrt{11}$ so multiplicativity of conjugation preserves $-10$.',
         lines: [
           {
-            math: '10^2 - 11 \\cdot 3^2 = 100 - 99 = 1 \\implies \\varepsilon := 10 + 3\\sqrt{11} \\text{ has } N(\\varepsilon) = 1',
-            reason: 'Exhibit the fundamental solution $(10, 3)$ to the associated standard Pell equation $x^2 - 11y^2 = 1$ (Theorem 11.14).',
+            math: '10^2 - 11 \\cdot 3^2 = 100 - 99 = 1 \\implies (10 + 3\\sqrt{11})(10 - 3\\sqrt{11}) = 1',
+            reason: 'Exhibit the fundamental solution $(10, 3)$ to the standard Pell equation for $11$ (Theorem 11.14).',
           },
           {
             math: 'n_m + k_m\\sqrt{11} := (23 + 7\\sqrt{11})(10 + 3\\sqrt{11})^m \\qquad (m \\ge 0)',
-            reason: 'Define a sequence of integer pairs $(n_m, k_m)$ by multiplying the seed by powers of the unit $\\varepsilon$.',
+            reason: 'Define a sequence of integer pairs $(n_m, k_m)$ by multiplying the seed by powers of $10 + 3\\sqrt{11}$.',
           },
           {
-            math: 'n_m^2 - 11k_m^2 = N(23 + 7\\sqrt{11}) \\cdot N(10 + 3\\sqrt{11})^m = (-10) \\cdot 1^m = -10, \\qquad n_0 = 23 < n_1 < n_2 < \\dots',
-            reason: 'Norm multiplicativity preserves $-10$, while positive coefficients make $n_m$ strictly increasing above $23 \\ge 6$.',
+            math: 'n_m^2 - 11k_m^2 = (n_m + k_m\\sqrt{11})(n_m - k_m\\sqrt{11}) = (23^2 - 11 \\cdot 7^2)(10^2 - 11 \\cdot 3^2)^m = (-10) \\cdot 1^m = -10',
+            reason: 'Conjugate multiplicativity preserves $-10$, while positive coefficients make $n_0 = 23 < n_1 < n_2 < \\dots$ strictly increasing above $6$.',
             highlight: true,
           },
         ],
@@ -1292,7 +1292,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
           '10^2 - 11 \\cdot 3^2 = 1 \\implies n_m + k_m\\sqrt{11} := (23 + 7\\sqrt{11})(10 + 3\\sqrt{11})^m \\quad (m \\ge 0)',
           'n_m^2 - 11 k_m^2 = (23^2 - 11 \\cdot 7^2)(10^2 - 11 \\cdot 3^2)^m = (-10) \\cdot 1^m = -10',
         ],
-        note: 'Multiplicativity of the norm $N(a + b\\sqrt{11}) = a^2 - 11b^2$ preserves the value $-10$. Since $(n_m)$ strictly increases from $n_0 = 23 \\ge 6$, every $m \\ge 0$ yields a distinct valid $11$-tuple.',
+        note: 'Multiplying $(n_m + k_m\\sqrt{11})$ by its conjugate preserves the norm value $-10$. Since $(n_m)$ strictly increases from $n_0 = 23 \\ge 6$, every $m \\ge 0$ yields a distinct valid $11$-tuple.',
         isKeyManipulation: true,
         tag: 'we-11.23-inf',
         chips: [{ text: 'Multiply by (10 + 3√11)ᵐ', tone: 'gold' }],

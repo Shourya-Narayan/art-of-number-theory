@@ -14,7 +14,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       'For all real numbers $x, y \\in \\mathbb{R}$, prove that $\\lfloor 2x \\rfloor + \\lfloor 2y \\rfloor \\ge \\lfloor x \\rfloor + \\lfloor y \\rfloor + \\lfloor x + y \\rfloor$, and determine exactly when equality holds.',
     hint:
-      'Use Theorem 7.2(1) to subtract $\\lfloor x \\rfloor$ and $\\lfloor y \\rfloor$ from both sides so the inequality depends only on the fractional parts $u = \\{x\\}$ and $v = \\{y\\}$ in $[0, 1)$. Assume $u \\ge v$ and split at $u = \\frac{1}{2}$ and $u + v = 1$.',
+      'Use Theorem 7.2(1) to subtract $\\lfloor x \\rfloor$ and $\\lfloor y \\rfloor$ from both sides so the inequality depends only on the fractional parts $\\{x\\}$ and $\\{y\\}$ in $[0, 1)$. Assume $\\{x\\} \\ge \\{y\\}$ and split at $\\{x\\} = \\frac{1}{2}$ and $\\{x\\} + \\{y\\} = 1$.',
     keyIdea:
       'Strip out the integer anchors $\\lfloor x \\rfloor$ and $\\lfloor y \\rfloor$ using integer-shift invariance (Thm 7.2(1)) so only fractional parts $\\{x\\}, \\{y\\} \\in [0, 1)$ remain, then order $\\{x\\} \\ge \\{y\\}$.',
     steps: [
@@ -24,19 +24,19 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
           'Floor inequalities in $x$ and $y$ carry redundant integer shifts; pulling $\\lfloor x \\rfloor$ and $\\lfloor y \\rfloor$ out of every floor collapses the entire problem onto the unit square $[0, 1)^2$.',
         lines: [
           {
-            math: 'x = \\lfloor x \\rfloor + u, \\quad y = \\lfloor y \\rfloor + v \\qquad (u := \\{x\\},\\; v := \\{y\\} \\in [0, 1))',
+            math: 'x = \\lfloor x \\rfloor + \\{x\\}, \\quad y = \\lfloor y \\rfloor + \\{y\\} \\qquad (\\{x\\}, \\{y\\} \\in [0, 1))',
             reason: 'Decompose $x$ and $y$ into their integer and fractional parts via Def 7.1.',
           },
           {
-            math: '\\lfloor 2x \\rfloor + \\lfloor 2y \\rfloor = 2\\lfloor x \\rfloor + 2\\lfloor y \\rfloor + \\lfloor 2u \\rfloor + \\lfloor 2v \\rfloor',
+            math: '\\lfloor 2x \\rfloor + \\lfloor 2y \\rfloor = 2\\lfloor x \\rfloor + 2\\lfloor y \\rfloor + \\lfloor 2\\{x\\} \\rfloor + \\lfloor 2\\{y\\} \\rfloor',
             reason: 'Pull the integers $2\\lfloor x \\rfloor$ and $2\\lfloor y \\rfloor$ outside the floors by integer-shift invariance (Thm 7.2(1)).',
           },
           {
-            math: '\\lfloor x \\rfloor + \\lfloor y \\rfloor + \\lfloor x + y \\rfloor = 2\\lfloor x \\rfloor + 2\\lfloor y \\rfloor + \\lfloor u + v \\rfloor',
+            math: '\\lfloor x \\rfloor + \\lfloor y \\rfloor + \\lfloor x + y \\rfloor = 2\\lfloor x \\rfloor + 2\\lfloor y \\rfloor + \\lfloor \\{x\\} + \\{y\\} \\rfloor',
             reason: 'Extract $\\lfloor x \\rfloor + \\lfloor y \\rfloor$ from $\\lfloor x + y \\rfloor$ by Thm 7.2(1) to match the same integer prefix.',
           },
           {
-            math: '\\text{Target reduces to: } \\lfloor 2u \\rfloor + \\lfloor 2v \\rfloor \\ge \\lfloor u + v \\rfloor \\qquad (u, v \\in [0, 1))',
+            math: '\\text{Target reduces to: } \\lfloor 2\\{x\\} \\rfloor + \\lfloor 2\\{y\\} \\rfloor \\ge \\lfloor \\{x\\} + \\{y\\} \\rfloor',
             reason: 'Canceling $2\\lfloor x \\rfloor + 2\\lfloor y \\rfloor$ from both sides removes all integer dependence.',
             highlight: true,
           },
@@ -53,19 +53,19 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '2. Prove the inequality by symmetry {x} ≥ {y}',
         whyMove:
-          'Because the reduced inequality is symmetric in $u$ and $v$, ordering $u \\ge v$ lets the single term $\\lfloor 2u \\rfloor$ dominate $\\lfloor u + v \\rfloor$ without any case splits.',
+          'Because the reduced inequality is symmetric in $\\{x\\}$ and $\\{y\\}$, ordering $\\{x\\} \\ge \\{y\\}$ lets the single term $\\lfloor 2\\{x\\} \\rfloor$ dominate $\\lfloor \\{x\\} + \\{y\\} \\rfloor$ without any case splits.',
         lines: [
           {
-            math: '\\text{WLOG } u \\ge v \\ge 0 \\implies 2u \\ge u + v \\quad \\text{and} \\quad 2v \\ge 0',
-            reason: 'Symmetry in $(u, v)$ allows us to assume $u = \\max(\\{x\\}, \\{y\\}) \\ge v = \\min(\\{x\\}, \\{y\\})$.',
+            math: '\\text{WLOG } \\{x\\} \\ge \\{y\\} \\ge 0 \\implies 2\\{x\\} \\ge \\{x\\} + \\{y\\} \\quad \\text{and} \\quad 2\\{y\\} \\ge 0',
+            reason: 'Symmetry in $(x, y)$ allows us to assume $\\{x\\} \\ge \\{y\\}$.',
           },
           {
-            math: '\\lfloor 2u \\rfloor \\ge \\lfloor u + v \\rfloor \\quad \\text{and} \\quad \\lfloor 2v \\rfloor \\ge 0',
+            math: '\\lfloor 2\\{x\\} \\rfloor \\ge \\lfloor \\{x\\} + \\{y\\} \\rfloor \\quad \\text{and} \\quad \\lfloor 2\\{y\\} \\rfloor \\ge 0',
             reason: 'Apply monotonicity of the floor function (Thm 7.2(3)) to both inequalities.',
           },
           {
-            math: '\\lfloor 2u \\rfloor + \\lfloor 2v \\rfloor \\ge \\lfloor 2u \\rfloor \\ge \\lfloor u + v \\rfloor',
-            reason: 'Adding the nonnegative integer $\\lfloor 2v \\rfloor$ establishes the target inequality across $[0, 1)^2$.',
+            math: '\\lfloor 2\\{x\\} \\rfloor + \\lfloor 2\\{y\\} \\rfloor \\ge \\lfloor 2\\{x\\} \\rfloor \\ge \\lfloor \\{x\\} + \\{y\\} \\rfloor',
+            reason: 'Adding the nonnegative integer $\\lfloor 2\\{y\\} \\rfloor$ establishes the target inequality across $[0, 1)^2$.',
             highlight: true,
           },
         ],
@@ -78,35 +78,35 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '3. Classify exact equality on the four half-unit quadrants',
         whyMove:
-          'On $[0, 1)^2$, the terms $\\lfloor 2u \\rfloor$ and $\\lfloor 2v \\rfloor$ jump only across $1/2$ while $\\lfloor u + v \\rfloor$ jumps only across the diagonal $u + v = 1$, partitioning the square cleanly.',
+          'On $[0, 1)^2$, the terms $\\lfloor 2\\{x\\} \\rfloor$ and $\\lfloor 2\\{y\\} \\rfloor$ jump only across $1/2$ while $\\lfloor \\{x\\} + \\{y\\} \\rfloor$ jumps only across the diagonal $\\{x\\} + \\{y\\} = 1$, partitioning the square cleanly.',
         lines: [
           {
-            math: 'u, v \\in \\left[0, \\tfrac{1}{2}\\right) \\implies \\lfloor 2u \\rfloor = \\lfloor 2v \\rfloor = 0,\\; u + v < 1 \\implies 0 + 0 = 0 \\; (\\text{equality})',
+            math: '\\{x\\}, \\{y\\} \\in \\left[0, \\tfrac{1}{2}\\right) \\implies \\lfloor 2\\{x\\} \\rfloor = \\lfloor 2\\{y\\} \\rfloor = 0,\\; \\{x\\} + \\{y\\} < 1 \\implies 0 + 0 = 0 \\; (\\text{equality})',
             reason: 'When both fractional parts stay below $1/2$, both sides equal $0$.',
           },
           {
-            math: 'u, v \\in \\left[\\tfrac{1}{2}, 1\\right) \\implies \\lfloor 2u \\rfloor = \\lfloor 2v \\rfloor = 1,\\; u + v < 2 \\implies 1 + 1 = 2 > 1 = \\lfloor u + v \\rfloor \\; (\\text{strict})',
+            math: '\\{x\\}, \\{y\\} \\in \\left[\\tfrac{1}{2}, 1\\right) \\implies \\lfloor 2\\{x\\} \\rfloor = \\lfloor 2\\{y\\} \\rfloor = 1,\\; \\{x\\} + \\{y\\} < 2 \\implies 1 + 1 = 2 > 1 = \\lfloor \\{x\\} + \\{y\\} \\rfloor \\; (\\text{strict})',
             reason: 'When both fractional parts are at least $1/2$, the LHS reaches $2$ while the RHS is capped at $1$.',
           },
           {
-            math: '\\min(u, v) < \\tfrac{1}{2} \\le \\max(u, v) \\implies \\lfloor 2u \\rfloor + \\lfloor 2v \\rfloor = 1 = \\lfloor u + v \\rfloor \\iff u + v \\ge 1',
-            reason: 'In the mixed quadrants the LHS equals $1$, so equality holds iff the sum $u + v$ crosses $1$.',
+            math: '\\min(\\{x\\}, \\{y\\}) < \\tfrac{1}{2} \\le \\max(\\{x\\}, \\{y\\}) \\implies \\lfloor 2\\{x\\} \\rfloor + \\lfloor 2\\{y\\} \\rfloor = 1 = \\lfloor \\{x\\} + \\{y\\} \\rfloor \\iff \\{x\\} + \\{y\\} \\ge 1',
+            reason: 'In the mixed quadrants the LHS equals $1$, so equality holds iff the sum $\\{x\\} + \\{y\\}$ crosses $1$.',
             highlight: true,
           },
         ],
         math: [
-          'u, v < \\tfrac{1}{2}:\\; 0 + 0 = 0 \\;(\\text{eq.}); \\qquad u, v \\ge \\tfrac{1}{2}:\\; 1 + 1 = 2 > 1 \\;(\\text{strict})',
-          '\\min(u, v) < \\tfrac{1}{2} \\le \\max(u, v):\\; 1 = \\lfloor u + v \\rfloor \\iff u + v \\ge 1',
+          '\\{x\\}, \\{y\\} < \\tfrac{1}{2}:\\; 0 + 0 = 0 \\;(\\text{eq.}); \\qquad \\{x\\}, \\{y\\} \\ge \\tfrac{1}{2}:\\; 1 + 1 = 2 > 1 \\;(\\text{strict})',
+          '\\min(\\{x\\}, \\{y\\}) < \\tfrac{1}{2} \\le \\max(\\{x\\}, \\{y\\}):\\; 1 = \\lfloor \\{x\\} + \\{y\\} \\rfloor \\iff \\{x\\} + \\{y\\} \\ge 1',
         ],
-        note: 'Setting $u = \\{x\\}, v = \\{y\\}$, equality holds if and only if either $\\max(\\{x\\}, \\{y\\}) < \\tfrac{1}{2}$, or $\\min(\\{x\\}, \\{y\\}) < \\tfrac{1}{2} \\le \\max(\\{x\\}, \\{y\\})$ with $\\{x\\} + \\{y\\} \\ge 1$.',
+        note: 'Equality holds if and only if either $\\max(\\{x\\}, \\{y\\}) < \\tfrac{1}{2}$, or $\\min(\\{x\\}, \\{y\\}) < \\tfrac{1}{2} \\le \\max(\\{x\\}, \\{y\\})$ with $\\{x\\} + \\{y\\} \\ge 1$.',
         tag: 'eq-quad',
-        chips: [{ text: 'Strict iff $u,v \\ge \\tfrac{1}{2}$ or mixed with $u+v<1$', tone: 'gold', tag: 'eq-quad' }],
+        chips: [{ text: 'Strict iff $\\{x\\},\\{y\\} \\ge \\tfrac{1}{2}$ or mixed with $\\{x\\}+\\{y\\}<1$', tone: 'gold', tag: 'eq-quad' }],
       },
     ],
     altSolutions: [
       {
         title: "Alt: Hermite n = 2 Identity Collapse (Zero Quadrant Casework)",
-        summary: "Substitute $\\lfloor 2t \\rfloor = \\lfloor t \\rfloor + \\lfloor t + \\tfrac{1}{2} \\rfloor$ to cancel $\\lfloor x \\rfloor + \\lfloor y \\rfloor$ and finish in one line via $u - 1 < \\lfloor u \\rfloor$.",
+        summary: "Substitute $\\lfloor 2x \\rfloor = \\lfloor x \\rfloor + \\lfloor x + \\tfrac{1}{2} \\rfloor$ (and likewise for $y$) to cancel $\\lfloor x \\rfloor + \\lfloor y \\rfloor$ and finish in one line via the strict lower floor bound.",
         steps: [
           {
             label: "1. Apply Hermite n = 2 to cancel ⌊x⌋ + ⌊y⌋",
@@ -144,7 +144,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
             lines: [
               {
                 math: "\\left\\lfloor x + \\frac{1}{2} \\right\\rfloor > \\left(x + \\frac{1}{2}\\right) - 1 = x - \\frac{1}{2}, \\qquad \\left\\lfloor y + \\frac{1}{2} \\right\\rfloor > y - \\frac{1}{2}",
-                reason: "Every real number $u$ satisfies the strict lower floor bound $\\lfloor u \\rfloor > u - 1$ (Def 7.1)."
+                reason: "Every real number exceeds its floor by less than $1$, giving the strict lower bound $\\lfloor x + \\frac{1}{2} \\rfloor > x - \\frac{1}{2}$ (Def 7.1)."
               },
               {
                 math: "\\left\\lfloor x + \\frac{1}{2} \\right\\rfloor + \\left\\lfloor y + \\frac{1}{2} \\right\\rfloor > (x + y) - 1",
@@ -160,7 +160,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
               "\\left\\lfloor x + \\frac{1}{2} \\right\\rfloor > x - \\frac{1}{2}, \\qquad \\left\\lfloor y + \\frac{1}{2} \\right\\rfloor > y - \\frac{1}{2}",
               "\\left\\lfloor x + \\frac{1}{2} \\right\\rfloor + \\left\\lfloor y + \\frac{1}{2} \\right\\rfloor > (x + y) - 1 \\implies \\left\\lfloor x + \\frac{1}{2} \\right\\rfloor + \\left\\lfloor y + \\frac{1}{2} \\right\\rfloor \\ge \\lfloor x + y \\rfloor"
             ],
-            note: "Because $\\lfloor u \\rfloor > u - 1$ holds strictly for every real $u$, adding the two strict bounds places the integer $\\lfloor x + \\frac{1}{2} \\rfloor + \\lfloor y + \\frac{1}{2} \\rfloor$ strictly above $x + y - 1$. The smallest integer strictly above $x + y - 1$ is $\\lfloor x + y \\rfloor$, proving the inequality with zero casework.",
+            note: "Because every floor strictly exceeds its argument minus $1$, adding the two strict bounds places the integer $\\lfloor x + \\frac{1}{2} \\rfloor + \\lfloor y + \\frac{1}{2} \\rfloor$ strictly above $x + y - 1$. The smallest integer strictly above $x + y - 1$ is $\\lfloor x + y \\rfloor$, proving the inequality with zero casework.",
             isKeyManipulation: true,
             tag: "we-7.12-alt-2",
             chips: [
@@ -174,22 +174,22 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
           {
             label: "3. Read off the exact equality condition from shifted fractional parts",
             whyMove:
-              "Rewrite the integer gap between the two sides using $\\lfloor u \\rfloor = u - \\{u\\}$ so the equality condition condenses into one inequality on shifted fractional parts.",
+              "Rewrite each floor as argument minus fractional part so the equality condition condenses into one inequality on shifted fractional parts.",
             lines: [
               {
-                math: "\\Delta := \\left\\lfloor x + \\frac{1}{2} \\right\\rfloor + \\left\\lfloor y + \\frac{1}{2} \\right\\rfloor - \\lfloor x + y \\rfloor = 1 + \\{x + y\\} - \\left\\{x + \\frac{1}{2}\\right\\} - \\left\\{y + \\frac{1}{2}\\right\\}",
-                reason: "Substitute $\\lfloor t \\rfloor = t - \\{t\\}$ into all three terms; the linear parts simplify to $(x + \\frac{1}{2}) + (y + \\frac{1}{2}) - (x + y) = 1$."
+                math: "\\left\\lfloor x + \\frac{1}{2} \\right\\rfloor + \\left\\lfloor y + \\frac{1}{2} \\right\\rfloor - \\lfloor x + y \\rfloor = 1 + \\{x + y\\} - \\left\\{x + \\frac{1}{2}\\right\\} - \\left\\{y + \\frac{1}{2}\\right\\}",
+                reason: "Replace each floor by argument minus fractional part; the linear parts simplify to $(x + \\frac{1}{2}) + (y + \\frac{1}{2}) - (x + y) = 1$."
               },
               {
-                math: "\\Delta = 0 \\iff \\left\\{x + \\frac{1}{2}\\right\\} + \\left\\{y + \\frac{1}{2}\\right\\} = 1 + \\{x + y\\} \\iff \\left\\{x + \\frac{1}{2}\\right\\} + \\left\\{y + \\frac{1}{2}\\right\\} \\ge 1",
-                reason: "Since $\\{x + \\frac{1}{2}\\} + \\{y + \\frac{1}{2}\\} \\in [0, 2)$ equals either $\\{x + y\\}$ or $1 + \\{x + y\\}$, the gap vanishes iff the sum is at least $1$.",
+                math: "\\left\\lfloor x + \\frac{1}{2} \\right\\rfloor + \\left\\lfloor y + \\frac{1}{2} \\right\\rfloor = \\lfloor x + y \\rfloor \\iff \\left\\{x + \\frac{1}{2}\\right\\} + \\left\\{y + \\frac{1}{2}\\right\\} = 1 + \\{x + y\\} \\iff \\left\\{x + \\frac{1}{2}\\right\\} + \\left\\{y + \\frac{1}{2}\\right\\} \\ge 1",
+                reason: "Since $\\{x + \\frac{1}{2}\\} + \\{y + \\frac{1}{2}\\} \\in [0, 2)$ equals either $\\{x + y\\}$ or $1 + \\{x + y\\}$, the difference vanishes iff the sum is at least $1$.",
                 highlight: true
               }
             ],
             math: [
               "\\left\\lfloor x + \\frac{1}{2} \\right\\rfloor + \\left\\lfloor y + \\frac{1}{2} \\right\\rfloor = \\lfloor x + y \\rfloor \\iff \\left\\{x + \\frac{1}{2}\\right\\} + \\left\\{y + \\frac{1}{2}\\right\\} \\ge 1"
             ],
-            note: "Rewriting each floor as $u - \\{u\\}$ shows that the gap $\\lfloor x + \\frac{1}{2} \\rfloor + \\lfloor y + \\frac{1}{2} \\rfloor - \\lfloor x + y \\rfloor$ equals $1 + \\{x + y\\} - \\{x + \\frac{1}{2}\\} - \\{y + \\frac{1}{2}\\}$, which vanishes if and only if $\\{x + \\frac{1}{2}\\} + \\{y + \\frac{1}{2}\\} \\ge 1$.",
+            note: "Rewriting each floor as argument minus fractional part shows that the difference $\\lfloor x + \\frac{1}{2} \\rfloor + \\lfloor y + \\frac{1}{2} \\rfloor - \\lfloor x + y \\rfloor$ equals $1 + \\{x + y\\} - \\{x + \\frac{1}{2}\\} - \\{y + \\frac{1}{2}\\}$, which vanishes if and only if $\\{x + \\frac{1}{2}\\} + \\{y + \\frac{1}{2}\\} \\ge 1$.",
             tag: "we-7.12-alt-3",
             chips: [
               {
@@ -231,7 +231,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '1. Count terms and pin down m = ⌊r⌋ by Euclidean division',
         whyMove:
-          'Because every shift $k/100$ lies strictly between $0$ and $1$, each summand equals either $m = \\lfloor r \\rfloor$ or $m + 1$, so dividing $546$ by the term count locks $m$ uniquely.',
+          'Because every shift $k/100$ ($19 \\le k \\le 91$) lies strictly between $0$ and $1$, each summand equals either $m = \\lfloor r \\rfloor$ or $m + 1$, so dividing $546$ by the term count locks $m$ uniquely.',
         lines: [
           {
             math: '\\#\\text{terms} = 91 - 19 + 1 = 73, \\qquad 0 < \\frac{19}{100} \\le \\frac{k}{100} \\le \\frac{91}{100} < 1',
@@ -345,16 +345,16 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Divide each numerator term by $2^{k+1}$ to separate the constant shift $1/2$.',
           },
           {
-            math: '\\left\\lfloor y + \\frac{1}{2} \\right\\rfloor = \\lfloor 2y \\rfloor - \\lfloor y \\rfloor \\qquad (\\forall\\, y \\in \\mathbb{R})',
-            reason: 'Rearrange Hermite’s Identity (Thm 7.5) with $n = 2$ to express a half-shift as a difference.',
+            math: '\\left\\lfloor \\frac{x}{2^{k+1}} \\right\\rfloor + \\left\\lfloor \\frac{x}{2^{k+1}} + \\frac{1}{2} \\right\\rfloor = \\left\\lfloor 2 \\cdot \\frac{x}{2^{k+1}} \\right\\rfloor = \\left\\lfloor \\frac{x}{2^k} \\right\\rfloor',
+            reason: 'Apply Hermite’s Identity (Thm 7.5) with $n = 2$ directly to $x / 2^{k+1}$.',
           },
           {
-            math: 'y := \\frac{x}{2^{k+1}} \\implies \\left\\lfloor \\frac{x + 2^k}{2^{k+1}} \\right\\rfloor = \\left\\lfloor \\frac{x}{2^k} \\right\\rfloor - \\left\\lfloor \\frac{x}{2^{k+1}} \\right\\rfloor',
-            reason: 'Because $2y = x/2^k$, every term $k \\ge 0$ becomes a consecutive dyadic difference.',
+            math: '\\left\\lfloor \\frac{x + 2^k}{2^{k+1}} \\right\\rfloor = \\left\\lfloor \\frac{x}{2^k} \\right\\rfloor - \\left\\lfloor \\frac{x}{2^{k+1}} \\right\\rfloor',
+            reason: 'Rearranging turns every term $k \\ge 0$ into a consecutive dyadic difference.',
             highlight: true,
           },
         ],
-        math: ['\\left\\lfloor y + \\frac{1}{2} \\right\\rfloor = \\lfloor 2y \\rfloor - \\lfloor y \\rfloor \\xrightarrow{\\;y = x / 2^{k+1}\\;} \\left\\lfloor \\frac{x + 2^k}{2^{k+1}} \\right\\rfloor = \\left\\lfloor \\frac{x}{2^{k+1}} + \\frac{1}{2} \\right\\rfloor = \\left\\lfloor \\frac{x}{2^k} \\right\\rfloor - \\left\\lfloor \\frac{x}{2^{k+1}} \\right\\rfloor'],
+        math: ['\\left\\lfloor \\frac{x + 2^k}{2^{k+1}} \\right\\rfloor = \\left\\lfloor \\frac{x}{2^{k+1}} + \\frac{1}{2} \\right\\rfloor = \\left\\lfloor \\frac{x}{2^k} \\right\\rfloor - \\left\\lfloor \\frac{x}{2^{k+1}} \\right\\rfloor'],
         note: 'Factoring $2^k / 2^{k+1} = 1/2$ inside the floor matches Hermite’s dyadic identity exactly for every $k \\ge 0$.',
         isKeyManipulation: true,
         tag: 'dyadic-split',
@@ -557,12 +557,12 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
         chips: [{ text: '$0 \\le y \\le a - \\frac{ax}{b}$', tone: 'blue', tag: 'proj-tri' }],
       },
       {
-        label: '2. Slice vertically over x = 0, 1, …, b and re-index k = b − x',
+        label: '2. Slice vertically over x = 0, 1, …, b and reverse the index',
         whyMove:
-          'Count each vertical column $x = 0, \\dots, b$ as a floor, peel off the two boundary columns $x = 0$ and $x = b$, and re-index $k = b - x$ so the interior slices match Gauss’s standard sum.',
+          'Count each vertical column $x = 0, \\dots, b$ as a floor, peel off the two boundary columns $x = 0$ and $x = b$, and reverse the index $x \\mapsto b - x$ so the interior slices match Gauss’s standard sum.',
         lines: [
           {
-            math: 'N = \\sum_{x=0}^{b} \\left(1 + \\left\\lfloor \\frac{(b - x)a}{b} \\right\\rfloor\\right) = (b + 1) + \\sum_{k=0}^{b} \\left\\lfloor \\frac{ka}{b} \\right\\rfloor',
+            math: '\\#\\text{triples} = \\sum_{x=0}^{b} \\left(1 + \\left\\lfloor \\frac{(b - x)a}{b} \\right\\rfloor\\right) = (b + 1) + \\sum_{k=0}^{b} \\left\\lfloor \\frac{ka}{b} \\right\\rfloor',
             reason: 'Column $x$ has $1 + \\lfloor (b - x)a/b \\rfloor$ points (including $y = 0$); re-indexing $k = b - x$ reverses the sum.',
           },
           {
@@ -570,41 +570,41 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Separate the two endpoint columns $k = 0$ and $k = b$ to expose the open range $1 \\le k \\le b - 1$.',
           },
           {
-            math: 'N = a + b + 1 + \\sum_{k=1}^{b-1} \\left\\lfloor \\frac{ka}{b} \\right\\rfloor',
-            reason: 'The interior sum matches Gauss’s Lattice-Point Identity (Thm 7.7) with $p = a$ and $q = b$.',
+            math: '\\#\\text{triples} = a + b + 1 + \\sum_{k=1}^{b-1} \\left\\lfloor \\frac{ka}{b} \\right\\rfloor',
+            reason: 'The interior sum matches Gauss’s Lattice-Point Identity (Thm 7.7) applied to $(a, b)$.',
             highlight: true,
           },
         ],
-        math: ['N = \\sum_{x=0}^b \\left(1 + \\left\\lfloor a - \\frac{ax}{b} \\right\\rfloor\\right) = (b + 1) + \\sum_{x=0}^b \\left\\lfloor \\frac{(b - x)a}{b} \\right\\rfloor = (b + 1) + a + \\sum_{k=1}^{b-1} \\left\\lfloor \\frac{ka}{b} \\right\\rfloor'],
-        note: 'The boundary term $x = 0$ contributes $\\lfloor a \\rfloor = a$, and $x = b$ contributes $0$; the remaining $b - 1$ interior slices match Gauss’s sum with $p = a, q = b$.',
+        math: ['\\#\\text{triples} = \\sum_{x=0}^b \\left(1 + \\left\\lfloor a - \\frac{ax}{b} \\right\\rfloor\\right) = (b + 1) + \\sum_{x=0}^b \\left\\lfloor \\frac{(b - x)a}{b} \\right\\rfloor = a + b + 1 + \\sum_{k=1}^{b-1} \\left\\lfloor \\frac{ka}{b} \\right\\rfloor'],
+        note: 'The boundary term $x = 0$ contributes $\\lfloor a \\rfloor = a$, and $x = b$ contributes $0$; the remaining $b - 1$ interior slices match Gauss’s sum on $(a, b)$.',
         isKeyManipulation: true,
         tag: 'slice-gauss',
-        chips: [{ text: '$N = a + b + 1 + \\sum_{k=1}^{b-1} \\lfloor ka/b \\rfloor$', tone: 'green', tag: 'slice-gauss' }],
+        chips: [{ text: '$a + b + 1 + \\sum_{k=1}^{b-1} \\lfloor ka/b \\rfloor$', tone: 'green', tag: 'slice-gauss' }],
       },
       {
-        label: '3. Apply Thm 7.7 with d = gcd(a, b) and simplify',
+        label: '3. Apply Thm 7.7 and simplify',
         whyMove:
           'Evaluate the interior floor sum in one line with the general Gauss formula (keeping the $\\gcd(a, b)$ diagonal term) and combine everything over denominator $2$.',
         lines: [
           {
-            math: 'd := \\gcd(a, b) \\implies \\sum_{k=1}^{b-1} \\left\\lfloor \\frac{ka}{b} \\right\\rfloor = \\frac{(a - 1)(b - 1) + d - 1}{2}',
+            math: '\\sum_{k=1}^{b-1} \\left\\lfloor \\frac{ka}{b} \\right\\rfloor = \\frac{(a - 1)(b - 1) + \\gcd(a, b) - 1}{2}',
             reason: 'Apply the general Gauss Lattice-Point Identity (Thm 7.7), which includes interior diagonal hits.',
           },
           {
-            math: 'N = \\frac{2a + 2b + 2 + (ab - a - b + 1) + d - 1}{2} = \\frac{ab + a + b + 1 + d + 1}{2}',
+            math: '\\#\\text{triples} = \\frac{2a + 2b + 2 + (ab - a - b + 1) + \\gcd(a, b) - 1}{2} = \\frac{ab + a + b + 1 + \\gcd(a, b) + 1}{2}',
             reason: 'Place $a + b + 1$ over denominator $2$ and expand $(a - 1)(b - 1)$ cleanly.',
           },
           {
-            math: 'N = \\frac{(a + 1)(b + 1) + \\gcd(a, b) + 1}{2}',
+            math: '\\#\\text{triples} = \\frac{(a + 1)(b + 1) + \\gcd(a, b) + 1}{2}',
             reason: 'Factor $ab + a + b + 1 = (a + 1)(b + 1)$ to produce the symmetric closed form.',
             highlight: true,
           },
         ],
-        math: ['N = a + b + 1 + \\frac{(a - 1)(b - 1) + d - 1}{2} = \\frac{2a + 2b + 2 + ab - a - b + d}{2} = \\frac{(a + 1)(b + 1) + \\gcd(a, b) + 1}{2}'],
+        math: ['\\#\\text{triples} = a + b + 1 + \\frac{(a - 1)(b - 1) + \\gcd(a, b) - 1}{2} = \\frac{2a + 2b + 2 + ab - a - b + \\gcd(a, b)}{2} = \\frac{(a + 1)(b + 1) + \\gcd(a, b) + 1}{2}'],
         note: 'Combining the axis counts $(a + b + 1)$ with Gauss’s interior formula yields a symmetric closed form in $a$ and $b$, reflecting the $x \\leftrightarrow y$ symmetry of the triangle.',
         isKeyManipulation: true,
         tag: 'simplex-ans',
-        chips: [{ text: '$N = \\frac{(a+1)(b+1) + \\gcd(a,b) + 1}{2}$', tone: 'gold', tag: 'simplex-ans' }],
+        chips: [{ text: '$\\frac{(a+1)(b+1) + \\gcd(a,b) + 1}{2}$', tone: 'gold', tag: 'simplex-ans' }],
       },
     ],
     altSolutions: [
@@ -639,7 +639,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
             lines: [
               {
                 math: 'z = 0,\\; x, y > 0 \\iff ax + by = ab \\; (1 \\le x \\le b - 1) \\implies d - 1 \\text{ solutions}',
-                reason: 'Writing $a = da\', b = db\'$ gives $x = tb\'$ for $t = 1, \\dots, d - 1$, counting the open diagonal.',
+                reason: 'With $d = \\gcd(a, b)$, the open diagonal $ax + by = ab$ hits the $d - 1$ interior points $x = kb/d$ ($k = 1, \\dots, d - 1$).',
               },
               {
                 math: 'x = 0:\\; by + z = ab \\implies 0 \\le y \\le a \\; (a + 1 \\text{ pts}); \\qquad y = 0:\\; ax + z = ab \\implies 0 \\le x \\le b \\; (b + 1 \\text{ pts})',
@@ -714,7 +714,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\tau(N) = \\sum_{n=1}^{N} \\tau(n) - \\sum_{n=1}^{N-1} \\tau(n) = \\sum_{k=1}^{N} \\left\\lfloor \\frac{N}{k} \\right\\rfloor - \\sum_{k=1}^{N-1} \\left\\lfloor \\frac{N - 1}{k} \\right\\rfloor',
-            reason: 'Apply the Floor–Divisor Summation Bridge (Thm 7.8) with $f = \\mathbf{1}$ to both prefix sums.',
+            reason: 'Apply the Floor–Divisor Summation Bridge (Thm 7.8) for $\\tau$ to both prefix sums.',
           },
           {
             math: '\\left\\lfloor \\frac{N - 1}{N} \\right\\rfloor = 0 \\implies \\sum_{k=1}^{N-1} \\left\\lfloor \\frac{N - 1}{k} \\right\\rfloor = \\sum_{k=1}^{N} \\left\\lfloor \\frac{N - 1}{k} \\right\\rfloor',
@@ -739,7 +739,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\sum_{n=1}^{2N} \\tau(n) = \\sum_{m=1}^{2N} \\left\\lfloor \\frac{2N}{m} \\right\\rfloor',
-            reason: 'Apply Theorem 7.8 at $M = 2N$ with $f = \\mathbf{1}$.',
+            reason: 'Apply Theorem 7.8 for $\\tau$ up to $2N$.',
           },
           {
             math: '\\sum_{n=1}^{2N} \\tau(n) - \\sum_{m=1}^{N} \\left\\lfloor \\frac{2N}{m} \\right\\rfloor = \\sum_{m=N+1}^{2N} \\left\\lfloor \\frac{2N}{m} \\right\\rfloor',
@@ -809,7 +809,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '1. Reduce to proving m² < n + m < (m + 1)²',
         whyMove:
-          'To prove $n + m$ is the $n$-th non-square without messy casework on $\\sqrt{n}$, translate that claim into the clean square-bracket condition $m^2 < n + m < (m + 1)^2$.',
+          'Set $m = \\lfloor \\sqrt{n} + \\frac{1}{2} \\rfloor$; to prove $n + m$ is the $n$-th non-square without messy casework on $\\sqrt{n}$, translate that claim into the clean square-bracket condition $m^2 < n + m < (m + 1)^2$.',
         lines: [
           {
             math: 'm := \\left\\lfloor \\sqrt{n} + \\frac{1}{2} \\right\\rfloor \\ge \\left\\lfloor 1 + \\frac{1}{2} \\right\\rfloor = 1',
@@ -850,7 +850,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
           },
         ],
         math: ['m - \\frac{1}{2} < \\sqrt{n} < m + \\frac{1}{2} \\implies m^2 - m + \\frac{1}{4} < n < m^2 + m + \\frac{1}{4}'],
-        note: 'By Def 7.1, $m - \\frac{1}{2} \\le \\sqrt{n} < m + \\frac{1}{2}$; equality on the left is impossible because $(k + \\frac{1}{2})^2 = k^2 + k + \\frac{1}{4} \\notin \\mathbb{Z}$. Since $m - \\frac{1}{2} \\ge \\frac{1}{2} > 0$, squaring preserves both strict inequalities.',
+        note: 'By Def 7.1, $m - \\frac{1}{2} \\le \\sqrt{n} < m + \\frac{1}{2}$; equality on the left is impossible because $(m - \\frac{1}{2})^2 = m^2 - m + \\frac{1}{4} \\notin \\mathbb{Z}$. Since $m - \\frac{1}{2} \\ge \\frac{1}{2} > 0$, squaring preserves both strict inequalities.',
         isKeyManipulation: true,
         tag: 'sq-sandwich',
         chips: [{ text: '$m^2 - m + \\tfrac{1}{4} < n < m^2 + m + \\tfrac{1}{4}$', tone: 'green', tag: 'sq-sandwich' }],
@@ -862,7 +862,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'n,\\; m^2 - m,\\; m^2 + m \\in \\mathbb{Z} \\implies m^2 - m + 1 \\le n \\le m^2 + m',
-            reason: 'The least integer strictly above $k + \\frac{1}{4}$ is $k + 1$, and the greatest integer strictly below $L + \\frac{1}{4}$ is $L$.',
+            reason: 'Since $m^2 \\pm m$ are integers, the least integer above $m^2 - m + \\frac{1}{4}$ is $m^2 - m + 1$ and the greatest integer below $m^2 + m + \\frac{1}{4}$ is $m^2 + m$.',
           },
           {
             math: 'm^2 + 1 \\le n + m \\le m^2 + 2m',
@@ -1073,8 +1073,8 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Verify both $n = 0$ and $n = 1$ to anchor the order-$2$ recurrence.',
           },
           {
-            math: 'S_k = 2^k u,\\; S_{k+1} = 2^{k+1} v \\implies S_{k+2} = 6(2^{k+1} v) - 4(2^k u) = 2^{k+2}(3v - u)',
-            reason: 'Both $6 \\cdot 2^{k+1} = 3 \\cdot 2^{k+2}$ and $4 \\cdot 2^k = 2^{k+2}$ pull out $2^{k+2}$.',
+            math: '2^k \\mid S_k,\\; 2^{k+1} \\mid S_{k+1} \\implies 2^{k+2} \\mid 6S_{k+1} \\;\\land\\; 2^{k+2} \\mid 4S_k \\implies 2^{k+2} \\mid (6S_{k+1} - 4S_k) = S_{k+2}',
+            reason: 'Since $2 \\mid 6$ and $4 = 2^2$, both terms $6S_{k+1}$ and $4S_k$ are divisible by $2^{k+2}$.',
           },
           {
             math: '2^n \\mid S_n = \\left\\lfloor (3 + \\sqrt{5})^n \\right\\rfloor + 1 \\quad (\\forall\\, n \\ge 1) \\implies \\left\\lfloor (3 + \\sqrt{5})^n \\right\\rfloor \\text{ is odd}',
@@ -1084,7 +1084,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
         ],
         math: [
           '\\text{Base: } 2^0 \\mid 2 = S_0,\\; 2^1 \\mid 6 = S_1',
-          'S_k = 2^k u,\\; S_{k+1} = 2^{k+1} v \\implies S_{k+2} = 6(2^{k+1} v) - 4(2^k u) = 2^{k+2}(3v - u) \\implies 2^{k+2} \\mid S_{k+2}',
+          '2^k \\mid S_k,\\; 2^{k+1} \\mid S_{k+1} \\implies 2^{k+2} \\mid (6S_{k+1} - 4S_k) = S_{k+2}',
         ],
         note: 'Since $2^n \\mid S_n$ for all $n \\ge 1$, $S_n$ is even so $\\lfloor (3+\\sqrt{5})^n \\rfloor = S_n - 1$ is odd, and $2^n \\mid (\\lfloor (3+\\sqrt{5})^n \\rfloor + 1)$.',
         isKeyManipulation: true,
@@ -1238,7 +1238,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
         chips: [{ text: '$x + y + z = 284.45$', tone: 'blue', tag: 'sum-sys' }],
       },
       {
-        label: '2. Subtract each equation from x + y + z to isolate n + f = c',
+        label: '2. Subtract each equation from x + y + z to decouple floors and fractional parts',
         whyMove:
           'Subtract each original equation from $x + y + z = 284.45$: using $t - \\lfloor t \\rfloor = \\{t\\}$ and $t - \\{t\\} = \\lfloor t \\rfloor$ turns every equation into a clean sum of one integer and one fractional part.',
         lines: [
@@ -1268,7 +1268,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '3. Match integer and fractional parts to reassemble (x, y, z)',
         whyMove:
-          'Because every decoupled equation has the form $n + f = c$ with $n \\in \\mathbb{Z}$ and $f \\in [0, 1)$, uniqueness in Def 7.1 reads off all six pieces, which then recombine as $t = \\lfloor t \\rfloor + \\{t\\}$.',
+          'Because every decoupled equation sets an integer floor plus a fractional part in $[0, 1)$ equal to a known decimal, uniqueness in Def 7.1 reads off all six pieces, which then recombine as $t = \\lfloor t \\rfloor + \\{t\\}$.',
         lines: [
           {
             math: '(\\lfloor z \\rfloor, \\{y\\}) = (84, 0.45), \\quad (\\lfloor x \\rfloor, \\{z\\}) = (94, 0.35), \\quad (\\lfloor y \\rfloor, \\{x\\}) = (105, 0.65)',

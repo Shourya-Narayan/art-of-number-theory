@@ -45,14 +45,14 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Prove χ is completely multiplicative, so f is multiplicative',
         whyMove:
-          'Check $\\chi(ab) = \\chi(a)\\chi(b)$ on the $3 \\times 3$ residue multiplication table modulo $3$; once $\\chi$ is multiplicative, Theorem 6.9 yields multiplicativity of $f = \\chi * \\mathbf{1}$ directly.',
+          'Check $\\chi(mn) = \\chi(m)\\chi(n)$ on the $3 \\times 3$ residue multiplication table modulo $3$; once $\\chi$ is multiplicative, Theorem 6.9 yields multiplicativity of $f = \\chi * \\mathbf{1}$ directly.',
         lines: [
           {
-            math: '3 \\mid ab \\iff (3 \\mid a \\text{ or } 3 \\mid b) \\implies \\chi(ab) = 0 = \\chi(a)\\chi(b)',
+            math: '3 \\mid mn \\iff (3 \\mid m \\text{ or } 3 \\mid n) \\implies \\chi(mn) = 0 = \\chi(m)\\chi(n)',
             reason: 'Primality of $3$ handles every pair where at least one factor is divisible by $3$.',
           },
           {
-            math: '1 \\cdot 1 \\equiv 1,\\quad 1 \\cdot 2 \\equiv 2,\\quad 2 \\cdot 2 \\equiv 1 \\pmod{3} \\implies \\chi(ab) = \\chi(a)\\chi(b) \\; (3 \\nmid a, b)',
+            math: '1 \\cdot 1 \\equiv 1,\\quad 1 \\cdot 2 \\equiv 2,\\quad 2 \\cdot 2 \\equiv 1 \\pmod{3} \\implies \\chi(mn) = \\chi(m)\\chi(n) \\; (3 \\nmid m, n)',
             reason: 'Check the nonzero classes mod $3$: $(+1)(+1) = +1$, $(+1)(-1) = -1$, and $(-1)(-1) = +1$.',
           },
           {
@@ -61,8 +61,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['\\chi(ab) = \\chi(a)\\chi(b) \\;\\forall a, b \\in \\mathbb{N} \\xrightarrow{\\text{Thm 6.9}} f = \\chi * \\mathbf{1} \\text{ is multiplicative}'],
-        note: 'Checking the $3 \\times 3$ multiplication table modulo $3$ ($1 \\cdot 1 \\equiv 1$, $1 \\cdot 2 \\equiv 2$, $2 \\cdot 2 \\equiv 1$, and $0 \\cdot x \\equiv 0$) confirms $\\chi(ab) = \\chi(a)\\chi(b)$ for all $a, b$. By Thm 6.9, $f = \\sum_{d\\mid n} \\chi(d)$ is multiplicative.',
+        math: ['\\chi(mn) = \\chi(m)\\chi(n) \\;\\forall m, n \\in \\mathbb{N} \\xrightarrow{\\text{Thm 6.9}} f = \\chi * \\mathbf{1} \\text{ is multiplicative}'],
+        note: 'Checking the $3 \\times 3$ multiplication table modulo $3$ ($1 \\cdot 1 \\equiv 1$, $1 \\cdot 2 \\equiv 2$, $2 \\cdot 2 \\equiv 1$, and any product with $0$ vanishing) confirms $\\chi(mn) = \\chi(m)\\chi(n)$ for all $m, n$. By Thm 6.9, $f = \\sum_{d\\mid n} \\chi(d)$ is multiplicative.',
         isKeyManipulation: true,
         tag: 'f-mult',
         chips: [{ text: '$f(mn) = f(m)f(n)$', tone: 'green', tag: 'f-mult' }],
@@ -73,24 +73,24 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           'Evaluate $f$ on a single prime power $p^k$ in each of the three mod-$3$ classes so any composite argument in part (b) factors into known prime-power values.',
         lines: [
           {
-            math: 'p = 3:\\quad f(3^k) = \\chi(1) + \\sum_{j=1}^k \\chi(3^j) = 1 + 0 = 1',
-            reason: 'Every positive power of $3$ has $\\chi(3^j) = 0$, leaving only the $d = 1$ term.',
+            math: 'p = 3:\\quad f(3^k) = \\chi(1) + \\chi(3) + \\cdots + \\chi(3^k) = 1 + 0 + \\cdots + 0 = 1',
+            reason: 'Every positive power of $3$ has $\\chi(3^k) = 0$, leaving only the $d = 1$ term.',
           },
           {
-            math: 'p \\equiv 1 \\pmod{3}:\\quad \\chi(p^j) = 1^j = 1 \\implies f(p^k) = \\sum_{j=0}^k 1 = k + 1',
-            reason: 'Every power of a $1 \\pmod{3}$ prime stays $1 \\pmod{3}$, contributing $+1$ for each $0 \\le j \\le k$.',
+            math: 'p \\equiv 1 \\pmod{3}:\\quad f(p^k) = \\chi(1) + \\chi(p) + \\cdots + \\chi(p^k) = 1 + 1 + \\cdots + 1 = k + 1',
+            reason: 'Every power of a $1 \\pmod{3}$ prime stays $1 \\pmod{3}$, contributing $+1$ for each of the $k + 1$ divisors.',
           },
           {
-            math: 'p \\equiv 2 \\pmod{3}:\\quad \\chi(p^j) = (-1)^j \\implies f(p^k) = \\sum_{j=0}^k (-1)^j = \\begin{cases} 1 & \\text{if } k \\text{ is even,} \\\\ 0 & \\text{if } k \\text{ is odd} \\end{cases}',
+            math: 'p \\equiv 2 \\pmod{3}:\\quad f(p^k) = 1 - 1 + 1 - \\cdots + (-1)^k = \\begin{cases} 1 & \\text{if } k \\text{ is even,} \\\\ 0 & \\text{if } k \\text{ is odd} \\end{cases}',
             reason: 'Powers of a $2 \\pmod{3}$ prime alternate sign, canceling in pairs when $k$ is odd and leaving $1$ when $k$ is even.',
             highlight: true,
           },
         ],
         math: [
           'f(3^k) = 1 + 0 + \\cdots + 0 = 1, \\qquad f(p^k) = k + 1 \\; (p \\equiv 1 \\pmod{3})',
-          'f(p^k) = \\sum_{j=0}^k (-1)^j = \\begin{cases} 1 & k \\text{ even}, \\\\ 0 & k \\text{ odd} \\end{cases} \\quad (p \\equiv 2 \\pmod{3})',
+          'f(p^k) = 1 - 1 + 1 - \\cdots + (-1)^k = \\begin{cases} 1 & k \\text{ even}, \\\\ 0 & k \\text{ odd} \\end{cases} \\quad (p \\equiv 2 \\pmod{3})',
         ],
-        note: 'On prime powers, every factor is $1$, $k + 1$, or $0$, which also shows that $f(n) \\ge 0$ for every $n$ (mirroring the representation count of $x^2 + 3y^2$).',
+        note: 'On prime powers, every factor is $1$, $k + 1$, or $0$, which also shows that $f(n) \\ge 0$ for every positive integer $n$.',
         tag: 'f-pk',
         chips: [{ text: '$f(3^k)=1,\\; f(7^k)=k+1,\\; f(5^{2m})=1$', tone: 'gold', tag: 'f-pk' }],
       },
@@ -161,18 +161,18 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Factor $2023$ into primes by checking small prime divisors ($2023 = 7 \\cdot 289 = 7 \\cdot 17^2$).',
           },
           {
-            math: '\\tau(n) = \\prod_{i=1}^r (e_i + 1) = 7 \\cdot 17^2 \\implies (e_1 + 1, \\dots, e_r + 1) \\in \\bigl\\{(2023),\\; (7, 289),\\; (17, 119),\\; (7, 17, 17)\\bigr\\}',
+            math: '\\tau(n) = \\prod_{p^e \\parallel n} (e + 1) = 7 \\cdot 17^2 \\implies \\text{factor multiset } \\{e + 1\\} \\in \\bigl\\{\\{2023\\},\\; \\{7, 289\\},\\; \\{17, 119\\},\\; \\{7, 17, 17\\}\\bigr\\}',
             reason: 'List all four unordered factorizations of $7 \\cdot 17^2$ into integers $\\ge 2$.',
           },
           {
-            math: '\\text{Allowed exponent multisets } \\{e_i\\}:\\; \\{2022\\},\\; \\{6, 288\\},\\; \\{16, 118\\},\\; \\{6, 16, 16\\}',
+            math: '\\text{Allowed exponent multisets } \\{e\\}:\\; \\{2022\\},\\; \\{6, 288\\},\\; \\{16, 118\\},\\; \\{6, 16, 16\\}',
             reason: 'Subtract $1$ from each factor to obtain the four possible prime-exponent shapes of $n \\in S$.',
             highlight: true,
           },
         ],
         math: [
-          '2023 = 7 \\cdot 17^2 = 7 \\cdot 289, \\qquad \\tau(n) = \\prod_{i=1}^r (e_i + 1) = 2023',
-          '\\text{Allowed } \\{e_i\\}:\\; \\{2022\\},\\; \\{6, 288\\},\\; \\{16, 118\\},\\; \\{6, 16, 16\\}',
+          '2023 = 7 \\cdot 17^2 = 7 \\cdot 289, \\qquad \\tau(n) = \\prod_{p^e \\parallel n} (e + 1) = 2023',
+          '\\text{Allowed } \\{e\\}:\\; \\{2022\\},\\; \\{6, 288\\},\\; \\{16, 118\\},\\; \\{6, 16, 16\\}',
         ],
         note: 'The four unordered factorizations of $2023$ into integers $\\ge 2$ are $2023$, $7 \\cdot 289$, $17 \\cdot 119$, and $7 \\cdot 17 \\cdot 17$. Subtracting $1$ from each factor yields the exact four exponent multisets.',
         isKeyManipulation: true,
@@ -185,7 +185,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           'Test every exponent multiset modulo $3$: an integer is a perfect cube if and only if every prime exponent is divisible by $3$, splitting the four shapes cleanly into cube and non-cube templates.',
         lines: [
           {
-            math: 'n = \\prod_{i=1}^r p_i^{e_i} \\text{ is a cube} \\iff 3 \\mid e_i \\text{ for all } i',
+            math: 'n = \\prod_{p^e \\parallel n} p^e \\text{ is a cube} \\iff 3 \\mid e \\text{ for every } p^e \\parallel n',
             reason: 'Use the prime-exponent characterization of perfect cubes from unique factorization.',
           },
           {
@@ -199,10 +199,10 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          '\\text{Cubes (all } 3 \\mid e_i\\text{): } \\{2022\\} \\; (3 \\mid 2022), \\quad \\{6, 288\\} \\; (3 \\mid 6, 288)',
+          '\\text{Cubes (all } 3 \\mid e\\text{): } \\{2022\\} \\; (3 \\mid 2022), \\quad \\{6, 288\\} \\; (3 \\mid 6, 288)',
           '\\text{Non-cubes: } \\{16, 118\\} \\; (3 \\nmid 16), \\quad \\{6, 16, 16\\} \\; (3 \\nmid 16)',
         ],
-        note: 'An integer $n = \\prod p_i^{e_i}$ is a perfect cube if and only if every exponent $e_i$ is divisible by $3$. Notice that $2022 = 3 \\cdot 674$, $6 = 3 \\cdot 2$, and $288 = 3 \\cdot 96$ are all multiples of $3$, whereas $16 \\equiv 1 \\pmod{3}$ and $118 \\equiv 1 \\pmod{3}$ are not.',
+        note: 'An integer $n = \\prod_{p^e \\parallel n} p^e$ is a perfect cube if and only if every exponent $e$ is divisible by $3$. Notice that $2022 = 3 \\cdot 674$, $6 = 3 \\cdot 2$, and $288 = 3 \\cdot 96$ are all multiples of $3$, whereas $16 \\equiv 1 \\pmod{3}$ and $118 \\equiv 1 \\pmod{3}$ are not.',
         isKeyManipulation: true,
         tag: 'cube-split',
         chips: [{ text: 'Non-cubes: $\\{16,118\\}$ and $\\{6,16,16\\}$', tone: 'green', tag: 'cube-split' }],
@@ -213,16 +213,16 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           'With only five primes $\\{2, 3, 5, 7, 11\\}$ available, count the exact number of integers matching the two non-cube templates, dividing by $2!$ where two exponents coincide.',
         lines: [
           {
-            math: 'P := \\{p \\text{ prime} : p \\le 11\\} = \\{2, 3, 5, 7, 11\\}, \\qquad |P| = 5',
+            math: '\\{p \\text{ prime} : p \\le 11\\} = \\{2, 3, 5, 7, 11\\} \\qquad (5 \\text{ available primes})',
             reason: 'List all primes not exceeding $11$; every prime factor of $n \\in S$ must come from this $5$-element set.',
           },
           {
-            math: '\\text{Shape } p^{16} q^{118} \\; (p \\ne q):\\quad 5 \\cdot 4 = 20 \\text{ distinct integers}',
-            reason: 'Because $16 \\ne 118$, choosing an ordered pair $(p, q)$ of distinct primes from $P$ gives $20$ numbers.',
+            math: '\\text{Shape } p_1^{16} p_2^{118} \\; (p_1 \\ne p_2):\\quad 5 \\cdot 4 = 20 \\text{ distinct integers}',
+            reason: 'Because $16 \\ne 118$, choosing an ordered pair $(p_1, p_2)$ of distinct primes from $\\{2, 3, 5, 7, 11\\}$ gives $20$ numbers.',
           },
           {
-            math: '\\text{Shape } p^6 q^{16} r^{16} \\; (p, q, r \\text{ distinct}):\\quad 5 \\cdot \\binom{4}{2} = 5 \\cdot 6 = 30 \\text{ distinct integers}',
-            reason: 'Choose $p$ in $5$ ways and the unordered pair $\\{q, r\\}$ (sharing equal exponent $16$) in $\\binom{4}{2} = 6$ ways.',
+            math: '\\text{Shape } p_1^6 p_2^{16} p_3^{16} \\; (p_1, p_2, p_3 \\text{ distinct}):\\quad 5 \\cdot \\binom{4}{2} = 5 \\cdot 6 = 30 \\text{ distinct integers}',
+            reason: 'Choose $p_1$ in $5$ ways and the unordered pair $\\{p_2, p_3\\}$ (sharing equal exponent $16$) in $\\binom{4}{2} = 6$ ways.',
           },
           {
             math: '\\#\\{\\text{all eligible non-cubes}\\} = 20 + 30 = 50',
@@ -231,10 +231,10 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'P = \\{2, 3, 5, 7, 11\\} \\; (|P| = 5)',
-          '\\text{Type } p^{16} q^{118}:\\; 5 \\cdot 4 = 20, \\qquad \\text{Type } p^6 q^{16} r^{16}:\\; 5 \\cdot \\binom{4}{2} = 30',
+          '\\{p \\text{ prime} : p \\le 11\\} = \\{2, 3, 5, 7, 11\\} \\; (5 \\text{ primes})',
+          '\\text{Type } p_1^{16} p_2^{118}:\\; 5 \\cdot 4 = 20, \\qquad \\text{Type } p_1^6 p_2^{16} p_3^{16}:\\; 5 \\cdot \\binom{4}{2} = 30',
         ],
-        note: 'For $\\{16, 118\\}$, the exponents are distinct so we choose an ordered pair $(p, q)$ in $5 \\cdot 4 = 20$ ways. For $\\{6, 16, 16\\}$, choose $p$ in $5$ ways and the unordered pair $\\{q, r\\}$ from the remaining $4$ primes in $\\binom{4}{2} = 6$ ways, giving $5 \\cdot 6 = 30$ numbers.',
+        note: 'For $\\{16, 118\\}$, the exponents are distinct so we choose an ordered pair $(p_1, p_2)$ in $5 \\cdot 4 = 20$ ways. For $\\{6, 16, 16\\}$, choose $p_1$ in $5$ ways and the unordered pair $\\{p_2, p_3\\}$ from the remaining $4$ primes in $\\binom{4}{2} = 6$ ways, giving $5 \\cdot 6 = 30$ numbers.',
         isKeyManipulation: true,
         tag: 'count-50',
         chips: [{ text: '$20 + 30 = 50$ total non-cubes', tone: 'gold', tag: 'count-50' }],
@@ -261,7 +261,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Keep recent year factorizations ready ($2023 = 7 \\cdot 17^2$, $2024 = 2^3 \\cdot 11 \\cdot 23$, $2025 = 3^4 \\cdot 5^2$, $2026 = 2 \\cdot 1013$): problems fixing $\\tau(n)$ and a finite prime set often yield an exact count of non-powers that triggers Pigeonhole.',
     pitfall:
-      'Two counting slips break the pigeonhole bound $50 < 51$. First, do not overcount the symmetric template $p^6 q^{16} r^{16}$ as $5 \\cdot 4 \\cdot 3 = 60$; dividing by $2!$ for the equal exponents $16, 16$ gives $5 \\cdot \\binom{4}{2} = 30$.\n\nSecond, do not miss the two-factor splitting $2023 = 17 \\cdot 119$, which yields the exponent multiset $\\{16, 118\\}$.',
+      'Two counting slips break the pigeonhole bound $50 < 51$. First, do not overcount the symmetric template $p_1^6 p_2^{16} p_3^{16}$ as $5 \\cdot 4 \\cdot 3 = 60$; dividing by $2!$ for the equal exponents $16, 16$ gives $5 \\cdot \\binom{4}{2} = 30$.\n\nSecond, do not miss the two-factor splitting $2023 = 17 \\cdot 119$, which yields the exponent multiset $\\{16, 118\\}$.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -692,27 +692,27 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           'Enumerating coprime pairs $(a, b)$ dividing $27000$ directly is tedious; checking multiplicativity of $S(n)$ first breaks the calculation into three small prime powers $2^3, 3^3, 5^3$.',
         lines: [
           {
-            math: 'S(1) = \\frac{1}{1} = 1; \\qquad \\gcd(m, n) = 1,\\; ab \\mid mn,\\; \\gcd(a, b) = 1',
-            reason: 'Check $S(1) = 1$ and take coprime $m, n$ with a valid coprime divisor pair $(a, b)$ for $mn$.',
+            math: 'S(1) = \\frac{1}{1} = 1; \\qquad \\gcd(n_1, n_2) = 1,\\; ab \\mid n_1 n_2,\\; \\gcd(a, b) = 1',
+            reason: 'Check $S(1) = 1$ and take coprime $n_1, n_2$ with a valid coprime divisor pair $(a, b)$ for $n_1 n_2$.',
           },
           {
-            math: 'a = a_1 a_2,\\; b = b_1 b_2 \\quad \\bigl(a_1 = \\gcd(a, m),\\; a_2 = \\gcd(a, n),\\; b_1 = \\gcd(b, m),\\; b_2 = \\gcd(b, n)\\bigr)',
-            reason: 'Unique factorization bijects each valid $(a, b)$ onto independent coprime pairs $(a_1, b_1)$ for $m$ and $(a_2, b_2)$ for $n$.',
+            math: 'a = a_1 a_2,\\; b = b_1 b_2 \\quad \\bigl(a_1 = \\gcd(a, n_1),\\; a_2 = \\gcd(a, n_2),\\; b_1 = \\gcd(b, n_1),\\; b_2 = \\gcd(b, n_2)\\bigr)',
+            reason: 'Unique factorization bijects each valid $(a, b)$ onto independent coprime pairs $(a_1, b_1)$ for $n_1$ and $(a_2, b_2)$ for $n_2$.',
           },
           {
-            math: 'S(mn) = \\sum_{\\substack{a_1 b_1 \\mid m \\\\ \\gcd(a_1, b_1) = 1}} \\sum_{\\substack{a_2 b_2 \\mid n \\\\ \\gcd(a_2, b_2) = 1}} \\frac{a_1}{b_1} \\cdot \\frac{a_2}{b_2} = S(m)S(n)',
+            math: 'S(n_1 n_2) = \\sum_{\\substack{a_1 b_1 \\mid n_1 \\\\ \\gcd(a_1, b_1) = 1}} \\sum_{\\substack{a_2 b_2 \\mid n_2 \\\\ \\gcd(a_2, b_2) = 1}} \\frac{a_1}{b_1} \\cdot \\frac{a_2}{b_2} = S(n_1)S(n_2)',
             reason: 'Factor the double sum to establish that $S(n)$ is multiplicative (Def 6.8).',
             highlight: true,
           },
         ],
         math: [
-          '\\gcd(m, n) = 1,\\; ab \\mid mn,\\; \\gcd(a, b) = 1 \\iff a = a_1 a_2,\\; b = b_1 b_2 \\text{ with } a_1 b_1 \\mid m,\\; a_2 b_2 \\mid n,\\; \\gcd(a_i, b_i) = 1',
-          'S(mn) = \\sum \\frac{a_1}{b_1} \\cdot \\frac{a_2}{b_2} = S(m)S(n)',
+          '\\gcd(n_1, n_2) = 1,\\; ab \\mid n_1 n_2,\\; \\gcd(a, b) = 1 \\iff a = a_1 a_2,\\; b = b_1 b_2 \\text{ with } a_1 b_1 \\mid n_1,\\; a_2 b_2 \\mid n_2,\\; \\gcd(a_1, b_1) = \\gcd(a_2, b_2) = 1',
+          'S(n_1 n_2) = \\sum \\frac{a_1}{b_1} \\cdot \\frac{a_2}{b_2} = S(n_1)S(n_2)',
         ],
-        note: 'First note $S(1) = 1/1 = 1$. For $\\gcd(m, n) = 1$, each coprime pair $(a, b)$ with $ab \\mid mn$ splits uniquely into coprime pairs $(a_1, b_1)$ for $m$ and $(a_2, b_2)$ for $n$, factoring the sum completely.',
+        note: 'First note $S(1) = 1/1 = 1$. For $\\gcd(n_1, n_2) = 1$, each coprime pair $(a, b)$ with $ab \\mid n_1 n_2$ splits uniquely into coprime pairs $(a_1, b_1)$ for $n_1$ and $(a_2, b_2)$ for $n_2$, factoring the sum completely.',
         isKeyManipulation: true,
         tag: 's-mult',
-        chips: [{ text: '$S(mn) = S(m)S(n)$', tone: 'blue', tag: 's-mult' }],
+        chips: [{ text: '$S(n_1 n_2) = S(n_1)S(n_2)$', tone: 'blue', tag: 's-mult' }],
       },
       {
         label: '2. Evaluate S(p^e) on a prime power',
@@ -724,14 +724,14 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'At least one of $a, b$ must equal $1$, while the other ranges over $p^1, \\dots, p^e$.',
           },
           {
-            math: 'S(p^e) = \\sum_{j=-e}^{e} p^j = p^{-e} \\sum_{m=0}^{2e} p^m = \\frac{p^{2e+1} - 1}{p^e(p - 1)} = \\frac{\\sigma(p^{2e})}{p^e}',
+            math: 'S(p^e) = \\sum_{j=-e}^{e} p^j = p^{-e}\\bigl(1 + p + p^2 + \\cdots + p^{2e}\\bigr) = \\frac{p^{2e+1} - 1}{p^e(p - 1)} = \\frac{\\sigma(p^{2e})}{p^e}',
             reason: 'Factor out $p^{-e}$ and collapse the $2e + 1$ geometric terms by Theorem 6.2(2).',
             highlight: true,
           },
         ],
         math: [
           'a b \\mid p^e,\\; \\gcd(a, b) = 1 \\implies (a, b) \\in \\{(1,1)\\} \\cup \\{(p^j, 1)\\}_{j=1}^e \\cup \\{(1, p^j)\\}_{j=1}^e',
-          'S(p^e) = \\sum_{j=-e}^{e} p^j = p^{-e} \\sum_{m=0}^{2e} p^m = \\frac{p^{2e+1} - 1}{p^e(p - 1)}',
+          'S(p^e) = \\sum_{j=-e}^{e} p^j = p^{-e}\\bigl(1 + p + p^2 + \\cdots + p^{2e}\\bigr) = \\frac{p^{2e+1} - 1}{p^e(p - 1)}',
         ],
         note: 'Since $\\gcd(a, b) = 1$, $p$ cannot divide both $a$ and $b$. Thus $a/b$ visits $p^{-e}, p^{-(e-1)}, \\dots, p^{-1}, 1, p, \\dots, p^e$ exactly once each.',
         isKeyManipulation: true,
@@ -909,14 +909,14 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Squaring reaches $1 \\pmod{p}$, while $p$ odd guarantees $-1 \\not\\equiv 1 \\pmod{p}$.',
           },
           {
-            math: 'd := \\operatorname{ord}_p(a) \\implies d \\mid 2^{n+1} \\text{ and } d \\nmid 2^n \\implies \\operatorname{ord}_p(a) = 2^{n+1}',
+            math: '\\operatorname{ord}_p(a) \\mid 2^{n+1} \\text{ and } \\operatorname{ord}_p(a) \\nmid 2^n \\implies \\operatorname{ord}_p(a) = 2^{n+1}',
             reason: 'Every proper divisor of $2^{n+1}$ divides $2^n$, so the exact multiplicative order must be $2^{n+1}$.',
             highlight: true,
           },
         ],
         math: [
           'p \\mid (a^{2^n} + 1) \\implies a^{2^n} \\equiv -1 \\pmod{p} \\implies a^{2^{n+1}} \\equiv 1 \\pmod{p}',
-          'd := \\operatorname{ord}_p(a) \\implies d \\mid 2^{n+1}, \\quad d \\nmid 2^n \\;(\\text{since } -1 \\not\\equiv 1 \\pmod{p})',
+          '\\operatorname{ord}_p(a) \\mid 2^{n+1}, \\quad \\operatorname{ord}_p(a) \\nmid 2^n \\;(\\text{since } -1 \\not\\equiv 1 \\pmod{p}) \\implies \\operatorname{ord}_p(a) = 2^{n+1}',
         ],
         note: 'Because $p$ is odd, $-1 \\not\\equiv 1 \\pmod{p}$, and $\\gcd(a, p) = 1$ since $p \\mid (a^{2^n} + 1)$. The only positive divisor of $2^{n+1}$ that does not divide $2^n$ is $2^{n+1}$ itself.',
         isKeyManipulation: true,
@@ -1171,104 +1171,104 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     hint:
       'Observe first that $\\tau(n^2) = \\prod (2e_i + 1)$ is odd, so $k$ must be odd. For sufficiency, factor $k + 1 = 2^s u$ ($u$ odd) and design a chain of exponents whose ratios $\\frac{2e_j + 1}{e_j + 1}$ telescope to $k / u$.',
     keyIdea:
-      'Since $\\tau(n^2) = \\prod (2e_i + 1)$ is odd, $k$ must be odd. To construct every odd $k$ by strong induction, write $k + 1 = 2^s u$ with $u$ odd and build a telescoping product of ratios $\\frac{2y - 1}{y}$ equal to $k/u$.\n\nSetting $y_s = (2^s - 1)u$ and iterating $y_{j-1} = 2y_j - 1$ makes $\\prod_{j=1}^s \\frac{2y_j - 1}{y_j} = \\frac{y_0}{y_s} = \\frac{k}{u}$.',
+      'Since $\\tau(n^2) = \\prod (2e + 1)$ is odd, $k$ must be odd. To construct every odd $k$ by strong induction, write $k + 1 = 2^s u$ with $u$ odd and double the prime exponents via $e_{j-1} = 2e_j$.\n\nStarting from $e_s = (2^s - 1)u - 1$ makes $2e_j + 1 = e_{j-1} + 1$, telescoping $\\prod_{j=1}^s \\frac{2e_j + 1}{e_j + 1}$ to $\\frac{e_0 + 1}{e_s + 1} = \\frac{k}{u}$.',
     steps: [
       {
         label: '1. Necessity: k must be an odd positive integer',
         whyMove:
-          'Expand $\\tau(n^2)/\\tau(n)$ using Theorem 6.2(1) first: reading the numerator $\\tau(n^2) = \\prod (2e_i + 1)$ immediately reveals a parity obstruction that eliminates every even $k$.',
+          'Expand $\\tau(n^2)/\\tau(n)$ using Theorem 6.2(1) first: reading the numerator $\\tau(n^2) = \\prod_{p^e \\parallel n} (2e + 1)$ immediately reveals a parity obstruction that eliminates every even $k$.',
         lines: [
           {
-            math: 'n = \\prod_{i=1}^r p_i^{e_i} \\implies \\tau(n) = \\prod_{i=1}^r (e_i + 1), \\qquad \\tau(n^2) = \\prod_{i=1}^r (2e_i + 1)',
-            reason: 'Squaring $n$ doubles each exponent $e_i$ to $2e_i$, giving $\\tau(n^2)$ via Theorem 6.2(1).',
+            math: 'n = \\prod_{p^e \\parallel n} p^e \\implies \\tau(n) = \\prod_{p^e \\parallel n} (e + 1), \\qquad \\tau(n^2) = \\prod_{p^e \\parallel n} (2e + 1)',
+            reason: 'Squaring $n$ doubles each exact exponent $e$ to $2e$, giving $\\tau(n^2)$ via Theorem 6.2(1).',
           },
           {
-            math: 'k = \\frac{\\tau(n^2)}{\\tau(n)} = \\prod_{i=1}^r \\frac{2e_i + 1}{e_i + 1} \\implies k \\mid \\tau(n^2) = \\prod_{i=1}^r (2e_i + 1) \\implies k \\text{ is odd}',
-            reason: 'Every factor $2e_i + 1$ is odd, so $\\tau(n^2)$ is odd and its divisor $k$ must be an odd positive integer.',
+            math: 'k = \\frac{\\tau(n^2)}{\\tau(n)} = \\prod_{p^e \\parallel n} \\frac{2e + 1}{e + 1} \\implies k \\mid \\tau(n^2) = \\prod_{p^e \\parallel n} (2e + 1) \\implies k \\text{ is odd}',
+            reason: 'Every factor $2e + 1$ is odd, so $\\tau(n^2)$ is odd and its divisor $k$ must be an odd positive integer.',
             highlight: true,
           },
         ],
-        math: ['n = \\prod_{i=1}^r p_i^{e_i} \\implies k = \\frac{\\tau(n^2)}{\\tau(n)} = \\prod_{i=1}^r \\frac{2e_i + 1}{e_i + 1}'],
-        note: 'Since $\\tau(n^2) = \\prod_{i=1}^r (2e_i + 1)$ is a product of odd integers, $\\tau(n^2)$ is odd. Because $k \\mid \\tau(n^2)$, $k$ must be an odd positive integer.',
+        math: ['n = \\prod_{p^e \\parallel n} p^e \\implies k = \\frac{\\tau(n^2)}{\\tau(n)} = \\prod_{p^e \\parallel n} \\frac{2e + 1}{e + 1}'],
+        note: 'Since $\\tau(n^2) = \\prod_{p^e \\parallel n} (2e + 1)$ is a product of odd integers, $\\tau(n^2)$ is odd. Because $k \\mid \\tau(n^2)$, $k$ must be an odd positive integer.',
         isKeyManipulation: true,
         tag: 'k-odd',
         chips: [{ text: '$\\tau(n^2)$ odd $\\implies k$ odd', tone: 'blue', tag: 'k-odd' }],
       },
       {
-        label: '2. Reformulate sufficiency using exponents eᵢ = yᵢ − 1',
+        label: '2. Multiplicativity and the exponent-doubling telescope',
         whyMove:
-          'Substitute $y_i = e_i + 1 \\ge 2$ so each prime contributes the cleaner ratio $(2y_i - 1)/y_i$; because infinitely many primes exist, multiplying fresh coprime primes lets us multiply ratios freely.',
+          'Because infinitely many primes exist, multiplying by fresh coprime prime powers multiplies the ratio $\\tau(n^2)/\\tau(n)$ freely; chaining exponents via $e_{j-1} = 2e_j$ forces adjacent numerators and denominators to cancel.',
         lines: [
           {
-            math: 'y_i := e_i + 1 \\ge 2 \\implies \\frac{2e_i + 1}{e_i + 1} = \\frac{2y_i - 1}{y_i}',
-            reason: 'Shift each exponent by $1$ so the denominator is simply $y_i$ and the numerator is $2y_i - 1$.',
+            math: '\\gcd(n_1, n_2) = 1 \\implies \\frac{\\tau((n_1 n_2)^2)}{\\tau(n_1 n_2)} = \\frac{\\tau(n_1^2)}{\\tau(n_1)} \\cdot \\frac{\\tau(n_2^2)}{\\tau(n_2)}',
+            reason: 'Choosing fresh primes coprime to $n_1$ lets us multiply an achieved ratio by any finite product $\\prod_{j=1}^s \\frac{2e_j + 1}{e_j + 1}$.',
           },
           {
-            math: 'f(n) := \\frac{\\tau(n^2)}{\\tau(n)} \\text{ is multiplicative}: \\quad \\gcd(m, m\') = 1 \\implies f(mm\') = f(m)f(m\')',
-            reason: 'Choosing fresh primes coprime to $m$ lets us multiply achieved ratios by any finite product $\\prod (2y_j - 1)/y_j$.',
+            math: 'e_{j-1} = 2e_j \\implies 2e_j + 1 = e_{j-1} + 1 \\implies \\frac{2e_j + 1}{e_j + 1} = \\frac{e_{j-1} + 1}{e_j + 1}',
+            reason: 'Doubling each exponent turns the numerator $2e_j + 1$ into the next denominator $e_{j-1} + 1$ for clean telescoping.',
             highlight: true,
           },
         ],
-        math: ['y_i := e_i + 1 \\ge 2 \\implies \\frac{2e_i + 1}{e_i + 1} = \\frac{2y_i - 1}{y_i}'],
-        note: 'Since there are infinitely many primes, any finite multiset of integers $y_1, \\dots, y_r \\ge 2$ can be assigned to distinct primes $p_1, \\dots, p_r$ with exponents $e_i = y_i - 1 \\ge 1$. Moreover, if $n_1, n_2$ are coprime, the ratio is multiplicative: $f(n_1 n_2) = f(n_1)f(n_2)$.',
+        math: ['e_{j-1} = 2e_j \\implies \\frac{2e_j + 1}{e_j + 1} = \\frac{e_{j-1} + 1}{e_j + 1}'],
+        note: 'Since there are infinitely many primes, any finite list of positive exponents $e_1, \\dots, e_s \\ge 1$ can be assigned to fresh distinct primes $p_1, \\dots, p_s$. Whenever $\\gcd(n_1, n_2) = 1$, the ratio $\\tau(n^2)/\\tau(n)$ is multiplicative.',
         tag: 'y-reform',
-        chips: [{ text: '$k = \\prod \\frac{2y_i - 1}{y_i}$ ($y_i \\ge 2$)', tone: 'green', tag: 'y-reform' }],
+        chips: [{ text: '$e_{j-1} = 2e_j \\implies$ telescopes', tone: 'green', tag: 'y-reform' }],
       },
       {
-        label: '3. Strong induction: factor k + 1 = 2^s u and define telescoping chain',
+        label: '3. Strong induction: factor k + 1 = 2^s u and double the exponents',
         whyMove:
-          'To cancel denominators in a product of fractions $(2y_j - 1)/y_j$, chain them via $y_{j-1} = 2y_j - 1$: because $y_{j-1} - 1 = 2(y_j - 1)$ doubles the shifted term at each step, factoring out $2^s \\parallel (k + 1)$ dictates the exact starting value $y_s = (2^s - 1)u$.',
+          'Doubling $e_s$ through $s$ steps scales it to $e_0 = 2^s e_s$, so factoring out $2^s \\parallel (k + 1)$ dictates the exact starting exponent $e_s = (2^s - 1)u - 1$.',
         lines: [
           {
             math: '\\text{Base } k = 1:\\; n = 1 \\implies \\frac{\\tau(1)}{\\tau(1)} = 1. \\qquad \\text{For odd } k \\ge 3:\\; k + 1 = 2^s u \\; (s \\ge 1,\\; u \\text{ odd})',
             reason: 'Verify $k = 1$ directly and strip the exact power of $2$ from the even integer $k + 1$.',
           },
           {
-            math: 'y_s := (2^s - 1)u, \\qquad y_{j-1} := 2y_j - 1 \\qquad (j = s, s - 1, \\dots, 1)',
-            reason: 'Define a chain of $s$ integers so each numerator $2y_j - 1$ matches the next denominator $y_{j-1}$.',
+            math: 'e_s := (2^s - 1)u - 1, \\qquad e_{j-1} := 2e_j \\qquad (j = s, s - 1, \\dots, 1)',
+            reason: 'Define a chain of $s$ exponents by doubling so each numerator $2e_j + 1$ matches the next denominator $e_{j-1} + 1$.',
           },
           {
-            math: 'k = 2^s u - 1 \\ge 3 \\implies (s \\ge 2 \\text{ or } u \\ge 3) \\implies y_s = (2^s - 1)u \\ge 3 \\implies y_0 > y_1 > \\cdots > y_s \\ge 3',
-            reason: 'Verify every $y_j \\ge 3 > 1$ so all prime exponents $e_j = y_j - 1$ are positive integers.',
+            math: 'k = 2^s u - 1 \\ge 3 \\implies (s \\ge 2 \\text{ or } u \\ge 3) \\implies (2^s - 1)u \\ge 3 \\implies e_0 > e_1 > \\cdots > e_s \\ge 2',
+            reason: 'Verify every $e_j \\ge 2 > 0$ so all exponents assigned to fresh primes are positive integers.',
             highlight: true,
           },
         ],
         math: [
           '\\text{Base } k = 1:\\; n = 1. \\qquad \\text{For odd } k \\ge 3,\\; \\text{write } k + 1 = 2^s u \\; (s \\ge 1,\\; u \\text{ odd})',
-          'y_s := (2^s - 1)u, \\qquad y_{j-1} := 2y_j - 1 \\quad (j = s, s-1, \\dots, 1)',
+          'e_s := (2^s - 1)u - 1, \\qquad e_{j-1} := 2e_j \\quad (j = s, s-1, \\dots, 1)',
         ],
-        note: 'Since $k = 2^s u - 1 \\ge 3$, either $s \\ge 2$ or $u \\ge 3$, so $y_s = (2^s - 1)u \\ge 3$, and $y_{j-1} = 2y_j - 1 > y_j \\ge 3$ for all $j = 1, \\dots, s$. Every $y_j$ is an integer $\\ge 3$.',
+        note: 'Since $k = 2^s u - 1 \\ge 3$, either $s \\ge 2$ or $u \\ge 3$, so $e_s + 1 = (2^s - 1)u \\ge 3$, forcing $e_s \\ge 2$ and $e_j = 2^{s-j} e_s \\ge 2$ for every $j = 1, \\dots, s$.',
         isKeyManipulation: true,
         tag: 'chain-def',
-        chips: [{ text: '$y_s = (2^s-1)u,\\; y_{j-1} = 2y_j - 1$', tone: 'gold', tag: 'chain-def' }],
+        chips: [{ text: '$e_s = (2^s-1)u - 1,\\; e_{j-1} = 2e_j$', tone: 'gold', tag: 'chain-def' }],
       },
       {
-        label: '4. Compute y₀ = k(2ˢ − 1) and telescope the product to k/u',
+        label: '4. Compute e₀ + 1 = k(2ˢ − 1) and telescope the product to k/u',
         whyMove:
-          'Solve the linear recurrence $y_{j-1} - 1 = 2(y_j - 1)$ in closed form to confirm that the top of the telescoping product $y_0 / y_s$ simplifies cleanly to $k / u$.',
+          'Evaluate $e_0 = 2^s e_s$ directly in closed form to confirm that the top of the telescoping product $(e_0 + 1)/(e_s + 1)$ simplifies cleanly to $k / u$.',
         lines: [
           {
-            math: 'y_{j-1} - 1 = 2(y_j - 1) \\implies y_0 - 1 = 2^s(y_s - 1) = 2^s u(2^s - 1) - 2^s',
-            reason: 'Unroll the doubling recurrence $s$ times from $y_s - 1$ up to $y_0 - 1$.',
+            math: 'e_0 = 2^s e_s = 2^s\\bigl((2^s - 1)u - 1\\bigr) = 2^s u(2^s - 1) - 2^s',
+            reason: 'Unroll the doubling relation $e_{j-1} = 2e_j$ across all $s$ steps directly.',
           },
           {
-            math: 'y_0 - 1 = (k + 1)(2^s - 1) - 2^s = k(2^s - 1) - 1 \\implies y_0 = k(2^s - 1)',
-            reason: 'Substitute $2^s u = k + 1$ and simplify to obtain the closed form $y_0 = k(2^s - 1)$.',
+            math: 'e_0 + 1 = (k + 1)(2^s - 1) - (2^s - 1) = k(2^s - 1)',
+            reason: 'Substitute $2^s u = k + 1$ and group the common factor $2^s - 1$ to obtain $e_0 + 1 = k(2^s - 1)$.',
           },
           {
-            math: '\\prod_{j=1}^s \\frac{2y_j - 1}{y_j} = \\prod_{j=1}^s \\frac{y_{j-1}}{y_j} = \\frac{y_0}{y_s} = \\frac{k(2^s - 1)}{(2^s - 1)u} = \\frac{k}{u}',
-            reason: 'Cancel all intermediate terms $y_1, \\dots, y_{s-1}$ and the common factor $2^s - 1$ to land on $k/u$.',
+            math: '\\prod_{j=1}^s \\frac{2e_j + 1}{e_j + 1} = \\prod_{j=1}^s \\frac{e_{j-1} + 1}{e_j + 1} = \\frac{e_0 + 1}{e_s + 1} = \\frac{k(2^s - 1)}{(2^s - 1)u} = \\frac{k}{u}',
+            reason: 'Cancel all intermediate terms $e_1 + 1, \\dots, e_{s-1} + 1$ and the common factor $2^s - 1$ to land on $k/u$.',
             highlight: true,
           },
         ],
         math: [
-          'y_{j-1} - 1 = 2(y_j - 1) \\implies y_0 - 1 = 2^s(y_s - 1) = 2^s u(2^s - 1) - 2^s = (k+1)(2^s - 1) - 2^s = k(2^s - 1) - 1',
-          '\\prod_{j=1}^s \\frac{2y_j - 1}{y_j} = \\prod_{j=1}^s \\frac{y_{j-1}}{y_j} = \\frac{y_0}{y_s} = \\frac{k(2^s - 1)}{(2^s - 1)u} = \\frac{k}{u}',
+          'e_0 + 1 = 2^s e_s + 1 = (k + 1)(2^s - 1) - (2^s - 1) = k(2^s - 1)',
+          '\\prod_{j=1}^s \\frac{2e_j + 1}{e_j + 1} = \\prod_{j=1}^s \\frac{e_{j-1} + 1}{e_j + 1} = \\frac{e_0 + 1}{e_s + 1} = \\frac{k(2^s - 1)}{(2^s - 1)u} = \\frac{k}{u}',
         ],
-        note: 'Adding $1$ gives $y_0 = k(2^s - 1)$, so the product of $s$ fractions telescopes to $y_0 / y_s = k / u$.',
+        note: 'Because $e_0 + 1 = k(2^s - 1)$ and $e_s + 1 = (2^s - 1)u$, the product of $s$ fractions telescopes cleanly to $(e_0 + 1)/(e_s + 1) = k/u$.',
         isKeyManipulation: true,
         tag: 'telescope-ku',
-        chips: [{ text: '$\\prod_{j=1}^s \\frac{2y_j-1}{y_j} = \\frac{k}{u}$', tone: 'violet', tag: 'telescope-ku' }],
+        chips: [{ text: '$\\prod_{j=1}^s \\frac{2e_j+1}{e_j+1} = \\frac{k}{u}$', tone: 'violet', tag: 'telescope-ku' }],
       },
       {
         label: '5. Close strong induction (u < k) with fresh primes',
@@ -1278,28 +1278,28 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Verify $u$ is strictly smaller than $k$, allowing us to invoke the strong induction hypothesis for $u$.',
           },
           {
-            math: '\\exists\\, m \\in \\mathbb{N}:\\; \\frac{\\tau(m^2)}{\\tau(m)} = u; \\qquad n := m \\prod_{j=1}^s p_j^{y_j - 1} \\; (p_j \\text{ distinct primes } \\nmid m)',
-            reason: 'Attach $s$ fresh primes outside the prime support of $m$ so multiplicativity applies cleanly.',
+            math: '\\exists\\, n_0 \\in \\mathbb{N}:\\; \\frac{\\tau(n_0^2)}{\\tau(n_0)} = u; \\qquad n := n_0 \\prod_{j=1}^s p_j^{e_j} \\; (p_j \\text{ distinct primes } \\nmid n_0)',
+            reason: 'Attach $s$ fresh primes outside the prime support of $n_0$ so multiplicativity applies cleanly.',
           },
           {
-            math: '\\frac{\\tau(n^2)}{\\tau(n)} = \\frac{\\tau(m^2)}{\\tau(m)} \\prod_{j=1}^s \\frac{2y_j - 1}{y_j} = u \\cdot \\frac{k}{u} = k \\implies \\text{all odd } k \\in \\mathbb{N}',
+            math: '\\frac{\\tau(n^2)}{\\tau(n)} = \\frac{\\tau(n_0^2)}{\\tau(n_0)} \\prod_{j=1}^s \\frac{2e_j + 1}{e_j + 1} = u \\cdot \\frac{k}{u} = k \\implies \\text{all odd } k \\in \\mathbb{N}',
             reason: 'Multiply the inductive ratio $u$ by the telescoping ratio $k/u$ to achieve every odd positive integer $k$.',
             highlight: true,
           },
         ],
         math: [
-          'u = \\frac{k + 1}{2^s} \\le \\frac{k + 1}{2} < k \\; (k \\ge 3) \\xrightarrow{\\text{IH}} \\exists\\, m:\\; \\frac{\\tau(m^2)}{\\tau(m)} = u',
-          'n := m \\prod_{j=1}^s p_j^{y_j - 1} \\; (p_j \\nmid m) \\implies \\frac{\\tau(n^2)}{\\tau(n)} = u \\cdot \\frac{k}{u} = k',
+          'u = \\frac{k + 1}{2^s} \\le \\frac{k + 1}{2} < k \\; (k \\ge 3) \\xrightarrow{\\text{IH}} \\exists\\, n_0:\\; \\frac{\\tau(n_0^2)}{\\tau(n_0)} = u',
+          'n := n_0 \\prod_{j=1}^s p_j^{e_j} \\; (p_j \\nmid n_0) \\implies \\frac{\\tau(n^2)}{\\tau(n)} = u \\cdot \\frac{k}{u} = k',
         ],
-        note: 'For example, $k = 7$ ($s=3, u=1$) gives $y_3 = 7, y_2 = 13, y_1 = 25$ and $\\frac{49}{25}\\cdot\\frac{25}{13}\\cdot\\frac{13}{7} = 7$ via $n = 2^{24}\\cdot 3^{12}\\cdot 5^6$. Thus all odd positive integers $k$ are achievable.',
+        note: 'For example, $k = 7$ ($s=3, u=1$) gives $e_3 = 6, e_2 = 12, e_1 = 24$ and $\\frac{49}{25}\\cdot\\frac{25}{13}\\cdot\\frac{13}{7} = 7$ via $n = 2^{24}\\cdot 3^{12}\\cdot 5^6$. Thus all odd positive integers $k$ are achievable.',
         tag: 'ind-close',
         chips: [{ text: 'All odd $k \\in \\mathbb{N}$', tone: 'red', tag: 'ind-close' }],
       },
     ],
     takeaway:
-      'To build an arbitrary odd integer $k$ as a product of fractions $\\frac{2y-1}{y}$, shift to $y - 1 \\mapsto 2(y - 1)$: iterating $y \\mapsto 2y - 1$ $s$ times scales $y_s - 1$ by $2^s$ to absorb the $2$-part of $k + 1 = 2^s u$.',
+      'To build an arbitrary odd integer $k$ as a product of fractions $\\frac{2e+1}{e+1}$, double the exponents via $e_{j-1} = 2e_j$: iterating $s$ times scales $e_s$ by $2^s$ to absorb the $2$-part of $k + 1 = 2^s u$.',
     pitfall:
-      'Two technical checks in the induction cannot be skipped. First, choose the fresh primes $p_1, \\dots, p_s$ coprime to $m$ so $\\tau(n^2)/\\tau(n)$ multiplies as $u \\cdot (k/u)$; reusing a prime dividing $m$ alters its exponent instead of multiplying ratios.\n\nSecond, verify $y_j \\ge 2$ so that every new prime exponent $e_j = y_j - 1$ is positive.',
+      'Two technical checks in the induction cannot be skipped. First, choose the fresh primes $p_1, \\dots, p_s$ coprime to $n_0$ so $\\tau(n^2)/\\tau(n)$ multiplies as $u \\cdot (k/u)$; reusing a prime dividing $n_0$ alters its exponent instead of multiplying ratios.\n\nSecond, verify $e_s \\ge 1$ so that every new prime exponent $e_j = 2^{s-j} e_s$ is positive.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],
@@ -1319,7 +1319,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     hint:
       'Ask what factor you gain when stepping from $P = p_1 \\cdots p_{n-1}$ to $Pp$: write $2^{Pp} + 1 = (2^P + 1)B$, strip any shared divisor $\\gcd(2^P + 1, B)$, and show the coprime quotient still splits into at least two prime factors so $\\tau$ multiplies by at least $4$.',
     keyIdea:
-      'Induct on $n$: write $2^{Pp} + 1 = (2^P + 1) B$, strip $d = \\gcd(2^P + 1, B) \\in \\{1, p\\}$ to get $B\' = B/d$ coprime to $2^P + 1$, and prove $B\'$ has at least $2$ distinct prime factors (so $\\tau(B\') \\ge 4$) by comparing $m_p = (2^p+1)/3 \\mid B\'$ and its LTE-bounded prime powers against the size of $B\'$.',
+      'Induct on $n$: write $2^{Pp} + 1 = (2^P + 1) B$, divide out $\\gcd(2^P + 1, B) \\in \\{1, p\\}$ to obtain $B\'$ coprime to $2^P + 1$, and prove $B\'$ has at least $2$ distinct prime factors (so $\\tau(B\') \\ge 4$) by comparing $(2^p + 1)/3 \\mid B\'$ and its LTE-bounded prime powers against the size of $B\'$.',
     steps: [
       {
         label: '1. Base case n = 1 and two helper claims (GCD & odd-prime LTE)',
@@ -1332,106 +1332,106 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
           {
-            math: '\\text{Claim A (odd } a, b\\text{): } \\gcd(2^a + 1, 2^b + 1) = 2^{\\gcd(a, b)} + 1',
+            math: '\\text{Claim 1 (odd } P_1, P_2\\text{): } \\gcd(2^{P_1} + 1, 2^{P_2} + 1) = 2^{\\gcd(P_1, P_2)} + 1',
             reason: 'Recall the odd-exponent GCD identity from Chapter 1 (Euclidean descent on exponents).',
           },
           {
-            math: '\\text{Claim B (LTE, } q \\text{ odd prime, } m \\text{ odd, } q \\nmid x, y\\text{): } q \\mid (x + y) \\implies v_q(x^m + y^m) = v_q(x + y) + v_q(m)',
-            reason: 'Record odd-prime Lifting the Exponent for odd sums $x^m + y^m$, applied in Steps 2 and 3.',
+            math: '\\text{Claim 2 (LTE, } q \\text{ odd prime, } P_1, P_2 \\text{ odd): } q \\mid (2^{P_1} + 1) \\implies v_q(2^{P_1 P_2} + 1) = v_q(2^{P_1} + 1) + v_q(P_2)',
+            reason: 'Record odd-prime Lifting the Exponent for odd powers of $2^{P_1}$ plus $1$, applied in Steps 2 and 3.',
           },
         ],
         math: [
           'n = 1:\\; p_1 \\ge 5 \\implies v_3(2^{p_1} + 1) = v_3(3) + v_3(p_1) = 1,\\; \\frac{2^{p_1}+1}{3} \\ge 11 > 1 \\implies \\tau(2^{p_1}+1) \\ge 4',
-          '\\text{Claim A (odd } a,b\\text{): } \\gcd(2^a+1, 2^b+1) = 2^{\\gcd(a,b)}+1; \\qquad \\text{Claim B (LTE, } q \\text{ odd prime, } m \\text{ odd, } q \\nmid x, y\\text{): } q \\mid (x+y) \\implies v_q(x^m+y^m) = v_q(x+y)+v_q(m)',
+          '\\text{Claim 1 (odd } P_1, P_2\\text{): } \\gcd(2^{P_1}+1, 2^{P_2}+1) = 2^{\\gcd(P_1, P_2)}+1; \\qquad \\text{Claim 2 (LTE): } q \\mid (2^{P_1}+1) \\implies v_q(2^{P_1 P_2}+1) = v_q(2^{P_1}+1)+v_q(P_2)',
         ],
-        note: 'For $n = 1$, $3 \\parallel (2^{p_1} + 1)$ and the cofactor $(2^{p_1}+1)/3 \\ge 11$ supplies a second prime factor $q \\ne 3$, so $\\tau(2^{p_1} + 1) \\ge 2 \\cdot 2 = 4$. Claim A follows from Chapter 1’s WE 1.25 / index descent, and Claim B is odd-prime LTE for odd $m$.',
+        note: 'For $n = 1$, $3 \\parallel (2^{p_1} + 1)$ and the cofactor $(2^{p_1}+1)/3 \\ge 11$ supplies a second prime factor $q \\ne 3$, so $\\tau(2^{p_1} + 1) \\ge 2 \\cdot 2 = 4$. Claim 1 follows from Chapter 1’s WE 1.25 / index descent, and Claim 2 is odd-prime LTE applied to $(2^{P_1})^{P_2} + 1^{P_2}$.',
         tag: 'base-claims',
-        chips: [{ text: '$\\gcd(2^a+1, 2^b+1) = 2^{\\gcd(a,b)}+1$', tone: 'blue', tag: 'base-claims' }],
+        chips: [{ text: '$\\gcd(2^{P_1}+1, 2^{P_2}+1) = 2^{\\gcd(P_1, P_2)}+1$', tone: 'blue', tag: 'base-claims' }],
       },
       {
-        label: '2. Inductive step: factor A^p + 1 = (A + 1)B and strip d = gcd(A+1, B)',
+        label: '2. Inductive step: factor 2^(Pp) + 1 = (2^P + 1)B and strip shared gcd',
         whyMove:
-          'To multiply the divisor count by at least $4$ when appending $p = p_n$, factor out $2^P + 1$ and strip any shared factor $d = \\gcd(2^P + 1, B) \\in \\{1, p\\}$ so the cofactor $B\'$ is coprime to $2^P + 1$.',
+          'To multiply the divisor count by at least $4$ when appending $p = p_n$, factor out $2^P + 1$ and divide out any shared factor $\\gcd(2^P + 1, B) \\in \\{1, p\\}$ so the cofactor $B\'$ is coprime to $2^P + 1$.',
         lines: [
           {
-            math: 'P := p_1 \\cdots p_{n-1},\\; p := p_n,\\; A := 2^P \\implies 2^{Pp} + 1 = A^p + 1 = (A + 1)B, \\quad B = \\sum_{j=0}^{p-1} (-1)^{p-1-j} A^j',
-            reason: 'Factor $A^p + 1$ using the odd prime $p$ so the inductive term $A + 1 = 2^P + 1$ separates out.',
+            math: 'P := p_1 \\cdots p_{n-1},\\; p := p_n \\implies 2^{Pp} + 1 = (2^P + 1)B, \\quad B = (2^P)^{p-1} - (2^P)^{p-2} + \\cdots - 2^P + 1',
+            reason: 'Factor $(2^P)^p + 1$ using the odd prime $p$ so the inductive term $2^P + 1$ separates out.',
           },
           {
-            math: 'A \\equiv -1 \\pmod{A + 1} \\implies B \\equiv \\sum_{j=0}^{p-1} (-1)^{p-1} = p \\pmod{A + 1} \\implies d := \\gcd(A + 1, B) \\in \\{1, p\\}',
-            reason: 'Substitute $A \\equiv -1$ into $B$: since $p$ is prime, any common divisor of $A + 1$ and $B$ divides $p$.',
+            math: '2^P \\equiv -1 \\pmod{2^P + 1} \\implies B \\equiv 1 + 1 + \\cdots + 1 = p \\pmod{2^P + 1} \\implies \\gcd(2^P + 1, B) \\in \\{1, p\\}',
+            reason: 'Substitute $2^P \\equiv -1$ into the $p$ alternating terms of $B$: since $p$ is prime, any common divisor of $2^P + 1$ and $B$ divides $p$.',
           },
           {
-            math: 'd = p \\implies v_p(A^p + 1) = v_p(A + 1) + v_p(p) = v_p(A + 1) + 1 \\implies p \\parallel B \\implies \\gcd\\!\\left(A + 1,\\; \\frac{B}{d}\\right) = 1',
-            reason: 'Odd-prime LTE (Claim B) shows $p^2 \\nmid B$, so setting $B\' := B/d$ removes all shared primes cleanly.',
+            math: 'p \\mid (2^P + 1) \\implies v_p(2^{Pp} + 1) = v_p(2^P + 1) + v_p(p) = v_p(2^P + 1) + 1 \\implies p \\parallel B \\implies \\gcd\\!\\left(2^P + 1,\\; B\'\\right) = 1',
+            reason: 'Odd-prime LTE (Claim 2) shows $p^2 \\nmid B$, so setting $B\' := B / \\gcd(2^P + 1, B)$ removes all shared primes cleanly.',
             highlight: true,
           },
         ],
         math: [
-          'P := p_1 \\cdots p_{n-1},\\; p := p_n,\\; A := 2^P \\implies 2^{Pp} + 1 = (A + 1)B, \\quad B = \\sum_{j=0}^{p-1} (-1)^{p-1-j} A^j',
-          'A \\equiv -1 \\pmod{A+1} \\implies B \\equiv p \\pmod{A+1} \\implies d := \\gcd(A+1, B) \\in \\{1, p\\}',
+          'P := p_1 \\cdots p_{n-1},\\; p := p_n \\implies 2^{Pp} + 1 = (2^P + 1)B, \\quad B = (2^P)^{p-1} - (2^P)^{p-2} + \\cdots - 2^P + 1',
+          '2^P \\equiv -1 \\pmod{2^P + 1} \\implies B \\equiv p \\pmod{2^P + 1} \\implies \\gcd(2^P + 1, B) \\in \\{1, p\\}',
         ],
-        note: 'If $d = p$, then $p \\mid (A + 1)$, so by odd-prime LTE $v_p(A^p + 1) = v_p(A + 1) + v_p(p) = v_p(A + 1) + 1$, giving $p \\parallel B$. Hence $B\' := B / d$ always satisfies $\\gcd(A + 1, B\') = 1$.',
+        note: 'If $\\gcd(2^P + 1, B) = p$, then $p \\mid (2^P + 1)$, so by odd-prime LTE $v_p(2^{Pp} + 1) = v_p(2^P + 1) + v_p(p) = v_p(2^P + 1) + 1$, giving $p \\parallel B$. Hence $B\' := B / \\gcd(2^P + 1, B)$ always satisfies $\\gcd(2^P + 1, B\') = 1$.',
         isKeyManipulation: true,
         tag: 'strip-d',
-        chips: [{ text: '$\\gcd(A+1, B\') = 1,\\; d \\in \\{1, p\\}$', tone: 'green', tag: 'strip-d' }],
+        chips: [{ text: '$\\gcd(2^P + 1, B\') = 1$', tone: 'green', tag: 'strip-d' }],
       },
       {
-        label: '3. Show mₚ = (2ᵖ + 1)/3 divides B′ and cap all primes dividing mₚ',
+        label: '3. Show (2^p + 1)/3 divides B′ and cap all its primes inside B′',
         whyMove:
-          'To prove $B\'$ has at least two distinct prime factors (giving $\\tau(B\') \\ge 4$), extract one guaranteed nontrivial divisor $m_p = (2^p + 1)/3 \\mid B\'$ and bound the total contribution $R$ of all primes dividing $m_p$ via LTE.',
+          'To prove $B\'$ has at least two distinct prime factors (giving $\\tau(B\') \\ge 4$), extract one guaranteed nontrivial divisor $(2^p + 1)/3 \\mid B\'$ and bound the total contribution $R$ of all primes dividing $(2^p + 1)/3$ via LTE.',
         lines: [
           {
-            math: 'm_p := \\frac{2^p + 1}{3} \\ge 11,\\; 3 \\nmid m_p; \\qquad \\gcd(2^P + 1, 2^p + 1) = 2^{\\gcd(P, p)} + 1 = 3 \\implies \\gcd(A + 1, m_p) = 1',
-            reason: 'By Claim B, $3 \\parallel (2^p + 1)$ so $3 \\nmid m_p$, and Claim A gives $\\gcd(A + 1, 2^p + 1) = 3$, making $m_p$ coprime to $A + 1$.',
+            math: '\\frac{2^p + 1}{3} \\ge 11,\\; 3 \\nmid \\frac{2^p + 1}{3}; \\qquad \\gcd(2^P + 1, 2^p + 1) = 2^{\\gcd(P, p)} + 1 = 3 \\implies \\gcd\\!\\left(2^P + 1,\\; \\frac{2^p + 1}{3}\\right) = 1',
+            reason: 'By Claim 2, $3 \\parallel (2^p + 1)$ so $3 \\nmid (2^p + 1)/3$, and Claim 1 gives $\\gcd(2^P + 1, 2^p + 1) = 3$, making $(2^p + 1)/3$ coprime to $2^P + 1$.',
           },
           {
-            math: '2^p + 1 \\mid 2^{Pp} + 1 = (A + 1)d B\',\\; \\gcd(A + 1, m_p) = 1,\\; p \\nmid m_p \\; (2^p + 1 \\equiv 3 \\not\\equiv 0 \\pmod{p}) \\implies m_p \\mid B\'',
-            reason: 'Since $p > 3$, Fermat’s Little Theorem gives $2^p + 1 \\equiv 3 \\not\\equiv 0 \\pmod{p}$, forcing $m_p \\mid B\'$.',
+            math: '2^p + 1 \\mid 2^{Pp} + 1 = (2^P + 1)\\gcd(2^P + 1, B)\\,B\',\\; p \\nmid \\frac{2^p + 1}{3} \\; (2^p + 1 \\equiv 3 \\not\\equiv 0 \\pmod{p}) \\implies \\frac{2^p + 1}{3} \\mid B\'',
+            reason: 'Since $p > 3$, Fermat’s Little Theorem gives $2^p + 1 \\equiv 3 \\not\\equiv 0 \\pmod{p}$, so $(2^p + 1)/3$ is coprime to $(2^P + 1)\\gcd(2^P + 1, B)$ and must divide $B\'$.',
           },
           {
-            math: 'q \\mid m_p \\implies v_q(B\') = v_q(2^{Pp} + 1) = v_q(2^p + 1) + v_q(P) = v_q(m_p) + v_q(P)',
-            reason: 'Apply Claim B with $x = 2^p, y = 1, m = P$ to pin the exact $q$-adic valuation of $B\'$ for every prime $q \\mid m_p$.',
+            math: 'q \\mid \\frac{2^p + 1}{3} \\implies v_q(B\') = v_q(2^{Pp} + 1) = v_q(2^p + 1) + v_q(P) = v_q\\!\\left(\\frac{2^p + 1}{3}\\right) + v_q(P)',
+            reason: 'Apply Claim 2 at $P_1 = p$ and $P_2 = P$ to pin the exact $q$-adic valuation of $B\'$ for every prime $q \\mid (2^p + 1)/3$.',
           },
           {
-            math: 'R := \\prod_{q \\mid m_p} q^{v_q(B\')} = m_p \\prod_{q \\mid m_p} q^{v_q(P)} \\le m_p P < 2^p \\cdot 2^P = 2^{P + p}',
-            reason: 'Collect every prime power in $B\'$ coming from primes of $m_p$; using $m_p < 2^p$ and $P < 2^P$ caps $R$ below $2^{P+p}$.',
+            math: 'R := \\prod_{q \\mid (2^p + 1)/3} q^{v_q(B\')} = \\frac{2^p + 1}{3} \\prod_{q \\mid (2^p + 1)/3} q^{v_q(P)} \\le \\frac{2^p + 1}{3}\\, P < 2^p \\cdot 2^P = 2^{P + p}',
+            reason: 'Collect every prime power in $B\'$ coming from primes of $(2^p + 1)/3$; using $(2^p + 1)/3 < 2^p$ and $P < 2^P$ caps $R$ below $2^{P+p}$.',
             highlight: true,
           },
         ],
         math: [
-          'm_p := \\frac{2^p + 1}{3} \\ge 11, \\quad \\gcd(A + 1, 2^p + 1) = 2^{\\gcd(P, p)} + 1 = 3 \\implies \\gcd(A + 1, m_p) = 1 \\implies m_p \\mid B\'',
-          'q \\mid m_p \\implies v_q(B\') = v_q(2^{Pp}+1) = v_q(2^p+1) + v_q(P) = v_q(m_p) + v_q(P) \\implies R := \\prod_{q \\mid m_p} q^{v_q(B\')} \\le m_p P',
+          '\\frac{2^p + 1}{3} \\ge 11, \\quad \\gcd(2^P + 1, 2^p + 1) = 2^{\\gcd(P, p)} + 1 = 3 \\implies \\gcd\\!\\left(2^P + 1,\\; \\frac{2^p + 1}{3}\\right) = 1 \\implies \\frac{2^p + 1}{3} \\mid B\'',
+          'q \\mid \\frac{2^p + 1}{3} \\implies v_q(B\') = v_q(2^{Pp}+1) = v_q(2^p+1) + v_q(P) \\implies R := \\prod_{q \\mid (2^p + 1)/3} q^{v_q(B\')} \\le \\frac{2^p + 1}{3}\\, P',
         ],
-        note: 'Since $p > 3$ is odd, $v_3(2^p + 1) = v_3(3) + v_3(p) = 1$ gives $3 \\nmid m_p$, so $\\gcd(A + 1, 2^p + 1) = 3$ forces $\\gcd(A + 1, m_p) = 1$. Also $p \\nmid m_p$ because $2^p + 1 \\equiv 3 \\not\\equiv 0 \\pmod{p}$, confirming $m_p \\mid B\'$.\n\nThe product $R$ collects every prime power in $B\'$ whose prime divides $m_p$, and LTE bounds $R \\le m_p P < 2^p \\cdot 2^P = 2^{P+p}$.',
+        note: 'Since $p > 3$ is odd, $v_3(2^p + 1) = v_3(3) + v_3(p) = 1$ gives $3 \\nmid (2^p + 1)/3$, so $\\gcd(2^P + 1, 2^p + 1) = 3$ forces $\\gcd(2^P + 1, (2^p + 1)/3) = 1$. Also $p \\nmid (2^p + 1)/3$ because $2^p + 1 \\equiv 3 \\not\\equiv 0 \\pmod{p}$, confirming $(2^p + 1)/3 \\mid B\'$.\n\nThe product $R$ collects every prime power in $B\'$ whose prime divides $(2^p + 1)/3$, and LTE bounds $R \\le \\frac{2^p + 1}{3}\\, P < 2^p \\cdot 2^P = 2^{P+p}$.',
         isKeyManipulation: true,
         tag: 'cap-R',
-        chips: [{ text: '$R \\le m_p P < 2^{P+p}$', tone: 'gold', tag: 'cap-R' }],
+        chips: [{ text: '$R < 2^{P+p}$', tone: 'gold', tag: 'cap-R' }],
       },
       {
         label: '4. Size comparison forces a second prime factor in B′ ⇒ τ(B′) ≥ 4',
         whyMove:
-          'Compare a power-of-$2$ lower bound on $B\'$ against the upper bound $R < 2^{P+p}$: proving $B\' > R$ guarantees a prime divisor $q_2 \\mid B\'$ outside the primes dividing $m_p$, forcing $\\omega(B\') \\ge 2$.',
+          'Compare a power-of-$2$ lower bound on $B\'$ against the upper bound $R < 2^{P+p}$: proving $B\' > R$ guarantees a prime divisor $q_2 \\mid B\'$ outside the primes dividing $(2^p + 1)/3$, forcing $\\omega(B\') \\ge 2$.',
         lines: [
           {
-            math: 'd \\le p < 2^p,\\; 2^P + 1 < 2^{P+1} \\implies B\' = \\frac{2^{Pp} + 1}{d(2^P + 1)} > \\frac{2^{Pp}}{2^p \\cdot 2^{P+1}} = 2^{Pp - P - p - 1}',
-            reason: 'Bound the denominator $d(2^P + 1)$ above by $2^{P + p + 1}$ to get a clean power-of-$2$ lower bound on $B\'$.',
+            math: '\\gcd(2^P + 1, B) \\le p < 2^p,\\; 2^P + 1 < 2^{P+1} \\implies B\' = \\frac{2^{Pp} + 1}{\\gcd(2^P + 1, B)(2^P + 1)} > \\frac{2^{Pp}}{2^p \\cdot 2^{P+1}} = 2^{Pp - P - p - 1}',
+            reason: 'Bound the denominator $\\gcd(2^P + 1, B)(2^P + 1)$ above by $2^{P + p + 1}$ to get a clean power-of-$2$ lower bound on $B\'$.',
           },
           {
             math: '(Pp - P - p - 1) - (P + p) = (P - 2)(p - 2) - 5 \\ge (5 - 2)(7 - 2) - 5 = 10 > 0',
             reason: 'Because $P$ and $p$ are distinct odd integers built from primes $\\ge 5$, $\\{P, p\\} \\ge \\{5, 7\\}$, making the exponent gap positive.',
           },
           {
-            math: 'B\' > 2^{P + p} > R \\implies \\frac{B\'}{R} > 1 \\implies \\exists\\, q_1 \\mid m_p,\\; \\exists\\, q_2 \\mid \\frac{B\'}{R} \\; (q_2 \\ne q_1) \\implies \\tau(B\') \\ge 2 \\cdot 2 = 4',
+            math: 'B\' > 2^{P + p} > R \\implies \\frac{B\'}{R} > 1 \\implies \\exists\\, q_1 \\mid \\frac{2^p + 1}{3},\\; \\exists\\, q_2 \\mid \\frac{B\'}{R} \\; (q_2 \\ne q_1) \\implies \\tau(B\') \\ge 2 \\cdot 2 = 4',
             reason: 'Two distinct prime factors $q_1, q_2$ divide $B\'$, so Theorem 6.2(1) yields $\\tau(B\') \\ge 4$.',
             highlight: true,
           },
         ],
         math: [
-          'B\' = \\frac{2^{Pp}+1}{d(2^P+1)} > \\frac{2^{Pp}}{2^p \\cdot 2^{P+1}} = 2^{Pp - P - p - 1}',
+          'B\' = \\frac{2^{Pp}+1}{\\gcd(2^P + 1, B)(2^P+1)} > \\frac{2^{Pp}}{2^p \\cdot 2^{P+1}} = 2^{Pp - P - p - 1}',
           '(Pp - P - p - 1) - (P + p) = (P - 2)(p - 2) - 5 \\ge (5 - 2)(7 - 2) - 5 = 10 > 0 \\implies B\' > 2^{P+p} > R',
         ],
-        note: 'Since $P$ and $p$ are distinct odd numbers $\\ge 5$ (each a product of primes $> 3$), $\\{P, p\\} \\ge \\{5, 7\\}$, giving $B\' / R > 1$. Therefore $B\'$ contains at least one prime $q_1 \\mid m_p$ and a second prime $q_2 \\mid (B\'/R)$ with $q_2 \\nmid m_p$, so $\\tau(B\') \\ge 4$.',
+        note: 'Since $P$ and $p$ are distinct odd numbers $\\ge 5$ (each a product of primes $> 3$), $\\{P, p\\} \\ge \\{5, 7\\}$, giving $B\' / R > 1$. Therefore $B\'$ contains at least one prime $q_1 \\mid (2^p + 1)/3$ and a second prime $q_2 \\mid (B\'/R)$ with $q_2 \\nmid (2^p + 1)/3$, so $\\tau(B\') \\ge 4$.',
         isKeyManipulation: true,
         tag: 'size-gap',
         chips: [{ text: '$B\' > R \\implies \\omega(B\') \\ge 2 \\implies \\tau(B\') \\ge 4$', tone: 'violet', tag: 'size-gap' }],
@@ -1440,25 +1440,25 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         label: '5. Complete the induction',
         lines: [
           {
-            math: '\\gcd\\bigl((A + 1)d,\\; B\'\\bigr) = 1,\\qquad d \\mid (A + 1) \\implies \\tau\\bigl((A + 1)d\\bigr) \\ge \\tau(A + 1)',
-            reason: 'Multiplying $A + 1$ by $d \\in \\{1, p\\}$ cannot decrease its divisor count, and $B\'$ is coprime to $(A + 1)d$.',
+            math: '\\gcd\\bigl((2^P + 1)\\gcd(2^P + 1, B),\\; B\'\\bigr) = 1,\\qquad \\tau\\bigl((2^P + 1)\\gcd(2^P + 1, B)\\bigr) \\ge \\tau(2^P + 1)',
+            reason: 'Multiplying $2^P + 1$ by $\\gcd(2^P + 1, B) \\in \\{1, p\\}$ cannot decrease its divisor count, and $B\'$ is coprime to $(2^P + 1)\\gcd(2^P + 1, B)$.',
           },
           {
-            math: '\\tau(2^{Pp} + 1) = \\tau\\bigl((A + 1)d\\bigr)\\,\\tau(B\') \\ge \\tau(A + 1)\\,\\tau(B\') \\ge 4^{n-1} \\cdot 4 = 4^n',
+            math: '\\tau(2^{Pp} + 1) = \\tau\\bigl((2^P + 1)\\gcd(2^P + 1, B)\\bigr)\\,\\tau(B\') \\ge \\tau(2^P + 1)\\,\\tau(B\') \\ge 4^{n-1} \\cdot 4 = 4^n',
             reason: 'Combine multiplicativity of $\\tau$, the induction hypothesis, and $\\tau(B\') \\ge 4$ to finish the proof.',
             highlight: true,
           },
         ],
-        math: ['\\tau(2^{Pp} + 1) = \\tau\\bigl((A+1) d B\'\\bigr) \\ge \\tau(A+1)\\,\\tau(B\') \\ge 4^{n-1} \\cdot 4 = 4^n'],
-        note: 'Because $\\gcd(A+1, B\') = 1$ and $d \\mid (A+1)$ can only increase exponents of primes already in $A+1$, $\\tau((A+1)dB\') \\ge \\tau(A+1)\\tau(B\') \\ge 4^n$.',
+        math: ['\\tau(2^{Pp} + 1) = \\tau\\bigl((2^P + 1)\\gcd(2^P + 1, B)\\, B\'\\bigr) \\ge \\tau(2^P + 1)\\,\\tau(B\') \\ge 4^{n-1} \\cdot 4 = 4^n'],
+        note: 'Because $\\gcd(2^P + 1, B\') = 1$ and $\\gcd(2^P + 1, B)$ only increases exponents of primes already dividing $2^P + 1$, multiplicativity yields $\\tau(2^{Pp} + 1) \\ge \\tau(2^P + 1)\\tau(B\') \\ge 4^n$.',
         tag: 'ind-done',
         chips: [{ text: '$\\tau(2^{p_1\\cdots p_n} + 1) \\ge 4^n$', tone: 'red', tag: 'ind-done' }],
       },
     ],
     takeaway:
-      'To prove a cyclotomic cofactor $B\'$ has at least two distinct prime factors (giving $\\tau(B\') \\ge 4$), extract one known divisor $m_p \\mid B\'$, bound all $m_p$-prime powers in $B\'$ via LTE ($R \\le m_p P$), and compare $B\'$ against $R$ by size.',
+      'To prove a cyclotomic cofactor $B\'$ has at least two distinct prime factors (giving $\\tau(B\') \\ge 4$), extract one known divisor $(2^p + 1)/3 \\mid B\'$, bound all its prime powers in $B\'$ via LTE ($R < 2^{P+p}$), and compare $B\'$ against $R$ by size.',
     pitfall:
-      'Do not assume $B = (2^{Pp} + 1)/(2^P + 1)$ is coprime to $2^P + 1$. Whenever $p \\mid (2^P + 1)$, such as $p = 11$ dividing $2^5 + 1 = 33$, $p$ divides both factors, so you must strip $d = \\gcd(2^P + 1, B) \\in \\{1, p\\}$ via LTE before using multiplicativity of $\\tau$.\n\nAlso note why $p_i > 3$ is needed: $2^3 + 1 = 9$ has only $\\tau(9) = 3 < 4^1$ divisors.',
+      'Do not assume $B = (2^{Pp} + 1)/(2^P + 1)$ is coprime to $2^P + 1$. Whenever $p \\mid (2^P + 1)$, such as $p = 11$ dividing $2^5 + 1 = 33$, $p$ divides both factors, so you must divide out $\\gcd(2^P + 1, B) \\in \\{1, p\\}$ via LTE before using multiplicativity of $\\tau$.\n\nAlso note why $p_i > 3$ is needed: $2^3 + 1 = 9$ has only $\\tau(9) = 3 < 4^1$ divisors.',
     relations: [
       { kind: 'requires', target: '6/thm-6.2' },
     ],

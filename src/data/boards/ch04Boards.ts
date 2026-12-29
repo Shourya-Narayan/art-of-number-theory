@@ -262,8 +262,8 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Reflexivity holds because $m$ divides $0$ (Thm 1.5(a)).',
             },
             {
-              math: 'a - b = km \\implies b - a = (-k)m \\implies b \\equiv a \\pmod{m}',
-              reason: 'Symmetry negates the integer quotient $k$.',
+              math: 'm \\mid (a - b) \\implies m \\mid -(a - b) = b - a \\implies b \\equiv a \\pmod{m}',
+              reason: 'Symmetry holds because negating a multiple of $m$ stays a multiple of $m$ (Thm 1.5(b)).',
             },
             {
               math: 'm \\mid (a - b) \\;\\land\\; m \\mid (b - c) \\xrightarrow{\\text{Thm 1.5(g)}} m \\mid \\bigl((a - b) + (b - c)\\bigr) = a - c',
@@ -274,15 +274,15 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Sums, products, integer powers, and divisor projection',
-          whyMove: 'Write $a = b + km$ and $c = d + \\ell m$ explicitly so that every error term displays a visible factor of $m$.',
+          whyMove: 'Rewrite every difference directly as a linear combination of $(a - b)$ and $(c - d)$ so Theorem 1.5(g) applies without extra quotient letters.',
           lines: [
             {
-              math: '(a \\pm c) - (b \\pm d) = (k \\pm \\ell)m \\implies a \\pm c \\equiv b \\pm d \\pmod{m}',
-              reason: 'Adding or subtracting the two multiples of $m$ keeps a multiple of $m$.',
+              math: '(a \\pm c) - (b \\pm d) = (a - b) \\pm (c - d) \\xrightarrow{\\text{Thm 1.5(g)}} m \\mid \\bigl((a \\pm c) - (b \\pm d)\\bigr)',
+              reason: 'Both $(a - b)$ and $(c - d)$ are multiples of $m$, so their sum and difference are multiples of $m$.',
             },
             {
-              math: 'ac - bd = (b + km)(d + \\ell m) - bd = (kd + b\\ell + k\\ell m)m \\implies ac \\equiv bd \\pmod{m}',
-              reason: 'Expanding the product cancels $bd$ and leaves an explicit integer multiple of $m$ (also giving $ka \\equiv kb$ when $c = d = k$).',
+              math: 'ac - bd = a(c - d) + d(a - b) \\xrightarrow{\\text{Thm 1.5(g)}} m \\mid (ac - bd) \\implies ac \\equiv bd \\pmod{m}',
+              reason: 'Adding and subtracting $ad$ writes $ac - bd$ as a combination of $(c - d)$ and $(a - b)$ (giving $ca \\equiv cb$ when $c = d$).',
               highlight: true,
             },
             {
@@ -296,16 +296,16 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '3. Polynomial congruence invariance for $P(X) = \\sum_{j=0}^{s} c_j X^j \\in \\mathbb{Z}[X]$',
-          whyMove: 'Assemble $P(a)$ from powers $a^j$, integer scalings $c_j a^j$, and finite sums using Step 2 at every operation.',
+          heading: '3. Polynomial congruence invariance for $P(X) = c_0 + c_1 X + \\dots + c_n X^n \\in \\mathbb{Z}[X]$',
+          whyMove: 'Assemble $P(a)$ from powers of $a$, integer scalings by each coefficient $c_0, c_1, \\dots, c_n$, and finite sums using Step 2 at every operation.',
           lines: [
             {
-              math: 'a \\equiv b \\pmod{m} \\implies a^j \\equiv b^j \\pmod{m} \\implies c_j a^j \\equiv c_j b^j \\pmod{m} \\quad (0 \\le j \\le s)',
-              reason: 'Step 2 preserves each power $a^j$ and multiplication by each integer coefficient $c_j \\in \\mathbb{Z}$.',
+              math: 'a \\equiv b \\pmod{m} \\implies a^n \\equiv b^n \\pmod{m} \\implies c_n a^n \\equiv c_n b^n \\pmod{m} \\quad (\\forall\\, n \\ge 0)',
+              reason: 'Step 2 preserves every nonnegative power and multiplication by every integer coefficient.',
             },
             {
-              math: 'P(a) = \\sum_{j=0}^{s} c_j a^j \\equiv \\sum_{j=0}^{s} c_j b^j = P(b) \\pmod{m}',
-              reason: 'Repeatedly applying addition compatibility across $s + 1$ terms completes the proof.',
+              math: 'P(a) = c_0 + c_1 a + \\dots + c_n a^n \\equiv c_0 + c_1 b + \\dots + c_n b^n = P(b) \\pmod{m}',
+              reason: 'Applying addition compatibility across the $n + 1$ terms completes the proof.',
               highlight: true,
             },
           ],
@@ -433,12 +433,12 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Move back into $\\mathbb{Z}$ via Def 4.1 so we can divide out $d = \\gcd(c, m)$ and make the remaining factors coprime.',
           lines: [
             {
-              math: 'ca \\equiv cb \\pmod{m} \\iff m \\mid c(a - b) \\iff \\exists\\, k \\in \\mathbb{Z}:\\; c(a - b) = km',
-              reason: 'Definition 4.1 rewrites the congruence as an integer equation.',
+              math: 'ca \\equiv cb \\pmod{m} \\iff m \\mid c(a - b)',
+              reason: 'Definition 4.1 converts the congruence directly into an integer divisibility.',
             },
             {
-              math: 'd := \\gcd(c, m) \\ge 1 \\implies \\frac{c}{d}(a - b) = k\\,\\frac{m}{d} \\iff \\frac{m}{d} \\Bigm| \\frac{c}{d}(a - b)',
-              reason: 'Dividing both sides of the integer equality by $d > 0$ is an exact equivalence.',
+              math: 'd := \\gcd(c, m) \\ge 1 \\implies \\left(m \\mid c(a - b) \\iff \\frac{m}{d} \\Bigm| \\frac{c}{d}(a - b)\\right)',
+              reason: 'Dividing both sides of a divisibility relation by $d > 0$ is an exact equivalence (Thm 1.5(e)).',
             },
             {
               math: '\\gcd\\!\\left(\\frac{c}{d},\\; \\frac{m}{d}\\right) = 1',
@@ -449,7 +449,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Cancel $c/d$ via Euclid’s Lemma and check the converse',
-          whyMove: 'With coprimality in hand, Euclid’s Lemma (Thm 1.8(d)) drops $c/d$ in the forward direction, while multiplying back by $c/d$ gives the converse.',
+          whyMove: 'With coprimality in hand, Euclid’s Lemma (Thm 1.8(d)) drops $c/d$ in the forward direction, while multiplying back by $c$ gives the converse.',
           lines: [
             {
               math: '\\frac{m}{d} \\Bigm| \\frac{c}{d}(a - b) \\;\\land\\; \\gcd\\!\\left(\\frac{c}{d},\\; \\frac{m}{d}\\right) = 1 \\xrightarrow{\\text{Thm 1.8(d)}} \\frac{m}{d} \\Bigm| (a - b)',
@@ -458,7 +458,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\frac{m}{d} \\Bigm| (a - b) \\implies \\left(d \\cdot \\frac{m}{d}\\right) \\Bigm| \\left(c \\cdot (a - b)\\right) \\implies m \\mid c(a - b)',
-              reason: 'Conversely, writing $a - b = q(m/d)$ gives $c(a - b) = (c/d)qm$, restoring $ca \\equiv cb \\pmod{m}$.',
+              reason: 'Conversely, multiplying the divisor by $d$ and the multiple by $c = d(c/d)$ restores $ca \\equiv cb \\pmod{m}$.',
             },
             {
               math: '\\gcd(c, m) = 1 \\implies d = 1 \\implies \\frac{m}{d} = m',
@@ -565,18 +565,18 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Any $m$ pairwise incongruent integers cover every class of $\\mathbb{Z}/m\\mathbb{Z}$',
-          whyMove: 'Send each element of $S$ to its least nonnegative residue in $\\{0, \\dots, m - 1\\}$ and invoke finite pigeonhole.',
+          whyMove: 'Replace each element of $S$ by its least nonnegative residue in $\\{0, \\dots, m - 1\\}$ and invoke finite pigeonhole.',
           lines: [
             {
-              math: 'f : S \\longrightarrow \\{0, 1, \\dots, m - 1\\}, \\qquad f(r_i) := \\text{least nonnegative residue of } r_i \\bmod m',
-              reason: 'Well-defined by Def 4.1 (and Thm 1.3).',
+              math: 'r \\in S \\longmapsto (r \\bmod m) \\in \\{0, 1, \\dots, m - 1\\}',
+              reason: 'Each element $r \\in S$ has a unique least nonnegative residue modulo $m$ by Def 4.1 (and Thm 1.3).',
             },
             {
-              math: 'r_i \\not\\equiv r_j \\pmod{m} \\; (i \\neq j) \\implies f(r_i) \\neq f(r_j) \\implies f \\text{ is injective}',
-              reason: 'Pairwise incongruent integers have distinct remainders modulo $m$.',
+              math: 'r, r\' \\in S,\\; r \\neq r\' \\implies r \\not\\equiv r\' \\pmod{m} \\implies (r \\bmod m) \\neq (r\' \\bmod m)',
+              reason: 'Pairwise incongruent integers have distinct remainders modulo $m$, so the map is injective.',
             },
             {
-              math: '|S| = m = |\\{0, 1, \\dots, m - 1\\}| \\;\\land\\; f \\text{ injective} \\implies f \\text{ is bijective}',
+              math: '|S| = m = |\\{0, 1, \\dots, m - 1\\}| \\implies \\{r \\bmod m : r \\in S\\} = \\{0, 1, \\dots, m - 1\\}',
               reason: 'An injective map between two finite sets of equal size $m$ hits every residue class once.',
               highlight: true,
             },
@@ -584,20 +584,20 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Coprimality to $m$ depends only on the residue class modulo $m$',
-          whyMove: 'Check that shifting by a multiple of $m$ never changes $\\gcd(u, m)$, so any RRS has size $\\varphi(m)$ and filters out cleanly from any CRS.',
+          whyMove: 'Check that shifting by a multiple of $m$ never changes $\\gcd(u, m)$, so any RRS has size $\\varphi(m)$ and covers every coprime class.',
           lines: [
             {
-              math: 'u \\equiv v \\pmod{m} \\implies u = v + km \\implies \\gcd(u, m) = \\gcd(v + km, m) = \\gcd(v, m)',
-              reason: 'Adding a multiple of $m$ preserves common divisors with $m$ (Euclid’s reduction step).',
+              math: 'u \\equiv u\' \\pmod{m} \\implies m \\mid (u - u\') \\implies \\gcd(u, m) = \\gcd(u\', m)',
+              reason: 'Any common divisor of $u$ and $m$ divides $u\'$, and conversely, so coprimality depends only on the class mod $m$.',
               highlight: true,
             },
             {
-              math: 'U_m := \\{1 \\le k \\le m : \\gcd(k, m) = 1\\}, \\qquad |U_m| = \\varphi(m)',
-              reason: 'Every integer $x$ with $\\gcd(x, m) = 1$ lands in a unique class represented by an element of $U_m$.',
+              math: 'R_0 := \\{1 \\le k \\le m : \\gcd(k, m) = 1\\}, \\qquad |R_0| = \\varphi(m)',
+              reason: 'Every integer coprime to $m$ is congruent modulo $m$ to a unique element of the canonical RRS $R_0$.',
             },
             {
-              math: '|R| = \\varphi(m),\\; \\gcd(u_i, m) = 1,\\; u_i \\not\\equiv u_j \\pmod{m} \\implies R \\text{ maps bijectively onto } U_m',
-              reason: 'Again, injectivity between finite sets of equal size $\\varphi(m)$ ensures every coprime class is covered.',
+              math: '|R| = \\varphi(m),\\; \\gcd(u, m) = 1,\\; u \\not\\equiv u\' \\pmod{m} \\; (u \\neq u\') \\implies R \\text{ bijects onto } R_0 \\text{ mod } m',
+              reason: 'Injectivity between finite sets of equal size $\\varphi(m)$ ensures $R$ covers every coprime class once.',
             },
           ],
         },
@@ -763,7 +763,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '4/thm-4.8': {
     intuition: {
       kind: 'key-tip',
-      text: 'When two moduli share a factor $g = \\gcd(m_i, m_j)$, both congruences constrain $x \\bmod g$ and must agree there. Once every pair agrees on its overlap, splitting every modulus into prime powers and keeping only the single highest power of each prime reduces the system straight back to coprime CRT (Thm 4.7).',
+      text: 'When two moduli share a common divisor $\\gcd(m_i, m_j)$, both congruences constrain $x$ modulo $\\gcd(m_i, m_j)$ and must agree there. Once every pair agrees on its overlap, splitting every modulus into prime powers and keeping only the single highest power of each prime reduces the system straight back to coprime CRT (Thm 4.7).',
     },
     statementFlow: {
       label: 'Generalized CRT:',
@@ -872,38 +872,38 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Split every congruence into prime powers dividing $L$',
-          whyMove: 'Factor $L = \\prod_{k=1}^s p_k^{e_k}$ (Thm 2.7) and apply coprime CRT (Thm 4.7) in reverse to each individual modulus $m_i$.',
+          whyMove: 'Examine one prime $p \\mid L$ at a time (Thm 2.7) and apply coprime CRT (Thm 4.7) in reverse to each individual modulus $m_i$.',
           lines: [
             {
-              math: 'L = 1 \\implies \\forall i,\\; m_i = 1 \\implies x = 0 \\text{ trivially solves all congruences}',
-              reason: 'Handle the degenerate case $L = 1$ first; otherwise $L > 1$ has canonical form $L = \\prod_{k=1}^s p_k^{e_k}$.',
+              math: 'L = 1 \\implies m_1 = \\dots = m_r = 1 \\implies x = 0 \\text{ trivially solves all congruences}',
+              reason: 'Handle the degenerate case $L = 1$ first; otherwise $L > 1$ factors into prime powers.',
             },
             {
-              math: 'm_i = \\prod_{k=1}^s p_k^{v_{p_k}(m_i)}, \\qquad e_k = \\max_{1 \\le i \\le r} v_{p_k}(m_i)',
-              reason: 'By Thm 2.13, the exponent of $p_k$ in $L$ is the maximum of its exponents across $m_1, \\dots, m_r$.',
+              math: '\\forall\\, \\text{prime } p \\mid L:\\quad p^{e_i} \\parallel m_i \\; (1 \\le i \\le r), \\qquad e := \\max_{1 \\le i \\le r} e_i \\implies p^e \\parallel L',
+              reason: 'Let $p^{e_i}$ be the highest power of $p$ dividing $m_i$; by Thm 2.13, the exponent of $p$ in $L$ is the maximum $e$.',
             },
             {
-              math: 'x \\equiv a_i \\pmod{m_i} \\iff \\forall\\, 1 \\le k \\le s,\\; x \\equiv a_i \\pmod{p_k^{v_{p_k}(m_i)}}',
+              math: 'x \\equiv a_i \\pmod{m_i} \\iff \\forall\\, \\text{prime } p \\mid L,\\; x \\equiv a_i \\pmod{p^{e_i}}',
               reason: 'Distinct prime-power factors of $m_i$ are pairwise coprime, so Thm 4.7 splits each congruence equivalently.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '3. Keep the maximal prime power $p_k^{e_k}$ for each $p_k$ and recombine via Thm 4.7',
-          whyMove: 'Pick one index $i_k$ attaining the peak exponent $e_k$ for each prime $p_k$, and use pairwise compatibility to absorb all lower powers of $p_k$.',
+          heading: '3. Keep the maximal power $p^e$ for each prime $p \\mid L$ and recombine via Thm 4.7',
+          whyMove: 'For each prime $p \\mid L$, pick an index $j$ attaining the peak exponent $e$, and use pairwise compatibility to absorb every lower power of $p$.',
           lines: [
             {
-              math: '\\forall k,\\; \\text{pick } i_k \\text{ with } v_{p_k}(m_{i_k}) = e_k; \\qquad \\text{solve } x \\equiv a_{i_k} \\pmod{p_k^{e_k}} \\; (1 \\le k \\le s)',
-              reason: 'Because $p_1^{e_1}, \\dots, p_s^{e_s}$ are pairwise coprime, Thm 4.7 yields a unique solution $x \\pmod{L}$.',
+              math: '\\forall\\, \\text{prime } p \\mid L,\\; \\text{pick } j \\text{ with } e_j = e; \\qquad \\text{solve } x \\equiv a_j \\pmod{p^e} \\; (\\forall\\, p \\mid L)',
+              reason: 'Maximal prime powers $p^e \\parallel L$ across distinct primes $p \\mid L$ are pairwise coprime with product $L$, so Thm 4.7 yields a unique $x \\pmod{L}$.',
             },
             {
-              math: 'v_{p_k}\\bigl(\\gcd(m_i, m_{i_k})\\bigr) = \\min\\bigl(v_{p_k}(m_i), e_k\\bigr) = v_{p_k}(m_i) \\implies p_k^{v_{p_k}(m_i)} \\mid \\gcd(m_i, m_{i_k})',
-              reason: 'The smaller power $p_k^{v_{p_k}(m_i)}$ divides the overlap $\\gcd(m_i, m_{i_k})$ for every $i$.',
+              math: 'e_i \\le e = e_j \\implies p^{e_i} \\mid m_i \\;\\land\\; p^{e_i} \\mid m_j \\implies p^{e_i} \\mid \\gcd(m_i, m_j)',
+              reason: 'For every $1 \\le i \\le r$, the smaller power $p^{e_i}$ divides the overlap $\\gcd(m_i, m_j)$.',
             },
             {
-              math: 'x \\equiv a_{i_k} \\equiv a_i \\pmod{p_k^{v_{p_k}(m_i)}} \\; (\\forall\\, i, k) \\implies x \\equiv a_i \\pmod{m_i} \\; (\\forall\\, i)',
-              reason: 'Pairwise compatibility supplies $a_{i_k} \\equiv a_i$ on the overlap, so Step 2 reconstructs every original congruence.',
+              math: 'x \\equiv a_j \\equiv a_i \\pmod{p^{e_i}} \\; (\\forall\\, i,\\; \\forall\\, p \\mid L) \\implies x \\equiv a_i \\pmod{m_i} \\; (1 \\le i \\le r)',
+              reason: 'Pairwise compatibility supplies $a_j \\equiv a_i$ on the overlap, so Step 2 reconstructs every original congruence.',
               highlight: true,
             },
           ],
@@ -1046,11 +1046,11 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Small primes hold by direct inspection (the interior set is empty for $p = 3$).',
             },
             {
-              math: 'p \\ge 5:\\; \\{2, \\dots, p - 2\\} = \\bigsqcup_{j=1}^{(p-3)/2} \\{a_j, a_j^{-1}\\} \\quad (a_j \\neq a_j^{-1})',
+              math: 'p \\ge 5:\\; \\{2, \\dots, p - 2\\} \\text{ partitions into } \\frac{p - 3}{2} \\text{ disjoint inverse pairs } \\{a, a^{-1}\\} \\; (a \\neq a^{-1})',
               reason: 'Since $(a^{-1})^{-1} = a$ and Step 1 rules out fixed points inside $\\{2, \\dots, p - 2\\}$, the elements split into disjoint pairs.',
             },
             {
-              math: '(p - 1)! = 1 \\cdot (p - 1) \\prod_{j=1}^{(p-3)/2} (a_j a_j^{-1}) \\equiv 1 \\cdot (-1) \\cdot 1^{(p-3)/2} = -1 \\pmod{p}',
+              math: '(p - 1)! = 1 \\cdot (p - 1) \\prod_{\\text{pairs}} (a a^{-1}) \\equiv 1 \\cdot (-1) \\cdot 1^{(p-3)/2} = -1 \\pmod{p}',
               reason: 'Each pair contributes $1 \\pmod{p}$, leaving $(p - 1)! \\equiv -1 \\pmod{p}$.',
               highlight: true,
             },
@@ -1167,7 +1167,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Existence and uniqueness of $r/a \\pmod{m}$ when $\\gcd(a, m) = 1$',
-          whyMove: 'Theorem 4.5 solves both $a u \\equiv 1$ and $a x \\equiv r \\pmod{m}$ uniquely, tying the notation $r/a$ to one residue class.',
+          whyMove: 'Theorem 4.5 solves both $a a^{-1} \\equiv 1$ and $a x \\equiv r \\pmod{m}$ uniquely, tying the notation $r/a$ to one residue class.',
           lines: [
             {
               math: '\\gcd(a, m) = 1 \\xrightarrow{\\text{Thm 4.5}} \\exists!\\, a^{-1} \\pmod{m}:\\; a \\cdot a^{-1} \\equiv 1 \\pmod{m}',
@@ -1250,7 +1250,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: '\\pi_m : \\mathbb{Z}_{(m)} \\longrightarrow \\mathbb{Z}/m\\mathbb{Z}', tone: 'violet' },
             { type: 'connector', text: 'via' },
-            { type: 'pill', math: '\\pi_m\\!\\left(\\dfrac{p}{q}\\right) = p q^{-1} \\bmod m \\quad (\\gcd(q, m) = 1)', tone: 'blue' },
+            { type: 'pill', math: '\\pi_m\\!\\left(\\dfrac{r}{a}\\right) = r a^{-1} \\bmod m \\quad (\\gcd(a, m) = 1)', tone: 'blue' },
           ],
         },
       ],
@@ -1259,7 +1259,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       kind: 'parallel-table',
       heading: 'Membership in the localization ring $\\mathbb{Z}_{(10)}$ and evaluation of $\\pi_{10}$',
       caption: 'A rational number lies in $\\mathbb{Z}_{(10)}$ precisely when its lowest-terms denominator is coprime to $10$.',
-      headers: ['Rational $x \\in \\mathbb{Q}$', 'Lowest-terms form', 'In $\\mathbb{Z}_{(10)}$?', 'Value $\\pi_{10}(x) \\bmod 10$'],
+      headers: ['Rational $r/a \\in \\mathbb{Q}$', 'Lowest-terms form', 'In $\\mathbb{Z}_{(10)}$?', 'Value $\\pi_{10}(r/a) \\bmod 10$'],
       rows: [
         { cells: ['$3/7$', '$3/7$ ($\\gcd(7, 10) = 1$)', 'Yes', '$3 \\cdot 7^{-1} \\equiv 3 \\cdot 3 = 9$'] },
         { cells: ['$10/6$', '$5/3$ ($\\gcd(3, 10) = 1$)', 'Yes (after canceling $2$)', '$5 \\cdot 3^{-1} \\equiv 5 \\cdot 7 \\equiv 5$'], highlight: true },
@@ -1304,49 +1304,49 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Scaling invariance and representative congruence',
-          whyMove: 'Clear the denominator by multiplying through so we only ever check defining linear congruences via Theorem 4.5.',
+          whyMove: 'Clear the denominator by multiplying through so we only check the defining linear congruence of Def 4.11 via Theorem 4.5.',
           lines: [
             {
-              math: 'x \\equiv \\frac{r}{a} \\pmod{m} \\iff ax \\equiv r \\pmod{m} \\implies (ka)x \\equiv kr \\pmod{m}',
-              reason: 'Since $\\gcd(k, m) = \\gcd(a, m) = 1$, Lem 1.16(a) gives $\\gcd(ka, m) = 1$, so $x$ is the unique class $(kr)/(ka) \\pmod{m}$.',
+              math: '(ka)(r a^{-1}) = k r (a a^{-1}) \\equiv kr \\pmod{m} \\implies \\frac{kr}{ka} \\equiv r a^{-1} \\equiv \\frac{r}{a} \\pmod{m}',
+              reason: 'Since $\\gcd(k, m) = \\gcd(a, m) = 1$, Lem 1.16(a) gives $\\gcd(ka, m) = 1$, so Def 4.11 identifies $r a^{-1}$ uniquely as $(kr)/(ka)$.',
             },
             {
-              math: 'r_1 \\equiv r_2,\\; a_1 \\equiv a_2 \\pmod{m} \\implies \\gcd(a_2, m) = \\gcd(a_1, m) = 1 \\;\\land\\; a_2 x \\equiv a_1 x \\equiv r_1 \\equiv r_2 \\pmod{m}',
-              reason: 'The exact same $x$ solves $a_2 x \\equiv r_2 \\pmod{m}$, forcing $r_1/a_1 \\equiv r_2/a_2 \\pmod{m}$.',
+              math: 'r_1 \\equiv r_2,\\; a_1 \\equiv a_2 \\pmod{m} \\implies \\gcd(a_2, m) = \\gcd(a_1, m) = 1 \\;\\land\\; a_2(r_1 a_1^{-1}) \\equiv a_1(r_1 a_1^{-1}) \\equiv r_1 \\equiv r_2 \\pmod{m}',
+              reason: 'Thus $r_1 a_1^{-1}$ also solves the defining congruence for $r_2/a_2$, forcing $r_1/a_1 \\equiv r_2/a_2 \\pmod{m}$.',
               highlight: true,
             },
           ],
         },
         {
           heading: '2. Cross-multiplied sum and product laws',
-          whyMove: 'Multiply both $x + y$ and $xy$ by the product $ab$ (coprime to $m$ by Lem 1.16(a)) so $ax \\equiv r$ and $by \\equiv s$ substitute directly.',
+          whyMove: 'Multiply $r a^{-1} + s b^{-1}$ and $(r a^{-1})(s b^{-1})$ by the common denominator $ab$ (coprime to $m$ by Lem 1.16(a)) so both inverses cancel directly.',
           lines: [
             {
-              math: 'ax \\equiv r,\\; by \\equiv s \\pmod{m} \\implies (ab)(x + y) = b(ax) + a(by) \\equiv br + as = rb + sa \\pmod{m}',
-              reason: 'Since $\\gcd(ab, m) = 1$ (Lem 1.16(a)), Def 4.11 gives $x + y \\equiv (rb + sa)/(ab) \\pmod{m}$.',
+              math: '(ab)(r a^{-1} + s b^{-1}) = b r (a a^{-1}) + a s (b b^{-1}) \\equiv rb + sa \\pmod{m} \\implies \\frac{r}{a} + \\frac{s}{b} \\equiv \\frac{rb + sa}{ab} \\pmod{m}',
+              reason: 'Since $\\gcd(ab, m) = 1$ (Lem 1.16(a)), Def 4.11 identifies the unique class $(rb + sa)/(ab) \\pmod{m}$.',
               highlight: true,
             },
             {
-              math: '(ab)(xy) = (ax)(by) \\equiv rs \\pmod{m} \\implies xy \\equiv \\frac{rs}{ab} \\pmod{m}',
-              reason: 'Again $\\gcd(ab, m) = 1$ identifies $xy$ with the modular fraction $rs/(ab) \\pmod{m}$.',
+              math: '(ab)(r a^{-1} \\cdot s b^{-1}) = (r a a^{-1})(s b b^{-1}) \\equiv rs \\pmod{m} \\implies \\frac{r}{a} \\cdot \\frac{s}{b} \\equiv \\frac{rs}{ab} \\pmod{m}',
+              reason: 'Again $\\gcd(ab, m) = 1$ identifies the product with the modular fraction $rs/(ab) \\pmod{m}$.',
             },
           ],
         },
         {
           heading: '3. Subring $\\mathbb{Z}_{(m)}$ and well-defined ring homomorphism $\\pi_m$',
-          whyMove: 'Verify closure of $\\mathbb{Z}_{(m)}$ under subtraction and multiplication, prove $\\pi_m(p/q)$ does not depend on the chosen fraction representation, and read off ring preservation from Step 2.',
+          whyMove: 'Verify closure of $\\mathbb{Z}_{(m)}$ under subtraction and multiplication, prove $\\pi_m(r/a)$ does not depend on the chosen fraction representation, and read off ring preservation from Step 2.',
           lines: [
             {
-              math: '1 = \\frac{1}{1} \\in \\mathbb{Z}_{(m)}; \\qquad \\frac{p_1}{q_1} - \\frac{p_2}{q_2} = \\frac{p_1 q_2 - p_2 q_1}{q_1 q_2},\\; \\frac{p_1}{q_1}\\cdot\\frac{p_2}{q_2} = \\frac{p_1 p_2}{q_1 q_2} \\in \\mathbb{Z}_{(m)}',
-              reason: 'Lem 1.16(a) keeps $\\gcd(q_1 q_2, m) = 1$, proving $\\mathbb{Z}_{(m)}$ is a subring of $\\mathbb{Q}$.',
+              math: '1 = \\frac{1}{1} \\in \\mathbb{Z}_{(m)}; \\qquad \\frac{r}{a} - \\frac{s}{b} = \\frac{rb - sa}{ab},\\; \\frac{r}{a}\\cdot\\frac{s}{b} = \\frac{rs}{ab} \\in \\mathbb{Z}_{(m)}',
+              reason: 'Lem 1.16(a) keeps $\\gcd(ab, m) = 1$, proving $\\mathbb{Z}_{(m)}$ is a subring of $\\mathbb{Q}$.',
             },
             {
-              math: '\\frac{p_1}{q_1} = \\frac{p_2}{q_2} \\implies p_1 q_2 = p_2 q_1 \\xrightarrow{\\times q_1^{-1} q_2^{-1}} p_1 q_1^{-1} \\equiv p_2 q_2^{-1} \\pmod{m}',
-              reason: 'Both $q_1$ and $q_2$ are invertible modulo $m$, so $\\pi_m$ is independent of representation.',
+              math: '\\frac{r}{a} = \\frac{s}{b} \\implies rb = sa \\xrightarrow{\\times a^{-1} b^{-1}} r a^{-1} \\equiv s b^{-1} \\pmod{m}',
+              reason: 'Both $a$ and $b$ are invertible modulo $m$, so $\\pi_m$ is independent of representation.',
               highlight: true,
             },
             {
-              math: '\\pi_m(1) = 1, \\quad \\pi_m(u + v) = \\pi_m(u) + \\pi_m(v), \\quad \\pi_m(uv) = \\pi_m(u)\\pi_m(v)',
+              math: '\\pi_m(1) = 1, \\quad \\pi_m\\!\\left(\\frac{r}{a} + \\frac{s}{b}\\right) = \\pi_m\\!\\left(\\frac{r}{a}\\right) + \\pi_m\\!\\left(\\frac{s}{b}\\right), \\quad \\pi_m\\!\\left(\\frac{r}{a}\\cdot\\frac{s}{b}\\right) = \\pi_m\\!\\left(\\frac{r}{a}\\right)\\pi_m\\!\\left(\\frac{s}{b}\\right)',
               reason: 'Step 2 shows $\\pi_m$ preserves addition and multiplication, making it a ring homomorphism.',
             },
           ],
@@ -1358,7 +1358,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-lem412-cancel-first',
         label: 'Lowest-terms subtlety:',
         prompt: 'Why does $\\frac{10}{6}$ belong to $\\mathbb{Z}_{(10)}$ even though $\\gcd(6, 10) = 2 > 1$?',
-        answer: 'The set $\\mathbb{Z}_{(10)}$ consists of rationals expressible as $p/q$ with $\\gcd(q, 10) = 1$. Since $10/6 = 5/3$ and $\\gcd(3, 10) = 1$, the number lies in $\\mathbb{Z}_{(10)}$ and $\\pi_{10}(10/6) = \\pi_{10}(5/3) = 5 \\cdot 3^{-1} \\equiv 5 \\pmod{10}$. You must cancel the shared factor $2$ in $\\mathbb{Q}$ before applying $\\pi_{10}$.',
+        answer: 'The set $\\mathbb{Z}_{(10)}$ consists of rationals expressible as $r/a$ with $\\gcd(a, 10) = 1$. Since $10/6 = 5/3$ and $\\gcd(3, 10) = 1$, the number lies in $\\mathbb{Z}_{(10)}$ and $\\pi_{10}(10/6) = \\pi_{10}(5/3) = 5 \\cdot 3^{-1} \\equiv 5 \\pmod{10}$. You must cancel the shared factor $2$ in $\\mathbb{Q}$ before applying $\\pi_{10}$.',
       },
     ],
     thinkPrompt: {
@@ -1370,7 +1370,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '4/lem-4.13': {
     intuition: {
       kind: 'basic',
-      text: 'Because $\\mathbb{Z}/m\\mathbb{Z}$ has only $m$ classes, any list of more than $m$ residues, or more than $m^k$ state tuples, must repeat. Picking the right pigeons ($n + 1$ prefix sums including $S_0 = 0$, $m^k + 1$ recurrence tuples, or $9$ vectors in $(\\mathbb{Z}/3\\mathbb{Z})^2$) turns finiteness into exact divisibility and periodicity laws.',
+      text: 'Because $\\mathbb{Z}/m\\mathbb{Z}$ has only $m$ classes, any list of more than $m$ residues, or more than $m^k$ state tuples, must repeat. Picking the right pigeons ($n + 1$ prefix sums including the empty sum $0$, $m^k + 1$ recurrence tuples, or $9$ vectors in $(\\mathbb{Z}/3\\mathbb{Z})^2$) turns finiteness into exact divisibility and periodicity laws.',
     },
     statementFlow: {
       label: 'Three Principles:',
@@ -1391,7 +1391,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: 'x_{n+k} \\equiv f(x_{n+k-1}, \\dots, x_n) \\pmod{m}', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
-            { type: 'pill', math: '\\text{period } T \\le m^k \\;(\\text{pure if transition } \\tau \\text{ injective})', tone: 'gold' },
+            { type: 'pill', math: '\\text{period } \\le m^k \\;(\\text{pure if transition } \\tau \\text{ injective})', tone: 'gold' },
           ],
         },
         {
@@ -1414,7 +1414,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         {
           cells: [
             '(1) Contiguous subarray mod $n$',
-            '$n + 1$ prefix sums $S_0, \\dots, S_n$',
+            '$n + 1$ prefix sums $0, a_1, \\dots, a_1 + \\dots + a_n$',
             '$n$ classes in $\\mathbb{Z}/n\\mathbb{Z}$',
             '$n - 1$ copies of $1$ have every subarray sum in $\\{1, \\dots, n - 1\\}$',
           ],
@@ -1451,21 +1451,21 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         {
           pillMath: 'F_n \\bmod 3:\\; 0, 1, 1, 2, 0, 2, 2, 1,\\; 0, 1, \\dots',
           pillTone: 'gold',
-          label: 'state $\\sigma_8 = (0, 1) = \\sigma_0$ repeats with pure period $T = 8 \\le 9$',
+          label: 'state $\\sigma_8 = (0, 1) = \\sigma_0$ repeats with pure period $8 \\le 9$',
         },
       ],
       conclusion: {
         connector: 'confirm',
-        pillMath: '\\text{purely periodic mod } 3 \\text{ with period } T = 8',
+        pillMath: '\\text{purely periodic mod } 3 \\text{ with period } 8',
         pillTone: 'green',
       },
       interactiveCheck: {
-        promptText: 'Apply Part (1) to the $5$ integers $(a_1, a_2, a_3, a_4, a_5) = (1, 2, 1, 3, 2)$ by listing the $6$ prefix sums $S_0 = 0, S_1, \\dots, S_5$ modulo $5$. Which residue $r \\in \\{0, 1, 2, 3, 4\\}$ repeats?',
-        inputPrefix: '$r =$',
+        promptText: 'Apply Part (1) to the $5$ integers $(a_1, a_2, a_3, a_4, a_5) = (1, 2, 1, 3, 2)$ by listing the $6$ prefix sums $0, a_1, a_1 + a_2, \\dots, a_1 + \\dots + a_5$ modulo $5$. Which residue in $\\{0, 1, 2, 3, 4\\}$ repeats?',
+        inputPrefix: 'residue $=$',
         acceptedAnswers: ['4'],
-        correctFeedback: 'Correct: the prefix sums $(0, 1, 3, 4, 7, 9)$ reduce modulo $5$ to $(0, 1, 3, 4, 2, 4)$, repeating $r = 4$ at $S_3$ and $S_5$ (giving $a_4 + a_5 = 3 + 2 = 5$).',
-        wrongFeedback: 'Compute $S_0 = 0, S_1 = 1, S_2 = 3, S_3 = 4, S_4 = 7, S_5 = 9$ and reduce each modulo $5$.',
-        revealAnswer: 'Answer: $r = 4$. Modulo $5$, $(S_0, S_1, S_2, S_3, S_4, S_5) \\equiv (0, 1, 3, 4, 2, 4)$, so $S_3 \\equiv S_5 \\equiv 4 \\pmod{5}$ and $5 \\mid (a_4 + a_5) = 5$.',
+        correctFeedback: 'Correct: the prefix sums $(0, 1, 3, 4, 7, 9)$ reduce modulo $5$ to $(0, 1, 3, 4, 2, 4)$, repeating $4$ after $3$ terms and $5$ terms (giving $a_4 + a_5 = 3 + 2 = 5$).',
+        wrongFeedback: 'Compute the prefix sums $0, 1, 3, 4, 7, 9$ and reduce each modulo $5$.',
+        revealAnswer: 'Answer: $4$. Modulo $5$, the prefix sums $(0, 1, 3, 4, 7, 9)$ reduce to $(0, 1, 3, 4, 2, 4)$, so $4$ repeats and $5 \\mid (a_4 + a_5) = 5$.',
       },
     },
     proof: {
@@ -1475,34 +1475,34 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Contiguous prefix-sum principle',
-          whyMove: 'Adjoin the empty sum $S_0 = 0$ so that $n$ integers generate $n + 1$ prefix sums, one more than the $n$ residue classes modulo $n$.',
+          whyMove: 'Adjoin the empty sum $0$ so that $n$ integers generate $n + 1$ prefix sums, one more than the $n$ residue classes modulo $n$.',
           lines: [
             {
-              math: 'S_0 := 0, \\qquad S_r := \\sum_{t=1}^{r} a_t \\quad (1 \\le r \\le n)',
-              reason: 'Produces $n + 1$ integers placed into the $n$ residue classes of $\\mathbb{Z}/n\\mathbb{Z}$.',
+              math: '0,\\quad a_1,\\quad a_1 + a_2,\\quad \\dots,\\quad a_1 + a_2 + \\dots + a_n',
+              reason: 'Produces $n + 1$ prefix sums placed into the $n$ residue classes of $\\mathbb{Z}/n\\mathbb{Z}$.',
             },
             {
-              math: '\\exists\\, 0 \\le p < q \\le n:\\; S_p \\equiv S_q \\pmod{n} \\implies n \\mid (S_q - S_p) = \\sum_{t=p+1}^{q} a_t',
-              reason: 'Setting $i = p + 1$ and $j = q$ gives $1 \\le i \\le j \\le n$ with $n \\mid (a_i + \\dots + a_j)$.',
+              math: '\\exists\\, 1 \\le i \\le j \\le n:\\; (a_1 + \\dots + a_{i-1}) \\equiv (a_1 + \\dots + a_j) \\pmod{n} \\implies n \\mid (a_i + a_{i+1} + \\dots + a_j)',
+              reason: 'By Pigeonhole, two distinct prefix sums agree modulo $n$ (taking $a_1 + \\dots + a_0 := 0$), and subtracting them leaves $a_i + \\dots + a_j$.',
               highlight: true,
             },
           ],
         },
         {
           heading: '2. State-tuple periodicity and bijective pullback to $n = 0$',
-          whyMove: 'Track length-$k$ sliding windows $\\sigma_n \\in (\\mathbb{Z}/m\\mathbb{Z})^k$ so each state uniquely determines the next; if the transition is injective, reverse it $s$ times to eliminate the preperiod.',
+          whyMove: 'Track length-$k$ sliding windows $\\sigma_n \\in (\\mathbb{Z}/m\\mathbb{Z})^k$ so each state uniquely determines the next; if the transition is injective, reverse it $i$ times to eliminate the preperiod.',
           lines: [
             {
               math: '\\sigma_n := (x_n, \\dots, x_{n+k-1}) \\bmod m \\in (\\mathbb{Z}/m\\mathbb{Z})^k, \\qquad |(\\mathbb{Z}/m\\mathbb{Z})^k| = m^k',
-              reason: 'Among the $m^k + 1$ states $\\sigma_0, \\dots, \\sigma_{m^k}$, Pigeonhole forces $\\sigma_s = \\sigma_{s+T}$ for some $0 \\le s < s + T \\le m^k$.',
+              reason: 'Among the $m^k + 1$ states $\\sigma_0, \\dots, \\sigma_{m^k}$, Pigeonhole forces $\\sigma_i = \\sigma_j$ for some $0 \\le i < j \\le m^k$.',
             },
             {
-              math: '\\sigma_{n+1} = \\tau(\\sigma_n) \\implies \\sigma_{n+T} = \\sigma_n \\; (\\forall\\, n \\ge s) \\implies x_{n+T} \\equiv x_n \\pmod{m} \\; (\\forall\\, n \\ge s)',
-              reason: 'Deterministic recursion propagates equality forward forever with period $T \\le m^k$.',
+              math: '\\sigma_{n+1} = \\tau(\\sigma_n) \\implies \\sigma_{n+(j-i)} = \\sigma_n \\; (\\forall\\, n \\ge i) \\implies x_{n+(j-i)} \\equiv x_n \\pmod{m} \\; (\\forall\\, n \\ge i)',
+              reason: 'Deterministic recursion propagates equality forward forever with period $j - i \\le m^k$.',
             },
             {
-              math: '\\tau \\text{ injective on finite } (\\mathbb{Z}/m\\mathbb{Z})^k \\implies \\tau \\text{ bijective} \\implies \\sigma_0 = \\tau^{-s}(\\sigma_s) = \\tau^{-s}(\\sigma_{s+T}) = \\sigma_T',
-              reason: 'Applying $\\tau^{-1}$ exactly $s$ times pulls $\\sigma_s = \\sigma_{s+T}$ back to $n = 0$, proving pure periodicity (for linear recurrences with $\\gcd(c_0, m) = 1$, Thm 4.5 solves $x_n$ uniquely from $x_{n+1}, \\dots, x_{n+k}$).',
+              math: '\\tau \\text{ injective on finite } (\\mathbb{Z}/m\\mathbb{Z})^k \\implies \\tau \\text{ bijective} \\implies \\sigma_0 = \\tau^{-i}(\\sigma_i) = \\tau^{-i}(\\sigma_j) = \\sigma_{j-i}',
+              reason: 'Applying $\\tau^{-1}$ exactly $i$ times pulls $\\sigma_i = \\sigma_j$ back to $n = 0$, proving pure periodicity (for linear recurrences with $\\gcd(c_0, m) = 1$, Thm 4.5 solves $x_n$ uniquely from $x_{n+1}, \\dots, x_{n+k}$).',
               highlight: true,
             },
           ],
@@ -1516,23 +1516,23 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Three copies of the same vector immediately give a zero-sum triple.',
             },
             {
-              math: '\\text{Else each vector occurs } \\le 2 \\text{ times} \\implies |S| \\ge \\lceil 9/2 \\rceil = 5 \\text{ distinct vectors}',
-              reason: 'Pick $\\mathbf{P} \\in S$ and replace every $\\mathbf{v}$ by $\\mathbf{v} - \\mathbf{P}$: subtracting $3\\mathbf{P} \\equiv (0, 0) \\pmod{3}$ preserves three-term zero sums and ensures $(0, 0) \\in S$.',
+              math: '\\text{Else each vector occurs } \\le 2 \\text{ times} \\implies \\ge \\lceil 9/2 \\rceil = 5 \\text{ distinct vectors}',
+              reason: 'Pick one present vector $\\mathbf{v}_0$ and shift every vector by $-\\mathbf{v}_0$: subtracting $3\\mathbf{v}_0 \\equiv (0, 0) \\pmod{3}$ preserves three-term zero sums and places $(0, 0)$ among the distinct vectors.',
               highlight: true,
             },
           ],
         },
         {
           heading: '4. Partition the $8$ nonzero vectors into four opposite pairs $L_1, L_2, L_3, L_4$',
-          whyMove: 'Any pair holding both $\\mathbf{w}$ and $-\\mathbf{w}$ immediately pairs with $(0, 0)$; otherwise exactly one representative lands in each of the four pairs.',
+          whyMove: 'Any pair holding both $\\mathbf{w}$ and $-\\mathbf{w}$ immediately pairs with $(0, 0)$; otherwise one representative lands in each of the four pairs.',
           lines: [
             {
               math: 'L_1 = \\{\\pm(1, 0)\\},\\; L_2 = \\{\\pm(0, 1)\\},\\; L_3 = \\{\\pm(1, 1)\\},\\; L_4 = \\{\\pm(1, -1)\\}',
-              reason: 'If any $L_t$ contains two vectors of $S$ (forced whenever $|S| > 5$), then $(0, 0) + \\mathbf{w} + (-\\mathbf{w}) \\equiv (0, 0) \\pmod{3}$.',
+              reason: 'If any of $L_1, L_2, L_3, L_4$ contains two present vectors (forced whenever there are $> 5$ distinct vectors), then $(0, 0) + \\mathbf{w} + (-\\mathbf{w}) \\equiv (0, 0) \\pmod{3}$.',
             },
             {
-              math: '|S| = 5 \\implies \\mathbf{u}_1 = (\\varepsilon_1, 0),\\; \\mathbf{u}_2 = (0, \\varepsilon_2),\\; \\mathbf{u}_3 = (\\varepsilon_3, \\varepsilon_3),\\; \\mathbf{u}_4 = (\\varepsilon_4, -\\varepsilon_4) \\quad (\\varepsilon_t \\in \\{\\pm 1\\})',
-              reason: 'Otherwise $S \\setminus \\{(0, 0)\\}$ picks one vector $\\mathbf{u}_t$ from each of the four pairs $L_t$.',
+              math: '\\mathbf{u}_1 = (\\varepsilon_1, 0),\\; \\mathbf{u}_2 = (0, \\varepsilon_2),\\; \\mathbf{u}_3 = (\\varepsilon_3, \\varepsilon_3),\\; \\mathbf{u}_4 = (\\varepsilon_4, -\\varepsilon_4) \\quad (\\varepsilon_1, \\varepsilon_2, \\varepsilon_3, \\varepsilon_4 \\in \\{\\pm 1\\})',
+              reason: 'Otherwise there are $5$ distinct vectors: $(0, 0)$ plus one vector $\\mathbf{u}_1, \\mathbf{u}_2, \\mathbf{u}_3, \\mathbf{u}_4$ from $L_1, L_2, L_3, L_4$.',
             },
             {
               math: '\\varepsilon_4 = \\varepsilon_3:\\; (\\varepsilon_1 = \\varepsilon_3 \\Rightarrow \\mathbf{u}_1 + \\mathbf{u}_3 + \\mathbf{u}_4 \\equiv (0,0));\\; (\\varepsilon_1 = -\\varepsilon_3 \\Rightarrow \\mathbf{u}_1 + \\mathbf{u}_2 + \\mathbf{u}_j \\equiv (0,0) \\text{ for } j \\in \\{3,4\\})',
@@ -1547,8 +1547,8 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       {
         id: 'q1-lem413-translate',
         label: 'Check the shift in Step 3:',
-        prompt: 'Why did translating every vector by $-\\mathbf{P}$ preserve zero-sum triples modulo $3$?',
-        answer: 'For any three vectors, $(\\mathbf{v}_i - \\mathbf{P}) + (\\mathbf{v}_j - \\mathbf{P}) + (\\mathbf{v}_k - \\mathbf{P}) = \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k - 3\\mathbf{P} \\equiv \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\pmod{3}$. Because the shift count $3$ matches the modulus $3$, $3\\mathbf{P}$ vanishes modulo $3$.',
+        prompt: 'Why did translating every vector by $-\\mathbf{v}_0$ preserve zero-sum triples modulo $3$?',
+        answer: 'For any three vectors, $(\\mathbf{v}_i - \\mathbf{v}_0) + (\\mathbf{v}_j - \\mathbf{v}_0) + (\\mathbf{v}_k - \\mathbf{v}_0) = \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k - 3\\mathbf{v}_0 \\equiv \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\pmod{3}$. Because the shift count $3$ matches the modulus $3$, $3\\mathbf{v}_0$ vanishes modulo $3$.',
       },
     ],
     thinkPrompt: {
@@ -1560,7 +1560,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '4/lem-4.14': {
     intuition: {
       kind: 'key-tip',
-      text: 'When $a$ and $b$ already match modulo $m^k$, raising both sides to the $m$-th power forces every error term beyond $b^m$ to pick up at least one additional factor of $m$: the linear term gets $m$ from $\\binom{m}{1} = m$, while every quadratic or higher term carries $(m^k)^j = m^{jk}$ with $jk \\ge k + 1$. This works for every modulus $m \\ge 1$, composite or prime.',
+      text: 'When $a$ and $b$ already match modulo $m^k$, raising both sides to the $m$-th power forces every error term beyond $b^m$ to pick up at least one additional factor of $m$: the linear term gets $m$ from $\\binom{m}{1} = m$, while every quadratic or higher term carries at least $(m^k)^2 = m^{2k}$, which is already divisible by $m^{k+1}$ since $k \\ge 1$. This works for every modulus $m \\ge 1$, composite or prime.',
     },
     statementFlow: {
       label: 'Binomial Lifting:',
@@ -1687,7 +1687,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '4/lem-4.15': {
     intuition: {
       kind: 'basic',
-      text: 'Modulo a prime $p$, a product vanishes only when one of its factors vanishes, so peeling off linear roots $(X - r)$ caps any degree-$d$ congruence at $d$ roots. Modulo a composite $n$, nontrivial zero divisors break that cap and CRT multiplies local root counts across distinct prime powers.',
+      text: 'Modulo a prime $p$, a product vanishes only when one of its factors vanishes, so peeling off one linear factor for each root caps any degree-$d$ congruence $P(x) \\equiv 0 \\pmod{p}$ at $d$ roots. Modulo a composite $n$, nontrivial zero divisors break that cap and CRT multiplies local root counts across distinct prime powers.',
     },
     statementFlow: {
       label: 'Prime vs. Composite Root Behavior:',
@@ -1725,7 +1725,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     visualLab: {
       kind: 'parallel-table',
       heading: 'Counting solutions to the quadratic $x^2 \\equiv x \\pmod{n}$ across prime and composite moduli',
-      caption: 'Since $\\gcd(x, x - 1) = 1$, each distinct prime power $p_i^{e_i}$ contributes $2$ choices ($0$ or $1$), multiplying to $2^{\\omega(n)}$.',
+      caption: 'Since $\\gcd(x, x - 1) = 1$, each maximal prime power $p^k \\parallel n$ contributes $2$ choices ($0$ or $1$), multiplying to $2^{\\omega(n)}$.',
       headers: ['Modulus $n$', 'Prime factorization', '$\\omega(n)$', 'All roots of $x^2 \\equiv x \\pmod{n}$', 'Count $2^{\\omega(n)}$'],
       rows: [
         { cells: ['$7$', '$7$', '$1$', '$\\{0, 1\\}$', '$2$'] },
@@ -1771,11 +1771,11 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Zero-product dichotomy for $m \\ge 2$',
-          whyMove: 'Split into composite vs. prime: a composite split $m = rs$ hands us an immediate zero-divisor pair, while Euclid’s Lemma forbids zero divisors for primes.',
+          whyMove: 'Split into composite vs. prime: a composite factorization $m = ab$ hands us an immediate zero-divisor pair, while Euclid’s Lemma forbids zero divisors for primes.',
           lines: [
             {
-              math: 'm \\text{ composite} \\implies m = rs \\; (1 < r, s < m) \\implies rs \\equiv 0 \\pmod{m},\\; r \\not\\equiv 0,\\; s \\not\\equiv 0 \\pmod{m}',
-              reason: 'Proper factors $r$ and $s$ are nonzero modulo $m$ yet multiply to $0 \\pmod{m}$.',
+              math: 'm \\text{ composite} \\implies m = ab \\; (1 < a, b < m) \\implies ab \\equiv 0 \\pmod{m},\\; a \\not\\equiv 0,\\; b \\not\\equiv 0 \\pmod{m}',
+              reason: 'Proper factors $a$ and $b$ are nonzero modulo $m$ yet multiply to $0 \\pmod{m}$.',
             },
             {
               math: 'm = p \\text{ prime}:\\; ab \\equiv 0 \\pmod{p} \\iff p \\mid ab \\xrightarrow{\\text{Lem 2.6}} p \\mid a \\;\\text{ or }\\; p \\mid b',
@@ -1786,19 +1786,19 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Degree-$d$ root bound modulo prime $p$ by induction on $d = \\deg P$',
-          whyMove: 'Factor out $(X - r)$ from $P(X) - P(r)$ directly inside $\\mathbb{Z}[X]$, then use Step 1 to push every other root into the degree-$(d - 1)$ quotient $Q(X)$.',
+          whyMove: 'Factor out $(x - a)$ from $P(x) - P(a)$ inside $\\mathbb{Z}[x]$, then use Step 1 to push every other root into the degree-$(d - 1)$ quotient $Q(x)$.',
           lines: [
             {
-              math: 'd = 0:\\; P(X) = c_0,\\; p \\nmid c_0 \\implies 0 \\le 0 \\text{ roots}; \\qquad \\text{if } d \\ge 1 \\text{ has no root, } 0 \\le d \\text{ holds}',
+              math: 'd = 0:\\; P(x) = c,\\; p \\nmid c \\implies 0 \\le 0 \\text{ roots}; \\qquad \\text{if } d \\ge 1 \\text{ has no root, } 0 \\le d \\text{ holds}',
               reason: 'Base case and root-free polynomials satisfy the bound immediately.',
             },
             {
-              math: 'P(r) \\equiv 0 \\pmod{p}:\\quad P(X) - P(r) = \\sum_{j=1}^{d} c_j (X^j - r^j) = (X - r) Q(X) \\in \\mathbb{Z}[X]',
-              reason: 'Expanding $X^j - r^j = (X - r)\\sum_{i=0}^{j-1} X^{j-1-i} r^i$ gives $Q \\in \\mathbb{Z}[X]$ with $\\operatorname{lc}(Q) = c_d$ ($p \\nmid c_d$) and $\\deg Q = d - 1$.',
+              math: 'P(a) \\equiv 0 \\pmod{p}:\\quad P(x) - P(a) = (x - a)\\,Q(x) \\in \\mathbb{Z}[x], \\qquad \\deg Q = d - 1,\\; \\operatorname{lc}(Q) = \\operatorname{lc}(P)',
+              reason: 'Factoring $(x - a)$ out of each difference of powers in $P(x) - P(a)$ yields $Q \\in \\mathbb{Z}[x]$ with $p \\nmid \\operatorname{lc}(Q)$ and degree $d - 1$.',
             },
             {
-              math: 'P(s) \\equiv 0,\\; s \\not\\equiv r \\pmod{p} \\implies (s - r) Q(s) \\equiv 0 \\pmod{p} \\xrightarrow{\\text{Step 1}} Q(s) \\equiv 0 \\pmod{p}',
-              reason: 'Because $s - r \\not\\equiv 0 \\pmod{p}$ and $\\mathbb{Z}/p\\mathbb{Z}$ has no zero divisors, every root other than $r$ is a root of $Q$.',
+              math: 'P(x) \\equiv 0,\\; x \\not\\equiv a \\pmod{p} \\implies (x - a)\\,Q(x) \\equiv 0 \\pmod{p} \\xrightarrow{\\text{Step 1}} Q(x) \\equiv 0 \\pmod{p}',
+              reason: 'Because $x - a \\not\\equiv 0 \\pmod{p}$ and $\\mathbb{Z}/p\\mathbb{Z}$ has no zero divisors, every root $x \\not\\equiv a$ is a root of $Q$.',
               highlight: true,
             },
             {
@@ -1809,20 +1809,20 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '3. Composite root count $2^{\\omega(n)}$ for $x^2 \\equiv x \\pmod{n}$ via CRT',
-          whyMove: 'Break $n$ into coprime prime powers by Theorem 4.7 and exploit $\\gcd(x, x - 1) = 1$ at each prime power.',
+          whyMove: 'Break $n$ into coprime maximal prime powers $p^k \\parallel n$ by Theorem 4.7 and exploit $\\gcd(x, x - 1) = 1$ at each prime power.',
           lines: [
             {
-              math: 'n = \\prod_{i=1}^{\\omega(n)} p_i^{e_i} \\xrightarrow{\\text{Thm 4.7}} \\bigl(x(x - 1) \\equiv 0 \\pmod{n} \\iff \\forall\\, i,\\; p_i^{e_i} \\mid x(x - 1)\\bigr)',
-              reason: 'CRT decouples the congruence into $\\omega(n)$ independent prime-power congruences.',
+              math: 'x(x - 1) \\equiv 0 \\pmod{n} \\xrightarrow{\\text{Thm 4.7}} \\forall\\, p^k \\parallel n,\\; p^k \\mid x(x - 1)',
+              reason: 'CRT decouples the congruence into $\\omega(n)$ independent congruences across the maximal prime powers dividing $n$.',
             },
             {
-              math: '\\gcd(x, x - 1) = 1 \\implies \\bigl(p_i^{e_i} \\mid x(x - 1) \\iff x \\equiv 0 \\text{ or } x \\equiv 1 \\pmod{p_i^{e_i}}\\bigr)',
-              reason: 'No prime $p_i$ can divide both $x$ and $x - 1$, so the entire prime power $p_i^{e_i}$ divides one of them.',
+              math: '\\gcd(x, x - 1) = 1 \\implies \\bigl(p^k \\mid x(x - 1) \\iff x \\equiv 0 \\text{ or } x \\equiv 1 \\pmod{p^k}\\bigr)',
+              reason: 'No prime $p$ can divide both $x$ and $x - 1$, so the entire prime power $p^k$ divides one of them.',
               highlight: true,
             },
             {
-              math: '\\prod_{i=1}^{\\omega(n)} 2 = 2^{\\omega(n)} \\text{ incongruent solutions modulo } n',
-              reason: 'Two independent choices per prime power combine via Thm 4.7 into $2^{\\omega(n)}$ distinct classes mod $n$.',
+              math: '\\prod_{p^k \\parallel n} 2 = 2^{\\omega(n)} \\text{ incongruent solutions modulo } n',
+              reason: 'Two independent choices across $\\omega(n)$ maximal prime powers combine via Thm 4.7 into $2^{\\omega(n)}$ distinct classes mod $n$.',
             },
           ],
         },

@@ -101,34 +101,34 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Verify the degree-sum bound $\\deg(P + Q) \\le \\max(\\deg P, \\deg Q)$',
-          whyMove: 'Compare coefficients above $M := \\max(\\deg P, \\deg Q)$: both polynomials have coefficient $0$ for every index $k > M$, so no term above $X^M$ can appear in $P + Q$.',
+          whyMove: 'Compare coefficients above $\\max(\\deg P, \\deg Q)$: both polynomials have coefficient $0$ for every index $i > \\max(\\deg P, \\deg Q)$, so no term above that degree can appear in $P + Q$.',
           lines: [
             {
-              math: 'P(X) = \\sum_{i=0}^{n} a_i X^i,\\; Q(X) = \\sum_{j=0}^{m} b_j X^j, \\quad M := \\max(n, m)',
-              reason: 'Pad the shorter polynomial with trailing zero coefficients so both sums run up to index $M$.',
+              math: 'P(X) = \\sum_{i \\ge 0} a_i X^i,\\qquad Q(X) = \\sum_{i \\ge 0} a\'_i X^i \\quad (a_i = 0 \\text{ for } i > \\deg P,\\; a\'_i = 0 \\text{ for } i > \\deg Q)',
+              reason: 'Pad both polynomials with trailing zero coefficients above their degrees so both formal sums share the single index $i$.',
             },
             {
-              math: '(P + Q)(X) = \\sum_{k=0}^{M} (a_k + b_k) X^k \\implies \\deg(P + Q) \\le M = \\max(\\deg P, \\deg Q)',
-              reason: 'Every term with $k > M$ has coefficient $0 + 0 = 0$; strict inequality occurs iff $n = m$ and $a_n + b_n = 0$.',
+              math: '(P + Q)(X) = \\sum_{i \\ge 0} (a_i + a\'_i) X^i \\implies \\deg(P + Q) \\le \\max(\\deg P, \\deg Q)',
+              reason: 'Every term with $i > \\max(\\deg P, \\deg Q)$ has coefficient $0 + 0 = 0$; strict inequality occurs iff $\\deg P = \\deg Q$ and $\\operatorname{lc}(P) + \\operatorname{lc}(Q) = 0$.',
               highlight: true,
             },
           ],
         },
         {
           heading: '2. Prove exact degree additivity $\\deg(PQ) = \\deg P + \\deg Q$ over any integral domain $R$',
-          whyMove: 'Inspect the highest possible product term $a_n b_m X^{n+m}$: because $R$ has no zero divisors, $a_n \\neq 0$ and $b_m \\neq 0$ force $a_n b_m \\neq 0$.',
+          whyMove: 'Inspect the highest possible product term $\\operatorname{lc}(P)\\operatorname{lc}(Q) X^{\\deg P + \\deg Q}$: because $R$ has no zero divisors, nonzero leading coefficients force a nonzero product.',
           lines: [
             {
               math: 'P = 0 \\text{ or } Q = 0 \\implies PQ = 0 \\implies \\deg(PQ) = -\\infty = \\deg P + \\deg Q',
-              reason: 'The convention $\\deg 0 = -\\infty$ with $(-\\infty) + k = -\\infty$ handles zero factors without exception.',
+              reason: 'The convention $\\deg 0 = -\\infty$ with $(-\\infty) + \\deg Q = -\\infty$ handles zero factors without exception.',
             },
             {
-              math: 'P, Q \\neq 0,\\; \\deg P = n,\\; \\deg Q = m \\implies (PQ)(X) = a_n b_m X^{n+m} + \\sum_{k=0}^{n+m-1} \\!\\Bigl(\\sum_{i+j=k} a_i b_j\\Bigr) X^k',
-              reason: 'Every cross-term $a_i b_j X^{i+j}$ with $(i, j) \\neq (n, m)$ has total exponent $i + j \\le n + m - 1$.',
+              math: 'P, Q \\neq 0 \\implies (PQ)(X) = \\operatorname{lc}(P)\\operatorname{lc}(Q)\\, X^{\\deg P + \\deg Q} + (\\text{terms of degree} < \\deg P + \\deg Q)',
+              reason: 'Every cross-term other than the product of the two leading terms has total exponent strictly below $\\deg P + \\deg Q$.',
             },
             {
-              math: 'a_n \\neq 0,\\; b_m \\neq 0 \\text{ in integral domain } R \\implies a_n b_m \\neq 0 \\implies \\deg(PQ) = n + m = \\deg P + \\deg Q',
-              reason: 'Absence of zero divisors in $R \\in \\{\\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}, \\mathbb{C}, \\mathbb{F}_p\\}$ prevents leading-term collapse and makes $R[X]$ an integral domain.',
+              math: '\\operatorname{lc}(P) \\neq 0,\\; \\operatorname{lc}(Q) \\neq 0 \\text{ in integral domain } R \\implies \\operatorname{lc}(P)\\operatorname{lc}(Q) \\neq 0 \\implies \\deg(PQ) = \\deg P + \\deg Q',
+              reason: 'Absence of zero divisors in $R$ prevents leading-term collapse and makes $R[X]$ an integral domain.',
               highlight: true,
             },
           ],
@@ -167,7 +167,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '10/thm-10.2': {
     intuition: {
       kind: 'basic',
-      text: 'Polynomial long division works by matching and canceling the leading term of the current dividend at each step. Over a field $F$, any nonzero leading coefficient $b_m$ has an inverse $b_m^{-1} \\in F$; over $\\mathbb{Z}$, the exact same step stays inside $\\mathbb{Z}[X]$ for every dividend $A$ whenever $b_m = \\pm 1$ (in particular, when $B$ is monic).',
+      text: 'Polynomial long division works by matching and canceling the leading term of the current dividend at each step. Over a field $F$, any nonzero leading coefficient $\\operatorname{lc}(B)$ has an inverse $\\operatorname{lc}(B)^{-1} \\in F$; over $\\mathbb{Z}$, the exact same step stays inside $\\mathbb{Z}[X]$ for every dividend $A$ whenever $\\operatorname{lc}(B) = \\pm 1$ (in particular, when $B$ is monic).',
     },
     statementFlow: {
       label: 'Euclidean Division (Thm 10.2):',
@@ -242,7 +242,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       ],
       conclusion: {
         connector: 'confirm',
-        pillMath: 'b_m = \\pm 1 \\implies Q, R \\in \\mathbb{Z}[X], \\qquad b_m \\neq \\pm 1 \\implies \\text{scale } A \\text{ by } b_m^{n-m+1}',
+        pillMath: '\\operatorname{lc}(B) = \\pm 1 \\implies Q, R \\in \\mathbb{Z}[X], \\qquad \\operatorname{lc}(B) \\neq \\pm 1 \\implies \\text{scale } A \\text{ by } \\operatorname{lc}(B)^{\\deg A - \\deg B + 1}',
         pillTone: 'blue',
       },
       interactiveCheck: {
@@ -261,40 +261,40 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Base case $\\deg A < \\deg B$ (including $A = 0$)',
-          whyMove: 'Treat all dividends already below $\\deg B$ as the base of strong induction on $n = \\deg A$.',
+          whyMove: 'Treat all dividends already below $\\deg B$ as the base of strong induction on $\\deg A$.',
           lines: [
             {
               math: '\\deg A < \\deg B \\implies Q(X) := 0,\\quad R(X) := A(X)',
               reason: 'Setting $Q = 0$ and $R = A$ immediately yields $A = BQ + R$ with $\\deg R = \\deg A < \\deg B$.',
             },
             {
-              math: 'A \\in R_0[X] \\implies Q = 0 \\in R_0[X],\\quad R = A \\in R_0[X] \\quad (R_0 \\in \\{F, \\mathbb{Z}\\})',
-              reason: 'No divisions occur in the base case, so both $Q$ and $R$ automatically stay in the starting ring $R_0[X]$.',
+              math: 'A \\in F[X] \\text{ (or } \\mathbb{Z}[X]\\text{)} \\implies Q = 0,\\; R = A \\text{ lie in the same ring}',
+              reason: 'No divisions occur in the base case, so both $Q$ and $R$ automatically stay in $F[X]$ for (a) and $\\mathbb{Z}[X]$ for (b).',
             },
           ],
         },
         {
-          heading: '2. Inductive leading-term elimination when $n = \\deg A \\ge m = \\deg B$',
-          whyMove: 'Subtract a single monomial multiple of $B$ chosen to match $a_n X^n$ so the residual polynomial $A_1$ has strictly smaller degree than $n$.',
+          heading: '2. Inductive leading-term elimination when $\\deg A \\ge \\deg B$',
+          whyMove: 'Subtract a single monomial multiple of $B$ chosen to match the leading term of $A$ so the residual polynomial $A_1$ has strictly smaller degree than $A$.',
           lines: [
             {
-              math: 'c := \\frac{a_n}{b_m} \\in R_0 \\quad (\\text{since } b_m \\neq 0 \\text{ in field } F,\\; \\text{or } b_m = \\pm 1 \\text{ in } \\mathbb{Z})',
-              reason: 'This is the single place where invertibility of $b_m$ in $R_0$ is used, ensuring $c \\in F$ in (a) and $c \\in \\mathbb{Z}$ in (b).',
+              math: '\\frac{\\operatorname{lc}(A)}{\\operatorname{lc}(B)} \\in F \\;\\text{ in (a) (}\\operatorname{lc}(B) \\neq 0\\text{)}, \\qquad \\frac{\\operatorname{lc}(A)}{\\operatorname{lc}(B)} \\in \\mathbb{Z} \\;\\text{ in (b) (}\\operatorname{lc}(B) = \\pm 1\\text{)}',
+              reason: 'This is the single place where invertibility of $\\operatorname{lc}(B)$ enters, keeping the quotient coefficient inside $F$ in (a) and inside $\\mathbb{Z}$ in (b).',
               highlight: true,
             },
             {
-              math: 'A_1(X) := A(X) - c X^{n-m} B(X) \\in R_0[X], \\qquad \\deg A_1 < n',
-              reason: 'The coefficient of $X^n$ in $A_1$ is $a_n - (a_n / b_m) b_m = 0$, so $A_1$ has strictly smaller degree than $A$.',
+              math: 'A_1(X) := A(X) - \\frac{\\operatorname{lc}(A)}{\\operatorname{lc}(B)} X^{\\deg A - \\deg B} B(X), \\qquad \\deg A_1 < \\deg A',
+              reason: 'The leading $X^{\\deg A}$ term cancels exactly, so $A_1$ stays in the same ring with strictly smaller degree than $A$.',
             },
             {
-              math: 'A_1 = B Q_1 + R \\; (\\deg R < m) \\implies A(X) = B(X)\\bigl(c X^{n-m} + Q_1(X)\\bigr) + R(X)',
-              reason: 'Strong induction on $\\deg A$ gives $Q_1, R \\in R_0[X]$ for $A_1$; adding $c X^{n-m}$ to $Q_1$ establishes existence of $Q, R \\in R_0[X]$.',
+              math: 'A_1 = B Q_1 + R \\; (\\deg R < \\deg B) \\implies A(X) = B(X)\\!\\left(\\frac{\\operatorname{lc}(A)}{\\operatorname{lc}(B)} X^{\\deg A - \\deg B} + Q_1(X)\\right) + R(X)',
+              reason: 'Strong induction on $\\deg A$ gives $Q_1$ and $R$ for $A_1$; adding the leading monomial to $Q_1$ establishes existence of $Q$ and $R$.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '3. Prove uniqueness via a degree contradiction in the integral domain $R_0[X]$',
+          heading: '3. Prove uniqueness via a degree contradiction',
           whyMove: 'Subtract two candidate representations $BQ_1 + R_1 = BQ_2 + R_2$ to pit $\\deg(B(Q_1 - Q_2)) \\ge \\deg B$ against $\\deg(R_2 - R_1) < \\deg B$.',
           lines: [
             {
@@ -303,7 +303,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'Q_1 \\neq Q_2 \\implies \\deg\\bigl(B(Q_1 - Q_2)\\bigr) = \\deg B + \\deg(Q_1 - Q_2) \\ge \\deg B',
-              reason: 'By Def 10.1, degree additivity over the integral domain $R_0$ gives a lower bound $\\ge \\deg B$ whenever $Q_1 - Q_2 \\neq 0$.',
+              reason: 'By Def 10.1, degree additivity over $F$ or $\\mathbb{Z}$ gives a lower bound $\\ge \\deg B$ whenever $Q_1 - Q_2 \\neq 0$.',
             },
             {
               math: '\\deg(R_2 - R_1) \\le \\max(\\deg R_1, \\deg R_2) < \\deg B \\implies Q_1 = Q_2 \\;\\land\\; R_1 = R_2',
@@ -324,7 +324,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     ],
     thinkPrompt: {
       question: 'Think: suppose $A, B \\in \\mathbb{Z}[X]$ with $\\operatorname{lc}(B) = 2$. Even though arbitrary division escapes $\\mathbb{Z}[X]$, can $A = BQ + R$ with $Q, R \\in \\mathbb{Z}[X]$ and $\\deg R < \\deg B$ still happen for special dividends $A$?',
-      answer: 'Yes: for instance $A(X) = 2X^2 + 3X + 1$ divided by $B(X) = 2X + 1$ gives $Q(X) = X + 1 \\in \\mathbb{Z}[X]$ and $R(X) = 0 \\in \\mathbb{Z}[X]$. What fails when $b_m \\neq \\pm 1$ is universal closure across all dividends $A \\in \\mathbb{Z}[X]$ (as $A(X) = X^2$ witnesses).',
+      answer: 'Yes: for instance $A(X) = 2X^2 + 3X + 1$ divided by $B(X) = 2X + 1$ gives $Q(X) = X + 1 \\in \\mathbb{Z}[X]$ and $R(X) = 0 \\in \\mathbb{Z}[X]$. What fails when $\\operatorname{lc}(B) \\neq \\pm 1$ is universal closure across all dividends $A \\in \\mathbb{Z}[X]$ (as $A(X) = X^2$ witnesses).',
     },
   },
 
@@ -369,7 +369,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
-      caption: 'If $P(a_1) = \\dots = P(a_k) = c$ for distinct $a_i \\in R$, apply part (c) to $P(X) - c$ to write $P(X) - c = \\prod_{i=1}^k(X - a_i)\\, Q(X)$ in $R[X]$.',
+      caption: 'If $P(r_1) = \\dots = P(r_k)$ for distinct $r_i \\in R$, apply part (c) to $P(X) - P(r_1)$ to write $P(X) - P(r_1) = \\prod_{i=1}^k(X - r_i)\\, Q(X)$ in $R[X]$.',
     },
     visualLab: {
       kind: 'parallel-table',
@@ -421,15 +421,15 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Prove the Remainder Theorem (a) and Factor Theorem (b)',
-          whyMove: 'Because $X - r$ is monic of degree $1$, Theorem 10.2 applies uniformly across all five rings $R$ (including $R = \\mathbb{Z}$) and forces the remainder to be a constant $c \\in R$.',
+          whyMove: 'Because $X - r$ is monic of degree $1$, Theorem 10.2 applies uniformly across all five rings $R$ (including $R = \\mathbb{Z}$) and forces the remainder to be a constant $P_0 \\in R$.',
           lines: [
             {
-              math: 'P(X) = (X - r)Q(X) + c \\quad (Q \\in R[X],\\; \\deg c < \\deg(X - r) = 1 \\implies c \\in R)',
-              reason: 'Monic Euclidean division (Thm 10.2) produces a unique quotient $Q \\in R[X]$ and constant remainder $c \\in R$.',
+              math: 'P(X) = (X - r)Q(X) + P_0 \\quad (Q \\in R[X],\\; \\deg P_0 < \\deg(X - r) = 1 \\implies P_0 \\in R)',
+              reason: 'Monic Euclidean division (Thm 10.2) produces a unique quotient $Q \\in R[X]$ and constant remainder $P_0 \\in R$.',
             },
             {
-              math: 'P(r) = (r - r)Q(r) + c = c \\implies P(X) = (X - r)Q(X) + P(r)',
-              reason: 'Evaluating at $X = r$ eliminates $(X - r)Q(X)$ and identifies the remainder $c$ as $P(r)$, proving (a).',
+              math: 'P(r) = (r - r)Q(r) + P_0 = P_0 \\implies P(X) = (X - r)Q(X) + P(r)',
+              reason: 'Evaluating at $X = r$ eliminates $(X - r)Q(X)$ and identifies the remainder $P_0$ as $P(r)$, proving (a).',
               highlight: true,
             },
             {
@@ -470,7 +470,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\deg P = \\deg\\!\\Bigl(\\prod_{i=1}^{k}(X - r_i)\\Bigr) + \\deg Q_k = k + \\deg Q_k \\ge k',
-              reason: 'By degree additivity (Def 10.1), a nonzero polynomial of degree $d$ cannot possess more than $d$ distinct roots in $R$.',
+              reason: 'By degree additivity (Def 10.1), a nonzero polynomial $P \\in R[X]$ cannot possess more than $\\deg P$ distinct roots in $R$.',
               highlight: true,
             },
           ],
@@ -486,19 +486,19 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     ],
     thinkPrompt: {
-      question: 'Think: suppose a polynomial $P(X) \\in \\mathbb{Z}[X]$ of degree at most $4$ agrees with $Q(X) = X^2 + 3$ at five distinct integers $a_1, \\dots, a_5$. What must $P(X)$ be?',
-      answer: 'The difference $D(X) := P(X) - Q(X)$ has degree at most $4$ yet vanishes at five distinct integers in the integral domain $\\mathbb{Z}$. By Theorem 10.3(c), $D(X)$ cannot be nonzero, so $D \\equiv 0$ and $P(X) = X^2 + 3$ identically.',
+      question: 'Think: suppose a polynomial $P(X) \\in \\mathbb{Z}[X]$ of degree at most $4$ agrees with $Q(X) = X^2 + 3$ at five distinct integers $r_1, \\dots, r_5$. What must $P(X)$ be?',
+      answer: 'The difference $P(X) - Q(X)$ has degree at most $4$ yet vanishes at five distinct integers in the integral domain $\\mathbb{Z}$. By Theorem 10.3(c), $P(X) - Q(X)$ cannot be nonzero, so $P(X) = X^2 + 3$ identically.',
     },
   },
 
   '10/lem-10.20': {
     intuition: {
       kind: 'key-tip',
-      text: 'Dividing $X^a - 1$ by $X^b - 1$ reproduces the integer Euclidean Algorithm inside $\\mathbb{Z}[X]$ with zero fractions: writing $a = qb + r$ leaves exact remainder $X^r - 1$ via a geometric quotient. Unwinding the steps gives an integer Bézout identity $U(X)(X^a - 1) + V(X)(X^b - 1) = X^{\\gcd(a,b)} - 1$ that collapses shared power congruences directly onto $\\gcd(a, b)$.',
+      text: 'Dividing $X^a - 1$ by $X^b - 1$ reproduces the integer Euclidean Algorithm inside $\\mathbb{Z}[X]$ with zero fractions: each division step reduces the exponent $a$ to $a \\bmod b$, leaving exact remainder $X^{a \\bmod b} - 1$ via a geometric quotient. Unwinding the steps gives an integer Bézout identity $U(X)(X^a - 1) + V(X)(X^b - 1) = X^{\\gcd(a,b)} - 1$ that collapses shared power congruences directly onto $\\gcd(a, b)$.',
     },
     statementFlow: {
       label: 'Polynomial Exponent GCD Trick (Lem 10.20):',
-      subtitle: 'for integers $a, b \\ge 1$ and $g := \\gcd(a, b)$',
+      subtitle: 'for integers $a, b \\ge 1$',
       rows: [
         {
           badge: '(a)',
@@ -529,7 +529,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
-      caption: 'Unlike general polynomial Bézout (Thm 10.23), here the Bézout identity holds with $C = 1$ inside $\\mathbb{Z}[X]$ because every divisor $X^d - 1$ is monic.',
+      caption: 'Unlike general polynomial Bézout (Thm 10.23), here the Bézout identity holds with right-hand side $X^{\\gcd(a,b)} - 1$ directly inside $\\mathbb{Z}[X]$ because every intermediate divisor in the Euclidean chain is monic.',
     },
     visualLab: {
       kind: 'step-ladder',
@@ -595,36 +595,36 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'blue',
       steps: [
         {
-          heading: '1. Show one division step on $(X^a - 1, X^b - 1)$ leaves remainder $X^r - 1$ in $\\mathbb{Z}[X]$',
-          whyMove: 'Write $a = qb + r$ ($0 \\le r < b$) and split $X^a - 1 = X^r(X^{qb} - 1) + (X^r - 1)$ so the geometric-series factorization pulls out $(X^b - 1)$ with an integer quotient.',
+          heading: '1. Show one division step on $(X^a - 1, X^b - 1)$ leaves remainder $X^{a \\bmod b} - 1$ in $\\mathbb{Z}[X]$',
+          whyMove: 'Write $a = b\\lfloor a/b \\rfloor + (a \\bmod b)$ ($0 \\le a \\bmod b < b$) and split $X^a - 1 = X^{a \\bmod b}(X^{b\\lfloor a/b \\rfloor} - 1) + (X^{a \\bmod b} - 1)$ so geometric factoring pulls out $(X^b - 1)$ with an integer quotient.',
           lines: [
             {
-              math: 'a = qb + r \\; (q \\ge 0,\\; 0 \\le r < b) \\implies X^a - 1 = X^r(X^{qb} - 1) + (X^r - 1)',
-              reason: 'Adding and subtracting $X^r$ isolates the multiple-exponent block $X^{qb} - 1$ from the residual $X^r - 1$.',
+              math: 'a = b\\left\\lfloor \\frac{a}{b} \\right\\rfloor + (a \\bmod b) \\implies X^a - 1 = X^{a \\bmod b}\\bigl(X^{b\\lfloor a/b \\rfloor} - 1\\bigr) + \\bigl(X^{a \\bmod b} - 1\\bigr)',
+              reason: 'Adding and subtracting $X^{a \\bmod b}$ isolates the multiple-exponent block $X^{b\\lfloor a/b \\rfloor} - 1$ from the residual $X^{a \\bmod b} - 1$.',
             },
             {
-              math: 'X^{qb} - 1 = (X^b - 1)\\sum_{j=0}^{q-1} X^{jb} \\implies X^a - 1 = Q(X)(X^b - 1) + (X^r - 1), \\quad Q(X) := X^r \\sum_{j=0}^{q-1} X^{jb} \\in \\mathbb{Z}[X]',
-              reason: 'The geometric sum has integer coefficients (empty sum $0$ if $q = 0$), and $\\deg(X^r - 1) < b = \\deg(X^b - 1)$.',
+              math: 'X^a - 1 = X^{a \\bmod b}\\bigl(1 + X^b + \\dots + X^{(\\lfloor a/b \\rfloor - 1)b}\\bigr)(X^b - 1) + \\bigl(X^{a \\bmod b} - 1\\bigr)',
+              reason: 'The geometric quotient lies in $\\mathbb{Z}[X]$ (empty sum $0$ if $a < b$), and $\\deg(X^{a \\bmod b} - 1) < b = \\deg(X^b - 1)$.',
               highlight: true,
             },
           ],
         },
         {
           heading: '2. Induct on $\\min(a, b)$ to construct $U, V \\in \\mathbb{Z}[X]$ and identify $\\gcd_{\\mathbb{Q}[X]}$',
-          whyMove: 'Step 1 reduces the exponent pair $(a, b)$ to $(b, r)$ with strictly smaller second entry, terminating at $(g, 0)$ where $g = \\gcd(a, b)$.',
+          whyMove: 'Step 1 reduces the exponent pair $(a, b)$ to $(b, a \\bmod b)$ with strictly smaller second entry, terminating at $(\\gcd(a, b), 0)$.',
           lines: [
             {
-              math: 'r = 0 \\implies b \\mid a \\implies g = b:\\quad 0 \\cdot (X^a - 1) + 1 \\cdot (X^b - 1) = X^g - 1',
+              math: '(a \\bmod b) = 0 \\implies b \\mid a \\implies \\gcd(a, b) = b:\\quad 0 \\cdot (X^a - 1) + 1 \\cdot (X^b - 1) = X^{\\gcd(a,b)} - 1',
               reason: 'When $b \\mid a$, the identity holds immediately with $U = 0$ and $V = 1$.',
             },
             {
-              math: 'r > 0 \\implies U_1(X^b - 1) + V_1(X^r - 1) = X^g - 1 \\implies V_1(X^a - 1) + (U_1 - V_1 Q)(X^b - 1) = X^g - 1',
-              reason: 'Substituting $X^r - 1 = (X^a - 1) - Q(X^b - 1)$ into the inductive identity lifts $U_1, V_1 \\in \\mathbb{Z}[X]$ to $U = V_1$ and $V = U_1 - V_1 Q$ in $\\mathbb{Z}[X]$.',
+              math: '(a \\bmod b) > 0 \\implies U_1(X^b - 1) + V_1\\bigl(X^{a \\bmod b} - 1\\bigr) = X^{\\gcd(a,b)} - 1 \\implies V_1(X^a - 1) + \\bigl(U_1 - V_1 X^{a \\bmod b}(1 + X^b + \\dots + X^{(\\lfloor a/b \\rfloor - 1)b})\\bigr)(X^b - 1) = X^{\\gcd(a,b)} - 1',
+              reason: 'Substituting $X^{a \\bmod b} - 1$ from Step 1 into the inductive identity lifts $U_1, V_1 \\in \\mathbb{Z}[X]$ to $U, V \\in \\mathbb{Z}[X]$.',
               highlight: true,
             },
             {
-              math: 'g \\mid a, b \\implies (X^g - 1) \\mid (X^a - 1), (X^b - 1); \\quad H \\mid (X^a - 1), (X^b - 1) \\implies H \\mid (X^g - 1)',
-              reason: 'Geometric factoring gives divisibility by $X^g - 1$, while the Bézout identity forces every common divisor $H$ to divide monic $X^g - 1$, proving $\\gcd_{\\mathbb{Q}[X]}(X^a - 1, X^b - 1) = X^g - 1$.',
+              math: '\\gcd(a, b) \\mid a, b \\implies (X^{\\gcd(a,b)} - 1) \\mid (X^a - 1), (X^b - 1); \\quad P \\mid (X^a - 1), (X^b - 1) \\implies P \\mid (X^{\\gcd(a,b)} - 1)',
+              reason: 'Geometric factoring gives divisibility by $X^{\\gcd(a,b)} - 1$, while the Bézout identity forces every common divisor $P$ to divide monic $X^{\\gcd(a,b)} - 1$, proving $\\gcd_{\\mathbb{Q}[X]}(X^a - 1, X^b - 1) = X^{\\gcd(a,b)} - 1$.',
             },
           ],
         },
@@ -632,7 +632,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '3. Deduce root-of-unity collapse and shifted-power divisibility in part (b)',
           lines: [
             {
-              math: '\\alpha^a = \\alpha^b = 1 \\implies \\alpha^g - 1 = U(\\alpha)(\\alpha^a - 1) + V(\\alpha)(\\alpha^b - 1) = 0 \\implies \\alpha^g = 1',
+              math: '\\alpha^a = \\alpha^b = 1 \\implies \\alpha^{\\gcd(a,b)} - 1 = U(\\alpha)(\\alpha^a - 1) + V(\\alpha)(\\alpha^b - 1) = 0 \\implies \\alpha^{\\gcd(a,b)} = 1',
               reason: 'Evaluating the polynomial Bézout identity at $X = \\alpha$ annihilates the left-hand side directly.',
             },
             {
@@ -649,7 +649,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-lem1020-integer',
         label: 'Why $U, V$ stay in $\\mathbb{Z}[X]$:',
         prompt: 'Theorem 10.23 generally requires a positive integer scaling constant $C > 1$ in $A_0 F + B_0 G = C \\cdot D$. Why did Lemma 10.20 achieve $C = 1$ in $\\mathbb{Z}[X]$ for every $a, b \\ge 1$?',
-        answer: 'Every divisor encountered along the Euclidean chain has the form $X^d - 1$, which is monic. By Theorem 10.2(b), every quotient $Q_k$ lies in $\\mathbb{Z}[X]$ with no denominators to clear, so back-substitution preserves integer coefficients and $C = 1$.',
+        answer: 'Every divisor encountered along the Euclidean chain has the form $X^d - 1$, which is monic. By Theorem 10.2(b), every quotient lies in $\\mathbb{Z}[X]$ with no denominators to clear, so back-substitution preserves integer coefficients and $C = 1$.',
       },
     ],
     thinkPrompt: {
@@ -661,7 +661,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '10/thm-10.4': {
     intuition: {
       kind: 'key-tip',
-      text: 'Evaluating an integer polynomial $P \\in \\mathbb{Z}[X]$ uses only addition and multiplication by integers, both of which preserve congruences modulo every divisor of $a - b$. Algebraically, subtracting $P(a) - P(b)$ cancels $a_0$ and exposes an explicit factor $(a - b)$ in every power difference $a^k - b^k$, turning every pair of integer values into a divisibility constraint.',
+      text: 'Evaluating an integer polynomial $P \\in \\mathbb{Z}[X]$ uses only addition and multiplication by integers, both of which preserve congruences modulo every divisor of $a - b$. Algebraically, subtracting $P(a) - P(b)$ cancels the constant term and exposes an explicit factor $(a - b)$ in every positive power difference of $a$ and $b$, turning every pair of integer values into a divisibility constraint.',
     },
     statementFlow: {
       label: 'Master Polynomial Divisibility Law (Thm 10.4):',
@@ -687,7 +687,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
-      caption: 'Given evaluations $P(a_1) = b_1, \\dots, P(a_k) = b_k$, immediately write $(a_i - a_j) \\mid (b_i - b_j)$ for all pairs $i < j$, and combine congruences on any unknown $P(n)$ via $\\operatorname{lcm}$.',
+      caption: 'Given multiple integer evaluations of $P \\in \\mathbb{Z}[X]$, pair any two inputs $(a, b)$ to write $(a - b) \\mid (P(a) - P(b))$, and combine congruences on any target evaluation modulo the $\\operatorname{lcm}$ of the moduli $m$.',
     },
     visualLab: {
       kind: 'parallel-table',
@@ -739,19 +739,19 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Expand $P(a) - P(b)$ and factor $(a - b)$ from every positive power difference',
-          whyMove: 'Subtracting $P(a) - P(b)$ eliminates the constant term $a_0$, leaving only differences $a^k - b^k$ ($k \\ge 1$), each of which carries an explicit factor $(a - b)$.',
+          whyMove: 'Subtracting $P(a) - P(b)$ eliminates the constant term $c_0$, leaving only differences $a^k - b^k$ ($k \\ge 1$), each of which carries an explicit factor $(a - b)$.',
           lines: [
             {
-              math: 'P(X) = \\sum_{k=0}^{n} a_k X^k \\; (a_k \\in \\mathbb{Z}) \\implies P(a) - P(b) = \\sum_{k=1}^{n} a_k (a^k - b^k)',
-              reason: 'The $k = 0$ terms $a_0 - a_0 = 0$ cancel immediately, leaving terms indexed by $k = 1, \\dots, n$.',
+              math: 'P(X) = \\sum_{k=0}^{\\deg P} c_k X^k \\; (c_k \\in \\mathbb{Z}) \\implies P(a) - P(b) = \\sum_{k=1}^{\\deg P} c_k (a^k - b^k)',
+              reason: 'The $k = 0$ terms $c_0 - c_0 = 0$ cancel immediately, leaving terms indexed by $k = 1, \\dots, \\deg P$.',
             },
             {
-              math: 'a^k - b^k = (a - b) \\sum_{j=0}^{k-1} a^{k-1-j} b^j \\qquad (\\forall\\, k \\ge 1)',
-              reason: 'Expanding the right-hand side telescopes all intermediate terms $a^{k-1-j} b^{j+1}$, leaving $a^k - b^k$.',
+              math: 'a^k - b^k = (a - b)\\bigl(a^{k-1} + a^{k-2}b + \\dots + a b^{k-2} + b^{k-1}\\bigr) \\qquad (\\forall\\, k \\ge 1)',
+              reason: 'Expanding the right-hand side telescopes all intermediate terms, leaving $a^k - b^k$.',
             },
             {
-              math: 'P(a) - P(b) = (a - b) \\sum_{k=1}^{n} a_k \\sum_{j=0}^{k-1} a^{k-1-j} b^j = (a - b) M, \\qquad M \\in \\mathbb{Z}',
-              reason: 'Because every coefficient $a_k$ and every monomial $a^{k-1-j} b^j$ is an integer, the double sum $M$ lies in $\\mathbb{Z}$, proving $(a - b) \\mid (P(a) - P(b))$.',
+              math: 'P(a) - P(b) = (a - b) \\sum_{k=1}^{\\deg P} c_k \\bigl(a^{k-1} + a^{k-2}b + \\dots + b^{k-1}\\bigr) \\implies (a - b) \\mid \\bigl(P(a) - P(b)\\bigr)',
+              reason: 'Because every coefficient $c_k$ and every product of powers of $a$ and $b$ is an integer, the weighted sum lies in $\\mathbb{Z}$.',
               highlight: true,
             },
           ],
@@ -885,7 +885,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'P\\!\\left(\\frac{u}{v}\\right) = 0 \\xrightarrow{\\times v^n} a_n u^n + a_{n-1} u^{n-1} v + \\dots + a_1 u v^{n-1} + a_0 v^n = 0',
-              reason: 'Every term on the left is now an integer because $u, v, a_i \\in \\mathbb{Z}$ and $v \\ge 1$.',
+              reason: 'Every term on the left is now an integer because $u, v, a_0, \\dots, a_n \\in \\mathbb{Z}$ and $v \\ge 1$.',
             },
             {
               math: 'u\\bigl(a_n u^{n-1} + \\dots + a_1 v^{n-1}\\bigr) = -a_0 v^n \\implies u \\mid a_0 v^n; \\qquad v\\bigl(a_{n-1} u^{n-1} + \\dots + a_0 v^{n-1}\\bigr) = -a_n u^n \\implies v \\mid a_n u^n',
@@ -900,15 +900,15 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Prove integer-step divisibility $(vm - u) \\mid P(m)$ for every $m \\in \\mathbb{Z}$',
-          whyMove: 'Compute $v^n P(m) = v^n(P(m) - P(u/v))$ so each power difference $(vm)^k - u^k$ reveals an integer factor $(vm - u)$, then strip $v^n$ via coprimality.',
+          whyMove: 'Compute $v^n P(m) = v^n(P(m) - P(u/v))$ so each power difference $(vm)^n - u^n, \\dots, vm - u$ reveals an integer factor $(vm - u)$, then strip $v^n$ via coprimality.',
           lines: [
             {
-              math: 'v^n P(m) = v^n\\!\\left(P(m) - P\\!\\left(\\frac{u}{v}\\right)\\right) = \\sum_{k=1}^{n} a_k v^{n-k} \\bigl((vm)^k - u^k\\bigr)',
-              reason: 'Subtracting $P(u/v) = 0$ removes $a_0$, and multiplying each $m^k - (u/v)^k$ by $v^n$ yields $v^{n-k}((vm)^k - u^k) \\in \\mathbb{Z}$.',
+              math: 'v^n P(m) = v^n\\!\\left(P(m) - P\\!\\left(\\frac{u}{v}\\right)\\right) = a_n\\bigl((vm)^n - u^n\\bigr) + a_{n-1} v\\bigl((vm)^{n-1} - u^{n-1}\\bigr) + \\dots + a_1 v^{n-1}(vm - u)',
+              reason: 'Subtracting $P(u/v) = 0$ removes $a_0$, and multiplying each power difference by $v^n$ clears every denominator inside $\\mathbb{Z}$.',
             },
             {
-              math: '(vm - u) \\mid \\bigl((vm)^k - u^k\\bigr) \\; (\\forall\\, k \\ge 1) \\implies (vm - u) \\mid v^n P(m)',
-              reason: 'Each summand is an integer multiple of $(vm - u)$, so $(vm - u)$ divides the entire integer sum $v^n P(m)$.',
+              math: '(vm - u) \\mid \\bigl((vm)^n - u^n\\bigr), \\dots, (vm - u) \\implies (vm - u) \\mid v^n P(m)',
+              reason: 'Every summand is an integer multiple of $(vm - u)$, so $(vm - u)$ divides the entire integer sum $v^n P(m)$.',
             },
             {
               math: '\\gcd(vm - u, v) = \\gcd(u, v) = 1 \\implies \\gcd(vm - u, v^n) = 1 \\xRightarrow{\\text{Thm 1.8}} (vm - u) \\mid P(m)',
@@ -950,7 +950,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '10/thm-10.7': {
     intuition: {
       kind: 'basic',
-      text: 'Upgrading Chapter 9’s primitive-root lemma (Lem 9.7) to the full polynomial ring $\\mathbb{F}_p[X]$: because $p$ is prime, $\\mathbb{F}_p$ is a field with no zero divisors, so each root modulo $p$ peels off a linear factor $(X - r)$ while keeping the leading coefficient nonzero mod $p$. Its contrapositive is equally powerful: more than $d$ roots modulo $p$ forces $p$ to divide every coefficient of $P$.',
+      text: 'Upgrading Chapter 9’s primitive-root lemma (Lem 9.7) to the full polynomial ring $\\mathbb{F}_p[X]$: because $p$ is prime, $\\mathbb{F}_p$ is a field with no zero divisors, so each root $x_1$ modulo $p$ peels off a linear factor $(X - x_1)$ while keeping the leading coefficient nonzero mod $p$. Its contrapositive is equally powerful: more than $d$ roots modulo $p$ forces $p$ to divide every coefficient of $P$.',
     },
     statementFlow: {
       label: 'Lagrange’s Root-Count Bound (Thm 10.7):',
@@ -973,7 +973,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: '\\deg P \\le d \\;\\land\\; > d \\text{ roots mod } p', tone: 'gold' },
             { type: 'connector', text: 'implies', tone: 'accent' },
-            { type: 'pill', math: 'p \\mid a_i \\;\\text{ for all }\\; 0 \\le i \\le d', tone: 'violet' },
+            { type: 'pill', math: 'p \\mid a_0, a_1, \\dots, a_d', tone: 'violet' },
           ],
         },
       ],
@@ -995,7 +995,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     example: {
       heading: 'Contrast $X^2 - 4 \\equiv 0$ mod $11$ vs. mod $15$, and apply the contrapositive to a cubic mod $11$:',
-      setupMath: '\\text{(1) } X^2 - 4 \\equiv 0 \\pmod{11} \\text{ vs. } \\pmod{15}; \\qquad \\text{(2) } P(X) = c_3 X^3 + c_2 X^2 + c_1 X + c_0 \\in \\mathbb{Z}[X]',
+      setupMath: '\\text{(1) } X^2 - 4 \\equiv 0 \\pmod{11} \\text{ vs. } \\pmod{15}; \\qquad \\text{(2) } P(X) = a_3 X^3 + a_2 X^2 + a_1 X + a_0 \\in \\mathbb{Z}[X]',
       branches: [
         {
           pillMath: '\\bmod 11:\\; (X - 2)(X + 2) \\equiv 0 \\implies X \\in \\{2, 9\\} \\;(2 \\text{ roots}); \\qquad \\bmod 15:\\; X \\in \\{2, 7, 8, 13\\} \\;(4 > 2 \\text{ roots})',
@@ -1003,14 +1003,14 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           label: 'by CRT, $X \\equiv \\pm 2 \\pmod{3}$ and $X \\equiv \\pm 2 \\pmod{5}$ recombine into $2 \\cdot 2 = 4$ roots modulo $15$',
         },
         {
-          pillMath: 'P(0) \\equiv P(1) \\equiv P(2) \\equiv P(3) \\equiv 0 \\pmod{11} \\; (4 > 3 \\text{ roots}) \\implies 11 \\mid c_3, c_2, c_1, c_0',
+          pillMath: 'P(0) \\equiv P(1) \\equiv P(2) \\equiv P(3) \\equiv 0 \\pmod{11} \\; (4 > 3 \\text{ roots}) \\implies 11 \\mid a_3, a_2, a_1, a_0',
           pillTone: 'green',
           label: 'four incongruent roots modulo prime $11$ exceed formal degree $3$, forcing $\\overline{P} \\equiv 0$ in $\\mathbb{F}_{11}[X]$',
         },
       ],
       conclusion: {
         connector: 'illustrate',
-        pillMath: 'p \\text{ prime} \\implies \\le d \\text{ roots}, \\qquad > d \\text{ roots mod } p \\implies p \\mid \\text{all } c_i',
+        pillMath: 'p \\text{ prime} \\implies \\le d \\text{ roots}, \\qquad > d \\text{ roots mod } p \\implies p \\mid a_0, \\dots, a_d',
         pillTone: 'blue',
       },
       interactiveCheck: {
@@ -1038,11 +1038,11 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '2. Peel one root $r$ modulo $p$ using Theorem 10.3(a) for $d \\ge 1$',
-          whyMove: 'If no root exists modulo $p$, $0 \\le d$ holds at once; otherwise pick a root $r$ and divide $P(X)$ by monic $X - r$ in $\\mathbb{Z}[X]$ to drop the degree to $d - 1$.',
+          heading: '2. Peel one root $x_1$ modulo $p$ using Theorem 10.3(a) for $d \\ge 1$',
+          whyMove: 'If no root exists modulo $p$, $0 \\le d$ holds at once; otherwise pick a root $x_1$ and divide $P(X)$ by monic $X - x_1$ in $\\mathbb{Z}[X]$ to drop the degree to $d - 1$.',
           lines: [
             {
-              math: 'P(r) \\equiv 0 \\pmod{p} \\implies P(X) = (X - r)Q(X) + P(r) \\equiv (X - r)Q(X) \\pmod{p}',
+              math: 'P(x_1) \\equiv 0 \\pmod{p} \\implies P(X) = (X - x_1)Q(X) + P(x_1) \\equiv (X - x_1)Q(X) \\pmod{p}',
               reason: 'By Theorem 10.3(a), $Q \\in \\mathbb{Z}[X]$ has degree $d - 1$ and the exact same leading coefficient $a_d$ as $P$.',
             },
             {
@@ -1054,15 +1054,15 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '3. Use primality of $p$ to pass every other root to $Q$',
-          whyMove: 'Show that any root $s \\not\\equiv r \\pmod{p}$ cannot come from $(s - r)$, forcing $Q(s) \\equiv 0 \\pmod{p}$ via Euclid’s Lemma.',
+          whyMove: 'Show that any root $x_2 \\not\\equiv x_1 \\pmod{p}$ cannot come from $(x_2 - x_1)$, forcing $Q(x_2) \\equiv 0 \\pmod{p}$ via Euclid’s Lemma.',
           lines: [
             {
-              math: 'P(s) \\equiv 0 \\pmod{p} \\;\\land\\; s \\not\\equiv r \\pmod{p} \\implies p \\mid (s - r)Q(s) \\;\\land\\; p \\nmid (s - r)',
-              reason: 'Because $r$ and $s$ are incongruent modulo $p$, the prime $p$ does not divide the factor $s - r$.',
+              math: 'P(x_2) \\equiv 0 \\pmod{p} \\;\\land\\; x_2 \\not\\equiv x_1 \\pmod{p} \\implies p \\mid (x_2 - x_1)Q(x_2) \\;\\land\\; p \\nmid (x_2 - x_1)',
+              reason: 'Because $x_1$ and $x_2$ are incongruent modulo $p$, the prime $p$ does not divide the factor $x_2 - x_1$.',
             },
             {
-              math: 'p \\text{ prime} \\xRightarrow{\\text{Thm 1.8}} p \\mid Q(s) \\implies Q(s) \\equiv 0 \\pmod{p}',
-              reason: 'Euclid’s Lemma forces every root of $P$ distinct from $r$ modulo $p$ to be a root of $Q$ modulo $p$.',
+              math: 'p \\text{ prime} \\xRightarrow{\\text{Thm 1.8}} p \\mid Q(x_2) \\implies Q(x_2) \\equiv 0 \\pmod{p}',
+              reason: 'Euclid’s Lemma forces every root of $P$ distinct from $x_1$ modulo $p$ to be a root of $Q$ modulo $p$.',
               highlight: true,
             },
             {
@@ -1199,16 +1199,16 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Subtract the two monic degree-$p$ polynomials so the $X^p$ terms cancel, dropping the degree below the number of roots $p$ supplied by Fermat’s Little Theorem.',
           lines: [
             {
-              math: 'D(X) := (X^p - X) - \\prod_{a=0}^{p-1}(X - a) \\in \\mathbb{F}_p[X] \\implies \\deg D \\le p - 1',
+              math: '\\deg\\!\\left((X^p - X) - \\prod_{a=0}^{p-1}(X - a)\\right) \\le p - 1 \\quad \\text{in } \\mathbb{F}_p[X]',
               reason: 'Both polynomials are monic of degree $p$, so their leading terms $X^p$ cancel in the difference.',
             },
             {
-              math: '\\forall\\, b \\in \\mathbb{F}_p:\\; b^p - b \\equiv 0 \\pmod{p} \\;\\land\\; \\prod_{a=0}^{p-1}(b - a) = 0 \\implies D(b) = 0',
-              reason: 'Fermat’s Little Theorem makes every $b \\in \\mathbb{F}_p$ a root of $X^p - X$, and the factor $(b - b)$ annihilates the product.',
+              math: '\\forall\\, a_0 \\in \\mathbb{F}_p:\\; a_0^p - a_0 \\equiv 0 \\pmod{p} \\;\\land\\; \\prod_{a=0}^{p-1}(a_0 - a) = 0',
+              reason: 'Fermat’s Little Theorem makes every $a_0 \\in \\mathbb{F}_p$ a root of $X^p - X$, and the factor $(a_0 - a_0)$ annihilates the product.',
             },
             {
-              math: '\\#\\text{roots}(D) = p > p - 1 \\ge \\deg D \\xRightarrow{\\text{Thm 10.7}} D(X) \\equiv 0 \\implies X^p - X = \\prod_{a=0}^{p-1}(X - a)',
-              reason: 'Lagrange’s Theorem forces $D$ to be the zero polynomial in $\\mathbb{F}_p[X]$; canceling $X$ in the integral domain $\\mathbb{F}_p[X]$ yields $X^{p-1} - 1 = \\prod_{a=1}^{p-1}(X - a)$.',
+              math: 'p > p - 1 \\xRightarrow{\\text{Thm 10.7}} (X^p - X) - \\prod_{a=0}^{p-1}(X - a) \\equiv 0 \\implies X^p - X = \\prod_{a=0}^{p-1}(X - a)',
+              reason: 'Lagrange’s Theorem forces the difference to be the zero polynomial in $\\mathbb{F}_p[X]$; canceling $X$ in the integral domain $\\mathbb{F}_p[X]$ yields $X^{p-1} - 1 = \\prod_{a=1}^{p-1}(X - a)$.',
               highlight: true,
             },
           ],
@@ -1287,7 +1287,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: '(\\Delta P)(X) := P(X + 1) - P(X)', tone: 'blue' },
             { type: 'connector', text: '→', tone: 'accent' },
-            { type: 'pill', math: '(\\Delta^k P)(X) = \\sum_{j=0}^{k} (-1)^{k-j}\\binom{k}{j} P(X + j)', tone: 'violet' },
+            { type: 'pill', math: '\\Delta^0 P := P,\\quad \\Delta^k P := \\Delta(\\Delta^{k-1} P) \\; (k \\ge 1)', tone: 'violet' },
           ],
         },
         {
@@ -1349,20 +1349,20 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     },
     proof: {
-      eyebrow: 'Binomial Theorem + Commuting Shift Operators $\\Delta = E - I$',
+      eyebrow: 'Binomial Theorem + Induction with Pascal’s Identity',
       title: 'Proof of the Degree Drop, $d!\\, a_d$ Constant Law, and Alternating Sum Formula',
       tone: 'blue',
       steps: [
         {
-          heading: '1. Compute $\\Delta(X^m)$ via the Binomial Theorem to prove $\\deg(\\Delta P) = d - 1$',
-          whyMove: 'By linearity of $\\Delta$, tracking how $\\Delta$ acts on each monomial $X^m$ exposes the exact new leading term $d\\, a_d X^{d-1}$.',
+          heading: '1. Compute $\\Delta(X^j)$ via the Binomial Theorem to prove $\\deg(\\Delta P) = d - 1$',
+          whyMove: 'By linearity of $\\Delta$, tracking how $\\Delta$ acts on each monomial $X^j$ exposes the exact new leading term $d\\, a_d X^{d-1}$.',
           lines: [
             {
-              math: '\\Delta(X^m) = (X + 1)^m - X^m = m X^{m-1} + \\sum_{j=0}^{m-2} \\binom{m}{j} X^j \\qquad (m \\ge 1), \\qquad \\Delta(1) = 0',
-              reason: 'The highest powers $X^m - X^m$ cancel, leaving leading term $m X^{m-1}$ of degree $m - 1$.',
+              math: '\\Delta(X^j) = (X + 1)^j - X^j = j X^{j-1} + \\binom{j}{2} X^{j-2} + \\dots + 1 \\qquad (j \\ge 1), \\qquad \\Delta(1) = 0',
+              reason: 'The highest powers $X^j - X^j$ cancel, leaving leading term $j X^{j-1}$ of degree $j - 1$.',
             },
             {
-              math: '\\Delta P(X) = \\sum_{m=1}^{d} a_m \\Delta(X^m) = (d\\, a_d) X^{d-1} + (\\text{terms of degree } \\le d - 2)',
+              math: '\\Delta P(X) = \\sum_{j=1}^{d} a_j \\Delta(X^j) = (d\\, a_d) X^{d-1} + (\\text{terms of degree } \\le d - 2)',
               reason: 'Since $d \\ge 1$ and $a_d \\neq 0$ in the characteristic-$0$ field $\\mathbb{Q}$, $d\\, a_d \\neq 0$, proving $\\deg(\\Delta P) = d - 1$ with leading coefficient $d\\, a_d$.',
               highlight: true,
             },
@@ -1384,16 +1384,16 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '3. Derive the closed-form alternating sum via commuting operators $\\Delta = E - I$',
-          whyMove: 'Define the shift operator $(EP)(X) := P(X + 1)$ and identity $I$; because $E$ and $I$ commute, the Binomial Theorem expands $(E - I)^k$ directly.',
+          heading: '3. Derive the closed-form alternating sum by induction on $k$',
+          whyMove: 'Apply $(\\Delta^{k+1} P)(X) = (\\Delta^k P)(X + 1) - (\\Delta^k P)(X)$ to the inductive sum and merge matching shifts $P(X + j)$ using Pascal’s identity.',
           lines: [
             {
-              math: '(EP)(X) := P(X + 1),\\; (E^j P)(X) = P(X + j),\\; \\Delta = E - I \\;\\land\\; EI = IE',
-              reason: 'Shifting by $1$ repeated $j$ times shifts the argument by $j$, and $E$ commutes with the identity operator $I$.',
+              math: 'k = 0:\\quad (\\Delta^0 P)(X) = P(X) = (-1)^0 \\binom{0}{0} P(X + 0)',
+              reason: 'The base case $k = 0$ holds immediately by definition of $\\Delta^0 P = P$.',
             },
             {
-              math: '(\\Delta^k P)(X) = (E - I)^k P(X) = \\sum_{j=0}^{k} (-1)^{k-j}\\binom{k}{j} (E^j P)(X) = \\sum_{j=0}^{k} (-1)^{k-j}\\binom{k}{j} P(X + j)',
-              reason: 'Expanding $(E - I)^k$ by the Binomial Theorem produces the explicit alternating sum for every $k \\ge 0$.',
+              math: '(\\Delta^{k+1} P)(X) = \\sum_{j=0}^{k} (-1)^{k-j}\\binom{k}{j} P(X + j + 1) - \\sum_{j=0}^{k} (-1)^{k-j}\\binom{k}{j} P(X + j) = \\sum_{j=0}^{k+1} (-1)^{k+1-j}\\binom{k + 1}{j} P(X + j)',
+              reason: 'Re-indexing the first sum and applying $\\binom{k}{j - 1} + \\binom{k}{j} = \\binom{k + 1}{j}$ proves the closed-form alternating sum for every $k \\ge 0$.',
               highlight: true,
             },
           ],
@@ -1417,7 +1417,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '10/thm-10.12': {
     intuition: {
       kind: 'key-tip',
-      text: 'Just as Euclid manufactured $p_1 \\cdots p_r + 1$ to escape any finite list of primes, Schur evaluates $P(cmM)$ where $c = P(0) \\neq 0$ and $M = p_1 \\cdots p_r$. Dividing out $c$ leaves an integer $N_m = 1 + mM\\, Q(cmM)$ congruent to $1 \\pmod{M}$, and non-constancy drives $|N_m| \\to \\infty$ past $1$, forcing a prime factor outside $\\{p_1, \\dots, p_r\\}$.',
+      text: 'Just as Euclid manufactured one plus the product of a finite prime list to escape it, Schur evaluates $P$ at multiples of $P(0)$ times the product of any putative finite prime list in $\\mathcal{P}(P)$. Dividing out $P(0)$ leaves an integer congruent to $1$ modulo every listed prime, and non-constancy drives its absolute value past $1$, forcing a new prime divisor $p \\in \\mathcal{P}(P)$ outside the list.',
     },
     statementFlow: {
       label: 'Schur’s Theorem (Thm 10.12):',
@@ -1450,27 +1450,27 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
-      caption: 'Handle $P(0) = 0$ directly ($p \\mid P(p)$ for all large primes $p$), or shift to any non-root anchor $a$ with $c = P(a) \\neq 0$.',
+      caption: 'Handle $P(0) = 0$ directly ($p \\mid P(p)$ for all large primes $p$), or shift to any integer $n$ with $P(n) \\neq 0$.',
     },
     visualLab: {
       kind: 'step-ladder',
-      heading: 'Harvesting new primes from $P(X) = X^2 + 2X + 4$ outside $S = \\{2, 3, 7\\}$ ($M = 42$)',
-      caption: 'Evaluating at $X = c m M = 4 \\cdot 1 \\cdot 42 = 168$ strips out $c = 4$ and leaves $N_1 \\equiv 1 \\pmod{42}$ strictly greater than $1$.',
+      heading: 'Harvesting new primes from $P(X) = X^2 + 2X + 4$ outside $\\{2, 3, 7\\}$ ($M = 42$)',
+      caption: 'Evaluating at $X = n P(0) M = 1 \\cdot 4 \\cdot 42 = 168$ strips out $P(0) = 4$ and leaves $P(168)/4 = 7141 \\equiv 1 \\pmod{42}$ strictly greater than $1$.',
       arrowLabel: 'next step',
       nodes: [
         {
-          math: 'c = P(0) = 4,\\; M = 2 \\cdot 3 \\cdot 7 = 42',
-          sublabel: 'forbid $S = \\{2, 3, 7\\}$',
+          math: 'P(0) = 4,\\; M = 2 \\cdot 3 \\cdot 7 = 42',
+          sublabel: 'forbid $\\{2, 3, 7\\}$',
           tone: 'blue',
         },
         {
-          math: 'X = c \\cdot 1 \\cdot M = 168',
-          sublabel: 'choose $m = 1$',
+          math: 'X = 1 \\cdot P(0) M = 168',
+          sublabel: 'choose $n = 1$',
           tone: 'violet',
         },
         {
           math: 'P(168) = 4(7056 + 84 + 1) = 4 \\cdot 7141',
-          sublabel: '$N_1 = 7141 \\equiv 1 \\pmod{42}$',
+          sublabel: '$P(168)/4 = 7141 \\equiv 1 \\pmod{42}$',
           tone: 'gold',
         },
         {
@@ -1483,12 +1483,12 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     example: {
       heading: 'Compare Schur’s $P(0) \\neq 0$ construction against the $P(0) = 0$ shortcut:',
-      setupMath: '\\text{(1) } P_1(X) = X^2 + 3X + 5 \\; (c = 5,\\; S = \\{2, 5, 7\\},\\; M = 70); \\qquad \\text{(2) } P_2(X) = X^2 - 4X',
+      setupMath: '\\text{(1) } P_1(X) = X^2 + 3X + 5 \\; (P_1(0) = 5,\\; M = 2 \\cdot 5 \\cdot 7 = 70); \\qquad \\text{(2) } P_2(X) = X^2 - 4X',
       branches: [
         {
-          pillMath: 'P_1(5 \\cdot 1 \\cdot 70) = P_1(350) = 5(24500 + 210 + 1) = 5 \\cdot 24711, \\qquad 24711 = 3 \\cdot 8237',
+          pillMath: 'P_1(1 \\cdot 5 \\cdot 70) = P_1(350) = 5(24500 + 210 + 1) = 5 \\cdot 24711, \\qquad 24711 = 3 \\cdot 8237',
           pillTone: 'blue',
-          label: 'here $N_1 = 24711 \\equiv 1 \\pmod{70}$ avoids $2, 5, 7$ and yields two new primes $3$ and $8237$ dividing $P_1(350)$',
+          label: 'here $P_1(350)/5 = 24711 \\equiv 1 \\pmod{70}$ avoids $2, 5, 7$ and yields two new primes $3$ and $8237$ dividing $P_1(350)$',
         },
         {
           pillMath: 'P_2(0) = 0 \\implies P_2(X) = X(X - 4) \\implies p \\mid P_2(p) = p(p - 4) \\neq 0 \\quad (\\forall\\, \\text{prime } p \\ge 5)',
@@ -1502,64 +1502,64 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         pillTone: 'green',
       },
       interactiveCheck: {
-        promptText: 'Apply Schur’s formula $N_m = P(cmM)/c$ to $P(X) = X^2 + 3$ ($c = 3$) with forbidden set $S = \\{2, 3\\}$ ($M = 6$) at $m = 1$. Compute the integer $N_1 = P(18)/3$:',
-        inputPrefix: '$N_1 =$',
+        promptText: 'Apply Schur’s cofactor $P(n P(0) M)/P(0)$ to $P(X) = X^2 + 3$ ($P(0) = 3$) with forbidden primes $\\{2, 3\\}$ ($M = 6$) at $n = 1$. Compute the integer $P(18)/3$:',
+        inputPrefix: '$P(18)/3 =$',
         acceptedAnswers: ['109'],
-        correctFeedback: 'Correct: $P(18) = 18^2 + 3 = 327$, so $N_1 = 327 / 3 = 109$, which is prime, congruent to $1 \\pmod{6}$, and outside $\\{2, 3\\}$.',
-        wrongFeedback: 'Compute $P(3 \\cdot 1 \\cdot 6) = P(18) = 18^2 + 3$, then divide by $c = 3$.',
-        revealAnswer: 'Answer: $109$. Since $P(18) = 324 + 3 = 327 = 3 \\cdot 109$, we get $N_1 = 109 \\equiv 1 \\pmod{6}$.',
+        correctFeedback: 'Correct: $P(18) = 18^2 + 3 = 327$, so $P(18)/3 = 327 / 3 = 109$, which is prime, congruent to $1 \\pmod{6}$, and outside $\\{2, 3\\}$.',
+        wrongFeedback: 'Compute $P(1 \\cdot 3 \\cdot 6) = P(18) = 18^2 + 3$, then divide by $P(0) = 3$.',
+        revealAnswer: 'Answer: $109$. Since $P(18) = 324 + 3 = 327 = 3 \\cdot 109$, we get $P(18)/3 = 109 \\equiv 1 \\pmod{6}$.',
       },
     },
     proof: {
-      eyebrow: 'Constant-Term Factorization + Unbounded Growth $|P(x)| \\to \\infty$',
+      eyebrow: 'Constant-Term Factorization + Unbounded Growth $|P(n)| \\to \\infty$',
       title: 'Proof of Schur’s Theorem (1912)',
       tone: 'blue',
       steps: [
         {
           heading: '1. Dispose of the $P(0) = 0$ case immediately',
-          whyMove: 'Separate $P(0) = 0$ before dividing by $c = P(0)$, since dividing by $0$ is illegal and $P(0) = 0$ already factors out $X$.',
+          whyMove: 'Separate $P(0) = 0$ before dividing by $P(0)$, since dividing by $0$ is illegal and $P(0) = 0$ already factors out $X$.',
           lines: [
             {
               math: 'P(0) = 0 \\xRightarrow{\\text{Thm 10.3(b)}} P(X) = X Q(X) \\quad (Q \\in \\mathbb{Z}[X] \\setminus \\{0\\})',
               reason: 'By the Factor Theorem in $\\mathbb{Z}[X]$, vanishing at $0$ pulls out a factor of $X$.',
             },
             {
-              math: '\\#\\{x \\in \\mathbb{Z} : P(x) = 0\\} \\le \\deg P < \\infty \\implies \\exists\\, B \\text{ s.t. } \\forall\\, p > B:\\; P(p) \\neq 0 \\;\\land\\; p \\mid P(p)',
+              math: '\\#\\{n \\in \\mathbb{Z} : P(n) = 0\\} \\le \\deg P < \\infty \\implies \\text{for every sufficiently large prime } p:\\; P(p) \\neq 0 \\;\\land\\; p \\mid P(p)',
               reason: 'Since $P$ is non-constant, it has only finitely many roots (Thm 10.3(c)), so every prime $p$ above the largest root belongs to $\\mathcal{P}(P)$, making $\\mathcal{P}(P)$ infinite.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '2. Assume $\\mathcal{P}(P)$ is finite when $c := P(0) \\neq 0$ and scale out $c$',
-          whyMove: 'Substitute $X = cmM$ where $M$ is the product of all primes in $\\mathcal{P}(P)$: every non-constant term carries a factor $cmM$, allowing $c$ to factor out cleanly.',
+          heading: '2. Assume $\\mathcal{P}(P)$ is finite when $P(0) \\neq 0$ and scale out $P(0)$',
+          whyMove: 'Substitute $X = n P(0) M$ where $M$ is the product of all primes in $\\mathcal{P}(P)$: every non-constant term carries a factor $n P(0) M$, allowing $P(0)$ to factor out cleanly.',
           lines: [
             {
-              math: '\\text{Suppose } \\mathcal{P}(P) = \\{p_1, \\dots, p_r\\}, \\quad M := \\prod_{i=1}^{r} p_i \\; (M := 1 \\text{ if } r = 0), \\quad P(X) = c + X Q(X)',
-              reason: 'Separate the nonzero constant term $c = P(0)$ from the remaining terms $XQ(X)$ with $Q \\in \\mathbb{Z}[X]$ nonzero.',
+              math: '\\text{Suppose } \\mathcal{P}(P) = \\{p_1, \\dots, p_r\\}, \\quad M := p_1 p_2 \\cdots p_r \\; (M := 1 \\text{ if } r = 0), \\quad P(X) = P(0) + X Q(X)',
+              reason: 'Separate the nonzero constant term $P(0)$ from the remaining terms $XQ(X)$ with $Q \\in \\mathbb{Z}[X]$ nonzero.',
             },
             {
-              math: 'P(cmM) = c + cmM\\, Q(cmM) = c\\bigl(1 + mM\\, Q(cmM)\\bigr) =: c\\, N_m \\qquad (m \\in \\mathbb{Z}_{>0})',
-              reason: 'Pulling out $c$ defines the integer $N_m := 1 + mM\\, Q(cmM)$, which satisfies $N_m \\equiv 1 \\pmod{M}$ for every $m \\ge 1$.',
+              math: 'P\\bigl(n P(0) M\\bigr) = P(0)\\Bigl(1 + n M\\, Q\\bigl(n P(0) M\\bigr)\\Bigr) \\qquad (n \\in \\mathbb{Z}_{>0})',
+              reason: 'Pulling out $P(0)$ yields the integer cofactor $1 + n M\\, Q(n P(0) M)$, which is congruent to $1 \\pmod{M}$ for every $n \\ge 1$.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '3. Use non-constancy to force $|N_m| > 1$ and harvest a forbidden prime',
-          whyMove: 'Ensure $N_m \\notin \\{-1, 0, 1\\}$ by sending $m \\to \\infty$ so $N_m$ is guaranteed to possess a prime divisor $q$.',
+          heading: '3. Use non-constancy to force cofactor magnitude $> 1$ and harvest a forbidden prime',
+          whyMove: 'Send $n \\to \\infty$ so the integer cofactor $1 + n M\\, Q(n P(0) M)$ escapes $\\{-1, 0, 1\\}$ and is guaranteed to possess a prime divisor $p$.',
           lines: [
             {
-              math: '\\deg P \\ge 1 \\implies \\lim_{m \\to \\infty} |P(cmM)| = \\infty \\implies \\lim_{m \\to \\infty} |N_m| = \\lim_{m \\to \\infty} \\frac{|P(cmM)|}{|c|} = \\infty',
-              reason: 'Because $cM \\neq 0$ and the leading term of $P$ dominates as $|x| \\to \\infty$, there exists $m \\in \\mathbb{Z}_{>0}$ with $|N_m| > 1$.',
+              math: '\\deg P \\ge 1 \\implies \\lim_{n \\to \\infty} \\left|1 + n M\\, Q\\bigl(n P(0) M\\bigr)\\right| = \\lim_{n \\to \\infty} \\frac{|P(n P(0) M)|}{|P(0)|} = \\infty',
+              reason: 'Because $P(0)M \\neq 0$ and the leading term of $P$ dominates as $|n| \\to \\infty$, there exists $n \\in \\mathbb{Z}_{>0}$ with $|1 + n M\\, Q(n P(0) M)| > 1$.',
             },
             {
-              math: '|N_m| > 1 \\implies \\exists\\text{ prime } q \\mid N_m \\implies q \\mid c N_m = P(cmM) \\neq 0 \\implies q \\in \\mathcal{P}(P) \\implies q \\mid M',
-              reason: 'Every integer with absolute value $> 1$ has a prime divisor $q$, which divides the nonzero value $P(cmM)$ and thus lies in $\\mathcal{P}(P)$.',
+              math: '\\exists\\text{ prime } p \\mid \\Bigl(1 + n M\\, Q\\bigl(n P(0) M\\bigr)\\Bigr) \\implies p \\mid P\\bigl(n P(0) M\\bigr) \\neq 0 \\implies p \\in \\mathcal{P}(P) \\implies p \\mid M',
+              reason: 'Every integer with absolute value $> 1$ has a prime divisor $p$, which divides the nonzero value $P(n P(0) M)$ and thus lies in $\\mathcal{P}(P)$.',
             },
             {
-              math: 'N_m = 1 + mM\\, Q(cmM) \\equiv 1 \\pmod{M} \\;\\land\\; q \\mid M \\implies q \\mid 1 \\quad (\\bot)',
-              reason: 'Since $q$ divides both $N_m$ and $mM\\, Q(cmM)$, $q$ must divide $1$, contradicting the assumption that $\\mathcal{P}(P)$ is finite.',
+              math: '1 + n M\\, Q\\bigl(n P(0) M\\bigr) \\equiv 1 \\pmod{M} \\;\\land\\; p \\mid M \\implies p \\mid 1 \\quad (\\bot)',
+              reason: 'Since $p$ divides both $1 + n M\\, Q(n P(0) M)$ and $M$, $p$ must divide $1$, contradicting the assumption that $\\mathcal{P}(P)$ is finite.',
               highlight: true,
             },
           ],
@@ -1569,9 +1569,9 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     postProofQuestions: [
       {
         id: 'q1-thm1012-absgt1',
-        label: 'Why $|N_m| > 1$ must be proved explicitly:',
-        prompt: 'In Step 3, what could go wrong if we simply plugged in $m = 1$ without invoking $|N_m| \\to \\infty$?',
-        answer: 'At a small value like $m = 1$, we could land on $N_1 = \\pm 1$ (for instance, $P(X) = X - 1$ at $c = -1, M = 2, m = 1$ gives $P(-2) = -3$, while $P(X) = 1 - X$ with $M = 2, m = 1$ gives $N_1 = 1 - 2 = -1$, which has no prime divisors). Sending $m \\to \\infty$ guarantees $|N_m| > 1$ so a prime factor $q$ exists.',
+        label: 'Why magnitude $> 1$ must be proved explicitly:',
+        prompt: 'In Step 3, what could go wrong if we simply plugged in $n = 1$ without invoking $|P(n P(0) M)/P(0)| \\to \\infty$?',
+        answer: 'At a small value like $n = 1$, the cofactor $P(n P(0) M)/P(0)$ could land on $\\pm 1$ (for instance, $P(X) = 1 - X$ with $P(0) = 1, M = 2, n = 1$ gives $P(2)/1 = -1$, which has no prime divisors). Sending $n \\to \\infty$ guarantees magnitude $> 1$ so a prime factor $p$ exists.',
       },
     ],
     thinkPrompt: {
@@ -1583,7 +1583,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '10/thm-10.22': {
     intuition: {
       kind: 'basic',
-      text: 'The classic factorial block $n! + 2, \\dots, n! + n$ makes $n - 1$ consecutive integers composite, yet some entries (like $4! + 2 = 26 = 2 \\cdot 13$) stay squarefree. Assigning $n$ distinct primes $p_1, \\dots, p_n$ and solving the CRT system $x \\equiv -i \\pmod{p_i^k}$ forces each $x + i$ to carry a full $k$-th power $p_i^k$, producing infinitely many runs via $x = x_0 + tM$.',
+      text: 'The classic factorial block $n! + 2, \\dots, n! + n$ makes $n - 1$ consecutive integers composite, yet some entries (like $4! + 2 = 26 = 2 \\cdot 13$) stay squarefree. Choosing $n$ distinct primes and solving the simultaneous CRT congruences placing each of $x + 1, \\dots, x + n$ divisible by its own prime $k$-th power produces infinitely many arbitrarily large positive integers $x$ with full $k$-th-power divisibility across the run.',
     },
     statementFlow: {
       label: 'CRT Prime-Power Block Construction (Thm 10.22):',
@@ -1591,33 +1591,33 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       rows: [
         {
           badge: '(1)',
-          title: 'Disjoint Prime-Power Allocation',
+          title: 'Input Parameters',
           parts: [
-            { type: 'pill', math: 'p_1 < p_2 < \\dots < p_n \\text{ distinct primes}', tone: 'blue' },
+            { type: 'pill', math: 'n \\ge 1,\\; k \\ge 2', tone: 'blue' },
             { type: 'connector', text: '→', tone: 'accent' },
-            { type: 'pill', math: '\\gcd(p_i^k,\\, p_j^k) = 1 \\; (i \\neq j)', tone: 'violet' },
+            { type: 'pill', math: '\\text{infinitely many } x \\in \\mathbb{Z}_{>0}', tone: 'violet' },
           ],
         },
         {
           badge: '(2)',
-          title: 'Simultaneous CRT System',
+          title: 'Consecutive Block Property',
           highlight: true,
           parts: [
-            { type: 'pill', math: 'x \\equiv -i \\pmod{p_i^k} \\quad (1 \\le i \\le n)', tone: 'gold' },
-            { type: 'connector', text: 'via CRT →', tone: 'accent' },
-            { type: 'pill', math: 'x = x_0 + tM \\; (t \\ge 1,\\; M = \\prod_{i=1}^{n} p_i^k)', tone: 'green' },
+            { type: 'pill', math: 'x + 1,\\; x + 2,\\; \\dots,\\; x + n', tone: 'gold' },
+            { type: 'connector', text: '→', tone: 'accent' },
+            { type: 'pill', math: '\\text{each divisible by a prime } k\\text{-th power}', tone: 'green' },
           ],
         },
         {
           badge: '(3)',
-          title: 'Infinitely Many Non-$k$-th-Power-Free Runs',
+          title: 'Immediate Consequence',
           highlight: true,
           parts: [
-            { type: 'pill', math: 'p_i^k \\mid (x + i) \\;\\land\\; x + i > p_i^k \\ge 4 \\quad (1 \\le i \\le n)', tone: 'green' },
+            { type: 'pill', math: '\\text{all } n \\text{ consecutive integers are composite and non-}k\\text{-th-power-free}', tone: 'green' },
           ],
         },
       ],
-      caption: 'Pairwise coprimality of $p_1^k, \\dots, p_n^k$ comes strictly from choosing $n$ distinct primes; never reuse a prime across two offsets.',
+      caption: 'Unlike the factorial block $n! + 2, \\dots, n! + n$, CRT assigns $n$ pairwise coprime prime $k$-th powers across the offsets $1, \\dots, n$.',
     },
     visualLab: {
       kind: 'factor-overlap',
@@ -1699,12 +1699,12 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'To invoke the Chinese Remainder Theorem on $n$ simultaneous congruences, the $n$ moduli must be pairwise coprime, which distinct primes guarantee.',
           lines: [
             {
-              math: 'p_1 < p_2 < \\dots < p_n \\text{ distinct primes (exist by Thm 2.4)}, \\qquad m_i := p_i^k \\; (1 \\le i \\le n)',
+              math: 'p_1 < p_2 < \\dots < p_n \\text{ distinct primes (exist by Thm 2.4)}',
               reason: 'Because infinitely many primes exist, we can pick $n$ distinct primes for any given $n \\ge 1$.',
             },
             {
-              math: 'i \\neq j \\implies p_i \\neq p_j \\implies \\gcd(p_i^k,\\, p_j^k) = 1, \\qquad M := \\prod_{i=1}^{n} p_i^k',
-              reason: 'Two powers of distinct primes share no common prime divisor, so the moduli $m_1, \\dots, m_n$ are pairwise coprime.',
+              math: 'i_1 \\neq i_2 \\implies p_{i_1} \\neq p_{i_2} \\implies \\gcd\\bigl(p_{i_1}^k,\\, p_{i_2}^k\\bigr) = 1',
+              reason: 'Two powers of distinct primes share no common prime divisor, so the moduli $p_1^k, \\dots, p_n^k$ are pairwise coprime.',
               highlight: true,
             },
           ],
@@ -1714,13 +1714,13 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Encode $p_i^k \\mid (x + i)$ as a linear congruence on the single unknown $x$ so CRT produces a full arithmetic progression of solutions.',
           lines: [
             {
-              math: '\\forall\\, i \\in \\{1, \\dots, n\\}:\\; x \\equiv -i \\pmod{p_i^k} \\xRightarrow{\\text{Thm 4.7}} \\exists!\\, x_0 \\in \\{0, 1, \\dots, M - 1\\} \\text{ solving all } n \\text{ congruences}',
-              reason: 'By the Chinese Remainder Theorem, the system has a unique solution modulo $M = \\prod_{i=1}^n p_i^k$.',
+              math: '\\forall\\, i \\in \\{1, \\dots, n\\}:\\; x \\equiv -i \\pmod{p_i^k} \\xRightarrow{\\text{Thm 4.7}} \\exists!\\, x_0 \\in \\Bigl\\{0, 1, \\dots, \\prod_{i=1}^{n} p_i^k - 1\\Bigr\\} \\text{ solving all } n \\text{ congruences}',
+              reason: 'By the Chinese Remainder Theorem, the system has a unique solution modulo $\\prod_{i=1}^n p_i^k$.',
               highlight: true,
             },
             {
-              math: 'x_t := x_0 + tM \\; (t \\in \\mathbb{Z}_{\\ge 1}) \\implies x_t + i \\equiv x_0 + i \\equiv -i + i = 0 \\pmod{p_i^k} \\implies p_i^k \\mid (x_t + i)',
-              reason: 'Shifting $x_0$ by any multiple of $M$ preserves every congruence modulo $p_i^k$, yielding infinitely many positive integers $x_t$.',
+              math: 'x_t := x_0 + t\\prod_{i=1}^{n} p_i^k \\; (t \\in \\mathbb{Z}_{\\ge 1}) \\implies x_t + i \\equiv x_0 + i \\equiv -i + i = 0 \\pmod{p_i^k} \\implies p_i^k \\mid (x_t + i)',
+              reason: 'Shifting $x_0$ by any multiple of $\\prod_{i=1}^n p_i^k$ preserves every congruence modulo $p_i^k$, yielding infinitely many positive integers $x_t$.',
             },
           ],
         },
@@ -1728,7 +1728,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '3. Verify strict positivity and compositeness for every $t \\ge 1$',
           lines: [
             {
-              math: 't \\ge 1,\\; x_0 \\ge 0 \\implies x_t = x_0 + tM \\ge M \\implies x_t + i > M \\ge p_i^k \\ge 2^2 = 4',
+              math: 't \\ge 1,\\; x_0 \\ge 0 \\implies x_t = x_0 + t\\prod_{i=1}^{n} p_i^k \\ge \\prod_{i=1}^{n} p_i^k \\implies x_t + i > \\prod_{i=1}^{n} p_i^k \\ge p_i^k \\ge 2^2 = 4',
               reason: 'Taking $t \\ge 1$ ensures $x_t > 0$ and $x_t + i > p_i^k$ (and since $k \\ge 2$, every positive multiple of $p_i^k$ is already composite).',
               highlight: true,
             },
@@ -1771,11 +1771,11 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(2)',
-          title: 'Rational Shadow Extension',
+          title: 'Rational Content Extension',
           parts: [
             { type: 'pill', math: 'G \\in \\mathbb{Q}[X] \\setminus \\{0\\}', tone: 'blue' },
             { type: 'connector', text: '→', tone: 'accent' },
-            { type: 'pill', math: 'G(X) = \\frac{u}{v} G_0(X), \\quad \\gcd(u, v) = 1,\\; u, v > 0,\\; G_0 \\text{ primitive}', tone: 'violet' },
+            { type: 'pill', math: 'G(X) = c(G)\\, G_0(X), \\quad c(G) \\in \\mathbb{Q}_{>0},\\; G_0 \\in \\mathbb{Z}[X] \\text{ primitive}', tone: 'violet' },
           ],
         },
         {
@@ -1841,39 +1841,39 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Establish existence and uniqueness of $P = c(P) P_0$ for nonzero $P \\in \\mathbb{Z}[X]$',
-          whyMove: 'Divide every coefficient by $d := c(P) > 0$, then test any second positive-scalar primitive decomposition $P = e Q_0$ by taking $\\gcd$ of all coefficients.',
+          whyMove: 'Divide every coefficient by $c(P) > 0$, then test any second positive-scalar primitive decomposition $P = c\' P\'_0$ by taking $\\gcd$ of all coefficients.',
           lines: [
             {
-              math: 'd := c(P) = \\gcd(|a_0|, \\dots, |a_n|) \\in \\mathbb{Z}_{>0} \\implies P_0(X) := \\sum_{i=0}^{n} \\frac{a_i}{d} X^i \\in \\mathbb{Z}[X]',
-              reason: 'Since $d$ divides every coefficient $a_i$, each ratio $a_i / d$ is an integer and $P(X) = d\\, P_0(X)$.',
+              math: 'P_0(X) := \\frac{a_n}{c(P)} X^n + \\dots + \\frac{a_1}{c(P)} X + \\frac{a_0}{c(P)} \\in \\mathbb{Z}[X], \\qquad P(X) = c(P)\\, P_0(X)',
+              reason: 'Since $c(P) = \\gcd(|a_0|, \\dots, |a_n|) > 0$ divides every coefficient of $P$, every scaled coefficient lies in $\\mathbb{Z}$.',
             },
             {
-              math: 'c(P_0) = \\gcd\\!\\left(\\frac{|a_0|}{d}, \\dots, \\frac{|a_n|}{d}\\right) = \\frac{\\gcd(|a_0|, \\dots, |a_n|)}{d} = \\frac{d}{d} = 1',
-              reason: 'Factoring $d$ out of a positive multi-argument $\\gcd$ leaves $\\gcd = 1$, proving $P_0$ is primitive.',
+              math: 'c(P_0) = \\gcd\\!\\left(\\frac{|a_0|}{c(P)}, \\dots, \\frac{|a_n|}{c(P)}\\right) = \\frac{\\gcd(|a_0|, \\dots, |a_n|)}{c(P)} = 1',
+              reason: 'Factoring $c(P) > 0$ out of a multi-argument $\\gcd$ leaves $\\gcd = 1$, proving $P_0$ is primitive.',
             },
             {
-              math: 'P = e\\, Q_0 \\; (e \\in \\mathbb{Z}_{>0},\\; c(Q_0) = 1) \\implies d = c(e\\, Q_0) = e\\, c(Q_0) = e \\implies Q_0 = P_0',
-              reason: 'Positivity of $e$ forces $e = d$ and canceling $d > 0$ in $\\mathbb{Z}[X]$ forces $Q_0 = P_0$ (uniqueness up to sign if $e < 0$ is permitted).',
+              math: 'P = c\'\\, P\'_0 \\; (c\' \\in \\mathbb{Z}_{>0},\\; c(P\'_0) = 1) \\implies c(P) = c(c\'\\, P\'_0) = c\'\\, c(P\'_0) = c\' \\implies P\'_0 = P_0',
+              reason: 'Positivity of $c\'$ forces $c\' = c(P)$ and canceling $c(P) > 0$ in $\\mathbb{Z}[X]$ forces $P\'_0 = P_0$ (uniqueness up to sign if negative scalars are permitted).',
               highlight: true,
             },
           ],
         },
         {
           heading: '2. Extend uniquely to nonzero rational polynomials $G \\in \\mathbb{Q}[X]$',
-          whyMove: 'Clear all denominators with a positive integer $L$, decompose the resulting integer polynomial $L G \\in \\mathbb{Z}[X]$ via Step 1, and reduce the scalar fraction $c(LG)/L$.',
+          whyMove: 'Clear all denominators with a positive integer $c_1$, decompose the resulting integer polynomial $c_1 G \\in \\mathbb{Z}[X]$ via Step 1, and set $c(G) := c(c_1 G)/c_1$.',
           lines: [
             {
-              math: 'L := \\operatorname{lcm}(\\text{denominators of } G) \\in \\mathbb{Z}_{>0} \\implies L\\, G \\in \\mathbb{Z}[X] \\setminus \\{0\\}',
+              math: 'c_1 := \\operatorname{lcm}(\\text{denominators of } G) \\in \\mathbb{Z}_{>0} \\implies c_1 G \\in \\mathbb{Z}[X] \\setminus \\{0\\}',
               reason: 'Multiplying by the positive LCM of all coefficient denominators moves $G$ into $\\mathbb{Z}[X]$.',
             },
             {
-              math: 'L\\, G = c(LG)\\, G_0 \\implies G = \\frac{c(LG)}{L} G_0 = \\frac{u}{v} G_0 \\quad (u, v \\in \\mathbb{Z}_{>0},\\; \\gcd(u, v) = 1,\\; G_0 \\text{ primitive})',
-              reason: 'Reducing $c(LG)/L$ to lowest positive terms $u/v$ gives the rational content $c(G) = u/v$ and primitive shadow $G_0 \\in \\mathbb{Z}[X]$.',
+              math: 'c_1 G = c(c_1 G)\\, G_0 \\implies G = \\frac{c(c_1 G)}{c_1} G_0 = c(G)\\, G_0 \\quad (c(G) \\in \\mathbb{Q}_{>0},\\; G_0 \\in \\mathbb{Z}[X] \\text{ primitive})',
+              reason: 'Dividing back by $c_1$ yields the positive rational content $c(G) = c(c_1 G)/c_1$ and primitive shadow $G_0 \\in \\mathbb{Z}[X]$.',
               highlight: true,
             },
             {
-              math: '\\frac{u_1}{v_1} G_1 = \\frac{u_2}{v_2} G_2 \\implies (u_1 v_2) G_1 = (u_2 v_1) G_2 \\implies u_1 v_2 = u_2 v_1 \\;\\land\\; G_1 = G_2',
-              reason: 'Applying Step 1 uniqueness to the integer polynomial $(u_1 v_2) G_1 = (u_2 v_1) G_2$ with positive scalars forces $u_1/v_1 = u_2/v_2$ and $G_1 = G_2$.',
+              math: 'c_1 G_1 = c_2 G_2 \\; (c_1, c_2 \\in \\mathbb{Q}_{>0}) \\xrightarrow{\\times c_3 \\in \\mathbb{Z}_{>0}} (c_3 c_1) G_1 = (c_3 c_2) G_2 \\text{ in } \\mathbb{Z}[X] \\implies c_1 = c_2 \\;\\land\\; G_1 = G_2',
+              reason: 'Clearing the denominators of $c_1, c_2$ with a positive integer $c_3$ and invoking Step 1 uniqueness forces $c_3 c_1 = c_3 c_2$ and $G_1 = G_2$.',
             },
           ],
         },
@@ -1896,7 +1896,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '10/lem-10.14': {
     intuition: {
       kind: 'key-tip',
-      text: 'Could a rational factorization of $P \\in \\mathbb{Z}[X]$ hide irreducible fractions that refuse to clear into $\\mathbb{Z}[X]$? Gauss’s Lemma rules that out completely: reducing modulo any prime $p$ turns $\\mathbb{Z}[X]$ into the integral domain $\\mathbb{F}_p[X]$, where two nonzero (primitive) polynomials can never multiply to $0$, forcing $c(AB) = c(A)c(B)$ and clearing every rational denominator cleanly.',
+      text: 'Could a rational factorization of $P \\in \\mathbb{Z}[X]$ hide irreducible fractions that refuse to clear into $\\mathbb{Z}[X]$? Gauss’s Lemma rules that out completely: reducing modulo any prime turns $\\mathbb{Z}[X]$ into a polynomial ring over a prime field with no zero divisors, where two nonzero (primitive) polynomials can never multiply to $0$, forcing $c(AB) = c(A)c(B)$ and clearing every rational denominator cleanly.',
     },
     statementFlow: {
       label: 'Gauss’s Lemma Chain (Lem 10.14):',
@@ -2002,25 +2002,25 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     },
     proof: {
-      eyebrow: 'Minimal Non-Multiple Indices Modulo $p$ + Content Scaling',
+      eyebrow: 'Reduction Modulo Prime $p$ in $\\mathbb{F}_p[X]$ + Rational Content Scaling',
       title: 'Proof of Gauss’s Lemma and $\\mathbb{Q}[X] \\leftrightarrow \\mathbb{Z}[X]$ Factorization Transfer',
       tone: 'blue',
       steps: [
         {
-          heading: '1. Prove part (a): the product $D = AB$ of two primitive polynomials is primitive',
-          whyMove: 'Assume for contradiction that a prime $p$ divides every coefficient of $AB$; locate the first coefficient of $A$ and of $B$ escaping $p$, and inspect their product at index $i_0 + j_0$.',
+          heading: '1. Prove part (a): the product $AB$ of two primitive polynomials is primitive',
+          whyMove: 'Reduce coefficients modulo an arbitrary prime $p$ into the integral domain $\\mathbb{F}_p[X]$: primitivity keeps $\\overline{A} \\neq 0$ and $\\overline{B} \\neq 0$, so their product $\\overline{AB} = \\overline{A}\\,\\overline{B}$ cannot vanish modulo $p$.',
           lines: [
             {
-              math: 'A = \\sum a_i X^i,\\; B = \\sum b_j X^j \\text{ primitive} \\implies \\exists\\text{ minimal } i_0, j_0:\\; p \\nmid a_{i_0},\\; p \\nmid b_{j_0}',
-              reason: 'Because $c(A) = c(B) = 1$, no prime $p$ can divide every coefficient of $A$ or of $B$, so minimal indices $i_0, j_0 \\ge 0$ exist.',
+              math: 'c(A) = c(B) = 1 \\implies \\forall\\text{ prime } p:\\; \\overline{A} \\neq 0 \\;\\land\\; \\overline{B} \\neq 0 \\text{ in } \\mathbb{F}_p[X]',
+              reason: 'A prime $p$ divides every coefficient of an integer polynomial iff its reduction modulo $p$ is the zero polynomial in $\\mathbb{F}_p[X]$.',
             },
             {
-              math: 'd_{i_0 + j_0} = a_{i_0} b_{j_0} + \\sum_{\\substack{i + j = i_0 + j_0 \\\\ i < i_0}} a_i b_j + \\sum_{\\substack{i + j = i_0 + j_0 \\\\ j < j_0}} a_i b_j',
-              reason: 'Every index pair $(i, j) \\neq (i_0, j_0)$ with $i + j = i_0 + j_0$ has either $i < i_0$ or $j < j_0$.',
+              math: '\\operatorname{lc}(\\overline{A}) \\neq 0,\\; \\operatorname{lc}(\\overline{B}) \\neq 0 \\text{ in field } \\mathbb{F}_p \\implies \\operatorname{lc}(\\overline{A}\\,\\overline{B}) = \\operatorname{lc}(\\overline{A})\\operatorname{lc}(\\overline{B}) \\neq 0',
+              reason: 'Because $\\mathbb{F}_p$ has no zero divisors, the leading terms of $\\overline{A}$ and $\\overline{B}$ cannot cancel (equivalently, the minimal surviving-index product in the visual table stays nonzero mod $p$).',
             },
             {
-              math: '(i < i_0 \\Rightarrow p \\mid a_i),\\; (j < j_0 \\Rightarrow p \\mid b_j) \\implies d_{i_0 + j_0} \\equiv a_{i_0} b_{j_0} \\not\\equiv 0 \\pmod{p} \\quad (\\bot)',
-              reason: 'By Euclid’s Lemma for prime $p$, $p \\nmid a_{i_0} b_{j_0}$, contradicting $p \\mid d_{i_0 + j_0}$ (equivalently, $\\overline{A}\\,\\overline{B} \\neq 0$ in the domain $\\mathbb{F}_p[X]$).',
+              math: '\\forall\\text{ prime } p:\\; \\overline{AB} = \\overline{A}\\,\\overline{B} \\neq 0 \\text{ in } \\mathbb{F}_p[X] \\implies \\forall\\, p:\\; p \\nmid c(AB) \\implies c(AB) = 1',
+              reason: 'Since no prime divides $c(AB) \\in \\mathbb{Z}_{>0}$, we must have $c(AB) = 1$, proving $AB$ is primitive.',
               highlight: true,
             },
           ],
@@ -2041,19 +2041,19 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '3. Prove part (c): transfer $P = GH$ from $\\mathbb{Q}[X]$ into $\\mathbb{Z}[X]$',
-          whyMove: 'Express $G$ and $H$ as positive rational contents times primitive shadows $G_0, H_0 \\in \\mathbb{Z}[X]$; primitivity of $G_0 H_0$ forces the product of those rational contents to equal the integer $c(P)$.',
+          whyMove: 'Express $G$ and $H$ as positive rational contents times primitive shadows $G_0, H_0 \\in \\mathbb{Z}[X]$; primitivity of $G_0 H_0$ forces $c(G)c(H)$ to equal the integer $c(P)$.',
           lines: [
             {
-              math: 'P \\neq 0:\\quad P = c(P) P_0,\\quad G = \\frac{u_1}{v_1} G_0,\\quad H = \\frac{u_2}{v_2} H_0 \\quad (u_i, v_i \\in \\mathbb{Z}_{>0},\\; P_0, G_0, H_0 \\text{ primitive})',
-              reason: 'Apply the rational content decomposition (Def 10.13) to both factors $G, H \\in \\mathbb{Q}[X]$ (if $P = 0$, say $G = 0$, pick $\\beta \\in \\mathbb{Z}_{>0}$ clearing denominators of $H$ and $\\alpha = 1/\\beta$).',
+              math: 'P \\neq 0:\\quad P = c(P) P_0,\\quad G = c(G) G_0,\\quad H = c(H) H_0 \\quad (c(G), c(H) \\in \\mathbb{Q}_{>0},\\; P_0, G_0, H_0 \\text{ primitive})',
+              reason: 'Apply rational content decomposition (Def 10.13) to $G, H \\in \\mathbb{Q}[X]$ (if $P = 0$, say $G = 0$, pick $\\beta \\in \\mathbb{Z}_{>0}$ clearing denominators of $H$ and $\\alpha = 1/\\beta$).',
             },
             {
-              math: '(v_1 v_2\\, c(P))\\, P_0 = (u_1 u_2)\\,(G_0 H_0) \\xRightarrow{c(G_0 H_0) = 1} v_1 v_2\\, c(P) = u_1 u_2 \\implies \\frac{u_1 u_2}{v_1 v_2} = c(P) \\in \\mathbb{Z}_{>0}',
-              reason: 'Taking contents on both sides using part (a) forces the rational scalar product $(u_1/v_1)(u_2/v_2)$ to collapse to the integer $c(P)$.',
+              math: 'c(P)\\, P_0 = c(G)c(H)\\,(G_0 H_0) \\xRightarrow{c(G_0 H_0) = 1} c(G)c(H) = c(P) \\in \\mathbb{Z}_{>0}',
+              reason: 'By Part (a), $G_0 H_0$ is primitive; uniqueness of rational content decomposition (Def 10.13) forces $c(G)c(H) = c(P) \\in \\mathbb{Z}_{>0}$.',
               highlight: true,
             },
             {
-              math: '\\alpha := \\frac{u_2}{v_2},\\; \\beta := \\frac{v_2}{u_2} \\implies \\alpha\\beta = 1,\\quad \\alpha G = c(P) G_0 \\in \\mathbb{Z}[X],\\quad \\beta H = H_0 \\in \\mathbb{Z}[X],\\quad P = (\\alpha G)(\\beta H)',
+              math: '\\alpha := c(H),\\; \\beta := \\frac{1}{c(H)} \\implies \\alpha\\beta = 1,\\quad \\alpha G = c(P) G_0 \\in \\mathbb{Z}[X],\\quad \\beta H = H_0 \\in \\mathbb{Z}[X],\\quad P = (\\alpha G)(\\beta H)',
               reason: 'Rescaling by $\\alpha, \\beta$ moves both factors into $\\mathbb{Z}[X]$ with the same degrees; when $c(P) = 1$, no constant factor $\\neq \\pm 1$ can divide $P$, equating irreducibility over $\\mathbb{Q}[X]$ and $\\mathbb{Z}[X]$.',
               highlight: true,
             },
@@ -2078,7 +2078,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '10/thm-10.16': {
     intuition: {
       kind: 'key-tip',
-      text: 'At first sight, $\\Phi_p(X) = X^{p-1} + \\dots + X + 1$ resists Eisenstein’s Criterion because every coefficient is $1$. Shifting $X = Y + 1$ preserves irreducibility yet turns $\\frac{(Y+1)^p - 1}{Y}$ into a binomial sum whose non-leading coefficients are $\\binom{p}{k}$ ($1 \\le k \\le p - 1$), every single one divisible by $p$, with constant term $p$ not divisible by $p^2$.',
+      text: 'At first sight, $\\Phi_p(X) = X^{p-1} + \\dots + X + 1$ resists Eisenstein’s Criterion because every coefficient is $1$. Translating $X \\mapsto X + 1$ preserves irreducibility yet turns $\\Phi_p(X + 1) = \\frac{(X + 1)^p - 1}{X}$ into a binomial sum whose non-leading coefficients are all proper binomial coefficients of $p$, every single one divisible by $p$, with constant term $p$ not divisible by $p^2$.',
     },
     statementFlow: {
       label: 'Prime Cyclotomic Irreducibility (Thm 10.16):',
@@ -2092,17 +2092,17 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          badge: 'Shift',
-          title: 'Automorphism $X = Y + 1$',
+          badge: 'Thm',
+          title: 'Global & Integer Irreducibility',
           highlight: true,
           parts: [
-            { type: 'pill', math: '\\Phi_p(Y + 1) = \\frac{(Y + 1)^p - 1}{Y} = \\sum_{k=1}^{p} \\binom{p}{k} Y^{k-1}', tone: 'violet' },
-            { type: 'connector', text: 'via Eisenstein at $p$ →', tone: 'accent' },
+            { type: 'pill', math: 'p \\text{ prime}', tone: 'violet' },
+            { type: 'connector', text: 'implies', tone: 'accent' },
             { type: 'pill', math: '\\Phi_p(X) \\text{ irreducible in } \\mathbb{Q}[X] \\text{ and } \\mathbb{Z}[X]', tone: 'green' },
           ],
         },
       ],
-      caption: 'Primality of $p$ is decisive: for composite $n$, $(X^n - 1)/(X - 1) = \\prod_{1 < d \\mid n} \\Phi_d(X)$ is always reducible.',
+      caption: 'Primality of $p$ is decisive: replacing $p$ by any composite integer makes the corresponding quotient reducible, as $(X^4 - 1)/(X - 1) = (X + 1)(X^2 + 1)$ shows.',
     },
     visualLab: {
       kind: 'parallel-table',
@@ -2149,35 +2149,35 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     },
     proof: {
-      eyebrow: 'Shift Automorphism $X = Y + 1$ + Prime Binomial Divisibility + Eisenstein (Thm 10.15)',
+      eyebrow: 'Shift Automorphism $X \\mapsto X + 1$ + Prime Binomial Divisibility + Eisenstein (Thm 10.15)',
       title: 'Proof of the Irreducibility of $\\Phi_p(X)$ for Every Prime $p$',
       tone: 'blue',
       steps: [
         {
-          heading: '1. Show shifting $X \\mapsto Y + 1$ preserves irreducibility over $\\mathbb{Q}[X]$',
-          whyMove: 'Because Eisenstein fails directly on all-ones coefficients, apply an invertible linear change of variables that preserves degree and factorization.',
+          heading: '1. Show shifting $X \\mapsto X + 1$ preserves irreducibility over $\\mathbb{Q}[X]$',
+          whyMove: 'Because Eisenstein fails directly on all-ones coefficients, apply the invertible linear shift $X \\mapsto X + 1$, which preserves degree and factorization.',
           lines: [
             {
-              math: '\\Phi_p(X) = G(X)H(X) \\text{ in } \\mathbb{Q}[X] \\iff \\Phi_p(Y + 1) = G(Y + 1)H(Y + 1) \\text{ in } \\mathbb{Q}[Y]',
-              reason: 'Substituting $X = Y + 1$ (with inverse $Y = X - 1$) is a ring isomorphism $\\mathbb{Q}[X] \\to \\mathbb{Q}[Y]$ preserving degrees of all factors.',
+              math: '\\Phi_p(X) = G(X)H(X) \\text{ in } \\mathbb{Q}[X] \\iff \\Phi_p(X + 1) = G(X + 1)H(X + 1) \\text{ in } \\mathbb{Q}[X]',
+              reason: 'Substituting $X \\mapsto X + 1$ (with inverse $X \\mapsto X - 1$) is a ring automorphism of $\\mathbb{Q}[X]$ preserving degrees of all factors.',
             },
             {
-              math: '\\deg G(Y + 1) = \\deg G(X), \\quad \\deg H(Y + 1) = \\deg H(X) \\implies \\Phi_p(X) \\text{ irred} \\iff \\Phi_p(Y + 1) \\text{ irred}',
-              reason: 'Therefore proving $\\Phi_p(Y + 1)$ irreducible in $\\mathbb{Q}[Y]$ immediately proves $\\Phi_p(X)$ irreducible in $\\mathbb{Q}[X]$.',
+              math: '\\deg G(X + 1) = \\deg G(X), \\quad \\deg H(X + 1) = \\deg H(X) \\implies \\Phi_p(X) \\text{ irred} \\iff \\Phi_p(X + 1) \\text{ irred}',
+              reason: 'Therefore proving $\\Phi_p(X + 1)$ irreducible in $\\mathbb{Q}[X]$ immediately proves $\\Phi_p(X)$ irreducible in $\\mathbb{Q}[X]$.',
             },
           ],
         },
         {
-          heading: '2. Expand $\\Phi_p(Y + 1)$ by the Binomial Theorem',
-          whyMove: 'Replace $X$ with $Y + 1$ inside the quotient form $(X^p - 1)/(X - 1)$ so the constant $1$ cancels and $Y$ divides cleanly.',
+          heading: '2. Expand $\\Phi_p(X + 1)$ by the Binomial Theorem',
+          whyMove: 'Replace $X$ with $X + 1$ inside the quotient form $(X^p - 1)/(X - 1)$ so the constant $1$ cancels and $X$ divides cleanly.',
           lines: [
             {
-              math: '(Y + 1)^p - 1 = \\sum_{k=0}^{p} \\binom{p}{k} Y^k - 1 = \\sum_{k=1}^{p} \\binom{p}{k} Y^k',
-              reason: 'The $k = 0$ term $\\binom{p}{0} = 1$ cancels $-1$, leaving every remaining term divisible by $Y$.',
+              math: '(X + 1)^p - 1 = \\sum_{k=0}^{p} \\binom{p}{k} X^k - 1 = \\sum_{k=1}^{p} \\binom{p}{k} X^k',
+              reason: 'The $k = 0$ term $\\binom{p}{0} = 1$ cancels $-1$, leaving every remaining term divisible by $X$.',
             },
             {
-              math: '\\Phi_p(Y + 1) = \\frac{(Y + 1)^p - 1}{Y} = \\sum_{k=1}^{p} \\binom{p}{k} Y^{k-1} = Y^{p-1} + \\binom{p}{p-1} Y^{p-2} + \\dots + \\binom{p}{2} Y + p',
-              reason: 'Dividing through by $Y$ drops every exponent by $1$, yielding a monic integer polynomial of degree $p - 1$ with constant term $\\binom{p}{1} = p$.',
+              math: '\\Phi_p(X + 1) = \\frac{(X + 1)^p - 1}{X} = \\sum_{k=1}^{p} \\binom{p}{k} X^{k-1} = X^{p-1} + \\binom{p}{p-1} X^{p-2} + \\dots + \\binom{p}{2} X + p',
+              reason: 'Dividing through by $X$ drops every exponent by $1$, yielding a monic integer polynomial of degree $p - 1$ with constant term $\\binom{p}{1} = p$.',
               highlight: true,
             },
           ],
@@ -2195,7 +2195,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Every factor of $k!$ and $(p - k)!$ is strictly smaller than the prime $p$, so Euclid’s Lemma forces $p \\mid \\binom{p}{k}$.',
             },
             {
-              math: 'p \\nmid 1,\\quad p \\mid \\binom{p}{k} \\; (1 \\le k \\le p - 1),\\quad p^2 \\nmid p \\xRightarrow{\\text{Thm 10.15}} \\Phi_p(Y + 1) \\text{ irred in } \\mathbb{Q}[Y]',
+              math: 'p \\nmid 1,\\quad p \\mid \\binom{p}{k} \\; (1 \\le k \\le p - 1),\\quad p^2 \\nmid p \\xRightarrow{\\text{Thm 10.15}} \\Phi_p(X + 1) \\text{ irred in } \\mathbb{Q}[X]',
               reason: 'Eisenstein’s Criterion certifies irreducibility over $\\mathbb{Q}$, and since $\\Phi_p(X)$ is monic (hence primitive), Gauss’s Lemma (Lem 10.14) confirms irreducibility in $\\mathbb{Z}[X]$ as well.',
               highlight: true,
             },
@@ -2323,30 +2323,30 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Combine the universal factorization $X^p - X = \\prod_{a \\in \\mathbb{F}_p}(X - a)$ (Thm 10.8(a)) with Lagrange’s ceiling $\\#\\text{roots} \\le \\deg$ (Thm 10.7) so equality is squeezed from both sides.',
           lines: [
             {
-              math: 'f \\text{ has } d = \\deg f \\text{ distinct roots } r_1, \\dots, r_d \\in \\mathbb{F}_p \\implies f(X) = c\\prod_{i=1}^{d}(X - r_i) \\mid \\prod_{a \\in \\mathbb{F}_p}(X - a) = X^p - X',
-              reason: 'By Thm 10.3(c), $f$ is a scalar multiple of the distinct linear factors $(X - r_i)$, which form a subproduct of $X^p - X$ (Thm 10.8(a)).',
+              math: 'f \\text{ has } \\deg f \\text{ distinct roots } a_1, \\dots, a_{\\deg f} \\in \\mathbb{F}_p \\implies f(X) = \\operatorname{lc}(f)\\prod_{i=1}^{\\deg f}(X - a_i) \\mid \\prod_{a \\in \\mathbb{F}_p}(X - a) = X^p - X',
+              reason: 'By Thm 10.3(c), $f$ is a scalar multiple of the distinct linear factors $(X - a_i)$, which form a subproduct of $X^p - X$ (Thm 10.8(a)).',
             },
             {
-              math: 'f \\mid (X^p - X) \\implies X^p - X = f(X)g(X) \\implies p = \\#\\text{roots}(fg) \\le \\#\\text{roots}(f) + \\#\\text{roots}(g) \\le \\deg f + \\deg g = p',
-              reason: 'Every element of $\\mathbb{F}_p$ is a root of $f$ or of $g$, and Theorem 10.7 caps each root count by its degree.',
+              math: 'f \\mid (X^p - X) \\implies X^p - X = f(X)f_1(X) \\implies p = \\#\\text{roots}(f f_1) \\le \\#\\text{roots}(f) + \\#\\text{roots}(f_1) \\le \\deg f + \\deg f_1 = p',
+              reason: 'Every element of $\\mathbb{F}_p$ is a root of $f$ or of its cofactor $f_1 \\in \\mathbb{F}_p[X]$, and Theorem 10.7 caps each root count by its degree.',
               highlight: true,
             },
             {
               math: '\\text{Both inequalities are equalities} \\implies \\#\\text{roots}(f) = \\deg f',
-              reason: 'Squeezing $p \\le \\#\\text{roots}(f) + \\#\\text{roots}(g) \\le p$ leaves zero slack, forcing $f$ to have $\\deg f$ pairwise distinct roots in $\\mathbb{F}_p$.',
+              reason: 'Squeezing $p \\le \\#\\text{roots}(f) + \\#\\text{roots}(f_1) \\le p$ leaves zero slack, forcing $f$ to have $\\deg f$ pairwise distinct roots in $\\mathbb{F}_p$.',
             },
           ],
         },
         {
           heading: '2. Prove the Indicator Basis representation (b) via Fermat’s Little Theorem',
-          whyMove: 'Use $(x - a)^{p-1} = 1$ for $x \\neq a$ in $\\mathbb{F}_p$ so $\\varepsilon_a(X) = 1 - (X - a)^{p-1}$ behaves as an exact Kronecker delta of degree $p - 1$.',
+          whyMove: 'Use $(a_0 - a)^{p-1} = 1$ for $a_0 \\neq a$ in $\\mathbb{F}_p$ so $\\varepsilon_a(X) = 1 - (X - a)^{p-1}$ behaves as an exact Kronecker delta of degree $p - 1$.',
           lines: [
             {
-              math: '\\varepsilon_a(a) = 1 - 0^{p-1} = 1; \\qquad x \\in \\mathbb{F}_p \\setminus \\{a\\} \\xRightarrow{\\text{Thm 5.8}} (x - a)^{p-1} = 1 \\implies \\varepsilon_a(x) = 0',
-              reason: 'Fermat’s Little Theorem evaluates $\\varepsilon_a$ to $1$ at $x = a$ and to $0$ at every other element of $\\mathbb{F}_p$.',
+              math: '\\varepsilon_a(a) = 1 - 0^{p-1} = 1; \\qquad a_0 \\in \\mathbb{F}_p \\setminus \\{a\\} \\xRightarrow{\\text{Thm 5.8}} (a_0 - a)^{p-1} = 1 \\implies \\varepsilon_a(a_0) = 0',
+              reason: 'Fermat’s Little Theorem evaluates $\\varepsilon_a$ to $1$ at $a$ and to $0$ at every other element $a_0 \\in \\mathbb{F}_p$.',
             },
             {
-              math: 'H(X) := \\sum_{a \\in \\mathbb{F}_p} h(a)\\,\\varepsilon_a(X) \\implies \\deg H \\le p - 1 \\;\\land\\; H(x) = \\sum_{a \\in \\mathbb{F}_p} h(a)\\,\\delta_{ax} = h(x)',
+              math: 'H(X) := \\sum_{a \\in \\mathbb{F}_p} h(a)\\,\\varepsilon_a(X) \\implies \\deg H \\le p - 1 \\;\\land\\; H(a_0) = h(a_0) \\; (\\forall\\, a_0 \\in \\mathbb{F}_p)',
               reason: 'Thus $H$ interpolates $h$ across $\\mathbb{F}_p$ with $\\deg H \\le p - 1$, and uniqueness follows directly from Theorem 10.8(c).',
               highlight: true,
             },
@@ -2354,24 +2354,24 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '3. Prove Residue-Exponent Divisibility (c) by reducing exponents modulo $p$',
-          whyMove: 'Since $\\Phi_p(X)$ divides $X^p - 1$, replacing every exponent $a_i$ by $r_i = a_i \\bmod p$ produces a polynomial $R(X)$ of degree $\\le p - 1 = \\deg \\Phi_p$, trapping any multiple of $\\Phi_p$ as a constant multiple $k\\,\\Phi_p$.',
+          whyMove: 'Since $\\Phi_p(X)$ divides $X^p - 1$, replacing every exponent $a_i$ by $a_i \\bmod p$ produces a degree-$\\le (p - 1)$ sum in $\\mathbb{Z}[X]$ whose divisibility by monic $\\Phi_p(X)$ forces a constant quotient pinned to $1$ at $X = 1$.',
           lines: [
             {
-              math: 'a_i = p q_i + r_i \\; (0 \\le r_i < p) \\implies X^{a_i} - X^{r_i} = X^{r_i}(X^{p q_i} - 1) \\;\\text{ divisible by } (X^p - 1) \\;\\text{ and hence by } \\Phi_p(X)',
-              reason: 'Both $X^p - 1 = (X - 1)\\Phi_p(X)$ and $(X^p - 1) \\mid (X^{p q_i} - 1)$ hold in $\\mathbb{Z}[X]$, so $X^{a_i} \\equiv X^{r_i} \\pmod{\\Phi_p(X)}$.',
+              math: 'a_i = p\\left\\lfloor \\frac{a_i}{p} \\right\\rfloor + (a_i \\bmod p) \\implies X^{a_i} - X^{a_i \\bmod p} = X^{a_i \\bmod p}\\bigl(X^{p\\lfloor a_i/p \\rfloor} - 1\\bigr) \\equiv 0 \\pmod{\\Phi_p(X)}',
+              reason: 'Both $X^p - 1 = (X - 1)\\Phi_p(X)$ and $(X^p - 1) \\mid (X^{p\\lfloor a_i/p \\rfloor} - 1)$ hold in $\\mathbb{Z}[X]$, so $X^{a_i} \\equiv X^{a_i \\bmod p} \\pmod{\\Phi_p(X)}$.',
             },
             {
-              math: '\\sum_{i=0}^{p-1} X^{a_i} \\equiv R(X) := \\sum_{r=0}^{p-1} c_r X^r \\pmod{\\Phi_p(X)}, \\qquad c_r := \\#\\{i : a_i \\equiv r \\pmod{p}\\} \\ge 0,\\; \\sum_{r=0}^{p-1} c_r = p',
-              reason: 'Grouping identical remainders yields $R \\in \\mathbb{Z}[X]$ of degree $\\le p - 1$ whose nonnegative coefficients sum to $p$.',
+              math: '\\sum_{i=0}^{p-1} X^{a_i} \\equiv \\sum_{i=0}^{p-1} X^{a_i \\bmod p} \\pmod{\\Phi_p(X)}, \\qquad \\deg\\!\\left(\\sum_{i=0}^{p-1} X^{a_i \\bmod p}\\right) \\le p - 1 = \\deg \\Phi_p',
+              reason: 'Every reduced exponent $a_i \\bmod p$ lies in $\\{0, 1, \\dots, p - 1\\}$, giving an integer polynomial of degree at most $p - 1$ whose value at $X = 1$ is $p$.',
             },
             {
-              math: '\\Phi_p(X) \\mid R(X) \\;\\land\\; \\deg R \\le \\deg \\Phi_p \\iff R(X) = k\\,\\Phi_p(X) = \\sum_{r=0}^{p-1} k X^r \\; (k \\in \\mathbb{Z})',
-              reason: 'Because $\\Phi_p$ is monic of degree $p - 1$, dividing $R$ leaves an integer constant quotient $k$, forcing $c_0 = c_1 = \\dots = c_{p-1} = k$.',
+              math: '\\Phi_p(X) \\mid \\sum_{i=0}^{p-1} X^{a_i \\bmod p} \\iff \\frac{1}{\\Phi_p(X)} \\sum_{i=0}^{p-1} X^{a_i \\bmod p} \\in \\mathbb{Z} \\xrightarrow{X = 1} \\frac{p}{\\Phi_p(1)} = 1 \\iff \\sum_{i=0}^{p-1} X^{a_i \\bmod p} = \\Phi_p(X)',
+              reason: 'Because $\\Phi_p$ is monic of degree $p - 1$, dividing a degree-$\\le (p - 1)$ polynomial in $\\mathbb{Z}[X]$ yields an integer constant quotient, and evaluating at $X = 1$ locks that constant to $p / \\Phi_p(1) = 1$.',
               highlight: true,
             },
             {
-              math: 'p = \\sum_{r=0}^{p-1} c_r = p k \\implies k = 1 \\iff c_0 = c_1 = \\dots = c_{p-1} = 1 \\iff \\{a_0, \\dots, a_{p-1}\\} \\text{ is a CRS mod } p',
-              reason: 'Equating the coefficient sums forces $k = 1$, proving exact equivalence with being a complete residue system modulo $p$.',
+              math: '\\sum_{i=0}^{p-1} X^{a_i \\bmod p} = 1 + X + \\dots + X^{p-1} \\iff \\{a_0 \\bmod p, \\dots, a_{p-1} \\bmod p\\} = \\{0, 1, \\dots, p - 1\\} \\iff \\{a_0, \\dots, a_{p-1}\\} \\text{ is a CRS mod } p',
+              reason: 'Matching coefficients of $1, X, \\dots, X^{p-1}$ shows every residue in $\\{0, \\dots, p - 1\\}$ occurs with multiplicity $1$, proving exact equivalence with being a complete residue system modulo $p$.',
               highlight: true,
             },
           ],
@@ -2383,12 +2383,12 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-thm1024-composite',
         label: 'Why primality of $p$ is required in part (c):',
         prompt: 'In Step 3, where did we use that $p$ is prime? Explain why $\\Phi_6(X) = X^2 - X + 1$ divides $2 + 2X^2 + 2X^4$ even though $\\{0, 0, 2, 2, 4, 4\\}$ is not a complete residue system modulo $6$.',
-        answer: 'For prime $p$, $\\Phi_p(X) = 1 + X + \\dots + X^{p-1}$ has degree $p - 1$ and all coefficients equal to $+1$, so $\\deg R \\le p - 1 = \\deg \\Phi_p$ forces $R = k\\,\\Phi_p$ with equal multiplicities $c_r = k$. For composite $n = 6$, $\\deg \\Phi_6 = \\varphi(6) = 2 < 5$, so $R(X) = 2 + 2X^2 + 2X^4 = (X^2 - X + 1)(2X^2 + 2X + 2)$ admits non-constant quotients and allows uneven residue counts.',
+        answer: 'For prime $p$, $\\Phi_p(X) = 1 + X + \\dots + X^{p-1}$ has degree $p - 1$ and all coefficients equal to $+1$, so $\\deg\\bigl(\\sum_{i=0}^{p-1} X^{a_i \\bmod p}\\bigr) \\le p - 1 = \\deg \\Phi_p$ forces a constant quotient pinned to $1$ at $X = 1$. For composite $6$, $\\deg \\Phi_6 = \\varphi(6) = 2 < 5$, so $2 + 2X^2 + 2X^4 = (X^2 - X + 1)(2X^2 + 2X + 2)$ admits a non-constant quotient and allows uneven residue counts.',
       },
     ],
     thinkPrompt: {
       question: 'Think: using Theorem 10.24(a), how many incongruent solutions does $X^d - 1 \\equiv 0 \\pmod{p}$ have when $d \\mid (p - 1)$? Verify by checking whether $(X^d - 1)$ divides $(X^p - X)$ in $\\mathbb{F}_p[X]$.',
-      answer: 'Since $d \\mid (p - 1)$, write $p - 1 = dq$. Then $X^p - X = X(X^{p-1} - 1) = X(X^d - 1)(1 + X^d + \\dots + X^{(q-1)d})$, so $(X^d - 1) \\mid (X^p - X)$ in $\\mathbb{F}_p[X]$. By Theorem 10.24(a), $X^d - 1$ has exactly $d$ distinct roots in $\\mathbb{F}_p$.',
+      answer: 'Since $d \\mid (p - 1)$, geometric factoring gives $X^p - X = X(X^{p-1} - 1) = X(X^d - 1)(1 + X^d + \\dots + X^{p - 1 - d})$, so $(X^d - 1) \\mid (X^p - X)$ in $\\mathbb{F}_p[X]$. By Theorem 10.24(a), $X^d - 1$ has exactly $d$ distinct roots in $\\mathbb{F}_p$.',
     },
   },
 
@@ -2431,7 +2431,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
-      caption: 'Every rational number $p/q$ is algebraic of degree $1$ ($m_{p/q}(X) = X - p/q$), while $e$ and $\\pi$ are transcendental ($\\notin \\overline{\\mathbb{Q}}$).',
+      caption: 'Every rational number is algebraic of degree $1$ (with linear minimal polynomial in $\\mathbb{Q}[X]$), while $e$ and $\\pi$ are transcendental ($\\notin \\overline{\\mathbb{Q}}$).',
     },
     visualLab: {
       kind: 'parallel-table',
@@ -2483,14 +2483,14 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Prove $\\alpha$ is algebraic over $\\mathbb{Q}$ iff $\\alpha$ is a root of a nonzero $P \\in \\mathbb{Z}[X]$',
-          whyMove: 'Clear rational denominators with a single positive integer $L$: scaling a nonzero polynomial by $L > 0$ neither makes it zero nor alters its roots.',
+          whyMove: 'Clear rational denominators with their positive $\\operatorname{lcm}$: scaling a nonzero polynomial by a positive integer neither makes it zero nor alters its roots.',
           lines: [
             {
-              math: 'Q \\in \\mathbb{Q}[X] \\setminus \\{0\\},\\; Q(\\alpha) = 0, \\quad L := \\operatorname{lcm}(\\text{denominators of } Q) \\in \\mathbb{Z}_{>0}',
-              reason: 'Every nonzero rational polynomial has finitely many nonzero coefficients, so their denominators admit a positive LCM $L$.',
+              math: 'P_1 \\in \\mathbb{Q}[X] \\setminus \\{0\\},\\; P_1(\\alpha) = 0 \\implies P(X) := \\operatorname{lcm}(\\text{denominators of } P_1)\\, P_1(X) \\in \\mathbb{Z}[X] \\setminus \\{0\\}',
+              reason: 'Every nonzero rational polynomial has finitely many nonzero coefficients, so scaling by their positive denominator LCM moves $P_1$ into $\\mathbb{Z}[X]$.',
             },
             {
-              math: 'P(X) := L\\, Q(X) \\in \\mathbb{Z}[X] \\setminus \\{0\\}, \\qquad P(\\alpha) = L\\, Q(\\alpha) = 0',
+              math: 'P(\\alpha) = \\operatorname{lcm}(\\text{denominators of } P_1)\\, P_1(\\alpha) = 0',
               reason: 'Conversely, $\\mathbb{Z}[X] \\subset \\mathbb{Q}[X]$, so vanishing at a nonzero integer polynomial immediately places $\\alpha$ in $\\overline{\\mathbb{Q}}$.',
               highlight: true,
             },
@@ -2501,12 +2501,12 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Apply the Well-Ordering Principle to the nonempty set of positive degrees of polynomials in $\\mathbb{Q}[X]$ vanishing at $\\alpha$, then normalize by the leading coefficient.',
           lines: [
             {
-              math: 'S_\\alpha := \\{\\deg P : P \\in \\mathbb{Q}[X] \\setminus \\{0\\},\\; P(\\alpha) = 0\\} \\subseteq \\mathbb{Z}_{\\ge 1}',
-              reason: 'No nonzero constant can vanish at $\\alpha$, so every element of $S_\\alpha$ is at least $1$, and $S_\\alpha \\neq \\emptyset$ since $\\alpha \\in \\overline{\\mathbb{Q}}$.',
+              math: '\\{\\deg P : P \\in \\mathbb{Q}[X] \\setminus \\{0\\},\\; P(\\alpha) = 0\\} \\subseteq \\mathbb{Z}_{\\ge 1} \\text{ is nonempty}',
+              reason: 'No nonzero constant can vanish at $\\alpha$, so every annihilating degree is at least $1$, and the set is nonempty since $\\alpha \\in \\overline{\\mathbb{Q}}$.',
             },
             {
-              math: 'd := \\min S_\\alpha \\text{ exists}; \\quad P_0(\\alpha) = 0,\\; \\deg P_0 = d \\implies m_\\alpha(X) := \\frac{1}{\\operatorname{lc}(P_0)} P_0(X) \\in \\mathbb{Q}[X] \\text{ monic}',
-              reason: 'Dividing by the nonzero rational $\\operatorname{lc}(P_0)$ produces a monic degree-$d$ annihilator (uniqueness and irreducibility are established next in Thm 10.18).',
+              math: '\\text{Pick } P_0 \\in \\mathbb{Q}[X] \\setminus \\{0\\} \\text{ of minimal degree with } P_0(\\alpha) = 0 \\implies m_\\alpha(X) := \\frac{1}{\\operatorname{lc}(P_0)} P_0(X) \\in \\mathbb{Q}[X] \\text{ monic}',
+              reason: 'Well-Ordering supplies a minimal-degree annihilator $P_0$, and dividing by $\\operatorname{lc}(P_0) \\neq 0$ produces a monic minimal-degree annihilator (uniqueness and irreducibility follow in Thm 10.18).',
               highlight: true,
             },
           ],
@@ -2544,7 +2544,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '10/thm-10.18': {
     intuition: {
       kind: 'key-tip',
-      text: 'Degree minimality turns Euclidean division by $m_\\alpha$ into an exact divisibility filter: any $P \\in \\mathbb{Q}[X]$ vanishing at $\\alpha$ leaves a remainder $R$ that also vanishes at $\\alpha$ while having degree strictly below $\\deg m_\\alpha$, forcing $R \\equiv 0$. From that single move, uniqueness, divisibility, irreducibility, and the three-part identification test all fall out together.',
+      text: 'Degree minimality turns Euclidean division by $m_\\alpha$ into an exact divisibility filter: any $P \\in \\mathbb{Q}[X]$ vanishing at $\\alpha$ leaves a remainder that also vanishes at $\\alpha$ while having degree strictly below $\\deg m_\\alpha$, forcing the remainder to vanish identically. From that single move, uniqueness, divisibility, irreducibility, and the three-part identification test all fall out together.',
     },
     statementFlow: {
       label: 'Minimal Polynomial Characterization (Thm 10.18):',
@@ -2654,15 +2654,15 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Apply part (b) to any competing minimal polynomial for uniqueness, and use $\\mathbb{C}$ having no zero divisors to rule out proper factorizations of $m_\\alpha$.',
           lines: [
             {
-              math: 'm_1, m_2 \\text{ monic min-deg} \\xRightarrow{\\text{Part (b)}} m_1 \\mid m_2 \\;\\land\\; \\deg m_1 = \\deg m_2 \\implies m_2 = c\\, m_1 \\xRightarrow{\\text{monic}} m_1 = m_2',
-              reason: 'Equal degrees force the quotient $c$ to be a nonzero constant, and matching leading coefficients $1 = c \\cdot 1$ proves uniqueness.',
+              math: 'm_1, m_2 \\text{ monic min-deg} \\xRightarrow{\\text{Part (b)}} m_1 \\mid m_2 \\;\\land\\; \\deg m_1 = \\deg m_2 \\implies m_2 = \\operatorname{lc}(m_2)\\, m_1 = m_1',
+              reason: 'Equal degrees force the quotient to be a nonzero constant, and matching leading coefficients $1 = 1$ proves uniqueness.',
             },
             {
-              math: 'm_\\alpha = GH \\; (G, H \\in \\mathbb{Q}[X],\\; 1 \\le \\deg G, \\deg H < \\deg m_\\alpha) \\implies G(\\alpha)H(\\alpha) = m_\\alpha(\\alpha) = 0',
+              math: 'm_\\alpha = P_1 P_2 \\; (P_1, P_2 \\in \\mathbb{Q}[X],\\; 1 \\le \\deg P_1, \\deg P_2 < \\deg m_\\alpha) \\implies P_1(\\alpha)P_2(\\alpha) = m_\\alpha(\\alpha) = 0',
               reason: 'Any proper factorization in $\\mathbb{Q}[X]$ splits $m_\\alpha(\\alpha) = 0$ into a product of two complex numbers.',
             },
             {
-              math: '\\mathbb{C} \\text{ is a field} \\implies G(\\alpha) = 0 \\;\\lor\\; H(\\alpha) = 0 \\quad (\\bot \\text{ to minimality of } \\deg m_\\alpha)',
+              math: '\\mathbb{C} \\text{ is a field} \\implies P_1(\\alpha) = 0 \\;\\lor\\; P_2(\\alpha) = 0 \\quad (\\bot \\text{ to minimality of } \\deg m_\\alpha)',
               reason: 'At least one factor of strictly smaller degree would vanish at $\\alpha$, proving $m_\\alpha$ is irreducible in $\\mathbb{Q}[X]$.',
               highlight: true,
             },
@@ -2676,8 +2676,8 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Because $P$ vanishes at $\\alpha$, part (b) forces $m_\\alpha \\mid P$ in $\\mathbb{Q}[X]$ with $\\deg m_\\alpha \\ge 1$.',
             },
             {
-              math: 'P \\text{ irreducible} \\;\\land\\; \\deg m_\\alpha \\ge 1 \\implies \\deg Q = 0 \\implies Q(X) = c \\in \\mathbb{Q}^\\times \\xRightarrow{\\text{both monic}} c = 1 \\implies P = m_\\alpha',
-              reason: 'Irreducibility forbids $\\deg Q \\ge 1$, so $Q$ is a nonzero constant, and comparing leading coefficients $1 = 1 \\cdot c$ yields $P = m_\\alpha$.',
+              math: 'P \\text{ irreducible} \\;\\land\\; \\deg m_\\alpha \\ge 1 \\implies \\deg Q = 0 \\xRightarrow{\\text{both monic}} Q(X) = 1 \\implies P = m_\\alpha',
+              reason: 'Irreducibility forbids $\\deg Q \\ge 1$, so $Q$ is a nonzero constant, and comparing leading coefficients $1 = 1 \\cdot \\operatorname{lc}(Q)$ forces $Q = 1$ and $P = m_\\alpha$.',
               highlight: true,
             },
           ],
@@ -2701,7 +2701,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '10/thm-10.19': {
     intuition: {
       kind: 'key-tip',
-      text: 'Algebraic integers form a well-behaved ring inside $\\mathbb{C}$ whose rational slice is precisely $\\mathbb{Z}$. First, Gauss’s Lemma stops fractions from sneaking into the minimal polynomial $m_\\alpha$ of any $\\alpha \\in \\overline{\\mathbb{Z}}$, immediately forcing $\\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z}$. Second, representing multiplication by $\\alpha \\pm \\beta$ or $\\alpha\\beta$ on the finite integer grid $\\{\\alpha^i \\beta^j\\}$ turns ring closure into a single monic characteristic polynomial $\\det(X I_N - C) \\in \\mathbb{Z}[X]$.',
+      text: 'Algebraic integers form a well-behaved ring inside $\\mathbb{C}$ whose rational slice is precisely $\\mathbb{Z}$. First, Gauss’s Lemma stops fractions from sneaking into the minimal polynomial $m_\\alpha$ of any $\\alpha \\in \\overline{\\mathbb{Z}}$, immediately forcing $\\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z}$. Second, representing multiplication by $\\alpha \\pm \\beta$ or $\\alpha\\beta$ on the finite integer grid of power products of $\\alpha$ and $\\beta$ turns ring closure into the monic characteristic polynomial of an integer matrix.',
     },
     statementFlow: {
       label: 'Structure Theorem for Algebraic Integers (Thm 10.19):',
@@ -2723,7 +2723,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           highlight: true,
           parts: [
             { type: 'pill', math: '\\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z}', tone: 'gold' },
-            { type: 'connector', text: 'so any $q \\in \\overline{\\mathbb{Z}} \\setminus \\mathbb{Z}$ is irrational', tone: 'accent' },
+            { type: 'connector', text: 'so any $\\alpha \\in \\overline{\\mathbb{Z}} \\setminus \\mathbb{Z}$ is irrational', tone: 'accent' },
           ],
         },
         {
@@ -2774,12 +2774,12 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         pillTone: 'green',
       },
       interactiveCheck: {
-        promptText: 'In the proof of Theorem 10.19(c), $\\alpha = \\sqrt{2}$ satisfies a monic quadratic ($m = 2$) and $\\beta = \\sqrt[3]{2}$ satisfies a monic cubic ($n = 3$). How many products $\\alpha^i \\beta^j$ ($0 \\le i < m$, $0 \\le j < n$) form the spanning set $\\mathcal{B}$?',
-        inputPrefix: '$|\\mathcal{B}| = N =$',
+        promptText: 'In the proof of Theorem 10.19(c), $\\alpha = \\sqrt{2}$ has $\\deg m_\\alpha = 2$ and $\\beta = \\sqrt[3]{2}$ has $\\deg m_\\beta = 3$. How many products $\\alpha^\\mu \\beta^\\nu$ ($0 \\le \\mu < 2$, $0 \\le \\nu < 3$) form the spanning set $\\mathcal{B}$?',
+        inputPrefix: '$|\\mathcal{B}| =$',
         acceptedAnswers: ['6'],
-        correctFeedback: 'Correct: $N = mn = 2 \\cdot 3 = 6$, namely $\\mathcal{B} = \\{1, \\sqrt[3]{2}, \\sqrt[3]{4}, \\sqrt{2}, \\sqrt{2}\\sqrt[3]{2}, \\sqrt{2}\\sqrt[3]{4}\\}$, giving a $6 \\times 6$ integer matrix $C$ for $\\alpha + \\beta$ and $\\alpha\\beta$.',
-        wrongFeedback: 'Count the pairs $(i, j)$ with $0 \\le i < 2$ and $0 \\le j < 3$, i.e. $N = m \\cdot n$.',
-        revealAnswer: 'Answer: $6$. The spanning set $\\{\\alpha^i \\beta^j : 0 \\le i < 2,\\; 0 \\le j < 3\\}$ contains $N = 2 \\cdot 3 = 6$ elements.',
+        correctFeedback: 'Correct: $|\\mathcal{B}| = (\\deg m_\\alpha)(\\deg m_\\beta) = 2 \\cdot 3 = 6$, namely $\\mathcal{B} = \\{1, \\sqrt[3]{2}, \\sqrt[3]{4}, \\sqrt{2}, \\sqrt{2}\\sqrt[3]{2}, \\sqrt{2}\\sqrt[3]{4}\\}$, giving a $6 \\times 6$ integer matrix $C$ for $\\alpha + \\beta$ and $\\alpha\\beta$.',
+        wrongFeedback: 'Count the pairs $(\\mu, \\nu)$ with $0 \\le \\mu < 2$ and $0 \\le \\nu < 3$, i.e. $(\\deg m_\\alpha)(\\deg m_\\beta)$.',
+        revealAnswer: 'Answer: $6$. The spanning set $\\{\\alpha^\\mu \\beta^\\nu : 0 \\le \\mu < 2,\\; 0 \\le \\nu < 3\\}$ contains $2 \\cdot 3 = 6$ elements.',
       },
     },
     proof: {
@@ -2789,19 +2789,19 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Prove part (a): $\\alpha \\in \\overline{\\mathbb{Z}} \\iff m_\\alpha \\in \\mathbb{Z}[X]$ via Gauss’s Lemma',
-          whyMove: 'Write a monic integer annihilator $P = m_\\alpha Q$ in $\\mathbb{Q}[X]$ and clear denominators minimally with $d_1, d_2 \\in \\mathbb{Z}_{>0}$ so both $d_1 m_\\alpha$ and $d_2 Q$ are primitive; Gauss’s Lemma then forces $d_1 d_2 = 1$.',
+          whyMove: 'Factor a monic integer annihilator as $P = m_\\alpha P_1$ in $\\mathbb{Q}[X]$ and transfer it to $\\mathbb{Z}[X]$ by Gauss’s Lemma (Lem 10.14(c)); monicity then locks the scaling constants to $\\pm 1$.',
           lines: [
             {
-              math: 'm_\\alpha \\in \\mathbb{Z}[X] \\implies \\alpha \\in \\overline{\\mathbb{Z}} \\text{ (since } m_\\alpha \\text{ is monic)}; \\qquad \\text{Conversely, } P(\\alpha) = 0 \\; (P \\text{ monic} \\in \\mathbb{Z}[X]) \\xRightarrow{\\text{Thm 10.18(b)}} P = m_\\alpha Q',
-              reason: 'Since both $P$ and $m_\\alpha$ are monic, comparing leading terms shows the quotient $Q \\in \\mathbb{Q}[X]$ is monic as well.',
+              math: 'm_\\alpha \\in \\mathbb{Z}[X] \\implies \\alpha \\in \\overline{\\mathbb{Z}} \\text{ (since } m_\\alpha \\text{ is monic)}; \\qquad P(\\alpha) = 0 \\; (P \\text{ monic} \\in \\mathbb{Z}[X]) \\xRightarrow{\\text{Thm 10.18(b)}} P = m_\\alpha P_1',
+              reason: 'Since both $P$ and $m_\\alpha$ are monic, comparing leading terms shows the quotient $P_1 \\in \\mathbb{Q}[X]$ is monic as well.',
             },
             {
-              math: 'd_1, d_2 \\in \\mathbb{Z}_{>0} \\text{ minimal s.t. } d_1 m_\\alpha,\\; d_2 Q \\in \\mathbb{Z}[X] \\implies d_1 m_\\alpha \\text{ and } d_2 Q \\text{ are primitive}',
-              reason: 'If a prime $p$ divided all coefficients of $d_1 m_\\alpha$, it would divide its leading coefficient $d_1$, putting $(d_1/p) m_\\alpha \\in \\mathbb{Z}[X]$ against minimality of $d_1$ (and likewise for $d_2 Q$).',
+              math: 'P = m_\\alpha P_1 \\text{ in } \\mathbb{Q}[X] \\xRightarrow{\\text{Lem 10.14(c)}} \\exists\\, \\lambda, \\mu \\in \\mathbb{Q}^\\times:\\; \\lambda\\mu = 1,\\; \\lambda m_\\alpha \\in \\mathbb{Z}[X],\\; \\mu P_1 \\in \\mathbb{Z}[X]',
+              reason: 'Gauss’s Lemma clears all rational denominators by reciprocal rational rescaling of the two factors.',
             },
             {
-              math: 'd_1 d_2 P = (d_1 m_\\alpha)(d_2 Q) \\xRightarrow{\\text{Lem 10.14(a)}} c(d_1 d_2 P) = 1 \\implies d_1 d_2 c(P) = d_1 d_2 = 1 \\implies d_1 = 1 \\implies m_\\alpha \\in \\mathbb{Z}[X]',
-              reason: 'Because $P$ is monic, $c(P) = 1$; Gauss’s Lemma makes $(d_1 m_\\alpha)(d_2 Q)$ primitive, forcing $d_1 d_2 = 1$, hence $d_1 = 1$ and $m_\\alpha \\in \\mathbb{Z}[X]$.',
+              math: '\\operatorname{lc}(\\lambda m_\\alpha) = \\lambda \\in \\mathbb{Z},\\; \\operatorname{lc}(\\mu P_1) = \\mu \\in \\mathbb{Z},\\; \\lambda\\mu = 1 \\implies \\lambda = \\pm 1 \\implies m_\\alpha = \\pm(\\lambda m_\\alpha) \\in \\mathbb{Z}[X]',
+              reason: 'Because $m_\\alpha$ and $P_1$ are monic, both $\\lambda$ and $\\mu$ are integers whose product is $1$, forcing $\\lambda = \\pm 1$ and $m_\\alpha \\in \\mathbb{Z}[X]$.',
               highlight: true,
             },
           ],
@@ -2810,36 +2810,36 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '2. Deduce part (b): $\\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z}$',
           lines: [
             {
-              math: 'q \\in \\mathbb{Z} \\implies q \\text{ satisfies } X - q = 0 \\implies \\mathbb{Z} \\subseteq \\overline{\\mathbb{Z}} \\cap \\mathbb{Q}',
-              reason: 'Every ordinary integer $q$ satisfies the monic linear integer polynomial $X - q$.',
+              math: '\\alpha \\in \\mathbb{Z} \\implies \\alpha \\text{ satisfies } X - \\alpha = 0 \\implies \\mathbb{Z} \\subseteq \\overline{\\mathbb{Z}} \\cap \\mathbb{Q}',
+              reason: 'Every ordinary integer $\\alpha$ satisfies the monic linear integer polynomial $X - \\alpha$.',
             },
             {
-              math: 'q \\in \\overline{\\mathbb{Z}} \\cap \\mathbb{Q} \\implies m_q(X) = X - q \\xRightarrow{\\text{Part (a)}} X - q \\in \\mathbb{Z}[X] \\implies q \\in \\mathbb{Z}',
-              reason: 'The minimal polynomial of any rational $q$ is $X - q$, so part (a) (or Thm 10.6(c)) forces $q \\in \\mathbb{Z}$.',
+              math: '\\alpha \\in \\overline{\\mathbb{Z}} \\cap \\mathbb{Q} \\implies m_\\alpha(X) = X - \\alpha \\xRightarrow{\\text{Part (a)}} X - \\alpha \\in \\mathbb{Z}[X] \\implies \\alpha \\in \\mathbb{Z}',
+              reason: 'The minimal polynomial of any rational $\\alpha$ is $X - \\alpha$, so part (a) (or Thm 10.6(c)) forces $\\alpha \\in \\mathbb{Z}$.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '3. Prove part (c): subring closure of $\\overline{\\mathbb{Z}}$ via an $mn \\times mn$ integer matrix',
-          whyMove: 'Avoid computing explicit polynomials for $\\alpha \\pm \\beta$ and $\\alpha\\beta$ by letting $\\gamma$ act linearly on the finite $\\mathbb{Z}$-spanning set $\\mathcal{B} = \\{\\alpha^i \\beta^j\\}$ and extracting the monic characteristic polynomial $\\det(X I_N - C)$.',
+          heading: '3. Prove part (c): subring closure of $\\overline{\\mathbb{Z}}$ via an integer matrix',
+          whyMove: 'Avoid computing explicit polynomials for $\\alpha \\pm \\beta$ and $\\alpha\\beta$ by letting $\\gamma$ act linearly on the finite $\\mathbb{Z}$-spanning vector $v$ of power products $\\alpha^\\mu \\beta^\\nu$ and extracting the monic characteristic polynomial $\\det(X I - C)$.',
           lines: [
             {
-              math: 'A(\\alpha) = 0,\\; B(\\beta) = 0 \\; (\\text{monic in } \\mathbb{Z}[X],\\; \\deg A = m,\\; \\deg B = n) \\implies \\mathcal{B} := \\{\\alpha^i \\beta^j : 0 \\le i < m,\\; 0 \\le j < n\\} = \\{v_1, \\dots, v_N\\} \\; (N = mn)',
-              reason: 'Since $\\alpha^m$ reduces to a $\\mathbb{Z}$-combination of $1, \\dots, \\alpha^{m-1}$ and $\\beta^n$ to $1, \\dots, \\beta^{n-1}$, every monomial $\\alpha^r \\beta^s$ lies in the $\\mathbb{Z}$-span of $\\mathcal{B}$.',
+              math: '\\alpha, \\beta \\in \\overline{\\mathbb{Z}} \\xRightarrow{\\text{Part (a)}} m_\\alpha, m_\\beta \\in \\mathbb{Z}[X] \\text{ monic}; \\qquad \\mathcal{B} := \\{\\alpha^\\mu \\beta^\\nu : 0 \\le \\mu < \\deg m_\\alpha,\\; 0 \\le \\nu < \\deg m_\\beta\\}',
+              reason: 'Reducing powers $\\ge \\deg m_\\alpha$ of $\\alpha$ and $\\ge \\deg m_\\beta$ of $\\beta$ via $m_\\alpha(\\alpha) = 0$ and $m_\\beta(\\beta) = 0$ keeps every product $\\alpha^\\mu \\beta^\\nu$ inside the $\\mathbb{Z}$-span of the $(\\deg m_\\alpha)(\\deg m_\\beta)$ generators in $\\mathcal{B}$.',
             },
             {
-              math: '\\gamma \\in \\{\\alpha + \\beta,\\; \\alpha - \\beta,\\; \\alpha\\beta\\} \\implies \\forall\\, 1 \\le r \\le N:\\; \\gamma v_r = \\sum_{s=1}^{N} c_{rs} v_s \\quad (c_{rs} \\in \\mathbb{Z}), \\qquad C := (c_{rs}) \\in \\mathbb{Z}^{N \\times N}',
-              reason: 'Multiplying any generator $v_r = \\alpha^i \\beta^j$ by $\\alpha \\pm \\beta$ or $\\alpha\\beta$ produces a $\\mathbb{Z}$-combination of monomials, which reduces back into the $\\mathbb{Z}$-span of $\\mathcal{B}$.',
+              math: 'v := (\\text{column vector of } \\mathcal{B}) \\neq 0 \\; (1 \\in \\mathcal{B}); \\qquad \\gamma \\in \\{\\alpha + \\beta,\\; \\alpha - \\beta,\\; \\alpha\\beta\\} \\implies \\exists\\text{ integer matrix } C:\\; \\gamma v = C v',
+              reason: 'Multiplying each entry of $v$ by $\\gamma$ and reducing back into the $\\mathbb{Z}$-span of $\\mathcal{B}$ builds a square integer matrix $C$ satisfying $(\\gamma I - C)v = 0$.',
             },
             {
-              math: 'v := (v_1, \\dots, v_N)^T \\neq 0 \\; (\\text{since } 1 \\in \\mathcal{B}), \\quad (\\gamma I_N - C) v = 0 \\implies \\det(\\gamma I_N - C) = 0',
-              reason: 'A homogeneous linear system with a nonzero vector $v$ in its kernel must have vanishing determinant; expanding $F(X) := \\det(X I_N - C)$ yields a monic polynomial in $\\mathbb{Z}[X]$ with $F(\\gamma) = 0$, so $\\gamma \\in \\overline{\\mathbb{Z}}$.',
+              math: '(\\gamma I - C) v = 0,\\; v \\neq 0 \\implies \\det(\\gamma I - C) = 0, \\qquad \\det(X I - C) \\in \\mathbb{Z}[X] \\text{ monic} \\implies \\gamma \\in \\overline{\\mathbb{Z}}',
+              reason: 'A homogeneous linear system with a nonzero vector $v$ in its kernel has vanishing determinant, so $\\gamma$ is a root of the monic integer polynomial $\\det(X I - C)$.',
               highlight: true,
             },
             {
-              math: '\\text{Over } \\mathbb{Q}:\\; C \\in \\mathbb{Q}^{N \\times N} \\text{ closes } \\overline{\\mathbb{Q}} \\text{ under } +, -, \\times; \\quad \\alpha \\neq 0,\\; \\sum_{j=0}^{d} c_j \\alpha^j = 0 \\; (c_0 \\neq 0) \\implies \\sum_{j=0}^{d} c_j (1/\\alpha)^{d-j} = 0',
-              reason: 'The same matrix argument over $\\mathbb{Q}$ closes $\\overline{\\mathbb{Q}}$ under $+, -, \\times$, and reversing $m_\\alpha$ (with $c_0 \\neq 0$ by irreducibility) puts $1/\\alpha \\in \\overline{\\mathbb{Q}}$, making $\\overline{\\mathbb{Q}}$ a subfield of $\\mathbb{C}$.',
+              math: '\\text{Over } \\mathbb{Q}:\\; \\text{rational } C \\text{ closes } \\overline{\\mathbb{Q}} \\text{ under } +, -, \\times; \\qquad \\alpha \\neq 0 \\implies m_\\alpha(0) \\neq 0 \\implies X^{\\deg m_\\alpha} m_\\alpha(1/X) \\in \\mathbb{Q}[X] \\text{ vanishes at } 1/\\alpha',
+              reason: 'The same matrix argument with rational entries closes $\\overline{\\mathbb{Q}}$ under $+, -, \\times$, and reversing $m_\\alpha$ (whose constant term is nonzero by irreducibility) puts $1/\\alpha \\in \\overline{\\mathbb{Q}}$, making $\\overline{\\mathbb{Q}}$ a subfield of $\\mathbb{C}$.',
             },
           ],
         },
@@ -2848,9 +2848,9 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     postProofQuestions: [
       {
         id: 'q1-thm1019-detmonic',
-        label: 'Why $\\det(X I_N - C)$ is always monic in $\\mathbb{Z}[X]$:',
-        prompt: 'In Step 3, how do we know the polynomial $F(X) = \\det(X I_N - C)$ is monic of degree $N$ with integer coefficients for every integer matrix $C \\in \\mathbb{Z}^{N \\times N}$?',
-        answer: 'In the Leibniz expansion $\\sum_{\\sigma \\in S_N} \\operatorname{sgn}(\\sigma) \\prod_{r=1}^N (X \\delta_{r,\\sigma(r)} - c_{r,\\sigma(r)})$, every entry lies in $\\mathbb{Z}[X]$, so the determinant stays in $\\mathbb{Z}[X]$. The identity permutation $\\sigma = \\mathrm{id}$ contributes $\\prod_{r=1}^N (X - c_{rr}) = X^N + \\dots$, whereas every non-identity permutation fixes at most $N - 2$ indices and therefore has degree at most $N - 2$, leaving leading term $+1 \\cdot X^N$.',
+        label: 'Why $\\det(X I - C)$ is always monic in $\\mathbb{Z}[X]$:',
+        prompt: 'In Step 3, how do we know the polynomial $\\det(X I - C)$ is monic of degree $N = (\\deg m_\\alpha)(\\deg m_\\beta)$ with integer coefficients for every $N \\times N$ integer matrix $C$?',
+        answer: 'In the Leibniz expansion of $\\det(X I - C)$, every entry lies in $\\mathbb{Z}[X]$, so the determinant stays in $\\mathbb{Z}[X]$. The identity permutation multiplies the $N$ diagonal entries $(X - c_{11})\\cdots(X - c_{NN}) = X^N + \\dots$, whereas every non-identity permutation fixes at most $N - 2$ diagonal entries and therefore has degree at most $N - 2$, leaving leading term $+1 \\cdot X^N$.',
       },
     ],
     thinkPrompt: {

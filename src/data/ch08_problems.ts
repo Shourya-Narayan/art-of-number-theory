@@ -24,7 +24,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     hint:
       'Compute $v_2(100!)$, $v_3(100!)$, and $v_5(100!)$ using Theorem 8.5. Then factor each base ($10 = 2 \\cdot 5$ and $12 = 2^2 \\cdot 3$) and find which prime-power requirement runs out first.',
     keyIdea:
-      'Apply Legendre’s floor formula (Thm 8.5) at $p = 2, 3, 5$ (cross-checking with base-$p$ digits), then take $\\min_{p \\mid b} \\lfloor v_p(100!) / v_p(b) \\rfloor$ for bases $b = 10$ and $b = 12$.',
+      'Apply Legendre’s floor formula (Thm 8.5) at $2, 3, 5$ (cross-checking with base-$2, 3, 5$ digits), then compare prime-power bottlenecks for bases $10 = 2 \\cdot 5$ and $12 = 2^2 \\cdot 3$.',
     steps: [
       {
         label: '1. Evaluate v₂(100!), v₃(100!), and v₅(100!) via Legendre',
@@ -300,22 +300,22 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Evaluate each of the following valuations: (a) $v_3(7^{81} - 4^{81})$, (b) $v_5(11^{75} + 14^{75})$, (c) $v_2(5^{24} - 3^{24})$, (d) $v_2(5^{24} + 3^{24})$.',
     hint:
-      'Check the LTE hypotheses before applying any formula: $p \\nmid x, y$, $p \\mid (x \\mp y)$, odd exponent for sum-LTE, and for $p = 2$ distinguish $v_2(x^n - y^n)$ (when $4 \\nmid (x - y)$) from even-$n$ sums $x^n + y^n$.',
+      'Check the LTE hypotheses before applying any formula: the prime divides neither base, divides the base difference or sum, the exponent is odd for sum-LTE, and for prime $2$ distinguish differences (when $4$ does not divide the base difference) from even-exponent sums.',
     keyIdea:
-      'Work through the LTE decision chart (Fig 8.5), checking $p \\nmid x, y$, $p \\mid x \\mp y$, exponent parity, and whether $4 \\mid (x - y)$ for $p = 2$.',
+      'Work through the LTE decision chart (Fig 8.5), checking prime coprimality with both bases, divisibility of the base difference or sum, exponent parity, and divisibility by $4$ at prime $2$.',
     steps: [
       {
         label: '1. Parts (a) and (b): Odd-prime difference & sum LTE (Thm 8.9)',
         whyMove:
-          'Before computing any power valuation, run the LTE hypothesis checklist: confirm $p$ is odd, $p$ divides neither base, $p$ divides $x - y$ (or $x + y$), and for sums verify that the exponent $n$ is odd.',
+          'Before computing any power valuation, run the LTE hypothesis checklist: confirm the prime is odd, divides neither base, divides the base difference (or sum), and for sums verify that the exponent is odd.',
         lines: [
           {
-            math: '\\text{(a) } p = 3 \\text{ odd},\\; 3 \\nmid 7, 4,\\; 3 \\mid (7 - 4) \\xrightarrow{\\text{Thm 8.9(1)}} v_3(7^{81} - 4^{81}) = v_3(3) + v_3(81) = 1 + 4 = 5',
-            reason: 'All odd-prime difference LTE hypotheses hold at $p = 3$, and $81 = 3^4$ gives $v_3(81) = 4$.',
+            math: '\\text{(a) } 3 \\text{ odd},\\; 3 \\nmid 7, 4,\\; 3 \\mid (7 - 4) \\xrightarrow{\\text{Thm 8.9(1)}} v_3(7^{81} - 4^{81}) = v_3(3) + v_3(81) = 1 + 4 = 5',
+            reason: 'All odd-prime difference LTE hypotheses hold for prime $3$, and $81 = 3^4$ gives $v_3(81) = 4$.',
           },
           {
-            math: '\\text{(b) } p = 5 \\text{ odd},\\; 5 \\nmid 11, 14,\\; 5 \\mid (11 + 14) = 25,\\; 75 = 3 \\cdot 5^2 \\text{ odd}',
-            reason: 'Check every odd-prime sum LTE precondition, especially that $n = 75$ is odd.',
+            math: '\\text{(b) } 5 \\text{ odd},\\; 5 \\nmid 11, 14,\\; 5 \\mid (11 + 14) = 25,\\; 75 = 3 \\cdot 5^2 \\text{ odd}',
+            reason: 'Check every odd-prime sum LTE precondition, especially that the exponent $75$ is odd.',
           },
           {
             math: '\\xrightarrow{\\text{Thm 8.9(2)}} v_5(11^{75} + 14^{75}) = v_5(25) + v_5(75) = 2 + 2 = 4',
@@ -334,11 +334,11 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Part (c): General even-n p = 2 LTE (4 ∤ 5 − 3)',
         whyMove:
-          'At $p = 2$, never default to the odd-prime formula without testing $4 \\mid (x - y)$: here $5 - 3 = 2$ is not divisible by $4$ and $n = 24$ is even, so Thm 8.10(2) must include $v_2(5 + 3) - 1$.',
+          'For prime $2$, never default to the odd-prime formula without testing $4 \\mid (5 - 3)$: here $5 - 3 = 2$ is not divisible by $4$ and the exponent $24$ is even, so Thm 8.10(2) must include $v_2(5 + 3) - 1$.',
         lines: [
           {
-            math: '2 \\nmid 5, 3,\\; n = 24 = 2^3 \\cdot 3 \\text{ even},\\; 4 \\nmid (5 - 3) = 2',
-            reason: 'Both bases are odd and $n = 24$ is even, while $4 \\nmid (5 - 3)$ puts us in the general even-$n$ branch.',
+            math: '2 \\nmid 5, 3,\\; 24 = 2^3 \\cdot 3 \\text{ even},\\; 4 \\nmid (5 - 3) = 2',
+            reason: 'Both bases are odd and the exponent $24$ is even, while $4 \\nmid (5 - 3)$ puts us in the general even-exponent branch.',
           },
           {
             math: '\\xrightarrow{\\text{Thm 8.10(2)}} v_2(5^{24} - 3^{24}) = v_2(5 - 3) + v_2(5 + 3) + v_2(24) - 1 = 1 + 3 + 3 - 1 = 6',
@@ -347,7 +347,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: ['v_2(5^{24} - 3^{24}) = v_2(5 - 3) + v_2(5 + 3) + v_2(24) - 1 = 1 + 3 + 3 - 1 = 6'],
-        note: 'Because $4 \\nmid (5 - 3) = 2$ and $n = 24$ is even, Thm 8.10(2) adds $v_2(5 + 3) - 1 = 2$ beyond the naive value $1 + 3 = 4$.',
+        note: 'Because $4 \\nmid (5 - 3) = 2$ and the exponent $24$ is even, Thm 8.10(2) adds $v_2(5 + 3) - 1 = 2$ beyond the naive value $1 + 3 = 4$.',
         isKeyManipulation: true,
         tag: 'even-c',
         chips: [{ text: '(c) $= 1 + 3 + 3 - 1 = 6$', tone: 'green', tag: 'even-c' }],
@@ -355,11 +355,11 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Part (d): Even-n sum trap locks v₂(5²⁴ + 3²⁴) = 1',
         whyMove:
-          'For a sum of even powers of odd integers at $p = 2$, reduce modulo $4$ immediately: every odd square is congruent to $1 \\pmod{4}$, so $x^{2k} + y^{2k}$ can never lift above $v_2 = 1$.',
+          'For a sum of even powers of odd integers at prime $2$, reduce modulo $4$ immediately: every odd square is congruent to $1 \\pmod{4}$, so $(5^{12})^2 + (3^{12})^2$ can never lift above $v_2 = 1$.',
         lines: [
           {
             math: '5^{24} = (5^{12})^2 \\equiv 1 \\pmod{4}, \\qquad 3^{24} = (3^{12})^2 \\equiv 1 \\pmod{4}',
-            reason: 'Every odd square satisfies $u^2 \\equiv 1 \\pmod{4}$, regardless of the odd base.',
+            reason: 'Every odd square is congruent to $1 \\pmod{4}$, regardless of the odd base.',
           },
           {
             math: '5^{24} + 3^{24} \\equiv 1 + 1 = 2 \\pmod{4} \\xrightarrow{\\text{Thm 8.10(4)}} v_2(5^{24} + 3^{24}) = 1',
@@ -371,7 +371,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
         note: 'By Thm 8.10(4), sums of even powers of odd integers never have $v_2 > 1$. Final answers: $5, 4, 6, 1$.',
         isKeyManipulation: true,
         tag: 'trap-d',
-        chips: [{ text: '(d) $= 1$ (even-$n$ sum case)', tone: 'gold', tag: 'trap-d' }],
+        chips: [{ text: '(d) $= 1$ (even-exponent sum case)', tone: 'gold', tag: 'trap-d' }],
       },
     ],
     takeaway:
@@ -398,7 +398,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     hint:
       'Compute $v_3(2457)$ by factoring out powers of $3$. Check whether $a = b = c$ or $b = c$ can happen first; once $c$ is strictly smallest, apply Lemma 8.4 to peel off $c$, divide by $3^c$, and repeat.',
     keyIdea:
-      'Factor $2457 = 27 \\cdot 91$ and peel off $c$, then $b$, then $a$ using the Unique Minimum Principle (Lem 8.4) at $p = 3$, checking equal-exponent cases $b = c$ and $a = b$ first.',
+      'Factor $2457 = 27 \\cdot 91$ and peel off $c$, then $b$, then $a$ using the Unique Minimum Principle (Lem 8.4) at prime $3$, checking equal-exponent cases $b = c$ and $a = b$ first.',
     steps: [
       {
         label: '1. Factor 2457 = 3³ · 91 and eliminate b = c collapses',
@@ -692,7 +692,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     hint:
       'Factor $144 = 2^4 \\cdot 9$ and test the tied cases $b = c$ and $a = b$ first. Once $c < b < a$, Lemma 8.4 fixes $c = v_2(144)$, after which dividing by $2^c$ and adding $1$ exposes $b$ and $a$.',
     keyIdea:
-      'Factor $144 = 2^4 \\cdot 9$ and apply the Unique Minimum Principle (Lem 8.4) at $p = 2$ twice (after ruling out $b = c$ and $a = b$) to determine $c = 4$, then $b = 5$, then $a = 7$.',
+      'Factor $144 = 2^4 \\cdot 9$ and apply the Unique Minimum Principle (Lem 8.4) at prime $2$ twice (after ruling out $b = c$ and $a = b$) to determine $c = 4$, then $b = 5$, then $a = 7$.',
     steps: [
       {
         label: '1. Rule out b = c and peel c = v₂(144) = 4 via Lem 8.4',
@@ -814,11 +814,11 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Factor out 2⁴ − 1 = 15 to inject the forbidden prime 3',
         whyMove:
-          'Once $d \\mid a$, algebraic factoring forces $(2^d - 1) \\mid (2^a - 1)$. Check the prime factors of $2^4 - 1 = 15$: the appearance of $3$ immediately clashes with $5^b 7^c$.',
+          'Once $4 \\mid a$, algebraic factoring forces $(2^4 - 1) \\mid (2^a - 1)$. Check the prime factors of $2^4 - 1 = 15$: the appearance of $3$ immediately clashes with $5^b 7^c$.',
         lines: [
           {
             math: 'a = 4k \\implies 2^4 - 1 \\mid (2^4)^k - 1 = 2^a - 1',
-            reason: 'Apply the algebraic divisibility $(x - 1) \\mid (x^k - 1)$ with $x = 2^4 = 16$.',
+            reason: 'Factor $(2^4)^k - 1 = (2^4 - 1)(1 + 16 + \\dots + 16^{k-1})$ using the geometric identity.',
           },
           {
             math: '15 = 3 \\cdot 5 \\mid (2^a - 1) = 5^b 7^c \\implies 3 \\mid 5^b 7^c \\; (\\bot)',
@@ -1057,12 +1057,12 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     hint:
       'Let $k$ be the largest $2$-adic valuation occurring in $I = \\{m, m + 1, \\dots, m + n\\}$. Show that between any two odd multiples of $2^k$ lies an even multiple of $2^k$, making the $v_2$-maximizer unique, then invoke Lemma 8.4.',
     keyIdea:
-      'Inspect $p = 2$ on the contiguous block $I = \\{m, m + 1, \\dots, m + n\\}$ ($n \\ge 1$). Between any two odd multiples of $2^k$ lies an even multiple of $2^k$ (hence a multiple of $2^{k+1}$), so the maximum $k = \\max_{j \\in I} v_2(j) \\ge 1$ is attained by a unique $j^* \\in I$.',
+      'Inspect prime $2$ on the contiguous block $I = \\{m, m + 1, \\dots, m + n\\}$ ($n \\ge 1$). Between any two odd multiples of $2^k$ lies an even multiple of $2^k$ (hence a multiple of $2^{k+1}$), so the maximum $k = \\max_{j \\in I} v_2(j) \\ge 1$ is attained by a unique $j^* \\in I$.',
     steps: [
       {
         label: '1. Maximize v₂(j) across the interval I = {m, m + 1, …, m + n}',
         whyMove:
-          'Unlike $H_n = \\sum_{j=1}^n 1/j$, a shifted block $I = \\{m, \\dots, m + n\\}$ need not contain a pure power of $2$ (for instance $\\{5, 6, 7\\}$). Instead of hunting for $2^k$, simply maximize $v_2(j)$ over all $j \\in I$.',
+          'Unlike $1 + \\frac{1}{2} + \\dots + \\frac{1}{n}$, a shifted block $I = \\{m, \\dots, m + n\\}$ need not contain a pure power of $2$ (for instance $\\{5, 6, 7\\}$). Instead of hunting for $2^k$, simply maximize $v_2(j)$ over all $j \\in I$.',
         lines: [
           {
             math: 'I := \\{m, m + 1, \\dots, m + n\\}, \\qquad |I| = n + 1 \\ge 2',
@@ -1082,27 +1082,27 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Prove the maximum k is attained by a unique integer j* ∈ I',
         whyMove:
-          'Test whether two distinct integers $j_1 < j_2$ in $I$ can tie at the maximum valuation $k$: writing them as odd multiples $2^k q_1 < 2^k q_2$ forces an even integer $q_1 + 1$ strictly between them, placing a multiple of $2^{k+1}$ inside the contiguous block $I$.',
+          'Test whether two distinct integers $j_1 < j_2$ in $I$ can tie at the maximum valuation $k$: writing them as odd multiples $2^k u_1 < 2^k u_2$ forces an even integer $u_1 + 1$ strictly between them, placing a multiple of $2^{k+1}$ inside the contiguous block $I$.',
         lines: [
           {
-            math: 'j_1, j_2 \\in I,\\; j_1 < j_2,\\; v_2(j_1) = v_2(j_2) = k \\implies j_1 = 2^k q_1,\\; j_2 = 2^k q_2 \\quad (q_1 < q_2 \\text{ odd})',
-            reason: 'Suppose two distinct elements of $I$ attain the maximum valuation $k$, so their $2$-free cofactors $q_1, q_2$ are odd.',
+            math: 'j_1, j_2 \\in I,\\; j_1 < j_2,\\; v_2(j_1) = v_2(j_2) = k \\implies j_1 = 2^k u_1,\\; j_2 = 2^k u_2 \\quad (u_1 < u_2 \\text{ odd})',
+            reason: 'Suppose two distinct elements of $I$ attain the maximum valuation $k$, so their $2$-free cofactors $u_1, u_2$ are odd.',
           },
           {
-            math: 'q_1 < q_2 \\text{ odd} \\implies q_1 < q_1 + 1 < q_2 \\implies j_{\\text{mid}} := 2^k(q_1 + 1) \\in (j_1, j_2) \\subset I',
+            math: 'u_1 < u_2 \\text{ odd} \\implies u_1 < u_1 + 1 < u_2 \\implies j_{\\text{mid}} := 2^k(u_1 + 1) \\in (j_1, j_2) \\subset I',
             reason: 'Because $I$ is an interval of consecutive integers, the midpoint $j_{\\text{mid}}$ lies inside $I$.',
           },
           {
-            math: 'q_1 \\text{ odd} \\implies 2 \\mid (q_1 + 1) \\implies v_2(j_{\\text{mid}}) \\ge k + 1 > k \\; (\\bot) \\implies \\exists!\\, j^* \\in I \\text{ with } v_2(j^*) = k',
-            reason: 'The even factor $q_1 + 1$ adds at least one more power of $2$, contradicting maximality of $k$ and proving uniqueness of $j^*$.',
+            math: 'u_1 \\text{ odd} \\implies 2 \\mid (u_1 + 1) \\implies v_2(j_{\\text{mid}}) \\ge k + 1 > k \\; (\\bot) \\implies \\exists!\\, j^* \\in I \\text{ with } v_2(j^*) = k',
+            reason: 'The even factor $u_1 + 1$ adds at least one more power of $2$, contradicting maximality of $k$ and proving uniqueness of $j^*$.',
             highlight: true,
           },
         ],
-        math: ['j_1 = 2^k q_1 < 2^k q_2 = j_2 \\; (q_1, q_2 \\text{ odd}) \\implies q_2 \\ge q_1 + 2 \\implies j_{\\text{mid}} := 2^k(q_1 + 1) \\in I,\\; v_2(j_{\\text{mid}}) \\ge k + 1 \\; (\\bot)'],
-        note: 'Because $q_1 + 1$ is even and sits strictly between $q_1$ and $q_2$, the midpoint $j_{\\text{mid}}$ lies inside the contiguous interval $I$ with strictly higher $2$-adic valuation, contradicting the maximality of $k$.',
+        math: ['j_1 = 2^k u_1 < 2^k u_2 = j_2 \\; (u_1, u_2 \\text{ odd}) \\implies u_2 \\ge u_1 + 2 \\implies j_{\\text{mid}} := 2^k(u_1 + 1) \\in I,\\; v_2(j_{\\text{mid}}) \\ge k + 1 \\; (\\bot)'],
+        note: 'Because $u_1 + 1$ is even and sits strictly between $u_1$ and $u_2$, the midpoint $j_{\\text{mid}}$ lies inside the contiguous interval $I$ with strictly higher $2$-adic valuation, contradicting the maximality of $k$.',
         isKeyManipulation: true,
         tag: 'unique-jstar',
-        chips: [{ text: 'Midpoint $2^k(q_1+1) \\in I$ has $v_2 \\ge k+1$', tone: 'red', tag: 'unique-jstar' }],
+        chips: [{ text: 'Midpoint $2^k(u_1+1) \\in I$ has $v_2 \\ge k+1$', tone: 'red', tag: 'unique-jstar' }],
       },
       {
         label: '3. Apply the Unique Minimum Principle (Lem 8.4) at p = 2',
@@ -1147,14 +1147,14 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Define the $n$-th Catalan number $C_n = \\dfrac{1}{n + 1}\\binom{2n}{n}$ for integers $n \\ge 0$. (a) Using Kummer’s Theorem directly (without binomial subtraction identities), prove that $C_n \\in \\mathbb{Z}$ for every $n \\ge 0$. (b) Determine all integers $n \\ge 0$ for which $C_n$ is odd.',
     hint:
-      'In (a), let $e = v_p(n + 1)$, inspect the $e$ lowest base-$p$ digits of $n$, and use Theorem 8.6 to show $n + n$ produces at least $e$ base-$p$ carries. In (b), write $n + 1 = 2^e(2q + 1)$ and compute $v_2(C_n)$ via $v_2\\binom{2n}{n} = S_2(n)$.',
+      'In (a), set $e = v_p(n + 1)$, inspect the $e$ lowest base-$p$ digits of $n$, and use Theorem 8.6 to show $n + n$ produces at least $e$ carries. In (b), relate $S_2(n)$ to $S_2(n + 1)$ using $v_2\\binom{2n}{n} = S_2(n)$ to simplify $v_2(C_n)$.',
     keyIdea:
-      'In (a), set $e = v_p(n + 1)$: the congruence $n \\equiv -1 \\pmod{p^e}$ forces the $e$ lowest base-$p$ digits of $n$ to equal $p - 1$, producing at least $e$ carries in $n + n$. In (b), write $n + 1 = 2^e(2q + 1)$ to simplify $v_2(C_n)$ directly to $S_2(q)$.',
+      'In (a), set $e = v_p(n + 1)$: the congruence $n \\equiv -1 \\pmod{p^e}$ forces the $e$ lowest base-$p$ digits of $n$ to equal $p - 1$, producing at least $e$ carries in $n + n$. In (b), subtracting $1$ from $n + 1$ flips $1$ bit and $e$ trailing zeros, simplifying $v_2(C_n)$ directly to $S_2(n + 1) - 1$.',
     steps: [
       {
         label: '1. Part (a): e = vₚ(n + 1) forces e rightmost base-p digits of n to be p − 1',
         whyMove:
-          'To prove $C_n = \\frac{1}{n+1}\\binom{2n}{n} \\in \\mathbb{Z}$ purely from Kummer’s Theorem (Thm 8.6), fix any prime $p$ and show $v_p\\!\\binom{2n}{n} \\ge v_p(n + 1)$. Translating $p^e \\mid (n + 1)$ into base $p$ exposes $e$ trailing digits equal to $p - 1$ inside $n$.',
+          'To prove $C_n = \\frac{1}{n+1}\\binom{2n}{n} \\in \\mathbb{Z}$ purely from Kummer’s Theorem (Thm 8.6), fix any prime $p$ and show $v_p\\!\\binom{2n}{n} \\ge v_p(n + 1)$. Translating $p^e \\mid (n + 1)$ into base $p$ exposes $e$ trailing digits $n_i$ equal to $p - 1$ inside $n$.',
         lines: [
           {
             math: 'e := v_p(n + 1); \\qquad e = 0 \\implies v_p\\!\\binom{2n}{n} \\ge 0 = e \\text{ automatically}',
@@ -1165,12 +1165,12 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Subtracting $1$ from $p^e$ produces $e$ consecutive maximum base-$p$ digits $p - 1$.',
           },
           {
-            math: 'd_0 = d_1 = \\dots = d_{e-1} = p - 1 \\qquad (\\text{lowest } e \\text{ base-}p \\text{ digits of } n)',
+            math: 'n_0 = n_1 = \\dots = n_{e-1} = p - 1 \\qquad (\\text{lowest } e \\text{ base-}p \\text{ digits of } n)',
             reason: 'Reducing modulo $p^e$ fixes the rightmost $e$ base-$p$ digits of $n$ to equal $p - 1$.',
             highlight: true,
           },
         ],
-        math: ['e := v_p(n + 1) \\ge 1 \\implies p^e \\mid n + 1 \\iff n \\equiv -1 \\pmod{p^e} \\implies d_0 = d_1 = \\dots = d_{e-1} = p - 1 \\text{ in base } p'],
+        math: ['e := v_p(n + 1) \\ge 1 \\implies p^e \\mid n + 1 \\iff n \\equiv -1 \\pmod{p^e} \\implies n_0 = n_1 = \\dots = n_{e-1} = p - 1 \\text{ in base } p'],
         note: 'When $e = 0$, the inequality $v_p\\!\\binom{2n}{n} \\ge 0$ holds automatically; when $e \\ge 1$, $p^e \\mid (n + 1)$ forces the lowest $e$ base-$p$ digits of $n$ to equal $p - 1$, ensuring a carry in each of those positions.',
         tag: 'max-digits',
         chips: [{ text: 'Low $e$ digits of $n$ equal $p - 1$', tone: 'blue', tag: 'max-digits' }],
@@ -1181,21 +1181,21 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           'Apply Kummer’s Theorem (Thm 8.6) to $\\binom{2n}{n} = \\binom{n + n}{n}$: because every base-$p$ digit of $n$ in positions $0$ through $e - 1$ equals $p - 1$, doubling $n$ overflows every one of those $e$ columns.',
         lines: [
           {
-            math: '\\text{Position } 0: \\quad (p - 1) + (p - 1) = 2p - 2 \\ge p \\quad (\\text{since } p \\ge 2) \\implies c_0 = 1',
-            reason: 'Even at $p = 2$, $1 + 1 = 2 \\ge 2$ triggers a carry $c_0 = 1$ out of position $0$.',
+            math: '\\text{Position } 0: \\quad (p - 1) + (p - 1) = 2p - 2 \\ge p \\quad (\\text{since } p \\ge 2) \\implies \\text{carry } 1',
+            reason: 'Even at $p = 2$, $1 + 1 = 2 \\ge 2$ triggers a carry of $1$ out of position $0$.',
           },
           {
-            math: '\\text{Positions } 1 \\le i \\le e - 1: \\quad (p - 1) + (p - 1) + c_{i-1} = 2p - 1 \\ge p \\implies c_i = 1',
-            reason: 'Inductively, incoming carry $c_{i-1} = 1$ keeps every column $i < e$ overflowing to $2p - 1 \\ge p$.',
+            math: '\\text{Positions } 1 \\le i \\le e - 1: \\quad (p - 1) + (p - 1) + 1 = 2p - 1 \\ge p \\implies \\text{carry } 1',
+            reason: 'Inductively, the incoming carry keeps every column $1 \\le i \\le e - 1$ overflowing to $2p - 1 \\ge p$.',
           },
           {
-            math: 'v_p\\!\\binom{2n}{n} = \\sum_{i \\ge 0} c_i \\ge e = v_p(n + 1) \\; (\\forall p) \\xrightarrow{\\text{Thm 8.2(2)}} C_n = \\frac{1}{n + 1}\\binom{2n}{n} \\in \\mathbb{Z}',
+            math: 'v_p\\!\\binom{2n}{n} = \\#\\{\\text{base-}p\\text{ carries in } n + n\\} \\ge e = v_p(n + 1) \\; (\\forall p) \\xrightarrow{\\text{Thm 8.2(2)}} C_n = \\frac{1}{n + 1}\\binom{2n}{n} \\in \\mathbb{Z}',
             reason: 'Kummer’s carry count gives $v_p(C_n) \\ge 0$ for every prime $p$, proving $C_n$ is an integer for all $n \\ge 0$.',
             highlight: true,
           },
         ],
         math: [
-          '\\text{Pos } 0: \\; (p-1)+(p-1) = 2p - 2 \\ge p \\implies c_0 = 1; \\qquad \\text{Pos } 1 \\le i \\le e - 1: \\; 2(p-1) + 1 = 2p - 1 \\ge p \\implies c_i = 1',
+          '\\text{Pos } 0: \\; (p-1)+(p-1) = 2p - 2 \\ge p \\; (\\text{carry } 1); \\qquad \\text{Pos } 1 \\le i \\le e - 1: \\; 2(p-1) + 1 = 2p - 1 \\ge p \\; (\\text{carry } 1)',
           '\\xrightarrow{\\text{Thm 8.6}} v_p\\!\\binom{2n}{n} \\ge e = v_p(n + 1) \\; (\\forall p) \\implies C_n \\in \\mathbb{Z}',
         ],
         note: 'Every prime $p$ satisfies $v_p(C_n) \\ge 0$, proving $C_n \\in \\mathbb{Z}$ directly from Kummer’s carry characterization.',
@@ -1204,40 +1204,40 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$v_p\\binom{2n}{n} \\ge v_p(n+1) \\implies C_n \\in \\mathbb{Z}$', tone: 'green', tag: 'kum-cat-int' }],
       },
       {
-        label: '3. Part (b): Split n + 1 = 2ᵉ(2q + 1) into disjoint binary blocks to get v₂(Cₙ) = S₂(q)',
+        label: '3. Part (b): Relate S₂(n) to S₂(n + 1) to get v₂(Cₙ) = S₂(n + 1) − 1',
         whyMove:
-          'For Part (b), combine $v_2\\!\\binom{2n}{n} = S_2(n)$ (WE 8.16(b)) with $v_2(n + 1) = e$: writing $n + 1 = 2^e(2q + 1)$ splits $n = 2^{e+1}q + (2^e - 1)$ into non-overlapping binary ranges so $e$ cancels identically.',
+          'For Part (b), combine $v_2\\!\\binom{2n}{n} = S_2(n)$ (WE 8.16(b)) with $e = v_2(n + 1)$: splitting off the lowest $1$-bit $2^e$ of $n + 1$ separates both $n + 1$ and $n$ into disjoint binary ranges so $e$ cancels identically.',
         lines: [
           {
-            math: 'n + 1 = 2^e(2q + 1) \\; (e, q \\in \\mathbb{Z}_{\\ge 0}) \\implies n = 2^{e+1}q + (2^e - 1)',
-            reason: 'Factor out the exact power of $2$ from $n + 1$ and subtract $1$ to separate $n$ into high and low bit blocks.',
+            math: 'e := v_2(n + 1) \\ge 0 \\implies 2^{e+1} \\mid (n + 1 - 2^e), \\qquad n + 1 = (n + 1 - 2^e) + 2^e, \\qquad n = (n + 1 - 2^e) + (2^e - 1)',
+            reason: 'The high part $n + 1 - 2^e$ uses only bits $\\ge e + 1$, disjoint from both $2^e$ (bit $e$) and $2^e - 1$ (bits $0, \\dots, e - 1$).',
           },
           {
-            math: '2^{e+1}q \\text{ uses bits } \\ge e + 1, \\quad 2^e - 1 = (\\underbrace{1\\dots 1}_{e})_2 \\text{ uses bits } 0 \\dots e - 1 \\implies S_2(n) = S_2(q) + e',
-            reason: 'Because bit position $e$ is $0$, the two binary blocks never overlap and their $1$-bit counts add cleanly.',
+            math: 'S_2(n + 1) = S_2(n + 1 - 2^e) + 1, \\qquad S_2(n) = S_2(n + 1 - 2^e) + e \\implies S_2(n) - e = S_2(n + 1) - 1',
+            reason: 'Comparing the two non-overlapping bit decompositions cancels the high bits and turns $S_2(n) - e$ into $S_2(n + 1) - 1$.',
           },
           {
-            math: 'v_2(C_n) = v_2\\!\\binom{2n}{n} - v_2(n + 1) = S_2(n) - e = S_2(q) \\qquad (\\text{valid at } n = 0 \\text{ too})',
-            reason: 'Apply WE 8.16(b) ($v_2\\!\\binom{2n}{n} = S_2(n)$); the trailing $e$ ones cancel $v_2(n + 1) = e$.',
+            math: 'v_2(C_n) = v_2\\!\\binom{2n}{n} - v_2(n + 1) = S_2(n) - e = S_2(n + 1) - 1 \\qquad (\\text{valid at } n = 0 \\text{ too})',
+            reason: 'Apply WE 8.16(b) ($v_2\\!\\binom{2n}{n} = S_2(n)$) to read off the exact $2$-adic valuation of every Catalan number.',
           },
           {
-            math: 'C_n \\text{ odd} \\iff v_2(C_n) = 0 \\iff S_2(q) = 0 \\iff q = 0 \\iff n = 2^e - 1 \\quad (e \\in \\mathbb{Z}_{\\ge 0})',
-            reason: 'A non-negative integer has zero $1$-bits if and only if $q = 0$, giving $n \\in \\{0, 1, 3, 7, 15, \\dots\\}$.',
+            math: 'C_n \\text{ odd} \\iff v_2(C_n) = 0 \\iff S_2(n + 1) = 1 \\iff n + 1 = 2^e \\iff n = 2^e - 1 \\quad (e \\in \\mathbb{Z}_{\\ge 0})',
+            reason: 'A positive integer has a single $1$-bit in binary if and only if it is a power of $2$, giving $n \\in \\{0, 1, 3, 7, 15, \\dots\\}$.',
             highlight: true,
           },
         ],
         math: [
-          'n + 1 = 2^e(2q + 1) \\implies n = 2^{e+1}q + (2^e - 1) \\implies S_2(n) = S_2(q) + e',
-          'v_2(C_n) = v_2\\!\\binom{2n}{n} - v_2(n + 1) = S_2(n) - e = S_2(q) = 0 \\iff q = 0 \\iff n = 2^e - 1 \\; (e \\ge 0)',
+          'e := v_2(n + 1) \\implies S_2(n + 1) = S_2(n + 1 - 2^e) + 1, \\qquad S_2(n) = S_2(n + 1 - 2^e) + e',
+          'v_2(C_n) = v_2\\!\\binom{2n}{n} - v_2(n + 1) = S_2(n) - e = S_2(n + 1) - 1 = 0 \\iff S_2(n + 1) = 1 \\iff n = 2^e - 1 \\; (e \\ge 0)',
         ],
-        note: 'Because $2^{e+1}q$ uses bits $\\ge e + 1$ and $2^e - 1$ uses bits $0, \\dots, e - 1$, the binary digit sum $S_2(n) = S_2(q) + e$ cancels $e$ completely.\n\nThis holds even at $n = 0$, where $e = q = 0$ and $v_2\\!\\binom{0}{0} = 0 = S_2(0)$. Hence $C_n$ is odd if and only if $n \\in \\{0, 1, 3, 7, 15, \\dots\\}$.',
+        note: 'Because $n + 1 - 2^e$ uses only bits $\\ge e + 1$ while $2^e$ sits at bit $e$ and $2^e - 1$ fills bits $0, \\dots, e - 1$, we get $S_2(n) - e = S_2(n + 1) - 1$.\n\nThis holds even at $n = 0$, where $e = 0$ and $v_2(C_0) = S_2(1) - 1 = 0$. Hence $C_n$ is odd if and only if $n \\in \\{0, 1, 3, 7, 15, \\dots\\}$.',
         isKeyManipulation: true,
         tag: 'cat-odd',
-        chips: [{ text: '$v_2(C_n) = S_2(q) \\implies C_n$ odd $\\iff n = 2^e - 1$', tone: 'gold', tag: 'cat-odd' }],
+        chips: [{ text: '$v_2(C_n) = S_2(n+1) - 1 \\implies C_n$ odd $\\iff n = 2^e - 1$', tone: 'gold', tag: 'cat-odd' }],
       },
     ],
     takeaway:
-      'Writing $n + 1 = 2^e(2q + 1)$ decomposes $n = 2^{e+1}q + (2^e - 1)$ into non-overlapping binary blocks, giving the exact Catalan valuation $v_2(C_n) = S_2(q)$.',
+      'Splitting $n + 1$ at its lowest $1$-bit $2^e$ yields $S_2(n) - e = S_2(n + 1) - 1$, giving the exact Catalan valuation $v_2(C_n) = S_2(n + 1) - 1$.',
     pitfall:
       'In part (a), inspect the base-$p$ digits of $n$ rather than $n + 1$: divisibility $p^e \\mid (n + 1)$ forces $e$ trailing digits equal to $p - 1$ in $n$, which generate the carries in $n + n$ counted by Kummer’s Theorem.\n\nIn part (b), do not miss $n = 0 = 2^0 - 1$, where $C_0 = 1$ is odd. Also do not assume $n + 1$ odd makes $C_n$ odd: at $n = 2$, $n + 1 = 3$ is odd yet $C_2 = 2$ is even.',
     relations: [
@@ -1260,36 +1260,36 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
     hint:
       'Assuming $n > 1$, pick the smallest prime factor $p \\mid n$ and use $\\gcd(n, p - 1) = 1$ with $2^{2n} \\equiv 1 \\pmod{p}$ to pin down $p = 3$. Then apply odd-prime LTE at $p = 3$ to bound $v_3(n)$ and repeat the smallest-prime step on $n/3$.',
     keyIdea:
-      'Take the smallest prime factor $p \\mid n$: because $\\gcd(n, p - 1) = 1$, $\\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2$ forces $p = 3$. Then odd-prime sum LTE caps $v_3(n) = 1$, and repeating the smallest-prime argument on $b = n/3$ eliminates $b > 1$.',
+      'Take the smallest prime factor $p \\mid n$: because $\\gcd(n, p - 1) = 1$, $\\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2$ forces $p = 3$. Then odd-prime sum LTE caps $v_3(n) = 1$, and repeating the smallest-prime argument on $n/3$ eliminates $n/3 > 1$.',
     steps: [
       {
         label: '1. Pin down the smallest prime factor p = 3 via the order argument',
         whyMove:
-          'Check $n = 1$ first, then for $n \\ge 2$ invoke the classic smallest-prime-factor strategy: picking $p = P^-(n)$ forces $\\gcd(n, p - 1) = 1$, which narrows $\\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1)$ down to $2$ and locks $p = 3$.',
+          'Check $n = 1$ first, then for $n \\ge 2$ invoke the classic smallest-prime-factor strategy: picking the smallest prime $p \\mid n$ forces $\\gcd(n, p - 1) = 1$, which narrows $\\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1)$ down to $2$ and locks $p = 3$.',
         lines: [
           {
             math: 'n = 1: \\; 1^2 \\mid (2^1 + 1) = 3 \\; (\\text{valid}); \\qquad n \\ge 2: \\; 2^n + 1 \\text{ odd} \\implies n \\text{ odd}',
-            reason: 'Verify $n = 1$ directly; for $n \\ge 2$, $n^2 \\mid (2^n + 1)$ requires $n$ to be odd, so $p := P^-(n) \\ge 3$.',
+            reason: 'Verify $n = 1$ directly; for $n \\ge 2$, $n^2 \\mid (2^n + 1)$ requires $n$ to be odd, so its smallest prime divisor satisfies $p \\ge 3$.',
           },
           {
             math: 'p \\mid n \\mid (2^n + 1) \\implies 2^n \\equiv -1 \\pmod{p} \\implies 2^{2n} \\equiv 1 \\pmod{p}, \\qquad 2^{p-1} \\equiv 1 \\pmod{p}',
             reason: 'Squaring $2^n \\equiv -1 \\pmod{p}$ and applying Fermat’s Little Theorem (Thm 5.1) gives two periods of $2 \\pmod{p}$.',
           },
           {
-            math: 'p = P^-(n) \\implies \\gcd(n, p - 1) = 1; \\qquad 2 \\mid (p - 1) \\implies \\gcd(2n, p - 1) = 2',
+            math: 'p \\text{ smallest prime dividing } n \\implies \\gcd(n, p - 1) = 1; \\qquad 2 \\mid (p - 1) \\implies \\gcd(2n, p - 1) = 2',
             reason: 'Every prime factor of $p - 1$ is strictly smaller than $p$ and hence cannot divide $n$, while $p - 1$ is even.',
           },
           {
-            math: 'd := \\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2,\\; d \\nmid n \\implies d = 2 \\implies p \\mid (2^2 - 1) = 3 \\implies p = 3',
-            reason: 'Since $2^n \\equiv -1 \\not\\equiv 1 \\pmod{p}$ (as $p$ is odd), $d \\neq 1$, forcing $d = 2$ and $p = 3$.',
+            math: '\\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2,\\; \\operatorname{ord}_p(2) \\nmid n \\implies \\operatorname{ord}_p(2) = 2 \\implies p \\mid (2^2 - 1) = 3 \\implies p = 3',
+            reason: 'Since $2^n \\equiv -1 \\not\\equiv 1 \\pmod{p}$ (as $p$ is odd), $\\operatorname{ord}_p(2) \\neq 1$, forcing $\\operatorname{ord}_p(2) = 2$ and $p = 3$.',
             highlight: true,
           },
         ],
         math: [
-          'n \\ge 2 \\text{ odd},\\; p = P^-(n) \\implies 2^n \\equiv -1 \\pmod{p},\\; 2^{2n} \\equiv 1 \\pmod{p},\\; \\gcd(n, p - 1) = 1 \\implies \\gcd(2n, p - 1) = 2',
-          'd := \\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2,\\; d \\nmid n \\implies d = 2 \\implies p \\mid (2^2 - 1) = 3 \\implies p = 3',
+          'n \\ge 2 \\text{ odd},\\; p \\text{ smallest prime } \\mid n \\implies 2^n \\equiv -1 \\pmod{p},\\; 2^{2n} \\equiv 1 \\pmod{p},\\; \\gcd(n, p - 1) = 1 \\implies \\gcd(2n, p - 1) = 2',
+          '\\operatorname{ord}_p(2) \\mid \\gcd(2n, p - 1) = 2,\\; \\operatorname{ord}_p(2) \\nmid n \\implies \\operatorname{ord}_p(2) = 2 \\implies p \\mid (2^2 - 1) = 3 \\implies p = 3',
         ],
-        note: 'For $n = 1$, $1^2 \\mid 3$ works immediately. For $n \\ge 2$, $2^n + 1$ is odd so $n$ is odd. Let $p = P^-(n)$ be the smallest prime divisor of $n$; then $2^n \\equiv -1 \\not\\equiv 1 \\pmod{p}$ and $2^{2n} \\equiv 1 \\pmod{p}$.\n\nBy minimality of $p$, we have $\\gcd(n, p - 1) = 1$, and because $p - 1$ is even, $\\gcd(2n, p - 1) = 2$. Thus $d := \\operatorname{ord}_p(2)$ divides $2$ without dividing $n$, forcing $d = 2$ and $p = 3$.',
+        note: 'For $n = 1$, $1^2 \\mid 3$ works immediately. For $n \\ge 2$, $2^n + 1$ is odd so $n$ is odd. Let $p$ be the smallest prime divisor of $n$; then $2^n \\equiv -1 \\not\\equiv 1 \\pmod{p}$ and $2^{2n} \\equiv 1 \\pmod{p}$.\n\nBy minimality of $p$, we have $\\gcd(n, p - 1) = 1$, and because $p - 1$ is even, $\\gcd(2n, p - 1) = 2$. Thus $\\operatorname{ord}_p(2)$ divides $2$ without dividing $n$, forcing $\\operatorname{ord}_p(2) = 2$ and $p = 3$.',
         isKeyManipulation: true,
         tag: 'min-p3',
         chips: [{ text: '$\\gcd(n, p-1) = 1 \\implies p = 3$', tone: 'blue', tag: 'min-p3' }],
@@ -1297,49 +1297,49 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Cap v₃(n) = 1 via odd-prime sum LTE (Thm 8.9(2))',
         whyMove:
-          'Once $3 \\mid n$ and $n$ is odd, all hypotheses of odd-prime sum LTE hold at $p = 3$. Comparing $v_3(n^2) = 2a$ against $v_3(2^n + 1) = 1 + a$ caps the $3$-adic exponent of $n$ at $a = 1$ immediately.',
+          'Once $3 \\mid n$ and $n$ is odd, all hypotheses of odd-prime sum LTE hold at prime $3$. Comparing $v_3(n^2) = 2v_3(n)$ against $v_3(2^n + 1) = 1 + v_3(n)$ caps $v_3(n)$ at $1$ immediately.',
         lines: [
           {
-            math: 'n = 3^a b \\quad (a = v_3(n) \\ge 1,\\; \\gcd(6, b) = 1); \\qquad 3 \\nmid 2, 1,\\; 3 \\mid (2 + 1),\\; n \\text{ odd}',
-            reason: 'Factor out $3^a$ from the odd integer $n$ and verify every hypothesis of odd-prime sum LTE at $p = 3$.',
+            math: '3 \\mid n,\\; n \\text{ odd} \\implies v_3(n) \\ge 1, \\qquad 3 \\nmid 2, 1,\\; 3 \\mid (2 + 1)',
+            reason: 'Verify every hypothesis of odd-prime sum LTE at prime $3$.',
           },
           {
-            math: '2a = v_3(n^2) \\le v_3(2^n + 1) \\xrightarrow{\\text{Thm 8.9(2)}} 2a \\le v_3(2 + 1) + v_3(n) = 1 + a',
+            math: '2v_3(n) = v_3(n^2) \\le v_3(2^n + 1) \\xrightarrow{\\text{Thm 8.9(2)}} 2v_3(n) \\le v_3(2 + 1) + v_3(n) = 1 + v_3(n)',
             reason: 'Translate $n^2 \\mid (2^n + 1)$ into a $3$-adic inequality and evaluate the right-hand side by sum LTE.',
           },
           {
-            math: 'a \\le 1 \\text{ and } a \\ge 1 \\implies a = 1 \\implies n = 3b \\qquad (\\gcd(6, b) = 1)',
-            reason: 'The bound $2a \\le 1 + a$ pins $v_3(n) = 1$, leaving $b = 1$ ($n = 3$, valid since $9 \\mid 9$) or $b > 1$.',
+            math: 'v_3(n) \\le 1 \\text{ and } v_3(n) \\ge 1 \\implies v_3(n) = 1 \\implies \\gcd(6, n/3) = 1',
+            reason: 'The bound $2v_3(n) \\le 1 + v_3(n)$ pins $v_3(n) = 1$, leaving $n/3 = 1$ ($n = 3$, valid since $9 \\mid 9$) or $n/3 > 1$.',
             highlight: true,
           },
         ],
-        math: ['n = 3^a b \\; (a \\ge 1,\\; \\gcd(6, b) = 1) \\implies 2a \\le v_3(2^n + 1) = v_3(2 + 1) + v_3(n) = 1 + a \\implies a \\le 1 \\implies a = 1,\\; n = 3b'],
-        note: 'Since $n$ is odd and $3 \\mid (2 + 1)$, LTE turns $3^{2a} \\mid (2^n + 1)$ into $2a \\le 1 + a$, forcing $a = 1$.',
+        math: ['3 \\mid n,\\; n \\text{ odd} \\implies 2v_3(n) \\le v_3(2^n + 1) = v_3(2 + 1) + v_3(n) = 1 + v_3(n) \\implies v_3(n) = 1,\\; \\gcd(6, n/3) = 1'],
+        note: 'Since $n$ is odd and $3 \\mid (2 + 1)$, LTE turns $3^{2v_3(n)} \\mid (2^n + 1)$ into $2v_3(n) \\le 1 + v_3(n)$, forcing $v_3(n) = 1$ and $\\gcd(6, n/3) = 1$.',
         isKeyManipulation: true,
         tag: 'cap-a1',
-        chips: [{ text: '$2a \\le 1 + a \\implies v_3(n) = 1$', tone: 'green', tag: 'cap-a1' }],
+        chips: [{ text: '$2v_3(n) \\le 1 + v_3(n) \\implies v_3(n) = 1$', tone: 'green', tag: 'cap-a1' }],
       },
       {
-        label: '3. Eliminate b > 1 via its smallest prime factor q ≥ 5',
+        label: '3. Eliminate n/3 > 1 via its smallest prime factor q ≥ 5',
         whyMove:
-          'Apply the exact same smallest-prime-factor order argument a second time to the remaining cofactor $b = n/3$: taking $q = P^-(b) \\ge 5$ gives $\\gcd(b, q - 1) = 1$, squeezing $\\operatorname{ord}_q(2)$ into divisors of $6$.',
+          'Apply the exact same smallest-prime-factor order argument a second time to the remaining cofactor $n/3$: taking its smallest prime divisor $q \\ge 5$ gives $\\gcd(n/3, q - 1) = 1$, squeezing $\\operatorname{ord}_q(2)$ into divisors of $6$.',
         lines: [
           {
-            math: 'b > 1,\\; \\gcd(6, b) = 1 \\implies q := P^-(b) \\ge 5, \\qquad \\gcd(b, q - 1) = 1',
-            reason: 'Every prime factor of $q - 1$ is strictly smaller than $q$, so it cannot divide $b$.',
+            math: 'n/3 > 1,\\; \\gcd(6, n/3) = 1 \\implies \\text{smallest prime } q \\mid (n/3) \\text{ satisfies } q \\ge 5,\\; \\gcd(n/3, q - 1) = 1',
+            reason: 'Every prime factor of $q - 1$ is strictly smaller than $q$, so it cannot divide $n/3$.',
           },
           {
-            math: 'q \\mid n \\mid (2^n + 1) \\implies 2^{2n} = 2^{6b} \\equiv 1 \\pmod{q}, \\qquad 2^{q-1} \\equiv 1 \\pmod{q}',
-            reason: 'Substitute $n = 3b$ into $2^{2n} \\equiv 1 \\pmod{q}$ and combine with Fermat’s Little Theorem at $q$.',
+            math: 'q \\mid n \\mid (2^n + 1) \\implies 2^{2n} = 2^{6(n/3)} \\equiv 1 \\pmod{q}, \\qquad 2^{q-1} \\equiv 1 \\pmod{q}',
+            reason: 'Write $2n = 6(n/3)$ in $2^{2n} \\equiv 1 \\pmod{q}$ and combine with Fermat’s Little Theorem at $q$.',
           },
           {
-            math: '\\operatorname{ord}_q(2) \\mid \\gcd(6b, q - 1) \\mid 6 \\implies q \\mid (2^6 - 1) = 63 = 3^2 \\cdot 7 \\xrightarrow{q \\ge 5} q = 7',
-            reason: 'Since $\\gcd(b, q - 1) = 1$, the order divides $6$, forcing $q$ to divide $63$ and leaving $q = 7$ as the sole candidate.',
+            math: '\\operatorname{ord}_q(2) \\mid \\gcd\\bigl(6(n/3), q - 1\\bigr) \\mid 6 \\implies q \\mid (2^6 - 1) = 63 = 3^2 \\cdot 7 \\xrightarrow{q \\ge 5} q = 7',
+            reason: 'Since $\\gcd(n/3, q - 1) = 1$, the order divides $6$, forcing $q$ to divide $63$ and leaving $q = 7$ as the sole candidate.',
             highlight: true,
           },
         ],
-        math: ['b > 1,\\; q = P^-(b) \\ge 5 \\implies 2^{6b} = 2^{2n} \\equiv 1 \\pmod{q},\\; \\gcd(b, q - 1) = 1 \\implies \\operatorname{ord}_q(2) \\mid \\gcd(6b, q - 1) \\mid 6 \\implies q \\mid (2^6 - 1) = 63 \\implies q = 7'],
-        note: 'For $b = 1$, $n = 3$ satisfies $3^2 = 9 \\mid 2^3 + 1 = 9$. For $b > 1$, let $q = P^-(b) \\ge 5$ be the smallest prime divisor of $b$.\n\nSince $q \\mid (2^n + 1)$ implies $2^{2n} = 2^{6b} \\equiv 1 \\pmod{q}$ and minimality of $q$ gives $\\gcd(b, q - 1) = 1$, we obtain $\\operatorname{ord}_q(2) \\mid \\gcd(6b, q - 1) \\mid 6$. Thus $q \\mid (2^6 - 1) = 3^2 \\cdot 7$, and $q \\ge 5$ forces $q = 7$.',
+        math: ['n/3 > 1,\\; q \\text{ smallest prime } \\mid (n/3) \\implies 2^{6(n/3)} = 2^{2n} \\equiv 1 \\pmod{q},\\; \\gcd(n/3, q - 1) = 1 \\implies \\operatorname{ord}_q(2) \\mid 6 \\implies q \\mid 63 \\implies q = 7'],
+        note: 'For $n/3 = 1$, $n = 3$ satisfies $3^2 = 9 \\mid 2^3 + 1 = 9$. For $n/3 > 1$, let $q \\ge 5$ be the smallest prime divisor of $n/3$.\n\nSince $q \\mid (2^n + 1)$ implies $2^{2n} = 2^{6(n/3)} \\equiv 1 \\pmod{q}$ and minimality of $q$ gives $\\gcd(n/3, q - 1) = 1$, we obtain $\\operatorname{ord}_q(2) \\mid \\gcd(6(n/3), q - 1) \\mid 6$. Thus $q \\mid (2^6 - 1) = 3^2 \\cdot 7$, and $q \\ge 5$ forces $q = 7$.',
         isKeyManipulation: true,
         tag: 'force-q7',
         chips: [{ text: '$q \\mid 2^6 - 1 = 63 \\implies q = 7$', tone: 'violet', tag: 'force-q7' }],
@@ -1350,26 +1350,26 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           'We only used $2^{2n} \\equiv 1 \\pmod{q}$ in Step 3; now test $q = 7$ against the stronger original condition $7 \\mid (2^n + 1)$ using $3 \\mid n$ and $2^3 \\equiv 1 \\pmod{7}$.',
         lines: [
           {
-            math: '3 \\mid n \\text{ and } 2^3 = 8 \\equiv 1 \\pmod{7} \\implies 2^n = (2^3)^b \\equiv 1^b = 1 \\pmod{7}',
-            reason: 'Because $\\operatorname{ord}_7(2) = 3$ divides $n = 3b$, $2^n$ is forced to be $1 \\pmod{7}$.',
+            math: '3 \\mid n \\text{ and } 2^3 = 8 \\equiv 1 \\pmod{7} \\implies 2^n = (2^3)^{n/3} \\equiv 1^{n/3} = 1 \\pmod{7}',
+            reason: 'Because $\\operatorname{ord}_7(2) = 3$ divides $n$, $2^n$ is forced to be $1 \\pmod{7}$.',
           },
           {
-            math: '2^n + 1 \\equiv 1 + 1 = 2 \\not\\equiv 0 \\pmod{7} \\; (\\bot) \\implies b = 1 \\implies n \\in \\{1, 3\\}',
-            reason: 'This contradicts $7 \\mid (2^n + 1)$, eliminating $b > 1$ and confirming $n = 1$ and $n = 3$ as the only solutions.',
+            math: '2^n + 1 \\equiv 1 + 1 = 2 \\not\\equiv 0 \\pmod{7} \\; (\\bot) \\implies n/3 = 1 \\implies n \\in \\{1, 3\\}',
+            reason: 'This contradicts $7 \\mid (2^n + 1)$, eliminating $n/3 > 1$ and confirming $n = 1$ and $n = 3$ as the only solutions.',
             highlight: true,
           },
         ],
         math: ['3 \\mid n,\\; 2^3 \\equiv 1 \\pmod{7} \\implies 2^n + 1 \\equiv 1 + 1 = 2 \\not\\equiv 0 \\pmod{7} \\; (\\bot) \\implies n \\in \\{1, 3\\}'],
-        note: 'This contradicts $7 \\mid (2^n + 1)$, so $b = 1$ and the only solutions are $n = 1$ and $n = 3$.',
+        note: 'This contradicts $7 \\mid (2^n + 1)$, so $n/3 = 1$ and the only solutions are $n = 1$ and $n = 3$.',
         isKeyManipulation: true,
         tag: 'kill-7',
         chips: [{ text: 'Only solutions: $n \\in \\{1, 3\\}$', tone: 'gold', tag: 'kill-7' }],
       },
     ],
     takeaway:
-      'Taking the smallest prime factor $p \\mid n$ gives $\\gcd(n, p - 1) = 1$, restricting $\\operatorname{ord}_p(2)$ to divisors of $2$ (or $6$ on the cofactor), and LTE then bounds the prime-power exponent in $n^2 \\mid (2^n + 1)$.',
+      'Taking the smallest prime factor $p \\mid n$ gives $\\gcd(n, p - 1) = 1$, restricting $\\operatorname{ord}_p(2)$ to divisors of $2$ (or $6$ on the cofactor $n/3$), and LTE then bounds the prime-power exponent in $n^2 \\mid (2^n + 1)$.',
     pitfall:
-      'Watch for two pitfalls on IMO 1990 Q3. First, verify that $n$ is odd before invoking odd-prime sum LTE to write $v_3(2^n + 1) = 1 + v_3(n)$.\n\nSecond, do not assume Step 3 forces $q \\mid (2^3 + 1) = 9$ instead of $q \\mid (2^6 - 1) = 63$. Because $q$ only satisfies $2^{6b} \\equiv 1 \\pmod{q}$, you must first isolate $q = 7$ and then rule it out using $2^3 \\equiv 1 \\pmod{7}$.',
+      'Watch for two pitfalls on IMO 1990 Q3. First, verify that $n$ is odd before invoking odd-prime sum LTE to write $v_3(2^n + 1) = 1 + v_3(n)$.\n\nSecond, do not assume Step 3 forces $q \\mid (2^3 + 1) = 9$ instead of $q \\mid (2^6 - 1) = 63$. Because $q$ only satisfies $2^{6(n/3)} \\equiv 1 \\pmod{q}$, you must first isolate $q = 7$ and then rule it out using $2^3 \\equiv 1 \\pmod{7}$.',
     relations: [
       { kind: 'requires', target: '8/thm-8.9' },
       { kind: 'motivates', target: '8/l3.5' },
@@ -1499,16 +1499,16 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           'To build a number $n \\mid (2^n + 1)$ with $2000$ distinct prime factors, strengthen the claim into an inductive invariant carrying oddness and $3 \\mid n_k$: keeping $3 \\mid n_k$ ensures that multiplying by $3p$ later adds only the single new prime $p$.',
         lines: [
           {
-            math: 'P(k): \\; \\exists\\, n_k \\in \\mathbb{Z}_{>0} \\text{ odd with } 3 \\mid n_k,\\; \\omega(n_k) = k,\\; \\text{and } n_k \\mid (2^{n_k} + 1)',
-            reason: 'State the strengthened induction hypothesis $P(k)$, where $\\omega(n_k)$ counts the distinct prime divisors of $n_k$.',
+            math: '\\text{Claim for } k \\ge 1: \\; \\exists\\, n_k \\in \\mathbb{Z}_{>0} \\text{ odd with } 3 \\mid n_k,\\; \\omega(n_k) = k,\\; \\text{and } n_k \\mid (2^{n_k} + 1)',
+            reason: 'State the strengthened induction hypothesis for $k$, where $\\omega(n_k)$ counts the distinct prime divisors of $n_k$.',
           },
           {
-            math: 'k = 1: \\; n_1 = 3 \\text{ is odd},\\; 3 \\mid 3,\\; \\omega(3) = 1,\\; 3 \\mid (2^3 + 1) = 9 \\implies P(1) \\text{ holds}',
-            reason: 'Check all four clauses of $P(1)$ at $n_1 = 3$ to anchor the induction.',
+            math: 'k = 1: \\; n_1 = 3 \\text{ is odd},\\; 3 \\mid 3,\\; \\omega(3) = 1,\\; 3 \\mid (2^3 + 1) = 9',
+            reason: 'Check all four clauses at $n_1 = 3$ to anchor the induction.',
             highlight: true,
           },
         ],
-        math: ['\\text{Claim } P(k): \\; \\exists\\text{ odd } n_k \\ge 3 \\text{ with } 3 \\mid n_k,\\; \\omega(n_k) = k,\\; n_k \\mid 2^{n_k} + 1; \\qquad k = 1: \\; n_1 = 3 \\mid 2^3 + 1 = 9 \\; \\checkmark'],
+        math: ['\\text{Claim for } k \\ge 1: \\; \\exists\\text{ odd } n_k \\ge 3 \\text{ with } 3 \\mid n_k,\\; \\omega(n_k) = k,\\; n_k \\mid 2^{n_k} + 1; \\qquad k = 1: \\; n_1 = 3 \\mid 2^3 + 1 = 9 \\; \\checkmark'],
         note: 'Here $\\omega(n_k) = k$ counts distinct prime factors; the inductive invariant starts cleanly at $n_1 = 3$, since $3 \\mid (2^3 + 1) = 9$ and $\\omega(3) = 1$.',
         tag: 'ind-claim',
         chips: [{ text: 'Base: $n_1 = 3 \\mid 2^3 + 1 = 9$', tone: 'blue', tag: 'ind-claim' }],
@@ -1516,15 +1516,15 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Analyze cofactor M = (2^(3nₖ) + 1)/(2^(nₖ) + 1) via LTE at p = 3',
         whyMove:
-          'Given $n_k$, triple the exponent to form $2^{3n_k} + 1 = (2^{n_k} + 1)M$: we need a prime divisor $p > 3$ of the cofactor $M$. Use odd-prime sum LTE at $p = 3$ to prove $v_3(M) = 1$, preventing $M$ from collapsing into a pure power of $3$.',
+          'Given $n_k$, triple the exponent to form $2^{3n_k} + 1 = (2^{n_k} + 1)M$: we need a prime divisor $p > 3$ of the cofactor $M$. Use odd-prime sum LTE at prime $3$ to prove $v_3(M) = 1$, preventing $M$ from collapsing into a pure power of $3$.',
         lines: [
           {
-            math: 'u := 2^{n_k} \\ge 8, \\qquad M := \\frac{2^{3n_k} + 1}{2^{n_k} + 1} = u^2 - u + 1 = (u + 1)^2 - 3(u + 1) + 3',
-            reason: 'Factor $u^3 + 1 = (u + 1)(u^2 - u + 1)$ and rewrite $M$ in powers of $(u + 1)$; since $u \\ge 8$, $M \\ge 57$ is odd.',
+            math: 'M := \\frac{2^{3n_k} + 1}{2^{n_k} + 1} = 2^{2n_k} - 2^{n_k} + 1 = (2^{n_k} + 1)^2 - 3(2^{n_k} + 1) + 3 \\ge 57',
+            reason: 'Factor $(2^{n_k})^3 + 1$ and rewrite $M$ in powers of $2^{n_k} + 1$; since $2^{n_k} \\ge 8$, $M \\ge 57$ is odd.',
           },
           {
             math: '3 \\nmid 2, 1,\\; 3 \\mid (2 + 1),\\; 3n_k \\text{ odd} \\xrightarrow{\\text{Thm 8.9(2)}} v_3(2^{3n_k} + 1) = 1 + v_3(3n_k) = v_3(2^{n_k} + 1) + 1',
-            reason: 'Apply odd-prime sum LTE at $p = 3$ to both $2^{3n_k} + 1$ and $2^{n_k} + 1$: tripling the exponent raises $v_3$ by $1$.',
+            reason: 'Apply odd-prime sum LTE at prime $3$ to both $2^{3n_k} + 1$ and $2^{n_k} + 1$: tripling the exponent raises $v_3$ by $1$.',
           },
           {
             math: 'v_3(M) = v_3(2^{3n_k} + 1) - v_3(2^{n_k} + 1) = 1 \\implies \\frac{M}{3} \\ge 19 > 1 \\text{ is odd and } 3 \\nmid \\frac{M}{3}',
@@ -1533,10 +1533,10 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'u := 2^{n_k}, \\qquad M := \\frac{2^{3n_k} + 1}{2^{n_k} + 1} = u^2 - u + 1 = (u + 1)^2 - 3(u + 1) + 3 \\ge 57 > 3',
-          '9 \\mid u + 1,\\; v_3(2^{3n_k} + 1) = v_3(2^{n_k} + 1) + 1 \\implies v_3(M) = 1 \\implies M/3 > 1 \\text{ odd, } 3 \\nmid M/3',
+          'M := \\frac{2^{3n_k} + 1}{2^{n_k} + 1} = 2^{2n_k} - 2^{n_k} + 1 = (2^{n_k} + 1)^2 - 3(2^{n_k} + 1) + 3 \\ge 57 > 3',
+          '9 \\mid (2^{n_k} + 1),\\; v_3(2^{3n_k} + 1) = v_3(2^{n_k} + 1) + 1 \\implies v_3(M) = 1 \\implies M/3 > 1 \\text{ odd, } 3 \\nmid M/3',
         ],
-        note: 'Since $3 \\mid n_k$ and $n_k$ is odd, $9 = 2^3 + 1 \\mid (u + 1)$, $M = u^2 - u + 1 \\ge 57$ is odd, and odd-prime sum LTE (Thm 8.9(2)) pins $3 \\parallel M$. Thus $M/3 \\ge 19 > 1$ is odd and coprime to $3$, so it has at least one prime divisor $p > 3$.',
+        note: 'Since $3 \\mid n_k$ and $n_k$ is odd, $9 = 2^3 + 1 \\mid (2^{n_k} + 1)$, $M \\ge 57$ is odd, and odd-prime sum LTE (Thm 8.9(2)) pins $3 \\parallel M$. Thus $M/3 \\ge 19 > 1$ is odd and coprime to $3$, so it has at least one prime divisor $p > 3$.',
         isKeyManipulation: true,
         tag: 'cofactor-m',
         chips: [{ text: '$v_3(M) = 1 \\implies \\exists\\text{ prime } p > 3 \\mid M$', tone: 'green', tag: 'cofactor-m' }],
@@ -1544,20 +1544,20 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Verify p is brand-new: gcd(M, 2^(nₖ) + 1) = 3 forces p ∤ nₖ',
         whyMove:
-          'To guarantee $\\omega(n_{k+1}) = k + 1$, prove that our prime $p > 3$ dividing $M$ does not already divide $n_k$. Computing $\\gcd(M, u + 1)$ by Euclidean reduction shows the two factors share only the prime $3$.',
+          'To guarantee $\\omega(n_{k+1}) = k + 1$, prove that our prime $p > 3$ dividing $M$ does not already divide $n_k$. Computing $\\gcd(M, 2^{n_k} + 1)$ by Euclidean reduction shows the two factors share only the prime $3$.',
         lines: [
           {
-            math: '\\gcd(M,\\; u + 1) = \\gcd\\bigl((u + 1)^2 - 3(u + 1) + 3,\\; u + 1\\bigr) = \\gcd(3,\\; u + 1) = 3',
-            reason: 'Reduce modulo $u + 1$ via Thm 1.7 and use $3 \\mid (2^{n_k} + 1) = u + 1$ (since $n_k$ is odd).',
+            math: '\\gcd(M,\\; 2^{n_k} + 1) = \\gcd\\bigl((2^{n_k} + 1)^2 - 3(2^{n_k} + 1) + 3,\\; 2^{n_k} + 1\\bigr) = \\gcd(3,\\; 2^{n_k} + 1) = 3',
+            reason: 'Reduce modulo $2^{n_k} + 1$ via Thm 1.7 and use $3 \\mid (2^{n_k} + 1)$ (since $n_k$ is odd).',
           },
           {
-            math: 'p > 3,\\; p \\mid M \\implies p \\nmid (u + 1) = 2^{n_k} + 1; \\qquad n_k \\mid (2^{n_k} + 1) \\implies p \\nmid n_k',
+            math: 'p > 3,\\; p \\mid M \\implies p \\nmid (2^{n_k} + 1); \\qquad n_k \\mid (2^{n_k} + 1) \\implies p \\nmid n_k',
             reason: 'Since $p > 3$ cannot divide $\\gcd(M, 2^{n_k} + 1) = 3$, it misses $2^{n_k} + 1$ and therefore misses its divisor $n_k$.',
             highlight: true,
           },
         ],
-        math: ['\\gcd(M, u + 1) = \\gcd\\bigl((u+1)^2 - 3(u+1) + 3,\\; u + 1\\bigr) = \\gcd(3, u + 1) = 3 \\implies p \\nmid 2^{n_k} + 1 \\implies p \\nmid n_k'],
-        note: 'Because $p > 3$ divides $M$, $p$ cannot divide $u + 1 = 2^{n_k} + 1$, and since $n_k \\mid (2^{n_k} + 1)$, $p$ cannot divide $n_k$ either.',
+        math: ['\\gcd(M, 2^{n_k} + 1) = \\gcd\\bigl((2^{n_k}+1)^2 - 3(2^{n_k}+1) + 3,\\; 2^{n_k} + 1\\bigr) = \\gcd(3, 2^{n_k} + 1) = 3 \\implies p \\nmid 2^{n_k} + 1 \\implies p \\nmid n_k'],
+        note: 'Because $p > 3$ divides $M$, $p$ cannot divide $2^{n_k} + 1$, and since $n_k \\mid (2^{n_k} + 1)$, $p$ cannot divide $n_k$ either.',
         isKeyManipulation: true,
         tag: 'fresh-p',
         chips: [{ text: '$\\gcd(M, 2^{n_k}+1) = 3 \\implies p \\nmid n_k$', tone: 'violet', tag: 'fresh-p' }],
@@ -1577,7 +1577,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\gcd(3n_k, p) = 1 \\xrightarrow{\\text{Thm 1.8(c)}} n_{k+1} = 3p\\,n_k \\mid (2^{3n_k} + 1) \\mid (2^{3n_k})^p + 1 = 2^{n_{k+1}} + 1',
-            reason: 'Combine the coprime divisors $3n_k$ and $p$, then use $(A + 1) \\mid (A^p + 1)$ for odd $p$ to complete $P(k + 1)$ and set $k = 2000$.',
+            reason: 'Combine the coprime divisors $3n_k$ and $p$, then use $(2^{3n_k} + 1) \\mid ((2^{3n_k})^p + 1)$ for odd $p$ to complete the induction step and set $k = 2000$.',
             highlight: true,
           },
         ],

@@ -16,7 +16,7 @@ export const CH11_BRIDGES: ProofItemData[] = [
     keyIdea:
       'Check small moduli ($2, 3, 4, 8, 9$) first to see if solutions are blocked; next try factoring or completing the square, then bounding via symmetry ordering, and only then move to coprime power splitting, Pell equations, or descent.',
     whyItWorks:
-      'Small-modulus checks take a few seconds and rule out many impossible equations right away. Factoring $(ax + b)(cy + d) = K$ reduces an infinite search to the finite divisor list of $K$, and ordering symmetric variables $a \\le b \\le c$ bounds the smallest unknown.',
+      'Small-modulus checks take a few seconds and rule out many impossible equations right away. Factoring $(x + b)(y + a) = c + ab$ reduces an infinite search to a finite divisor list, and ordering symmetric variables $x \\le y \\le z$ bounds the smallest unknown.',
     steps: [
       {
         label: '1. Modular obstructions (check mod 4, 8, and 9 first)',
@@ -25,7 +25,7 @@ export const CH11_BRIDGES: ProofItemData[] = [
         lines: [
           {
             math: 'x \\in \\mathbb{Z} \\implies x^2 \\bmod 4 \\in \\{0, 1\\}, \\qquad x^2 \\bmod 8 \\in \\{0, 1, 4\\}',
-            reason: 'Even squares reduce to $0$ or $4 \\pmod{8}$, while odd squares satisfy $(2k + 1)^2 = 4k(k + 1) + 1 \\equiv 1 \\pmod{8}$.',
+            reason: 'Even squares reduce to $0$ or $4 \\pmod{8}$, while odd integers satisfy $x \\equiv \\pm 1, \\pm 3 \\pmod{8}$ and hence $x^2 \\equiv 1 \\pmod{8}$.',
           },
           {
             math: 'x^2 + y^2 - 8z = 6 \\implies x^2 + y^2 \\equiv 6 \\pmod{8}, \\qquad \\{0, 1, 4\\} + \\{0, 1, 4\\} \\not\\ni 6 \\quad (\\bot)',
@@ -34,7 +34,7 @@ export const CH11_BRIDGES: ProofItemData[] = [
           },
           {
             math: 'x \\in \\mathbb{Z} \\implies x^3 \\bmod 9 \\in \\{-1, 0, 1\\} \\implies x^3 + y^3 + z^3 \\not\\equiv 4, 5 \\pmod{9}',
-            reason: 'Expanding $(3q + r)^3 \\equiv r^3 \\pmod{9}$ collapses every cube to three residues, blocking $4$ and $5 \\pmod{9}$ for sums of three cubes.',
+            reason: 'Checking $x \\bmod 9 \\in \\{0, \\pm 1, \\pm 2, \\pm 3, \\pm 4\\}$ collapses every cube to $\\{-1, 0, 1\\}$ modulo $9$, blocking $4$ and $5 \\pmod{9}$ for sums of three cubes.',
           },
         ],
         math: [
@@ -48,11 +48,11 @@ export const CH11_BRIDGES: ProofItemData[] = [
       {
         label: '2. Factoring and Simon’s Favorite Factoring Trick (SFFT)',
         whyMove:
-          'When cross terms $xy$ or quadratic expressions survive modular checks, add a balancing constant or scale by $A$ or $4$ so the equation collapses into a product of integer factors equal to a fixed integer $K$.',
+          'When cross terms $xy$ or quadratic expressions survive modular checks, add a balancing constant or scale by the leading coefficient or $4$ so the equation collapses into a product of integer factors equal to a fixed integer.',
         lines: [
           {
-            math: 'xy + ax + by = c \\iff (x + b)(y + a) = c + ab; \\qquad Axy + Bx + Cy = D \\iff (Ax + C)(Ay + B) = AD + BC',
-            reason: 'Adding $ab$ (or scaling by $A$ when $A \\neq 1$) turns a bilinear equation into a finite divisor match for $K$, filtered by $u \\equiv C \\pmod{A}$.',
+            math: 'xy + ax + by = c \\iff (x + b)(y + a) = c + ab',
+            reason: 'Adding $ab$ turns any monic bilinear equation into a finite divisor match for $c + ab$; if $xy$ carries a leading coefficient greater than $1$, multiply through by that coefficient first and filter divisors for integrality.',
             highlight: true,
           },
           {
@@ -60,43 +60,43 @@ export const CH11_BRIDGES: ProofItemData[] = [
             reason: 'Factoring over $\\mathbb{Z}$ reduces $xy + 3x - 2y = 11$ immediately to four signed divisor pairs of $5$.',
           },
           {
-            math: 'x^2 + px + q = y^2 \\iff (2x + p)^2 - (2y)^2 = p^2 - 4q \\iff (2x + p - 2y)(2x + p + 2y) = p^2 - 4q',
-            reason: 'Multiplying by $4$ completes the square without fractions, yielding a finite same-parity divisor search whenever $p^2 - 4q \\neq 0$.',
+            math: 'x^2 + ax + b = y^2 \\iff (2x + a)^2 - (2y)^2 = a^2 - 4b \\iff (2x + a - 2y)(2x + a + 2y) = a^2 - 4b',
+            reason: 'Multiplying by $4$ completes the square without fractions, yielding a finite same-parity divisor search whenever $a^2 - 4b \\neq 0$.',
           },
         ],
         math: [
-          'xy + ax + by = c \\iff (x + b)(y + a) = c + ab; \\qquad x^2 + px + q = y^2 \\iff (2x + p)^2 - 4y^2 = p^2 - 4q',
+          'xy + ax + by = c \\iff (x + b)(y + a) = c + ab; \\qquad x^2 + ax + b = y^2 \\iff (2x + a)^2 - 4y^2 = a^2 - 4b',
         ],
-        note: 'Adding $ab$ to both sides turns $xy + ax + by = c$ into $(x + b)(y + a) = c + ab$. When the leading coefficient $A$ is not $1$ in $Axy + Bx + Cy = D$, first multiply through by $A$ to obtain $(Ax + C)(Ay + B) = AD + BC$, then keep only the divisors congruent to $C \\pmod{A}$.\n\nFor quadratics of the form $x^2 + px + q = y^2$, multiplying by $4$ avoids fractions when completing the square. This produces the difference of squares $(2x + p - 2y)(2x + p + 2y) = p^2 - 4q$, reducing the problem to a finite divisor check.',
+        note: 'Adding $ab$ to both sides turns $xy + ax + by = c$ into $(x + b)(y + a) = c + ab$. When the $xy$-term has a leading coefficient other than $1$ (as in $3xy - 5x - 7y = 19$ in WE 11.16), first multiply through by that coefficient to factor $(3x - 7)(3y - 5) = 92$, then keep only the divisors yielding integer $x$ and $y$.\n\nFor quadratics of the form $x^2 + ax + b = y^2$, multiplying by $4$ avoids fractions when completing the square. This produces the difference of squares $(2x + a - 2y)(2x + a + 2y) = a^2 - 4b$, reducing the problem to a finite divisor check.',
         isKeyManipulation: true,
         tag: 'b110-sfft',
-        chips: [{ text: 'Complete the square to get $(U-V)(U+V) = K$', tone: 'gold', tag: 'b110-sfft' }],
+        chips: [{ text: 'Complete the square to get a difference of squares', tone: 'gold', tag: 'b110-sfft' }],
       },
       {
         label: '3. Symmetry ordering and bounding the smallest variable',
         whyMove:
-          'On a symmetric equation in positive integers, break symmetry by ordering $a \\le b \\le c$: replacing every larger variable by $a$ bounds $a$ from above and turns an infinite search into finitely many cases.',
+          'On a symmetric equation in positive integers, break symmetry by ordering $x \\le y \\le z$: replacing every larger variable by $x$ bounds $x$ from above and turns an infinite search into finitely many cases.',
         lines: [
           {
-            math: '1 \\le a < b < c,\\quad \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c} = 1 \\implies a \\ge 2 \\quad \\left(a = 1 \\implies 1 + \\frac{1}{b} + \\frac{1}{c} > 1\\right)',
-            reason: 'Positivity of $1/b + 1/c$ eliminates $a = 1$, establishing the lower bound $a \\ge 2$.',
+            math: '1 \\le x < y < z,\\quad \\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z} = 1 \\implies x \\ge 2 \\quad \\left(x = 1 \\implies 1 + \\frac{1}{y} + \\frac{1}{z} > 1\\right)',
+            reason: 'Positivity of $1/y + 1/z$ eliminates $x = 1$, establishing the lower bound $x \\ge 2$.',
           },
           {
-            math: '1 = \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c} < \\frac{1}{a} + \\frac{1}{a} + \\frac{1}{a} = \\frac{3}{a} \\implies a < 3 \\implies a = 2',
-            reason: 'Replacing each reciprocal by the largest term $1/a$ traps $2 \\le a < 3$, pinning down $a = 2$ uniquely.',
+            math: '1 = \\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z} < \\frac{1}{x} + \\frac{1}{x} + \\frac{1}{x} = \\frac{3}{x} \\implies x < 3 \\implies x = 2',
+            reason: 'Replacing each reciprocal by the largest term $1/x$ traps $2 \\le x < 3$, pinning down $x = 2$ uniquely.',
             highlight: true,
           },
           {
-            math: 'a = 2 \\implies \\frac{1}{b} + \\frac{1}{c} = \\frac{1}{2} < \\frac{2}{b} \\implies 2 < b < 4 \\implies b = 3,\\; c = 6',
-            reason: 'Applying the exact same average-share bound to the remaining two variables forces $(a, b, c) = (2, 3, 6)$ up to permutation.',
+            math: 'x = 2 \\implies \\frac{1}{y} + \\frac{1}{z} = \\frac{1}{2} < \\frac{2}{y} \\implies 2 < y < 4 \\implies y = 3,\\; z = 6',
+            reason: 'Applying the exact same average-share bound to the remaining two variables forces $(x, y, z) = (2, 3, 6)$ up to permutation.',
           },
         ],
         math: [
-          '1 \\le a < b < c,\\; \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c} = 1 \\implies a \\ge 2 \\; (a=1 \\text{ makes sum } > 1),\\; \\frac{3}{a} > 1 \\implies a < 3 \\implies a = 2',
+          '1 \\le x < y < z,\\; \\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z} = 1 \\implies x \\ge 2 \\; (x=1 \\text{ makes sum } > 1),\\; \\frac{3}{x} > 1 \\implies x < 3 \\implies x = 2',
         ],
-        note: 'When an equation is symmetric in positive integers, assume $a \\le b \\le c$ without loss of generality. Replacing the larger variables by $a$ produces an upper bound on $a$, reducing the equation to finitely many cases.',
+        note: 'When an equation is symmetric in positive integers, assume $x \\le y \\le z$ without loss of generality. Replacing the larger variables by $x$ produces an upper bound on $x$, reducing the equation to finitely many cases.',
         tag: 'b110-bnd',
-        chips: [{ text: 'Assume $a \\le b \\le c$ to bound $a$', tone: 'violet', tag: 'b110-bnd' }],
+        chips: [{ text: 'Assume $x \\le y \\le z$ to bound $x$', tone: 'violet', tag: 'b110-bnd' }],
       },
       {
         label: '4. Coprime powers, Pell families, and descent',
@@ -104,21 +104,21 @@ export const CH11_BRIDGES: ProofItemData[] = [
           'When finite factoring and bounding cannot close the equation, match the structure to the right heavy tool: split coprime factorizations into pure powers, parametrize infinite families via Pythagorean or Pell units, or rule out solutions via descent.',
         lines: [
           {
-            math: '\\gcd(u, v) = 1,\\; u, v \\in \\mathbb{Z}_{>0},\\; uv = w^k \\xRightarrow{\\text{Lem 11.6}} u = s^k,\\; v = t^k \\quad (\\gcd(s, t) = 1)',
-            reason: 'Unique factorization assigns each prime power $p^{ke}$ wholly to $u$ or wholly to $v$, splitting coprime products into $k$-th powers.',
+            math: '\\gcd(x, y) = 1,\\; x, y \\in \\mathbb{Z}_{>0},\\; x y = z^k \\xRightarrow{\\text{Lem 11.6}} x = x_0^k,\\; y = y_0^k \\quad (\\gcd(x_0, y_0) = 1)',
+            reason: 'Unique factorization assigns each prime power dividing $z^k$ wholly to $x$ or wholly to $y$, splitting coprime products into $k$-th powers.',
           },
           {
-            math: 'x^2 + y^2 = z^2 \\to d(2st,\\; s^2 - t^2,\\; s^2 + t^2); \\qquad x^2 - dy^2 = 1 \\to (x_1 + y_1\\sqrt{d})^n',
+            math: 'x^2 + y^2 = z^2 \\text{ (Thm 11.7 parametrization)}; \\qquad x^2 - d y^2 = 1 \\to (x_1 + y_1\\sqrt{d})^k',
             reason: 'Infinite families follow Euclid’s Pythagorean parametrization (Thm 11.7) or multiplicative Pell unit ladders (Thm 11.14).',
             highlight: true,
           },
           {
             math: '\\text{Minimal } (x_0, y_0, z_0) \\xrightarrow{\\text{descent / Vieta flip}} \\text{strictly smaller } (x_1, y_1, z_1) \\quad (\\bot \\text{ or boundary hit})',
-            reason: 'To prove impossibility or force a parameter $k$ to be a square, Fermat descent and Vieta jumping contradict minimality until a base case stops them.',
+            reason: 'To prove impossibility or force a ratio $k$ to be a square, Fermat descent and Vieta jumping contradict minimality until a base case stops them.',
           },
         ],
         math: [
-          '\\gcd(u, v) = 1,\\; u, v > 0,\\; uv = w^2 \\implies u = s^2,\\; v = t^2; \\qquad x^2 - dy^2 = 1 \\implies \\text{Pell family}',
+          '\\gcd(x, y) = 1,\\; x, y > 0,\\; x y = z^k \\implies x = x_0^k,\\; y = y_0^k; \\qquad x^2 - d y^2 = 1 \\implies \\text{Pell family}',
         ],
         note: 'When an equation has infinitely many solutions, look for Pythagorean or Pell parameterizations; when proving no positive solutions exist (or forcing a ratio $k$ to be a square), use Fermat’s infinite descent or Vieta jumping.',
         tag: 'b110-adv',
@@ -126,9 +126,9 @@ export const CH11_BRIDGES: ProofItemData[] = [
       },
     ],
     takeaway:
-      'Test Diophantine tools in order: small moduli ($4, 8, 9$), factoring or completing the square, bounding via $a \\le b \\le c$, and then coprime power splitting, Pell equations, or descent.',
+      'Test Diophantine tools in order: small moduli ($4, 8, 9$), factoring or completing the square, bounding via $x \\le y \\le z$, and then coprime power splitting, Pell equations, or descent.',
     pitfall:
-      'Forgetting negative divisor pairs when solving $(x + b)(y + a) = K$ over $\\mathbb{Z}$ (every positive divisor pair $(u, v)$ also has the sign-flipped pair $(-u, -v)$), or omitting the residue filter $u \\equiv C \\pmod{A}$ after multiplying a non-monic equation $Axy + Bx + Cy = D$ by $A$.',
+      'Forgetting negative divisor pairs when solving $(x + b)(y + a) = c + ab$ over $\\mathbb{Z}$ (every positive divisor pair has a sign-flipped negative pair), or omitting the integrality residue filter after multiplying a non-monic bilinear equation by its leading coefficient.',
     relations: [
       { kind: 'appliesTo', target: '11/l1.5' },
       { kind: 'motivates', target: '11/lem-11.6' },
@@ -170,7 +170,7 @@ export const CH11_BRIDGES: ProofItemData[] = [
           },
         ],
         math: [
-          'a^2 + b^2 = k(ab + 1) \\quad\\xrightarrow{\\text{fix } y = b}\\quad t^2 - (ky)\\, t + (y^2 - k) = 0 \\quad (\\text{roots } x,\\; z)',
+          'x^2 + y^2 = k(xy + 1) \\quad\\xrightarrow{\\text{fix } y}\\quad t^2 - (ky)\\, t + (y^2 - k) = 0 \\quad (\\text{roots } x,\\; z)',
         ],
         note: 'Choose a solution $(x, y) \\in \\mathbb{Z}_{\\ge 0}^2 \\setminus \\{(0, 0)\\}$ minimizing $x + y$ with $x \\ge y$, and hold $y$ fixed. The equation becomes a monic quadratic in $t$ with one known integer root $x$ and a second root $z$.',
         isKeyManipulation: true,

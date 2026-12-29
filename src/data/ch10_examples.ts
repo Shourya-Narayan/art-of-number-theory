@@ -48,44 +48,44 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '2. Evaluate at Hypothetical Solution P(n) = 8',
         whyMove:
-          'Plug the hypothetical integer $n$ directly into the factored identity so $P(n) = 8$ forces four pairwise distinct integers to divide the small target $8 - 5 = 3$.',
+          'Plug the hypothetical integer $n$ directly into the factored identity so $P(n) = 8$ forces four pairwise distinct integers $n - a, n - b, n - c, n - d$ to divide the small target $8 - 5 = 3$.',
         lines: [
           {
-            math: 'd_1 := n - a, \\quad d_2 := n - b, \\quad d_3 := n - c, \\quad d_4 := n - d',
-            reason: 'Name the four linear-factor values at $X = n$; distinctness of $a, b, c, d \\in \\mathbb{Z}$ makes $d_1, d_2, d_3, d_4$ pairwise distinct integers.',
+            math: 'a, b, c, d \\in \\mathbb{Z} \\text{ pairwise distinct} \\implies n - a,\\; n - b,\\; n - c,\\; n - d \\text{ are pairwise distinct integers}',
+            reason: 'Shifting four distinct integers by the same integer $n$ preserves pairwise distinctness.',
           },
           {
-            math: '3 = P(n) - 5 = d_1 d_2 d_3 d_4 \\cdot Q(n), \\qquad Q(n) \\in \\mathbb{Z}',
-            reason: 'Substitute $P(n) = 8$ and note $Q(n) \\in \\mathbb{Z}$ (since $Q \\in \\mathbb{Z}[X]$), so $d_1, d_2, d_3, d_4$ are four distinct integer divisors of $3$.',
+            math: '3 = P(n) - 5 = (n - a)(n - b)(n - c)(n - d)\\, Q(n), \\qquad Q(n) \\in \\mathbb{Z}',
+            reason: 'Substitute $P(n) = 8$ and note $Q(n) \\in \\mathbb{Z}$ (since $Q \\in \\mathbb{Z}[X]$), so $n - a, n - b, n - c, n - d$ are four distinct integer divisors of $3$.',
             highlight: true,
           },
         ],
         math: [
           '3 = P(n) - 5 = (n - a)(n - b)(n - c)(n - d)Q(n)',
         ],
-        note: 'Set $d_1 = n - a$, $d_2 = n - b$, $d_3 = n - c$, and $d_4 = n - d$. Since $a, b, c, d$ are distinct integers, $d_1, d_2, d_3, d_4$ are four pairwise distinct integer divisors of $3$.',
+        note: 'Since $a, b, c, d$ are distinct integers, $n - a$, $n - b$, $n - c$, and $n - d$ are four pairwise distinct integer divisors of $3$.',
         tag: 'we-10.24-eval',
         chips: [{ text: '4 distinct divisors of 3', tone: 'violet', tag: 'we-10.24-eval' }],
       },
       {
         label: '3. Divisor Product Bound Rules Out P(n) = 8',
         whyMove:
-          'Because $3$ is prime, it has only four integer divisors in total (counting both signs), so listing them pins down the unordered set $\\{d_1, d_2, d_3, d_4\\}$ and contradicts $d_1 d_2 d_3 d_4 \\mid 3$.',
+          'Because $3$ is prime, it has only four integer divisors in total (counting both signs), so listing them pins down the unordered set $\\{n - a, n - b, n - c, n - d\\}$ and contradicts their product dividing $3$.',
         lines: [
           {
-            math: '\\{d \\in \\mathbb{Z} : d \\mid 3\\} = \\{-3, -1, 1, 3\\} \\implies \\{d_1, d_2, d_3, d_4\\} = \\{-3, -1, 1, 3\\}',
-            reason: 'Since $3$ has only four integer divisors and $d_1, d_2, d_3, d_4$ are four distinct divisors of $3$, they must exhaust the entire set.',
+            math: '\\{\\text{integer divisors of } 3\\} = \\{-3, -1, 1, 3\\} \\implies \\{n - a, n - b, n - c, n - d\\} = \\{-3, -1, 1, 3\\}',
+            reason: 'Since $3$ has only four integer divisors and the four shifts $n - a, n - b, n - c, n - d$ are distinct divisors of $3$, they must exhaust the entire set.',
           },
           {
-            math: 'd_1 d_2 d_3 d_4 = (-3)(-1)(1)(3) = 9 \\implies 3 = 9\\,Q(n) \\implies 9 \\mid 3 \\quad (\\bot)',
+            math: '(n - a)(n - b)(n - c)(n - d) = (-3)(-1)(1)(3) = 9 \\implies 3 = 9\\,Q(n) \\implies 9 \\mid 3 \\quad (\\bot)',
             reason: 'Multiply the four divisors to get $9$, which cannot divide $3$ in $\\mathbb{Z}$, ruling out $P(n) = 8$.',
             highlight: true,
           },
         ],
         math: [
-          '\\{\\text{divisors of } 3\\} = \\{-3, -1, 1, 3\\} \\implies d_1 d_2 d_3 d_4 = (-3)(-1)(1)(3) = 9 \\nmid 3 \\quad (\\bot)',
+          '\\{\\text{divisors of } 3\\} = \\{-3, -1, 1, 3\\} \\implies (n - a)(n - b)(n - c)(n - d) = (-3)(-1)(1)(3) = 9 \\nmid 3 \\quad (\\bot)',
         ],
-        note: 'The integer $3$ has only four divisors in total, so $d_1, d_2, d_3, d_4$ must be $\\{-3, -1, 1, 3\\}$ in some order; their product is $9$, which cannot divide $3$, ruling out $P(n) = 8$.',
+        note: 'The integer $3$ has only four divisors in total, so $n - a, n - b, n - c, n - d$ must be $\\{-3, -1, 1, 3\\}$ in some order; their product is $9$, which cannot divide $3$, ruling out $P(n) = 8$.',
         isKeyManipulation: true,
         tag: 'we-10.24-kill',
         chips: [{ text: 'Product = 9 ∤ 3 (⊥)', tone: 'red', tag: 'we-10.24-kill' }],
@@ -93,30 +93,30 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '4. General Forbidden Band 2, 3, 4, 6, 7, 8',
         whyMove:
-          'Rather than checking $2, 3, 4, 6, 7$ one by one via divisor lists, minimize $|d_1 d_2 d_3 d_4|$ over all quadruples of distinct nonzero integers to rule out the entire band $|P(n) - 5| \\in \\{1, 2, 3\\}$ at once.',
+          'Rather than checking $2, 3, 4, 6, 7$ one by one via divisor lists, minimize $|(n - a)(n - b)(n - c)(n - d)|$ over all quadruples of distinct nonzero integers to rule out the entire band $|P(n) - 5| \\in \\{1, 2, 3\\}$ at once.',
         lines: [
           {
-            math: 'P(n) \\neq 5 \\implies n \\notin \\{a, b, c, d\\} \\text{ and } Q(n) \\neq 0 \\implies d_1, d_2, d_3, d_4 \\in \\mathbb{Z} \\setminus \\{0\\} \\text{ distinct},\\; |Q(n)| \\ge 1',
-            reason: 'Ruling out $P(n) = 5$ guarantees all four distinct factors $d_i$ and the integer $Q(n)$ are nonzero.',
+            math: 'P(n) \\neq 5 \\implies n \\notin \\{a, b, c, d\\} \\text{ and } Q(n) \\neq 0 \\implies n - a, n - b, n - c, n - d \\in \\mathbb{Z} \\setminus \\{0\\} \\text{ distinct},\\; |Q(n)| \\ge 1',
+            reason: 'Ruling out $P(n) = 5$ guarantees all four distinct linear factors and the integer $Q(n)$ are nonzero.',
           },
           {
-            math: '|d_1 d_2 d_3 d_4| \\ge |-2| \\cdot |-1| \\cdot |1| \\cdot |2| = 4',
+            math: '|(n - a)(n - b)(n - c)(n - d)| \\ge |-2| \\cdot |-1| \\cdot |1| \\cdot |2| = 4',
             reason: 'Among nonzero integers, at most two have magnitude $1$ ($\\pm 1$) and the next smallest magnitudes are $2$ ($\\pm 2$), giving minimum product $4$.',
           },
           {
-            math: '|P(n) - 5| = |d_1 d_2 d_3 d_4|\\,|Q(n)| \\ge 4 \\cdot 1 = 4 \\implies P(n) \\notin \\{2, 3, 4, 6, 7, 8\\}',
+            math: '|P(n) - 5| = |(n - a)(n - b)(n - c)(n - d)|\\,|Q(n)| \\ge 4 \\cdot 1 = 4 \\implies P(n) \\notin \\{2, 3, 4, 6, 7, 8\\}',
             reason: 'Multiply the bounds to exclude every integer strictly between $1$ and $9$ except $5$; $5 \\pm (X^2 - 1)(X^2 - 4)$ achieves both $9$ and $1$ at $n = 0$.',
             highlight: true,
           },
         ],
         math: [
-          'P(n) \\neq 5 \\implies |d_1 d_2 d_3 d_4| \\ge |(-2)(-1)(1)(2)| = 4, \\quad |Q(n)| \\ge 1 \\implies |P(n) - 5| \\ge 4',
+          'P(n) \\neq 5 \\implies |(n - a)(n - b)(n - c)(n - d)| \\ge |(-2)(-1)(1)(2)| = 4, \\quad |Q(n)| \\ge 1 \\implies |P(n) - 5| \\ge 4',
         ],
-        note: 'Whenever $P(n) \\neq 5$, we have $n \\notin \\{a, b, c, d\\}$, so $d_1, d_2, d_3, d_4$ are four distinct nonzero integers, and $Q(n) \\neq 0$, giving $|Q(n)| \\ge 1$.\n\nAny four distinct nonzero integers have product magnitude at least $1 \\cdot 1 \\cdot 2 \\cdot 2 = 4$, so $|P(n) - 5| = |d_1 d_2 d_3 d_4|\\,|Q(n)| \\ge 4$, ruling out $P(n) \\in \\{2, 3, 4, 6, 7, 8\\}$.\n\nBoth $P(n) = 9$ (with $Q(n) = 1$) and $P(n) = 1$ (with $Q(n) = -1$, such as $5 - (X^2 - 1)(X^2 - 4)$ at $n = 0$) are achievable. The value $1$ is excluded only if $P$ is further assumed monic of degree $4$.',
+        note: 'Whenever $P(n) \\neq 5$, we have $n \\notin \\{a, b, c, d\\}$, so $n - a, n - b, n - c, n - d$ are four distinct nonzero integers, and $Q(n) \\neq 0$, giving $|Q(n)| \\ge 1$.\n\nAny four distinct nonzero integers have product magnitude at least $1 \\cdot 1 \\cdot 2 \\cdot 2 = 4$, so $|P(n) - 5| \\ge 4$, ruling out $P(n) \\in \\{2, 3, 4, 6, 7, 8\\}$.\n\nBoth $P(n) = 9$ (with $Q(n) = 1$) and $P(n) = 1$ (with $Q(n) = -1$, such as $5 - (X^2 - 1)(X^2 - 4)$ at $n = 0$) are achievable. The value $1$ is excluded only if $P$ is further assumed monic of degree $4$.',
         isKeyManipulation: true,
         tag: 'we-10.24-band',
         chips: [
-          { text: '|∏ dᵢ| ≥ 4, |Q(n)| ≥ 1', tone: 'green', tag: 'we-10.24-band' },
+          { text: '|(n−a)(n−b)(n−c)(n−d)| ≥ 4', tone: 'green', tag: 'we-10.24-band' },
           { text: 'Both 1 and 9 achievable', tone: 'gold', tag: 'we-10.24-band' },
         ],
       },
@@ -182,17 +182,17 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           'To convert Lagrange’s upper bound $\\le g$ into an exact equality $= g$, embed $X^g - 1$ as a factor of $X^{p-1} - 1$, whose exact root count in $\\mathbb{F}_p$ is already known to be $p - 1$.',
         lines: [
           {
-            math: 'g \\mid (p - 1) \\implies p - 1 = g m \\quad (m \\in \\mathbb{Z}_{\\ge 1})',
-            reason: 'Write $p - 1$ as a positive integer multiple of $g = \\gcd(d, p - 1)$ so the geometric-sum factorization applies.',
+            math: 'g \\mid (p - 1) \\implies \\frac{p - 1}{g} \\in \\mathbb{Z}_{\\ge 1}',
+            reason: 'Since $g = \\gcd(d, p - 1)$ divides $p - 1$, the geometric-sum factorization applies directly to $(X^g)^{(p-1)/g} - 1$.',
           },
           {
-            math: 'X^{p-1} - 1 = (X^g)^m - 1 = (X^g - 1)H(X), \\qquad H(X) := \\sum_{j=0}^{m-1} X^{jg} \\in \\mathbb{F}_p[X]',
-            reason: 'Factor $X^{p-1} - 1$ in $\\mathbb{F}_p[X]$ with $\\deg(X^g - 1) = g$ and $\\deg H = (m - 1)g = p - 1 - g$.',
+            math: 'X^{p-1} - 1 = (X^g)^{(p-1)/g} - 1 = (X^g - 1)H(X), \\qquad H(X) := 1 + X^g + X^{2g} + \\dots + X^{p - 1 - g} \\in \\mathbb{F}_p[X]',
+            reason: 'Factor $X^{p-1} - 1$ in $\\mathbb{F}_p[X]$ with $\\deg(X^g - 1) = g$ and $\\deg H = p - 1 - g$.',
             highlight: true,
           },
         ],
         math: [
-          'p - 1 = g m \\implies X^{p-1} - 1 = (X^g - 1)H(X), \\qquad H(X) := \\sum_{j=0}^{m-1} X^{jg}',
+          'g \\mid (p - 1) \\implies X^{p-1} - 1 = (X^g - 1)H(X), \\qquad H(X) := 1 + X^g + X^{2g} + \\dots + X^{p - 1 - g}',
         ],
         note: 'Because $g \\mid (p - 1)$, the polynomial $X^{p-1} - 1$ splits as $(X^g - 1)H(X)$ in $\\mathbb{F}_p[X]$, where $X^g - 1$ has degree $g$ and the cofactor $H(X)$ is monic of degree $p - 1 - g$.',
         tag: 'we-10.25-fac',
@@ -204,7 +204,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           'Because $\\mathbb{F}_p$ is a field, every root of the product $(X^g - 1)H(X)$ must vanish in at least one factor; comparing the total root count $p - 1$ against the sum of the two Lagrange degree bounds forces equality in both bounds.',
         lines: [
           {
-            math: 'r := \\#\\{x \\in \\mathbb{F}_p : x^g = 1\\} \\le g, \\qquad s := \\#\\{x \\in \\mathbb{F}_p : H(x) = 0\\} \\le \\deg H = p - 1 - g',
+            math: '\\#\\{x \\in \\mathbb{F}_p : x^g = 1\\} \\le g, \\qquad \\#\\{x \\in \\mathbb{F}_p : H(x) = 0\\} \\le \\deg H = p - 1 - g',
             reason: 'Apply Lagrange’s Theorem (Thm 10.7) to the nonzero polynomials $X^g - 1$ and $H(X)$ in $\\mathbb{F}_p[X]$.',
           },
           {
@@ -212,20 +212,19 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'By Fermat’s Little Theorem and zero-divisor-freeness of the field $\\mathbb{F}_p$, all $p - 1$ nonzero residues lie in the union of the two root sets.',
           },
           {
-            math: 'p - 1 \\le r + s \\le g + (p - 1 - g) = p - 1 \\implies r = g,\\; s = p - 1 - g',
-            reason: 'The lower and upper bounds coincide at $p - 1$, pinning down $r = g = \\gcd(d, p - 1)$ exact roots.',
+            math: 'p - 1 \\le \\#\\{x \\in \\mathbb{F}_p : x^g = 1\\} + \\#\\{x \\in \\mathbb{F}_p : H(x) = 0\\} \\le g + (p - 1 - g) = p - 1 \\implies \\#\\{x \\in \\mathbb{F}_p : x^g = 1\\} = g',
+            reason: 'The lower and upper bounds coincide at $p - 1$, pinning down $g = \\gcd(d, p - 1)$ exact roots.',
             highlight: true,
           },
         ],
         math: [
-          'r := \\#\\{x \\in \\mathbb{F}_p : x^g = 1\\} \\le g, \\qquad s := \\#\\{x \\in \\mathbb{F}_p : H(x) = 0\\} \\le p - 1 - g',
-          'p - 1 = \\#\\{x \\in \\mathbb{F}_p : x^{p-1} = 1\\} \\le r + s \\le g + (p - 1 - g) = p - 1',
+          'p - 1 \\le \\#\\{x \\in \\mathbb{F}_p : x^g = 1\\} + \\#\\{x \\in \\mathbb{F}_p : H(x) = 0\\} \\le g + (p - 1 - g) = p - 1',
         ],
-        note: 'By Fermat’s Little Theorem every $x \\in \\mathbb{F}_p^\\times$ is a root of $X^{p-1} - 1 = (X^g - 1)H(X)$, hence a root of $X^g - 1$ or $H(X)$ because $\\mathbb{F}_p$ is a field. Since the upper bounds sum to $p - 1$, equality holds throughout: $r = g$ and $s = p - 1 - g$.',
+        note: 'By Fermat’s Little Theorem every $x \\in \\mathbb{F}_p^\\times$ is a root of $X^{p-1} - 1 = (X^g - 1)H(X)$, hence a root of $X^g - 1$ or $H(X)$ because $\\mathbb{F}_p$ is a field. Since the upper bounds sum to $p - 1$, equality holds throughout, giving exactly $g$ roots of $X^g - 1$ and $p - 1 - g$ roots of $H(X)$.',
         isKeyManipulation: true,
         tag: 'we-10.25-sqz',
         chips: [
-          { text: 'p − 1 ≤ r + s ≤ p − 1', tone: 'green', tag: 'we-10.25-sqz' },
+          { text: 'Exact squeeze at p − 1', tone: 'green', tag: 'we-10.25-sqz' },
           { text: 'Exact root count = g', tone: 'gold', tag: 'we-10.25-sqz' },
         ],
       },
@@ -358,13 +357,13 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Name the forward orbit starting at $x_0 = x$ so the iterate condition $P^{(k)}(x) = x$ reads $x_k = x_0$.',
           },
           {
-            math: 'T := \\{t \\in \\mathbb{Z}_{\\ge 1} : x_t = x_0\\} \\neq \\emptyset \\implies m := \\min T \\in \\{1, \\dots, k\\}',
-            reason: 'Since $k \\in T$, the Well-Ordering Principle guarantees a minimal positive return time $m \\le k$ with $x_m = x_0$.',
+            math: '\\{j \\in \\mathbb{Z}_{\\ge 1} : x_j = x_0\\} \\neq \\emptyset \\implies m := \\min\\{j \\in \\mathbb{Z}_{\\ge 1} : x_j = x_0\\} \\in \\{1, \\dots, k\\}',
+            reason: 'Since $k$ lies in the set of positive return times, the Well-Ordering Principle guarantees a minimal positive return time $m \\le k$ with $x_m = x_0$.',
             highlight: true,
           },
         ],
         math: [
-          'x_0 := x, \\quad x_{j+1} := P(x_j), \\qquad m := \\min\\{t \\ge 1 : x_t = x_0\\}',
+          'x_0 := x, \\quad x_{j+1} := P(x_j), \\qquad m := \\min\\{j \\ge 1 : x_j = x_0\\}',
         ],
         note: 'Because $x_k = x_0$, the set of positive return times is nonempty, so by the Well-Ordering Principle there exists a smallest positive integer $m \\le k$ satisfying $x_m = x_0$.',
         tag: 'we-10.26-min',
@@ -380,20 +379,20 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Applying $P^{(m - j)}$ to a repeat $x_i = x_j$ gives a return at $0 < m - (j - i) < m$, contradicting minimality and proving $x_0, \\dots, x_{m-1}$ are distinct.',
           },
           {
-            math: 'x_m = x_0 \\implies x_{t + m} = P^{(t)}(x_m) = P^{(t)}(x_0) = x_t \\quad (\\forall t \\ge 0)',
-            reason: 'Apply $P^{(t)}$ to $x_m = x_0$ to establish pure periodicity of the orbit with period $m$.',
+            math: 'x_m = x_0 \\implies x_{j + m} = P^{(j)}(x_m) = P^{(j)}(x_0) = x_j \\quad (\\forall j \\ge 0)',
+            reason: 'Apply $P^{(j)}$ to $x_m = x_0$ to establish pure periodicity of the orbit with period $m$.',
           },
           {
-            math: 'k = qm + r\\; (0 \\le r < m) \\implies x_r = x_{qm + r} = x_k = x_0 \\implies r = 0 \\implies m \\mid k',
-            reason: 'Divide $k$ by $m$; a positive remainder $0 < r < m$ would violate minimality of $m$, forcing $r = 0$ and $m \\mid k$.',
+            math: 'k = m\\left\\lfloor \\frac{k}{m} \\right\\rfloor + (k \\bmod m) \\implies x_{k \\bmod m} = x_k = x_0 \\implies (k \\bmod m) = 0 \\implies m \\mid k',
+            reason: 'Divide $k$ by $m$ with $0 \\le (k \\bmod m) < m$; a positive remainder would violate minimality of $m$, forcing $(k \\bmod m) = 0$ and $m \\mid k$.',
             highlight: true,
           },
         ],
         math: [
           '0 \\le i < j < m,\\; x_i = x_j \\implies x_{m - (j - i)} = P^{(m - j)}(x_i) = P^{(m - j)}(x_j) = x_m = x_0 \\quad (\\bot)',
-          'k = qm + r \\; (0 \\le r < m) \\implies x_r = x_{qm + r} = x_k = x_0 \\implies r = 0 \\implies m \\mid k',
+          'k = m\\left\\lfloor \\frac{k}{m} \\right\\rfloor + (k \\bmod m) \\implies x_{k \\bmod m} = x_k = x_0 \\implies (k \\bmod m) = 0 \\implies m \\mid k',
         ],
-        note: 'Since $x_m = x_0$ makes the sequence periodic with period $m$, writing $k = qm + r$ ($0 \\le r < m$) gives $x_r = x_k = x_0$, forcing $r = 0$ and hence $m \\mid k$. Likewise, if $x_i = x_j$ for some $0 \\le i < j < m$, then $x_{m - (j - i)} = x_m = x_0$, contradicting the minimality of $m$.',
+        note: 'Since $x_m = x_0$ makes the sequence periodic with period $m$, dividing $k$ by $m$ gives $x_{k \\bmod m} = x_k = x_0$ with $0 \\le (k \\bmod m) < m$, forcing $(k \\bmod m) = 0$ and hence $m \\mid k$. Likewise, if $x_i = x_j$ for some $0 \\le i < j < m$, then $x_{m - (j - i)} = x_m = x_0$, contradicting the minimality of $m$.',
         isKeyManipulation: true,
         tag: 'we-10.26-dist',
         chips: [
@@ -449,7 +448,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
     source: 'Chapter 10 · Finite Differences',
     page: 376,
     statement:
-      'Let $P(X) \\in \\mathbb{Q}[X]$ be a **monic** polynomial of degree $d \\ge 1$ such that $P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$. Prove that\n$$g := \\gcd\\{P(n) : n \\in \\mathbb{Z}\\} \\mid d!,$$\nand show that the bound $g = d!$ is sharp.',
+      'Let $P(X) \\in \\mathbb{Q}[X]$ be a **monic** polynomial of degree $d \\ge 1$ such that $P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$. Prove that $g := \\gcd\\{P(n) : n \\in \\mathbb{Z}\\} \\mid d!$, and show that the bound $g = d!$ is sharp.',
     hint:
       'Express the $d$-th forward difference $\\Delta^d P(0)$ in two ways: once as an integer linear combination of $P(0), P(1), \\dots, P(d)$ and once in terms of the leading coefficient of a monic degree-$d$ polynomial. Test $P(X) = X(X-1)\\cdots(X-d+1)$ for sharpness.',
     keyIdea:
@@ -795,7 +794,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Square a second time to clear $\\sqrt{6}$ and obtain a monic degree-$4$ integer polynomial relation.',
           },
           {
-            math: 'P(X) := X^4 - 10X^2 + 1 = \\prod_{k=1}^{4} (X - r_k), \\qquad \\{r_1, r_2, r_3, r_4\\} = \\{\\pm\\sqrt{2} \\pm \\sqrt{3}\\}',
+            math: 'P(X) := X^4 - 10X^2 + 1 = (X - r_1)(X - r_2)(X - r_3)(X - r_4), \\qquad \\{r_1, r_2, r_3, r_4\\} = \\{\\pm\\sqrt{2} \\pm \\sqrt{3}\\}',
             reason: 'List all four complex roots explicitly by flipping the signs on $\\sqrt{2}$ and $\\sqrt{3}$ (both squaring steps remain valid).',
             highlight: true,
           },
@@ -833,7 +832,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '3. Rule Out Quadratic Factors via Conjugate Pairings',
         whyMove:
-          'Rather than expanding indeterminate quadratic factors $(X^2 + aX + b)(X^2 + cX + d)$, use unique factorization in $\\mathbb{C}[X]$: any monic quadratic factor in $\\mathbb{Q}[X]$ vanishing at $r_1 = \\sqrt{2} + \\sqrt{3}$ must pair $r_1$ with one of $r_2, r_3, r_4$.',
+          'Rather than expanding indeterminate monic quadratic factors, use unique factorization in $\\mathbb{C}[X]$: any monic quadratic factor in $\\mathbb{Q}[X]$ vanishing at $r_1 = \\sqrt{2} + \\sqrt{3}$ must pair $r_1$ with one of $r_2, r_3, r_4$.',
         lines: [
           {
             math: '(X - r_1)(X - r_2) = X^2 - 2\\sqrt{2}\\,X - 1 \\notin \\mathbb{Q}[X] \\qquad (r_2 = \\sqrt{2} - \\sqrt{3})',
@@ -858,7 +857,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           '(X - r_1)(X - r_3) = X^2 - 2\\sqrt{3}\\,X + 1 \\notin \\mathbb{Q}[X]',
           '(X - r_1)(X - r_4) = X^2 - (5 + 2\\sqrt{6}) \\notin \\mathbb{Q}[X]',
         ],
-        note: 'Any monic quadratic factor $G \\in \\mathbb{Q}[X]$ dividing $P$ and vanishing at $r_1$ must pair $r_1$ with one of $r_2, r_3, r_4$. Every pairing produces an irrational coefficient ($2\\sqrt{2}$, $2\\sqrt{3}$, or $2\\sqrt{6}$), so $P$ is irreducible over $\\mathbb{Q}$ and $m_\\alpha(X) = X^4 - 10X^2 + 1$ by Theorem 10.18(c).',
+        note: 'Any monic quadratic factor in $\\mathbb{Q}[X]$ dividing $P$ and vanishing at $r_1$ must pair $r_1$ with one of $r_2, r_3, r_4$. Every pairing produces an irrational coefficient ($2\\sqrt{2}$, $2\\sqrt{3}$, or $2\\sqrt{6}$), so $P$ is irreducible over $\\mathbb{Q}$ and $m_\\alpha(X) = X^4 - 10X^2 + 1$ by Theorem 10.18(c).',
         isKeyManipulation: true,
         tag: 'we-10.29-pair',
         chips: [
@@ -1028,12 +1027,12 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           'We will enforce $q_j^2 \\mid (x + j)$ by CRT and then extract a prime $p \\equiv a \\pmod{M}$ via Dirichlet’s Theorem; choosing every prime $q_j > k$ up front guarantees $q_j \\nmid j$, which makes $\\gcd(a, M) = 1$ hold cleanly later.',
         lines: [
           {
-            math: 'J := \\{-k, \\dots, -1, 1, \\dots, k\\}, \\qquad |J| = 2k',
+            math: 'j \\in \\{-k, \\dots, -1, 1, \\dots, k\\} \\qquad (2k \\text{ nonzero flanking offsets})',
             reason: 'Index the $2k$ nonzero flanking offsets around the target prime $p$.',
           },
           {
-            math: '\\text{Choose pairwise distinct primes } \\{q_j : j \\in J\\} \\text{ with } q_j > k \\ge |j| > 0',
-            reason: 'Infinitude of primes supplies $2k$ distinct primes exceeding $k$, guaranteeing $q_j \\nmid j$ for every $j \\in J$.',
+            math: '\\text{Choose pairwise distinct primes } \\{q_j : 1 \\le |j| \\le k\\} \\text{ with } q_j > k \\ge |j| > 0',
+            reason: 'Infinitude of primes supplies $2k$ distinct primes exceeding $k$, guaranteeing $q_j \\nmid j$ for every offset $j$.',
             highlight: true,
           },
         ],
@@ -1048,14 +1047,14 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '2. Assemble the Simultaneous CRT Congruence',
         whyMove:
-          'Assign each offset $j \\in J$ its own prime-square modulus $q_j^2$ so the $2k$ moduli are pairwise coprime and CRT collapses all $2k$ divisibility constraints into one arithmetic progression.',
+          'Assign each offset $j \\in \\{\\pm 1, \\dots, \\pm k\\}$ its own prime-square modulus $q_j^2$ so the $2k$ moduli are pairwise coprime and CRT collapses all $2k$ divisibility constraints into one arithmetic progression.',
         lines: [
           {
-            math: 'x \\equiv -j \\pmod{q_j^2} \\qquad (\\forall j \\in J)',
+            math: 'x \\equiv -j \\pmod{q_j^2} \\qquad (1 \\le |j| \\le k)',
             reason: 'Translate the divisibility requirement $q_j^2 \\mid (x + j)$ into a congruence on $x$ for each offset $j$.',
           },
           {
-            math: 'M := \\prod_{j \\in J} q_j^2, \\quad \\gcd(q_i^2, q_j^2) = 1 \\; (i \\neq j) \\xRightarrow{\\text{Thm 4.7}} \\exists!\\, a \\bmod M \\text{ solving all } 2k \\text{ congruences}',
+            math: 'M := \\prod_{1 \\le |j| \\le k} q_j^2, \\quad \\gcd\\bigl(q_{j_1}^2, q_{j_2}^2\\bigr) = 1 \\; (j_1 \\neq j_2) \\xRightarrow{\\text{Thm 4.7}} \\exists!\\, a \\bmod M \\text{ solving all } 2k \\text{ congruences}',
             reason: 'By the Chinese Remainder Theorem (Thm 4.7), the system is equivalent to a single residue class $x \\equiv a \\pmod{M}$.',
             highlight: true,
           },
@@ -1070,10 +1069,10 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '3. Verify gcd(a, M) = 1 and Invoke Dirichlet',
         whyMove:
-          'Before invoking Dirichlet’s Theorem on the progression $a + tM$, verify its mandatory coprimality hypothesis $\\gcd(a, M) = 1$ prime by prime using the guard $q_j > k$ from Step 1.',
+          'Before invoking Dirichlet’s Theorem on the residue class $a \\bmod M$, verify its mandatory coprimality hypothesis $\\gcd(a, M) = 1$ prime by prime using the guard $q_j > k$ from Step 1.',
         lines: [
           {
-            math: '\\forall j \\in J:\\; a \\equiv -j \\pmod{q_j^2} \\implies a \\equiv -j \\pmod{q_j}',
+            math: '\\forall\\, 1 \\le |j| \\le k:\\; a \\equiv -j \\pmod{q_j^2} \\implies a \\equiv -j \\pmod{q_j}',
             reason: 'Reduce the CRT congruence modulo each prime factor $q_j$ of $M$.',
           },
           {
@@ -1102,7 +1101,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Choosing $p > M$ is possible because Dirichlet supplies infinitely many primes congruent to $a \\pmod{M}$.',
           },
           {
-            math: '\\forall j \\in J:\\; q_j^2 \\mid (p + j) \\quad \\text{and} \\quad p + j > M - k > q_j^2 \\ge 4',
+            math: '\\forall\\, 1 \\le |j| \\le k:\\; q_j^2 \\mid (p + j) \\quad \\text{and} \\quad p + j > M - k > q_j^2 \\ge 4',
             reason: 'Every flanking integer $p + j$ is positive, divisible by $q_j^2$, and strictly larger than $q_j^2$, hence composite and square-divisible.',
             highlight: true,
           },
@@ -1152,7 +1151,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Infinitude of primes allows selecting $km$ distinct primes all strictly above the threshold $B$.',
           },
           {
-            math: 'S_i := \\{q_{i,1}, \\dots, q_{i,m}\\} \\; (1 \\le i \\le k), \\qquad S_i \\cap S_j = \\emptyset \\; (i \\neq j)',
+            math: '\\{q_{i_1,1}, \\dots, q_{i_1,m}\\} \\cap \\{q_{i_2,1}, \\dots, q_{i_2,m}\\} = \\emptyset \\qquad (1 \\le i_1 < i_2 \\le k)',
             reason: 'Partition the $km$ primes into $k$ disjoint pools of size $m$, one pool reserved for each consecutive integer $x + i$.',
             highlight: true,
           },
@@ -1174,18 +1173,18 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Define the $i$-th bucket modulus as the product of the $m$ distinct primes assigned to $x + i$.',
           },
           {
-            math: 'S_i \\cap S_j = \\emptyset \\; (i \\neq j) \\implies \\gcd(M_i, M_j) = 1 \\qquad (1 \\le i < j \\le k)',
-            reason: 'No prime divides two distinct bucket products, so $M_1, \\dots, M_k$ are pairwise coprime.',
+            math: '\\gcd(M_{i_1}, M_{i_2}) = 1 \\qquad (1 \\le i_1 < i_2 \\le k)',
+            reason: 'Because the $k$ prime pools are pairwise disjoint, no prime divides two distinct bucket products, so $M_1, \\dots, M_k$ are pairwise coprime.',
             highlight: true,
           },
         ],
         math: [
-          'M_i := \\prod_{r=1}^{m} q_{i,r} \\quad (1 \\le i \\le k) \\implies \\gcd(M_i, M_j) = 1 \\; (i \\neq j)',
+          'M_i := \\prod_{r=1}^{m} q_{i,r} \\quad (1 \\le i \\le k) \\implies \\gcd(M_{i_1}, M_{i_2}) = 1 \\; (i_1 \\neq i_2)',
         ],
-        note: 'Because the $k$ prime pools are pairwise disjoint, no prime divides two distinct products $M_i$ and $M_j$, making the moduli $M_1, \\dots, M_k$ pairwise coprime.',
+        note: 'Because the $k$ prime pools are pairwise disjoint, no prime divides two distinct products $M_{i_1}$ and $M_{i_2}$, making the moduli $M_1, \\dots, M_k$ pairwise coprime.',
         isKeyManipulation: true,
         tag: 'we-10.31-mod',
-        chips: [{ text: '$\\gcd(M_i, M_j) = 1$', tone: 'violet', tag: 'we-10.31-mod' }],
+        chips: [{ text: '$\\gcd(M_{i_1}, M_{i_2}) = 1$', tone: 'violet', tag: 'we-10.31-mod' }],
       },
       {
         label: '3. Solve CRT and Lift x > max Mᵢ',
@@ -1193,11 +1192,11 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           'Solve $x \\equiv -i \\pmod{M_i}$ by CRT, then lift $x$ above $\\max_i M_i$; this lifting step is essential when $m = 1$, because otherwise the minimal positive CRT solution could leave $x + i = q_{i,1}$ prime rather than composite.',
         lines: [
           {
-            math: 'x \\equiv -i \\pmod{M_i} \\; (1 \\le i \\le k) \\xRightarrow{\\text{Thm 4.7}} x = x_0 + t \\prod_{i=1}^k M_i \\quad (t \\in \\mathbb{Z})',
-            reason: 'Apply the Chinese Remainder Theorem (Thm 4.7) to obtain infinitely many positive solutions $x$.',
+            math: 'x \\equiv -i \\pmod{M_i} \\; (1 \\le i \\le k) \\xRightarrow{\\text{Thm 4.7}} \\exists\\text{ unique residue class } x \\equiv x_0 \\pmod{\\prod_{i=1}^k M_i}',
+            reason: 'Apply the Chinese Remainder Theorem (Thm 4.7) to obtain infinitely many positive solutions $x$ in one residue class modulo $\\prod_{i=1}^k M_i$.',
           },
           {
-            math: '\\text{Choose } t \\text{ so } x > \\max_{1 \\le i \\le k} M_i \\implies x + i > M_i \\ge q_{i,1}',
+            math: '\\text{Pick } x \\equiv x_0 \\pmod{\\prod_{i=1}^k M_i} \\text{ with } x > \\max_{1 \\le i \\le k} M_i \\implies x + i > M_i \\ge q_{i,1}',
             reason: 'Lifting $x$ past every bucket modulus ensures each $x + i$ strictly exceeds every prime dividing it.',
           },
           {
@@ -1209,7 +1208,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
         math: [
           'x \\equiv -i \\pmod{M_i} \\; (1 \\le i \\le k) \\implies M_i \\mid (x + i), \\quad x > \\max_{1 \\le i \\le k} M_i',
         ],
-        note: 'By CRT there are infinitely many positive solutions $x = x_0 + t\\prod M_i$. Taking $x > \\max_i M_i$ ensures each $x + i > M_i \\ge q_{i,1}$ strictly exceeds every prime in its bucket, so $x + i$ is composite (even when $m = 1$) and divisible by all $m$ primes $q_{i,1}, \\dots, q_{i,m} > B$.',
+        note: 'By CRT there are infinitely many positive solutions $x \\equiv x_0 \\pmod{\\prod_{i=1}^k M_i}$. Taking $x > \\max_i M_i$ ensures each $x + i > M_i \\ge q_{i,1}$ strictly exceeds every prime in its bucket, so $x + i$ is composite (even when $m = 1$) and divisible by all $m$ primes $q_{i,1}, \\dots, q_{i,m} > B$.',
         isKeyManipulation: true,
         tag: 'we-10.31-crt',
         chips: [

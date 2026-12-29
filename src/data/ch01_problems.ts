@@ -30,19 +30,19 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         whyMove: 'Test $n = 6 = 2 \\cdot 3$: $\\operatorname{lcm}(2, 3) = 6$, even though neither $2$ nor $3$ equals $6$. Generalize that coprime split to any $n$ with two distinct prime divisors.',
         lines: [
           {
-            math: 'n = u v \\qquad \\bigl(u = p^e,\\; v = n / p^e,\\; p \\nmid v\\bigr)',
-            reason: 'Pick a prime $p \\mid n$ and let $p^e$ be the highest power of $p$ dividing $n$; then $1 < u, v < n$.',
+            math: 'n = a b \\qquad \\bigl(a = p^k,\\; b = n / p^k,\\; p \\nmid b\\bigr)',
+            reason: 'Pick a prime $p \\mid n$ and let $p^k$ be the highest power of $p$ dividing $n$; then $1 < a, b < n$.',
           },
           {
-            math: '\\gcd(u, v) = \\gcd(p^e, v) = 1 \\xrightarrow{\\text{Thm 1.11(b)}} \\operatorname{lcm}(u, v) = \\frac{uv}{1} = uv = n',
-            reason: 'Because $p \\nmid v$, Lem 1.16(a) gives $\\gcd(p^e, v) = 1$, so $(u, v)$ breaks the magic-number rule.',
+            math: '\\gcd(a, b) = \\gcd(p^k, b) = 1 \\xrightarrow{\\text{Thm 1.11(b)}} \\operatorname{lcm}(a, b) = \\frac{ab}{1} = ab = n',
+            reason: 'Because $p \\nmid b$, Lem 1.16(a) gives $\\gcd(p^k, b) = 1$, so $(a, b)$ breaks the magic-number rule.',
             highlight: true,
           },
         ],
         math: [
-          'n = u v \\text{ with } \\gcd(u, v) = 1,\\; 1 < u, v < n \\implies \\operatorname{lcm}(u, v) = uv = n',
+          'n = ab \\text{ with } \\gcd(a, b) = 1,\\; 1 < a, b < n \\implies \\operatorname{lcm}(a, b) = ab = n',
         ],
-        note: 'Thus any integer divisible by at least two distinct primes splits as a nontrivial coprime product $n = uv$ with $\\operatorname{lcm}(u, v) = n$, so it cannot be a magic number.',
+        note: 'Thus any integer divisible by at least two distinct primes splits as a nontrivial coprime product $n = ab$ with $\\operatorname{lcm}(a, b) = n$, so it cannot be a magic number.',
         isKeyManipulation: true,
         tag: 'cmi15-split',
         chips: [{ text: '2 distinct primes $\\Rightarrow$ not a magic number', tone: 'red', tag: 'cmi15-split' }],
@@ -342,7 +342,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         whyMove: 'Compare the time needed to reach the right wall $x = 1$ against the time needed to reach the top wall $y = 1$; whichever arrives earlier flips only its own velocity component.',
         lines: [
           {
-            math: 't_{\\text{vert}} = \\frac{1 - 0.5}{p} = \\frac{1}{2p} \\;(p > 0), \\qquad t_{\\text{horiz}} = \\frac{1 - 0.5}{q} = \\frac{1}{2q} \\;(q > 0)',
+            math: '\\text{Time to } x = 1 \\text{ is } \\frac{1 - 0.5}{p} = \\frac{1}{2p} \\;(p > 0), \\qquad \\text{time to } y = 1 \\text{ is } \\frac{1 - 0.5}{q} = \\frac{1}{2q} \\;(q > 0)',
             reason: 'Distance to either wall from $(0.5, 0.5)$ is $0.5 = 1/2$.',
           },
           {
@@ -357,7 +357,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          't_{\\text{vert}} = \\frac{1 - 0.5}{p} = \\frac{1}{2p} \\;(p > 0), \\qquad t_{\\text{horiz}} = \\frac{1 - 0.5}{q} = \\frac{1}{2q} \\;(q > 0)',
+          '\\text{Time to } x = 1:\\; \\frac{1}{2p} \\;(p > 0), \\qquad \\text{Time to } y = 1:\\; \\frac{1}{2q} \\;(q > 0)',
           'p > q \\ge 0 \\implies \\overrightarrow{(-p, q)}, \\qquad q > p \\ge 0 \\implies \\overrightarrow{(p, -q)}',
         ],
         note: 'Because $p, q \\ge 0$ and the striker starts at the center $(0.5, 0.5)$, the larger speed component reaches its wall first and reverses sign while the other component stays unchanged.',
@@ -373,27 +373,27 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         whyMove: 'To return to the exact initial velocity $\\overrightarrow{(p, q)}$, count how many times each coordinate velocity flips sign.',
         lines: [
           {
-            math: 'v_x^{\\text{final}} = (-1)^V v_x = v_x, \\qquad v_y^{\\text{final}} = (-1)^H v_y = v_y',
+            math: '(-1)^V p = p, \\qquad (-1)^H q = q',
             reason: 'Let $V$ be the count of vertical-wall hits and $H$ be the count of horizontal-wall hits.',
           },
           {
-            math: 'v_x \\neq 0 \\Rightarrow V \\text{ even} \\quad (v_x = 0 \\Rightarrow V = 0 \\text{ even}); \\qquad \\text{similarly } H \\text{ is even}',
+            math: 'p \\neq 0 \\Rightarrow V \\text{ even} \\quad (p = 0 \\Rightarrow V = 0 \\text{ even}); \\qquad \\text{similarly } H \\text{ is even}',
             reason: 'Each nonzero velocity component must flip an even number of times (and a zero component causes $0$ hits).',
           },
           {
-            math: 'V = 2a,\\; H = 2b \\implies B = V + H = 2(a + b) \\text{ is always even} \\implies B \\neq 5',
+            math: 'V, H \\text{ both even} \\implies V + H \\text{ is always even} \\implies V + H \\neq 5',
             reason: 'Every closed trajectory has an even bounce number, so bounce number $5$ is impossible.',
             highlight: true,
           },
         ],
         math: [
-          'v_x^{\\text{final}} = (-1)^V v_x = v_x \\;\\text{ and }\\; v_y^{\\text{final}} = (-1)^H v_y = v_y',
-          '\\implies V = 2a \\text{ and } H = 2b \\text{ are both even} \\implies B = V + H = 2(a + b) \\neq 5',
+          '(-1)^V p = p \\;\\text{ and }\\; (-1)^H q = q',
+          '\\implies V \\text{ and } H \\text{ are both even} \\implies V + H \\text{ is even} \\implies V + H \\neq 5',
         ],
         note: 'Both vertical bounces $V$ and horizontal bounces $H$ must be even to restore the initial velocity vector, so their sum $V + H$ can never equal $5$.',
         isKeyManipulation: true,
         tag: 'parity',
-        chips: [{ text: '$V + H = 2a + 2b$ (always even)', tone: 'violet', tag: 'parity' }],
+        chips: [{ text: '$V + H$ is always even ($\\neq 5$)', tone: 'violet', tag: 'parity' }],
       },
       {
         label: 'Part (c) [2 marks]: Return time for [(x, y); (p, 0)]',
@@ -403,34 +403,34 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
             reason: 'Total horizontal distance before restoring position and rightward velocity $+p$ is $(1 - x) + 1 + x = 2$.',
           },
           {
-            math: 'T = \\frac{\\text{distance}}{\\text{speed}} = \\frac{2}{p} \\text{ time units} \\qquad (\\text{with } 2 \\text{ bounces})',
+            math: '\\text{Return time} = \\frac{\\text{distance}}{\\text{speed}} = \\frac{2}{p} \\text{ time units} \\qquad (\\text{with } 2 \\text{ bounces})',
             reason: 'Independent of $x$. Note the earlier pass through $(x, y)$ has leftward velocity $-p$, not $+p$.',
             highlight: true,
           },
         ],
         math: [
-          '\\text{Total distance} = (1 - x) + 1 + x = 2 \\implies T = \\frac{2}{p} \\text{ time units}',
+          '\\text{Total distance} = (1 - x) + 1 + x = 2 \\implies \\text{Return time} = \\frac{2}{p} \\text{ time units}',
         ],
         note: 'One full horizontal period (restoring both $x$ and rightward velocity $+p$) always covers distance $2$ in time $2/p$ and uses $2$ vertical-wall bounces.',
         isKeyManipulation: true,
         tag: 'time',
-        chips: [{ text: 'Return time $T = 2/p$ ($2$ bounces)', tone: 'blue', tag: 'time' }],
+        chips: [{ text: 'Return time $= 2/p$ ($2$ bounces)', tone: 'blue', tag: 'time' }],
       },
       {
         label: 'Part (d) [8 marks]: Bounce number 2(p + q) for coprime velocities',
-        whyMove: 'Part (c) is a deliberate stepping stone: since vertical walls never touch $(y, v_y)$ and horizontal walls never touch $(x, v_x)$, the two axes return independently at multiples of $2/p$ and $2/q$.',
+        whyMove: 'Part (c) is a deliberate stepping stone: since vertical walls never affect vertical motion and horizontal walls never affect horizontal motion, the two axes return independently at multiples of $2/p$ and $2/q$.',
         lines: [
           {
-            math: 'x\\text{-state } (x, +p) \\text{ returns at } t = \\frac{2k}{p} \\; (k \\ge 1,\\; 2k \\text{ vertical bounces})',
+            math: 'x\\text{-state } (x, +p) \\text{ returns at time } \\frac{2k}{p} \\; (k \\ge 1,\\; 2k \\text{ vertical bounces})',
             reason: 'Apply Part (c) to the horizontal motion alone.',
           },
           {
-            math: 'y\\text{-state } (y, +q) \\text{ returns at } t = \\frac{2m}{q} \\; (m \\ge 1,\\; 2m \\text{ horizontal bounces})',
+            math: 'y\\text{-state } (y, +q) \\text{ returns at time } \\frac{2m}{q} \\; (m \\ge 1,\\; 2m \\text{ horizontal bounces})',
             reason: 'Apply Part (c) symmetrically to the vertical motion alone.',
           },
           {
             math: '\\frac{2k}{p} = \\frac{2m}{q} \\iff kq = mp \\xrightarrow{\\gcd(p, q) = 1,\\; \\text{Thm 1.8(d)}} p \\mid k \\;\\land\\; q \\mid m',
-            reason: 'Euclid’s Lemma forces the smallest positive solution to be $k_{\\min} = p$ and $m_{\\min} = q$ (at time $t = 2$).',
+            reason: 'Euclid’s Lemma forces the smallest positive solution to be $k_{\\min} = p$ and $m_{\\min} = q$ (at time $2$).',
             highlight: true,
           },
           {
@@ -440,14 +440,14 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          '\\frac{2k}{p} = \\frac{2m}{q} \\iff kq = mp \\;\\xrightarrow{\\;\\gcd(p,q)=1\\;}\\; k_{\\min} = p,\\; m_{\\min} = q,\\; t_{\\min} = 2',
+          '\\frac{2k}{p} = \\frac{2m}{q} \\iff kq = mp \\;\\xrightarrow{\\;\\gcd(p,q)=1\\;}\\; k_{\\min} = p,\\; m_{\\min} = q \\; (\\text{time } 2)',
           '\\text{Bounce number} = 2k_{\\min} + 2m_{\\min} = 2p + 2q = 2(p + q)',
         ],
-        note: 'Decoupling the two axes reduces Part (d) straight to $kq = mp$ with $\\gcd(p, q) = 1$, pinning the first simultaneous return at $t = 2$ with $2(p + q)$ edge bounces.',
+        note: 'Decoupling the two axes reduces Part (d) straight to $kq = mp$ with $\\gcd(p, q) = 1$, pinning the first simultaneous return at time $2$ with $2(p + q)$ edge bounces.',
         isKeyManipulation: true,
         tag: 'total',
         chips: [
-          { text: '$k = p, m = q$ at $t = 2$', tone: 'gold', tag: 'target' },
+          { text: '$k = p, m = q$ at time $2$', tone: 'gold', tag: 'target' },
           { text: 'Bounce number $= 2(p + q)$', tone: 'green', tag: 'total' },
         ],
       },
@@ -1095,23 +1095,23 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         whyMove: 'Near $T = 0$, $1$ is available so small sums have zero gaps; gaps can only occur near the ceiling $T = 100$, where trading a $5$ down to a $1$ costs $4$ and trading a $5$ down to $0$ costs $5$.',
         lines: [
           {
-            math: 'u := 100 - T = 5(20 - c) - b = 5(a + b) - b = 5a + 4b \\qquad (a, b \\ge 0,\\; a + b \\le 20)',
-            reason: 'Since $20 - c = a + b$, the deficit below $100$ is literally a two-coin combination of $4$ and $5$.',
+            math: '100 - T = 5(20 - c) - b = 5(a + b) - b = 5a + 4b \\qquad (a, b \\ge 0,\\; a + b \\le 20)',
+            reason: 'Since $20 - c = a + b$, the deficit $100 - T$ below $100$ is literally a two-coin combination of $4$ and $5$.',
             highlight: true,
           },
           {
-            math: 'g(4, 5) = 4 \\cdot 5 - 4 - 5 = 11, \\qquad \\#\\text{gaps} = \\frac{(4 - 1)(5 - 1)}{2} = 6',
-            reason: 'By Frobenius (Thm 1.13), the $6$ missing deficits are $u \\in \\{1, 2, 3, 6, 7, 11\\}$.',
+            math: '\\text{Frobenius threshold} = 4 \\cdot 5 - 4 - 5 = 11, \\qquad \\#\\text{gaps} = \\frac{(4 - 1)(5 - 1)}{2} = 6',
+            reason: 'By Frobenius (Thm 1.13), the $6$ missing deficits are $100 - T \\in \\{1, 2, 3, 6, 7, 11\\}$.',
           },
           {
-            math: '0 \\le b \\le 4:\\; 5(a + b) = u + b \\le 100 + 4 = 104 \\implies 5(a + b) \\le 100 \\implies a + b \\le 20',
-            reason: 'Replacing $5$ fours by $4$ fives reduces $b$ into $[0, 4]$ while shrinking $a + b$, so the budget $a + b \\le 20$ never blocks any representable $u \\le 100$.',
+            math: '0 \\le b \\le 4:\\; 5(a + b) = (100 - T) + b \\le 100 + 4 = 104 \\implies 5(a + b) \\le 100 \\implies a + b \\le 20',
+            reason: 'Replacing $5$ fours by $4$ fives reduces $b$ into $[0, 4]$ while shrinking $a + b$, so the budget $a + b \\le 20$ never blocks any representable deficit $100 - T \\le 100$.',
             highlight: true,
           },
         ],
         math: [
           '100 - T = 5a + 4b \\quad (a, b \\ge 0,\\; a + b \\le 20)',
-          'g(4, 5) = 11, \\quad \\#\\text{gaps} = 6, \\quad \\text{Missing } u \\in \\{1, 2, 3, 6, 7, 11\\}',
+          '\\text{Frobenius threshold} = 11, \\quad \\#\\text{gaps} = 6, \\quad \\text{Missing } 100 - T \\in \\{1, 2, 3, 6, 7, 11\\}',
         ],
         note: 'Verifying $a + b \\le 20$ is the crucial mathematical step: choosing the minimal $b \\in \\{0, 1, 2, 3, 4\\}$ guarantees $5(a + b) \\le 104$ and hence $a + b \\le 20$, so the exact $6$ gaps of $(4, 5)$ are the only missing values.',
         isKeyManipulation: true,
@@ -1215,14 +1215,14 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Factoring out d = gcd(X, Y)',
-        whyMove: 'Write $X = du, Y = dv$ with $\\gcd(u, v) = 1$ to cancel one copy of $d$ and split $Z(v - u) = d\\,uv$ into two coprime pairs.',
+        whyMove: 'Set $X\' = X/d,\\; Y\' = Y/d$ with $\\gcd(X\', Y\') = 1$ to cancel one copy of $d$ and split $Z(Y\' - X\') = d\\,X\' Y\'$ into two coprime pairs.',
         lines: [
           {
-            math: 'd := \\gcd(X, Y), \\qquad X = du,\\; Y = dv \\quad (\\gcd(u, v) = 1,\\; v > u)',
+            math: 'd := \\gcd(X, Y), \\qquad X\' = \\frac{X}{d},\\; Y\' = \\frac{Y}{d} \\quad (\\gcd(X\', Y\') = 1,\\; Y\' > X\')',
             reason: 'Normalize $(X, Y)$ via Thm 1.8(b).',
           },
           {
-            math: 'Z \\cdot d(v - u) = d^2 uv \\xrightarrow{\\div d} Z(v - u) = d\\,uv',
+            math: 'Z \\cdot d(Y\' - X\') = d^2 X\' Y\' \\xrightarrow{\\div d} Z(Y\' - X\') = d\\,X\' Y\'',
             reason: 'Cancel $d > 0$ from both sides.',
             highlight: true,
           },
@@ -1231,48 +1231,48 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
             reason: 'Associativity of GCD (L1.4(b)) proves $d$ and $Z$ are coprime.',
           },
           {
-            math: '\\gcd(v - u, u) = \\gcd(v, u) = 1,\\; \\gcd(v - u, v) = \\gcd(u, v) = 1 \\implies \\gcd(v - u,\\; uv) = 1',
-            reason: 'Lem 1.9 + Lem 1.16(a) prove $v - u$ and $uv$ are coprime.',
+            math: '\\gcd(Y\' - X\', X\') = \\gcd(Y\', X\') = 1,\\; \\gcd(Y\' - X\', Y\') = \\gcd(X\', Y\') = 1 \\implies \\gcd(Y\' - X\',\\; X\' Y\') = 1',
+            reason: 'Lem 1.9 + Lem 1.16(a) prove $Y\' - X\'$ and $X\' Y\'$ are coprime.',
           },
         ],
         math: [
-          'd = \\gcd(X, Y), \\quad X = du,\\; Y = dv \\quad (\\gcd(u, v) = 1)',
-          'Z d(v - u) = d^2 uv \\iff Z(v - u) = d\\, uv',
-          '\\gcd(d, Z) = 1 \\quad \\text{and} \\quad \\gcd(v - u,\\; uv) = 1',
+          'd = \\gcd(X, Y), \\quad X\' = \\frac{X}{d},\\; Y\' = \\frac{Y}{d} \\quad (\\gcd(X\', Y\') = 1)',
+          'Z d(Y\' - X\') = d^2 X\' Y\' \\iff Z(Y\' - X\') = d\\, X\' Y\'',
+          '\\gcd(d, Z) = 1 \\quad \\text{and} \\quad \\gcd(Y\' - X\',\\; X\' Y\') = 1',
         ],
-        note: 'Now every factor on the left of $Z(v - u) = d\\,uv$ is coprime to one partner on the right, ready for Euclid’s Lemma.',
+        note: 'Now every factor on the left of $Z(Y\' - X\') = d\\,X\' Y\'$ is coprime to one partner on the right, ready for Euclid’s Lemma.',
         isKeyManipulation: true,
         tag: 'uk98-cop',
         chips: [{ text: '$\\gcd(d, Z) = 1$', tone: 'gold', tag: 'uk98-cop' }],
       },
       {
         label: '3. Coprime equality forces both squares',
-        whyMove: 'In $Z(v - u) = d\\,uv$, use Euclid’s Lemma in both directions to prove $Z \\mid uv$ and $uv \\mid Z$, forcing $Z = uv$ and $d = v - u$ with zero prime factorization.',
+        whyMove: 'In $Z(Y\' - X\') = d\\,X\' Y\'$, use Euclid’s Lemma in both directions to prove $Z \\mid X\' Y\'$ and $X\' Y\' \\mid Z$, forcing $Z = X\' Y\'$ and $d = Y\' - X\'$ with zero prime factorization.',
         lines: [
           {
-            math: 'Z \\mid d\\,uv \\;\\land\\; \\gcd(Z, d) = 1 \\xrightarrow{\\text{Thm 1.8(d)}} Z \\mid uv',
+            math: 'Z \\mid d\\,X\' Y\' \\;\\land\\; \\gcd(Z, d) = 1 \\xrightarrow{\\text{Thm 1.8(d)}} Z \\mid X\' Y\'',
             reason: 'Euclid’s Lemma drops $d$.',
           },
           {
-            math: 'uv \\mid Z(v - u) \\;\\land\\; \\gcd(uv, v - u) = 1 \\xrightarrow{\\text{Thm 1.8(d)}} uv \\mid Z',
-            reason: 'Euclid’s Lemma drops $(v - u)$.',
+            math: 'X\' Y\' \\mid Z(Y\' - X\') \\;\\land\\; \\gcd(X\' Y\', Y\' - X\') = 1 \\xrightarrow{\\text{Thm 1.8(d)}} X\' Y\' \\mid Z',
+            reason: 'Euclid’s Lemma drops $(Y\' - X\')$.',
           },
           {
-            math: 'Z > 0,\\; uv > 0 \\xrightarrow{\\text{Thm 1.5(e)}} Z = uv \\quad \\text{and} \\quad d = v - u',
-            reason: 'Substituting $Z = uv$ back into $Z(v - u) = d\\,uv$ immediately cancels $uv$ and leaves $d = v - u$.',
+            math: 'Z > 0,\\; X\' Y\' > 0 \\xrightarrow{\\text{Thm 1.5(e)}} Z = X\' Y\' \\quad \\text{and} \\quad d = Y\' - X\'',
+            reason: 'Substituting $Z = X\' Y\'$ back into $Z(Y\' - X\') = d\\,X\' Y\'$ immediately cancels $X\' Y\'$ and leaves $d = Y\' - X\'$.',
             highlight: true,
           },
           {
-            math: 'h(y - x) = h^2 d(v - u) = (hd)^2, \\qquad hxyz = h^4 (du)(dv)(uv) = (h^2 duv)^2 = (hdz)^2',
-            reason: 'Check on $(6, 10, 15)$ ($h = 1, d = 2, u = 3, v = 5$): $1(10 - 6) = 4 = 2^2$, $1 \\cdot 6 \\cdot 10 \\cdot 15 = 900 = 30^2$.',
+            math: 'h(y - x) = h^2 d(Y\' - X\') = (hd)^2, \\qquad hxyz = h^4 (d X\')(d Y\')(X\' Y\') = (h^2 d X\' Y\')^2 = (hdz)^2',
+            reason: 'Check on $(6, 10, 15)$ ($h = 1, d = 2, X\' = 3, Y\' = 5$): $1(10 - 6) = 4 = 2^2$, $1 \\cdot 6 \\cdot 10 \\cdot 15 = 900 = 30^2$.',
             highlight: true,
           },
         ],
         math: [
-          'Z(v - u) = d\\, uv \\implies Z = uv \\;\\text{ and }\\; d = v - u',
-          'h(y - x) = h^2 d(v - u) = (hd)^2, \\qquad hxyz = h^4 (du)(dv)(uv) = (h^2 d u v)^2 = (h z d)^2',
+          'Z(Y\' - X\') = d\\, X\' Y\' \\implies Z = X\' Y\' \\;\\text{ and }\\; d = Y\' - X\'',
+          'h(y - x) = h^2 d(Y\' - X\') = (hd)^2, \\qquad hxyz = h^4 (d X\')(d Y\')(X\' Y\') = (h^2 d X\' Y\')^2 = (h z d)^2',
         ],
-        note: 'Pure Chapter 1 Euclid’s Lemma pins $Z = uv$ and $d = v - u$, proving both $h(y - x) = (hd)^2$ and $hxyz = (hdz)^2$ are perfect squares.',
+        note: 'Pure Chapter 1 Euclid’s Lemma pins $Z = X\' Y\'$ and $d = Y\' - X\'$, proving both $h(y - x) = (hd)^2$ and $hxyz = (hdz)^2$ are perfect squares.',
         isKeyManipulation: true,
         tag: 'uk98-sq',
         chips: [{ text: '$h(y-x)=(hd)^2,\\; hxyz=(hzd)^2$', tone: 'green', tag: 'uk98-sq' }],
@@ -1540,11 +1540,11 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           },
           {
             math: '1 \\le i \\le k \\implies s_i \\mid (s_1 s_2 \\cdots s_k)',
-            reason: 'Write $s_1 s_2 \\cdots s_k = q \\cdot s_i$ for an integer $q$.',
+            reason: 'Because $s_i$ appears explicitly in the product, $s_1 s_2 \\cdots s_k$ is an integer multiple of $s_i$.',
           },
           {
-            math: '\\gcd(s_{k+1},\\; s_i) = \\gcd(q s_i + 1,\\; s_i) \\stackrel{\\text{Lem 1.9}}{=} \\gcd(1,\\; s_i) = 1',
-            reason: 'Subtracting $q s_i$ leaves $\\gcd(1, s_i) = 1$ for every $1 \\le i \\le k$, with zero mention of primes.',
+            math: '\\gcd(s_{k+1},\\; s_i) = \\gcd(s_1 s_2 \\cdots s_k + 1,\\; s_i) \\stackrel{\\text{Lem 1.9}}{=} \\gcd(1,\\; s_i) = 1',
+            reason: 'Subtracting that multiple of $s_i$ leaves $\\gcd(1, s_i) = 1$ for every $1 \\le i \\le k$, with zero mention of primes.',
             highlight: true,
           },
         ],
@@ -1559,7 +1559,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Goldbach product identity for Fermat numbers',
-        whyMove: 'Multiply $F_0 F_1 \\cdots F_{n-1}$ by the harmless factor $2 - 1 = 1$ to trigger a difference-of-squares chain reaction $(x - 1)(x + 1) = x^2 - 1$ all the way to $F_n - 2$.',
+        whyMove: 'Multiply $F_0 F_1 \\cdots F_{n-1}$ by the harmless factor $2 - 1 = 1$ to trigger a difference-of-squares chain reaction all the way to $F_n - 2$.',
         lines: [
           {
             math: 'F_0 F_1 \\cdots F_{n-1} = (2 - 1)(2 + 1)(2^2 + 1)(2^4 + 1)\\cdots(2^{2^{n-1}} + 1)',
@@ -1629,16 +1629,16 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     statement:
       'Prove that for every integer $n \\ge 2$, there exists a set $S$ of $n$ positive integers such that $(a - b)^2 \\mid ab$ for all distinct $a, b \\in S$.',
     hint:
-      'Try induction on $n$ by allowing $0$ temporarily, since $(x - 0)^2 \\mid x \\cdot 0$ holds automatically. Ask how shifting every element up by a single huge common multiple $L$ preserves all pairwise differences and divisibilities.',
+      'Try induction on $n$ by allowing $0$ temporarily, since $(a - 0)^2 \\mid a \\cdot 0$ holds automatically. Ask how shifting every element up by a single huge common multiple $L$ preserves all pairwise differences and divisibilities.',
     keyIdea:
-      'Adding a constant $L$ to every element preserves all pairwise differences $x_i - x_j$, and choosing $L$ divisible by every $(x_i - x_j)^2$ also preserves the divisibility $(x_i - x_j)^2 \\mid x_i x_j$.\n\nThat shift leaves room to insert $0$ at the bottom, because $(x - 0)^2 \\mid x \\cdot 0$ holds for every integer $x$, growing the set by one element at each inductive step.',
+      'Adding a constant $L$ to every element preserves all pairwise differences $a - b$, and choosing $L$ divisible by every $(a - b)^2$ also preserves the divisibility $(a - b)^2 \\mid ab$.\n\nThat shift leaves room to insert $0$ at the bottom, because $(a - 0)^2 \\mid a \\cdot 0$ holds for every nonzero integer $a$, growing the set by one element at each inductive step.',
     steps: [
       {
         label: '1. Strengthening the induction to include 0',
-        whyMove: 'Adding a new positive integer to an existing set is hard because it must satisfy $(a - b)^2 \\mid ab$ against every old element at once. Adding $0$ is completely free because $(x - 0)^2 = x^2$ divides $x \\cdot 0 = 0$ for every nonzero $x$.',
+        whyMove: 'Adding a new positive integer to an existing set is hard because it must satisfy $(a - b)^2 \\mid ab$ against every old element at once. Adding $0$ is completely free because $(a - 0)^2 = a^2$ divides $a \\cdot 0 = 0$ for every nonzero $a$.',
         lines: [
           {
-            math: 'P(k):\\; \\exists\\, T_k = \\{x_1, \\dots, x_k\\} \\subset \\mathbb{Z}_{\\ge 0} \\text{ of } k \\text{ distinct integers with } 0 \\in T_k \\text{ and } (x_i - x_j)^2 \\mid x_i x_j \\; (i \\neq j)',
+            math: '\\exists\\, T_k \\subset \\mathbb{Z}_{\\ge 0} \\text{ with } |T_k| = k,\\; 0 \\in T_k,\\; \\text{and } (a - b)^2 \\mid ab \\; (\\forall\\, a \\neq b \\in T_k)',
             reason: 'Strengthen the inductive claim so we build a set of size $k$ containing $0$, then discard $0$ at $k = n + 1$.',
           },
           {
@@ -1648,31 +1648,31 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          '\\text{Construct } T_k = \\{x_1, \\dots, x_k\\} \\subset \\mathbb{Z}_{\\ge 0} \\text{ with } (x_i - x_j)^2 \\mid x_i x_j \\; (i \\neq j)',
+          '\\text{Construct } T_k \\subset \\mathbb{Z}_{\\ge 0} \\text{ with } |T_k| = k,\\; 0 \\in T_k,\\; (a - b)^2 \\mid ab \\; (a \\neq b)',
           '\\text{Base } k = 2: \\quad T_2 = \\{0, 1\\} \\quad ((1-0)^2 = 1 \\mid 0)',
         ],
         note: 'Strengthening the induction to keep $0 \\in T_k \\subset \\mathbb{Z}_{\\ge 0}$ lets us grow the set by one element at every step, build $T_{n+1}$, and simply discard $0$ at the very end.',
         isKeyManipulation: true,
         tag: 'usa-base',
-        chips: [{ text: 'Adjoin $0$: $(x-0)^2 \\mid 0$', tone: 'blue', tag: 'usa-base' }],
+        chips: [{ text: 'Adjoin $0$: $(a-0)^2 \\mid 0$', tone: 'blue', tag: 'usa-base' }],
       },
       {
         label: '2. Shifting by L and adjoining 0',
-        whyMove: 'Slide every element of $T_k$ up by the same positive constant $L$ so every pairwise difference $x_i - x_j$ stays unchanged and $0$ becomes vacant again. Pick $L$ divisible by every $(x_i - x_j)^2$ so the product divisibility survives the shift.',
+        whyMove: 'Slide every element of $T_k$ up by the same positive constant $L$ so every pairwise difference $a - b$ stays unchanged and $0$ becomes vacant again. Pick $L$ divisible by every $(a - b)^2$ so the product divisibility survives the shift.',
         lines: [
           {
-            math: 'L := \\prod_{1 \\le i < j \\le k} (x_i - x_j)^2 > 0',
-            reason: 'Since all $x_i$ are distinct, every $(x_i - x_j)^2 \\ge 1$, so $L$ is a positive common multiple of all $(x_i - x_j)^2$.',
+            math: 'L := \\prod_{\\substack{a, b \\in T_k \\\\ a < b}} (a - b)^2 > 0',
+            reason: 'Since all elements of $T_k$ are distinct, every $(a - b)^2 \\ge 1$, so $L$ is a positive common multiple of all $(a - b)^2$.',
           },
           {
-            math: 'T_{k+1} := \\{0\\} \\cup \\{x_1 + L,\\; x_2 + L,\\; \\dots,\\; x_k + L\\}',
-            reason: 'Every $x_i \\ge 0$ gives $x_i + L \\ge L > 0$ (none equals $0$), and $x_i + L = x_j + L \\implies x_i = x_j$, so $|T_{k+1}| = k + 1$.',
+            math: 'T_{k+1} := \\{0\\} \\cup \\{a + L : a \\in T_k\\}',
+            reason: 'Every $a \\in T_k$ satisfies $a \\ge 0$, so $a + L \\ge L > 0$ (none equals $0$), and $a + L = b + L \\implies a = b$, giving $|T_{k+1}| = k + 1$.',
             highlight: true,
           },
         ],
         math: [
-          'L = \\prod_{1 \\le i < j \\le k} (x_i - x_j)^2 \\quad (\\text{or } \\operatorname{lcm}_{i<j} (x_i - x_j)^2)',
-          'T_{k+1} = \\{0\\} \\cup \\{x_1 + L,\\; x_2 + L,\\; \\dots,\\; x_k + L\\}',
+          'L = \\prod_{\\substack{a, b \\in T_k \\\\ a < b}} (a - b)^2 \\quad (\\text{or } \\operatorname{lcm}_{a < b} (a - b)^2)',
+          'T_{k+1} = \\{0\\} \\cup \\{a + L : a \\in T_k\\}',
         ],
         note: 'Check on $T_2 = \\{0, 1\\}$: $L = 1$, giving $T_3 = \\{0, 1, 2\\}$; next $L = 1^2 \\cdot 2^2 \\cdot 1^2 = 4$, giving $T_4 = \\{0, 4, 5, 6\\}$ (check $(6 - 4)^2 = 4 \\mid 24$, $(5 - 4)^2 = 1 \\mid 20$, $(6 - 5)^2 = 1 \\mid 30$).',
         isKeyManipulation: true,
@@ -1684,16 +1684,16 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         whyMove: 'Verify the two kinds of pairs in $T_{k+1}$ using pure Chapter 1 linear-combination divisibility (Theorem 1.5(g)), then drop $0$ from $T_{n+1}$.',
         lines: [
           {
-            math: '\\text{Pair } (0,\\; x_i + L): \\quad (x_i + L - 0)^2 = (x_i + L)^2 > 0 \\implies (x_i + L)^2 \\mid 0 \\cdot (x_i + L) = 0',
+            math: '\\text{Pair } (0,\\; a + L): \\quad (a + L - 0)^2 = (a + L)^2 > 0 \\implies (a + L)^2 \\mid 0 \\cdot (a + L) = 0',
             reason: 'Every nonzero integer divides $0$.',
           },
           {
-            math: '\\text{Pair } (x_i + L,\\; x_j + L): \\quad \\bigl((x_i + L) - (x_j + L)\\bigr)^2 = (x_i - x_j)^2',
+            math: '\\text{Pair } (a + L,\\; b + L): \\quad \\bigl((a + L) - (b + L)\\bigr)^2 = (a - b)^2',
             reason: 'Shifting both numbers by $L$ leaves their difference untouched.',
           },
           {
-            math: '(x_i + L)(x_j + L) = x_i x_j + L(x_i + x_j + L)',
-            reason: 'By induction $(x_i - x_j)^2 \\mid x_i x_j$, and by choice of $L$, $(x_i - x_j)^2 \\mid L$, so Thm 1.5(g) gives $(x_i - x_j)^2 \\mid (x_i + L)(x_j + L)$.',
+            math: '(a + L)(b + L) = ab + L(a + b + L)',
+            reason: 'By induction $(a - b)^2 \\mid ab$, and by choice of $L$, $(a - b)^2 \\mid L$, so Thm 1.5(g) gives $(a - b)^2 \\mid (a + L)(b + L)$.',
             highlight: true,
           },
           {
@@ -1703,8 +1703,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          '\\text{Pair } (0, x_i + L): \\quad (x_i + L)^2 \\mid 0',
-          '\\text{Pair } (x_i + L, x_j + L): \\quad (x_i - x_j)^2 \\mid x_i x_j \\;\\land\\; (x_i - x_j)^2 \\mid L \\implies (x_i - x_j)^2 \\mid \\bigl(x_i x_j + L(x_i + x_j + L)\\bigr)',
+          '\\text{Pair } (0, a + L): \\quad (a + L)^2 \\mid 0',
+          '\\text{Pair } (a + L, b + L): \\quad (a - b)^2 \\mid ab \\;\\land\\; (a - b)^2 \\mid L \\implies (a - b)^2 \\mid \\bigl(ab + L(a + b + L)\\bigr)',
           '\\text{Finally take } S = T_{n+1} \\setminus \\{0\\} \\quad (|S| = n,\\; S \\subset \\mathbb{Z}_{>0})',
         ],
         note: 'Pure Chapter 1 divisibility (Thm 1.5(g)) verifies every pair in $T_{k+1}$ without needing modular notation, and discarding $0$ from $T_{n+1}$ leaves $n$ positive integers.',
@@ -1715,7 +1715,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
     takeaway:
       'Shifting a set by a large common multiple $L$ and adjoining $0$ is a standard inductive construction whenever the required condition depends on pairwise differences $a - b$ and holds automatically when one variable is $0$.',
     pitfall:
-      'Do not stop the induction at $T_n$ before removing $0$: discarding $0$ leaves only $n - 1$ elements, so you must construct $T_{n+1}$ first.\n\nNote also why shifting by $L > 0$ works where scaling by $c$ fails. Scaling keeps $0$ pinned at $0$ and opens no new slot, whereas shifting moves every $x_i \\ge 0$ to $x_i + L > 0$, strictly positive because distinct elements ensure $L > 0$.',
+      'Do not stop the induction at $T_n$ before removing $0$: discarding $0$ leaves only $n - 1$ elements, so you must construct $T_{n+1}$ first.\n\nNote also why shifting by $L > 0$ works where scaling by $c$ fails. Scaling keeps $0$ pinned at $0$ and opens no new slot, whereas shifting moves every $a \\ge 0$ to $a + L > 0$, strictly positive because distinct elements ensure $L > 0$.',
     relations: [
       { kind: 'requires', target: '1/thm-1.2' },
       { kind: 'requires', target: '1/thm-1.5' },
@@ -1746,8 +1746,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         whyMove: 'To prove a sum of fractions is not an integer, look for one special denominator that survives after we clear all other denominators. Pull out as many factors of $2$ as possible from each denominator $j$.',
         lines: [
           {
-            math: '\\text{Write each } j \\in [m, m + n] \\text{ as } j = 2^e u \\; (e \\ge 0,\\; u \\text{ odd}), \\quad \\text{denote } v_2(j) := e',
-            reason: 'By repeated halving (Strong Induction, Thm 1.2), every positive integer splits uniquely into a power of $2$ times an odd part.',
+            math: '\\text{For each } j \\in [m, m + n],\\; \\text{let } v_2(j) \\text{ be the largest power of } 2 \\text{ dividing } j \\;\\bigl(j / 2^{v_2(j)} \\text{ is odd}\\bigr)',
+            reason: 'By repeated halving (Strong Induction, Thm 1.2), every positive integer splits uniquely into $2^{v_2(j)}$ times an odd part.',
           },
           {
             math: 'n \\ge 1 \\implies |[m, m + n]| = n + 1 \\ge 2 \\implies k := \\max\\{v_2(j) : m \\le j \\le m + n\\} \\ge 1',
@@ -1759,7 +1759,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           'H = \\sum_{j=m}^{m+n} \\frac{1}{j} \\quad (n \\ge 1 \\implies |[m, m+n]| = n + 1 \\ge 2)',
           'k = \\max\\{v_2(j) : m \\le j \\le m + n\\} \\ge 1',
         ],
-        note: 'Defining $v_2(j)$ as the largest exponent $e$ with $2^e \\mid j$, any interval $[m, m + n]$ with $n \\ge 1$ contains at least one even integer, so its maximum $k = \\max v_2(j)$ is at least $1$.',
+        note: 'Defining $v_2(j)$ as the largest exponent with $2^{v_2(j)} \\mid j$, any interval $[m, m + n]$ with $n \\ge 1$ contains at least one even integer, so its maximum $k = \\max v_2(j)$ is at least $1$.',
         tag: 'int',
         chips: [{ text: '$k = \\max v_2(j) \\ge 1$', tone: 'blue', tag: 'int' }],
       },
@@ -1769,26 +1769,26 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\text{Suppose } m \\le j_1 < j_2 \\le m + n \\text{ both satisfy } v_2(j_1) = v_2(j_2) = k',
-            reason: 'Write $j_1 = 2^k a$ and $j_2 = 2^k b$ with $a < b$ both odd positive integers.',
+            reason: 'Then the odd parts $j_1 / 2^k < j_2 / 2^k$ are distinct odd positive integers.',
           },
           {
-            math: 'a < b \\text{ both odd} \\implies b \\ge a + 2 \\implies a < a + 1 < b \\;\\text{ with } a + 1 \\text{ even}',
-            reason: 'Adding $1$ to an odd integer produces an even integer strictly between $a$ and $b$.',
+            math: '\\frac{j_2}{2^k} \\ge \\frac{j_1}{2^k} + 2 \\implies j_1 < j_1 + 2^k < j_2',
+            reason: 'Distinct odd integers differ by at least $2$, so $j_1 + 2^k = 2^k(j_1 / 2^k + 1)$ sits strictly inside $(j_1, j_2) \\subseteq [m, m + n]$.',
           },
           {
-            math: 'j_1 = 2^k a < 2^k(a + 1) < 2^k b = j_2 \\implies 2^k(a + 1) \\in [m, m + n] \\;\\text{ and }\\; 2^{k+1} \\mid 2^k(a + 1) \\; (\\bot)',
-            reason: 'Since $2 \\mid (a + 1)$, this middle integer has $v_2 \\ge k + 1$, contradicting the maximality of $k$.',
+            math: '\\frac{j_1}{2^k} \\text{ odd} \\implies \\frac{j_1}{2^k} + 1 \\text{ even} \\implies 2^{k+1} \\mid (j_1 + 2^k) \\; (\\bot)',
+            reason: 'Thus $v_2(j_1 + 2^k) \\ge k + 1$, contradicting the maximality of $k$.',
             highlight: true,
           },
         ],
         math: [
-          '\\text{Suppose } j_1 < j_2 \\in [m, m+n] \\text{ both have } 2^k \\mid j_i:',
-          'j_1 = 2^k a,\\; j_2 = 2^k b \\; (a < b \\text{ odd} \\implies b \\ge a + 2) \\implies 2^k(a + 1) \\in (j_1, j_2) \\text{ is divisible by } 2^{k+1}',
+          '\\text{Suppose } j_1 < j_2 \\in [m, m+n] \\text{ both have } v_2(j_1) = v_2(j_2) = k:',
+          '\\frac{j_2}{2^k} \\ge \\frac{j_1}{2^k} + 2 \\implies j_1 + 2^k = 2^k\\!\\left(\\frac{j_1}{2^k} + 1\\right) \\in (j_1, j_2) \\text{ is divisible by } 2^{k+1}',
         ],
-        note: 'Because an even integer $a + 1$ always sits strictly between any two distinct odd integers $a < b$, the interval $[m, m + n]$ contains a unique winner $j^* = 2^k u$ ($u$ odd) achieving $v_2(j^*) = k$.',
+        note: 'Because an even integer always sits strictly between any two distinct odd integers $j_1 / 2^k < j_2 / 2^k$, the interval $[m, m + n]$ contains a unique winner $j^*$ achieving $v_2(j^*) = k$.',
         isKeyManipulation: true,
         tag: 'peak',
-        chips: [{ text: 'Unique $j^* = 2^k u \\in [m, m+n]$', tone: 'gold', tag: 'peak' }],
+        chips: [{ text: 'Unique $j^* \\in [m, m+n]$ with $v_2(j^*) = k$', tone: 'gold', tag: 'peak' }],
       },
       {
         label: '3. Multiplying by 2^(k-1) B to isolate the odd/2 term',
@@ -1799,22 +1799,22 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
             reason: 'Every odd part is odd, so $B$ divides the product of odd parts and must therefore be odd.',
           },
           {
-            math: 'j \\neq j^*:\\; j = 2^e u_j \\; (e \\le k - 1,\\; u_j \\mid B) \\implies \\frac{M}{j} = 2^{k-1-e} \\cdot \\frac{B}{u_j} \\in \\mathbb{Z}',
-            reason: 'Because $j^*$ is unique, every other $j$ has $e \\le k - 1$, so both $2^e \\mid 2^{k-1}$ and $u_j \\mid B$.',
+            math: 'j \\neq j^*:\\; v_2(j) \\le k - 1 \\implies 2^{v_2(j)} \\mid 2^{k-1}, \\quad \\frac{j}{2^{v_2(j)}} \\mid B \\xrightarrow{\\text{Thm 1.8(c)}} j \\mid M \\implies \\frac{M}{j} \\in \\mathbb{Z}',
+            reason: 'Because $j^*$ is unique, every other $j$ has $v_2(j) \\le k - 1$, so both coprime parts of $j$ divide $2^{k-1} B = M$.',
             highlight: true,
           },
           {
-            math: '\\frac{M}{j^*} = \\frac{2^{k-1} B}{2^k u} = \\frac{B / u}{2} \\qquad (B/u \\in \\mathbb{Z} \\text{ is odd})',
-            reason: 'Since $u \\mid B$ and $B$ is odd, the quotient $B/u$ must also be an odd integer.',
+            math: '2M = 2^k B \\implies j^* \\mid 2M \\;\\land\\; 2^{k+1} \\nmid 2M \\implies \\frac{2M}{j^*} \\text{ is odd}, \\qquad \\frac{M}{j^*} = \\frac{2M / j^*}{2}',
+            reason: 'Both $2^k$ and the odd part of $j^*$ divide $2^k B = 2M$, and all $k$ factors of $2$ cancel out, leaving an odd integer divided by $2$.',
             highlight: true,
           },
         ],
         math: [
           'B = \\operatorname{lcm}\\{\\text{odd parts of } m, m+1, \\dots, m+n\\} \\quad (B \\text{ odd})',
           'M = 2^{k-1} B \\implies \\frac{M}{j} \\in \\mathbb{Z} \\quad \\forall\\, j \\neq j^*',
-          '\\frac{M}{j^*} = \\frac{2^{k-1} B}{2^k u} = \\frac{B / u}{2} \\quad (\\text{where } B/u \\text{ is an odd integer})',
+          '\\frac{M}{j^*} = \\frac{2M / j^*}{2} \\quad (\\text{where } 2M / j^* \\text{ is an odd integer})',
         ],
-        note: 'Multiplying $H$ by $M = 2^{k-1} B$ clears every denominator except $j^*$ into an integer, leaving $M \\cdot H = (\\text{integer}) + \\frac{B/u}{2}$ with $B/u$ odd.',
+        note: 'Multiplying $H$ by $M = 2^{k-1} B$ clears every denominator except $j^*$ into an integer, leaving $M \\cdot H = (\\text{integer}) + \\frac{2M / j^*}{2}$ with $2M / j^*$ odd.',
         isKeyManipulation: true,
         tag: 'scale',
         chips: [{ text: '$M\\cdot H = \\text{int} + \\frac{\\text{odd}}{2}$', tone: 'violet', tag: 'scale' }],
@@ -1823,17 +1823,17 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         label: '4. Contradiction',
         lines: [
           {
-            math: 'H \\in \\mathbb{Z} \\implies M H \\in \\mathbb{Z} \\implies \\frac{B/u}{2} = M H - \\sum_{j \\neq j^*} \\frac{M}{j} \\in \\mathbb{Z}',
+            math: 'H \\in \\mathbb{Z} \\implies M H \\in \\mathbb{Z} \\implies \\frac{2M / j^*}{2} = M H - \\sum_{j \\neq j^*} \\frac{M}{j} \\in \\mathbb{Z}',
             reason: 'Difference of two integers would have to be an integer.',
           },
           {
-            math: '\\frac{B/u}{2} \\in \\mathbb{Z} \\implies 2 \\mid (B/u), \\text{ contradicting that } B/u \\text{ is odd} \\implies H \\notin \\mathbb{Z}',
+            math: '\\frac{2M / j^*}{2} \\in \\mathbb{Z} \\implies 2 \\mid (2M / j^*), \\text{ contradicting that } 2M / j^* \\text{ is odd} \\implies H \\notin \\mathbb{Z}',
             reason: 'No odd integer is divisible by $2$, so $H$ is never an integer.',
             highlight: true,
           },
         ],
-        math: ['\\text{If } H \\in \\mathbb{Z},\\text{ then } M H \\in \\mathbb{Z} \\implies \\frac{B/u}{2} \\in \\mathbb{Z},\\text{ impossible since } B/u \\text{ is odd}'],
-        note: 'If $H$ were an integer, subtracting the integer terms $\\sum_{j \\neq j^*} M/j$ from $MH$ would force $(B/u)/2$ to be an integer, contradicting that $B/u$ is odd.',
+        math: ['\\text{If } H \\in \\mathbb{Z},\\text{ then } M H \\in \\mathbb{Z} \\implies \\frac{2M / j^*}{2} \\in \\mathbb{Z},\\text{ impossible since } 2M / j^* \\text{ is odd}'],
+        note: 'If $H$ were an integer, subtracting the integer terms $\\sum_{j \\neq j^*} M/j$ from $MH$ would force $(2M / j^*)/2$ to be an integer, contradicting that $2M / j^*$ is odd.',
         tag: 'done',
         chips: [{ text: '$H \\notin \\mathbb{Z}$', tone: 'green', tag: 'done' }],
       },

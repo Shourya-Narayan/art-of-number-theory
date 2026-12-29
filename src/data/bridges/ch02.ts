@@ -16,7 +16,7 @@ export const CH02_BRIDGES: ProofItemData[] = [
     keyIdea:
       'Write each positive integer $n$ by its sequence of prime exponents $(v_p(n))_p$. Under this correspondence, multiplication becomes addition, divisibility becomes $\\le$, $\\gcd$ becomes $\\min$, and $\\operatorname{lcm}$ becomes $\\max$, all computed independently at each prime $p$.',
     whyItWorks:
-      'By unique prime factorization (Thm 2.7), distinct primes never interact under multiplication. A multiplicative claim therefore holds for $a$ and $b$ if and only if the corresponding integer relation holds at every prime $p$.\n\nIdentities like $\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$ then reduce to elementary facts about nonnegative integers, here $\\min(u, v) + \\max(u, v) = u + v$.',
+      'By unique prime factorization (Thm 2.7), distinct primes never interact under multiplication. A multiplicative claim therefore holds for $a$ and $b$ if and only if the corresponding integer relation holds at every prime $p$.\n\nIdentities like $\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$ then reduce to elementary facts about nonnegative integers, here $\\min\\bigl(v_p(a), v_p(b)\\bigr) + \\max\\bigl(v_p(a), v_p(b)\\bigr) = v_p(a) + v_p(b)$.',
     steps: [
       {
         label: '1. Represent positive integers as exponent vectors',
@@ -70,18 +70,18 @@ export const CH02_BRIDGES: ProofItemData[] = [
             reason: 'Example: for $(3, 1, 2)$ and $(1, 2, 1)$, $\\min$ gives $(1, 1, 1) = 30$ and $\\max$ gives $(3, 2, 2) = 1800$.',
           },
           {
-            math: '\\min(u, v) + \\max(u, v) = u + v \\implies \\gcd(a, b)\\cdot\\operatorname{lcm}(a, b) = ab',
-            reason: 'Because one of $\\{u, v\\}$ is the minimum and the other is the maximum, their sum always equals $u + v$.',
+            math: '\\min\\bigl(v_p(a),\\; v_p(b)\\bigr) + \\max\\bigl(v_p(a),\\; v_p(b)\\bigr) = v_p(a) + v_p(b) \\implies \\gcd(a, b)\\cdot\\operatorname{lcm}(a, b) = ab',
+            reason: 'Because one of $\\{v_p(a), v_p(b)\\}$ is the minimum and the other is the maximum, their sum always equals $v_p(a) + v_p(b)$.',
             highlight: true,
           },
         ],
         math: [
           'v_p(\\gcd(a, b)) = \\min(v_p(a), v_p(b)), \\qquad v_p(\\operatorname{lcm}(a, b)) = \\max(v_p(a), v_p(b))',
         ],
-        note: 'On $600 = (3, 1, 2)$ and $90 = (1, 2, 1)$, taking coordinatewise $\\min$ gives $30$ and $\\max$ gives $1800$; adding $\\min + \\max = u + v$ at every prime proves $\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$ coordinate by coordinate.',
+        note: 'On $600 = (3, 1, 2)$ and $90 = (1, 2, 1)$, taking coordinatewise $\\min$ gives $30$ and $\\max$ gives $1800$; adding $\\min + \\max = v_p(a) + v_p(b)$ at every prime proves $\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$ coordinate by coordinate.',
         isKeyManipulation: true,
         tag: 'b20-mm',
-        chips: [{ text: '$\\min(u, v) + \\max(u, v) = u + v$', tone: 'violet', tag: 'b20-mm' }],
+        chips: [{ text: '$\\min + \\max = v_p(a) + v_p(b)$', tone: 'violet', tag: 'b20-mm' }],
       },
       {
         label: '4. Perfect powers and coprime splitting',
@@ -96,15 +96,15 @@ export const CH02_BRIDGES: ProofItemData[] = [
             reason: 'At every prime $p$, at least one of $v_p(a)$ or $v_p(b)$ is $0$, so no prime is shared.',
           },
           {
-            math: 'ab = c^k \\;\\land\\; \\gcd(a, b) = 1 \\implies \\bigl(v_p(a), v_p(b)\\bigr) = (k v_p(c), 0) \\text{ or } (0, k v_p(c)) \\implies a, b \\text{ are } k\\text{-th powers}',
-            reason: 'Each full prime exponent $k v_p(c)$ must sit wholly inside $a$ or wholly inside $b$.',
+            math: 'ab = m^k \\;\\land\\; \\gcd(a, b) = 1 \\implies \\bigl(v_p(a), v_p(b)\\bigr) = (k\\,v_p(m), 0) \\text{ or } (0, k\\,v_p(m)) \\implies a, b \\text{ are } k\\text{-th powers}',
+            reason: 'Each full prime exponent $k\\,v_p(m)$ must sit wholly inside $a$ or wholly inside $b$.',
             highlight: true,
           },
         ],
         math: [
           'n = m^k \\; (m \\in \\mathbb{Z}_{>0}) \\iff k \\mid v_p(n) \\; (\\forall p); \\qquad \\gcd(a, b) = 1 \\iff \\min(v_p(a), v_p(b)) = 0 \\; (\\forall p)',
         ],
-        note: 'When $\\gcd(a, b) = 1$, each prime exponent of $ab = c^k$ sits completely inside $a$ or completely inside $b$, forcing both $a$ and $b$ individually to be perfect $k$-th powers.',
+        note: 'When $\\gcd(a, b) = 1$, each prime exponent of $ab = m^k$ sits completely inside $a$ or completely inside $b$, forcing both $a$ and $b$ individually to be perfect $k$-th powers.',
         tag: 'b20-pow',
         chips: [{ text: 'Coprime $\\iff$ disjoint prime supports', tone: 'green', tag: 'b20-pow' }],
       },

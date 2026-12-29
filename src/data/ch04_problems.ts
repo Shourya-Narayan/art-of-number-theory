@@ -477,14 +477,14 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'By Thm 2.13(5), a positive integer is a cube iff every prime exponent is divisible by $3$.',
           },
           {
-            math: '\\mathbf{v}_r := (a_r \\bmod 3,\\; b_r \\bmod 3) \\in (\\mathbb{Z}/3\\mathbb{Z})^2 \\implies \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\equiv (0, 0) \\pmod{3}',
+            math: '\\mathbf{v}_i := (a_i \\bmod 3,\\; b_i \\bmod 3) \\in (\\mathbb{Z}/3\\mathbb{Z})^2 \\implies \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\equiv (0, 0) \\pmod{3}',
             reason: 'The goal becomes finding three distinct indices whose vectors sum to $(0, 0)$ in $(\\mathbb{Z}/3\\mathbb{Z})^2$.',
             highlight: true,
           },
         ],
         math: [
           'x_i = 2^{a_i} 3^{b_i}, \\qquad x_i x_j x_k = 2^{a_i + a_j + a_k} 3^{b_i + b_j + b_k}',
-          'x_i x_j x_k \\text{ is a perfect cube} \\iff \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\equiv (0, 0) \\pmod{3}, \\quad \\mathbf{v}_r := (a_r \\bmod 3, b_r \\bmod 3)',
+          'x_i x_j x_k \\text{ is a perfect cube} \\iff \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\equiv (0, 0) \\pmod{3}, \\quad \\mathbf{v}_i := (a_i \\bmod 3, b_i \\bmod 3)',
         ],
         note: 'Unique prime factorization (Theorem 2.7) ensures that distinct pairs $(a_i, b_i)$ produce $9$ distinct integers $x_i$, and Theorem 2.13(5) characterizes perfect cubes by divisibility of each prime exponent by $3$.',
         tag: 'trans',
@@ -500,16 +500,16 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Three identical residue vectors immediately yield a zero-sum triple.',
           },
           {
-            math: '\\text{Case B: every } \\mathbf{v} \\text{ occurs } \\le 2 \\text{ times} \\implies |S| \\ge \\lceil 9/2 \\rceil = 5 \\text{ distinct vectors}',
-            reason: 'Pigeonhole forces at least $5$ distinct vectors in $S = \\{\\mathbf{v}_1, \\dots, \\mathbf{v}_9\\}$.',
+            math: '\\text{Case B: every } \\mathbf{v} \\text{ occurs } \\le 2 \\text{ times} \\implies \\ge \\lceil 9/2 \\rceil = 5 \\text{ distinct vectors}',
+            reason: 'Pigeonhole forces at least $5$ distinct vectors among $\\mathbf{v}_1, \\dots, \\mathbf{v}_9$.',
           },
           {
-            math: '\\mathbf{v}_r\' := \\mathbf{v}_r - \\mathbf{P} \\; (\\mathbf{P} \\in S) \\implies (0, 0) \\in S\', \\qquad (\\mathbb{Z}/3\\mathbb{Z})^2 \\setminus \\{(0,0)\\} = L_1 \\sqcup L_2 \\sqcup L_3 \\sqcup L_4',
-            reason: 'Translating by $-\\mathbf{P}$ preserves $3$-term zero sums ($3\\mathbf{P} \\equiv (0,0)$) and sets up the $4$ opposite pairs $L_1..L_4$.',
+            math: '\\mathbf{v}_i\' := \\mathbf{v}_i - \\mathbf{v}_0 \\implies (0, 0) \\text{ is present}, \\qquad (\\mathbb{Z}/3\\mathbb{Z})^2 \\setminus \\{(0,0)\\} = L_1 \\sqcup L_2 \\sqcup L_3 \\sqcup L_4',
+            reason: 'Translating by a present vector $-\\mathbf{v}_0$ preserves $3$-term zero sums ($3\\mathbf{v}_0 \\equiv (0,0)$) and sets up the $4$ opposite pairs $L_1..L_4$.',
             highlight: true,
           },
         ],
-        math: ['\\text{Case A: some } \\mathbf{v} \\text{ occurs } \\ge 3 \\text{ times} \\implies 3\\mathbf{v} \\equiv (0,0) \\pmod{3}; \\qquad \\text{Case B: } \\ge \\lceil 9/2 \\rceil = 5 \\text{ distinct } \\mathbf{v}_r'],
+        math: ['\\text{Case A: some } \\mathbf{v} \\text{ occurs } \\ge 3 \\text{ times} \\implies 3\\mathbf{v} \\equiv (0,0) \\pmod{3}; \\qquad \\text{Case B: } \\ge \\lceil 9/2 \\rceil = 5 \\text{ distinct } \\mathbf{v}_i'],
         note: 'Following Lemma 4.13(3), if no vector repeats $3$ times, translate one of the at least $5$ distinct vectors to $(0, 0)$ and partition $(\\mathbb{Z}/3\\mathbb{Z})^2 \\setminus \\{(0,0)\\}$ into the four opposite pairs $L_1 = \\{\\pm(1,0)\\}$, $L_2 = \\{\\pm(0,1)\\}$, $L_3 = \\{\\pm(1,1)\\}$, and $L_4 = \\{\\pm(1,-1)\\}$.',
         isKeyManipulation: true,
         tag: 'egz',
@@ -522,19 +522,19 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
         label: '3. Conclude Existence of a Perfect-Cube Triple',
         lines: [
           {
-            math: '|S\' \\cap L_t| = 2 \\text{ for some } t \\implies (0, 0) + \\mathbf{w} + (-\\mathbf{w}) \\equiv (0, 0) \\pmod{3}',
-            reason: 'If $|S\'| > 5$ or any pair $L_t$ holds both elements, pairing with $(0, 0)$ finishes immediately.',
+            math: '\\text{Some pair among } L_1, L_2, L_3, L_4 \\text{ has both } \\pm\\mathbf{w} \\implies (0, 0) + \\mathbf{w} + (-\\mathbf{w}) \\equiv (0, 0) \\pmod{3}',
+            reason: 'If more than $5$ distinct vectors appear or any opposite pair holds both elements, pairing with $(0, 0)$ finishes immediately.',
           },
           {
-            math: '|S\'| = 5,\\; |S\' \\cap L_t| = 1 \\; (\\forall t) \\xrightarrow{\\text{Lem 4.13(3)}} \\exists\\, 1 \\le i < j < k \\le 9:\\; \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\equiv (0, 0) \\pmod{3}',
-            reason: 'Picking one vector from each of $L_1, L_2, L_3, L_4$ still forces a zero-sum triple, making $x_i x_j x_k$ a cube.',
+            math: '\\text{One vector from each of } L_1, L_2, L_3, L_4 \\xrightarrow{\\text{Lem 4.13(3)}} \\exists\\, 1 \\le i < j < k \\le 9:\\; \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\equiv (0, 0) \\pmod{3}',
+            reason: 'Picking one vector from each opposite pair still forces a zero-sum triple, making $x_i x_j x_k$ a cube.',
             highlight: true,
           },
         ],
         math: ['\\exists\\, 1 \\le i < j < k \\le 9:\\; \\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\equiv (0,0) \\pmod{3} \\implies x_i x_j x_k \\text{ is a cube}'],
-        note: 'Either some pair $L_t$ has both elements present (giving $(0, 0) + \\mathbf{w} + (-\\mathbf{w}) \\equiv (0, 0)$) or selecting one vector from each $L_t$ forces a zero-sum triple as in Lemma 4.13(3). Thus three distinct elements $x_i, x_j, x_k$ have a perfect-cube product.',
+        note: 'Either some pair among $L_1, L_2, L_3, L_4$ has both elements present (giving $(0, 0) + \\mathbf{w} + (-\\mathbf{w}) \\equiv (0, 0)$) or selecting one vector from each pair forces a zero-sum triple as in Lemma 4.13(3). Thus three distinct elements $x_i, x_j, x_k$ have a perfect-cube product.',
         tag: 'done',
-        chips: [{ text: '$x_i x_j x_k = m^3$', tone: 'green', tag: 'done' }],
+        chips: [{ text: '$x_i x_j x_k$ is a cube', tone: 'green', tag: 'done' }],
       },
     ],
     takeaway:
@@ -1182,18 +1182,18 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       '(a) Prove that there does not exist a polynomial $P(X) \\in \\mathbb{Z}[X]$ such that $P(7) = 5$ and $P(15) = 9$. (b) Suppose $P(X) \\in \\mathbb{Z}[X]$ satisfies $P(a) = b$, $P(b) = c$, and $P(c) = a$ for integers $a, b, c$. Prove that $a = b = c$.',
     hint:
-      'Use the polynomial divisibility rule $(u - v) \\mid (P(u) - P(v))$ from Theorem 4.2(3). In (b), apply it to all three pairs $(a, b)$, $(b, c)$, and $(c, a)$ to chain their differences into equal magnitudes.',
+      'Use the polynomial divisibility rule $(a - b) \\mid (P(a) - P(b))$ from Theorem 4.2(3). In (b), apply it to all three pairs $(a, b)$, $(b, c)$, and $(c, a)$ to chain their differences into equal magnitudes.',
     keyIdea:
-      'Whenever an unknown integer polynomial $P \\in \\mathbb{Z}[X]$ is constrained only by values at a few integers, Theorem 4.2(3) supplies $(u - v) \\mid (P(u) - P(v))$.\n\nIn part (b), applying this cyclically around $(a, b, c)$ chains three divisibilities into equal absolute differences.',
+      'Whenever an unknown integer polynomial $P \\in \\mathbb{Z}[X]$ is constrained only by values at a few integers, Theorem 4.2(3) supplies $(a - b) \\mid (P(a) - P(b))$.\n\nIn part (b), applying this cyclically around $(a, b, c)$ chains three divisibilities into equal absolute differences.',
     steps: [
       {
-        label: '1. Part (a): Apply (u - v) | (P(u) - P(v))',
+        label: '1. Part (a): Apply (a - b) | (P(a) - P(b))',
         whyMove:
-          'We know nothing about the degree or coefficients of $P \\in \\mathbb{Z}[X]$, so invoke the universal divisibility constraint $(u - v) \\mid (P(u) - P(v))$ from Thm 4.2(3) on $u = 15, v = 7$.',
+          'We know nothing about the degree or coefficients of $P \\in \\mathbb{Z}[X]$, so invoke the universal divisibility constraint $(a - b) \\mid (P(a) - P(b))$ from Thm 4.2(3) on $15$ and $7$.',
         lines: [
           {
-            math: 'P \\in \\mathbb{Z}[X],\\; u \\ne v \\implies u \\equiv v \\pmod{|u - v|} \\xrightarrow{\\text{Thm 4.2(3)}} (u - v) \\mid (P(u) - P(v))',
-            reason: 'Polynomial congruence invariance gives the integer divisibility rule for every pair $u, v \\in \\mathbb{Z}$.',
+            math: 'P \\in \\mathbb{Z}[X],\\; a \\ne b \\implies a \\equiv b \\pmod{|a - b|} \\xrightarrow{\\text{Thm 4.2(3)}} (a - b) \\mid (P(a) - P(b))',
+            reason: 'Polynomial congruence invariance gives the integer divisibility rule for every pair of integers $a, b$.',
           },
           {
             math: '(15 - 7) \\mid (P(15) - P(7)) \\implies 8 \\mid (9 - 5) = 4 \\quad (\\text{contradiction})',
@@ -1201,8 +1201,8 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
             highlight: true,
           },
         ],
-        math: ['u \\equiv v \\pmod{|u - v|} \\implies (u - v) \\mid (P(u) - P(v))', '(15 - 7) \\mid (P(15) - P(7)) \\implies 8 \\mid (9 - 5) = 4 \\; (\\text{contra.})'],
-        note: 'Applying Theorem 4.2(3) to $u = 15$ and $v = 7$ requires $(15 - 7) \\mid (P(15) - P(7))$, i.e., $8 \\mid 4$, which is impossible. Hence no such polynomial $P \\in \\mathbb{Z}[X]$ exists.',
+        math: ['a \\equiv b \\pmod{|a - b|} \\implies (a - b) \\mid (P(a) - P(b))', '(15 - 7) \\mid (P(15) - P(7)) \\implies 8 \\mid (9 - 5) = 4 \\; (\\text{contra.})'],
+        note: 'Applying Theorem 4.2(3) to $15$ and $7$ requires $(15 - 7) \\mid (P(15) - P(7))$, i.e., $8 \\mid 4$, which is impossible. Hence no such polynomial $P \\in \\mathbb{Z}[X]$ exists.',
         tag: 'parta',
         chips: [{ text: '$8 \\mid 4 \\; (\\text{contra.})$', tone: 'red', tag: 'parta' }],
       },
@@ -1221,7 +1221,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '|a - b| \\le |b - c| \\le |c - a| \\le |a - b| \\implies |a - b| = |b - c| = |c - a| =: d > 0',
-            reason: 'For nonzero integers, $x \\mid y \\implies |x| \\le |y|$ (Thm 1.5(f)), collapsing the cycle to one magnitude $d > 0$.',
+            reason: 'For nonzero integers, a divisor never exceeds its multiple in absolute value (Thm 1.5(f)), collapsing the cycle to one magnitude $d > 0$.',
             highlight: true,
           },
         ],
@@ -1254,7 +1254,7 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
       },
     ],
     takeaway:
-      'The identity $(u - v) \\mid (P(u) - P(v))$ rules out every odd-length cycle $P(a_1) = a_2, \\dots, P(a_{2k+1}) = a_1$ in $\\mathbb{Z}[X]$ by the same argument: an odd number of $\\pm d$ terms cannot sum to $0$ when $d > 0$.',
+      'The identity $(a - b) \\mid (P(a) - P(b))$ rules out every odd-length cycle $P(a_1) = a_2, \\dots, P(a_{2k+1}) = a_1$ in $\\mathbb{Z}[X]$ by the same argument: an odd number of $\\pm d$ terms cannot sum to $0$ when $d > 0$.',
     pitfall:
       'Deducing $|a - b| \\le |b - c|$ from $(a - b) \\mid (b - c)$ without first handling the case where one difference is zero (Theorem 1.5(f) requires a nonzero multiple), or assuming the same proof forbids $2$-cycles: $P(X) = -X$ satisfies $P(1) = -1$ and $P(-1) = 1$, because an even number of $\\pm d$ terms can sum to $0$.',
     relations: [
@@ -1409,16 +1409,16 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
           'Eventual periodicity starting at index $s$ would miss $n_0$ if $n_0 < s$; use $\\gcd(b, k) = 1$ to invert $b$ modulo $k$ and prove the transition map $\\tau$ runs backward uniquely.',
         lines: [
           {
-            math: '\\tau : (\\mathbb{Z}/k\\mathbb{Z})^2 \\to (\\mathbb{Z}/k\\mathbb{Z})^2, \\qquad \\tau(u, v) = (v,\\; av + bu \\bmod k), \\quad \\tau(\\sigma_n) = \\sigma_{n+1}',
+            math: '\\tau : (\\mathbb{Z}/k\\mathbb{Z})^2 \\to (\\mathbb{Z}/k\\mathbb{Z})^2, \\qquad \\tau(x_0, x_1) = (x_1,\\; a x_1 + b x_0 \\bmod k), \\quad \\tau(\\sigma_n) = \\sigma_{n+1}',
             reason: 'Encode one forward step of $c_{n+2} = a c_{n+1} + b c_n \\pmod{k}$ as a deterministic map $\\tau$.',
           },
           {
-            math: '\\gcd(b, k) = 1 \\xrightarrow{\\text{Thm 4.5}} \\exists!\\, b^{-1} \\pmod{k}:\\; w \\equiv av + bu \\pmod{k} \\iff u \\equiv b^{-1}(w - av) \\pmod{k}',
-            reason: 'Solving uniquely for $u$ from $(v, w) = \\tau(u, v)$ proves $\\tau$ is injective on a finite set, hence bijective.',
+            math: '\\gcd(b, k) = 1 \\xrightarrow{\\text{Thm 4.5}} \\exists!\\, b^{-1} \\pmod{k}:\\; x_2 \\equiv a x_1 + b x_0 \\pmod{k} \\iff x_0 \\equiv b^{-1}(x_2 - a x_1) \\pmod{k}',
+            reason: 'Solving uniquely for $x_0$ from $(x_1, x_2) = \\tau(x_0, x_1)$ proves $\\tau$ is injective on a finite set, hence bijective.',
             highlight: true,
           },
         ],
-        math: ['\\tau(u, v) = (v,\\; av + bu \\bmod k), \\qquad u \\equiv b^{-1}\\bigl((av + bu) - av\\bigr) \\pmod{k}'],
+        math: ['\\tau(x_0, x_1) = (x_1,\\; a x_1 + b x_0 \\bmod k), \\qquad x_0 \\equiv b^{-1}(x_2 - a x_1) \\pmod{k}'],
         note: 'Because $\\gcd(b, k) = 1$, Theorem 4.5 provides $b^{-1} \\pmod{k}$, so $(c_{n+1}, c_{n+2}) \\pmod{k}$ determines $c_n \\equiv b^{-1}(c_{n+2} - a c_{n+1}) \\pmod{k}$ uniquely. Hence $\\tau$ is a bijection on $(\\mathbb{Z}/k\\mathbb{Z})^2$.',
         isKeyManipulation: true,
         tag: 'invert',
@@ -1432,15 +1432,15 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Applying the inverse $\\tau^{-1}$ exactly $s$ times removes the preperiod (Lem 4.13(2)).',
           },
           {
-            math: '\\forall n \\ge 0:\\; \\sigma_{n+T} = \\tau^n(\\sigma_T) = \\tau^n(\\sigma_0) = \\sigma_n \\implies c_{n_0 + mT} \\equiv c_{n_0} \\equiv 0 \\pmod{k} \\; (\\forall m \\ge 0)',
-            reason: 'Pure periodicity with $T \\ge 1$ repeats $k \\mid c_{n_0}$ at every index $n_0 + mT$ ($m = 0, 1, 2, \\dots$).',
+            math: '\\forall n \\ge 0:\\; \\sigma_{n+T} = \\tau^n(\\sigma_T) = \\tau^n(\\sigma_0) = \\sigma_n \\implies c_{n_0 + T},\\; c_{n_0 + 2T},\\; c_{n_0 + 3T},\\; \\dots \\equiv c_{n_0} \\equiv 0 \\pmod{k}',
+            reason: 'Pure periodicity with $T \\ge 1$ repeats $k \\mid c_{n_0}$ at every shift $n_0 + T, n_0 + 2T, n_0 + 3T, \\dots$ forever.',
             highlight: true,
           },
         ],
-        math: ['\\tau^{-s}(\\sigma_{s+T}) = \\tau^{-s}(\\sigma_s) \\implies \\sigma_T = \\sigma_0 \\implies c_{n_0 + mT} \\equiv c_{n_0} \\equiv 0 \\pmod{k} \\; (\\forall m \\ge 0)'],
-        note: 'Applying $\\tau^{-1}$ $s$ times shifts $\\sigma_{s+T} = \\sigma_s$ back to $\\sigma_T = \\sigma_0$, so $\\sigma_{n + T} = \\sigma_n$ holds for all $n \\ge 0$. In particular, $c_{n_0 + mT} \\equiv c_{n_0} \\equiv 0 \\pmod{k}$ for every $m \\ge 0$, giving infinitely many multiples of $k$.',
+        math: ['\\tau^{-s}(\\sigma_{s+T}) = \\tau^{-s}(\\sigma_s) \\implies \\sigma_T = \\sigma_0 \\implies k \\mid c_{n_0},\\; c_{n_0 + T},\\; c_{n_0 + 2T},\\; \\dots'],
+        note: 'Applying $\\tau^{-1}$ $s$ times shifts $\\sigma_{s+T} = \\sigma_s$ back to $\\sigma_T = \\sigma_0$, so $\\sigma_{n + T} = \\sigma_n$ holds for all $n \\ge 0$. Repeatedly adding $T \\ge 1$ shows $c_{n_0 + T}, c_{n_0 + 2T}, c_{n_0 + 3T}, \\dots$ are all congruent to $c_{n_0} \\equiv 0 \\pmod{k}$, giving infinitely many multiples of $k$.',
         tag: 'pure',
-        chips: [{ text: '$k \\mid c_{n_0 + mT} \\; (\\forall m \\ge 0)$', tone: 'green', tag: 'pure' }],
+        chips: [{ text: '$k \\mid c_{n_0}, c_{n_0 + T}, c_{n_0 + 2T}, \\dots$', tone: 'green', tag: 'pure' }],
       },
     ],
     takeaway:
@@ -1779,111 +1779,111 @@ export const CH04_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $P(X) \\in \\mathbb{Z}[X]$ be a non-constant polynomial with integer coefficients. Prove that for every positive integer $k \\ge 1$, there exists an integer $n$ such that $P(n)$ has at least $k$ distinct prime divisors.',
     hint:
-      'Suppose only finitely many primes $q_1, \\dots, q_r$ divide values of $P$, and let $Q = q_1 \\cdots q_r$. After handling $P(0) = 0$, evaluate $P(cQt)$ where $c = P(0) \\neq 0$, factor out $c$, and combine local prime witnesses by CRT.',
+      'Suppose only finitely many primes divide nonzero values of $P$, and let $Q$ be their product. After handling $P(0) = 0$, test $P(cQn)$ where $c = P(0) \\neq 0$, divide by $c$, and combine local prime witnesses by CRT.',
     keyIdea:
-      'Once we know $k$ distinct primes $q_1, \\dots, q_k$ that each divide some value $P(n_i)$, CRT merges $n \\equiv n_i \\pmod{q_i}$ into a single $n$ with $q_1 \\cdots q_k \\mid P(n)$.\n\nThe real bottleneck is producing infinitely many such primes when $c = P(0) \\ne 0$. Substituting $X = cQt$ factors out $c$ and leaves $1 + Qt\\,T(t) \\equiv 1 \\pmod{Q}$, forcing a new prime outside $Q$.',
+      'Once we know $k$ distinct primes $p_1, \\dots, p_k$ that each divide some value $P(n_i)$, CRT merges $n \\equiv n_i \\pmod{p_i}$ into a single $n$ with $p_1 \\cdots p_k \\mid P(n)$.\n\nThe real bottleneck is producing infinitely many such primes when $c = P(0) \\ne 0$. Evaluating $P(cQn)$ modulo $|c|Q$ via Theorem 4.2(3) leaves $R(n) = P(cQn)/c \\equiv 1 \\pmod{Q}$, forcing a new prime outside $Q$.',
     steps: [
       {
         label: '1. Case 1 (c = P(0) = 0): Direct Construction',
         whyMove:
-          'Isolate the constant term $c = P(0)$ first: if $c = 0$, then $X \\mid P(X)$ lets us feed $k$ arbitrary primes straight into $n$, avoiding the Schur substitution altogether.',
+          'Isolate the constant term $c = P(0)$ first: if $P(0) = 0$, then Theorem 4.2(3) forces $n \\mid P(n)$ for every integer $n$, so feeding $k$ arbitrary primes directly into $n$ avoids Schur’s substitution altogether.',
         lines: [
           {
-            math: 'P(X) = a_d X^d + \\dots + a_1 X + c \\quad (d \\ge 1,\\; a_d \\ne 0); \\qquad c = 0 \\implies P(X) = X\\,S(X)',
-            reason: 'Factor out $X$ when the constant term vanishes.',
+            math: 'P(0) = 0 \\implies \\forall\\, n \\in \\mathbb{Z},\\; n \\equiv 0 \\pmod{|n|} \\xrightarrow{\\text{Thm 4.2(3)}} P(n) \\equiv P(0) = 0 \\pmod{|n|} \\implies n \\mid P(n)',
+            reason: 'When the constant term vanishes, every nonzero integer $n$ divides $P(n)$ automatically.',
           },
           {
-            math: 'n := t q_1 q_2 \\cdots q_k \\; (q_1, \\dots, q_k \\text{ distinct primes}) \\implies q_1 \\cdots q_k \\mid n \\mid P(n)',
-            reason: 'Pick $k$ primes via Thm 2.9 and choose $t > 0$ large enough to avoid the at most $d$ roots of $P$ so $P(n) \\ne 0$.',
+            math: '\\text{Pick distinct primes } p_1, \\dots, p_k \\text{ and a large multiple } n \\text{ of } p_1 \\cdots p_k \\implies p_1 \\cdots p_k \\mid n \\mid P(n) \\ne 0',
+            reason: 'Thm 2.9 supplies $k$ primes; since non-constant $P$ has finitely many roots, taking $n$ large enough ensures $P(n) \\ne 0$.',
             highlight: true,
           },
         ],
-        math: ['P(X) = X S(X), \\qquad n = t q_1 q_2 \\cdots q_k \\implies q_1 \\cdots q_k \\mid n \\mid P(n)'],
-        note: 'Write $P(X) = a_d X^d + \\dots + a_1 X + c$ with $d \\ge 1$ and $a_d \\ne 0$. If $c = 0$, pick any $k$ distinct primes $q_1, \\dots, q_k$ by Theorem 2.9.\n\nSince $P$ has at most $d$ roots, we can choose $t > 0$ large enough that $P(n) \\ne 0$, giving $q_1 \\cdots q_k \\mid n \\mid P(n)$.',
+        math: ['P(0) = 0 \\implies n \\mid P(n); \\qquad p_1 \\cdots p_k \\mid n \\implies p_1 \\cdots p_k \\mid P(n) \\ne 0'],
+        note: 'If $P(0) = 0$, Theorem 4.2(3) immediately gives $n \\mid P(n)$ for every integer $n$. Pick any $k$ distinct primes $p_1, \\dots, p_k$ by Theorem 2.9; since non-constant $P$ has only finitely many roots, a sufficiently large multiple $n$ of $p_1 \\cdots p_k$ satisfies $P(n) \\ne 0$ and $p_1 \\cdots p_k \\mid P(n)$.',
         tag: 'c0',
-        chips: [{ text: '$c = 0 \\implies n = t q_1 \\cdots q_k$', tone: 'blue', tag: 'c0' }],
+        chips: [{ text: '$P(0) = 0 \\implies p_1 \\cdots p_k \\mid n \\mid P(n)$', tone: 'blue', tag: 'c0' }],
       },
       {
-        label: '2. Case 2 (c ≠ 0): Schur’s Substitution X = cQt',
+        label: '2. Case 2 (c ≠ 0): Schur’s Substitution X = cQn',
         whyMove:
-          'When $c = P(0) \\ne 0$, substituting $X = Qt$ would leave $P(Qt) \\equiv c \\pmod{Q}$, which could still share primes with $c$; multiplying by $c$ lets $c$ factor out completely and forces the cofactor $R(t)$ to hit $1 \\pmod{Q}$.',
+          'When $c = P(0) \\ne 0$, substituting $Qn$ would leave $P(Qn) \\equiv c \\pmod{Q}$, which could still share primes with $c$; multiplying by $c$ lets $c$ divide out via Theorem 4.2(3) and forces $R(n) = P(cQn)/c$ to hit $1 \\pmod{Q}$.',
         lines: [
           {
-            math: '\\text{Assume only primes } p_1, \\dots, p_s \\text{ divide nonzero } P(m); \\qquad Q := p_1 \\cdots p_s',
-            reason: 'Since $|P(m)| \\to \\infty$, some $|P(m)| > 1$ ensures $s \\ge 1$ (and $Q = 1$ still works if $s = 0$).',
+            math: 'c := P(0) \\ne 0; \\qquad Q := \\text{product of all primes dividing some nonzero value of } P \\quad (Q = 1 \\text{ if none})',
+            reason: 'Assume for contradiction that only finitely many such primes exist, so their product $Q \\ge 1$ is well-defined.',
           },
           {
-            math: 'P(cQt) = c + \\sum_{j=1}^{d} a_j (cQt)^j = c\\Bigl(1 + Qt\\sum_{j=1}^{d} a_j c^{j-1} Q^{j-1} t^{j-1}\\Bigr) =: c\\,R(t)',
-            reason: 'Factoring $c$ out of every term leaves $R(t) = 1 + Qt\\,T(t) \\in \\mathbb{Z}[t]$ with leading term $a_d c^{d-1} Q^d t^d$.',
+            math: '\\forall\\, n \\in \\mathbb{Z}:\\quad cQn \\equiv 0 \\pmod{|c|Q} \\xrightarrow{\\text{Thm 4.2(3)}} P(cQn) \\equiv P(0) = c \\pmod{|c|Q}',
+            reason: 'Polynomial congruence invariance puts $cQ$ into $P(cQn) - c$ without expanding every coefficient.',
           },
           {
-            math: 'R(t) = 1 + Qt\\,T(t) \\equiv 1 \\pmod{Q} \\implies \\gcd(R(t), Q) = 1 \\quad (\\forall t \\in \\mathbb{Z})',
-            reason: 'No prime $p_i \\mid Q$ can ever divide $R(t)$.',
+            math: 'R(n) := \\frac{P(cQn)}{c} \\in \\mathbb{Z}, \\qquad R(n) \\equiv 1 \\pmod{Q} \\implies \\gcd(R(n), Q) = 1 \\quad (\\forall\\, n \\in \\mathbb{Z})',
+            reason: 'Dividing $|c|Q \\mid (P(cQn) - c)$ by $c \\ne 0$ leaves $Q \\mid (R(n) - 1)$, so no prime dividing $Q$ can divide $R(n)$.',
             highlight: true,
           },
         ],
         math: [
-          'Q = p_1 \\cdots p_s, \\qquad P(cQt) = \\sum_{j=1}^{d} a_j (cQt)^j + c = c\\bigl(1 + Qt\\,T(t)\\bigr) = c\\,R(t)',
-          'R(t) \\equiv 1 \\pmod{Q} \\implies \\gcd(R(t), Q) = 1',
+          'c = P(0) \\ne 0,\\quad cQn \\equiv 0 \\pmod{|c|Q} \\implies P(cQn) \\equiv c \\pmod{|c|Q}',
+          'R(n) := \\frac{P(cQn)}{c} \\equiv 1 \\pmod{Q} \\implies \\gcd(R(n), Q) = 1',
         ],
-        note: 'Suppose for contradiction that only finitely many primes $p_1, \\dots, p_s$ divide nonzero values of $P$. Because $|P(m)| \\to \\infty$, some $|P(m)| > 1$ gives $s \\ge 1$, though $Q = 1$ would also work if $s = 0$.\n\nHere $T(t) = \\sum_{j=1}^d a_j c^{j-1} Q^{j-1} t^{j-1} \\in \\mathbb{Z}[t]$, so $R(t) = 1 + Qt\\,T(t)$ is non-constant with leading term $a_d c^{d-1} Q^d t^d$.',
+        note: 'Suppose for contradiction that only finitely many primes divide nonzero values of $P$, and let $Q \\ge 1$ be their product (taking $Q = 1$ if there are none). For every $n \\in \\mathbb{Z}$, Theorem 4.2(3) gives $P(cQn) \\equiv P(0) = c \\pmod{|c|Q}$.\n\nDividing by $c \\ne 0$ shows that $R(n) := P(cQn)/c$ is an integer satisfying $R(n) \\equiv 1 \\pmod{Q}$, so $\\gcd(R(n), Q) = 1$ for every $n$.',
         isKeyManipulation: true,
         tag: 'schur',
         chips: [
-          { text: '$P(cQt) = c\\,R(t)$', tone: 'gold', tag: 'schur' },
-          { text: '$R(t) \\equiv 1 \\pmod{Q}$', tone: 'violet', tag: 'schur' },
+          { text: '$P(cQn) = c\\,R(n)$', tone: 'gold', tag: 'schur' },
+          { text: '$R(n) \\equiv 1 \\pmod{Q}$', tone: 'violet', tag: 'schur' },
         ],
       },
       {
-        label: '3. Produce a Fresh Prime Outside {p₁, …, pₛ}',
+        label: '3. Produce a Fresh Prime Not Dividing Q',
         lines: [
           {
-            math: '\\deg R = d \\ge 1 \\; (a_d c^{d-1} Q^d \\ne 0) \\implies \\lim_{t \\to \\infty} |R(t)| = \\infty \\implies \\exists\\, t \\in \\mathbb{Z}:\\; |R(t)| > 1',
-            reason: 'Because $R(t)$ is non-constant, choosing $t$ large forces $|R(t)| > 1$ and hence $P(cQt) = c R(t) \\ne 0$.',
+            math: 'P \\text{ non-constant},\\; cQ \\ne 0 \\implies \\lim_{n \\to \\infty} |R(n)| = \\lim_{n \\to \\infty} \\frac{|P(cQn)|}{|c|} = \\infty \\implies \\exists\\, n \\in \\mathbb{Z}:\\; |R(n)| > 1',
+            reason: 'Because $P$ is non-constant and $cQ \\ne 0$, choosing $n$ large forces $|R(n)| > 1$ and hence $P(cQn) = c R(n) \\ne 0$.',
           },
           {
-            math: '\\exists\\, \\text{prime } q \\mid R(t) \\mid P(cQt) \\ne 0, \\qquad \\gcd(R(t), Q) = 1 \\implies q \\notin \\{p_1, \\dots, p_s\\} \\; (\\text{contra.})',
-            reason: 'The fresh prime $q$ contradicts finiteness, proving infinitely many primes divide nonzero values of $P$.',
+            math: '\\exists\\, \\text{prime } p \\mid R(n) \\mid P(cQn) \\ne 0, \\qquad \\gcd(R(n), Q) = 1 \\implies p \\nmid Q \\; (\\text{contradiction})',
+            reason: 'The fresh prime $p$ contradicts the definition of $Q$, proving infinitely many primes divide nonzero values of $P$.',
             highlight: true,
           },
         ],
-        math: ['|R(t)| \\to \\infty \\implies \\exists\\, t:\\; |R(t)| > 1 \\implies \\exists\\, \\text{prime } q \\mid R(t) \\mid P(cQt) \\ne 0,\\; q \\notin \\{p_1, \\dots, p_s\\}'],
-        note: 'Since $R(t)$ is non-constant, $|R(t)| > 1$ for sufficiently large $t$, so $R(t)$ has a prime divisor $q$. Because $R(t) \\equiv 1 \\pmod{Q}$, $q \\nmid Q$ yet $q \\mid c R(t) = P(cQt) \\ne 0$, proving Schur’s Theorem that infinitely many primes divide nonzero values of $P$.',
+        math: ['|R(n)| \\to \\infty \\implies \\exists\\, n:\\; |R(n)| > 1 \\implies \\exists\\, \\text{prime } p \\mid R(n) \\mid P(cQn) \\ne 0,\\; p \\nmid Q'],
+        note: 'Because $P$ is non-constant and $cQ \\ne 0$, $|R(n)| = |P(cQn)|/|c| \\to \\infty$ as $n \\to \\infty$, so $|R(n)| > 1$ for some $n$. Any prime divisor $p \\mid R(n)$ divides $P(cQn) \\ne 0$ yet cannot divide $Q$ since $R(n) \\equiv 1 \\pmod{Q}$, proving Schur’s Theorem.',
         tag: 'fresh',
-        chips: [{ text: 'Fresh prime $q \\notin \\{p_1, \\dots, p_s\\}$', tone: 'red', tag: 'fresh' }],
+        chips: [{ text: 'Fresh prime $p \\nmid Q$', tone: 'red', tag: 'fresh' }],
       },
       {
         label: '4. Merge k Distinct Prime Witnesses via CRT',
         whyMove:
-          'Now that Schur’s Theorem supplies $k$ distinct primes $q_i$ dividing $P(n_i)$, merge the local inputs $n_i \\pmod{q_i}$ via CRT and shift by $t q_1 \\cdots q_k$ to keep $P(n) \\ne 0$.',
+          'Now that Schur’s Theorem supplies $k$ distinct primes $p_i$ dividing $P(n_i)$, merge the local inputs $n_i \\pmod{p_i}$ via CRT and pick a large representative $n$ to keep $P(n) \\ne 0$.',
         lines: [
           {
-            math: 'q_i \\mid P(n_i) \\; (1 \\le i \\le k) \\xrightarrow{\\text{Thm 4.7}} \\exists\\, n_0:\\; n_0 \\equiv n_i \\pmod{q_i} \\; (1 \\le i \\le k)',
-            reason: 'Distinct primes $q_1, \\dots, q_k$ are pairwise coprime, so CRT merges all $k$ congruences.',
+            math: 'p_i \\mid P(n_i) \\; (1 \\le i \\le k) \\xrightarrow{\\text{Thm 4.7}} \\exists\\, n_0:\\; n_0 \\equiv n_i \\pmod{p_i} \\; (1 \\le i \\le k)',
+            reason: 'Distinct primes $p_1, \\dots, p_k$ are pairwise coprime, so CRT merges all $k$ congruences modulo $p_1 \\cdots p_k$.',
           },
           {
-            math: 'n := n_0 + t q_1 \\cdots q_k \\xrightarrow{\\text{Thm 4.2(3)}} P(n) \\equiv P(n_i) \\equiv 0 \\pmod{q_i} \\; (\\forall i)',
-            reason: 'Every shift by a multiple of $q_1 \\cdots q_k$ preserves divisibility by each $q_i$.',
+            math: 'n \\equiv n_0 \\pmod{p_1 \\cdots p_k} \\xrightarrow{\\text{Thm 4.2(3)}} P(n) \\equiv P(n_i) \\equiv 0 \\pmod{p_i} \\; (1 \\le i \\le k)',
+            reason: 'Every representative $n$ in the CRT class preserves divisibility of $P(n)$ by each $p_i$.',
           },
           {
-            math: 'q_1 \\cdots q_k \\mid P(n) \\quad \\text{with } P(n) \\ne 0 \\text{ for large } t',
-            reason: 'Since $P$ has at most $d$ roots, choosing $t$ large gives $P(n) \\ne 0$ with at least $k$ prime divisors.',
+            math: 'p_1 \\cdots p_k \\mid P(n) \\quad \\text{with } P(n) \\ne 0 \\text{ for sufficiently large } n \\equiv n_0 \\pmod{p_1 \\cdots p_k}',
+            reason: 'Since $P$ has finitely many roots, choosing a large enough $n$ in the class gives $P(n) \\ne 0$ with at least $k$ prime divisors.',
             highlight: true,
           },
         ],
         math: [
-          'q_i \\mid P(n_i) \\; (1 \\le i \\le k) \\xrightarrow{\\text{CRT}} n_0 \\equiv n_i \\pmod{q_i}, \\qquad n = n_0 + t q_1 \\cdots q_k',
-          'P(n) \\equiv P(n_i) \\equiv 0 \\pmod{q_i} \\implies q_1 \\cdots q_k \\mid P(n) \\ne 0',
+          'p_i \\mid P(n_i) \\; (1 \\le i \\le k) \\xrightarrow{\\text{CRT}} n_0 \\equiv n_i \\pmod{p_i}',
+          'n \\equiv n_0 \\pmod{p_1 \\cdots p_k} \\implies P(n) \\equiv P(n_i) \\equiv 0 \\pmod{p_i} \\implies p_1 \\cdots p_k \\mid P(n) \\ne 0',
         ],
-        note: 'Pick $k$ distinct primes $q_1, \\dots, q_k$ with $q_i \\mid P(n_i)$. Theorem 4.7 gives $n_0$ with $n_0 \\equiv n_i \\pmod{q_i}$, and Theorem 4.2(3) ensures $q_1 \\cdots q_k \\mid P(n_0 + t q_1 \\cdots q_k)$ for all $t$; taking $t$ large avoids the finitely many roots of $P$.',
+        note: 'Pick $k$ distinct primes $p_1, \\dots, p_k$ with $p_i \\mid P(n_i)$. Theorem 4.7 yields a residue class $n_0 \\pmod{p_1 \\cdots p_k}$ with $n_0 \\equiv n_i \\pmod{p_i}$, and Theorem 4.2(3) ensures $p_1 \\cdots p_k \\mid P(n)$ for every $n \\equiv n_0 \\pmod{p_1 \\cdots p_k}$; taking $n$ large avoids the finitely many roots of $P$.',
         tag: 'merge',
-        chips: [{ text: '$q_1 \\cdots q_k \\mid P(n) \\ne 0$', tone: 'green', tag: 'merge' }],
+        chips: [{ text: '$p_1 \\cdots p_k \\mid P(n) \\ne 0$', tone: 'green', tag: 'merge' }],
       },
     ],
     takeaway:
-      'Whenever you need new prime divisors of a non-constant $P \\in \\mathbb{Z}[X]$ with $c = P(0) \\ne 0$, evaluate at $X = cQt$ so $c$ factors out and leaves $R(t) \\equiv 1 \\pmod{Q}$, then combine local witnesses via CRT.',
+      'Whenever you need new prime divisors of a non-constant $P \\in \\mathbb{Z}[X]$ with $c = P(0) \\ne 0$, evaluate at $cQn$ so $P(cQn) \\equiv c \\pmod{|c|Q}$ yields $R(n) = P(cQn)/c \\equiv 1 \\pmod{Q}$, then combine local witnesses via CRT.',
     pitfall:
-      'Do not substitute $X = Qt$ instead of $X = cQt$ when $c = P(0) \\neq 0$. Evaluating at $Qt$ leaves $P(Qt) \\equiv c \\pmod{Q}$, whose prime factors could all lie among the primes dividing $c$ inside $Q$ rather than forcing $\\gcd(R(t), Q) = 1$.\n\nAlso remember to take $t$ large enough in Step 4 so that $P(n) \\neq 0$ avoids the finitely many roots of $P$.',
+      'Do not substitute $Qn$ instead of $cQn$ when $c = P(0) \\neq 0$. Evaluating at $Qn$ leaves $P(Qn) \\equiv c \\pmod{Q}$, whose prime factors could all lie among the primes dividing $c$ inside $Q$ rather than forcing $\\gcd(R(n), Q) = 1$.\n\nAlso remember to pick $n \\equiv n_0 \\pmod{p_1 \\cdots p_k}$ large enough in Step 4 so that $P(n) \\neq 0$ avoids the finitely many roots of $P$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.9' },
       { kind: 'requires', target: '4/thm-4.2' },

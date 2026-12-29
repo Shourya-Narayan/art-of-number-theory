@@ -107,15 +107,15 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Prove $v_p(a/b) = v_p(a) - v_p(b)$ is independent of the chosen fraction',
-          whyMove: 'Cross-multiply two representations $a/b = c/d$ into an integer identity $|a||d| = |b||c|$ so prime-exponent additivity on $\\mathbb{Z}_{>0}$ (Thm 2.13) applies directly.',
+          whyMove: 'Cross-multiply two representations $a_1/b_1 = a_2/b_2$ into an integer identity $|a_1|\\,|b_2| = |b_1|\\,|a_2|$ so prime-exponent additivity on $\\mathbb{Z}_{>0}$ (Thm 2.13) applies directly.',
           lines: [
             {
-              math: '\\frac{a}{b} = \\frac{c}{d} \\; (a, b, c, d \\in \\mathbb{Z} \\setminus \\{0\\}) \\implies ad = bc \\implies |a|\\,|d| = |b|\\,|c|',
+              math: '\\frac{a_1}{b_1} = \\frac{a_2}{b_2} \\; (a_1, b_1, a_2, b_2 \\in \\mathbb{Z} \\setminus \\{0\\}) \\implies a_1 b_2 = b_1 a_2 \\implies |a_1|\\,|b_2| = |b_1|\\,|a_2|',
               reason: 'Taking absolute values converts the equality into positive integers without changing $v_p(n) = v_p(|n|)$.',
             },
             {
-              math: 'v_p(a) + v_p(d) = v_p(|a|\\,|d|) = v_p(|b|\\,|c|) = v_p(b) + v_p(c) \\implies v_p(a) - v_p(b) = v_p(c) - v_p(d)',
-              reason: 'By Thm 2.13(1), $v_p$ is additive on positive integers, so subtracting $v_p(b) + v_p(d)$ proves $v_p(r)$ depends only on $r$.',
+              math: 'v_p(a_1) + v_p(b_2) = v_p(|a_1|\\,|b_2|) = v_p(|b_1|\\,|a_2|) = v_p(b_1) + v_p(a_2) \\implies v_p(a_1) - v_p(b_1) = v_p(a_2) - v_p(b_2)',
+              reason: 'By Thm 2.13(1), $v_p$ is additive on positive integers, so subtracting $v_p(b_1) + v_p(b_2)$ proves $v_p(r)$ depends only on $r$.',
               highlight: true,
             },
           ],
@@ -129,11 +129,11 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'The convention $v_p(0) = +\\infty$ places $0$ in $\\mathbb{Z}_{(p)}$ cleanly alongside its fraction representation $0/1$.',
             },
             {
-              math: 'r = \\frac{a}{b} \\in \\mathbb{Q}^\\times,\\; b > 0,\\; m := \\min\\bigl(v_p(a), v_p(b)\\bigr) \\implies r = \\frac{a/p^m}{b/p^m}',
-              reason: 'Canceling $p^m$ leaves $v_p(a/p^m) = v_p(a) - m$ and $v_p(b/p^m) = v_p(b) - m$, with at least one equal to $0$.',
+              math: 'r = \\frac{a}{b} \\in \\mathbb{Q}^\\times,\\; b > 0,\\; k := \\min\\bigl(v_p(a), v_p(b)\\bigr) \\implies r = \\frac{a/p^k}{b/p^k}',
+              reason: 'Canceling $p^k$ leaves $v_p(a/p^k) = v_p(a) - k$ and $v_p(b/p^k) = v_p(b) - k$, with at least one equal to $0$.',
             },
             {
-              math: 'v_p(r) \\ge 0 \\iff v_p(a) \\ge v_p(b) \\iff m = v_p(b) \\iff p \\nmid \\frac{b}{p^m}',
+              math: 'v_p(r) \\ge 0 \\iff v_p(a) \\ge v_p(b) \\iff k = v_p(b) \\iff p \\nmid \\frac{b}{p^k}',
               reason: 'Therefore $r \\in \\mathbb{Z}_{(p)}$ if and only if $r$ admits a fraction representation whose denominator is coprime to $p$.',
               highlight: true,
             },
@@ -173,11 +173,11 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '8/thm-8.2': {
     intuition: {
       kind: 'basic',
-      text: 'At a fixed prime $p$, the valuation $v_p$ behaves like a logarithm on $\\mathbb{Q}^\\times$: multiplication becomes addition, division becomes subtraction, integer powers scale the exponent linearly, divisibility becomes coordinatewise $\\le$, rational $k$-th powers become $k \\mid v_p(r)$ at every prime, and $m$-term $\\gcd$ and $\\operatorname{lcm}$ turn into $\\min$ and $\\max$.',
+      text: 'At a fixed prime $p$, the valuation $v_p$ behaves like a logarithm on $\\mathbb{Q}^\\times$: multiplication becomes addition, division becomes subtraction, integer powers scale the exponent linearly, divisibility becomes coordinatewise $\\le$, rational $k$-th powers become $k \\mid v_p(a)$ at every prime, and $m$-term $\\gcd$ and $\\operatorname{lcm}$ turn into $\\min$ and $\\max$.',
     },
     statementFlow: {
       label: 'Three Valuation Laws:',
-      subtitle: 'for a prime $p$, $a, b \\in \\mathbb{Q}$, $m \\in \\mathbb{Z}$, and nonzero integers $a_1, \\dots, a_m$',
+      subtitle: 'for a prime $p$, $a, b \\in \\mathbb{Q}$, $k \\in \\mathbb{Z}$, and nonzero integers $a_1, \\dots, a_m$',
       rows: [
         {
           badge: '(1)',
@@ -188,7 +188,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             { type: 'connector', text: '·' },
             { type: 'pill', math: 'v_p(-a) = v_p(a)', tone: 'violet' },
             { type: 'connector', text: '·' },
-            { type: 'pill', math: 'v_p(a/b) = v_p(a) - v_p(b),\\; v_p(a^m) = m\\,v_p(a)', tone: 'green' },
+            { type: 'pill', math: 'v_p(a/b) = v_p(a) - v_p(b),\\; v_p(a^k) = k\\,v_p(a)', tone: 'green' },
           ],
         },
         {
@@ -198,7 +198,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: '\\frac{b}{a} \\in \\mathbb{Z} \\iff \\forall p,\\; v_p(a) \\le v_p(b)', tone: 'gold' },
             { type: 'connector', text: '&' },
-            { type: 'pill', math: 'r = s^k \\; (r > 0 \\text{ if } 2 \\mid k) \\iff \\forall p,\\; k \\mid v_p(r)', tone: 'blue' },
+            { type: 'pill', math: 'a \\text{ is a } k\\text{-th power in } \\mathbb{Q} \\; (a > 0 \\text{ if } 2 \\mid k) \\iff \\forall p,\\; k \\mid v_p(a)', tone: 'blue' },
           ],
         },
         {
@@ -269,16 +269,16 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
       ],
       takeawayMath: '\\gcd(360, 168, 300) = 12, \\qquad \\operatorname{lcm}(360, 168, 300) = 12600',
-      takeawayNote: 'Notice that $\\gcd \\cdot \\operatorname{lcm} = 151200 \\neq 360 \\cdot 168 \\cdot 300$ because $\\min(x, y, z) + \\max(x, y, z)$ omits the middle valuation at each prime.',
+      takeawayNote: 'Notice that $\\gcd \\cdot \\operatorname{lcm} = 151200 \\neq 360 \\cdot 168 \\cdot 300$ because $\\min\\bigl(v_p(a_1), v_p(a_2), v_p(a_3)\\bigr) + \\max\\bigl(v_p(a_1), v_p(a_2), v_p(a_3)\\bigr)$ omits the middle valuation at each prime.',
     },
     example: {
       heading: 'Test a rational cube and a rational divisibility check purely through prime valuations:',
-      setupMath: '\\text{(a) Is } r = \\frac{216}{343} \\text{ a cube in } \\mathbb{Q}? \\qquad \\text{(b) Is } \\frac{135/4}{45/16} \\in \\mathbb{Z}?',
+      setupMath: '\\text{(a) Is } a = \\frac{216}{343} \\text{ a cube in } \\mathbb{Q}? \\qquad \\text{(b) Is } \\frac{135/4}{45/16} \\in \\mathbb{Z}?',
       branches: [
         {
-          pillMath: 'r = \\frac{2^3 \\cdot 3^3}{7^3} \\implies v_2(r) = 3,\\; v_3(r) = 3,\\; v_7(r) = -3 \\; (3 \\mid v_p(r)\\; \\forall p)',
+          pillMath: 'a = \\frac{2^3 \\cdot 3^3}{7^3} \\implies v_2(a) = 3,\\; v_3(a) = 3,\\; v_7(a) = -3 \\; (3 \\mid v_p(a)\\; \\forall p)',
           pillTone: 'blue',
-          label: 'dividing every prime valuation by $3$ yields $s = 2^1 \\cdot 3^1 \\cdot 7^{-1} = 6/7$ with $s^3 = r$',
+          label: 'dividing every prime valuation by $3$ yields $a_0 = 2^1 \\cdot 3^1 \\cdot 7^{-1} = 6/7$ with $a_0^3 = a$',
         },
         {
           pillMath: 'a = \\frac{45}{16},\\; b = \\frac{135}{4}: \\; v_2: -4 \\le -2, \\; v_3: 2 \\le 3, \\; v_5: 1 \\le 1',
@@ -306,39 +306,39 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'green',
       steps: [
         {
-          heading: '1. Prove the logarithmic laws on $\\mathbb{Q}$ and all integer powers $m \\in \\mathbb{Z}$',
-          whyMove: 'Write $a = x/y$ and $b = z/w$ as integer ratios so rational additivity reduces to integer additivity (Thm 2.13), then obtain reciprocals and negative powers by sign flip.',
+          heading: '1. Prove the logarithmic laws on $\\mathbb{Q}$ and all integer powers $k \\in \\mathbb{Z}$',
+          whyMove: 'Write $a = a_1/a_2$ and $b = b_1/b_2$ as integer ratios so rational additivity reduces to integer additivity (Thm 2.13), then obtain reciprocals and negative powers by sign flip.',
           lines: [
             {
-              math: 'a = \\frac{x}{y},\\; b = \\frac{z}{w} \\implies v_p(ab) = v_p(xz) - v_p(yw) = \\bigl(v_p(x) - v_p(y)\\bigr) + \\bigl(v_p(z) - v_p(w)\\bigr) = v_p(a) + v_p(b)',
-              reason: 'Additivity on nonzero integers splits $v_p(xz)$ and $v_p(yw)$, and if $a = 0$ or $b = 0$, both sides equal $+\\infty$.',
+              math: 'a = \\frac{a_1}{a_2},\\; b = \\frac{b_1}{b_2} \\implies v_p(ab) = v_p(a_1 b_1) - v_p(a_2 b_2) = \\bigl(v_p(a_1) - v_p(a_2)\\bigr) + \\bigl(v_p(b_1) - v_p(b_2)\\bigr) = v_p(a) + v_p(b)',
+              reason: 'Additivity on nonzero integers splits $v_p(a_1 b_1)$ and $v_p(a_2 b_2)$, and if $a = 0$ or $b = 0$, both sides equal $+\\infty$.',
             },
             {
               math: '2v_p(-1) = v_p\\bigl((-1)^2\\bigr) = v_p(1) = 0 \\implies v_p(-1) = 0 \\implies v_p(-a) = v_p(-1) + v_p(a) = v_p(a)',
               reason: 'Since $(-1)^2 = 1$ has valuation $0$, negation leaves every valuation invariant.',
             },
             {
-              math: 'v_p(b^{-1}) = -v_p(b) \\implies v_p(a/b) = v_p(a) - v_p(b); \\qquad v_p(a^m) = m\\,v_p(a) \\; (\\forall\\, m \\in \\mathbb{Z})',
-              reason: 'Setting $m = 0$ gives $v_p(1) = 0$, induction handles $m > 0$, and $a^{-m} = (a^m)^{-1}$ handles $m < 0$.',
+              math: 'v_p(b^{-1}) = -v_p(b) \\implies v_p(a/b) = v_p(a) - v_p(b); \\qquad v_p(a^k) = k\\,v_p(a) \\; (\\forall\\, k \\in \\mathbb{Z})',
+              reason: 'Setting $k = 0$ gives $v_p(1) = 0$, induction handles $k > 0$, and $a^{-k} = (a^k)^{-1}$ handles $k < 0$.',
               highlight: true,
             },
           ],
         },
         {
           heading: '2. Characterize divisibility and rational $k$-th powers coordinatewise',
-          whyMove: 'Invoke Def 8.1(d) to turn $b/a \\in \\mathbb{Z}$ into $v_p(b/a) \\ge 0$ for all primes $p$, and rebuild a rational $k$-th root directly from its finite prime-exponent vector.',
+          whyMove: 'Invoke Def 8.1(d) to turn $b/a \\in \\mathbb{Z}$ into $v_p(b/a) \\ge 0$ for all primes $p$, and rebuild a rational $k$-th root $a_0$ directly from its finite prime-exponent vector.',
           lines: [
             {
               math: '\\frac{b}{a} \\in \\mathbb{Z} \\iff \\forall p,\\; v_p\\!\\left(\\frac{b}{a}\\right) \\ge 0 \\iff \\forall p,\\; v_p(a) \\le v_p(b)',
               reason: 'Def 8.1(d) equates integrality with having nonnegative valuation at every prime $p$.',
             },
             {
-              math: 'r = s^k \\implies v_p(r) = k\\,v_p(s) \\implies k \\mid v_p(r) \\; (\\forall\\, p)',
-              reason: 'Necessity follows immediately from Part (1), with $r = s^k > 0$ automatically when $k$ is even.',
+              math: 'a = a_0^k \\implies v_p(a) = k\\,v_p(a_0) \\implies k \\mid v_p(a) \\; (\\forall\\, p)',
+              reason: 'Necessity follows immediately from Part (1), with $a = a_0^k > 0$ automatically when $k$ is even.',
             },
             {
-              math: '\\bigl(\\forall p,\\; k \\mid v_p(r)\\bigr) \\implies s := \\operatorname{sgn}(r)\\prod_{p} p^{v_p(r)/k} \\in \\mathbb{Q}^\\times \\implies s^k = r',
-              reason: 'Only finitely many primes have $v_p(r) \\neq 0$, so $s$ is a finite product; $r > 0$ ensures $\\operatorname{sgn}(r)^k = \\operatorname{sgn}(r)$ when $k$ is even.',
+              math: '\\bigl(\\forall p,\\; k \\mid v_p(a)\\bigr) \\implies a_0 := \\operatorname{sgn}(a)\\prod_{p} p^{v_p(a)/k} \\in \\mathbb{Q}^\\times \\implies a_0^k = a',
+              reason: 'Only finitely many primes have $v_p(a) \\neq 0$, so $a_0$ is a finite product; $a > 0$ ensures $\\operatorname{sgn}(a)^k = \\operatorname{sgn}(a)$ when $k$ is even.',
               highlight: true,
             },
           ],
@@ -363,21 +363,21 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     postProofQuestions: [
       {
         id: 'q1-thm82-three-prod',
-        label: 'Why $\\gcd \\cdot \\operatorname{lcm} = abc$ breaks at $m = 3$:',
-        prompt: 'For two positive integers, $\\gcd(a, b)\\operatorname{lcm}(a, b) = ab$ holds because $\\min(x, y) + \\max(x, y) = x + y$. Why does $\\gcd(a, b, c)\\operatorname{lcm}(a, b, c) = abc$ fail in general for three positive integers?',
-        answer: 'For three real numbers $x \\le y \\le z$, we have $\\min + \\max = x + z$, which omits the middle value $y$. Recovering $x + y + z$ at every prime $p$ requires inclusion-exclusion over pairwise valuations, yielding $\\operatorname{lcm}(a, b, c) = \\frac{abc\\,\\gcd(a, b, c)}{\\gcd(a, b)\\gcd(b, c)\\gcd(c, a)}$.',
+        label: 'Why $\\gcd \\cdot \\operatorname{lcm} = a_1 a_2 a_3$ breaks at $m = 3$:',
+        prompt: 'For two positive integers, $\\gcd(a_1, a_2)\\operatorname{lcm}(a_1, a_2) = a_1 a_2$ holds because $\\min + \\max$ equals the sum of two exponents. Why does $\\gcd(a_1, a_2, a_3)\\operatorname{lcm}(a_1, a_2, a_3) = a_1 a_2 a_3$ fail in general for three positive integers?',
+        answer: 'For three ordered exponents $v_p(a_1) \\le v_p(a_2) \\le v_p(a_3)$, we have $\\min + \\max = v_p(a_1) + v_p(a_3)$, which omits the middle value $v_p(a_2)$. Recovering $v_p(a_1) + v_p(a_2) + v_p(a_3)$ at every prime $p$ requires inclusion-exclusion over pairwise valuations, yielding $\\operatorname{lcm}(a_1, a_2, a_3) = \\frac{a_1 a_2 a_3\\,\\gcd(a_1, a_2, a_3)}{\\gcd(a_1, a_2)\\gcd(a_2, a_3)\\gcd(a_3, a_1)}$.',
       },
     ],
     thinkPrompt: {
-      question: 'Think: why is checking $2 \\mid v_p(r)$ for every prime $p$ insufficient to conclude that $r \\in \\mathbb{Q}^\\times$ is a rational square? Test $r = -9/4$.',
-      answer: 'For $r = -9/4$, we have $v_2(r) = -2$, $v_3(r) = 2$, and $v_p(r) = 0$ for all other primes $p$, so $2 \\mid v_p(r)$ holds at every prime. Yet $s^2 > 0$ for every $s \\in \\mathbb{Q}^\\times$, so negative rationals cannot be rational squares without the sign condition $r > 0$.',
+      question: 'Think: why is checking $2 \\mid v_p(a)$ for every prime $p$ insufficient to conclude that $a \\in \\mathbb{Q}^\\times$ is a rational square? Test $a = -9/4$.',
+      answer: 'For $a = -9/4$, we have $v_2(a) = -2$, $v_3(a) = 2$, and $v_p(a) = 0$ for all other primes $p$, so $2 \\mid v_p(a)$ holds at every prime. Yet $a_0^2 > 0$ for every $a_0 \\in \\mathbb{Q}^\\times$, so negative rationals cannot be rational squares without the sign condition $a > 0$.',
     },
   },
 
   '8/thm-8.3': {
     intuition: {
       kind: 'key-tip',
-      text: 'In $p$-adic arithmetic, a larger valuation means divisibility by a higher power of $p$. Adding two rationals of unequal valuations cannot cancel modulo $p$: factoring out the smaller prime power $p^\\alpha$ leaves a $p$-free unit plus a multiple of $p$, locking $v_p(a + b)$ at $\\min(v_p(a), v_p(b))$. Only an exact valuation tie permits $v_p(a + b)$ to jump higher.',
+      text: 'In $p$-adic arithmetic, a larger valuation means divisibility by a higher power of $p$. Adding two rationals of unequal valuations cannot cancel modulo $p$: factoring out the smaller prime power $p^{\\min(v_p(a), v_p(b))}$ leaves a $p$-free unit plus a multiple of $p$, locking $v_p(a + b)$ at $\\min(v_p(a), v_p(b))$. Only an exact valuation tie permits $v_p(a + b)$ to jump higher.',
     },
     statementFlow: {
       label: 'Ultrametric Inequality:',
@@ -455,44 +455,44 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Handle $0$ and factor out the smaller prime power $p^\\alpha$ on nonzero integers',
-          whyMove: 'Pull the smaller prime power $p^\\alpha$ out of $x + y$ so the cofactor $u + p^{\\beta - \\alpha} v$ stays an integer and immediately proves $v_p(x + y) \\ge \\alpha$.',
+          whyMove: 'First treat nonzero integers $a, b$ with $\\alpha := v_p(a) \\le v_p(b) =: \\beta$, pulling out $p^\\alpha$ so the cofactor $a_0 + p^{\\beta - \\alpha} b_0$ stays an integer and proves $v_p(a + b) \\ge \\alpha$.',
           lines: [
             {
               math: 'a = 0 \\implies v_p(0 + b) = v_p(b) = \\min(+\\infty, v_p(b))',
               reason: 'If $a = 0$ (or symmetrically $b = 0$), both the inequality and strict equality hold by $v_p(0) = +\\infty$.',
             },
             {
-              math: 'x = p^\\alpha u,\\; y = p^\\beta v \\; (\\alpha \\le \\beta,\\; p \\nmid u, v) \\implies x + y = p^\\alpha\\bigl(u + p^{\\beta - \\alpha} v\\bigr)',
-              reason: 'Since $\\beta - \\alpha \\ge 0$, the bracketed cofactor is an integer, so $p^\\alpha \\mid (x + y)$ and $v_p(x + y) \\ge \\alpha$ (even if $x + y = 0$).',
+              math: 'a = p^\\alpha a_0,\\; b = p^\\beta b_0 \\in \\mathbb{Z} \\setminus \\{0\\} \\; (\\alpha \\le \\beta,\\; p \\nmid a_0, b_0) \\implies a + b = p^\\alpha\\bigl(a_0 + p^{\\beta - \\alpha} b_0\\bigr)',
+              reason: 'Since $\\beta - \\alpha \\ge 0$, the bracketed cofactor is an integer, so $p^\\alpha \\mid (a + b)$ and $v_p(a + b) \\ge \\alpha$ (even if $a + b = 0$).',
               highlight: true,
             },
           ],
         },
         {
           heading: '2. Prove strict equality when $\\alpha < \\beta$ (zero cancellation modulo $p$)',
-          whyMove: 'Reduce the cofactor $u + p^{\\beta - \\alpha} v$ modulo $p$: because $\\beta - \\alpha \\ge 1$, the second term vanishes mod $p$ and leaves the unit $u \\not\\equiv 0 \\pmod{p}$.',
+          whyMove: 'Reduce the cofactor $a_0 + p^{\\beta - \\alpha} b_0$ modulo $p$: because $\\beta - \\alpha \\ge 1$, the second term vanishes mod $p$ and leaves the unit $a_0 \\not\\equiv 0 \\pmod{p}$.',
           lines: [
             {
-              math: '\\alpha < \\beta \\implies \\beta - \\alpha \\ge 1 \\implies p \\mid p^{\\beta - \\alpha} v \\implies u + p^{\\beta - \\alpha} v \\equiv u \\not\\equiv 0 \\pmod{p}',
-              reason: 'Because $p \\nmid u$, the cofactor is not divisible by $p$ (which also guarantees $x + y \\neq 0$).',
+              math: '\\alpha < \\beta \\implies \\beta - \\alpha \\ge 1 \\implies p \\mid p^{\\beta - \\alpha} b_0 \\implies a_0 + p^{\\beta - \\alpha} b_0 \\equiv a_0 \\not\\equiv 0 \\pmod{p}',
+              reason: 'Because $p \\nmid a_0$, the cofactor is not divisible by $p$ (which also guarantees $a + b \\neq 0$).',
             },
             {
-              math: 'v_p\\bigl(u + p^{\\beta - \\alpha} v\\bigr) = 0 \\implies v_p(x + y) = \\alpha + 0 = \\alpha = \\min\\bigl(v_p(x), v_p(y)\\bigr)',
+              math: 'v_p\\bigl(a_0 + p^{\\beta - \\alpha} b_0\\bigr) = 0 \\implies v_p(a + b) = \\alpha + 0 = \\alpha = \\min\\bigl(v_p(a), v_p(b)\\bigr)',
               reason: 'By additivity (Thm 8.2(1)), the valuation locks at $\\alpha$ whenever $\\alpha < \\beta$.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '3. Lift from $\\mathbb{Z}$ to $\\mathbb{Q}$ via a common denominator $z$',
-          whyMove: 'Write any two rationals over a shared positive denominator $z$ so subtracting $v_p(z)$ shifts both sides of the integer result identically.',
+          heading: '3. Lift from $\\mathbb{Z}$ to $\\mathbb{Q}$ via a common denominator $d > 0$',
+          whyMove: 'Choose a common positive denominator $d$ so $da, db \\in \\mathbb{Z}$; subtracting $v_p(d)$ then shifts both sides of the integer result identically.',
           lines: [
             {
-              math: 'a = \\frac{x}{z},\\; b = \\frac{y}{z} \\; (z > 0) \\implies v_p(a + b) = v_p(x + y) - v_p(z) \\ge \\min\\bigl(v_p(x), v_p(y)\\bigr) - v_p(z)',
-              reason: 'By Def 8.1(b) and Step 1, clearing the denominator $z$ transfers the integer inequality directly to $\\mathbb{Q}$.',
+              math: 'd \\in \\mathbb{Z}_{>0},\\; da, db \\in \\mathbb{Z} \\implies v_p(a + b) = v_p(da + db) - v_p(d) \\ge \\min\\bigl(v_p(da), v_p(db)\\bigr) - v_p(d)',
+              reason: 'By Def 8.1(b) and Step 1, clearing the denominator $d$ transfers the integer inequality directly to $\\mathbb{Q}$.',
             },
             {
-              math: '\\min\\bigl(v_p(x), v_p(y)\\bigr) - v_p(z) = \\min\\bigl(v_p(a), v_p(b)\\bigr); \\qquad v_p(a) \\neq v_p(b) \\iff v_p(x) \\neq v_p(y)',
+              math: '\\min\\bigl(v_p(da), v_p(db)\\bigr) - v_p(d) = \\min\\bigl(v_p(a), v_p(b)\\bigr); \\qquad v_p(a) \\neq v_p(b) \\iff v_p(da) \\neq v_p(db)',
               reason: 'When $v_p(a) \\neq v_p(b)$, Step 2 forces equality in the middle step too, and closure under addition shows $\\mathbb{Z}_{(p)}$ is a subring of $\\mathbb{Q}$.',
               highlight: true,
             },
@@ -509,8 +509,8 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     ],
     thinkPrompt: {
-      question: 'Think: suppose $v_p(a) = v_p(b) = k$. Can $v_p(a + b)$ still equal $k$, or must it strictly exceed $k$? Compare $p = 5$ ($a = 15, b = 20$) against $p = 2$.',
-      answer: 'At an odd prime $p$, a tie can stay at $k$ whenever the $p$-free parts satisfy $u + v \\not\\equiv 0 \\pmod{p}$ (e.g., $15 + 20 = 35$ stays at $v_5 = 1$). At $p = 2$, however, every $2$-free part is odd and odd $+$ odd is even, so $v_2(a) = v_2(b) = k$ always forces a strict jump $v_2(a + b) \\ge k + 1$.',
+      question: 'Think: suppose $v_p(a) = v_p(b)$. Can $v_p(a + b)$ still equal $v_p(a)$, or must it strictly exceed $v_p(a)$? Compare $p = 5$ ($a = 15, b = 20$) against $p = 2$.',
+      answer: 'At an odd prime $p$, a tie can stay at $v_p(a)$ whenever the $p$-free parts satisfy $a_0 + b_0 \\not\\equiv 0 \\pmod{p}$ (e.g., $15 + 20 = 35$ stays at $v_5 = 1$). At $p = 2$, however, every $2$-free part is odd and odd $+$ odd is even, so $v_2(a) = v_2(b)$ always forces a strict jump $v_2(a + b) \\ge v_2(a) + 1$.',
     },
   },
 
@@ -548,14 +548,14 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     visualLab: {
       kind: 'parallel-table',
       heading: 'Valid coprime-exponent strips (including $p = 2$) versus hypothesis failures',
-      caption: 'When all hypotheses hold, the geometric cofactor $Q$ reduces to $n x^{n-1} \\not\\equiv 0 \\pmod{p}$; violating even one hypothesis changes $v_p$.',
-      headers: ['Expression', 'Hypotheses check', 'Cofactor $Q \\bmod p$', 'Exact $v_p$'],
+      caption: 'When all hypotheses hold, the geometric cofactor reduces to $n x^{n-1} \\not\\equiv 0 \\pmod{p}$; violating even one hypothesis changes $v_p$.',
+      headers: ['Expression', 'Hypotheses check', 'Geometric cofactor $\\bmod p$', 'Exact $v_p$'],
       rows: [
         { cells: ['$v_5(13^4 - 3^4)$', '$5 \\mid 10$, $5 \\nmid 13, 3$, $5 \\nmid 4$', '$4 \\cdot 3^3 \\equiv 3 \\not\\equiv 0 \\pmod{5}$', '$v_5(28480) = 1 = v_5(10)$'], highlight: true },
         { cells: ['$v_2(9^5 - 5^5)$', '$2 \\mid 4$, $2 \\nmid 9, 5$, $2 \\nmid 5$', '$5 \\cdot 1^4 \\equiv 1 \\not\\equiv 0 \\pmod{2}$', '$v_2 = 2 = v_2(4)$ (works at $p = 2$)'], highlight: true },
         { cells: ['$v_7(5^3 + 2^3)$', '$3$ odd, $7 \\mid 7$, $7 \\nmid 5, 2$, $7 \\nmid 3$', '$3 \\cdot 5^2 \\equiv 5 \\not\\equiv 0 \\pmod{7}$', '$v_7(133) = 1 = v_7(7)$'] },
         { cells: ['$v_5(2^4 - 1^4)$', 'Fails $5 \\mid (x - y)$ ($5 \\nmid 1$)', 'N/A ($x \\not\\equiv y \\pmod{5}$)', '$v_5(15) = 1 \\neq v_5(1) = 0$'] },
-        { cells: ['$v_5(10^3 - 5^3)$', 'Fails $5 \\nmid x, y$ ($5 \\mid 10, 5$)', '$Q \\equiv 0 \\pmod{5}$', '$v_5(875) = 3 \\neq v_5(5) = 1$'] },
+        { cells: ['$v_5(10^3 - 5^3)$', 'Fails $5 \\nmid x, y$ ($5 \\mid 10, 5$)', '$\\equiv 0 \\pmod{5}$', '$v_5(875) = 3 \\neq v_5(5) = 1$'] },
       ],
       footer: 'Row 2 shows a crucial point: Lemma 8.7 requires no odd-prime restriction because an odd number of odd summands is always odd.',
     },
@@ -594,30 +594,30 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'blue',
       steps: [
         {
-          heading: '1. Factor $x^n - y^n = (x - y)Q$ and reduce the cofactor $Q$ modulo $p$',
-          whyMove: 'Separate $x - y$ from the geometric sum $Q$ so $x \\equiv y \\pmod{p}$ collapses all $n$ distinct monomials into $n$ identical copies of $x^{n-1}$.',
+          heading: '1. Factor out $x - y$ and reduce the geometric cofactor modulo $p$',
+          whyMove: 'Separate $x - y$ from the geometric sum $\\sum_{j=0}^{n-1} x^{n-1-j} y^j$ so $x \\equiv y \\pmod{p}$ collapses all $n$ distinct monomials into $n$ identical copies of $x^{n-1}$.',
           lines: [
             {
-              math: 'x^n - y^n = (x - y)Q, \\qquad Q := \\sum_{j=0}^{n-1} x^{n-1-j} y^j',
+              math: 'x^n - y^n = (x - y)\\sum_{j=0}^{n-1} x^{n-1-j} y^j',
               reason: 'The telescoping geometric identity holds for every integer pair $(x, y)$ and every $n \\ge 1$.',
             },
             {
-              math: 'p \\mid (x - y) \\implies x \\equiv y \\pmod{p} \\implies Q \\equiv \\sum_{j=0}^{n-1} x^{n-1} = n x^{n-1} \\pmod{p}',
-              reason: 'Replacing each $y$ by $x$ modulo $p$ turns every term of $Q$ into $x^{n-1}$, yielding $n x^{n-1} \\pmod{p}$.',
+              math: 'p \\mid (x - y) \\implies x \\equiv y \\pmod{p} \\implies \\sum_{j=0}^{n-1} x^{n-1-j} y^j \\equiv \\sum_{j=0}^{n-1} x^{n-1} = n x^{n-1} \\pmod{p}',
+              reason: 'Replacing each $y$ by $x$ modulo $p$ turns every term of the geometric sum into $x^{n-1}$, yielding $n x^{n-1} \\pmod{p}$.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '2. Deduce $v_p(Q) = 0$ from $p \\nmid n$ and $p \\nmid x$',
-          whyMove: 'Use Euclid’s Lemma (Thm 1.8(d)) on the product $n x^{n-1}$ so neither factor can supply $p$, pinning $p \\nmid Q$ for every prime $p$ including $p = 2$.',
+          heading: '2. Deduce cofactor valuation $0$ from $p \\nmid n$ and $p \\nmid x$',
+          whyMove: 'Use Euclid’s Lemma (Thm 1.8(d)) on the product $n x^{n-1}$ so neither factor can supply $p$, pinning $p \\nmid \\sum_{j=0}^{n-1} x^{n-1-j} y^j$ for every prime $p$ including $p = 2$.',
           lines: [
             {
-              math: 'p \\nmid n \\;\\land\\; p \\nmid x \\implies p \\nmid n x^{n-1} \\implies Q \\not\\equiv 0 \\pmod{p}',
+              math: 'p \\nmid n \\;\\land\\; p \\nmid x \\implies p \\nmid n x^{n-1} \\implies \\sum_{j=0}^{n-1} x^{n-1-j} y^j \\not\\equiv 0 \\pmod{p}',
               reason: 'Because $p$ is prime and divides neither $n$ nor $x$, $p$ cannot divide their product $n x^{n-1}$.',
             },
             {
-              math: 'p \\nmid Q \\implies v_p(Q) = 0',
+              math: 'v_p\\!\\left(\\sum_{j=0}^{n-1} x^{n-1-j} y^j\\right) = 0',
               reason: 'This deduction uses only primality of $p$, so it works identically for $p = 2$ (where $2 \\nmid n$ means $n$ is odd).',
               highlight: true,
             },
@@ -625,10 +625,10 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '3. Apply additivity and substitute $y \\mapsto -y$ for odd-exponent sums',
-          whyMove: 'Invoke valuation additivity (Thm 8.2(1)) on $(x - y)Q$, then map $y \\mapsto -y$ when $n$ is odd so $(-y)^n = -y^n$ produces the sum version for free.',
+          whyMove: 'Invoke valuation additivity (Thm 8.2(1)) on the factored product, then map $y \\mapsto -y$ when $n$ is odd so $(-y)^n = -y^n$ produces the sum version for free.',
           lines: [
             {
-              math: 'v_p(x^n - y^n) = v_p(x - y) + v_p(Q) = v_p(x - y) + 0 = v_p(x - y)',
+              math: 'v_p(x^n - y^n) = v_p(x - y) + v_p\\!\\left(\\sum_{j=0}^{n-1} x^{n-1-j} y^j\\right) = v_p(x - y) + 0 = v_p(x - y)',
               reason: 'Additivity settles both $x \\neq y$ and the degenerate case $x = y$, where both sides equal $+\\infty$.',
               highlight: true,
             },
@@ -646,7 +646,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-lem87-p2',
         label: 'Why $p = 2$ works cleanly here:',
         prompt: 'Why does Lemma 8.7 hold at $p = 2$ without any special condition like $4 \\mid (x - y)$, whereas Lemma 8.8 fails at $p = 2$?',
-        answer: 'In Lemma 8.7 we assume $p \\nmid n$, which for $p = 2$ means $n$ is odd. The cofactor $Q = \\sum_{j=0}^{n-1} x^{n-1-j} y^j$ is a sum of $n$ odd numbers, hence odd, so $v_2(Q) = 0$ unconditionally. The $p = 2$ tie only arises when $2 \\mid n$.',
+        answer: 'In Lemma 8.7 we assume $p \\nmid n$, which for $p = 2$ means $n$ is odd. The geometric cofactor $\\sum_{j=0}^{n-1} x^{n-1-j} y^j$ is a sum of $n$ odd numbers, hence odd, so its $2$-adic valuation is $0$ unconditionally. The $p = 2$ tie only arises when $2 \\mid n$.',
       },
     ],
     thinkPrompt: {
@@ -658,7 +658,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '8/lem-8.8': {
     intuition: {
       kind: 'key-tip',
-      text: 'Substituting $x = y + d$ with $a = v_p(d) \\ge 1$ expands $x^p - y^p$ by the Binomial Theorem into terms indexed by $k = 1, \\dots, p$. The $k = 1$ term $p y^{p-1} d$ has valuation $a + 1$, every middle term carries both $p \\mid \\binom{p}{k}$ and $d^k$ (at least $a + 2$), and oddness $p \\ge 3$ pushes $d^p$ to $pa \\ge 3a \\ge a + 2$, letting the Unique Minimum Principle lock the sum at $a + 1$.',
+      text: 'Writing $x = y + (x - y)$ with $v_p(x - y) \\ge 1$ expands $x^p - y^p$ by the Binomial Theorem into $p$ terms. The linear term $p y^{p-1}(x - y)$ has valuation $v_p(x - y) + 1$, every middle term carries both $p$ from its binomial coefficient and at least $(x - y)^2$ (valuation at least $v_p(x - y) + 2$), and oddness $p \\ge 3$ pushes $(x - y)^p$ to $p\\,v_p(x - y) \\ge 3\\,v_p(x - y) \\ge v_p(x - y) + 2$, letting the Unique Minimum Principle lock the sum at $v_p(x - y) + 1$.',
     },
     statementFlow: {
       label: 'Odd-Prime $+1$ Lift:',
@@ -676,49 +676,49 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: 'Gap',
-          title: 'Binomial Term Valuations ($d = x - y$, $a = v_p(d) \\ge 1$)',
+          title: 'Binomial Term Valuations of $\\bigl(y + (x - y)\\bigr)^p - y^p$',
           parts: [
-            { type: 'pill', math: 'k = 1:\\; v_p = a + 1', tone: 'gold' },
+            { type: 'pill', math: 'v_p\\bigl(p y^{p-1}(x - y)\\bigr) = v_p(x - y) + 1', tone: 'gold' },
             { type: 'connector', text: '<', tone: 'accent' },
-            { type: 'pill', math: '2 \\le k \\le p - 1:\\; v_p \\ge 1 + ka \\ge a + 2', tone: 'violet' },
+            { type: 'pill', math: '\\text{middle terms}:\\; v_p \\ge v_p(x - y) + 2', tone: 'violet' },
             { type: 'connector', text: '&' },
-            { type: 'pill', math: 'k = p:\\; v_p(d^p) = pa \\ge 3a \\ge a + 2', tone: 'blue' },
+            { type: 'pill', math: 'v_p\\bigl((x - y)^p\\bigr) = p\\,v_p(x - y) \\ge v_p(x - y) + 2', tone: 'blue' },
           ],
         },
       ],
     },
     visualLab: {
       kind: 'parallel-table',
-      heading: 'Binomial term-by-term valuations of $7^5 - 2^5 = (2 + 5)^5 - 2^5$ ($p = 5$, $d = 5$, $a = 1$)',
-      caption: 'The $k = 1$ term stands strictly alone at valuation $a + 1 = 2$, while every higher term sits at $v_5 \\ge 3$.',
-      headers: ['Index $k$', 'Binomial term $\\binom{5}{k} 2^{5-k} 5^k$', 'Numeric value', '$v_5(\\text{term})$', 'Comparison with $a + 1 = 2$'],
+      heading: 'Binomial term-by-term valuations of $7^5 - 2^5 = (2 + 5)^5 - 2^5$ ($p = 5$, $x - y = 5$, $v_5(5) = 1$)',
+      caption: 'The $k = 1$ term stands strictly alone at valuation $v_5(5) + 1 = 2$, while every higher term sits at $v_5 \\ge 3$.',
+      headers: ['Index $k$', 'Binomial term $\\binom{5}{k} 2^{5-k} 5^k$', 'Numeric value', '$v_5(\\text{term})$', 'Comparison with $v_5(5) + 1 = 2$'],
       rows: [
-        { cells: ['$k = 1$', '$\\binom{5}{1} \\cdot 2^4 \\cdot 5^1$', '$400 = 2^4 \\cdot 5^2$', '$2$', 'Unique minimum ($a + 1 = 2$)'], highlight: true },
-        { cells: ['$k = 2$', '$\\binom{5}{2} \\cdot 2^3 \\cdot 5^2$', '$2000 = 2^4 \\cdot 5^3$', '$3$', 'Strictly higher ($\\ge a + 2$)'] },
-        { cells: ['$k = 3$', '$\\binom{5}{3} \\cdot 2^2 \\cdot 5^3$', '$5000 = 2^3 \\cdot 5^4$', '$4$', 'Strictly higher ($\\ge a + 2$)'] },
-        { cells: ['$k = 4$', '$\\binom{5}{4} \\cdot 2^1 \\cdot 5^4$', '$6250 = 2 \\cdot 5^5$', '$5$', 'Strictly higher ($\\ge a + 2$)'] },
-        { cells: ['$k = 5$', '$5^5$', '$3125 = 5^5$', '$5$', 'Oddness gives $5a = 5 \\ge a + 2$'] },
+        { cells: ['$k = 1$', '$\\binom{5}{1} \\cdot 2^4 \\cdot 5^1$', '$400 = 2^4 \\cdot 5^2$', '$2$', 'Unique minimum ($v_5(5) + 1 = 2$)'], highlight: true },
+        { cells: ['$k = 2$', '$\\binom{5}{2} \\cdot 2^3 \\cdot 5^2$', '$2000 = 2^4 \\cdot 5^3$', '$3$', 'Strictly higher ($\\ge v_5(5) + 2$)'] },
+        { cells: ['$k = 3$', '$\\binom{5}{3} \\cdot 2^2 \\cdot 5^3$', '$5000 = 2^3 \\cdot 5^4$', '$4$', 'Strictly higher ($\\ge v_5(5) + 2$)'] },
+        { cells: ['$k = 4$', '$\\binom{5}{4} \\cdot 2^1 \\cdot 5^4$', '$6250 = 2 \\cdot 5^5$', '$5$', 'Strictly higher ($\\ge v_5(5) + 2$)'] },
+        { cells: ['$k = 5$', '$5^5$', '$3125 = 5^5$', '$5$', 'Oddness gives $5 \\cdot 1 = 5 \\ge 1 + 2$'] },
       ],
       footer: 'Summing all five rows gives $7^5 - 2^5 = 16775 = 5^2 \\cdot 671$, confirming $v_5(7^5 - 2^5) = 2 = v_5(5) + 1$.',
     },
     example: {
-      heading: 'Contrast an odd-prime unique minimum ($p = 3$, $a = 2$) against the $p = 2$ tie ($a = 1$):',
-      setupMath: '\\text{(a) } v_3(11^3 - 2^3) \\; (d = 9,\\; a = 2) \\qquad \\text{vs.} \\qquad \\text{(b) } v_2(7^2 - 5^2) \\; (d = 2,\\; a = 1)',
+      heading: 'Contrast an odd-prime unique minimum ($p = 3$, $v_3 = 2$) against the $p = 2$ tie ($v_2 = 1$):',
+      setupMath: '\\text{(a) } v_3(11^3 - 2^3) \\; (11 - 2 = 9,\\; v_3(9) = 2) \\qquad \\text{vs.} \\qquad \\text{(b) } v_2(7^2 - 5^2) \\; (7 - 5 = 2,\\; v_2(2) = 1)',
       branches: [
         {
           pillMath: '11^3 - 2^3 = 3(2^2)(9) + 3(2)(9^2) + 9^3 = 108 + 486 + 729 = 1323 = 3^3 \\cdot 49',
           pillTone: 'green',
-          label: 'term valuations are $(3, 5, 6)$: the unique minimum $a + 1 = 3$ locks $v_3(11^3 - 2^3) = 3$',
+          label: 'term valuations are $(3, 5, 6)$: the unique minimum $v_3(9) + 1 = 3$ locks $v_3(11^3 - 2^3) = 3$',
         },
         {
           pillMath: '7^2 - 5^2 = 2(5)(2) + 2^2 = 20 + 4 = 24 = 2^3 \\cdot 3',
           pillTone: 'red',
-          label: 'at $p = 2, a = 1$, both terms tie at $v_2 = 2$ ($20 = 4 \\cdot 5$, $4 = 4 \\cdot 1$), canceling mod $8$ to jump to $v_2 = 3$',
+          label: 'at $p = 2$ and $v_2(7 - 5) = 1$, both terms tie at $v_2 = 2$ ($20 = 4 \\cdot 5$, $4 = 4 \\cdot 1$), canceling mod $8$ to jump to $v_2 = 3$',
         },
       ],
       conclusion: {
         connector: 'show',
-        pillMath: 'p \\ge 3 \\implies pa \\ge a + 2 \\implies v_p(x^p - y^p) = v_p(x - y) + 1',
+        pillMath: 'p \\ge 3 \\implies p\\,v_p(x - y) \\ge v_p(x - y) + 2 \\implies v_p(x^p - y^p) = v_p(x - y) + 1',
         pillTone: 'blue',
       },
       interactiveCheck: {
@@ -736,15 +736,15 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'green',
       steps: [
         {
-          heading: '1. Write $x = y + d$ ($a := v_p(d) \\ge 1$) and expand $x^p - y^p$',
-          whyMove: 'Center the expansion at $y$ by writing $x = y + d$ so every term carries a positive power of $d$ and the valuations can be ordered cleanly.',
+          heading: '1. Write $x = y + (x - y)$ with $v_p(x - y) \\ge 1$ and expand $x^p - y^p$',
+          whyMove: 'Center the expansion at $y$ by writing $x = y + (x - y)$ so every term carries a positive power of $x - y$ and the valuations can be ordered cleanly.',
           lines: [
             {
               math: 'x = y \\implies v_p(x^p - y^p) = +\\infty = v_p(x - y) + 1',
               reason: 'The degenerate case $x = y$ satisfies the identity immediately via $+\\infty = +\\infty + 1$.',
             },
             {
-              math: 'd := x - y \\neq 0,\\; a := v_p(d) \\ge 1 \\implies x^p - y^p = (y + d)^p - y^p = p y^{p-1} d + \\sum_{k=2}^{p-1} \\binom{p}{k} y^{p-k} d^k + d^p',
+              math: 'x \\neq y \\implies x^p - y^p = \\bigl(y + (x - y)\\bigr)^p - y^p = p y^{p-1}(x - y) + \\sum_{k=2}^{p-1} \\binom{p}{k} y^{p-k}(x - y)^k + (x - y)^p',
               reason: 'The $k = 0$ term $y^p$ cancels, leaving $p$ summands indexed by $k = 1, 2, \\dots, p$.',
               highlight: true,
             },
@@ -755,32 +755,32 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Compute $v_p$ of each index block separately so the exact role of $p \\nmid y$, $p \\mid \\binom{p}{k}$, and oddness $p \\ge 3$ stands out.',
           lines: [
             {
-              math: 'k = 1: \\quad p \\nmid y \\implies v_p(p y^{p-1} d) = 1 + (p - 1) \\cdot 0 + a = a + 1',
-              reason: 'Because $p \\nmid y$, the $k = 1$ term has exact valuation $a + 1$.',
+              math: 'k = 1: \\quad p \\nmid y \\implies v_p\\bigl(p y^{p-1}(x - y)\\bigr) = 1 + (p - 1) \\cdot 0 + v_p(x - y) = v_p(x - y) + 1',
+              reason: 'Because $p \\nmid y$, the $k = 1$ term has exact valuation $v_p(x - y) + 1$.',
               highlight: true,
             },
             {
-              math: '2 \\le k \\le p - 1: \\quad p \\mid \\binom{p}{k} \\implies v_p\\!\\left(\\binom{p}{k} y^{p-k} d^k\\right) \\ge 1 + ka \\ge 1 + 2a \\ge a + 2',
-              reason: 'Since $p$ is prime, $p \\mid \\binom{p}{k}$ for $1 \\le k \\le p - 1$, and $a \\ge 1$ forces $1 + 2a \\ge a + 2$.',
+              math: '2 \\le k \\le p - 1: \\quad p \\mid \\binom{p}{k} \\implies v_p\\!\\left(\\binom{p}{k} y^{p-k}(x - y)^k\\right) \\ge 1 + k\\,v_p(x - y) \\ge 1 + 2\\,v_p(x - y) \\ge v_p(x - y) + 2',
+              reason: 'Since $p$ is prime, $p \\mid \\binom{p}{k}$ for $1 \\le k \\le p - 1$, and $v_p(x - y) \\ge 1$ forces $1 + 2\\,v_p(x - y) \\ge v_p(x - y) + 2$.',
             },
             {
-              math: 'k = p: \\quad p \\ge 3,\\; a \\ge 1 \\implies v_p(d^p) = pa \\ge 3a = a + 2a \\ge a + 2',
-              reason: 'Oddness $p \\ge 3$ guarantees that even the final term $d^p$ exceeds $a + 1$ strictly.',
+              math: 'k = p: \\quad p \\ge 3,\\; v_p(x - y) \\ge 1 \\implies v_p\\bigl((x - y)^p\\bigr) = p\\,v_p(x - y) \\ge 3\\,v_p(x - y) \\ge v_p(x - y) + 2',
+              reason: 'Oddness $p \\ge 3$ guarantees that even the final term $(x - y)^p$ exceeds $v_p(x - y) + 1$ strictly.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '3. Invoke the Unique Minimum Principle (Lem 8.4) to lock $v_p(x^p - y^p) = a + 1$',
-          whyMove: 'Apply Lemma 8.4 directly to the $p$ binomial summands now that $k = 1$ attains the strictly unique minimum valuation $a + 1$.',
+          heading: '3. Invoke the Unique Minimum Principle (Lem 8.4) to lock $v_p(x^p - y^p) = v_p(x - y) + 1$',
+          whyMove: 'Apply Lemma 8.4 directly to the $p$ binomial summands now that $k = 1$ attains the strictly unique minimum valuation $v_p(x - y) + 1$.',
           lines: [
             {
-              math: 'v_p(p y^{p-1} d) = a + 1 < a + 2 \\le v_p\\!\\left(\\binom{p}{k} y^{p-k} d^k\\right) \\quad (\\forall\\, 2 \\le k \\le p)',
-              reason: 'Every $k \\ge 2$ term sits strictly above $a + 1$, ruling out any cancellation with the $k = 1$ term.',
+              math: 'v_p\\bigl(p y^{p-1}(x - y)\\bigr) = v_p(x - y) + 1 < v_p(x - y) + 2 \\le v_p\\!\\left(\\binom{p}{k} y^{p-k}(x - y)^k\\right) \\quad (\\forall\\, 2 \\le k \\le p)',
+              reason: 'Every $k \\ge 2$ term sits strictly above $v_p(x - y) + 1$, ruling out any cancellation with the $k = 1$ term.',
             },
             {
-              math: 'v_p(x^p - y^p) = a + 1 = v_p(x - y) + 1',
-              reason: 'Lemma 8.4 fixes the valuation of the entire sum at its unique minimum $a + 1$.',
+              math: 'v_p(x^p - y^p) = v_p(x - y) + 1',
+              reason: 'Lemma 8.4 fixes the valuation of the entire sum at its unique minimum $v_p(x - y) + 1$.',
               highlight: true,
             },
           ],
@@ -792,12 +792,12 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-lem88-divy',
         label: 'Why $p \\nmid y$ is essential:',
         prompt: 'In Step 2, where did the hypothesis $p \\nmid y$ enter, and why does the formula $v_p(x^p - y^p) = v_p(x - y) + 1$ fail when $p$ divides both $x$ and $y$?',
-        answer: 'Step 2 used $v_p(y) = 0$ to compute $v_p(p y^{p-1} d) = 1 + a$. If $p \\mid x$ and $p \\mid y$, then $v_p(y) \\ge 1$ raises $v_p(p y^{p-1} d)$ to at least $p + a$, while $d^p$ has valuation $pa$; for instance $v_3(6^3 - 3^3) = v_3(189) = 3 \\neq v_3(3) + 1 = 2$.',
+        answer: 'Step 2 used $v_p(y) = 0$ to compute $v_p(p y^{p-1}(x - y)) = 1 + v_p(x - y)$. If $p \\mid x$ and $p \\mid y$, then $v_p(y) \\ge 1$ raises $v_p(p y^{p-1}(x - y))$ to at least $p + v_p(x - y)$, while $(x - y)^p$ has valuation $p\\,v_p(x - y)$; for instance $v_3(6^3 - 3^3) = v_3(189) = 3 \\neq v_3(3) + 1 = 2$.',
       },
     ],
     thinkPrompt: {
-      question: 'Think: at $p = 2$, the proof of Lemma 8.8 needs $v_2(d^2) = 2a \\ge a + 2$ to beat the $k = 1$ term $2yd$ of valuation $a + 1$. For which values of $a = v_2(x - y)$ does $2a \\ge a + 2$ hold?',
-      answer: 'Solving $2a \\ge a + 2$ yields $a \\ge 2$, which means $4 \\mid (x - y)$. That single inequality explains why $4 \\mid (x - y)$ restores the clean $+1$ squaring lift in Theorem 8.10(1).',
+      question: 'Think: at $p = 2$, the proof of Lemma 8.8 needs $v_2((x - y)^2) = 2\\,v_2(x - y) \\ge v_2(x - y) + 2$ to beat the $k = 1$ term $2y(x - y)$ of valuation $v_2(x - y) + 1$. For which values of $v_2(x - y)$ does $2\\,v_2(x - y) \\ge v_2(x - y) + 2$ hold?',
+      answer: 'Solving $2\\,v_2(x - y) \\ge v_2(x - y) + 2$ yields $v_2(x - y) \\ge 2$, which means $4 \\mid (x - y)$. That single inequality explains why $4 \\mid (x - y)$ restores the clean $+1$ squaring lift in Theorem 8.10(1).',
     },
   },
 
@@ -926,7 +926,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'x, y, n \\text{ odd} \\implies 2 \\mid (x - y),\\; 2 \\nmid x, y,\\; 2 \\nmid n \\xrightarrow{\\text{Lem 8.7}} v_2(x^n - y^n) = v_2(x - y)',
-              reason: 'Lemma 8.7 applies at $p = 2$ without any restriction beyond $2 \\nmid n$.',
+              reason: 'Lemma 8.7 applies for the prime $2$ without any restriction beyond $2 \\nmid n$.',
             },
             {
               math: 'y \\mapsto -y \\; (n \\text{ odd}) \\implies v_2(x^n + y^n) = v_2\\bigl(x^n - (-y)^n\\bigr) = v_2(x + y)',
@@ -945,7 +945,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'v_2(x^2 - y^2) = v_2(x - y) + v_2(x + y) = v_2(x - y) + 1 \\quad \\text{and} \\quad 4 \\mid (x^2 - y^2)',
-              reason: 'Squaring adds $+1$ to $v_2$ and preserves $4 \\mid (x^{2^t} - y^{2^t})$ for induction on $e = v_2(n)$.',
+              reason: 'Squaring adds $+1$ to $v_2$ and preserves $4 \\mid (x^{2^e} - y^{2^e})$ by induction on $e = v_2(n)$.',
               highlight: true,
             },
             {
@@ -956,7 +956,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '3. Prove Branch (2): reduce any even $n = 2k$ to $(x^2)^k - (y^2)^k$',
+          heading: '3. Prove Branch (2): reduce any even $n$ to $(x^2)^{n/2} - (y^2)^{n/2}$',
           whyMove: 'Square $x$ and $y$ first so $x^2 \\equiv y^2 \\equiv 1 \\pmod{8}$ guarantees $4 \\mid 8 \\mid (x^2 - y^2)$ unconditionally, feeding straight into Branch (1).',
           lines: [
             {
@@ -964,8 +964,8 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Every odd square is $1 \\pmod{8}$, so $(x^2, y^2)$ satisfies the strong hypothesis of Step 2 regardless of $x - y \\bmod 4$.',
             },
             {
-              math: 'n = 2k \\implies v_2(x^n - y^n) = v_2\\!\\left((x^2)^k - (y^2)^k\\right) = v_2(x^2 - y^2) + v_2(k)',
-              reason: 'Applying Step 2 to $(x^2, y^2)$ with exponent $k = n/2$ yields $v_2(x^2 - y^2) + v_2(n) - 1$.',
+              math: '2 \\mid n \\implies v_2(x^n - y^n) = v_2\\!\\left((x^2)^{n/2} - (y^2)^{n/2}\\right) = v_2(x^2 - y^2) + v_2(n/2)',
+              reason: 'Applying Step 2 to $(x^2, y^2)$ with integer exponent $n/2$ yields $v_2(x^2 - y^2) + v_2(n) - 1$.',
             },
             {
               math: 'v_2(x^2 - y^2) + v_2(n) - 1 = v_2(x - y) + v_2(x + y) + v_2(n) - 1',
@@ -976,10 +976,10 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '4. Prove Branch (4): even-$n$ sum trap modulo $4$',
-          whyMove: 'Write $x^n + y^n = (x^k)^2 + (y^k)^2$ as a sum of two odd squares so congruence modulo $4$ fixes $v_2 = 1$ in one line.',
+          whyMove: 'Write $x^n + y^n = (x^{n/2})^2 + (y^{n/2})^2$ as a sum of two odd squares so congruence modulo $4$ fixes $v_2 = 1$ in one line.',
           lines: [
             {
-              math: 'n = 2k,\\; x, y \\text{ odd} \\implies (x^k)^2 \\equiv 1,\\; (y^k)^2 \\equiv 1 \\pmod{4} \\implies x^n + y^n \\equiv 2 \\pmod{4}',
+              math: '2 \\mid n,\\; x, y \\text{ odd} \\implies (x^{n/2})^2 \\equiv 1,\\; (y^{n/2})^2 \\equiv 1 \\pmod{4} \\implies x^n + y^n \\equiv 2 \\pmod{4}',
               reason: 'Adding $1 + 1 \\equiv 2 \\pmod{4}$ shows $2 \\mid (x^n + y^n)$ while $4 \\nmid (x^n + y^n)$.',
             },
             {
@@ -1008,7 +1008,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '8/thm-8.13': {
     intuition: {
       kind: 'basic',
-      text: 'Erdős’s 1932 proof of Bertrand’s Postulate pits the exponential lower bound $\\binom{2n}{n} \\ge \\frac{4^n}{2n}$ against its prime-power factorization. Kummer’s carry bound caps every prime power at $p^{v_p} \\le 2n$, every prime in the middle gap $(\\frac{2}{3}n, n]$ cancels out completely for $n \\ge 3$, and Chebyshev’s bound $\\prod_{p \\le x} p < 4^x$ makes primes up to $\\frac{2}{3}n$ too small for $n \\ge 468$, forcing a prime inside $(n, 2n]$.',
+      text: 'Erdős’s 1932 proof of Bertrand’s Postulate pits the exponential lower bound $\\binom{2n}{n} \\ge \\frac{4^n}{2n}$ against its prime-power factorization. Kummer’s carry bound caps every prime-power factor of $\\binom{2n}{n}$ at $2n$, every prime in the middle gap $(\\frac{2}{3}n, n]$ cancels out completely for $n \\ge 3$, and Chebyshev’s primorial bound $\\prod_{p \\le 2n/3} p < 4^{2n/3}$ makes primes up to $\\frac{2}{3}n$ too small for $n \\ge 468$, forcing a prime inside $(n, 2n]$.',
     },
     statementFlow: {
       label: 'Erdős’s Proof Structure:',
@@ -1027,11 +1027,11 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           title: 'Prime-Power Budget on $\\binom{2n}{n}$ ($n \\ge 3$)',
           highlight: true,
           parts: [
-            { type: 'pill', math: 'p \\le \\sqrt{2n}:\\; p^{v_p} \\le 2n', tone: 'green' },
+            { type: 'pill', math: 'p \\le \\sqrt{2n}:\\; \\text{every } p\\text{-power factor} \\le 2n', tone: 'green' },
             { type: 'connector', text: '·' },
-            { type: 'pill', math: '\\sqrt{2n} < p \\le \\tfrac{2}{3}n:\\; v_p \\le 1', tone: 'gold' },
+            { type: 'pill', math: '\\sqrt{2n} < p \\le \\tfrac{2}{3}n:\\; p^2 \\nmid \\binom{2n}{n}', tone: 'gold' },
             { type: 'connector', text: '·' },
-            { type: 'pill', math: '\\tfrac{2}{3}n < p \\le n:\\; v_p = 0', tone: 'red' },
+            { type: 'pill', math: '\\tfrac{2}{3}n < p \\le n:\\; p \\nmid \\binom{2n}{n}', tone: 'red' },
           ],
         },
         {
@@ -1071,7 +1071,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         {
           pillMath: '163 \\le 200 < 317 < 2(163) = 326 \\le 400 \\implies p = 317 \\in (200, 400]',
           pillTone: 'gold',
-          label: 'picking the largest chain prime $p_i \\le n$ forces the next prime $p_{i+1}$ inside $(n, 2n]$',
+          label: 'picking the largest chain prime $p_k \\le n$ forces the next prime $p_{k+1}$ inside $(n, 2n]$',
         },
       ],
       conclusion: {
@@ -1113,13 +1113,13 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Apply Legendre’s floor difference level by level so each carry bit is $0$ or $1$, capping $p^{v_p} \\le 2n$, and check $p \\in (\\frac{2}{3}n, n]$ where $2 - 2 = 0$ cancels $p$.',
           lines: [
             {
-              math: 'v_p\\!\\binom{2n}{n} = \\sum_{j=1}^{\\lfloor \\log_p(2n) \\rfloor} \\underbrace{\\left(\\left\\lfloor \\frac{2n}{p^j} \\right\\rfloor - 2\\left\\lfloor \\frac{n}{p^j} \\right\\rfloor\\right)}_{\\in \\{0, 1\\}} \\le \\lfloor \\log_p(2n) \\rfloor \\implies p^{v_p\\binom{2n}{n}} \\le 2n',
-              reason: 'Because $0 \\le \\lfloor 2x \\rfloor - 2\\lfloor x \\rfloor \\le 1$, each level contributes at most $1$, so $p^{v_p} \\le p^{\\lfloor \\log_p(2n) \\rfloor} \\le 2n$ and $p > \\sqrt{2n}$ implies $v_p \\le 1$.',
+              math: 'v_p\\!\\binom{2n}{n} = \\sum_{k=1}^{\\lfloor \\log_p(2n) \\rfloor} \\underbrace{\\left(\\left\\lfloor \\frac{2n}{p^k} \\right\\rfloor - 2\\left\\lfloor \\frac{n}{p^k} \\right\\rfloor\\right)}_{\\in \\{0, 1\\}} \\le \\lfloor \\log_p(2n) \\rfloor \\implies p^{v_p\\binom{2n}{n}} \\le 2n',
+              reason: 'Because $0 \\le \\lfloor 2n/p^k \\rfloor - 2\\lfloor n/p^k \\rfloor \\le 1$, each level contributes at most $1$, so $p^{v_p} \\le p^{\\lfloor \\log_p(2n) \\rfloor} \\le 2n$ and $p > \\sqrt{2n}$ implies $v_p \\le 1$.',
               highlight: true,
             },
             {
               math: 'n \\ge 3,\\; \\frac{2}{3}n < p \\le n \\implies p^2 > 2n \\;\\land\\; 2p \\le 2n < 3p \\implies v_p\\!\\binom{2n}{n} = \\left\\lfloor \\frac{2n}{p} \\right\\rfloor - 2\\left\\lfloor \\frac{n}{p} \\right\\rfloor = 2 - 2 = 0',
-              reason: 'Indeed $p^2 > \\frac{4}{9}n^2 > 2n$ for $n \\ge 5$, and $p = 3$ gives $3^2 = 9 > 2n$ for $n = 3, 4$, so only $j = 1$ occurs and cancels cleanly.',
+              reason: 'Indeed $p^2 > \\frac{4}{9}n^2 > 2n$ for $n \\ge 5$, and $p = 3$ gives $3^2 = 9 > 2n$ for $n = 3, 4$, so only $k = 1$ occurs and cancels cleanly.',
               highlight: true,
             },
           ],
@@ -1134,12 +1134,12 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               highlight: true,
             },
             {
-              math: '4^{n/3} < (2n)^{\\sqrt{2n} + 1} \\iff g(u) := \\frac{u^2}{3} - 2(u + 1)\\log_2 u < 0 \\qquad (u := \\sqrt{2n})',
-              reason: 'Taking $\\log_2$ of both sides and substituting $2n = u^2$ turns the contradiction bound into $g(u) < 0$.',
+              math: '4^{n/3} < (2n)^{\\sqrt{2n} + 1} \\iff \\frac{2n}{3} < (\\sqrt{2n} + 1)\\log_2(2n); \\qquad n = 468:\\; 312 > 311.84 \\approx (\\sqrt{936} + 1)\\log_2(936)',
+              reason: 'Taking $\\log_2$ turns the contradiction bound into $\\frac{2n}{3} < (\\sqrt{2n} + 1)\\log_2(2n)$, which already fails at $n = 468$.',
             },
             {
-              math: 'g\'\'(u) = \\frac{2}{3} - \\frac{2(u - 1)}{u^2 \\ln 2} > 0 \\; (u \\ge 5),\\; g\'(30) > 7 > 0,\\; g(\\sqrt{936}) \\approx 0.155 > 0 \\; (\\bot)',
-              reason: 'Since $g$ increases strictly on $[30, \\infty)$ and is already positive at $n = 468$ ($u = \\sqrt{936} \\approx 30.59$), no counterexample exists for $n \\ge 468$.',
+              math: 'n \\ge 468:\\; (\\sqrt{2n+2} - \\sqrt{2n})\\log_2(2n+2) + (\\sqrt{2n}+1)\\log_2\\!\\left(1 + \\frac{1}{n}\\right) < \\frac{1}{2} + \\frac{1}{6} = \\frac{2}{3} \\; (\\bot)',
+              reason: 'With $k := \\lfloor \\sqrt{2n}/2 \\rfloor \\ge 15$, $2n + 2 \\le 4(k + 1)^2 + 1 < 2^k \\le 2^{\\sqrt{2n}/2}$ bounds the first increment below $\\frac{1}{2}$; $(1 + 1/n)^n < 4$ and $12(\\sqrt{2n} + 1) < n$ bound the second below $\\frac{1}{6}$, so $\\frac{2n}{3}$ stays strictly larger for all $n \\ge 468$.',
               highlight: true,
             },
           ],
@@ -1149,12 +1149,12 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Choose a short list of primes where each term is strictly less than twice its predecessor so every window $(n, 2n]$ up to $n = 467$ traps at least one term.',
           lines: [
             {
-              math: '2 < 3 < 5 < 7 < 13 < 23 < 43 < 83 < 163 < 317 < 631 \\qquad (p_{i+1} < 2p_i \\text{ at every step})',
+              math: '2 < 3 < 5 < 7 < 13 < 23 < 43 < 83 < 163 < 317 < 631 \\qquad (p_{k+1} < 2p_k \\text{ at every step})',
               reason: 'Each prime is less than twice the previous prime ($3 < 4, 5 < 6, \\dots, 631 < 634$).',
             },
             {
-              math: 'n = 1 \\Rightarrow p = 2 \\in (1, 2]; \\qquad 2 \\le n \\le 467,\\; p_i := \\max\\{p_k \\le n\\} \\implies n < p_{i+1} < 2p_i \\le 2n',
-              reason: 'Because $p_{10} = 317 \\le 467 < 631 = p_{11}$, every $n \\in [2, 467]$ captures $p_{i+1} \\in (n, 2n]$, completing the proof.',
+              math: 'n = 1 \\Rightarrow p = 2 \\in (1, 2]; \\qquad 2 \\le n \\le 467,\\; p_k \\le n < p_{k+1} \\implies n < p_{k+1} < 2p_k \\le 2n',
+              reason: 'Because $p_{10} = 317 \\le 467 < 631 = p_{11}$, every $n \\in [2, 467]$ captures the next chain prime $p_{k+1} \\in (n, 2n]$, completing the proof.',
               highlight: true,
             },
           ],
@@ -1171,7 +1171,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     ],
     thinkPrompt: {
       question: 'Think: why did Step 2 require $n \\ge 3$ to prove $v_p\\!\\binom{2n}{n} = 0$ on $(\\frac{2}{3}n, n]$? Check $n = 2$ with $p = 2$.',
-      answer: 'At $n = 2$, the prime $p = 2$ lies in $(\\frac{4}{3}, 2]$, yet $p^2 = 4 \\le 2n = 4$ fails $p^2 > 2n$. Although the $j = 1$ level still cancels ($\\lfloor 4/2 \\rfloor - 2\\lfloor 2/2 \\rfloor = 2 - 2 = 0$), the $j = 2$ level adds $\\lfloor 4/4 \\rfloor - 2\\lfloor 2/4 \\rfloor = 1$, giving $v_2\\!\\binom{4}{2} = v_2(6) = 1$.',
+      answer: 'At $n = 2$, the prime $p = 2$ lies in $(\\frac{4}{3}, 2]$, yet $p^2 = 4 \\le 2n = 4$ fails $p^2 > 2n$. Although the $k = 1$ level still cancels ($\\lfloor 4/2 \\rfloor - 2\\lfloor 2/2 \\rfloor = 2 - 2 = 0$), the $k = 2$ level adds $\\lfloor 4/4 \\rfloor - 2\\lfloor 2/4 \\rfloor = 1$, giving $v_2\\!\\binom{4}{2} = v_2(6) = 1$.',
     },
   },
 };

@@ -25,7 +25,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '1. Maximize v₃(2k − 1) over the odd denominators 1, 3, …, 2n − 1',
         whyMove:
-          'Because every denominator in $O_n$ is odd, $v_2$ equals $0$ on every term and detects nothing. Switch to the next prime $p = 3$, maximize $v_3(2k - 1)$ across the denominators, and factor a maximizer as $3^M u$.',
+          'Because every denominator in $O_n$ is odd, $v_2$ equals $0$ on every term and detects nothing. Switch to the next prime $3$, maximize $v_3(2k - 1)$ across the denominators, and factor a maximizer as $3^M u$.',
         lines: [
           {
             math: 'O_n = 1 + \\frac{1}{3} + \\frac{1}{5} + \\dots + \\frac{1}{2n - 1}, \\qquad v_2\\!\\left(\\frac{1}{2k - 1}\\right) = 0 \\quad (1 \\le k \\le n)',
@@ -234,9 +234,9 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       '(a) Let $m$ and $n$ be positive integers. Prove that $m!\\,(n!)^m \\mid (mn)!$. (b) Let $n > 2$ be a composite integer. Prove that not all of the binomial coefficients $\\binom{n}{1}, \\binom{n}{2}, \\dots, \\binom{n}{n-1}$ are divisible by $n$.',
     hint:
-      'In (a), fix a prime $p$ and compare $v_p(m!) + m\\,v_p(n!)$ with $v_p((mn)!)$ by splitting Legendre’s sum at $p^s \\le n < p^{s+1}$. In (b), choose a prime $p \\mid n$ with $p^s \\le n < p^{s+1}$ and test $k = p^{s-1}$ if $n = p^s$ or $k = p^s$ otherwise.',
+      'In (a), fix a prime $p$ and compare $v_p(m!) + m\\,v_p(n!)$ with $v_p((mn)!)$ by splitting Legendre’s sum at the largest power of $p$ not exceeding $n$. In (b), pick a prime $p \\mid n$ and test the largest power of $p$ strictly less than $n$ as the lower index.',
     keyIdea:
-      'In (a), fix a prime $p$ and split Legendre’s sum for $(mn)!$ at $p^s \\le n < p^{s+1}$. In (b), pick a prime $p \\mid n$ with $p^s \\le n < p^{s+1}$ and test $k = p^{s-1}$ when $n = p^s$ versus $k = p^s$ when $n \\neq p^s$.',
+      'In (a), fix a prime $p$ and split Legendre’s sum for $(mn)!$ at $p^s \\le n < p^{s+1}$. In (b), pick a prime $p \\mid n$ with $p^s \\le n < p^{s+1}$ and test $\\binom{n}{p^{s-1}}$ when $n = p^s$ versus $\\binom{n}{p^s}$ when $n \\neq p^s$.',
     steps: [
       {
         label: '1. Part (a): Split Legendre sum for (mn)! at threshold pˢ ≤ n < pˢ⁺¹',
@@ -252,8 +252,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'Define the cutoff $s = \\lfloor \\log_p n \\rfloor$ so all terms with $i > s$ vanish in Legendre’s sum for $v_p(n!)$.',
           },
           {
-            math: '\\sum_{i=1}^\\infty \\left\\lfloor \\frac{mn}{p^i} \\right\\rfloor = \\sum_{i=1}^s \\left\\lfloor m \\cdot \\frac{n}{p^i} \\right\\rfloor + \\sum_{j=1}^\\infty \\left\\lfloor \\frac{m}{p^j} \\cdot \\frac{n}{p^s} \\right\\rfloor \\ge m\\sum_{i=1}^s \\left\\lfloor \\frac{n}{p^i} \\right\\rfloor + \\sum_{j=1}^\\infty \\left\\lfloor \\frac{m}{p^j} \\right\\rfloor \\left\\lfloor \\frac{n}{p^s} \\right\\rfloor',
-            reason: 'Re-index the tail via $i = s + j$ and apply $\\lfloor xy \\rfloor \\ge \\lfloor x \\rfloor \\lfloor y \\rfloor$ for non-negative reals $x, y$.',
+            math: '\\sum_{i=1}^\\infty \\left\\lfloor \\frac{mn}{p^i} \\right\\rfloor = \\sum_{i=1}^s \\left\\lfloor m \\cdot \\frac{n}{p^i} \\right\\rfloor + \\sum_{i=1}^\\infty \\left\\lfloor \\frac{m}{p^i} \\cdot \\frac{n}{p^s} \\right\\rfloor \\ge m\\sum_{i=1}^s \\left\\lfloor \\frac{n}{p^i} \\right\\rfloor + \\sum_{i=1}^\\infty \\left\\lfloor \\frac{m}{p^i} \\right\\rfloor \\left\\lfloor \\frac{n}{p^s} \\right\\rfloor',
+            reason: 'Shift the tail summation index by $s$ and use the inequality that the floor of a product of nonnegative reals is at least the product of their floors.',
           },
           {
             math: 'v_p((mn)!) \\ge m\\,v_p(n!) + \\left\\lfloor \\frac{n}{p^s} \\right\\rfloor v_p(m!) \\ge m\\,v_p(n!) + v_p(m!) \\quad (\\forall p) \\implies m!\\,(n!)^m \\mid (mn)!',
@@ -262,7 +262,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          '\\sum_{i=1}^\\infty \\left\\lfloor \\frac{mn}{p^i} \\right\\rfloor = \\sum_{i=1}^s \\left\\lfloor m \\cdot \\frac{n}{p^i} \\right\\rfloor + \\sum_{j=1}^\\infty \\left\\lfloor \\frac{m}{p^j} \\cdot \\frac{n}{p^s} \\right\\rfloor \\ge m\\sum_{i=1}^s \\left\\lfloor \\frac{n}{p^i} \\right\\rfloor + \\sum_{j=1}^\\infty \\left\\lfloor \\frac{m}{p^j} \\right\\rfloor \\left\\lfloor \\frac{n}{p^s} \\right\\rfloor',
+          '\\sum_{i=1}^\\infty \\left\\lfloor \\frac{mn}{p^i} \\right\\rfloor = \\sum_{i=1}^s \\left\\lfloor m \\cdot \\frac{n}{p^i} \\right\\rfloor + \\sum_{i=1}^\\infty \\left\\lfloor \\frac{m}{p^i} \\cdot \\frac{n}{p^s} \\right\\rfloor \\ge m\\sum_{i=1}^s \\left\\lfloor \\frac{n}{p^i} \\right\\rfloor + \\sum_{i=1}^\\infty \\left\\lfloor \\frac{m}{p^i} \\right\\rfloor \\left\\lfloor \\frac{n}{p^s} \\right\\rfloor',
           '= m\\,v_p(n!) + \\left\\lfloor \\frac{n}{p^s} \\right\\rfloor v_p(m!) \\ge m\\,v_p(n!) + v_p(m!)',
         ],
         note: 'When $p > n$, $v_p(n!) = 0$ and $\\lfloor m/p^i \\rfloor \\le \\lfloor mn/p^i \\rfloor$ holds directly; for $p \\le n$, splitting at $p^s \\le n < p^{s+1}$ gives $\\sum_{i=1}^s \\lfloor n/p^i \\rfloor = v_p(n!)$ (since $p^{s+1} > n$) and $\\lfloor n/p^s \\rfloor \\ge 1$, yielding $m\\,v_p(n!) + v_p(m!)$.',
@@ -271,13 +271,13 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
         chips: [{ text: '$v_p((mn)!) \\ge v_p(m!) + m v_p(n!)$', tone: 'blue', tag: 'split-s' }],
       },
       {
-        label: '2. Part (b) Case 1 (n = pˢ, s ≥ 2): Drop to k = pˢ⁻¹',
+        label: '2. Part (b) Case 1 (n = pˢ, s ≥ 2): Drop to lower index pˢ⁻¹',
         whyMove:
-          'To exhibit one $k \\in \\{1, \\dots, n - 1\\}$ with $n \\nmid \\binom{n}{k}$, pick a prime $p \\mid n$ and set $p^s \\le n < p^{s+1}$. If $n = p^s$ is a pure prime power, $k = p^s$ lies outside $\\{1, \\dots, n - 1\\}$, so drop one notch to $k = p^{s-1}$ and compare $v_p$ against $s = v_p(n)$.',
+          'To exhibit one binomial coefficient in $\\{1, \\dots, n - 1\\}$ not divisible by $n$, pick a prime $p \\mid n$ and set $p^s \\le n < p^{s+1}$. If $n = p^s$ is a pure prime power, $p^s$ lies outside $\\{1, \\dots, n - 1\\}$, so drop one notch to $p^{s-1}$ and compare $v_p$ against $s = v_p(n)$.',
         lines: [
           {
             math: 'p \\mid n \\text{ prime},\\; p^s \\le n < p^{s+1}; \\qquad n = p^s \\text{ composite} \\implies s \\ge 2,\\; 1 \\le p^{s-1} \\le n - 1',
-            reason: 'Because $n > 2$ is composite, $n = p^s$ forces $s \\ge 2$, ensuring $k = p^{s-1}$ is an admissible index.',
+            reason: 'Because $n > 2$ is composite, $n = p^s$ forces $s \\ge 2$, ensuring $p^{s-1}$ is an admissible lower index.',
           },
           {
             math: 'v_p\\!\\binom{p^s}{p^{s-1}} = \\sum_{i=1}^s \\left(\\left\\lfloor \\frac{p^s}{p^i} \\right\\rfloor - \\left\\lfloor \\frac{p^{s-1}}{p^i} \\right\\rfloor - \\left\\lfloor \\frac{p^s - p^{s-1}}{p^i} \\right\\rfloor\\right)',
@@ -289,7 +289,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: 'v_p\\!\\binom{p^s}{p^{s-1}} = 1 < s = v_p(n) \\implies n \\nmid \\binom{n}{p^{s-1}}',
-            reason: 'Since $v_p\\!\\binom{n}{k} < v_p(n)$, Thm 8.2(2) confirms that $n$ cannot divide $\\binom{n}{p^{s-1}}$.',
+            reason: 'Since $v_p\\!\\binom{n}{p^{s-1}} < v_p(n)$, Thm 8.2(2) confirms that $n$ cannot divide $\\binom{n}{p^{s-1}}$.',
             highlight: true,
           },
         ],
@@ -303,13 +303,13 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
         chips: [{ text: '$v_p\\binom{p^s}{p^{s-1}} = 1 < s$', tone: 'green', tag: 'case-ppow' }],
       },
       {
-        label: '3. Part (b) Case 2 (n ≠ pˢ): Choose k = pˢ ∈ {1, …, n − 1}',
+        label: '3. Part (b) Case 2 (n ≠ pˢ): Choose lower index pˢ ∈ {1, …, n − 1}',
         whyMove:
-          'When $n$ is not a pure power of $p$, the largest power $p^s < n$ lies strictly inside $\\{1, \\dots, n - 1\\}$. Setting $k = p^s$ aligns every level $1 \\le i \\le s$ with an integer shift $p^{s-i}$, forcing every Legendre bracket to vanish.',
+          'When $n$ is not a pure power of $p$, the largest power $p^s < n$ lies strictly inside $\\{1, \\dots, n - 1\\}$. Testing $\\binom{n}{p^s}$ aligns every level $1 \\le i \\le s$ with an integer shift $p^{s-i}$, forcing every Legendre bracket to vanish.',
         lines: [
           {
             math: 'n \\neq p^s,\\; p^s \\le n < p^{s+1} \\implies 1 \\le p^s \\le n - 1,\\; \\left\\lfloor \\frac{n}{p^i} \\right\\rfloor = 0 \\quad (i > s)',
-            reason: 'Now $k = p^s$ is valid in $\\{1, \\dots, n - 1\\}$, and Legendre’s sum terminates at $i = s$.',
+            reason: 'Now $p^s$ is an admissible lower index in $\\{1, \\dots, n - 1\\}$, and Legendre’s sum terminates at $i = s$.',
           },
           {
             math: '1 \\le i \\le s \\implies \\left\\lfloor \\frac{n - p^s}{p^i} \\right\\rfloor = \\left\\lfloor \\frac{n}{p^i} - p^{s-i} \\right\\rfloor = \\left\\lfloor \\frac{n}{p^i} \\right\\rfloor - p^{s-i}',
@@ -412,62 +412,62 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     hint:
       'Invoke Theorem 8.6 in both parts: for (a), look at the rightmost nonzero base-$p$ digit of $j$ when adding $j$ and $p^k - j$ to reach $p^k$ (every column from there up to $p^{k-1}$ overflows); for (b), evaluate Kummer’s digit-sum formula on $n + n = 2n$ in base $2$.',
     keyIdea:
-      'Apply Kummer’s Theorem from Thm 8.6: in (a), trace the base-$p$ carries of $j + (p^k - j) = p^k$ starting from the lowest nonzero digit $a = v_p(j)$, and in (b), apply the digit-sum formula with $m = n$ and $p = 2$.',
+      'Apply Kummer’s Theorem from Thm 8.6: in (a), trace the base-$p$ carries of $j + (p^k - j) = p^k$ starting from the lowest nonzero digit at position $v_p(j)$, and in (b), apply the digit-sum formula to $n + n = 2n$ at prime $2$.',
     steps: [
       {
-        label: '1. Part (a): Write j in base p with a = vₚ(j) trailing zeros',
+        label: '1. Part (a): Write j in base p with e = vₚ(j) trailing zeros',
         whyMove:
-          'By Kummer’s Theorem (Thm 8.6), $v_p\\!\\binom{p^k}{j}$ counts base-$p$ carries in $j + (p^k - j) = p^k$. Write $j$ in base $p$ so its trailing zeros expose $a = v_p(j)$ and locate the exact column where the first carry begins.',
+          'By Kummer’s Theorem (Thm 8.6), $v_p\\!\\binom{p^k}{j}$ counts base-$p$ carries in $j + (p^k - j) = p^k$. Write $j$ in base $p$ with digits $j_i$ so its trailing zeros expose $e = v_p(j)$ and locate the exact column where the first carry begins.',
         lines: [
           {
-            math: '1 \\le j \\le p^k - 1 \\implies a := v_p(j) \\in \\{0, 1, \\dots, k - 1\\}',
+            math: '1 \\le j \\le p^k - 1 \\implies e := v_p(j) \\in \\{0, 1, \\dots, k - 1\\}',
             reason: 'Since $j$ is positive and strictly less than $p^k$, its $p$-adic valuation cannot reach $k$.',
           },
           {
-            math: 'j = (c_{k-1} \\dots c_{a+1} c_a \\underbrace{0 \\dots 0}_{a})_p \\qquad (1 \\le c_a \\le p - 1,\\; 0 \\le c_i \\le p - 1)',
-            reason: 'In base $p$, $p^a \\parallel j$ means $j$ ends in $a$ zero digits followed by a nonzero digit $c_a$ at position $a$.',
+            math: 'j = (j_{k-1} \\dots j_{e+1} j_e \\underbrace{0 \\dots 0}_{e})_p \\qquad (1 \\le j_e \\le p - 1,\\; 0 \\le j_i \\le p - 1)',
+            reason: 'In base $p$, $p^e \\parallel j$ means $j$ ends in $e$ zero digits followed by a nonzero digit $j_e$ at position $e$.',
             highlight: true,
           },
         ],
-        math: ['a := v_p(j) \\in \\{0, \\dots, k - 1\\}, \\qquad j = (c_{k-1} \\dots c_a \\underbrace{0 \\dots 0}_{a})_p \\quad (1 \\le c_a \\le p - 1)'],
-        note: 'Because $j + (p^k - j) = p^k = (10\\dots 0)_p$, the digits of $p^k - j$ are uniquely determined position by position.',
+        math: ['e := v_p(j) \\in \\{0, \\dots, k - 1\\}, \\qquad j = (j_{k-1} \\dots j_e \\underbrace{0 \\dots 0}_{e})_p \\quad (1 \\le j_e \\le p - 1)'],
+        note: 'Because $j + (p^k - j) = p^k = (10\\dots 0)_p$, the base-$p$ digits of $p^k - j$ are uniquely determined position by position.',
         tag: 'base-p-j',
-        chips: [{ text: '$a = v_p(j)$ trailing zeros in base $p$', tone: 'blue', tag: 'base-p-j' }],
+        chips: [{ text: '$e = v_p(j)$ trailing zeros in base $p$', tone: 'blue', tag: 'base-p-j' }],
       },
       {
         label: '2. Count exact carries in j + (pᵏ − j) = pᵏ to get k − vₚ(j)',
         whyMove:
-          'Read the base-$p$ digits of $p^k - j$ directly from $j + (p^k - j) = (10\\dots 0)_p$: zero columns below position $a$ stay quiet, position $a$ overflows to $p$, and every higher column up to $k - 1$ absorbs the incoming carry and overflows again.',
+          'Read the base-$p$ digits of $p^k - j$ directly from $j + (p^k - j) = (10\\dots 0)_p$: zero columns below position $e$ stay quiet, position $e$ overflows to $p$, and every higher column up to $k - 1$ absorbs the incoming carry and overflows again.',
         lines: [
           {
-            math: '\\text{Positions } 0 \\le i \\le a - 1: \\quad 0 + 0 = 0 \\quad (\\text{carry } 0)',
-            reason: 'Both $j$ and $p^k - j$ are divisible by $p^a$, so all columns below position $a$ add $0 + 0$ with no carry.',
+            math: '\\text{Positions } 0 \\le i \\le e - 1: \\quad 0 + 0 = 0 \\quad (\\text{carry } 0)',
+            reason: 'Both $j$ and $p^k - j$ are divisible by $p^e$, so all columns below position $e$ add $0 + 0$ with no carry.',
           },
           {
-            math: '\\text{Position } a: \\quad c_a + (p - c_a) = p \\quad (\\text{sum digit } 0,\\; \\text{carry } 1)',
-            reason: 'Since $1 \\le c_a \\le p - 1$ and the target digit of $p^k$ at column $a$ is $0$, the complementary digit is $p - c_a$, triggering a carry.',
+            math: '\\text{Position } e: \\quad j_e + (p - j_e) = p \\quad (\\text{sum digit } 0,\\; \\text{carry } 1)',
+            reason: 'Since $1 \\le j_e \\le p - 1$ and the target digit of $p^k$ at column $e$ is $0$, the complementary digit is $p - j_e$, triggering a carry.',
           },
           {
-            math: '\\text{Positions } a + 1 \\le i \\le k - 1: \\quad c_i + (p - 1 - c_i) + 1 = p \\quad (\\text{sum digit } 0,\\; \\text{carry } 1)',
+            math: '\\text{Positions } e + 1 \\le i \\le k - 1: \\quad j_i + (p - 1 - j_i) + 1 = p \\quad (\\text{sum digit } 0,\\; \\text{carry } 1)',
             reason: 'With incoming carry $1$, each remaining column up to $k - 1$ must sum to $p$ to output $0$, propagating the carry into position $k$.',
           },
           {
-            math: 'v_p\\!\\binom{p^k}{j} = \\#\\{a, a + 1, \\dots, k - 1\\} = k - a = k - v_p(j) \\ge 1',
-            reason: 'Apply Kummer’s Theorem (Thm 8.6): $k - a$ carries occur, proving $v_p\\!\\binom{p^k}{j} = k - v_p(j)$ and $p \\mid \\binom{p^k}{j}$.',
+            math: 'v_p\\!\\binom{p^k}{j} = \\#\\{e, e + 1, \\dots, k - 1\\} = k - e = k - v_p(j) \\ge 1',
+            reason: 'Apply Kummer’s Theorem (Thm 8.6): $k - e$ carries occur, proving $v_p\\!\\binom{p^k}{j} = k - v_p(j)$ and $p \\mid \\binom{p^k}{j}$.',
             highlight: true,
           },
         ],
         math: [
-          '\\text{Pos } 0\\dots a-1: 0 + 0 = 0 \\; (0 \\text{ carries}); \\qquad \\text{Pos } a: c_a + (p - c_a) = p \\; (\\text{carry } 1)',
-          '\\text{Pos } i \\in \\{a+1, \\dots, k-1\\}: c_i + (p - 1 - c_i) + 1 = p \\; (\\text{carry } 1) \\implies v_p\\!\\binom{p^k}{j} = (k - 1) - a + 1 = k - v_p(j)',
+          '\\text{Pos } 0\\dots e-1: 0 + 0 = 0 \\; (0 \\text{ carries}); \\qquad \\text{Pos } e: j_e + (p - j_e) = p \\; (\\text{carry } 1)',
+          '\\text{Pos } i \\in \\{e+1, \\dots, k-1\\}: j_i + (p - 1 - j_i) + 1 = p \\; (\\text{carry } 1) \\implies v_p\\!\\binom{p^k}{j} = (k - 1) - e + 1 = k - v_p(j)',
         ],
-        note: 'Once the first carry occurs at position $a$, it propagates through every position $a, a + 1, \\dots, k - 1$ before reaching position $k$, yielding $k - a = k - v_p(j) \\ge 1$ carries.',
+        note: 'Once the first carry occurs at position $e$, it propagates through every position $e, e + 1, \\dots, k - 1$ before reaching position $k$, yielding $k - e = k - v_p(j) \\ge 1$ carries.',
         isKeyManipulation: true,
         tag: 'cascade-ka',
         chips: [{ text: '$v_p\\binom{p^k}{j} = k - v_p(j)$', tone: 'green', tag: 'cascade-ka' }],
       },
       {
-        label: '3. Part (b): Apply Kummer’s digit-sum formula at m = n, p = 2',
+        label: '3. Part (b): Apply Kummer’s digit-sum formula to n + n at p = 2',
         whyMove:
           'For central binomial coefficients $\\binom{2n}{n}$, Kummer’s digit-sum form simplifies cleanly at $p = 2$ because the denominator $p - 1$ equals $1$ and doubling $n$ leaves the binary digit sum $S_2(2n) = S_2(n)$ unchanged.',
         lines: [
@@ -477,7 +477,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: 'v_2\\!\\binom{2n}{n} = \\frac{S_2(n) + S_2(n) - S_2(2n)}{2 - 1} = 2S_2(n) - S_2(n) = S_2(n)',
-            reason: 'Substitute $m = n$ and $p = 2$ into Kummer’s digit-sum identity (Thm 8.6) to evaluate $v_2\\!\\binom{2n}{n}$ directly.',
+            reason: 'Apply Kummer’s digit-sum identity (Thm 8.6) to $n + n = 2n$ at prime $2$ to evaluate $v_2\\!\\binom{2n}{n}$ directly.',
             highlight: true,
           },
         ],
@@ -524,31 +524,31 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
           {
             label: "2. Pair numerator and denominator factors in C(pᵏ − 1, j − 1)",
             whyMove:
-              "Expand $\\binom{p^k - 1}{j - 1}$ as a product of ratios $(p^k - r)/r$: because $r < p^k$ keeps $v_p(r) < k = v_p(p^k)$, strict ultrametric equality (Thm 8.3) pairs off every factor of $p$ between numerator and denominator.",
+              "Expand $\\binom{p^k - 1}{j - 1}$ as a product of ratios $(p^k - i)/i$: because $i < p^k$ keeps $v_p(i) < k = v_p(p^k)$, strict ultrametric equality (Thm 8.3) pairs off every factor of $p$ between numerator and denominator.",
             lines: [
               {
-                math: "\\binom{p^k - 1}{j - 1} = \\prod_{r=1}^{j-1} \\frac{p^k - r}{r} \\qquad (1 \\le r \\le j - 1 < p^k)",
-                reason: "Match the $r$-th factor $p^k - r$ in the falling factorial numerator against $r$ in $(j - 1)!$.",
+                math: "\\binom{p^k - 1}{j - 1} = \\prod_{i=1}^{j-1} \\frac{p^k - i}{i} \\qquad (1 \\le i \\le j - 1 < p^k)",
+                reason: "Match the $i$-th factor $p^k - i$ in the falling factorial numerator against $i$ in $(j - 1)!$.",
               },
               {
-                math: "1 \\le r < p^k \\implies v_p(r) < k = v_p(p^k) \\xrightarrow{\\text{Thm 8.3}} v_p(p^k - r) = \\min\\bigl(k, v_p(r)\\bigr) = v_p(r)",
-                reason: "Unequal $p$-adic valuations trigger strict ultrametric equality, so numerator and denominator share the same $v_p$ at every $r$.",
+                math: "1 \\le i < p^k \\implies v_p(i) < k = v_p(p^k) \\xrightarrow{\\text{Thm 8.3}} v_p(p^k - i) = \\min\\bigl(k, v_p(i)\\bigr) = v_p(i)",
+                reason: "Unequal $p$-adic valuations trigger strict ultrametric equality, so numerator and denominator share the same $v_p$ at every $i$.",
               },
               {
-                math: "v_p\\!\\binom{p^k - 1}{j - 1} = \\sum_{r=1}^{j-1}\\bigl(v_p(p^k - r) - v_p(r)\\bigr) = 0 \\implies v_p\\!\\binom{p^k}{j} = k - v_p(j)",
+                math: "v_p\\!\\binom{p^k - 1}{j - 1} = \\sum_{i=1}^{j-1}\\bigl(v_p(p^k - i) - v_p(i)\\bigr) = 0 \\implies v_p\\!\\binom{p^k}{j} = k - v_p(j)",
                 reason: "All prime factors $p$ cancel pairwise, leaving $v_p\\!\\binom{p^k - 1}{j - 1} = 0$ and finishing Part (a).",
                 highlight: true,
               },
             ],
             math: [
-              "\\binom{p^k - 1}{j - 1} = \\prod_{r=1}^{j-1} \\frac{p^k - r}{r}, \\qquad v_p(p^k - r) = v_p(r) \\quad (1 \\le r < p^k)",
+              "\\binom{p^k - 1}{j - 1} = \\prod_{i=1}^{j-1} \\frac{p^k - i}{i}, \\qquad v_p(p^k - i) = v_p(i) \\quad (1 \\le i < p^k)",
             ],
-            note: "For every $1 \\le r \\le j - 1 < p^k$, we have $v_p(r) < k = v_p(p^k)$, so the Unique Minimum Principle forces $v_p(p^k - r) = v_p(r)$. Every factor of $p$ cancels term by term, proving $v_p\\!\\binom{p^k - 1}{j - 1} = 0$ and $v_p\\!\\binom{p^k}{j} = k - v_p(j)$.",
+            note: "For every $1 \\le i \\le j - 1 < p^k$, we have $v_p(i) < k = v_p(p^k)$, so the Unique Minimum Principle forces $v_p(p^k - i) = v_p(i)$. Every factor of $p$ cancels term by term, proving $v_p\\!\\binom{p^k - 1}{j - 1} = 0$ and $v_p\\!\\binom{p^k}{j} = k - v_p(j)$.",
             isKeyManipulation: true,
             tag: "we-8.16-alt-2",
             chips: [
               {
-                text: "$v_p(p^k - r) = v_p(r)$ cancels",
+                text: "$v_p(p^k - i) = v_p(i)$ cancels",
                 tone: "gold",
                 tag: "we-8.16-alt-2",
               },
@@ -618,8 +618,8 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
             reason: 'For any even $n \\ge 2$, $n - 1 \\ge 1$ requires $3 \\mid (2^n + 1)$, contradicting $2^n + 1 \\equiv 2 \\pmod{3}$; hence $n$ is odd.',
           },
           {
-            math: 'p = 3 \\text{ odd},\\; 3 \\nmid 2, 1,\\; 3 \\mid (2 + 1),\\; n \\text{ odd} \\xrightarrow{\\text{Thm 8.9(2)}} v_3(2^n + 1) = v_3(2 + 1) + v_3(n) = 1 + v_3(n)',
-            reason: 'Every hypothesis of odd-prime sum LTE holds at $p = 3$, giving the exact $3$-adic valuation $1 + v_3(n)$.',
+            math: '3 \\text{ odd},\\; 3 \\nmid 2, 1,\\; 3 \\mid (2 + 1),\\; n \\text{ odd} \\xrightarrow{\\text{Thm 8.9(2)}} v_3(2^n + 1) = v_3(2 + 1) + v_3(n) = 1 + v_3(n)',
+            reason: 'Every hypothesis of odd-prime sum LTE holds at prime $3$, giving the exact $3$-adic valuation $1 + v_3(n)$.',
           },
           {
             math: '3^{n-1} \\mid (2^n + 1) \\iff n - 1 \\le 1 + v_3(n) \\iff n \\le 2 + v_3(n)',
@@ -667,14 +667,14 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '3. Part (b): Verify preconditions and compute both valuations in 1 line',
         whyMove:
-          'In Part (b), verify every LTE precondition explicitly before writing the formula: check that $p$ is odd, $p$ divides neither base, $p$ divides $x + y$ or $x - y$, and the exponent is odd for the sum case.',
+          'In Part (b), verify every LTE precondition explicitly before writing the formula: check that the prime is odd, divides neither base, divides the base sum or difference, and the exponent is odd for the sum case.',
         lines: [
           {
-            math: 'p = 7 \\text{ odd},\\; 7 \\nmid 3, 4,\\; 7 \\mid (3 + 4),\\; 147 = 3 \\cdot 7^2 \\text{ odd} \\xrightarrow{\\text{Thm 8.9(2)}} v_7(3^{147} + 4^{147}) = v_7(7) + v_7(147) = 1 + 2 = 3',
-            reason: 'All odd-prime sum LTE hypotheses hold at $p = 7$, and factoring $147 = 3 \\cdot 7^2$ gives $v_7(147) = 2$.',
+            math: '7 \\text{ odd},\\; 7 \\nmid 3, 4,\\; 7 \\mid (3 + 4),\\; 147 = 3 \\cdot 7^2 \\text{ odd} \\xrightarrow{\\text{Thm 8.9(2)}} v_7(3^{147} + 4^{147}) = v_7(7) + v_7(147) = 1 + 2 = 3',
+            reason: 'All odd-prime sum LTE hypotheses hold at prime $7$, and factoring $147 = 3 \\cdot 7^2$ gives $v_7(147) = 2$.',
           },
           {
-            math: 'p = 3 \\text{ odd},\\; 3 \\nmid 10, 1,\\; 3 \\mid (10 - 1) \\xrightarrow{\\text{Thm 8.9(1)}} v_3(10^{3^k} - 1) = v_3(9) + v_3(3^k) = 2 + k \\quad (\\forall k \\ge 0)',
+            math: '3 \\text{ odd},\\; 3 \\nmid 10, 1,\\; 3 \\mid (10 - 1) \\xrightarrow{\\text{Thm 8.9(1)}} v_3(10^{3^k} - 1) = v_3(9) + v_3(3^k) = 2 + k \\quad (\\forall k \\ge 0)',
             reason: 'Difference LTE applies for every $k \\ge 0$ regardless of exponent parity, yielding $2 + k$ (check $k = 0$: $v_3(9) = 2$).',
             highlight: true,
           },
@@ -816,7 +816,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '1. Case 1 (x odd): Odd-n branch of Thm 8.10 forces y = 1',
         whyMove:
-          'Rewrite $3^x - 2^y = 1$ as $3^x - 1^x = 2^y$ so $y = v_2(3^x - 1^x)$. At $p = 2$, Thm 8.10 branches on the parity of the exponent $x$ because $4 \\nmid (3 - 1)$, so treat odd $x$ first where no lifting can occur.',
+          'Rewrite $3^x - 2^y = 1$ as $3^x - 1^x = 2^y$ so $y = v_2(3^x - 1^x)$. For prime $2$, Thm 8.10 branches on the parity of the exponent $x$ because $4 \\nmid (3 - 1)$, so treat odd $x$ first where no lifting can occur.',
         lines: [
           {
             math: '3^x - 1^x = 2^y \\implies y = v_2(3^x - 1^x) \\qquad (2 \\nmid 3,\\; 2 \\nmid 1)',
@@ -840,11 +840,11 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
       {
         label: '2. Case 2 (x even): General even-n p = 2 LTE gives y = 2 + v₂(x)',
         whyMove:
-          'When $x$ is even, check whether $4 \\mid (3 - 1)$ before lifting: because $3 - 1 = 2$ is not divisible by $4$, you must use the general even-$n$ $p = 2$ LTE formula (Thm 8.10(2)) including $v_2(3 + 1) - 1$.',
+          'When $x$ is even, check whether $4 \\mid (3 - 1)$ before lifting: because $3 - 1 = 2$ is not divisible by $4$, you must use the general even-exponent LTE formula for prime $2$ (Thm 8.10(2)) including $v_2(3 + 1) - 1$.',
         lines: [
           {
             math: 'x \\text{ even},\\; 2 \\nmid 3, 1,\\; 4 \\nmid (3 - 1) \\xrightarrow{\\text{Thm 8.10(2)}} y = v_2(3 - 1) + v_2(3 + 1) + v_2(x) - 1',
-            reason: 'Apply the general even-$n$ formula of $p = 2$ LTE because the strong condition $4 \\mid (3 - 1)$ fails here.',
+            reason: 'Apply the general even-exponent formula of Thm 8.10 because the strong condition $4 \\mid (3 - 1)$ fails here.',
           },
           {
             math: 'y = v_2(2) + v_2(4) + v_2(x) - 1 = 1 + 2 + v_2(x) - 1 = 2 + v_2(x)',
@@ -965,14 +965,14 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
     statement:
       'Find all triples $(x, y, z)$ of positive integers satisfying $3^x - 1 = 2^y \\cdot 5^z$.',
     hint:
-      'Reduce $3^x - 1 = 2^y 5^z$ modulo $5$ first to force $4 \\mid x$, which already introduces both $2$ and $5$ via $3^4 - 1 = 80$. Then test $x = 4m \\ge 8$ using Theorem 8.11 (or double LTE at $p = 2$ and $p = 5$).',
+      'Reduce $3^x - 1 = 2^y 5^z$ modulo $5$ first to force $4 \\mid x$, which already introduces both $2$ and $5$ via $3^4 - 1 = 80$. Then test $x \\ge 8$ using Theorem 8.11 (or double LTE at primes $2$ and $5$).',
     keyIdea:
-      'Reduce modulo $5$ first to force $4 \\mid x$ (so $3^4 - 1 = 80 = 2^4 \\cdot 5$ already supplies both primes $2$ and $5$). Then rule out $x = 4m \\ge 8$ either via Zsigmondy’s Theorem (Thm 8.11) or via a self-contained double-LTE bound at $p = 2$ and $p = 5$.',
+      'Reduce modulo $5$ first to force $4 \\mid x$ (so $3^4 - 1 = 80 = 2^4 \\cdot 5$ already supplies both primes $2$ and $5$). Then rule out $x \\ge 8$ either via Zsigmondy’s Theorem (Thm 8.11) or via a self-contained double-LTE bound at primes $2$ and $5$.',
     steps: [
       {
         label: '1. Order lock modulo 5 forces 4 | x and yields m = 1 solution (4, 4, 1)',
         whyMove:
-          'Whenever an exponential equation restricts $a^x - 1$ to a fixed set of primes, start by reducing modulo each odd prime on the right-hand side: here $5 \\mid (3^x - 1)$ forces $\\operatorname{ord}_5(3) = 4 \\mid x$ and produces the base solution at $m = 1$.',
+          'Whenever an exponential equation restricts $3^x - 1$ to a fixed set of primes, start by reducing modulo each odd prime on the right-hand side: here $5 \\mid (3^x - 1)$ forces $\\operatorname{ord}_5(3) = 4 \\mid x$ and produces the base solution at $m = 1$.',
         lines: [
           {
             math: 'z \\ge 1 \\implies 5 \\mid (3^x - 1) \\iff 3^x \\equiv 1 \\pmod{5}',
@@ -1000,12 +1000,12 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
           'Because $3^1 - 1 = 2$ and $3^4 - 1 = 80$ already account for both allowed primes $2$ and $5$, apply Zsigmondy’s Theorem (Thm 8.11(1)) to $3^x - 1^x$ for $x = 4m \\ge 8$ after checking its two difference-form exceptions.',
         lines: [
           {
-            math: 'a = 3 > b = 1,\\; \\gcd(3, 1) = 1,\\; x = 4m \\ge 8',
+            math: '3 > 1,\\; \\gcd(3, 1) = 1,\\; x = 4m \\ge 8',
             reason: 'Verify the coprimality and size hypotheses of Zsigmondy’s Difference Form (Thm 8.11(1)).',
           },
           {
             math: '(3, 1, x) \\neq (2, 1, 6) \\quad \\text{and} \\quad x \\ge 8 \\neq 2',
-            reason: 'Check both difference-form Zsigmondy exceptions explicitly: neither $(2, 1, 6)$ nor $n = 2$ with $a + b = 2^k$ occurs.',
+            reason: 'Check both difference-form Zsigmondy exceptions explicitly: bases $(3, 1)$ and exponent $x \\ge 8$ avoid both $(2, 1, 6)$ and exponent $2$.',
           },
           {
             math: '\\xrightarrow{\\text{Thm 8.11(1)}} \\exists\\text{ prime } p \\mid (3^x - 1) \\text{ such that } p \\nmid (3^k - 1) \\quad (\\forall 1 \\le k < x)',
@@ -1071,17 +1071,17 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
               'Because $5 \\nmid (3 - 1) = 2$, odd-prime LTE cannot touch $3^x - 1$ directly; bundle $3^4 = 81$ so $5 \\mid (81 - 1) = 80$, which satisfies every hypothesis of Thm 8.9(1).',
             lines: [
               {
-                math: '3^{4m} - 1 = 81^m - 1^m, \\qquad p = 5 \\text{ odd},\\; 5 \\nmid 81, 1,\\; 5 \\mid (81 - 1) = 80',
-                reason: 'Regroup by the order $d = 4$ so the base difference $81 - 1 = 80$ becomes divisible by $5$.',
+                math: '3^{4m} - 1 = 81^m - 1^m, \\qquad 5 \\text{ odd},\\; 5 \\nmid 81, 1,\\; 5 \\mid (81 - 1) = 80',
+                reason: 'Regroup by the order $\\operatorname{ord}_5(3) = 4$ so the base difference $81 - 1 = 80$ becomes divisible by $5$.',
               },
               {
                 math: '\\xrightarrow{\\text{Thm 8.9(1)}} z = v_5(81^m - 1^m) = v_5(80) + v_5(m) = 1 + v_5(m)',
-                reason: 'Apply odd-prime difference LTE at $p = 5$ with $v_5(80) = 1$ to pin $z = 1 + v_5(m)$.',
+                reason: 'Apply odd-prime difference LTE at prime $5$ with $v_5(80) = 1$ to pin $z = 1 + v_5(m)$.',
                 highlight: true,
               },
             ],
             math: ['5 \\mid 81 - 1,\\; 5 \\nmid 81, 1 \\xrightarrow{\\text{Thm 8.9(1)}} z = v_5(81^m - 1) = v_5(80) + v_5(m) = 1 + v_5(m)'],
-            note: 'Regrouping by $d = \\operatorname{ord}_5(3) = 4$ ensures $5 \\mid (81 - 1)$ so odd-prime LTE applies directly.',
+            note: 'Regrouping by $\\operatorname{ord}_5(3) = 4$ ensures $5 \\mid (81 - 1)$ so odd-prime LTE applies directly.',
             isKeyManipulation: true,
             tag: 'alt-v5',
           },

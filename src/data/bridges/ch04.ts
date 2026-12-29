@@ -132,7 +132,7 @@ export const CH04_BRIDGES: ProofItemData[] = [
     priority: 'essential',
     source: 'Foundation Bridge · Before Thm 4.7 & Thm 4.8',
     statement:
-      'The Chinese Remainder Theorem (Theorem 4.7) guarantees a unique solution modulo $m_1 m_2 \\cdots m_k$ whenever the moduli are pairwise coprime. In practice, most systems are solved faster by sequential substitution or by constructing coordinate idempotents than by memorizing a general summation formula.',
+      'For any simultaneous system $x \\equiv a_i \\pmod{m_i}$ ($1 \\le i \\le k$) with pairwise coprime moduli, the Chinese Remainder Theorem (Theorem 4.7) guarantees a unique solution modulo $m_1 m_2 \\cdots m_k$. In practice, most systems are solved faster by sequential substitution or by constructing coordinate idempotents than by memorizing a general summation formula.',
     keyIdea:
       'Rewrite the first congruence $x \\equiv a_1 \\pmod{m_1}$ as $x = m_1 t + a_1$ and substitute into the next congruence. Each step reduces two simultaneous congruences to a single linear congruence in $t$.',
     whyItWorks:
@@ -151,15 +151,15 @@ export const CH04_BRIDGES: ProofItemData[] = [
             reason: 'Shift $1$ by $+14$ so $5$ divides the right side cleanly, then cancel $5$ (coprime to $7$).',
           },
           {
-            math: 't = 7k + 3 \\implies x = 5(7k + 3) + 2 = 35k + 17 \\implies x \\equiv 17 \\pmod{35}',
-            reason: 'Verify both congruences: $17 = 3(5) + 2$ and $17 = 2(7) + 3$.',
+            math: 't \\equiv 3 \\pmod{7} \\implies x = 5t + 2 \\equiv 5(3) + 2 = 17 \\pmod{35}',
+            reason: 'Shifting $t$ by a multiple of $7$ shifts $5t + 2$ by a multiple of $35$; verify $17 = 3(5) + 2 = 2(7) + 3$.',
             highlight: true,
           },
         ],
         math: [
           'x \\equiv 2 \\pmod{5},\\; x \\equiv 3 \\pmod{7} \\implies x = 5t + 2 \\equiv 3 \\pmod{7} \\implies 5t \\equiv 1 \\equiv 15 \\pmod{7} \\implies t \\equiv 3 \\pmod{7}',
         ],
-        note: 'Writing $t = 7k + 3$ and substituting back into $x = 5t + 2$ yields $x = 5(7k + 3) + 2 = 35k + 17$, so $x \\equiv 17 \\pmod{35}$. Direct substitution checks both congruences: $17 = 3 \\cdot 5 + 2$ and $17 = 2 \\cdot 7 + 3$.',
+        note: 'Because shifting $t$ by any multiple of $7$ shifts $x = 5t + 2$ by a multiple of $35$, substituting $t \\equiv 3 \\pmod{7}$ yields $x \\equiv 5(3) + 2 = 17 \\pmod{35}$. Direct substitution checks both congruences: $17 = 3 \\cdot 5 + 2$ and $17 = 2 \\cdot 7 + 3$.',
         isKeyManipulation: true,
         tag: 'b41-sub',
         chips: [{ text: '$x = 5t + 2 \\implies x \\equiv 17 \\pmod{35}$', tone: 'blue', tag: 'b41-sub' }],
@@ -192,10 +192,10 @@ export const CH04_BRIDGES: ProofItemData[] = [
       },
       {
         label: '3. Common Remainder or Common Deficit Shortcut',
-        whyMove: 'Before computing any inverses, scan the remainders for a constant shift $x \\equiv c$ (or common deficit $m_i - c \\equiv -c$) that collapses every congruence into one LCM divisibility.',
+        whyMove: 'Before computing any inverses, scan the remainders for a constant shift $x \\equiv a$ (or common deficit $m_i - a \\equiv -a$) that collapses every congruence into one LCM divisibility.',
         lines: [
           {
-            math: '\\forall i,\\; x \\equiv c \\pmod{m_i} \\iff \\forall i,\\; m_i \\mid (x - c) \\iff \\operatorname{lcm}(m_1, \\dots, m_k) \\mid (x - c)',
+            math: '\\forall i,\\; x \\equiv a \\pmod{m_i} \\iff \\forall i,\\; m_i \\mid (x - a) \\iff \\operatorname{lcm}(m_1, \\dots, m_k) \\mid (x - a)',
             reason: 'A number divisible by every $m_i$ is divisible by their least common multiple.',
           },
           {
@@ -207,18 +207,18 @@ export const CH04_BRIDGES: ProofItemData[] = [
         math: [
           'x \\equiv -1 \\pmod{5},\\; x \\equiv -1 \\pmod{7},\\; x \\equiv -1 \\pmod{9} \\implies x \\equiv -1 \\pmod{315} \\quad \\bigl(\\operatorname{lcm}(5, 7, 9) = 315\\bigr)',
         ],
-        note: 'Before running substitutions, check whether all remainders equal a common constant $c$ or share a common deficit $m_i - c \\equiv -c \\pmod{m_i}$. Whenever $m_i \\mid (x - c)$ holds for every $i$, the system collapses to $x \\equiv c \\pmod{\\operatorname{lcm}(m_1, \\dots, m_k)}$.',
+        note: 'Before running substitutions, check whether all remainders equal a common constant $a$ or share a common deficit $m_i - a \\equiv -a \\pmod{m_i}$. Whenever $m_i \\mid (x - a)$ holds for every $i$, the system collapses to $x \\equiv a \\pmod{\\operatorname{lcm}(m_1, \\dots, m_k)}$.',
         isKeyManipulation: true,
         tag: 'b41-same',
         chips: [{ text: 'Constant residue $\\implies \\bmod \\operatorname{lcm}$', tone: 'violet', tag: 'b41-same' }],
       },
       {
         label: '4. Compatibility Check for Non-Coprime Moduli',
-        whyMove: 'Whenever moduli share a common divisor $g = \\gcd(m, n) > 1$, test $a \\equiv b \\pmod{g}$ first so you catch impossible systems early and solve compatible ones modulo $\\operatorname{lcm}(m, n)$.',
+        whyMove: 'Whenever two moduli share a common divisor $\\gcd(m_1, m_2) > 1$, test $a_1 \\equiv a_2 \\pmod{\\gcd(m_1, m_2)}$ first so you catch impossible systems early and solve compatible ones modulo $\\operatorname{lcm}(m_1, m_2)$.',
         lines: [
           {
-            math: '\\bigl(x \\equiv a \\pmod{m},\\; x \\equiv b \\pmod{n}\\bigr) \\text{ solvable} \\iff \\gcd(m, n) \\mid (a - b)',
-            reason: 'Both congruences must induce the exact same residue modulo $g = \\gcd(m, n)$.',
+            math: '\\bigl(x \\equiv a_1 \\pmod{m_1},\\; x \\equiv a_2 \\pmod{m_2}\\bigr) \\text{ solvable} \\iff \\gcd(m_1, m_2) \\mid (a_1 - a_2)',
+            reason: 'Both congruences must induce the exact same residue modulo $\\gcd(m_1, m_2)$.',
             highlight: true,
           },
           {
@@ -231,11 +231,11 @@ export const CH04_BRIDGES: ProofItemData[] = [
           },
         ],
         math: [
-          'x \\equiv a \\pmod{m},\\; x \\equiv b \\pmod{n} \\text{ solvable} \\iff \\gcd(m, n) \\mid (a - b)',
+          'x \\equiv a_1 \\pmod{m_1},\\; x \\equiv a_2 \\pmod{m_2} \\text{ solvable} \\iff \\gcd(m_1, m_2) \\mid (a_1 - a_2)',
         ],
-        note: 'When $m$ and $n$ share a factor $g = \\gcd(m, n)$, such as $m = 6$ and $n = 9$ with $g = 3$, both congruences must agree modulo $g$. If $a \\not\\equiv b \\pmod{g}$, no solution exists.\n\nWhen every pair of congruences agrees modulo their pairwise GCD, splitting into coprime prime powers, such as modulo $2$ and modulo $9$, gives a unique solution modulo $\\operatorname{lcm}(m, n)$.',
+        note: 'When $m_1$ and $m_2$ share a factor $\\gcd(m_1, m_2) > 1$, such as $m_1 = 6$ and $m_2 = 9$ with $\\gcd(6, 9) = 3$, both congruences must agree modulo that GCD. If $a_1 \\not\\equiv a_2 \\pmod{\\gcd(m_1, m_2)}$, no solution exists.\n\nWhen every pair of congruences agrees modulo their pairwise GCD, splitting into coprime prime powers, such as modulo $2$ and modulo $9$, gives a unique solution modulo $\\operatorname{lcm}(m_1, m_2)$.',
         tag: 'b41-noncop',
-        chips: [{ text: 'Check $\\gcd(m, n) \\mid (a - b)$', tone: 'green', tag: 'b41-noncop' }],
+        chips: [{ text: 'Check $\\gcd(m_1, m_2) \\mid (a_1 - a_2)$', tone: 'green', tag: 'b41-noncop' }],
       },
     ],
     takeaway:

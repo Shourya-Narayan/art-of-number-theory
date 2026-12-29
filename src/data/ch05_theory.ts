@@ -19,24 +19,24 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be a prime and let $a \\in \\mathbb{Z}$. (a) If $p \\nmid a$, then $a^{p-1} \\equiv 1 \\pmod{p}$. (b) In full generality (for every integer $a \\in \\mathbb{Z}$, whether or not $p \\mid a$), $a^p \\equiv a \\pmod{p}$.',
     keyIdea:
-      'Multiply the nonzero residues $R = \\{1, 2, \\dots, p - 1\\}$ by $a$: because $p \\nmid a$, $aR$ permutes $R$ modulo $p$ (Lemma 4.9(2)), so taking products and cancelling $(p - 1)!$ yields $a^{p-1} \\equiv 1 \\pmod{p}$.',
+      'Multiply the nonzero residues $1, 2, \\dots, p - 1$ by $a$: because $p \\nmid a$, the scaled list $a, 2a, \\dots, (p - 1)a$ permutes $1, 2, \\dots, p - 1$ modulo $p$ (Lemma 4.9(2)), so taking products and cancelling $(p - 1)!$ yields $a^{p-1} \\equiv 1 \\pmod{p}$.',
     whyItWorks:
       'Because $p$ is prime and $p \\nmid a$, multiplication by $a$ bijects the $p - 1$ nonzero residue classes modulo $p$ onto themselves.\n\nTaking the product of all classes before and after scaling pulls out a factor of $a^{p-1}$ while leaving $(p - 1)!$ unchanged. Cancelling $(p - 1)!$ then leaves $a^{p-1} \\equiv 1 \\pmod{p}$.',
     steps: [
       {
-        label: '1. Form the Scaled Residue Set S = aR',
-        math: ['S = \\{a,\\; 2a,\\; 3a,\\; \\dots,\\; (p - 1)a\\}'],
-        note: 'Assume $p \\nmid a$. No element of $S$ is divisible by $p$: if $p \\mid ka$ ($1 \\le k \\le p - 1$), Euclid’s Lemma (Lemma 2.6) forces $p \\mid k$, impossible.',
+        label: '1. Form the Scaled Nonzero Multiples',
+        math: ['\\{a,\\; 2a,\\; 3a,\\; \\dots,\\; (p - 1)a\\}'],
+        note: 'Assume $p \\nmid a$. None of these multiples is divisible by $p$: if $p \\mid ka$ ($1 \\le k \\le p - 1$), Euclid’s Lemma (Lemma 2.6) forces $p \\mid k$, impossible.',
         tag: 'set',
-        chips: [{ text: '$S = aR$', tone: 'blue', tag: 'set' }],
+        chips: [{ text: 'Multiples $ka$ ($1 \\le k < p$)', tone: 'blue', tag: 'set' }],
       },
       {
-        label: '2. Prove S Permutes {1, 2, …, p − 1} (mod p)',
-        math: ['ja \\equiv ka \\pmod{p} \\implies p \\mid (k - j)a \\implies p \\mid (k - j) \\implies j = k'],
-        note: 'Since $p \\nmid a$, Lemma 2.6 converts $p \\mid (k - j)a$ to $p \\mid (k - j)$, and $|k - j| < p$ forces $j = k$. Thus the $p - 1$ elements of $S$ are pairwise incongruent and nonzero modulo $p$, so their least positive residues $\\{x \\bmod p : x \\in S\\}$ equal $\\{1, 2, \\dots, p - 1\\}$ in some permuted order (Lemma 4.9(2)).',
+        label: '2. Prove the Multiples Permute {1, 2, …, p − 1} (mod p)',
+        math: ['k_1 a \\equiv k_2 a \\pmod{p} \\implies p \\mid (k_1 - k_2)a \\implies p \\mid (k_1 - k_2) \\implies k_1 = k_2'],
+        note: 'Since $p \\nmid a$, Lemma 2.6 converts $p \\mid (k_1 - k_2)a$ to $p \\mid (k_1 - k_2)$, and $|k_1 - k_2| < p$ forces $k_1 = k_2$. Thus the $p - 1$ multiples $a, 2a, \\dots, (p - 1)a$ are pairwise incongruent and nonzero modulo $p$, permuting $\\{1, 2, \\dots, p - 1\\}$ modulo $p$ (Lemma 4.9(2)).',
         isKeyManipulation: true,
         tag: 'perm',
-        chips: [{ text: '$aR \\equiv R \\pmod{p}$', tone: 'gold', tag: 'perm' }],
+        chips: [{ text: 'Permutes $1, \\dots, p - 1$ mod $p$', tone: 'gold', tag: 'perm' }],
       },
       {
         label: '3. Multiply All Elements and Cancel (p − 1)!',
@@ -44,7 +44,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           'a \\cdot (2a) \\cdots ((p - 1)a) \\equiv 1 \\cdot 2 \\cdots (p - 1) \\pmod{p}',
           '(p - 1)!\\,a^{p-1} \\equiv (p - 1)! \\pmod{p} \\implies a^{p-1} \\equiv 1 \\pmod{p}',
         ],
-        note: 'Multiplying the $p - 1$ elements of $S$ yields $(p - 1)!\\,a^{p-1} \\equiv (p - 1)! \\pmod{p}$. Since $p$ is prime and every factor in $(p - 1)!$ is smaller than $p$, Lemma 1.16(a) gives $\\gcd((p - 1)!, p) = 1$.\n\nModular Cancellation from Theorem 4.3 therefore cancels $(p - 1)!$ and proves part (a).',
+        note: 'Multiplying the $p - 1$ scaled multiples yields $(p - 1)!\\,a^{p-1} \\equiv (p - 1)! \\pmod{p}$. Since $p$ is prime and every factor in $(p - 1)!$ is smaller than $p$, Lemma 1.16(a) gives $\\gcd((p - 1)!, p) = 1$.\n\nModular Cancellation from Theorem 4.3 therefore cancels $(p - 1)!$ and proves part (a).',
         tag: 'cancel',
         chips: [
           { text: '$a^{p-1} \\equiv 1 \\pmod{p}$', tone: 'green', tag: 'cancel' },
@@ -209,11 +209,11 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Infinitely Many Base-2 Pseudoprimes via Mersenne Lift',
-        math: ['n \\mid (2^n - 2) = M_n - 1 \\implies 2^{M_n - 1} \\equiv 1 \\pmod{2^n - 1}, \\qquad M_n = 2^n - 1'],
-        note: 'If $n$ is an odd base-$2$ pseudoprime with proper divisor $1 < d < n$, then $1 < 2^d - 1 < M_n$ and $(2^d - 1) \\mid (2^n - 1)$ make $M_n$ odd composite, while $2^n \\equiv 1 \\pmod{M_n}$ and $n \\mid (2^n - 2) = M_n - 1$ give $2^{M_n - 1} = (2^n)^{(M_n - 1)/n} \\equiv 1 \\pmod{M_n}$.',
+        math: ['n \\mid (2^n - 2) \\implies 2^{(2^n - 1) - 1} \\equiv 1 \\pmod{2^n - 1}'],
+        note: 'If $n$ is an odd base-$2$ pseudoprime with proper divisor $1 < d < n$, then $1 < 2^d - 1 < 2^n - 1$ and $(2^d - 1) \\mid (2^n - 1)$ make $2^n - 1$ odd composite, while $2^n \\equiv 1 \\pmod{2^n - 1}$ and $n \\mid (2^n - 2)$ give $2^{(2^n - 1) - 1} = (2^n)^{(2^n - 2)/n} \\equiv 1 \\pmod{2^n - 1}$.',
         isKeyManipulation: true,
         tag: 'mersenne',
-        chips: [{ text: '$M_n = 2^n - 1$ is base-2 psp', tone: 'gold', tag: 'mersenne' }],
+        chips: [{ text: '$2^n - 1$ is base-2 psp', tone: 'gold', tag: 'mersenne' }],
       },
       {
         label: '3. Absolute Pseudoprimes (Carmichael Numbers): n = 561',
@@ -250,50 +250,50 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Sufficiency (⇐): Lift FLT Across Distinct Primes via CRT',
-        whyMove: 'Because $n = p_1 \\cdots p_r$ is square-free, its prime divisors are pairwise coprime; check $a^{n-1} \\equiv 1$ at each $p_i$ via Fermat’s Little Theorem and glue them with CRT.',
+        whyMove: 'Because $n$ is square-free, its prime divisors are pairwise coprime; check $a^{n-1} \\equiv 1$ at each prime $p \\mid n$ via Fermat’s Little Theorem and glue them with CRT.',
         lines: [
           {
-            math: 'n = p_1 p_2 \\cdots p_r \\; (p_i \\text{ distinct}), \\qquad \\gcd(a, n) = 1 \\implies \\forall i,\\; p_i \\nmid a',
-            reason: 'Any base coprime to $n$ is coprime to each individual prime factor $p_i$.',
+            math: 'n \\text{ square-free},\\; \\gcd(a, n) = 1 \\implies \\forall\\, p \\mid n,\\; p \\nmid a',
+            reason: 'Any base coprime to $n$ is coprime to each individual prime factor $p \\mid n$.',
           },
           {
-            math: 'n - 1 = k_i(p_i - 1) \\xrightarrow{\\text{Thm 5.1(a)}} a^{n-1} = (a^{p_i - 1})^{k_i} \\equiv 1^{k_i} = 1 \\pmod{p_i}',
-            reason: 'Condition (2) supplies the integer quotient $k_i$ turning $a^{n-1}$ into a power of $a^{p_i - 1} \\equiv 1 \\pmod{p_i}$.',
+            math: '(p - 1) \\mid (n - 1) \\xrightarrow{\\text{Thm 5.1(a)}} a^{n-1} = \\bigl(a^{p-1}\\bigr)^{(n-1)/(p-1)} \\equiv 1 \\pmod{p}',
+            reason: 'Condition (2) makes $(n - 1)/(p - 1)$ an integer, turning $a^{n-1}$ into a power of $a^{p-1} \\equiv 1 \\pmod{p}$.',
           },
           {
-            math: '\\forall i,\\; a^{n-1} \\equiv 1 \\pmod{p_i} \\xrightarrow{\\text{Thm 4.7}} a^{n-1} \\equiv 1 \\pmod{n}',
-            reason: 'Pairwise coprime primes merge via CRT into $a^{n-1} \\equiv 1 \\pmod{n}$ for every coprime $a$, proving $n$ is Carmichael.',
+            math: '\\forall\\, p \\mid n,\\; a^{n-1} \\equiv 1 \\pmod{p} \\xrightarrow{\\text{Thm 4.7}} a^{n-1} \\equiv 1 \\pmod{n}',
+            reason: 'Pairwise coprime prime factors merge via CRT into $a^{n-1} \\equiv 1 \\pmod{n}$ for every coprime $a$, proving $n$ is Carmichael.',
             highlight: true,
           },
         ],
-        math: ['n - 1 = k_i(p_i - 1) \\implies a^{n-1} = (a^{p_i - 1})^{k_i} \\equiv 1 \\pmod{p_i} \\implies a^{n-1} \\equiv 1 \\pmod{n}'],
-        note: 'When $n = p_1 \\cdots p_r$ is square-free and $\\gcd(a, n) = 1$, Theorem 5.1(a) gives $a^{p_i - 1} \\equiv 1 \\pmod{p_i}$ for each $i$, and Theorem 4.7 merges them modulo $n$.',
+        math: ['(p - 1) \\mid (n - 1) \\implies a^{n-1} = \\bigl(a^{p-1}\\bigr)^{(n-1)/(p-1)} \\equiv 1 \\pmod{p} \\implies a^{n-1} \\equiv 1 \\pmod{n}'],
+        note: 'When $n$ is square-free and $\\gcd(a, n) = 1$, Theorem 5.1(a) gives $a^{p-1} \\equiv 1 \\pmod{p}$ at each prime divisor $p \\mid n$, and Theorem 4.7 merges them modulo $n$.',
         tag: 'suff',
-        chips: [{ text: 'CRT merges $a^{n-1} \\equiv 1 \\pmod{p_i}$', tone: 'blue', tag: 'suff' }],
+        chips: [{ text: 'CRT merges $a^{n-1} \\equiv 1 \\pmod{p}$', tone: 'blue', tag: 'suff' }],
       },
       {
         label: '2. Necessity (⇒): Witness a = 1 + n/p Forces Square-Freeness',
         whyMove: 'Suppose $p^k \\parallel n$ with $k \\ge 2$ and test the tailor-made witness $a = 1 + n/p$: every higher binomial power vanishes modulo $p^k$, leaving a contradiction in the linear term.',
         lines: [
           {
-            math: 'p^k \\parallel n \\; (k \\ge 2), \\quad a := 1 + \\frac{n}{p} \\implies \\forall q \\mid n,\\; q \\mid \\frac{n}{p} \\implies \\gcd(a, n) = 1',
-            reason: 'Because $k \\ge 2$, every prime $q \\mid n$ (including $p$) still divides $n/p$, so $a$ is a legal Carmichael base.',
+            math: 'p^k \\parallel n \\; (k \\ge 2), \\quad a := 1 + \\frac{n}{p} \\implies \\text{every prime dividing } n \\text{ divides } \\frac{n}{p} \\implies \\gcd(a, n) = 1',
+            reason: 'Because $k \\ge 2$, every prime factor of $n$ (including $p$) still divides $n/p$, so $a$ is a legal Carmichael base.',
           },
           {
-            math: 'j \\ge 2 \\implies v_p\\!\\left(\\left(\\frac{n}{p}\\right)^j\\right) = j(k - 1) \\ge 2k - 2 \\ge k, \\qquad v_p\\!\\left(n \\cdot \\frac{n}{p}\\right) = 2k - 1 \\ge k',
-            reason: 'By Thm 2.13, every quadratic-or-higher binomial term and the term $n(n/p)$ are divisible by $p^k$.',
+            math: '2(k - 1) \\ge k \\implies p^k \\mid \\left(\\frac{n}{p}\\right)^2, \\qquad 2k - 1 \\ge k \\implies p^k \\mid n \\cdot \\frac{n}{p}',
+            reason: 'Because $k \\ge 2$, Theorem 2.13 ensures $p^k$ divides $(n/p)^2$ (and every higher power) as well as $n(n/p)$.',
           },
           {
-            math: '1 \\equiv a^{n-1} = 1 + (n - 1)\\frac{n}{p} + \\sum_{j=2}^{n-1} \\binom{n - 1}{j}\\left(\\frac{n}{p}\\right)^j \\equiv 1 - \\frac{n}{p} \\pmod{p^k} \\implies p^k \\mid \\frac{n}{p}',
-            reason: 'This contradicts $v_p(n/p) = k - 1 < k$, proving $p^2 \\nmid n$ for every prime $p$.',
+            math: '1 \\equiv a^{n-1} = \\left(1 + \\frac{n}{p}\\right)^{n-1} \\equiv 1 + (n - 1)\\frac{n}{p} \\equiv 1 - \\frac{n}{p} \\pmod{p^k} \\implies p^k \\mid \\frac{n}{p}',
+            reason: 'This contradicts $p^{k-1} \\parallel (n/p)$, proving $p^2 \\nmid n$ for every prime $p$.',
             highlight: true,
           },
         ],
         math: [
           'p^k \\parallel n \\; (k \\ge 2), \\quad a = 1 + \\frac{n}{p} \\implies \\gcd(a, n) = 1',
-          '1 \\equiv a^{n-1} = 1 + (n - 1)\\frac{n}{p} + \\sum_{j=2}^{n-1} \\binom{n-1}{j}\\left(\\frac{n}{p}\\right)^j \\equiv 1 - \\frac{n}{p} \\pmod{p^k}',
+          '1 \\equiv a^{n-1} = \\left(1 + \\frac{n}{p}\\right)^{n-1} \\equiv 1 + (n - 1)\\frac{n}{p} \\equiv 1 - \\frac{n}{p} \\pmod{p^k}',
         ],
-        note: 'Since $k \\ge 2$, every prime $q \\mid n$ (including $q = p$) divides $n/p$, so $q \\nmid (1 + n/p)$ and thus $\\gcd(a, n) = 1$. For every $j \\ge 2$, $v_p((n/p)^j) = j(k - 1) \\ge 2k - 2 \\ge k$ (Theorem 2.13), and $v_p(n \\cdot n/p) = 2k - 1 \\ge k$. Thus $p^k \\mid (n/p)$, contradicting $p^{k-1} \\parallel (n/p)$.',
+        note: 'Since $k \\ge 2$, every prime dividing $n$ (including $p$) divides $n/p$, so $\\gcd(a, n) = 1$. Moreover $2(k - 1) \\ge k$ and $2k - 1 \\ge k$ (Theorem 2.13) make every quadratic-or-higher binomial term and $n(n/p)$ vanish modulo $p^k$, leaving $p^k \\mid (n/p)$ and contradicting $p^{k-1} \\parallel (n/p)$.',
         isKeyManipulation: true,
         tag: 'sqfree',
         chips: [
@@ -314,13 +314,13 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Reducing the Carmichael congruence modulo the divisor $p \\mid n$ gives $g^{n-1} \\equiv 1 \\pmod{p}$.',
           },
           {
-            math: 'n - 1 = q(p - 1) + r \\; (0 \\le r < p - 1) \\implies g^r \\equiv 1 \\pmod{p} \\implies r = 0 \\implies (p - 1) \\mid (n - 1)',
-            reason: 'Minimality of the multiplicative order $p - 1$ forces $r = 0$, proving condition (2).',
+            math: 'g^{(n-1) \\bmod (p - 1)} \\equiv g^{n-1} \\equiv 1 \\pmod{p} \\implies (p - 1) \\mid (n - 1)',
+            reason: 'Reducing $n - 1$ modulo $p - 1$ leaves a remainder in $[0, p - 2]$; minimality of the order $p - 1$ forces that remainder to be $0$, proving condition (2).',
             highlight: true,
           },
         ],
         math: ['a \\equiv g \\pmod{p}, \\quad a \\equiv 1 \\pmod{n/p} \\implies \\gcd(a, n) = 1 \\implies g^{n-1} \\equiv 1 \\pmod{p}'],
-        note: 'Let $g$ have exact multiplicative order $p - 1$ modulo $p$, guaranteed by Theorem 9.8 in Chapter 9. Since $n$ is square-free, $\\gcd(p, n/p) = 1$, so Theorem 4.7 and Lemma 1.16(a) build an integer $a$ with $\\gcd(a, n) = 1$.\n\nWriting $n - 1 = q(p - 1) + r$ with $0 \\le r < p - 1$ yields $g^r \\equiv 1 \\pmod{p}$. By minimality of the order $p - 1$, this forces $r = 0$, so $(p - 1) \\mid (n - 1)$.',
+        note: 'Let $g$ have exact multiplicative order $p - 1$ modulo $p$, guaranteed by Theorem 9.8 in Chapter 9. Since $n$ is square-free, $\\gcd(p, n/p) = 1$, so Theorem 4.7 and Lemma 1.16(a) build an integer $a$ with $\\gcd(a, n) = 1$.\n\nReducing $n - 1$ modulo $p - 1$ yields a power of $g$ congruent to $1 \\pmod{p}$ with exponent below $p - 1$. By minimality of the order $p - 1$, that remainder must be $0$, so $(p - 1) \\mid (n - 1)$.',
         tag: 'primroot',
         chips: [{ text: '$(p - 1) \\mid (n - 1)$', tone: 'violet', tag: 'primroot' }],
       },
@@ -636,7 +636,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $p$ be an odd prime. The congruence $x^2 \\equiv -1 \\pmod{p}$ has a solution if and only if $p \\equiv 1 \\pmod{4}$. In that case, the two incongruent solutions modulo $p$ are $x \\equiv \\pm \\left(\\frac{p - 1}{2}\\right)! \\pmod{p}$.',
     keyIdea:
-      'Necessity raises $x_0^2 \\equiv -1$ to the $(p - 1)/2$-th power inside Theorem 5.1(a); sufficiency folds $(p - 1)!$ in half via $p - j \\equiv -j \\pmod{p}$ and invokes Wilson’s Theorem (Theorem 5.4).',
+      'Necessity raises $x_0^2 \\equiv -1$ to the $(p - 1)/2$-th power inside Theorem 5.1(a); sufficiency folds $(p - 1)!$ in half via $p - k \\equiv -k \\pmod{p}$ and invokes Wilson’s Theorem (Theorem 5.4).',
     steps: [
       {
         label: '1. Necessity (⇒): Apply FLT to x₀² ≡ −1 (mod p)',
@@ -647,11 +647,11 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Sufficiency (⇐): Fold (p − 1)! at the Midpoint',
-        math: ['(p - 1)! = \\prod_{j=1}^{(p-1)/2} j(p - j) \\equiv (-1)^{(p-1)/2} \\left(\\left(\\frac{p - 1}{2}\\right)!\\right)^2 \\pmod{p}'],
-        note: 'Pair each $j \\in \\{1, \\dots, (p - 1)/2\\}$ with $p - j \\equiv -j \\pmod{p}$ to extract $(p - 1)/2$ minus signs and the square of $((p - 1)/2)!$.',
+        math: ['(p - 1)! = \\prod_{k=1}^{(p-1)/2} k(p - k) \\equiv (-1)^{(p-1)/2} \\left(\\left(\\frac{p - 1}{2}\\right)!\\right)^2 \\pmod{p}'],
+        note: 'Pair each $k \\in \\{1, \\dots, (p - 1)/2\\}$ with $p - k \\equiv -k \\pmod{p}$ to extract $(p - 1)/2$ minus signs and the square of $((p - 1)/2)!$.',
         isKeyManipulation: true,
         tag: 'fold',
-        chips: [{ text: 'Fold $j \\leftrightarrow p - j$', tone: 'gold', tag: 'fold' }],
+        chips: [{ text: 'Fold $k \\leftrightarrow p - k$', tone: 'gold', tag: 'fold' }],
       },
       {
         label: '3. Invoke Wilson’s Theorem & Count Roots',
@@ -758,7 +758,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     priority: 'essential',
     source: 'Classic Euclid-Style Proof · After Thm 5.5',
     statement:
-      'There are infinitely many prime numbers congruent to $1 \\pmod{4}$ (such as $5, 13, 17, 29, 37, 41, \\dots$).',
+      'There are infinitely many prime numbers $p$ congruent to $1 \\pmod{4}$ (such as $5, 13, 17, 29, 37, 41, \\dots$).',
     keyIdea:
       'Unlike the $4k + 3$ proof using $4P - 1$, a linear expression $4P + 1$ need not have a $4k + 1$ prime divisor, because two primes congruent to $3 \\pmod{4}$ multiply to $1 \\pmod{4}$.\n\nForming $M = (2p_1 p_2 \\cdots p_r)^2 + 1$ instead forces every prime divisor $q \\mid M$ to satisfy $x^2 \\equiv -1 \\pmod{q}$, and hence $q \\equiv 1 \\pmod{4}$ by Theorem 5.5.',
     whyItWorks:
@@ -815,7 +815,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     priority: 'essential',
     page: 178,
     statement:
-      'For a positive integer $n$, Euler’s totient function $\\varphi(n)$ is defined as the number of positive integers not exceeding $n$ that are relatively prime to $n$: $\\varphi(n) := \\#\\{k \\in \\mathbb{Z} : 1 \\le k \\le n \\text{ and } \\gcd(k, n) = 1\\}$. Equivalently, $\\varphi(n) = |(\\mathbb{Z}/n\\mathbb{Z})^\\times|$ is the order of the multiplicative group of units modulo $n$. A reduced residue system (RRS) modulo $n$ is any set $\\{r_1, r_2, \\dots, r_{\\varphi(n)}\\}$ of $\\varphi(n)$ integers pairwise incongruent modulo $n$, each satisfying $\\gcd(r_i, n) = 1$.',
+      'For a positive integer $n$, Euler’s totient function $\\varphi(n)$ is defined as the number of positive integers not exceeding $n$ that are relatively prime to $n$: $\\varphi(n) := \\#\\{k \\in \\mathbb{Z} : 1 \\le k \\le n \\text{ and } \\gcd(k, n) = 1\\}$. Equivalently, $\\varphi(n) = |(\\mathbb{Z}/n\\mathbb{Z})^\\times|$ is the order of the multiplicative group of units modulo $n$. A reduced residue system (RRS) modulo $n$ is any set $R = \\{r_1, r_2, \\dots, r_{\\varphi(n)}\\}$ of $\\varphi(n)$ integers pairwise incongruent modulo $n$, each satisfying $\\gcd(r_i, n) = 1$.',
     keyIdea:
       '$\\varphi(n)$ counts the exact size of the unit group $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ of invertible residue classes modulo $n$, generalizing $p - 1$ from prime moduli to arbitrary $n \\ge 1$.',
     steps: [
@@ -938,7 +938,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Parity Corollary: φ(n) Is Always Even for n ≥ 3',
-        math: ['p \\ge 3,\\; p \\mid n \\implies 2 \\mid (p - 1) \\mid \\varphi(n); \\qquad n = 2^k \\; (k \\ge 2) \\implies 2 \\mid 2^{k-1} = \\varphi(2^k)'],
+        math: ['p \\ge 3,\\; p \\mid n \\implies 2 \\mid (p - 1) \\mid \\varphi(n); \\qquad n = 2^e \\; (e \\ge 2) \\implies 2 \\mid 2^{e-1} = \\varphi(2^e)'],
         note: 'Because every $n \\ge 3$ is divisible either by $4$ or by an odd prime $p$, the factor $2$ always divides $\\varphi(n)$. This immediately rules out odd target values greater than $1$ in totient equations such as $\\varphi(m) = 3$.',
         tag: 'even',
         chips: [{ text: '$2 \\mid \\varphi(n)$ for $n \\ge 3$', tone: 'violet', tag: 'even' }],
@@ -1174,7 +1174,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Verify Bijection aR ≡ R (mod n)',
-        math: ['ar_i \\equiv ar_j \\pmod{n} \\xrightarrow{\\gcd(a,n)=1} r_i \\equiv r_j \\pmod{n} \\implies i = j'],
+        math: ['ar_{i_1} \\equiv ar_{i_2} \\pmod{n} \\xrightarrow{\\gcd(a,n)=1} r_{i_1} \\equiv r_{i_2} \\pmod{n} \\implies i_1 = i_2'],
         note: 'By Modular Cancellation (Theorem 4.3), the $\\varphi(n)$ elements of $aR$ are pairwise incongruent modulo $n$. Lemma 4.9(2) then confirms that $aR$ is a permutation of $R$ modulo $n$.',
         isKeyManipulation: true,
         tag: 'bij',
@@ -1294,10 +1294,10 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '4. Floor-Quotient Congruence C(k, p) ≡ ⌊k/p⌋ (mod p)',
         math: [
-          'k = qp + r \\; (q = \\lfloor k/p \\rfloor,\\; 0 \\le r < p) \\implies (1 + X)^k \\equiv (1 + X^p)^q (1 + X)^r \\pmod{p}',
-          '[X^p](1 + X)^k \\equiv \\binom{q}{1}\\binom{r}{0} = q = \\left\\lfloor \\frac{k}{p} \\right\\rfloor \\pmod{p}',
+          'k = ap + r \\; (a = \\lfloor k/p \\rfloor,\\; 0 \\le r < p) \\implies (1 + X)^k \\equiv (1 + X^p)^a (1 + X)^r \\pmod{p}',
+          '[X^p](1 + X)^k \\equiv \\binom{a}{1}\\binom{r}{0} = a = \\left\\lfloor \\frac{k}{p} \\right\\rfloor \\pmod{p}',
         ],
-        note: 'Write $k = qp + r$ with $q = \\lfloor k/p \\rfloor$ and $0 \\le r \\le p - 1$. Because $(1 + X)^r$ has degree $r < p$, the only way to assemble $X^p$ in $(1 + X^p)^q(1 + X)^r$ is choosing $X^p$ once from $(1 + X^p)^q$ and $1$ from $(1 + X)^r$, yielding $\\binom{k}{p} \\equiv \\lfloor k/p \\rfloor \\pmod{p}$ for all $k \\ge 0$.',
+        note: 'Write $k = ap + r$ with $a = \\lfloor k/p \\rfloor$ and $0 \\le r \\le p - 1$. Because $(1 + X)^r$ has degree $r < p$, the only way to assemble $X^p$ in $(1 + X^p)^a(1 + X)^r$ is choosing $X^p$ once from $(1 + X^p)^a$ and $1$ from $(1 + X)^r$, yielding $\\binom{k}{p} \\equiv \\lfloor k/p \\rfloor \\pmod{p}$ for all $k \\ge 0$.',
         tag: 'part4',
         chips: [{ text: '$\\binom{k}{p} \\equiv \\lfloor k/p \\rfloor \\pmod{p}$', tone: 'violet', tag: 'part4' }],
       },
@@ -1403,20 +1403,20 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         whyMove: 'Prove $(1 + X)^{p^i} \\equiv 1 + X^{p^i} \\pmod{p}$ by induction on $i$ so each base-$p$ digit block $n_i p^i$ decouples cleanly.',
         lines: [
           {
-            math: 'i = 0:\\; (1 + X)^{p^0} = 1 + X; \\qquad \\text{IH: } (1 + X)^{p^i} = 1 + X^{p^i} + p\\,g(X) \\quad (g \\in \\mathbb{Z}[X])',
-            reason: 'The base case is an identity, and the inductive hypothesis tracks the multiple-of-$p$ error explicitly.',
+            math: 'i = 0:\\; (1 + X)^{p^0} = 1 + X; \\qquad \\text{IH: } (1 + X)^{p^i} \\equiv 1 + X^{p^i} \\pmod{p}',
+            reason: 'The base case is an identity, and the inductive hypothesis gives a congruence in $\\mathbb{Z}[X]$ modulo $p$.',
           },
           {
-            math: '(1 + X)^{p^{i+1}} = \\bigl((1 + X^{p^i}) + p\\,g(X)\\bigr)^p \\equiv (1 + X^{p^i})^p \\equiv 1 + X^{p^{i+1}} \\pmod{p}',
-            reason: 'Every term carrying $(p\\,g(X))^j$ ($j \\ge 1$) vanishes mod $p$, and Lem 5.11(1) eliminates interior terms of $(1 + X^{p^i})^p$.',
+            math: '(1 + X)^{p^{i+1}} = \\bigl((1 + X)^{p^i}\\bigr)^p \\equiv (1 + X^{p^i})^p \\equiv 1 + X^{p^{i+1}} \\pmod{p}',
+            reason: 'Raising congruent polynomials to the $p$-th power preserves congruence mod $p$, and Lem 5.11(1) eliminates interior terms of $(1 + X^{p^i})^p$.',
             highlight: true,
           },
         ],
         math: [
           '(1 + X)^{p^i} \\equiv 1 + X^{p^i} \\pmod{p}',
-          '\\bigl((1 + X^{p^i}) + p\\,g(X)\\bigr)^p \\equiv 1 + X^{p^{i+1}} \\pmod{p}',
+          '(1 + X)^{p^{i+1}} = \\bigl((1 + X)^{p^i}\\bigr)^p \\equiv (1 + X^{p^i})^p \\equiv 1 + X^{p^{i+1}} \\pmod{p}',
         ],
-        note: 'The base case $i = 0$ is immediate. Raising $(1 + X)^{p^i} = 1 + X^{p^i} + p\\,g(X)$ to the $p$-th power sends every term carrying $(p\\,g(X))^j$ ($j \\ge 1$) to $0 \\pmod{p}$, and Lemma 5.11(1) eliminates the interior terms of $(1 + X^{p^i})^p$ modulo $p$.',
+        note: 'The base case $i = 0$ is immediate. Raising the inductive congruence $(1 + X)^{p^i} \\equiv 1 + X^{p^i} \\pmod{p}$ to the $p$-th power preserves congruence in $\\mathbb{Z}[X]$ modulo $p$, and Lemma 5.11(1) eliminates the interior terms of $(1 + X^{p^i})^p$ modulo $p$.',
         tag: 'odd',
         chips: [{ text: '$(1 + X)^{p^i} \\equiv 1 + X^{p^i}$', tone: 'blue', tag: 'odd' }],
       },
@@ -1470,23 +1470,23 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Modulo 2 Sierpiński Parity & Row Count 2^(S₂(n))',
-        whyMove: 'Specialize Lucas’s product to $p = 2$ so each bit $n_i \\in \\{0, 1\\}$ dictates whether $k_i$ has $1$ or $2$ legal choices, counting odd entries in row $n$ immediately.',
+        whyMove: 'Specialize Lucas’s product to $p = 2$ so each bit $n_i \\in \\{0, 1\\}$ dictates whether $m_i$ has $1$ or $2$ legal choices, counting odd entries in row $n$ immediately.',
         lines: [
           {
-            math: 'p = 2:\\quad \\binom{n}{k} \\equiv 1 \\pmod{2} \\iff \\forall i,\\; \\binom{n_i}{k_i} = 1 \\iff \\forall i,\\; k_i \\le n_i',
-            reason: 'The only vanishing single-bit binomial coefficient is $\\binom{0}{1} = 0$, so $k$ must be a submask of $n$ in binary.',
+            math: 'p = 2:\\quad \\binom{n}{m} \\equiv 1 \\pmod{2} \\iff \\forall i,\\; \\binom{n_i}{m_i} = 1 \\iff \\forall i,\\; m_i \\le n_i',
+            reason: 'The only vanishing single-bit binomial coefficient is $\\binom{0}{1} = 0$, so $m$ must be a submask of $n$ in binary.',
           },
           {
-            math: 'S_2(n) := \\sum_{i=0}^{r} n_i \\implies \\#\\left\\{0 \\le k \\le n : \\binom{n}{k} \\text{ odd}\\right\\} = 2^{S_2(n)} \\qquad (\\text{all } n + 1 \\text{ odd} \\iff n = 2^r - 1)',
-            reason: 'Each $1$-bit of $n$ offers two choices $k_i \\in \\{0, 1\\}$ while each $0$-bit forces $k_i = 0$, generating the Sierpiński pattern.',
+            math: 'S_2(n) := \\sum_{i=0}^{r} n_i \\implies \\#\\left\\{0 \\le m \\le n : \\binom{n}{m} \\text{ odd}\\right\\} = 2^{S_2(n)} \\qquad (\\text{all } n + 1 \\text{ odd} \\iff n = 2^r - 1)',
+            reason: 'Each $1$-bit of $n$ offers two choices $m_i \\in \\{0, 1\\}$ while each $0$-bit forces $m_i = 0$, generating the Sierpiński pattern.',
             highlight: true,
           },
         ],
         math: [
-          '\\binom{n}{k} \\text{ odd} \\iff \\forall\\, i,\\; k_i \\le n_i \\quad (\\text{bit mask } k \\subseteq n)',
-          'S_2(n) := \\sum_{i=0}^{r} n_i \\implies \\#\\{0 \\le k \\le n : \\binom{n}{k} \\text{ odd}\\} = 2^{S_2(n)} \\qquad (\\text{all odd iff } n = 2^r - 1,\\; r \\ge 0)',
+          '\\binom{n}{m} \\text{ odd} \\iff \\forall\\, i,\\; m_i \\le n_i \\quad (\\text{bit mask } m \\subseteq n)',
+          'S_2(n) := \\sum_{i=0}^{r} n_i \\implies \\#\\{0 \\le m \\le n : \\binom{n}{m} \\text{ odd}\\} = 2^{S_2(n)} \\qquad (\\text{all odd iff } n = 2^r - 1,\\; r \\ge 0)',
         ],
-        note: 'At $p = 2$, $\\binom{n_i}{k_i} \\bmod 2$ is nonzero if and only if $k_i \\le n_i$ at every binary digit. Let $S_2(n) = \\sum n_i$ denote the binary digit sum, which counts the $1$-bits of $n$ as in Theorem 3.9.\n\nEach $1$-bit allows two choices $k_i \\in \\{0, 1\\}$ while each $0$-bit forces $k_i = 0$, giving $2^{S_2(n)}$ odd entries in row $n$ and the fractal Sierpiński pattern.',
+        note: 'At $p = 2$, $\\binom{n_i}{m_i} \\bmod 2$ is nonzero if and only if $m_i \\le n_i$ at every binary digit. Let $S_2(n) = \\sum n_i$ denote the binary digit sum, which counts the $1$-bits of $n$ as in Theorem 3.9.\n\nEach $1$-bit allows two choices $m_i \\in \\{0, 1\\}$ while each $0$-bit forces $m_i = 0$, giving $2^{S_2(n)}$ odd entries in row $n$ and the fractal Sierpiński pattern.',
         isKeyManipulation: true,
         tag: 'solid',
         chips: [{ text: '$2^{S_2(n)}$ odd entries in row $n$', tone: 'violet', tag: 'row' }],
@@ -1582,7 +1582,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     priority: 'essential',
     page: 185,
     statement:
-      'Let $p$ be a prime. Over $\\mathbb{Z}$ (equivalently in $\\mathbb{F}_p[X]$), $X^p - X \\equiv \\prod_{a=0}^{p-1} (X - a) \\pmod{p}$ and $X^{p-1} - 1 \\equiv \\prod_{a=1}^{p-1} (X - a) \\pmod{p}$. Consequently, for every integer $k \\ge 1$, $\\sum_{a=1}^{p-1} a^k \\equiv -1 \\pmod{p}$ if $(p - 1) \\mid k$, and $\\sum_{a=1}^{p-1} a^k \\equiv 0 \\pmod{p}$ if $(p - 1) \\nmid k$.',
+      'Let $p$ be a prime. Over $\\mathbb{Z}$ (equivalently in $\\mathbb{F}_p[X]$), $X^p - X \\equiv \\prod_{a=0}^{p-1} (X - a) \\pmod{p}$ and $X^{p-1} - 1 \\equiv \\prod_{a=1}^{p-1} (X - a) \\pmod{p}$. Consequently, for every integer $k \\ge 1$, the power sum $S_k := \\sum_{a=1}^{p-1} a^k$ satisfies $S_k \\equiv -1 \\pmod{p}$ if $(p - 1) \\mid k$, and $S_k \\equiv 0 \\pmod{p}$ if $(p - 1) \\nmid k$.',
     keyIdea:
       'A nonzero polynomial of degree $d$ in $\\mathbb{F}_p[X]$ has at most $d$ roots. Since $F(X) = (X^{p-1} - 1) - \\prod_{a=1}^{p-1}(X - a)$ has degree at most $p - 2$ yet $p - 1$ roots, it vanishes identically.\n\nFor power sums $S_k$ with $(p - 1) \\nmid k$, scale by $c \\in \\mathbb{F}_p^\\times$ with $c^k \\not\\equiv 1 \\pmod{p}$ to force $(c^k - 1)S_k \\equiv 0 \\pmod{p}$.',
     steps: [
@@ -1612,7 +1612,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           'S_k := \\sum_{a=1}^{p-1} a^k: \\qquad (p - 1) \\mid k \\implies S_k \\equiv \\sum_{a=1}^{p-1} 1 = p - 1 \\equiv -1 \\pmod{p}',
           '(p - 1) \\nmid k \\implies \\exists\\, c:\\; c^k \\not\\equiv 1 \\pmod{p} \\implies (c^k - 1)S_k \\equiv 0 \\pmod{p} \\implies S_k \\equiv 0 \\pmod{p}',
         ],
-        note: 'When $(p - 1) \\nmid k$, write $k = q(p - 1) + r$ with $1 \\le r \\le p - 2$. Since $X^r - 1$ has at most $r < p - 1$ roots in $\\mathbb{F}_p^\\times$, choose $c$ with $c^k \\equiv c^r \\not\\equiv 1 \\pmod{p}$.\n\nPermuting $\\mathbb{F}_p^\\times$ by $c$ via Lemma 4.9(2) then gives $c^k S_k \\equiv S_k \\pmod{p}$, forcing $S_k \\equiv 0 \\pmod{p}$.',
+        note: 'When $(p - 1) \\nmid k$, set $r = k \\bmod (p - 1)$ with $1 \\le r \\le p - 2$. Since $X^r - 1$ has at most $r < p - 1$ roots in $\\mathbb{F}_p^\\times$, choose $c$ with $c^k \\equiv c^r \\not\\equiv 1 \\pmod{p}$.\n\nPermuting $\\mathbb{F}_p^\\times$ by $c$ via Lemma 4.9(2) then gives $c^k S_k \\equiv S_k \\pmod{p}$, forcing $S_k \\equiv 0 \\pmod{p}$.',
         tag: 'powsum',
         chips: [
           { text: '$(p - 1) \\mid k \\implies -1$', tone: 'violet', tag: 'powsum' },
@@ -1652,7 +1652,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         whyMove: 'Factor $n$ into prime powers $p^e \\parallel n$ to separate the primes that divide $a$ (which create a transient tail) from those coprime to $a$.',
         lines: [
           {
-            math: 'n = \\prod_{i=1}^{s} p_i^{e_i}, \\qquad \\gcd(a, n) > 1 \\implies \\exists\\, p^e \\parallel n:\\; p \\mid a',
+            math: 'n = \\prod_{p^e \\parallel n} p^e, \\qquad \\gcd(a, n) > 1 \\implies \\exists\\, p^e \\parallel n:\\; p \\mid a',
             reason: 'Any prime shared by $a$ and $n$ prevents $a^k$ from ever returning to $1 \\pmod{n}$ for $k \\ge 1$.',
           },
           {
@@ -1684,7 +1684,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           'p \\nmid a: \\quad a^{\\varphi(n)} \\equiv 1 \\pmod{p^e} \\implies \\text{period } L \\mid \\varphi(n)',
           'p \\mid a: \\quad k \\ge e \\implies a^k \\equiv 0 \\pmod{p^e}',
         ],
-        note: 'Write $k = q\\varphi(n) + r$ with $r = k \\bmod \\varphi(n)$. Once the exponent reaches or exceeds the maximum prime-power exponent $e$ among primes dividing $\\gcd(a, n)$, the sequence becomes purely periodic with a period dividing $\\varphi(n)$.',
+        note: 'Once the exponent reaches or exceeds the maximum prime-power exponent $e$ among primes dividing $\\gcd(a, n)$, the sequence becomes purely periodic with a period dividing $\\varphi(n)$.',
         isKeyManipulation: true,
         tag: 'cycle',
         chips: [
@@ -1712,15 +1712,15 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Combine by CRT into the Universal Formula',
-        whyMove: 'Write $k = q\\varphi(n) + r$ with $q \\ge 1$ and verify $a^k \\equiv a^{\\varphi(n) + r} \\pmod{p^e}$ on every prime power $p^e \\parallel n$, then merge via CRT.',
+        whyMove: 'Set $r = k \\bmod \\varphi(n)$ and check $a^k \\equiv a^{\\varphi(n) + r} \\pmod{p^e}$ on every prime power $p^e \\parallel n$, then merge via CRT.',
         lines: [
           {
-            math: 'k \\ge \\varphi(n) \\implies k = q\\varphi(n) + r \\quad (q \\ge 1,\\; r = k \\bmod \\varphi(n))',
-            reason: 'Because $q \\ge 1$, the quotient $q - 1 \\ge 0$ is a valid nonnegative integer exponent.',
+            math: 'r := k \\bmod \\varphi(n), \\qquad k \\ge \\varphi(n) \\implies k - \\bigl(\\varphi(n) + r\\bigr) \\ge 0 \\text{ and } \\varphi(n) \\mid \\bigl(k - (\\varphi(n) + r)\\bigr)',
+            reason: 'Because $k \\ge \\varphi(n)$ and $r \\equiv k \\pmod{\\varphi(n)}$ with $0 \\le r < \\varphi(n)$, the difference $k - (\\varphi(n) + r)$ is a nonnegative multiple of $\\varphi(n)$.',
           },
           {
-            math: 'p \\nmid a:\\; a^k = (a^{\\varphi(n)})^{q-1} a^{\\varphi(n) + r} \\equiv a^{\\varphi(n) + r} \\pmod{p^e}; \\qquad p \\mid a:\\; k,\\; \\varphi(n) + r \\ge e \\implies 0 \\equiv 0 \\pmod{p^e}',
-            reason: 'Coprime prime powers reduce by Euler’s Theorem, while shared prime powers annihilate both sides by Step 3.',
+            math: 'p \\nmid a:\\; a^{\\varphi(n)} \\equiv 1 \\pmod{p^e} \\implies a^k \\equiv a^{\\varphi(n) + r} \\pmod{p^e}; \\qquad p \\mid a:\\; k,\\; \\varphi(n) + r \\ge e \\implies 0 \\equiv 0 \\pmod{p^e}',
+            reason: 'Coprime prime powers drop the nonnegative multiple of $\\varphi(n)$ by Euler’s Theorem, while shared prime powers annihilate both sides by Step 3.',
           },
           {
             math: '\\xrightarrow{\\text{Thm 4.7}} a^k \\equiv a^{\\varphi(n) + (k \\bmod \\varphi(n))} \\pmod{n} \\qquad (\\forall\\, k \\ge \\varphi(n))',
@@ -1729,7 +1729,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           },
         ],
         math: ['a^k \\equiv a^{\\varphi(n) + (k \\bmod \\varphi(n))} \\pmod{n} \\qquad (\\forall\\, k \\ge \\varphi(n))'],
-        note: 'Write $k = q\\varphi(n) + r$ with $r = k \\bmod \\varphi(n)$ and $q \\ge 1$, since $k \\ge \\varphi(n)$. Fix any prime power $p^e \\parallel n$. If $p \\nmid a$, Euler’s Theorem gives $a^k = (a^{\\varphi(n)})^{q-1} a^{\\varphi(n) + r} \\equiv a^{\\varphi(n) + r} \\pmod{p^e}$.\n\nIf $p \\mid a$, Step 3 gives $k \\ge \\varphi(n) + r \\ge \\varphi(n) \\ge e$, so both sides vanish modulo $p^e$. Theorem 4.7 combines these modulo $n$, as in $6^{2025} \\equiv 6^{40 + 25} = 6^{65} \\equiv 76 \\pmod{100}$.',
+        note: 'Set $r = k \\bmod \\varphi(n)$. Since $k \\ge \\varphi(n)$, the difference $k - (\\varphi(n) + r)$ is a nonnegative multiple of $\\varphi(n)$. Fix any prime power $p^e \\parallel n$: if $p \\nmid a$, Euler’s Theorem reduces $a^k \\equiv a^{\\varphi(n) + r} \\pmod{p^e}$.\n\nIf $p \\mid a$, Step 3 gives $k \\ge \\varphi(n) + r \\ge \\varphi(n) \\ge e$, so both sides vanish modulo $p^e$. Theorem 4.7 combines these modulo $n$, as in $6^{2025} \\equiv 6^{40 + 25} = 6^{65} \\equiv 76 \\pmod{100}$.',
         tag: 'eval',
         chips: [{ text: '$a^k \\equiv a^{\\varphi(n) + (k \\bmod \\varphi(n))}$', tone: 'green', tag: 'eval' }],
       },
@@ -1758,14 +1758,14 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'For any integer $n \\ge 2$, let $P_n := \\prod_{\\substack{1 \\le a \\le n \\\\ \\gcd(a, n) = 1}} a$ denote the product of all positive integers at most $n$ that are relatively prime to $n$. Then $P_n \\equiv -1 \\pmod{n}$ if $n \\in \\{2, 4, p^k, 2p^k\\}$ for an odd prime $p$ and $k \\ge 1$, and $P_n \\equiv +1 \\pmod{n}$ otherwise.',
     keyIdea:
-      'Inverse pairing collapses $P_n$ to the product of the 2-torsion subgroup $S_n = \\{x \\in (\\mathbb{Z}/n\\mathbb{Z})^\\times : x^2 \\equiv 1 \\pmod{n}\\}$. CRT then splits $S_n \\cong \\prod S_{q_i^{e_i}}$, yielding $-1$ if and only if $|S_n| = 2$ or $n = 2$, and $+1$ whenever $|S_n| \\ge 4$.',
+      'Inverse pairing collapses $P_n$ to the product of the 2-torsion subgroup $S_n = \\{a \\in (\\mathbb{Z}/n\\mathbb{Z})^\\times : a^2 \\equiv 1 \\pmod{n}\\}$. CRT then splits $S_n \\cong \\prod_{p^k \\parallel n} S_{p^k}$, yielding $-1$ if and only if $|S_n| = 2$ or $n = 2$, and $+1$ whenever $|S_n| \\ge 4$.',
     steps: [
       {
         label: '1. Reduce Product to the 2-Torsion Subgroup Sₙ',
-        math: ['S_n = \\{x \\in (\\mathbb{Z}/n\\mathbb{Z})^\\times : x^2 \\equiv 1 \\pmod{n}\\}, \\qquad P_n \\equiv \\prod_{x \\in S_n} x \\pmod{n}'],
-        note: 'Every element $x \\in (\\mathbb{Z}/n\\mathbb{Z})^\\times$ with $x \\not\\equiv x^{-1}$ cancels with its distinct inverse, leaving only the self-inverse roots of $x^2 \\equiv 1 \\pmod{n}$.',
+        math: ['S_n = \\{a \\in (\\mathbb{Z}/n\\mathbb{Z})^\\times : a^2 \\equiv 1 \\pmod{n}\\}, \\qquad P_n \\equiv \\prod_{a \\in S_n} a \\pmod{n}'],
+        note: 'Every element $a \\in (\\mathbb{Z}/n\\mathbb{Z})^\\times$ with $a \\not\\equiv a^{-1}$ cancels with its distinct inverse, leaving only the self-inverse roots of $a^2 \\equiv 1 \\pmod{n}$.',
         tag: 'torsion',
-        chips: [{ text: '$P_n \\equiv \\prod_{x \\in S_n} x$', tone: 'blue', tag: 'torsion' }],
+        chips: [{ text: '$P_n \\equiv \\prod_{a \\in S_n} a$', tone: 'blue', tag: 'torsion' }],
       },
       {
         label: '2. Classify Prime Powers: Odd p^k vs. Powers of 2',
@@ -1773,7 +1773,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           'p \\text{ odd}: \\quad S_{p^k} = \\{1, -1\\} \\implies P_{p^k} \\equiv -1 \\pmod{p^k}',
           '2^k \\; (k \\ge 3): \\quad S_{2^k} = \\{\\pm 1,\\; 2^{k-1} \\pm 1\\} \\implies P_{2^k} \\equiv -(2^{2k-2} - 1) \\equiv +1 \\pmod{2^k}',
         ],
-        note: 'For odd $p$, $\\gcd(x - 1, x + 1) \\mid 2$ forces $p^k \\mid (x - 1)$ or $p^k \\mid (x + 1)$. At $q = 2$, direct checks give $P_2 = 1 \\equiv -1 \\pmod{2}$ and $P_4 = 3 \\equiv -1 \\pmod{4}$.\n\nFor $k \\ge 3$ and odd $x$, $\\gcd(x - 1, x + 1) = 2$ forces $2^{k-1} \\mid (x \\pm 1)$. This yields four distinct roots $\\{\\pm 1, 2^{k-1} \\pm 1\\}$ whose product is $-(2^{2k-2} - 1) \\equiv +1 \\pmod{2^k}$, since $2k - 2 \\ge k$.',
+        note: 'For odd $p$, $\\gcd(a - 1, a + 1) \\mid 2$ forces $p^k \\mid (a - 1)$ or $p^k \\mid (a + 1)$. At $p = 2$, direct checks give $P_2 = 1 \\equiv -1 \\pmod{2}$ and $P_4 = 3 \\equiv -1 \\pmod{4}$.\n\nFor $k \\ge 3$ and odd $a$, $\\gcd(a - 1, a + 1) = 2$ forces $2^{k-1} \\mid (a \\pm 1)$. This yields four distinct roots $\\{\\pm 1, 2^{k-1} \\pm 1\\}$ whose product is $-(2^{2k-2} - 1) \\equiv +1 \\pmod{2^k}$, since $2k - 2 \\ge k$.',
         isKeyManipulation: true,
         tag: 'ppow',
         chips: [
@@ -1785,9 +1785,9 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         label: '3. Combine Across Prime Powers via CRT',
         math: [
           'n = 2p^k: \\quad S_{2p^k} \\cong S_2 \\times S_{p^k} = \\{\\pm 1\\} \\implies P_{2p^k} \\equiv -1 \\pmod{2p^k}',
-          '\\text{otherwise}: \\quad P_n \\equiv \\left(P_{q_i^{e_i}}\\right)^{|S_{n/q_i^{e_i}}|} \\equiv (\\pm 1)^{\\text{even}} = +1 \\pmod{q_i^{e_i}}',
+          '\\text{otherwise}: \\quad P_n \\equiv \\left(P_{p^k}\\right)^{|S_{n/p^k}|} \\equiv (\\pm 1)^{\\text{even}} = +1 \\pmod{p^k}',
         ],
-        note: 'By CRT (Theorem 4.7), $S_n \\cong S_{q_i^{e_i}} \\times S_{n/q_i^{e_i}}$. As $x$ ranges over $S_n$, each residue in $S_{q_i^{e_i}}$ appears $|S_{n/q_i^{e_i}}|$ times modulo $q_i^{e_i}$, giving $P_n \\equiv (P_{q_i^{e_i}})^{|S_{n/q_i^{e_i}}|} \\pmod{q_i^{e_i}}$.\n\nWhen $n \\notin \\{2, 4, p^k, 2p^k\\}$, either $n = 2^k$ ($k \\ge 3$) or $n$ has at least two prime powers $q_i^{e_i} \\ge 3$. Every complementary group $S_{n/q_i^{e_i}}$ then has even $2$-power order $\\ge 2$, forcing $P_n \\equiv +1 \\pmod{q_i^{e_i}}$ for every $i$ and hence modulo $n$.',
+        note: 'By CRT (Theorem 4.7), $S_n \\cong S_{p^k} \\times S_{n/p^k}$ for each prime power $p^k \\parallel n$. As $a$ ranges over $S_n$, each residue in $S_{p^k}$ appears $|S_{n/p^k}|$ times modulo $p^k$, giving $P_n \\equiv (P_{p^k})^{|S_{n/p^k}|} \\pmod{p^k}$.\n\nWhen $n \\notin \\{2, 4, p^k, 2p^k\\}$, either $n = 2^k$ ($k \\ge 3$) or $n$ has at least two prime powers $p^k \\ge 3$. Every complementary group $S_{n/p^k}$ then has even $2$-power order $\\ge 2$, forcing $P_n \\equiv +1 \\pmod{p^k}$ for every $p^k \\parallel n$ and hence modulo $n$.',
         tag: 'crt',
         chips: [
           { text: '$n \\in \\{2, 4, p^k, 2p^k\\} \\iff -1$', tone: 'green', tag: 'crt' },

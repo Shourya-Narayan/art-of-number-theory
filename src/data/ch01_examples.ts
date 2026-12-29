@@ -587,11 +587,11 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     hint:
       'Pass from sums to differences by observing that $a^m + b^m$ divides $a^{2m} - b^{2m}$, then apply Lemma 1.17 (or Bézout on $mx - ny = 1$) to bound any common divisor modulo $d$.',
     keyIdea:
-      'Lemma 1.17 handles differences $7^M - 5^M$ rather than sums $7^m + 5^m$. Multiplying each sum by its conjugate $7^m - 5^m$ converts both terms into differences $7^{2m} - 5^{2m}$ and $7^{2n} - 5^{2n}$, immediately capping $d \\mid 24$, after which parity of $m$ and $n$ separates $d = 12$ from $d = 2$.',
+      'Lemma 1.17 handles differences of powers rather than sums $7^m + 5^m$. Multiplying each sum by its conjugate $7^m - 5^m$ converts both terms into differences $7^{2m} - 5^{2m}$ and $7^{2n} - 5^{2n}$, immediately capping $d \\mid 24$, after which parity of $m$ and $n$ separates $d = 12$ from $d = 2$.',
     steps: [
       {
         label: '1. Squaring from sums to differences via Lemma 1.17',
-        whyMove: 'Lemma 1.17 works on differences $a^M - b^M$, not sums. Multiply $7^m + 5^m$ by $(7^m - 5^m)$ so $d$ divides $7^{2m} - 5^{2m}$ and $7^{2n} - 5^{2n}$.',
+        whyMove: 'Lemma 1.17 works on differences of powers, not sums. Multiply $7^m + 5^m$ by $(7^m - 5^m)$ so $d$ divides $7^{2m} - 5^{2m}$ and $7^{2n} - 5^{2n}$.',
         lines: [
           {
             math: 'd \\mid (7^m + 5^m) \\implies d \\mid (7^m + 5^m)(7^m - 5^m) = 7^{2m} - 5^{2m}',
@@ -618,11 +618,11 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Testing divisibility of 5^k + 7^k by 2, 3, 4, and 8',
-        whyMove: 'To see which divisors of $24 = 8 \\cdot 3$ actually divide $5^k + 7^k$, split by whether $k$ is odd or even and use $x^r - 1 = (x - 1)(\\cdots)$.',
+        whyMove: 'To see which divisors of $24 = 8 \\cdot 3$ actually divide $5^k + 7^k$, split by whether $k$ is odd or even and factor $25^r - 1$ and $49^r - 1$.',
         lines: [
           {
             math: 'k = 2r + 1 \\;(\\text{odd}):\\; 12 = (5 + 7) \\mid (5^{2r+1} + 7^{2r+1})',
-            reason: 'For every odd $k$, $a + b$ divides $a^k + b^k = (a + b)(a^{k-1} - a^{k-2}b + \\dots + b^{k-1})$.',
+            reason: 'For every odd $k$, $5 + 7 = 12$ divides $5^k + 7^k = (5 + 7)(5^{k-1} - 5^{k-2} \\cdot 7 + \\dots + 7^{k-1})$.',
           },
           {
             math: 'k = 2r + 1:\\; 5^{2r+1} + 7^{2r+1} = 5(25^r - 1) + 7(49^r - 1) + 12 \\implies 8 \\nmid (5^{2r+1} + 7^{2r+1})',
@@ -744,7 +744,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     hint:
       'Factor out $g = \\gcd(m, n)$ by setting $A = a^g$, $u = m/g$, and $v = n/g$. Embed $A^u + 1$ and $A^v + 1$ into $A^{2u} - 1$ and $A^{2v} - 1$ to show $d \\mid (A^2 - 1)$, then split by the parities of $u$ and $v$.',
     keyIdea:
-      'After absorbing $g = \\gcd(m, n)$ into $A = a^g$, the reduced exponents $u = m/g$ and $v = n/g$ are coprime. Passing to $A^{2u} - 1$ and $A^{2v} - 1$ lets Lemma 1.17 force $d \\mid (A^2 - 1)$, after which writing $A^u + 1$ around $A^{2r} - 1$ splits cleanly according to whether $u$ is odd or even.',
+      'After absorbing $g = \\gcd(m, n)$ into $A = a^g$, the reduced exponents $u = m/g$ and $v = n/g$ are coprime. Passing to $A^{2u} - 1$ and $A^{2v} - 1$ lets Lemma 1.17 force $d \\mid (A^2 - 1)$, after which peeling off an even power of $A$ minus $1$ splits cleanly by the parity of $u$.',
     steps: [
       {
         label: '1. Handling a = 1 and absorbing g into A = a^g',
@@ -785,27 +785,27 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
         math: [
           'd \\mid (A^{2u} - 1) \\;\\land\\; d \\mid (A^{2v} - 1) \\implies d \\mid \\gcd(A^{2u} - 1,\\; A^{2v} - 1) = A^2 - 1',
         ],
-        note: 'Knowing $d \\mid (A^2 - 1)$ means $d$ divides $A^{2r} - 1$ for every $r \\ge 0$ (since $(A^2 - 1) \\mid ((A^2)^r - 1)$), which resolves both parity cases in two lines.',
+        note: 'Knowing $d \\mid (A^2 - 1)$ means $d$ divides $A^m - 1$ for every even exponent, since $A^2 - 1$ divides every difference of an even power of $A$ and $1$, resolving both parity cases in two lines.',
         isKeyManipulation: true,
         tag: 'plus-lift',
         chips: [{ text: '$d \\mid (A^2 - 1)$', tone: 'gold', tag: 'plus-lift' }],
       },
       {
         label: '3. Case 1: u and v both odd',
-        whyMove: 'Write $u = 2r + 1$ and peel off $A(A^{2r} - 1)$ from $A^u + 1$ so the piece divisible by $A^2 - 1$ drops out.',
+        whyMove: 'Since $u$ is odd, $u - 1$ is even; peel off $A(A^{u-1} - 1)$ from $A^u + 1$ so the piece divisible by $A^2 - 1$ drops out.',
         lines: [
           {
-            math: 'u = 2r + 1 \\implies A^u + 1 = A(A^{2r} - 1) + (A + 1)',
-            reason: 'Check by expanding: $A^{2r+1} - A + A + 1 = A^u + 1$.',
+            math: 'u \\text{ odd} \\implies 2 \\mid (u - 1), \\qquad A^u + 1 = A(A^{u-1} - 1) + (A + 1)',
+            reason: 'Check by expanding: $A^u - A + A + 1 = A^u + 1$.',
           },
           {
-            math: 'd \\mid (A^2 - 1) \\mid (A^{2r} - 1) \\;\\land\\; d \\mid (A^u + 1) \\implies d \\mid (A + 1)',
-            reason: 'Subtracting $A(A^{2r} - 1)$ from $A^u + 1$ via Thm 1.5(g) forces $d \\mid (A + 1)$.',
+            math: 'd \\mid (A^2 - 1) \\mid (A^{u-1} - 1) \\;\\land\\; d \\mid (A^u + 1) \\implies d \\mid (A + 1)',
+            reason: 'Subtracting $A(A^{u-1} - 1)$ from $A^u + 1$ via Thm 1.5(g) forces $d \\mid (A + 1)$.',
             highlight: true,
           },
           {
             math: 'u, v \\text{ odd} \\implies (A + 1) \\mid (A^u + 1) \\;\\land\\; (A + 1) \\mid (A^v + 1) \\implies (A + 1) \\mid d',
-            reason: 'For any odd $k$, $A^k + 1 = (A + 1)(A^{k-1} - A^{k-2} + \\dots + 1)$.',
+            reason: 'Because $u$ is odd, $A^u + 1 = (A + 1)(A^{u-1} - A^{u-2} + \\dots + 1)$ (and identically for $v$).',
           },
           {
             math: 'd \\mid (A + 1) \\;\\land\\; (A + 1) \\mid d \\implies d = A + 1 = a^g + 1',
@@ -814,27 +814,27 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'u = 2r + 1 \\implies A^u + 1 = A(A^{2r} - 1) + (A + 1) \\implies d \\mid (A + 1)',
+          'u \\text{ odd} \\implies A^u + 1 = A(A^{u-1} - 1) + (A + 1) \\implies d \\mid (A + 1)',
           '(A + 1) \\mid (A^u + 1),\\; (A + 1) \\mid (A^v + 1) \\implies (A + 1) \\mid d \\implies d = A + 1 = a^g + 1',
         ],
         note: 'When $u = m/g$ and $v = n/g$ are both odd (meaning the exact same power of $2$ divides $m$ and $n$), $d$ equals $a^g + 1$.',
         isKeyManipulation: true,
         tag: 'plus-case1',
         chips: [
-          { text: '$A^{2r+1} + 1 = A(A^{2r} - 1) + (A + 1)$', tone: 'green', tag: 'plus-case1' },
+          { text: '$A^u + 1 = A(A^{u-1} - 1) + (A + 1)$', tone: 'green', tag: 'plus-case1' },
           { text: 'Both odd $\\Rightarrow a^g + 1$', tone: 'blue', tag: 'plus-case1' },
         ],
       },
       {
         label: '4. Case 2: one of u, v is even',
-        whyMove: 'Take the even exponent $u = 2r$ and rewrite $A^{2r} + 1 = (A^{2r} - 1) + 2$ so $d \\mid (A^2 - 1)$ immediately traps $d \\mid 2$.',
+        whyMove: 'Take the even exponent $u$ and rewrite $A^u + 1 = (A^u - 1) + 2$ so $d \\mid (A^2 - 1)$ immediately traps $d \\mid 2$.',
         lines: [
           {
-            math: '\\text{WLOG } u = 2r:\\; A^u + 1 = (A^{2r} - 1) + 2',
-            reason: 'Split $A^{2r} + 1$ around the multiple $A^{2r} - 1$ of $A^2 - 1$.',
+            math: '\\text{WLOG } 2 \\mid u:\\; A^u + 1 = (A^u - 1) + 2',
+            reason: 'Split $A^u + 1$ around $A^u - 1$, which is divisible by $A^2 - 1$ since $u$ is even.',
           },
           {
-            math: 'd \\mid (A^2 - 1) \\mid (A^{2r} - 1) \\;\\land\\; d \\mid (A^u + 1) \\implies d \\mid 2',
+            math: 'd \\mid (A^2 - 1) \\mid (A^u - 1) \\;\\land\\; d \\mid (A^u + 1) \\implies d \\mid 2',
             reason: 'Subtracting via Thm 1.5(g) forces $d \\in \\{1, 2\\}$.',
             highlight: true,
           },
@@ -845,7 +845,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'u = 2r \\implies A^u + 1 = (A^{2r} - 1) + 2 \\implies d \\mid 2',
+          '2 \\mid u \\implies A^u + 1 = (A^u - 1) + 2 \\implies d \\mid 2',
           'd = \\begin{cases} a^g + 1 & (u, v \\text{ both odd}) \\\\ 1 & (\\text{one even, } a \\text{ even}) \\\\ 2 & (\\text{one even, } a \\text{ odd}) \\end{cases}',
         ],
         note: 'When one of $m/g, n/g$ is even (different powers of $2$ divide $m$ and $n$), $d$ collapses to $1$ for even $a$ and $2$ for odd $a$.',
@@ -1034,19 +1034,19 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Counting diagonal points and evaluating the formula',
-        whyMove: 'Factor out $d = \\gcd(a, b)$ from $ax + by = ab$ so Euclid’s Lemma pins down every integer point on the diagonal.',
+        whyMove: 'Factor out $d = \\gcd(a, b)$ from $ax + by = ab$ using $a\' = a/d, b\' = b/d$ so Euclid’s Lemma pins down every integer point on the diagonal.',
         lines: [
           {
-            math: 'd = \\gcd(a, b), \\qquad a = du,\\; b = dv \\quad (\\gcd(u, v) = 1)',
+            math: 'd = \\gcd(a, b), \\qquad a\' = \\frac{a}{d},\\; b\' = \\frac{b}{d} \\quad (\\gcd(a\', b\') = 1)',
             reason: 'Normalize via Thm 1.8(b).',
           },
           {
-            math: 'ax + by = ab \\implies ax = b(a - y) \\xrightarrow{\\div d} ux = v(a - y) \\xrightarrow{\\text{Thm 1.8(d)}} v \\mid x',
-            reason: 'Since $\\gcd(u, v) = 1$, Euclid’s Lemma forces $x = kv$ ($k \\in \\mathbb{Z}$).',
+            math: 'ax + by = ab \\implies ax = b(a - y) \\xrightarrow{\\div d} a\' x = b\'(a - y) \\xrightarrow{\\text{Thm 1.8(d)}} b\' \\mid x',
+            reason: 'Since $\\gcd(a\', b\') = 1$, Euclid’s Lemma forces $x$ to be a multiple of $b\'$.',
           },
           {
-            math: '1 \\le kv \\le dv - 1 \\implies 1 \\le k \\le d - 1, \\qquad y = a - ku = (d - k)u',
-            reason: 'Each $k \\in \\{1, \\dots, d - 1\\}$ gives $1 \\le y \\le du - 1$, yielding exactly $d - 1$ diagonal points.',
+            math: '1 \\le x \\le d b\' - 1 \\implies x \\in \\{b\',\\; 2b\',\\; \\dots,\\; (d - 1)b\'\\}, \\qquad y = a - a\'\\!\\left(\\frac{x}{b\'}\\right)',
+            reason: 'Exactly $d - 1$ multiples of $b\'$ fit inside $1 \\le x \\le b - 1$, each giving a valid $y \\in \\{1, \\dots, a - 1\\}$.',
           },
           {
             math: '\\text{Answer} = \\frac{(a - 1)(b - 1) - (\\gcd(a, b) - 1)}{2}',
@@ -1055,9 +1055,9 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'd = \\gcd(a, b), \\quad a = du,\\; b = dv \\quad (\\gcd(u, v) = 1)',
-          'ax = b(a - y) \\implies ux = v(a - y) \\implies v \\mid x',
-          'x = kv,\\; y = (d - k)u \\;\;(1 \\le k \\le d - 1) \\implies d - 1 \\text{ points on line}',
+          'd = \\gcd(a, b), \\quad a\' = \\frac{a}{d},\\; b\' = \\frac{b}{d} \\quad (\\gcd(a\', b\') = 1)',
+          'ax = b(a - y) \\implies a\' x = b\'(a - y) \\implies b\' \\mid x',
+          'x \\in \\{b\',\\; 2b\',\\; \\dots,\\; (d - 1)b\'\\} \\implies d - 1 \\text{ points on line}',
           '\\text{Answer} = \\frac{(a - 1)(b - 1) - (\\gcd(a, b) - 1)}{2}',
         ],
         note: 'Boundary check: when $a = 1$ (so $d = 1$), the formula gives $(0 - 0)/2 = 0$, matching that $x + by < b$ has no positive integer solution.',
@@ -1489,26 +1489,25 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Universal property of lcm via ideals (a)',
-        whyMove: 'Check whether the set $I$ of all common multiples of $a$ and $b$ is closed under subtraction; if so, Thm 1.15 gives $I = m\\mathbb{Z}$ immediately.',
+        whyMove: 'Check whether the set $I$ of all common multiples of $a$ and $b$ is closed under subtraction; if so, Thm 1.15 identifies $I$ as all multiples of its least positive element.',
         lines: [
           {
             math: 'I := a\\mathbb{Z} \\cap b\\mathbb{Z} = \\{M \\in \\mathbb{Z} : a \\mid M \\text{ and } b \\mid M\\}',
             reason: 'If $a, b$ divide $M_1$ and $M_2$, then $a, b$ divide $M_1 - M_2$ (Thm 1.5(g)), so $I$ is an ideal.',
           },
           {
-            math: 'ab \\in I \\cap \\mathbb{Z}_{>0} \\implies I = m\\mathbb{Z}, \\qquad m = \\min(I \\cap \\mathbb{Z}_{>0}) = \\operatorname{lcm}(a, b)',
+            math: 'ab \\in I \\cap \\mathbb{Z}_{>0} \\implies \\min(I \\cap \\mathbb{Z}_{>0}) = \\operatorname{lcm}(a, b) \\implies I = \\operatorname{lcm}(a, b)\\mathbb{Z}',
             reason: 'By Thm 1.15, every nonzero ideal equals all multiples of its least positive element.',
             highlight: true,
           },
           {
-            math: 'M \\in I \\implies M \\in m\\mathbb{Z} \\implies \\operatorname{lcm}(a, b) \\mid M',
+            math: 'M \\in I \\implies M \\in \\operatorname{lcm}(a, b)\\mathbb{Z} \\implies \\operatorname{lcm}(a, b) \\mid M',
             reason: 'Holds for every common multiple $M$ (positive, zero, or negative).',
           },
         ],
         math: [
           'I = a\\mathbb{Z} \\cap b\\mathbb{Z} = \\{\\text{common multiples of } a, b\\}',
-          '\\text{By Thm 1.15: } I = m\\mathbb{Z} \\text{ where } m = \\min(I \\cap \\mathbb{Z}_{>0}) = \\operatorname{lcm}(a, b)',
-          'M \\in I \\implies M \\in m\\mathbb{Z} \\implies \\operatorname{lcm}(a, b) \\mid M',
+          '\\text{By Thm 1.15: } I = \\operatorname{lcm}(a, b)\\mathbb{Z} \\implies \\forall\\, M \\in I:\\; \\operatorname{lcm}(a, b) \\mid M',
         ],
         note: 'Because $I = a\\mathbb{Z} \\cap b\\mathbb{Z}$ is closed under subtraction and contains $ab > 0$, Thm 1.15 forces every common multiple $M$ to be a multiple of $\\operatorname{lcm}(a, b)$.',
         isKeyManipulation: true,
@@ -1523,15 +1522,15 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
             reason: 'Every common multiple of $12$ and $18$ ($0, \\pm 36, \\pm 72, \\pm 108, \\dots$) is a multiple of $36$.',
           },
           {
-            math: 'M = q \\cdot \\operatorname{lcm}(a, b) + r \\;(0 \\le r < \\operatorname{lcm}(a, b)) \\implies a, b \\mid r \\implies r = 0',
-            reason: 'Any nonzero remainder $0 < r < \\operatorname{lcm}(a, b)$ would be a smaller positive common multiple (contradiction).',
+            math: '12 \\mid (-72) \\;\\land\\; 18 \\mid (-72) \\implies 36 \\mid (-72), \\qquad 36 \\mid 0',
+            reason: 'The property holds for negative common multiples and $0$ as well, not only positive $M$.',
           },
         ],
         math: [
           '12 \\mid 108 \\; (108 = 12 \\cdot 9), \\quad 18 \\mid 108 \\; (108 = 18 \\cdot 6) \\implies \\operatorname{lcm}(12, 18) = 36 \\mid 108',
-          '\\text{Generally: } M = q \\cdot \\operatorname{lcm}(a,b) + r \\implies a, b \\mid r \\implies r = 0',
+          '12, 18 \\mid (-72) \\implies 36 \\mid (-72), \\qquad 36 \\mid 0',
         ],
-        note: 'The concrete check on $(12, 18)$ also hints at the direct Division Algorithm proof shown in the Alt solution below.',
+        note: 'Testing positive, negative, and zero multiples of $(12, 18)$ confirms that every common multiple lands inside $36\\mathbb{Z}$ (see the Alt solution for a direct Division Algorithm proof).',
         tag: 'lcm-ex',
         chips: [{ text: '$36 \\mid 108$', tone: 'gold', tag: 'lcm-ex' }],
       },
@@ -1631,10 +1630,10 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\gcd(221, 35) = \\gcd(11, 35) = \\gcd(11, 2) = 1',
-            reason: 'Check via Lem 1.9 so we know the step size $(b/d, -a/d) = (35, -221)$.',
+            reason: 'Check via Lem 1.9 so we know the primitive step vector is $(35, -221)$.',
           },
           {
-            math: '(x, y) = (1 + 35k,\\; -6 - 221k) \\qquad (k \\in \\mathbb{Z})',
+            math: '(x, y) = (1 + 35t,\\; -6 - 221t) \\qquad (t \\in \\mathbb{Z})',
             reason: 'Complete integer solution family by Thm 1.12.',
             highlight: true,
           },
@@ -1642,12 +1641,12 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
         math: [
           '221 = 6\\cdot 35 + 11 \\implies 221(1) + 35(-6) = 11',
           '\\gcd(221, 35) = \\gcd(11, 35) = 1',
-          '(x, y) = (1 + 35k,\\; -6 - 221k) \\qquad (k \\in \\mathbb{Z})',
+          '(x, y) = (1 + 35t,\\; -6 - 221t) \\qquad (t \\in \\mathbb{Z})',
         ],
-        note: 'One division spots $(x_0, y_0) = (1, -6)$ immediately, and since $\\gcd(221, 35) = 1$, Thm 1.12 gives $(1 + 35k, -6 - 221k)$ for all $k \\in \\mathbb{Z}$.',
+        note: 'One division spots $(x_0, y_0) = (1, -6)$ immediately, and since $\\gcd(221, 35) = 1$, Thm 1.12 gives $(1 + 35t, -6 - 221t)$ for all $t \\in \\mathbb{Z}$.',
         isKeyManipulation: true,
         tag: 'l15-a',
-        chips: [{ text: '$(1+35k,\\, -6-221k)$', tone: 'blue', tag: 'l15-a' }],
+        chips: [{ text: '$(1+35t,\\, -6-221t)$', tone: 'blue', tag: 'l15-a' }],
       },
       {
         label: '2. Part (b): shrinking 158x - 57y = 7 by quotient substitution',
@@ -1686,7 +1685,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '(x, y) = (17 + 57t,\\; 47 + 158t) \\qquad (t \\in \\mathbb{Z})',
-            reason: 'By Thm 1.12 with $a = 158, b = -57, d = 1$, both step signs are positive.',
+            reason: 'By Thm 1.12 (with $\\gcd(158, 57) = 1$), both step signs are positive because the equation has a minus sign.',
           },
           {
             math: 'x > 0 \\;\\land\\; y > 0 \\iff 17 + 57t \\ge 1 \\;\\land\\; 47 + 158t \\ge 1 \\iff t \\ge 0',

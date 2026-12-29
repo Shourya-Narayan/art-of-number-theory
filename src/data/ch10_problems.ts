@@ -254,7 +254,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       '(a) Factor $P(X) = 6X^3 - 11X^2 - 4X + 4$ completely over $\\mathbb{Z}[X]$ using the Rational Root Theorem.\n(b) Prove that $\\alpha = \\sqrt[3]{2} + \\sqrt[3]{4}$ is irrational.',
     hint:
-      'In (a), list rational root candidates via Theorem 10.6 and prune quickly using $P(1)$ and $P(-1)$. In (b), cube $\\alpha = \\sqrt[3]{2} + \\sqrt[3]{4}$ using $(u + v)^3 = u^3 + v^3 + 3uv(u + v)$ to obtain a monic cubic in $\\mathbb{Z}[X]$.',
+      'In (a), list rational root candidates via Theorem 10.6 and prune quickly using $P(1)$ and $P(-1)$. In (b), cube $\\alpha = \\sqrt[3]{2} + \\sqrt[3]{4}$ directly and simplify $\\sqrt[3]{2}\\sqrt[3]{4} = 2$ to obtain a monic cubic in $\\mathbb{Z}[X]$.',
     keyIdea:
       'For (a), the Rational Root Theorem with $P(\\pm 1)$ filtering narrows candidates for $6X^3 - 11X^2 - 4X + 4$ to a quick test; for (b), noticing that $\\sqrt[3]{2}\\cdot\\sqrt[3]{4} = 2$ suggests cubing $\\alpha = \\sqrt[3]{2} + \\sqrt[3]{4}$ to obtain the monic cubic $X^3 - 6X - 6 = 0$, whose rational roots would have to be integers.',
     steps: [
@@ -289,15 +289,15 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Build Monic Cubic for α = ∛2 + ∛4',
         whyMove:
-          'Notice that the product of the two summands is $\\sqrt[3]{2} \\cdot \\sqrt[3]{4} = \\sqrt[3]{8} = 2 \\in \\mathbb{Z}$, so expanding $\\alpha^3$ via $(u + v)^3 = u^3 + v^3 + 3uv(u + v)$ closes onto a monic cubic in $\\alpha$ with integer coefficients.',
+          'Notice that the product of the two summands is $\\sqrt[3]{2} \\cdot \\sqrt[3]{4} = \\sqrt[3]{8} = 2 \\in \\mathbb{Z}$, so expanding $\\alpha^3$ directly via the sum-of-cubes identity closes onto a monic cubic in $\\alpha$ with integer coefficients.',
         lines: [
           {
-            math: 'u := \\sqrt[3]{2},\\; v := \\sqrt[3]{4} \\implies u^3 = 2,\\quad v^3 = 4,\\quad uv = \\sqrt[3]{8} = 2',
-            reason: 'Evaluate the elementary cube and product pieces of the two cube roots before expanding $(u + v)^3$.',
+            math: '(\\sqrt[3]{2})^3 = 2,\\qquad (\\sqrt[3]{4})^3 = 4,\\qquad \\sqrt[3]{2}\\cdot\\sqrt[3]{4} = \\sqrt[3]{8} = 2',
+            reason: 'Evaluate the elementary cube and product pieces of the two cube roots before expanding $\\alpha^3$.',
           },
           {
-            math: '\\alpha^3 = (u + v)^3 = u^3 + v^3 + 3uv(u + v) = 2 + 4 + 3(2)\\alpha = 6 + 6\\alpha',
-            reason: 'Substitute $u^3 + v^3 = 6$ and $uv = 2$, and replace $u + v$ back by $\\alpha$.',
+            math: '\\alpha^3 = (\\sqrt[3]{2} + \\sqrt[3]{4})^3 = 2 + 4 + 3\\sqrt[3]{2}\\sqrt[3]{4}\\,(\\sqrt[3]{2} + \\sqrt[3]{4}) = 6 + 6\\alpha',
+            reason: 'Substitute $\\sqrt[3]{2}\\sqrt[3]{4} = 2$ and replace $\\sqrt[3]{2} + \\sqrt[3]{4}$ back by $\\alpha$.',
           },
           {
             math: 'M(X) := X^3 - 6X - 6 \\in \\mathbb{Z}[X] \\text{ monic}, \\qquad M(\\alpha) = 0',
@@ -308,7 +308,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
         math: [
           '\\alpha^3 = 2 + 4 + 3\\sqrt[3]{2}\\sqrt[3]{4}\\,(\\sqrt[3]{2} + \\sqrt[3]{4}) = 6 + 6\\alpha \\implies \\alpha^3 - 6\\alpha - 6 = 0',
         ],
-        note: 'Using $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$ with $\\sqrt[3]{2}\\sqrt[3]{4} = \\sqrt[3]{8} = 2$ closes onto the monic integer polynomial $M(X) = X^3 - 6X - 6 \\in \\mathbb{Z}[X]$ with $M(\\alpha) = 0$.',
+        note: 'Expanding $(\\sqrt[3]{2} + \\sqrt[3]{4})^3$ with $\\sqrt[3]{2}\\sqrt[3]{4} = \\sqrt[3]{8} = 2$ closes onto the monic integer polynomial $M(X) = X^3 - 6X - 6 \\in \\mathbb{Z}[X]$ with $M(\\alpha) = 0$.',
         isKeyManipulation: true,
         tag: 'l1.3-cubic',
         chips: [{ text: 'M(X) = X³ − 6X − 6', tone: 'violet', tag: 'l1.3-cubic' }],
@@ -328,14 +328,14 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'M(X) = X^3 - 6X - 6 \\text{ monic},\\; M(\\alpha) = 0,\\; \\alpha \\notin \\mathbb{Z} \\xRightarrow{\\text{Thm 10.6(c)}} \\alpha \\notin \\mathbb{Q}',
-            reason: 'By the Monic Rational Root Theorem (or Eisenstein’s Criterion at $p = 2$ or $p = 3$), $\\alpha$ is irrational.',
+            reason: 'By the Monic Rational Root Theorem (or Eisenstein’s Criterion at the prime $2$ or $3$), $\\alpha$ is irrational.',
             highlight: true,
           },
         ],
         math: [
           '1 < 2 < (\\tfrac{4}{3})^3,\\; 1 < 4 < (\\tfrac{5}{3})^3 \\implies 1 < \\sqrt[3]{2} < \\tfrac{4}{3},\\; 1 < \\sqrt[3]{4} < \\tfrac{5}{3} \\implies 2 < \\alpha < 3',
         ],
-        note: 'By the Monic Rational Root Theorem in Theorem 10.6(c), any rational root of $M(X) = X^3 - 6X - 6$ must be an integer. Since $1 < \\sqrt[3]{2} < 4/3$ and $1 < \\sqrt[3]{4} < 5/3$, we obtain $2 < \\alpha < 3$, so $\\alpha \\notin \\mathbb{Z}$ and hence $\\alpha \\notin \\mathbb{Q}$.\n\nAlternatively, $M(X)$ is irreducible over $\\mathbb{Q}$ by Eisenstein’s Criterion at $p = 2$ or $p = 3$.',
+        note: 'By the Monic Rational Root Theorem in Theorem 10.6(c), any rational root of $M(X) = X^3 - 6X - 6$ must be an integer. Since $1 < \\sqrt[3]{2} < 4/3$ and $1 < \\sqrt[3]{4} < 5/3$, we obtain $2 < \\alpha < 3$, so $\\alpha \\notin \\mathbb{Z}$ and hence $\\alpha \\notin \\mathbb{Q}$.\n\nAlternatively, $M(X)$ is irreducible over $\\mathbb{Q}$ by Eisenstein’s Criterion at the prime $2$ or $3$.',
         isKeyManipulation: true,
         tag: 'l1.3-irrat',
         chips: [
@@ -604,15 +604,15 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Anchor the orbit at $a_0 = 0$ so $a_1 = f(a_0)$ and $a_k = a_0$ forms a return loop.',
           },
           {
-            math: 'm := \\min\\{t \\in \\mathbb{Z}_{\\ge 1} : a_t = 0\\} \\le k',
+            math: 'm := \\min\\{n \\in \\mathbb{Z}_{\\ge 1} : a_n = 0\\} \\le k',
             reason: 'Since $k$ lies in the nonempty set of positive return indices, Well-Ordering supplies a minimal return index $m \\ge 1$.',
             highlight: true,
           },
         ],
         math: [
-          'a_0 := 0, \\quad a_{n} = f(a_{n-1}) \\; (n \\ge 1), \\qquad m := \\min\\{t \\ge 1 : a_t = 0\\}',
+          'a_0 := 0, \\quad a_{n} = f(a_{n-1}) \\; (n \\ge 1), \\qquad m := \\min\\{n \\ge 1 : a_n = 0\\}',
         ],
-        note: 'Because $a_k = 0$ for some $k \\ge 3$, the set $\\{t \\ge 1 : a_t = 0\\}$ is nonempty, so by the Well-Ordering Principle there exists a smallest positive return index $m \\le k$.',
+        note: 'Because $a_k = 0$ for some $k \\ge 3$, the set $\\{n \\ge 1 : a_n = 0\\}$ is nonempty, so by the Well-Ordering Principle there exists a smallest positive return index $m \\le k$.',
         tag: 'l2.1-min',
         chips: [{ text: 'a₀ = 0, m minimal', tone: 'blue', tag: 'l2.1-min' }],
       },
@@ -646,11 +646,11 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Invoke Cycle-Length Theorem (Thm 10.5)',
         whyMove:
-          'Now that $a_0, a_1, \\dots, a_{m-1}$ form a genuine cycle of pairwise distinct integers under $f \\in \\mathbb{Z}[X]$, invoke Theorem 10.5 to bound $m \\le 2$ and conclude $a_1 = 0$ or $a_2 = 0$.',
+          'Now that $a_0, a_1, \\dots, a_{m-1}$ form a genuine cycle of pairwise distinct integers under $f \\in \\mathbb{Z}[x]$, invoke Theorem 10.5 to bound $m \\le 2$ and conclude $a_1 = 0$ or $a_2 = 0$.',
         lines: [
           {
             math: 'f(a_0) = a_1,\\; f(a_1) = a_2,\\; \\dots,\\; f(a_{m-1}) = a_m = a_0 \\qquad (a_0, \\dots, a_{m-1} \\text{ distinct})',
-            reason: 'Record the verified $m$-cycle of pairwise distinct integers under $f \\in \\mathbb{Z}[X]$.',
+            reason: 'Record the verified $m$-cycle of pairwise distinct integers under $f \\in \\mathbb{Z}[x]$.',
           },
           {
             math: 'm \\le 2 \\quad (\\text{by Thm 10.5}) \\implies m = 1 \\text{ or } m = 2 \\implies a_1 = 0 \\text{ or } a_2 = 0',
@@ -661,7 +661,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
         math: [
           'f(a_0) = a_1,\\; f(a_1) = a_2,\\; \\dots,\\; f(a_{m-1}) = a_0 \\implies m \\le 2 \\implies a_1 = 0 \\text{ or } a_2 = 0',
         ],
-        note: 'Now $a_0, a_1, \\dots, a_{m-1}$ are $m$ pairwise distinct integers forming a cycle under $f \\in \\mathbb{Z}[X]$, so Theorem 10.5 forces $m \\le 2$, meaning either $a_1 = 0$ (when $m = 1$) or $a_2 = 0$ (when $m = 2$).',
+        note: 'Now $a_0, a_1, \\dots, a_{m-1}$ are $m$ pairwise distinct integers forming a cycle under $f \\in \\mathbb{Z}[x]$, so Theorem 10.5 forces $m \\le 2$, meaning either $a_1 = 0$ (when $m = 1$) or $a_2 = 0$ (when $m = 2$).',
         isKeyManipulation: true,
         tag: 'l2.1-done',
         chips: [{ text: 'm ≤ 2 ⇒ a₁ = 0 or a₂ = 0', tone: 'green', tag: 'l2.1-done' }],
@@ -824,26 +824,26 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Pack consecutive residue pairs into a finite state space of size $k^2$.',
           },
           {
-            math: '\\text{Among } u_0, u_1, \\dots, u_{k^2} \\; (k^2 + 1 \\text{ pairs}),\\; \\exists\\, 0 \\le i < j \\le k^2:\\; u_i = u_j',
+            math: '\\text{Among } u_0, u_1, \\dots, u_{k^2} \\; (k^2 + 1 \\text{ pairs}),\\; \\exists\\, 0 \\le n_1 < n_2 \\le k^2:\\; u_{n_1} = u_{n_2}',
             reason: 'Apply the Pigeonhole Principle to force two identical state pairs.',
           },
           {
-            math: 'd := j - i \\ge 1 \\implies u_i = u_{i+d}',
-            reason: 'Record the positive shift $d \\ge 1$ giving eventual periodicity from index $i$ onward.',
+            math: 'd := n_2 - n_1 \\ge 1 \\implies u_{n_1} = u_{n_1+d}',
+            reason: 'Record the positive shift $d \\ge 1$ giving eventual periodicity from index $n_1$ onward.',
             highlight: true,
           },
         ],
         math: [
           'u_n := (c_n \\bmod k,\\; c_{n+1} \\bmod k) \\in (\\mathbb{Z}/k\\mathbb{Z})^2 \\quad (k^2 \\text{ total states})',
         ],
-        note: 'Because $(\\mathbb{Z}/k\\mathbb{Z})^2$ has only $k^2$ elements, among the $k^2 + 1$ state pairs $u_0, u_1, \\dots, u_{k^2}$ two must coincide: $u_i = u_j$ for some $0 \\le i < j \\le k^2$. Set $d := j - i \\ge 1$.',
+        note: 'Because $(\\mathbb{Z}/k\\mathbb{Z})^2$ has only $k^2$ elements, among the $k^2 + 1$ state pairs $u_0, u_1, \\dots, u_{k^2}$ two must coincide: $u_{n_1} = u_{n_2}$ for some $0 \\le n_1 < n_2 \\le k^2$. Set $d := n_2 - n_1 \\ge 1$.',
         tag: 'l2.3-php',
-        chips: [{ text: 'k² + 1 pairs ⇒ uᵢ = uᵢ₊d', tone: 'blue', tag: 'l2.3-php' }],
+        chips: [{ text: 'k² + 1 pairs ⇒ u(n₁) = u(n₁+d)', tone: 'blue', tag: 'l2.3-php' }],
       },
       {
         label: '2. Invert b mod k to Run the Recurrence Backward',
         whyMove:
-          'Eventual periodicity $u_i = u_{i+d}$ does not guarantee that $c_0 = 0$ ever repeats if $i > 0$; use the hypothesis $\\gcd(k, b) = 1$ to invert $b \\bmod k$ so every state pair uniquely determines its predecessor.',
+          'Eventual periodicity $u_{n_1} = u_{n_1+d}$ does not guarantee that $c_0 = 0$ ever repeats if $n_1 > 0$; use the hypothesis $\\gcd(k, b) = 1$ to invert $b \\bmod k$ so every state pair uniquely determines its predecessor.',
         lines: [
           {
             math: '\\gcd(k, b) = 1 \\xRightarrow{\\text{Thm 4.5}} \\exists\\, b^{-1} \\in \\mathbb{Z} \\text{ with } b \\cdot b^{-1} \\equiv 1 \\pmod{k}',
@@ -866,15 +866,15 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Rewind to Pure Periodicity Starting at Index 0',
         whyMove:
-          'Use backward determinism from Step 2 to peel off the pre-period $i$ one step at a time until $u_0 = u_d$, turning eventual periodicity into pure periodicity starting right at $c_0 = 0$.',
+          'Use backward determinism from Step 2 to peel off the pre-period $n_1$ one step at a time until $u_0 = u_d$, turning eventual periodicity into pure periodicity starting right at $c_0 = 0$.',
         lines: [
           {
-            math: 'u_t = u_{t+d} \\xRightarrow{\\text{Step 2}} u_{t-1} = u_{t+d-1} \\qquad (\\forall t \\ge 1)',
+            math: 'u_n = u_{n+d} \\xRightarrow{\\text{Step 2}} u_{n-1} = u_{n+d-1} \\qquad (\\forall n \\ge 1)',
             reason: 'Reversibility of the state transition lets us step both indices down by $1$.',
           },
           {
-            math: 'u_i = u_{i+d} \\implies u_{i-1} = u_{i+d-1} \\implies \\dots \\implies u_0 = u_d',
-            reason: 'Repeat the backward step $i$ times to reach index $0$.',
+            math: 'u_{n_1} = u_{n_1+d} \\implies u_{n_1-1} = u_{n_1+d-1} \\implies \\dots \\implies u_0 = u_d',
+            reason: 'Repeat the backward step $n_1$ times to reach index $0$.',
           },
           {
             math: 'u_{n+d} = u_n \\qquad (\\forall n \\ge 0)',
@@ -883,9 +883,9 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'u_i = u_{i+d} \\implies u_{i-1} = u_{i+d-1} \\implies \\dots \\implies u_0 = u_d',
+          'u_{n_1} = u_{n_1+d} \\implies u_{n_1-1} = u_{n_1+d-1} \\implies \\dots \\implies u_0 = u_d',
         ],
-        note: 'Stepping backward $i$ times from $u_i = u_{i+d}$ reaches $u_0 = u_d$, and stepping forward by induction gives $u_{n+d} = u_n$ for all $n \\ge 0$ (pure periodicity with no pre-period tail).',
+        note: 'Stepping backward $n_1$ times from $u_{n_1} = u_{n_1+d}$ reaches $u_0 = u_d$, and stepping forward by induction gives $u_{n+d} = u_n$ for all $n \\ge 0$ (pure periodicity with no pre-period tail).',
         isKeyManipulation: true,
         tag: 'l2.3-pure',
         chips: [{ text: 'Purely periodic: uₙ₊d = uₙ', tone: 'green', tag: 'l2.3-pure' }],
@@ -1211,10 +1211,10 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Monic Rational Root Theorem Forces Irrationality',
         whyMove:
-          'Because $g(X) = X^5 + X - 10$ is monic with integer coefficients, Theorem 10.6(c) upgrades $r \\notin \\mathbb{Z}$ directly to $r \\notin \\mathbb{Q}$.',
+          'Because $g(x) = x^5 + x - 10$ is monic with integer coefficients, Theorem 10.6(c) upgrades $r \\notin \\mathbb{Z}$ directly to $r \\notin \\mathbb{Q}$.',
         lines: [
           {
-            math: 'g(X) = X^5 + X - 10 \\in \\mathbb{Z}[X] \\text{ is monic}, \\qquad g(r) = 0',
+            math: 'g(x) = x^5 + x - 10 \\in \\mathbb{Z}[x] \\text{ is monic}, \\qquad g(r) = 0',
             reason: 'Verify both hypotheses (monic and integer coefficients) required by Theorem 10.6(c).',
           },
           {
@@ -1224,7 +1224,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'g(X) = X^5 + X - 10 \\in \\mathbb{Z}[X] \\text{ monic}, \\quad g(r) = 0, \\quad r \\notin \\mathbb{Z} \\implies r \\notin \\mathbb{Q}',
+          'g(x) = x^5 + x - 10 \\in \\mathbb{Z}[x] \\text{ monic}, \\quad g(r) = 0, \\quad r \\notin \\mathbb{Z} \\implies r \\notin \\mathbb{Q}',
         ],
         note: 'By Theorem 10.6(c), any rational root of a monic integer polynomial must be an integer. Since $r \\in (1, 2)$ is not an integer, $r$ must be irrational.',
         isKeyManipulation: true,
@@ -1477,8 +1477,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'Name the set of integer solutions to $Q(t) = P^{(k)}(t) = t$.',
           },
           {
-            math: '\\forall t \\in S:\\; \\text{minimal period } m \\in \\{1, 2\\} \\xRightarrow{\\text{Thm 10.5 / WE 10.26}} P(P(t)) = t',
-            reason: 'Both $m = 1$ ($P(t) = t$) and $m = 2$ ($P(P(t)) = t$) satisfy $P(P(t)) = t$, removing $k$ from the problem.',
+            math: '\\forall t \\in S:\\; \\text{minimal period is } 1 \\text{ or } 2 \\xRightarrow{\\text{Thm 10.5 / WE 10.26}} P(P(t)) = t',
+            reason: 'Both period $1$ ($P(t) = t$) and period $2$ ($P(P(t)) = t$) satisfy $P(P(t)) = t$, removing $k$ from the problem.',
             highlight: true,
           },
         ],
@@ -1515,47 +1515,47 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Case 2: Cross-Divisibility Against a 2-Cycle {t₀, t₁}',
         whyMove:
-          'When $S$ contains a genuine $2$-cycle $\\{t_0, t_1\\}$, $P(P(X)) - X$ has degree $n^2 > n$, which is too large; apply Theorem 10.4 back and forth between any $t \\in S$ (with $u = P(t)$) and both $t_0, t_1$ to produce two exact magnitude equalities.',
+          'When $S$ contains a genuine $2$-cycle $\\{t_0, t_1\\}$, $P(P(X)) - X$ has degree $n^2 > n$, which is too large; apply Theorem 10.4 back and forth between any $t \\in S$ (with image $P(t)$) and both $t_0, t_1$ to produce two exact magnitude equalities.',
         lines: [
           {
-            math: 't_0 \\in S,\\; t_1 := P(t_0) \\neq t_0,\\; P(t_1) = t_0; \\qquad t \\in S,\\; u := P(t),\\; P(u) = t',
-            reason: 'Fix one genuine $2$-cycle $\\{t_0, t_1\\}$ and pair any $t \\in S$ with its image $u = P(t)$.',
+            math: 't_0 \\in S,\\; t_1 := P(t_0) \\neq t_0,\\; P(t_1) = t_0; \\qquad t \\in S,\\; P(P(t)) = t',
+            reason: 'Fix one genuine $2$-cycle $\\{t_0, t_1\\}$ and pair any $t \\in S$ with its image $P(t)$.',
           },
           {
-            math: '(t - t_0) \\mid (P(t) - P(t_0)) = (u - t_1) \\mid (P(u) - P(t_1)) = (t - t_0) \\implies |t - t_0| = |u - t_1|',
-            reason: 'Apply Theorem 10.4 twice to $(t, t_0)$ and $(u, t_1)$ (noting $t = t_0 \\iff u = t_1$) to prove mutual divisibility.',
+            math: '(t - t_0) \\mid (P(t) - P(t_0)) = (P(t) - t_1) \\mid (P(P(t)) - P(t_1)) = (t - t_0) \\implies |t - t_0| = |P(t) - t_1|',
+            reason: 'Apply Theorem 10.4 twice to $(t, t_0)$ and $(P(t), t_1)$ (noting $t = t_0 \\iff P(t) = t_1$) to prove mutual divisibility.',
           },
           {
-            math: '(t - t_1) \\mid (u - t_0) \\mid (t - t_1) \\implies |t - t_1| = |u - t_0|',
+            math: '(t - t_1) \\mid (P(t) - t_0) \\mid (t - t_1) \\implies |t - t_1| = |P(t) - t_0|',
             reason: 'Swap the roles of $t_0$ and $t_1$ symmetrically to obtain the second exact distance equality.',
             highlight: true,
           },
         ],
         math: [
-          't_1 = P(t_0) \\neq t_0, \\; P(t_1) = t_0; \\quad u := P(t) \\implies (t - t_0) \\mid (u - t_1) \\mid (t - t_0)',
-          '|t - t_0| = |u - t_1| \\qquad \\text{and} \\qquad |t - t_1| = |u - t_0|',
+          't_1 = P(t_0) \\neq t_0, \\; P(t_1) = t_0 \\implies (t - t_0) \\mid (P(t) - t_1) \\mid (t - t_0)',
+          '|t - t_0| = |P(t) - t_1| \\qquad \\text{and} \\qquad |t - t_1| = |P(t) - t_0|',
         ],
-        note: 'Suppose $t_0 \\in S$ has $t_1 := P(t_0) \\neq t_0$. For any $t \\in S$, let $u := P(t)$ (so $P(u) = t$). Applying Theorem 10.4 to $(t, t_0)$ and $(u, t_1)$ yields mutual divisibility $|t - t_0| = |u - t_1|$ (note $t = t_0 \\iff u = t_1$), and symmetrically $|t - t_1| = |u - t_0|$.',
+        note: 'Suppose $t_0 \\in S$ has $t_1 := P(t_0) \\neq t_0$. For any $t \\in S$ (so $P(P(t)) = t$), applying Theorem 10.4 to $(t, t_0)$ and $(P(t), t_1)$ yields mutual divisibility $|t - t_0| = |P(t) - t_1|$ (note $t = t_0 \\iff P(t) = t_1$), and symmetrically $|t - t_1| = |P(t) - t_0|$.',
         isKeyManipulation: true,
         tag: 'l3.1-cross',
-        chips: [{ text: '|t−t₀|=|u−t₁|, |t−t₁|=|u−t₀|', tone: 'violet', tag: 'l3.1-cross' }],
+        chips: [{ text: '|t−t₀|=|P(t)−t₁|, |t−t₁|=|P(t)−t₀|', tone: 'violet', tag: 'l3.1-cross' }],
       },
       {
         label: '4. Sign Analysis Forces Shared Midpoint P(t) + t = t₀ + t₁',
         whyMove:
-          'Check every sign combination of $|t - t_0| = |u - t_1|$ and $|t - t_1| = |u - t_0|$: all consistent branches force the shared midpoint equation $P(t) + t = t_0 + t_1$, collapsing all of $S$ into the roots of a single degree-$n$ polynomial.',
+          'Check every sign combination of $|t - t_0| = |P(t) - t_1|$ and $|t - t_1| = |P(t) - t_0|$: all consistent branches force the shared midpoint equation $P(t) + t = t_0 + t_1$, collapsing all of $S$ into the roots of a single degree-$n$ polynomial.',
         lines: [
           {
-            math: '\\text{Branch } (+,+):\\; t - t_0 = u - t_1 \\text{ and } t - t_1 = u - t_0 \\implies t_1 - t_0 = t_0 - t_1 \\implies t_0 = t_1 \\; (\\bot)',
+            math: '\\text{Branch } (+,+):\\; t - t_0 = P(t) - t_1 \\text{ and } t - t_1 = P(t) - t_0 \\implies t_1 - t_0 = t_0 - t_1 \\implies t_0 = t_1 \\; (\\bot)',
             reason: 'Subtracting the two equations contradicts $t_0 \\neq t_1$, ruling out the $(+, +)$ sign pair.',
           },
           {
-            math: '\\text{Branch } (+,-):\\; t - t_0 = u - t_1 \\text{ and } t - t_1 = -(u - t_0) \\implies 2t = 2t_0 \\implies t = t_0 \\implies u + t = t_1 + t_0',
-            reason: 'Adding the two equations forces $t = t_0$ and $u = t_1$, which already satisfies $u + t = t_0 + t_1$.',
+            math: '\\text{Branch } (+,-):\\; t - t_0 = P(t) - t_1 \\text{ and } t - t_1 = -(P(t) - t_0) \\implies 2t = 2t_0 \\implies t = t_0 \\implies P(t) + t = t_1 + t_0',
+            reason: 'Adding the two equations forces $t = t_0$ and $P(t) = t_1$, which already satisfies $P(t) + t = t_0 + t_1$.',
           },
           {
-            math: '\\text{Branch } (-,\\pm):\\; t - t_0 = -(u - t_1) \\implies u + t = t_0 + t_1',
-            reason: 'Whenever the first equation takes the minus sign, rearranging yields $u + t = t_0 + t_1$ directly.',
+            math: '\\text{Branch } (-,\\pm):\\; t - t_0 = -(P(t) - t_1) \\implies P(t) + t = t_0 + t_1',
+            reason: 'Whenever the first equation takes the minus sign, rearranging yields $P(t) + t = t_0 + t_1$ directly.',
           },
           {
             math: '\\forall t \\in S:\\; P(t) + t - (t_0 + t_1) = 0, \\quad \\deg\\bigl(P(X) + X - (t_0 + t_1)\\bigr) = n > 1 \\implies |S| \\le n',
@@ -1564,10 +1564,10 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          't - t_0 = u - t_1 \\;\\text{and}\\; t - t_1 = u - t_0 \\implies t_1 - t_0 = t_0 - t_1 \\implies t_0 = t_1 \\; (\\bot)',
-          '\\text{Therefore } t - t_0 = -(u - t_1) \\implies P(t) + t = t_0 + t_1 \\quad (\\forall t \\in S)',
+          't - t_0 = P(t) - t_1 \\;\\text{and}\\; t - t_1 = P(t) - t_0 \\implies t_1 - t_0 = t_0 - t_1 \\implies t_0 = t_1 \\; (\\bot)',
+          '\\text{Therefore } t - t_0 = -(P(t) - t_1) \\implies P(t) + t = t_0 + t_1 \\quad (\\forall t \\in S)',
         ],
-        note: 'Check the sign combinations in turn. If both signs are $+$, subtracting gives $t_1 - t_0 = t_0 - t_1$, contradicting $t_0 \\neq t_1$. If $t - t_0 = u - t_1$ and $t - t_1 = -(u - t_0)$, adding gives $t = t_0$, which already satisfies $u + t = t_1 + t_0$.\n\nFinally, if $t - t_0 = -(u - t_1)$, then $u + t = t_0 + t_1$ directly. Since $\\deg P = n > 1$, every $t \\in S$ is a root of the nonzero degree-$n$ polynomial $P(X) + X - (t_0 + t_1)$, proving $|S| \\le n$.',
+        note: 'Check the sign combinations in turn. If both signs are $+$, subtracting gives $t_1 - t_0 = t_0 - t_1$, contradicting $t_0 \\neq t_1$. If $t - t_0 = P(t) - t_1$ and $t - t_1 = -(P(t) - t_0)$, adding gives $t = t_0$, which already satisfies $P(t) + t = t_1 + t_0$.\n\nFinally, if $t - t_0 = -(P(t) - t_1)$, then $P(t) + t = t_0 + t_1$ directly. Since $\\deg P = n > 1$, every $t \\in S$ is a root of the nonzero degree-$n$ polynomial $P(X) + X - (t_0 + t_1)$, proving $|S| \\le n$.',
         isKeyManipulation: true,
         tag: 'l3.1-mirror',
         chips: [
@@ -1579,7 +1579,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'In IMO 2006 Q5, mutual divisibility against a single $2$-cycle forces all periodic integer points of $P \\in \\mathbb{Z}[X]$ to share the same midpoint $(t + P(t))/2 = (t_0 + t_1)/2$, reducing a degree-$n^k$ root count to a single degree-$n$ polynomial.',
     pitfall:
-      'First, never forget where $\\deg P = n > 1$ enters the proof. At $n = 1$, $P(X) = X$ makes $P(X) - X \\equiv 0$ and $P(X) = c - X$ makes $P(X) + X - c \\equiv 0$, admitting infinitely many periodic integers.\n\nSecond, do not overlook the mixed-sign branch $t - t_0 = u - t_1$ with $t - t_1 = -(u - t_0)$: it forces $t = t_0$, which already satisfies $P(t) + t = t_0 + t_1$, rather than a contradiction.',
+      'First, never forget where $\\deg P = n > 1$ enters the proof. At $n = 1$, $P(X) = X$ makes $P(X) - X \\equiv 0$ and $P(X) = t_0 + t_1 - X$ makes $P(X) + X - (t_0 + t_1) \\equiv 0$, admitting infinitely many periodic integers.\n\nSecond, do not overlook the mixed-sign branch $t - t_0 = P(t) - t_1$ with $t - t_1 = -(P(t) - t_0)$: it forces $t = t_0$, which already satisfies $P(t) + t = t_0 + t_1$, rather than a contradiction.',
     relations: [
       { kind: 'requires', target: '10/thm-10.4' },
       { kind: 'requires', target: '10/thm-10.5' },
@@ -1599,29 +1599,29 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $P(X) \\in \\mathbb{Z}[X]$ be any non-constant polynomial, and let $k, m \\ge 1$ be positive integers. Prove that there exist infinitely many positive integers $n$ such that each of the $k$ consecutive polynomial values $P(n + 1), P(n + 2), \\dots, P(n + k)$ is nonzero and has at least $m$ distinct prime divisors.',
     hint:
-      'Invoke Schur’s Theorem (Theorem 10.12) to choose $km$ distinct primes $p_{i,j}$ together with witnesses $P(r_{i,j}) \\equiv 0 \\pmod{p_{i,j}}$. Combine $n \\equiv r_{i,j} - i \\pmod{p_{i,j}}$ by CRT and choose $n$ larger than every real root of $P$.',
+      'Invoke Schur’s Theorem (Theorem 10.12) to choose $km$ distinct primes $p_{i,j}$ together with witnesses $P(n_{i,j}) \\equiv 0 \\pmod{p_{i,j}}$. Combine $n \\equiv n_{i,j} - i \\pmod{p_{i,j}}$ by CRT and choose $n$ larger than every real root of $P$.',
     keyIdea:
-      'Wanting $k$ consecutive polynomial values $P(n + i)$ to each carry at least $m$ distinct prime factors echoes the CRT pool construction of WE 10.31, except the primes must actually divide values of $P$.\n\nSchur’s Theorem (Thm 10.12) supplies $km$ distinct primes $p_{i,j}$ with roots $P(r_{i,j}) \\equiv 0 \\pmod{p_{i,j}}$, and CRT aligns them via $n \\equiv r_{i,j} - i \\pmod{p_{i,j}}$.',
+      'Wanting $k$ consecutive polynomial values $P(n + i)$ to each carry at least $m$ distinct prime factors echoes the CRT pool construction of WE 10.31, except the primes must actually divide values of $P$.\n\nSchur’s Theorem (Thm 10.12) supplies $km$ distinct primes $p_{i,j}$ with roots $P(n_{i,j}) \\equiv 0 \\pmod{p_{i,j}}$, and CRT aligns them via $n \\equiv n_{i,j} - i \\pmod{p_{i,j}}$.',
     steps: [
       {
         label: '1. Harvest km Distinct Prime Divisors via Schur’s Theorem',
         whyMove:
-          'Unlike WE 10.31, we cannot choose arbitrary primes because each prime must actually divide some value of $P$; invoke Schur’s Theorem (Thm 10.12) to harvest $km$ distinct primes from $\\mathcal{P}(P)$ paired with modular root witnesses $r_{i,j}$.',
+          'Unlike WE 10.31, we cannot choose arbitrary primes because each prime must actually divide some value of $P$; invoke Schur’s Theorem (Thm 10.12) to harvest $km$ distinct primes from $\\mathcal{P}(P)$ paired with modular root witnesses $n_{i,j}$.',
         lines: [
           {
-            math: 'P \\in \\mathbb{Z}[X] \\text{ non-constant} \\xRightarrow{\\text{Thm 10.12}} \\mathcal{P}(P) = \\{p \\text{ prime} : \\exists\\, r \\in \\mathbb{Z},\\; p \\mid P(r)\\} \\text{ is infinite}',
+            math: 'P \\in \\mathbb{Z}[X] \\text{ non-constant} \\xRightarrow{\\text{Thm 10.12}} \\mathcal{P}(P) = \\{p \\text{ prime} : \\exists\\, n \\in \\mathbb{Z},\\; p \\mid P(n)\\} \\text{ is infinite}',
             reason: 'Schur’s Theorem supplies an infinite set of prime divisors of values of $P$.',
           },
           {
-            math: '\\text{Pick } km \\text{ pairwise distinct primes } p_{i,j} \\in \\mathcal{P}(P) \\text{ and } r_{i,j} \\in \\mathbb{Z} \\text{ with } P(r_{i,j}) \\equiv 0 \\pmod{p_{i,j}}',
+            math: '\\text{Pick } km \\text{ pairwise distinct primes } p_{i,j} \\in \\mathcal{P}(P) \\text{ and } n_{i,j} \\in \\mathbb{Z} \\text{ with } P(n_{i,j}) \\equiv 0 \\pmod{p_{i,j}}',
             reason: 'Index the $km$ distinct primes and their root witnesses by $1 \\le i \\le k$ and $1 \\le j \\le m$.',
             highlight: true,
           },
         ],
         math: [
-          '\\mathcal{P}(P) \\text{ infinite (Thm 10.12)} \\implies \\exists\\text{ distinct primes } p_{i,j} \\text{ and } r_{i,j} \\in \\mathbb{Z}:\\; p_{i,j} \\mid P(r_{i,j})',
+          '\\mathcal{P}(P) \\text{ infinite (Thm 10.12)} \\implies \\exists\\text{ distinct primes } p_{i,j} \\text{ and } n_{i,j} \\in \\mathbb{Z}:\\; p_{i,j} \\mid P(n_{i,j})',
         ],
-        note: 'By Schur’s Theorem, $\\mathcal{P}(P)$ is infinite, so we can select $km$ pairwise distinct primes $p_{i,j}$ ($1 \\le i \\le k$, $1 \\le j \\le m$), each paired with an integer $r_{i,j}$ satisfying $p_{i,j} \\mid P(r_{i,j})$.',
+        note: 'By Schur’s Theorem, $\\mathcal{P}(P)$ is infinite, so we can select $km$ pairwise distinct primes $p_{i,j}$ ($1 \\le i \\le k$, $1 \\le j \\le m$), each paired with an integer $n_{i,j}$ satisfying $p_{i,j} \\mid P(n_{i,j})$.',
         isKeyManipulation: true,
         tag: 'l3.2-schur',
         chips: [{ text: 'km distinct primes from Schur', tone: 'blue', tag: 'l3.2-schur' }],
@@ -1629,54 +1629,54 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Align All km Roots with CRT',
         whyMove:
-          'Shift each witness congruence by $-i$ so that $n + i \\equiv r_{i,j} \\pmod{p_{i,j}}$ holds across all $km$ pairs simultaneously; distinctness of all $km$ primes makes the CRT moduli pairwise coprime.',
+          'Shift each witness congruence by $-i$ so that $n + i \\equiv n_{i,j} \\pmod{p_{i,j}}$ holds across all $km$ pairs simultaneously; distinctness of all $km$ primes makes the CRT moduli pairwise coprime.',
         lines: [
           {
-            math: 'n \\equiv r_{i,j} - i \\pmod{p_{i,j}} \\qquad (1 \\le i \\le k,\\; 1 \\le j \\le m)',
-            reason: 'Set up $km$ linear congruences aligning $n + i$ with each modular root witness $r_{i,j}$ modulo $p_{i,j}$.',
+            math: 'n \\equiv n_{i,j} - i \\pmod{p_{i,j}} \\qquad (1 \\le i \\le k,\\; 1 \\le j \\le m)',
+            reason: 'Set up $km$ linear congruences aligning $n + i$ with each modular root witness $n_{i,j}$ modulo $p_{i,j}$.',
           },
           {
-            math: 'M := \\prod_{i=1}^{k} \\prod_{j=1}^{m} p_{i,j} \\xRightarrow{\\text{Thm 4.7}} \\exists!\\, n_0 \\bmod M:\\; n = n_0 + tM \\text{ solves all } km \\text{ congruences}',
-            reason: 'Pairwise distinct primes are pairwise coprime, so CRT (Thm 4.7) yields an infinite progression of solutions.',
+            math: 'p_{i,j} \\text{ pairwise distinct primes} \\xRightarrow{\\text{Thm 4.7}} \\exists\\text{ unique residue class } n \\equiv n_0 \\pmod{\\prod_{i=1}^k \\prod_{j=1}^m p_{i,j}}',
+            reason: 'Pairwise distinct primes are pairwise coprime, so CRT (Thm 4.7) yields an infinite progression of positive solutions $n$.',
             highlight: true,
           },
         ],
         math: [
-          'n \\equiv r_{i,j} - i \\pmod{p_{i,j}} \\quad (1 \\le i \\le k,\\; 1 \\le j \\le m)',
+          'n \\equiv n_{i,j} - i \\pmod{p_{i,j}} \\quad (1 \\le i \\le k,\\; 1 \\le j \\le m)',
         ],
-        note: 'Because the $km$ moduli $p_{i,j}$ are pairwise distinct primes (hence pairwise coprime), the Chinese Remainder Theorem yields a unique residue class $n \\equiv n_0 \\pmod{M}$, where $M = \\prod_{i,j} p_{i,j}$.',
+        note: 'Because the $km$ moduli $p_{i,j}$ are pairwise distinct primes (hence pairwise coprime), the Chinese Remainder Theorem yields a unique residue class $n \\equiv n_0 \\pmod{\\prod_{i,j} p_{i,j}}$, giving infinitely many arbitrarily large positive integers $n$.',
         isKeyManipulation: true,
         tag: 'l3.2-crt',
-        chips: [{ text: 'n + i ≡ rᵢⱼ (mod pᵢⱼ)', tone: 'violet', tag: 'l3.2-crt' }],
+        chips: [{ text: 'n + i ≡ nᵢⱼ (mod pᵢⱼ)', tone: 'violet', tag: 'l3.2-crt' }],
       },
       {
         label: '3. Verify Divisibility via Master Law & Lift Past Roots',
         whyMove:
-          'Transfer the modular roots to $P(n + i)$ via Theorem 10.4, and lift $t$ large enough to clear all real roots of $P$ so no value $P(n + i)$ degenerates to $0$.',
+          'Transfer the modular roots to $P(n + i)$ via Theorem 10.4, and choose $n$ large enough in the CRT residue class to clear all real roots of $P$ so no value $P(n + i)$ degenerates to $0$.',
         lines: [
           {
-            math: 'n + i \\equiv r_{i,j} \\pmod{p_{i,j}} \\xRightarrow{\\text{Thm 10.4}} P(n + i) \\equiv P(r_{i,j}) \\equiv 0 \\pmod{p_{i,j}}',
+            math: 'n + i \\equiv n_{i,j} \\pmod{p_{i,j}} \\xRightarrow{\\text{Thm 10.4}} P(n + i) \\equiv P(n_{i,j}) \\equiv 0 \\pmod{p_{i,j}}',
             reason: 'Apply the Master Polynomial Divisibility Law to prove $p_{i,j} \\mid P(n + i)$ for every $1 \\le j \\le m$.',
           },
           {
-            math: 'R := \\max\\bigl(\\{0\\} \\cup \\{|x| : x \\in \\mathbb{R},\\; P(x) = 0\\}\\bigr) < \\infty',
-            reason: 'Non-constant $P$ has at most $\\deg P$ real roots, so choosing $n = n_0 + tM > R$ keeps every $n + i > R$.',
+            math: '\\deg P \\ge 1 \\implies P \\text{ has at most } \\deg P \\text{ real roots}',
+            reason: 'Non-constant $P$ has finitely many real roots, so every sufficiently large $n$ in the CRT class keeps every $n + i$ strictly above all real roots.',
           },
           {
-            math: '\\forall t \\text{ with } n_0 + tM > R:\\; P(n + i) \\neq 0 \\text{ and } \\prod_{j=1}^{m} p_{i,j} \\mid P(n + i) \\quad (1 \\le i \\le k)',
-            reason: 'Every sufficiently large $n = n_0 + tM$ yields $k$ consecutive nonzero values each carrying at least $m$ distinct prime divisors.',
+            math: '\\text{For all sufficiently large } n \\equiv n_0 \\pmod{\\prod_{i,j} p_{i,j}}:\\; P(n + i) \\neq 0 \\;\\land\\; \\prod_{j=1}^{m} p_{i,j} \\mid P(n + i) \\quad (1 \\le i \\le k)',
+            reason: 'Infinitely many positive integers $n$ yield $k$ consecutive nonzero values each carrying at least $m$ distinct prime divisors.',
             highlight: true,
           },
         ],
         math: [
-          'P(n + i) \\equiv P(r_{i,j}) \\equiv 0 \\pmod{p_{i,j}} \\implies \\prod_{j=1}^m p_{i,j} \\mid P(n + i)',
+          'P(n + i) \\equiv P(n_{i,j}) \\equiv 0 \\pmod{p_{i,j}} \\implies \\prod_{j=1}^m p_{i,j} \\mid P(n + i)',
         ],
-        note: 'By Theorem 10.4, every $n = n_0 + tM$ makes each $P(n + i)$ divisible by the $m$ distinct primes $p_{i,1}, \\dots, p_{i,m}$. Since non-constant $P$ has at most $\\deg P$ real roots, taking $n$ above the largest real root ensures $P(n + i) \\neq 0$ for all $1 \\le i \\le k$.',
+        note: 'By Theorem 10.4, every $n$ in the CRT class makes each $P(n + i)$ divisible by the $m$ distinct primes $p_{i,1}, \\dots, p_{i,m}$. Since non-constant $P$ has at most $\\deg P$ real roots, taking $n$ above the largest real root ensures $P(n + i) \\neq 0$ for all $1 \\le i \\le k$.',
         isKeyManipulation: true,
         tag: 'l3.2-lift',
         chips: [
           { text: 'Lift n past all real roots', tone: 'red', tag: 'l3.2-lift' },
-          { text: 'Infinitely many n = n₀ + tM', tone: 'green', tag: 'l3.2-lift' },
+          { text: 'Infinitely many n in CRT class', tone: 'green', tag: 'l3.2-lift' },
         ],
       },
     ],
@@ -1805,7 +1805,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Let $r \\in \\mathbb{Q}$ be a rational number.\n(a) Prove that $2\\cos(r\\pi)$ is an algebraic integer ($2\\cos(r\\pi) \\in \\overline{\\mathbb{Z}}$).\n(b) Deduce **Niven’s Theorem**: if $\\cos(r\\pi) \\in \\mathbb{Q}$, then $\\cos(r\\pi) \\in \\{0, \\pm\\tfrac{1}{2}, \\pm 1\\}$.\n(c) Deduce the complete rational values of $\\sin(r\\pi)$ and $\\tan(r\\pi)$ for $r \\in \\mathbb{Q}$.',
     hint:
-      'Write $r = a/b$ and set $\\zeta = e^{i\\pi a/b}$ so $2\\cos(r\\pi) = \\zeta + \\zeta^{-1}$. Since $\\zeta^{2b} = 1$, use ring closure of $\\overline{\\mathbb{Z}}$ (Theorem 10.19) to deduce $2\\cos(r\\pi) \\in \\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z}$ inside $[-2, 2]$.',
+      'Choose a positive denominator $b \\ge 1$ with $br \\in \\mathbb{Z}$ and set $\\zeta = e^{i\\pi r}$ so $2\\cos(r\\pi) = \\zeta + \\zeta^{-1}$. Since $\\zeta^{2b} = 1$, use ring closure of $\\overline{\\mathbb{Z}}$ (Theorem 10.19) to deduce $2\\cos(r\\pi) \\in \\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z}$ inside $[-2, 2]$.',
     keyIdea:
       'Relating $\\cos(r\\pi)$ to roots of unity via $2\\cos(r\\pi) = \\zeta + \\zeta^{-1}$ moves the problem into the ring of algebraic integers $\\overline{\\mathbb{Z}}$.\n\nBecause $\\zeta$ and $\\zeta^{-1}$ satisfy $X^{2b} - 1 = 0$, ring closure puts $2\\cos(r\\pi)$ in $\\overline{\\mathbb{Z}}$, so rationality forces $2\\cos(r\\pi) \\in \\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z} \\cap [-2, 2]$.',
     steps: [
@@ -1815,11 +1815,11 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           'Trying to place $\\cos(r\\pi)$ directly in $\\overline{\\mathbb{Z}}$ fails because $\\cos(\\pi/3) = \\tfrac{1}{2} \\notin \\overline{\\mathbb{Z}}$; double it to $2\\cos(r\\pi) = \\zeta + \\zeta^{-1}$ so ring closure of $\\overline{\\mathbb{Z}}$ applies to two roots of unity.',
         lines: [
           {
-            math: 'r = \\frac{a}{b} \\; (a \\in \\mathbb{Z},\\; b \\in \\mathbb{Z}_{\\ge 1}), \\qquad \\zeta := e^{i\\pi a/b}',
-            reason: 'Write the rational number $r$ as a fraction and introduce the root of unity $\\zeta$.',
+            math: 'r \\in \\mathbb{Q} \\implies \\exists\\, b \\in \\mathbb{Z}_{\\ge 1} \\text{ with } br \\in \\mathbb{Z}, \\qquad \\zeta := e^{i\\pi r}',
+            reason: 'Choose a positive integer denominator $b$ clearing $r$ and introduce the root of unity $\\zeta$.',
           },
           {
-            math: '\\zeta^{2b} = e^{2\\pi i a} = 1, \\quad (\\zeta^{-1})^{2b} = 1 \\implies \\zeta, \\zeta^{-1} \\in \\overline{\\mathbb{Z}}',
+            math: '\\zeta^{2b} = e^{2\\pi i(br)} = 1, \\quad (\\zeta^{-1})^{2b} = 1 \\implies \\zeta, \\zeta^{-1} \\in \\overline{\\mathbb{Z}}',
             reason: 'Both $\\zeta$ and $\\zeta^{-1}$ vanish in the monic integer polynomial $X^{2b} - 1$, so both are algebraic integers (Def 10.17).',
           },
           {
@@ -1829,7 +1829,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'r = \\frac{a}{b} \\; (b \\ge 1), \\quad \\zeta := e^{i\\pi a/b} \\implies \\zeta^{2b} - 1 = 0, \\quad (\\zeta^{-1})^{2b} - 1 = 0',
+          'b \\in \\mathbb{Z}_{\\ge 1},\\; br \\in \\mathbb{Z},\\; \\zeta := e^{i\\pi r} \\implies \\zeta^{2b} - 1 = 0, \\quad (\\zeta^{-1})^{2b} - 1 = 0',
           '2\\cos(r\\pi) = \\zeta + \\zeta^{-1} \\in \\overline{\\mathbb{Z}}',
         ],
         note: 'Both $\\zeta$ and $\\zeta^{-1}$ are roots of the monic integer polynomial $X^{2b} - 1$, so $\\zeta, \\zeta^{-1} \\in \\overline{\\mathbb{Z}}$. By ring closure of $\\overline{\\mathbb{Z}}$ (Thm 10.19(c)), their sum $2\\cos(r\\pi)$ is an algebraic integer.',
@@ -1868,19 +1868,19 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '3. Deduce sin(rπ) and tan(rπ) Rational Values',
         whyMove:
-          'Shift the angle by $\\tfrac{1}{2}$ to reduce $\\sin(r\\pi)$ to Niven’s cosine list, and use the double-angle rational identity $\\cos(2r\\pi) = (1 - t^2)/(1 + t^2)$ to pull $\\tan(r\\pi)$ back into the same five-value classification.',
+          'Shift the angle by $\\tfrac{1}{2}$ to reduce $\\sin(r\\pi)$ to Niven’s cosine list, and use the double-angle rational identity $\\cos(2r\\pi) = (1 - \\tan^2(r\\pi))/(1 + \\tan^2(r\\pi))$ to pull $\\tan(r\\pi)$ back into the same five-value classification.',
         lines: [
           {
             math: '\\sin(r\\pi) = \\cos\\bigl((\\tfrac{1}{2} - r)\\pi\\bigr),\\quad \\tfrac{1}{2} - r \\in \\mathbb{Q} \\implies \\sin(r\\pi) \\in \\left\\{0, \\pm\\tfrac{1}{2}, \\pm 1\\right\\}',
             reason: 'Since $\\tfrac{1}{2} - r$ is rational whenever $r$ is, part (b) classifies all rational values of $\\sin(r\\pi)$.',
           },
           {
-            math: 't := \\tan(r\\pi) \\in \\mathbb{Q} \\implies \\cos(2r\\pi) = \\frac{1 - t^2}{1 + t^2} \\in \\mathbb{Q} \\implies \\frac{1 - t^2}{1 + t^2} \\in \\left\\{0, \\pm\\tfrac{1}{2}, \\pm 1\\right\\}',
+            math: '\\tan(r\\pi) \\in \\mathbb{Q} \\implies \\cos(2r\\pi) = \\frac{1 - \\tan^2(r\\pi)}{1 + \\tan^2(r\\pi)} \\in \\mathbb{Q} \\implies \\frac{1 - \\tan^2(r\\pi)}{1 + \\tan^2(r\\pi)} \\in \\left\\{0, \\pm\\tfrac{1}{2}, \\pm 1\\right\\}',
             reason: 'Apply part (b) to the rational multiple $2r$ via the tangent double-angle formula (for $r \\notin \\mathbb{Z} + \\tfrac{1}{2}$).',
           },
           {
-            math: '\\frac{1 - t^2}{1 + t^2} = 1 \\Rightarrow t = 0;\\quad 0 \\Rightarrow t = \\pm 1;\\quad -1 \\Rightarrow \\text{none};\\quad \\pm\\tfrac{1}{2} \\Rightarrow t^2 \\in \\{\\tfrac{1}{3}, 3\\} \\implies t \\notin \\mathbb{Q}',
-            reason: 'Check all five cases; $\\sqrt{3} \\notin \\mathbb{Q}$ eliminates $\\pm\\tfrac{1}{2}$, and $1 - t^2 = -(1 + t^2)$ yields $1 = -1$.',
+            math: '\\cos(2r\\pi) = 1 \\Rightarrow \\tan(r\\pi) = 0;\\quad 0 \\Rightarrow \\pm 1;\\quad -1 \\Rightarrow \\text{none};\\quad \\pm\\tfrac{1}{2} \\Rightarrow \\tan^2(r\\pi) \\in \\{\\tfrac{1}{3}, 3\\} \\; (\\notin \\mathbb{Q}^2)',
+            reason: 'Check all five cases; $\\sqrt{3} \\notin \\mathbb{Q}$ eliminates $\\pm\\tfrac{1}{2}$, and $1 - \\tan^2(r\\pi) = -(1 + \\tan^2(r\\pi))$ yields $1 = -1$.',
           },
           {
             math: '\\sin(r\\pi) \\in \\left\\{0, \\pm\\tfrac{1}{2}, \\pm 1\\right\\}, \\qquad \\tan(r\\pi) \\in \\{0, \\pm 1\\}',
@@ -1890,9 +1890,9 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
         ],
         math: [
           '\\sin(r\\pi) = \\cos\\bigl((\\tfrac{1}{2} - r)\\pi\\bigr) \\in \\{0, \\pm\\tfrac{1}{2}, \\pm 1\\}',
-          't := \\tan(r\\pi) \\in \\mathbb{Q} \\implies \\cos(2r\\pi) = \\frac{1 - t^2}{1 + t^2} \\in \\{0, \\pm\\tfrac{1}{2}, \\pm 1\\} \\implies t \\in \\{0, \\pm 1\\}',
+          '\\tan(r\\pi) \\in \\mathbb{Q} \\implies \\cos(2r\\pi) = \\frac{1 - \\tan^2(r\\pi)}{1 + \\tan^2(r\\pi)} \\in \\{0, \\pm\\tfrac{1}{2}, \\pm 1\\} \\implies \\tan(r\\pi) \\in \\{0, \\pm 1\\}',
         ],
-        note: 'Test each candidate value of $\\frac{1 - t^2}{1 + t^2}$ in turn. Taking $1$ gives $t = 0$, taking $0$ gives $t = \\pm 1$, taking $-1$ has no real solution, and taking $\\pm \\frac{1}{2}$ gives $t^2 = \\frac{1}{3}$ or $3$, both irrational.\n\nEvery remaining value is attained: $\\sin(r\\pi)$ hits $0, \\pm\\frac{1}{2}, \\pm 1$ at $r = 0, \\pm\\frac{1}{6}, \\pm\\frac{1}{2}$, and $\\tan(r\\pi)$ hits $0, \\pm 1$ at $r = 0, \\pm\\frac{1}{4}$.',
+        note: 'Test each candidate value of $\\frac{1 - \\tan^2(r\\pi)}{1 + \\tan^2(r\\pi)}$ in turn. Taking $1$ gives $\\tan(r\\pi) = 0$, taking $0$ gives $\\tan(r\\pi) = \\pm 1$, taking $-1$ has no real solution, and taking $\\pm \\frac{1}{2}$ gives $\\tan^2(r\\pi) = \\frac{1}{3}$ or $3$, both irrational.\n\nEvery remaining value is attained: $\\sin(r\\pi)$ hits $0, \\pm\\frac{1}{2}, \\pm 1$ at $r = 0, \\pm\\frac{1}{6}, \\pm\\frac{1}{2}$, and $\\tan(r\\pi)$ hits $0, \\pm 1$ at $r = 0, \\pm\\frac{1}{4}$.',
         isKeyManipulation: true,
         tag: 'l3.4-tan',
         chips: [
@@ -1904,7 +1904,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     takeaway:
       'Algebraic integers turn Niven’s Theorem into a three-line argument, and the same method classifies rational values of any bounded integer linear combination of roots of unity.',
     pitfall:
-      'Trying to prove $\\cos(r\\pi) \\in \\overline{\\mathbb{Z}}$ directly fails because $\\cos(\\pi/3) = \\frac{1}{2} \\notin \\overline{\\mathbb{Z}}$. Doubling to $2\\cos(r\\pi) = \\zeta + \\zeta^{-1}$ is essential to land inside $\\overline{\\mathbb{Z}}$.\n\nIn part (c), also note that $\\tan(r\\pi)$ is undefined when $r \\in \\mathbb{Z} + \\frac{1}{2}$, and explicitly rule out $\\frac{1 - t^2}{1 + t^2} = \\pm\\frac{1}{2}$ using the irrationality of $\\sqrt{3}$.',
+      'Trying to prove $\\cos(r\\pi) \\in \\overline{\\mathbb{Z}}$ directly fails because $\\cos(\\pi/3) = \\frac{1}{2} \\notin \\overline{\\mathbb{Z}}$. Doubling to $2\\cos(r\\pi) = \\zeta + \\zeta^{-1}$ is essential to land inside $\\overline{\\mathbb{Z}}$.\n\nIn part (c), also note that $\\tan(r\\pi)$ is undefined when $r \\in \\mathbb{Z} + \\frac{1}{2}$, and explicitly rule out $\\cos(2r\\pi) = \\pm\\frac{1}{2}$ using the irrationality of $\\sqrt{3}$.',
     relations: [
       { kind: 'requires', target: '10/def-10.17' },
       { kind: 'requires', target: '10/thm-10.19' },
@@ -1924,29 +1924,29 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
     statement:
       'Prove that for every positive integer $n \\ge 1$, there exists a strictly increasing $n$-term arithmetic progression $M, 2M, 3M, \\dots, nM$ consisting entirely of **proper perfect powers** (integers of the form $m^k$ with integers $m \\ge 2$ and $k \\ge 2$).',
     hint:
-      'Instead of picking new primes for each multiple, let $M$ be supported solely on the primes $p_1, \\dots, p_r \\le n$ and choose $n$ distinct primes $q_1, \\dots, q_n$. For each $p_j$, solve a CRT system for $e_j = v_{p_j}(M)$ so $q_i \\mid (e_j + v_{p_j}(i))$.',
+      'Instead of picking new primes for each multiple, let $M$ be supported solely on the primes $p \\le n$ and choose $n$ distinct primes $q_1, \\dots, q_n$. For each prime $p \\le n$, solve a CRT system for $e_p = v_p(M)$ so $q_i \\mid (e_p + v_p(i))$.',
     keyIdea:
-      'Assigning primes directly to $M, 2M, \\dots, nM$ fails because the multipliers $1, 2, \\dots, n$ share small prime factors.\n\nInstead, build $M$ purely from primes $p_j \\le n$ and apply exponent-level CRT to $e_j = v_{p_j}(M)$ modulo $n$ distinct prime target exponents $q_1, \\dots, q_n$.',
+      'Assigning primes directly to $M, 2M, \\dots, nM$ fails because the multipliers $1, 2, \\dots, n$ share small prime factors.\n\nInstead, build $M$ purely from primes $p \\le n$ and apply exponent-level CRT to $e_p = v_p(M)$ modulo $n$ distinct prime target exponents $q_1, \\dots, q_n$.',
     steps: [
       {
         label: '1. Parametrize M Over the Primes ≤ n',
         whyMove:
-          'Ordinary CRT on the values $iM$ clashes because $1, 2, \\dots, n$ share small prime factors; instead, build $M$ purely from the primes $p_1, \\dots, p_s \\le n$ (handling $n = 1$ with $M = 4$) so every prime factor of every $iM$ stays inside one closed finite set of exponents.',
+          'Ordinary CRT on the values $iM$ clashes because $1, 2, \\dots, n$ share small prime factors; instead, build $M$ purely from the primes $p \\le n$ (handling $n = 1$ with $M = 4$) so every prime factor of every $iM$ stays inside one closed finite set of exponents.',
         lines: [
           {
-            math: '\\{p_1, \\dots, p_s\\} := \\{\\text{primes } p \\le n\\}, \\qquad M := \\prod_{j=1}^{s} p_j^{e_j} \\quad (n \\ge 2,\\; s \\ge 1,\\; e_j \\in \\mathbb{Z}_{\\ge 1})',
-            reason: 'Restrict $M$ to primes $\\le n$ (using $M = 2^2 = 4$ for $n = 1$) and require $e_j \\ge 1$ so $M \\ge 2$.',
+            math: 'M := \\prod_{p \\le n} p^{e_p} \\qquad (n \\ge 2,\\; p \\text{ prime},\\; e_p \\in \\mathbb{Z}_{\\ge 1})',
+            reason: 'Restrict $M$ to primes $p \\le n$ (using $M = 2^2 = 4$ for $n = 1$) and require $e_p \\ge 1$ so $M \\ge 2$.',
           },
           {
-            math: '\\forall i \\in \\{1, \\dots, n\\}:\\; v_p(iM) = \\begin{cases} e_j + v_{p_j}(i), & p = p_j \\le n, \\\\ 0, & p > n \\end{cases}',
-            reason: 'Because no multiplier $i \\le n$ has a prime factor exceeding $n$, every valuation of $iM$ is governed solely by $e_1, \\dots, e_s$.',
+            math: '\\forall i \\in \\{1, \\dots, n\\}:\\; v_p(iM) = \\begin{cases} e_p + v_p(i), & p \\le n, \\\\ 0, & p > n \\end{cases}',
+            reason: 'Because no multiplier $i \\le n$ has a prime factor exceeding $n$, every valuation of $iM$ is governed solely by the exponents $e_p$ ($p \\le n$).',
             highlight: true,
           },
         ],
         math: [
-          '\\{p_1, \\dots, p_s\\} := \\{\\text{primes } p \\le n\\}, \\qquad M := \\prod_{j=1}^{s} p_j^{e_j} \\quad (e_j \\ge 1)',
+          'M := \\prod_{p \\le n} p^{e_p} \\quad (e_p \\ge 1) \\implies v_p(iM) = e_p + v_p(i) \\; (p \\le n), \\quad v_p(iM) = 0 \\; (p > n)',
         ],
-        note: 'Because every prime factor of $i \\in \\{1, \\dots, n\\}$ lies in $\\{p_1, \\dots, p_s\\}$, we have $v_{p_j}(iM) = e_j + v_{p_j}(i)$ for $1 \\le j \\le s$ and $v_p(iM) = 0$ for all primes $p > n$.',
+        note: 'Because every prime factor of $i \\in \\{1, \\dots, n\\}$ satisfies $p \\le n$, we have $v_p(iM) = e_p + v_p(i)$ for every prime $p \\le n$ and $v_p(iM) = 0$ for all primes $p > n$.',
         isKeyManipulation: true,
         tag: 'l3.5-param',
         chips: [{ text: 'Only primes p ≤ n appear', tone: 'blue', tag: 'l3.5-param' }],
@@ -1954,14 +1954,14 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
       {
         label: '2. Assign Distinct Target Exponents q₁, …, qₙ',
         whyMove:
-          'Making every $iM$ a perfect $k$-th power for one shared exponent $k$ fails because $v_{p_j}(i)$ varies with $i$; assign each term $iM$ its own distinct prime target exponent $q_i$ so the divisibility conditions become coprime CRT congruences on $e_j$.',
+          'Making every $iM$ a perfect power for a single shared exponent fails because $v_p(i)$ varies with $i$; assign each term $iM$ its own distinct prime target exponent $q_i$ so the divisibility conditions become coprime CRT congruences on $e_p$.',
         lines: [
           {
-            math: '\\text{Choose } n \\text{ distinct primes } q_1 < q_2 < \\dots < q_n \\quad (q_i \\ge 2,\\; \\gcd(q_i, q_\\ell) = 1 \\text{ for } i \\neq \\ell)',
+            math: '\\text{Choose } n \\text{ distinct primes } q_1 < q_2 < \\dots < q_n \\quad (q_i \\ge 2,\\; \\gcd(q_{i_1}, q_{i_2}) = 1 \\text{ for } i_1 \\neq i_2)',
             reason: 'Infinitude of primes supplies $n$ pairwise distinct prime target exponents.',
           },
           {
-            math: 'iM \\text{ is a perfect } q_i\\text{-th power} \\iff q_i \\mid v_{p_j}(iM) = e_j + v_{p_j}(i) \\quad (\\forall 1 \\le j \\le s)',
+            math: 'iM \\text{ is a perfect } q_i\\text{-th power} \\iff q_i \\mid v_p(iM) = e_p + v_p(i) \\quad (\\forall\\text{ prime } p \\le n)',
             reason: 'A positive integer is a $q_i$-th power if and only if $q_i$ divides every $p$-adic valuation in its prime factorization.',
             highlight: true,
           },
@@ -1974,24 +1974,24 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Goal: $iM = m_i^{q_i}$', tone: 'violet', tag: 'l3.5-qs' }],
       },
       {
-        label: '3. Solve Exponent-Level CRT Independently for Each Prime pⱼ',
+        label: '3. Solve Exponent-Level CRT Independently for Each Prime p ≤ n',
         whyMove:
-          'Notice that the $s$ primes $p_1, \\dots, p_s$ decouple completely: for each fixed $j$, solve one independent CRT system on the exponent $e_j$ modulo the pairwise coprime primes $q_1, \\dots, q_n$.',
+          'Notice that the primes $p \\le n$ decouple completely: for each fixed prime $p \\le n$, solve one independent CRT system on the exponent $e_p$ modulo the pairwise coprime primes $q_1, \\dots, q_n$.',
         lines: [
           {
-            math: '\\text{Fix } j \\in \\{1, \\dots, s\\}:\\quad e_j \\equiv -v_{p_j}(i) \\pmod{q_i} \\qquad (1 \\le i \\le n)',
-            reason: 'Translate $q_i \\mid (e_j + v_{p_j}(i))$ into a simultaneous congruence system for the unknown exponent $e_j$.',
+            math: '\\text{Fix prime } p \\le n:\\quad e_p \\equiv -v_p(i) \\pmod{q_i} \\qquad (1 \\le i \\le n)',
+            reason: 'Translate $q_i \\mid (e_p + v_p(i))$ into a simultaneous congruence system for the unknown exponent $e_p$.',
           },
           {
-            math: 'q_1, \\dots, q_n \\text{ distinct primes} \\xRightarrow{\\text{Thm 4.7}} \\exists\\, e_j \\in \\mathbb{Z}_{\\ge 1} \\text{ solving all } n \\text{ congruences}',
-            reason: 'Apply CRT (Thm 4.7) independently for each $j = 1, \\dots, s$ and pick a positive representative $e_j \\ge 1$.',
+            math: 'q_1, \\dots, q_n \\text{ distinct primes} \\xRightarrow{\\text{Thm 4.7}} \\exists\\, e_p \\in \\mathbb{Z}_{\\ge 1} \\text{ solving all } n \\text{ congruences}',
+            reason: 'Apply CRT (Thm 4.7) independently for each prime $p \\le n$ and pick a positive representative $e_p \\ge 1$.',
             highlight: true,
           },
         ],
         math: [
-          'e_j \\equiv -v_{p_j}(i) \\pmod{q_i} \\qquad (1 \\le i \\le n)',
+          'e_p \\equiv -v_p(i) \\pmod{q_i} \\qquad (1 \\le i \\le n)',
         ],
-        note: 'For each fixed prime $p_j$, the target exponents $q_1, \\dots, q_n$ are pairwise distinct primes (hence pairwise coprime), so CRT yields a positive integer solution $e_j \\ge 1$ for every $j = 1, \\dots, s$.',
+        note: 'For each fixed prime $p \\le n$, the target exponents $q_1, \\dots, q_n$ are pairwise distinct primes (hence pairwise coprime), so CRT yields a positive integer solution $e_p \\ge 1$.',
         isKeyManipulation: true,
         tag: 'l3.5-crt',
         chips: [{ text: 'CRT applied to the exponents', tone: 'green', tag: 'l3.5-crt' }],
@@ -2002,31 +2002,31 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           'Assemble the explicit $q_i$-th root of every term $iM$ and check the base-size safeguard $m_i \\ge 2$ (plus the trivial edge case $n = 1$) so every term is strictly a proper perfect power.',
         lines: [
           {
-            math: '\\forall i \\in \\{1, \\dots, n\\},\\; \\forall j \\in \\{1, \\dots, s\\}:\\; \\frac{e_j + v_{p_j}(i)}{q_i} \\in \\mathbb{Z}_{\\ge 0}',
-            reason: 'Step 3 guarantees every exponent quotient $(e_j + v_{p_j}(i))/q_i$ is a nonnegative integer.',
+            math: '\\forall i \\in \\{1, \\dots, n\\},\\; \\forall\\text{ prime } p \\le n:\\; \\frac{e_p + v_p(i)}{q_i} \\in \\mathbb{Z}_{\\ge 0}',
+            reason: 'Step 3 guarantees every exponent quotient $(e_p + v_p(i))/q_i$ is a nonnegative integer.',
           },
           {
-            math: 'm_i := \\prod_{j=1}^{s} p_j^{(e_j + v_{p_j}(i))/q_i} \\in \\mathbb{Z} \\implies iM = m_i^{q_i} \\quad (1 \\le i \\le n)',
+            math: 'm_i := \\prod_{p \\le n} p^{(e_p + v_p(i))/q_i} \\in \\mathbb{Z} \\implies iM = m_i^{q_i} \\quad (1 \\le i \\le n)',
             reason: 'Reconstruct each integer base $m_i$ directly from its prime factorization.',
           },
           {
-            math: 'n = 1 \\Rightarrow M = 2^2 = 4; \\qquad n \\ge 2 \\Rightarrow s \\ge 1,\\; e_1 \\ge 1 \\Rightarrow iM \\ge M \\ge 2 \\implies m_i \\ge 2,\\; q_i \\ge 2',
+            math: 'n = 1 \\Rightarrow M = 2^2 = 4; \\qquad n \\ge 2 \\Rightarrow e_2 \\ge 1 \\Rightarrow iM \\ge M \\ge 2 \\implies m_i \\ge 2,\\; q_i \\ge 2',
             reason: 'Confirm $m_i \\ge 2$ and $q_i \\ge 2$ for every term, so $M < 2M < \\dots < nM$ is an $n$-term arithmetic progression of proper perfect powers.',
             highlight: true,
           },
         ],
         math: [
-          'q_i \\mid \\bigl(e_j + v_{p_j}(i)\\bigr) = v_{p_j}(iM) \\; (\\forall j) \\implies iM = \\Bigl(\\prod_{j=1}^s p_j^{(e_j + v_{p_j}(i))/q_i}\\Bigr)^{q_i}',
+          'q_i \\mid \\bigl(e_p + v_p(i)\\bigr) = v_p(iM) \\; (\\forall p \\le n) \\implies iM = \\Bigl(\\prod_{p \\le n} p^{(e_p + v_p(i))/q_i}\\Bigr)^{q_i}',
         ],
-        note: 'For $n = 1$, $M = 2^2 = 4$ suffices; for $n \\ge 2$, we have $s \\ge 1$ and $e_1 \\ge 1$, ensuring $M \\ge 2$, so $M < 2M < \\dots < nM$ is a strictly increasing $n$-term arithmetic progression of proper perfect powers.',
+        note: 'For $n = 1$, $M = 2^2 = 4$ suffices; for $n \\ge 2$, the prime $2 \\le n$ has $e_2 \\ge 1$, ensuring $M \\ge 2$, so $M < 2M < \\dots < nM$ is a strictly increasing $n$-term arithmetic progression of proper perfect powers.',
         isKeyManipulation: true,
         tag: 'l3.5-ver',
         chips: [{ text: 'M, 2M, …, nM are perfect powers', tone: 'gold', tag: 'l3.5-ver' }],
       },
     ],
     takeaway:
-      'When a construction requires several related multiples $iM$ to be perfect powers simultaneously, move CRT up into the $p$-adic exponents $e_j = v_{p_j}(M)$ modulo distinct prime target exponents $q_i$.',
+      'When a construction requires several related multiples $iM$ to be perfect powers simultaneously, move CRT up into the $p$-adic exponents $e_p = v_p(M)$ modulo distinct prime target exponents $q_i$.',
     pitfall:
-      'First, assigning primes directly to $iM$ via ordinary CRT fails because $1, 2, \\dots, n$ share small prime factors. Second, allowing $e_j = 0$ can yield $M = 1$, violating $m \\ge 2$. Give an explicit witness like $M = 4$ for $n = 1$, since no prime is $\\le 1$.\n\nThird, remember that the target exponents $q_1, \\dots, q_n$ must be pairwise coprime for CRT to apply.',
+      'First, assigning primes directly to $iM$ via ordinary CRT fails because $1, 2, \\dots, n$ share small prime factors. Second, allowing $e_p = 0$ can yield $M = 1$, violating $m \\ge 2$. Give an explicit witness like $M = 4$ for $n = 1$, since no prime is $\\le 1$.\n\nThird, remember that the target exponents $q_1, \\dots, q_n$ must be pairwise coprime for CRT to apply.',
   },
 ];

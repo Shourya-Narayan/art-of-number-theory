@@ -837,7 +837,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         label: '2. Subtract to Form a Positive 0–1 Multiple',
         lines: [
           {
-            math: 'R_j - R_i = \\sum_{t=i}^{j-1} 10^t = 10^i \\sum_{u=0}^{j-i-1} 10^u = R_{j-i} \\cdot 10^i = \\underbrace{11\\dots 1}_{j-i \\text{ ones}}\\underbrace{00\\dots 0}_{i \\text{ zeros}}',
+            math: 'R_j - R_i = \\sum_{t=i}^{j-1} 10^t = 10^i \\sum_{t=0}^{j-i-1} 10^t = R_{j-i} \\cdot 10^i = \\underbrace{11\\dots 1}_{j-i \\text{ ones}}\\underbrace{00\\dots 0}_{i \\text{ zeros}}',
             reason: 'The trailing $i$ ones cancel cleanly, leaving $j - i \\ge 1$ ones followed by $i$ zeros.',
           },
           {

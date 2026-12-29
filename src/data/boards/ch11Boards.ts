@@ -11,7 +11,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '11/thm-11.1': {
     intuition: {
       kind: 'basic',
-      text: 'Factoring $x^2 - y^2 = (x - y)(x + y) = uv$ links the two divisors by $u + v = 2x$ and $v - u = 2y$, so $u$ and $v$ must share the same parity. Two odd factors multiply to an odd integer and two even factors multiply to a multiple of $4$, skipping $2 \\pmod{4}$ entirely; requiring strictly positive squares $a > b \\ge 1$ further excludes $1$ and $4$ because their only factorizations force $u = v$ and $b = 0$.',
+      text: 'Factoring $x^2 - y^2 = (x - y)(x + y)$ links the two divisors by $(x - y) + (x + y) = 2x$ and $(x + y) - (x - y) = 2y$, so $x - y$ and $x + y$ must share the same parity. Two odd factors multiply to an odd integer and two even factors multiply to a multiple of $4$, skipping $2 \\pmod{4}$ entirely; requiring strictly positive squares $a > b \\ge 1$ further excludes $1$ and $4$ because their only factorizations force $a - b = a + b$ and $b = 0$.',
     },
     statementFlow: {
       label: 'Three Parts of Thm 11.1:',
@@ -51,12 +51,12 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     visualLab: {
       kind: 'parallel-table',
-      heading: 'Same-parity factor pairs $(u, v)$ across six integers: $\\mathbb{Z}^2$ versus $(\\mathbb{Z}_{>0})^2$',
-      caption: 'For $a > b \\ge 1$, the factors $u = a - b$ and $v = a + b$ must satisfy $1 \\le u < v$ and $u \\equiv v \\pmod{2}$.',
-      headers: ['Integer $n$', '$n \\bmod 4$', 'Positive same-parity pairs $u \\le v$', 'Over $\\mathbb{Z}^2$', 'Over $(\\mathbb{Z}_{>0})^2$'],
+      heading: 'Same-parity factor pairs $(x - y, x + y)$ across six integers: $\\mathbb{Z}^2$ versus $(\\mathbb{Z}_{>0})^2$',
+      caption: 'For $a > b \\ge 1$, the factors $a - b$ and $a + b$ must satisfy $1 \\le a - b < a + b$ and $a - b \\equiv a + b \\pmod{2}$.',
+      headers: ['Integer $n$', '$n \\bmod 4$', 'Positive same-parity pairs', 'Over $\\mathbb{Z}^2$', 'Over $(\\mathbb{Z}_{>0})^2$'],
       rows: [
-        { cells: ['$1$', '$1$', '$(1, 1)$ only ($u = v$)', '$1^2 - 0^2$', 'None ($b = 0$ forbidden)'], highlight: true },
-        { cells: ['$4$', '$0$', '$(2, 2)$ only ($u = v$)', '$2^2 - 0^2$', 'None ($b = 0$ forbidden)'], highlight: true },
+        { cells: ['$1$', '$1$', '$(1, 1)$ only ($a - b = a + b$)', '$1^2 - 0^2$', 'None ($b = 0$ forbidden)'], highlight: true },
+        { cells: ['$4$', '$0$', '$(2, 2)$ only ($a - b = a + b$)', '$2^2 - 0^2$', 'None ($b = 0$ forbidden)'], highlight: true },
         { cells: ['$10$', '$2$', 'None ($1 \\cdot 10,\\; 2 \\cdot 5$ mix parity)', 'None', 'None'] },
         { cells: ['$11$', '$3$', '$(1, 11)$', '$6^2 - 5^2$', '$6^2 - 5^2$'] },
         { cells: ['$20$', '$0$', '$(2, 10)$ (skips $1 \\cdot 20,\\; 4 \\cdot 5$)', '$6^2 - 4^2$', '$6^2 - 4^2$'] },
@@ -71,12 +71,12 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         {
           pillMath: '|2x + 5| = \\frac{1 + 21}{2} = 11,\\quad |2y| = \\frac{21 - 1}{2} = 10',
           pillTone: 'blue',
-          label: 'from $(|u|, |v|) = (1, 21)$: $2x + 5 = \\pm 11$ yields $x \\in \\{3, -8\\}$ and $y = \\pm 5$ (check: $3^2 + 15 + 1 = 25 = 5^2$)',
+          label: 'from factor magnitudes $(1, 21)$: $2x + 5 = \\pm 11$ yields $x \\in \\{3, -8\\}$ and $y = \\pm 5$ (check: $3^2 + 15 + 1 = 25 = 5^2$)',
         },
         {
           pillMath: '|2x + 5| = \\frac{3 + 7}{2} = 5,\\quad |2y| = \\frac{7 - 3}{2} = 2',
           pillTone: 'gold',
-          label: 'from $(|u|, |v|) = (3, 7)$: $2x + 5 = \\pm 5$ yields $x \\in \\{0, -5\\}$ and $y = \\pm 1$ (check: $(-5)^2 - 25 + 1 = 1 = 1^2$)',
+          label: 'from factor magnitudes $(3, 7)$: $2x + 5 = \\pm 5$ yields $x \\in \\{0, -5\\}$ and $y = \\pm 1$ (check: $(-5)^2 - 25 + 1 = 1 = 1^2$)',
         },
       ],
       conclusion: {
@@ -88,9 +88,9 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         promptText: 'How many positive integer pairs $(a, b) \\in (\\mathbb{Z}_{>0})^2$ satisfy $a^2 - b^2 = 32$?',
         inputPrefix: 'Number of pairs =',
         acceptedAnswers: ['2'],
-        correctFeedback: 'Correct: $32$ has even divisor pairs $(2, 16)$ and $(4, 8)$ with $u < v$, yielding $(a, b) = (9, 7)$ and $(6, 2)$. The mixed-parity pair $(1, 32)$ fails.',
-        wrongFeedback: 'List positive factor pairs $uv = 32$ with $u < v$ and both $u, v$ even; remember $1 \\cdot 32$ mixes parities.',
-        revealAnswer: 'Answer: $2$. Since $32$ is even, both $u = a - b$ and $v = a + b$ must be even with $u < v$. Only $(2, 16) \\mapsto (9, 7)$ and $(4, 8) \\mapsto (6, 2)$ work.',
+        correctFeedback: 'Correct: $32$ has even divisor pairs $(2, 16)$ and $(4, 8)$ with $a - b < a + b$, yielding $(a, b) = (9, 7)$ and $(6, 2)$. The mixed-parity pair $(1, 32)$ fails.',
+        wrongFeedback: 'List positive factor pairs $(a - b)(a + b) = 32$ with $a - b < a + b$ and both factors even; remember $1 \\cdot 32$ mixes parities.',
+        revealAnswer: 'Answer: $2$. Since $32$ is even, both $a - b$ and $a + b$ must be even with $a - b < a + b$. Only $(2, 16) \\mapsto (9, 7)$ and $(4, 8) \\mapsto (6, 2)$ work.',
       },
     },
     proof: {
@@ -100,14 +100,14 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Prove necessity modulo $4$ via same-parity factors',
-          whyMove: 'Factor $x^2 - y^2 = uv$ and express $u + v = 2x$ so parity equality $u \\equiv v \\pmod{2}$ falls out immediately.',
+          whyMove: 'Factor $x^2 - y^2 = (x - y)(x + y)$ and add the two factors to get $2x$, so parity equality $x - y \\equiv x + y \\pmod{2}$ falls out immediately.',
           lines: [
             {
-              math: 'x^2 - y^2 = n \\implies u := x - y,\\; v := x + y \\implies uv = n,\\; u + v = 2x,\\; v - u = 2y',
-              reason: 'The sum $u + v = 2x$ is even, so $u$ and $v$ must have the same parity.',
+              math: 'x^2 - y^2 = n \\implies (x - y)(x + y) = n,\\; (x + y) + (x - y) = 2x,\\; (x + y) - (x - y) = 2y',
+              reason: 'The sum $(x + y) + (x - y) = 2x$ is even, so $x - y$ and $x + y$ must have the same parity.',
             },
             {
-              math: 'u, v \\text{ odd} \\implies n = uv \\equiv 1 \\text{ or } 3 \\pmod{4}; \\qquad u, v \\text{ even} \\implies 4 \\mid uv = n',
+              math: 'x - y,\\; x + y \\text{ odd} \\implies n \\equiv 1 \\text{ or } 3 \\pmod{4}; \\qquad x - y,\\; x + y \\text{ even} \\implies 4 \\mid n',
               reason: 'Neither case yields $n \\equiv 2 \\pmod{4}$, so every difference of integer squares avoids $2 \\pmod{4}$.',
               highlight: true,
             },
@@ -115,34 +115,34 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Construct explicit integer solutions for every $n \\not\\equiv 2 \\pmod{4}$',
-          whyMove: 'Choose the simplest same-parity factorization $(1, 2k+1)$ for odd $n$ and $(2, 2m)$ for multiples of $4$ so $(u + v)/2$ and $(v - u)/2$ stay integral.',
+          whyMove: 'Use the simplest same-parity factorizations $(1, n)$ for odd $n$ and $(2, n/2)$ for multiples of $4$ so both $x$ and $y$ stay integral.',
           lines: [
             {
-              math: 'n = 2k + 1 \\; (k \\in \\mathbb{Z}) \\implies (k + 1)^2 - k^2 = 2k + 1 = n',
-              reason: 'Setting $(u, v) = (1, 2k + 1)$ covers every odd integer, positive or negative.',
+              math: 'n \\text{ odd} \\implies \\left(\\frac{n + 1}{2}\\right)^2 - \\left(\\frac{n - 1}{2}\\right)^2 = n \\qquad \\left(\\frac{n \\pm 1}{2} \\in \\mathbb{Z}\\right)',
+              reason: 'Setting $(x - y, x + y) = (1, n)$ covers every odd integer $n$, positive or negative.',
             },
             {
-              math: 'n = 4m \\; (m \\in \\mathbb{Z}) \\implies (m + 1)^2 - (m - 1)^2 = 4m = n',
-              reason: 'Setting $(u, v) = (2, 2m)$ covers every multiple of $4$, including $0 = 1^2 - 1^2$, completing Part (a).',
+              math: '4 \\mid n \\implies \\left(\\frac{n}{4} + 1\\right)^2 - \\left(\\frac{n}{4} - 1\\right)^2 = n \\qquad \\left(\\frac{n}{4} \\pm 1 \\in \\mathbb{Z}\\right)',
+              reason: 'Setting $(x - y, x + y) = (2, n/2)$ covers every multiple of $4$, including $0 = 1^2 - 1^2$, completing Part (a).',
               highlight: true,
             },
           ],
         },
         {
           heading: '3. Enforce strict positivity $a > b \\ge 1$ to isolate the exceptions $\\{1, 4\\}$',
-          whyMove: 'Translate $b = (v - u)/2 \\ge 1$ into the strict factor gap $v \\ge u + 2$, which raises the minimum achievable product for odd and even $n$.',
+          whyMove: 'Translate $b \\ge 1$ into the strict factor gap $a + b \\ge (a - b) + 2$, which raises the minimum achievable product for odd and even $n$.',
           lines: [
             {
-              math: 'a > b \\ge 1 \\iff u = a - b \\ge 1,\\; v = a + b \\ge u + 2,\\; u \\equiv v \\pmod{2}',
-              reason: 'Strict positivity requires two distinct same-parity positive factors whose difference $v - u = 2b$ is at least $2$.',
+              math: 'a > b \\ge 1 \\iff a - b \\ge 1,\\; a + b \\ge (a - b) + 2,\\; a - b \\equiv a + b \\pmod{2}',
+              reason: 'Strict positivity requires two distinct same-parity positive factors whose difference $2b$ is at least $2$.',
             },
             {
-              math: 'n = 1 \\implies u = v = 1 \\; (\\bot); \\qquad n = 4 \\implies u, v \\text{ even, } v \\ge u + 2 \\implies uv \\ge 2 \\cdot 4 = 8 > 4 \\; (\\bot)',
+              math: 'n = 1 \\implies a - b = a + b = 1 \\; (\\bot); \\qquad n = 4 \\implies a - b,\\; a + b \\text{ even, } a + b \\ge (a - b) + 2 \\implies (a - b)(a + b) \\ge 2 \\cdot 4 = 8 > 4 \\; (\\bot)',
               reason: 'Neither $1$ nor $4$ admits two distinct positive same-parity divisors, ruling both out over $(\\mathbb{Z}_{>0})^2$.',
             },
             {
-              math: 'n = 2k + 1 \\ge 3 \\implies (k+1, k) \\in (\\mathbb{Z}_{>0})^2; \\qquad n = 4m \\ge 8 \\implies (m+1, m-1) \\in (\\mathbb{Z}_{>0})^2',
-              reason: 'For odd $n \\ge 3$ we have $k \\ge 1$, and for $n = 4m \\ge 8$ we have $m - 1 \\ge 1$, establishing Part (b).',
+              math: 'n \\ge 3 \\text{ odd} \\implies \\left(\\frac{n + 1}{2},\\; \\frac{n - 1}{2}\\right) \\in (\\mathbb{Z}_{>0})^2; \\qquad 4 \\mid n,\\; n \\ge 8 \\implies \\left(\\frac{n}{4} + 1,\\; \\frac{n}{4} - 1\\right) \\in (\\mathbb{Z}_{>0})^2',
+              reason: 'For odd $n \\ge 3$ we have $(n - 1)/2 \\ge 1$, and for $4 \\mid n$ with $n \\ge 8$ we have $n/4 - 1 \\ge 1$, establishing Part (b).',
               highlight: true,
             },
           ],
@@ -153,8 +153,8 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       {
         id: 'q1-thm111-count',
         label: 'Counting positive representations of $n$:',
-        prompt: 'Why does every prime $p \\ge 3$ have a unique representation $a^2 - b^2 = p$ in positive integers, whereas $n = 15$ has two?',
-        answer: 'For an odd prime $p$, the sole factorization $uv = p$ with $1 \\le u < v$ is $(1, p)$, giving $(a, b) = ((p+1)/2, (p-1)/2)$ uniquely. By contrast, $15 = 3 \\cdot 5$ has two odd factor pairs $(1, 15)$ and $(3, 5)$ with $u < v$, producing $8^2 - 7^2$ and $4^2 - 1^2$.',
+        prompt: 'Why does every odd prime $n \\ge 3$ have a unique representation $a^2 - b^2 = n$ in positive integers, whereas $n = 15$ has two?',
+        answer: 'For an odd prime $n$, the sole factorization $(a - b)(a + b) = n$ with $1 \\le a - b < a + b$ is $(1, n)$, giving $(a, b) = ((n+1)/2, (n-1)/2)$ uniquely. By contrast, $15 = 3 \\cdot 5$ has two odd factor pairs $(1, 15)$ and $(3, 5)$ with $a - b < a + b$, producing $8^2 - 7^2$ and $4^2 - 1^2$.',
       },
     ],
     thinkPrompt: {
@@ -166,7 +166,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '11/def-11.2': {
     intuition: {
       kind: 'basic',
-      text: 'In a homogeneous equation of degree $d$, scaling every variable by a common factor $g$ multiplies every term by the same power $g^d$. Canceling $g^d$ reduces any nonzero solution to a primitive tuple with $\\gcd(u_1, \\dots, u_k) = 1$, so if modular arithmetic forces a prime $p$ to divide every variable, primitivity breaks immediately without constructing an explicit descent sequence.',
+      text: 'In a homogeneous equation of degree $d$, scaling every variable by a common factor $g$ multiplies every term by the same power $g^d$. Canceling $g^d$ reduces any nonzero solution to a primitive tuple with $\\gcd(u_1, \\dots, u_k) = 1$, so if modular arithmetic forces a prime to divide every variable, primitivity breaks immediately without constructing an explicit descent sequence.',
     },
     statementFlow: {
       label: 'Homogeneity & Coprime Reduction:',
@@ -242,7 +242,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     proof: {
       eyebrow: 'Scaling Cancellation + Local Modular Contradiction',
-      title: 'Justification of Coprime Reduction and the Prototype $x^2 + y^2 = 3z^2$',
+      title: 'Justification of Coprime Reduction and the Prototype $x_1^2 + x_2^2 = 3x_3^2$',
       tone: 'blue',
       steps: [
         {
@@ -261,31 +261,31 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '2. Apply coprime reduction to $x^2 + y^2 = 3z^2$ modulo $3$',
-          whyMove: 'Reduce the primitive equation modulo $3$ where the quadratic residue set $\\{0, 1\\}$ is small enough to lock both $u$ and $v$ to $0 \\pmod{3}$.',
+          heading: '2. Apply coprime reduction to $x_1^2 + x_2^2 = 3x_3^2$ modulo $3$',
+          whyMove: 'Reduce the primitive equation modulo $3$, where squares lie in $\\{0, 1\\}$ and immediately lock both $u_1$ and $u_2$ to $0 \\pmod{3}$.',
           lines: [
             {
-              math: 'u^2 + v^2 = 3w^2 \\; (\\gcd(u, v, w) = 1) \\implies u^2 + v^2 \\equiv 0 \\pmod{3}',
-              reason: 'The right-hand side $3w^2$ vanishes modulo $3$.',
+              math: 'u_1^2 + u_2^2 = 3u_3^2 \\; (\\gcd(u_1, u_2, u_3) = 1) \\implies u_1^2 + u_2^2 \\equiv 0 \\pmod{3}',
+              reason: 'At $k = 3, d = 2$, dividing by $g^2$ yields a primitive triple $(u_1, u_2, u_3)$ whose right-hand side $3u_3^2$ vanishes modulo $3$.',
             },
             {
-              math: 't^2 \\bmod 3 \\in \\{0, 1\\} \\implies u^2 + v^2 \\equiv 0 \\pmod{3} \\iff u \\equiv v \\equiv 0 \\pmod{3}',
-              reason: 'The sums $0 + 1$, $1 + 0$, and $1 + 1$ are nonzero mod $3$, forcing $3 \\mid u$ and $3 \\mid v$.',
+              math: 'u_1^2, u_2^2 \\bmod 3 \\in \\{0, 1\\} \\implies u_1^2 + u_2^2 \\equiv 0 \\pmod{3} \\iff u_1 \\equiv u_2 \\equiv 0 \\pmod{3}',
+              reason: 'The sums $0 + 1$, $1 + 0$, and $1 + 1$ are nonzero mod $3$, forcing $3 \\mid u_1$ and $3 \\mid u_2$.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '3. Close the contradiction against $\\gcd(u, v, w) = 1$',
-          whyMove: 'Substitute $u = 3u_1$ and $v = 3v_1$ back into the equation to expose a second factor of $3$ that forces $3 \\mid w$.',
+          heading: '3. Close the contradiction against $\\gcd(u_1, u_2, u_3) = 1$',
+          whyMove: 'Write $u_1 / 3, u_2 / 3 \\in \\mathbb{Z}$ back into the equation to expose a second factor of $3$ that forces $3 \\mid u_3$.',
           lines: [
             {
-              math: 'u = 3u_1,\\; v = 3v_1 \\implies 9(u_1^2 + v_1^2) = 3w^2 \\implies 3(u_1^2 + v_1^2) = w^2',
-              reason: 'Canceling one factor of $3$ leaves $3 \\mid w^2$, and primality of $3$ forces $3 \\mid w$.',
+              math: '3 \\mid u_1,\\; 3 \\mid u_2 \\implies 9\\left(\\left(\\frac{u_1}{3}\\right)^2 + \\left(\\frac{u_2}{3}\\right)^2\\right) = 3u_3^2 \\implies 3 \\mid u_3^2 \\implies 3 \\mid u_3',
+              reason: 'Canceling one factor of $3$ leaves $3 \\mid u_3^2$, and primality of $3$ forces $3 \\mid u_3$.',
             },
             {
-              math: '3 \\mid u,\\; 3 \\mid v,\\; 3 \\mid w \\implies 3 \\mid \\gcd(u, v, w) = 1 \\; (\\bot) \\implies (x, y, z) = (0, 0, 0)',
-              reason: 'A prime dividing all three primitive variables contradicts $\\gcd(u, v, w) = 1$, leaving only the zero solution.',
+              math: '3 \\mid u_1,\\; 3 \\mid u_2,\\; 3 \\mid u_3 \\implies 3 \\mid \\gcd(u_1, u_2, u_3) = 1 \\; (\\bot) \\implies (x_1, x_2, x_3) = (0, 0, 0)',
+              reason: 'A prime dividing all three primitive variables contradicts $\\gcd(u_1, u_2, u_3) = 1$, leaving only the zero solution.',
               highlight: true,
             },
           ],
@@ -462,7 +462,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '11/def-11.5': {
     intuition: {
       kind: 'basic',
-      text: 'Because $x^2 + y^2 = z^2$ is homogeneous of degree $2$, every Pythagorean triple is a positive scalar multiple $d(x_0, y_0, z_0)$ of a primitive one. Inside any primitive triple, the equation locks the three entries into pairwise coprimality, and reducing modulo $4$ leaves only one viable parity signature: one even leg, one odd leg, and an odd hypotenuse.',
+      text: 'Because $x^2 + y^2 = z^2$ is homogeneous of degree $2$, every Pythagorean triple scales a unique primitive triple $(x_0, y_0, z_0)$ by $\\gcd(x, y, z)$. Inside any primitive triple, the equation locks the three entries into pairwise coprimality, and reducing modulo $4$ leaves only one viable parity signature: one even leg, one odd leg, and an odd hypotenuse.',
     },
     statementFlow: {
       label: 'Structure of Pythagorean Triples (Def 11.5):',
@@ -482,9 +482,9 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           badge: 'Scale',
           title: 'Unique Primitive Core',
           parts: [
-            { type: 'pill', math: 'd := \\gcd(x, y, z) \\ge 1', tone: 'violet' },
+            { type: 'pill', math: '\\gcd(x, y, z) \\ge 1', tone: 'violet' },
             { type: 'connector', text: '⇒', tone: 'accent' },
-            { type: 'pill', math: '(x, y, z) = d(x_0, y_0, z_0),\\; \\gcd(x_0, y_0, z_0) = 1', tone: 'blue' },
+            { type: 'pill', math: '(x, y, z) = \\gcd(x, y, z)\\,(x_0, y_0, z_0),\\; \\gcd(x_0, y_0, z_0) = 1', tone: 'blue' },
           ],
         },
         {
@@ -498,7 +498,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
-      caption: 'Scaling a primitive triple by an even $d$ produces all-even triples like $(6, 8, 10)$, so always keep $d$ unless primitivity is specified.',
+      caption: 'Scaling a primitive triple by an even common factor produces all-even triples like $(6, 8, 10)$, so always keep the scale factor unless primitivity is specified.',
     },
     visualLab: {
       kind: 'parallel-table',
@@ -616,7 +616,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '11/lem-11.6': {
     intuition: {
       kind: 'basic',
-      text: 'In the prime factorization of a $k$-th power $c^k$, every prime $p$ appears with an exponent $k e$ divisible by $k$. When $ab = c^k$ and $\\gcd(a, b) = 1$, no prime can split its exponent across both $a$ and $b$, so each prime power $p^{ke}$ lands wholesale in either $a$ or $b$, making both factors $k$-th powers.',
+      text: 'In the prime factorization of a $k$-th power $c^k$, every prime factor appears with an exponent divisible by $k$. When $ab = c^k$ and $\\gcd(a, b) = 1$, no prime can split its exponent across both $a$ and $b$, so every full prime power dividing $c^k$ lands wholesale in either $a$ or $b$, making both factors $k$-th powers.',
     },
     statementFlow: {
       label: 'Coprime Product Power Lemma (Lem 11.6):',
@@ -762,7 +762,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '11/thm-11.7': {
     intuition: {
       kind: 'key-tip',
-      text: 'In a primitive Pythagorean triple with even leg $x = 2w$, rewriting $(2w)^2 = z^2 - y^2$ splits into $w^2 = \\frac{z + y}{2} \\cdot \\frac{z - y}{2}$. Because the two halves sum to $z$ and differ by $y$, their gcd divides $\\gcd(y, z) = 1$, so Lemma 11.6 forces them to be coprime squares $s^2$ and $t^2$, recovering the entire bijection $(2st, s^2 - t^2, s^2 + t^2)$.',
+      text: 'In a primitive Pythagorean triple with even leg $x$, dividing $x^2 = z^2 - y^2$ by $4$ splits into $(x/2)^2 = \\frac{z + y}{2} \\cdot \\frac{z - y}{2}$. Because the two halves sum to $z$ and differ by $y$, their greatest common divisor divides $\\gcd(y, z) = 1$, so Lemma 11.6 forces them to be coprime squares $s^2$ and $t^2$, recovering the entire bijection $(2st, s^2 - t^2, s^2 + t^2)$.',
     },
     statementFlow: {
       label: 'Euclid’s Parametrization (Thm 11.7):',
@@ -791,7 +791,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
-      caption: 'To describe every Pythagorean triple (primitive or scaled), include a scaling factor $d \\ge 1$: $d(2st, s^2 - t^2, s^2 + t^2)$ up to swapping legs.',
+      caption: 'To describe every Pythagorean triple (primitive or scaled), multiply $(2st, s^2 - t^2, s^2 + t^2)$ by any positive integer scale factor, up to swapping legs.',
     },
     visualLab: {
       kind: 'parallel-table',
@@ -813,9 +813,9 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       setupMath: '(x, y, z) = (28, 45, 53), \\qquad 28^2 + 45^2 = 784 + 2025 = 2809 = 53^2',
       branches: [
         {
-          pillMath: 'u = \\frac{z + y}{2} = \\frac{53 + 45}{2} = 49 = 7^2, \\qquad v = \\frac{z - y}{2} = \\frac{53 - 45}{2} = 4 = 2^2',
+          pillMath: '\\frac{z + y}{2} = \\frac{53 + 45}{2} = 49 = 7^2, \\qquad \\frac{z - y}{2} = \\frac{53 - 45}{2} = 4 = 2^2',
           pillTone: 'blue',
-          label: 'since $x = 28 = 2 \\cdot 14$, we get $uv = 49 \\cdot 4 = 196 = 14^2$ with $\\gcd(49, 4) = 1$, giving $s = 7$ and $t = 2$',
+          label: 'since $x/2 = 14$, the coprime halves multiply to $49 \\cdot 4 = 196 = 14^2$, giving $s = 7$ and $t = 2$',
         },
         {
           pillMath: '2st = 2(7)(2) = 28,\\qquad s^2 - t^2 = 49 - 4 = 45,\\qquad s^2 + t^2 = 49 + 4 = 53',
@@ -862,34 +862,34 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '2. Factor $x^2 = z^2 - y^2$ for any primitive triple with $x = 2w$ even',
-          whyMove: 'Move the odd leg $y^2$ to the right so $z + y$ and $z - y$ are both even, allowing a clean division by $4$ into $w^2 = uv$.',
+          heading: '2. Factor $x^2 = z^2 - y^2$ for any primitive triple with $x$ even',
+          whyMove: 'Move the odd leg $y^2$ to the right so $z + y$ and $z - y$ are both even, allowing a clean division by $4$ into $(x/2)^2 = \\frac{z + y}{2} \\cdot \\frac{z - y}{2}$.',
           lines: [
             {
-              math: 'x = 2w,\\; y, z \\text{ odd},\\; z > y > 0 \\implies u := \\frac{z + y}{2},\\; v := \\frac{z - y}{2} \\in \\mathbb{Z}_{>0} \\; (u > v \\ge 1)',
-              reason: 'By Def 11.5, $y$ and $z$ are odd, so their sum and difference are even positive integers.',
+              math: 'x \\text{ even},\\; y, z \\text{ odd},\\; z > y > 0 \\implies \\frac{x}{2},\\; \\frac{z + y}{2},\\; \\frac{z - y}{2} \\in \\mathbb{Z}_{>0}',
+              reason: 'By Def 11.5, $y$ and $z$ are odd, so their sum and difference are even positive integers with $\\frac{z + y}{2} > \\frac{z - y}{2} \\ge 1$.',
             },
             {
-              math: '4w^2 = x^2 = z^2 - y^2 = (z + y)(z - y) = (2u)(2v) \\implies w^2 = uv',
-              reason: 'Dividing both sides by $4$ sets up Lemma 11.6 once we prove $\\gcd(u, v) = 1$.',
+              math: 'x^2 = z^2 - y^2 = (z + y)(z - y) \\implies \\left(\\frac{x}{2}\\right)^2 = \\left(\\frac{z + y}{2}\\right)\\left(\\frac{z - y}{2}\\right)',
+              reason: 'Dividing both sides by $4$ sets up Lemma 11.6 once we prove $\\gcd\\bigl((z + y)/2,\\; (z - y)/2\\bigr) = 1$.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '3. Prove $\\gcd(u, v) = 1$, extract $u = s^2, v = t^2$, and check bijection',
-          whyMove: 'Express $z = u + v$ and $y = u - v$ to transfer $\\gcd(y, z) = 1$ onto $\\gcd(u, v)$, then invoke Lemma 11.6.',
+          heading: '3. Prove coprimality, extract squares $s^2, t^2$, and check bijection',
+          whyMove: 'Add and subtract $\\frac{z + y}{2}$ and $\\frac{z - y}{2}$ to transfer $\\gcd(y, z) = 1$ onto the two halves, then invoke Lemma 11.6.',
           lines: [
             {
-              math: 'd \\mid u \\text{ and } d \\mid v \\implies d \\mid (u + v) = z \\text{ and } d \\mid (u - v) = y \\implies d \\mid \\gcd(y, z) = 1',
-              reason: 'By Def 11.5, a primitive triple is pairwise coprime, so $\\gcd(u, v) = 1$.',
+              math: 'p \\mid \\frac{z + y}{2} \\text{ and } p \\mid \\frac{z - y}{2} \\implies p \\mid \\left(\\frac{z + y}{2} + \\frac{z - y}{2}\\right) = z \\text{ and } p \\mid \\left(\\frac{z + y}{2} - \\frac{z - y}{2}\\right) = y \\implies p \\mid \\gcd(y, z) = 1 \\; (\\bot)',
+              reason: 'By Def 11.5, a primitive triple is pairwise coprime, so no prime divides both halves.',
             },
             {
-              math: '\\text{Lem 11.6 on } uv = w^2 \\implies u = s^2,\\; v = t^2 \\quad (s > t \\ge 1,\\; \\gcd(s, t) = 1)',
+              math: '\\text{Lem 11.6 on } \\left(\\frac{z + y}{2}\\right)\\left(\\frac{z - y}{2}\\right) = \\left(\\frac{x}{2}\\right)^2 \\implies \\frac{z + y}{2} = s^2,\\; \\frac{z - y}{2} = t^2 \\quad (s > t \\ge 1,\\; \\gcd(s, t) = 1)',
               reason: 'Coprime positive factors whose product is a square must themselves be coprime positive squares.',
             },
             {
-              math: 'x = 2w = 2st,\\quad y = s^2 - t^2,\\quad z = s^2 + t^2; \\qquad z \\text{ odd} \\implies s \\not\\equiv t \\pmod{2}',
+              math: 'x = 2st,\\quad y = s^2 - t^2,\\quad z = s^2 + t^2; \\qquad z \\text{ odd} \\implies s \\not\\equiv t \\pmod{2}',
               reason: 'If $s \\equiv t \\pmod{2}$, then $z = s^2 + t^2$ would be even; finally $s = \\sqrt{(z+y)/2}$ and $t = \\sqrt{(z-y)/2}$ invert the map uniquely.',
               highlight: true,
             },
@@ -914,7 +914,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '11/lem-11.8': {
     intuition: {
       kind: 'basic',
-      text: 'Small quadratic residue sets put tight constraints on $x^2 + y^2 = z^2$: modulo $3$ the squares are $\\{0, 1\\}$ so $3 \\mid xy$, modulo $5$ the squares are $\\{0, 1, 4\\}$ so $5 \\mid xyz$, and Euclid’s opposite-parity parameter formula $x_0 = 2st$ supplies an extra factor of $2$ so $4 \\mid xy$. Because $3, 4, 5$ are pairwise coprime, $60 \\mid xyz$ holds for every Pythagorean triple.',
+      text: 'Small quadratic residue sets put tight constraints on $x^2 + y^2 = z^2$: modulo $3$ the squares are $\\{0, 1\\}$ so $3 \\mid xy$, modulo $5$ the squares are $\\{0, 1, 4\\}$ so $5 \\mid xyz$, and Euclid’s opposite-parity parametrization supplies an extra factor of $2$ inside the even primitive leg $x_0$ so $4 \\mid xy$. Because $3, 4, 5$ are pairwise coprime, $60 \\mid xyz$ holds for every Pythagorean triple.',
     },
     statementFlow: {
       label: 'Three Universal Divisibilities (Lem 11.8):',
@@ -935,9 +935,9 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           title: 'Factor $4$ Inside the Legs',
           highlight: true,
           parts: [
-            { type: 'pill', math: 's \\not\\equiv t \\pmod{2} \\implies 2 \\mid st', tone: 'gold' },
+            { type: 'pill', math: 'x^2 + y^2 = z^2', tone: 'gold' },
             { type: 'connector', text: '⇒', tone: 'accent' },
-            { type: 'pill', math: '4 \\mid 2st = x_0 \\implies 4 \\mid xy', tone: 'green' },
+            { type: 'pill', math: '4 \\mid xy \\quad (4 \\mid \\text{even primitive leg})', tone: 'green' },
           ],
         },
         {
@@ -1005,7 +1005,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Reduce $x^2 + y^2 = z^2$ modulo $3$, where squares can take only the two values $0$ and $1$.',
           lines: [
             {
-              math: 't \\in \\mathbb{Z} \\implies t^2 \\equiv 0 \\text{ or } 1 \\pmod{3}',
+              math: 'x^2, y^2, z^2 \\equiv 0 \\text{ or } 1 \\pmod{3}',
               reason: 'Checking $0^2 \\equiv 0$ and $(\\pm 1)^2 \\equiv 1 \\pmod{3}$ rules out $2$ as a quadratic residue mod $3$.',
             },
             {
@@ -1021,14 +1021,14 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Prove $4 \\mid xy$ from opposite parity of Euclid’s parameters',
-          whyMove: 'Strip $d = \\gcd(x, y, z)$ to a primitive triple $(x_0, y_0, z_0)$ so Theorem 11.7 writes the even leg as $2st$ with opposite-parity $(s, t)$.',
+          whyMove: 'Divide $(x, y, z)$ by $\\gcd(x, y, z)$ to obtain a primitive triple $(x_0, y_0, z_0)$ so Theorem 11.7 writes the even leg as $2st$ with opposite-parity $(s, t)$.',
           lines: [
             {
-              math: '(x, y, z) = d(x_0, y_0, z_0), \\qquad x_0 = 2st \\; (\\text{after possibly swapping } x_0, y_0)',
+              math: '(x_0, y_0, z_0) := \\frac{(x, y, z)}{\\gcd(x, y, z)}, \\qquad x_0 = 2st \\; (\\text{after possibly swapping } x_0, y_0)',
               reason: 'By Def 11.5 and Thm 11.7, every Pythagorean triple scales a primitive triple whose even leg is $2st$.',
             },
             {
-              math: 's \\not\\equiv t \\pmod{2} \\implies 2 \\mid st \\implies 4 \\mid 2st = x_0 \\implies 4 \\mid d^2 x_0 y_0 = xy',
+              math: 's \\not\\equiv t \\pmod{2} \\implies 2 \\mid st \\implies 4 \\mid 2st = x_0 \\implies 4 \\mid xy',
               reason: 'One of $s, t$ is even, supplying a second factor of $2$ inside $x_0$ and hence inside $xy$.',
               highlight: true,
             },
@@ -1039,7 +1039,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'List all nonzero squares modulo $5$ ($\\{1, 4\\}$) and inspect every sum $x^2 + y^2$ when $5 \\nmid xy$.',
           lines: [
             {
-              math: 't \\in \\mathbb{Z} \\implies t^2 \\equiv 0, 1, \\text{ or } 4 \\pmod{5}',
+              math: 'x^2, y^2, z^2 \\equiv 0, 1, \\text{ or } 4 \\pmod{5}',
               reason: 'Testing $0^2, (\\pm 1)^2, (\\pm 2)^2 \\pmod{5}$ shows $2$ and $3$ are quadratic non-residues mod $5$.',
             },
             {
@@ -1072,7 +1072,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '11/thm-11.10': {
     intuition: {
       kind: 'key-tip',
-      text: 'For any prime $p \\equiv 3 \\pmod{4}$, $-1$ is a quadratic non-residue modulo $p$, so $x^2 + y^2 \\equiv 0 \\pmod{p}$ cannot cancel unless $p \\mid x$ and $p \\mid y$ individually. That locks $v_p(x^2 + y^2) = 2\\min(v_p(x), v_p(y))$ to an even integer, clashing permanently with the odd valuation $v_p(pz^2) = 1 + 2v_p(z)$ whenever $z \\neq 0$.',
+      text: 'For any prime $p \\equiv 3 \\pmod{4}$, $-1$ is a quadratic non-residue modulo $p$, so $x^2 + y^2 \\equiv 0 \\pmod{p}$ cannot cancel unless $p \\mid x$ and $p \\mid y$ individually. That locks the exact exponent of $p$ in $x^2 + y^2$ to an even integer, clashing permanently with the odd exponent of $p$ in $p z^2$ whenever $z \\neq 0$.',
     },
     statementFlow: {
       label: '$p$-adic Descent Theorem (Thm 11.10):',
@@ -1093,13 +1093,13 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           title: 'Descent or Valuation Parity',
           highlight: true,
           parts: [
-            { type: 'pill', math: 'x^2 + y^2 = pz^2 \\; (x, y, z \\in \\mathbb{Z})', tone: 'violet' },
+            { type: 'pill', math: 'x^2 + y^2 = p z^2 \\; (x, y, z \\in \\mathbb{Z})', tone: 'violet' },
             { type: 'connector', text: '⇒', tone: 'accent' },
             { type: 'pill', math: '(x, y, z) = (0, 0, 0) \\text{ uniquely}', tone: 'gold' },
           ],
         },
       ],
-      caption: 'Equivalently, $v_p(x^2 + y^2) = 2\\min(v_p(x), v_p(y))$ is always even for $p \\equiv 3 \\pmod{4}$, ruling out every equation whose other side carries an odd power of $p$.',
+      caption: 'Equivalently, the exact power of $p$ dividing $x^2 + y^2$ always has an even exponent for $p \\equiv 3 \\pmod{4}$, ruling out every equation whose other side carries an odd power of $p$.',
     },
     visualLab: {
       kind: 'parallel-table',
@@ -1146,7 +1146,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     proof: {
       eyebrow: 'Fermat’s Little Theorem + Minimal-Norm Descent & $v_p$-Parity',
-      title: 'Proof of $p$-adic Descent on $x^2 + y^2 = pz^2$ for $p \\equiv 3 \\pmod{4}$',
+      title: 'Proof of $p$-adic Descent on $x^2 + y^2 = p z^2$ for $p \\equiv 3 \\pmod{4}$',
       tone: 'blue',
       steps: [
         {
@@ -1158,27 +1158,27 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'If $p \\nmid y$, then $p \\nmid x$ too, and multiplying $x^2 \\equiv -y^2 \\pmod{p}$ by $(y^{-1})^2$ exhibits a square root of $-1$.',
             },
             {
-              math: 'p = 4k + 3 \\implies 1 \\equiv (x y^{-1})^{p - 1} = \\bigl((x y^{-1})^2\\bigr)^{2k + 1} \\equiv (-1)^{2k + 1} = -1 \\pmod{p} \\; (\\bot)',
+              math: 'p \\equiv 3 \\pmod{4} \\implies \\frac{p - 1}{2} \\text{ odd} \\implies 1 \\equiv (x y^{-1})^{p - 1} = \\bigl((x y^{-1})^2\\bigr)^{(p - 1)/2} \\equiv (-1)^{(p - 1)/2} = -1 \\pmod{p} \\; (\\bot)',
               reason: 'Because $p$ is odd, $1 \\not\\equiv -1 \\pmod{p}$; this contradiction forces $p \\mid y$ and hence $p \\mid x^2 \\implies p \\mid x$.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '2. Execute minimal-norm descent shrinking $S = x^2 + y^2 + z^2$ to $S/p^2$',
-          whyMove: 'Choose a hypothetical nonzero solution minimizing the positive integer $S = x^2 + y^2 + z^2$ so dividing all three coordinates by $p$ immediately violates minimality.',
+          heading: '2. Execute minimal-norm descent shrinking $x^2 + y^2 + z^2$ by $p^2$',
+          whyMove: 'Choose a hypothetical nonzero solution minimizing the positive integer $x^2 + y^2 + z^2$ so dividing all three coordinates by $p$ immediately violates minimality.',
           lines: [
             {
-              math: '(x, y, z) \\neq (0, 0, 0) \\text{ minimizes } S := x^2 + y^2 + z^2 > 0; \\qquad p \\mid pz^2 = x^2 + y^2 \\implies x = px_1,\\; y = py_1',
+              math: '(x, y, z) \\neq (0, 0, 0) \\text{ minimizes } x^2 + y^2 + z^2 > 0; \\qquad p \\mid p z^2 = x^2 + y^2 \\implies x = p x_1,\\; y = p y_1',
               reason: 'Step 1 forces both $x$ and $y$ to be multiples of $p$.',
             },
             {
-              math: 'p^2(x_1^2 + y_1^2) = pz^2 \\implies p(x_1^2 + y_1^2) = z^2 \\implies p \\mid z \\implies z = pz_1 \\implies x_1^2 + y_1^2 = pz_1^2',
+              math: 'p^2(x_1^2 + y_1^2) = p z^2 \\implies p(x_1^2 + y_1^2) = z^2 \\implies p \\mid z \\implies z = p z_1 \\implies x_1^2 + y_1^2 = p z_1^2',
               reason: 'Canceling one $p$ forces $p \\mid z^2$, hence $p \\mid z$; canceling the second $p$ reproduces the original equation.',
             },
             {
-              math: '(x_1, y_1, z_1) \\neq (0, 0, 0), \\qquad x_1^2 + y_1^2 + z_1^2 = \\frac{S}{p^2} < S \\; (\\bot)',
-              reason: 'The scaled nonzero tuple has strictly smaller positive norm $S/p^2$, contradicting minimality and leaving $(0, 0, 0)$ alone.',
+              math: '(x_1, y_1, z_1) \\neq (0, 0, 0), \\qquad x_1^2 + y_1^2 + z_1^2 = \\frac{x^2 + y^2 + z^2}{p^2} < x^2 + y^2 + z^2 \\; (\\bot)',
+              reason: 'The scaled nonzero tuple has strictly smaller positive norm, contradicting minimality and leaving $(0, 0, 0)$ alone.',
               highlight: true,
             },
           ],
@@ -1188,12 +1188,12 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Factor out $p^m$ with $m = \\min(v_p(x), v_p(y))$ once instead of stepping down one $p$ at a time so even vs. odd valuations collide directly.',
           lines: [
             {
-              math: 'z \\neq 0 \\implies (x, y) \\neq (0, 0); \\qquad m := \\min\\bigl(v_p(x),\\, v_p(y)\\bigr) \\implies x = p^m a,\\; y = p^m b \\; (p \\nmid a \\text{ or } p \\nmid b)',
-              reason: 'Pulling out the smaller power of $p$ leaves at least one of $a, b$ coprime to $p$.',
+              math: 'z \\neq 0 \\implies (x, y) \\neq (0, 0); \\qquad m := \\min\\bigl(v_p(x),\\, v_p(y)\\bigr) \\implies x = p^m x_0,\\; y = p^m y_0 \\; (p \\nmid x_0 \\text{ or } p \\nmid y_0)',
+              reason: 'Pulling out the smaller power of $p$ leaves at least one of $x_0, y_0$ coprime to $p$.',
             },
             {
-              math: 'p \\nmid (a^2 + b^2) \\implies v_p(x^2 + y^2) = 2m \\; (\\text{even}) \\neq 1 + 2v_p(z) = v_p(pz^2) \\; (\\text{odd}) \\; (\\bot)',
-              reason: 'By Step 1, $p$ cannot divide $a^2 + b^2$, so the left side has even $p$-adic valuation while the right side has odd valuation, forcing $z = 0$ and $x = y = 0$.',
+              math: 'p \\nmid (x_0^2 + y_0^2) \\implies v_p(x^2 + y^2) = 2m \\; (\\text{even}) \\neq 1 + 2v_p(z) = v_p(p z^2) \\; (\\text{odd}) \\; (\\bot)',
+              reason: 'By Step 1, $p$ cannot divide $x_0^2 + y_0^2$, so the left side has even $p$-adic valuation while the right side has odd valuation, forcing $z = 0$ and $x = y = 0$.',
               highlight: true,
             },
           ],
@@ -1217,7 +1217,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '11/def-11.12': {
     intuition: {
       kind: 'basic',
-      text: 'Pell’s equation $x^2 - dy^2 = 1$ asks for integer units of norm $+1$ in $\\mathbb{Z}[\\sqrt{d}]$ when $d > 0$ is nonsquare. Because $x = \\sqrt{1 + dy^2}$ increases strictly with $y \\ge 1$, minimizing $x$, minimizing $y$, and minimizing $x + y\\sqrt{d}$ all isolate the same unique fundamental solution $(x_1, y_1)$, whereas square $d = m^2$ collapses by factoring $(x - my)(x + my) = 1$ to $(\\pm 1, 0)$ alone.',
+      text: 'Pell’s equation $x^2 - d y^2 = 1$ asks for integer units of norm $+1$ in $\\mathbb{Z}[\\sqrt{d}]$ when $d > 0$ is nonsquare. Because $x = \\sqrt{1 + d y^2}$ increases strictly with $y \\ge 1$, minimizing $x$, minimizing $y$, and minimizing $x + y\\sqrt{d}$ all isolate the same unique fundamental solution $(x_1, y_1)$, whereas square $d$ collapses by factoring $(x - y\\sqrt{d})(x + y\\sqrt{d}) = 1$ over $\\mathbb{Z}$ to $(\\pm 1, 0)$ alone.',
     },
     statementFlow: {
       label: 'Pell’s Equation & Fundamental Seed (Def 11.12):',
@@ -1331,15 +1331,15 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '3. Verify that squaring any negative-Pell solution produces a $+1$ solution',
-          whyMove: 'Expand $(u + v\\sqrt{d})^2$ in $\\mathbb{Z}[\\sqrt{d}]$ and apply norm multiplicativity to see how negative seeds build $+1$ solutions.',
+          whyMove: 'Expand $(x + y\\sqrt{d})^2$ in $\\mathbb{Z}[\\sqrt{d}]$ and apply norm multiplicativity to see how negative seeds build $+1$ solutions.',
           lines: [
             {
-              math: 'u^2 - dv^2 = -1 \\implies (u + v\\sqrt{d})^2 = (u^2 + dv^2) + (2uv)\\sqrt{d}',
-              reason: 'Set $x := u^2 + dv^2$ and $y := 2uv$, both positive integers when $u, v \\ge 1$.',
+              math: 'x^2 - d y^2 = -1 \\implies (x + y\\sqrt{d})^2 = (x^2 + d y^2) + (2 x y)\\sqrt{d}',
+              reason: 'Both coordinates $x^2 + d y^2$ and $2 x y$ are positive integers whenever $x, y \\ge 1$.',
             },
             {
-              math: 'x^2 - dy^2 = (u^2 + dv^2)^2 - 4du^2 v^2 = (u^2 - dv^2)^2 = (-1)^2 = +1',
-              reason: 'Therefore every negative-Pell solution squares to a positive solution of $x^2 - dy^2 = 1$.',
+              math: '(x^2 + d y^2)^2 - d (2 x y)^2 = (x^2 - d y^2)^2 = (-1)^2 = +1',
+              reason: 'Therefore every negative-Pell solution $(x, y)$ squares to a positive solution $(x^2 + d y^2,\\; 2 x y)$ of $x^2 - d y^2 = 1$.',
               highlight: true,
             },
           ],
@@ -1390,7 +1390,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
-      caption: 'Because $\\alpha = x_1 + y_1\\sqrt{d}$ and $\\bar{\\alpha} = x_1 - y_1\\sqrt{d}$ satisfy $t^2 - 2x_1 t + 1 = 0$, both $(x_n)$ and $(y_n)$ share the same linear recurrence.',
+      caption: 'Because $\\alpha = x_1 + y_1\\sqrt{d}$ and $\\bar{\\alpha} = x_1 - y_1\\sqrt{d}$ satisfy $\\alpha + \\bar{\\alpha} = 2x_1$ and $\\alpha\\bar{\\alpha} = 1$, both $(x_n)$ and $(y_n)$ share the same linear recurrence.',
     },
     visualLab: {
       kind: 'step-ladder',
@@ -1442,7 +1442,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Verify that every power $(x_1 + y_1\\sqrt{d})^n$ yields a positive solution',
-          whyMove: 'Use multiplicativity of conjugation $\\overline{a + b\\sqrt{d}} = a - b\\sqrt{d}$ on $\\mathbb{Z}[\\sqrt{d}]$ so the norm $(x_n + y_n\\sqrt{d})(x_n - y_n\\sqrt{d})$ collapses to $1^n$.',
+          whyMove: 'Use multiplicativity of conjugation $\\overline{x + y\\sqrt{d}} = x - y\\sqrt{d}$ on $\\mathbb{Z}[\\sqrt{d}]$ so the norm $(x_n + y_n\\sqrt{d})(x_n - y_n\\sqrt{d})$ collapses to $1^n$.',
           lines: [
             {
               math: '\\alpha := x_1 + y_1\\sqrt{d},\\; \\bar{\\alpha} := x_1 - y_1\\sqrt{d} \\implies x_n + y_n\\sqrt{d} = \\alpha^n,\\; x_n - y_n\\sqrt{d} = \\bar{\\alpha}^n',
@@ -1450,7 +1450,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'x_n^2 - d y_n^2 = (x_n + y_n\\sqrt{d})(x_n - y_n\\sqrt{d}) = \\alpha^n \\bar{\\alpha}^n = (x_1^2 - d y_1^2)^n = 1^n = 1',
-              reason: 'Thus $(x_n, y_n)$ solves $x^2 - dy^2 = 1$ for every $n \\ge 1$, and $\\alpha^n$ grows strictly with $n$, so distinct $n$ give distinct pairs.',
+              reason: 'Thus $(x_n, y_n)$ solves $x^2 - d y^2 = 1$ for every $n \\ge 1$, and $\\alpha^n$ grows strictly with $n$, so distinct $n$ give distinct pairs.',
               highlight: true,
             },
           ],
@@ -1464,26 +1464,26 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'The strictly increasing powers $\\alpha^n \\to \\infty$ partition $[\\alpha, \\infty)$ into disjoint half-open intervals, and minimality gives $x + y\\sqrt{d} \\ge \\alpha$.',
             },
             {
-              math: 'u + v\\sqrt{d} := (x + y\\sqrt{d})\\,\\bar{\\alpha}^n \\in \\mathbb{Z}[\\sqrt{d}] \\implies 1 \\le u + v\\sqrt{d} < \\alpha,\\quad u^2 - dv^2 = 1',
+              math: 'x\' + y\'\\sqrt{d} := (x + y\\sqrt{d})\\,\\bar{\\alpha}^n \\in \\mathbb{Z}[\\sqrt{d}] \\implies 1 \\le x\' + y\'\\sqrt{d} < \\alpha,\\quad (x\')^2 - d (y\')^2 = 1',
               reason: 'Multiplying by $\\bar{\\alpha}^n = \\alpha^{-n}$ shifts the bracket onto $[1, \\alpha)$ while preserving both integrality and norm $1$.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '3. Prove $u + v\\sqrt{d} > 1$ forces $u > 0, v > 0$, contradicting minimality',
-          whyMove: 'Add and subtract $u + v\\sqrt{d} > 1$ with its reciprocal $0 < u - v\\sqrt{d} < 1$ to show both integer coordinates are strictly positive.',
+          heading: '3. Prove $x\' + y\'\\sqrt{d} > 1$ forces $x\' > 0, y\' > 0$, contradicting minimality',
+          whyMove: 'Add and subtract $x\' + y\'\\sqrt{d} > 1$ with its reciprocal $0 < x\' - y\'\\sqrt{d} < 1$ to show both integer coordinates are strictly positive.',
           lines: [
             {
-              math: 'u + v\\sqrt{d} > 1 \\implies 0 < u - v\\sqrt{d} = (u + v\\sqrt{d})^{-1} < 1',
-              reason: 'Norm $1$ equates the conjugate $u - v\\sqrt{d}$ with the reciprocal $(u + v\\sqrt{d})^{-1}$.',
+              math: 'x\' + y\'\\sqrt{d} > 1 \\implies 0 < x\' - y\'\\sqrt{d} = (x\' + y\'\\sqrt{d})^{-1} < 1',
+              reason: 'Norm $1$ equates the conjugate $x\' - y\'\\sqrt{d}$ with the reciprocal $(x\' + y\'\\sqrt{d})^{-1}$.',
             },
             {
-              math: '2u = (u + v\\sqrt{d}) + (u - v\\sqrt{d}) > 1 + 0 > 0, \\qquad 2v\\sqrt{d} = (u + v\\sqrt{d}) - (u - v\\sqrt{d}) > 1 - 1 = 0',
-              reason: 'Hence $u, v \\in \\mathbb{Z}_{>0}$ would form a positive solution with $u + v\\sqrt{d} < \\alpha$, contradicting minimality of $(x_1, y_1)$.',
+              math: '2x\' = (x\' + y\'\\sqrt{d}) + (x\' - y\'\\sqrt{d}) > 1 + 0 > 0, \\qquad 2y\'\\sqrt{d} = (x\' + y\'\\sqrt{d}) - (x\' - y\'\\sqrt{d}) > 1 - 1 = 0',
+              reason: 'Hence $x\', y\' \\in \\mathbb{Z}_{>0}$ would form a positive solution with $x\' + y\'\\sqrt{d} < \\alpha$, contradicting minimality of $(x_1, y_1)$.',
             },
             {
-              math: 'u + v\\sqrt{d} = 1 \\implies x + y\\sqrt{d} = \\alpha^n = x_n + y_n\\sqrt{d} \\implies (x, y) = (x_n, y_n)',
+              math: 'x\' + y\'\\sqrt{d} = 1 \\implies x + y\\sqrt{d} = \\alpha^n = x_n + y_n\\sqrt{d} \\implies (x, y) = (x_n, y_n)',
               reason: 'Irrationality of $\\sqrt{d}$ matches coordinates uniquely; restoring signs gives all integer solutions $(\\pm x_n, \\pm y_n)$ for $n \\ge 0$.',
               highlight: true,
             },
@@ -1632,7 +1632,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Take determinants to prove Part (a) and alternating bracketing',
-          whyMove: 'Apply $\\det(AB) = \\det(A)\\det(B)$ to the $k + 1$ matrices of determinant $-1$ to get $p_k q_{k-1} - q_k p_{k-1} = (-1)^{k-1}$ in one line.',
+          whyMove: 'Apply multiplicativity of $2 \\times 2$ determinants to the $k + 1$ matrices of determinant $-1$ to get $p_k q_{k-1} - q_k p_{k-1} = (-1)^{k-1}$ in one line.',
           lines: [
             {
               math: 'p_k q_{k-1} - q_k p_{k-1} = (-1)^{k+1} = (-1)^{k-1} \\implies \\gcd(p_k, q_k) = 1',
@@ -1640,7 +1640,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'C_k - C_{k-1} = \\frac{(-1)^{k-1}}{q_k q_{k-1}}, \\qquad C_k - C_{k-2} = \\frac{(-1)^k a_k}{q_k q_{k-2}} \\implies C_0 < C_2 < \\dots < C_3 < C_1',
-              reason: 'Even steps jump upward while odd steps jump downward, nesting the intervals $[C_{2m}, C_{2m+1}]$ inside one another.',
+              reason: 'Even steps jump upward while odd steps jump downward, nesting the intervals $[C_{2k}, C_{2k+1}]$ inside one another.',
               highlight: true,
             },
           ],
@@ -1651,7 +1651,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'x - \\frac{p_k}{q_k} = \\frac{x_{k+1} p_k + p_{k-1}}{x_{k+1} q_k + q_{k-1}} - \\frac{p_k}{q_k} = \\frac{p_{k-1} q_k - p_k q_{k-1}}{q_k(x_{k+1} q_k + q_{k-1})} = \\frac{(-1)^k}{q_k(x_{k+1} q_k + q_{k-1})}',
-              reason: 'The sign $(-1)^k$ confirms $C_{2m} < x < C_{2m+1}$ for every $m \\ge 0$.',
+              reason: 'The sign $(-1)^k$ confirms $C_{2k} < x < C_{2k+1}$ for every $k \\ge 0$.',
             },
             {
               math: 'x_{k+1} > \\lfloor x_{k+1} \\rfloor = a_{k+1} \\implies x_{k+1} q_k + q_{k-1} > a_{k+1} q_k + q_{k-1} = q_{k+1} \\implies \\left|x - \\frac{p_k}{q_k}\\right| < \\frac{1}{q_k q_{k+1}}',
@@ -1662,19 +1662,19 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '4. Prove Legendre’s Criterion (Part (c)) by matching sign parity',
-          whyMove: 'Use the two finite continued-fraction forms of $a/b$ to choose the length $m$ so $(-1)^m$ matches the sign of $x - a/b$, then solve for the tail $\\omega$ and verify $\\omega > 1$.',
+          whyMove: 'Use the two finite continued-fraction forms of $a/b$ to choose the length $k$ so $(-1)^k$ matches the sign of $x - a/b$, then solve for the tail $\\omega$ and verify $\\omega > 1$.',
           lines: [
             {
-              math: '\\frac{a}{b} = [c_0; c_1, \\dots, c_m] = \\frac{r_m}{s_m} \\; (s_m = b,\\; 0 \\le s_{m-1} \\le b), \\qquad x - \\frac{a}{b} = \\frac{(-1)^m \\theta}{b^2} \\;\\left(0 < \\theta < \\frac{1}{2}\\right)',
-              reason: 'If $x = a/b$, it is trivially a convergent; otherwise toggling $[\\dots, c_r] = [\\dots, c_r - 1, 1]$ picks the parity of $m$ so $\\theta > 0$.',
+              math: '\\frac{a}{b} = [a_0; a_1, \\dots, a_k] = \\frac{p_k}{q_k} \\; (p_k = a,\\; q_k = b,\\; 0 \\le q_{k-1} \\le b), \\qquad x - \\frac{a}{b} = \\frac{(-1)^k \\theta}{b^2} \\;\\left(0 < \\theta < \\frac{1}{2}\\right)',
+              reason: 'If $x = a/b$, it is trivially a convergent; otherwise toggling $[a_0; \\dots, a_k] = [a_0; \\dots, a_k - 1, 1]$ picks the parity of $k$ so $\\theta > 0$.',
             },
             {
-              math: 'x = \\frac{\\omega r_m + r_{m-1}}{\\omega s_m + s_{m-1}} \\implies \\frac{(-1)^m \\theta}{b^2} = \\frac{(-1)^m}{b(\\omega b + s_{m-1})} \\implies \\omega = \\frac{1}{\\theta} - \\frac{s_{m-1}}{b}',
-              reason: 'Solving the Möbius tail equation for $\\omega$ uses $r_{m-1} s_m - r_m s_{m-1} = (-1)^m$ directly.',
+              math: 'x = \\frac{\\omega p_k + p_{k-1}}{\\omega q_k + q_{k-1}} \\implies \\frac{(-1)^k \\theta}{b^2} = \\frac{(-1)^k}{b(\\omega b + q_{k-1})} \\implies \\omega = \\frac{1}{\\theta} - \\frac{q_{k-1}}{b}',
+              reason: 'Solving the Möbius tail equation for $\\omega$ uses $p_{k-1} q_k - p_k q_{k-1} = (-1)^k$ directly.',
             },
             {
-              math: '\\theta < \\frac{1}{2} \\;\\text{ and }\\; \\frac{s_{m-1}}{b} \\le 1 \\implies \\omega > 2 - 1 = 1 \\implies x = [c_0; c_1, \\dots, c_m, \\omega]',
-              reason: 'Because $\\omega > 1$, continuing the floor algorithm on $\\omega$ produces valid positive partial quotients after $c_m$, proving $a/b = C_m$ is a convergent of $x$.',
+              math: '\\theta < \\frac{1}{2} \\;\\text{ and }\\; \\frac{q_{k-1}}{b} \\le 1 \\implies \\omega > 2 - 1 = 1 \\implies x = [a_0; a_1, \\dots, a_k, \\omega]',
+              reason: 'Because $\\omega > 1$, continuing the floor algorithm on $\\omega$ produces valid positive partial quotients after $a_k$, proving $a/b = C_k$ is a convergent of $x$.',
               highlight: true,
             },
           ],
@@ -1691,27 +1691,27 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     ],
     thinkPrompt: {
       question: 'Think: in Step 4 of Legendre’s Criterion, why did we need $\\theta < 1/2$ rather than $\\theta < 1$?',
-      answer: 'We derived $\\omega = 1/\\theta - s_{m-1}/b$ and needed $\\omega > 1$ so that $\\lfloor \\omega \\rfloor \\ge 1$ forms a valid positive partial quotient $c_{m+1}$. Since $s_{m-1}/b$ can be as close to $1$ as we like, guaranteeing $1/\\theta - s_{m-1}/b > 1$ unconditionally requires $1/\\theta > 2$, i.e. $\\theta < 1/2$.',
+      answer: 'We derived $\\omega = 1/\\theta - q_{k-1}/b$ and needed $\\omega > 1$ so that $\\lfloor \\omega \\rfloor \\ge 1$ forms a valid positive partial quotient $a_{k+1}$. Since $q_{k-1}/b$ can be as close to $1$ as we like, guaranteeing $1/\\theta - q_{k-1}/b > 1$ unconditionally requires $1/\\theta > 2$, i.e. $\\theta < 1/2$.',
     },
   },
 
   '11/thm-11.16': {
     intuition: {
       kind: 'key-tip',
-      text: 'Every positive solution $(x, y)$ of $|x^2 - dy^2| = 1$ satisfies $|x/y - \\sqrt{d}| < 1/(2y^2)$, so Legendre’s criterion forces $x/y$ to appear among the convergents $p_k/q_k$ of $\\sqrt{d}$. Running the exact integer recurrence $(P_k, Q_k, a_k)$ hits $Q_k = 1$ precisely at multiples of the period $L$, where $p_{mL-1}^2 - d q_{mL-1}^2 = (-1)^{mL}$, so the parity of $L$ settles both fundamental Pell and negative Pell in one pass.',
+      text: 'Every positive solution $(x, y)$ of $|x^2 - d y^2| = 1$ satisfies $|x/y - \\sqrt{d}| < 1/(2y^2)$, so Legendre’s criterion forces $x/y$ to appear among the convergents $p_k/q_k$ of $\\sqrt{d}$. Running the exact integer continued-fraction recurrence returns to denominator $1$ precisely at multiples of the period $L$, giving $p_k^2 - d q_k^2 = (-1)^{k+1}$ whenever $L \\mid (k + 1)$, so the parity of $L$ settles both fundamental Pell and negative Pell in one pass.',
     },
     statementFlow: {
       label: 'Algorithmic Pell Solver via $\\sqrt{d}$ (Thm 11.16):',
       subtitle: 'for nonsquare $d > 1$, $\\sqrt{d} = [a_0;\\, \\overline{a_1, \\dots, a_{L-1}, 2a_0}]$ with minimal period $L \\ge 1$',
       rows: [
         {
-          badge: 'Norm',
-          title: 'Convergent Norm Identity',
+          badge: 'Period',
+          title: 'Periodic Expansion & Period-End Norm',
           highlight: true,
           parts: [
-            { type: 'pill', math: 'p_k^2 - d q_k^2 = (-1)^{k+1} Q_{k+1}', tone: 'blue' },
-            { type: 'connector', text: 'with', tone: 'accent' },
-            { type: 'pill', math: 'Q_k = 1 \\iff a_k = 2a_0 \\iff L \\mid k', tone: 'violet' },
+            { type: 'pill', math: '\\sqrt{d} = [a_0;\\, \\overline{a_1, \\dots, a_{L-1}, 2a_0}]', tone: 'blue' },
+            { type: 'connector', text: '⇒', tone: 'accent' },
+            { type: 'pill', math: 'p_{L-1}^2 - d q_{L-1}^2 = (-1)^L', tone: 'violet' },
           ],
         },
         {
@@ -1719,9 +1719,9 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           title: 'Even Period $L$',
           highlight: true,
           parts: [
-            { type: 'pill', math: '(p_{L-1}, q_{L-1}) \\text{ solves } x^2 - dy^2 = +1 \\text{ (fundamental)}', tone: 'green' },
+            { type: 'pill', math: '(p_{L-1}, q_{L-1}) \\text{ solves } x^2 - d y^2 = +1 \\text{ (fundamental)}', tone: 'green' },
             { type: 'connector', text: '·' },
-            { type: 'pill', math: 'x^2 - dy^2 = -1 \\text{ has no solution}', tone: 'red' },
+            { type: 'pill', math: 'x^2 - d y^2 = -1 \\text{ has no solution}', tone: 'red' },
           ],
         },
         {
@@ -1729,9 +1729,9 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           title: 'Odd Period $L$',
           highlight: true,
           parts: [
-            { type: 'pill', math: '(p_{L-1}, q_{L-1}) \\text{ solves } x^2 - dy^2 = -1 \\text{ (fundamental)}', tone: 'gold' },
+            { type: 'pill', math: '(p_{L-1}, q_{L-1}) \\text{ solves } x^2 - d y^2 = -1 \\text{ (fundamental)}', tone: 'gold' },
             { type: 'connector', text: '&' },
-            { type: 'pill', math: '(p_{2L-1}, q_{2L-1}) \\text{ solves } x^2 - dy^2 = +1', tone: 'green' },
+            { type: 'pill', math: '(p_{2L-1}, q_{2L-1}) \\text{ solves } x^2 - d y^2 = +1', tone: 'green' },
           ],
         },
       ],
@@ -1830,25 +1830,25 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'Q_k = 1 \\iff \\alpha_k = \\sqrt{d} + a_0 \\iff \\alpha_{k+1} = \\frac{1}{\\sqrt{d} - a_0} = \\alpha_1 \\iff L \\mid k',
-              reason: 'Hence $Q_{k+1} = 1$ occurs if and only if $k + 1 = mL$, giving $p_{mL-1}^2 - d q_{mL-1}^2 = (-1)^{mL}$ for $m \\ge 1$.',
+              reason: 'Hence $Q_{k+1} = 1$ occurs if and only if $L \\mid (k + 1)$, giving $p_k^2 - d q_k^2 = (-1)^{k+1}$ at $k = L - 1, 2L - 1, \\dots$.',
               highlight: true,
             },
           ],
         },
         {
           heading: '4. Apply Legendre’s Criterion (Thm 11.19(c)) to show no other solutions exist',
-          whyMove: 'Bound $|x/y - \\sqrt{d}|$ strictly below $1/(2y^2)$ for every positive solution of $|x^2 - dy^2| = 1$ so every solution must be a convergent with $Q_{k+1} = 1$.',
+          whyMove: 'Bound $|x/y - \\sqrt{d}|$ strictly below $1/(2y^2)$ for every positive solution of $|x^2 - d y^2| = 1$ so every solution must be a convergent with $Q_{k+1} = 1$.',
           lines: [
             {
-              math: 'x^2 - dy^2 = \\pm 1,\\; d \\ge 2,\\; x, y \\ge 1 \\implies \\frac{x}{y} + \\sqrt{d} = \\sqrt{d \\pm \\frac{1}{y^2}} + \\sqrt{d} \\ge \\sqrt{2 - 1} + \\sqrt{2} = 1 + \\sqrt{2} > 2',
+              math: 'x^2 - d y^2 = \\pm 1,\\; d \\ge 2,\\; x, y \\ge 1 \\implies \\frac{x}{y} + \\sqrt{d} = \\sqrt{d \\pm \\frac{1}{y^2}} + \\sqrt{d} \\ge \\sqrt{2 - 1} + \\sqrt{2} = 1 + \\sqrt{2} > 2',
               reason: 'The worst case $d = 2, y = 1$ with minus sign still exceeds $2$, keeping the denominator comfortably large.',
             },
             {
-              math: '\\left|\\frac{x}{y} - \\sqrt{d}\\right| = \\frac{|x^2 - dy^2|}{y^2(x/y + \\sqrt{d})} = \\frac{1}{y^2(x/y + \\sqrt{d})} < \\frac{1}{2y^2} \\implies \\frac{x}{y} = \\frac{p_k}{q_k}',
-              reason: 'Since $\\gcd(x, y) = 1$, Thm 11.19(c) forces $(x, y) = (p_k, q_k)$ with $Q_{k+1} = |p_k^2 - dq_k^2| = 1$, so $k = mL - 1$.',
+              math: '\\left|\\frac{x}{y} - \\sqrt{d}\\right| = \\frac{|x^2 - d y^2|}{y^2(x/y + \\sqrt{d})} = \\frac{1}{y^2(x/y + \\sqrt{d})} < \\frac{1}{2y^2} \\implies \\frac{x}{y} = \\frac{p_k}{q_k}',
+              reason: 'Since $\\gcd(x, y) = 1$, Thm 11.19(c) forces $(x, y) = (p_k, q_k)$ with $Q_{k+1} = |p_k^2 - d q_k^2| = 1$, so $L \\mid (k + 1)$.',
             },
             {
-              math: 'L \\text{ even} \\implies (-1)^{mL} = +1 \\; (\\text{no } -1,\\; m = 1 \\text{ minimal}); \\qquad L \\text{ odd} \\implies m = 1 \\text{ gives } -1,\\; m = 2 \\text{ gives } +1',
+              math: 'L \\text{ even} \\implies (-1)^{k+1} = +1 \\; (\\text{no } -1,\\; k = L - 1 \\text{ minimal}); \\qquad L \\text{ odd} \\implies k = L - 1 \\text{ gives } -1,\\; k = 2L - 1 \\text{ gives } +1',
               reason: 'Because $p_k$ and $q_k$ increase strictly with $k$, the earliest indices $L - 1$ (and $2L - 1$ when $L$ is odd) are the fundamental solutions, also proving existence for every nonsquare $d > 1$.',
               highlight: true,
             },
@@ -1956,8 +1956,8 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Compute every integer square modulo $8$ to form the tiny set $\\{0, 1, 4\\}$, then exhaust all three-element sums mod $8$.',
           lines: [
             {
-              math: '(2k)^2 = 4k^2 \\equiv 0 \\text{ or } 4 \\pmod{8}, \\qquad (2k + 1)^2 = 4k(k + 1) + 1 \\equiv 1 \\pmod{8}',
-              reason: 'Because $k(k + 1)$ is even, every odd square is $1 \\pmod{8}$, so squares mod $8$ lie inside $\\{0, 1, 4\\}$.',
+              math: 'x \\bmod 8 \\in \\{0, \\pm 1, \\pm 2, \\pm 3, 4\\} \\implies x^2 \\bmod 8 \\in \\{0, 1, 4\\}',
+              reason: 'Checking all residue classes mod $8$ shows even squares give $0$ or $4$ and odd squares give $1 \\pmod{8}$.',
             },
             {
               math: 'x^2 + y^2 + z^2 \\bmod 8 \\in \\{0, 1, 2, 3, 4, 5, 6\\} \\not\\ni 7 \\implies 8b + 7 \\neq x^2 + y^2 + z^2',
@@ -1968,10 +1968,10 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Prove that $4 \\mid (x^2 + y^2 + z^2)$ forces $x, y, z$ all even',
-          whyMove: 'Drop from mod $8$ to mod $4$ where $t^2 \\in \\{0, 1\\}$ counts the exact number of odd variables among $(x, y, z)$.',
+          whyMove: 'Drop from mod $8$ to mod $4$, where each square lies in $\\{0, 1\\}$ and the sum counts the exact number of odd variables among $(x, y, z)$.',
           lines: [
             {
-              math: 't^2 \\equiv \\begin{cases} 0 \\pmod{4} & (t \\text{ even}) \\\\ 1 \\pmod{4} & (t \\text{ odd}) \\end{cases} \\implies x^2 + y^2 + z^2 \\equiv (\\#\\text{ odd among } x, y, z) \\pmod{4}',
+              math: 'x^2, y^2, z^2 \\bmod 4 \\in \\{0, 1\\} \\implies x^2 + y^2 + z^2 \\equiv (\\#\\text{ odd among } x, y, z) \\pmod{4}',
               reason: 'Since there are only three variables, the count of odd entries lies in $\\{0, 1, 2, 3\\}$.',
             },
             {
@@ -2015,7 +2015,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '11/thm-11.17': {
     intuition: {
       kind: 'key-tip',
-      text: 'Euler’s Four-Square Identity (quaternion norm multiplicativity) turns Lagrange’s theorem into a prime-by-prime question. For any odd prime $p$, Pigeonhole creates a multiple $mp = x^2 + y^2 + 1^2 + 0^2$ with $1 \\le m < p$, and descent reduces the multiplier $m$ down to $1$: halving via same-parity pairs when $m$ is even, and dividing out $m$ via quaternion multiplication with balanced remainders $|r_i| < m/2$ when $m > 1$ is odd.',
+      text: 'Euler’s Four-Square Identity (quaternion norm multiplicativity) makes sums of four squares closed under multiplication, reducing Lagrange’s theorem to odd primes $n$. For any odd prime $n$, Pigeonhole produces a positive multiple of $n$ strictly below $n^2$ of the form $a^2 + b^2 + 1^2 + 0^2$, and minimal-multiple descent drives that multiplier down to $1$: halving via same-parity pairs when it is even, and dividing out the multiplier via Euler’s identity with balanced remainders when it is odd and greater than $1$.',
     },
     statementFlow: {
       label: 'Three-Stage Architecture of Lagrange’s Theorem (Thm 11.17):',
@@ -2023,53 +2023,53 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       rows: [
         {
           badge: 'Stage 1',
-          title: 'Euler’s Identity $\\implies$ Reduce to Odd Primes $p$',
+          title: 'Euler’s Identity $\\implies$ Reduce to Odd Primes $n$',
           highlight: true,
           parts: [
-            { type: 'pill', math: 'N(q_a)\\,N(q_b) = N(q_a \\overline{q_b})', tone: 'blue' },
+            { type: 'pill', math: '(a_1^2 + b_1^2 + c_1^2 + d_1^2)(a_2^2 + b_2^2 + c_2^2 + d_2^2) = a^2 + b^2 + c^2 + d^2', tone: 'blue' },
             { type: 'connector', text: '⇒', tone: 'accent' },
-            { type: 'pill', math: '\\text{suffices to prove for every odd prime } p', tone: 'violet' },
+            { type: 'pill', math: '\\text{suffices to prove for every odd prime } n', tone: 'violet' },
           ],
         },
         {
           badge: 'Stage 2',
-          title: 'Pigeonhole Seed $1 \\le m < p$',
+          title: 'Pigeonhole Seed Below $n^2$',
           highlight: true,
           parts: [
-            { type: 'pill', math: '|A| + |B| = \\frac{p+1}{2} + \\frac{p+1}{2} = p + 1 > p', tone: 'gold' },
+            { type: 'pill', math: '\\frac{n + 1}{2} + \\frac{n + 1}{2} = n + 1 > n', tone: 'gold' },
             { type: 'connector', text: '⇒', tone: 'accent' },
-            { type: 'pill', math: 'x^2 + y^2 + 1^2 + 0^2 = mp \\; (1 \\le m < p)', tone: 'green' },
+            { type: 'pill', math: 'a^2 + b^2 + 1^2 + 0^2 \\equiv 0 \\pmod{n},\\; < n^2', tone: 'green' },
           ],
         },
         {
           badge: 'Stage 3',
-          title: 'Descent on Minimal $m \\ge 1$',
+          title: 'Descent on Minimal Positive Multiple of $n$',
           highlight: true,
           parts: [
-            { type: 'pill', math: '2 \\mid m \\implies \\frac{m}{2}p = \\sum \\!\\left(\\frac{x_i \\pm x_j}{2}\\right)^2', tone: 'blue' },
+            { type: 'pill', math: '\\text{even multiple} \\implies \\text{halve via } \\frac{a \\pm b}{2},\\; \\frac{c \\pm d}{2}', tone: 'blue' },
             { type: 'connector', text: '·' },
-            { type: 'pill', math: 'm > 1 \\text{ odd} \\implies m_1 p = \\sum \\!\\left(\\frac{c_i}{m}\\right)^2 \\; (0 < m_1 < m)', tone: 'green' },
+            { type: 'pill', math: '\\text{odd multiple } > 1 \\implies \\text{balanced remainders + Euler shrink it}', tone: 'green' },
           ],
         },
       ],
-      caption: 'Both descent branches shrink $m$ strictly, forcing the minimal multiplier to be $m = 1$ and representing $p$ as a sum of four squares.',
+      caption: 'Both descent branches shrink the positive multiple strictly, forcing it down to $1$ and representing $n = a^2 + b^2 + c^2 + d^2$.',
     },
     visualLab: {
       kind: 'step-ladder',
       heading: 'Complete two-step Lagrange descent on the prime $p = 43$ (odd $m = 9 \\to$ even $m_1 = 2 \\to m_2 = 1$)',
-      caption: 'Observe both descent mechanisms act sequentially: quaternion reduction on odd $m = 9$ followed by parity-pair halving on even $m_1 = 2$.',
+      caption: 'Both descent mechanisms act sequentially: Euler reduction with balanced remainders on odd $m = 9$, followed by parity-pair halving on even $m_1 = 2$.',
       arrowLabel: 'descend',
       nodes: [
         { math: '5^2 + 19^2 + 1^2 + 0^2 = 9 \\cdot 43', sublabel: 'Pigeonhole seed ($m = 9 < 43$)', tone: 'blue' },
-        { math: 'r = (-4, 1, 1, 0),\\; \\sum r_i^2 = 18 = 9 \\cdot 2', sublabel: 'balanced mod $9$: $m_1 = 2 < 9$', tone: 'violet' },
-        { math: '0^2 + 9^2 + 1^2 + 2^2 = 2 \\cdot 43', sublabel: '$q_x \\overline{q_r} / 9 = (0, -9, -1, -2)$', tone: 'gold' },
+        { math: 'b = (-4, 1, 1, 0),\\; \\sum b_k^2 = 18 = 9 \\cdot 2', sublabel: 'balanced mod $9$: $m_1 = 2 < 9$', tone: 'violet' },
+        { math: '0^2 + 9^2 + 1^2 + 2^2 = 2 \\cdot 43', sublabel: 'Euler tuple $/ 9 = (0, -9, -1, -2)$', tone: 'gold' },
         { math: '5^2 + 4^2 + 1^2 + 1^2 = 43', sublabel: 'even halving: $(9 \\pm 1)/2,\\; (2 \\pm 0)/2$', tone: 'green' },
       ],
-      footer: 'Verify every coordinate of $q_x \\overline{q_r}$ at $m = 9$: $c_1 = -20 + 19 + 1 + 0 = 0$, $c_2 = -76 - 5 - 0 + 0 = -81$, $c_3 = -4 - 5 + 0 - 0 = -9$, $c_4 = 0 - 0 - 19 + 1 = -18$; every $c_i$ is divisible by $9$.',
+      footer: 'Verify every Euler coordinate at $m = 9$: $c_1 = -20 + 19 + 1 + 0 = 0$, $c_2 = -76 - 5 - 0 + 0 = -81$, $c_3 = -4 - 5 + 0 - 0 = -9$, $c_4 = 0 - 0 - 19 + 1 = -18$; every $c_k$ is divisible by $9$.',
     },
     example: {
       heading: 'Multiply $7 = 2^2 + 1^2 + 1^2 + 1^2$ by $11 = 3^2 + 1^2 + 1^2 + 0^2$ via Euler’s identity and inspect Pigeonhole for $p = 11$:',
-      setupMath: 'a = (2, 1, 1, 1) \\; (N = 7), \\qquad b = (3, 1, 1, 0) \\; (N = 11)',
+      setupMath: '(a_1, a_2, a_3, a_4) = (2, 1, 1, 1), \\qquad (b_1, b_2, b_3, b_4) = (3, 1, 1, 0)',
       branches: [
         {
           pillMath: 'c_1 = 8,\\quad c_2 = 2,\\quad c_3 = 0,\\quad c_4 = 3 \\implies 8^2 + 2^2 + 0^2 + 3^2 = 64 + 4 + 0 + 9 = 77',
@@ -2077,7 +2077,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           label: '$c_1 = 6+1+1+0 = 8$, $c_2 = 3-2-0+1 = 2$, $c_3 = 3-2+0-1 = 0$, $c_4 = 3-0-1+1 = 3$ (check: $7 \\cdot 11 = 77$)',
         },
         {
-          pillMath: 'p = 11:\\; A = \\{0, 1, 4, 9, 5, 3\\}, \\quad B = \\{10, 9, 6, 1, 5, 7\\} \\subseteq \\mathbb{Z}/11\\mathbb{Z}',
+          pillMath: 'p = 11:\\; \\{a^2 \\bmod 11\\} = \\{0, 1, 4, 9, 5, 3\\}, \\quad \\{-1 - b^2 \\bmod 11\\} = \\{10, 9, 6, 1, 5, 7\\}',
           pillTone: 'blue',
           label: 'both sets have $(11 + 1)/2 = 6$ residues mod $11$, forcing overlap at $1, 5, 9$: e.g. $3^2 \\equiv -1 - 1^2$ gives $3^2 + 1^2 + 1^2 + 0^2 = 1 \\cdot 11$',
         },
@@ -2097,17 +2097,17 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     },
     proof: {
-      eyebrow: 'Euler Quaternion Identity + Pigeonhole Principle + Parity & Odd-$m$ Descent',
+      eyebrow: 'Euler Four-Square Identity + Pigeonhole Principle + Parity & Odd-$m$ Descent',
       title: 'Complete Proof of Lagrange’s Four-Square Theorem',
       tone: 'green',
       steps: [
         {
           heading: '1. Reduce all $n \\ge 0$ to odd primes via Euler’s Four-Square Identity',
-          whyMove: 'Express the sum of four squares as the quaternion norm $N(q) = q\\overline{q}$ so multiplicativity closes four-square sums under products and leaves only odd primes $p$.',
+          whyMove: 'Verify Euler’s four-square product identity (the quaternion norm law) directly so sums of four squares are closed under multiplication, reducing all $n \\ge 0$ to odd primes $p$.',
           lines: [
             {
-              math: 'q_a = a_1 + a_2 i + a_3 j + a_4 k,\\; q_b = b_1 + b_2 i + b_3 j + b_4 k \\implies N(q_a)N(q_b) = N(q_a \\overline{q_b}) = c_1^2 + c_2^2 + c_3^2 + c_4^2',
-              reason: 'Expanding $c_1 = a_1 b_1 + a_2 b_2 + a_3 b_3 + a_4 b_4$, $c_2 = a_2 b_1 - a_1 b_2 - a_3 b_4 + a_4 b_3$, $c_3 = a_3 b_1 - a_1 b_3 + a_2 b_4 - a_4 b_2$, $c_4 = a_4 b_1 - a_1 b_4 - a_2 b_3 + a_3 b_2$ verifies the polynomial identity directly.',
+              math: '(a_1^2 + a_2^2 + a_3^2 + a_4^2)(b_1^2 + b_2^2 + b_3^2 + b_4^2) = c_1^2 + c_2^2 + c_3^2 + c_4^2',
+              reason: 'Hold with $c_1 = a_1 b_1 + a_2 b_2 + a_3 b_3 + a_4 b_4$, $c_2 = a_2 b_1 - a_1 b_2 - a_3 b_4 + a_4 b_3$, $c_3 = a_3 b_1 - a_1 b_3 + a_2 b_4 - a_4 b_2$, and $c_4 = a_4 b_1 - a_1 b_4 - a_2 b_3 + a_3 b_2$ (every cross term cancels on expansion).',
             },
             {
               math: '0 = 0^2 + 0^2 + 0^2 + 0^2,\\quad 1 = 1^2 + 0^2 + 0^2 + 0^2,\\quad 2 = 1^2 + 1^2 + 0^2 + 0^2',
@@ -2117,19 +2117,19 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '2. Build an initial multiple $mp = x^2 + y^2 + 1^2 + 0^2$ with $1 \\le m < p$',
-          whyMove: 'Count distinct residues of $x^2$ and $-1 - y^2$ over $0 \\le x, y \\le (p - 1)/2$ so Pigeonhole forces a collision modulo $p$ while keeping the sum strictly below $p^2$.',
+          heading: '2. Build an initial multiple $mp = a^2 + b^2 + 1^2 + 0^2$ with $1 \\le m < p$',
+          whyMove: 'Count distinct residues of $a^2$ and $-1 - b^2$ over $0 \\le a, b \\le (p - 1)/2$ so Pigeonhole forces a collision modulo $p$ while keeping the sum strictly below $p^2$.',
           lines: [
             {
-              math: 'A := \\{x^2 \\bmod p : 0 \\le x \\le \\tfrac{p-1}{2}\\}, \\qquad B := \\{-1 - y^2 \\bmod p : 0 \\le y \\le \\tfrac{p-1}{2}\\}',
-              reason: 'If $x_1^2 \\equiv x_2^2 \\pmod{p}$ with $0 \\le x_1, x_2 \\le (p-1)/2$, then $p \\mid (x_1 - x_2)(x_1 + x_2)$ forces $x_1 = x_2$, so $|A| = |B| = (p + 1)/2$.',
+              math: '\\left|\\left\\{a^2 \\bmod p : 0 \\le a \\le \\frac{p - 1}{2}\\right\\}\\right| = \\frac{p + 1}{2}, \\qquad \\left|\\left\\{-1 - b^2 \\bmod p : 0 \\le b \\le \\frac{p - 1}{2}\\right\\}\\right| = \\frac{p + 1}{2}',
+              reason: 'If $a_1^2 \\equiv a_2^2 \\pmod{p}$ with $0 \\le a_1, a_2 \\le (p - 1)/2$, then $p \\mid (a_1 - a_2)(a_1 + a_2)$ forces $a_1 = a_2$, so each residue set has $(p + 1)/2$ distinct classes.',
             },
             {
-              math: '|A| + |B| = p + 1 > p \\implies \\exists\\, x, y \\in \\{0, \\dots, \\tfrac{p-1}{2}\\}:\\; x^2 + y^2 + 1 = mp',
-              reason: 'Pigeonhole forces $A \\cap B \\neq \\varnothing$ inside the $p$ residue classes mod $p$.',
+              math: '\\frac{p + 1}{2} + \\frac{p + 1}{2} = p + 1 > p \\implies \\exists\\, a, b \\in \\left\\{0, \\dots, \\frac{p - 1}{2}\\right\\}:\\; a^2 + b^2 + 1^2 + 0^2 = mp',
+              reason: 'Pigeonhole forces the two sets to overlap inside the $p$ residue classes mod $p$.',
             },
             {
-              math: '0 < mp = x^2 + y^2 + 1 \\le 2\\!\\left(\\frac{p - 1}{2}\\right)^2 + 1 = \\frac{p^2 - 2p + 3}{2} < p^2 \\implies 1 \\le m < p',
+              math: '0 < mp = a^2 + b^2 + 1 \\le 2\\!\\left(\\frac{p - 1}{2}\\right)^2 + 1 = \\frac{p^2 - 2p + 3}{2} < p^2 \\implies 1 \\le m < p',
               reason: 'Every odd prime $p \\ge 3$ satisfies $(p^2 - 2p + 3)/2 < p^2$, guaranteeing $1 \\le m < p$.',
               highlight: true,
             },
@@ -2137,38 +2137,38 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '3. Rule out even minimal $m$ via same-parity coordinate halving',
-          whyMove: 'Let $m \\ge 1$ be the least positive integer with $mp = x_1^2 + x_2^2 + x_3^2 + x_4^2$. When $m$ is even, pair coordinates of matching parity so $(x_i \\pm x_j)/2$ stays integral and halves $m$.',
+          whyMove: 'Let $m \\ge 1$ be the least positive integer with $mp = a_1^2 + a_2^2 + a_3^2 + a_4^2$. When $m$ is even, pair coordinates of matching parity so $(a_1 \\pm a_2)/2$ and $(a_3 \\pm a_4)/2$ stay integral and halve $m$.',
           lines: [
             {
-              math: '2 \\mid m \\implies x_1^2 + x_2^2 + x_3^2 + x_4^2 \\equiv 0 \\pmod{2} \\implies 0, 2, \\text{ or } 4 \\text{ of } x_i \\text{ are odd}',
-              reason: 'An even sum of four squares contains an even number of odd terms, so the four coordinates split into two same-parity pairs.',
+              math: '2 \\mid m \\implies a_1^2 + a_2^2 + a_3^2 + a_4^2 \\equiv 0 \\pmod{2} \\implies 0, 2, \\text{ or } 4 \\text{ of } a_1, a_2, a_3, a_4 \\text{ are odd}',
+              reason: 'An even sum of four squares contains an even number of odd terms, so reordering splits the four coordinates into two same-parity pairs.',
             },
             {
-              math: 'x_1 \\equiv x_2,\\; x_3 \\equiv x_4 \\pmod{2} \\implies \\left(\\frac{x_1 + x_2}{2}\\right)^2 + \\left(\\frac{x_1 - x_2}{2}\\right)^2 + \\left(\\frac{x_3 + x_4}{2}\\right)^2 + \\left(\\frac{x_3 - x_4}{2}\\right)^2 = \\frac{m}{2}p \\; (\\bot)',
+              math: 'a_1 \\equiv a_2,\\; a_3 \\equiv a_4 \\pmod{2} \\implies \\left(\\frac{a_1 + a_2}{2}\\right)^2 + \\left(\\frac{a_1 - a_2}{2}\\right)^2 + \\left(\\frac{a_3 + a_4}{2}\\right)^2 + \\left(\\frac{a_3 - a_4}{2}\\right)^2 = \\frac{m}{2}p \\; (\\bot)',
               reason: 'Each fraction is an integer, contradicting minimality of $m$; therefore the minimal $m$ must be odd.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '4. Rule out odd $m > 1$ via balanced remainders and quaternion division',
-          whyMove: 'Reduce each $x_i$ to its balanced remainder $r_i \\equiv x_i \\pmod{m}$ with $|r_i| < m/2$ (strictly enabled by $m$ odd), then multiply $q_x \\overline{q_r}$ so every component becomes divisible by $m$.',
+          heading: '4. Rule out odd $m > 1$ via balanced remainders and Euler’s identity',
+          whyMove: 'Choose balanced remainders $b_1, b_2, b_3, b_4$ modulo $m$ with $|b_1|, |b_2|, |b_3|, |b_4| < m/2$ (strictly enabled by $m$ odd), then plug $(a_1, a_2, a_3, a_4)$ and $(b_1, b_2, b_3, b_4)$ into Step 1 so every output $c_1, c_2, c_3, c_4$ becomes divisible by $m$.',
           lines: [
             {
-              math: 'm > 1 \\text{ odd}:\\; r_i \\equiv x_i \\pmod{m},\\; |r_i| < \\frac{m}{2} \\implies \\sum_{i=1}^{4} r_i^2 \\equiv \\sum_{i=1}^{4} x_i^2 = mp \\equiv 0 \\pmod{m}',
-              reason: 'Write $\\sum r_i^2 = m m_1$ with $m_1 \\in \\mathbb{Z}_{\\ge 0}$; strict bounds $|r_i| < m/2$ give $m m_1 < 4(m/2)^2 = m^2$, so $m_1 < m$.',
+              math: 'b_1 \\equiv a_1,\\; b_2 \\equiv a_2,\\; b_3 \\equiv a_3,\\; b_4 \\equiv a_4 \\pmod{m},\\; |b_1|, |b_2|, |b_3|, |b_4| < \\frac{m}{2} \\implies b_1^2 + b_2^2 + b_3^2 + b_4^2 = m m_1 \\; (0 \\le m_1 < m)',
+              reason: 'Summing squares mod $m$ gives $m \\mid (b_1^2 + b_2^2 + b_3^2 + b_4^2)$, and the strict remainder bounds force $m m_1 < 4(m/2)^2 = m^2$, hence $m_1 < m$.',
             },
             {
-              math: 'm_1 = 0 \\implies r_i = 0 \\; (\\forall i) \\implies m \\mid x_i \\implies m^2 \\mid mp \\implies m \\mid p \\; (\\bot \\text{ since } 1 < m < p)',
-              reason: 'Because $m$ is strictly between $1$ and the prime $p$, $m$ cannot divide $p$, forcing $0 < m_1 < m$.',
+              math: 'm_1 = 0 \\implies b_1 = b_2 = b_3 = b_4 = 0 \\implies m \\mid a_1, a_2, a_3, a_4 \\implies m^2 \\mid mp \\implies m \\mid p \\; (\\bot \\text{ since } 1 < m < p)',
+              reason: 'Because $m$ is strictly between $1$ and the prime $p$, $m$ cannot divide $p$, forcing $1 \\le m_1 < m$.',
             },
             {
-              math: 'q_x \\equiv q_r \\pmod{m} \\implies q_x \\overline{q_r} = c_1 + c_2 i + c_3 j + c_4 k \\equiv q_r \\overline{q_r} = m m_1 \\equiv 0 \\pmod{m}',
-              reason: 'Each of the four Euler coordinates $c_1, c_2, c_3, c_4$ is divisible by $m$, so $y_i := c_i / m \\in \\mathbb{Z}$.',
+              math: 'c_1 \\equiv b_1^2 + b_2^2 + b_3^2 + b_4^2 = m m_1 \\equiv 0 \\pmod{m}, \\qquad c_2 \\equiv b_2 b_1 - b_1 b_2 - b_3 b_4 + b_4 b_3 = 0 \\pmod{m}',
+              reason: 'Substituting $a_1 \\equiv b_1, \\dots, a_4 \\equiv b_4 \\pmod{m}$ into Step 1’s four formulas cancels $c_2, c_3, c_4$ identically mod $m$, so $m$ divides $c_1, c_2, c_3, c_4$.',
             },
             {
-              math: 'y_1^2 + y_2^2 + y_3^2 + y_4^2 = \\frac{N(q_x \\overline{q_r})}{m^2} = \\frac{(mp)(m m_1)}{m^2} = m_1 p \\; (1 \\le m_1 < m,\\; \\bot) \\implies m = 1',
-              reason: 'This contradicts minimality of $m$, forcing $m = 1$ and proving $p = x_1^2 + x_2^2 + x_3^2 + x_4^2$.',
+              math: '\\left(\\frac{c_1}{m}\\right)^2 + \\left(\\frac{c_2}{m}\\right)^2 + \\left(\\frac{c_3}{m}\\right)^2 + \\left(\\frac{c_4}{m}\\right)^2 = \\frac{(mp)(m m_1)}{m^2} = m_1 p \\; (1 \\le m_1 < m,\\; \\bot) \\implies m = 1',
+              reason: 'Dividing Step 1’s product identity by $m^2$ contradicts minimality of $m$, forcing $m = 1$ and proving $p = a_1^2 + a_2^2 + a_3^2 + a_4^2$.',
               highlight: true,
             },
           ],
@@ -2179,13 +2179,13 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       {
         id: 'q1-thm1117-odd-m',
         label: 'Why Step 3 (even-$m$ halving) cannot be skipped:',
-        prompt: 'What exact step in Step 4 breaks down if $m$ is even and we try to use balanced remainders $|r_i| \\le m/2$ directly?',
-        answer: 'When $m$ is even, we can hit $r_i = m/2$ for all four coordinates simultaneously, making $\\sum r_i^2 = 4(m/2)^2 = m^2$ and $m_1 = m$ instead of $m_1 < m$, which stalls the descent. Step 3 clears all factors of $2$ first so Step 4 only runs on odd $m > 1$, where $|r_i| < m/2$ is strict.',
+        prompt: 'What exact step in Step 4 breaks down if $m$ is even and we try to use balanced remainders $|b_1|, |b_2|, |b_3|, |b_4| \\le m/2$ directly?',
+        answer: 'When $m$ is even, we can hit $b_1 = b_2 = b_3 = b_4 = m/2$ simultaneously, making $b_1^2 + b_2^2 + b_3^2 + b_4^2 = 4(m/2)^2 = m^2$ and $m_1 = m$ instead of $m_1 < m$, which stalls the descent. Step 3 clears all factors of $2$ first so Step 4 only runs on odd $m > 1$, where every balanced remainder is strictly less than $m/2$.',
       },
     ],
     thinkPrompt: {
       question: 'Think: why did Step 4’s proof of $m_1 > 0$ rely on knowing $m < p$ from Step 2 rather than merely $m \\ge 1$?',
-      answer: 'If we only knew $mp = \\sum x_i^2$ with $m$ allowed to be a multiple of $p$ (say $m = p$ itself with $x_i = p$), then $r_i = 0$ for all $i$ would give $m_1 = 0$ and the descent would collapse to $0 = 0^2 + 0^2 + 0^2 + 0^2$. Having $1 < m < p$ guarantees $m \\nmid p$, ruling out $m \\mid x_i$ for all $i$ and keeping $m_1 \\ge 1$.',
+      answer: 'If we only knew $mp = a_1^2 + a_2^2 + a_3^2 + a_4^2$ with $m$ allowed to be a multiple of $p$ (say $m = p$ itself with $a_1 = a_2 = a_3 = a_4 = p$), then $b_1 = b_2 = b_3 = b_4 = 0$ would give $m_1 = 0$ and the descent would collapse to $0 = 0^2 + 0^2 + 0^2 + 0^2$. Having $1 < m < p$ guarantees $m \\nmid p$, ruling out $m$ dividing all four coordinates and keeping $m_1 \\ge 1$.',
     },
   },
 };

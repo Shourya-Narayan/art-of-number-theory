@@ -381,46 +381,46 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $a, b \\in \\mathbb{Z}$ not both zero, and let $d = \\gcd(a, b)$. Then: (a) There exist integers $x, y \\in \\mathbb{Z}$ such that $ax + by = d$. (b) $d$ is the least positive integer expressible as $ax + by$. (c) The set of all integer linear combinations is precisely $\\{ax + by : x, y \\in \\mathbb{Z}\\} = d\\mathbb{Z}$.',
     keyIdea:
-      'Apply Well-Ordering to the set $S = \\{au + bv > 0 : u, v \\in \\mathbb{Z}\\}$ of positive linear combinations, and divide $a$ by $d = \\min S$ so that the remainder $r \\in S \\cup \\{0\\}$ is forced to be $0$.',
+      'Apply Well-Ordering to the set $S = \\{ax + by > 0 : x, y \\in \\mathbb{Z}\\}$ of positive linear combinations, and divide $a$ by $d = \\min S$ so that the remainder $r \\in S \\cup \\{0\\}$ is forced to be $0$.',
     whyItWorks:
-      'By the Well-Ordering Principle, the set of positive combinations $au + bv$ has a least element $d$. Because subtracting combinations stays inside the same set, the remainder $r = a - qd$ ($0 \\le r < d$) from repeated subtraction of $d$ from $a$ is also a combination. Any nonzero remainder $0 < r < d$ would contradict the Well-Ordering minimum $d$, forcing $r = 0$ and hence $d \\mid a, b$.',
+      'Because subtracting combinations keeps you inside the same family, repeated subtraction of the least positive combination $d$ from $a$ leaves a remainder strictly below $d$ that is itself a combination of $a$ and $b$. Any positive remainder would violate Well-Ordering minimality of $d$, forcing $d \\mid a$ and similarly $d \\mid b$.',
     steps: [
       {
         label: '1. Choosing the smallest positive combination',
         math: [
-          'S = \\{au + bv : u,v \\in \\mathbb{Z},\\; au + bv > 0\\} \\neq \\varnothing \\quad (\\text{since } a^2 + b^2 > 0)',
-          'd = \\min S = ax + by > 0',
+          'S = \\{ax + by : x, y \\in \\mathbb{Z},\\; ax + by > 0\\} \\neq \\varnothing \\quad (\\text{since } a^2 + b^2 > 0)',
+          'd = \\min S = ax_0 + by_0 > 0',
         ],
-        note: 'Since $a$ and $b$ are not both zero, $a\\cdot a + b\\cdot b = a^2 + b^2$ is a positive element of $S$. By Well-Ordering (Def 1.1), $S$ contains a least element $d = ax + by > 0$.',
+        note: 'Since $a$ and $b$ are not both zero, $a\\cdot a + b\\cdot b = a^2 + b^2$ is a positive element of $S$. By Well-Ordering (Def 1.1), $S$ contains a least element $d = ax_0 + by_0 > 0$.',
         tag: 'bez-min',
-        chips: [{ text: '$d = \\min\\{au+bv > 0\\}$', tone: 'blue', tag: 'bez-min' }],
+        chips: [{ text: '$d = \\min\\{ax+by > 0\\}$', tone: 'blue', tag: 'bez-min' }],
       },
       {
         label: '2. Proving d divides a and b',
         math: [
           'a = qd + r,\\; 0 \\le r < d',
-          'r = a - q(ax + by) = a(1 - qx) + b(-qy)',
+          'r = a - q(ax_0 + by_0) = a(1 - qx_0) + b(-qy_0)',
           'r > 0 \\implies r \\in S\\text{ with } r < d\\; (\\text{contradiction}) \\implies r = 0 \\implies d \\mid a',
         ],
-        note: 'Write $a = qd + r$ with $0 \\le r < d$. Substituting $d = ax + by$ expresses $r = a(1 - qx) + b(-qy)$ as another integer combination of $a$ and $b$. If $r > 0$, then $r \\in S$ with $r < d$, contradicting minimality. Hence $r = 0$, so $d \\mid a$, and similarly $d \\mid b$.',
+        note: 'Write $a = qd + r$ with $0 \\le r < d$. Substituting $d = ax_0 + by_0$ expresses $r = a(1 - qx_0) + b(-qy_0)$ as another integer combination of $a$ and $b$. If $r > 0$, then $r \\in S$ with $r < d$, contradicting minimality. Hence $r = 0$, so $d \\mid a$, and similarly $d \\mid b$.',
         isKeyManipulation: true,
         tag: 'bez-div',
         chips: [
-          { text: '$r = a(1-qx)+b(-qy)$', tone: 'gold', tag: 'bez-div' },
+          { text: '$r = a(1-qx_0)+b(-qy_0)$', tone: 'gold', tag: 'bez-div' },
           { text: '$r = 0 \\Rightarrow d \\mid a$', tone: 'green', tag: 'bez-div' },
         ],
       },
       {
         label: '3. Maximality and the set of all combinations',
         math: [
-          'c \\mid a,\\; c \\mid b \\implies c \\mid (ax + by) = d \\implies c \\le d',
-          'd \\mid a, b \\implies d \\mid (au + bv); \\qquad kd = a(kx) + b(ky) \\implies \\{au + bv : u,v \\in \\mathbb{Z}\\} = d\\mathbb{Z}',
+          'c \\mid a,\\; c \\mid b \\implies c \\mid (ax_0 + by_0) = d \\implies c \\le d',
+          'd \\mid a, b \\implies d \\mid (ax + by); \\qquad kd = a(kx_0) + b(ky_0) \\implies \\{ax + by : x, y \\in \\mathbb{Z}\\} = d\\mathbb{Z}',
         ],
-        note: 'If $c \\mid a$ and $c \\mid b$, then linearity from Thm 1.5(g) gives $c \\mid \\text{LHS} = ax + by$, so $c \\mid \\text{RHS} = d$. Since $d > 0$, Thm 1.5(f) yields $c \\le |c| \\le d$, proving $d = \\gcd(a, b)$.\n\nMoreover, because $d$ divides $a$ and $b$, every combination $au + bv$ is a multiple of $d$ (lies in $d\\mathbb{Z}$). Conversely, $kd = a(kx) + b(ky)$ hits every multiple of $d$, proving part (c).',
+        note: 'If $c \\mid a$ and $c \\mid b$, then linearity from Thm 1.5(g) gives $c \\mid \\text{LHS} = ax_0 + by_0$, so $c \\mid \\text{RHS} = d$. Since $d > 0$, Thm 1.5(f) yields $c \\le |c| \\le d$, proving $d = \\gcd(a, b)$.\n\nMoreover, because $d$ divides $a$ and $b$, every combination $ax + by$ is a multiple of $d$ (lies in $d\\mathbb{Z}$). Conversely, $kd = a(kx_0) + b(ky_0)$ hits every multiple of $d$, proving part (c).',
         tag: 'bez-ideal',
         chips: [
           { text: '$c \\mid a,b \\Rightarrow c \\mid d$', tone: 'violet', tag: 'bez-ideal' },
-          { text: '$\\{au + bv\\} = d\\mathbb{Z}$', tone: 'green', tag: 'bez-ideal' },
+          { text: '$\\{ax + by\\} = d\\mathbb{Z}$', tone: 'green', tag: 'bez-ideal' },
         ],
       },
     ],
@@ -518,10 +518,10 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Product divisibility and divisibility criterion (c, e)',
         math: [
-          'c = ar,\\; b \\mid ar,\\; \\gcd(a,b)=1 \\xrightarrow{\\text{Euclid}} b \\mid r \\implies r = bs \\implies c = abs',
+          'a \\mid c \\implies \\frac{c}{a} \\in \\mathbb{Z},\\; b \\mid a\\!\\left(\\frac{c}{a}\\right),\\; \\gcd(a,b)=1 \\xrightarrow{\\text{Euclid}} b \\mid \\frac{c}{a} \\implies ab \\mid c',
           'c \\mid a,\\; c \\mid b \\implies c \\mid (ax + by) = d; \\qquad \\text{converse: } d > 0,\\; c \\mid d \\implies c \\le |c| \\le d',
         ],
-        note: 'For part (c), write $c = ar$. Then $b \\mid ar$ with $\\gcd(a, b) = 1$ implies $b \\mid r$ by Euclid’s Lemma, giving $ab \\mid c$.\n\nFor part (e), if $d = \\gcd(a, b)$, then writing $d = ax + by$ via Thm 1.7a forces $c \\mid d$ for every common divisor $c$. Conversely, if $d > 0$ satisfies $d \\mid a, b$ and $c \\mid d$ for every common divisor $c$, then Thm 1.5f gives $c \\le |c| \\le d$, so $d = \\gcd(a, b)$.',
+        note: 'For part (c), $a \\mid c$ means $c/a \\in \\mathbb{Z}$. Then $b \\mid a(c/a)$ with $\\gcd(a, b) = 1$ implies $b \\mid (c/a)$ by Euclid’s Lemma, so multiplying by $a$ gives $ab \\mid c$.\n\nFor part (e), if $d = \\gcd(a, b)$, then writing $d = ax + by$ via Thm 1.7a forces $c \\mid d$ for every common divisor $c$. Conversely, if $d > 0$ satisfies $d \\mid a, b$ and $c \\mid d$ for every common divisor $c$, then Thm 1.5f gives $c \\le |c| \\le d$, so $d = \\gcd(a, b)$.',
         tag: 'prod-div',
         chips: [{ text: '$a\\mid c, b\\mid c, \\gcd=1 \\Rightarrow ab\\mid c$', tone: 'violet', tag: 'prod-div' }],
       },
@@ -762,32 +762,33 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     statement:
       '(a) Scaling Law: For integers $a, b$ not both zero and any nonzero integer $k$, $\\gcd(ka, kb) = |k|\\gcd(a, b)$. (b) LCM–GCD Identity: For positive integers $a, b$, $\\gcd(a, b)\\cdot\\operatorname{lcm}(a, b) = ab$.',
     keyIdea:
-      'For the scaling law, factor $|k|$ out of the least positive linear combination in Bézout’s Identity; for $\\gcd\\cdot\\operatorname{lcm} = ab$, set $a = du, b = dv$ with $\\gcd(u, v) = 1$ and verify $m = duv$ divides every common multiple.',
+      'Normalize once with $d = \\gcd(a, b)$ and coprime quotients $a\' = a/d,\\; b\' = b/d$ (Thm 1.8(b)): this single setup proves both $\\gcd(ka, kb) = |k|d$ and that $L = ab/d = a b\'$ divides every positive common multiple.',
     steps: [
       {
-        label: '1. Scaling law via sign invariance and Bézout minima',
+        label: '1. Scaling law via sign invariance and coprime quotients',
         math: [
-          '\\gcd(ka, kb) = \\gcd(|k|a,\\; |k|b) = \\min\\{|k|(ax + by) > 0\\} = |k|\\cdot\\min\\{ax + by > 0\\} = |k|\\gcd(a, b)',
+          'd = \\gcd(a, b),\\; a\' = \\frac{a}{d},\\; b\' = \\frac{b}{d} \\;(\\gcd(a\', b\') = 1), \\qquad d_k = \\gcd(|k|a, |k|b)',
+          '|k|d \\mid d_k \\;\\text{ and }\\; \\frac{d_k}{|k|d} \\mid a\', b\' \\implies \\frac{d_k}{|k|d} = 1 \\implies \\gcd(ka, kb) = |k|\\gcd(a, b)',
         ],
-        note: 'By sign invariance (Def 1.6), $\\gcd(ka, kb) = \\gcd(|k|a, |k|b)$ with $|k| > 0$. Since $|k|(ax + by) > 0 \\iff ax + by > 0$, factoring $|k|$ out of every positive combination scales the Bézout minimum by $|k|$, yielding $\\gcd(ka, kb) = |k|\\gcd(a, b)$.',
+        note: 'By sign invariance (Def 1.6), $\\gcd(ka, kb) = \\gcd(|k|a, |k|b)$. Setting $d = \\gcd(a, b)$ and $a\' = a/d, b\' = b/d$ gives $\\gcd(a\', b\') = 1$ (Thm 1.8(b)). Since $|k|d$ divides both $|k|a$ and $|k|b$, $d_k / (|k|d)$ is a positive common divisor of $a\'$ and $b\'$, forcing $d_k = |k|d$.',
         tag: 'scale-law',
         chips: [{ text: '$\\gcd(ka,kb) = |k|\\gcd(a,b)$', tone: 'blue', tag: 'scale-law' }],
       },
       {
-        label: '2. Coprime parametrization of a and b',
-        math: ['d = \\gcd(a,b), \\quad a = du,\\; b = dv \\quad \\text{with } \\gcd(u, v) = 1', 'm = \\frac{ab}{d} = duv = av = bu'],
-        note: 'Writing $d = \\gcd(a, b)$ gives $a = du$ and $b = dv$ with $\\gcd(u, v) = 1$ by Thm 1.8(b). Then $m = ab/d = duv$ satisfies $m = av = bu$, so $m$ is a positive common multiple of $a$ and $b$.',
+        label: '2. Candidate common multiple L = ab/d',
+        math: ['d = \\gcd(a,b), \\quad a\' = \\frac{a}{d},\\; b\' = \\frac{b}{d} \\quad (\\gcd(a\', b\') = 1)', 'L = \\frac{ab}{d} = a b\' = b a\''],
+        note: 'Reusing $a\' = a/d$ and $b\' = b/d$ with $\\gcd(a\', b\') = 1$, the integer $L = ab/d = a b\' = b a\'$ is a positive common multiple of both $a$ and $b$.',
         isKeyManipulation: true,
         tag: 'lcm-param',
-        chips: [{ text: '$m = duv = ab/d$', tone: 'gold', tag: 'lcm-param' }],
+        chips: [{ text: '$L = ab/d = a b\' = b a\'$', tone: 'gold', tag: 'lcm-param' }],
       },
       {
-        label: '3. Showing m divides every common multiple',
+        label: '3. Showing L divides every positive common multiple M',
         math: [
-          'a \\mid M,\\; b \\mid M \\implies M = ar = bs \\implies dur = dvs \\implies ur = vs',
-          '\\gcd(u, v) = 1 \\xrightarrow{\\text{Euclid}} v \\mid r \\implies m = av \\mid ar = M',
+          'a \\mid M,\\; b \\mid M \\implies a\'\\!\\left(\\frac{M}{a}\\right) = b\'\\!\\left(\\frac{M}{b}\\right) \\implies b\' \\mid a\'\\!\\left(\\frac{M}{a}\\right)',
+          '\\gcd(a\', b\') = 1 \\xrightarrow{\\text{Euclid}} b\' \\mid \\frac{M}{a} \\implies L = a b\' \\mid M \\implies \\operatorname{lcm}(a, b) = L = \\frac{ab}{d}',
         ],
-        note: 'If $M$ is any positive common multiple of $a$ and $b$, writing $M = ar = bs$ gives $ur = vs$. Since $\\gcd(u, v) = 1$, Euclid’s Lemma (Thm 1.8d) yields $v \\mid r$, so $m = av \\mid ar = M$ and hence $m \\le M$, proving $\\operatorname{lcm}(a, b) = m = ab/d$.',
+        note: 'If $M$ is any positive common multiple of $a$ and $b$, dividing $a(M/a) = b(M/b)$ by $d$ gives $a\'(M/a) = b\'(M/b)$. Since $\\gcd(a\', b\') = 1$, Euclid’s Lemma (Thm 1.8d) yields $b\' \\mid (M/a)$, so $L = a b\' \\mid M$ and hence $L \\le M$, proving $\\operatorname{lcm}(a, b) = L = ab/d$.',
         tag: 'lcm-fin',
         chips: [{ text: '$\\gcd(a,b)\\operatorname{lcm}(a,b) = ab$', tone: 'green', tag: 'lcm-fin' }],
       },
@@ -864,12 +865,12 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Necessity: $d = \\gcd(a, b)$ divides $a$ and $b$, so by Thm 1.5(g) $d$ divides $c$.',
           },
           {
-            math: 'd \\mid c \\implies c = dk; \\qquad au + bv = d \\xrightarrow{\\times k} a(uk) + b(vk) = c',
-            reason: 'Sufficiency: scale a Bézout pair $(u, v)$ (Thm 1.7) by $k = c/d$ to build $(x_0, y_0) = (uk, vk)$.',
+            math: 'd \\mid c \\implies C = \\frac{c}{d} \\in \\mathbb{Z}; \\qquad ax_1 + by_1 = d \\xrightarrow{\\times C} a(C x_1) + b(C y_1) = c',
+            reason: 'Sufficiency: scale a Bézout pair $(x_1, y_1)$ (Thm 1.7) by the integer $C = c/d$ to build $(x_0, y_0) = (C x_1, C y_1)$.',
             highlight: true,
           },
         ],
-        math: ['d = \\gcd(a,b) = au + bv, \\quad c = dk \\implies a(uk) + b(vk) = c'],
+        math: ['d = \\gcd(a,b) = ax_1 + by_1, \\quad C = \\frac{c}{d} \\in \\mathbb{Z} \\implies a(C x_1) + b(C y_1) = c'],
         note: 'Thus $ax + by = c$ has at least one integer solution if and only if $d = \\gcd(a, b)$ divides $c$. Always test $d \\mid c$ before computing anything.',
         tag: 'line',
         chips: [{ text: '$d \\mid c \\iff \\text{solvable}$', tone: 'blue', tag: 'line' }],
@@ -938,20 +939,20 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         label: '4. Interval length and solution count',
         lines: [
           {
-            math: 'L = \\frac{y_0}{A} - \\left(-\\frac{x_0}{B}\\right) = \\frac{Ax_0 + By_0}{AB} = \\frac{C}{AB}',
-            reason: 'Since $Ax_0 + By_0 = C = c/d$, the interval width $L$ is independent of the choice of $(x_0, y_0)$.',
+            math: '\\text{Length} = \\frac{y_0}{A} - \\left(-\\frac{x_0}{B}\\right) = \\frac{Ax_0 + By_0}{AB} = \\frac{C}{AB}',
+            reason: 'Since $Ax_0 + By_0 = C = c/d$, the interval width is independent of the choice of $(x_0, y_0)$.',
             highlight: true,
           },
           {
-            math: '[\\alpha, \\beta] \\text{ of length } L = \\beta - \\alpha \\ge 0 \\implies \\#([\\alpha, \\beta] \\cap \\mathbb{Z}) \\in \\{\\lfloor L \\rfloor,\\; \\lfloor L \\rfloor + 1\\}',
-            reason: 'Any closed interval of length $L$ contains either $\\lfloor L \\rfloor$ or $\\lfloor L \\rfloor + 1$ integers (on $3x + 5y = 43$, $L = 43/15 \\approx 2.87$ gives $3$).',
+            math: '[\\alpha, \\beta] \\text{ of length } \\beta - \\alpha = \\frac{C}{AB} \\ge 0 \\implies \\#([\\alpha, \\beta] \\cap \\mathbb{Z}) \\in \\left\\{\\left\\lfloor \\frac{C}{AB} \\right\\rfloor,\\; \\left\\lfloor \\frac{C}{AB} \\right\\rfloor + 1\\right\\}',
+            reason: 'Any closed interval of length $C/(AB)$ contains either $\\lfloor C/(AB) \\rfloor$ or $\\lfloor C/(AB) \\rfloor + 1$ integers (on $3x + 5y = 43$, width $43/15 \\approx 2.87$ gives $3$).',
           },
         ],
         math: [
-          'L = \\frac{y_0}{A} + \\frac{x_0}{B} = \\frac{Ax_0 + By_0}{AB} = \\frac{C}{AB}',
-          'N_{\\ge 0}(a, b; c) \\in \\{\\lfloor L \\rfloor,\\; \\lfloor L \\rfloor + 1\\} \\quad (L = 43/15 \\approx 2.87 \\Rightarrow 3\\text{ solns})',
+          '\\text{Length} = \\frac{y_0}{A} + \\frac{x_0}{B} = \\frac{Ax_0 + By_0}{AB} = \\frac{C}{AB}',
+          'N_{\\ge 0}(a, b; c) \\in \\left\\{\\left\\lfloor \\frac{C}{AB} \\right\\rfloor,\\; \\left\\lfloor \\frac{C}{AB} \\right\\rfloor + 1\\right\\} \\quad (43/15 \\approx 2.87 \\Rightarrow 3\\text{ solns})',
         ],
-        note: 'Writing $\\alpha = n + \\theta$ with $n \\in \\mathbb{Z}$ and $0 \\le \\theta < 1$ places $\\beta = n + L + \\theta$, so the integer count $\\lfloor \\beta \\rfloor - \\lceil \\alpha \\rceil + 1$ is always $\\lfloor L \\rfloor$ or $\\lfloor L \\rfloor + 1$.',
+        note: 'Any closed real interval $[\\alpha, \\beta]$ of length $\\beta - \\alpha = C/(AB)$ contains $\\lfloor \\beta \\rfloor - \\lceil \\alpha \\rceil + 1$ integers, which always equals either $\\lfloor C/(AB) \\rfloor$ or $\\lfloor C/(AB) \\rfloor + 1$ depending on its fractional endpoints.',
         isKeyManipulation: true,
         tag: 'count',
         chips: [{ text: 'Length $= C/(AB)$', tone: 'violet', tag: 'count' }],
@@ -1255,12 +1256,12 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         label: '3. Sum of ideals and greatest common divisor',
         lines: [
           {
-            math: 'I = a_1\\mathbb{Z} + \\dots + a_k\\mathbb{Z} = \\{a_1 x_1 + \\dots + a_k x_k : x_i \\in \\mathbb{Z}\\} = d\\mathbb{Z}',
-            reason: 'Closed under subtraction and nonzero (not all $a_i = 0$), so Step 2 gives a unique generator $d > 0$.',
+            math: 'I = a_1\\mathbb{Z} + \\dots + a_k\\mathbb{Z} = \\{a_1 x_1 + \\dots + a_k x_k : x_1, \\dots, x_k \\in \\mathbb{Z}\\} = d\\mathbb{Z}',
+            reason: 'Closed under subtraction and nonzero (not all $a_1, \\dots, a_k$ equal $0$), so Step 2 gives a unique generator $d > 0$.',
           },
           {
-            math: 'a_i \\in d\\mathbb{Z} \\Rightarrow d \\mid a_i; \\qquad g \\mid a_1, \\dots, a_k \\Rightarrow g \\mid (a_1 x_1 + \\dots + a_k x_k) = d',
-            reason: 'So $d$ divides every $a_i$ and every common divisor $g$ divides $d$, matching Thm 1.8(e): $d = \\gcd(a_1, \\dots, a_k)$.',
+            math: 'a_1, \\dots, a_k \\in d\\mathbb{Z} \\Rightarrow d \\mid a_1, \\dots, a_k; \\qquad \\text{any common divisor of } a_1, \\dots, a_k \\text{ divides } a_1 x_1 + \\dots + a_k x_k = d',
+            reason: 'So $d$ divides every $a_1, \\dots, a_k$ and every common divisor divides $d$, matching Thm 1.8(e): $d = \\gcd(a_1, \\dots, a_k)$.',
             highlight: true,
           },
         ],
@@ -1281,8 +1282,8 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Closed under subtraction and nonzero since $|ab| > 0$ lies in $I$.',
           },
           {
-            math: 'I = m\\mathbb{Z} \\quad \\text{where } m = \\min(I \\cap \\mathbb{Z}_{>0}) = \\operatorname{lcm}(a, b)',
-            reason: 'The smallest positive common multiple generates the entire intersection: $a\\mathbb{Z} \\cap b\\mathbb{Z} = \\operatorname{lcm}(a, b)\\mathbb{Z}$.',
+            math: '\\min(I \\cap \\mathbb{Z}_{>0}) = \\operatorname{lcm}(a, b) \\implies a\\mathbb{Z} \\cap b\\mathbb{Z} = \\operatorname{lcm}(a, b)\\mathbb{Z}',
+            reason: 'By Step 2, the smallest positive common multiple generates the entire intersection.',
             highlight: true,
           },
         ],
@@ -1333,9 +1334,9 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         label: '2. Eliminating coprime factors and multiplicativity (d, b)',
         math: [
           '\\gcd(x, y) = 1 \\implies \\gcd(xz, y) = \\gcd(z, y) \\quad (y, z \\text{ not both } 0)',
-          'd_1 = \\gcd(a, b),\\; a = d_1 u,\\; b = d_1 v \\implies \\gcd(a, bc) = d_1\\gcd(u, vc) = d_1\\gcd(u, c) = \\gcd(a, b)\\gcd(a, c)',
+          'd = \\gcd(a, b),\\; a\' = \\frac{a}{d},\\; b\' = \\frac{b}{d} \\implies \\gcd(a, bc) = d\\gcd(a\', b\'c) = d\\gcd(a\', c) = \\gcd(a, b)\\gcd(a, c)',
         ],
-        note: 'For part (d), suppose $c \\mid xz$ and $c \\mid y$ with $\\gcd(x, y) = 1$. Any common divisor of $c$ and $x$ divides $\\gcd(x, y) = 1$, so $\\gcd(c, x) = 1$. Euclid’s Lemma from Thm 1.8d then gives $c \\mid z$, matching the common divisors of $(z, y)$.\n\nFor part (b), write $a = d_1 u$ and $b = d_1 v$ with $d_1 = \\gcd(a, b)$ and $\\gcd(u, v) = 1$. Scaling by Thm 1.11a gives $\\gcd(a, bc) = d_1 \\gcd(u, vc)$, and coprime elimination strips $v$ to leave $d_1 \\gcd(u, c)$.\n\nFinally, since $d_1 \\mid b$ and $\\gcd(b, c) = 1$, we have $\\gcd(d_1, c) = 1$. Restoring $d_1$ inside gives $d_1 \\gcd(d_1 u, c) = \\gcd(a, b)\\gcd(a, c)$.',
+        note: 'For part (d), suppose $d \\mid xz$ and $d \\mid y$ with $\\gcd(x, y) = 1$. Any common divisor of $d$ and $x$ divides $\\gcd(x, y) = 1$, so $\\gcd(d, x) = 1$. Euclid’s Lemma from Thm 1.8d then gives $d \\mid z$, matching the common divisors of $(z, y)$.\n\nFor part (b), set $d = \\gcd(a, b)$, $a\' = a/d$, and $b\' = b/d$ with $\\gcd(a\', b\') = 1$. Scaling by Thm 1.11a gives $\\gcd(a, bc) = d \\gcd(a\', b\'c)$, and coprime elimination strips $b\'$ to leave $d \\gcd(a\', c)$.\n\nFinally, since $d \\mid b$ and $\\gcd(b, c) = 1$, we have $\\gcd(d, c) = 1$. Restoring $d$ inside gives $d \\gcd(d a\', c) = \\gcd(a, b)\\gcd(a, c)$.',
         isKeyManipulation: true,
         tag: 'cop-elim',
         chips: [{ text: '$\\gcd(xz, y) = \\gcd(z, y)$', tone: 'gold', tag: 'cop-elim' }],
@@ -1435,7 +1436,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $F_0 = 0, F_1 = 1, F_{k+2} = F_{k+1} + F_k$ be the Fibonacci sequence. Then for all positive integers $m, n$, $\\gcd(F_m, F_n) = F_{\\gcd(m,n)}$. In particular, $m \\mid n \\iff F_m \\mid F_n$ (for $m \\ge 3$).',
     keyIdea:
-      'Combine three ingredients: consecutive Fibonacci numbers are coprime, $F_{u+v} = F_{u-1}F_v + F_u F_{v+1}$, and coprime-factor elimination reduces $\\gcd(F_{u+v}, F_u)$ to $\\gcd(F_v, F_u)$ so Euclid runs on the indices.',
+      'Combine three ingredients: consecutive Fibonacci numbers are coprime, $F_{m+n} = F_{m-1}F_n + F_m F_{n+1}$, and coprime-factor elimination reduces $\\gcd(F_{m+n}, F_m)$ to $\\gcd(F_n, F_m)$ so Euclid runs on the indices.',
     steps: [
       {
         label: '1. Coprimality of adjacent Fibonacci numbers',
@@ -1446,20 +1447,20 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Fibonacci addition identity',
-        math: ['F_{u+v} = F_{u-1}F_v + F_u F_{v+1} \\qquad (u \\ge 1,\\; v \\ge 0)'],
-        note: 'Fix $u \\ge 1$ and induct on $v \\ge 0$. For $v = 0$, $F_u = F_{u-1}\\cdot 0 + F_u\\cdot 1$; for $v = 1$, $F_{u+1} = F_{u-1} + F_u$. Adding the identities for $v$ and $v + 1$ establishes the case $v + 2$.',
+        math: ['F_{m+n} = F_{m-1}F_n + F_m F_{n+1} \\qquad (m \\ge 1,\\; n \\ge 0)'],
+        note: 'Fix $m \\ge 1$ and induct on $n \\ge 0$. For $n = 0$, $F_m = F_{m-1}\\cdot 0 + F_m\\cdot 1$; for $n = 1$, $F_{m+1} = F_{m-1} + F_m$. Adding the identities for $n$ and $n + 1$ establishes the case $n + 2$.',
         isKeyManipulation: true,
         tag: 'fib-add',
-        chips: [{ text: '$F_{u+v} = F_{u-1}F_v + F_u F_{v+1}$', tone: 'gold', tag: 'fib-add' }],
+        chips: [{ text: '$F_{m+n} = F_{m-1}F_n + F_m F_{n+1}$', tone: 'gold', tag: 'fib-add' }],
       },
       {
         label: '3. Euclidean descent on the indices',
         math: [
-          '\\gcd(F_{u+v}, F_u) = \\gcd(F_{u-1}F_v + F_u F_{v+1},\\; F_u) = \\gcd(F_{u-1}F_v, F_u)',
-          '\\gcd(F_{u-1}, F_u) = 1 \\xrightarrow{\\text{Lem 1.16(d)}} \\gcd(F_{u+v}, F_u) = \\gcd(F_v, F_u)',
-          '\\text{Iterate } m = qn + r \\implies \\gcd(F_m, F_n) = \\gcd(F_{\\gcd(m,n)}, F_0) = F_{\\gcd(m,n)}',
+          '\\gcd(F_{m+n}, F_m) = \\gcd(F_{m-1}F_n + F_m F_{n+1},\\; F_m) = \\gcd(F_{m-1}F_n, F_m)',
+          '\\gcd(F_{m-1}, F_m) = 1 \\xrightarrow{\\text{Lem 1.16(d)}} \\gcd(F_{m+n}, F_m) = \\gcd(F_n, F_m)',
+          '\\text{Iterate subtraction on } (m, n) \\implies \\gcd(F_m, F_n) = \\gcd(F_{\\gcd(m,n)}, F_0) = F_{\\gcd(m,n)}',
         ],
-        note: 'Subtracting the multiple $F_u F_{v+1}$ via Lem 1.9 leaves $\\gcd(F_{u+v}, F_u) = \\gcd(F_{u-1}F_v, F_u)$. Since $\\gcd(F_{u-1}, F_u) = 1$, Lem 1.16(d) drops $F_{u-1}$ to give $\\gcd(F_v, F_u)$. Iterating Euclid’s divisions on $(m, n)$ then reaches $\\gcd(F_{\\gcd(m, n)}, F_0) = F_{\\gcd(m, n)}$.\n\nBecause $F_k$ increases strictly for $k \\ge 2$ with $F_2 = 1 < F_3 = 2$, for every $m \\ge 3$ we obtain $F_m \\mid F_n \\iff F_{\\gcd(m, n)} = F_m \\iff \\gcd(m, n) = m \\iff m \\mid n$.',
+        note: 'Subtracting the multiple $F_m F_{n+1}$ via Lem 1.9 leaves $\\gcd(F_{m+n}, F_m) = \\gcd(F_{m-1}F_n, F_m)$. Since $\\gcd(F_{m-1}, F_m) = 1$, Lem 1.16(d) drops $F_{m-1}$ to give $\\gcd(F_n, F_m)$. Iterating Euclid’s reductions on $(m, n)$ then reaches $\\gcd(F_{\\gcd(m, n)}, F_0) = F_{\\gcd(m, n)}$.\n\nBecause $F_k$ increases strictly for $k \\ge 2$ with $F_2 = 1 < F_3 = 2$, for every $m \\ge 3$ we obtain $F_m \\mid F_n \\iff F_{\\gcd(m, n)} = F_m \\iff \\gcd(m, n) = m \\iff m \\mid n$.',
         isKeyManipulation: true,
         tag: 'fib-desc',
         chips: [{ text: '$\\gcd(F_m, F_n) = F_{\\gcd(m,n)}$', tone: 'green', tag: 'fib-desc' }],
@@ -1491,10 +1492,10 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '1. Linear 2×2 determinant bound (a)',
         math: [
-          'g \\mid (an + b) \\;\\land\\; g \\mid (cn + d) \\implies g \\mid \\bigl(c(an + b) - a(cn + d)\\bigr) = bc - ad',
+          'c(an + b) - a(cn + d) = bc - ad',
           '\\therefore\\; \\gcd(an + b,\\; cn + d) \\mid |ad - bc|',
         ],
-        note: 'Let $g = \\gcd(an + b, cn + d)$. Cross-multiplying by the leading coefficients $c$ and $a$ cancels the $n$-term in $c(an + b) - a(cn + d) = bc - ad$, so by Theorem 1.5(g) we obtain $g \\mid |ad - bc|$.',
+        note: 'Cross-multiplying by the leading coefficients $c$ and $a$ cancels the $n$-term in $c(an + b) - a(cn + d) = bc - ad$, so by Theorem 1.5(g) every common divisor of $an + b$ and $cn + d$ divides $|ad - bc|$.',
         isKeyManipulation: true,
         tag: 'poly-det',
         chips: [{ text: '$\\gcd(an+b, cn+d) \\mid |ad-bc|$', tone: 'blue', tag: 'poly-det' }],
@@ -1544,28 +1545,28 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     source: 'Lamé (1844) / Burton §2.3',
     priority: 'essential',
     statement:
-      'If the Euclidean Algorithm on integers $a > b > 0$ performs $n$ division steps to reach remainder $0$, then $b \\ge F_{n+1}$ (the $(n+1)$-th Fibonacci number, with $F_1 = 1, F_2 = 1, F_3 = 2, \\dots$). Consequently, the number of division steps is at most $5$ times the number of base-10 digits of $b$.',
+      'If the Euclidean Algorithm on integers $a > b > 0$ performs $n$ division steps to reach remainder $0$, then $b \\ge F_{n+1}$ (the $(n+1)$-th Fibonacci number, with $F_1 = 1, F_2 = 1, F_3 = 2, \\dots$). Consequently, if $b$ has $d$ base-10 digits (so $b < 10^d$), then $n \\le 5d$.',
     keyIdea:
-      'Bound the remainders from the bottom up: taking the smallest permissible quotients ($q_n \\ge 2$ at the end and $q_i \\ge 1$ earlier) forces the remainders to grow at least as fast as the Fibonacci sequence.',
+      'Bound the remainders from the bottom up: taking the smallest permissible quotients ($2$ at the final step and $1$ at every earlier step) forces the remainders to grow at least as fast as the Fibonacci sequence.',
     whyItWorks:
-      'Every two Euclidean steps reduce the remainder by at least a factor of $2$ ($r_{k+2} < \\frac{1}{2} r_k$). Consecutive Fibonacci numbers $(F_{n+2}, F_{n+1})$ force every quotient except the last to equal $1$ (with final quotient $q_n = 2$), yet even Fibonacci numbers grow exponentially like $\\phi^n \\approx 1.618^n$.',
+      'Every two Euclidean steps shrink the remainder by more than half ($r_{k+2} < \\frac{1}{2} r_k$). Consecutive Fibonacci numbers $(F_{n+2}, F_{n+1})$ hit the worst-case pattern where every earlier quotient equals $1$ and the last equals $2$, yet even Fibonacci numbers grow exponentially like $\\phi^n \\approx 1.618^n$.',
     steps: [
       {
         label: '1. Lower bounds at the bottom of the algorithm',
         math: [
           'r_{-1} = a,\\; r_0 = b,\\; r_{n-1} > 0,\\; r_n = 0',
-          'n = 1: \\; b \\ge 1 = F_2,\\; a = q_1 b \\ge 2 = F_3; \\qquad n \\ge 2: \\; r_{n-1} \\ge 1 = F_2,\\; r_{n-2} = q_n r_{n-1} \\ge 2 = F_3',
+          'n = 1: \\; b \\ge 1 = F_2,\\; a \\ge 2b \\ge 2 = F_3; \\qquad n \\ge 2: \\; r_{n-1} \\ge 1 = F_2,\\; r_{n-2} \\ge 2 r_{n-1} \\ge 2 = F_3',
         ],
-        note: 'Suppose the algorithm finishes in $n$ steps with $r_n = 0$. If $n = 1$, then $a > b > 0$ and $b \\mid a$ force $q_1 \\ge 2$, giving $b \\ge 1 = F_2$ and $a \\ge 2 = F_3$. For $n \\ge 2$, $r_{n-2} > r_{n-1} \\ge 1$ and $r_{n-1} \\mid r_{n-2}$ similarly force $q_n \\ge 2$, so $r_{n-1} \\ge F_2$ and $r_{n-2} \\ge F_3$.',
+        note: 'Suppose the algorithm finishes in $n$ steps with $r_n = 0$. If $n = 1$, then $a > b > 0$ and $b \\mid a$ force the quotient to be at least $2$, giving $b \\ge 1 = F_2$ and $a \\ge 2 = F_3$. For $n \\ge 2$, $r_{n-2} > r_{n-1} \\ge 1$ and $r_{n-1} \\mid r_{n-2}$ similarly force the final quotient to be at least $2$, so $r_{n-1} \\ge F_2$ and $r_{n-2} \\ge F_3$.',
         tag: 'lame-base',
         chips: [{ text: '$r_{n-1} \\ge F_2,\\; r_{n-2} \\ge F_3$', tone: 'blue', tag: 'lame-base' }],
       },
       {
         label: '2. Backward induction to the Fibonacci sequence',
         math: [
-          'r_{k-1} = q_{k+1} r_k + r_{k+1} \\ge 1 \\cdot r_k + r_{k+1} \\ge F_{n+1-k} + F_{n-k} = F_{n+2-k} \\quad (n \\ge 2,\\; k = n-2, \\dots, 0)',
+          'r_{k-1} \\ge r_k + r_{k+1} \\ge F_{n+1-k} + F_{n-k} = F_{n+2-k} \\quad (n \\ge 2,\\; k = n-2, \\dots, 0)',
         ],
-        note: 'Every earlier quotient satisfies $q_{k+1} \\ge 1$, so backward induction gives $r_{k-1} = q_{k+1}r_k + r_{k+1} \\ge F_{n+1-k} + F_{n-k} = F_{n+2-k}$. Evaluating at $k = 1$ and $k = 0$ yields $b = r_0 \\ge F_{n+1}$ and $a = r_{-1} \\ge F_{n+2}$.',
+        note: 'Every earlier quotient is at least $1$, so backward induction gives $r_{k-1} \\ge r_k + r_{k+1} \\ge F_{n+1-k} + F_{n-k} = F_{n+2-k}$. Evaluating at $k = 1$ and $k = 0$ yields $b = r_0 \\ge F_{n+1}$ and $a = r_{-1} \\ge F_{n+2}$.',
         isKeyManipulation: true,
         tag: 'lame-ind',
         chips: [{ text: '$b \\ge F_{n+1},\\; a \\ge F_{n+2}$', tone: 'gold', tag: 'lame-ind' }],

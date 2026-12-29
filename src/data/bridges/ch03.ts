@@ -63,24 +63,24 @@ export const CH03_BRIDGES: ProofItemData[] = [
         chips: [{ text: '$b \\equiv \\pm 1 \\implies$ sum / alt-sum', tone: 'gold', tag: 'b30-tests' }],
       },
       {
-        label: '3. Grouping digits into base bᵐ via 1001 = 7 · 11 · 13',
-        whyMove: 'Group decimal digits into blocks of $3$ to switch to base $B = 1000$, where $B + 1 = 1001$ splits into $7 \\cdot 11 \\cdot 13$.',
+        label: '3. Grouping digits into 3-digit blocks via 1001 = 7 · 11 · 13',
+        whyMove: 'Group decimal digits into blocks of $3$ to switch to base $1000$, where $1000 + 1 = 1001$ splits into $7 \\cdot 11 \\cdot 13$.',
         lines: [
           {
             math: '10^3 = 1000 = 1001 - 1 \\equiv -1 \\pmod{1001} \\qquad (1001 = 7 \\cdot 11 \\cdot 13)',
             reason: 'Every $3$-digit shift multiplies by $-1$ modulo $1001$, and therefore modulo $7, 11,$ and $13$ simultaneously.',
           },
           {
-            math: 'N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001}',
+            math: 'n = \\sum_{i \\ge 0} B_i (1000)^i \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001}',
             reason: 'One alternating sum of $3$-digit blocks from right to left yields the remainder modulo $7, 11,$ and $13$ at once.',
             highlight: true,
           },
         ],
         math: [
           '10^3 = 1000 = 1001 - 1 \\equiv -1 \\pmod{1001} \\qquad (1001 = 7 \\cdot 11 \\cdot 13)',
-          'N = \\sum_{j \\ge 0} B_j (1000)^j \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001}',
+          'n = \\sum_{i \\ge 0} B_i (1000)^i \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001}',
         ],
-        note: 'Partitioning a decimal integer into $3$-digit blocks from right to left rewrites it in base $B = 1000$. Because $1000 = 1001 - 1 \\equiv -1$ modulo $1001 = 7 \\cdot 11 \\cdot 13$, the single alternating sum $B_0 - B_1 + B_2 - \\dots$ gives the residue modulo $7, 11,$ and $13$ simultaneously.',
+        note: 'Partitioning a decimal integer $n$ into $3$-digit blocks from right to left rewrites it in base $1000$. Because $1000 = 1001 - 1 \\equiv -1$ modulo $1001 = 7 \\cdot 11 \\cdot 13$, the single alternating sum $B_0 - B_1 + B_2 - \\dots$ gives the residue modulo $7, 11,$ and $13$ simultaneously.',
         isKeyManipulation: true,
         tag: 'b30-1001',
         chips: [{ text: '$1001 = 7 \\cdot 11 \\cdot 13$', tone: 'violet', tag: 'b30-1001' }],
@@ -90,19 +90,19 @@ export const CH03_BRIDGES: ProofItemData[] = [
         whyMove: 'Factor $b$ out of every higher term in $P(b)$ so dividing $n$ by $b$ reads off the units digit $d_0$ as the remainder.',
         lines: [
           {
-            math: 'n = b\\bigl(d_k b^{k-1} + \\dots + d_1\\bigr) + d_0 = b q + d_0 \\qquad (0 \\le d_0 < b)',
-            reason: 'By uniqueness in the Division Algorithm (Thm 1.3), the remainder is $d_0$ and the quotient $q$ shifts all higher digits right by one slot.',
+            math: 'n = b\\bigl(d_k b^{k-1} + \\dots + d_1\\bigr) + d_0 \\qquad (0 \\le d_0 < b)',
+            reason: 'By uniqueness in the Division Algorithm (Thm 1.3), the remainder is $d_0$ and the quotient $(d_k \\dots d_1)_b$ shifts all higher digits right by one slot.',
           },
           {
             math: '11 = 2(5) + 1,\\; 5 = 2(2) + 1,\\; 2 = 2(1) + 0,\\; 1 = 2(0) + 1 \\implies 11 = (1011)_2',
-            reason: 'Iterating until $q = 0$ and reading remainders bottom-to-top recovers the unique base-$b$ expansion.',
+            reason: 'Iterating until the quotient reaches $0$ and reading remainders bottom-to-top recovers the unique base-$b$ expansion.',
             highlight: true,
           },
         ],
         math: [
-          'n = b q + d_0 \\quad (0 \\le d_0 < b) \\implies \\text{remainders read bottom-to-top spell } (d_k \\dots d_1 d_0)_b',
+          'n = b(d_k \\dots d_1)_b + d_0 \\quad (0 \\le d_0 < b) \\implies \\text{remainders read bottom-to-top spell } (d_k \\dots d_1 d_0)_b',
         ],
-        note: 'Dividing $n$ by $b$ extracts the units digit $d_0$ as the remainder and shifts all higher digits one place right into the quotient $q$. Iterating until $q = 0$ recovers the unique base-$b$ digits from right to left.',
+        note: 'Dividing $n$ by $b$ extracts the units digit $d_0$ as the remainder and shifts all higher digits one place right into the quotient. Iterating until the quotient hits $0$ recovers the unique base-$b$ digits from right to left.',
         tag: 'b30-conv',
         chips: [{ text: 'Remainders mod $b$ = digits', tone: 'green', tag: 'b30-conv' }],
       },
@@ -139,7 +139,7 @@ export const CH03_BRIDGES: ProofItemData[] = [
         whyMove: 'Sum the geometric progression $1 + b + \\dots + b^{n-1}$ to collapse an $n$-digit string of identical digits into a single power $b^n$.',
         lines: [
           {
-            math: '(b - 1) \\sum_{j=0}^{n-1} b^j = b^n - 1 \\implies R_n^{(b)} := (\\underbrace{11\\dots 1}_{n})_b = \\frac{b^n - 1}{b - 1}',
+            math: '(b - 1)(1 + b + b^2 + \\dots + b^{n-1}) = b^n - 1 \\implies R_n^{(b)} := (\\underbrace{11\\dots 1}_{n})_b = \\frac{b^n - 1}{b - 1}',
             reason: 'Multiplying by $b - 1$ telescopes all intermediate powers of $b$, leaving $b^n - 1$.',
           },
           {
@@ -161,48 +161,48 @@ export const CH03_BRIDGES: ProofItemData[] = [
         whyMove: 'Rewrite the trailing $88\\dots 89$ as $88\\dots 8 + 1$ so both blocks have the same length $n$, then substitute $u = 10^n$ to reveal a quadratic.',
         lines: [
           {
-            math: 'N = \\underbrace{44\\dots 4}_{n}\\underbrace{88\\dots 8}_{n-1}9 = 4\\cdot \\frac{10^n - 1}{9}\\cdot 10^n + 8\\cdot \\frac{10^n - 1}{9} + 1',
+            math: '\\underbrace{44\\dots 4}_{n}\\underbrace{88\\dots 8}_{n-1}9 = 4\\cdot \\frac{10^n - 1}{9}\\cdot 10^n + 8\\cdot \\frac{10^n - 1}{9} + 1',
             reason: 'Shifting the block of $n$ fours left by $10^n$ places both blocks on the common denominator $9$.',
           },
           {
-            math: 'u := 10^n \\implies N = \\frac{4u(u - 1) + 8(u - 1) + 9}{9} = \\frac{4u^2 + 4u + 1}{9} = \\left(\\frac{2u + 1}{3}\\right)^2',
+            math: 'u := 10^n \\implies \\frac{4u(u - 1) + 8(u - 1) + 9}{9} = \\frac{4u^2 + 4u + 1}{9} = \\left(\\frac{2u + 1}{3}\\right)^2',
             reason: 'Expanding the numerator collects into the exact square $(2u + 1)^2$.',
             highlight: true,
           },
           {
-            math: 'S(2\\cdot 10^n + 1) = 2 + 1 = 3 \\implies 3 \\mid (2\\cdot 10^n + 1) \\implies \\frac{2\\cdot 10^n + 1}{3} = \\underbrace{66\\dots 6}_{n-1}7 \\in \\mathbb{Z}',
+            math: '2\\cdot 10^n + 1 \\equiv 2 + 1 = 3 \\equiv 0 \\pmod{3} \\implies \\frac{2\\cdot 10^n + 1}{3} = \\underbrace{66\\dots 6}_{n-1}7 \\in \\mathbb{Z}',
             reason: 'Checking integrality of the base completes the proof that $49 = 7^2$, $4489 = 67^2$, $444889 = 667^2$, and so on.',
           },
         ],
         math: [
-          'N = \\underbrace{44\\dots 4}_{n}\\underbrace{88\\dots 8}_{n-1}9 = 4\\cdot \\frac{10^n - 1}{9}\\cdot 10^n + 8\\cdot \\frac{10^n - 1}{9} + 1',
+          '\\underbrace{44\\dots 4}_{n}\\underbrace{88\\dots 8}_{n-1}9 = 4\\cdot \\frac{10^n - 1}{9}\\cdot 10^n + 8\\cdot \\frac{10^n - 1}{9} + 1',
           '= \\frac{4\\cdot 10^{2n} + 4\\cdot 10^n + 1}{9} = \\left(\\frac{2\\cdot 10^n + 1}{3}\\right)^2 = (\\underbrace{66\\dots 6}_{n-1}7)^2',
         ],
-        note: 'Writing $\\underbrace{88\\dots 8}_{n-1}9 = \\underbrace{88\\dots 8}_{n} + 1$ and setting $u = 10^n$ simplifies the $2n$-digit number to $\\frac{4u^2 + 4u + 1}{9} = \\left(\\frac{2u + 1}{3}\\right)^2$.\n\nSince $2 \\cdot 10^n + 1$ has digit sum $3$, it is divisible by $3$. Thus the base is an integer, proving $49 = 7^2$, $4489 = 67^2$, $444889 = 667^2$, and the general case for all $n \\ge 1$.',
+        note: 'Writing $\\underbrace{88\\dots 8}_{n-1}9 = \\underbrace{88\\dots 8}_{n} + 1$ and setting $u = 10^n$ simplifies the $2n$-digit number to $\\frac{4u^2 + 4u + 1}{9} = \\left(\\frac{2u + 1}{3}\\right)^2$.\n\nSince $2 \\cdot 10^n + 1$ has digit sum $2 + 1 = 3$, it is divisible by $3$. Thus the base is an integer, proving $49 = 7^2$, $4489 = 67^2$, $444889 = 667^2$, and the general case for all $n \\ge 1$.',
         isKeyManipulation: true,
         tag: 'b31-sq',
         chips: [{ text: '$44\\dots 488\\dots 89 = (66\\dots 67)^2$', tone: 'gold', tag: 'b31-sq' }],
       },
       {
         label: '3. Composite length implies composite repunit',
-        whyMove: 'Partition a string of $dk$ ones into $k$ equal chunks of length $d$ so $R_d$ factors out directly.',
+        whyMove: 'Partition a string of $mk$ ones into $k$ equal chunks of length $m$ so $R_m$ factors out directly.',
         lines: [
           {
-            math: 'n = dk \\implies R_{dk} = \\underbrace{11\\dots 1}_{d} \\cdot \\bigl(1 + 10^d + 10^{2d} + \\dots + 10^{(k-1)d}\\bigr)',
-            reason: 'Each chunk of $d$ ones is $R_d$ multiplied by a power of $10^d$, proving $d \\mid n \\implies R_d \\mid R_n$.',
+            math: 'n = mk \\implies R_{mk} = \\underbrace{11\\dots 1}_{m} \\cdot \\bigl(1 + 10^m + 10^{2m} + \\dots + 10^{(k-1)m}\\bigr)',
+            reason: 'Each chunk of $m$ ones is $R_m$ multiplied by a power of $10^m$, proving $m \\mid n \\implies R_m \\mid R_n$.',
             highlight: true,
           },
           {
             math: 'R_6 = 111111 = 111 \\cdot 1001 = 11 \\cdot 10101 \\implies \\text{prime } R_n \\; (n \\ge 2) \\text{ requires prime } n',
-            reason: 'If $n = dk$ with $d, k \\ge 2$, both factors strictly exceed $1$, so $R_n$ is composite (note $R_1 = 1$ is a unit).',
+            reason: 'If $n = mk$ with $m, k \\ge 2$, both factors strictly exceed $1$, so $R_n$ is composite (note $R_1 = 1$ is a unit).',
           },
         ],
         math: [
-          'n = dk \\implies \\underbrace{11\\dots 1}_{dk} = \\underbrace{11\\dots 1}_{d} \\cdot \\bigl(1 + 10^d + 10^{2d} + \\dots + 10^{(k-1)d}\\bigr)',
+          'n = mk \\implies \\underbrace{11\\dots 1}_{mk} = \\underbrace{11\\dots 1}_{m} \\cdot \\bigl(1 + 10^m + 10^{2m} + \\dots + 10^{(k-1)m}\\bigr)',
         ],
-        note: 'Splitting $R_{dk}$ into $k$ blocks of $d$ ones factors out $R_d$, showing that $d \\mid n$ implies $R_d \\mid R_n$; for example, $R_6 = 111111 = 111 \\cdot 1001 = 11 \\cdot 10101$. Hence for $n \\ge 2$, a repunit $R_n$ can be prime only when $n$ itself is prime (note that $R_1 = 1$ is not prime).',
+        note: 'Splitting $R_{mk}$ into $k$ blocks of $m$ ones factors out $R_m$, showing that $m \\mid n$ implies $R_m \\mid R_n$; for example, $R_6 = 111111 = 111 \\cdot 1001 = 11 \\cdot 10101$. Hence for $n \\ge 2$, a repunit $R_n$ can be prime only when $n$ itself is prime (note that $R_1 = 1$ is not prime).',
         tag: 'b31-div',
-        chips: [{ text: '$d \\mid n \\implies R_d \\mid R_n$', tone: 'violet', tag: 'b31-div' }],
+        chips: [{ text: '$m \\mid n \\implies R_m \\mid R_n$', tone: 'violet', tag: 'b31-div' }],
       },
       {
         label: '4. Repunit GCD reduces to index GCD',

@@ -44,12 +44,12 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/def-9.1': {
     whyItWorks:
-      'Euler’s Theorem provides one exponent that sends $a$ back to $1$, whereas the order $\\operatorname{ord}_m(a)$ gives the exact minimal period, converting every congruence $a^N \\equiv 1 \\pmod{m}$ into exact divisibility $\\operatorname{ord}_m(a) \\mid N$.',
+      'Euler’s Theorem provides one exponent that sends $a$ back to $1$, whereas the order $\\operatorname{ord}_n(a)$ gives the exact minimal period, converting every congruence $a^m \\equiv 1 \\pmod{n}$ into exact divisibility $\\operatorname{ord}_n(a) \\mid m$.',
     toyExample: {
       title: 'Order of 2 mod 7 vs. Euler’s φ(7) = 6',
       setup: 'Trace powers of $2$ modulo $7$:',
       math: ['2^1 \\equiv 2, \\quad 2^2 \\equiv 4, \\quad 2^3 \\equiv 1 \\pmod{7} \\implies \\operatorname{ord}_7(2) = 3 \\mid 6'],
-      result: 'Here $2$ returns to $1$ after $3$ steps (half of $\\varphi(7) = 6$), so $2^N \\equiv 1 \\pmod{7} \\iff 3 \\mid N$.',
+      result: 'Here $2$ returns to $1$ after $3$ steps (half of $\\varphi(7) = 6$), so $2^m \\equiv 1 \\pmod{7} \\iff 3 \\mid m$.',
     },
     quickCheck: {
       question: 'What is $\\operatorname{ord}_{13}(5)$?',
@@ -60,7 +60,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/thm-9.2': {
     whyItWorks:
-      'Dividing any exponent $N$ by the minimal period $d = \\operatorname{ord}_m(a)$ leaves a remainder $0 \\le r < d$. Since $a^r \\equiv 1 \\pmod{m}$ cannot occur for $0 < r < d$, the remainder must be $0$.',
+      'Dividing any exponent $m$ by the minimal period $k = \\operatorname{ord}_n(a)$ leaves a remainder $0 \\le (m \\bmod k) < k$. Since $a^{m \\bmod k} \\equiv 1 \\pmod{n}$ cannot occur for a strictly positive remainder below $k$, that remainder must be $0$.',
     toyExample: {
       title: 'Order of a Power Formula on ord₁₃(2) = 12',
       setup: 'Given $\\operatorname{ord}_{13}(2) = 12$, find $\\operatorname{ord}_{13}(2^4)$ without computing powers:',
@@ -197,7 +197,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/thm-9.4': {
     whyItWorks:
-      'Every prime $q \\mid \\Phi_n(a)$ satisfies $a^n \\equiv 1 \\pmod{q}$. When $q \\nmid n$, the derivative $n X^{n-1}$ shares no root with $X^n - 1$ modulo $q$, so $X^n - 1$ has no repeated roots modulo $q$; thus $a$ cannot also be a root of $\\Phi_d$ for $d < n$, forcing $\\operatorname{ord}_q(a) = n$ and $q \\equiv 1 \\pmod{n}$.',
+      'Every prime $q \\mid \\Phi_n(a)$ satisfies $a^n \\equiv 1 \\pmod{q}$. When $q \\nmid n$, the derivative $n X^{n-1}$ shares no root with $X^n - 1$ modulo $q$, so $X^n - 1$ has no repeated roots modulo $q$; thus $a$ cannot also be a root of any lower-order cyclotomic factor, forcing $\\operatorname{ord}_q(a) = n$ and $q \\equiv 1 \\pmod{n}$.',
     toyExample: {
       title: 'Classify All Prime Divisors of Φ₅(2) = 31 and Φ₃(4) = 21',
       setup: 'Check the two cases $q \\nmid n$ vs. $q \\mid n$ on $\\Phi_n(a)$:',
@@ -217,7 +217,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/thm-9.5': {
     whyItWorks:
-      'Modulo the composite $M = a^n - 1$, every smaller positive power $1 \\le k < n$ satisfies $0 < a^k - 1 < M$, so $M \\nmid (a^k - 1)$ and $\\operatorname{ord}_M(a) = n$ immediately; Theorem 9.2(1) then forces $n \\mid \\varphi(a^n - 1)$.',
+      'Since $a \\ge 2$, the sequence $a, a^2, \\dots, a^n$ climbs steadily and hits $1 \\pmod{a^n - 1}$ for the first time at exponent $n$ (no earlier term can reach a nonzero multiple of $a^n - 1$). Euler’s divisibility law then forces $n \\mid \\varphi(a^n - 1)$ without factoring $a^n - 1$.',
     toyExample: {
       title: 'Check n | φ(aⁿ − 1) on a = 2, n = 5 and a = 3, n = 4',
       setup: 'Compute $\\varphi(2^5 - 1)$ and $\\varphi(3^4 - 1)$:',
@@ -237,7 +237,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/def-9.6': {
     whyItWorks:
-      'When $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ has a generator $g$ of order $\\varphi(n)$, every unit can be written uniquely as $g^k$ ($0 \\le k < \\varphi(n)$), converting multiplication modulo $n$ into addition of exponents modulo $\\varphi(n)$.',
+      'When $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ has a generator $g$ of order $\\varphi(n)$, every unit can be written uniquely as a power of $g$ with exponent in $\\{0, \\dots, \\varphi(n) - 1\\}$, converting multiplication modulo $n$ into addition of exponents modulo $\\varphi(n)$.',
     toyExample: {
       title: 'Full Orbit of g = 3 Modulo p = 7 vs. Subcycle g = 2',
       setup: 'Trace powers of $3$ and $2$ in $(\\mathbb{Z}/7\\mathbb{Z})^\\times$ ($\\varphi(7) = 6$):',
@@ -253,7 +253,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/lem-9.7': {
     whyItWorks:
-      'Because $\\mathbb{F}_p = \\mathbb{Z}/p\\mathbb{Z}$ has no zero divisors, factoring out $(X - r)$ lowers the degree by $1$ for each distinct root $r$. By contrast, composite moduli admit zero divisors such as $(x - 1)(x + 1) \\equiv 0 \\pmod{8}$, allowing more roots than the degree.',
+      'Because $\\mathbb{F}_p = \\mathbb{Z}/p\\mathbb{Z}$ has no zero divisors, factoring out $(X - x_0)$ lowers the degree by $1$ for each distinct root $x_0$. By contrast, composite moduli admit zero divisors such as $(x - 1)(x + 1) \\equiv 0 \\pmod{8}$, allowing more roots than the degree.',
     toyExample: {
       title: 'Two Roots Over Prime 𝔽₅ vs. Four Roots Mod 8',
       setup: 'Compare solutions of $x^2 - 1 \\equiv 0$ modulo prime $5$ vs. composite $8$:',
@@ -269,7 +269,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/thm-9.9': {
     whyItWorks:
-      'By CRT, a modulus $n = uv$ with coprime $u, v \\ge 3$ has even totients $\\varphi(u)$ and $\\varphi(v)$. Thus $\\operatorname{lcm}(\\varphi(u), \\varphi(v)) \\le \\varphi(n)/2 < \\varphi(n)$, capping every unit’s order below $\\varphi(n)$.\n\nFor $2^k$ with $k \\ge 3$, every odd unit already satisfies $a^{2^{k-2}} \\equiv 1 \\pmod{2^k}$, leaving only $\\{1, 2, 4, p^k, 2p^k\\}$ as cyclic moduli.',
+      'By CRT, a modulus $n = n_1 n_2$ with coprime $n_1, n_2 \\ge 3$ has even totients $\\varphi(n_1)$ and $\\varphi(n_2)$. Thus $\\operatorname{lcm}(\\varphi(n_1), \\varphi(n_2)) \\le \\varphi(n)/2 < \\varphi(n)$, capping every unit’s order below $\\varphi(n)$.\n\nFor $2^k$ with $k \\ge 3$, every odd unit already satisfies $a^{2^{k-2}} \\equiv 1 \\pmod{2^k}$, leaving only $\\{1, 2, 4, p^k, 2p^k\\}$ as cyclic moduli.',
     toyExample: {
       title: 'Testing Primitive Root Existence Across 8, 9, 10, 12, 14, 15',
       setup: 'Check each modulus against Gauss’s classification $\\{1, 2, 4, p^k, 2p^k\\}$:',
@@ -461,10 +461,10 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       result: 'Because $3$ is odd and generates modulo $25$, it automatically generates modulo $50 = 2 \\cdot 5^2$ (whereas $2$ fails mod $50$ since $\\gcd(2, 50) = 2$).',
     },
     quickCheck: {
-      question: 'Suppose $r$ is a primitive root modulo an odd prime $p$, yet $r^{p-1} \\equiv 1 \\pmod{p^2}$ (for example $r = 7$ mod $5$, where $7^4 = 2401 \\equiv 1 \\pmod{25}$). Which residue is guaranteed to be a primitive root modulo $p^2$?',
-      options: ['$r + p$', '$r^2$', '$2r$'],
+      question: 'Suppose $g$ is a primitive root modulo an odd prime $p$, yet $g^{p-1} \\equiv 1 \\pmod{p^2}$ (for example $g = 7$ mod $5$, where $7^4 = 2401 \\equiv 1 \\pmod{25}$). Which residue is guaranteed to be a primitive root modulo $p^2$?',
+      options: ['$g + p$', '$g^2$', '$2g$'],
       answerIndex: 0,
-      explanation: 'Expanding $(r + p)^{p-1} \\equiv r^{p-1} + (p - 1)r^{p-2}p \\equiv 1 - r^{p-2}p \\not\\equiv 1 \\pmod{p^2}$ proves that $r + p$ always lifts cleanly whenever $r$ fails.',
+      explanation: 'Expanding $(g + p)^{p-1} \\equiv g^{p-1} + (p - 1)g^{p-2}p \\equiv 1 - g^{p-2}p \\not\\equiv 1 \\pmod{p^2}$ proves that $g + p$ always lifts cleanly whenever $g$ fails.',
     },
   },
   '9/we-9.21': {

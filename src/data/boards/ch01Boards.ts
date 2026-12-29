@@ -211,11 +211,11 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '1/thm-1.7': {
     intuition: {
       kind: 'basic',
-      text: 'By the Well-Ordering Principle, the set of positive combinations $au + bv$ has a least element $d$. Because subtracting two combinations of $a$ and $b$ always gives another combination, the remainder $r = a - qd$ ($0 \\le r < d$) from dividing $a$ by $d$ (just repeated subtraction of $d$ from $a$) is also a combination. Any nonzero remainder $0 < r < d$ would contradict $d$ being the Well-Ordering minimum, so $r = 0$, forcing $d \\mid a$ (and similarly $d \\mid b$).',
+      text: 'By the Well-Ordering Principle, the set of positive combinations $ax + by$ has a least element $d$. Because subtracting two combinations of $a$ and $b$ always gives another combination, the remainder from dividing $a$ by $d$ (just repeated subtraction of $d$ from $a$) is also a combination lying strictly below $d$. Any positive remainder would lie in the same set yet sit strictly below $d$, contradicting $d$ being the Well-Ordering minimum; thus the remainder must be $0$, forcing $d \\mid a$ (and similarly $d \\mid b$).',
     },
     statementFlow: {
       label: 'Statement:',
-      subtitle: 'for integers $a, b$ not both $0$; here $d\\mathbb{Z} = \\{kd : k \\in \\mathbb{Z}\\}$',
+      subtitle: 'for integers $a, b$ not both $0$; here $d\\mathbb{Z}$ denotes all integer multiples of $d$',
       rows: [
         {
           badge: '(a)–(b)',
@@ -224,14 +224,14 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: 'd = \\gcd(a, b)', tone: 'blue' },
             { type: 'connector', text: '=' },
-            { type: 'pill', math: '\\min\\{au + bv > 0 : u, v \\in \\mathbb{Z}\\} = ax + by', tone: 'green' },
+            { type: 'pill', math: '\\min\\{ax + by > 0 : x, y \\in \\mathbb{Z}\\} = ax_0 + by_0', tone: 'green' },
           ],
         },
         {
           badge: '(c)',
           title: 'All Combinations',
           parts: [
-            { type: 'pill', math: '\\{au + bv : u, v \\in \\mathbb{Z}\\}', tone: 'blue' },
+            { type: 'pill', math: '\\{ax + by : x, y \\in \\mathbb{Z}\\}', tone: 'blue' },
             { type: 'connector', text: '=' },
             { type: 'pill', math: 'd\\mathbb{Z}', tone: 'gold' },
           ],
@@ -240,31 +240,31 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     example: {
       heading: 'Example: consider',
-      setupMath: 'S = \\{6u + 10v > 0 : u, v \\in \\mathbb{Z}\\}',
+      setupMath: '\\{6x + 10y > 0 : x, y \\in \\mathbb{Z}\\}',
       branches: [
         {
-          pillMath: 'S \\subseteq \\mathbb{Z}_{>0}',
+          pillMath: '\\{6x + 10y > 0\\} \\subseteq \\mathbb{Z}_{>0}',
           pillTone: 'blue',
-          label: 'by definition ($u, v \\in \\mathbb{Z}$ and $6u + 10v > 0$)',
+          label: 'by definition ($x, y \\in \\mathbb{Z}$ and $6x + 10y > 0$)',
         },
         {
-          pillMath: 'S \\neq \\varnothing',
+          pillMath: '6(1) + 10(0) = 6 > 0',
           pillTone: 'gold',
-          label: 'obvious ($u = 1, v = 0 \\implies 6 \\in S$)',
+          label: 'nonempty ($x = 1, y = 0$ already produces $6 > 0$)',
         },
       ],
       conclusion: {
         connector: 'imply',
-        pillMath: '\\exists\\, \\min S \\quad (\\text{by WOP})',
+        pillMath: '\\exists\\, \\min\\{6x + 10y > 0\\} \\quad (\\text{by WOP})',
         pillTone: 'green',
       },
       interactiveCheck: {
-        promptText: 'Hint: $6u + 10v = 2(3u + 5v)$ is always even. Try to find $\\min S$ (and a pair $(u, v)$ hitting it):',
-        inputPrefix: '$\\min S =$',
+        promptText: 'Hint: $6x + 10y = 2(3x + 5y)$ is always even. Try to find the smallest positive value (and a pair $(x, y)$ hitting it):',
+        inputPrefix: 'min $=$',
         acceptedAnswers: ['2'],
-        correctFeedback: 'Spot on: every element of $S$ is a positive multiple of $2$, and $u = 2, v = -1$ gives $6(2) + 10(-1) = 2 = \\gcd(6, 10)$.',
-        wrongFeedback: 'Since $6u + 10v = 2(3u + 5v) > 0$, every element of $S$ is at least $2$. Can you hit $2$?',
-        revealAnswer: 'Answer: $\\min S = 2 = \\gcd(6, 10)$, because $6u + 10v = 2(3u + 5v) \\ge 2$ for every element of $S$, and $6(2) + 10(-1) = 2$ (or $6(-3) + 10(2) = 2$) attains $2$.',
+        correctFeedback: 'Spot on: every positive value is a multiple of $2$, and $x = 2, y = -1$ gives $6(2) + 10(-1) = 2 = \\gcd(6, 10)$.',
+        wrongFeedback: 'Since $6x + 10y = 2(3x + 5y) > 0$, every positive combination is at least $2$. Can you hit $2$?',
+        revealAnswer: 'Answer: $2 = \\gcd(6, 10)$, because $6x + 10y = 2(3x + 5y) \\ge 2$ whenever it is positive, and $6(2) + 10(-1) = 2$ (or $6(-3) + 10(2) = 2$) attains $2$.',
       },
     },
     proof: {
@@ -273,40 +273,36 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'gold',
       steps: [
         {
-          heading: '1. Pick the smallest positive linear combination $d = \\min S$',
-          whyMove: 'Choose $u = a, v = b$ to prove $S \\neq \\varnothing$ at once without splitting signs of $a$ and $b$.',
+          heading: '1. Pick the smallest positive linear combination $d$',
+          whyMove: 'Choose $x = a, y = b$ to show the set of positive combinations is nonempty at once without splitting signs of $a$ and $b$.',
           lines: [
             {
-              math: 'S = \\{au + bv : u, v \\in \\mathbb{Z},\\; au + bv > 0\\} \\subseteq \\mathbb{Z}_{>0}',
-              reason: 'Collect all positive integer linear combinations of $a$ and $b$.',
+              math: 'x = a,\\; y = b \\implies a^2 + b^2 > 0',
+              reason: 'Since $a, b$ are not both $0$, the positive combinations $\\{ax + by > 0 : x, y \\in \\mathbb{Z}\\} \\subseteq \\mathbb{Z}_{>0}$ form a nonempty set.',
             },
             {
-              math: 'u = a,\\; v = b \\implies a^2 + b^2 > 0 \\implies a^2 + b^2 \\in S \\implies S \\neq \\varnothing',
-              reason: 'Since $a, b$ are not both $0$, $a^2 + b^2$ is strictly positive regardless of signs.',
-            },
-            {
-              math: 'd = \\min S = ax + by > 0 \\quad (\\text{for some } x, y \\in \\mathbb{Z})',
-              reason: 'Well-Ordering (Def 1.1) guarantees a least element $d \\in S$.',
+              math: 'd = \\min\\{ax + by > 0 : x, y \\in \\mathbb{Z}\\} = ax_0 + by_0 > 0',
+              reason: 'Well-Ordering (Def 1.1) guarantees a least positive combination $d$, attained at some integers $x_0, y_0$.',
               highlight: true,
             },
           ],
         },
         {
           heading: '2. Divide $a$ by $d$ to prove $d \\mid a$ (and identically $d \\mid b$)',
-          whyMove: 'Show the remainder $r = a - qd$ is also a combination of $a$ and $b$; any $0 < r < d$ then breaks $d = \\min S$.',
+          whyMove: 'Show the remainder $r = a - qd$ is also a combination of $a$ and $b$; any $0 < r < d$ then breaks the Well-Ordering minimality of $d$.',
           lines: [
             {
               math: 'a = qd + r \\qquad (0 \\le r < d)',
               reason: 'Divide $a$ by $d > 0$ using the Division Algorithm (Thm 1.3).',
             },
             {
-              math: 'r = a - q(ax + by) = a(1 - qx) + b(-qy)',
-              reason: 'Substitute $d = ax + by$; both $1 - qx$ and $-qy$ are integers.',
+              math: 'r = a - q(ax_0 + by_0) = a(1 - qx_0) + b(-qy_0)',
+              reason: 'Substitute $d = ax_0 + by_0$; both $1 - qx_0$ and $-qy_0$ are integers.',
               highlight: true,
             },
             {
-              math: '0 < r < d \\implies r \\in S \\text{ with } r < d \\; (\\bot)',
-              reason: 'Contradicts $d = \\min S$ from Well-Ordering.',
+              math: '0 < r < d \\implies r \\text{ is a positive combination strictly below } d \\; (\\bot)',
+              reason: 'Contradicts $d$ being the Well-Ordering minimum.',
             },
             {
               math: 'r = 0 \\implies d \\mid a \\qquad (\\text{similarly } d \\mid b)',
@@ -315,20 +311,20 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '3. Prove $d = \\gcd(a, b)$ and $\\{au + bv\\} = d\\mathbb{Z}$',
+          heading: '3. Prove $d = \\gcd(a, b)$ and $\\{ax + by\\} = d\\mathbb{Z}$',
           lines: [
             {
-              math: 'c \\mid a,\\; c \\mid b \\implies c \\mid \\underbrace{(ax + by)}_{\\text{LHS}} \\implies c \\mid \\underbrace{d}_{\\text{RHS}}',
-              reason: 'Every common divisor $c$ of $a$ and $b$ divides $ax + by$ by Thm 1.5(g).',
+              math: '\\text{Any common divisor of } a, b \\text{ divides } \\underbrace{(ax_0 + by_0)}_{\\text{LHS}} = \\underbrace{d}_{\\text{RHS}}',
+              reason: 'Every common divisor of $a$ and $b$ divides $ax_0 + by_0 = d$ by linearity (Thm 1.5(g)).',
             },
             {
-              math: 'c \\mid d \\; (d > 0) \\implies c \\le |c| \\le d \\implies d = \\gcd(a, b)',
+              math: '\\text{Every common divisor divides } d > 0 \\implies \\text{every common divisor is } \\le d \\implies d = \\gcd(a, b)',
               reason: 'Size bound Thm 1.5(f) matches Def 1.6, proving $d$ is the greatest common divisor.',
               highlight: true,
             },
             {
-              math: 'd \\mid a, b \\implies d \\mid (au + bv); \\qquad kd = a(kx) + b(ky)',
-              reason: 'Every combination is a multiple of $d$, and scaling $ax + by = d$ by $k$ hits every multiple $kd$, so $\\{au + bv\\} = d\\mathbb{Z}$.',
+              math: 'd \\mid a, b \\implies \\{ax + by\\} \\subseteq d\\mathbb{Z}; \\qquad \\text{scaling } ax_0 + by_0 = d \\text{ gives } d\\mathbb{Z} \\subseteq \\{ax + by\\}',
+              reason: 'Every combination is a multiple of $d$, and multiplying $ax_0 + by_0 = d$ by any integer hits every multiple in $d\\mathbb{Z}$, proving $\\{ax + by\\} = d\\mathbb{Z}$.',
             },
           ],
         },
@@ -400,7 +396,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             { type: 'connector', text: '⇔', tone: 'accent' },
             { type: 'pill', math: 'd > 0,\\; d \\mid a,\\; d \\mid b', tone: 'gold' },
             { type: 'connector', text: '&' },
-            { type: 'pill', math: '\\forall g:\\; (g \\mid a,\\; g \\mid b \\Rightarrow g \\mid d)', tone: 'green' },
+            { type: 'pill', math: '\\forall c:\\; (c \\mid a,\\; c \\mid b \\Rightarrow c \\mid d)', tone: 'green' },
           ],
         },
       ],
@@ -447,8 +443,8 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Forward direction of (a) is immediate from Bézout (Thm 1.7).',
             },
             {
-              math: 'ax + by = 1,\\; g \\mid a,\\; g \\mid b \\implies g \\mid \\text{LHS} \\implies g \\mid 1 \\implies g = 1',
-              reason: 'Converse of (a): any positive common divisor $g$ divides $1$ (Thm 1.5(g, b)), so $\\gcd(a, b) = 1$.',
+              math: 'ax + by = 1,\\; c \\mid a,\\; c \\mid b \\implies c \\mid \\text{LHS} \\implies c \\mid 1 \\implies c = 1',
+              reason: 'Converse of (a): any positive common divisor $c$ divides $1$ (Thm 1.5(g, b)), so $\\gcd(a, b) = 1$.',
               highlight: true,
             },
             {
@@ -480,21 +476,21 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '3. Product divisibility (c) and order-free criterion (e)',
           lines: [
             {
-              math: 'a \\mid c \\implies c = ar \\; (r \\in \\mathbb{Z}); \\qquad b \\mid c \\implies b \\mid ar',
-              reason: 'For (c), rewrite $a \\mid c$ as an integer product and substitute into $b \\mid c$.',
+              math: 'a \\mid c \\implies \\frac{c}{a} \\in \\mathbb{Z}; \\qquad b \\mid c = a\\!\\left(\\frac{c}{a}\\right)',
+              reason: 'For (c), rewrite $c$ using the integer quotient $c/a$ and substitute into $b \\mid c$.',
             },
             {
-              math: 'b \\mid ar,\\; \\gcd(a, b) = 1 \\xrightarrow{\\text{(d)}} b \\mid r \\implies r = bs \\implies c = (ab)s \\implies ab \\mid c',
-              reason: 'Euclid’s Lemma (d) drops $a$ and forces $b \\mid r$.',
+              math: 'b \\mid a\\!\\left(\\frac{c}{a}\\right),\\; \\gcd(a, b) = 1 \\xrightarrow{\\text{(d)}} b \\mid \\frac{c}{a} \\implies ab \\mid a\\!\\left(\\frac{c}{a}\\right) = c',
+              reason: 'Euclid’s Lemma (d) drops $a$ to force $b \\mid (c/a)$; multiplying both sides by $a$ gives $ab \\mid c$.',
               highlight: true,
             },
             {
-              math: 'd = \\gcd(a, b) = ax + by:\\; g \\mid a, b \\implies g \\mid \\text{LHS} \\implies g \\mid d',
+              math: 'd = \\gcd(a, b) = ax + by:\\; c \\mid a, b \\implies c \\mid \\text{LHS} \\implies c \\mid d',
               reason: 'Forward direction of (e) via Bézout (Thm 1.7) and Thm 1.5(g).',
             },
             {
-              math: 'd > 0,\\; (g \\mid a, b \\Rightarrow g \\mid d) \\implies g \\le |g| \\le d \\implies d = \\gcd(a, b)',
-              reason: 'Converse of (e): Thm 1.5(f) turns $g \\mid d$ into $g \\le d$, matching Def 1.6.',
+              math: 'd > 0,\\; (c \\mid a, b \\Rightarrow c \\mid d) \\implies c \\le |c| \\le d \\implies d = \\gcd(a, b)',
+              reason: 'Converse of (e): Thm 1.5(f) turns $c \\mid d$ into $c \\le d$, matching Def 1.6.',
             },
           ],
         },
@@ -505,13 +501,13 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-coprime-bezout',
         label: 'Check on Step 1:',
         prompt: 'Why does $ax + by = 1$ immediately force $\\gcd(a, b) = 1$, whereas $ax + by = 2$ does not force $\\gcd(a, b) = 2$?',
-        answer: 'Every positive common divisor $g$ of $a$ and $b$ divides $ax + by$. When the right-hand side is $1$, $g \\mid 1$ forces $g = 1$. When the right-hand side is $2$, $g \\mid 2$ still allows $g = 1$ (for instance, $3(2) + 5(-1) = 1$ doubles to $3(4) + 5(-2) = 2$, even though $\\gcd(3, 5) = 1$).',
+        answer: 'Every positive common divisor $c$ of $a$ and $b$ divides $ax + by$. When the right-hand side is $1$, $c \\mid 1$ forces $c = 1$. When the right-hand side is $2$, $c \\mid 2$ still allows $c = 1$ (for instance, $3(2) + 5(-1) = 1$ doubles to $3(4) + 5(-2) = 2$, even though $\\gcd(3, 5) = 1$).',
       },
       {
         id: 'q2-part-c-failure',
         label: 'Check on Step 3:',
         prompt: 'In part (c), where did the proof actually use $\\gcd(a, b) = 1$, and what fails on $a = 4, b = 6, c = 12$?',
-        answer: 'We used $\\gcd(a, b) = 1$ when Euclid’s Lemma upgraded $b \\mid ar$ to $b \\mid r$. On $a = 4, b = 6, c = 12$, we have $4 \\mid 12$ ($r = 3$) and $6 \\mid 12$, yet $6 \\nmid 3$ and $24 \\nmid 12$ because $4$ and $6$ share the factor $2$.',
+        answer: 'We used $\\gcd(a, b) = 1$ when Euclid’s Lemma upgraded $b \\mid a(c/a)$ to $b \\mid (c/a)$. On $a = 4, b = 6, c = 12$, we have $4 \\mid 12$ ($c/a = 3$) and $6 \\mid 12$, yet $6 \\nmid 3$ and $24 \\nmid 12$ because $4$ and $6$ share the factor $2$.',
       },
     ],
     thinkPrompt: {
@@ -523,7 +519,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '1/lem-1.9': {
     intuition: {
       kind: 'basic',
-      text: 'Rewrite $a = qb + r$ as $r = a - qb$. Any integer $c$ dividing $(a, b)$ also divides $a - qb = r$, and any $c$ dividing $(b, r)$ also divides $qb + r = a$. Thus $(a, b)$ and $(b, r)$ have the exact same common divisors.',
+      text: 'Rewrite $a = qb + r$ as $r = a - qb$. Any common divisor of $a$ and $b$ also divides $a - qb = r$, and any common divisor of $b$ and $r$ also divides $qb + r = a$. Thus $(a, b)$ and $(b, r)$ have the exact same common divisors.',
     },
     statementFlow: {
       label: 'Statement:',
@@ -649,7 +645,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '1/thm-1.11': {
     intuition: {
       kind: 'basic',
-      text: 'For positive integers $a$ and $b$, $\\operatorname{lcm}(a, b)$ is the smallest positive integer divisible by both $a$ and $b$. Scaling both numbers by $k$ scales every common divisor by $|k|$; meanwhile, the product $ab$ counts their shared factor $d = \\gcd(a, b)$ twice, whereas $\\operatorname{lcm}(a, b)$ counts $d$ only once.',
+      text: 'For positive integers $a$ and $b$, $\\operatorname{lcm}(a, b)$ is the smallest positive integer divisible by both $a$ and $b$. Scaling both numbers by $k$ scales every common divisor by $|k|$; meanwhile, the product $ab$ counts $\\gcd(a, b)$ twice, whereas $\\operatorname{lcm}(a, b)$ counts $\\gcd(a, b)$ only once.',
     },
     statementFlow: {
       label: 'Statement:',
@@ -731,71 +727,67 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     },
     proof: {
-      eyebrow: 'Bézout & Euclid’s Lemma',
+      eyebrow: 'Normalization & Euclid’s Lemma',
       title: 'Proof of Scaling Law and LCM–GCD Identity',
       tone: 'blue',
       steps: [
         {
-          heading: '1. Part (a): Scaling Law via Def 1.6 and Bézout (Thm 1.7)',
-          whyMove: 'Handle the sign of $k$ first using sign invariance (Def 1.6) so we only work with the positive multiplier $|k| > 0$.',
+          heading: '1. Part (a): Scaling Law via normalization (Thm 1.8(b, e))',
+          whyMove: 'Factor out $d = \\gcd(a, b)$ via $a\' = a/d$ and $b\' = b/d$ once; this single coprime reduction proves both Part (a) and Part (b).',
           lines: [
             {
-              math: '\\gcd(ka, kb) = \\gcd(|k|a,\\; |k|b)',
-              reason: 'If $k < 0$, negating both numbers leaves their common divisors unchanged (Def 1.6).',
+              math: '\\gcd(ka, kb) = \\gcd(|k|a,\\; |k|b), \\qquad d = \\gcd(a, b) > 0, \\qquad a\' = \\frac{a}{d},\\; b\' = \\frac{b}{d}',
+              reason: 'Sign invariance (Def 1.6) replaces $k$ with $|k| > 0$, and Thm 1.8(b) gives $\\gcd(a\', b\') = 1$.',
             },
             {
-              math: '(|k|a)x + (|k|b)y = |k|(ax + by)',
-              reason: 'Factor $|k| > 0$ out of every integer linear combination.',
+              math: 'd_k := \\gcd(|k|a,\\; |k|b):\\; |k|d \\mid |k|a,\\; |k|d \\mid |k|b \\xrightarrow{\\text{Thm 1.8(e)}} |k|d \\mid d_k',
+              reason: 'Since $|k|d$ divides both $|k|a = (|k|d)a\'$ and $|k|b = (|k|d)b\'$, the quotient $d_k / (|k|d)$ is a positive integer.',
             },
             {
-              math: '|k|(ax + by) > 0 \\iff ax + by > 0',
-              reason: 'Because $|k| > 0$, multiplying by $|k|$ preserves positivity.',
+              math: 'd_k \\mid (|k|d)a\',\\; d_k \\mid (|k|d)b\' \\xrightarrow{\\div |k|d} \\frac{d_k}{|k|d} \\mid a\' \\;\\land\\; \\frac{d_k}{|k|d} \\mid b\'',
+              reason: 'Dividing both divisibilities by $|k|d > 0$ makes $d_k / (|k|d)$ a positive common divisor of $a\'$ and $b\'$.',
             },
             {
-              math: '\\gcd(|k|a,\\; |k|b) = \\min\\{|k|(ax + by) > 0\\} = |k|\\cdot\\min\\{ax + by > 0\\} = |k|\\gcd(a, b)',
-              reason: 'By Bézout (Thm 1.7(b)), scaling every positive value by $|k|$ scales the least value by $|k|$.',
+              math: '\\gcd(a\', b\') = 1 \\implies \\frac{d_k}{|k|d} = 1 \\implies \\gcd(ka, kb) = |k|d = |k|\\gcd(a, b)',
+              reason: 'The only positive common divisor of coprime integers $a\', b\'$ is $1$.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '2. Part (b), first half: Build the candidate multiple $m = ab/d = duv$',
-          whyMove: 'Factor out $d = \\gcd(a, b)$ so the remaining quotients $u, v$ are coprime by Thm 1.8(b).',
+          heading: '2. Part (b), first half: Build the candidate multiple $L = ab/d$',
+          whyMove: 'Reuse the same coprime quotients $a\' = a/d$ and $b\' = b/d$ to see that $ab/d$ is a common multiple of both $a$ and $b$.',
           lines: [
             {
-              math: 'd = \\gcd(a, b) > 0, \\qquad a = du,\\; b = dv \\quad (\\gcd(u, v) = 1)',
-              reason: 'Thm 1.8(b) guarantees $u = a/d$ and $v = b/d$ are coprime positive integers.',
+              math: 'd = \\gcd(a, b) > 0, \\qquad a\' = \\frac{a}{d},\\; b\' = \\frac{b}{d} \\quad (\\gcd(a\', b\') = 1)',
+              reason: 'By Thm 1.8(b), $a\'$ and $b\'$ are coprime positive integers with $a = d a\'$ and $b = d b\'$.',
             },
             {
-              math: 'm := \\frac{ab}{d} = duv = (du)v = av = (dv)u = bu',
-              reason: 'Since $m = av$ and $m = bu$, $m$ is a positive common multiple of both $a$ and $b$.',
+              math: 'L := \\frac{ab}{d} = a b\' = b a\'',
+              reason: 'Since $a\', b\' \\in \\mathbb{Z}_{>0}$, $L$ is a positive common multiple of both $a$ and $b$.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '3. Part (b), second half: Show $m$ divides every positive common multiple $M$',
-          whyMove: 'To prove $m$ is the least common multiple, take any positive common multiple $M$ and prove $m \\mid M$, which forces $m \\le M$.',
+          heading: '3. Part (b), second half: Show $L$ divides every positive common multiple $M$',
+          whyMove: 'Take any positive common multiple $M$ of $a$ and $b$ and prove $L \\mid M$, which immediately forces $L \\le M$.',
           lines: [
             {
-              math: 'M = ar = bs \\qquad (r, s \\in \\mathbb{Z}_{>0})',
-              reason: 'Rewrite $a \\mid M$ and $b \\mid M$ as integer products.',
+              math: 'a \\mid M,\\; b \\mid M \\implies \\frac{M}{a},\\; \\frac{M}{b} \\in \\mathbb{Z}_{>0}, \\qquad a\\!\\left(\\frac{M}{a}\\right) = M = b\\!\\left(\\frac{M}{b}\\right)',
+              reason: 'Rewrite divisibility using the positive integer quotients $M/a$ and $M/b$.',
             },
             {
-              math: 'dur = dvs \\xrightarrow{\\div d} ur = vs',
-              reason: 'Substitute $a = du, b = dv$ and divide both sides by $d > 0$.',
+              math: 'd a\'\\!\\left(\\frac{M}{a}\\right) = d b\'\\!\\left(\\frac{M}{b}\\right) \\xrightarrow{\\div d} a\'\\!\\left(\\frac{M}{a}\\right) = b\'\\!\\left(\\frac{M}{b}\\right) \\implies b\' \\mid a\'\\!\\left(\\frac{M}{a}\\right)',
+              reason: 'Substitute $a = d a\', b = d b\'$ and divide both sides by $d > 0$.',
             },
             {
-              math: 'v \\mid vs = ur \\;\\land\\; \\gcd(u, v) = 1 \\implies v \\mid r',
-              reason: 'Apply Euclid’s Lemma (Thm 1.8(d)) to drop the coprime factor $u$.',
+              math: 'b\' \\mid a\'\\!\\left(\\frac{M}{a}\\right) \\;\\land\\; \\gcd(a\', b\') = 1 \\xrightarrow{\\text{Thm 1.8(d)}} b\' \\mid \\frac{M}{a}',
+              reason: 'Euclid’s Lemma drops the coprime factor $a\'$.',
             },
             {
-              math: 'r = vt \\implies M = ar = a(vt) = (av)t = mt \\implies m \\mid M',
-              reason: 'Write $r = vt$ ($t \\in \\mathbb{Z}$) to expose $m = av$ as a divisor of $M$.',
-            },
-            {
-              math: 'm \\mid M \\;(M > 0) \\implies m \\le M \\implies \\operatorname{lcm}(a, b) = m = \\frac{ab}{d}',
-              reason: 'Thm 1.5(f) proves $m$ is the smallest positive common multiple, so $d \\cdot \\operatorname{lcm}(a, b) = ab$.',
+              math: 'b\' \\mid \\frac{M}{a} \\implies L = a b\' \\mid a\\!\\left(\\frac{M}{a}\\right) = M \\implies L \\le M \\implies \\operatorname{lcm}(a, b) = L = \\frac{ab}{d}',
+              reason: 'Multiplying by $a$ exposes $L \\mid M$, and Thm 1.5(f) proves $L$ is the smallest positive common multiple, so $\\gcd(a, b)\\cdot\\operatorname{lcm}(a, b) = ab$.',
               highlight: true,
             },
           ],
@@ -813,7 +805,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q2-lcm-divides-all',
         label: 'Bonus from Step 3:',
         prompt: 'Did Step 3 only prove $\\operatorname{lcm}(a, b) \\le M$ for every positive common multiple $M$, or something stronger?',
-        answer: 'Something stronger: Step 3 proved $m \\mid M$ for every common multiple $M$ of $a$ and $b$ (not just $m \\le M$). In other words, $\\operatorname{lcm}(a, b)$ divides every common multiple of $a$ and $b$.',
+        answer: 'Something stronger: Step 3 proved $L \\mid M$ for every positive common multiple $M$ of $a$ and $b$ (not just $L \\le M$). In other words, $\\operatorname{lcm}(a, b)$ divides every common multiple of $a$ and $b$.',
       },
     ],
     thinkPrompt: {
@@ -934,15 +926,15 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Show $(xz, y)$ and $(z, y)$ have the exact same common divisors.',
           lines: [
             {
-              math: 'g \\mid z \\;\\land\\; g \\mid y \\implies g \\mid xz \\;\\land\\; g \\mid y',
-              reason: 'Every common divisor of $(z, y)$ automatically divides $(xz, y)$.',
+              math: 'd \\mid z \\;\\land\\; d \\mid y \\implies d \\mid xz \\;\\land\\; d \\mid y',
+              reason: 'Every common divisor $d$ of $(z, y)$ automatically divides $(xz, y)$.',
             },
             {
-              math: 'g \\mid xz \\;\\land\\; g \\mid y \\implies \\gcd(g, x) \\mid \\gcd(y, x) = 1 \\implies \\gcd(g, x) = 1',
-              reason: 'Any common divisor of $g$ and $x$ also divides $y$ (since $g \\mid y$), hence divides $1$.',
+              math: 'd \\mid xz \\;\\land\\; d \\mid y \\implies \\gcd(d, x) \\mid \\gcd(y, x) = 1 \\implies \\gcd(d, x) = 1',
+              reason: 'Any common divisor of $d$ and $x$ also divides $y$ (since $d \\mid y$), hence divides $1$.',
             },
             {
-              math: 'g \\mid xz \\;\\land\\; \\gcd(g, x) = 1 \\xrightarrow{\\text{Thm 1.8(d)}} g \\mid z \\implies \\gcd(xz, y) = \\gcd(z, y)',
+              math: 'd \\mid xz \\;\\land\\; \\gcd(d, x) = 1 \\xrightarrow{\\text{Thm 1.8(d)}} d \\mid z \\implies \\gcd(xz, y) = \\gcd(z, y)',
               reason: 'Euclid’s Lemma drops $x$, so both pairs share the exact same common divisors.',
               highlight: true,
             },
@@ -950,23 +942,23 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '3. Multiplicativity in one argument (b)',
-          whyMove: 'Factor out $d_1 = \\gcd(a, b)$, drop the coprime quotient of $b$, then fold $d_1$ back inside using part (d).',
+          whyMove: 'Factor out $d = \\gcd(a, b)$ via $a\' = a/d, b\' = b/d$, drop the coprime quotient $b\'$, then fold $d$ back inside using part (d).',
           lines: [
             {
-              math: 'd_1 = \\gcd(a, b), \\qquad a = d_1 u,\\; b = d_1 v \\quad (\\gcd(u, v) = 1)',
+              math: 'd = \\gcd(a, b), \\qquad a\' = \\frac{a}{d},\\; b\' = \\frac{b}{d} \\quad (\\gcd(a\', b\') = 1)',
               reason: 'Normalize $(a, b)$ via Thm 1.8(b).',
             },
             {
-              math: '\\gcd(a, bc) = \\gcd(d_1 u,\\; d_1 vc) = d_1 \\gcd(u, vc) = d_1 \\gcd(u, c)',
-              reason: 'Pull out $d_1$ by Thm 1.11(a), then strip $v$ by part (d) since $\\gcd(v, u) = 1$.',
+              math: '\\gcd(a, bc) = \\gcd(d a\',\\; d b\' c) = d \\gcd(a\', b\' c) = d \\gcd(a\', c)',
+              reason: 'Pull out $d$ by Thm 1.11(a), then strip $b\'$ by part (d) since $\\gcd(b\', a\') = 1$.',
             },
             {
-              math: 'd_1 \\mid b \\;\\land\\; \\gcd(b, c) = 1 \\implies \\gcd(d_1, c) = 1',
-              reason: 'Any common divisor of $d_1$ and $c$ divides $b$ and $c$, hence divides $1$.',
+              math: 'd \\mid b \\;\\land\\; \\gcd(b, c) = 1 \\implies \\gcd(d, c) = 1',
+              reason: 'Any common divisor of $d$ and $c$ divides $b$ and $c$, hence divides $1$.',
             },
             {
-              math: 'd_1 \\gcd(u, c) = d_1 \\gcd(d_1 u, c) = \\gcd(a, b) \\cdot \\gcd(a, c)',
-              reason: 'Reinsert $d_1$ via part (d) because $\\gcd(d_1, c) = 1$, and substitute $d_1 u = a$.',
+              math: 'd \\gcd(a\', c) = d \\gcd(d a\', c) = \\gcd(a, b) \\cdot \\gcd(a, c)',
+              reason: 'Reinsert $d$ via part (d) because $\\gcd(d, c) = 1$, and substitute $d a\' = a$.',
               highlight: true,
             },
           ],
@@ -995,8 +987,8 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       {
         id: 'q1-step3-reinsert',
         label: 'Check on Step 3:',
-        prompt: 'Why was it safe in Step 3 to put $d_1$ back inside $\\gcd(u, c)$ to get $\\gcd(d_1 u, c) = \\gcd(a, c)$?',
-        answer: 'Because $d_1 = \\gcd(a, b)$ divides $b$ and we assumed $\\gcd(b, c) = 1$, forcing $\\gcd(d_1, c) = 1$. Part (d) works in both directions: you can remove or insert any factor coprime to $c$.',
+        prompt: 'Why was it safe in Step 3 to put $d$ back inside $\\gcd(a\', c)$ to get $\\gcd(d a\', c) = \\gcd(a, c)$?',
+        answer: 'Because $d = \\gcd(a, b)$ divides $b$ and we assumed $\\gcd(b, c) = 1$, forcing $\\gcd(d, c) = 1$. Part (d) works in both directions: you can remove or insert any factor coprime to $c$.',
       },
     ],
     thinkPrompt: {
@@ -1008,7 +1000,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '1/lem-1.17': {
     intuition: {
       kind: 'key-tip',
-      text: 'Dividing $m = qn + r$ splits $a^m - b^m$ into a multiple of $a^n - b^n$ plus $b^{qn}(a^r - b^r)$. Dropping that multiple and stripping the coprime factor $b^{qn}$ makes Euclid’s Algorithm run directly inside the exponents.',
+      text: 'Dividing $m$ by $n$ splits $a^m - b^m$ into a multiple of $a^n - b^n$ plus a power of $b$ times the same difference with the remainder as exponent. Dropping that multiple and stripping the coprime power of $b$ makes Euclid’s Algorithm run directly inside the exponents.',
     },
     statementFlow: {
       label: 'Statement:',
@@ -1078,7 +1070,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         inputPrefix: 'value $=$',
         acceptedAnswers: ['63'],
         correctFeedback: 'Correct: $\\gcd(18, 12) = 6$, so $\\gcd(2^{18} - 1, 2^{12} - 1) = 2^6 - 1 = 64 - 1 = 63$.',
-        wrongFeedback: 'First compute $g = \\gcd(18, 12) = 6$, then evaluate $2^6 - 1$.',
+        wrongFeedback: 'First compute $\\gcd(18, 12) = 6$, then evaluate $2^6 - 1$.',
         revealAnswer: 'Answer: $63$, since $\\gcd(18, 12) = 6$ and $2^6 - 1 = 63$.',
       },
     },
@@ -1101,7 +1093,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               highlight: true,
             },
             {
-              math: 'X = a^n,\\; Y = b^n \\implies X^q - Y^q = (X - Y)(X^{q-1} + X^{q-2}Y + \\dots + Y^{q-1})',
+              math: '(a^n)^q - (b^n)^q = (a^n - b^n)\\bigl((a^n)^{q-1} + (a^n)^{q-2} b^n + \\dots + (b^n)^{q-1}\\bigr)',
               reason: 'For $q \\ge 1$, $(a^n - b^n)$ divides $a^{qn} - b^{qn}$ (for $q = 0$, $a^0 - b^0 = 0$ is trivially divisible).',
             },
           ],
@@ -1133,7 +1125,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\gcd(a^m - b^m,\\; a^n - b^n) = \\gcd\\bigl(a^{\\gcd(m, n)} - b^{\\gcd(m, n)},\\; a^0 - b^0\\bigr) = a^{\\gcd(m, n)} - b^{\\gcd(m, n)}',
-              reason: 'Since $a^0 - b^0 = 0$ and $a^g - b^g > 0$, Def 1.6 gives $\\gcd(a^g - b^g, 0) = a^g - b^g$.',
+              reason: 'Since $a^0 - b^0 = 0$ and the first entry is positive, Def 1.6 gives $\\gcd(a^{\\gcd(m, n)} - b^{\\gcd(m, n)}, 0) = a^{\\gcd(m, n)} - b^{\\gcd(m, n)}$.',
               highlight: true,
             },
           ],
@@ -1149,7 +1141,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '1/lem-1.18': {
     intuition: {
       kind: 'key-tip',
-      text: 'Adjacent Fibonacci numbers are always coprime, and $F_{u+v} = F_{u-1}F_v + F_u F_{v+1}$. Subtracting the $F_u$-multiple and stripping the coprime coefficient $F_{u-1}$ turns $\\gcd(F_{u+v}, F_u)$ into $\\gcd(F_v, F_u)$, so Euclid runs directly on the indices.',
+      text: 'Adjacent Fibonacci numbers are always coprime, and $F_{m+n} = F_{m-1}F_n + F_m F_{n+1}$. Subtracting the $F_m$-multiple and stripping the coprime coefficient $F_{m-1}$ turns $\\gcd(F_{m+n}, F_m)$ into $\\gcd(F_n, F_m)$, so Euclid runs directly on the indices.',
     },
     statementFlow: {
       label: 'Statement:',
@@ -1178,19 +1170,19 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     visualLab: {
       kind: 'parallel-table',
-      heading: 'Where does $F_{u+v} = F_{u-1}F_v + F_u F_{v+1}$ come from?',
-      caption: 'Repeatedly replace each term by the sum of the previous two, and watch the coefficients of $F_{u-1}$ and $F_u$ build the Fibonacci sequence themselves.',
-      headers: ['Shift $v$', 'Expand $F_{u+v}$ in terms of $F_{u-1}$ and $F_u$', 'Coefficient Pair'],
+      heading: 'Where does $F_{m+n} = F_{m-1}F_n + F_m F_{n+1}$ come from?',
+      caption: 'Repeatedly replace each term by the sum of the previous two, and watch the coefficients of $F_{m-1}$ and $F_m$ build the Fibonacci sequence themselves.',
+      headers: ['Shift $n$', 'Expand $F_{m+n}$ in terms of $F_{m-1}$ and $F_m$', 'Coefficient Pair'],
       rows: [
-        { cells: ['$v = 0$', '$F_u = 0 \\cdot F_{u-1} + 1 \\cdot F_u$', '$(0, 1) = (F_0, F_1)$'] },
-        { cells: ['$v = 1$', '$F_{u+1} = 1 \\cdot F_{u-1} + 1 \\cdot F_u$', '$(1, 1) = (F_1, F_2)$'] },
-        { cells: ['$v = 2$', '$F_{u+2} = F_{u+1} + F_u = 1 \\cdot F_{u-1} + 2 \\cdot F_u$', '$(1, 2) = (F_2, F_3)$'] },
+        { cells: ['$n = 0$', '$F_m = 0 \\cdot F_{m-1} + 1 \\cdot F_m$', '$(0, 1) = (F_0, F_1)$'] },
+        { cells: ['$n = 1$', '$F_{m+1} = 1 \\cdot F_{m-1} + 1 \\cdot F_m$', '$(1, 1) = (F_1, F_2)$'] },
+        { cells: ['$n = 2$', '$F_{m+2} = F_{m+1} + F_m = 1 \\cdot F_{m-1} + 2 \\cdot F_m$', '$(1, 2) = (F_2, F_3)$'] },
         {
-          cells: ['$v = 3$', '$F_{u+3} = F_{u+2} + F_{u+1} = 2 \\cdot F_{u-1} + 3 \\cdot F_u$', '$(2, 3) = (F_3, F_4)$'],
+          cells: ['$n = 3$', '$F_{m+3} = F_{m+2} + F_{m+1} = 2 \\cdot F_{m-1} + 3 \\cdot F_m$', '$(2, 3) = (F_3, F_4)$'],
           highlight: true,
         },
       ],
-      footer: 'Because each row is the sum of the two rows above it, the coefficients obey the exact same Fibonacci recurrence for every $v \\ge 0$.',
+      footer: 'Because each row is the sum of the two rows above it, the coefficients obey the exact same Fibonacci recurrence for every $n \\ge 0$.',
     },
     example: {
       heading: 'Direct check on',
@@ -1201,7 +1193,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         inputPrefix: '$\\gcd(F_{18}, F_{12}) =$',
         acceptedAnswers: ['8'],
         correctFeedback: 'Correct: $\\gcd(18, 12) = 6$, so $\\gcd(F_{18}, F_{12}) = F_6 = 8$.',
-        wrongFeedback: 'First find $g = \\gcd(18, 12) = 6$, then read $F_6$ from the list above.',
+        wrongFeedback: 'First find $\\gcd(18, 12) = 6$, then read $F_6$ from the list above.',
         revealAnswer: 'Answer: $8$, because $\\gcd(F_{18}, F_{12}) = F_{\\gcd(18, 12)} = F_6 = 8$.',
       },
     },
@@ -1225,16 +1217,16 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          heading: '2. Prove $F_{u+v} = F_{u-1}F_v + F_u F_{v+1}$ ($u \\ge 1,\\; v \\ge 0$)',
-          whyMove: 'Fix $u \\ge 1$ and apply Strong Induction (Thm 1.2(b)) on $v$ using two base cases $v = 0$ and $v = 1$.',
+          heading: '2. Prove $F_{m+n} = F_{m-1}F_n + F_m F_{n+1}$ ($m \\ge 1,\\; n \\ge 0$)',
+          whyMove: 'Fix $m \\ge 1$ and apply Strong Induction (Thm 1.2(b)) on $n$ using two base cases $n = 0$ and $n = 1$.',
           lines: [
             {
-              math: 'v = 0:\\; F_u = F_{u-1}(0) + F_u(1); \\qquad v = 1:\\; F_{u+1} = F_{u-1}(1) + F_u(1)',
-              reason: 'Both base cases hold directly since $F_0 = 0, F_1 = F_2 = 1$, and $F_{u+1} = F_u + F_{u-1}$.',
+              math: 'n = 0:\\; F_m = F_{m-1}(0) + F_m(1); \\qquad n = 1:\\; F_{m+1} = F_{m-1}(1) + F_m(1)',
+              reason: 'Both base cases hold directly since $F_0 = 0, F_1 = F_2 = 1$, and $F_{m+1} = F_m + F_{m-1}$.',
             },
             {
-              math: 'F_{u+(v+2)} = F_{u+(v+1)} + F_{u+v} = F_{u-1}(F_{v+1} + F_v) + F_u(F_{v+2} + F_{v+1}) = F_{u-1}F_{v+2} + F_u F_{v+3}',
-              reason: 'Adding the hypotheses for $v$ and $v + 1$ proves the identity for $v + 2$.',
+              math: 'F_{m+(n+2)} = F_{m+(n+1)} + F_{m+n} = F_{m-1}(F_{n+1} + F_n) + F_m(F_{n+2} + F_{n+1}) = F_{m-1}F_{n+2} + F_m F_{n+3}',
+              reason: 'Adding the hypotheses for $n$ and $n + 1$ proves the identity for $n + 2$.',
               highlight: true,
             },
           ],
@@ -1243,12 +1235,12 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '3. Descend on the indices and deduce $m \\mid n \\iff F_m \\mid F_n$',
           lines: [
             {
-              math: '\\gcd(F_{u+v}, F_u) = \\gcd(F_{u-1}F_v + F_u F_{v+1},\\; F_u) = \\gcd(F_{u-1}F_v,\\; F_u)',
-              reason: 'Drop the multiple $F_u F_{v+1}$ of $F_u$ via Lem 1.9.',
+              math: '\\gcd(F_{m+n}, F_m) = \\gcd(F_{m-1}F_n + F_m F_{n+1},\\; F_m) = \\gcd(F_{m-1}F_n,\\; F_m)',
+              reason: 'Drop the multiple $F_m F_{n+1}$ of $F_m$ via Lem 1.9.',
             },
             {
-              math: '\\gcd(F_{u-1}, F_u) = 1 \\xrightarrow{\\text{Lem 1.16(d)}} \\gcd(F_{u+v}, F_u) = \\gcd(F_v, F_u)',
-              reason: 'Strip the coprime factor $F_{u-1}$ using Step 1.',
+              math: '\\gcd(F_{m-1}, F_m) = 1 \\xrightarrow{\\text{Lem 1.16(d)}} \\gcd(F_{m+n}, F_m) = \\gcd(F_n, F_m)',
+              reason: 'Strip the coprime factor $F_{m-1}$ using Step 1.',
               highlight: true,
             },
             {
@@ -1280,7 +1272,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '1/lem-1.19': {
     intuition: {
       kind: 'key-tip',
-      text: 'To eliminate $n$ from $\\gcd(P(n), an + b)$ without introducing fractions, scale $P(n)$ by $a^m$ so every $n^k$ sits inside $(an)^k$. Replacing $an$ by $-b$ drops every multiple of $an + b$ and leaves the integer constant $R = a^m P(-b/a)$.',
+      text: 'To eliminate $n$ from $\\gcd(P(n), an + b)$ without introducing fractions, scale $P(n)$ by $a^m$ so every power of $n$ pairs with a matching power of $a$. Replacing $an$ by $-b$ drops every multiple of $an + b$ and leaves the integer constant $R = a^m P(-b/a)$.',
     },
     statementFlow: {
       label: 'Statement:',
@@ -1290,9 +1282,9 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           badge: '(a)',
           title: 'Linear $2 \\times 2$ Bound',
           parts: [
-            { type: 'pill', math: 'g = \\gcd(an + b,\\; cn + d)', tone: 'blue' },
-            { type: 'connector', text: 'implies', tone: 'accent' },
-            { type: 'pill', math: 'g \\mid |ad - bc|', tone: 'green' },
+            { type: 'pill', math: 'a, b, c, d, n \\in \\mathbb{Z}', tone: 'blue' },
+            { type: 'connector', text: 'imply', tone: 'accent' },
+            { type: 'pill', math: '\\gcd(an + b,\\; cn + d) \\mid |ad - bc|', tone: 'green' },
           ],
         },
         {
@@ -1379,35 +1371,35 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Cross-multiply by $c$ and $a$ so the $acn$ terms cancel when we subtract.',
           lines: [
             {
-              math: 'g \\mid (an + b) \\;\\land\\; g \\mid (cn + d) \\implies g \\mid \\underbrace{c(an + b) - a(cn + d)}_{\\text{LHS}} = \\underbrace{bc - ad}_{\\text{RHS}}',
-              reason: 'Apply linearity (Thm 1.5(g)); the $acn$ terms cancel out.',
+              math: 'c(an + b) - a(cn + d) = bc - ad',
+              reason: 'By linearity (Thm 1.5(g)), every common divisor of $an + b$ and $cn + d$ divides $bc - ad$.',
               highlight: true,
             },
             {
-              math: 'g \\mid (bc - ad) \\implies g \\mid |ad - bc|',
+              math: '\\gcd(an + b,\\; cn + d) \\mid (bc - ad) \\implies \\gcd(an + b,\\; cn + d) \\mid |ad - bc|',
               reason: 'Sign invariance (Thm 1.5) replaces $bc - ad$ by $|ad - bc|$.',
             },
           ],
         },
         {
           heading: '2. Degree-$m$ scaling, factor stripping, and root case (b)(i)–(ii)',
-          whyMove: 'Write $P(x) = \\sum_{k=0}^m c_k x^k$; multiplying by $a^m$ pairs every $n^k$ with $a^k$ and leaves integer factors $a^{m-k}$.',
+          whyMove: 'Write $P(x) = c_m x^m + \\dots + c_1 x + c_0$; multiplying by $a^m$ pairs every power of $n$ with a matching power of $a$ and leaves nonnegative powers of $a$.',
           lines: [
             {
-              math: 'R := a^m P\\!\\left(-\\frac{b}{a}\\right) = \\sum_{k=0}^m c_k a^{m-k} (-b)^k \\in \\mathbb{Z}',
-              reason: 'Every factor $a^{m-k}$ has $m - k \\ge 0$, so $R$ is guaranteed to be an integer.',
+              math: 'R := a^m P\\!\\left(-\\frac{b}{a}\\right) = c_m(-b)^m + \\dots + c_1 a^{m-1}(-b) + c_0 a^m \\in \\mathbb{Z}',
+              reason: 'Every power of $a$ in $R$ is nonnegative, so $R$ is guaranteed to be an integer.',
             },
             {
-              math: 'a^m P(n) - R = \\sum_{k=1}^m c_k a^{m-k}\\bigl((an)^k - (-b)^k\\bigr)',
-              reason: 'The $k = 0$ constant terms $c_0 a^m$ cancel.',
+              math: 'a^m P(n) - R = c_m\\bigl((an)^m - (-b)^m\\bigr) + \\dots + c_1 a^{m-1}\\bigl(an - (-b)\\bigr)',
+              reason: 'The constant terms $c_0 a^m$ cancel.',
             },
             {
-              math: '(an + b) = an - (-b) \\mid \\bigl((an)^k - (-b)^k\\bigr) \\implies (an + b) \\mid \\bigl(a^m P(n) - R\\bigr)',
-              reason: 'For every $k \\ge 1$, $X - Y$ divides $X^k - Y^k$ with $X = an, Y = -b$.',
+              math: '(an + b) = an - (-b) \\implies (an + b) \\mid \\bigl(a^m P(n) - R\\bigr)',
+              reason: 'In every term, $an - (-b) = an + b$ divides the difference of equal powers of $an$ and $-b$.',
               highlight: true,
             },
             {
-              math: 'g \\mid P(n),\\; g \\mid (an + b) \\implies g \\mid a^m P(n) \\;\\land\\; g \\mid (a^m P(n) - R) \\implies g \\mid R',
+              math: '\\gcd(P(n),\\; an + b) \\mid a^m P(n) \\;\\land\\; \\gcd(P(n),\\; an + b) \\mid \\bigl(a^m P(n) - R\\bigr) \\implies \\gcd(P(n),\\; an + b) \\mid R',
               reason: 'Subtracting via Thm 1.5(g) proves (b)(i).',
             },
             {
@@ -1445,7 +1437,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '1/thm-1.20': {
     intuition: {
       kind: 'key-tip',
-      text: 'Large quotients shrink remainders quickly. To make Euclid’s Algorithm take as many steps as possible, pick the smallest legal quotients ($q_n = 2$ at the end and $q_i = 1$ everywhere earlier), which forces the remainders to grow backwards like the Fibonacci numbers.',
+      text: 'Large quotients shrink remainders quickly. To make Euclid’s Algorithm take as many steps as possible, pick the smallest legal quotients ($2$ at the final step and $1$ at every earlier step), which forces the remainders to grow backwards like the Fibonacci numbers.',
     },
     statementFlow: {
       label: 'Statement:',
@@ -1477,11 +1469,11 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     visualLab: {
       kind: 'step-ladder',
       heading: 'Build the smallest $5$-step input backwards from $r_5 = 0$',
-      caption: 'At each division $r_{k-1} = q_{k+1} r_k + r_{k+1}$, minimize every quotient ($q_5 = 2$, then $q_4 = q_3 = q_2 = q_1 = 1$).',
+      caption: 'At each Euclidean division, pick the smallest legal quotient: $2$ at the final step and $1$ at every earlier step.',
       nodes: [
         { math: 'r_5 = 0', sublabel: 'done', tone: 'blue' },
         { math: 'r_4 \\ge 1', sublabel: '$= F_2$', tone: 'blue' },
-        { math: 'r_3 \\ge 2', sublabel: '$q_5 \\ge 2 \\;(= F_3)$', tone: 'gold' },
+        { math: 'r_3 \\ge 2', sublabel: 'final quotient $\\ge 2$ ($= F_3$)', tone: 'gold' },
         { math: 'r_2 \\ge 3', sublabel: '$2 + 1 = F_4$', tone: 'gold' },
         { math: 'r_1 \\ge 5', sublabel: '$3 + 2 = F_5$', tone: 'gold' },
         { math: 'b = r_0 \\ge 8', sublabel: '$5 + 3 = F_6$', tone: 'green' },
@@ -1512,16 +1504,16 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'The last nonzero remainder $r_{n-1}$ divides $r_{n-2}$ and satisfies $r_{n-2} > r_{n-1}$, so the final quotient cannot be $1$; it must be at least $2$.',
           lines: [
             {
-              math: 'r_{-1} = a,\\; r_0 = b, \\qquad r_{k-1} = q_{k+1} r_k + r_{k+1} \\; (0 \\le r_{k+1} < r_k), \\qquad r_n = 0',
-              reason: 'Write out all $n$ steps of Euclid’s Algorithm (Thm 1.10).',
+              math: 'r_{-1} = a > r_0 = b > r_1 > \\dots > r_{n-1} > r_n = 0',
+              reason: 'List the remainders across the $n$ divisions of Euclid’s Algorithm (Thm 1.10).',
             },
             {
-              math: 'n = 1:\\; a = q_1 b,\\; a > b \\ge 1 \\implies q_1 \\ge 2 \\implies b \\ge 1 = F_2,\\; a \\ge 2 = F_3',
-              reason: 'Base case $n = 1$ holds directly.',
+              math: 'n = 1:\\; b \\mid a,\\; a > b \\ge 1 \\implies b \\ge 1 = F_2,\\; a \\ge 2b \\ge 2 = F_3',
+              reason: 'Base case $n = 1$: since $a > b$ is a multiple of $b$, the quotient is at least $2$.',
             },
             {
-              math: 'n \\ge 2:\\; r_{n-1} \\ge 1 = F_2, \\qquad r_{n-2} = q_n r_{n-1} \\ge 2 \\cdot 1 = 2 = F_3',
-              reason: 'Since $r_{n-2} > r_{n-1} \\ge 1$ and $r_n = 0$, the integer quotient $q_n$ must satisfy $q_n \\ge 2$.',
+              math: 'n \\ge 2:\\; r_{n-1} \\ge 1 = F_2, \\qquad r_{n-1} \\mid r_{n-2},\\; r_{n-2} > r_{n-1} \\implies r_{n-2} \\ge 2 r_{n-1} \\ge 2 = F_3',
+              reason: 'Since $r_{n-2} > r_{n-1} \\ge 1$ and $r_n = 0$, the final quotient must be at least $2$.',
               highlight: true,
             },
           ],
@@ -1530,11 +1522,11 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '2. Climb upward by backward induction to $b \\ge F_{n+1}$',
           lines: [
             {
-              math: 'q_{k+1} \\ge 1 \\quad (0 \\le k \\le n - 2)',
-              reason: 'Every earlier step has $r_{k-1} > r_k > 0$, forcing quotient $q_{k+1} \\ge 1$.',
+              math: 'r_{k-1} \\ge 1 \\cdot r_k + r_{k+1} \\qquad (0 \\le k \\le n - 2)',
+              reason: 'Every earlier division has $r_{k-1} > r_k > 0$, so its integer quotient is at least $1$.',
             },
             {
-              math: 'r_{k-1} = q_{k+1} r_k + r_{k+1} \\ge 1 \\cdot r_k + r_{k+1} \\ge F_{n+1-k} + F_{n-k} = F_{n+2-k}',
+              math: 'r_{k-1} \\ge r_k + r_{k+1} \\ge F_{n+1-k} + F_{n-k} = F_{n+2-k}',
               reason: 'Induct backwards from $k = n - 2$ down to $k = 0$ using the Fibonacci recurrence.',
               highlight: true,
             },
@@ -1572,7 +1564,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     thinkPrompt: {
       question: 'Think: why do large quotients speed up Euclid’s Algorithm instead of slowing it down?',
-      answer: 'In $r_{k-1} = q_{k+1} r_k + r_{k+1}$, a larger quotient $q_{k+1}$ means $r_k$ is already a tiny fraction of $r_{k-1}$, shrinking the pair drastically in a single division. The slowest inputs are consecutive Fibonacci numbers $(F_{n+2}, F_{n+1})$, where every quotient except the last is forced down to $1$.',
+      answer: 'At each division step, a larger quotient means the divisor is already a tiny fraction of the dividend, shrinking the pair drastically in a single division. The slowest inputs are consecutive Fibonacci numbers $(F_{n+2}, F_{n+1})$, where every quotient except the last is forced down to $1$.',
     },
   },
 };

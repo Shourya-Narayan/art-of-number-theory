@@ -866,7 +866,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'd := \\gcd(n, p - 1) = nx - (p - 1)y \\qquad (x, y \\in \\mathbb{Z}_{>0})',
-            reason: 'Shift any Bézout pair (Thm 1.7) by $+t(p - 1)$ and $+tn$ for large $t$ so $x > 0$ and $y > 0$.',
+            reason: 'Shift any Bézout pair (Thm 1.7) by adding a large enough multiple of $(p - 1, n)$ to $(x, y)$ so $x > 0$ and $y > 0$.',
           },
           {
             math: '2^d \\cdot (2^{p-1})^y = 2^{d + (p - 1)y} = 2^{nx} = (2^n)^x',
@@ -882,7 +882,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'd = \\gcd(n, p - 1) = nx - (p - 1)y \\quad (x, y \\in \\mathbb{Z}_{>0})',
           '2^d \\cdot (2^{p-1})^y = 2^{nx} = (2^n)^x \\equiv 1^x = 1 \\pmod{p} \\implies 2^d \\equiv 1 \\pmod{p}',
         ],
-        note: 'Starting from any Bézout pair $nx_0 + (p - 1)y_0 = d$ (Theorem 1.7) and shifting $x = x_0 + t(p - 1)$, $y = -y_0 + tn$ for large $t$ yields positive integers $x, y$ with $nx - (p - 1)y = d$. Since $2^n \\equiv 1$ and $2^{p-1} \\equiv 1 \\pmod{p}$, it follows that $2^d \\equiv 1 \\pmod{p}$.',
+        note: 'Starting from any Bézout pair for $\\gcd(n, p - 1) = d$ (Theorem 1.7) and shifting by a sufficiently large multiple of $(p - 1, n)$ yields positive integers $x, y$ with $nx - (p - 1)y = d$. Since $2^n \\equiv 1$ and $2^{p-1} \\equiv 1 \\pmod{p}$, it follows that $2^d \\equiv 1 \\pmod{p}$.',
         isKeyManipulation: true,
         tag: 'bezout',
         chips: [{ text: '$2^{\\gcd(n, p - 1)} \\equiv 1 \\pmod{p}$', tone: 'violet', tag: 'bezout' }],
@@ -1205,21 +1205,21 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'Use the prime-power product formula for $\\varphi(n)$ to filter candidate odd primes first: every odd prime $p \\mid n$ forces $(p - 1) \\mid 12$, and $p^2 \\mid n$ forces $p \\mid 12$, cutting an infinite search down to four odd primes.',
         lines: [
           {
-            math: 'n = 2^a \\prod p_i^{e_i} \\implies \\varphi(n) = \\varphi(2^a) \\prod p_i^{e_i - 1}(p_i - 1) = 12',
+            math: 'n = 2^a \\prod_{p^e \\parallel n,\\; p \\text{ odd}} p^e \\implies \\varphi(n) = \\varphi(2^a) \\prod_{p^e \\parallel n,\\; p \\text{ odd}} p^{e-1}(p - 1) = 12',
             reason: 'Factor $\\varphi(n)$ via multiplicativity (Thm 5.8) and the prime-power formula (Lem 5.7).',
           },
           {
-            math: '(p_i - 1) \\mid 12 \\implies p_i - 1 \\in \\{2, 4, 6, 12\\} \\implies p_i \\in \\{3, 5, 7, 13\\}',
-            reason: 'Keep even divisors $d \\mid 12$ for which $d + 1$ is an odd prime ($1 + 1 = 2$ is even, $3 + 1 = 4$ is composite).',
+            math: '(p - 1) \\mid 12 \\implies p - 1 \\in \\{2, 4, 6, 12\\} \\implies p \\in \\{3, 5, 7, 13\\}',
+            reason: 'Keep even divisors of $12$ whose successor is an odd prime ($1 + 1 = 2$ is even, $3 + 1 = 4$ is composite).',
           },
           {
-            math: 'p_i^2 \\mid n \\implies p_i \\mid 12 \\implies p_i = 3, \\qquad \\varphi(3^3) = 18 > 12 \\implies e_3 \\le 2',
+            math: 'p^2 \\mid n \\implies p \\mid 12 \\implies p = 3, \\qquad \\varphi(3^3) = 18 > 12 \\implies e \\le 2',
             reason: 'Among odd primes only $3$ divides $12$, and $\\varphi(27) = 18 > 12$ caps its exponent at $2$.',
             highlight: true,
           },
         ],
-        math: ['(p_i - 1) \\mid 12 \\implies p_i - 1 \\in \\{2, 4, 6, 12\\} \\implies p_i \\in \\{3, 5, 7, 13\\}'],
-        note: 'Write $n = 2^a \\prod p_i^{e_i}$. If $p_i^2 \\mid n$, then $p_i \\mid \\varphi(n) = 12$, so among odd primes only $p_i = 3$ can have exponent $\\ge 2$, and at most $e_i = 2$ since $\\varphi(27) = 18 > 12$.',
+        math: ['(p - 1) \\mid 12 \\implies p - 1 \\in \\{2, 4, 6, 12\\} \\implies p \\in \\{3, 5, 7, 13\\}'],
+        note: 'Write $n = 2^a \\prod p^e$ over odd prime powers $p^e \\parallel n$. If $p^2 \\mid n$, then $p \\mid \\varphi(n) = 12$, so among odd primes only $p = 3$ can have exponent $e \\ge 2$, and at most $e = 2$ since $\\varphi(27) = 18 > 12$.',
         isKeyManipulation: true,
         tag: 'cands',
         chips: [{ text: 'Odd primes $\\subseteq \\{3, 5, 7, 13\\}$', tone: 'blue', tag: 'cands' }],
@@ -1227,28 +1227,28 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '2. Branch by largest odd prime: 13, 7, and 5',
         whyMove:
-          'Branch downward from the largest odd prime dividing $n$: dividing out $\\varphi(p) = p - 1$ reduces each branch to a tiny target totient, and parity of $\\varphi(m)$ prunes odd targets above $1$ right away.',
+          'Branch downward from the largest odd prime dividing $n$: dividing out $\\varphi(p) = p - 1$ reduces each branch to a tiny target totient, and parity of $\\varphi$ prunes odd targets above $1$ right away.',
         lines: [
           {
             math: '13 \\mid n: \\quad \\varphi(n/13) = \\frac{12}{12} = 1 \\implies \\frac{n}{13} \\in \\{1, 2\\} \\implies n \\in \\{13, 26\\}',
-            reason: 'Since $e_{13} = 1$, $\\gcd(13, n/13) = 1$; the only solutions to $\\varphi(m) = 1$ are $m = 1, 2$.',
+            reason: 'Since $13^2 \\nmid n$, $\\gcd(13, n/13) = 1$; the only integers with totient $1$ are $1$ and $2$.',
           },
           {
             math: '7 \\mid n\\; (13 \\nmid n): \\quad \\varphi(n/7) = \\frac{12}{6} = 2 \\implies \\frac{n}{7} \\in \\{3, 4, 6\\} \\implies n \\in \\{21, 28, 42\\}',
-            reason: 'Since $e_7 = 1$, solve $\\varphi(m) = 2$ to get $m \\in \\{3, 4, 6\\}$, all coprime to $7$.',
+            reason: 'Since $7^2 \\nmid n$, solving $\\varphi(n/7) = 2$ gives $n/7 \\in \\{3, 4, 6\\}$, all coprime to $7$.',
           },
           {
             math: '5 \\mid n\\; (7, 13 \\nmid n): \\quad \\varphi(n/5) = \\frac{12}{4} = 3 \\quad (\\text{no solution})',
-            reason: 'Because $\\varphi(m)$ is even for every $m \\ge 3$, $\\varphi(m) = 3$ is impossible, eliminating $5 \\mid n$.',
+            reason: 'Because $\\varphi$ never takes an odd value greater than $1$ (Thm 5.8), $\\varphi(n/5) = 3$ is impossible, eliminating $5 \\mid n$.',
             highlight: true,
           },
         ],
         math: [
           '13 \\mid n: \\quad \\varphi(n/13) = 1 \\implies n/13 \\in \\{1, 2\\} \\implies n \\in \\{13, 26\\}',
           '7 \\mid n\\; (13 \\nmid n): \\quad \\varphi(n/7) = 2 \\implies n/7 \\in \\{3, 4, 6\\} \\implies n \\in \\{21, 28, 42\\}',
-          '5 \\mid n\\; (7, 13 \\nmid n): \\quad \\varphi(n/5) = 3 \\; (\\text{impossible, since } \\varphi(m) \\text{ is even for } m \\ge 3)',
+          '5 \\mid n\\; (7, 13 \\nmid n): \\quad \\varphi(n/5) = 3 \\; (\\text{impossible, since } \\varphi \\text{ is even above } 2)',
         ],
-        note: 'Because $\\varphi(m)$ is even for every $m \\ge 3$, the condition $\\varphi(n/5) = 3$ has no solutions, ruling out $5 \\mid n$ without further casework.',
+        note: 'Because $\\varphi$ is always even on integers at least $3$ (Thm 5.8), the condition $\\varphi(n/5) = 3$ has no solutions, ruling out $5 \\mid n$ without further casework.',
         tag: 'branch1',
         chips: [
           { text: '$13 \\mid n \\to 13, 26$', tone: 'gold', tag: 'branch1' },
@@ -1259,11 +1259,11 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         label: '3. Check {2, 3}-smooth integers and collect all 6 solutions',
         lines: [
           {
-            math: 'n = 2^a \\cdot 3^b \\; (b \\in \\{0, 1, 2\\}): \\quad b \\le 1 \\implies \\varphi(2^a) \\in \\{6, 12\\} \\quad (\\text{impossible})',
-            reason: 'Since $\\varphi(2^a)$ is $1$ or $2^{a-1}$, it cannot equal $6$ or $12$, ruling out $b = 0$ and $b = 1$.',
+            math: 'n = 2^a \\cdot 3^e \\; (e \\in \\{0, 1, 2\\}): \\quad e \\le 1 \\implies \\varphi(2^a) \\in \\{6, 12\\} \\quad (\\text{impossible})',
+            reason: 'Since $\\varphi(2^a)$ is $1$ or $2^{a-1}$, it cannot equal $6$ or $12$, ruling out $e = 0$ and $e = 1$.',
           },
           {
-            math: 'b = 2: \\quad \\varphi(9) = 6 \\implies \\varphi(2^a) = 2 \\implies a = 2 \\implies n = 2^2 \\cdot 3^2 = 36',
+            math: 'e = 2: \\quad \\varphi(9) = 6 \\implies \\varphi(2^a) = 2 \\implies a = 2 \\implies n = 2^2 \\cdot 3^2 = 36',
             reason: 'With $9 \\mid n$, $\\varphi(2^a) = 2$ forces $a = 2$, contributing the sole prime-power-square solution $36$.',
           },
           {

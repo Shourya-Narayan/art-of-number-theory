@@ -391,7 +391,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '$\\sigma(p^\\alpha)$ would be odd when $p \\equiv 3 \\pmod{4}$',
       ],
       answerIndex: 0,
-      explanation: 'For odd $\\alpha = 2t + 1$, $\\sigma(p^\\alpha) = (1 + p)(1 + p^2 + \\dots + p^{2t})$. If $p \\equiv 3 \\pmod{4}$, then $4 \\mid (1 + p) \\mid \\sigma(n) = 2n$, which is impossible for odd $n$.',
+      explanation: 'For odd $\\alpha$, pairing consecutive terms factors $\\sigma(p^\\alpha) = (1 + p)(1 + p^2 + \\dots + p^{\\alpha - 1})$. If $p \\equiv 3 \\pmod{4}$, then $4 \\mid (1 + p) \\mid \\sigma(n) = 2n$, which is impossible for odd $n$.',
     },
   },
   '6/thm-6.20': {
@@ -467,7 +467,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       question: 'Which positive integer is multiplicatively perfect yet does not satisfy $\\tau(n) = 4$?',
       options: ['$n = 4$', '$n = 1$', '$n = 16$'],
       answerIndex: 1,
-      explanation: 'At $n = 1$, we have $\\prod_{d \\mid 1} d = 1 = 1^2$ even though $\\tau(1) = 1 \\neq 4$, because $1^A = 1^B$ does not force $A = B$.',
+      explanation: 'At $n = 1$, we have $\\prod_{d \\mid 1} d = 1 = 1^2$ even though $\\tau(1) = 1 \\neq 4$, because $1^{1/2} = 1^2$ holds even when the exponents differ.',
     },
   },
   '6/we-6.20': {

@@ -16,7 +16,7 @@ export const CH01_BRIDGES: ProofItemData[] = [
     keyIdea:
       'Translate $a \\mid b$ into the multiplicative equation $b = ak$ with $k \\in \\mathbb{Z}$ rather than introducing fractions. Once expressed as integer equalities, divisibility statements follow from elementary algebra.',
     whyItWorks:
-      'The bar notation $a \\mid b$ hides the integer quotient $k$. Writing $b = ak$ and $c = am$ exposes that quotient explicitly, so forming any integer combination $bx + cy = a(kx + my)$ factors out $a$ and proves $a \\mid (bx + cy)$.',
+      'The bar notation $a \\mid b$ hides the integer quotient $k$. Writing $b = ak_1$ and $c = ak_2$ exposes those quotients explicitly, so forming any integer combination $bx + cy = a(k_1 x + k_2 y)$ factors out $a$ and proves $a \\mid (bx + cy)$.',
     steps: [
       {
         label: '1. Divisibility relation vs. rational quotient',
@@ -33,13 +33,13 @@ export const CH01_BRIDGES: ProofItemData[] = [
             reason: '$3 \\mid 12$ is true (witness $k = 4$), whereas $3/12$ is a number.',
           },
           {
-            math: 'd \\mid 0 \\; (0 = d \\cdot 0 \\text{ for } d \\neq 0), \\qquad 0 \\nmid 5',
+            math: 'a \\mid 0 \\; (0 = a \\cdot 0 \\text{ for } a \\neq 0), \\qquad 0 \\nmid 5',
             reason: 'Every nonzero integer divides $0$; no integer $k$ satisfies $5 = 0 \\cdot k$.',
           },
         ],
         math: [
           '3 \\mid 12 \\;\\text{ holds } (12 = 3 \\cdot 4), \\qquad \\frac{3}{12} = 0.25 \\;\\text{ is a rational number}',
-          'd \\mid 0 \\; (d \\neq 0) \\;\\text{ holds } (0 = d \\cdot 0), \\qquad 0 \\mid 5 \\;\\text{ is false } (5 \\neq 0 \\cdot k)',
+          'a \\mid 0 \\; (a \\neq 0) \\;\\text{ holds } (0 = a \\cdot 0), \\qquad 0 \\mid 5 \\;\\text{ is false } (5 \\neq 0 \\cdot k)',
         ],
         note: 'Treat $a \\mid b$ as a shorthand for the integer equation $b = ak$, with the divisor on the left and the multiple on the right. Every nonzero integer divides $0$ (with $k = 0$), while $0$ divides no nonzero integer.',
         isKeyManipulation: true,
@@ -52,12 +52,12 @@ export const CH01_BRIDGES: ProofItemData[] = [
           'To eliminate a variable $n$ between two expressions, scale each so their $n$-terms match, subtract, and watch $d \\mid \\text{LHS} \\implies d \\mid \\text{RHS}$.',
         lines: [
           {
-            math: 'd \\mid a \\;\\land\\; d \\mid b \\implies a = du,\\; b = dv \\quad (u, v \\in \\mathbb{Z})',
+            math: 'd \\mid a \\;\\land\\; d \\mid b \\implies a = d k_1,\\; b = d k_2 \\quad (k_1, k_2 \\in \\mathbb{Z})',
             reason: 'Translate both divisibilities into explicit integer products.',
           },
           {
-            math: 'ax + by = d(ux + vy) \\implies d \\mid (ax + by) \\quad (\\forall\\, x, y \\in \\mathbb{Z})',
-            reason: 'Factor out $d$; since $ux + vy \\in \\mathbb{Z}$, $d$ divides any combination.',
+            math: 'ax + by = d(k_1 x + k_2 y) \\implies d \\mid (ax + by) \\quad (\\forall\\, x, y \\in \\mathbb{Z})',
+            reason: 'Factor out $d$; since $k_1 x + k_2 y \\in \\mathbb{Z}$, $d$ divides any combination.',
             highlight: true,
           },
           {
@@ -66,7 +66,7 @@ export const CH01_BRIDGES: ProofItemData[] = [
           },
         ],
         math: [
-          'd \\mid a \\;\\text{ and }\\; d \\mid b \\implies a = du,\\; b = dv \\implies ax + by = d(ux + vy) \\implies d \\mid (ax + by)',
+          'd \\mid a \\;\\text{ and }\\; d \\mid b \\implies a = d k_1,\\; b = d k_2 \\implies ax + by = d(k_1 x + k_2 y) \\implies d \\mid (ax + by)',
         ],
         note: 'Because $d$ divides $\\text{LHS} = 5(2n + 3) - 2(5n + 7)$, it must divide $\\text{RHS} = 1$, forcing $d = 1$ for every integer $n$ without testing particular values.',
         isKeyManipulation: true,
@@ -87,7 +87,7 @@ export const CH01_BRIDGES: ProofItemData[] = [
           },
         ],
         math: [
-          'a \\mid b \\iff (-a) \\mid b \\iff a \\mid (-b), \\qquad -17 = (-4) \\cdot 5 + 3 \\quad (0 \\le r < 5)',
+          'a \\mid b \\iff (-a) \\mid b \\iff a \\mid (-b), \\qquad -17 = (-4) \\cdot 5 + 3 \\quad (0 \\le 3 < 5)',
         ],
         note: 'Divisibility is blind to minus signs, but remainders are not: dividing $-17$ by $5$ gives quotient $-4$ and remainder $3$, never $-2$.',
         tag: 'b10-neg',
@@ -97,23 +97,23 @@ export const CH01_BRIDGES: ProofItemData[] = [
         label: '4. Standard three-step proof habit',
         lines: [
           {
-            math: '\\text{1. Rewrite } d \\mid A \\text{ as } A = du \\; (u \\in \\mathbb{Z})',
+            math: '\\text{1. Rewrite } a \\mid b \\text{ as } b = ak \\; (k \\in \\mathbb{Z})',
             reason: 'Replace the bar with an integer equation.',
           },
           {
-            math: '\\text{2. Substitute into } B \\text{ and factor out } d: \\; B = d(\\cdots)',
+            math: '\\text{2. Substitute into the target expression and factor out } a: \\; a(\\cdots)',
             reason: 'Verify that every term inside the parentheses is an integer.',
           },
           {
-            math: '\\text{3. Read off } d \\mid B',
+            math: '\\text{3. Read off that } a \\text{ divides the target}',
             reason: 'No fractions ever enter the proof.',
             highlight: true,
           },
         ],
         math: [
-          '\\text{1. Translate } d \\mid A \\to A = du \\quad\\longrightarrow\\quad \\text{2. Substitute and factor } d(\\dots) \\quad\\longrightarrow\\quad \\text{3. Conclude } d \\mid B',
+          '\\text{1. Translate } a \\mid b \\to b = ak \\quad\\longrightarrow\\quad \\text{2. Substitute and factor } a(\\dots) \\quad\\longrightarrow\\quad \\text{3. Conclude divisibility by } a',
         ],
-        note: 'Every divisibility proof in Chapter 1 follows this exact loop: write hypotheses as integer products, combine or substitute to factor out $d$, and verify that the remaining cofactor lies in $\\mathbb{Z}$.',
+        note: 'Every divisibility proof in Chapter 1 follows this exact loop: write hypotheses as integer products, combine or substitute to factor out $a$, and verify that the remaining cofactor lies in $\\mathbb{Z}$.',
         tag: 'b10-tmpl',
         chips: [{ text: 'Translate → Factor → Conclude', tone: 'green', tag: 'b10-tmpl' }],
       },
@@ -163,7 +163,7 @@ export const CH01_BRIDGES: ProofItemData[] = [
         math: [
           '\\text{Weak: } P(n - 1) \\implies P(n) \\qquad\\text{vs.}\\qquad \\text{Strong: } (\\forall k < n,\\; P(k)) \\implies P(n)',
         ],
-        note: 'Weak Induction shines on $+1$ steps such as $(a + 1)^p \\equiv a^p + 1 \\pmod p$ in Fermat Little Theorem (Thm 5.1), whereas Strong Induction handles multiplicative splits $n = ab$ with $2 \\le a, b < n$ in the Fundamental Theorem of Arithmetic (Thm 2.7).',
+        note: 'Weak Induction shines on $+1$ steps such as the binomial induction step in Fermat Little Theorem (Thm 5.1), whereas Strong Induction handles multiplicative splits $n = ab$ with $2 \\le a, b < n$ in the Fundamental Theorem of Arithmetic (Thm 2.7).',
         isKeyManipulation: true,
         tag: 'b11-strong',
         chips: [{ text: 'Weak (+1) vs. Strong (n = ab)', tone: 'violet', tag: 'b11-strong' }],
@@ -173,7 +173,7 @@ export const CH01_BRIDGES: ProofItemData[] = [
         math: [
           'S \\subseteq \\mathbb{Z}_{\\ge 0},\\; S \\neq \\emptyset \\implies \\exists\\, m = \\min(S)',
         ],
-        note: 'Well-Ordering extracts a minimal positive witness directly: taking $d = \\min\\{ax + by > 0\\}$ proves Bézout’s Identity (Thm 1.7), and minimizing nonnegative remainders proves the Division Algorithm (Thm 1.3). Always check $S \\neq \\emptyset$ and the lower bound.',
+        note: 'Well-Ordering extracts a minimal positive witness directly: taking the least positive integer combination proves Bézout’s Identity (Thm 1.7), and minimizing nonnegative remainders proves the Division Algorithm (Thm 1.3). Always check $S \\neq \\emptyset$ and the lower bound.',
         tag: 'b11-wop',
         chips: [{ text: 'Nonempty $S \\subseteq \\mathbb{Z}_{\\ge 0}$ has $\\min(S)$', tone: 'gold', tag: 'b11-wop' }],
       },

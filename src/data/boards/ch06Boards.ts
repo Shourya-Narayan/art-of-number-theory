@@ -59,7 +59,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     example: {
       heading: 'Compute all five classical functions directly on $n = 18$:',
-      setupMath: 'n = 18 = 2^1 \\cdot 3^2, \\qquad D(18) = \\{1, 2, 3, 6, 9, 18\\}',
+      setupMath: 'n = 18 = 2^1 \\cdot 3^2 \\qquad (\\text{positive divisors: } 1, 2, 3, 6, 9, 18)',
       branches: [
         {
           pillMath: '\\tau(18) = 6, \\qquad \\sigma(18) = 1 + 2 + 3 + 6 + 9 + 18 = 39',
@@ -96,7 +96,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Evaluate every definition on $n = 1$ explicitly so empty sums and single-divisor sums never get confused.',
           lines: [
             {
-              math: 'D(1) = \\{1\\} \\implies \\sigma_k(1) = 1^k = 1 \\quad (\\forall\\, k \\in \\mathbb{C}), \\qquad \\tau(1) = \\sigma(1) = 1',
+              math: '\\{d \\in \\mathbb{N} : d \\mid 1\\} = \\{1\\} \\implies \\sigma_k(1) = 1^k = 1 \\quad (\\forall\\, k \\in \\mathbb{C}), \\qquad \\tau(1) = \\sigma(1) = 1',
               reason: 'The integer $1$ has one positive divisor, namely $d = 1$, and $1^k = 1$ for every exponent $k$.',
             },
             {
@@ -115,22 +115,22 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Multiplying and dividing each summand by $n^k$ replaces $d^{-k}$ with $n^{-k}(n/d)^k$.',
             },
             {
-              math: 'd\' := \\frac{n}{d} \\text{ bijects } D(n) \\to D(n) \\implies \\sigma_{-k}(n) = n^{-k} \\sum_{d\' \\mid n} (d\')^k = \\frac{\\sigma_k(n)}{n^k}',
+              math: 'd\' := \\frac{n}{d} \\text{ permutes positive divisors of } n \\implies \\sigma_{-k}(n) = n^{-k} \\sum_{d\' \\mid n} (d\')^k = \\frac{\\sigma_k(n)}{n^k}',
               reason: 'As $d$ runs once over all positive divisors of $n$, $n/d$ runs over the same set; setting $k = 1$ yields $\\sigma_{-1}(n) = \\sigma(n)/n$.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '3. Compare $\\omega(n)$ and $\\Omega(n)$ via prime factorization',
+          heading: '3. Compare $\\omega(n)$ and $\\Omega(n)$ via exact prime powers $p^a \\parallel n$',
           lines: [
             {
-              math: 'n = \\prod_{i=1}^r p_i^{e_i} \\; (e_i \\ge 1) \\implies \\omega(n) = \\sum_{i=1}^r 1 = r \\le \\sum_{i=1}^r e_i = \\Omega(n)',
-              reason: 'Each distinct prime divisor $p_i$ contributes $1$ to $\\omega(n)$ and $e_i \\ge 1$ to $\\Omega(n)$.',
+              math: 'p^a \\parallel n \\; (a \\ge 1) \\implies \\omega(n) = \\sum_{p \\mid n} 1 \\le \\sum_{p^a \\parallel n} a = \\Omega(n)',
+              reason: 'Each distinct prime divisor $p \\mid n$ contributes $1$ to $\\omega(n)$ and its exact exponent $a \\ge 1$ to $\\Omega(n)$.',
             },
             {
-              math: '\\omega(n) = \\Omega(n) \\iff \\sum_{i=1}^r (e_i - 1) = 0 \\iff e_i = 1 \\text{ for all } i \\iff n \\text{ is squarefree}',
-              reason: 'Since every term $e_i - 1$ is nonnegative, the sum vanishes precisely when no prime square divides $n$.',
+              math: '\\omega(n) = \\Omega(n) \\iff \\sum_{p^a \\parallel n} (a - 1) = 0 \\iff a = 1 \\text{ for every } p^a \\parallel n \\iff n \\text{ is squarefree}',
+              reason: 'Since every term $a - 1$ is nonnegative, the sum vanishes precisely when no prime square divides $n$.',
               highlight: true,
             },
           ],
@@ -154,7 +154,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '6/thm-6.2': {
     intuition: {
       kind: 'basic',
-      text: 'Unique prime factorization turns the set of positive divisors of $n = p_1^{e_1} \\cdots p_r^{e_r}$ into an $r$-dimensional coordinate box: pick one exponent $a_i \\in \\{0, 1, \\dots, e_i\\}$ per prime independently. Counting box points gives $\\tau(n) = \\prod(e_i + 1)$, and distributing a product of geometric sums visits every divisor power $d^k$ once.',
+      text: 'Unique prime factorization turns the set of positive divisors of $n = p_1^{e_1} \\cdots p_r^{e_r}$ into an $r$-dimensional coordinate box: pick one integer exponent from $0$ to $e_i$ for each prime $p_i$ independently. Counting box points gives $\\tau(n) = \\prod_{i=1}^r (e_i + 1)$, and distributing a product of geometric sums visits the $k$-th power of every positive divisor once.',
     },
     statementFlow: {
       label: 'Prime-Power Formulas:',
@@ -236,15 +236,15 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'green',
       steps: [
         {
-          heading: '1. Put positive divisors $d \\mid n$ in bijection with exponent tuples $(a_1, \\dots, a_r)$',
-          whyMove: 'Translate divisibility $d \\mid n$ into coordinate inequalities $0 \\le a_i \\le e_i$ using unique prime factorization so counting and summing decouple across primes.',
+          heading: '1. Put positive divisors of $n$ in bijection with exponent tuples $(a_1, \\dots, a_r)$',
+          whyMove: 'Translate divisibility into coordinate inequalities $0 \\le a_i \\le e_i$ using unique prime factorization so counting and summing decouple across primes.',
           lines: [
             {
-              math: 'n = p_1^{e_1} p_2^{e_2} \\cdots p_r^{e_r} \\implies \\Bigl(d \\mid n \\iff d = p_1^{a_1} p_2^{a_2} \\cdots p_r^{a_r} \\text{ with } 0 \\le a_i \\le e_i\\Bigr)',
-              reason: 'By the Fundamental Theorem of Arithmetic (Thm 2.7), a divisor of $n$ can contain no primes outside $\\{p_1, \\dots, p_r\\}$ and each prime exponent cannot exceed $e_i$.',
+              math: 'n = p_1^{e_1} p_2^{e_2} \\cdots p_r^{e_r} \\implies \\Bigl(\\text{positive divisors of } n\\text{ have the form } p_1^{a_1} p_2^{a_2} \\cdots p_r^{a_r} \\text{ with } 0 \\le a_i \\le e_i\\Bigr)',
+              reason: 'By the Fundamental Theorem of Arithmetic (Thm 2.7), a positive divisor of $n$ can contain no primes outside $\\{p_1, \\dots, p_r\\}$ and each prime exponent cannot exceed $e_i$.',
             },
             {
-              math: '(a_1, \\dots, a_r) \\mapsto p_1^{a_1} \\cdots p_r^{a_r} \\text{ bijects } \\prod_{i=1}^r \\{0, 1, \\dots, e_i\\} \\xrightarrow{\\sim} D(n)',
+              math: '(a_1, \\dots, a_r) \\longmapsto p_1^{a_1} \\cdots p_r^{a_r} \\text{ bijects } \\prod_{i=1}^r \\{0, 1, \\dots, e_i\\} \\xrightarrow{\\sim} \\{\\text{positive divisors of } n\\}',
               reason: 'Uniqueness of prime factorization ensures distinct exponent tuples produce distinct positive divisors.',
               highlight: true,
             },
@@ -254,7 +254,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '2. Count the coordinate box to obtain $\\tau(n)$',
           lines: [
             {
-              math: '\\tau(n) = |D(n)| = \\prod_{i=1}^r |\\{0, 1, \\dots, e_i\\}| = \\prod_{i=1}^r (e_i + 1)',
+              math: '\\tau(n) = \\prod_{i=1}^r \\bigl|\\{0, 1, \\dots, e_i\\}\\bigr| = \\prod_{i=1}^r (e_i + 1)',
               reason: 'Each coordinate $a_i$ has $e_i + 1$ independent integer values, proving part (1).',
               highlight: true,
             },
@@ -265,12 +265,12 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Factor the multi-variable sum over the coordinate box into a product of $r$ single-prime sums, then collapse each finite geometric series.',
           lines: [
             {
-              math: '\\prod_{i=1}^r \\left(\\sum_{a_i = 0}^{e_i} p_i^{k a_i}\\right) = \\sum_{a_1 = 0}^{e_1} \\cdots \\sum_{a_r = 0}^{e_r} \\left(p_1^{a_1} \\cdots p_r^{a_r}\\right)^k = \\sum_{d \\mid n} d^k = \\sigma_k(n)',
-              reason: 'By the distributive law and the exponent bijection from Step 1, every divisor power $d^k$ appears once in the expansion.',
+              math: '\\prod_{i=1}^r \\left(\\sum_{a_i = 0}^{e_i} p_i^{k a_i}\\right) = \\sum_{a_1 = 0}^{e_1} \\cdots \\sum_{a_r = 0}^{e_r} \\left(p_1^{a_1} \\cdots p_r^{a_r}\\right)^k = \\sigma_k(n)',
+              reason: 'By the distributive law and the exponent bijection from Step 1, the $k$-th power of every positive divisor appears once in the expansion.',
             },
             {
               math: 'p_i^k \\ne 1 \\implies \\sum_{a_i = 0}^{e_i} (p_i^k)^{a_i} = \\frac{p_i^{k(e_i + 1)} - 1}{p_i^k - 1}; \\qquad k = 1 \\implies \\sigma(n) = \\prod_{i=1}^r \\frac{p_i^{e_i + 1} - 1}{p_i - 1}',
-              reason: 'Applying the finite geometric sum $1 + x + \\cdots + x^e = (x^{e+1} - 1)/(x - 1)$ at $x = p_i^k$ proves parts (2) and (3).',
+              reason: 'Since $(p_i^k - 1)\\sum_{a_i = 0}^{e_i} (p_i^k)^{a_i} = p_i^{k(e_i + 1)} - 1$ telescopes for $p_i^k \\ne 1$, dividing by $p_i^k - 1$ proves parts (2) and (3).',
               highlight: true,
             },
           ],
@@ -314,7 +314,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: '\\tau(n) \\text{ is odd}', tone: 'gold' },
             { type: 'connector', text: '⇔', tone: 'accent' },
-            { type: 'pill', math: 'n = m^2 \\; (\\text{perfect square})', tone: 'blue' },
+            { type: 'pill', math: 'n \\text{ is a perfect square}', tone: 'blue' },
           ],
         },
         {
@@ -375,31 +375,31 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'blue',
       steps: [
         {
-          heading: '1. Establish the involution $\\iota(d) = n/d$ and prove $\\prod_{d \\mid n} d = n^{\\tau(n)/2}$',
-          whyMove: 'Multiply the divisor product $P$ by its reversed copy under $d \\mapsto n/d$ so every factor simplifies to $n$.',
+          heading: '1. Establish the involution $d \\mapsto n/d$ and prove $\\prod_{d \\mid n} d = n^{\\tau(n)/2}$',
+          whyMove: 'Multiply the divisor product $\\prod_{d \\mid n} d$ by its reversed copy under $d \\mapsto n/d$ so every factor simplifies to $n$.',
           lines: [
             {
-              math: '\\iota : D(n) \\to D(n), \\quad \\iota(d) := \\frac{n}{d} \\implies \\iota(\\iota(d)) = d \\quad \\text{and} \\quad \\iota(d) = d \\iff d^2 = n',
-              reason: 'The map $d \\mapsto n/d$ is a bijection on $D(n)$ whose sole possible fixed point is $d = \\sqrt{n}$.',
+              math: 'd \\longmapsto \\frac{n}{d} \\text{ bijects positive divisors of } n \\text{ onto themselves}, \\qquad \\frac{n}{d} = d \\iff d^2 = n',
+              reason: 'Applying $d \\mapsto n/d$ twice returns $d$, so it is an involution whose sole possible fixed point is $d = \\sqrt{n}$.',
             },
             {
-              math: 'P := \\prod_{d \\mid n} d \\implies P^2 = \\left(\\prod_{d \\mid n} d\\right)\\left(\\prod_{d \\mid n} \\frac{n}{d}\\right) = \\prod_{d \\mid n} n = n^{\\tau(n)} \\implies P = n^{\\tau(n)/2}',
-              reason: 'Taking the positive square root of $P^2 = n^{\\tau(n)}$ proves part (1) for every $n \\ge 1$.',
+              math: '\\left(\\prod_{d \\mid n} d\\right)^2 = \\left(\\prod_{d \\mid n} d\\right)\\left(\\prod_{d \\mid n} \\frac{n}{d}\\right) = \\prod_{d \\mid n} n = n^{\\tau(n)} \\implies \\prod_{d \\mid n} d = n^{\\tau(n)/2}',
+              reason: 'Taking the positive square root of $\\left(\\prod_{d \\mid n} d\\right)^2 = n^{\\tau(n)}$ proves part (1) for every $n \\ge 1$.',
               highlight: true,
             },
           ],
         },
         {
           heading: '2. Prove $\\tau(n)$ is odd $\\iff n$ is a perfect square, and evaluate $\\sum_{d \\mid n} 1/d$',
-          whyMove: 'Count orbits of $\\iota$ (size $2$ for non-fixed divisors, size $1$ for $\\sqrt{n}$) and apply the same bijection to the reciprocal sum.',
+          whyMove: 'Count orbits of $d \\mapsto n/d$ (size $2$ for non-fixed divisors, size $1$ for $\\sqrt{n}$) and apply the same bijection to the reciprocal sum.',
           lines: [
             {
-              math: '\\text{Non-fixed divisors pair up in twos} \\implies \\tau(n) \\equiv |\\{d \\in D(n) : d^2 = n\\}| \\pmod{2}',
-              reason: 'There is one fixed point ($d = \\sqrt{n}$) if $n = m^2$ and none otherwise, proving part (2) (matching Thm 6.2(1): every $e_i + 1$ odd $\\iff$ every $e_i$ even).',
+              math: '\\text{Non-fixed divisors pair up in twos} \\implies \\tau(n) \\equiv \\bigl|\\{d \\mid n : d^2 = n\\}\\bigr| \\pmod{2}',
+              reason: 'There is one fixed point ($d = \\sqrt{n}$) if $n$ is a perfect square and none otherwise, proving part (2) (matching Thm 6.2(1): every prime exponent of $n$ is even).',
             },
             {
               math: '\\sum_{d \\mid n} \\frac{1}{d} = \\frac{1}{n} \\sum_{d \\mid n} \\frac{n}{d} = \\frac{1}{n} \\sum_{d\' \\mid n} d\' = \\frac{\\sigma(n)}{n}',
-              reason: 'Setting $d\' = n/d$ bijects $D(n)$ onto itself and proves part (3) immediately.',
+              reason: 'Setting $d\' = n/d$ permutes all positive divisors of $n$ and proves part (3) immediately.',
               highlight: true,
             },
           ],
@@ -409,11 +409,11 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Because every complementary pair $\\{d, n/d\\}$ places one element strictly below $\\sqrt{n}$, counting integers in $[1, \\sqrt{n})$ bounds $\\tau(n)$ immediately.',
           lines: [
             {
-              math: 'n = m^2 \\implies |\\{d \\mid n : d < m\\}| \\le m - 1 \\implies \\tau(n) \\le 2(m - 1) + 1 = 2\\sqrt{n} - 1 < 2\\sqrt{n}',
-              reason: 'At most $m - 1$ positive integers lie strictly below $m = \\sqrt{n}$, and adding the midpoint $m$ gives $\\tau(n) \\le 2\\sqrt{n} - 1$.',
+              math: '\\sqrt{n} \\in \\mathbb{N} \\implies \\bigl|\\{d \\mid n : d < \\sqrt{n}\\}\\bigr| \\le \\sqrt{n} - 1 \\implies \\tau(n) \\le 2(\\sqrt{n} - 1) + 1 = 2\\sqrt{n} - 1 < 2\\sqrt{n}',
+              reason: 'When $n$ is a perfect square, at most $\\sqrt{n} - 1$ positive integers lie strictly below $\\sqrt{n}$, and adding the midpoint $\\sqrt{n}$ gives $\\tau(n) \\le 2\\sqrt{n} - 1$.',
             },
             {
-              math: 'n \\ne m^2 \\implies |\\{d \\mid n : d < \\sqrt{n}\\}| \\le \\lfloor\\sqrt{n}\\rfloor < \\sqrt{n} \\implies \\tau(n) \\le 2\\lfloor\\sqrt{n}\\rfloor < 2\\sqrt{n}',
+              math: '\\sqrt{n} \\notin \\mathbb{N} \\implies \\bigl|\\{d \\mid n : d < \\sqrt{n}\\}\\bigr| \\le \\lfloor\\sqrt{n}\\rfloor < \\sqrt{n} \\implies \\tau(n) \\le 2\\lfloor\\sqrt{n}\\rfloor < 2\\sqrt{n}',
               reason: 'When $n$ is not a square, $\\sqrt{n}$ is not an integer so $\\lfloor\\sqrt{n}\\rfloor < \\sqrt{n}$, proving strict inequality $\\tau(n) < 2\\sqrt{n}$ for every $n \\ge 1$.',
               highlight: true,
             },
@@ -425,8 +425,8 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       {
         id: 'q1-thm63-sharp',
         label: 'When is $\\tau(n) \\le 2\\sqrt{n} - 1$ tight?',
-        prompt: 'For which perfect squares $n = m^2$ does equality $\\tau(n) = 2\\sqrt{n} - 1$ actually hold?',
-        answer: 'Equality requires every integer $1, 2, \\dots, m - 1$ to divide $m^2$. That holds at $m = 1$ ($n = 1, \\tau = 1$) and $m = 2$ ($n = 4, \\tau = 3$), whereas $m = 3$ ($n = 9$: $2 \\nmid 9$) already drops to $\\tau(9) = 3 < 5$. Thus equality $\\tau(n) = 2\\sqrt{n} - 1$ holds only at $n = 1$ and $n = 4$.',
+        prompt: 'For which perfect squares $n$ does equality $\\tau(n) = 2\\sqrt{n} - 1$ actually hold?',
+        answer: 'Equality requires every integer $1, 2, \\dots, \\sqrt{n} - 1$ to divide $n$. That holds at $\\sqrt{n} = 1$ ($n = 1, \\tau = 1$) and $\\sqrt{n} = 2$ ($n = 4, \\tau = 3$), whereas $\\sqrt{n} = 3$ ($n = 9$: $2 \\nmid 9$) already drops to $\\tau(9) = 3 < 5$. Thus equality $\\tau(n) = 2\\sqrt{n} - 1$ holds only at $n = 1$ and $n = 4$.',
       },
     ],
     thinkPrompt: {
@@ -438,7 +438,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '6/def-6.4': {
     intuition: {
       kind: 'key-tip',
-      text: 'Comparing the abundancy index $\\sigma(n)/n$ against $2$ splits all positive integers into three regimes: deficient ($< 2$), perfect ($= 2$), and abundant ($> 2$). Every prime power is deficient, while $2^{p-1}$ sits just below $2$ with $\\sigma(2^{p-1})/2^{p-1} = (2^p - 1)/2^{p-1}$, linking perfect numbers directly to Mersenne numbers $M_n = 2^n - 1$ alongside the sister family of Fermat numbers $F_n = 2^{2^n} + 1$.',
+      text: 'Comparing the abundancy index $\\sigma(n)/n$ against $2$ splits all positive integers into three regimes: deficient ($< 2$), perfect ($= 2$), and abundant ($> 2$). Every prime power is deficient, while $2^{n-1}$ sits just below $2$ with $\\sigma(2^{n-1})/2^{n-1} = (2^n - 1)/2^{n-1}$, linking perfect numbers directly to Mersenne numbers $M_n = 2^n - 1$ alongside the sister family of Fermat numbers $F_n = 2^{2^n} + 1$.',
     },
     statementFlow: {
       label: 'Classification & Special Families:',
@@ -532,15 +532,15 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Show that any proper multiple $mn$ ($m > 1$) of a perfect or abundant number $n$ is abundant',
-          whyMove: 'Scale every divisor $d \\mid n$ by $m$ to collect $m\\sigma(n)$ inside $\\sigma(mn)$, and notice the extra divisor $1$ is missed.',
+          whyMove: 'Scale every positive divisor of $n$ by $m$ to collect $m\\sigma(n)$ inside $\\sigma(mn)$, and notice the extra divisor $1$ is missed.',
           lines: [
             {
-              math: 'd \\mid n \\implies md \\mid mn \\quad \\text{and} \\quad 1 \\notin \\{md : d \\mid n\\} \\; (m > 1)',
-              reason: 'Every scaled divisor $md$ is at least $m \\ge 2$, so $1$ is a genuine additional divisor of $mn$.',
+              math: 'm > 1 \\implies \\text{scaling every positive divisor of } n \\text{ by } m \\text{ yields distinct divisors of } mn \\text{ that are all } \\ge m > 1',
+              reason: 'Every scaled divisor is a multiple of $m$ and hence at least $m \\ge 2$, leaving $1$ as a genuine additional divisor of $mn$.',
             },
             {
-              math: '\\sigma(mn) \\ge 1 + \\sum_{d \\mid n} md = 1 + m\\sigma(n) \\ge 1 + 2mn > 2mn',
-              reason: 'Whenever $\\sigma(n) \\ge 2n$, strict inequality $\\sigma(mn) > 2mn$ forces $mn$ to be abundant.',
+              math: '\\sigma(mn) \\ge 1 + m\\sigma(n) \\ge 1 + 2mn > 2mn',
+              reason: 'Summing $1$ together with the scaled divisors (whose sum is $m\\sigma(n)$) gives strict inequality $\\sigma(mn) > 2mn$ whenever $\\sigma(n) \\ge 2n$, forcing $mn$ to be abundant.',
               highlight: true,
             },
           ],
@@ -564,7 +564,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '6/thm-6.19': {
     intuition: {
       kind: 'basic',
-      text: 'For an odd perfect number $n$, the equation $\\sigma(n) = 2n$ fixes the exact $2$-adic valuation $v_2(\\sigma(n)) = v_2(2n) = 1$: $\\sigma(n)$ is divisible by $2$ once, never by $4$. Because $\\sigma(q^e)$ is odd precisely when $e$ is even, that single factor of $2$ can come from one prime power $p^\\alpha \\parallel n$ only, forcing every other exponent to be even and locking both $p$ and $\\alpha$ to $1 \\pmod{4}$.',
+      text: 'For an odd perfect number $n$, the equation $\\sigma(n) = 2n$ shows that $2$ divides $\\sigma(n)$ once, never $4$ ($2 \\parallel \\sigma(n)$). Because the divisor sum of an odd prime power is odd precisely when its exponent is even, that single factor of $2$ can come from one prime power $p^\\alpha \\parallel n$ only, forcing every other prime exponent to be even (forming $m^2$) and locking both $p$ and $\\alpha$ to $1 \\pmod{4}$.',
     },
     statementFlow: {
       label: 'Euler’s Odd Perfect Form:',
@@ -636,21 +636,21 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     },
     proof: {
-      eyebrow: '2-Adic Valuation Accounting (Thm 2.13) + Prime-Power Formula (Thm 6.2)',
+      eyebrow: 'Exact 2-Divisibility Accounting (Thm 2.13) + Prime-Power Formula (Thm 6.2)',
       title: 'Proof of Euler’s Odd Perfect Number Structure Theorem',
       tone: 'violet',
       steps: [
         {
-          heading: '1. Pin the exact $2$-adic valuation $v_2(\\sigma(n)) = 1$',
-          whyMove: 'Apply $v_2$ to both sides of $\\sigma(n) = 2n$ so the product formula for $\\sigma(n)$ becomes a sum of nonnegative integers equaling $1$.',
+          heading: '1. Pin exact $2$-divisibility $2 \\parallel \\sigma(n)$',
+          whyMove: 'Compare powers of $2$ on both sides of $\\sigma(n) = 2n$ so the product formula for $\\sigma(n)$ leaves room for only a single even factor.',
           lines: [
             {
-              math: 'n = \\prod_{i=1}^r q_i^{e_i} \\text{ odd}, \\quad \\sigma(n) = 2n \\implies n > 1 \\;\\land\\; v_2(\\sigma(n)) = v_2(2n) = 1',
-              reason: 'Since $\\sigma(1) = 1 \\ne 2$ and $n$ is odd ($v_2(n) = 0$), $2n$ has exact $2$-adic valuation $1$.',
+              math: 'n \\text{ odd}, \\quad \\sigma(n) = 2n \\implies n > 1 \\;\\land\\; \\sigma(n) = 2n \\equiv 2 \\pmod{4} \\quad (2 \\parallel \\sigma(n))',
+              reason: 'Since $\\sigma(1) = 1 \\ne 2$ and $n$ is odd, $2$ divides $2n$ once and $4 \\nmid 2n$.',
             },
             {
-              math: '\\sum_{i=1}^r v_2\\bigl(\\sigma(q_i^{e_i})\\bigr) = 1 \\implies \\exists!\\, p^\\alpha \\parallel n:\\; v_2(\\sigma(p^\\alpha)) = 1,\\quad \\forall\\, q_j \\ne p:\\; v_2(\\sigma(q_j^{e_j})) = 0',
-              reason: 'A sum of nonnegative integers equals $1$ only when one summand is $1$ and all others are $0$ (Thm 2.13, Thm 6.2).',
+              math: '\\sigma(n) = \\prod_{q^e \\parallel n} \\sigma(q^e) \\equiv 2 \\pmod{4} \\implies \\exists!\\, p^\\alpha \\parallel n:\\; 2 \\parallel \\sigma(p^\\alpha),\\quad \\forall\\, q^e \\parallel n \\;(q \\ne p):\\; 2 \\nmid \\sigma(q^e)',
+              reason: 'A product of integers is divisible by $2$ but not by $4$ only when one factor is congruent to $2 \\pmod{4}$ and all other factors are odd (Thm 6.2).',
               highlight: true,
             },
           ],
@@ -660,12 +660,12 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Reduce $\\sigma(q^e) = 1 + q + \\cdots + q^e$ modulo $2$ so each summand becomes $1$, tying the parity of $\\sigma(q^e)$ directly to $e + 1$.',
           lines: [
             {
-              math: 'q \\text{ odd} \\implies \\sigma(q^e) = \\sum_{t=0}^e q^t \\equiv \\sum_{t=0}^e 1 = e + 1 \\pmod{2}',
-              reason: 'Every power of an odd prime is odd, so $\\sigma(q^e)$ has the same parity as the count $e + 1$ of terms.',
+              math: 'q \\text{ odd} \\implies \\sigma(q^e) = 1 + q + q^2 + \\cdots + q^e \\equiv 1 + 1 + \\cdots + 1 = e + 1 \\pmod{2}',
+              reason: 'Every power of an odd prime is odd, so $\\sigma(q^e)$ has the same parity as its count $e + 1$ of terms.',
             },
             {
-              math: 'v_2(\\sigma(q_j^{e_j})) = 0 \\iff 2 \\mid e_j, \\qquad v_2(\\sigma(p^\\alpha)) = 1 \\implies 2 \\nmid \\alpha \\implies n = p^\\alpha m^2 \\; (p \\nmid m)',
-              reason: 'Every prime $q_j \\ne p$ has an even exponent, grouping into a square $m^2$ coprime to $p$, while $\\alpha$ is odd.',
+              math: '2 \\nmid \\sigma(q^e) \\iff 2 \\mid e, \\qquad 2 \\parallel \\sigma(p^\\alpha) \\implies 2 \\nmid \\alpha \\implies n = p^\\alpha m^2 \\; (p \\nmid m)',
+              reason: 'Every prime $q \\ne p$ dividing $n$ carries an even exponent, grouping into a square $m^2$ coprime to $p$, while $\\alpha$ is odd.',
               highlight: true,
             },
           ],
@@ -675,16 +675,16 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Factor $(1 + p)$ out of $\\sigma(p^\\alpha)$ for odd $\\alpha$ to forbid $p \\equiv 3 \\pmod{4}$, then reduce $\\sigma(p^\\alpha)$ modulo $4$ with $p \\equiv 1 \\pmod{4}$.',
           lines: [
             {
-              math: '\\alpha = 2t + 1 \\implies \\sigma(p^\\alpha) = (1 + p)\\bigl(1 + p^2 + \\cdots + p^{2t}\\bigr)',
-              reason: 'Pairing consecutive terms $(1 + p) + p^2(1 + p) + \\cdots + p^{2t}(1 + p)$ extracts the factor $1 + p$.',
+              math: '\\alpha \\text{ odd} \\implies \\sigma(p^\\alpha) = (1 + p)\\bigl(1 + p^2 + \\cdots + p^{\\alpha - 1}\\bigr)',
+              reason: 'Pairing consecutive terms $(1 + p) + p^2(1 + p) + \\cdots + p^{\\alpha - 1}(1 + p)$ extracts the factor $1 + p$.',
             },
             {
-              math: 'p \\equiv 3 \\pmod{4} \\implies 4 \\mid (1 + p) \\mid \\sigma(p^\\alpha) \\implies v_2(\\sigma(p^\\alpha)) \\ge 2 \\;(\\text{contradiction}) \\implies p \\equiv 1 \\pmod{4}',
-              reason: 'Since $p$ is odd and $v_2(\\sigma(p^\\alpha)) = 1$, $4$ cannot divide $1 + p$, forcing $p \\equiv 1 \\pmod{4}$.',
+              math: 'p \\equiv 3 \\pmod{4} \\implies 4 \\mid (1 + p) \\mid \\sigma(p^\\alpha) \\;(\\text{contradicts } 2 \\parallel \\sigma(p^\\alpha)) \\implies p \\equiv 1 \\pmod{4}',
+              reason: 'Since $p$ is odd and $4 \\nmid \\sigma(p^\\alpha)$, $4$ cannot divide $1 + p$, forcing $p \\equiv 1 \\pmod{4}$.',
             },
             {
-              math: 'p \\equiv 1 \\pmod{4} \\implies \\sigma(p^\\alpha) = \\sum_{j=0}^\\alpha p^j \\equiv \\alpha + 1 \\pmod{4}; \\quad \\sigma(p^\\alpha) \\equiv 2 \\pmod{4} \\implies \\alpha \\equiv 1 \\pmod{4}',
-              reason: 'With $v_2(\\sigma(p^\\alpha)) = 1$ giving $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$, we obtain $\\alpha + 1 \\equiv 2 \\pmod{4}$, so $\\alpha \\equiv 1 \\pmod{4}$.',
+              math: 'p \\equiv 1 \\pmod{4} \\implies \\sigma(p^\\alpha) = 1 + p + \\cdots + p^\\alpha \\equiv \\alpha + 1 \\pmod{4}; \\quad \\sigma(p^\\alpha) \\equiv 2 \\pmod{4} \\implies \\alpha \\equiv 1 \\pmod{4}',
+              reason: 'With $2 \\parallel \\sigma(p^\\alpha)$ giving $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$, we obtain $\\alpha + 1 \\equiv 2 \\pmod{4}$, so $\\alpha \\equiv 1 \\pmod{4}$.',
               highlight: true,
             },
           ],
@@ -696,12 +696,12 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-thm619-nmod4',
         label: 'Check the global residue:',
         prompt: 'Why does Euler’s structure $n = p^\\alpha m^2$ ($p \\equiv \\alpha \\equiv 1 \\pmod{4}$, $m$ odd) immediately imply $n \\equiv 1 \\pmod{4}$?',
-        answer: 'Since $m$ is odd, $m^2 \\equiv 1 \\pmod{4}$ (in fact $m^2 \\equiv 1 \\pmod{8}$). Combined with $p \\equiv 1 \\pmod{4}$, we get $n = p^\\alpha m^2 \\equiv 1^\\alpha \\cdot 1 = 1 \\pmod{4}$. Thus no integer of the form $4k + 3$ can be an odd perfect number.',
+        answer: 'Since $m$ is odd, $m^2 \\equiv 1 \\pmod{4}$ (in fact $m^2 \\equiv 1 \\pmod{8}$). Combined with $p \\equiv 1 \\pmod{4}$, we get $n = p^\\alpha m^2 \\equiv 1^\\alpha \\cdot 1 = 1 \\pmod{4}$. Thus no integer congruent to $3 \\pmod{4}$ can be an odd perfect number.',
       },
     ],
     thinkPrompt: {
       question: 'Think: do the primes $q \\mid m$ in the square part $m^2$ also have to satisfy $q \\equiv 1 \\pmod{4}$?',
-      answer: 'No. Any odd prime $q \\equiv 3 \\pmod{4}$ is completely compatible with $v_2(\\sigma(q^{2b})) = 0$ because $\\sigma(q^{2b}) = 1 + q + \\cdots + q^{2b}$ has an odd number $2b + 1$ of odd terms and is therefore odd regardless of $q \\bmod 4$. Euler’s $1 \\pmod{4}$ lock restricts only the special prime $p$.',
+      answer: 'No. Any odd prime $q \\equiv 3 \\pmod{4}$ with an even exponent $e$ is completely compatible with odd $\\sigma(q^e)$ because $\\sigma(q^e) = 1 + q + \\cdots + q^e$ has an odd number $e + 1$ of odd terms and is therefore odd regardless of $q \\bmod 4$. Euler’s $1 \\pmod{4}$ lock restricts only the special prime $p$.',
     },
   },
 
@@ -786,13 +786,13 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     },
     proof: {
-      eyebrow: 'Geometric Factorization + Lem 1.17 + FLT (Thm 5.1) + Bézout (Thm 1.7)',
+      eyebrow: 'Geometric Factorization + Lem 1.17 + FLT (Thm 5.1)',
       title: 'Proof of the Three Mersenne Constraints',
       tone: 'blue',
       steps: [
         {
           heading: '1. Factor $M_{ab}$ for composite exponents and apply Lemma 1.17 for $\\gcd(M_a, M_b)$',
-          whyMove: 'Treat $2^{ab} - 1$ as $x^b - 1$ with $x = 2^a$ so a nontrivial factor splits off immediately whenever $a, b > 1$.',
+          whyMove: 'Treat $2^{ab} - 1$ as $(2^a)^b - 1$ so a nontrivial factor splits off immediately whenever $a, b > 1$.',
           lines: [
             {
               math: 'n = ab \\; (a, b > 1) \\implies 2^{ab} - 1 = (2^a - 1)\\bigl(2^{a(b-1)} + 2^{a(b-2)} + \\cdots + 1\\bigr)',
@@ -800,25 +800,25 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\gcd(2^a - 1,\\; 2^b - 1) = 2^{\\gcd(a, b)} - 1 = M_{\\gcd(a, b)}',
-              reason: 'This is the $m = 2$ specialization of the index Euclidean descent identity in Lemma 1.17.',
+              reason: 'This is the base-$2$ specialization of the index Euclidean descent identity in Lemma 1.17.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '2. Pin $q \\equiv 1 \\pmod{2p}$ using Fermat’s Little Theorem and Bézout’s Identity',
-          whyMove: 'Combine $2^p \\equiv 1$ and $2^{q-1} \\equiv 1 \\pmod{q}$ via Bézout so $2^{\\gcd(p, q-1)} \\equiv 1 \\pmod{q}$, forcing $p \\mid (q - 1)$.',
+          heading: '2. Pin $q \\equiv 1 \\pmod{2p}$ using Fermat’s Little Theorem and Part (2)',
+          whyMove: 'Combine $q \\mid (2^p - 1)$ and $q \\mid (2^{q-1} - 1)$ via Part (2) so $q$ divides $2^{\\gcd(p, q - 1)} - 1$, forcing $p \\mid (q - 1)$.',
           lines: [
             {
-              math: 'q \\mid (2^p - 1) \\implies q \\text{ odd prime},\\; 2^p \\equiv 1 \\pmod{q},\\; \\text{and } 2^{q-1} \\equiv 1 \\pmod{q}',
-              reason: 'Since $M_p$ is odd, $q \\ge 3$ is coprime to $2$, so Theorem 5.1(a) gives $2^{q-1} \\equiv 1 \\pmod{q}$.',
+              math: 'q \\mid (2^p - 1) \\implies q \\text{ odd prime},\\; q \\mid (2^p - 1),\\; \\text{and } q \\mid (2^{q-1} - 1)',
+              reason: 'Since $M_p$ is odd, $q \\ge 3$ is coprime to $2$, so Fermat’s Little Theorem (Thm 5.1(a)) gives $2^{q-1} \\equiv 1 \\pmod{q}$.',
             },
             {
-              math: 'd := \\gcd(p, q - 1) = px + (q - 1)y \\implies 2^d \\equiv (2^p)^x (2^{q-1})^y \\equiv 1 \\pmod{q}',
-              reason: 'Because $2$ is invertible modulo $q$, negative exponents in Bézout’s combination (Thm 1.7) are well defined modulo $q$.',
+              math: 'q \\mid \\gcd(2^p - 1,\\; 2^{q-1} - 1) = 2^{\\gcd(p, q - 1)} - 1',
+              reason: 'Applying the exponent GCD law from Part (2) at $a = p$ and $b = q - 1$ compresses both divisibilities into one.',
             },
             {
-              math: '2^1 \\not\\equiv 1 \\pmod{q} \\;\\land\\; d \\mid p \\implies d = p \\implies p \\mid (q - 1) \\;\\land\\; 2 \\mid (q - 1) \\implies 2p \\mid (q - 1)',
+              math: 'q \\nmid (2^1 - 1) \\;\\land\\; \\gcd(p, q - 1) \\mid p \\implies \\gcd(p, q - 1) = p \\implies p \\mid (q - 1) \\;\\land\\; 2 \\mid (q - 1) \\implies 2p \\mid (q - 1)',
               reason: 'Since $p$ is an odd prime and $q - 1$ is even, $\\gcd(2, p) = 1$ merges $2 \\mid (q - 1)$ and $p \\mid (q - 1)$ into $q \\equiv 1 \\pmod{2p}$.',
               highlight: true,
             },
@@ -830,7 +830,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: 'p \\text{ odd} \\implies \\frac{p + 1}{2} \\in \\mathbb{N} \\quad \\text{and} \\quad \\bigl(2^{(p + 1)/2}\\bigr)^2 = 2^{p + 1} = 2 \\cdot 2^p \\equiv 2 \\pmod{q}',
-              reason: 'Thus the congruence $x^2 \\equiv 2 \\pmod{q}$ is solvable with explicit root $x = 2^{(p + 1)/2}$.',
+              reason: 'Thus $2$ is a square modulo $q$ with explicit square root $2^{(p + 1)/2}$.',
             },
             {
               math: '\\left(\\frac{2}{q}\\right) = 1 \\xrightarrow{\\text{Thm 9.14 (Ch. 9)}} q \\equiv \\pm 1 \\pmod{8}',
@@ -858,7 +858,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '6/thm-6.7': {
     intuition: {
       kind: 'basic',
-      text: 'Prepending the harmless factor $1 = 2 - 1$ turns the product $F_0 F_1 \\cdots F_{n-1}$ into a chain reaction of difference-of-squares identities $(x - 1)(x + 1) = x^2 - 1$ that telescopes straight to $F_n - 2$. That gap of $2$ between odd numbers makes all Fermat numbers pairwise coprime, while for $n \\ge 2$ an explicit square root of $2$ modulo $p \\mid F_n$ upgrades Euler’s divisor filter to $p \\equiv 1 \\pmod{2^{n+2}}$.',
+      text: 'Prepending the harmless factor $1 = 2 - 1$ turns the product $F_0 F_1 \\cdots F_{n-1}$ into a chain reaction of difference-of-squares steps $(2^{2^k} - 1)(2^{2^k} + 1) = 2^{2^{k+1}} - 1$ that telescopes straight to $F_n - 2$. That gap of $2$ between odd numbers makes all Fermat numbers pairwise coprime, while for $n \\ge 2$ an explicit square root of $2$ modulo $p \\mid F_n$ upgrades Euler’s divisor filter to $p \\equiv 1 \\pmod{2^{n+2}}$.',
     },
     statementFlow: {
       label: 'Three Fermat Laws:',
@@ -942,14 +942,14 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Telescope $\\prod_{k=0}^{n-1} F_k = F_n - 2$ and deduce pairwise coprimality',
-          whyMove: 'Insert $1 = 2^{2^0} - 1$ at the front of the product so $(x - 1)(x + 1) = x^2 - 1$ cascades through all $n$ factors.',
+          whyMove: 'Insert $1 = 2^{2^0} - 1$ at the front of the product so $(2^{2^k} - 1)(2^{2^k} + 1) = 2^{2^{k+1}} - 1$ cascades through all $n$ factors.',
           lines: [
             {
               math: '\\prod_{k=0}^{n-1} F_k = (2 - 1)(2 + 1)(2^2 + 1)\\cdots(2^{2^{n-1}} + 1) = 2^{2^n} - 1 = F_n - 2',
-              reason: 'Inductively, $(2^{2^j} - 1)(2^{2^j} + 1) = 2^{2^{j+1}} - 1$ advances $j$ from $0$ to $n - 1$, proving part (1).',
+              reason: 'Inductively, $(2^{2^k} - 1)(2^{2^k} + 1) = 2^{2^{k+1}} - 1$ advances $k$ from $0$ to $n - 1$, proving part (1).',
             },
             {
-              math: 'd := \\gcd(F_m, F_n) \\; (m < n) \\implies d \\mid F_m \\mid (F_n - 2) \\;\\land\\; d \\mid F_n \\implies d \\mid 2 \\implies d = 1',
+              math: 'm < n \\implies \\gcd(F_m, F_n) \\mid F_m \\mid (F_n - 2) \\;\\land\\; \\gcd(F_m, F_n) \\mid F_n \\implies \\gcd(F_m, F_n) \\mid 2 \\implies \\gcd(F_m, F_n) = 1',
               reason: 'Since every $F_k = 2^{2^k} + 1$ is odd, the lone odd positive divisor of $2$ is $1$, proving part (2) (and Pólya’s infinitude of primes).',
               highlight: true,
             },
@@ -957,34 +957,34 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Pin the multiplicative order of $2$ modulo $p \\mid F_n$ to $2^{n+1}$',
-          whyMove: 'Square $2^{2^n} \\equiv -1 \\pmod{p}$ to reach $1$, then combine with Fermat’s Little Theorem via Bézout so $2^{n+1} \\mid (p - 1)$.',
+          whyMove: 'Square $2^{2^n} \\equiv -1 \\pmod{p}$ to reach $1$, then combine with Fermat’s Little Theorem via Lemma 6.6(2) so $2^{n+1} \\mid (p - 1)$.',
           lines: [
             {
               math: 'p \\mid (2^{2^n} + 1) \\implies p \\text{ odd},\\; 2^{2^n} \\equiv -1 \\not\\equiv 1 \\pmod{p},\\; 2^{2^{n+1}} \\equiv 1 \\pmod{p}',
               reason: 'Because $p$ is odd, $-1 \\not\\equiv 1 \\pmod{p}$ while squaring yields $2^{2^{n+1}} \\equiv (-1)^2 = 1 \\pmod{p}$.',
             },
             {
-              math: 'd := \\gcd(2^{n+1}, p - 1) \\xrightarrow{\\text{Thm 5.1, Thm 1.7}} 2^d \\equiv 1 \\pmod{p} \\implies d = 2^{n+1} \\mid (p - 1)',
-              reason: 'Every proper divisor of $2^{n+1}$ divides $2^n$, where $2^{2^n} \\equiv -1 \\pmod{p}$, forcing $d = 2^{n+1}$ (so $2^{n+1} \\mid (p - 1)$).',
+              math: 'p \\mid \\gcd(2^{2^{n+1}} - 1,\\; 2^{p - 1} - 1) \\xrightarrow{\\text{Thm 5.1, Lem 6.6(2)}} 2^{\\gcd(2^{n+1},\\, p - 1)} \\equiv 1 \\pmod{p} \\implies 2^{n+1} \\mid (p - 1)',
+              reason: 'Every proper divisor of $2^{n+1}$ divides $2^n$, where $2^{2^n} \\equiv -1 \\pmod{p}$, forcing $\\gcd(2^{n+1}, p - 1) = 2^{n+1}$ (so $2^{n+1} \\mid (p - 1)$).',
               highlight: true,
             },
           ],
         },
         {
           heading: '3. Construct an elementary square root of $2 \\pmod{p}$ for $n \\ge 2$ to gain one more factor of $2$',
-          whyMove: 'Set $a = 2^{2^{n-2}}$ (using $n \\ge 2$ so $a^4 = 2^{2^n} \\equiv -1$) and square $u = a(a^2 - 1)$ to obtain $u^2 \\equiv 2 \\pmod{p}$ without Quadratic Reciprocity.',
+          whyMove: 'Set $a = 2^{2^{n-2}}$ (using $n \\ge 2$ so $a^4 = 2^{2^n} \\equiv -1$) and square $a(a^2 - 1)$ to obtain $2 \\pmod{p}$ without Quadratic Reciprocity.',
           lines: [
             {
               math: 'n \\ge 2 \\implies a := 2^{2^{n-2}} \\in \\mathbb{N},\\; a^4 = 2^{2^n} \\equiv -1 \\pmod{p}',
               reason: 'The hypothesis $n \\ge 2$ ensures $2^{n-2} \\ge 1$ is an integer, giving a fourth root of $-1$ modulo $p$.',
             },
             {
-              math: 'u := a(a^2 - 1) \\implies u^2 = a^2(a^4 - 2a^2 + 1) \\equiv a^2(-1 - 2a^2 + 1) = -2a^4 \\equiv 2 \\pmod{p}',
-              reason: 'Substituting $a^4 \\equiv -1$ cancels $-1 + 1$ and turns $-2a^4$ into $+2$, also ensuring $p \\nmid u$.',
+              math: '\\bigl(a(a^2 - 1)\\bigr)^2 = a^2(a^4 - 2a^2 + 1) \\equiv a^2(-1 - 2a^2 + 1) = -2a^4 \\equiv 2 \\pmod{p}',
+              reason: 'Substituting $a^4 \\equiv -1$ cancels $-1 + 1$ and turns $-2a^4$ into $+2$, also ensuring $p \\nmid a(a^2 - 1)$.',
             },
             {
-              math: '2^{(p - 1)/2} \\equiv (u^2)^{(p - 1)/2} = u^{p - 1} \\equiv 1 \\pmod{p} \\implies 2^{n+1} \\mid \\frac{p - 1}{2} \\implies 2^{n+2} \\mid (p - 1)',
-              reason: 'Combining $2^{(p-1)/2} \\equiv 1$ with $2^{2^n} \\equiv -1$ via Bézout forces $2^{n+1}$ to divide $(p - 1)/2$, proving $p \\equiv 1 \\pmod{2^{n+2}}$.',
+              math: '2^{(p - 1)/2} \\equiv \\bigl(a(a^2 - 1)\\bigr)^{p - 1} \\equiv 1 \\pmod{p} \\xrightarrow{\\text{Lem 6.6(2)}} 2^{n+1} \\mid \\frac{p - 1}{2} \\implies 2^{n+2} \\mid (p - 1)',
+              reason: 'Combining $2^{(p-1)/2} \\equiv 1$ with $2^{2^{n+1}} \\equiv 1$ via Lemma 6.6(2) (and $2^{2^n} \\equiv -1$) forces $2^{n+1}$ to divide $(p - 1)/2$, proving $p \\equiv 1 \\pmod{2^{n+2}}$.',
               highlight: true,
             },
           ],
@@ -996,7 +996,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-thm67-polyapf',
         label: 'Connect to Chapter 2:',
         prompt: 'How does Theorem 6.7(2) give a two-line proof that there are infinitely many primes?',
-        answer: 'Every Fermat number $F_n = 2^{2^n} + 1 \\ge 3$ has at least one prime divisor $q_n$ (Thm 2.7). Because $\\gcd(F_m, F_n) = 1$ for all $m < n$, the primes $q_0, q_1, q_2, \\dots$ are pairwise distinct, yielding an infinite sequence of primes.',
+        answer: 'Every Fermat number $F_n = 2^{2^n} + 1 \\ge 3$ has at least one prime divisor $p_n$ (Thm 2.7). Because $\\gcd(F_m, F_n) = 1$ for all $m < n$, the primes $p_0, p_1, p_2, \\dots$ are pairwise distinct, yielding an infinite sequence of primes.',
       },
     ],
     thinkPrompt: {
@@ -1120,8 +1120,8 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Reducing modulo $p \\mid F_n$ keeps $3^{(F_n - 1)/2} \\equiv -1 \\not\\equiv 0, 1 \\pmod{p}$, and squaring reaches $1$.',
             },
             {
-              math: 'd := \\gcd(2^{2^n}, p - 1) \\xrightarrow{\\text{Thm 5.1, Thm 1.7}} 3^d \\equiv 1 \\pmod{p} \\implies d = 2^{2^n} = F_n - 1 \\mid (p - 1)',
-              reason: 'Every proper divisor of $2^{2^n}$ divides $2^{2^n - 1}$, where $3^{2^{2^n - 1}} \\equiv -1 \\pmod{p}$, forcing $(F_n - 1) \\mid (p - 1)$.',
+              math: 'p \\mid \\gcd(3^{2^{2^n}} - 1,\\; 3^{p - 1} - 1) \\xrightarrow{\\text{Thm 5.1, Lem 1.17}} 3^{\\gcd(2^{2^n},\\, p - 1)} \\equiv 1 \\pmod{p} \\implies 2^{2^n} = F_n - 1 \\mid (p - 1)',
+              reason: 'Every proper divisor of $2^{2^n}$ divides $2^{2^n - 1}$, where $3^{2^{2^n - 1}} \\equiv -1 \\pmod{p}$, forcing $\\gcd(2^{2^n}, p - 1) = 2^{2^n}$ and $(F_n - 1) \\mid (p - 1)$.',
             },
             {
               math: '(F_n - 1) \\mid (p - 1) \\;\\land\\; p \\mid F_n \\implies F_n - 1 \\le p - 1 \\implies p = F_n \\text{ is prime}',
@@ -1194,7 +1194,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
-      caption: 'Every nonzero multiplicative function automatically satisfies $f(1) = 1$; proving $F(n) = G(n)$ for two multiplicative functions reduces to checking $F(p^e) = G(p^e)$ for prime powers.',
+      caption: 'Every nonzero multiplicative function automatically satisfies $f(1) = 1$; because $f(p_1^{e_1} \\cdots p_r^{e_r}) = \\prod_{i=1}^r f(p_i^{e_i})$, two multiplicative functions agree everywhere once they agree on every prime power $p^e$.',
     },
     visualLab: {
       kind: 'property-grid',
@@ -1290,8 +1290,8 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '3. Deduce prime-power uniqueness and the completely multiplicative specialization',
           lines: [
             {
-              math: 'F, G \\text{ mult.} \\implies \\Bigl(F(n) = G(n) \\;\\forall\\, n \\iff F(p^e) = G(p^e) \\;\\forall\\, p \\text{ prime},\\; e \\ge 1\\Bigr)',
-              reason: 'Since $F(1) = G(1) = 1$, matching on every prime power forces equal products across every factorization (Thm 2.7).',
+              math: 'f_1, f_2 \\text{ mult.} \\implies \\Bigl(f_1(n) = f_2(n) \\;\\forall\\, n \\iff f_1(p^e) = f_2(p^e) \\;\\forall\\, p \\text{ prime},\\; e \\ge 1\\Bigr)',
+              reason: 'Since $f_1(1) = f_2(1) = 1$, matching on every prime power forces equal products across every factorization (Thm 2.7).',
             },
             {
               math: 'f \\text{ comp. mult.} \\implies f(p^e) = f(p)f(p^{e-1}) = \\cdots = f(p)^e \\implies f(n) = \\prod_{i=1}^r f(p_i)^{e_i}',
@@ -1319,7 +1319,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '6/def-6.11': {
     intuition: {
       kind: 'basic',
-      text: 'Dirichlet convolution $(f * g)(n) = \\sum_{ab = n} f(a)g(b)$ pairs complementary factors $a$ and $b$ of $n$, exactly mimicking how coefficients multiply when two formal Dirichlet series $\\sum f(a)a^{-s}$ and $\\sum g(b)b^{-s}$ are multiplied together. Convolving with $\\mathbf{1}$ sums over all divisors, whereas convolving with $\\varepsilon$ leaves a function untouched.',
+      text: 'Dirichlet convolution $(f * g)(n) = \\sum_{ab = n} f(a)g(b)$ pairs complementary factors $a$ and $b$ of $n$, exactly mimicking how coefficients multiply when two formal Dirichlet series are multiplied together. Convolving with $\\mathbf{1}$ sums over all divisors, whereas convolving with $\\varepsilon$ leaves a function untouched.',
     },
     statementFlow: {
       label: 'Convolution & Building Blocks:',
@@ -1375,7 +1375,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     example: {
       heading: 'Contrast convolving $\\tau$ with $\\mathbf{1}$ versus convolving $\\tau$ with $\\varepsilon$ at $n = 12$:',
-      setupMath: 'n = 12, \\qquad D(12) = \\{1, 2, 3, 4, 6, 12\\}, \\qquad \\tau(d) = (1, 2, 2, 3, 4, 6)',
+      setupMath: 'n = 12 \\qquad (\\text{divisors } d \\in \\{1, 2, 3, 4, 6, 12\\},\\; \\tau(d) = 1, 2, 2, 3, 4, 6)',
       branches: [
         {
           pillMath: '(\\tau * \\mathbf{1})(12) = \\sum_{d \\mid 12} \\tau(d) = 1 + 2 + 2 + 3 + 4 + 6 = 18',
@@ -1460,10 +1460,10 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '6/def-6.13': {
     intuition: {
       kind: 'key-tip',
-      text: 'The Möbius function $\\mu(n)$ assigns inclusion–exclusion signs to squarefree products of primes: $+1$ for an even number of distinct primes, $-1$ for an odd number, and $0$ the instant any prime repeats. Inside any sum $\\sum_{d \\mid n} \\mu(d)g(d)$ with $g$ multiplicative, every non-squarefree divisor vanishes and the sum collapses to $\\prod_{p \\mid n}(1 - g(p))$.',
+      text: 'The Möbius function $\\mu(n)$ assigns inclusion-exclusion signs to squarefree products of primes: $+1$ for an even number of distinct primes, $-1$ for an odd number, and $0$ the instant any prime square $p^2$ divides $n$. Because $\\mu(p^e) = 0$ for every $e \\ge 2$, any Möbius-weighted divisor sum of a multiplicative function ignores repeated prime powers and depends only on the distinct primes $p \\mid n$.',
     },
     statementFlow: {
-      label: 'Definition & Truncation Law:',
+      label: 'Definition & Prime-Power Rule:',
       subtitle: 'mapping $\\mu : \\mathbb{N} \\to \\{-1, 0, 1\\}$ via squarefree prime counts',
       rows: [
         {
@@ -1488,10 +1488,12 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          badge: 'Product',
-          title: 'Squarefree Collapse ($g$ mult.)',
+          badge: 'Sqfree',
+          title: 'Squarefree Indicator',
           parts: [
-            { type: 'pill', math: '\\sum_{d \\mid n} \\mu(d)\\, g(d) = \\prod_{p \\mid n} \\bigl(1 - g(p)\\bigr)', tone: 'violet' },
+            { type: 'pill', math: '\\mu(n)^2 = 1', tone: 'violet' },
+            { type: 'connector', text: '⇔', tone: 'accent' },
+            { type: 'pill', math: 'n \\text{ is squarefree } (p^2 \\nmid n \\; \\forall\\, p)', tone: 'blue' },
           ],
         },
       ],
@@ -1578,11 +1580,11 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'A repeated prime in $m$ or $n$ remains repeated in $mn$, making both sides $0$.',
             },
             {
-              math: 'm = p_1 \\cdots p_r,\\; n = q_1 \\cdots q_s,\\; \\gcd(m, n) = 1 \\implies \\{p_i\\} \\cap \\{q_j\\} = \\emptyset',
-              reason: 'Coprimality ensures the $r + s$ primes dividing $mn$ are all distinct, so $mn$ is also squarefree.',
+              math: 'm, n \\text{ squarefree},\\; \\gcd(m, n) = 1 \\implies mn \\text{ squarefree} \\;\\land\\; \\omega(mn) = \\omega(m) + \\omega(n)',
+              reason: 'Coprimality ensures $m$ and $n$ share no prime factor, so $mn$ is squarefree and its distinct prime count adds.',
             },
             {
-              math: '\\mu(mn) = (-1)^{r + s} = (-1)^r (-1)^s = \\mu(m)\\mu(n)',
+              math: '\\mu(mn) = (-1)^{\\omega(mn)} = (-1)^{\\omega(m) + \\omega(n)} = (-1)^{\\omega(m)}(-1)^{\\omega(n)} = \\mu(m)\\mu(n)',
               reason: 'Combined with $\\mu(1) = 1$, this proves $\\mu$ is multiplicative with $\\mu(p) = -1$ and $\\mu(p^e) = 0$ ($e \\ge 2$).',
               highlight: true,
             },
@@ -1590,14 +1592,14 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Prove $\\sum_{d \\mid n} \\mu(d) g(d) = \\prod_{p \\mid n}(1 - g(p))$ for multiplicative $g$',
-          whyMove: 'Note that the pointwise product $h = \\mu \\cdot g$ is multiplicative and vanishes on $p^a$ ($a \\ge 2$), then let Theorem 6.9 collapse the divisor sum on each prime power.',
+          whyMove: 'Note that the pointwise product $\\mu \\cdot g$ is multiplicative and vanishes on $p^e$ ($e \\ge 2$), then let Theorem 6.9 collapse the divisor sum on each prime power.',
           lines: [
             {
-              math: 'h(d) := \\mu(d)\\, g(d) \\text{ is multiplicative}, \\qquad h(1) = 1,\\; h(p) = -g(p),\\; h(p^a) = 0 \\; (a \\ge 2)',
-              reason: 'Pointwise products of multiplicative functions are multiplicative (Def 6.8), and $\\mu(p^a) = 0$ zeros out every exponent $a \\ge 2$.',
+              math: '\\mu \\cdot g \\text{ is multiplicative}, \\qquad (\\mu \\cdot g)(1) = 1,\\; (\\mu \\cdot g)(p) = -g(p),\\; (\\mu \\cdot g)(p^e) = 0 \\; (e \\ge 2)',
+              reason: 'Pointwise products of multiplicative functions are multiplicative (Def 6.8), and $\\mu(p^e) = 0$ zeros out every exponent $e \\ge 2$.',
             },
             {
-              math: 'H(n) := \\sum_{d \\mid n} h(d) \\xrightarrow{\\text{Thm 6.9}} \\prod_{p^e \\parallel n} \\sum_{a = 0}^e h(p^a) = \\prod_{p^e \\parallel n} \\bigl(1 - g(p) + 0 + \\cdots + 0\\bigr) = \\prod_{p \\mid n} \\bigl(1 - g(p)\\bigr)',
+              math: '\\sum_{d \\mid n} \\mu(d)\\, g(d) \\xrightarrow{\\text{Thm 6.9}} \\prod_{p^e \\parallel n} \\bigl(1 + \\mu(p)g(p) + \\mu(p^2)g(p^2) + \\cdots + \\mu(p^e)g(p^e)\\bigr) = \\prod_{p \\mid n} \\bigl(1 - g(p)\\bigr)',
               reason: 'Every prime power $p^e \\parallel n$ contributes the same factor $1 - g(p)$ regardless of $e \\ge 1$, depending only on $\\operatorname{rad}(n) = \\prod_{p \\mid n} p$.',
               highlight: true,
             },
@@ -1622,10 +1624,10 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '6/lem-6.14': {
     intuition: {
       kind: 'basic',
-      text: 'Because $\\mu$ erases every divisor containing a squared prime, summing $\\mu(d)$ over all divisors of $n > 1$ reduces to summing $(-1)^{|S|}$ over all subsets $S$ of the $r \\ge 1$ distinct prime factors of $n$. The Binomial Theorem collapses that sum to $(1 - 1)^r = 0$, proving $\\mu = \\mathbf{1}^{-1}$ in the Dirichlet ring and turning $\\sum_{d \\mid \\gcd(a, b)} \\mu(d)$ into an exact coprimality detector.',
+      text: 'Because $\\mu$ erases every divisor containing a squared prime, summing $\\mu(d)$ over all positive divisors of $n > 1$ reduces to summing alternating signs over all subsets of the $\\omega(n) \\ge 1$ distinct prime factors of $n$. The Binomial Theorem collapses that sum to $(1 - 1)^{\\omega(n)} = 0$, proving $\\mu = \\mathbf{1}^{-1}$ in the Dirichlet ring and turning $\\sum_{d \\mid n} \\mu(d)$ evaluated at a greatest common divisor into an exact coprimality detector.',
     },
     statementFlow: {
-      label: 'Fundamental Identity & Detector:',
+      label: 'Fundamental Identity & Inverse:',
       subtitle: 'equivalently $\\mu * \\mathbf{1} = \\varepsilon$ (so $\\mu = \\mathbf{1}^{-1}$ in $(\\mathcal{A}, +, *)$)',
       rows: [
         {
@@ -1646,10 +1648,12 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          badge: 'Sift',
-          title: 'Coprimality Indicator',
+          badge: 'Boundary',
+          title: 'Lone Nonzero Input',
           parts: [
-            { type: 'pill', math: '\\varepsilon\\bigl(\\gcd(a, b)\\bigr) = \\sum_{\\substack{d \\mid a \\\\ d \\mid b}} \\mu(d)', tone: 'gold' },
+            { type: 'pill', math: '\\sum_{d \\mid 1} \\mu(d) = 1', tone: 'gold' },
+            { type: 'connector', text: 'vs' },
+            { type: 'pill', math: '\\sum_{d \\mid n} \\mu(d) = 0 \\; (n > 1)', tone: 'blue' },
           ],
         },
       ],
@@ -1705,26 +1709,26 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Check the base case $n = 1$',
-          whyMove: 'Separate $n = 1$ first so every remaining integer $n > 1$ has at least one prime divisor ($r \\ge 1$).',
+          whyMove: 'Separate $n = 1$ first so every remaining integer $n > 1$ has at least one prime divisor ($\\omega(n) \\ge 1$).',
           lines: [
             {
-              math: 'n = 1 \\implies D(1) = \\{1\\} \\implies \\sum_{d \\mid 1} \\mu(d) = \\mu(1) = 1 = \\varepsilon(1)',
-              reason: 'The sole positive divisor of $1$ is $1$ itself, matching $\\varepsilon(1) = 1$.',
+              math: 'n = 1 \\implies \\sum_{d \\mid 1} \\mu(d) = \\mu(1) = 1 = \\varepsilon(1)',
+              reason: 'The sole positive divisor of $1$ is $d = 1$ itself, matching $\\varepsilon(1) = 1$.',
               highlight: true,
             },
           ],
         },
         {
-          heading: '2. Collapse $\\sum_{d \\mid n} \\mu(d)$ to $(1 - 1)^r = 0$ for every $n > 1$',
-          whyMove: 'Drop non-squarefree divisors (where $\\mu(d) = 0$) and group the surviving $2^r$ squarefree divisors by their number of prime factors $k$.',
+          heading: '2. Collapse $\\sum_{d \\mid n} \\mu(d)$ to $(1 - 1)^{\\omega(n)} = 0$ for every $n > 1$',
+          whyMove: 'Drop non-squarefree divisors (where $\\mu(d) = 0$) and group the surviving $2^{\\omega(n)}$ squarefree divisors by their number of prime factors $k$.',
           lines: [
             {
-              math: 'n = p_1^{e_1} \\cdots p_r^{e_r} \\; (r \\ge 1) \\implies \\sum_{d \\mid n} \\mu(d) = \\sum_{d \\mid p_1 \\cdots p_r} \\mu(d)',
-              reason: 'Every divisor $d \\mid n$ divisible by some $p_i^2$ satisfies $\\mu(d) = 0$ and drops out.',
+              math: 'n > 1 \\implies \\omega(n) \\ge 1 \\quad \\text{and} \\quad \\sum_{d \\mid n} \\mu(d) = \\sum_{d \\mid \\operatorname{rad}(n)} \\mu(d)',
+              reason: 'Every divisor $d \\mid n$ divisible by a prime square satisfies $\\mu(d) = 0$ and drops out, leaving only divisors of the squarefree radical $\\operatorname{rad}(n)$.',
             },
             {
-              math: '\\sum_{d \\mid p_1 \\cdots p_r} \\mu(d) = \\sum_{k = 0}^r \\binom{r}{k} (-1)^k = (1 - 1)^r = 0 = \\varepsilon(n)',
-              reason: 'There are $\\binom{r}{k}$ squarefree divisors with $k$ distinct primes, each weighted $(-1)^k$; alternatively, Def 6.13 with $g = \\mathbf{1}$ gives $\\prod_{p \\mid n}(1 - 1) = 0$.',
+              math: '\\sum_{d \\mid \\operatorname{rad}(n)} \\mu(d) = \\sum_{k = 0}^{\\omega(n)} \\binom{\\omega(n)}{k} (-1)^k = (1 - 1)^{\\omega(n)} = 0 = \\varepsilon(n)',
+              reason: 'There are $\\binom{\\omega(n)}{k}$ squarefree divisors with $k$ distinct primes, each weighted $(-1)^k$; alternatively, Def 6.13 collapses the product over distinct primes to factors of $(1 - 1) = 0$.',
               highlight: true,
             },
           ],
@@ -1828,7 +1832,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     example: {
       heading: 'Verify both $\\varphi = \\operatorname{id} * \\mu$ and $(\\varphi * \\sigma)(n) = n\\,\\tau(n)$ at $n = 15$:',
-      setupMath: 'n = 15 = 3 \\cdot 5, \\qquad D(15) = \\{1, 3, 5, 15\\}',
+      setupMath: 'n = 15 = 3 \\cdot 5 \\qquad (\\text{positive divisors } d \\in \\{1, 3, 5, 15\\})',
       branches: [
         {
           pillMath: '\\varphi(15) = \\mu(1)(15) + \\mu(3)(5) + \\mu(5)(3) + \\mu(15)(1) = 15 - 5 - 3 + 1 = 8',
@@ -1877,7 +1881,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Invert Gauss’s identity $\\varphi * \\mathbf{1} = \\operatorname{id}$ to recover Euler’s product formula',
-          whyMove: 'Factor $n$ out of $(\\operatorname{id} * \\mu)(n) = \\sum_{d \\mid n} \\mu(d)(n/d)$ so the remaining sum matches Def 6.13’s squarefree product with $g(d) = 1/d$.',
+          whyMove: 'Factor $n$ out of $(\\operatorname{id} * \\mu)(n) = \\sum_{d \\mid n} \\mu(d)(n/d)$ so the remaining sum matches Def 6.13’s squarefree product for $d \\mapsto 1/d$.',
           lines: [
             {
               math: '\\varphi * \\mathbf{1} = \\operatorname{id} \\xrightarrow{\\text{Thm 6.15}} \\varphi = \\operatorname{id} * \\mu \\iff \\varphi(n) = \\sum_{d \\mid n} \\mu(d)\\,\\frac{n}{d}',
@@ -1885,7 +1889,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\varphi(n) = n \\sum_{d \\mid n} \\frac{\\mu(d)}{d} \\xrightarrow{\\text{Def 6.13}} n \\prod_{p \\mid n} \\left(1 - \\frac{1}{p}\\right)',
-              reason: 'Because $g(d) = 1/d$ is completely multiplicative, Definition 6.13 collapses $\\sum_{d \\mid n} \\mu(d)/d$ into $\\prod_{p \\mid n}(1 - 1/p)$.',
+              reason: 'Because $d \\mapsto 1/d$ is completely multiplicative, Definition 6.13 collapses $\\sum_{d \\mid n} \\mu(d)/d$ into $\\prod_{p \\mid n}(1 - 1/p)$.',
               highlight: true,
             },
           ],
@@ -1928,7 +1932,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '6/thm-6.17': {
     intuition: {
       kind: 'basic',
-      text: 'Dividing the ordered circle-point count $r_2(n)$ by the $4$ symmetries $\\{\\pm 1, \\pm i\\}$ yields a multiplicative function $r_2(n)/4$ that counts norm-$n$ Gaussian integers up to units. Meanwhile the Dirichlet convolution $f = \\chi_4 * \\mathbf{1} = d_1 - d_3$ is also multiplicative and reproduces the exact same count on $2^e$, split primes $p \\equiv 1 \\pmod{4}$, and inert primes $q \\equiv 3 \\pmod{4}$.',
+      text: 'Dividing the ordered circle-point count $r_2(n)$ by the four unit symmetries of the Gaussian integers yields a multiplicative function $r_2(n)/4$ that counts Gaussian integers of norm $n$ up to units. Meanwhile the Dirichlet convolution $\\chi_4 * \\mathbf{1} = d_1 - d_3$ is also multiplicative and matches $r_2(n)/4$ on every prime power across $2$, primes congruent to $1 \\pmod{4}$, and primes congruent to $3 \\pmod{4}$.',
     },
     statementFlow: {
       label: 'Jacobi’s Two-Square Theorem:',
@@ -1950,14 +1954,12 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          badge: 'Prime $p^e$',
-          title: 'Prime-Power Counts of $r_2(p^e)/4$',
+          badge: 'Norm',
+          title: 'Normalized Multiplicativity',
           parts: [
-            { type: 'pill', math: '2^e \\mapsto 1', tone: 'violet' },
-            { type: 'connector', text: ',' },
-            { type: 'pill', math: 'p^e \\; (p \\equiv 1) \\mapsto e + 1', tone: 'green' },
-            { type: 'connector', text: ',' },
-            { type: 'pill', math: 'q^e \\; (q \\equiv 3) \\mapsto \\mathbf{1}_{2 \\mid e}', tone: 'red' },
+            { type: 'pill', math: '\\frac{r_2(n)}{4} = d_1(n) - d_3(n) \\text{ is multiplicative}', tone: 'green' },
+            { type: 'connector', text: 'with' },
+            { type: 'pill', math: 'r_2(1) = 4', tone: 'violet' },
           ],
         },
       ],
@@ -2011,39 +2013,39 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'gold',
       steps: [
         {
-          heading: '1. Show $f = \\chi_4 * \\mathbf{1} = d_1 - d_3$ is multiplicative and evaluate $f(p^e)$',
-          whyMove: 'Verify that $\\chi_4$ is completely multiplicative so Theorem 6.12 reduces the entire comparison to the three prime classes $2$, $p \\equiv 1 \\pmod{4}$, and $q \\equiv 3 \\pmod{4}$.',
+          heading: '1. Show $\\chi_4 * \\mathbf{1} = d_1 - d_3$ is multiplicative and evaluate it on every prime power $p^e$',
+          whyMove: 'Verify that $\\chi_4$ is completely multiplicative so Theorem 6.12 reduces the entire comparison to the three prime classes $p = 2$, $p \\equiv 1 \\pmod{4}$, and $p \\equiv 3 \\pmod{4}$.',
           lines: [
             {
-              math: '\\chi_4(ab) = \\chi_4(a)\\chi_4(b) \\xrightarrow{\\text{Thm 6.12(6)}} f := \\chi_4 * \\mathbf{1} = d_1 - d_3 \\text{ is multiplicative}',
-              reason: 'Checking residues mod $4$ confirms $\\chi_4$ is completely multiplicative, so its convolution with $\\mathbf{1}$ is multiplicative.',
+              math: '\\chi_4 \\text{ completely multiplicative} \\xrightarrow{\\text{Thm 6.12(6)}} \\chi_4 * \\mathbf{1} = d_1 - d_3 \\text{ is multiplicative}',
+              reason: 'Checking products of residue classes modulo $4$ confirms $\\chi_4$ is completely multiplicative, so its convolution with $\\mathbf{1}$ is multiplicative.',
             },
             {
-              math: 'f(2^e) = \\chi_4(1) = 1; \\qquad p \\equiv 1 \\pmod{4} \\implies f(p^e) = \\sum_{j=0}^e 1 = e + 1',
-              reason: 'Every positive power of $2$ is even ($\\chi_4 = 0$), while every power of $p \\equiv 1 \\pmod{4}$ satisfies $p^j \\equiv 1 \\pmod{4}$.',
+              math: '(\\chi_4 * \\mathbf{1})(2^e) = \\chi_4(1) = 1; \\qquad p \\equiv 1 \\pmod{4} \\implies (\\chi_4 * \\mathbf{1})(p^e) = 1 + 1 + \\cdots + 1 = e + 1',
+              reason: 'Every positive power of $2$ is even ($\\chi_4 = 0$), while every power of $p \\equiv 1 \\pmod{4}$ stays $1 \\pmod{4}$.',
             },
             {
-              math: 'q \\equiv 3 \\pmod{4} \\implies f(q^e) = \\sum_{j=0}^e (-1)^j = \\begin{cases} 1 & 2 \\mid e, \\\\ 0 & 2 \\nmid e \\end{cases}',
-              reason: 'Powers of $q \\equiv 3 \\pmod{4}$ alternate between $+1$ and $-1$, canceling completely when $e$ is odd.',
+              math: 'p \\equiv 3 \\pmod{4} \\implies (\\chi_4 * \\mathbf{1})(p^e) = 1 - 1 + 1 - \\cdots + (-1)^e = \\begin{cases} 1 & 2 \\mid e, \\\\ 0 & 2 \\nmid e \\end{cases}',
+              reason: 'Powers of $p \\equiv 3 \\pmod{4}$ alternate between $+1$ and $-1$, canceling completely when $e$ is odd.',
               highlight: true,
             },
           ],
         },
         {
           heading: '2. Count norm-$n$ Gaussian integers modulo the $4$ units $\\{\\pm 1, \\pm i\\}$',
-          whyMove: 'Rewrite $x^2 + y^2 = n$ as $N(x + iy) = n$ in the unique factorization domain $\\mathbb{Z}[i]$ (proved in Chapter 9, Thm 9.18) so coprime prime powers factor independently.',
+          whyMove: 'Represent each integer pair solving the two-square equation as a Gaussian integer $\\alpha \\in \\mathbb{Z}[i]$ of norm $|\\alpha|^2 = n$ (proved a UFD in Chapter 9, Thm 9.18) so coprime prime powers factor independently.',
           lines: [
             {
-              math: 'r_2(n) = \\#\\{\\alpha \\in \\mathbb{Z}[i] : N(\\alpha) = n\\}, \\qquad \\mathbb{Z}[i]^{\\times} = \\{\\pm 1, \\pm i\\} \\implies \\frac{r_2(n)}{4} = \\#\\{\\text{norm-}n\\text{ ideals}\\}',
-              reason: 'Associates $\\{u\\alpha : u \\in \\mathbb{Z}[i]^{\\times}\\}$ come in exact groups of $4$ for every $n \\ge 1$, making $r_2(n)/4$ multiplicative by UFD splitting.',
+              math: 'r_2(n) = \\#\\{\\alpha \\in \\mathbb{Z}[i] : |\\alpha|^2 = n\\}, \\qquad \\mathbb{Z}[i]^{\\times} = \\{\\pm 1, \\pm i\\} \\implies \\frac{r_2(n)}{4} = \\#\\{\\text{norm-}n\\text{ ideals}\\}',
+              reason: 'Multiplying any solution by the four units $\\{\\pm 1, \\pm i\\}$ groups solutions into exact orbits of size $4$ for every $n \\ge 1$, making $r_2(n)/4$ multiplicative by UFD splitting.',
             },
             {
-              math: '2 = -i(1 + i)^2 \\implies \\text{unique ideal } (1 + i)^e \\; (1\\text{ choice}); \\qquad p = \\pi\\bar{\\pi} \\; (p \\equiv 1) \\implies \\pi^j\\bar{\\pi}^{e-j} \\; (e + 1\\text{ choices})',
-              reason: 'Because $p \\equiv 1 \\pmod{4}$ splits into non-associate conjugate primes $\\pi, \\bar{\\pi}$ of norm $p$, the $e + 1$ exponents $0 \\le j \\le e$ produce distinct ideals.',
+              math: '2 = -i(1 + i)^2 \\implies \\text{unique ideal } (1 + i)^e \\; (1\\text{ choice}); \\qquad p = \\pi\\bar{\\pi} \\; (p \\equiv 1 \\pmod{4}) \\implies (\\pi^e), (\\pi^{e-1}\\bar{\\pi}), \\dots, (\\bar{\\pi}^e) \\; (e + 1\\text{ choices})',
+              reason: 'Because $p \\equiv 1 \\pmod{4}$ splits into non-associate conjugate primes $\\pi, \\bar{\\pi}$ of norm $p$, distributing the exponent $e$ between $\\pi$ and $\\bar{\\pi}$ gives $e + 1$ distinct ideals.',
             },
             {
-              math: 'q \\equiv 3 \\pmod{4} \\text{ inert } (N(q) = q^2) \\implies N(\\alpha) = q^e \\text{ needs } 2 \\mid e \\text{ with unique ideal } (q^{e/2})',
-              reason: 'No Gaussian integer has norm $q \\equiv 3 \\pmod{4}$ (since squares are $0, 1 \\pmod{4}$), leaving $1$ choice if $2 \\mid e$ and $0$ if $2 \\nmid e$.',
+              math: 'p \\equiv 3 \\pmod{4} \\text{ inert } (|p|^2 = p^2) \\implies |\\alpha|^2 = p^e \\text{ needs } 2 \\mid e \\text{ with unique ideal } (p^{e/2})',
+              reason: 'No Gaussian integer has norm $p \\equiv 3 \\pmod{4}$ (since squares are $0, 1 \\pmod{4}$), leaving $1$ choice if $2 \\mid e$ and $0$ if $2 \\nmid e$.',
               highlight: true,
             },
           ],
@@ -2052,7 +2054,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '3. Match both multiplicative functions on all prime powers to conclude',
           lines: [
             {
-              math: '\\forall\\, p \\text{ prime},\\; e \\ge 1:\\; \\frac{r_2(p^e)}{4} = f(p^e) \\xrightarrow{\\text{Def 6.8}} \\frac{r_2(n)}{4} = f(n) = d_1(n) - d_3(n)',
+              math: '\\forall\\, p \\text{ prime},\\; e \\ge 1:\\; \\frac{r_2(p^e)}{4} = (\\chi_4 * \\mathbf{1})(p^e) \\xrightarrow{\\text{Def 6.8}} \\frac{r_2(n)}{4} = d_1(n) - d_3(n)',
               reason: 'Two multiplicative functions agreeing on every prime power are equal everywhere, giving $r_2(n) = 4(d_1(n) - d_3(n))$.',
               highlight: true,
             },
@@ -2065,7 +2067,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         id: 'q1-thm617-d1-ge-d3',
         label: 'A hidden divisor inequality:',
         prompt: 'Why does Theorem 6.17 prove automatically that $d_1(n) \\ge d_3(n)$ for every positive integer $n$, even though $1 \\pmod{4}$ and $3 \\pmod{4}$ seem symmetric?',
-        answer: 'Because $r_2(n) = 4(d_1(n) - d_3(n))$ counts points on a circle and is therefore nonnegative ($r_2(n) \\ge 0$), every positive integer satisfies $d_1(n) \\ge d_3(n)$. You can also see it directly from Step 1: every prime-power factor $f(2^e) = 1$, $f(p^e) = e + 1 > 0$, and $f(q^e) \\in \\{0, 1\\}$ is nonnegative.',
+        answer: 'Because $r_2(n) = 4(d_1(n) - d_3(n))$ counts points on a circle and is therefore nonnegative ($r_2(n) \\ge 0$), every positive integer satisfies $d_1(n) \\ge d_3(n)$. You can also see it directly from Step 1: every prime-power factor of $\\chi_4 * \\mathbf{1}$ is nonnegative ($1$ for $2^e$, $e + 1 > 0$ for $p \\equiv 1 \\pmod{4}$, and $0$ or $1$ for $p \\equiv 3 \\pmod{4}$).',
       },
     ],
     thinkPrompt: {
@@ -2183,7 +2185,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'blue',
       steps: [
         {
-          heading: '1. Show that $k \\mapsto n - k$ is a bijection on $U_n := \\{1 \\le k < n : \\gcd(k, n) = 1\\}$',
+          heading: '1. Show that $k \\mapsto n - k$ permutes the coprime residues $1 \\le k < n$ with $\\gcd(k, n) = 1$',
           whyMove: 'Verify that reflecting across $n/2$ preserves both the interval $1 \\le k < n$ and coprimality to $n$, so summing over $n - k$ reorders the exact same set.',
           lines: [
             {
@@ -2191,7 +2193,7 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Because $n > 1$, every integer strictly between $0$ and $n$ maps into the same open range $(0, n)$.',
             },
             {
-              math: '\\gcd(n - k,\\; n) = \\gcd(-k,\\; n) = \\gcd(k,\\; n) \\implies \\bigl(k \\in U_n \\iff n - k \\in U_n\\bigr)',
+              math: '\\gcd(n - k,\\; n) = \\gcd(-k,\\; n) = \\gcd(k,\\; n) \\implies \\bigl(\\gcd(k, n) = 1 \\iff \\gcd(n - k, n) = 1\\bigr)',
               reason: 'By Euclidean Reduction Invariance (Lem 1.9), subtracting a multiple of $n$ preserves the $\\gcd$ with $n$; applying $k \\mapsto n - k$ twice is the identity.',
               highlight: true,
             },
@@ -2202,12 +2204,12 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Pair each summand $k$ with $n - k$ so the variable $k$ cancels term by term, leaving $\\varphi(n)$ identical copies of $n$.',
           lines: [
             {
-              math: 'S := \\sum_{k \\in U_n} k = \\sum_{k \\in U_n} (n - k) \\implies 2S = \\sum_{k \\in U_n} \\bigl(k + (n - k)\\bigr) = \\sum_{k \\in U_n} n',
+              math: 'S := \\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} k = \\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} (n - k) \\implies 2S = \\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} \\bigl(k + (n - k)\\bigr) = \\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} n',
               reason: 'Re-indexing by the bijection $k \\mapsto n - k$ preserves $S$, and adding termwise eliminates $k$.',
             },
             {
-              math: '|U_n| = \\varphi(n) \\; (n > 1) \\implies 2S = n\\,\\varphi(n) \\implies S = \\frac{1}{2}\\, n\\, \\varphi(n)',
-              reason: 'For $n > 1$, $k = n$ is never coprime to $n$, so $|U_n| = \\varphi(n)$ (Def 5.6); dividing by $2$ finishes the formula.',
+              math: 'n > 1 \\implies \\#\\{1 \\le k < n : \\gcd(k, n) = 1\\} = \\varphi(n) \\implies 2S = n\\,\\varphi(n) \\implies S = \\frac{1}{2}\\, n\\, \\varphi(n)',
+              reason: 'For $n > 1$, $k = n$ is never coprime to $n$, so there are $\\varphi(n)$ summands (Def 5.6); dividing by $2$ finishes the formula.',
               highlight: true,
             },
           ],
@@ -2220,8 +2222,8 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'A fixed point of the involution $k \\mapsto n - k$ forces $n$ even and $k = n/2$.',
             },
             {
-              math: 'n \\ge 3 \\implies k = \\frac{n}{2} > 1 \\implies k \\notin U_n \\implies U_n \\text{ partitions into disjoint pairs} \\implies 2 \\mid \\varphi(n)',
-              reason: 'With no fixed points in $U_n$, the involution partitions $U_n$ into $\\varphi(n)/2$ two-element pairs.',
+              math: 'n \\ge 3 \\implies k = \\frac{n}{2} > 1 \\implies \\gcd(k, n) > 1 \\implies \\text{no fixed points} \\implies 2 \\mid \\varphi(n)',
+              reason: 'With no fixed points among the coprime residues, the involution partitions them into $\\varphi(n)/2$ two-element pairs.',
               highlight: true,
             },
           ],

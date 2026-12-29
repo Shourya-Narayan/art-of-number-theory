@@ -42,7 +42,7 @@ export const CH07_BRIDGES: ProofItemData[] = [
       },
       {
         label: '2. Carry rule for the floor of a sum',
-        whyMove: 'Decompose both $x$ and $y$ into integer plus fractional parts so the non-additivity of $\\lfloor x + y \\rfloor$ reduces to a single carry bit $\\lfloor \\{x\\} + \\{y\\} \\rfloor \\in \\{0, 1\\}$.',
+        whyMove: 'Decompose two real numbers $x$ and $y$ into integer plus fractional parts so the non-additivity of $\\lfloor x + y \\rfloor$ reduces to a single carry bit $\\lfloor \\{x\\} + \\{y\\} \\rfloor \\in \\{0, 1\\}$.',
         lines: [
           {
             math: 'x = \\lfloor x \\rfloor + \\{x\\},\\; y = \\lfloor y \\rfloor + \\{y\\} \\implies \\lfloor x + y \\rfloor = \\lfloor x \\rfloor + \\lfloor y \\rfloor + \\lfloor \\{x\\} + \\{y\\} \\rfloor',
@@ -57,7 +57,7 @@ export const CH07_BRIDGES: ProofItemData[] = [
         math: [
           '\\lfloor x + y \\rfloor = \\lfloor x \\rfloor + \\lfloor y \\rfloor + \\begin{cases} 0 & \\text{if } \\{x\\} + \\{y\\} < 1, \\\\ 1 & \\text{if } \\{x\\} + \\{y\\} \\ge 1 \\end{cases}',
         ],
-        note: 'Writing $x = m + \\{x\\}$ and $y = n + \\{y\\}$ gives $x + y = (m + n) + (\\{x\\} + \\{y\\})$. Since $0 \\le \\{x\\} + \\{y\\} < 2$, the integer part of $\\{x\\} + \\{y\\}$ is either $0$ or $1$, depending on whether the two fractional parts sum to at least $1$.',
+        note: 'Writing $x = \\lfloor x \\rfloor + \\{x\\}$ and $y = \\lfloor y \\rfloor + \\{y\\}$ gives $x + y = (\\lfloor x \\rfloor + \\lfloor y \\rfloor) + (\\{x\\} + \\{y\\})$. Since $0 \\le \\{x\\} + \\{y\\} < 2$, the integer part of $\\{x\\} + \\{y\\}$ is either $0$ or $1$, depending on whether the two fractional parts sum to at least $1$.',
         isKeyManipulation: true,
         tag: 'b70-carry',
         chips: [{ text: 'Jump by $+1 \\iff \\{x\\} + \\{y\\} \\ge 1$', tone: 'gold', tag: 'b70-carry' }],
@@ -85,30 +85,30 @@ export const CH07_BRIDGES: ProofItemData[] = [
       },
       {
         label: '4. Integer shifts and counting multiples',
-        whyMove: 'Extract whole integers freely from any floor bracket and tie $\\lfloor N/d \\rfloor$ directly to counting multiples of $d$ in $\\{1, \\dots, N\\}$.',
+        whyMove: 'Extract any integer shift $m$ freely from a floor bracket, and count positive multiples of $d$ up to $N$ directly via $\\lfloor N/d \\rfloor$.',
         lines: [
           {
             math: '\\lfloor x \\rfloor \\le x < \\lfloor x \\rfloor + 1 \\iff \\lfloor x \\rfloor + m \\le x + m < (\\lfloor x \\rfloor + m) + 1 \\implies \\lfloor x + m \\rfloor = \\lfloor x \\rfloor + m',
             reason: 'Shifting by any integer $m \\in \\mathbb{Z}$ moves the unit interval without changing the fractional part $\\{x\\}$.',
           },
           {
-            math: '1 \\le qd \\le N \\iff 1 \\le q \\le \\frac{N}{d} \\iff 1 \\le q \\le \\left\\lfloor \\frac{N}{d} \\right\\rfloor',
-            reason: 'Because $q$ is an integer, the multiples $d, 2d, \\dots, \\lfloor N/d \\rfloor d$ number $\\lfloor N/d \\rfloor$ for all $N \\in \\mathbb{Z}_{\\ge 0}$ and $d \\in \\mathbb{Z}_{>0}$.',
+            math: '\\left\\lfloor \\frac{N}{d} \\right\\rfloor d \\le N < \\left(\\left\\lfloor \\frac{N}{d} \\right\\rfloor + 1\\right)d \\implies \\text{multiples of } d \\text{ in } \\{1, \\dots, N\\} \\text{ are } d, 2d, \\dots, \\left\\lfloor \\frac{N}{d} \\right\\rfloor d',
+            reason: 'Multiplying Step 1’s inequality for $N/d$ by $d > 0$ traps $N$ between consecutive multiples of $d$, giving $\\lfloor N/d \\rfloor$ multiples for all $N \\in \\mathbb{Z}_{\\ge 0}$ and $d \\in \\mathbb{Z}_{>0}$.',
             highlight: true,
           },
         ],
         math: [
-          '\\lfloor x + m \\rfloor = \\lfloor x \\rfloor + m \\; (\\forall m \\in \\mathbb{Z}), \\qquad \\#\\{k \\in \\{1, \\dots, N\\} : d \\mid k\\} = \\left\\lfloor \\frac{N}{d} \\right\\rfloor \\; (N \\in \\mathbb{Z}_{\\ge 0},\\; d \\in \\mathbb{Z}_{>0})',
+          '\\lfloor x + m \\rfloor = \\lfloor x \\rfloor + m \\; (\\forall m \\in \\mathbb{Z}), \\qquad \\bigl|\\{1, \\dots, N\\} \\cap d\\mathbb{Z}\\bigr| = \\left\\lfloor \\frac{N}{d} \\right\\rfloor \\; (N \\in \\mathbb{Z}_{\\ge 0},\\; d \\in \\mathbb{Z}_{>0})',
         ],
         note: 'Any integer $m$ moves freely in and out of a floor, while $\\lfloor N/d \\rfloor$ counts the multiples of $d$ in $\\{1, \\dots, N\\}$, linking real-valued floor sums directly to divisibility and lattice-point counting.',
         tag: 'b70-shift',
-        chips: [{ text: '$\\#\\{d \\mid k \\le N\\} = \\lfloor N/d \\rfloor$', tone: 'green', tag: 'b70-shift' }],
+        chips: [{ text: '$|\\{1,\\dots,N\\} \\cap d\\mathbb{Z}| = \\lfloor N/d \\rfloor$', tone: 'green', tag: 'b70-shift' }],
       },
     ],
     takeaway:
       'Replace floors by $x - 1 < \\lfloor x \\rfloor \\le x$ or $x = n + f$ ($0 \\le f < 1$), and watch for the non-integer reflection identity $\\lfloor x \\rfloor + \\lfloor -x \\rfloor = -1$.',
     pitfall:
-      'Truncating negative numbers toward zero (writing $\\lfloor -3.1 \\rfloor = -3$ instead of $-4$) or weakening the strict inequality $<$ in $x - 1 < \\lfloor x \\rfloor \\le x$ (writing $\\lfloor x \\rfloor \\le k \\iff x \\le k + 1$ instead of $x < k + 1$ wrongly admits $x = k + 1$, where $\\lfloor x \\rfloor = k + 1$).',
+      'Truncating negative numbers toward zero (writing $\\lfloor -3.1 \\rfloor = -3$ instead of $-4$) or weakening the strict inequality $<$ in $x - 1 < \\lfloor x \\rfloor \\le x$ (writing $\\lfloor x \\rfloor \\le n \\iff x \\le n + 1$ instead of $x < n + 1$ wrongly admits $x = n + 1$, where $\\lfloor x \\rfloor = n + 1$).',
     relations: [
       { kind: 'motivates', target: '7/def-7.1' },
       { kind: 'motivates', target: '7/lem-7.3' },

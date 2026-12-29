@@ -630,7 +630,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Count all divisors of n² on the exponent grid',
-        whyMove: 'Rather than comparing messy powers $2^x 3^y < 2^{31} 3^{19}$ by logarithms, first count every divisor of $n^2$ and let exact symmetry do the halving.',
+        whyMove: 'Rather than comparing large powers of $2$ and $3$ against $n = 2^{31} \\cdot 3^{19}$ by logarithms, first count every divisor of $n^2$ and let exact symmetry do the halving.',
         lines: [
           {
             math: 'n = 2^{31} \\cdot 3^{19} \\implies n^2 = 2^{62} \\cdot 3^{38}',
@@ -644,7 +644,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         ],
         math: [
           'n^2 = 2^{62} \\cdot 3^{38} \\implies \\tau(n^2) = (62 + 1)(38 + 1) = 63 \\cdot 39 = 2457',
-          'd \\mid n^2 \\iff d = p^x q^y \\;\\text{ with }\\; 0 \\le x \\le 2a,\\; 0 \\le y \\le 2b',
+          'd \\mid n^2 \\iff d = 2^x 3^y \\;\\text{ with }\\; 0 \\le x \\le 2a,\\; 0 \\le y \\le 2b',
         ],
         note: 'Squaring $n = 2^{31} \\cdot 3^{19}$ produces $n^2 = 2^{62} \\cdot 3^{38}$, whose $\\tau(n^2) = 63 \\cdot 39 = 2457$ divisors fill the $(2a + 1) \\times (2b + 1)$ exponent grid.',
         tag: 'grid',
@@ -700,14 +700,14 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\frac{(2a + 1)(2b + 1) - 1}{2} - \\bigl((a + 1)(b + 1) - 1\\bigr) = (2ab + a + b) - (ab + a + b) = ab',
-            reason: 'For any $n = p^a q^b$, the answer collapses to $ab = 31 \\cdot 19 = 589$, independent of $p$ and $q$.',
+            reason: 'For any $n = 2^a \\cdot 3^b$ (or any two distinct primes with exponents $a, b$), the count collapses to $ab = 31 \\cdot 19 = 589$.',
             highlight: true,
           },
         ],
         math: [
           '\\frac{(2a+1)(2b+1)-1}{2} - \\bigl((a+1)(b+1)-1\\bigr) = ab = 31 \\cdot 19 = 589',
         ],
-        note: 'Expanding symbolically shows the count for any $n = p^a q^b$ simplifies cleanly to $ab = 31 \\cdot 19 = 589$, independent of which two primes $p$ and $q$ are used.',
+        note: 'Expanding symbolically shows the count for any product of two distinct prime powers with exponents $a$ and $b$ simplifies cleanly to $ab = 31 \\cdot 19 = 589$, independent of the prime bases.',
         tag: 'target',
         chips: [{ text: 'Exact count $= ab = 589$', tone: 'green', tag: 'target' }],
       },
@@ -798,7 +798,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Base exponent $k = 1$ is already an integer.',
           },
           {
-            math: 'k \\ge 2:\\; \\sqrt[k]{a} = \\frac{u}{v} \\implies a v^k = u^k \\implies k \\mid v_p(a) \\; (\\forall p) \\implies a = m^k \\implies \\sqrt[k]{a} = m \\in \\mathbb{Z}',
+            math: 'k \\ge 2:\\; \\sqrt[k]{a} \\in \\mathbb{Q} \\xrightarrow{\\text{Thm 2.16(1)}} \\forall p,\\; k \\mid v_p(a) \\implies a = m^k \\implies \\sqrt[k]{a} = m \\in \\mathbb{Z}',
             reason: 'By Thm 2.16(1), $m = \\prod_p p^{v_p(a)/k}$ is a positive integer whose $k$-th power equals $a$.',
             highlight: true,
           },
@@ -919,39 +919,39 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Any two consecutive integers contain an even number, so the maximal $2$-adic exponent is at least $1$.',
           },
           {
-            math: 'a = 2^r u < b = 2^r v \\; (u, v \\text{ odd}) \\implies u + 1 \\text{ even},\\; c := 2^r(u + 1) \\in (a, b)',
-            reason: 'Since $u < v$ are odd, $u + 2 \\le v$, placing $c = 2^r(u + 1)$ strictly inside $[m, m + n]$.',
+            math: '2^r u < 2^r u\' \\in [m, m + n] \\; (u, u\' \\text{ odd}) \\implies u + 1 \\text{ even},\\; 2^r(u + 1) \\in (2^r u, 2^r u\')',
+            reason: 'Since $u < u\'$ are odd, $u + 2 \\le u\'$, placing $2^r(u + 1)$ strictly inside $[m, m + n]$.',
           },
           {
-            math: '2 \\mid (u + 1) \\implies v_2(c) = r + v_2(u + 1) \\ge r + 1 \\; (\\bot) \\implies \\text{unique } a \\text{ with } v_2(a) = r',
-            reason: 'Contradicts maximality of $r$, proving uniqueness of the winner $a \\in [m, m + n]$.',
+            math: '2 \\mid (u + 1) \\implies v_2\\bigl(2^r(u + 1)\\bigr) = r + v_2(u + 1) \\ge r + 1 \\; (\\bot) \\implies \\text{unique } k_0 \\text{ with } v_2(k_0) = r',
+            reason: 'Contradicts maximality of $r$, proving uniqueness of the winner $k_0 \\in [m, m + n]$.',
             highlight: true,
           },
         ],
         math: [
           'r := \\max\\{v_2(k) : m \\le k \\le m + n\\} \\ge 1',
-          'a = 2^r u < b = 2^r v \\; (u, v \\text{ odd}) \\implies c := 2^r(u + 1) \\in (a, b),\\; v_2(c) \\ge r + 1',
+          '2^r u < 2^r u\' \\; (u, u\' \\text{ odd}) \\implies 2^r(u + 1) \\in (2^r u, 2^r u\'),\\; v_2\\bigl(2^r(u + 1)\\bigr) \\ge r + 1',
         ],
-        note: 'Because $2^r(u + 1)$ sits between any two distinct odd multiples $2^r u < 2^r v$ with $v_2 \\ge r + 1$, a unique integer $a \\in [m, m + n]$ attains $r = \\max v_2(k) \\ge 1$.',
+        note: 'Because $2^r(u + 1)$ sits between any two distinct odd multiples $2^r u < 2^r u\'$ with $v_2 \\ge r + 1$, a unique integer $k_0 \\in [m, m + n]$ attains $r = \\max v_2(k) \\ge 1$.',
         isKeyManipulation: true,
         tag: 'harm2-uniq',
-        chips: [{ text: 'Unique $a$ with $v_2(a) = r$', tone: 'gold', tag: 'harm2-uniq' }],
+        chips: [{ text: 'Unique $k_0$ with $v_2(k_0) = r$', tone: 'gold', tag: 'harm2-uniq' }],
       },
       {
         label: '2. Clear denominators with L = lcm(m, …, m + n)',
-        whyMove: 'Unlike Chapter 1’s $2^{r-1} B$ multiplier, multiplying by $L = \\operatorname{lcm}(m, \\dots, m + n)$ clears every denominator into an integer while Theorem 2.13(3) reads off $v_2(L) = r$ immediately.',
+        whyMove: 'Multiplying by $L = \\operatorname{lcm}(m, \\dots, m + n)$ clears every denominator into an integer at once while Theorem 2.13(3) reads off $v_2(L) = r$ immediately.',
         lines: [
           {
             math: 'L := \\operatorname{lcm}(m, m + 1, \\dots, m + n) \\xrightarrow{\\text{Thm 2.13(3)}} v_2(L) = \\max_{m \\le k \\le m + n} v_2(k) = r \\ge 1',
             reason: 'Repeated application of $v_2(\\operatorname{lcm}) = \\max$ pins $v_2(L) = r$.',
           },
           {
-            math: 'L S = \\frac{L}{a} + \\sum_{\\substack{k = m \\\\ k \\neq a}}^{m + n} \\frac{L}{k} \\qquad \\left(\\text{every } \\frac{L}{k} \\in \\mathbb{Z}_{>0}\\right)',
+            math: 'L S = \\frac{L}{k_0} + \\sum_{\\substack{k = m \\\\ k \\neq k_0}}^{m + n} \\frac{L}{k} \\qquad \\left(\\text{every } \\frac{L}{k} \\in \\mathbb{Z}_{>0}\\right)',
             reason: 'Since $k \\mid L$ for every $k \\in [m, m + n]$, every summand is an integer.',
             highlight: true,
           },
         ],
-        math: ['L = \\operatorname{lcm}(m, m+1, \\dots, m+n) \\implies v_2(L) = r \\ge 1', 'LS = \\frac{L}{a} + \\sum_{\\substack{k=m \\\\ k \\neq a}}^{m+n} \\frac{L}{k}'],
+        math: ['L = \\operatorname{lcm}(m, m+1, \\dots, m+n) \\implies v_2(L) = r \\ge 1', 'LS = \\frac{L}{k_0} + \\sum_{\\substack{k=m \\\\ k \\neq k_0}}^{m+n} \\frac{L}{k}'],
         note: 'Clearing denominators with $L = \\operatorname{lcm}(m, \\dots, m + n)$ gives $v_2(L) = r \\ge 1$ by Theorem 2.13(3) and writes $LS$ as a sum of integers $L/k$.',
         tag: 'harm2-lcm',
         chips: [{ text: '$v_2(L) = r \\ge 1$', tone: 'blue', tag: 'harm2-lcm' }],
@@ -960,11 +960,11 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         label: '3. Parity contradiction',
         lines: [
           {
-            math: 'v_2\\!\\left(\\frac{L}{a}\\right) = v_2(L) - v_2(a) = r - r = 0 \\implies \\frac{L}{a} \\text{ is odd}',
-            reason: 'By Thm 2.13(1), $v_2(a) + v_2(L/a) = v_2(L)$.',
+            math: 'v_2\\!\\left(\\frac{L}{k_0}\\right) = v_2(L) - v_2(k_0) = r - r = 0 \\implies \\frac{L}{k_0} \\text{ is odd}',
+            reason: 'By Thm 2.13(1), $v_2(k_0) + v_2(L/k_0) = v_2(L)$.',
           },
           {
-            math: 'k \\neq a \\implies v_2(k) \\le r - 1 \\implies v_2\\!\\left(\\frac{L}{k}\\right) = r - v_2(k) \\ge 1 \\implies \\frac{L}{k} \\text{ is even}',
+            math: 'k \\neq k_0 \\implies v_2(k) \\le r - 1 \\implies v_2\\!\\left(\\frac{L}{k}\\right) = r - v_2(k) \\ge 1 \\implies \\frac{L}{k} \\text{ is even}',
             reason: 'Every other term in the sum is even.',
           },
           {
@@ -974,10 +974,10 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'v_2(L/a) = r - r = 0 \\;(\\text{odd}), \\qquad \\forall k \\neq a:\\; v_2(L/k) = r - v_2(k) \\ge 1 \\;(\\text{even})',
+          'v_2(L/k_0) = r - r = 0 \\;(\\text{odd}), \\qquad \\forall k \\neq k_0:\\; v_2(L/k) = r - v_2(k) \\ge 1 \\;(\\text{even})',
           'LS \\text{ is odd}, \\quad \\text{yet } S \\in \\mathbb{Z} \\text{ and } 2 \\mid 2^r \\mid L \\implies LS \\text{ even } (\\text{contradiction})',
         ],
-        note: 'Subtracting valuations gives $L/a$ odd and every $L/k$ ($k \\neq a$) even, so $LS$ is odd, contradicting that $2 \\mid L \\mid LS$ whenever $S \\in \\mathbb{Z}$.',
+        note: 'Subtracting valuations gives $L/k_0$ odd and every $L/k$ ($k \\neq k_0$) even, so $LS$ is odd, contradicting that $2 \\mid L \\mid LS$ whenever $S \\in \\mathbb{Z}$.',
         tag: 'harm2-odd',
         chips: [{ text: '$LS = \\text{odd} + \\text{even} \\implies S \\notin \\mathbb{Z}$', tone: 'green', tag: 'harm2-odd' }],
       },
@@ -1057,9 +1057,9 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       }
     ],
     takeaway:
-      'Compare with Problem L3.4 in Chapter 1: using Theorem 2.13 to track $v_2(L)$ directly turns the harmonic-slice argument into a short check that one summand $L/a$ is odd while all others are even.',
+      'Compare with Problem L3.4 in Chapter 1: using Theorem 2.13 to track $v_2(L)$ directly turns the harmonic-slice argument into a short check that one summand $L/k_0$ is odd while all others are even.',
     pitfall:
-      'Do not claim the unique term with maximal $v_2$ is a pure power of $2$: on a general slice $[m, m + n]$ such as $[5, 7]$, the unique maximum $v_2(6) = 1$ occurs at $6 = 2 \\cdot 3$. The proof needs only the uniqueness of $a = 2^r u$ (with $u$ odd), not $u = 1$.',
+      'Do not claim the unique term with maximal $v_2$ is a pure power of $2$: on a general slice $[m, m + n]$ such as $[5, 7]$, the unique maximum $v_2(6) = 1$ occurs at $6 = 2 \\cdot 3$. The proof needs only the uniqueness of $k_0 = 2^r u$ (with $u$ odd), not $u = 1$.',
     relations: [
       { kind: 'requires', target: '2/thm-2.13' },
     ],
@@ -1090,7 +1090,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         whyMove: 'Because $p \\ge 5$ is prime, $3$ cannot divide $p$; apply the Division Algorithm (Thm 1.3) on division by $3$ to place a multiple of $3$ right next to $p$.',
         lines: [
           {
-            math: 'p = 3q + r \\quad (r \\in \\{0, 1, 2\\}); \\qquad p \\ge 5 \\text{ prime} \\implies 3 \\nmid p \\implies r \\in \\{1, 2\\}',
+            math: 'p = 3k + r \\quad (r \\in \\{0, 1, 2\\}); \\qquad p \\ge 5 \\text{ prime} \\implies 3 \\nmid p \\implies r \\in \\{1, 2\\}',
             reason: 'If $r = 0$, then $3 \\mid p$ with $p > 3$, contradicting primality.',
           },
           {

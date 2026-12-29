@@ -676,8 +676,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'Three iterations of $S$ compress a huge power rapidly: bound the number of digits of $4444^{4444}$ via powers of $10$ until $S(B)$ is trapped in an interval shorter than $18$, so modulo $9$ fixes it uniquely.',
         lines: [
           {
-            math: 'N = 4444^{4444} < (10^4)^{4444} = 10^{17776} \\implies D_{10}(N) \\le 17776 \\implies A = S(N) \\le 9 \\cdot 17776 = 159{,}984',
-            reason: 'By Thm 3.3(a), $N < 10^{17776}$ has at most $17776$ decimal digits, each at most $9$.',
+            math: '4444^{4444} < (10^4)^{4444} = 10^{17776} \\implies \\text{at most } 17776 \\text{ digits} \\implies A = S(4444^{4444}) \\le 9 \\cdot 17776 = 159{,}984',
+            reason: 'By Thm 3.3(a), any positive integer below $10^{17776}$ has at most $17776$ decimal digits, each at most $9$.',
           },
           {
             math: '1 \\le A \\le 159{,}984 \\implies B = S(A) \\le \\max\\bigl(S(99{,}999),\\, S(149{,}999)\\bigr) = \\max(45, 41) = 45',
@@ -690,7 +690,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'N = 4444^{4444} < (10^4)^{4444} = 10^{17776} \\implies A = S(N) \\le 9 \\cdot 17776 = 159{,}984',
+          '4444^{4444} < (10^4)^{4444} = 10^{17776} \\implies A = S(4444^{4444}) \\le 9 \\cdot 17776 = 159{,}984',
           'B = S(A) \\le S(99{,}999) = 45, \\qquad 1 \\le S(B) \\le S(39) = 3 + 9 = 12',
         ],
         note: 'Comparing $4444^{4444}$ with $(10^4)^{4444} = 10^{17776}$ caps the digit count at $17776$, so $A \\le 9 \\cdot 17776 = 159{,}984$. Taking the maximal digit sums twice more yields $B \\le S(99{,}999) = 45$ and $1 \\le S(B) \\le S(39) = 12$.',
@@ -700,11 +700,11 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '4. Part (b): Determining S(B) modulo 9',
         whyMove:
-          'Because $S(m) \\equiv m \\pmod{9}$ is invariant under every iteration of $S$, reduce $4444^{4444}$ modulo $9$ and match the residue against the tight interval $[1, 12]$.',
+          'Because digit sums preserve residues modulo $9$ under every iteration of $S$, reduce $4444^{4444}$ modulo $9$ and match the residue against the tight interval $[1, 12]$.',
         lines: [
           {
             math: 'S(B) \\equiv B \\equiv A \\equiv 4444^{4444} \\pmod{9}',
-            reason: 'Apply $S(m) \\equiv m \\pmod{9}$ (Thm 3.8(a)) three times in succession.',
+            reason: 'Apply the mod-$9$ digit-sum invariance (Thm 3.8(a)) three times in succession.',
           },
           {
             math: '4444 \\equiv 4+4+4+4 = 16 \\equiv -2 \\pmod{9}, \\qquad (-2)^3 = -8 \\equiv 1 \\pmod{9}',
@@ -725,7 +725,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           '4444 \\equiv 16 \\equiv -2 \\pmod{9}, \\quad (-2)^3 = -8 \\equiv 1 \\pmod{9}, \\quad 4444 = 3 \\cdot 1481 + 1',
           '4444^{4444} \\equiv (-2)^{3 \\cdot 1481 + 1} \\equiv 1^{1481} \\cdot (-2) \\equiv 7 \\pmod{9} \\implies S(B) = 7',
         ],
-        note: 'Because $S(m) \\equiv m \\pmod 9$ (Theorem 3.8(a)), we have $S(B) \\equiv 4444^{4444} \\equiv (-2)^{4444} \\pmod 9$. Since $(-2)^3 \\equiv 1 \\pmod 9$ and $4444 \\equiv 1 \\pmod 3$, this reduces to $-2 \\equiv 7 \\pmod 9$, and $7$ is the unique integer in $[1, 12]$ congruent to $7$ modulo $9$.',
+        note: 'Applying digit-sum invariance modulo $9$ (Theorem 3.8(a)) three times gives $S(B) \\equiv 4444^{4444} \\equiv (-2)^{4444} \\pmod 9$. Since $(-2)^3 \\equiv 1 \\pmod 9$ and $4444 \\equiv 1 \\pmod 3$, this reduces to $-2 \\equiv 7 \\pmod 9$, and $7$ is the unique integer in $[1, 12]$ congruent to $7$ modulo $9$.',
         isKeyManipulation: true,
         tag: 'ds-imo-mod9',
         chips: [{ text: '$S(B) = 7$', tone: 'violet', tag: 'ds-imo-mod9' }],
@@ -734,7 +734,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: "Alt (Part a): Carry Conservation Theorem (Thm 3.9) in Three Lines",
-        summary: "Apply $S(a) + S(b) - 9c = S(a + b)$ to $n + 9n = 10n$ so $S(9n) = 9c$, then observe that strictly increasing digits allow only a single carry at the units column.",
+        summary: "Apply $S(n) + S(9n) - 9c = S(10n)$ so $S(9n) = 9c$, then observe that strictly increasing digits allow only a single borrow at the units column.",
         steps: [
           {
             label: "1. Relate S(9n) directly to the carry count c of n + 9n = 10n",
@@ -754,7 +754,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             math: [
               "S(n) + S(9n) - 9c = S(n + 9n) = S(10n) = S(n) \\implies S(9n) = 9c"
             ],
-            note: "By Theorem 3.9, adding $a = n$ and $b = 9n$ satisfies $S(n) + S(9n) - 9c = S(10n)$, where $c$ is the total number of carries in $n + 9n = 10n$ (equivalently, the total number of borrows in $10n - n = 9n$). Canceling $S(n)$ gives $S(9n) = 9c$ for every positive integer $n$.",
+            note: "By Theorem 3.9, adding $n$ and $9n$ satisfies $S(n) + S(9n) - 9c = S(10n)$, where $c$ is the total number of carries in $n + 9n = 10n$ (equivalently, the total number of borrows in $10n - n = 9n$). Canceling $S(n)$ gives $S(9n) = 9c$ for every positive integer $n$.",
             isKeyManipulation: true,
             tag: "we-3.19-alt-1",
             chips: [
@@ -769,20 +769,20 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             label: "2. Count exact borrows in the subtraction 10n − n",
             lines: [
               {
-                math: "n = \\overline{d_{k-1} \\dots d_1 d_0} \\; (1 \\le d_{k-1} < \\dots < d_0 \\le 9) \\implies 0 - d_0 \\text{ borrows } 1",
-                reason: "Since $d_0 \\ge 1$, column $0$ of $10n - n$ requires a borrow of $1$ from column $1$."
+                math: "n = \\overline{a_k \\dots a_1 a_0} \\; (1 \\le a_k < \\dots < a_0 \\le 9) \\implies 0 - a_0 \\text{ borrows } 1",
+                reason: "Since $a_0 \\ge 1$, column $0$ of $10n - n$ requires a borrow of $1$ from column $1$."
               },
               {
-                math: "\\text{Column } 1:\\; (d_0 - 1) - d_1 \\ge 0; \\qquad \\text{Column } j \\ge 2:\\; d_{j-1} - d_j \\ge 1 > 0",
-                reason: "Strict inequality $d_{j-1} > d_j$ stops the borrow at column $1$ (with $d_1 = 0$ if $k = 1$) and prevents any higher borrows.",
+                math: "\\text{Column } 1:\\; (a_0 - 1) - a_1 \\ge 0; \\qquad \\text{Column } i \\ge 2:\\; a_{i-1} - a_i \\ge 1 > 0",
+                reason: "Strict inequality $a_{i-1} > a_i$ stops the borrow at column $1$ (with $a_1 = 0$ if $k = 0$) and prevents any higher borrows.",
                 highlight: true
               }
             ],
             math: [
-              "d_{k-1} < d_{k-2} < \\cdots < d_1 < d_0 \\implies 0 - d_0 \\text{ borrows } 1",
-              "\\text{Column } 1:\\; (d_0 - 1) - d_1 \\ge 0; \\qquad \\text{Column } j \\ge 2:\\; d_{j-1} - d_j \\ge 1 > 0"
+              "a_k < a_{k-1} < \\cdots < a_1 < a_0 \\implies 0 - a_0 \\text{ borrows } 1",
+              "\\text{Column } 1:\\; (a_0 - 1) - a_1 \\ge 0; \\qquad \\text{Column } i \\ge 2:\\; a_{i-1} - a_i \\ge 1 > 0"
             ],
-            note: "In column $0$, subtracting $d_0 > 0$ from $0$ triggers exactly $1$ borrow. Because $d_0 > d_1$, the reduced digit $d_0 - 1$ is still $\\ge d_1$, stopping the borrow at column $1$. Every higher column satisfies $d_{j-1} > d_j$, so zero additional borrows occur.",
+            note: "In column $0$, subtracting $a_0 > 0$ from $0$ triggers exactly $1$ borrow. Because $a_0 > a_1$, the reduced digit $a_0 - 1$ is still $\\ge a_1$, stopping the borrow at column $1$. Every higher column satisfies $a_{i-1} > a_i$, so zero additional borrows occur.",
             tag: "we-3.19-alt-2",
             chips: [
               {
@@ -1043,34 +1043,34 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'Translate "sum of distinct powers of $3$" into a digit constraint in base $3$: each coefficient $\\varepsilon_i$ lies in $\\{0, 1\\}$, which is the exact digit alphabet of binary.',
         lines: [
           {
-            math: 'S = \\left\\{\\sum_{i=0}^{m} \\varepsilon_i 3^i > 0 : \\varepsilon_i \\in \\{0, 1\\}\\right\\}',
-            reason: 'Choosing a nonempty subset of distinct powers $3^i$ means setting base-$3$ digits in $\\{0, 1\\}$.',
+            math: 'S = \\left\\{\\sum_{i \\ge 0} \\varepsilon_i 3^i > 0 : \\varepsilon_i \\in \\{0, 1\\}\\right\\}',
+            reason: 'Choosing a nonempty finite subset of distinct powers $3^i$ means setting base-$3$ digits in $\\{0, 1\\}$.',
           },
           {
-            math: '\\Phi\\!\\left(\\sum_{i=0}^{m} \\varepsilon_i 2^i\\right) := \\sum_{i=0}^{m} \\varepsilon_i 3^i \\qquad (\\Phi : \\mathbb{Z}_{>0} \\xrightarrow{\\sim} S)',
+            math: '\\Phi\\!\\left(\\sum_{i \\ge 0} \\varepsilon_i 2^i\\right) := \\sum_{i \\ge 0} \\varepsilon_i 3^i \\qquad (\\Phi : \\mathbb{Z}_{>0} \\xrightarrow{\\sim} S)',
             reason: 'Uniqueness of base-$2$ and base-$3$ expansions (Thm 3.1) makes $\\Phi$ well-defined and bijective.',
             highlight: true,
           },
         ],
         math: [
-          'S = \\left\\{\\sum_{i=0}^{m} \\varepsilon_i 3^i > 0 : \\varepsilon_i \\in \\{0, 1\\}\\right\\}, \\qquad \\Phi\\!\\left(\\sum_{i=0}^{m} \\varepsilon_i 2^i\\right) := \\sum_{i=0}^{m} \\varepsilon_i 3^i',
+          'S = \\left\\{\\sum_{i \\ge 0} \\varepsilon_i 3^i > 0 : \\varepsilon_i \\in \\{0, 1\\}\\right\\}, \\qquad \\Phi\\!\\left(\\sum_{i \\ge 0} \\varepsilon_i 2^i\\right) := \\sum_{i \\ge 0} \\varepsilon_i 3^i',
         ],
         note: 'Every element of $S$ is a positive integer whose base-$3$ digits belong to $\\{0, 1\\}$. By uniqueness of base-$2$ and base-$3$ expansions (Theorem 3.1), the digit-reinterpretation map $\\Phi : \\mathbb{Z}_{>0} \\to S$ is a bijection.',
         tag: 'b23-bij',
-        chips: [{ text: '$\\Phi: (\\varepsilon_m\\dots\\varepsilon_0)_2 \\mapsto (\\varepsilon_m\\dots\\varepsilon_0)_3$', tone: 'blue', tag: 'b23-bij' }],
+        chips: [{ text: '$\\Phi: (\\dots\\varepsilon_1\\varepsilon_0)_2 \\mapsto (\\dots\\varepsilon_1\\varepsilon_0)_3$', tone: 'blue', tag: 'b23-bij' }],
       },
       {
         label: '2. Verifying that Φ is strictly increasing',
         whyMove:
-          'A bijection alone does not guarantee that $\\Phi(100)$ is the $100$-th term; verify strict monotonicity by comparing two binary strings at their highest differing bit $r$.',
+          'A bijection alone does not guarantee that $\\Phi(100)$ is the $100$-th term; verify strict monotonicity by comparing two binary strings at their highest differing bit $i_0$.',
         lines: [
           {
-            math: '1 \\le j < k \\implies \\text{highest differing bit } r \\text{ has } \\varepsilon_r(j) = 0,\\; \\varepsilon_r(k) = 1',
-            reason: 'Because $2^r > \\sum_{i=0}^{r-1} 2^i = 2^r - 1$, the larger integer $k$ must carry the $1$ at bit $r$.',
+            math: '1 \\le j < k \\implies \\text{highest differing bit } i_0 \\text{ has } \\varepsilon_{i_0}(j) = 0,\\; \\varepsilon_{i_0}(k) = 1',
+            reason: 'Because $2^{i_0} > \\sum_{i=0}^{i_0-1} 2^i = 2^{i_0} - 1$, the larger integer $k$ must carry the $1$ at bit $i_0$.',
           },
           {
-            math: '\\Phi(k) - \\Phi(j) \\ge 3^r - \\sum_{i=0}^{r-1} 3^i = 3^r - \\frac{3^r - 1}{2} = \\frac{3^r + 1}{2} > 0',
-            reason: 'Matched digits above $r$ cancel, and even maximal lower digits $1$ in $j$ cannot overtake $3^r$.',
+            math: '\\Phi(k) - \\Phi(j) \\ge 3^{i_0} - \\sum_{i=0}^{i_0-1} 3^i = 3^{i_0} - \\frac{3^{i_0} - 1}{2} = \\frac{3^{i_0} + 1}{2} > 0',
+            reason: 'Matched digits above $i_0$ cancel, and even maximal lower digits $1$ in $j$ cannot overtake $3^{i_0}$.',
           },
           {
             math: '\\Phi(1) < \\Phi(2) < \\dots < \\Phi(k) < \\dots \\implies \\text{the } k\\text{-th term of } S \\text{ is } \\Phi(k)',
@@ -1079,13 +1079,13 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'j < k \\implies \\varepsilon_r(j) = 0,\\; \\varepsilon_r(k) = 1 \\text{ at highest differing bit } r',
-          '\\Phi(k) - \\Phi(j) \\ge 3^r - \\sum_{i=0}^{r-1} 3^i = 3^r - \\frac{3^r - 1}{2} = \\frac{3^r + 1}{2} > 0',
+          'j < k \\implies \\varepsilon_{i_0}(j) = 0,\\; \\varepsilon_{i_0}(k) = 1 \\text{ at highest differing bit } i_0',
+          '\\Phi(k) - \\Phi(j) \\ge 3^{i_0} - \\sum_{i=0}^{i_0-1} 3^i = 3^{i_0} - \\frac{3^{i_0} - 1}{2} = \\frac{3^{i_0} + 1}{2} > 0',
         ],
-        note: 'If $j < k$, look at the highest bit index $r$ where their binary expansions differ: $\\varepsilon_r(j) = 0$ and $\\varepsilon_r(k) = 1$. Even if $j$ has $1$s in every lower slot, $\\Phi(k) - \\Phi(j) \\ge 3^r - \\sum_{i=0}^{r-1} 3^i = (3^r + 1)/2 > 0$, so the $k$-th term of $S$ is $\\Phi(k)$.',
+        note: 'If $j < k$, look at the highest bit index $i_0$ where their binary expansions differ: $\\varepsilon_{i_0}(j) = 0$ and $\\varepsilon_{i_0}(k) = 1$. Even if $j$ has $1$s in every lower slot, $\\Phi(k) - \\Phi(j) \\ge 3^{i_0} - \\sum_{i=0}^{i_0-1} 3^i = (3^{i_0} + 1)/2 > 0$, so the $k$-th term of $S$ is $\\Phi(k)$.',
         isKeyManipulation: true,
         tag: 'b23-ord',
-        chips: [{ text: '$\\Phi(k) - \\Phi(j) \\ge \\frac{3^r + 1}{2} > 0$', tone: 'gold', tag: 'b23-ord' }],
+        chips: [{ text: '$\\Phi(k) - \\Phi(j) \\ge \\frac{3^{i_0} + 1}{2} > 0$', tone: 'gold', tag: 'b23-ord' }],
       },
       {
         label: '3. Evaluating Φ(100) via binary conversion',
@@ -1144,7 +1144,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'Check the digit sum of a $10$-digit pandigital number first: spotting the free factor $9$ upgrades the awkward divisor $11111$ into $99999 = 10^5 - 1$, where $10^5 \\equiv 1$ simplifies everything.',
         lines: [
           {
-            math: 'N := \\overline{abcdefghij} \\;(\\text{digits } 0\\text{–}9 \\text{ once each}) \\implies S(N) = 0 + 1 + \\dots + 9 = 45 \\implies 9 \\mid N',
+            math: 'N \\text{ uses each digit } 0\\text{–}9 \\text{ once} \\implies S(N) = 0 + 1 + \\dots + 9 = 45 \\implies 9 \\mid N',
             reason: 'By Thm 3.8(a), every $10$-digit pandigital number is divisible by $9$.',
           },
           {
@@ -1154,7 +1154,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'N := \\overline{abcdefghij} \\;(\\text{all 10 digits distinct}), \\qquad S(N) = 0 + 1 + \\dots + 9 = 45 \\implies 9 \\mid N',
+          'S(N) = 0 + 1 + \\dots + 9 = 45 \\implies 9 \\mid N',
           '\\gcd(9, 11111) = 1 \\implies 9 \\cdot 11111 = 99999 \\mid N',
         ],
         note: 'Since $S(N) = 0 + 1 + \\dots + 9 = 45$ is divisible by $9$, Theorem 3.8(a) gives $9 \\mid N$. Because $S(11111) = 5$ implies $\\gcd(9, 11111) = 1$, Theorem 1.8(c) upgrades $11111 \\mid N$ to $9 \\cdot 11111 = 99999 \\mid N$.',
@@ -1164,11 +1164,11 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '2. Splitting into five-digit blocks X + Y = 99999',
         whyMove:
-          'Because $99999 = 10^5 - 1$, split the $10$ digits into two $5$-digit blocks $X$ and $Y$ (base $10^5$) so $N \\equiv X + Y \\pmod{99999}$ and size bounds pin $X + Y$ to one value.',
+          'Because $99999 = 10^5 - 1$, split the $10$ digits into its top $5$-digit block $X$ and bottom $5$-digit block $Y$ (base $10^5$) so $N \\equiv X + Y \\pmod{99999}$ and size bounds pin $X + Y$ to one value.',
         lines: [
           {
-            math: 'X := \\overline{abcde},\\; Y := \\overline{fghij} \\implies N = 10^5 X + Y = (10^5 - 1)X + (X + Y) \\equiv X + Y \\pmod{99999}',
-            reason: 'Reduce $10^5 \\equiv 1 \\pmod{99999}$ (Thm 3.7(b) in base $10^5$).',
+            math: 'N = 10^5 X + Y = (10^5 - 1)X + (X + Y) \\equiv X + Y \\pmod{99999}',
+            reason: 'Write $N$ in base $10^5$ using its first $5$ digits $X$ and last $5$ digits $Y$, and reduce $10^5 \\equiv 1 \\pmod{99999}$.',
           },
           {
             math: '0 < X \\le 98765 < 99999,\\quad 0 < Y \\le 98765 < 99999 \\implies 0 < X + Y < 2 \\cdot 99999',
@@ -1181,10 +1181,10 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'X := \\overline{abcde},\\; Y := \\overline{fghij}: \\quad N = 10^5 X + Y \\equiv X + Y \\equiv 0 \\pmod{99999}',
+          'N = 10^5 X + Y \\equiv X + Y \\equiv 0 \\pmod{99999}',
           '0 < X + Y < 2 \\cdot 99999 \\implies X + Y = 99999',
         ],
-        note: 'Writing $N = 10^5 X + Y$ and reducing modulo $99999 = 10^5 - 1$ gives $X + Y \\equiv 0 \\pmod{99999}$. Because $X$ and $Y$ are $5$-digit blocks with distinct digits, $0 < X + Y < 2 \\cdot 99999$, forcing $X + Y = 99999$.',
+        note: 'Splitting $N$ into its top $5$-digit block $X$ and bottom $5$-digit block $Y$ gives $N = 10^5 X + Y \\equiv X + Y \\pmod{99999}$. Because $X$ and $Y$ have distinct digits, $0 < X + Y < 2 \\cdot 99999$, forcing $X + Y = 99999$.',
         tag: 'pan-split',
         chips: [{ text: '$X + Y = 99999$', tone: 'violet', tag: 'pan-split' }],
       },
@@ -1194,22 +1194,22 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'Test whether column addition $X + Y = 99999$ can carry: inspecting the rightmost carrying column exposes a sum of $19$, which two distinct digits can never reach.',
         lines: [
           {
-            math: '\\text{Rightmost carrying column (incoming carry } 0\\text{)}: \\quad u + v = 9 + 10 = 19',
-            reason: 'To output digit $9$ while generating a carry of $1$ with no incoming carry, the column sum must be $19$.',
+            math: '\\text{Rightmost carrying column (incoming carry } 0\\text{)}: \\quad (\\text{column sum}) = 9 + 10 = 19',
+            reason: 'To output digit $9$ while generating a carry of $1$ with no incoming carry, the two column digits must sum to $19$.',
           },
           {
-            math: 'u, v \\in \\{0, \\dots, 9\\} \\text{ distinct} \\implies u + v \\le 8 + 9 = 17 < 19 \\quad (\\text{contradiction})',
+            math: '\\text{Distinct digits in } \\{0, \\dots, 9\\} \\implies (\\text{column sum}) \\le 8 + 9 = 17 < 19 \\quad (\\text{contradiction})',
             reason: 'No pair of distinct decimal digits sums to $19$, so zero carries occur in $X + Y = 99999$.',
           },
           {
-            math: 'a + f = b + g = c + h = d + i = e + j = 9',
-            reason: 'With zero carries across all five columns, every vertical pair sums to $9$.',
+            math: '\\text{All 5 vertical digit pairs of } X \\text{ and } Y \\text{ sum to } 9',
+            reason: 'With zero carries across all five columns, each digit of $X$ pairs with its complement to $9$ in $Y$.',
             highlight: true,
           },
         ],
         math: [
           '\\text{Distinct digits} \\implies \\text{max column sum } 8 + 9 = 17 < 19 \\implies \\text{no carries}',
-          'a + f = b + g = c + h = d + i = e + j = 9',
+          '\\text{Every aligned digit pair in } X \\text{ and } Y \\text{ sums to } 9',
         ],
         note: 'Suppose at least one column of $X + Y = 99999$ produced a carry, and consider the rightmost such column. Receiving incoming carry $0$, its two digits would need to sum to $19$ to leave $9$ and carry $1$, which is impossible since two distinct digits sum to at most $8 + 9 = 17$. Hence every column sums to $9$.',
         isKeyManipulation: true,
@@ -1217,7 +1217,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Max sum $8+9=17 < 19$ ⇒ 0 carries', tone: 'gold', tag: 'pan-nocarry' }],
       },
       {
-        label: '4. Counting valid arrangements and excluding a = 0',
+        label: '4. Counting valid arrangements and excluding leading zero',
         lines: [
           {
             math: '\\text{5 pairs: } \\{0, 9\\},\\; \\{1, 8\\},\\; \\{2, 7\\},\\; \\{3, 6\\},\\; \\{4, 5\\} \\implies 5! \\cdot 2^5 = 120 \\cdot 32 = 3840 \\text{ strings}',
@@ -1228,16 +1228,16 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Verify sufficiency: every such pandigital string is automatically divisible by $99999$ and hence by $11111$.',
           },
           {
-            math: 'a \\neq 0 \\text{ removes } \\frac{1}{10} \\text{ of strings by symmetry} \\implies \\frac{9}{10} \\cdot 3840 = 3456',
-            reason: 'All $10$ digits appear equally often in the leading slot $a$ ($384$ strings start with $0$), leaving $3456$.',
+            math: '\\text{Exclude leading digit } 0 \\text{ (fraction } \\tfrac{1}{10} \\text{ by symmetry)} \\implies \\frac{9}{10} \\cdot 3840 = 3456',
+            reason: 'All $10$ digits appear equally often in the leftmost slot ($384$ strings start with $0$), leaving $3456$.',
             highlight: true,
           },
         ],
         math: [
           '\\text{5 pairs: } \\{0, 9\\},\\; \\{1, 8\\},\\; \\{2, 7\\},\\; \\{3, 6\\},\\; \\{4, 5\\} \\implies 5! \\cdot 2^5 = 120 \\cdot 32 = 3840 \\text{ strings}',
-          '\\text{Exclude } a = 0 \\text{ (fraction } \\tfrac{1}{10} \\text{ by symmetry): } \\frac{9}{10} \\cdot 3840 = 3456',
+          '\\text{Exclude leading digit } 0 \\text{ (fraction } \\tfrac{1}{10} \\text{ by symmetry): } \\frac{9}{10} \\cdot 3840 = 3456',
         ],
-        note: 'The five complementary pairs $\\{0,9\\}, \\{1,8\\}, \\{2,7\\}, \\{3,6\\}, \\{4,5\\}$ can be assigned to the five columns in $5!$ ways and oriented top-to-bottom in $2^5$ ways, giving $3840$ strings, all divisible by $99999$. By symmetry, $1/10$ of these have leading digit $a = 0$, leaving $\\frac{9}{10} \\cdot 3840 = 3456$ ten-digit integers.',
+        note: 'The five complementary pairs $\\{0,9\\}, \\{1,8\\}, \\{2,7\\}, \\{3,6\\}, \\{4,5\\}$ can be assigned to the five columns in $5!$ ways and oriented top-to-bottom in $2^5$ ways, giving $3840$ strings, all divisible by $99999$. By symmetry, $1/10$ of these start with leading digit $0$, leaving $\\frac{9}{10} \\cdot 3840 = 3456$ ten-digit integers.',
         tag: 'pan-count',
         chips: [{ text: '$\\frac{9}{10} \\cdot 5! \\cdot 2^5 = 3456$', tone: 'green', tag: 'pan-count' }],
       },
@@ -1272,7 +1272,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '1. Criterion for divisibility by 3 in base 9',
         whyMove:
-          'Compare the divisor $3$ directly against the base $b = 9$: because $3 \\mid 9^1$, every place value from $9^1$ upward vanishes modulo $3$, giving a single-digit trailing test.',
+          'Compare the divisor $3$ directly against the base $9$: because $3 \\mid 9^1$, every place value from $9^1$ upward vanishes modulo $3$, giving a single-digit trailing test.',
         lines: [
           {
             math: 'N = (a_k \\dots a_1 a_0)_9 = \\sum_{i=0}^{k} a_i 9^i',
@@ -1294,7 +1294,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '2. Criterion for divisibility by 8 in base 9',
         whyMove:
-          'Recognize $8 = 9 - 1$: just as $9 = 10 - 1$ governs the digit sum in base $10$, $b - 1 = 8$ governs the base-$9$ digit sum via Theorem 3.7(b).',
+          'Recognize $8 = 9 - 1$: just as $9 = 10 - 1$ governs the digit sum in base $10$, $8 = 9 - 1$ governs the base-$9$ digit sum via Theorem 3.7(b).',
         lines: [
           {
             math: '9 \\equiv 1 \\pmod{8} \\implies 9^i \\equiv 1^i = 1 \\pmod{8} \\quad (\\forall\\, i \\ge 0)',
@@ -1302,7 +1302,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: 'N = \\sum_{i=0}^{k} a_i 9^i \\equiv \\sum_{i=0}^{k} a_i = S_9(N) \\pmod{8} \\iff \\bigl(8 \\mid N \\iff 8 \\mid S_9(N)\\bigr)',
-            reason: 'Apply Thm 3.7(b) with $b = 9$ and $d = 8$ to equate divisibility with the base-$9$ digit sum.',
+            reason: 'Apply Thm 3.7(b) in base $9$ for divisor $8$ to equate divisibility with the base-$9$ digit sum.',
             highlight: true,
           },
         ],
@@ -1388,10 +1388,10 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       {
         label: '2. Part (b): Mirror indices have opposite parity',
         whyMove:
-          'Index a $2m$-digit palindrome from $0$ to $2m - 1$: every digit pairs with its mirror twin at an index whose sum with $i$ is odd, forcing opposite signs in the $11$-test.',
+          'Index a $2m$-digit palindrome $N$ from $0$ to $2m - 1$: every digit pairs with its mirror twin at an index whose sum with $i$ is odd, forcing opposite signs in the $11$-test.',
         lines: [
           {
-            math: 'P = \\overline{a_{2m-1} a_{2m-2} \\dots a_1 a_0}, \\qquad a_{2m-1-i} = a_i \\quad (0 \\le i \\le m - 1)',
+            math: 'N = \\overline{a_{2m-1} a_{2m-2} \\dots a_1 a_0}, \\qquad a_{2m-1-i} = a_i \\quad (0 \\le i \\le m - 1)',
             reason: 'An even-length palindrome splits cleanly into $m$ mirror pairs with no lone center digit.',
           },
           {
@@ -1401,10 +1401,10 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          'P = \\overline{a_{2m-1} a_{2m-2} \\dots a_1 a_0}, \\qquad a_{2m-1-i} = a_i \\quad (0 \\le i \\le m - 1)',
+          'N = \\overline{a_{2m-1} a_{2m-2} \\dots a_1 a_0}, \\qquad a_{2m-1-i} = a_i \\quad (0 \\le i \\le m - 1)',
           '(2m - 1 - i) + i = 2m - 1 \\text{ (odd)} \\implies (-1)^{2m-1-i} = -(-1)^i',
         ],
-        note: 'In a $2m$-digit palindrome, mirrored positions $i$ and $2m - 1 - i$ satisfy $a_{2m-1-i} = a_i$. Since their indices sum to the odd integer $2m - 1$, one index is even and the other is odd, giving opposite signs $(-1)^{2m-1-i} = -(-1)^i$.',
+        note: 'In a $2m$-digit palindrome $N$, mirrored positions $i$ and $2m - 1 - i$ satisfy $a_{2m-1-i} = a_i$. Since their indices sum to the odd integer $2m - 1$, one index is even and the other is odd, giving opposite signs $(-1)^{2m-1-i} = -(-1)^i$.',
         isKeyManipulation: true,
         tag: 'pal-pair',
         chips: [{ text: '$(-1)^{2m-1-i} = -(-1)^i$', tone: 'gold', tag: 'pal-pair' }],
@@ -1413,22 +1413,22 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         label: '3. Cancellation of the alternating digit sum',
         lines: [
           {
-            math: 'S_{\\text{alt}}(P) = \\sum_{i=0}^{m-1} \\bigl((-1)^i a_i + (-1)^{2m-1-i} a_{2m-1-i}\\bigr) = \\sum_{i=0}^{m-1} \\bigl((-1)^i - (-1)^i\\bigr) a_i = 0',
+            math: 'S_{\\text{alt}}(N) = \\sum_{i=0}^{m-1} \\bigl((-1)^i a_i + (-1)^{2m-1-i} a_{2m-1-i}\\bigr) = \\sum_{i=0}^{m-1} \\bigl((-1)^i - (-1)^i\\bigr) a_i = 0',
             reason: 'Substitute $a_{2m-1-i} = a_i$ and $(-1)^{2m-1-i} = -(-1)^i$ so all $m$ pairs vanish identically.',
           },
           {
-            math: 'P \\equiv S_{\\text{alt}}(P) = 0 \\pmod{11} \\implies 11 \\mid P',
-            reason: 'By Thm 3.8(b), zero alternating digit sum proves $11 \\mid P$.',
+            math: 'N \\equiv S_{\\text{alt}}(N) = 0 \\pmod{11} \\implies 11 \\mid N',
+            reason: 'By Thm 3.8(b), zero alternating digit sum proves $11 \\mid N$.',
             highlight: true,
           },
         ],
         math: [
-          'S_{\\text{alt}}(P) = \\sum_{i=0}^{m-1} \\bigl((-1)^i a_i + (-1)^{2m-1-i} a_{2m-1-i}\\bigr) = \\sum_{i=0}^{m-1} \\bigl((-1)^i - (-1)^i\\bigr) a_i = 0',
-          'P \\equiv S_{\\text{alt}}(P) = 0 \\pmod{11} \\implies 11 \\mid P',
+          'S_{\\text{alt}}(N) = \\sum_{i=0}^{m-1} \\bigl((-1)^i a_i + (-1)^{2m-1-i} a_{2m-1-i}\\bigr) = \\sum_{i=0}^{m-1} \\bigl((-1)^i - (-1)^i\\bigr) a_i = 0',
+          'N \\equiv S_{\\text{alt}}(N) = 0 \\pmod{11} \\implies 11 \\mid N',
         ],
-        note: 'Pairing each digit with its mirror twin in $S_{\\text{alt}}(P)$ cancels every pair to $(+a_i) + (-a_i) = 0$. By Theorem 3.8(b), $P \\equiv S_{\\text{alt}}(P) = 0 \\pmod{11}$, so $11 \\mid P$.',
+        note: 'Pairing each digit with its mirror twin in $S_{\\text{alt}}(N)$ cancels every pair to $(+a_i) + (-a_i) = 0$. By Theorem 3.8(b), $N \\equiv S_{\\text{alt}}(N) = 0 \\pmod{11}$, so $11 \\mid N$.',
         tag: 'pal-11',
-        chips: [{ text: '$S_{\\text{alt}}(P) = 0 \\Rightarrow 11 \\mid P$', tone: 'green', tag: 'pal-11' }],
+        chips: [{ text: '$S_{\\text{alt}}(N) = 0 \\Rightarrow 11 \\mid N$', tone: 'green', tag: 'pal-11' }],
       },
     ],
     takeaway:
@@ -1690,17 +1690,17 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Induction multiplying LHS by $10$ and RHS by $7$ rules out every $k \\ge 4$ since $a_k \\ge 1$.',
           },
           {
-            math: 'k = 3:\\; 314a + 2b = 4c + d \\quad (a \\ge 1 \\implies \\text{LHS} \\ge 314 > 30 \\ge \\text{RHS}) \\implies k \\le 2',
-            reason: 'Substituting $k = 3$ with $0 \\le b, c, d \\le 6$ also fails, capping $N$ at $3$ base-$7$ digits.',
+            math: 'k = 3:\\; 314 a_3 + 2 a_2 = 4 a_1 + a_0 \\quad (a_3 \\ge 1 \\implies \\text{LHS} \\ge 314 > 30 \\ge \\text{RHS}) \\implies k \\le 2',
+            reason: 'Substituting $k = 3$ with $0 \\le a_2, a_1, a_0 \\le 6$ also fails, capping $N$ at $3$ base-$7$ digits.',
             highlight: true,
           },
         ],
         math: [
           '(10^k - 2 \\cdot 7^k) a_k = \\sum_{i=0}^{k-1} a_i (2 \\cdot 7^i - 10^i) \\le 6 \\sum_{i=0}^{k-1} 2 \\cdot 7^i = 2(7^k - 1)',
           'k \\ge 4: \\; 10^4 = 10000 > 9604 = 4 \\cdot 7^4 \\implies (10^k - 2 \\cdot 7^k) a_k > 2 \\cdot 7^k > 2(7^k - 1)',
-          'k = 3:\\; 314a + 2b = 4c + d \\quad (\\text{LHS} \\ge 314,\\; \\text{RHS} \\le 30,\\; \\text{impossible})',
+          'k = 3:\\; 314 a_3 + 2 a_2 = 4 a_1 + a_0 \\quad (\\text{LHS} \\ge 314,\\; \\text{RHS} \\le 30,\\; \\text{impossible})',
         ],
-        note: 'Move the leading term $(10^k - 2 \\cdot 7^k)a_k$ to the left and bound the remaining digits by $6$ on the right: the tail sum is at most $2(7^k - 1)$. For $k \\ge 4$, $10^k > 4 \\cdot 7^k$ makes the left side exceed $2 \\cdot 7^k$, and for $k = 3$ we get $314a + 2b = 4c + d$ with $\\text{LHS} \\ge 314 > 30 \\ge \\text{RHS}$, so $k \\le 2$.',
+        note: 'Move the leading term $(10^k - 2 \\cdot 7^k)a_k$ to the left and bound the remaining digits by $6$ on the right: the tail sum is at most $2(7^k - 1)$. For $k \\ge 4$, $10^k > 4 \\cdot 7^k$ makes the left side exceed $2 \\cdot 7^k$, and for $k = 3$ we get $314 a_3 + 2 a_2 = 4 a_1 + a_0$ with $\\text{LHS} \\ge 314 > 30 \\ge \\text{RHS}$, so $k \\le 2$.',
         isKeyManipulation: true,
         tag: 'd710-cap',
         chips: [{ text: '$k \\le 2$ (at most 3 base-7 digits)', tone: 'blue', tag: 'd710-cap' }],
@@ -1709,12 +1709,12 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         label: '3. Part (b): Maximizing over 3-digit base-7 solutions',
         lines: [
           {
-            math: '100a + 10b + c = 2(49a + 7b + c) \\iff 2a = 4b + c \\qquad (1 \\le a \\le 6,\\; 0 \\le b, c \\le 6)',
+            math: '100 a_2 + 10 a_1 + a_0 = 2(49 a_2 + 7 a_1 + a_0) \\iff 2 a_2 = 4 a_1 + a_0 \\qquad (1 \\le a_2 \\le 6,\\; 0 \\le a_1, a_0 \\le 6)',
             reason: 'Simplify the $3$-digit base-$7$ equation; any $1$- or $2$-digit number is $< 49$.',
           },
           {
-            math: 'a = 6 \\implies 4b + c = 12 \\; (0 \\le b, c \\le 6) \\implies (b, c) \\in \\{(3, 0),\\; (2, 4)\\}',
-            reason: 'Maximize the leading digit $a = 6$ first (since $a \\le 5$ gives $< (600)_7 = 294$); $b = 1$ needs $c = 8 > 6$.',
+            math: 'a_2 = 6 \\implies 4 a_1 + a_0 = 12 \\; (0 \\le a_1, a_0 \\le 6) \\implies (a_1, a_0) \\in \\{(3, 0),\\; (2, 4)\\}',
+            reason: 'Maximize the leading digit $a_2 = 6$ first (since $a_2 \\le 5$ gives $< (600)_7 = 294$); $a_1 = 1$ needs $a_0 = 8 > 6$.',
           },
           {
             math: '(630)_7 = 6 \\cdot 49 + 3 \\cdot 7 = 315 > (624)_7 = 312, \\qquad 630 = 2 \\cdot 315',
@@ -1723,11 +1723,11 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
         ],
         math: [
-          '100a + 10b + c = 2(49a + 7b + c) \\iff 2a = 4b + c',
-          'a = 6 \\implies 4b + c = 12 \\; (0 \\le b, c \\le 6) \\implies (b, c) \\in \\{(3, 0), (2, 4)\\}',
+          '100 a_2 + 10 a_1 + a_0 = 2(49 a_2 + 7 a_1 + a_0) \\iff 2 a_2 = 4 a_1 + a_0',
+          'a_2 = 6 \\implies 4 a_1 + a_0 = 12 \\; (0 \\le a_1, a_0 \\le 6) \\implies (a_1, a_0) \\in \\{(3, 0), (2, 4)\\}',
           '(630)_7 = 6 \\cdot 49 + 3 \\cdot 7 = 315, \\qquad 630 = 2 \\cdot 315',
         ],
-        note: 'Every $1$- or $2$-digit base-$7$ number is less than $49$, and any $3$-digit base-$7$ number with $a \\le 5$ is strictly less than $(600)_7 = 294$.\n\nFor $k = 2$, the equation $100a + 10b + c = 2(49a + 7b + c)$ simplifies to $2a = 4b + c$. Setting the maximal leading digit $a = 6$ gives $(b, c) \\in \\{(3, 0), (2, 4)\\}$, and $(630)_7 = 315$ beats $(624)_7 = 312$.',
+        note: 'Every $1$- or $2$-digit base-$7$ number is less than $49$, and any $3$-digit base-$7$ number with $a_2 \\le 5$ is strictly less than $(600)_7 = 294$.\n\nFor $k = 2$, the equation $100 a_2 + 10 a_1 + a_0 = 2(49 a_2 + 7 a_1 + a_0)$ simplifies to $2 a_2 = 4 a_1 + a_0$. Setting the maximal leading digit $a_2 = 6$ gives $(a_1, a_0) \\in \\{(3, 0), (2, 4)\\}$, and $(630)_7 = 315$ beats $(624)_7 = 312$.',
         tag: 'd710-max',
         chips: [{ text: 'Max $7\\text{–}10$ double $= 315$', tone: 'green', tag: 'd710-max' }],
       },
@@ -1735,7 +1735,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     takeaway:
       'When the same digit string is evaluated in two bases $b_1 < b_2$, isolating the leading term $(b_2^k - c b_1^k)a_k$ against the maximal tail $c(b_1^k - 1)$ bounds the number of digits $k$ before any casework.',
     pitfall:
-      'In part (a), $d \\equiv 4 \\pmod 9$ pins down $d = 4$ uniquely only because $4 \\not\\equiv 0 \\pmod 9$. Had the remainder been $0 \\pmod 9$, both $d = 0$ and $d = 9$ would remain possible.\n\nIn part (b), remember that base-$7$ digits satisfy $0 \\le b, c \\le 6$, which rules out $(b, c) = (1, 8)$ in $4b + c = 12$.',
+      'In part (a), $d \\equiv 4 \\pmod 9$ pins down $d = 4$ uniquely only because $4 \\not\\equiv 0 \\pmod 9$. Had the remainder been $0 \\pmod 9$, both $d = 0$ and $d = 9$ would remain possible.\n\nIn part (b), remember that base-$7$ digits satisfy $0 \\le a_1, a_0 \\le 6$, which rules out $(a_1, a_0) = (1, 8)$ in $4 a_1 + a_0 = 12$.',
     relations: [
       { kind: 'requires', target: '3/thm-3.1' },
       { kind: 'requires', target: '3/thm-3.8' },

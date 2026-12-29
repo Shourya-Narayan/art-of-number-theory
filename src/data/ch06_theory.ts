@@ -37,7 +37,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Aliquot sum and prime-factor counters ω, Ω',
-        math: ['s(n) = \\sigma(n) - n, \\qquad \\omega(n) = r, \\qquad \\Omega(n) = e_1 + \\cdots + e_r \\quad (n = p_1^{e_1}\\cdots p_r^{e_r})'],
+        math: ['s(n) = \\sigma(n) - n, \\qquad \\omega(n) = \\sum_{p \\mid n} 1, \\qquad \\Omega(n) = \\sum_{p^a \\parallel n} a'],
         note: 'For $n = 12 = 2^2 \\cdot 3$: divisors are $\\{1,2,3,4,6,12\\}$, so $\\tau(12) = 6$, $\\sigma(12) = 28$, $s(12) = 16$, $\\omega(12) = 2$, and $\\Omega(12) = 3$.',
         tag: 'omega-Omega',
         chips: [
@@ -127,15 +127,15 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Complementary involution d ↔ n/d',
-        math: ['\\iota : D(n) \\to D(n), \\qquad \\iota(d) = \\frac{n}{d}, \\qquad \\iota(\\iota(d)) = d'],
-        note: 'As $d$ runs over all positive divisors $D(n)$ of $n$, its partner $n/d$ runs over the exact same set in reverse order. A fixed point satisfies $d = n/d \\iff d^2 = n$.',
+        math: ['d \\longmapsto \\frac{n}{d} \\text{ bijects positive divisors of } n \\text{ onto themselves}, \\qquad \\frac{n}{d} = d \\iff d^2 = n'],
+        note: 'As $d$ runs over all positive divisors of $n$, its partner $n/d$ runs over the exact same set in reverse order. A fixed point satisfies $d = n/d \\iff d^2 = n$.',
         tag: 'involution',
         chips: [{ text: '$d \\leftrightarrow n/d$', tone: 'blue', tag: 'involution' }],
       },
       {
-        label: '2. Product of all divisors P = n^(τ(n)/2)',
-        math: ['P^2 = \\left(\\prod_{d \\mid n} d\\right)\\left(\\prod_{d \\mid n} \\frac{n}{d}\\right) = \\prod_{d \\mid n} n = n^{\\tau(n)} \\implies P = n^{\\tau(n)/2}'],
-        note: 'Multiplying the product by its reversed copy collapses every factor to $n$. Taking the positive square root works even when $\\tau(n)$ is odd, because then $n$ is a square so $n^{1/2} \\in \\mathbb{N}$.',
+        label: '2. Product of all divisors equals n^(τ(n)/2)',
+        math: ['\\left(\\prod_{d \\mid n} d\\right)^2 = \\left(\\prod_{d \\mid n} d\\right)\\left(\\prod_{d \\mid n} \\frac{n}{d}\\right) = \\prod_{d \\mid n} n = n^{\\tau(n)} \\implies \\prod_{d \\mid n} d = n^{\\tau(n)/2}'],
+        note: 'Multiplying the divisor product by its reversed copy collapses every factor to $n$. Taking the positive square root works even when $\\tau(n)$ is odd, because then $n$ is a square so $n^{1/2} \\in \\mathbb{N}$.',
         isKeyManipulation: true,
         tag: 'div-prod',
         chips: [{ text: '$\\prod_{d \\mid n} d = n^{\\tau(n)/2}$', tone: 'green', tag: 'div-prod' }],
@@ -143,22 +143,22 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Parity of τ(n) and sum of reciprocals',
         math: [
-          '\\tau(n) \\text{ odd} \\iff \\text{every } (e_i + 1) \\text{ odd} \\iff \\text{every } e_i \\text{ even} \\iff n = m^2',
+          '\\tau(n) \\text{ odd} \\iff \\text{every prime exponent of } n \\text{ is even} \\iff \\sqrt{n} \\in \\mathbb{N}',
           '\\sum_{d \\mid n} \\frac{1}{d} = \\frac{1}{n} \\sum_{d \\mid n} \\frac{n}{d} = \\frac{1}{n} \\sum_{d\' \\mid n} d\' = \\frac{\\sigma(n)}{n}',
         ],
-        note: 'Both the involution (unique fixed point $\\sqrt{n}$) and the product formula $\\prod(e_i+1)$ independently confirm $\\tau(n)$ is odd $\\iff n$ is a perfect square ($n = m^2$). Re-indexing $d\' = n/d$ turns reciprocal sums into $\\sigma(n)/n$.',
+        note: 'Both the involution (unique fixed point $\\sqrt{n}$) and the prime-power product formula (Thm 6.2(1)) independently confirm $\\tau(n)$ is odd $\\iff n$ is a perfect square. Re-indexing $d\' = n/d$ turns reciprocal sums into $\\sigma(n)/n$.',
         isKeyManipulation: true,
         tag: 'parity-recip',
         chips: [
-          { text: '$\\tau(n) \\text{ odd} \\iff n = m^2$', tone: 'gold', tag: 'parity-recip' },
+          { text: '$\\tau(n) \\text{ odd} \\iff n \\text{ square}$', tone: 'gold', tag: 'parity-recip' },
           { text: '$\\sum 1/d = \\sigma(n)/n$', tone: 'violet', tag: 'parity-recip' },
         ],
       },
       {
         label: '4. Universal bound τ(n) < 2√n',
         math: [
-          'n = m^2: \\quad |\\{d < \\sqrt{n}\\}| \\le \\sqrt{n} - 1 \\implies \\tau(n) \\le 2(\\sqrt{n}-1) + 1 = 2\\sqrt{n} - 1 < 2\\sqrt{n}',
-          'n \\ne m^2: \\quad |\\{d < \\sqrt{n}\\}| \\le \\lfloor\\sqrt{n}\\rfloor < \\sqrt{n} \\implies \\tau(n) \\le 2\\lfloor\\sqrt{n}\\rfloor < 2\\sqrt{n}',
+          '\\sqrt{n} \\in \\mathbb{N}: \\quad \\bigl|\\{d \\mid n : d < \\sqrt{n}\\}\\bigr| \\le \\sqrt{n} - 1 \\implies \\tau(n) \\le 2(\\sqrt{n}-1) + 1 = 2\\sqrt{n} - 1 < 2\\sqrt{n}',
+          '\\sqrt{n} \\notin \\mathbb{N}: \\quad \\bigl|\\{d \\mid n : d < \\sqrt{n}\\}\\bigr| \\le \\lfloor\\sqrt{n}\\rfloor < \\sqrt{n} \\implies \\tau(n) \\le 2\\lfloor\\sqrt{n}\\rfloor < 2\\sqrt{n}',
         ],
         note: 'Every pair $\\{d, n/d\\}$ contains exactly one divisor $d < \\sqrt{n}$, and there are fewer than $\\sqrt{n}$ positive integers below $\\sqrt{n}$.',
         tag: 'two-sqrt',
@@ -348,8 +348,8 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         whyMove: 'Factor out the full power of $2$ from an even perfect number $n = 2^{k-1}m$ ($m$ odd) so $\\sigma(n) = 2n$ isolates $\\sigma(m)$ against $m$.',
         lines: [
           {
-            math: 'n \\text{ even} \\implies n = 2^{k-1} m \\quad (k \\ge 2,\\; m \\text{ odd},\\; \\gcd(2^{k-1}, m) = 1)',
-            reason: 'Every even positive integer has $v_2(n) = k - 1 \\ge 1$, making $k \\ge 2$, $2^k - 1 \\ge 3$, and $m$ coprime to $2^{k-1}$.',
+            math: 'n \\text{ even} \\implies n = 2^{k-1} m \\quad (2^{k-1} \\parallel n,\\; k \\ge 2,\\; m \\text{ odd},\\; \\gcd(2^{k-1}, m) = 1)',
+            reason: 'Every even positive integer satisfies $2^{k-1} \\parallel n$ for a unique $k \\ge 2$, making $2^k - 1 \\ge 3$ and $m$ odd and coprime to $2^{k-1}$.',
           },
           {
             math: '\\sigma(n) = \\sigma(2^{k-1})\\,\\sigma(m) = (2^k - 1)\\,\\sigma(m)',
@@ -362,7 +362,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
         ],
         math: ['n = 2^{k-1} m \\quad (k \\ge 2,\\; m \\text{ odd}) \\implies 2^k m = 2n = \\sigma(n) = (2^k - 1)\\sigma(m)'],
-        note: 'Because $n$ is even, $v_2(n) = k - 1 \\ge 1$, so $k \\ge 2$, $2^k - 1 \\ge 3$, and $m$ is odd with $\\gcd(2^{k-1}, m) = 1$. Multiplicativity of $\\sigma$ then splits $\\sigma(2^{k-1}m) = \\sigma(2^{k-1})\\sigma(m) = (2^k - 1)\\sigma(m)$.',
+        note: 'Because $n$ is even, its exact $2$-part is $2^{k-1} \\parallel n$ with $k \\ge 2$, so $2^k - 1 \\ge 3$ and $m$ is odd with $\\gcd(2^{k-1}, m) = 1$. Multiplicativity of $\\sigma$ then splits $\\sigma(2^{k-1}m) = \\sigma(2^{k-1})\\sigma(m) = (2^k - 1)\\sigma(m)$.',
         tag: 'euler-setup',
         chips: [{ text: '$(2^k-1)\\sigma(m) = 2^k m$', tone: 'blue', tag: 'euler-setup' }],
       },
@@ -404,12 +404,12 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'q = 1 \\implies m = 2^k - 1,\\quad \\sigma(m) = m + 1 \\implies m = 2^k - 1 \\text{ is prime (and } k = p \\text{ is prime)}',
-            reason: 'Only $q = 1$ survives, giving $\\sigma(m) = m + 1$ so $m$ is prime; any composite $k = ab$ ($a, b > 1$) yields the proper factor $(2^a - 1) \\mid (2^k - 1)$.',
+            reason: 'Only $q = 1$ survives, giving $\\sigma(m) = m + 1$ so $m$ is prime; any proper divisor of $k$ would produce a proper algebraic factor of $2^k - 1$.',
             highlight: true,
           },
         ],
         math: ['q < m \\text{ and } q \\mid m \\implies \\sigma(m) \\ge m + q + 1 \\text{ if } q > 1 \\;(\\text{contradiction}) \\implies q = 1'],
-        note: 'Because $2^k - 1 \\ge 3$, $q$ is a proper divisor of $m$. If $q > 1$, then $1, q, m$ are three distinct divisors of $m$, forcing $\\sigma(m) \\ge m + q + 1 > m + q$, a contradiction.\n\nTherefore $q = 1$, $m = 2^k - 1$, and $\\sigma(m) = m + 1$, so $m$ is prime. Moreover, $k$ must be prime: if $k = ab$ with $a, b > 1$, then $2^a - 1$ would properly divide $(2^a)^b - 1 = 2^k - 1$, so $m$ is a prime of the form $2^p - 1$ (studied next as Mersenne primes).',
+        note: 'Because $2^k - 1 \\ge 3$, $q$ is a proper divisor of $m$. If $q > 1$, then $1, q, m$ are three distinct divisors of $m$, forcing $\\sigma(m) \\ge m + q + 1 > m + q$, a contradiction.\n\nTherefore $q = 1$, $m = 2^k - 1$, and $\\sigma(m) = m + 1$, so $m$ is prime. Moreover, $k$ itself must be prime: any proper divisor of $k$ produces a proper factor of $2^k - 1$ by geometric factorization, so $m = M_p = 2^p - 1$ is a Mersenne prime.',
         isKeyManipulation: true,
         tag: 'q-equals-1',
         chips: [
@@ -488,7 +488,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
               '\\sum_{d \\mid m} \\frac{1}{d} = \\frac{1}{m}\\sum_{d \\mid m} \\frac{m}{d} = \\frac{\\sigma(m)}{m} = 1 + \\frac{1}{2^k - 1}',
               '\\{1,\\; 2^k - 1\\} \\subseteq \\{d : d \\mid m\\} \\implies \\{d : d \\mid m\\} = \\{1,\\; 2^k - 1\\} \\implies m = 2^k - 1 \\text{ is prime}',
             ],
-            note: 'Pairing each divisor $d$ with $m/d$ identifies $\\sigma(m)/m = \\sum_{d \\mid m} 1/d$. Because $1$ and $2^k - 1$ are distinct divisors of $m$ whose reciprocals already exhaust the entire sum $1 + 1/(2^k - 1)$, no third positive divisor of $m$ can exist.\n\nSince the largest divisor of $m$ is $m$ itself, $m = 2^k - 1$ has only two positive divisors and is prime. Consequently $k = p$ must also be prime, because a composite $k = ab$ with $a, b > 1$ would produce the proper factor $(2^a - 1) \\mid (2^{ab} - 1)$, so $m$ is a prime of the form $2^p - 1$.',
+            note: 'Pairing each divisor $d$ with $m/d$ identifies $\\sigma(m)/m = \\sum_{d \\mid m} 1/d$. Because $1$ and $2^k - 1$ are distinct divisors of $m$ whose reciprocals already exhaust the entire sum $1 + 1/(2^k - 1)$, no third positive divisor of $m$ can exist.\n\nSince the largest divisor of $m$ is $m$ itself, $m = 2^k - 1$ has only two positive divisors and is prime. Consequently $k = p$ must also be prime, because any proper divisor of $k$ produces a proper factor of $2^k - 1$ by geometric factorization, so $m = M_p = 2^p - 1$ is prime.',
             isKeyManipulation: true,
             tag: 'perf-alt-sum',
             chips: [{ text: '$\\sum_{d\\mid m} 1/d = 1 + \\frac{1}{2^k-1}$', tone: 'green', tag: 'perf-alt-sum' }],
@@ -519,28 +519,28 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'If $n$ is an odd perfect number (that is, $n$ is odd and $\\sigma(n) = 2n$), then $n$ must have the canonical form $n = p^\\alpha m^2$, where $p$ is a prime not dividing $m$ (called Euler’s special prime) and both $p \\equiv 1 \\pmod{4}$ and $\\alpha \\equiv 1 \\pmod{4}$.',
     keyIdea:
-      'Start from the exact $2$-adic valuation $v_2(\\sigma(n)) = v_2(2n) = 1$. Since $\\sigma(q^e)$ is odd if and only if $e$ is even, exactly one prime power $p^\\alpha \\parallel n$ carries an odd exponent, and it must satisfy $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$.\n\nReducing $\\sigma(p^\\alpha)$ modulo $4$ then rules out both $p \\equiv 3 \\pmod{4}$ and $\\alpha \\equiv 3 \\pmod{4}$.',
+      'Start from exact $2$-divisibility $2 \\parallel \\sigma(n)$ since $\\sigma(n) = 2n$ with $n$ odd. Since $\\sigma(q^e)$ is odd if and only if $e$ is even, exactly one prime power $p^\\alpha \\parallel n$ carries an odd exponent, and it must satisfy $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$.\n\nReducing $\\sigma(p^\\alpha)$ modulo $4$ then rules out both $p \\equiv 3 \\pmod{4}$ and $\\alpha \\equiv 3 \\pmod{4}$.',
     whyItWorks:
       'For an odd perfect number, $\\sigma(n) = 2n$ is divisible by $2$ but not by $4$. That single factor of $2$ must come from exactly one prime-power factor $\\sigma(p^\\alpha)$, forcing every other prime exponent to be even ($m^2$) and pinning both $p$ and $\\alpha$ to $1 \\pmod{4}$ so that $4$ does not divide $\\sigma(p^\\alpha)$.',
     steps: [
       {
-        label: '1. Pin the 2-Adic Valuation v₂(σ(n)) = 1',
+        label: '1. Pin Exact 2-Divisibility 2 ∥ σ(n)',
         math: [
-          'n = \\prod_{i=1}^r q_i^{e_i} \\text{ odd}, \\quad \\sigma(n) = 2n \\implies v_2(\\sigma(n)) = v_2(2n) = 1',
-          '\\sum_{i=1}^r v_2\\bigl(\\sigma(q_i^{e_i})\\bigr) = 1 \\implies \\exists!\\, p^\\alpha \\parallel n:\\; v_2(\\sigma(p^\\alpha)) = 1,\\; \\forall q_j \\ne p:\\; v_2(\\sigma(q_j^{e_j})) = 0',
+          'n \\text{ odd}, \\quad \\sigma(n) = 2n \\implies n > 1 \\;\\land\\; \\sigma(n) = 2n \\equiv 2 \\pmod{4} \\quad (2 \\parallel \\sigma(n))',
+          '\\sigma(n) = \\prod_{q^e \\parallel n} \\sigma(q^e) \\equiv 2 \\pmod{4} \\implies \\exists!\\, p^\\alpha \\parallel n:\\; 2 \\parallel \\sigma(p^\\alpha),\\; \\forall q^e \\parallel n\\,(q \\ne p):\\; 2 \\nmid \\sigma(q^e)',
         ],
-        note: 'Because $n$ is odd and $\\sigma(1) = 1 \\neq 2$, we have $n > 1$ (so $r \\ge 1$) and $2n$ has exact $2$-adic valuation $1$.\n\nBy multiplicativity of $\\sigma$ (Thm 6.2), $v_2(\\sigma(n))$ is the sum of $v_2(\\sigma(q_i^{e_i}))$ over all $q_i^{e_i} \\parallel n$. Hence exactly one factor $p^\\alpha$ has $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$, while every other factor $\\sigma(q_j^{e_j})$ is odd.',
+        note: 'Because $n$ is odd and $\\sigma(1) = 1 \\neq 2$, we have $n > 1$ and $2n$ is divisible by $2$ once ($4 \\nmid 2n$).\n\nBy multiplicativity of $\\sigma$ (Thm 6.2), $\\sigma(n) = \\prod_{q^e \\parallel n} \\sigma(q^e)$ can satisfy $2 \\parallel \\sigma(n)$ only when one factor $p^\\alpha$ has $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$ and every other factor $\\sigma(q^e)$ is odd.',
         isKeyManipulation: true,
         tag: 'v2-lock',
-        chips: [{ text: '$v_2(\\sigma(n)) = 1$', tone: 'blue', tag: 'v2-lock' }],
+        chips: [{ text: '$2 \\parallel \\sigma(n)$', tone: 'blue', tag: 'v2-lock' }],
       },
       {
         label: '2. Parity of σ(q^e) Forces n = p^α m²',
         math: [
           'q \\text{ odd} \\implies \\sigma(q^e) = 1 + q + q^2 + \\cdots + q^e \\equiv e + 1 \\pmod{2}',
-          '\\sigma(q_j^{e_j}) \\text{ odd} \\iff 2 \\mid e_j, \\qquad \\sigma(p^\\alpha) \\text{ even} \\iff 2 \\nmid \\alpha \\implies n = p^\\alpha m^2 \\; (p \\nmid m)',
+          '\\sigma(q^e) \\text{ odd} \\iff 2 \\mid e, \\qquad \\sigma(p^\\alpha) \\text{ even} \\iff 2 \\nmid \\alpha \\implies n = p^\\alpha m^2 \\; (p \\nmid m)',
         ],
-        note: 'Every term $q^t$ of $\\sigma(q^e)$ is odd when $q$ is odd, so $\\sigma(q^e)$ has the parity of its term count $e + 1$. Hence every prime $q_j \\ne p$ appears to an even exponent $e_j$, forming a square $m^2$ coprime to $p$, while the lone special prime $p$ carries an odd exponent $\\alpha$.',
+        note: 'Every term in $1 + q + q^2 + \\cdots + q^e$ is odd when $q$ is odd, so $\\sigma(q^e)$ has the parity of its term count $e + 1$. Hence every prime $q \\ne p$ appears to an even exponent $e$, forming a square $m^2$ coprime to $p$, while the lone special prime $p$ carries an odd exponent $\\alpha$.',
         isKeyManipulation: true,
         tag: 'odd-exp',
         chips: [{ text: '$n = p^\\alpha m^2$ ($\\alpha$ odd)', tone: 'green', tag: 'odd-exp' }],
@@ -548,20 +548,20 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Rule Out p ≡ 3 (mod 4) via (1 + p) Factorization',
         math: [
-          '\\alpha = 2t + 1 \\implies \\sigma(p^\\alpha) = (1 + p)\\bigl(1 + p^2 + p^4 + \\cdots + p^{2t}\\bigr)',
-          'p \\equiv 3 \\pmod{4} \\implies 4 \\mid (1 + p) \\mid \\sigma(p^\\alpha) \\implies v_2(\\sigma(p^\\alpha)) \\ge 2 \\; (\\text{contradiction}) \\implies p \\equiv 1 \\pmod{4}',
+          '\\alpha \\text{ odd} \\implies \\sigma(p^\\alpha) = (1 + p)\\bigl(1 + p^2 + p^4 + \\cdots + p^{\\alpha - 1}\\bigr)',
+          'p \\equiv 3 \\pmod{4} \\implies 4 \\mid (1 + p) \\mid \\sigma(p^\\alpha) \\; (\\text{contradicts } 2 \\parallel \\sigma(p^\\alpha)) \\implies p \\equiv 1 \\pmod{4}',
         ],
-        note: 'Because $\\alpha = 2t + 1$ is odd, grouping consecutive pairs of terms factors $(1 + p)$ out of $\\sigma(p^\\alpha)$. If $p \\equiv 3 \\pmod{4}$, then $4 \\mid (1 + p)$ implies $4 \\mid \\sigma(p^\\alpha)$, contradicting $v_2(\\sigma(p^\\alpha)) = 1$ from Step 1. Since $p$ is odd, $p \\equiv 1 \\pmod{4}$.',
+        note: 'Because $\\alpha$ is odd, grouping consecutive pairs of terms factors $(1 + p)$ out of $\\sigma(p^\\alpha)$. If $p \\equiv 3 \\pmod{4}$, then $4 \\mid (1 + p)$ implies $4 \\mid \\sigma(p^\\alpha)$, contradicting $2 \\parallel \\sigma(p^\\alpha)$ from Step 1. Since $p$ is odd, $p \\equiv 1 \\pmod{4}$.',
         tag: 'p-mod4',
         chips: [{ text: '$p \\equiv 1 \\pmod{4}$', tone: 'gold', tag: 'p-mod4' }],
       },
       {
         label: '4. Rule Out α ≡ 3 (mod 4) Modulo 4',
         math: [
-          'p \\equiv 1 \\pmod{4} \\implies \\sigma(p^\\alpha) = \\sum_{j=0}^\\alpha p^j \\equiv \\sum_{j=0}^\\alpha 1 = \\alpha + 1 \\pmod{4}',
+          'p \\equiv 1 \\pmod{4} \\implies \\sigma(p^\\alpha) = 1 + p + p^2 + \\cdots + p^\\alpha \\equiv 1 + 1 + \\cdots + 1 = \\alpha + 1 \\pmod{4}',
           '\\sigma(p^\\alpha) \\equiv 2 \\pmod{4} \\implies \\alpha + 1 \\equiv 2 \\pmod{4} \\implies \\alpha \\equiv 1 \\pmod{4}',
         ],
-        note: 'With $p \\equiv 1 \\pmod{4}$ in hand, every power $p^j$ is congruent to $1 \\pmod{4}$, which simplifies the divisor sum to $\\sigma(p^\\alpha) \\equiv \\alpha + 1 \\pmod{4}$.\n\nStep 1 already established $v_2(\\sigma(p^\\alpha)) = 1$, meaning $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$. Thus $\\alpha + 1 \\equiv 2 \\pmod{4}$, forcing $\\alpha \\equiv 1 \\pmod{4}$ and hence $n = p^\\alpha m^2 \\equiv 1 \\pmod{4}$.',
+        note: 'With $p \\equiv 1 \\pmod{4}$ in hand, every power of $p$ is congruent to $1 \\pmod{4}$, which simplifies the divisor sum to $\\sigma(p^\\alpha) \\equiv \\alpha + 1 \\pmod{4}$.\n\nStep 1 already established $2 \\parallel \\sigma(p^\\alpha)$, meaning $\\sigma(p^\\alpha) \\equiv 2 \\pmod{4}$. Thus $\\alpha + 1 \\equiv 2 \\pmod{4}$, forcing $\\alpha \\equiv 1 \\pmod{4}$ and hence $n = p^\\alpha m^2 \\equiv 1 \\pmod{4}$.',
         tag: 'alpha-mod4',
         chips: [{ text: '$p \\equiv \\alpha \\equiv 1 \\pmod{4}$', tone: 'violet', tag: 'alpha-mod4' }],
       },
@@ -606,9 +606,9 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\gcd(M_a, M_b) = M_{\\gcd(a,b)}$', tone: 'green', tag: 'mersenne-gcd' }],
       },
       {
-        label: '3. FLT and Bézout pin q ≡ 1 (mod 2p)',
-        math: ['2^p \\equiv 1 \\pmod{q},\\; 2^{q-1} \\equiv 1 \\pmod{q} \\implies 2^{\\gcd(p,\\, q-1)} \\equiv 1 \\pmod{q},\\; 2 \\not\\equiv 1 \\pmod{q} \\implies p \\mid (q - 1)'],
-        note: 'Since $q \\mid (2^p - 1)$ is an odd prime, $2$ is invertible modulo $q$, so Fermat’s Little Theorem (Thm 5.1) gives $2^{q-1} \\equiv 1 \\pmod{q}$. Writing $d = \\gcd(p, q - 1) = px + (q - 1)y$ via Bézout’s Identity (Thm 1.7) yields $2^d \\equiv (2^p)^x (2^{q-1})^y \\equiv 1 \\pmod{q}$.\n\nEquivalently, $\\operatorname{ord}_q(2) = p$ divides $q - 1$ by Thm 9.2. Because $2 \\not\\equiv 1 \\pmod{q}$ and $p$ is prime, $d = p$, so $p \\mid (q - 1)$. Since $q - 1$ is even and $p$ is odd, it follows that $2p \\mid (q - 1)$.',
+        label: '3. FLT and Part (2) pin q ≡ 1 (mod 2p)',
+        math: ['q \\mid \\gcd(2^p - 1,\\; 2^{q-1} - 1) = 2^{\\gcd(p,\\, q-1)} - 1,\\quad q \\nmid (2^1 - 1) \\implies p \\mid (q - 1)'],
+        note: 'Since $q \\mid (2^p - 1)$ is an odd prime, $2$ is coprime to $q$, so Fermat’s Little Theorem (Thm 5.1) gives $q \\mid (2^{q-1} - 1)$. Applying Part (2) at $a = p$ and $b = q - 1$ yields $q \\mid (2^{\\gcd(p, q - 1)} - 1)$.\n\nEquivalently, $\\operatorname{ord}_q(2) = p$ divides $q - 1$ by Thm 9.2. Because $q \\nmid (2^1 - 1)$ and $p$ is prime, $\\gcd(p, q - 1) = p$, so $p \\mid (q - 1)$. Since $q - 1$ is even and $p$ is odd, it follows that $2p \\mid (q - 1)$.',
         isKeyManipulation: true,
         tag: 'q-mod-2p',
         chips: [{ text: '$q \\equiv 1 \\pmod{2p}$', tone: 'gold', tag: 'q-mod-2p' }],
@@ -645,21 +645,21 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $F_n = 2^{2^n} + 1$ ($n \\ge 0$). Then: (1) **Goldbach’s product identity**: for every $n \\ge 1$, $\\prod_{k=0}^{n-1} F_k = F_n - 2$; (2) **Pairwise coprimality**: $\\gcd(F_m, F_n) = 1$ for all $0 \\le m < n$; (3) **Euler–Lucas divisor form**: for $n \\ge 2$, every prime divisor $p$ of $F_n$ satisfies $p \\equiv 1 \\pmod{2^{n+2}}$.',
     keyIdea:
-      'Multiplying by $F_0 - 2 = 1 = 2 - 1$ telescopes $(x-1)(x+1) = x^2 - 1$ all the way up to $F_n - 2$; any common divisor of $F_m$ and $F_n$ must therefore divide $2$, forcing it to be $1$ since every $F_k$ is odd.',
+      'Multiplying by $F_0 - 2 = 1 = 2 - 1$ telescopes $(2^{2^k} - 1)(2^{2^k} + 1) = 2^{2^{k+1}} - 1$ all the way up to $F_n - 2$; any common divisor of $F_m$ and $F_n$ must therefore divide $2$, forcing it to be $1$ since every $F_k$ is odd.',
     steps: [
       {
         label: '1. Telescoping difference-of-squares product',
         math: [
           '\\prod_{k=0}^{n-1} F_k = (2 - 1)(2 + 1)(2^2 + 1)(2^4 + 1)\\cdots(2^{2^{n-1}} + 1) = 2^{2^n} - 1 = F_n - 2',
         ],
-        note: 'Insert the harmless factor $1 = 2^{2^0} - 1$ at the front; repeated application of $(a-1)(a+1) = a^2 - 1$ collapses the entire product to $2^{2^n} - 1 = F_n - 2$.',
+        note: 'Insert the harmless factor $1 = 2^{2^0} - 1$ at the front; repeated application of $(2^{2^k} - 1)(2^{2^k} + 1) = 2^{2^{k+1}} - 1$ collapses the entire product to $2^{2^n} - 1 = F_n - 2$.',
         isKeyManipulation: true,
         tag: 'goldbach-prod',
         chips: [{ text: '$\\prod_{k=0}^{n-1} F_k = F_n - 2$', tone: 'blue', tag: 'goldbach-prod' }],
       },
       {
         label: '2. Pairwise coprimality and infinitude of primes',
-        math: ['d = \\gcd(F_m, F_n) \\; (m < n) \\implies d \\mid F_m \\mid (F_n - 2) \\text{ and } d \\mid F_n \\implies d \\mid 2 \\implies d = 1'],
+        math: ['m < n \\implies \\gcd(F_m, F_n) \\mid F_m \\mid (F_n - 2) \\text{ and } \\gcd(F_m, F_n) \\mid F_n \\implies \\gcd(F_m, F_n) \\mid 2 \\implies \\gcd(F_m, F_n) = 1'],
         note: 'Since every Fermat number $F_k = 2^{2^k} + 1$ is odd, the only odd divisor of $2$ is $1$. Choosing one prime factor from each $F_0, F_1, F_2, \\dots$ produces infinitely many distinct primes.',
         isKeyManipulation: true,
         tag: 'fermat-coprime',
@@ -668,23 +668,23 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Order of 2 mod p gives 2^(n+1) | (p − 1)',
         math: ['p \\mid F_n \\implies 2^{2^n} \\equiv -1 \\pmod{p} \\implies 2^{2^{n+1}} \\equiv 1 \\pmod{p} \\implies \\operatorname{ord}_p(2) = 2^{n+1} \\mid (p - 1)'],
-        note: 'Because $p \\mid (2^{2^n} + 1)$ is odd, $2$ is invertible modulo $p$. We have $2^{2^n} \\equiv -1 \\not\\equiv 1 \\pmod{p}$, and squaring both sides yields $2^{2^{n+1}} \\equiv 1 \\pmod{p}$.\n\nSet $d = \\gcd(2^{n+1}, p - 1)$. Fermat’s Little Theorem (Thm 5.1) and Bézout’s Identity (Thm 1.7) give $2^d \\equiv 1 \\pmod{p}$. Every proper divisor of $2^{n+1}$ divides $2^n$, where $2^{2^n} \\equiv -1 \\pmod{p}$, forcing $d = 2^{n+1} = \\operatorname{ord}_p(2) \\mid (p - 1)$.',
+        note: 'Because $p \\mid (2^{2^n} + 1)$ is odd, $2$ is invertible modulo $p$. We have $2^{2^n} \\equiv -1 \\not\\equiv 1 \\pmod{p}$, and squaring both sides yields $2^{2^{n+1}} \\equiv 1 \\pmod{p}$.\n\nBy Fermat’s Little Theorem (Thm 5.1) and Lemma 6.6(2), $p$ divides $2^{\\gcd(2^{n+1}, p - 1)} - 1$. Every proper divisor of $2^{n+1}$ divides $2^n$, where $2^{2^n} \\equiv -1 \\pmod{p}$, forcing $\\gcd(2^{n+1}, p - 1) = 2^{n+1} = \\operatorname{ord}_p(2) \\mid (p - 1)$.',
         tag: 'ord-fermat',
         chips: [{ text: '$\\operatorname{ord}_p(2) = 2^{n+1}$', tone: 'gold', tag: 'ord-fermat' }],
       },
       {
         label: '4. Elementary Square Root of 2 Upgrades to p ≡ 1 (mod 2^(n+2)) for n ≥ 2',
         math: [
-          'n \\ge 2:\\; a := 2^{2^{n-2}},\\; u := a(a^2 - 1) \\implies u^2 = a^2(a^4 - 2a^2 + 1) \\equiv a^2(-1 - 2a^2 + 1) = -2a^4 \\equiv 2 \\pmod{p}',
-          '2^{(p-1)/2} \\equiv (u^2)^{(p-1)/2} = u^{p-1} \\equiv 1 \\pmod{p} \\implies 2^{n+1} \\mid \\frac{p - 1}{2} \\implies 2^{n+2} \\mid (p - 1)',
+          'n \\ge 2:\\; a := 2^{2^{n-2}} \\implies \\bigl(a(a^2 - 1)\\bigr)^2 = a^2(a^4 - 2a^2 + 1) \\equiv a^2(-1 - 2a^2 + 1) = -2a^4 \\equiv 2 \\pmod{p}',
+          '2^{(p-1)/2} \\equiv \\bigl(a(a^2 - 1)\\bigr)^{p-1} \\equiv 1 \\pmod{p} \\implies 2^{n+1} \\mid \\frac{p - 1}{2} \\implies 2^{n+2} \\mid (p - 1)',
         ],
-        note: 'When $n \\ge 2$, the exponent $2^{n-2} \\ge 1$ is an integer, so $a = 2^{2^{n-2}}$ satisfies $a^4 = 2^{2^n} \\equiv -1 \\pmod{p}$. Then $u = a(a^2 - 1)$ satisfies $u^2 \\equiv 2 \\pmod{p}$, which in particular forces $p \\nmid u$.\n\nFermat’s Little Theorem (Thm 5.1) then yields $2^{(p-1)/2} \\equiv u^{p-1} \\equiv 1 \\pmod{p}$ without Quadratic Reciprocity. Hence $\\operatorname{ord}_p(2) = 2^{n+1}$ divides $(p - 1)/2$, giving $p \\equiv 1 \\pmod{2^{n+2}}$, such as $641 = 5 \\cdot 2^7 + 1$ for $F_5$.',
+        note: 'When $n \\ge 2$, the exponent $2^{n-2} \\ge 1$ is an integer, so $a = 2^{2^{n-2}}$ satisfies $a^4 = 2^{2^n} \\equiv -1 \\pmod{p}$. Then $a(a^2 - 1)$ squares to $2 \\pmod{p}$, which in particular forces $p \\nmid a(a^2 - 1)$.\n\nFermat’s Little Theorem (Thm 5.1) then yields $2^{(p-1)/2} \\equiv 1 \\pmod{p}$ without Quadratic Reciprocity. Hence $\\operatorname{ord}_p(2) = 2^{n+1}$ divides $(p - 1)/2$, giving $p \\equiv 1 \\pmod{2^{n+2}}$, such as $641 = 5 \\cdot 2^7 + 1$ for $F_5$.',
         tag: 'lucas-upgrade',
         chips: [{ text: '$p \\equiv 1 \\pmod{2^{n+2}}$', tone: 'violet', tag: 'lucas-upgrade' }],
       },
     ],
     takeaway:
-      'Goldbach’s telescoping identity $\\prod_{k=0}^{n-1} F_k = F_n - 2$ proves pairwise coprimality, yielding Pólya’s proof that there are infinitely many primes.\n\nFor $n \\ge 2$, the explicit square root $u = a(a^2 - 1)$ of $2$ modulo $p$ upgrades $2^{n+1} \\mid (p - 1)$ to $2^{n+2} \\mid (p - 1)$ using only Fermat’s Little Theorem.',
+      'Goldbach’s telescoping identity $\\prod_{k=0}^{n-1} F_k = F_n - 2$ proves pairwise coprimality, yielding Pólya’s proof that there are infinitely many primes.\n\nFor $n \\ge 2$, the explicit square root $a(a^2 - 1)$ of $2$ modulo $p$ upgrades $2^{n+1} \\mid (p - 1)$ to $2^{n+2} \\mid (p - 1)$ using only Fermat’s Little Theorem.',
     pitfall:
       'Applying the Euler-Lucas bound $p \\equiv 1 \\pmod{2^{n+2}}$ at $n = 0$ or $n = 1$ fails ($F_0 = 3 \\not\\equiv 1 \\pmod{4}$ and $F_1 = 5 \\not\\equiv 1 \\pmod{8}$) because forming $a = 2^{2^{n-2}}$ requires $n \\ge 2$. Pairwise coprimality of $F_n$ also does not mean every $F_n$ is prime.',
     relations: [
@@ -779,7 +779,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'An arithmetic function $f : \\mathbb{N} \\to \\mathbb{C}$ (not identically zero) is: (1) **multiplicative** if $f(mn) = f(m)f(n)$ whenever $\\gcd(m, n) = 1$; (2) **completely multiplicative** if $f(mn) = f(m)f(n)$ for all $m, n \\in \\mathbb{N}$ (no coprimality condition). Every non-zero multiplicative function satisfies $f(1) = 1$ and is uniquely determined by its values on prime powers: $f(p_1^{e_1} \\cdots p_r^{e_r}) = \\prod_{i=1}^r f(p_i^{e_i})$. A completely multiplicative function satisfies $f(p^e) = f(p)^e$ and is determined solely by its values on primes.',
     keyIdea:
-      'Multiplicativity is the main prime-power reduction tool of Chapter 6: to prove $F(n) = G(n)$ for all $n$ when both sides are multiplicative, it suffices to check $F(p^e) = G(p^e)$ on a single prime power.',
+      'Multiplicativity is the main prime-power reduction tool of Chapter 6: to prove $f_1(n) = f_2(n)$ for all $n$ when both sides are multiplicative, it suffices to check $f_1(p^e) = f_2(p^e)$ on a single prime power.',
     steps: [
       {
         label: '1. Forced normalization f(1) = 1',
@@ -791,10 +791,10 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Prime-power splitting principle',
         math: ['n = \\prod_{i=1}^r p_i^{e_i} \\implies f(n) = \\prod_{i=1}^r f(p_i^{e_i}) \\qquad (\\text{completely mult.: } \\prod_{i=1}^r f(p_i)^{e_i})'],
-        note: 'By induction on $r$, pairwise coprime prime powers split apart. Since $F(1) = G(1) = 1$ automatically, two multiplicative functions agree everywhere if and only if they agree on every prime power $p^e$ ($e \\ge 1$).',
+        note: 'By induction on $r$, pairwise coprime prime powers split apart. Since $f_1(1) = f_2(1) = 1$ automatically, two multiplicative functions agree everywhere if and only if they agree on every prime power $p^e$ ($e \\ge 1$).',
         isKeyManipulation: true,
         tag: 'pk-split',
-        chips: [{ text: '$F(n)=G(n) \\iff F(p^e)=G(p^e)$', tone: 'green', tag: 'pk-split' }],
+        chips: [{ text: '$f_1(n)=f_2(n) \\iff f_1(p^e)=f_2(p^e)$', tone: 'green', tag: 'pk-split' }],
       },
       {
         label: '3. Standard taxonomy: multiplicative vs completely multiplicative',
@@ -845,7 +845,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'd = d_1 d_2 \\quad \\text{with} \\quad \\gcd(d_1, d_2) = 1',
-            reason: 'Because $m$ and $n$ share no prime factors, every prime power $p^a \\parallel d$ enters either $d_1$ or $d_2$ exclusively (Thm 2.4).',
+            reason: 'Because $m$ and $n$ share no prime factors, every prime power dividing $d$ enters either $d_1$ or $d_2$ exclusively (Thm 2.4).',
           },
           {
             math: '\\Phi : \\{d : d \\mid mn\\} \\xrightarrow{\\;\\sim\\;} \\{(d_1, d_2) : d_1 \\mid m,\\; d_2 \\mid n\\}, \\qquad d \\longmapsto (d_1, d_2), \\quad \\Phi^{-1}(d_1, d_2) = d_1 d_2',
@@ -888,23 +888,23 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         whyMove: 'Apply Def 6.8’s prime-power splitting principle to the multiplicative function $F$ to convert the global sum into a product of single-prime sums.',
         lines: [
           {
-            math: 'n = \\prod_{i=1}^r p_i^{e_i} \\implies F(n) = \\prod_{i=1}^r F(p_i^{e_i})',
-            reason: 'Pairwise coprime prime powers $p_i^{e_i}$ split $F(n)$ via Step 2 and induction on $r$ (with $F(1) = 1$).',
+            math: 'n = \\prod_{p^e \\parallel n} p^e \\implies F(n) = \\prod_{p^e \\parallel n} F(p^e)',
+            reason: 'Pairwise coprime prime powers $p^e \\parallel n$ split $F(n)$ via Step 2 and induction (with $F(1) = 1$).',
           },
           {
-            math: 'F(p_i^{e_i}) = \\sum_{d \\mid p_i^{e_i}} f(d) = \\sum_{a=0}^{e_i} f(p_i^a) = 1 + f(p_i) + f(p_i^2) + \\cdots + f(p_i^{e_i})',
-            reason: 'The positive divisors of $p_i^{e_i}$ are $1, p_i, p_i^2, \\dots, p_i^{e_i}$, with $f(1) = 1$.',
+            math: 'F(p^e) = \\sum_{d \\mid p^e} f(d) = 1 + f(p) + f(p^2) + \\cdots + f(p^e)',
+            reason: 'The positive divisors of $p^e$ are $1, p, p^2, \\dots, p^e$, with $f(1) = 1$.',
           },
           {
-            math: 'F(n) = \\prod_{i=1}^r \\left(1 + f(p_i) + f(p_i^2) + \\cdots + f(p_i^{e_i})\\right)',
-            reason: 'Substituting $f = \\mathbf{1}$, $\\operatorname{id}_k$, or $\\varphi$ recovers $\\tau$, $\\sigma_k$, and $\\sum_{d \\mid n}\\varphi(d)$ cleanly.',
+            math: 'F(n) = \\prod_{p^e \\parallel n} \\bigl(1 + f(p) + f(p^2) + \\cdots + f(p^e)\\bigr)',
+            reason: 'Substituting $f = \\mathbf{1}$, $\\operatorname{id}$, or $\\varphi$ recovers $\\tau$, $\\sigma$, and $\\sum_{d \\mid n}\\varphi(d)$ cleanly.',
             highlight: true,
           },
         ],
-        math: ['F\\!\\left(\\prod_{i=1}^r p_i^{e_i}\\right) = \\prod_{i=1}^r F(p_i^{e_i}) = \\prod_{i=1}^r \\sum_{a=0}^{e_i} f(p_i^a)'],
-        note: 'Iterating $F(mn) = F(m)F(n)$ across the prime factorization of $n$ (with $F(1) = 1$) gives $\\tau$ for $f = \\mathbf{1}$, $\\sigma_k$ for $f = \\operatorname{id}_k$, and Gauss’s identity for $f = \\varphi$.',
+        math: ['F(n) = \\prod_{p^e \\parallel n} F(p^e) = \\prod_{p^e \\parallel n} \\bigl(1 + f(p) + f(p^2) + \\cdots + f(p^e)\\bigr)'],
+        note: 'Iterating $F(mn) = F(m)F(n)$ across the exact prime powers $p^e \\parallel n$ (with $F(1) = 1$) gives $\\tau$ for $f = \\mathbf{1}$, $\\sigma$ for $f = \\operatorname{id}$, and Gauss’s identity for $f = \\varphi$.',
         tag: 'sum',
-        chips: [{ text: '$F(n) = \\prod \\sum_{a=0}^{e_i} f(p_i^a)$', tone: 'gold', tag: 'sum' }],
+        chips: [{ text: '$F(n) = \\prod_{p^e \\parallel n} F(p^e)$', tone: 'gold', tag: 'sum' }],
       },
     ],
     takeaway:
@@ -982,7 +982,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Replacing each bucket size $|S_g|$ with $\\varphi(n/g)$ from Step 2 expresses $n$ as a divisor sum.',
           },
           {
-            math: 'g \\longleftrightarrow d = \\frac{n}{g} \\text{ bijects } D(n) \\to D(n) \\implies \\sum_{g \\mid n} \\varphi\\!\\left(\\frac{n}{g}\\right) = \\sum_{d \\mid n} \\varphi(d) = n',
+            math: 'g \\longleftrightarrow d = \\frac{n}{g} \\text{ permutes positive divisors of } n \\implies \\sum_{g \\mid n} \\varphi\\!\\left(\\frac{n}{g}\\right) = \\sum_{d \\mid n} \\varphi(d) = n',
             reason: 'Reversing the divisor index via Thm 6.3(1) yields Gauss’s identity $\\sum_{d \\mid n} \\varphi(d) = n$ for all $n \\ge 1$.',
             highlight: true,
           },
@@ -1129,30 +1129,30 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $\\mathcal{A}$ be the set of all arithmetic functions $f : \\mathbb{N} \\to \\mathbb{C}$. Then $(\\mathcal{A}, +, *)$ is a commutative ring with unity $\\varepsilon$: (1) **Commutativity**: $f * g = g * f$; (2) **Associativity**: $(f * g) * h = f * (g * h)$; (3) **Identity**: $f * \\varepsilon = \\varepsilon * f = f$; (4) **Distributivity**: $f * (g + h) = f * g + f * h$; (5) **Invertibility**: $f$ has a unique Dirichlet inverse $f^{-1}$ (satisfying $f * f^{-1} = \\varepsilon$) if and only if $f(1) \\ne 0$; (6) **Multiplicative subgroup**: if $f, g$ are multiplicative, then $f * g$ and $f^{-1}$ are multiplicative.',
     keyIdea:
-      'Triple convolution sums over ordered factorizations $abc = n$; solving $(f * g)(n) = \\varepsilon(n)$ inductively determines $g(n)$ uniquely whenever $f(1) \\ne 0$, and coprime factorizations split $(f * g)(mn)$ cleanly.',
+      'Triple convolution sums over ordered factorizations $d_1 d_2 d_3 = n$; solving $(f * g)(n) = \\varepsilon(n)$ inductively determines $g(n)$ uniquely whenever $f(1) \\ne 0$, and coprime factorizations split $(f * g)(n_1 n_2)$ cleanly.',
     steps: [
       {
         label: '1. Commutativity, associativity, distributivity, and identity ε',
-        whyMove: 'Rewrite convolutions in the symmetric factorization form $\\sum_{ab = n}$ and $\\sum_{abc = n}$ so every commutative-ring axiom becomes a direct re-indexing of finite sums.',
+        whyMove: 'Rewrite convolutions over divisor pairs $(d, n/d)$ and ordered triples $d_1 d_2 d_3 = n$ so every commutative-ring axiom becomes a direct re-indexing of finite sums.',
         lines: [
           {
-            math: '(f * g)(n) = \\sum_{ab = n} f(a)g(b) = \\sum_{ba = n} g(b)f(a) = (g * f)(n)',
-            reason: 'Swapping the ordered pair $(a, b) \\leftrightarrow (b, a)$ proves commutativity.',
+            math: '(f * g)(n) = \\sum_{d \\mid n} f(d)\\,g\\!\\left(\\frac{n}{d}\\right) = \\sum_{d\' \\mid n} g(d\')\\,f\\!\\left(\\frac{n}{d\'}\\right) = (g * f)(n)',
+            reason: 'Re-indexing with the complementary divisor $d\' = n/d$ swaps $f$ and $g$ to prove commutativity.',
           },
           {
-            math: '\\bigl((f * g) * h\\bigr)(n) = \\sum_{dc = n}\\left(\\sum_{ab = d} f(a)g(b)\\right)h(c) = \\sum_{abc = n} f(a)g(b)h(c) = \\bigl(f * (g * h)\\bigr)(n)',
-            reason: 'Both parenthesizations expand to the exact same sum over ordered positive factorizations $abc = n$.',
+            math: '\\bigl((f * g) * h\\bigr)(n) = \\sum_{d_1 d_2 d_3 = n} f(d_1)\\,g(d_2)\\,h(d_3) = \\bigl(f * (g * h)\\bigr)(n)',
+            reason: 'Both parenthesizations expand to the exact same sum over ordered positive factorizations $d_1 d_2 d_3 = n$.',
           },
           {
-            math: '\\bigl(f * (g + h)\\bigr)(n) = \\sum_{ab = n} f(a)\\bigl(g(b) + h(b)\\bigr) = (f * g)(n) + (f * h)(n), \\qquad (f * \\varepsilon)(n) = f(n)\\varepsilon(1) = f(n)',
-            reason: 'Linearity gives distributivity, and $\\varepsilon(b) = 0$ for $b > 1$ leaves only the $b = 1$ term in $f * \\varepsilon$.',
+            math: '\\bigl(f * (g + h)\\bigr)(n) = \\sum_{d \\mid n} f(d)\\bigl(g(n/d) + h(n/d)\\bigr) = (f * g)(n) + (f * h)(n), \\qquad (f * \\varepsilon)(n) = f(n)\\varepsilon(1) = f(n)',
+            reason: 'Linearity gives distributivity, and $\\varepsilon(n/d) = 0$ for $d < n$ leaves only the $d = n$ term in $f * \\varepsilon$.',
             highlight: true,
           },
         ],
-        math: ['(f * g)(n) = \\sum_{ab = n} f(a)g(b) = (g * f)(n), \\qquad ((f * g) * h)(n) = \\sum_{abc = n} f(a)g(b)h(c)'],
-        note: 'Swapping $a \\leftrightarrow b$ proves commutativity, grouping $abc = n$ as $(ab)c$ or $a(bc)$ proves associativity, and linearity of finite sums over $ab = n$ gives distributivity $f * (g + h) = f * g + f * h$. Since $\\varepsilon(b) = 0$ except at $b = 1$, $(f * \\varepsilon)(n) = f(n)\\varepsilon(1) = f(n)$.',
+        math: ['(f * g)(n) = \\sum_{d \\mid n} f(d)\\,g\\!\\left(\\frac{n}{d}\\right) = (g * f)(n), \\qquad \\bigl((f * g) * h\\bigr)(n) = \\sum_{d_1 d_2 d_3 = n} f(d_1)\\,g(d_2)\\,h(d_3)'],
+        note: 'Swapping $d \\leftrightarrow n/d$ proves commutativity, grouping $d_1 d_2 d_3 = n$ as $(d_1 d_2)d_3$ or $d_1(d_2 d_3)$ proves associativity, and linearity of finite sums over $d \\mid n$ gives distributivity $f * (g + h) = f * g + f * h$. Since $\\varepsilon(n/d) = 0$ except at $d = n$, $(f * \\varepsilon)(n) = f(n)\\varepsilon(1) = f(n)$.',
         tag: 'ring-laws',
-        chips: [{ text: '$\\sum_{abc=n} f(a)g(b)h(c)$', tone: 'blue', tag: 'ring-laws' }],
+        chips: [{ text: '$\\sum_{d_1 d_2 d_3 = n} f(d_1)g(d_2)h(d_3)$', tone: 'blue', tag: 'ring-laws' }],
       },
       {
         label: '2. Existence and recursion for Dirichlet inverse f⁻¹',
@@ -1180,24 +1180,24 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Closure of multiplicative functions under *',
-        whyMove: 'Lift Thm 6.9’s coprime divisor bijection to ordered factorizations $ab = mn$ so $(f * g)(mn)$ separates into independent sums over $a_1 b_1 = m$ and $a_2 b_2 = n$.',
+        whyMove: 'Lift Thm 6.9’s coprime divisor bijection $d = d_1 d_2$ to coprime inputs $n_1, n_2$ so $(f * g)(n_1 n_2)$ separates into independent sums over $d_1 \\mid n_1$ and $d_2 \\mid n_2$.',
         lines: [
           {
             math: '(f * g)(1) = f(1)g(1) = 1 \\cdot 1 = 1 \\ne 0',
             reason: 'Since $f$ and $g$ are multiplicative, $f(1) = g(1) = 1$, so $f * g$ is not identically zero.',
           },
           {
-            math: '\\gcd(m, n) = 1,\\; ab = mn \\xleftrightarrow{\\;1\\text{-to-}1\\;} a = a_1 a_2,\\; b = b_1 b_2 \\quad (a_1 b_1 = m,\\; a_2 b_2 = n,\\; \\gcd(a_1, a_2) = \\gcd(b_1, b_2) = 1)',
-            reason: 'Setting $a_1 = \\gcd(a, m)$, $a_2 = \\gcd(a, n)$ (and similarly for $b$) splits each factorization uniquely across $m$ and $n$.',
+            math: '\\gcd(n_1, n_2) = 1,\\; d \\mid n_1 n_2 \\xleftrightarrow{\\;1\\text{-to-}1\\;} d = d_1 d_2 \\quad \\left(d_1 \\mid n_1,\\; d_2 \\mid n_2,\\; \\gcd(d_1, d_2) = \\gcd\\!\\left(\\frac{n_1}{d_1}, \\frac{n_2}{d_2}\\right) = 1\\right)',
+            reason: 'Setting $d_1 = \\gcd(d, n_1)$ and $d_2 = \\gcd(d, n_2)$ splits both $d$ and $n_1 n_2 / d$ uniquely across $n_1$ and $n_2$.',
           },
           {
-            math: '(f * g)(mn) = \\sum_{\\substack{a_1 b_1 = m \\\\ a_2 b_2 = n}} f(a_1)f(a_2)\\,g(b_1)g(b_2) = \\left(\\sum_{a_1 b_1 = m} f(a_1)g(b_1)\\right)\\!\\left(\\sum_{a_2 b_2 = n} f(a_2)g(b_2)\\right) = (f * g)(m)(f * g)(n)',
-            reason: 'Multiplicativity splits $f(a_1 a_2)$ and $g(b_1 b_2)$, factoring the double sum into $(f * g)(m)(f * g)(n)$.',
+            math: '(f * g)(n_1 n_2) = \\sum_{d_1 \\mid n_1} \\sum_{d_2 \\mid n_2} f(d_1)f(d_2)\\,g\\!\\left(\\frac{n_1}{d_1}\\right)g\\!\\left(\\frac{n_2}{d_2}\\right) = (f * g)(n_1)(f * g)(n_2)',
+            reason: 'Multiplicativity splits $f(d_1 d_2)$ and $g((n_1/d_1)(n_2/d_2))$, factoring the double sum into $(f * g)(n_1)(f * g)(n_2)$.',
             highlight: true,
           },
         ],
-        math: ['\\gcd(m, n) = 1 \\implies (f * g)(mn) = \\sum_{\\substack{a_1 b_1 = m \\\\ a_2 b_2 = n}} f(a_1)f(a_2)g(b_1)g(b_2) = (f*g)(m)(f*g)(n)'],
-        note: 'First, $(f * g)(1) = f(1)g(1) = 1 \\neq 0$, so $f * g$ is not identically zero. Every factorization $ab = mn$ with $\\gcd(m, n) = 1$ splits uniquely as $a = a_1 a_2$, $b = b_1 b_2$ with $a_1 b_1 = m$, $a_2 b_2 = n$, and $\\gcd(a_1, a_2) = \\gcd(b_1, b_2) = 1$, factoring $(f * g)(mn) = (f * g)(m)(f * g)(n)$.',
+        math: ['\\gcd(n_1, n_2) = 1 \\implies (f * g)(n_1 n_2) = \\sum_{d_1 \\mid n_1} \\sum_{d_2 \\mid n_2} f(d_1)f(d_2)\\,g\\!\\left(\\frac{n_1}{d_1}\\right)g\\!\\left(\\frac{n_2}{d_2}\\right) = (f*g)(n_1)(f*g)(n_2)'],
+        note: 'First, $(f * g)(1) = f(1)g(1) = 1 \\neq 0$, so $f * g$ is not identically zero. Every divisor $d \\mid n_1 n_2$ with $\\gcd(n_1, n_2) = 1$ splits uniquely as $d = d_1 d_2$ with $d_1 \\mid n_1$ and $d_2 \\mid n_2$ (and complementary factors $n_1/d_1, n_2/d_2$ coprime), factoring $(f * g)(n_1 n_2) = (f * g)(n_1)(f * g)(n_2)$.',
         isKeyManipulation: true,
         tag: 'mult-closure',
         chips: [{ text: '$f,g \\text{ mult.} \\implies f*g \\text{ mult.}$', tone: 'gold', tag: 'mult-closure' }],
@@ -1211,8 +1211,8 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
             reason: 'By Def 6.8, prescribing $h(p^e) = g(p^e)$ on all prime powers defines a unique multiplicative function $h$.',
           },
           {
-            math: '(f * h)(p^e) = \\sum_{j=0}^e f(p^{e-j})\\,h(p^j) = \\sum_{j=0}^e f(p^{e-j})\\,g(p^j) = (f * g)(p^e) = \\varepsilon(p^e)',
-            reason: 'Every divisor of $p^e$ is a prime power $p^j$, where $h$ and $g$ coincide identically.',
+            math: '(f * h)(p^e) = \\sum_{d \\mid p^e} f\\!\\left(\\frac{p^e}{d}\\right) h(d) = \\sum_{d \\mid p^e} f\\!\\left(\\frac{p^e}{d}\\right) g(d) = (f * g)(p^e) = \\varepsilon(p^e)',
+            reason: 'Every positive divisor $d \\mid p^e$ is a prime power $1, p, \\dots, p^e$, where $h(d) = g(d)$ identically.',
           },
           {
             math: 'f * h,\\; \\varepsilon \\text{ both multiplicative (Step 3)} \\implies f * h = \\varepsilon \\xrightarrow{\\text{Step 2}} f^{-1} = g = h \\text{ is multiplicative}',
@@ -1221,7 +1221,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
         ],
         math: ['h(p^e) := g(p^e) \\text{ mult.} \\implies (f * h)(p^e) = (f * g)(p^e) = \\varepsilon(p^e) \\implies f * h = \\varepsilon \\implies g = h'],
-        note: 'Since $f(1) = 1$, its inverse $g = f^{-1}$ also satisfies $g(1) = 1$, so we can define a multiplicative function $h$ uniquely via $h(p^e) := g(p^e)$ on prime powers.\n\nEvery divisor of $p^e$ is a prime power $p^j$ with $0 \\le j \\le e$, where $h(p^j) = g(p^j)$, so $(f * h)(p^e) = (f * g)(p^e) = \\varepsilon(p^e)$. Because $f * h$ and $\\varepsilon$ are both multiplicative, $f * h = \\varepsilon$, and uniqueness of inverses forces $f^{-1} = h$.',
+        note: 'Since $f(1) = 1$, its inverse $g = f^{-1}$ also satisfies $g(1) = 1$, so we can define a multiplicative function $h$ uniquely via $h(p^e) := g(p^e)$ on prime powers.\n\nEvery positive divisor $d \\mid p^e$ is a prime power $1, p, \\dots, p^e$, where $h(d) = g(d)$, so $(f * h)(p^e) = (f * g)(p^e) = \\varepsilon(p^e)$. Because $f * h$ and $\\varepsilon$ are both multiplicative, $f * h = \\varepsilon$, and uniqueness of inverses forces $f^{-1} = h$.',
         tag: 'inv-mult',
         chips: [{ text: '$f \\text{ mult.} \\implies f^{-1} \\text{ mult.}$', tone: 'violet', tag: 'inv-mult' }],
       },
@@ -1260,7 +1260,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '2. Multiplicativity of μ',
         math: ['\\gcd(m, n) = 1 \\implies \\mu(mn) = \\mu(m)\\mu(n)'],
-        note: 'If either $m$ or $n$ has a squared prime factor, so does $mn$ (both sides $0$). Otherwise $m = p_1\\cdots p_r$ and $n = q_1\\cdots q_s$ share no primes, so $\\mu(mn) = (-1)^{r+s} = (-1)^r(-1)^s = \\mu(m)\\mu(n)$.',
+        note: 'If either $m$ or $n$ has a squared prime factor, so does $mn$ (both sides $0$). Otherwise $m$ and $n$ are square-free and share no prime factor, so $mn$ is square-free with $\\omega(mn) = \\omega(m) + \\omega(n)$ and $\\mu(mn) = (-1)^{\\omega(m) + \\omega(n)} = \\mu(m)\\mu(n)$.',
         isKeyManipulation: true,
         tag: 'mu-mult',
         chips: [{ text: '$\\mu(p)=-1,\\; \\mu(p^e)=0 \\; (e\\ge 2)$', tone: 'green', tag: 'mu-mult' }],
@@ -1268,7 +1268,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
       {
         label: '3. Square-free truncation of divisor sums',
         math: ['\\operatorname{rad}(n) := \\prod_{p \\mid n} p, \\qquad \\sum_{d \\mid n} \\mu(d)\\, g(d) = \\sum_{d \\mid \\operatorname{rad}(n)} \\mu(d)\\, g(d) = \\prod_{p \\mid n} \\bigl(1 - g(p)\\bigr) \\quad (g \\text{ mult.})'],
-        note: 'Because $\\mu$ and $g$ are multiplicative, their pointwise product $\\mu \\cdot g$ is also multiplicative and vanishes on every prime power $p^a$ with $a \\ge 2$.\n\nTheorem 6.9 then collapses the divisor sum to $\\sum_{d \\mid n} \\mu(d)g(d) = \\prod_{p^e \\parallel n}(1 + \\mu(p)g(p) + 0) = \\prod_{p \\mid n}(1 - g(p))$, retaining only divisors of the radical $\\operatorname{rad}(n) = \\prod_{p \\mid n} p$.',
+        note: 'Because $\\mu$ and $g$ are multiplicative, their pointwise product $\\mu \\cdot g$ is also multiplicative and vanishes on every prime power $p^e$ with $e \\ge 2$.\n\nTheorem 6.9 then collapses the divisor sum to $\\sum_{d \\mid n} \\mu(d)g(d) = \\prod_{p^e \\parallel n}(1 + \\mu(p)g(p) + 0) = \\prod_{p \\mid n}(1 - g(p))$, retaining only divisors of the radical $\\operatorname{rad}(n) = \\prod_{p \\mid n} p$.',
         isKeyManipulation: true,
         tag: 'mu-trunc',
         chips: [{ text: '$\\sum \\mu(d)g(d) = \\prod_{p\\mid n}(1 - g(p))$', tone: 'gold', tag: 'mu-trunc' }],
@@ -1306,12 +1306,12 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$n=1 \\implies 1$', tone: 'blue', tag: 'mu-base' }],
       },
       {
-        label: '2. Collapse n > 1 to square-free subsets of {p₁, …, pᵣ}',
-        math: ['n = p_1^{e_1} \\cdots p_r^{e_r} \\; (r \\ge 1) \\implies \\sum_{d \\mid n} \\mu(d) = \\sum_{k=0}^r \\binom{r}{k} (-1)^k = (1 - 1)^r = 0'],
-        note: 'Any divisor $d$ divisible by $p_i^2$ has $\\mu(d) = 0$. The remaining divisors correspond to subsets of size $k$ from $\\{p_1, \\dots, p_r\\}$, each weighted $(-1)^k$, giving $(1-1)^r = 0$.',
+        label: '2. Collapse n > 1 to square-free subsets of the ω(n) distinct primes',
+        math: ['n > 1 \\implies \\sum_{d \\mid n} \\mu(d) = \\sum_{d \\mid \\operatorname{rad}(n)} \\mu(d) = \\sum_{k=0}^{\\omega(n)} \\binom{\\omega(n)}{k} (-1)^k = (1 - 1)^{\\omega(n)} = 0'],
+        note: 'Any divisor $d$ divisible by a prime square has $\\mu(d) = 0$. The remaining divisors correspond to subsets of size $k$ from the $\\omega(n) \\ge 1$ distinct prime factors of $n$, each weighted $(-1)^k$, giving $(1 - 1)^{\\omega(n)} = 0$.',
         isKeyManipulation: true,
         tag: 'binom-zero',
-        chips: [{ text: '$(1-1)^r = 0$', tone: 'green', tag: 'binom-zero' }],
+        chips: [{ text: '$(1-1)^{\\omega(n)} = 0$', tone: 'green', tag: 'binom-zero' }],
       },
       {
         label: '3. Coprimality detector ε(gcd(a, b))',
@@ -1356,7 +1356,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'F(n) = \\sum_{d \\mid n} f(d) = (f * \\mathbf{1})(n) \\quad \\forall n \\in \\mathbb{N} \\iff F = f * \\mathbf{1}',
-            reason: 'By Def 6.11, summing $f$ over the divisor poset $D(n)$ is precisely convolution with $\\mathbf{1}$.',
+            reason: 'By Def 6.11, summing $f$ over the divisor poset of $n$ is precisely convolution with $\\mathbf{1}$.',
           },
           {
             math: 'F * \\mu = (f * \\mathbf{1}) * \\mu = f * (\\mathbf{1} * \\mu) = f * \\varepsilon = f',
@@ -1368,7 +1368,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           'F = f * \\mathbf{1}',
           'F * \\mu = (f * \\mathbf{1}) * \\mu = f * (\\mathbf{1} * \\mu) = f * \\varepsilon = f',
         ],
-        note: 'Over the divisor poset $D(n)$, $F = f * \\mathbf{1}$ sums $f$ across all divisors of $n$. Using associativity (Thm 6.12) and $\\mathbf{1} * \\mu = \\varepsilon$ (Lem 6.14), convolving both sides with $\\mu$ immediately isolates $f = F * \\mu$.',
+        note: 'Over the divisor poset of $n$, $F = f * \\mathbf{1}$ sums $f$ across all divisors of $n$. Using associativity (Thm 6.12) and $\\mathbf{1} * \\mu = \\varepsilon$ (Lem 6.14), convolving both sides with $\\mu$ immediately isolates $f = F * \\mu$.',
         isKeyManipulation: true,
         tag: 'poset',
         chips: [{ text: '$f = F * \\mu$', tone: 'blue', tag: 'poset' }],
@@ -1671,51 +1671,51 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     statement:
       'Let $r_2(n) = \\#\\{(x, y) \\in \\mathbb{Z}^2 : x^2 + y^2 = n\\}$ count all ordered integer representations (including signs and swaps), and define the mod-$4$ character $\\chi_4(m) = +1$ if $m \\equiv 1 \\pmod{4}$, $-1$ if $m \\equiv 3 \\pmod{4}$, and $0$ if $2 \\mid m$. Then for every $n \\ge 1$, $r_2(n) = 4(\\chi_4 * \\mathbf{1})(n) = 4\\bigl(d_1(n) - d_3(n)\\bigr)$, where $d_1(n)$ and $d_3(n)$ count the positive divisors of $n$ congruent to $1$ and $3 \\pmod{4}$, respectively.',
     keyIdea:
-      'Both $r_2(n)/4$ and $(\\chi_4 * \\mathbf{1})(n)$ are multiplicative arithmetic functions, where $r_2(n)/4$ counts Gaussian integers $x + iy$ of norm $n$ up to the four units $\\{\\pm 1, \\pm i\\}$.\n\nChecking that they match on $2^e$, $p^e$ for $p \\equiv 1 \\pmod{4}$, and $q^e$ for $q \\equiv 3 \\pmod{4}$ proves equality for every $n$.',
+      'Both $r_2(n)/4$ and $(\\chi_4 * \\mathbf{1})(n)$ are multiplicative arithmetic functions, where $r_2(n)/4$ counts Gaussian integers $x + iy$ of norm $n$ up to the four units $\\{\\pm 1, \\pm i\\}$.\n\nChecking that they match on $2^e$, $p^e$ for $p \\equiv 1 \\pmod{4}$, and $p^e$ for $p \\equiv 3 \\pmod{4}$ proves equality for every $n$.',
     whyItWorks:
-      'Counting integer points $(x, y)$ on the circle $x^2 + y^2 = n$ becomes multiplicative once we factor $n$ in $\\mathbb{Z}[i]$.\n\nPrimes $p \\equiv 1 \\pmod{4}$ split and give $e + 1$ norm-$p^e$ choices, while primes $q \\equiv 3 \\pmod{4}$ stay inert and allow solutions only for even $e$. The excess $d_1(n) - d_3(n)$ reproduces those exact prime-power counts.',
+      'Counting integer points $(x, y)$ on the circle $x^2 + y^2 = n$ becomes multiplicative once we factor $n$ in $\\mathbb{Z}[i]$.\n\nPrimes $p \\equiv 1 \\pmod{4}$ split and give $e + 1$ norm-$p^e$ choices, while primes $p \\equiv 3 \\pmod{4}$ stay inert and allow solutions only for even $e$. The excess $d_1(n) - d_3(n)$ reproduces those exact prime-power counts.',
     steps: [
       {
-        label: '1. Verify Multiplicativity of f(n) = (χ₄ ∗ 1)(n) via Theorem 6.12',
+        label: '1. Verify Multiplicativity of (χ₄ ∗ 1)(n) via Theorem 6.12',
         math: [
-          '\\chi_4(ab) = \\chi_4(a)\\chi_4(b) \\; (\\text{completely multiplicative}) \\implies f(n) := (\\chi_4 * \\mathbf{1})(n) = \\sum_{d \\mid n} \\chi_4(d) = d_1(n) - d_3(n)',
+          '\\chi_4 \\text{ completely multiplicative} \\implies (\\chi_4 * \\mathbf{1})(n) = \\sum_{d \\mid n} \\chi_4(d) = d_1(n) - d_3(n) \\text{ is multiplicative}',
         ],
-        note: 'Because $\\chi_4$ and $\\mathbf{1}$ are both multiplicative, their Dirichlet convolution $f = \\chi_4 * \\mathbf{1}$ is multiplicative by Theorem 6.12, so $f$ is completely determined by its values on prime powers.',
+        note: 'Because $\\chi_4$ and $\\mathbf{1}$ are both multiplicative, their Dirichlet convolution $\\chi_4 * \\mathbf{1}$ is multiplicative by Theorem 6.12, so it is completely determined by its values on prime powers.',
         tag: 'mult',
         chips: [{ text: '$\\chi_4 * \\mathbf{1}$ is multiplicative', tone: 'blue', tag: 'mult' }],
       },
       {
-        label: '2. Evaluate f(pᵉ) on the Three Prime Residue Classes',
+        label: '2. Evaluate (χ₄ ∗ 1)(pᵉ) on the Three Prime Residue Classes',
         math: [
-          'f(2^e) = \\chi_4(1) + 0 = 1, \\qquad f(p^e) = \\sum_{j=0}^e (+1) = e + 1 \\; (p \\equiv 1 \\pmod{4})',
-          'f(q^e) = \\sum_{j=0}^e (-1)^j = \\begin{cases} 1 & \\text{if } 2 \\mid e, \\\\ 0 & \\text{if } 2 \\nmid e \\end{cases} \\qquad (q \\equiv 3 \\pmod{4})',
+          '(\\chi_4 * \\mathbf{1})(2^e) = \\chi_4(1) = 1, \\qquad (\\chi_4 * \\mathbf{1})(p^e) = 1 + 1 + \\cdots + 1 = e + 1 \\; (p \\equiv 1 \\pmod{4})',
+          '(\\chi_4 * \\mathbf{1})(p^e) = 1 - 1 + 1 - \\cdots + (-1)^e = \\begin{cases} 1 & \\text{if } 2 \\mid e, \\\\ 0 & \\text{if } 2 \\nmid e \\end{cases} \\qquad (p \\equiv 3 \\pmod{4})',
         ],
-        note: 'This already implies $f(n) > 0$ if and only if every prime $q \\equiv 3 \\pmod{4}$ appears with an even exponent in $n$, matching Fermat’s two-square criterion.',
+        note: 'This already implies $d_1(n) - d_3(n) > 0$ if and only if every prime $p \\equiv 3 \\pmod{4}$ appears with an even exponent in $n$, matching Fermat’s two-square criterion.',
         isKeyManipulation: true,
         tag: 'prime-powers',
         chips: [
           { text: '$p \\equiv 1 \\implies e + 1$', tone: 'green', tag: 'prime-powers' },
-          { text: '$q \\equiv 3 \\implies 1 \\text{ if } 2 \\mid e,\\; 0 \\text{ else}$', tone: 'gold', tag: 'prime-powers' },
+          { text: '$p \\equiv 3 \\implies 1 \\text{ if } 2 \\mid e,\\; 0 \\text{ else}$', tone: 'gold', tag: 'prime-powers' },
         ],
       },
       {
         label: '3. Count Norm-n Gaussian Integers Modulo 4 Units',
         math: [
-          'N(x + iy) = x^2 + y^2 = n, \\qquad \\mathbb{Z}[i]^{\\times} = \\{\\pm 1, \\pm i\\} \\; (|\\mathbb{Z}[i]^{\\times}| = 4)',
-          '2 = -i(1 + i)^2 \\; (1\\text{ choice}), \\quad p = \\pi\\bar{\\pi} \\; (\\pi^j\\bar{\\pi}^{e-j}:\\; e+1\\text{ choices}), \\quad q \\text{ inert} \\; (q^{e/2}:\\; 1 \\text{ if } 2 \\mid e,\\; 0 \\text{ else})',
+          '|x + iy|^2 = x^2 + y^2 = n, \\qquad \\mathbb{Z}[i]^{\\times} = \\{\\pm 1, \\pm i\\} \\; (|\\mathbb{Z}[i]^{\\times}| = 4)',
+          '2 = -i(1 + i)^2 \\; (1\\text{ choice}), \\quad p = \\pi\\bar{\\pi} \\; ((\\pi^e), \\dots, (\\bar{\\pi}^e):\\; e+1\\text{ choices}), \\quad p \\equiv 3 \\text{ inert} \\; (1 \\text{ if } 2 \\mid e,\\; 0 \\text{ else})',
         ],
-        note: 'Assuming unique factorization in $\\mathbb{Z}[i]$ and prime splitting (see Chapter 9, Thm 9.18), count norm-$n$ Gaussian integers modulo units $\\{\\pm 1, \\pm i\\}$. Every prime $p \\equiv 1 \\pmod{4}$ splits as $p = \\pi\\bar{\\pi}$, giving $e + 1$ choices $\\pi^j\\bar{\\pi}^{e-j}$.\n\nHere $\\pi$ and $\\bar{\\pi}$ are non-associate: if $\\bar{\\pi} = u\\pi$ for $\\pi = a + bi$ and $u \\in \\{\\pm 1, \\pm i\\}$, then $a = 0$, $b = 0$, or $a = \\pm b$, forcing $p = a^2 + b^2$ to be a square or even.\n\nEach $q \\equiv 3 \\pmod{4}$ is inert since squares are $0, 1 \\pmod{4}$, giving $1$ choice if $2 \\mid e$ and $0$ otherwise, while $2 = -i(1 + i)^2$ gives $1$ choice. By UFD splitting across coprime prime powers, $r_2(n)/4$ is multiplicative and matches $f$ on all prime powers.',
+        note: 'Assuming unique factorization in $\\mathbb{Z}[i]$ and prime splitting (see Chapter 9, Thm 9.18), count norm-$n$ Gaussian integers modulo units $\\{\\pm 1, \\pm i\\}$. Every prime $p \\equiv 1 \\pmod{4}$ splits as $p = \\pi\\bar{\\pi}$, giving $e + 1$ choices $(\\pi^e), (\\pi^{e-1}\\bar{\\pi}), \\dots, (\\bar{\\pi}^e)$.\n\nHere $\\pi$ and $\\bar{\\pi}$ are non-associate: if $\\bar{\\pi}$ were a unit multiple of $\\pi$, then $p = |\\pi|^2$ would be a square or even.\n\nEach $p \\equiv 3 \\pmod{4}$ is inert since squares are $0, 1 \\pmod{4}$, giving $1$ choice if $2 \\mid e$ and $0$ otherwise, while $2 = -i(1 + i)^2$ gives $1$ choice. By UFD splitting across coprime prime powers, $r_2(n)/4$ is multiplicative and matches $\\chi_4 * \\mathbf{1}$ on all prime powers.',
         isKeyManipulation: true,
         tag: 'gaussian-ufd',
-        chips: [{ text: '$r_2(n)/4 = f(n)$ on all $p^e$', tone: 'violet', tag: 'gaussian-ufd' }],
+        chips: [{ text: '$r_2(n)/4 = (\\chi_4 * \\mathbf{1})(n)$ on all $p^e$', tone: 'violet', tag: 'gaussian-ufd' }],
       },
       {
         label: '4. Conclude r₂(n) = 4(d₁(n) − d₃(n)) and Verify Concrete Values',
         math: [
-          'r_2(n)/4 = f(n) = d_1(n) - d_3(n) \\implies r_2(n) = 4\\bigl(d_1(n) - d_3(n)\\bigr)',
+          '\\frac{r_2(n)}{4} = (\\chi_4 * \\mathbf{1})(n) = d_1(n) - d_3(n) \\implies r_2(n) = 4\\bigl(d_1(n) - d_3(n)\\bigr)',
           'r_2(25) = 4(3 - 0) = 12, \\quad r_2(65) = 4(4 - 0) = 16 \\; (65 = 8^2+1^2 = 7^2+4^2), \\quad r_2(9) = 4, \\quad r_2(15) = 0',
         ],
-        note: 'Because $r_2(n)/4$ and $f(n) = d_1(n) - d_3(n)$ are both multiplicative and match on all prime powers $2^e$, $p^e$, and $q^e$, they agree for every $n \\ge 1$, proving $r_2(n) = 4(d_1(n) - d_3(n))$.\n\nFor instance, $65 = 5 \\cdot 13$ has four divisors $1, 5, 13, 65 \\equiv 1 \\pmod{4}$, matching the $16$ signed ordered pairs formed from $(\\pm 8, \\pm 1)$, $(\\pm 7, \\pm 4)$, and their swaps.',
+        note: 'Because $r_2(n)/4$ and $d_1(n) - d_3(n)$ are both multiplicative and match on every prime power $p^e$, they agree for every $n \\ge 1$, proving $r_2(n) = 4(d_1(n) - d_3(n))$.\n\nFor instance, $65 = 5 \\cdot 13$ has four divisors $1, 5, 13, 65 \\equiv 1 \\pmod{4}$, matching the $16$ signed ordered pairs formed from $(\\pm 8, \\pm 1)$, $(\\pm 7, \\pm 4)$, and their swaps.',
         tag: 'checks',
         chips: [{ text: '$r_2(n) = 4(d_1(n) - d_3(n))$', tone: 'gold', tag: 'checks' }],
       },
