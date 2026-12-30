@@ -351,7 +351,7 @@ export const WopPrincipleBoard = memo(function WopPrincipleBoard() {
               {guessStatus === 'correct' && (
                 <span className="inline-flex items-center gap-1 text-[12.5px] font-bold text-[var(--green)]">
                   <CheckCircle2 size={14} />
-                  <span>Spot on!</span>
+                  <span>Spot on.</span>
                 </span>
               )}
               {guessStatus === 'wrong' && (

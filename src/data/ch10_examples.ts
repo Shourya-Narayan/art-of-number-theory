@@ -105,7 +105,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: '|P(n) - 5| = |(n - a)(n - b)(n - c)(n - d)|\\,|Q(n)| \\ge 4 \\cdot 1 = 4 \\implies P(n) \\notin \\{2, 3, 4, 6, 7, 8\\}',
-            reason: 'Multiply the bounds to exclude every integer strictly between $1$ and $9$ except $5$; $5 \\pm (X^2 - 1)(X^2 - 4)$ achieves both $9$ and $1$ at $n = 0$.',
+            reason: 'Multiply the bounds to exclude every integer strictly between $1$ and $9$ except $5$; both $9$ and $1$ are achieved at $n = 0$ by $5 \\pm (X^2 - 1)(X^2 - 4)$ (only an extra monic degree-$4$ hypothesis excludes $1$).',
             highlight: true,
           },
         ],
@@ -191,7 +191,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: 'X^{p-1} - 1 = (X^g)^{(p-1)/g} - 1 = (X^g - 1)H(X), \\qquad H(X) := 1 + X^g + X^{2g} + \\dots + X^{p - 1 - g} \\in \\mathbb{F}_p[X]',
-            reason: 'Factor $X^{p-1} - 1$ in $\\mathbb{F}_p[X]$ with $\\deg(X^g - 1) = g$ and $\\deg H = p - 1 - g$.',
+            reason: 'Factor $X^{p-1} - 1$ in $\\mathbb{F}_p[X]$ into monic factors of degrees $\\deg(X^g - 1) = g$ and $\\deg H = p - 1 - g$ (so both leading coefficients are nonzero mod $p$).',
             highlight: true,
           },
         ],
@@ -853,7 +853,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: 'P(X) \\text{ irreducible in } \\mathbb{Q}[X] \\xRightarrow{\\text{Thm 10.18(c)}} m_\\alpha(X) = X^4 - 10X^2 + 1',
-            reason: 'No monic quadratic factor belongs to $\\mathbb{Q}[X]$, certifying irreducibility and identifying $m_\\alpha = P$.',
+            reason: 'No monic quadratic factor belongs to $\\mathbb{Q}[X]$, certifying irreducibility and identifying $m_\\alpha = P$ by Theorem 10.18(c).',
             highlight: true,
           },
         ],
@@ -1107,7 +1107,7 @@ export const CH10_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\forall\\, 1 \\le |j| \\le k:\\; q_j^2 \\mid (p + j) \\quad \\text{and} \\quad p + j > M - k > q_j^2 \\ge 4',
-            reason: 'Every flanking integer $p + j$ is positive, divisible by $q_j^2$, and strictly larger than $q_j^2$, hence composite and square-divisible.',
+            reason: 'Since $2k \\ge 2$ distinct primes exceed $k$, $M \\ge (k + 1)^2 q_j^2 \\ge 4 q_j^2 > q_j^2 + k$, so every flanking integer $p + j$ is positive, divisible by $q_j^2$, and strictly larger than $q_j^2$ (hence composite).',
             highlight: true,
           },
         ],

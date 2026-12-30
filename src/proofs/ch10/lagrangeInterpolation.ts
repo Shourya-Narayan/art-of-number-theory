@@ -22,7 +22,7 @@ interface InterpPreset {
 }
 
 const PRESETS: readonly InterpPreset[] = [
-  { pill: 'P(x)=x²', formula: 'P(X) = X²', xs: [-1, 0, 1, 2], ys: [1, 0, 1, 4], inZ: true },
+  { pill: 'P(X)=X²', formula: 'P(X) = X²', xs: [-1, 0, 1, 2], ys: [1, 0, 1, 4], inZ: true },
   { pill: 'Pulse L₂', formula: 'P(X) = L₂(X)', xs: [-1, 0, 1, 2], ys: [0, 0, 1, 0], inZ: false },
   { pill: 'Cubic', formula: 'P(X) = X³ − X² + 1', xs: [-1, 0, 1, 2], ys: [-1, 1, 1, 5], inZ: true },
   { pill: '∉ ℤ[X]', formula: 'P(X) = (1/2)X³−2X²+(5/2)X', xs: [0, 1, 2, 3], ys: [0, 1, 0, 0], inZ: false },
@@ -171,6 +171,9 @@ export const lagrangeInterpolationProof: ProofModule = {
       const steps = 80;
       const limit = Math.max(2, Math.round(steps * clamp(maxFrac, 0, 1)));
       ctx.save();
+      ctx.beginPath();
+      ctx.rect(stage.x - 4, stage.y, stage.w + 8, stage.h);
+      ctx.clip();
       ctx.globalAlpha = clamp(alpha, 0, 1);
       ctx.strokeStyle = stroke;
       ctx.lineWidth = lw;
@@ -323,7 +326,7 @@ export const lagrangeInterpolationProof: ProofModule = {
         ? `Kronecker Delta: L${sub(focusIdx)}(${pr.xs[focusIdx]}) = 1 (green) and L${sub(focusIdx)}(xⱼ) = 0 (red)`
         : stepIdx === 2
         ? `Weighted sum ∑ yᵢ Lᵢ(X) ⇒ ${pr.formula} hits all 4 nodes`
-        : `Any second deg ≤ 3 curve P₂ forces D = P₁ − P₂ to have 4 roots ⇒ D ≡ 0!`,
+        : `Any second deg ≤ 3 curve P₂ forces D = P₁ − P₂ to have 4 roots ⇒ D ≡ 0`,
       layout.leftCx,
       boxY + 22,
       { size: 13, color: stepIdx === 3 ? pal.gold : pal.ink }

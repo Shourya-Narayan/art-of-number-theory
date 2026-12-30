@@ -16,6 +16,17 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // Ch. 11: Thm 11.4 (Fig 11.2): Polynomial Square-Squeezing Principle
 // =========================================================================
 const PRESET_PILLS = ['n⁴+2n³+2n²+2n+1', 'Parity Split (n⁴+n³…)', 'n²+3n+5'];
+const PRESET_LABELS = [
+  'P(n) = n⁴ + 2n³ + 2n² + 2n + 1',
+  'P(n) = n⁴ + n³ + 2n² + n + 1 (Parity Split)',
+  'P(n) = n² + 3n + 5',
+] as const;
+
+function formatQExpr(presetIdx: number, parity: 'even' | 'odd'): string {
+  if (presetIdx === 0) return 'Q(n) = n² + n';
+  if (presetIdx === 1) return parity === 'even' ? 'Q(2k) = 4k² + k' : 'Q(2k+1) = 4k² + 5k + 2';
+  return 'Q(n) = n + 1';
+}
 
 export const squareSqueezingProof: ProofModule = {
   id: 'square-squeezing',
@@ -23,7 +34,7 @@ export const squareSqueezingProof: ProofModule = {
   badge: 'Thm 11.4',
   title: 'Polynomial Square-Squeezing',
   stage: 'Thm',
-  hint: 'Test input n = 0..7 or switch polynomial preset (including parity split!) to see P(n) trapped strictly between consecutive squares',
+  hint: 'Test input n = 0..7 or switch polynomial preset (including parity split) to see P(n) trapped strictly between consecutive squares',
   slider: {
     label: 'Input n',
     min: 0,
@@ -50,7 +61,7 @@ export const squareSqueezingProof: ProofModule = {
       chips: (param, extra) => {
         const m = computeSquareSqueezing(extra?.preset ?? 0, Math.round(param));
         return [
-          { text: m.qExprLabel, tag: 'qval', tone: 'gold' },
+          { text: formatQExpr(m.presetIdx, m.parity), tag: 'qval', tone: 'gold' },
           { text: `Δ₋ = ${m.lowerGap},  Δ₊ = ${m.upperGap}`, tag: 'squeeze', tone: m.isStrictlySqueezed ? 'green' : 'violet' },
         ];
       },
@@ -63,8 +74,10 @@ export const squareSqueezingProof: ProofModule = {
         const m = computeSquareSqueezing(extra?.preset ?? 0, Math.round(param));
         return [
           m.isExactSquare
-            ? { text: `✓ Boundary hit n=${m.n}: P(${m.n}) = ${m.pVal} = ${Math.round(Math.sqrt(m.pVal))}²!`, tag: 'verdict', tone: 'green' }
-            : { text: `✗ Trapped ${m.qSq} < ${m.pVal} < ${m.qNextSq} (threshold N₀=${m.threshold})`, tag: 'verdict', tone: 'gold' },
+            ? { text: `✓ Boundary hit n = ${m.n}: P(${m.n}) = ${m.pVal} = ${Math.round(Math.sqrt(m.pVal))}²`, tag: 'verdict', tone: 'green' }
+            : m.isStrictlySqueezed
+              ? { text: `✗ Trapped ${m.qSq} < ${m.pVal} < ${m.qNextSq} (threshold N₀ = ${m.threshold})`, tag: 'verdict', tone: 'gold' }
+              : { text: `n = ${m.n} < N₀ = ${m.threshold}: P(${m.n}) = ${m.pVal} > (Q+1)² = ${m.qNextSq} (not a square)`, tag: 'verdict', tone: 'violet' },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -94,28 +107,31 @@ export const squareSqueezingProof: ProofModule = {
 
     // Main interval ruler [Q(n)^2, (Q(n)+1)^2]
     const stage = computeStageBox(layout, {
-      topY: pillBot + 26,
-      bottomPad: 16,
+      topY: pillBot + 22,
+      bottomPad: 14,
       sidePad: 32,
       maxW: 440,
     });
     const topSpace = stage.y;
     const barW = stage.w;
     const barX = stage.x;
-    const barY = topSpace + 52;
+    const barY = topSpace + 72;
     const barH = 44;
+    const hasParitySplit = presetIdx === 1;
+    const polyLabel = PRESET_LABELS[presetIdx];
+    const qExpr = formatQExpr(presetIdx, m.parity);
 
-    handLabel(ctx, m.label, stage.cx, topSpace + 4, {
-      size: 16,
+    handLabel(ctx, polyLabel, stage.cx, topSpace + 4, {
+      size: 15,
       color: pal.blue,
     });
-    if (presetIdx === 1 || stepIdx >= 2) {
+    if (hasParitySplit || stepIdx >= 1) {
       handLabel(
         ctx,
-        `${m.qExprLabel}  (${m.parity} branch)`,
+        hasParitySplit ? `${qExpr}  (n ${m.parity})` : qExpr,
         stage.cx,
         topSpace + 24,
-        { size: 13, color: presetIdx === 1 ? pal.violet : pal.gold },
+        { size: 13, color: hasParitySplit ? pal.violet : pal.gold },
       );
     }
 
@@ -207,10 +223,16 @@ export const squareSqueezingProof: ProofModule = {
         size: boxW >= 40 ? 12 : 10,
         color: mk.isExactSquare ? pal.green : pal.gold,
       });
-      handLabel(ctx, mk.isExactSquare ? `✓ □` : `trapped`, bx + boxW / 2, rowY + boxH * 0.84, {
-        size: boxW >= 40 ? 10 : 8,
-        color: mk.isExactSquare ? pal.green : pal.red,
-      });
+      handLabel(
+        ctx,
+        mk.isExactSquare ? `✓ square` : mk.isStrictlySqueezed ? `trapped` : `n < N₀`,
+        bx + boxW / 2,
+        rowY + boxH * 0.84,
+        {
+          size: boxW >= 40 ? 10 : 8,
+          color: mk.isExactSquare ? pal.green : mk.isStrictlySqueezed ? pal.red : pal.violet,
+        },
+      );
       registerRegion({
         id: `squeeze-n-${k}`,
         x: bx,
@@ -223,8 +245,13 @@ export const squareSqueezingProof: ProofModule = {
     }
 
     const summary: SummaryLine[] = [
-      { text: `${m.label}`, color: pal.blue, size: 15, tag: 'qval' },
-      { text: `Q(${nVal}) = ${m.qVal}  (${m.parity})`, color: pal.gold, size: 18, tag: 'qval' },
+      { text: polyLabel, color: pal.blue, size: 15, tag: 'qval' },
+      {
+        text: hasParitySplit ? `Q(${nVal}) = ${m.qVal}  (n ${m.parity})` : `Q(${nVal}) = ${m.qVal}`,
+        color: pal.gold,
+        size: 18,
+        tag: 'qval',
+      },
       { text: `Interval: (${m.qSq}, ${m.qNextSq}) has 0 squares`, color: pal.red, size: 16, divider: true, tag: 'window' },
       {
         text: `P(${nVal}) − Q² = ${m.lowerGap},  (Q+1)² − P(${nVal}) = ${m.upperGap}`,
@@ -234,13 +261,17 @@ export const squareSqueezingProof: ProofModule = {
       },
       {
         text: m.isExactSquare
-          ? `✓ EXACT SQUARE: P(${nVal}) = ${m.pVal} = ${Math.round(Math.sqrt(m.pVal))}²`
-          : `✗ Squeezed for all n ≥ ${m.threshold} (${m.parity})`,
-        color: m.isExactSquare ? pal.green : pal.gold,
-        size: 17,
+          ? `✓ Exact square: P(${nVal}) = ${m.pVal} = ${Math.round(Math.sqrt(m.pVal))}²`
+          : !m.isStrictlySqueezed
+            ? `n = ${nVal} < N₀ = ${m.threshold}: P(${nVal}) = ${m.pVal} (not a square)`
+            : hasParitySplit
+              ? `✗ Squeezed for all ${m.parity} n ≥ ${m.threshold}`
+              : `✗ Squeezed for all n ≥ ${m.threshold}`,
+        color: m.isExactSquare ? pal.green : m.isStrictlySqueezed ? pal.gold : pal.violet,
+        size: 16,
         divider: true,
         tag: 'verdict',
-        highlight: stepIdx === 2 ? (m.isExactSquare ? pal.green : pal.gold) : undefined,
+        highlight: stepIdx === 2 ? (m.isExactSquare ? pal.green : m.isStrictlySqueezed ? pal.gold : pal.violet) : undefined,
       },
     ];
 

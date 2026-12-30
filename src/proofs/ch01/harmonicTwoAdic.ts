@@ -20,6 +20,27 @@ const HARM_PRESETS: Array<{ m: number; n: number; label: string }> = [
   { m: 2, n: 3, label: '[2, 5] (k=2)' },
 ];
 
+const SUP_DIGITS: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+  '-': '⁻',
+};
+
+function toSup(n: number): string {
+  return String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[ch] ?? ch)
+    .join('');
+}
+
 function getIntervalBounds(param: number, extra?: Record<string, number>): { m: number; n: number } {
   return {
     m: clamp(Math.round(param), 1, 12),
@@ -67,20 +88,20 @@ export const harmonicTwoAdicProof: ProofModule = {
         const { m, n } = getIntervalBounds(param, extra);
         const info = computeHarmonicInterval(m, n);
         return [
-          { text: `Unique peak j* = ${info.uniqueMaxJ} (2^${info.kMax})`, tag: 'peak', tone: 'gold' },
-          { text: `No tie: midpoint ⇒ 2^${info.kMax + 1}`, tag: 'peak', tone: 'violet' },
+          { text: `Unique peak j* = ${info.uniqueMaxJ} (2${toSup(info.kMax)})`, tag: 'peak', tone: 'gold' },
+          { text: `No tie: midpoint ⇒ 2${toSup(info.kMax + 1)}`, tag: 'peak', tone: 'violet' },
         ];
       },
     },
     {
-      label: '3 · Scale by M = 2^(k−1)·B',
+      label: '3 · Scale by M = 2ᵏ⁻¹·B',
       duration: 2700,
       chips: (param, extra) => {
         const { m, n } = getIntervalBounds(param, extra);
         const info = computeHarmonicInterval(m, n);
         return [
           { text: `B = lcm(odds) = ${info.oddLcmB}`, tag: 'scale', tone: 'blue' },
-          { text: `M = 2^${info.kMax - 1}·${info.oddLcmB} = ${info.multiplierM}`, tag: 'scale', tone: 'green' },
+          { text: `M = 2${toSup(info.kMax - 1)}·${info.oddLcmB} = ${info.multiplierM}`, tag: 'scale', tone: 'green' },
         ];
       },
     },
@@ -248,7 +269,7 @@ export const harmonicTwoAdicProof: ProofModule = {
       { text: `Interval [${m}, ${info.end}] (${count} terms)`, color: pal.blue, tag: 'int' },
       { text: `Peak: j* = ${info.uniqueMaxJ} (v₂ = ${info.kMax})`, color: pal.gold, tag: 'peak' },
       { text: `B = lcm(odds) = ${info.oddLcmB}`, color: pal.blue, size: 17.5, divider: true, tag: 'scale' },
-      { text: `M = 2^${info.kMax - 1}·${info.oddLcmB} = ${info.multiplierM}`, color: pal.ink, size: 17, tag: 'scale' },
+      { text: `M = 2${toSup(info.kMax - 1)}·${info.oddLcmB} = ${info.multiplierM}`, color: pal.ink, size: 17, tag: 'scale' },
       {
         text: `M·H = ${info.integerSum} + ${info.oddNumerator}/2`,
         color: pal.red,
@@ -257,7 +278,7 @@ export const harmonicTwoAdicProof: ProofModule = {
         highlight: stepIdx === 3 ? pal.red : undefined,
       },
       {
-        text: `Odd/2 ∉ ℤ ⇒ H ∉ ℤ!`,
+        text: `Odd/2 ∉ ℤ ⇒ H ∉ ℤ`,
         color: pal.green,
         size: 18,
         tag: 'done',

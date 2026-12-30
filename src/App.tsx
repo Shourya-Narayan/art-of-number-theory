@@ -1007,6 +1007,7 @@ function WhiteboardApp({
                       : 'All'
                 }
                 splitMode={nav.isSplitMode}
+                hasModeToggle={nav.isLiveItem}
                 learningSummaries={learningHistory.summaries}
                 progressMap={progressMap}
                 onStartCustomSession={guidedSession.startCustomSession}
@@ -1117,8 +1118,10 @@ function WhiteboardApp({
           />
         )}
 
-        {/* Floating Workspace Zoom Control (hidden in Focus Mode; whisper-quiet at 100% during reading) */}
-        {!drawerOpen && !focusMode && (
+        {/* Floating Workspace Zoom Control (shown on Visual canvases, or when zoomed/panned away from 100%) */}
+        {!drawerOpen &&
+          !focusMode &&
+          (nav.showGeometryCanvas || hasPanOffset || Math.abs(zoom - DEFAULT_ZOOM) >= 0.005) && (
           <ZoomIsland
             zoom={zoom}
             hasPanOffset={hasPanOffset}

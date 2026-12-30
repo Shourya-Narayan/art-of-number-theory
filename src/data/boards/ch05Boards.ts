@@ -1652,7 +1652,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\sum_{k=1}^{p-1} \\frac{1}{k^2} \\equiv \\sum_{k=1}^{p-1} k^2 = \\frac{(p - 1)p(2p - 1)}{6} \\equiv 0 \\pmod{p} \\quad (p \\ge 5)',
-              reason: 'Since $k \\mapsto k^{-1}$ permutes $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ and $\\gcd(6, p) = 1$ for $p \\ge 5$, the sum vanishes mod $p$, giving $H_{p-1} \\equiv 0 \\pmod{p^2}$.',
+              reason: 'Since $k \\mapsto k^{-1}$ permutes $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ and $\\gcd(6, p) = 1$ for $p \\ge 5$, the sum vanishes mod $p$; cancelling $2$ (as $p$ is odd) yields $H_{p-1} \\equiv 0 \\pmod{p^2}$.',
               highlight: true,
             },
           ],
@@ -1946,7 +1946,7 @@ export const CH05_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Check $2^1$ and $2^2$ directly.',
             },
             {
-              math: 'k \\ge 3,\\; a \\text{ odd}:\\; \\gcd(a - 1, a + 1) = 2 \\implies 2^{k-1} \\mid (a \\pm 1) \\implies S_{2^k} = \\{\\pm 1,\\; 2^{k-1} \\pm 1\\}',
+              math: 'k \\ge 3,\\; a \\text{ odd}:\\; \\gcd(a - 1, a + 1) = 2 \\implies 2^{k-1} \\mid (a - 1) \\text{ or } 2^{k-1} \\mid (a + 1) \\implies S_{2^k} = \\{\\pm 1,\\; 2^{k-1} \\pm 1\\}',
               reason: 'Four distinct roots multiply to $(-1)\\bigl(2^{2k-2} - 1\\bigr) \\equiv +1 \\pmod{2^k}$ because $2k - 2 \\ge k$.',
               highlight: true,
             },

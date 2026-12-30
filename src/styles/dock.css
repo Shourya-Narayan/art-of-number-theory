@@ -16,7 +16,7 @@
 }
 
 #storyDock.is-algebraic-compact {
-  width: min(780px, calc(100vw - 24px));
+  width: min(840px, calc(100vw - 24px));
   padding: 7px 14px 8px;
   gap: 6px;
   border-radius: 14px;
@@ -160,7 +160,7 @@
   border-color: var(--accent-border);
 }
 
-@media (max-width: 1259px) {
+@media (max-width: 1359px) {
   .zoom-island {
     left: auto;
     right: 12px;
@@ -253,6 +253,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
   line-height: 1.2;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.proof-meta:has(.hint-pill) .proof-title {
+  max-width: 375px;
 }
 
 .hint-pill {
@@ -266,10 +272,24 @@
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
+  flex: 0 100 auto;
+  min-width: 0;
+  max-width: 260px;
+  overflow: hidden;
+}
+
+.hint-pill > svg {
   flex-shrink: 0;
 }
 
-@media (max-width: 960px) {
+.hint-pill > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+@media (max-width: 1120px) {
   .hint-pill {
     display: none;
   }
@@ -416,6 +436,15 @@ input[type="range"].sketch-range::-moz-range-thumb:hover {
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.14s ease;
+}
+
+#storyDock.is-algebraic-compact .step-pill {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 245px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
 }
 
 .step-pill:hover {

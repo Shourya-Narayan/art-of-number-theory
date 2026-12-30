@@ -30,7 +30,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '17 \\text{ prime},\\; 17 \\nmid 3,\\; 17 \\nmid 7 \\implies 3^{16} \\equiv 1 \\pmod{17} \\text{ and } 7^{16} \\equiv 1 \\pmod{17}',
-            reason: 'Apply Fermat’s Little Theorem (Thm 5.1(a)) modulo $17$ to both bases.',
+            reason: 'Apply Fermat’s Little Theorem (Theorem 5.1(a)) modulo $17$ to both bases.',
           },
           {
             math: '89 = 5 \\cdot 16 + 9, \\qquad 86 = 5 \\cdot 16 + 6',
@@ -314,13 +314,13 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
       'Since $\\omega^3 = 1$, every exponent $2^k$ only matters modulo $3$, where $2^k \\equiv (-1)^k \\pmod{3}$ alternates between $1$ and $2$. Using $1 + \\omega + \\omega^2 = 0$ then reduces every trinomial factor to a single monomial.',
     steps: [
       {
-        label: '1. Reduce Exponents 2^k Modulo 3',
+        label: '1. Reduce Exponents 2ᵏ Modulo 3',
         whyMove:
           'Reduce every exponent $2^k$ modulo $3$ first: because $\\omega^3 = 1$, each power $\\omega^{2^k}$ depends only on $2^k \\bmod 3$, collapsing ten distinct-looking factors into just two alternating types.',
         lines: [
           {
             math: '\\omega^3 = 1, \\quad \\omega \\ne 1 \\implies 1 + \\omega + \\omega^2 = \\frac{\\omega^3 - 1}{\\omega - 1} = 0',
-            reason: 'Extract the sum-of-roots relation for a non-real cube root of unity.',
+            reason: 'Since $1, \\omega, \\omega^2$ are the three distinct cube roots of unity, $\\omega \\ne 1$, giving $1 + \\omega + \\omega^2 = 0$.',
           },
           {
             math: '2 \\equiv -1 \\pmod{3} \\implies 2^k \\equiv (-1)^k \\pmod{3}',
@@ -639,7 +639,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
     id: 'l2.8',
     chapter: 5,
     badge: 'L2.8',
-    title: 'Automatic Prime-Square Lifting from a^p ≡ b^p (mod p)',
+    title: 'Automatic Prime-Square Lifting from aᵖ ≡ bᵖ (mod p)',
     kind: 'L2',
     stage: 'L2',
     mode: 'algebraic',
@@ -659,7 +659,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'a^p \\equiv a \\pmod{p} \\quad \\text{and} \\quad b^p \\equiv b \\pmod{p}',
-            reason: 'Apply the unconditional form of Fermat’s Little Theorem (Thm 5.1(b)) to both $a$ and $b$.',
+            reason: 'Apply the unconditional form of Fermat’s Little Theorem (Theorem 5.1(b)) to both $a$ and $b$ (valid for all integers $a, b$).',
           },
           {
             math: 'a \\equiv a^p \\equiv b^p \\equiv b \\pmod{p} \\implies a = b + kp \\quad (k \\in \\mathbb{Z})',
@@ -746,7 +746,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
       'Seeing $p \\mid (2^{2^n} + 1)$ gives $2^{2^n} \\equiv -1 \\pmod{p}$, which squaring turns into $2^{2^{n+1}} \\equiv 1 \\pmod{p}$. Comparing this exponent $2^{n+1}$ against Fermat’s exponent $p - 1$ via $d = \\gcd(2^{n+1}, p - 1)$ forces $2^{n+1} \\mid (p - 1)$.',
     steps: [
       {
-        label: '1. Lift to 2^(2^(n+1)) ≡ 1 (mod p) Alongside FLT',
+        label: '1. Square the Fermat-Number Congruence Alongside FLT',
         whyMove:
           'Square $2^{2^n} \\equiv -1 \\pmod{p}$ to reach $2^{2^{n+1}} \\equiv 1 \\pmod{p}$ alongside Fermat’s Little Theorem: having two exponents ($2^{n+1}$ and $p - 1$) that both send $2$ to $1 \\pmod{p}$ sets up a Bézout intersection.',
         lines: [
@@ -756,7 +756,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '2^{2^{n+1}} = \\bigl(2^{2^n}\\bigr)^2 \\equiv (-1)^2 = 1 \\pmod{p}, \\qquad 2^{p-1} \\equiv 1 \\pmod{p}',
-            reason: 'Square the congruence and pair it with Fermat’s Little Theorem (Thm 5.1(a), since $p \\ge 3$).',
+            reason: 'Square the congruence and pair it with Fermat’s Little Theorem (Theorem 5.1(a), since $p \\ge 3$).',
             highlight: true,
           },
         ],
@@ -769,13 +769,13 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '2. Intersect Exponents via Bézout on d = gcd(2^(n+1), p − 1)',
+        label: '2. Intersect Exponents via Bézout on d = gcd(2ⁿ⁺¹, p − 1)',
         whyMove:
           'Write $d = \\gcd(2^{n+1}, p - 1)$ as $2^{n+1}x - (p - 1)y$ with positive integers $x, y$: positive multipliers avoid negative exponents modulo $p$ and compress both congruences into $2^d \\equiv 1 \\pmod{p}$.',
         lines: [
           {
             math: 'd := \\gcd(2^{n+1}, p - 1) = 2^{n+1}x - (p - 1)y \\qquad (x, y \\in \\mathbb{Z}_{>0})',
-            reason: 'Shift a Bézout pair (Thm 1.7) so both $x$ and $y$ are positive integers.',
+            reason: 'Shift a Bézout pair (Theorem 1.7) so both $x$ and $y$ are positive integers.',
           },
           {
             math: '2^d \\cdot (2^{p-1})^y = 2^{d + (p - 1)y} = 2^{2^{n+1}x} = \\bigl(2^{2^{n+1}}\\bigr)^x',
@@ -797,7 +797,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$2^d \\equiv 1 \\pmod{p}$', tone: 'violet', tag: 'bezout' }],
       },
       {
-        label: '3. Rule Out Every Smaller Power of 2 to Force 2^(n+1) | (p − 1)',
+        label: '3. Rule Out Smaller Powers of 2 to Force 2ⁿ⁺¹ | (p − 1)',
         whyMove:
           'Since $d \\mid 2^{n+1}$, $d$ must itself be a power of $2$: raising $2^{2^m} \\equiv 1 \\pmod{p}$ to $2^{n-m}$ for any $m \\le n$ contradicts $2^{2^n} \\equiv -1 \\pmod{p}$, forcing $d = 2^{n+1}$.',
         lines: [
@@ -850,7 +850,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
       'A condition on $\\binom{n}{k} \\bmod p$ across all $1 \\le k \\le n - 1$ points directly to Lucas’s Theorem (Theorem 5.13). In base $p$, a prime power $p^r$ has a single nonzero digit, whereas any other $n > 1$ lets us test $k = p^r$ (the largest power of $p$ strictly below $n$) to read off the leading base-$p$ digit of $n$.',
     steps: [
       {
-        label: '1. Sufficiency (⇐): n = p^r Forces an Interior Digit Mismatch',
+        label: '1. Sufficiency (⇐): n = pʳ Forces an Interior Digit Mismatch',
         whyMove:
           'Verify the sufficiency direction ($n = p^r$) in base $p$ via Lucas’s Theorem: because $p^r = (10\\cdots 0)_p$ has all zeros below position $r$, any interior index $k$ must carry a nonzero digit in some lower place, forcing a zero factor.',
         lines: [
@@ -864,7 +864,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\binom{p^r}{k} \\equiv \\prod_{j=0}^{r} \\binom{n_j}{k_j} = 0 \\pmod{p} \\implies p \\mid \\binom{p^r}{k}',
-            reason: 'Because $\\binom{n_i}{k_i} = \\binom{0}{k_i} = 0$, Lucas’s Theorem (Thm 5.13) forces divisibility by $p$.',
+            reason: 'Because $\\binom{n_i}{k_i} = \\binom{0}{k_i} = 0$, Lucas’s Theorem (Theorem 5.13) forces divisibility by $p$.',
             highlight: true,
           },
         ],
@@ -874,7 +874,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$n = p^r \\implies \\binom{0}{k_i} = 0$', tone: 'blue', tag: 'suff' }],
       },
       {
-        label: '2. Necessity (⇒): Trap Non-Prime-Power n Between p^r and p^(r+1)',
+        label: '2. Necessity (⇒): Trap Non-Prime-Power n Between pʳ and pʳ⁺¹',
         whyMove:
           'For the necessity direction, pick $k = p^r$ to be the largest power of $p$ strictly below $n$: probing with $k = 1$ fails when $p \\mid n$, whereas $k = p^r$ aligns squarely with the nonzero leading base-$p$ digit of $n$.',
         lines: [
@@ -953,7 +953,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'm = 2^e u > 1 \\; (e \\ge 0,\\; u \\text{ odd}) \\implies \\varphi(u) < m',
-            reason: 'If $u = 1$, $\\varphi(1) = 1 < m$; if $u > 1$, $\\varphi(u) \\le u - 1 < m$, giving strict descent.',
+            reason: 'If $u = 1$, $\\varphi(1) = 1 < 2 \\le m$; if $u > 1$, $\\varphi(u) \\le u - 1 < m$, giving strict descent.',
           },
           {
             math: '\\text{Strong induction on } \\varphi(u) < m \\implies \\exists\\, N_1 \\ge 1,\\; r:\\; a_n \\equiv r \\pmod{\\varphi(u)} \\quad (\\forall\\, n \\ge N_1)',
@@ -1000,7 +1000,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'a_n \\equiv 0 \\pmod{2^e} \\text{ and } a_n \\equiv 2^{r \\bmod \\varphi(u)} \\pmod{u} \\xrightarrow{\\text{CRT}} a_n \\equiv c \\pmod{m} \\quad (\\forall\\, n \\ge N)',
-            reason: 'Since $\\gcd(2^e, u) = 1$, CRT (Thm 4.7) locks $a_n \\bmod m$ to a constant residue $c$ for all $n \\ge N$.',
+            reason: 'Since $\\gcd(2^e, u) = 1$, CRT (Theorem 4.7) locks $a_n \\bmod m$ to a constant residue $c$ for all $n \\ge N$.',
             highlight: true,
           },
         ],
@@ -1044,7 +1044,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\gcd(m, \\varphi(n)) = 1 \\implies \\exists\\, d \\ge 1,\\; k \\ge 0:\\; md = 1 + k\\varphi(n)',
-            reason: 'Apply Bézout’s Identity (Thm 1.7) to $m$ and $\\varphi(n)$, shifting by a large enough multiple of $(\\varphi(n), m)$ so $d \\ge 1$ and $k \\ge 0$.',
+            reason: 'Apply Bézout’s Identity (Theorem 1.7) to $m$ and $\\varphi(n)$, shifting by a large enough multiple of $(\\varphi(n), m)$ so $d \\ge 1$ and $k \\ge 0$.',
             highlight: true,
           },
         ],
@@ -1060,7 +1060,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'x_1 := a^d \\implies x_1^m = a^{md} = a \\cdot \\bigl(a^{\\varphi(n)}\\bigr)^k \\equiv a \\cdot 1^k = a \\pmod{n}',
-            reason: 'Since $\\gcd(a, n) = 1$, Euler’s Theorem (Thm 5.10) proves $x_1 = a^d$ is a solution.',
+            reason: 'Since $\\gcd(a, n) = 1$, Euler’s Theorem (Theorem 5.10) proves $x_1 = a^d$ is a solution.',
           },
           {
             math: 'x^m \\equiv a \\pmod{n} \\text{ and } \\gcd(a, n) = 1 \\implies \\gcd(x, n) = 1',
@@ -1068,7 +1068,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'x \\equiv x \\cdot \\bigl(x^{\\varphi(n)}\\bigr)^k = x^{md} = (x^m)^d \\equiv a^d \\pmod{n}',
-            reason: 'Invoking Thm 5.10 on $x$ forces every solution to equal $a^d \\pmod{n}$, proving uniqueness.',
+            reason: 'Invoking Theorem 5.10 on $x$ forces every solution to equal $a^d \\pmod{n}$, proving uniqueness.',
             highlight: true,
           },
         ],
@@ -1081,21 +1081,21 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Unique unit root $x \\equiv a^d$', tone: 'gold', tag: 'parta' }],
       },
       {
-        label: '3. Part (b): Universal Identity x^(md) ≡ x (mod n) for Square-Free n',
+        label: '3. Part (b): Universal Identity xᵐᵈ ≡ x (mod n) for Square-Free n',
         whyMove:
           'When $n$ is square-free, test $x^{md} \\equiv x \\pmod{p}$ at each prime factor $p \\mid n$ individually: because $(p - 1) \\mid \\varphi(n)$ and both $p \\mid x$ and $p \\nmid x$ hold, CRT extends the identity to every integer $x$, unit or not.',
         lines: [
           {
             math: 'p \\mid n \\implies (p - 1) \\mid \\varphi(n); \\qquad p \\mid x \\implies x^{md} \\equiv 0 \\equiv x \\pmod{p}',
-            reason: 'By Thm 5.8, $(p - 1) \\mid \\varphi(n)$, and $md \\ge 1$ settles every multiple of $p$.',
+            reason: 'By Theorem 5.8, $(p - 1) \\mid \\varphi(n)$, and $md \\ge 1$ settles every multiple of $p$.',
           },
           {
             math: 'p \\nmid x \\implies x^{md} = x \\cdot \\bigl(x^{p-1}\\bigr)^{k\\varphi(n)/(p-1)} \\equiv x \\cdot 1 = x \\pmod{p}',
-            reason: 'For $p \\nmid x$, Fermat’s Little Theorem (Thm 5.1(a)) collapses the $\\varphi(n)$-power to $1 \\pmod{p}$.',
+            reason: 'For $p \\nmid x$, Fermat’s Little Theorem (Theorem 5.1(a)) collapses the $\\varphi(n)$-power to $1 \\pmod{p}$.',
           },
           {
             math: 'n \\text{ square-free} \\xrightarrow{\\text{CRT}} x^{md} \\equiv x \\pmod{n} \\quad (\\forall\\, x \\in \\mathbb{Z})',
-            reason: 'Since $n$ is a product of distinct primes, CRT (Thm 4.7) merges the prime congruences into a universal mod-$n$ identity.',
+            reason: 'Since $n > 1$ is a product of distinct primes, CRT (Theorem 4.7) merges the prime congruences into a universal mod-$n$ identity (and $n = 1$ holds directly since all integers are congruent modulo $1$).',
           },
           {
             math: '(a^d)^m = a^{md} \\equiv a \\pmod{n}; \\qquad x^m \\equiv a \\implies x \\equiv x^{md} = (x^m)^d \\equiv a^d \\pmod{n}',
@@ -1177,7 +1177,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '6a_{p-2} \\equiv 3(1) + 2(1) + 1 - 6 = 0 \\pmod{p}',
-            reason: 'Apply Fermat’s Little Theorem (Thm 5.1(a)) to $2^{p-1}, 3^{p-1},$ and $6^{p-1}$ modulo $p$.',
+            reason: 'Apply Fermat’s Little Theorem (Theorem 5.1(a)) to $2^{p-1}, 3^{p-1},$ and $6^{p-1}$ modulo $p$.',
             highlight: true,
           },
         ],
@@ -1235,13 +1235,13 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
       'Recalling how Lucas’s Theorem proves $\\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p}$ by comparing $[X^{bp}]$ in $(1 + X)^{ap} \\equiv (1 + X^p)^a \\pmod{p}$, we lift the same polynomial identity modulo $p^3$ by writing $(1 + X)^p = (1 + X^p) + p\\,f(X)$ and tracking the $p$ and $p^2$ error terms.',
     steps: [
       {
-        label: '1. Expand (1 + X)^(ap) Modulo p³ in ℤ[X]',
+        label: '1. Expand the ap-th Power of (1 + X) Modulo p³ in ℤ[X]',
         whyMove:
-          'Lift the polynomial proof of Lucas’s Theorem from $\\bmod p$ to $\\bmod p^3$: writing $(1 + X)^p = (1 + X^p) + p\\,f(X)$ with $f(X) \\in \\mathbb{Z}[X]$ truncates the $a$-th power modulo $p^3$ to just three surviving terms.',
+          'First settle the boundary cases $a \\le 1$ or $b \\in \\{0, a\\}$ where both binomials equal $1$ directly; for $a \\ge 2$ and $1 \\le b \\le a - 1$, lift Lucas’s polynomial identity by writing $(1 + X)^p = (1 + X^p) + p\\,f(X)$ with $f(X) \\in \\mathbb{Z}[X]$ so its $a$-th power modulo $p^3$ truncates to three terms.',
         lines: [
           {
             math: 'f(X) := \\sum_{k=1}^{p-1} \\frac{1}{p}\\binom{p}{k} X^k \\in \\mathbb{Z}[X], \\qquad (1 + X)^p = (1 + X^p) + p\\,f(X)',
-            reason: 'By Lem 5.11(1), $p \\mid \\binom{p}{k}$ for $1 \\le k \\le p - 1$, so $f(X)$ has integer coefficients.',
+            reason: 'When $a \\le 1$ or $b \\in \\{0, a\\}$, $\\binom{ap}{bp} = 1 = \\binom{a}{b}$ directly; assume $a \\ge 2$ and $1 \\le b \\le a - 1$. By Lemma 5.11(1), $p \\mid \\binom{p}{k}$, so $f(X) \\in \\mathbb{Z}[X]$.',
           },
           {
             math: '(1 + X)^{ap} = \\bigl((1 + X^p) + p\\,f(X)\\bigr)^a \\equiv (1 + X^p)^a + ap(1 + X^p)^{a-1} f(X) + \\binom{a}{2} p^2 (1 + X^p)^{a-2} f(X)^2 \\pmod{p^3}',
@@ -1258,7 +1258,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '3 surviving terms mod $p^3$', tone: 'blue', tag: 'expand' }],
       },
       {
-        label: '2. Extract [X^(bp)] from the First Two Terms',
+        label: '2. Extract the Degree-bp Coefficient from the First Two Terms',
         whyMove:
           'Compare coefficients of $X^{bp}$ by tracking exponents modulo $p$: the leading term $(1 + X^p)^a$ yields $\\binom{a}{b}$, while every monomial in the linear $p\\,f(X)$ term has degree congruent to $k \\not\\equiv 0 \\pmod{p}$ and vanishes identically.',
         lines: [
@@ -1316,11 +1316,11 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\frac{1}{p}\\binom{p}{k} = \\frac{1}{k}\\binom{p - 1}{k - 1} \\equiv \\frac{(-1)^{k-1}}{k} \\pmod{p} \\qquad (1 \\le k \\le p - 1)',
-            reason: 'Apply Lem 5.11(5) (proved from the absorption identity and Lem 5.11(2)).',
+            reason: 'Apply Lemma 5.11(5) (proved from the absorption identity and Lemma 5.11(2)).',
           },
           {
             math: '[X^p]\\bigl(f(X)^2\\bigr) \\equiv \\sum_{k=1}^{p-1} \\frac{1}{k^2} \\equiv \\sum_{k=1}^{p-1} k^2 = \\frac{(p - 1)p(2p - 1)}{6} \\equiv 0 \\pmod{p}',
-            reason: 'Square Lem 5.11(5), reindex via $k \\mapsto k^{-1}$ on $(\\mathbb{Z}/p\\mathbb{Z})^\\times$, and use $\\gcd(6, p) = 1$ since $p \\ge 5$.',
+            reason: 'Square Lemma 5.11(5), reindex via $k \\mapsto k^{-1}$ on $(\\mathbb{Z}/p\\mathbb{Z})^\\times$, and use $\\gcd(6, p) = 1$ since $p \\ge 5$.',
           },
           {
             math: '\\binom{a}{2} p^2 \\binom{a - 2}{b - 1} [X^p]\\bigl(f(X)^2\\bigr) \\equiv 0 \\pmod{p^3} \\implies \\binom{ap}{bp} \\equiv \\binom{a}{b} \\pmod{p^3}',
@@ -1384,7 +1384,7 @@ export const CH05_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$k^{p-1} = 1 + p\\,q_p(k)$', tone: 'blue', tag: 'fquot' }],
       },
       {
-        label: '2. First Expansion of ((p − 1)!)^(p−1) mod p²',
+        label: '2. First Expansion of the (p − 1)-th Power of (p − 1)! mod p²',
         whyMove:
           'Evaluate $((p - 1)!)^{p-1}$ modulo $p^2$ as the product $\\prod (1 + p\\,q_p(k))$: multiplying linear terms $1 + p\\,q_p(k)$ modulo $p^2$ turns a product into a sum, bridging $(p - 1)!$ directly to $\\sum q_p(k)$.',
         lines: [

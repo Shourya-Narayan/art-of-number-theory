@@ -767,12 +767,12 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\sum_{m=N+1}^{2N} \\left\\lfloor \\frac{2N}{m} \\right\\rfloor = \\sum_{m=N+1}^{2N} 1 = 2N - (N + 1) + 1 = N',
-            reason: 'Summing $N$ copies of $1$ establishes Part (2) cleanly.',
+            reason: 'Summing $N$ copies of $1$ across the upper half $\\{N + 1, \\dots, 2N\\}$ establishes Part (2) cleanly.',
             highlight: true,
           },
         ],
         math: ['N + 1 \\le m \\le 2N \\implies 1 \\le \\frac{2N}{m} < 2 \\implies \\left\\lfloor \\frac{2N}{m} \\right\\rfloor = 1 \\implies \\sum_{m=N+1}^{2N} 1 = 2N - N = N'],
-        note: 'For every $m$ in the upper half $\\{N + 1, \\dots, 2N\\}$, the ratio $2N/m$ sits strictly in $[1, 2)$, so every single floor collapses to $1$, turning $N$ terms of $1$ into the exact answer $N$.',
+        note: 'For every $m$ in the upper half $\\{N + 1, \\dots, 2N\\}$, the ratio $2N/m$ lies in $[1, 2)$, so every single floor collapses to $1$, turning $N$ terms of $1$ into the exact answer $N$.',
         isKeyManipulation: true,
         tag: 'tail-ones',
         chips: [{ text: '$\\lfloor 2N/m \\rfloor = 1$ for $m > N$', tone: 'gold', tag: 'tail-ones' }],
@@ -973,11 +973,11 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: '1 = \\phi - (\\phi - 1) < \\phi - (\\phi - 1)\\{n\\phi\\} < \\phi < 2',
-            reason: 'Evaluating at the endpoints $\\{n\\phi\\} = 1$ and $0$ bounds the residual strictly between $1$ and $\\phi < 2$.',
+            reason: 'Evaluating at the strict endpoints $\\{n\\phi\\} = 1$ and $0$ (with $\\phi = (1 + \\sqrt{5})/2 < 2$) traps the residual strictly inside $(1, 2)$.',
           },
           {
             math: 'b_n + 1 < (a_n + 1)\\phi < b_n + 2 \\implies a_{a_n + 1} = \\lfloor (a_n + 1)\\phi \\rfloor = b_n + 1',
-            reason: 'Since $b_n + 1$ is an integer, Def 7.1 pins the floor of $(a_n + 1)\\phi$ at $b_n + 1$.',
+            reason: 'Because $n\\phi \\notin \\mathbb{Z}$ makes both inequalities strict and $b_n + 1 \\in \\mathbb{Z}$, Def 7.1 pins $a_{a_n + 1} = \\lfloor (a_n + 1)\\phi \\rfloor = b_n + 1$.',
             highlight: true,
           },
         ],
@@ -1021,7 +1021,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\alpha := 3 + \\sqrt{5}, \\qquad \\beta := 3 - \\sqrt{5}; \\qquad 2 < \\sqrt{5} < 3 \\implies 0 < \\beta < 1',
-            reason: 'Verify that the conjugate lies strictly in $(0, 1)$, so $0 < \\beta^n < 1$ for every $n \\ge 1$.',
+            reason: 'Because $2 < \\sqrt{5} < 3$, the conjugate satisfies $0 < \\beta < 1$, so $0 < \\beta^n < 1$ for every $n \\ge 1$.',
           },
           {
             math: 'S_n := \\alpha^n + \\beta^n \\in 2\\mathbb{Z} \\qquad (\\forall\\, n \\ge 0)',
@@ -1029,7 +1029,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: 'S_n - 1 < \\alpha^n = S_n - \\beta^n < S_n \\implies \\lfloor \\alpha^n \\rfloor = S_n - 1 \\iff \\lfloor \\alpha^n \\rfloor + 1 = S_n',
-            reason: 'Thm 7.11(1) locks $\\lfloor \\alpha^n \\rfloor + 1$ identically equal to $S_n$.',
+            reason: 'Thm 7.11(1) locks $\\lfloor \\alpha^n \\rfloor + 1$ identically equal to $S_n = \\alpha^n + \\beta^n$.',
             highlight: true,
           },
         ],
@@ -1094,7 +1094,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
     ],
     altSolutions: [
       {
-        title: "Alt: Direct Golden-Ratio Factoring 3 ± √5 = 2φ^±2 (No Recurrence Induction)",
+        title: "Alt: Direct Golden-Ratio Factoring 3 + √5 = 2φ², 3 − √5 = 2φ⁻² (No Recurrence Induction)",
         summary: "Factor out $2^n$ directly using $3 \\pm \\sqrt{5} = 2\\bigl(\\tfrac{1 \\pm \\sqrt{5}}{2}\\bigr)^2$, identifying $S_n = 2^n L_{2n}$ in two lines where $L_{2n} \\in \\mathbb{Z}$ is a Lucas number.",
         steps: [
           {
@@ -1156,7 +1156,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
             ]
           },
           {
-            label: "3. Verify φ^(2n) + φ̄^(2n) ∈ ℤ via Theorem 7.11",
+            label: "3. Verify φ²ⁿ + φ̄²ⁿ ∈ ℤ via Theorem 7.11",
             whyMove:
               "Confirm integrality of the cofactor $L_{2n} = \\phi^{2n} + \\bar{\\phi}^{2n}$ via the monic integer polynomial $t^2 - t - 1$, avoiding any induction on powers of $2$.",
             lines: [
@@ -1166,7 +1166,7 @@ export const CH07_EXAMPLE_ITEMS: ProofItemData[] = [
               },
               {
                 math: "S_n = 2^n L_{2n} \\quad (L_{2n} \\in \\mathbb{Z}) \\implies 2^n \\mid S_n = \\left\\lfloor (3 + \\sqrt{5})^n \\right\\rfloor + 1",
-                reason: "Integrality of $L_{2n}$ gives $2^n \\mid S_n$ and shows $\\lfloor (3 + \\sqrt{5})^n \\rfloor = S_n - 1$ is odd.",
+                reason: "Integrality of $L_{2n}$ gives $2^n \\mid S_n$; for $n \\ge 1$, $2 \\mid 2^n \\mid S_n$ makes $S_n$ even, so $\\lfloor (3 + \\sqrt{5})^n \\rfloor = S_n - 1$ is odd.",
                 highlight: true
               }
             ],

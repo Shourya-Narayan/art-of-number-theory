@@ -80,7 +80,7 @@ export const fareyMediantTreeProof: ProofModule = {
         const L = seq[pIdx];
         const R = seq[pIdx + 1];
         return [
-          { text: `Mediant = (${L.a + R.a})/(${L.b + R.b}) (reduced!)`, tag: 'thm-11.20-med', tone: 'green' },
+          { text: `Mediant = ${L.a + R.a}/${L.b + R.b} (reduced)`, tag: 'thm-11.20-med', tone: 'green' },
           { text: `Area Δ = 1/2 · |bc − ad| = 1/2`, tag: 'thm-11.20-med', tone: 'violet' },
         ];
       },
@@ -94,8 +94,21 @@ export const fareyMediantTreeProof: ProofModule = {
         const pIdx = clamp(Math.round(st.pairIdx ?? 2), 0, seq.length - 2);
         const L = seq[pIdx];
         const R = seq[pIdx + 1];
+        const sumD = L.b + R.b;
         return [
-          { text: `Gap to mediant = 1/(${L.b}·${L.b + R.b}) ≤ 1/(${L.b}·${n + 1})`, tag: 'thm-11.20-approx', tone: 'violet' },
+          {
+            text: `Left half 1/(${L.b}·${sumD}) = 1/${L.b * sumD},  Right half 1/(${R.b}·${sumD}) = 1/${R.b * sumD}`,
+            tag: 'thm-11.20-approx',
+            tone: 'violet',
+          },
+          {
+            text:
+              sumD === n + 1
+                ? `Sharp bound: b + d = n + 1 = ${n + 1}`
+                : `Strict bound: b + d = ${sumD} > n + 1 = ${n + 1}`,
+            tag: 'thm-11.20-approx',
+            tone: 'blue',
+          },
         ];
       },
     },
@@ -108,7 +121,7 @@ export const fareyMediantTreeProof: ProofModule = {
         const seq = buildFarey(n);
         return [
           { text: `|ℱ${sub(n)}| = ${seq.length},  |ℱ${sub(n + 1)}| = ${buildFarey(n + 1).length}`, tag: 'thm-11.20-ex', tone: 'gold' },
-          { text: `Unimodular Fan · □`, tag: 'thm-11.20-ex', tone: 'green' },
+          { text: `Unimodular Fan`, tag: 'thm-11.20-ex', tone: 'green' },
         ];
       },
     },
@@ -298,10 +311,13 @@ export const fareyMediantTreeProof: ProofModule = {
       boxY + 15,
       { size: 12, color: pal.ink }
     );
+    const isSharpBound = M.b === n + 1;
     handLabel(
       ctx,
       stepIdx >= 2
-        ? `Split at ${M.a}/${M.b}: every x ∈ [${L.a}/${L.b}, ${R.a}/${R.b}] stays within 1/(b·${M.b}) ≤ 1/(b·${n + 1}) of an endpoint`
+        ? isSharpBound
+          ? `Split at ${M.a}/${M.b}: left 1/${L.b * M.b} = 1/(${L.b}·${n + 1}), right 1/${R.b * M.b} = 1/(${R.b}·${n + 1}) (sharp: b+d = n+1)`
+          : `Split at ${M.a}/${M.b}: left 1/${L.b * M.b} < 1/(${L.b}·${n + 1}), right 1/${R.b * M.b} < 1/(${R.b}·${n + 1}) (b+d = ${M.b} > ${n + 1})`
         : `|ℱ${sub(n)}| = ${seq.length} terms in [0, 1] · Use ◀ Pair / Pair ▶ to inspect every neighbor pair`,
       layout.leftCx,
       boxY + 57,
@@ -320,7 +336,9 @@ export const fareyMediantTreeProof: ProofModule = {
       },
       { text: `Mediant: ${M.a}/${M.b} (Area Δ = 1/2)`, color: pal.green, size: 15, tag: 'thm-11.20-med' },
       {
-        text: `Approx: ≤ 1/(b·${M.b}) ≤ 1/(b·${n + 1})`,
+        text: isSharpBound
+          ? `Halves: 1/${L.b * M.b}, 1/${R.b * M.b} (b+d = n+1 = ${n + 1})`
+          : `Halves: 1/${L.b * M.b}, 1/${R.b * M.b} (b+d = ${M.b} > ${n + 1})`,
         color: pal.violet,
         size: 14,
         divider: true,

@@ -133,7 +133,7 @@ export const idealRulerProof: ProofModule = {
       bottomPad: 28,
       sidePad: 18,
     });
-    const labelMargin = Math.min(72, Math.max(54, stage.w * 0.16));
+    const labelMargin = Math.min(86, Math.max(66, stage.w * 0.18));
     const trackX0 = stage.x + labelMargin;
     const trackW = Math.max(140, stage.w - labelMargin - 8);
     const trackGap = clamp((stage.h - 24) / 3, 46, 82);
@@ -143,15 +143,15 @@ export const idealRulerProof: ProofModule = {
     const yInt = yA + trackGap * 3;
     const toTrackX = (n: number) => trackX0 + ((n + limit) / (2 * limit)) * trackW;
 
-    // Subtle vertical zero axis
+    // Subtle vertical zero guide (trimmed to visible tracks; each track already labels its own 0)
     const zeroX = toTrackX(0);
-    roughLine(ctx, zeroX, yA - 20, zeroX, yInt + 24, {
+    const zeroGuideBottom = stepIdx >= 3 ? yInt + 6 : stepIdx >= 2 ? ySum + 6 : yB + 12;
+    roughLine(ctx, zeroX, yA - 18, zeroX, zeroGuideBottom, {
       stroke: pal.ghost,
       lw: 1.4,
       dash: [4, 4],
       seed: 18100,
     });
-    handLabel(ctx, `0`, zeroX, yInt + 36, { size: 14, color: pal.muted });
 
     const drawRulerTrack = (
       y: number,
@@ -278,7 +278,7 @@ export const idealRulerProof: ProofModule = {
       { text: `Sum: ${a}ℤ + ${b}ℤ = ${info.d}ℤ`, color: pal.gold, divider: true, tag: 'sum' },
       { text: `Min positive gap = gcd = ${info.d}`, color: pal.ink, size: 17.5, tag: 'gen' },
       {
-        text: `Cap: ${a}ℤ ∩ ${b}ℤ = ${info.lcmVal}ℤ`,
+        text: `Intersect: ${a}ℤ ∩ ${b}ℤ = ${info.lcmVal}ℤ`,
         color: pal.green,
         divider: true,
         tag: 'inter',

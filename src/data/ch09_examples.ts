@@ -65,7 +65,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: '2^{11} \\equiv 23,\\quad 2^{13} \\equiv 17,\\quad 2^{17} \\equiv 22,\\quad 2^{19} \\equiv 13 \\pmod{25}',
-            reason: 'Negate $\\{2, 8, 3, 12\\}$ modulo $25$ to collect all $8$ primitive roots $\\{2, 3, 8, 12, 13, 17, 22, 23\\}$.',
+            reason: 'Negate $\\{2, 8, 3, 12\\}$ modulo $25$ to collect all $8$ primitive roots $\\{2, 3, 8, 12, 13, 17, 22, 23\\}$ (note that $7 \\equiv 2 \\pmod{5}$ is absent because $7^4 = 2401 \\equiv 1 \\pmod{25}$ fails the lift).',
             highlight: true,
           },
         ],
@@ -117,7 +117,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
     id: 'we-9.21',
     chapter: 9,
     badge: 'WE 9.21',
-    title: 'Prime Divisors of Fermat Numbers Fₙ = 2^(2ⁿ) + 1 (Euler–Lucas)',
+    title: 'Prime Divisors of Fermat Numbers Fₙ (Euler–Lucas)',
     kind: 'WE',
     stage: 'Ex',
     mode: 'algebraic',
@@ -130,7 +130,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
       'From $2^{2^n} \\equiv -1 \\pmod{q}$, order arithmetic pins down $\\operatorname{ord}_q(2) = 2^{n+1}$, giving $2^{n+1} \\mid (q - 1)$. That is still one factor of $2$ short of the desired $2^{n+2}$.\n\nWhen $n \\ge 2$, we gain the missing factor of $2$ by proving $2$ is a square modulo $q$. Either build the explicit square root $y = 2^{3m} - 2^m$ or use $q \\equiv 1 \\pmod{8}$ with the Second Supplement, then apply Fermat’s Little Theorem to get $2^{(q-1)/2} \\equiv 1 \\pmod{q}$.',
     steps: [
       {
-        label: '1. Pin down exact order ordq(2) = 2ⁿ⁺¹ from 2^(2ⁿ) ≡ −1 (mod q)',
+        label: '1. Pin down exact order 2ⁿ⁺¹ of 2 mod q from Fₙ ≡ 0 (mod q)',
         whyMove:
           'Rewrite divisibility $q \\mid (2^{2^n} + 1)$ as $2^{2^n} \\equiv -1 \\pmod{q}$ first so multiplicative order divisibility (Theorem 9.2) bounds $q - 1$ by a power of $2$.',
         lines: [
@@ -210,7 +210,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
         summary: 'Use q ≡ 1 (mod 8) directly with the Second Supplement (2/q) = +1 instead of constructing y = 2³ᵐ − 2ᵐ.',
         steps: [
           {
-            label: '1. Deduce q ≡ 1 (mod 8) from ordq(2) = 2ⁿ⁺¹ (n ≥ 2)',
+            label: '1. Deduce q ≡ 1 (mod 8) from order 2ⁿ⁺¹ of 2 mod q (n ≥ 2)',
             whyMove:
               'Whenever $n \\ge 2$, the divisibility $2^{n+1} \\mid (q - 1)$ already forces $8 \\mid (q - 1)$, placing $q$ in $1 \\pmod{8}$ where the Second Supplement certifies $2$ as a quadratic residue directly.',
             lines: [
@@ -295,7 +295,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
       'When $n$ is not a power of $2$, write $n = 2^k m$ with $m$ odd to uncover a Fermat-type congruence $(2^m)^{2^k} \\equiv -1 \\pmod{q}$. Packing the odd factor $m$ into the base $a = 2^m$ fixes $\\operatorname{ord}_q(a) = 2^{k+1}$.\n\nFor the second part with $n = p$ an odd prime, keep the base as $2$ itself. Then $\\operatorname{ord}_q(2)$ must divide $2p$ without dividing $p$, leaving only the two options $2$ and $2p$.',
     steps: [
       {
-        label: '1. Set a = 2ᵐ to rewrite 2ⁿ + 1 = a^(2ᵏ) + 1',
+        label: '1. Set a = 2ᵐ to isolate the 2ᵏ-th power in 2ⁿ + 1',
         whyMove:
           'When $n$ carries an odd factor $m$, tracking $\\operatorname{ord}_q(2)$ leaves mixed divisors of $2^{k+1}m$; packing $m$ into the new base $a = 2^m$ isolates a pure power-of-$2$ exponent so Fermat-style order pinning works.',
         lines: [
@@ -320,7 +320,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
         chips: [{ text: '$a = 2^m,\\; a^{2^k} \\equiv -1 \\pmod{q}$', tone: 'blue', tag: 'pack-a' }],
       },
       {
-        label: '2. Pin down ordq(a) = 2ᵏ⁺¹ to prove q ≡ 1 (mod 2ᵏ⁺¹)',
+        label: '2. Pin down order 2ᵏ⁺¹ of a mod q to prove q ≡ 1 (mod 2ᵏ⁺¹)',
         lines: [
           {
             math: 'd := \\operatorname{ord}_q(a): \\qquad d \\mid 2^{k+1} \\quad \\text{and} \\quad d \\nmid 2^k',
@@ -338,7 +338,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
         chips: [{ text: '$q \\equiv 1 \\pmod{2^{k+1}}$', tone: 'green', tag: 'general-2k' }],
       },
       {
-        label: '3. Odd prime n = p: restrict ordq(2) to {2, 2p}',
+        label: '3. Odd prime n = p: restrict order of 2 mod q to {2, 2p}',
         whyMove:
           'When $n = p$ is an odd prime, tracking the base $2$ directly keeps the prime $p$ exposed in the exponent $2p$, whose only divisors not dividing $p$ are $2$ and $2p$.',
         lines: [
@@ -583,7 +583,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
       'To force prime divisors into $1 \\pmod{8}$ instead of $1 \\pmod{4}$, replace $n^2 + 1$ by $n^4 + 1 = \\Phi_8(n)$. Any odd prime $p \\mid (n^4 + 1)$ satisfies $n^4 \\equiv -1 \\pmod{p}$, which pins down $\\operatorname{ord}_p(n) = 8 \\mid (p - 1)$, and evaluating at $2p_1 \\cdots p_k$ then completes the Euclid-style proof.',
     steps: [
       {
-        label: '1. Pin down ordp(n) = 8 for every odd prime p | (n⁴ + 1)',
+        label: '1. Pin down ordₚ(n) = 8 for every odd prime p | (n⁴ + 1)',
         whyMove:
           'Quadratic polynomials like $n^2 - 2$ only narrow primes to $\\pm 1 \\pmod{8}$, so step up to the fourth-degree polynomial $n^4 + 1 = \\Phi_8(n)$, whose roots modulo $p$ have exact order $8$ and force $8 \\mid (p - 1)$.',
         lines: [
@@ -633,6 +633,8 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. New prime factor q ≡ 1 (mod 8) contradicts finiteness',
+        whyMove:
+          'Extract an odd prime factor $q$ of the odd integer $N > 1$ so Step 1 places $q \\equiv 1 \\pmod{8}$ while $N \\equiv 1 \\pmod{p_i}$ forces $q$ outside the finite list.',
         lines: [
           {
             math: 'N > 1 \\text{ odd} \\implies \\exists\\, \\text{odd prime } q \\mid N',
@@ -644,7 +646,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: 'N \\equiv 1 \\pmod{p_i} \\implies q \\notin \\{p_1, \\dots, p_k\\} \\; (\\bot)',
-            reason: 'Because $N \\equiv 1 \\pmod{p_i}$, the new prime $q \\equiv 1 \\pmod{8}$ misses every listed prime and contradicts completeness of $\\{p_1, \\dots, p_k\\}$.',
+            reason: 'Because $N \\equiv 1 \\pmod{p_i}$, the new prime $q \\equiv 1 \\pmod{8}$ misses every listed prime, refuting finiteness and proving infinitely many primes satisfy $q \\equiv 1 \\pmod{8}$.',
             highlight: true,
           },
         ],
@@ -949,7 +951,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: 'N_p(c) = p - \\left(\\frac{-1}{p}\\right) \\ge p - 1 \\ge 2 > 0',
-            reason: 'Conclude $N_p(c) = p - \\left(\\frac{-1}{p}\\right) \\ge 2$ for every $c \\not\\equiv 0$ (and $N_p(0) \\ge 1$), so every $c \\in \\mathbb{F}_p$ is a sum of two squares.',
+            reason: 'Because $p \\ge 3$ is an odd prime, $N_p(c) = p - \\left(\\frac{-1}{p}\\right) \\ge p - 1 \\ge 2$ for every $c \\not\\equiv 0$ (and $N_p(0) \\ge 1$), so every $c \\in \\mathbb{F}_p$ is a sum of two squares.',
             highlight: true,
           },
         ],
@@ -1012,7 +1014,7 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
               },
               {
                 math: "1 + t^2 \\not\\equiv 0 \\pmod{p} \\implies x \\equiv x_0 - \\frac{2(x_0 + t y_0)}{1 + t^2} \\pmod{p}",
-                reason: "Each slope $t \\in \\mathbb{F}_p$ with $1 + t^2 \\not\\equiv 0$ (plus $t = \\infty$ giving $(x_0, -y_0)$) yields a unique circle point.",
+                reason: "Each slope $t \\in \\mathbb{F}_p$ with $1 + t^2 \\not\\equiv 0$ (plus $t = \\infty$ giving $(x_0, -y_0)$, which equals $(x_0, y_0)$ itself when $y_0 = 0$ and the vertical line is tangent) yields a unique circle point.",
                 highlight: true
               }
             ],
@@ -1097,11 +1099,11 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\operatorname{ord}_{F_n}(3) = 2^{2^n} \\iff 3^{(F_n - 1)/2} \\not\\equiv 1 \\pmod{F_n}',
-            reason: 'Every proper divisor of $2^{2^n}$ divides $2^{2^n - 1} = (F_n - 1)/2$, so Thm 9.2(1) reduces full order to one half-power check.',
+            reason: 'Every proper divisor of $2^{2^n}$ divides $2^{2^n - 1} = (F_n - 1)/2$, so Theorem 9.2(1) reduces full order to one half-power check.',
           },
           {
             math: '3^{(F_n - 1)/2} \\equiv \\left(\\frac{3}{F_n}\\right) \\pmod{F_n} \\implies \\Bigl(3 \\text{ primitive mod } F_n \\iff \\left(\\frac{3}{F_n}\\right) = -1\\Bigr)',
-            reason: 'Euler’s Criterion (Thm 9.12(1)) identifies $3^{(F_n - 1)/2} \\not\\equiv 1$ with $\\left(\\frac{3}{F_n}\\right) = -1$ (once $3 \\nmid F_n$).',
+            reason: 'Euler’s Criterion (Theorem 9.12(1)) identifies $3^{(F_n - 1)/2} \\not\\equiv 1$ with $\\left(\\frac{3}{F_n}\\right) = -1$ (once $3 \\nmid F_n$).',
             highlight: true,
           },
         ],
@@ -1116,11 +1118,11 @@ export const CH09_EXAMPLE_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'n \\ge 1 \\implies 2^n \\ge 2 \\text{ even} \\implies 4 \\mid 2^{2^n} \\implies F_n = 2^{2^n} + 1 \\equiv 1 \\pmod{4}',
-            reason: 'Confirm $F_n \\equiv 1 \\pmod{4}$ so Quadratic Reciprocity will flip $\\left(\\frac{3}{F_n}\\right)$ with no sign change.',
+            reason: 'Since $n \\ge 1$ gives $2^n \\ge 2$, we have $4 \\mid 2^{2^n}$ and hence $F_n \\equiv 1 \\pmod{4}$, ensuring Quadratic Reciprocity flips $\\left(\\frac{3}{F_n}\\right)$ with no sign change.',
           },
           {
             math: 'F_n = \\bigl(2^2\\bigr)^{2^{n-1}} + 1 = 4^{2^{n-1}} + 1 \\equiv 1^{2^{n-1}} + 1 = 2 \\pmod{3}',
-            reason: 'Since $2^n$ is even, $2^{2^n} \\equiv 1 \\pmod{3}$, pinning $F_n \\equiv 2 \\pmod{3}$ (in particular $3 \\nmid F_n$).',
+            reason: 'Because $2^n$ is even, $2^{2^n} = 4^{2^{n-1}} \\equiv 1 \\pmod{3}$, pinning $F_n \\equiv 2 \\pmod{3}$ (in particular $3 \\nmid F_n$).',
             highlight: true,
           },
         ],

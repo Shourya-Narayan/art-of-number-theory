@@ -19,10 +19,23 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 // Ch. 3: Thm 3.9: Base-b Digit Sum Carry Conservation & Legendre Link
 // =========================================================================
+const SUP_DIGITS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+const SUB_DIGITS = ['₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉'];
+const supNum = (n: number): string =>
+  String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[Number(ch)] ?? ch)
+    .join('');
+const subNum = (n: number): string =>
+  String(n)
+    .split('')
+    .map((ch) => SUB_DIGITS[Number(ch)] ?? ch)
+    .join('');
+
 const CARRY_CASES: Array<{ m: number; n: number; base: number; label: string }> = [
   { m: 68, n: 47, base: 10, label: '68 + 47 (c=2)' },
   { m: 123, n: 456, base: 10, label: '123 + 456 (c=0)' },
-  { m: 999, n: 1, base: 10, label: '999 + 1 (c=3!)' },
+  { m: 999, n: 1, base: 10, label: '999 + 1 (c=3)' },
   { m: 248, n: 375, base: 10, label: '248 + 375 (c=2)' },
   { m: 12, n: 5, base: 2, label: 'Base 2: 12+5' },
   { m: 27, n: 19, base: 2, label: 'Base 2: 27+19' },
@@ -54,8 +67,8 @@ export const digitSumCarryProof: ProofModule = {
         const c = CARRY_CASES[clamp(Math.round(idx), 0, CARRY_CASES.length - 1)];
         const info = computeDigitSumCarry(c.m, c.n, c.base);
         return [
-          { text: `S_${c.base}(${c.m}) = ${info.sM}`, tag: 'ds-carry', tone: 'blue' },
-          { text: `S_${c.base}(${c.n}) = ${info.sN}`, tag: 'ds-carry', tone: 'violet' },
+          { text: `S${subNum(c.base)}(${c.m}) = ${info.sM}`, tag: 'ds-carry', tone: 'blue' },
+          { text: `S${subNum(c.base)}(${c.n}) = ${info.sN}`, tag: 'ds-carry', tone: 'violet' },
         ];
       },
     },
@@ -92,7 +105,7 @@ export const digitSumCarryProof: ProofModule = {
         const info = computeDigitSumCarry(c.m, c.n, c.base);
         return info.legendreM !== null
           ? [
-              { text: `v_${c.base}(${c.m}!) = (${c.m}−${info.sM})/${c.base - 1} = ${info.legendreM}`, tag: 'ds-leg', tone: 'green' },
+              { text: `v${subNum(c.base)}(${c.m}!) = (${c.m}−${info.sM})/${c.base - 1} = ${info.legendreM}`, tag: 'ds-leg', tone: 'green' },
               { text: `□`, tone: 'green' },
             ]
           : [
@@ -247,7 +260,7 @@ export const digitSumCarryProof: ProofModule = {
         );
       }
 
-      handLabel(ctx, `b^${colObj.col}`, cx + grid.cellW / 2, rowYSum + grid.cellH + 12, {
+      handLabel(ctx, `b${supNum(colObj.col)}`, cx + grid.cellW / 2, rowYSum + grid.cellH + 12, {
         size: 11.5,
         color: pal.muted,
       });
@@ -293,7 +306,7 @@ export const digitSumCarryProof: ProofModule = {
     if (stepIdx <= 1) {
       handLabel(
         ctx,
-        `S_${info.base}(${info.sum}) = ${info.sM} + ${info.sN} − (${info.base}−1)·${info.carryCount} = ${info.sSum}`,
+        `S${subNum(info.base)}(${info.sum}) = ${info.sM} + ${info.sN} − (${info.base}−1)·${info.carryCount} = ${info.sSum}`,
         layout.leftCx,
         botY + 14,
         { size: 14, color: pal.ink }
@@ -309,7 +322,7 @@ export const digitSumCarryProof: ProofModule = {
       handLabel(
         ctx,
         info.carryCount === 0
-          ? `Zero Carries! Equality holds: S(${info.sum}) = ${info.sSum} = ${info.sM} + ${info.sN}`
+          ? `Zero carries: equality holds, S(${info.sum}) = ${info.sSum} = ${info.sM} + ${info.sN}`
           : `Subadditivity: S(${info.sum}) = ${info.sSum} < ${info.sM + info.sN} = S(${info.m}) + S(${info.n})`,
         layout.leftCx,
         botY + 14,
@@ -325,12 +338,12 @@ export const digitSumCarryProof: ProofModule = {
     } else {
       const legMsg =
         info.legendreM !== null
-          ? `Prime b=${info.base}: v_${info.base}(${info.m}!) = (${info.m} − S_${info.base}(${info.m}))/(${info.base}−1) = (${info.m}−${info.sM})/${info.base - 1} = ${info.legendreM} ✓`
-          : `At prime base p = 2: v₂(m!) = (m − S₂(m))/(2−1) (click Base 2 preset above!)`;
+          ? `Prime p=${info.base}: v${subNum(info.base)}(${info.m}!) = (${info.m} − S${subNum(info.base)}(${info.m}))/(${info.base}−1) = (${info.m}−${info.sM})/${info.base - 1} = ${info.legendreM} ✓`
+          : `At prime base p = 2: v₂(m!) = (m − S₂(m))/(2−1) (try a Base 2 preset above)`;
       handLabel(ctx, legMsg, layout.leftCx, botY + 14, { size: 13, color: pal.green });
       handLabel(
         ctx,
-        `And addition carries c_${info.base}(m,n) = ${info.carryCount} extend straight to Kummer in Ch. 8!`,
+        `Addition carries c${subNum(info.base)}(m, n) = ${info.carryCount} extend directly to Kummer in Ch. 8`,
         layout.leftCx,
         botY + 34,
         { size: 12, color: pal.ink }
@@ -364,8 +377,8 @@ export const digitSumCarryProof: ProofModule = {
       {
         text:
           info.legendreM !== null
-            ? `v_${info.base}(${info.m}!) = (${info.m}−${info.sM})/${info.base - 1} = ${info.legendreM}`
-            : `Base p: v_p(n!) = (n − S_p(n))/(p−1)`,
+            ? `v${subNum(info.base)}(${info.m}!) = (${info.m}−${info.sM})/${info.base - 1} = ${info.legendreM}`
+            : `Base p: vₚ(n!) = (n − Sₚ(n))/(p−1)`,
         color: pal.green,
         size: 15.5,
         divider: true,

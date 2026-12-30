@@ -465,7 +465,7 @@ export const CH01_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '1/we-1.21': {
     toyExample: {
-      title: 'Comparing Bases b = 4 vs. b = 3 in {b^k + 2}',
+      title: 'Comparing Bases $b = 4$ vs. $b = 3$ in $\\{b^k + 2\\}$',
       setup: 'Use $(b^2 + 2) - (b - 2)(b + 2) = 6$ to see why $d \\mid 6$ holds for every base $b$, while the exact $\\gcd$ depends on the remainders of $b$ upon division by $2$ and $3$:',
       math: [
         'b = 4:\\; 4^k + 2 = (4^k - 1) + 3 \\;(\\text{even and divisible by } 3) \\implies \\gcd(6, 18, 66, \\dots) = 6',
@@ -524,7 +524,7 @@ export const CH01_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '1/we-1.24': {
     toyExample: {
-      title: 'Parity Split on gcd(5^m + 7^m, 5^n + 7^n)',
+      title: 'Parity Split on $\\gcd(5^m + 7^m, 5^n + 7^n)$',
       setup: 'Evaluate two coprime exponent pairs $(m, n)$ with matching versus opposite parities:',
       math: [
         '(m, n) = (1, 3) \\;(\\text{both odd}):\\; \\gcd(5 + 7,\\; 125 + 343) = \\gcd(12, 468) = 12',

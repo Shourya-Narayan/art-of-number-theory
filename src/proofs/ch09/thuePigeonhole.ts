@@ -19,6 +19,9 @@ const THUE_PRESETS: Array<{ p: number; a: number }> = [
   { p: 29, a: 12 },
 ];
 
+const fmtSigned = (n: number): string => (n < 0 ? `−${Math.abs(n)}` : `${n}`);
+const fmtSq = (n: number): string => (n < 0 ? `(−${Math.abs(n)})²` : `${n}²`);
+
 export const thuePigeonholeProof: ProofModule = {
   id: 'thue-pigeonhole',
   chapter: 9,
@@ -84,8 +87,8 @@ export const thuePigeonholeProof: ProofModule = {
         const g = computeThueGrid(pr.p, pr.a);
         const c1 = g.collisions[0];
         return [
-          { text: `(x₀, y₀) = (${c1.x0}, ${c1.y0})`, tag: 'sumsq', tone: 'blue' },
-          { text: `${c1.x0}² + (${c1.y0})² = ${c1.sumSq} = ${pr.p}`, tag: 'sumsq', tone: 'green' },
+          { text: `(x₀, y₀) = (${fmtSigned(c1.x0)}, ${fmtSigned(c1.y0)})`, tag: 'sumsq', tone: 'blue' },
+          { text: `${fmtSq(c1.x0)} + ${fmtSq(c1.y0)} = ${pr.p}`, tag: 'sumsq', tone: 'green' },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -218,13 +221,13 @@ export const thuePigeonholeProof: ProofModule = {
       const [rx1, ry1] = cellCenter(c1.p2[0], c1.p2[1]);
       const [rx2, ry2] = cellCenter(c1.p1[0], c1.p1[1]);
       const [x1, y1, x2, y2] = trimEndpoints(rx1, ry1, rx2, ry2, arrowPad);
-      roughCurvedArrow(ctx, x1, y1, (x1 + x2) / 2 - 22, (y1 + y2) / 2 - 22, x2, y2, {
+      roughCurvedArrow(ctx, x1, y1, (x1 + x2) / 2 + 16, (y1 + y2) / 2 + 24, x2, y2, {
         stroke: pal.red,
-        lw: hoverTag === 'coll1' || hoverTag === 'sumsq' ? 3.5 : 2.5,
+        lw: hoverTag === 'coll1' || hoverTag === 'sumsq' ? 3.4 : 2.3,
         bothEnds: true,
         headSize: 8,
         progress: stepIdx === 2 ? prog : 1,
-        alpha: hoverTag === 'coll2' ? 0.25 : 0.95,
+        alpha: hoverTag === 'coll2' ? 0.22 : 0.84,
         seed: 21500,
       });
     }
@@ -232,14 +235,14 @@ export const thuePigeonholeProof: ProofModule = {
       const [rx1, ry1] = cellCenter(c2.p2[0], c2.p2[1]);
       const [rx2, ry2] = cellCenter(c2.p1[0], c2.p1[1]);
       const [x1, y1, x2, y2] = trimEndpoints(rx1, ry1, rx2, ry2, arrowPad);
-      roughCurvedArrow(ctx, x1, y1, (x1 + x2) / 2 + 22, (y1 + y2) / 2 + 22, x2, y2, {
+      roughCurvedArrow(ctx, x1, y1, (x1 + x2) / 2 - 14, (y1 + y2) / 2 - 12, x2, y2, {
         stroke: pal.gold,
-        lw: hoverTag === 'coll2' ? 3.5 : 2.2,
+        lw: hoverTag === 'coll2' ? 3.4 : 2.1,
         bothEnds: true,
         headSize: 8,
         dash: [5, 4],
         progress: stepIdx === 2 ? prog : 1,
-        alpha: hoverTag === 'coll1' || hoverTag === 'sumsq' ? 0.22 : 0.9,
+        alpha: hoverTag === 'coll1' || hoverTag === 'sumsq' ? 0.2 : 0.82,
         seed: 21550,
       });
     }
@@ -251,6 +254,15 @@ export const thuePigeonholeProof: ProofModule = {
       const dim = (hoverTag === 'coll1' && !hit1) || (hoverTag === 'coll2' && !hit2) || (hoverTag === 'sumsq' && !hit1);
       const revealCell = stepIdx === 0 ? false : stepIdx === 1 ? idx < prog * grid.cells.length : true;
       if (revealCell) {
+        if (stepIdx >= 2 && !hit1 && !hit2) {
+          ctx.save();
+          ctx.globalAlpha = dim ? 0.5 : 0.92;
+          ctx.fillStyle = pal.cardBg;
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.max(9, cell * 0.24), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
         handLabel(ctx, `${c.r}`, cx, cy + 1, {
           size: clamp(cell * 0.42, 12, 24),
           color: hit1 ? pal.red : hit2 ? pal.gold : pal.ink,
@@ -268,7 +280,7 @@ export const thuePigeonholeProof: ProofModule = {
     if (stepIdx >= 3 && c1) {
       handLabel(
         ctx,
-        `Δ = (${c1.x0}, ${c1.y0})  ⇒  ${c1.x0}² + (${c1.y0})² = ${c1.sumSq} = ${pr.p}`,
+        `Δ = (${fmtSigned(c1.x0)}, ${fmtSigned(c1.y0)})  ⇒  ${fmtSq(c1.x0)} + ${fmtSq(c1.y0)} = ${pr.p}`,
         ox + boardW / 2,
         Math.min(layout.safeBot - 14, oyBottom + 36),
         { size: compact ? 13 : 18, color: pal.green, halo: pal.halo, alpha: prog }
@@ -293,9 +305,9 @@ export const thuePigeonholeProof: ProofModule = {
       { text: `p = ${pr.p},  a = ${pr.a} (${pr.a}² ≡ −1)`, color: pal.blue, size: 19, tag: 'map' },
       { text: `k = ⌊√${pr.p}⌋ = ${grid.k}, |S| = ${grid.totalCells} > ${pr.p}`, color: pal.ink, size: 18, tag: 'grid' },
       { text: `Map: (x,y) ↦ (${pr.a}x − y) mod ${pr.p}`, color: pal.violet, size: 18, tag: 'map' },
-      ...(c1 ? [{ text: `Hit 1 (r=${c1.r}): (${c1.p1[0]},${c1.p1[1]})−(${c1.p2[0]},${c1.p2[1]})=(${c1.x0},${c1.y0})`, color: pal.red, size: 16, divider: true, tag: 'coll1' }] : []),
-      ...(c2 ? [{ text: `Hit 2 (r=${c2.r}): (${c2.p1[0]},${c2.p1[1]})−(${c2.p2[0]},${c2.p2[1]})=(${c2.x0},${c2.y0})`, color: pal.gold, size: 16, tag: 'coll2' }] : []),
-      ...(c1 ? [{ text: `0 < ${c1.x0}²+(${c1.y0})² < 2·${pr.p} ⇒ = ${pr.p}`, color: pal.green, size: 18, divider: true, tag: 'sumsq', highlight: stepIdx === 3 ? pal.green : undefined }] : []),
+      ...(c1 ? [{ text: `Hit 1 (r=${c1.r}): (${c1.p1[0]},${c1.p1[1]})−(${c1.p2[0]},${c1.p2[1]})=(${fmtSigned(c1.x0)},${fmtSigned(c1.y0)})`, color: pal.red, size: 16, divider: true, tag: 'coll1' }] : []),
+      ...(c2 ? [{ text: `Hit 2 (r=${c2.r}): (${c2.p1[0]},${c2.p1[1]})−(${c2.p2[0]},${c2.p2[1]})=(${fmtSigned(c2.x0)},${fmtSigned(c2.y0)})`, color: pal.gold, size: 16, tag: 'coll2' }] : []),
+      ...(c1 ? [{ text: `0 < ${fmtSq(c1.x0)}+${fmtSq(c1.y0)} < 2·${pr.p} ⇒ x₀²+y₀² = ${pr.p}`, color: pal.green, size: 17, divider: true, tag: 'sumsq', highlight: stepIdx === 3 ? pal.green : undefined }] : []),
     ];
 
     drawSummaryCard(ctx, pal, layout.cardX, layout.cardY, layout.cardW, layout.cardH, 'THUE PIGEONHOLE', summary, hoverTag, 21900);

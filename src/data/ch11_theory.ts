@@ -1564,7 +1564,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'u_0 + v_0\\sqrt{d} > 1 \\implies u_0, v_0 \\ge 1 \\text{ with } u_0 + v_0\\sqrt{d} < \\alpha \\; (\\bot \\text{ to Step 2}) \\implies u_0 + v_0\\sqrt{d} = 1 \\implies x + y\\sqrt{d} = \\alpha^m',
-            reason: 'Step 2 showed no positive $\\pm 1$ unit lies strictly between $1$ and $\\alpha$, forcing $u_0 + v_0\\sqrt{d} = 1$ and exhausting every solution as a power $\\alpha^m$.',
+            reason: 'In both norm cases ($0 < u_0 - v_0\\sqrt{d} < 1$ for $+1$, and $-1 < u_0 - v_0\\sqrt{d} < 0$ for $-1$), $|u_0 - v_0\\sqrt{d}| < 1$ forces $u_0, v_0 \\ge 1$; Step 2 rules out any positive $\\pm 1$ unit strictly inside $(1, \\alpha)$, forcing $u_0 + v_0\\sqrt{d} = 1$ and exhausting every solution as a power $\\alpha^m$.',
             highlight: true,
           },
           {
@@ -1653,7 +1653,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\frac{a}{b} < \\frac{a_0}{b_0} < \\frac{c}{d} \\; (bc - ad = 1) \\implies b a_0 - a b_0 \\ge 1, \\quad c b_0 - d a_0 \\ge 1',
-            reason: 'Strict order between rational numbers forces both integer cross-differences $b a_0 - a b_0$ and $c b_0 - d a_0$ to be at least $1$.',
+            reason: 'Assume inductively that $bc - ad = 1$ and $b + d > n$ for every adjacent pair $a/b < c/d$ in $\\mathcal{F}_n$; strict order then forces both integer cross-differences $b a_0 - a b_0$ and $c b_0 - d a_0$ to be at least $1$.',
           },
           {
             math: 'b_0 = b_0(bc - ad) = d(b a_0 - a b_0) + b(c b_0 - d a_0) \\ge b + d \\ge n + 1, \\qquad a_0 = c(b a_0 - a b_0) + a(c b_0 - d a_0)',
@@ -1682,7 +1682,7 @@ export const CH11_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'b + (b + d) > b + d = n + 1, \\qquad (b + d) + d > b + d = n + 1',
-            reason: 'Because $b, d \\ge 1$, both new denominator sums strictly exceed $n + 1$, closing the induction for $\\mathcal{F}_{n+1}$.',
+            reason: 'Since $b, d \\ge 1$, both split pairs satisfy $b + (b + d) > n + 1$ and $(b + d) + d > n + 1$; conversely, any $\\mathcal{F}_n$ pair with $b + d = n + 1$ is split by its reduced mediant $(a + c)/(b + d) \\in \\mathcal{F}_{n+1}$, so every surviving unsplit pair already satisfies $b + d \\ge n + 2 > n + 1$, closing the induction.',
           },
           {
             math: '\\operatorname{Area}\\bigl(\\triangle((0, 0),\\, (b, a),\\, (d, c))\\bigr) = \\frac{1}{2}|bc - ad| = \\frac{1}{2}',

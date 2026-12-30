@@ -354,7 +354,11 @@ export const InfiniteDescentBoard = memo(function InfiniteDescentBoard() {
                 />
               </p>
               <div className="math-scroll-box px-3 py-2 rounded-xl bg-[var(--green-soft)]/30 border border-[var(--green)]/30 overflow-x-auto">
-                <MathBlock latex={'m = \\min C \\in \\mathbb{Z}_{>0} \\implies \\exists\\, m_1 \\in C,\\; 0 < m_1 < m \\; (\\bot) \\implies C = \\varnothing'} />
+                <MathBlock
+                  latex={
+                    '\\begin{aligned} &m = \\min C \\in \\mathbb{Z}_{>0} \\implies \\exists\\, m_1 \\in C,\\; 0 < m_1 < m \\\\ &\\Longrightarrow\\; \\text{contradiction } (\\bot) \\implies C = \\varnothing \\end{aligned}'
+                  }
+                />
               </div>
             </div>
 

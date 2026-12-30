@@ -84,6 +84,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Recover All 6 Integer Pairs (x, y)',
+        whyMove:
+          'Map each of the $6$ surviving divisors $d \\equiv 2 \\pmod{3}$ back to $(x, y) = ((d + 7)/3,\\; (92/d + 5)/3)$, contrasting with the monic $a = 1$ case where every signed divisor yields an integer pair.',
         lines: [
           {
             math: 'd = 2 \\mapsto (3, 17), \\qquad d = 23 \\mapsto (10, 3), \\qquad d = 92 \\mapsto (33, 2)',
@@ -314,6 +316,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Solve the Linear System and Restore Symmetry',
+        whyMove:
+          'Solve the two coupled linear relations from Steps 2 and 3 to pinpoint the unique $y \\ge 2$ pair, then verify both squares and drop the WLOG ordering $x \\ge y$ to restore symmetric solutions.',
         lines: [
           {
             math: '2x = 3y - 1, \\quad 3x = 4y + 4 \\implies 3(3y - 1) = 2(4y + 4) \\implies 9y - 3 = 8y + 8',
@@ -769,7 +773,7 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'd := \\gcd(x, y) > 1 \\implies \\left(\\frac{x}{d},\\; \\frac{y}{d},\\; \\frac{z}{d},\\; \\frac{w}{d}\\right) \\text{ solves the system with } \\frac{x}{d} < x \\; (\\bot)',
-            reason: 'If $d = \\gcd(x, y)$ exceeded $1$, dividing all four coordinates by $d$ would yield a strictly smaller positive solution, contradicting minimality of $x$ and forcing $\\gcd(x, y) = 1$.',
+            reason: 'If $d = \\gcd(x, y) > 1$, then $d^2 \\mid (x^2 \\pm y^2)$ forces $d \\mid z$ and $d \\mid w$, so dividing all four coordinates by $d$ yields a strictly smaller positive solution, contradicting minimality of $x$ and forcing $\\gcd(x, y) = 1$.',
           },
           {
             math: 'x, y \\text{ both odd} \\implies z^2 \\equiv 2 \\pmod{4} \\; (\\bot); \\qquad x \\text{ even},\\; y \\text{ odd} \\implies w^2 \\equiv 3 \\pmod{4} \\; (\\bot)',
@@ -1070,6 +1074,8 @@ export const CH11_EXAMPLE_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Compute the First Four Square Triangular Numbers',
+        whyMove:
+          'Iterate the trace-$6$ recurrence from $(x_0, y_0) = (1, 0)$ and $(x_1, y_1) = (3, 1)$ to read off the first four square triangular numbers directly via $n = (x_k - 1)/2$ and $T_n = y_k^2$.',
         lines: [
           {
             math: '(x_1, y_1) = (3, 1) \\mapsto n = 1,\\; T_1 = 1^2 = 1; \\qquad (x_2, y_2) = (6\\cdot 3 - 1,\\; 6\\cdot 1 - 0) = (17, 6) \\mapsto n = 8,\\; T_8 = 6^2 = 36',

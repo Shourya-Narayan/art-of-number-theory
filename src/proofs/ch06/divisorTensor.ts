@@ -15,12 +15,12 @@ const TENSOR_PAIRS: Array<{ m: number; n: number; tag: string }> = [
   { m: 4, n: 9, tag: '(4, 9) coprime' },
   { m: 6, n: 5, tag: '(6, 5) coprime' },
   { m: 8, n: 3, tag: '(8, 3) coprime' },
-  { m: 4, n: 6, tag: '(4, 6) non-coprime!' },
+  { m: 4, n: 6, tag: '(4, 6) non-coprime' },
 ];
 
 const FUNC_MODES: Array<{ id: MultiplicativeFuncId; label: string; sym: string }> = [
   { id: 'one', label: 'f = 1 (τ)', sym: '1' },
-  { id: 'id', label: 'f = id (σ)', sym: 'd' },
+  { id: 'id', label: 'f = id (σ)', sym: 'id' },
   { id: 'phi', label: 'f = φ', sym: 'φ' },
 ];
 
@@ -75,7 +75,6 @@ export const divisorTensorProof: ProofModule = {
         const ten = computeDivisorTensor(pr.m, pr.n, fMode.id);
         return [
           { text: `F(${ten.mn}) = ${ten.sumMN}, F(${pr.m})·F(${pr.n}) = ${ten.sumM * ten.sumN}`, tag: 'sum', tone: ten.coprime ? 'green' : 'red' },
-          { text: `□`, tone: 'green' },
         ];
       },
     },
@@ -97,7 +96,7 @@ export const divisorTensorProof: ProofModule = {
         const isBad = idx === 3;
         return {
           id: `tensor-pair-${idx}`,
-          label: `(${item.m},${item.n})${isBad ? '!' : ''}`,
+          label: `(${item.m}, ${item.n})${isBad ? ' ×' : ''}`,
           active: idx === pIdx,
           tone: (isBad ? 'red' : 'blue') as 'red' | 'blue',
           onClick: () => {
@@ -108,7 +107,7 @@ export const divisorTensorProof: ProofModule = {
         };
       }),
       registerRegion,
-      { y: layout.safeTop + 4, pillW: 92, pillH: 22, gap: 6, radius: 7, fontSize: 12, seedBase: 31010 }
+      { y: layout.safeTop + 14, pillW: 94, pillH: 22, gap: 6, radius: 7, fontSize: 12, seedBase: 31010 }
     );
 
     const { bottomY: funcBot } = drawPillBar(
@@ -134,19 +133,21 @@ export const divisorTensorProof: ProofModule = {
     const grid = computeGridLayout(layout, rows, cols, {
       topY: funcBot + 36,
       bottomPad: 42,
-      sidePad: 44,
+      sidePad: 56,
       maxCellW: 92,
       maxCellH: 66,
-      centerShiftX: 20,
+      centerShiftX: 28,
     });
     const { gx, gy, cellW, cellH, totalW } = grid;
+
+    const cellTag = fMode.id === 'one' ? 'f' : fMode.sym;
 
     // Column headers d_2 | n
     handLabel(ctx, `d₂ | ${pr.n}`, gx + totalW / 2, gy - 32, { size: 14, color: pal.red });
     for (let j = 0; j < cols; j++) {
       const d2 = ten.divsN[j];
       const f2 = ten.cells[j].fD2;
-      handLabel(ctx, `${d2} (${fMode.sym}=${f2})`, gx + j * cellW + cellW / 2, gy - 12, {
+      handLabel(ctx, `${d2} (${cellTag}=${f2})`, gx + j * cellW + cellW / 2, gy - 12, {
         size: 12,
         color: j === selCol ? pal.red : pal.muted,
       });
@@ -157,8 +158,8 @@ export const divisorTensorProof: ProofModule = {
     for (let i = 0; i < rows; i++) {
       const d1 = ten.divsM[i];
       const f1 = ten.cells[i * cols].fD1;
-      handLabel(ctx, `${d1} (${f1})`, gx - 10, gy + i * cellH + cellH / 2, {
-        size: 13,
+      handLabel(ctx, `${d1} (${cellTag}=${f1})`, gx - 10, gy + i * cellH + cellH / 2, {
+        size: 12,
         color: i === selRow ? pal.gold : pal.muted,
         align: 'right',
       });
@@ -190,7 +191,7 @@ export const divisorTensorProof: ProofModule = {
           row: i,
           col: j,
           label: `${cell.product}${isDup ? '*' : ''}`,
-          subLabel: stepIdx >= 1 ? `${fMode.sym}=${cell.fProd}` : undefined,
+          subLabel: stepIdx >= 1 ? `${cellTag}=${cell.fProd}` : undefined,
           fill,
           stroke,
           labelColor: isDup ? pal.red : pal.ink,
@@ -240,9 +241,11 @@ export const divisorTensorProof: ProofModule = {
         tag: 'grid',
       },
       {
-        text: `${fMode.sym}(${active.d1})·${fMode.sym}(${active.d2}) = ${active.fD1}·${active.fD2} = ${active.fD1 * active.fD2} ${prodMatch ? '=' : '≠'} ${fMode.sym}(${active.product})=${active.fProd}`,
+        text: prodMatch
+          ? `${cellTag}(${active.d1})·${cellTag}(${active.d2}) = ${active.fD1}·${active.fD2} = ${active.fProd} = ${cellTag}(${active.product})`
+          : `${cellTag}(${active.d1})·${cellTag}(${active.d2}) = ${active.fD1 * active.fD2} ≠ ${active.fProd} = ${cellTag}(${active.product})`,
         color: prodMatch ? pal.green : pal.red,
-        size: 16,
+        size: 15,
         tag: 'grid',
       },
       {

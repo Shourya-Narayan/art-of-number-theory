@@ -55,7 +55,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     id: 'thm-6.2',
     chapter: 6,
     badge: 'Thm 6.2',
-    title: 'Prime-Power Product Formulas for τ, σ, and σ_k',
+    title: 'Prime-Power Product Formulas for τ, σ, and σₖ',
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
@@ -133,7 +133,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$d \\leftrightarrow n/d$', tone: 'blue', tag: 'involution' }],
       },
       {
-        label: '2. Product of all divisors equals n^(τ(n)/2)',
+        label: '2. Product of all positive divisors via complementary pairing',
         math: ['\\left(\\prod_{d \\mid n} d\\right)^2 = \\left(\\prod_{d \\mid n} d\\right)\\left(\\prod_{d \\mid n} \\frac{n}{d}\\right) = \\prod_{d \\mid n} n = n^{\\tau(n)} \\implies \\prod_{d \\mid n} d = n^{\\tau(n)/2}'],
         note: 'Multiplying the divisor product by its reversed copy collapses every factor to $n$. Taking the positive square root works even when $\\tau(n)$ is odd, because then $n$ is a square so $n^{1/2} \\in \\mathbb{N}$.',
         isKeyManipulation: true,
@@ -168,7 +168,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: 'Proof 2 · Direct Square-Root Pairing Across d < √n (104 NT Cor 1.15–1.16 / MONT Lem 3.1.2)',
-        summary: 'Partition divisors directly into below, equal to, and above √n to derive both ∏ (d | n) d = n^(τ(n)/2) and τ(n) ≤ 2√n without squaring the full product.',
+        summary: 'Partition divisors directly into below, equal to, and above $\\sqrt{n}$ to derive both $\\prod_{d \\mid n} d = n^{\\tau(n)/2}$ and $\\tau(n) \\le 2\\sqrt{n}$ without squaring the full product.',
         steps: [
           {
             label: '1. Partition Divisors Around the Threshold √n',
@@ -367,7 +367,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$(2^k-1)\\sigma(m) = 2^k m$', tone: 'blue', tag: 'euler-setup' }],
       },
       {
-        label: '3. Divisibility gives m = (2^k − 1)q and σ(m) = m + q',
+        label: '3. Divisibility gives m = (2ᵏ − 1)q and σ(m) = m + q',
         whyMove: 'Exploit $\\gcd(2^k - 1, 2^k) = 1$ via Euclid’s Lemma to force $(2^k - 1) \\mid m$, writing $m = (2^k - 1)q$ and simplifying $\\sigma(m)$ to $m + q$.',
         lines: [
           {
@@ -391,7 +391,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\sigma(m) = m + q$', tone: 'gold', tag: 'sigma-mq' }],
       },
       {
-        label: '4. Divisor-sum squeeze forces q = 1 and m = 2^k − 1 prime',
+        label: '4. Divisor-sum squeeze forces q = 1 and m = 2ᵏ − 1 prime',
         whyMove: 'Compare the exact identity $\\sigma(m) = m + q$ against the known divisors $\\{1, q, m\\}$ of $m$ to prove $q = 1$, forcing $m = 2^k - 1$ to be prime.',
         lines: [
           {
@@ -403,8 +403,12 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Having three distinct positive divisors would push $\\sigma(m)$ strictly above $m + q$, contradicting Step 3.',
           },
           {
-            math: 'q = 1 \\implies m = 2^k - 1,\\quad \\sigma(m) = m + 1 \\implies m = 2^k - 1 \\text{ is prime (and } k = p \\text{ is prime)}',
-            reason: 'Only $q = 1$ survives, giving $\\sigma(m) = m + 1$ so $m$ is prime; any proper divisor of $k$ would produce a proper algebraic factor of $2^k - 1$.',
+            math: 'q = 1 \\implies m = 2^k - 1,\\qquad \\sigma(m) = m + 1 \\implies m = 2^k - 1 \\text{ is prime}',
+            reason: 'Only $q = 1$ survives, giving $\\sigma(m) = m + 1$, so $m = 2^k - 1$ has only two positive divisors and is prime.',
+          },
+          {
+            math: 'k = ab \\; (a, b > 1) \\implies (2^a - 1) \\mid (2^{ab} - 1) \\; (\\text{contradiction}) \\implies k = p \\text{ is prime and } m = M_p',
+            reason: 'Any composite $k = ab$ splits off the proper geometric factor $2^a - 1 \\ge 3$, forcing $k = p$ prime and $n = 2^{p-1}M_p$.',
             highlight: true,
           },
         ],
@@ -425,7 +429,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           'Rewrite $\\sigma(m)/m = \\sum_{d \\mid m} 1/d = 1 + 1/(2^k - 1)$ so the divisor $2^k - 1$ immediately exhausts the entire reciprocal sum.',
         steps: [
           {
-            label: '1. Express the abundancy ratio σ(m)/m for n = 2^(k−1)m',
+            label: '1. Express the abundancy ratio σ(m)/m for n = 2ᵏ⁻¹ m',
             whyMove: 'Divide $\\sigma(n) = 2n$ by $n = 2^{k-1}m$ so the multiplicative abundancy index $\\sigma(n)/n$ isolates $\\sigma(m)/m$ as $1 + 1/(2^k - 1)$.',
             lines: [
               {
@@ -446,7 +450,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
             chips: [{ text: '$\\frac{\\sigma(m)}{m} = 1 + \\frac{1}{2^k - 1}$', tone: 'blue', tag: 'perf-alt-ratio' }],
           },
           {
-            label: '2. Confirm 2^k − 1 is a divisor of m',
+            label: '2. Confirm 2ᵏ − 1 is a divisor of m',
             whyMove: 'Clear denominators in $\\sigma(m)/m = 2^k/(2^k - 1)$ to verify that $2^k - 1$ actually belongs to the divisor set of $m$.',
             lines: [
               {
@@ -467,7 +471,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
             chips: [{ text: '$(2^k - 1) \\mid m$', tone: 'gold', tag: 'perf-alt-div' }],
           },
           {
-            label: '3. Exhaust the reciprocal divisor sum to force m = 2^k − 1 prime',
+            label: '3. Exhaust the reciprocal divisor sum to force m = 2ᵏ − 1 prime',
             whyMove: 'Rewrite $\\sigma(m)/m$ as the reciprocal divisor sum $\\sum_{d \\mid m} 1/d$ via Thm 6.3(3) so the two known divisors $1$ and $2^k - 1$ saturate the entire sum.',
             lines: [
               {
@@ -535,7 +539,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$2 \\parallel \\sigma(n)$', tone: 'blue', tag: 'v2-lock' }],
       },
       {
-        label: '2. Parity of σ(q^e) Forces n = p^α m²',
+        label: '2. Parity of σ(qᵉ) Isolates One Odd Prime Power Times m²',
         math: [
           'q \\text{ odd} \\implies \\sigma(q^e) = 1 + q + q^2 + \\cdots + q^e \\equiv e + 1 \\pmod{2}',
           '\\sigma(q^e) \\text{ odd} \\iff 2 \\mid e, \\qquad \\sigma(p^\\alpha) \\text{ even} \\iff 2 \\nmid \\alpha \\implies n = p^\\alpha m^2 \\; (p \\nmid m)',
@@ -579,7 +583,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     id: 'lem-6.6',
     chapter: 6,
     badge: 'Lem 6.6',
-    title: 'Arithmetic Constraints on Mersenne Numbers M_n = 2^n − 1',
+    title: 'Arithmetic Constraints on Mersenne Numbers Mₙ = 2ⁿ − 1',
     kind: 'Lem',
     stage: 'Thm',
     mode: 'algebraic',
@@ -669,14 +673,14 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\gcd(F_m, F_n) = 1$', tone: 'green', tag: 'fermat-coprime' }],
       },
       {
-        label: '3. Order of 2 mod p gives 2^(n+1) | (p − 1)',
+        label: '3. Order of 2 mod p gives 2ⁿ⁺¹ | (p − 1)',
         math: ['p \\mid F_n \\implies 2^{2^n} \\equiv -1 \\pmod{p} \\implies 2^{2^{n+1}} \\equiv 1 \\pmod{p} \\implies \\operatorname{ord}_p(2) = 2^{n+1} \\mid (p - 1)'],
         note: 'Because $p \\mid (2^{2^n} + 1)$ is odd, $2$ is invertible modulo $p$. We have $2^{2^n} \\equiv -1 \\not\\equiv 1 \\pmod{p}$, and squaring both sides yields $2^{2^{n+1}} \\equiv 1 \\pmod{p}$.\n\nBy Fermat’s Little Theorem (Thm 5.1) and Lemma 6.6(2), $p$ divides $2^{\\gcd(2^{n+1}, p - 1)} - 1$. Every proper divisor of $2^{n+1}$ divides $2^n$, where $2^{2^n} \\equiv -1 \\pmod{p}$, forcing $\\gcd(2^{n+1}, p - 1) = 2^{n+1} = \\operatorname{ord}_p(2) \\mid (p - 1)$.',
         tag: 'ord-fermat',
         chips: [{ text: '$\\operatorname{ord}_p(2) = 2^{n+1}$', tone: 'gold', tag: 'ord-fermat' }],
       },
       {
-        label: '4. Elementary Square Root of 2 Upgrades to p ≡ 1 (mod 2^(n+2)) for n ≥ 2',
+        label: '4. Elementary Square Root of 2 Upgrades to p ≡ 1 (mod 2ⁿ⁺²) for n ≥ 2',
         math: [
           'n \\ge 2:\\; a := 2^{2^{n-2}} \\implies \\bigl(a(a^2 - 1)\\bigr)^2 = a^2(a^4 - 2a^2 + 1) \\equiv a^2(-1 - 2a^2 + 1) = -2a^4 \\equiv 2 \\pmod{p}',
           '2^{(p-1)/2} \\equiv \\bigl(a(a^2 - 1)\\bigr)^{p-1} \\equiv 1 \\pmod{p} \\implies 2^{n+1} \\mid \\frac{p - 1}{2} \\implies 2^{n+2} \\mid (p - 1)',
@@ -1412,7 +1416,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'f * \\mathbf{1} = (F * \\mu) * \\mathbf{1} = F * (\\mu * \\mathbf{1}) = F * \\varepsilon = F',
-            reason: 'Associativity (Thm 6.12) and $\\mu * \\mathbf{1} = \\varepsilon$ (Lem 6.14) cancel $\\mu$ on the squarefree divisors, recovering $F = f * \\mathbf{1}$.',
+            reason: 'Associativity (Thm 6.12) and $\\mu * \\mathbf{1} = \\varepsilon$ (Lem 6.14) cancel $\\mu$ across the $2^{\\omega(n)}$ squarefree divisors, recovering $F = f * \\mathbf{1}$ and proving the symmetric equivalence $F = f * \\mathbf{1} \\iff f = F * \\mu$.',
             highlight: true,
           },
         ],
@@ -1526,7 +1530,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     id: 'thm-6.16',
     chapter: 6,
     badge: 'Thm 6.16',
-    title: 'Dirichlet Convolution Identities for τ, σ, σ_k, and φ',
+    title: 'Dirichlet Convolution Identities for τ, σ, σₖ, and φ',
     kind: 'Thm',
     stage: 'Thm',
     mode: 'algebraic',
@@ -1575,10 +1579,10 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: 'Proof 2 · Prime-Power Check of φ ∗ σ = n τ(n)',
-        summary: 'Verify multiplicativity of both sides and evaluate the telescoping sum directly on n = p^k.',
+        summary: 'Verify multiplicativity of both sides and evaluate the telescoping sum directly on $n = p^k$.',
         steps: [
           {
-            label: '1. Reduce to prime powers p^k by multiplicativity',
+            label: '1. Reduce to prime powers pᵏ by multiplicativity',
             whyMove: 'Invoke closure of multiplicative functions under Dirichlet convolution and pointwise products so the identity reduces to verifying a single prime power $n = p^k$.',
             lines: [
               {
@@ -1601,7 +1605,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
             chips: [{ text: 'Check $n = p^k$ only', tone: 'blue', tag: 'pp-mult' }],
           },
           {
-            label: '2. Expand (φ ∗ σ)(p^k) term by term',
+            label: '2. Expand (φ ∗ σ)(pᵏ) term by term',
             whyMove: 'Separate the $j = 0$ term from $j \\ge 1$ so the factor $(p - 1)$ inside $\\varphi(p^j) = p^{j-1}(p - 1)$ cancels the denominator of $\\sigma(p^{k-j})$.',
             lines: [
               {
@@ -1624,7 +1628,7 @@ export const CH06_THEORY_ITEMS: ProofItemData[] = [
             chips: [{ text: '$(p - 1)$ cancels in every term', tone: 'green', tag: 'pp-expand' }],
           },
           {
-            label: '3. Collapse the geometric sum to (k + 1) p^k',
+            label: '3. Collapse the geometric sum to (k + 1) pᵏ',
             whyMove: 'Sum the $k$ identical copies of $p^k$ and subtract the finite geometric series $\\sum_{j=1}^k p^{j-1}$ against the leading $\\sigma(p^k)$ fraction.',
             lines: [
               {

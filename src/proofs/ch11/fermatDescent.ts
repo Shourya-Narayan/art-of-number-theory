@@ -13,6 +13,12 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // Ch. 11: Thm 11.9 (Fig 11.3): Fermat Descent for x^4 + y^4 = z^2
 // =========================================================================
 const SEED_PILLS = ['(4, 3)', '(9, 4)', '(2, 1)', '(25, 4)'];
+const SEED_LABELS = [
+  '(p, q) = (4, 3): p = 2², s = 5² square; only q = 3 blocks',
+  '(p, q) = (9, 4): p = 3², q = 2² give 3⁴ + 2⁴ = 97; s = 97 blocks',
+  '(p, q) = (2, 1): smallest PPT seed (y₀ = 3, s = 5, z₀ = 41)',
+  '(p, q) = (25, 4): 5⁴ + 2⁴ = 641; prime s = 641 blocks',
+] as const;
 
 export const fermatDescentProof: ProofModule = {
   id: 'fermat-descent',
@@ -27,7 +33,7 @@ export const fermatDescentProof: ProofModule = {
     max: 3,
     step: 1,
     defaultValue: 0,
-    formatValue: (v) => computeFermatDescentStep(Math.round(v)).label,
+    formatValue: (v) => SEED_LABELS[clamp(Math.round(v), 0, SEED_LABELS.length - 1)],
   },
   steps: [
     {
@@ -69,8 +75,11 @@ export const fermatDescentProof: ProofModule = {
       isResult: true,
       chips: (param) => {
         const m = computeFermatDescentStep(Math.round(param));
+        const z1Expr = m.sIsSquare
+          ? `z₁ = √s = ${Math.round(Math.sqrt(m.s))}`
+          : `z₁ = √s ≈ ${m.z1UpperBound}`;
         return [
-          { text: `a⁴ + b⁴ = z₁² with z₁ = √s ≤ ${m.z1UpperBound} ≪ ${m.z0} = z₀!`, tag: 'descent', tone: 'red' },
+          { text: `a⁴ + b⁴ = z₁² with ${z1Expr} ≪ ${m.z0} = z₀`, tag: 'descent', tone: 'red' },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -101,7 +110,7 @@ export const fermatDescentProof: ProofModule = {
       topY: pillBot + 18,
       bottomPad: 16,
       sidePad: 22,
-      maxW: 420,
+      maxW: 440,
     });
     const cardW = stage.w;
     const cardX = stage.x;
@@ -171,7 +180,7 @@ export const fermatDescentProof: ProofModule = {
         size: compact ? 12 : 14,
         color: pal.gold,
       });
-      handLabel(ctx, `x₀² = 4 p q s  (coprime!) ⇒ MUST force p=□, q=□, s=□`, cx, y3 + stageH * 0.73, {
+      handLabel(ctx, `x₀² = 4pqs (coprime) ⇒ p, q, s must all be squares`, cx, y3 + stageH * 0.73, {
         size: compact ? 11 : 13,
         color: pal.ink,
       });
@@ -179,39 +188,72 @@ export const fermatDescentProof: ProofModule = {
 
     // Stage 4: Coprime square gate badges & descent collapse bar
     const y4 = y3 + stageH + (compact ? 10 : 18);
-    const gateH = compact ? 30 : 40;
-    const gateW = (cardW - 16) / 3;
-    const gates: Array<{ label: string; ok: boolean; desc: string }> = [
-      { label: `p = ${m.p}`, ok: m.pIsSquare, desc: m.pIsSquare ? `= ${Math.round(Math.sqrt(m.p))}² ✓` : `not □ ✗` },
-      { label: `q = ${m.q}`, ok: m.qIsSquare, desc: m.qIsSquare ? `= ${Math.round(Math.sqrt(m.q))}² ✓` : `not □ ✗` },
-      { label: `s = ${m.s}`, ok: m.sIsSquare, desc: m.sIsSquare ? `= ${Math.round(Math.sqrt(m.s))}² ✓` : `not □ ✗` },
-    ];
-    gates.forEach((g, k) => {
-      const gx = cardX + k * (gateW + 8);
-      roughRoundRect(ctx, gx, y4, gateW, gateH, 8, {
-        fill: g.ok ? pal.greenSoft : pal.redSoft,
-        stroke: g.ok ? pal.green : pal.red,
-        lw: 1.6,
-        seed: 32400 + k * 19,
+    const gateH = compact ? 34 : 42;
+    if (stepIdx >= 2) {
+      const gateW = (cardW - 16) / 3;
+      const gates: Array<{ ok: boolean; top: string; sub: string }> = [
+        {
+          ok: m.pIsSquare,
+          top: m.pIsSquare ? `p = ${m.p} = ${Math.round(Math.sqrt(m.p))}² ✓` : `p = ${m.p} ✗`,
+          sub: m.pIsSquare ? 'perfect square' : 'not a square',
+        },
+        {
+          ok: m.qIsSquare,
+          top: m.qIsSquare ? `q = ${m.q} = ${Math.round(Math.sqrt(m.q))}² ✓` : `q = ${m.q} ✗`,
+          sub: m.qIsSquare ? 'perfect square' : 'not a square',
+        },
+        {
+          ok: m.sIsSquare,
+          top: m.sIsSquare ? `s = ${m.s} = ${Math.round(Math.sqrt(m.s))}² ✓` : `s = ${m.s} ✗`,
+          sub: m.sIsSquare ? 'perfect square' : 'not a square',
+        },
+      ];
+      gates.forEach((g, k) => {
+        const gx = cardX + k * (gateW + 8);
+        roughRoundRect(ctx, gx, y4, gateW, gateH, 8, {
+          fill: g.ok ? pal.greenSoft : pal.redSoft,
+          stroke: g.ok ? pal.green : pal.red,
+          lw: 1.6,
+          seed: 32400 + k * 19,
+        });
+        handLabel(ctx, g.top, gx + gateW / 2, y4 + gateH * 0.34, {
+          size: compact ? 10 : 11.5,
+          color: g.ok ? pal.green : pal.red,
+        });
+        handLabel(ctx, g.sub, gx + gateW / 2, y4 + gateH * 0.74, {
+          size: compact ? 8.5 : 9.5,
+          color: pal.muted,
+        });
       });
-      handLabel(ctx, `${g.label}: ${g.desc}`, gx + gateW / 2, y4 + gateH / 2, {
-        size: compact ? 10 : 12,
-        color: g.ok ? pal.green : pal.red,
-      });
-    });
+    }
 
     if (stepIdx >= 3) {
       const barY = y4 + gateH + (compact ? 8 : 12);
-      const z0W = cardW * 0.92;
-      const z1Ratio = Math.max(0.08, Math.log1p(m.z1UpperBound) / Math.log1p(m.z0));
-      const z1W = z0W * z1Ratio * prog;
-      roughRoundRect(ctx, cardX, barY, z0W, 18, 6, { fill: pal.blueSoft, stroke: pal.blue, lw: 1.4, seed: 32500 });
-      handLabel(ctx, `z₀ = ${m.z0}`, cardX + z0W - 44, barY + 9, { size: 11, color: pal.blue });
+      const z0W = cardW;
+      const z1Ratio = Math.max(0.28, Math.log1p(m.z1UpperBound) / Math.log1p(m.z0));
+      const z1W = Math.max(120, z0W * z1Ratio) * prog;
+      const z1Label = m.sIsSquare
+        ? `z₁ = √s = ${Math.round(Math.sqrt(m.s))}`
+        : `z₁ = √s ≈ ${m.z1UpperBound}`;
+      roughRoundRect(ctx, cardX, barY, z0W, 20, 6, { fill: pal.blueSoft, stroke: pal.blue, lw: 1.4, seed: 32500 });
+      handLabel(ctx, `z₀ = ${m.z0}`, cardX + z0W - 10, barY + 10, {
+        size: 11,
+        color: pal.blue,
+        align: 'right',
+      });
 
-      roughRoundRect(ctx, cardX, barY + 24, z1W, 18, 6, { fill: pal.redSoft, stroke: pal.red, lw: 1.8, seed: 32510 });
-      handLabel(ctx, `z₁ = √s ≤ ${m.z1UpperBound} ≪ z₀  CONTRADICTION!`, cardX + cardW * 0.56, barY + 33, {
+      roughRoundRect(ctx, cardX, barY + 26, z1W, 20, 6, { fill: pal.redSoft, stroke: pal.red, lw: 1.8, seed: 32510 });
+      if (prog > 0.45) {
+        handLabel(ctx, z1Label, cardX + z1W / 2, barY + 36, {
+          size: 11,
+          color: pal.red,
+          alpha: clamp((prog - 0.45) / 0.55, 0, 1),
+        });
+      }
+      handLabel(ctx, `≪ z₀ (contradiction)`, cardX + z1W + 12, barY + 36, {
         size: 12,
         color: pal.red,
+        align: 'left',
         halo: pal.halo,
       });
     }
@@ -222,13 +264,13 @@ export const fermatDescentProof: ProofModule = {
       { text: `Second PPT: p = ${m.p},  q = ${m.q}`, color: pal.gold, size: 17, tag: 'ppt2' },
       { text: `Blocked by: ${m.obstruction}`, color: pal.red, size: 15, divider: true, tag: 'gates' },
       {
-        text: `a⁴ + b⁴ = z₁² with z₁ < √s ≪ z₀`,
+        text: `a⁴ + b⁴ = z₁² with z₁ = √s ≪ z₀`,
         color: pal.red,
         size: 17,
         tag: 'descent',
       },
       {
-        text: `✓ Infinite descent ⇒ ZERO solutions in ℤ₊!`,
+        text: `✓ Infinite descent ⇒ no solutions in ℤ₊`,
         color: pal.green,
         size: 17,
         divider: true,

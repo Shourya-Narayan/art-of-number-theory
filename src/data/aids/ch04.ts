@@ -353,7 +353,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'x \\equiv 1 \\pmod{2} \\text{ and } x \\equiv 7 \\equiv 1 \\pmod{2} \\;(\\text{compatible})',
         'x \\equiv 1 \\pmod{2},\\; x \\equiv 1 \\pmod{3},\\; x \\equiv 2 \\pmod{5} \\implies x \\equiv 7 \\pmod{30}',
       ],
-      result: 'Splitting into prime powers verifies compatibility at shared primes and drops redundant lower powers automatically.',
+      result: 'Direct check confirms $7 = 1(6) + 1$ and $7 = 0(10) + 7$, repeating uniquely modulo $\\operatorname{lcm}(6, 10) = 30$ rather than $60$.',
     },
     quickCheck: {
       question: 'Does the non-coprime system $x \\equiv 5 \\pmod{12}$ and $x \\equiv 11 \\pmod{18}$ admit an integer solution?',
@@ -433,7 +433,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '\\prod_{k \\neq i} (a_k b_k) \\equiv (4!)^2 \\equiv (-1)^2 = +1 \\pmod{5}',
         '\\text{Yet any reduced residue system satisfies } \\prod_{r=1}^4 r = 4! \\equiv -1 \\pmod{5}',
       ],
-      result: 'Since $+1 \\not\\equiv -1 \\pmod{p}$ for every odd prime $p$, the products can never form a complete residue system.',
+      result: 'At $p = 5$, comparing $+1 \\equiv (4!)^2$ against $-1 \\equiv 4! \\pmod{5}$ forces $5 \\mid 2$, ruling out any valid pairing; the exact same clash holds for every odd prime $p$.',
     },
     quickCheck: {
       question: 'Why does the contradiction $(p - 1)!^2 \\equiv (p - 1)! \\pmod{p}$ fail at $p = 2$?',
@@ -453,7 +453,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       math: [
         'n \\equiv 3 \\pmod{4},\\; n \\equiv 7 \\pmod{9} \\implies n = 7 \\implies (n + 1, n + 2) = (8, 9) = (2^2 \\cdot 2,\\; 3^2)',
       ],
-      result: 'Assigning distinct prime squares $p_i^2$ to consecutive positions lets CRT build non-squarefree runs of any length $k$.',
+      result: 'Both $8 = 2^2 \\cdot 2$ and $9 = 3^2$ carry prime-square factors, and the same distinct-prime-square assignment extends to any run length $k$.',
     },
     quickCheck: {
       question: 'Why must the moduli $p_1^2, p_2^2, \\dots, p_k^2$ in $n \\equiv -i \\pmod{p_i^2}$ use pairwise distinct primes $p_i$?',
@@ -474,7 +474,7 @@ export const CH04_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'n = 6:\\; R_1 \\equiv 1,\\; R_2 \\equiv 5,\\; R_3 \\equiv 3,\\; R_4 \\equiv 1 \\pmod{6} \\implies R_4 - R_1 = 1110 = 6 \\cdot 185',
         'n = 7 \\;(\\gcd(7, 10) = 1):\\; 7 \\mid R_6 = 111111 = 7 \\cdot 15873 \\quad (6 \\le 7)',
       ],
-      result: 'Subtracting two colliding repunits yields $10^i R_{j-i}$; when $\\gcd(n, 10) = 1$, canceling $10^i$ strips every trailing zero cleanly.',
+      result: 'For $n = 6$, the trailing zero in $1110 = 10 \\cdot 111$ is mandatory because $2 \\mid 6$; for $n = 7$, $\\gcd(7, 10) = 1$ cancels powers of $10$ and leaves the pure repunit $R_6 = 111111$.',
     },
     quickCheck: {
       question: 'Why does the pure repunit conclusion $n \\mid R_m$ require $\\gcd(n, 10) = 1$?',

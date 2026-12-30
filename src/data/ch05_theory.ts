@@ -51,7 +51,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '4. Upgrade to Unconditional Form a^p ≡ a (mod p)',
+        label: '4. Upgrade to Unconditional Form aᵖ ≡ a (mod p)',
         math: ['p \\nmid a \\implies a^p = a \\cdot a^{p-1} \\equiv a \\pmod{p}; \\qquad p \\mid a \\implies a^p \\equiv 0 \\equiv a \\pmod{p}'],
         note: 'Multiplying (a) by $a$ handles $p \\nmid a$, while both sides vanish modulo $p$ when $p \\mid a$, proving (b) for all $a \\in \\mathbb{Z}$.',
         tag: 'uncond',
@@ -61,7 +61,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: "Proof 2: Induction & Freshman's Dream",
-        summary: 'Use p | C(p, k) for 1 ≤ k ≤ p − 1 to establish (x + y)^p ≡ x^p + y^p (mod p) and induct on a.',
+        summary: 'Use $p \\mid \\binom{p}{k}$ for $1 \\le k \\le p - 1$ to establish $(x + y)^p \\equiv x^p + y^p \\pmod{p}$ and induct on $a$.',
         steps: [
           {
             label: '1. Interior Binomial Divisibility & Freshman’s Dream',
@@ -109,7 +109,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         title: 'Proof 3: Combinatorial Necklace Counting',
-        summary: 'Partition the a^p − a non-monochromatic color strings of length p into cyclic orbits of exact size p.',
+        summary: 'Partition the $a^p - a$ non-monochromatic color strings of length $p$ into cyclic orbits of exact size $p$.',
         steps: [
           {
             label: '1. Remove Monochromatic Strings',
@@ -151,7 +151,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
             chips: [{ text: 'Every orbit has size $p$', tone: 'gold', tag: 'neck2' }],
           },
           {
-            label: '3. Partition Count Gives p | (a^p − a)',
+            label: '3. Partition Count Gives p | (aᵖ − a)',
             whyMove: 'Group the $a^p - a$ non-monochromatic strings into disjoint cyclic necklaces of uniform size $p$ so $p$ divides their total count.',
             lines: [
               {
@@ -258,11 +258,11 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '(p - 1) \\mid (n - 1) \\xrightarrow{\\text{Thm 5.1(a)}} a^{n-1} = \\bigl(a^{p-1}\\bigr)^{(n-1)/(p-1)} \\equiv 1 \\pmod{p}',
-            reason: 'Condition (2) makes $(n - 1)/(p - 1)$ an integer, turning $a^{n-1}$ into a power of $a^{p-1} \\equiv 1 \\pmod{p}$.',
+            reason: 'Condition (2) makes $(n - 1)/(p - 1)$ an integer, so Fermat’s Little Theorem (Theorem 5.1(a)) turns $a^{n-1}$ into a power of $a^{p-1} \\equiv 1 \\pmod{p}$.',
           },
           {
             math: '\\forall\\, p \\mid n,\\; a^{n-1} \\equiv 1 \\pmod{p} \\xrightarrow{\\text{Thm 4.7}} a^{n-1} \\equiv 1 \\pmod{n}',
-            reason: 'Pairwise coprime prime factors merge via CRT into $a^{n-1} \\equiv 1 \\pmod{n}$ for every coprime $a$, proving $n$ is Carmichael.',
+            reason: 'Because $n$ is square-free, its pairwise coprime prime factors merge via CRT (Theorem 4.7) into $a^{n-1} \\equiv 1 \\pmod{n}$ for every coprime $a$, proving $n$ is Carmichael.',
             highlight: true,
           },
         ],
@@ -307,15 +307,15 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\operatorname{ord}_p(g) = p - 1 \\; (\\text{Ch. 9 preview, Thm 9.8}); \\qquad \\text{CRT: } a \\equiv g \\pmod{p},\\; a \\equiv 1 \\pmod{n/p}',
-            reason: 'Because $n$ is square-free, $\\gcd(p, n/p) = 1$, so Thm 4.7 builds $a$ with $\\gcd(a, n) = 1$ (Lem 1.16(a)).',
+            reason: 'Pick $g$ of exact order $p - 1$ mod $p$ (proved independently later in Ch. 9, Thm 9.8); square-freeness gives $\\gcd(p, n/p) = 1$, so Theorem 4.7 and Lemma 1.16(a) build $a$ with $\\gcd(a, n) = 1$.',
           },
           {
             math: 'a^{n-1} \\equiv 1 \\pmod{n} \\implies g^{n-1} \\equiv 1 \\pmod{p}',
             reason: 'Reducing the Carmichael congruence modulo the divisor $p \\mid n$ gives $g^{n-1} \\equiv 1 \\pmod{p}$.',
           },
           {
-            math: 'g^{(n-1) \\bmod (p - 1)} \\equiv g^{n-1} \\equiv 1 \\pmod{p} \\implies (p - 1) \\mid (n - 1)',
-            reason: 'Reducing $n - 1$ modulo $p - 1$ leaves a remainder in $[0, p - 2]$; minimality of the order $p - 1$ forces that remainder to be $0$, proving condition (2).',
+            math: 'n - 1 = q(p - 1) + r \\; (0 \\le r < p - 1) \\implies g^r \\equiv g^{n-1} \\equiv 1 \\pmod{p} \\implies r = 0 \\implies (p - 1) \\mid (n - 1)',
+            reason: 'Dividing $n - 1$ by $p - 1$ yields a power of $g$ congruent to $1 \\pmod{p}$ with exponent below $p - 1$; minimality of the order $p - 1$ forces $r = 0$, proving condition (2).',
             highlight: true,
           },
         ],
@@ -457,7 +457,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'p \\ge 5,\\; a \\in (\\mathbb{Z}/p\\mathbb{Z})^\\times = \\{1, 2, \\dots, p - 1\\} \\xrightarrow{\\text{Thm 4.5}} \\exists!\\, a\' \\in \\{1, \\dots, p - 1\\}:\\; aa\' \\equiv 1 \\pmod{p}',
-            reason: 'Since $\\gcd(a, p) = 1$ for every $1 \\le a \\le p - 1$, every factor of $(p - 1)!$ has a unique modular inverse.',
+            reason: 'Since $\\gcd(a, p) = 1$ for every $1 \\le a \\le p - 1$, Theorem 4.5 supplies a unique modular inverse for each factor of $(p - 1)!$.',
             highlight: true,
           },
         ],
@@ -476,7 +476,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'p \\mid (a - 1)(a + 1) \\xrightarrow{\\text{Lem 2.6}} p \\mid (a - 1) \\;\\text{ or }\\; p \\mid (a + 1) \\iff a \\in \\{1,\\; p - 1\\}',
-            reason: 'Primality via Euclid’s Lemma restricts the self-inverse poles to $1$ and $p - 1 \\equiv -1$.',
+            reason: 'Primality via Euclid’s Lemma (Lemma 2.6) restricts the self-inverse poles to $1$ and $p - 1 \\equiv -1$.',
             highlight: true,
           },
         ],
@@ -519,12 +519,16 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         whyMove: 'Factor composite $n$ as $ab$ with $a$ its smallest prime divisor to show both factors appear inside $(n - 1)!$ whenever $n > 4$, separating $n = 4$ explicitly.',
         lines: [
           {
-            math: 'n = 4:\\; 3! = 6 \\equiv 2 \\not\\equiv -1 \\pmod{4}; \\qquad n = ab \\; (1 < a < b < n) \\implies a, b \\in \\{1, \\dots, n - 1\\} \\implies n \\mid (n - 1)!',
-            reason: 'When $a < b$, the two distinct factors $a$ and $b$ both sit inside $(n - 1)!$.',
+            math: 'n = 4:\\; 3! = 6 \\equiv 2 \\not\\equiv -1 \\pmod{4}; \\qquad a := \\min\\{p \\text{ prime} : p \\mid n\\},\\; b := \\frac{n}{a} \\; (1 < a \\le b < n)',
+            reason: 'Direct check rules out $n = 4$; for any composite $n > 4$, taking its smallest prime divisor $a$ and $b = n/a$ separates $a < b$ from $n = a^2$ ($a$ prime) exhaustively.',
           },
           {
-            math: 'n = a^2 \\; (a \\ge 3) \\implies 1 < a < 2a < a^2 = n \\implies a(2a) \\mid (n - 1)! \\implies n \\mid (n - 1)!',
-            reason: 'For any prime square $a^2 > 4$, both $a$ and $2a$ lie below $n$, proving $(n - 1)! \\equiv 0 \\not\\equiv -1 \\pmod{n}$ for every composite $n > 4$.',
+            math: '1 < a < b < n \\implies a, b \\text{ distinct in } \\{1, \\dots, n - 1\\} \\implies n = ab \\mid (n - 1)!',
+            reason: 'Whenever $a < b$, both factors appear separately inside $(n - 1)!$, giving $(n - 1)! \\equiv 0 \\pmod{n}$.',
+          },
+          {
+            math: 'n = a^2 \\; (a \\ge 3 \\text{ prime}) \\implies 1 < a < 2a < n \\implies a(2a) \\mid (n - 1)! \\implies n \\mid (n - 1)!',
+            reason: 'For any prime square $a^2 > 4$, both $a$ and $2a$ lie below $n$, so $(n - 1)! \\equiv 0 \\not\\equiv -1 \\pmod{n}$ for every composite $n > 4$; hence $(p - 1)! \\equiv -1 \\pmod{p}$ characterizes primality exactly.',
             highlight: true,
           },
         ],
@@ -543,7 +547,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: 'Proof 2 · Polynomial Identity in 𝔽ₚ[X] Evaluated at X = 0 (MONT Thm 5.9.2)',
-        summary: 'Factor X^(p−1) − 1 ≡ ∏ (X − a) in 𝔽ₚ[X] using FLT and Lagrange’s root bound, then evaluate both sides at X = 0.',
+        summary: 'Factor $X^{p-1} - 1 \\equiv \\prod_{a=1}^{p-1}(X - a)$ in $\\mathbb{F}_p[X]$ using FLT and Lagrange’s root bound, then evaluate both sides at $X = 0$.',
         steps: [
           {
             label: '1. Form the Monic Difference Polynomial F(X) in 𝔽ₚ[X]',
@@ -667,10 +671,10 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: 'Proof 2 · Primitive Root Order-4 Witness (MONT Thm 5.3.1)',
-        summary: 'Use a primitive root g modulo p to build the explicit order-4 element x ≡ g^((p−1)/4) (mod p) whenever p ≡ 1 (mod 4).',
+        summary: 'Use a primitive root $g$ modulo $p$ to build the explicit order-$4$ element $x \\equiv g^{(p-1)/4} \\pmod{p}$ whenever $p \\equiv 1 \\pmod{4}$.',
         steps: [
           {
-            label: '1. Pin g^((p−1)/2) ≡ −1 Using a Primitive Root g mod p',
+            label: '1. Pin the Halfway Power of a Primitive Root g to −1 (mod p)',
             whyMove: 'Choose a generator $g$ of $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ (proved independently later in Ch. 9, Thm 9.8) so its halfway power $g^{(p-1)/2}$ must square to $1$ without equaling $1$, pinning it to $-1$.',
             lines: [
               {
@@ -691,7 +695,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
             chips: [{ text: '$g^{(p-1)/2} \\equiv -1 \\pmod{p}$', tone: 'blue', tag: 'prim-neg1' }],
           },
           {
-            label: '2. Construct the Order-4 Witness x₀ = g^((p−1)/4) for p ≡ 1 (mod 4)',
+            label: '2. Construct the Order-4 Witness x₀ for p ≡ 1 (mod 4)',
             whyMove: 'Halve the exponent $(p - 1)/2$ once more when $4 \\mid (p - 1)$ to obtain an explicit square root of $-1$ inside the cyclic group.',
             lines: [
               {
@@ -868,7 +872,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
       'Among $\\{1, 2, \\dots, p^k\\}$, an integer fails $\\gcd(m, p^k) = 1$ if and only if $p \\mid m$; subtract the exact $p^{k-1}$ multiples of $p$ from $p^k$.',
     steps: [
       {
-        label: '1. Characterize Non-Coprime Integers in [1, p^k]',
+        label: '1. Characterize Non-Coprime Integers in [1, pᵏ]',
         math: ['\\gcd(m, p^k) > 1 \\iff p \\mid m \\qquad (1 \\le m \\le p^k)'],
         note: 'Because $p$ is the sole prime divisor of $p^k$, an integer $m \\in \\{1, \\dots, p^k\\}$ shares a common factor greater than $1$ with $p^k$ if and only if $p \\mid m$. Thus counting coprime integers reduces to subtracting the multiples of $p$.',
         tag: 'char',
@@ -883,7 +887,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Exactly $p^{k-1}$ multiples', tone: 'gold', tag: 'count' }],
       },
       {
-        label: '3. Subtract Complement to Obtain φ(p^k)',
+        label: '3. Subtract Complement to Obtain φ(pᵏ)',
         math: ['\\varphi(p^k) = p^k - p^{k-1} = p^{k-1}(p - 1) = p^k\\left(1 - \\frac{1}{p}\\right)'],
         note: 'Factoring out $p^{k-1}$ or $p^k$ gives both the divisibility form $p^{k-1}(p - 1)$ and the Euler-product factor $(1 - 1/p)$.',
         tag: 'sub',
@@ -1194,10 +1198,10 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: 'Proof 2: Prime-Power Lifting + CRT',
-        summary: 'Prove a^(φ(p^k)) ≡ 1 (mod p^k) by binomial induction on k ≥ 1, then combine via Theorem 4.7.',
+        summary: 'Prove $a^{\\varphi(p^k)} \\equiv 1 \\pmod{p^k}$ by binomial induction on $k \\ge 1$, then combine via Theorem 4.7.',
         steps: [
           {
-            label: '1. Reduce to Prime Powers p^k ∥ n via CRT',
+            label: '1. Reduce to Prime Powers pᵏ ∥ n via CRT',
             whyMove: 'Use CRT (Thm 4.7) and $\\varphi(p^k) \\mid \\varphi(n)$ (Thm 5.8) so proving $a^{\\varphi(p^k)} \\equiv 1 \\pmod{p^k}$ for each prime power solves arbitrary $n$ at once.',
             lines: [
               {
@@ -1216,7 +1220,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
             chips: [{ text: 'Reduce to $p^k \\parallel n$', tone: 'blue', tag: 'crt' }],
           },
           {
-            label: '2. Inductive Lift from p^k to p^(k+1)',
+            label: '2. Inductive Lift from pᵏ to pᵏ⁺¹',
             whyMove: 'Since $\\varphi(p^{k+1}) = p\\varphi(p^k)$, raise the inductive equation $a^{\\varphi(p^k)} = 1 + mp^k$ to the $p$-th power so every error term picks up at least one more factor of $p$.',
             lines: [
               {
@@ -1277,7 +1281,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$p \\mid \\binom{p}{k}$', tone: 'blue', tag: 'part1' }],
       },
       {
-        label: '2. Alternating Row Congruence C(p − 1, k) ≡ (−1)^k (mod p)',
+        label: '2. Alternating Row Congruence C(p − 1, k) ≡ (−1)ᵏ (mod p)',
         math: ['k!\\binom{p - 1}{k} = (p - 1)(p - 2)\\cdots(p - k) \\equiv (-1)(-2)\\cdots(-k) = (-1)^k k! \\pmod{p}'],
         note: 'For $k = 0$, $\\binom{p - 1}{0} = 1 = (-1)^0$ holds directly. For $1 \\le k \\le p - 1$, $\\gcd(k!, p) = 1$, so cancelling $k!$ via Theorem 4.3 yields $\\binom{p - 1}{k} \\equiv (-1)^k \\pmod{p}$.',
         isKeyManipulation: true,
@@ -1302,7 +1306,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\binom{k}{p} \\equiv \\lfloor k/p \\rfloor \\pmod{p}$', tone: 'violet', tag: 'part4' }],
       },
       {
-        label: '5. Exact p-Quotient Congruence (1/p) C(p, k) ≡ (−1)^(k−1)/k (mod p)',
+        label: '5. Exact p-Quotient Congruence (1/p) C(p, k) ≡ (−1)ᵏ⁻¹/k (mod p)',
         math: [
           '\\frac{1}{p}\\binom{p}{k} = \\frac{(p - 1)!}{k\\,(k - 1)!(p - k)!} = \\frac{1}{k}\\binom{p - 1}{k - 1} \\equiv \\frac{(-1)^{k-1}}{k} \\pmod{p} \\qquad (1 \\le k \\le p - 1)',
         ],
@@ -1408,7 +1412,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '(1 + X)^{p^{i+1}} = \\bigl((1 + X)^{p^i}\\bigr)^p \\equiv (1 + X^{p^i})^p \\equiv 1 + X^{p^{i+1}} \\pmod{p}',
-            reason: 'Raising congruent polynomials to the $p$-th power preserves congruence mod $p$, and Lem 5.11(1) eliminates interior terms of $(1 + X^{p^i})^p$.',
+            reason: 'Take the $p$-th power of both sides and drop every middle binomial coefficient via Lemma 5.11(1).',
             highlight: true,
           },
         ],
@@ -1421,7 +1425,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$(1 + X)^{p^i} \\equiv 1 + X^{p^i}$', tone: 'blue', tag: 'odd' }],
       },
       {
-        label: '2. Factor (1 + X)^n by Base-p Digits',
+        label: '2. Factor (1 + X)ⁿ by Base-p Digits',
         whyMove: 'Substitute the base-$p$ expansion $n = \\sum_{i=0}^r n_i p^i$ into $(1 + X)^n$ and apply Step 1 to each digit block independently.',
         lines: [
           {
@@ -1449,7 +1453,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '0 \\le j_i \\le n_i \\le p - 1 \\;\\land\\; \\sum_{i=0}^{r} j_i p^i = m = \\sum_{i=0}^{r} m_i p^i \\xrightarrow{\\text{Thm 3.1}} \\forall i,\\; j_i = m_i',
-            reason: 'Base-$p$ uniqueness locks every index $j_i$ to the $i$-th base-$p$ digit $m_i$ of $m$.',
+            reason: 'Uniqueness of base-$p$ representation (Theorem 3.1) locks every index $j_i$ to the $i$-th base-$p$ digit $m_i$ of $m$.',
           },
           {
             math: '\\binom{n}{m} \\equiv \\prod_{i=0}^{r} \\binom{n_i}{m_i} \\pmod{p} \\qquad \\Bigl(\\exists i:\\; m_i > n_i \\implies \\binom{n_i}{m_i} = 0\\Bigr)',
@@ -1469,7 +1473,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '4. Modulo 2 Sierpiński Parity & Row Count 2^(S₂(n))',
+        label: '4. Modulo 2 Sierpiński Parity & Odd Row Count',
         whyMove: 'Specialize Lucas’s product to $p = 2$ so each bit $n_i \\in \\{0, 1\\}$ dictates whether $m_i$ has $1$ or $2$ legal choices, counting odd entries in row $n$ immediately.',
         lines: [
           {
@@ -1495,7 +1499,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: 'Proof 2 · One-Digit Frobenius Reduction in 𝔽ₚ[X] (MONT §5.9)',
-        summary: 'Prove the one-step base-p recurrence C(qp + r, sp + t) ≡ C(q, s)C(r, t) (mod p) via Freshman’s Dream in 𝔽ₚ[X], then unroll to (1 + X)^n ≡ ∏ (1 + X^(pⁱ))^(nᵢ).',
+        summary: 'Prove the one-step base-$p$ recurrence $\\binom{qp + r}{sp + t} \\equiv \\binom{q}{s}\\binom{r}{t} \\pmod{p}$ via Freshman’s Dream in $\\mathbb{F}_p[X]$, then unroll to $(1 + X)^n \\equiv \\prod_i (1 + X^{p^i})^{n_i}$.',
         steps: [
           {
             label: '1. Split n = qp + r and m = sp + t in 𝔽ₚ[X]',
@@ -1519,7 +1523,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
             chips: [{ text: '$(1 + X)^p = 1 + X^p$ in $\\mathbb{F}_p[X]$', tone: 'blue', tag: 'frob-split' }],
           },
           {
-            label: '2. Compare the Coefficient of X^(sp + t) to Peel One Digit',
+            label: '2. Compare the Degree-(sp + t) Coefficient to Peel One Digit',
             whyMove: 'Match exponents $jp + u = sp + t$ with $0 \\le u \\le r < p$ so uniqueness of division quotient and remainder leaves a single product term.',
             lines: [
               {
@@ -1594,7 +1598,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Degree $d \\implies \\le d$ roots', tone: 'blue', tag: 'roots' }],
       },
       {
-        label: '2. Split X^(p−1) − 1 and X^p − X Identically Modulo p',
+        label: '2. Split Xᵖ⁻¹ − 1 and Xᵖ − X Identically Modulo p',
         math: [
           'F(X) = (X^{p-1} - 1) - \\prod_{a=1}^{p-1}(X - a), \\qquad \\deg F \\le p - 2',
           'F(1) \\equiv \\dots \\equiv F(p - 1) \\equiv 0 \\pmod{p} \\implies F(X) \\equiv 0 \\pmod{p}',
@@ -1607,7 +1611,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '3. Power Sums Sₖ = ∑ a^k via Scaling Trick',
+        label: '3. Power Sums Sₖ = ∑ aᵏ via Scaling Trick',
         math: [
           'S_k := \\sum_{a=1}^{p-1} a^k: \\qquad (p - 1) \\mid k \\implies S_k \\equiv \\sum_{a=1}^{p-1} 1 = p - 1 \\equiv -1 \\pmod{p}',
           '(p - 1) \\nmid k \\implies \\exists\\, c:\\; c^k \\not\\equiv 1 \\pmod{p} \\implies (c^k - 1)S_k \\equiv 0 \\pmod{p} \\implies S_k \\equiv 0 \\pmod{p}',
@@ -1641,7 +1645,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
     liveModuleId: 'euler-lasso',
     priority: 'essential',
     page: 186,
-    bookFigure: 'Fig 5.4 · Non-Coprime Euler Stabilization Lasso (6^k mod 100)',
+    bookFigure: 'Fig 5.4 · Non-Coprime Euler Stabilization Lasso (6ᵏ mod 100)',
     statement:
       'Let $n \\ge 1$ and $a \\in \\mathbb{Z}$ be arbitrary integers (not necessarily satisfying $\\gcd(a, n) = 1$). Then for every prime power $p^e \\parallel n$ ($e \\ge 1$), $\\varphi(n) \\ge \\varphi(p^e) \\ge e$. Consequently, for all integers $k \\ge \\varphi(n)$, $a^k \\equiv a^{\\varphi(n) + (k \\bmod \\varphi(n))} \\pmod{n}$, where $k \\bmod \\varphi(n) \\in \\{0, 1, \\dots, \\varphi(n) - 1\\}$ denotes the least non-negative remainder of $k$ modulo $\\varphi(n)$.',
     keyIdea:
@@ -1656,8 +1660,8 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Any prime shared by $a$ and $n$ prevents $a^k$ from ever returning to $1 \\pmod{n}$ for $k \\ge 1$.',
           },
           {
-            math: 'p \\mid a \\implies a^0 = 1,\\; a^1, \\dots, a^{e-1} \\text{ transient}; \\qquad k \\ge e \\implies p^e \\mid a^k \\iff a^k \\equiv 0 \\pmod{p^e}',
-            reason: 'Once the exponent reaches $e$, the prime power $p^e$ annihilates $a^k$ permanently.',
+            math: 'p \\mid a \\implies \\text{at most } e \\text{ initial terms } (a^0, \\dots, a^{e-1}) \\text{ precede } 0; \\qquad k \\ge e \\implies p^e \\mid a^k \\iff a^k \\equiv 0 \\pmod{p^e}',
+            reason: 'Once the exponent reaches $e$ (or earlier if $p^2 \\mid a$), the prime power $p^e$ annihilates $a^k$ permanently.',
             highlight: true,
           },
         ],
@@ -1672,7 +1676,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'p \\nmid a:\\; \\varphi(p^e) \\mid \\varphi(n) \\xrightarrow{\\text{Thm 5.10}} a^{\\varphi(n)} \\equiv 1 \\pmod{p^e} \\implies a^{k + \\varphi(n)} \\equiv a^k \\pmod{p^e}',
-            reason: 'On every coprime prime power, Euler’s Theorem forces periodicity of length dividing $\\varphi(n)$ from $k = 0$ onward.',
+            reason: 'By Theorem 5.8, $\\varphi(p^e) \\mid \\varphi(n)$, so Euler’s Theorem (Theorem 5.10) forces periodicity dividing $\\varphi(n)$ from $k = 0$ onward.',
           },
           {
             math: 'p \\mid a:\\; k \\ge e \\implies a^{k + \\varphi(n)} \\equiv 0 \\equiv a^k \\pmod{p^e}',
@@ -1701,7 +1705,7 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'p \\ge 2 \\implies \\varphi(p^e) = p^{e-1}(p - 1) \\ge 2^{e-1} \\cdot 1 \\ge e; \\qquad \\varphi(n) = \\varphi(p^e)\\varphi(n/p^e) \\ge \\varphi(p^e) \\ge e',
-            reason: 'By Lem 5.7 and multiplicativity (Thm 5.8), any exponent $k \\ge \\varphi(n)$ automatically clears every prime-power tail.',
+            reason: 'By Lemma 5.7 and multiplicativity (Theorem 5.8, with $\\varphi(n/p^e) \\ge 1$), any exponent $k \\ge \\varphi(n)$ automatically clears every prime-power tail.',
             highlight: true,
           },
         ],
@@ -1720,11 +1724,11 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'p \\nmid a:\\; a^{\\varphi(n)} \\equiv 1 \\pmod{p^e} \\implies a^k \\equiv a^{\\varphi(n) + r} \\pmod{p^e}; \\qquad p \\mid a:\\; k,\\; \\varphi(n) + r \\ge e \\implies 0 \\equiv 0 \\pmod{p^e}',
-            reason: 'Coprime prime powers drop the nonnegative multiple of $\\varphi(n)$ by Euler’s Theorem, while shared prime powers annihilate both sides by Step 3.',
+            reason: 'Coprime prime powers drop the nonnegative multiple of $\\varphi(n)$ by Euler’s Theorem (Theorem 5.10), while shared prime powers annihilate both sides by Step 3.',
           },
           {
             math: '\\xrightarrow{\\text{Thm 4.7}} a^k \\equiv a^{\\varphi(n) + (k \\bmod \\varphi(n))} \\pmod{n} \\qquad (\\forall\\, k \\ge \\varphi(n))',
-            reason: 'CRT recombines all prime powers modulo $n$ (e.g., $6^{2025} \\equiv 6^{40 + 25} = 6^{65} \\equiv 76 \\pmod{100}$).',
+            reason: 'CRT (Theorem 4.7) recombines all prime powers modulo $n$ (e.g., $6^{2025} \\equiv 6^{40 + 25} = 6^{65} \\equiv 76 \\pmod{100}$).',
             highlight: true,
           },
         ],
@@ -1768,12 +1772,12 @@ export const CH05_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$P_n \\equiv \\prod_{a \\in S_n} a$', tone: 'blue', tag: 'torsion' }],
       },
       {
-        label: '2. Classify Prime Powers: Odd p^k vs. Powers of 2',
+        label: '2. Classify Prime Powers: Odd pᵏ vs. Powers of 2',
         math: [
           'p \\text{ odd}: \\quad S_{p^k} = \\{1, -1\\} \\implies P_{p^k} \\equiv -1 \\pmod{p^k}',
           '2^k \\; (k \\ge 3): \\quad S_{2^k} = \\{\\pm 1,\\; 2^{k-1} \\pm 1\\} \\implies P_{2^k} \\equiv -(2^{2k-2} - 1) \\equiv +1 \\pmod{2^k}',
         ],
-        note: 'For odd $p$, $\\gcd(a - 1, a + 1) \\mid 2$ forces $p^k \\mid (a - 1)$ or $p^k \\mid (a + 1)$. At $p = 2$, direct checks give $P_2 = 1 \\equiv -1 \\pmod{2}$ and $P_4 = 3 \\equiv -1 \\pmod{4}$.\n\nFor $k \\ge 3$ and odd $a$, $\\gcd(a - 1, a + 1) = 2$ forces $2^{k-1} \\mid (a \\pm 1)$. This yields four distinct roots $\\{\\pm 1, 2^{k-1} \\pm 1\\}$ whose product is $-(2^{2k-2} - 1) \\equiv +1 \\pmod{2^k}$, since $2k - 2 \\ge k$.',
+        note: 'For odd $p$, $\\gcd(a - 1, a + 1) \\mid 2$ forces $p^k \\mid (a - 1)$ or $p^k \\mid (a + 1)$. At $p = 2$, direct checks give $P_2 = 1 \\equiv -1 \\pmod{2}$ and $P_4 = 3 \\equiv -1 \\pmod{4}$.\n\nFor $k \\ge 3$ and odd $a$, $\\gcd(a - 1, a + 1) = 2$ forces $2^{k-1} \\mid (a - 1)$ or $2^{k-1} \\mid (a + 1)$. This yields four distinct roots $\\{\\pm 1, 2^{k-1} \\pm 1\\}$ whose product is $-(2^{2k-2} - 1) \\equiv +1 \\pmod{2^k}$, since $2k - 2 \\ge k$.',
         isKeyManipulation: true,
         tag: 'ppow',
         chips: [

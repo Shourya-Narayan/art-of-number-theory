@@ -24,7 +24,7 @@ export const CH02_BRIDGES: ProofItemData[] = [
         lines: [
           {
             math: '600 = 2^3 \\cdot 3^1 \\cdot 5^2 \\longleftrightarrow (3, 1, 2, 0, \\dots), \\qquad 90 = 2^1 \\cdot 3^2 \\cdot 5^1 \\longleftrightarrow (1, 2, 1, 0, \\dots)',
-            reason: 'Each slot records how many copies of that prime divide the number (and $1 \\leftrightarrow (0, 0, 0, \\dots)$).',
+            reason: 'Each slot records how many copies of that prime divide the number (and $1 \\leftrightarrow (0, 0, 0, \\dots)$ since no prime divides $1$).',
           },
           {
             math: '600 \\cdot 90 \\longleftrightarrow (3 + 1,\\; 1 + 2,\\; 2 + 1,\\; 0, \\dots) = (4, 3, 3, 0, \\dots) = 2^4 \\cdot 3^3 \\cdot 5^3 = 54000',
@@ -171,7 +171,7 @@ export const CH02_BRIDGES: ProofItemData[] = [
           },
           {
             math: '223 = 7(31) + 6 = 11(20) + 3 = 13(17) + 2 \\implies 223 \\text{ is prime}',
-            reason: 'All three remaining divisions leave nonzero remainders, certifying $223$ prime in $6$ tests.',
+            reason: 'All three remaining divisions leave nonzero remainders, so $223$ has no prime divisor $\\le \\sqrt{223}$ and is prime by Step 1.',
             highlight: true,
           },
         ],

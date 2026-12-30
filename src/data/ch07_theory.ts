@@ -308,7 +308,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\left\\lfloor \\frac{x + 2^k}{2^{k+1}} \\right\\rfloor = \\left\\lfloor \\frac{x}{2^{k+1}} + \\frac{1}{2} \\right\\rfloor = \\left\\lfloor \\frac{x}{2^k} \\right\\rfloor - \\left\\lfloor \\frac{x}{2^{k+1}} \\right\\rfloor',
-            reason: 'Replacing $x$ by $x/2^{k+1}$ converts each summand of WE 7.14 into a consecutive difference.',
+            reason: 'Replacing $x$ by $x/2^{k+1}$ converts each summand into a consecutive difference, so summing over $k \\ge 0$ telescopes the infinite dyadic series to $\\lfloor x \\rfloor$ for every $x \\ge 0$ (WE 7.14).',
           },
         ],
         math: ['\\lfloor x \\rfloor + \\left\\lfloor x + \\frac{1}{2} \\right\\rfloor = \\lfloor 2x \\rfloor \\iff \\left\\lfloor x + \\frac{1}{2} \\right\\rfloor = \\lfloor 2x \\rfloor - \\lfloor x \\rfloor'],
@@ -459,11 +459,11 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'S := \\sum_{k=1}^{q-1} \\left\\lfloor \\frac{kp}{q} \\right\\rfloor = \\sum_{k=1}^{q-1} \\left\\lfloor \\frac{(q - k)p}{q} \\right\\rfloor',
-            reason: 'Replacing $k$ by $q - k$ reverses the index set $\\{1, \\dots, q - 1\\}$ without changing the sum.',
+            reason: 'Replacing $k$ by $q - k$ reverses $\\{1, \\dots, q - 1\\}$, preserving $S$ and mirroring the $(q - 1) \\times (p - 1)$ interior lattice box.',
           },
           {
             math: '2S = \\sum_{k=1}^{q-1} \\left(\\left\\lfloor \\frac{kp}{q} \\right\\rfloor + \\left\\lfloor \\frac{(q - k)p}{q} \\right\\rfloor\\right), \\qquad \\text{each pair } = \\begin{cases} p & q \\mid kp, \\\\ p - 1 & q \\nmid kp \\end{cases}',
-            reason: 'By Rational Floor Symmetry (Lem 7.6), every paired term simplifies to $p$ or $p - 1$.',
+            reason: 'By Rational Floor Symmetry (Lem 7.6), each of the $q - 1$ paired summands equals $p$ if $q \\mid kp$ and $p - 1$ otherwise.',
             highlight: true,
           },
         ],
@@ -485,7 +485,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'k \\in \\{1, \\dots, dq\' - 1\\} \\;\\land\\; q\' \\mid k \\iff k \\in \\{q\', 2q\', \\dots, (d - 1)q\'\\} \\quad (d - 1 \\text{ hits})',
-            reason: 'That leaves $(q - 1) - (d - 1) = q - d$ indices with $q \\nmid kp$ (and handles $q = 1$ with $d = 1$ and $0$ hits).',
+            reason: 'These $d - 1$ hits are the interior lattice points on the diagonal $y = \\frac{p}{q}x$, leaving $(q - 1) - (d - 1) = q - d$ indices with $q \\nmid kp$ (valid even at $q = 1$, where $d = 1$ and the empty sum is $0$).',
             highlight: true,
           },
         ],
@@ -858,7 +858,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '(n + 1)\\alpha = n\\alpha + \\alpha > n\\alpha + 1 \\implies \\lfloor (n + 1)\\alpha \\rfloor \\ge \\lfloor n\\alpha + 1 \\rfloor = \\lfloor n\\alpha \\rfloor + 1',
-            reason: 'Since $(n + 1)\\alpha > n\\alpha + 1$, monotonicity and integer shift guarantee $\\lfloor (n + 1)\\alpha \\rfloor \\ge \\lfloor n\\alpha \\rfloor + 1 \\ge 2$, so $A$ and $B$ are strictly increasing subsets of $\\mathbb{Z}_{>0}$.',
+            reason: 'For $n \\ge 1$, $\\alpha > 1$ gives $\\lfloor n\\alpha \\rfloor \\ge 1$, and $(n + 1)\\alpha > n\\alpha + 1$ guarantees $\\lfloor (n + 1)\\alpha \\rfloor \\ge \\lfloor n\\alpha \\rfloor + 1$ (likewise for $B$), so $A$ and $B$ are strictly increasing subsets of $\\mathbb{Z}_{>0}$ with zero repeats.',
             highlight: true,
           },
         ],
@@ -939,7 +939,7 @@ export const CH07_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\frac{N}{\\alpha}, \\frac{N}{\\beta} \\in \\mathbb{Z}_{>0} \\implies C(N - 1) = \\left(\\frac{N}{\\alpha} - 1\\right) + \\left(\\frac{N}{\\beta} - 1\\right) = N - 2,\\; C(N) = \\frac{N}{\\alpha} + \\frac{N}{\\beta} = N',
-            reason: 'At every common multiple $N$ (here $3 \\mid N$), both strict counts drop by $1$ below $N$, leaving a gap at $N - 1$ ($C(N - 1) = C(N - 2)$) and a double hit at $N$ ($C(N) - C(N - 1) = 2$).',
+            reason: 'For any rational pair $\\alpha = r/s, \\beta = r/(r - s)$ with $1/\\alpha + 1/\\beta = 1$, every multiple $N$ of $r$ (here $3 \\mid N$) satisfies $N/\\alpha, N/\\beta \\in \\mathbb{Z}_{>0}$: since $0 < 1/\\alpha, 1/\\beta < 1$, both $C(N - 2)$ and $C(N - 1)$ equal $N - 2$ (gap at $N - 1$), while $C(N) = N$ forces a double hit at $N$ ($C(N) - C(N - 1) = 2$).',
             highlight: true,
           },
         ],

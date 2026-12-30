@@ -14,6 +14,46 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 const KUMMER_PRIMES = [2, 3, 5];
 
+const SUP_DIGITS: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+};
+
+const SUB_DIGITS: Record<string, string> = {
+  '0': '₀',
+  '1': '₁',
+  '2': '₂',
+  '3': '₃',
+  '4': '₄',
+  '5': '₅',
+  '6': '₆',
+  '7': '₇',
+  '8': '₈',
+  '9': '₉',
+};
+
+function toSup(n: number): string {
+  return String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[ch] ?? ch)
+    .join('');
+}
+
+function toSub(n: number): string {
+  return String(n)
+    .split('')
+    .map((ch) => SUB_DIGITS[ch] ?? ch)
+    .join('');
+}
+
 export const kummerCarriesProof: ProofModule = {
   id: 'kummer-carries',
   chapter: 8,
@@ -52,7 +92,7 @@ export const kummerCarriesProof: ProofModule = {
         const kum = computeKummerCarries(100, k, p);
         return [
           { text: `Carries = ${kum.totalCarries}`, tag: 'carries', tone: 'red' },
-          { text: `Each carry drops S_${p} by ${p - 1}`, tag: 'carries', tone: 'gold' },
+          { text: `Each carry drops S${toSub(p)} by ${p - 1}`, tag: 'carries', tone: 'gold' },
         ];
       },
     },
@@ -65,8 +105,15 @@ export const kummerCarriesProof: ProofModule = {
         const p = KUMMER_PRIMES[clamp(Math.round(extra.primeIdx ?? 0), 0, KUMMER_PRIMES.length - 1)];
         const kum = computeKummerCarries(100, k, p);
         return [
-          { text: `v_${p}(C(100,${k})) = ${kum.totalCarries}`, tag: 'carries', tone: 'green' },
-          { text: kum.totalCarries === 0 ? `${p} ∤ C(100,${k}) (Lucas!)` : `${p}^${kum.totalCarries} ∥ C(100,${k})`, tag: 'carries', tone: 'blue' },
+          { text: `v${toSub(p)}(C(100, ${k})) = ${kum.totalCarries}`, tag: 'carries', tone: 'green' },
+          {
+            text:
+              kum.totalCarries === 0
+                ? `${p} ∤ C(100, ${k}) (Lucas)`
+                : `${p}${toSup(kum.totalCarries)} ∥ C(100, ${k})`,
+            tag: 'carries',
+            tone: 'blue',
+          },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -138,7 +185,7 @@ export const kummerCarriesProof: ProofModule = {
       const carryOut = kum.carries[pos];
       const carryIn = pos > 0 ? kum.carries[pos - 1] : 0;
 
-      handLabel(ctx, `${p}^${pos}`, cx, grid.gy - 14, { size: compact ? 10 : 13, color: pal.muted });
+      handLabel(ctx, `${p}${toSup(pos)}`, cx, grid.gy - 14, { size: compact ? 10 : 13, color: pal.muted });
 
       if (stepIdx >= 1 && carryIn === 1) {
         const rev = stepIdx === 1 ? clamp(prog * cols - (pos - 1) * 0.7, 0, 1) : 1;
@@ -211,13 +258,14 @@ export const kummerCarriesProof: ProofModule = {
     const sK = kum.digitsK.reduce((a, b) => a + b, 0);
     const sR = kum.digitsRest.reduce((a, b) => a + b, 0);
     const sN = kum.digitsSum.reduce((a, b) => a + b, 0);
+    const pSub = toSub(p);
     const summary: SummaryLine[] = [
       { text: `C(100, ${k}) in base p = ${p}`, color: pal.blue, tag: 'digits' },
-      { text: `S_${p}(${k}) = ${sK},  S_${p}(${100 - k}) = ${sR}`, color: pal.violet, size: 17, tag: 'digits' },
-      { text: `S_${p}(100) = ${sN}`, color: pal.ink, size: 17, tag: 'digits' },
+      { text: `S${pSub}(${k}) = ${sK},  S${pSub}(${100 - k}) = ${sR}`, color: pal.violet, size: 17, tag: 'digits' },
+      { text: `S${pSub}(100) = ${sN}`, color: pal.ink, size: 17, tag: 'digits' },
       { text: `(${sK} + ${sR} − ${sN}) / ${p - 1} = ${kum.totalCarries}`, color: pal.gold, size: 18, divider: true, tag: 'carries' },
       {
-        text: `v_${p}(C(100,${k})) = ${kum.totalCarries} carries`,
+        text: `v${pSub}(C(100, ${k})) = ${kum.totalCarries} carries`,
         color: pal.green,
         divider: true,
         tag: 'carries',

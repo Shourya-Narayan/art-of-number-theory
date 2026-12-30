@@ -72,7 +72,7 @@ export const CH07_BRIDGES: ProofItemData[] = [
           },
           {
             math: 'x = n + f \\; (0 < f < 1) \\implies -x = (-n - 1) + (1 - f) \\implies \\lfloor x \\rfloor + \\lfloor -x \\rfloor = n + (-n - 1) = -1',
-            reason: 'Because $0 < 1 - f < 1$, uniqueness of the split locks $\\lfloor -x \\rfloor = -n - 1$, driving Gauss’s sum (Thm 7.7) and Beatty’s Theorem (Thm 7.10).',
+            reason: 'Because $0 < 1 - f < 1$, uniqueness of the split locks $\\lfloor -x \\rfloor = -n - 1$, so the two floors sum to $-1$; this drives Gauss’s lattice sum (Thm 7.7) and Beatty’s Theorem (Thm 7.10).',
             highlight: true,
           },
         ],
@@ -143,7 +143,7 @@ export const CH07_BRIDGES: ProofItemData[] = [
           },
           {
             math: 'x = k \\implies 1 \\le y \\le \\frac{N}{k} \\implies \\#\\{y \\in \\mathbb{Z}_{>0} : ky \\le N\\} = \\left\\lfloor \\frac{N}{k} \\right\\rfloor \\implies |H_N| = \\sum_{k=1}^{N} \\left\\lfloor \\frac{N}{k} \\right\\rfloor',
-            reason: 'Summing vertical column heights across $k = 1, 2, \\dots, N$ equates $|H_N|$ with the floor sum.',
+            reason: 'For $x > N$, $y \\ge 1$ gives $xy > N$ (empty columns); on each vertical line $x = k$ ($1 \\le k \\le N$), the valid integers are $y = 1, 2, \\dots, \\lfloor N/k \\rfloor$, so summing column heights gives $|H_N| = \\sum_{k=1}^N \\lfloor N/k \\rfloor$.',
             highlight: true,
           },
         ],

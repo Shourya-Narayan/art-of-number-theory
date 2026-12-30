@@ -280,9 +280,9 @@ export const StoryDock = memo(function StoryDock({
             </button>
           ) : (
             <>
-              <h1 className="proof-title">{title}</h1>
+              <h1 className="proof-title" title={title}>{title}</h1>
               {hint && (
-                <span className="hint-pill">
+                <span className="hint-pill" title={hint}>
                   <Sparkles size={11} />
                   <span>{hint}</span>
                 </span>
@@ -448,6 +448,7 @@ export const StoryDock = memo(function StoryDock({
                 type="button"
                 role="tab"
                 aria-selected={isActive}
+                title={s.label}
                 className={`step-pill ${isActive ? 'active' : ''} ${isLast ? 'result' : ''}`}
                 onClick={() => onSelectStep(idx)}
               >

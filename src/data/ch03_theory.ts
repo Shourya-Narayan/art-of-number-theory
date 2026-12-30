@@ -368,7 +368,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '(-42)(-30) = 1260 \\equiv 81, \\qquad 81 \\cdot 25 = 2025 \\equiv 60 \\pmod{131}',
-            reason: 'Check: $1260 = 9(131) + 81$ and $2025 = 15(131) + 60$, yielding remainder $60$.',
+            reason: 'Replace $101 \\equiv -30$ from Step 1 and check $1260 = 9(131) + 81$, $2025 = 15(131) + 60$, yielding remainder $60$.',
             highlight: true,
           },
         ],
@@ -445,7 +445,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '(u - v) \\mid (u^i - v^i) \\quad (\\forall i \\ge 0) \\implies d \\mid \\sum_{i=0}^{k} a_i (u^i - v^i) = P(u) - P(v)',
         ],
-        note: 'By Theorem 2.15(2), $u - v$ divides $u^i - v^i$ for every integer $i \\ge 0$. Since $d \\mid (u - v)$, applying Theorem 1.5(g) to the integer linear combination with coefficients $a_i \\in \\mathbb{Z}$ gives $d \\mid (P(u) - P(v))$.',
+        note: 'By Theorem 2.15(2), $u - v$ divides $u^i - v^i$ for every integer $i \\ge 1$ (and $u^0 - v^0 = 0$ vanishes directly). Since $d \\mid (u - v)$, applying Theorem 1.5(g) to the integer linear combination with coefficients $a_i \\in \\mathbb{Z}$ gives $d \\mid (P(u) - P(v))$.',
         isKeyManipulation: true,
         tag: 'poly-law',
         chips: [{ text: '$d \\mid (u - v) \\Rightarrow d \\mid (P(u) - P(v))$', tone: 'gold', tag: 'poly-law' }],
@@ -482,7 +482,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     id: 'thm-3.8',
     chapter: 3,
     badge: 'Thm 3.8',
-    title: 'Decimal Block Divisibility Criteria (2^k, 5^k, 9, 11, 27, 37, 7, 13, 101)',
+    title: 'Decimal Block Divisibility Criteria (2ᵏ, 5ᵏ, 9, 11, 27, 37, 7, 13, 101)',
     kind: 'Thm',
     stage: 'Thm',
     mode: 'live',
@@ -490,7 +490,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
     source: 'Burton §4.3',
     priority: 'essential',
     page: 104,
-    bookFigure: 'Fig 3.1 · Period-6 Cycle of 10^k (mod 13) & 3-Digit Alternating Block Rule',
+    bookFigure: 'Fig 3.1 · Period-6 Cycle of 10ᵏ (mod 13) & 3-Digit Alternating Block Rule',
     statement:
       'Let $N = \\overline{a_h a_{h-1} \\dots a_0}$ be a positive decimal integer, with digit sum $S(N) = \\sum_{i=0}^h a_i$ and alternating digit sum $S_{\\text{alt}}(N) = \\sum_{i=0}^h (-1)^i a_i$. Let $B_0 = \\overline{a_2 a_1 a_0}, B_1 = \\overline{a_5 a_4 a_3}, \\dots$ be its $3$-digit blocks from right to left (padding leading zeros on the leftmost block), and let $C_0 = \\overline{a_1 a_0}, C_1 = \\overline{a_3 a_2}, \\dots$ be its $2$-digit blocks from right to left. Then: (a) $N \\equiv S(N) \\pmod 9$ and $N \\equiv S(N) \\pmod 3$; (b) $N \\equiv S_{\\text{alt}}(N) \\pmod{11}$; (c) **Rule of $1001 = 7 \\cdot 11 \\cdot 13$**: $N \\equiv B_0 - B_1 + B_2 - B_3 + \\dots \\pmod{1001}$; (d) **Rule of $999 = 27 \\cdot 37$**: $N \\equiv B_0 + B_1 + B_2 + \\dots \\pmod{999}$; (e) **Rules of $101$ and $99$**: $N \\equiv C_0 - C_1 + C_2 - \\dots \\pmod{101}$ and $N \\equiv C_0 + C_1 + C_2 + \\dots \\pmod{99}$; (f) **Powers of $2$ and $5$**: For $m \\in \\{2^k, 5^k\\}$, $m \\mid N$ iff $m$ divides the integer formed by the last $k$ digits of $N$.',
     keyIdea:
@@ -577,6 +577,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Worked check on N = 123,456,789 modulo 7, 13, and 37',
+        whyMove: 'Apply both base-$1000$ block rules to $N = 123{,}456{,}789$ to read off its remainders modulo $7, 13,$ and $37$ without long division.',
         lines: [
           {
             math: 'B_0 = 789,\\; B_1 = 456,\\; B_2 = 123 \\implies N \\equiv 789 - 456 + 123 = 456 \\pmod{1001}',
@@ -637,7 +638,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'm_i + n_i + \\varepsilon_{i-1} = d_i + b \\varepsilon_i \\quad (\\varepsilon_{-1} = 0,\\; \\varepsilon_i \\in \\{0, 1\\})',
-            reason: 'Since $m_i + n_i + \\varepsilon_{i-1} \\le 2(b - 1) + 1 = 2b - 1 < 2b$, each outgoing carry $\\varepsilon_i$ is $0$ or $1$.',
+            reason: 'Since $m_i + n_i + \\varepsilon_{i-1} \\le 2(b - 1) + 1 = 2b - 1 < 2b$, each outgoing carry satisfies $\\varepsilon_i \\in \\{0, 1\\}$ and vanishes above the top digit of $m + n$.',
           },
           {
             math: '\\sum_{i \\ge 0} (m_i + n_i) + \\sum_{i \\ge 0} \\varepsilon_i = \\sum_{i \\ge 0} d_i + b\\sum_{i \\ge 0} \\varepsilon_i \\implies S_b(m + n) = S_b(m) + S_b(n) - (b - 1)c_b(m, n)',
@@ -656,14 +657,15 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Congruence (a), subadditivity, and zero-carry equality',
+        whyMove: 'Specialize Theorem 3.7(b) to $b - 1$ for part (a), then read off subadditivity and its equality condition directly from Step 1’s carry identity.',
         lines: [
           {
             math: 'n \\equiv S_b(n) \\pmod{b - 1} \\qquad (\\forall\\, n \\in \\mathbb{Z}_{\\ge 0})',
-            reason: 'Direct specialization of Thm 3.7(b) for the divisor $b - 1$ (and $0 \\equiv S_b(0) = 0$ covers $n = 0$).',
+            reason: 'Direct specialization of Theorem 3.7(b) for divisor $b - 1$ (and $0 \\equiv S_b(0) = 0$ covers $n = 0$).',
           },
           {
             math: 'c_b(m, n) \\ge 0,\\; b - 1 > 0 \\implies S_b(m + n) \\le S_b(m) + S_b(n) \\quad (\\text{eq.} \\iff c_b(m, n) = 0)',
-            reason: 'Because every carry is nonnegative, equality holds if and only if $\\varepsilon_i = 0$ in every column.',
+            reason: 'In Step 1’s identity $S_b(m + n) = S_b(m) + S_b(n) - (b - 1)c_b(m, n)$, every carry is nonnegative, so equality holds if and only if $\\varepsilon_i = 0$ in every column.',
             highlight: true,
           },
         ],
@@ -740,7 +742,7 @@ export const CH03_THEORY_ITEMS: ProofItemData[] = [
             lines: [
               {
                 math: 'x = (\\dots d_t \\underbrace{(b - 1)\\cdots(b - 1)}_{t})_b \\; (d_t < b - 1) \\implies x + 1 = (\\dots (d_t + 1)\\underbrace{0\\cdots 0}_{t})_b',
-                reason: 'Adding $1$ rolls all $t$ trailing $(b - 1)$ digits over to $0$ and stops when $d_t$ increments to $d_t + 1 < b$.',
+                reason: 'Adding $1$ rolls all $t$ trailing $(b - 1)$ digits over to $0$ and stops when $d_t$ increments to $d_t + 1 < b$ (padding a leading $d_t = 0$ if every digit of $x$ equals $b - 1$).',
               },
               {
                 math: 'S_b(x + 1) = S_b(x) + 1 - (b - 1)t \\le S_b(x) + 1',

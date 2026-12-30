@@ -12,17 +12,58 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 // Ch. 5: WE 5.18 (Fig 5.5): Euler Power Tower mod 100
 // =========================================================================
+const SUP_MAP: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+};
+
+const SUB_MAP: Record<string, string> = {
+  '0': '₀',
+  '1': '₁',
+  '2': '₂',
+  '3': '₃',
+  '4': '₄',
+  '5': '₅',
+  '6': '₆',
+  '7': '₇',
+  '8': '₈',
+  '9': '₉',
+};
+
+function toSup(val: number | string): string {
+  return String(val)
+    .split('')
+    .map((ch) => SUP_MAP[ch] ?? ch)
+    .join('');
+}
+
+function toSub(val: number | string): string {
+  return String(val)
+    .split('')
+    .map((ch) => SUB_MAP[ch] ?? ch)
+    .join('');
+}
+
 interface TowerPreset {
   bases: number[];
   modN: number;
+  expr: string;
   label: string;
 }
 
 const TOWER_PRESETS: TowerPreset[] = [
-  { bases: [7, 7, 7, 7], modN: 100, label: '7^(7^(7^7)) mod 100' },
-  { bases: [3, 3, 3, 3], modN: 100, label: '3^(3^(3^3)) mod 100' },
-  { bases: [7, 7, 7], modN: 100, label: '7^(7^7) mod 100' },
-  { bases: [2, 3, 4], modN: 25, label: '2^(3^4) mod 25' },
+  { bases: [7, 7, 7, 7], modN: 100, expr: '7↑(7↑7⁷)', label: '7↑(7↑7⁷) mod 100' },
+  { bases: [3, 3, 3, 3], modN: 100, expr: '3↑(3↑3³)', label: '3↑(3↑3³) mod 100' },
+  { bases: [7, 7, 7], modN: 100, expr: '7↑(7⁷)', label: '7↑(7⁷) mod 100' },
+  { bases: [2, 3, 4], modN: 25, expr: '2↑(3⁴)', label: '2↑(3⁴) mod 25' },
 ];
 
 export const eulerPowerTowerProof: ProofModule = {
@@ -85,13 +126,13 @@ export const eulerPowerTowerProof: ProofModule = {
       layout,
       TOWER_PRESETS.map((item, idx) => ({
         id: `tower-preset-${idx}`,
-        label: item.label.replace(' mod ', ' % '),
+        label: item.label,
         active: idx === pIdx,
         tone: 'violet' as const,
         onClick: () => setParam?.(idx),
       })),
       registerRegion,
-      { pillW: 130, gap: 8, fontSize: 11, seedBase: 29010 }
+      { pillW: 132, gap: 8, fontSize: 11.5, seedBase: 29010 }
     );
 
     const tiers = tower.tiers;
@@ -108,11 +149,11 @@ export const eulerPowerTowerProof: ProofModule = {
     const rowStep = boxH + 18;
     const boxW = stage.w;
 
-    handLabel(ctx, '↓ Modulus Ladder (d | λ | φ)', layout.leftX + 88, topY - 14, {
+    handLabel(ctx, '↑ Modulus Ladder (d | λ | φ)', layout.leftX + 88, topY - 14, {
       size: 13,
       color: pal.gold,
     });
-    handLabel(ctx, '↑ Lift Result', cx + boxW / 2 + 12, topY - 14, {
+    handLabel(ctx, '↓ Collapse Result', cx + boxW / 2 + 12, topY - 14, {
       size: 13,
       color: pal.green,
       align: 'left',
@@ -122,7 +163,9 @@ export const eulerPowerTowerProof: ProofModule = {
       const y = topY + (nTiers - 1 - i) * rowStep; // Top of diagram = top exponent, bottom = base mod n
       const active = stepIdx === 0 ? i === 0 : stepIdx === 1 ? i >= 1 : true;
       const isBase = i === 0;
-      const col = isBase ? pal.green : i === nTiers - 1 ? pal.violet : pal.blue;
+      const isTop = i === nTiers - 1;
+      const nextMod = i + 1 < nTiers ? tiers[i + 1].modulus : 0;
+      const col = isBase ? pal.green : isTop ? pal.violet : pal.blue;
       const fill = isBase && stepIdx === 2 ? pal.greenSoft : pal.cardBg;
 
       roughRoundRect(ctx, cx - boxW / 2, y, boxW, boxH, 9, {
@@ -135,10 +178,12 @@ export const eulerPowerTowerProof: ProofModule = {
       });
 
       const title = isBase
-        ? `Tier 0 (Base): ${tier.base}^E₀ mod ${tier.modulus}`
-        : i === nTiers - 1
-          ? `Top Leaf: ${tier.base} mod ${tier.modulus}`
-          : `Tier ${i}: ${tier.base}^E${i} mod ${tier.modulus}`;
+        ? `Tier 0 (Base): ${tier.base}↑E₀ mod ${tier.modulus}`
+        : isTop
+          ? tier.modulus === 1
+            ? `Top Leaf: E${toSub(i - 1)} = ${tier.base} (mod 1)`
+            : `Top Leaf: ${tier.base} mod ${tier.modulus}`
+          : `Tier ${i}: ${tier.base}↑E${toSub(i)} mod ${tier.modulus}`;
 
       handLabel(ctx, title, cx - boxW / 2 + 14, y + 18, {
         size: 14,
@@ -148,22 +193,32 @@ export const eulerPowerTowerProof: ProofModule = {
       });
 
       const sub = isBase
-        ? `ord=${tier.exactOrder}, φ=${tier.phi}, λ=${tier.lambda}`
-        : i === nTiers - 1
-          ? `≡ ${tier.result} (mod ${tier.modulus})`
-          : `E${i} ≡ ${tier.expValueModModulus} → res ≡ ${tier.result} (mod ${tier.modulus})`;
+        ? `ord = ${tier.exactOrder}, φ = ${tier.phi}, λ = ${tier.lambda}`
+        : isTop
+          ? tier.modulus === 1
+            ? `E${toSub(i - 1)} ≥ 1 (any exponent works: ord = 1)`
+            : `≡ ${tier.result} (mod ${tier.modulus})`
+          : nextMod === 1
+            ? `gcd(${tier.base}, ${tier.modulus}) = 1, ord = 1 → res ≡ ${tier.result} (mod ${tier.modulus})`
+            : tier.expValueModModulus === 0
+              ? `E${toSub(i)} ≡ 0 (mod ${nextMod}), ord = ${tier.exactOrder} → res ≡ ${tier.result}`
+              : `E${toSub(i)} ≡ ${tier.expValueModModulus} (mod ${nextMod}) → ${tier.base}${toSup(tier.expValueModModulus)} ≡ ${tier.result} (mod ${tier.modulus})`;
 
       handLabel(ctx, sub, cx - boxW / 2 + 14, y + 38, {
-        size: 13,
+        size: 12.5,
         color: pal.ink,
         align: 'left',
         alpha: active ? 1 : 0.45,
       });
 
-      // Right-hand lifted result pill on step 2
-      if (stepIdx >= 1 || i === nTiers - 1) {
+      // Right-hand lifted result pill on step 1+
+      if (stepIdx >= 1 || isTop) {
         const resAlpha = stepIdx === 2 ? prog : 0.85;
-        handLabel(ctx, `≡ ${tier.result} (mod ${tier.modulus})`, cx + boxW / 2 + 12, y + boxH / 2, {
+        const rightText =
+          isTop && tier.modulus === 1
+            ? `E${toSub(i - 1)} = ${tier.base} ≥ 1`
+            : `≡ ${tier.result} (mod ${tier.modulus})`;
+        handLabel(ctx, rightText, cx + boxW / 2 + 12, y + boxH / 2, {
           size: 14,
           color: isBase && stepIdx === 2 ? pal.green : col,
           align: 'left',
@@ -196,13 +251,15 @@ export const eulerPowerTowerProof: ProofModule = {
 
     // Bottom final verdict + trap reminder
     const botY = topY + nTiers * rowStep - 4;
-    handLabel(
-      ctx,
-      `${pr.label} ≡ ${tower.finalValue} (mod ${pr.modN}) ✓  (Exponents reduce mod ord/φ, NEVER mod ${pr.modN}!)`,
-      cx,
-      Math.min(layout.safeBot - 12, botY + 12),
-      { size: 15, color: pal.green, halo: pal.halo }
-    );
+    if (stepIdx >= 2) {
+      handLabel(
+        ctx,
+        `${pr.expr} ≡ ${tower.finalValue} (mod ${pr.modN}) ✓  (Exponents reduce mod ord/φ, not mod ${pr.modN})`,
+        cx,
+        Math.min(layout.safeBot - 12, botY + 12),
+        { size: 15, color: pal.green, halo: pal.halo, alpha: prog }
+      );
+    }
 
     const t0 = tiers[0];
     const summary: SummaryLine[] = [
@@ -228,7 +285,7 @@ export const eulerPowerTowerProof: ProofModule = {
         tag: 'exp',
       },
       {
-        text: `${t0.base}^${t0.expValueModModulus} ≡ ${tower.finalValue} (mod ${pr.modN}) ✓`,
+        text: `${t0.base}${toSup(t0.expValueModModulus)} ≡ ${tower.finalValue} (mod ${pr.modN}) ✓`,
         color: pal.green,
         size: 19,
         divider: true,

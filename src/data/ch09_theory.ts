@@ -413,11 +413,11 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\bigl\\{1, a, a^2, \\dots, a^{d-1}\\bigr\\} \\subseteq \\bigl\\{x \\in \\mathbb{F}_p : x^d \\equiv 1 \\pmod{p}\\bigr\\}, \\qquad \\#\\text{roots} \\stackrel{\\text{Lem 9.7}}{\\le} d',
-            reason: 'All $d$ powers of $a$ are distinct (Thm 9.2(2)) and satisfy $x^d \\equiv 1 \\pmod{p}$, saturating Lagrange’s upper bound of $d$ roots.',
+            reason: 'All $d$ powers of $a$ are distinct (Thm 9.2(2)) and satisfy $x^d \\equiv 1 \\pmod{p}$, saturating Lagrange’s upper bound of at most $d$ roots (Lemma 9.7).',
           },
           {
             math: '\\operatorname{ord}_p(a^k) = \\frac{d}{\\gcd(k, d)} = d \\iff \\gcd(k, d) = 1 \\implies \\psi(d) = \\varphi(d) \\;\\; \\bigl(\\text{hence } \\psi(d) \\le \\varphi(d)\\bigr)',
-            reason: 'Every order-$d$ element must lie in $\\{1, a, \\dots, a^{d-1}\\}$, and Theorem 9.2(3) selects the $\\varphi(d)$ exponents coprime to $d$.',
+            reason: 'Every order-$d$ element must lie in $\\{1, a, \\dots, a^{d-1}\\}$, and Theorem 9.2(3) selects the $\\varphi(d)$ exponents coprime to $d$, giving $\\psi(d) = \\varphi(d)$ whenever $\\psi(d) \\ge 1$ and hence $\\psi(d) \\le \\varphi(d)$ in all cases.',
             highlight: true,
           },
         ],
@@ -635,7 +635,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Solvable $\\iff d \\mid \\operatorname{ind}_g a$ ($d$ roots)', tone: 'green', tag: 'idx-lin-sol' }],
       },
       {
-        label: '3. Eliminate the Primitive Root to Get a^(φ(n)/d) ≡ 1 (mod n)',
+        label: '3. Eliminate the Primitive Root for a Direct Power Test',
         math: [
           'd \\mid \\operatorname{ind}_g a \\iff \\varphi(n) \\mid (\\operatorname{ind}_g a)\\cdot\\frac{\\varphi(n)}{d} \\iff g^{(\\operatorname{ind}_g a)\\,\\varphi(n)/d} \\equiv 1 \\pmod{n} \\iff a^{\\varphi(n)/d} \\equiv 1 \\pmod{n}',
         ],
@@ -727,12 +727,12 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
       'Write $a \\equiv g^k \\pmod{p}$ via a primitive root $g$ (Thm 9.8): $a$ is a square if and only if $k$ is even, which is equivalent to $a^{(p-1)/2} \\equiv 1 \\pmod{p}$, establishing even bisection and complete multiplicativity together.',
     steps: [
       {
-        label: '1. Express a ≡ gᵏ (mod p): QR ⇔ k is even ⇔ a^((p−1)/2) ≡ 1',
+        label: '1. Express a ≡ gᵏ (mod p): QR ⇔ k even ⇔ half-power ≡ 1',
         whyMove: 'Represent any nonzero residue $a \\equiv g^k \\pmod{p}$ via a primitive root $g$ (Thm 9.8) so being a square becomes parity of the index $k$, which $a^{(p-1)/2} \\bmod p$ detects.',
         lines: [
           {
             math: 'p \\mid a \\implies \\left(\\frac{a}{p}\\right) = 0 \\equiv a^{(p-1)/2} \\pmod{p}; \\qquad p \\nmid a \\implies a \\equiv g^k \\pmod{p} \\; (0 \\le k \\le p - 2)',
-            reason: 'The $p \\mid a$ case is immediate; for $p \\nmid a$, a primitive root $g$ assigns a unique index $k$ modulo $p - 1$.',
+            reason: 'When $p \\mid a$, both sides equal $0 \\pmod{p}$ since $(p - 1)/2 \\ge 1$ for odd prime $p$; for $p \\nmid a$, a primitive root $g$ assigns a unique index $k$ modulo $p - 1$.',
           },
           {
             math: 'a \\equiv x^2 = g^{2j} \\pmod{p} \\iff 2j \\equiv k \\pmod{p - 1} \\iff 2 \\mid k \\qquad (\\text{since } 2 \\mid (p - 1))',
@@ -751,7 +751,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$a$ is QR $\\iff 2 \\mid \\operatorname{ind}_g a$', tone: 'blue', tag: 'euler' }],
       },
       {
-        label: '2. Even bisection and the QNR case a^((p−1)/2) ≡ −1',
+        label: '2. Even bisection and the QNR half-power ≡ −1 case',
         whyMove: 'Count even versus odd exponents in $\\{0, 1, \\dots, p - 2\\}$ for even bisection, then factor Fermat’s identity $a^{p-1} - 1 \\equiv 0 \\pmod{p}$ to force every non-residue onto $-1$.',
         lines: [
           {
@@ -779,7 +779,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'a \\equiv b \\pmod{p} \\implies \\left(\\frac{a}{p}\\right) = \\left(\\frac{b}{p}\\right); \\qquad p \\nmid a \\implies \\left(\\frac{a^2}{p}\\right) = +1',
-            reason: 'Definition 9.11 depends only on $a \\bmod p$, and $x = a$ solves $x^2 \\equiv a^2 \\pmod{p}$ whenever $p \\nmid a$.',
+            reason: 'Whenever $a \\equiv b \\pmod{p}$, both $p \\mid a$ and solvability of $x^2 \\equiv a \\pmod{p}$ are preserved (Def 9.11); for $p \\nmid a$, taking $x = a$ solves $x^2 \\equiv a^2 \\pmod{p}$.',
           },
           {
             math: '\\left(\\frac{ab}{p}\\right) \\equiv (ab)^{(p-1)/2} = a^{(p-1)/2} b^{(p-1)/2} \\equiv \\left(\\frac{a}{p}\\right)\\left(\\frac{b}{p}\\right) \\pmod{p}',
@@ -787,7 +787,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\left(\\frac{ab}{p}\\right),\\; \\left(\\frac{a}{p}\\right)\\left(\\frac{b}{p}\\right) \\in \\{-1, 0, +1\\},\\; p \\ge 3 \\implies \\left(\\frac{ab}{p}\\right) = \\left(\\frac{a}{p}\\right)\\left(\\frac{b}{p}\\right) \\implies \\left(\\frac{-a}{p}\\right) = \\left(\\frac{-1}{p}\\right)\\left(\\frac{a}{p}\\right)',
-            reason: 'Two elements of $\\{-1, 0, +1\\}$ congruent modulo $p \\ge 3$ must be equal, proving complete multiplicativity and Fig 9.2 mirror symmetry.',
+            reason: 'Two elements of $\\{-1, 0, +1\\}$ congruent modulo odd prime $p \\ge 3$ ($p \\nmid 2$) must be equal, proving complete multiplicativity and Fig 9.2 mirror symmetry via $\\left(\\frac{-a}{p}\\right) = \\left(\\frac{-1}{p}\\right)\\left(\\frac{a}{p}\\right)$.',
             highlight: true,
           },
         ],
@@ -919,11 +919,11 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'r_{j_1} = r_{j_2} \\;\\lor\\; p - r_{j_1} = p - r_{j_2} \\implies (j_1 - j_2)a \\equiv 0 \\pmod{p} \\;\\; \\bigl(\\bot \\text{ since } 0 < |j_1 - j_2| < m < p\\bigr)',
-            reason: 'Because $p \\nmid a$, distinct multiples $j_1 a$ and $j_2 a$ ($1 \\le j_1, j_2 \\le m$) cannot leave the same remainder modulo $p$.',
+            reason: 'Because $p \\nmid a$ and $0 < |j_1 - j_2| < m < p$, distinct multiples $j_1 a$ and $j_2 a$ ($1 \\le j_1, j_2 \\le m$) cannot share a remainder, ruling out collisions within either half.',
           },
           {
             math: 'u = p - v \\implies r_{j_1} + r_{j_2} = p \\implies (j_1 + j_2)a \\equiv 0 \\pmod{p} \\;\\; \\bigl(\\bot \\text{ since } 2 \\le j_1 + j_2 \\le 2m = p - 1\\bigr)',
-            reason: 'No lower residue $u = r_{j_1}$ can collide with a reflected upper residue $p - v = p - r_{j_2}$ because $p \\nmid (j_1 + j_2)$ for $1 \\le j_1, j_2 \\le (p - 1)/2$.',
+            reason: 'No lower residue $u = r_{j_1}$ can collide with a reflected upper residue $p - v = p - r_{j_2}$ because $2 \\le j_1 + j_2 \\le p - 1$ prevents $p \\mid (j_1 + j_2)$.',
           },
           {
             math: '\\{u : u < p/2\\} \\cup \\{p - v : v > p/2\\} = \\{1, 2, \\dots, m\\}',
@@ -951,7 +951,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\left(\\frac{a}{p}\\right) \\stackrel{\\text{Thm 9.12}}{\\equiv} a^{(p-1)/2} \\equiv (-1)^n \\pmod{p} \\implies \\left(\\frac{a}{p}\\right) = (-1)^n',
-            reason: 'Both sides lie in $\\{\\pm 1\\}$ and $p \\ge 3$ does not divide $2$, forcing exact equality.',
+            reason: 'Comparing with Euler’s Criterion (Theorem 9.12(1)), both sides lie in $\\{\\pm 1\\}$ and odd prime $p \\ge 3$ does not divide $2$, forcing exact equality.',
             highlight: true,
           },
         ],
@@ -1053,11 +1053,11 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\sum_{x=1}^{(p-1)/2} x = \\sum_{r_x < p/2} r_x + \\sum_{r_x > p/2} (p - r_x) = np + \\sum_{r_x < p/2} r_x - \\sum_{r_x > p/2} r_x',
-            reason: 'By Gauss’s Lemma (Lem 9.13), folding the $n$ overshoots $r_x > p/2$ via $p - r_x$ permutes $\\{1, \\dots, (p - 1)/2\\}$, so their sum equals $\\sum_{x=1}^{(p-1)/2} x$.',
+            reason: 'By Gauss’s Lemma (Lemma 9.13), folding the $n$ overshoots $r_x > p/2$ via $p - r_x$ permutes $\\{1, \\dots, (p - 1)/2\\}$, so their sum equals $\\sum_{x=1}^{(p-1)/2} x$.',
           },
           {
             math: '(q - 1)\\sum_{x=1}^{(p-1)/2} x = p\\,S(q, p) - np + 2\\sum_{r_x > p/2} r_x \\implies n \\equiv S(q, p) = \\sum_{x=1}^{(p-1)/2} \\left\\lfloor \\frac{qx}{p} \\right\\rfloor \\pmod{2}',
-            reason: 'Subtracting cancels the lower-half sum; since $p$ and $q$ are odd, $2 \\mid (q - 1)$ and $p \\equiv 1 \\pmod{2}$, yielding Eisenstein’s Parity Lemma.',
+            reason: 'Subtracting cancels the lower-half sum; since $p$ and $q$ are odd, $2 \\mid (q - 1)$ and $p \\equiv 1 \\pmod{2}$, yielding Eisenstein’s Parity Lemma, which we next interpret on the lattice $R = \\{1, \\dots, \\frac{p-1}{2}\\} \\times \\{1, \\dots, \\frac{q-1}{2}\\}$ of size $|R| = \\frac{p-1}{2}\\cdot\\frac{q-1}{2}$.',
             highlight: true,
           },
         ],
@@ -1080,7 +1080,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'R := \\left\\{1, \\dots, \\frac{p-1}{2}\\right\\} \\times \\left\\{1, \\dots, \\frac{q-1}{2}\\right\\}, \\qquad qx = py \\;\\land\\; \\gcd(p, q) = 1 \\implies p \\mid x \\;\\; (\\bot)',
-            reason: 'Because $1 \\le x \\le (p - 1)/2 < p$, Euclid’s Lemma prevents any point $(x, y) \\in R$ from lying on the diagonal $qx = py$.',
+            reason: 'Since distinct primes satisfy $\\gcd(p, q) = 1$ and $1 \\le x \\le (p - 1)/2 < p$, Euclid’s Lemma keeps every point of $R$ off the diagonal $y = \\frac{q}{p}x$, splitting $R$ into two disjoint triangles.',
             highlight: true,
           },
         ],
@@ -1441,7 +1441,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$e \\ge 3$: exactly $4$ roots mod $2^e$', tone: 'violet', tag: 'pow2-count' }],
       },
       {
-        label: '4. Assemble General Composite Moduli via CRT to Get 2^(r + δ) Solutions',
+        label: '4. Assemble General Composite Moduli via CRT (Exact Root Count)',
         math: [
           '\\#\\text{solutions mod } n = (\\#\\text{mod } 2^e)\\prod_{i=1}^r (\\#\\text{mod } p_i^{k_i}) = 2^{\\delta} \\cdot 2^r = 2^{r + \\delta}, \\qquad \\delta = \\begin{cases} 0 & e \\le 1, \\\\ 1 & e = 2, \\\\ 2 & e \\ge 3 \\end{cases}',
         ],
@@ -1501,7 +1501,7 @@ export const CH09_THEORY_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\sum_{x=0}^{p-1} (\\frac{x^2 + c}{p}) = -1$ ($p \\nmid c$)', tone: 'green', tag: 'char-quad' }],
       },
       {
-        label: '3. Count Circle Points x² + y² ≡ a (mod p): p − (−1)^((p−1)/2)',
+        label: '3. Count Circle Points x² + y² ≡ a (mod p): p − (−1/p)',
         math: [
           'N = \\sum_{x=0}^{p-1} \\left(1 + \\left(\\frac{a - x^2}{p}\\right)\\right) = p + \\left(\\frac{-1}{p}\\right)\\sum_{x=0}^{p-1} \\left(\\frac{x^2 - a}{p}\\right) = p - \\left(\\frac{-1}{p}\\right) = p - (-1)^{(p-1)/2}',
         ],

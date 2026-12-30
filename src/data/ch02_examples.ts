@@ -263,7 +263,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '331:\\; \\lfloor\\sqrt{331}\\rfloor = 18 \\; (p \\le 17); \\quad 331 = 7(47) + 2 = 11(30) + 1 = 13(25) + 6 = 17(19) + 8',
-            reason: 'Checking $7, 11, 13, 17$ certifies $331$ prime (Thm 2.4).',
+            reason: 'Digits rule out $2, 3, 5$; checking $7, 11, 13, 17$ certifies $331$ prime (Thm 2.4).',
           },
           {
             math: '27{,}000{,}001 = 7 \\cdot 43 \\cdot 271 \\cdot 331',
@@ -293,7 +293,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     id: 'we-2.19',
     chapter: 2,
     badge: 'WE 2.19',
-    title: 'Russia 1995 / Titu Intro #9: Revisit of Worked Example 1.23 via SFFT and v_p',
+    title: 'Russia 1995 / Titu Intro #9: Revisit of Worked Example 1.23 via SFFT and vₚ',
     kind: 'WE',
     stage: 'Ex',
     mode: 'algebraic',
@@ -850,7 +850,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: 'Alt (Part a): Lowest-terms proof via Euclid\'s Lemma',
-        summary: 'Applies Euclid\'s Lemma directly to r^k = a s^k with gcd(r, s) = 1 without invoking valuations.',
+        summary: 'Applies Euclid\'s Lemma directly to $r^k = a s^k$ with $\\gcd(r, s) = 1$ without invoking valuations.',
         steps: [
           {
             label: '1. Write the fraction in lowest terms',
@@ -1286,7 +1286,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '(-1, -17) \\text{ fails } 2y - 3 \\ge -1; \\qquad (-17, -1) \\text{ fails } 2x - 5 \\ge -3',
-            reason: 'Both negative factor pairs of $17$ are eliminated, leaving only $(1, 17)$ and $(17, 1)$.',
+            reason: 'Since $17$ is prime, its only integer factor pairs are $(1, 17), (17, 1), (-1, -17), (-17, -1)$; both negative pairs are eliminated, leaving only $(1, 17)$ and $(17, 1)$.',
             highlight: true,
           },
         ],
@@ -1304,7 +1304,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '(2x - 5, 2y - 3) = (17, 1) \\implies (2x, 2y) = (22, 4) \\implies (x, y) = (11, 2)',
-            reason: 'Check: $2(11)(2) - 3(11) - 5(2) = 44 - 33 - 10 = 1$.',
+            reason: 'Check: $2(11)(2) - 3(11) - 5(2) = 44 - 33 - 10 = 1$, giving the exact two positive integer solutions $(3, 10)$ and $(11, 2)$.',
             highlight: true,
           },
         ],
@@ -1380,7 +1380,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '0 < x_1 < x_2 \\le \\sqrt{210} \\implies \\left(x_1 + \\frac{210}{x_1}\\right) - \\left(x_2 + \\frac{210}{x_2}\\right) = (x_2 - x_1)\\left(\\frac{210}{x_1 x_2} - 1\\right) > 0',
-            reason: 'Because $x_1 x_2 < 210$, the sum $x + 210/x$ shrinks strictly as $x$ approaches $\\sqrt{210} \\approx 14.49$.',
+            reason: 'Assuming WLOG $x \\le y$ (so $x \\le \\sqrt{210}$), $x_1 x_2 < 210$ ensures $x + 210/x$ shrinks strictly as $x$ approaches $\\sqrt{210} \\approx 14.49$.',
             highlight: true,
           },
         ],
@@ -1465,7 +1465,7 @@ export const CH02_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\sqrt{pq} = \\frac{u}{v} \\; (u, v \\in \\mathbb{Z}_{>0}) \\implies pqv^2 = u^2',
-            reason: 'Square both sides and clear $v^2$ to reach an equation of positive integers.',
+            reason: 'Since $\\sqrt{pq} > 0$, write $\\sqrt{pq} = u/v$ with $u, v \\in \\mathbb{Z}_{>0}$, then square and clear $v^2$ to reach an equation of positive integers.',
           },
           {
             math: 'p \\neq q \\text{ prime} \\implies v_p(pq) = 1 \\implies v_p(pqv^2) = 1 + 2v_p(v) = 2v_p(u) = v_p(u^2)',

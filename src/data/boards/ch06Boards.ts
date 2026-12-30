@@ -78,12 +78,12 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         pillTone: 'green',
       },
       interactiveCheck: {
-        promptText: 'For $n = 24$, the positive divisors are $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. Compute the aliquot sum $s(24) = \\sigma(24) - 24$ (sum of proper positive divisors):',
-        inputPrefix: '$s(24) =$',
-        acceptedAnswers: ['36'],
-        correctFeedback: 'Correct: $1 + 2 + 3 + 4 + 6 + 8 + 12 = 36$, matching $\\sigma(24) - 24 = 60 - 24 = 36$.',
-        wrongFeedback: 'Add only the proper positive divisors $\\{1, 2, 3, 4, 6, 8, 12\\}$, excluding $24$ itself.',
-        revealAnswer: 'Answer: $36$. Since $\\sigma(24) = 1 + 2 + 3 + 4 + 6 + 8 + 12 + 24 = 60$, subtracting $24$ leaves $s(24) = 36$.',
+        promptText: 'For $n = 20$, the positive divisors are $\\{1, 2, 4, 5, 10, 20\\}$. Compute the aliquot sum $s(20) = \\sigma(20) - 20$ (sum of proper positive divisors):',
+        inputPrefix: '$s(20) =$',
+        acceptedAnswers: ['22'],
+        correctFeedback: 'Correct: $1 + 2 + 4 + 5 + 10 = 22$, matching $\\sigma(20) - 20 = 42 - 20 = 22$.',
+        wrongFeedback: 'Add only the proper positive divisors $\\{1, 2, 4, 5, 10\\}$, excluding $20$ itself.',
+        revealAnswer: 'Answer: $22$. Since $\\sigma(20) = 1 + 2 + 4 + 5 + 10 + 20 = 42$, subtracting $20$ leaves $s(20) = 22$.',
       },
     },
     proof: {
@@ -503,12 +503,12 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         pillTone: 'green',
       },
       interactiveCheck: {
-        promptText: 'Compute the excess $\\sigma(18) - 2(18)$ to verify that $18 = 2 \\cdot 3^2$ is abundant:',
-        inputPrefix: '$\\sigma(18) - 36 =$',
-        acceptedAnswers: ['3'],
-        correctFeedback: 'Correct: $\\sigma(18) = (1 + 2)(1 + 3 + 9) = 3 \\cdot 13 = 39$, exceeding $2(18) = 36$ by $3$.',
-        wrongFeedback: 'Use Theorem 6.2 on $18 = 2^1 \\cdot 3^2$ to get $\\sigma(18) = 3 \\cdot 13 = 39$, then subtract $36$.',
-        revealAnswer: 'Answer: $3$. Since $\\sigma(18) = 3 \\cdot 13 = 39$ and $2(18) = 36$, we get $\\sigma(18) - 36 = 3 > 0$, confirming $18$ is abundant.',
+        promptText: 'Compute the excess $\\sigma(20) - 2(20)$ to verify that $20 = 2^2 \\cdot 5$ is abundant:',
+        inputPrefix: '$\\sigma(20) - 40 =$',
+        acceptedAnswers: ['2'],
+        correctFeedback: 'Correct: $\\sigma(20) = (1 + 2 + 4)(1 + 5) = 7 \\cdot 6 = 42$, exceeding $2(20) = 40$ by $2$.',
+        wrongFeedback: 'Use Theorem 6.2 on $20 = 2^2 \\cdot 5^1$ to get $\\sigma(20) = 7 \\cdot 6 = 42$, then subtract $40$.',
+        revealAnswer: 'Answer: $2$. Since $\\sigma(20) = 7 \\cdot 6 = 42$ and $2(20) = 40$, we get $\\sigma(20) - 40 = 2 > 0$, confirming $20$ is abundant.',
       },
     },
     proof: {
@@ -779,12 +779,12 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         pillTone: 'green',
       },
       interactiveCheck: {
-        promptText: 'Compute $\\gcd(2^{20} - 1,\\; 2^{35} - 1)$ without expanding either number:',
+        promptText: 'Compute $\\gcd(2^{16} - 1,\\; 2^{28} - 1)$ without expanding either number:',
         inputPrefix: '$\\gcd =$',
-        acceptedAnswers: ['31'],
-        correctFeedback: 'Correct: $\\gcd(20, 35) = 5$, so Lemma 6.6(2) gives $\\gcd(M_{20}, M_{35}) = M_5 = 2^5 - 1 = 31$.',
-        wrongFeedback: 'Apply Lemma 6.6(2): compute $d = \\gcd(20, 35)$, then evaluate $2^d - 1$.',
-        revealAnswer: 'Answer: $31$. Since $\\gcd(20, 35) = 5$, we have $\\gcd(2^{20} - 1, 2^{35} - 1) = 2^5 - 1 = 31$.',
+        acceptedAnswers: ['15'],
+        correctFeedback: 'Correct: $\\gcd(16, 28) = 4$, so Lemma 6.6(2) gives $\\gcd(M_{16}, M_{28}) = M_4 = 2^4 - 1 = 15$.',
+        wrongFeedback: 'Apply Lemma 6.6(2): compute $d = \\gcd(16, 28)$, then evaluate $2^d - 1$.',
+        revealAnswer: 'Answer: $15$. Since $\\gcd(16, 28) = 4$, we have $\\gcd(2^{16} - 1, 2^{28} - 1) = 2^4 - 1 = 15$.',
       },
     },
     proof: {
@@ -2044,8 +2044,12 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Multiplying any solution by the four units $\\{\\pm 1, \\pm i\\}$ groups solutions into exact orbits of size $4$ for every $n \\ge 1$, making $r_2(n)/4$ multiplicative by UFD splitting.',
             },
             {
-              math: '2 = -i(1 + i)^2 \\implies \\text{unique ideal } (1 + i)^e \\; (1\\text{ choice}); \\qquad p = \\pi\\bar{\\pi} \\; (p \\equiv 1 \\pmod{4}) \\implies (\\pi^e), (\\pi^{e-1}\\bar{\\pi}), \\dots, (\\bar{\\pi}^e) \\; (e + 1\\text{ choices})',
-              reason: 'Because $p \\equiv 1 \\pmod{4}$ splits into non-associate conjugate primes $\\pi, \\bar{\\pi}$ of norm $p$, distributing the exponent $e$ between $\\pi$ and $\\bar{\\pi}$ gives $e + 1$ distinct ideals.',
+              math: '2 = -i(1 + i)^2 \\implies \\text{unique ideal } (1 + i)^e \\; (1\\text{ choice})',
+              reason: 'The prime $2$ ramifies as a unit times $(1 + i)^2$, yielding a single norm-$2^e$ ideal.',
+            },
+            {
+              math: 'p = \\pi\\bar{\\pi} \\; (p \\equiv 1 \\pmod{4}) \\implies (\\pi^e),\\; (\\pi^{e-1}\\bar{\\pi}),\\; \\dots,\\; (\\bar{\\pi}^e) \\; (e + 1\\text{ choices})',
+              reason: 'Because $p \\equiv 1 \\pmod{4}$ splits into conjugate primes $\\pi, \\bar{\\pi}$ (non-associate since $\\bar{\\pi} = u\\pi$ would force $p = a^2$ or $2a^2$), distributing $e$ gives $e + 1$ distinct ideals.',
             },
             {
               math: 'p \\equiv 3 \\pmod{4} \\text{ inert } (|p|^2 = p^2) \\implies |\\alpha|^2 = p^e \\text{ needs } 2 \\mid e \\text{ with unique ideal } (p^{e/2})',
@@ -2208,8 +2212,12 @@ export const CH06_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Pair each summand $k$ with $n - k$ so the variable $k$ cancels term by term, leaving $\\varphi(n)$ identical copies of $n$.',
           lines: [
             {
-              math: 'S := \\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} k = \\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} (n - k) \\implies 2S = \\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} \\bigl(k + (n - k)\\bigr) = \\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} n',
-              reason: 'Re-indexing by the bijection $k \\mapsto n - k$ preserves $S$, and adding termwise eliminates $k$.',
+              math: 'S := \\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} k = \\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} (n - k)',
+              reason: 'Re-indexing by the bijection $k \\mapsto n - k$ preserves the sum $S$.',
+            },
+            {
+              math: '2S = \\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} \\bigl(k + (n - k)\\bigr) = \\sum_{\\substack{1 \\le k < n \\\\ \\gcd(k, n) = 1}} n',
+              reason: 'Adding the two copies of $S$ termwise cancels $k$ and leaves constant summands $n$.',
             },
             {
               math: 'n > 1 \\implies \\#\\{1 \\le k < n : \\gcd(k, n) = 1\\} = \\varphi(n) \\implies 2S = n\\,\\varphi(n) \\implies S = \\frac{1}{2}\\, n\\, \\varphi(n)',

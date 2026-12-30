@@ -50,7 +50,7 @@ export const CH10_BRIDGES: ProofItemData[] = [
           },
           {
             math: 'P(X) - y_0 = (X - a_1)(X - a_2)\\cdots(X - a_k)Q(X) \\quad \\bigl(Q \\in \\mathbb{Z}[X]\\bigr)',
-            reason: 'Peeling off all $k$ distinct roots inductively factors $P(X) - y_0$ over $\\mathbb{Z}[X]$ with an integer cofactor polynomial $Q$.',
+            reason: 'Peeling off all $k$ distinct roots inductively via Theorem 10.3(c) factors $P(X) - y_0$ over $\\mathbb{Z}[X]$ with an integer cofactor polynomial $Q$.',
             highlight: true,
           },
           {
@@ -187,7 +187,7 @@ export const CH10_BRIDGES: ProofItemData[] = [
         lines: [
           {
             math: 'r \\in \\mathbb{Z} \\implies r \\equiv 0 \\text{ or } 1 \\pmod{2} \\xRightarrow{\\text{Thm 10.4}} P(r) \\equiv P(0) \\text{ or } P(1) \\pmod{2}',
-            reason: 'For $P \\in \\mathbb{Z}[X]$, congruence of inputs modulo $2$ forces congruence of outputs modulo $2$.',
+            reason: 'By Theorem 10.4 for $P \\in \\mathbb{Z}[X]$, congruence of inputs modulo $2$ forces congruence of outputs modulo $2$.',
           },
           {
             math: 'P(0) \\equiv P(1) \\equiv 1 \\pmod{2} \\implies \\forall\\, r \\in \\mathbb{Z},\\; P(r) \\equiv 1 \\not\\equiv 0 \\pmod{2} \\implies P(r) \\neq 0',

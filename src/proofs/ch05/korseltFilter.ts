@@ -12,13 +12,34 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 // Ch. 5: Thm 5.3 (Fig 5.1): Korselt's Criterion & Carmichael Number Filter
 // =========================================================================
+const SUP_MAP: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+  '-': '⁻',
+};
+
+function toSup(val: number | string): string {
+  return String(val)
+    .split('')
+    .map((ch) => SUP_MAP[ch] ?? ch)
+    .join('');
+}
+
 const KORSELT_CANDIDATES = [
-  { n: 561, tag: '561 (Carm.)' },
-  { n: 1105, tag: '1105 (Carm.)' },
-  { n: 1729, tag: '1729 (Carm.)' },
-  { n: 45, tag: '45 (3²·5)' },
-  { n: 15, tag: '15 (3·5)' },
-  { n: 341, tag: '341 (pseudo)' },
+  { n: 561, note: 'Carmichael' },
+  { n: 1105, note: 'Carmichael' },
+  { n: 1729, note: 'Carmichael' },
+  { n: 45, note: '3²·5' },
+  { n: 15, note: '3·5' },
+  { n: 341, note: 'base-2 psp' },
 ];
 
 export const korseltFilterProof: ProofModule = {
@@ -36,7 +57,7 @@ export const korseltFilterProof: ProofModule = {
     defaultValue: 0,
     formatValue: (v) => {
       const c = KORSELT_CANDIDATES[clamp(Math.round(v), 0, KORSELT_CANDIDATES.length - 1)];
-      return `n = ${c.n} (${c.tag.split(' ')[1]})`;
+      return `n = ${c.n} (${c.note})`;
     },
   },
   defaultExtra: { selFactorIdx: 0 },
@@ -118,7 +139,7 @@ export const korseltFilterProof: ProofModule = {
 
     // Top Header Banner: Prime factorization of n
     const facStr = res.primeChecks
-      .map((f) => (f.exp > 1 ? `${f.p}^${f.exp}` : `${f.p}`))
+      .map((f) => (f.exp > 1 ? `${f.p}${toSup(f.exp)}` : `${f.p}`))
       .join(' · ');
     roughRoundRect(ctx, cx - boxW / 2, topY, boxW, 48, 10, {
       fill: pal.blueSoft,
@@ -154,7 +175,7 @@ export const korseltFilterProof: ProofModule = {
       g1Show
         ? res.isSquareFree
           ? `Gate 1: Square-free ✓ (all exponents eᵢ = 1)`
-          : `Gate 1: Square factor FAIL ✕ (p² | ${n})`
+          : `Gate 1: Square factor fails ✕ (p² | ${n})`
         : `Gate 1: Square-Free Test (p² ∤ n)`,
       cx,
       g1Y + 28,
@@ -193,7 +214,7 @@ export const korseltFilterProof: ProofModule = {
         alpha: g2Show ? (stepIdx === 2 ? Math.max(0.4, prog) : 1) : 0.4,
         seed: 28300 + i * 29,
       });
-      handLabel(ctx, `p = ${chk.p}${chk.exp > 1 ? `^${chk.exp}` : ''}`, px + pW / 2, g2Y + 20, {
+      handLabel(ctx, chk.exp > 1 ? `p = ${chk.p} (e=${chk.exp})` : `p = ${chk.p}`, px + pW / 2, g2Y + 20, {
         size: 16,
         color: pal.ink,
       });
@@ -223,36 +244,41 @@ export const korseltFilterProof: ProofModule = {
 
     // Gate 3 / Bottom Verdict & Counter-Witness Box
     const g3Y = g2Y + 102;
+    const g3Show = stepIdx >= 3;
     const vCol = res.isCarmichael ? pal.green : pal.red;
     roughRoundRect(ctx, cx - boxW / 2, g3Y, boxW, 66, 10, {
-      fill: stepIdx >= 3 || stepIdx === 0 ? (res.isCarmichael ? pal.greenSoft : pal.redSoft) : pal.cardBg,
-      stroke: vCol,
+      fill: g3Show ? (res.isCarmichael ? pal.greenSoft : pal.redSoft) : pal.cardBg,
+      stroke: g3Show ? vCol : pal.muted,
       lw: hoverTag === 'conseq' ? 3 : 2.2,
-      doubleStroke: res.isCarmichael && stepIdx >= 3,
+      alpha: g3Show ? 1 : 0.42,
+      doubleStroke: res.isCarmichael && g3Show,
       seed: 28600,
     });
     if (res.isCarmichael) {
-      handLabel(ctx, `PASS: ${n} IS A CARMICHAEL NUMBER ✓`, cx, g3Y + 24, {
+      handLabel(ctx, `Pass: ${n} is a Carmichael number ✓`, cx, g3Y + 24, {
         size: 18,
-        color: pal.green,
+        color: g3Show ? pal.green : pal.muted,
         halo: pal.halo,
+        alpha: g3Show ? 1 : 0.55,
       });
-      handLabel(ctx, `a^${res.nMinus1} ≡ 1 (mod ${n}) for ALL gcd(a, ${n}) = 1`, cx, g3Y + 48, {
+      handLabel(ctx, `a${toSup(res.nMinus1)} ≡ 1 (mod ${n}) for all gcd(a, ${n}) = 1`, cx, g3Y + 48, {
         size: 14,
         color: pal.ink,
+        alpha: g3Show ? 1 : 0.55,
       });
     } else {
-      handLabel(ctx, `REJECTED: ${n} IS NOT CARMICHAEL ✕`, cx, g3Y + 22, {
+      handLabel(ctx, `Rejected: ${n} is not Carmichael ✕`, cx, g3Y + 22, {
         size: 17,
-        color: pal.red,
+        color: g3Show ? pal.red : pal.muted,
         halo: pal.halo,
+        alpha: g3Show ? 1 : 0.55,
       });
       handLabel(
         ctx,
-        `Witness base a = ${res.witnessBase}: ${res.witnessBase}^${res.nMinus1} ≡ ${res.witnessPowerModN} ≢ 1 (mod ${n})`,
+        `Witness a = ${res.witnessBase}: ${res.witnessBase}${toSup(res.nMinus1)} ≡ ${res.witnessPowerModN} ≢ 1 (mod ${n})`,
         cx,
         g3Y + 46,
-        { size: 14, color: pal.ink }
+        { size: 14, color: pal.ink, alpha: g3Show ? 1 : 0.55 }
       );
     }
 
@@ -260,19 +286,19 @@ export const korseltFilterProof: ProofModule = {
     const summary: SummaryLine[] = [
       { text: `Candidate n = ${n} = ${facStr}`, color: pal.blue, tag: 'suff' },
       {
-        text: `1) Square-free: ${res.isSquareFree ? 'YES ✓' : 'NO ✕ (p² | n)'}`,
+        text: `1) Square-free: ${res.isSquareFree ? 'Yes ✓' : 'No ✕ (p² | n)'}`,
         color: res.isSquareFree ? pal.green : pal.red,
         divider: true,
         tag: 'sqfree',
       },
       {
-        text: `2) Focus p=${activeFac.p}: (${activeFac.pMinus1}) ${activeFac.dividesNMinus1 ? 'divides' : '∤'} ${res.nMinus1}`,
+        text: `2) Focus p = ${activeFac.p}: p − 1 = ${activeFac.pMinus1} ${activeFac.dividesNMinus1 ? '|' : '∤'} ${res.nMinus1}`,
         color: activeFac.dividesNMinus1 ? pal.green : pal.red,
         size: 17,
         tag: 'primroot',
       },
       {
-        text: `All (p−1) | (n−1): ${res.allDivide ? 'YES ✓' : 'NO ✕'}`,
+        text: `All (p − 1) | (n − 1): ${res.allDivide ? 'Yes ✓' : 'No ✕'}`,
         color: res.allDivide ? pal.green : pal.red,
         size: 18,
         tag: 'primroot',
@@ -280,7 +306,7 @@ export const korseltFilterProof: ProofModule = {
       {
         text: res.isCarmichael
           ? `Carmichael (${pCount} odd primes ≥ 3)`
-          : `Fermat liar killer: a = ${res.witnessBase}`,
+          : `Fermat witness: a = ${res.witnessBase}`,
         color: vCol,
         size: 18,
         divider: true,

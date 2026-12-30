@@ -26,10 +26,11 @@ interface ConePreset {
 }
 
 const CONE_PRESETS: ConePreset[] = [
+  { x: 7, y: 8, label: 'Auto (by step)' },
   { x: 7, y: 8, label: '(7,8) Reachable' },
   { x: 9, y: 9, label: '(9,9) Reachable' },
   { x: 4, y: 9, label: '(4,9) Out of Cone' },
-  { x: 5, y: 5, label: '(5,5) 3 ∤ X+Y' },
+  { x: 5, y: 5, label: '(5,5) X+Y ≡ 1 (mod 3)' },
   { x: 30, y: 63, label: 'P = (30, 63)' },
   { x: 100, y: 100, label: 'Q = (100, 100)' },
 ];
@@ -39,9 +40,9 @@ function getActiveConeTarget(param: number, extra?: Record<string, number>, step
     return { x: clamp(Math.round(extra.customX), 0, 12), y: clamp(Math.round(extra.customY), 0, 12) };
   }
   const idx = clamp(Math.round(param), 0, CONE_PRESETS.length - 1);
-  // On default preset (0), automatically spotlight P=(30,63) on Step 2 and Q=(100,100) on Step 3
-  if (idx === 0 && stepIdx === 2) return CONE_PRESETS[4];
-  if (idx === 0 && stepIdx === 3) return CONE_PRESETS[5];
+  // On default preset (0 = Auto), spotlight (7,8) on Steps 1-2, P=(30,63) on Step 3, and Q=(100,100) on Step 4
+  if (idx === 0 && stepIdx === 2) return CONE_PRESETS[5];
+  if (idx === 0 && stepIdx === 3) return CONE_PRESETS[6];
   return CONE_PRESETS[idx];
 }
 
@@ -58,7 +59,10 @@ export const reachabilityConeProof: ProofModule = {
     max: CONE_PRESETS.length - 1,
     step: 1,
     defaultValue: 0,
-    formatValue: (v) => {
+    formatValue: (v, extra) => {
+      if (extra && extra.customActive === 1 && Number.isFinite(extra.customX) && Number.isFinite(extra.customY)) {
+        return `(${Math.round(extra.customX)}, ${Math.round(extra.customY)}) Custom`;
+      }
       const pr = CONE_PRESETS[clamp(Math.round(v), 0, CONE_PRESETS.length - 1)];
       return pr.label;
     },
@@ -122,9 +126,9 @@ export const reachabilityConeProof: ProofModule = {
 
     // Top preset buttons
     const quickPills = [
-      { idx: 0, label: '(7,8) ✓' },
-      { idx: 4, label: 'P=(30,63)' },
-      { idx: 5, label: 'Q=(100,100)' },
+      { idx: 1, label: '(7,8) ✓' },
+      { idx: 5, label: 'P=(30,63)' },
+      { idx: 6, label: 'Q=(100,100)' },
     ];
     const { bottomY: pillBot } = drawPillBar(
       ctx,
@@ -244,7 +248,7 @@ export const reachabilityConeProof: ProofModule = {
       const [v2x, v2y] = toS(2, 1);
       roughArrow(ctx, oX, oY, v1x, v1y, { stroke: pal.violet, lw: 2.5, headSize: 7.5, seed: 19200 });
       roughArrow(ctx, oX, oY, v2x, v2y, { stroke: pal.gold, lw: 2.5, headSize: 7.5, seed: 19201 });
-      handLabel(ctx, `v₁(1,2)`, v1x - 16, v1y - 12, { size: 13.5, color: pal.violet, halo: pal.halo });
+      handLabel(ctx, `v₁(1,2)`, v1x + 7, v1y - 12, { size: 13.5, color: pal.violet, align: 'left', halo: pal.halo });
       handLabel(ctx, `v₂(2,1)`, v2x + 18, v2y + 10, { size: 13.5, color: pal.gold, halo: pal.halo });
 
       // Stepwise path from (0,0) when reachable
@@ -269,16 +273,26 @@ export const reachabilityConeProof: ProofModule = {
         }
       }
     } else {
-      // Large-scale view: show both P=(30,63) and Q=(100,100) cleanly
+      // Large-scale view: show both P=(30,63) and Q=(100,100) cleanly with zero duplicate labels
       const [pxS, pyS] = toS(30, 63);
       if (30 <= axisMax && 63 <= axisMax) {
         dotPoint(ctx, pxS, pyS, 5.5, pal.red, pal.bg, 1.6);
-        handLabel(ctx, `P(30,63)`, pxS, pyS - 14, { size: 13.5, color: pal.red, halo: pal.halo });
+        handLabel(ctx, `P(30, 63)`, pxS - 10, pyS - 12, {
+          size: 13.5,
+          color: pal.red,
+          align: 'right',
+          halo: pal.halo,
+        });
       }
       if (axisMax > 100) {
         const [qxS, qyS] = toS(100, 100);
         dotPoint(ctx, qxS, qyS, 5.5, pal.red, pal.bg, 1.6);
-        handLabel(ctx, `Q(100,100)`, qxS - 18, qyS - 14, { size: 13.5, color: pal.red, halo: pal.halo });
+        handLabel(ctx, `Q(100, 100)`, qxS, qyS - 20, {
+          size: 14,
+          color: pal.red,
+          align: 'center',
+          halo: pal.halo,
+        });
       }
     }
 
@@ -292,18 +306,24 @@ export const reachabilityConeProof: ProofModule = {
       seed: 19300,
     });
     dotPoint(ctx, tx, ty, 6, tCol, pal.bg, 1.8);
-    handLabel(ctx, `(${tgt.x}, ${tgt.y})`, tx + 12, ty - 14, {
-      size: 14.5,
-      color: tCol,
-      align: 'left',
-      halo: pal.halo,
-    });
+    const alreadyNamedLargeTarget =
+      isLargeScale && ((tgt.x === 30 && tgt.y === 63) || (tgt.x === 100 && tgt.y === 100));
+    if (!alreadyNamedLargeTarget) {
+      handLabel(ctx, `(${tgt.x}, ${tgt.y})`, tx + 12, ty - 14, {
+        size: 14.5,
+        color: tCol,
+        align: 'left',
+        halo: pal.halo,
+      });
+    }
 
     const summary: SummaryLine[] = [
       { text: `Target: (${tgt.x}, ${tgt.y})`, color: pal.blue, tag: 'pTest' },
       { text: `a = ${info.numA}/3, b = ${info.numB}/3`, color: pal.violet, size: 18, tag: 'mat' },
       {
-        text: `3 | X+Y (${tgt.x + tgt.y}): ${info.divisible3 ? 'PASS ✓' : `FAIL (mod 3=${info.sumMod3}) ✗`}`,
+        text: info.divisible3
+          ? `X+Y = ${tgt.x + tgt.y} ≡ 0 (mod 3) ✓`
+          : `X+Y = ${tgt.x + tgt.y} ≡ ${info.sumMod3} (mod 3) ✗`,
         color: info.divisible3 ? pal.green : pal.red,
         divider: true,
         size: 16.5,
@@ -316,7 +336,7 @@ export const reachabilityConeProof: ProofModule = {
         tag: 'cone',
       },
       {
-        text: info.reachable ? `Reachable in ${info.aExact + info.bExact} steps!` : `UNREACHABLE ✗`,
+        text: info.reachable ? `Reachable in ${info.aExact + info.bExact} steps` : `UNREACHABLE ✗`,
         color: info.reachable ? pal.green : pal.red,
         divider: true,
         tag: 'ans',

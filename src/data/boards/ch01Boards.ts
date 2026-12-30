@@ -211,7 +211,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '1/thm-1.7': {
     intuition: {
       kind: 'basic',
-      text: 'By the Well-Ordering Principle, the set of positive combinations $ax + by$ has a least element $d$. Because subtracting two combinations of $a$ and $b$ always gives another combination, the remainder from dividing $a$ by $d$ (just repeated subtraction of $d$ from $a$) is also a combination lying strictly below $d$. Any positive remainder would lie in the same set yet sit strictly below $d$, contradicting $d$ being the Well-Ordering minimum; thus the remainder must be $0$, forcing $d \\mid a$ (and similarly $d \\mid b$).',
+      text: 'Take integers $a, b$ not both $0$, and mark every position $ax + by$ reachable on the number line by stepping forward or backward in jumps of size $a$ and $b$. Because shifting any reachable mark by another reachable mark lands on a reachable mark again, these points form an evenly spaced ruler whose step size is the smallest positive reachable distance $d$. Since both $a$ and $b$ sit on that ruler, $d$ must divide both $a$ and $b$, while every common divisor of $a$ and $b$ divides every jump $ax + by$, pinning the ruler spacing at $d = \\gcd(a, b)$.',
     },
     statementFlow: {
       label: 'Statement:',
@@ -268,7 +268,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         pillTone: 'green',
       },
       interactiveCheck: {
-        promptText: 'Hint: $6x + 10y = 2(3x + 5y)$ is always even. Try to find the smallest positive value (and a pair $(x, y)$ hitting it):',
+        promptText: 'Hint: $6x + 10y = 2(3x + 5y)$ is always even. Find the smallest positive integer of the form $6x + 10y$:',
         inputPrefix: 'min $=$',
         acceptedAnswers: ['2'],
         correctFeedback: 'Spot on: every positive value is a multiple of $2$, and $x = 2, y = -1$ gives $6(2) + 10(-1) = 2 = \\gcd(6, 10)$.',
@@ -1316,7 +1316,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           parts: [
             { type: 'pill', math: '\\gcd(a, b) = 1', tone: 'gold' },
             { type: 'connector', text: 'implies', tone: 'accent' },
-            { type: 'pill', math: '\\text{strip factors of } a;\\quad P(-b/a) = 0 \\Rightarrow (an + b) \\mid P(n)', tone: 'green' },
+            { type: 'pill', math: '\\text{strip factors of } a;\\quad P(-b/a) = 0,\\; an + b \\neq 0 \\Rightarrow (an + b) \\mid P(n)', tone: 'green' },
           ],
         },
         {
@@ -1421,7 +1421,7 @@ export const CH01_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\gcd(P(n), an + b) = \\gcd(a^m P(n), an + b) = \\gcd(R, an + b)',
-              reason: 'Lem 1.16(d) strips $a^m$ and any $a$-factors of $R$; if $R = 0$, then $(an + b) \\mid a^m P(n) \\Rightarrow (an + b) \\mid P(n)$ by Thm 1.8(d).',
+              reason: 'Lem 1.16(d) strips $a^m$ and any $a$-factors of $R$; if $R = 0$ and $an + b \\neq 0$, then $(an + b) \\mid a^m P(n) \\Rightarrow (an + b) \\mid P(n)$ by Thm 1.8(d).',
               highlight: true,
             },
           ],

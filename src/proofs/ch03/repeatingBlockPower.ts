@@ -12,6 +12,13 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 // Ch. 3: L2.15 (Fig 3.2 · CMI 2013 B3): Repeating Block xyxyxy = 10101 · xy
 // =========================================================================
+const SUP_DIGITS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+const supNum = (n: number): string =>
+  String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[Number(ch)] ?? ch)
+    .join('');
+
 const XY_PRESETS: Array<{ x: number; y: number; label: string }> = [
   { x: 4, y: 2, label: 'xy = 42' },
   { x: 3, y: 7, label: 'xy = 37' },
@@ -63,7 +70,7 @@ export const repeatingBlockPowerProof: ProofModule = {
       chips: (v) => {
         const r = computeRepeatingBlock6(Math.floor(clamp(Math.round(v), 10, 99) / 10), clamp(Math.round(v), 10, 99) % 10);
         return [
-          { text: `a^b (b≥2) ⇒ v_p(xy) ≥ 1`, tag: 'cmi13-vp', tone: 'gold' },
+          { text: `aᵇ (b ≥ 2) ⇒ vₚ(xy) ≥ 1`, tag: 'cmi13-vp', tone: 'gold' },
           { text: `Missing in ${r.xy}: {${r.missingForPower.join(',')}}`, tag: 'cmi13-vp', tone: 'red' },
         ];
       },
@@ -76,7 +83,7 @@ export const repeatingBlockPowerProof: ProofModule = {
         const xy = clamp(Math.round(v), 10, 99);
         return [
           { text: `10101 | ${xy} ≤ 99 (impossible)`, tag: 'cmi13-con', tone: 'green' },
-          { text: `${xy}${xy}${xy} ≠ a^b`, tag: 'cmi13-con', tone: 'green' },
+          { text: `${xy}${xy}${xy} ≠ aᵇ`, tag: 'cmi13-con', tone: 'green' },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -174,7 +181,7 @@ export const repeatingBlockPowerProof: ProofModule = {
         color: needsXy ? pal.red : pal.ink,
         alpha: sfAlpha,
       });
-      handLabel(ctx, `v_p(10101) = 1`, px + pCardW / 2, py + 34, {
+      handLabel(ctx, `vₚ(10101) = 1`, px + pCardW / 2, py + 34, {
         size: 11.5,
         color: pal.muted,
         alpha: sfAlpha,
@@ -183,8 +190,8 @@ export const repeatingBlockPowerProof: ProofModule = {
         ctx,
         stepIdx >= 2
           ? divXy
-            ? `${pr} | ${xy} (v=${expInN})`
-            : `${pr} ∤ ${xy} (v=1!)`
+            ? `${pr} | ${xy} (v = ${expInN})`
+            : `${pr} ∤ ${xy} (v = 1)`
           : `exponent = 1`,
         px + pCardW / 2,
         py + 51,
@@ -211,14 +218,14 @@ export const repeatingBlockPowerProof: ProofModule = {
       });
       handLabel(
         ctx,
-        `To reach v_p(N) ≥ b ≥ 2 at every p ∈ {3,7,13,37}, ${xy} needs ALL 4 primes:`,
+        `To reach vₚ(N) ≥ b ≥ 2 at every p ∈ {3, 7, 13, 37}, ${xy} needs all 4 primes:`,
         layout.leftCx,
         clashY + 18,
         { size: 12.5, color: pal.ink, alpha: cAlpha }
       );
       handLabel(
         ctx,
-        `Forced: 10101 = 3·7·13·37 | ${xy}   ⚡   CONTRADICTION since ${xy} ≤ 99 < 10101!`,
+        `Forced: 10101 = 3·7·13·37 | ${xy}  ⇒  contradiction since ${xy} ≤ 99 < 10101`,
         layout.leftCx,
         clashY + 41,
         { size: 13.5, color: stepIdx >= 3 ? pal.green : pal.red, alpha: cAlpha }
@@ -226,7 +233,7 @@ export const repeatingBlockPowerProof: ProofModule = {
     }
 
     const nFactorStr = info.nFactors
-      .map((f) => (f.exp === 1 ? `${f.p}` : `${f.p}^${f.exp}`))
+      .map((f) => (f.exp === 1 ? `${f.p}` : `${f.p}${supNum(f.exp)}`))
       .join('·');
 
     const summary: SummaryLine[] = [
@@ -234,14 +241,14 @@ export const repeatingBlockPowerProof: ProofModule = {
       { text: `10101 = 3·7·13·37 (squarefree)`, color: pal.violet, size: 16.5, tag: 'cmi13-sf' },
       { text: `N = ${nFactorStr}`, color: pal.ink, size: 14.5, divider: true, tag: 'cmi13-vp' },
       {
-        text: `Stranded at v_p = 1: {${info.strandedOddPrimes.join(', ')}}`,
+        text: `Stranded at vₚ = 1: {${info.strandedOddPrimes.join(', ')}}`,
         color: pal.red,
         size: 16,
         tag: 'cmi13-vp',
         highlight: stepIdx === 2 ? pal.gold : undefined,
       },
       {
-        text: `a^b (b≥2) forces 10101 | xy`,
+        text: `aᵇ (b ≥ 2) forces 10101 | xy`,
         color: pal.gold,
         size: 16.5,
         divider: true,

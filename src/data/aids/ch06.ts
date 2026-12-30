@@ -438,7 +438,7 @@ export const CH06_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '6/we-6.18': {
     toyExample: {
-      title: 'Square Detector ∑ λ(d) and ∑ 2^ω(d) = τ(n²) at n = 4 vs. n = 6',
+      title: 'Square Detector ∑ λ(d) and τ(n²) Identity at n = 4 vs. n = 6',
       setup: 'Evaluate both sums on a square ($n = 4 = 2^2$) and a non-square ($n = 6 = 2 \\cdot 3$):',
       math: [
         'n = 4:\\; \\lambda(1) + \\lambda(2) + \\lambda(4) = 1 - 1 + 1 = 1 \\;(\\text{square})',

@@ -894,7 +894,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'a(x_0 + Bt) + b(y_0 - At) = (ax_0 + by_0) + (aB - bA)t = c + (dAB - dBA)t = c',
-            reason: 'Direct check confirms every $t \\in \\mathbb{Z}$ works (and if $b = 0$, $A = \\pm 1, B = 0$ still gives $(x_0, y_0 - At)$).',
+            reason: 'Direct check confirms every $t \\in \\mathbb{Z}$ works (and if $a = 0$ or $b = 0$, one coordinate stays fixed while the other runs freely over $\\mathbb{Z}$).',
           },
         ],
         math: [
@@ -945,7 +945,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '[\\alpha, \\beta] \\text{ of length } \\beta - \\alpha = \\frac{C}{AB} \\ge 0 \\implies \\#([\\alpha, \\beta] \\cap \\mathbb{Z}) \\in \\left\\{\\left\\lfloor \\frac{C}{AB} \\right\\rfloor,\\; \\left\\lfloor \\frac{C}{AB} \\right\\rfloor + 1\\right\\}',
-            reason: 'Any closed interval of length $C/(AB)$ contains either $\\lfloor C/(AB) \\rfloor$ or $\\lfloor C/(AB) \\rfloor + 1$ integers (on $3x + 5y = 43$, width $43/15 \\approx 2.87$ gives $3$).',
+            reason: 'Since $\\beta - \\alpha - 1 < \\lfloor \\beta \\rfloor - \\lceil \\alpha \\rceil + 1 \\le \\beta - \\alpha + 1$, any closed interval of length $L = C/(AB)$ holds $\\lfloor L \\rfloor$ or $\\lfloor L \\rfloor + 1$ integers (on $3x + 5y = 43$, $L = 43/15 \\approx 2.87$ gives $3$).',
           },
         ],
         math: [
@@ -1072,7 +1072,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\#\\{0, 1, \\dots, g\\} = g + 1 = ab - a - b + 1 = (a - 1)(b - 1)',
-            reason: 'Count all integers in $[0, g]$ (including $0$); note $g$ is always odd so $n \\neq g - n$ for every $n$.',
+            reason: 'Count all integers in $[0, g]$ (including $0$); since $\\gcd(a, b) = 1$, at least one of $a, b$ is odd, making $g + 1 = (a - 1)(b - 1)$ even and $g$ odd, so $n \\neq g - n$ for every $n$.',
           },
           {
             math: '\\#\\{\\text{non-representable}\\} = \\frac{g + 1}{2} = \\frac{(a - 1)(b - 1)}{2}',
@@ -1088,7 +1088,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
           '\\#\\{\\text{non-representable}\\} = \\frac{g + 1}{2} = \\frac{(a - 1)(b - 1)}{2}',
           '(a, b) = (4, 7) \\implies g = 17, \\quad \\#\\{\\text{gaps}\\} = \\frac{3 \\cdot 6}{2} = 9',
         ],
-        note: 'Because $g = ab - a - b$ is odd whenever $\\gcd(a, b) = 1$ (at least one of $a, b$ is odd, making $g + 1 = (a - 1)(b - 1)$ even), no integer pairs with itself, so exactly half of $[0, g]$ is non-representable.',
+        note: 'Because $g$ is always odd under coprimality, the reflection has no fixed point and splits $[0, g]$ into $\\frac{1}{2}(a - 1)(b - 1)$ pairs.',
         tag: 'gap',
         chips: [{ text: '$\\#\\text{gaps} = \\frac{(a-1)(b-1)}{2}$', tone: 'green', tag: 'gap' }],
       },
@@ -1426,7 +1426,7 @@ export const CH01_THEORY_ITEMS: ProofItemData[] = [
     id: 'lem-1.18',
     chapter: 1,
     badge: 'Lem 1.18',
-    title: 'Fibonacci Strong Divisibility: gcd(F_m, F_n) = F_{gcd(m,n)}',
+    title: 'Fibonacci Strong Divisibility: gcd(Fₘ, Fₙ) via gcd(m, n)',
     kind: 'Lem',
     stage: 'L2',
     mode: 'algebraic',

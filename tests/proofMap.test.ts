@@ -2055,16 +2055,41 @@ test('AlgebraicWhiteboard renders flowing reason-first narrative, editorial stra
   // Calm editorial strategy lead & top scrim appear in normal reading mode
   assert.match(readingHtml, /data-testid="editorial-strategy-lead"/);
   assert.match(readingHtml, /class="algebraic-top-scrim /);
-  // Reason-first narrative replaces the old backward 2-column arrow table and robotic "Idea:" prefix
+  // Reason-first backward arrow table and robotic "Idea:" prefix are gone
   assert.doesNotMatch(readingHtml, /←/);
   assert.doesNotMatch(readingHtml, />Idea: </);
-  // Step 1 reason appears BEFORE its math equation
-  const reasonPos = readingHtml.indexOf('terms cancel cleanly');
+  // Step 1 equation appears BEFORE its post-equation justification (so variables are always defined before being referenced)
   const mathPos = readingHtml.indexOf('-16n - 2');
-  assert.ok(reasonPos > 0 && mathPos > 0 && reasonPos < mathPos, 'expected reason prose to precede its display equation');
+  const reasonPos = readingHtml.indexOf('terms cancel cleanly');
+  assert.ok(mathPos > 0 && reasonPos > 0 && mathPos < reasonPos, 'expected display equation to precede its post-equation justification');
   // Redundant Step 2 echo note is suppressed while genuinely novel Step 3 generalization is preserved
   assert.doesNotMatch(readingHtml, /tightening the ceiling from/);
   assert.match(readingHtml, /More generally, every positive integer/);
+
+  // Concept Board proof (2/thm-2.16) defines r, s in the equation BEFORE its justification references r, s
+  const { item: thm216 } = await loadProof(lookup('2/thm-2.16'), { view: 'algebraic' });
+  const thm216Html = renderToStaticMarkup(createElement(AlgebraicWhiteboard, {
+    item: thm216,
+    steps: thm216.steps,
+    altSolIdx: 0,
+    practiceMode: false,
+    solutionRevealed: true,
+    revealAllSteps: true,
+    activeStepIdx: 0,
+    keyIdeaVisible: false,
+    hoverTag: null,
+    splitMode: false,
+    onSelectStep: noOp,
+    onSelectAltSol: noOp,
+    onTogglePracticeMode: noOp,
+    onShowKeyIdea: noOp,
+    onStartStepping: noOp,
+    onRevealAll: noOp,
+    onNavigateRef: noOp,
+  }));
+  const defRsPos = thm216Html.indexOf('r := \\frac{a + b}{2}');
+  const useRsPos = thm216Html.indexOf('is real and irrational, forcing');
+  assert.ok(defRsPos > 0 && useRsPos > 0 && defRsPos < useRsPos, 'expected equation defining r and s to precede justification referencing r and s');
   // Double step numbering ("1  1. Eliminating...") is stripped
   assert.doesNotMatch(readingHtml, /<span>1\. Eliminating/);
   assert.match(readingHtml, /<span>Eliminating the n² term<\/span>/);

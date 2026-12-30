@@ -385,7 +385,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'c_0 = 1,\\quad c_1 = 3,\\quad c_2 = 4,\\quad c_3 = 4 \\qquad \\bigl(c_k = (\\Delta^k P)(0),\\; \\text{Thm 10.11(a)}\\bigr)',
-            reason: 'Read off the left diagonal of the triangle to obtain all four Newton coefficients.',
+            reason: 'Read off the left diagonal of the triangle to obtain all four Newton coefficients by Theorem 10.11(a).',
             highlight: true,
           },
         ],
@@ -745,8 +745,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           'Knowing $x^5 \\in \\mathbb{Q}$ recovers $x^{2004} = n / (x^5 - 1) \\in \\mathbb{Q}$ as well; since $\\gcd(5, 2004) = 1$, combine those two rational powers via Bézout ($5 \\cdot 401 - 2004 = 1$) to isolate $x \\in \\mathbb{Q}$.',
         lines: [
           {
-            math: 'x^5 \\in \\mathbb{Q},\\; x^5 \\neq 1 \\implies x^{2004} = \\frac{n}{x^5 - 1} \\in \\mathbb{Q} \\setminus \\{0\\}',
-            reason: 'Substitute $x^5 \\in \\mathbb{Q}$ back into $n = x^{2004}(x^5 - 1)$ to prove $x^{2004}$ is a nonzero rational number.',
+            math: 'n \\neq 0,\\; x^5 \\in \\mathbb{Q} \\setminus \\{1\\} \\implies x^{2004} = \\frac{n}{x^5 - 1} \\in \\mathbb{Q} \\setminus \\{0\\}',
+            reason: 'Since $n \\neq 0$ (Step 2) and $x^5 \\in \\mathbb{Q} \\setminus \\{1\\}$, substituting into $n = x^{2004}(x^5 - 1)$ proves $x^{2004}$ is a nonzero rational number.',
           },
           {
             math: '5 \\cdot 401 - 2004 = 1 \\implies x = x^{2005 - 2004} = \\frac{(x^5)^{401}}{x^{2004}} \\in \\mathbb{Q}',
@@ -1020,7 +1020,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'f(i + \\omega) = 0, \\qquad [\\mathbb{Q}(i + \\omega) : \\mathbb{Q}] = [\\mathbb{Q}(i, \\sqrt{3}) : \\mathbb{Q}] = 4 \\implies f = m_{i + \\omega}',
-            reason: 'Confirm $f \\in \\mathbb{Z}[x]$ is nonzero with $f(i + \\omega) = 0$ (and in fact minimal by degree count via $\\omega \\in \\mathbb{Q}(\\alpha)$).',
+            reason: 'Confirm $f \\in \\mathbb{Z}[x]$ is nonzero with $f(i + \\omega) = 0$; moreover $\\omega = \\alpha^2/(2\\alpha + 1) \\in \\mathbb{Q}(\\alpha)$ yields $i = \\alpha - \\omega \\in \\mathbb{Q}(\\alpha)$ and $\\sqrt{3} = -i(2\\omega + 1) \\in \\mathbb{Q}(\\alpha)$, so $\\sqrt{3} \\notin \\mathbb{Q}(i)$ forces $[\\mathbb{Q}(\\alpha) : \\mathbb{Q}] = 4$ and $f = m_{i + \\omega}$.',
             highlight: true,
           },
         ],
@@ -1119,7 +1119,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\text{Step 2 rules out all } r \\in \\mathbb{Z} \\implies P(x) = 0 \\text{ has no integer (or rational) root}',
-            reason: 'Combine the parity obstruction with monicity to rule out all rational roots as well.',
+            reason: 'Combine the parity obstruction (which already rules out all integer roots even without monicity) with Theorem 10.6(c) to rule out all rational roots as well.',
             highlight: true,
           },
         ],
@@ -1478,7 +1478,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\forall t \\in S:\\; \\text{minimal period is } 1 \\text{ or } 2 \\xRightarrow{\\text{Thm 10.5 / WE 10.26}} P(P(t)) = t',
-            reason: 'Both period $1$ ($P(t) = t$) and period $2$ ($P(P(t)) = t$) satisfy $P(P(t)) = t$, removing $k$ from the problem.',
+            reason: 'Applying WE 10.26 (from Theorem 10.5), $t$ lies in a $1$-cycle ($P(t) = t$) or $2$-cycle ($P(P(t)) = t$); both obey $P(P(t)) = t$, eliminating the arbitrary iterate $k$.',
             highlight: true,
           },
         ],
@@ -1501,7 +1501,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\deg P = n > 1 \\implies \\deg(P(X) - X) = n \\ge 2 \\implies |S| \\le n',
-            reason: 'Because $n > 1$, subtracting $X$ cannot cancel the leading term of $P$, capping the root count at $n$.',
+            reason: 'Because $n > 1$, subtracting $X$ cannot cancel the leading term of $P$, capping the root count at $n$ by Theorem 10.3(c).',
             highlight: true,
           },
         ],
@@ -1559,7 +1559,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\forall t \\in S:\\; P(t) + t - (t_0 + t_1) = 0, \\quad \\deg\\bigl(P(X) + X - (t_0 + t_1)\\bigr) = n > 1 \\implies |S| \\le n',
-            reason: 'Every $t \\in S$ is a root of the same nonzero degree-$n$ polynomial, proving $|S| \\le n$.',
+            reason: 'Every $t \\in S$ is a root of the same nonzero degree-$n$ polynomial, proving $|S| \\le n$ by Theorem 10.3(c).',
             highlight: true,
           },
         ],
@@ -1609,8 +1609,8 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           'Every prime assigned to $P(n + i)$ must actually divide some value of $P$; Schur’s Theorem (Thm 10.12) guarantees that $\\mathcal{P}(P)$ is infinite, supplying $km$ distinct primes paired with modular root witnesses $n_{i,j}$.',
         lines: [
           {
-            math: 'P \\in \\mathbb{Z}[X] \\text{ non-constant} \\xRightarrow{\\text{Thm 10.12}} \\mathcal{P}(P) = \\{p \\text{ prime} : \\exists\\, n \\in \\mathbb{Z},\\; p \\mid P(n)\\} \\text{ is infinite}',
-            reason: 'Schur’s Theorem supplies an infinite set of prime divisors of values of $P$.',
+            math: 'P \\in \\mathbb{Z}[X] \\text{ non-constant} \\xRightarrow{\\text{Thm 10.12}} \\mathcal{P}(P) = \\{p \\text{ prime} : \\exists\\, n \\in \\mathbb{Z},\\; P(n) \\neq 0 \\;\\land\\; p \\mid P(n)\\} \\text{ is infinite}',
+            reason: 'Schur’s Theorem (Thm 10.12) supplies infinitely many primes dividing nonzero values of $P$.',
           },
           {
             math: '\\text{Pick } km \\text{ pairwise distinct primes } p_{i,j} \\in \\mathcal{P}(P) \\text{ and } n_{i,j} \\in \\mathbb{Z} \\text{ with } P(n_{i,j}) \\equiv 0 \\pmod{p_{i,j}}',
@@ -1660,7 +1660,7 @@ export const CH10_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\deg P \\ge 1 \\implies P \\text{ has at most } \\deg P \\text{ real roots}',
-            reason: 'Non-constant $P$ has finitely many real roots, so every sufficiently large $n$ in the CRT class keeps every $n + i$ strictly above all real roots.',
+            reason: 'By Theorem 10.3(c) over $\\mathbb{R}$, non-constant $P$ has finitely many real roots, so every sufficiently large $n$ in the CRT class keeps every $n + i$ strictly above all real roots.',
           },
           {
             math: '\\text{For all sufficiently large } n \\equiv n_0 \\pmod{\\prod_{i,j} p_{i,j}}:\\; P(n + i) \\neq 0 \\;\\land\\; \\prod_{j=1}^{m} p_{i,j} \\mid P(n + i) \\quad (1 \\le i \\le k)',

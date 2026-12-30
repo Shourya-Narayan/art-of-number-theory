@@ -136,7 +136,7 @@ const INDUCTION_PRACTICE_PROBLEMS: readonly PracticeProblemItem[] = [
     tag: 'Strengthen Hypothesis',
     source: 'Burton 1.1 #10(a)',
     prompt:
-      'Prove by induction that for every integer $n \\ge 1$, $\\displaystyle \\frac{1}{1^2} + \\frac{1}{2^2} + \\frac{1}{3^2} + \\dots + \\frac{1}{n^2} \\le 2 - \\frac{1}{n}$. (Notice why trying to prove $\\le 2$ directly stalls!)',
+      'Prove by induction that for every integer $n \\ge 1$, $\\displaystyle \\frac{1}{1^2} + \\frac{1}{2^2} + \\frac{1}{3^2} + \\dots + \\frac{1}{n^2} \\le 2 - \\frac{1}{n}$. (Notice why trying to prove $\\le 2$ directly stalls.)',
   },
   {
     num: 2,
@@ -431,13 +431,17 @@ export const InductionPrincipleBoard = memo(function InductionPrincipleBoard() {
               <p className="m-0 text-[15px] leading-[1.72] text-[var(--ink)]">
                 <MathText
                   text={
-                    'If a statement is true at an initial value, say $k = a$, and if the assumption that it is true for $k = n$ implies it is also true for $k = n + 1$, then the statement is true for all $k \\ge a$.'
+                    'If a statement is true at an initial value $k = a$, and whenever it holds for $k = n$ ($n \\ge a$) it also holds for $k = n + 1$, then the statement is true for all $k \\ge a$.'
                   }
                   disableLinks
                 />
               </p>
               <div className="math-scroll-box px-3 py-2 rounded-xl bg-[var(--blue-soft)]/35 border border-[var(--blue)]/30 overflow-x-auto">
-                <MathBlock latex={'P(a) \\;\\land\\; \\bigl(P(n) \\implies P(n + 1)\\bigr) \\quad\\Longrightarrow\\quad \\forall\\, k \\ge a,\\; P(k)'} />
+                <MathBlock
+                  latex={
+                    '\\begin{aligned} &P(a) \\;\\land\\; \\bigl(\\forall\\, n \\ge a,\\; P(n) \\Rightarrow P(n + 1)\\bigr) \\\\ &\\Longrightarrow\\; \\forall\\, k \\ge a,\\; P(k) \\end{aligned}'
+                  }
+                />
               </div>
             </div>
 
@@ -453,13 +457,17 @@ export const InductionPrincipleBoard = memo(function InductionPrincipleBoard() {
               <p className="m-0 text-[15px] leading-[1.72] text-[var(--ink)]">
                 <MathText
                   text={
-                    'If a statement is true at an initial value, say $k = a$, and if the assumption that it is true for all $a \\le k \\le n$ implies it is also true for $k = n + 1$, then the statement is true for all $k \\ge a$.'
+                    'If a statement is true at an initial value $k = a$, and whenever it holds for all $a \\le k \\le n$ ($n \\ge a$) it also holds for $k = n + 1$, then the statement is true for all $k \\ge a$.'
                   }
                   disableLinks
                 />
               </p>
               <div className="math-scroll-box px-3 py-2 rounded-xl bg-[var(--violet-soft)]/35 border border-[var(--violet)]/30 overflow-x-auto">
-                <MathBlock latex={'P(a) \\;\\land\\; \\bigl((\\forall\\, a \\le k \\le n,\\; P(k)) \\implies P(n + 1)\\bigr) \\quad\\Longrightarrow\\quad \\forall\\, k \\ge a,\\; P(k)'} />
+                <MathBlock
+                  latex={
+                    '\\begin{aligned} &P(a) \\;\\land\\; \\bigl(\\forall\\, n \\ge a,\\; (\\forall\\, a \\le k \\le n,\\; P(k)) \\Rightarrow P(n + 1)\\bigr) \\\\ &\\Longrightarrow\\; \\forall\\, k \\ge a,\\; P(k) \\end{aligned}'
+                  }
+                />
               </div>
             </div>
           </div>

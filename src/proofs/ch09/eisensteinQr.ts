@@ -28,13 +28,16 @@ const QR_PAIRS: Array<[number, number]> = [
   [11, 13],
 ];
 
+const SUP_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const toSup = (n: number): string => String(n).replace(/\d/g, (d) => SUP_DIGITS[Number(d)]);
+
 export const eisensteinQrProof: ProofModule = {
   id: 'eisenstein-qr',
   chapter: 9,
   badge: 'Thm 9.15',
   title: 'Eisenstein Lattice for QR',
   stage: 'Thm',
-  hint: 'Switch odd prime pair (p, q) (pills or slider) to test reciprocity sign (−1)^((p−1)/2 · (q−1)/2)',
+  hint: 'Switch odd prime pair (p, q) to inspect Eisenstein lattice counts μ(q,p) + μ(p,q) = ((p−1)/2)·((q−1)/2)',
   slider: {
     label: 'Odd Primes',
     min: 0,
@@ -90,7 +93,7 @@ export const eisensteinQrProof: ProofModule = {
         const [p, q] = QR_PAIRS[clamp(Math.round(idx), 0, QR_PAIRS.length - 1)];
         const qr = computeEisensteinQR(p, q);
         return [
-          { text: `(${q}/${p})(${p}/${q}) = (−1)^${qr.totalPts} = ${qr.sign === 1 ? '+1' : '−1'}`, tag: 'qr', tone: 'green' },
+          { text: `(${q}/${p})(${p}/${q}) = (−1)${toSup(qr.totalPts)} = ${qr.sign === 1 ? '+1' : '−1'}`, tag: 'qr', tone: 'green' },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -125,12 +128,12 @@ export const eisensteinQrProof: ProofModule = {
     const halfQ = qVal / 2;
     const compact = layout.leftW < 340;
     const stage = computeStageBox(layout, {
-      topY: pillBot + 20,
+      topY: pillBot + 24,
       bottomPad: 38,
-      sidePad: compact ? 42 : 52,
-      maxW: 420,
-      maxH: 290,
-      centerShiftX: 10,
+      sidePad: compact ? 42 : 68,
+      maxW: 400,
+      maxH: 288,
+      centerShiftX: compact ? 6 : -10,
     });
     const cell = Math.min(stage.w / halfP, stage.h / halfQ);
     const rectW = halfP * cell;
@@ -192,11 +195,26 @@ export const eisensteinQrProof: ProofModule = {
       seedBase: 12300,
     });
 
-    handLabel(ctx, `p/2 = ${pVal}/2`, ox + rectW, oy + 20, { size: rectW < 180 ? 13 : 17, color: pal.blue });
+    if (compact) {
+      handLabel(ctx, `p/2 = ${pVal}/2`, ox + rectW, oy + 32, {
+        size: 13,
+        color: pal.blue,
+        align: 'right',
+        halo: pal.halo,
+      });
+    } else {
+      handLabel(ctx, `p/2 = ${pVal}/2`, ox + rectW + 10, oy + 2, {
+        size: rectW < 180 ? 14 : 16,
+        color: pal.blue,
+        align: 'left',
+        halo: pal.halo,
+      });
+    }
     handLabel(ctx, `q/2 = ${qVal}/2`, ox - 18, oy - rectH, {
-      size: rectW < 180 ? 13 : 17,
+      size: rectW < 180 ? 13 : 16,
       color: pal.violet,
       align: 'right',
+      halo: pal.halo,
     });
 
     if (stepIdx >= 1) {
@@ -205,11 +223,21 @@ export const eisensteinQrProof: ProofModule = {
       const [x1, y1] = frame.toXY(halfP * scaleP, halfQ * scaleP);
       roughLine(ctx, x0, y0, x1, y1, { stroke: pal.red, lw: hoverTag === 'diag' ? 3.5 : 2.5, seed: 12500 });
       if (scaleP > 0.65) {
-        handLabel(ctx, `y = (${qVal}/${pVal})x`, ox + rectW * 0.56, oy - rectH * 0.52 - 16, {
-          size: rectW < 180 ? 14 : 18,
-          color: pal.red,
-          halo: pal.halo,
-        });
+        if (compact) {
+          handLabel(ctx, `y = (${qVal}/${pVal})x`, ox + rectW, oy - rectH - 14, {
+            size: 13,
+            color: pal.red,
+            align: 'right',
+            halo: pal.halo,
+          });
+        } else {
+          handLabel(ctx, `y = (${qVal}/${pVal})x`, ox + rectW + 10, oy - rectH, {
+            size: rectW < 180 ? 14 : 17,
+            color: pal.red,
+            align: 'left',
+            halo: pal.halo,
+          });
+        }
       }
     }
 
@@ -227,13 +255,15 @@ export const eisensteinQrProof: ProofModule = {
     }
 
     if (stepIdx >= 2) {
-      handLabel(ctx, `μ(${qVal},${pVal}) = ${qr.muQP}`, ox + rectW * 0.72, oy - rectH * 0.24, {
-        size: rectW < 180 ? 14 : 19,
+      const [bx, by] = frame.toXY(halfP * 0.62, 0.48);
+      const [ax, ay] = frame.toXY(halfP * 0.36, qr.halfQ - 0.5);
+      handLabel(ctx, `μ(${qVal},${pVal}) = ${qr.muQP}`, bx, by, {
+        size: rectW < 180 ? 13 : 17,
         color: pal.blue,
         halo: pal.halo,
       });
-      handLabel(ctx, `μ(${pVal},${qVal}) = ${qr.muPQ}`, ox + rectW * 0.28, oy - rectH * 0.76, {
-        size: rectW < 180 ? 14 : 19,
+      handLabel(ctx, `μ(${pVal},${qVal}) = ${qr.muPQ}`, ax, ay, {
+        size: rectW < 180 ? 13 : 17,
         color: pal.violet,
         halo: pal.halo,
       });
@@ -244,9 +274,9 @@ export const eisensteinQrProof: ProofModule = {
       { text: `|R| = ((p−1)/2)((q−1)/2) = ${qr.totalPts}`, color: pal.ink, size: 19, tag: 'box' },
       { text: `Below: μ(${qVal},${pVal}) = ${qr.muQP}`, color: pal.blue, divider: true, tag: 'below' },
       { text: `Above: μ(${pVal},${qVal}) = ${qr.muPQ}`, color: pal.violet, tag: 'above' },
-      { text: `Eisenstein: (q/p) = (−1)^μ(q,p)`, color: pal.gold, size: 19, divider: true, tag: 'qr' },
+      { text: `Eisenstein: μ(q,p) mod 2 → (q/p)`, color: pal.gold, size: 17, divider: true, tag: 'qr' },
       {
-        text: `(${qVal}/${pVal})(${pVal}/${qVal}) = (−1)^${qr.totalPts} = ${qr.sign === 1 ? '+1' : '−1'}`,
+        text: `(${qVal}/${pVal})(${pVal}/${qVal}) = (−1)${toSup(qr.totalPts)} = ${qr.sign === 1 ? '+1' : '−1'}`,
         color: pal.green,
         tag: 'qr',
         highlight: stepIdx === 3 ? pal.green : undefined,

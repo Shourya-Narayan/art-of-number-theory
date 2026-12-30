@@ -69,7 +69,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$(a^k - 1)(a^k + 1) \\equiv 0 \\pmod{p}$', tone: 'green', tag: 'factor-2k' }],
       },
       {
-        label: '3. Rule out aᵏ ≡ 1 (mod p) by minimality of ordp(a) = 2k',
+        label: '3. Rule out aᵏ ≡ 1 (mod p) by minimality of ordₚ(a) = 2k',
         lines: [
           {
             math: '0 < k < 2k = \\operatorname{ord}_p(a) \\implies a^k \\not\\equiv 1 \\pmod{p} \\implies p \\nmid (a^k - 1)',
@@ -735,7 +735,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'm \\in \\mathbb{Z}_{>0}, \\qquad m = 10^t r = 2^t \\cdot 5^t \\cdot r \\qquad (t \\ge 0,\\; 10 \\nmid r)',
-            reason: 'Under $\\mathbb{N} = \\mathbb{Z}_{>0}$, peel off all $t$ trailing zeros of $m$ so $r$ has nonzero units digit.',
+            reason: 'Under the standard ISI convention $\\mathbb{N} = \\mathbb{Z}_{>0}$ (excluding $m = 0 = 0^2$), peel off all $t$ trailing zeros of $m$ so $r$ has nonzero units digit.',
           },
           {
             math: '\\text{digits}(r) \\subseteq \\{0, 6\\} \\text{ and } 10 \\nmid r \\implies r \\equiv 6 \\pmod{10}',
@@ -759,7 +759,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'r \\bmod 100 \\in \\{6,\\; 06,\\; 66\\} \\implies r \\equiv 2 \\pmod{4} \\implies v_2(r) = 1',
-            reason: 'Check all possible last two digits of $r$: $6 \\equiv 2$ and $66 = 4 \\cdot 16 + 2 \\equiv 2 \\pmod{4}$, forcing $2 \\parallel r$.',
+            reason: 'Check all three possible last-two-digit endings of $r$ ($6$, $06$, and $66$): each is $\\equiv 2 \\pmod{4}$, forcing $2 \\parallel r$ and $v_2(r) = 1$.',
           },
           {
             math: 'v_2(m) = t + v_2(r) = t + 1, \\qquad v_5(m) = t \\implies v_2(m) - v_5(m) = 1',
@@ -778,7 +778,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'm = k^2 \\xRightarrow{\\text{Thm 2.13(1)}} 2 \\mid v_2(m) \\quad \\text{and} \\quad 2 \\mid v_5(m)',
-            reason: 'In the unique prime factorization of any perfect square, every prime valuation is even.',
+            reason: 'By unique prime factorization (Theorem 2.13(1)), every prime valuation of a perfect square is even.',
           },
           {
             math: '2 \\mid \\bigl(v_2(m) - v_5(m)\\bigr) = 1 \\; (\\bot)',
@@ -1021,7 +1021,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\gcd(n, p - 1) = 1 \\implies n = 1$', tone: 'blue', tag: 'min-p-minus' }],
       },
       {
-        label: '2. Part (2): n | (2ⁿ + 1) forces ordp(2) | gcd(2n, p − 1) = 2',
+        label: '2. Part (2): n | (2ⁿ + 1) forces ordₚ(2) | gcd(2n, p − 1) = 2',
         whyMove:
           'Apply the same minimal-prime move $p = P^-(n)$ to $n \\mid (2^n + 1)$, squaring $2^n \\equiv -1 \\pmod{p}$ to $2^{2n} \\equiv 1 \\pmod{p}$ so $\\gcd(2n, p - 1)$ collapses all the way down to $2$.',
         lines: [
@@ -1076,7 +1076,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
     id: 'l3.2',
     chapter: 9,
     badge: 'L3.2',
-    title: 'Odd Prime Divisors of a^(2ᵏ) + 1 and Dirichlet Special Case',
+    title: 'Odd Prime Divisors of Fermat-Type Powers and Dirichlet’s 1 (mod 2ᵏ⁺¹) Case',
     kind: 'L3',
     stage: 'L3',
     mode: 'algebraic',
@@ -1090,7 +1090,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
       'For any odd prime $p \\mid (a^{2^k} + 1)$, the congruence $a^{2^k} \\equiv -1 \\pmod{p}$ implies $a^{2^{k+1}} \\equiv 1 \\pmod{p}$ while ruling out $a^{2^k} \\equiv 1 \\pmod{p}$, pinning down $\\operatorname{ord}_p(a) = 2^{k+1} \\mid (p - 1)$.\n\nOnce every odd prime divisor of $a^{2^k} + 1$ is forced into $1 \\pmod{2^{k+1}}$, evaluating at $a = 2p_1 \\cdots p_m$ yields a Euclid-style proof of infinitude.',
     steps: [
       {
-        label: '1. Pin down ordp(a) = 2ᵏ⁺¹ for every odd prime p | (a^(2ᵏ) + 1)',
+        label: '1. Pin down ordₚ(a) = 2ᵏ⁺¹ for every odd prime divisor p',
         whyMove:
           'Generalize the Fermat-number order argument to an arbitrary base $a > 1$: because $2^{k+1}$ is a pure power of $2$, the congruence $a^{2^k} \\equiv -1 \\pmod{p}$ fixes $\\operatorname{ord}_p(a) = 2^{k+1}$ directly via Theorem 9.2(1).',
         lines: [
@@ -1115,7 +1115,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$2^{k+1} = \\operatorname{ord}_p(a) \\mid (p - 1)$', tone: 'blue', tag: 'ord-2k1' }],
       },
       {
-        label: '2. Construct odd Euclid number N = (2p₁⋯pₘ)^(2ᵏ) + 1',
+        label: '2. Construct the odd Euclid integer N from a = 2p₁⋯pₘ',
         whyMove:
           'To turn the congruence restriction on prime factors of $a^{2^k} + 1$ into an infinitude proof, choose an even base $a = 2p_1 \\cdots p_m$ so $N = a^{2^k} + 1$ stays odd and coprime to every listed prime.',
         lines: [
@@ -1151,7 +1151,7 @@ export const CH09_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'N \\equiv 1 \\pmod{p_i} \\implies q \\notin \\{p_1, \\dots, p_m\\} \\; (\\bot)',
-            reason: 'Because $N \\equiv 1 \\pmod{p_i}$, the divisor $q$ misses every prime on the finite list and yields a contradiction.',
+            reason: 'Because $N \\equiv 1 \\pmod{p_i}$, the divisor $q$ misses every prime on the finite list, contradicting finiteness and proving infinitely many primes satisfy $q \\equiv 1 \\pmod{2^{k+1}}$ for every $k \\ge 0$.',
             highlight: true,
           },
         ],

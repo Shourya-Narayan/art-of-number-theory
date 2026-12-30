@@ -25,7 +25,7 @@ export const CH01_BRIDGES: ProofItemData[] = [
         lines: [
           {
             math: 'a \\mid b \\iff \\exists\\, k \\in \\mathbb{Z} \\text{ such that } b = ak \\quad (a \\neq 0)',
-            reason: 'A true/false statement about integers, not the rational number $a/b$.',
+            reason: 'A true/false statement about integers (divisor on the left, multiple on the right), not the rational number $a/b$.',
             highlight: true,
           },
           {
@@ -62,7 +62,7 @@ export const CH01_BRIDGES: ProofItemData[] = [
           },
           {
             math: 'd \\mid (2n + 3),\\; d \\mid (5n + 7) \\implies d \\mid \\underbrace{5(2n+3) - 2(5n+7)}_{\\text{LHS}} = \\underbrace{1}_{\\text{RHS}} \\implies d \\mid 1',
-            reason: 'Matching $10n$ eliminates $n$ completely, forcing any positive common divisor to equal $1$.',
+            reason: 'Matching $10n$ eliminates $n$ for every integer $n$, forcing $d = \\pm 1$ (so the only positive common divisor is $1$).',
           },
         ],
         math: [
@@ -82,7 +82,7 @@ export const CH01_BRIDGES: ProofItemData[] = [
           },
           {
             math: '-17 = 5(-4) + 3 \\qquad (0 \\le 3 < 5)',
-            reason: 'For a negative dividend, step down past $-17$ to $-20$ so the remainder stays in $[0, 4]$.',
+            reason: 'For a negative dividend, step down past $-17$ to $-20$ so quotient is $-4$ and remainder is $3 \\in [0, 4]$, never $-2$.',
             highlight: true,
           },
         ],

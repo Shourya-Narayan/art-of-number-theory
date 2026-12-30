@@ -76,7 +76,7 @@ export const pandigitalRepunitProof: ProofModule = {
         const cfg = PAIR_BASE_CONFIGS[clamp(Math.round(val), 0, PAIR_BASE_CONFIGS.length - 1)];
         const pan = computePandigitalBlocks(cfg.top, extra?.flipMask ?? 0);
         return [
-          { text: pan.isValid10Digit ? `10 digits ✓ · ${pan.quotient11111}·11111` : `Starts with 0 (excluded!)`, tag: 'pan-count', tone: pan.isValid10Digit ? 'green' : 'red' },
+          { text: pan.isValid10Digit ? `10 digits ✓ · ${pan.quotient11111}·11111` : `Starts with 0 (excluded)`, tag: 'pan-count', tone: pan.isValid10Digit ? 'green' : 'red' },
           { text: `Total valid = 3456`, tag: 'pan-count', tone: 'green' },
           { text: `□`, tone: 'green' },
         ];
@@ -249,7 +249,7 @@ export const pandigitalRepunitProof: ProofModule = {
       ctx,
       pan.isValid10Digit
         ? `N = ${pan.fullString} = 11111 · ${pan.quotient11111}  (Valid 10-digit ✓)`
-        : `a = 0 trap! N = ${pan.fullString} has only 9 digits (excluded from 3840 → 3456)`,
+        : `Leading a = 0: N = ${pan.fullString} has only 9 digits (excluded: 3840 → 3456)`,
       layout.leftCx,
       footY + 16,
       { size: 13.5, color: pan.isValid10Digit ? pal.green : pal.red }

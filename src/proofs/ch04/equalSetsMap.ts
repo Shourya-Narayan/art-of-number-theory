@@ -87,9 +87,11 @@ export const equalSetsMapProof: ProofModule = {
       { pillW: 72, gap: 8, fontSize: 13, seedBase: 24010 }
     );
 
+    const nodeR = m > 9 ? 12 : m > 8 ? 14 : 15;
+    const headerY = pillBot + 24;
     const stage = computeStageBox(layout, {
-      topY: pillBot + 22,
-      bottomPad: 26,
+      topY: headerY + nodeR + 22,
+      bottomPad: nodeR + 14,
       sidePad: 24,
       maxW: 220,
     });
@@ -98,10 +100,9 @@ export const equalSetsMapProof: ProofModule = {
     const rightColX = stage.cx + colGap / 2;
     const topY = stage.y;
     const rowStep = stage.h / Math.max(1, m - 1);
-    const nodeR = m > 9 ? 13 : 16;
 
-    handLabel(ctx, `S = ℤ/${m}ℤ`, leftColX, topY - 18, { size: 16, color: pal.blue });
-    handLabel(ctx, `${a}S mod ${m}`, rightColX, topY - 18, { size: 16, color: info.isBijection ? pal.green : pal.red });
+    handLabel(ctx, `S = ℤ/${m}ℤ`, leftColX, headerY, { size: 16, color: pal.blue });
+    handLabel(ctx, `${a}S mod ${m}`, rightColX, headerY, { size: 16, color: info.isBijection ? pal.green : pal.red });
 
     const hitSet = new Set(info.image);
 

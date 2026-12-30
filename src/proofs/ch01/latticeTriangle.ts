@@ -352,7 +352,7 @@ export const latticeTriangleProof: ProofModule = {
             color: pal.gold,
             halo: pal.halo,
           });
-          handLabel(ctx, `−u=−${info.u}`, elbowX + 6, (elbowY + p2y) / 2, {
+          handLabel(ctx, `−u=−${info.u}`, elbowX + 10, (elbowY + p2y) / 2, {
             size: 13,
             color: pal.gold,
             halo: pal.halo,
@@ -511,7 +511,7 @@ export const latticeTriangleProof: ProofModule = {
 
     // Coprime note when d = 1 on Step 3
     if (stepIdx === 3 && info.onLineCount === 0 && prog > 0.5) {
-      handLabel(ctx, `gcd(${a},${b})=1 → 0 dots on line!`, midX, midY - 16, {
+      handLabel(ctx, `gcd(${a},${b}) = 1 → 0 dots on line`, midX, midY - 16, {
         size: 15,
         color: pal.gold,
         halo: pal.halo,

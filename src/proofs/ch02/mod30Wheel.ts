@@ -25,10 +25,17 @@ const WHEEL_PRESETS: Array<{ n: number; label: string }> = [
   { n: 15, label: 'n=15 (49=7² fails)' },
 ];
 
+const SUP_DIGITS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+const toSup = (n: number): string =>
+  String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[Number(ch)] ?? ch)
+    .join('');
+
 function formatPrimeFactorExpr(val: number): string {
   const parts = primeFactorization(val);
-  if (parts.length === 1 && parts[0].exp === 1) return `${val} (PRIME)`;
-  return `${val} = ${parts.map((f) => (f.exp === 1 ? `${f.p}` : `${f.p}^${f.exp}`)).join('·')}`;
+  if (parts.length === 1 && parts[0].exp === 1) return `${val} (prime)`;
+  return `${val} = ${parts.map((f) => (f.exp === 1 ? `${f.p}` : `${f.p}${toSup(f.exp)}`)).join('·')}`;
 }
 
 export const mod30WheelProof: ProofModule = {
@@ -258,7 +265,7 @@ export const mod30WheelProof: ProofModule = {
         ? `φ(30)=8`
         : `${wheel.primeCount} primes`;
     const centerSub =
-      stepIdx < 3 ? `mod 30` : wheel.primeCount === 8 ? `MAX = 8!` : `≤ 8 max`;
+      stepIdx < 3 ? `mod 30` : wheel.primeCount === 8 ? `MAX = 8` : `≤ 8 max`;
     handLabel(ctx, centerMain, cx, cy - 8, {
       size: 19,
       color: stepIdx >= 3 ? pal.green : pal.blue,
@@ -273,10 +280,10 @@ export const mod30WheelProof: ProofModule = {
     // Spoke inspector footer bar
     const inspectText = inspectedSlot
       ? inspectedSlot.status === 'coprime-composite'
-        ? `${formatPrimeFactorExpr(inspectedSlot.val)} · coprime to 30, composite witness!`
+        ? `${formatPrimeFactorExpr(inspectedSlot.val)} · coprime to 30, composite witness`
         : inspectedSlot.isPrime
-        ? `${inspectedSlot.val} is PRIME · survivor (mod 30 ≡ ${inspectedSlot.residue})`
-        : `${formatPrimeFactorExpr(inspectedSlot.val)} · eliminated by ${inspectedSlot.status.replace('div', '')} | x`
+        ? `${inspectedSlot.val} is prime · survivor (mod 30 ≡ ${inspectedSlot.residue})`
+        : `${formatPrimeFactorExpr(inspectedSlot.val)} · eliminated (divisible by ${inspectedSlot.status.replace('div', '')})`
       : `Click any number around the wheel to inspect its prime factors (${wheel.coprimeCount - wheel.primeCount} coprime composite${wheel.coprimeCount - wheel.primeCount === 1 ? '' : 's'} in S(${n}))`;
     const inspectCol = inspectedSlot
       ? inspectedSlot.isPrime
@@ -293,9 +300,9 @@ export const mod30WheelProof: ProofModule = {
 
     const summary: SummaryLine[] = [
       { text: `Block S(${n}) = {${n + 6}..${n + 35}}`, color: pal.blue, tag: 'wheel' },
-      { text: `2 | x removed: −15 → 15`, color: pal.red, size: 18.5, tag: 'div2' },
-      { text: `3 | x (odd): −5 → 10`, color: pal.gold, size: 18.5, tag: 'div3' },
-      { text: `5 | x (coprime 6): −2 → 8`, color: pal.violet, size: 18.5, tag: 'div5' },
+      { text: `Multiples of 2: −15 → 15`, color: pal.red, size: 17.5, tag: 'div2' },
+      { text: `Odd mults of 3: −5 → 10`, color: pal.gold, size: 17.5, tag: 'div3' },
+      { text: `Remaining mults of 5: −2 → 8`, color: pal.violet, size: 17.5, tag: 'div5' },
       {
         text: `8 spokes ≡ {1,7,11,13,17,19,23,29}`,
         color: pal.blue,

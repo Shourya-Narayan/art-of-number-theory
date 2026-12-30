@@ -1011,12 +1011,12 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         pillTone: 'green',
       },
       interactiveCheck: {
-        promptText: 'For $\\alpha = 3 + \\sqrt{8}$ ($\\beta = 3 - \\sqrt{8} \\in (0, 1)$), the recurrence $S_{n+2} = 6S_{n+1} - S_n$ starts at $S_0 = 2, S_1 = 6$. Compute the exact integer $\\lfloor (3 + \\sqrt{8})^3 \\rfloor$:',
-        inputPrefix: '$\\lfloor (3 + \\sqrt{8})^3 \\rfloor =$',
-        acceptedAnswers: ['197'],
-        correctFeedback: 'Correct: $S_2 = 6(6) - 2 = 34$ and $S_3 = 6(34) - 6 = 198$; since $0 < \\beta^3 < 1$, $\\lfloor (3 + \\sqrt{8})^3 \\rfloor = S_3 - 1 = 197$.',
-        wrongFeedback: 'Compute $S_2 = 6S_1 - S_0 = 34$ and $S_3 = 6S_2 - S_1 = 198$, then subtract $1$ because $0 < \\beta^3 < 1$.',
-        revealAnswer: 'Answer: $197$. We obtain $S_2 = 34$, $S_3 = 198$, and because $0 < (3 - \\sqrt{8})^3 < 1$, $\\lfloor (3 + \\sqrt{8})^3 \\rfloor = 198 - 1 = 197$.',
+        promptText: 'For $\\alpha = 4 + \\sqrt{15}$ ($\\beta = 4 - \\sqrt{15} \\in (0, 1)$), the recurrence $S_{n+2} = 8S_{n+1} - S_n$ starts at $S_0 = 2, S_1 = 8$. Compute the exact integer $\\lfloor (4 + \\sqrt{15})^3 \\rfloor$:',
+        inputPrefix: '$\\lfloor (4 + \\sqrt{15})^3 \\rfloor =$',
+        acceptedAnswers: ['487'],
+        correctFeedback: 'Correct: $S_2 = 8(8) - 2 = 62$ and $S_3 = 8(62) - 8 = 488$; since $0 < \\beta^3 < 1$, $\\lfloor (4 + \\sqrt{15})^3 \\rfloor = S_3 - 1 = 487$.',
+        wrongFeedback: 'Compute $S_2 = 8S_1 - S_0 = 62$ and $S_3 = 8S_2 - S_1 = 488$, then subtract $1$ because $0 < \\beta^3 < 1$.',
+        revealAnswer: 'Answer: $487$. We obtain $S_2 = 62$, $S_3 = 488$, and because $0 < (4 - \\sqrt{15})^3 < 1$, $\\lfloor (4 + \\sqrt{15})^3 \\rfloor = 488 - 1 = 487$.',
       },
     },
     proof: {
@@ -1153,7 +1153,7 @@ export const CH07_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         pillTone: 'green',
       },
       interactiveCheck: {
-        promptText: 'For $\\alpha = \\sqrt{3} \\approx 1.7321$ and $N = 5$, both $j = 1$ ($\\lfloor 1\\sqrt{3} \\rfloor = 1$, $\\{1\\sqrt{3}\\} \\approx 0.7321$) and $k = 5$ ($\\lfloor 5\\sqrt{3} \\rfloor = 8$, $\\{5\\sqrt{3}\\} \\approx 0.6603$) land in $[0.6, 0.8)$. What integer numerator $p = \\lfloor k\\alpha \\rfloor - \\lfloor j\\alpha \\rfloor$ does Dirichlet’s construction produce for $q = 5 - 1 = 4$?',
+        promptText: 'For $\\alpha = \\sqrt{3} \\approx 1.7321$ and $N = 5$, the indices $j = 1$ ($\\lfloor 1\\sqrt{3} \\rfloor = 1$, $\\{1\\sqrt{3}\\} \\approx 0.7321$) and $k = 5$ ($\\lfloor 5\\sqrt{3} \\rfloor = 8$, $\\{5\\sqrt{3}\\} \\approx 0.6603$) share the subinterval $[0.6, 0.8)$. What integer numerator $p = \\lfloor k\\alpha \\rfloor - \\lfloor j\\alpha \\rfloor$ does Dirichlet’s construction produce for $q = 5 - 1 = 4$?',
         inputPrefix: '$p =$',
         acceptedAnswers: ['7'],
         correctFeedback: 'Correct: $p = \\lfloor 5\\sqrt{3} \\rfloor - \\lfloor 1\\sqrt{3} \\rfloor = 8 - 1 = 7$, yielding $|4\\sqrt{3} - 7| \\approx 0.0718 < 1/5$ and $|\\sqrt{3} - 7/4| \\approx 0.0179 < 1/20$.',

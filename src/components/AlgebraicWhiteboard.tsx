@@ -781,7 +781,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           if (!step) continue;
           list.push({
             id: `wb-sec-step-${idx}`,
-            label: step.label,
+            label: stripLeadingStepNumber(step.label),
             kind: 'step',
             stepIndex: idx,
           });
@@ -1267,7 +1267,11 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                   {readinessDisplay.label}
                 </span>
               )}
-              <span className="text-[var(--muted)]">Review first:</span>
+              <span className="text-[var(--muted)]">
+                {readiness.weakestFirst.some((d) => !d.isDirect)
+                  ? 'Foundation chain:'
+                  : 'Review first:'}
+              </span>
             </div>
             <div className="flex items-center gap-1.5 flex-wrap shrink-0">
               {readiness.weakestFirst.slice(0, 3).map((diag, idx) => (
@@ -1470,9 +1474,15 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
             id="toyExampleCard"
             className="sketch-card px-4 sm:px-5 py-4 space-y-3"
           >
-            <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--green)]">
-              <Compass size={14} />
-              <span>Small Example · {item.toyExample.title}</span>
+            <div className="flex items-center flex-wrap gap-x-2 gap-y-1">
+              <span className="inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--green)] shrink-0">
+                <Compass size={14} />
+                <span>Small Example</span>
+              </span>
+              <span className="text-[var(--muted)]/60 select-none" aria-hidden="true">·</span>
+              <span className="text-[13.5px] font-semibold text-[var(--ink)]/92 leading-snug">
+                <MathText text={item.toyExample.title} disableLinks />
+              </span>
             </div>
             <div className="text-[14.5px] sm:text-[15px] leading-[1.75] text-[var(--ink)]/92">
               <MathText text={item.toyExample.setup} />
@@ -1671,16 +1681,16 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
                               key={lIdx}
                               className={`space-y-1.5 ${
                                 line.highlight
-                                  ? 'pl-3.5 sm:pl-4 py-2 border-l-[3px] border-l-[var(--accent)] bg-[var(--accent-soft)]/14 rounded-r-xl'
+                                  ? 'pl-3.5 sm:pl-4 pr-3 py-2.5 border-l-[3px] border-l-[var(--accent)] bg-[var(--accent-soft)]/14 rounded-r-xl'
                                   : ''
                               }`}
                             >
-                              <p className="m-0 text-[14.5px] sm:text-[15px] leading-[1.68] text-[var(--ink)]/82">
-                                <MathText text={line.reason} />
-                              </p>
                               <div className="math-scroll-box overflow-x-auto py-0.5">
                                 <MathBlock latex={line.math} />
                               </div>
+                              <p className="m-0 text-[14px] sm:text-[14.5px] leading-[1.68] text-[var(--ink)]/80">
+                                <MathText text={line.reason} />
+                              </p>
                             </div>
                           ))}
                         </div>

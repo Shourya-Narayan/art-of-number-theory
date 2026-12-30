@@ -284,7 +284,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\left\\lfloor \\sqrt{n} + \\sqrt{n + 1} \\right\\rfloor = m = \\left\\lfloor \\sqrt{4n + 2} \\right\\rfloor',
-            reason: 'By Def 7.1, every real number in $[m, m + 1)$ shares the floor $m$.',
+            reason: 'By Def 7.1, every real number in $[m, m + 1)$ shares the floor $m$ (so both equal $m = \\lfloor \\sqrt{4n + 1} \\rfloor$ as well).',
             highlight: true,
           },
         ],
@@ -543,7 +543,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '1 \\le r \\le k \\implies f(k^2 + r) = (k^2 + r) + k = k^2 + k + r \\quad (t = r \\in \\{1, \\dots, k\\})',
-            reason: 'Since $\\lfloor \\sqrt{k^2 + r} \\rfloor = k$, one application of $f$ enters the upper half with offset $t = r$.',
+            reason: 'Since $\\lfloor \\sqrt{k^2 + r} \\rfloor = k$, one application of $f$ enters the upper half with offset $t = r$, reducing the problem without loss of generality to an upper-half iterate $n = k^2 + k + t$ ($1 \\le t \\le k$).',
             highlight: true,
           },
         ],
@@ -591,7 +591,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'f^{2(t - 1)}(k^2 + k + t) = (k + t - 1)^2 + (k + t - 1) + 1',
-            reason: 'Repeating Step 3 a total of $t - 1$ times raises the block index to $k + t - 1$ and lowers the offset to $1$.',
+            reason: 'Since the positive integer offset $t$ decreases by $1$ every two iterations, repeating Step 3 a total of $t - 1$ times ($0$ cycles if $t = 1$) raises the block index to $k + t - 1$ and lowers the offset to $1$.',
           },
           {
             math: 'f^{2t - 1}(k^2 + k + t) = \\bigl((k + t - 1) + 1\\bigr)^2 = (k + t)^2',
@@ -754,7 +754,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '0 < \\beta^n < 1 \\implies 0 < 1 - \\beta^n < 1 \\implies \\{\\alpha^n\\} = 1 - \\beta^n',
-            reason: 'Uniqueness of the floor–fractional split (Def 7.1) identifies $\\{\\alpha^n\\} = 1 - \\beta^n$ (Thm 7.11(1)).',
+            reason: 'Uniqueness of the floor–fractional split (Def 7.1) identifies $\\{\\alpha^n\\} = 1 - \\beta^n$ (Thm 7.11(1)), showing $\\alpha^n$ approaches the integer $S_n$ strictly from below.',
             highlight: true,
           },
         ],
@@ -823,7 +823,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '2x - [x] = 2(n + f) - n = n + 2f \\implies |n + 2f| = 4 \\iff n + 2f = \\pm 4',
-            reason: 'Substitute $x = n + f$ and split the absolute value into $+4$ and $-4$, keeping $0 \\le 2f < 2$.',
+            reason: 'Substitute $x = n + f$ and split the absolute value into $+4$ and $-4$, keeping $0 \\le 2f < 2$ to restrict $n$ to just two integers per sign.',
             highlight: true,
           },
         ],
@@ -1037,7 +1037,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\left\\lfloor \\frac{2024}{45} \\right\\rfloor = \\left\\lfloor 45 - \\frac{1}{45} \\right\\rfloor = 44',
-            reason: 'By Lem 7.3(2), there are $44$ multiples of $45$ in $\\{1, \\dots, 2024\\}$ (one short of $45$).',
+            reason: 'By Lem 7.3(2), since $2025 = 45^2$ is $1$ above $2024$, there are $44$ multiples of $45$ in $\\{1, \\dots, 2024\\}$, not $45$ (ruling out distractor C).',
             highlight: true,
           },
         ],
@@ -1462,7 +1462,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'x_{2k} \\equiv x_{2(k-1)} - 1 \\equiv \\dots \\equiv x_0 - k = 1 - k \\pmod{1998}',
-            reason: 'Stepping downward by $2$ in the index $k$ times subtracts $k$ from $x_0 = 1$.',
+            reason: 'Because $1998$ is even, stepping downward by $2$ in the index $k$ times lands directly at $x_0 = 1$ (without ever needing $x_1$) and subtracts $k$.',
           },
           {
             math: 'x_{1998} = x_{2 \\cdot 999} \\equiv 1 - 999 = -998 \\equiv 1000 \\pmod{1998}',
@@ -1617,7 +1617,7 @@ export const CH07_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '-1 < x < 0 \\implies \\text{LHS} = 0; \\qquad -3 \\le x \\le -1 \\implies \\text{LHS} \\le (-3)\\lfloor (-3) \\cdot 9 \\rfloor = 81 < 88',
-            reason: 'On $[-3, -2)$ we get $\\lfloor -3x \\rfloor \\le 9$, capping the product at $81$ (and at $16$ on $[-2, -1]$).',
+            reason: 'On $[-3, -2)$, $\\lfloor x \\rfloor = -3$ gives $6 < -3x \\le 9$, so $\\lfloor -3x \\rfloor \\le 9$ and $\\lfloor x\\lfloor -3x \\rfloor \\rfloor \\ge -27$, capping LHS at $(-3)(-27) = 81$ (and at $(-2)(-8) = 16$ on $[-2, -1]$).',
           },
           {
             math: 'x < -3 \\implies \\lfloor x \\rfloor \\le -4,\\; \\bigl\\lfloor x\\lfloor x \\rfloor \\bigr\\rfloor \\ge 12 \\implies x\\bigl\\lfloor x\\lfloor x \\rfloor \\bigr\\rfloor < -36 \\implies \\text{LHS} > (-3)(-37) = 111',

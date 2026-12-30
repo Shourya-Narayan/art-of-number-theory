@@ -27,11 +27,33 @@ interface LassoPreset {
   primeNote: string;
 }
 
+const SUP_MAP: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+  '+': '⁺',
+  '-': '⁻',
+};
+
+function toSup(val: number | string): string {
+  return String(val)
+    .split('')
+    .map((ch) => SUP_MAP[ch] ?? ch)
+    .join('');
+}
+
 const LASSO_PRESETS: LassoPreset[] = [
-  { a: 6, n: 100, targetK: 2025, primeNote: '100 = 2²·5², v₂=2' },
-  { a: 2, n: 20, targetK: 2025, primeNote: '20 = 2²·5, v₂=2' },
-  { a: 6, n: 20, targetK: 2025, primeNote: '20 = 2²·5, v₂=2' },
-  { a: 4, n: 18, targetK: 2025, primeNote: '18 = 2·3², v₃=2' },
+  { a: 6, n: 100, targetK: 2025, primeNote: '100 = 2²·5², v₂ = 2' },
+  { a: 2, n: 20, targetK: 2025, primeNote: '20 = 2²·5, v₂ = 2' },
+  { a: 6, n: 20, targetK: 2025, primeNote: '20 = 2²·5, v₂ = 2' },
+  { a: 4, n: 18, targetK: 2025, primeNote: '18 = 2·3², v₂ = 1' },
 ];
 
 export const eulerLassoProof: ProofModule = {
@@ -49,7 +71,7 @@ export const eulerLassoProof: ProofModule = {
     defaultValue: 0,
     formatValue: (v) => {
       const pr = LASSO_PRESETS[clamp(Math.round(v), 0, LASSO_PRESETS.length - 1)];
-      return `${pr.a}^k mod ${pr.n} (gcd=${gcd(pr.a, pr.n)})`;
+      return `${pr.a}ᵏ mod ${pr.n} (gcd = ${gcd(pr.a, pr.n)})`;
     },
   },
   steps: [
@@ -86,8 +108,13 @@ export const eulerLassoProof: ProofModule = {
       chips: (v) => {
         const pr = LASSO_PRESETS[clamp(Math.round(v), 0, LASSO_PRESETS.length - 1)];
         const las = computeEulerLasso(pr.a, pr.n);
+        const redK = las.reducedExp(pr.targetK);
         return [
-          { text: `${pr.a}^k ≡ ${pr.a}^(φ+k mod φ) ≡ ${las.evalMod(pr.targetK)}`, tag: 'eval', tone: 'green' },
+          {
+            text: `${pr.a}${toSup(pr.targetK)} ≡ ${pr.a}${toSup(redK)} ≡ ${las.evalMod(pr.targetK)} (mod ${pr.n})`,
+            tag: 'eval',
+            tone: 'green',
+          },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -105,7 +132,7 @@ export const eulerLassoProof: ProofModule = {
       layout,
       LASSO_PRESETS.map((item, idx) => ({
         id: `lasso-preset-${idx}`,
-        label: `${item.a}^k mod ${item.n}`,
+        label: `${item.a}ᵏ mod ${item.n}`,
         active: idx === pIdx,
         tone: 'gold' as const,
         onClick: () => setParam?.(idx),
@@ -138,7 +165,7 @@ export const eulerLassoProof: ProofModule = {
       color: pal.gold,
       halo: pal.halo,
     });
-    handLabel(ctx, `Periodic Cycle (L = ${las.period} | φ(${pr.n})=${las.phiN})`, cycleCx, headerY, {
+    handLabel(ctx, `Periodic Cycle (L = ${las.period} | φ(${pr.n}) = ${las.phiN})`, cycleCx, headerY, {
       size: 17,
       color: pal.blue,
       halo: pal.halo,
@@ -295,7 +322,7 @@ export const eulerLassoProof: ProofModule = {
     if (stepIdx >= 3) {
       handLabel(
         ctx,
-        `${pr.a}^${pr.targetK} ≡ ${pr.a}^(${las.phiN}+${pr.targetK % las.phiN}) = ${pr.a}^${reducedK} ≡ ${targetVal} (mod ${pr.n})`,
+        `${pr.a}${toSup(pr.targetK)} ≡ ${pr.a}${toSup(`${las.phiN}+${pr.targetK % las.phiN}`)} = ${pr.a}${toSup(reducedK)} ≡ ${targetVal} (mod ${pr.n})`,
         layout.leftCx,
         Math.min(layout.safeBot - 18, cy + cycleR + 50),
         {
@@ -308,7 +335,7 @@ export const eulerLassoProof: ProofModule = {
     }
 
     const summary: SummaryLine[] = [
-      { text: `${pr.a}^k mod ${pr.n}  (${pr.primeNote})`, color: pal.blue, size: 17, tag: 'tail' },
+      { text: `${pr.a}ᵏ mod ${pr.n}  (${pr.primeNote})`, color: pal.blue, size: 17, tag: 'tail' },
       {
         text: `Tail: ${las.tail.map((x) => x.val).join(' → ')} (k < ${las.preperiod})`,
         color: pal.gold,
@@ -316,7 +343,7 @@ export const eulerLassoProof: ProofModule = {
         tag: 'tail',
       },
       {
-        text: `Loop (L=${las.period}): ${las.cycle.map((x) => x.val).join('→')}`,
+        text: `Loop (L = ${las.period}): ${las.cycle.map((x) => x.val).join('→')}`,
         color: pal.blue,
         size: 17,
         tag: 'cycle',
@@ -330,13 +357,13 @@ export const eulerLassoProof: ProofModule = {
         highlight: stepIdx === 2 ? pal.violet : undefined,
       },
       {
-        text: `k=${pr.targetK} → ${las.phiN}+(${pr.targetK} mod ${las.phiN})=${reducedK}`,
+        text: `k = ${pr.targetK} → ${las.phiN} + (${pr.targetK} mod ${las.phiN}) = ${reducedK}`,
         color: pal.ink,
         size: 18,
         tag: 'eval',
       },
       {
-        text: `${pr.a}^${pr.targetK} ≡ ${targetVal} (mod ${pr.n})`,
+        text: `${pr.a}${toSup(pr.targetK)} ≡ ${targetVal} (mod ${pr.n})`,
         color: pal.green,
         divider: true,
         tag: 'eval',

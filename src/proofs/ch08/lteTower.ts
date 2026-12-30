@@ -29,11 +29,51 @@ interface LtePreset {
   note: string;
 }
 
+const SUP_DIGITS: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+};
+
+const SUB_DIGITS: Record<string, string> = {
+  '0': '₀',
+  '1': '₁',
+  '2': '₂',
+  '3': '₃',
+  '4': '₄',
+  '5': '₅',
+  '6': '₆',
+  '7': '₇',
+  '8': '₈',
+  '9': '₉',
+};
+
+function toSup(n: number): string {
+  return String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[ch] ?? ch)
+    .join('');
+}
+
+function toSub(n: number): string {
+  return String(n)
+    .split('')
+    .map((ch) => SUB_DIGITS[ch] ?? ch)
+    .join('');
+}
+
 const LTE_PRESETS: LtePreset[] = [
-  { short: '7³−1 (p=3)', label: 'p=3: 7³−1³ (odd p, a=1)', p: 3, x: 7, y: 1, n: 3, note: 'Unique min at k=1 ⇒ +1 lift' },
-  { short: '11⁵−1 (p=5)', label: 'p=5: 11⁵−1⁵ (odd p, a=1)', p: 5, x: 11, y: 1, n: 5, note: 'Unique min at k=1 ⇒ +1 lift' },
-  { short: '3²−1 (tie)', label: 'p=2: 3²−1² (tie at a=1)', p: 2, x: 3, y: 1, n: 2, note: 'k=1 & k=2 tie at v₂=2 ⇒ jump to 3' },
-  { short: '5²−1 (4|x−y)', label: 'p=2: 5²−1² (4|x−y, a=2)', p: 2, x: 5, y: 1, n: 2, note: '4 | x−y breaks tie ⇒ +1 lift' },
+  { short: '7³ − 1 (p=3)', label: 'p=3: 7³ − 1³ (odd p, a=1)', p: 3, x: 7, y: 1, n: 3, note: 'Unique min at k=1 ⇒ +1 lift' },
+  { short: '11⁵ − 1 (p=5)', label: 'p=5: 11⁵ − 1⁵ (odd p, a=1)', p: 5, x: 11, y: 1, n: 5, note: 'Unique min at k=1 ⇒ +1 lift' },
+  { short: '3² − 1 (tie)', label: 'p=2: 3² − 1² (tie at a=1)', p: 2, x: 3, y: 1, n: 2, note: 'k=1 & k=2 tie at v₂=2 ⇒ jump to 3' },
+  { short: '5² − 1 (4 | (x−y))', label: 'p=2: 5² − 1² (4 | (x−y), a=2)', p: 2, x: 5, y: 1, n: 2, note: '4 | (x−y) breaks tie ⇒ +1 lift' },
 ];
 
 export const lteTowerProof: ProofModule = {
@@ -58,9 +98,10 @@ export const lteTowerProof: ProofModule = {
       chips: (idx) => {
         const pr = LTE_PRESETS[clamp(Math.round(idx), 0, LTE_PRESETS.length - 1)];
         const a = vp(pr.x - pr.y, pr.p);
+        const pSup = toSup(pr.p);
         return [
-          { text: `d = ${pr.x} − ${pr.y} = ${pr.x - pr.y},  a = v_${pr.p}(d) = ${a}`, tag: 'base', tone: 'blue' },
-          { text: `Expand (y + d)^${pr.p} − y^${pr.p}`, tag: 'terms', tone: 'ink' },
+          { text: `d = ${pr.x} − ${pr.y} = ${pr.x - pr.y},  a = v${toSub(pr.p)}(d) = ${a}`, tag: 'base', tone: 'blue' },
+          { text: `Expand (y + d)${pSup} − y${pSup}`, tag: 'terms', tone: 'ink' },
         ];
       },
     },
@@ -71,9 +112,11 @@ export const lteTowerProof: ProofModule = {
         const pr = LTE_PRESETS[clamp(Math.round(idx), 0, LTE_PRESETS.length - 1)];
         const a = vp(pr.x - pr.y, pr.p);
         const isTie = pr.p === 2 && a === 1;
+        const pSub = toSub(pr.p);
+        const yPow = pr.p - 1 === 1 ? 'y' : `y${toSup(pr.p - 1)}`;
         return [
-          { text: `k=1: v_${pr.p}(p·y^{p−1}·d) = ${a + 1}`, tag: 'k1', tone: 'gold' },
-          { text: `k=${pr.p}: v_${pr.p}(d^${pr.p}) = ${pr.p * a}`, tag: 'kp', tone: isTie ? 'red' : 'violet' },
+          { text: `k = 1: v${pSub}(p·${yPow}·d) = ${a + 1}`, tag: 'k1', tone: 'gold' },
+          { text: `k = ${pr.p}: v${pSub}(d${toSup(pr.p)}) = ${pr.p * a}`, tag: 'kp', tone: isTie ? 'red' : 'violet' },
         ];
       },
     },
@@ -86,9 +129,17 @@ export const lteTowerProof: ProofModule = {
         const actual = vp(Math.pow(pr.x, pr.p) - Math.pow(pr.y, pr.p), pr.p);
         const a = vp(pr.x - pr.y, pr.p);
         const isTie = pr.p === 2 && a === 1;
+        const pSub = toSub(pr.p);
+        const pSup = toSup(pr.p);
         return [
-          { text: `v_${pr.p}(${pr.x}^${pr.p}−${pr.y}^${pr.p}) = ${actual}`, tag: 'result', tone: isTie ? 'red' : 'green' },
-          { text: isTie ? `TIE breaks +1 rule (need 4 | x−y)!` : `= v_${pr.p}(x−y) + 1 = ${a + 1} ✓`, tag: 'result', tone: isTie ? 'red' : 'green' },
+          { text: `v${pSub}(${pr.x}${pSup} − ${pr.y}${pSup}) = ${actual}`, tag: 'result', tone: isTie ? 'red' : 'green' },
+          {
+            text: isTie
+              ? `Tie breaks +1 rule (need 4 | (x−y))`
+              : `= v${pSub}(x − y) + 1 = ${a + 1} ✓`,
+            tag: 'result',
+            tone: isTie ? 'red' : 'green',
+          },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -119,15 +170,23 @@ export const lteTowerProof: ProofModule = {
         };
       }),
       registerRegion,
-      { pillW: 112, gap: 8, fontSize: 12, seedBase: 27010 }
+      { pillW: 132, gap: 7, fontSize: 11.5, seedBase: 27010 }
     );
 
+    const pSub = toSub(pr.p);
+    const pSup = toSup(pr.p);
     const terms: Array<{ k: number; label: string; val: number }> = [];
     for (let k = 1; k <= pr.p; k++) {
       const val = k < pr.p ? 1 + k * a : pr.p * a;
+      const yPow = pr.p - 1 === 1 ? 'y' : `y${toSup(pr.p - 1)}`;
       terms.push({
         k,
-        label: k === 1 ? `p·y^${pr.p - 1}d` : k === pr.p ? `d^${pr.p}` : `C(${pr.p},${k})d^${k}`,
+        label:
+          k === 1
+            ? `p·${yPow}d`
+            : k === pr.p
+              ? `d${pSup}`
+              : `C(${pr.p},${k})d${toSup(k)}`,
         val,
       });
     }
@@ -137,10 +196,10 @@ export const lteTowerProof: ProofModule = {
     const stage = computeStageBox(layout, {
       topY: pillBot + 24,
       bottomPad: 74,
-      sidePad: compact ? 36 : 48,
-      maxW: 430,
+      sidePad: compact ? 36 : 52,
+      maxW: 415,
       maxH: 230,
-      centerShiftX: 12,
+      centerShiftX: compact ? 10 : -14,
     });
     const frame = createPlotFrame(stage, {
       xMin: 0,
@@ -155,7 +214,7 @@ export const lteTowerProof: ProofModule = {
     drawPlotGridAndAxes(ctx, pal, frame, {
       xTicks: [],
       yTicks,
-      yAxisLabel: `v_${pr.p}(term)`,
+      yAxisLabel: `v${pSub}(term)`,
       tickFontSize: 12,
       axisLabelFontSize: compact ? 13 : 15,
       axisOverhang: 6,
@@ -174,12 +233,21 @@ export const lteTowerProof: ProofModule = {
       alpha: stepIdx >= 1 ? 0.72 : 0.3,
       seed: 27150,
     });
-    handLabel(ctx, `a+1 = ${a + 1}`, stage.right - 2, minY - 12, {
-      size: compact ? 11 : 13,
-      color: isTie ? pal.red : pal.gold,
-      align: 'right',
-      halo: pal.halo,
-    });
+    if (compact) {
+      handLabel(ctx, `a + 1 = ${a + 1}`, stage.right, stage.y - 6, {
+        size: 11,
+        color: isTie ? pal.red : pal.gold,
+        align: 'right',
+        halo: pal.halo,
+      });
+    } else {
+      handLabel(ctx, `a + 1 = ${a + 1}`, stage.right + 10, minY, {
+        size: 13,
+        color: isTie ? pal.red : pal.gold,
+        align: 'left',
+        halo: pal.halo,
+      });
+    }
 
     terms.forEach((tm, idx) => {
       const bx = stage.x + idx * barSlot + (barSlot - barW) / 2;
@@ -226,8 +294,8 @@ export const lteTowerProof: ProofModule = {
         color: col,
         halo: pal.halo,
       });
-      handLabel(ctx, `SUM`, bx + barW / 2, oy + 16, { size: compact ? 12 : 15, color: col });
-      handLabel(ctx, isTie ? `JUMP!` : `LOCKED`, bx + barW / 2, oy + 34, {
+      handLabel(ctx, `Sum`, bx + barW / 2, oy + 16, { size: compact ? 12 : 15, color: col });
+      handLabel(ctx, isTie ? `Jump` : `Locked`, bx + barW / 2, oy + 34, {
         size: compact ? 10 : 12,
         color: col,
       });
@@ -248,11 +316,13 @@ export const lteTowerProof: ProofModule = {
 
     const summary: SummaryLine[] = [
       { text: `p = ${pr.p},  x = ${pr.x},  y = ${pr.y}`, color: pal.blue, tag: 'base' },
-      { text: `a = v_${pr.p}(x − y) = ${a}`, color: pal.ink, tag: 'base' },
-      { text: `k = 1 term: v_${pr.p} = a + 1 = ${a + 1}`, color: pal.gold, size: 18, divider: true, tag: 'k1' },
-      { text: `k = ${pr.p} term: v_${pr.p} = ${pr.p}a = ${pr.p * a}`, color: isTie ? pal.red : pal.violet, size: 18, tag: 'kp' },
+      { text: `a = v${pSub}(x − y) = ${a}`, color: pal.ink, tag: 'base' },
+      { text: `k = 1 term: v${pSub} = a + 1 = ${a + 1}`, color: pal.gold, size: 18, divider: true, tag: 'k1' },
+      { text: `k = ${pr.p} term: v${pSub} = ${pr.p}a = ${pr.p * a}`, color: isTie ? pal.red : pal.violet, size: 18, tag: 'kp' },
       {
-        text: isTie ? `TIE (${a + 1} = ${pr.p * a}) ⇒ cancels to v₂ = ${actualVal}!` : `Unique min ⇒ v_${pr.p}(x^${pr.p}−y^${pr.p}) = ${actualVal}`,
+        text: isTie
+          ? `Tie (${a + 1} = ${pr.p * a}) ⇒ cancels to v₂ = ${actualVal}`
+          : `Unique min ⇒ v${pSub}(x${pSup} − y${pSup}) = ${actualVal}`,
         color: isTie ? pal.red : pal.green,
         size: 17,
         divider: true,

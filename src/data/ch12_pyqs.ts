@@ -193,7 +193,7 @@ export const CH12_ISI_PYQS: PyqDirectoryRow[] = [
     targetId: 'l2.13',
     locationLabel: 'Ch.11 L2.13',
     keyIdea:
-      '$k^2 - (p + q)^2 = 5pq$; parity rules out $p = 2$, leaving $(p - 2)(q - 2) = 9 \\implies (3, 11)$.',
+      '$k^2 - (p + q)^2 = 5pq$ ($p < q$); parity rules out $p = 2$, leaving $(p - 2)(q - 2) = 9 \\implies (3, 11)$.',
   },
   {
     id: 'isi-2024-uga-q25',
@@ -1500,7 +1500,7 @@ export const CH12_CMI_PYQS: PyqDirectoryRow[] = [
     chapter: 7,
     targetId: 'l2.1',
     locationLabel: 'Ch.7 L2.1',
-    keyIdea: 'Track gap to next square on $k^2 < n < (k + 1)^2$ until sequence hits a square.',
+    keyIdea: 'Split $[k^2, k^2 + 2k]$ into lower and upper halves; the upper-half offset $t$ drops by $1$ every two steps until hitting $(k + t)^2$.',
   },
   {
     id: 'cmi-2016-a3',
@@ -1608,7 +1608,7 @@ export const CH12_CMI_PYQS: PyqDirectoryRow[] = [
     chapter: 10,
     targetId: 'l2.2',
     locationLabel: 'Ch.10 L2.2',
-    keyIdea: 'Ratio $\\frac{x^{2014} - x^{2004}}{x^{2009} - x^{2004}} = x^5 + 1 \\in \\mathbb{Q}$ yields $x \\in \\mathbb{Q}$; Rational Root on $X^{2014} - X^{2004} - m = 0$ forces $x \\in \\mathbb{Z}$.',
+    keyIdea: 'For $x \\notin \\{0, 1\\}$, ratio $\\frac{x^{2014} - x^{2004}}{x^{2009} - x^{2004}} = x^5 + 1 \\in \\mathbb{Q}$ yields $x^5, x^{2004} \\in \\mathbb{Q} \\implies x \\in \\mathbb{Q}$; Rational Root on $X^{2014} - X^{2004} - m = 0$ forces $x \\in \\mathbb{Z}$.',
   },
   {
     id: 'cmi-2013-b3',

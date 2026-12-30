@@ -111,7 +111,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'a_k := q_k \\in \\{1, \\dots, b - 1\\} \\implies \\sum_{i=0}^{k} a_i b^i = \\sum_{i=0}^{k-1} (q_i - q_{i+1} b) b^i + q_k b^k = q_0 = N',
-              reason: 'Substituting $a_i = q_i - q_{i+1} b$ makes all intermediate terms $q_1 b, \\dots, q_k b^k$ telescope and cancel in pairs.',
+              reason: 'Substituting $a_i = q_i - q_{i+1} b$ makes all intermediate terms $q_1 b, \\dots, q_k b^k$ telescope and cancel in pairs (with empty sum $0$ if $k = 0$, i.e., $N < b$).',
             },
           ],
         },
@@ -268,7 +268,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       tone: 'green',
       steps: [
         {
-          heading: '1. Exact count of $k$-digit positive integers in base $b$',
+          heading: '1. Exact count of $k$-digit positive integers in base $b$ ($k \\ge 1$)',
           whyMove: 'Treat the leading slot separately from the remaining $k - 1$ slots because $a_{k-1} = 0$ is disallowed.',
           lines: [
             {
@@ -319,7 +319,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Statement:',
-      subtitle: 'for integer base $b > 1$ and positive integer $N$',
+      subtitle: 'for integer base $b > 1$, positive integer $N$, and $a \\ge 2$ in (b)',
       rows: [
         {
           badge: '(a)',
@@ -333,7 +333,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(b)',
-          title: 'Asymptotic Rate ($a \\ge 2$)',
+          title: 'Asymptotic Rate',
           parts: [
             { type: 'pill', math: '\\lim_{n \\to \\infty} \\dfrac{D_b(a^n)}{n} = \\log_b a', tone: 'gold' },
             { type: 'connector', text: 'via', tone: 'accent' },
@@ -376,12 +376,12 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         pillTone: 'green',
       },
       interactiveCheck: {
-        promptText: 'Using $\\log_{10} 2 \\approx 0.30103$, how many decimal digits does $2^{20}$ have?',
-        inputPrefix: '$D_{10}(2^{20}) =$',
-        acceptedAnswers: ['7'],
-        correctFeedback: 'Correct: $20 \\log_{10} 2 \\approx 6.0206$, so $D_{10}(2^{20}) = \\lfloor 6.0206 \\rfloor + 1 = 7$ (indeed $2^{20} = 1{,}048{,}576$ has $7$ digits).',
-        wrongFeedback: 'Compute $\\lfloor 20 \\cdot 0.30103 \\rfloor + 1$. Remember to add $1$ after taking the floor.',
-        revealAnswer: 'Answer: $7$, since $D_{10}(2^{20}) = \\lfloor 20 \\log_{10} 2 \\rfloor + 1 = \\lfloor 6.0206 \\rfloor + 1 = 7$.',
+        promptText: 'Using $\\log_{10} 2 \\approx 0.30103$, how many decimal digits does $2^{50}$ have?',
+        inputPrefix: '$D_{10}(2^{50}) =$',
+        acceptedAnswers: ['16'],
+        correctFeedback: 'Correct: $50 \\log_{10} 2 \\approx 15.0515$, so $D_{10}(2^{50}) = \\lfloor 15.0515 \\rfloor + 1 = 16$ (indeed $2^{50} \\approx 1.126 \\times 10^{15}$ has $16$ digits).',
+        wrongFeedback: 'Compute $\\lfloor 50 \\cdot 0.30103 \\rfloor + 1$. Remember to add $1$ after taking the floor.',
+        revealAnswer: 'Answer: $16$, since $D_{10}(2^{50}) = \\lfloor 50 \\log_{10} 2 \\rfloor + 1 = \\lfloor 15.0515 \\rfloor + 1 = 16$.',
       },
     },
     proof: {
@@ -472,7 +472,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: 'Periodic',
-          title: 'Preperiod $t$, Period $L$',
+          title: 'Periodic Tail',
           parts: [
             { type: 'pill', math: 't \\ge 0,\\; L \\ge 1', tone: 'violet' },
             { type: 'connector', text: '&' },
@@ -515,12 +515,12 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         pillTone: 'green',
       },
       interactiveCheck: {
-        promptText: 'Write $(0.23)_5 = \\frac{u}{25}$ as an ordinary fraction over $25$. What is the numerator $u$?',
+        promptText: 'Write $(0.34)_5 = \\frac{u}{25}$ as an ordinary fraction over $25$. What is the numerator $u$?',
         inputPrefix: '$u =$',
-        acceptedAnswers: ['13'],
-        correctFeedback: 'Correct: $(0.23)_5 = \\frac{2}{5} + \\frac{3}{25} = \\frac{10 + 3}{25} = \\frac{13}{25}$.',
-        wrongFeedback: 'Compute $2 \\cdot 5^{-1} + 3 \\cdot 5^{-2}$ over the denominator $25$.',
-        revealAnswer: 'Answer: $u = 13$, because $\\frac{2}{5} + \\frac{3}{25} = \\frac{13}{25}$.',
+        acceptedAnswers: ['19'],
+        correctFeedback: 'Correct: $(0.34)_5 = \\frac{3}{5} + \\frac{4}{25} = \\frac{15 + 4}{25} = \\frac{19}{25}$.',
+        wrongFeedback: 'Compute $3 \\cdot 5^{-1} + 4 \\cdot 5^{-2}$ over the denominator $25$.',
+        revealAnswer: 'Answer: $u = 19$, because $\\frac{3}{5} + \\frac{4}{25} = \\frac{19}{25}$.',
       },
     },
     proof: {
@@ -682,7 +682,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Part (b): non-uniqueness forces tail saturation at a $b$-adic rational',
-          whyMove: 'Compare two distinct expansions $(a_j)$ and $(c_j)$ at their largest differing position $s$ and squeeze the difference against the maximal tail sum $1$.',
+          whyMove: 'Pad the shorter integer part with leading zeros, compare two distinct expansions $(a_j)$ and $(c_j)$ at their largest differing position $s$ (with $a_s > c_s$ by symmetry), divide by $b^s$, and squeeze the difference against the maximal tail sum $1$.',
           lines: [
             {
               math: 's := \\max\\{j : a_j \\neq c_j\\}, \\quad a_s > c_s \\implies 1 \\le a_s - c_s = \\sum_{j=1}^{\\infty} (c_{s-j} - a_{s-j}) b^{-j} \\le \\sum_{j=1}^{\\infty} (b - 1)b^{-j} = 1',
@@ -701,11 +701,11 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           lines: [
             {
               math: '\\text{Eventually periodic} \\implies x = I + \\frac{m_1}{b^t} + \\frac{m_2}{b^t(b^L - 1)} \\in \\mathbb{Q}',
-              reason: 'With integer part $I = \\sum_{i=0}^k a_i b^i$, summing the repeating $L$-digit block $m_2$ over $1/(b^L - 1)$ writes $x$ as a rational (even when $I = x - 1$ with a $(b - 1)$-tail).',
+              reason: 'With integer part $I = \\sum_{i=0}^k a_i b^i$, preperiod block $m_1 = \\sum_{j=1}^t a_{-j} b^{t-j}$, and repeating $L$-digit block $m_2 = \\sum_{j=1}^L a_{-(t+j)} b^{L-j}$, summing the geometric tail over $1/(b^L - 1)$ writes $x \\in \\mathbb{Q}$ (even when $I = x - 1$ with a $(b - 1)$-tail).',
             },
             {
               math: '\\{x\\} = \\frac{p}{q} \\; (\\gcd(p, q) = 1),\\; q = q_0 q_1 \\; (\\gcd(q_1, b) = 1),\\; p_j := q r_j \\equiv b^j p \\pmod{q}',
-              reason: 'If $\\{x\\} = 0$, $r_j = 0$ terminates immediately; otherwise $r_j = 0 \\iff q_0 q_1 \\mid b^j$, which holds for some $j$ iff $q_1 = 1$.',
+              reason: 'If $\\{x\\} = 0$, $r_j = 0$ terminates immediately; otherwise $\\gcd(p, q) = 1$ gives $r_j = 0 \\iff q \\mid b^j p \\iff q_0 q_1 \\mid b^j$, which holds for some $j$ iff $q_1 = 1$.',
             },
             {
               math: 'q_1 > 1 \\xrightarrow{\\text{Pigeonhole on } 1, b, \\dots, b^{q_1}} q_1 \\mid b^{j_1}(b^{j_2 - j_1} - 1) \\xrightarrow{\\text{Thm 1.8(d)}} q_1 \\mid (b^{j_2 - j_1} - 1)',
@@ -1247,7 +1247,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       headers: ['Divisor', 'Regime', 'Exact criterion for $d \\mid R_n$', 'First witness $R_n$'],
       rows: [
         { cells: ['$2$ or $5$', 'Part (a)', 'Never ($R_n \\equiv 1 \\pmod{10}$)', 'None'] },
-        { cells: ['$3^3 = 27$', 'Part (b)', '$v_3(n) \\ge 3 \\iff 27 \\mid n$', '$R_{27}$ (and $v_3(R_{54}) = 3$)'], highlight: true },
+        { cells: ['$3^3 = 27$', 'Part (b)', '$v_3(n) \\ge 3 \\iff 27 \\mid n$', '$R_{27}$ (since $v_3(27) = 3$)'], highlight: true },
         { cells: ['$11$', 'Part (c)', '$\\operatorname{ord}_{11}(10) = 2 \\mid n$', '$R_2 = 11$'] },
         { cells: ['$101$', 'Part (c)', '$\\operatorname{ord}_{101}(10) = 4 \\mid n$', '$R_4 = 1111 = 11 \\cdot 101$'] },
         { cells: ['$41$', 'Part (c)', '$\\operatorname{ord}_{41}(10) = 5 \\mid n$', '$R_5 = 11111 = 41 \\cdot 271$'] },
@@ -1301,7 +1301,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Part (b): prove $v_3(R_{3^a}) = a$ by induction, then extend to $n = 3^a m$',
-          whyMove: 'Reduce $R_{3^{a+1}}/R_{3^a} = 10^{2\\cdot 3^a} + 10^{3^a} + 1$ modulo $9$ so each tripling of the index adds one exact factor of $3$.',
+          whyMove: 'Use block factorization (Def 3.10) to write $R_{3^{a+1}}/R_{3^a} = 10^{2\\cdot 3^a} + 10^{3^a} + 1$ and reduce modulo $9$ so each tripling of the index adds one exact factor of $3$.',
           lines: [
             {
               math: 'a = 0:\\; R_1 = 1 \\implies v_3(R_1) = 0; \\qquad 10 \\equiv 1 \\pmod{9} \\implies 10^{3^a} \\equiv 1 \\pmod{9}',
@@ -1333,7 +1333,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'L := \\operatorname{ord}_p(10) \\text{ is the least positive index with } p \\mid R_L; \\qquad L \\mid n \\xrightarrow{\\text{Lem 3.11(a)}} R_L \\mid R_n \\implies p \\mid R_n',
-              reason: 'For $p \\notin \\{2, 3, 5\\}$, $p \\mid R_L$ is equivalent to $p \\mid (10^L - 1)$, giving the backward direction immediately.',
+              reason: 'Since $\\gcd(p, 10) = 1$, Theorem 3.5(c) guarantees $L = \\operatorname{ord}_p(10)$ exists; then $p \\mid R_L \\iff p \\mid (10^L - 1)$ gives the backward direction immediately.',
             },
             {
               math: 'p \\mid R_n \\;\\land\\; p \\mid R_L \\implies p \\mid \\gcd(R_n, R_L) = R_{\\gcd(n, L)} \\implies \\gcd(n, L) = L \\iff L \\mid n',
@@ -1605,8 +1605,8 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Unrolling $r_{k-1} = (a_k + r_k)/k$ gives $q = a_1 + \\sum_{k=2}^{d} \\frac{a_k}{k!} + \\frac{r_d}{d!}$.',
             },
             {
-              math: 'r_d = d! q - d!\\left(a_1 + \\sum_{k=2}^{d} \\frac{a_k}{k!}\\right) = (d - 1)!(d q) - \\text{integer} \\in \\mathbb{Z} \\cap [0, 1) \\implies r_d = 0',
-              reason: 'Since $d q \\in \\mathbb{Z}$ and $k! \\mid d!$ for all $k \\le d$, every term becomes an integer, forcing $r_d = 0$. Trim trailing zeros.',
+              math: 'r_d = d! q - d!\\left(a_1 + \\sum_{k=2}^{d} \\frac{a_k}{k!}\\right) = (d - 1)!(d q) - d!\\, a_1 - \\sum_{k=2}^{d} \\frac{d!}{k!}\\, a_k \\in \\mathbb{Z} \\cap [0, 1) \\implies r_d = 0',
+              reason: 'Since $d q \\in \\mathbb{Z}$ and $k! \\mid d!$ for all $k \\le d$, every term on the right is an integer, forcing $r_d = 0$. Trim trailing zeros.',
               highlight: true,
             },
           ],
@@ -1620,7 +1620,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Exact rational analogue of the integer telescoping identity from Thm 3.13.',
             },
             {
-              math: '0 \\le \\sum_{k=j}^{n} \\frac{a_k}{k!} \\le \\sum_{k=j}^{n} \\left(\\frac{1}{(k - 1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(j - 1)!} - \\frac{1}{n!} < \\frac{1}{(j - 1)!}',
+              math: '0 \\le \\sum_{k=j}^{n} \\frac{a_k}{k!} \\le \\sum_{k=j}^{n} \\left(\\frac{1}{(k - 1)!} - \\frac{1}{k!}\\right) = \\frac{1}{(j - 1)!} - \\frac{1}{n!} < \\frac{1}{(j - 1)!} \\qquad (2 \\le j \\le n)',
               reason: 'Because $n$ is finite, $-1/n! < 0$ makes the inequality strict (no infinite $(k - 1)$-tail ambiguity can occur).',
               highlight: true,
             },
@@ -1636,7 +1636,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'a_j + j!\\sum_{k=j+1}^{n} \\frac{a_k}{k!} = c_j + j!\\sum_{k=j+1}^{n} \\frac{c_k}{k!}, \\qquad 0 \\le j!\\sum_{k=j+1}^{n} \\frac{a_k}{k!} < 1',
-              reason: 'After matching up to $j - 1$, multiplying by $j!$ traps both tails strictly inside $[0, 1)$, forcing $a_j = c_j$.',
+              reason: 'After matching up to $j - 1$, multiplying by $j!$ traps both tails strictly inside $[0, 1)$ (with empty sum $0$ if $j = n$), forcing $a_j = c_j$.',
               highlight: true,
             },
             {
@@ -1768,7 +1768,7 @@ export const CH03_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'k \\ge 3 \\text{ odd}:\\quad F_3 + F_5 + \\dots + F_k = (F_4 - F_2) + (F_6 - F_4) + \\dots + (F_{k+1} - F_{k-1}) = F_{k+1} - 1',
-              reason: 'Odd indices telescope using $F_2 = 1$. Any non-consecutive sum up to $m_s \\le k$ has $m_{s-t} \\le k - 2t$, so monotonicity bounds it by $F_{k+1} - 1 < F_{k+1}$.',
+              reason: 'Odd indices telescope using $F_2 = 1$. Any valid sum $F_{m_1} + \\dots + F_{m_s}$ ($m_1 \\ge 2$, gaps $\\ge 2$, $m_s \\le k$) satisfies $m_{s-t} \\le k - 2t$, so monotonicity of $(F_n)_{n \\ge 2}$ bounds it by $F_{k+1} - 1 < F_{k+1}$.',
               highlight: true,
             },
           ],

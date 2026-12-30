@@ -69,12 +69,12 @@ const POLY_CASES: readonly PolyBezoutCase[] = [
     evalG: (n) => 3 * n + 2,
   },
   {
-    pill: 'Common Root!',
+    pill: 'Common Root',
     fLabel: 'F(X) = X² − 1',
     gLabel: 'G(X) = X² − 3X + 2',
     euclidLine1: 'X² − 1 = 1·(X² − 3X + 2) + 3(X − 1)',
     euclidLine2: 'X² − 3X + 2 = (X − 2)(X − 1) + 0',
-    bezoutZ: 'D(X) = X − 1 (common root X = 1!)',
+    bezoutZ: 'D(X) = X − 1 (common root X = 1)',
     cBound: null,
     gcdPoly: 'X − 1',
     evalF: (n) => n * n - 1,
@@ -133,7 +133,7 @@ export const polyBezoutResultantProof: ProofModule = {
               { text: `${c.bezoutZ}`, tag: 'thm-10.23-clear', tone: 'violet' },
               { text: `Resultant ceiling C = ${c.cBound}`, tag: 'thm-10.23-clear', tone: 'gold' },
             ]
-          : [{ text: `deg D = 1 ≥ 1 ⇒ NO constant C exists!`, tag: 'thm-10.23-clear', tone: 'red' }];
+          : [{ text: `deg D = 1 ≥ 1 ⇒ no constant C exists`, tag: 'thm-10.23-clear', tone: 'red' }];
       },
     },
     {
@@ -146,7 +146,7 @@ export const polyBezoutResultantProof: ProofModule = {
         const g = gcd(Math.abs(c.evalF(n)), Math.abs(c.evalG(n)));
         return c.cBound
           ? [
-              { text: `n = ${n}: gcd(${c.evalF(n)}, ${c.evalG(n)}) = ${g} | ${c.cBound}`, tag: 'thm-10.23-bound', tone: 'green' },
+              { text: `n = ${n}: gcd(${c.evalF(n)}, ${c.evalG(n)}) = ${g} | C = ${c.cBound}`, tag: 'thm-10.23-bound', tone: 'green' },
               { text: `Uniform ∀ n ∈ ℤ · □`, tag: 'thm-10.23-bound', tone: 'gold' },
             ]
           : [
@@ -244,7 +244,7 @@ export const polyBezoutResultantProof: ProofModule = {
       ctx,
       c.cBound
         ? `Live Check across n = 0..7: every gcd(F(n), G(n)) divides C = ${c.cBound}`
-        : `Live Check across n = 0..7: common factor (n − 1) makes gcd unbounded!`,
+        : `Live Check across n = 0..7: common factor (n − 1) makes gcd unbounded`,
       stage.cx,
       stripTop - 10,
       { size: 12, color: c.cBound ? pal.gold : pal.red }

@@ -7,7 +7,7 @@ import {
   hachureRect,
   handLabel,
   roughArrow,
-  roughLine,
+  roughCurvedArrow,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -25,7 +25,7 @@ export const crtGridProof: ProofModule = {
   id: 'crt-grid',
   chapter: 4,
   badge: 'Thm 4.7',
-  title: 'CRT Grid Z/15Z ≅ Z/5Z × Z/3Z',
+  title: 'CRT Grid ℤ/15ℤ ≅ ℤ/5ℤ × ℤ/3ℤ',
   stage: 'Thm',
   hint: 'Pick any x in 0..14 (click a grid cell or preset) to reconstruct it via e₅ and e₃',
   slider: {
@@ -93,11 +93,11 @@ export const crtGridProof: ProofModule = {
     const grid = computeGridLayout(layout, rows, cols, {
       topY: pillBot + 34,
       bottomPad: 24,
-      sidePad: 48,
+      sidePad: 52,
       maxCellW: 84,
       maxCellH: 84,
       square: true,
-      centerShiftX: 12,
+      centerShiftX: 22,
     });
     const { gx, gy, cellW: cellSize, totalW, totalH } = grid;
 
@@ -105,9 +105,10 @@ export const crtGridProof: ProofModule = {
       size: 16,
       color: pal.blue,
     });
-    handLabel(ctx, 'b (mod 3)', gx - 48, gy + totalH / 2, {
+    handLabel(ctx, 'b (mod 3)', gx - 34, gy + totalH / 2, {
       size: 14,
       color: pal.red,
+      align: 'right',
     });
 
     for (let c = 0; c < cols; c++) {
@@ -222,7 +223,8 @@ export const crtGridProof: ProofModule = {
         if (a2 === a1 + 1 && b2 === b1 + 1) {
           const [x1, y1] = cellCenter(k);
           const [x2, y2] = cellCenter(k + 1);
-          roughArrow(ctx, x1 + 12, y1 + 12, x2 - 12, y2 - 12, {
+          const diagOff = Math.min(20, cellSize * 0.24);
+          roughArrow(ctx, x1 + diagOff, y1 + diagOff, x2 - diagOff, y2 - diagOff, {
             stroke: pal.blue,
             lw: walkSpot ? 2.8 : 1.7,
             headSize: 7,
@@ -237,25 +239,45 @@ export const crtGridProof: ProofModule = {
       const [ox, oy] = cellCenter(0);
       const [ax, ay] = grid.cellCenter(0, crt.a);
       const [tx, ty] = cellCenter(crt.x);
+      const topLaneY = oy - cellSize * 0.36;
+      const rightLaneX = ax + cellSize * 0.33;
+
+      // Route horizontal gold arrow cleanly along the top corridor above row-0 digits
       if (crt.a > 0) {
-        roughLine(ctx, ox, oy, ox + (ax - ox) * p, oy, {
+        const sx = ox + cellSize * 0.24;
+        const ex = crt.b > 0 ? rightLaneX - 2 : ax - cellSize * 0.14;
+        const cpx = (sx + ex) / 2;
+        const cpy = topLaneY - Math.min(14, cellSize * 0.14);
+        roughCurvedArrow(ctx, sx, topLaneY, cpx, cpy, ex, topLaneY, {
           stroke: pal.gold,
-          lw: 3.2,
+          lw: 3,
+          headSize: 8,
+          progress: p,
           seed: 6700,
         });
       }
+      // Route vertical red arrow along the right corridor, bowing gently right so intermediate
+      // and target digits (e.g. 1 and 11 in column 1) stay 100% unobstructed
       if (crt.b > 0) {
-        roughLine(ctx, ax, ay, ax, ay + (ty - ay) * p, {
+        const sy = crt.a > 0 ? topLaneY + 6 : ay + cellSize * 0.28;
+        const ey = ty - cellSize * 0.12;
+        const bow = Math.max(10, cellSize * 0.16);
+        const cpx = rightLaneX + bow;
+        const cpy = (sy + ey) / 2;
+        roughCurvedArrow(ctx, rightLaneX, sy, cpx, cpy, rightLaneX, ey, {
           stroke: pal.red,
-          lw: 3.2,
+          lw: 3,
+          headSize: 8,
+          progress: p,
           seed: 6720,
         });
       }
-      dotPoint(ctx, tx, ty, 6, pal.green, pal.bg, 2);
+      // Place landing indicator dot in the open top-right corner of the target cell, off digits
+      dotPoint(ctx, tx + cellSize * 0.33, ty - cellSize * 0.33, 4.5, pal.green, pal.bg, 1.8);
     }
 
     const summary: SummaryLine[] = [
-      { text: `Z/15Z ≅ Z/5Z × Z/3Z`, color: pal.blue, tag: 'grid' },
+      { text: `ℤ/15ℤ ≅ ℤ/5ℤ × ℤ/3ℤ`, color: pal.blue, tag: 'grid' },
       { text: `e₅ = 6 ≡ (1, 0)`, color: pal.gold, tag: 'idem5' },
       { text: `e₃ = 10 ≡ (0, 1)`, color: pal.red, tag: 'idem3' },
       {

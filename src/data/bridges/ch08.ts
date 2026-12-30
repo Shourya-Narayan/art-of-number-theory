@@ -28,7 +28,7 @@ export const CH08_BRIDGES: ProofItemData[] = [
           },
           {
             math: 'v_p\\!\\left(\\frac{x}{y}\\right) := v_p(x) - v_p(y) \\implies \\left(\\frac{x}{y} \\in \\mathbb{Z} \\iff \\forall\\, p \\text{ prime},\\; v_p\\!\\left(\\frac{x}{y}\\right) \\ge 0\\right)',
-            reason: 'Subtracting denominator exponents tracks whether $p$ survives in the reduced denominator, turning integrality into a prime-by-prime check.',
+            reason: 'Subtracting denominator exponents (for $y \\neq 0$, alongside $v_p(0) = +\\infty \\ge 0$) tracks whether $p$ survives in the reduced denominator, giving a prime-by-prime integrality test.',
             highlight: true,
           },
         ],
@@ -89,7 +89,7 @@ export const CH08_BRIDGES: ProofItemData[] = [
         lines: [
           {
             math: 'x, y \\text{ odd},\\; n \\text{ even} \\implies v_2(x^n - y^n) = v_2(x - y) + v_2(x + y) + v_2(n) - 1',
-            reason: 'Passing to $(x^2)^{n/2} - (y^2)^{n/2}$ guarantees $8 \\mid (x^2 - y^2)$, adding $v_2(x + y) - 1$ (which vanishes precisely when $4 \\mid (x - y)$).',
+            reason: 'Factoring $x^2 - y^2 = (x - y)(x + y)$ and passing to $(x^2)^{n/2} - (y^2)^{n/2}$ guarantees $8 \\mid (x^2 - y^2)$, adding $v_2(x + y) - 1$ (which vanishes when $4 \\mid (x - y)$ since $v_2(x + y) = 1$, reducing to $v_2(x - y) + v_2(n)$).',
             highlight: true,
           },
           {

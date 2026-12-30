@@ -55,7 +55,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'Expanding X(X + 1)/2 in the Binomial Basis',
       setup: 'Notice that $P(X) = \\frac{1}{2}X^2 + \\frac{1}{2}X \\notin \\mathbb{Z}[X]$, yet $P(n) \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$:',
       math: ['\\frac{X(X + 1)}{2} = \\binom{X}{2} + \\binom{X}{1} \\quad \\left(\\text{integer linear combination of } \\binom{X}{k}\\right)'],
-      result: 'Every integer-valued polynomial of degree $d$ is a unique $\\mathbb{Z}$-linear combination of $\\binom{X}{0}, \\binom{X}{1}, \\dots, \\binom{X}{d}$.',
+      result: 'Here $c_0 = 0, c_1 = 1, c_2 = 1$ all lie in $\\mathbb{Z}$, certifying $\\frac{n(n + 1)}{2} \\in \\mathbb{Z}$ for all $n \\in \\mathbb{Z}$ and showing why $2!\\, P(X) = X^2 + X \\in \\mathbb{Z}[X]$.',
     },
     quickCheck: {
       question: 'If a degree-$3$ polynomial $P \\in \\mathbb{Q}[X]$ satisfies $P(n) \\in \\mathbb{Z}$ for all integers $n$, which multiple must lie in $\\mathbb{Z}[X]$?',
@@ -140,7 +140,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'R = P(2) = 16 - 12 + 10 - 1 = 13',
         '(n - 2) \\mid (P(n) - 13) \\quad \\text{for every integer } n \\neq 2',
       ],
-      result: 'The Remainder Theorem links division by $(X - r)$ directly to evaluation at $X = r$.',
+      result: 'Evaluating $P(2) = 13$ reads off the exact remainder modulo $X - 2$ directly and confirms $(n - 2) \\mid (P(n) - 13)$ for all integers $n \\neq 2$.',
     },
     quickCheck: {
       question: 'A polynomial $P(X) \\in \\mathbb{Q}[X]$ of degree at most $4$ vanishes at $0, 1, 2, 3, 4$. What must $P(X)$ be?',
@@ -186,9 +186,9 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       setup: 'Screen rational root candidates for $P(X) = 2X^3 - X^2 + 3X + 6$:',
       math: [
         'u \\mid 6,\\; v \\mid 2,\\; \\gcd(u, v) = 1 \\implies r \\in \\{\\pm 1, \\pm 2, \\pm 3, \\pm 6, \\pm \\tfrac{1}{2}, \\pm \\tfrac{3}{2}\\}',
-        'P(-1) = -2 - 1 - 3 + 6 = 0 \\implies r = -1 \\text{ is a root}',
+        'P(1) = 10, \\qquad P(-1) = -2 - 1 - 3 + 6 = 0 \\implies r = -1 \\text{ is a root}',
       ],
-      result: 'Combining $u \\mid a_0, v \\mid a_n$ with $(vm - u) \\mid P(m)$ at $m = \\pm 1$ eliminates invalid candidates quickly.',
+      result: 'Evaluating $P(1) = 10$ and $P(-1) = 0$ immediately catches the root $r = -1$ and eliminates any fraction $u/v$ whose step $v - u$ fails to divide $10$.',
     },
     quickCheck: {
       question: 'If a monic polynomial $P(X) \\in \\mathbb{Z}[X]$ has a rational root $r \\in \\mathbb{Q}$, what must $r$ be?',
@@ -212,7 +212,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '\\bmod 7:\\; (X - 1)(X + 1) \\equiv 0 \\implies X \\equiv 1, 6 \\pmod{7} \\quad (2 \\text{ roots} \\le \\deg 2)',
         '\\bmod 8:\\; X^2 \\equiv 1 \\implies X \\equiv 1, 3, 5, 7 \\pmod{8} \\quad (4 \\text{ roots})',
       ],
-      result: 'Primality of $p$ makes $\\mathbb{F}_p[X]$ an integral domain, capping the root count by the degree.',
+      result: 'Modulo prime $7$, $X^2 - 1$ hits its exact degree cap of $2$ roots ($1, 6$), whereas modulo composite $8$ zero divisors double the count to $4$ roots ($1, 3, 5, 7$).',
     },
     quickCheck: {
       question: 'Why does the condition $p \\nmid a_d$ matter in Lagrange’s Theorem modulo $p$?',
@@ -262,7 +262,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'P(1) = 1,\\; P(2) = 3,\\; P(3) = 6,\\; P(4) = 10 \\in \\mathbb{Z} \\quad (\\text{even though } \\tfrac{1}{2} \\notin \\mathbb{Z})',
         '\\Delta P(X) = P(X + 1) - P(X) = X + 1',
       ],
-      result: 'Each application of $\\Delta$ lowers the degree by $1$ while preserving integer-valuedness on $\\mathbb{Z}$.',
+      result: 'Applying $\\Delta$ once turns the fractional quadratic $\\frac{X^2 + X}{2}$ into the integer linear polynomial $X + 1$, and a second difference locks at constant $2! \\cdot \\frac{1}{2} = 1$.',
     },
     quickCheck: {
       question: 'Which statement about an integer-valued polynomial $P \\in \\mathbb{Q}[X]$ of degree $d$ is guaranteed true?',
@@ -286,7 +286,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'P(X) = 1 \\cdot \\frac{(X-1)(X-2)}{2} + 3 \\cdot \\frac{X(X-2)}{-1} + 9 \\cdot \\frac{X(X-1)}{2}',
         'P(X) = 2X^2 + 1 \\qquad (P(0)=1,\\; P(1)=3,\\; P(2)=9)',
       ],
-      result: 'At most one polynomial of degree $\\le d$ passes through any $d + 1$ given points over a field.',
+      result: 'The three points $(0, 1), (1, 3), (2, 9)$ lock down $P(X) = 2X^2 + 1$ uniquely among polynomials of degree $\\le 2$, and the intermediate halves cancel cleanly into $\\mathbb{Z}[X]$.',
     },
     quickCheck: {
       question: 'Why does knowing $d + 1$ distinct evaluations uniquely determine a polynomial of degree at most $d$ over a field $F$?',
@@ -358,7 +358,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '(2X + 1)(X + 2) = 2X^2 + 5X + 2',
         '(2X + 1) \\equiv 1,\\; (X + 2) \\equiv X \\pmod{2} \\implies A \\cdot B \\equiv X \\not\\equiv 0 \\pmod{2}',
       ],
-      result: 'No prime can divide every coefficient of a product of two primitive polynomials.',
+      result: 'Even though $2$ divides the outer coefficients of $2X^2 + 5X + 2$, the middle coefficient $5 \\equiv 1 \\pmod{2}$ survives, keeping $(2X + 1)(X + 2)$ primitive.',
     },
     quickCheck: {
       question: 'According to Gauss’s Lemma, if $P \\in \\mathbb{Z}[X]$ factors as $P = F G$ in $\\mathbb{Q}[X]$ with $\\deg F, \\deg G \\ge 1$, what can you conclude?',
@@ -430,7 +430,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'P(\\phi) = (\\phi^2)^2 - 3\\phi^2 + 1 = (\\phi + 1)^2 - 3(\\phi + 1) + 1 = 0',
         'X^4 - 3X^2 + 1 = (X^2 + X - 1)(X^2 - X - 1)',
       ],
-      result: 'Every polynomial in $\\mathbb{Q}[X]$ vanishing at $\\alpha$ is divisible by $m_\\alpha(X)$.',
+      result: 'Checking $P(\\phi) = 0$ via $\\phi^2 = \\phi + 1$ predicted $(X^2 - X - 1) \\mid (X^4 - 3X^2 + 1)$ before performing polynomial division.',
     },
     quickCheck: {
       question: 'Suppose $m_\\alpha(X) \\in \\mathbb{Q}[X]$ is the minimal polynomial of $\\alpha$, and $P \\in \\mathbb{Q}[X]$ satisfies $P(\\alpha) = 0$. What must happen?',
@@ -454,7 +454,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'm_\\alpha(X) = X^2 - X - 1 \\in \\mathbb{Z}[X], \\qquad m_\\beta(X) = X^2 - 2 \\in \\mathbb{Z}[X]',
         '\\alpha + \\beta \\in \\overline{\\mathbb{Z}} \\quad (\\text{ring closure}), \\qquad \\overline{\\mathbb{Z}} \\cap \\mathbb{Q} = \\mathbb{Z}',
       ],
-      result: 'Algebraic integers form a subring of $\\mathbb{C}$ whose rational elements are precisely the ordinary integers $\\mathbb{Z}$.',
+      result: 'Both $\\frac{1 + \\sqrt{5}}{2}$ and $\\sqrt{2}$ lie in $\\overline{\\mathbb{Z}}$, so their sum stays in $\\overline{\\mathbb{Z}}$ (satisfying a monic quartic in $\\mathbb{Z}[X]$) without expanding its polynomial by hand.',
     },
     quickCheck: {
       question: 'If a rational number $r \\in \\mathbb{Q}$ satisfies a monic polynomial equation $r^n + c_{n-1}r^{n-1} + \\dots + c_0 = 0$ with $c_i \\in \\mathbb{Z}$, what must $r$ be?',
@@ -478,7 +478,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         '\\gcd(6, 4) = 2 \\implies (1)(X^6 - 1) + (-X^2)(X^4 - 1) = X^2 - 1',
         '\\gcd_{\\mathbb{Q}[X]}(X^6 - 1, X^4 - 1) = X^{\\gcd(6, 4)} - 1',
       ],
-      result: 'The polynomial GCD of $X^a - 1$ and $X^b - 1$ is simply $X^{\\gcd(a, b)} - 1$.',
+      result: 'Subtracting $X^2(X^4 - 1)$ from $X^6 - 1$ isolates $X^2 - 1$ directly in $\\mathbb{Z}[X]$, matching $X^{\\gcd(6, 4)} - 1$ with zero fractions.',
     },
     quickCheck: {
       question: 'Suppose a root $\\zeta$ satisfies $\\zeta^{15} = 1$ and $\\zeta^{21} = 1$. Which smaller power of $\\zeta$ is automatically $1$?',
@@ -502,7 +502,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'x \\equiv -1 \\pmod{4}, \\qquad x \\equiv -2 \\pmod{9}, \\qquad x \\equiv -3 \\pmod{25}',
         'x \\equiv 547 \\pmod{900} \\implies 548 = 4\\cdot 137,\\; 549 = 9\\cdot 61,\\; 550 = 25\\cdot 22',
       ],
-      result: 'CRT produces infinitely many runs of $n$ consecutive integers each divisible by a prime $k$-th power.',
+      result: 'Adding any positive multiple of $900 = 4 \\cdot 9 \\cdot 25$ to $547$ generates infinitely many consecutive triples $(548 + 900t, 549 + 900t, 550 + 900t)$ divisible by $2^2, 3^2, 5^2$.',
     },
     quickCheck: {
       question: 'Why does Theorem 10.22 choose $n$ distinct primes $p_1, \\dots, p_n$ and impose $x \\equiv -i \\pmod{p_i^k}$?',
@@ -666,7 +666,7 @@ export const CH10_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       setup: 'Watch all three quadratic identities split $X^4 + 1$ modulo the first four primes even though $X^4 + 1$ is irreducible over $\\mathbb{Q}$:',
       math: [
         'p = 2:\\; (X + 1)^4; \\qquad p = 5 \\;(-1 \\equiv 2^2):\\; (X^2 - 2)(X^2 + 2)',
-        'p = 3 \\;(-2 \\equiv 1^2):\\; (X^2 + X + 1)(X^2 - X + 1); \\qquad p = 7 \\;(2 \\equiv 3^2):\\; (X^2 + 3X + 1)(X^2 - 3X + 1)',
+        'p = 3 \\;(-2 \\equiv 1^2):\\; (X^2 + X - 1)(X^2 - X - 1); \\qquad p = 7 \\;(2 \\equiv 3^2):\\; (X^2 + 3X + 1)(X^2 - 3X + 1)',
       ],
       result: 'Because $\\left(\\frac{-1}{p}\\right)\\left(\\frac{2}{p}\\right) = \\left(\\frac{-2}{p}\\right)$, the three Legendre symbols cannot all equal $-1$, so one of the three splits works at every odd prime $p$.',
     },

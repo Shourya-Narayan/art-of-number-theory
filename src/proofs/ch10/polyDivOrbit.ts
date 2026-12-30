@@ -21,11 +21,16 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 // Ch. 10: Thm 10.5 (Fig 10.1): Cycle Length <= 2 for Integer Poly Orbits
 // =========================================================================
+const SUBS = '₀₁₂₃₄₅₆₇₈₉';
+const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sub = (n: number) => String(n).replace(/\d/g, (d) => SUBS[Number(d)]);
+const sup = (n: number) => String(n).replace(/\d/g, (d) => SUPS[Number(d)]);
+
 export const polyDivOrbitProof: ProofModule = {
   id: 'poly-div-orbit',
   chapter: 10,
   badge: 'Thm 10.5',
-  title: 'Cycle Length <= 2 for Poly Orbits',
+  title: 'Cycle Length ≤ 2 for Poly Orbits',
   stage: 'Thm',
   hint: 'Switch cycle length k ∈ {2, 3, 4, 5} & gap d to watch k ≥ 3 collapse via backtrack',
   slider: {
@@ -59,7 +64,7 @@ export const polyDivOrbitProof: ProofModule = {
         const k = clamp(Math.round(param), 2, 5);
         const d = clamp(Math.round(extra?.d ?? 2), 1, 3);
         return [
-          { text: `∑ᵢ₌₁^${k} (aᵢ₊₁ − aᵢ) = 0`, tag: 'flip', tone: 'violet' },
+          { text: `∑ᵢ₌₁${sup(k)} (aᵢ₊₁ − aᵢ) = 0`, tag: 'flip', tone: 'violet' },
           { text: `No flip gives ${k}·${d} = ${k * d} ≠ 0 ⇒ signs must flip`, tag: 'flip', tone: 'gold' },
         ];
       },
@@ -75,7 +80,7 @@ export const polyDivOrbitProof: ProofModule = {
         return [
           m.realizable
             ? { text: `k = 2 valid: P(X) = ${m.realizingSum} − X swaps (1, ${1 + d})`, tag: 'verdict', tone: 'green' }
-            : { text: `(+${d}) then (−${d}) forces a₃ = a₁! Contradicts distinct k=${k}`, tag: 'collision', tone: 'red' },
+            : { text: `(+${d}) then (−${d}) forces a₃ = a₁ · contradicts distinct k = ${k}`, tag: 'collision', tone: 'red' },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -155,20 +160,29 @@ export const polyDivOrbitProof: ProofModule = {
       seed: 29200,
     });
 
-    // Directed orbit edges around the circle
+    const nodeR = 19;
+
+    // Directed orbit edges around the circle (trimmed cleanly to circle rims)
     for (let i = 0; i < k; i++) {
       const [x1, y1] = nodeXY(i);
       const [x2, y2] = nodeXY((i + 1) % k);
       const mx = (x1 + x2) / 2;
       const my = (y1 + y2) / 2;
-      const cpx = mx + (cx - mx) * 0.16;
-      const cpy = my + (cy - my) * 0.16;
+      const cpx = k === 2 ? mx + (i === 0 ? 36 : -36) : mx + (cx - mx) * 0.16;
+      const cpy = k === 2 ? my : my + (cy - my) * 0.16;
       const edgeProgress = clamp(prog * k - i * 0.45, 0.2, 1);
+
+      const d1 = Math.hypot(cpx - x1, cpy - y1) || 1;
+      const d2 = Math.hypot(cpx - x2, cpy - y2) || 1;
+      const sx1 = x1 + ((cpx - x1) / d1) * (nodeR + 2);
+      const sy1 = y1 + ((cpy - y1) / d1) * (nodeR + 2);
+      const sx2 = x2 + ((cpx - x2) / d2) * (nodeR + 4);
+      const sy2 = y2 + ((cpy - y2) / d2) * (nodeR + 4);
 
       const isCollisionEdge = stepIdx >= 2 && !orb.realizable && i === 1;
       const col = isCollisionEdge ? pal.red : hoverTag === 'equal' ? pal.gold : pal.blue;
 
-      roughCurvedArrow(ctx, x1, y1, cpx, cpy, x2, y2, {
+      roughCurvedArrow(ctx, sx1, sy1, cpx, cpy, sx2, sy2, {
         stroke: col,
         lw: isCollisionEdge ? 2.6 : 2.0,
         headSize: 8,
@@ -179,8 +193,8 @@ export const polyDivOrbitProof: ProofModule = {
       const outDx = mx - cx;
       const outDy = my - cy;
       const outLen = Math.hypot(outDx, outDy) || 1;
-      const lx = mx + (outDx / outLen) * (k === 2 ? 32 : 24);
-      const ly = my + (outDy / outLen) * (k === 2 ? 32 : 24) + (k === 2 ? (i === 0 ? -12 : 12) : 0);
+      const lx = k === 2 ? cpx + (i === 0 ? 22 : -22) : mx + (outDx / outLen) * 24;
+      const ly = k === 2 ? cpy : my + (outDy / outLen) * 24;
       const signLabel = orb.realizable
         ? (i === 0 ? `+${d}` : `−${d}`)
         : stepIdx === 0
@@ -197,7 +211,13 @@ export const polyDivOrbitProof: ProofModule = {
       });
     }
 
-    // Orbit nodes a_1..a_k
+    // Paint opaque backing discs before tinted node circles so ring/edge strokes never bleed through text
+    for (let i = 0; i < k; i++) {
+      const [nx, ny] = nodeXY(i);
+      dotPoint(ctx, nx, ny, nodeR, pal.bg);
+    }
+
+    // Orbit nodes a₁..aₖ
     drawModularWheel(
       ctx,
       pal,
@@ -206,7 +226,7 @@ export const polyDivOrbitProof: ProofModule = {
         return {
           id: `poly-node-${i}`,
           slot: i,
-          label: `a${i + 1}`,
+          label: `a${sub(i + 1)}`,
           fill: collides ? pal.redSoft : i === 0 ? pal.goldSoft : pal.cardBg,
           stroke: collides ? pal.red : i === 0 ? pal.gold : pal.blue,
           labelColor: collides ? pal.red : pal.ink,
@@ -220,7 +240,7 @@ export const polyDivOrbitProof: ProofModule = {
         radius: R,
         slotCount: k,
         showRing: false,
-        nodeRadius: 19,
+        nodeRadius: nodeR,
         fontSize: 15,
         seedBase: 29200,
       }
@@ -282,7 +302,7 @@ export const polyDivOrbitProof: ProofModule = {
         dash: [4, 4],
         seed: 29490,
       });
-      handLabel(ctx, `No flip: sum = +${orb.telescopingGap} ≠ 0!`, layout.leftCx, bandTop + 18, {
+      handLabel(ctx, `No flip: sum = +${orb.telescopingGap} ≠ 0`, layout.leftCx, bandTop + 18, {
         size: 14,
         color: pal.red,
       });
@@ -314,7 +334,7 @@ export const polyDivOrbitProof: ProofModule = {
       dotPoint(ctx, xA2, lineY, 5, pal.blue);
       handLabel(
         ctx,
-        orb.realizable ? `a₁ = a₃` : `a₁ = a₃ COLLISION!`,
+        orb.realizable ? `a₃ = a₁ (2-cycle)` : `a₁ = a₃ COLLISION`,
         xA1 + 8,
         bandTop + 18,
         { size: 13, color: orb.realizable ? pal.green : pal.red },
@@ -341,7 +361,7 @@ export const polyDivOrbitProof: ProofModule = {
       {
         text: orb.realizable
           ? `✓ k = 2 OK: P(X) = ${orb.realizingSum} − X swaps (1, ${1 + d})`
-          : `✗ a₃ = a₁ breaks distinctness for k = ${k} ≥ 3!`,
+          : `✗ a₃ = a₁ breaks distinctness for k = ${k} ≥ 3`,
         color: orb.realizable ? pal.green : pal.red,
         size: 17,
         divider: true,

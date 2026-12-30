@@ -21,6 +21,9 @@ const GAUSS_LEMMA_PRESETS = [
   { p: 7, a: 3, label: '(3 / 7)' },
 ];
 
+const SUP_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const toSup = (n: number): string => String(n).replace(/\d/g, (d) => SUP_DIGITS[Number(d)]);
+
 export const gaussQrLemmaProof: ProofModule = {
   id: 'gauss-qr-lemma',
   chapter: 9,
@@ -62,7 +65,7 @@ export const gaussQrLemmaProof: ProofModule = {
         const pr = GAUSS_LEMMA_PRESETS[clamp(Math.round(v), 0, GAUSS_LEMMA_PRESETS.length - 1)];
         const g = computeGaussQrLemma(pr.p, pr.a);
         return [
-          { text: `(${pr.a}/${pr.p}) = (−1)^${g.overshootCount} = ${g.legendreSymbol === 1 ? '+1' : '−1'}`, tag: 'sign', tone: g.legendreSymbol === 1 ? 'green' : 'red' },
+          { text: `(${pr.a}/${pr.p}) = (−1)${toSup(g.overshootCount)} = ${g.legendreSymbol === 1 ? '+1' : '−1'}`, tag: 'sign', tone: g.legendreSymbol === 1 ? 'green' : 'red' },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -95,14 +98,14 @@ export const gaussQrLemmaProof: ProofModule = {
     const compact = layout.leftW < 340;
     const grid = computeGridLayout(layout, 2, countAll, {
       topY: pillBot + 26,
-      bottomPad: compact ? 64 : 84,
+      bottomPad: compact ? 86 : 104,
       sidePad: 18,
       maxCellW: 44,
       maxCellH: 40,
       minCellW: 8,
       minCellH: 28,
       gapX: countAll > 10 || compact ? 3 : 4,
-      gapY: layout.safeH < 320 ? 58 : 88,
+      gapY: layout.safeH < 320 ? 54 : 80,
     });
     const topRowY = grid.gy;
     const botRowY = grid.gy + grid.cellH + grid.gapY;
@@ -114,26 +117,35 @@ export const gaussQrLemmaProof: ProofModule = {
       color: pal.blue,
       align: 'left',
     });
-    handLabel(ctx, `Full residues {1 .. ${countAll}} split at p/2 = ${(pr.p / 2).toFixed(1)}`, rx0, botRowY - 16, {
-      size: compact ? 11 : 14,
-      color: pal.muted,
-      align: 'left',
-    });
 
     // Midpoint divider between m and m + 1
     const midDividerX = (grid.cellCenter(1, g.m - 1)[0] + grid.cellCenter(1, g.m)[0]) / 2;
-    const maxArchSpace = Math.max(24, layout.safeBot - (botRowY + boxH) - 18);
-    roughLine(ctx, midDividerX, botRowY - 22, midDividerX, botRowY + boxH + Math.min(62, maxArchSpace), {
+    const belowAvail = Math.max(48, layout.safeBot - (botRowY + boxH));
+    const mirrorLineBot = Math.min(50, Math.max(24, belowAvail - 44));
+    const maxArchSpace = Math.min(72, Math.max(24, mirrorLineBot * 1.55));
+    roughLine(ctx, midDividerX, botRowY - 6, midDividerX, botRowY + boxH + mirrorLineBot, {
       stroke: pal.red,
       lw: 2,
       dash: [5, 5],
       seed: 38150,
     });
-    handLabel(ctx, `p/2 mirror`, midDividerX, botRowY + boxH + Math.min(72, maxArchSpace + 8), {
+    const mirrorLabelY = botRowY + boxH + mirrorLineBot + 12;
+    handLabel(ctx, `p/2 mirror`, midDividerX, mirrorLabelY, {
       size: compact ? 11 : 13,
       color: pal.red,
       halo: pal.halo,
     });
+    handLabel(
+      ctx,
+      `Full residues {1 .. ${countAll}} split at p/2 = ${(pr.p / 2).toFixed(1)}`,
+      midDividerX,
+      Math.min(layout.safeBot - 8, mirrorLabelY + 20),
+      {
+        size: compact ? 11 : 13,
+        color: pal.muted,
+        halo: pal.halo,
+      }
+    );
 
     // Build top source boxes 1..m and bottom residue boxes 1..p-1
     const cells: GridCellSpec[] = [];
@@ -234,7 +246,7 @@ export const gaussQrLemmaProof: ProofModule = {
         tag: 'perm',
       },
       {
-        text: `(${pr.a}/${pr.p}) = (−1)^${g.overshootCount} = ${g.legendreSymbol === 1 ? '+1' : '−1'} ✓`,
+        text: `(${pr.a}/${pr.p}) = (−1)${toSup(g.overshootCount)} = ${g.legendreSymbol === 1 ? '+1' : '−1'} ✓`,
         color: resCol,
         size: 19,
         divider: true,

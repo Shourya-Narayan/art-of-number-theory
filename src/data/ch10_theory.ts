@@ -215,7 +215,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'G \\neq 0 \\xRightarrow{\\text{Thm 10.2(a)}} F(X) = G(X)Q(X) + F_1(X) \\qquad (Q, F_1 \\in \\mathbb{Q}[X],\\; \\deg F_1 < \\deg G)',
-            reason: 'When $G \\neq 0$, Euclidean division in $\\mathbb{Q}[X]$ produces a quotient polynomial $Q$ and remainder $F_1$ of strictly smaller degree.',
+            reason: 'When $G \\neq 0$, Euclidean division in $\\mathbb{Q}[X]$ (Theorem 10.2(a)) produces a quotient polynomial $Q$ and remainder $F_1$ of strictly smaller degree.',
           },
           {
             math: '\\deg G > \\deg F_1 > \\dots > \\deg F_k \\ge 0,\\; F_{k+1} = 0; \\qquad D(X) = \\frac{F_k(X)}{\\operatorname{lc}(F_k)} \\in \\mathbb{Q}[X] \\text{ monic}',
@@ -260,7 +260,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\exists\\, \\alpha \\in \\mathbb{C}:\\; F(\\alpha) = G(\\alpha) = 0 \\iff D(\\alpha) = 0 \\iff \\deg D \\ge 1; \\qquad \\text{no common root} \\iff D(X) = 1',
-            reason: 'Every root of $D$ is a common root of $F$ and $G$, and conversely $D(\\alpha) = A(\\alpha)F(\\alpha) + B(\\alpha)G(\\alpha) = 0$ captures any common root.',
+            reason: 'By the Fundamental Theorem of Algebra, $\\deg D \\ge 1$ supplies a complex root $\\alpha$ of $D$ (hence a common root of $F$ and $G$), and conversely $D(\\alpha) = A(\\alpha)F(\\alpha) + B(\\alpha)G(\\alpha) = 0$ captures any common root.',
           },
           {
             math: 'C := \\operatorname{lcm}(\\text{denominators of } A, B) \\in \\mathbb{Z}_{>0},\\; A_0 := CA,\\; B_0 := CB \\in \\mathbb{Z}[X] \\implies A_0(X)F(X) + B_0(X)G(X) = C',
@@ -288,7 +288,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '(1 - 2X - X^2)(X^2 + 1) + (X + 2)(X^3 + 2) = 5 \\implies \\gcd(n^2 + 1,\\, n^3 + 2) \\mid 5 \\quad \\bigl(n = 2:\\; \\gcd(5, 10) = 5\\bigr)',
-            reason: 'On $F = X^2 + 1$ and $G = X^3 + 2$, eliminating $X$ gives $C = 5$, and $n = 2$ shows that the divisor bound $5$ is sharp.',
+            reason: 'On $F = X^2 + 1$ and $G = X^3 + 2$, Euclidean back-substitution gives $C = 5$, and $n = 2$ ($\\gcd(5, 10) = 5$) shows that the divisor bound $5$ is sharp.',
           },
         ],
         math: [
@@ -393,7 +393,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         math: [
           'P(a) - P(b) = \\sum_{k=1}^{\\deg P} c_k (a^k - b^k)',
         ],
-        note: 'Writing $P(X) = \\sum_{k=0}^{\\deg P} c_k X^k$ and subtracting $P(a) - P(b)$ cancels the constant term $c_0$, leaving a sum of weighted differences $c_k(a^k - b^k)$ for $k \\ge 1$, each of which contains a factor of $(a - b)$.',
+        note: 'For constant $P$ (including $P = 0$), $P(a) - P(b) = 0 = (a - b) \\cdot 0$. For $\\deg P \\ge 1$, writing $P(X) = \\sum_{k=0}^{\\deg P} c_k X^k$ and subtracting $P(a) - P(b)$ cancels the constant term $c_0$, leaving weighted differences $c_k(a^k - b^k)$ for $k \\ge 1$, each divisible by $(a - b)$.',
         tag: 'thm-10.4-diff',
         chips: [{ text: 'c₀ cancels', tone: 'ink', tag: 'thm-10.4-diff' }],
       },
@@ -450,11 +450,11 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
     steps: [
       {
         label: '1. Circular Divisibility Chain of Step Lengths',
-        whyMove: 'For a cycle of length $k \\ge 2$, define the consecutive integer jumps $d_i = a_{i+1} - a_i$ and apply Theorem 10.4 around the loop so cyclic divisibility forces all step lengths $|d_i|$ to coincide.',
+        whyMove: 'When $k = 1$, the bound $k \\le 2$ already holds; for $k \\ge 2$ (reading indices cyclically modulo $k$ with $a_{k+1} := a_1$), define the consecutive jumps $d_i = a_{i+1} - a_i$ and apply Theorem 10.4 around the loop so cyclic divisibility forces all step lengths $|d_i|$ to coincide.',
         lines: [
           {
             math: 'k \\ge 2,\\; a_{k+1} := a_1,\\; d_i := a_{i+1} - a_i \\neq 0 \\xRightarrow{\\text{Thm 10.4}} d_i \\mid \\bigl(P(a_{i+1}) - P(a_i)\\bigr) = a_{i+2} - a_{i+1} = d_{i+1}',
-            reason: 'Pairwise distinctness guarantees every $d_i \\neq 0$, and Theorem 10.4 links each jump $d_i$ directly to the next jump $d_{i+1}$.',
+            reason: 'For $k \\ge 2$ with indices read cyclically modulo $k$, pairwise distinctness guarantees every $d_i \\neq 0$, and Theorem 10.4 links each jump $d_i$ directly to $d_{i+1}$.',
           },
           {
             math: '|d_1| \\mid |d_2| \\mid \\dots \\mid |d_k| \\mid |d_1| \\implies |d_1| \\le |d_2| \\le \\dots \\le |d_k| \\le |d_1| \\implies |d_1| = |d_2| = \\dots = |d_k| = d > 0',
@@ -507,7 +507,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'k \\ge 3 \\implies a_{i+2} \\neq a_i \\; (\\bot) \\implies k \\in \\{1, 2\\}; \\qquad P(X) = 2 + X - X^2 :\\; 0 \\leftrightarrow 2',
-            reason: 'For $k \\ge 3$, $a_{i+2}$ and $a_i$ are distinct cycle vertices, leaving only $k = 1$ and $k = 2$ (witnessed by $2 + X - X^2$).',
+            reason: 'For $k \\ge 3$, $a_{i+2}$ and $a_i$ (with indices read cyclically modulo $k$) are distinct cycle vertices, leaving only $k \\in \\{1, 2\\}$, with $k = 2$ witnessed by $P(X) = 2 + X - X^2$ swapping $0 \\leftrightarrow 2$.',
           },
         ],
         math: [
@@ -561,7 +561,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         math: [
           '\\gcd(u, v) = 1 \\implies \\gcd(u, v^n) = \\gcd(v, u^n) = 1 \\implies u \\mid a_0 \\text{ and } v \\mid a_n',
         ],
-        note: 'By Euclid’s Lemma, coprimality strips out $v^n$ and $u^n$ completely. When $a_n = 1$, $v \\mid 1$ forces $v = 1$, so $r = u \\in \\mathbb{Z}$ divides $a_0$.',
+        note: 'By Euclid’s Lemma, coprimality strips out $v^n$ and $u^n$ completely. When $a_n = 1$, $v \\mid 1$ ($v \\ge 1$) forces $v = 1$, so $r = u \\in \\mathbb{Z}$ divides $a_0$; applying this to $X^k - N$ shows $\\sqrt[k]{N}$ is either an integer or irrational.',
         isKeyManipulation: true,
         tag: 'thm-10.6-div',
         chips: [
@@ -885,7 +885,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'P_1 - P_2 \\neq 0 \\xRightarrow{\\text{Thm 10.3(c)}} \\#\\text{roots}(P_1 - P_2) \\le \\deg(P_1 - P_2) \\le d < d + 1 \\; (\\bot) \\implies P_1 - P_2 \\equiv 0 \\implies P_1 = P_2',
-            reason: 'Over a field $F$, a nonzero polynomial of degree $\\le d$ cannot have $d + 1$ distinct roots, proving uniqueness.',
+            reason: 'By Theorem 10.3(c) over the field $F$, a nonzero polynomial of degree $\\le d$ cannot have $d + 1$ distinct roots, proving uniqueness.',
             highlight: true,
           },
         ],
@@ -937,7 +937,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\Delta\\binom{X}{k} = \\binom{X + 1}{k} - \\binom{X}{k} = \\frac{X(X-1)\\cdots(X-k+2)}{k!}\\bigl((X + 1) - (X - k + 1)\\bigr) = \\binom{X}{k - 1} \\; (k \\ge 1), \\quad \\Delta\\binom{X}{0} = 0',
-            reason: 'Factoring out the $k - 1$ shared linear factors yields Pascal’s polynomial identity, dropping each basis index by $1$.',
+            reason: 'Factoring out the $k - 1$ shared linear factors yields Pascal’s polynomial identity, dropping each basis index by $1$ (with $\\Delta\\binom{X}{0} = \\Delta(1) = 0$).',
             highlight: true,
           },
         ],
@@ -987,7 +987,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'P(X) = \\sum_{k=0}^d \\Delta^k P(n_0)\\binom{X - n_0}{k}, \\qquad \\binom{n}{k} \\in \\mathbb{Z} \\; (\\forall\\, n \\in \\mathbb{Z}) \\implies P(n) \\in \\mathbb{Z} \\; (\\forall\\, n \\in \\mathbb{Z})',
-            reason: 'Since $\\binom{n}{k} \\in \\mathbb{Z}$ for all integers $n$ (including negative inputs via $\\binom{-n}{k} = (-1)^k\\binom{n+k-1}{k}$), (ii) implies (i).',
+            reason: 'Applying part (a) to the shifted polynomial $P(Y + n_0)$ and setting $Y = X - n_0$ yields this expansion; since $\\binom{n}{k} \\in \\mathbb{Z}$ for all integers $n$ (including negative inputs via $\\binom{-m}{k} = (-1)^k\\binom{m+k-1}{k}$), (ii) implies (i).',
             highlight: true,
           },
           {
@@ -1603,11 +1603,11 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'a_k = b_k c_0 + b_{k-1} c_1 + \\dots + b_0 c_k \\equiv b_k c_0 + 0 + \\dots + 0 = b_k c_0 \\pmod{p}',
-            reason: 'Padding $c_k := 0$ above $\\deg C$, every earlier coefficient $b_0, \\dots, b_{k-1}$ is divisible by $p$, collapsing the sum modulo $p$ to $b_k c_0$.',
+            reason: 'Padding $c_j := 0$ for $j > \\deg C$, every earlier coefficient $b_0, \\dots, b_{k-1}$ is divisible by $p$, collapsing the sum modulo $p$ to $b_k c_0$.',
           },
           {
             math: 'p \\nmid b_k \\;\\land\\; p \\nmid c_0 \\implies p \\nmid b_k c_0 \\implies p \\nmid a_k \\quad (k < n) \\;\\; (\\bot \\text{ against condition (2)})',
-            reason: 'Condition (2) demands $p \\mid a_k$ for all $k < n$, so no nontrivial factorization exists and $P$ is irreducible over $\\mathbb{Q}$.',
+            reason: 'Condition (2) demands $p \\mid a_k$ for all $k < n$, so no nontrivial factorization exists and $P$ is irreducible over $\\mathbb{Q}$ (and in $\\mathbb{Z}[X]$ when $P$ is primitive by Lem 10.14).',
             highlight: true,
           },
         ],
@@ -1975,7 +1975,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           'P = m_\\alpha Q \\text{ in } \\mathbb{Q}[X], \\quad P \\text{ monic} \\in \\mathbb{Z}[X] \\implies d_1 m_\\alpha,\\, d_2 Q \\text{ primitive} \\in \\mathbb{Z}[X]',
           'd_1 d_2 P = (d_1 m_\\alpha)(d_2 Q) \\implies c(d_1 d_2 P) = d_1 d_2 = 1 \\implies d_1 = 1 \\implies m_\\alpha \\in \\mathbb{Z}[X]',
         ],
-        note: 'Because $P$ and $m_\\alpha$ are monic, the quotient $Q$ is monic as well. Clear denominators of $m_\\alpha$ and $Q$ using minimal positive integers $d_1$ and $d_2$ so that $d_1 m_\\alpha$ and $d_2 Q$ lie in $\\mathbb{Z}[X]$.\n\nBoth scaled polynomials are primitive: any prime $p$ dividing all coefficients of $d_1 m_\\alpha$ would divide its leading coefficient $d_1$, putting $(d_1/p)m_\\alpha \\in \\mathbb{Z}[X]$ against minimality of $d_1$.\n\nGauss’s Lemma therefore makes $(d_1 m_\\alpha)(d_2 Q) = d_1 d_2 P$ primitive. Taking contents gives $1 = c(d_1 d_2 P) = d_1 d_2 c(P) = d_1 d_2$, forcing $d_1 = d_2 = 1$ and $m_\\alpha \\in \\mathbb{Z}[X]$.',
+        note: 'By Theorem 10.18(b), $m_\\alpha \\mid P$ in $\\mathbb{Q}[X]$; since $P$ and $m_\\alpha$ are monic, $Q$ is monic as well. Clear denominators of $m_\\alpha$ and $Q$ using minimal positive integers $d_1$ and $d_2$ so that $d_1 m_\\alpha$ and $d_2 Q$ lie in $\\mathbb{Z}[X]$.\n\nBoth scaled polynomials are primitive: any prime $p$ dividing all coefficients of $d_1 m_\\alpha$ would divide its leading coefficient $d_1$, putting $(d_1/p)m_\\alpha \\in \\mathbb{Z}[X]$ against minimality of $d_1$.\n\nGauss’s Lemma therefore makes $(d_1 m_\\alpha)(d_2 Q) = d_1 d_2 P$ primitive. Since monic $P$ has $c(P) = 1$, taking contents gives $1 = c(d_1 d_2 P) = d_1 d_2$, forcing $d_1 = d_2 = 1$ and $m_\\alpha \\in \\mathbb{Z}[X]$.',
         isKeyManipulation: true,
         tag: 'thm-10.19-a',
         chips: [{ text: '$d_1 d_2 = 1 \\Rightarrow m_\\alpha \\in \\mathbb{Z}[X]$', tone: 'blue', tag: 'thm-10.19-a' }],
@@ -2005,7 +2005,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
           '\\gamma \\in \\{\\alpha \\pm \\beta,\\, \\alpha\\beta\\}:\\quad \\gamma v_r = \\sum_{s=1}^N c_{rs} v_s \\; (c_{rs} \\in \\mathbb{Z}), \\qquad C := (c_{rs}) \\in \\mathbb{Z}^{N \\times N}',
           '(\\gamma I_N - C)v = 0 \\; (v \\neq 0) \\implies \\det(\\gamma I_N - C) = 0',
         ],
-        note: 'Let $C = (c_{rs}) \\in \\mathbb{Z}^{N \\times N}$ be the integer coefficient matrix and $I_N$ the $N \\times N$ identity matrix. Since $1 = \\alpha^0 \\beta^0 \\in \\mathcal{B}$, the vector $v = (v_1, \\dots, v_N)^T$ is nonzero and lies in $\\ker(\\gamma I_N - C)$.\n\nHence $\\det(\\gamma I_N - C) = 0$, where $F(X) := \\det(X I_N - C) \\in \\mathbb{Z}[X]$ is monic. The same spanning argument over $\\mathbb{Q}$, with $C \\in \\mathbb{Q}^{N \\times N}$, closes $\\overline{\\mathbb{Q}}$ under addition, subtraction, and multiplication.\n\nFor nonzero $\\alpha \\in \\overline{\\mathbb{Q}}$, irreducibility forces $c_0 \\neq 0$ in its minimal polynomial $\\sum_{j=0}^d c_j X^j$. Reversing coefficients yields $\\sum_{j=0}^d c_j (1/\\alpha)^{d-j} = 0$, proving $\\overline{\\mathbb{Q}}$ is a subfield of $\\mathbb{C}$.',
+        note: 'Let $C = (c_{rs}) \\in \\mathbb{Z}^{N \\times N}$ be the integer coefficient matrix and $I_N$ the $N \\times N$ identity matrix. Since $1 = \\alpha^0 \\beta^0 \\in \\mathcal{B}$, the vector $v = (v_1, \\dots, v_N)^T$ is nonzero and lies in $\\ker(\\gamma I_N - C)$.\n\nHence $\\det(\\gamma I_N - C) = 0$, where $F(X) := \\det(X I_N - C) \\in \\mathbb{Z}[X]$ is monic. The same spanning argument over $\\mathbb{Q}$, with $C \\in \\mathbb{Q}^{N \\times N}$, closes $\\overline{\\mathbb{Q}}$ under addition, subtraction, and multiplication.\n\nFor nonzero $\\alpha \\in \\overline{\\mathbb{Q}}$, irreducibility prevents $X \\mid m_\\alpha$ (else $m_\\alpha = X$ and $\\alpha = 0$), so $c_0 \\neq 0$ in $m_\\alpha(X) = \\sum_{j=0}^d c_j X^j$. Reversing coefficients yields $\\sum_{j=0}^d c_j (1/\\alpha)^{d-j} = 0$, proving $\\overline{\\mathbb{Q}}$ is a subfield of $\\mathbb{C}$.',
         isKeyManipulation: true,
         tag: 'thm-10.19-det',
         chips: [{ text: 'det(XI − C) monic ∈ ℤ[X]', tone: 'gold', tag: 'thm-10.19-det' }],
@@ -2045,11 +2045,11 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\alpha \\in \\overline{\\mathbb{Z}} \\xRightarrow{\\text{Thm 10.19}} m_\\alpha \\in \\mathbb{Z}[X] \\text{ monic, irred.}; \\qquad g(\\alpha) = 0 \\xRightarrow{\\text{Thm 10.18}} m_\\alpha \\mid g \\implies g(\\alpha_i) = 0 \\; (1 \\le i \\le d)',
-            reason: 'Every root $\\alpha_i$ of $m_\\alpha$ satisfies $m_\\alpha(\\alpha_i) = 0$, so divisibility $m_\\alpha \\mid g$ propagates $g(\\alpha) = 0$ to all conjugates.',
+            reason: 'By Theorems 10.18 and 10.19, $m_\\alpha \\in \\mathbb{Z}[X]$ is monic and irreducible; every root $\\alpha_i$ of $m_\\alpha$ satisfies $m_\\alpha(\\alpha_i) = 0$, so $m_\\alpha \\mid g$ propagates $g(\\alpha) = 0$ to all conjugates.',
           },
           {
             math: '0 \\le \\deg m_\\alpha\' = d - 1 < d = \\deg m_\\alpha \\;\\land\\; m_\\alpha \\text{ irred. in } \\mathbb{Q}[X] \\implies \\gcd_{\\mathbb{Q}[X]}(m_\\alpha, m_\\alpha\') = 1',
-            reason: 'In characteristic $0$, $m_\\alpha\' \\neq 0$ cannot be divisible by the irreducible polynomial $m_\\alpha$, ruling out any repeated root.',
+            reason: 'In characteristic $0$, $m_\\alpha\' \\neq 0$ has degree $d - 1 < d$, so irreducibility forces $\\gcd(m_\\alpha, m_\\alpha\') = 1$; a repeated root $\\beta$ would make $(X - \\beta)$ divide both $m_\\alpha$ and $m_\\alpha\'$, so all $d$ conjugates are distinct.',
             highlight: true,
           },
         ],
@@ -2127,7 +2127,7 @@ export const CH10_THEORY_ITEMS: ProofItemData[] = [
         note: 'Because only finitely many distinct polynomials $P_k$ occur and each has degree $d$, the union of all their complex roots is finite.\n\nSince $\\alpha^k = \\alpha_1^k$ is a root of $P_k(X)$ for every $k \\ge 1$, the Pigeonhole Principle forces $\\alpha^{k_2} = \\alpha^{k_1}$ for some $k_2 > k_1 \\ge 1$. Dividing by $\\alpha^{k_1} \\neq 0$ yields $\\alpha^{k_2 - k_1} = 1$.',
         isKeyManipulation: true,
         tag: 'thm-10.25-pigeon',
-        chips: [{ text: 'α^(k₂) = α^(k₁) ⇒ αʳ = 1', tone: 'gold', tag: 'thm-10.25-pigeon' }],
+        chips: [{ text: '$\\alpha^{k_2} = \\alpha^{k_1} \\implies \\alpha^r = 1$', tone: 'gold', tag: 'thm-10.25-pigeon' }],
       },
     ],
     takeaway:

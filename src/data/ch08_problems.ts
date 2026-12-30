@@ -63,7 +63,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\max k = \\min\\bigl(v_2(100!),\\; v_5(100!)\\bigr) = \\min(97, 24) = 24',
-            reason: 'The scarcer prime $5$ limits the number of $(2, 5)$ pairs to $24$, giving $24$ base-$10$ trailing zeros.',
+            reason: 'With $97$ factors of $2$ versus $24$ factors of $5$, the scarcer prime $5$ limits $(2, 5)$ pairs to $24$, giving $24$ base-$10$ trailing zeros.',
             highlight: true,
           },
         ],
@@ -890,7 +890,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '2^{2r}(36a_0 + b_0)(a_0 + 36b_0) = 2^k \\implies (36a_0 + b_0)(a_0 + 36b_0) = 2^{k - 2r}',
-            reason: 'Cancel $2^{2r}$ from both sides; the reduced product remains a power of $2$.',
+            reason: 'Cancel $2^{2r}$ from both sides; since $(36a_0 + b_0)(a_0 + 36b_0) \\in \\mathbb{Z}_{>0}$, we have $k \\ge 2r$ and the reduced product remains a power of $2$.',
             highlight: true,
           },
         ],
@@ -1227,7 +1227,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'v_2(C_n) = v_2\\!\\binom{2n}{n} - v_2(n + 1) = S_2(n) - e = S_2(n + 1) - 1 \\qquad (\\text{valid at } n = 0 \\text{ too})',
-            reason: 'Apply WE 8.16(b) ($v_2\\!\\binom{2n}{n} = S_2(n)$) to read off the exact $2$-adic valuation of every Catalan number.',
+            reason: 'Apply WE 8.16(b) ($v_2\\!\\binom{2n}{n} = S_2(n)$ for $n \\ge 1$), and check $n = 0$ directly ($e = 0$, $C_0 = 1$, $v_2(C_0) = 0 = S_2(1) - 1$).',
           },
           {
             math: 'C_n \\text{ odd} \\iff v_2(C_n) = 0 \\iff S_2(n + 1) = 1',
@@ -1531,7 +1531,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Base: $n_1 = 3 \\mid 2^3 + 1 = 9$', tone: 'blue', tag: 'ind-claim' }],
       },
       {
-        label: '2. Analyze cofactor M = (2^(3nₖ) + 1)/(2^(nₖ) + 1) via LTE at p = 3',
+        label: '2. Pin v₃(M) = 1 for the cubing cofactor M via LTE at p = 3',
         whyMove:
           'Given $n_k$, triple the exponent to form $2^{3n_k} + 1 = (2^{n_k} + 1)M$: we need a prime divisor $p > 3$ of the cofactor $M$. Use odd-prime sum LTE at prime $3$ to prove $v_3(M) = 1$, preventing $M$ from collapsing into a pure power of $3$.',
         lines: [
@@ -1559,7 +1559,7 @@ export const CH08_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$v_3(M) = 1 \\implies \\exists\\text{ prime } p > 3 \\mid M$', tone: 'green', tag: 'cofactor-m' }],
       },
       {
-        label: '3. Verify p is brand-new: gcd(M, 2^(nₖ) + 1) = 3 forces p ∤ nₖ',
+        label: '3. Verify p is brand-new: Euclidean gcd = 3 forces p ∤ nₖ',
         whyMove:
           'To guarantee $\\omega(n_{k+1}) = k + 1$, prove that our prime $p > 3$ dividing $M$ does not already divide $n_k$. Computing $\\gcd(M, 2^{n_k} + 1)$ by Euclidean reduction shows the two factors share only the prime $3$.',
         lines: [

@@ -23,15 +23,15 @@ interface DagNode {
 
 const DAG_NODES: DagNode[] = [
   { chapter: 1, label: 'Ch.1 Euclid', short: 'Divisibility & Bézout', proofId: 'euclid-tiling', tier: 0, slot: 0, countInTier: 1, partColor: 'blue' },
-  { chapter: 2, label: 'Ch.2 Primes', short: 'FTA & v_p Bars', proofId: 'sieve-venn', tier: 1, slot: 0, countInTier: 3, partColor: 'blue' },
-  { chapter: 3, label: 'Ch.3 Bases', short: '10^k mod 13', proofId: 'mod13-cycle', tier: 1, slot: 1, countInTier: 3, partColor: 'blue' },
-  { chapter: 4, label: 'Ch.4 CRT', short: 'Z/15Z Grid', proofId: 'crt-grid', tier: 1, slot: 2, countInTier: 3, partColor: 'violet' },
+  { chapter: 2, label: 'Ch.2 Primes', short: 'FTA & vₚ Bars', proofId: 'sieve-venn', tier: 1, slot: 0, countInTier: 3, partColor: 'blue' },
+  { chapter: 3, label: 'Ch.3 Bases', short: '10ᵏ mod 13', proofId: 'mod13-cycle', tier: 1, slot: 1, countInTier: 3, partColor: 'blue' },
+  { chapter: 4, label: 'Ch.4 CRT', short: 'ℤ/15ℤ Grid', proofId: 'crt-grid', tier: 1, slot: 2, countInTier: 3, partColor: 'violet' },
   { chapter: 5, label: 'Ch.5 Wilson', short: 'Fermat, Euler, Lucas', proofId: 'wilson-wheel', tier: 2, slot: 0, countInTier: 3, partColor: 'violet' },
   { chapter: 6, label: 'Ch.6 Möbius', short: 'Hasse Poset', proofId: 'hasse-divisors', tier: 2, slot: 1, countInTier: 3, partColor: 'violet' },
   { chapter: 7, label: 'Ch.7 Floors', short: 'Gauss & Hyperbola', proofId: 'gauss-hyperbola', tier: 2, slot: 2, countInTier: 3, partColor: 'gold' },
   { chapter: 8, label: 'Ch.8 LTE', short: 'Legendre & Kummer', proofId: 'legendre-kummer', tier: 3, slot: 0, countInTier: 3, partColor: 'gold' },
   { chapter: 9, label: 'Ch.9 QR', short: 'Orders & Eisenstein', proofId: 'eisenstein-qr', tier: 3, slot: 1, countInTier: 3, partColor: 'gold' },
-  { chapter: 10, label: 'Ch.10 Polys', short: 'Finite Diff Δ^k P', proofId: 'finite-diff', tier: 3, slot: 2, countInTier: 3, partColor: 'green' },
+  { chapter: 10, label: 'Ch.10 Polys', short: 'Finite Diff Δᵏ P', proofId: 'finite-diff', tier: 3, slot: 2, countInTier: 3, partColor: 'green' },
   { chapter: 11, label: 'Ch.11 Vieta', short: 'Diophantine Descent', proofId: 'vieta-jumping', tier: 4, slot: 0, countInTier: 1, partColor: 'green' },
 ];
 

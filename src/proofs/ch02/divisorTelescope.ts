@@ -17,6 +17,19 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 // Ch. 2: L3.5 (Fig 2.7 · IMO 1998 P3): Binary-Exponent Telescoping Chain
 // =========================================================================
+const SUP_DIGITS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+const SUB_DIGITS = ['₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉'];
+const toSup = (n: number): string =>
+  String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[Number(ch)] ?? ch)
+    .join('');
+const toSub = (n: number): string =>
+  String(n)
+    .split('')
+    .map((ch) => SUB_DIGITS[Number(ch)] ?? ch)
+    .join('');
+
 const IMO98_PRESETS: Array<{ k: number; label: string }> = [
   { k: 3, label: 'k = 3 (u=1)' },
   { k: 5, label: 'k = 5 (u=3)' },
@@ -30,7 +43,7 @@ export const divisorTelescopeProof: ProofModule = {
   badge: 'L3.5',
   title: 'IMO 98 P3: τ(n²)/τ(n) Telescope',
   stage: 'L3',
-  hint: 'Pick odd target k ∈ [3..15] to watch k+1 = 2^m·u build a telescoping prime-power chain',
+  hint: 'Pick odd target k ∈ [3..15] to watch k+1 = 2ᵐ·u build a telescoping prime-power chain',
   slider: {
     label: 'Odd Target k',
     min: 3,
@@ -52,7 +65,7 @@ export const divisorTelescopeProof: ProofModule = {
         const lvl = tel.levels[0];
         return [
           { text: `τ(n²) odd ⇒ k odd`, tag: 'split', tone: 'blue' },
-          { text: `${tel.k}+1 = 2^${lvl.m}·${lvl.nextU}`, tag: 'split', tone: 'gold' },
+          { text: `${tel.k}+1 = 2${toSup(lvl.m)}·${lvl.nextU}`, tag: 'split', tone: 'gold' },
         ];
       },
     },
@@ -63,7 +76,7 @@ export const divisorTelescopeProof: ProofModule = {
         const tel = computeDivisorTelescope(clamp(Math.round(val), 3, 15));
         const lvl = tel.levels[0];
         return [
-          { text: `a = (2^${lvl.m}−1)·${lvl.nextU}−1 = ${lvl.a}`, tag: 'tele', tone: 'gold' },
+          { text: `a = (2${toSup(lvl.m)}−1)·${lvl.nextU}−1 = ${lvl.a}`, tag: 'tele', tone: 'gold' },
           { text: `Exponents: ${lvl.factors.map((f) => f.exp).join(', ')}`, tag: 'tele', tone: 'blue' },
         ];
       },
@@ -74,10 +87,14 @@ export const divisorTelescopeProof: ProofModule = {
       chips: (val) => {
         const tel = computeDivisorTelescope(clamp(Math.round(val), 3, 15));
         const lvl = tel.levels[0];
-        return [
-          { text: `Telescopes → ${lvl.blockRatioNum}/${lvl.blockRatioDen}`, tag: 'hit', tone: 'gold' },
-          { text: `= ${tel.k}/${lvl.nextU}`, tag: 'hit', tone: 'green' },
-        ];
+        const lastNum = lvl.factors[lvl.factors.length - 1].num;
+        const firstDen = lvl.factors[0].den;
+        return lastNum === tel.k && firstDen === lvl.nextU
+          ? [{ text: `Block ratio = ${tel.k}/${lvl.nextU}`, tag: 'hit', tone: 'green' }]
+          : [
+              { text: `Telescopes → ${lastNum}/${firstDen}`, tag: 'hit', tone: 'gold' },
+              { text: `= ${tel.k}/${lvl.nextU}`, tag: 'hit', tone: 'green' },
+            ];
       },
     },
     {
@@ -87,7 +104,7 @@ export const divisorTelescopeProof: ProofModule = {
       chips: (val) => {
         const tel = computeDivisorTelescope(clamp(Math.round(val), 3, 15));
         return [
-          { text: `n = ${tel.terms.map((t) => `${t.prime}^${t.exp}`).join('·')}`, tag: 'done', tone: 'green' },
+          { text: `n = ${tel.terms.map((t) => `${t.prime}${toSup(t.exp)}`).join('·')}`, tag: 'done', tone: 'green' },
           { text: `τ(n²)/τ(n) = ${tel.tauN2RatioCheck}`, tag: 'done', tone: 'green' },
           { text: `□`, tone: 'green' },
         ];
@@ -134,7 +151,7 @@ export const divisorTelescopeProof: ProofModule = {
     });
     handLabel(
       ctx,
-      `k + 1 = ${tel.k + 1} = 2^${lvl0.m} · ${lvl0.nextU}   ⇒   a = (2^${lvl0.m} − 1)·${lvl0.nextU} − 1 = ${lvl0.a}`,
+      `k + 1 = ${tel.k + 1} = 2${toSup(lvl0.m)} · ${lvl0.nextU}   ⇒   a = (2${toSup(lvl0.m)} − 1)·${lvl0.nextU} − 1 = ${lvl0.a}`,
       layout.leftCx,
       hdrY + 22,
       { size: 15, color: pal.blue }
@@ -177,7 +194,7 @@ export const divisorTelescopeProof: ProofModule = {
       });
 
       // Top badge: q_j^exp
-      handLabel(ctx, `q${j}^${f.exp}`, cx + cardW / 2, cy + 16, {
+      handLabel(ctx, `q${toSub(j)}${toSup(f.exp)}`, cx + cardW / 2, cy + 16, {
         size: 13.5,
         color: pal.blue,
         alpha: blockAlpha,
@@ -252,9 +269,13 @@ export const divisorTelescopeProof: ProofModule = {
         alpha: colP,
         seed: 35600,
       });
+      const ratioEq =
+        lastNum === tel.k && firstDen === lvl0.nextU
+          ? `${tel.k} / ${lvl0.nextU}`
+          : `${lastNum} / ${firstDen} = ${tel.k} / ${lvl0.nextU}`;
       handLabel(
         ctx,
-        `Block Ratio = ${lastNum} / ${firstDen} = ${tel.k} / ${lvl0.nextU}   (multiplies u = ${lvl0.nextU} → ${tel.k})`,
+        `Block Ratio = ${ratioEq}   (multiplies u = ${lvl0.nextU} → ${tel.k})`,
         layout.leftCx,
         collapseY + 21,
         { size: 14, color: pal.ink, alpha: colP }
@@ -266,7 +287,7 @@ export const divisorTelescopeProof: ProofModule = {
       const stackY = collapseY + 56;
       const stackP = prog;
       const chainBlocks = tel.levels
-        .map((lv) => `[${lv.factors.map((f) => `${f.prime}^${f.exp}`).join('·')}] (${lv.targetK}/${lv.nextU})`)
+        .map((lv) => `[${lv.factors.map((f) => `${f.prime}${toSup(f.exp)}`).join('·')}] (${lv.targetK}/${lv.nextU})`)
         .join('  ×  ');
       roughArrow(ctx, layout.leftCx, collapseY + 42, layout.leftCx, stackY - 2, {
         stroke: pal.green,
@@ -283,7 +304,7 @@ export const divisorTelescopeProof: ProofModule = {
         doubleStroke: true,
         seed: 35750,
       });
-      handLabel(ctx, `Witness n = ${tel.terms.map((t) => `${t.prime}^${t.exp}`).join(' · ')}`, layout.leftCx, stackY + 18, {
+      handLabel(ctx, `Witness n = ${tel.terms.map((t) => `${t.prime}${toSup(t.exp)}`).join(' · ')}`, layout.leftCx, stackY + 18, {
         size: 14.5,
         color: pal.green,
         alpha: stackP,
@@ -295,9 +316,16 @@ export const divisorTelescopeProof: ProofModule = {
       });
     }
 
+    const summaryLastNum = lvl0.factors[lvl0.factors.length - 1].num;
+    const summaryFirstDen = lvl0.factors[0].den;
+    const summaryTeleText =
+      summaryLastNum === tel.k && summaryFirstDen === lvl0.nextU
+        ? `Block ratio: ${tel.k}/${lvl0.nextU}`
+        : `Telescopes: (${summaryLastNum})/(${summaryFirstDen}) = ${tel.k}/${lvl0.nextU}`;
+
     const summary: SummaryLine[] = [
       { text: `Target ratio k = ${tel.k} (odd)`, color: pal.blue, tag: 'split' },
-      { text: `k+1 = 2^${lvl0.m} · ${lvl0.nextU}  (m=${lvl0.m}, u=${lvl0.nextU})`, color: pal.gold, size: 16.5, tag: 'split' },
+      { text: `k+1 = 2${toSup(lvl0.m)} · ${lvl0.nextU}  (m=${lvl0.m}, u=${lvl0.nextU})`, color: pal.gold, size: 16.5, tag: 'split' },
       {
         text: `Block exp a = ${lvl0.a},  chain ${lvl0.factors.map((f) => f.exp).join(', ')}`,
         color: pal.ink,
@@ -307,7 +335,7 @@ export const divisorTelescopeProof: ProofModule = {
         highlight: stepIdx === 1 ? pal.gold : undefined,
       },
       {
-        text: `Telescopes: (${lvl0.factors[lvl0.factors.length - 1].num})/(${lvl0.factors[0].den}) = ${tel.k}/${lvl0.nextU}`,
+        text: summaryTeleText,
         color: pal.gold,
         size: 16.5,
         tag: 'hit',

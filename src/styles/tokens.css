@@ -1,9 +1,29 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Keep ASCII vertical bar '|' upright instead of Caveat's slash-like stroke */
+@font-face {
+  font-family: "HandBarFix";
+  src: local("Georgia"), local("Cambria Math"), local("Inter"), local("Segoe UI");
+  unicode-range: U+007C;
+  size-adjust: 80%;
+  font-style: normal;
+  font-weight: 400 800;
+}
+
+/* Harmonize Greek & math glyphs missing from Caveat with Caveat's smaller x-height and slant */
+@font-face {
+  font-family: "HandMathFallback";
+  src: local("Georgia"), local("Cambria Math"), local("STIX Two Text"), local("Times New Roman"), local("DejaVu Serif");
+  unicode-range: U+0370-03FF, U+2200-22FF;
+  size-adjust: 78%;
+  font-style: normal;
+  font-weight: 400 800;
+}
+
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --font-hand: "Caveat", cursive;
+  --font-hand: "HandBarFix", "Caveat", "HandMathFallback", "Inter", system-ui, -apple-system, sans-serif;
   --font-ui: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --reading-scale: 1;
   --math-scale: 1;

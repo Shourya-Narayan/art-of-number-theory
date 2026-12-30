@@ -68,7 +68,7 @@ export const gaussHyperbolaProof: ProofModule = {
         const [p, q] = GAUSS_PAIRS[clamp(Math.round(idx), 0, GAUSS_PAIRS.length - 1)];
         const d = gcd(p, q);
         return [
-          { text: d === 1 ? `y = (${q}/${p})x avoids lattice!` : `y = (${q}/${p})x hits ${d - 1} lattice pts!`, tag: 'diag', tone: d === 1 ? 'red' : 'gold' },
+          { text: d === 1 ? `y = (${q}/${p})x avoids interior lattice` : `y = (${q}/${p})x hits ${d - 1} interior pts`, tag: 'diag', tone: d === 1 ? 'red' : 'gold' },
           { text: `d − 1 = ${d - 1} pts on diagonal`, tag: 'diag', tone: 'gold' },
         ];
       },
@@ -116,7 +116,7 @@ export const gaussHyperbolaProof: ProofModule = {
     );
 
     const stage = computeStageBox(layout, {
-      topY: pillBot + 24,
+      topY: pillBot + 34,
       bottomPad: 38,
       sidePad: 48,
       maxW: 430,
@@ -198,9 +198,10 @@ export const gaussHyperbolaProof: ProofModule = {
         seed: 10500,
       });
       if (prog > 0.6) {
-        handLabel(ctx, `y = (${qVal}/${pVal})x`, ox + rectW * 0.56, oy - rectH * 0.54 - 16, {
+        handLabel(ctx, `y = (${qVal}/${pVal})x`, ox + rectW, oy - rectH - 14, {
           size: rectW < 180 ? 14 : 18,
           color: pal.red,
+          align: 'right',
           halo: pal.halo,
         });
       }

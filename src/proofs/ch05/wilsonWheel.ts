@@ -13,6 +13,7 @@ import {
   roughCircle,
   roughCurvedArrow,
   roughLine,
+  roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
 
@@ -38,7 +39,7 @@ export const wilsonWheelProof: ProofModule = {
   },
   steps: [
     {
-      label: '1 · Units (Z/pZ)ˣ',
+      label: '1 · Units (ℤ/pℤ)ˣ',
       duration: 2000,
       chips: (v) => [{ text: `{1, ..., ${WILSON_PRIMES[clamp(Math.round(v), 0, WILSON_PRIMES.length - 1)] - 1}}`, tag: 'wheel', tone: 'blue' }],
     },
@@ -62,7 +63,7 @@ export const wilsonWheelProof: ProofModule = {
       chips: (v) => {
         const p = WILSON_PRIMES[clamp(Math.round(v), 0, WILSON_PRIMES.length - 1)];
         return [
-          { text: `(${p - 1})! ≡ −1 (mod ${p})`, tag: 'result', tone: 'green' },
+          { text: `${p - 1}! ≡ −1 (mod ${p})`, tag: 'result', tone: 'green' },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -116,6 +117,20 @@ export const wilsonWheelProof: ProofModule = {
 
     const chordPalette = [pal.blue, pal.violet, pal.green, pal.gold, pal.accent, pal.blue, pal.violet];
 
+    interface ChordLabelSpec {
+      a: number;
+      inv: number;
+      x1: number;
+      y1: number;
+      cpx: number;
+      cpy: number;
+      x2: number;
+      y2: number;
+      col: string;
+      idx: number;
+    }
+    const pendingLabels: ChordLabelSpec[] = [];
+
     if (stepIdx >= 2) {
       const pairSpot = hoverTag === 'pairs';
       const total = pairs.length;
@@ -148,16 +163,7 @@ export const wilsonWheelProof: ProofModule = {
         });
 
         if (localP > 0.7) {
-          const u = i % 2 === 0 ? 0.34 : 0.66;
-          const mu = 1 - u;
-          const lx = mu * mu * x1 + 2 * mu * u * cpx + u * u * x2;
-          const ly = mu * mu * y1 + 2 * mu * u * cpy + u * u * y2;
-          handLabel(ctx, `${a}·${inv}≡1`, lx, ly, {
-            size: prime >= 17 ? 13 : 15,
-            color: col,
-            halo: pal.halo,
-            alpha: hoverTag && !pairSpot ? 0.3 : 0.95,
-          });
+          pendingLabels.push({ a, inv, x1, y1, cpx, cpy, x2, y2, col, idx: i });
         }
       });
     }
@@ -173,6 +179,105 @@ export const wilsonWheelProof: ProofModule = {
         alpha: (stepIdx === 1 ? prog : 1) * (hoverTag && !poleSpot ? 0.25 : 0.85),
         seed: 7550,
       });
+    }
+
+    // Draw crisp pill-backed chord labels on top of all chords and the pole line,
+    // offset cleanly away from the chord curve, pole axis, wheel rim, and sibling pills.
+    if (pendingLabels.length > 0) {
+      const pairSpot = hoverTag === 'pairs';
+      const labelAlpha = hoverTag && !pairSpot && hoverTag !== 'result' ? 0.3 : 0.96;
+      const compact = R < 110 && prime >= 17;
+      const fontSize = compact ? 10 : prime >= 17 || R < 118 ? 11.5 : 13.5;
+      const pillH = Math.ceil(fontSize + (compact ? 5 : 7));
+      const placedRects: Array<{ x: number; y: number; w: number; h: number }> = [];
+      const uCandidates = [0.28, 0.72, 0.36, 0.64, 0.5, 0.2, 0.8];
+      const normalOffsets = compact ? [11, -11, 18, -18, 25, -25, 0] : [13, -13, 21, -21, 0];
+
+      for (const spec of pendingLabels) {
+        const text = compact ? `${spec.a}·${spec.inv}≡1` : `${spec.a}·${spec.inv} ≡ 1`;
+        const pillW = Math.max(compact ? 36 : 46, Math.min(86, Math.ceil(text.length * fontSize * 0.52) + (compact ? 8 : 12)));
+        let bestX = (spec.x1 + spec.x2) * 0.5;
+        let bestY = (spec.y1 + spec.y2) * 0.5;
+        let bestCost = Infinity;
+
+        for (const u of uCandidates) {
+          const mu = 1 - u;
+          const bx = mu * mu * spec.x1 + 2 * mu * u * spec.cpx + u * u * spec.x2;
+          const by = mu * mu * spec.y1 + 2 * mu * u * spec.cpy + u * u * spec.y2;
+          const tx = 2 * mu * (spec.cpx - spec.x1) + 2 * u * (spec.x2 - spec.cpx);
+          const ty = 2 * mu * (spec.cpy - spec.y1) + 2 * u * (spec.y2 - spec.cpy);
+          const tLen = Math.hypot(tx, ty) || 1;
+          const nx = -ty / tLen;
+          const ny = tx / tLen;
+
+          for (const off of normalOffsets) {
+            const lx = bx + nx * off;
+            const ly = by + ny * off;
+            const rx = lx - pillW / 2;
+            const ry = ly - pillH / 2;
+
+            let cost = off === 0 ? 110 : Math.abs(off) * 2.5 + Math.abs(u - 0.5) * 18;
+
+            // Keep clear of the central red vertical pole line
+            const poleClear = pillW / 2 + 7;
+            if (Math.abs(lx - cx) < poleClear && Math.abs(ly - cy) < R - 14) {
+              cost += (poleClear - Math.abs(lx - cx)) * 55;
+            }
+
+            // Keep away from the central intersection hub
+            const centerDist = Math.hypot(lx - cx, ly - cy);
+            if (centerDist < 26) {
+              cost += (26 - centerDist) * 16;
+            }
+
+            // Keep cleanly inside the circle rim away from nodes
+            const rimLimit = Math.max(24, R - 26);
+            if (centerDist > rimLimit) {
+              cost += (centerDist - rimLimit) * 40;
+            }
+
+            // Keep away from the chord's own endpoints
+            const d1 = Math.hypot(lx - spec.x1, ly - spec.y1);
+            const d2 = Math.hypot(lx - spec.x2, ly - spec.y2);
+            if (d1 < 28) cost += (28 - d1) * 35;
+            if (d2 < 28) cost += (28 - d2) * 35;
+
+            // Prevent overlap with already-placed label pills
+            for (const pr of placedRects) {
+              const ox = Math.min(rx + pillW + 4, pr.x + pr.w + 4) - Math.max(rx - 4, pr.x - 4);
+              const oy = Math.min(ry + pillH + 4, pr.y + pr.h + 4) - Math.max(ry - 4, pr.y - 4);
+              if (ox > 0 && oy > 0) {
+                cost += 12000 + ox * oy * 25;
+              }
+            }
+
+            if (cost < bestCost) {
+              bestCost = cost;
+              bestX = lx;
+              bestY = ly;
+            }
+          }
+        }
+
+        const rx = bestX - pillW / 2;
+        const ry = bestY - pillH / 2;
+        placedRects.push({ x: rx, y: ry, w: pillW, h: pillH });
+
+        roughRoundRect(ctx, rx, ry, pillW, pillH, 6, {
+          fill: pal.bg,
+          stroke: spec.col,
+          lw: 1.15,
+          rough: 0.35,
+          doubleStroke: false,
+          alpha: labelAlpha,
+          seed: 7400 + spec.idx * 31,
+        });
+        handLabel(ctx, text, bestX, bestY + 0.5, {
+          size: fontSize,
+          color: spec.col,
+          alpha: labelAlpha,
+        });
+      }
     }
 
     const wheelNodes: WheelNodeSpec[] = [];
@@ -211,7 +316,7 @@ export const wilsonWheelProof: ProofModule = {
     });
 
     if (stepIdx === 3) {
-      handLabel(ctx, `(${prime - 1})! ≡ −1 (mod ${prime})`, cx, cy + R + 42, {
+      handLabel(ctx, `${prime - 1}! ≡ −1 (mod ${prime})`, cx, cy + R + 42, {
         size: 22,
         color: pal.green,
         halo: pal.halo,
@@ -239,7 +344,7 @@ export const wilsonWheelProof: ProofModule = {
       { text: `Fixed poles: 1, ${prime - 1} ≡ −1`, color: pal.red, tag: 'poles' },
       ...pairLines,
       {
-        text: `(${prime - 1})! ≡ 1 · (−1) ≡ −1`,
+        text: `${prime - 1}! ≡ 1 · (−1) ≡ −1`,
         color: pal.green,
         divider: true,
         tag: 'result',

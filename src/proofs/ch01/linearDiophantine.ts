@@ -236,7 +236,7 @@ export const linearDiophantineProof: ProofModule = {
       seed: 15300,
     });
     if (!lat.solvable) {
-      handLabel(ctx, `d = ${lat.d} ∤ ${c}: line avoids ALL integer lattice points!`, (lx1 + lx2) / 2, (ly1 + ly2) / 2 - 18, {
+      handLabel(ctx, `d = ${lat.d} ∤ ${c}: line avoids all integer lattice points`, (lx1 + lx2) / 2, (ly1 + ly2) / 2 - 18, {
         size: 16,
         color: pal.red,
         halo: pal.halo,
@@ -282,19 +282,20 @@ export const linearDiophantineProof: ProofModule = {
             color: pal.violet,
             halo: pal.halo,
           });
-          handLabel(ctx, `Δy = ${lat.dy}`, mx + 26, (sy1 + sy2) / 2, {
+          handLabel(ctx, `Δy = ${lat.dy}`, mx + 9, (sy1 + sy2) / 2, {
             size: 15,
             color: pal.violet,
             halo: pal.halo,
+            align: 'left',
           });
         }
       }
     }
 
-    // Plot integer lattice points along 3x + 5y = c
+    // Plot integer lattice points along aCoef*x + bCoef*y = c
     if (stepIdx >= 1) {
       const pts = lat.latticePoints;
-      pts.forEach((pt, idx) => {
+      pts.forEach((pt) => {
         if (pt.x < xMin - 0.5 || pt.x > xMax + 0.5 || pt.y < yMin - 0.5 || pt.y > yMax + 0.5) return;
         const [sx, sy] = toXY(pt.x, pt.y);
         const isBase = pt.t === 0;
@@ -310,13 +311,31 @@ export const linearDiophantineProof: ProofModule = {
         ctx.save();
         ctx.globalAlpha = dim ? 0.25 : 1;
         dotPoint(ctx, sx, sy, pt.nonneg ? 7.2 : 5.5, fill, pal.bg, 2);
-        const dyOff = pt.nonneg ? (idx % 2 === 0 ? -18 : 19) : -16;
-        const dxOff = pt.x < 0 ? 16 : 20;
         const ptLabel = stepIdx >= 2 && pt.nonneg ? `(${pt.x},${pt.y}) t=${pt.t}` : `(${pt.x},${pt.y})`;
-        handLabel(ctx, ptLabel, sx + dxOff, sy + dyOff, {
-          size: pt.nonneg ? 15.5 : 13.5,
+        let lx = sx - 10;
+        let ly = sy + 13;
+        let align: CanvasTextAlign = 'right';
+        if (pt.x < 0) {
+          // Left of y-axis: place cleanly above-right away from the line
+          lx = sx + 10;
+          ly = sy - 13;
+          align = 'left';
+        } else if (pt.x <= 1.5 && pt.y >= 3) {
+          // Just right of y-axis: place below-right so label does not cross the y-axis
+          lx = sx + 10;
+          ly = sy + 18;
+          align = 'left';
+        } else if (!pt.nonneg && pt.y < 0) {
+          // Below x-axis: place below-left cleanly away from both x-axis and blue line
+          lx = sx - 10;
+          ly = sy + 14;
+          align = 'right';
+        }
+        handLabel(ctx, ptLabel, lx, ly, {
+          size: pt.nonneg ? 15 : 13.5,
           color: fill,
           halo: pal.halo,
+          align,
         });
         ctx.restore();
       });
@@ -380,10 +399,11 @@ export const linearDiophantineProof: ProofModule = {
     const midY = c / (2 * bCoef);
     const [hx, hy] = toXY(midX, midY);
     dragHandle(ctx, hx, hy, pal);
-    handLabel(ctx, `c=${c}`, hx - 22, hy + 18, {
+    handLabel(ctx, `c=${c}`, hx + 12, hy + 16, {
       size: 14,
       color: pal.accent,
       halo: pal.halo,
+      align: 'left',
     });
     registerHandle({
       id: 'diophantine-c',

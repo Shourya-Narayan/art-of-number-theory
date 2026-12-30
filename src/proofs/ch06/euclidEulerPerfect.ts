@@ -27,11 +27,13 @@ const PERFECT_CASES: readonly PerfectCase[] = [
   { p: 3, mp: 7, isPrime: true, factors: [1, 7], sigmaMp: 8, n: 28, pill: 'p=3 (28)' },
   { p: 5, mp: 31, isPrime: true, factors: [1, 31], sigmaMp: 32, n: 496, pill: 'p=5 (496)' },
   { p: 7, mp: 127, isPrime: true, factors: [1, 127], sigmaMp: 128, n: 8128, pill: 'p=7 (8128)' },
-  { p: 11, mp: 2047, isPrime: false, factors: [1, 23, 89, 2047], sigmaMp: 2160, n: 2096128, pill: 'p=11 FAIL' },
+  { p: 11, mp: 2047, isPrime: false, factors: [1, 23, 89, 2047], sigmaMp: 2160, n: 2096128, pill: 'p=11 fail' },
 ];
 
 const SUBS = '₀₁₂₃₄₅₆₇₈₉';
+const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const sub = (n: number) => String(n).replace(/\d/g, (d) => SUBS[Number(d)]);
+const sup = (n: number) => String(n).replace(/\d/g, (d) => SUPS[Number(d)]);
 
 export const euclidEulerPerfectProof: ProofModule = {
   id: 'euclid-euler-perfect',
@@ -58,10 +60,10 @@ export const euclidEulerPerfectProof: ProofModule = {
       chips: (param) => {
         const c = PERFECT_CASES[clamp(Math.round(param), 0, PERFECT_CASES.length - 1)];
         return [
-          { text: `σ(2^${c.p - 1}) = 2^${c.p} − 1 = ${c.mp}`, tag: 'euclid-dir', tone: 'blue' },
+          { text: `σ(2${sup(c.p - 1)}) = 2${sup(c.p)} − 1 = ${c.mp}`, tag: 'euclid-dir', tone: 'blue' },
           c.isPrime
-            ? { text: `σ(${c.mp}) = ${c.sigmaMp} = 2^${c.p} ⇒ σ(n) = 2n`, tag: 'euclid-dir', tone: 'green' }
-            : { text: `σ(2047) = 2160 > 2048 ⇒ NOT perfect!`, tag: 'euclid-dir', tone: 'red' },
+            ? { text: `σ(${c.mp}) = ${c.sigmaMp} = 2${sup(c.p)} ⇒ σ(n) = 2n`, tag: 'euclid-dir', tone: 'green' }
+            : { text: `σ(2047) = 2160 > 2048 ⇒ not perfect`, tag: 'euclid-dir', tone: 'red' },
         ];
       },
     },
@@ -71,8 +73,8 @@ export const euclidEulerPerfectProof: ProofModule = {
       chips: (param) => {
         const c = PERFECT_CASES[clamp(Math.round(param), 0, PERFECT_CASES.length - 1)];
         return [
-          { text: `2^${c.p}·m = 2n = σ(n) = (2^${c.p} − 1)·σ(m)`, tag: 'euler-setup', tone: 'blue' },
-          { text: `gcd(2^${c.p}, 2^${c.p} − 1) = 1`, tag: 'euler-setup', tone: 'gold' },
+          { text: `2${sup(c.p)}·m = 2n = σ(n) = (2${sup(c.p)} − 1)·σ(m)`, tag: 'euler-setup', tone: 'blue' },
+          { text: `gcd(2${sup(c.p)}, 2${sup(c.p)} − 1) = 1`, tag: 'euler-setup', tone: 'gold' },
         ];
       },
     },
@@ -82,13 +84,13 @@ export const euclidEulerPerfectProof: ProofModule = {
       chips: (param) => {
         const c = PERFECT_CASES[clamp(Math.round(param), 0, PERFECT_CASES.length - 1)];
         return [
-          { text: `m = ${c.mp}·q  ⇒  σ(m) = 2^${c.p}·q = m + q`, tag: 'sigma-mq', tone: 'gold' },
+          { text: `m = ${c.mp}·q  ⇒  σ(m) = 2${sup(c.p)}·q = m + q`, tag: 'sigma-mq', tone: 'gold' },
           { text: `Both m and proper divisor q divide m`, tag: 'sigma-mq', tone: 'violet' },
         ];
       },
     },
     {
-      label: '4 · Three-Divisor Squeeze ⇒ q = 1 Prime',
+      label: '4 · Three-Divisor Squeeze ⇒ q = 1, m Prime',
       duration: 2600,
       isResult: true,
       chips: (param) => {
@@ -96,11 +98,11 @@ export const euclidEulerPerfectProof: ProofModule = {
         return c.isPrime
           ? [
               { text: `q > 1 ⇒ σ(m) ≥ 1 + q + m > m + q (✗)`, tag: 'q-equals-1', tone: 'red' },
-              { text: `q = 1 ⇒ m = ${c.mp} prime · □`, tag: 'q-equals-1', tone: 'green' },
+              { text: `q = 1 ⇒ m = ${c.mp} prime`, tag: 'q-equals-1', tone: 'green' },
             ]
           : [
               { text: `Extra divisors 23, 89 add +112 to σ(2047)`, tag: 'q-equals-1', tone: 'red' },
-              { text: `2^10·2047 is abundant · □`, tag: 'q-equals-1', tone: 'red' },
+              { text: `2¹⁰·2047 is abundant (not perfect)`, tag: 'q-equals-1', tone: 'red' },
             ];
       },
     },
@@ -123,7 +125,7 @@ export const euclidEulerPerfectProof: ProofModule = {
         onClick: () => setParam?.(k),
       })),
       registerRegion,
-      { pillW: 84, gap: 6, fontSize: 11, seedBase: 61010 }
+      { y: layout.safeTop + 14, pillW: 84, gap: 6, fontSize: 11, seedBase: 61010 }
     );
 
     const stage = computeStageBox(layout, {
@@ -148,7 +150,11 @@ export const euclidEulerPerfectProof: ProofModule = {
       lw: hoverTag === 'euclid-dir' ? 2.4 : 1.5,
       seed: 61100,
     });
-    handLabel(ctx, `σ(2^${c.p - 1}) = 1 + 2 + … + 2^${c.p - 1}`, stage.x + leftW / 2, stage.y + 18, {
+    const sumTerms =
+      c.p <= 5
+        ? Array.from({ length: c.p }, (_, j) => String(Math.pow(2, j))).join(' + ')
+        : `1 + 2 + … + 2${sup(c.p - 1)}`;
+    handLabel(ctx, `σ(2${sup(c.p - 1)}) = ${sumTerms}`, stage.x + leftW / 2, stage.y + 18, {
       size: 13,
       color: pal.blue,
     });
@@ -162,7 +168,7 @@ export const euclidEulerPerfectProof: ProofModule = {
             { exp: 1, label: '2' },
             { exp: 2, label: '4' },
             { exp: -1, label: '…' },
-            { exp: c.p - 1, label: `2^${c.p - 1}` },
+            { exp: c.p - 1, label: `2${sup(c.p - 1)}` },
           ];
     const barAreaX = stage.x + 12;
     const barAreaW = leftW - 24;
@@ -191,7 +197,7 @@ export const euclidEulerPerfectProof: ProofModule = {
         color: pal.ink,
       });
     }
-    handLabel(ctx, `= 2^${c.p} − 1 = ${c.mp}`, stage.x + leftW / 2, stage.y + topH - 8, {
+    handLabel(ctx, `= 2${sup(c.p)} − 1 = ${c.mp}`, stage.x + leftW / 2, stage.y + topH - 8, {
       size: 12,
       color: pal.gold,
     });
@@ -234,7 +240,7 @@ export const euclidEulerPerfectProof: ProofModule = {
     }
     handLabel(
       ctx,
-      c.isPrime ? `σ(${c.mp}) = 1 + ${c.mp} = 2^${c.p}` : `σ(2047) = 2160 = 2048 + 112 (overflow!)`,
+      c.isPrime ? `σ(${c.mp}) = 1 + ${c.mp} = 2${sup(c.p)}` : `σ(2047) = 2160 = 2048 + 112 (overflow)`,
       rightX + rightW / 2,
       stage.y + topH - 16,
       { size: 12, color: c.isPrime ? pal.green : pal.red }
@@ -274,7 +280,7 @@ export const euclidEulerPerfectProof: ProofModule = {
         lw: 1.7,
         seed: 61420,
       });
-      handLabel(ctx, `2n = 2^${c.p} · ${c.mp}`, stage.x + 36 + targetW / 2, y1, {
+      handLabel(ctx, `2n = 2${sup(c.p)} · ${c.mp}`, stage.x + 36 + targetW / 2, y1, {
         size: 12,
         color: pal.ink,
       });
@@ -295,7 +301,7 @@ export const euclidEulerPerfectProof: ProofModule = {
       }
       handLabel(
         ctx,
-        c.isPrime ? `σ(n) = ${c.mp} · ${c.sigmaMp} = 2n ✓` : `σ(n) = 2047 · 2160 > 2n (+5.5% excess!)`,
+        c.isPrime ? `σ(n) = ${c.mp} · ${c.sigmaMp} = 2n ✓` : `σ(n) = 2047 · 2160 > 2n (+5.5% excess)`,
         stage.x + 36 + Math.min(barMaxW * 0.45, sigmaW / 2),
         y2,
         { size: 12, color: c.isPrime ? pal.green : pal.red }
@@ -358,7 +364,7 @@ export const euclidEulerPerfectProof: ProofModule = {
           lw: 2.2,
           seed: 61590,
         });
-        handLabel(ctx, `q = 1 ⇒ m prime!`, b3x + bW / 2, boxY, { size: 12, color: pal.green });
+        handLabel(ctx, `q = 1 ⇒ m prime`, b3x + bW / 2, boxY, { size: 12, color: pal.green });
       }
 
       handLabel(
@@ -367,7 +373,7 @@ export const euclidEulerPerfectProof: ProofModule = {
           ? `Multiplicativity: σ(2ᵏ⁻¹ m) = (2ᵏ − 1) σ(m) = 2ᵏ m`
           : stepIdx === 2
           ? `Dividing by (2ᵏ − 1): m = (2ᵏ − 1)q gives σ(m) = 2ᵏ q = (2ᵏ−1)q + q = m + q`
-          : `If q > 1, distinct divisors {1, q, m} force σ(m) ≥ 1 + q + m > m + q (contradiction!)`,
+          : `If q > 1, distinct divisors {1, q, m} force σ(m) ≥ 1 + q + m > m + q (contradiction)`,
         stage.cx,
         botY + botH - 18,
         { size: 12, color: stepIdx === 3 ? pal.red : pal.muted }
@@ -375,9 +381,9 @@ export const euclidEulerPerfectProof: ProofModule = {
     }
 
     const summary: SummaryLine[] = [
-      { text: `p = ${c.p},  M${sub(c.p)} = 2^${c.p} − 1 = ${c.mp}`, color: pal.blue, size: 16, tag: 'euclid-dir' },
+      { text: `p = ${c.p},  M${sub(c.p)} = 2${sup(c.p)} − 1 = ${c.mp}`, color: pal.blue, size: 16, tag: 'euclid-dir' },
       {
-        text: c.isPrime ? `n = 2^${c.p - 1}·${c.mp} = ${c.n} ✓` : `M₁₁ = 23 · 89 (composite ✗)`,
+        text: c.isPrime ? `n = 2${sup(c.p - 1)}·${c.mp} = ${c.n} ✓` : `M₁₁ = 23 · 89 (composite ✗)`,
         color: c.isPrime ? pal.green : pal.red,
         size: 16,
         tag: 'euclid-dir',

@@ -12,7 +12,7 @@ export const CH04_BRIDGES: ProofItemData[] = [
     priority: 'essential',
     source: 'Foundation Bridge · Before Def 4.1 & Thm 4.5',
     statement:
-      'Congruence $a \\equiv b \\pmod{m}$ means $m \\mid (a - b)$, so $a$ and $b$ leave the same remainder upon division by $m$. Addition, subtraction, and multiplication pass directly to congruences, whereas canceling a common factor $c$ from $ca \\equiv cb \\pmod{m}$ requires dividing the modulus by $\\gcd(c, m)$.',
+      'For a modulus $m \\ge 1$, congruence $a \\equiv b \\pmod{m}$ means $m \\mid (a - b)$, so $a$ and $b$ leave the same remainder upon division by $m$. Addition, subtraction, and multiplication pass directly to congruences, whereas canceling a common factor $c$ from $ca \\equiv cb \\pmod{m}$ requires dividing the modulus by $\\gcd(c, m)$.',
     keyIdea:
       'Congruence arithmetic matches ordinary integer arithmetic for $+$, $-$, and $\\times$, and choosing balanced residues in $(-m/2, m/2]$ keeps powers small. Division is the one operation that changes: dividing by $c$ modulo $m$ requires an inverse $c^{-1} \\pmod{m}$, which exists precisely when $\\gcd(c, m) = 1$.',
     whyItWorks:
@@ -50,7 +50,7 @@ export const CH04_BRIDGES: ProofItemData[] = [
             highlight: true,
           },
           {
-            math: '\\gcd(5, 7) = 1:\\; 5 \\cdot 3 = 15 \\equiv 1 \\pmod{7}; \\qquad \\gcd(2, 6) = 2:\\; 2x \\equiv 1 \\pmod{6} \\text{ has no solution}',
+            math: '\\begin{aligned} \\gcd(5, 7) = 1 &:\\; 5 \\cdot 3 = 15 \\equiv 1 \\pmod{7}, \\\\ \\gcd(2, 6) = 2 &:\\; 2x \\equiv 1 \\pmod{6} \\text{ has no solution} \\end{aligned}',
             reason: 'Any factor shared by $a$ and $m$ divides $ax + my$ and prevents it from ever equaling $1$.',
           },
         ],
@@ -169,7 +169,7 @@ export const CH04_BRIDGES: ProofItemData[] = [
         whyMove: 'If you need to solve several systems sharing the same moduli $(5, 7)$, precompute the two basis elements $e_1 \\leftrightarrow (1, 0)$ and $e_2 \\leftrightarrow (0, 1)$ once.',
         lines: [
           {
-            math: 'e_1 = 21 \\;\\bigl(21 \\equiv 1 \\pmod{5},\\; 21 \\equiv 0 \\pmod{7}\\bigr), \\qquad e_2 = 15 \\;\\bigl(15 \\equiv 0 \\pmod{5},\\; 15 \\equiv 1 \\pmod{7}\\bigr)',
+            math: '\\begin{aligned} e_1 &= 21 \\quad \\bigl(21 \\equiv 1 \\pmod{5},\\; 21 \\equiv 0 \\pmod{7}\\bigr), \\\\ e_2 &= 15 \\quad \\bigl(15 \\equiv 0 \\pmod{5},\\; 15 \\equiv 1 \\pmod{7}\\bigr) \\end{aligned}',
             reason: 'Multiples of $7$ hit $1 \\pmod{5}$ at $21 = 3 \\cdot 7$; multiples of $5$ hit $1 \\pmod{7}$ at $15 = 3 \\cdot 5$.',
           },
           {
@@ -226,8 +226,8 @@ export const CH04_BRIDGES: ProofItemData[] = [
             reason: 'The first forces $x \\equiv 2 \\pmod{3}$ while the second forces $x \\equiv 1 \\pmod{3}$.',
           },
           {
-            math: 'x \\equiv 5 \\pmod{6},\\; x \\equiv 2 \\pmod{9}:\\quad 5 \\equiv 2 \\pmod{3} \\implies x \\equiv 1 \\pmod{2},\\; x \\equiv 2 \\pmod{9} \\implies x \\equiv 11 \\pmod{18}',
-            reason: 'Splitting into coprime prime powers $2$ and $9$ yields the unique solution modulo $\\operatorname{lcm}(6, 9) = 18$.',
+            math: '\\begin{aligned} x \\equiv 5 \\pmod{6},\\; x \\equiv 2 \\pmod{9} &\\implies 5 \\equiv 2 \\pmod{3}, \\\\ x \\equiv 1 \\pmod{2},\\; x \\equiv 2 \\pmod{9} &\\implies x \\equiv 11 \\pmod{18} \\end{aligned}',
+            reason: 'Whenever every pair of congruences agrees modulo their pairwise GCD (Thm 4.8), splitting into coprime prime powers ($2$ and $9$ here) yields a unique solution modulo $\\operatorname{lcm}(6, 9) = 18$.',
           },
         ],
         math: [

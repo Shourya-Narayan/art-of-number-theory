@@ -86,7 +86,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'a_j + j! \\sum_{k=j+1}^{n} \\frac{a_k}{k!} = c_j + j! \\sum_{k=j+1}^{n} \\frac{c_k}{k!}, \\qquad 0 \\le j! \\sum_{k=j+1}^{n} \\frac{a_k}{k!},\\; j! \\sum_{k=j+1}^{n} \\frac{c_k}{k!} < 1',
-            reason: 'After canceling equal terms up to $j - 1$ and multiplying by $j!$, both scaled tails lie in $[0, 1)$.',
+            reason: 'After canceling equal terms up to $j - 1$ and multiplying by $j!$, both scaled tails lie in $[0, 1)$ (with empty sum $0$ if $j = n$).',
           },
           {
             math: '\\text{Take floors of both sides} \\implies a_j = c_j \\quad (\\forall\\, 1 \\le j \\le n)',
@@ -160,7 +160,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\log_{10} n = \\frac{p}{q} \\; (p, q \\in \\mathbb{Z}_{>0}) \\implies n^q = 10^p = 2^p 5^p \\xrightarrow{\\text{Thm 2.7}} n = 10^{p/q} \\; (p/q \\in \\mathbb{Z}_{>0})',
-            reason: 'By unique prime factorization (Thm 2.7 / Thm 2.16(2)), $n$ uses only primes $2$ and $5$, both with exponent $p/q$, so $n$ is a power of $10$.',
+            reason: 'By unique prime factorization (Theorem 2.7 / Theorem 2.16(2)), $n$ uses only primes $2$ and $5$, both with exponent $p/q$, so $n$ is a power of $10$.',
           },
           {
             math: 'n \\neq 10^m \\implies \\beta = \\frac{\\alpha}{2} \\notin \\mathbb{Q} \\implies \\{k\\beta\\} \\in (0, 1) \\text{ and } \\{\\beta\\} \\neq \\frac{1}{2} \\quad (\\forall\\, k \\ge 1)',
@@ -225,7 +225,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     id: 'l2.3',
     chapter: 3,
     badge: 'L2.3',
-    title: 'Digit Product Bound g(n) <= n and Quadratic Equation',
+    title: 'Digit Product Bound g(n) ≤ n and Quadratic Equation',
     kind: 'L2',
     stage: 'L2',
     mode: 'algebraic',
@@ -321,7 +321,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     id: 'l2.4',
     chapter: 3,
     badge: 'L2.4',
-    title: 'Divisibility of 3^n-Digit Repunits (3 a_{n-1} | a_n)',
+    title: 'Divisibility of 3ⁿ-Digit Repunits (3aₙ₋₁ ∣ aₙ)',
     kind: 'L2',
     stage: 'L2',
     mode: 'algebraic',
@@ -360,10 +360,11 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Factor the difference of cubes x³ − 1',
+        whyMove: 'Factor $x^3 - 1$ as $(x - 1)(x^2 + x + 1)$ to separate $a_{n-1}$ from its positive integer cofactor $Q_n$.',
         lines: [
           {
             math: 'x^3 - 1 = (x - 1)(x^2 + x + 1)',
-            reason: 'Apply the difference-of-cubes identity (Thm 2.15(2)).',
+            reason: 'Apply the difference-of-cubes identity (Theorem 2.15(2)).',
           },
           {
             math: 'a_n = \\frac{x - 1}{9}(x^2 + x + 1) = a_{n-1}\\, Q_n, \\qquad Q_n := 10^{2 \\cdot 3^{n-1}} + 10^{3^{n-1}} + 1 \\in \\mathbb{Z}_{>0}',
@@ -463,7 +464,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'm = 9q_m + f(m) \\implies n = 9(11 d_2 + d_1 + q_m) + f(m) \\xrightarrow{\\text{Thm 1.3}} f(n) = f(m)',
-            reason: 'Because $0 \\le f(m) \\le 8$, uniqueness of the Euclidean remainder forces $f(n) = f(m)$.',
+            reason: 'Because $0 \\le f(m) \\le 8$, uniqueness of the Euclidean remainder (Theorem 1.3) forces $f(n) = f(m)$.',
             highlight: true,
           },
         ],
@@ -478,6 +479,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Part (b): expand the product n₁ n₂ modulo 9',
+        whyMove: 'Expand $(9q_1 + f(n_1))(9q_2 + f(n_2))$ to separate out every multiple of $9$ and match the remaining Euclidean remainders by Theorem 1.3.',
         lines: [
           {
             math: 'n_1 n_2 = (9q_1 + f(n_1))(9q_2 + f(n_2)) = 9\\bigl(9q_1 q_2 + q_1 f(n_2) + q_2 f(n_1)\\bigr) + f(n_1) f(n_2)',
@@ -485,7 +487,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'f(n_1) f(n_2) = 9q_3 + f\\bigl(f(n_1) f(n_2)\\bigr) \\implies n_1 n_2 = 9\\bigl(9q_1 q_2 + q_1 f(n_2) + q_2 f(n_1) + q_3\\bigr) + f\\bigl(f(n_1) f(n_2)\\bigr)',
-            reason: 'Since $0 \\le f(f(n_1) f(n_2)) \\le 8$, uniqueness of the remainder (Thm 1.3) proves $f(n_1 n_2) = f(f(n_1) \\cdot f(n_2))$.',
+            reason: 'Since $0 \\le f(f(n_1) f(n_2)) \\le 8$, uniqueness of the remainder (Theorem 1.3) proves $f(n_1 n_2) = f(f(n_1) \\cdot f(n_2))$.',
             highlight: true,
           },
         ],
@@ -686,6 +688,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Solve 10d + 1 ≡ 0 (mod 13)',
+        whyMove: 'Reduce $10 \\equiv -3 \\pmod{13}$ and invert $3$ modulo $13$ to determine the unique digit $d$.',
         lines: [
           {
             math: '10d + 1 \\equiv -3d + 1 \\equiv 0 \\pmod{13} \\iff 3d \\equiv 1 \\equiv 27 \\pmod{13} \\iff d \\equiv 9 \\pmod{13}',
@@ -799,11 +802,11 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'N := \\overline{d_5 d_4 d_3 d_2 d_1 d_0}, \\qquad 55 = 5 \\cdot 11 \\; (\\gcd(5, 11) = 1) \\implies 5 \\mid N \\text{ and } 11 \\mid N',
-            reason: 'Factor $55$ into coprime moduli via Thm 1.8(c).',
+            reason: 'Factor $55$ into coprime moduli via Theorem 1.8(c).',
           },
           {
             math: '5 \\mid N \\iff d_0 \\in \\{0, 5\\}, \\qquad 0 \\notin \\{2, 3, 4, 5, 7, 8\\} \\implies d_0 = 5',
-            reason: 'Only $5$ is available among the given digits, fixing $d_0 = 5$ uniquely (Thm 3.8(f)).',
+            reason: 'Only $5$ is available among the given digits, fixing $d_0 = 5$ uniquely (Theorem 3.8(f)).',
             highlight: true,
           },
         ],
@@ -846,6 +849,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Count valid arrangements of both position sets',
+        whyMove: 'With $d_0 = 5$ and $E = 20$ locked, identify the unique digit pair for $\\{d_2, d_4\\}$ and multiply the independent permutations of the even- and odd-indexed slots.',
         lines: [
           {
             math: 'd_0 = 5,\\; E = 20 \\implies d_2 + d_4 = 15 \\implies \\{d_2, d_4\\} = \\{7, 8\\} \\; (2! = 2 \\text{ ways})',
@@ -991,11 +995,11 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'N = \\overline{abccba} \\; (1 \\le a \\le 9,\\; 0 \\le b, c \\le 9), \\qquad 495 = 5 \\cdot 9 \\cdot 11 \\; (\\text{pairwise coprime})',
-            reason: 'By Thm 1.8(c), $495 \\mid N$ is equivalent to $5 \\mid N$, $9 \\mid N$, and $11 \\mid N$.',
+            reason: 'By Theorem 1.8(c), $495 \\mid N$ is equivalent to $5 \\mid N$, $9 \\mid N$, and $11 \\mid N$.',
           },
           {
             math: 'S_{\\text{alt}}(N) = a - b + c - c + b - a = 0 \\xrightarrow{\\text{Thm 3.8(b)}} 11 \\mid N \\; (\\text{for all } a, b, c)',
-            reason: 'Every even-length decimal palindrome is divisible by $11$ automatically (Problem L1.2(b)).',
+            reason: 'By Theorem 3.8(b), every even-length decimal palindrome is divisible by $11$ automatically (Problem L1.2(b)).',
             highlight: true,
           },
         ],
@@ -1034,7 +1038,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '9 \\mid S(N) = 2(5 + b + c) \\xrightarrow{\\gcd(2, 9) = 1} 9 \\mid (5 + b + c)',
-            reason: 'Apply Thm 3.8(a) and cancel $2$ via Euclid\'s Lemma (Thm 1.8(d)).',
+            reason: 'Apply Theorem 3.8(a) and cancel $2$ via Euclid\'s Lemma (Theorem 1.8(d)).',
           },
           {
             math: '0 \\le b + c \\le 18 \\implies 5 \\le 5 + b + c \\le 23 \\implies 5 + b + c \\in \\{9, 18\\} \\iff b + c \\in \\{4, 13\\}',
@@ -1110,6 +1114,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Take individual limits via Theorem 3.3(b)',
+        whyMove: 'Bound each floor ratio within $1/n$ of its logarithm so the Squeeze Theorem (Theorem 3.3(b)) evaluates both limits.',
         lines: [
           {
             math: '\\log_6 8 < \\frac{p(n)}{n} \\le \\log_6 8 + \\frac{1}{n}, \\qquad \\log_4 6 < \\frac{q(n)}{n} \\le \\log_4 6 + \\frac{1}{n}',
@@ -1117,7 +1122,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\lim_{n \\to \\infty} \\frac{p(n)}{n} = \\log_6 8, \\qquad \\lim_{n \\to \\infty} \\frac{q(n)}{n} = \\log_4 6',
-            reason: 'The Squeeze Theorem (Thm 3.3(b)) evaluates both individual limits.',
+            reason: 'The Squeeze Theorem (Theorem 3.3(b)) evaluates both individual limits.',
             highlight: true,
           },
         ],
@@ -1268,13 +1273,13 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
     isPyq: true,
     priority: 'essential',
     page: 129,
-    bookFigure: 'Fig 3.5 · Power-of-2 Josephus Invariance on 2^3 = 8 Elements',
+    bookFigure: 'Fig 3.5 · Power-of-2 Josephus Invariance on 2³ = 8 Elements',
     statement:
       '$1, 2, \\dots, 128$ are arranged clockwise in a circle. First delete $2$, skip $3$, delete $4$, and keep skipping one available number and deleting the next until one remains. What is the last number left? (A) $1$ (B) $63$ (C) $127$ (D) None of the above.',
     hint:
       'Test $N = 2, 4, 8$ by hand to guess the survivor and see what happens after one full sweep around a circle of size $2^m$: which element is deleted last, and which element starts the next round?',
     keyIdea:
-      'Observe that $128 = 2^7$, and trace small powers of $2$ ($2, 4, 8$) to see that $1$ survives in each case. Because $2^m$ is even, one full pass deletes the last element right before the starting label $x_0$, leaving $2^{m-1}$ elements under the same rule and with the same starting label $x_0$.',
+      'Observe that $128 = 2^7$, and trace small powers of $2$ ($2, 4, 8$) to see that $1$ survives in each case. Because $2^m$ is even for $m \\ge 1$, one full pass deletes the last element right before the starting label $x_0$, leaving $2^{m-1}$ elements under the same rule and with the same starting label $x_0$.',
     steps: [
       {
         label: '1. Formulate the power-of-2 induction hypothesis',
@@ -1521,6 +1526,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Factor 10101 = 3 · 7 · 13 · 37 into distinct primes',
+        whyMove: 'Reduce $10101$ via $R_6 = 111111$ to expose its squarefree prime factorization.',
         lines: [
           {
             math: '10101 = \\frac{10^6 - 1}{99} = \\frac{111111}{11} = \\frac{3 \\cdot 7 \\cdot 11 \\cdot 13 \\cdot 37}{11}',
@@ -1565,14 +1571,15 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Derive a size contradiction against 10 ≤ xy ≤ 99',
+        whyMove: 'Combine the four distinct prime divisors of $\\overline{xy}$ into $10101 \\mid \\overline{xy}$ and clash against $\\overline{xy} \\le 99$.',
         lines: [
           {
             math: '3 \\mid \\overline{xy},\\; 7 \\mid \\overline{xy},\\; 13 \\mid \\overline{xy},\\; 37 \\mid \\overline{xy} \\xrightarrow{\\text{Thm 1.8(c)}} 3 \\cdot 7 \\cdot 13 \\cdot 37 = 10101 \\mid \\overline{xy}',
-            reason: 'Distinct primes are pairwise coprime, so their product $10101$ divides $\\overline{xy}$.',
+            reason: 'Distinct primes are pairwise coprime, so Theorem 1.8(c) forces their product $10101$ to divide $\\overline{xy}$.',
           },
           {
             math: '10 \\le \\overline{xy} \\le 99 < 10101 \\quad (\\text{contradicts Thm 1.5(f)}) \\implies N \\neq a^b',
-            reason: 'No positive integer $\\le 99$ can be divisible by $10101$, proving $N$ is never a perfect power.',
+            reason: 'By Theorem 1.5(f), no positive integer $\\le 99$ can be divisible by $10101$, proving $N$ is never a perfect power.',
             highlight: true,
           },
         ],
@@ -1690,6 +1697,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '4. Verify both pᵏ ∣ N and m ∣ N',
+        whyMove: 'Confirm that every digit of $N$ is nonzero and combine $p^k \\mid N$ with $m \\mid N$ via coprimality.',
         lines: [
           {
             math: 'p^k \\mid N_1 \\text{ and } N_1 \\mid N \\implies p^k \\mid N',
@@ -1701,7 +1709,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\gcd(p^k, m) = 1 \\xrightarrow{\\text{Thm 1.8(c)}} n = p^k m \\mid N \\quad (\\text{all digits of } N \\text{ nonzero})',
-            reason: 'Coprimality combines $p^k \\mid N$ and $m \\mid N$, completing the characterization $10 \\nmid n$.',
+            reason: 'Because $N$ concatenates $m$ copies of the zero-free block $N_1$, all digits of $N$ are nonzero, and Theorem 1.8(c) combines $p^k \\mid N$ and $m \\mid N$ into $n \\mid N$.',
             highlight: true,
           },
         ],
@@ -1750,7 +1758,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'S(x) = S(10x) = S(5 \\cdot 2x) \\le 5\\, S(2x)',
-            reason: 'Multiplying by $10$ appends a $0$ without changing $S$, and Thm 3.9(c) gives $S(5y) \\le 5 S(y)$.',
+            reason: 'Multiplying by $10$ appends a $0$ without changing $S$, and Theorem 3.9(c) gives $S(5y) \\le 5 S(y)$.',
           },
           {
             math: 'S(2x) > 0 \\implies \\frac{S(x)}{S(2x)} \\le 5 \\qquad (\\forall\\, x \\in \\mathbb{Z}_{>0})',
@@ -1768,6 +1776,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Part (a): verify sharpness at x = 5',
+        whyMove: 'Exhibit a concrete positive integer attaining $S(x)/S(2x) = 5$ to prove the bound cannot be lowered.',
         lines: [
           {
             math: 'x = 5 \\implies S(5) = 5,\\; S(2 \\cdot 5) = S(10) = 1 \\implies \\frac{S(5)}{S(10)} = 5',
@@ -1789,7 +1798,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'S(10^m + 2) = 1 + 2 = 3 \\xrightarrow{\\text{Thm 3.8(a)}} 3 \\mid (10^m + 2) \\quad (\\forall\\, m \\ge 1)',
-            reason: 'Confirm $x_m := (10^m + 2)/3$ is a positive integer for every $m \\ge 1$.',
+            reason: 'By Theorem 3.8(a), $x_m := (10^m + 2)/3$ is a positive integer for every $m \\ge 1$, with $S(3 x_m) = 3$.',
           },
           {
             math: 'x_m = \\frac{10^m - 1}{3} + 1 = \\underbrace{33\\dots 3}_{m - 1 \\text{ threes}}4 \\implies S(x_m) = 3(m - 1) + 4 = 3m + 1',
@@ -1861,10 +1870,11 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Select the infinite prime-indexed subsequence',
+        whyMove: 'Index repunits by the infinite sequence of primes (Theorem 2.9) so every pair of indices is coprime.',
         lines: [
           {
             math: 'p_1 < p_2 < p_3 < \\dots \\quad (\\text{all primes, infinite by Thm 2.9})',
-            reason: 'Euclid\'s Theorem supplies an infinite strictly increasing sequence of prime indices.',
+            reason: 'Euclid\'s Theorem (Theorem 2.9) supplies an infinite strictly increasing sequence of prime indices.',
           },
           {
             math: '(R_{p_n})_{n \\ge 1} = (R_2, R_3, R_5, R_7, \\dots) = (11, 111, 11111, 1111111, \\dots)',
@@ -2116,14 +2126,15 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Upper bound: 27 distinct codewords in {−1, 0, +1}³',
+        whyMove: 'Assign the $27 = 3^3$ objects the $27$ distinct vectors in $\\{-1, 0, +1\\}^3$ and use coordinate $t$ to schedule object $j$ in weighing $t$.',
         lines: [
           {
             math: '\\mathbf{v}_j = (v_{j,1}, v_{j,2}, v_{j,3}) \\in \\{-1, 0, +1\\}^3 \\qquad (1 \\le j \\le 27 = 3^3,\\; \\text{all distinct})',
-            reason: 'Assign each of the $27$ objects a unique $3$-weighing schedule across Left, Aside, Right.',
+            reason: 'In weighing $t \\in \\{1, 2, 3\\}$, place object $j$ according to coordinate $v_{j,t} \\in \\{-1, 0, +1\\}$ (Right, Aside, Left).',
           },
           {
             math: '(W_1, W_2, W_3) \\xrightarrow{\\text{Step 2}} (\\varepsilon_{i,1}, \\varepsilon_{i,2}, \\varepsilon_{i,3}) = \\mathbf{v}_j \\implies \\text{weight } 3^i \\text{ belongs to object } j',
-            reason: 'Decoding all three readings recovers the unique codeword of each weight $3^i$, proving $3$ weighings suffice.',
+            reason: 'Decoding all three readings recovers the unique codeword $(\\varepsilon_{i,1}, \\varepsilon_{i,2}, \\varepsilon_{i,3})$ of each weight $3^i$, proving $3$ weighings suffice.',
             highlight: true,
           },
         ],
@@ -2198,7 +2209,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'S := \\{x \\in \\mathbb{Z}_{\\ge 0} : \\text{every base-}p\\text{ digit of } x \\text{ lies in } \\{0, 1, \\dots, p - 2\\}\\} = \\{b_0 < b_1 < b_2 < \\dots\\}',
-            reason: 'By Thm 3.1 and the order-preserving digit morphism of WE 3.21, $b_n$ is $n$ written in base $p - 1$ and read in base $p$.',
+            reason: 'By Theorem 3.1 and Worked Example 3.21, reading base-$(p - 1)$ strings in base $p$ is a strictly order-preserving bijection from $\\mathbb{Z}_{\\ge 0}$ onto $S$, so its $n$-th element $b_n$ matches the problem.',
           },
           {
             math: 'b_i = a_i = i \\qquad (0 \\le i \\le p - 2)',
@@ -2225,11 +2236,11 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\left\\lfloor \\frac{x + i d}{p^r} \\right\\rfloor = \\left\\lfloor \\frac{x}{p^r} \\right\\rfloor + i d\' \\implies (\\text{base-}p\\text{ digit at } p^r\\text{ of } x + i d) \\equiv \\left\\lfloor \\frac{x}{p^r} \\right\\rfloor + i d\' \\pmod{p}',
-            reason: 'Because lower columns $< r$ receive zero contribution from $i d$, no carry enters column $p^r$.',
+            reason: 'Because $p^r \\mid d$, lower columns $< r$ receive zero contribution from $i d$, so no carry enters column $p^r$.',
           },
           {
             math: 'p \\text{ prime},\\; p \\nmid d\' \\implies \\left\\{\\left\\lfloor \\frac{x}{p^r} \\right\\rfloor + i d\' \\bmod p\\right\\}_{i=0}^{p-1} = \\{0, \\dots, p - 1\\} \\implies \\exists\\, i,\\; \\text{digit } p - 1 \\text{ occurs} \\; (\\bot)',
-            reason: 'Hitting digit $p - 1$ contradicts $x + i d \\in S$, proving $S$ contains no non-constant $p$-term AP.',
+            reason: 'Since $p$ is prime and $p \\nmid d\'$, as $i$ runs through $\\{0, \\dots, p - 1\\}$ the $p^r$-digit hits all $p$ residues modulo $p$, forcing digit $p - 1$ and contradicting $x + i d \\in S$.',
             highlight: true,
           },
         ],
@@ -2279,7 +2290,7 @@ export const CH03_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'y \\in (b_{n-1}, b_n) \\implies y \\notin S \\xrightarrow{\\text{Claim 2}} y - (p - 1)d < \\dots < y - d < y \\text{ with } y - i d \\in S \\cap [0, b_{n-1}]',
-            reason: 'Every candidate $y$ strictly between $b_{n-1}$ and $b_n$ is blocked by a $p$-term AP inside $\\{a_0, \\dots, a_{n-1}\\}$.',
+            reason: 'Every $y \\in (b_{n-1}, b_n)$ is blocked because each $y - i d \\in S$ satisfies $0 \\le y - i d < y < b_n$, hence lies in $S \\cap [0, b_{n-1}] = \\{a_0, \\dots, a_{n-1}\\}$.',
           },
           {
             math: 'b_n \\in S \\text{ avoids } p\\text{-term APs by Claim 1} \\implies a_n = b_n \\quad (\\forall\\, n \\ge 0)',

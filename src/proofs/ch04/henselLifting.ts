@@ -20,6 +20,14 @@ interface HenselPreset {
   maxK: number;
 }
 
+const SUP_DIGITS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'] as const;
+function toSup(n: number): string {
+  return String(Math.round(n))
+    .split('')
+    .map((ch) => (ch >= '0' && ch <= '9' ? SUP_DIGITS[Number(ch)] : ch))
+    .join('');
+}
+
 const HENSEL_PRESETS: HenselPreset[] = [
   { label: '√2 mod 7ᵏ', polyLabel: 'x² − 2', c: 2, p: 7, maxK: 3 },
   { label: '√−1 mod 5ᵏ', polyLabel: 'x² + 1', c: -1, p: 5, maxK: 3 },
@@ -44,7 +52,7 @@ export const henselLiftingProof: ProofModule = {
       const pid = clamp(Math.round(Number(extra?.presetIdx ?? 0)), 0, HENSEL_PRESETS.length - 1);
       const pr = HENSEL_PRESETS[pid];
       const k = clamp(Math.round(v), 1, pr.maxK);
-      return `Up to ${pr.p}^${k} = ${Math.pow(pr.p, k)}`;
+      return `Up to ${pr.p}${toSup(k)} = ${Math.pow(pr.p, k)}`;
     },
   },
   defaultExtra: { presetIdx: 0, selLevel: 0, selRootIdx: 0 },
@@ -128,8 +136,8 @@ export const henselLiftingProof: ProofModule = {
       const ry = topY + li * rowGap;
       const activeLayer = li < visDepth;
 
-      handLabel(ctx, `mod ${pr.p}^${li + 1} (${modK})`, layout.leftX + 6, ry, {
-        size: 13,
+      handLabel(ctx, `mod ${pr.p}${toSup(li + 1)} (${modK})`, layout.leftX + 6, ry, {
+        size: 13.5,
         color: activeLayer ? pal.blue : pal.muted,
         align: 'left',
         alpha: activeLayer ? 1 : 0.35,
@@ -171,7 +179,7 @@ export const henselLiftingProof: ProofModule = {
           );
           if (edgeP > 0.7) {
             const tVal = pNode.tValues[ci] ?? 0;
-            handLabel(ctx, `t=${tVal}`, (pPos[0] + cPos[0]) / 2 + (ci === 0 ? -16 : 16), (pPos[1] + cPos[1]) / 2, {
+            handLabel(ctx, `t = ${tVal}`, (pPos[0] + cPos[0]) / 2 + (ci === 0 ? -18 : 18), (pPos[1] + cPos[1]) / 2, {
               size: 12,
               color: col,
               halo: pal.halo,
@@ -265,7 +273,7 @@ export const henselLiftingProof: ProofModule = {
         tag: 'worked',
       },
       {
-        text: `P(${r})/p^${selLvl + 1} = ${pValQ}, P'(${r}) = ${deriv}`,
+        text: `P(${r})/p${toSup(selLvl + 1)} = ${pValQ}, P'(${r}) = ${deriv}`,
         color: pal.ink,
         size: 17,
         tag: 'taylor',
@@ -273,7 +281,7 @@ export const henselLiftingProof: ProofModule = {
       {
         text: activeNode?.isSimple
           ? `${pValQ} + ${deriv}·t ≡ 0 (mod ${pr.p}) → 1 lift`
-          : `p | P'(r): singular ${activeNode?.children.length ?? 0}-lift!`,
+          : `p | P'(r): singular (${activeNode?.children.length ?? 0} lifts)`,
         color: activeNode?.isSimple ? pal.green : activeNode?.children.length ? pal.gold : pal.red,
         size: 17,
         divider: true,

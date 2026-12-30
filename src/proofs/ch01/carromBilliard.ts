@@ -31,7 +31,7 @@ const CARROM_PRESETS: CarromPreset[] = [
   { p: 1, q: 2, x0: 0.5, y0: 0.5, tag: 'Part (a) q>p' },
   { p: 3, q: 1, x0: 0.25, y0: 0.35, tag: 'Coprime (d)' },
   { p: 3, q: 2, x0: 0.2, y0: 0.3, tag: 'Coprime (d)' },
-  { p: 1, q: 1, x0: 0.5, y0: 0.5, tag: 'Corner Pocket!' },
+  { p: 1, q: 1, x0: 0.5, y0: 0.5, tag: 'Corner Pocket' },
 ];
 
 function getCarromState(idx: number, extra?: Record<string, number>) {
@@ -83,7 +83,7 @@ export const carromBilliardProof: ProofModule = {
         const traj = computeCarromTrajectory(pr.p, pr.q, x0, y0);
         const firstText = traj.firstBounceVelocity
           ? `1st bounce → (${traj.firstBounceVelocity[0]}, ${traj.firstBounceVelocity[1]})`
-          : `Hits corner pocket!`;
+          : `Hits corner pocket`;
         return [
           { text: `State [(${fmtCoord(x0)}, ${fmtCoord(y0)}); (${pr.p}, ${pr.q})]`, tag: 'folded', tone: 'blue' },
           { text: firstText, tag: 'first', tone: traj.firstEdge === 'vertical' ? 'blue' : 'gold' },
@@ -184,9 +184,19 @@ export const carromBilliardProof: ProofModule = {
       seed: 16100,
     });
 
-    // Subtle unit axes labels (0,0) and (1,1)
-    handLabel(ctx, `(0,0)`, sqX - 6, sqY + sqSize + 13, { size: 12, color: pal.muted, align: 'left' });
-    handLabel(ctx, `(1,1)`, sqX + sqSize + 6, sqY - 6, { size: 12, color: pal.muted, align: 'right' });
+    // Subtle unit axes labels (0,0) and (1,1) cleanly outside the border
+    handLabel(ctx, `(0,0)`, sqX - 4, sqY + sqSize + 14, {
+      size: 12,
+      color: pal.muted,
+      align: 'left',
+      halo: pal.halo,
+    });
+    handLabel(ctx, `(1,1)`, sqX + sqSize + 4, sqY - 14, {
+      size: 12,
+      color: pal.muted,
+      align: 'right',
+      halo: pal.halo,
+    });
 
     // Corner pockets on [0,1]^2
     for (const [cx, cy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
@@ -266,11 +276,15 @@ export const carromBilliardProof: ProofModule = {
     ctx.restore();
     dotPoint(ctx, f0x, f0y, hoveredP0 ? 7.5 : 6.2, pal.green, pal.bg, 2);
 
-    const p0LabelY = y0 > 0.82 ? f0y + 18 : f0y - 16;
-    handLabel(ctx, `P₀ (${fmtCoord(x0)}, ${fmtCoord(y0)})`, f0x, p0LabelY, {
+    // Offset P0 label cleanly above/below the dot and away from the outgoing ray
+    const p0LabelY = y0 > 0.78 ? f0y + 22 : f0y - 24;
+    const p0Align: CanvasTextAlign = x0 < 0.28 ? 'left' : x0 > 0.72 ? 'right' : 'center';
+    const p0LabelX = x0 < 0.28 ? Math.max(sqX + 4, f0x - 16) : x0 > 0.72 ? Math.min(sqX + sqSize - 4, f0x + 16) : f0x;
+    handLabel(ctx, `P₀ (${fmtCoord(x0)}, ${fmtCoord(y0)})`, p0LabelX, p0LabelY, {
       size: 13.5,
       color: pal.green,
       halo: pal.halo,
+      align: p0Align,
     });
 
     registerHandle({
@@ -302,7 +316,7 @@ export const carromBilliardProof: ProofModule = {
     if (traj.hitCorner) {
       handLabel(
         ctx,
-        `▲ Corner pocket hit: striker disappears!`,
+        `▲ Corner pocket hit: striker disappears`,
         sqX + sqSize / 2,
         sqY + sqSize + 28,
         { size: 14, color: pal.red, halo: pal.halo }
@@ -447,7 +461,7 @@ export const carromBilliardProof: ProofModule = {
     // --- RIGHT CONCEPT DECK: Live CMI 2018 Parts (a)-(d) Readout ---
     const firstBounceLine = traj.firstBounceVelocity
       ? `(a) 1st hit (${traj.firstEdge === 'vertical' ? 'vert' : 'horiz'}): v → (${traj.firstBounceVelocity[0]}, ${traj.firstBounceVelocity[1]})`
-      : `(a) 1st hit: hits corner (1, 1)!`;
+      : `(a) 1st hit: hits corner (1, 1)`;
 
     const summary: SummaryLine[] = [
       {

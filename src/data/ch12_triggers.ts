@@ -51,11 +51,11 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     part: 'I',
     chapter: 1,
     targetId: 'thm-1.15',
-    signal: 'Subset $S \\subseteq \\mathbb{Z}$ closed under $+$ and $-$',
+    signal: 'Nonempty subset $S \\subseteq \\mathbb{Z}$ closed under $+$ and $-$',
     firstStrike:
       'Invoke Principal Ideal Theorem (Theorem 1.15): $S = d\\mathbb{Z}$ where $d = \\min S_{>0}$ (when $S \\neq \\{0\\}$, else $d = 0$).',
     secondStrike:
-      'Check whether $S \\subseteq \\mathbb{Z}_{\\ge 0}$ has subtraction closure ($a, a + b \\in S \\implies b \\in S$).',
+      'Check whether $S \\subseteq \\mathbb{Z}_{\\ge 0}$ has subtraction closure ($a, b \\in S,\\; a \\ge b \\implies a - b \\in S$).',
     refs: [
       { label: 'Thm 1.15', chapter: 1, targetId: 'thm-1.15' },
       { label: 'L2.8', chapter: 1, targetId: 'l2.8' },
@@ -107,7 +107,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     targetId: 'thm-2.15',
     signal: 'Prime $p$ of form $a^n + b^n$ or $a^n - b^n$ ($a > b \\ge 1$)',
     firstStrike:
-      'Factor out odd divisors of $n$: $a^n + b^n$ prime ($a, b > 1$) $\\implies n = 2^k$; $a^n - 1$ prime ($a \\ge 2, n \\ge 2$) $\\implies a = 2$ and $n$ is prime.',
+      'Factor out odd divisors of $n$: $a^n + b^n$ prime ($a > b \\ge 1, n \\ge 1$) $\\implies n = 2^k$ ($k \\ge 0$); $a^n - 1$ prime ($a \\ge 2, n \\ge 2$) $\\implies a = 2$ and $n$ is prime.',
     secondStrike:
       'For $a^n - b^n$ prime ($n \\ge 2$), $a - b = 1$ and $n$ prime are both necessary; $2^n - 1$ is composite whenever $n$ is composite.',
     refs: [
@@ -539,7 +539,7 @@ export const CH12_TRIGGER_SIGNALS: TriggerSignalRow[] = [
     targetId: 'thm-9.21',
     signal: 'Quadratic congruence $x^2 \\equiv a \\pmod{n}$ with composite $n$ or prime power $2^k, p^k$',
     firstStrike:
-      'Split $n$ into prime powers by CRT: require $\\left(\\frac{a}{p}\\right) = 1$ for odd $p^k$, $a \\equiv 1 \\pmod{4}$ for $4 \\parallel n$, and $a \\equiv 1 \\pmod{8}$ for $2^k$ ($k \\ge 3$, Theorem 9.21).',
+      'Split $n$ into prime powers by CRT: for $\\gcd(a, n) = 1$, require $\\left(\\frac{a}{p}\\right) = 1$ for odd $p^k$, $a \\equiv 1 \\pmod{4}$ for $4 \\parallel n$, and $a \\equiv 1 \\pmod{8}$ for $2^k$ ($k \\ge 3$, Theorem 9.21).',
     secondStrike:
       'Do not conclude solvability from a composite Jacobi symbol $\\left(\\frac{a}{n}\\right) = 1$ alone: $\\left(\\frac{2}{15}\\right) = 1$ even though $x^2 \\equiv 2 \\pmod{15}$ has no solution.',
     refs: [

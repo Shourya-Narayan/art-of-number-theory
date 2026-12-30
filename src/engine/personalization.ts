@@ -207,7 +207,7 @@ export const FONT_PRESETS: FontPreset[] = [
     label: 'Inter + Sketch Headings (Default)',
     category: 'Whiteboard',
     uiStack: '"Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    handStack: '"Caveat", cursive, system-ui, sans-serif',
+    handStack: '"HandBarFix", "Caveat", "HandMathFallback", "Inter", system-ui, sans-serif',
     canvasUiStack: '"Shantell Sans", "Inter", system-ui, sans-serif',
   },
   {
@@ -215,7 +215,7 @@ export const FONT_PRESETS: FontPreset[] = [
     label: 'Shantell Sans (Whiteboard)',
     category: 'Whiteboard',
     uiStack: '"Shantell Sans", cursive, system-ui, sans-serif',
-    handStack: '"Caveat", cursive, system-ui, sans-serif',
+    handStack: '"HandBarFix", "Caveat", "HandMathFallback", "Inter", system-ui, sans-serif',
   },
   {
     id: 'system',
@@ -312,8 +312,8 @@ export const FONT_PRESETS: FontPreset[] = [
     id: 'caveat',
     label: 'Caveat',
     category: 'Handwriting',
-    uiStack: '"Caveat", cursive, sans-serif',
-    handStack: '"Caveat", cursive, sans-serif',
+    uiStack: '"HandBarFix", "Caveat", "HandMathFallback", "Inter", sans-serif',
+    handStack: '"HandBarFix", "Caveat", "HandMathFallback", "Inter", sans-serif',
   },
   {
     id: 'comic',

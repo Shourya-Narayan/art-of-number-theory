@@ -456,7 +456,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'd := x - 8 \\implies d \\mid 105 \\;\\land\\; d \\neq 0 \\implies (x, y) = \\left(8 + d,\\; 11 + \\frac{105}{d}\\right)',
-            reason: 'Each integer solution fixes a nonzero divisor $d \\mid 105$, and distinct $d$ give distinct $x = 8 + d$.',
+            reason: 'Each integer solution fixes a nonzero divisor $d \\mid 105$ with distinct $d$ giving distinct $x = 8 + d$, and conversely every nonzero divisor $d \\mid 105$ yields an integer solution in $\\mathbb{Z}^2$.',
             highlight: true,
           },
           {
@@ -990,7 +990,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
       'Sums of like powers $X^k + Y^k$ factor algebraically whenever the exponent $k$ is odd (Thm 2.15(2)). Writing $n = 2^r k$ with $k$ odd lets us regroup $a^n + b^n = (a^{2^r})^k + (b^{2^r})^k$, so any odd divisor $k \\ge 3$ forces $a^n + b^n$ to be composite; we then test $n = 4$ to check whether $n = 2$ is forced.',
     steps: [
       {
-        label: '1. Split off the odd part of n = 2^r k',
+        label: '1. Split off the odd part of n = 2ʳk',
         whyMove: 'Factor out all powers of $2$ from $n$ first, because $X^k + Y^k$ admits the algebraic factor $X + Y$ whenever $k$ is odd (Thm 2.15(2)).',
         lines: [
           {
@@ -1637,7 +1637,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'k = 3:\\; q_1 q_2 q_3 = 7 + q_1 + q_2 + q_3 \\le 7 + 3q_3 \\implies q_3(q_1 q_2 - 3) \\le 7',
-            reason: 'With $q_3 \\ge q_2 \\ge 2$, this forces $2(q_1 q_2 - 3) \\le 7 \\implies q_1 q_2 \\le 6$, so $(q_1, q_2) \\in \\{(2, 2), (2, 3)\\}$.',
+            reason: 'With $q_3 \\ge q_2 \\ge 2$ and $q_1 q_2 - 3 \\ge 1 > 0$, this forces $2(q_1 q_2 - 3) \\le 7 \\implies q_1 q_2 \\le 6$, so $(q_1, q_2) \\in \\{(2, 2), (2, 3)\\}$.',
           },
           {
             math: '(q_1, q_2) = (2, 2) \\implies 3q_3 = 11 \\;(\\text{no}); \\qquad (q_1, q_2) = (2, 3) \\implies 5q_3 = 12 \\;(\\text{no})',
@@ -1763,7 +1763,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'd \\mid n \\; (d \\ge 3 \\text{ odd}) \\implies 2n = d \\cdot \\frac{2n}{d} \\qquad \\left(d \\ge 3 \\text{ odd},\\; \\frac{2n}{d} \\ge 2 \\text{ even}\\right)',
-            reason: 'Here $d$ is odd and $2n/d$ is even, so $d \\neq 2n/d$ and both factors are at least $2$.',
+            reason: 'If $n$ is not a power of $2$, then $n > 1$ and Thm 2.7 supplies an odd prime divisor $d \\ge 3$ of $n$; here $d$ is odd and $2n/d$ is even, so $d \\neq 2n/d$ and both factors are at least $2$.',
           },
           {
             math: 'm := \\min\\!\\left(d,\\; \\frac{2n}{d}\\right) \\ge 2, \\qquad M := \\max\\!\\left(d,\\; \\frac{2n}{d}\\right) \\ge m + 1',
@@ -2009,7 +2009,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     id: 'l3.4',
     chapter: 2,
     badge: 'L3.4',
-    title: 'Erdős’s Elementary Chebyshev Bound: ∏_{p ≤ n} p < 4^n',
+    title: 'Erdős’s Elementary Chebyshev Bound: ∏ p < 4ⁿ',
     kind: 'L3',
     stage: 'L3',
     mode: 'live',
@@ -2074,7 +2074,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\prod_{m+1 < p \\le 2m+1} p \\mid \\binom{2m+1}{m}$', tone: 'gold', tag: 'trap' }],
       },
       {
-        label: '3. Bound C(2m + 1, m) < 4^m by binomial symmetry',
+        label: '3. Bound C(2m + 1, m) < 4ᵐ by binomial symmetry',
         whyMove: 'Notice why Erdős picks odd $2m + 1$ rather than $2m$: row $2m + 1$ of Pascal’s triangle has two equal middle entries summing to less than $2^{2m+1} = 2 \\cdot 4^m$.',
         lines: [
           {
@@ -2143,7 +2143,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
     liveModuleId: 'divisor-telescope',
     source: 'Titu 104 Adv #51 / IMO 1998 P3',
     page: 96,
-    bookFigure: 'Fig 2.7 · Binary-Exponent Telescoping Chain for N = q₀^a q₁^(2a) ··· q_(m-1)^(2^(m-1)a)',
+    bookFigure: 'Fig 2.7 · Binary-Exponent Telescoping Chain for Doubling Exponents a, 2a, 4a, …',
     statement:
       'Determine all positive integers $k$ for which there exists a positive integer $n$ such that $\\dfrac{\\tau(n^2)}{\\tau(n)} = k$, where $\\tau(m)$ denotes the number of positive divisors of $m$.',
     hint:
@@ -2181,7 +2181,7 @@ export const CH02_PROBLEM_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '2. Choose a = (2^m - 1)u - 1 and build the doubling block N',
+        label: '2. Choose a = (2ᵐ − 1)u − 1 and build the doubling block N',
         whyMove: 'We want a prime-power block $N$ whose divisor ratio equals $k / u$; doubling exponents $a, 2a, \\dots, 2^{m-1}a$ telescopes to $(2^m a + 1)/(a + 1)$, and solving $(2^m a + 1)/(a + 1) = (2^m u - 1)/u$ yields $a = (2^m - 1)u - 1$.',
         lines: [
           {

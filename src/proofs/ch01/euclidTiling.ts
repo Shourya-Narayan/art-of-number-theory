@@ -163,6 +163,14 @@ export const euclidTilingProof: ProofModule = {
 
     const stepColors = [pal.blue, pal.gold, pal.violet, pal.red, pal.green];
     const stepSofts = [pal.blueSoft, pal.goldSoft, pal.violetSoft, pal.redSoft, pal.greenSoft];
+    const deferredSquareLabels: Array<{
+      text: string;
+      x: number;
+      y: number;
+      size: number;
+      color: string;
+      alpha: number;
+    }> = [];
 
     const maxStepsToShow =
       stepIdx === 0 ? 0 : stepIdx === 1 ? 1 : steps.length;
@@ -201,10 +209,12 @@ export const euclidTilingProof: ProofModule = {
         });
 
         if (ss > 26 && localP > 0.75) {
-          handLabel(ctx, `${sq.side}×${sq.side}`, sx + ss / 2, sy + ss / 2, {
+          deferredSquareLabels.push({
+            text: `${sq.side}×${sq.side}`,
+            x: sx + ss / 2,
+            y: sy + ss / 2,
             size: clamp(ss * 0.24, 13, 21),
             color,
-            halo: pal.halo,
             alpha: isDim ? 0.3 : 1,
           });
         }
@@ -282,10 +292,27 @@ export const euclidTilingProof: ProofModule = {
       );
     }
 
+    // Draw square labels AFTER tile grid lines so their halos cleanly mask dashed lines
+    for (const lbl of deferredSquareLabels) {
+      handLabel(ctx, lbl.text, lbl.x, lbl.y, {
+        size: lbl.size,
+        color: lbl.color,
+        halo: pal.halo,
+        alpha: lbl.alpha,
+      });
+    }
+
     // Draggable 2D corner handle (a, b) on bottom-right corner
     const hx = rx + rectW;
     const hy = ry + rectH;
-    dragHandle(ctx, hx, hy, pal, `(${a}, ${b})`, rectSpot);
+    dragHandle(ctx, hx, hy, pal, undefined, rectSpot);
+    handLabel(ctx, `(${a}, ${b})`, hx + 12, hy + 14, {
+      size: 15.5,
+      color: pal.accent,
+      halo: pal.halo,
+      align: 'left',
+      weight: '700',
+    });
     registerHandle({
       id: 'euclid-corner',
       x: hx,

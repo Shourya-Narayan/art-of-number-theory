@@ -12,11 +12,14 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 // 12. Ch. 10: Thm 10.11: Finite Difference Tree Δ^k P
 // =========================================================================
+const SUBS = '₀₁₂₃₄₅₆₇₈₉';
+const sub = (n: number) => String(n).replace(/\d/g, (d) => SUBS[Number(d)]);
+
 export const finiteDiffProof: ProofModule = {
   id: 'finite-diff',
   chapter: 10,
   badge: 'Thm 10.11',
-  title: 'Finite Difference Tree Δ^k P',
+  title: 'Finite Difference Tree Δᵏ P',
   stage: 'Thm',
   hint: 'Click or slide leading parameter a ∈ [1..5] to inspect Pascal binomial coefficients',
   slider: {
@@ -35,7 +38,7 @@ export const finiteDiffProof: ProofModule = {
         const a = clamp(Math.round(aVal), 1, 5);
         return [
           { text: `P(n) = ${a}·C(n,2) + n + 1`, tag: 'row0', tone: 'blue' },
-          { text: `P(Z) ⊆ Z`, tag: 'row0', tone: 'ink' },
+          { text: `P(ℤ) ⊆ ℤ`, tag: 'row0', tone: 'ink' },
         ];
       },
     },
@@ -68,7 +71,7 @@ export const finiteDiffProof: ProofModule = {
       chips: (aVal) => {
         const a = clamp(Math.round(aVal), 1, 5);
         return [
-          { text: `c_k = Δ^k P(0) ∈ Z`, tag: 'spine', tone: 'green' },
+          { text: `cₖ = Δᵏ P(0) ∈ ℤ`, tag: 'spine', tone: 'green' },
           { text: `P(n) = 1·C(n,0) + 1·C(n,1) + ${a}·C(n,2)`, tag: 'spine', tone: 'green' },
           { text: `□`, tone: 'green' },
         ];
@@ -204,7 +207,7 @@ export const finiteDiffProof: ProofModule = {
         });
 
         if (spineHighlight && r <= 2) {
-          handLabel(ctx, `c_${r}`, nx - boxW / 2 - 6, ny - boxH / 2 - 8, {
+          handLabel(ctx, `c${sub(r)}`, nx - boxW / 2 - 6, ny - boxH / 2 - 8, {
             size: 14,
             color: pal.green,
             halo: pal.halo,
@@ -220,7 +223,7 @@ export const finiteDiffProof: ProofModule = {
       { text: `Δ²P(0) = ${rows[2][0]} (const)`, color: pal.gold, size: 19, tag: 'spine' },
       { text: `Δ³P ≡ 0`, color: pal.green, size: 19, tag: 'row3' },
       {
-        text: `P(n) = ∑ c_k·C(n,k) ∈ Z`,
+        text: `P(n) = ∑ cₖ·C(n,k) ∈ ℤ`,
         color: pal.green,
         divider: true,
         tag: 'spine',

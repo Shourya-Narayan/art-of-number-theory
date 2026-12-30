@@ -575,7 +575,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     id: 'we-1.24',
     chapter: 1,
     badge: 'WE 1.24',
-    title: 'Titu 104: Coprime Exponents in 5^m + 7^m and 5^n + 7^n',
+    title: 'Titu 104: Coprime Exponents in 5ᵐ + 7ᵐ and 5ⁿ + 7ⁿ',
     kind: 'WE',
     stage: 'Ex',
     mode: 'algebraic',
@@ -617,7 +617,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
         chips: [{ text: '$d \\mid (7^2 - 5^2) = 24$', tone: 'blue', tag: 'pow57-bez' }],
       },
       {
-        label: '2. Testing divisibility of 5^k + 7^k by 2, 3, 4, and 8',
+        label: '2. Testing divisibility of 5ᵏ + 7ᵏ by 2, 3, 4, and 8',
         whyMove: 'To see which divisors of $24 = 8 \\cdot 3$ actually divide $5^k + 7^k$, split by whether $k$ is odd or even and factor $25^r - 1$ and $49^r - 1$.',
         lines: [
           {
@@ -650,6 +650,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Exact classification by the parity of m and n',
+        whyMove: 'From Step 1 ($d \\mid 24$) and Step 2 ($8 \\nmid d$), the upper bound tightens to $d \\mid 12$; now separate the two parity cases for $(m, n)$.',
         lines: [
           {
             math: '\\gcd(m, n) = 1 \\implies m, n \\text{ cannot both be even}',
@@ -698,7 +699,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
             note: 'Notice $\\gcd(d, 5) = \\gcd(d, 7) = 1$ because any common divisor of $5$ and $5^m + 7^m$ would divide $7^m$, contradicting $\\gcd(5, 7) = 1$ (Lem 1.16(a)).',
           },
           {
-            label: '2. Canceling 5^(ny) to get d | 12 directly',
+            label: '2. Canceling 5ⁿʸ to get d | 12 directly',
             lines: [
               {
                 math: '5 \\cdot 5^{ny} - (-1)^{x-y} 7 \\cdot 5^{ny} = \\bigl(5^{mx} - (-1)^x 7^{mx}\\bigr) + (-1)^x 7\\bigl(7^{ny} - (-1)^y 5^{ny}\\bigr)',
@@ -707,7 +708,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
               },
               {
                 math: 'd \\mid \\bigl(5 - (-1)^{x-y} 7\\bigr) 5^{ny} \\;\\land\\; \\gcd(d, 5^{ny}) = 1 \\xrightarrow{\\text{Thm 1.8(d)}} d \\mid \\bigl(5 - (-1)^{x-y} 7\\bigr) \\in \\{-2, 12\\}',
-                reason: 'Euclid’s Lemma cancels $5^{ny}$ and lands straight on $d \\mid 2$ or $d \\mid 12$; Step 2–3 then separates parity.',
+                reason: 'Any common divisor of $5$ and $5^m + 7^m$ divides $7^m$, contradicting $\\gcd(5, 7) = 1$ (Lem 1.16(a)), so $\\gcd(d, 5^{ny}) = 1$ and Euclid’s Lemma cancels $5^{ny}$ to land on $d \\mid 2$ or $d \\mid 12$.',
               },
             ],
             math: [
@@ -732,7 +733,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
     id: 'we-1.25',
     chapter: 1,
     badge: 'WE 1.25',
-    title: 'MONT & Titu 104: Exact Formula for gcd(a^m + 1, a^n + 1)',
+    title: 'MONT & Titu 104: Exact Formula for gcd(aᵐ + 1, aⁿ + 1)',
     kind: 'WE',
     stage: 'Ex',
     mode: 'algebraic',
@@ -747,7 +748,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
       'After absorbing $g = \\gcd(m, n)$ into $A = a^g$, the reduced exponents $u = m/g$ and $v = n/g$ are coprime. Passing to $A^{2u} - 1$ and $A^{2v} - 1$ lets Lemma 1.17 force $d \\mid (A^2 - 1)$, after which peeling off an even power of $A$ minus $1$ splits cleanly by the parity of $u$.',
     steps: [
       {
-        label: '1. Handling a = 1 and absorbing g into A = a^g',
+        label: '1. Handling a = 1 and absorbing g into A = aᵍ',
         whyMove: 'Factor $g = \\gcd(m, n)$ out of both exponents first so the remaining exponents $u, v$ are coprime.',
         lines: [
           {
@@ -871,14 +872,18 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
             label: "1. Form a positive Bézout equation ux − vy = 1",
             lines: [
               {
+                math: "a = 1 \\implies d = \\gcd(2, 2) = 2; \\qquad a \\ge 2:\\; A := a^g \\ge 2,\\; d := \\gcd(A^u + 1,\\; A^v + 1)",
+                reason: "Verify $a = 1$ directly (matches every branch), then absorb $g = \\gcd(m, n)$ into $A = a^g$.",
+              },
+              {
                 math: "g = \\gcd(m, n),\\; u = \\frac{m}{g},\\; v = \\frac{n}{g} \\implies \\exists\\, x, y \\in \\mathbb{Z}_{>0}:\\; ux - vy = 1",
-                reason: "Shift a Bézout pair via Thm 1.12 until both $x$ and $y$ are positive.",
+                reason: "Since $\\gcd(u, v) = 1$, shift a Bézout pair via Thm 1.12 until both $x$ and $y$ are positive.",
               },
             ],
             math: [
               "g = \\gcd(m, n),\\; u = \\frac{m}{g},\\; v = \\frac{n}{g} \\implies \\exists\\, x, y \\in \\mathbb{Z}_{>0}:\\; ux - vy = 1"
             ],
-            note: "Handle $a = 1$ directly ($d = \\gcd(2, 2) = 2$), so assume $a \\ge 2$ and let $A = a^g \\ge 2$, $d = \\gcd(A^u + 1, A^v + 1)$. Having $ux = vy + 1$ with $x, y > 0$ lets us relate $A^{ux}$ directly to $A^{vy} \\cdot A$.",
+            note: "Having $ux = vy + 1$ with positive $x, y$ lets us relate $A^{ux}$ directly to $A^{vy} \\cdot A$.",
             tag: "we-1.25-alt-1",
             chips: [
               {
@@ -889,7 +894,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
             ]
           },
           {
-            label: "2. Deduce d | (A − (−1)^(x−y)) directly",
+            label: "2. Deduce d | (A − (−1)ˣ⁻ʸ) directly",
             lines: [
               {
                 math: "d \\mid (A^u + 1) \\mid \\bigl(A^{ux} - (-1)^x\\bigr), \\qquad d \\mid (A^v + 1) \\mid \\bigl(A^{vy} - (-1)^y\\bigr)",
@@ -924,7 +929,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
               },
               {
                 math: "\\text{WLOG } u \\text{ even, } v \\text{ odd} \\implies d \\mid (A \\pm 1) \\mid (A^u - 1) \\;\\land\\; d \\mid (A^u + 1) \\implies d \\mid 2",
-                reason: "Since $u$ is even and $A \\ge 2$, both $A - 1$ and $A + 1$ divide $A^u - 1$; subtracting from $A^u + 1$ forces $d \\mid 2$.",
+                reason: "Since $u$ is even and $A \\ge 2$, both $A - 1$ and $A + 1$ divide $A^u - 1$; subtracting from $A^u + 1$ forces $d \\mid 2$, giving $d = 1$ for even $a$ and $d = 2$ for odd $a$.",
                 highlight: true,
               },
             ],
@@ -1055,7 +1060,7 @@ export const CH01_EXAMPLES_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\text{Answer} = \\frac{(a - 1)(b - 1) - (\\gcd(a, b) - 1)}{2}',
-            reason: 'Check $(a, b) = (4, 6)$: $d = 2$ (diagonal point $(3, 2)$), giving $(15 - 1)/2 = 7$.',
+            reason: 'Check $(a, b) = (4, 6)$: $d = 2$ (diagonal point $(3, 2)$), giving $(15 - 1)/2 = 7$; and for $a = 1$ or $b = 1$, $d = 1$ gives $0$.',
             highlight: true,
           },
         ],

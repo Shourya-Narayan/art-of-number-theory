@@ -84,6 +84,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Conclude Exact Failure Condition: Option (D)',
+        whyMove:
+          'Combine the constructive existence families from Step 1 with the parity obstruction from Step 2 to match the exact wording of the answer choices.',
         lines: [
           {
             math: '\\exists\\, x, y \\in \\mathbb{Z}:\\; x^2 = n + y^2 \\iff n \\not\\equiv 2 \\pmod{4}',
@@ -282,6 +284,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Sum the Valid Natural Numbers: Option (C)',
+        whyMove:
+          'Verify that every integer solution recovered in Step 2 satisfies the natural-number restriction $a \\in \\mathbb{N}$ before adding them.',
         lines: [
           {
             math: '7,\\; 9 \\in \\mathbb{Z}_{>0} \\implies \\text{both solutions belong to } \\mathbb{N}',
@@ -383,6 +387,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Solve Using 0 < b − 2 < c − 2: Option (C)',
+        whyMove:
+          'Filter the factor pairs of $2$ through the strict inequality $2 = a < b < c$ and substitute the resulting triple back into the original equation to rule out extraneous roots.',
         lines: [
           {
             math: '2 = a < b < c \\implies 0 < b - 2 < c - 2 \\implies (b - 2, c - 2) = (1, 2) \\implies (a, b, c) = (2, 3, 4)',
@@ -552,11 +558,11 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
           },
           {
             math: '\\binom{n}{10}\\binom{n+1}{10} = \\left(\\frac{n(n-1)\\cdots(n-8)}{10!}\\right)^2 (n + 1)(n - 9) = R^2 \\cdot (n + 1)(n - 9)',
-            reason: 'Group the nine repeated factors $n, n - 1, \\dots, n - 8$ and both copies of $10!$ into the rational square $R^2$.',
+            reason: 'Group the nine repeated factors $n, n - 1, \\dots, n - 8$ and both copies of $10!$ into the positive rational square $R^2$ (since $n \\ge 10 \\implies n - 8 \\ge 2 > 0$, we have $R > 0$).',
           },
           {
             math: 'N = R^2(n + 1)(n - 9) \\text{ is a square} \\iff \\sqrt{(n + 1)(n - 9)} = \\frac{\\sqrt{N}}{R} \\in \\mathbb{Q} \\iff (n + 1)(n - 9) = k^2',
-            reason: 'An integer with a rational square root is itself an integer square, reducing the degree-$20$ condition to a quadratic.',
+            reason: 'Since $R > 0$, dividing by $R$ is valid, and an integer with a rational square root is itself an integer square, reducing the degree-$20$ condition to a quadratic.',
             highlight: true,
           },
         ],
@@ -799,6 +805,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Solve for e, Compute S = 96, and Verify Full Grid: Option (B)',
+        whyMove:
+          'Solve the linear equation from Step 2 for $e$ and $S = 3e$, then fill in all nine entries to confirm a valid positive-integer magic square exists.',
         lines: [
           {
             math: '3e - 63 = 2e - 31 \\implies e = 32 \\implies S = 3(32) = 96',
@@ -806,7 +814,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
           },
           {
             math: 'c = 33 \\implies \\begin{pmatrix} 27 & 36 & 33 \\\\ 38 & 32 & 26 \\\\ 31 & 28 & 37 \\end{pmatrix}',
-            reason: 'Complete the remaining cells from $S = 96$ to verify every entry is a positive integer.',
+            reason: 'Complete the remaining cells from $S = 96$ to verify all $9$ entries are distinct positive integers.',
           },
           {
             math: '\\text{Every row, column, and diagonal sums to } 96 \\implies \\text{Option (B)}',
@@ -939,7 +947,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
     id: 'l2.24',
     chapter: 11,
     badge: 'L2.24',
-    title: 'Real Preimages of Integers Under 3^(21 − x²) (ISI UGA 2024)',
+    title: 'Real Preimages of Integers Under 3²¹⁻ˣ² (ISI UGA 2024)',
     kind: 'L2',
     stage: 'L2',
     mode: 'algebraic',
@@ -955,7 +963,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       'Because $x$ ranges over all of $\\mathbb{R}$ rather than $\\mathbb{Z}$, $3^{21 - x^2}$ does not need $21 - x^2$ to be an integer: by the Intermediate Value Theorem, $f(x) = 3^{21 - x^2}$ attains every value in $(0, 3^{21}]$, so we count real preimages for every integer $1 \\le m \\le 3^{21}$.',
     steps: [
       {
-        label: '1. Find the Exact Image of f(x) = 3^(21 − x²) over ℝ',
+        label: '1. Find the Exact Image of f(x) = 3²¹⁻ˣ² over ℝ',
         whyMove:
           'Because $x$ ranges over all real numbers $\\mathbb{R}$, the continuous function $f(x) = 3^{21 - x^2}$ attains every value in its interval image $(0, 3^{21}]$, so every integer in that interval contributes real preimages.',
         lines: [
@@ -1010,6 +1018,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Sum Cardinality & Note Printed Exam-Choice Discrepancy',
+        whyMove:
+          'Sum the real preimages across all $3^{21}$ positive integer outputs and compare the exact finite count against the printed exam choices.',
         lines: [
           {
             math: '\\left|\\{x \\in \\mathbb{R} : 3^{21 - x^2} \\in \\mathbb{Z}\\}\\right| = 1 + 2(3^{21} - 1) = 2 \\cdot 3^{21} - 1 = 20{,}920{,}706{,}405',
@@ -1018,7 +1028,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
           },
           {
             math: '2 \\cdot 3^{21} - 1 \\notin \\{3, 15, 24, \\infty\\} \\qquad (\\text{contrast } 2^{1 - x^2} \\in \\mathbb{Z} \\iff x \\in \\{-1, 0, 1\\})',
-            reason: 'Record the exact finite count and note that none of printed options (A)-(D) matches the verbatim prompt.',
+            reason: 'Compare the verbatim count $2 \\cdot 3^{21} - 1$ against options (A)-(D): it is finite yet far larger than $24$, whereas a misprinted expression such as $2^{1 - x^2} \\in \\mathbb{Z}$ yields the $3$ solutions $\\{-1, 0, 1\\}$.',
           },
         ],
         math: [
@@ -1286,6 +1296,8 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
       },
       {
         label: '3. Evaluate Unrestricted Stars and Bars',
+        whyMove:
+          'With upper bounds and positivity cleared in Step 2, count nonnegative solutions of $d_0 + \\dots + d_7 = 7$ directly by Stars and Bars.',
         lines: [
           {
             math: '\\text{Count} = \\binom{7 + 8 - 1}{8 - 1} = \\binom{14}{7}',
@@ -1293,7 +1305,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
           },
           {
             math: '\\binom{14}{7} = \\frac{14 \\cdot 13 \\cdot 12 \\cdot 11 \\cdot 10 \\cdot 9 \\cdot 8}{7 \\cdot 6 \\cdot 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1} = 13 \\cdot 11 \\cdot 24 = 3432',
-            reason: 'Cancel $14/7 = 2$, $12/6 = 2$, $10/5 = 2$, $8/4 = 2$, and $9/3 = 3$ to compute the exact count $3432$.',
+            reason: 'Cancel $14/7 = 2$, $12/6 = 2$, $10/5 = 2$, $9/3 = 3$, and $8/(4 \\cdot 2) = 1$ to obtain $13 \\cdot 11 \\cdot 24 = 3432$.',
             highlight: true,
           },
         ],
@@ -1688,7 +1700,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
         lines: [
           {
             math: 'N(1 + \\sqrt{2}) = 1^2 - 2(1)^2 = -1 \\implies (u_0, z_0) = (1, 1) \\text{ is the minimal positive solution}',
-            reason: 'Identify the fundamental solution $(1, 1)$ of the negative Pell equation $u^2 - 2z^2 = -1$ (Thm 11.14).',
+            reason: 'Identify the minimal positive solution $(1, 1)$ of the negative Pell equation $u^2 - 2z^2 = -1$ (Def 11.12 / Thm 11.15).',
           },
           {
             math: 'u_n + z_n\\sqrt{2} = (1 + \\sqrt{2})^{2n + 1} \\qquad (n = 0, 1, 2, \\dots)',
@@ -1781,7 +1793,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
           },
           {
             math: '\\gcd(w, y) \\text{ odd and } \\gcd(w, y)^2 \\mid (w^2 \\pm y^2) \\in \\{2z^2, 2x^2\\} \\implies \\gcd(w, y) \\mid \\gcd(x, z) = 1',
-            reason: 'Any common prime divisor of $w$ and $y$ is odd and divides $2z^2$ and $2x^2$, certifying $\\gcd(w, y) = 1$.',
+            reason: 'Any common prime divisor of $w$ and $y$ is odd and divides $2z^2$ and $2x^2$, hence divides $\\gcd(x, z) = 1$ (by Def 11.5), certifying $\\gcd(w, y) = 1$.',
             highlight: true,
           },
         ],
@@ -1804,7 +1816,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
           },
           {
             math: '\\frac{w + y}{2},\\; \\frac{w - y}{2} \\in \\mathbb{Z}_{>0}, \\qquad \\gcd\\!\\left(\\frac{w + y}{2},\\; \\frac{w - y}{2}\\right) \\mid \\gcd(w, y) = 1',
-            reason: 'Because $w > y$ are odd and coprime, both halves are positive coprime integers.',
+            reason: 'Because $w > y$ are odd, both halves are positive integers, and any common divisor of $(w + y)/2$ and $(w - y)/2$ divides both their sum $w$ and difference $y$, hence divides $\\gcd(w, y) = 1$.',
           },
           {
             math: '\\left(\\frac{w + y}{2}\\right)^2 + \\left(\\frac{w - y}{2}\\right)^2 = \\frac{w^2 + y^2}{2} = z^2, \\qquad \\left(\\frac{w + y}{2}\\right)\\left(\\frac{w - y}{2}\\right) = \\frac{w^2 - y^2}{4} = 2\\left(\\frac{x}{2}\\right)^2',
@@ -1812,7 +1824,7 @@ export const CH11_PROBLEM_ITEMS_PART_B: ProofItemData[] = [
           },
           {
             math: '\\left\\{\\frac{w + y}{2},\\; \\frac{w - y}{2}\\right\\} \\xRightarrow{\\text{Lem 11.6}} \\{u^2,\\, 2v^2\\} \\qquad (\\gcd(u, 2v) = 1)',
-            reason: 'By the Coprime Power Lemma (Lem 11.6), the even half is $2v^2$ and the odd half is $u^2$.',
+            reason: 'Apply Lemma 11.6 to the coprime product $2(x/2)^2$: the factor $2$ sits wholly in the even half $2v^2$ while the odd half is $u^2$ for coprime positive integers $u, v$ with $u$ odd.',
             highlight: true,
           },
         ],

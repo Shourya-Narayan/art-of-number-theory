@@ -41,7 +41,7 @@ export const offsetFloorDescentProof: ProofModule = {
       chips: (v) => {
         const s = DESCENT_STARTS[clamp(Math.round(v), 0, DESCENT_STARTS.length - 1)];
         const k = Math.floor(Math.sqrt(s));
-        return [{ text: `[${k * k}, ${k * k + 2 * k}] = lower ⊔ upper`, tag: 'split', tone: 'blue' }];
+        return [{ text: `[${k * k + 1}, ${k * k + 2 * k}] = lower ⊔ upper`, tag: 'split', tone: 'blue' }];
       },
     },
     {
@@ -61,8 +61,9 @@ export const offsetFloorDescentProof: ProofModule = {
       chips: (v) => {
         const s = DESCENT_STARTS[clamp(Math.round(v), 0, DESCENT_STARTS.length - 1)];
         const des = computeOffsetFloorDescent(s);
+        const root = Math.round(Math.sqrt(des.hitSquare));
         return [
-          { text: `${des.nodes.map((nd) => nd.val).join(' → ')} = √(${des.hitSquare})²`, tag: 'hit', tone: 'green' },
+          { text: `${des.nodes.map((nd) => nd.val).join(' → ')} = ${root}²`, tag: 'hit', tone: 'green' },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -94,17 +95,18 @@ export const offsetFloorDescentProof: ProofModule = {
     const ks = Array.from(new Set(des.nodes.map((nd) => nd.k)));
     const grid = computeGridLayout(layout, ks.length, 2, {
       topY: pillBot + 16,
-      bottomPad: 32,
+      bottomPad: 20,
       sidePad: 28,
       maxCellW: 233,
-      maxCellH: 50,
-      minCellH: 30,
+      maxCellH: 70,
+      minCellH: 48,
       gapX: 14,
       gapY: 16,
     });
     const { gx: bandX, gy: topSpace, cellW: halfW, cellH: bandH, gapX, gapY } = grid;
     const bandStep = bandH + gapY;
     const labelSz = halfW < 120 ? 10 : 12;
+    const circleR = Math.min(14, Math.max(11, bandH * 0.2));
 
     ks.forEach((kVal, ki) => {
       const y = topSpace + ki * bandStep;
@@ -140,7 +142,7 @@ export const offsetFloorDescentProof: ProofModule = {
         lw: 1.6,
         seed: 34300 + ki * 29,
       });
-      handLabel(ctx, `Lower k=${kVal}: [${sq + 1}..${sq + kVal}]`, bandX + halfW / 2, y + 14, {
+      handLabel(ctx, `Lower k=${kVal}: [${sq + 1}..${sq + kVal}]`, bandX + halfW / 2, y + 13, {
         size: labelSz,
         color: pal.blue,
       });
@@ -153,7 +155,7 @@ export const offsetFloorDescentProof: ProofModule = {
         lw: 1.6,
         seed: 34400 + ki * 31,
       });
-      handLabel(ctx, `Upper k=${kVal}: [${sq + kVal + 1}..${hi}]`, ux + halfW / 2, y + 14, {
+      handLabel(ctx, `Upper k=${kVal}: [${sq + kVal + 1}..${hi}]`, ux + halfW / 2, y + 13, {
         size: labelSz,
         color: pal.gold,
       });
@@ -164,15 +166,16 @@ export const offsetFloorDescentProof: ProofModule = {
     ks.forEach((kv, i) => kToIdx.set(kv, i));
     const nodePos = (nd: (typeof des.nodes)[number]): [number, number] => {
       const ki = kToIdx.get(nd.k) ?? 0;
-      const y = topSpace + ki * bandStep + bandH * 0.65;
+      const boxY = topSpace + ki * bandStep;
+      const y = boxY + Math.max(24 + circleR, bandH * 0.63);
       if (nd.zone === 'square') {
-        return [bandX + halfW / 2, topSpace + ki * bandStep + bandH / 2];
+        return [bandX + halfW + 4, boxY + bandH * 0.48];
       }
       if (nd.zone === 'lower') {
         return [bandX + halfW * 0.5, y];
       }
       const ux = bandX + halfW + gapX;
-      const frac = clamp(nd.offset / Math.max(1, nd.k), 0.15, 0.85);
+      const frac = clamp(nd.offset / Math.max(1, nd.k), 0.16, 0.72);
       return [ux + halfW * frac, y];
     };
 
@@ -184,8 +187,15 @@ export const offsetFloorDescentProof: ProofModule = {
       const b = des.nodes[i + 1];
       const [x1, y1] = nodePos(a);
       const [x2, y2] = nodePos(b);
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const dist = Math.hypot(dx, dy) || 1;
+      const uxDir = dx / dist;
+      const uyDir = dy / dist;
+      const startPad = a.zone === 'square' ? 0 : circleR + 2;
+      const endPad = b.zone === 'square' ? 0 : circleR + 4;
       const col = a.zone === 'upper' ? pal.red : pal.blue;
-      roughArrow(ctx, x1, y1, x2, y2, {
+      roughArrow(ctx, x1 + uxDir * startPad, y1 + uyDir * startPad, x2 - uxDir * endPad, y2 - uyDir * endPad, {
         stroke: col,
         lw: hoverTag === 'mono' && a.zone === 'upper' ? 3 : 2.1,
         headSize: 7,
@@ -200,7 +210,7 @@ export const offsetFloorDescentProof: ProofModule = {
       const [nx, ny] = nodePos(nd);
       if (nd.zone === 'square') continue;
       const col = nd.zone === 'upper' ? pal.red : pal.blue;
-      roughCircle(ctx, nx, ny, 16, {
+      roughCircle(ctx, nx, ny, circleR, {
         fill: pal.bg,
         stroke: col,
         lw: 2.2,
@@ -208,7 +218,9 @@ export const offsetFloorDescentProof: ProofModule = {
       });
       handLabel(ctx, `${nd.val}`, nx, ny, { size: 13, color: pal.ink });
       if (nd.zone === 'upper') {
-        handLabel(ctx, `t=${nd.offset}`, nx, ny + 22, { size: 11, color: pal.red, halo: pal.halo });
+        const uxRight = bandX + halfW + gapX + halfW;
+        const lblX = nx + circleR + 28 <= uxRight ? nx + circleR + 18 : nx - circleR - 18;
+        handLabel(ctx, `t=${nd.offset}`, lblX, ny, { size: 11, color: pal.red, halo: pal.halo });
       }
     }
 

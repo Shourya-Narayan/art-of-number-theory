@@ -22,6 +22,13 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 // Ch. 3: L2.13 (Fig 3.5 · ISI UGA 2020 Q9): Power-of-2 Josephus Circle
 // =========================================================================
+const SUP_DIGITS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+const supNum = (n: number): string =>
+  String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[Number(ch)] ?? ch)
+    .join('');
+
 const JOS_PRESETS: Array<{ n: number; label: string }> = [
   { n: 8, label: 'n=8 (2³→1)' },
   { n: 16, label: 'n=16 (2⁴→1)' },
@@ -45,7 +52,7 @@ export const josephusCircleProof: ProofModule = {
     formatValue: (v) => {
       const n = Math.round(v);
       const j = computeJosephusCircle(n);
-      return `n = ${n} = 2^${j.m}+${j.ell} → J=${j.survivor}`;
+      return `n = ${n} = 2${supNum(j.m)}+${j.ell} → J=${j.survivor}`;
     },
   },
   defaultExtra: { focusNode: 0 },
@@ -56,7 +63,7 @@ export const josephusCircleProof: ProofModule = {
       chips: (val) => {
         const j = computeJosephusCircle(clamp(Math.round(val), 4, 16));
         return [
-          { text: `n = ${j.n} = 2^${j.m} + ${j.ell}`, tag: 'ring', tone: 'blue' },
+          { text: `n = ${j.n} = 2${supNum(j.m)} + ${j.ell}`, tag: 'ring', tone: 'blue' },
           { text: `Skip 1, delete 2, …`, tag: 'ring', tone: 'ink' },
         ];
       },
@@ -80,7 +87,7 @@ export const josephusCircleProof: ProofModule = {
         const j = computeJosephusCircle(clamp(Math.round(val), 4, 16));
         return [
           { text: `${j.rounds.length} rounds → survivor ${j.survivor}`, tag: 'surv', tone: 'green' },
-          { text: j.ell === 0 ? `Power of 2 ⇒ J(${j.n}) = 1!` : `J(${j.n}) = 2(${j.ell})+1 = ${j.survivor}`, tag: 'surv', tone: 'gold' },
+          { text: j.ell === 0 ? `Power of 2 ⇒ J(${j.n}) = 1` : `J(${j.n}) = 2(${j.ell})+1 = ${j.survivor}`, tag: 'surv', tone: 'gold' },
         ];
       },
     },
@@ -259,7 +266,7 @@ export const josephusCircleProof: ProofModule = {
     });
     handLabel(
       ctx,
-      jos.ell === 0 ? `2^${jos.m} exact power!` : `2^${jos.m} + ${jos.ell}`,
+      jos.ell === 0 ? `2${supNum(jos.m)} exact power` : `2${supNum(jos.m)} + ${jos.ell}`,
       cx,
       cy + 15,
       {
@@ -275,7 +282,7 @@ export const josephusCircleProof: ProofModule = {
       const orderIdx = jos.eliminationOrder.indexOf(activeK) + 1;
       const msg = roundObj
         ? `Node ${activeK}: deleted in Round ${roundObj.round} (elimination #${orderIdx} of ${n - 1})`
-        : `Node ${activeK}: LONE SURVIVOR after ${jos.rounds.length} halving rounds!`;
+        : `Node ${activeK}: lone survivor after ${jos.rounds.length} halving rounds`;
       handLabel(ctx, msg, cx, cy + R + 24, {
         size: 12.5,
         color: roundObj ? pal.red : pal.green,
@@ -372,10 +379,10 @@ export const josephusCircleProof: ProofModule = {
     );
 
     const summary: SummaryLine[] = [
-      { text: `n = ${n} = 2^${jos.m} + ${jos.ell}`, color: pal.blue, tag: 'ring' },
+      { text: `n = ${n} = 2${supNum(jos.m)} + ${jos.ell}`, color: pal.blue, tag: 'ring' },
       { text: `Round 1 removes ${jos.rounds[0]?.deleted.length || 0} evens`, color: pal.red, size: 18.5, tag: 'round1' },
       {
-        text: jos.ell === 0 ? `Pointer resets to 1 every lap` : `After ${jos.ell} drops → 2^${jos.m} left`,
+        text: jos.ell === 0 ? `Pointer resets to 1 every lap` : `After ${jos.ell} drops → 2${supNum(jos.m)} left`,
         color: pal.gold,
         size: 17.5,
         tag: 'surv',

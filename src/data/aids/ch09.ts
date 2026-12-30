@@ -24,7 +24,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/bridge-9.1': {
     toyExample: {
-      title: 'Evaluate (15 / 31) in Four Moves',
+      title: 'Evaluate $\\left(\\frac{15}{31}\\right)$ in Four Moves',
       setup: 'Factor $15 = 3 \\cdot 5$ and flip each prime against $31 \\equiv 3 \\pmod{4}$:',
       math: [
         '\\left(\\frac{3}{31}\\right) = -\\left(\\frac{31}{3}\\right) = -\\left(\\frac{1}{3}\\right) = -1, \\qquad \\left(\\frac{5}{31}\\right) = +\\left(\\frac{31}{5}\\right) = \\left(\\frac{1}{5}\\right) = +1',
@@ -130,7 +130,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/thm-9.15': {
     toyExample: {
-      title: 'Flip (7 / 19) vs. (5 / 19)',
+      title: 'Flip $\\left(\\frac{7}{19}\\right)$ vs. $\\left(\\frac{5}{19}\\right)$',
       setup: 'Compare a pair with both primes congruent to $3 \\pmod{4}$ against a pair containing a prime congruent to $1 \\pmod{4}$:',
       math: [
         '\\left(\\frac{7}{19}\\right) = -\\left(\\frac{19}{7}\\right) = -\\left(\\frac{5}{7}\\right) = -\\left(\\frac{7}{5}\\right) = -\\left(\\frac{2}{5}\\right) = +1',
@@ -163,7 +163,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     whyItWorks:
       'Multiplying Legendre symbols across the prime factors of an odd integer $n$ preserves both supplements and the reciprocity sign rule, allowing flips of coprime odd integers without factoring intermediate numerators.',
     toyExample: {
-      title: 'Counterexample: (2 / 15) = +1 Yet 2 Is Not a Square mod 15',
+      title: 'Counterexample: $\\left(\\frac{2}{15}\\right) = +1$ Yet $2$ Is Not a Square mod $15$',
       setup: 'Multiply the Legendre symbols modulo $3$ and $5$:',
       math: ['\\left(\\frac{2}{15}\\right) = \\left(\\frac{2}{3}\\right)\\left(\\frac{2}{5}\\right) = (-1)(-1) = +1'],
       result: 'Two minus signs multiply to $+1$: a Jacobi symbol of $+1$ does not guarantee a square root modulo composite $n$, whereas a Jacobi symbol of $-1$ always proves no solution exists.',
@@ -307,7 +307,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     whyItWorks:
       'Multiplying $\\{1, \\dots, (p-1)/2\\}$ by $a$ scatters residues across $\\{1, \\dots, p - 1\\}$. Reflecting every upper-half residue $r > p/2$ via $p - r \\equiv -r \\pmod{p}$ maps the set bijectively back onto $\\{1, \\dots, (p-1)/2\\}$, trading each reflection for a factor of $-1$ in the product.',
     toyExample: {
-      title: 'Evaluate (3 / 11) via Gauss’s Lemma',
+      title: 'Evaluate $\\left(\\frac{3}{11}\\right)$ via Gauss’s Lemma',
       setup: 'Multiply $\\{1, 2, 3, 4, 5\\}$ by $3 \\bmod 11$ ($m = 5$, midpoint $5.5$):',
       math: ['3\\{1, 2, 3, 4, 5\\} \\bmod 11 = \\{3, 6, 9, 1, 4\\} \\implies \\text{two overshoots } \\{6, 9\\} > 5.5 \\implies \\left(\\frac{3}{11}\\right) = (-1)^2 = +1'],
       result: 'Reflecting $6 \\mapsto 11 - 6 = 5$ and $9 \\mapsto 11 - 9 = 2$ recovers $\\{1, 2, 3, 4, 5\\}$ with $n = 2$ sign flips.',
@@ -323,7 +323,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     whyItWorks:
       'Quadratic Reciprocity flips odd primes cleanly, so $-1$ and $2$ are the only two base factors that cannot be inverted by reciprocity and must be evaluated directly from $p \\bmod 4$ and $p \\bmod 8$.\n\nBoth laws depend solely on the parity of an elementary count in $\\{1, \\dots, (p-1)/2\\}$, letting you strip signs and factors of $2$ immediately during Legendre calculations.',
     toyExample: {
-      title: 'Evaluating (−1 / p) mod 4 and (2 / p) mod 8',
+      title: 'Evaluating $\\left(\\frac{-1}{p}\\right)$ mod $4$ and $\\left(\\frac{2}{p}\\right)$ mod $8$',
       setup: 'Check $p = 17 \\equiv 1 \\pmod{8}$ and $p = 19 \\equiv 3 \\pmod{8}$:',
       math: [
         'p = 17:\\; \\left(\\frac{-1}{17}\\right) = +1,\\; \\left(\\frac{2}{17}\\right) = +1 \\; (6^2 = 36 \\equiv 2)',
@@ -469,7 +469,7 @@ export const CH09_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '9/we-9.21': {
     toyExample: {
-      title: 'Checking Euler–Lucas on Euler’s Factor 641 | F₅',
+      title: 'Checking Euler–Lucas on Euler’s Factor $641 \\mid F_5$',
       setup: 'For $n = 5$, Euler–Lucas forces every prime divisor $q \\mid F_5 = 2^{32} + 1$ to satisfy $q \\equiv 1 \\pmod{128}$ (since $2^{5+2} = 128$):',
       math: [
         'F_5 = 4{,}294{,}967{,}297 = 641 \\cdot 6{,}700{,}417',

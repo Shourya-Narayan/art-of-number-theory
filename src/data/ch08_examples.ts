@@ -82,7 +82,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: 'v_3(O_n) = v_3\\!\\left(\\frac{1}{3^M}\\right) = -M < 0 \\implies O_n \\notin \\mathbb{Z}_{(3)} \\implies O_n \\notin \\mathbb{Z}',
-            reason: 'Apply the Unique Minimum Principle (Lem 8.4) and Def 8.1(d): every integer has $v_3 \\ge 0$, so $O_n$ is never an integer.',
+            reason: 'Apply the Unique Minimum Principle (Lem 8.4) and Def 8.1(d): every integer has $v_3 \\ge 0$, so $O_n$ is never an integer for any $n \\ge 2$.',
             highlight: true,
           },
         ],
@@ -253,7 +253,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\sum_{i=1}^\\infty \\left\\lfloor \\frac{mn}{p^i} \\right\\rfloor = \\sum_{i=1}^s \\left\\lfloor m \\cdot \\frac{n}{p^i} \\right\\rfloor + \\sum_{i=1}^\\infty \\left\\lfloor \\frac{m}{p^i} \\cdot \\frac{n}{p^s} \\right\\rfloor \\ge m\\sum_{i=1}^s \\left\\lfloor \\frac{n}{p^i} \\right\\rfloor + \\sum_{i=1}^\\infty \\left\\lfloor \\frac{m}{p^i} \\right\\rfloor \\left\\lfloor \\frac{n}{p^s} \\right\\rfloor',
-            reason: 'Shift the tail summation index by $s$ and use the inequality that the floor of a product of nonnegative reals is at least the product of their floors.',
+            reason: 'Shift the tail index by $s$ and use $\\lfloor xy \\rfloor \\ge \\lfloor x \\rfloor \\lfloor y \\rfloor$ for $x, y \\ge 0$ (since $\\lfloor x \\rfloor \\lfloor y \\rfloor$ is an integer $\\le xy$).',
           },
           {
             math: 'v_p((mn)!) \\ge m\\,v_p(n!) + \\left\\lfloor \\frac{n}{p^s} \\right\\rfloor v_p(m!) \\ge m\\,v_p(n!) + v_p(m!) \\quad (\\forall p) \\implies m!\\,(n!)^m \\mid (mn)!',
@@ -281,7 +281,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: 'v_p\\!\\binom{p^s}{p^{s-1}} = \\sum_{i=1}^s \\left(\\left\\lfloor \\frac{p^s}{p^i} \\right\\rfloor - \\left\\lfloor \\frac{p^{s-1}}{p^i} \\right\\rfloor - \\left\\lfloor \\frac{p^s - p^{s-1}}{p^i} \\right\\rfloor\\right)',
-            reason: 'Expand $v_p\\!\\binom{p^s}{p^{s-1}} = v_p((p^s)!) - v_p((p^{s-1})!) - v_p((p^s - p^{s-1})!)$ by Legendre’s formula (Thm 8.5).',
+            reason: 'Expand $v_p\\!\\binom{p^s}{p^{s-1}} = v_p((p^s)!) - v_p((p^{s-1})!) - v_p((p^s - p^{s-1})!)$ by Legendre’s formula (Thm 8.5); every level $i > s$ vanishes.',
           },
           {
             math: '1 \\le i \\le s - 1: \\; p^{s-i} - p^{s-1-i} - (p^{s-i} - p^{s-1-i}) = 0; \\qquad i = s: \\; 1 - 0 - 0 = 1',
@@ -449,7 +449,7 @@ export const CH08_EXAMPLE_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\text{Positions } e + 1 \\le i \\le k - 1: \\quad j_i + (p - 1 - j_i) + 1 = p \\quad (\\text{sum digit } 0,\\; \\text{carry } 1)',
-            reason: 'With incoming carry $1$, each remaining column up to $k - 1$ must sum to $p$ to output $0$, propagating the carry into position $k$.',
+            reason: 'With incoming carry $1$, each remaining column up to $k - 1$ sums to $p$ to output $0$, propagating the carry into position $k$ (where $0 + 0 + 1 = 1$ stops the cascade).',
           },
           {
             math: 'v_p\\!\\binom{p^k}{j} = \\#\\{e, e + 1, \\dots, k - 1\\} = k - e = k - v_p(j) \\ge 1',

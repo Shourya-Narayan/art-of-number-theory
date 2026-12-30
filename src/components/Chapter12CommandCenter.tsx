@@ -44,6 +44,7 @@ interface Chapter12CommandCenterProps {
   initialTab: CommandCenterTab;
   initialPyqFilter?: PyqFilterChip;
   splitMode?: boolean;
+  hasModeToggle?: boolean;
   learningSummaries?: Readonly<Record<ContentId, ItemLearningSummary>>;
   progressMap?: Readonly<Record<string, ManualProgressInput>>;
   onStartCustomSession?: (params: CreateCustomGuidedSessionParams) => void;
@@ -55,6 +56,7 @@ export const Chapter12CommandCenter = memo(function Chapter12CommandCenter({
   initialTab,
   initialPyqFilter = 'All',
   splitMode = false,
+  hasModeToggle = false,
   learningSummaries,
   progressMap,
   onStartCustomSession,
@@ -136,11 +138,18 @@ export const Chapter12CommandCenter = memo(function Chapter12CommandCenter({
   );
 
   return (
-    <section
-      id="chapter12CommandCenter"
-      className={`algebraic-viewport ${splitMode ? 'split-pane' : ''}`}
-      aria-label="Chapter 12 Exam Command Center"
-    >
+    <>
+      {!splitMode && (
+        <div
+          aria-hidden="true"
+          className={`algebraic-top-scrim ${hasModeToggle ? 'has-mode-toggle' : ''}`}
+        />
+      )}
+      <section
+        id="chapter12CommandCenter"
+        className={`algebraic-viewport ${splitMode ? 'split-pane' : ''} ${hasModeToggle ? 'has-mode-toggle' : ''}`}
+        aria-label="Chapter 12 Exam Command Center"
+      >
       <div className="space-y-3.5 pb-6">
         {/* Command Center Header & 5-Tab Bar */}
         <div className="sketch-card px-3.5 sm:px-4 py-3.5 space-y-3">
@@ -264,5 +273,6 @@ export const Chapter12CommandCenter = memo(function Chapter12CommandCenter({
         )}
       </div>
     </section>
+    </>
   );
 });

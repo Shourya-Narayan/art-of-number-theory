@@ -271,8 +271,12 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Dividing the integer divisibility by $d > 0$ yields an equivalent congruence with $\\gcd(a/d, m/d) = 1$ (Thm 1.8(b)).',
           },
           {
-            math: '\\frac{a}{d} x_1 + \\frac{m}{d} y_1 = 1 \\implies \\frac{a}{d} x_1 \\equiv 1 \\pmod{\\frac{m}{d}}; \\qquad x_0 = \\frac{b}{d} x_1 \\implies \\frac{a}{d} x_0 \\equiv \\frac{b}{d} \\pmod{\\frac{m}{d}}',
-            reason: 'Bézout’s Identity (Thm 1.7) supplies $x_1$ inverting $a/d$ modulo $m/d$; scaling by $b/d$ yields a solution $x_0 = (b/d)x_1$.',
+            math: '\\exists\\, x_1, y_1 \\in \\mathbb{Z}:\\; \\frac{a}{d} x_1 + \\frac{m}{d} y_1 = 1 \\implies \\frac{a}{d} x_1 \\equiv 1 \\pmod{\\frac{m}{d}}',
+            reason: 'Bézout’s Identity (Thm 1.7) supplies integers $x_1, y_1$ giving an inverse $x_1$ of $a/d$ modulo $m/d$.',
+          },
+          {
+            math: 'x_0 := \\frac{b}{d} x_1 \\implies \\frac{a}{d} x_0 \\equiv \\frac{b}{d} \\pmod{\\frac{m}{d}}',
+            reason: 'Scaling by the integer $b/d$ produces a solution $x_0$ modulo $m/d$.',
           },
           {
             math: '\\frac{a}{d} x \\equiv \\frac{a}{d} x_0 \\pmod{\\frac{m}{d}} \\xrightarrow{\\text{Thm 4.3}} x \\equiv x_0 \\pmod{\\frac{m}{d}}',
@@ -304,8 +308,8 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Dividing the divisibility by $m/d > 0$ shows two lifts agree modulo $m$ iff $k_1 \\equiv k_2 \\pmod{d}$.',
           },
           {
-            math: 'k \\in \\{0, 1, \\dots, d - 1\\} \\implies d \\text{ incongruent lifts mod } m \\quad (\\text{e.g. } 4x \\equiv 8 \\pmod{12} \\Rightarrow x \\equiv 2, 5, 8, 11)',
-            reason: 'Choosing one representative per class modulo $d$ exhausts all solutions modulo $m$ without repetition (unique when $d = 1$).',
+            math: 'k \\in \\{0, 1, \\dots, d - 1\\} \\implies x \\equiv x_0 + k\\frac{m}{d} \\pmod{m} \\quad (d \\text{ lifts})',
+            reason: 'Every $k \\in \\mathbb{Z}$ reduces uniquely modulo $d$ to $\\{0, \\dots, d - 1\\}$, exhausting all $d$ solutions modulo $m$ without repetition (e.g., $4x \\equiv 8 \\pmod{12} \\Rightarrow x \\equiv 2, 5, 8, 11$; unique when $d = 1$).',
             highlight: true,
           },
         ],
@@ -395,7 +399,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     liveModuleId: 'crt-grid',
     priority: 'essential',
     page: 143,
-    bookFigure: 'Fig 4.1 · Coordinate Isomorphism Z/15Z ≅ Z/5Z × Z/3Z & Orthogonal Idempotents',
+    bookFigure: 'Fig 4.1 · Coordinate Isomorphism ℤ/15ℤ ≅ ℤ/5ℤ × ℤ/3ℤ & Orthogonal Idempotents',
     statement:
       'Let $m_1, m_2, \\dots, m_r \\ge 1$ be pairwise coprime positive integers ($\\gcd(m_i, m_j) = 1$ for $i \\ne j$), and put $M = \\prod_{i=1}^{r} m_i$. For any integers $a_1, a_2, \\dots, a_r$, the simultaneous system $x \\equiv a_1 \\pmod{m_1},\\; x \\equiv a_2 \\pmod{m_2},\\; \\dots,\\; x \\equiv a_r \\pmod{m_r}$ has a unique solution modulo $M$. Explicitly, set $M_i = M/m_i$, choose $y_i \\in \\mathbb{Z}$ with $M_i y_i \\equiv 1 \\pmod{m_i}$, and define the orthogonal idempotents $e_i = M_i y_i$. Then $e_i \\equiv 1 \\pmod{m_i}$ and $e_i \\equiv 0 \\pmod{m_j}$ for $j \\ne i$, and $x \\equiv \\sum_{i=1}^{r} a_i e_i \\pmod{M}$. Equivalently, $\\Phi : \\mathbb{Z}/M\\mathbb{Z} \\to \\prod_{i=1}^{r} \\mathbb{Z}/m_i\\mathbb{Z}$ given by $\\Phi(x \\bmod M) = (x \\bmod m_1, \\dots, x \\bmod m_r)$ is a ring isomorphism.',
     keyIdea:
@@ -409,7 +413,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\Phi : \\mathbb{Z}/M\\mathbb{Z} \\longrightarrow \\prod_{i=1}^{r} \\mathbb{Z}/m_i\\mathbb{Z}, \\qquad \\Phi(x \\bmod M) = (x \\bmod m_1,\\; \\dots,\\; x \\bmod m_r)',
-            reason: 'Since each $m_i \\mid M$, changing $x$ by a multiple of $M$ preserves every $x \\bmod m_i$ (Thm 4.2(2)), making $\\Phi$ well-defined.',
+            reason: 'Since each $m_i$ divides $M = \\prod_{j=1}^r m_j$, changing $x$ by a multiple of $M$ preserves every $x \\bmod m_i$ (Thm 4.2(2)), making $\\Phi$ well-defined.',
           },
           {
             math: '\\Phi(x + x\') = \\Phi(x) + \\Phi(x\'), \\qquad \\Phi(x x\') = \\Phi(x)\\Phi(x\')',
@@ -437,8 +441,8 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Matching coordinates means every modulus $m_i$ divides the difference $x - x\'$.',
           },
           {
-            math: '\\gcd(m_i, m_j) = 1 \\; (i \\neq j) \\xrightarrow{\\text{Thm 1.8(c), Lem 1.16(a)}} M = \\prod_{i=1}^{r} m_i \\mid (x - x\') \\iff x \\equiv x\' \\pmod{M}',
-            reason: 'Inductively multiplying pairwise coprime divisors proves uniqueness modulo $M$ and injectivity of $\\Phi$.',
+            math: '\\gcd(m_i, m_j) = 1 \\; (i \\neq j) \\implies M = \\prod_{i=1}^{r} m_i \\mid (x - x\') \\iff x \\equiv x\' \\pmod{M}',
+            reason: 'Inductively multiplying pairwise coprime divisors (Thm 1.8(c), Lem 1.16(a)) proves uniqueness modulo $M$ and injectivity of $\\Phi$.',
             highlight: true,
           },
           {
@@ -467,7 +471,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\exists\\, y_i \\in \\mathbb{Z}:\\; M_i y_i \\equiv 1 \\pmod{m_i} \\; (\\text{Thm 4.5}), \\qquad e_i := M_i y_i',
-            reason: 'Inverting $M_i$ modulo $m_i$ keeps $m_j \\mid M_i \\mid e_i$ for all $j \\neq i$, so $\\Phi(e_i) = (0, \\dots, 1, \\dots, 0)$.',
+            reason: 'Inverting $M_i$ modulo $m_i$ keeps $m_j \\mid M_i \\mid e_i$ for all $j \\neq i$, so $\\Phi(e_i) = (0, \\dots, 1, \\dots, 0)$, $e_i^2 \\equiv e_i$, and $e_i e_j \\equiv 0 \\pmod{M}$ ($i \\neq j$).',
             highlight: true,
           },
           {
@@ -634,7 +638,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
           '\\forall\\, \\text{prime } p \\mid L:\\quad p^{e_i} \\parallel m_i,\\quad e := \\max_{1 \\le i \\le r} e_i \\implies p^e \\parallel L',
           'x \\equiv a_i \\pmod{m_i} \\iff \\forall\\, \\text{prime } p \\mid L,\\; x \\equiv a_i \\pmod{p^{e_i}}',
         ],
-        note: 'The case $L = 1$ (every $m_i = 1$) is trivial; otherwise, letting $p^{e_i}$ be the highest power of $p$ dividing $m_i$, Theorem 4.7 replaces each congruence $x \\equiv a_i \\pmod{m_i}$ by its equivalent list of pairwise coprime prime-power congruences.',
+        note: 'When $L = 1$, every $m_i = 1$ so $x = 0$ solves all congruences; otherwise, letting $p^{e_i}$ be the highest power of $p$ dividing $m_i$, Theorem 4.7 replaces each congruence $x \\equiv a_i \\pmod{m_i}$ by its equivalent list of pairwise coprime prime-power congruences.',
         isKeyManipulation: true,
         tag: 'split',
         chips: [
@@ -662,7 +666,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         steps: [
           {
             label: '1. Two-Congruence Base Case via Linear Congruence (Thm 4.5)',
-            whyMove: 'Parametrize the first congruence as $x = a_1 + m_1 t$ and substitute into the second; this collapses the pair into a single linear congruence in $t$ solved by Theorem 4.5.',
+            whyMove: 'For $r = 1$, uniqueness modulo $m_1$ holds at once; for $r = 2$, parametrize the first congruence as $x = a_1 + m_1 t$ and substitute into the second to collapse the pair into one linear congruence in $t$ solved by Theorem 4.5.',
             lines: [
               {
                 math: 'x \\equiv a_1 \\pmod{m_1} \\iff x = a_1 + m_1 t \\implies m_1 t \\equiv a_2 - a_1 \\pmod{m_2}',
@@ -786,8 +790,8 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         whyMove: 'Use Modular Cancellation (Thm 4.3) to test injectivity of $x \\mapsto ax \\bmod m$, and Lemma 1.16(a) to keep units inside the reduced residue system.',
         lines: [
           {
-            math: 'd = \\gcd(a, m) = 1 \\xrightarrow{\\text{Thm 4.3}} \\bigl(ar \\equiv ar\' \\pmod{m} \\iff r \\equiv r\' \\pmod{m} \\iff r = r\'\\bigr)',
-            reason: 'Coprime cancellation preserves pairwise incongruence for $r, r\' \\in S$, so $aS$ has $m$ distinct classes and is a CRS.',
+            math: 'd = \\gcd(a, m) = 1 \\implies \\bigl(ar \\equiv ar\' \\pmod{m} \\iff r \\equiv r\' \\pmod{m}\\bigr)',
+            reason: 'Coprime cancellation (Thm 4.3) keeps $r, r\' \\in S$ pairwise incongruent ($r \\equiv r\' \\Rightarrow r = r\'$), so $aS$ has $m$ distinct classes and is a CRS.',
             highlight: true,
           },
           {
@@ -816,8 +820,8 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Every output is divisible by $d$, missing all residues not divisible by $d$ (so $aS$ cannot be a CRS).',
           },
           {
-            math: 'r \\in \\{0, d, 2d, \\dots, (m/d - 1)d\\} \\implies d \\mid r \\xrightarrow{\\text{Thm 4.5}} ax \\equiv r \\pmod{m} \\text{ has } d \\text{ solutions in } S',
-            reason: 'Each of the $m/d$ multiples of $d$ receives $d$ preimages (e.g., $x \\mapsto 2x \\pmod{6}$ hits $\\{0, 2, 4\\}$ twice each).',
+            math: 'd \\mid r \\xrightarrow{\\text{Thm 4.5}} ax \\equiv r \\pmod{m} \\text{ has } d \\text{ solutions in } S',
+            reason: 'Each of the $m/d$ multiples $r \\in \\{0, d, 2d, \\dots, (m/d - 1)d\\}$ receives $d$ preimages (e.g., $x \\mapsto 2x \\pmod{6}$ hits $\\{0, 2, 4\\}$ twice each).',
             highlight: true,
           },
           {
@@ -1015,7 +1019,7 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
     interactiveBridge: 'concept-whiteboard',
     priority: 'essential',
     page: 147,
-    bookFigure: 'Fig 4.3 · Four-Pair Partition L1..L4 of (Z/3Z)^2 \\ {(0,0)}',
+    bookFigure: 'Fig 4.3 · Four-Pair Partition L₁..L₄ of (ℤ/3ℤ)² \\ {(0, 0)}',
     statement:
       'The following principles hold for every positive integer modulus: (1) Contiguous Prefix-Sum Principle: Given any $n$ integers $a_1, a_2, \\dots, a_n$, there exist indices $1 \\le i \\le j \\le n$ such that $n \\mid (a_i + a_{i+1} + \\dots + a_j)$. (2) State-Tuple Periodicity Principle: Let $k \\ge 1$ and let $(x_n)_{n \\ge 0}$ satisfy a $k$-th order recurrence $x_{n+k} \\equiv f(x_{n+k-1}, \\dots, x_n) \\pmod{m}$ for a well-defined map $f : (\\mathbb{Z}/m\\mathbb{Z})^k \\to \\mathbb{Z}/m\\mathbb{Z}$ (e.g., a polynomial in $\\mathbb{Z}[X_1, \\dots, X_k]$). Then $(x_n \\bmod m)_{n \\ge 0}$ is eventually periodic with period at most $m^k$. Moreover, if the state transition map $(z_0, \\dots, z_{k-1}) \\mapsto (z_1, \\dots, z_{k-1}, f)$ on $(\\mathbb{Z}/m\\mathbb{Z})^k$ is injective (e.g., linear recurrence $x_{n+k} \\equiv c_{k-1} x_{n+k-1} + \\dots + c_0 x_n \\pmod{m}$ with $\\gcd(c_0, m) = 1$), the sequence is purely periodic. (3) Zero-Sum Triples in $(\\mathbb{Z}/3\\mathbb{Z})^2$: Among any $9$ elements $\\mathbf{v}_1, \\dots, \\mathbf{v}_9 \\in (\\mathbb{Z}/3\\mathbb{Z})^2$ (with repetitions allowed), there exist three distinct indices $1 \\le i < j < k \\le 9$ such that $\\mathbf{v}_i + \\mathbf{v}_j + \\mathbf{v}_k \\equiv (0, 0) \\pmod{3}$.',
     keyIdea:
@@ -1242,8 +1246,8 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
             reason: 'Dividing the modulus and both sides by $p^k$ (Thm 4.3) exposes a linear congruence in $t \\pmod{p}$.',
           },
           {
-            math: 'p \\nmid P\'(r_k) \\xrightarrow{\\text{Thm 4.5}} t \\equiv -\\frac{P(r_k)}{p^k}\\,(P\'(r_k))^{-1} \\pmod{p} \\implies r_{k+1} \\equiv r_k - P(r_k)(P\'(r_k))^{-1} \\pmod{p^{k+1}}',
-            reason: 'Inverting $P\'(r_k)$ modulo $p$ fixes $t \\pmod{p}$ uniquely, producing Newton’s step modulo $p^{k+1}$.',
+            math: '\\begin{aligned} p \\nmid P\'(r_k) &\\xrightarrow{\\text{Thm 4.5}} t \\equiv -\\frac{P(r_k)}{p^k}\\,(P\'(r_k))^{-1} \\pmod{p} \\\\ &\\implies r_{k+1} \\equiv r_k - P(r_k)(P\'(r_k))^{-1} \\pmod{p^{k+1}} \\end{aligned}',
+            reason: 'Inverting $P\'(r_k)$ modulo $p$ fixes $t \\pmod{p}$ uniquely; since $p^k \\mid P(r_k)$, any inverse of $P\'(r_k)$ modulo $p$ determines Newton’s step modulo $p^{k+1}$.',
             highlight: true,
           },
           {
@@ -1291,13 +1295,13 @@ export const CH04_THEORY_ITEMS: ProofItemData[] = [
         whyMove: 'Compare one simple lift ($p = 7$) against one singular lift ($p = 2, j = 1$) to see why the $2j + 1$ step shift $3 + 4t$ succeeds where $3 + 8t$ fails.',
         lines: [
           {
-            math: 'P(x) = x^2 - 2,\\; p = 7:\\quad r_1 = 3,\\; P\'(3) = 6 \\equiv -1 \\pmod{7},\\; t_1 \\equiv -(7/7)(-1)^{-1} = 1 \\implies r_2 = 10',
-            reason: 'Next step: $P(10) = 98 = 2 \\cdot 49$, so $t_2 \\equiv -2(-1)^{-1} = 2$ and $r_3 = 10 + 2(49) = 108$ ($108^2 - 2 = 34 \\cdot 7^3$).',
+            math: '\\begin{aligned} P(x) = x^2 - 2,\\; p = 7 &:\\quad r_1 = 3,\\; P\'(3) = 6 \\equiv -1 \\pmod{7}, \\\\ t_1 \\equiv -(7/7)(-1)^{-1} = 1 &\\implies r_2 = 10,\\quad t_2 = 2 \\implies r_3 = 108 \\end{aligned}',
+            reason: 'Since $P(10) = 98 = 2 \\cdot 49$, $t_2 \\equiv -2(-1)^{-1} = 2$ gives $r_3 = 10 + 2(49) = 108$ ($108^2 - 2 = 34 \\cdot 7^3$).',
             highlight: true,
           },
           {
-            math: 'P(x) = x^2 - 1,\\; p = 2,\\; j = 1:\\quad r = 3 \\pmod{8},\\; P(3 + 4t) = 8 + 24t + 16t^2 \\equiv 8(1 + t) \\pmod{16}',
-            reason: 'Requires $t \\equiv 1 \\pmod{2}$, giving $s = 3 + 4 = 7 \\pmod{8}$, i.e., $7$ and $15 \\pmod{16}$ ($7^2 - 1 = 48$, $15^2 - 1 = 224$).',
+            math: '\\begin{aligned} P(x) = x^2 - 1,\\; p = 2,\\; j = 1 &:\\quad r = 3 \\pmod{8}, \\\\ P(3 + 4t) = 8 + 24t + 16t^2 &\\equiv 8(1 + t) \\pmod{16} \\end{aligned}',
+            reason: 'Here $j = v_2(2r) = 1$ requires $k \\ge 2j + 1 = 3$ and step size $2^{k-1} = 4$; $t \\equiv 1 \\pmod{2}$ gives $s = 3 + 4 = 7 \\pmod{8}$, i.e., $7$ and $15 \\pmod{16}$ ($7^2 - 1 = 48$, $15^2 - 1 = 224$).',
           },
         ],
         math: [

@@ -10,7 +10,6 @@ import { computeBalancedTernaryScale } from '../../engine/math/models/ch03';
 import {
   drawSummaryCard,
   handLabel,
-  roughArrow,
   roughRoundRect,
 } from '../../engine/roughEngine';
 import type { ProofModule, SummaryLine } from '../../types/proof';
@@ -33,13 +32,15 @@ function getActiveTrits(v: number, extra?: Record<string, number>): { idx: numbe
   return { idx, trits };
 }
 
+const fmtSigned = (n: number): string => (n < 0 ? `−${Math.abs(n)}` : `${n}`);
+
 export const balancedTernaryScaleProof: ProofModule = {
   id: 'balanced-ternary-scale',
   chapter: 3,
   badge: 'L3.4',
   title: 'Balanced Ternary 27-Weight Scale',
   stage: 'L3',
-  hint: 'Click any weight tile 3^i to cycle Right (−1) → Aside (0) → Left (+1), or load a preset',
+  hint: 'Click any weight tile 3ⁱ to cycle Right (−1) → Aside (0) → Left (+1), or load a preset',
   slider: {
     label: 'Trial Preset',
     min: 0,
@@ -49,7 +50,7 @@ export const balancedTernaryScaleProof: ProofModule = {
     formatValue: (v, extra) => {
       const { trits } = getActiveTrits(v, extra);
       const bt = computeBalancedTernaryScale(trits);
-      return `W = ${bt.readingW >= 0 ? `+${bt.readingW}` : bt.readingW}`;
+      return `W = ${bt.readingW >= 0 ? `+${bt.readingW}` : fmtSigned(bt.readingW)}`;
     },
   },
   steps: [
@@ -60,13 +61,13 @@ export const balancedTernaryScaleProof: ProofModule = {
         const { trits } = getActiveTrits(v, extra);
         const bt = computeBalancedTernaryScale(trits);
         return [
-          { text: `W = L − R = ${bt.readingW}`, tag: 'bt-sum', tone: 'blue' },
+          { text: `W = L − R = ${fmtSigned(bt.readingW)}`, tag: 'bt-sum', tone: 'blue' },
           { text: `εᵢ ∈ {−1, 0, +1}`, tag: 'bt-sum', tone: 'ink' },
         ];
       },
     },
     {
-      label: '2 · Shift +(3^k−1)/2 Unpacks',
+      label: '2 · Shift +(3ᵏ−1)/2 Unpacks',
       duration: 2600,
       chips: (v, extra) => {
         const { trits } = getActiveTrits(v, extra);
@@ -125,7 +126,7 @@ export const balancedTernaryScaleProof: ProofModule = {
       bottomPad: 8,
       sidePad: 16,
       maxW: 480,
-      maxH: 330,
+      maxH: 356,
     });
 
     // Band 1: Balance Scale Visual (Left Pan (+1), Fulcrum Aside (0), Right Pan (-1))
@@ -180,7 +181,7 @@ export const balancedTernaryScaleProof: ProofModule = {
     );
 
     // Band 2: Clickable Weight Decoder Strip (MSB 3^4 .. LSB 1)
-    const wtTop = panGrid.gy + panGrid.cellH + 18;
+    const wtTop = panGrid.gy + panGrid.cellH + 12;
     const wtH = Math.min(54, Math.max(42, stage.h * 0.2));
     const wtGrid = computeGridLayout(layout, 1, bt.weights.length, {
       topY: wtTop,
@@ -236,10 +237,10 @@ export const balancedTernaryScaleProof: ProofModule = {
     }
 
     // Band 3: Number Line showing Reading W in [-121, +121] and shifted base-3 sum
-    const nlY = wtGrid.gy + wtGrid.cellH + (stepIdx >= 1 ? 36 : 24);
+    const nlY = wtGrid.gy + wtGrid.cellH + (stepIdx >= 1 ? 52 : 30);
     const nlW = Math.min(stage.w - 32, 420);
     const nlX = layout.leftCx - nlW / 2;
-    const wSignStr = bt.readingW >= 0 ? `+${bt.readingW}` : `${bt.readingW}`;
+    const wSignStr = bt.readingW > 0 ? `+${bt.readingW}` : fmtSigned(bt.readingW);
     drawNumberLine(
       ctx,
       pal,
@@ -262,7 +263,7 @@ export const balancedTernaryScaleProof: ProofModule = {
         {
           id: 'bt-w-mark',
           value: bt.readingW,
-          label: stepIdx >= 1 ? `W=${wSignStr} → ${bt.shiftedSum}` : `W=${wSignStr}`,
+          label: stepIdx >= 1 ? `W = ${wSignStr} → ${bt.shiftedSum}` : `W = ${wSignStr}`,
           tone: bt.readingW > 0 ? 'green' : bt.readingW < 0 ? 'red' : 'blue',
           style: 'circle',
           radius: 6,
@@ -273,8 +274,8 @@ export const balancedTernaryScaleProof: ProofModule = {
     );
 
     // Band 4: Step-dependent insight (Step 1 decoding, Step 2/3 27-codeword vs Pigeonhole)
-    const botY = nlY + 26;
-    const botH = Math.max(46, Math.min(60, layout.safeBot - botY - 4));
+    const botY = nlY + 28;
+    const botH = Math.max(46, Math.min(58, layout.safeBot - botY - 4));
     const botW = Math.min(stage.w, 460);
     roughRoundRect(ctx, layout.leftCx - botW / 2, botY, botW, botH, 8, {
       fill: stepIdx >= 2 ? pal.greenSoft : pal.goldSoft,
@@ -287,14 +288,14 @@ export const balancedTernaryScaleProof: ProofModule = {
       const b3Msb = [...bt.base3Digits].reverse().join('');
       handLabel(
         ctx,
-        `Shift + (3⁵−1)/2:  ${bt.readingW} + ${bt.offset} = ${bt.shiftedSum} = (${b3Msb})₃`,
+        `Shift + (3⁵−1)/2:  ${fmtSigned(bt.readingW)} + ${bt.offset} = ${bt.shiftedSum} = (${b3Msb})₃`,
         layout.leftCx,
         botY + botH * 0.34,
         { size: 13.5, color: pal.ink }
       );
       handLabel(
         ctx,
-        `Subtract 1 per base-3 digit → uniquely decodes every pan placement simultaneously!`,
+        `Subtract 1 per base-3 digit → uniquely decodes every pan placement simultaneously`,
         layout.leftCx,
         botY + botH * 0.72,
         { size: 11.5, color: pal.gold }
@@ -309,22 +310,16 @@ export const balancedTernaryScaleProof: ProofModule = {
       );
       handLabel(
         ctx,
-        `Reading (W₁, W₂, W₃) maps every true power 3ⁱ directly back to its object!`,
+        `Reading (W₁, W₂, W₃) maps every true power 3ⁱ directly back to its object`,
         layout.leftCx,
         botY + botH * 0.72,
         { size: 12, color: pal.ink }
       );
     } else {
-      roughArrow(ctx, layout.leftCx - botW * 0.4, botY + botH * 0.5, layout.leftCx - botW * 0.36, botY + botH * 0.5, {
-        stroke: pal.violet,
-        lw: 2,
-        headSize: 6,
-        seed: 34800,
-      });
       handLabel(
         ctx,
-        `Why 2 weighings fail: Round 1 leaves ≥ ⌈27/3⌉ = 9; Round 2 leaves ≥ ⌈9/3⌉ = 3 tied!`,
-        layout.leftCx + 4,
+        `Why 2 weighings fail: Round 1 leaves ≥ ⌈27/3⌉ = 9; Round 2 leaves ≥ ⌈9/3⌉ = 3 tied`,
+        layout.leftCx,
         botY + botH * 0.34,
         { size: 12, color: pal.violet }
       );
@@ -339,9 +334,9 @@ export const balancedTernaryScaleProof: ProofModule = {
 
     const b3Str = [...bt.base3Digits].reverse().join('');
     const summary: SummaryLine[] = [
-      { text: `Scale reading W = ${bt.readingW}`, color: pal.blue, tag: 'bt-sum' },
+      { text: `Scale reading W = ${fmtSigned(bt.readingW)}`, color: pal.blue, tag: 'bt-sum' },
       { text: `Shift + ${bt.offset} = ${bt.shiftedSum} = (${b3Str})₃`, color: pal.gold, size: 16, tag: 'bt-dec', highlight: stepIdx === 1 ? pal.gold : undefined },
-      { text: `dᵢ − 1 recovers ε ∈ {−1, 0, +1}^k`, color: pal.ink, size: 15.5, divider: true, tag: 'bt-dec' },
+      { text: `dᵢ − 1 recovers ε ∈ {−1, 0, +1}ᵏ`, color: pal.ink, size: 15.5, divider: true, tag: 'bt-dec' },
       { text: `27 weights: 3 weighings → 3³ codes`, color: pal.green, size: 16.5, tag: 'bt-up', highlight: stepIdx === 2 ? pal.green : undefined },
       { text: `2 weighings ⇒ ≥ ⌈27/9⌉ = 3 tied`, color: pal.violet, size: 16, tag: 'bt-low' },
       { text: `Minimum weighings = 3  ✓`, color: pal.green, size: 18, divider: true, tag: 'bt-low', highlight: stepIdx === 3 ? pal.green : undefined },

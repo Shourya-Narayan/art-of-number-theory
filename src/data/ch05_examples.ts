@@ -28,7 +28,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '42 = 2 \\cdot 3 \\cdot 7, \\qquad \\gcd(2, 3) = \\gcd(2, 7) = \\gcd(3, 7) = 1',
-            reason: 'Factor $42$ into pairwise coprime prime moduli so CRT (Thm 4.7) applies cleanly.',
+            reason: 'Factor $42$ into pairwise coprime prime moduli so CRT (Theorem 4.7) applies cleanly.',
           },
           {
             math: '42 \\mid (n^7 - n) \\iff 2 \\mid (n^7 - n),\\; 3 \\mid (n^7 - n),\\; \\text{and } 7 \\mid (n^7 - n)',
@@ -48,11 +48,11 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'n^7 \\equiv n \\pmod{7}',
-            reason: 'Apply the unconditional form of Fermat’s Little Theorem (Thm 5.1(b)) directly at $p = 7$.',
+            reason: 'Apply the unconditional form of Fermat’s Little Theorem (Theorem 5.1(b)) directly at $p = 7$ (for every integer $n$, whether or not $7 \\mid n$).',
           },
           {
             math: 'n^3 \\equiv n \\pmod{3} \\implies n^7 = (n^3)^2 \\cdot n \\equiv n^2 \\cdot n = n^3 \\pmod{3}',
-            reason: 'Apply Thm 5.1(b) at $p = 3$ and replace each $n^3$ factor by $n$ modulo $3$.',
+            reason: 'Apply Theorem 5.1(b) at $p = 3$ (whether or not $3 \\mid n$) and replace each $n^3$ factor by $n$ modulo $3$.',
           },
           {
             math: 'n^7 \\equiv n^3 \\equiv n \\pmod{3} \\implies 7 \\mid (n^7 - n) \\text{ and } 3 \\mid (n^7 - n)',
@@ -77,11 +77,11 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'n^2 \\equiv n \\pmod{2} \\implies n^7 \\equiv n \\pmod{2}',
-            reason: 'Raising $n$ to any positive power preserves parity (Thm 5.1(b) at $p = 2$).',
+            reason: 'Raising $n$ to any positive power preserves parity (Theorem 5.1(b) at $p = 2$).',
           },
           {
             math: '2 \\mid (n^7 - n),\\; 3 \\mid (n^7 - n),\\; 7 \\mid (n^7 - n) \\implies 42 \\mid (n^7 - n)',
-            reason: 'Since $2, 3,$ and $7$ are pairwise coprime, CRT (Thm 4.7) merges all three divisibilities.',
+            reason: 'Since $2, 3,$ and $7$ are pairwise coprime, CRT (Theorem 4.7) merges all three divisibilities.',
             highlight: true,
           },
         ],
@@ -211,7 +211,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     liveModuleId: 'euler-power-tower',
     priority: 'essential',
     page: 190,
-    bookFigure: 'Fig 5.5 · Euler Power-Tower Cascade Modulo 100 for 7^(7^7)',
+    bookFigure: 'Fig 5.5 · Euler Power-Tower Cascade Modulo 100 for 7↑(7⁷)',
     statement: 'Find the last two digits of $7^{7^7}$.',
     hint:
       'Working modulo $100$, verify $\\gcd(7, 100) = 1$ and compute the first few powers of $7$ modulo $100$ before jumping straight to $\\varphi(100) = 40$. Spot a tiny exponent $k$ with $7^k \\equiv 1 \\pmod{100}$, then reduce $7^7 \\bmod k$.',
@@ -225,11 +225,11 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\gcd(7, 100) = 1, \\qquad \\varphi(100) = \\varphi(4)\\varphi(25) = 2 \\cdot 20 = 40',
-            reason: 'Confirm coprimality with $100 = 2^2 \\cdot 5^2$ and compute $\\varphi(100)$ by Thm 5.8 so Thm 5.10 applies.',
+            reason: 'Confirm coprimality with $100 = 2^2 \\cdot 5^2$ and compute $\\varphi(100)$ by Theorem 5.8 so Euler’s Theorem (Theorem 5.10) applies.',
           },
           {
             math: '7^2 = 49, \\qquad 7^4 = 49^2 = 2401 = 24 \\cdot 100 + 1 \\equiv 1 \\pmod{100}',
-            reason: 'Squaring $7^2 = 49$ reveals the small period $4 \\mid 40$, cutting the exponent work tenfold.',
+            reason: 'Squaring $7^2 = 49$ reveals the small period $4 \\mid 40$, reducing the whole problem to finding $7^7 \\bmod 4$.',
             highlight: true,
           },
         ],
@@ -358,7 +358,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '(p - 1)! \\equiv -1 \\pmod{p}',
-            reason: 'Apply Wilson’s Theorem (Thm 5.4) to the prime modulus $p$.',
+            reason: 'Apply Wilson’s Theorem (Theorem 5.4) to the prime modulus $p$.',
           },
           {
             math: '(-1)^{(p-1)/2}\\bigl(1^2 \\cdot 3^2 \\cdots (p - 2)^2\\bigr) \\equiv -1 \\pmod{p}',
@@ -504,11 +504,11 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\gcd(m, n) = 1 \\implies m^{\\varphi(n)} \\equiv 1 \\pmod{n}',
-            reason: 'Apply Euler’s Theorem (Thm 5.10) with base $m$ and modulus $n$.',
+            reason: 'Apply Euler’s Theorem (Theorem 5.10) with base $m$ and modulus $n$.',
           },
           {
             math: '\\gcd(n, m) = 1 \\implies n^{\\varphi(m)} \\equiv 1 \\pmod{m}',
-            reason: 'Apply Thm 5.10 symmetrically with base $n$ and modulus $m$.',
+            reason: 'Apply Theorem 5.10 symmetrically with base $n$ and modulus $m$.',
             highlight: true,
           },
         ],
@@ -614,7 +614,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\gcd(6, 25) = 1, \\qquad \\varphi(25) = 25 - 5 = 20 \\implies 6^{20} \\equiv 1 \\pmod{25}',
-            reason: 'Compute $\\varphi(5^2) = 20$ via Lem 5.7 and apply Euler’s Theorem (Thm 5.10).',
+            reason: 'Compute $\\varphi(5^2) = 20$ via Lemma 5.7 and apply Euler’s Theorem (Theorem 5.10).',
           },
           {
             math: '2025 = 101 \\cdot 20 + 5 \\implies 6^{2025} = (6^{20})^{101} \\cdot 6^5 \\equiv 6^5 \\pmod{25}',
@@ -657,7 +657,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     altSolutions: [
       {
         title: 'Universal Shifted Reduction (Lemma 5.15)',
-        summary: 'Apply a^k ≡ a^(φ(n) + (k mod φ(n))) (mod n) directly modulo 100 and use 76² ≡ 76 (mod 100).',
+        summary: 'Apply $a^k \\equiv a^{\\varphi(n) + (k \\bmod \\varphi(n))} \\pmod{n}$ directly modulo $100$ and use $76^2 \\equiv 76 \\pmod{100}$.',
         steps: [
           {
             label: '1. Shift the exponent by +φ(100) = +40 via Lemma 5.15',
@@ -847,7 +847,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: 'p \\mid n \\mid (2^n - 1) \\implies 2^n \\equiv 1 \\pmod{p}, \\qquad \\gcd(2, p) = 1 \\implies 2^{p-1} \\equiv 1 \\pmod{p}',
-            reason: 'Combine the divisibility hypothesis with Fermat’s Little Theorem (Thm 5.1(a)) modulo $p$.',
+            reason: 'Combine the divisibility hypothesis with Fermat’s Little Theorem (Theorem 5.1(a)) modulo $p$.',
             highlight: true,
           },
         ],
@@ -866,7 +866,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'd := \\gcd(n, p - 1) = nx - (p - 1)y \\qquad (x, y \\in \\mathbb{Z}_{>0})',
-            reason: 'Shift any Bézout pair (Thm 1.7) by adding a large enough multiple of $(p - 1, n)$ to $(x, y)$ so $x > 0$ and $y > 0$.',
+            reason: 'Shift any Bézout pair (Theorem 1.7) by adding a large enough multiple of $(p - 1, n)$ to $(x, y)$ so $x > 0$ and $y > 0$.',
           },
           {
             math: '2^d \\cdot (2^{p-1})^y = 2^{d + (p - 1)y} = 2^{nx} = (2^n)^x',
@@ -911,7 +911,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     ],
     altSolutions: [
       {
-        title: "Alt: Multiplicative Order Lock on ord_p(2) (Chapter 9 Preview)",
+        title: "Alt: Multiplicative Order Lock on ordₚ(2) (Chapter 9 Preview)",
         summary: "Instead of running Bézout on $n$ and $p - 1$, let $d = \\operatorname{ord}_p(2)$ divide both $n$ and $p - 1$ so any prime factor $q \\mid d$ contradicts the minimality of $p$.",
         steps: [
           {
@@ -1238,7 +1238,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '7 \\mid n\\; (13 \\nmid n): \\quad \\varphi(n/7) = \\frac{12}{6} = 2 \\implies \\frac{n}{7} \\in \\{3, 4, 6\\} \\implies n \\in \\{21, 28, 42\\}',
-            reason: 'Since $7^2 \\nmid n$, solving $\\varphi(n/7) = 2$ gives $n/7 \\in \\{3, 4, 6\\}$, all coprime to $7$.',
+            reason: 'Since $7^2 \\nmid n$, solving $\\varphi(n/7) = 2$ (odd primes need $(p - 1) \\mid 2 \\implies p = 3$, and $\\varphi(2^a) \\le 2 \\implies a \\le 2$) gives $n/7 \\in \\{3, 4, 6\\}$, all coprime to $7$.',
           },
           {
             math: '5 \\mid n\\; (7, 13 \\nmid n): \\quad \\varphi(n/5) = \\frac{12}{4} = 3 \\quad (\\text{no solution})',
@@ -1322,7 +1322,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: 'n_0 = 0 < 1 = m_0 \\implies \\binom{n_0}{m_0} = \\binom{0}{1} = 0 \\implies \\binom{2024}{1387} \\equiv 0 \\pmod{2}',
-            reason: 'By Lucas’s Theorem (Thm 5.13) at $p = 2$, the units-bit mismatch forces divisibility by $2$.',
+            reason: 'By Lucas’s Theorem (Theorem 5.13) at $p = 2$, the units-bit mismatch forces divisibility by $2$.',
             highlight: true,
           },
         ],
@@ -1349,7 +1349,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\binom{2024}{1387} \\equiv \\binom{3}{2}\\binom{1}{1}\\binom{0}{0}\\binom{4}{2}\\binom{4}{2} = 3 \\cdot 1 \\cdot 1 \\cdot 6 \\cdot 6 = 108 \\equiv 3 \\pmod{5}',
-            reason: 'Apply Lucas’s Theorem (Thm 5.13) digit by digit modulo $5$ and reduce $108 \\equiv 3 \\pmod{5}$.',
+            reason: 'Apply Lucas’s Theorem (Theorem 5.13) digit by digit modulo $5$ and reduce $108 \\equiv 3 \\pmod{5}$.',
             highlight: true,
           },
         ],
@@ -1418,7 +1418,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '2821 = 7 \\cdot 13 \\cdot 31: \\quad 2821 - 1 = 2820 = 6 \\cdot 470 = 12 \\cdot 235 = 30 \\cdot 94',
-            reason: 'Square-free product of three distinct primes with $6, 12, 30 \\mid 2820$; by Thm 5.3 all three are Carmichael.',
+            reason: 'Square-free product of three distinct primes with $6, 12, 30 \\mid 2820$; by Theorem 5.3 all three are Carmichael.',
             highlight: true,
           },
         ],
@@ -1438,7 +1438,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'n = 3p \\text{ Carmichael} \\implies (p - 1) \\mid (3p - 1)',
-            reason: 'Apply Korselt’s divisibility condition (Thm 5.3) at the prime factor $p$.',
+            reason: 'Apply Korselt’s divisibility condition (Theorem 5.3) at the prime factor $p$.',
           },
           {
             math: '3p - 1 = 3(p - 1) + 2 \\implies (p - 1) \\mid 2',
@@ -1465,7 +1465,7 @@ export const CH05_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: 'p = 3 \\implies 3p = 9 = 3^2 \\quad (\\text{not square-free, and } 2^8 \\equiv 4 \\not\\equiv 1 \\pmod{9})',
-            reason: 'Square-freeness in Thm 5.3 fails at $n = 9$, ruling out every integer of the form $3p$.',
+            reason: 'Square-freeness in Theorem 5.3 fails at $n = 9$, ruling out every integer of the form $3p$.',
             highlight: true,
           },
         ],

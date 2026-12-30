@@ -182,11 +182,11 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'B := \\sum_{i \\neq i_0} a_i, \\qquad \\mu := \\min_{i \\neq i_0} v_p(a_i) > v_p(a_{i_0})',
-            reason: 'The strict uniqueness hypothesis ensures every term inside $B$ has valuation at least $\\mu > v_p(a_{i_0})$ (with $m = 1$ immediate).',
+            reason: 'For $m = 1$ the statement holds directly; for $m \\ge 2$, strict uniqueness ensures every term inside $B$ has valuation at least $\\mu > v_p(a_{i_0})$.',
           },
           {
             math: 'v_p(B) = v_p\\!\\left(\\sum_{i \\neq i_0} a_i\\right) \\ge \\min_{i \\neq i_0} v_p(a_i) = \\mu > v_p(a_{i_0})',
-            reason: 'Applying Theorem 8.3 inductively across the $m - 1$ summands shows $v_p(B)$ cannot fall below $\\mu$, even if cancellation makes $B = 0$ ($v_p(0) = +\\infty$).',
+            reason: 'Applying Thm 8.3 inductively across the $m - 1$ summands shows $v_p(B)$ cannot fall below $\\mu$, even if cancellation makes $B = 0$ ($v_p(0) = +\\infty$).',
             highlight: true,
           },
         ],
@@ -319,7 +319,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'v_p(n!) = \\sum_{k=1}^{m} \\sum_{i=k}^{m} d_i p^{i-k} = \\sum_{i=1}^{m} d_i \\sum_{k=1}^{i} p^{i-k} = \\sum_{i=0}^{m} d_i \\frac{p^i - 1}{p - 1} = \\frac{n - S_p(n)}{p - 1}',
-            reason: 'Swapping $1 \\le k \\le i \\le m$ and summing $1 + p + \\dots + p^{i-1} = (p^i - 1)/(p - 1)$ yields Legendre’s base-$p$ digit-sum formula.',
+            reason: 'Swapping $1 \\le k \\le i \\le m$, summing $1 + p + \\dots + p^{i-1} = (p^i - 1)/(p - 1)$, and including the zero term $i = 0$ yields Legendre’s base-$p$ digit-sum formula.',
             highlight: true,
           },
         ],
@@ -459,7 +459,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'm_i + n_i + c_{i-1} = s_i + p\\,c_i \\qquad (i \\ge 0,\\; 0 \\le s_i \\le p - 1,\\; c_{-1} = 0)',
-            reason: 'Pad base-$p$ expansions with leading $0$ digits; once $p^i > m + n$, we have $m_i = n_i = s_i = c_i = 0$.',
+            reason: 'Pad the base-$p$ digits $m_i, n_i, s_i \\in \\{0, \\dots, p - 1\\}$ with leading $0$s; once $p^i > m + n$, we have $m_i = n_i = s_i = c_{i-1} = c_i = 0$, leaving finitely many nonzero terms.',
           },
           {
             math: 'm_i + n_i + c_{i-1} \\le (p - 1) + (p - 1) + 1 = 2p - 1 < 2p \\implies c_i \\in \\{0, 1\\}',
@@ -517,7 +517,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
             chips: [{ text: '$t_k \\in \\{0, 1\\}$ at every level $k$', tone: 'blue', tag: 'kum-alt-sum' }],
           },
           {
-            label: '2. Divide m and n by p^k to isolate the remainder sum',
+            label: '2. Divide m and n by pᵏ to isolate the remainder sum',
             whyMove: 'Reduce $m$ and $n$ modulo $p^k$ via the Division Algorithm so the quotients cancel identically and $t_k$ detects whether the $k$-digit remainders overflow $p^k$.',
             lines: [
               {
@@ -540,7 +540,7 @@ export const CH08_THEORY_ITEMS: ProofItemData[] = [
             chips: [{ text: '$t_k = 1 \\iff r_1 + r_2 \\ge p^k$', tone: 'gold', tag: 'kum-alt-rem' }],
           },
           {
-            label: '3. Identify r₁ + r₂ ≥ p^k with a carry into column k',
+            label: '3. Identify r₁ + r₂ ≥ pᵏ with a carry into column k',
             whyMove: 'Interpret $r_1$ and $r_2$ as the lowest $k$ base-$p$ digits of $m$ and $n$ so overflow $r_1 + r_2 \\ge p^k$ matches carry $c_{k-1} = 1$ column by column.',
             lines: [
               {

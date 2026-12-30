@@ -56,7 +56,6 @@ export const totientBucketsProof: ProofModule = {
         const bk = computeTotientBuckets(n);
         return [
           { text: `∑ φ(d) = ${bk.buckets.map((b) => b.phiD).join('+')} = ${n}`, tag: 'sum', tone: 'green' },
-          { text: `□`, tone: 'green' },
         ];
       },
     },
@@ -82,7 +81,7 @@ export const totientBucketsProof: ProofModule = {
         },
       })),
       registerRegion,
-      { pillW: 62, gap: 7, fontSize: 13, seedBase: 32010 }
+      { y: layout.safeTop + 14, pillW: 62, gap: 7, fontSize: 13, seedBase: 32010 }
     );
 
     const bCount = bk.buckets.length;
@@ -139,6 +138,7 @@ export const totientBucketsProof: ProofModule = {
       sidePad: 12,
       gapX: 8,
       maxCellW: 530 / bCount,
+      maxCellH: 245,
       minCellH: 100,
     });
     const bTop = bucketGrid.gy;
@@ -190,7 +190,7 @@ export const totientBucketsProof: ProofModule = {
     if (stepIdx >= 2) {
       handLabel(
         ctx,
-        `∑_{d|${n}} φ(d) = ${bk.buckets.map((b) => b.phiD).join(' + ')} = ${bk.sumPhiD} ✓`,
+        `∑ φ(d) = ${bk.buckets.map((b) => b.phiD).join(' + ')} = ${bk.sumPhiD} ✓  (d | ${n})`,
         layout.leftCx,
         Math.min(layout.safeBot - 14, bTop + maxBHeight + 22),
         { size: 16, color: pal.green, halo: pal.halo, alpha: prog }
@@ -200,7 +200,7 @@ export const totientBucketsProof: ProofModule = {
     const focusBucket = selB >= 0 ? bk.buckets[selB] : bk.buckets[bCount - 1];
     const summary: SummaryLine[] = [
       { text: `Partition {1/${n}, …, ${n}/${n}} (${n} total)`, color: pal.blue, tag: 'raw' },
-      { text: `Reduced buckets: d ∈ {${bk.buckets.map((b) => b.d).join(',')}}`, color: pal.violet, size: 17, divider: true, tag: 'buckets' },
+      { text: `Reduced buckets: d ∈ {${bk.buckets.map((b) => b.d).join(', ')}}`, color: pal.violet, size: 17, divider: true, tag: 'buckets' },
       {
         text: `Bucket d=${focusBucket.d} (g=${focusBucket.g}): {${focusBucket.fractions.map((f) => `${f.num}/${f.den}`).join(', ')}}`,
         color: pal.gold,

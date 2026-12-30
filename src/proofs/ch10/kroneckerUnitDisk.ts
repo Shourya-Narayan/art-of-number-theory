@@ -39,12 +39,14 @@ function cPow(z: ComplexPt, k: number): ComplexPt {
 }
 
 const SUBS = '₀₁₂₃₄₅₆₇₈₉';
+const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const sub = (n: number) => String(n).replace(/\d/g, (d) => SUBS[Number(d)]);
+const sup = (n: number) => String(n).replace(/\d/g, (d) => SUPS[Number(d)]);
 
 const K_CASES: readonly KroneckerCase[] = [
   {
     pill: 'ζ₅ (Φ₅)',
-    name: 'α = e^(2πi/5)',
+    name: 'α = exp(2πi/5)',
     minPoly: 'X⁴ + X³ + X² + X + 1',
     deg: 4,
     isAlgInt: true,
@@ -82,7 +84,7 @@ const K_CASES: readonly KroneckerCase[] = [
       { re: Math.SQRT2 - 1, im: 0 },
       { re: -Math.SQRT2 - 1, im: 0 },
     ],
-    boxBoundText: '|α₂| = 2.414 > 1 ⇒ escapes disk!',
+    boxBoundText: '|α₂| = 2.414 > 1 ⇒ escapes disk',
   },
   {
     pill: '(3+4i)/5 FAIL',
@@ -96,7 +98,7 @@ const K_CASES: readonly KroneckerCase[] = [
       { re: 0.6, im: 0.8 },
       { re: 0.6, im: -0.8 },
     ],
-    boxBoundText: 'Pₖ ∉ ℤ[X]: denom 5ᵏ grows forever!',
+    boxBoundText: 'Pₖ ∉ ℤ[X]: denom 5ᵏ grows forever',
   },
 ];
 
@@ -113,7 +115,10 @@ export const kroneckerUnitDiskProof: ProofModule = {
     max: 6,
     step: 1,
     defaultValue: 2,
-    formatValue: (v) => `Power k = ${Math.round(v)} · P${sub(Math.round(v))}(X) = ∏(X − αᵢ^${Math.round(v)})`,
+    formatValue: (v) => {
+      const k = Math.round(v);
+      return `Power k = ${k} · P${sub(k)}(X) = ∏(X − αᵢ${sup(k)})`;
+    },
   },
   defaultExtra: { caseIdx: 0 },
   steps: [
@@ -135,9 +140,9 @@ export const kroneckerUnitDiskProof: ProofModule = {
         const c = K_CASES[clamp(Math.round(st.caseIdx ?? 0), 0, K_CASES.length - 1)];
         const k = clamp(Math.round(param), 1, 6);
         return [
-          { text: `P${sub(k)}(X) = ∏(X − αᵢ^${k})`, tag: 'thm-10.25-pk', tone: 'violet' },
+          { text: `P${sub(k)}(X) = ∏(X − αᵢ${sup(k)})`, tag: 'thm-10.25-pk', tone: 'violet' },
           {
-            text: c.isAlgInt ? 'Symmetry ⇒ Pₖ ∈ ℤ[X]' : 'Non-integral ⇒ Pₖ ∉ ℤ[X]!',
+            text: c.isAlgInt ? 'Symmetry ⇒ Pₖ ∈ ℤ[X]' : 'Non-integral ⇒ Pₖ ∉ ℤ[X]',
             tag: 'thm-10.25-pk',
             tone: c.isAlgInt ? 'green' : 'red',
           },
@@ -166,7 +171,7 @@ export const kroneckerUnitDiskProof: ProofModule = {
         const c = K_CASES[clamp(Math.round(st.caseIdx ?? 0), 0, K_CASES.length - 1)];
         return c.period
           ? [
-              { text: `Finite pool ⇒ α^${c.period + 1} = α¹ ⇒ α^${c.period} = 1`, tag: 'thm-10.25-pigeon', tone: 'gold' },
+              { text: `Finite pool ⇒ α${sup(c.period + 1)} = α¹ ⇒ α${sup(c.period)} = 1`, tag: 'thm-10.25-pigeon', tone: 'gold' },
               { text: `Root of unity · □`, tag: 'thm-10.25-pigeon', tone: 'green' },
             ]
           : [
@@ -254,7 +259,7 @@ export const kroneckerUnitDiskProof: ProofModule = {
 
       dotPoint(ctx, zx, zy, 5.5, escapedBase ? pal.red : pal.blue, pal.bg, 1.8);
       if (i < 2 || c.conjugates.length <= 4) {
-        handLabel(ctx, `α${i + 1}`, zx + (z.re >= 0 ? 12 : -12), zy - 10, {
+        handLabel(ctx, `α${sub(i + 1)}`, zx + (z.re >= 0 ? 12 : -12), zy - 10, {
           size: 11,
           color: escapedBase ? pal.red : pal.blue,
           halo: pal.halo,
@@ -283,7 +288,11 @@ export const kroneckerUnitDiskProof: ProofModule = {
           seed: 102650 + i * 19,
         });
         if (i === 0) {
-          handLabel(ctx, `α₁^${kPow}`, ex + 14, ey + 11, {
+          const side = ex >= cx ? 1 : -1;
+          const nearReturnOne = Boolean(c.period && kPow >= c.period && Math.abs(ey - cy) < 12 && ex > cx);
+          const lx = clamp(ex + side * 24, stage.x + 22, stage.right - 22);
+          const ly = ey + (nearReturnOne ? -16 : 16);
+          handLabel(ctx, `α₁${sup(kPow)}`, lx, ly, {
             size: 12,
             color: escapedPow ? pal.red : pal.gold,
             halo: pal.halo,
@@ -301,7 +310,7 @@ export const kroneckerUnitDiskProof: ProofModule = {
         lw: 2.6,
         seed: 102710,
       });
-      handLabel(ctx, `1 = α^${c.period}`, ox + 28, oy + 14, {
+      handLabel(ctx, `1 = α${sup(c.period)}`, ox + 28, oy + 14, {
         size: 12,
         color: pal.green,
         halo: pal.halo,
@@ -321,10 +330,10 @@ export const kroneckerUnitDiskProof: ProofModule = {
     handLabel(
       ctx,
       valid
-        ? `Power k = ${kPow}: all ${c.deg} powers αᵢ^${kPow} stay on |z| = 1 ⇒ P${sub(kPow)}(X) ∈ ℤ[X] inside finite box`
+        ? `Power k = ${kPow}: all ${c.deg} powers αᵢ${sup(kPow)} stay on |z| = 1 ⇒ P${sub(kPow)}(X) ∈ ℤ[X] inside finite box`
         : !c.allInDisk
-        ? `Conjugate α₂ = −1 − √2 has |α₂| ≈ 2.414 > 1 ⇒ α₂^${kPow} shoots outside |z| ≤ 1!`
-        : `On |z| = 1, YET m(X) has denominator 5 ⇒ P${sub(kPow)}(X) has denominator 5^${kPow} (not in ℤ[X])!`,
+        ? `Conjugate α₂ = −1 − √2 has |α₂| ≈ 2.414 > 1 ⇒ α₂${sup(kPow)} shoots outside |z| ≤ 1`
+        : `On |z| = 1, yet m(X) has denominator 5 ⇒ P${sub(kPow)}(X) has denominator 5${sup(kPow)} (not in ℤ[X])`,
       layout.leftCx,
       boxY + 24,
       { size: 12, color: valid ? pal.green : pal.red }
@@ -332,8 +341,8 @@ export const kroneckerUnitDiskProof: ProofModule = {
     handLabel(
       ctx,
       valid
-        ? `Pigeonhole forces αᵐ = αⁿ ⇒ α^${c.period} = 1 (slide k up to ${c.period} to watch the return to 1)`
-        : `Both hypotheses (α ∈ ℤ̄ AND every |αᵢ| ≤ 1) are strictly required for Kronecker!`,
+        ? `Pigeonhole forces αᵐ = αⁿ ⇒ α${sup(c.period!)} = 1 (slide k up to ${c.period} to watch the return to 1)`
+        : `Both hypotheses (α ∈ ℤ̄ and every |αᵢ| ≤ 1) are strictly required for Kronecker`,
       layout.leftCx,
       boxY + 48,
       { size: 12, color: pal.muted }
@@ -343,7 +352,7 @@ export const kroneckerUnitDiskProof: ProofModule = {
       { text: `${c.name}`, color: pal.blue, size: 16, tag: 'thm-10.25-conj' },
       { text: `m(X): ${c.minPoly}`, color: pal.ink, size: 14, tag: 'thm-10.25-conj' },
       {
-        text: c.isAlgInt ? `P${sub(kPow)}(X) ∈ ℤ[X] (symmetric)` : `P${sub(kPow)}(X) ∉ ℤ[X] (denom 5^${kPow})`,
+        text: c.isAlgInt ? `P${sub(kPow)}(X) ∈ ℤ[X] (symmetric)` : `P${sub(kPow)}(X) ∉ ℤ[X] (denom 5${sup(kPow)})`,
         color: c.isAlgInt ? pal.violet : pal.red,
         size: 14,
         divider: true,
@@ -351,7 +360,7 @@ export const kroneckerUnitDiskProof: ProofModule = {
       },
       { text: c.boxBoundText, color: valid ? pal.green : pal.red, size: 14, tag: 'thm-10.25-bound' },
       {
-        text: c.period ? `Exact order r = ${c.period} (α^${c.period} = 1) ✓` : `Not a root of unity ✗`,
+        text: c.period ? `Exact order r = ${c.period} (α${sup(c.period)} = 1) ✓` : `Not a root of unity ✗`,
         color: c.period ? pal.gold : pal.red,
         size: 15,
         divider: true,

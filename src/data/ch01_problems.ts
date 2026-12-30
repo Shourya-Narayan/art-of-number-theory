@@ -53,7 +53,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'a \\mid p^k,\\; b \\mid p^k \\implies a = p^i,\\; b = p^j \\qquad (0 \\le i, j \\le k)',
-            reason: 'Any divisor of $p^k$ shares no prime other than $p$, so it has the form $p^i$.',
+            reason: 'If $a = p^i u$ with $p \\nmid u$, then $\\gcd(u, p) = 1 \\implies \\gcd(u, p^k) = 1$ (Lem 1.16(a)), yet $u \\mid p^k$, forcing $u = 1$ (and identically for $b$).',
           },
           {
             math: '\\operatorname{lcm}(p^i, p^j) = p^{\\max(i, j)} = p^k \\implies \\max(i, j) = k \\implies a = p^k \\text{ or } b = p^k',
@@ -834,7 +834,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
           },
           {
             math: 'g(x) = c^{|x|} = c^x \\in \\{\\pm 1\\} \\quad (\\forall\\, x \\in \\mathbb{Z}) \\implies f(x) = \\frac{1 - c^x}{2} \\in \\{0, 1\\}',
-            reason: 'Induction on $x \\ge 0$ gives $g(x) = c^x$, and for negative $x$ we have $g(-x) = g(-1)^x = c^x$ since $c^{-1} = c$.',
+            reason: 'Induction on $x \\ge 0$ gives $g(x) = c^x$, and for $n \\ge 1$ we have $g(-n) = g(-1)^n = c^n = c^{-n}$ since $c \\in \\{\\pm 1\\}$ satisfies $c^{-1} = c$.',
             highlight: true,
           },
         ],
@@ -1792,7 +1792,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Unique $j^* \\in [m, m+n]$ with $v_2(j^*) = k$', tone: 'gold', tag: 'peak' }],
       },
       {
-        label: '3. Multiplying by 2^(k-1) B to isolate the odd/2 term',
+        label: '3. Multiplying by 2ᵏ⁻¹ B to isolate the odd/2 term',
         whyMove: 'Choose a single integer multiplier $M$ that clears every denominator except $j^*$, while leaving $j^*$ with exactly one uncanceled factor of $2$ in its denominator.',
         lines: [
           {
@@ -1873,7 +1873,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'Q := \\frac{a^n - b^n}{a - b} = \\sum_{j=0}^{n-1} a^{n-1-j} b^j = a^{n-1} + a^{n-2}b + \\dots + ab^{n-2} + b^{n-1}',
-            reason: 'Standard geometric-sum identity (check by multiplying by $(a - b)$: all middle terms telescope).',
+            reason: 'Standard geometric-sum identity of $n$ integer terms (multiply by $a - b$ to see middle terms telescope), so $Q \\in \\mathbb{Z}$.',
             highlight: true,
           },
         ],
@@ -1883,8 +1883,8 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         chips: [{ text: '$Q = \\sum_{j=0}^{n-1} a^{n-1-j} b^j$', tone: 'blue', tag: 'cyc-exp' }],
       },
       {
-        label: '2. Showing (a - b) divides Q - n b^(n-1)',
-        whyMove: 'To apply Lemma 1.9 to $\\gcd(Q, a - b)$, subtract $n b^{n-1}$ (one copy of $b^{n-1}$ from each of the $n$ terms of $Q$) and check that every single term difference is a multiple of $a - b$.',
+        label: '2. Showing (a - b) divides Q - n bⁿ⁻¹',
+        whyMove: 'For $n = 1$, $Q = 1$ already gives $\\gcd(1, a - b) = 1$, so assume $n \\ge 2$ below. To apply Lemma 1.9 to $\\gcd(Q, a - b)$, subtract $n b^{n-1}$ (one copy of $b^{n-1}$ from each of the $n$ terms of $Q$) and check that every single term difference is a multiple of $a - b$.',
         lines: [
           {
             math: 'a^{n-1-j} b^j - b^{n-1} = b^j\\bigl(a^{n-1-j} - b^{n-1-j}\\bigr) \\qquad (0 \\le j \\le n - 1)',
@@ -1911,7 +1911,7 @@ export const CH01_PROBLEMS_ITEMS: ProofItemData[] = [
         chips: [{ text: '$(a - b) \\mid (Q - n b^{n-1})$', tone: 'gold', tag: 'cyc-mod' }],
       },
       {
-        label: '3. Stripping the coprime factor b^(n-1)',
+        label: '3. Stripping the coprime factor bⁿ⁻¹',
         whyMove: 'Separate $n = 1$ first (so we never write $0^0$ if $b = 0$), then use coprimality of $b$ and $a - b$ to strip $b^{n-1}$ cleanly via Lemma 1.16.',
         lines: [
           {

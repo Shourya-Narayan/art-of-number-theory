@@ -5,7 +5,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     id: 'we-6.17',
     chapter: 6,
     badge: 'WE 6.17',
-    title: 'Cube of Divisor Counts via p^k-Reduction',
+    title: 'Cube of Divisor Counts via pᵏ-Reduction',
     kind: 'WE',
     stage: 'Ex',
     mode: 'algebraic',
@@ -40,7 +40,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: 'Both sides multiplicative', tone: 'blue', tag: 'both-mult' }],
       },
       {
-        label: '2. Reduce to a single prime power n = p^k',
+        label: '2. Reduce to a single prime power n = pᵏ',
         whyMove:
           'Because two multiplicative functions agree on all positive integers once they match on every prime power $p^k$ (Def 6.8), specialize to $n = p^k$ so the divisor set becomes a single chain.',
         lines: [
@@ -122,7 +122,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             ]
           },
           {
-            label: "2. Factor both divisor sums across m and p^k",
+            label: "2. Factor both divisor sums across m and pᵏ",
             whyMove:
               "Use $\\tau(d_0 p^j) = \\tau(d_0)(j + 1)$ to separate the $d_0$-sum from the $j$-sum so both sides break into an $m$-factor times a $p^k$-factor.",
             lines: [
@@ -212,17 +212,17 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       'Both $\\lambda(n)$ and $2^{\\omega(n)}$ are multiplicative, so by Thm 6.9 we check each divisor sum on $n = p^k$: $\\sum_{i=0}^k (-1)^i$ alternates $1, 0, 1, 0, \\dots$, while $1 + 2k = \\tau(p^{2k})$.',
     steps: [
       {
-        label: '1. Verify multiplicativity of λ and 2^ω',
+        label: '1. Verify multiplicativity of λ and the weight in ω',
         whyMove:
           'Check multiplicativity of the summands $\\lambda(d)$ and $2^{\\omega(d)}$ first: Theorem 6.9 then converts both global divisor sums into quick one-prime checks on $n = p^k$.',
         lines: [
           {
-            math: '\\Omega(mn) = \\Omega(m) + \\Omega(n) \\implies \\lambda(mn) = (-1)^{\\Omega(m) + \\Omega(n)} = \\lambda(m)\\lambda(n)',
-            reason: 'Prime-factor multiplicity $\\Omega$ is completely additive, so $\\lambda = (-1)^{\\Omega}$ is completely multiplicative.',
+            math: '\\lambda(1) = 1,\\qquad \\Omega(mn) = \\Omega(m) + \\Omega(n) \\implies \\lambda(mn) = (-1)^{\\Omega(m) + \\Omega(n)} = \\lambda(m)\\lambda(n)',
+            reason: 'Prime-factor multiplicity $\\Omega$ is completely additive with $\\lambda(1) = 1$, so $\\lambda = (-1)^{\\Omega}$ is completely multiplicative.',
           },
           {
-            math: '\\gcd(m, n) = 1 \\implies \\omega(mn) = \\omega(m) + \\omega(n) \\implies 2^{\\omega(mn)} = 2^{\\omega(m)} 2^{\\omega(n)}',
-            reason: 'Coprime integers share no prime factors, so $\\omega$ is additive on coprime inputs and $2^{\\omega}$ is multiplicative.',
+            math: '2^{\\omega(1)} = 1,\\qquad \\gcd(m, n) = 1 \\implies \\omega(mn) = \\omega(m) + \\omega(n) \\implies 2^{\\omega(mn)} = 2^{\\omega(m)} 2^{\\omega(n)}',
+            reason: 'Coprime integers share no prime factors (and $\\omega(1) = 0$), so $\\omega$ is additive on coprime inputs and $2^{\\omega}$ is multiplicative.',
           },
           {
             math: '\\sum_{d \\mid n} \\lambda(d) \\text{ and } \\sum_{d \\mid n} 2^{\\omega(d)} \\text{ are multiplicative in } n',
@@ -239,7 +239,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\lambda, 2^{\\omega}$ multiplicative', tone: 'blue', tag: 'mult-check' }],
       },
       {
-        label: '2. Part (a): Evaluate ∑ λ(d) on p^k to detect squares',
+        label: '2. Part (a): Evaluate ∑ λ(d) on pᵏ to detect squares',
         whyMove:
           'Evaluate $\\sum_{d \\mid p^k} \\lambda(d)$ as an alternating geometric sum: any single odd exponent $k$ zeroes out the prime-power factor and collapses the full product to $0$.',
         lines: [
@@ -265,7 +265,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\sum_{d \\mid n} \\lambda(d) = 1$ iff $n$ is a square', tone: 'green', tag: 'liouville-sq' }],
       },
       {
-        label: '3. Part (b): Evaluate ∑ 2^ω(d) on p^k to obtain τ(p^(2k))',
+        label: '3. Part (b): Evaluate the distinct-prime sum on pᵏ to obtain τ(p²ᵏ)',
         whyMove:
           'Split off the $i = 0$ divisor $d = 1$ before summing $2^{\\omega(p^i)}$, because $\\omega(1) = 0$ whereas every higher power $p^i$ ($i \\ge 1$) still has only $\\omega(p^i) = 1$ distinct prime.',
         lines: [
@@ -409,7 +409,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       'Replace $\\prod_{d \\mid n} d$ by $n^{\\tau(n)/2}$ (Thm 6.3), turning the multiplicative condition immediately into $\\tau(n) = 4$ (plus the degenerate $n = 1$).',
     steps: [
       {
-        label: '1. Substitute the divisor-product formula n^(τ(n)/2)',
+        label: '1. Substitute the divisor-product formula from Thm 6.3(1)',
         whyMove:
           'Replace the variable-length product $\\prod_{d \\mid n} d$ with the closed-form power $n^{\\tau(n)/2}$ from Theorem 6.3(1) so the condition becomes a single exponential equation in $n$ and $\\tau(n)$.',
         lines: [
@@ -506,7 +506,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       'For (a), use multiplicativity and square-free truncation on $p^k$ to get $1 + \\frac{1}{p-1} = \\frac{p}{p-1}$; for (b), translate both sides into Dirichlet convolution and apply associativity $(\\operatorname{id} * \\mathbf{1}) * \\mathbf{1} = \\operatorname{id} * (\\mathbf{1} * \\mathbf{1})$.',
     steps: [
       {
-        label: '1. Part (a): Multiplicativity reduces LHS to prime powers p^k',
+        label: '1. Part (a): Multiplicativity reduces LHS to prime powers pᵏ',
         whyMove:
           'Both $\\sum_{d \\mid n} \\mu(d)^2/\\varphi(d)$ and $n/\\varphi(n)$ are built from multiplicative functions; establishing multiplicativity first collapses part (a) to a single prime power $n = p^k$.',
         lines: [
@@ -526,7 +526,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: '$F, G \\text{ multiplicative}$', tone: 'blue', tag: 'part-a-mult' }],
       },
       {
-        label: '2. Part (a): Evaluate F(p^k) with square-free truncation',
+        label: '2. Part (a): Evaluate F(pᵏ) with square-free truncation',
         whyMove:
           'Because $\\mu(p^i)^2 = 0$ for all $i \\ge 2$, the divisor sum $F(p^k)$ truncates after $d = 1$ and $d = p$, producing a two-term fraction that matches $p^k/\\varphi(p^k)$.',
         lines: [
@@ -859,7 +859,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\sum_{k=1}^n \\sigma(k) = \\sum_{d=1}^n d \\left\\lfloor \\frac{n}{d} \\right\\rfloor \\le \\sum_{d=1}^n n = n^2',
-            reason: 'Summing $n$ copies of $n$ establishes $\\sum_{k=1}^n \\sigma(k) \\le n^2$ for every $n \\in \\mathbb{N}$.',
+            reason: 'Summing $n$ copies of $n$ establishes $\\sum_{k=1}^n \\sigma(k) \\le n^2$ (with equality iff $n \\in \\{1, 2\\}$, since $\\lfloor n/(n - 1) \\rfloor < n/(n - 1)$ for $n \\ge 3$).',
             highlight: true,
           },
         ],
@@ -954,7 +954,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\sum_{q^e \\parallel n} v_2\\bigl(\\sigma(q^e)\\bigr) = 1 \\implies \\exists!\\, p^a \\parallel n:\\; 2 \\parallel \\sigma(p^a), \\quad \\forall q \\ne p:\\; 2 \\nmid \\sigma(q^e)',
-            reason: 'Multiplicativity of $\\sigma$ forces a unique prime power $p^a$ to supply the lone factor of $2$ (Thm 6.19).',
+            reason: 'Multiplicativity of $\\sigma$ forces a unique prime power $p^a$ to supply the lone factor of $2$ (so $\\sigma(p^a) \\equiv 2 \\pmod{4}$, Thm 6.19).',
           },
           {
             math: '\\sigma(q^e) = \\sum_{j=0}^e q^j \\equiv e + 1 \\pmod{2} \\implies 2 \\mid e \\; (\\forall q \\ne p),\\; 2 \\nmid a \\implies n = p^a m^2 \\; (p \\nmid m)',
@@ -1205,7 +1205,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\sigma(n) \\text{ odd} \\iff \\text{all factors odd}$', tone: 'blue', tag: 'split-2' }],
       },
       {
-        label: '2. Check parity of σ(2^a) and σ(p^e) for odd primes p',
+        label: '2. Check parity of σ(2ᵃ) and σ(pᵉ) for odd primes p',
         whyMove:
           'Reduce each prime-power sum $\\sigma(p^e)$ modulo $2$: the even prime $2$ behaves differently from odd primes because every positive power of $2$ is even, whereas every power of an odd prime $p$ is odd.',
         lines: [
@@ -1660,7 +1660,7 @@ export const CH06_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\left(1 - \\frac{1}{p}\\right)(e + 1) \\ge \\frac{1}{2} \\cdot 2 = 1 \\implies \\frac{\\varphi(n)\\,\\tau(n)}{n} \\ge 1 \\implies \\varphi(n)\\,\\tau(n) \\ge n',
-            reason: 'Multiplying factors $\\ge 1$ keeps the product $\\ge 1$, with equality iff $n = 1$ or $n = 2$.',
+            reason: 'Multiplying factors $\\ge 1$ keeps the product $\\ge 1$, with equality iff every factor hits $p = 2, e = 1$ (so $n \\in \\{1, 2\\}$).',
             highlight: true,
           },
         ],

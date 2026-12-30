@@ -14,6 +14,8 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // Ch. 6: Thm 6.15: Hasse Divisor Lattice & Möbius (n ∈ {12,18,24,30,36})
 // =========================================================================
 const HASSE_VALUES = [12, 18, 24, 30, 36];
+const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup = (k: number) => String(k).replace(/\d/g, (d) => SUPS[Number(d)]);
 
 function primeFactorRank(d: number): number {
   let x = d;
@@ -76,7 +78,7 @@ export const hasseDivisorsProof: ProofModule = {
         const sqf = getDivisors(n).filter((d) => mobius(d) !== 0);
         return [
           { text: `μ(d) ≠ 0: {${sqf.join(',')}}`, tag: 'sqf', tone: 'gold' },
-          { text: `Boolean 2^ω(n) cube`, tag: 'sqf', tone: 'gold' },
+          { text: `${sqf.length} squarefree nodes (Boolean cube)`, tag: 'sqf', tone: 'gold' },
         ];
       },
     },
@@ -88,9 +90,8 @@ export const hasseDivisorsProof: ProofModule = {
         const n = HASSE_VALUES[clamp(Math.round(idx), 0, HASSE_VALUES.length - 1)];
         const phi = eulerPhi(n);
         return [
-          { text: `∑_{d|${n}} μ(${n}/d)·d = φ(${n}) = ${phi}`, tag: 'mobius', tone: 'green' },
-          { text: `∑_{d|${n}} μ(d) = 0`, tag: 'mobius', tone: 'gold' },
-          { text: `□`, tone: 'green' },
+          { text: `∑ μ(${n}/d)·d = φ(${n}) = ${phi}  (d | ${n})`, tag: 'mobius', tone: 'green' },
+          { text: `∑ μ(d) = 0  (d | ${n})`, tag: 'mobius', tone: 'gold' },
         ];
       },
     },
@@ -117,7 +118,7 @@ export const hasseDivisorsProof: ProofModule = {
         },
       })),
       registerRegion,
-      { pillW: 66, gap: 8, fontSize: 13, seedBase: 9010 }
+      { y: layout.safeTop + 14, pillW: 66, gap: 8, fontSize: 13, seedBase: 9010 }
     );
 
     const rawFocus = Math.round(Number(extra?.focusDiv ?? 0));
@@ -133,7 +134,7 @@ export const hasseDivisorsProof: ProofModule = {
       topY: pillBot + 22,
       bottomPad: 24,
       sidePad: 46,
-      maxW: 420,
+      maxW: 440,
       maxH: 305,
     });
     const posetH = stage.h;
@@ -142,33 +143,47 @@ export const hasseDivisorsProof: ProofModule = {
     const rankStep = posetH / Math.max(1, maxRank);
 
     const coords = new Map<number, [number, number]>();
+    const nodeMeta = new Map<number, { rank: number; idx: number; count: number }>();
     levels.forEach((row, r) => {
       const y = botY - r * rankStep;
       const count = row.length;
-      const span = count > 1 ? Math.min(posetW, (count - 1) * 96) : 0;
+      const span = count > 1 ? Math.min(posetW, (count - 1) * 114) : 0;
       row.forEach((d, i) => {
         const x = count === 1 ? stage.cx : stage.cx - span / 2 + (i / (count - 1)) * span;
         coords.set(d, [x, y]);
+        nodeMeta.set(d, { rank: r, idx: i, count });
       });
     });
 
+    const nodeR = divs.length > 9 ? 17 : 20;
     const sqfSpot = hoverTag === 'sqf' || hoverTag === 'mobius';
+    const isActiveNode = (d: number) => (stepIdx >= 3 ? mobius(n / d) !== 0 : mobius(d) !== 0);
+
     edges.forEach(([u, v], idx) => {
       const c1 = coords.get(u);
       const c2 = coords.get(v);
       if (!c1 || !c2) return;
-      const bothSqf = mobius(u) !== 0 && mobius(v) !== 0;
+      const bothActive = isActiveNode(u) && isActiveNode(v);
       const touchesFocus = focusDiv > 0 && (u === focusDiv || v === focusDiv);
-      const edgeCol = touchesFocus ? pal.violet : stepIdx >= 2 && bothSqf ? pal.gold : pal.ghost;
-      const lw = touchesFocus ? 2.9 : stepIdx >= 2 && bothSqf ? (sqfSpot ? 3.4 : 2.5) : 1.6;
+      const edgeCol = touchesFocus ? pal.violet : stepIdx >= 2 && bothActive ? pal.gold : pal.ghost;
+      const lw = touchesFocus ? 2.9 : stepIdx >= 2 && bothActive ? (sqfSpot ? 3.2 : 2.3) : 1.5;
       const alpha =
         stepIdx === 0
           ? clamp(p * 1.4 - idx * 0.03, 0, 1)
-          : hoverTag && sqfSpot && !bothSqf
+          : hoverTag && sqfSpot && !bothActive
             ? 0.2
             : 0.9;
 
-      roughLine(ctx, c1[0], c1[1], c2[0], c2[1], {
+      // Trim edge endpoints cleanly at node circle boundaries so strokes never slice node labels
+      const dx = c2[0] - c1[0];
+      const dy = c2[1] - c1[1];
+      const dist = Math.hypot(dx, dy);
+      const pad = nodeR + 1;
+      if (dist <= 2 * pad) return;
+      const ux = dx / dist;
+      const uy = dy / dist;
+
+      roughLine(ctx, c1[0] + ux * pad, c1[1] + uy * pad, c2[0] - ux * pad, c2[1] - uy * pad, {
         stroke: edgeCol,
         lw,
         alpha,
@@ -203,12 +218,11 @@ export const hasseDivisorsProof: ProofModule = {
       });
     }
 
-    const nodeR = divs.length > 9 ? 17 : 20;
     for (const d of divs) {
       const pt = coords.get(d);
       if (!pt) continue;
-      const mu = mobius(d);
-      const isSqf = mu !== 0;
+      const active = isActiveNode(d);
+      const compMu = mobius(n / d);
       const isFocus = d === focusDiv || (focusDiv > 0 && d === n / focusDiv);
 
       let fill = pal.cardBg;
@@ -216,19 +230,30 @@ export const hasseDivisorsProof: ProofModule = {
       if (isFocus) {
         fill = pal.violetSoft;
         stroke = pal.violet;
-      } else if (stepIdx >= 2 && isSqf) {
-        fill = stepIdx >= 3 ? (mu === 1 ? pal.greenSoft : pal.redSoft) : pal.goldSoft;
-        stroke = stepIdx >= 3 ? (mu === 1 ? pal.green : pal.red) : pal.gold;
-      } else if (stepIdx >= 2 && !isSqf) {
+      } else if (stepIdx >= 3 && compMu !== 0) {
+        fill = compMu === 1 ? pal.greenSoft : pal.redSoft;
+        stroke = compMu === 1 ? pal.green : pal.red;
+      } else if (stepIdx === 2 && active) {
+        fill = pal.goldSoft;
+        stroke = pal.gold;
+      } else if (stepIdx >= 2 && !active) {
         stroke = pal.ghost;
       }
 
-      const isDim = Boolean(hoverTag && sqfSpot && !isSqf);
+      const isDim = Boolean(hoverTag && sqfSpot && !active);
+
+      // Opaque background backing guarantees edges and duality arrows never bleed through node numbers
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(pt[0], pt[1], nodeR, 0, Math.PI * 2);
+      ctx.fillStyle = pal.bg;
+      ctx.fill();
+      ctx.restore();
 
       roughCircle(ctx, pt[0], pt[1], nodeR, {
         fill,
         stroke,
-        lw: isFocus ? 3 : isSqf && stepIdx >= 2 ? 2.6 : 1.7,
+        lw: isFocus ? 3 : active && stepIdx >= 2 ? 2.6 : 1.7,
         doubleStroke: d === focusDiv,
         alpha: isDim ? 0.28 : 1,
         seed: 9600 + d * 13,
@@ -236,18 +261,43 @@ export const hasseDivisorsProof: ProofModule = {
 
       handLabel(ctx, `${d}`, pt[0], pt[1], {
         size: 19,
-        color: isSqf && stepIdx >= 2 ? pal.ink : pal.muted,
+        color: active && stepIdx >= 2 ? pal.ink : pal.muted,
         alpha: isDim ? 0.3 : 1,
       });
 
       if (stepIdx >= 3) {
-        const compMu = mobius(n / d);
         const term = compMu * d;
         const termTxt = term > 0 ? `+${term}` : term < 0 ? `−${Math.abs(term)}` : '0';
         const termCol = term > 0 ? pal.green : term < 0 ? pal.red : pal.muted;
-        handLabel(ctx, termTxt, pt[0] + nodeR + 15, pt[1], {
+        const meta = nodeMeta.get(d);
+        let lx = pt[0] + nodeR + 10;
+        let ly = pt[1];
+        let align: CanvasTextAlign = 'left';
+        if (meta && meta.count > 1) {
+          if (meta.idx === 0) {
+            // Leftmost boundary node: place label cleanly outside on the left
+            lx = pt[0] - nodeR - 10;
+            align = 'right';
+          } else if (meta.idx === meta.count - 1) {
+            // Rightmost boundary node: place label cleanly outside on the right
+            lx = pt[0] + nodeR + 10;
+            align = 'left';
+          } else {
+            // Interior node: tuck into the open diamond off diagonal edges
+            lx = pt[0] + nodeR + 9;
+            ly =
+              meta.rank > maxRank / 2
+                ? pt[1] - 13
+                : meta.rank < maxRank / 2
+                  ? pt[1] + 13
+                  : pt[1];
+            align = 'left';
+          }
+        }
+        handLabel(ctx, termTxt, lx, ly, {
           size: 14,
           color: termCol,
+          align,
           halo: pal.halo,
           alpha: isDim ? 0.25 : p,
         });
@@ -291,13 +341,13 @@ export const hasseDivisorsProof: ProofModule = {
         tag: 'sqf',
       },
       {
-        text: `∑ μ(d) = (1 − 1)^${omega} = 0`,
+        text: `∑ μ(d) = (1 − 1)${sup(omega)} = 0`,
         color: pal.muted,
         size: 18,
         tag: 'mobius',
       },
       {
-        text: `μ(${inspComp})·${inspected} = ${mobius(inspComp) * inspected}`,
+        text: `μ(${inspComp})·${inspected} = ${mobius(inspComp) * inspected < 0 ? `−${Math.abs(mobius(inspComp) * inspected)}` : `${mobius(inspComp) * inspected}`}`,
         color: pal.ink,
         size: 17,
         divider: true,

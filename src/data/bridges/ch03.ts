@@ -72,7 +72,7 @@ export const CH03_BRIDGES: ProofItemData[] = [
           },
           {
             math: 'n = \\sum_{i \\ge 0} B_i (1000)^i \\equiv B_0 - B_1 + B_2 - \\dots \\pmod{1001}',
-            reason: 'One alternating sum of $3$-digit blocks from right to left yields the remainder modulo $7, 11,$ and $13$ at once.',
+            reason: 'Partition $n$ from right to left into $3$-digit blocks $B_0, B_1, \\dots$ (base-$1000$ digits); alternating signs yields the remainder modulo $7, 11,$ and $13$ at once.',
             highlight: true,
           },
         ],
@@ -91,7 +91,7 @@ export const CH03_BRIDGES: ProofItemData[] = [
         lines: [
           {
             math: 'n = b\\bigl(d_k b^{k-1} + \\dots + d_1\\bigr) + d_0 \\qquad (0 \\le d_0 < b)',
-            reason: 'By uniqueness in the Division Algorithm (Thm 1.3), the remainder is $d_0$ and the quotient $(d_k \\dots d_1)_b$ shifts all higher digits right by one slot.',
+            reason: 'By uniqueness in the Division Algorithm (Theorem 1.3), the remainder is $d_0$ and the quotient $(d_k \\dots d_1)_b$ shifts all higher digits right by one slot (or equals $0$ when $k = 0$).',
           },
           {
             math: '11 = 2(5) + 1,\\; 5 = 2(2) + 1,\\; 2 = 2(1) + 0,\\; 1 = 2(0) + 1 \\implies 11 = (1011)_2',
@@ -140,7 +140,7 @@ export const CH03_BRIDGES: ProofItemData[] = [
         lines: [
           {
             math: '(b - 1)(1 + b + b^2 + \\dots + b^{n-1}) = b^n - 1 \\implies R_n^{(b)} = (\\underbrace{11\\dots 1}_{n})_b = \\frac{b^n - 1}{b - 1}',
-            reason: 'Multiplying the base-$b$ repunit $R_n^{(b)} = 1 + b + \\dots + b^{n-1}$ by $b - 1$ telescopes all intermediate powers of $b$, leaving $b^n - 1$.',
+            reason: 'In any base $b \\ge 2$, multiplying $R_n^{(b)} = 1 + b + \\dots + b^{n-1}$ by $b - 1$ telescopes all intermediate powers of $b$, leaving $b^n - 1$.',
           },
           {
             math: 'R_n = \\frac{10^n - 1}{9}, \\qquad \\underbrace{dd\\dots d}_{n} = d \\cdot \\frac{10^n - 1}{9}',
@@ -194,7 +194,7 @@ export const CH03_BRIDGES: ProofItemData[] = [
           },
           {
             math: 'R_6 = 111111 = 111 \\cdot 1001 = 11 \\cdot 10101 \\implies \\text{prime } R_n \\; (n \\ge 2) \\text{ requires prime } n',
-            reason: 'If $n = mk$ with $m, k \\ge 2$, both factors strictly exceed $1$, so $R_n$ is composite (note $R_1 = 1$ is a unit).',
+            reason: 'If $n = mk$ with $m, k \\ge 2$, both factors strictly exceed $1$, so $R_n$ is composite (note $R_1 = 1$ is neither prime nor composite).',
           },
         ],
         math: [
@@ -210,7 +210,7 @@ export const CH03_BRIDGES: ProofItemData[] = [
         lines: [
           {
             math: 'm > n \\implies R_m - 10^{m-n} R_n = R_{m-n} \\xrightarrow{\\text{Lem 1.9}} \\gcd(R_m, R_n) = \\gcd(R_{m-n}, R_n)',
-            reason: 'Subtracting a multiple of $R_n$ mirrors one subtraction step of the Euclidean algorithm inside the indices.',
+            reason: 'By Lemma 1.9, subtracting a multiple of $R_n$ preserves the GCD and mirrors one subtraction step of the Euclidean algorithm inside the indices.',
           },
           {
             math: '\\gcd(R_m, R_n) = R_{\\gcd(m, n)} \\qquad (\\text{e.g., } \\gcd(R_6, R_9) = \\gcd(R_6, R_3) = R_3 = 111)',

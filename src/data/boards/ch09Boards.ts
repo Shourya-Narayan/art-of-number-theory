@@ -540,10 +540,10 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(2b)',
-          title: 'General $n = q^r m$ ($q \\nmid m$)',
+          title: 'General $n = q^r m$',
           highlight: true,
           parts: [
-            { type: 'pill', math: 'q \\mid \\Phi_{q^r m}(a)', tone: 'blue' },
+            { type: 'pill', math: 'q \\mid \\Phi_{q^r m}(a) \\;\\land\\; q \\nmid m', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
             { type: 'pill', math: '\\operatorname{ord}_q(a) = m \\;\\land\\; q \\equiv 1 \\pmod{m}', tone: 'violet' },
           ],
@@ -1108,7 +1108,7 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(3)',
-          title: 'Lifting Criterion ($p$ odd)',
+          title: 'Odd-Prime Lifting',
           highlight: true,
           parts: [
             { type: 'pill', math: 'p \\to p^2 \\to p^k', tone: 'violet' },
@@ -1280,7 +1280,7 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(2)',
-          title: 'Logarithm Laws (mod $\\varphi(n)$)',
+          title: 'Logarithm Laws',
           highlight: true,
           parts: [
             { type: 'pill', math: '\\operatorname{ind}_g(ab) \\equiv \\operatorname{ind}_g a + \\operatorname{ind}_g b \\pmod{\\varphi(n)}', tone: 'gold' },
@@ -2866,7 +2866,7 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\text{CRT mod } 8\\prod_{q_i > 2} q_i \\xRightarrow{\\text{Thm 4.7, Thm 2.17}} \\infty \\text{ primes } p : \\left(\\frac{q_i}{p}\\right) = \\left(\\frac{p}{q_i}\\right) = \\varepsilon_i',
-              reason: 'CRT combines the pairwise coprime congruences into one reduced class modulo $8\\prod_{q_i > 2} q_i$, Dirichlet’s Theorem supplies infinitely many primes $p$ in that class, and $p \\equiv 1 \\pmod{4}$ flips QR without sign change.',
+              reason: 'CRT combines the pairwise coprime congruences into one reduced class modulo $8\\prod_{q_i > 2} q_i$ (coprime to $8$ and every $q_i$, ensuring $p \\neq 2, q_i$), Dirichlet’s Theorem supplies infinitely many primes $p$ in that class, and $p \\equiv 1 \\pmod{4}$ flips QR without sign change.',
               highlight: true,
             },
           ],
@@ -2905,7 +2905,7 @@ export const CH09_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'p > 2,\\; p \\nmid s_i \\implies p \\mid a_{q_1 n_0}; \\qquad p > |a_{q_1 n_0}| \\implies a_{q_1 n_0} = 0 \\quad (\\forall\\, n_0 \\mid q_2 \\cdots q_k)',
-              reason: 'Because $p > 2$ and $p \\nmid s_i$, Euclid’s Lemma drops $2^{k-1}$ and each $s_i$ to force $p \\mid a_{q_1 n_0}$, and our choice $p > |a_{q_1 n_0}|$ leaves $a_{q_1 n_0} = 0$.',
+              reason: 'Because $p > 2$ and $p > q_i$ gives $p \\nmid q_i$ (hence $p \\nmid s_i$), Euclid’s Lemma drops $2^{k-1}$ and each $s_i$ to force $p \\mid a_{q_1 n_0}$, and our choice $p > |a_{q_1 n_0}|$ leaves $a_{q_1 n_0} = 0$.',
             },
             {
               math: '\\beta = 0 \\implies \\alpha = -\\beta\\sqrt{q_1} = 0 \\xRightarrow{\\text{IH}} a_n = 0 \\quad (\\forall\\, n \\mid q_2 \\cdots q_k)',

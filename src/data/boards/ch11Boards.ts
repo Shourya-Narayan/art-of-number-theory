@@ -184,7 +184,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: 'Reduce',
-          title: 'Strip $g = \\gcd(x_1, \\dots, x_k)$',
+          title: 'Coprime Reduction',
           highlight: true,
           parts: [
             { type: 'pill', math: '\\mathbf{x} \\neq \\mathbf{0},\\; x_i = g u_i', tone: 'gold' },
@@ -216,7 +216,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       setupMath: 'x^3 + 2y^3 = 4z^3 \\quad \\text{(homogeneous of degree } d = 3\\text{)}',
       branches: [
         {
-          pillMath: 'x_i = g u_i \\implies u^3 + 2v^3 = 4w^3, \\quad \\gcd(u, v, w) = 1',
+          pillMath: '(x, y, z) = g(u, v, w) \\implies u^3 + 2v^3 = 4w^3, \\quad \\gcd(u, v, w) = 1',
           pillTone: 'blue',
           label: 'if a nonzero solution existed, dividing by $g^3$ yields a primitive triple $(u, v, w)$',
         },
@@ -327,7 +327,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(b)',
-          title: 'Iterative Step-$k$ Window ($1 \\le k < n$)',
+          title: 'Step-$k$ Window ($1 \\le k < n$)',
           highlight: true,
           parts: [
             { type: 'pill', math: 'r_k := r - \\sum_{i=1}^{k-1} \\frac{1}{a_i} > 0', tone: 'violet' },
@@ -337,7 +337,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: 'Last',
-          title: 'Forced Final Term ($k = n$)',
+          title: 'Final Term ($k = n$)',
           parts: [
             { type: 'pill', math: '\\frac{1}{a_n} = r_n', tone: 'blue' },
             { type: 'connector', text: '⇒', tone: 'accent' },
@@ -645,7 +645,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           note: 'every prime exponent is a multiple of $3$',
         },
         {
-          label: 'Coprime $a = 27,\\; b = 1000$',
+          label: 'Coprime $(27, 1000)$',
           items: [
             { math: 'a = 3^3 = (3)^3', tone: 'green', highlight: true },
             { math: 'b = 2^3 \\cdot 5^3 = (10)^3', tone: 'blue', highlight: true },
@@ -653,7 +653,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           note: '$\\gcd(27, 1000) = 1 \\implies$ both cubes',
         },
         {
-          label: 'Shared $2$: $a = 54,\\; b = 500$',
+          label: 'Shared $2$: $(54, 500)$',
           items: [
             { math: 'a = 2^1 \\cdot 3^3', tone: 'red', highlight: true },
             { math: 'b = 2^2 \\cdot 5^3', tone: 'red', highlight: true },
@@ -829,12 +829,12 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         pillTone: 'gold',
       },
       interactiveCheck: {
-        promptText: 'For the primitive Pythagorean triple $(40, 9, 41)$ (even leg $x = 40$, odd leg $y = 9$, hypotenuse $z = 41$), compute the larger parameter $s$:',
+        promptText: 'For the primitive Pythagorean triple $(60, 11, 61)$ (even leg $x = 60$, odd leg $y = 11$, hypotenuse $z = 61$), compute the larger parameter $s$:',
         inputPrefix: '$s =$',
-        acceptedAnswers: ['5'],
-        correctFeedback: 'Correct: $s = \\sqrt{(z + y)/2} = \\sqrt{(41 + 9)/2} = \\sqrt{25} = 5$ (and $t = \\sqrt{(41 - 9)/2} = 4$, giving $2st = 40$).',
-        wrongFeedback: 'Use the inverse formula $s = \\sqrt{(z + y)/2}$ with $z = 41$ and the odd leg $y = 9$.',
-        revealAnswer: 'Answer: $5$. Since $(z + y)/2 = (41 + 9)/2 = 25 = 5^2$, we have $s = 5$ (with $t = 4$).',
+        acceptedAnswers: ['6'],
+        correctFeedback: 'Correct: $s = \\sqrt{(z + y)/2} = \\sqrt{(61 + 11)/2} = \\sqrt{36} = 6$ (and $t = \\sqrt{(61 - 11)/2} = 5$, checking $2st = 60$ and $s^2 - t^2 = 11$).',
+        wrongFeedback: 'Use the inverse formula $s = \\sqrt{(z + y)/2}$ with $z = 61$ and the odd leg $y = 11$.',
+        revealAnswer: 'Answer: $6$. Since $(z + y)/2 = (61 + 11)/2 = 36 = 6^2$, we have $s = 6$ (with $t = 5$).',
       },
     },
     proof: {
@@ -962,7 +962,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         { cells: ['$(5, 12, 13)$', '$3 \\mid 12$', '$4 \\mid 12$', '$5 \\mid 5$ (leg)', '$780 / 60 = 13$'], highlight: true },
         { cells: ['$(7, 24, 25)$', '$3 \\mid 24$', '$4 \\mid 24$', '$5 \\mid 25$ (hypotenuse)', '$4200 / 60 = 70$'] },
         { cells: ['$(20, 21, 29)$', '$3 \\mid 21$', '$4 \\mid 20$', '$5 \\mid 20$ (leg)', '$12180 / 60 = 203$'] },
-        { cells: ['$(9, 12, 15)$ (scaled)', '$3 \\mid 9, 12, 15$ ($3^4 \\mid xyz$)', '$4 \\mid 12$', '$5 \\mid 15$ (hypotenuse)', '$1620 / 60 = 27$'], highlight: true },
+        { cells: ['$(9, 12, 15)$ (scaled)', '$3 \\mid 9, 12, 15$', '$4 \\mid 12$', '$5 \\mid 15$ (hypotenuse)', '$1620 / 60 = 27$'], highlight: true },
       ],
       footer: 'Because $3 \\mid xy$ and $4 \\mid xy$, the area $\\frac{1}{2}xy$ of every integer right triangle is divisible by $6$.',
     },
@@ -1241,7 +1241,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: 'Seed',
-          title: 'Equivalent Minimality Definitions of $(x_1, y_1) \\in (\\mathbb{Z}_{>0})^2$',
+          title: 'Equivalent Minimality of $(x_1, y_1)$',
           highlight: true,
           parts: [
             { type: 'pill', math: '\\min x_1', tone: 'green' },
@@ -1385,7 +1385,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(b)',
-          title: 'Matrix & Trace Recurrences ($n \\ge 1$, $x_0 = 1, y_0 = 0$)',
+          title: 'Matrix & Trace Recurrence',
           highlight: true,
           parts: [
             { type: 'pill', math: '\\begin{pmatrix} x_{n+1} \\\\ y_{n+1} \\end{pmatrix} = \\begin{pmatrix} x_1 & dy_1 \\\\ y_1 & x_1 \\end{pmatrix}\\begin{pmatrix} x_n \\\\ y_n \\end{pmatrix}', tone: 'violet' },
@@ -1394,7 +1394,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
       ],
-      caption: 'Because $\\alpha = x_1 + y_1\\sqrt{d}$ and $\\bar{\\alpha} = x_1 - y_1\\sqrt{d}$ satisfy $\\alpha + \\bar{\\alpha} = 2x_1$ and $\\alpha\\bar{\\alpha} = 1$, both $(x_n)$ and $(y_n)$ share the same linear recurrence.',
+      caption: 'For $n \\ge 1$ seeded at $(x_0, y_0) = (1, 0)$, $\\alpha = x_1 + y_1\\sqrt{d}$ and $\\bar{\\alpha} = x_1 - y_1\\sqrt{d}$ satisfy $\\alpha + \\bar{\\alpha} = 2x_1$ and $\\alpha\\bar{\\alpha} = 1$, so $(x_n)$ and $(y_n)$ share the same linear recurrence.',
     },
     visualLab: {
       kind: 'step-ladder',
@@ -1549,7 +1549,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(b)',
-          title: 'Alternating Bracketing & Error Bound',
+          title: 'Alternating Bracketing (Irrational $x$)',
           highlight: true,
           parts: [
             { type: 'pill', math: 'C_0 < C_2 < \\dots < x < \\dots < C_3 < C_1', tone: 'violet' },
@@ -2019,7 +2019,7 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '11/thm-11.17': {
     intuition: {
       kind: 'key-tip',
-      text: 'Euler’s Four-Square Identity (quaternion norm multiplicativity) makes sums of four squares closed under multiplication, reducing Lagrange’s theorem to odd primes $n$. For any odd prime $n$, Pigeonhole produces a positive multiple of $n$ strictly below $n^2$ of the form $a^2 + b^2 + 1^2 + 0^2$, and minimal-multiple descent drives that multiplier down to $1$: halving via same-parity pairs when it is even, and dividing out the multiplier via Euler’s identity with balanced remainders when it is odd and greater than $1$.',
+      text: 'Euler’s Four-Square Identity (quaternion norm multiplicativity) makes sums of four squares closed under multiplication, reducing Lagrange’s theorem to odd primes $p$. For any odd prime $p$, Pigeonhole produces a positive multiple $mp < p^2$ of the form $a^2 + b^2 + 1^2 + 0^2$, and minimal-multiple descent drives $m$ down to $1$: halving via same-parity pairs when $m$ is even, and dividing out $m$ via Euler’s identity with balanced remainders when $m > 1$ is odd.',
     },
     statementFlow: {
       label: 'Three-Stage Architecture of Lagrange’s Theorem (Thm 11.17):',
@@ -2027,36 +2027,36 @@ export const CH11_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       rows: [
         {
           badge: 'Stage 1',
-          title: 'Euler’s Identity $\\implies$ Reduce to Odd Primes $n$',
+          title: 'Euler’s Identity: Reduce to Odd Primes',
           highlight: true,
           parts: [
-            { type: 'pill', math: '(a_1^2 + b_1^2 + c_1^2 + d_1^2)(a_2^2 + b_2^2 + c_2^2 + d_2^2) = a^2 + b^2 + c^2 + d^2', tone: 'blue' },
+            { type: 'pill', math: '(a_1^2 + a_2^2 + a_3^2 + a_4^2)(b_1^2 + b_2^2 + b_3^2 + b_4^2) = c_1^2 + c_2^2 + c_3^2 + c_4^2', tone: 'blue' },
             { type: 'connector', text: '⇒', tone: 'accent' },
-            { type: 'pill', math: '\\text{suffices to prove for every odd prime } n', tone: 'violet' },
+            { type: 'pill', math: '\\text{suffices to prove for every odd prime } p', tone: 'violet' },
           ],
         },
         {
           badge: 'Stage 2',
-          title: 'Pigeonhole Seed Below $n^2$',
+          title: 'Pigeonhole Seed Below $p^2$',
           highlight: true,
           parts: [
-            { type: 'pill', math: '\\frac{n + 1}{2} + \\frac{n + 1}{2} = n + 1 > n', tone: 'gold' },
+            { type: 'pill', math: '\\frac{p + 1}{2} + \\frac{p + 1}{2} = p + 1 > p', tone: 'gold' },
             { type: 'connector', text: '⇒', tone: 'accent' },
-            { type: 'pill', math: 'a^2 + b^2 + 1^2 + 0^2 \\equiv 0 \\pmod{n},\\; < n^2', tone: 'green' },
+            { type: 'pill', math: 'a^2 + b^2 + 1^2 + 0^2 = mp \\quad (1 \\le m < p)', tone: 'green' },
           ],
         },
         {
           badge: 'Stage 3',
-          title: 'Descent on Minimal Positive Multiple of $n$',
+          title: 'Descent on Minimal $m \\ge 1$',
           highlight: true,
           parts: [
-            { type: 'pill', math: '\\text{even multiple} \\implies \\text{halve via } \\frac{a \\pm b}{2},\\; \\frac{c \\pm d}{2}', tone: 'blue' },
+            { type: 'pill', math: 'm \\text{ even} \\implies \\text{halve via } \\frac{a_1 \\pm a_2}{2},\\; \\frac{a_3 \\pm a_4}{2}', tone: 'blue' },
             { type: 'connector', text: '·' },
-            { type: 'pill', math: '\\text{odd multiple } > 1 \\implies \\text{balanced remainders + Euler shrink it}', tone: 'green' },
+            { type: 'pill', math: 'm > 1 \\text{ odd} \\implies \\text{balanced mod } m \\text{ + Euler shrink } m', tone: 'green' },
           ],
         },
       ],
-      caption: 'Both descent branches shrink the positive multiple strictly, forcing it down to $1$ and representing $n = a^2 + b^2 + c^2 + d^2$.',
+      caption: 'Both descent branches shrink the positive multiplier $m$ strictly, forcing $m = 1$ so every odd prime $p$ (and by Stage 1 every $n \\ge 0$) is a sum of four squares.',
     },
     visualLab: {
       kind: 'step-ladder',

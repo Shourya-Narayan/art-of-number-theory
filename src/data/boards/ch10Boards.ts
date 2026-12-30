@@ -38,14 +38,21 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(3)',
-          title: 'Degree Laws & Divisibility',
+          title: 'Degree Laws',
           highlight: true,
           parts: [
             { type: 'pill', math: '\\deg(P + Q) \\le \\max(\\deg P, \\deg Q)', tone: 'blue' },
             { type: 'connector', text: '&' },
             { type: 'pill', math: '\\deg(PQ) = \\deg P + \\deg Q', tone: 'green' },
-            { type: 'connector', text: '·' },
-            { type: 'pill', math: 'A \\mid B \\iff B = AQ \\; (Q \\in R[X])', tone: 'violet' },
+          ],
+        },
+        {
+          badge: '(4)',
+          title: 'Polynomial Divisibility',
+          parts: [
+            { type: 'pill', math: 'A \\mid B \\;\\text{ in }\\; R[X]', tone: 'violet' },
+            { type: 'connector', text: 'iff', tone: 'accent' },
+            { type: 'pill', math: '\\exists\\, Q \\in R[X]:\\; B = AQ', tone: 'blue' },
           ],
         },
       ],
@@ -185,7 +192,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(b)',
-          title: 'Over $\\mathbb{Z}[X]$ for Monic $B$ (or $\\operatorname{lc}(B) = \\pm 1$)',
+          title: 'Over $\\mathbb{Z}[X]$ ($\\operatorname{lc}(B) = \\pm 1$)',
           highlight: true,
           parts: [
             { type: 'pill', math: 'A, B \\in \\mathbb{Z}[X],\\; B \\text{ monic } (\\text{or } \\operatorname{lc}(B) = \\pm 1)', tone: 'gold' },
@@ -739,18 +746,18 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       steps: [
         {
           heading: '1. Expand $P(a) - P(b)$ and factor $(a - b)$ from every positive power difference',
-          whyMove: 'Subtracting $P(a) - P(b)$ eliminates the constant term $c_0$, leaving only differences $a^k - b^k$ ($k \\ge 1$), each of which carries an explicit factor $(a - b)$.',
+          whyMove: 'If $P$ is constant (including $P = 0$), $P(a) - P(b) = 0 = (a - b) \\cdot 0$; for $\\deg P \\ge 1$, subtracting $P(a) - P(b)$ eliminates the constant term $c_0$ and leaves only differences $a^k - b^k$ ($k \\ge 1$), each carrying an explicit factor $(a - b)$.',
           lines: [
             {
-              math: 'P(X) = \\sum_{k=0}^{\\deg P} c_k X^k \\; (c_k \\in \\mathbb{Z}) \\implies P(a) - P(b) = \\sum_{k=1}^{\\deg P} c_k (a^k - b^k)',
-              reason: 'The $k = 0$ terms $c_0 - c_0 = 0$ cancel immediately, leaving terms indexed by $k = 1, \\dots, \\deg P$.',
+              math: 'P(X) = \\sum_{k=0}^{d} c_k X^k \\; (d = \\deg P \\ge 1,\\; c_k \\in \\mathbb{Z}) \\implies P(a) - P(b) = \\sum_{k=1}^{d} c_k (a^k - b^k)',
+              reason: 'Constant polynomials (including $P = 0$ with $\\deg 0 = -\\infty$) satisfy $P(a) - P(b) = 0 = (a - b) \\cdot 0$; for $d \\ge 1$, $c_0 - c_0 = 0$ cancels at once, leaving $k = 1, \\dots, d$.',
             },
             {
               math: 'a^k - b^k = (a - b)\\bigl(a^{k-1} + a^{k-2}b + \\dots + a b^{k-2} + b^{k-1}\\bigr) \\qquad (\\forall\\, k \\ge 1)',
               reason: 'Expanding the right-hand side telescopes all intermediate terms, leaving $a^k - b^k$.',
             },
             {
-              math: 'P(a) - P(b) = (a - b) \\sum_{k=1}^{\\deg P} c_k \\bigl(a^{k-1} + a^{k-2}b + \\dots + b^{k-1}\\bigr) \\implies (a - b) \\mid \\bigl(P(a) - P(b)\\bigr)',
+              math: 'P(a) - P(b) = (a - b) \\sum_{k=1}^{d} c_k \\bigl(a^{k-1} + a^{k-2}b + \\dots + b^{k-1}\\bigr) \\implies (a - b) \\mid \\bigl(P(a) - P(b)\\bigr)',
               reason: 'Because every coefficient $c_k$ and every product of powers of $a$ and $b$ is an integer, the weighted sum lies in $\\mathbb{Z}$.',
               highlight: true,
             },
@@ -1014,12 +1021,12 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         pillTone: 'blue',
       },
       interactiveCheck: {
-        promptText: 'How many incongruent solutions in $\\{0, 1, \\dots, 14\\}$ does the quadratic congruence $X^2 - 4 \\equiv 0 \\pmod{15}$ have?',
+        promptText: 'How many incongruent solutions in $\\{0, 1, \\dots, 104\\}$ does the quadratic congruence $X^2 - 1 \\equiv 0 \\pmod{105}$ have (note $105 = 3 \\cdot 5 \\cdot 7$)?',
         inputPrefix: 'Number of solutions $=$',
-        acceptedAnswers: ['4'],
-        correctFeedback: 'Correct: solving $X \\equiv \\pm 2 \\pmod{3}$ ($2$ choices) and $X \\equiv \\pm 2 \\pmod{5}$ ($2$ choices) independently via CRT produces $2 \\times 2 = 4$ solutions: $2, 7, 8, 13$.',
-        wrongFeedback: 'Split modulo $3$ and modulo $5$ by CRT: $X^2 \\equiv 4$ has $2$ roots mod $3$ and $2$ roots mod $5$.',
-        revealAnswer: 'Answer: $4$. The solutions modulo $15$ are $2, 7, 8, 13$, exceeding $\\deg = 2$ because $15$ is composite.',
+        acceptedAnswers: ['8'],
+        correctFeedback: 'Correct: $X \\equiv \\pm 1$ has $2$ incongruent roots modulo each odd prime $3, 5, 7$, and CRT combines them independently into $2 \\cdot 2 \\cdot 2 = 8$ roots modulo $105$.',
+        wrongFeedback: 'Factor $105 = 3 \\cdot 5 \\cdot 7$ into pairwise coprime primes, count roots of $X^2 \\equiv 1$ modulo each prime, and multiply the counts by CRT.',
+        revealAnswer: 'Answer: $8$. By CRT across $3, 5, 7$, there are $2 \\times 2 \\times 2 = 8$ incongruent roots ($1, 29, 34, 41, 64, 71, 76, 104$), exceeding $\\deg = 2$ because $105$ is composite.',
       },
     },
     proof: {
@@ -1117,14 +1124,21 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          badge: '(c)',
-          title: 'Function Collapse & Low-Degree Uniqueness',
+          badge: '(c1)',
+          title: 'Function Collapse',
           highlight: true,
           parts: [
             { type: 'pill', math: 'P(a) \\equiv Q(a) \\; (\\forall\\, a \\in \\mathbb{F}_p)', tone: 'blue' },
             { type: 'connector', text: 'iff', tone: 'accent' },
             { type: 'pill', math: 'P(X) \\equiv Q(X) \\pmod{X^p - X}', tone: 'violet' },
-            { type: 'connector', text: 'and if $\\deg \\le p - 1$:' },
+          ],
+        },
+        {
+          badge: '(c2)',
+          title: 'Low-Degree Uniqueness',
+          parts: [
+            { type: 'pill', math: '\\deg P, \\deg Q \\le p - 1 \\;\\land\\; P(a) \\equiv Q(a) \\; (\\forall\\, a \\in \\mathbb{F}_p)', tone: 'gold' },
+            { type: 'connector', text: 'implies', tone: 'accent' },
             { type: 'pill', math: 'P = Q \\text{ in } \\mathbb{F}_p[X]', tone: 'green' },
           ],
         },
@@ -1181,12 +1195,12 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         pillTone: 'green',
       },
       interactiveCheck: {
-        promptText: 'In $\\mathbb{F}_5[X]$, reduce $P(X) = X^{10} + 3X^6 + X^2 + 4$ modulo $X^5 - X$ to its unique representative $R(X)$ of degree $\\le 4$. What is $\\deg R$?',
+        promptText: 'In $\\mathbb{F}_7[X]$, reduce $P(X) = X^{15} + 2X^9 + 4X^3 + 6X^2 + 1$ modulo $X^7 - X$ to its unique representative $R(X)$ of degree $\\le 6$. What is $\\deg R$?',
         inputPrefix: '$\\deg R =$',
-        acceptedAnswers: ['0'],
-        correctFeedback: 'Correct: $X^{10} \\equiv X^2$ and $3X^6 \\equiv 3X^2 \\pmod{X^5 - X}$, so $R(X) \\equiv 5X^2 + 4 \\equiv 4 \\pmod{5}$, a nonzero constant of degree $0$.',
-        wrongFeedback: 'Replace $X^5$ by $X$ repeatedly ($X^{10} = (X^5)^2 \\equiv X^2$, $X^6 = X^5 X \\equiv X^2$) and reduce the resulting coefficients modulo $5$.',
-        revealAnswer: 'Answer: $0$. Reducing gives $X^2 + 3X^2 + X^2 + 4 = 5X^2 + 4 \\equiv 4 \\pmod{5}$, which has degree $0$.',
+        acceptedAnswers: ['2'],
+        correctFeedback: 'Correct: replacing $X^7 \\mapsto X$ gives $X^{15} \\equiv X^3$ and $2X^9 \\equiv 2X^3 \\pmod{X^7 - X}$, so the $X^3$ terms sum to $(1 + 2 + 4)X^3 = 7X^3 \\equiv 0 \\pmod{7}$, leaving $R(X) = 6X^2 + 1$ of degree $2$.',
+        wrongFeedback: 'Replace $X^7$ by $X$ repeatedly ($X^{15} = (X^7)^2 X \\equiv X^3$, $X^9 = X^7 X^2 \\equiv X^3$) and reduce the combined $X^3$ coefficient modulo $7$.',
+        revealAnswer: 'Answer: $2$. Reducing gives $(1 + 2 + 4)X^3 + 6X^2 + 1 \\equiv 6X^2 + 1 \\pmod{7}$, which has degree $2$.',
       },
     },
     proof: {
@@ -2086,7 +2100,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       rows: [
         {
           badge: 'Def',
-          title: '$p$-th Cyclotomic Polynomial',
+          title: 'Prime Cyclotomic Polynomial $\\Phi_p$',
           parts: [
             { type: 'pill', math: '\\Phi_p(X) := \\frac{X^p - 1}{X - 1} = X^{p-1} + X^{p-2} + \\dots + X + 1', tone: 'blue' },
           ],
@@ -2250,7 +2264,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           title: 'Prime Residue-Exponent Divisibility',
           highlight: true,
           parts: [
-            { type: 'pill', math: '\\Phi_p(X) \\mid \\sum_{i=0}^{p-1} X^{a_i} \\;\\text{ in }\\; \\mathbb{Z}[X]', tone: 'blue' },
+            { type: 'pill', math: '\\Phi_p(X) \\mid \\sum_{i=0}^{p-1} X^{a_i} \\;\\text{ in }\\; \\mathbb{Z}[X] \\; (a_i \\ge 0)', tone: 'blue' },
             { type: 'connector', text: 'iff', tone: 'accent' },
             { type: 'pill', math: '\\{a_0, \\dots, a_{p-1}\\} \\text{ is a CRS mod } p', tone: 'green' },
           ],
@@ -2839,7 +2853,7 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\text{Over } \\mathbb{Q}:\\; \\text{rational } C \\text{ closes } \\overline{\\mathbb{Q}} \\text{ under } +, -, \\times; \\qquad \\alpha \\neq 0 \\implies m_\\alpha(0) \\neq 0 \\implies X^{\\deg m_\\alpha} m_\\alpha(1/X) \\in \\mathbb{Q}[X] \\text{ vanishes at } 1/\\alpha',
-              reason: 'The same matrix argument with rational entries closes $\\overline{\\mathbb{Q}}$ under $+, -, \\times$, and reversing $m_\\alpha$ (whose constant term is nonzero by irreducibility) puts $1/\\alpha \\in \\overline{\\mathbb{Q}}$, making $\\overline{\\mathbb{Q}}$ a subfield of $\\mathbb{C}$.',
+              reason: 'The same matrix argument with rational entries closes $\\overline{\\mathbb{Q}}$ under $+, -, \\times$; for $\\alpha \\neq 0$, irreducibility prevents $X \\mid m_\\alpha$ (else $m_\\alpha = X$ and $\\alpha = 0$), so $m_\\alpha(0) \\neq 0$ and reversing $m_\\alpha$ puts $1/\\alpha \\in \\overline{\\mathbb{Q}}$, making $\\overline{\\mathbb{Q}}$ a subfield of $\\mathbb{C}$.',
             },
           ],
         },
@@ -2854,8 +2868,8 @@ export const CH10_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       },
     ],
     thinkPrompt: {
-      question: 'Think: $\\sqrt{2} \\in \\overline{\\mathbb{Z}}$ and $2 \\in \\overline{\\mathbb{Z}}$, yet is their quotient $\\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$ in $\\overline{\\mathbb{Z}}$? Which algebraic integers $\\alpha \\in \\overline{\\mathbb{Z}}$ do have inverses $1/\\alpha \\in \\overline{\\mathbb{Z}}$?',
-      answer: 'No: $1/\\sqrt{2}$ has minimal polynomial $X^2 - \\frac{1}{2} \\notin \\mathbb{Z}[X]$, so by Theorem 10.19(a) it is not an algebraic integer. In general, reversing $m_\\alpha(X) = X^d + c_{d-1} X^{d-1} + \\dots + c_0 \\in \\mathbb{Z}[X]$ shows $m_{1/\\alpha}(X) = X^d + \\frac{c_1}{c_0} X^{d-1} + \\dots + \\frac{1}{c_0}$ lies in $\\mathbb{Z}[X]$ precisely when the constant term satisfies $c_0 = \\pm 1$ (these are the algebraic units, such as $\\frac{1 + \\sqrt{5}}{2}$ with $c_0 = -1$).',
+      question: 'Think: $\\sqrt{2} \\in \\overline{\\mathbb{Z}}$ and $2 \\in \\overline{\\mathbb{Z}}$, yet is their quotient $\\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$ in $\\overline{\\mathbb{Z}}$? Which nonzero algebraic integers $\\alpha \\in \\overline{\\mathbb{Z}}$ do have inverses $1/\\alpha \\in \\overline{\\mathbb{Z}}$?',
+      answer: 'No: $1/\\sqrt{2}$ has minimal polynomial $X^2 - \\frac{1}{2} \\notin \\mathbb{Z}[X]$, so by Theorem 10.19(a) it is not an algebraic integer. For any nonzero $\\alpha \\in \\overline{\\mathbb{Z}}$, reversing $m_\\alpha(X) = X^d + c_{d-1} X^{d-1} + \\dots + c_0 \\in \\mathbb{Z}[X]$ ($c_0 \\neq 0$) shows $m_{1/\\alpha}(X) = X^d + \\frac{c_1}{c_0} X^{d-1} + \\dots + \\frac{1}{c_0}$ lies in $\\mathbb{Z}[X]$ precisely when the constant term satisfies $c_0 = \\pm 1$ (these are the algebraic units, such as $\\frac{1 + \\sqrt{5}}{2}$ with $c_0 = -1$).',
     },
   },
 };

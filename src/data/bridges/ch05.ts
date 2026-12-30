@@ -20,7 +20,7 @@ export const CH05_BRIDGES: ProofItemData[] = [
     steps: [
       {
         label: '1. Prime modulus p: Fermat’s Little Theorem',
-        whyMove: 'First check whether the modulus $p$ is prime and $p \\nmid a$; if so, the exponent reduces cleanly modulo $p - 1$ (and even faster if a smaller power hits $\\pm 1$).',
+        whyMove: 'First check whether the modulus $p$ is prime and $p \\nmid a$; if so, the exponent reduces cleanly modulo $p - 1$ (and even faster if a smaller divisor of $p - 1$ already hits $\\pm 1$).',
         lines: [
           {
             math: 'p \\nmid a \\implies a^{p-1} \\equiv 1 \\pmod{p}, \\qquad \\forall\\, a \\in \\mathbb{Z}:\\; a^p \\equiv a \\pmod{p}',
@@ -63,7 +63,7 @@ export const CH05_BRIDGES: ProofItemData[] = [
       },
       {
         label: '3. Non-coprime base gcd(a, n) > 1: split by CRT or shift',
-        whyMove: 'Whenever $\\gcd(a, n) > 1$, stop before applying Euler directly: separate the shared prime factors by CRT so coprime pieces use Euler and shared pieces vanish.',
+        whyMove: 'Whenever $\\gcd(a, n) > 1$, stop before applying Euler directly (for instance, $2^{40} \\equiv 1 \\pmod{100}$ fails because $2^{40}$ is even): separate the shared prime factors by CRT so coprime pieces use Euler and shared pieces vanish.',
         lines: [
           {
             math: '2^{100} \\bmod 100:\\quad 100 = 4 \\cdot 25 \\implies 2^{100} \\equiv 0 \\pmod{4}',
@@ -75,7 +75,7 @@ export const CH05_BRIDGES: ProofItemData[] = [
           },
           {
             math: '2^{100} \\equiv 0 \\pmod{4},\\; 2^{100} \\equiv 1 \\pmod{25} \\xrightarrow{\\text{CRT}} 2^{100} \\equiv 76 \\pmod{100}',
-            reason: 'Checking multiples of $25$ plus $1$ ($1, 26, 51, 76$) lands on $76 = 4 \\cdot 19$; Lem 5.15 also yields $2^{40 + (100 \\bmod 40)} = 2^{60} \\equiv 76$.',
+            reason: 'Checking multiples of $25$ plus $1$ ($1, 26, 51, 76$) lands on $76 = 4 \\cdot 19$; alternatively, Lemma 5.15 shifts the exponent directly to $2^{40 + (100 \\bmod 40)} = 2^{60} \\equiv 76 \\pmod{100}$.',
             highlight: true,
           },
         ],
@@ -88,7 +88,7 @@ export const CH05_BRIDGES: ProofItemData[] = [
         chips: [{ text: 'When $\\gcd(a, n) > 1$, split $n$ into prime powers', tone: 'violet', tag: 'b50-trap' }],
       },
       {
-        label: '4. Power towers a^(b^c) mod n: work from the bottom up',
+        label: '4. Power towers modulo n: work from the bottom up',
         whyMove: 'Find the period of the bottom base $a$ modulo $n$ first, then push the problem one level up by reducing the upper tower $b^c$ modulo that period.',
         lines: [
           {
@@ -174,7 +174,7 @@ export const CH05_BRIDGES: ProofItemData[] = [
           },
           {
             math: 'p \\mid (a - 1)(a + 1) \\xrightarrow{\\text{Lem 2.6}} p \\mid (a - 1) \\;\\text{ or }\\; p \\mid (a + 1) \\iff a \\in \\{1,\\; p - 1\\}',
-            reason: 'For odd prime $p$, no interior residue in $\\{2, \\dots, p - 2\\}$ is self-inverse, leaving $(p - 3)/2$ disjoint pairs (and $p = 2$ gives $1! \\equiv -1 \\pmod{2}$).',
+            reason: 'For an odd prime $p$, Euclid’s Lemma (Lemma 2.6) leaves no interior residue in $\\{2, \\dots, p - 2\\}$ self-inverse, giving $(p - 3)/2$ disjoint pairs (and $p = 2$ gives $1! = 1 \\equiv -1 \\pmod{2}$ directly).',
             highlight: true,
           },
         ],
@@ -218,7 +218,7 @@ export const CH05_BRIDGES: ProofItemData[] = [
           },
           {
             math: 'a = b \\; (n = a^2):\\quad a \\ge 3 \\implies 1 < a < 2a < a^2 = n \\implies a \\cdot (2a) \\mid (n - 1)! \\implies n \\mid (n - 1)!',
-            reason: 'For any odd prime $a \\ge 3$, both $a$ and $2a$ fit strictly below $a^2$, supplying two factors of $a$.',
+            reason: 'Since $a$ is prime and $a \\ge 3$, both $a$ and $2a$ fit strictly below $a^2$, supplying two factors of $a$.',
             highlight: true,
           },
           {

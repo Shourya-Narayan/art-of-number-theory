@@ -48,8 +48,8 @@ export const dirichletHyperbolaProof: ProofModule = {
         const N = clamp(Math.round(val), 6, 25);
         const d = computeDirichletHyperbola(N);
         return [
-          { text: `H_${N} = {(d,q) : d·q ≤ ${N}}`, tag: 'hyp', tone: 'red' },
-          { text: `|H_${N}| = ∑_{k=1}^{${N}} τ(k) = ${d.totalDivisorSum}`, tag: 'hyp', tone: 'blue' },
+          { text: `H(${N}) = {(d, q) : d·q ≤ ${N}}`, tag: 'hyp', tone: 'red' },
+          { text: `|H(${N})| = ∑ τ(k) (k = 1..${N}) = ${d.totalDivisorSum}`, tag: 'hyp', tone: 'blue' },
         ];
       },
     },
@@ -61,7 +61,7 @@ export const dirichletHyperbolaProof: ProofModule = {
         const d = computeDirichletHyperbola(N);
         return [
           { text: `s = ⌊√${N}⌋ = ${d.s}`, tag: 'overlap', tone: 'gold' },
-          { text: `Each wing: ∑_{d=1}^{${d.s}} ⌊${N}/d⌋ = ${d.wingCount}`, tag: 'wings', tone: 'violet' },
+          { text: `Each wing (d = 1..${d.s}): ∑ ⌊${N}/d⌋ = ${d.wingCount}`, tag: 'wings', tone: 'violet' },
         ];
       },
     },
@@ -142,23 +142,35 @@ export const dirichletHyperbolaProof: ProofModule = {
       const [sxS, sy0] = frame.toXY(dir.s, 0);
       const sqW = sxS - sx0;
       const sqH = sy0 - syS;
+      const sqAlpha = stepIdx === 1 ? prog : 1;
       roughRoundRect(ctx, sx0, syS, sqW, sqH, 3, {
         fill: pal.goldSoft,
         stroke: pal.gold,
         lw: hoverTag === 'overlap' ? 3.2 : 2.3,
-        alpha: stepIdx === 1 ? prog : 1,
+        alpha: sqAlpha,
         seed: 25200,
       });
       hachureRect(ctx, sx0 + 2, syS + 2, sqW - 4, sqH - 4, {
         stroke: pal.gold,
         gap: 8,
-        alpha: 0.35 * (stepIdx === 1 ? prog : 1),
+        alpha: 0.35 * sqAlpha,
         seed: 25210,
       });
-      handLabel(ctx, `s×s = ${dir.overlap}`, sx0 + sqW * 0.5, syS - 14, {
+      const [sqLblX, sqLblY] = frame.toXY(dir.s + 1.15, dir.s + 1.15);
+      const lblSqX = Math.max(sxS + 10, sqLblX);
+      const lblSqY = Math.min(syS - 16, sqLblY);
+      roughLine(ctx, sxS + 1, syS - 1, lblSqX - 3, lblSqY + 4, {
+        stroke: pal.gold,
+        lw: 1.4,
+        alpha: 0.75 * sqAlpha,
+        seed: 25220,
+      });
+      handLabel(ctx, `s×s = ${dir.overlap}`, lblSqX, lblSqY, {
         size: size < 180 ? 13 : 16,
         color: pal.gold,
+        align: 'left',
         halo: pal.halo,
+        alpha: sqAlpha,
       });
     }
 
@@ -214,7 +226,7 @@ export const dirichletHyperbolaProof: ProofModule = {
     const summary: SummaryLine[] = [
       { text: `Hyperbola: d·q ≤ ${N}`, color: pal.red, tag: 'hyp' },
       { text: `Split at s = ⌊√${N}⌋ = ${dir.s}`, color: pal.gold, tag: 'overlap' },
-      { text: `Wing sum ∑_{d=1}^${dir.s} ⌊${N}/d⌋ = ${dir.wingCount}`, color: pal.blue, size: 18, tag: 'wings' },
+      { text: `Wing sum (d = 1..${dir.s}): ∑ ⌊${N}/d⌋ = ${dir.wingCount}`, color: pal.blue, size: 18, tag: 'wings' },
       { text: `Double-counted s² = ${dir.overlap}`, color: pal.gold, size: 18, tag: 'overlap' },
       {
         text: `∑τ(k) = 2(${dir.wingCount}) − ${dir.overlap} = ${dir.totalDivisorSum}`,

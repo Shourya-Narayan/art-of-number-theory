@@ -28,7 +28,7 @@ export const CH06_BRIDGES: ProofItemData[] = [
           },
           {
             math: '\\gcd(2, 2) = 2 > 1 \\implies \\tau(2 \\cdot 2) = \\tau(4) = 3 \\neq 4 = \\tau(2)\\tau(2)',
-            reason: 'Non-coprime products do not split unless $f$ is completely multiplicative; keep each prime power $p^k$ intact.',
+            reason: 'Non-coprime products do not split unless $f$ is completely multiplicative (so $\\tau(p^2) \\ne \\tau(p)\\tau(p)$); keep each prime power $p^k$ intact.',
             highlight: true,
           },
         ],
@@ -48,8 +48,8 @@ export const CH06_BRIDGES: ProofItemData[] = [
             reason: 'A prime power $p^k$ has divisors $1, p, \\dots, p^k$, giving $k + 1$ divisors and a finite geometric sum.',
           },
           {
-            math: '\\varphi(p^k) = p^k - p^{k-1} \\; (k \\ge 1), \\qquad \\mu(p^k) = \\begin{cases} 1 & k = 0, \\\\ -1 & k = 1, \\\\ 0 & k \\ge 2 \\end{cases}',
-            reason: 'Removing multiples of $p$ yields $\\varphi(p^k)$, while $\\mu(p^k)$ drops to $0$ as soon as $k \\ge 2$.',
+            math: '\\varphi(1) = 1,\\; \\varphi(p^k) = p^k - p^{k-1} \\; (k \\ge 1), \\qquad \\mu(p^k) = \\begin{cases} 1 & k = 0, \\\\ -1 & k = 1, \\\\ 0 & k \\ge 2 \\end{cases}',
+            reason: 'Removing multiples of $p$ yields $\\varphi(p^k)$ (with $\\varphi(1) = 1$), while $\\mu(p^k)$ drops to $0$ as soon as $k \\ge 2$.',
           },
           {
             math: 'n = 360 = 2^3 \\cdot 3^2 \\cdot 5^1 \\implies \\tau(360) = 4 \\cdot 3 \\cdot 2 = 24, \\qquad \\varphi(360) = 4 \\cdot 6 \\cdot 4 = 96',
@@ -213,7 +213,7 @@ export const CH06_BRIDGES: ProofItemData[] = [
           },
           {
             math: 'F * \\mu = (f * \\mathbf{1}) * \\mu = f * (\\mathbf{1} * \\mu) = f * \\varepsilon = f \\iff f(n) = \\sum_{d \\mid n} \\mu(d)\\, F\\!\\left(\\frac{n}{d}\\right)',
-            reason: 'Because $\\mathbf{1} * \\mu = \\varepsilon$, convolving $F$ with $\\mu$ cancels every proper-divisor contribution and recovers $f(n)$.',
+            reason: 'Because $\\mathbf{1} * \\mu = \\varepsilon$, convolving $F$ with $\\mu$ cancels every proper-divisor contribution and recovers $f(n)$ (e.g., recovering primitive binary strings of minimal period $n$ from all $2^n$ strings of length $n$).',
             highlight: true,
           },
         ],

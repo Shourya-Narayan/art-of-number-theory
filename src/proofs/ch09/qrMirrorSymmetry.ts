@@ -14,6 +14,9 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 const MIRROR_PRIMES = [5, 7, 11, 13, 17, 19];
 
+const SUP_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const toSup = (n: number): string => String(n).replace(/\d/g, (d) => SUP_DIGITS[Number(d)]);
+
 export const qrMirrorSymmetryProof: ProofModule = {
   id: 'qr-mirror-symmetry',
   chapter: 9,
@@ -39,7 +42,7 @@ export const qrMirrorSymmetryProof: ProofModule = {
       duration: 2100,
       chips: (v) => {
         const p = MIRROR_PRIMES[clamp(Math.round(v), 0, MIRROR_PRIMES.length - 1)];
-        return [{ text: `(a/${p}) ≡ a^((${p}−1)/2) (mod ${p})`, tag: 'euler', tone: 'blue' }];
+        return [{ text: `(a/${p}) ≡ a${toSup((p - 1) / 2)} (mod ${p})`, tag: 'euler', tone: 'blue' }];
       },
     },
     {
@@ -51,7 +54,7 @@ export const qrMirrorSymmetryProof: ProofModule = {
       },
     },
     {
-      label: '3 · Mirror Symmetry (-a / p) = (-1 / p)(a / p)',
+      label: '3 · Mirror Symmetry (−a / p) = (−1 / p)(a / p)',
       duration: 2600,
       isResult: true,
       chips: (v) => {
@@ -182,7 +185,7 @@ export const qrMirrorSymmetryProof: ProofModule = {
     const fItem = mir.items[focusK - 1];
     const summary: SummaryLine[] = [
       { text: `Prime p = ${p} ≡ ${p % 4} (mod 4)`, color: mir.negOneIsQR ? pal.green : pal.red, tag: 'mirror' },
-      { text: `(-1/${p}) = (−1)^${mir.half} = ${mir.negOneIsQR ? '+1' : '−1'}`, color: pal.violet, tag: 'euler' },
+      { text: `(−1/${p}) = (−1)${toSup(mir.half)} = ${mir.negOneIsQR ? '+1' : '−1'}`, color: pal.violet, tag: 'euler' },
       { text: `Focus k = ${fItem.k} ↔ −k ≡ ${fItem.mirror} (mod ${p})`, color: pal.ink, size: 17, divider: true, tag: 'mirror' },
       {
         text: `(${fItem.k}/${p}) = ${fItem.isQR ? '+1' : '−1'},  (${fItem.mirror}/${p}) = ${fItem.mirrorIsQR ? '+1' : '−1'}`,

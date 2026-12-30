@@ -63,7 +63,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'By Thm 4.2(2), the stronger $\\bmod 8$ congruence implies both $\\bmod 4$ conditions.',
           },
           {
-            math: 'x \\equiv 1 \\pmod{8},\\quad x \\equiv 2 \\pmod{3},\\quad x \\equiv 3 \\pmod{5}, \\qquad L = \\operatorname{lcm}(12, 20, 24) = 8 \\cdot 3 \\cdot 5 = 120',
+            math: '\\begin{aligned} &x \\equiv 1 \\pmod{8},\\quad x \\equiv 2 \\pmod{3},\\quad x \\equiv 3 \\pmod{5}, \\\\ &L = \\operatorname{lcm}(12, 20, 24) = 8 \\cdot 3 \\cdot 5 = 120 \\end{aligned}',
             reason: 'Keeping the maximal power of each prime leaves a pairwise coprime system modulo $120$.',
             highlight: true,
           },
@@ -429,7 +429,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'Apply the sum invariant to all three CRSs simultaneously so the right-hand side doubles to $m(m - 1) \\equiv 0 \\pmod{m}$, forcing $m$ to divide $\\frac{m(m - 1)}{2}$.',
         lines: [
           {
-            math: '\\frac{m(m - 1)}{2} \\equiv \\sum_{i=1}^{m} (a_i + b_i) = \\sum_{i=1}^{m} a_i + \\sum_{i=1}^{m} b_i \\equiv 2 \\cdot \\frac{m(m - 1)}{2} = m(m - 1) \\equiv 0 \\pmod{m}',
+            math: '\\begin{aligned} \\frac{m(m - 1)}{2} &\\equiv \\sum_{i=1}^{m} (a_i + b_i) = \\sum_{i=1}^{m} a_i + \\sum_{i=1}^{m} b_i \\\\ &\\equiv 2 \\cdot \\frac{m(m - 1)}{2} = m(m - 1) \\equiv 0 \\pmod{m} \\end{aligned}',
             reason: 'Evaluate the sum of $\\{a_i + b_i\\}$ directly and by linearity across $\\{a_i\\}$ and $\\{b_i\\}$.',
           },
           {
@@ -460,7 +460,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\{a_i + b_i\\}_{i=1}^{m} = \\{2i\\}_{i=1}^{m} \\text{ is a CRS modulo } m \\iff m \\text{ is odd}',
-            reason: 'By Lem 4.9(2), scaling a CRS by $2$ stays a CRS whenever $\\gcd(2, m) = 1$.',
+            reason: 'By Lem 4.9(2), scaling a CRS by $2$ stays a CRS whenever $\\gcd(2, m) = 1$, giving all odd positive integers $m \\ge 1$ as the complete answer.',
             highlight: true,
           },
         ],
@@ -513,7 +513,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: 'p^2 \\mid \\operatorname{num}(H_{p-1}) \\iff pA \\equiv 0 \\pmod{p^2} \\iff A \\equiv 0 \\pmod{p}',
-            reason: 'Dividing $pa \\equiv 0 \\pmod{p^2}$ by $\\gcd(p, p^2) = p$ via Thm 4.3 drops the target from mod $p^2$ to mod $p$.',
+            reason: 'Since $H_{p-1} = pA \\in \\mathbb{Z}_{(p^2)}$ has denominator coprime to $p$, letting $a \\in \\mathbb{Z}$ represent $A \\pmod{p^2}$ and dividing $pa \\equiv 0 \\pmod{p^2}$ by $\\gcd(p, p^2) = p$ (Thm 4.3) drops the target to $A \\equiv 0 \\pmod{p}$.',
             highlight: true,
           },
         ],
@@ -535,8 +535,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Replace the denominator modulo $p$ using Lem 4.12(1) since $\\gcd(k, p) = 1$.',
           },
           {
-            math: '(p - k)^2 \\equiv k^2 \\pmod{p} \\implies 2A \\equiv -\\sum_{k=1}^{(p-1)/2} \\left(\\frac{1}{k^2} + \\frac{1}{(p - k)^2}\\right) = -\\sum_{k=1}^{p-1} \\frac{1}{k^2} \\pmod{p}',
-            reason: 'Symmetry doubles the half-sum into the full reciprocal-squares sum over $\\{1, \\dots, p - 1\\}$.',
+            math: '\\begin{aligned} 2A &\\equiv -\\sum_{k=1}^{(p-1)/2} \\left(\\frac{1}{k^2} + \\frac{1}{(p - k)^2}\\right) \\\\ &= -\\sum_{k=1}^{p-1} \\frac{1}{k^2} \\pmod{p} \\end{aligned}',
+            reason: 'Since $(p - k)^2 \\equiv k^2 \\pmod{p}$, symmetry doubles the half-sum into the full reciprocal-squares sum over $\\{1, \\dots, p - 1\\}$.',
           },
           {
             math: '\\sum_{k=1}^{p-1} \\frac{1}{k^2} \\equiv \\sum_{j=1}^{p-1} j^2 = \\frac{(p - 1)p(2p - 1)}{6} \\pmod{p}',
@@ -640,10 +640,10 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\{a_i : i \\ne i_0\\} = \\{b_i : i \\ne i_0\\} = \\{1, 2, \\dots, p - 1\\}',
-            reason: 'Deleting $a_{i_0} = b_{i_0} = p$ leaves all $p - 1$ nonzero residues in each permutation.',
+            reason: 'Deleting $a_{i_0} = b_{i_0} = p$ leaves all $p - 1$ nonzero residues in each permutation (and for $i \\neq i_0$, $p \\nmid a_i, b_i$ forces $p \\nmid a_i b_i$ by Lem 2.6).',
           },
           {
-            math: '\\prod_{i \\ne i_0} (a_i b_i) = \\left(\\prod_{i \\ne i_0} a_i\\right)\\left(\\prod_{i \\ne i_0} b_i\\right) = \\bigl((p - 1)!\\bigr)^2 \\equiv (-1)^2 = 1 \\pmod{p}',
+            math: '\\begin{aligned} \\prod_{i \\ne i_0} (a_i b_i) &= \\left(\\prod_{i \\ne i_0} a_i\\right)\\left(\\prod_{i \\ne i_0} b_i\\right) \\\\ &= \\bigl((p - 1)!\\bigr)^2 \\equiv (-1)^2 = 1 \\pmod{p} \\end{aligned}',
             reason: 'Apply Wilson’s Theorem $(p - 1)! \\equiv -1 \\pmod{p}$ (Lem 4.10) to each factor.',
             highlight: true,
           },
@@ -737,12 +737,12 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'Merge the two smallest prime-square moduli ($4$ and $9$) first by spotting $7$ directly, cutting the remaining CRT work down to one linear congruence modulo $25$.',
         lines: [
           {
-            math: '4 \\mid (n + 1),\\; 9 \\mid (n + 2),\\; 25 \\mid (n + 3) \\iff n \\equiv 3 \\pmod{4},\\; n \\equiv 7 \\pmod{9},\\; n \\equiv 22 \\pmod{25}',
+            math: '\\begin{aligned} &4 \\mid (n + 1),\\; 9 \\mid (n + 2),\\; 25 \\mid (n + 3) \\\\ \\iff\\; &n \\equiv 3 \\pmod{4},\\; n \\equiv 7 \\pmod{9},\\; n \\equiv 22 \\pmod{25} \\end{aligned}',
             reason: 'Translate each divisibility $p_i^2 \\mid (n + i)$ into its least nonnegative residue for $n$.',
           },
           {
-            math: '7 \\equiv 3 \\pmod{4} \\;\\land\\; 7 \\equiv 7 \\pmod{9}, \\quad \\gcd(4, 9) = 1 \\implies n \\equiv 7 \\pmod{36} \\iff n = 7 + 36t',
-            reason: 'By Thm 4.7, $n = 7$ is the unique solution modulo $4 \\cdot 9 = 36$.',
+            math: '\\begin{aligned} 7 \\equiv 3 \\pmod{4},\\; 7 \\equiv 7 \\pmod{9} \\implies n \\equiv 7 \\pmod{36} \\iff n = 7 + 36t \\end{aligned}',
+            reason: 'Because $\\gcd(4, 9) = 1$, Thm 4.7 makes $n = 7$ the unique solution modulo $4 \\cdot 9 = 36$.',
             highlight: true,
           },
         ],
@@ -759,7 +759,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Subtract $7$ and reduce $36 \\equiv 11 \\pmod{25}$.',
           },
           {
-            math: '9 \\cdot 11 = 99 \\equiv -1 \\pmod{25} \\implies -t \\equiv 9 \\cdot 15 = 135 \\equiv 10 \\pmod{25} \\implies t \\equiv 15 \\pmod{25}',
+            math: '\\begin{aligned} 9 \\cdot 11 = 99 \\equiv -1 \\pmod{25} &\\implies -t \\equiv 9 \\cdot 15 = 135 \\equiv 10 \\pmod{25} \\\\ &\\implies t \\equiv 15 \\pmod{25} \\end{aligned}',
             reason: 'Multiply by $9$ ($\\gcd(9, 25) = 1$, Thm 4.3) to isolate $t$ modulo $25$.',
           },
           {
@@ -837,7 +837,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         label: '2. Subtract to Form a Positive 0–1 Multiple',
         lines: [
           {
-            math: 'R_j - R_i = \\sum_{t=i}^{j-1} 10^t = 10^i \\sum_{t=0}^{j-i-1} 10^t = R_{j-i} \\cdot 10^i = \\underbrace{11\\dots 1}_{j-i \\text{ ones}}\\underbrace{00\\dots 0}_{i \\text{ zeros}}',
+            math: '\\begin{aligned} R_j - R_i &= \\sum_{t=i}^{j-1} 10^t = 10^i \\sum_{t=0}^{j-i-1} 10^t = R_{j-i} \\cdot 10^i \\\\ &= \\underbrace{11\\dots 1}_{j-i \\text{ ones}}\\underbrace{00\\dots 0}_{i \\text{ zeros}} \\end{aligned}',
             reason: 'The trailing $i$ ones cancel cleanly, leaving $j - i \\ge 1$ ones followed by $i$ zeros.',
           },
           {
@@ -917,7 +917,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
               },
               {
                 math: "2^a 5^b \\mid 10^{\\max(a, b)} \\;\\land\\; n' \\mid R_{\\varphi(9n')} \\implies n \\mid 10^{\\max(a, b)} R_{\\varphi(9n')}",
-                reason: "Because $\\gcd(2^a 5^b, n') = 1$, appending $\\max(a, b)$ zeros yields a $0$–$1$ multiple of $n$.",
+                reason: "Multiplying the two divisibilities (Thm 1.5(c)) appends $\\max(a, b)$ trailing zeros to yield a $0$–$1$ multiple of $n$.",
                 highlight: true
               }
             ],
@@ -1166,8 +1166,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Use fraction arithmetic in $\\mathbb{Z}_{(693)}$ (Lem 4.12(2)); $\\gcd(4, 693) = 1$ keeps $-1/4$ valid.',
           },
           {
-            math: '4y \\equiv -1 \\equiv 692 \\pmod{693} \\implies y \\equiv \\frac{692}{4} = 173 \\pmod{693}',
-            reason: 'Adjust $-1$ by $+693$ to make it divisible by $4$, yielding remainder $173$.',
+            math: '4(x^2 + x) \\equiv -1 \\equiv 692 \\pmod{693} \\implies x^2 + x \\equiv \\frac{692}{4} = 173 \\pmod{693}',
+            reason: 'Adjust $-1$ by $+693$ to make it divisible by $4$ (since $\\gcd(4, 693) = 1$, Def 4.11), yielding remainder $173$.',
             highlight: true,
           },
         ],
@@ -1260,7 +1260,7 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '6 \\mid (m - 1)m(2m - 1) \\;\\land\\; \\gcd(6, m) = 1 \\implies 6 \\mid (m - 1)(2m - 1)',
-            reason: 'Euclid’s Lemma (Thm 1.8(d)) forces $6$ to divide the complementary factor, not $m$.',
+            reason: 'Because $\\sum_{k=0}^{m-1} k^2 \\in \\mathbb{Z}$ gives $6 \\mid (m - 1)m(2m - 1)$, Euclid’s Lemma (Thm 1.8(d)) forces $6$ to divide the complementary factor.',
           },
           {
             math: '\\sum_{i=1}^{m} r_i^2 \\equiv m \\cdot \\frac{(m - 1)(2m - 1)}{6} \\equiv 0 \\pmod{m}',
@@ -1411,8 +1411,8 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'Factor $100$ into pairwise coprime moduli so CRT applies.',
           },
           {
-            math: '3 \\equiv -1,\\; 7 \\equiv -1 \\pmod{4} \\implies 3^{2026} + 7^{2026} \\equiv (-1)^{2026} + (-1)^{2026} = 1 + 1 = 2 \\pmod{4}',
-            reason: 'Because the exponent $2026$ is even, each $(-1)^{2026}$ evaluates to $+1$ (Thm 4.2(2)).',
+            math: '3 \\equiv 7 \\equiv -1 \\pmod{4} \\implies 3^{2026} + 7^{2026} \\equiv (-1)^{2026} + (-1)^{2026} = 2 \\pmod{4}',
+            reason: 'Because the exponent $2026$ is even, each $(-1)^{2026}$ evaluates to $+1$ (Thm 4.2(2)), summing to $2$.',
             highlight: true,
           },
         ],
@@ -1561,12 +1561,16 @@ export const CH04_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           'Practice both standard CRT moves on a small system: parametrize the larger modulus ($x = 5t + 4$), and also notice the shortcut $x \\equiv -1$ modulo both $3$ and $5$.',
         lines: [
           {
-            math: 'x = 5t + 4 \\equiv 2t + 1 \\equiv 2 \\pmod{3} \\iff 2t \\equiv 1 \\equiv 4 \\pmod{3} \\iff t \\equiv 2 \\pmod{3}',
-            reason: 'Substitute $x = 5t + 4$ into mod $3$ and cancel $2$ using $\\gcd(2, 3) = 1$.',
+            math: 'x = 5t + 4 \\equiv 2t + 1 \\equiv 2 \\pmod{3} \\iff 2t \\equiv 4 \\pmod{3} \\iff t \\equiv 2 \\pmod{3}',
+            reason: 'Substitute $x = 5t + 4$ into mod $3$, shift $1 \\equiv 4 \\pmod{3}$, and cancel $2$ using $\\gcd(2, 3) = 1$.',
           },
           {
-            math: 'x \\equiv 5(2) + 4 = 14 \\pmod{15} \\quad \\bigl(\\text{or } x \\equiv -1 \\pmod{3},\\; x \\equiv -1 \\pmod{5} \\xrightarrow{\\text{Thm 4.7}} x \\equiv -1 \\equiv 14 \\pmod{15}\\bigr)',
-            reason: 'Both methods give $x \\equiv 14 \\pmod{15}$, so the smallest positive solution is $x = 14$.',
+            math: 'x \\equiv 5(2) + 4 = 14 \\pmod{15}',
+            reason: 'Back-substituting $t \\equiv 2 \\pmod{3}$ yields the smallest positive solution $x = 14$.',
+          },
+          {
+            math: 'x \\equiv -1 \\pmod{3},\\; x \\equiv -1 \\pmod{5} \\xrightarrow{\\text{Thm 4.7}} x \\equiv -1 \\equiv 14 \\pmod{15}',
+            reason: 'Shortcut: spotting the common deficit $-1$ modulo both $3$ and $5$ recovers $x = 14$ immediately.',
             highlight: true,
           },
         ],

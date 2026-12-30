@@ -109,13 +109,17 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '1. Equivalence of composite and nontrivial product $n = ab$',
           lines: [
             {
-              math: 'n > 1 \\text{ not prime} \\implies \\exists\\, a \\mid n \\text{ with } a > 0,\\; a \\notin \\{1, n\\}',
-              reason: 'By Def 2.1, $n$ must have a positive divisor other than $1$ and $n$.',
+              math: 'n > 1 \\text{ not prime} \\implies \\exists\\, a \\mid n \\text{ with } a > 0,\\; a \\notin \\{1, n\\}, \\quad b := \\frac{n}{a} \\in \\mathbb{Z}_{>0}',
+              reason: 'By Def 2.1, $n$ has a positive divisor $a$ other than $1$ and $n$, giving positive cofactor $b = n/a$ with $n = ab$.',
             },
             {
               math: 'n = ab \\implies 1 < a < n \\;\\land\\; 1 < b < n',
               reason: 'By Thm 1.5(f), $a \\le n$, so $1 < a < n$; likewise $b = n/a$ satisfies $1 < b < n$. Swap $a, b$ if needed so $1 < a \\le b < n$.',
               highlight: true,
+            },
+            {
+              math: 'n = ab \\; (1 < a \\le b < n) \\implies a \\mid n,\\; a > 0,\\; a \\notin \\{1, n\\} \\implies n \\text{ is composite}',
+              reason: 'Conversely, any nontrivial split $n = ab$ exhibits a positive divisor $a \\notin \\{1, n\\}$, proving $n$ is not prime.',
             },
           ],
         },
@@ -251,11 +255,11 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '2. Prove $p$ must be prime',
           lines: [
             {
-              math: '\\text{Suppose } p \\text{ has a proper divisor } d \\text{ with } 1 < d < p',
+              math: '\\text{Suppose } p \\text{ has a proper divisor } c \\text{ with } 1 < c < p',
               reason: 'Assume for contradiction that $p$ is composite (Def 2.1).',
             },
             {
-              math: 'd \\mid p \\;\\land\\; p \\mid n \\xrightarrow{\\text{Thm 1.5(d)}} d \\mid n \\implies d \\in S \\text{ with } d < p \\; (\\bot)',
+              math: 'c \\mid p \\;\\land\\; p \\mid n \\xrightarrow{\\text{Thm 1.5(d)}} c \\mid n \\implies c \\in S \\text{ with } c < p \\; (\\bot)',
               reason: 'Contradicts $p = \\min S$, so $p$ is prime.',
               highlight: true,
             },
@@ -556,8 +560,8 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Assume for contradiction that an ambiguous integer $> 1$ exists, and pick the least one (Def 1.1).',
             },
             {
-              math: 'r = 1 \\implies p_1 = q_1 \\cdots q_s \\implies s = 1 \\;\\land\\; p_1 = q_1 \\; (\\bot) \\implies r, s \\ge 2',
-              reason: 'A prime cannot equal a product of $\\ge 2$ primes (Def 2.1), so both sides have at least $2$ factors.',
+              math: 'r = 1 \\implies p_1 = q_1 \\cdots q_s \\implies s = 1 \\;\\land\\; p_1 = q_1 \\; (\\bot); \\quad \\text{symmetrically } s \\neq 1 \\implies r, s \\ge 2',
+              reason: 'A prime cannot equal a product of $\\ge 2$ primes (Def 2.1), ruling out $r = 1$ and symmetrically $s = 1$; thus both sides have at least $2$ factors.',
             },
             {
               math: 'p_1 \\mid q_1 q_2 \\cdots q_s \\xrightarrow{\\text{Lem 2.6}} p_1 = q_j \\text{ for some } 1 \\le j \\le s',
@@ -566,7 +570,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\frac{n}{p_1} = p_2 \\cdots p_r = q_1 \\cdots \\widehat{q_j} \\cdots q_s \\qquad \\left(1 < \\frac{n}{p_1} < n\\right)',
-              reason: 'Because $r \\ge 2$, we have $n/p_1 \\ge p_2 > 1$ and $n/p_1 < n$; by minimality of $n$, both factorizations of $n/p_1$ agree up to order.',
+              reason: 'Here $\\widehat{q_j}$ denotes omitting $q_j$. Because $r \\ge 2$, we have $n/p_1 \\ge p_2 > 1$ and $n/p_1 < n$; by minimality of $n$, both factorizations of $n/p_1$ agree up to order.',
             },
             {
               math: '\\text{Re-inserting } p_1 = q_j \\text{ matches both factorizations of } n \\; (\\bot)',
@@ -602,7 +606,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       rows: [
         {
           badge: '$n > 1$',
-          title: 'Unique Ascending Form',
+          title: 'Canonical Form',
           highlight: true,
           parts: [
             { type: 'pill', math: 'n = p_1^{a_1} p_2^{a_2} \\cdots p_k^{a_k}', tone: 'green' },
@@ -837,7 +841,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\text{Every prime } q \\mid (4P - 1) \\text{ is odd} \\xrightarrow{\\text{Thm 1.3}} q \\text{ has form } 4k + 1 \\text{ or } 4k + 3',
-              reason: 'By Thm 2.7, $4P - 1$ factors into odd primes.',
+              reason: 'By Thm 2.7, $4P - 1$ factors into primes, and since $4P - 1$ is odd, every prime factor satisfies $q \\neq 2$.',
             },
             {
               math: '\\text{If every prime } q \\mid (4P - 1) \\text{ had form } 4k + 1 \\xrightarrow{\\text{Step 1}} 4P - 1 \\text{ has form } 4k\' + 1 \\; (\\bot)',
@@ -863,7 +867,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Every prime $> 3$ leaves remainder $1$ or $5$ upon division by $6$ (Thm 1.3).',
             },
             {
-              math: '\\text{Step 1 rules out all } 6k + 1 \\implies \\exists\\text{ prime } q \\mid (6P - 1) \\text{ of form } 6k + 5; \\quad q \\mid P \\implies q \\mid 1 \\; (\\bot)',
+              math: '\\text{Step 1 rules out all } 6k + 1 \\implies \\exists\\text{ prime } q \\mid (6P - 1) \\text{ of form } 6k + 5; \\quad q \\mid P \\implies q \\mid \\bigl(6P - (6P - 1)\\bigr) = 1 \\; (\\bot)',
               reason: 'Produces a $6k + 5$ prime missing from $P$, contradiction.',
               highlight: true,
             },
@@ -888,13 +892,13 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
   '2/thm-2.11': {
     intuition: {
       kind: 'basic',
-      text: 'The factorial $n! = 1 \\cdot 2 \\cdot 3 \\cdots n$ is simultaneously divisible by every integer from $2$ up to $n$. Adding any such offset to $n!$ keeps that offset as a shared divisor of both terms, guaranteeing $n - 1$ consecutive composites in a row (and $n$ in a row using $(n + 1)!$).',
+      text: 'The factorial $n! = 1 \\cdot 2 \\cdot 3 \\cdots n$ is simultaneously divisible by every integer from $2$ up to $n$. Adding any such offset to $n!$ keeps that offset as a shared divisor of both terms, giving $n - 1$ consecutive composites in a row (or $n$ in a row using $(n+1)!$).',
     },
     statementFlow: {
       label: 'Statement:',
       rows: [
         {
-          badge: 'Length $n - 1$',
+          badge: '$n - 1$',
           title: 'Using $n!$',
           parts: [
             { type: 'pill', math: 'n \\ge 2', tone: 'blue' },
@@ -905,8 +909,8 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           ],
         },
         {
-          badge: 'Length $n$',
-          title: 'Shifted to $(n + 1)!$',
+          badge: '$n$',
+          title: 'Via $(n+1)!$',
           highlight: true,
           parts: [
             { type: 'pill', math: 'n \\ge 1', tone: 'blue' },
@@ -1022,7 +1026,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       rows: [
         {
           badge: 'Exact Power',
-          title: 'Unique $e \\ge 0$ ($p^e \\parallel n$)',
+          title: 'Exact Exponent',
           highlight: true,
           parts: [
             { type: 'pill', math: 'v_p(n) = e \\; (\\exists!\\, e \\in \\mathbb{Z}_{\\ge 0})', tone: 'green' },
@@ -1124,7 +1128,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'n = p^e m \\; (p \\nmid m) \\xrightarrow{\\text{Def 2.8}} e \\text{ is the canonical exponent of } p \\text{ in } n \\; (v_p(1) = 0)',
-              reason: 'Multiplying $p^e$ by the canonical factorization of $m$ places $p$ with exact multiplicity $e$ (and $0$ when $p \\nmid n$, including $n = 1$).',
+              reason: 'When $e > 0$, multiplying $p^e$ by the canonical factorization of $m$ gives $p$ exact multiplicity $e$ in Def 2.8; when $e = 0$ (including $n = 1$), $p \\nmid n$ so $p$ does not appear in Def 2.8.',
               highlight: true,
             },
           ],
@@ -1244,11 +1248,15 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           heading: '2. Part (3): clear denominators and compare $v_p$',
           lines: [
             {
-              math: '\\text{LHS} \\cdot \\text{denoms}:\\; 2\\max(\\alpha,\\beta,\\gamma) + \\min(\\alpha,\\beta) + \\min(\\beta,\\gamma) + \\min(\\gamma,\\alpha) = 2\\gamma + (\\alpha + \\beta + \\alpha)',
+              math: '\\operatorname{lcm}(a,b,c)^2\\gcd(a,b)\\gcd(b,c)\\gcd(c,a) = \\gcd(a,b,c)^2\\operatorname{lcm}(a,b)\\operatorname{lcm}(b,c)\\operatorname{lcm}(c,a)',
+              reason: 'Cross-multiply the positive denominators to obtain an equivalent integer product identity.',
+            },
+            {
+              math: 'v_p(\\text{cleared LHS}) = 2\\max(\\alpha,\\beta,\\gamma) + \\min(\\alpha,\\beta) + \\min(\\beta,\\gamma) + \\min(\\gamma,\\alpha) = 2\\gamma + (\\alpha + \\beta + \\alpha)',
               reason: 'With $\\alpha \\le \\beta \\le \\gamma$, the pairwise minima are $\\alpha, \\beta, \\alpha$.',
             },
             {
-              math: '\\text{RHS} \\cdot \\text{denoms}:\\; 2\\min(\\alpha,\\beta,\\gamma) + \\max(\\alpha,\\beta) + \\max(\\beta,\\gamma) + \\max(\\gamma,\\alpha) = 2\\alpha + (\\beta + \\gamma + \\gamma)',
+              math: 'v_p(\\text{cleared RHS}) = 2\\min(\\alpha,\\beta,\\gamma) + \\max(\\alpha,\\beta) + \\max(\\beta,\\gamma) + \\max(\\gamma,\\alpha) = 2\\alpha + (\\beta + \\gamma + \\gamma)',
               reason: 'Both sides equal $2\\alpha + \\beta + 2\\gamma$ for every prime $p$, proving equality by Thm 2.7.',
               highlight: true,
             },
@@ -1296,11 +1304,11 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
     },
     statementFlow: {
       label: 'Three Core Factorizations:',
-      subtitle: 'for all integers (and more generally in any integral domain, where nonzero $c$ cancels cleanly)',
+      subtitle: 'for all integers (more generally in any integral domain, where nonzero $c$ cancels cleanly) and $n \\in \\mathbb{Z}_{>0}$',
       rows: [
         {
           badge: '(1)',
-          title: 'SFFT (Monic $c = 1$ & Non-Monic)',
+          title: 'SFFT ($c \\neq 0$)',
           highlight: true,
           parts: [
             { type: 'pill', math: 'cxy + ax + by = k \\; (c \\neq 0)', tone: 'blue' },
@@ -1310,7 +1318,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(2)',
-          title: 'Power Telescoping ($n \\in \\mathbb{Z}_{>0}$)',
+          title: 'Power Telescoping',
           parts: [
             { type: 'pill', math: 'a^n - b^n = (a - b)\\sum_{j=0}^{n-1} a^{n-1-j} b^j', tone: 'gold' },
             { type: 'connector', text: '; odd $n$:' },
@@ -1409,7 +1417,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '= \\left(a^n + \\sum_{j=1}^{n-1} a^{n-j} b^j\\right) - \\left(\\sum_{j=1}^{n-1} a^{n-j} b^j + b^n\\right) = a^n - b^n',
-              reason: 'Set $i = j + 1$ in the second sum ($i = 1, \\dots, n$) and separate $j = 0$ ($a^n$) and $i = n$ ($b^n$); every middle term $1 \\le j \\le n - 1$ cancels (empty sum for $n = 1$).',
+              reason: 'Set $i = j + 1$ in the second sum ($i = 1, \\dots, n$), rename $i$ back to $j$, and separate $j = 0$ ($a^n$) and $j = n$ ($b^n$); every middle term $1 \\le j \\le n - 1$ cancels (empty sum for $n = 1$).',
               highlight: true,
             },
             {
@@ -1460,10 +1468,10 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       rows: [
         {
           badge: '(1)',
-          title: '$k$-th Root ($n \\ge 1, k \\ge 2$)',
+          title: '$k$-th Root',
           highlight: true,
           parts: [
-            { type: 'pill', math: '\\sqrt[k]{n} \\in \\mathbb{Q}', tone: 'blue' },
+            { type: 'pill', math: '\\sqrt[k]{n} \\in \\mathbb{Q} \\; (n \\ge 1,\\; k \\ge 2)', tone: 'blue' },
             { type: 'connector', text: '⇔', tone: 'accent' },
             { type: 'pill', math: '\\forall p,\\; k \\mid v_p(n)', tone: 'green' },
             { type: 'connector', text: '⇔', tone: 'accent' },
@@ -1472,9 +1480,9 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           badge: '(2)',
-          title: 'Log Ratio ($a, b \\ge 2$)',
+          title: 'Log Ratio',
           parts: [
-            { type: 'pill', math: '\\dfrac{\\ln a}{\\ln b} \\in \\mathbb{Q}', tone: 'blue' },
+            { type: 'pill', math: '\\dfrac{\\ln a}{\\ln b} \\in \\mathbb{Q} \\; (a, b \\ge 2)', tone: 'blue' },
             { type: 'connector', text: '⇔', tone: 'accent' },
             { type: 'pill', math: '\\exists\\, r, s \\in \\mathbb{Z}_{>0}:\\; a^r = b^s', tone: 'gold' },
             { type: 'connector', text: '⇔', tone: 'accent' },
@@ -1489,7 +1497,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             { type: 'connector', text: '&' },
             { type: 'pill', math: '\\exists\\, b \\in \\mathbb{R}:\\; a + b,\\; ab \\in \\mathbb{Q}', tone: 'gold' },
             { type: 'connector', text: 'imply', tone: 'accent' },
-            { type: 'pill', math: 'a = r \\pm \\sqrt{s} \\; (r, s \\in \\mathbb{Q},\\; s > 0,\\; \\sqrt{s} \\notin \\mathbb{Q})', tone: 'green' },
+            { type: 'pill', math: '\\exists\\, r, s \\in \\mathbb{Q}:\\; a = r \\pm \\sqrt{s} \\; (s > 0,\\; \\sqrt{s} \\notin \\mathbb{Q})', tone: 'green' },
           ],
         },
       ],
@@ -1557,13 +1565,14 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'c := \\prod_p p^{v_p(a)/s} \\ge 2 \\implies a = c^s,\\; b = c^r',
-              reason: 'Since $a \\ge 2$, some $v_p(a) \\ge 1$, so $v_p(a)/s \\ge 1$ and $c \\ge 2$. Conversely, $a = c^s, b = c^r \\implies \\ln a / \\ln b = s/r \\in \\mathbb{Q}$.',
+              reason: 'Since $a \\ge 2$, some prime has $v_p(a) \\ge 1$; as $s \\mid v_p(a)$ with $s > 0$, we have $v_p(a)/s \\ge 1$ and $c \\ge 2$. Conversely, $a = c^s, b = c^r \\implies \\ln a / \\ln b = s/r \\in \\mathbb{Q}$.',
               highlight: true,
             },
           ],
         },
         {
           heading: '3. Part (3): quadratic surds',
+          whyMove: 'Because $a$ and $b$ are the two roots of $(X - a)(X - b) = X^2 - (a + b)X + ab$, completing the square expresses $a$ purely in terms of the two rational numbers $a + b$ and $ab$.',
           lines: [
             {
               math: 'a^2 - (a + b)a + ab = 0 \\implies \\left(a - \\frac{a + b}{2}\\right)^2 = \\frac{(a + b)^2 - 4ab}{4}',
@@ -1668,11 +1677,11 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         },
         {
           heading: '2. Preview (Ch. 5, Thm 5.1): infinitely many primes of the form $4k + 1$',
-          whyMove: 'To force every prime divisor $q$ to satisfy $4 \\mid (q - 1)$, build $(2P)^2 + 1$ so $(2P)^2$ leaves remainder $-1$ on division by $q$.',
+          whyMove: 'To force every prime divisor $q$ to satisfy $4 \\mid (q - 1)$, build $(2P)^2 + 1$ so $(2P)^2 \\equiv -1 \\pmod{q}$ (equivalently, $(2P)^2$ leaves remainder $q - 1$ upon division by $q$).',
           lines: [
             {
               math: '\\text{Suppose finitely many } 4k + 1 \\text{ primes exist; let } P \\ge 5 \\text{ be their product}',
-              reason: 'At least $5$ exists, so $(2P)^2 + 1 \\ge 101 > 1$. Pick any prime $q \\mid ((2P)^2 + 1)$.',
+              reason: 'At least $5$ exists, so $(2P)^2 + 1 \\ge 101 > 1$. Pick any prime $q \\mid ((2P)^2 + 1)$ via Thm 2.4.',
             },
             {
               math: '(2P)^2 + 1 \\text{ odd} \\implies q \\text{ odd}; \\qquad q \\mid P \\implies q \\mid \\bigl(((2P)^2 + 1) - 4P^2\\bigr) = 1 \\; (\\bot) \\implies q \\nmid 2P',
@@ -1680,7 +1689,7 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '(2P)^2 \\equiv -1 \\pmod{q} \\xrightarrow{\\text{Preview: Ch. 5 Thm 5.1}} (-1)^{(q-1)/2} \\equiv (2P)^{q-1} \\equiv 1 \\pmod{q}',
-              reason: 'Preview of Ch. 5 (Thm 5.1, Fermat’s Little Theorem): raising to $(q - 1)/2$ (integer since $q$ is odd) uses $q \\mid ((2P)^{q-1} - 1)$.',
+              reason: 'Preview of Ch. 5 (Thm 5.1, Fermat’s Little Theorem): since $q \\nmid 2P$, raising to $(q - 1)/2$ (integer since $q$ is odd) uses $q \\mid ((2P)^{q-1} - 1)$.',
               highlight: true,
             },
             {
@@ -1697,12 +1706,12 @@ export const CH02_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Nonempty since $7 = 8(1) - 1$ is prime, so $8P^2 - 1 \\ge 391 > 1$. Every prime $q \\mid (8P^2 - 1)$ is odd and $q \\nmid P$ (else $q \\mid 1$).',
             },
             {
-              math: 'q \\mid (8P^2 - 1) \\implies q \\mid \\bigl((4P)^2 - 2\\bigr) \\implies (4P)^2 \\equiv 2 \\pmod{q} \\xrightarrow{\\text{Preview: Ch. 9 Thm 9.14(2)}} q \\equiv \\pm 1 \\pmod{8}',
-              reason: 'Preview of Ch. 9 (Thm 9.14(2), Second Supplement to Quadratic Reciprocity): for odd prime $q$, $2$ is a square mod $q$ iff $8 \\mid (q - 1)$ or $8 \\mid (q + 1)$.',
+              math: 'q \\mid (8P^2 - 1) \\implies q \\mid 2(8P^2 - 1) = (4P)^2 - 2 \\implies (4P)^2 \\equiv 2 \\pmod{q} \\xrightarrow{\\text{Preview: Ch. 9 Thm 9.14(2)}} q \\equiv \\pm 1 \\pmod{8}',
+              reason: 'Multiplying by $2$ gives $2(8P^2 - 1) = (4P)^2 - 2$. Preview of Ch. 9 (Thm 9.14(2), Second Supplement to Quadratic Reciprocity): for odd prime $q$, $2$ is a square mod $q$ iff $8 \\mid (q - 1)$ or $8 \\mid (q + 1)$.',
             },
             {
               math: '8P^2 - 1 = 8(P^2 - 1) + 7 \\implies \\exists\\text{ prime } q \\mid (8P^2 - 1) \\text{ with } q = 8k - 1',
-              reason: 'Because products of $8k + 1$ primes stay of form $8k + 1$ while $8P^2 - 1$ leaves remainder $7$, some prime divisor $q$ has form $8k - 1$ with $q \\nmid P$, contradicting finiteness.',
+              reason: 'By closure of $8k + 1$ under multiplication (Thm 2.10), products of $8k + 1$ primes stay $8k + 1$ while $8P^2 - 1$ leaves remainder $7$, forcing some prime divisor $q = 8k - 1$ with $q \\nmid P$, contradicting finiteness.',
               highlight: true,
             },
           ],

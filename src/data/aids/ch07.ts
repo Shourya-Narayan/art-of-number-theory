@@ -251,7 +251,7 @@ export const CH07_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       result: 'Without expanding radicals, the recurrence for $S_n$ and $0 < \\beta^n < 1$ give $\\lfloor (2 + \\sqrt{3})^3 \\rfloor = 51$ and show that $\\{(2 + \\sqrt{3})^n\\} \\to 1$.',
     },
     quickCheck: {
-      question: 'For $\\alpha = 3 + \\sqrt{5}$ ($\\beta = 3 - \\sqrt{5} \\in (0, 1)$), what is $\\lfloor \\alpha^n \\rfloor$ in terms of $S_n = \\alpha^n + \\beta^n$?',
+      question: 'For $\\alpha = 3 + \\sqrt{5}$ ($\\beta = 3 - \\sqrt{5} \\in (0, 1)$) and any integer $n \\ge 1$, what is $\\lfloor \\alpha^n \\rfloor$ in terms of $S_n = \\alpha^n + \\beta^n$?',
       options: ['$S_n$', '$S_n - 1$', '$S_n + 1$'],
       answerIndex: 1,
       explanation: 'Because $0 < \\beta^n < 1$, subtracting $\\beta^n$ places $\\alpha^n = S_n - \\beta^n$ in $(S_n - 1, S_n)$, so its floor is always $S_n - 1$.',

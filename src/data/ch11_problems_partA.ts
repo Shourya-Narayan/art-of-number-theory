@@ -56,6 +56,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
       },
       {
         label: '2. Enumerate All 6 Factorizations of 25',
+        whyMove:
+          'Convert all $6$ ordered integer factorizations $(u, v)$ of $25$ (positive and negative alike) back to $(x, y) = ((u + v)/2 - 3,\\; (v - u)/2)$ so no lattice point over $\\mathbb{Z}^2$ is missed.',
         lines: [
           {
             math: '(u, v) = (1, 25),\\; (25, 1),\\; (5, 5) \\implies (x, y) = (10, 12),\\; (10, -12),\\; (2, 0)',
@@ -324,7 +326,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
       {
         label: '3. Strict Norm Shrinkage Contradicts Minimality',
         whyMove:
-          'Because solutions can have negative coordinates, measure size with the positive $\\ell^1$-norm $S = |x| + |y| + |z|$ so halving every coordinate produces a strict descent contradicting Theorem 11.10.',
+          'Because solutions can have negative coordinates, measure size with the positive $\\ell^1$-norm $S = |x| + |y| + |z|$ so halving every coordinate produces a strict descent contradicting minimality of $S$ (by the same $p$-adic descent principle as Theorem 11.10).',
         lines: [
           {
             math: '(x, y, z) \\neq (0, 0, 0) \\text{ chosen with minimal } S := |x| + |y| + |z| \\in \\mathbb{Z}_{>0}',
@@ -531,6 +533,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
       },
       {
         label: '3. Filter for Strictly Positive Pairs x > 0, y > 0',
+        whyMove:
+          'Translate the positivity conditions $x \\ge 1$ and $y \\ge 1$ into a closed interval on $d = x + 3$ so only divisors inside that window survive.',
         lines: [
           {
             math: 'x \\ge 1 \\iff d = x + 3 \\ge 4, \\qquad y \\ge 1 \\iff \\frac{20}{d} = y + 2 \\ge 3 \\iff d \\le \\frac{20}{3}',
@@ -1006,7 +1010,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
         lines: [
           {
             math: 'a_1 = \\dots = a_{n-k} = 1, \\quad 2 \\le b_1 \\le \\dots \\le b_k; \\qquad (n - k) + \\sum_{i=1}^k b_i = \\prod_{i=1}^k b_i = S',
-            reason: 'Separate the $n - k$ ones from the $k$ entries $\\ge 2$; checking $k = 0$ and $k = 1$ forces $n = 1 < 2$, so $k \\ge 2$.',
+            reason: 'Separate the $n - k$ ones from the $k$ entries $\\ge 2$; $k = 0$ gives $n = 1$ and $k = 1$ gives $(n - 1) + b_1 = b_1 \\implies n = 1$, both violating $n \\ge 2$, so $k \\ge 2$.',
           },
           {
             math: 'n = k + \\prod_{i=1}^k b_i - \\sum_{i=1}^k b_i',
@@ -1171,6 +1175,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
       },
       {
         label: '3. Enumerate Case d = 1 (Perimeter < 100)',
+        whyMove:
+          'When $d = 1$, parity forces $k = 2m + 1$ ($m \\ge 1$), which satisfies $a < b < c$ and pairwise coprimality for every $m \\ge 1$, leaving only the perimeter bound $4m^2 + 6m + 2 < 100$.',
         lines: [
           {
             math: 'd = 1 \\implies 2b = k^2 - 1 \\text{ even} \\implies k = 2m + 1 \\; (m \\ge 1)',
@@ -1178,7 +1184,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
           },
           {
             math: '(a, b, c) = (2m + 1,\\; 2m^2 + 2m,\\; 2m^2 + 2m + 1) \\implies a + b + c = 4m^2 + 6m + 2',
-            reason: 'Evaluate the triple and its perimeter; note $a < b < c$ and pairwise coprimality hold for all $m \\ge 1$.',
+            reason: 'Evaluate the triple and its perimeter; for all $m \\ge 1$, $b - a = 2m^2 - 1 \\ge 1$ gives $a < b < c$, while $c - b = 1$ forces $\\gcd(b, c) = 1$ and hence pairwise coprimality (Def 11.5).',
           },
           {
             math: '4m^2 + 6m + 2 < 100 \\iff m \\in \\{1, 2, 3, 4\\} \\implies (3, 4, 5),\\; (5, 12, 13),\\; (7, 24, 25),\\; (9, 40, 41)',
@@ -1201,7 +1207,7 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
         lines: [
           {
             math: 'd = 2 \\implies (a, b, c) = (2k,\\; k^2 - 1,\\; k^2 + 1); \\qquad k \\text{ odd} \\implies 2 \\mid a, b, c \\; (\\bot) \\implies k = 2m',
-            reason: 'Rule out odd $k$ by pairwise coprimality so $k = 2m$, giving $(4m, 4m^2 - 1, 4m^2 + 1)$ with $\\gcd = 1$.',
+            reason: 'Rule out odd $k$ by pairwise coprimality so $k = 2m$, giving $(4m, 4m^2 - 1, 4m^2 + 1)$; since $b$ and $c$ are consecutive odd integers ($c - b = 2$), $\\gcd(b, c) = 1$ upgrades to pairwise coprimality by Def 11.5.',
           },
           {
             math: 'a < b \\iff 4m < 4m^2 - 1 \\iff m \\ge 2; \\qquad a + b + c = 8m^2 + 4m < 100 \\iff m \\le 3',
@@ -1710,6 +1716,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
       },
       {
         label: '3. Sharpness Witness (9, 12, 15) Confirms Option (D)',
+        whyMove:
+          'A universal divisibility $3^4 \\mid abc$ establishes $n \\ge 4$; exhibit one explicit triple in $P$ with $v_3(abc) = 4$ to certify that $n = 4$ is sharp.',
         lines: [
           {
             math: '(a, b, c) = 3(3, 4, 5) = (9, 12, 15) \\implies 9^2 + 12^2 = 15^2 \\text{ and } 3 \\mid 15',
@@ -1810,6 +1818,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
       },
       {
         label: '3. Verify Remaining Options Are Non-Squares',
+        whyMove:
+          'On a multiple-select question (MSQ), evaluate the two remaining choices directly so no stray valid option is overlooked.',
         lines: [
           {
             math: 'n = -19 \\implies (-19)^2 + 19(-19) + 92 = 92 \\; (\\text{non-square}); \\qquad n = -4 \\implies 16 - 76 + 92 = 32 \\; (\\text{non-square})',
@@ -2011,6 +2021,8 @@ export const CH11_PROBLEM_ITEMS_PART_A: ProofItemData[] = [
       },
       {
         label: '3. Conclude Zero Integer Solutions',
+        whyMove:
+          'Translate the unconditional parity obstruction into the exact solution count required by the multiple-choice options.',
         lines: [
           {
             math: '\\#\\{(x, y) \\in \\mathbb{Z}^2 : x^2 + y^2 + x - y = 2021\\} = 0 \\implies \\text{Option (D)}',

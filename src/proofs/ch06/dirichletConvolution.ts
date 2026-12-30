@@ -39,6 +39,14 @@ function sigma(n: number): number {
   return s;
 }
 
+function fmtSigned(v: number): string {
+  return v < 0 ? `(−${Math.abs(v)})` : `${v}`;
+}
+
+function fmtVal(v: number): string {
+  return v < 0 ? `−${Math.abs(v)}` : `${v}`;
+}
+
 export const dirichletConvolutionProof: ProofModule = {
   id: 'dirichlet-convolution',
   chapter: 6,
@@ -76,7 +84,7 @@ export const dirichletConvolutionProof: ProofModule = {
       chips: (param) => {
         const c = CONV_CASES[clamp(Math.round(param), 0, CONV_CASES.length - 1)];
         return [
-          { text: `1⁻¹ = μ  since  ∑ (d|${c.n}) μ(d) = ε(${c.n}) = 0`, tag: 'dir-inv', tone: 'green' },
+          { text: `1\u2004⁻¹ = μ  since  ∑ μ(d) = ε(${c.n}) = 0  (d | ${c.n})`, tag: 'dir-inv', tone: 'green' },
           { text: `Invertible ⇔ f(1) ≠ 0`, tag: 'dir-inv', tone: 'gold' },
         ];
       },
@@ -99,8 +107,8 @@ export const dirichletConvolutionProof: ProofModule = {
       chips: (param) => {
         const c = CONV_CASES[clamp(Math.round(param), 0, CONV_CASES.length - 1)];
         return [
-          { text: `h(pᵉ) := f⁻¹(pᵉ) ⇒ (f*h)(pᵉ) = ε(pᵉ)`, tag: 'inv-mult', tone: 'violet' },
-          { text: `μ(${c.m1})·μ(${c.m2}) = ${mobius(c.m1)}·${mobius(c.m2)} = ${mobius(c.n)} · □`, tag: 'inv-mult', tone: 'green' },
+          { text: `h(pᵉ) := f\u2004⁻¹(pᵉ) ⇒ (f*h)(pᵉ) = ε(pᵉ)`, tag: 'inv-mult', tone: 'violet' },
+          { text: `μ(${c.m1})·μ(${c.m2}) = ${fmtSigned(mobius(c.m1))}·${fmtSigned(mobius(c.m2))} = ${fmtVal(mobius(c.n))}`, tag: 'inv-mult', tone: 'green' },
         ];
       },
     },
@@ -129,7 +137,7 @@ export const dirichletConvolutionProof: ProofModule = {
         },
       })),
       registerRegion,
-      { pillW: 84, gap: 6, fontSize: 11, seedBase: 62010 }
+      { y: layout.safeTop + 14, pillW: 84, gap: 6, fontSize: 11, seedBase: 62010 }
     );
 
     const footerH = 82;
@@ -189,7 +197,7 @@ export const dirichletConvolutionProof: ProofModule = {
           subLabel = `${d}·${c.n / d}`;
         } else if (stepIdx === 1) {
           tone = mu === 1 ? 'green' : mu === -1 ? 'red' : 'muted';
-          label = `μ(${d})=${mu}`;
+          label = `μ(${d})=${fmtVal(mu)}`;
           subLabel = d === 1 ? 'base=1' : `d=${d}`;
         } else if (stepIdx === 2) {
           tone = isFocus ? 'gold' : 'green';
@@ -197,8 +205,8 @@ export const dirichletConvolutionProof: ProofModule = {
           subLabel = `${d1}×${d2}`;
         } else {
           tone = isPrimePowerEdge ? 'violet' : mu === 0 ? 'muted' : 'green';
-          label = `μ(${d})=${mu}`;
-          subLabel = isPrimePowerEdge ? 'pᵉ-edge' : `${mobius(d1)}·${mobius(d2)}`;
+          label = `μ(${d})=${fmtVal(mu)}`;
+          subLabel = isPrimePowerEdge ? 'pᵉ-edge' : `${fmtSigned(mobius(d1))}·${fmtSigned(mobius(d2))}`;
         }
 
         const revealLimit = Math.max(1, Math.ceil(prog * divs1.length * divs2.length));
@@ -247,7 +255,7 @@ export const dirichletConvolutionProof: ProofModule = {
     if (stepIdx === 0) {
       handLabel(
         ctx,
-        `Focus pair (${focusD}, ${c.n / focusD}):  id(${focusD})·1(${c.n / focusD}) = ${focusD},  swap gives (${c.n / focusD}, ${focusD})`,
+        `Focus pair (${focusD}, ${c.n / focusD}):  id(${focusD})·1(${c.n / focusD}) = ${focusD} = 1(${c.n / focusD})·id(${focusD})`,
         footStage.cx,
         boxY + 22,
         { size: 13, color: pal.blue }
@@ -265,14 +273,14 @@ export const dirichletConvolutionProof: ProofModule = {
         ctx,
         focusD === 1
           ? `Base case: μ(1) = 1 / 1(1) = 1`
-          : `Recursion at d = ${focusD}: μ(${focusD}) = −∑ (k < ${focusD}, k|${focusD}) μ(k) = −(${prevSum}) = ${mobius(focusD)}`,
+          : `Recursion at d = ${focusD}: μ(${focusD}) = −∑ (k < ${focusD}, k | ${focusD}) μ(k) = −(${fmtVal(prevSum)}) = ${fmtVal(mobius(focusD))}`,
         footStage.cx,
         boxY + 22,
         { size: 13, color: pal.green }
       );
       handLabel(
         ctx,
-        `Check (1 * μ)(${c.n}) = ∑ (d|${c.n}) μ(d) = ${allDivs.reduce((a, d) => a + mobius(d), 0)} = ε(${c.n})`,
+        `Check (1 * μ)(${c.n}) = ∑ μ(d) = ${allDivs.reduce((a, d) => a + mobius(d), 0)} = ε(${c.n})  (d | ${c.n})`,
         footStage.cx,
         boxY + 46,
         { size: 12, color: pal.muted }
@@ -302,7 +310,7 @@ export const dirichletConvolutionProof: ProofModule = {
       );
       handLabel(
         ctx,
-        `(1 * h)(pᵉ) = (1 * μ)(pᵉ) = ε(pᵉ) ⇒ 1 * h = ε ⇒ μ = h is multiplicative!`,
+        `(1 * h)(pᵉ) = (1 * μ)(pᵉ) = ε(pᵉ) ⇒ 1 * h = ε ⇒ μ = h is multiplicative`,
         footStage.cx,
         boxY + 46,
         { size: 12, color: pal.green }
@@ -312,8 +320,8 @@ export const dirichletConvolutionProof: ProofModule = {
     const summary: SummaryLine[] = [
       { text: `n = ${c.label} (${allDivs.length} divisors)`, color: pal.blue, size: 16, tag: 'ring-laws' },
       { text: `(id * 1)(${c.n}) = σ(${c.n}) = ${sigma(c.n)}`, color: pal.ink, size: 15, tag: 'ring-laws' },
-      { text: `f⁻¹ exists ⇔ f(1) ≠ 0`, color: pal.green, size: 15, divider: true, tag: 'dir-inv' },
-      { text: `1⁻¹ = μ: ∑ μ(d) = 0 (n > 1)`, color: pal.green, size: 15, tag: 'dir-inv' },
+      { text: `f\u2004⁻¹ exists ⇔ f(1) ≠ 0`, color: pal.green, size: 15, divider: true, tag: 'dir-inv' },
+      { text: `1\u2004⁻¹ = μ: ∑ μ(d) = 0 (n > 1)`, color: pal.green, size: 15, tag: 'dir-inv' },
       {
         text: `σ(${c.m1})·σ(${c.m2}) = ${sigma(c.m1)}·${sigma(c.m2)} = ${sigma(c.n)}`,
         color: pal.gold,
@@ -322,7 +330,7 @@ export const dirichletConvolutionProof: ProofModule = {
         tag: 'mult-closure',
       },
       {
-        text: `f mult. ⇒ f⁻¹ = h mult. ✓`,
+        text: `f mult. ⇒ f\u2004⁻¹ = h mult. ✓`,
         color: pal.violet,
         size: 16,
         tag: 'inv-mult',

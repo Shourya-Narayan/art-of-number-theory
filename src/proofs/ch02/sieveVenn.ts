@@ -29,6 +29,13 @@ const PADIC_PAIRS: Array<[number, number]> = [
   [100, 63],
 ];
 
+const SUP_DIGITS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+const toSup = (n: number): string =>
+  String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[Number(ch)] ?? ch)
+    .join('');
+
 const PADIC_PRESETS: Array<{ idx: number; label: string }> = [
   { idx: 0, label: '(600, 90)' },
   { idx: 1, label: '(360, 126)' },
@@ -63,7 +70,7 @@ export const sieveVennProof: ProofModule = {
         return [
           { text: `a = ${a}`, tag: 'barA', tone: 'blue' },
           { text: `b = ${b}`, tag: 'barB', tone: 'violet' },
-          { text: `v_p(n) = exp of p`, tone: 'ink' },
+          { text: `vₚ(n) = exp of p`, tone: 'ink' },
         ];
       },
     },
@@ -73,7 +80,7 @@ export const sieveVennProof: ProofModule = {
       chips: (idx) => {
         const [a, b] = PADIC_PAIRS[clamp(Math.round(idx), 0, PADIC_PAIRS.length - 1)];
         return [
-          { text: `v_p(gcd) = min(v_p(a), v_p(b))`, tag: 'gcd', tone: 'green' },
+          { text: `vₚ(gcd) = min(vₚ(a), vₚ(b))`, tag: 'gcd', tone: 'green' },
           { text: `gcd = ${gcd(a, b)}`, tag: 'gcd', tone: 'green' },
         ];
       },
@@ -84,7 +91,7 @@ export const sieveVennProof: ProofModule = {
       chips: (idx) => {
         const [a, b] = PADIC_PAIRS[clamp(Math.round(idx), 0, PADIC_PAIRS.length - 1)];
         return [
-          { text: `v_p(lcm) = max(v_p(a), v_p(b))`, tag: 'lcm', tone: 'gold' },
+          { text: `vₚ(lcm) = max(vₚ(a), vₚ(b))`, tag: 'lcm', tone: 'gold' },
           { text: `lcm = ${lcm(a, b)}`, tag: 'lcm', tone: 'gold' },
         ];
       },
@@ -97,7 +104,7 @@ export const sieveVennProof: ProofModule = {
         const [a, b] = PADIC_PAIRS[clamp(Math.round(idx), 0, PADIC_PAIRS.length - 1)];
         const tauA = computePadicTowers(a, b, [2, 3, 5, 7]).reduce((acc, tw) => acc * (tw.va + 1), 1);
         return [
-          { text: `min + max = v_p(a) + v_p(b)`, tag: 'sum', tone: 'blue' },
+          { text: `min + max = vₚ(a) + vₚ(b)`, tag: 'sum', tone: 'blue' },
           { text: `gcd·lcm = ${gcd(a, b)}·${lcm(a, b)} = ${a * b}`, tag: 'sum', tone: 'green' },
           { text: `τ(${a}) = ${tauA}`, tag: 'sum', tone: 'gold' },
           { text: `□`, tone: 'green' },
@@ -154,7 +161,7 @@ export const sieveVennProof: ProofModule = {
     drawPlotGridAndAxes(ctx, pal, frame, {
       xTicks: [],
       yTicks: Array.from({ length: maxExp }, (_, i) => i + 1),
-      yAxisLabel: 'v_p',
+      yAxisLabel: 'vₚ',
       axisLw: 2,
       headSize: 7,
       axisOverhang: 8,
@@ -310,7 +317,7 @@ export const sieveVennProof: ProofModule = {
     if (focusTw) {
       handLabel(
         ctx,
-        `Prime p=${focusTw.p}: v(${a})=${focusTw.va}, v(${b})=${focusTw.vb} · min=${focusTw.minV}, max=${focusTw.maxV} · choices: ${focusTw.va + 1}`,
+        `Prime p=${focusTw.p}: vₚ(${a})=${focusTw.va}, vₚ(${b})=${focusTw.vb} · min=${focusTw.minV}, max=${focusTw.maxV} · choices: ${focusTw.va + 1}`,
         layout.leftCx,
         baseY + 62,
         { size: 13.5, color: pal.gold, halo: pal.halo }
@@ -318,7 +325,7 @@ export const sieveVennProof: ProofModule = {
     } else if (gVal === 1) {
       handLabel(
         ctx,
-        `Disjoint prime supports: min = 0 at every p ⇒ gcd = 1, lcm = ab!`,
+        `Disjoint prime supports: min = 0 at every p ⇒ gcd = 1, lcm = ab`,
         layout.leftCx,
         baseY + 62,
         { size: 13.5, color: pal.green, halo: pal.halo }
@@ -328,7 +335,7 @@ export const sieveVennProof: ProofModule = {
     const fmtFactor = (fn: (tw: (typeof towers)[0]) => number) => {
       const parts = towers
         .filter((tw) => fn(tw) > 0)
-        .map((tw) => (fn(tw) === 1 ? `${tw.p}` : `${tw.p}^${fn(tw)}`));
+        .map((tw) => (fn(tw) === 1 ? `${tw.p}` : `${tw.p}${toSup(fn(tw))}`));
       return parts.length ? parts.join('·') : '1';
     };
 
@@ -356,7 +363,7 @@ export const sieveVennProof: ProofModule = {
         tag: 'sum',
       },
       {
-        text: `τ(${a}) = ∏(v_p+1) = ${tauA}`,
+        text: `τ(${a}) = ∏(vₚ+1) = ${tauA}`,
         color: pal.green,
         size: 17.5,
         tag: 'sum',

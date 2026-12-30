@@ -159,11 +159,11 @@ export const linearCongruenceWheelProof: ProofModule = {
     const footerH = 74;
     const stage = computeStageBox(layout, {
       topY: pillBot + 16,
-      bottomPad: footerH + 18,
+      bottomPad: footerH + 22,
       sidePad: 22,
     });
 
-    const wheelR = clamp(Math.min(stage.w * 0.36, stage.h * 0.38), 64, 126);
+    const wheelR = clamp(Math.min(stage.w * 0.34, stage.h * 0.37), 60, 120);
     const cx = stage.cx;
     const cy = stage.cy;
     const nodeR = clamp(wheelR * 0.145, 9, 15);
@@ -286,8 +286,8 @@ export const linearCongruenceWheelProof: ProofModule = {
       slotCount: c.m,
       nodeRadius: nodeR,
       fontSize: nodeR >= 12 ? 13 : 11,
-      outerFontSize: 11,
-      outerOffset: nodeR + 13,
+      outerFontSize: 13,
+      outerOffset: nodeR + 18,
       seedBase: 41400,
     });
 
@@ -301,14 +301,14 @@ export const linearCongruenceWheelProof: ProofModule = {
       { size: 14, color: sol.solvable ? pal.green : pal.red }
     );
 
-    // Bottom explanation strip
-    const boxX = layout.leftX + 16;
-    const boxW = layout.leftW - 32;
+    // Bottom explanation strip: tightened to align cleanly beneath the wheel
+    const boxW = clamp(Math.min(layout.leftW - 36, Math.max(wheelR * 2 + 200, 420)), 280, 480);
+    const boxX = cx - boxW / 2;
     const boxY = stage.bottom + 8;
     roughRoundRect(ctx, boxX, boxY, boxW, footerH - 4, 11, {
       fill: pal.cardBg,
       stroke: sol.solvable ? (stepIdx === 2 ? pal.violet : pal.blue) : pal.red,
-      lw: 1.6,
+      lw: 1.7,
       seed: 41600,
     });
 
@@ -316,30 +316,30 @@ export const linearCongruenceWheelProof: ProofModule = {
       const img = mod(c.a * probe, c.m);
       handLabel(
         ctx,
-        `Probe x = ${probe}:  ${c.a}·${probe} = ${c.a * probe} ≡ ${img} (mod ${c.m})  ${img === targetRes ? '✓ HIT!' : `≠ ${targetRes}`}`,
-        layout.leftCx,
+        `Probe x = ${probe}:  ${c.a}·${probe} = ${c.a * probe} ≡ ${img} (mod ${c.m})  ${img === targetRes ? '✓ match' : `≠ ${targetRes}`}`,
+        cx,
         boxY + 24,
         { size: 14, color: img === targetRes ? pal.green : pal.gold }
       );
       handLabel(
         ctx,
-        `Click the same node again to clear probe · Blue nodes = multiples of d = ${sol.d}`,
-        layout.leftCx,
+        `Click the same node again to clear · Blue nodes = multiples of d = ${sol.d}`,
+        cx,
         boxY + 48,
-        { size: 12, color: pal.muted }
+        { size: 12.5, color: pal.muted }
       );
     } else if (!sol.solvable) {
       handLabel(
         ctx,
-        `Image of x ↦ ${c.a}x mod ${c.m} is {${[...sol.imageSet].sort((u, v) => u - v).join(', ')}} (multiples of d = ${sol.d})`,
-        layout.leftCx,
+        `Image of x ↦ ${c.a}x mod ${c.m}: {${[...sol.imageSet].sort((u, v) => u - v).join(', ')}} (multiples of d = ${sol.d})`,
+        cx,
         boxY + 24,
-        { size: 13, color: pal.blue }
+        { size: 13.5, color: pal.blue }
       );
       handLabel(
         ctx,
-        `Target b = ${c.b} is NOT divisible by d = ${sol.d} ⇒ no lift can hit b`,
-        layout.leftCx,
+        `Target b = ${c.b} is not divisible by d = ${sol.d} ⇒ no lift can hit b`,
+        cx,
         boxY + 48,
         { size: 13, color: pal.red }
       );
@@ -347,46 +347,46 @@ export const linearCongruenceWheelProof: ProofModule = {
       handLabel(
         ctx,
         `${c.a}x + ${c.m}y = ${c.b}: image hits multiples of d = ${sol.d}, and ${sol.d} | ${c.b}`,
-        layout.leftCx,
+        cx,
         boxY + 24,
         { size: 14, color: pal.blue }
       );
       handLabel(
         ctx,
-        `Blue nodes on the wheel show the ${sol.mRed} reachable residues in dℤ/${c.m}ℤ`,
-        layout.leftCx,
+        `Blue nodes show the ${sol.mRed} reachable residues in dℤ/${c.m}ℤ`,
+        cx,
         boxY + 48,
-        { size: 12, color: pal.muted }
+        { size: 12.5, color: pal.muted }
       );
     } else if (stepIdx === 1) {
       handLabel(
         ctx,
-        `Divide by d = ${sol.d}:  ${sol.aRed}x ≡ ${sol.bRed} (mod ${sol.mRed})  with gcd(${sol.aRed}, ${sol.mRed}) = 1`,
-        layout.leftCx,
+        `Divide by d = ${sol.d}:  ${sol.aRed}x ≡ ${sol.bRed} (mod ${sol.mRed}),  gcd(${sol.aRed}, ${sol.mRed}) = 1`,
+        cx,
         boxY + 24,
         { size: 14, color: pal.gold }
       );
       handLabel(
         ctx,
-        `Bézout inverse gives the unique base solution x₀ ≡ ${sol.x0} (mod ${sol.mRed})`,
-        layout.leftCx,
+        `Bézout inverse gives unique base root x₀ ≡ ${sol.x0} (mod ${sol.mRed})`,
+        cx,
         boxY + 48,
         { size: 13, color: pal.green }
       );
     } else {
       handLabel(
         ctx,
-        `Add k·(m/d) = k·${sol.mRed} for k = 0..${sol.d - 1}:  x ≡ ${sol.solutions.join(', ')} (mod ${c.m})`,
-        layout.leftCx,
+        `Add k·(m/d) = k·${sol.mRed} (k = 0..${sol.d - 1}):  x ≡ ${sol.solutions.join(', ')} (mod ${c.m})`,
+        cx,
         boxY + 24,
         { size: 14, color: pal.violet }
       );
       handLabel(
         ctx,
-        `The ${sol.d} lifts form a regular spacing of step ${sol.mRed} around ℤ/${c.m}ℤ`,
-        layout.leftCx,
+        `The ${sol.d} lifts sit at regular step ${sol.mRed} around ℤ/${c.m}ℤ`,
+        cx,
         boxY + 48,
-        { size: 12, color: pal.muted }
+        { size: 12.5, color: pal.muted }
       );
     }
 

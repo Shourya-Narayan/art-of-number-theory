@@ -287,7 +287,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'k = 0:\\; a^0 = 1 = b^0; \\qquad a^k \\equiv b^k \\;\\land\\; a \\equiv b \\implies a^{k+1} \\equiv b^{k+1} \\pmod{m}',
-              reason: 'Induction on $k \\ge 0$ multiplies the induction hypothesis by $a \\equiv b \\pmod{m}$.',
+              reason: 'Induction on $k \\ge 0$ (with $0^0 := 1$ as in $\\mathbb{Z}[X]$) multiplies the induction hypothesis by $a \\equiv b \\pmod{m}$.',
             },
             {
               math: 's \\mid m \\;\\land\\; m \\mid (a - b) \\xrightarrow{\\text{Thm 1.5(d)}} s \\mid (a - b) \\implies a \\equiv b \\pmod{s}',
@@ -875,8 +875,8 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Examine one prime $p \\mid L$ at a time (Thm 2.7) and apply coprime CRT (Thm 4.7) in reverse to each individual modulus $m_i$.',
           lines: [
             {
-              math: 'L = 1 \\implies m_1 = \\dots = m_r = 1 \\implies x = 0 \\text{ trivially solves all congruences}',
-              reason: 'Handle the degenerate case $L = 1$ first; otherwise $L > 1$ factors into prime powers.',
+              math: 'L = 1 \\implies m_1 = \\dots = m_r = 1 \\implies x = 0 \\text{ solves every } x \\equiv a_i \\pmod{1}',
+              reason: 'Handle the degenerate case $L = 1$ first (since $1 \\mid (0 - a_i)$ for all $i$); otherwise $L > 1$ factors into prime powers.',
             },
             {
               math: '\\forall\\, \\text{prime } p \\mid L:\\quad p^{e_i} \\parallel m_i \\; (1 \\le i \\le r), \\qquad e := \\max_{1 \\le i \\le r} e_i \\implies p^e \\parallel L',
@@ -934,7 +934,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
       rows: [
         {
           badge: 'Inverses',
-          title: 'Unique Inverse mod $p$',
+          title: 'Unique Inverse',
           parts: [
             { type: 'pill', math: 'p \\text{ prime},\\; 1 \\le a \\le p - 1', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
@@ -1054,7 +1054,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'p \\ge 5:\\; \\{2, \\dots, p - 2\\} \\text{ partitions into } \\frac{p - 3}{2} \\text{ disjoint inverse pairs } \\{a, a^{-1}\\} \\; (a \\neq a^{-1})',
-              reason: 'Since $(a^{-1})^{-1} = a$ and Step 1 rules out fixed points inside $\\{2, \\dots, p - 2\\}$, the elements split into disjoint pairs.',
+              reason: 'Since $a \\in \\{2, \\dots, p - 2\\}$ forces $a^{-1} \\notin \\{1, p - 1\\}$, $(a^{-1})^{-1} = a$, and Step 1 rules out $a = a^{-1}$, the set splits into disjoint pairs.',
             },
             {
               math: '(p - 1)! = 1 \\cdot (p - 1) \\prod_{\\text{pairs}} (a a^{-1}) \\equiv 1 \\cdot (-1) \\cdot 1^{(p-3)/2} = -1 \\pmod{p}',
@@ -1182,7 +1182,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'x := r a^{-1} \\implies ax = a(r a^{-1}) = r(a a^{-1}) \\equiv r \\pmod{m}',
-              reason: 'Moreover, any $x\'$ with $ax\' \\equiv r \\pmod{m}$ satisfies $x\' \\equiv r a^{-1} \\pmod{m}$ by Thm 4.3.',
+              reason: 'Moreover, any $x\'$ with $ax\' \\equiv r \\equiv a(r a^{-1}) \\pmod{m}$ satisfies $x\' \\equiv r a^{-1} \\pmod{m}$ by Thm 4.3 since $\\gcd(a, m) = 1$.',
               highlight: true,
             },
           ],
@@ -1349,11 +1349,11 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\frac{r}{a} = \\frac{s}{b} \\implies rb = sa \\xrightarrow{\\times a^{-1} b^{-1}} r a^{-1} \\equiv s b^{-1} \\pmod{m}',
-              reason: 'Both $a$ and $b$ are invertible modulo $m$, so $\\pi_m$ is independent of representation.',
+              reason: 'For $\\gcd(a, m) = \\gcd(b, m) = 1$, both denominators are invertible modulo $m$, so $\\pi_m$ is independent of representation.',
               highlight: true,
             },
             {
-              math: '\\pi_m(1) = 1, \\quad \\pi_m\\!\\left(\\frac{r}{a} + \\frac{s}{b}\\right) = \\pi_m\\!\\left(\\frac{r}{a}\\right) + \\pi_m\\!\\left(\\frac{s}{b}\\right), \\quad \\pi_m\\!\\left(\\frac{r}{a}\\cdot\\frac{s}{b}\\right) = \\pi_m\\!\\left(\\frac{r}{a}\\right)\\pi_m\\!\\left(\\frac{s}{b}\\right)',
+              math: '\\begin{aligned} \\pi_m(1) = 1, \\qquad \\pi_m\\!\\left(\\frac{r}{a} + \\frac{s}{b}\\right) &= \\pi_m\\!\\left(\\frac{r}{a}\\right) + \\pi_m\\!\\left(\\frac{s}{b}\\right), \\\\ \\pi_m\\!\\left(\\frac{r}{a}\\cdot\\frac{s}{b}\\right) &= \\pi_m\\!\\left(\\frac{r}{a}\\right)\\pi_m\\!\\left(\\frac{s}{b}\\right) \\end{aligned}',
               reason: 'Step 2 shows $\\pi_m$ preserves addition and multiplication, making it a ring homomorphism.',
             },
           ],
@@ -1387,7 +1387,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           title: 'Prefix-Sum Subarray',
           highlight: true,
           parts: [
-            { type: 'pill', math: 'a_1, \\dots, a_n \\in \\mathbb{Z}', tone: 'blue' },
+            { type: 'pill', math: 'n \\ge 1,\\; a_1, \\dots, a_n \\in \\mathbb{Z}', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
             { type: 'pill', math: '\\exists\\, 1 \\le i \\le j \\le n:\\; n \\mid (a_i + \\dots + a_j)', tone: 'green' },
           ],
@@ -1399,8 +1399,8 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             { type: 'pill', math: 'x_{n+k} \\equiv f(x_{n+k-1}, \\dots, x_n) \\pmod{m}', tone: 'blue' },
             { type: 'connector', text: 'implies', tone: 'accent' },
             { type: 'pill', math: '\\text{period } \\le m^k', tone: 'gold' },
-            { type: 'connector', text: '·' },
-            { type: 'pill', math: '\\tau \\text{ injective (e.g. } \\gcd(c_0, m) = 1\\text{)} \\Rightarrow \\text{pure}', tone: 'violet' },
+            { type: 'connector', text: '&' },
+            { type: 'pill', math: '\\tau \\text{ injective (linear: } \\gcd(c_0, m) = 1\\text{)} \\Rightarrow \\text{pure}', tone: 'violet' },
           ],
         },
         {
@@ -1502,8 +1502,8 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
           whyMove: 'Track length-$k$ sliding windows $\\sigma_n \\in (\\mathbb{Z}/m\\mathbb{Z})^k$ so each state uniquely determines the next; if the transition is injective, reverse it $i$ times to eliminate the preperiod.',
           lines: [
             {
-              math: '\\sigma_n := (x_n, \\dots, x_{n+k-1}) \\bmod m \\in (\\mathbb{Z}/m\\mathbb{Z})^k, \\qquad |(\\mathbb{Z}/m\\mathbb{Z})^k| = m^k',
-              reason: 'Among the $m^k + 1$ states $\\sigma_0, \\dots, \\sigma_{m^k}$, Pigeonhole forces $\\sigma_i = \\sigma_j$ for some $0 \\le i < j \\le m^k$.',
+              math: '\\sigma_n := (x_n, \\dots, x_{n+k-1}) \\bmod m \\in (\\mathbb{Z}/m\\mathbb{Z})^k, \\qquad \\tau(z_0, \\dots, z_{k-1}) := (z_1, \\dots, z_{k-1}, f(z_{k-1}, \\dots, z_0))',
+              reason: 'There are $m^k$ states in $(\\mathbb{Z}/m\\mathbb{Z})^k$, so among $\\sigma_0, \\dots, \\sigma_{m^k}$, Pigeonhole forces $\\sigma_i = \\sigma_j$ for some $0 \\le i < j \\le m^k$.',
             },
             {
               math: '\\sigma_{n+1} = \\tau(\\sigma_n) \\implies \\sigma_{n+(j-i)} = \\sigma_n \\; (\\forall\\, n \\ge i) \\implies x_{n+(j-i)} \\equiv x_n \\pmod{m} \\; (\\forall\\, n \\ge i)',
@@ -1544,7 +1544,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Otherwise there are $5$ distinct vectors: $(0, 0)$ plus one vector $\\mathbf{u}_1, \\mathbf{u}_2, \\mathbf{u}_3, \\mathbf{u}_4$ from $L_1, L_2, L_3, L_4$.',
             },
             {
-              math: '\\varepsilon_4 = \\varepsilon_3:\\; (\\varepsilon_1 = \\varepsilon_3 \\Rightarrow \\mathbf{u}_1 + \\mathbf{u}_3 + \\mathbf{u}_4 \\equiv (0,0));\\; (\\varepsilon_1 = -\\varepsilon_3 \\Rightarrow \\mathbf{u}_1 + \\mathbf{u}_2 + \\mathbf{u}_j \\equiv (0,0) \\text{ for } j \\in \\{3,4\\})',
+              math: '\\begin{aligned} \\varepsilon_4 = \\varepsilon_3:\\quad &\\varepsilon_1 = \\varepsilon_3 \\implies \\mathbf{u}_1 + \\mathbf{u}_3 + \\mathbf{u}_4 \\equiv (0, 0) \\pmod{3}, \\\\ &\\varepsilon_1 = -\\varepsilon_3 \\implies \\mathbf{u}_1 + \\mathbf{u}_2 + \\mathbf{u}_j \\equiv (0, 0) \\pmod{3} \\; (j \\in \\{3, 4\\}) \\end{aligned}',
               reason: 'When $\\varepsilon_1 = -\\varepsilon_3$, both $\\mathbf{u}_3$ and $\\mathbf{u}_4$ cancel $\\varepsilon_1$ in coordinate $1$ and offer $\\pm \\varepsilon_3$ in coordinate $2$, so one cancels $\\varepsilon_2$; swapping coordinates handles $\\varepsilon_4 = -\\varepsilon_3$.',
               highlight: true,
             },
@@ -1605,9 +1605,9 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
         { math: '7 \\equiv 1 \\pmod{6}', sublabel: '$k = 1$: $7 - 1 = 6$', tone: 'blue' },
         { math: '7^6 \\equiv 1 \\pmod{36}', sublabel: '$k = 2$: $117648 = 36 \\cdot 3268$', tone: 'gold' },
         { math: '7^{36} \\equiv 1 \\pmod{216}', sublabel: '$k = 3$: $6^3 \\mid (7^{36} - 1)$', tone: 'violet' },
-        { math: '7^{6^r} \\equiv 1 \\pmod{6^{r+1}}', sublabel: 'inductive tower ($r \\ge 0$)', tone: 'green' },
+        { math: '7^{216} \\equiv 1 \\pmod{1296}', sublabel: '$k = 4$: $6^4 \\mid (7^{216} - 1)$', tone: 'green' },
       ],
-      footer: 'Unlike prime-only lifting tools, Lemma 4.14 needs zero primality assumptions on $m$ and no derivatives: pure binomial expansion supplies the extra factor of $m$.',
+      footer: 'Repeating $r$ times builds the full tower $7^{6^r} \\equiv 1 \\pmod{6^{r+1}}$: unlike prime-only lifting tools, Lemma 4.14 needs zero primality assumptions on $m$ and no derivatives.',
     },
     example: {
       heading: 'Verify every binomial term explicitly on:',
@@ -1807,8 +1807,8 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
               reason: 'Factoring $(x - a)$ out of each difference of powers in $P(x) - P(a)$ yields $Q \\in \\mathbb{Z}[x]$ with $p \\nmid \\operatorname{lc}(Q)$ and degree $d - 1$.',
             },
             {
-              math: 'P(x) \\equiv 0,\\; x \\not\\equiv a \\pmod{p} \\implies (x - a)\\,Q(x) \\equiv 0 \\pmod{p} \\xrightarrow{\\text{Step 1}} Q(x) \\equiv 0 \\pmod{p}',
-              reason: 'Because $x - a \\not\\equiv 0 \\pmod{p}$ and $\\mathbb{Z}/p\\mathbb{Z}$ has no zero divisors, every root $x \\not\\equiv a$ is a root of $Q$.',
+              math: 'P(x) \\equiv 0,\\; x \\not\\equiv a \\pmod{p} \\implies (x - a)\\,Q(x) = P(x) - P(a) \\equiv 0 \\pmod{p} \\xrightarrow{\\text{Step 1}} Q(x) \\equiv 0 \\pmod{p}',
+              reason: 'Since $P(a) \\equiv 0 \\pmod{p}$, $x - a \\not\\equiv 0 \\pmod{p}$, and $\\mathbb{Z}/p\\mathbb{Z}$ has no zero divisors, every root $x \\not\\equiv a$ is a root of $Q$.',
               highlight: true,
             },
             {
@@ -1832,7 +1832,7 @@ export const CH04_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: '\\prod_{p^k \\parallel n} 2 = 2^{\\omega(n)} \\text{ incongruent solutions modulo } n',
-              reason: 'Two independent choices across $\\omega(n)$ maximal prime powers combine via Thm 4.7 into $2^{\\omega(n)}$ distinct classes mod $n$.',
+              reason: 'Two independent choices across $\\omega(n)$ maximal prime powers combine via Thm 4.7 into $2^{\\omega(n)}$ distinct classes mod $n$ (with $n = 1$ giving $2^0 = 1$ class modulo $1$).',
             },
           ],
         },

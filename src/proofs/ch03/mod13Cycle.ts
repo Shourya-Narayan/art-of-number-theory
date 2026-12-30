@@ -29,11 +29,19 @@ const MOD13_PRESETS: Array<{ idx: number; label: string }> = [
   { idx: 5, label: '650,013 (13 | N)' },
 ];
 
+const SUP_DIGITS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+const supNum = (n: number): string =>
+  String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[Number(ch)] ?? ch)
+    .join('');
+const fmtSigned = (n: number): string => (n < 0 ? `−${Math.abs(n)}` : `${n}`);
+
 export const mod13CycleProof: ProofModule = {
   id: 'mod13-cycle',
   chapter: 3,
   badge: 'Thm 3.8',
-  title: 'Cycle of 10^k mod 13',
+  title: 'Cycle of 10ᵏ mod 13',
   stage: 'Thm',
   hint: 'Switch N = A·10³ + B or click any clock node 0..12 to trace ×10 mod 13',
   slider: {
@@ -81,7 +89,7 @@ export const mod13CycleProof: ProofModule = {
         const N = SAMPLE_NUMS[clamp(Math.round(idx), 0, SAMPLE_NUMS.length - 1)];
         const blk = computeAlternatingBlockMod13(N);
         return [
-          { text: `N ≡ ${blk.B} − ${blk.A} = ${blk.diff}`, tag: 'block', tone: 'violet' },
+          { text: `N ≡ ${blk.B} − ${blk.A} = ${fmtSigned(blk.diff)}`, tag: 'block', tone: 'violet' },
           {
             text: blk.divisible ? `13 | ${N} ✓` : `${N} ≡ ${blk.rem} (mod 13)`,
             tag: 'block',
@@ -253,7 +261,7 @@ export const mod13CycleProof: ProofModule = {
       const nextR = (activeRes * 10) % 13;
       const oppR = (13 - activeRes) % 13;
       const infoLine = entry
-        ? `Residue ${activeRes} ≡ 10^${entry.k} (mod 13) · ×10 → ${nextR} · antipode (−) = ${oppR}`
+        ? `Residue ${activeRes} ≡ 10${supNum(entry.k)} (mod 13) · ×10 → ${nextR} · antipode (−) = ${oppR}`
         : `Residue ${activeRes}: ×10 ≡ ${nextR}, −${activeRes} ≡ ${oppR} (mod 13) · outside powers of 10`;
       handLabel(ctx, infoLine, cx, cy + R + 34, {
         size: 13,
@@ -308,7 +316,7 @@ export const mod13CycleProof: ProofModule = {
       const d7 = ((blk.diff % 7) + 7) % 7 === 0 ? '✓' : '×';
       const d11 = ((blk.diff % 11) + 11) % 11 === 0 ? '✓' : '×';
       const d13 = blk.divisible ? '✓' : '×';
-      handLabel(ctx, `1001 Test on B−A = ${blk.diff}:  7 ${d7} · 11 ${d11} · 13 ${d13}`, cx, barY + 26, {
+      handLabel(ctx, `1001 Test on B − A = ${fmtSigned(blk.diff)}:  7 ${d7} · 11 ${d11} · 13 ${d13}`, cx, barY + 26, {
         size: 12.5,
         color: pal.muted,
         alpha: p,
@@ -316,8 +324,8 @@ export const mod13CycleProof: ProofModule = {
     }
 
     const summary: SummaryLine[] = [
-      { text: `10⁰≡1, 10¹≡10, 10²≡9`, color: pal.blue, size: 18, tag: 'orbit' },
-      { text: `10³≡−1, 10⁴≡−10, 10⁵≡−9`, color: pal.violet, size: 18, tag: 'orbit' },
+      { text: `10⁰ ≡ 1,  10¹ ≡ 10,  10² ≡ 9`, color: pal.blue, size: 17, tag: 'orbit' },
+      { text: `10³ ≡ −1,  10⁴ ≡ −10,  10⁵ ≡ −9`, color: pal.violet, size: 16.5, tag: 'orbit' },
       {
         text: `1001 = 7 · 11 · 13`,
         color: pal.gold,
@@ -326,7 +334,7 @@ export const mod13CycleProof: ProofModule = {
         highlight: stepIdx === 2 ? pal.gold : undefined,
       },
       { text: `N = ${blk.A}·10³ + ${blk.B}`, color: pal.ink, size: 18, tag: 'block' },
-      { text: `≡ ${blk.B} − ${blk.A} = ${blk.diff}`, color: pal.violet, tag: 'block' },
+      { text: `≡ ${blk.B} − ${blk.A} = ${fmtSigned(blk.diff)}`, color: pal.violet, tag: 'block' },
       {
         text: blk.divisible ? `≡ 0 (mod 13) ⇒ 13 | N` : `≡ ${blk.rem} ≠ 0 (mod 13)`,
         color: blk.divisible ? pal.green : pal.red,
@@ -343,7 +351,7 @@ export const mod13CycleProof: ProofModule = {
       layout.cardY,
       layout.cardW,
       layout.cardH,
-      '10^k MOD 13 & 1001',
+      '10ᵏ MOD 13 & 1001',
       summary,
       hoverTag,
       5900

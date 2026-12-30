@@ -15,6 +15,13 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 // Ch. 3: L3.5 (Fig 3.7 · USAMO 1995): Greedy p-Term AP-Free Sequence in Base p
 // =========================================================================
+const SUB_DIGITS = ['₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉'];
+const subNum = (n: number): string =>
+  String(n)
+    .split('')
+    .map((ch) => SUB_DIGITS[Number(ch)] ?? ch)
+    .join('');
+
 const PRIME_PRESETS: Array<{ p: number; intruders: number[]; label: string }> = [
   { p: 3, intruders: [2, 5, 8, 26], label: 'p = 3 (No digit 2)' },
   { p: 5, intruders: [4, 9, 14, 24], label: 'p = 5 (No digit 4)' },
@@ -50,7 +57,7 @@ export const greedyApBaseProof: ProofModule = {
         const p = PRIME_PRESETS[pIdx].p;
         return [
           { text: `S: base-${p} digits ∈ {0..${p - 2}}`, tag: 'ap-bij', tone: 'blue' },
-          { text: `aₙ reads n₍${p - 1}₎ in base ${p}`, tag: 'ap-bij', tone: 'ink' },
+          { text: `aₙ reads (n)${subNum(p - 1)} in base ${p}`, tag: 'ap-bij', tone: 'ink' },
         ];
       },
     },
@@ -61,7 +68,7 @@ export const greedyApBaseProof: ProofModule = {
         const pIdx = clamp(Math.round(extra?.primeIdx ?? 0), 0, PRIME_PRESETS.length - 1);
         const p = PRIME_PRESETS[pIdx].p;
         return [
-          { text: `v_p(d) = r ⇒ col r hits ALL mod ${p}`, tag: 'ap-c1', tone: 'gold' },
+          { text: `vₚ(d) = r ⇒ col r hits all mod ${p}`, tag: 'ap-c1', tone: 'gold' },
           { text: `Forces digit ${p - 1} ∉ S`, tag: 'ap-c1', tone: 'red' },
         ];
       },
@@ -196,14 +203,14 @@ export const greedyApBaseProof: ProofModule = {
     const cycleRes = Array.from({ length: pr.p }, (_, j) => j).join(', ');
     handLabel(
       ctx,
-      `Claim 1 (No AP in S): If d = ${pr.p}^r·d' (${pr.p}∤d'), then c_r(x₀ + jd) hits {${cycleRes}} mod ${pr.p}`,
+      `Claim 1 (No AP in S): If d = ${pr.p}ʳ·d′ (${pr.p} ∤ d′), then cᵣ(x₀ + jd) hits {${cycleRes}} mod ${pr.p}`,
       layout.leftCx,
       midY + 19,
       { size: 12.5, color: pal.ink, alpha: c1Alpha }
     );
     handLabel(
       ctx,
-      `Since every residue occurs (no carry below col r), digit ${pr.p - 1} MUST appear ⇒ not all in S!`,
+      `Since every residue occurs (no carry below col r), digit ${pr.p - 1} must appear ⇒ not all in S`,
       layout.leftCx,
       midY + 40,
       { size: 12, color: pal.red, alpha: c1Alpha }
@@ -221,7 +228,7 @@ export const greedyApBaseProof: ProofModule = {
     });
     handLabel(
       ctx,
-      `Claim 2 (Blocked y = ${ap.intruderY} = (${ap.intruderDigitsP.join('')})_${pr.p}):`,
+      `Claim 2 (Blocked y = ${ap.intruderY} = (${ap.intruderDigitsP.join('')})${subNum(pr.p)}):`,
       layout.leftCx,
       c2Y + 17,
       { size: 13.5, color: pal.violet, alpha: c2Alpha }
@@ -235,7 +242,7 @@ export const greedyApBaseProof: ProofModule = {
     );
     handLabel(
       ctx,
-      `Common difference d = ${ap.witnessDiff}  (all preceding terms lie in S < ${ap.intruderY}, forcing aₙ = bₙ!)`,
+      `Common difference d = ${ap.witnessDiff}  (preceding terms lie in S below ${ap.intruderY}, forcing aₙ = bₙ)`,
       layout.leftCx,
       c2Y + 62,
       { size: 12, color: pal.green, alpha: c2Alpha }
@@ -243,9 +250,9 @@ export const greedyApBaseProof: ProofModule = {
 
     const summary: SummaryLine[] = [
       { text: `Prime p = ${pr.p},  digits ∈ {0..${pr.p - 2}}`, color: pal.blue, tag: 'ap-bij' },
-      { text: `bₙ: read n_(${pr.p - 1}) in base ${pr.p}`, color: pal.ink, size: 16.5, tag: 'ap-bij' },
+      { text: `bₙ: read (n)${subNum(pr.p - 1)} in base ${pr.p}`, color: pal.ink, size: 16.5, tag: 'ap-bij' },
       {
-        text: `Col r=v_${pr.p}(d) cycles all mod ${pr.p} ⇒ no AP`,
+        text: `Col r = v${subNum(pr.p)}(d) cycles mod ${pr.p} ⇒ no AP`,
         color: pal.gold,
         size: 15.5,
         divider: true,
@@ -253,7 +260,7 @@ export const greedyApBaseProof: ProofModule = {
         highlight: stepIdx === 1 ? pal.gold : undefined,
       },
       {
-        text: `y = ${ap.intruderY} = (${ap.intruderDigitsP.join('')})_${pr.p} ∉ S`,
+        text: `y = ${ap.intruderY} = (${ap.intruderDigitsP.join('')})${subNum(pr.p)} ∉ S`,
         color: pal.violet,
         size: 16.5,
         tag: 'ap-c2',

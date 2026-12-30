@@ -211,7 +211,7 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     whyItWorks:
       'A string of $n$ ones in base $b$ equals the geometric sum $1 + b + \\dots + b^{n-1} = (b^n - 1)/(b - 1)$. Rewriting all $n$ digits as one closed-form quotient lets standard polynomial identities such as $b^{dk} - 1 = (b^d - 1)(\\dots)$ apply directly.',
     toyExample: {
-      title: 'Factoring the Base-b Repunit R₄^(b)',
+      title: 'Factoring the 4-Digit Base-b Repunit',
       setup: 'Factor $R_4^{(b)} = (b^4 - 1)/(b - 1)$ via difference of squares:',
       math: ['(1111)_b = \\frac{b^4 - 1}{b - 1} = \\frac{b^2 - 1}{b - 1}(b^2 + 1) = (b + 1)(b^2 + 1) = (11)_b (101)_b'],
       result: 'Setting $b = 10$ gives $1111 = 11 \\cdot 101$, and setting $b = 2$ gives $15 = 3 \\cdot 5$.',
@@ -431,7 +431,7 @@ export const CH03_LEARNING_AIDS: Record<string, LearningAidEntry> = {
         'n = 2:\\; 10^2 = 100 < 4M(2) = 124 < 144 = 12^2,\\; \\text{yet } 124 \\neq 11^2',
         'n = 3:\\; 21^2 = 441 < 4M(3) = 484 < 529 = 23^2,\\; \\text{and } 484 = 22^2 \\;(M(3) = 121 = 11^2)',
       ],
-      result: 'Every $n \\ge 1$ traps $4M(n)$ strictly between $(2n^2 + n)^2$ and $(2n^2 + n + 2)^2$, leaving only the middle square $(2n^2 + n + 1)^2$ to solve.',
+      result: 'Every $n \\ge 2$ traps $4M(n)$ strictly between $(2n^2 + n)^2$ and $(2n^2 + n + 2)^2$, leaving only the middle square $(2n^2 + n + 1)^2$ to solve.',
     },
     quickCheck: {
       question: 'Why did we multiply $M(n) = n^4 + n^3 + n^2 + n + 1$ by $4$ before bounding it between consecutive squares?',

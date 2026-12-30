@@ -60,7 +60,7 @@ export const beattyPartitionProof: ProofModule = {
         const N = clamp(Math.round(val), 8, 16);
         return [
           { text: `C(${N}) = ⌊(${N}+1)/φ⌋ + ⌊(${N}+1)/φ²⌋ = ${N}`, tag: 'exact', tone: 'green' },
-          { text: `A ∩ B = ∅, A ∪ B = Z>0`, tag: 'exact', tone: 'green' },
+          { text: `A ∩ B = ∅, A ∪ B = ℤ>0`, tag: 'exact', tone: 'green' },
         ];
       },
     },
@@ -116,7 +116,7 @@ export const beattyPartitionProof: ProofModule = {
 
     handLabel(
       ctx,
-      `Irrational Partition: α = φ, β = φ²  (1/φ + 1/φ² = 1  ⇒  ZERO gaps, ZERO collisions)`,
+      `Irrational Partition: α = φ, β = φ²  (1/φ + 1/φ² = 1  ⇒  zero gaps, zero collisions)`,
       layout.leftCx,
       topY - 36,
       {
@@ -208,7 +208,7 @@ export const beattyPartitionProof: ProofModule = {
     const ratAlpha = stepIdx < 3 ? 0.32 : prog;
     handLabel(
       ctx,
-      `Rational Trap: α = 3/2, β = 3  (2/3 + 1/3 = 1  ⇒  Collisions 3ℤ & Gaps 2 mod 3!)`,
+      `Rational Trap: α = 3/2, β = 3  (2/3 + 1/3 = 1  ⇒  Collisions 3ℤ & Gaps 2 mod 3)`,
       layout.leftCx,
       botY - 22,
       {
@@ -267,7 +267,7 @@ export const beattyPartitionProof: ProofModule = {
           alpha,
         });
         if (isColl) {
-          handLabel(ctx, `×2!`, cx + cellW / 2, botY + cellH + 14, {
+          handLabel(ctx, `×2`, cx + cellW / 2, botY + cellH + 14, {
             size: layout.leftW < 340 ? 10 : 13,
             color: pal.red,
             halo: pal.halo,

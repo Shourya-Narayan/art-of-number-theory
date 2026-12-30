@@ -81,8 +81,8 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Verify that p is prime',
-        math: ['1 < d < p,\\; d \\mid p \\implies d \\mid p \\mid n \\implies d \\in S,\\; d < p \\quad (\\text{contradiction})'],
-        note: 'Suppose for contradiction that $p$ is composite, so $p$ has a proper divisor $d$ with $1 < d < p$. By transitivity of divisibility, $d \\mid p$ and $p \\mid n$ imply $d \\mid n$, so $d \\in S$ with $d < p$, contradicting the minimality of $p$.',
+        math: ['1 < c < p,\\; c \\mid p \\implies c \\mid p \\mid n \\implies c \\in S,\\; c < p \\quad (\\text{contradiction})'],
+        note: 'Suppose for contradiction that $p$ is composite, so $p$ has a proper divisor $c$ with $1 < c < p$. By transitivity of divisibility, $c \\mid p$ and $p \\mid n$ imply $c \\mid n$, so $c \\in S$ with $c < p$, contradicting the minimality of $p$.',
         tag: 'sqrt-prime',
         chips: [{ text: '$p \\text{ is prime}$', tone: 'blue', tag: 'sqrt-prime' }],
       },
@@ -539,7 +539,7 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'q > 1 \\;\\land\\; q \\mid 1 \\; (\\bot \\text{ to Thm 1.5(b)}) \\implies \\text{infinitely many primes}',
-            reason: 'Every prime divisor of $N$ (such as $59$ and $509$ for $30031$) lies strictly outside the starting list.',
+            reason: 'No prime $q > 1$ can divide $1$, so no finite list exhausts all primes (every prime divisor of $N$, such as $59$ and $509$ for $30031$, lies strictly outside the starting list).',
           },
         ],
         math: ['q = p_i \\implies q \\mid N \\;\\text{ and }\\; q \\mid P \\implies q \\mid (N - P) = 1'],
@@ -801,7 +801,7 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
     id: 'def-2.12',
     chapter: 2,
     badge: 'Def 2.12',
-    title: 'p-adic Valuation v_p(n)',
+    title: 'p-adic Valuation vₚ(n)',
     kind: 'Def',
     stage: 'Thm',
     mode: 'algebraic',
@@ -815,7 +815,7 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
       'By Theorem 2.7, each positive integer $n$ is determined by the exponents $v_p(n)$ with which primes $p$ divide $n$. Recording $n$ as the vector $(v_p(n))_p$ turns multiplicative relations into coordinatewise operations on $\\mathbb{Z}_{\\ge 0}$.',
     steps: [
       {
-        label: '1. Exact divisibility p^e || n',
+        label: '1. Exact divisibility pᵉ ∥ n',
         math: ['v_p(n) = e \\iff p^e \\parallel n \\iff \\bigl(p^e \\mid n \\;\\text{ and }\\; p^{e+1} \\nmid n\\bigr)'],
         note: 'The notation $p^e \\parallel n$ means $p^e \\mid n$ and $p^{e+1} \\nmid n$, so $v_p(n)$ counts the exact number of times $p$ divides $n$. Whenever $p \\nmid n$ (including $n = 1$), no factor of $p$ is present and $v_p(n) = 0$.',
         isKeyManipulation: true,
@@ -878,7 +878,7 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'a \\mid b \\iff \\frac{b}{a} \\in \\mathbb{Z}_{>0} \\iff \\forall p,\\; v_p(a) \\le v_p(b)',
-            reason: 'Forward: $v_p(b) = v_p(a) + v_p(b/a) \\ge v_p(a)$. Converse: $\\prod_p p^{v_p(b) - v_p(a)}$ is a positive integer equal to $b/a$.',
+            reason: 'Forward: $v_p(b) = v_p(a) + v_p(b/a) \\ge v_p(a)$. Converse: $\\prod_p p^{v_p(b) - v_p(a)}$ is a finite positive integer product satisfying $a \\cdot \\prod_p p^{v_p(b) - v_p(a)} = b$.',
           },
         ],
         math: [
@@ -902,7 +902,7 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'v_p\\bigl(\\gcd(a, b)\\bigr) = \\min\\bigl(v_p(a),\\; v_p(b)\\bigr) \\qquad (\\text{Fig 2.2: } \\gcd(600, 90) = 2^1 \\cdot 3^1 \\cdot 5^1 = 30)',
-            reason: 'Taking $v_p(d) = \\min(v_p(a), v_p(b))$ at every prime maximizes $d$ simultaneously across all primes.',
+            reason: 'Taking $v_p(d) = \\min(v_p(a), v_p(b))$ at every prime gives a common divisor divisible by (hence $\\ge$) every common divisor $d$ via part (2) and Thm 1.5(f).',
             highlight: true,
           },
         ],
@@ -924,7 +924,7 @@ export const CH02_THEORY_ITEMS: ProofItemData[] = [
           },
           {
             math: 'v_p\\bigl(\\operatorname{lcm}(a, b)\\bigr) = \\max\\bigl(v_p(a),\\; v_p(b)\\bigr) \\qquad (\\text{Fig 2.2: } \\operatorname{lcm}(600, 90) = 2^3 \\cdot 3^2 \\cdot 5^2 = 1800)',
-            reason: 'Taking $v_p(m) = \\max(v_p(a), v_p(b))$ at every prime minimizes $m$ simultaneously across all primes.',
+            reason: 'Taking $v_p(m) = \\max(v_p(a), v_p(b))$ at every prime gives a common multiple dividing (hence $\\le$) every positive common multiple $m$ via part (2) and Thm 1.5(f).',
             highlight: true,
           },
         ],

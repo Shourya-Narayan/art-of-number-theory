@@ -21,6 +21,12 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // Ch. 2: WE 2.21 (Fig 2.3 · AIME 1995): Divisor Involution d ↔ n²/d
 // =========================================================================
 const B_PRESETS = [1, 2, 3, 4];
+const SUP_DIGITS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+const toSup = (n: number): string =>
+  String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[Number(ch)] ?? ch)
+    .join('');
 
 export const divisorInvolutionProof: ProofModule = {
   id: 'divisor-involution',
@@ -30,7 +36,7 @@ export const divisorInvolutionProof: ProofModule = {
   stage: 'Ex',
   hint: 'Slide exponent a, pick b ∈ {1..4}, or hover/click any lattice point (x, y) to trace twin n²/d',
   slider: {
-    label: 'Exp a (2^a)',
+    label: 'Exp a (2ᵃ)',
     min: 1,
     max: 4,
     step: 1,
@@ -50,8 +56,8 @@ export const divisorInvolutionProof: ProofModule = {
         const a = clamp(Math.round(val), 1, 4);
         const b = clamp(Math.round(extra?.b ?? 2), 1, 4);
         return [
-          { text: `n = 2^${a}·3^${b} (${(2 * a + 1) * (2 * b + 1)} divisors of n²)`, tag: 'grid', tone: 'blue' },
-          { text: `AIME n=2^31·3^19 ⇒ τ=2457`, tag: 'grid', tone: 'ink' },
+          { text: `n = 2${toSup(a)}·3${toSup(b)} (${(2 * a + 1) * (2 * b + 1)} divisors of n²)`, tag: 'grid', tone: 'blue' },
+          { text: `AIME n = 2³¹·3¹⁹ ⇒ τ(n²) = 2457`, tag: 'grid', tone: 'ink' },
         ];
       },
     },
@@ -162,7 +168,7 @@ export const divisorInvolutionProof: ProofModule = {
         seed: 22140,
       });
     }
-    handLabel(ctx, `d | n (${grid.tauN})`, ox + boxNW / 2 - 8, oy + 26, {
+    handLabel(ctx, `divisors of n (${grid.tauN})`, ox + boxNW / 2 - 8, oy + 26, {
       size: 13,
       color: pal.violet,
     });
@@ -223,7 +229,7 @@ export const divisorInvolutionProof: ProofModule = {
           alpha: stepIdx === 1 ? prog : 0.92,
           seed: 22300,
         });
-        handLabel(ctx, `d = n`, ptX(p2[0]) + 18, ptY(p2[1]) - 8, {
+        handLabel(ctx, `d = n`, ptX(p2[0]) + 18, Math.min(ptY(p2[1]) - 14, oy - 22), {
           size: 13.5,
           color: pal.gold,
           halo: pal.halo,
@@ -323,7 +329,7 @@ export const divisorInvolutionProof: ProofModule = {
       const twinVal = 2 ** focusCell.twinX * 3 ** focusCell.twinY;
       handLabel(
         ctx,
-        `Pair (${focusCell.x},${focusCell.y}) d=${focusCell.val} ↔ n²/d=${twinVal} (${focusCell.twinX},${focusCell.twinY})`,
+        `Pair (${focusCell.x},${focusCell.y}): d = ${focusCell.val} ↔ n²/d = ${twinVal} at (${focusCell.twinX},${focusCell.twinY})`,
         layout.leftCx,
         oy + 48,
         { size: 13, color: pal.red, halo: pal.halo }
@@ -349,7 +355,7 @@ export const divisorInvolutionProof: ProofModule = {
     }
 
     const summary: SummaryLine[] = [
-      { text: `n = 2^${a}·3^${b} = ${grid.nVal}`, color: pal.blue, tag: 'grid' },
+      { text: `n = 2${toSup(a)}·3${toSup(b)} = ${grid.nVal}`, color: pal.blue, tag: 'grid' },
       { text: `τ(n²) = (2a+1)(2b+1) = ${grid.tauN2}`, color: pal.ink, size: 17, tag: 'grid' },
       {
         text: `Divisors < n: (${grid.tauN2}−1)/2 = ${grid.lessThanN}`,
@@ -360,7 +366,7 @@ export const divisorInvolutionProof: ProofModule = {
         highlight: stepIdx === 1 ? pal.gold : undefined,
       },
       {
-        text: `Proper d | n: τ(n)−1 = ${grid.properDivisorsOfN}`,
+        text: `Proper div of n: τ(n)−1 = ${grid.properDivisorsOfN}`,
         color: pal.violet,
         size: 16.5,
         tag: 'boxn',

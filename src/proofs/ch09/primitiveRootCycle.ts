@@ -30,6 +30,11 @@ const PRIM_ROOT_PRESETS: Array<{ p: number; g: number; note: string }> = [
 
 const QUICK_PRIM_PILLS = [0, 1, 3, 4, 6];
 
+const SUP_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const SUB_DIGITS = '₀₁₂₃₄₅₆₇₈₉';
+const toSup = (n: number): string => String(n).replace(/\d/g, (d) => SUP_DIGITS[Number(d)]);
+const toSub = (n: number): string => String(n).replace(/\d/g, (d) => SUB_DIGITS[Number(d)]);
+
 export const primitiveRootCycleProof: ProofModule = {
   id: 'primitive-root-cycle',
   chapter: 9,
@@ -69,7 +74,7 @@ export const primitiveRootCycleProof: ProofModule = {
         const preview = cyc.powers.slice(0, 5).join(' → ');
         return [
           { text: `${preview}${cyc.powers.length > 5 ? ' → …' : ' → 1'}`, tag: 'orbit', tone: 'violet' },
-          { text: `ord_${pr.p}(${pr.g}) = ${cyc.order}`, tag: 'order', tone: 'blue' },
+          { text: `ord${toSub(pr.p)}(${pr.g}) = ${cyc.order}`, tag: 'order', tone: 'blue' },
         ];
       },
     },
@@ -81,9 +86,9 @@ export const primitiveRootCycleProof: ProofModule = {
         const cyc = computePrimitiveRootCycle(pr.p, pr.g);
         const unvisited = pr.p - 1 - cyc.order;
         return [
-          { text: `${cyc.order} | ${pr.p - 1} (index ${(pr.p - 1) / cyc.order})`, tag: 'order', tone: 'gold' },
+          { text: `${cyc.order} ∣ ${pr.p - 1} (index ${(pr.p - 1) / cyc.order})`, tag: 'order', tone: 'gold' },
           {
-            text: unvisited === 0 ? `All ${pr.p - 1} units hit!` : `${unvisited} units untouched`,
+            text: unvisited === 0 ? `All ${pr.p - 1} units visited` : `${unvisited} units untouched`,
             tag: 'missed',
             tone: unvisited === 0 ? 'green' : 'red',
           },
@@ -100,8 +105,8 @@ export const primitiveRootCycleProof: ProofModule = {
         return [
           {
             text: cyc.isPrimitiveRoot
-              ? `g = ${pr.g} IS a primitive root mod ${pr.p}`
-              : `g = ${pr.g} is NOT primitive (d = ${cyc.order} < ${pr.p - 1})`,
+              ? `g = ${pr.g} is a primitive root mod ${pr.p}`
+              : `g = ${pr.g} is not primitive (d = ${cyc.order} < ${pr.p - 1})`,
             tag: 'verdict',
             tone: cyc.isPrimitiveRoot ? 'green' : 'red',
           },
@@ -125,27 +130,27 @@ export const primitiveRootCycleProof: ProofModule = {
         const item = PRIM_ROOT_PRESETS[idxVal];
         return {
           id: `prim-preset-${idxVal}`,
-          label: `g=${item.g} % ${item.p}`,
+          label: `g=${item.g} mod ${item.p}`,
           active: pIdx === idxVal,
           tone: item.note === 'primitive root' ? 'green' : 'violet',
           onClick: () => setParam?.(idxVal),
         };
       }),
       registerRegion,
-      { pillW: 78, gap: 8, seedBase: 28010 },
+      { pillW: 92, gap: 8, fontSize: 12, seedBase: 28010 },
     );
 
     const n = pr.p - 1;
     const stage = computeStageBox(layout, {
-      topY: pillBot + 24,
-      bottomPad: 24,
+      topY: pillBot + 42,
+      bottomPad: 22,
       sidePad: 24,
       centerShiftX: 4,
-      centerShiftY: 6,
+      centerShiftY: 10,
     });
     const cx = stage.cx;
     const cy = stage.cy;
-    const R = Math.min(stage.w * 0.36, stage.h * 0.38, 138);
+    const R = Math.min(stage.w * 0.36, stage.h * 0.36, 134);
 
     const orderIndex = new Map<number, number>();
     cyc.powers.forEach((val, idx) => orderIndex.set(val, idx));
@@ -153,7 +158,8 @@ export const primitiveRootCycleProof: ProofModule = {
     const nodeXY = (residue: number): [number, number] =>
       circleOrbitPoint(cx, cy, R, residue - 1, n);
 
-    handLabel(ctx, `(ℤ/${pr.p}ℤ)×  with  g = ${pr.g}   (order d = ${cyc.order})`, cx, cy - R - 34, {
+    const titleY = Math.max(pillBot + 16, cy - R - (R < 85 ? 40 : 50));
+    handLabel(ctx, `(ℤ/${pr.p}ℤ)×  with  g = ${pr.g}   (order d = ${cyc.order})`, cx, titleY, {
       size: R < 85 ? 14 : 18,
       color: pal.blue,
       halo: pal.halo,
@@ -237,7 +243,7 @@ export const primitiveRootCycleProof: ProofModule = {
         id: `prim-node-${r}`,
         slot: r - 1,
         label: `${r}`,
-        outerLabel: stepIdx >= 1 && revealed && kIdx !== undefined ? `g^${kIdx}` : undefined,
+        outerLabel: stepIdx >= 1 && revealed && kIdx !== undefined ? `g${toSup(kIdx)}` : undefined,
         fill,
         stroke,
         labelColor: isUnvisitedHighlight ? pal.red : pal.ink,
@@ -263,12 +269,12 @@ export const primitiveRootCycleProof: ProofModule = {
     });
 
     if (stepIdx >= 2) {
-      handLabel(ctx, cyc.isPrimitiveRoot ? `FULL CYCLE` : `SUBGROUP`, cx, cy - 10, {
+      handLabel(ctx, cyc.isPrimitiveRoot ? `Full cycle` : `Subgroup`, cx, cy - 10, {
         size: 17,
         color: cyc.isPrimitiveRoot ? pal.green : pal.red,
         halo: pal.halo,
       });
-      handLabel(ctx, `d = ${cyc.order} | ${n}`, cx, cy + 12, {
+      handLabel(ctx, `d = ${cyc.order} ∣ ${n}`, cx, cy + 12, {
         size: 16,
         color: pal.ink,
         halo: pal.halo,
@@ -277,8 +283,8 @@ export const primitiveRootCycleProof: ProofModule = {
 
     const phiCount = pr.p === 13 ? 4 : pr.p === 11 ? 4 : 2;
     const summary: SummaryLine[] = [
-      { text: `Prime p = ${pr.p},  |(ℤ/pℤ)×| = ${n}`, color: pal.blue, size: 19, tag: 'units' },
-      { text: `Base g = ${pr.g},  ord_${pr.p}(${pr.g}) = ${cyc.order}`, color: orbitColor, size: 19, tag: 'order' },
+      { text: `Prime p = ${pr.p},  |(ℤ/${pr.p}ℤ)×| = ${n}`, color: pal.blue, size: 19, tag: 'units' },
+      { text: `Base g = ${pr.g},  ord${toSub(pr.p)}(${pr.g}) = ${cyc.order}`, color: orbitColor, size: 19, tag: 'order' },
       {
         text: `Orbit: ${cyc.powers.slice(0, 6).join(', ')}${cyc.powers.length > 6 ? ', …' : ''}`,
         color: pal.ink,
@@ -300,7 +306,7 @@ export const primitiveRootCycleProof: ProofModule = {
         tag: 'verdict',
       },
       {
-        text: cyc.isPrimitiveRoot ? `✓ g = ${pr.g} generates ALL of (ℤ/${pr.p}ℤ)×` : `✗ Proper subgroup ⟨${pr.g}⟩ of size ${cyc.order}`,
+        text: cyc.isPrimitiveRoot ? `✓ g = ${pr.g} generates all of (ℤ/${pr.p}ℤ)×` : `✗ Proper subgroup ⟨${pr.g}⟩ of size ${cyc.order}`,
         color: cyc.isPrimitiveRoot ? pal.green : pal.red,
         size: 18,
         tag: 'verdict',

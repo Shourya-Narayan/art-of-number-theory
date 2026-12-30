@@ -105,7 +105,7 @@ export const frobeniusLanesProof: ProofModule = {
 
     // Top section: b residue lanes (table of rows = residue mod b, cols = quotient)
     const maxCols = Math.ceil((frob.g + b + 2) / b);
-    const stage = computeStageBox(layout, { topY: layout.safeTop + 26, bottomPad: 14, sidePad: 24 });
+    const stage = computeStageBox(layout, { topY: layout.safeTop + 34, bottomPad: 14, sidePad: 24 });
     const topGridH = Math.min(stage.h * 0.64, 244);
     const gridBottomPad = Math.max(58, layout.safeBot - (stage.y + topGridH));
     const grid = computeGridLayout(layout, b, maxCols, {

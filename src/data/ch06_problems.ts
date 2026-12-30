@@ -68,7 +68,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$f(mn) = f(m)f(n)$', tone: 'green', tag: 'f-mult' }],
       },
       {
-        label: '3. Compute f(p^k) across the three prime classes mod 3',
+        label: '3. Compute f(pᵏ) across the three prime classes mod 3',
         whyMove:
           'Evaluate $f$ on a single prime power $p^k$ in each of the three mod-$3$ classes so any composite argument in part (b) factors into known prime-power values.',
         lines: [
@@ -95,7 +95,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$f(3^k)=1,\\; f(7^k)=k+1,\\; f(5^{2m})=1$', tone: 'gold', tag: 'f-pk' }],
       },
       {
-        label: '4. Part (b): Evaluate f(5^2022) and f(21^2022)',
+        label: '4. Part (b): Evaluate f(5²⁰²²) and f(21²⁰²²)',
         lines: [
           {
             math: '5 \\equiv 2 \\pmod{3},\\; 2022 \\text{ even} \\implies f(5^{2022}) = 1',
@@ -715,7 +715,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$S(n_1 n_2) = S(n_1)S(n_2)$', tone: 'blue', tag: 's-mult' }],
       },
       {
-        label: '2. Evaluate S(p^e) on a prime power',
+        label: '2. Evaluate S(pᵉ) on a prime power',
         whyMove:
           'On a single prime power $p^e$, the coprimality condition $\\gcd(a, b) = 1$ forbids $p$ from dividing both $a$ and $b$, collapsing the two-variable sum into one geometric series in powers of $p$.',
         lines: [
@@ -725,7 +725,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'S(p^e) = \\sum_{j=-e}^{e} p^j = p^{-e}\\bigl(1 + p + p^2 + \\cdots + p^{2e}\\bigr) = \\frac{p^{2e+1} - 1}{p^e(p - 1)} = \\frac{\\sigma(p^{2e})}{p^e}',
-            reason: 'Factor out $p^{-e}$ and collapse the $2e + 1$ geometric terms by Theorem 6.2(2).',
+            reason: 'As $a/b$ visits $p^{-e}, \\dots, p^e$ once each, factoring out $p^{-e}$ collapses the $2e + 1$ geometric terms by Theorem 6.2(2).',
             highlight: true,
           },
         ],
@@ -747,7 +747,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'S(5^3) = \\frac{5^7 - 1}{5^3(5 - 1)} = \\frac{78124}{500} = \\frac{19531}{125}',
-            reason: 'Evaluate $S(5^3)$ using $5^7 = 78125$ and dividing numerator and denominator by $4$.',
+            reason: 'Evaluate $S(5^3)$ using $5^7 = 78125$ and dividing by $4$; since $(p - 1) \\mid (p^{2e+1} - 1)$ and $\\gcd(p^{2e+1} - 1, p^e) = 1$, each factor reduces cleanly with denominator $p^e$.',
             highlight: true,
           },
         ],
@@ -768,7 +768,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: '127 \\cdot 1093 = 138811,\\quad 138811 \\cdot 19531 = 2711117641,\\quad 8 \\cdot 27 \\cdot 125 = 27000 \\implies S(27000) = \\frac{2711117641}{27000}',
-            reason: 'Multiply numerators and denominators, confirming the denominator equals $n = 27000$ as in $\\sigma(n^2)/n$.',
+            reason: 'Multiply numerators and denominators (none of $127, 1093, 19531$ is divisible by $2, 3,$ or $5$, so the fraction is reduced and matches $\\sigma(n^2)/n$).',
             highlight: true,
           },
         ],
@@ -855,7 +855,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'F = f * \\mathbf{1} \\implies \\sum_{k=1}^n F(k) = \\sum_{d=1}^n f(d)\\left\\lfloor \\frac{n}{d} \\right\\rfloor',
-            reason: 'Record the general summation-swap template connecting any divisor sum $F = f * \\mathbf{1}$ to floor sums.',
+            reason: 'Record the general summation-swap template connecting any divisor sum $F = f * \\mathbf{1}$ to floor sums (e.g., $f = \\mu, F = \\varepsilon$ gives $\\sum_{d=1}^n \\mu(d)\\lfloor n/d \\rfloor = 1$ in L3.5).',
             highlight: true,
           },
         ],
@@ -924,7 +924,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\operatorname{ord}_p(a) = 2^{n+1}$', tone: 'blue', tag: 'ord-exact' }],
       },
       {
-        label: '2. Apply Fermat’s Little Theorem to get p ≡ 1 (mod 2^(n+1))',
+        label: '2. Apply Fermat’s Little Theorem to get p ≡ 1 (mod 2ⁿ⁺¹)',
         whyMove:
           'Compare the exact order $d = \\operatorname{ord}_p(a) = 2^{n+1}$ against Fermat’s Little Theorem $a^{p-1} \\equiv 1 \\pmod{p}$: divisibility of exponents turns the order straight into a congruence on $p$.',
         lines: [
@@ -966,7 +966,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$N = (2p_1\\cdots p_k)^{2^n} + 1$', tone: 'gold', tag: 'euclid-N' }],
       },
       {
-        label: '4. Derive a new prime q ≡ 1 (mod 2^(n+1))',
+        label: '4. Derive a new prime q ≡ 1 (mod 2ⁿ⁺¹)',
         lines: [
           {
             math: 'q \\mid N = a^{2^n} + 1 \\; (q \\text{ odd prime}) \\xrightarrow{\\text{part (a)}} q \\equiv 1 \\pmod{2^{n+1}}',
@@ -999,7 +999,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
     mode: 'algebraic',
     source: 'Ireland 1999 / Titu 104 Adv #19',
     page: 237,
-    bookFigure: 'Fig 6.4 · Per-Prime Phase Table for R(p, b) = p^b/(4b + 1)',
+    bookFigure: 'Fig 6.4 · Per-Prime Phase Table for R(p, b) = pᵇ/(4b + 1)',
     statement:
       'Find all positive integers $m$ such that $m = \\tau(m)^4$.',
     hint:
@@ -1039,7 +1039,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         ],
       },
       {
-        label: '2. Per-prime phase table for R(p, b) = p^b / (4b + 1)',
+        label: '2. Per-prime phase table for R(p, b) = pᵇ / (4b + 1)',
         whyMove:
           'Normalize the balanced equation into $\\prod R(p_i, b_i) = 1$ with $R(p, b) = p^b/(4b + 1)$: because exponential growth beats linear growth for $p \\ge 3$, almost every pair $(p, b)$ exceeds $1$.',
         lines: [
@@ -1135,7 +1135,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'm = 6561 = 3^8:\\; \\tau(3^8)^4 = 9^4 = 6561; \\qquad m = 4100625 = 3^8 \\cdot 5^4:\\; (9 \\cdot 5)^4 = 45^4 = 4100625',
-            reason: 'Confirm the remaining two candidates to conclude $m \\in \\{1, 625, 6561, 4100625\\}$.',
+            reason: 'Confirm the remaining two candidates; together with Cases 1 and 2, this exhausts all solutions $m \\in \\{1, 625, 6561, 4100625\\}$.',
             highlight: true,
           },
         ],
@@ -1215,7 +1215,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$e_{j-1} = 2e_j \\implies$ telescopes', tone: 'green', tag: 'y-reform' }],
       },
       {
-        label: '3. Strong induction: factor k + 1 = 2^s u and double the exponents',
+        label: '3. Strong induction: factor k + 1 = 2ˢ u and double the exponents',
         whyMove:
           'Doubling $e_s$ through $s$ steps scales it to $e_0 = 2^s e_s$, so factoring out $2^s \\parallel (k + 1)$ dictates the exact starting exponent $e_s = (2^s - 1)u - 1$.',
         lines: [
@@ -1349,35 +1349,35 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         chips: [{ text: '$\\gcd(2^{P_1}+1, 2^{P_2}+1) = 2^{\\gcd(P_1, P_2)}+1$', tone: 'blue', tag: 'base-claims' }],
       },
       {
-        label: '2. Inductive step: factor 2^(Pp) + 1 = (2^P + 1)B and strip shared gcd',
+        label: '2. Inductive step: separate the inductive factor and strip the shared gcd',
         whyMove:
-          'To multiply the divisor count by at least $4$ when appending $p = p_n$ ($n \\ge 2$), factor out $2^P + 1$ and divide out any shared factor $\\gcd(2^P + 1, B) \\in \\{1, p\\}$ so the cofactor $B\'$ is coprime to $2^P + 1$.',
+          'To multiply the divisor count by at least $4$ when appending $p = p_n$ ($n \\ge 2$), factor out $2^P + 1$ and divide out any shared factor $g := \\gcd(2^P + 1, B) \\in \\{1, p\\}$ so the cofactor $B\' = B/g$ is coprime to $2^P + 1$.',
         lines: [
           {
             math: 'n \\ge 2:\\; P := p_1 \\cdots p_{n-1},\\; p := p_n \\implies 2^{Pp} + 1 = (2^P + 1)B, \\quad B = (2^P)^{p-1} - (2^P)^{p-2} + \\cdots - 2^P + 1',
             reason: 'Factor $(2^P)^p + 1$ using the odd prime $p$ so the inductive term $2^P + 1$ separates out.',
           },
           {
-            math: '2^P \\equiv -1 \\pmod{2^P + 1} \\implies B \\equiv 1 + 1 + \\cdots + 1 = p \\pmod{2^P + 1} \\implies \\gcd(2^P + 1, B) \\in \\{1, p\\}',
-            reason: 'Substitute $2^P \\equiv -1$ into the $p$ alternating terms of $B$: since $p$ is prime, any common divisor of $2^P + 1$ and $B$ divides $p$.',
+            math: 'g := \\gcd(2^P + 1, B); \\qquad 2^P \\equiv -1 \\pmod{2^P + 1} \\implies B \\equiv p \\pmod{2^P + 1} \\implies g \\in \\{1, p\\}',
+            reason: 'Substitute $2^P \\equiv -1$ into the $p$ alternating terms of $B$: since $p$ is prime, the shared divisor $g$ is either $1$ or $p$.',
           },
           {
-            math: 'p \\mid (2^P + 1) \\implies v_p(2^{Pp} + 1) = v_p(2^P + 1) + v_p(p) = v_p(2^P + 1) + 1 \\implies p \\parallel B \\implies \\gcd\\!\\left(2^P + 1,\\; B\'\\right) = 1',
-            reason: 'Odd-prime LTE (Claim 2) shows $p^2 \\nmid B$, so setting $B\' := B / \\gcd(2^P + 1, B)$ removes all shared primes cleanly.',
+            math: 'B\' := \\frac{B}{g}; \\qquad g = p \\implies v_p(2^{Pp} + 1) = v_p(2^P + 1) + 1 \\implies p \\parallel B \\implies \\gcd(2^P + 1,\\; B\') = 1',
+            reason: 'If $g = 1$ then $B\' = B$ is already coprime to $2^P + 1$; if $g = p$, odd-prime LTE (Claim 2) gives $p \\parallel B$, so $p \\nmid B\'$ and $\\gcd(2^P + 1, B\') = 1$.',
             highlight: true,
           },
         ],
         math: [
           'P := p_1 \\cdots p_{n-1},\\; p := p_n \\implies 2^{Pp} + 1 = (2^P + 1)B, \\quad B = (2^P)^{p-1} - (2^P)^{p-2} + \\cdots - 2^P + 1',
-          '2^P \\equiv -1 \\pmod{2^P + 1} \\implies B \\equiv p \\pmod{2^P + 1} \\implies \\gcd(2^P + 1, B) \\in \\{1, p\\}',
+          'g := \\gcd(2^P + 1, B); \\qquad 2^P \\equiv -1 \\pmod{2^P + 1} \\implies B \\equiv p \\pmod{2^P + 1} \\implies g \\in \\{1, p\\}',
         ],
-        note: 'If $\\gcd(2^P + 1, B) = p$, then $p \\mid (2^P + 1)$, so by odd-prime LTE $v_p(2^{Pp} + 1) = v_p(2^P + 1) + v_p(p) = v_p(2^P + 1) + 1$, giving $p \\parallel B$. Hence $B\' := B / \\gcd(2^P + 1, B)$ always satisfies $\\gcd(2^P + 1, B\') = 1$.',
+        note: 'If $g = \\gcd(2^P + 1, B) = p$, then $p \\mid (2^P + 1)$, so by odd-prime LTE $v_p(2^{Pp} + 1) = v_p(2^P + 1) + v_p(p) = v_p(2^P + 1) + 1$, giving $p \\parallel B$. Hence $B\' := B / g$ always satisfies $\\gcd(2^P + 1, B\') = 1$.',
         isKeyManipulation: true,
         tag: 'strip-d',
         chips: [{ text: '$\\gcd(2^P + 1, B\') = 1$', tone: 'green', tag: 'strip-d' }],
       },
       {
-        label: '3. Show (2^p + 1)/3 divides B′ and cap all its primes inside B′',
+        label: '3. Show (2ᵖ + 1)/3 divides B′ and cap all its primes inside B′',
         whyMove:
           'To prove $B\'$ has at least two distinct prime factors (giving $\\tau(B\') \\ge 4$), extract one guaranteed nontrivial divisor $(2^p + 1)/3 \\mid B\'$ and bound the total contribution $R$ of all primes dividing $(2^p + 1)/3$ via LTE.',
         lines: [
@@ -1386,12 +1386,12 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
             reason: 'By Claim 2, $3 \\parallel (2^p + 1)$ so $3 \\nmid (2^p + 1)/3$, and Claim 1 gives $\\gcd(2^P + 1, 2^p + 1) = 3$, making $(2^p + 1)/3$ coprime to $2^P + 1$.',
           },
           {
-            math: '2^p + 1 \\mid 2^{Pp} + 1 = (2^P + 1)\\gcd(2^P + 1, B)\\,B\',\\; p \\nmid \\frac{2^p + 1}{3} \\; (2^p + 1 \\equiv 3 \\not\\equiv 0 \\pmod{p}) \\implies \\frac{2^p + 1}{3} \\mid B\'',
-            reason: 'Since $p > 3$, Fermat’s Little Theorem gives $2^p + 1 \\equiv 3 \\not\\equiv 0 \\pmod{p}$, so $(2^p + 1)/3$ is coprime to $(2^P + 1)\\gcd(2^P + 1, B)$ and must divide $B\'$.',
+            math: '2^p + 1 \\mid (2^P + 1)gB\', \\qquad 2^p + 1 \\equiv 3 \\not\\equiv 0 \\pmod{p} \\implies p \\nmid \\frac{2^p + 1}{3} \\implies \\frac{2^p + 1}{3} \\mid B\'',
+            reason: 'Since $p > 3$, Fermat’s Little Theorem gives $2^p + 1 \\equiv 3 \\not\\equiv 0 \\pmod{p}$, so $(2^p + 1)/3$ is coprime to $(2^P + 1)g$ and must divide $B\'$.',
           },
           {
             math: 'q \\mid \\frac{2^p + 1}{3} \\implies v_q(B\') = v_q(2^{Pp} + 1) = v_q(2^p + 1) + v_q(P) = v_q\\!\\left(\\frac{2^p + 1}{3}\\right) + v_q(P)',
-            reason: 'Apply Claim 2 at $P_1 = p$ and $P_2 = P$ to pin the exact $q$-adic valuation of $B\'$ for every prime $q \\mid (2^p + 1)/3$.',
+            reason: 'Because $q \\nmid (2^P + 1)g$, $v_q(B\') = v_q(2^{Pp} + 1)$, and Claim 2 at $P_1 = p, P_2 = P$ pins the exact $q$-adic valuation of $B\'$.',
           },
           {
             math: 'R := \\prod_{q \\mid (2^p + 1)/3} q^{v_q(B\')} = \\frac{2^p + 1}{3} \\prod_{q \\mid (2^p + 1)/3} q^{v_q(P)} \\le \\frac{2^p + 1}{3}\\, P < 2^p \\cdot 2^P = 2^{P + p}',
@@ -1415,8 +1415,8 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           'Compare a power-of-$2$ lower bound on $B\'$ against the upper bound $R < 2^{P+p}$: proving $B\' > R$ guarantees a prime divisor $q_2 \\mid B\'$ outside the primes dividing $(2^p + 1)/3$, forcing $\\omega(B\') \\ge 2$.',
         lines: [
           {
-            math: '\\gcd(2^P + 1, B) \\le p < 2^p,\\; 2^P + 1 < 2^{P+1} \\implies B\' = \\frac{2^{Pp} + 1}{\\gcd(2^P + 1, B)(2^P + 1)} > \\frac{2^{Pp}}{2^p \\cdot 2^{P+1}} = 2^{Pp - P - p - 1}',
-            reason: 'Bound the denominator $\\gcd(2^P + 1, B)(2^P + 1)$ above by $2^{P + p + 1}$ to get a clean power-of-$2$ lower bound on $B\'$.',
+            math: 'g \\le p < 2^p,\\; 2^P + 1 < 2^{P+1} \\implies B\' = \\frac{2^{Pp} + 1}{g(2^P + 1)} > \\frac{2^{Pp}}{2^p \\cdot 2^{P+1}} = 2^{Pp - P - p - 1}',
+            reason: 'Bound the denominator $g(2^P + 1)$ above by $2^{P + p + 1}$ to get a clean power-of-$2$ lower bound on $B\'$.',
           },
           {
             math: '(Pp - P - p - 1) - (P + p) = (P - 2)(p - 2) - 5 \\ge (5 - 2)(7 - 2) - 5 = 10 > 0',
@@ -1424,12 +1424,12 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
           },
           {
             math: 'B\' > 2^{P + p} > R \\implies \\frac{B\'}{R} > 1 \\implies \\exists\\, q_1 \\mid \\frac{2^p + 1}{3},\\; \\exists\\, q_2 \\mid \\frac{B\'}{R} \\; (q_2 \\ne q_1) \\implies \\tau(B\') \\ge 2 \\cdot 2 = 4',
-            reason: 'Two distinct prime factors $q_1, q_2$ divide $B\'$, so Theorem 6.2(1) yields $\\tau(B\') \\ge 4$.',
+            reason: 'Since $(2^p + 1)/3 \\ge 11$ supplies $q_1$ and $R$ absorbed the full valuation $v_q(B\')$ of every prime $q \\mid (2^p + 1)/3$, any prime $q_2 \\mid (B\'/R)$ is distinct from $q_1$, yielding $\\tau(B\') \\ge 4$ (Thm 6.2(1)).',
             highlight: true,
           },
         ],
         math: [
-          'B\' = \\frac{2^{Pp}+1}{\\gcd(2^P + 1, B)(2^P+1)} > \\frac{2^{Pp}}{2^p \\cdot 2^{P+1}} = 2^{Pp - P - p - 1}',
+          'B\' = \\frac{2^{Pp}+1}{g(2^P+1)} > \\frac{2^{Pp}}{2^p \\cdot 2^{P+1}} = 2^{Pp - P - p - 1}',
           '(Pp - P - p - 1) - (P + p) = (P - 2)(p - 2) - 5 \\ge (5 - 2)(7 - 2) - 5 = 10 > 0 \\implies B\' > 2^{P+p} > R',
         ],
         note: 'Since $P$ and $p$ are distinct odd numbers $\\ge 5$ (each a product of primes $> 3$), $\\{P, p\\} \\ge \\{5, 7\\}$, giving $B\' / R > 1$. Therefore $B\'$ contains at least one prime $q_1 \\mid (2^p + 1)/3$ and a second prime $q_2 \\mid (B\'/R)$ with $q_2 \\nmid (2^p + 1)/3$, so $\\tau(B\') \\ge 4$.',
@@ -1441,17 +1441,17 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         label: '5. Complete the induction',
         lines: [
           {
-            math: '\\gcd\\bigl((2^P + 1)\\gcd(2^P + 1, B),\\; B\'\\bigr) = 1,\\qquad \\tau\\bigl((2^P + 1)\\gcd(2^P + 1, B)\\bigr) \\ge \\tau(2^P + 1)',
-            reason: 'Multiplying $2^P + 1$ by $\\gcd(2^P + 1, B) \\in \\{1, p\\}$ cannot decrease its divisor count, and $B\'$ is coprime to $(2^P + 1)\\gcd(2^P + 1, B)$.',
+            math: '\\gcd\\bigl((2^P + 1)g,\\; B\'\\bigr) = 1,\\qquad \\tau\\bigl((2^P + 1)g\\bigr) \\ge \\tau(2^P + 1)',
+            reason: 'Since $\\gcd(2^P + 1, B\') = 1$ and $p \\nmid B\'$ when $g = p$, $B\'$ is coprime to $(2^P + 1)g$, while multiplying $2^P + 1$ by $g \\in \\{1, p\\}$ never decreases $\\tau$.',
           },
           {
-            math: '\\tau(2^{Pp} + 1) = \\tau\\bigl((2^P + 1)\\gcd(2^P + 1, B)\\bigr)\\,\\tau(B\') \\ge \\tau(2^P + 1)\\,\\tau(B\') \\ge 4^{n-1} \\cdot 4 = 4^n',
+            math: '\\tau(2^{Pp} + 1) = \\tau\\bigl((2^P + 1)g\\bigr)\\,\\tau(B\') \\ge \\tau(2^P + 1)\\,\\tau(B\') \\ge 4^{n-1} \\cdot 4 = 4^n',
             reason: 'Combine multiplicativity of $\\tau$, the induction hypothesis, and $\\tau(B\') \\ge 4$ to finish the proof.',
             highlight: true,
           },
         ],
-        math: ['\\tau(2^{Pp} + 1) = \\tau\\bigl((2^P + 1)\\gcd(2^P + 1, B)\\, B\'\\bigr) \\ge \\tau(2^P + 1)\\,\\tau(B\') \\ge 4^{n-1} \\cdot 4 = 4^n'],
-        note: 'Because $\\gcd(2^P + 1, B\') = 1$ and $\\gcd(2^P + 1, B)$ only increases exponents of primes already dividing $2^P + 1$, multiplicativity yields $\\tau(2^{Pp} + 1) \\ge \\tau(2^P + 1)\\tau(B\') \\ge 4^n$.',
+        math: ['\\tau(2^{Pp} + 1) = \\tau\\bigl((2^P + 1)g\\, B\'\\bigr) \\ge \\tau(2^P + 1)\\,\\tau(B\') \\ge 4^{n-1} \\cdot 4 = 4^n'],
+        note: 'Because $\\gcd(2^P + 1, B\') = 1$ and $g = \\gcd(2^P + 1, B)$ only increases exponents of primes already dividing $2^P + 1$, multiplicativity yields $\\tau(2^{Pp} + 1) \\ge \\tau(2^P + 1)\\tau(B\') \\ge 4^n$.',
         tag: 'ind-done',
         chips: [{ text: '$\\tau(2^{p_1\\cdots p_n} + 1) \\ge 4^n$', tone: 'red', tag: 'ind-done' }],
       },
@@ -1571,7 +1571,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '(\\operatorname{id} * \\operatorname{id})(n) = \\sum_{d \\mid n} d \\cdot \\frac{n}{d} = \\sum_{d \\mid n} n = n\\,\\tau(n) = (\\operatorname{id} \\cdot \\tau)(n)',
-            reason: 'Every product $d \\cdot (n/d)$ equals the constant $n$, summed over the $\\tau(n)$ divisors of $n$.',
+            reason: 'Every product $d \\cdot (n/d)$ equals the constant $n$, summed over the $\\tau(n)$ divisors (giving the pointwise product $\\operatorname{id} \\cdot \\tau$, not $\\operatorname{id}^2$).',
             highlight: true,
           },
           {
@@ -1622,7 +1622,7 @@ export const CH06_PROBLEM_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: '\\varepsilon\\bigl(\\gcd(a, b)\\bigr) = \\sum_{d \\mid \\gcd(a, b)} \\mu(d) = \\sum_{\\substack{d \\mid a \\\\ d \\mid b}} \\mu(d)',
-            reason: 'Invoke Lemma 6.14 to turn the coprimality indicator into a sum over common divisors $d$.',
+            reason: 'Invoke Lemma 6.14 to turn the coprimality indicator ($1$ when $\\gcd(a, b) = 1$, $0$ otherwise) into a sum over common divisors $d$.',
           },
           {
             math: 'C(n) = \\sum_{a=1}^n \\sum_{b=1}^n \\sum_{\\substack{d \\mid a \\\\ d \\mid b}} \\mu(d) = \\sum_{d=1}^n \\mu(d) \\left(\\sum_{\\substack{1 \\le a \\le n \\\\ d \\mid a}} 1\\right)\\left(\\sum_{\\substack{1 \\le b \\le n \\\\ d \\mid b}} 1\\right)',

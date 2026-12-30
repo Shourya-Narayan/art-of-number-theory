@@ -37,7 +37,7 @@ export const vietaJumpingProof: ProofModule = {
     formatValue: (v) => {
       const k = VIETA_KS[clamp(Math.round(v), 0, VIETA_KS.length - 1)];
       const c = Math.round(Math.sqrt(k));
-      return c * c === k ? `k = ${k} = ${c}²` : `k = ${k} (not a square!)`;
+      return c * c === k ? `k = ${k} = ${c}²` : `k = ${k} (not a square)`;
     },
   },
   steps: [
@@ -116,17 +116,18 @@ export const vietaJumpingProof: ProofModule = {
       pal,
       layout,
       VIETA_KS.map((kv, idx) => {
-        const isSq = Math.round(Math.sqrt(kv)) ** 2 === kv;
+        const rootK = Math.round(Math.sqrt(kv));
+        const isSq = rootK * rootK === kv;
         return {
           id: `vieta-k-${kv}`,
-          label: `k = ${kv} ${isSq ? '□' : '✗'}`,
+          label: isSq ? `k = ${kv} (${rootK}²)` : `k = ${kv} ✗`,
           active: kIdx === idx,
           tone: isSq ? 'green' : 'red',
           onClick: () => setParam?.(idx),
         };
       }),
       registerRegion,
-      { pillW: 78, gap: 8, seedBase: 33010 },
+      { pillW: 86, gap: 8, seedBase: 33010 },
     );
 
     // Use log-like compressed coordinate mapping so wide Vieta chains look crisp & geometric
@@ -273,9 +274,9 @@ export const vietaJumpingProof: ProofModule = {
         dotPoint(ctx, px, py, isBase ? 8 : 6, fill, pal.bg, 2);
 
         const dx = node.kind === 'swap' ? -24 : 22;
-        const dy = isBase ? 20 : node.kind === 'swap' ? -14 : 16;
+        const dy = isBase ? 16 : node.kind === 'swap' ? -14 : 16;
         handLabel(ctx, `(${node.a},${node.b})`, px + dx, py + dy, {
-          size: isBase ? 20 : 16,
+          size: isBase ? 18 : 16,
           color: isBase ? pal.green : pal.ink,
           halo: pal.halo,
         });
@@ -283,8 +284,8 @@ export const vietaJumpingProof: ProofModule = {
 
       if (stepIdx >= 3) {
         const [bx, by] = toXY(c, 0);
-        handLabel(ctx, `k = ${c}² = ${k}`, bx + 48, by - 22, {
-          size: 22,
+        handLabel(ctx, `k = ${c}² = ${k}`, bx + 86, by - 12, {
+          size: 18,
           color: pal.green,
           halo: pal.halo,
           alpha: prog,
@@ -310,7 +311,7 @@ export const vietaJumpingProof: ProofModule = {
         { label: 'a ↔ b', tone: 'gold', swatch: 'line' },
       ],
       stage.cx,
-      Math.min(layout.safeBot - 10, plotBox.y + plotBox.h + 36),
+      Math.min(layout.safeBot - 10, plotBox.y + plotBox.h + 40),
       { fontSize: 12, maxWidth: layout.leftW - 24, seedBase: 14800 }
     );
 
@@ -333,7 +334,7 @@ export const vietaJumpingProof: ProofModule = {
             tag: 'base',
             highlight: stepIdx === 3 ? pal.green : undefined,
           },
-          { text: `∴ k = ${c}² ∈ □`, color: pal.green, tag: 'base' },
+          { text: `∴ k = ${c}² (perfect square)`, color: pal.green, tag: 'base' },
         ]
       : [
           { text: `a² + b² = ${k}(ab + 1)`, color: pal.blue, tag: 'curve' },

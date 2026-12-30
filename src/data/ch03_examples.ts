@@ -26,11 +26,11 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'N := \\overline{13xy45z}, \\qquad 792 = 8 \\cdot 9 \\cdot 11 \\quad (\\text{pairwise coprime})',
-            reason: 'By Thm 1.8(c), $792 \\mid N$ is equivalent to $8 \\mid N$, $9 \\mid N$, and $11 \\mid N$ simultaneously.',
+            reason: 'By Theorem 1.8(c), $792 \\mid N$ is equivalent to $8 \\mid N$, $9 \\mid N$, and $11 \\mid N$ simultaneously.',
           },
           {
             math: '8 \\mid N \\iff 8 \\mid \\overline{45z} = 448 + (2 + z) \\iff 8 \\mid (2 + z)',
-            reason: 'Apply the last-three-digits test for $8 = 2^3$ (Thm 3.8(f)) and pull out $448 = 8 \\cdot 56$.',
+            reason: 'Apply the last-three-digits test for $8 = 2^3$ (Theorem 3.8(f)) and pull out $448 = 8 \\cdot 56$.',
           },
           {
             math: '0 \\le z \\le 9 \\implies 2 \\le 2 + z \\le 11 \\implies 2 + z = 8 \\implies z = 6',
@@ -48,14 +48,15 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '2. Constrain x + y modulo 9',
+        whyMove: 'Substitute $z = 6$ into the digit sum and apply Theorem 3.8(a) to narrow $x + y$ to at most two integer values.',
         lines: [
           {
             math: 'S(N) = 1 + 3 + x + y + 4 + 5 + 6 = 19 + x + y',
-            reason: 'Substitute $z = 6$ into the decimal digit sum and apply Thm 3.8(a).',
+            reason: 'Substitute $z = 6$ into the decimal digit sum and apply Theorem 3.8(a).',
           },
           {
             math: '9 \\mid (19 + x + y) \\iff x + y \\equiv 8 \\pmod{9}, \\quad 0 \\le x + y \\le 18 \\implies x + y \\in \\{8, 17\\}',
-            reason: 'Reduce $19 \\equiv 1 \\pmod{9}$ and restrict to the valid digit-sum interval $[0, 18]$.',
+            reason: 'Reduce $19 \\equiv 1 \\pmod{9}$; because $0 \\le x, y \\le 9$ confines $x + y$ to $[0, 18]$, only $8$ and $17$ survive.',
             highlight: true,
           },
         ],
@@ -302,10 +303,11 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Apply Euclid\'s Lemma and bound Y ≤ 999',
+        whyMove: 'Use coprimality of $538$ and $461$ to parameterize all positive integer solutions, then enforce the $3$-digit bound $Y \\le 999$.',
         lines: [
           {
             math: '\\gcd(538, 461) = 1 \\implies 461 \\mid X,\\; 538 \\mid Y \\implies X = 461k,\\; Y = 538k \\quad (k \\in \\mathbb{Z}_{>0})',
-            reason: 'Euclid\'s Lemma (Thm 1.8(d)) parameterizes every positive solution by a single integer $k$.',
+            reason: 'Euclid\'s Lemma (Theorem 1.8(d)) parameterizes every positive solution by a single integer $k$.',
           },
           {
             math: 'Y = 538k \\le 999 \\implies k = 1 \\implies (X, Y) = (461, 538) \\quad (100 \\le 461, 538 \\le 999)',
@@ -341,7 +343,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     id: 'we-3.17',
     chapter: 3,
     badge: 'WE 3.17',
-    title: 'Base-n Repunit (11111)_n as a Perfect Square',
+    title: 'Base-n Repunit (11111)ₙ as a Perfect Square',
     kind: 'WE',
     stage: 'Ex',
     mode: 'algebraic',
@@ -409,6 +411,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Solve 4M(n) = (2n² + n + 1)²',
+        whyMove: 'Equate $4M(n)$ to the unique intermediate square $(2n^2 + n + 1)^2$ so the quartic and cubic terms cancel, leaving a quadratic.',
         lines: [
           {
             math: '4n^4 + 4n^3 + 4n^2 + 4n + 4 = (2n^2 + n + 1)^2 = 4n^4 + 4n^3 + 5n^2 + 2n + 1',
@@ -416,7 +419,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: 'n^2 - 2n - 3 = (n - 3)(n + 1) = 0 \\implies n = 3 \\quad (\\text{since } n \\ge 2)',
-            reason: 'Discard $n = -1$ because the base must satisfy $n \\ge 2$ (Def 3.10).',
+            reason: 'Discard $n = -1$ because the base must satisfy $n \\ge 2$ (Definition 3.10).',
           },
           {
             math: 'R_5^{(3)} = 3^4 + 3^3 + 3^2 + 3 + 1 = 81 + 27 + 9 + 3 + 1 = 121 = 11^2',
@@ -571,6 +574,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Evaluate the alternating sum pair by pair',
+        whyMove: 'Group each $16$-term block $[32m, 32m + 15]$ into $8$ consecutive even-odd pairs so every pair cancels down to $+1$.',
         lines: [
           {
             math: 'i = 16:\\quad (-1)^{16 - 1} f_{16} = -1',
@@ -680,8 +684,8 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
             reason: 'By Thm 3.3(a), any positive integer below $10^{17776}$ has at most $17776$ decimal digits, each at most $9$.',
           },
           {
-            math: '1 \\le A \\le 159{,}984 \\implies B = S(A) \\le \\max\\bigl(S(99{,}999),\\, S(149{,}999)\\bigr) = \\max(45, 41) = 45',
-            reason: 'Check both $5$-digit numbers (max $45$ at $99{,}999$) and $6$-digit numbers $\\le 159{,}984$ (max $41$, e.g., at $149{,}999$).',
+            math: '1 \\le A \\le 159{,}984 \\implies B = S(A) \\le \\max\\bigl(S(99{,}999),\\, S(158{,}999)\\bigr) = \\max(45, 41) = 45',
+            reason: 'Check $5$-digit numbers (max $45$ at $99{,}999$) and $6$-digit numbers $\\le 159{,}984$ (leading pair sums to $\\le 6$ with at least one lower digit $\\le 8$, giving $\\le 1 + 5 + 8 + 9 + 9 + 9 = 41$).',
           },
           {
             math: '1 \\le B \\le 45 \\implies 1 \\le S(B) \\le S(39) = 3 + 9 = 12',
@@ -704,7 +708,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'S(B) \\equiv B \\equiv A \\equiv 4444^{4444} \\pmod{9}',
-            reason: 'Apply the mod-$9$ digit-sum invariance (Thm 3.8(a)) three times in succession.',
+            reason: 'Apply the mod-$9$ digit-sum invariance (Theorem 3.8(a)) three times in succession.',
           },
           {
             math: '4444 \\equiv 4+4+4+4 = 16 \\equiv -2 \\pmod{9}, \\qquad (-2)^3 = -8 \\equiv 1 \\pmod{9}',
@@ -830,7 +834,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     id: 'we-3.20',
     chapter: 3,
     badge: 'WE 3.20',
-    title: 'n-Digit Multiples of 5^n Using Only Odd Digits',
+    title: 'n-Digit Multiples of 5ⁿ Using Only Odd Digits',
     kind: 'WE',
     stage: 'Ex',
     mode: 'algebraic',
@@ -855,7 +859,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: 'N_d = d \\cdot 10^n + N = d \\cdot 5^n 2^n + 5^n M = 5^n(2^n d + M)',
-            reason: 'Writing $N = \\overline{a_{n-1}\\dots a_0} = 5^n M$ and placing an odd leading digit $d \\in \\{1, 3, 5, 7, 9\\}$ in front factors out $5^n$ from $N_d$.',
+            reason: 'Writing $N = \\overline{a_{n-1}\\dots a_0} = 5^n M$ and prepending $d \\in \\{1, 3, 5, 7, 9\\}$ forms an $(n + 1)$-digit integer with all odd digits that keeps the factor $5^n$.',
             highlight: true,
           },
         ],
@@ -878,7 +882,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '(2^n d_1 + M) \\equiv (2^n d_2 + M) \\pmod{5} \\implies 5 \\mid 2^n(d_1 - d_2) \\xrightarrow{\\text{Thm 1.8(d)}} 5 \\mid (d_1 - d_2) \\implies d_1 = d_2',
-            reason: 'Distinct odd digits produce $5$ pairwise distinct residues $2^n d + M \\pmod{5}$, covering $0 \\pmod{5}$.',
+            reason: 'By Euclid\'s Lemma (Theorem 1.8(d)), distinct odd digits produce $5$ pairwise distinct residues $2^n d + M \\pmod{5}$, covering $0 \\pmod{5}$.',
             highlight: true,
           },
         ],
@@ -893,15 +897,16 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Closing the induction and small terms',
+        whyMove: 'Pick the unique odd digit $d$ hitting $0 \\pmod{5}$ to lift divisibility from $5^n$ to $5^{n+1}$, closing the induction.',
         lines: [
           {
             math: '\\exists!\\, d \\in \\{1, 3, 5, 7, 9\\} : 5 \\mid (2^n d + M) \\implies 5^{n+1} \\mid 5^n(2^n d + M) = N_d',
-            reason: 'Choose that unique odd digit $d$ to complete the inductive step (Lem 1.16).',
+            reason: 'Choose that unique odd digit $d$ to complete the inductive step (Lemma 1.16).',
             highlight: true,
           },
           {
             math: 'N_1 = 5 \\to N_2 = 75 = 3 \\cdot 5^2 \\to N_3 = 375 = 3 \\cdot 5^3 \\to N_4 = 9375 = 15 \\cdot 5^4',
-            reason: 'Concrete check of the first four terms confirms the recursive construction.',
+            reason: 'Starting from $N_1 = 5$, this recursively builds the unique tower $5, 75, 375, 9375, \\dots$.',
           },
         ],
         math: [
@@ -1048,7 +1053,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '\\Phi\\!\\left(\\sum_{i \\ge 0} \\varepsilon_i 2^i\\right) := \\sum_{i \\ge 0} \\varepsilon_i 3^i \\qquad (\\Phi : \\mathbb{Z}_{>0} \\xrightarrow{\\sim} S)',
-            reason: 'Uniqueness of base-$2$ and base-$3$ expansions (Thm 3.1) makes $\\Phi$ well-defined and bijective.',
+            reason: 'Uniqueness of base-$2$ and base-$3$ expansions (Theorem 3.1) makes $\\Phi$ well-defined and bijective.',
             highlight: true,
           },
         ],
@@ -1145,11 +1150,11 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'N \\text{ uses each digit } 0\\text{–}9 \\text{ once} \\implies S(N) = 0 + 1 + \\dots + 9 = 45 \\implies 9 \\mid N',
-            reason: 'By Thm 3.8(a), every $10$-digit pandigital number is divisible by $9$.',
+            reason: 'By Theorem 3.8(a), every $10$-digit pandigital number is divisible by $9$.',
           },
           {
             math: 'S(11111) = 5 \\implies 3 \\nmid 11111 \\implies \\gcd(9, 11111) = 1 \\xrightarrow{\\text{Thm 1.8(c)}} 9 \\cdot 11111 = 99999 \\mid N',
-            reason: 'Coprimality combines $9 \\mid N$ and $11111 \\mid N$ into divisibility by $99999 = 10^5 - 1$.',
+            reason: 'By Theorem 1.8(c), coprimality combines $9 \\mid N$ and $11111 \\mid N$ into divisibility by $99999 = 10^5 - 1$.',
             highlight: true,
           },
         ],
@@ -1280,7 +1285,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: '3 \\mid 9^1 \\xrightarrow{\\text{Thm 3.7(d)}} N \\equiv a_0 \\pmod{3} \\iff \\bigl(3 \\mid N \\iff 3 \\mid a_0\\bigr)',
-            reason: 'Every term $a_i 9^i$ ($i \\ge 1$) is divisible by $3$, leaving only the units digit $a_0$.',
+            reason: 'By Theorem 3.7(d), every term $a_i 9^i$ ($i \\ge 1$) is divisible by $3$, leaving only the units digit $a_0$.',
             highlight: true,
           },
         ],
@@ -1302,7 +1307,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: 'N = \\sum_{i=0}^{k} a_i 9^i \\equiv \\sum_{i=0}^{k} a_i = S_9(N) \\pmod{8} \\iff \\bigl(8 \\mid N \\iff 8 \\mid S_9(N)\\bigr)',
-            reason: 'Apply Thm 3.7(b) in base $9$ for divisor $8$ to equate divisibility with the base-$9$ digit sum.',
+            reason: 'Apply Theorem 3.7(b) in base $9$ for divisor $8$ to equate divisibility with the base-$9$ digit sum.',
             highlight: true,
           },
         ],
@@ -1373,7 +1378,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: 'N \\equiv S(N) = \\sum_{i=0}^{k} a_i = S(\\operatorname{rev}(N)) \\equiv \\operatorname{rev}(N) \\pmod{9} \\implies 9 \\mid (N - \\operatorname{rev}(N))',
-            reason: 'Reversing only reorders the sum of digits, so Thm 3.8(a) forces equal residues modulo $9$.',
+            reason: 'Reversing only reorders the sum of digits, so Theorem 3.8(a) forces equal residues modulo $9$.',
             highlight: true,
           },
         ],
@@ -1411,6 +1416,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Cancellation of the alternating digit sum',
+        whyMove: 'Group the alternating digit sum into its $m$ mirrored pairs so every pair cancels to $0$.',
         lines: [
           {
             math: 'S_{\\text{alt}}(N) = \\sum_{i=0}^{m-1} \\bigl((-1)^i a_i + (-1)^{2m-1-i} a_{2m-1-i}\\bigr) = \\sum_{i=0}^{m-1} \\bigl((-1)^i - (-1)^i\\bigr) a_i = 0',
@@ -1418,7 +1424,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: 'N \\equiv S_{\\text{alt}}(N) = 0 \\pmod{11} \\implies 11 \\mid N',
-            reason: 'By Thm 3.8(b), zero alternating digit sum proves $11 \\mid N$.',
+            reason: 'By Theorem 3.8(b), zero alternating digit sum proves $11 \\mid N$.',
             highlight: true,
           },
         ],
@@ -1507,10 +1513,11 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
       },
       {
         label: '3. Applying Euclid\'s Lemma for the prime 11',
+        whyMove: 'Because $11$ is prime, combine the two non-divisibilities from Step 2 via Euclid\'s Lemma (Lemma 2.6) to rule out $11 \\mid (W\' - W)$.',
         lines: [
           {
             math: '11 \\text{ prime},\\; 11 \\nmid (j - i),\\; 11 \\nmid (a_i - a_j) \\xrightarrow{\\text{Lem 2.6}} 11 \\nmid (j - i)(a_i - a_j) = W\' - W',
-            reason: 'Euclid\'s Lemma forbids a prime from dividing a product without dividing one of the factors.',
+            reason: 'Euclid\'s Lemma (Lemma 2.6) forbids a prime from dividing a product without dividing one of the factors.',
           },
           {
             math: 'W\' \\not\\equiv W \\equiv 0 \\pmod{11}',
@@ -1538,7 +1545,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     id: 'l1.4',
     chapter: 3,
     badge: 'L1.4',
-    title: 'Factoring R_6 and Triangular Base-9 Repunits',
+    title: 'Factoring R₆ and Triangular Base-9 Repunits',
     kind: 'L1',
     stage: 'L1',
     mode: 'algebraic',
@@ -1581,7 +1588,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
         lines: [
           {
             math: 'R_n^{(9)} = \\sum_{j=0}^{n-1} 9^j = \\frac{9^n - 1}{9 - 1} = \\frac{(3^n)^2 - 1}{8}',
-            reason: 'Apply the geometric-series repunit formula (Def 3.10) and rewrite $9^n = (3^n)^2$.',
+            reason: 'Apply the geometric-series repunit formula (Definition 3.10) and rewrite $9^n = (3^n)^2$.',
           },
           {
             math: '= \\frac{(3^n - 1)(3^n + 1)}{8} = \\frac{1}{2} \\left(\\frac{3^n - 1}{2}\\right) \\left(\\frac{3^n + 1}{2}\\right)',
@@ -1633,7 +1640,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
     id: 'l1.5',
     chapter: 3,
     badge: 'L1.5',
-    title: 'Missing Digit of 2^29 and Maximal 7–10 Double',
+    title: 'Missing Digit of 2²⁹ and Maximal 7–10 Double',
     kind: 'L1',
     stage: 'L1',
     mode: 'algebraic',
@@ -1714,7 +1721,7 @@ export const CH03_EXAMPLE_L1_ITEMS: ProofItemData[] = [
           },
           {
             math: 'a_2 = 6 \\implies 4 a_1 + a_0 = 12 \\; (0 \\le a_1, a_0 \\le 6) \\implies (a_1, a_0) \\in \\{(3, 0),\\; (2, 4)\\}',
-            reason: 'Maximize the leading digit $a_2 = 6$ first (since $a_2 \\le 5$ gives $< (600)_7 = 294$); $a_1 = 1$ needs $a_0 = 8 > 6$.',
+            reason: 'Maximize the leading digit $a_2 = 6$ first (since $a_2 \\le 5$ gives $< (600)_7 = 294$); $a_1 \\le 1$ needs $a_0 \\ge 8 > 6$.',
           },
           {
             math: '(630)_7 = 6 \\cdot 49 + 3 \\cdot 7 = 315 > (624)_7 = 312, \\qquad 630 = 2 \\cdot 315',

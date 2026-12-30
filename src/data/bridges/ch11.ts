@@ -192,7 +192,7 @@ export const CH11_BRIDGES: ProofItemData[] = [
           },
           {
             math: 'x, y, k \\in \\mathbb{Z} \\implies z = ky - x \\in \\mathbb{Z}, \\qquad z^2 + y^2 = k(zy + 1)',
-            reason: 'Since $z$ is an integer root of $f(t) = 0$, the flipped pair $(z, y)$ automatically satisfies the original Diophantine equation over $\\mathbb{Z}$.',
+            reason: 'Subtraction $z = ky - x$ yields $z \\in \\mathbb{Z}$ directly with no discriminant or radical calculations, and substituting this second root of $f(t) = 0$ confirms $(z, y)$ solves the original Diophantine equation over $\\mathbb{Z}$.',
             highlight: true,
           },
         ],

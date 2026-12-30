@@ -12,6 +12,14 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 // Ch. 4: L3.3 (Fig 4.5 · USAMO 1995): CRT Invisible n × n Lattice Square
 // =========================================================================
+const SUB_DIGITS = ['₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉'] as const;
+function toSub(n: number): string {
+  return String(Math.round(n))
+    .split('')
+    .map((ch) => (ch >= '0' && ch <= '9' ? SUB_DIGITS[Number(ch)] : ch))
+    .join('');
+}
+
 const BLOCK_PRESETS = [
   { n: 2, shuffled: false, label: '2×2 Ordered' },
   { n: 2, shuffled: true, label: '2×2 Swapped' },
@@ -87,14 +95,14 @@ export const crtLatticeBlockProof: ProofModule = {
     const selRow = clamp(Math.round(Number(extra?.selRow ?? 0)), 0, n - 1);
     const selCol = clamp(Math.round(Number(extra?.selCol ?? 0)), 0, n - 1);
 
-    const headerW = Math.min(94, Math.max(66, layout.leftW * 0.28));
-    const headerH = 38;
+    const headerW = Math.min(100, Math.max(72, layout.leftW * 0.28));
+    const headerH = 40;
     const grid = computeGridLayout(layout, n, n, {
-      topY: pillBot + 54,
+      topY: pillBot + 56,
       bottomPad: 42,
       sidePad: headerW * 0.55 + 14,
-      maxCellW: n === 2 ? 108 : 78,
-      maxCellH: n === 2 ? 108 : 78,
+      maxCellW: n === 2 ? 108 : 80,
+      maxCellH: n === 2 ? 108 : 80,
       square: true,
       centerShiftX: headerW * 0.35,
     });
@@ -111,11 +119,11 @@ export const crtLatticeBlockProof: ProofModule = {
         lw: isColSel ? 2.2 : 1.3,
         seed: 27200 + j * 17,
       });
-      handLabel(ctx, `B${j + 1}=${blk.colProducts[j].toString()}`, hx + (cellS - 8) / 2, hy + 13, {
+      handLabel(ctx, `B${toSub(j + 1)} = ${blk.colProducts[j].toString()}`, hx + (cellS - 8) / 2, hy + 13, {
         size: n === 3 ? 11 : 13,
         color: isColSel ? pal.red : pal.muted,
       });
-      handLabel(ctx, `| (y₀+${j + 1})`, hx + (cellS - 8) / 2, hy + 28, {
+      handLabel(ctx, `| (y₀ + ${j + 1})`, hx + (cellS - 8) / 2, hy + 29, {
         size: 11,
         color: pal.muted,
       });
@@ -132,11 +140,11 @@ export const crtLatticeBlockProof: ProofModule = {
         lw: isRowSel ? 2.2 : 1.3,
         seed: 27300 + i * 19,
       });
-      handLabel(ctx, `A${i + 1}=${blk.rowProducts[i].toString()}`, hx + headerW / 2, hy + (cellS - 8) / 2 - 8, {
+      handLabel(ctx, `A${toSub(i + 1)} = ${blk.rowProducts[i].toString()}`, hx + headerW / 2, hy + (cellS - 8) / 2 - 9, {
         size: n === 3 ? 11 : 13,
         color: isRowSel ? pal.gold : pal.muted,
       });
-      handLabel(ctx, `| (x₀+${i + 1})`, hx + headerW / 2, hy + (cellS - 8) / 2 + 10, {
+      handLabel(ctx, `| (x₀ + ${i + 1})`, hx + headerW / 2, hy + (cellS - 8) / 2 + 10, {
         size: 11,
         color: pal.muted,
       });
@@ -167,13 +175,13 @@ export const crtLatticeBlockProof: ProofModule = {
         const pairLbl =
           n === 2
             ? `(${cell.rowValStr}, ${cell.colValStr})`
-            : `(x₀+${i + 1}, y₀+${j + 1})`;
+            : `(x₀ + ${i + 1}, y₀ + ${j + 1})`;
 
         gridCells.push({
           id: `crt-blk-cell-${i}-${j}`,
           row: i,
           col: j,
-          label: reveal ? `p=${cell.prime}` : '',
+          label: reveal ? `p = ${cell.prime}` : '',
           subLabel: reveal && stepIdx >= 1 ? pairLbl : undefined,
           fill,
           stroke,
@@ -213,7 +221,7 @@ export const crtLatticeBlockProof: ProofModule = {
         ctx,
         n === 2
           ? `Solved CRT anchor: (x₀, y₀) = (${blk.x0.toString()}, ${blk.y0.toString()})`
-          : `9 distinct primes → 3×3 CRT solution x₀, y₀ found!`,
+          : `9 distinct primes → 3×3 CRT solution (x₀, y₀) constructed`,
         layout.leftCx,
         Math.min(layout.safeBot - 14, gy + totalH + 26),
         { size: 15, color: pal.green, halo: pal.halo }
@@ -235,13 +243,13 @@ export const crtLatticeBlockProof: ProofModule = {
         tag: 'intersect',
       },
       {
-        text: `${selCell.prime} | A${selRow + 1} | (x₀+${selRow + 1}) & B${selCol + 1} | (y₀+${selCol + 1})`,
+        text: `${selCell.prime} | A${toSub(selRow + 1)} | (x₀ + ${selRow + 1}) & B${toSub(selCol + 1)} | (y₀ + ${selCol + 1})`,
         color: pal.ink,
         size: 15,
         tag: 'intersect',
       },
       {
-        text: `gcd(x₀+${selRow + 1}, y₀+${selCol + 1}) ≥ ${selCell.prime} ✓`,
+        text: `gcd(x₀ + ${selRow + 1}, y₀ + ${selCol + 1}) ≥ ${selCell.prime} ✓`,
         color: pal.green,
         size: 18,
         divider: true,

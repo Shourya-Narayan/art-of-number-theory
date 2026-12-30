@@ -287,7 +287,7 @@ function VisualLabBlock({ lab }: { lab: VisualLabSpec }) {
                 {lab.headers.map((header, hIdx) => (
                   <th
                     key={hIdx}
-                    className="px-3.5 py-2.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--accent)]"
+                    className="px-3.5 py-2.5 text-[12px] font-bold tracking-wide text-[var(--accent)]"
                   >
                     <MathText text={header} disableLinks />
                   </th>
@@ -896,19 +896,19 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
                     </div>
 
                     {spec.example.conclusion && (
-                      <>
-                        <span className="hand-heading text-[21px] font-bold text-[var(--accent)] mt-1.5">
+                      <div className="inline-flex flex-wrap items-center gap-2.5 max-w-full">
+                        <span className="hand-heading text-[21px] font-bold text-[var(--accent)] shrink-0">
                           <MathText text={spec.example.conclusion.connector} disableLinks />
                         </span>
                         <div
-                          className="inline-flex items-center px-3.5 py-2 rounded-xl border bg-[var(--bg)] text-[15px]"
+                          className="inline-flex items-center px-3.5 py-2 rounded-xl border bg-[var(--bg)] text-[15px] max-w-full"
                           style={{
                             borderColor: `color-mix(in srgb, ${ACCENT_VAR[spec.example.conclusion.pillTone]} 48%, var(--island-border))`,
                           }}
                         >
                           <MathText text={`$${spec.example.conclusion.pillMath}$`} disableLinks />
                         </div>
-                      </>
+                      </div>
                     )}
                   </div>
                 </div>
@@ -999,7 +999,7 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
                   }`}
                 >
                   {row.caption && (
-                    <div className="text-[11.5px] font-bold uppercase tracking-wider text-[var(--accent)]">
+                    <div className="text-[12.5px] font-bold tracking-wide text-[var(--accent)]">
                       <MathText text={row.caption} disableLinks />
                     </div>
                   )}
@@ -1141,22 +1141,22 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
                     )}
 
                     {hasLines ? (
-                      <div className="space-y-3.5 pt-0.5">
+                      <div className="space-y-4 pt-0.5">
                         {step.lines!.map((line, lIdx) => (
                           <div
                             key={lIdx}
                             className={`space-y-1.5 ${
                               line.highlight
-                                ? 'pl-3.5 sm:pl-4 py-2 border-l-[3px] border-l-[var(--accent)] bg-[var(--accent-soft)]/14 rounded-r-xl'
+                                ? 'pl-3.5 sm:pl-4 pr-3 py-2.5 border-l-[3px] border-l-[var(--accent)] bg-[var(--accent-soft)]/14 rounded-r-xl'
                                 : ''
                             }`}
                           >
-                            <p className="m-0 text-[14.5px] sm:text-[15px] leading-[1.68] text-[var(--ink)]/82">
-                              <MathText text={line.reason} />
-                            </p>
                             <div className="math-scroll-box overflow-x-auto py-0.5">
                               <MathBlock latex={line.math} />
                             </div>
+                            <p className="m-0 text-[14px] sm:text-[14.5px] leading-[1.68] text-[var(--ink)]/80">
+                              <MathText text={line.reason} />
+                            </p>
                           </div>
                         ))}
                       </div>

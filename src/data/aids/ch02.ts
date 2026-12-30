@@ -165,7 +165,7 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     toyExample: {
       title: 'Canonical form of 2520 and the empty product for 1',
       setup: 'Collect repeated primes into powers ordered from smallest prime to largest:',
-      math: ['2520 = 8 \\cdot 9 \\cdot 5 \\cdot 7 = 2^3 \\cdot 3^2 \\cdot 5^1 \\cdot 7^1, \\qquad 1 = \\prod_{p \\in \\varnothing} p^{0}'],
+      math: ['2520 = 8 \\cdot 9 \\cdot 5 \\cdot 7 = 2^3 \\cdot 3^2 \\cdot 5^1 \\cdot 7^1, \\qquad 1 = \\prod_{i \\in \\varnothing} p_i^{a_i}'],
       result: 'Ordering the bases ($2 < 3 < 5 < 7$) makes canonical form unique, and taking $1$ to be the empty product ($k = 0$) avoids separate cases in multiplicative formulas.',
     },
     quickCheck: {
@@ -278,7 +278,7 @@ export const CH02_LEARNING_AIDS: Record<string, LearningAidEntry> = {
       title: 'Irrationality check for ∛24 and log₆(15)',
       setup: 'Inspect the prime exponents of $24 = 2^3 \\cdot 3^1$, and compare the prime supports of $6 = 2\\cdot 3$ and $15 = 3\\cdot 5$:',
       math: ['v_3(24) = 1 \\; (3 \\nmid 1) \\implies \\sqrt[3]{24} \\notin \\mathbb{Q}, \\qquad 6^m = 15^n \\implies 2^m \\cdot 3^m = 3^n \\cdot 5^n \\;(\\text{impossible by } v_2, v_5)'],
-      result: 'In both cases, comparing prime exponents settles irrationality in one step.',
+      result: 'Since $3 \\nmid v_3(24) = 1$ and $v_2(6^m) = m \\ge 1 \\neq 0 = v_2(15^n)$, prime-exponent comparison settles both irrationalities immediately.',
     },
     quickCheck: {
       question: 'For which integer pairs $(a, b)$ with $a, b \\ge 2$ is $\\ln a / \\ln b$ rational?',

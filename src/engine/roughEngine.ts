@@ -596,8 +596,8 @@ export interface LabelOpts {
   alpha?: number;
 }
 
-let activeCanvasUiFont = '"Shantell Sans", cursive, system-ui, sans-serif';
-let activeCanvasHandFont = '"Caveat", cursive, system-ui, sans-serif';
+let activeCanvasUiFont = '"Shantell Sans", "Inter", system-ui, sans-serif';
+let activeCanvasHandFont = '"HandBarFix", "Caveat", "HandMathFallback", "Inter", system-ui, sans-serif';
 
 export function setCanvasFontStacks(uiStack: string, handStack: string): void {
   activeCanvasUiFont = uiStack;

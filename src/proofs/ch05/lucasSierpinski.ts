@@ -12,6 +12,26 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 // Ch. 5: Thm 5.13: Lucas's Theorem & Sierpinski Pascal mod 2
 // =========================================================================
+const SUP_DIGITS: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+};
+
+function toSup(n: number): string {
+  return String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[ch] ?? ch)
+    .join('');
+}
+
 const LUCAS_PRESET_ROWS = [5, 7, 10, 11, 15];
 
 export const lucasSierpinskiProof: ProofModule = {
@@ -44,16 +64,16 @@ export const lucasSierpinskiProof: ProofModule = {
     {
       label: '3 · Bit Inclusion k ⊆ n',
       duration: 2300,
-      chips: () => [{ text: `C(n, k) odd ⇔ (k & ~n) = 0`, tag: 'row', tone: 'violet' }],
+      chips: () => [{ text: `C(n, k) odd ⇔ ∀ i, kᵢ ≤ nᵢ (k ⊆ n)`, tag: 'row', tone: 'violet' }],
     },
     {
-      label: '4 · 2^s₂(n) Odd Cells',
+      label: '4 · Odd Count 2ˢ',
       duration: 2500,
       isResult: true,
       chips: (v) => {
         const s2 = popcount(clamp(Math.round(v), 0, 15));
         return [
-          { text: `#{odd in row ${Math.round(v)}} = 2^${s2} = ${1 << s2}`, tag: 'row', tone: 'green' },
+          { text: `#{odd in row ${Math.round(v)}} = 2${toSup(s2)} = ${1 << s2}`, tag: 'row', tone: 'green' },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -217,9 +237,15 @@ export const lucasSierpinskiProof: ProofModule = {
         tag: 'odd',
       },
       {
-        text: `#{odd} = 2^s₂(${selN}) = 2^${s2} = ${1 << s2}`,
-        color: pal.green,
+        text: `1-bits: s = S₂(${selN}) = ${s2}`,
+        color: pal.muted,
+        size: 18,
         divider: true,
+        tag: 'row',
+      },
+      {
+        text: `#{odd} = 2ˢ = 2${toSup(s2)} = ${1 << s2}`,
+        color: pal.green,
         tag: 'row',
         highlight: stepIdx === 3 ? pal.green : undefined,
       },

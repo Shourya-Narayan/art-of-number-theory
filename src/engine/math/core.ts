@@ -69,8 +69,8 @@ export function computePanelLayout(w: number, h: number, hasSlider: boolean): Pa
       ? 198
       : 158
     : safeHRaw < 680
-      ? 86
-      : 104;
+      ? 112
+      : 118;
   const safeBot = Math.max(safeTop + 190, safeHRaw - (isTwoRowToolbar ? 210 : 222));
   const safeH = Math.max(180, safeBot - safeTop);
 

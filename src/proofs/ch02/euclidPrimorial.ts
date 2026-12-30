@@ -18,11 +18,17 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // Ch. 2: Thm 2.9: Euclid's Primorial Machine & Composite Counterexample
 // =========================================================================
 const BASE_PRIMES = [2, 3, 5, 7, 11, 13];
+const SUP_DIGITS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+const toSup = (n: number): string =>
+  String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[Number(ch)] ?? ch)
+    .join('');
 
 const EUCLID_PRESETS: Array<{ count: number; custom: number; label: string }> = [
   { count: 3, custom: 0, label: '{2,3,5} → 31' },
   { count: 4, custom: 0, label: '{2..7} → 211' },
-  { count: 6, custom: 0, label: '6 primes → 30031!' },
+  { count: 6, custom: 0, label: '6 primes → 30031' },
   { count: 2, custom: 1, label: '{2,7} → 15=3·5' },
 ];
 
@@ -32,7 +38,7 @@ export const euclidPrimorialProof: ProofModule = {
   badge: 'Thm 2.9',
   title: "Euclid's Primorial Machine",
   stage: 'Thm',
-  hint: 'Slide prime list size r ∈ [1..6] or click a preset (notice N = 30031 is composite!)',
+  hint: 'Slide prime list size r ∈ [1..6] or click a preset (notice N = 30031 is composite)',
   slider: {
     label: 'List Size r',
     min: 1,
@@ -69,7 +75,7 @@ export const euclidPrimorialProof: ProofModule = {
         const info = computeEuclidPrimorial(primes);
         return [
           { text: `N mod pᵢ = 1 (∀ listed pᵢ)`, tag: 'rem', tone: 'blue' },
-          { text: info.isPrime ? `N is prime` : `N = ${info.shifted} is COMPOSITE!`, tag: 'newp', tone: info.isPrime ? 'green' : 'gold' },
+          { text: info.isPrime ? `N is prime` : `N = ${info.shifted} is composite`, tag: 'newp', tone: info.isPrime ? 'green' : 'gold' },
         ];
       },
     },
@@ -94,7 +100,7 @@ export const euclidPrimorialProof: ProofModule = {
         const info = computeEuclidPrimorial(primes);
         return [
           { text: `q = pᵢ ⇒ q | (N − P) = 1`, tag: 'sub', tone: 'red' },
-          { text: `New prime ${info.smallestNewPrime}!`, tag: 'newp', tone: 'green' },
+          { text: `New prime q = ${info.smallestNewPrime}`, tag: 'newp', tone: 'green' },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -267,11 +273,11 @@ export const euclidPrimorialProof: ProofModule = {
       const facY = nBoxY + nBoxH + 86;
       const facP = stepIdx === 2 ? prog : 1;
       const facLabel = info.factors
-        .map((f) => (f.exp === 1 ? `${f.p}` : `${f.p}^${f.exp}`))
+        .map((f) => (f.exp === 1 ? `${f.p}` : `${f.p}${toSup(f.exp)}`))
         .join(' · ');
       const statusText = info.isPrime
-        ? `N = ${info.shifted} IS PRIME → q = ${info.shifted} ∉ List!`
-        : `N = ${facLabel} (COMPOSITE!) → New primes: ${info.factors.map((f) => f.p).join(', ')} ∉ List!`;
+        ? `N = ${info.shifted} is prime → q = ${info.shifted} ∉ List`
+        : `N = ${facLabel} (composite) → New primes: ${info.factors.map((f) => f.p).join(', ')} ∉ List`;
       roughRoundRect(ctx, nBoxX, facY, nBoxW, 44, 8, {
         fill: pal.greenSoft,
         stroke: pal.green,
@@ -320,7 +326,7 @@ export const euclidPrimorialProof: ProofModule = {
       });
       handLabel(
         ctx,
-        `q = pᵢ ⇒ q | N and q | P ⇒ q | (N − P) = 1 (Impossible!)`,
+        `q = pᵢ ⇒ q divides N and P ⇒ q divides (N − P) = 1 (impossible)`,
         layout.leftCx,
         subY + 44,
         { size: 13.5, color: pal.red, alpha: subP }
@@ -328,7 +334,7 @@ export const euclidPrimorialProof: ProofModule = {
     }
 
     const factorSummary = info.factors
-      .map((f) => (f.exp === 1 ? `${f.p}` : `${f.p}^${f.exp}`))
+      .map((f) => (f.exp === 1 ? `${f.p}` : `${f.p}${toSup(f.exp)}`))
       .join('·');
 
     const summary: SummaryLine[] = [
@@ -336,7 +342,7 @@ export const euclidPrimorialProof: ProofModule = {
       { text: `P = ${info.primorial},  N = ${info.shifted}`, color: pal.gold, tag: 'build' },
       { text: `N ≡ 1 (mod pᵢ) for every listed pᵢ`, color: pal.ink, size: 16.5, divider: true, tag: 'rem' },
       {
-        text: info.isPrime ? `N = ${info.shifted} is prime (new!)` : `N = ${factorSummary} (COMPOSITE!)`,
+        text: info.isPrime ? `N = ${info.shifted} is prime (new)` : `N = ${factorSummary} (composite)`,
         color: info.isPrime ? pal.green : pal.gold,
         size: 16.5,
         tag: 'newp',

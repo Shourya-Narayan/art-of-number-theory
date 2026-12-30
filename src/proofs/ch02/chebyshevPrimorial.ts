@@ -11,7 +11,6 @@ import {
   drawSummaryCard,
   hachureRect,
   handLabel,
-  roughArrow,
   roughLine,
   roughRoundRect,
 } from '../../engine/roughEngine';
@@ -20,6 +19,13 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 // Ch. 2: L3.4 (Erdos 1932): Elementary Chebyshev Primorial Bound P(n) < 4^n
 // =========================================================================
+const SUP_DIGITS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+const toSup = (n: number): string =>
+  String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[Number(ch)] ?? ch)
+    .join('');
+
 const CHEB_PRESETS: Array<{ n: number; label: string }> = [
   { n: 5, label: 'n=5 (C(5,2)=10)' },
   { n: 7, label: 'n=7 (C(7,3)=35)' },
@@ -33,7 +39,7 @@ export const chebyshevPrimorialProof: ProofModule = {
   badge: 'L3.4',
   title: "Erdős's Primorial Bound P(n)<4ⁿ",
   stage: 'L3',
-  hint: 'Slide n ∈ [3..13] to watch primes in (m+1, 2m+1] lock inside C(2m+1, m) < 4^m',
+  hint: 'Slide n ∈ [3..13] to watch primes in (m+1, 2m+1] lock inside C(2m+1, m) < 4ᵐ',
   slider: {
     label: 'Bound n',
     min: 3,
@@ -53,7 +59,7 @@ export const chebyshevPrimorialProof: ProofModule = {
         const c = computeChebyshevStage(clamp(Math.round(val), 3, 13));
         return [
           { text: `P(${c.n}) = ${c.primorialN}`, tag: 'base', tone: 'blue' },
-          { text: `4^${c.n} = ${c.bound4n}`, tag: 'base', tone: 'ink' },
+          { text: `4${toSup(c.n)} = ${c.bound4n}`, tag: 'base', tone: 'ink' },
         ];
       },
     },
@@ -71,26 +77,26 @@ export const chebyshevPrimorialProof: ProofModule = {
       },
     },
     {
-      label: '3 · Twin Peak < 4^m',
+      label: '3 · Twin Peak < 4ᵐ',
       duration: 2600,
       chips: (val) => {
         const c = computeChebyshevStage(clamp(Math.round(val), 3, 13));
         return c.isOdd
           ? [
-              { text: `2·C(${c.n},${c.m}) < 2^${c.n} = 2·4^${c.m}`, tag: 'binom', tone: 'violet' },
+              { text: `2·C(${c.n},${c.m}) < 2${toSup(c.n)} = 2·4${toSup(c.m)}`, tag: 'binom', tone: 'violet' },
               { text: `${c.centralBinom} < ${c.pow4m}`, tag: 'binom', tone: 'green' },
             ]
-          : [{ text: `P(${c.n - 1}) < 4^${c.n - 1} < 4^${c.n}`, tag: 'ind', tone: 'green' }];
+          : [{ text: `P(${c.n - 1}) < 4${toSup(c.n - 1)} < 4${toSup(c.n)}`, tag: 'ind', tone: 'green' }];
       },
     },
     {
-      label: '4 · Induction P(n) < 4^n',
+      label: '4 · Induction P(n) < 4ⁿ',
       duration: 2800,
       isResult: true,
       chips: (val) => {
         const c = computeChebyshevStage(clamp(Math.round(val), 3, 13));
         return [
-          { text: `P(${c.n}) = ${c.primorialN} < ${c.bound4n} = 4^${c.n}`, tag: 'ind', tone: 'green' },
+          { text: `P(${c.n}) = ${c.primorialN} < ${c.bound4n} = 4${toSup(c.n)}`, tag: 'ind', tone: 'green' },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -202,12 +208,16 @@ export const chebyshevPrimorialProof: ProofModule = {
         midY + 21,
         { size: 13.5, color: pal.ink, alpha: fracP }
       );
+      const prodExpr =
+        info.midPrimes.length > 1
+          ? `∏p = ${info.midPrimes.join('·')} = ${info.midPrimeProd}`
+          : `∏p = ${info.midPrimeProd}`;
       handLabel(
         ctx,
-        `Denominator factors ≤ ${info.m + 1} miss every p ∈ (${info.m + 1}, ${n}] ⇒ (${info.midPrimes.join('·')}) = ${info.midPrimeProd} | ${info.centralBinom}`,
+        `Denom ≤ ${info.m + 1} misses p ∈ (${info.m + 1}, ${n}] ⇒ ${prodExpr} divides C(${n},${info.m}) = ${info.centralBinom}`,
         layout.leftCx,
         midY + 47,
-        { size: 13.5, color: pal.gold, alpha: fracP }
+        { size: 13, color: pal.gold, alpha: fracP }
       );
     } else {
       roughRoundRect(ctx, stripX, midY, stripW, 64, 8, {
@@ -225,7 +235,7 @@ export const chebyshevPrimorialProof: ProofModule = {
       );
       handLabel(
         ctx,
-        `By induction P(${n - 1}) < 4^${n - 1}, so P(${n}) < 4^${n - 1} < 4^${n} automatically!`,
+        `By induction P(${n - 1}) < 4${toSup(n - 1)}, so P(${n}) < 4${toSup(n - 1)} < 4${toSup(n)} directly`,
         layout.leftCx,
         midY + 45,
         { size: 13.5, color: pal.green }
@@ -241,8 +251,8 @@ export const chebyshevPrimorialProof: ProofModule = {
     handLabel(
       ctx,
       stepIdx === 2 && info.isOdd
-        ? `Symmetric Twin Middle Terms: 2·C(${n},${info.m}) = ${2 * info.centralBinom} < ${info.rowSum2m1} = 2·4^${info.m}`
-        : `Growth Gap (log scale): Blue P(k) stays strictly under dashed 4^k`,
+        ? `Symmetric Twin Middle Terms: 2·C(${n},${info.m}) = ${2 * info.centralBinom} < ${info.rowSum2m1} = 2·4${toSup(info.m)}`
+        : `Growth Gap (log scale): Solid P(k) stays strictly under dashed 4ᵏ`,
       layout.leftCx,
       chartY - 8,
       { size: 13, color: stepIdx === 2 ? pal.violet : pal.muted }
@@ -285,18 +295,12 @@ export const chebyshevPrimorialProof: ProofModule = {
       });
     });
 
-    // Final induction arrow banner below chart when stepIdx >= 3
+    // Final induction banner below chart when stepIdx >= 3
     if (stepIdx >= 3) {
       const verdictText = info.isOdd
-        ? `P(${n}) = P(${cutoff})·∏p = ${info.leftPrimorial}·${info.midPrimeProd} < 4^${cutoff}·4^${info.m} = 4^${n}`
-        : `P(${n}) = P(${n - 1}) = ${info.primorialN} < 4^${n} = ${info.bound4n}`;
-      roughArrow(ctx, stripX, baseLineY + 30, stripX + 18, baseLineY + 30, {
-        stroke: pal.green,
-        lw: 2,
-        headSize: 6,
-        seed: 34800,
-      });
-      handLabel(ctx, verdictText, layout.leftCx + 8, baseLineY + 30, {
+        ? `P(${n}) = P(${cutoff})·∏p = ${info.leftPrimorial}·${info.midPrimeProd} < 4${toSup(cutoff)}·4${toSup(info.m)} = 4${toSup(n)}`
+        : `P(${n}) = P(${n - 1}) = ${info.primorialN} < 4${toSup(n)} = ${info.bound4n}`;
+      handLabel(ctx, verdictText, layout.leftCx, baseLineY + 30, {
         size: 13.5,
         color: pal.green,
         alpha: prog,
@@ -305,7 +309,7 @@ export const chebyshevPrimorialProof: ProofModule = {
 
     const summary: SummaryLine[] = [
       { text: `Primorial P(${n}) = ${info.primorialN}`, color: pal.blue, tag: 'base' },
-      { text: `Ceiling 4^${n} = ${info.bound4n}`, color: pal.ink, tag: 'base' },
+      { text: `Ceiling 4${toSup(n)} = ${info.bound4n}`, color: pal.ink, tag: 'base' },
       info.isOdd
         ? {
             text: `Primes (${info.m + 1}, ${n}]: prod = ${info.midPrimeProd}`,
@@ -324,7 +328,7 @@ export const chebyshevPrimorialProof: ProofModule = {
           },
       info.isOdd
         ? {
-            text: `C(${n},${info.m}) = ${info.centralBinom} < ${info.pow4m} = 4^${info.m}`,
+            text: `C(${n},${info.m}) = ${info.centralBinom} < ${info.pow4m} = 4${toSup(info.m)}`,
             color: pal.violet,
             size: 16.5,
             tag: 'binom',
@@ -337,7 +341,9 @@ export const chebyshevPrimorialProof: ProofModule = {
             tag: 'binom',
           },
       {
-        text: `P(${cutoff})·C < 4^${cutoff}·4^${info.isOdd ? info.m : 1}`,
+        text: info.isOdd
+          ? `P(${cutoff})·C < 4${toSup(cutoff)}·4${toSup(info.m)}`
+          : `P(${n}) = P(${cutoff}) < 4${toSup(cutoff)} < 4${toSup(n)}`,
         color: pal.ink,
         size: 16,
         divider: true,

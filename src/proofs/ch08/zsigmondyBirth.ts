@@ -18,6 +18,26 @@ interface ZsigPreset {
   label: string;
 }
 
+const SUP_DIGITS: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+};
+
+function toSup(n: number): string {
+  return String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[ch] ?? ch)
+    .join('');
+}
+
 const ZSIG_PRESETS: ZsigPreset[] = [
   { a: 2, b: 1, isSum: false, label: '2ⁿ − 1' },
   { a: 2, b: 1, isSum: true, label: '2ⁿ + 1' },
@@ -47,7 +67,7 @@ export const zsigmondyBirthProof: ProofModule = {
       duration: 2200,
       chips: (v) => {
         const pr = ZSIG_PRESETS[clamp(Math.round(v), 0, ZSIG_PRESETS.length - 1)];
-        return [{ text: `Every NEW p | ${pr.label} satisfies p ≡ 1 (mod ${pr.isSum ? '2n' : 'n'})`, tag: 'ord-diff', tone: 'blue' }];
+        return [{ text: `Every new p | ${pr.label} satisfies p ≡ 1 (mod ${pr.isSum ? '2n' : 'n'})`, tag: 'ord-diff', tone: 'blue' }];
       },
     },
     {
@@ -56,11 +76,11 @@ export const zsigmondyBirthProof: ProofModule = {
       chips: () => [{ text: `Sum primitive primes of aⁿ + bⁿ are 2n-primes of a²ⁿ − b²ⁿ`, tag: 'ord-sum', tone: 'green' }],
     },
     {
-      label: '3 · Exact 3 exceptions: (2,1,6), (n=2, 2^k), (2,1,3)',
+      label: '3 · Exact 3 exceptions: (2,1,6), (n=2, 2ᵏ), (2,1,3)',
       duration: 2600,
       isResult: true,
       chips: () => [
-        { text: `Exceptions: 2⁶−1 = 63, 2³+1 = 9, (n=2, a+b=2ᵏ)`, tag: 'exceptions', tone: 'red' },
+        { text: `Exceptions: 2⁶ − 1 = 63, 2³ + 1 = 9, (n=2, a+b=2ᵏ)`, tag: 'exceptions', tone: 'red' },
         { text: `□`, tone: 'green' },
       ],
     },
@@ -84,7 +104,8 @@ export const zsigmondyBirthProof: ProofModule = {
         tone: 'green',
         onClick: () => {
           setParam?.(idx);
-          setExtra?.('selN', item.isSum ? 3 : 6);
+          const defaultFocus = item.isSum ? 3 : item.a === 3 && item.b === 1 ? 2 : item.a === 3 && item.b === 2 ? 7 : 6;
+          setExtra?.('selN', defaultFocus);
         },
       })),
       registerRegion,
@@ -128,7 +149,8 @@ export const zsigmondyBirthProof: ProofModule = {
         seed: 36200 + idx * 29,
       });
 
-      const expr = `${pr.a}^${row.n}${pr.isSum ? '+' : '−'}${pr.b === 1 ? '1' : `${pr.b}^${row.n}`} = ${row.valStr}`;
+      const nSup = toSup(row.n);
+      const expr = `${pr.a}${nSup} ${pr.isSum ? '+' : '−'} ${pr.b === 1 ? '1' : `${pr.b}${nSup}`} = ${row.valStr}`;
       handLabel(ctx, `n=${row.n}:  ${expr}`, rx + 10, ry + rowH / 2, {
         size: compact ? 10 : 13,
         color: row.isException ? pal.red : pal.ink,
@@ -136,21 +158,21 @@ export const zsigmondyBirthProof: ProofModule = {
       });
 
       // Prime factor badges aligned from left after expression
-      let badgeX = rx + (compact ? 116 : 216);
+      let badgeX = rx + (compact ? 116 : 206);
       row.primes.forEach((pm, pi) => {
         const bw = compact
           ? pm.p >= 100
-            ? 38
+            ? pm.isPrimitive ? 48 : 38
             : pm.p >= 10
-              ? 32
-              : 26
+              ? pm.isPrimitive ? 42 : 32
+              : pm.isPrimitive ? 36 : 26
           : pm.p >= 1000
-            ? 64
+            ? pm.isPrimitive ? 80 : 64
             : pm.p >= 100
-              ? 52
+              ? pm.isPrimitive ? 68 : 52
               : pm.p >= 10
-                ? 44
-                : 36;
+                ? pm.isPrimitive ? 58 : 44
+                : pm.isPrimitive ? 48 : 36;
         if (badgeX + bw > rx + rowW - 8) return;
         const pCol = pm.isPrimitive ? pal.green : pal.muted;
         roughRoundRect(ctx, badgeX, ry + 5, bw, Math.max(8, rowH - 10), 6, {
@@ -159,7 +181,7 @@ export const zsigmondyBirthProof: ProofModule = {
           lw: pm.isPrimitive ? 2 : 1.1,
           seed: 36400 + idx * 31 + pi * 11,
         });
-        handLabel(ctx, `${pm.p}${pm.isPrimitive ? '★' : ''}`, badgeX + bw / 2, ry + rowH / 2, {
+        handLabel(ctx, pm.isPrimitive ? `${pm.p} ★` : `${pm.p}`, badgeX + bw / 2, ry + rowH / 2, {
           size: compact ? 9.5 : 12,
           color: pCol,
         });
@@ -167,7 +189,7 @@ export const zsigmondyBirthProof: ProofModule = {
       });
 
       if (row.isException && !compact) {
-        handLabel(ctx, `EXCEPTION! (0 new)`, rx + rowW - 10, ry + rowH / 2, {
+        handLabel(ctx, `Exception (0 new)`, rx + rowW - 10, ry + rowH / 2, {
           size: 12,
           color: pal.red,
           align: 'right',
@@ -207,9 +229,9 @@ export const zsigmondyBirthProof: ProofModule = {
       { text: `Focus n = ${activeRow.n}: value = ${activeRow.valStr}`, color: pal.violet, divider: true, tag: 'ord-diff' },
       {
         text: activeRow.isException
-          ? `EXCEPTION ✕ (recycles old primes only!)`
+          ? `Exception ✗ (recycles old primes only)`
           : newPrimes.length
-            ? `NEW ★: ${newPrimes.join(', ')} ≡ 1 (mod ${modBase}) ✓`
+            ? `New ★: ${newPrimes.join(', ')} ≡ 1 (mod ${modBase}) ✓`
             : `Base term n = 1`,
         color: activeRow.isException ? pal.red : pal.green,
         size: 17,
@@ -217,7 +239,7 @@ export const zsigmondyBirthProof: ProofModule = {
         highlight: stepIdx >= 1 ? (activeRow.isException ? pal.red : pal.green) : undefined,
       },
       {
-        text: `3 Exceptions: 2⁶−1, (n=2, a+b=2^k), 2³+1`,
+        text: `3 Exceptions: 2⁶ − 1, (n=2, a+b=2ᵏ), 2³ + 1`,
         color: pal.red,
         size: 15,
         divider: true,

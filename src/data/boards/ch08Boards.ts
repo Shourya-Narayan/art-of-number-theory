@@ -1140,7 +1140,7 @@ export const CH08_CONCEPT_BOARDS: Partial<Record<ContentId, ConceptBoardSpec>> =
             },
             {
               math: 'n \\ge 468:\\; (\\sqrt{2n+2} - \\sqrt{2n})\\log_2(2n+2) + (\\sqrt{2n}+1)\\log_2\\!\\left(1 + \\frac{1}{n}\\right) < \\frac{1}{2} + \\frac{1}{6} = \\frac{2}{3} \\; (\\bot)',
-              reason: 'With $k := \\lfloor \\sqrt{2n}/2 \\rfloor \\ge 15$, $2n + 2 \\le 4(k + 1)^2 < 2^k \\le 2^{\\sqrt{2n}/2}$ bounds the first increment below $\\frac{1}{2}$; $(1 + 1/n)^n < 4$ and $12(\\sqrt{2n} + 1) < n$ bound the second below $\\frac{1}{6}$, so $\\frac{2n}{3}$ stays strictly larger for all $n \\ge 468$.',
+              reason: 'With $k := \\lfloor \\sqrt{2n}/2 \\rfloor \\ge 15$, $2n + 2 \\le 4(k + 1)^2 < 2^k \\le 2^{\\sqrt{2n}/2}$ and $\\sqrt{2n+2} - \\sqrt{2n} < 1/\\sqrt{2n}$ bound the first increment below $\\frac{1}{2}$; $(1 + 1/n)^n < 4$ and $12(\\sqrt{2n} + 1) < n$ bound the second below $\\frac{1}{6}$, so $\\frac{2n}{3}$ stays strictly larger for all $n \\ge 468$.',
               highlight: true,
             },
           ],

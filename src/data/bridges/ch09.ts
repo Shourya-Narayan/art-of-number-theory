@@ -28,7 +28,7 @@ export const CH09_BRIDGES: ProofItemData[] = [
           },
           {
             math: 'a^n \\equiv 1 \\pmod{m} \\implies a^r \\equiv 1 \\pmod{m} \\implies r = 0 \\implies k \\mid n \\quad (\\text{in particular } k \\mid \\varphi(m))',
-            reason: 'Any remainder $0 < r < k$ with $a^r \\equiv 1 \\pmod{m}$ contradicts minimality of $k$; setting $n = \\varphi(m)$ yields $k \\mid \\varphi(m)$.',
+            reason: 'Any remainder $0 < r < k$ with $a^r \\equiv 1 \\pmod{m}$ contradicts minimality of $k$; conversely $k \\mid n$ gives $a^n = (a^k)^{n/k} \\equiv 1 \\pmod{m}$, and applying the forward direction to Euler’s Theorem $a^{\\varphi(m)} \\equiv 1 \\pmod{m}$ (Thm 5.10) yields $k \\mid \\varphi(m)$.',
             highlight: true,
           },
         ],
@@ -41,7 +41,7 @@ export const CH09_BRIDGES: ProofItemData[] = [
         chips: [{ text: '$a^n \\equiv 1 \\iff \\operatorname{ord}_m(a) \\mid n$', tone: 'blue', tag: 'b90-div' }],
       },
       {
-        label: '2. Pinning down order 2ᵏ⁺¹ from a^(2ᵏ) ≡ −1',
+        label: '2. Pinning down order 2ᵏ⁺¹ from a half-power −1 congruence',
         whyMove: 'Square $a^{2^k} \\equiv -1 \\pmod{p}$ to bound $\\operatorname{ord}_p(a) \\mid 2^{k+1}$, then exploit the fact that every proper divisor of a power of $2$ already divides $2^k$.',
         lines: [
           {
@@ -72,7 +72,7 @@ export const CH09_BRIDGES: ProofItemData[] = [
           },
           {
             math: 'x \\equiv g^{n_1},\\; a \\equiv g^{n_2} \\pmod{p} \\implies \\bigl(x^k \\equiv a \\pmod{p} \\iff g^{k n_1} \\equiv g^{n_2} \\pmod{p} \\iff k n_1 \\equiv n_2 \\pmod{p - 1}\\bigr)',
-            reason: 'Comparing exponents modulo $\\operatorname{ord}_p(g) = p - 1$ reduces any power congruence to a linear congruence (Thm 4.5).',
+            reason: 'For $p \\nmid a$ (so every solution has $p \\nmid x$), comparing exponents modulo $\\operatorname{ord}_p(g) = p - 1$ reduces any power congruence to a linear congruence (Thm 4.5), determining both solvability and exact root count.',
             highlight: true,
           },
         ],
@@ -89,11 +89,11 @@ export const CH09_BRIDGES: ProofItemData[] = [
         lines: [
           {
             math: 'd := \\operatorname{ord}_p(g): \\qquad d \\mid (p - 1),\\; d < p - 1 \\implies \\exists\\, q \\text{ prime with } q \\mid \\frac{p - 1}{d} \\implies d \\mid \\frac{p - 1}{q}',
-            reason: 'Let $d = \\operatorname{ord}_p(g)$. If $d < p - 1$, then the integer quotient $(p - 1)/d > 1$ has a prime factor $q$, placing $d$ inside $(p - 1)/q$.',
+            reason: 'Assuming $p \\nmid g$, let $d = \\operatorname{ord}_p(g)$. If $d < p - 1$, then the integer quotient $(p - 1)/d > 1$ has a prime factor $q$, placing $d$ inside $(p - 1)/q$.',
           },
           {
             math: 'g \\text{ is a primitive root mod } p \\iff \\forall\\, q \\text{ prime dividing } (p - 1),\\; g^{(p - 1)/q} \\not\\equiv 1 \\pmod{p}',
-            reason: 'By Step 1, $g^{(p-1)/q} \\not\\equiv 1 \\pmod{p}$ eliminates every divisor of $(p - 1)/q$, certifying $d = p - 1$ in a handful of checks.',
+            reason: 'By Step 1, $g^{(p-1)/q} \\not\\equiv 1 \\pmod{p}$ eliminates every divisor of $(p - 1)/q$ to certify $d = p - 1$; conversely, minimality of $p - 1$ forbids any smaller positive quotient from yielding $1 \\pmod{p}$.',
             highlight: true,
           },
         ],

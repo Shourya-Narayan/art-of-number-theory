@@ -20,6 +20,46 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 const LEG_PRIMES = [2, 3, 5];
 
+const SUP_DIGITS: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+};
+
+const SUB_DIGITS: Record<string, string> = {
+  '0': '₀',
+  '1': '₁',
+  '2': '₂',
+  '3': '₃',
+  '4': '₄',
+  '5': '₅',
+  '6': '₆',
+  '7': '₇',
+  '8': '₈',
+  '9': '₉',
+};
+
+function toSup(n: number): string {
+  return String(n)
+    .split('')
+    .map((ch) => SUP_DIGITS[ch] ?? ch)
+    .join('');
+}
+
+function toSub(n: number): string {
+  return String(n)
+    .split('')
+    .map((ch) => SUB_DIGITS[ch] ?? ch)
+    .join('');
+}
+
 export const legendreKummerProof: ProofModule = {
   id: 'legendre-kummer',
   chapter: 8,
@@ -43,9 +83,10 @@ export const legendreKummerProof: ProofModule = {
       chips: (val, extra) => {
         const n = clamp(Math.round(val), 6, 25);
         const p = LEG_PRIMES[clamp(Math.round(extra.primeIdx ?? 0), 0, LEG_PRIMES.length - 1)];
+        const pSub = toSub(p);
         return [
-          { text: `v_${p}(${n}!) = ∑_{m=1}^{${n}} v_${p}(m)`, tag: 'cols', tone: 'blue' },
-          { text: `Tower height = v_${p}(m)`, tag: 'cols', tone: 'ink' },
+          { text: `v${pSub}(${n}!) = ∑ v${pSub}(m)  (1 ≤ m ≤ ${n})`, tag: 'cols', tone: 'blue' },
+          { text: `Tower height = v${pSub}(m)`, tag: 'cols', tone: 'ink' },
         ];
       },
     },
@@ -62,7 +103,14 @@ export const legendreKummerProof: ProofModule = {
             tag: 'rows',
             tone: 'gold',
           },
-          { text: `= ${leg.layers.map((l) => l.count).join(' + ')} = ${leg.total}`, tag: 'rows', tone: 'green' },
+          {
+            text:
+              leg.layers.length > 1
+                ? `= ${leg.layers.map((l) => l.count).join(' + ')} = ${leg.total}`
+                : `= ${leg.total}`,
+            tag: 'rows',
+            tone: 'green',
+          },
         ];
       },
     },
@@ -73,10 +121,11 @@ export const legendreKummerProof: ProofModule = {
       chips: (val, extra) => {
         const n = clamp(Math.round(val), 6, 25);
         const p = LEG_PRIMES[clamp(Math.round(extra.primeIdx ?? 0), 0, LEG_PRIMES.length - 1)];
+        const pSub = toSub(p);
         const leg = computeLegendreBaseP(n, p);
         return [
-          { text: `${n} = (${leg.digits})_${p},  S_${p}(${n}) = ${leg.digitSum}`, tag: 'binary', tone: 'violet' },
-          { text: `v_${p}(${n}!) = (${n} − ${leg.digitSum})/${p - 1} = ${leg.total}`, tag: 'binary', tone: 'green' },
+          { text: `${n} = (${leg.digits})${pSub},  S${pSub}(${n}) = ${leg.digitSum}`, tag: 'binary', tone: 'violet' },
+          { text: `v${pSub}(${n}!) = (${n} − ${leg.digitSum})/${p - 1} = ${leg.total}`, tag: 'binary', tone: 'green' },
           { text: `□`, tone: 'green' },
         ];
       },
@@ -141,7 +190,7 @@ export const legendreKummerProof: ProofModule = {
         });
       }
 
-      handLabel(ctx, `${prime}^${rIdx + 1}|m`, grid.gx - 10, rowCy, {
+      handLabel(ctx, `${prime}${toSup(rIdx + 1)} | m`, grid.gx - 10, rowCy, {
         size: compact ? 11 : 16,
         color: col,
         align: 'right',
@@ -216,9 +265,10 @@ export const legendreKummerProof: ProofModule = {
       }
     }
 
+    const primeSub = toSub(prime);
     const summary: SummaryLine[] = [
-      { text: `n = ${n} = (${leg.digits})_${prime}`, color: pal.violet, tag: 'binary' },
-      { text: `S_${prime}(${n}) = ${leg.digitSum}`, color: pal.ink, size: 18, tag: 'binary' },
+      { text: `n = ${n} = (${leg.digits})${primeSub}`, color: pal.violet, tag: 'binary' },
+      { text: `S${primeSub}(${n}) = ${leg.digitSum}`, color: pal.ink, size: 18, tag: 'binary' },
       ...leg.layers.map((l, i) => ({
         text: `⌊${n}/${l.power}⌋ = ${l.count}`,
         color: layerColors[i % layerColors.length],
@@ -226,7 +276,7 @@ export const legendreKummerProof: ProofModule = {
         tag: 'rows',
       })),
       {
-        text: `v_${prime}(${n}!) = (${n}−${leg.digitSum})/${prime - 1} = ${leg.total}`,
+        text: `v${primeSub}(${n}!) = (${n} − ${leg.digitSum})/${prime - 1} = ${leg.total}`,
         color: pal.green,
         divider: true,
         tag: 'binary',

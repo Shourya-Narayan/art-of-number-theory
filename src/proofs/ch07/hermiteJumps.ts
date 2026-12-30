@@ -190,7 +190,7 @@ export const hermiteJumpsProof: ProofModule = {
       const col = isJump ? pal.gold : pal.blue;
       const alpha = stepIdx === 0 && k > 0 ? 0.25 : 1;
 
-      if (stepIdx >= 1) {
+      if (stepIdx >= 1 && k > 0) {
         const curX = uX + (sx - uX) * (stepIdx === 2 ? prog : 1);
         roughArrow(ctx, uX, ry, curX, ry, {
           stroke: col,

@@ -331,7 +331,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     whyItWorks:
       'Split $n$ into prime powers $p^e \\parallel n$. Whenever $p \\mid a$, we have $a^k \\equiv 0 \\pmod{p^e}$ once $k \\ge e$, and $e \\le \\varphi(p^e) \\le \\varphi(n)$ holds for every prime power, with $e = \\varphi(p^e)$ only at $2$ and $4$.\n\nWhenever $p \\nmid a$, Euler’s Theorem makes $a^k \\pmod{p^e}$ cycle with period dividing $\\varphi(n)$. Combining both cases via CRT, $a^k \\pmod{n}$ is periodic with period $\\varphi(n)$ for all $k \\ge \\varphi(n)$.',
     toyExample: {
-      title: 'Reducing 6^k Modulo 20 Without Coprimality',
+      title: 'Reducing 6ᵏ Modulo 20 Without Coprimality',
       setup: 'Here $n = 20 = 4 \\cdot 5$, $\\varphi(20) = 8$, and $\\gcd(6, 20) = 2 > 1$. Track $6^k \\bmod 20$:',
       math: [
         '6^1 \\equiv 6,\\; 6^2 \\equiv 16,\\; 6^3 \\equiv 16, \\dots \\quad (\\text{pre-period ends by step } 2 \\le 8)',
@@ -373,7 +373,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
     whyItWorks:
       'Because $\\gcd(7, 100) = 1$, Euler’s Theorem gives $7^{40} \\equiv 1 \\pmod{100}$ and Carmichael’s function sharpens this to $7^{20} \\equiv 1 \\pmod{100}$ (in fact $7^4 = 2401 \\equiv 1 \\pmod{100}$). Thus the base congruence depends only on the upper exponent modulo $20$ (or $4$), which we evaluate recursively.',
     toyExample: {
-      title: 'Alternative Check of 7^(7^7) mod 100 via λ(100) = 20',
+      title: 'Alternative Check of 7↑(7⁷) mod 100 via λ(100) = 20',
       setup: 'Instead of Euler’s $\\varphi(100) = 40$, Carmichael’s $\\lambda(100) = 20$ (with $7^4 \\equiv 1 \\pmod{20}$) cuts the exponent modulus in half:',
       math: [
         '7^7 \\bmod 20:\\; 7^4 \\equiv 1 \\pmod{20} \\implies 7^7 \\equiv 7^3 = 343 \\equiv 3 \\pmod{20}',
@@ -490,7 +490,7 @@ export const CH05_LEARNING_AIDS: Record<string, LearningAidEntry> = {
   },
   '5/we-5.21': {
     toyExample: {
-      title: 'Watch the Period-5 Cycle of 6^k mod 100 Lock onto 76',
+      title: 'Watch the Period-5 Cycle of 6ᵏ mod 100 Lock onto 76',
       setup: 'Compute $6^k \\bmod 100$ for $k = 1, 2, 3, 4, 5, 6$:',
       math: [
         '6^1 = 06,\\; 6^2 = 36,\\; 6^3 \\equiv 16,\\; 6^4 \\equiv 96,\\; 6^5 \\equiv \\mathbf{76},\\; 6^6 \\equiv 56 \\pmod{100}',

@@ -18,13 +18,16 @@ import type { ProofModule, SummaryLine } from '../../types/proof';
 // =========================================================================
 // Ch. 11: Thm 11.15: Negative Pell Dual Hyperbolas x² − 2y² = ±1
 // =========================================================================
+const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup = (n: number) => String(n).replace(/\d/g, (d) => SUPS[Number(d)]);
+
 export const pellHyperbolaProof: ProofModule = {
   id: 'pell-hyperbola',
   chapter: 11,
   badge: 'Thm 11.15',
   title: 'Pell Hyperbolas x²−2y²=±1',
   stage: 'Thm',
-  hint: 'Slide max power m ∈ [2..5] on (1 + √2)^m',
+  hint: 'Slide max power m ∈ [2..5] on (1 + √2)ᵐ',
   slider: {
     label: 'Power m',
     min: 2,
@@ -35,7 +38,7 @@ export const pellHyperbolaProof: ProofModule = {
       const m = clamp(Math.round(v), 2, 5);
       const lad = computePellLadder(m, 2, 1, 1);
       const top = lad.steps[m];
-      return `(1+√2)^${m} = ${top.x}+${top.y}√2`;
+      return `(1+√2)${sup(m)} = ${top.x}+${top.y}√2`;
     },
   },
   steps: [
@@ -80,7 +83,7 @@ export const pellHyperbolaProof: ProofModule = {
         const lad = computePellLadder(m, 2, 1, 1);
         const top = lad.steps[m];
         return [
-          { text: `N(α^m) = (−1)^m`, tag: 'parity', tone: 'gold' },
+          { text: `N(αᵐ) = (−1)ᵐ`, tag: 'parity', tone: 'gold' },
           { text: `${top.x}² − 2(${top.y})² = ${top.norm > 0 ? '+1' : '−1'}`, tag: 'parity', tone: 'green' },
           { text: `□`, tone: 'green' },
         ];
@@ -117,11 +120,11 @@ export const pellHyperbolaProof: ProofModule = {
     const mapY = (y: number) => Math.log1p(Math.max(0, y) * kScale) / Math.log1p(maxY * kScale);
 
     const stage = computeStageBox(layout, {
-      topY: pillBot + 30,
-      bottomPad: 40,
+      topY: pillBot + 22,
+      bottomPad: 56,
       sidePad: 46,
       maxW: 460,
-      maxH: 305,
+      maxH: 295,
       centerShiftX: 10,
     });
     const frame = createPlotFrame(stage, { xMin: 0, xMax: 1, yMin: 0, yMax: 1 });
@@ -158,7 +161,10 @@ export const pellHyperbolaProof: ProofModule = {
     ctx.stroke();
     ctx.restore();
     const [axLbl, ayLbl] = toXY(Math.min(maxX * 0.85, Math.SQRT2 * maxY * 0.85), Math.min(maxY * 0.85, (maxX * 0.85) / Math.SQRT2));
-    handLabel(ctx, `x = √2·y`, axLbl - 34, ayLbl - 14, { size: 16, color: pal.muted, halo: pal.halo });
+    // Place asymptote label opposite the top node's label (even m sits below-right, odd m sits above-left)
+    const asymDx = maxM % 2 === 1 ? 14 : -34;
+    const asymDy = maxM % 2 === 1 ? 18 : -14;
+    handLabel(ctx, `x = √2·y`, axLbl + asymDx, ayLbl + asymDy, { size: 16, color: pal.muted, halo: pal.halo });
 
     // Plot both hyperbola branches:
     // +1 branch: x = sqrt(2y^2 + 1) (always below/right of asymptote)
@@ -259,15 +265,15 @@ export const pellHyperbolaProof: ProofModule = {
       dotPoint(ctx, px, py, m === maxM && stepIdx >= 3 ? 8 : 6.2, col, pal.bg, 2);
 
       // Offset labels cleanly to avoid branch & arrow overlap: +1 points right/below, -1 points left/above
-      const dx = isPos ? 30 : -34;
-      const dy = m === 0 ? 18 : isPos ? 16 : -14;
+      const dx = m === 0 ? 22 : isPos ? 30 : -34;
+      const dy = m === 0 ? 14 : isPos ? 16 : -14;
       handLabel(ctx, `(${s.x},${s.y})`, px + dx, py + dy, {
         size: 16,
         color: col,
         halo: pal.halo,
       });
       if (m >= 1) {
-        handLabel(ctx, `α^${m}`, px + (isPos ? 26 : -28), py + (isPos ? 31 : -29), {
+        handLabel(ctx, `α${sup(m)}`, px + (isPos ? 26 : -28), py + (isPos ? 31 : -29), {
           size: 13,
           color: pal.violet,
           halo: pal.halo,
@@ -285,17 +291,17 @@ export const pellHyperbolaProof: ProofModule = {
         { label: 'αᵐ hop', tone: 'violet', swatch: 'dot' },
       ],
       stage.cx,
-      Math.min(layout.safeBot - 12, stage.bottom + 24),
+      Math.min(layout.safeBot - 10, stage.bottom + 42),
       { fontSize: 12, maxWidth: layout.leftW - 24, seedBase: 22800 }
     );
 
     const summary: SummaryLine[] = [
       { text: `α = 1 + √2  (N(α) = −1)`, color: pal.red, tag: 'neg' },
       { text: `α² = 3 + 2√2  (N(α²) = +1)`, color: pal.blue, tag: 'pos' },
-      ...lad.steps.slice(1, 5).map((s) => ({
+      ...lad.steps.slice(1, maxM + 1).map((s) => ({
         text: `m=${s.m}: (${s.x}, ${s.y})  →  ${s.norm > 0 ? '+1' : '−1'}`,
         color: s.norm > 0 ? pal.blue : pal.red,
-        size: 18,
+        size: maxM >= 5 ? 16 : 18,
         tag: s.norm > 0 ? 'pos' : 'neg',
       })),
       {
@@ -307,9 +313,9 @@ export const pellHyperbolaProof: ProofModule = {
         highlight: stepIdx === 3 ? pal.green : undefined,
       },
       {
-        text: `Recurrence: zₙ₊₁ = 6zₙ − zₙ₋₁`,
+        text: `Same sign (×α²): zₙ₊₁ = 6zₙ − zₙ₋₁`,
         color: pal.violet,
-        size: 17,
+        size: 16,
         tag: 'ladder',
       },
     ];
