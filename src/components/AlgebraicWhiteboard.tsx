@@ -5,6 +5,8 @@ import {
   Award,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Compass,
   Eye,
   EyeOff,
@@ -452,6 +454,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   } | null>(null);
   const [isMiddlePanning, setIsMiddlePanning] = useState(false);
   const [selectedCheckOption, setSelectedCheckOption] = useState<number | null>(null);
+  const [warmUpOpen, setWarmUpOpen] = useState(false);
   const [loggedOutcome, setLoggedOutcome] = useState<PracticeAttemptOutcome | null>(null);
   const [sessionConfidence, setSessionConfidence] = useState<ConfidenceLevel | null>(null);
   const prevPracticeModeRef = useRef(practiceMode);
@@ -538,6 +541,7 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
   // Reset per-item check-in state only when switching proof items, not across alt solutions
   useEffect(() => {
     setSelectedCheckOption(null);
+    setWarmUpOpen(false);
     setLoggedOutcome(null);
     setSessionConfidence(null);
   }, [item.chapter, item.id]);
@@ -1464,42 +1468,74 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           </div>
         )}
 
-        {/* Small Concrete Example */}
-        {(!practiceMode || solutionRevealed) && item.toyExample && (
-          <div
-            ref={(el) => {
-              sectionRefs.current['wb-sec-example'] = el;
-            }}
-            data-outline-section="wb-sec-example"
-            id="toyExampleCard"
-            className="sketch-card px-4 sm:px-5 py-4 space-y-3"
-          >
-            <div className="flex items-center flex-wrap gap-x-2 gap-y-1">
-              <span className="inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--green)] shrink-0">
-                <Compass size={14} />
-                <span>Small Example</span>
-              </span>
-              <span className="text-[var(--muted)]/60 select-none" aria-hidden="true">·</span>
-              <span className="text-[13.5px] font-semibold text-[var(--ink)]/92 leading-snug">
-                <MathText text={item.toyExample.title} disableLinks />
-              </span>
+        {/* Small Concrete Example (compact collapsible warm-up on Worked Examples so Step 1 stays immediate) */}
+        {(!practiceMode || solutionRevealed) && item.toyExample && (() => {
+          const isCollapsibleWarmUp = item.kind === 'WE';
+          const isExpanded = !isCollapsibleWarmUp || warmUpOpen;
+          return (
+            <div
+              ref={(el) => {
+                sectionRefs.current['wb-sec-example'] = el;
+              }}
+              data-outline-section="wb-sec-example"
+              id="toyExampleCard"
+              className={`sketch-card px-4 sm:px-5 ${isExpanded ? 'py-4 space-y-3' : 'py-2.5'}`}
+            >
+              {isCollapsibleWarmUp ? (
+                <button
+                  type="button"
+                  aria-expanded={warmUpOpen}
+                  onClick={() => setWarmUpOpen((prev) => !prev)}
+                  className={`w-full flex items-center justify-between gap-2 text-left cursor-pointer ${FOCUS_RING_CLASS}`}
+                >
+                  <span className="flex items-center flex-wrap gap-x-2 gap-y-1 min-w-0">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--green)] shrink-0">
+                      <Compass size={13} />
+                      <span>Warm-Up Example</span>
+                    </span>
+                    <span className="text-[var(--muted)]/60 select-none" aria-hidden="true">·</span>
+                    <span className="text-[13.5px] font-medium text-[var(--ink)]/88 leading-snug">
+                      <MathText text={item.toyExample.title} disableLinks />
+                    </span>
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--muted)] shrink-0">
+                    <span>{warmUpOpen ? 'Hide' : 'Show'}</span>
+                    {warmUpOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                  </span>
+                </button>
+              ) : (
+                <div className="flex items-center flex-wrap gap-x-2 gap-y-1">
+                  <span className="inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--green)] shrink-0">
+                    <Compass size={14} />
+                    <span>Small Example</span>
+                  </span>
+                  <span className="text-[var(--muted)]/60 select-none" aria-hidden="true">·</span>
+                  <span className="text-[13.5px] font-semibold text-[var(--ink)]/92 leading-snug">
+                    <MathText text={item.toyExample.title} disableLinks />
+                  </span>
+                </div>
+              )}
+              {isExpanded && (
+                <>
+                  <div className="text-[14.5px] sm:text-[15px] leading-[1.75] text-[var(--ink)]/92">
+                    <MathText text={item.toyExample.setup} />
+                  </div>
+                  {item.toyExample.math.length > 0 && (
+                    <div className="math-scroll-box px-3.5 sm:px-4 py-3 rounded-xl bg-[var(--bg)] border border-[var(--island-border)] space-y-2 overflow-x-auto">
+                      {item.toyExample.math.map((latex, mIdx) => (
+                        <MathBlock key={mIdx} latex={latex} />
+                      ))}
+                    </div>
+                  )}
+                  <div className="text-[14.5px] sm:text-[15px] leading-[1.75] text-[var(--ink)] pt-0.5">
+                    <span className="font-semibold text-[var(--green)]">What this shows: </span>
+                    <MathText text={item.toyExample.result} />
+                  </div>
+                </>
+              )}
             </div>
-            <div className="text-[14.5px] sm:text-[15px] leading-[1.75] text-[var(--ink)]/92">
-              <MathText text={item.toyExample.setup} />
-            </div>
-            {item.toyExample.math.length > 0 && (
-              <div className="math-scroll-box px-3.5 sm:px-4 py-3 rounded-xl bg-[var(--bg)] border border-[var(--island-border)] space-y-2 overflow-x-auto">
-                {item.toyExample.math.map((latex, mIdx) => (
-                  <MathBlock key={mIdx} latex={latex} />
-                ))}
-              </div>
-            )}
-            <div className="text-[14.5px] sm:text-[15px] leading-[1.75] text-[var(--ink)] pt-0.5">
-              <span className="font-semibold text-[var(--green)]">What this shows: </span>
-              <MathText text={item.toyExample.result} />
-            </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* Alt Solution Switcher Tabs */}
         {showSteps && hasAltSolutions && (
@@ -1750,49 +1786,52 @@ export const AlgebraicWhiteboard = memo(function AlgebraicWhiteboard({
           </div>
         )}
 
-        {/* Key Takeaway Band */}
+        {/* Unified Calm Closing Notes: Key Takeaway + Watch Out */}
         {showTakeaway && (
-          <div
-            ref={(el) => {
-              sectionRefs.current['wb-sec-takeaway'] = el;
-            }}
-            data-outline-section="wb-sec-takeaway"
-            className="marker-wash-gold px-4 sm:px-5 py-4 space-y-1.5"
-          >
-            <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--gold)]">
-              <Star size={14} fill="currentColor" />
-              <span>Key Takeaway</span>
+          <div className="sketch-card px-4 sm:px-5 py-4 space-y-4">
+            <div
+              ref={(el) => {
+                sectionRefs.current['wb-sec-takeaway'] = el;
+              }}
+              data-outline-section="wb-sec-takeaway"
+              className="pl-3.5 border-l-[3px] border-l-[var(--gold)] space-y-1"
+            >
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--gold)]">
+                <Star size={13} fill="currentColor" />
+                <span>Key Takeaway</span>
+              </div>
+              <StructuredMathText
+                text={item.takeaway}
+                className="text-[14.5px] sm:text-[15px] leading-[1.74] text-[var(--ink)] font-medium"
+                variant="compact"
+                tone="gold"
+                parseOptions={CALLOUT_PARSE_OPTIONS}
+              />
             </div>
-            <StructuredMathText
-              text={item.takeaway}
-              className="text-[15px] leading-[1.75] text-[var(--ink)] font-medium"
-              variant="compact"
-              tone="gold"
-              parseOptions={CALLOUT_PARSE_OPTIONS}
-            />
-          </div>
-        )}
 
-        {/* Optional Watch Out Callout */}
-        {showTakeaway && item.pitfall && (
-          <div
-            ref={(el) => {
-              sectionRefs.current['wb-sec-pitfall'] = el;
-            }}
-            data-outline-section="wb-sec-pitfall"
-            className="marker-wash-red px-4 sm:px-5 py-4 space-y-1.5"
-          >
-            <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[var(--red)]">
-              <AlertTriangle size={14} />
-              <span>Watch Out</span>
-            </div>
-            <StructuredMathText
-              text={item.pitfall}
-              className="text-[14.5px] sm:text-[15px] leading-[1.75] text-[var(--ink)]/92"
-              variant="compact"
-              tone="red"
-              parseOptions={CALLOUT_PARSE_OPTIONS}
-            />
+            {item.pitfall && (
+              <div
+                ref={(el) => {
+                  sectionRefs.current['wb-sec-pitfall'] = el;
+                }}
+                data-outline-section="wb-sec-pitfall"
+                className="pt-3.5 border-t border-[var(--island-border)]/70"
+              >
+                <div className="pl-3.5 border-l-[3px] border-l-[var(--red)]/85 space-y-1">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--red)]">
+                    <AlertTriangle size={13} />
+                    <span>Watch Out</span>
+                  </div>
+                  <StructuredMathText
+                    text={item.pitfall}
+                    className="text-[14.5px] sm:text-[15px] leading-[1.74] text-[var(--ink)]/90"
+                    variant="compact"
+                    tone="red"
+                    parseOptions={CALLOUT_PARSE_OPTIONS}
+                  />
+                </div>
+              </div>
+            )}
           </div>
         )}
           </>

@@ -438,19 +438,19 @@ export const ConceptWhiteboardBoard = memo(function ConceptWhiteboardBoard({
         {/* 1. Basic Intuition or Key Tip */}
         {spec.intuition &&
           (spec.intuition.kind === 'key-tip' ? (
-            <div className="rounded-xl border border-[var(--gold)]/32 bg-[var(--gold-soft)]/24 px-4 py-3 flex items-start gap-2.5 text-[15px] leading-[1.68] text-[var(--ink)]">
-              <Lightbulb size={17} className="text-[var(--gold)] shrink-0 mt-1" />
+            <div className="pl-3.5 border-l-[3px] border-l-[var(--gold)] flex items-start gap-2.5 text-[15px] leading-[1.72] text-[var(--ink)]">
+              <Lightbulb size={16} className="text-[var(--gold)] shrink-0 mt-1" />
               <div>
                 <strong className="text-[var(--gold)]">Key tip: </strong>
                 <MathText text={spec.intuition.text} />
               </div>
             </div>
           ) : (
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-              <div className="hand-heading text-[21px] sm:text-[23px] font-bold text-[var(--ink)] shrink-0 sm:w-[152px]">
+            <div className="space-y-1.5">
+              <div className="text-[11px] font-bold uppercase tracking-[0.11em] text-[var(--muted)]">
                 Basic Intuition
               </div>
-              <div className="flex-1 rounded-xl border border-[var(--island-border)]/70 bg-[var(--bg)]/75 px-4 py-3 text-[15px] leading-[1.68] text-[var(--ink)]">
+              <div className="pl-3.5 border-l-2 border-[var(--accent)]/45 text-[15px] sm:text-[15.5px] leading-[1.74] text-[var(--ink)]/94">
                 <MathText text={spec.intuition.text} />
               </div>
             </div>
